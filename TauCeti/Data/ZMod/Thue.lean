@@ -9,22 +9,26 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Int
 public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thue's lemma
 
-For a positive modulus `n` and a residue `t` modulo `n`, **Thue's lemma** provides integers `a`
-and `b`, not both zero and of absolute value at most `√n`, with `a + t b ≡ 0 (mod n)`. It follows
-from the pigeonhole principle: there are `(⌊√n⌋ + 1) ^ 2 > n` pairs `(x, y)` with
-`0 ≤ x, y ≤ ⌊√n⌋`, so two of them have the same value of `x + t y` modulo `n`, and their
-difference is the required pair.
+For a positive modulus $`n` and a residue $`t` modulo $`n`, *Thue's lemma* provides integers $`a`
+and $`b`, not both zero and of absolute value at most $`\sqrt{n}`, with
+$`a + t(b) \equiv 0 (\operatorname{mod}(n))`. It follows from the pigeonhole principle: there are
+$`(\lfloor\sqrt{n}\rfloor + 1)^2 > n` pairs $`(x, y)` with $`0 \le x, y \le \lfloor\sqrt{n}\rfloor`,
+so two of them have the same value of $`x + t y` modulo $`n`, and their difference is the required
+pair.
 
 The lemma is the standard elementary tool for representing a prime by a binary quadratic form
 once a root of the form modulo the prime is known.
 
 ## Main results
 
-* `ZMod.exists_abs_le_sqrt_and_intCast_add_mul_eq_zero`: Thue's lemma.
+* {forward}`ZMod.exists_abs_le_sqrt_and_intCast_add_mul_eq_zero`: Thue's lemma.
 -/
 
 public section
@@ -33,9 +37,9 @@ open Finset
 
 namespace ZMod
 
-/-- **Thue's lemma.** For a positive modulus `n` and a residue `t` modulo `n`, there are integers
-`a` and `b`, not both zero and of absolute value at most `Nat.sqrt n`, such that `a + t * b = 0`
-in `ZMod n`. -/
+/-- *Thue's lemma.* For a positive modulus {lean}`n` and a residue {lean}`t` modulo {lean}`n`, there
+are integers $`a` and $`b`, not both zero and of absolute value at most {lean}`Nat.sqrt n`, such
+that $`a + t \cdot b = 0` in {lean}`ZMod n`. -/
 theorem exists_abs_le_sqrt_and_intCast_add_mul_eq_zero (n : ℕ) [NeZero n] (t : ZMod n) :
     ∃ a b : ℤ, (a ≠ 0 ∨ b ≠ 0) ∧ |a| ≤ n.sqrt ∧ |b| ≤ n.sqrt ∧ (a : ZMod n) + t * b = 0 := by
   have hk : n < (n.sqrt + 1) ^ 2 := Nat.sqrt_lt'.1 (Nat.lt_add_one _)

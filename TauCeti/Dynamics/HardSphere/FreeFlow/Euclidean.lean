@@ -8,11 +8,13 @@ module
 public import TauCeti.Dynamics.HardSphere.FreeFlow.Basic
 public import TauCeti.Dynamics.Flow.OfLipschitz
 
+set_option doc.verso true
+
 /-!
 # Euclidean free flow as a flow of a Lipschitz vector field
 
 Grouping positions and velocities into two vectors identifies the Euclidean free motion with
-the flow of the vector field `(X, V) ↦ (V, 0)`.
+the flow of the vector field $`(X, V) \mapsto (V, 0)`.
 -/
 
 public section
@@ -44,7 +46,7 @@ theorem freeFlow_euclidean_apply {d N : ℕ} (t : ℝ)
     freeFlow d (EuclideanSpace ℝ (Fin d)) N t Z i = ((Z i).1 + t • (Z i).2, (Z i).2) := by
   rw [freeFlow_apply, cover_euclidean]
 
-/-- On grouped Euclidean phase space, the free flow is the flow of `(X, V) ↦ (V, 0)`. -/
+/-- On grouped Euclidean phase space, the free flow is the flow of $`(X, V) \mapsto (V, 0)`. -/
 theorem freeFlow_euclidean_eq_flowOfLipschitz {d N : ℕ} (t : ℝ)
     (Z : (Fin N → EuclideanSpace ℝ (Fin d)) × (Fin N → EuclideanSpace ℝ (Fin d))) (i : Fin N) :
     freeFlow d (EuclideanSpace ℝ (Fin d)) N t (fun j ↦ (Z.1 j, Z.2 j)) i =

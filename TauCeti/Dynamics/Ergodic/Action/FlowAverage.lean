@@ -10,6 +10,8 @@ public import TauCeti.Dynamics.Ergodic.EmpiricalMeasure.Flow.Limit
 import Mathlib.Topology.ContinuousMap.BoundedCompactlySupported
 import TauCeti.GroupTheory.Subgroup.OneParameterRange
 
+set_option doc.verso true
+
 /-!
 # Invariance of weak limits of flow averages
 
@@ -18,7 +20,7 @@ A homogeneous limit on a closed orbit gives equidistribution on that orbit.
 
 ## References
 
-* Nimish A. Shah, *Unipotent Flows on Homogeneous Spaces*, PhD thesis (1994),
+* Nimish A. Shah, _Unipotent Flows on Homogeneous Spaces_, PhD thesis (1994),
   Theorem 2.29 and its proof, pp. 29–30, on probability limits and invariance.
 -/
 

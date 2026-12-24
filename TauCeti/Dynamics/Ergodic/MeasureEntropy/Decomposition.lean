@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Ergodic.Decomposition
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.KernelMixture
 
+set_option doc.verso true
+
 /-!
 # Entropy of the ergodic components
 

@@ -10,60 +10,70 @@ public import TauCeti.Dynamics.SymbolicDynamics.Language
 public import TauCeti.LinearAlgebra.Matrix.PathWeight
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.Data.Fintype.Pigeonhole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided one-step subshifts of finite type
 
-For a relation `A : α → α → Bool` on an alphabet `α`, the one-sided one-step subshift of finite
-type `TauCeti.sftOneSided A ⊆ ℕ → α` consists of the sequences `x` with `A (x k) (x (k + 1))` for
-every `k`; it is mapped into itself by the shift. Its `0`-`1` transition matrix
-`TauCeti.sftTransitionMatrix R A` has path weight `1` on the admissible words and `0` on the others,
-so the admissible words of length `n + 1` number `∑ i, (M ^ n *ᵥ 1) i`.
+For a relation {forward_lean}`(A : α → α → Bool)` on an alphabet $`\alpha`, the one-sided one-step
+subshift of finite type {forward_lean}`(TauCeti.sftOneSided A : Set (ℕ → α))` consists of the
+sequences $`x` with $`A(x(k), x(k + 1))` for every $`k`; it is mapped into itself by the shift. Its
+$`0`-$`1` transition matrix {forward}`TauCeti.sftTransitionMatrix` (with entries in $`R`, of $`A`)
+has path weight $`1` on the admissible words and $`0` on the others, so the admissible words of
+length $`n + 1` number $`\sum_{i} (M^{n} \cdot \mathbf{1})_{i}`.
 
-Every word read off `sftOneSided A` is admissible. Conversely, if every symbol has a successor,
-every admissible word extends to a point of `sftOneSided A`. Without that hypothesis, an admissible
-path that revisits a symbol still extends, by repeating the cycle it closes; for a finite alphabet,
-any admissible word of length at least `n + 1 + card α` revisits a symbol after position `n`, so its
-prefix of length `n + 1` is a word of `sftOneSided A` (pruning). Hence the language counts and the
-counts of admissible words differ by at most the factor `card α ^ card α` after a shift of
-`card α`.
+Every word read off {forward_lean (ns := TauCeti)}`sftOneSided A` is admissible. Conversely, if
+every symbol has a successor, every admissible word extends to a point of
+{forward_lean (ns := TauCeti)}`sftOneSided A`. Without that hypothesis, an admissible path that
+revisits a symbol still extends, by repeating the cycle it closes; for a finite alphabet, any
+admissible word of length at least $`n + 1 + \operatorname{card} \alpha` revisits a symbol after
+position $`n`, so its prefix of length $`n + 1` is a word of
+{forward_lean (ns := TauCeti)}`sftOneSided A` (pruning). Hence the language counts and the counts of
+admissible words differ by at most the factor
+$`(\operatorname{card} \alpha)^{\operatorname{card} \alpha}` after a shift of
+$`\operatorname{card} \alpha`.
 
 ## Main definitions
 
-* `TauCeti.sftTransitionMatrix R A`: the `0`-`1` matrix of a relation `A`, with entries in `R`.
-* `TauCeti.sftOneSided A`: the one-sided one-step subshift of finite type of `A`.
-* `TauCeti.sftAdmissibleWords A n`: the admissible words of length `n + 1`, as a `Finset`.
+* {forward}`TauCeti.sftTransitionMatrix` (with entries in $`R`, of $`A`): the $`0`-$`1` matrix of a
+  relation $`A`, with entries in $`R`.
+* {forward_lean}`TauCeti.sftOneSided A`: the one-sided one-step subshift of finite type of $`A`.
+* {forward_lean}`TauCeti.sftAdmissibleWords A n`: the admissible words of length $`n + 1`, as a
+  {name}`Finset`.
 
 ## Main results
 
-* `TauCeti.pathWeight_sftTransitionMatrix`: the path weight of a word for the transition matrix is
-  the indicator of its admissibility.
-* `TauCeti.sftOneSided_true`: the relation that is always true defines the full shift.
-* `TauCeti.mapsTo_shift_sftOneSided`: the shift maps `sftOneSided A` into itself.
-* `TauCeti.exists_mem_sftOneSided_of_admissible`: if every symbol has a successor, every
-  admissible word extends to a point of `sftOneSided A`.
-* `TauCeti.admissible_of_mem_wordsOf_sftOneSided`: every word read off `sftOneSided A` is
-  admissible.
-* `TauCeti.mem_wordsOf_sftOneSided`: if every symbol has a successor, the words read off
-  `sftOneSided A` are exactly the admissible words.
-* `TauCeti.exists_mem_sftOneSided_of_cycle`: an admissible path that revisits a symbol extends to
-  a point of `sftOneSided A`.
-* `TauCeti.comp_castLE_mem_wordsOf_sftOneSided_of_admissible`: for a finite alphabet and any
-  relation, the first `n + 1` symbols of an admissible word of length at least `n + 1 + card α`
-  are a word of `sftOneSided A`.
-* `TauCeti.card_sftAdmissibleWords`: the admissible words of length `n + 1` number
-  `∑ i, (M ^ n *ᵥ 1) i`.
-* `TauCeti.card_sftAdmissibleWords_le_mul_languageCount_of_mem_wordsOf`: if a window of `n + 1`
-  symbols of every admissible word of length `m + 1` is a word of `Y`, then
-  `N(m) ≤ card α ^ (m - n) * L_Y(n + 1)`.
-* `TauCeti.languageCount_sftOneSided_le`,
-  `TauCeti.card_sftAdmissibleWords_le_mul_languageCount`: `L(n + 1) ≤ N(n)` and
-  `N(n + card α) ≤ card α ^ card α * L(n + 1)` for the language counts `L` and the counts `N` of
-  admissible words.
+* {forward}`TauCeti.pathWeight_sftTransitionMatrix`: the path weight of a word for the transition
+  matrix is the indicator of its admissibility.
+* {forward}`TauCeti.sftOneSided_true`: the relation that is always true defines the full shift.
+* {forward}`TauCeti.mapsTo_shift_sftOneSided`: the shift maps
+  {forward_lean (ns := TauCeti)}`sftOneSided A` into itself.
+* {forward}`TauCeti.exists_mem_sftOneSided_of_admissible`: if every symbol has a successor, every
+  admissible word extends to a point of {forward_lean (ns := TauCeti)}`sftOneSided A`.
+* {forward}`TauCeti.admissible_of_mem_wordsOf_sftOneSided`: every word read off
+  {forward_lean (ns := TauCeti)}`sftOneSided A` is admissible.
+* {forward}`TauCeti.mem_wordsOf_sftOneSided`: if every symbol has a successor, the words read off
+  {forward_lean (ns := TauCeti)}`sftOneSided A` are exactly the admissible words.
+* {forward}`TauCeti.exists_mem_sftOneSided_of_cycle`: an admissible path that revisits a symbol
+  extends to a point of {forward_lean (ns := TauCeti)}`sftOneSided A`.
+* {forward}`TauCeti.comp_castLE_mem_wordsOf_sftOneSided_of_admissible`: for a finite alphabet and
+  any relation, the first $`n + 1` symbols of an admissible word of length at least
+  $`n + 1 + \operatorname{card} \alpha` are a word of {forward_lean (ns := TauCeti)}`sftOneSided A`.
+* {forward}`TauCeti.card_sftAdmissibleWords`: the admissible words of length $`n + 1` number
+  $`\sum_{i} (M^{n} \cdot \mathbf{1})_{i}`.
+* {forward}`TauCeti.card_sftAdmissibleWords_le_mul_languageCount_of_mem_wordsOf`: if a window of
+  $`n + 1` symbols of every admissible word of length $`m + 1` is a word of $`Y`, then
+  $`N(m) \le \operatorname{card} \alpha^{m - n} \cdot L_Y(n + 1)`.
+* {forward}`TauCeti.languageCount_sftOneSided_le`,
+  {forward}`TauCeti.card_sftAdmissibleWords_le_mul_languageCount`: $`L(n + 1) \le N(n)` and
+  $`N(n + \operatorname{card} \alpha) \le (\operatorname{card} \alpha)^{\operatorname{card} \alpha} \cdot L(n + 1)`
+  for the language counts $`L` and the counts $`N` of admissible words.
 
 ## References
 
-* D. Lind and B. Marcus, *An Introduction to Symbolic Dynamics and Coding*, Cambridge University
+* D. Lind and B. Marcus, _An Introduction to Symbolic Dynamics and Coding_, Cambridge University
   Press, 1995, §2.2 (essential graphs and the pruning of stranded vertices) and §2.3 (one-step
   shifts of finite type and their graphs).
 -/
@@ -80,8 +90,8 @@ section TransitionMatrix
 
 variable (R : Type*)
 
-/-- The `0`-`1` transition matrix of a relation `A`: its `(i, j)` entry is `1` if `A i j` holds
-and `0` otherwise. -/
+/-- The $`0`-$`1` transition matrix of a relation {lean}`A`: its $`(i, j)` entry is $`1` if
+$`A(i, j)` holds and $`0` otherwise. -/
 def sftTransitionMatrix [Zero R] [One R] (A : α → α → Bool) : Matrix α α R :=
   Matrix.of fun i j ↦ if A i j then 1 else 0
 
@@ -113,8 +123,8 @@ theorem pathWeight_sftTransitionMatrix [CommMonoidWithZero R] (A : α → α →
 
 end TransitionMatrix
 
-/-- The one-sided one-step subshift of finite type of a relation `A`: the sequences `x` with
-`A (x k) (x (k + 1))` for every `k`. -/
+/-- The one-sided one-step subshift of finite type of a relation {lean}`A`: the sequences $`x` with
+$`A(x(k), x(k + 1))` for every $`k`. -/
 def sftOneSided (A : α → α → Bool) : Set (ℕ → α) :=
   {x | ∀ k, A (x k) (x (k + 1))}
 
@@ -156,7 +166,7 @@ theorem mapsTo_shift_sftOneSided (A : α → α → Bool) :
   simpa [shift_apply, add_assoc] using hx (1 + k)
 
 /-- If every symbol has a successor, every admissible word extends to a point of
-`sftOneSided A`. -/
+{lean}`sftOneSided A`. -/
 theorem exists_mem_sftOneSided_of_admissible {A : α → α → Bool} (hrow : ∀ i, ∃ j, A i j)
     {n : ℕ} {w : Fin (n + 1) → α} (hw : ∀ k : Fin n, A (w k.castSucc) (w k.succ)) :
     ∃ x ∈ sftOneSided A, ∀ i : Fin (n + 1), x i = w i := by
@@ -177,7 +187,7 @@ theorem exists_mem_sftOneSided_of_admissible {A : α → α → Bool} (hrow : �
       Function.iterate_succ_apply']
     exact hf _
 
-/-- Every word read off `sftOneSided A` is admissible. -/
+/-- Every word read off {lean}`sftOneSided A` is admissible. -/
 theorem admissible_of_mem_wordsOf_sftOneSided {A : α → α → Bool} {n : ℕ} {w : Fin (n + 1) → α}
     (hw : w ∈ wordsOf (sftOneSided A) (n + 1)) : ∀ k : Fin n, A (w k.castSucc) (w k.succ) := by
   intro k
@@ -185,7 +195,7 @@ theorem admissible_of_mem_wordsOf_sftOneSided {A : α → α → Bool} {n : ℕ}
   rw [← hxw, ← hxw]
   simpa using mem_sftOneSided.1 hx k
 
-/-- If every symbol has a successor, the words of length `n + 1` read off `sftOneSided A` are
+/-- If every symbol has a successor, the words of length $`n + 1` read off {lean}`sftOneSided A` are
 exactly the admissible words. -/
 theorem mem_wordsOf_sftOneSided {A : α → α → Bool} (hrow : ∀ i, ∃ j, A i j) {n : ℕ}
     {w : Fin (n + 1) → α} :
@@ -193,8 +203,9 @@ theorem mem_wordsOf_sftOneSided {A : α → α → Bool} (hrow : ∀ i, ∃ j, A
   ⟨admissible_of_mem_wordsOf_sftOneSided,
     fun hw ↦ mem_wordsOf.2 (exists_mem_sftOneSided_of_admissible hrow hw)⟩
 
-/-- **Closing a cycle.** An admissible path `v 0, …, v q` that revisits a symbol, `v p = v q` with
-`p < q`, extends to a point of `sftOneSided A` by repeating the cycle `v p, …, v (q - 1)`. -/
+/-- *Closing a cycle.* An admissible path $`v 0, \ldots, v q` that revisits a symbol,
+{lean}`v p = v q` with $`p < q`, extends to a point of {lean}`sftOneSided A` by repeating the cycle
+$`v p, \ldots, v (q - 1)`. -/
 theorem exists_mem_sftOneSided_of_cycle {A : α → α → Bool} {v : ℕ → α} {p q : ℕ} (hpq : p < q)
     (hv : ∀ k < q, A (v k) (v (k + 1))) (hcyc : v p = v q) :
     ∃ x ∈ sftOneSided A, ∀ k ≤ q, x k = v k := by
@@ -221,9 +232,10 @@ theorem exists_mem_sftOneSided_of_cycle {A : α → α → Bool} {v : ℕ → α
         hper (j + 1) (by omega)]
       exact ih j (by omega)
 
-/-- **Pruning.** For a finite alphabet, the first `n + 1` symbols of an admissible word of length
-`m + 1 ≥ n + 1 + card α` form a word of `sftOneSided A`: two of the symbols in positions
-`n, …, n + card α` coincide, closing a cycle. No symbol needs a successor. -/
+/-- *Pruning.* For a finite alphabet, the first $`n + 1` symbols of an admissible word of length
+$`m + 1 \ge n + 1 + \operatorname{card} \alpha` form a word of {lean}`sftOneSided A`: two of the
+symbols in positions $`n, \ldots, n + \operatorname{card} \alpha` coincide, closing a cycle. No
+symbol needs a successor. -/
 theorem comp_castLE_mem_wordsOf_sftOneSided_of_admissible [Fintype α] {A : α → α → Bool}
     {n m : ℕ} (hnm : n + Fintype.card α ≤ m) {w : Fin (m + 1) → α}
     (hw : ∀ k : Fin m, A (w k.castSucc) (w k.succ)) :
@@ -250,8 +262,8 @@ open scoped Matrix
 
 variable [Fintype α]
 
-/-- The admissible words of length `n + 1` for a relation `A`: the words `w` with
-`A (w k) (w (k + 1))` for every `k < n`. -/
+/-- The admissible words of length $`n + 1` for a relation {lean}`A`: the words $`w` with
+$`A(w(k), w(k + 1))` for every $`k < n`. -/
 def sftAdmissibleWords (A : α → α → Bool) (n : ℕ) : Finset (Fin (n + 1) → α) :=
   Finset.univ.filter fun w ↦ ∀ k : Fin n, A (w k.castSucc) (w k.succ)
 
@@ -260,8 +272,8 @@ theorem mem_sftAdmissibleWords {A : α → α → Bool} {n : ℕ} {w : Fin (n + 
     w ∈ sftAdmissibleWords A n ↔ ∀ k : Fin n, A (w k.castSucc) (w k.succ) := by
   simp [sftAdmissibleWords]
 
-/-- The admissible words of length `n + 1` are counted by `∑ i, (M ^ n *ᵥ 1) i` for the transition
-matrix `M` of `A`. -/
+/-- The admissible words of length $`n + 1` are counted by $`\sum_{i} (M^{n} \cdot \mathbf{1})_{i}`
+for the transition matrix $`M` of {lean}`A`. -/
 theorem card_sftAdmissibleWords [DecidableEq α] {R : Type*} [CommSemiring R] (A : α → α → Bool)
     (n : ℕ) :
     ((sftAdmissibleWords A n).card : R) = ∑ i, (sftTransitionMatrix R A ^ n *ᵥ 1) i := by
@@ -269,17 +281,17 @@ theorem card_sftAdmissibleWords [DecidableEq α] {R : Type*} [CommSemiring R] (A
   push_cast
   exact Finset.sum_congr rfl fun w _ ↦ (pathWeight_sftTransitionMatrix A w).symm
 
-/-- The words of length `n + 1` read off `sftOneSided A` are at most the admissible ones. -/
+/-- The words of length $`n + 1` read off {lean}`sftOneSided A` are at most the admissible ones. -/
 theorem languageCount_sftOneSided_le (A : α → α → Bool) (n : ℕ) :
     languageCount (sftOneSided A) (n + 1) ≤ (sftAdmissibleWords A n).card := by
   rw [languageCount_def, ← ncard_coe_finset]
   refine ncard_le_ncard (fun w hw ↦ ?_) (Finset.finite_toSet _)
   simpa using admissible_of_mem_wordsOf_sftOneSided hw
 
-/-- **Counting through a window.** If, for every admissible word of length `m + 1`, its `n + 1`
-symbols in the positions `j, …, j + n` form a word of `Y`, then the admissible words of length
-`m + 1` are at most `card α ^ (m - n)` times the words of length `n + 1` of `Y`: such a word is this
-window together with its other `m - n` symbols. -/
+/-- *Counting through a window.* If, for every admissible word of length $`m + 1`, its $`n + 1`
+symbols in the positions $`j, \ldots, j + n` form a word of {lean}`Y`, then the admissible words of
+length $`m + 1` are at most $`\operatorname{card} \alpha^{m - n}` times the words of length $`n + 1`
+of {lean}`Y`: such a word is this window together with its other $`m - n` symbols. -/
 theorem card_sftAdmissibleWords_le_mul_languageCount_of_mem_wordsOf {A : α → α → Bool}
     {Y : Set (ℕ → α)} {n j m : ℕ} (hm : j + n ≤ m)
     (hY : ∀ w ∈ sftAdmissibleWords A m,
@@ -303,9 +315,10 @@ theorem card_sftAdmissibleWords_le_mul_languageCount_of_mem_wordsOf {A : α → 
   exact ncard_le_ncard_of_injOn f (fun w hw ↦ ⟨mem_univ _, hY w hw⟩) hf.injOn
     ((toFinite _).prod (toFinite _))
 
-/-- **Pruning, counting form.** The admissible words of length `n + card α + 1` are at most
-`card α ^ card α` times the words of length `n + 1` read off `sftOneSided A`: such a word is its
-last `card α` symbols together with its prefix of length `n + 1`, a word of `sftOneSided A`. -/
+/-- *Pruning, counting form.* The admissible words of length $`n + \operatorname{card} \alpha + 1`
+are at most $`(\operatorname{card} \alpha)^{\operatorname{card} \alpha}` times the words of length
+$`n + 1` read off {lean}`sftOneSided A`: such a word is its last $`\operatorname{card} \alpha`
+symbols together with its prefix of length $`n + 1`, a word of {lean}`sftOneSided A`. -/
 theorem card_sftAdmissibleWords_le_mul_languageCount (A : α → α → Bool) (n : ℕ) :
     (sftAdmissibleWords A (n + Fintype.card α)).card ≤
       Fintype.card α ^ Fintype.card α * languageCount (sftOneSided A) (n + 1) := by

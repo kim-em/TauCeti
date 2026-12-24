@@ -10,27 +10,32 @@ import Mathlib.Algebra.Module.Submodule.Map
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.Semiconj
 import TauCeti.Geometry.Manifold.Riemannian.DerivativeBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of hyperbolic sets
 
-A `C¹` diffeomorphism `h` conjugating two `C¹` diffeomorphisms carries hyperbolic splittings and
-compact hyperbolic sets of one to those of the other.
+A $`C^1` diffeomorphism $`h` conjugating two $`C^1` diffeomorphisms carries hyperbolic splittings
+and compact hyperbolic sets of one to those of the other.
 
 ## Main definitions
 
-* `TauCeti.HyperbolicSplitting.map`: the image of a hyperbolic splitting of `f` over `Λ` under a
-  conjugacy `h` from `f` to `g`, a hyperbolic splitting of `g` over `h '' Λ`. Its stable and
-  unstable subspaces are the images under `Dh` (`TauCeti.HyperbolicSplitting.stable_map`,
-  `TauCeti.HyperbolicSplitting.unstable_map`), equivalently the preimages under `D(h⁻¹)` at an
-  arbitrary point of `h '' Λ` (`TauCeti.HyperbolicSplitting.stable_map_eq_comap`,
-  `TauCeti.HyperbolicSplitting.unstable_map_eq_comap`), its rate is unchanged, and its constant is
-  scaled by bounds for `‖Dh‖` on `Λ` and `‖D(h⁻¹)‖` on `h '' Λ`.
+* {forward}`TauCeti.HyperbolicSplitting.map`: the image of a hyperbolic splitting of $`f` over
+  $`\Lambda` under a conjugacy $`h` from $`f` to $`g`, a hyperbolic splitting of $`g` over
+  $`h '' \Lambda`. Its stable and unstable subspaces are the images under $`Dh`
+  ({forward}`TauCeti.HyperbolicSplitting.stable_map`,
+  {forward}`TauCeti.HyperbolicSplitting.unstable_map`), equivalently the preimages under
+  $`D(h^{-1})` at an arbitrary point of $`h '' \Lambda`
+  ({forward}`TauCeti.HyperbolicSplitting.stable_map_eq_comap`,
+  {forward}`TauCeti.HyperbolicSplitting.unstable_map_eq_comap`), its rate is unchanged, and its
+  constant is scaled by bounds for $`\|Dh\|` on $`\Lambda` and $`\|D(h^{-1})\|` on $`h '' \Lambda`.
 
 ## Main results
 
-* `TauCeti.IsHyperbolicSet.image_of_semiconj`: the image of a hyperbolic set under a conjugacy is
-  a hyperbolic set of the conjugate map.
+* {forward}`TauCeti.IsHyperbolicSet.image_of_semiconj`: the image of a hyperbolic set under a
+  conjugacy is a hyperbolic set of the conjugate map.
 -/
 
 public section
@@ -48,8 +53,10 @@ variable {E F H G M N : Type*}
   {h : M ≃ₘ^1⟮I, J⟯ N} {Λ : Set M}
 
 open scoped Classical in
-/-- A conjugacy sends a tangent subspace family on a set to its derivative image over the image
-set: the pushforward `Diffeomorph.pushTangentSubspace` of the family extended by `⊥` off `Λ`. -/
+/-- A conjugacy sends a tangent subspace family on a set to its derivative image over the image set:
+the pushforward {name}`Diffeomorph.pushTangentSubspace` of the family extended by $`\bot` off
+{lean}`Λ`.
+-/
 private noncomputable def pushSubspace
     (h : M ≃ₘ^1⟮I, J⟯ N) (V : ∀ x : Λ, Submodule ℝ (TangentSpace I (x : M)))
     (y : h '' Λ) : Submodule ℝ (TangentSpace J (y : N)) :=
@@ -61,8 +68,8 @@ private theorem pushSubspace_apply_image
       (V ⟨x, hx⟩).map (mfderiv I J h x).toLinearMap :=
   (h.pushTangentSubspace_apply_image _ x).trans (by simp only [hx, ↓reduceDIte])
 
-/-- At an arbitrary point `y` of the image set, the pushed subspace is the preimage of the subspace
-at `h⁻¹ y` under `D(h⁻¹)_y`. -/
+/-- At an arbitrary point {lean}`y` of the image set, the pushed subspace is the preimage of the
+subspace at $`h^{-1} y` under $`D(h^{-1})_y`. -/
 private theorem pushSubspace_eq_comap
     (V : ∀ x : Λ, Submodule ℝ (TangentSpace I (x : M))) (y : h '' Λ) :
     pushSubspace h V y =
@@ -113,10 +120,11 @@ namespace HyperbolicSplitting
 
 variable {f : M ≃ₘ^1⟮I, I⟯ M} {g : N ≃ₘ^1⟮J, J⟯ N} {A B : ℝ}
 
-/-- The image of a hyperbolic splitting of `f` over `Λ` under a `C¹` diffeomorphism `h`
-conjugating `f` to `g`, a hyperbolic splitting of `g` over `h '' Λ`. Its subspaces are the images
-under `Dh`, the rate is unchanged, and the constant `C` becomes `A * C * B` for bounds `A` and `B`
-on `‖Dh‖` over `Λ` and on `‖D(h⁻¹)‖` over `h '' Λ`. -/
+/-- The image of a hyperbolic splitting of {lean}`f` over {lean}`Λ` under a $`C^1` diffeomorphism
+{lean}`h` conjugating {lean}`f` to {lean}`g`, a hyperbolic splitting of {lean}`g` over
+$`h '' \Lambda`. Its subspaces are the images under $`Dh`, the rate is unchanged, and the constant
+{name}`C` becomes $`A \cdot C \cdot B` for bounds {lean}`A` and {lean}`B` on $`\|Dh\|` over
+{lean}`Λ` and on $`\|D(h^{-1})\|` over $`h '' \Lambda`. -/
 noncomputable def map (S : HyperbolicSplitting I f Λ) (h : M ≃ₘ^1⟮I, J⟯ N) (hc : Semiconj h f g)
     (himage : ⇑f '' Λ = Λ) (hA : 0 < A) (hB : 0 < B)
     (hAB : ∀ x ∈ Λ, ‖mfderiv I J h x‖ ≤ A) (hBA : ∀ y ∈ h '' Λ, ‖mfderiv J I h.symm y‖ ≤ B) :
@@ -160,32 +168,34 @@ theorem C_map : (S.map h hc himage hA hB hAB hBA).C = A * S.C * B := by
 theorem rate_map : (S.map h hc himage hA hB hAB hBA).rate = S.rate := by
   unfold map; rfl
 
-/-- The stable subspace of `S.map h hc himage hA hB hAB hBA` at `h x` is the image of the stable
-subspace of `S` at `x` under `Dh_x`. -/
+/-- The stable subspace of {lean}`S.map h hc himage hA hB hAB hBA` at {lean}`h x` is the image of
+the stable subspace of {lean}`S` at {lean}`x` under $`Dh_x`. -/
 @[simp]
 theorem stable_map {x : M} (hx : x ∈ Λ) :
     (S.map h hc himage hA hB hAB hBA).stable ⟨h x, mem_image_of_mem h hx⟩ =
       (S.stable ⟨x, hx⟩).map (mfderiv I J h x).toLinearMap := by
   unfold map; exact pushSubspace_apply_image _ hx
 
-/-- The unstable subspace of `S.map h hc himage hA hB hAB hBA` at `h x` is the image of the
-unstable subspace of `S` at `x` under `Dh_x`. -/
+/-- The unstable subspace of {lean}`S.map h hc himage hA hB hAB hBA` at {lean}`h x` is the image of
+the unstable subspace of {lean}`S` at {lean}`x` under $`Dh_x`. -/
 @[simp]
 theorem unstable_map {x : M} (hx : x ∈ Λ) :
     (S.map h hc himage hA hB hAB hBA).unstable ⟨h x, mem_image_of_mem h hx⟩ =
       (S.unstable ⟨x, hx⟩).map (mfderiv I J h x).toLinearMap := by
   unfold map; exact pushSubspace_apply_image _ hx
 
-/-- The stable subspace of `S.map h hc himage hA hB hAB hBA` at an arbitrary point `y` of `h '' Λ`
-is the preimage of the stable subspace of `S` at `h⁻¹ y` under `D(h⁻¹)_y`. -/
+/-- The stable subspace of {lean}`S.map h hc himage hA hB hAB hBA` at an arbitrary point {lean}`y`
+of $`h '' \Lambda` is the preimage of the stable subspace of {lean}`S` at $`h^{-1} y` under
+$`D(h^{-1})_y`. -/
 theorem stable_map_eq_comap (y : h '' Λ) :
     (S.map h hc himage hA hB hAB hBA).stable y =
       (S.stable ⟨h.symm y, mem_image_equiv.mp y.property⟩).comap
         (mfderiv J I h.symm y).toLinearMap := by
   unfold map; exact pushSubspace_eq_comap _ y
 
-/-- The unstable subspace of `S.map h hc himage hA hB hAB hBA` at an arbitrary point `y` of
-`h '' Λ` is the preimage of the unstable subspace of `S` at `h⁻¹ y` under `D(h⁻¹)_y`. -/
+/-- The unstable subspace of {lean}`S.map h hc himage hA hB hAB hBA` at an arbitrary point {lean}`y`
+of $`h '' \Lambda` is the preimage of the unstable subspace of {lean}`S` at $`h^{-1} y` under
+$`D(h^{-1})_y`. -/
 theorem unstable_map_eq_comap (y : h '' Λ) :
     (S.map h hc himage hA hB hAB hBA).unstable y =
       (S.unstable ⟨h.symm y, mem_image_equiv.mp y.property⟩).comap
@@ -202,9 +212,9 @@ variable [IsManifold I 1 M] [IsManifold J 1 N]
   [RiemannianBundle (TangentSpace I : M → Type _)]
   [RiemannianBundle (TangentSpace J : N → Type _)]
 
-/-- Conjugate `C¹` diffeomorphisms have conjugate hyperbolic sets, for any continuous Riemannian
-metric on the target. See `TauCeti.HyperbolicSplitting.map` for the image of a splitting, with its
-subspaces and constants. -/
+/-- Conjugate $`C^1` diffeomorphisms have conjugate hyperbolic sets, for any continuous Riemannian
+metric on the target. See {name}`TauCeti.HyperbolicSplitting.map` for the image of a splitting, with
+its subspaces and constants. -/
 theorem IsHyperbolicSet.image_of_semiconj
     [IsContinuousRiemannianBundle F (TangentSpace J : N → Type _)]
     {f : M ≃ₘ^1⟮I, I⟯ M} {g : N ≃ₘ^1⟮J, J⟯ N}

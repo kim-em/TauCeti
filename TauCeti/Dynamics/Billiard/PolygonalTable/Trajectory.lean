@@ -10,29 +10,34 @@ public import TauCeti.Dynamics.Billiard.PolygonalTable.HalfDisc
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Topology.Frontier
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Billiard trajectories in a polygonal table
 
-A state `(x, v)` of a polygonal table `P`, with position `x ∈ ℂ` and direction `v ∈ Circle`,
-*points inward* when `x + t v` lies in the interior of `P` for all small `t > 0`
-(`TauCeti.PolygonalTable.PointsInward`). This holds for every direction at an interior point, and
-at a point of the relative interior of a side `S` for exactly one of `v` and `σ_S v` when `v` is
-not parallel to `S`; a direction parallel to `S` never points inward there.
+A state $`(x, v)` of a polygonal table $`P`, with position $`x \in \mathbb{C}` and direction $`v` in
+{name}`Circle`, _points inward_ when $`x + t v` lies in the interior of $`P` for all small $`t > 0`
+({forward}`TauCeti.PolygonalTable.PointsInward`). This holds for every direction at an interior
+point, and at a point of the relative interior of a side $`S` for exactly one of $`v` and
+$`\sigma_S v` when $`v` is not parallel to $`S`; a direction parallel to $`S` never points inward
+there.
 
-From an inward state the trajectory moves in a straight line at unit speed through the interior
-of `P` for the free flight time `τ(x, v) > 0` (`TauCeti.PolygonalTable.flightTime`), and then hits
-the frontier at `y = x + τ v`. If `y` is not a vertex, it lies in the relative interior of exactly
-one side `S`, the direction `v` points out of `P` there, and the reflected direction `σ_S v` points
-inward again, so the trajectory continues from `(y, σ_S v)`; the two states agree in the phase
-space `Z_P`. Iterating gives the collision states `TauCeti.PolygonalTable.collisionState` and the
-collision times `TauCeti.PolygonalTable.collisionTime` of the trajectory. This construction models
-the billiard only until a collision point is a vertex: there `TauCeti.PolygonalTable.reflectAt`
+From an inward state the trajectory moves in a straight line at unit speed through the interior of
+$`P` for the free flight time $`\tau(x, v) > 0` ({forward}`TauCeti.PolygonalTable.flightTime`), and
+then hits the frontier at $`y = x + \tau v`. If $`y` is not a vertex, it lies in the relative
+interior of exactly one side $`S`, the direction $`v` points out of $`P` there, and the reflected
+direction $`\sigma_S v` points inward again, so the trajectory continues from $`(y, \sigma_S v)`;
+the two states agree in the phase space $`Z_P`. Iterating gives the collision states
+{forward}`TauCeti.PolygonalTable.collisionState` and the collision times
+{forward}`TauCeti.PolygonalTable.collisionTime` of the trajectory. This construction models the
+billiard only until a collision point is a vertex: there {forward}`TauCeti.PolygonalTable.reflectAt`
 keeps the direction, and the later collision data has no billiard meaning.
 
-**Accumulation at a vertex.** If the trajectory never reaches a vertex and its collision times
+*Accumulation at a vertex.* If the trajectory never reaches a vertex and its collision times
 stay bounded, then its collision points converge to a vertex of the table
-(`TauCeti.PolygonalTable.PointsInward.exists_mem_vertexSet_tendsto_collisionState`). Hence
+({forward}`TauCeti.PolygonalTable.PointsInward.exists_mem_vertexSet_tendsto_collisionState`). Hence
 infinitely many reflections in bounded time can happen only on the way into a vertex. Route: the
 collision points form a Cauchy sequence, since consecutive ones are at distance the free flight
 time; near a point of the relative interior of a side the frontier lies in that side, and two
@@ -41,40 +46,42 @@ which runs through the interior, to lie on the side.
 
 ## Main definitions
 
-* `TauCeti.PolygonalTable.PointsInward`: the state `(x, v)` points into the interior.
-* `TauCeti.PolygonalTable.flightTime`: the free flight time to the frontier.
-* `TauCeti.PolygonalTable.hitPoint`: the point where the trajectory hits the frontier.
-* `TauCeti.PolygonalTable.reflectAt`: the direction after the reflection at a point of the frontier.
-* `TauCeti.PolygonalTable.bounce`: the state after the next reflection.
-* `TauCeti.PolygonalTable.collisionState`, `TauCeti.PolygonalTable.collisionTime`: the `n`-th
-  collision state and its time.
-* `TauCeti.PolygonalTable.reflectionCount`, `TauCeti.PolygonalTable.trajectory`: the number of
-  reflections up to time `t`, and the state at time `t`.
+* {forward}`TauCeti.PolygonalTable.PointsInward`: the state $`(x, v)` points into the interior.
+* {forward}`TauCeti.PolygonalTable.flightTime`: the free flight time to the frontier.
+* {forward}`TauCeti.PolygonalTable.hitPoint`: the point where the trajectory hits the frontier.
+* {forward}`TauCeti.PolygonalTable.reflectAt`: the direction after the reflection at a point of the
+  frontier.
+* {forward}`TauCeti.PolygonalTable.bounce`: the state after the next reflection.
+* {forward}`TauCeti.PolygonalTable.collisionState`, {forward}`TauCeti.PolygonalTable.collisionTime`:
+  the $`n`-th collision state and its time.
+* {forward}`TauCeti.PolygonalTable.reflectionCount`, {forward}`TauCeti.PolygonalTable.trajectory`:
+  the number of reflections up to time $`t`, and the state at time $`t`.
 
 ## Main results
 
-* `TauCeti.PolygonalTable.PointsInward.flightTime_pos`,
-  `TauCeti.PolygonalTable.PointsInward.hitPoint_mem_frontier`,
-  `TauCeti.PolygonalTable.PointsInward.add_mul_mem_interior`: the free flight.
-* `TauCeti.PolygonalTable.PointsInward.im_conj_direction_mul_ne_zero`,
-  `TauCeti.PolygonalTable.PointsInward.pointsInward_directionReflection`: at a hit point in the
-  relative interior of a side, the incoming direction is not parallel to the side and the reflected
-  direction points inward.
-* `TauCeti.PolygonalTable.PointsInward.eventually_add_mul_notMem_carrier`: there the incoming
-  direction points out of the table.
-* `TauCeti.PolygonalTable.PointsInward.pointsInward_collisionState`: the collision states point
-  inward until the trajectory reaches a vertex.
-* `TauCeti.PolygonalTable.trajectory_eq`,
-  `TauCeti.PolygonalTable.PointsInward.trajectory_mem_interior`,
-  `TauCeti.PolygonalTable.tendsto_trajectory_collisionTime_succ`: between collisions the trajectory
-  is a straight line at unit speed through the interior, reaching the next collision point.
-* `TauCeti.PolygonalTable.PointsInward.exists_mem_vertexSet_tendsto_collisionState`: infinitely many
-  reflections in bounded time accumulate at a vertex.
+* {forward}`TauCeti.PolygonalTable.PointsInward.flightTime_pos`,
+  {forward}`TauCeti.PolygonalTable.PointsInward.hitPoint_mem_frontier`,
+  {forward}`TauCeti.PolygonalTable.PointsInward.add_mul_mem_interior`: the free flight.
+* {forward}`TauCeti.PolygonalTable.PointsInward.im_conj_direction_mul_ne_zero`,
+  {forward}`TauCeti.PolygonalTable.PointsInward.pointsInward_directionReflection`: at a hit point in
+  the relative interior of a side, the incoming direction is not parallel to the side and the
+  reflected direction points inward.
+* {forward}`TauCeti.PolygonalTable.PointsInward.eventually_add_mul_notMem_carrier`: there the
+  incoming direction points out of the table.
+* {forward}`TauCeti.PolygonalTable.PointsInward.pointsInward_collisionState`: the collision states
+  point inward until the trajectory reaches a vertex.
+* {forward}`TauCeti.PolygonalTable.trajectory_eq`,
+  {forward}`TauCeti.PolygonalTable.PointsInward.trajectory_mem_interior`,
+  {forward}`TauCeti.PolygonalTable.tendsto_trajectory_collisionTime_succ`: between collisions the
+  trajectory is a straight line at unit speed through the interior, reaching the next collision
+  point.
+* {forward}`TauCeti.PolygonalTable.PointsInward.exists_mem_vertexSet_tendsto_collisionState`:
+  infinitely many reflections in bounded time accumulate at a vertex.
 
 ## References
 
-* S. Tabachnikov, *Geometry and Billiards*, Chapter 7.
-* N. Chernov, R. Markarian, *Chaotic Billiards*, Mathematical Surveys and Monographs 127, AMS
+* S. Tabachnikov, _Geometry and Billiards_, Chapter 7.
+* N. Chernov, R. Markarian, _Chaotic Billiards_, Mathematical Surveys and Monographs 127, AMS
   (2006), Chapter 2.
 -/
 
@@ -88,54 +95,56 @@ namespace PolygonalTable
 
 variable (T : PolygonalTable)
 
-/-- The state `(x, v)` **points inward**: `x + t v` lies in the interior of the table for all
-small `t > 0`. -/
+/-- The state $`(x, v)` *points inward*: $`x + t v` lies in the interior of the table for all
+small $`t > 0`. -/
 def PointsInward (x : ℂ) (v : Circle) : Prop :=
   ∀ᶠ t : ℝ in 𝓝[>] 0, x + (t : ℂ) * v ∈ interior T.carrier
 
-/-- The **free flight time** of the state `(x, v)`: the infimum of the times `t > 0` at which
-`x + t v` lies in the frontier of the table. For an inward state it is positive and attained
-(`TauCeti.PolygonalTable.PointsInward.flightTime_pos`,
-`TauCeti.PolygonalTable.PointsInward.hitPoint_mem_frontier`); it is `0` when there is no such
-time. -/
+/-- The *free flight time* of the state $`(x, v)`: the infimum of the times $`t > 0` at which
+$`x + t v` lies in the frontier of the table. For an inward state it is positive and attained
+({forward}`TauCeti.PolygonalTable.PointsInward.flightTime_pos`,
+{forward}`TauCeti.PolygonalTable.PointsInward.hitPoint_mem_frontier`); it is $`0` when there is no
+such time. -/
 noncomputable def flightTime (x : ℂ) (v : Circle) : ℝ :=
   sInf {t : ℝ | 0 < t ∧ x + t * (v : ℂ) ∈ frontier T.carrier}
 
-/-- The point `x + τ v` where the straight trajectory of `(x, v)` hits the frontier. -/
+/-- The point $`x + \tau v` where the straight trajectory of $`(x, v)` hits the frontier. -/
 noncomputable def hitPoint (x : ℂ) (v : Circle) : ℂ :=
   x + T.flightTime x v * (v : ℂ)
 
 open scoped Classical in
-/-- The direction after the reflection at `y`: `σ_S v` when `y` lies in the relative interior of a
-side `S`, and `v` otherwise. -/
+/-- The direction after the reflection at {lean}`y`: $`\sigma_S v` when {lean}`y` lies in the
+relative interior of a side $`S`, and {lean}`v` otherwise. -/
 noncomputable def reflectAt (y : ℂ) (v : Circle) : Circle :=
   if h : ∃ s : T.Side, y ∈ T.sideInterior s then
     Billiard.directionReflection h.choose.direction v
   else v
 
-/-- The state after the next reflection: the hit point of `(x, v)` with the reflected direction. -/
+/-- The state after the next reflection: the hit point of $`(x, v)` with the reflected direction. -/
 noncomputable def bounce (q : ℂ × Circle) : ℂ × Circle :=
   (T.hitPoint q.1 q.2, T.reflectAt (T.hitPoint q.1 q.2) q.2)
 
-/-- The `n`-th **collision state** of the trajectory of `q`: the state after `n` reflections. -/
+/-- The {lean}`n`-th *collision state* of the trajectory of {lean}`q`: the state after {lean}`n`
+reflections. -/
 noncomputable def collisionState (q : ℂ × Circle) (n : ℕ) : ℂ × Circle :=
   T.bounce^[n] q
 
-/-- The `n`-th **collision time** of the trajectory of `q`: the sum of the first `n` free flight
-times. -/
+/-- The {lean}`n`-th *collision time* of the trajectory of {lean}`q`: the sum of the first {lean}`n`
+free flight times. -/
 noncomputable def collisionTime (q : ℂ × Circle) (n : ℕ) : ℝ :=
   ∑ k ∈ Finset.range n, T.flightTime (T.collisionState q k).1 (T.collisionState q k).2
 
-/-- The number of reflections of the trajectory of `q` up to time `t`: the largest `n` with
-`collisionTime q n ≤ t`. This is meaningful only for `0 ≤ t` below the supremum of the collision
-times, where such a largest `n` exists; otherwise the value is the junk value `0`. -/
+/-- The number of reflections of the trajectory of {lean}`q` up to time {lean}`t`: the largest $`n`
+with {forward_lean}`collisionTime q n ≤ t`. This is meaningful only for $`0 \le t` below the
+supremum of the collision times, where such a largest $`n` exists; otherwise the value is the junk
+value $`0`. -/
 noncomputable def reflectionCount (q : ℂ × Circle) (t : ℝ) : ℕ :=
   sSup {n | T.collisionTime q n ≤ t}
 
-/-- The **trajectory** of `q` at time `t ≥ 0`: after the last reflection before `t`, at the
-collision state `(y_n, v_n)` and time `T_n`, the state `(y_n + (t − T_n) v_n, v_n)`. It is the
-billiard trajectory for an inward initial state (`PointsInward q.1 q.2`) and `0 ≤ t` below the
-supremum of the collision times, as long as no collision point is a vertex. -/
+/-- The *trajectory* of {lean}`q` at time $`t \ge 0`: after the last reflection before {lean}`t`, at
+the collision state $`(y_n, v_n)` and time $`T_n`, the state $`(y_n + (t - T_n) v_n, v_n)`. It is
+the billiard trajectory for an inward initial state ({lean}`T.PointsInward q.1 q.2`) and $`0 \le t`
+below the supremum of the collision times, as long as no collision point is a vertex. -/
 noncomputable def trajectory (q : ℂ × Circle) (t : ℝ) : ℂ × Circle :=
   ((T.collisionState q (T.reflectionCount q t)).1 +
       ((t - T.collisionTime q (T.reflectionCount q t) : ℝ) : ℂ) *
@@ -232,7 +241,7 @@ theorem monotone_collisionTime (q : ℂ × Circle) : Monotone (T.collisionTime q
     rw [collisionTime_succ]
     linarith [flightTime_nonneg (T := T) (T.collisionState q n).1 (T.collisionState q n).2]
 
-/-- Between the `n`-th and the `(n+1)`-st collision times the trajectory has made `n`
+/-- Between the {lean}`n`-th and the $`(n+1)`-st collision times the trajectory has made {lean}`n`
 reflections. -/
 theorem reflectionCount_eq {q : ℂ × Circle} {n : ℕ} {t : ℝ}
     (ht : t ∈ Ico (T.collisionTime q n) (T.collisionTime q (n + 1))) :
@@ -241,8 +250,8 @@ theorem reflectionCount_eq {q : ℂ × Circle} {n : ℕ} {t : ℝ}
   by_contra! hnm
   exact (lt_of_lt_of_le ht.2 (monotone_collisionTime q hnm)).not_ge hm
 
-/-- **Between two collisions the trajectory moves in a straight line at unit speed with constant
-direction.** -/
+/-- *Between two collisions the trajectory moves in a straight line at unit speed with constant
+direction.* -/
 theorem trajectory_eq {q : ℂ × Circle} {n : ℕ} {t : ℝ}
     (ht : t ∈ Ico (T.collisionTime q n) (T.collisionTime q (n + 1))) :
     T.trajectory q t = ((T.collisionState q n).1 +
@@ -267,7 +276,7 @@ theorem PointsInward.mem_carrier {x : ℂ} {v : Circle} (h : T.PointsInward x v)
       nhdsWithin_le_nhds
   exact T.isClosed_carrier.mem_of_tendsto hT (h.mono fun _ ht => interior_subset ht)
 
-/-- An inward state has an initial interval of times `(0, δ)` spent in the interior. -/
+/-- An inward state has an initial interval of times $`(0, \delta)` spent in the interior. -/
 theorem PointsInward.exists_Ioo {x : ℂ} {v : Circle} (h : T.PointsInward x v) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Ioo 0 δ, x + t * (v : ℂ) ∈ interior T.carrier := by
   obtain ⟨δ, hδ, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 h
@@ -326,12 +335,12 @@ theorem PointsInward.flightTime_pos_and_hitPoint_mem_frontier {x : ℂ} {v : Cir
   rw [← hS] at hmem
   exact hmem
 
-/-- **The free flight time of an inward state is positive.** -/
+/-- *The free flight time of an inward state is positive.* -/
 theorem PointsInward.flightTime_pos {x : ℂ} {v : Circle} (h : T.PointsInward x v) :
     0 < T.flightTime x v :=
   h.flightTime_pos_and_hitPoint_mem_frontier.1
 
-/-- **The straight trajectory of an inward state hits the frontier at its free flight time.** -/
+/-- *The straight trajectory of an inward state hits the frontier at its free flight time.* -/
 theorem PointsInward.hitPoint_mem_frontier {x : ℂ} {v : Circle} (h : T.PointsInward x v) :
     T.hitPoint x v ∈ frontier T.carrier :=
   h.flightTime_pos_and_hitPoint_mem_frontier.2
@@ -344,8 +353,8 @@ theorem add_mul_notMem_frontier_of_mem_Ioo {x : ℂ} {v : Circle} {t : ℝ}
     csInf_le ⟨0, fun s (hs : 0 < s ∧ _) => hs.1.le⟩ (show 0 < t ∧ _ from ⟨ht.1, hf⟩)
   exact hle.not_gt ht.2
 
-/-- **Before its free flight time, the straight trajectory of an inward state runs through the
-interior of the table.** -/
+/-- *Before its free flight time, the straight trajectory of an inward state runs through the
+interior of the table.* -/
 theorem PointsInward.add_mul_mem_interior {x : ℂ} {v : Circle} (h : T.PointsInward x v)
     {t : ℝ} (ht : t ∈ Ioo 0 (T.flightTime x v)) : x + t * (v : ℂ) ∈ interior T.carrier := by
   obtain ⟨δ, hδ, hint⟩ := h.exists_Ioo
@@ -369,7 +378,7 @@ theorem PointsInward.add_mul_mem_interior {x : ℂ} {v : Circle} (h : T.PointsIn
 
 /-- At a point of the relative interior of a side, a direction points inward exactly when the
 table lies on its side of the line through the side: in a half-disc about the point,
-`ε · Im (conj d · v) > 0`. -/
+$`\varepsilon \cdot \operatorname{Im}(\operatorname{conj}(d) \cdot v) > 0`. -/
 theorem pointsInward_iff_of_halfDisc {s : T.Side} {y : ℂ} {r ε : ℝ} (hr : 0 < r)
     (hball : ∀ z ∈ ball y r, z ∈ interior T.carrier ↔ 0 < ε * sideHeight s y z) (v : Circle) :
     T.PointsInward y v ↔ 0 < ε * (conj (s.direction : ℂ) * (v : ℂ)).im := by
@@ -397,8 +406,8 @@ theorem not_pointsInward_of_mem_sideInterior {s : T.Side} {y : ℂ} (hy : y ∈ 
   rw [pointsInward_iff_of_halfDisc hr (fun z hz => (hball z hz).1), hv, mul_zero]
   exact lt_irrefl 0
 
-/-- **At a point of the relative interior of a side `S`, of a direction `v` not parallel to `S`
-and its reflection `σ_S v`, exactly one points inward.** -/
+/-- *At a point of the relative interior of a side $`S`, of a direction {lean}`v` not parallel to
+$`S` and its reflection $`\sigma_S v`, exactly one points inward.* -/
 theorem pointsInward_iff_not_pointsInward_directionReflection {s : T.Side} {y : ℂ}
     (hy : y ∈ T.sideInterior s) {v : Circle} (hv : (conj (s.direction : ℂ) * (v : ℂ)).im ≠ 0) :
     T.PointsInward y v ↔ ¬ T.PointsInward y (Billiard.directionReflection s.direction v) := by
@@ -409,8 +418,9 @@ theorem pointsInward_iff_not_pointsInward_directionReflection {s : T.Side} {y : 
   have hε0 : ε ≠ 0 := by rcases hε with rfl | rfl <;> norm_num
   exact ⟨le_of_lt, fun h => lt_of_le_of_ne h (mul_ne_zero hε0 hv).symm⟩
 
-/-- The incoming direction at the hit point lies strictly on the outer side of the line through
-the side hit: in a half-disc about the hit point, `ε · Im (conj d · v) < 0`. -/
+/-- The incoming direction at the hit point lies strictly on the outer side of the line through the
+side hit: in a half-disc about the hit point,
+$`\varepsilon \cdot \operatorname{Im}(\operatorname{conj}(d) \cdot v) < 0`. -/
 theorem PointsInward.mul_im_neg_of_halfDisc {x : ℂ} {v : Circle} (h : T.PointsInward x v)
     {s : T.Side} {r ε : ℝ} (hr : 0 < r)
     (hball : ∀ z ∈ ball (T.hitPoint x v) r, z ∈ interior T.carrier →
@@ -434,8 +444,8 @@ theorem PointsInward.mul_im_neg_of_halfDisc {x : ℂ} {v : Circle} (h : T.Points
   rw [sideHeight_add_mul, sideHeight_self, zero_add] at this
   nlinarith
 
-/-- **At a hit point in the relative interior of a side, the incoming direction points out of the
-table.** -/
+/-- *At a hit point in the relative interior of a side, the incoming direction points out of the
+table.* -/
 theorem PointsInward.eventually_add_mul_notMem_carrier {x : ℂ} {v : Circle}
     (h : T.PointsInward x v) {s : T.Side} (hy : T.hitPoint x v ∈ T.sideInterior s) :
     ∀ᶠ t : ℝ in 𝓝[>] 0, T.hitPoint x v + (t : ℂ) * v ∉ T.carrier := by
@@ -447,8 +457,8 @@ theorem PointsInward.eventually_add_mul_notMem_carrier {x : ℂ} {v : Circle}
   rw [(hball _ hmem).2, sideHeight_add_mul, sideHeight_self, zero_add, not_le]
   nlinarith [ht.1]
 
-/-- At a hit point in the relative interior of a side `S`, the incoming direction is not parallel
-to `S`. -/
+/-- At a hit point in the relative interior of a side $`S`, the incoming direction is not parallel
+to $`S`. -/
 theorem PointsInward.im_conj_direction_mul_ne_zero {x : ℂ} {v : Circle}
     (h : T.PointsInward x v) {s : T.Side} (hy : T.hitPoint x v ∈ T.sideInterior s) :
     (conj (s.direction : ℂ) * (v : ℂ)).im ≠ 0 := by
@@ -456,8 +466,8 @@ theorem PointsInward.im_conj_direction_mul_ne_zero {x : ℂ} {v : Circle}
   have hneg := h.mul_im_neg_of_halfDisc hr fun z hz => (hball z hz).1.1
   exact fun h0 => by simp [h0] at hneg
 
-/-- **The reflection law.** At a hit point in the relative interior of a side `S`, the reflected
-direction `σ_S v` points into the table. -/
+/-- *The reflection law.* At a hit point in the relative interior of a side $`S`, the reflected
+direction $`\sigma_S v` points into the table. -/
 theorem PointsInward.pointsInward_directionReflection {x : ℂ} {v : Circle}
     (h : T.PointsInward x v) {s : T.Side} (hy : T.hitPoint x v ∈ T.sideInterior s) :
     T.PointsInward (T.hitPoint x v) (Billiard.directionReflection s.direction v) := by
@@ -476,7 +486,7 @@ theorem PointsInward.bounce {q : ℂ × Circle} (h : T.PointsInward q.1 q.2)
 
 /-! ### Collision sequences -/
 
-/-- **Until the trajectory reaches a vertex, its collision states point inward.** -/
+/-- *Until the trajectory reaches a vertex, its collision states point inward.* -/
 theorem PointsInward.pointsInward_collisionState {q : ℂ × Circle} (h : T.PointsInward q.1 q.2)
     {n : ℕ} (hv : ∀ k < n, (T.collisionState q (k + 1)).1 ∉ T.vertexSet) :
     T.PointsInward (T.collisionState q n).1 (T.collisionState q n).2 := by
@@ -510,7 +520,7 @@ theorem PointsInward.strictMono_collisionTime {q : ℂ × Circle} (h : T.PointsI
     StrictMono (T.collisionTime q) :=
   strictMono_nat_of_lt_succ fun _ => h.collisionTime_lt_succ fun k _ => hv k
 
-/-- **Accumulation at a vertex.** If the trajectory of an inward state never reaches a vertex and
+/-- *Accumulation at a vertex.* If the trajectory of an inward state never reaches a vertex and
 its collision times are bounded, then its collision points converge to a vertex of the table. So
 infinitely many reflections in bounded time can happen only on the way into a vertex. -/
 theorem PointsInward.exists_mem_vertexSet_tendsto_collisionState {q : ℂ × Circle}
@@ -564,7 +574,7 @@ theorem trajectory_collisionTime {q : ℂ × Circle} {n : ℕ}
     T.trajectory q (T.collisionTime q n) = T.collisionState q n := by
   simp [trajectory_eq ⟨le_rfl, hn⟩]
 
-/-- **Between two collisions an inward trajectory runs through the interior of the table.** -/
+/-- *Between two collisions an inward trajectory runs through the interior of the table.* -/
 theorem PointsInward.trajectory_mem_interior {q : ℂ × Circle} (h : T.PointsInward q.1 q.2)
     {n : ℕ} (hv : ∀ k < n, (T.collisionState q (k + 1)).1 ∉ T.vertexSet) {t : ℝ}
     (ht : t ∈ Ioo (T.collisionTime q n) (T.collisionTime q (n + 1))) :
@@ -574,8 +584,8 @@ theorem PointsInward.trajectory_mem_interior {q : ℂ × Circle} (h : T.PointsIn
   rw [sub_lt_iff_lt_add', ← collisionTime_succ]
   exact ht.2
 
-/-- **Reflection continuation.** Approaching the `(n+1)`-st collision time from the left, the
-position of the trajectory tends to the `(n+1)`-st collision point. -/
+/-- *Reflection continuation.* Approaching the $`(n+1)`-st collision time from the left, the
+position of the trajectory tends to the $`(n+1)`-st collision point. -/
 theorem tendsto_trajectory_collisionTime_succ (q : ℂ × Circle) (n : ℕ)
     (hn : T.collisionTime q n < T.collisionTime q (n + 1)) :
     Tendsto (fun t => (T.trajectory q t).1) (𝓝[<] (T.collisionTime q (n + 1)))
@@ -593,8 +603,8 @@ theorem tendsto_trajectory_collisionTime_succ (q : ℂ × Circle) (n : ℕ)
   rw [trajectory_eq (Ioo_subset_Ico_self ht)]
 
 /-- At a collision with a point of the relative interior of a side, the trajectory replaces the
-incoming direction `v_n` by the reflected direction; the two states agree in the phase space
-(`TauCeti.PolygonalTable.PhaseSpace.mk_reflectAt`). -/
+incoming direction $`v_n` by the reflected direction; the two states agree in the phase space
+({name}`TauCeti.PolygonalTable.PhaseSpace.mk_reflectAt`). -/
 theorem collisionState_succ_snd_of_mem_sideInterior {q : ℂ × Circle} {n : ℕ} {s : T.Side}
     (hs : (T.collisionState q (n + 1)).1 ∈ T.sideInterior s) :
     (T.collisionState q (n + 1)).2 =

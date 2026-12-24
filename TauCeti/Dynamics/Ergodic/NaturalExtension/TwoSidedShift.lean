@@ -11,48 +11,53 @@ public import TauCeti.MeasureTheory.Constructions.FullShift.Shift
 public import TauCeti.Probability.Process.PathLaw.Basic
 public import TauCeti.Probability.Ergodic.Bernoulli.Shift
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Histories of the one-sided shift are two-sided paths
 
-A compatible backward history of the one-sided shift `TauCeti.Probability.shift A` on `ℕ → A` is a
-sequence of one-sided paths `x k` with `x (k + 1) (n + 1) = x k n`; it is the same thing as one
-two-sided path `y : ℤ → A`, read from time `-k` onward in its `k`-th coordinate,
-`x k n = y (n - k)`. This file builds that correspondence as an everywhere-defined measurable
-equivalence `TauCeti.twoSidedPathHistory`, from `ℤ → A` to
-`NaturalExtensionSpace (Probability.shift A)`, which conjugates the two-sided shift
-`SymbolicDynamics.FullShift.shift 1` to the forward map of histories and sends a path to its
-restriction to `ℕ` under the present projection.
+A compatible backward history of the one-sided shift {forward_lean}`TauCeti.Probability.shift A` on
+$`\mathbb{N} \to A` is a sequence of one-sided paths $`x(k)` with $`x(k + 1)(n + 1) = x(k)(n)`; it
+is the same thing as one two-sided path $`y : \mathbb{Z} \to A`, read from time $`-k` onward in its
+$`k`-th coordinate, $`x(k)(n) = y(n - k)`. This file builds that correspondence as an
+everywhere-defined measurable equivalence {forward}`TauCeti.twoSidedPathHistory`, from
+$`\mathbb{Z} \to A` to {forward_lean (ns := TauCeti)}`NaturalExtensionSpace (Probability.shift A)`,
+which conjugates the two-sided shift {lean}`SymbolicDynamics.FullShift.shift 1` to the forward map
+of histories and sends a path to its restriction to $`\mathbb{N}` under the present projection.
 
-For a probability `ν` on `ℤ → A` invariant under the two-sided shift, its restriction to `ℕ`
-(read from any coordinate, `TauCeti.restrictNat`) is invariant under the one-sided shift
-(`TauCeti.measurePreserving_shift_map_restrictNat`), and on a standard Borel alphabet the
-equivalence carries `ν` to the history law of that restriction
-(`TauCeti.measurePreserving_twoSidedPathHistory`): the natural extension of the one-sided shift of
-`ν` is the two-sided shift of `ν`. This applies to the Bernoulli laws.
+For a probability $`\nu` on $`\mathbb{Z} \to A` invariant under the two-sided shift, its restriction
+to $`\mathbb{N}` (read from any coordinate, {name}`TauCeti.restrictNat`) is invariant under the
+one-sided shift ({name}`TauCeti.measurePreserving_shift_map_restrictNat`), and on a standard Borel
+alphabet the equivalence carries $`\nu` to the history law of that restriction
+({forward}`TauCeti.measurePreserving_twoSidedPathHistory`): the natural extension of the one-sided
+shift of $`\nu` is the two-sided shift of $`\nu`. This applies to the Bernoulli laws.
 
-Conversely, every probability `μ` on `ℕ → A` invariant under the one-sided shift has a two-sided
-law `TauCeti.twoSidedLaw hT` on `ℤ → A`: the history law of its one-sided shift, read on two-sided
-paths. It is invariant under the two-sided shift, restricts to `μ` on `ℕ`, and is the only such
-measure (`TauCeti.eq_twoSidedLaw`).
+Conversely, every probability $`\mu` on $`\mathbb{N} \to A` invariant under the one-sided shift has
+a two-sided law {forward}`TauCeti.twoSidedLaw` applied to the invariance hypothesis hT on
+$`\mathbb{Z} \to A`: the history law of its one-sided shift, read on two-sided paths. It is
+invariant under the two-sided shift, restricts to $`\mu` on $`\mathbb{N}`, and is the only such
+measure ({forward}`TauCeti.eq_twoSidedLaw`).
 
 ## Main definitions
 
-* `TauCeti.twoSidedPathHistory`: the measurable equivalence between two-sided paths and histories
-  of the one-sided shift.
-* `TauCeti.twoSidedLaw hT`: the two-sided law of a shift-invariant probability on `ℕ → A`.
+* {forward}`TauCeti.twoSidedPathHistory`: the measurable equivalence between two-sided paths and
+  histories of the one-sided shift.
+* {forward}`TauCeti.twoSidedLaw` (applied to the invariance hypothesis): the two-sided law of a
+  shift-invariant probability on $`\mathbb{N} \to A`.
 
 ## Main results
 
-* `TauCeti.naturalExtensionForward_twoSidedPathHistory`: the conjugacy of the shifts.
-* `TauCeti.naturalExtensionProjection_twoSidedPathHistory`: the present of the history of `y` is
-  the restriction of `y` to `ℕ`.
-* `TauCeti.measurePreserving_twoSidedPathHistory`: the equivalence carries every shift-invariant
-  probability to the history law of its restriction.
-* `TauCeti.measurePreserving_shift_twoSidedLaw`, `TauCeti.map_restrictNat_twoSidedLaw`,
-  `TauCeti.eq_twoSidedLaw`: the two-sided law is shift-invariant, restricts to `μ`, and is
-  characterized by these two properties.
-* `TauCeti.measurePreserving_twoSidedPathHistory_infinitePi`: the case of an i.i.d. law.
+* {forward}`TauCeti.naturalExtensionForward_twoSidedPathHistory`: the conjugacy of the shifts.
+* {forward}`TauCeti.naturalExtensionProjection_twoSidedPathHistory`: the present of the history of
+  $`y` is the restriction of $`y` to $`\mathbb{N}`.
+* {forward}`TauCeti.measurePreserving_twoSidedPathHistory`: the equivalence carries every
+  shift-invariant probability to the history law of its restriction.
+* {forward}`TauCeti.measurePreserving_shift_twoSidedLaw`,
+  {forward}`TauCeti.map_restrictNat_twoSidedLaw`, {forward}`TauCeti.eq_twoSidedLaw`: the two-sided
+  law is shift-invariant, restricts to $`\mu`, and is characterized by these two properties.
+* {forward}`TauCeti.measurePreserving_twoSidedPathHistory_infinitePi`: the case of an i.i.d. law.
 -/
 
 public section
@@ -67,15 +72,16 @@ variable {A : Type*} [MeasurableSpace A]
 
 omit [MeasurableSpace A] in
 /-- The coordinates of a history of the one-sided shift are constant along diagonals:
-`x (k + j) (n + j) = x k n`. -/
+$`x(k + j)(n + j) = x(k)(n)`. -/
 theorem naturalExtensionCoordinate_add_apply_add (x : NaturalExtensionSpace (Probability.shift A))
     (k n j : ℕ) :
     naturalExtensionCoordinate (k + j) x (n + j) = naturalExtensionCoordinate k x n := by
   rw [← naturalExtensionCoordinate_iterate_apply x k j, Probability.shift_iterate_apply]
 
-/-- **Two-sided paths are histories of the one-sided shift.** The path `y : ℤ → A` corresponds to
-the history whose `k`-th coordinate is `n ↦ y (n - k)`; a history `x` corresponds to the path
-whose value at `m` is `x (-m).toNat m.toNat`. -/
+/-- *Two-sided paths are histories of the one-sided shift.* The path $`y : \mathbb{Z} \to A`
+corresponds to the history whose $`k`-th coordinate is $`n \mapsto y (n - k)`; a history $`x`
+corresponds to the path whose value at $`m` is
+$`x(\operatorname{toNat}(-m))(\operatorname{toNat}(m))`. -/
 def twoSidedPathHistory : (ℤ → A) ≃ᵐ NaturalExtensionSpace (Probability.shift A) where
   toFun y := ⟨fun k n ↦ y (n - k), mem_naturalExtensionHistories.2 fun k ↦ by
     funext n
@@ -112,13 +118,13 @@ theorem twoSidedPathHistory_symm_apply (x : NaturalExtensionSpace (Probability.s
     twoSidedPathHistory.symm x m = naturalExtensionCoordinate (-m).toNat x m.toNat :=
   (rfl)
 
-/-- The present of the history of a two-sided path is its restriction to `ℕ`. -/
+/-- The present of the history of a two-sided path is its restriction to $`\mathbb{N}`. -/
 theorem naturalExtensionProjection_twoSidedPathHistory (y : ℤ → A) :
     naturalExtensionProjection (twoSidedPathHistory y) = restrictNat 0 y := by
   funext n
   simp
 
-/-- **Conjugacy of the shifts.** The equivalence conjugates the two-sided shift to the forward
+/-- *Conjugacy of the shifts.* The equivalence conjugates the two-sided shift to the forward
 map of histories. -/
 @[simp]
 theorem naturalExtensionForward_twoSidedPathHistory (y : ℤ → A) :
@@ -151,10 +157,10 @@ theorem naturalExtensionBackward_twoSidedPathHistory (y : ℤ → A) :
 
 variable [StandardBorelSpace A]
 
-/-- **The natural extension of the one-sided shift of a stationary law is its two-sided shift.**
-For a measure `ν` on `ℤ → A` invariant under the two-sided shift, whose restriction `μ` to `ℕ` is
-a probability, the equivalence `twoSidedPathHistory` carries `ν` to the history law of the
-one-sided shift with law `μ`. -/
+/-- *The natural extension of the one-sided shift of a stationary law is its two-sided shift.* For a
+measure {lean}`ν` on $`\mathbb{Z} \to A` invariant under the two-sided shift, whose restriction
+{lean}`μ` to $`\mathbb{N}` is a probability, the equivalence {name}`twoSidedPathHistory` carries
+{lean}`ν` to the history law of the one-sided shift with law {lean}`μ`. -/
 theorem measurePreserving_twoSidedPathHistory {ν : Measure (ℤ → A)} {μ : Measure (ℕ → A)}
     [IsProbabilityMeasure μ]
     (hT : MeasurePreserving (Probability.shift A) μ μ)
@@ -178,9 +184,9 @@ section TwoSidedLaw
 
 variable {μ : Measure (ℕ → A)} [IsProbabilityMeasure μ]
 
-/-- The two-sided law of a probability `μ` on `ℕ → A` invariant under the one-sided shift: the
-history law of the one-sided shift with law `μ`, read on two-sided paths through
-`twoSidedPathHistory`. -/
+/-- The two-sided law of a probability {lean}`μ` on $`\mathbb{N} \to A` invariant under the
+one-sided shift: the history law of the one-sided shift with law {lean}`μ`, read on two-sided paths
+through {name}`twoSidedPathHistory`. -/
 noncomputable def twoSidedLaw (hT : MeasurePreserving (Probability.shift A) μ μ) :
     Measure (ℤ → A) :=
   (naturalExtensionHistoryLaw hT).map twoSidedPathHistory.symm
@@ -195,8 +201,8 @@ instance isProbabilityMeasure_twoSidedLaw (hT : MeasurePreserving (Probability.s
   (Measure.isProbabilityMeasure_map_iff twoSidedPathHistory.symm.measurable.aemeasurable).2
     inferInstance
 
-/-- The equivalence `twoSidedPathHistory` carries the two-sided law of `μ` to the history law of
-the one-sided shift with law `μ`. -/
+/-- The equivalence {name}`twoSidedPathHistory` carries the two-sided law of {lean}`μ` to the
+history law of the one-sided shift with law {lean}`μ`. -/
 theorem measurePreserving_twoSidedPathHistory_twoSidedLaw
     (hT : MeasurePreserving (Probability.shift A) μ μ) :
     MeasurePreserving twoSidedPathHistory (twoSidedLaw hT) (naturalExtensionHistoryLaw hT) := by
@@ -214,7 +220,8 @@ theorem measurePreserving_shift_twoSidedLaw (hT : MeasurePreserving (Probability
   funext y
   simp
 
-/-- The restriction of the two-sided law of `μ` to the times `0, 1, 2, …` is `μ`. -/
+/-- The restriction of the two-sided law of {lean}`μ` to the times $`0, 1, 2, \ldots` is {lean}`μ`.
+-/
 theorem map_restrictNat_twoSidedLaw (hT : MeasurePreserving (Probability.shift A) μ μ) :
     (twoSidedLaw hT).map (restrictNat 0) = μ := by
   have h := (measurePreserving_naturalExtensionProjection hT).comp
@@ -223,9 +230,9 @@ theorem map_restrictNat_twoSidedLaw (hT : MeasurePreserving (Probability.shift A
   congr 1
   exact (funext naturalExtensionProjection_twoSidedPathHistory).symm
 
-/-- **Uniqueness of the two-sided law.** A measure on two-sided paths invariant under the
-two-sided shift, whose restriction to the times `0, 1, 2, …` is `μ`, is the two-sided law of
-`μ`. -/
+/-- *Uniqueness of the two-sided law.* A measure on two-sided paths invariant under the two-sided
+shift, whose restriction to the times $`0, 1, 2, \ldots` is {lean}`μ`, is the two-sided law of
+{lean}`μ`. -/
 theorem eq_twoSidedLaw (hT : MeasurePreserving (Probability.shift A) μ μ) {ν : Measure (ℤ → A)}
     (hν : MeasurePreserving (shift (1 : ℤ)) ν ν) (h₀ : ν.map (restrictNat 0) = μ) :
     ν = twoSidedLaw hT := by
@@ -234,10 +241,10 @@ theorem eq_twoSidedLaw (hT : MeasurePreserving (Probability.shift A) μ μ) {ν 
 
 end TwoSidedLaw
 
-/-- **Check.** For the i.i.d. law of a probability `p` on a standard Borel alphabet, the
-equivalence `twoSidedPathHistory` carries the two-sided Bernoulli law to the history law of the
-one-sided Bernoulli shift: the natural extension of the one-sided Bernoulli shift is the two-sided
-Bernoulli shift. -/
+/-- *Check.* For the i.i.d. law of a probability {lean}`p` on a standard Borel alphabet, the
+equivalence {name}`twoSidedPathHistory` carries the two-sided Bernoulli law to the history law of
+the one-sided Bernoulli shift: the natural extension of the one-sided Bernoulli shift is the
+two-sided Bernoulli shift. -/
 theorem measurePreserving_twoSidedPathHistory_infinitePi (p : Measure A) [IsProbabilityMeasure p] :
     MeasurePreserving twoSidedPathHistory (Measure.infinitePi fun _ : ℤ ↦ p)
       (naturalExtensionHistoryLaw

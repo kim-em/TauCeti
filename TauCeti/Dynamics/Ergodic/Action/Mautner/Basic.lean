@@ -10,6 +10,8 @@ public import TauCeti.Dynamics.Ergodic.Action.Mautner.Event
 public import TauCeti.Dynamics.Ergodic.Action.TimeMap
 import TauCeti.MeasureTheory.Group.TranslationStabilizer
 
+set_option doc.verso true
+
 /-!
 # The Mautner phenomenon for ergodic components
 
@@ -35,9 +37,9 @@ variable {G X : Type*} [Group G] [MeasurableSpace X] [MulAction G X] {μ : Measu
 variable {A : Subgroup G} [SMulInvariantMeasure A X μ]
   [TopologicalSpace G] [TopologicalSpace X] [BorelSpace X] [ContinuousSMul G X] [IsFiniteMeasure μ]
 
-/-- If conjugation by a sequence in `A` contracts each element of `U`, then `U` preserves
-almost every component for `A`. The sequence can depend on the element.
-For the expanding subgroup of one element, use the negative powers of that element. -/
+/-- If conjugation by a sequence in {lean}`A` contracts each element of {lean}`U`, then {lean}`U`
+preserves almost every component for {lean}`A`. The sequence can depend on the element. For the
+expanding subgroup of one element, use the negative powers of that element. -/
 theorem ae_smulInvariantMeasure_actionComponentKernel_of_tendsto_conj
     [StandardBorelSpace X] [HasOuterApproxClosed X] {U : Subgroup G} [SMulInvariantMeasure U X μ]
     [FirstCountableTopology U] [TopologicalSpace.SeparableSpace U]
@@ -46,10 +48,10 @@ theorem ae_smulInvariantMeasure_actionComponentKernel_of_tendsto_conj
     ∀ᵐ x ∂μ, SMulInvariantMeasure U X (actionComponentKernel A μ x) :=
   ae_smulInvariantMeasure_actionComponentKernel_of_le (aeSMulInvariants_le_of_tendsto_conj h)
 
-/-- Suppose that `b` and a first countable separable subgroup `U` preserve `μ`.
-For each element of `U`, assume that conjugation by some sequence of integer
-powers of `b` contracts the element to the identity. On almost every component
-for `Subgroup.zpowers b`, the map `x ↦ b • x` is ergodic and `U` preserves
+/-- Suppose that {lean}`b` and a first countable separable subgroup {lean}`U` preserve {lean}`μ`.
+For each element of {lean}`U`, assume that conjugation by some sequence of integer
+powers of {lean}`b` contracts the element to the identity. On almost every component
+for {lean}`Subgroup.zpowers b`, the map $`x \mapsto b \cdot x` is ergodic and {lean}`U` preserves
 the component measure. -/
 theorem ae_ergodic_and_smulInvariantMeasure_actionComponentKernel_of_tendsto_zpow_conj
     [StandardBorelSpace X] [HasOuterApproxClosed X]

@@ -10,34 +10,39 @@ public import TauCeti.Dynamics.HardSphere.TwoBody.Collision.Volume
 import TauCeti.Dynamics.HardSphere.TwoBody.ExceptionalNull
 import TauCeti.MeasureTheory.Measure.Haar.Prod.LinearEquiv
 import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-body map preserves volume
 
-For a diameter `0 ≤ ε` and a time `0 ≤ s`, the two-body map `B_s(a, u)`
-(`TauCeti.HardSphere.twoBodyMap`) maps the hard-core region `K = {ε ≤ ‖a‖}` of relative states
-into itself (`TauCeti.HardSphere.mapsTo_twoBodyMap`) and preserves every additive Haar measure
-`μ` on it: `B_s` is measure preserving from `μ` restricted to `K` to itself
-(`TauCeti.HardSphere.measurePreserving_twoBodyMap`). On `K` it is injective off the null set of
-incoming contact states `{‖a‖ = ε, ⟪a, u⟫ < 0}` (`TauCeti.HardSphere.injOn_twoBodyMap`), its image
-contains every state off the sphere `‖a‖ = ε` (`TauCeti.HardSphere.surjOn_twoBodyMap`), and it
-preserves the measure of every set of states off the sphere, measurable or not
-(`TauCeti.HardSphere.addHaar_image_twoBodyMap`).
+For a diameter $`0 \le \varepsilon` and a time $`0 \le s`, the two-body map $`B_s(a, u)`
+({name}`TauCeti.HardSphere.twoBodyMap`) maps the hard-core region $`K = \{\varepsilon \le \|a\|\}`
+of relative states into itself ({forward}`TauCeti.HardSphere.mapsTo_twoBodyMap`) and preserves every
+additive Haar measure $`\mu` on it: $`B_s` is measure preserving from $`\mu` restricted to $`K` to
+itself ({forward}`TauCeti.HardSphere.measurePreserving_twoBodyMap`). On $`K` it is injective off the
+null set of incoming contact states $`\{\|a\| = \varepsilon, \langle a, u\rangle < 0\}`
+({forward}`TauCeti.HardSphere.injOn_twoBodyMap`), its image contains every state off the sphere
+$`\|a\| = \varepsilon` ({forward}`TauCeti.HardSphere.surjOn_twoBodyMap`), and it preserves the
+measure of every set of states off the sphere, measurable or not
+({forward}`TauCeti.HardSphere.addHaar_image_twoBodyMap`).
 
 The proof has two halves.
 
-* *Upper bound.* On the states `P` colliding by time `s`, `B_s = S_s ∘ C` with `C` the collision
-  map and `S_s(a, u) = (a + s u, u)` a shear, and off `P`, `B_s = S_s`. The collision map
-  preserves the measure of measurable subsets of `{D > 0}` (by the change of variables formula,
-  `TauCeti.HardSphere.addHaar_image_collisionMap`), and the shear has determinant one, so
-  `μ (B_s '' X) ≤ μ (X ∩ P) + μ (X \ P) = μ X` for every set `X`.
-* *Lower bound.* Off the sphere, `B_s` is inverted by its time reversal
-  `G(b, w) = ℛ B_s ℛ (b, w)` with `ℛ(a, u) = (a, −u)` (`TauCeti.HardSphere.twoBodyMap_reverse`).
-  The reflection `ℛ` has determinant `±1`, so `G` satisfies the same upper bound, and
-  `μ X = μ (G '' (B_s '' X)) ≤ μ (B_s '' X)`.
+* _Upper bound._ On the states $`P` colliding by time $`s`, $`B_s = S_s \circ C` with $`C` the
+  collision map and $`S_s(a, u) = (a + s u, u)` a shear, and off $`P`, $`B_s = S_s`. The collision
+  map preserves the measure of measurable subsets of $`\{D > 0\}` (by the change of variables
+  formula, {name}`TauCeti.HardSphere.addHaar_image_collisionMap`), and the shear has determinant
+  one, so $`\mu(B_s(X)) \le \mu(X \cap P) + \mu(X \setminus P) = \mu(X)` for every set $`X`.
+* _Lower bound._ Off the sphere, $`B_s` is inverted by its time reversal
+  $`G(b, w) = \mathcal{R} B_s \mathcal{R} (b, w)` with $`\mathcal{R}(a, u) = (a, -u)`
+  ({name}`TauCeti.HardSphere.twoBodyMap_reverse`). The reflection $`\mathcal{R}` has determinant
+  $`\pm1`, so $`G` satisfies the same upper bound, and
+  $`\mu X = \mu (G '' (B_s '' X)) \le \mu (B_s '' X)`.
 
-The sphere `‖a‖ = ε` is null in positive dimension, and `B_s` maps `K` into itself with an image
-containing every state off the sphere, which gives measure preservation on `K`.
+The sphere $`\|a\| = \varepsilon` is null in positive dimension, and $`B_s` maps $`K` into itself
+with an image containing every state off the sphere, which gives measure preservation on $`K`.
 
 ## References
 
@@ -61,25 +66,25 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 section Bijectivity
 
-/-- The time reversal `ℛ B_s ℛ` of the two-body map, where `ℛ(a, u) = (a, −u)` reverses the
-velocity. -/
+/-- The time reversal $`\mathcal{R} B_s \mathcal{R}` of the two-body map, where
+$`\mathcal{R}(a, u) = (a, -u)` reverses the velocity. -/
 private def twoBodyMapReverse (ε s : ℝ) (q : E × E) : E × E :=
   Prod.map id Neg.neg (twoBodyMap ε s q.1 (-q.2))
 
-/-- Off the sphere `‖a‖ = ε`, the time reversal `ℛ B_s ℛ` of the two-body map is a left inverse
-of `B_s`. -/
+/-- Off the sphere $`\|a\| = \varepsilon`, the time reversal $`\mathcal{R} B_s \mathcal{R}` of the
+two-body map is a left inverse of $`B_s`. -/
 private theorem twoBodyMapReverse_twoBodyMap {ε s : ℝ} (hε : 0 ≤ ε) (hs : 0 ≤ s) {p : E × E}
     (hp : ε < ‖p.1‖) : twoBodyMapReverse ε s (twoBodyMap ε s p.1 p.2) = p := by
   rw [twoBodyMapReverse, twoBodyMap_reverse hε hp hs, Prod.map_apply, id, neg_neg]
 
-/-- For a diameter `0 ≤ ε` and a time `0 ≤ s`, the two-body map sends the hard-core region
-`{ε ≤ ‖a‖}` into itself. -/
+/-- For a diameter $`0 \le \varepsilon` and a time $`0 \le s`, the two-body map sends the hard-core
+region $`\{\varepsilon \le \|a\|\}` into itself. -/
 theorem mapsTo_twoBodyMap {ε s : ℝ} (hs : 0 ≤ s) :
     MapsTo (fun p : E × E ↦ twoBodyMap ε s p.1 p.2) {p | ε ≤ ‖p.1‖} {p | ε ≤ ‖p.1‖} :=
   fun _ hp ↦ le_norm_twoBodyMap_fst hp hs
 
-/-- At a grazing contact state, `‖a‖ = ε` and `⟪a, u⟫ = 0`, the time reversal `ℛ B_s ℛ` of the
-two-body map is a left inverse of `B_s`. -/
+/-- At a grazing contact state, $`\|a\| = \varepsilon` and $`\langle a, u\rangle = 0`, the time
+reversal $`\mathcal{R} B_s \mathcal{R}` of the two-body map is a left inverse of $`B_s`. -/
 private theorem twoBodyMapReverse_twoBodyMap_of_grazing {ε s : ℝ} {p : E × E}
     (hp : ‖p.1‖ = ε) (h0 : ⟪p.1, p.2⟫_ℝ = 0) :
     twoBodyMapReverse ε s (twoBodyMap ε s p.1 p.2) = p := by
@@ -93,8 +98,10 @@ private theorem twoBodyMapReverse_twoBodyMap_of_grazing {ε s : ℝ} {p : E × E
   rw [twoBodyMapReverse, twoBodyMap_of_inner_nonneg h0.ge, twoBodyMap_of_not_hasCollisionBy hn]
   ext <;> simp
 
-/-- At an outgoing contact state, `‖a‖ = ε` and `0 < ⟪a, u⟫`, the time reversal `ℛ B_s ℛ` of the
-two-body map sends `B_s(a, u)` to an incoming contact state. -/
+/-- At an outgoing contact state, $`\|a\| = \varepsilon` and $`0 < \langle a, u\rangle`, the time
+reversal $`\mathcal{R} B_s \mathcal{R}` of the two-body map sends $`B_s(a, u)` to an incoming
+contact state.
+-/
 private theorem twoBodyMapReverse_twoBodyMap_of_outgoing {ε s : ℝ} (hs : 0 ≤ s) {p : E × E}
     (hp : ‖p.1‖ = ε) (hout : 0 < ⟪p.1, p.2⟫_ℝ) :
     twoBodyMapReverse ε s (twoBodyMap ε s p.1 p.2) ∈
@@ -103,9 +110,10 @@ private theorem twoBodyMapReverse_twoBodyMap_of_outgoing {ε s : ℝ} (hs : 0 �
   -- Reflecting across `(ℝ ∙ a)ᗮ` negates the inner product with `a`.
   simpa [hp, TauCeti.inner_reflection_orthogonal_singleton] using hout
 
-/-- **The two-body map is injective off the incoming contact states.** For a diameter `0 ≤ ε`
-and every time `s`, the two-body map is injective on the hard-core region `{ε ≤ ‖a‖}` with the
-incoming contact states `{‖a‖ = ε, ⟪a, u⟫ < 0}` removed. -/
+/-- *The two-body map is injective off the incoming contact states.* For a diameter
+$`0 \le \varepsilon` and every time {lean}`s`, the two-body map is injective on the hard-core region
+$`\{\varepsilon \le \|a\|\}` with the incoming contact states
+$`\{\|a\| = \varepsilon, \langle a, u\rangle < 0\}` removed. -/
 theorem injOn_twoBodyMap {ε s : ℝ} (hε : 0 ≤ ε) :
     InjOn (fun p : E × E ↦ twoBodyMap ε s p.1 p.2)
       ({p | ε ≤ ‖p.1‖} \ {p | ‖p.1‖ = ε ∧ ⟪p.1, p.2⟫_ℝ < 0}) := by
@@ -137,8 +145,9 @@ theorem injOn_twoBodyMap {ε s : ℝ} (hε : 0 ≤ ε) :
     exact absurd hp'' hp.2
   · rw [← hinv hp.1 hp.2 ho, ← hinv hp'.1 hp'.2 ho', h]
 
-/-- For a diameter `0 ≤ ε` and a time `0 ≤ s`, every state off the sphere, `ε < ‖b‖`, is the
-image under the two-body map of a state of the hard-core region `{ε ≤ ‖a‖}`. -/
+/-- For a diameter $`0 \le \varepsilon` and a time $`0 \le s`, every state off the sphere,
+$`\varepsilon < \|b\|`, is the image under the two-body map of a state of the hard-core region
+$`\{\varepsilon \le \|a\|\}`. -/
 theorem surjOn_twoBodyMap {ε s : ℝ} (hε : 0 ≤ ε) (hs : 0 ≤ s) :
     SurjOn (fun p : E × E ↦ twoBodyMap ε s p.1 p.2) {p | ε ≤ ‖p.1‖} {p | ε < ‖p.1‖} := by
   intro y hy
@@ -153,7 +162,7 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 section Measurability
 
-/-- The states colliding by time `s` form a measurable set. -/
+/-- The states colliding by time {lean}`s` form a measurable set. -/
 theorem measurableSet_hasCollisionBy (ε s : ℝ) :
     MeasurableSet {p : E × E | HasCollisionBy ε s p.1 p.2} := by
   have hi : Measurable fun p : E × E ↦ ⟪p.1, p.2⟫_ℝ :=
@@ -186,7 +195,7 @@ end Measurability
 
 variable (μ : Measure (E × E)) [μ.IsAddHaarMeasure]
 
-/-- The collision map does not increase the measure of any subset of `{D > 0}`, measurable or
+/-- The collision map does not increase the measure of any subset of $`\{D > 0\}`, measurable or
 not. -/
 private theorem addHaar_image_collisionMap_le {ε : ℝ} {X : Set (E × E)}
     (hX : X ⊆ {p : E × E | 0 < collisionDiscriminant ε p.1 p.2}) :
@@ -224,7 +233,8 @@ private theorem addHaar_image_twoBodyMap_le (ε s : ℝ) (X : Set (E × E)) :
     _ ≤ μ (X ∩ P) + μ (X \ P) := add_le_add_left (addHaar_image_collisionMap_le μ hP) _
     _ = μ X := measure_inter_add_sdiff X (measurableSet_hasCollisionBy ε s)
 
-/-- The time reversal `ℛ B_s ℛ` of the two-body map does not increase the measure of any set. -/
+/-- The time reversal $`\mathcal{R} B_s \mathcal{R}` of the two-body map does not increase the
+measure of any set. -/
 private theorem addHaar_image_twoBodyMapReverse_le (ε s : ℝ) (X : Set (E × E)) :
     μ (twoBodyMapReverse ε s '' X) ≤ μ X := by
   -- By definition, `ℛ B_s ℛ` is the composite of `ℛ`, `B_s` and `ℛ`.
@@ -235,9 +245,10 @@ private theorem addHaar_image_twoBodyMapReverse_le (ε s : ℝ) (X : Set (E × E
 
 variable {μ}
 
-/-- **The two-body map preserves the measure of every set off the sphere.** For a diameter
-`0 ≤ ε`, a time `s` and every set `X` of states with `ε < ‖a‖`, measurable or not,
-`μ (B_s '' X) = μ X` for every additive Haar measure `μ`. -/
+/-- *The two-body map preserves the measure of every set off the sphere.* For a diameter
+$`0 \le \varepsilon`, a time {lean}`s` and every set {lean}`X` of states with
+$`\varepsilon < \|a\|`, measurable or not, $`\mu (B_s '' X) = \mu X` for every additive Haar measure
+{lean}`μ`. -/
 theorem addHaar_image_twoBodyMap {ε s : ℝ} (hε : 0 ≤ ε) {X : Set (E × E)}
     (hX : X ⊆ {p | ε < ‖p.1‖}) :
     μ ((fun p : E × E ↦ twoBodyMap ε s p.1 p.2) '' X) = μ X := by
@@ -255,8 +266,8 @@ theorem addHaar_image_twoBodyMap {ε s : ℝ} (hε : 0 ≤ ε) {X : Set (E × E)
     _ ≤ μ ((fun p : E × E ↦ twoBodyMap ε s p.1 p.2) '' X) :=
         addHaar_image_twoBodyMapReverse_le μ ε s _
 
-/-- Restricting a set of states of the hard-core region `{ε ≤ ‖a‖}` to the states off the sphere
-does not change its measure. -/
+/-- Restricting a set of states of the hard-core region $`\{\varepsilon \le \|a\|\}` to the states
+off the sphere does not change its measure. -/
 private theorem addHaar_inter_lt_norm_fst [Nontrivial E] (ε : ℝ) (A : Set (E × E)) :
     μ (A ∩ {p | ε < ‖p.1‖}) = μ (A ∩ {p | ε ≤ ‖p.1‖}) := by
   refine le_antisymm (measure_mono (inter_subset_inter_right _ fun _ (hp : ε < _) ↦ hp.le)) ?_
@@ -269,9 +280,9 @@ private theorem addHaar_inter_lt_norm_fst [Nontrivial E] (ε : ℝ) (A : Set (E 
     _ ≤ μ (A ∩ {p | ε < ‖p.1‖}) + μ {p : E × E | ‖p.1‖ = ε} := measure_union_le _ _
     _ = μ (A ∩ {p | ε < ‖p.1‖}) := by rw [addHaar_norm_fst_eq_eq_zero μ, add_zero]
 
-/-- **The two-body map preserves volume.** For a diameter `0 ≤ ε` and a time `0 ≤ s`, the
-two-body map `B_s` is measure preserving from every additive Haar measure `μ`, restricted to the
-hard-core region `{ε ≤ ‖a‖}` of relative states, to itself. -/
+/-- *The two-body map preserves volume.* For a diameter $`0 \le \varepsilon` and a time $`0 \le s`,
+the two-body map $`B_s` is measure preserving from every additive Haar measure {lean}`μ`, restricted
+to the hard-core region $`\{\varepsilon \le \|a\|\}` of relative states, to itself. -/
 theorem measurePreserving_twoBodyMap {ε s : ℝ} (hε : 0 ≤ ε) (hs : 0 ≤ s) :
     MeasurePreserving (fun p : E × E ↦ twoBodyMap ε s p.1 p.2)
       (μ.restrict {p | ε ≤ ‖p.1‖}) (μ.restrict {p | ε ≤ ‖p.1‖}) := by

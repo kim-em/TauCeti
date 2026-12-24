@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Basic
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-everywhere equal labels and relabeling of itineraries
 
-A finite or countable measurable partition is given by a label `a : X → ι`, and its entropy
-`TauCeti.countablePartitionEntropy μ a` only sees the masses of the atoms `a ⁻¹' {i}`, so the
-entropies of labels and joins depend only on the label up to `μ`-almost-everywhere equality
-(`TauCeti.countablePartitionEntropy_congr_ae`). This file records that, when `T` is
-quasi-measure-preserving, the entropies of itineraries and the entropy rate depend only on the
-label up to `μ`-almost-everywhere equality as well, and that relabeling a label by an injection,
-for instance a finite alphabet into `ℕ`, changes neither its itinerary entropies nor its entropy
-rate. Consequently the entropy rate of a measurable countable label of finite entropy, in
-particular of a measurable finite label, is at most the Kolmogorov–Sinai entropy
-`TauCeti.measureEntropy μ T`, which is defined with labels into `ℕ`.
+A finite or countable measurable partition is given by a label $`a : X \to \iota`, and its entropy
+{forward_lean}`TauCeti.countablePartitionEntropy μ a` only sees the masses of the atoms
+{forward_lean}`a ⁻¹' {i}`, so the entropies of labels and joins depend only on the label up to
+$`\mu`-almost-everywhere equality ({name}`TauCeti.countablePartitionEntropy_congr_ae`). This file
+records that, when $`T` is quasi-measure-preserving, the entropies of itineraries and the entropy
+rate depend only on the label up to $`\mu`-almost-everywhere equality as well, and that relabeling a
+label by an injection, for instance a finite alphabet into $`\mathbb{N}`, changes neither its
+itinerary entropies nor its entropy rate. Consequently the entropy rate of a measurable countable
+label of finite entropy, in particular of a measurable finite label, is at most the Kolmogorov–Sinai
+entropy {forward_lean}`TauCeti.measureEntropy μ T`, which is defined with labels into $`\mathbb{N}`.
 
 ## Main results
 
-* `TauCeti.iteratedPartitionLabel_ae_eq`: almost-everywhere equality passes to itineraries under
-  a quasi-measure-preserving map, hence `TauCeti.partitionEntropyRate_congr_ae`.
-* `TauCeti.partitionEntropyRate_comp_of_injective`: relabeling by an injection does not change
-  the entropy rate.
-* `TauCeti.partitionEntropyRate_comp_le`: coarsening a countable label does not increase its
-  entropy rate.
-* `TauCeti.partitionEntropyRate_le_measureEntropy_of_countable` and
-  `TauCeti.partitionEntropyRate_le_measureEntropy_of_finite`: the rate of a measurable countable
-  label of finite entropy, or of a measurable finite label, is at most the measure entropy.
+* {forward}`TauCeti.iteratedPartitionLabel_ae_eq`: almost-everywhere equality passes to itineraries
+  under a quasi-measure-preserving map, hence {forward}`TauCeti.partitionEntropyRate_congr_ae`.
+* {forward}`TauCeti.partitionEntropyRate_comp_of_injective`: relabeling by an injection does not
+  change the entropy rate.
+* {forward}`TauCeti.partitionEntropyRate_comp_le`: coarsening a countable label does not increase
+  its entropy rate.
+* {forward}`TauCeti.partitionEntropyRate_le_measureEntropy_of_countable` and
+  {forward}`TauCeti.partitionEntropyRate_le_measureEntropy_of_finite`: the rate of a measurable
+  countable label of finite entropy, or of a measurable finite label, is at most the measure
+  entropy.
 -/
 
 public section
@@ -85,7 +89,7 @@ theorem partitionEntropyRate_comp_of_injective (T : X → X) (a : X → ι) {e :
   simp only [partitionEntropyRate_def,
     countablePartitionEntropy_iteratedPartitionLabel_comp_of_injective T a he]
 
-/-- **Coarsening.** Coarsening a countable label does not increase its entropy rate, for every
+/-- *Coarsening.* Coarsening a countable label does not increase its entropy rate, for every
 measure and every map. -/
 theorem partitionEntropyRate_comp_le [Countable ι] (T : X → X) (a : X → ι) (f : ι → ι') :
     partitionEntropyRate μ T (f ∘ a) ≤ partitionEntropyRate μ T a := by
@@ -94,7 +98,7 @@ theorem partitionEntropyRate_comp_le [Countable ι] (T : X → X) (a : X → ι)
   exact countablePartitionEntropy_comp_le _ _
 
 /-- The entropy rate of a measurable countable label of finite entropy is at most the
-Kolmogorov–Sinai entropy: embed the alphabet into `ℕ`. -/
+Kolmogorov–Sinai entropy: embed the alphabet into $`\mathbb{N}`. -/
 theorem partitionEntropyRate_le_measureEntropy_of_countable [Countable ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] (T : X → X) {a : X → ι} (ha : Measurable a)
     (hfin : countablePartitionEntropy μ a ≠ ∞) :

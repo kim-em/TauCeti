@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Basic
 
+set_option doc.verso true
+
 /-!
 # Joins of entropy-rate labels
 

@@ -13,14 +13,16 @@ public import Mathlib.Dynamics.Ergodic.Action.Basic
 import TauCeti.GroupTheory.DoubleCoset.Fiber
 import TauCeti.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # An ergodic measure on a single component orbit
 
 Suppose the action space is Hausdorff and its open sets are measurable.
-Assume that the orbit maps of `H` are continuous.
-Let a connected subgroup act ergodically and let a σ-compact subgroup `H`
-contain it. Suppose that `H` has countably many components. If an `H`-orbit
-has positive measure, an orbit of the identity component of `H` has full
+Assume that the orbit maps of $`H` are continuous.
+Let a connected subgroup act ergodically and let a σ-compact subgroup $`H`
+contain it. Suppose that $`H` has countably many components. If an $`H`-orbit
+has positive measure, an orbit of the identity component of $`H` has full
 measure. This reduces the support argument to a connected subgroup.
 
 ## References
@@ -55,10 +57,10 @@ variable [TopologicalSpace G] [IsTopologicalGroup G]
   [SigmaCompactSpace H] [Countable (H ⧸ Subgroup.connectedComponentOfOne H)]
   [ConnectedSpace U] [ErgodicSMul U X ν]
 
-/-- If the orbit of `y` under the σ-compact subgroup `H` has positive measure,
+/-- If the orbit of {lean}`y` under the σ-compact subgroup {lean}`H` has positive measure,
 some point of that orbit has an identity-component orbit of full measure.
-Here `H` has continuous orbit maps and countably many components. It contains the subgroup
-`U` that is connected and acts ergodically. -/
+Here {lean}`H` has continuous orbit maps and countably many components. It contains the subgroup
+{lean}`U` that is connected and acts ergodically. -/
 theorem exists_mem_orbit_measure_compl_orbit_ambientConnectedComponentOfOne_eq_zero
     (hUH : U ≤ H) (hc : ∀ x : X, Continuous fun g : H ↦ g • x)
     {y : X} (hy : ν (orbit H y) ≠ 0) :

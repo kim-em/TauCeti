@@ -10,6 +10,8 @@ public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Basic
 public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Normal
 public import TauCeti.Dynamics.HardSphere.Configurations.CollisionNull
 
+set_option doc.verso true
+
 /-!
 # Signed single-contact pieces
 
@@ -51,7 +53,8 @@ theorem normalVelocity_neg_snd (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ
   rw [normalVelocity_def, normalVelocity_def, neg_sub_neg, ← neg_sub, inner_neg_left]
 
 /-- Phase points with only the prescribed contact and with normal relative velocity of the
-prescribed strict sign. Use `sign = 1` for separating contact and `sign = -1` for approaching. -/
+prescribed strict sign. Use {lean}`sign = 1` for separating contact and {lean}`sign = -1` for
+approaching. -/
 def signedContact (d : ℕ) [FlatPositionSpace d X] (ε sign : ℝ) (i j : Fin N) :
     Set (Fin N → X × EuclideanSpace ℝ (Fin d)) :=
   {Z | Z ∈ hardCoreSet ε N ∧ contactPairs ε Z = {s(i, j)} ∧ 0 < sign * normalVelocity d ε Z i j}
@@ -64,8 +67,8 @@ def signedContact (d : ℕ) [FlatPositionSpace d X] (ε sign : ℝ) (i j : Fin N
         0 < sign * normalVelocity d ε Z i j :=
   Iff.rfl
 
-/-- A phase point with the positions of a point of `∂^s(i, j)` lies in `∂^{s'}(i, j)` once its
-normal relative velocity has the sign `s'`. -/
+/-- A phase point with the positions of a point of $`\partial^s(i, j)` lies in
+$`\partial^{s'}(i, j)` once its normal relative velocity has the sign $`s'`. -/
 theorem mem_signedContact_of_fst_eq {ε sign sign' : ℝ} {i j : Fin N}
     {Z Z' : Fin N → X × EuclideanSpace ℝ (Fin d)} (h : ∀ k, (Z k).1 = (Z' k).1)
     (hZ : Z ∈ signedContact (X := X) d ε sign i j) (hv : 0 < sign' * normalVelocity d ε Z' i j) :

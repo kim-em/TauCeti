@@ -8,6 +8,8 @@ module
 public import TauCeti.Dynamics.Cocycle.Basic
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
+set_option doc.verso true
+
 /-!
 # Cocycles over a nonsingular transformation
 

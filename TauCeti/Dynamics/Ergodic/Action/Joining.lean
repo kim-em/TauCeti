@@ -11,38 +11,44 @@ public import TauCeti.MeasureTheory.Group.Action
 public import TauCeti.MeasureTheory.Group.Arithmetic
 public import TauCeti.MeasureTheory.OptimalTransport.Coupling
 public import TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joinings of measure-preserving actions
 
-Let a monoid `M` act on measurable spaces `X` and `Y` preserving `μ` and `ν`. A *joining* of the
-two actions is a coupling `ξ` of `μ` and `ν` (`TauCeti.IsCoupling`), that is a measure on `X × Y`
-with marginals `μ` and `ν`, that is invariant under the diagonal action. The product measure is a
-joining; interchanging the coordinates turns a joining of `μ` and `ν` into one of `ν` and `μ`; the
-image of a joining under a product of factor maps is a joining of the factors; and the graph
-measure `TauCeti.graphPlan π μ = μ.map (fun x ↦ (x, π x))` of a factor map `π` is a joining of `μ`
-with its factor.
-The coordinate projections of a joining are factor maps.
+Let a monoid $`M` act on measurable spaces $`X` and $`Y` preserving $`\mu` and $`\nu`. A _joining_
+of the two actions is a coupling $`\xi` of $`\mu` and $`\nu` ({name}`TauCeti.IsCoupling`), that is a
+measure on $`X \times Y` with marginals $`\mu` and $`\nu`, that is invariant under the diagonal
+action. The product measure is a joining; interchanging the coordinates turns a joining of $`\mu`
+and $`\nu` into one of $`\nu` and $`\mu`; the image of a joining under a product of factor maps is a
+joining of the factors; and the graph measure
+$`\operatorname{graphPlan}(\pi, \mu) = \operatorname{map}(x \mapsto (x, \pi(x)), \mu)` of a factor
+map $`\pi` is a joining of $`\mu` with its factor. The coordinate projections of a joining are
+factor maps.
 
 ## Main definitions
 
-* `TauCeti.IsJoiningSMul M μ ν ξ`, `TauCeti.IsJoiningVAdd M μ ν ξ`: `ξ` is a joining of the
-  `M`-actions on `(X, μ)` and `(Y, ν)`.
+* $`\operatorname{IsJoiningSMul}(M, \mu, \nu, \xi)`,
+  $`\operatorname{IsJoiningVAdd}(M, \mu, \nu, \xi)`: $`\xi` is a joining of the $`M`-actions on
+  $`(X, \mu)` and $`(Y, \nu)`.
 
 ## Main results
 
-* `TauCeti.IsJoiningSMul.prod`: the product of invariant probabilities is a joining.
-* `TauCeti.IsJoiningSMul.swap`: interchanging the coordinates swaps the marginals.
-* `TauCeti.IsJoiningSMul.map_prodMap`: factor maps push joinings forward.
-* `TauCeti.IsJoiningSMul.graphPlan`: the graph measure of a factor map is a joining.
-* `TauCeti.IsJoiningSMul.isFactorMapSMul_fst`, `TauCeti.IsJoiningSMul.isFactorMapSMul_snd`: the
-  coordinate projections of a joining are factor maps.
+* {forward}`TauCeti.IsJoiningSMul.prod`: the product of invariant probabilities is a joining.
+* {forward}`TauCeti.IsJoiningSMul.swap`: interchanging the coordinates swaps the marginals.
+* {forward}`TauCeti.IsJoiningSMul.map_prodMap`: factor maps push joinings forward.
+* {forward}`TauCeti.IsJoiningSMul.graphPlan`: the graph measure of a factor map is a joining.
+* {forward}`TauCeti.IsJoiningSMul.isFactorMapSMul_fst`,
+  {forward}`TauCeti.IsJoiningSMul.isFactorMapSMul_snd`: the coordinate projections of a joining are
+  factor maps.
 
 ## References
 
 * H. Furstenberg, *Disjointness in ergodic theory, minimal sets, and a problem in Diophantine
   approximation*, Math. Systems Theory 1 (1967), where joinings were introduced.
-* E. Glasner, *Ergodic Theory via Joinings*, Mathematical Surveys and Monographs 101, AMS, 2003,
+* E. Glasner, _Ergodic Theory via Joinings_, Mathematical Surveys and Monographs 101, AMS, 2003,
   the chapter on joinings.
 -/
 
@@ -56,21 +62,24 @@ variable {M X Y X' Y' : Type*} [MeasurableSpace X] [MeasurableSpace Y] [Measurab
   [MeasurableSpace Y'] {μ : Measure X} {ν : Measure Y} {μ' : Measure X'} {ν' : Measure Y'}
   {ξ : Measure (X × Y)}
 
-/-- A joining of the additive `M`-actions on `(X, μ)` and `(Y, ν)`: a measure on `X × Y` with
-marginals `μ` and `ν`, invariant under the diagonal additive action. -/
+/-- A joining of the additive {lean}`M`-actions on $`(X, \mu)` and $`(Y, \nu)`: a measure on
+$`X \times Y` with marginals {lean}`μ` and {lean}`ν`, invariant under the diagonal additive action.
+-/
 structure IsJoiningVAdd (M : Type*) [VAdd M X] [VAdd M Y] (μ : Measure X) (ν : Measure Y)
     (ξ : Measure (X × Y)) : Prop where
-  /-- The measure is a coupling of `μ` and `ν`: its marginals are `μ` and `ν`. -/
+  /-- The measure is a coupling of {lean}`μ` and {lean}`ν`: its marginals are {lean}`μ` and
+  {lean}`ν`. -/
   isCoupling : IsCoupling ξ μ ν
   /-- The measure is invariant under the diagonal action. -/
   vaddInvariantMeasure : VAddInvariantMeasure M (X × Y) ξ
 
-/-- A joining of the `M`-actions on `(X, μ)` and `(Y, ν)`: a measure on `X × Y` with marginals
-`μ` and `ν`, invariant under the diagonal action. -/
+/-- A joining of the {lean}`M`-actions on $`(X, \mu)` and $`(Y, \nu)`: a measure on $`X \times Y`
+with marginals {lean}`μ` and {lean}`ν`, invariant under the diagonal action. -/
 @[to_additive existing]
 structure IsJoiningSMul (M : Type*) [SMul M X] [SMul M Y] (μ : Measure X) (ν : Measure Y)
     (ξ : Measure (X × Y)) : Prop where
-  /-- The measure is a coupling of `μ` and `ν`: its marginals are `μ` and `ν`. -/
+  /-- The measure is a coupling of {lean}`μ` and {lean}`ν`: its marginals are {lean}`μ` and
+  {lean}`ν`. -/
   isCoupling : IsCoupling ξ μ ν
   /-- The measure is invariant under the diagonal action. -/
   smulInvariantMeasure : SMulInvariantMeasure M (X × Y) ξ
@@ -97,8 +106,8 @@ additive action. -/]
 theorem isFactorMapSMul_snd (h : IsJoiningSMul M μ ν ξ) : IsFactorMapSMul M Prod.snd ξ ν :=
   .of_map_smul h.isCoupling.measurePreserving_snd fun _ _ ↦ rfl
 
-/-- **The product joining.** The product of two invariant probability measures is a joining. -/
-@[to_additive prod /-- **The product joining.** The product of two invariant probability
+/-- *The product joining.* The product of two invariant probability measures is a joining. -/
+@[to_additive prod /-- *The product joining.* The product of two invariant probability
 measures is a joining. -/]
 protected theorem prod [MeasurableConstSMul M X] [MeasurableConstSMul M Y]
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [SMulInvariantMeasure M X μ]
@@ -106,22 +115,22 @@ protected theorem prod [MeasurableConstSMul M X] [MeasurableConstSMul M Y]
   isCoupling := isCoupling_prod μ ν
   smulInvariantMeasure := inferInstance
 
-/-- **Interchanging the coordinates.** The image of a joining of `μ` and `ν` under `Prod.swap` is
-a joining of `ν` and `μ`. -/
-@[to_additive /-- **Interchanging the coordinates.** The image of a joining of `μ` and `ν` under
-`Prod.swap` is a joining of `ν` and `μ`. -/]
+/-- *Interchanging the coordinates.* The image of a joining of {lean}`μ` and {lean}`ν` under
+{name}`Prod.swap` is a joining of {lean}`ν` and {lean}`μ`. -/
+@[to_additive /-- *Interchanging the coordinates.* The image of a joining of {lean}`μ` and {lean}`ν`
+under {name}`Prod.swap` is a joining of {lean}`ν` and {lean}`μ`. -/]
 theorem swap (h : IsJoiningSMul M μ ν ξ) : IsJoiningSMul M ν μ (ξ.map Prod.swap) where
   isCoupling := h.isCoupling.swap
   smulInvariantMeasure :=
     (MeasurableEquiv.prodComm.measurableEmbedding.smulInvariantMeasure_map_iff fun _ _ ↦ rfl).2
       h.smulInvariantMeasure
 
-/-- **Factor maps push joinings forward.** If `π` and `q` are factor maps of the actions from
-`(X, μ)` to `(X', μ')` and from `(Y, ν)` to `(Y', ν')`, the image of a joining of `μ` and `ν`
-under `Prod.map π q` is a joining of `μ'` and `ν'`. -/
-@[to_additive map_prodMap /-- **Factor maps push joinings forward.** If `π` and `q` are factor
-maps of the additive actions, the image of a joining under `Prod.map π q` is a joining of the
-factors. -/]
+/-- *Factor maps push joinings forward.* If {lean}`π` and {lean}`q` are factor maps of the actions
+from $`(X, \mu)` to $`(X', \mu')` and from $`(Y, \nu)` to $`(Y', \nu')`, the image of a joining of
+{lean}`μ` and {lean}`ν` under {lean}`Prod.map π q` is a joining of {lean}`μ'` and {lean}`ν'`. -/
+@[to_additive map_prodMap /-- *Factor maps push joinings forward.* If {lean}`π` and {lean}`q` are
+factor maps of the additive actions, the image of a joining under {lean}`Prod.map π q` is a joining
+of the factors. -/]
 theorem map_prodMap [MeasurableConstSMul M X'] [MeasurableConstSMul M Y'] {π : X → X'}
     {q : Y → Y'} (hπ : IsFactorMapSMul M π μ μ') (hq : IsFactorMapSMul M q ν ν')
     (h : IsJoiningSMul M μ ν ξ) : IsJoiningSMul M μ' ν' (ξ.map (Prod.map π q)) := by
@@ -140,12 +149,12 @@ theorem map_prodMap [MeasurableConstSMul M X'] [MeasurableConstSMul M Y'] {π : 
         (hq.comp_smul_ae_eq m)] with p h₁ h₂
     exact Prod.ext h₁ h₂
 
-/-- **Graph joinings.** If `π` is a factor map of the actions from `(X, μ)` to `(Y, ν)` and `μ` is
-invariant, the graph measure `graphPlan π μ = μ.map (fun x ↦ (x, π x))` is a joining of `μ` and
-`ν`. -/
-@[to_additive /-- **Graph joinings.** If `π` is a factor map of the additive actions from
-`(X, μ)` to `(Y, ν)` and `μ` is invariant, the graph measure `graphPlan π μ` is a joining of `μ`
-and `ν`. -/]
+/-- *Graph joinings.* If {lean}`π` is a factor map of the actions from $`(X, \mu)` to $`(Y, \nu)`
+and {lean}`μ` is invariant, the graph measure
+{lean}`TauCeti.graphPlan π μ = μ.map (fun x ↦ (x, π x))` is a joining of {lean}`μ` and {lean}`ν`. -/
+@[to_additive /-- *Graph joinings.* If {lean}`π` is a factor map of the additive actions from
+$`(X, \mu)` to $`(Y, \nu)` and {lean}`μ` is invariant, the graph measure
+{lean}`TauCeti.graphPlan π μ` is a joining of {lean}`μ` and {lean}`ν`. -/]
 theorem graphPlan [MeasurableConstSMul M X] [MeasurableConstSMul M Y] [SMulInvariantMeasure M X μ]
     {π : X → Y} (hπ : IsFactorMapSMul M π μ ν) : IsJoiningSMul M μ ν (graphPlan π μ) := by
   have hm : Measurable fun x ↦ (x, π x) := measurable_id.prodMk hπ.measurePreserving.measurable

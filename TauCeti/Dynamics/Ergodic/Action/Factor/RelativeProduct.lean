@@ -8,49 +8,57 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.Factor.Disintegration
 public import TauCeti.Dynamics.Ergodic.Action.Joining
 public import TauCeti.MeasureTheory.MeasurableSpace.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relatively independent product over a common factor
 
-Let `π : X → Z` and `q : Y → Z` be measurable maps from standard Borel spaces carrying finite
-measures `μ` and `ν`, and write `μ_z = factorDisintegration π μ z` and
-`ν_z = factorDisintegration q ν z` for the disintegrations over the factors. The *relatively
-independent product* `TauCeti.relativeIndependentJoining π q μ ν` is the measure
-`∫ (μ_z.prod ν_z) dρ(z)` on `X × Y`, where `ρ = μ.map π`: points of `X` and `Y` are drawn
-independently from the fibres over a common point of the base. The *relative self-product*
-`TauCeti.relativeSelfJoining π μ` takes `q = π`.
+Let $`\pi : X \to Z` and $`q : Y \to Z` be measurable maps from standard Borel spaces carrying
+finite measures $`\mu` and $`\nu`, and write
+$`\mu_z = \operatorname{factorDisintegration}(\pi, \mu, z)` and
+$`\nu_z = \operatorname{factorDisintegration}(q, \nu, z)` for the disintegrations over the factors.
+The *relatively independent product* {forward_lean}`TauCeti.relativeIndependentJoining π q μ ν` is
+the measure $`\int (\mu_z \otimes \nu_z)\, d\rho(z)` on $`X \times Y`, where
+$`\rho = \operatorname{map}(\pi, \mu)`: points of $`X` and $`Y` are drawn independently from the
+fibres over a common point of the base. The _relative self-product_
+{forward_lean}`TauCeti.relativeSelfJoining π μ` takes $`q = \pi`.
 
-If `π` and `q` carry `μ` and `ν` to the same measure `ρ`, the relative product has marginals `μ`
-and `ν` (`TauCeti.isCoupling_relativeIndependentJoining`) and is concentrated on the fibre product
-`{(x, y) | π x = q y}` (`TauCeti.ae_relativeIndependentJoining`), so it is the image under the
-inclusion of a measure on the fibre product `Function.Pullback π q`
-(`TauCeti.map_subtypeVal_relativeIndependentJoiningFiber`). For measure-preserving actions of
-a group and factor maps `π`, `q` of actions, the equivariance of the disintegrations
-(`TauCeti.IsFactorMapSMul.ae_map_smul_factorDisintegration`) makes it invariant under the diagonal
-action (`TauCeti.IsFactorMapSMul.map_smul_relativeIndependentJoining`), so it is a joining
-(`TauCeti.IsFactorMapSMul.isJoiningSMul_relativeIndependentJoining`); for the self-product this is
-`TauCeti.IsFactorMapSMul.relativeSelfJoining_measurePreserving`.
+If $`\pi` and $`q` carry $`\mu` and $`\nu` to the same measure $`\rho`, the relative product has
+marginals $`\mu` and $`\nu` ({forward}`TauCeti.isCoupling_relativeIndependentJoining`) and is
+concentrated on the fibre product $`\{(x, y) \mid \pi(x) = q(y)\}`
+({forward}`TauCeti.ae_relativeIndependentJoining`), so it is the image under the inclusion of a
+measure on the fibre product {forward_lean}`Function.Pullback π q`
+({forward}`TauCeti.map_subtypeVal_relativeIndependentJoiningFiber`). For measure-preserving actions
+of a group and factor maps $`\pi`, $`q` of actions, the equivariance of the disintegrations
+({name}`TauCeti.IsFactorMapSMul.ae_map_smul_factorDisintegration`) makes it invariant under the
+diagonal action ({forward}`TauCeti.IsFactorMapSMul.map_smul_relativeIndependentJoining`), so it is a
+joining ({forward}`TauCeti.IsFactorMapSMul.isJoiningSMul_relativeIndependentJoining`); for the
+self-product this is {forward}`TauCeti.IsFactorMapSMul.relativeSelfJoining_measurePreserving`.
 
 Over a one-point factor the relative product of probability measures is the ordinary product
-(`TauCeti.relativeIndependentJoining_const`), and over the identity factor the relative
-self-product is the diagonal coupling `μ.diagonalCoupling` (`TauCeti.relativeSelfJoining_id`).
-If `π` and `q` carry `μ` and `ν` to `ρ`, the map `π × q` carries the relative product to the
-diagonal coupling `ρ.diagonalCoupling` (`TauCeti.map_prodMap_relativeIndependentJoining`).
+({forward}`TauCeti.relativeIndependentJoining_const`), and over the identity factor the relative
+self-product is the diagonal coupling {forward_lean}`MeasureTheory.Measure.diagonalCoupling μ`
+({forward}`TauCeti.relativeSelfJoining_id`). If $`\pi` and $`q` carry $`\mu` and $`\nu` to $`\rho`,
+the map $`\pi \times q` carries the relative product to the diagonal coupling
+{forward_lean}`MeasureTheory.Measure.diagonalCoupling ρ`
+({forward}`TauCeti.map_prodMap_relativeIndependentJoining`).
 
 ## Main definitions
 
-* `TauCeti.relativeIndependentJoining π q μ ν`: the relatively independent product of `μ` and `ν`
-  over the factors `π` and `q`.
-* `TauCeti.relativeSelfJoining π μ`: the relative self-product of `μ` over `π`.
-* `TauCeti.relativeIndependentJoiningFiber π q μ ν`: the relatively independent product as a
-  measure on the fibre product `Function.Pullback π q`.
+* {forward_lean}`TauCeti.relativeIndependentJoining π q μ ν`: the relatively independent product
+  of $`\mu` and $`\nu` over the factors $`\pi` and $`q`.
+* {forward_lean}`TauCeti.relativeSelfJoining π μ`: the relative self-product of $`\mu` over $`\pi`.
+* {forward_lean}`TauCeti.relativeIndependentJoiningFiber π q μ ν`: the relatively independent
+  product as a measure on the fibre product {forward_lean}`Function.Pullback π q`.
 
 ## References
 
 * H. Furstenberg, *Ergodic behavior of diagonal measures and a theorem of Szemerédi on arithmetic
   progressions*, J. Analyse Math. 31 (1977), where relatively independent products over a common
   factor are used for the structure theory behind multiple recurrence.
-* E. Glasner, *Ergodic Theory via Joinings*, Mathematical Surveys and Monographs 101, AMS, 2003,
+* E. Glasner, _Ergodic Theory via Joinings_, Mathematical Surveys and Monographs 101, AMS, 2003,
   the relatively independent joining over a common factor.
 -/
 
@@ -65,9 +73,10 @@ variable {X Y Z : Type*} [MeasurableSpace X] [StandardBorelSpace X] [Nonempty X]
   {μ : Measure X} [IsFiniteMeasure μ] {ν : Measure Y} [IsFiniteMeasure ν] {ρ : Measure Z}
   {π : X → Z} {q : Y → Z}
 
-/-- The **relatively independent product** of `μ` and `ν` over the factors `π : X → Z` and
-`q : Y → Z`: the measure `∫ (μ_z.prod ν_z) dρ(z)` on `X × Y`, where `μ_z` and `ν_z` are the
-disintegrations of `μ` over `π` and of `ν` over `q`, and `ρ = μ.map π`. -/
+/-- The *relatively independent product* of {lean}`μ` and {lean}`ν` over the factors
+$`\pi : X \to Z` and $`q : Y \to Z`: the measure $`\int (\mu_z \otimes \nu_z)\, d\rho(z)` on
+$`X \times Y`, where $`\mu_z` and $`\nu_z` are the disintegrations of {lean}`μ` over {lean}`π` and
+of {lean}`ν` over {lean}`q`, and $`\rho = \operatorname{map}(\pi, \mu)`. -/
 noncomputable def relativeIndependentJoining (π : X → Z) (q : Y → Z) (μ : Measure X)
     (ν : Measure Y) [IsFiniteMeasure μ] [IsFiniteMeasure ν] : Measure (X × Y) :=
   (factorDisintegration π μ ×ₖ factorDisintegration q ν) ∘ₘ μ.map π
@@ -78,8 +87,8 @@ theorem relativeIndependentJoining_def (π : X → Z) (q : Y → Z) (μ : Measur
       (factorDisintegration π μ ×ₖ factorDisintegration q ν) ∘ₘ μ.map π :=
   (rfl)
 
-/-- The **relative self-product** of `μ` over the factor `π`: the relatively independent product
-of `μ` with itself over `π`. -/
+/-- The *relative self-product* of {lean}`μ` over the factor {lean}`π`: the relatively independent
+product of {lean}`μ` with itself over {lean}`π`. -/
 noncomputable def relativeSelfJoining (π : X → Z) (μ : Measure X) [IsFiniteMeasure μ] :
     Measure (X × X) :=
   relativeIndependentJoining π π μ μ
@@ -111,21 +120,23 @@ instance isProbabilityMeasure_relativeSelfJoining [IsProbabilityMeasure μ] :
   rw [relativeSelfJoining_def]
   infer_instance
 
-/-- If `π` carries `μ` to `ρ`, the relatively independent product is `∫ (μ_z.prod ν_z) dρ(z)`. -/
+/-- If {lean}`π` carries {lean}`μ` to {lean}`ρ`, the relatively independent product is
+$`\int (\mu_z \otimes \nu_z)\, d\rho(z)`. -/
 theorem relativeIndependentJoining_eq_comp (hπ : MeasurePreserving π μ ρ) :
     relativeIndependentJoining π q μ ν =
       (factorDisintegration π μ ×ₖ factorDisintegration q ν) ∘ₘ ρ := by
   rw [relativeIndependentJoining_def, hπ.map_eq]
 
-/-- **First marginal.** If `π` carries `μ` to `ρ`, the first marginal of the relatively independent
-product of `μ` and `ν` is `μ`. -/
+/-- *First marginal.* If {lean}`π` carries {lean}`μ` to {lean}`ρ`, the first marginal of the
+relatively independent product of {lean}`μ` and {lean}`ν` is {lean}`μ`. -/
 theorem fst_relativeIndependentJoining (hπ : MeasurePreserving π μ ρ) :
     (relativeIndependentJoining π q μ ν).fst = μ := by
   rw [relativeIndependentJoining_eq_comp hπ, Measure.fst, Measure.map_comp _ _ measurable_fst,
     ← Kernel.fst_eq, Kernel.fst_prod, factorDisintegration_comp hπ]
 
-/-- **Marginals.** If `π` and `q` carry `μ` and `ν` to the same measure `ρ`, the relatively
-independent product of `μ` and `ν` is a coupling of `μ` and `ν`. -/
+/-- *Marginals.* If {lean}`π` and {lean}`q` carry {lean}`μ` and {lean}`ν` to the same measure
+{lean}`ρ`, the relatively independent product of {lean}`μ` and {lean}`ν` is a coupling of {lean}`μ`
+and {lean}`ν`. -/
 theorem isCoupling_relativeIndependentJoining (hπ : MeasurePreserving π μ ρ)
     (hq : MeasurePreserving q ν ρ) : IsCoupling (relativeIndependentJoining π q μ ν) μ ν where
   fst_eq := fst_relativeIndependentJoining hπ
@@ -133,14 +144,15 @@ theorem isCoupling_relativeIndependentJoining (hπ : MeasurePreserving π μ ρ)
     rw [relativeIndependentJoining_eq_comp hπ, Measure.snd, Measure.map_comp _ _ measurable_snd,
       ← Kernel.snd_eq, Kernel.snd_prod, factorDisintegration_comp hq]
 
-/-- If `π` carries `μ` to `ρ`, then `π` applied to the first coordinate carries the relatively
-independent product of `μ` and `ν` to `ρ`. -/
+/-- If {lean}`π` carries {lean}`μ` to {lean}`ρ`, then {lean}`π` applied to the first coordinate
+carries the relatively independent product of {lean}`μ` and {lean}`ν` to {lean}`ρ`. -/
 theorem measurePreserving_comp_fst_relativeIndependentJoining (hπ : MeasurePreserving π μ ρ) :
     MeasurePreserving (fun p : X × Y ↦ π p.1) (relativeIndependentJoining π q μ ν) ρ :=
   hπ.comp ⟨measurable_fst, fst_relativeIndependentJoining hπ⟩
 
-/-- **Concentration on the fibre product.** If `π` and `q` carry `μ` and `ν` to the same measure
-`ρ`, then almost every point `(x, y)` for the relatively independent product has `π x = q y`. -/
+/-- *Concentration on the fibre product.* If {lean}`π` and {lean}`q` carry {lean}`μ` and {lean}`ν`
+to the same measure {lean}`ρ`, then almost every point $`(x, y)` for the relatively independent
+product has $`\pi x = q y`. -/
 theorem ae_relativeIndependentJoining [MeasurableEq Z] (hπ : MeasurePreserving π μ ρ)
     (hq : MeasurePreserving q ν ρ) : ∀ᵐ p ∂relativeIndependentJoining π q μ ν, π p.1 = q p.2 := by
   have hs := hπ.measurable.measurableSet_fiberProduct hq.measurable
@@ -153,9 +165,10 @@ theorem ae_relativeIndependentJoining [MeasurableEq Z] (hπ : MeasurePreserving 
   filter_upwards [hy] with y hy
   rw [hx, hy]
 
-/-- **Disintegration over the first factor.** If `π` carries `μ` to `ρ`, the disintegration of
-the relatively independent product over `p ↦ π p.1` is, `ρ`-almost everywhere, the fibrewise
-product of the disintegrations of `μ` over `π` and of `ν` over `q`. -/
+/-- *Disintegration over the first factor.* If {lean}`π` carries {lean}`μ` to {lean}`ρ`, the
+disintegration of the relatively independent product over {lean}`fun p : X × Y ↦ π p.1` is,
+{lean}`ρ`-almost everywhere, the fibrewise product of the disintegrations of {lean}`μ` over
+{lean}`π` and of {lean}`ν` over {lean}`q`. -/
 theorem factorDisintegration_comp_fst_relativeIndependentJoining_ae_eq [MeasurableEq Z]
     (hπ : MeasurePreserving π μ ρ) :
     factorDisintegration (fun p : X × Y ↦ π p.1) (relativeIndependentJoining π q μ ν) =ᵐ[ρ]
@@ -168,9 +181,9 @@ theorem factorDisintegration_comp_fst_relativeIndependentJoining_ae_eq [Measurab
 
 section Fiber
 
-/-- The **relatively independent product on the fibre product**: the restriction of the
-relatively independent product of `μ` and `ν` over `π` and `q` to the fibre product
-`Function.Pullback π q`, as a measure on this subtype of `X × Y`. -/
+/-- The *relatively independent product on the fibre product*: the restriction of the relatively
+independent product of {lean}`μ` and {lean}`ν` over {lean}`π` and {lean}`q` to the fibre product
+{lean}`Function.Pullback π q`, as a measure on this subtype of $`X \times Y`. -/
 noncomputable def relativeIndependentJoiningFiber (π : X → Z) (q : Y → Z) (μ : Measure X)
     (ν : Measure Y) [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     Measure (π.Pullback q) :=
@@ -184,9 +197,9 @@ theorem relativeIndependentJoiningFiber_def (π : X → Z) (q : Y → Z) (μ : M
 
 variable [MeasurableEq Z]
 
-/-- **The fibre product carries the relatively independent product.** If `π` and `q` carry `μ` and
-`ν` to `ρ`, the image of the measure on the fibre product under the inclusion is the relatively
-independent product. -/
+/-- *The fibre product carries the relatively independent product.* If {lean}`π` and {lean}`q` carry
+{lean}`μ` and {lean}`ν` to {lean}`ρ`, the image of the measure on the fibre product under the
+inclusion is the relatively independent product. -/
 theorem map_subtypeVal_relativeIndependentJoiningFiber (hπ : MeasurePreserving π μ ρ)
     (hq : MeasurePreserving q ν ρ) :
     (relativeIndependentJoiningFiber π q μ ν).map Subtype.val =
@@ -224,8 +237,8 @@ theorem isProbabilityMeasure_relativeIndependentJoiningFiber [IsProbabilityMeasu
 
 end Fiber
 
-/-- **Over a one-point factor the relative product of probability measures is their product**
-`μ.prod ν`. -/
+/-- *Over a one-point factor the relative product of probability measures is their product*
+{lean}`μ.prod ν`. -/
 @[simp]
 theorem relativeIndependentJoining_const [MeasurableSingletonClass Z] [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (c : Z) :
@@ -234,8 +247,8 @@ theorem relativeIndependentJoining_const [MeasurableSingletonClass Z] [IsProbabi
     Measure.dirac_bind (Kernel.measurable _), Kernel.prod_apply, factorDisintegration_const_apply,
     factorDisintegration_const_apply]
 
-/-- **Over the identity factor the relative self-product is the diagonal coupling**, the
-pushforward of `μ` along `x ↦ (x, x)`. -/
+/-- *Over the identity factor the relative self-product is the diagonal coupling*, the
+pushforward of {lean}`μ` along $`x \mapsto (x, x)`. -/
 @[simp]
 theorem relativeSelfJoining_id : relativeSelfJoining (id : X → X) μ = μ.diagonalCoupling := by
   rw [relativeSelfJoining_def, relativeIndependentJoining_def, Measure.map_id,
@@ -245,9 +258,10 @@ theorem relativeSelfJoining_id : relativeSelfJoining (id : X → X) μ = μ.diag
   filter_upwards [factorDisintegration_id_ae_eq (μ := μ)] with x hx
   rw [Kernel.prod_apply, hx, Kernel.id_apply, Measure.dirac_prod_dirac, Kernel.deterministic_apply]
 
-/-- **The factors carry the relative product to the diagonal.** If `π` and `q` carry `μ` and `ν`
-to the same measure `ρ`, then `π × q` carries the relatively independent product of `μ` and `ν` to
-the diagonal coupling `ρ.diagonalCoupling`. -/
+/-- *The factors carry the relative product to the diagonal.* If {lean}`π` and {lean}`q` carry
+{lean}`μ` and {lean}`ν` to the same measure {lean}`ρ`, then $`\pi \times q` carries the relatively
+independent product of {lean}`μ` and {lean}`ν` to the diagonal coupling {lean}`ρ.diagonalCoupling`.
+-/
 theorem map_prodMap_relativeIndependentJoining [MeasurableEq Z] (hπ : MeasurePreserving π μ ρ)
     (hq : MeasurePreserving q ν ρ) :
     (relativeIndependentJoining π q μ ν).map (Prod.map π q) = ρ.diagonalCoupling := by
@@ -267,13 +281,14 @@ variable {G : Type*} [Group G] [MulAction G X] [MulAction G Y] [MulAction G Z]
   [MeasurableConstSMul G X] [MeasurableConstSMul G Y] [MeasurableConstSMul G Z]
   [SMulInvariantMeasure G X μ] [SMulInvariantMeasure G Y ν] [MeasurableEq Z]
 
-/-- **Invariance of the relative product.** Let a group `G` act measurably on `X`, `Y` and `Z`,
-with `μ` and `ν` invariant, and let `π` and `q` be factor maps of the actions onto the same
-`(Z, ρ)`. Then the relatively independent product is invariant under the diagonal action. -/
-@[to_additive /-- **Invariance of the relative product.** Let an additive group `G` act
-measurably on `X`, `Y` and `Z`, with `μ` and `ν` invariant, and let `π` and `q` be factor maps of
-the actions onto the same `(Z, ρ)`. Then the relatively independent product is invariant under
-the diagonal action. -/]
+/-- *Invariance of the relative product.* Let a group {lean}`G` act measurably on {lean}`X`,
+{lean}`Y` and {lean}`Z`, with {lean}`μ` and {lean}`ν` invariant, and let {lean}`π` and {lean}`q` be
+factor maps of the actions onto the same $`(Z, \rho)`. Then the relatively independent product is
+invariant under the diagonal action. -/
+@[to_additive /-- *Invariance of the relative product.* Let an additive group {lean}`G` act
+measurably on {lean}`X`, {lean}`Y` and {lean}`Z`, with {lean}`μ` and {lean}`ν` invariant, and let
+{lean}`π` and {lean}`q` be factor maps of the actions onto the same $`(Z, \rho)`. Then the
+relatively independent product is invariant under the diagonal action. -/]
 theorem IsFactorMapSMul.map_smul_relativeIndependentJoining (hπ : IsFactorMapSMul G π μ ρ)
     (hq : IsFactorMapSMul G q ν ρ) (g : G) :
     (relativeIndependentJoining π q μ ν).map (g • ·) = relativeIndependentJoining π q μ ν := by
@@ -304,23 +319,23 @@ theorem IsFactorMapSMul.smulInvariantMeasure_relativeIndependentJoining
     rw [← Measure.map_apply (measurable_const_smul g) hs,
       hπ.map_smul_relativeIndependentJoining hq g]⟩
 
-/-- **The relative product is a joining.** The relatively independent product of invariant
-measures over factor maps of actions onto a common factor is a joining of `μ` and `ν`. -/
-@[to_additive /-- **The relative product is a joining.** The relatively independent product of
-invariant measures over factor maps of additive actions onto a common factor is a joining of `μ`
-and `ν`. -/]
+/-- *The relative product is a joining.* The relatively independent product of invariant measures
+over factor maps of actions onto a common factor is a joining of {lean}`μ` and {lean}`ν`. -/
+@[to_additive /-- *The relative product is a joining.* The relatively independent product of
+invariant measures over factor maps of additive actions onto a common factor is a joining of
+{lean}`μ` and {lean}`ν`. -/]
 theorem IsFactorMapSMul.isJoiningSMul_relativeIndependentJoining (hπ : IsFactorMapSMul G π μ ρ)
     (hq : IsFactorMapSMul G q ν ρ) :
     IsJoiningSMul G μ ν (relativeIndependentJoining π q μ ν) where
   isCoupling := isCoupling_relativeIndependentJoining hπ.measurePreserving hq.measurePreserving
   smulInvariantMeasure := hπ.smulInvariantMeasure_relativeIndependentJoining hq
 
-/-- **Invariance of the relative self-product.** For a factor map `π` of a measure-preserving
-action of a group, each `g` preserves the relative self-product of `μ` over `π` under the diagonal
-action. -/
-@[to_additive /-- **Invariance of the relative self-product.** For a factor map `π` of a
-measure-preserving additive action of a group, each `g` preserves the relative self-product of `μ`
-over `π` under the diagonal action. -/]
+/-- *Invariance of the relative self-product.* For a factor map {lean}`π` of a measure-preserving
+action of a group, each {lean}`g` preserves the relative self-product of {lean}`μ` over {lean}`π`
+under the diagonal action. -/
+@[to_additive /-- *Invariance of the relative self-product.* For a factor map {lean}`π` of a
+measure-preserving additive action of a group, each {lean}`g` preserves the relative self-product of
+{lean}`μ` over {lean}`π` under the diagonal action. -/]
 theorem IsFactorMapSMul.relativeSelfJoining_measurePreserving (hπ : IsFactorMapSMul G π μ ρ)
     (g : G) :
     MeasurePreserving (g • · : X × X → X × X) (relativeSelfJoining π μ)

@@ -16,47 +16,53 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo.DetOneSubPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zeta function of a hyperbolic automorphism of the two-torus
 
-Let `A` be a `2 × 2` integer matrix with determinant `δ = ± 1` and trace `τ`, and let `σ` be the
-sign of `τ`. The `n`-th iterate of the toral endomorphism `f_A` of `𝕋² = ℝ² / ℤ²` has
-`|det (1 - A ^ n)|` fixed points (`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism`). When
-`τ ≠ 0` and `1 + δ ≤ |τ|`, in particular when `A` is hyperbolic, the sign of `det (1 - A ^ n)` is
-`-σⁿ` (or it vanishes), so the counts are
+Let $`A` be a $`2 \times 2` integer matrix with determinant $`\delta = \pm 1` and trace $`\tau`, and
+let $`\sigma` be the sign of $`\tau`. The $`n`-th iterate of the toral endomorphism $`f_A` of
+$`\mathbb{T}^2 = \mathbb{R}^2 / \mathbb{Z}^2` has $`|\det (1 - A^n)|` fixed points
+({name}`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism`). When $`\tau \ne 0` and
+$`1 + \delta \le |\tau|`, in particular when $`A` is hyperbolic, the sign of $`\det (1 - A^n)` is
+$`-\sigma^n` (or it vanishes), so the counts are
 
-`Nₙ = #Fix(f_Aⁿ) = σⁿ (tr (A ^ n) - 1 - δⁿ)`
+$`N_n = \#\operatorname{Fix}(f_A^n) = \sigma^n (\operatorname{tr}(A^n) - 1 - \delta^n)`
 
-(`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism_fin_two`). The numbers `σⁿ tr (A ^ n)`
-are the traces of the powers of `σ A`, a matrix of trace `|τ|` and determinant `δ`, so
-`∑ₙ σⁿ tr (A ^ n) tⁿ / n = -log (1 - |τ| t + δ t²)`, while `∑ₙ (σⁿ + (σ δ)ⁿ) tⁿ / n` is
-`-log ((1 - σ t) (1 - σ δ t))`. Exponentiating, the Artin–Mazur zeta function of `f_A` is the
-rational function
+({forward}`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism_fin_two`). The numbers
+$`\sigma^n tr (A^n)` are the traces of the powers of $`\sigma A`, a matrix of trace $`|\tau|` and
+determinant $`\delta`, so
+$`\sum_n \sigma^n \operatorname{tr}(A^n) t^n / n = -\log (1 - |\tau| t + \delta t^2)`, while
+$`\sum_n (\sigma^n + (\sigma \delta)^n) t^n / n` is $`-\log ((1 - \sigma t) (1 - \sigma \delta t))`.
+Exponentiating, the Artin–Mazur zeta function of $`f_A` is the rational function
 
-`ζ_{f_A}(t) = (1 - σ t) (1 - σ δ t) / (1 - |τ| t + δ t²)`
+$`\zeta_{f_A}(t) = (1 - \sigma t) (1 - \sigma \delta t) / (1 - |\tau| t + \delta t^2)`
 
-(`TauCeti.artinMazurZeta_toralEndomorphism_mul_of_le_abs_trace`, stated without inverses). A
-`2 × 2` matrix of determinant `± 1` is hyperbolic, that is, none of its complex eigenvalues has
-modulus one, exactly when `1 + δ < |τ|` (`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`), which
-gives the formula for every hyperbolic automorphism of the two-torus
-(`TauCeti.artinMazurZeta_toralEndomorphism_mul`). For Arnold's cat map `!![2, 1; 1, 1]` it reads
-`ζ(t) = (1 - t)² / (1 - 3 t + t²)`; for the golden map `!![0, 1; 1, 1]` it reads
-`ζ(t) = (1 - t²) / (1 - t - t²)`.
+({forward}`TauCeti.artinMazurZeta_toralEndomorphism_mul_of_le_abs_trace`, stated without inverses).
+A $`2 \times 2` matrix of determinant $`\pm 1` is hyperbolic, that is, none of its complex
+eigenvalues has modulus one, exactly when $`1 + \delta < |\tau|`
+({name}`Matrix.forall_mem_aroots_norm_ne_one_iff_fin_two`), which gives the formula for every
+hyperbolic automorphism of the two-torus ({forward}`TauCeti.artinMazurZeta_toralEndomorphism_mul`).
+For Arnold's cat map {lean}`!![2, 1; 1, 1]` it reads $`\zeta(t) = (1 - t)^2 / (1 - 3 t + t^2)`; for
+the golden map {lean}`!![0, 1; 1, 1]` it reads $`\zeta(t) = (1 - t^2) / (1 - t - t^2)`.
 
-The formula also covers the non-hyperbolic case `δ = 1`, `|τ| = 2`, where `±1` is a double
-eigenvalue: for the identity every `Nₙ` is `0` (the fixed points are infinite) and `ζ = 1`. It
-needs `δ = ± 1`: for `A = !![2, 0; 0, 3]` the zeta function is
-`(1 - 2 t) (1 - 3 t) / ((1 - t) (1 - 6 t))`.
+The formula also covers the non-hyperbolic case $`\delta = 1`, $`|\tau| = 2`, where $`\pm1` is a
+double eigenvalue: for the identity every $`N_n` is $`0` (the fixed points are infinite) and
+$`\zeta = 1`. It needs $`\delta = \pm 1`: for {forward_lean}`A = !![2, 0; 0, 3]` the zeta function
+is $`(1 - 2 t) (1 - 3 t) / ((1 - t) (1 - 6 t))`.
 
 ## Main results
 
-* `TauCeti.natCard_fixedPoints_iterate_toralEndomorphism_fin_two`:
-  `#Fix(f_Aⁿ) = σⁿ (tr (A ^ n) - 1 - δⁿ)`.
-* `TauCeti.artinMazurZeta_toralEndomorphism_mul_of_le_abs_trace`: for `δ = ± 1`, `τ ≠ 0` and
-  `1 + δ ≤ |τ|`, `ζ_{f_A}(t) (1 - |τ| t + δ t²) = (1 - σ t) (1 - σ δ t)`.
-* `TauCeti.artinMazurZeta_toralEndomorphism_mul`: the same identity for every hyperbolic
-  `A ∈ GL(2, ℤ)`.
+* {forward}`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism_fin_two`:
+  $`\#\operatorname{Fix}(f_A^n) = \sigma^n (\operatorname{tr}(A^n) - 1 - \delta^n)`.
+* {forward}`TauCeti.artinMazurZeta_toralEndomorphism_mul_of_le_abs_trace`: for $`\delta = \pm 1`,
+  $`\tau \ne 0` and $`1 + \delta \le |\tau|`,
+  $`\zeta_{f_A}(t) (1 - |\tau| t + \delta t^2) = (1 - \sigma t) (1 - \sigma \delta t)`.
+* {forward}`TauCeti.artinMazurZeta_toralEndomorphism_mul`: the same identity for every hyperbolic
+  $`A \in \operatorname{GL}(2, \mathbb{Z})`.
 
 ## References
 
@@ -70,10 +76,12 @@ open Function PowerSeries
 
 namespace TauCeti
 
-/-- **The fixed-point counts of an automorphism of the two-torus.** Let `A` be a `2 × 2` integer
-matrix with `det A = ± 1`, `trace A ≠ 0` and `1 + det A ≤ |trace A|`, and let `σ` be the sign of
-`trace A`. The `n`-th iterate of the toral endomorphism of `A` has
-`σⁿ (tr (A ^ n) - 1 - (det A)ⁿ)` fixed points, in the `Nat.card` sense. -/
+/-- *The fixed-point counts of an automorphism of the two-torus.* Let {lean}`A` be a $`2 \times 2`
+integer matrix with $`\det A = \pm 1`, {tactic}`trace A ≠ 0` and
+{lean}`1 + Matrix.det A ≤ |Matrix.trace A|`, and let $`\sigma` be the sign of {tactic}`trace A`. The
+{lean}`n`-th iterate of the toral endomorphism of {lean}`A` has
+$`\sigma^n (tr (A^n) - 1 - (\det A)^n)` fixed points, in the {name}`Nat.card` sense.
+-/
 theorem natCard_fixedPoints_iterate_toralEndomorphism_fin_two {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hdet : IsUnit A.det) (htr : A.trace ≠ 0) (h : 1 + A.det ≤ |A.trace|) (n : ℕ) :
     (Nat.card (fixedPoints (⇑(toralEndomorphism A))^[n]) : ℤ) =
@@ -81,12 +89,14 @@ theorem natCard_fixedPoints_iterate_toralEndomorphism_fin_two {A : Matrix (Fin 2
   rw [natCard_fixedPoints_iterate_toralEndomorphism, Int.natCast_natAbs,
     Matrix.abs_det_one_sub_pow_fin_two (Int.isUnit_iff_abs_eq.1 hdet) htr h, Int.sign_eq_sign]
 
-/-- **The zeta function of an automorphism of the two-torus.** Let `A` be a `2 × 2` integer matrix
-with determinant `δ = ± 1` and trace `τ ≠ 0` such that `1 + δ ≤ |τ|`, and let `σ` be the sign of
-`τ`. The Artin–Mazur zeta function of the toral endomorphism of `A` is
-`(1 - σ t) (1 - σ δ t) / (1 - |τ| t + δ t²)`, stated without inverses. The condition on `τ` holds
-for every hyperbolic `A` (`TauCeti.artinMazurZeta_toralEndomorphism_mul`), and also for
-`|τ| = 2` when `δ = 1`. -/
+/-- *The zeta function of an automorphism of the two-torus.* Let {lean}`A` be a $`2 \times 2`
+integer matrix with determinant $`\delta = \pm 1` and trace $`\tau \ne 0` such that
+$`1 + \delta \le |\tau|`, and let $`\sigma` be the sign of $`\tau`. The Artin–Mazur zeta function of
+the toral endomorphism of {lean}`A` is
+$`(1 - \sigma t) (1 - \sigma \delta t) / (1 - |\tau| t + \delta t^2)`, stated without inverses. The
+condition on $`\tau` holds for every hyperbolic {lean}`A`
+({forward}`TauCeti.artinMazurZeta_toralEndomorphism_mul`), and also for $`|\tau| = 2` when
+$`\delta = 1`. -/
 theorem artinMazurZeta_toralEndomorphism_mul_of_le_abs_trace {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hdet : IsUnit A.det) (htr : A.trace ≠ 0) (h : 1 + A.det ≤ |A.trace|) :
     artinMazurZeta (toralEndomorphism A) *
@@ -113,11 +123,12 @@ theorem artinMazurZeta_toralEndomorphism_mul_of_le_abs_trace {A : Matrix (Fin 2)
   push_cast
   ring
 
-/-- **The zeta function of a hyperbolic automorphism of the two-torus.** Let `A` be a `2 × 2`
-integer matrix with determinant `δ = ± 1` and trace `τ`, none of whose complex eigenvalues has
-modulus one, and let `σ` be the sign of `τ`. The Artin–Mazur zeta function
-`exp (∑ₙ #Fix(f_Aⁿ) tⁿ / n)` of the toral endomorphism `f_A` of `A` is
-`(1 - σ t) (1 - σ δ t) / (1 - |τ| t + δ t²)`, stated without inverses. -/
+/-- *The zeta function of a hyperbolic automorphism of the two-torus.* Let {lean}`A` be a
+$`2 \times 2` integer matrix with determinant $`\delta = \pm 1` and trace $`\tau`, none of whose
+complex eigenvalues has modulus one, and let $`\sigma` be the sign of $`\tau`. The Artin–Mazur zeta
+function $`\exp (\sum_n \#\operatorname{Fix}(f_A^n) t^n / n)` of the toral endomorphism $`f_A` of
+{lean}`A` is $`(1 - \sigma t) (1 - \sigma \delta t) / (1 - |\tau| t + \delta t^2)`, stated without
+inverses. -/
 theorem artinMazurZeta_toralEndomorphism_mul {A : Matrix (Fin 2) (Fin 2) ℤ}
     (hdet : IsUnit A.det) (hA : ∀ z ∈ A.charpoly.aroots ℂ, ‖z‖ ≠ 1) :
     artinMazurZeta (toralEndomorphism A) *

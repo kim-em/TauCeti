@@ -7,41 +7,48 @@ module
 
 public import TauCeti.Dynamics.Flow.Basic
 public import TauCeti.Dynamics.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topologically transitive flows
 
-A flow `ϕ` of `τ` on `X` is topologically transitive when its action `ϕ.toAddAction` is, in
-Mathlib's `AddAction.IsTopologicallyTransitive τ X`: every nonempty open set `U` meets every
-nonempty open set `V` after some time `t`, `(ϕ t '' U ∩ V).Nonempty`.
+A flow $`\phi` of $`\tau` on $`X` is topologically transitive when its action
+{name (full := Flow.toAddAction)}`toAddAction` is, in
+Mathlib's the topological transitivity of the action of $`\tau` on $`X`: every nonempty open set
+$`U` meets every nonempty open set $`V` after some time $`t`, $`\phi(t)(U) \cap V \neq \emptyset`.
 
 * A flow of an additive group with a dense orbit is transitive, in particular one with a dense
-  forward orbit (`Flow.isTopologicallyTransitive_of_dense_forwardOrbit`). On a nonempty
+  forward orbit ({forward}`Flow.isTopologicallyTransitive_of_dense_forwardOrbit`). On a nonempty
   second-countable Baire space, for instance a nonempty compact metric space, a transitive flow of
-  any additive monoid has a dense orbit (`Flow.IsTopologicallyTransitive.exists_dense_orbit`), so
-  for groups transitivity is equivalent to the existence of a dense orbit
-  (`Flow.isTopologicallyTransitive_iff_exists_dense_orbit`).
-* If some time-`t` map is topologically transitive, as the `ℕ`-action of its iterates, so is the
-  flow (`Flow.isTopologicallyTransitive_of_iterateMulAct`).
-* A flow is *forward transitive* when its restriction `ϕ.restrictNonneg` to nonnegative times is
-  transitive, that is, nonempty open sets `U` and `V` meet after some time `t ≥ 0`
-  (`Flow.isTopologicallyTransitive_restrictNonneg_iff`). On a nonempty second-countable Baire
-  space a forward-transitive flow has a dense forward orbit
-  (`Flow.exists_dense_forwardOrbit_of_isTopologicallyTransitive_restrictNonneg`). For flows of
-  groups, forward transitivity gives transitions after any prescribed time
-  (`Flow.exists_ge_and_image_inter_nonempty_of_isTopologicallyTransitive_restrictNonneg`), and a
-  dense forward orbit visits each nonempty open set after any prescribed time
-  (`Flow.exists_ge_and_apply_mem_of_dense_forwardOrbit`).
+  any additive monoid has a dense orbit
+  ({forward}`Flow.IsTopologicallyTransitive.exists_dense_orbit`), so for groups transitivity is
+  equivalent to the existence of a dense orbit
+  ({forward}`Flow.isTopologicallyTransitive_iff_exists_dense_orbit`).
+* If some time-$`t` map is topologically transitive, as the $`\mathbb{N}`-action of its iterates, so
+  is the flow ({forward}`Flow.isTopologicallyTransitive_of_iterateMulAct`).
+* A flow is _forward transitive_ when its restriction
+  {name (full := Flow.restrictNonneg)}`restrictNonneg` to nonnegative times is transitive, that
+  is, nonempty open sets $`U` and $`V` meet after some time $`t \ge 0`
+  ({forward}`Flow.isTopologicallyTransitive_restrictNonneg_iff`). On a nonempty second-countable
+  Baire space a forward-transitive flow has a dense forward orbit
+  ({forward}`Flow.exists_dense_forwardOrbit_of_isTopologicallyTransitive_restrictNonneg`). For flows
+  of groups, forward transitivity gives transitions after any prescribed time
+  ({forward}`Flow.exists_ge_and_image_inter_nonempty_of_isTopologicallyTransitive_restrictNonneg`),
+  and a dense forward orbit visits each nonempty open set after any prescribed time
+  ({forward}`Flow.exists_ge_and_apply_mem_of_dense_forwardOrbit`).
 
-A dense orbit cannot be replaced by a dense forward orbit: the translation flow `x ↦ x + t` of
-the compact metrizable space `EReal` without isolated points is transitive, but every forward
-orbit lies in `[x, ⊤]`. The converse of the time-`t` statement also fails: the unit-speed flow of
-the circle is transitive while its time-`1` map is the identity. Both are in
-`TauCeti.Examples.Dynamics.Flow.Transitive`.
+A dense orbit cannot be replaced by a dense forward orbit: the translation flow $`x \mapsto x + t`
+of the compact metrizable space {name}`EReal` without isolated points is transitive, but every
+forward orbit lies in $`[x, \top]`. The converse of the time-$`t` statement also fails: the
+unit-speed flow of the circle is transitive while its time-$`1` map is the identity. Both are in
+{module -checked}`TauCeti.Examples.Dynamics.Flow.Transitive`.
 
 ## Main definitions
 
-* `Flow.IsTopologicallyTransitive ϕ`: the action `ϕ.toAddAction` is topologically transitive.
+* {forward}`Flow.IsTopologicallyTransitive`: a flow $`\phi` is transitive when its action
+  {name (full := Flow.toAddAction)}`toAddAction` is topologically transitive.
 -/
 
 public section
@@ -56,8 +63,8 @@ section AddMonoid
 
 variable [AddMonoid τ] (ϕ : Flow τ X)
 
-/-- A flow is *topologically transitive* when its action `ϕ.toAddAction` is: for nonempty open
-sets `U` and `V` there is a time `t` with `ϕ t '' U ∩ V` nonempty. -/
+/-- A flow is _topologically transitive_ when its action {lean}`ϕ.toAddAction` is: for nonempty open
+sets $`U` and $`V` there is a time $`t` with $`\phi t '' U \cap V` nonempty. -/
 def IsTopologicallyTransitive : Prop :=
   @AddAction.IsTopologicallyTransitive τ X _ _ ϕ.toAddAction
 
@@ -67,8 +74,8 @@ theorem isTopologicallyTransitive_def :
     ϕ.IsTopologicallyTransitive ↔ @AddAction.IsTopologicallyTransitive τ X _ _ ϕ.toAddAction :=
   Iff.rfl
 
-/-- A flow is topologically transitive exactly when for nonempty open sets `U` and `V` some
-time-`t` image `ϕ t '' U` meets `V`. -/
+/-- A flow is topologically transitive exactly when for nonempty open sets $`U` and $`V` some
+time-$`t` image $`\phi t '' U` meets $`V`. -/
 theorem isTopologicallyTransitive_iff :
     ϕ.IsTopologicallyTransitive ↔ ∀ ⦃U V : Set X⦄, IsOpen U → U.Nonempty → IsOpen V →
       V.Nonempty → ∃ t : τ, (ϕ t '' U ∩ V).Nonempty := by
@@ -77,8 +84,8 @@ theorem isTopologicallyTransitive_iff :
   -- `t +ᵥ U` is `ϕ t '' U` by definition of `Flow.toAddAction`.
   rfl
 
-/-- **Time-`t` maps.** If the time-`t` map of a flow is topologically transitive, as the
-`ℕ`-action of its iterates, then so is the flow. -/
+/-- *Time-{lean}`t` maps.* If the time-{lean}`t` map of a flow is topologically transitive, as the
+$`\mathbb{N}`-action of its iterates, then so is the flow. -/
 theorem isTopologicallyTransitive_of_iterateMulAct (t : τ)
     [h : MulAction.IsTopologicallyTransitive (IterateMulAct (ϕ t)) X] :
     ϕ.IsTopologicallyTransitive := by
@@ -157,8 +164,8 @@ section ForwardGroup
 
 variable [AddGroup τ] [Preorder τ] [AddLeftMono τ] {ϕ : Flow τ X}
 
-/-- In a forward-transitive flow, for nonempty open sets `U` and `V` and every time `T` there is
-a time `t ≥ T` with `ϕ t '' U ∩ V` nonempty. -/
+/-- In a forward-transitive flow, for nonempty open sets {lean}`U` and {lean}`V` and every time
+{lean}`T` there is a time $`t \ge T` with $`\phi t '' U \cap V` nonempty. -/
 theorem exists_ge_and_image_inter_nonempty_of_isTopologicallyTransitive_restrictNonneg
     (h : ϕ.restrictNonneg.IsTopologicallyTransitive) (T : τ) {U V : Set X}
     (hU : IsOpen U) (hU₀ : U.Nonempty) (hV : IsOpen V) (hV₀ : V.Nonempty) :

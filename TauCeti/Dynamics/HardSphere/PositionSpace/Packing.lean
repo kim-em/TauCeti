@@ -8,6 +8,8 @@ module
 public import TauCeti.Dynamics.HardSphere.PositionSpace.Measure
 public import TauCeti.Geometry.Euclidean.Volume.UnitBall
 
+set_option doc.verso true
+
 /-!
 # Shell volumes and packings in flat position spaces
 

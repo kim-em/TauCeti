@@ -11,33 +11,37 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import TauCeti.LinearAlgebra.Matrix.FiniteOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodic toral endomorphisms and roots of unity
 
-The toral endomorphism of an integer matrix `A` is ergodic for the Haar probability iff every
-nonzero frequency has an infinite orbit under `n ↦ Aᵀ *ᵥ n`
-(`TauCeti.ergodic_toralEndomorphism_iff`). Ergodicity forces `det A ≠ 0`, and for `det A ≠ 0` some
-nonzero integer vector has a finite orbit under `Aᵀ` iff some eigenvalue of `Aᵀ`, equivalently of
-`A` (`Matrix.spectrum_transpose`), is a root of unity
-(`Matrix.exists_ne_zero_finite_orbit_mulVec_iff`). Hence the toral endomorphism of `A` is ergodic
-iff `det A ≠ 0` and no eigenvalue of `A`, in any algebraically closed field of characteristic
-zero, is a root of unity (`TauCeti.ergodic_toralEndomorphism_iff_forall_pow_ne_one`).
+The toral endomorphism of an integer matrix $`A` is ergodic for the Haar probability iff every
+nonzero frequency has an infinite orbit under $`n \mapsto A^T n`
+({name}`TauCeti.ergodic_toralEndomorphism_iff`). Ergodicity forces $`\det A \ne 0`, and for
+$`\det A \ne 0` some nonzero integer vector has a finite orbit under $`A^T` iff some eigenvalue of
+$`A^T`, equivalently of $`A` ({name}`Matrix.spectrum_transpose`), is a root of unity
+({name}`Matrix.exists_ne_zero_finite_orbit_mulVec_iff`). Hence the toral endomorphism of $`A` is
+ergodic iff $`\det A \ne 0` and no eigenvalue of $`A`, in any algebraically closed field of
+characteristic zero, is a root of unity
+({forward}`TauCeti.ergodic_toralEndomorphism_iff_forall_pow_ne_one`).
 
-An eigenvalue `μ` of `A` has `μ ^ p = 1` iff `1` is an eigenvalue of `A ^ p`, that is
-`det (1 - A ^ p) = 0`. This gives a criterion in terms of integer determinants
-(`TauCeti.ergodic_toralEndomorphism_iff_det_one_sub_pow_ne_zero`).
+An eigenvalue $`\mu` of $`A` has $`\mu^p = 1` iff $`1` is an eigenvalue of $`A^p`, that is
+$`\det (1 - A^p) = 0`. This gives a criterion in terms of integer determinants
+({forward}`TauCeti.ergodic_toralEndomorphism_iff_det_one_sub_pow_ne_zero`).
 
 ## Main results
 
-* `TauCeti.ergodic_toralEndomorphism_iff_forall_pow_ne_one`: ergodic iff `det A ≠ 0` and no
-  eigenvalue of `A` is a root of unity.
-* `TauCeti.ergodic_toralEndomorphism_iff_det_one_sub_pow_ne_zero`: ergodic iff `det A ≠ 0` and
-  `det (1 - A ^ p) ≠ 0` for every `p > 0`.
+* {forward}`TauCeti.ergodic_toralEndomorphism_iff_forall_pow_ne_one`: ergodic iff $`\det A \ne 0`
+  and no eigenvalue of $`A` is a root of unity.
+* {forward}`TauCeti.ergodic_toralEndomorphism_iff_det_one_sub_pow_ne_zero`: ergodic iff
+  $`\det A \ne 0` and $`\det (1 - A^p) \ne 0` for every $`p > 0`.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Chapter 1, §1.5 (ergodicity of endomorphisms of compact abelian groups and of tori).
 -/
 
@@ -49,9 +53,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℤ}
 
-/-- **Ergodic toral endomorphisms and roots of unity.** The toral endomorphism of an integer
-matrix `A` is ergodic for the Haar probability iff `det A ≠ 0` and no eigenvalue of `A` in an
-algebraically closed field `K` of characteristic zero is a root of unity. -/
+/-- *Ergodic toral endomorphisms and roots of unity.* The toral endomorphism of an integer matrix
+{lean}`A` is ergodic for the Haar probability iff {lean}`det A ≠ 0` and no eigenvalue of {lean}`A`
+in an algebraically closed field {lean}`K` of characteristic zero is a root of unity. -/
 theorem ergodic_toralEndomorphism_iff_forall_pow_ne_one (K : Type*) [Field K] [IsAlgClosed K]
     [CharZero K] :
     Ergodic (toralEndomorphism A) volume ↔
@@ -71,9 +75,9 @@ theorem ergodic_toralEndomorphism_iff_forall_pow_ne_one (K : Type*) [Field K] [I
       (by rwa [det_transpose])).1 ⟨n, hn, hfin⟩
     exact h μ (hspec ▸ hμ) p hp hpow
 
-/-- **An integer criterion for ergodic toral endomorphisms.** The toral endomorphism of an integer
-matrix `A` is ergodic for the Haar probability iff `det A ≠ 0` and `det (1 - A ^ p) ≠ 0` for every
-`p > 0`. -/
+/-- *An integer criterion for ergodic toral endomorphisms.* The toral endomorphism of an integer
+matrix {lean}`A` is ergodic for the Haar probability iff {lean}`det A ≠ 0` and
+$`\det (1 - A^p) \ne 0` for every $`p > 0`. -/
 theorem ergodic_toralEndomorphism_iff_det_one_sub_pow_ne_zero :
     Ergodic (toralEndomorphism A) volume ↔
       A.det ≠ 0 ∧ ∀ p : ℕ, 0 < p → (1 - A ^ p).det ≠ 0 := by

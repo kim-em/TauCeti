@@ -8,15 +8,17 @@ module
 public import TauCeti.MeasureTheory.Measure.Hausdorff
 import TauCeti.MeasureTheory.Group.Action.Fiber
 
+set_option doc.verso true
+
 /-!
 # Simultaneous visits with an inverse Lipschitz bound
 
-Let the action of `f z` on `x` be jointly measurable and preserve the probability
-for each `z`. Suppose that the complement of `Q` has sufficiently small measure.
-There is a set `A` of positive measure such that each pair `x, y ∈ A` has a
-common parameter `u` with `f u • x ∈ Q` and `f (θ u) • y ∈ Q`. The map `θ`
-must send the ball of radius `r` into the ball of radius `R` and satisfy the inverse
-Lipschitz bound. The choice of `A` is independent of `θ` and of any null set
+Let the action of $`f(z)` on $`x` be jointly measurable and preserve the probability
+for each $`z`. Suppose that the complement of $`Q` has sufficiently small measure.
+There is a set $`A` of positive measure such that each pair $`x, y \in A` has a
+common parameter $`u` with $`f u \cdot x \in Q` and $`f(\theta(u)) \cdot y \in Q`. The map $`\theta`
+must send the ball of radius $`r` into the ball of radius $`R` and satisfy the inverse
+Lipschitz bound. The choice of $`A` is independent of $`\theta` and of any null set
 that the parameter must avoid. One can exclude an
 additional null set of parameters.
 
@@ -43,7 +45,7 @@ variable {G X : Type*} [SMul G X] [MeasurableSpace X]
 include hg hμ in
 /-- For each sufficiently large measurable target, there is a measurable set of positive
 measure whose points admit simultaneous visits in pairs. The change of
-parameters must map the radius-`r` ball into the ball of radius `R` and satisfy the
+parameters must map the radius-{lean}`r` ball into the ball of radius {lean}`R` and satisfy the
 inverse Lipschitz bound. The parameter can avoid any prescribed null set. -/
 theorem exists_pos_measure_set_simultaneous_visits
     (L : ℝ≥0) (R : ℝ) {r : ℝ} (hr : 0 < r) :

@@ -10,24 +10,27 @@ public import Mathlib.LinearAlgebra.Span.Defs
 public import TauCeti.Dynamics.Flow.Variational
 import TauCeti.Analysis.Calculus.TangentCone.Chart
 import TauCeti.Dynamics.Flow.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent spaces of invariant sets along a flow
 
-Let `ϕ` be a flow on a real normed space whose time maps are differentiable. A flow-invariant set
-`S`, such as the stable or unstable set of a rest point, is carried onto itself by each time map
-`ϕ t`, a homeomorphism with invertible derivative `Dϕ_t(x)` (`Flow.isInvertible_fderiv`). So
-`Dϕ_t(x)` carries the tangent space of `S` at `x`, the span of its tangent cone, onto its tangent
-space at `ϕ t x`. In particular, the transversality of two invariant sets, the condition that
-their tangent spaces together span the whole space, holds at one point of an orbit if and only if
-it holds at every point of that orbit.
+Let $`\phi` be a flow on a real normed space whose time maps are differentiable. A flow-invariant
+set $`S`, such as the stable or unstable set of a rest point, is carried onto itself by each time
+map $`\phi t`, a homeomorphism with invertible derivative $`D\phi_t(x)`
+({name}`Flow.isInvertible_fderiv`). So $`D\phi_t(x)` carries the tangent space of $`S` at $`x`, the
+span of its tangent cone, onto its tangent space at $`\phi t x`. In particular, the transversality
+of two invariant sets, the condition that their tangent spaces together span the whole space, holds
+at one point of an orbit if and only if it holds at every point of that orbit.
 
 ## Main results
 
-* `Flow.span_tangentConeAt_apply`: `Dϕ_t(x)` carries the tangent space of a flow-invariant set at
-  `x` onto its tangent space at `ϕ t x`.
-* `Flow.span_tangentConeAt_sup_span_tangentConeAt_apply_eq_top_iff`: two invariant sets are
-  transverse at `ϕ t x` if and only if they are transverse at `x`.
+* {forward}`Flow.span_tangentConeAt_apply`: $`D\phi_t(x)` carries the tangent space of a
+  flow-invariant set at $`x` onto its tangent space at $`\phi t x`.
+* {forward}`Flow.span_tangentConeAt_sup_span_tangentConeAt_apply_eq_top_iff`: two invariant sets are
+  transverse at $`\phi t x` if and only if they are transverse at $`x`.
 -/
 
 public section
@@ -36,9 +39,9 @@ namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ϕ : Flow ℝ E} {t : ℝ} {x : E}
 
-/-- **Tangent spaces of invariant sets along a flow.** When the time-`t` map is differentiable at
-`x` and the time-`(-t)` map at `ϕ t x`, the derivative `Dϕ_t(x)` carries the tangent space at `x`
-of a flow-invariant set onto its tangent space at `ϕ t x`. -/
+/-- *Tangent spaces of invariant sets along a flow.* When the time-{lean}`t` map is differentiable
+at {lean}`x` and the time-$`(-t)` map at {lean}`ϕ t x`, the derivative $`D\phi_t(x)` carries the
+tangent space at {lean}`x` of a flow-invariant set onto its tangent space at {lean}`ϕ t x`. -/
 theorem span_tangentConeAt_apply {S : Set E} (hS : IsInvariant ϕ S)
     (hs : DifferentiableAt ℝ (ϕ (-t)) (ϕ t x)) (ht : DifferentiableAt ℝ (ϕ t) x) :
     Submodule.span ℝ (tangentConeAt ℝ S (ϕ t x)) =
@@ -53,9 +56,9 @@ theorem span_tangentConeAt_apply {S : Set E} (hS : IsInvariant ϕ S)
   rw [← hA, Submodule.map_span, ContinuousLinearMap.coe_coe, ContinuousLinearEquiv.coe_coe,
     TauCeti.image_tangentConeAt_eq_of_preimage_eq hST hAd, hΦ]
 
-/-- **Transversality propagates along a flow.** When the time-`t` map is differentiable at `x`
-and the time-`(-t)` map at `ϕ t x`, the tangent spaces of two flow-invariant sets span `E` at
-`ϕ t x` if and only if they span `E` at `x`. -/
+/-- *Transversality propagates along a flow.* When the time-{lean}`t` map is differentiable at
+{lean}`x` and the time-$`(-t)` map at {lean}`ϕ t x`, the tangent spaces of two flow-invariant sets
+span {lean}`E` at {lean}`ϕ t x` if and only if they span {lean}`E` at {lean}`x`. -/
 theorem span_tangentConeAt_sup_span_tangentConeAt_apply_eq_top_iff {S T : Set E}
     (hS : IsInvariant ϕ S) (hT : IsInvariant ϕ T) (hs : DifferentiableAt ℝ (ϕ (-t)) (ϕ t x))
     (ht : DifferentiableAt ℝ (ϕ t) x) :

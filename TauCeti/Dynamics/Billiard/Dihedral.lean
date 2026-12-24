@@ -10,35 +10,39 @@ public import TauCeti.Dynamics.Billiard.ReflectionGroup
 public import TauCeti.Dynamics.Billiard.Wedge
 import TauCeti.Analysis.Complex.RootsOfUnity.Circle
 import TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dihedral group of the wedge of angle `π/n`
+# The dihedral group of the wedge of angle $`\pi/n`
 
-The wedge `TauCeti.Billiard.wedge (π / n)` has its sides on the lines through `1` and `e^{iπ/n}`.
-The side reflections in these lines are the reflections `sr 0` and `sr (-1)` of
-`DihedralGroup n` acting on the plane through `TauCeti.Complex.dihedralIsometry n`, and the
-reflection group of the two side directions is the image of this action, isomorphic to
-`DihedralGroup n`. The reflections of the group are the side reflections in the `n` directions
-at angles `-πk/n`, `π/n` apart. The wedge is a strict fundamental domain of the action: every
-point of the plane is equivalent to exactly one point of the wedge.
+The wedge {forward_lean}`TauCeti.Billiard.wedge (π / n)` has its sides on the lines through $`1` and
+$`e^{i\pi/n}`. The side reflections in these lines are the reflections $`\operatorname{sr}(0)` and
+$`\operatorname{sr}(-1)` of {forward_lean}`DihedralGroup n` acting on the plane through
+{name}`TauCeti.Complex.dihedralIsometry` (at $`n`), and the reflection group of the two side
+directions is the image of this action, isomorphic to {forward_lean}`DihedralGroup n`. The
+reflections of the group are the side reflections in the $`n` directions at angles $`-\pi k/n`,
+$`\pi/n` apart. The wedge is a strict fundamental domain of the action: every point of the plane is
+equivalent to exactly one point of the wedge.
 
-This is the local model of a vertex of angle `π/n` of a polygonal billiard table, whose two sides
-generate a dihedral subgroup of order `2n` of the reflection group of the table.
+This is the local model of a vertex of angle $`\pi/n` of a polygonal billiard table, whose two sides
+generate a dihedral subgroup of order $`2n` of the reflection group of the table.
 
 ## Main results
 
-* `TauCeti.Billiard.dihedralIsometry_sr_intCast`: `sr k` acts as the side reflection in the
-  direction at angle `-πk/n`.
-* `TauCeti.Billiard.range_dihedralIsometry`: the image of `DihedralGroup n` is the reflection
-  group of the directions `1` and `e^{iπ/n}`, and
-  `TauCeti.Billiard.dihedralGroupMulEquivReflectionGroup` is the resulting isomorphism.
-* `Complex.exists_dihedralGroup_smul_mem_wedge` and
-  `TauCeti.Billiard.eq_of_dihedralGroup_smul_eq_of_mem_wedge`: the wedge of angle `π/n` is a
-  strict fundamental domain for `DihedralGroup n` acting on the plane.
+* {forward}`TauCeti.Billiard.dihedralIsometry_sr_intCast`: $`\operatorname{sr}(k)` acts as the side
+  reflection in the direction at angle $`-\pi k/n`.
+* {forward}`TauCeti.Billiard.range_dihedralIsometry`: the image of {forward_lean}`DihedralGroup n`
+  is the reflection group of the directions $`1` and $`e^{i\pi/n}`, and
+  {forward}`TauCeti.Billiard.dihedralGroupMulEquivReflectionGroup` is the resulting isomorphism.
+* {forward}`Complex.exists_dihedralGroup_smul_mem_wedge` and
+  {forward}`TauCeti.Billiard.eq_of_dihedralGroup_smul_eq_of_mem_wedge`: the wedge of angle $`\pi/n`
+  is a strict fundamental domain for {forward_lean}`DihedralGroup n` acting on the plane.
 
 ## References
 
-* H. Masur, S. Tabachnikov, *Rational billiards and flat structures*, Handbook of Dynamical
+* H. Masur, S. Tabachnikov, _Rational billiards and flat structures_, Handbook of Dynamical
   Systems 1A (2002), Section 1.
 -/
 
@@ -52,8 +56,8 @@ namespace TauCeti.Billiard
 
 variable {n : ℕ} [NeZero n]
 
-/-- The reflection `sr k` of `DihedralGroup n` acts on the plane as the side reflection in the
-direction at angle `-πk/n`. -/
+/-- The reflection {forward_lean}`sr k` of {lean}`DihedralGroup n` acts on the plane as the side
+reflection in the direction at angle $`-\pi k/n`. -/
 theorem dihedralIsometry_sr_intCast (k : ℤ) :
     dihedralIsometry n (sr (k : ZMod n)) = sideReflection (Circle.exp (-(k * Real.pi / n))) := by
   rw [dihedralIsometry_sr, sideReflection_eq_conjReflection_sq, ← Int.cast_neg,
@@ -62,13 +66,14 @@ theorem dihedralIsometry_sr_intCast (k : ℤ) :
   push_cast
   ring_nf
 
-/-- The reflection `sr 0` acts as the side reflection in the side of the wedge through `1`. -/
+/-- The reflection $`\operatorname{sr}(0)` acts as the side reflection in the side of the wedge
+through $`1`. -/
 theorem dihedralIsometry_sr_zero : dihedralIsometry n (sr 0) = sideReflection 1 := by
   rw [dihedralIsometry_sr, sideReflection_eq_conjReflection_sq, neg_zero,
     AddChar.map_zero_eq_one, one_pow]
 
-/-- The reflection `sr (-1)` acts as the side reflection in the side of the wedge through
-`e^{iπ/n}`. -/
+/-- The reflection $`\operatorname{sr}(-1)` acts as the side reflection in the side of the wedge
+through $`e^{i\pi/n}`. -/
 theorem dihedralIsometry_sr_neg_one :
     dihedralIsometry n (sr (-1)) = sideReflection (Circle.exp (Real.pi / n)) := by
   rw [dihedralIsometry_sr, sideReflection_eq_conjReflection_sq, neg_neg, ← Int.cast_one,
@@ -77,9 +82,9 @@ theorem dihedralIsometry_sr_neg_one :
   push_cast
   ring_nf
 
-/-- **The reflection group of the wedge of angle `π/n`.** The image of `DihedralGroup n` in the
-linear isometries of the plane is the reflection group of the directions `1` and `e^{iπ/n}` of the
-sides of the wedge. -/
+/-- *The reflection group of the wedge of angle $`\pi/n`.* The image of {lean}`DihedralGroup n` in
+the linear isometries of the plane is the reflection group of the directions $`1` and $`e^{i\pi/n}`
+of the sides of the wedge. -/
 theorem range_dihedralIsometry :
     (dihedralIsometry n).range = reflectionGroup {1, Circle.exp (Real.pi / n)} := by
   have h1 : sideReflection 1 ∈ reflectionGroup {1, Circle.exp (Real.pi / n)} :=
@@ -104,8 +109,8 @@ theorem range_dihedralIsometry :
     · exact ⟨sr (-1), dihedralIsometry_sr_neg_one⟩
 
 variable (n) in
-/-- **The reflection group of the wedge of angle `π/n` is dihedral.** The isomorphism from
-`DihedralGroup n` given by its action on the plane. -/
+/-- *The reflection group of the wedge of angle $`\pi/n` is dihedral.* The isomorphism from
+{lean}`DihedralGroup n` given by its action on the plane. -/
 def dihedralGroupMulEquivReflectionGroup :
     DihedralGroup n ≃* reflectionGroup {1, Circle.exp (Real.pi / n)} :=
   (MonoidHom.ofInjective dihedralIsometry_injective).trans
@@ -118,8 +123,8 @@ theorem coe_dihedralGroupMulEquivReflectionGroup_apply (g : DihedralGroup n) :
 
 /-! ### The wedge is a fundamental domain -/
 
-/-- **The wedge of angle `π/n` meets every orbit.** Every point of the plane is equivalent under
-`DihedralGroup n` to a point of the wedge of angle `π/n`. -/
+/-- *The wedge of angle $`\pi/n` meets every orbit.* Every point of the plane is equivalent under
+{lean}`DihedralGroup n` to a point of the wedge of angle $`\pi/n`. -/
 theorem _root_.Complex.exists_dihedralGroup_smul_mem_wedge (z : ℂ) :
     ∃ g : DihedralGroup n, g • z ∈ wedge (Real.pi / n) := by
   obtain ⟨g, t, ht, hg⟩ := (Circle.exp (arg z)).exists_dihedralGroup_smul_eq_exp (n := n)
@@ -127,8 +132,8 @@ theorem _root_.Complex.exists_dihedralGroup_smul_mem_wedge (z : ℂ) :
   conv_lhs => rw [← norm_mul_exp_arg_mul_I z, ← Circle.coe_exp]
   rw [DihedralGroup.smul_ofReal_mul, ← DihedralGroup.coe_smul_circle, hg, Circle.coe_exp]
 
-/-- **The wedge of angle `π/n` meets every orbit once.** Two points of the wedge of angle `π/n`
-that are equivalent under `DihedralGroup n` are equal. -/
+/-- *The wedge of angle $`\pi/n` meets every orbit once.* Two points of the wedge of angle $`\pi/n`
+that are equivalent under {lean}`DihedralGroup n` are equal. -/
 theorem eq_of_dihedralGroup_smul_eq_of_mem_wedge {z w : ℂ} (hz : z ∈ wedge (Real.pi / n))
     (hw : w ∈ wedge (Real.pi / n)) {g : DihedralGroup n} (h : g • z = w) : z = w := by
   obtain ⟨r, hr, s, hs, rfl⟩ := mem_wedge_iff.1 hz

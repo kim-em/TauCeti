@@ -8,14 +8,16 @@ module
 public import Mathlib.Dynamics.Flow
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Phase shifts of flow orbit integrals
 
 A phase shift changes an orbit integral by two integrals over intervals of the phase
 length, so it changes the integral of a bounded potential by at most twice the phase length
-times the bound. Moving from phase `a` to phase `b` changes the orbit integral over `[0, T]` by
-the integral of `F ∘ g T - F` along the orbit from `a` to `b`, so the orbit integral strictly
-increases along an orbit while `F ∘ g T > F`.
+times the bound. Moving from phase $`a` to phase $`b` changes the orbit integral over $`[0, T]` by
+the integral of $`F \circ g T - F` along the orbit from $`a` to $`b`, so the orbit integral strictly
+increases along an orbit while $`F \circ g T > F`.
 -/
 
 public section
@@ -50,8 +52,9 @@ theorem abs_sub_intervalIntegral_phase_le (hF : Continuous F) {M : ℝ}
       rw [zero_sub, abs_neg, show T - (T + v) = -v by ring, abs_neg]
       ring
 
-/-- Along an orbit, the change of the orbit integral `θ y = ∫ t in 0..T, F (g t y)` from phase `a`
-to phase `b` is the integral of `F ∘ g T - F` along the orbit from `a` to `b`. -/
+/-- Along an orbit, the change of the orbit integral $`\theta = `
+{lean}`fun y : X => ∫ t in 0..T, F (g t y)` from phase {lean}`a` to phase {lean}`b` is the integral
+of {lean}`F ∘ g T - F` along the orbit from {lean}`a` to {lean}`b`. -/
 theorem intervalIntegral_phase_sub_intervalIntegral_phase (hF : Continuous F) (T a b : ℝ)
     (x : X) :
     (∫ t in 0..T, F (g t (g b x))) - ∫ t in 0..T, F (g t (g a x)) =
@@ -71,8 +74,8 @@ theorem intervalIntegral_phase_sub_intervalIntegral_phase (hF : Continuous F) (T
       ((by fun_prop : Continuous fun t ↦ F (g T (g t x))).intervalIntegrable _ _)
       (hc.intervalIntegrable _ _), hT]
 
-/-- The orbit integral `θ y = ∫ t in 0..T, F (g t y)` strictly increases along an orbit on every
-phase interval on which `F ∘ g T > F` along the orbit. -/
+/-- The orbit integral $`\theta = ` {lean}`fun y : X => ∫ t in 0..T, F (g t y)` strictly increases
+along an orbit on every phase interval on which {lean}`F ∘ g T > F` along the orbit. -/
 theorem intervalIntegral_phase_lt_intervalIntegral_phase (hF : Continuous F) (T : ℝ) {a b : ℝ}
     (x : X) (hab : a < b) (hpos : ∀ t ∈ Icc a b, F (g t x) < F (g T (g t x))) :
     ∫ t in 0..T, F (g t (g a x)) < ∫ t in 0..T, F (g t (g b x)) := by

@@ -8,12 +8,14 @@ module
 public import TauCeti.Dynamics.HardSphere.Configurations
 public import TauCeti.Dynamics.HardSphere.Configurations.CollisionNull
 
+set_option doc.verso true
+
 /-!
 # The hard-core configuration boundary has measure zero
 
 The difference between the closed and open hard-core sets lies in the union of the
 pair contact loci. This is the boundary nullity assertion in
-Gallagher, Saint-Raymond and Texier, *From Newton to Boltzmann*, Chapter 4.
+Gallagher, Saint-Raymond and Texier, _From Newton to Boltzmann_, Chapter 4.
 -/
 
 public section

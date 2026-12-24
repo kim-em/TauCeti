@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Dynamics.Ergodic.IsomorphicModNull
 public import TauCeti.Dynamics.Ergodic.Action.Mixing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak mixing of maps passes to factors
 
-A map `T` is weakly mixing when the action of its iterates `IterateMulAct T` is weakly mixing,
-that is, when the diagonal action on `(X × X, μ × μ)` is ergodic. For measurable `T` this is
-ergodicity of the single map `Prod.map T T` (`TauCeti.weakMixingSMul_iterateMulAct_iff`). A
-factor map `π` from `T` to `S` gives the factor map `Prod.map π π` from `Prod.map T T` to
-`Prod.map S S` (`TauCeti.IsFactorMap.prodMap`), so weak mixing passes to factors whose map is
-measurable (`TauCeti.IsFactorMap.weakMixingSMul_iterateMulAct`) and is invariant under isomorphism
-mod 0 (`TauCeti.IsIsomorphicModNull.weakMixingSMul_iterateMulAct_iff`).
+A map $`T` is weakly mixing when the action of its iterates {forward_lean}`IterateMulAct T` is
+weakly mixing, that is, when the diagonal action on $`(X \times X, \mu \times \mu)` is ergodic. For
+measurable $`T` this is ergodicity of the single map {forward_lean}`Prod.map T T`
+({name}`TauCeti.weakMixingSMul_iterateMulAct_iff`). A factor map $`\pi` from $`T` to $`S` gives the
+factor map {forward_lean}`Prod.map π π` from {forward_lean}`Prod.map T T` to
+{forward_lean}`Prod.map S S` ({name}`TauCeti.IsFactorMap.prodMap`), so weak mixing passes to factors
+whose map is measurable ({forward}`TauCeti.IsFactorMap.weakMixingSMul_iterateMulAct`) and is
+invariant under isomorphism mod 0
+({forward}`TauCeti.IsIsomorphicModNull.weakMixingSMul_iterateMulAct_iff`).
 -/
 
 public section
@@ -29,7 +34,7 @@ namespace TauCeti
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
   {π : X → Y} {T : X → X} {S : Y → Y}
 
-/-- **Weak mixing passes to factors.** A factor of a weakly mixing measurable map, whose map is
+/-- *Weak mixing passes to factors.* A factor of a weakly mixing measurable map, whose map is
 measurable, is weakly mixing. -/
 theorem IsFactorMap.weakMixingSMul_iterateMulAct [SFinite μ] (h : IsFactorMap π T S μ ν)
     (hT : Measurable T) (hS : Measurable S) (hw : WeakMixingSMul (IterateMulAct T) X μ) :
@@ -38,7 +43,7 @@ theorem IsFactorMap.weakMixingSMul_iterateMulAct [SFinite μ] (h : IsFactorMap �
   rw [weakMixingSMul_iterateMulAct_iff hS]
   exact (h.prodMap h).ergodic hw (hS.prodMap hS)
 
-/-- **Weak mixing is invariant under isomorphism mod 0** of measurable systems. -/
+/-- *Weak mixing is invariant under isomorphism mod 0* of measurable systems. -/
 theorem IsIsomorphicModNull.weakMixingSMul_iterateMulAct_iff [SFinite μ] [SFinite ν]
     (h : IsIsomorphicModNull T μ S ν) (hTm : Measurable T) (hSm : Measurable S) :
     WeakMixingSMul (IterateMulAct T) X μ ↔ WeakMixingSMul (IterateMulAct S) Y ν := by

@@ -9,51 +9,59 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.Dynamics.Flow.ClosedOrbit
 public import TauCeti.Topology.JordanCurve.Interval
 import Mathlib.Algebra.Field.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points, small returns and the three orbit types of a continuous flow
 
-A point `x` is a *fixed point* of a flow `ϕ` when `ϕ t x = x` for every time `t`. For a flow on a
-Hausdorff space the fixed points form a closed set (`Flow.isClosed_setOf_forall_apply_eq`), and
-when the time group is connected, as `ℝ` is, a point is fixed as soon as it is fixed at all times
-near `0` (`Flow.forall_apply_eq_self_iff_eventually_nhds_zero`).
+A point $`x` is a _fixed point_ of a flow $`\phi` when $`\phi t x = x` for every time $`t`. For a
+flow on a Hausdorff space the fixed points form a closed set
+({forward}`Flow.isClosed_setOf_forall_apply_eq`), and when the time group is connected, as
+$`\mathbb{R}` is, a point is fixed as soon as it is fixed at all times near $`0`
+({forward}`Flow.forall_apply_eq_self_iff_eventually_nhds_zero`).
 
-For a real flow on a Hausdorff space, a point `p` that is not fixed has **no small returns**
-(`Flow.exists_forall_apply_ne_of_not_fixed`): there are a neighbourhood `U` of `p` and `T > 0`
-such that `ϕ t y ≠ y` whenever `y ∈ U` and `0 < t ≤ T`. Otherwise there would be points `y`
-arbitrarily close to `p` returning at arbitrarily small times `s > 0`. Writing a time `t` as an
-integer multiple of `s` plus a remainder `r ∈ [0, s)` gives `ϕ t y = ϕ r y`, which tends to `p`
-while `ϕ t y` tends to `ϕ t p`; so `p` would be fixed.
+For a real flow on a Hausdorff space, a point $`p` that is not fixed has *no small returns*
+({forward}`Flow.exists_forall_apply_ne_of_not_fixed`): there are a neighbourhood $`U` of $`p` and
+$`T > 0` such that $`\phi t y \ne y` whenever $`y \in U` and $`0 < t \le T`. Otherwise there would
+be points $`y` arbitrarily close to $`p` returning at arbitrarily small times $`s > 0`. Writing a
+time $`t` as an integer multiple of $`s` plus a remainder $`r \in [0, s)` gives
+$`\phi t y = \phi r y`, which tends to $`p` while $`\phi t y` tends to $`\phi t p`; so $`p` would be
+fixed.
 
-Every point of a real flow on a `T₁` space has exactly one of three **orbit types**
-(`Flow.forall_apply_eq_or_minimalPeriod_pos_or_orbit_injective`): it is fixed; or it is periodic,
-with positive minimal period `T`, in which case `t ↦ ϕ t x` is injective on `[0, T)`
-(`Flow.injOn_Ico_minimalPeriod`) and traces its orbit on `[0, T]`
-(`Flow.image_Icc_minimalPeriod`); or `t ↦ ϕ t x` is injective on all of `ℝ`. The types exclude
-each other: the orbit map is injective exactly when the periods are trivial
-(`Flow.orbit_injective_iff_periods_eq_bot`), which for a point that is not fixed means that the
-minimal period vanishes (`Flow.orbit_injective_iff_minimalPeriod_eq_zero`). On a Hausdorff space
-the orbit of a periodic point is a Jordan curve (`Flow.isJordanCurve_orbit`); in the
-Poincaré–Bendixson theory the sides of such curves trap orbits.
+Every point of a real flow on a $`T_1` space has exactly one of three *orbit types*
+({forward}`Flow.forall_apply_eq_or_minimalPeriod_pos_or_orbit_injective`): it is fixed; or it is
+periodic, with positive minimal period $`T`, in which case $`t \mapsto \phi t x` is injective on
+$`[0, T)` ({forward}`Flow.injOn_Ico_minimalPeriod`) and traces its orbit on $`[0, T]`
+({forward}`Flow.image_Icc_minimalPeriod`); or $`t \mapsto \phi t x` is injective on all of
+$`\mathbb{R}`. The types exclude each other: the orbit map is injective exactly when the periods are
+trivial ({forward}`Flow.orbit_injective_iff_periods_eq_bot`), which for a point that is not fixed
+means that the minimal period vanishes ({forward}`Flow.orbit_injective_iff_minimalPeriod_eq_zero`).
+On a Hausdorff space the orbit of a periodic point is a Jordan curve
+({forward}`Flow.isJordanCurve_orbit`); in the Poincaré–Bendixson theory the sides of such curves
+trap orbits.
 
 ## Main results
 
-* `Flow.isClosed_setOf_forall_apply_eq`: the fixed points form a closed set.
-* `Flow.forall_apply_eq_self_iff_eventually_nhds_zero`: for a connected group of times, being fixed
-  is a local condition at time `0`.
-* `Flow.eventually_apply_ne_of_not_fixed`, `Flow.exists_forall_apply_ne_of_not_fixed`: no small
-  returns near a point that is not fixed.
-* `Flow.injOn_Ico_minimalPeriod`, `Flow.image_Icc_minimalPeriod`: a periodic orbit is traced
-  exactly once by the times `[0, T)`.
-* `Flow.orbit_injective_iff_periods_eq_bot`, `Flow.orbit_injective_iff_minimalPeriod_eq_zero`,
-  `Flow.forall_apply_eq_or_minimalPeriod_pos_or_orbit_injective`: the three orbit types.
-* `Flow.isJordanCurve_orbit`: periodic orbits are Jordan curves.
+* {forward}`Flow.isClosed_setOf_forall_apply_eq`: the fixed points form a closed set.
+* {forward}`Flow.forall_apply_eq_self_iff_eventually_nhds_zero`: for a connected group of times,
+  being fixed is a local condition at time $`0`.
+* {forward}`Flow.eventually_apply_ne_of_not_fixed`,
+  {forward}`Flow.exists_forall_apply_ne_of_not_fixed`: no small returns near a point that is not
+  fixed.
+* {forward}`Flow.injOn_Ico_minimalPeriod`, {forward}`Flow.image_Icc_minimalPeriod`: a periodic orbit
+  is traced exactly once by the times $`[0, T)`.
+* {forward}`Flow.orbit_injective_iff_periods_eq_bot`,
+  {forward}`Flow.orbit_injective_iff_minimalPeriod_eq_zero`,
+  {forward}`Flow.forall_apply_eq_or_minimalPeriod_pos_or_orbit_injective`: the three orbit types.
+* {forward}`Flow.isJordanCurve_orbit`: periodic orbits are Jordan curves.
 
 ## References
 
-* K. Ciesielski, *The Poincaré–Bendixson theorem: from Poincaré to the XXIst century*,
+* K. Ciesielski, _The Poincaré–Bendixson theorem: from Poincaré to the XXIst century_,
   Cent. Eur. J. Math. 10 (2012), 2110–2128.
-* O. Hájek, *Dynamical Systems in the Plane*, Academic Press, 1968.
+* O. Hájek, _Dynamical Systems in the Plane_, Academic Press, 1968.
 -/
 
 public section
@@ -77,7 +85,7 @@ theorem isClosed_setOf_forall_apply_eq [T2Space α] [AddZero τ] (ϕ : Flow τ �
   exact isClosed_iInter fun t ↦ isClosed_eq (ϕ.continuous_toFun t) continuous_id
 
 /-- For a connected group of times, a point is fixed if and only if it is fixed at all times near
-`0`. -/
+$`0`. -/
 theorem forall_apply_eq_self_iff_eventually_nhds_zero [AddGroup τ] [SeparatelyContinuousAdd τ]
     [ConnectedSpace τ] (ϕ : Flow τ α) {x : α} :
     (∀ t, ϕ t x = x) ↔ ∀ᶠ t in 𝓝 0, ϕ t x = x := by
@@ -95,8 +103,9 @@ end FixedPoints
 
 variable (ϕ : Flow ℝ α) {x : α}
 
-/-- **No small returns**, filter form. If `p` is not a fixed point of a real flow on a Hausdorff
-space, then `ϕ t y ≠ y` for all small enough positive times `t` and all `y` close enough to `p`. -/
+/-- *No small returns*, filter form. If {lean}`p` is not a fixed point of a real flow on a Hausdorff
+space, then $`\phi t y \ne y` for all small enough positive times $`t` and all $`y` close enough to
+{lean}`p`. -/
 theorem eventually_apply_ne_of_not_fixed [T2Space α] {p : α} (hp : ∃ t, ϕ t p ≠ p) :
     ∀ᶠ q in 𝓝[>] (0 : ℝ) ×ˢ 𝓝 p, ϕ q.1 q.2 ≠ q.2 := by
   obtain ⟨t, ht⟩ := hp
@@ -131,9 +140,9 @@ theorem eventually_apply_ne_of_not_fixed [T2Space α] {p : α} (hp : ∃ t, ϕ t
     ((ϕ.continuous_toFun t).tendsto p).comp hsnd
   exact ht (tendsto_nhds_unique (hlim₂.congr' heq) hlim₁)
 
-/-- **No small returns.** If `p` is not a fixed point of a real flow on a Hausdorff space, there
-are a neighbourhood `U` of `p` and a time `T > 0` such that no point of `U` returns to itself at a
-time in `(0, T]`. -/
+/-- *No small returns.* If {lean}`p` is not a fixed point of a real flow on a Hausdorff space, there
+are a neighbourhood $`U` of {lean}`p` and a time $`T > 0` such that no point of $`U` returns to
+itself at a time in $`(0, T]`. -/
 theorem exists_forall_apply_ne_of_not_fixed [T2Space α] {p : α} (hp : ∃ t, ϕ t p ≠ p) :
     ∃ U ∈ 𝓝 p, ∃ T > 0, ∀ y ∈ U, ∀ t ∈ Ioc 0 T, ϕ t y ≠ y := by
   obtain ⟨S, hS, U, hU, hSU⟩ := eventually_prod_iff.1 (ϕ.eventually_apply_ne_of_not_fixed hp)
@@ -142,8 +151,8 @@ theorem exists_forall_apply_ne_of_not_fixed [T2Space α] {p : α} (hp : ∃ t, �
 
 /-! ### The three orbit types -/
 
-/-- The orbit map `t ↦ ϕ t x` of a flow by a group is injective exactly when `x` has no period
-other than `0`. -/
+/-- The orbit map $`t \mapsto \phi t x` of a flow by a group is injective exactly when {lean}`x` has
+no period other than $`0`. -/
 theorem orbit_injective_iff_periods_eq_bot {τ : Type*} [TopologicalSpace τ] [AddGroup τ]
     (ψ : Flow τ α) {x : α} : Function.Injective (fun t ↦ ψ t x) ↔ ψ.periods x = ⊥ := by
   refine ⟨fun h ↦ (AddSubgroup.eq_bot_iff_forall _).2 fun t ht ↦ h ?_, fun h s t hst ↦ ?_⟩
@@ -155,12 +164,12 @@ theorem orbit_injective_iff_periods_eq_bot {τ : Type*} [TopologicalSpace τ] [A
     rw [h, AddSubgroup.mem_bot, neg_add_eq_zero] at hmem
     exact hmem.symm
 
-/-- The trajectory of every point is periodic with its minimal period (which may be `0`). -/
+/-- The trajectory of every point is periodic with its minimal period (which may be $`0`). -/
 theorem periodic_minimalPeriod (x : α) :
     Function.Periodic (fun t ↦ ϕ t x) (ϕ.minimalPeriod x) := fun t ↦ by
   simp only [ϕ.map_add, apply_minimalPeriod]
 
-/-- The trajectory of a point is injective on `[0, T)`, where `T` is its minimal period. -/
+/-- The trajectory of a point is injective on $`[0, T)`, where $`T` is its minimal period. -/
 theorem injOn_Ico_minimalPeriod (x : α) :
     InjOn (fun t ↦ ϕ t x) (Ico 0 (ϕ.minimalPeriod x)) := by
   -- A return at a time `0 < u - s < T` would contradict the minimality of `T`.
@@ -176,22 +185,23 @@ theorem injOn_Ico_minimalPeriod (x : α) :
   · exact h
   · exact (key u hu s hs hsu.symm h).elim
 
-/-- A point of positive minimal period `T` traces its whole orbit at the times `[0, T]`. -/
+/-- A point of positive minimal period $`T` traces its whole orbit at the times $`[0, T]`. -/
 theorem image_Icc_minimalPeriod (hx : 0 < ϕ.minimalPeriod x) :
     (fun t ↦ ϕ t x) '' Icc 0 (ϕ.minimalPeriod x) = orbit ϕ x := by
   simpa [orbit_eq_range] using (ϕ.periodic_minimalPeriod x).image_Icc hx 0
 
-/-- For a point that is not fixed, the orbit map `t ↦ ϕ t x` is injective exactly when the minimal
-period vanishes, that is, when the point is not periodic. -/
+/-- For a point that is not fixed, the orbit map $`t \mapsto \phi t x` is injective exactly when the
+minimal period vanishes, that is, when the point is not periodic. -/
 theorem orbit_injective_iff_minimalPeriod_eq_zero [T1Space α] (hx : ∃ t, ϕ t x ≠ x) :
     Function.Injective (fun t ↦ ϕ t x) ↔ ϕ.minimalPeriod x = 0 := by
   rw [orbit_injective_iff_periods_eq_bot, ϕ.periods_eq_zmultiples_minimalPeriod hx,
     AddSubgroup.zmultiples_eq_bot]
 
-/-- **The three orbit types.** Every point of a real flow on a `T₁` space is fixed, or periodic
-with positive minimal period, or has an injective trajectory. The three cases exclude each other
-(`Flow.minimalPeriod_eq_zero_of_forall_apply_eq`, `Flow.orbit_injective_iff_periods_eq_bot`,
-`Flow.orbit_injective_iff_minimalPeriod_eq_zero`). -/
+/-- *The three orbit types.* Every point of a real flow on a $`T_1` space is fixed, or periodic with
+positive minimal period, or has an injective trajectory. The three cases exclude each other
+({name}`Flow.minimalPeriod_eq_zero_of_forall_apply_eq`,
+{name}`Flow.orbit_injective_iff_periods_eq_bot`,
+{name}`Flow.orbit_injective_iff_minimalPeriod_eq_zero`). -/
 theorem forall_apply_eq_or_minimalPeriod_pos_or_orbit_injective [T1Space α] (x : α) :
     (∀ t, ϕ t x = x) ∨ 0 < ϕ.minimalPeriod x ∨ Function.Injective (fun t ↦ ϕ t x) := by
   by_cases hx : ∀ t, ϕ t x = x
@@ -201,7 +211,7 @@ theorem forall_apply_eq_or_minimalPeriod_pos_or_orbit_injective [T1Space α] (x 
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr ((ϕ.orbit_injective_iff_minimalPeriod_eq_zero hx).2 h.symm))
 
-/-- **Periodic orbits are Jordan curves.** The orbit of a point of positive minimal period under a
+/-- *Periodic orbits are Jordan curves.* The orbit of a point of positive minimal period under a
 real flow on a Hausdorff space is homeomorphic to a circle. -/
 theorem isJordanCurve_orbit [T2Space α] (hx : 0 < ϕ.minimalPeriod x) :
     TauCeti.IsJordanCurve (orbit ϕ x) := by

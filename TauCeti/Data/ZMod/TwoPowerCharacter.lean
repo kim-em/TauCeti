@@ -9,21 +9,23 @@ public import TauCeti.Algebra.Module.CharacterModule
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.RingTheory.ZMod.UnitsTwoPow
 
+set_option doc.verso true
+
 /-!
 # Characters of units modulo powers of two
 
-The unit group modulo `2^(n+3)` admits a character to `ℚ/ℤ` with kernel of order at most two
-and with nonzero value at `-1`. Its value on `5` has order `2^(n+1)`. Such a character cuts out
-a cyclic, totally complex subextension of a two-power cyclotomic extension.
+The unit group modulo $`2^{n+3}` admits a character to $`\mathbb{Q}/\mathbb{Z}` with kernel of order
+at most two and with nonzero value at $`-1`. Its value on $`5` has order $`2^{n+1}`. Such a
+character cuts out a cyclic, totally complex subextension of a two-power cyclotomic extension.
 
-The construction uses `TauCeti.CharacterModule.exists_apply_eq_inv_addOrderOf` to extend
-characters and `ZMod.orderOf_unitFive` for the kernel bound. A character modulo four ensures the
-nonzero value at `-1`.
+The construction uses {name}`TauCeti.CharacterModule.exists_apply_eq_inv_addOrderOf` to extend
+characters and {name}`ZMod.orderOf_unitFive` for the kernel bound. A character modulo four ensures
+the nonzero value at $`-1`.
 
 ## Reference
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemma 7.3,
-  <https://www.jmilne.org/math/CourseNotes/CFT.pdf>.
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemma 7.3,
+  {url}`https://www.jmilne.org/math/CourseNotes/CFT.pdf`.
 -/
 
 public section
@@ -32,7 +34,7 @@ noncomputable section
 
 namespace TauCeti.CharacterModule
 
-/-- A character of the units modulo `2^(n+3)` taking the value `1 / 2^(n+1)` at `5` has kernel of
+/-- A character of the units modulo $`2^{n+3}` taking the value $`1 / 2^{n+1}` at $`5` has kernel of
 order at most two. -/
 private theorem card_ker_le_two_of_apply_unitFive (n : ℕ)
     (χ : Additive (ZMod (2 ^ (n + 3)))ˣ →+ AddCircle (1 : ℚ))
@@ -56,8 +58,8 @@ private theorem card_ker_le_two_of_apply_unitFive (n : ℕ)
   have hpos : 0 < 2 ^ (n + 1) := by positivity
   nlinarith
 
-/-- Existence of a character of the units modulo `2^(n+3)` with the prescribed value at `5` and
-nonzero value at `-1`. -/
+/-- Existence of a character of the units modulo $`2^{n+3}` with the prescribed value at $`5` and
+nonzero value at $`-1`. -/
 private theorem exists_character_apply_unitFive_apply_neg_one_ne_zero (n : ℕ) :
     ∃ χ : Additive (ZMod (2 ^ (n + 3)))ˣ →+ AddCircle (1 : ℚ),
       χ (Additive.ofMul (ZMod.unitFive (n := n + 3))) =
@@ -105,8 +107,8 @@ private theorem exists_character_apply_unitFive_apply_neg_one_ne_zero (n : ℕ) 
     · exact h
   exact ⟨χ, hχu, hχneg⟩
 
-/-- A character of the units modulo `2^(n+3)` detects complex conjugation and has kernel of
-order at most two. Its value on `5` has order `2^(n+1)`. -/
+/-- A character of the units modulo $`2^{n+3}` detects complex conjugation and has kernel of
+order at most two. Its value on $`5` has order $`2^{n+1}`. -/
 theorem exists_character_units_two_pow (n : ℕ) :
     ∃ χ : Additive (ZMod (2 ^ (n + 3)))ˣ →+ AddCircle (1 : ℚ),
       χ (Additive.ofMul (ZMod.unitFive (n := n + 3))) =

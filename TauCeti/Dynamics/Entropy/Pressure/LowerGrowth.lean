@@ -13,6 +13,8 @@ import TauCeti.Analysis.Asymptotics.ExpGrowth
 import TauCeti.Data.EReal.Quantale
 import TauCeti.Dynamics.TopologicalEntropy.DynamicalEntourage
 
+set_option doc.verso true
+
 /-!
 # Lower exponential growth of topological pressure sums
 

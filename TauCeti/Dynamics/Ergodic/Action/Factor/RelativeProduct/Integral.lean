@@ -10,37 +10,43 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Probability.Kernel.MeasurableIntegral
 import TauCeti.MeasureTheory.Integral.Bind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel versions and integrals of the relatively independent product
 
-Let `π : X → Z` and `q : Y → Z` carry finite measures `μ` and `ν` to `ρ`. The relatively
-independent product `relativeIndependentJoining π q μ ν = ∫ (μ_z.prod ν_z) dρ(z)` is defined
-through the disintegrations `μ_z = factorDisintegration π μ z` and
-`ν_z = factorDisintegration q ν z`. This file shows that it does not depend on the chosen
-versions of the disintegrations: any kernels equal to them `ρ`-almost everywhere give the same
-measure (`TauCeti.relativeIndependentJoining_eq_comp_of_ae_eq`), in particular any kernels
-concentrated on the fibres that average back to `μ` and `ν`
-(`TauCeti.relativeIndependentJoining_eq_comp_of_disintegration`).
+Let $`\pi : X \to Z` and $`q : Y \to Z` carry finite measures $`\mu` and $`\nu` to $`\rho`. The
+relatively independent product
+$`\operatorname{relativeIndependentJoining}(\pi, q, \mu, \nu) = \int (\mu_z \otimes \nu_z)\, d\rho(z)`
+is defined through the disintegrations $`\mu_z = \operatorname{factorDisintegration}(\pi, \mu, z)`
+and $`\nu_z = \operatorname{factorDisintegration}(q, \nu, z)`. This file shows that it does not
+depend on the chosen versions of the disintegrations: any kernels equal to them $`\rho`-almost
+everywhere give the same measure ({forward}`TauCeti.relativeIndependentJoining_eq_comp_of_ae_eq`),
+in particular any kernels concentrated on the fibres that average back to $`\mu` and $`\nu`
+({forward}`TauCeti.relativeIndependentJoining_eq_comp_of_disintegration`).
 
 It also proves the conditional-integral identity for bounded product observables: for bounded
-measurable `f` on `X` and `g` on `Y`,
+measurable $`f` on $`X` and $`g` on $`Y`,
 
-`∫ f(x) g(y) dλ = ∫ (∫ f dμ_z) (∫ g dν_z) dρ(z) = ∫ f(x) (∫ g dν_(π x)) dμ(x)`
+$`\int f(x)\, g(y)\, d\lambda = \int \left(\int f\, d\mu_z\right) \left(\int g\, d\nu_z\right) d\rho(z) = \int f(x) \left(\int g\, d\nu_{\pi(x)}\right) d\mu(x)`
 
-(`TauCeti.integral_mul_relativeIndependentJoining`,
-`TauCeti.integral_mul_relativeIndependentJoining_eq_integral`). The second form says that under
-`λ`, the conditional expectation of `g(y)` given `x` is the fibre average of `g` over `π x`.
+({forward}`TauCeti.integral_mul_relativeIndependentJoining`,
+{forward}`TauCeti.integral_mul_relativeIndependentJoining_eq_integral`). The second form says that
+under $`\lambda`, the conditional expectation of $`g(y)` given $`x` is the fibre average of $`g`
+over $`\pi x`.
 
 ## Main results
 
-* `TauCeti.relativeIndependentJoining_eq_comp_of_ae_eq`: independence of the kernel versions.
-* `TauCeti.relativeIndependentJoining_eq_comp_of_disintegration`: any disintegrations of `μ` and
-  `ν` over `ρ` give the relatively independent product.
-* `TauCeti.integral_mul_relativeIndependentJoining`: integrals of bounded product observables
-  are averages over `ρ` of products of fibre averages.
-* `TauCeti.integral_mul_relativeIndependentJoining_eq_integral`: the same integral as an integral
-  against `μ`.
+* {forward}`TauCeti.relativeIndependentJoining_eq_comp_of_ae_eq`: independence of the kernel
+  versions.
+* {forward}`TauCeti.relativeIndependentJoining_eq_comp_of_disintegration`: any disintegrations of
+  $`\mu` and $`\nu` over $`\rho` give the relatively independent product.
+* {forward}`TauCeti.integral_mul_relativeIndependentJoining`: integrals of bounded product
+  observables are averages over $`\rho` of products of fibre averages.
+* {forward}`TauCeti.integral_mul_relativeIndependentJoining_eq_integral`: the same integral as an
+  integral against $`\mu`.
 -/
 
 public section
@@ -54,9 +60,10 @@ variable {X Y Z : Type*} [MeasurableSpace X] [StandardBorelSpace X] [Nonempty X]
   {μ : Measure X} [IsFiniteMeasure μ] {ν : Measure Y} [IsFiniteMeasure ν] {ρ : Measure Z}
   {π : X → Z} {q : Y → Z}
 
-/-- **Independence of kernel versions.** If `π` carries `μ` to `ρ` and the kernels `κ` and `η`
-agree `ρ`-almost everywhere with the disintegrations of `μ` over `π` and of `ν` over `q`, then the
-relatively independent product is `∫ (κ z).prod (η z) dρ(z)`. -/
+/-- *Independence of kernel versions.* If {lean}`π` carries {lean}`μ` to {lean}`ρ` and the kernels
+{lean}`κ` and {lean}`η` agree {lean}`ρ`-almost everywhere with the disintegrations of {lean}`μ` over
+{lean}`π` and of {lean}`ν` over {lean}`q`, then the relatively independent product is
+$`\int (\kappa(z) \otimes \eta(z))\, d\rho(z)`. -/
 theorem relativeIndependentJoining_eq_comp_of_ae_eq (hπ : MeasurePreserving π μ ρ)
     {κ : Kernel Z X} {η : Kernel Z Y} [IsSFiniteKernel κ] [IsSFiniteKernel η]
     (hκ : κ =ᵐ[ρ] factorDisintegration π μ) (hη : η =ᵐ[ρ] factorDisintegration q ν) :
@@ -66,10 +73,10 @@ theorem relativeIndependentJoining_eq_comp_of_ae_eq (hπ : MeasurePreserving π 
   filter_upwards [hκ, hη] with z h₁ h₂
   rw [Kernel.prod_apply, Kernel.prod_apply, h₁, h₂]
 
-/-- **Any disintegrations give the relatively independent product.** If `π` and `q` carry `μ` and
-`ν` to `ρ`, and finite kernels `κ` and `η` are concentrated on the fibres of `π` and `q` and
-average back to `μ` and `ν`, then the relatively independent product is
-`∫ (κ z).prod (η z) dρ(z)`. -/
+/-- *Any disintegrations give the relatively independent product.* If {lean}`π` and {lean}`q` carry
+{lean}`μ` and {lean}`ν` to {lean}`ρ`, and finite kernels {lean}`κ` and {lean}`η` are concentrated on
+the fibres of {lean}`π` and {lean}`q` and average back to {lean}`μ` and {lean}`ν`, then the
+relatively independent product is $`\int (\kappa(z) \otimes \eta(z))\, d\rho(z)`. -/
 theorem relativeIndependentJoining_eq_comp_of_disintegration [MeasurableEq Z]
     (hπ : MeasurePreserving π μ ρ) (hq : MeasurePreserving q ν ρ) {κ : Kernel Z X}
     {η : Kernel Z Y} [IsFiniteKernel κ] [IsFiniteKernel η]
@@ -79,10 +86,11 @@ theorem relativeIndependentJoining_eq_comp_of_disintegration [MeasurableEq Z]
   relativeIndependentJoining_eq_comp_of_ae_eq hπ (ae_eq_factorDisintegration hπ hκfib hκ)
     (ae_eq_factorDisintegration hq hηfib hη)
 
-/-- **The conditional-integral identity.** If `π` carries `μ` to `ρ`, then for bounded measurable
-`f` on `X` and `g` on `Y`, the integral of `f(x) g(y)` against the relatively independent product
-is `∫ (∫ f dμ_z) (∫ g dν_z) dρ(z)`, where `μ_z` and `ν_z` are the disintegrations of `μ` over `π`
-and of `ν` over `q`. -/
+/-- *The conditional-integral identity.* If {lean}`π` carries {lean}`μ` to {lean}`ρ`, then for
+bounded measurable {lean}`f` on {lean}`X` and {lean}`g` on {lean}`Y`, the integral of $`f(x)\, g(y)`
+against the relatively independent product is
+$`\int \left(\int f\, d\mu_z\right) \left(\int g\, d\nu_z\right) d\rho(z)`, where $`\mu_z` and
+$`\nu_z` are the disintegrations of {lean}`μ` over {lean}`π` and of {lean}`ν` over {lean}`q`. -/
 theorem integral_mul_relativeIndependentJoining {L : Type*} [RCLike L]
     (hπ : MeasurePreserving π μ ρ) {f : X → L} {g : Y → L} (hf : Measurable f)
     (hg : Measurable g) {C D : ℝ} (hfC : ∀ x, ‖f x‖ ≤ C) (hgD : ∀ y, ‖g y‖ ≤ D) :
@@ -104,10 +112,11 @@ theorem integral_mul_relativeIndependentJoining {L : Type*} [RCLike L]
   rw [Kernel.prod_apply]
   exact integral_prod_mul f g
 
-/-- **The conditional-integral identity, integrated against `μ`.** If `π` carries `μ` to `ρ`, then
-for bounded measurable `f` on `X` and `g` on `Y`, the integral of `f(x) g(y)` against the
-relatively independent product is `∫ f(x) (∫ g dν_(π x)) dμ(x)`, where `ν_z` is the disintegration
-of `ν` over `q`. -/
+/-- *The conditional-integral identity, integrated against {lean}`μ`.* If {lean}`π` carries
+{lean}`μ` to {lean}`ρ`, then for bounded measurable {lean}`f` on {lean}`X` and {lean}`g` on
+{lean}`Y`, the integral of $`f(x)\, g(y)` against the relatively independent product is
+$`\int f(x) \left(\int g\, d\nu_{\pi(x)}\right) d\mu(x)`, where $`\nu_z` is the disintegration of
+{lean}`ν` over {lean}`q`. -/
 theorem integral_mul_relativeIndependentJoining_eq_integral {L : Type*} [RCLike L]
     (hπ : MeasurePreserving π μ ρ) {f : X → L} {g : Y → L} (hf : Measurable f)
     (hg : Measurable g) {C D : ℝ} (hfC : ∀ x, ‖f x‖ ≤ C) (hgD : ∀ y, ‖g y‖ ≤ D) :

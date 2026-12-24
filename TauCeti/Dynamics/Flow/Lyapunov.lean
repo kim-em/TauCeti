@@ -11,45 +11,51 @@ public import Mathlib.Topology.Compactness.Compact
 public import TauCeti.Dynamics.Flow.Stable
 import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.Topology.OmegaLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the orbits of a flow with a Lyapunov function
 
-Let `φ` be a flow of `ℝ` on a compact Hausdorff space and `g` a continuous function that is
-antitone along an orbit. Suppose that the cluster points of this orbit along whose own orbit `g` is
-constant are contained in a finite set `C`. Then the orbit converges, forward in time, to a point of
-`C`; the same holds backward in time.
+Let $`\varphi` be a flow of $`\mathbb{R}` on a compact Hausdorff space and $`g` a continuous
+function that is antitone along an orbit. Suppose that the cluster points of this orbit along whose
+own orbit $`g` is constant are contained in a finite set $`C`. Then the orbit converges, forward in
+time, to a point of $`C`; the same holds backward in time.
 
 This is the topological core of the convergence of gradient-like flows: for the flow of a
-pseudo-gradient field adapted to a Morse function `f`, the function is `f` and `C` is the finite
+pseudo-gradient field adapted to a Morse function $`f`, the function is $`f` and $`C` is the finite
 set of critical points.
 
-Along an orbit converging to `x`, a function antitone along orbits stays above its value at `x`
+Along an orbit converging to $`x`, a function antitone along orbits stays above its value at $`x`
 in forward time and below it in backward time. Hence a strict maximum of the function is a fixed
 point with trivial stable set, and a strict minimum is a fixed point with trivial unstable set.
 
 ## Main declarations
 
-* `Flow.antitone_apply_of_lt`: a function strictly decreasing along nonconstant orbits is antitone
-  along every orbit.
-* `Flow.exists_tendsto_atTop_of_antitone` and `Flow.exists_tendsto_atBot_of_antitone`: an orbit
-  converges forward, and backward, in time to a point of `C`.
-* `Flow.isGLB_of_mapClusterPt_of_antitone` and `Flow.apply_flow_eq_of_mapClusterPt_of_antitone`:
-  at a cluster point of the forward orbit, the function takes the infimum of its values along the
-  orbit, and it is constant along the orbit of this cluster point.
-* `Flow.le_of_mem_stableSet_of_antitone` and `Flow.le_of_mem_unstableSet_of_antitone`: the value
-  at the limit bounds the values along the orbit;
-  `Flow.le_of_mem_closure_stableSet_of_antitone` and
-  `Flow.le_of_mem_closure_unstableSet_of_antitone`: the same bounds on the closures, for a
+* {forward}`Flow.antitone_apply_of_lt`: a function strictly decreasing along nonconstant orbits is
+  antitone along every orbit.
+* {forward}`Flow.exists_tendsto_atTop_of_antitone` and
+  {forward}`Flow.exists_tendsto_atBot_of_antitone`: an orbit converges forward, and backward, in
+  time to a point of $`C`.
+* {forward}`Flow.isGLB_of_mapClusterPt_of_antitone` and
+  {forward}`Flow.apply_flow_eq_of_mapClusterPt_of_antitone`: at a cluster point of the forward
+  orbit, the function takes the infimum of its values along the orbit, and it is constant along the
+  orbit of this cluster point.
+* {forward}`Flow.le_of_mem_stableSet_of_antitone` and
+  {forward}`Flow.le_of_mem_unstableSet_of_antitone`: the value at the limit bounds the values along
+  the orbit; {forward}`Flow.le_of_mem_closure_stableSet_of_antitone` and
+  {forward}`Flow.le_of_mem_closure_unstableSet_of_antitone`: the same bounds on the closures, for a
   continuous function.
-* `Flow.fixed_of_antitone_of_strictMax` and `Flow.fixed_of_antitone_of_strictMin`: a strict
-  maximum or minimum of a function antitone along orbits is a fixed point.
-* `Flow.stableSet_eq_singleton_of_antitone` and `Flow.unstableSet_eq_singleton_of_antitone`:
-  the stable set of a strict maximum, and the unstable set of a strict minimum, is a point.
+* {forward}`Flow.fixed_of_antitone_of_strictMax` and {forward}`Flow.fixed_of_antitone_of_strictMin`:
+  a strict maximum or minimum of a function antitone along orbits is a fixed point.
+* {forward}`Flow.stableSet_eq_singleton_of_antitone` and
+  {forward}`Flow.unstableSet_eq_singleton_of_antitone`: the stable set of a strict maximum, and the
+  unstable set of a strict minimum, is a point.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Proposition 2.1.6.
 -/
 
@@ -65,9 +71,9 @@ section Limit
 
 variable {φ : Flow ℝ α} {g : α → ℝ} {x y : α}
 
-/-- **A strict Lyapunov function is antitone along orbits.** A function which strictly decreases
-along every nonconstant orbit, `g (φ t x) < g x` whenever `t > 0` and `φ t x ≠ x`, never increases
-along the flow. -/
+/-- *A strict Lyapunov function is antitone along orbits.* A function which strictly decreases along
+every nonconstant orbit, $`g(\varphi(t, x)) < g(x)` whenever $`t > 0` and $`\varphi t x \ne x`,
+never increases along the flow. -/
 theorem antitone_apply_of_lt (hlt : ∀ x t, 0 < t → φ t x ≠ x → g (φ t x) < g x) (x : α) :
     Antitone fun t ↦ g (φ t x) := by
   intro s t hst
@@ -79,37 +85,37 @@ theorem antitone_apply_of_lt (hlt : ∀ x t, 0 < t → φ t x ≠ x → g (φ t 
   · rw [hne]
   · exact (hlt _ _ h hne).le
 
-/-- If the orbit of `y` converges to `x` in forward time, a function antitone along the orbit and
-continuous at `x` takes at `y` a value at least its value at `x`. -/
+/-- If the orbit of {lean}`y` converges to {lean}`x` in forward time, a function antitone along the
+orbit and continuous at {lean}`x` takes at {lean}`y` a value at least its value at {lean}`x`. -/
 theorem le_of_mem_stableSet_of_antitone (hy : y ∈ φ.stableSet x) (hg : ContinuousAt g x)
     (hanti : Antitone fun t ↦ g (φ t y)) : g x ≤ g y := by
   simpa only [map_zero_apply] using hanti.le_of_tendsto (hg.tendsto.comp (mem_stableSet.1 hy)) 0
 
-/-- If the orbit of `y` converges to `x` in backward time, a function antitone along the orbit and
-continuous at `x` takes at `y` a value at most its value at `x`. -/
+/-- If the orbit of {lean}`y` converges to {lean}`x` in backward time, a function antitone along the
+orbit and continuous at {lean}`x` takes at {lean}`y` a value at most its value at {lean}`x`. -/
 theorem le_of_mem_unstableSet_of_antitone (hy : y ∈ φ.unstableSet x) (hg : ContinuousAt g x)
     (hanti : Antitone fun t ↦ g (φ t y)) : g y ≤ g x := by
   simpa only [map_zero_apply] using hanti.ge_of_tendsto (hg.tendsto.comp (mem_unstableSet.1 hy)) 0
 
-/-- A continuous function antitone along the orbits of the stable set of `x` takes at every point
-of the closure of that set a value at least its value at `x`. -/
+/-- A continuous function antitone along the orbits of the stable set of {lean}`x` takes at every
+point of the closure of that set a value at least its value at {lean}`x`. -/
 theorem le_of_mem_closure_stableSet_of_antitone (hg : Continuous g)
     (hanti : ∀ z ∈ φ.stableSet x, Antitone fun t ↦ g (φ t z))
     (hy : y ∈ closure (φ.stableSet x)) : g x ≤ g y :=
   ((isClosed_le continuous_const hg).closure_subset_iff.2 fun z hz ↦
     le_of_mem_stableSet_of_antitone hz hg.continuousAt (hanti z hz)) hy
 
-/-- A continuous function antitone along the orbits of the unstable set of `x` takes at every
-point of the closure of that set a value at most its value at `x`. -/
+/-- A continuous function antitone along the orbits of the unstable set of {lean}`x` takes at every
+point of the closure of that set a value at most its value at {lean}`x`. -/
 theorem le_of_mem_closure_unstableSet_of_antitone (hg : Continuous g)
     (hanti : ∀ z ∈ φ.unstableSet x, Antitone fun t ↦ g (φ t z))
     (hy : y ∈ closure (φ.unstableSet x)) : g y ≤ g x :=
   ((isClosed_le hg continuous_const).closure_subset_iff.2 fun z hz ↦
     le_of_mem_unstableSet_of_antitone hz hg.continuousAt (hanti z hz)) hy
 
-/-- **A Lyapunov function attains its infimum along an orbit at the cluster points.** If `g` is
-antitone along the orbit of `y` and continuous at a cluster point `x` of the forward orbit, then
-`g x` is the greatest lower bound of the values of `g` along the orbit. -/
+/-- *A Lyapunov function attains its infimum along an orbit at the cluster points.* If {lean}`g` is
+antitone along the orbit of {lean}`y` and continuous at a cluster point {lean}`x` of the forward
+orbit, then {lean}`g x` is the greatest lower bound of the values of {lean}`g` along the orbit. -/
 theorem isGLB_of_mapClusterPt_of_antitone (hanti : Antitone fun t ↦ g (φ t y))
     (hg : ContinuousAt g x) (hx : MapClusterPt x atTop fun t ↦ φ t y) :
     IsGLB (range fun t ↦ g (φ t y)) (g x) := by
@@ -121,15 +127,15 @@ theorem isGLB_of_mapClusterPt_of_antitone (hanti : Antitone fun t ↦ g (φ t y)
     exact isClosed_Iic.mem_of_mapClusterPt hcl ((eventually_ge_atTop t).mono fun s hs ↦ hanti hs)
   · exact isClosed_Ici.mem_of_mapClusterPt hcl (.of_forall fun s ↦ hb ⟨s, rfl⟩)
 
-/-- **A Lyapunov function is constant along the orbit of a cluster point.** If `g` is continuous
-and antitone along the orbit of `y`, it is constant along the orbit of every cluster point `x` of
-the forward orbit of `y`, as that orbit consists of cluster points. -/
+/-- *A Lyapunov function is constant along the orbit of a cluster point.* If {lean}`g` is continuous
+and antitone along the orbit of {lean}`y`, it is constant along the orbit of every cluster point
+{lean}`x` of the forward orbit of {lean}`y`, as that orbit consists of cluster points. -/
 theorem apply_flow_eq_of_mapClusterPt_of_antitone (hanti : Antitone fun t ↦ g (φ t y))
     (hg : Continuous g) (hx : MapClusterPt x atTop fun t ↦ φ t y) (t : ℝ) : g (φ t x) = g x :=
   (isGLB_of_mapClusterPt_of_antitone hanti hg.continuousAt (mapClusterPt_atTop_flow hx t)).unique
     (isGLB_of_mapClusterPt_of_antitone hanti hg.continuousAt hx)
 
-/-- **A strict maximum is a fixed point.** A strict global maximum of a function antitone along
+/-- *A strict maximum is a fixed point.* A strict global maximum of a function antitone along
 its orbit is fixed by the flow. -/
 theorem fixed_of_antitone_of_strictMax (hanti : Antitone fun t ↦ g (φ t x))
     (hmax : ∀ y, y ≠ x → g y < g x) (t : ℝ) : φ t x = x := by
@@ -144,7 +150,7 @@ theorem fixed_of_antitone_of_strictMax (hanti : Antitone fun t ↦ g (φ t x))
   · calc φ t x = φ t (φ (-t) x) := by rw [hneg (-t) (neg_nonpos.2 ht)]
       _ = x := by rw [← map_add, add_neg_cancel, map_zero_apply]
 
-/-- **A strict minimum is a fixed point.** A strict global minimum of a function antitone along
+/-- *A strict minimum is a fixed point.* A strict global minimum of a function antitone along
 its orbit is fixed by the flow. -/
 theorem fixed_of_antitone_of_strictMin (hanti : Antitone fun t ↦ g (φ t x))
     (hmin : ∀ y, y ≠ x → g x < g y) (t : ℝ) : φ t x = x := by
@@ -152,9 +158,9 @@ theorem fixed_of_antitone_of_strictMin (hanti : Antitone fun t ↦ g (φ t x))
     (fun y hy ↦ neg_lt_neg (hmin y hy)) (-t)
   rwa [reverse_apply, neg_neg] at h
 
-/-- **The stable set of a strict maximum is a point.** Let `g` be antitone along every orbit and
-continuous at a point `x` at which it has a strict global maximum. Then no other orbit converges
-to `x` in forward time. -/
+/-- *The stable set of a strict maximum is a point.* Let {lean}`g` be antitone along every orbit and
+continuous at a point {lean}`x` at which it has a strict global maximum. Then no other orbit
+converges to {lean}`x` in forward time. -/
 theorem stableSet_eq_singleton_of_antitone (hg : ContinuousAt g x)
     (hanti : ∀ y, Antitone fun t ↦ g (φ t y)) (hmax : ∀ y, y ≠ x → g y < g x) :
     φ.stableSet x = {x} := by
@@ -164,9 +170,9 @@ theorem stableSet_eq_singleton_of_antitone (hg : ContinuousAt g x)
   · by_contra hyx
     exact (hmax y hyx).not_ge (le_of_mem_stableSet_of_antitone hy hg (hanti y))
 
-/-- **The unstable set of a strict minimum is a point.** Let `g` be antitone along every orbit and
-continuous at a point `x` at which it has a strict global minimum. Then no other orbit converges
-to `x` in backward time. -/
+/-- *The unstable set of a strict minimum is a point.* Let {lean}`g` be antitone along every orbit
+and continuous at a point {lean}`x` at which it has a strict global minimum. Then no other orbit
+converges to {lean}`x` in backward time. -/
 theorem unstableSet_eq_singleton_of_antitone (hg : ContinuousAt g x)
     (hanti : ∀ y, Antitone fun t ↦ g (φ t y)) (hmin : ∀ y, y ≠ x → g x < g y) :
     φ.unstableSet x = {x} := by
@@ -178,10 +184,11 @@ end Limit
 
 variable [CompactSpace α] [T2Space α]
 
-/-- **The orbits of a flow with a Lyapunov function converge.** Let `g` be a continuous function
-on a compact Hausdorff space, antitone along the orbit of `y` under a flow `φ` of `ℝ`. If the
-cluster points of the forward orbit of `y` along whose own orbit `g` is constant are contained in a
-finite set `C`, the orbit of `y` converges forward in time to a point of `C`. -/
+/-- *The orbits of a flow with a Lyapunov function converge.* Let {lean}`g` be a continuous function
+on a compact Hausdorff space, antitone along the orbit of {lean}`y` under a flow {lean}`φ` of
+$`\mathbb{R}`. If the cluster points of the forward orbit of {lean}`y` along whose own orbit
+{lean}`g` is constant are contained in a finite set {lean}`C`, the orbit of {lean}`y` converges
+forward in time to a point of {lean}`C`. -/
 theorem exists_tendsto_atTop_of_antitone (φ : Flow ℝ α) {g : α → ℝ} (hg : Continuous g) (y : α)
     (hanti : Antitone fun t ↦ g (φ t y)) {C : Set α} (hC : C.Finite)
     (hrest : ∀ z, MapClusterPt z atTop (fun t ↦ φ t y) → (∀ t, g (φ t z) = g z) → z ∈ C) :
@@ -194,10 +201,11 @@ theorem exists_tendsto_atTop_of_antitone (φ : Flow ℝ α) {g : α → ℝ} (hg
   exact TauCeti.exists_tendsto_atTop_of_setOf_mapClusterPt_subset (a := 0) isCompact_univ
     hγc.continuousOn (mapsTo_univ _ _) hC hsub
 
-/-- **The orbits of a flow with a Lyapunov function converge backward in time.** Let `g` be a
-continuous function on a compact Hausdorff space, antitone along the orbit of `y` under a flow `φ`
-of `ℝ`. If the cluster points of the backward orbit of `y` along whose own orbit `g` is constant are
-contained in a finite set `C`, the orbit of `y` converges backward in time to a point of `C`. -/
+/-- *The orbits of a flow with a Lyapunov function converge backward in time.* Let {lean}`g` be a
+continuous function on a compact Hausdorff space, antitone along the orbit of {lean}`y` under a flow
+{lean}`φ` of $`\mathbb{R}`. If the cluster points of the backward orbit of {lean}`y` along whose own
+orbit {lean}`g` is constant are contained in a finite set {lean}`C`, the orbit of {lean}`y`
+converges backward in time to a point of {lean}`C`. -/
 theorem exists_tendsto_atBot_of_antitone (φ : Flow ℝ α) {g : α → ℝ} (hg : Continuous g) (y : α)
     (hanti : Antitone fun t ↦ g (φ t y)) {C : Set α} (hC : C.Finite)
     (hrest : ∀ z, MapClusterPt z atBot (fun t ↦ φ t y) → (∀ t, g (φ t z) = g z) → z ∈ C) :

@@ -8,35 +8,40 @@ module
 public import TauCeti.Dynamics.HardSphere.Configurations
 public import TauCeti.Dynamics.HardSphere.PositionSpace.Packing
 public import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The near-triple estimate
 
-The near-triple set `I` collects the weakly separated configurations with all positions in a set
-`K`, velocities in the ball `∑ i, ‖v i‖ ^ 2 ≤ R ^ 2`, and a particle `i` that has two other
-particles `j` and `k` within distance `ε + η`. Its volume is of order `η²`:
+The near-triple set $`I` collects the weakly separated configurations with all positions in a set
+$`K`, velocities in the ball $`\sum_i \|v(i)\|^2 \le R^2`, and a particle $`i` that has two other
+particles $`j` and $`k` within distance $`\varepsilon + \eta`. Its volume is of order $`\eta^2`:
 
-`λ_N(I) ≤ N³ μ_X(K)^(N - 2) (ω_d ((ε + η)^d - ε^d))² vol(B^(dN)_R)`.
+$`\lambda_N(I) \le N^3 \mu_X(K)^{N - 2} (\omega_d ((\varepsilon + \eta)^d - \varepsilon^d))^2 \operatorname{vol}(B^{dN}_R)`.
 
-This is the estimate of three particles close to one another in Gallagher, Saint-Raymond and
-Texier, *From Newton to Boltzmann*, Lemma 4.1.1, which drives the short-time steps of Alexander's
-theorem. The proof shears the positions of `j` and `k` by the position of `i`
-(`TauCeti.measurePreserving_update_sub`), which carries the configurations with a given triple
-`(i, j, k)` into a box whose sides at `j` and `k` are the shell `ε ≤ ‖y‖ ≤ ε + η` and whose other
-sides are `K`, and then sums over the at most `N³` triples.
+This is the estimate of three particles close to one another in Gallagher, Saint-Raymond and Texier,
+_From Newton to Boltzmann_, Lemma 4.1.1, which drives the short-time steps of Alexander's theorem.
+The proof shears the positions of $`j` and $`k` by the position of $`i`
+({name}`TauCeti.measurePreserving_update_sub`), which carries the configurations with a given triple
+$`(i, j, k)` into a box whose sides at $`j` and $`k` are the shell
+$`\varepsilon \le \|y\| \le \varepsilon + \eta` and whose other sides are $`K`, and then sums over
+the at most $`N^3` triples.
 
 ## Main definitions
 
-* `TauCeti.HardSphere.nearTripleSet`: the near-triple set `I`.
+* {forward}`TauCeti.HardSphere.nearTripleSet`: the near-triple set $`I`.
 
 ## Main results
 
-* `TauCeti.HardSphere.pi_nearTripleSet_le`: the estimate for a product of an invariant position
-  measure and any σ-finite velocity measure, with the shell volume left unevaluated.
-* `TauCeti.HardSphere.volume_nearTripleSet_le`: the estimate of Lemma 4.1.1 in a flat position
-  space with diameter `ε > 0` and `ε + η` below the injectivity radius, where the shell has the
-  volume `ω_d ((ε + η)^d - ε^d)` (`TauCeti.HardSphere.FlatPositionSpace.volume_shell`) and the
-  velocity ball is a Euclidean ball of dimension `N d` (`TauCeti.volume_sum_norm_sq_le`).
+* {forward}`TauCeti.HardSphere.pi_nearTripleSet_le`: the estimate for a product of an invariant
+  position measure and any σ-finite velocity measure, with the shell volume left unevaluated.
+* {forward}`TauCeti.HardSphere.volume_nearTripleSet_le`: the estimate of Lemma 4.1.1 in a flat
+  position space with diameter $`\varepsilon > 0` and $`\varepsilon + \eta` below the injectivity
+  radius, where the shell has the volume $`\omega_d ((\varepsilon + \eta)^d - \varepsilon^d)`
+  ({name}`TauCeti.HardSphere.FlatPositionSpace.volume_shell`) and the velocity ball is a Euclidean
+  ball of dimension $`N d` ({name}`TauCeti.volume_sum_norm_sq_le`).
 -/
 
 public section
@@ -50,9 +55,9 @@ section Def
 
 variable {X V : Type*} [PseudoMetricSpace X] [Norm V]
 
-/-- The configurations of the closed hard-core set with positions in `K`, velocities in the ball
-`∑ i, ‖v i‖ ^ 2 ≤ R ^ 2`, and a particle `i` with two other particles `j ≠ k` at distance at most
-`ε + η` from it. -/
+/-- The configurations of the closed hard-core set with positions in {lean}`K`, velocities in the
+ball $`\sum_i \|v(i)\|^2 \le R^2`, and a particle $`i` with two other particles $`j \ne k` at
+distance at most $`\varepsilon + \eta` from it. -/
 def nearTripleSet (ε η R : ℝ) (K : Set X) (N : ℕ) : Set (Fin N → X × V) :=
   {Z | Z ∈ hardCoreSet ε N ∧ (∀ l, (Z l).1 ∈ K) ∧ ∑ l, ‖(Z l).2‖ ^ 2 ≤ R ^ 2 ∧
     ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
@@ -83,10 +88,10 @@ variable {X V : Type*} [SeminormedAddCommGroup X] [MeasurableSpace X] [BorelSpac
   [SecondCountableTopology X] (μ : Measure X) [SigmaFinite μ] [μ.IsAddRightInvariant]
   [Norm V] [MeasurableSpace V] (ν : Measure V) [SigmaFinite ν]
 
-/-- **The near-triple estimate.** For a right-invariant position measure `μ` and any σ-finite
-velocity measure `ν`, the near-triple set has product measure at most `N³` times
-`μ K ^ (N - 2)`, the squared measure of the shell `ε ≤ ‖y‖ ≤ ε + η`, and the measure of the
-velocity ball. -/
+/-- *The near-triple estimate.* For a right-invariant position measure {lean}`μ` and any σ-finite
+velocity measure {lean}`ν`, the near-triple set has product measure at most $`N^3` times
+{lean}`μ K ^ (N - 2)`, the squared measure of the shell
+$`\varepsilon \le \|y\| \le \varepsilon + \eta`, and the measure of the velocity ball. -/
 theorem pi_nearTripleSet_le (ε η R : ℝ) (K : Set X) (N : ℕ) :
     Measure.pi (fun _ : Fin N ↦ μ.prod ν) (nearTripleSet ε η R K N) ≤
       N ^ 3 * μ K ^ (N - 2) * μ {y | ε ≤ ‖y‖ ∧ ‖y‖ ≤ ε + η} ^ 2 *
@@ -134,12 +139,13 @@ theorem pi_nearTripleSet_le (ε η R : ℝ) (K : Set X) (N : ℕ) :
 end Estimate
 
 open FlatPositionSpace in
-/-- **The near-triple estimate** (Gallagher, Saint-Raymond and Texier, Lemma 4.1.1). In a flat
-position space, for a diameter `ε > 0` with `ε + η` below the injectivity radius and `R ≥ 0`,
+/-- *The near-triple estimate* (Gallagher, Saint-Raymond and Texier, Lemma 4.1.1). In a flat
+position space, for a diameter $`\varepsilon > 0` with $`\varepsilon + \eta` below the injectivity
+radius and $`R \ge 0`,
 
-`λ_N(I) ≤ N³ μ_X(K)^(N - 2) (ω_d ((ε + η)^d - ε^d))² ω_(N d) R^(N d)`,
+$`\lambda_N(I) \le N^3 \mu_X(K)^{N - 2} (\omega_d ((\varepsilon + \eta)^d - \varepsilon^d))^2 \omega_{N d} R^{N d}`,
 
-where the last two factors are the volume of the velocity ball `∑ i, ‖v i‖ ^ 2 ≤ R ^ 2`. -/
+where the last two factors are the volume of the velocity ball $`\sum_i \|v(i)\|^2 \le R^2`. -/
 theorem volume_nearTripleSet_le {d : ℕ} {X : Type*} [NormedAddCommGroup X] [ProperSpace X]
     [MeasureSpace X] [BorelSpace X] [FlatPositionSpace d X] {ε η R : ℝ} (hε : 0 < ε)
     (hρ : ENNReal.ofReal (ε + η) < radius d X) (hR : 0 ≤ R) (K : Set X) (N : ℕ) :

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
+set_option doc.verso true
+
 /-!
 # Flat position spaces for hard spheres
 
@@ -15,8 +17,8 @@ preserves volume locally. The short lift recovers a displacement in the cover
 from a displacement below the injectivity radius.
 
 The carrier abstracts the Euclidean positions in Gallagher, Saint-Raymond and Texier,
-*From Newton to Boltzmann*, Chapter 4, and the torus positions in Bodineau, Gallagher,
-Saint-Raymond and Simonella, *Statistical dynamics of a hard sphere gas*, §1.1.
+_From Newton to Boltzmann_, Chapter 4, and the torus positions in Bodineau, Gallagher,
+Saint-Raymond and Simonella, _Statistical dynamics of a hard sphere gas_, §1.1.
 -/
 
 public section

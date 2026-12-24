@@ -11,33 +11,37 @@ public import TauCeti.Probability.Ergodic.SubadditiveProcess
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import TauCeti.Dynamics.BirkhoffSum.Integrable
 import TauCeti.Dynamics.Cocycle.NormedRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic volume growth along a linear cocycle
 
-Over a nonsingular transformation, an almost everywhere strongly measurable generator gives
-almost everywhere strongly measurable logarithmic exterior-power norms at every time. If the
-generator is also almost everywhere invertible, these observables satisfy the subadditive
-inequality used in Kingman's theorem for volume growth. They are bounded in absolute value by the
-Birkhoff sums of `k (log⁺ ‖A‖ + log⁺ ‖A⁻¹‖)`, so they are integrable when `log⁺ ‖A‖` and
-`log⁺ ‖A⁻¹‖` are.
+Over a nonsingular transformation, an almost everywhere strongly measurable generator gives almost
+everywhere strongly measurable logarithmic exterior-power norms at every time. If the generator is
+also almost everywhere invertible, these observables satisfy the subadditive inequality used in
+Kingman's theorem for volume growth. They are bounded in absolute value by the Birkhoff sums of
+$`k (\log^+ \|A\| + \log^+ \|A^{-1}\|)`, so they are integrable when $`\log^+ \|A\|` and
+$`\log^+ \|A^{-1}\|` are.
 
 ## Main results
 
-* `MeasureTheory.AEStronglyMeasurable.log_wedgeNorm_cocycle`: `log ‖⋀ᵏ A_n‖` is a.e. strongly
-  measurable.
-* `MeasureTheory.QuasiMeasurePreserving.ae_log_wedgeNorm_cocycle_add_le`: the subadditive
+* {forward}`MeasureTheory.AEStronglyMeasurable.log_wedgeNorm_cocycle`:
+  $`\log \|{\textstyle\bigwedge}^k A_n\|` is a.e. strongly measurable.
+* {forward}`MeasureTheory.QuasiMeasurePreserving.ae_log_wedgeNorm_cocycle_add_le`: the subadditive
   inequality.
-* `TauCeti.abs_log_wedgeNorm_cocycle_le_birkhoffSum`,
-  `MeasureTheory.QuasiMeasurePreserving.ae_abs_log_wedgeNorm_cocycle_le`: the bound for
-  `|log ‖⋀ᵏ A_n‖|`, along an orbit of units and almost everywhere.
-* `MeasureTheory.QuasiMeasurePreserving.isSubadditiveProcess_log_wedgeNorm`: `log ‖⋀ᵏ A_n‖` is a
-  subadditive process.
-* `MeasureTheory.MeasurePreserving.integrable_log_wedgeNorm_cocycle`: its terms are integrable.
+* {forward}`TauCeti.abs_log_wedgeNorm_cocycle_le_birkhoffSum`,
+  {forward}`MeasureTheory.QuasiMeasurePreserving.ae_abs_log_wedgeNorm_cocycle_le`: the bound for
+  $`|\log \|{\textstyle\bigwedge}^k A_n\||`, along an orbit of units and almost everywhere.
+* {forward}`MeasureTheory.QuasiMeasurePreserving.isSubadditiveProcess_log_wedgeNorm`:
+  $`\log \|{\textstyle\bigwedge}^k A_n\|` is a subadditive process.
+* {forward}`MeasureTheory.MeasurePreserving.integrable_log_wedgeNorm_cocycle`: its terms are
+  integrable.
 
 ## References
 
-* L. Barreira, *Lyapunov Exponents*, (10.6), p. 207.
+* L. Barreira, _Lyapunov Exponents_, (10.6), p. 207.
 -/
 
 public section
@@ -73,8 +77,9 @@ theorem MeasureTheory.QuasiMeasurePreserving.ae_log_wedgeNorm_cocycle_add_le
   · simp [wedgeNorm_eq_zero_of_finrank_lt _ (lt_of_not_ge hk)]
 
 omit [MeasurableSpace Ω] in
-/-- If the factors along the orbit of `x` are invertible, then `|log ‖⋀ᵏ A_n(x)‖|` is at most the
-`n`-th Birkhoff sum of `k (log⁺ ‖A‖ + log⁺ ‖A⁻¹‖)`. -/
+/-- If the factors along the orbit of {lean}`x` are invertible, then
+$`|\log \|{\textstyle\bigwedge}^k A_n(x)\||` is at most the {lean}`n`-th Birkhoff sum of
+$`k (\log^+ \|A\| + \log^+ \|A^{-1}\|)`. -/
 theorem TauCeti.abs_log_wedgeNorm_cocycle_le_birkhoffSum (k : ℕ) {n : ℕ} {x : Ω}
     (hx : ∀ j < n, IsUnit (A (T^[j] x))) :
     |Real.log (wedgeNorm k (cocycle A T n x))| ≤
@@ -91,8 +96,8 @@ theorem TauCeti.abs_log_wedgeNorm_cocycle_le_birkhoffSum (k : ℕ) {n : ℕ} {x 
 
 /-! ### The subadditive process of volume growths -/
 
-/-- The logarithmic `k`-volume growths `log ‖⋀ᵏ A_n‖` of an almost everywhere invertible cocycle
-form a subadditive process. -/
+/-- The logarithmic {lean}`k`-volume growths $`\log \|{\textstyle\bigwedge}^k A_n\|` of an almost
+everywhere invertible cocycle form a subadditive process. -/
 theorem MeasureTheory.QuasiMeasurePreserving.isSubadditiveProcess_log_wedgeNorm
     (hT : QuasiMeasurePreserving T μ μ) (hA : AEStronglyMeasurable A μ)
     (hinv : ∀ᵐ x ∂μ, IsUnit (A x)) (k : ℕ) :
@@ -100,8 +105,9 @@ theorem MeasureTheory.QuasiMeasurePreserving.isSubadditiveProcess_log_wedgeNorm
   aestronglyMeasurable n _ := hA.log_wedgeNorm_cocycle hT k n
   ae_le m n _ _ := hT.ae_log_wedgeNorm_cocycle_add_le hinv k m n
 
-/-- For an almost everywhere invertible generator, almost every `x` satisfies
-`|log ‖⋀ᵏ A_n(x)‖| ≤ ∑_{j < n} k (log⁺ ‖A(T^j x)‖ + log⁺ ‖A(T^j x)⁻¹‖)`. -/
+/-- For an almost everywhere invertible generator, almost every $`x` satisfies
+$`|\log \|{\textstyle\bigwedge}^k A_n(x)\|| \le \sum_{j < n} k (\log^+ \|A(T^j x)\| + \log^+ \|A(T^j x)^{-1}\|)`.
+-/
 theorem MeasureTheory.QuasiMeasurePreserving.ae_abs_log_wedgeNorm_cocycle_le
     (hT : QuasiMeasurePreserving T μ μ) (hinv : ∀ᵐ x ∂μ, IsUnit (A x)) (k n : ℕ) :
     ∀ᵐ x ∂μ, |Real.log (wedgeNorm k (cocycle A T n x))| ≤
@@ -109,7 +115,8 @@ theorem MeasureTheory.QuasiMeasurePreserving.ae_abs_log_wedgeNorm_cocycle_le
   filter_upwards [ae_all_iff.2 fun j ↦ (hT.iterate j).ae hinv] with x hx
   exact abs_log_wedgeNorm_cocycle_le_birkhoffSum k fun j _ ↦ hx j
 
-/-- If `log⁺ ‖A‖` and `log⁺ ‖A⁻¹‖` are integrable, so is `log ‖⋀ᵏ A_n‖` for all `k` and `n`. -/
+/-- If $`\log^+ \|A\|` and $`\log^+ \|A^{-1}\|` are integrable, so is
+$`\log \|{\textstyle\bigwedge}^k A_n\|` for all {lean}`k` and {lean}`n`. -/
 theorem MeasureTheory.MeasurePreserving.integrable_log_wedgeNorm_cocycle
     (hT : MeasurePreserving T μ μ) (hA : AEStronglyMeasurable A μ) (hinv : ∀ᵐ x ∂μ, IsUnit (A x))
     (hA₁ : Integrable (fun x ↦ Real.posLog ‖A x‖) μ)

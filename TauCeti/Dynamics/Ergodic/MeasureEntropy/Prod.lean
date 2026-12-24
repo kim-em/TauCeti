@@ -12,41 +12,48 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.Approximation
 import TauCeti.MeasureTheory.Measure.ProdApproximation
 import TauCeti.MeasureTheory.MeasurableSpace.Prod
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy of product systems
 
-For measure-preserving maps `T` of `(X, μ)` and `S` of `(Y, ν)` with `μ`, `ν` probability
-measures, a label `a` on `X` and a label `b` on `Y` give the product label `(a, b)` on `X × Y`.
-Under `μ.prod ν` its two coordinates are independent (`ProbabilityTheory.indepFun_prod`), and so
-are the itineraries of the two coordinates, so entropies and entropy rates add:
-`H(join_n (a, b)) = H(join_n a) + H(join_n b)` and
-`h_{μ × ν}(T × S, (a, b)) = h_μ(T, a) + h_ν(S, b)`. Taking suprema gives the lower bound
-`h_μ(T) + h_ν(S) ≤ h_{μ × ν}(T × S)` of the product formula.
+For measure-preserving maps $`T` of $`(X, \mu)` and $`S` of $`(Y, \nu)` with $`\mu`, $`\nu`
+probability measures, a label $`a` on $`X` and a label $`b` on $`Y` give the product label $`(a, b)`
+on $`X \times Y`. Under $`\mu \times \nu` its two coordinates are independent
+({name}`ProbabilityTheory.indepFun_prod`), and so are the itineraries of the two coordinates, so
+entropies and entropy rates add:
+$`H(\operatorname{join}_n((a, b))) = H(\operatorname{join}_n(a)) + H(\operatorname{join}_n(b))` and
+$`h_{\mu \times \nu}(T \times S, (a, b)) = h_{\mu}(T, a) + h_{\nu}(S, b)`. Taking suprema gives the
+lower bound $`h_{\mu}(T) + h_{\nu}(S) \le h_{\mu \times \nu}(T \times S)` of the product formula.
 
-For any invariant probability on `X × Y`, the coordinate pair of labels has rate at most the sum
-of its marginal rates. To pass to all labels, approximate a finite label by a function of two
-finite coordinate labels; the cost in entropy rate tends to zero with the disagreement. This
-gives the reverse inequality for product measures and gives equality with the second marginal
-whenever the first marginal has zero entropy.
+For any invariant probability on $`X \times Y`, the coordinate pair of labels has rate at most the
+sum of its marginal rates. To pass to all labels, approximate a finite label by a function of two
+finite coordinate labels; the cost in entropy rate tends to zero with the disagreement. This gives
+the reverse inequality for product measures and gives equality with the second marginal whenever the
+first marginal has zero entropy.
 
 ## Main results
 
-* `TauCeti.countablePartitionEntropy_iteratedPartitionLabel_prodMap`: the length-`n` itinerary of
-  `(a, b)` under `T × S` has entropy `H(join_n a) + H(join_n b)`, from
-  `TauCeti.countablePartitionEntropy_prod`.
-* `TauCeti.measureEntropy_prodMap_le_add`: entropy under an invariant probability on the product
-  is bounded by the sum of the entropies under its marginal measures.
-* `TauCeti.measureEntropy_prodMap_id_left`: equality with the second marginal for an identity
-  first map, allowing arbitrary dependence.
-* `TauCeti.partitionEntropyRate_prodMap`: `h_{μ × ν}(T × S, (a, b)) = h_μ(T, a) + h_ν(S, b)`.
-* `TauCeti.measureEntropy_add_le_measureEntropy_prodMap`:
-  `h_μ(T) + h_ν(S) ≤ h_{μ × ν}(T × S)`.
-* `TauCeti.measureEntropy_prodMap`: `h_{μ × ν}(T × S) = h_μ(T) + h_ν(S)`.
+* {forward}`TauCeti.countablePartitionEntropy_iteratedPartitionLabel_prodMap`: the length-$`n`
+  itinerary of $`(a, b)` under $`T \times S` has entropy
+  $`H(\operatorname{join}_n(a)) + H(\operatorname{join}_n(b))`, from
+  {name}`TauCeti.countablePartitionEntropy_prod`.
+* {forward}`TauCeti.measureEntropy_prodMap_le_add`: entropy under an invariant probability on the
+  product is bounded by the sum of the entropies under its marginal measures.
+* {forward}`TauCeti.measureEntropy_prodMap_id_left`: equality with the second marginal for an
+  identity first map, allowing arbitrary dependence.
+* {forward}`TauCeti.partitionEntropyRate_prodMap`:
+  $`h_{\mu \times \nu}(T \times S, (a, b)) = h_{\mu}(T, a) + h_{\nu}(S, b)`.
+* {forward}`TauCeti.measureEntropy_add_le_measureEntropy_prodMap`:
+  $`h_{\mu}(T) + h_{\nu}(S) \le h_{\mu \times \nu}(T \times S)`.
+* {forward}`TauCeti.measureEntropy_prodMap`:
+  $`h_{\mu \times \nu}(T \times S) = h_{\mu}(T) + h_{\nu}(S)`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Problem 4.12, p. 131.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Problem 4.12, p. 131.
 -/
 
 public section
@@ -76,9 +83,10 @@ section Product
 
 variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- **Product itineraries.** Under a product of probability measures, the length-`n` itinerary of
-a product label under a product map has entropy equal to the sum of the entropies of the
-coordinate itineraries, for any measurable maps `T` and `S` (not necessarily measure-preserving).
+/-- *Product itineraries.* Under a product of probability measures, the length-{lean}`n` itinerary
+of a product label under a product map has entropy equal to the sum of the entropies of the
+coordinate itineraries, for any measurable maps {lean}`T` and {lean}`S` (not necessarily
+measure-preserving).
 -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_prodMap {T : X → X} {S : Y → Y}
     (hT : Measurable T) (hS : Measurable S) {a : X → ι} {b : Y → κ} (ha : Measurable a)
@@ -92,9 +100,9 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_prodMap {T : X → X} {
   exact countablePartitionEntropy_prod (measurable_iteratedPartitionLabel hT ha n)
     (measurable_iteratedPartitionLabel hS hb n)
 
-/-- **Rates of product labels.** For measure-preserving maps of probability spaces and
+/-- *Rates of product labels.* For measure-preserving maps of probability spaces and
 measurable countable labels, the entropy rate of the product label under the product map is the
-sum of the rates: `h_{μ × ν}(T × S, (a, b)) = h_μ(T, a) + h_ν(S, b)`. -/
+sum of the rates: $`h_{\mu \times \nu}(T \times S, (a, b)) = h_{\mu}(T, a) + h_{\nu}(S, b)`. -/
 theorem partitionEntropyRate_prodMap {T : X → X} {S : Y → Y} (hT : MeasurePreserving T μ μ)
     (hS : MeasurePreserving S ν ν) {a : X → ι} {b : Y → κ} (ha : Measurable a)
     (hb : Measurable b) :
@@ -109,9 +117,9 @@ theorem partitionEntropyRate_prodMap {T : X → X} {S : Y → Y} (hT : MeasurePr
   rw [countablePartitionEntropy_iteratedPartitionLabel_prodMap hT.measurable hS.measurable ha hb,
     ENNReal.add_div]
 
-/-- **Product lower bound.** For measure-preserving maps of probability spaces, the
+/-- *Product lower bound.* For measure-preserving maps of probability spaces, the
 Kolmogorov–Sinai entropy of the product map is at least the sum of the entropies:
-`h_μ(T) + h_ν(S) ≤ h_{μ × ν}(T × S)`. -/
+$`h_{\mu}(T) + h_{\nu}(S) \le h_{\mu \times \nu}(T \times S)`. -/
 theorem measureEntropy_add_le_measureEntropy_prodMap {T : X → X} {S : Y → Y}
     (hT : MeasurePreserving T μ μ) (hS : MeasurePreserving S ν ν) :
     measureEntropy μ T + measureEntropy ν S ≤ measureEntropy (μ.prod ν) (Prod.map T S) := by
@@ -247,8 +255,8 @@ section Product
 
 variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- **Product formula.** The Kolmogorov–Sinai entropy of a product of measure-preserving
-probability systems is the sum of the two entropies, with values in `ℝ≥0∞`. -/
+/-- *Product formula.* The Kolmogorov–Sinai entropy of a product of measure-preserving
+probability systems is the sum of the two entropies, with values in $`\mathbb{R}\ge0\infty`. -/
 theorem measureEntropy_prodMap {T : X → X} {S : Y → Y} (hT : MeasurePreserving T μ μ)
     (hS : MeasurePreserving S ν ν) :
     measureEntropy (μ.prod ν) (Prod.map T S) = measureEntropy μ T + measureEntropy ν S := by

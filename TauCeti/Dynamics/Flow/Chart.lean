@@ -10,20 +10,24 @@ public import Mathlib.Dynamics.Flow
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 -- Private: a point and its image under a time map lie in the same invariant set.
 import TauCeti.Dynamics.Flow.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transporting `C^n` charts along a flow
+# Transporting $`C^n` charts along a flow
 
-A `C^n` chart with `C^n` inverse that cuts out a set invariant under a flow with `C^n` time maps
-can be moved along the orbits of the flow: composed with a time map, it becomes a `C^n` chart
+A $`C^n` chart with $`C^n` inverse that cuts out a set invariant under a flow with $`C^n` time maps
+can be moved along the orbits of the flow: composed with a time map, it becomes a $`C^n` chart
 around any point whose orbit reaches its source, cutting out the same set. This is how a local
 description of a stable or unstable set near a fixed point becomes a description around every
 point of that set.
 
 ## Main declarations
 
-* `TauCeti.exists_chart_of_isInvariant`: a `C^n` chart cutting out a set invariant under a flow
-  with `C^n` time maps, transported along an orbit, is a `C^n` chart around its starting point.
+* {forward}`TauCeti.exists_chart_of_isInvariant`: a $`C^n` chart cutting out a set invariant under a
+  flow with $`C^n` time maps, transported along an orbit, is a $`C^n` chart around its starting
+  point.
 -/
 
 public section
@@ -33,11 +37,11 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞}
 
-/-- **Transporting a chart along a flow.** Let `φ` be a flow whose time maps are `C^n`, and `S` a
-set invariant under it that is cut out on the source of a `C^n` chart `q` with `C^n` inverse by
-`q w ∈ L`. If the orbit of `y` reaches the source of `q` at time `T`, then `q` composed with the
-time-`T` map is a `C^n` chart around `y`, with `C^n` inverse, cutting out `S` by the same
-condition. -/
+/-- *Transporting a chart along a flow.* Let {lean}`φ` be a flow whose time maps are $`C^n`, and
+{lean}`S` a set invariant under it that is cut out on the source of a $`C^n` chart {lean}`q` with
+$`C^n` inverse by $`q w \in L`. If the orbit of {lean}`y` reaches the source of {lean}`q` at time
+{lean}`T`, then {lean}`q` composed with the time-{lean}`T` map is a $`C^n` chart around {lean}`y`,
+with $`C^n` inverse, cutting out {lean}`S` by the same condition. -/
 theorem exists_chart_of_isInvariant {τ : Type*} [TopologicalSpace τ] [AddGroup τ]
     {φ : _root_.Flow τ E} (hφ : ∀ t, ContDiff 𝕜 n (φ t)) {S : Set E}
     (hS : IsInvariant φ S) {q : OpenPartialHomeomorph E F}

@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.Action.Factor.RelativeProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the relatively independent product
 
-Let `π : X → Z` and `q : Y → Z` carry finite measures `μ` and `ν` to `ρ`, and let `r : W → Z`
-and `ξ` be a finite measure on `W`. The relatively independent product
-`relativeIndependentJoining π q μ ν` is carried to `ρ` by `p ↦ π p.1`
-(`TauCeti.measurePreserving_comp_fst_relativeIndependentJoining`), and its disintegration over
-this map is the fibrewise product `μ_z.prod ν_z`
-(`TauCeti.factorDisintegration_comp_fst_relativeIndependentJoining_ae_eq`). So the relative
-product of `μ ⊗_Z ν` with `ξ` is `∫ (μ_z.prod ν_z).prod ξ_z dρ(z)`, and the relative product of
-`μ` with `ν ⊗_Z ξ` is `∫ μ_z.prod (ν_z.prod ξ_z) dρ(z)`. Reassociating the triple products gives
-`(μ ⊗_Z ν) ⊗_Z ξ = μ ⊗_Z (ν ⊗_Z ξ)` up to `MeasurableEquiv.prodAssoc`
-(`TauCeti.relativeIndependentJoining_assoc`).
+Let $`\pi : X \to Z` and $`q : Y \to Z` carry finite measures $`\mu` and $`\nu` to $`\rho`, and let
+$`r : W \to Z` and $`\xi` be a finite measure on $`W`. The relatively independent product
+$`\operatorname{relativeIndependentJoining}(\pi, q, \mu, \nu)` is carried to $`\rho` by
+$`p \mapsto \pi(p_1)` ({name}`TauCeti.measurePreserving_comp_fst_relativeIndependentJoining`), and
+its disintegration over this map is the fibrewise product $`\mu_z \times \nu_z`
+({name}`TauCeti.factorDisintegration_comp_fst_relativeIndependentJoining_ae_eq`). So the relative
+product of $`\mu \otimes_Z \nu` with $`\xi` is
+$`\int (\mu_z \times \nu_z) \times \xi_z \, d\rho(z)`, and the relative product of $`\mu` with
+$`\nu \otimes_Z \xi` is $`\int \mu_z \times (\nu_z \times \xi_z) \, d\rho(z)`. Reassociating the
+triple products gives $`(\mu \otimes_Z \nu) \otimes_Z \xi = \mu \otimes_Z (\nu \otimes_Z \xi)` up to
+{name}`MeasurableEquiv.prodAssoc` ({forward}`TauCeti.relativeIndependentJoining_assoc`).
 
 ## Main results
 
-* `TauCeti.relativeIndependentJoining_assoc`: associativity of relatively independent products.
+* {forward}`TauCeti.relativeIndependentJoining_assoc`: associativity of relatively independent
+  products.
 -/
 
 public section
@@ -40,10 +45,11 @@ variable {X Y W Z : Type*} [MeasurableSpace X] [StandardBorelSpace X] [Nonempty 
 
 variable [MeasurableEq Z]
 
-/-- **Associativity of relatively independent products.** If `π` and `q` carry `μ` and `ν` to
-`ρ`, then for any `r : W → Z`, reassociating `(X × Y) × W` to `X × (Y × W)` carries the relative
-product of `relativeIndependentJoining π q μ ν` with `ξ`, over `p ↦ π p.1` and `r`, to the relative
-product of `μ` with `relativeIndependentJoining q r ν ξ`, over `π` and `p ↦ q p.1`. -/
+/-- *Associativity of relatively independent products.* If {lean}`π` and {lean}`q` carry {lean}`μ`
+and {lean}`ν` to {lean}`ρ`, then for any $`r : W \to Z`, reassociating $`(X \times Y) \times W` to
+$`X \times (Y \times W)` carries the relative product of {lean}`relativeIndependentJoining π q μ ν`
+with {lean}`ξ`, over $`p \mapsto \pi(p_1)` and {lean}`r`, to the relative product of {lean}`μ` with
+{lean}`relativeIndependentJoining q r ν ξ`, over {lean}`π` and {lean}`fun p : Y × W ↦ q p.1`. -/
 theorem relativeIndependentJoining_assoc (hπ : MeasurePreserving π μ ρ)
     (hq : MeasurePreserving q ν ρ) :
     (relativeIndependentJoining (fun p : X × Y ↦ π p.1) r (relativeIndependentJoining π q μ ν)

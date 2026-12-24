@@ -12,43 +12,49 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Topology.Sequences
 -- Private: used only for the first exit time from the ball.
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Breaking of orbits between stable and unstable sets
 
-Let `φ` be a real flow on a pseudometric space, and let `x` be a point and `r > 0` a radius
-whose sphere is compact. Assume that every forward orbit trapped in the closed ball of radius `r`
-about `x` converges to `x`, and so does every trapped backward orbit. Suppose that points `u n`,
-infinitely many of which lie outside the stable set `W^s(x)`, converge to a point `y` of `W^s(x)`.
-Then the orbits of these `u n` follow the orbit of `y` into the ball, linger near `x` for longer
-and longer, and must eventually leave it again. Their exit points, reached at times tending to
-`+∞`, accumulate at a point of the sphere of radius `r` lying in the unstable set `W^u(x)`.
+Let $`\varphi` be a real flow on a pseudometric space, and let $`x` be a point and $`r > 0` a radius
+whose sphere is compact. Assume that every forward orbit trapped in the closed ball of radius $`r`
+about $`x` converges to $`x`, and so does every trapped backward orbit. Suppose that points $`u(n)`,
+infinitely many of which lie outside the stable set $`W^s(x)`, converge to a point $`y` of
+$`W^s(x)`. Then the orbits of these $`u(n)` follow the orbit of $`y` into the ball, linger near $`x`
+for longer and longer, and must eventually leave it again. Their exit points, reached at times
+tending to $`+\infty`, accumulate at a point of the sphere of radius $`r` lying in the unstable set
+$`W^u(x)`.
 
-This is the mechanism by which a sequence of trajectories converges to a *broken* trajectory: the
-limit of the orbits of the `u n` runs along the orbit of `y` into `x` and leaves `x` along an orbit
-of `W^u(x)`. Iterating it at the successive rest points is the core of the compactness theorem for
-spaces of Morse trajectories. The trapping hypotheses are stated for an arbitrary flow; for a
-negative gradient flow they follow from the absence of other critical points in the ball
-(`TauCeti.Analysis.Calculus.Morse.Breaking`).
+This is the mechanism by which a sequence of trajectories converges to a _broken_ trajectory: the
+limit of the orbits of the $`u(n)` runs along the orbit of $`y` into $`x` and leaves $`x` along an
+orbit of $`W^u(x)`. Iterating it at the successive rest points is the core of the compactness
+theorem for spaces of Morse trajectories. The trapping hypotheses are stated for an arbitrary flow;
+for a negative gradient flow they follow from the absence of other critical points in the ball
+({module -checked}`TauCeti.Analysis.Calculus.Morse.Breaking`).
 
 ## Main declarations
 
-* `Flow.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`: exit points of the orbits of
-  the `u n`, taken at times tending to `+∞`, converge to a point of `W^u(x)` at distance `r`
-  from `x`.
-* `Flow.exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet`: the time-reversed statement.
-* `Flow.frequently_dist_le_or_exists_tendsto_mem_unstableSet`: orbit segments of lengths tending
-  to `+∞`, starting at the `u n`, either frequently end in the closed ball of radius `r` about `x`,
-  or leave it before their ends, at exit points accumulating at a point of `W^u(x)` at distance
-  `r`.
-* `Flow.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet` and
-  `Flow.exists_mem_closure_inter_stableSet_of_mem_closure_inter_unstableSet`: the closure of an
-  invariant set disjoint from `W^s(x)` (respectively `W^u(x)`) that meets `W^s(x)` (respectively
-  `W^u(x)`) also meets `W^u(x)` (respectively `W^s(x)`) on the sphere of radius `r`.
+* {forward}`Flow.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`: exit points of the orbits
+  of the $`u(n)`, taken at times tending to $`+\infty`, converge to a point of $`W^u(x)` at distance
+  $`r` from $`x`.
+* {forward}`Flow.exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet`: the time-reversed
+  statement.
+* {forward}`Flow.frequently_dist_le_or_exists_tendsto_mem_unstableSet`: orbit segments of lengths
+  tending to $`+\infty`, starting at the $`u(n)`, either frequently end in the closed ball of radius
+  $`r` about $`x`, or leave it before their ends, at exit points accumulating at a point of
+  $`W^u(x)` at distance $`r`.
+* {forward}`Flow.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet` and
+  {forward}`Flow.exists_mem_closure_inter_stableSet_of_mem_closure_inter_unstableSet`: the closure
+  of an invariant set disjoint from $`W^s(x)` (respectively $`W^u(x)`) that meets $`W^s(x)`
+  (respectively $`W^u(x)`) also meets $`W^u(x)` (respectively $`W^s(x)`) on the sphere of radius
+  $`r`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness of spaces of trajectories).
 -/
 
@@ -76,9 +82,10 @@ private theorem eventually_forall_Icc_dist_lt {y : α} (hy : y ∈ stableSet φ 
     (φ.continuous continuous_snd continuous_fst).continuousAt
   exact hcont.tendsto (isOpen_ball.mem_nhds (mem_ball.2 (hfix.trans_lt hr)))
 
-/-- **The first exit time.** If the orbit of `w` stays in the open ball of radius `r` about `x` on
-`[s, s + k]` and lies outside the closed ball at a time `b ≥ s`, then it first reaches the sphere of
-radius `r` after `s` at a time `t ∈ [s + k, b]`, and it stays in the closed ball on `[s, t]`. -/
+/-- *The first exit time.* If the orbit of {lean}`w` stays in the open ball of radius {lean}`r`
+about {lean}`x` on $`[s, s + k]` and lies outside the closed ball at a time $`b \ge s`, then it
+first reaches the sphere of radius {lean}`r` after {lean}`s` at a time $`t \in [s + k, b]`, and it
+stays in the closed ball on $`[s, t]`. -/
 private theorem exists_first_dist_eq {w : α} {s b : ℝ} {k : ℕ}
     (hin : ∀ τ ∈ Icc s (s + k), dist (φ τ w) x < r) (hsb : s ≤ b) (hbr : r < dist (φ b w) x) :
     ∃ t, s + k ≤ t ∧ t ≤ b ∧ dist (φ t w) x = r ∧ ∀ τ ∈ Icc s t, dist (φ τ w) x ≤ r := by
@@ -95,9 +102,9 @@ private theorem exists_first_dist_eq {w : α} {s b : ℝ} {k : ℕ}
     · exact htr
     · exact (hbefore τ ⟨hτ.1, hlt⟩).le
 
-/-- The orbits of points `u n` close to a point `y` of the stable set of `x` stay in the open
-ball of radius `r` about `x` on `[s, s + k]`, where `s ≥ 0` is a time at which the orbit of `y` is
-close to `x`. -/
+/-- The orbits of points $`u(n)` close to a point {lean}`y` of the stable set of {lean}`x` stay in
+the open ball of radius {lean}`r` about {lean}`x` on $`[s, s + k]`, where $`s \ge 0` is a time at
+which the orbit of {lean}`y` is close to {lean}`x`. -/
 private theorem exists_forall_Icc_dist_lt {y : α} (hy : y ∈ stableSet φ x) (hr : 0 < r)
     {u : ℕ → α} (hu : Tendsto u atTop (𝓝 y)) (k : ℕ) :
     ∃ s : ℝ, 0 ≤ s ∧ ∀ᶠ n in atTop, ∀ τ ∈ Icc s (s + k), dist (φ τ (u n)) x < r := by
@@ -113,9 +120,9 @@ private theorem exists_forall_Icc_dist_lt {y : α} (hy : y ∈ stableSet φ x) (
   have := hUV hnU (τ - s) ⟨sub_nonneg.2 hτ.1, by linarith [hτ.2]⟩
   rwa [Function.comp_apply, ← φ.map_add, sub_add_cancel] at this
 
-/-- One step of the construction: for every `k`, some `u n` with `n ≥ k` enters the ball of radius
-`r` about `x` at a time `s ≥ 0` and, at least `k` units of time later, reaches its boundary for the
-first time. -/
+/-- One step of the construction: for every {lean}`k`, some $`u(n)` with $`n \ge k` enters the ball
+of radius {lean}`r` about {lean}`x` at a time $`s \ge 0` and, at least {lean}`k` units of time
+later, reaches its boundary for the first time. -/
 private theorem exists_exit (hr : 0 < r)
     (hfwd : ∀ w, (∀ t, 0 ≤ t → φ t w ∈ closedBall x r) → w ∈ stableSet φ x)
     {y : α} (hy : y ∈ stableSet φ x) {u : ℕ → α} (hu : Tendsto u atTop (𝓝 y))
@@ -136,10 +143,10 @@ private theorem exists_exit (hr : 0 < r)
   obtain ⟨t, hst, -, hdist, hball⟩ := exists_first_dist_eq hin (by linarith) hτ₀r
   exact ⟨n, hkn, s, t, hs0, hst, hdist, hball⟩
 
-/-- One step of the construction for orbit segments: if the endpoints `φ (T n) (u n)` eventually
-lie outside the closed ball of radius `r` about `x`, then for every `k` some `u n` with `n ≥ k`
-enters the ball at a time `s ≥ 0` and, at least `k` units of time later but not after `T n`,
-reaches its boundary for the first time. -/
+/-- One step of the construction for orbit segments: if the endpoints $`\varphi(T(n), u(n))`
+eventually lie outside the closed ball of radius {lean}`r` about {lean}`x`, then for every {lean}`k`
+some $`u(n)` with $`n \ge k` enters the ball at a time $`s \ge 0` and, at least {lean}`k` units of
+time later but not after $`T(n)`, reaches its boundary for the first time. -/
 private theorem exists_exit_le (hr : 0 < r) {y : α} (hy : y ∈ stableSet φ x) {u : ℕ → α}
     (hu : Tendsto u atTop (𝓝 y)) {T : ℕ → ℝ} (hT : Tendsto T atTop atTop)
     (hout : ∀ᶠ n in atTop, r < dist (φ (T n) (u n)) x) (k : ℕ) :
@@ -152,9 +159,9 @@ private theorem exists_exit_le (hr : 0 < r) {y : α} (hy : y ∈ stableSet φ x)
   obtain ⟨t, hst, htT, hdist, hball⟩ := exists_first_dist_eq hin hsT hTn
   exact ⟨n, le_max_left _ _, s, t, hs0, hst, htT, hdist, hball⟩
 
-/-- The exit points of orbits that stay in the closed ball of radius `r` about `x` for longer and
-longer before exiting accumulate only on the unstable set of `x`: the backward orbit of a limit is a
-limit of pieces of orbits lying in the closed ball. -/
+/-- The exit points of orbits that stay in the closed ball of radius {lean}`r` about {lean}`x` for
+longer and longer before exiting accumulate only on the unstable set of {lean}`x`: the backward
+orbit of a limit is a limit of pieces of orbits lying in the closed ball. -/
 private theorem mem_unstableSet_of_tendsto
     (hbwd : ∀ w, (∀ t, t ≤ 0 → φ t w ∈ closedBall x r) → w ∈ unstableSet φ x)
     {v : ℕ → α} {s t : ℕ → ℝ} (hst : ∀ k, s k + k ≤ t k)
@@ -169,9 +176,11 @@ private theorem mem_unstableSet_of_tendsto
   have hkτ : -τ ≤ ψ k := (Nat.le_ceil _).trans (Nat.cast_le.2 (hk.trans (hψ.id_le k)))
   exact mem_closedBall.2 (hball _ _ ⟨by linarith [hst (ψ k)], by linarith⟩)
 
-/-- The exit points `φ (t k) (u (n k))` of the construction lie on the compact sphere of radius `r`,
-so along a subsequence `ψ` they converge to a point `z` of the unstable set of `x` at distance `r`
-from `x`, with indices `n (ψ k) → ∞` and times `t (ψ k) → +∞`. -/
+/-- The exit points $`\varphi(t(k), u(n(k)))` of the construction lie on the compact sphere of
+radius {lean}`r`, so along a subsequence $`\psi` they converge to a point $`z` of the unstable set
+of {lean}`x` at distance {lean}`r` from {lean}`x`, with indices $`n(\psi(k)) \to \infty` and times
+$`t(\psi(k)) \to +\infty`.
+-/
 private theorem exists_subseq_tendsto_mem_unstableSet (hcompact : IsCompact (sphere x r))
     (hbwd : ∀ w, (∀ t, t ≤ 0 → φ t w ∈ closedBall x r) → w ∈ unstableSet φ x)
     {u : ℕ → α} {n : ℕ → ℕ} {s t : ℕ → ℝ} (hkn : ∀ k, k ≤ n k) (hs0 : ∀ k, 0 ≤ s k)
@@ -187,15 +196,16 @@ private theorem exists_subseq_tendsto_mem_unstableSet (hcompact : IsCompact (sph
     tendsto_atTop_mono (fun k ↦ (Nat.cast_le.2 (hψ.id_le k)).trans (htk _))
       tendsto_natCast_atTop_atTop, hlim⟩
 
-/-- **Orbits break between stable and unstable sets.** Let `r > 0` have a compact sphere about
-`x`. Assume that every forward orbit trapped in `closedBall x r` converges to `x` in forward
-time, and every trapped backward orbit converges to `x` in backward time. If points `u n`,
-frequently outside the stable set of `x`, converge to a point `y` of that stable set, then along
-a sequence of indices `n k → ∞` and of times `t k → +∞` the points `φ (t k) (u (n k))` converge
-to a point `z` of the unstable set of `x` at distance exactly `r` from `x`.
+/-- *Orbits break between stable and unstable sets.* Let $`r > 0` have a compact sphere about
+{lean}`x`. Assume that every forward orbit trapped in {lean}`closedBall x r` converges to {lean}`x`
+in forward time, and every trapped backward orbit converges to {lean}`x` in backward time. If points
+$`u(n)`, frequently outside the stable set of {lean}`x`, converge to a point {lean}`y` of that
+stable set, then along a sequence of indices $`n k \to \infty` and of times $`t k \to +\infty` the
+points $`\varphi(t(k), u(n(k)))` converge to a point $`z` of the unstable set of {lean}`x` at
+distance exactly {lean}`r` from {lean}`x`.
 
-The backward trapping hypothesis ensures that the limit `z` converges to `x` in backward time.
-Only the sphere needs to be compact; the ambient space need not be proper. -/
+The backward trapping hypothesis ensures that the limit $`z` converges to {lean}`x` in backward
+time. Only the sphere needs to be compact; the ambient space need not be proper. -/
 theorem exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet (hr : 0 < r)
     (hcompact : IsCompact (sphere x r))
     (hfwd : ∀ w, (∀ t, 0 ≤ t → φ t w ∈ closedBall x r) → w ∈ stableSet φ x)
@@ -210,11 +220,11 @@ theorem exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet (hr : 0 < r)
     exists_subseq_tendsto_mem_unstableSet hcompact hbwd hkn hs0 hst hdist hball
   exact ⟨z, hz, hzr, n ∘ ψ, t ∘ ψ, hn, ht, hlim⟩
 
-/-- **Orbits break between unstable and stable sets.** The time reversal of
-`Flow.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`: if points `u n`, frequently
-outside the unstable set of `x`, converge to a point of it, then along indices `n k → ∞` and times
-`t k → -∞` the points `φ (t k) (u (n k))` converge to a point of the stable set of `x` at distance
-`r` from `x`. -/
+/-- *Orbits break between unstable and stable sets.* The time reversal of
+{name}`Flow.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`: if points $`u(n)`, frequently
+outside the unstable set of {lean}`x`, converge to a point of it, then along indices
+$`n k \to \infty` and times $`t k \to -\infty` the points $`\varphi(t(k), u(n(k)))` converge to a
+point of the stable set of {lean}`x` at distance {lean}`r` from {lean}`x`. -/
 theorem exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet (hr : 0 < r)
     (hcompact : IsCompact (sphere x r))
     (hfwd : ∀ w, (∀ t, 0 ≤ t → φ t w ∈ closedBall x r) → w ∈ stableSet φ x)
@@ -237,17 +247,19 @@ theorem exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet (hr : 0 < r)
   exact ⟨z, hz, hzr, n, fun k ↦ -t k, hn, tendsto_neg_atTop_atBot.comp ht,
     by simpa only [_root_.Flow.reverse_apply] using hlim⟩
 
-/-- **Long orbit segments break at their initial rest point.** Let `r > 0` have a compact sphere
-about `x`, and assume that every backward orbit trapped in `closedBall x r` converges to `x` in
-backward time. Let points `u n` converge to a point `y` of the stable set of `x`, and let times
-`T n` tend to `+∞`. Then either the endpoints `φ (T n) (u n)` of the orbit segments frequently lie
-in `closedBall x r`, or the segments leave the ball before their ends: along indices `n k → ∞`
-and times `t k → +∞` with `t k ≤ T (n k)`, the points `φ (t k) (u (n k))` converge to a point `z`
-of the unstable set of `x` at distance `r` from `x`.
+/-- *Long orbit segments break at their initial rest point.* Let $`r > 0` have a compact sphere
+about {lean}`x`, and assume that every backward orbit trapped in {lean}`closedBall x r` converges to
+{lean}`x` in backward time. Let points $`u(n)` converge to a point {lean}`y` of the stable set of
+{lean}`x`, and let times $`T(n)` tend to $`+\infty`. Then either the endpoints
+$`\varphi(T(n), u(n))` of the orbit segments frequently lie in {lean}`closedBall x r`, or the
+segments leave the ball before their ends: along indices $`n k \to \infty` and times
+$`t k \to +\infty` with $`t(k) \le T(n(k))`, the points $`\varphi(t(k), u(n(k)))` converge to a
+point $`z` of the unstable set of {lean}`x` at distance {lean}`r` from {lean}`x`.
 
-Unlike `Flow.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`, the points `u n` may lie
-on the stable set of `x`, and no forward trapping is assumed: the orbit segments are cut off at
-the times `T n`, so the exit points need not exist, and when they do they come before the ends. -/
+Unlike {name}`Flow.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`, the points $`u(n)` may
+lie on the stable set of {lean}`x`, and no forward trapping is assumed: the orbit segments are cut
+off at the times $`T(n)`, so the exit points need not exist, and when they do they come before the
+ends. -/
 theorem frequently_dist_le_or_exists_tendsto_mem_unstableSet (hr : 0 < r)
     (hcompact : IsCompact (sphere x r))
     (hbwd : ∀ w, (∀ t, t ≤ 0 → φ t w ∈ closedBall x r) → w ∈ unstableSet φ x)
@@ -265,10 +277,11 @@ theorem frequently_dist_le_or_exists_tendsto_mem_unstableSet (hr : 0 < r)
     exists_subseq_tendsto_mem_unstableSet hcompact hbwd hkn hs0 hst hdist hball
   exact ⟨z, hz, hzr, n ∘ ψ, t ∘ ψ, hn, ht, fun k ↦ htT (ψ k), hlim⟩
 
-/-- **The closure of an invariant set continues from a stable to an unstable set.** If an invariant
-set `S` is disjoint from the stable set of `x` but its closure meets that stable set, then its
-closure also meets the unstable set of `x`, at distance exactly `r` from `x`, for every radius `r`
-with compact sphere and the forward and backward trapping properties. -/
+/-- *The closure of an invariant set continues from a stable to an unstable set.* If an invariant
+set {lean}`S` is disjoint from the stable set of {lean}`x` but its closure meets that stable set,
+then its closure also meets the unstable set of {lean}`x`, at distance exactly {lean}`r` from
+{lean}`x`, for every radius {lean}`r` with compact sphere and the forward and backward trapping
+properties. -/
 theorem exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet (hr : 0 < r)
     (hcompact : IsCompact (sphere x r))
     (hfwd : ∀ w, (∀ t, 0 ≤ t → φ t w ∈ closedBall x r) → w ∈ stableSet φ x)
@@ -282,9 +295,9 @@ theorem exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet (hr 
       (Frequently.of_forall fun n ↦ hSx.notMem_of_mem_left (huS n))
   exact ⟨z, ⟨mem_closure_of_tendsto hlim (Eventually.of_forall fun k ↦ hS _ (huS _)), hz⟩, hzr⟩
 
-/-- **The closure of an invariant set continues from an unstable to a stable set.** The time
+/-- *The closure of an invariant set continues from an unstable to a stable set.* The time
 reversal of
-`Flow.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet`. -/
+{name}`Flow.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet`. -/
 theorem exists_mem_closure_inter_stableSet_of_mem_closure_inter_unstableSet (hr : 0 < r)
     (hcompact : IsCompact (sphere x r))
     (hfwd : ∀ w, (∀ t, 0 ≤ t → φ t w ∈ closedBall x r) → w ∈ stableSet φ x)

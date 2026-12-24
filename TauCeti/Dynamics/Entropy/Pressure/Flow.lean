@@ -11,47 +11,56 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import TauCeti.Dynamics.Entropy.Pressure
 public import TauCeti.Dynamics.Flow.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological pressure of continuous flows
 
-For a continuous real flow `ϕ` on a uniform space and a continuous potential `F : C(X, ℝ)`, the
-topological pressure of the flow is the pressure of its time-`1` map for the potential
-`F₁ x = ∫ s in 0..1, F (ϕ s x)`, the integral of `F` along the unit flow segment from `x`:
+For a continuous real flow $`\phi` on a uniform space and a continuous potential
+$`F : C(X, \mathbb{R})`, the topological pressure of the flow is the pressure of its time-$`1` map
+for the potential $`F_1(x) = \int_0^1 F(\phi(s, x))\, ds`, the integral of $`F` along the unit flow
+segment from $`x`:
 
-```text
-flowTopologicalPressure ϕ F = topologicalPressure (ϕ 1) F₁.
-```
+$$`\operatorname{flowTopologicalPressure}(\phi, F) = \operatorname{topologicalPressure}(\phi(1), F_1).`
 
-The Birkhoff sums of `F₁` under the time-`1` map are the integrals of `F` along flow segments of
-integer length: `birkhoffSum (ϕ 1) F₁ n x = ∫ s in 0..n, F (ϕ s x)`. For the zero potential the
-flow pressure is the topological entropy of the time-`1` map.
+The Birkhoff sums of $`F_1` under the time-$`1` map are the integrals of $`F` along flow segments of
+integer length: $`\operatorname{birkhoffSum}(\phi(1), F_1, n, x) = \int_0^n F(\phi(s, x))\, ds`. For
+the zero potential the flow pressure is the topological entropy of the time-$`1` map.
 
 ## Main definitions
 
-* `TauCeti.flowTimeOnePotential ϕ F`: the potential `F₁ x = ∫ s in 0..1, F (ϕ s x)`.
-* `TauCeti.flowTopologicalPressure ϕ F`: the pressure `topologicalPressure (ϕ 1) F₁`.
+* {forward}`TauCeti.flowTimeOnePotential` ϕ F: the potential
+  $`F_1(x) = \int_0^1 F(\phi(s, x))\, ds`.
+* {forward}`TauCeti.flowTopologicalPressure` ϕ F: the pressure
+  $`\operatorname{topologicalPressure}(\phi(1), F_1)`.
 
 ## Main results
 
-* `TauCeti.intervalIntegrable_comp_flow`: `s ↦ F (ϕ s x)` is interval integrable.
-* `TauCeti.intervalIntegral_comp_flow_add`: orbit integrals split at an intermediate time.
-* `TauCeti.continuous_flowTimeOnePotential`: `F₁` is continuous.
-* `TauCeti.birkhoffSum_flowTimeOnePotential`: `birkhoffSum (ϕ 1) F₁ n x = ∫ s in 0..n, F (ϕ s x)`.
-* `TauCeti.flowTopologicalPressure_zero`: `flowTopologicalPressure ϕ 0 = coverEntropy (ϕ 1) univ`.
-* `TauCeti.flowTopologicalPressure_mono`, `TauCeti.flowTopologicalPressure_add_const`:
-  monotonicity in the potential and `P(ϕ, F + c) = P(ϕ, F) + c`.
-* `TauCeti.intervalIntegral_comp_timeChange`, `TauCeti.flowTimeOnePotential_timeChange`: orbit
-  integrals of `c • F` for the time change `t ↦ ϕ (c * t)` are orbit integrals of `F` for `ϕ` over
-  segments `c` times as long.
-* `TauCeti.flowTopologicalPressure_id`: for the trivial flow, `F₁ = F` and the flow pressure is the
-  pressure of the identity map.
+* {forward}`TauCeti.intervalIntegrable_comp_flow`: $`s \mapsto F(\phi(s, x))` is interval
+  integrable.
+* {forward}`TauCeti.intervalIntegral_comp_flow_add`: orbit integrals split at an intermediate time.
+* {forward}`TauCeti.continuous_flowTimeOnePotential`: $`F_1` is continuous.
+* {forward}`TauCeti.birkhoffSum_flowTimeOnePotential`:
+  $`\operatorname{birkhoffSum}(\phi(1), F_1, n, x) = \int_0^n F(\phi(s, x))\, ds`.
+* {forward}`TauCeti.flowTopologicalPressure_zero`:
+  $`\operatorname{flowTopologicalPressure}(\phi, 0) = \operatorname{coverEntropy}(\phi(1), \operatorname{univ})`.
+* {forward}`TauCeti.flowTopologicalPressure_mono`,
+  {forward}`TauCeti.flowTopologicalPressure_add_const`: monotonicity in the potential and
+  $`P(\phi, F + c) = P(\phi, F) + c`.
+* {forward}`TauCeti.intervalIntegral_comp_timeChange`,
+  {forward}`TauCeti.flowTimeOnePotential_timeChange`: orbit integrals of $`c \cdot F` for the time
+  change $`t \mapsto \phi(c \cdot t)` are orbit integrals of $`F` for $`\phi` over segments $`c`
+  times as long.
+* {forward}`TauCeti.flowTopologicalPressure_id`: for the trivial flow, $`F_1 = F` and the flow
+  pressure is the pressure of the identity map.
 
 ## References
 
-* R. Bowen and D. Ruelle, *The ergodic theory of Axiom A flows*, Invent. Math. 29 (1975),
-  181–202: the topological pressure of a flow, as the pressure of its time-`1` map for the
-  potential `F₁`.
+* R. Bowen and D. Ruelle, _The ergodic theory of Axiom A flows_, Invent. Math. 29 (1975),
+  181–202: the topological pressure of a flow, as the pressure of its time-$`1` map for the
+  potential $`F_1`.
 -/
 
 public section
@@ -64,8 +73,8 @@ section Potential
 
 variable {X : Type*} [TopologicalSpace X] (ϕ : Flow ℝ X) (F : C(X, ℝ))
 
-/-- The integral of a potential `F` along the unit flow segment starting at `x`:
-`F₁ x = ∫ s in 0..1, F (ϕ s x)`. -/
+/-- The integral of a potential {lean}`F` along the unit flow segment starting at {lean}`x`:
+$`F_1(x) = \int_0^1 F(\phi(s, x))\, ds`. -/
 noncomputable def flowTimeOnePotential (x : X) : ℝ :=
   ∫ s in (0 : ℝ)..1, F (ϕ s x)
 
@@ -73,19 +82,20 @@ theorem flowTimeOnePotential_def (x : X) :
     flowTimeOnePotential ϕ F x = ∫ s in (0 : ℝ)..1, F (ϕ s x) :=
   (rfl)
 
-/-- The time-`1` potential `F₁` of a continuous potential is continuous. -/
+/-- The time-$`1` potential $`F_1` of a continuous potential is continuous. -/
 theorem continuous_flowTimeOnePotential : Continuous (flowTimeOnePotential ϕ F) :=
   continuous_parametric_intervalIntegral_of_continuous' (f := fun x s ↦ F (ϕ s x))
     (F.continuous.comp (ϕ.continuous continuous_snd continuous_fst)) 0 1
 
-/-- A continuous function composed with a flow line, `s ↦ F (ϕ s x)`, is interval integrable. -/
+/-- A continuous function composed with a flow line, $`s \mapsto F(\phi(s, x))`, is interval
+integrable. -/
 theorem intervalIntegrable_comp_flow {E : Type*} [NormedAddCommGroup E] (F : C(X, E)) (x : X)
     {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsLocallyFiniteMeasure μ] (a b : ℝ) :
     IntervalIntegrable (fun s ↦ F (ϕ s x)) μ a b :=
   (F.continuous.comp' (ϕ.continuous_eval_const x)).intervalIntegrable a b
 
-/-- The integral of `F` along the flow line from `x` over `[0, a + b]` splits at time `a`, with
-the second integral taken along the flow line from `ϕ a x`. -/
+/-- The integral of {lean}`F` along the flow line from {lean}`x` over $`[0, a + b]` splits at time
+{lean}`a`, with the second integral taken along the flow line from {lean}`ϕ a x`. -/
 theorem intervalIntegral_comp_flow_add (a b : ℝ) (x : X) :
     (∫ s in (0 : ℝ)..(a + b), F (ϕ s x)) =
       (∫ s in (0 : ℝ)..a, F (ϕ s x)) + ∫ s in (0 : ℝ)..b, F (ϕ s (ϕ a x)) := by
@@ -95,8 +105,8 @@ theorem intervalIntegral_comp_flow_add (a b : ℝ) (x : X) :
   rw [hshift, integral_add_adjacent_intervals
     (intervalIntegrable_comp_flow ϕ F x _ _) (intervalIntegrable_comp_flow ϕ F x _ _)]
 
-/-- The Birkhoff sums of `F₁` under the time-`1` map are the integrals of `F` along flow segments
-of integer length. -/
+/-- The Birkhoff sums of $`F_1` under the time-$`1` map are the integrals of {lean}`F` along flow
+segments of integer length. -/
 theorem birkhoffSum_flowTimeOnePotential (n : ℕ) (x : X) :
     birkhoffSum (ϕ 1) (flowTimeOnePotential ϕ F) n x = ∫ s in (0 : ℝ)..n, F (ϕ s x) := by
   induction n with
@@ -106,15 +116,15 @@ theorem birkhoffSum_flowTimeOnePotential (n : ℕ) (x : X) :
     rw [birkhoffSum_succ_apply, ih, hit, Nat.cast_succ, intervalIntegral_comp_flow_add,
       flowTimeOnePotential_def]
 
-/-- The integral of `c • F` along the segment `[0,t]` of the time change by `c` is the integral of
-`F` along the segment `[0,c * t]` of the original flow. -/
+/-- The integral of $`c \cdot F` along the segment $`[0,t]` of the time change by {lean}`c` is the
+integral of {lean}`F` along the segment $`[0,c \cdot t]` of the original flow. -/
 theorem intervalIntegral_comp_timeChange (c t : ℝ) (x : X) :
     ∫ s in (0 : ℝ)..t, (c • F) (ϕ.timeChange c s x) = ∫ s in (0 : ℝ)..c * t, F (ϕ s x) := by
   simp only [Flow.timeChange_apply, smul_apply, intervalIntegral.integral_smul,
     smul_integral_comp_mul_left (fun s ↦ F (ϕ s x)), mul_zero]
 
-/-- The time-`1` potential of `c • F` for the time change by `c` is the integral of `F` along the
-flow segment of length `c`. -/
+/-- The time-$`1` potential of $`c \cdot F` for the time change by {lean}`c` is the integral of
+{lean}`F` along the flow segment of length {lean}`c`. -/
 @[simp]
 theorem flowTimeOnePotential_timeChange (c : ℝ) (x : X) :
     flowTimeOnePotential (ϕ.timeChange c) (c • F) x = ∫ s in (0 : ℝ)..c, F (ϕ s x) := by
@@ -126,8 +136,9 @@ section Pressure
 
 variable {X : Type*} [UniformSpace X] (ϕ : Flow ℝ X) (F : C(X, ℝ))
 
-/-- The topological pressure of a continuous real flow `ϕ` for a continuous potential `F`: the
-pressure of the time-`1` map for the potential `F₁ x = ∫ s in 0..1, F (ϕ s x)`. -/
+/-- The topological pressure of a continuous real flow {lean}`ϕ` for a continuous potential
+{lean}`F`: the pressure of the time-$`1` map for the potential
+$`F_1(x) = \int_0^1 F(\phi(s, x))\, ds`. -/
 noncomputable def flowTopologicalPressure : EReal :=
   topologicalPressure (ϕ 1) (flowTimeOnePotential ϕ F)
 
@@ -135,7 +146,7 @@ theorem flowTopologicalPressure_def :
     flowTopologicalPressure ϕ F = topologicalPressure (ϕ 1) (flowTimeOnePotential ϕ F) :=
   (rfl)
 
-/-- The pressure of a flow for the zero potential is the topological entropy of its time-`1`
+/-- The pressure of a flow for the zero potential is the topological entropy of its time-$`1`
 map. -/
 @[simp]
 theorem flowTopologicalPressure_zero : flowTopologicalPressure ϕ 0 = coverEntropy (ϕ 1) univ := by
@@ -152,7 +163,7 @@ theorem flowTopologicalPressure_mono {G : C(X, ℝ)} (h : ∀ x, F x ≤ G x) :
     (intervalIntegrable_comp_flow ϕ F x _ _) (intervalIntegrable_comp_flow ϕ G x _ _)
     fun _ _ ↦ h _
 
-/-- Adding a constant `c` to the potential adds `c` to the pressure of a flow. -/
+/-- Adding a constant {lean}`c` to the potential adds {lean}`c` to the pressure of a flow. -/
 theorem flowTopologicalPressure_add_const (c : ℝ) :
     flowTopologicalPressure ϕ (F + ContinuousMap.const X c) = flowTopologicalPressure ϕ F + c := by
   have : flowTimeOnePotential ϕ (F + ContinuousMap.const X c) =
@@ -163,7 +174,7 @@ theorem flowTopologicalPressure_add_const (c : ℝ) :
     simp
   rw [flowTopologicalPressure_def, this, topologicalPressure_add_const, flowTopologicalPressure_def]
 
-/-- For the trivial flow the time-`1` potential is `F` itself. -/
+/-- For the trivial flow the time-$`1` potential is {lean}`F` itself. -/
 @[simp]
 theorem flowTimeOnePotential_id : flowTimeOnePotential (Flow.id ℝ X) F = F := by
   funext x

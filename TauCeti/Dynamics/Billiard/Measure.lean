@@ -19,63 +19,70 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.MeasureTheory.Measure.Subtype
 import TauCeti.Topology.Algebra.Module.Determinant
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The billiard map preserves area, and Poincaré recurrence for billiards
 
-Let `χ` be an arclength parametrization of the boundary of a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable`), with period `L`, and let `B(s, v) = (t, w)` be its
-next-collision map on the strip `ℝ × (-1, 1)`. When `χ` is twice differentiable, `B` preserves
-Lebesgue measure `ds dv` on the strip
-(`TauCeti.StrictConvexBilliardTable.measurePreserving_nextCollisionEquiv`), and the billiard map
-`β` on the space of collision states `AddCircle L × (-1, 1)` preserves the product of the Haar
-measure of the circle with Lebesgue measure, a finite measure of total mass `2 L`
-(`TauCeti.StrictConvexBilliardTable.measurePreserving_billiardMap`).
+Let $`\chi` be an arclength parametrization of the boundary of a strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable`), with period $`L`, and let $`B(s, v) = (t, w)` be its
+next-collision map on the strip $`\mathbb{R} \times (-1, 1)`. When $`\chi` is twice differentiable,
+$`B` preserves Lebesgue measure $`ds\,dv` on the strip
+({forward}`TauCeti.StrictConvexBilliardTable.measurePreserving_nextCollisionEquiv`), and the
+billiard map $`\beta` on the space of collision states $`\operatorname{AddCircle}(L) \times (-1, 1)`
+preserves the product of the Haar measure of the circle with Lebesgue measure, a finite measure of
+total mass $`2L` ({forward}`TauCeti.StrictConvexBilliardTable.measurePreserving_billiardMap`).
 
-The proof reads the area form `ds ∧ dv` in the chord coordinates `(s, t)`, `s < t < s + L`, given by
-the generating function `S(s, t) = -‖χ(t) - χ(s)‖`. The maps
+The proof reads the area form $`ds \land dv` in the chord coordinates $`(s, t)`, $`s < t < s + L`,
+given by the generating function $`S(s, t) = -\|\chi(t) - \chi(s)\|`. The maps
 
-`(s, t) ↦ (s, v) = (s, ∂_s S(s, t))`, `(s, t) ↦ (t, w) = (t, -∂_t S(s, t))`
+$`(s, t) \mapsto (s, v) = (s, \partial_s S(s, t))`,
+$`(s, t) \mapsto (t, w) = (t, -\partial_t S(s, t))`
 
-send a chord to its initial and final collision states, and `B` carries the first to the second.
-Both are injective and differentiable on the window `s < t < s + L`, and their Jacobian
-determinants are the same mixed partial derivative `∂_t ∂_s S = ∂_s ∂_t S` of the generating
-function (`TauCeti.StrictConvexBilliardTable.hasDerivAt_deriv_generatingFunction_left`,
-`TauCeti.StrictConvexBilliardTable.hasDerivAt_deriv_generatingFunction_right`). By the change of
-variables formula both maps therefore send a set of chords to sets of states of the same area,
-and `B` preserves area. This is the measure-theoretic form of `B^*(dv ∧ ds) = dv ∧ ds`, read
-off from `dv ∧ ds = ∂_t ∂_s S dt ∧ ds = dw ∧ dt`. Measurability of `B` comes from the
-Lusin–Souslin theorem, through `measurable_image_of_fderivWithin`, so no continuity of `B` is
-needed. The billiard map is induced by `B` on the quotient by the deck translation
-`τ(s, v) = (s + L, v)`, which `B` commutes with, so it preserves the quotient measure
-(`AddCircle.measurePreserving_of_lift`).
+send a chord to its initial and final collision states, and $`B` carries the first to the second.
+Both are injective and differentiable on the window $`s < t < s + L`, and their Jacobian
+determinants are the same mixed partial derivative
+$`\partial_t \partial_s S = \partial_s \partial_t S` of the generating function
+({name}`TauCeti.StrictConvexBilliardTable.hasDerivAt_deriv_generatingFunction_left`,
+{name}`TauCeti.StrictConvexBilliardTable.hasDerivAt_deriv_generatingFunction_right`). By the change
+of variables formula both maps therefore send a set of chords to sets of states of the same area,
+and $`B` preserves area. This is the measure-theoretic form of $`B^*(dv \wedge ds) = dv \wedge ds`,
+read off from $`dv \wedge ds = \partial_t \partial_s S \, dt \wedge ds = dw \wedge dt`.
+Measurability of $`B` comes from the Lusin–Souslin theorem, through
+{name (full := MeasureTheory.measurable_image_of_fderivWithin)}`measurable_image_of_fderivWithin`,
+so no continuity of $`B` is needed. The billiard map is induced by $`B` on the quotient by the deck
+translation $`\tau(s, v) = (s + L, v)`, which $`B` commutes with, so it preserves the quotient
+measure ({name}`AddCircle.measurePreserving_of_lift`).
 
 A self-map preserving a finite measure is conservative
-(`MeasureTheory.MeasurePreserving.conservative`), and the product measure on
-`AddCircle L × (-1, 1)` charges every nonempty open set. Hence
-**Poincaré recurrence** holds for convex billiards: every nonempty open set of collision states
-contains a state that returns to it
-(`TauCeti.StrictConvexBilliardTable.exists_mem_iterate_billiardMap_mem`), and almost every state
-returns infinitely often to each of its neighbourhoods
-(`TauCeti.StrictConvexBilliardTable.ae_frequently_iterate_billiardMap_mem`).
+({name}`MeasureTheory.MeasurePreserving.conservative`), and the product measure on
+$`\operatorname{AddCircle}(L) \times (-1, 1)` charges every nonempty open set. Hence *Poincaré
+recurrence* holds for convex billiards: every nonempty open set of collision states contains a state
+that returns to it
+({forward}`TauCeti.StrictConvexBilliardTable.exists_mem_iterate_billiardMap_mem`), and almost every
+state returns infinitely often to each of its neighbourhoods
+({forward}`TauCeti.StrictConvexBilliardTable.ae_frequently_iterate_billiardMap_mem`).
 
 ## Main results
 
-* `TauCeti.StrictConvexBilliardTable.measurePreserving_nextCollisionEquiv`: the next-collision
-  map preserves Lebesgue measure on the strip.
-* `TauCeti.StrictConvexBilliardTable.measurePreserving_billiardMap`: the billiard map preserves
-  the finite product measure on `AddCircle L × (-1, 1)`.
-* `TauCeti.StrictConvexBilliardTable.det_fderiv_nextCollision`: the next-collision map has
-  Jacobian determinant `1` at every state `(s, v)` of the strip at which `χ` is `C²` at `s` and
-  at `t`.
-* `TauCeti.StrictConvexBilliardTable.exists_mem_iterate_billiardMap_mem`,
-  `TauCeti.StrictConvexBilliardTable.ae_frequently_iterate_billiardMap_mem`: Poincaré recurrence.
+* {forward}`TauCeti.StrictConvexBilliardTable.measurePreserving_nextCollisionEquiv`: the
+  next-collision map preserves Lebesgue measure on the strip.
+* {forward}`TauCeti.StrictConvexBilliardTable.measurePreserving_billiardMap`: the billiard map
+  preserves the finite product measure on $`\operatorname{AddCircle}(L) \times (-1, 1)`.
+* {forward}`TauCeti.StrictConvexBilliardTable.det_fderiv_nextCollision`: the next-collision map has
+  Jacobian determinant $`1` at every state $`(s, v)` of the strip at which $`\chi` is $`C^2` at $`s`
+  and at $`t`.
+* {forward}`TauCeti.StrictConvexBilliardTable.exists_mem_iterate_billiardMap_mem`,
+  {forward}`TauCeti.StrictConvexBilliardTable.ae_frequently_iterate_billiardMap_mem`: Poincaré
+  recurrence.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2 (the billiard map preserves area, and Poincaré recurrence).
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3 (the invariant area form of the billiard map).
 -/
 
@@ -98,20 +105,22 @@ variable {o : Orientation ℝ E (Fin 2)} (χ : StrictConvexBilliardTable o)
 
 /-! ### Chord coordinates -/
 
-/-- The window `{(s, t) | s < t < s + L}` of chords from `χ(s)` to `χ(t)`. -/
+/-- The window $`\{(s, t) \mid s < t < s + L\}` of chords from $`\chi(s)` to $`\chi(t)`. -/
 private def window : Set (ℝ × ℝ) :=
   {p | p.2 ∈ Ioo p.1 (p.1 + χ.period)}
 
-/-- The state `(s, v)` at `χ(s)` leaving along the chord to `χ(t)`: `v = ∂_s S(s, t)`. -/
+/-- The state $`(s, v)` at $`\chi(s)` leaving along the chord to $`\chi(t)`:
+$`v = \partial_s S(s, t)`. -/
 private def chordStart (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.1, ⟪deriv χ p.1, χ.chordDir p.1 p.2⟫)
 
-/-- The state `(t, w)` at `χ(t)` after arriving along the chord from `χ(s)`:
-`w = -∂_t S(s, t)`. -/
+/-- The state $`(t, w)` at $`\chi(t)` after arriving along the chord from $`\chi(s)`:
+$`w = -\partial_t S(s, t)`. -/
 private def chordEnd (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.2, ⟪deriv χ p.2, χ.chordDir p.1 p.2⟫)
 
-/-- The chord from `χ(s)` to the next collision point of the state `(s, v)` starts at `(s, v)`. -/
+/-- The chord from $`\chi(s)` to the next collision point of the state $`(s, v)` starts at
+$`(s, v)`. -/
 private theorem chordStart_nextParam {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.chordStart (s, χ.nextParam s v) = (s, v) := by
   simp [chordStart, χ.inner_deriv_chordDir_nextParam hv]
@@ -156,7 +165,8 @@ private theorem injOn_chordEnd : InjOn χ.chordEnd χ.window := by
   exact χ.injOn_chordStart hp hq
     (χ.injOn_nextCollision (χ.chordStart_mem_strip p) (χ.chordStart_mem_strip q) h)
 
-/-- The twist `∂_t ∂_s S = ∂_s ∂_t S` of the generating function at the chord `p`. -/
+/-- The twist $`\partial_t \partial_s S = \partial_s \partial_t S` of the generating function at the
+chord {lean}`p`. -/
 private def twist (p : ℝ × ℝ) : ℝ :=
   ‖χ p.2 - χ p.1‖⁻¹ * (o.areaForm (deriv χ p.1) (χ.chordDir p.1 p.2) *
     o.areaForm (deriv χ p.2) (χ.chordDir p.1 p.2))
@@ -215,9 +225,9 @@ private theorem volume_image_chordStart (hχ : Differentiable ℝ (deriv χ)) {K
       (fun p hp ↦ (hL₂ p (hKw hp)).hasFDerivWithinAt) (χ.injOn_chordEnd.mono hKw)]
   exact setLIntegral_congr_fun hK fun p hp ↦ by rw [hdet₁ p (hKw hp), hdet₂ p (hKw hp)]
 
-/-- **The billiard map is area preserving.** If `χ` is `C²` at `s` and at the next collision
-parameter `t(s, v)`, the derivative of the next-collision map `B(s, v) = (t, w)` has determinant
-`1` at the state `x = (s, v)` of the open strip. -/
+/-- *The billiard map is area preserving.* If {lean}`χ` is $`C^2` at $`s` and at the next collision
+parameter $`t(s, v)`, the derivative of the next-collision map $`B(s, v) = (t, w)` has determinant
+$`1` at the state $`x = (s, v)` of the open strip. -/
 theorem det_fderiv_nextCollision {x : ℝ × ℝ} (hs : ContDiffAt ℝ 2 χ x.1)
     (ht : ContDiffAt ℝ 2 χ (χ.nextParam x.1 x.2)) (hx : x.2 ∈ Ioo (-1) 1) :
     (fderiv ℝ χ.nextCollision x).det = 1 := by
@@ -249,7 +259,7 @@ theorem det_fderiv_nextCollision {x : ℝ × ℝ} (hs : ContDiffAt ℝ 2 χ x.1)
 
 /-! ### The next-collision map preserves area -/
 
-/-- The inclusion of the strip `ℝ × (-1, 1)` in the plane. -/
+/-- The inclusion of the strip $`\mathbb{R} \times (-1, 1)` in the plane. -/
 private def stripIncl (x : ℝ × Ioo (-1 : ℝ) 1) : ℝ × ℝ :=
   (x.1, x.2)
 
@@ -283,7 +293,7 @@ private theorem stripIncl_nextCollisionEquiv (x : ℝ × Ioo (-1 : ℝ) 1) :
     stripIncl (χ.nextCollisionEquiv x) = χ.nextCollision (stripIncl x) := by
   simp [nextCollision_apply]
 
-/-- The state `x` of the strip is the initial state of its chord. -/
+/-- The state {lean}`x` of the strip is the initial state of its chord. -/
 private theorem chordStart_eq_stripIncl (x : ℝ × Ioo (-1 : ℝ) 1) :
     χ.chordStart (x.1, χ.nextParam x.1 x.2) = stripIncl x := by
   rw [stripIncl_apply]
@@ -296,8 +306,8 @@ private theorem stripIncl_mem_image_chordEnd (x : ℝ × Ioo (-1 : ℝ) 1) :
   rw [← χ.nextCollision_chordStart (χ.nextParam_mem_Ioo (s := z.1) z.2.property),
     chordStart_eq_stripIncl, ← stripIncl_nextCollisionEquiv, Equiv.apply_symm_apply]
 
-/-- Preimages under the next-collision map, read in chord coordinates: a state lies in the
-preimage of `A` exactly when it is the initial state of a chord whose final state lies in `A`. -/
+/-- Preimages under the next-collision map, read in chord coordinates: a state lies in the preimage
+of {lean}`A` exactly when it is the initial state of a chord whose final state lies in {lean}`A`. -/
 private theorem image_preimage_nextCollisionEquiv (A : Set (ℝ × Ioo (-1 : ℝ) 1)) :
     stripIncl '' (χ.nextCollisionEquiv ⁻¹' A) =
       χ.chordStart '' (χ.window ∩ χ.chordEnd ⁻¹' (stripIncl '' A)) := by
@@ -325,9 +335,9 @@ private theorem measurableSet_window_inter (A : Set (ℝ × Ioo (-1 : ℝ) 1)) (
 
 variable {χ}
 
-/-- **The next-collision map preserves area.** If the arclength parametrization `χ` is twice
-differentiable, the next-collision map `B(s, v) = (t, w)` preserves Lebesgue measure `ds dv` on the
-strip `ℝ × (-1, 1)`. -/
+/-- *The next-collision map preserves area.* If the arclength parametrization {lean}`χ` is twice
+differentiable, the next-collision map $`B(s, v) = (t, w)` preserves Lebesgue measure $`ds\,dv` on
+the strip $`\mathbb{R} \times (-1, 1)`. -/
 theorem measurePreserving_nextCollisionEquiv (hχ : Differentiable ℝ (deriv χ)) :
     MeasurePreserving χ.nextCollisionEquiv (volume.prod (volume.comap Subtype.val))
       (volume.prod (volume.comap Subtype.val)) := by
@@ -343,10 +353,10 @@ theorem measurePreserving_nextCollisionEquiv (hχ : Differentiable ℝ (deriv χ
   rintro _ ⟨x, -, rfl⟩
   exact χ.stripIncl_mem_image_chordEnd x
 
-/-- **The billiard map preserves area.** If the arclength parametrization `χ` is twice
-differentiable, the billiard map `β` on the space of collision states `AddCircle L × (-1, 1)`
-preserves the product of the Haar measure of `AddCircle L`, of total mass `L`, with Lebesgue
-measure on `(-1, 1)`. -/
+/-- *The billiard map preserves area.* If the arclength parametrization {lean}`χ` is twice
+differentiable, the billiard map $`\beta` on the space of collision states
+$`\operatorname{AddCircle}(L) \times (-1, 1)` preserves the product of the Haar measure of
+$`\operatorname{AddCircle}(L)`, of total mass $`L`, with Lebesgue measure on $`(-1, 1)`. -/
 theorem measurePreserving_billiardMap (hχ : Differentiable ℝ (deriv χ)) :
     MeasurePreserving χ.billiardMap (volume.prod (volume.comap Subtype.val))
       (volume.prod (volume.comap Subtype.val)) := by
@@ -358,18 +368,18 @@ theorem measurePreserving_billiardMap (hχ : Differentiable ℝ (deriv χ)) :
 
 /-! ### Poincaré recurrence -/
 
-/-- **Poincaré recurrence for convex billiards.** If the arclength parametrization `χ` is twice
-differentiable, every nonempty open set `U` of collision states contains a state that returns to
-`U` after a positive number of bounces. -/
+/-- *Poincaré recurrence for convex billiards.* If the arclength parametrization {lean}`χ` is twice
+differentiable, every nonempty open set {lean}`U` of collision states contains a state that returns
+to {lean}`U` after a positive number of bounces. -/
 theorem exists_mem_iterate_billiardMap_mem (hχ : Differentiable ℝ (deriv χ))
     {U : Set (AddCircle χ.period × Ioo (-1 : ℝ) 1)} (hU : IsOpen U) (hne : U.Nonempty) :
     ∃ x ∈ U, ∃ m ≠ 0, χ.billiardMap^[m] x ∈ U :=
   (measurePreserving_billiardMap hχ).exists_mem_iterate_mem hU.nullMeasurableSet
     (hU.measure_ne_zero _ hne)
 
-/-- **Poincaré recurrence for convex billiards, almost everywhere.** If the arclength
-parametrization `χ` is twice differentiable, almost every collision state returns infinitely often
-to each of its neighbourhoods. -/
+/-- *Poincaré recurrence for convex billiards, almost everywhere.* If the arclength parametrization
+{lean}`χ` is twice differentiable, almost every collision state returns infinitely often to each of
+its neighbourhoods. -/
 theorem ae_frequently_iterate_billiardMap_mem (hχ : Differentiable ℝ (deriv χ)) :
     ∀ᵐ x ∂(volume.prod (volume.comap Subtype.val)), ∀ U ∈ 𝓝 x,
       ∃ᶠ n in atTop, χ.billiardMap^[n] x ∈ U :=

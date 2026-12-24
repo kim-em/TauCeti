@@ -7,31 +7,37 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Data.ZMod.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The trivial action of a monoid on `ZMod n`
+# The trivial action of a monoid on {forward_lean}`ZMod n`
 
-The trivial action `g • m = m` of a monoid `F` on `ZMod n`, as a `DistribMulAction`. Statements
-about cohomology with trivial `ZMod n`-coefficients (for instance `H¹(G, 𝔽_p)` and `H²(G, 𝔽_p)`
-of a profinite group `G`) need an action of `F` on `ZMod n` to form the coefficient module;
-when no action of `F` appears in the conclusion, they install this one locally, either by
-`let := trivialZModAction n F` or by `attribute [local instance] trivialZModAction`.
+The trivial action $`g \cdot m = m` of a monoid $`F` on {forward_lean}`ZMod n`, as a
+{name}`DistribMulAction`. Statements about cohomology with trivial
+{forward_lean}`ZMod n`-coefficients (for instance $`H^1(G, \mathbb{F}_p)` and
+$`H^2(G, \mathbb{F}_p)` of a profinite group $`G`) need an action of $`F` on {forward_lean}`ZMod n`
+to form the coefficient module; when no action of $`F` appears in the conclusion, they install this
+one locally, either by {tactic}`let := trivialZModAction n F` or by
+{lit}`attribute [local instance] trivialZModAction`.
 
-Since the action is trivial by definition, its triviality hypothesis `∀ g m, g • m = m` is
-`fun _ _ ↦ rfl`, and for a topological monoid `F` the continuity of the action is
-`⟨continuous_snd⟩`. For `n = 0` it is the trivial action on the integers.
+Since the action is trivial by definition, its triviality hypothesis
+$`\forall g\, m,\ g \cdot m = m` is {lean}`fun _ _ ↦ rfl`, and for a topological monoid $`F` the
+continuity of the action is the continuity of the second projection $`(g, m) \mapsto m`. For
+$`n = 0` it is the trivial action on the integers.
 
 ## Main definitions
 
-* `TauCeti.trivialZModAction`: the trivial action of a monoid on `ZMod n`.
+* {forward}`TauCeti.trivialZModAction`: the trivial action of a monoid on {forward_lean}`ZMod n`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The trivial action `g • m = m` of a monoid `F` on `ZMod n`: the coefficient action for
-cohomology with trivial `ZMod n`-coefficients. -/
+/-- The trivial action $`g \cdot m = m` of a monoid {lean}`F` on {lean}`ZMod n`: the coefficient
+action for cohomology with trivial {lean}`ZMod n`-coefficients. -/
 abbrev trivialZModAction (n : ℕ) (F : Type*) [Monoid F] : DistribMulAction F (ZMod n) where
   smul _ m := m
   one_smul _ := rfl

@@ -10,31 +10,35 @@ public import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import TauCeti.MeasureTheory.Function.L2Space
 import Mathlib.Topology.MetricSpace.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` correlation test for mixing along a filter
+# The $`L^2` correlation test for mixing along a filter
 
-Let `M` act measurably on a probability space `(X, μ)` preserving `μ`, and let `l` be a
-filter on `M`. The action is mixing along `l` exactly when the correlations of square-integrable
-real functions converge: `∫ f · (g ∘ (m • ·)) dμ → (∫ f dμ) (∫ g dμ)` along `l` for all
-`f, g ∈ L²(μ)`. Indicators of measurable sets give the converse; for the direct implication the
-correlations are bilinear and, by the Cauchy–Schwarz inequality and invariance of `μ`, Lipschitz
-in each argument uniformly in `m`, so convergence passes from indicators to all of `L²` by
-`MeasureTheory.MemLp.induction`; the Lipschitz bound is
-`MeasureTheory.MemLp.lipschitzWith_integral_mul`.
+Let $`M` act measurably on a probability space $`(X, \mu)` preserving $`\mu`, and let $`l` be a
+filter on $`M`. The action is mixing along $`l` exactly when the correlations of square-integrable
+real functions converge:
+$`\int f \cdot (g \circ (m \bullet \cdot)) \, d\mu \to \left(\int f \, d\mu\right) \left(\int g \, d\mu\right)`
+along $`l` for all $`f, g \in L^2(\mu)`. Indicators of measurable sets give the converse; for the
+direct implication the correlations are bilinear and, by the Cauchy–Schwarz inequality and
+invariance of $`\mu`, Lipschitz in each argument uniformly in $`m`, so convergence passes from
+indicators to all of $`L^2` by {name}`MeasureTheory.MemLp.induction`; the Lipschitz bound is
+{name}`MeasureTheory.MemLp.lipschitzWith_integral_mul`.
 
 ## Main results
 
-* `TauCeti.MixingAlong.tendsto_integral_mul`: mixing along `l` gives convergence of `L²`
+* {forward}`TauCeti.MixingAlong.tendsto_integral_mul`: mixing along $`l` gives convergence of $`L^2`
   correlations.
-* `TauCeti.mixingAlong_iff_tendsto_integral_mul`: the `L²` correlation test.
+* {forward}`TauCeti.mixingAlong_iff_tendsto_integral_mul`: the $`L^2` correlation test.
 
-Both results have additive versions (`TauCeti.AddMixingAlong.tendsto_integral_mul`,
-`TauCeti.addMixingAlong_iff_tendsto_integral_mul`), for instance for flows.
+Both results have additive versions ({forward}`TauCeti.AddMixingAlong.tendsto_integral_mul`,
+{forward}`TauCeti.addMixingAlong_iff_tendsto_integral_mul`), for instance for flows.
 
 ## References
 
-* M. Einsiedler and T. Ward, *Ergodic Theory with a view towards Number Theory*, Springer, 2011,
+* M. Einsiedler and T. Ward, _Ergodic Theory with a view towards Number Theory_, Springer, 2011,
   §2.7 (mixing and weak mixing).
 -/
 
@@ -52,11 +56,12 @@ section SMul
 variable [SMul M X] [MeasurableConstSMul M X] [SMulInvariantMeasure M X μ]
 
 omit [SMulInvariantMeasure M X μ] in
-/-- The correlation of the constant-valued indicators `c • 1_s` and `d • 1_t ∘ (m • ·)` of
-measurable sets is `c * d` times the measure of `s ∩ (m • ·)⁻¹' t`. -/
+/-- The correlation of the constant-valued indicators $`c \cdot 1_s` and
+$`d \cdot 1_t \circ (m \cdot \cdot)` of measurable sets is $`c \cdot d` times the measure of
+{lean}`s ∩ (m • ·)⁻¹' t`. -/
 @[to_additive integral_indicator_mul_indicator_vadd /-- The correlation of the constant-valued
-indicators `c • 1_s` and `d • 1_t ∘ (m +ᵥ ·)` of measurable sets is `c * d` times the measure of
-`s ∩ (m +ᵥ ·)⁻¹' t`. -/]
+indicators $`c \cdot 1_s` and $`d \cdot 1_t \circ (m +_v \cdot)` of measurable sets is $`c \cdot d`
+times the measure of {lean}`s ∩ (m +ᵥ ·)⁻¹' t`. -/]
 theorem integral_indicator_mul_indicator_smul {s t : Set X} (hs : MeasurableSet s)
     (ht : MeasurableSet t) (c d : ℝ) (m : M) :
     ∫ x, s.indicator (fun _ ↦ c) x * t.indicator (fun _ ↦ d) (m • x) ∂μ =
@@ -70,10 +75,11 @@ theorem integral_indicator_mul_indicator_smul {s t : Set X} (hs : MeasurableSet 
 
 variable [IsProbabilityMeasure μ]
 
-/-- Convergence of the correlations against a fixed square-integrable `g` passes from indicators
-of measurable sets to all of `L²(μ)`. -/
+/-- Convergence of the correlations against a fixed square-integrable {lean}`g` passes from
+indicators of measurable sets to all of $`L^2(\mu)`. -/
 @[to_additive tendsto_integral_mul_vadd_of_indicator_left /-- Convergence of the correlations
-against a fixed square-integrable `g` passes from indicators of measurable sets to all of `L²(μ)`.
+against a fixed square-integrable {lean}`g` passes from indicators of measurable sets to all of
+$`L^2(\mu)`.
 -/]
 private theorem tendsto_integral_mul_of_indicator_left {g : X → ℝ} (hg : MemLp g 2 μ)
     (hind : ∀ (c : ℝ) ⦃s : Set X⦄, MeasurableSet s →
@@ -108,10 +114,11 @@ private theorem tendsto_integral_mul_of_indicator_left {g : X → ℝ} (hg : Mem
       integral_congr_ae (hff'.mul EventuallyEq.rfl)
     simpa only [heq, integral_congr_ae hff'] using hf
 
-/-- Convergence of the correlations of a fixed square-integrable `f` passes from indicators of
-measurable sets to all of `L²(μ)`. -/
+/-- Convergence of the correlations of a fixed square-integrable {lean}`f` passes from indicators of
+measurable sets to all of $`L^2(\mu)`. -/
 @[to_additive tendsto_integral_mul_vadd_of_indicator_right /-- Convergence of the correlations of a
-fixed square-integrable `f` passes from indicators of measurable sets to all of `L²(μ)`. -/]
+fixed square-integrable {lean}`f` passes from indicators of measurable sets to all of $`L^2(\mu)`.
+-/]
 private theorem tendsto_integral_mul_of_indicator_right {f : X → ℝ} (hf : MemLp f 2 μ)
     (hind : ∀ (d : ℝ) ⦃t : Set X⦄, MeasurableSet t →
       Tendsto (fun m : M ↦ ∫ x, f x * t.indicator (fun _ ↦ d) (m • x) ∂μ) l
@@ -152,13 +159,15 @@ private theorem tendsto_integral_mul_of_indicator_right {f : X → ℝ} (hf : Me
         ((measurePreserving_smul m μ).quasiMeasurePreserving.ae_eq_comp hgg'))
     simpa only [heq, integral_congr_ae hgg'] using hg
 
-/-- **Mixing and `L²` correlations.** If a measure-preserving action on a probability space is
-mixing along `l`, then for all square-integrable real `f` and `g` the correlations
-`∫ f · (g ∘ (m • ·)) dμ` tend to `(∫ f dμ) (∫ g dμ)` along `l`. -/
-@[to_additive AddMixingAlong.tendsto_integral_mul /-- **Mixing and `L²` correlations.** If a
-measure-preserving additive action on a probability space is mixing along `l`, then for all
-square-integrable real `f` and `g` the correlations `∫ f · (g ∘ (m +ᵥ ·)) dμ` tend to
-`(∫ f dμ) (∫ g dμ)` along `l`. -/]
+/-- *Mixing and $`L^2` correlations.* If a measure-preserving action on a probability space is
+mixing along {lean}`l`, then for all square-integrable real {lean}`f` and {lean}`g` the correlations
+$`\int f \cdot (g \circ (m \bullet \cdot)) \, d\mu` tend to
+$`\left(\int f \, d\mu\right) \left(\int g \, d\mu\right)` along {lean}`l`. -/
+@[to_additive AddMixingAlong.tendsto_integral_mul /-- *Mixing and $`L^2` correlations.* If a
+measure-preserving additive action on a probability space is mixing along {lean}`l`, then for all
+square-integrable real {lean}`f` and {lean}`g` the correlations
+$`\int f \cdot (g \circ (m +_v \cdot)) \, d\mu` tend to
+$`\left(\int f \, d\mu\right) \left(\int g \, d\mu\right)` along {lean}`l`. -/]
 theorem MixingAlong.tendsto_integral_mul (h : MixingAlong M X μ l) {f g : X → ℝ}
     (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     Tendsto (fun m : M ↦ ∫ x, f x * g (m • x) ∂μ) l (𝓝 ((∫ x, f x ∂μ) * ∫ x, g x ∂μ)) := by
@@ -171,13 +180,15 @@ theorem MixingAlong.tendsto_integral_mul (h : MixingAlong M X μ l) {f g : X →
   convert (h.tendsto hs ht).const_mul (c * d) using 2
   ring
 
-/-- **The `L²` correlation test for mixing.** A measure-preserving action on a probability space is
-mixing along `l` if and only if for all square-integrable real `f` and `g` the correlations
-`∫ f · (g ∘ (m • ·)) dμ` tend to `(∫ f dμ) (∫ g dμ)` along `l`. -/
-@[to_additive addMixingAlong_iff_tendsto_integral_mul /-- **The `L²` correlation test for mixing.**
-A measure-preserving additive action on a probability space is mixing along `l` if and only if for
-all square-integrable real `f` and `g` the correlations `∫ f · (g ∘ (m +ᵥ ·)) dμ` tend to
-`(∫ f dμ) (∫ g dμ)` along `l`. -/]
+/-- *The $`L^2` correlation test for mixing.* A measure-preserving action on a probability space is
+mixing along {lean}`l` if and only if for all square-integrable real $`f` and $`g` the correlations
+$`\int f \cdot (g \circ (m \bullet \cdot)) \, d\mu` tend to
+$`\left(\int f \, d\mu\right) \left(\int g \, d\mu\right)` along {lean}`l`. -/
+@[to_additive addMixingAlong_iff_tendsto_integral_mul /-- *The $`L^2` correlation test for mixing.*
+A measure-preserving additive action on a probability space is mixing along {lean}`l` if and only if
+for all square-integrable real $`f` and $`g` the correlations
+$`\int f \cdot (g \circ (m +_v \cdot)) \, d\mu` tend to
+$`\left(\int f \, d\mu\right) \left(\int g \, d\mu\right)` along {lean}`l`. -/]
 theorem mixingAlong_iff_tendsto_integral_mul :
     MixingAlong M X μ l ↔ ∀ ⦃f g : X → ℝ⦄, MemLp f 2 μ → MemLp g 2 μ →
       Tendsto (fun m : M ↦ ∫ x, f x * g (m • x) ∂μ) l (𝓝 ((∫ x, f x ∂μ) * ∫ x, g x ∂μ)) := by

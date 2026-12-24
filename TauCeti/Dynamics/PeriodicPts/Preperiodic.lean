@@ -8,44 +8,49 @@ module
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Order.Filter.Cofinite
 public import TauCeti.Dynamics.ForwardOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preperiodic points of a self-map
 
-A point `x` is *preperiodic* for a self-map `f : α → α` when some iterate `f^[m] x` is a periodic
-point of `f`, that is, `f^[m + n] x = f^[m] x` for some `m` and some `n ≥ 1`. Equivalently, its
-forward orbit is finite. Points that are not preperiodic are called *wandering*. In arithmetic
-dynamics, for a rational map of degree `d ≥ 2` defined over a number field `K`, the preperiodic
-points are the points of canonical height zero, and Northcott's theorem shows that only finitely
-many of them are `K`-rational.
+A point $`x` is _preperiodic_ for a self-map $`f : \alpha \to \alpha` when some iterate $`f^m x` is
+a periodic point of $`f`, that is, {forward_lean}`f^[m + n] x = f^[m] x` for some $`m` and some
+$`n \ge 1`. Equivalently, its forward orbit is finite. Points that are not preperiodic are called
+_wandering_. In arithmetic dynamics, for a rational map of degree $`d \ge 2` defined over a number
+field $`K`, the preperiodic points are the points of canonical height zero, and Northcott's theorem
+shows that only finitely many of them are $`K`-rational.
 
 ## Main definitions
 
-* `Function.IsPreperiodicPt f x`: some iterate of `x` under `f` is a periodic point of `f`.
-* `Function.preperiodicPts f`: the set of preperiodic points of `f`.
+* {forward_lean}`Function.IsPreperiodicPt f x`: some iterate of $`x` under $`f` is a periodic point
+  of $`f`.
+* {forward_lean}`Function.preperiodicPts f`: the set of preperiodic points of $`f`.
 
 ## Main results
 
-* `Function.isPreperiodicPt_iff_exists_iterate_add_eq`: `x` is preperiodic iff
-  `f^[m + n] x = f^[m] x` for some `m` and some `n > 0`.
-* `Function.isPreperiodicPt_iff_finite_forwardOrbit`: `x` is preperiodic iff its forward orbit is
-  finite; `Function.isPreperiodicPt_iff_not_injective`: iff the iterates of `x` are not pairwise
-  distinct.
-* `Function.tendsto_iterate_cofinite_of_not_isPreperiodicPt`: the iterates of a non-preperiodic
-  point leave every finite set.
-* `Function.isPreperiodicPt_apply_iff`: preperiodicity is invariant along forward orbits.
-* `Function.isPreperiodicPt_iterate_iff`: for `k > 0`, `x` is preperiodic for `f^[k]` iff it is
-  preperiodic for `f`.
-* `Function.Semiconj.isPreperiodicPt`: a semiconjugacy maps preperiodic points to preperiodic
-  points; `Function.Semiconj.isPreperiodicPt_iff`: an injective one also reflects them.
-* `Function.isPreperiodicPt_pow_iff_isOfFinOrder`: for `d ≥ 2`, the preperiodic points of
-  `g ↦ g ^ d` on a left-cancellative monoid are its elements of finite order.
+* {forward}`Function.isPreperiodicPt_iff_exists_iterate_add_eq`: $`x` is preperiodic iff
+  {forward_lean}`f^[m + n] x = f^[m] x` for some $`m` and some $`n > 0`.
+* {forward}`Function.isPreperiodicPt_iff_finite_forwardOrbit`: $`x` is preperiodic iff its forward
+  orbit is finite; {forward}`Function.isPreperiodicPt_iff_not_injective`: iff the iterates of $`x`
+  are not pairwise distinct.
+* {forward}`Function.tendsto_iterate_cofinite_of_not_isPreperiodicPt`: the iterates of a
+  non-preperiodic point leave every finite set.
+* {forward}`Function.isPreperiodicPt_apply_iff`: preperiodicity is invariant along forward orbits.
+* {forward}`Function.isPreperiodicPt_iterate_iff`: for $`k > 0`, $`x` is preperiodic for $`f^k` iff
+  it is preperiodic for $`f`.
+* {forward}`Function.Semiconj.isPreperiodicPt`: a semiconjugacy maps preperiodic points to
+  preperiodic points; {forward}`Function.Semiconj.isPreperiodicPt_iff`: an injective one also
+  reflects them.
+* {forward}`Function.isPreperiodicPt_pow_iff_isOfFinOrder`: for $`d \ge 2`, the preperiodic points
+  of $`g \mapsto g^d` on a left-cancellative monoid are its elements of finite order.
 
 ## References
 
-* J. H. Silverman, *Lecture notes on arithmetic dynamics*, Arizona Winter School 2010, §§1–2
-  (the finite-orbit characterisation, Exercise A on `g ↦ g ^ d` and Exercise D on conjugation).
-* G. S. Call and J. H. Silverman, *Canonical heights on varieties with morphisms*,
+* J. H. Silverman, _Lecture notes on arithmetic dynamics_, Arizona Winter School 2010, §§1–2
+  (the finite-orbit characterisation, Exercise A on $`g \mapsto g^d` and Exercise D on conjugation).
+* G. S. Call and J. H. Silverman, _Canonical heights on varieties with morphisms_,
   Compositio Math. 89 (1993), §1.
 -/
 
@@ -57,12 +62,12 @@ namespace Function
 
 variable {α β : Type*} {f : α → α} {x : α} {k : ℕ}
 
-/-- A point `x` is preperiodic for `f` when some iterate `f^[m] x` is a periodic point of `f`
-(of positive period). -/
+/-- A point {lean}`x` is preperiodic for {lean}`f` when some iterate $`f^m x` is a periodic point of
+{lean}`f` (of positive period). -/
 def IsPreperiodicPt (f : α → α) (x : α) : Prop :=
   ∃ m : ℕ, f^[m] x ∈ periodicPts f
 
-/-- The set of preperiodic points of `f`. -/
+/-- The set of preperiodic points of {lean}`f`. -/
 def preperiodicPts (f : α → α) : Set α :=
   {x | IsPreperiodicPt f x}
 
@@ -73,7 +78,8 @@ theorem isPreperiodicPt_def : IsPreperiodicPt f x ↔ ∃ m : ℕ, f^[m] x ∈ p
 theorem mem_preperiodicPts : x ∈ preperiodicPts f ↔ IsPreperiodicPt f x :=
   Iff.rfl
 
-/-- `x` is preperiodic for `f` iff `f^[m + n] x = f^[m] x` for some `m` and some `n > 0`. -/
+/-- {lean}`x` is preperiodic for {lean}`f` iff {forward_lean}`f^[m + n] x = f^[m] x` for some $`m`
+and some $`n > 0`. -/
 theorem isPreperiodicPt_iff_exists_iterate_add_eq :
     IsPreperiodicPt f x ↔ ∃ m n : ℕ, 0 < n ∧ f^[m + n] x = f^[m] x := by
   refine exists_congr fun m ↦ mem_periodicPts.trans <| exists_congr fun n ↦
@@ -89,7 +95,7 @@ theorem isPreperiodicPt_of_iterate_add_eq {m n : ℕ} (hn : 0 < n) (h : f^[m + n
     IsPreperiodicPt f x :=
   isPreperiodicPt_iff_exists_iterate_add_eq.2 ⟨m, n, hn, h⟩
 
-/-- If two iterates `f^[i] x` and `f^[j] x` with `i < j` agree, then `x` is preperiodic. -/
+/-- If two iterates $`f^i x` and $`f^j x` with $`i < j` agree, then {lean}`x` is preperiodic. -/
 theorem isPreperiodicPt_of_iterate_eq_of_lt {i j : ℕ} (hij : i < j) (h : f^[i] x = f^[j] x) :
     IsPreperiodicPt f x :=
   isPreperiodicPt_of_iterate_add_eq (Nat.sub_pos_of_lt hij)
@@ -109,7 +115,7 @@ theorem IsFixedPt.isPreperiodicPt (hx : IsFixedPt f x) : IsPreperiodicPt f x :=
 theorem periodicPts_subset_preperiodicPts (f : α → α) : periodicPts f ⊆ preperiodicPts f :=
   fun _ ↦ isPreperiodicPt_of_mem_periodicPts
 
-/-- `f^[k] x` is preperiodic for `f` iff `x` is. -/
+/-- $`f^k x` is preperiodic for {lean}`f` iff {lean}`x` is. -/
 @[simp]
 theorem isPreperiodicPt_apply_iterate_iff (k : ℕ) :
     IsPreperiodicPt f (f^[k] x) ↔ IsPreperiodicPt f x := by
@@ -118,7 +124,7 @@ theorem isPreperiodicPt_apply_iterate_iff (k : ℕ) :
   rw [← iterate_add_apply, add_comm, iterate_add_apply]
   exact mk_mem_periodicPts hn (hp.apply_iterate k)
 
-/-- `f x` is preperiodic for `f` iff `x` is. -/
+/-- {lean}`f x` is preperiodic for {lean}`f` iff {lean}`x` is. -/
 @[simp]
 theorem isPreperiodicPt_apply_iff : IsPreperiodicPt f (f x) ↔ IsPreperiodicPt f x :=
   isPreperiodicPt_apply_iterate_iff 1
@@ -137,7 +143,7 @@ theorem preimage_preperiodicPts (f : α → α) : f ⁻¹' preperiodicPts f = pr
 theorem mapsTo_preperiodicPts (f : α → α) : MapsTo f (preperiodicPts f) (preperiodicPts f) :=
   fun _ ↦ IsPreperiodicPt.apply
 
-/-- `x` is preperiodic for `f` iff the iterates `f^[n] x` are not pairwise distinct. -/
+/-- {lean}`x` is preperiodic for {lean}`f` iff the iterates $`f^n x` are not pairwise distinct. -/
 theorem isPreperiodicPt_iff_not_injective :
     IsPreperiodicPt f x ↔ ¬Injective fun n : ℕ ↦ f^[n] x := by
   refine ⟨fun hx hinj ↦ ?_, fun hx ↦ ?_⟩
@@ -149,7 +155,7 @@ theorem isPreperiodicPt_iff_not_injective :
     · exact isPreperiodicPt_of_iterate_eq_of_lt hlt h
     · exact isPreperiodicPt_of_iterate_eq_of_lt hlt h.symm
 
-/-- **Preperiodic iff the forward orbit is finite.** -/
+/-- *Preperiodic iff the forward orbit is finite.* -/
 theorem isPreperiodicPt_iff_finite_forwardOrbit :
     IsPreperiodicPt f x ↔ (forwardOrbit f x).Finite := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
@@ -189,12 +195,12 @@ theorem preperiodicPts_eq_univ [Finite α] (f : α → α) : preperiodicPts f = 
 theorem preperiodicPts_id : preperiodicPts (id : α → α) = univ :=
   eq_univ_of_forall fun x ↦ (isFixedPt_id x).isPreperiodicPt
 
-/-- A preperiodic point of `f` is preperiodic for every iterate `f^[k]`. -/
+/-- A preperiodic point of {lean}`f` is preperiodic for every iterate $`f^k`. -/
 theorem IsPreperiodicPt.iterate (hx : IsPreperiodicPt f x) (k : ℕ) : IsPreperiodicPt f^[k] x :=
   isPreperiodicPt_iff_finite_forwardOrbit.2
     (hx.finite_forwardOrbit.subset (forwardOrbit_iterate_subset f x k))
 
-/-- For `k > 0`, `x` is preperiodic for `f^[k]` iff it is preperiodic for `f`. -/
+/-- For $`k > 0`, {lean}`x` is preperiodic for $`f^k` iff it is preperiodic for {lean}`f`. -/
 theorem isPreperiodicPt_iterate_iff (hk : 0 < k) :
     IsPreperiodicPt f^[k] x ↔ IsPreperiodicPt f x := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ hx.iterate k⟩
@@ -208,15 +214,15 @@ section Semiconj
 
 variable {fa : α → α} {fb : β → β} {g : α → β}
 
-/-- A semiconjugacy from `fa` to `fb` maps preperiodic points of `fa` to preperiodic points of
-`fb`. -/
+/-- A semiconjugacy from {lean}`fa` to {lean}`fb` maps preperiodic points of {lean}`fa` to
+preperiodic points of {lean}`fb`. -/
 theorem Semiconj.isPreperiodicPt (h : Semiconj g fa fb) (hx : IsPreperiodicPt fa x) :
     IsPreperiodicPt fb (g x) := by
   rw [isPreperiodicPt_iff_finite_forwardOrbit, ← h.image_forwardOrbit]
   exact hx.finite_forwardOrbit.image g
 
-/-- An injective semiconjugacy from `fa` to `fb` reflects preperiodic points: `g x` is
-preperiodic for `fb` iff `x` is preperiodic for `fa`. -/
+/-- An injective semiconjugacy from {lean}`fa` to {lean}`fb` reflects preperiodic points:
+{lean}`g x` is preperiodic for {lean}`fb` iff {lean}`x` is preperiodic for {lean}`fa`. -/
 theorem Semiconj.isPreperiodicPt_iff (h : Semiconj g fa fb) (hg : Injective g) :
     IsPreperiodicPt fb (g x) ↔ IsPreperiodicPt fa x := by
   rw [isPreperiodicPt_iff_finite_forwardOrbit, isPreperiodicPt_iff_finite_forwardOrbit,
@@ -230,17 +236,17 @@ theorem Semiconj.preimage_preperiodicPts (h : Semiconj g fa fb) (hg : Injective 
     g ⁻¹' preperiodicPts fb = preperiodicPts fa :=
   ext fun _ ↦ h.isPreperiodicPt_iff hg
 
-/-- A bijective semiconjugacy (a conjugacy) from `fa` to `fb` maps the preperiodic points of `fa`
-onto those of `fb`. -/
+/-- A bijective semiconjugacy (a conjugacy) from {lean}`fa` to {lean}`fb` maps the preperiodic
+points of {lean}`fa` onto those of {lean}`fb`. -/
 theorem Semiconj.image_preperiodicPts (h : Semiconj g fa fb) (hg : Bijective g) :
     g '' preperiodicPts fa = preperiodicPts fb := by
   rw [← h.preimage_preperiodicPts hg.1, image_preimage_eq _ hg.2]
 
 end Semiconj
 
-/-! ### The power map `g ↦ g ^ d` -/
+/-! ### The power map $`g \mapsto g^d` -/
 
-/-- An element of finite order of a monoid is preperiodic for every power map `g ↦ g ^ d`: its
+/-- An element of finite order of a monoid is preperiodic for every power map $`g \mapsto g^d`: its
 forward orbit lies in its finite set of powers. -/
 theorem _root_.IsOfFinOrder.isPreperiodicPt_pow {G : Type*} [Monoid G] {g : G}
     (hg : IsOfFinOrder g) (d : ℕ) : IsPreperiodicPt (· ^ d) g := by
@@ -248,8 +254,8 @@ theorem _root_.IsOfFinOrder.isPreperiodicPt_pow {G : Type*} [Monoid G] {g : G}
   obtain ⟨n, rfl⟩ := mem_forwardOrbit.1 hy
   exact ⟨d ^ n, by simp⟩
 
-/-- For `d ≥ 2`, the preperiodic points of the power map `g ↦ g ^ d` on a left-cancellative monoid
-are exactly its elements of finite order. -/
+/-- For $`d \ge 2`, the preperiodic points of the power map $`g \mapsto g^d` on a left-cancellative
+monoid are exactly its elements of finite order. -/
 theorem isPreperiodicPt_pow_iff_isOfFinOrder {G : Type*} [LeftCancelMonoid G] {d : ℕ}
     (hd : 1 < d) {g : G} : IsPreperiodicPt (· ^ d) g ↔ IsOfFinOrder g := by
   refine ⟨fun hg ↦ ?_, fun hg ↦ hg.isPreperiodicPt_pow d⟩

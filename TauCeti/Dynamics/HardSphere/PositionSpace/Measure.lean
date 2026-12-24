@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Dynamics.HardSphere.PositionSpace
 
+set_option doc.verso true
+
 /-!
 # Volume of a flat position space
 

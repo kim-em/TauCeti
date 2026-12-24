@@ -9,40 +9,45 @@ public import TauCeti.Dynamics.Billiard.PolygonalTable
 import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.Topology.Frontier
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A polygonal table is a half-disc near a point of a side
 
-Let `p` be a point of the relative interior of a side `S` of a polygonal table `P`, and let `d` be
-the unit direction of `S`. The signed distance of a point `z` from the line through `S` is
-`sideHeight S p z = Im (conj d · (z − p))`. Near `p` the table is a half-disc: there are `r > 0`
-and a sign `ε = ±1` such that a point `z` of the disc of radius `r` about `p` lies in the interior
-of `P` exactly when `ε · sideHeight S p z > 0`, and in `P` exactly when `ε · sideHeight S p z ≥ 0`
-(`TauCeti.PolygonalTable.exists_halfDisc`). So near `p` the frontier of `P` is the line through
-`S`.
+Let $`p` be a point of the relative interior of a side $`S` of a polygonal table $`P`, and let $`d`
+be the unit direction of $`S`. The signed distance of a point $`z` from the line through $`S` is
+$`\operatorname{sideHeight}(S, p, z) = \operatorname{Im}(\operatorname{conj}(d) \cdot (z - p))`.
+Near $`p` the table is a half-disc: there are $`r > 0` and a sign $`\varepsilon = \pm1` such that a
+point $`z` of the disc of radius $`r` about $`p` lies in the interior of $`P` exactly when
+$`\varepsilon \cdot \operatorname{sideHeight}(S, p, z) > 0`, and in $`P` exactly when
+$`\varepsilon \cdot \operatorname{sideHeight}(S, p, z) \ge 0`
+({forward}`TauCeti.PolygonalTable.exists_halfDisc`). So near $`p` the frontier of $`P` is the line
+through $`S`.
 
-The proof: the other sides are closed and miss `p`, so near `p` the frontier of `P` lies in `S`.
-The two open half-discs on either side of the line through `S` are convex and miss the frontier,
-so each lies in the interior of `P` or in its complement. They cannot both lie in the interior,
-since then `p` would be an interior point, nor both in the complement, since `p` lies in the
+The proof: the other sides are closed and miss $`p`, so near $`p` the frontier of $`P` lies in $`S`.
+The two open half-discs on either side of the line through $`S` are convex and miss the frontier,
+so each lies in the interior of $`P` or in its complement. They cannot both lie in the interior,
+since then $`p` would be an interior point, nor both in the complement, since $`p` lies in the
 closure of the interior.
 
 ## Main definitions
 
-* `TauCeti.PolygonalTable.sideHeight`: the signed distance from the line through a side.
+* {forward}`TauCeti.PolygonalTable.sideHeight`: the signed distance from the line through a side.
 
 ## Main results
 
-* `TauCeti.PolygonalTable.exists_ball_inter_frontier_subset_biUnion_side`: near any point, the
-  frontier of the table lies in the sides through that point.
-* `TauCeti.PolygonalTable.exists_ball_inter_frontier_subset_side`: near a point of the relative
-  interior of a side, the frontier of the table lies in that side.
-* `TauCeti.PolygonalTable.exists_halfDisc`: near a point of the relative interior of a side, the
-  table is a half-disc.
+* {forward}`TauCeti.PolygonalTable.exists_ball_inter_frontier_subset_biUnion_side`: near any point,
+  the frontier of the table lies in the sides through that point.
+* {forward}`TauCeti.PolygonalTable.exists_ball_inter_frontier_subset_side`: near a point of the
+  relative interior of a side, the frontier of the table lies in that side.
+* {forward}`TauCeti.PolygonalTable.exists_halfDisc`: near a point of the relative interior of a
+  side, the table is a half-disc.
 
 ## References
 
-* N. Chernov, R. Markarian, *Chaotic Billiards*, Mathematical Surveys and Monographs 127, AMS
+* N. Chernov, R. Markarian, _Chaotic Billiards_, Mathematical Surveys and Monographs 127, AMS
   (2006), Chapter 2.
 -/
 
@@ -56,8 +61,9 @@ namespace PolygonalTable
 
 variable {T : PolygonalTable}
 
-/-- The **signed distance** of `z` from the line through the side `s` passing through `p`: the
-imaginary part of `conj d · (z − p)`, for the unit direction `d` of `s`. -/
+/-- The *signed distance* of {lean}`z` from the line through the side {lean}`s` passing through
+{lean}`p`: the imaginary part of $`\operatorname{conj}(d) \cdot (z - p)`, for the unit direction
+$`d` of {lean}`s`. -/
 noncomputable def sideHeight (s : T.Side) (p z : ℂ) : ℝ :=
   (conj (s.direction : ℂ) * (z - p)).im
 
@@ -69,13 +75,14 @@ theorem sideHeight_def (s : T.Side) (p z : ℂ) :
 theorem sideHeight_self (s : T.Side) (p : ℂ) : sideHeight s p p = 0 := by
   simp [sideHeight]
 
-/-- The signed distance changes along a direction `w` by `Im (conj d · w)` per unit time. -/
+/-- The signed distance changes along a direction {lean}`w` by
+$`\operatorname{Im}(\operatorname{conj}(d) \cdot w)` per unit time. -/
 theorem sideHeight_add_mul (s : T.Side) (p z w : ℂ) (t : ℝ) :
     sideHeight s p (z + t * w) = sideHeight s p z + t * (conj (s.direction : ℂ) * w).im := by
   simp only [sideHeight, add_sub_right_comm z, mul_add, Complex.add_im, mul_left_comm _ (t : ℂ),
     Complex.im_ofReal_mul]
 
-/-- The signed distance from a side increases at unit rate along `i d`. -/
+/-- The signed distance from a side increases at unit rate along $`i d`. -/
 theorem sideHeight_add_mul_I_mul_direction (s : T.Side) (p z : ℂ) (t : ℝ) :
     sideHeight s p (z + t * (Complex.I * s.direction)) = sideHeight s p z + t := by
   rw [sideHeight_add_mul]
@@ -99,10 +106,10 @@ theorem sideHeight_eq_zero_of_mem_side {s : T.Side} {p z : ℂ} (hp : p ∈ T.si
   rw [sideHeight, hsub]
   simp [mul_left_comm, Circle.conj_coe_mul_self]
 
-/-- **Near a point `c`, the frontier of the table lies in the sides through `c`.** For a vertex
-these are the sides meeting there; for a point of the relative interior of a side it is that side
-(`TauCeti.PolygonalTable.exists_ball_inter_frontier_subset_side`); for a point off the frontier
-there are none. -/
+/-- *Near a point {lean}`c`, the frontier of the table lies in the sides through {lean}`c`.* For a
+vertex these are the sides meeting there; for a point of the relative interior of a side it is that
+side ({forward}`TauCeti.PolygonalTable.exists_ball_inter_frontier_subset_side`); for a point off the
+frontier there are none. -/
 theorem exists_ball_inter_frontier_subset_biUnion_side (T : PolygonalTable) (c : ℂ) :
     ∃ r > 0, ball c r ∩ frontier T.carrier ⊆ ⋃ (s : T.Side) (_ : c ∈ T.side s), T.side s := by
   have hK : IsClosed (⋃ s ∈ {s : T.Side | c ∉ T.side s}, T.side s) :=
@@ -116,8 +123,8 @@ theorem exists_ball_inter_frontier_subset_biUnion_side (T : PolygonalTable) (c :
   obtain ⟨s, hzs⟩ := hzf
   refine mem_iUnion₂.2 ⟨s, by_contra fun hcs => hrK hzb (mem_iUnion₂.2 ⟨s, hcs, hzs⟩), hzs⟩
 
-/-- **Near a point of the relative interior of a side, the frontier of the table lies in that
-side.** -/
+/-- *Near a point of the relative interior of a side, the frontier of the table lies in that
+side.* -/
 theorem exists_ball_inter_frontier_subset_side {s : T.Side} {p : ℂ}
     (hp : p ∈ T.sideInterior s) : ∃ r > 0, ball p r ∩ frontier T.carrier ⊆ T.side s := by
   obtain ⟨r, hr, hrf⟩ := T.exists_ball_inter_frontier_subset_biUnion_side p
@@ -127,7 +134,8 @@ theorem exists_ball_inter_frontier_subset_side {s : T.Side} {p : ℂ}
   exact hzt
 
 /-- A point of the open disc on the line through a side lies in the closure of each of the two open
-half-discs: for every `c ≠ 0`, of the points of the disc where `c · sideHeight` is positive. -/
+half-discs: for every $`c \ne 0`, of the points of the disc where
+$`c \cdot \operatorname{sideHeight}` is positive. -/
 theorem mem_closure_ball_inter_sideHeight_pos {s : T.Side} {p z : ℂ} {r : ℝ} (hz : z ∈ ball p r)
     (hz0 : sideHeight s p z = 0) {c : ℝ} (hc : c ≠ 0) :
     z ∈ closure (ball p r ∩ {w | 0 < c * sideHeight s p w}) := by
@@ -155,9 +163,10 @@ theorem convex_ball_inter_sideHeight_pos (s : T.Side) (p : ℂ) (r c : ℝ) :
   simp only [mem_ofPred_eq, sideHeight, mul_sub, Complex.sub_im]
   constructor <;> intro h <;> nlinarith
 
-/-- If the open half-disc where `ε · sideHeight` is positive lies in the interior of the table and
-the opposite one lies outside, then the disc meets the interior and the table exactly in the
-half-discs where `ε · sideHeight` is positive and nonnegative. -/
+/-- If the open half-disc where $`\varepsilon \cdot \operatorname{sideHeight}` is positive lies in
+the interior of the table and the opposite one lies outside, then the disc meets the interior and
+the table exactly in the half-discs where $`\varepsilon \cdot \operatorname{sideHeight}` is positive
+and nonnegative. -/
 private theorem halfDisc_of_subset {s : T.Side} {p : ℂ} {r ε : ℝ} (hε : ε = 1 ∨ ε = -1)
     (hin : ball p r ∩ {w | 0 < ε * sideHeight s p w} ⊆ interior T.carrier)
     (hout : ball p r ∩ {w | 0 < -ε * sideHeight s p w} ⊆ T.carrierᶜ) :
@@ -179,10 +188,11 @@ private theorem halfDisc_of_subset {s : T.Side} {p : ℂ} {r ε : ℝ} (hε : ε
   · have hzi : z ∈ interior T.carrier := hin ⟨hz, h⟩
     exact ⟨iff_of_true hzi h, iff_of_true (interior_subset hzi) h.le⟩
 
-/-- **Near a point of the relative interior of a side, a polygonal table is a half-disc.** There
-are `r > 0` and a sign `ε = ±1` such that a point `z` at distance less than `r` from `p` lies in
-the interior of the table exactly when `ε · sideHeight s p z > 0`, and in the table exactly when
-`ε · sideHeight s p z ≥ 0`. -/
+/-- *Near a point of the relative interior of a side, a polygonal table is a half-disc.* There are
+$`r > 0` and a sign $`\varepsilon = \pm1` such that a point $`z` at distance less than $`r` from
+{lean}`p` lies in the interior of the table exactly when
+$`\varepsilon \cdot \operatorname{sideHeight}(s, p, z) > 0`, and in the table exactly when
+$`\varepsilon \cdot \operatorname{sideHeight}(s, p, z) \ge 0`. -/
 theorem exists_halfDisc {s : T.Side} {p : ℂ} (hp : p ∈ T.sideInterior s) :
     ∃ r > 0, ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ z ∈ ball p r,
       (z ∈ interior T.carrier ↔ 0 < ε * sideHeight s p z) ∧

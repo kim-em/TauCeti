@@ -9,20 +9,24 @@ public import TauCeti.Dynamics.HardSphere.TwoBody.Collision.Map
 public import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collision map preserves volume
 
-Let `C(a, u) = (a + τ (u − R_q u), R_q u)` be the collision map
-(`TauCeti.HardSphere.collisionMap`), with `τ` the collision time, `q = a + τ u` the contact point
-and `R_q` the reflection in the hyperplane orthogonal to `q`. Where the reduced discriminant `D` is
-positive, `C` is injective (`TauCeti.HardSphere.injOn_collisionMap`) and its derivative has
-determinant `1` (`TauCeti.HardSphere.det_fderiv_collisionMap`), so the change of variables formula
-shows that `C` preserves every additive Haar measure on subsets of `{D > 0}`
-(`TauCeti.HardSphere.addHaar_image_collisionMap`). This is the collision-map part of the measure
-preservation of the two-body map, `B_s = S_s ∘ C` on the states colliding before time `s`.
-The collision time and the collision map are measurable on all of phase space
-(`TauCeti.HardSphere.measurable_collisionTime`, `TauCeti.HardSphere.measurable_collisionMap`).
+Let $`C(a, u) = (a + \tau (u - R_q u), R_q u)` be the collision map
+({name}`TauCeti.HardSphere.collisionMap`), with $`\tau` the collision time, $`q = a + \tau u` the
+contact point and $`R_q` the reflection in the hyperplane orthogonal to $`q`. Where the reduced
+discriminant $`D` is positive, $`C` is injective ({name}`TauCeti.HardSphere.injOn_collisionMap`) and
+its derivative has determinant $`1` ({name}`TauCeti.HardSphere.det_fderiv_collisionMap`), so the
+change of variables formula shows that $`C` preserves every additive Haar measure on subsets of
+$`\{D > 0\}` ({forward}`TauCeti.HardSphere.addHaar_image_collisionMap`). This is the collision-map
+part of the measure preservation of the two-body map, $`B_s = S_s \circ C` on the states colliding
+before time $`s`. The collision time and the collision map are measurable on all of phase space
+({forward}`TauCeti.HardSphere.measurable_collisionTime`,
+{forward}`TauCeti.HardSphere.measurable_collisionMap`).
 
 ## References
 
@@ -59,9 +63,9 @@ theorem measurable_collisionMap (ε : ℝ) : Measurable (collisionMap (E := E) �
   simp only [reflection_orthogonal_singleton_apply_div_norm_sq, collisionPoint_def]
   fun_prop
 
-/-- **The collision map preserves volume**: for every additive Haar measure `μ` on `E × E` and
-every null-measurable set `s` on which the reduced discriminant is positive,
-`μ (C '' s) = μ s`. -/
+/-- *The collision map preserves volume*: for every additive Haar measure {lean}`μ` on $`E \times E`
+and every null-measurable set {lean}`s` on which the reduced discriminant is positive,
+$`\mu (C '' s) = \mu s`. -/
 theorem addHaar_image_collisionMap (μ : Measure (E × E)) [μ.IsAddHaarMeasure] {ε : ℝ}
     {s : Set (E × E)} (hs : NullMeasurableSet s μ)
     (hsD : s ⊆ {p : E × E | 0 < collisionDiscriminant ε p.1 p.2}) :

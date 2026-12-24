@@ -11,21 +11,26 @@ public import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Order
 import TauCeti.Data.ZMod.ValMinAbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integers read in `ZMod p`
+# Integers read in {forward_lean}`ZMod p`
 
-Five facts about the cast of integers into `ZMod p`. The least nonnegative residue of an integer
-modulo `p` reduces to that integer in `ZMod p` (`ZMod.natCast_toNat_emod`). Bézout's identity
-`c q + d p = 1`, read in `ZMod p`, says that `c` is an inverse of `q`
-(`ZMod.intCast_mul_intCast_eq_one`). Weighting each
-point `j ∈ ZMod p` by `j`, the weighted sum of the differences `f (j - d) - f j` of an
-integer-valued `f` is `d` times the total of `f` (`ZMod.sum_intCast_sub_mul`). Since a nonzero
-integer of absolute value less than `p` stays nonzero in `ZMod p`
-(`TauCeti.ZMod.eq_of_intCast_eq_of_natAbs_sub_lt` with `w = 0`), finitely many nonzero integers
-all stay nonzero in `ZMod p` for every large enough `p` (`ZMod.exists_forall_intCast_ne_zero`).
-A prime `p` at which a nonzero integer vanishes in `ZMod p` is one of its prime factors
-(`ZMod.mem_primeFactors_natAbs_of_intCast_eq_zero`).
+Five facts about the cast of integers into {forward_lean}`ZMod p`. The least nonnegative residue of
+an integer modulo $`p` reduces to that integer in {forward_lean}`ZMod p`
+({forward}`ZMod.natCast_toNat_emod`). Bézout's identity $`c q + d p = 1`, read in
+{forward_lean}`ZMod p`, says that $`c` is an inverse of $`q`
+({forward}`ZMod.intCast_mul_intCast_eq_one`). Weighting each point $`j \in \operatorname{ZMod}(p)`
+by $`j`, the weighted sum of the differences $`f(j - d) - f(j)` of an integer-valued $`f` is $`d`
+times the total of $`f` ({forward}`ZMod.sum_intCast_sub_mul`). Since a nonzero integer of absolute
+value less than $`p` stays nonzero in {forward_lean}`ZMod p`
+({name}`TauCeti.ZMod.eq_of_intCast_eq_of_natAbs_sub_lt` with $`w = 0`), finitely many nonzero
+integers all stay nonzero in {forward_lean}`ZMod p` for every large enough $`p`
+({forward}`ZMod.exists_forall_intCast_ne_zero`). A prime $`p` at which a nonzero integer vanishes in
+{forward_lean}`ZMod p` is one of its prime factors
+({forward}`ZMod.mem_primeFactors_natAbs_of_intCast_eq_zero`).
 -/
 
 public section
@@ -34,17 +39,18 @@ namespace ZMod
 
 variable {p : ℕ}
 
-/-- The least nonnegative residue of an integer `x` modulo `p` reduces to `x` in `ZMod p`. -/
+/-- The least nonnegative residue of an integer {lean}`x` modulo {lean}`p` reduces to {lean}`x` in
+{lean}`ZMod p`. -/
 theorem natCast_toNat_emod [NeZero p] (x : ℤ) : (((x % p).toNat : ℕ) : ZMod p) = x := by
   rw [natCast_toNat _ (Int.emod_nonneg _ (Int.natCast_ne_zero.mpr (NeZero.ne p))), intCast_mod]
 
-/-- Bézout's identity `c q + d p = 1`, read in `ZMod p`: `c q = 1`. -/
+/-- Bézout's identity $`c q + d p = 1`, read in {lean}`ZMod p`: {lean}`(c : ZMod p) * q = 1`. -/
 theorem intCast_mul_intCast_eq_one {c d q : ℤ} (h : c * q + d * p = 1) :
     (c : ZMod p) * q = 1 := by
   simpa using congrArg ((↑) : ℤ → ZMod p) h
 
-/-- Weighting each point `j` by `j ∈ ZMod p`, the weighted sum of `f (j - d) - f j` is `d` times
-the total of `f`. -/
+/-- Weighting each point $`j` by $`j \in \operatorname{ZMod}(p)`, the weighted sum of
+$`f(j - d) - f(j)` is {lean}`d` times the total of {lean}`f`. -/
 theorem sum_intCast_sub_mul [NeZero p] (d : ZMod p) (f : ZMod p → ℤ) :
     ∑ j, ((f (j - d) : ZMod p) - f j) * j = d * ∑ j, (f j : ZMod p) := by
   have h : ∑ j, (f (j - d) : ZMod p) * j = ∑ j, (f j : ZMod p) * (j + d) :=
@@ -53,14 +59,16 @@ theorem sum_intCast_sub_mul [NeZero p] (d : ZMod p) (f : ZMod p → ℤ) :
     add_sub_cancel_left, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
 
-/-- Finitely many nonzero integers all stay nonzero in `ZMod p` for every large enough `p`. -/
+/-- Finitely many nonzero integers all stay nonzero in {forward_lean}`ZMod p` for every large enough
+$`p`. -/
 theorem exists_forall_intCast_ne_zero {ι : Type*} [Finite ι] {c : ι → ℤ} (hc : ∀ j, c j ≠ 0) :
     ∃ M₀ : ℕ, ∀ q : ℕ, M₀ < q → ∀ j, (c j : ZMod q) ≠ 0 := by
   obtain ⟨M₀, hM₀⟩ := Finite.exists_le fun j ↦ (c j).natAbs
   exact ⟨M₀, fun q hq j h ↦ hc j <| TauCeti.ZMod.eq_of_intCast_eq_of_natAbs_sub_lt (w := 0)
     (by simpa using (hM₀ j).trans_lt hq) (by simpa using h)⟩
 
-/-- A prime `p` at which a nonzero integer `n` vanishes in `ZMod p` is a prime factor of `n`. -/
+/-- A prime {lean}`p` at which a nonzero integer {lean}`n` vanishes in {lean}`ZMod p` is a prime
+factor of {lean}`n`. -/
 theorem mem_primeFactors_natAbs_of_intCast_eq_zero (hp : p.Prime) {n : ℤ} (hn : n ≠ 0)
     (h : (n : ZMod p) = 0) : p ∈ n.natAbs.primeFactors :=
   Nat.mem_primeFactors.mpr ⟨hp, Int.natCast_dvd.mp ((intCast_zmod_eq_zero_iff_dvd n p).mp h),

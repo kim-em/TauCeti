@@ -7,18 +7,25 @@ module
 
 public import Mathlib.Dynamics.Flow
 public import TauCeti.Dynamics.HardSphere.PositionSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hard-sphere free flow
 
 Free transport adds the covered time-scaled velocity to each position and leaves the velocities
-fixed. This is the free motion in Gallagher, Saint-Raymond and Texier, *From Newton to Boltzmann*,
+fixed. This is the free motion in Gallagher, Saint-Raymond and Texier, _From Newton to Boltzmann_,
 Chapter 4, and Bodineau, Gallagher, Saint-Raymond and Simonella, *Statistical dynamics of a hard
 sphere gas: fluctuating Boltzmann equation and large deviations*, §1.1.
 
-Since `freeFlow_apply` leaves the velocity field unchanged, `simp only [freeFlow_apply]`
-proves conservation of any observable of that field, including `totalMomentum` and `kineticEnergy`
-from `TauCeti.Dynamics.HardSphere.Configurations.Velocity`.
+Since {forward (full := TauCeti.HardSphere.freeFlow_apply)}`freeFlow_apply` leaves the velocity
+field unchanged, {tactic}`simp only [freeFlow_apply]` proves conservation of any observable of that
+field, including
+{name (scope := "TauCeti.Dynamics.HardSphere.Configurations.Velocity")}`TauCeti.HardSphere.totalMomentum`
+and
+{name (scope := "TauCeti.Dynamics.HardSphere.Configurations.Velocity")}`TauCeti.HardSphere.kineticEnergy`
+from {module -checked}`TauCeti.Dynamics.HardSphere.Configurations.Velocity`.
 -/
 
 public section

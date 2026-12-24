@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Dynamics.PeriodicPts.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Period of Boolean negation
 

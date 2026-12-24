@@ -11,6 +11,8 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.Generator
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Shift
 import TauCeti.InformationTheory.PartitionEntropy.CompProd
 
+set_option doc.verso true
+
 /-!
 # Entropy of a stationary Markov shift
 
@@ -121,7 +123,7 @@ theorem partitionEntropyRate_markovShift [Finite S] (hπ : κ.Invariant π) :
   rw [ENNReal.add_div, mul_comm (n : ℝ≥0∞)]
   simp only [div_eq_mul_inv, mul_assoc, A, B]
 
-/-- **Stationary Markov shift entropy.** The entropy of a stationary one-sided Markov chain on
+/-- *Stationary Markov shift entropy.* The entropy of a stationary one-sided Markov chain on
 a finite state space is the entropy of its transition probabilities averaged under the stationary
 law. Terms with zero state or transition mass contribute zero. -/
 theorem measureEntropy_markovShift [Fintype S] (hπ : κ.Invariant π) :

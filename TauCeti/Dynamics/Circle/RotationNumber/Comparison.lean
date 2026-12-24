@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Dynamics.Circle.RotationNumber.Displacement
 public import TauCeti.Dynamics.Rotation.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict comparison of translation numbers at irrational values
 
-For two lifts `f`, `g` of degree-one circle maps with `f ≤ g`, the translation numbers satisfy
-`τ f ≤ τ g` (`CircleDeg1Lift.translationNumber_mono`). A strict inequality `f x < g x` at every
-point does not make the translation numbers differ in general: two lifts with fixed points both
-have translation number `0`. It does when one of the two translation numbers is irrational and
-both lifts are continuous:
+For two lifts $`f`, $`g` of degree-one circle maps with $`f \le g`, the translation numbers satisfy
+$`\tau f \le \tau g` ({name}`CircleDeg1Lift.translationNumber_mono`). A strict inequality
+$`f(x) < g(x)` at every point does not make the translation numbers differ in general: two lifts
+with fixed points both have translation number $`0`. It does when one of the two translation numbers
+is irrational and both lifts are continuous:
 
-* `CircleDeg1Lift.translationNumber_lt_of_forall_lt_of_irrational_left`: if `τ f` is irrational,
-  then `τ f < τ g`;
-* `CircleDeg1Lift.translationNumber_lt_of_forall_lt_of_irrational_right`: if `τ g` is
-  irrational, then `τ f < τ g`.
+* {forward}`CircleDeg1Lift.translationNumber_lt_of_forall_lt_of_irrational_left`: if $`\tau f` is
+  irrational, then $`\tau f < \tau g`;
+* {forward}`CircleDeg1Lift.translationNumber_lt_of_forall_lt_of_irrational_right`: if $`\tau g` is
+  irrational, then $`\tau f < \tau g`.
 
-The proof for `α = τ f` irrational: the continuous `1`-periodic function `g - f` is at least some
-`ε > 0`. Choose `q ≥ 1` and an integer `p` with `0 < p - q α < ε`
-(`Irrational.exists_int_sub_nat_mul_mem_Ioo`, from the density of the forward multiples of an
-irrational rotation). Since `τ (f ^ q) = q α > p - ε`, some `x` has `f^q x > x + p - ε`; along
-the iterates the margin `ε` survives, `g^q x ≥ f^q x + ε > x + p`, so `τ g ≥ p / q > α`. The
-case `τ g` irrational is symmetric.
+The proof for $`\alpha = \tau f` irrational: the continuous $`1`-periodic function $`g - f` is at
+least some $`\varepsilon > 0`. Choose $`q \ge 1` and an integer $`p` with
+$`0 < p - q \alpha < \varepsilon` ({name}`Irrational.exists_int_sub_nat_mul_mem_Ioo`, from the
+density of the forward multiples of an irrational rotation). Since
+$`\tau (f^q) = q \alpha > p - \varepsilon`, some $`x` has $`f^q x > x + p - \varepsilon`; along the
+iterates the margin $`\varepsilon` survives, $`g^q x \ge f^q x + \varepsilon > x + p`, so
+$`\tau g \ge p / q > \alpha`. The case $`\tau g` irrational is symmetric.
 
 ## References
 
-* Michael-R. Herman, *Sur les courbes invariantes par les difféomorphismes de l'anneau*, Vol. 1,
+* Michael-R. Herman, _Sur les courbes invariantes par les difféomorphismes de l'anneau_, Vol. 1,
   Astérisque 103–104, 1983, Chapitre I, 2.4.3.
 -/
 
@@ -43,8 +47,8 @@ namespace CircleDeg1Lift
 
 local notation "τ" => translationNumber
 
-/-- **Uniform margin between continuous lifts.** Two continuous lifts with `f x < g x` for every
-`x` satisfy `f x + ε ≤ g x` for a single `ε > 0`. -/
+/-- *Uniform margin between continuous lifts.* Two continuous lifts with $`f(x) < g(x)` for every
+$`x` satisfy $`f x + \varepsilon \le g x` for a single $`\varepsilon > 0`. -/
 theorem exists_pos_forall_add_le_of_forall_lt {f g : CircleDeg1Lift} (hf : Continuous f)
     (hg : Continuous g) (hfg : ∀ x, f x < g x) : ∃ ε > 0, ∀ x, f x + ε ≤ g x := by
   obtain ⟨x₀, -, hx₀⟩ := isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.2 zero_le_one)
@@ -54,8 +58,8 @@ theorem exists_pos_forall_add_le_of_forall_lt {f g : CircleDeg1Lift} (hf : Conti
     hx₀ ⟨Int.fract_nonneg x, (Int.fract_lt_one x).le⟩
   linarith [f.map_fract_sub_fract_eq x, g.map_fract_sub_fract_eq x]
 
-/-- A uniform margin `f + ε ≤ g` between two lifts, with `0 ≤ ε`, persists for every iterate:
-`f^[n] + ε ≤ g^[n]` for `n ≠ 0`. -/
+/-- A uniform margin $`f + \varepsilon \le g` between two lifts, with $`0 \le \varepsilon`, persists
+for every iterate: $`f^n + \varepsilon \le g^n` for $`n \ne 0`. -/
 theorem iterate_add_le_iterate {f g : CircleDeg1Lift} {ε : ℝ} (hε : 0 ≤ ε)
     (h : ∀ x, f x + ε ≤ g x) {n : ℕ} (hn : n ≠ 0) (x : ℝ) : f^[n] x + ε ≤ g^[n] x := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
@@ -64,9 +68,9 @@ theorem iterate_add_le_iterate {f g : CircleDeg1Lift} {ε : ℝ} (hε : 0 ≤ ε
     Monotone.iterate_le_of_le f.monotone (fun y ↦ by linarith [h y]) n x
   linarith [h (f^[n] x), g.monotone hle]
 
-/-- **Strict comparison at an irrational value, left form.** Let `f`, `g` be continuous lifts
-with `f x < g x` for every `x`. If the translation number of `f` is irrational, then it is
-smaller than the translation number of `g`. -/
+/-- *Strict comparison at an irrational value, left form.* Let {lean}`f`, {lean}`g` be continuous
+lifts with $`f(x) < g(x)` for every $`x`. If the translation number of {lean}`f` is irrational, then
+it is smaller than the translation number of {lean}`g`. -/
 theorem translationNumber_lt_of_forall_lt_of_irrational_left {f g : CircleDeg1Lift}
     (hf : Continuous f) (hg : Continuous g) (hfg : ∀ x, f x < g x) (hα : Irrational (τ f)) :
     τ f < τ g := by
@@ -85,9 +89,9 @@ theorem translationNumber_lt_of_forall_lt_of_irrational_left {f g : CircleDeg1Li
   rw [translationNumber_pow] at this
   nlinarith [hq']
 
-/-- **Strict comparison at an irrational value, right form.** Let `f`, `g` be continuous lifts
-with `f x < g x` for every `x`. If the translation number of `g` is irrational, then it is
-larger than the translation number of `f`. -/
+/-- *Strict comparison at an irrational value, right form.* Let {lean}`f`, {lean}`g` be continuous
+lifts with $`f(x) < g(x)` for every $`x`. If the translation number of {lean}`g` is irrational, then
+it is larger than the translation number of {lean}`f`. -/
 theorem translationNumber_lt_of_forall_lt_of_irrational_right {f g : CircleDeg1Lift}
     (hf : Continuous f) (hg : Continuous g) (hfg : ∀ x, f x < g x) (hβ : Irrational (τ g)) :
     τ f < τ g := by

@@ -6,30 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.NaturalExtension.HistoryLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural extensions of products
 
-A compatible backward history of the product map `Prod.map T S` is a pair of compatible histories
-of `T` and of `S`, read coordinatewise. This file builds that correspondence as an
-everywhere-defined measurable equivalence `TauCeti.naturalExtensionProdEquiv`, which intertwines
-the forward and backward maps of histories and the present projections. If `T` and `S` preserve
-probabilities `μ` and `ν` on standard Borel spaces, it carries the history law of `μ.prod ν` to
-the product of the history laws (`TauCeti.measurePreserving_naturalExtensionProdEquiv`): the
-natural extension of a product is the product of the natural extensions,
-`(T × S)~ ≅ T~ × S~`.
+A compatible backward history of the product map {forward_lean}`Prod.map T S` is a pair of
+compatible histories of $`T` and of $`S`, read coordinatewise. This file builds that correspondence
+as an everywhere-defined measurable equivalence {forward}`TauCeti.naturalExtensionProdEquiv`, which
+intertwines the forward and backward maps of histories and the present projections. If $`T` and $`S`
+preserve probabilities $`\mu` and $`\nu` on standard Borel spaces, it carries the history law of
+$`\mu \otimes \nu` to the product of the history laws
+({forward}`TauCeti.measurePreserving_naturalExtensionProdEquiv`): the natural extension of a product
+is the product of the natural extensions,
+$`\widetilde{T \times S} \cong \widetilde{T} \times \widetilde{S}`.
 
 ## Main definitions
 
-* `TauCeti.naturalExtensionProdEquiv`: histories of `Prod.map T S` as pairs of histories.
+* {forward}`TauCeti.naturalExtensionProdEquiv`: histories of {forward_lean}`Prod.map T S` as pairs
+  of histories.
 
 ## Main results
 
-* `TauCeti.naturalExtensionProdEquiv_forward`, `TauCeti.naturalExtensionProdEquiv_backward`,
-  `TauCeti.naturalExtensionProjection_naturalExtensionProdEquiv`, and their `_symm` versions:
-  compatibility with the forward and backward maps and with the present projections.
-* `TauCeti.measurePreserving_naturalExtensionProdEquiv`: the history law of a product is the
-  product of the history laws.
+* {forward}`TauCeti.naturalExtensionProdEquiv_forward`,
+  {forward}`TauCeti.naturalExtensionProdEquiv_backward`,
+  {forward}`TauCeti.naturalExtensionProjection_naturalExtensionProdEquiv`, and their inverse
+  versions {forward}`TauCeti.naturalExtensionForward_naturalExtensionProdEquiv_symm`,
+  {forward}`TauCeti.naturalExtensionBackward_naturalExtensionProdEquiv_symm`, and
+  {forward}`TauCeti.naturalExtensionProjection_naturalExtensionProdEquiv_symm`: compatibility
+  with the forward and backward maps and with the present projections.
+* {forward}`TauCeti.measurePreserving_naturalExtensionProdEquiv`: the history law of a product is
+  the product of the history laws.
 -/
 
 public section
@@ -40,8 +49,8 @@ namespace TauCeti
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {T : X → X} {S : Y → Y}
 
-/-- **Histories of a product are pairs of histories.** A compatible history of `Prod.map T S`
-corresponds to the pair of its coordinatewise histories of `T` and of `S`. -/
+/-- *Histories of a product are pairs of histories.* A compatible history of {lean}`Prod.map T S`
+corresponds to the pair of its coordinatewise histories of {lean}`T` and of {lean}`S`. -/
 def naturalExtensionProdEquiv :
     NaturalExtensionSpace (Prod.map T S) ≃ᵐ NaturalExtensionSpace T × NaturalExtensionSpace S where
   toFun x :=
@@ -112,7 +121,7 @@ theorem naturalExtensionProdEquiv_backward (x : NaturalExtensionSpace (Prod.map 
   refine Prod.ext (naturalExtensionSpace_ext fun k ↦ ?_) (naturalExtensionSpace_ext fun k ↦ ?_) <;>
     simp
 
-/-- The present of a history of `Prod.map T S` is the pair of the presents of its coordinate
+/-- The present of a history of {lean}`Prod.map T S` is the pair of the presents of its coordinate
 histories. -/
 theorem naturalExtensionProjection_naturalExtensionProdEquiv
     (x : NaturalExtensionSpace (Prod.map T S)) :
@@ -150,10 +159,10 @@ theorem naturalExtensionProjection_naturalExtensionProdEquiv_symm
 variable [StandardBorelSpace X] [StandardBorelSpace Y] {μ : Measure X} {ν : Measure Y}
   [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- **The natural extension of a product is the product of the natural extensions.** If `T` and
-`S` preserve probabilities `μ` and `ν` on standard Borel spaces, the correspondence
-`naturalExtensionProdEquiv` carries the history law of `Prod.map T S` with `μ.prod ν` to the
-product of the history laws of `T` and of `S`. -/
+/-- *The natural extension of a product is the product of the natural extensions.* If {lean}`T` and
+{lean}`S` preserve probabilities {lean}`μ` and {lean}`ν` on standard Borel spaces, the
+correspondence {name}`naturalExtensionProdEquiv` carries the history law of {lean}`Prod.map T S`
+with {lean}`μ.prod ν` to the product of the history laws of {lean}`T` and of {lean}`S`. -/
 theorem measurePreserving_naturalExtensionProdEquiv (hT : MeasurePreserving T μ μ)
     (hS : MeasurePreserving S ν ν) :
     MeasurePreserving naturalExtensionProdEquiv (naturalExtensionHistoryLaw (hT.prod hS))

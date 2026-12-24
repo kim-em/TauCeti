@@ -9,41 +9,47 @@ public import Mathlib.Dynamics.Ergodic.Action.Basic
 public import Mathlib.GroupTheory.GroupAction.IterateAct
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant σ-algebra of an action on a measure space
 
-For an action of `M` on a measurable space `X` with a measure `μ`, the *invariant σ-algebra*
-`TauCeti.aeSMulInvariants M μ` consists of the measurable sets `s` that are invariant up to null
-sets under every parameter: `(m • ·) ⁻¹' s =ᵐ[μ] s` for all `m : M`. The additive version is
-`TauCeti.aeVAddInvariants M μ`. Neither invariance nor finiteness of `μ` is assumed.
+For an action of $`M` on a measurable space $`X` with a measure $`\mu`, the _invariant σ-algebra_
+{forward}`TauCeti.aeSMulInvariants` (applied to $`M` and $`\mu`) consists of the measurable sets
+$`s` that are invariant up to null sets under every parameter:
+$`(m \cdot \cdot)^{-1}(s) =_{\mu\text{-a.e.}} s` for all $`m : M`. The additive version is
+{forward}`TauCeti.aeVAddInvariants`. Neither invariance nor finiteness of $`\mu` is assumed.
 
 ## Main definitions
 
-* `TauCeti.aeSMulInvariants M μ`, `TauCeti.aeVAddInvariants M μ`: the invariant σ-algebra.
+* {forward}`TauCeti.aeSMulInvariants`, {forward}`TauCeti.aeVAddInvariants` (applied to $`M` and
+  $`\mu`): the invariant σ-algebra.
 
 ## Main results
 
-* `TauCeti.aeSMulInvariants_le`: it is a sub-σ-algebra of the ambient one.
-* `TauCeti.measurable_aeSMulInvariants_dom`: functions measurable for the invariant σ-algebra.
-* `TauCeti.aeSMulInvariants_le_of_absolutelyContinuous`: it can only grow when `μ` is replaced by
-  an absolutely continuous measure.
-* `TauCeti.aeSMulInvariants_congr_ae`: it depends on `μ` only through its null sets; in particular
-  it does not change when `μ` is multiplied by a nonzero constant
-  (`TauCeti.aeSMulInvariants_smul_measure`), for instance when a finite measure is normalized to a
-  probability.
-* `TauCeti.aestronglyMeasurable_aeSMulInvariants_iff`: for a nonsingular action, an almost
+* {forward}`TauCeti.aeSMulInvariants_le`: it is a sub-σ-algebra of the ambient one.
+* {forward}`TauCeti.measurable_aeSMulInvariants_dom`: functions measurable for the invariant
+  σ-algebra.
+* {forward}`TauCeti.aeSMulInvariants_le_of_absolutelyContinuous`: it can only grow when $`\mu` is
+  replaced by an absolutely continuous measure.
+* {forward}`TauCeti.aeSMulInvariants_congr_ae`: it depends on $`\mu` only through its null sets; in
+  particular it does not change when $`\mu` is multiplied by a nonzero constant
+  ({forward}`TauCeti.aeSMulInvariants_smul_measure`), for instance when a finite measure is
+  normalized to a probability.
+* {forward}`TauCeti.aestronglyMeasurable_aeSMulInvariants_iff`: for a nonsingular action, an almost
   everywhere strongly measurable function with metrizable values is almost everywhere strongly
   measurable for the invariant σ-algebra exactly when it is almost everywhere fixed by each
-  `m • ·`.
-* `TauCeti.ergodicSMul_iff_aeSMulInvariants`: an invariant measure is ergodic exactly when every
-  invariant set is null or conull.
-* `TauCeti.comap_aeSMulInvariants_le`: pullback along a measurable map that is nonsingular and
-  intertwines every parameter almost everywhere (for instance a factor map) sends invariant sets
+  $`m \cdot \cdot`.
+* {forward}`TauCeti.ergodicSMul_iff_aeSMulInvariants`: an invariant measure is ergodic exactly when
+  every invariant set is null or conull.
+* {forward}`TauCeti.comap_aeSMulInvariants_le`: pullback along a measurable map that is nonsingular
+  and intertwines every parameter almost everywhere (for instance a factor map) sends invariant sets
   to invariant sets.
-* `TauCeti.invariants_le_aeSMulInvariants_iterateMulAct`: for a single map `T`, Mathlib's
-  σ-algebra `MeasurableSpace.invariants T` of strictly invariant sets lies in the invariant
-  σ-algebra of the `ℕ`-action of its iterates.
+* {forward}`TauCeti.invariants_le_aeSMulInvariants_iterateMulAct`: for a single map $`T`, Mathlib's
+  σ-algebra {name}`MeasurableSpace.invariants` of sets strictly invariant under $`T` lies in the
+  invariant σ-algebra of the $`\mathbb{N}`-action of its iterates.
 -/
 
 public section
@@ -55,10 +61,10 @@ open scoped ENNReal
 
 variable (M : Type*) {X Y Z : Type*} [SMul M X] [mX : MeasurableSpace X]
 
-/-- The invariant σ-algebra of an action: the measurable sets `s` with
-`(m • ·) ⁻¹' s =ᵐ[μ] s` for every `m : M`. -/
+/-- The invariant σ-algebra of an action: the measurable sets $`s` with
+$`(m \cdot \cdot)^{-1}(s) =_{\mu\text{-a.e.}} s` for every $`m : M`. -/
 @[instance_reducible, to_additive /-- The invariant σ-algebra of an additive action: the
-measurable sets `s` with `(m +ᵥ ·) ⁻¹' s =ᵐ[μ] s` for every `m : M`. -/]
+measurable sets $`s` with $`(m +_{v} \cdot)^{-1}(s) =_{\mu\text{-a.e.}} s` for every $`m : M`. -/]
 def aeSMulInvariants (μ : Measure X) : MeasurableSpace X where
   MeasurableSet' s := MeasurableSet s ∧ ∀ m : M, (m • ·) ⁻¹' s =ᵐ[μ] s
   measurableSet_empty := ⟨.empty, fun _ ↦ by rw [preimage_empty]⟩
@@ -77,9 +83,10 @@ theorem measurableSet_aeSMulInvariants {s : Set X} :
       MeasurableSet s ∧ ∀ m : M, (m • ·) ⁻¹' s =ᵐ[μ] s :=
   .rfl
 
-/-- A measure absolutely continuous with respect to `ν` has at least the invariant sets of `ν`. -/
-@[to_additive /-- A measure absolutely continuous with respect to `ν` has at least the invariant
-sets of `ν`. -/]
+/-- A measure absolutely continuous with respect to {lean}`ν` has at least the invariant sets of
+{lean}`ν`. -/
+@[to_additive /-- A measure absolutely continuous with respect to {lean}`ν` has at least the
+invariant sets of {lean}`ν`. -/]
 theorem aeSMulInvariants_le_of_absolutelyContinuous {ν : Measure X} (h : μ ≪ ν) :
     aeSMulInvariants M ν ≤ aeSMulInvariants M μ :=
   fun _ hs ↦ ⟨hs.1, fun m ↦ h.ae_le (hs.2 m)⟩
@@ -91,10 +98,10 @@ theorem aeSMulInvariants_congr_ae {ν : Measure X} (h : ae μ = ae ν) :
   ext s
   simp only [measurableSet_aeSMulInvariants, h]
 
-/-- **Normalization.** Multiplying the measure by a nonzero constant does not change the invariant
+/-- *Normalization.* Multiplying the measure by a nonzero constant does not change the invariant
 σ-algebra. -/
 @[to_additive (attr := simp) aeVAddInvariants_smul_measure
-  /-- **Normalization.** Multiplying the measure by a nonzero constant does not change
+  /-- *Normalization.* Multiplying the measure by a nonzero constant does not change
 the invariant σ-algebra. -/]
 theorem aeSMulInvariants_smul_measure {c : ℝ≥0∞} (hc : c ≠ 0) :
     aeSMulInvariants M (c • μ) = aeSMulInvariants M μ :=
@@ -122,9 +129,9 @@ theorem measurableSet_aeSMulInvariants_of_preimage_eq {s : Set X} (hs : Measurab
     (h : ∀ m : M, (m • ·) ⁻¹' s = s) : MeasurableSet[aeSMulInvariants M μ] s :=
   ⟨hs, fun m ↦ by rw [h m]⟩
 
-/-- **Ergodicity through the invariant σ-algebra.** An invariant measure is ergodic exactly when
+/-- *Ergodicity through the invariant σ-algebra.* An invariant measure is ergodic exactly when
 every set of the invariant σ-algebra is null or conull. -/
-@[to_additive /-- **Ergodicity through the invariant σ-algebra.** An invariant measure is ergodic
+@[to_additive /-- *Ergodicity through the invariant σ-algebra.* An invariant measure is ergodic
 exactly when every set of the invariant σ-algebra is null or conull. -/]
 theorem ergodicSMul_iff_aeSMulInvariants [SMulInvariantMeasure M X μ] :
     ErgodicSMul M X μ ↔
@@ -132,14 +139,15 @@ theorem ergodicSMul_iff_aeSMulInvariants [SMulInvariantMeasure M X μ] :
   ⟨fun _ _ hs ↦ aeconst_of_forall_preimage_smul_ae_eq M hs.1.nullMeasurableSet hs.2,
     fun h ↦ ⟨fun hs hinv ↦ h _ ⟨hs, hinv⟩⟩⟩
 
-/-- **Invariant-measurable functions are the almost everywhere invariant ones.** If every
-`m • ·` is nonsingular for `μ`, an almost everywhere strongly measurable function `f` with values
-in a metrizable space is almost everywhere strongly measurable for the invariant σ-algebra exactly
-when `f ∘ (m • ·) =ᵐ[μ] f` for every `m`. -/
-@[to_additive /-- **Invariant-measurable functions are the almost everywhere invariant ones.** If
-every `m +ᵥ ·` is nonsingular for `μ`, an almost everywhere strongly measurable function `f` with
-values in a metrizable space is almost everywhere strongly measurable for the invariant σ-algebra
-exactly when `f ∘ (m +ᵥ ·) =ᵐ[μ] f` for every `m`. -/]
+/-- *Invariant-measurable functions are the almost everywhere invariant ones.* If every
+$`m \cdot \cdot` is nonsingular for {lean}`μ`, an almost everywhere strongly measurable function
+{lean}`f` with values in a metrizable space is almost everywhere strongly measurable for the
+invariant σ-algebra exactly when {lean}`∀ m : M, f ∘ (m • ·) =ᵐ[μ] f` for every $`m`. -/
+@[to_additive /-- *Invariant-measurable functions are the almost everywhere invariant ones.* If
+every $`m +_{v} \cdot` is nonsingular for {lean}`μ`, an almost everywhere strongly measurable
+function {lean}`f` with values in a metrizable space is almost everywhere strongly measurable for
+the invariant σ-algebra exactly when $`f \circ (m +_{v} \cdot) =_{\mu\text{-a.e.}} f` for every
+$`m`. -/]
 theorem aestronglyMeasurable_aeSMulInvariants_iff {E : Type*} [TopologicalSpace E]
     [TopologicalSpace.MetrizableSpace E] {f : X → E} (hf : AEStronglyMeasurable f μ)
     (hμ : ∀ m : M, QuasiMeasurePreserving (m • ·) μ μ) :
@@ -164,12 +172,16 @@ theorem aestronglyMeasurable_aeSMulInvariants_iff {E : Type*} [TopologicalSpace 
 
 variable [SMul M Y] [MeasurableSpace Y] {ν : Measure Y}
 
-/-- **Pullback of invariant sets.** If `π : X → Y` is measurable, nonsingular from `μ` to `ν` and
-intertwines every parameter almost everywhere, then the preimage of an invariant set is
-invariant: `comap π (aeSMulInvariants M ν) ≤ aeSMulInvariants M μ`. This applies to factor maps. -/
-@[to_additive /-- **Pullback of invariant sets.** If `π : X → Y` is measurable, nonsingular from
-`μ` to `ν` and intertwines every parameter almost everywhere, then the preimage of an invariant set
-is invariant: `comap π (aeVAddInvariants M ν) ≤ aeVAddInvariants M μ`. -/]
+/-- *Pullback of invariant sets.* If $`\pi : X \to Y` is measurable, nonsingular from {lean}`μ` to
+{lean}`ν` and intertwines every parameter almost everywhere, then the preimage of an invariant set
+is invariant: {lean}`MeasurableSpace.comap π (aeSMulInvariants M ν) ≤ aeSMulInvariants M μ`. This
+applies to factor maps.
+-/
+@[to_additive /-- *Pullback of invariant sets.* If $`\pi : X \to Y` is measurable, nonsingular from
+{lean}`μ` to {lean}`ν` and intertwines every parameter almost everywhere, then the preimage of an
+invariant set is invariant:
+$`\operatorname{comap}(\pi, \operatorname{aeVAddInvariants}(M, \nu)) \le \operatorname{aeVAddInvariants}(M, \mu)`.
+-/]
 theorem comap_aeSMulInvariants_le {π : X → Y} (hπm : Measurable π)
     (hπ : QuasiMeasurePreserving π μ ν)
     (h : ∀ m : M, π ∘ (m • ·) =ᵐ[μ] (m • ·) ∘ π) :
@@ -178,12 +190,12 @@ theorem comap_aeSMulInvariants_le {π : X → Y} (hπm : Measurable π)
   exact ⟨hs.1.preimage hπm, fun m ↦
     ((h m).preimage s).trans (hπ.preimage_ae_eq (hs.2 m))⟩
 
-/-- For a single map `T`, a set measurable for Mathlib's σ-algebra of strictly invariant sets
-`MeasurableSpace.invariants T` is in the invariant σ-algebra of the `ℕ`-action of the iterates of
-`T`. -/
-@[to_additive /-- For a single map `T`, a set measurable for Mathlib's σ-algebra of strictly
-invariant sets `MeasurableSpace.invariants T` is in the invariant σ-algebra of the additive
-`ℕ`-action of the iterates of `T`. -/]
+/-- For a single map {lean}`T`, a set measurable for Mathlib's σ-algebra of strictly invariant sets
+{lean}`MeasurableSpace.invariants T` is in the invariant σ-algebra of the $`\mathbb{N}`-action of
+the iterates of {lean}`T`. -/
+@[to_additive /-- For a single map {lean}`T`, a set measurable for Mathlib's σ-algebra of strictly
+invariant sets {lean}`MeasurableSpace.invariants T` is in the invariant σ-algebra of the additive
+$`\mathbb{N}`-action of the iterates of {lean}`T`. -/]
 theorem invariants_le_aeSMulInvariants_iterateMulAct (T : X → X) :
     MeasurableSpace.invariants T ≤ aeSMulInvariants (IterateMulAct T) μ := by
   intro s hs

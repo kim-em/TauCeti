@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Dynamics.Flow
 public import TauCeti.Topology.Algebra.Module.ProjectionGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting graphs along a flow
@@ -18,8 +21,8 @@ local stable and unstable disks along orbits.
 
 ## Main declarations
 
-* `Flow.isEmbedding_graph`: flowing a graph over the range of an idempotent continuous linear map
-  gives another topological embedding.
+* {forward}`Flow.isEmbedding_graph`: flowing a graph over the range of an idempotent continuous
+  linear map gives another topological embedding.
 -/
 
 public section

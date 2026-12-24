@@ -9,54 +9,60 @@ public import TauCeti.Analysis.Calculus.DifferentialForm.Exact
 public import TauCeti.Dynamics.Billiard.Smooth
 public import TauCeti.Geometry.Symplectic.Liouville.Plane
 import TauCeti.Analysis.InnerProductSpace.NormPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The billiard map is exact symplectic
 
-Let `χ` be an arclength parametrization of the boundary of a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable`), with period `L`, and let `B(s, v) = (t, w)` be its
-next-collision map on the strip `ℝ × (-1, 1)` (`TauCeti.StrictConvexBilliardTable.nextCollision`).
-On the strip take the Liouville form `λ = v ds` (`Prod.realPlaneYDx`) and the area form
-`ω = -dλ = ds ∧ dv`. This file proves that `B` is an exact symplectic map:
+Let $`\chi` be an arclength parametrization of the boundary of a strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable`), with period $`L`, and let $`B(s, v) = (t, w)` be its
+next-collision map on the strip $`\mathbb{R} \times (-1, 1)`
+({name}`TauCeti.StrictConvexBilliardTable.nextCollision`). On the strip take the Liouville form
+$`\lambda = v\, ds` ({name}`Prod.realPlaneYDx`) and the area form
+$`\omega = -d\lambda = ds \wedge dv`. This file proves that $`B` is an exact symplectic map:
 
-`B^*λ - λ = dℓ`,  hence  `B^*ω = ω`,
+$`B^*\lambda - \lambda = d\ell`,  hence  $`B^*\omega = \omega`,
 
-where `ℓ(s, v) = ‖χ(t) - χ(s)‖` is the length of the chord travelled from the state `(s, v)` to
-the next collision (`TauCeti.StrictConvexBilliardTable.chordLength`).
+where $`\mathcal{l}(s, v) = \|\chi(t) - \chi(s)\|` is the length of the chord travelled from the
+state $`(s, v)` to the next collision ({forward}`TauCeti.StrictConvexBilliardTable.chordLength`).
 
-The chord length is minus the generating function `S(s, t) = -‖χ(t) - χ(s)‖` evaluated at the
-next collision parameter, `ℓ(s, v) = -S(s, t(s, v))`. The generating function recovers the
-tangential components, `∂_s S(s, t) = v` and `∂_t S(s, t) = -w`, so differentiating gives
-`dℓ = w dt - v ds` (`TauCeti.StrictConvexBilliardTable.hasFDerivAt_chordLength`), which is the
-exactness identity. It holds at a state `(s, v)` at which `χ` is `C²` at `s` and at `t`, which
-makes `B` differentiable there. Applying `d` to it, `d(dℓ) = 0` and `d(B^*λ) = B^*(dλ)` give
-`B^*ω = ω`; this step needs `χ` to be `C³` at `s` and at `t`, which makes `B` and `ℓ` `C²` near
-`(s, v)`. The equivalent statement that the Jacobian determinant of `B` is one, which needs `χ`
-to be only `C²` at `s` and at `t`, is proved from the generating function in
-`TauCeti.Dynamics.Billiard.Measure` (`TauCeti.StrictConvexBilliardTable.det_fderiv_nextCollision`).
+The chord length is minus the generating function $`S(s, t) = -\|\chi(t) - \chi(s)\|` evaluated at
+the next collision parameter, $`\mathcal{l}(s, v) = -S(s, t(s, v))`. The generating function
+recovers the tangential components, $`\partial_s S(s, t) = v` and $`\partial_t S(s, t) = -w`, so
+differentiating gives $`d\ell = w\, dt - v\, ds`
+({forward}`TauCeti.StrictConvexBilliardTable.hasFDerivAt_chordLength`), which is the exactness
+identity. It holds at a state $`(s, v)` at which $`\chi` is $`C^2` at $`s` and at $`t`, which makes
+$`B` differentiable there. Applying $`d` to it, $`d(d\ell) = 0` and $`d(B^*\lambda) = B^*(d\lambda)`
+give $`B^*\omega = \omega`; this step needs $`\chi` to be $`C^3` at $`s` and at $`t`, which makes
+$`B` and $`\mathcal{l}` $`C^2` near $`(s, v)`. The equivalent statement that the Jacobian
+determinant of $`B` is one, which needs $`\chi` to be only $`C^2` at $`s` and at $`t`, is proved
+from the generating function in {module -checked}`TauCeti.Dynamics.Billiard.Measure`
+({name (scope := "TauCeti.Dynamics.Billiard.Measure")}`TauCeti.StrictConvexBilliardTable.det_fderiv_nextCollision`).
 
-The chord length is invariant under the deck translation `(s, v) ↦ (s + L, v)`
-(`TauCeti.StrictConvexBilliardTable.chordLength_add_period`), like `λ` and `B`, so it is a function
-on the space of collision states `AddCircle L × (-1, 1)`.
+The chord length is invariant under the deck translation $`(s, v) \mapsto (s + L, v)`
+({forward}`TauCeti.StrictConvexBilliardTable.chordLength_add_period`), like $`\lambda` and $`B`, so
+it is a function on the space of collision states $`\operatorname{AddCircle}(L) \times (-1, 1)`.
 
 ## Main definitions
 
-* `TauCeti.StrictConvexBilliardTable.chordLength`: the length of the chord from a collision state
-  to the next collision.
+* {forward}`TauCeti.StrictConvexBilliardTable.chordLength`: the length of the chord from a collision
+  state to the next collision.
 
 ## Main results
 
-* `TauCeti.StrictConvexBilliardTable.hasFDerivAt_chordLength`: `dℓ = w dt - v ds`.
-* `TauCeti.StrictConvexBilliardTable.realPlaneYDx_compContinuousLinearMap_fderiv_nextCollision_sub`:
-  `B^*λ - λ = dℓ`.
-* `TauCeti.StrictConvexBilliardTable.wedge_compContinuousLinearMap_fderiv_nextCollision`:
-  `B^*(ds ∧ dv) = ds ∧ dv`.
+* {forward}`TauCeti.StrictConvexBilliardTable.hasFDerivAt_chordLength`: $`d\ell = w\, dt - v\, ds`.
+* {forward}`TauCeti.StrictConvexBilliardTable.realPlaneYDx_compContinuousLinearMap_fderiv_nextCollision_sub`:
+  $`B^*\lambda - \lambda = d\ell`.
+* {forward}`TauCeti.StrictConvexBilliardTable.wedge_compContinuousLinearMap_fderiv_nextCollision`:
+  $`B^*(ds \wedge dv) = ds \wedge dv`.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2 (the billiard map of a convex table).
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3.
 -/
 
@@ -78,9 +84,10 @@ variable {o : Orientation ℝ E (Fin 2)} (χ : StrictConvexBilliardTable o) {n :
 
 /-! ### The chord length -/
 
-/-- The length `ℓ(s, v) = ‖χ(t) - χ(s)‖` of the chord from the collision state `(s, v)` to the next
-collision point `χ(t)`, where `t` is the next collision parameter. It is the primitive of the
-exact symplectic billiard map. Its values outside the strip `ℝ × (-1, 1)` carry no meaning. -/
+/-- The length $`\mathcal{l}(s, v) = \|\chi(t) - \chi(s)\|` of the chord from the collision state
+$`(s, v)` to the next collision point $`\chi(t)`, where $`t` is the next collision parameter. It is
+the primitive of the exact symplectic billiard map. Its values outside the strip
+$`\mathbb{R} \times (-1, 1)` carry no meaning. -/
 def chordLength (x : ℝ × ℝ) : ℝ :=
   ‖χ (χ.nextParam x.1 x.2) - χ x.1‖
 
@@ -97,13 +104,14 @@ theorem chordLength_eq_neg_generatingFunction (x : ℝ × ℝ) :
 theorem chordLength_pos (hx : x.2 ∈ Ioo (-1) 1) : 0 < χ.chordLength x :=
   norm_pos_iff.2 (sub_ne_zero.2 (χ.apply_nextParam_ne hx))
 
-/-- The chord length is invariant under the deck translation `(s, v) ↦ (s + L, v)`. -/
+/-- The chord length is invariant under the deck translation $`(s, v) \mapsto (s + L, v)`. -/
 theorem chordLength_add_period (hx : x.2 ∈ Ioo (-1) 1) :
     χ.chordLength (x.1 + χ.period, x.2) = χ.chordLength x := by
   rw [chordLength_def, chordLength_def, χ.nextParam_add_period hx, χ.periodic, χ.periodic]
 
-/-- **Smoothness of the chord length.** If `χ` is `C^(n+1)` at `s` and `C^n` at the next collision
-parameter `t`, the chord length is `C^n` at the state `x = (s, v)` of the strip `ℝ × (-1, 1)`. -/
+/-- *Smoothness of the chord length.* If {lean}`χ` is $`C^{n+1}` at $`s` and $`C^n` at the next
+collision parameter $`t`, the chord length is $`C^n` at the state $`x = (s, v)` of the strip
+$`\mathbb{R} \times (-1, 1)`. -/
 theorem contDiffAt_chordLength (hs : ContDiffAt ℝ (n + 1) χ x.1)
     (ht : ContDiffAt ℝ n χ (χ.nextParam x.1 x.2)) (hx : x.2 ∈ Ioo (-1) 1) :
     ContDiffAt ℝ n χ.chordLength x := by
@@ -114,10 +122,10 @@ theorem contDiffAt_chordLength (hs : ContDiffAt ℝ (n + 1) χ x.1)
 
 /-! ### Exactness -/
 
-/-- **The differential of the chord length** is `dℓ = w dt - v ds`, where `(t, w)` is the next
-collision state of `(s, v)`: moving the initial point along the boundary shortens the chord at the
-rate `v`, and moving the final point lengthens it at the rate `w`. Here `χ` is `C²` at `s` and at
-`t`. -/
+/-- *The differential of the chord length* is $`d\ell = w\, dt - v\, ds`, where $`(t, w)` is the
+next collision state of $`(s, v)`: moving the initial point along the boundary shortens the chord at
+the rate $`v`, and moving the final point lengthens it at the rate $`w`. Here {lean}`χ` is $`C^2` at
+$`s` and at $`t`. -/
 theorem hasFDerivAt_chordLength (hs : ContDiffAt ℝ 2 χ x.1)
     (ht : ContDiffAt ℝ 2 χ (χ.nextParam x.1 x.2)) (hx : x.2 ∈ Ioo (-1) 1) :
     HasFDerivAt χ.chordLength
@@ -147,8 +155,9 @@ theorem hasFDerivAt_chordLength (hs : ContDiffAt ℝ 2 χ x.1)
   refine ContinuousLinearMap.ext fun δ ↦ ?_
   simp [t, nextTangential_def, real_inner_comm (deriv χ x.1), mul_comm]
 
-/-- **The billiard map is exact symplectic**: `B^*λ - λ = dℓ` at every state of the strip, for the
-Liouville form `λ = v ds` and the chord length `ℓ`, when `χ` is `C²` at `s` and at `t`. -/
+/-- *The billiard map is exact symplectic*: $`B^*\lambda - \lambda = d\ell` at every state of the
+strip, for the Liouville form $`\lambda = v\, ds` and the chord length $`\mathcal{l}`, when
+{lean}`χ` is $`C^2` at $`s` and at $`t`. -/
 theorem realPlaneYDx_compContinuousLinearMap_fderiv_nextCollision_sub
     (hs : ContDiffAt ℝ 2 χ x.1) (ht : ContDiffAt ℝ 2 χ (χ.nextParam x.1 x.2))
     (hx : x.2 ∈ Ioo (-1) 1) :
@@ -160,10 +169,11 @@ theorem realPlaneYDx_compContinuousLinearMap_fderiv_nextCollision_sub
 
 /-! ### Area preservation -/
 
-/-- **The billiard map preserves the area form**: `B^*(ds ∧ dv) = ds ∧ dv` at every state of the
-strip. It follows from the exactness `B^*λ - λ = dℓ` by applying `d`, since `ds ∧ dv = -dλ`. The
-hypothesis that `χ` is `C³` at `s` and at `t` makes `B` and `ℓ` `C²` near the state, the regularity
-at which `d` commutes with pullback and `d(dℓ) = 0`. -/
+/-- *The billiard map preserves the area form*: $`B^*(ds \wedge dv) = ds \wedge dv` at every state
+of the strip. It follows from the exactness $`B^*\lambda - \lambda = d\ell` by applying $`d`, since
+$`ds \wedge dv = -d\lambda`. The hypothesis that {lean}`χ` is $`C^3` at $`s` and at $`t` makes $`B`
+and $`\mathcal{l}` $`C^2` near the state, the regularity at which $`d` commutes with pullback and
+$`d(d\ell) = 0`. -/
 theorem wedge_compContinuousLinearMap_fderiv_nextCollision (hs : ContDiffAt ℝ 3 χ x.1)
     (ht : ContDiffAt ℝ 3 χ (χ.nextParam x.1 x.2)) (hx : x.2 ∈ Ioo (-1) 1) :
     ((realPlaneDx (χ.nextCollision x)).wedge

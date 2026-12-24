@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.InducedMap.Kac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Return depth
 
-The function `TauCeti.returnDepth` sets the grid depth along an orbit. It is zero
-off `s` and one plus the first positive return time on `s`, with value one if
+The function {forward}`TauCeti.returnDepth` sets the grid depth along an orbit. It is zero
+off $`s` and one plus the first positive return time on $`s`, with value one if
 there is no return. For measurable data it is measurable. Its integral is finite
 for a map that preserves a finite measure.
 ## References
@@ -30,12 +33,12 @@ namespace TauCeti
 
 variable {X : Type*} {T : X → X} {s : Set X}
 
-/-- The grid depth is zero off `s` and `(positiveReturnTime T s x).toNat + 1` on `s`.
-It is one on `s` when there is no return. -/
+/-- The grid depth is zero off {lean}`s` and {forward_lean}`(positiveReturnTime T s x).toNat + 1` on
+{lean}`s`. It is one on {lean}`s` when there is no return. -/
 noncomputable def returnDepth (T : X → X) (s : Set X) : X → ℕ :=
   s.indicator fun x ↦ (TauCeti.positiveReturnTime T s x).toNat + 1
 
-/-- The depth equals one plus the integer return time on `s` and zero outside it. -/
+/-- The depth equals one plus the integer return time on {lean}`s` and zero outside it. -/
 theorem returnDepth_def (T : X → X) (s : Set X) :
     returnDepth T s = s.indicator fun x ↦ (TauCeti.positiveReturnTime T s x).toNat + 1 :=
   (rfl)
@@ -84,7 +87,7 @@ theorem exists_lt_returnDepth_of_frequently {B : Set X} {x : X}
   rw [returnDepth_eq_of_mem hmem]
   omega
 
-/-- The future visits to `s` determine the depth. -/
+/-- The future visits to {lean}`s` determine the depth. -/
 theorem returnDepth_eq_of_iff {x y : X} (h : ∀ n : ℕ, T^[n] x ∈ s ↔ T^[n] y ∈ s) :
     returnDepth T s x = returnDepth T s y := by
   have h0 : x ∈ s ↔ y ∈ s := h 0

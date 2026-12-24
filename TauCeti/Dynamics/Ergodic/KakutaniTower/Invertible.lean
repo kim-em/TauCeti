@@ -8,50 +8,60 @@ module
 public import TauCeti.Dynamics.Ergodic.IsomorphicModNull
 public import TauCeti.Dynamics.Ergodic.KakutaniTower.Induced
 public import TauCeti.Dynamics.Ergodic.Rokhlin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An invertible system is isomorphic to the tower over its induced map
 
-Let `T : X ≃ᵐ X` preserve a finite measure `μ` and let `A` be a measurable set whose forward
-saturation `⋃ n, T^[n] ⁻¹' A` has full measure, for instance a complete section
-(`MeasurableEquiv.IsCompleteSection`), or any set of positive measure when `T` is ergodic. The
-tower projection `(y, k) ↦ T^[k] y` from the Kakutani tower over the induced map
-`TauCeti.inducedMap T A`, with the return time as height, is a factor map onto `(X, T, μ)`
-(`TauCeti.isFactorMap_kakutaniTowerProjection`). For invertible `T` it is an isomorphism mod 0
-(`TauCeti.exists_isomorphismModNull_kakutaniTowerProjection`).
+Let a measurable equivalence $`T : X \to X` ({name}`MeasurableEquiv`) preserve a finite measure
+$`\mu` and let $`A` be a measurable set whose forward saturation {forward_lean}`⋃ n, T^[n] ⁻¹' A`
+has full measure, for instance a complete section ({name}`MeasurableEquiv.IsCompleteSection`), or
+any set of positive measure when $`T` is ergodic. The tower projection $`(y, k) \mapsto T^k y` from
+the Kakutani tower over the induced map {forward_lean}`TauCeti.inducedMap T A`, with the return time
+as height, is a factor map onto $`(X, T, \mu)`
+({name}`TauCeti.isFactorMap_kakutaniTowerProjection`). For invertible $`T` it is an isomorphism mod
+0 ({forward}`TauCeti.exists_isomorphismModNull_kakutaniTowerProjection`).
 
-The inverse is the tower section `TauCeti.kakutaniTowerSection T A`, which sends `x` to
-`(T.symm^[k] x, k)` where `k` is the backward hitting time of `A`
-(`TauCeti.backwardHittingTime T A`), the number of steps since the backward orbit of `x` last
-visited `A`. The projection undoes the section at every point, and the section undoes the
-projection at every point `(y, k)` of the tower with `y ∈ A` and `k` less than the return time of
-`y`: there `T.symm^[j] (T^[k] y) = T^[k - j] y` misses `A` for `j < k`, since `y` has not returned
-to `A` yet. This uses only injectivity of `T`.
+The inverse is the tower section {forward}`TauCeti.kakutaniTowerSection` of $`T` and $`A`, which
+sends $`x` to $`((T^{-1})^{k}(x), k)` where $`k` is the backward hitting time of $`A`
+({forward_lean}`TauCeti.backwardHittingTime T A`), the number of steps since the backward orbit of
+$`x` last visited $`A`. The projection undoes the section at every point, and the section undoes the
+projection at every point $`(y, k)` of the tower with $`y \in A` and $`k` less than the return time
+of $`y`: there $`(T^{-1})^{j}(T^{k}(y)) = T^{k-j}(y)` misses $`A` for $`j < k`, since $`y` has not
+returned to $`A` yet. This uses only injectivity of $`T`.
 
 ## Main definitions
 
-* `TauCeti.backwardHittingTime T A`: the least `k ≥ 0` with `T.symm^[k] x ∈ A`, or `∞`.
-* `TauCeti.kakutaniTowerSection T A`: the inverse `x ↦ (T.symm^[k] x, k)` of the tower
-  projection, with `k` the backward hitting time.
+* {forward}`TauCeti.backwardHittingTime` of $`T` and $`A`: the least $`k \ge 0` with
+  $`(T^{-1})^{k}(x) \in A`, or $`\infty`.
+* {forward}`TauCeti.kakutaniTowerSection` of $`T` and $`A`: the inverse
+  $`x \mapsto ((T^{-1})^{k}(x), k)` of the tower projection, with $`k` the backward hitting time.
 
 ## Main results
 
-* `TauCeti.kakutaniTowerProjection_kakutaniTowerSection`: the projection undoes the section.
-* `TauCeti.kakutaniTowerSection_kakutaniTowerProjection`: the section undoes the projection on the
-  columns over `A`, below the return time.
-* `TauCeti.backwardHittingTime_eq_zero_iff`, `TauCeti.iterate_toNat_backwardHittingTime_mem` and
-  `TauCeti.fst_kakutaniTowerSection_mem`: where the backward hitting time and the section land.
-* `TauCeti.measurePreserving_kakutaniTowerSection`: the section sends `μ` to the tower measure.
-* `TauCeti.exists_isomorphismModNull_kakutaniTowerProjection`: the projection and the section are
-  the maps of an isomorphism mod 0 between the tower and `(X, T, μ)`.
-* `TauCeti.isIsomorphicModNull_kakutaniTower_of_isCompleteSection` and
-  `TauCeti.isIsomorphicModNull_kakutaniTower_of_ergodic`: the complete-section and ergodic cases.
+* {forward}`TauCeti.kakutaniTowerProjection_kakutaniTowerSection`: the projection undoes the
+  section.
+* {forward}`TauCeti.kakutaniTowerSection_kakutaniTowerProjection`: the section undoes the projection
+  on the columns over $`A`, below the return time.
+* {forward}`TauCeti.backwardHittingTime_eq_zero_iff`,
+  {forward}`TauCeti.iterate_toNat_backwardHittingTime_mem` and
+  {forward}`TauCeti.fst_kakutaniTowerSection_mem`: where the backward hitting time and the section
+  land.
+* {forward}`TauCeti.measurePreserving_kakutaniTowerSection`: the section sends $`\mu` to the tower
+  measure.
+* {forward}`TauCeti.exists_isomorphismModNull_kakutaniTowerProjection`: the projection and the
+  section are the maps of an isomorphism mod 0 between the tower and $`(X, T, \mu)`.
+* {forward}`TauCeti.isIsomorphicModNull_kakutaniTower_of_isCompleteSection` and
+  {forward}`TauCeti.isIsomorphicModNull_kakutaniTower_of_ergodic`: the complete-section and ergodic
+  cases.
 
 ## References
 
-* S. Kakutani, *Induced measure preserving transformations*, Proc. Imp. Acad. Tokyo 19 (1943),
+* S. Kakutani, _Induced measure preserving transformations_, Proc. Imp. Acad. Tokyo 19 (1943),
   635–641.
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), the sections on
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), the sections on
   induced transformations and Kakutani skyscrapers.
 -/
 
@@ -64,8 +74,9 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {T : X ≃ᵐ X} {A : Set X}
 
-/-- The backward hitting time of `A` under `T`: the least `k ≥ 0` with `T.symm^[k] x ∈ A`, and
-`∞` if there is none. It is Mathlib's hitting time of the backward orbit process. -/
+/-- The backward hitting time of {lean}`A` under {lean}`T`: the least $`k \ge 0` with
+$`(T^{-1})^{k}(x) \in A`, and $`\infty` if there is none. It is Mathlib's hitting time of the
+backward orbit process. -/
 noncomputable def backwardHittingTime (T : X ≃ᵐ X) (A : Set X) : X → ℕ∞ :=
   fun x ↦ Function.hittingAfter (fun n ↦ T.symm^[n] x) A 0
 
@@ -73,19 +84,21 @@ theorem backwardHittingTime_def (T : X ≃ᵐ X) (A : Set X) :
     backwardHittingTime T A = fun x ↦ Function.hittingAfter (fun n ↦ T.symm^[n] x) A 0 :=
   (rfl)
 
-/-- The backward hitting time is at most `k` when the backward orbit is in `A` at time `k`. -/
+/-- The backward hitting time is at most {lean}`k` when the backward orbit is in {lean}`A` at time
+{lean}`k`. -/
 theorem backwardHittingTime_le_of_mem {x : X} {k : ℕ} (hx : T.symm^[k] x ∈ A) :
     backwardHittingTime T A x ≤ k := by
   rw [backwardHittingTime_def]
   exact Function.hittingAfter_le_of_mem (Nat.zero_le k) hx
 
-/-- The backward hitting time is `∞` exactly when the backward orbit never visits `A`. -/
+/-- The backward hitting time is $`\infty` exactly when the backward orbit never visits {lean}`A`.
+-/
 theorem backwardHittingTime_eq_top_iff {x : X} :
     backwardHittingTime T A x = ⊤ ↔ ∀ k, T.symm^[k] x ∉ A := by
   rw [backwardHittingTime_def]
   exact Function.hittingAfter_eq_top_iff.trans <| forall_congr' fun k ↦ by simp
 
-/-- At a finite backward hitting time, the backward orbit is in `A`. -/
+/-- At a finite backward hitting time, the backward orbit is in {lean}`A`. -/
 theorem iterate_toNat_backwardHittingTime_mem {x : X} (h : backwardHittingTime T A x ≠ ⊤) :
     T.symm^[(backwardHittingTime T A x).toNat] x ∈ A := by
   have hmem : T.symm^[(backwardHittingTime T A x).untopA] x ∈ A :=
@@ -93,14 +106,14 @@ theorem iterate_toNat_backwardHittingTime_mem {x : X} (h : backwardHittingTime T
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 h
   simpa [← hn] using hmem
 
-/-- The backward hitting time is `0` exactly at the points of `A`. -/
+/-- The backward hitting time is $`0` exactly at the points of {lean}`A`. -/
 @[simp]
 theorem backwardHittingTime_eq_zero_iff {x : X} : backwardHittingTime T A x = 0 ↔ x ∈ A := by
   refine ⟨fun h ↦ ?_, fun hx ↦ by simpa using backwardHittingTime_le_of_mem (k := 0) hx⟩
   simpa [h] using iterate_toNat_backwardHittingTime_mem (T := T) (A := A) (x := x) (by simp [h])
 
-/-- The backward hitting time of `T^[k] y` is `k` when `y ∈ A` and `y` has not returned to `A` by
-time `k`. -/
+/-- The backward hitting time of $`T^k y` is {lean}`k` when $`y \in A` and {lean}`y` has not
+returned to {lean}`A` by time {lean}`k`. -/
 theorem backwardHittingTime_iterate {y : X} (hy : y ∈ A) {k : ℕ}
     (hk : (k : ℕ∞) < positiveReturnTime T A y) :
     backwardHittingTime T A (T^[k] y) = k := by
@@ -116,8 +129,9 @@ theorem measurable_backwardHittingTime (hA : MeasurableSet A) :
     Measurable (backwardHittingTime T A) :=
   measurable_hittingAfter_iterate T.symm.measurable hA 0
 
-/-- The section of the Kakutani tower over the induced map: `x` goes to `(T.symm^[k] x, k)`, where
-`k` is the backward hitting time of `A` (taken to be `0` where it is infinite). -/
+/-- The section of the Kakutani tower over the induced map: {lean}`x` goes to
+$`((T^{-1})^{k}(x), k)`, where $`k` is the backward hitting time of {lean}`A` (taken to be $`0`
+where it is infinite). -/
 noncomputable def kakutaniTowerSection (T : X ≃ᵐ X) (A : Set X) (x : X) : X × ℕ :=
   (T.symm^[(backwardHittingTime T A x).toNat] x, (backwardHittingTime T A x).toNat)
 
@@ -126,20 +140,20 @@ theorem kakutaniTowerSection_def (T : X ≃ᵐ X) (A : Set X) (x : X) :
       (T.symm^[(backwardHittingTime T A x).toNat] x, (backwardHittingTime T A x).toNat) :=
   (rfl)
 
-/-- Where the backward hitting time is finite, the section lands over a point of `A`. -/
+/-- Where the backward hitting time is finite, the section lands over a point of {lean}`A`. -/
 theorem fst_kakutaniTowerSection_mem {x : X} (h : backwardHittingTime T A x ≠ ⊤) :
     (kakutaniTowerSection T A x).1 ∈ A :=
   iterate_toNat_backwardHittingTime_mem h
 
-/-- **The projection undoes the section**, at every point. -/
+/-- *The projection undoes the section*, at every point. -/
 @[simp]
 theorem kakutaniTowerProjection_kakutaniTowerSection (x : X) :
     kakutaniTowerProjection T (kakutaniTowerSection T A x) = x := by
   rw [kakutaniTowerSection_def, kakutaniTowerProjection_mk]
   exact (LeftInverse.iterate (f := T.symm) T.apply_symm_apply _) x
 
-/-- **The section undoes the projection** at every point `(y, k)` with `y ∈ A` and `k` less than
-the return time of `y`. -/
+/-- *The section undoes the projection* at every point $`(y, k)` with $`y \in A` and $`k` less than
+the return time of $`y`. -/
 theorem kakutaniTowerSection_kakutaniTowerProjection {p : X × ℕ} (hp : p.1 ∈ A)
     (hk : (p.2 : ℕ∞) < positiveReturnTime T A p.1) :
     kakutaniTowerSection T A (kakutaniTowerProjection T p) = p := by
@@ -167,9 +181,9 @@ theorem kakutaniTowerSection_comp_kakutaniTowerProjection_ae_eq (hA : Measurable
   filter_upwards [ae_kakutaniTowerMeasure_mem_lt_positiveReturnTime T.measurable hA] with p hp
   exact kakutaniTowerSection_kakutaniTowerProjection hp.1 hp.2
 
-/-- **The section preserves the measure.** For a measure-preserving `T : X ≃ᵐ X` of a finite
-measure space and a measurable set `A` whose forward saturation has full measure, the section
-sends `μ` to the tower measure over the induced map. -/
+/-- *The section preserves the measure.* For a measure-preserving {lean}`T : X ≃ᵐ X` of a finite
+measure space and a measurable set {lean}`A` whose forward saturation has full measure, the section
+sends {lean}`μ` to the tower measure over the induced map. -/
 theorem measurePreserving_kakutaniTowerSection [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A) (hsat : μ (⋃ n, T^[n] ⁻¹' A) = μ univ) :
     MeasurePreserving (kakutaniTowerSection T A) μ
@@ -181,20 +195,20 @@ theorem measurePreserving_kakutaniTowerSection [IsFiniteMeasure μ]
   exact (Measure.map_congr (kakutaniTowerSection_comp_kakutaniTowerProjection_ae_eq hA)).trans
     Measure.map_id
 
-/-- For a measure-preserving `T : X ≃ᵐ X` of a finite measure space and a measurable set `A` whose
-forward saturation has full measure, the section sends almost every point into the tower over the
-induced map, with the return time as height. -/
+/-- For a measure-preserving {lean}`T : X ≃ᵐ X` of a finite measure space and a measurable set
+{lean}`A` whose forward saturation has full measure, the section sends almost every point into the
+tower over the induced map, with the return time as height. -/
 theorem ae_kakutaniTowerSection_mem_kakutaniTowerSet [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A) (hsat : μ (⋃ n, T^[n] ⁻¹' A) = μ univ) :
     ∀ᵐ x ∂μ, kakutaniTowerSection T A x ∈ kakutaniTowerSet (returnHeight T A) :=
   (measurePreserving_kakutaniTowerSection hT hA hsat).quasiMeasurePreserving.ae
     (ae_mem_kakutaniTowerSet _ (measurable_returnHeight T.measurable hA))
 
-/-- **The tower over the induced map is isomorphic to the system.** For a measure-preserving
-`T : X ≃ᵐ X` of a finite measure space and a measurable set `A` whose forward saturation has full
-measure, the tower projection `(y, k) ↦ T^[k] y` and the tower section are the maps of an
-isomorphism mod 0 from the Kakutani tower over the induced map on `(X, μ.restrict A)`, with the
-return time as height, to `(X, T, μ)`. -/
+/-- *The tower over the induced map is isomorphic to the system.* For a measure-preserving
+{lean}`T : X ≃ᵐ X` of a finite measure space and a measurable set {lean}`A` whose forward saturation
+has full measure, the tower projection $`(y, k) \mapsto T^k y` and the tower section are the maps of
+an isomorphism mod 0 from the Kakutani tower over the induced map on {lean}`(X, μ.restrict A)`, with
+the return time as height, to $`(X, T, \mu)`. -/
 theorem exists_isomorphismModNull_kakutaniTowerProjection [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A) (hsat : μ (⋃ n, T^[n] ⁻¹' A) = μ univ) :
     ∃ e : IsomorphismModNull (kakutaniTowerMap (inducedMap T A) (returnHeight T A))
@@ -214,9 +228,9 @@ theorem exists_isomorphismModNull_kakutaniTowerProjection [IsFiniteMeasure μ]
   exact ⟨e, he.trans (Mod0MeasureIso.ofMeasurePreserving_toFun _ _ _ _),
     he'.trans (Mod0MeasureIso.ofMeasurePreserving_invFun _ _ _ _)⟩
 
-/-- **Converse tower representation.** A measure-preserving `T : X ≃ᵐ X` of a finite measure
+/-- *Converse tower representation.* A measure-preserving {lean}`T : X ≃ᵐ X` of a finite measure
 space is isomorphic mod 0 to the Kakutani tower over its induced map on a measurable complete
-section `A`, with base measure `μ.restrict A` and the return time as height. -/
+section {lean}`A`, with base measure {lean}`μ.restrict A` and the return time as height. -/
 theorem isIsomorphicModNull_kakutaniTower_of_isCompleteSection [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A) (hcs : T.IsCompleteSection μ A) :
     IsIsomorphicModNull (kakutaniTowerMap (inducedMap T A) (returnHeight T A))
@@ -226,9 +240,9 @@ theorem isIsomorphicModNull_kakutaniTower_of_isCompleteSection [IsFiniteMeasure 
       hA.nullMeasurableSet hcs)
   e.isIsomorphicModNull
 
-/-- **Converse tower representation, ergodic case.** An ergodic `T : X ≃ᵐ X` of a finite measure
-space is isomorphic mod 0 to the Kakutani tower over its induced map on any measurable set `A` of
-positive measure, with base measure `μ.restrict A` and the return time as height. -/
+/-- *Converse tower representation, ergodic case.* An ergodic {lean}`T : X ≃ᵐ X` of a finite measure
+space is isomorphic mod 0 to the Kakutani tower over its induced map on any measurable set {lean}`A`
+of positive measure, with base measure {lean}`μ.restrict A` and the return time as height. -/
 theorem isIsomorphicModNull_kakutaniTower_of_ergodic [IsFiniteMeasure μ] (hT : Ergodic T μ)
     (hA : MeasurableSet A) (hμA : μ A ≠ 0) :
     IsIsomorphicModNull (kakutaniTowerMap (inducedMap T A) (returnHeight T A))

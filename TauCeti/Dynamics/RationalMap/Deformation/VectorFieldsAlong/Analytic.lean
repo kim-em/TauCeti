@@ -17,44 +17,48 @@ import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Complex.RemovableSingularity
 import TauCeti.FieldTheory.RatFunc.NumDenom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic vector fields along a rational map, as functions
 
-The space `T_f = {N / Q² : deg N ≤ 2 d}` of holomorphic vector fields along a rational function
-`f = P / Q` (`RatFunc.vectorFieldsAlong`) is defined algebraically. This file connects it with the
-analytic objects it describes.
+The space $`T_f = \{N / Q^2 : \deg N \le 2 d\}` of holomorphic vector fields along a rational
+function $`f = P / Q` ({name}`RatFunc.vectorFieldsAlong`) is defined algebraically. This file
+connects it with the analytic objects it describes.
 
-* **Families.** If `P_t` and `Q_t` are polynomials of degree at most `d = deg f` whose
-  coefficients are differentiable in `t`, with `P_{t₀} = P` and `Q_{t₀} = Q`, then
-  `t ↦ P_t(z) / Q_t(z)` has derivative `W(z)` at `t₀` for an element `W ∈ T_f`, namely
-  `W = (P' Q - P Q') / Q²`, where `P'` and `Q'` are the polynomials whose coefficients are the
-  derivatives at `t₀` of those of `P_t` and `Q_t`; and every element of `T_f` is the derivative
-  at `t = 0` of a family `(P + t a) / (Q + t b)` with `deg a ≤ d` and `deg b ≤ d`.
-* **Characterization.** Over `ℂ`, a function `w` holomorphic on `ℂ ∖ f⁻¹(∞)` is the restriction
-  of an element of `T_f` if and only if `w = O(f²)` near each pole of `f` in `ℂ`, and, near `∞`,
-  `w = O(1)` when `f(∞) ≠ ∞` (that is, `deg P ≤ deg Q`) and `w = O(f²)` when `f(∞) = ∞`. These
-  are the conditions for `z ↦ w(z) ∂/∂ζ` at `ζ = f(z)` to be a holomorphic section of the
-  pullback by `f` of the tangent bundle of the Riemann sphere, read in the chart `1 / ζ` at `∞` of
-  the target.
+* *Families.* If $`P_t` and $`Q_t` are polynomials of degree at most $`d = \deg f` whose
+  coefficients are differentiable in $`t`, with $`P_{t_0} = P` and $`Q_{t_0} = Q`, then
+  $`t \mapsto P_t(z) / Q_t(z)` has derivative $`W(z)` at $`t_0` for an element $`W \in T_f`, namely
+  $`W = (P' Q - P Q') / Q^2`, where $`P'` and $`Q'` are the polynomials whose coefficients are the
+  derivatives at $`t_0` of those of $`P_t` and $`Q_t`; and every element of $`T_f` is the derivative
+  at $`t = 0` of a family $`(P + t a) / (Q + t b)` with $`\deg a \le d` and $`\deg b \le d`.
+* *Characterization.* Over $`\mathbb{C}`, a function $`w` holomorphic on
+  $`\mathbb{C} \setminus f^{-1}(\infty)` is the restriction of an element of $`T_f` if and only if
+  $`w = O(f^2)` near each pole of $`f` in $`\mathbb{C}`, and, near $`\infty`, $`w = O(1)` when
+  $`f(\infty) \ne \infty` (that is, $`\deg P \le \deg Q`) and $`w = O(f^2)` when
+  $`f(\infty) = \infty`. These are the conditions for $`z \mapsto w(z) \partial/\partial\zeta` at
+  $`\zeta = f(z)` to be a holomorphic section of the pullback by $`f` of the tangent bundle of the
+  Riemann sphere, read in the chart $`1 / \zeta` at $`\infty` of the target.
 
-The characterization is how holomorphy of a vector field along `f` is recognized: given such a
-`w`, the function `Q² w` has removable singularities at the poles of `f` and grows at most like
-`|z| ^ (2 d)`, so it is a polynomial of degree at most `2 d` by Liouville's theorem
-(`Differentiable.exists_eq_polynomial_eval_of_isBigO_pow`).
+The characterization is how holomorphy of a vector field along $`f` is recognized: given such a
+$`w`, the function $`Q^2 w` has removable singularities at the poles of $`f` and grows at most like
+$`|z|^{2 d}`, so it is a polynomial of degree at most $`2 d` by Liouville's theorem
+({name}`Differentiable.exists_eq_polynomial_eval_of_isBigO_pow`).
 
 ## Main results
 
-* `RatFunc.exists_mem_vectorFieldsAlong_forall_hasDerivAt`: the derivative of a family of rational
-  functions of degree at most `d` is an element of `T_f`.
-* `RatFunc.exists_forall_hasDerivAt_of_mem_vectorFieldsAlong`: every element of `T_f` is such a
-  derivative.
-* `RatFunc.exists_mem_vectorFieldsAlong_eq_eval_iff`: the characterization of the functions on
-  `ℂ ∖ f⁻¹(∞)` that are restrictions of elements of `T_f`.
+* {forward}`RatFunc.exists_mem_vectorFieldsAlong_forall_hasDerivAt`: the derivative of a family of
+  rational functions of degree at most $`d` is an element of $`T_f`.
+* {forward}`RatFunc.exists_forall_hasDerivAt_of_mem_vectorFieldsAlong`: every element of $`T_f` is
+  such a derivative.
+* {forward}`RatFunc.exists_mem_vectorFieldsAlong_eq_eval_iff`: the characterization of the functions
+  on $`\mathbb{C} \setminus f^{-1}(\infty)` that are restrictions of elements of $`T_f`.
 
 ## References
 
-* C. T. McMullen, *Riemann Surfaces, Dynamics and Geometry*, course notes, Harvard University,
+* C. T. McMullen, _Riemann Surfaces, Dynamics and Geometry_, course notes, Harvard University,
   §5.10.
 -/
 
@@ -69,18 +73,19 @@ section Families
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- Where `Q` does not vanish, the fraction `N / Q²` evaluates to `N(z) / Q(z)²`. -/
+/-- Where {lean}`Q` does not vanish, the fraction $`N / Q^2` evaluates to $`N(z) / Q(z)^2`. -/
 private theorem eval_algebraMap_div_sq {N Q : 𝕜[X]} {z : 𝕜} (hz : Q.eval z ≠ 0) :
     (algebraMap 𝕜[X] (RatFunc 𝕜) N / algebraMap 𝕜[X] (RatFunc 𝕜) (Q ^ 2)).eval (RingHom.id 𝕜) z =
       N.eval z / Q.eval z ^ 2 := by
   rw [RingHom.eval_algebraMap_div_algebraMap _ (by simpa [eval₂_id] using hz)]
   simp [eval₂_id]
 
-/-- **Families of rational maps.** Let `p s` and `q s` be polynomials of degree at most
-`d = max (deg (p t)) (deg (q t))` for `s` near `t`, whose coefficients have derivatives at `t`
-given by the coefficients of `p'` and `q'`, with `p t` and `q t` coprime and `q t ≠ 0`. Then the
-derivative at `t` of `s ↦ (p s)(z) / (q s)(z)` is the value at `z` of an element of `T_f` for
-`f = p t / q t`, namely of `(p' (q t) - (p t) q') / (q t)²`. -/
+/-- *Families of rational maps.* Let $`p(s)` and $`q(s)` be polynomials of degree at most
+$`d = \max(\deg(p(t)), \deg(q(t)))` for $`s` near {lean}`t`, whose coefficients have derivatives at
+{lean}`t` given by the coefficients of {lean}`p'` and {lean}`q'`, with {lean}`p t` and {lean}`q t`
+coprime and {lean}`q t ≠ 0`. Then the derivative at {lean}`t` of $`s \mapsto (p s)(z) / (q s)(z)` is
+the value at $`z` of an element of $`T_f` for $`f = p(t) / q(t)`, namely of
+$`(p' (q t) - (p t) q') / (q t)^2`. -/
 theorem exists_mem_vectorFieldsAlong_forall_hasDerivAt {p q : 𝕜 → 𝕜[X]} {p' q' : 𝕜[X]} {t : 𝕜}
     (hpq : IsCoprime (p t) (q t)) (hq₀ : q t ≠ 0)
     (hpd : ∀ᶠ s in 𝓝 t, (p s).natDegree ≤ max (p t).natDegree (q t).natDegree)
@@ -99,9 +104,9 @@ theorem exists_mem_vectorFieldsAlong_forall_hasDerivAt {p q : 𝕜 → 𝕜[X]} 
     (hasDerivAt_eval_of_hasDerivAt_coeff hqd hq z) hz using 1
   simp
 
-/-- **Every vector field along `f` is the derivative of a family.** For `f = P / Q` with `P` and
-`Q` coprime and `Q ≠ 0`, every `W ∈ T_f` is the derivative at `t = 0` of the family
-`(P + t a) / (Q + t b)` for some `a` and `b` of degree at most `max (deg P) (deg Q)`. -/
+/-- *Every vector field along $`f` is the derivative of a family.* For $`f = P / Q` with {lean}`P`
+and {lean}`Q` coprime and $`Q \ne 0`, every $`W \in T_f` is the derivative at $`t = 0` of the family
+$`(P + t a) / (Q + t b)` for some $`a` and $`b` of degree at most $`\max(\deg P, \deg Q)`. -/
 theorem exists_forall_hasDerivAt_of_mem_vectorFieldsAlong {P Q : 𝕜[X]} (hPQ : IsCoprime P Q)
     (hQ : Q ≠ 0) {W : RatFunc 𝕜}
     (hW : W ∈ (algebraMap 𝕜[X] (RatFunc 𝕜) P / algebraMap 𝕜[X] (RatFunc 𝕜) Q).vectorFieldsAlong) :
@@ -124,7 +129,7 @@ section Characterization
 
 variable {P Q : ℂ[X]}
 
-/-- The restriction of an element `N / Q²` of `T_f` satisfies the growth conditions. -/
+/-- The restriction of an element $`N / Q^2` of $`T_f` satisfies the growth conditions. -/
 private theorem isBigO_of_eqOn_div {N : ℂ[X]} (hPQ : IsCoprime P Q) (hQ : Q ≠ 0)
     (hN : N.natDegree ≤ 2 * max P.natDegree Q.natDegree) {w : ℂ → ℂ}
     (hw : ∀ z, Q.eval z ≠ 0 → w z = N.eval z / Q.eval z ^ 2) :
@@ -172,8 +177,8 @@ private theorem isBigO_of_eqOn_div {N : ℂ[X]} (hPQ : IsCoprime P Q) (hQ : Q �
     simp only [eval_pow]
     exact (hsplit z hPz hQz).symm
 
-/-- A function holomorphic off the poles of `f` satisfying the growth conditions is
-`N / Q²` there, for a polynomial `N` of degree at most `2 d`. -/
+/-- A function holomorphic off the poles of $`f` satisfying the growth conditions is
+$`N / Q^2` there, for a polynomial $`N` of degree at most $`2 d`. -/
 private theorem exists_eqOn_div_of_isBigO (hQ : Q ≠ 0) {w : ℂ → ℂ}
     (hw : DifferentiableOn ℂ w {z | Q.eval z ≠ 0})
     (hpole : ∀ z₀, Q.eval z₀ = 0 → w =O[𝓝[≠] z₀] fun z ↦ (P.eval z / Q.eval z) ^ 2)
@@ -224,11 +229,12 @@ private theorem exists_eqOn_div_of_isBigO (hQ : Q ≠ 0) {w : ℂ → ℂ}
   rw [← congrFun hGN z, hGM z hz]
   field_simp
 
-/-- **Characterization of the holomorphic vector fields along `f`.** Let `f = P / Q` with `P` and
-`Q` coprime and `Q ≠ 0`. A function `w` holomorphic on `ℂ ∖ f⁻¹(∞) = {z | Q(z) ≠ 0}` is the
-restriction of an element of `T_f` if and only if `w = O(f²)` near each pole of `f` in `ℂ`, and,
-near `∞`, `w = O(1)` when `deg P ≤ deg Q` (that is, `f(∞) ≠ ∞`) and `w = O(f²)` when
-`deg Q < deg P` (that is, `f(∞) = ∞`). -/
+/-- *Characterization of the holomorphic vector fields along $`f`.* Let $`f = P / Q` with {lean}`P`
+and {lean}`Q` coprime and $`Q \ne 0`. A function {lean}`w` holomorphic on
+$`\mathbb{C} \setminus f^{-1}(\infty) = \{z \mid Q(z) \ne 0\}` is the restriction of an element of
+$`T_f` if and only if $`w = O(f^2)` near each pole of $`f` in $`\mathbb{C}`, and, near $`\infty`,
+$`w = O(1)` when $`\deg P \le \deg Q` (that is, $`f(\infty) \ne \infty`) and $`w = O(f^2)` when
+$`\deg Q < \deg P` (that is, $`f(\infty) = \infty`). -/
 theorem exists_mem_vectorFieldsAlong_eq_eval_iff (hPQ : IsCoprime P Q) (hQ : Q ≠ 0) {w : ℂ → ℂ}
     (hw : DifferentiableOn ℂ w {z | Q.eval z ≠ 0}) :
     (∃ W ∈ (algebraMap ℂ[X] (RatFunc ℂ) P / algebraMap ℂ[X] (RatFunc ℂ) Q).vectorFieldsAlong,

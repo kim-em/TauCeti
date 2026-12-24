@@ -24,76 +24,86 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Dynamics.Rotation.Orbit
 import TauCeti.Order.Filter.Extr
 import TauCeti.Topology.Circle.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circular billiard table
 
-The circle of radius `R > 0` about the origin of `ℂ`, parametrized counterclockwise by arclength,
-`χ(s) = R e^{i s / R}` with length `L = 2 π R`, is a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable.circle`). Its dynamics is explicit, and this file computes it
-as a test of the general billiard API of `TauCeti.Dynamics.Billiard.NextCollision`,
-`TauCeti.Dynamics.Billiard.Inverse`, `TauCeti.Dynamics.Billiard.PeriodicPolygon` and
-`TauCeti.Dynamics.Billiard.RotationNumber`.
+The circle of radius $`R > 0` about the origin of $`\mathbb{C}`, parametrized counterclockwise by
+arclength, $`\chi(s) = R e^{i s / R}` with length $`L = 2 \pi R`, is a strictly convex billiard
+table ({forward}`TauCeti.StrictConvexBilliardTable.circle`). Its dynamics is explicit, and this file
+computes it as a test of the general billiard API of
+{module}`TauCeti.Dynamics.Billiard.NextCollision`, {module}`TauCeti.Dynamics.Billiard.Inverse`,
+{module}`TauCeti.Dynamics.Billiard.PeriodicPolygon` and
+{module}`TauCeti.Dynamics.Billiard.RotationNumber`.
 
-* **The billiard map.** A ball leaving `χ(s)` with tangential component `v = cos α`, `0 < α < π`,
-  travels along the chord subtending the arc `2 α` and leaves the next collision point with the same
-  tangential component, so the billiard map on `AddCircle L × (-1, 1)` is the rotation
-  `β(s, v) = (s + 2 R arccos v mod L, v)`
-  (`TauCeti.StrictConvexBilliardTable.billiardMap_circle_coe`).
-* **Rotation numbers.** The constant graphs `v = cos α` are invariant graphs of the billiard map
-  (`TauCeti.StrictConvexBilliardTable.isInvariantGraph_circle`) with rotation number `α / π`
-  (`TauCeti.StrictConvexBilliardTable.rotationNumber_circle`). These are all its invariant graphs
-  (`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.exists_eq_const_circle`): along an invariant
-  graph through a level `c` with `arccos c / π` irrational, the level set of `c` contains a dense
-  orbit of the rotation by `2 R arccos c`, so the graph is constant; and a nonconstant graph would
-  pass through such a level. So the constant graphs foliate the open cylinder: every state lies on
-  exactly one invariant graph
-  (`TauCeti.StrictConvexBilliardTable.existsUnique_isInvariantGraph_circle`), and the rotation
-  number `c ↦ arccos c / π` is a homeomorphism from `(-1, 1)` onto `(0, 1)`
-  (`TauCeti.StrictConvexBilliardTable.circleRotationNumberHomeomorph`).
-* **The oriented-plane circle.** The table is the circular table
-  `Complex.orientation.circleBilliardTable 0 1 R` of `TauCeti.Dynamics.Billiard.Circle.Basic`
-  (`TauCeti.StrictConvexBilliardTable.circle_eq_circleBilliardTable`), so the formulas stated there
-  in every oriented Euclidean plane apply to it.
-* **Periodic states.** A state returns after `n` bounces exactly when `n arccos v` is a multiple of
-  `π` (`TauCeti.StrictConvexBilliardTable.isPeriodicPt_billiardMap_circle_iff`), so the periodic
-  states are those whose angle `arccos v` is a rational multiple of `π`
-  (`TauCeti.StrictConvexBilliardTable.exists_isPeriodicPt_billiardMap_circle_iff`).
-* **The chord length is a primitive.** The chord of the state `(s, v)` has length
-  `ℓ = 2 R √(1 - v ^ 2)`, and on the strip `ℝ × (-1, 1)` the next-collision map `B = (t, w)`
-  satisfies `B^* λ - λ = dℓ` for the Liouville form `λ = v ds`, that is `dℓ = w dt - v ds`
-  (`TauCeti.StrictConvexBilliardTable.hasFDerivAt_norm_circle_nextParam_sub`).
-* **The reflection law.** The unit vector along the chord from `χ(a)` to `χ(b)` makes the same
-  angle `(b - a) / 2 R` with the tangents at both ends
-  (`TauCeti.StrictConvexBilliardTable.inner_circle_chord_deriv_left`,
-  `TauCeti.StrictConvexBilliardTable.inner_circle_chord_deriv_right`). For the equilateral
-  triangle both sides of the equal-angle law are `1 / 2` at every vertex
-  (`TauCeti.StrictConvexBilliardTable.inner_circle_equilateral`), while for the triangle with
-  vertices at the angles `0`, `π / 2` and `π` they are `0` and `1 / √2` at the vertex at angle `0`
-  (`TauCeti.StrictConvexBilliardTable.inner_circle_right_triangle`).
-* **Maximal inscribed polygons.** By the bounds of `TauCeti.Dynamics.Billiard.PeriodicPolygon`,
-  an `N`-gon inscribed in a closed ball of radius `R` has perimeter at most `2 N R`; in a strictly
-  convex space, one inscribed in the boundary sphere has perimeter `2 N R` exactly when each side
-  is a diameter (`TauCeti.inscribedPerimeter_eq_iff_of_forall_norm_eq`). So for even `N` the
-  perimeter maximizers in the circle, which give periodic billiard trajectories by
-  `TauCeti.exists_billiard_periodic_reflection`, are the doubled diameters
-  (`TauCeti.StrictConvexBilliardTable.isMaxOn_inscribedPerimeter_circle_iff_of_even`), of least
-  period two
-  (`TauCeti.StrictConvexBilliardTable.circle_apply_add_one_add_one_of_isMaxOn_inscribedPerimeter`
-  with `TauCeti.apply_add_one_ne_of_isMaxOn_inscribedPerimeter`); for `N = 4`
-  the inscribed square is not one of them
-  (`TauCeti.StrictConvexBilliardTable.not_isMaxOn_inscribedPerimeter_circle_square`). A triangle
-  inscribed in a closed ball of radius `R` of an inner product space has perimeter at most
-  `3 √3 R`; one inscribed in its boundary sphere has perimeter `3 √3 R` exactly when its centroid
-  is the centre (`TauCeti.inscribedPerimeter_eq_three_mul_sqrt_three_iff`), so the maximal
-  triangles in the circle are the equilateral ones
-  (`TauCeti.StrictConvexBilliardTable.isMaxOn_inscribedPerimeter_circle_iff_add_add_eq_zero`).
+* *The billiard map.* A ball leaving $`\chi(s)` with tangential component $`v = \cos \alpha`,
+  $`0 < \alpha < \pi`, travels along the chord subtending the arc $`2 \alpha` and leaves the next
+  collision point with the same tangential component, so the billiard map on {name}`AddCircle` $`L`
+  times $`(-1, 1)` is the rotation $`\beta(s, v) = (s + 2 R \operatorname{arccos}(v) \bmod L, v)`
+  ({forward}`TauCeti.StrictConvexBilliardTable.billiardMap_circle_coe`).
+* *Rotation numbers.* The constant graphs $`v = \cos \alpha` are invariant graphs of the billiard
+  map ({forward}`TauCeti.StrictConvexBilliardTable.isInvariantGraph_circle`) with rotation number
+  $`\alpha / \pi` ({forward}`TauCeti.StrictConvexBilliardTable.rotationNumber_circle`). These are
+  all its invariant graphs
+  ({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.exists_eq_const_circle`): along an
+  invariant graph through a level $`c` with $`\operatorname{arccos}(c) / \pi` irrational, the level
+  set of $`c` contains a dense orbit of the rotation by $`2 R \operatorname{arccos}(c)`, so the
+  graph is constant; and a nonconstant graph would pass through such a level. So the constant graphs
+  foliate the open cylinder: every state lies on exactly one invariant graph
+  ({forward}`TauCeti.StrictConvexBilliardTable.existsUnique_isInvariantGraph_circle`), and the
+  rotation number $`c \mapsto \operatorname{arccos}(c) / \pi` is a homeomorphism from $`(-1, 1)`
+  onto $`(0, 1)` ({forward}`TauCeti.StrictConvexBilliardTable.circleRotationNumberHomeomorph`).
+* *The oriented-plane circle.* The table is the circular table
+  {name}`Orientation.circleBilliardTable` of {module}`TauCeti.Dynamics.Billiard.Circle.Basic`
+  for the orientation {name}`Complex.orientation`, with center $`0`, starting radial vector $`1`
+  and radius $`R`
+  ({forward}`TauCeti.StrictConvexBilliardTable.circle_eq_circleBilliardTable`), so the formulas
+  stated there in every oriented Euclidean plane apply to it.
+* *Periodic states.* A state returns after $`n` bounces exactly when $`n \operatorname{arccos}(v)`
+  is a multiple of $`\pi`
+  ({forward}`TauCeti.StrictConvexBilliardTable.isPeriodicPt_billiardMap_circle_iff`), so the
+  periodic states are those whose angle $`\operatorname{arccos}(v)` is a rational multiple of $`\pi`
+  ({forward}`TauCeti.StrictConvexBilliardTable.exists_isPeriodicPt_billiardMap_circle_iff`).
+* *The chord length is a primitive.* The chord of the state $`(s, v)` has length
+  $`\mathcal{l} = 2 R \sqrt{1 - v^2}`, and on the strip $`\mathbb{R} \times (-1, 1)` the
+  next-collision map $`B = (t, w)` satisfies $`B^* \lambda - \lambda = d\ell` for the Liouville form
+  $`\lambda = v \, ds`, that is $`d\ell = w \, dt - v \, ds`
+  ({forward}`TauCeti.StrictConvexBilliardTable.hasFDerivAt_norm_circle_nextParam_sub`).
+* *The reflection law.* The unit vector along the chord from $`\chi(a)` to $`\chi(b)` makes the same
+  angle $`(b - a) / 2 R` with the tangents at both ends
+  ({forward}`TauCeti.StrictConvexBilliardTable.inner_circle_chord_deriv_left`,
+  {forward}`TauCeti.StrictConvexBilliardTable.inner_circle_chord_deriv_right`). For the equilateral
+  triangle both sides of the equal-angle law are $`1 / 2` at every vertex
+  ({forward}`TauCeti.StrictConvexBilliardTable.inner_circle_equilateral`), while for the triangle
+  with vertices at the angles $`0`, $`\pi / 2` and $`\pi` they are $`0` and $`1 / \sqrt{2}` at the
+  vertex at angle $`0` ({forward}`TauCeti.StrictConvexBilliardTable.inner_circle_right_triangle`).
+* *Maximal inscribed polygons.* By the bounds of
+  {module}`TauCeti.Dynamics.Billiard.PeriodicPolygon`, an $`N`-gon inscribed in a closed ball of
+  radius $`R` has perimeter at most $`2 N R`; in a strictly convex space, one inscribed in the
+  boundary sphere has perimeter $`2 N R` exactly when each side is a diameter
+  ({name}`TauCeti.inscribedPerimeter_eq_iff_of_forall_norm_eq`). So for even $`N` the perimeter
+  maximizers in the circle, which give periodic billiard trajectories by
+  {name}`TauCeti.exists_billiard_periodic_reflection`, are the doubled diameters
+  ({forward}`TauCeti.StrictConvexBilliardTable.isMaxOn_inscribedPerimeter_circle_iff_of_even`), of
+  least period two
+  ({forward}`TauCeti.StrictConvexBilliardTable.circle_apply_add_one_add_one_of_isMaxOn_inscribedPerimeter`
+  with {name}`TauCeti.apply_add_one_ne_of_isMaxOn_inscribedPerimeter`); for $`N = 4` the inscribed
+  square is not one of them
+  ({forward}`TauCeti.StrictConvexBilliardTable.not_isMaxOn_inscribedPerimeter_circle_square`). A
+  triangle inscribed in a closed ball of radius $`R` of an inner product space has perimeter at most
+  $`3 \sqrt{3} R`; one inscribed in its boundary sphere has perimeter $`3 \sqrt{3} R` exactly when
+  its centroid is the centre ({name}`TauCeti.inscribedPerimeter_eq_three_mul_sqrt_three_iff`), so
+  the maximal triangles in the circle are the equilateral ones
+  ({forward}`TauCeti.StrictConvexBilliardTable.isMaxOn_inscribedPerimeter_circle_iff_add_add_eq_zero`).
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2 (the billiard map of a convex table and its generating function).
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapters 2 and 3 (the circular billiard).
 -/
 
@@ -140,9 +150,9 @@ private theorem areaForm_circleMap_mul_I (a b : ℝ) :
     mul_im, I_re, I_im, map_mul, conj_I, neg_re, neg_im, sub_div, Real.sin_sub]
   ring
 
-/-- The **circle billiard table** of radius `R > 0`: the circle of radius `R` centred at the origin
-of `ℂ`, parametrized counterclockwise by arclength, `χ(s) = R e^{i s / R}`, with length
-`L = 2 π R`. -/
+/-- The *circle billiard table* of radius $`R > 0`: the circle of radius {lean}`R` centred at the
+origin of $`\mathbb{C}`, parametrized counterclockwise by arclength, $`\chi(s) = R e^{i s / R}`,
+with length $`L = 2 \pi R`. -/
 def circle : StrictConvexBilliardTable Complex.orientation where
   toFun s := circleMap 0 R (s / R)
   period := 2 * π * R
@@ -179,75 +189,79 @@ theorem circle_apply (s : ℝ) : circle hR s = circleMap 0 R (s / R) :=
 theorem period_circle : (circle hR).period = 2 * π * R :=
   (rfl)
 
-/-- The circle billiard table of radius `R` is the circular table
-`Complex.orientation.circleBilliardTable 0 1 R` of center `0` starting at `R`, so the
-next-collision and quotient billiard formulas of `TauCeti.Dynamics.Billiard.Circle.Basic`, stated
-in every oriented Euclidean plane, apply to it. -/
+/-- The circle billiard table of radius {lean}`R` is the circular table
+{lean}`Complex.orientation.circleBilliardTable 0 1 R` of center $`0` starting at {lean}`R`, so the
+next-collision and quotient billiard formulas of {module}`TauCeti.Dynamics.Billiard.Circle.Basic`,
+stated in every oriented Euclidean plane, apply to it. -/
 theorem circle_eq_circleBilliardTable :
     circle hR = Complex.orientation.circleBilliardTable 0 1 R (by simp) hR := by
   refine StrictConvexBilliardTable.ext (funext fun s => ?_) ?_
   · rw [circle_apply, Orientation.coe_circleBilliardTable, Complex.orientation_circleCurve_one]
   · rw [period_circle, Orientation.circleBilliardTable_period]
 
-/-- The parametrization `s ↦ R e^{i s / R}` of the circular table is smooth. -/
+/-- The parametrization $`s \mapsto R e^{i s / R}` of the circular table is smooth. -/
 theorem contDiff_circle {n : WithTop ℕ∞} : ContDiff ℝ n (circle hR) := by
   convert (contDiff_circleMap 0 R).comp (contDiff_id.div_const R) using 1
   funext s
   exact circle_apply s
 
-/-- The unit tangent of the circle table at `χ(s)` is `i e^{i s / R}`. -/
+/-- The unit tangent of the circle table at $`\chi(s)` is $`i e^{i s / R}`. -/
 @[simp]
 theorem deriv_circle (s : ℝ) : deriv (circle hR) s = circleMap 0 1 (s / R) * I :=
   (hasDerivAt_circleMap_div 0 hR.ne' s).deriv
 
-/-- The tangential component of a chord of the circle at a vertex `χ(c)`. -/
+/-- The tangential component of a chord of the circle at a vertex $`\chi(c)`. -/
 theorem inner_circle_sub_deriv (a b c : ℝ) :
     ⟪circle hR b - circle hR a, deriv (circle hR) c⟫ =
       R * (Real.sin ((b - c) / R) - Real.sin ((a - c) / R)) := by
   rw [deriv_circle]
   exact inner_circleMap_sub a b c
 
-/-- The normal component of a chord of the circle at a vertex `χ(c)`. -/
+/-- The normal component of a chord of the circle at a vertex $`\chi(c)`. -/
 theorem areaForm_deriv_circle_sub (a b c : ℝ) :
     Complex.orientation.areaForm (deriv (circle hR) c) (circle hR b - circle hR a) =
       R * (Real.cos ((a - c) / R) - Real.cos ((b - c) / R)) := by
   rw [deriv_circle]
   exact areaForm_circleMap_sub a b c
 
-/-- The chord of the circle between `χ(a)` and `χ(b)` has length `2 R |sin((b - a) / 2 R)|`. -/
+/-- The chord of the circle between $`\chi(a)` and $`\chi(b)` has length
+$`2 R |\sin((b - a) / 2 R)|`.
+-/
 theorem norm_circle_sub (a b : ℝ) :
     ‖circle hR b - circle hR a‖ = 2 * R * |Real.sin ((b - a) / (2 * R))| := by
   rw [← dist_eq_norm, circle_apply, circle_apply, dist_circleMap_eq_two_mul_abs_sin, abs_of_pos hR]
   congr 3
   field_simp
 
-/-- The unit tangents at `χ(a)` and `χ(b)` make the angle `(b - a) / R`. -/
+/-- The unit tangents at $`\chi(a)` and $`\chi(b)` make the angle $`(b - a) / R`. -/
 theorem inner_deriv_circle (a b : ℝ) :
     ⟪deriv (circle hR) a, deriv (circle hR) b⟫ = Real.cos ((b - a) / R) := by
   rw [deriv_circle, deriv_circle]
   exact inner_circleMap_mul_I a b
 
-/-- The oriented angle from the unit tangent at `χ(a)` to that at `χ(b)` is `(b - a) / R`. -/
+/-- The oriented angle from the unit tangent at $`\chi(a)` to that at $`\chi(b)` is $`(b - a) / R`.
+-/
 theorem areaForm_deriv_circle (a b : ℝ) :
     Complex.orientation.areaForm (deriv (circle hR) a) (deriv (circle hR) b) =
       Real.sin ((b - a) / R) := by
   rw [deriv_circle, deriv_circle]
   exact areaForm_circleMap_mul_I a b
 
-/-- The circle table lies on the circle of radius `R` about the origin. -/
+/-- The circle table lies on the circle of radius {lean}`R` about the origin. -/
 theorem norm_circle (s : ℝ) : ‖circle hR s‖ = R := by
   rw [circle_apply, norm_circleMap_zero, abs_of_pos hR]
 
 /-! ### The billiard map of the circle -/
 
-/-- The chord leaving `χ(s)` at the angle `α` with the tangent subtends the arc `2 α`. -/
+/-- The chord leaving $`\chi(s)` at the angle {lean}`α` with the tangent subtends the arc
+$`2 \alpha`. -/
 private theorem add_two_mul_mul_sub_div (hR : R ≠ 0) (s α : ℝ) :
     (s + 2 * R * α - s) / R = 2 * α := by
   field_simp; ring
 
-/-- **The next collision on the circle.** A ball leaving `χ(s)` with tangential component
-`v = cos α`, `0 < α < π`, travels along a chord subtending the arc `2 α`, so the next collision
-parameter is `s + 2 R arccos v`. -/
+/-- *The next collision on the circle.* A ball leaving $`\chi(s)` with tangential component
+$`v = \cos \alpha`, $`0 < \alpha < \pi`, travels along a chord subtending the arc $`2 \alpha`, so
+the next collision parameter is {lean}`s + 2 * R * Real.arccos v`. -/
 theorem nextParam_circle {v : ℝ} (hv : v ∈ Ioo (-1) 1) (s : ℝ) :
     (circle hR).nextParam s v = s + 2 * R * Real.arccos v := by
   set α := Real.arccos v
@@ -264,7 +278,7 @@ theorem nextParam_circle {v : ℝ} (hv : v ∈ Ioo (-1) 1) (s : ℝ) :
   rw [← hsin, ← hcos]
   linear_combination (-2 * R * Real.cos α) * Real.sin_sq_add_cos_sq α
 
-/-- **The circle billiard preserves the tangential component**: every chord makes the same angle
+/-- *The circle billiard preserves the tangential component*: every chord makes the same angle
 with the circle at both of its ends. -/
 theorem nextTangential_circle {v : ℝ} (hv : v ∈ Ioo (-1) 1) (s : ℝ) :
     (circle hR).nextTangential s v = v := by
@@ -278,15 +292,17 @@ theorem nextTangential_circle {v : ℝ} (hv : v ∈ Ioo (-1) 1) (s : ℝ) :
   rw [← hsin, ← hcos]
   linear_combination (2 * Real.cos α) * Real.sin_sq_add_cos_sq α
 
-/-- **The billiard map of the circle** is the rotation `β(s, v) = (s + 2 R arccos v mod L, v)` of
-each circle of constant tangential component. -/
+/-- *The billiard map of the circle* is the rotation
+$`\beta(s, v) = (s + 2 R \operatorname{arccos}(v) \bmod L, v)` of each circle of constant tangential
+component. -/
 theorem billiardMap_circle_coe (s : ℝ) (v : Ioo (-1 : ℝ) 1) :
     (circle hR).billiardMap ((s : AddCircle (circle hR).period), v) =
       (((s + 2 * R * Real.arccos v : ℝ) : AddCircle (circle hR).period), v) := by
   rw [billiardMap_coe, Prod.mk.injEq]
   exact ⟨by rw [nextParam_circle v.property], Subtype.ext (nextTangential_circle v.property s)⟩
 
-/-- The `n`-th iterate of the circle billiard rotates by `n` times the arc `2 R arccos v`. -/
+/-- The {lean}`n`-th iterate of the circle billiard rotates by {lean}`n` times the arc
+{lean}`2 * R * Real.arccos v`. -/
 theorem iterate_billiardMap_circle_coe (n : ℕ) (s : ℝ) (v : Ioo (-1 : ℝ) 1) :
     (circle hR).billiardMap^[n] ((s : AddCircle (circle hR).period), v) =
       (((s + n * (2 * R * Real.arccos v) : ℝ) : AddCircle (circle hR).period), v) := by
@@ -298,9 +314,10 @@ theorem iterate_billiardMap_circle_coe (n : ℕ) (s : ℝ) (v : Ioo (-1 : ℝ) 1
     push_cast
     ring
 
-/-- **The periodicity criterion of the circle billiard.** A state `x = (θ, v)` returns after `n`
-bounces exactly when `n` times its angle `arccos v` with the boundary is a multiple of `π`, that is
-when the `n` chords together wind an integer number of times around the circle. -/
+/-- *The periodicity criterion of the circle billiard.* A state $`x = (\theta, v)` returns after
+{lean}`n` bounces exactly when {lean}`n` times its angle {forward_lean}`arccos v` with the boundary
+is a multiple of $`\pi`, that is when the {lean}`n` chords together wind an integer number of times
+around the circle. -/
 theorem isPeriodicPt_billiardMap_circle_iff {n : ℕ}
     {x : AddCircle (circle hR).period × Ioo (-1 : ℝ) 1} :
     IsPeriodicPt (circle hR).billiardMap n x ↔ ∃ k : ℤ, n * Real.arccos x.2 = k * π := by
@@ -315,8 +332,8 @@ theorem isPeriodicPt_billiardMap_circle_iff {n : ℕ}
     linarith
   · nlinarith
 
-/-- **Rational rotation numbers.** A state of the circle billiard is periodic exactly when its
-angle `arccos v` with the boundary is a rational multiple of `π`. -/
+/-- *Rational rotation numbers.* A state of the circle billiard is periodic exactly when its
+angle {forward_lean}`arccos v` with the boundary is a rational multiple of $`\pi`. -/
 theorem exists_isPeriodicPt_billiardMap_circle_iff
     {x : AddCircle (circle hR).period × Ioo (-1 : ℝ) 1} :
     (∃ n, 0 < n ∧ IsPeriodicPt (circle hR).billiardMap n x) ↔ ∃ q : ℚ, Real.arccos x.2 = q * π := by
@@ -336,7 +353,7 @@ theorem exists_isPeriodicPt_billiardMap_circle_iff
 
 /-! ### The chord length as a primitive -/
 
-/-- The chord from `χ(s)` to the next collision point has length `2 R √(1 - v ^ 2)`. -/
+/-- The chord from $`\chi(s)` to the next collision point has length $`2 R \sqrt{1 - v^2}`. -/
 theorem norm_circle_nextParam_sub {v : ℝ} (hv : v ∈ Ioo (-1) 1) (s : ℝ) :
     ‖circle hR ((circle hR).nextParam s v) - circle hR s‖ = 2 * R * √(1 - v ^ 2) := by
   rw [norm_circle_sub, nextParam_circle hv,
@@ -347,8 +364,9 @@ private theorem eventuallyEq_strip {f g : ℝ × ℝ → ℝ} {x : ℝ × ℝ} (
     (h : ∀ y : ℝ × ℝ, y.2 ∈ Ioo (-1) 1 → f y = g y) : f =ᶠ[nhds x] g :=
   Filter.eventuallyEq_of_mem ((isOpen_Ioo.preimage continuous_snd).mem_nhds hx) h
 
-/-- On the strip `ℝ × (-1, 1)`, the next collision parameter `t(s, v) = s + 2 R arccos v` of the
-circle has differential `dt = ds - 2 R / √(1 - v ^ 2) dv`. -/
+/-- On the strip $`\mathbb{R} \times (-1, 1)`, the next collision parameter
+$`t(s, v) = s + 2 R \operatorname{arccos}(v)` of the circle has differential
+$`dt = ds - 2 R / \sqrt{1 - v^2} dv`. -/
 theorem hasFDerivAt_nextParam_circle {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) :
     HasFDerivAt (fun y : ℝ × ℝ ↦ (circle hR).nextParam y.1 y.2)
       (ContinuousLinearMap.fst ℝ ℝ ℝ -
@@ -363,11 +381,12 @@ theorem hasFDerivAt_nextParam_circle {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) 
     ContinuousLinearMap.coe_snd', sub_apply, smul_eq_mul]
   ring
 
-/-- **The chord length is a primitive for the circle billiard.** On the strip `ℝ × (-1, 1)` with
-the Liouville form `λ = v ds`, the next-collision map `B(s, v) = (t, w)` satisfies
-`B^* λ - λ = dℓ`, where `ℓ(s, v) = ‖χ(t) - χ(s)‖` is the length of the chord: here
-`B^* λ = w dt`, with `dt` given by `hasFDerivAt_nextParam_circle`, and the identity is
-`dℓ = w dt - v ds`. -/
+/-- *The chord length is a primitive for the circle billiard.* On the strip
+$`\mathbb{R} \times (-1, 1)` with the Liouville form $`\lambda = v \, ds`, the next-collision map
+$`B(s, v) = (t, w)` satisfies $`B^* \lambda - \lambda = d\ell`, where
+$`\mathcal{l}(s, v) = \|\chi(t) - \chi(s)\|` is the length of the chord: here
+$`B^* \lambda = w \, dt`, with $`dt` given by {name}`hasFDerivAt_nextParam_circle`, and the identity
+is $`d\ell = w \, dt - v \, ds`. -/
 theorem hasFDerivAt_norm_circle_nextParam_sub {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) :
     HasFDerivAt (fun y : ℝ × ℝ ↦ ‖circle hR ((circle hR).nextParam y.1 y.2) - circle hR y.1‖)
       ((circle hR).nextTangential x.1 x.2 •
@@ -389,8 +408,10 @@ theorem hasFDerivAt_norm_circle_nextParam_sub {x : ℝ × ℝ} (hx : x.2 ∈ Ioo
 
 /-! ### The reflection law on the circle -/
 
-/-- On the circle, the unit vector along the chord from `χ(a)` to `χ(b)` makes the angle
-`(b - a) / 2 R` with the tangent at `χ(a)`, when this angle lies in `(0, π)` modulo `2 π`. -/
+/-- On the circle, the unit vector along the chord from $`\chi(a)` to $`\chi(b)` makes the angle
+$`(b - a) / 2 R` with the tangent at $`\chi(a)`, when this angle lies in $`(0, \pi)` modulo
+$`2 \pi`.
+-/
 theorem inner_circle_chord_deriv_left {a b : ℝ} (hab : 0 < Real.sin ((b - a) / (2 * R))) :
     ⟪‖circle hR b - circle hR a‖⁻¹ • (circle hR b - circle hR a), deriv (circle hR) a⟫ =
       Real.cos ((b - a) / (2 * R)) := by
@@ -399,8 +420,8 @@ theorem inner_circle_chord_deriv_left {a b : ℝ} (hab : 0 < Real.sin ((b - a) /
   field_simp
   simp
 
-/-- On the circle, the unit vector along the chord from `χ(a)` to `χ(b)` makes the same angle
-`(b - a) / 2 R` with the tangent at `χ(b)` as with the tangent at `χ(a)`. -/
+/-- On the circle, the unit vector along the chord from $`\chi(a)` to $`\chi(b)` makes the same
+angle $`(b - a) / 2 R` with the tangent at $`\chi(b)` as with the tangent at $`\chi(a)`. -/
 theorem inner_circle_chord_deriv_right {a b : ℝ} (hab : 0 < Real.sin ((b - a) / (2 * R))) :
     ⟪‖circle hR b - circle hR a‖⁻¹ • (circle hR b - circle hR a), deriv (circle hR) b⟫ =
       Real.cos ((b - a) / (2 * R)) := by
@@ -416,8 +437,8 @@ private theorem apply_zero_one_two {s : ZMod 3 → ℝ} {c : ℝ} (hs : ∀ k, s
   exact ⟨by rw [show (1 : ZMod 3).val = 1 by decide, Nat.cast_one, one_mul],
     by rw [show (2 : ZMod 3).val = 2 by decide, Nat.cast_ofNat]⟩
 
-/-- **The equilateral triangle obeys the reflection law**: at each of its vertices, both sides make
-the angle `π / 3` with the tangent, so both sides of the equal-angle law are `1 / 2`. -/
+/-- *The equilateral triangle obeys the reflection law*: at each of its vertices, both sides make
+the angle $`\pi / 3` with the tangent, so both sides of the equal-angle law are $`1 / 2`. -/
 theorem inner_circle_equilateral {s : ZMod 3 → ℝ} (hs : ∀ k, s k = k.val * (2 * π * R / 3))
     (k : ZMod 3) :
     ⟪‖circle hR (s k) - circle hR (s (k - 1))‖⁻¹ • (circle hR (s k) - circle hR (s (k - 1))),
@@ -447,10 +468,10 @@ theorem inner_circle_equilateral {s : ZMod 3 → ℝ} (hs : ∀ k, s k = k.val *
       ← hper.eq]
     exact ⟨hr (by ring), hl (by ring)⟩
 
-/-- **A right-angled inscribed triangle violates the reflection law.** For the triangle with
-vertices at the angles `0`, `π / 2` and `π`, at the vertex at angle `0` the incoming side, a
-diameter, is orthogonal to the tangent, while the outgoing side makes the angle `π / 4` with it:
-the two sides of the equal-angle law are `0` and `1 / √2`. -/
+/-- *A right-angled inscribed triangle violates the reflection law.* For the triangle with
+vertices at the angles $`0`, $`\pi / 2` and $`\pi`, at the vertex at angle $`0` the incoming side, a
+diameter, is orthogonal to the tangent, while the outgoing side makes the angle $`\pi / 4` with it:
+the two sides of the equal-angle law are $`0` and $`1 / \sqrt{2}`. -/
 theorem inner_circle_right_triangle {s : ZMod 3 → ℝ} (hs : ∀ k, s k = k.val * (π * R / 2)) :
     ⟪‖circle hR (s 0) - circle hR (s (0 - 1))‖⁻¹ • (circle hR (s 0) - circle hR (s (0 - 1))),
         deriv (circle hR) (s 0)⟫ = 0 ∧
@@ -477,9 +498,9 @@ theorem inner_circle_right_triangle {s : ZMod 3 → ℝ} (hs : ∀ k, s k = k.va
 private theorem circle_mul_pi (x : ℝ) : circle hR (x * (π * R)) = circleMap 0 R (x * π) := by
   rw [circle_apply, ← mul_assoc, mul_div_cancel_right₀ _ hR.ne']
 
-/-- **Maximal inscribed polygons with an even number of vertices.** For even `N`, an inscribed
-`N`-gon in the circle has maximal perimeter exactly when each of its sides is a diameter: it is a
-diameter traversed back and forth `N / 2` times. -/
+/-- *Maximal inscribed polygons with an even number of vertices.* For even {lean}`N`, an inscribed
+{lean}`N`-gon in the circle has maximal perimeter exactly when each of its sides is a diameter: it
+is a diameter traversed back and forth $`N / 2` times. -/
 theorem isMaxOn_inscribedPerimeter_circle_iff_of_even {N : ℕ} [NeZero N] (hN : Even N)
     {s : ZMod N → ℝ} :
     IsMaxOn (inscribedPerimeter (circle hR)) univ s ↔
@@ -496,9 +517,9 @@ theorem isMaxOn_inscribedPerimeter_circle_iff_of_even {N : ℕ} [NeZero N] (hN :
   rw [isMaxOn_univ_iff_eq (inscribedPerimeter_le_of_forall_norm_le fun t ↦ (norm_circle t).le) hd,
     inscribedPerimeter_eq_iff_of_forall_norm_eq norm_circle]
 
-/-- **A maximal inscribed polygon with an even number of vertices has period two**: its vertices
+/-- *A maximal inscribed polygon with an even number of vertices has period two*: its vertices
 alternate between the two ends of a diameter. The period is least, since consecutive vertices are
-distinct by `TauCeti.apply_add_one_ne_of_isMaxOn_inscribedPerimeter`. -/
+distinct by {name}`TauCeti.apply_add_one_ne_of_isMaxOn_inscribedPerimeter`. -/
 theorem circle_apply_add_one_add_one_of_isMaxOn_inscribedPerimeter {N : ℕ} [NeZero N]
     (hN : Even N) {s : ZMod N → ℝ} (hs : IsMaxOn (inscribedPerimeter (circle hR)) univ s)
     (k : ZMod N) :
@@ -506,7 +527,7 @@ theorem circle_apply_add_one_add_one_of_isMaxOn_inscribedPerimeter {N : ℕ} [Ne
   have h := (isMaxOn_inscribedPerimeter_circle_iff_of_even hN).1 hs
   rw [h, h, neg_neg]
 
-/-- **The inscribed square is not a maximal quadrilateral**: the maximal inscribed quadrilaterals
+/-- *The inscribed square is not a maximal quadrilateral*: the maximal inscribed quadrilaterals
 are the doubled diameters. -/
 theorem not_isMaxOn_inscribedPerimeter_circle_square :
     ¬ IsMaxOn (inscribedPerimeter (circle hR)) univ
@@ -521,7 +542,7 @@ theorem not_isMaxOn_inscribedPerimeter_circle_square :
   rw [show π * R / 2 / R = π / 2 by field_simp, Real.cos_pi_div_two, Real.cos_zero] at h0
   linarith
 
-/-- **Maximal inscribed triangles are equilateral.** An inscribed triangle in the circle has
+/-- *Maximal inscribed triangles are equilateral.* An inscribed triangle in the circle has
 maximal perimeter exactly when its centroid is the centre of the circle. -/
 theorem isMaxOn_inscribedPerimeter_circle_iff_add_add_eq_zero {s : ZMod 3 → ℝ} :
     IsMaxOn (inscribedPerimeter (circle hR)) univ s ↔
@@ -550,7 +571,7 @@ section RotationNumber
 
 variable (hR)
 
-/-- On the circular table every constant graph `v = c`, `c ∈ (-1, 1)`, is invariant. -/
+/-- On the circular table every constant graph $`v = c`, $`c \in (-1, 1)`, is invariant. -/
 theorem isInvariantGraph_circle {c : ℝ} (hc : c ∈ Ioo (-1) 1) :
     (circle hR).IsInvariantGraph fun _ ↦ c where
   continuous := continuous_const
@@ -558,8 +579,8 @@ theorem isInvariantGraph_circle {c : ℝ} (hc : c ∈ Ioo (-1) 1) :
   mem_Ioo _ := hc
   nextTangential_eq s := nextTangential_circle hc s
 
-/-- **The rotation numbers of the circular table.** The constant graph `v = cos α`, `α ∈ (0, π)`,
-of the circular table has rotation number `α / π`. -/
+/-- *The rotation numbers of the circular table.* The constant graph $`v = \cos \alpha`,
+$`\alpha \in (0, \pi)`, of the circular table has rotation number $`\alpha / \pi`. -/
 @[simp]
 theorem rotationNumber_circle {c : ℝ} (hc : c ∈ Ioo (-1) 1) :
     (isInvariantGraph_circle hR hc).rotationNumber contDiff_circle =
@@ -574,8 +595,9 @@ theorem rotationNumber_circle {c : ℝ} (hc : c ∈ Ioo (-1) 1) :
       ring
   rw [IsInvariantGraph.rotationNumber_def, this, CircleDeg1Lift.translationNumber_translate]
 
-/-- The rotation number `c ↦ arccos c / π` of the constant invariant graphs of the circular table,
-as a homeomorphism from `(-1, 1)` onto `(0, 1)`, with inverse `r ↦ cos (π r)`. -/
+/-- The rotation number $`c \mapsto \operatorname{arccos}(c) / \pi` of the constant invariant graphs
+of the circular table, as a homeomorphism from $`(-1, 1)` onto $`(0, 1)`, with inverse
+$`r \mapsto \cos(\pi r)`. -/
 def circleRotationNumberHomeomorph : Ioo (-1 : ℝ) 1 ≃ₜ Ioo (0 : ℝ) 1 :=
   (Real.cosPartialHomeomorph.symm.homeomorphOfImageSubsetSource (s := Ioo (-1) 1)
       (t := Ioo 0 π) (by simp)
@@ -594,29 +616,31 @@ theorem coe_circleRotationNumberHomeomorph_symm_apply (r : Ioo (0 : ℝ) 1) :
     (circleRotationNumberHomeomorph.symm r : ℝ) = Real.cos (π * r) := by
   simp [circleRotationNumberHomeomorph]
 
-/-- The rotation number `c ↦ arccos c / π` of the circular table is strictly antitone. -/
+/-- The rotation number $`c \mapsto \operatorname{arccos}(c) / \pi` of the circular table is
+strictly antitone. -/
 theorem strictAnti_circleRotationNumberHomeomorph : StrictAnti circleRotationNumberHomeomorph :=
   fun c c' hlt ↦ by
     simpa only [← Subtype.coe_lt_coe, coe_circleRotationNumberHomeomorph_apply] using
       div_lt_div_of_pos_right (Real.strictAntiOn_arccos ⟨c.property.1.le, c.property.2.le⟩
         ⟨c'.property.1.le, c'.property.2.le⟩ hlt) pi_pos
 
-/-- The rotation number of the constant graph `v = c` of the circular table is the value of
-`circleRotationNumberHomeomorph` at `c`. -/
+/-- The rotation number of the constant graph $`v = c` of the circular table is the value of
+{name}`circleRotationNumberHomeomorph` at {lean}`c`. -/
 theorem rotationNumber_circle_eq_circleRotationNumberHomeomorph (c : Ioo (-1 : ℝ) 1) :
     (isInvariantGraph_circle hR c.property).rotationNumber contDiff_circle =
       circleRotationNumberHomeomorph c := by
   rw [rotationNumber_circle hR c.property, coe_circleRotationNumberHomeomorph_apply]
 
-/-- Along an invariant graph `ψ` of the circular table, the next collision advances the parameter
-by `2 R arccos (ψ s)` without changing the height: `ψ (s + 2 R arccos (ψ s)) = ψ s`. -/
+/-- Along an invariant graph {lean}`ψ` of the circular table, the next collision advances the
+parameter by {lean}`2 * R * Real.arccos (ψ s)` without changing the height:
+{lean}`ψ (s + 2 * R * Real.arccos (ψ s)) = ψ s`. -/
 theorem IsInvariantGraph.apply_add_circle {ψ : ℝ → ℝ} (h : (circle hR).IsInvariantGraph ψ)
     (s : ℝ) : ψ (s + 2 * R * Real.arccos (ψ s)) = ψ s := by
   rw [← nextParam_circle (hR := hR) (h.mem_Ioo s), ← h.nextTangential_eq,
     nextTangential_circle (h.mem_Ioo s)]
 
-/-- An invariant graph of the circular table that takes a value `c` with `arccos c / π`
-irrational is the constant graph `v = c`. -/
+/-- An invariant graph of the circular table that takes a value $`c` with
+{forward_lean}`arccos c / π` irrational is the constant graph $`v = c`. -/
 private theorem IsInvariantGraph.eq_const_circle_of_irrational {ψ : ℝ → ℝ}
     (h : (circle hR).IsInvariantGraph ψ) {s₀ : ℝ} (hirr : Irrational (Real.arccos (ψ s₀) / π)) :
     ψ = fun _ ↦ ψ s₀ := by
@@ -641,8 +665,8 @@ private theorem IsInvariantGraph.eq_const_circle_of_irrational {ψ : ℝ → ℝ
       exact h.apply_add_circle hR u
   exact funext fun t ↦ by simpa [hper.lift_coe] using eq_univ_iff_forall.1 hS t
 
-/-- **The invariant graphs of the circular table are the constant graphs.** Every invariant graph
-`ψ` of the circular table is a constant graph `v = c` with `c ∈ (-1, 1)`. -/
+/-- *The invariant graphs of the circular table are the constant graphs.* Every invariant graph
+{lean}`ψ` of the circular table is a constant graph $`v = c` with $`c \in (-1, 1)`. -/
 theorem IsInvariantGraph.exists_eq_const_circle {ψ : ℝ → ℝ}
     (h : (circle hR).IsInvariantGraph ψ) : ∃ c ∈ Ioo (-1) 1, ψ = fun _ ↦ c := by
   refine ⟨ψ 0, h.mem_Ioo 0, funext fun t ↦ ?_⟩
@@ -671,16 +695,16 @@ theorem IsInvariantGraph.exists_eq_const_circle {ψ : ℝ → ℝ}
     rwa [hs₀, ← coe_circleRotationNumberHomeomorph_apply, hC]
   exact hAC.ne <| Subtype.ext <| (congrFun hconst a).trans hs₀
 
-/-- The invariant graphs of the circular table are exactly the constant graphs `v = c`,
-`c ∈ (-1, 1)`. -/
+/-- The invariant graphs of the circular table are exactly the constant graphs $`v = c`,
+$`c \in (-1, 1)`. -/
 theorem isInvariantGraph_circle_iff {ψ : ℝ → ℝ} :
     (circle hR).IsInvariantGraph ψ ↔ ∃ c ∈ Ioo (-1) 1, ψ = fun _ ↦ c := by
   refine ⟨fun h ↦ h.exists_eq_const_circle hR, ?_⟩
   rintro ⟨c, hc, rfl⟩
   exact isInvariantGraph_circle hR hc
 
-/-- **The constant graphs foliate the open cylinder.** Every state `(s, v)`, `v ∈ (-1, 1)`, of the
-circular table lies on exactly one invariant graph, the constant graph `v`. -/
+/-- *The constant graphs foliate the open cylinder.* Every state $`(s, v)`, $`v \in (-1, 1)`, of the
+circular table lies on exactly one invariant graph, the constant graph {lean}`v`. -/
 theorem existsUnique_isInvariantGraph_circle (s : ℝ) {v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     ∃! ψ : ℝ → ℝ, (circle hR).IsInvariantGraph ψ ∧ ψ s = v := by
   refine ⟨fun _ ↦ v, ⟨isInvariantGraph_circle hR hv, rfl⟩, ?_⟩

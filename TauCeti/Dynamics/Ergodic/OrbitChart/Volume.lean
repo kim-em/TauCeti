@@ -8,29 +8,35 @@ module
 public import TauCeti.MeasureTheory.Measure.Hausdorff
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.MeasureTheory.Group.Action.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume bounds for orbit charts
 
-A chart `f` takes parameters in a seminormed additive group `E` to elements of a group `G`.
-For an action of `G` on `X` and a point `y` in `X`, the orbit chart sends `z` to `f z • y`.
-The patch over a parameter set `A` is its image under this orbit chart.
+A chart $`f` takes parameters in a seminormed additive group $`E` to elements of a group $`G`. For
+an action of $`G` on $`X` and a point $`y` in $`X`, the orbit chart sends $`z` to $`f z \cdot y`.
+The patch over a parameter set $`A` is its image under this orbit chart.
 
-All parameter balls are closed and centered at zero. The coordinate laws in `HasChartBounds`
-hold on the ball of radius `K * r`. The coordinate product of two parameters in the ball of
-radius `r` lies in the ball of radius `K * r`.
+All parameter balls are closed and centered at zero. The coordinate laws in
+{forward (full := MeasureTheory.HasChartBounds)}`HasChartBounds` hold on the ball of radius
+$`K \cdot r`. The coordinate product of two parameters in the ball of radius $`r` lies in the ball
+of radius $`K \cdot r`.
 
-The volume estimates use the maximum norm on `ι → ℝ` for finite `ι`. They assume that `X` is
-Hausdorff with measurable open sets, that `(z, x) ↦ f z • x` is continuous and that each
-`x ↦ f z • x` preserves the s-finite measure `μ`. For `A ⊆ closedBall 0 r`, they compare the
-mass of the patch over `A` with the volume of `A`.
+The volume estimates use the maximum norm on $`\iota \to \mathbb{R}` for finite $`\iota`. They
+assume that $`X` is Hausdorff with measurable open sets, that $`(z, x) \mapsto f z \cdot x` is
+continuous and that each $`x \mapsto f z \cdot x` preserves the s-finite measure $`\mu`. For
+$`A \subseteq \operatorname{closedBall}(0, r)`, they compare the mass of the patch over $`A` with
+the volume of $`A`.
 
-* `HasChartBounds.volume_mul_measure_image_closedBall_le` gives a lower bound using the mass
-  over the ball of radius `r`. It assumes that `A` is Lebesgue measurable and that `f` is
-  injective on the ball of radius `K * (K * r)`.
-* `HasChartBounds.measure_image_mul_volume_closedBall_le` gives an upper bound using the mass
-  over the ball of radius `K * r`. It allows arbitrary `A ⊆ closedBall 0 r` and assumes that
-  the orbit chart is injective on the ball of radius `K * (K * r)`.
+* {forward (full := MeasureTheory.HasChartBounds.volume_mul_measure_image_closedBall_le)}`HasChartBounds.volume_mul_measure_image_closedBall_le`
+  gives a lower bound using the mass over the ball of radius $`r`. It assumes that $`A` is Lebesgue
+  measurable and that $`f` is injective on the ball of radius $`K \cdot (K \cdot r)`.
+* {forward (full := MeasureTheory.HasChartBounds.measure_image_mul_volume_closedBall_le)}`HasChartBounds.measure_image_mul_volume_closedBall_le`
+  gives an upper bound using the mass over the ball of radius $`K \cdot r`. It allows arbitrary
+  $`A \subseteq \operatorname{closedBall}(0, r)` and assumes that the orbit chart is injective on
+  the ball of radius $`K \cdot (K \cdot r)`.
 
 ## References
 
@@ -47,10 +53,11 @@ namespace MeasureTheory
 
 variable {G X : Type*} [Group G]
 
-/-- Local laws and bounds for a group-valued chart `f` with coordinate product `p`.
-The radii satisfy `r ≤ K * r`. For `v` and `w` in the closed ball of radius `K * r` about zero,
-`f (-v) = (f v)⁻¹`, `f (p v w) = f v * f w` and `‖p v w‖ ≤ K * max ‖v‖ ‖w‖`.
-For each such `w`, the map `v ↦ p v w` is `K`-Lipschitz on that ball. -/
+/-- Local laws and bounds for a group-valued chart {lean}`f` with coordinate product {lean}`p`. The
+radii satisfy $`r \le K \cdot r`. For $`v` and $`w` in the closed ball of radius $`K \cdot r` about
+zero, $`f (-v) = (f v)^{-1}`, $`f(p(v, w)) = f(v) \cdot f(w)` and
+{lean}`∀ v w, ‖p v w‖ ≤ K * max ‖v‖ ‖w‖`. For each such $`w`, the map $`v \mapsto p v w` is
+{lean}`K`-Lipschitz on that ball. -/
 structure HasChartBounds {E : Type*} [SeminormedAddGroup E] (f : E → G) (p : E → E → E)
     (K : ℝ≥0) (r : ℝ) : Prop where
   le_mul : r ≤ K * r
@@ -80,8 +87,8 @@ private theorem outer_subset :
     closedBall (0 : E) (K * r) ⊆ closedBall 0 (K * (K * r)) :=
   closedBall_subset_closedBall (mul_le_mul_of_nonneg_left h.le_mul K.coe_nonneg)
 
-/-- For `s ≤ K * r`, the coordinate product of two parameters in the closed ball of radius `s`
-about zero lies in the closed ball of radius `K * s` about zero. -/
+/-- For $`s \le K \cdot r`, the coordinate product of two parameters in the closed ball of radius
+{lean}`s` about zero lies in the closed ball of radius $`K \cdot s` about zero. -/
 theorem prod_mem_closedBall {s : ℝ} (hs : s ≤ K * r) {v w : E}
     (hv : v ∈ closedBall 0 s) (hw : w ∈ closedBall 0 s) :
     p v w ∈ closedBall 0 (K * s) := by
@@ -99,14 +106,15 @@ private theorem prod_neg_cancel_right (hi : InjOn f (closedBall 0 (K * (K * r)))
 
 variable [MulAction G X] {y : X}
 
-/-- For `a` and `v` in the closed ball of radius `K * r` about zero, acting by `f v` and then
-by `f (p a (-v))` has the same effect as acting by `f a`. -/
+/-- For {lean}`a` and {lean}`v` in the closed ball of radius $`K \cdot r` about zero, acting by
+{lean}`f v` and then by {lean}`f (p a (-v))` has the same effect as acting by {lean}`f a`. -/
 theorem smul_smul_prod_neg {a v : E} (ha : a ∈ closedBall 0 (K * r))
     (hv : v ∈ closedBall 0 (K * r)) (x : X) : f (p a (-v)) • (f v • x) = f a • x := by
   rw [h.prod ha (by simpa using hv), h.inv hv, mul_smul, inv_smul_smul]
 
-/-- Suppose `A ⊆ closedBall 0 r` and `z ∈ closedBall 0 r`. If `f z • x` lies in the patch
-over `A` at `y`, then `x` lies in the patch over `closedBall 0 (K * r)` at `y`. -/
+/-- Suppose {lean}`A ⊆ closedBall 0 r` and {lean}`z ∈ closedBall 0 r`. If {lean}`f z • x` lies in
+the patch over {lean}`A` at {lean}`y`, then {lean}`x` lies in the patch over
+{lean}`closedBall 0 (K * r)` at {lean}`y`. -/
 theorem mem_image_of_smul_mem {A : Set E} (had : A ⊆ closedBall 0 r)
     {x : X} {z : E} (hz : z ∈ closedBall 0 r)
     (hzx : f z • x ∈ (fun a ↦ f a • y) '' A) :
@@ -130,9 +138,9 @@ variable {ι : Type*} [Fintype ι] {f : (ι → ℝ) → G} {p : (ι → ℝ) �
 
 include h hc hμ
 
-/-- Lower mass bound for the patch over a Lebesgue measurable parameter set `A` in the
-radius-`r` ball. Only the group-valued chart `f` needs to be injective on the
-radius-`K * (K * r)` ball. -/
+/-- Lower mass bound for the patch over a Lebesgue measurable parameter set {lean}`A` in the
+radius-{lean}`r` ball. Only the group-valued chart {lean}`f` needs to be injective on the
+radius-$`K \cdot (K \cdot r)` ball. -/
 theorem volume_mul_measure_image_closedBall_le
     (hi : InjOn f (closedBall 0 (K * (K * r))))
     (ha : NullMeasurableSet A volume) (had : A ⊆ closedBall 0 r) :
@@ -163,9 +171,10 @@ theorem volume_mul_measure_image_closedBall_le
   refine ⟨p a (-v), ⟨hp, a, ha, (h.smul_smul_prod_neg (h.inner_subset hav) hv' y).symm⟩, ?_⟩
   simpa using h.prod_neg_cancel_right hi (h.inner_subset hav) (h.inner_subset hn) hp
 
-/-- Upper mass bound for the patch over an arbitrary parameter set `A` in the radius-`r` ball.
-The orbit chart `z ↦ f z • y` must be injective on the radius-`K * (K * r)` ball.
-The bound uses the outer measure of the patch and the outer volume of `A`. -/
+/-- Upper mass bound for the patch over an arbitrary parameter set {lean}`A` in the radius-{lean}`r`
+ball. The orbit chart $`z \mapsto f z \cdot y` must be injective on the
+radius-$`K \cdot (K \cdot r)` ball. The bound uses the outer measure of the patch and the outer
+volume of {lean}`A`. -/
 theorem measure_image_mul_volume_closedBall_le
     (hi : InjOn (fun z ↦ f z • y) (closedBall 0 (K * (K * r))))
     (had : A ⊆ closedBall 0 r) :

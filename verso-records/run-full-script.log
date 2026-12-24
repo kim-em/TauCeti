@@ -39302,3 +39302,383 @@ TauCeti/Geometry/Manifold/Morse/Bott/Thom/TwistedNaturality.lean: {'math': 154, 
 TauCeti/Geometry/Manifold/Morse/Boundary/Circle/Cohomology.lean: {'todo': 1, 'math': 54, 'name': 4, 'forward': 9, 'lean': 9} tables=0 remaining=0 todo=1 long=0
 TauCeti/Geometry/Manifold/Morse/Boundary/Cancellation.lean: {'math': 36, 'name': 11, 'forward': 9, 'todo': 2, 'lean': 42} tables=0 remaining=0 todo=2 long=0
 TauCeti/Geometry/Manifold/Morse/Boundary/Broken/Sign.lean: {'math': 48, 'todo': 5, 'name': 3, 'forward': 12, 'module-unchecked': 1, 'module': 1, 'lean': 18} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ChainComplex.lean: {'math': 51, 'name': 5, 'lean': 36, 'forward': 28, 'todo': 8} tables=0 remaining=3 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Broken/End.lean: {'math': 88, 'name': 10, 'forward': 9, 'todo': 14, 'module-unchecked': 1, 'lean': 26} tables=0 remaining=12 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Broken/LeavingCoordinate.lean: {'math': 72, 'todo': 21, 'name': 11, 'forward': 4, 'module-unchecked': 1, 'lean': 13} tables=0 remaining=14 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Circle/WittenIntegral.lean: {'math': 111, 'todo': 10, 'name': 17, 'forward': 8, 'lean': 9} tables=0 remaining=1 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/CoefficientChange.lean: {'math': 44, 'todo': 12, 'name': 12, 'forward': 11, 'lean': 24} tables=0 remaining=2 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Broken/Direction.lean: {'math': 155, 'todo': 23, 'name': 18, 'module-unchecked': 2, 'forward': 15, 'lean': 53} tables=0 remaining=15 todo=23 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Cochain.lean: {'math': 110, 'forward': 32, 'todo': 7, 'name': 10, 'module': 3, 'lean': 114} tables=0 remaining=3 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Circle/Homology.lean: {'math': 142, 'todo': 10, 'forward_lean': 1, 'module': 1, 'name': 10, 'forward': 20, 'module-unchecked': 1, 'lean': 12} tables=0 remaining=6 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/ChainMap.lean: {'math': 22, 'name': 12, 'todo': 5, 'forward': 3, 'lean': 4} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Broken/Orientation.lean: {'math': 156, 'todo': 20, 'name': 22, 'forward': 12, 'module-unchecked': 2, 'lean': 70} tables=0 remaining=10 todo=20 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Commutation.lean: {'math': 69, 'todo': 12, 'forward': 19, 'module-unchecked': 1, 'name': 5, 'lean': 47} tables=0 remaining=2 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Compactification.lean: {'math': 58, 'module-unchecked': 2, 'todo': 15, 'name': 8, 'forward': 12, 'lean': 57} tables=0 remaining=9 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Cochain.lean: {'math': 16, 'todo': 4, 'name': 3, 'forward': 6, 'lean': 13} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Constant.lean: {'math': 36, 'name': 5, 'todo': 3, 'forward': 6, 'lean': 28} tables=0 remaining=3 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Circle/Basic.lean: {'todo': 6, 'math': 169, 'forward_lean': 6, 'name': 11, 'module': 1, 'forward': 13, 'module-unchecked': 1, 'lean': 21} tables=0 remaining=0 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Curve.lean: {'math': 51, 'todo': 12, 'module': 1, 'forward': 8, 'lean': 24} tables=0 remaining=8 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/BrokenPair.lean: {'math': 110, 'name': 12, 'todo': 11, 'forward': 10, 'lean': 20} tables=0 remaining=0 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Circle/Signed.lean: {'todo': 4, 'math': 85, 'name': 10, 'forward': 4, 'lean': 19} tables=0 remaining=2 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Circle.lean: {'math': 264, 'todo': 14, 'forward_lean': 3, 'name': 9, 'forward': 36, 'module-unchecked': 1, 'lean': 22} tables=0 remaining=3 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Digon/Identity.lean: {'todo': 16, 'math': 21, 'name': 12, 'forward': 4, 'lean': 8} tables=0 remaining=5 todo=16 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Circle/Homology.lean: {'todo': 5, 'math': 138, 'name': 6, 'module': 1, 'forward': 12, 'lean': 33} tables=0 remaining=2 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Circle/NonTransverse.lean: {'todo': 9, 'math': 173, 'name': 6, 'forward': 6, 'module-unchecked': 1, 'lean': 15} tables=0 remaining=3 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Line.lean: {'math': 61, 'todo': 6, 'name': 1, 'module': 1, 'forward': 9, 'lean': 18} tables=0 remaining=4 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Basic.lean: {'math': 225, 'name': 11, 'forward': 39, 'todo': 18, 'module-unchecked': 1, 'forward_lean': 3, 'lean': 86} tables=0 remaining=6 todo=18 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Circle/Rotating.lean: {'todo': 5, 'math': 234, 'name': 12, 'module-unchecked': 1, 'forward': 9, 'lean': 12} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Signed/ChainMap.lean: {'math': 21, 'name': 5, 'todo': 8, 'forward': 4, 'lean': 6} tables=0 remaining=0 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Existence.lean: {'math': 85, 'name': 9, 'forward': 2, 'todo': 25, 'forward_lean': 1, 'lean': 33} tables=0 remaining=18 todo=25 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Digon/Basic.lean: {'math': 112, 'todo': 68, 'name': 12, 'module': 1, 'forward': 24, 'forward_lean': 1, 'lean': 88} tables=0 remaining=0 todo=68 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/RotatingField.lean: {'todo': 9, 'math': 105, 'forward_lean': 1, 'forward': 20, 'name': 2, 'lean': 47} tables=0 remaining=5 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/ExtremeIndex.lean: {'math': 82, 'name': 3, 'todo': 6, 'module': 2, 'forward': 10, 'lean': 35} tables=0 remaining=3 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Lyapunov.lean: {'math': 115, 'name': 3, 'forward': 8, 'todo': 7, 'lean': 17} tables=0 remaining=7 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Endpoints.lean: {'math': 103, 'name': 7, 'todo': 5, 'forward': 16, 'module-unchecked': 1, 'lean': 75} tables=0 remaining=5 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Signed/Cochain.lean: {'math': 27, 'name': 9, 'todo': 10, 'forward': 11, 'module-unchecked': 1, 'lean': 15} tables=0 remaining=1 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Signed/Refl.lean: {'math': 15, 'name': 5, 'forward': 4, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Signed/Digon.lean: {'math': 46, 'name': 14, 'todo': 19, 'forward': 11, 'lean': 30} tables=0 remaining=4 todo=19 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Signed/Basic.lean: {'math': 91, 'todo': 24, 'name': 19, 'forward': 14, 'lean': 55, 'module-unchecked': 2} tables=0 remaining=6 todo=24 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Signed/Hom.lean: {'math': 62, 'name': 19, 'forward': 26, 'todo': 11, 'lean': 72} tables=0 remaining=3 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Triangle/Edge.lean: {'math': 89, 'name': 7, 'todo': 3, 'forward': 12, 'lean': 21} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Signed/Prod.lean: {'math': 76, 'todo': 15, 'name': 14, 'forward': 14, 'lean': 35} tables=0 remaining=9 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Triangle/Orbit.lean: {'math': 92, 'name': 10, 'todo': 14, 'forward': 16, 'module': 1, 'lean': 39} tables=0 remaining=4 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Transverse.lean: {'math': 100, 'name': 7, 'forward_lean': 1, 'forward': 17, 'todo': 11, 'module': 1, 'lean': 39} tables=0 remaining=1 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Triangle/Basic.lean: {'math': 150, 'todo': 3, 'name': 4, 'forward': 31, 'module-unchecked': 1, 'lean': 80} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/DegreeOneHomotopy.lean: {'math': 85, 'todo': 34, 'forward': 19, 'name': 10, 'lean': 93} tables=0 remaining=20 todo=34 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Continuation/Transition.lean: {'math': 237, 'name': 5, 'forward_lean': 2, 'todo': 7, 'forward': 28, 'lean': 154} tables=0 remaining=5 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/Basic.lean: {'math': 220, 'forward': 26, 'module': 2, 'todo': 32, 'name': 3, 'lean': 120, 'tactic': 1} tables=0 remaining=14 todo=32 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/CoefficientChange.lean: {'math': 30, 'todo': 7, 'name': 10, 'forward': 9, 'module': 1, 'lean': 26} tables=0 remaining=1 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/ZeroLength.lean: {'math': 73, 'name': 12, 'forward': 2, 'lean': 11, 'todo': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/Homotopy.lean: {'math': 71, 'todo': 8, 'forward': 14, 'tactic': 1, 'lean': 52, 'name': 1} tables=0 remaining=3 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Circle.lean: {'todo': 8, 'math': 97, 'name': 10, 'forward': 5, 'module-unchecked': 1, 'module': 1, 'lean': 15} tables=0 remaining=0 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/ChainMap.lean: {'math': 87, 'name': 10, 'forward': 6, 'todo': 6, 'module-unchecked': 1, 'lean': 66} tables=0 remaining=0 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/Cohomology.lean: {'math': 70, 'name': 16, 'todo': 26, 'forward': 8, 'lean': 57} tables=0 remaining=1 todo=26 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/LongEdge.lean: {'math': 99, 'name': 10, 'forward': 16, 'todo': 37, 'module-unchecked': 2, 'lean': 67} tables=0 remaining=3 todo=37 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/Manifold.lean: {'math': 151, 'name': 8, 'forward': 18, 'todo': 7, 'module-unchecked': 2, 'lean': 62} tables=0 remaining=6 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Commutativity.lean: {'math': 37, 'todo': 20, 'name': 7, 'forward': 8, 'module-unchecked': 1, 'lean': 20} tables=0 remaining=2 todo=20 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Basic.lean: {'math': 142, 'forward': 24, 'module-unchecked': 2, 'todo': 38, 'lean': 84, 'name': 6} tables=0 remaining=19 todo=38 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/Gluing.lean: {'math': 133, 'todo': 55, 'module': 1, 'forward': 16, 'name': 13, 'lean': 81} tables=0 remaining=20 todo=55 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/Sign.lean: {'math': 112, 'name': 15, 'todo': 43, 'forward': 22, 'lean': 84} tables=0 remaining=37 todo=43 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/DimensionZero.lean: {'math': 42, 'name': 6, 'module': 1, 'todo': 2, 'forward': 16, 'lean': 43} tables=0 remaining=2 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Cohomology.lean: {'math': 91, 'name': 15, 'todo': 11, 'forward': 25, 'lean': 57} tables=0 remaining=3 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Associativity/Transverse.lean: {'math': 214, 'name': 12, 'forward': 37, 'todo': 6, 'module-unchecked': 2, 'module': 2, 'lean': 135} tables=0 remaining=2 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Continuation/Cohomology.lean: {'math': 53, 'name': 12, 'todo': 23, 'forward': 4, 'lean': 19} tables=0 remaining=6 todo=23 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Diffeomorph.lean: {'math': 73, 'todo': 5, 'name': 4, 'forward': 18, 'lean': 78} tables=0 remaining=5 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/OneDimensional.lean: {'math': 21, 'todo': 3, 'module-unchecked': 1, 'name': 1, 'forward': 1, 'lean': 14} tables=0 remaining=3 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/ExtremeIndex.lean: {'math': 61, 'name': 5, 'module': 1, 'forward': 6, 'todo': 4, 'lean': 43} tables=0 remaining=4 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/CupProduct.lean: {'math': 94, 'todo': 28, 'forward': 24, 'name': 14, 'lean': 44, 'module-unchecked': 3} tables=0 remaining=11 todo=28 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/LeafExchange.lean: {'math': 62, 'name': 8, 'forward': 19, 'todo': 27, 'lean': 21} tables=0 remaining=3 todo=27 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Continuation/Basic.lean: {'math': 185, 'name': 4, 'todo': 38, 'module': 1, 'forward': 16, 'lean': 79} tables=0 remaining=19 todo=38 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/CrossingTime.lean: {'math': 117, 'name': 7, 'module': 3, 'module-unchecked': 1, 'forward': 15, 'todo': 24, 'lean': 41} tables=0 remaining=21 todo=24 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Direction.lean: {'math': 158, 'name': 9, 'module': 2, 'module-unchecked': 1, 'forward': 9, 'todo': 13, 'lean': 78} tables=0 remaining=5 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/OrientationChange.lean: {'math': 47, 'name': 9, 'todo': 3, 'forward': 15, 'module': 1, 'lean': 68} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/OrientingCoordinates.lean: {'math': 97, 'name': 15, 'todo': 9, 'module-unchecked': 2, 'forward': 8, 'lean': 42} tables=0 remaining=9 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/LeafBroken.lean: {'math': 129, 'todo': 28, 'name': 19, 'module': 1, 'forward': 14, 'forward_lean': 1, 'module-unchecked': 1, 'lean': 108} tables=0 remaining=15 todo=28 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/RootBroken.lean: {'math': 88, 'todo': 26, 'name': 16, 'module': 1, 'forward': 7, 'module-unchecked': 1, 'lean': 55} tables=0 remaining=11 todo=26 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Signed/Associativity.lean: {'math': 85, 'name': 8, 'todo': 35, 'module-unchecked': 2, 'module': 1, 'forward': 7, 'lean': 28} tables=0 remaining=7 todo=35 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/RealProjectivePlane.lean: {'math': 130, 'todo': 67, 'name': 14, 'forward': 14, 'forward_lean': 1, 'lean': 18} tables=0 remaining=21 todo=67 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Torus.lean: {'math': 65, 'todo': 13, 'forward': 6, 'module': 3, 'name': 11, 'module-unchecked': 1, 'lean': 17, 'forward_lean': 1} tables=0 remaining=9 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Signed/Continuation.lean: {'math': 66, 'name': 11, 'todo': 22, 'forward': 4, 'lean': 35} tables=0 remaining=3 todo=22 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Signed/Broken.lean: {'math': 97, 'name': 13, 'module': 1, 'todo': 31, 'forward': 19, 'module-unchecked': 2, 'lean': 46} tables=0 remaining=4 todo=31 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Signed/Basic.lean: {'math': 119, 'name': 16, 'todo': 17, 'forward': 32, 'lean': 71, 'module-unchecked': 1} tables=0 remaining=16 todo=17 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Signed/Cohomology.lean: {'math': 93, 'name': 19, 'todo': 15, 'forward': 25, 'lean': 55} tables=0 remaining=3 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Signed/ChainMap.lean: {'math': 127, 'name': 10, 'todo': 27, 'forward': 6, 'module': 2, 'lean': 62} tables=0 remaining=18 todo=27 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Prod.lean: {'math': 159, 'todo': 18, 'name': 22, 'forward': 33, 'module': 2, 'module-unchecked': 1, 'lean': 114} tables=0 remaining=11 todo=18 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Differential.lean: {'math': 24, 'name': 7, 'forward': 4, 'lean': 12} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Torus/Cohomology.lean: {'math': 140, 'todo': 24, 'module': 2, 'name': 13, 'forward': 13, 'module-unchecked': 1, 'lean': 22} tables=0 remaining=8 todo=24 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Duality.lean: {'math': 84, 'name': 7, 'forward': 6, 'lean': 25} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/DigonHomotopy.lean: {'math': 86, 'todo': 34, 'name': 8, 'forward': 8, 'module-unchecked': 1, 'lean': 23} tables=0 remaining=9 todo=34 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diffeomorph.lean: {'math': 77, 'todo': 8, 'name': 6, 'module': 2, 'forward': 12, 'lean': 125} tables=0 remaining=8 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/DualOrientation.lean: {'math': 94, 'todo': 22, 'name': 7, 'forward': 12, 'module-unchecked': 1, 'lean': 37} tables=0 remaining=13 todo=22 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Torus/FirstCohomology.lean: {'math': 151, 'todo': 15, 'name': 9, 'module': 2, 'forward': 5, 'lean': 34} tables=0 remaining=2 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Transverse.lean: {'math': 173, 'name': 7, 'forward': 30, 'module': 1, 'todo': 4, 'module-unchecked': 2, 'lean': 114} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Torus/DegreeOne.lean: {'math': 184, 'todo': 15, 'name': 8, 'module-unchecked': 2, 'forward': 14, 'lean': 32} tables=0 remaining=2 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/YSliceOrientation.lean: {'math': 94, 'name': 15, 'todo': 29, 'forward': 35, 'module-unchecked': 2, 'lean': 52} tables=0 remaining=29 todo=29 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Diagonal/Unit.lean: {'math': 171, 'name': 15, 'todo': 4, 'forward': 34, 'lean': 90} tables=0 remaining=2 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Filtration/ModTwo.lean: {'math': 9, 'forward': 6, 'name': 3, 'module': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Filtration/Integral.lean: {'math': 16, 'name': 8, 'forward': 6, 'module': 1, 'todo': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Filtration/LocalCoefficient.lean: {'math': 28, 'name': 8, 'module-unchecked': 1, 'todo': 6, 'forward': 7, 'lean': 11, 'forward_lean': 1} tables=0 remaining=5 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Gluing.lean: {'math': 38, 'name': 9, 'todo': 5, 'forward': 8, 'lean': 39} tables=0 remaining=3 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/GradedIntegral.lean: {'math': 50, 'todo': 7, 'name': 12, 'forward': 15, 'lean': 29} tables=0 remaining=2 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Kunneth.lean: {'math': 71, 'todo': 6, 'name': 11, 'forward': 8, 'lean': 25, 'module-unchecked': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/IndexOne.lean: {'math': 72, 'todo': 1, 'name': 9, 'module': 4, 'forward': 4, 'lean': 35} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Integral.lean: {'math': 67, 'todo': 9, 'forward': 27, 'name': 14, 'lean': 63, 'module-unchecked': 1} tables=0 remaining=3 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Filtration/TwistedCochain.lean: {'math': 89, 'name': 15, 'todo': 27, 'forward': 14, 'forward_lean': 4, 'lean': 46} tables=0 remaining=17 todo=27 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/Constant/Basic.lean: {'math': 51, 'name': 13, 'todo': 2, 'forward': 9, 'module-unchecked': 1, 'lean': 19} tables=0 remaining=0 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/Complex.lean: {'math': 63, 'todo': 2, 'name': 16, 'forward': 13, 'lean': 75} tables=0 remaining=2 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Filtration/Basic.lean: {'math': 90, 'todo': 32, 'forward': 28, 'module-unchecked': 4, 'name': 7, 'lean': 106} tables=0 remaining=22 todo=32 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/Differential.lean: {'math': 28, 'todo': 3, 'name': 10, 'forward': 4, 'lean': 20} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/DoubleDual.lean: {'math': 27, 'todo': 26, 'name': 10, 'forward': 5, 'lean': 12} tables=0 remaining=2 todo=26 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/OrientationChange.lean: {'math': 17, 'todo': 3, 'name': 7, 'forward': 7, 'module-unchecked': 1, 'lean': 17} tables=0 remaining=2 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Filtration/Duality.lean: {'math': 161, 'name': 11, 'todo': 33, 'module': 1, 'forward': 25, 'forward_lean': 3, 'lean': 117} tables=0 remaining=33 todo=33 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/FundamentalChain.lean: {'math': 148, 'name': 6, 'todo': 11, 'forward': 17, 'lean': 94, 'module': 1} tables=0 remaining=11 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/Constant/Cochain.lean: {'math': 54, 'name': 11, 'todo': 6, 'module-unchecked': 1, 'forward': 11, 'lean': 53} tables=0 remaining=1 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient.lean: {'math': 108, 'todo': 22, 'name': 20, 'forward': 20, 'module-unchecked': 2, 'lean': 81} tables=0 remaining=13 todo=22 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/OneTrajectory.lean: {'math': 29, 'name': 3, 'todo': 2, 'forward': 1, 'lean': 8} tables=0 remaining=0 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/LinearDual.lean: {'todo': 36, 'math': 64, 'name': 26, 'module': 1, 'forward': 11, 'module-unchecked': 1, 'lean': 61, 'forward_lean': 1} tables=0 remaining=6 todo=36 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Opposite.lean: {'math': 80, 'name': 5, 'forward': 6, 'lean': 31, 'todo': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/OrientationLine/Basic.lean: {'math': 55, 'name': 10, 'todo': 19, 'forward': 25, 'lean': 32} tables=0 remaining=15 todo=19 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/OrientationLine/Complex.lean: {'math': 46, 'name': 4, 'todo': 7, 'forward': 21, 'lean': 61} tables=0 remaining=7 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/OrientationChange.lean: {'math': 45, 'name': 11, 'todo': 4, 'forward': 33, 'lean': 77} tables=0 remaining=4 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/NonorientableDuality.lean: {'math': 122, 'todo': 36, 'name': 19, 'forward': 11, 'module-unchecked': 1, 'lean': 63} tables=0 remaining=33 todo=36 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/PoincareDuality.lean: {'math': 128, 'name': 23, 'todo': 33, 'forward': 15, 'lean': 89} tables=0 remaining=10 todo=33 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/OneDimensional.lean: {'math': 148, 'forward': 9, 'name': 1, 'lean': 80, 'todo': 4} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/ChainMap.lean: {'math': 78, 'name': 11, 'todo': 2, 'forward': 13, 'lean': 30, 'module': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/OrientationSystem.lean: {'math': 104, 'todo': 39, 'name': 16, 'forward': 8, 'module-unchecked': 1, 'lean': 55, 'forward_lean': 1} tables=0 remaining=26 todo=39 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/OrientingCoordinates.lean: {'math': 96, 'todo': 15, 'name': 11, 'forward': 6, 'module-unchecked': 2, 'lean': 44} tables=0 remaining=10 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/Commutation.lean: {'math': 77, 'name': 6, 'todo': 15, 'forward': 22, 'module-unchecked': 1, 'lean': 54} tables=0 remaining=3 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/RealProjectivePlane.lean: {'todo': 44, 'name': 14, 'math': 172, 'forward': 20, 'lean': 66} tables=0 remaining=8 todo=44 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/CrossingTime.lean: {'math': 80, 'name': 6, 'module': 3, 'forward': 8, 'module-unchecked': 1, 'todo': 12, 'lean': 26} tables=0 remaining=12 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/Direction.lean: {'math': 127, 'name': 10, 'module-unchecked': 3, 'forward': 6, 'todo': 11, 'lean': 42} tables=0 remaining=7 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/LocalCoefficient/Cochain.lean: {'math': 207, 'todo': 85, 'name': 41, 'module-unchecked': 3, 'forward': 34, 'lean': 194} tables=0 remaining=35 todo=85 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/Prod.lean: {'math': 60, 'todo': 4, 'name': 11, 'module': 2, 'forward': 16, 'module-unchecked': 1, 'lean': 16} tables=0 remaining=3 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/CrossingOrder.lean: {'math': 140, 'name': 11, 'todo': 2, 'forward': 8, 'module': 1, 'lean': 58} tables=0 remaining=0 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/ExtremeIndex.lean: {'math': 86, 'name': 8, 'todo': 6, 'forward': 13, 'module-unchecked': 2, 'lean': 63} tables=0 remaining=4 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/SameFunction.lean: {'math': 65, 'name': 4, 'todo': 9, 'forward': 20, 'module-unchecked': 1, 'lean': 22} tables=0 remaining=1 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/OrientingCoordinates.lean: {'math': 90, 'name': 18, 'todo': 9, 'forward': 8, 'lean': 37} tables=0 remaining=9 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/Orientation.lean: {'math': 75, 'name': 21, 'todo': 24, 'module-unchecked': 1, 'forward': 26, 'lean': 43} tables=0 remaining=23 todo=24 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/SignedChainMap.lean: {'math': 80, 'name': 12, 'todo': 7, 'forward': 5, 'module': 3, 'lean': 15} tables=0 remaining=5 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/SourceBroken.lean: {'math': 91, 'todo': 23, 'name': 16, 'module-unchecked': 1, 'forward': 8, 'lean': 42} tables=0 remaining=7 todo=23 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/Sign.lean: {'math': 121, 'name': 14, 'todo': 21, 'forward': 40, 'module-unchecked': 2, 'lean': 75} tables=0 remaining=18 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Pair/TargetBroken.lean: {'math': 127, 'todo': 21, 'name': 16, 'module-unchecked': 1, 'forward': 8, 'lean': 63} tables=0 remaining=8 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair.lean: {'math': 82, 'todo': 57, 'name': 15, 'forward': 17, 'module-unchecked': 3, 'module': 1, 'lean': 27} tables=0 remaining=0 todo=57 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/CrossingOrder.lean: {'math': 154, 'todo': 28, 'name': 14, 'forward': 8, 'module-unchecked': 2, 'module': 1, 'lean': 81} tables=0 remaining=0 todo=28 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Prod/FundamentalChain.lean: {'math': 39, 'todo': 9, 'name': 7, 'forward': 6, 'module-unchecked': 1, 'lean': 11} tables=0 remaining=9 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Prod/Basic.lean: {'math': 80, 'todo': 2, 'name': 14, 'forward': 10, 'lean': 52, 'module-unchecked': 3, 'module': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/CrossingTime.lean: {'math': 52, 'todo': 11, 'name': 3, 'module': 1, 'forward': 12, 'module-unchecked': 2, 'lean': 18} tables=0 remaining=10 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/EdgeSign.lean: {'math': 46, 'name': 9, 'todo': 29, 'module-unchecked': 1, 'forward': 11, 'lean': 32} tables=0 remaining=12 todo=29 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/PoincareDuality.lean: {'math': 92, 'todo': 11, 'name': 10, 'forward': 12, 'forward_lean': 1, 'lean': 62} tables=0 remaining=10 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/SourceBroken.lean: {'math': 88, 'todo': 32, 'name': 21, 'forward': 7, 'lean': 47} tables=0 remaining=8 todo=32 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Prod/Iterated.lean: {'math': 18, 'forward_lean': 1, 'name': 3, 'forward': 3, 'todo': 1, 'module-unchecked': 1, 'lean': 7} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/Direction.lean: {'math': 113, 'todo': 31, 'name': 8, 'forward': 6, 'module-unchecked': 2, 'lean': 47} tables=0 remaining=9 todo=31 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/OrientingCoordinates.lean: {'math': 94, 'todo': 34, 'name': 18, 'forward': 8, 'module-unchecked': 1, 'lean': 37} tables=0 remaining=7 todo=34 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/TargetBroken.lean: {'math': 134, 'todo': 30, 'name': 21, 'forward': 8, 'module-unchecked': 1, 'lean': 66} tables=0 remaining=8 todo=30 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/Orientation.lean: {'math': 76, 'name': 12, 'todo': 58, 'forward': 23, 'lean': 50} tables=0 remaining=29 todo=58 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/PullbackSign.lean: {'math': 16, 'name': 1, 'forward': 6, 'lean': 26} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Prod/Cohomology.lean: {'math': 88, 'todo': 21, 'name': 21, 'forward': 32, 'lean': 105} tables=0 remaining=6 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ParametrizedPair/SignedEnds.lean: {'math': 97, 'name': 18, 'module': 1, 'todo': 54, 'forward': 4, 'module-unchecked': 1, 'lean': 50} tables=0 remaining=10 todo=54 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Prod/RealProjectivePlane.lean: {'todo': 30, 'math': 52, 'module': 1, 'name': 9, 'forward': 10} tables=0 remaining=1 todo=30 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Prod/Integral.lean: {'math': 94, 'todo': 12, 'name': 11, 'forward': 23, 'module': 1, 'lean': 88} tables=0 remaining=9 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Prod/LocalCoefficient/Basic.lean: {'math': 114, 'name': 11, 'todo': 9, 'forward': 11, 'lean': 41} tables=0 remaining=7 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Prod/LocalCoefficient/Kunneth.lean: {'math': 90, 'todo': 23, 'name': 23, 'forward': 14, 'lean': 43} tables=0 remaining=1 todo=23 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedChainComplex.lean: {'math': 49, 'todo': 4, 'name': 8, 'forward': 16, 'lean': 19} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedMatrix.lean: {'math': 37, 'forward': 13, 'name': 6, 'todo': 4, 'lean': 11} tables=0 remaining=4 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/ReversedSign.lean: {'math': 106, 'name': 18, 'todo': 27, 'forward': 10, 'module-unchecked': 1, 'lean': 58} tables=0 remaining=15 todo=27 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Sign.lean: {'math': 90, 'todo': 25, 'forward': 33, 'name': 6, 'module': 1, 'lean': 72} tables=0 remaining=22 todo=25 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedDifferential.lean: {'math': 56, 'todo': 19, 'name': 11, 'forward': 11, 'module-unchecked': 2, 'module': 1, 'lean': 38} tables=0 remaining=11 todo=19 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedAugmentation.lean: {'math': 114, 'name': 5, 'forward': 16, 'todo': 1, 'lean': 60} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedUniqueExtremum.lean: {'math': 40, 'todo': 2, 'module-unchecked': 1, 'name': 4, 'forward': 5, 'lean': 6} tables=0 remaining=1 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedKunneth.lean: {'math': 77, 'todo': 20, 'name': 16, 'forward': 10, 'module-unchecked': 1, 'lean': 24} tables=0 remaining=4 todo=20 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Square.lean: {'math': 29, 'forward': 5, 'todo': 3, 'module-unchecked': 2, 'name': 1, 'lean': 10} tables=0 remaining=0 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedDegreeOneHomotopy.lean: {'math': 111, 'todo': 35, 'module': 1, 'forward': 21, 'name': 13, 'lean': 103} tables=0 remaining=22 todo=35 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedCochainComplex.lean: {'math': 89, 'todo': 17, 'name': 13, 'forward': 38, 'lean': 138, 'module-unchecked': 1} tables=0 remaining=3 todo=17 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/Smul.lean: {'math': 78, 'name': 6, 'forward': 18, 'todo': 1, 'lean': 50} tables=0 remaining=1 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/WittenIntegral/OneDimensional.lean: {'math': 18, 'name': 5, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/TwistedDual.lean: {'math': 65, 'todo': 19, 'name': 9, 'forward': 3, 'module-unchecked': 1, 'lean': 11} tables=0 remaining=10 todo=19 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedTriangleHomotopy.lean: {'math': 90, 'name': 8, 'todo': 13, 'module': 1, 'forward': 11, 'lean': 41} tables=0 remaining=7 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/SignedDigonHomotopy.lean: {'math': 106, 'name': 19, 'todo': 50, 'forward': 33, 'lean': 96, 'module-unchecked': 2} tables=0 remaining=25 todo=50 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/RealProjectivePlane.lean: {'todo': 68, 'math': 179, 'name': 17, 'forward': 31, 'lean': 51} tables=0 remaining=3 todo=68 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/UniqueExtremum.lean: {'math': 71, 'todo': 9, 'name': 3, 'forward': 6, 'lean': 21} tables=0 remaining=1 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel/Cohomology.lean: {'math': 17, 'todo': 12, 'name': 3, 'forward': 5, 'lean': 9} tables=0 remaining=0 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/TriangleHomotopy.lean: {'math': 136, 'todo': 12, 'name': 10, 'forward': 10, 'lean': 35} tables=0 remaining=4 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel/Cobordism.lean: {'math': 65, 'todo': 9, 'forward': 4, 'module-unchecked': 1, 'name': 4, 'lean': 4} tables=0 remaining=2 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/WittenIntegral/TopDegree.lean: {'math': 79, 'module-unchecked': 1, 'todo': 4, 'name': 8, 'forward': 11, 'lean': 16} tables=0 remaining=4 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel/RegularSublevel.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/WittenIntegral.lean: {'math': 101, 'name': 5, 'forward': 13, 'module': 1, 'todo': 7, 'lean': 15} tables=0 remaining=1 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel/Projectivization.lean: {'todo': 23, 'math': 31, 'name': 7, 'forward': 4, 'lean': 3} tables=0 remaining=3 todo=23 long=0
+TauCeti/Geometry/Manifold/Morse/Boundary/TrajectoryOrientation.lean: {'math': 95, 'todo': 42, 'name': 11, 'forward': 24, 'lean': 63} tables=0 remaining=41 todo=42 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel/Lacunary.lean: {'math': 32, 'name': 5, 'todo': 21, 'forward': 14, 'lean': 45} tables=0 remaining=0 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel/Puncture.lean: {'math': 30, 'todo': 16, 'forward': 4, 'name': 5, 'lean': 19} tables=0 remaining=12 todo=16 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel/Proper.lean: {'math': 76, 'todo': 60, 'forward': 9, 'name': 18, 'lean': 30} tables=0 remaining=41 todo=60 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel.lean: {'math': 179, 'todo': 54, 'forward': 20, 'name': 15, 'lean': 57} tables=0 remaining=25 todo=54 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Annulus.lean: {'math': 9, 'name': 3, 'todo': 2, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Examples/DimensionZero.lean: {'name': 5, 'math': 25, 'todo': 13, 'forward': 3, 'lean': 4} tables=0 remaining=8 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Degree.lean: {'math': 42, 'todo': 7, 'name': 3, 'forward': 4, 'lean': 3} tables=0 remaining=3 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Adjunction.lean: {'math': 60, 'todo': 13, 'forward': 2, 'name': 13, 'lean': 6} tables=0 remaining=4 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Band.lean: {'math': 50, 'todo': 15, 'name': 3, 'forward': 7, 'lean': 37} tables=0 remaining=5 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Examples/DoubleWell.lean: {'math': 101, 'name': 5, 'forward': 12, 'todo': 17, 'lean': 1} tables=0 remaining=6 todo=17 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Examples/HandlePushout.lean: {'name': 11, 'todo': 31, 'math': 72, 'forward': 4, 'lean': 5} tables=0 remaining=8 todo=31 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Examples/MoebiusBand.lean: {'todo': 18, 'math': 65, 'name': 3, 'forward': 8, 'lean': 7} tables=0 remaining=8 todo=18 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Comparison.lean: {'math': 80, 'name': 28, 'todo': 31, 'forward': 19, 'lean': 30} tables=0 remaining=11 todo=31 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Fibration.lean: {'math': 28, 'todo': 4, 'forward': 2, 'name': 3, 'lean': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Connectivity.lean: {'math': 119, 'todo': 38, 'forward': 12, 'name': 2, 'module': 1, 'lean': 24, 'forward_lean': 1} tables=0 remaining=26 todo=38 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Family/Reattachment.lean: {'math': 32, 'todo': 15, 'name': 6, 'forward': 2, 'lean': 8} tables=0 remaining=12 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/CWModel/Relative.lean: {'math': 147, 'todo': 21, 'name': 11, 'forward': 13, 'module-unchecked': 1, 'lean': 16} tables=0 remaining=3 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Attachment.lean: {'math': 137, 'todo': 76, 'name': 11, 'forward': 5, 'lean': 47} tables=0 remaining=35 todo=76 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Family/Comparison.lean: {'math': 138, 'todo': 16, 'name': 13, 'forward': 8, 'lean': 32, 'forward_lean': 1} tables=0 remaining=7 todo=16 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Examples/RealProjectivePlane.lean: {'math': 184, 'todo': 26, 'lean': 6, 'name': 13, 'forward': 27} tables=0 remaining=10 todo=26 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Homology.lean: {'math': 84, 'name': 4, 'todo': 18, 'forward': 16, 'lean': 31} tables=0 remaining=3 todo=18 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/CharacteristicHomotopy.lean: {'math': 207, 'todo': 41, 'name': 20, 'forward': 18, 'lean': 51} tables=0 remaining=15 todo=41 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/PolarPath.lean: {'math': 80, 'todo': 9, 'name': 5, 'forward': 4, 'lean': 4} tables=0 remaining=2 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Strict.lean: {'math': 23, 'name': 4, 'todo': 3, 'module': 2, 'forward': 2, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/InnerDisc.lean: {'math': 112, 'todo': 27, 'forward': 7, 'name': 4, 'lean': 25} tables=0 remaining=1 todo=27 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/HandlePushout.lean: {'math': 137, 'todo': 50, 'name': 22, 'forward': 6, 'lean': 16} tables=0 remaining=21 todo=50 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Family/FiberHomotopyEquiv.lean: {'math': 161, 'todo': 26, 'name': 14, 'forward': 4, 'lean': 14} tables=0 remaining=20 todo=26 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/NegativeDisc.lean: {'math': 88, 'todo': 30, 'name': 5, 'forward': 4, 'lean': 12} tables=0 remaining=8 todo=30 long=0
+TauCeti/Geometry/Manifold/Morse/Cerf/Basic.lean: {'name': 6, 'math': 27, 'todo': 5, 'forward': 9, 'module': 1, 'lean': 20} tables=0 remaining=2 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Cerf/Isolated.lean: {'math': 28, 'name': 8, 'todo': 6, 'forward': 4, 'lean': 6} tables=0 remaining=5 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/ComplexIndex.lean: {'todo': 1, 'math': 1, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/Cerf/NormalForm.lean: {'math': 53, 'name': 3, 'todo': 9, 'forward': 2, 'lean': 9} tables=0 remaining=2 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/Cerf/Fold.lean: {'math': 43, 'todo': 8, 'name': 6, 'forward': 2, 'lean': 23} tables=0 remaining=7 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Cerf/BirthDeathPoint.lean: {'math': 42, 'todo': 14, 'name': 8, 'forward': 10, 'lean': 41} tables=0 remaining=13 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/Cerf/Trajectory.lean: {'math': 54, 'todo': 25, 'forward': 2, 'name': 4, 'lean': 12} tables=0 remaining=18 todo=25 long=0
+TauCeti/Geometry/Manifold/Morse/ChartTransition.lean: {'todo': 18, 'math': 51, 'forward': 12, 'name': 3, 'lean': 17} tables=0 remaining=6 todo=18 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Reattachment.lean: {'math': 141, 'name': 12, 'todo': 36, 'forward': 11, 'lean': 39} tables=0 remaining=26 todo=36 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Map.lean: {'math': 195, 'todo': 30, 'forward': 27, 'lean': 49, 'name': 9} tables=0 remaining=6 todo=30 long=0
+TauCeti/Geometry/Manifold/Morse/CriticalPointContinuation.lean: {'math': 7, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/ComplexProjectiveSpace.lean: {'todo': 27, 'forward_lean': 3, 'math': 20, 'name': 3, 'forward': 16, 'lean': 5} tables=0 remaining=4 todo=27 long=0
+TauCeti/Geometry/Manifold/Morse/Connected.lean: {'math': 37, 'todo': 4, 'forward': 10, 'module-unchecked': 1, 'lean': 3} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/CriticalPoints/Icc.lean: {'math': 6, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Circle.lean: {'math': 152, 'todo': 10, 'forward_lean': 5, 'module-unchecked': 1, 'forward': 33, 'name': 1, 'lean': 22} tables=0 remaining=6 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/Cerf/Generic.lean: {'math': 128, 'name': 9, 'todo': 22, 'forward': 13, 'module-unchecked': 1, 'lean': 56} tables=0 remaining=20 todo=22 long=0
+TauCeti/Geometry/Manifold/Morse/CriticalPoints/Invariant.lean: {'math': 19, 'name': 1, 'forward': 1, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Cell/Width.lean: {'math': 142, 'todo': 41, 'name': 15, 'forward': 3, 'lean': 47} tables=0 remaining=13 todo=41 long=0
+TauCeti/Geometry/Manifold/Morse/ConstantContinuation.lean: {'math': 110, 'todo': 4, 'forward': 10, 'forward_lean': 2, 'name': 3, 'lean': 28} tables=0 remaining=2 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/CriticalPoints/Band.lean: {'math': 101, 'forward': 22, 'todo': 9, 'lean': 49, 'name': 4} tables=0 remaining=6 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/CriticalPoints/Count.lean: {'math': 50, 'forward': 32, 'lean': 47, 'todo': 17, 'name': 1} tables=0 remaining=9 todo=17 long=0
+TauCeti/Geometry/Manifold/Morse/ContinuationPotential/Flow.lean: {'math': 122, 'todo': 21, 'name': 10, 'forward': 17, 'lean': 58} tables=0 remaining=10 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/ContinuationPotential/Basic.lean: {'math': 163, 'todo': 33, 'name': 7, 'module': 1, 'forward': 16, 'lean': 26} tables=0 remaining=4 todo=33 long=0
+TauCeti/Geometry/Manifold/Morse/CriticalPoints.lean: {'todo': 14, 'math': 91, 'name': 7, 'module-unchecked': 2, 'forward': 43, 'lean': 123} tables=0 remaining=10 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/CriticalPoints/Perturbation.lean: {'math': 31, 'forward': 3, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/DG/CellEvaluation.lean: {'math': 35, 'name': 4, 'forward': 10, 'todo': 4, 'lean': 21} tables=0 remaining=4 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/Fibration.lean: {'math': 50, 'forward_lean': 1, 'todo': 13, 'name': 9, 'forward': 4, 'lean': 5} tables=0 remaining=5 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/DG/BarraudCornea.lean: {'math': 41, 'todo': 13, 'name': 12, 'forward': 20, 'lean': 39} tables=0 remaining=5 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/DG/ChoiceNaturality.lean: {'math': 40, 'name': 8, 'todo': 7, 'forward_lean': 2, 'forward': 10, 'lean': 48} tables=0 remaining=2 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/LoopChain.lean: {'math': 55, 'forward_lean': 1, 'name': 10, 'todo': 16, 'forward': 11, 'module-unchecked': 1, 'lean': 14} tables=0 remaining=7 todo=16 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/Cell.lean: {'math': 67, 'forward_lean': 1, 'todo': 6, 'name': 14, 'forward': 7, 'lean': 13} tables=0 remaining=2 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/DG/BasepointChange.lean: {'math': 50, 'name': 18, 'todo': 10, 'forward': 13, 'lean': 55} tables=0 remaining=3 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Aspherical.lean: {'math': 93, 'todo': 10, 'name': 11, 'forward': 7, 'lean': 36} tables=0 remaining=9 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/Covering.lean: {'math': 99, 'forward_lean': 1, 'todo': 22, 'name': 14, 'forward': 12, 'lean': 17} tables=0 remaining=12 todo=22 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/SpectralSequence.lean: {'math': 26, 'forward_lean': 1, 'todo': 1, 'name': 8, 'forward': 2, 'module-unchecked': 1, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/Signed.lean: {'math': 64, 'forward_lean': 1, 'todo': 4, 'name': 10, 'forward': 7, 'lean': 11} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Coefficients.lean: {'math': 17, 'todo': 7, 'name': 5, 'forward': 8, 'lean': 9} tables=0 remaining=1 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/PathLoop.lean: {'math': 106, 'forward_lean': 1, 'todo': 16, 'name': 12, 'forward': 15, 'lean': 13} tables=0 remaining=4 todo=16 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/Basic.lean: {'forward_lean': 3, 'todo': 10, 'math': 149, 'name': 9, 'forward': 28, 'lean': 38} tables=0 remaining=6 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Constant.lean: {'math': 32, 'name': 8, 'forward': 6, 'todo': 1, 'lean': 14} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Covering.lean: {'math': 15, 'todo': 6, 'name': 5, 'forward': 2, 'lean': 4} tables=0 remaining=4 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/DG/CollapseMap.lean: {'math': 43, 'name': 9, 'forward': 17, 'todo': 1, 'lean': 43} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/Classical.lean: {'math': 185, 'forward_lean': 1, 'todo': 14, 'name': 18, 'forward': 29, 'lean': 42} tables=0 remaining=3 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Circle/TreeChange.lean: {'math': 113, 'forward_lean': 2, 'todo': 14, 'name': 19, 'forward': 18, 'module': 1, 'lean': 19} tables=0 remaining=5 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Cochain/Classical.lean: {'math': 53, 'name': 18, 'todo': 14, 'forward': 14, 'lean': 47} tables=0 remaining=1 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Diffeomorph.lean: {'math': 48, 'todo': 2, 'name': 8, 'forward': 8, 'lean': 23} tables=0 remaining=0 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Classical.lean: {'math': 75, 'name': 20, 'todo': 23, 'forward': 22, 'module-unchecked': 1, 'lean': 75} tables=0 remaining=3 todo=23 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Gauge.lean: {'math': 18, 'todo': 9, 'name': 1, 'forward': 6, 'module-unchecked': 1, 'lean': 12} tables=0 remaining=7 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Cochain.lean: {'math': 70, 'todo': 29, 'name': 22, 'forward': 31, 'lean': 105} tables=0 remaining=11 todo=29 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Continuation.lean: {'math': 88, 'name': 9, 'forward': 12, 'todo': 10, 'lean': 72} tables=0 remaining=5 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Continuation/Augmentation.lean: {'math': 81, 'name': 4, 'todo': 9, 'forward': 13, 'lean': 63} tables=0 remaining=3 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Levels.lean: {'math': 12, 'name': 6, 'forward': 12, 'lean': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/DG/DirectMap/RowFinite.lean: {'math': 31, 'name': 25, 'todo': 11, 'forward': 12, 'lean': 11} tables=0 remaining=5 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/DG/DegreeZero.lean: {'math': 105, 'name': 16, 'todo': 21, 'forward': 15, 'lean': 54, 'module-unchecked': 3} tables=0 remaining=12 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/DG/LocalSystem.lean: {'math': 38, 'todo': 4, 'name': 10, 'forward': 4, 'lean': 15} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Fibration.lean: {'math': 62, 'todo': 23, 'name': 11, 'forward': 14, 'module-unchecked': 2, 'lean': 48} tables=0 remaining=5 todo=23 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Identity.lean: {'math': 62, 'name': 14, 'todo': 20, 'lean': 26, 'forward': 9, 'tactic': 1} tables=0 remaining=9 todo=20 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Opposite/Poincare/Continuation.lean: {'math': 42, 'name': 7, 'todo': 5, 'forward': 3, 'lean': 22} tables=0 remaining=0 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/DG/LivesOver.lean: {'math': 44, 'todo': 9, 'name': 7, 'forward': 2, 'lean': 36} tables=0 remaining=6 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/DG/DirectMap/TotalSpace.lean: {'math': 67, 'name': 25, 'forward': 14, 'todo': 14, 'lean': 53} tables=0 remaining=6 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/DG/DirectMap.lean: {'math': 111, 'todo': 32, 'forward': 33, 'name': 25, 'lean': 89} tables=0 remaining=7 todo=32 long=0
+TauCeti/Geometry/Manifold/Morse/DG/MorseComplex.lean: {'math': 55, 'lean': 21, 'name': 16, 'forward': 16, 'todo': 7} tables=0 remaining=3 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/DG/DirectMap/Functoriality.lean: {'math': 56, 'todo': 26, 'name': 22, 'forward': 9, 'lean': 85} tables=0 remaining=6 todo=26 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Opposite/Continuation.lean: {'math': 86, 'name': 18, 'forward': 9, 'todo': 7, 'module-unchecked': 1, 'lean': 37} tables=0 remaining=3 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Opposite/Poincare/Duality.lean: {'math': 69, 'todo': 2, 'name': 17, 'forward': 16, 'lean': 29} tables=0 remaining=1 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Opposite/Transpose.lean: {'math': 48, 'todo': 13, 'name': 10, 'forward': 6, 'lean': 12} tables=0 remaining=5 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Opposite.lean: {'math': 113, 'name': 36, 'todo': 10, 'forward': 27, 'lean': 59} tables=0 remaining=6 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Orientation.lean: {'math': 55, 'todo': 3, 'name': 12, 'forward': 4, 'lean': 24} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Pullback.lean: {'math': 57, 'name': 19, 'todo': 19, 'forward': 16, 'lean': 36} tables=0 remaining=7 todo=19 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Opposite/Poincare/Lefschetz.lean: {'math': 108, 'todo': 9, 'name': 22, 'forward': 16, 'lean': 62} tables=0 remaining=3 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Prod.lean: {'math': 73, 'todo': 5, 'name': 16, 'forward': 6, 'module': 1, 'lean': 23} tables=0 remaining=5 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Parametrized.lean: {'math': 103, 'todo': 29, 'name': 19, 'forward': 21, 'lean': 75} tables=0 remaining=3 todo=29 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/Basic.lean: {'math': 23, 'name': 4, 'module': 1, 'forward': 9, 'todo': 4, 'lean': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/DG/SecondPage/Fibration.lean: {'math': 42, 'todo': 17, 'name': 11, 'forward': 4, 'lean': 13} tables=0 remaining=7 todo=17 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/Cell.lean: {'math': 43, 'name': 8, 'forward': 6, 'todo': 3, 'lean': 16} tables=0 remaining=2 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/DG/SpectralSequence.lean: {'math': 35, 'name': 10, 'todo': 4, 'forward': 3, 'lean': 25} tables=0 remaining=2 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/FundamentalClass.lean: {'math': 56, 'name': 7, 'todo': 8, 'forward': 8, 'lean': 14} tables=0 remaining=4 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/Fibration.lean: {'math': 51, 'name': 13, 'todo': 11, 'module-unchecked': 1, 'forward': 6, 'lean': 14} tables=0 remaining=3 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/DG/SignedMorseComplex.lean: {'math': 54, 'name': 18, 'forward': 16, 'todo': 6, 'lean': 37, 'module-unchecked': 1} tables=0 remaining=3 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/AttachingCoefficient.lean: {'math': 45, 'todo': 11, 'name': 13, 'forward': 10, 'lean': 21} tables=0 remaining=5 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Representing.lean: {'math': 62, 'todo': 10, 'name': 31, 'forward': 18, 'lean': 51} tables=0 remaining=1 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/LivesOver.lean: {'math': 30, 'name': 2, 'forward': 2, 'lean': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/DG/SecondPage.lean: {'math': 77, 'todo': 30, 'name': 17, 'forward': 16, 'lean': 33} tables=0 remaining=9 todo=30 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/SpectralSequence.lean: {'math': 23, 'name': 10, 'forward': 2, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sweep.lean: {'math': 18, 'name': 2, 'forward': 1, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/TrivialFibration.lean: {'math': 37, 'todo': 14, 'forward': 4, 'name': 6, 'module-unchecked': 2, 'lean': 4} tables=0 remaining=11 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/Sweep.lean: {'math': 48, 'todo': 16, 'name': 12, 'forward': 4, 'lean': 9} tables=0 remaining=4 todo=16 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sublevel.lean: {'math': 43, 'todo': 21, 'name': 6, 'forward': 23, 'lean': 41} tables=0 remaining=13 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/DG/RealProjectivePlane.lean: {'todo': 48, 'math': 116, 'name': 18, 'forward': 25, 'module': 2, 'lean': 33} tables=0 remaining=7 todo=48 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/PathLoop.lean: {'math': 68, 'name': 16, 'todo': 14, 'forward': 12, 'module-unchecked': 1, 'lean': 19} tables=0 remaining=5 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/DG/TopColumn/Umkehr.lean: {'math': 38, 'todo': 29, 'name': 12, 'forward': 6, 'module': 1, 'lean': 7} tables=0 remaining=18 todo=29 long=0
+TauCeti/Geometry/Manifold/Morse/DG/TopColumn/Degree.lean: {'math': 78, 'name': 8, 'todo': 14, 'lean': 32, 'forward': 6} tables=0 remaining=8 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/DG/TwistedComplex.lean: {'math': 26, 'name': 6, 'todo': 7, 'forward': 14, 'forward_lean': 3, 'lean': 20} tables=0 remaining=2 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/DG/TopColumn/Continuation.lean: {'math': 99, 'name': 10, 'todo': 7, 'module-unchecked': 2, 'forward': 10, 'lean': 36} tables=0 remaining=4 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/DG/TrivialFibration/FundamentalChain.lean: {'math': 60, 'todo': 18, 'name': 13, 'module': 1, 'forward': 8, 'module-unchecked': 1, 'lean': 23} tables=0 remaining=14 todo=18 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Umkehr/Identity.lean: {'math': 13, 'todo': 11, 'name': 16, 'lean': 23, 'forward': 7} tables=0 remaining=2 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Unbroken.lean: {'math': 32, 'todo': 5, 'name': 14, 'forward': 11, 'lean': 8, 'module': 1, 'module-unchecked': 1} tables=0 remaining=2 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Sphere/Hopf.lean: {'math': 187, 'todo': 30, 'name': 16, 'forward': 18, 'module': 1, 'lean': 25} tables=0 remaining=24 todo=30 long=0
+TauCeti/Geometry/Manifold/Morse/DG/Umkehr.lean: {'math': 54, 'todo': 12, 'name': 9, 'forward': 12, 'lean': 28} tables=0 remaining=3 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Deformation/Band.lean: {'math': 42, 'todo': 9, 'name': 6, 'forward': 5, 'lean': 14} tables=0 remaining=0 todo=9 long=0
+TauCeti/Geometry/Manifold/Morse/DG/TrivialFibration.lean: {'math': 62, 'todo': 53, 'name': 37, 'forward': 31, 'lean': 37, 'module-unchecked': 2} tables=0 remaining=20 todo=53 long=0
+TauCeti/Geometry/Manifold/Morse/Deformation/Cohomology.lean: {'math': 23, 'todo': 20, 'name': 11, 'forward': 8, 'lean': 3} tables=0 remaining=12 todo=20 long=0
+TauCeti/Geometry/Manifold/Morse/Deformation/Attachment.lean: {'math': 56, 'todo': 8, 'forward': 3, 'name': 3, 'lean': 2} tables=0 remaining=3 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Deformation/Collar.lean: {'math': 31, 'todo': 14, 'forward': 5, 'name': 5, 'lean': 10} tables=0 remaining=12 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/Deformation/Cofibration.lean: {'math': 40, 'todo': 17, 'name': 5, 'forward': 10, 'lean': 15} tables=0 remaining=16 todo=17 long=0
+TauCeti/Geometry/Manifold/Morse/DG/TopColumn.lean: {'math': 86, 'todo': 75, 'name': 26, 'forward': 39, 'module-unchecked': 3, 'lean': 44, 'tactic': 1} tables=0 remaining=43 todo=75 long=0
+TauCeti/Geometry/Manifold/Morse/DG/TrivialFibration/TopColumn.lean: {'math': 87, 'todo': 53, 'name': 7, 'forward': 16, 'module-unchecked': 2, 'lean': 26} tables=0 remaining=47 todo=53 long=0
+TauCeti/Geometry/Manifold/Morse/Deformation.lean: {'math': 97, 'todo': 40, 'forward': 20, 'lean': 32, 'name': 3} tables=0 remaining=37 todo=40 long=0
+TauCeti/Geometry/Manifold/Morse/EulerCharacteristic.lean: {'math': 49, 'todo': 20, 'name': 4, 'forward': 14, 'lean': 13} tables=0 remaining=2 todo=20 long=0
+TauCeti/Geometry/Manifold/Morse/Diffeomorph.lean: {'math': 90, 'module-unchecked': 3, 'forward': 12, 'lean': 65, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/BlownUpPlane/MomentMap.lean: {'math': 33, 'todo': 19, 'name': 3, 'forward_lean': 2, 'forward': 6, 'lean': 2} tables=0 remaining=1 todo=19 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/BlownUpPlane/Kahler.lean: {'math': 38, 'todo': 28, 'name': 4, 'forward_lean': 2, 'forward': 8, 'module-unchecked': 2, 'lean': 1} tables=0 remaining=4 todo=28 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/Bowl.lean: {'math': 35, 'module-unchecked': 1, 'forward': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/BlownUpPlane/FixedPoints.lean: {'todo': 27, 'math': 93, 'forward': 28, 'name': 8, 'module': 1, 'module-unchecked': 1} tables=0 remaining=2 todo=27 long=0
+TauCeti/Geometry/Manifold/Morse/Deformation/Homology.lean: {'math': 82, 'todo': 71, 'name': 16, 'forward': 25, 'lean': 29} tables=0 remaining=42 todo=71 long=0
+TauCeti/Geometry/Manifold/Morse/Deformation/Normalized.lean: {'math': 131, 'name': 3, 'forward': 12, 'todo': 55, 'lean': 29} tables=0 remaining=47 todo=55 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/BlownUpPlane/Basic.lean: {'todo': 19, 'math': 155, 'module-unchecked': 3, 'forward': 14, 'forward_lean': 1, 'name': 1, 'lean': 5} tables=1 remaining=1 todo=19 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/BlownUpPlane/MorseSmale.lean: {'math': 54, 'todo': 3, 'forward_lean': 1, 'name': 2, 'forward': 8, 'lean': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/BlownUpPlane/Manifold.lean: {'math': 152, 'todo': 39, 'name': 12, 'module': 1, 'forward': 20, 'lean': 17, 'tactic': 1} tables=0 remaining=2 todo=39 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/BlownUpPlane/Morse.lean: {'math': 96, 'todo': 17, 'name': 4, 'forward_lean': 1, 'forward': 15, 'module': 1, 'lean': 16} tables=1 remaining=0 todo=17 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/Circle/PseudoGradient.lean: {'math': 16, 'forward_lean': 1, 'todo': 8, 'module-unchecked': 1, 'name': 1, 'forward': 6} tables=0 remaining=2 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/StandardMetric.lean: {'todo': 5, 'name': 8, 'math': 73, 'lean': 3, 'forward': 9} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/Saddle.lean: {'math': 55, 'todo': 4, 'forward': 13, 'name': 1, 'module-unchecked': 1} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/RealProjectiveSpace.lean: {'forward_lean': 1, 'todo': 23, 'math': 40, 'name': 6, 'forward': 5, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=7 todo=23 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/Exhaustion.lean: {'math': 36, 'todo': 8, 'name': 17, 'forward': 3, 'lean': 1} tables=0 remaining=5 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/CWModel.lean: {'math': 46, 'name': 7, 'forward': 5, 'todo': 6, 'lean': 4} tables=0 remaining=0 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/ExponentialConvergence.lean: {'todo': 11, 'math': 76, 'forward': 13, 'name': 4, 'lean': 7} tables=0 remaining=7 todo=11 long=0
+TauCeti/Geometry/Manifold/Morse/Exhaustion.lean: {'name': 3, 'forward': 2, 'todo': 2, 'math': 2, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/CubicFamily.lean: {'math': 141, 'todo': 2, 'forward': 17, 'name': 2, 'lean': 8} tables=0 remaining=2 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/PseudoGradient.lean: {'name': 12, 'math': 138, 'forward': 14, 'todo': 4, 'lean': 5} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/Circle/Basic.lean: {'todo': 8, 'math': 130, 'forward': 20, 'name': 3, 'lean': 6} tables=0 remaining=0 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/SublevelRetraction.lean: {'math': 37, 'todo': 35, 'forward': 7, 'name': 8} tables=0 remaining=2 todo=35 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Relative.lean: {'name': 6, 'lean': 6, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/FundamentalGroup.lean: {'math': 24, 'todo': 7, 'name': 4, 'forward': 7, 'lean': 10} tables=0 remaining=5 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/RealProjectivePlane.lean: {'forward_lean': 1, 'todo': 43, 'math': 106, 'name': 24, 'forward': 11, 'lean': 9} tables=0 remaining=7 todo=43 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Basic.lean: {'math': 49, 'todo': 4, 'name': 11, 'forward': 8, 'lean': 18} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/QuadraticWell.lean: {'math': 193, 'name': 4, 'forward': 29, 'todo': 8, 'lean': 26} tables=0 remaining=7 todo=8 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Universal/Linearization.lean: {'math': 32, 'todo': 4, 'name': 4, 'forward': 3, 'module-unchecked': 1, 'lean': 4} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Examples/Trajectory.lean: {'math': 100, 'name': 12, 'forward': 19, 'todo': 21, 'lean': 3} tables=0 remaining=2 todo=21 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Universal/Differential.lean: {'math': 54, 'forward': 5, 'name': 5, 'todo': 4, 'module': 1, 'lean': 5} tables=0 remaining=2 todo=4 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Universal/Residual.lean: {'math': 35, 'name': 11, 'todo': 3, 'forward': 2} tables=0 remaining=0 todo=3 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Strong.lean: {'math': 46, 'forward': 8, 'todo': 13, 'name': 6, 'lean': 44} tables=0 remaining=13 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Universal/SardSmale.lean: {'math': 38, 'name': 4, 'todo': 13, 'forward': 2, 'lean': 5} tables=0 remaining=8 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/Chain.lean: {'math': 19, 'todo': 14, 'name': 1, 'forward': 2, 'module-unchecked': 2, 'lean': 10} tables=0 remaining=14 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Universal/ZeroManifold.lean: {'math': 88, 'name': 13, 'todo': 15, 'forward': 12, 'lean': 1} tables=0 remaining=5 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Generic/Inequalities.lean: {'math': 80, 'todo': 31, 'name': 3, 'forward': 15, 'module': 1, 'module-unchecked': 2, 'lean': 39} tables=0 remaining=5 todo=31 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/BoxCrossing.lean: {'math': 39, 'name': 4, 'todo': 12, 'forward': 5, 'lean': 44} tables=0 remaining=9 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/Compactification.lean: {'math': 44, 'todo': 24, 'name': 6, 'forward': 6, 'lean': 20} tables=0 remaining=24 todo=24 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/EntranceGraph.lean: {'math': 103, 'forward': 8, 'todo': 2, 'name': 1, 'lean': 44} tables=0 remaining=2 todo=2 long=0
+TauCeti/Geometry/Manifold/Morse/ExponentialConvergence.lean: {'math': 168, 'todo': 46, 'forward': 27, 'name': 10, 'lean': 61} tables=0 remaining=39 todo=46 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/Homotopy.lean: {'math': 90, 'todo': 36, 'name': 7, 'forward': 4, 'module-unchecked': 1, 'lean': 22} tables=0 remaining=15 todo=36 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/FixedTime.lean: {'math': 105, 'todo': 14, 'forward': 6, 'name': 6, 'lean': 59} tables=0 remaining=13 todo=14 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/ParametrizedPair.lean: {'math': 73, 'todo': 29, 'name': 10, 'forward': 4, 'lean': 32} tables=0 remaining=1 todo=29 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/Pair.lean: {'math': 107, 'name': 8, 'forward': 12, 'todo': 13, 'module-unchecked': 1, 'lean': 72} tables=0 remaining=12 todo=13 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/TransverseDisc.lean: {'math': 102, 'name': 4, 'todo': 1, 'forward': 7, 'lean': 55} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/GradientFlow/StableSet.lean: {'math': 39, 'name': 1, 'forward': 6, 'lean': 32} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Manifold/Morse/HandleRetraction.lean: {'math': 27, 'todo': 15, 'name': 5, 'forward': 2, 'lean': 18} tables=0 remaining=9 todo=15 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/Corner.lean: {'math': 148, 'name': 8, 'forward': 4, 'todo': 12, 'lean': 118} tables=0 remaining=0 todo=12 long=0
+TauCeti/Geometry/Manifold/Morse/Hessian/Mul.lean: {'math': 20, 'todo': 10, 'name': 1, 'forward': 4, 'lean': 6} tables=0 remaining=2 todo=10 long=0
+TauCeti/Geometry/Manifold/Morse/Index.lean: {'name': 5, 'math': 17, 'forward': 12, 'todo': 1, 'lean': 11} tables=0 remaining=1 todo=1 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/LongNeck.lean: {'math': 172, 'name': 12, 'todo': 20, 'forward': 14, 'lean': 42} tables=0 remaining=2 todo=20 long=0
+TauCeti/Geometry/Manifold/Morse/IntegralHomology.lean: {'math': 10, 'name': 7, 'todo': 6, 'forward': 4, 'module': 1, 'lean': 6} tables=0 remaining=0 todo=6 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/Map.lean: {'math': 166, 'name': 12, 'module-unchecked': 1, 'todo': 41, 'forward': 14, 'lean': 125} tables=0 remaining=31 todo=41 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/Broken.lean: {'math': 177, 'name': 9, 'forward': 21, 'module-unchecked': 2, 'lean': 222, 'todo': 7} tables=0 remaining=5 todo=7 long=0
+TauCeti/Geometry/Manifold/Morse/Gluing/Transverse.lean: {'math': 179, 'name': 11, 'forward': 3, 'todo': 25, 'module-unchecked': 2, 'module': 1, 'lean': 96} tables=0 remaining=21 todo=25 long=0
+TauCeti/Geometry/Manifold/Morse/GradientFlow.lean: {'math': 127, 'todo': 26, 'forward': 40, 'lean': 71, 'name': 2, 'forward_lean': 1} tables=0 remaining=10 todo=26 long=0
+TauCeti/Geometry/Manifold/Morse/Hessian.lean: {'math': 87, 'todo': 14, 'forward': 38, 'name': 2, 'lean': 131} tables=0 remaining=13 todo=14 long=0

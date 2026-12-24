@@ -8,12 +8,14 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.LeafMeasure
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
 
+set_option doc.verso true
+
 /-!
 # A measurable label for the intersection of an atom and an orbit
 
 Record the original label and the values of the normalized leaf measure
 on a countable family of tests. These tests identify each probability.
-Assume `m` is right invariant and the orbit is measurable.
+Assume $`m` is right invariant and the orbit is measurable.
 If the leaf volume is positive and finite,
 a fiber of the new label is the original atom intersected with the orbit.
 This supplies the partition used to compare leaf measures in the entropy bound.
@@ -62,9 +64,9 @@ theorem leafOrbitLabel_eq_of_mem [MeasurableMul V] [m.IsMulRightInvariant] {x y 
     (hy : a y = a x) (ho : y ∈ orbit V x) : leafOrbitLabel m a y = leafOrbitLabel m a x := by
   simp only [leafOrbitLabel, hy, normalizedLeaf_eq_of_mem m hy ho]
 
-/-- Assume `m` is right invariant and the orbit is measurable.
-If the leaf volume is positive and finite, the fiber through `x` equals the atom intersected
-with the orbit of `x`. -/
+/-- Assume {lean}`m` is right invariant and the orbit is measurable.
+If the leaf volume is positive and finite, the fiber through {lean}`x` equals the atom intersected
+with the orbit of {lean}`x`. -/
 theorem preimage_leafOrbitLabel_singleton [MeasurableMul V] [m.IsMulRightInvariant] {x : X}
     (ho : MeasurableSet (orbit V x))
     (hp : leafVolume m a x ≠ 0) (hf : leafVolume m a x ≠ ∞) :

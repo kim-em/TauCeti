@@ -11,6 +11,8 @@ public import TauCeti.Topology.Algebra.Group.MatrixCoordinates
 import Mathlib.Topology.Algebra.MvPolynomial
 import TauCeti.Analysis.Polynomial.Recurrence
 
+set_option doc.verso true
+
 /-!
 # Polynomial identities on stabilizers
 
@@ -25,7 +27,7 @@ parameter. Passing to the limit lowers the common degree bound by one.
 
 ## References
 
-N. A. Shah, *Unipotent flows on homogeneous spaces*, TIFR thesis (1994),
+N. A. Shah, _Unipotent flows on homogeneous spaces_, TIFR thesis (1994),
 Theorem 2.4(3) and Proposition 2.12, pp. 18–22. Shah uses exterior powers
 and recurrence in projective space. Here we prove the polynomial identity
 directly from the loss of degree at escaping roots. The use of polynomial

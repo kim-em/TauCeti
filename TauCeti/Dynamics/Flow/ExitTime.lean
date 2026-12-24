@@ -13,107 +13,119 @@ import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Dynamics.Flow.OmegaLimit
 import TauCeti.Topology.IsLocalHomeomorph.Basic
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exit times of a flow from a closed set
 
-Let `ϕ` be a flow of `ℝ` on a topological space `α` and let `P` be a subset of `α`. The
-**exit time** of a point `x` from `P` (`Flow.exitTime ϕ P x`) is the supremum in `[0, ∞]` of the
-times `t ≥ 0` such that the trajectory of `x` stays in `P` during `[0, t]`. It is `0` outside `P`
-and on the points of `P` leaving it immediately, and `∞` exactly on the points whose forward orbit
-stays in `P` (`Flow.exitTime_eq_top_iff`). Flowing for a time `s` up to the exit time lowers the
-exit time by `s` (`Flow.exitTime_flow_eq_sub`). When `P` is closed, the trajectory of a point of
-`P` stays in `P` up to and including its exit time (`Flow.le_exitTime_iff`).
+Let $`\phi` be a flow of $`\mathbb{R}` on a topological space $`\alpha` and let $`P` be a subset of
+$`\alpha`. The *exit time* of a point $`x` from $`P` ($`\operatorname{exitTime}(\phi, P, x)`) is the
+supremum in $`[0, \infty]` of the times $`t \ge 0` such that the trajectory of $`x` stays in $`P`
+during $`[0, t]`. It is $`0` outside $`P` and on the points of $`P` leaving it immediately, and
+$`\infty` exactly on the points whose forward orbit stays in $`P`
+({forward}`Flow.exitTime_eq_top_iff`). Flowing for a time $`s` up to the exit time lowers the exit
+time by $`s` ({forward}`Flow.exitTime_flow_eq_sub`). When $`P` is closed, the trajectory of a point
+of $`P` stays in $`P` up to and including its exit time ({forward}`Flow.le_exitTime_iff`).
 
-These are the data of the index-pair arguments of Conley index theory. For `t ≥ 0` the sets
+These are the data of the index-pair arguments of Conley index theory. For $`t \ge 0` the sets
 
-* `N_t = {x ∈ P | t ≤ exitTime x}` of points staying in `P` for time `t`,
-* `E_t = {x ∈ P | exitTime x ≤ t}` of points leaving `P` by time `t`,
-* `S⁺ = {x | exitTime x = ∞}` of points whose forward orbit stays in `P`
+* $`N_t = \{x \in P \mid t \le \operatorname{exitTime}(x)\}` of points staying in $`P` for time
+  $`t`,
+* $`E_t = \{x \in P \mid \operatorname{exitTime}(x) \le t\}` of points leaving $`P` by time $`t`,
+* $`S^+ = \{x \mid \operatorname{exitTime}(x) = \infty\}` of points whose forward orbit stays in
+  $`P`
 
-cover `P` as `P = N_t ∪ E_t` with `S⁺ = ⋂ₜ N_t`. The sets `N_t` and `S⁺` are closed
-(`Flow.isClosed_setOf_le_exitTime`, `Flow.isClosed_setOf_exitTime_eq_top`), and so is `E_t` when
-the exit time is continuous on `P` as a map to `[0, ∞]` (`Flow.isClosed_setOf_exitTime_le`).
+cover $`P` as $`P = N_t \cup E_t` with $`S^+ = \bigcap_t N_t`. The sets $`N_t` and $`S^+` are closed
+({forward}`Flow.isClosed_setOf_le_exitTime`, {forward}`Flow.isClosed_setOf_exitTime_eq_top`), and so
+is $`E_t` when the exit time is continuous on $`P` as a map to $`[0, \infty]`
+({forward}`Flow.isClosed_setOf_exitTime_le`).
 
-The exit time vanishes exactly when the trajectory leaves `P` at times arbitrarily close to `0`
-(`Flow.exitTime_eq_zero_iff_frequently`). For closed `P` it is always upper semicontinuous
-(`Flow.upperSemicontinuous_exitTime`): a trajectory found outside `P` at some time keeps nearby
-trajectories outside `P` at that time. So exit times tend to `0` near a point leaving `P`
-immediately (`Flow.tendsto_exitTime_nhds_zero`). Lower semicontinuity is a genuine condition:
-it fails, for instance, when a trajectory touches the boundary of `P` from inside and only leaves
-`P` later, since nearby trajectories may leave at the touching time. It holds at a point `x` of
-`P` (`Flow.lowerSemicontinuousWithinAt_exitTime`) when the trajectory of `x` lies in the interior
-of `P` at every positive time before its exit and the points of `P` near `x` all stay in `P`
-during a common initial time interval. When this holds at every point of a closed set `P` of
-positive exit time, the exit time is continuous on `P` (`Flow.continuousOn_exitTime`), which is
-the hypothesis of the deformation below. The file `TauCeti/Dynamics/Flow/ExitTime/Deriv.lean`
-verifies the common-initial-interval condition, and immediate exit, by the signs of derivatives
-along the flow of functions describing `P`; the interior-trajectory condition must be proved
-separately.
+The exit time vanishes exactly when the trajectory leaves $`P` at times arbitrarily close to $`0`
+({forward}`Flow.exitTime_eq_zero_iff_frequently`). For closed $`P` it is always upper semicontinuous
+({forward}`Flow.upperSemicontinuous_exitTime`): a trajectory found outside $`P` at some time keeps
+nearby trajectories outside $`P` at that time. So exit times tend to $`0` near a point leaving $`P`
+immediately ({forward}`Flow.tendsto_exitTime_nhds_zero`). Lower semicontinuity is a genuine
+condition: it fails, for instance, when a trajectory touches the boundary of $`P` from inside and
+only leaves $`P` later, since nearby trajectories may leave at the touching time. It holds at a
+point $`x` of $`P` ({forward}`Flow.lowerSemicontinuousWithinAt_exitTime`) when the trajectory of
+$`x` lies in the interior of $`P` at every positive time before its exit and the points of $`P` near
+$`x` all stay in $`P` during a common initial time interval. When this holds at every point of a
+closed set $`P` of positive exit time, the exit time is continuous on $`P`
+({forward}`Flow.continuousOn_exitTime`), which is the hypothesis of the deformation below. The file
+{module -checked}`TauCeti.Dynamics.Flow.ExitTime.Deriv` verifies the common-initial-interval
+condition, and immediate exit, by the signs of derivatives along the flow of functions describing
+$`P`; the interior-trajectory condition must be proved separately.
 
-The **flow stopped at the exit** (`Flow.stopAtExit ϕ P t`) sends `x` to its position at time
-`min t (exitTime x)`. It maps `P` into `P`, it fixes the points of exit time zero, and it maps
-`E_t` to points of `P` of exit time zero (`Flow.mapsTo_stopAtExit_setOf_exitTime_le`). When the
-exit time is continuous on `P`, it is a continuous self-map of `P` (`Flow.stopAtExitMap`)
-homotopic to the identity relative to any set `L` of points of exit time zero
-(`Flow.homotopicRel_stopAtExitMap`): flow each point for the fraction `u ∈ [0, 1]` of its stopped
-time. When `L` is exactly the set of points of `P` of exit time zero, as for the exit set of the
-index pair `(P, L)` in the Conley–Zehnder argument, the stopped flow is therefore a self-map of
-the pair `(P, L)` homotopic to the identity relative to `L` which carries `E_t` into `L`.
+The *flow stopped at the exit* ($`\operatorname{stopAtExit}(\phi, P, t)`) sends $`x` to its position
+at time $`\min(t, \operatorname{exitTime}(x))`. It maps $`P` into $`P`, it fixes the points of exit
+time zero, and it maps $`E_t` to points of $`P` of exit time zero
+({forward}`Flow.mapsTo_stopAtExit_setOf_exitTime_le`). When the exit time is continuous on $`P`, it
+is a continuous self-map of $`P` ({forward}`Flow.stopAtExitMap`) homotopic to the identity relative
+to any set $`L` of points of exit time zero ({forward}`Flow.homotopicRel_stopAtExitMap`): flow each
+point for the fraction $`u \in [0, 1]` of its stopped time. When $`L` is exactly the set of points
+of $`P` of exit time zero, as for the exit set of the index pair $`(P, L)` in the Conley–Zehnder
+argument, the stopped flow is therefore a self-map of the pair $`(P, L)` homotopic to the identity
+relative to $`L` which carries $`E_t` into $`L`.
 
-Finally the forward-trapped set `S⁺` is carried by the flow towards the maximal invariant subset
-`Inv(P) = {x | ∀ t, ϕ t x ∈ P}`, which is closed when `P` is
-(`Flow.isClosed_setOf_forall_apply_mem` in `TauCeti/Dynamics/Flow/OmegaLimit.lean`): when `P` is
-compact and `α` is Hausdorff, `S⁺` is eventually carried into every open neighbourhood of
-`Inv(P)` (`Flow.eventually_mapsTo_setOf_exitTime_eq_top`), by the attraction of sets eventually
-mapped into `P` (`Flow.eventually_mapsTo_of_isCompact_of_isOpen` in the same file). On the
-forward invariant set `S⁺` (`Flow.isForwardInvariant_setOf_exitTime_eq_top`), each time-`t` map
-with `t ≥ 0` is homotopic to the identity (`Flow.homotopic_id_restrict` in
-`TauCeti/Dynamics/Flow/Basic.lean`).
+Finally the forward-trapped set $`S^+` is carried by the flow towards the maximal invariant subset
+$`\operatorname{Inv}(P) = \{x \mid \forall t,\ \phi(t, x) \in P\}`, which is closed when $`P` is
+({name}`Flow.isClosed_setOf_forall_apply_mem` in {module}`TauCeti.Dynamics.Flow.OmegaLimit`): when
+$`P` is compact and $`\alpha` is Hausdorff, $`S^+` is eventually carried into every open
+neighbourhood of $`\operatorname{Inv}(P)` ({forward}`Flow.eventually_mapsTo_setOf_exitTime_eq_top`),
+by the attraction of sets eventually mapped into $`P`
+({name}`Flow.eventually_mapsTo_of_isCompact_of_isOpen` in the same file). On the forward invariant
+set $`S^+` ({forward}`Flow.isForwardInvariant_setOf_exitTime_eq_top`), each time-$`t` map with
+$`t \ge 0` is homotopic to the identity ({name}`Flow.homotopic_id_restrict` in
+{module}`TauCeti.Dynamics.Flow.Basic`).
 
-Exit times are natural under semiconjugacies. If a map `π : β → α` carries the trajectories of a
-flow `ψ` on `β` to those of `ϕ`, then the exit time of `x` from `π⁻¹(P)` under `ψ` is the exit time
-of `π x` from `P` under `ϕ` (`Flow.exitTime_preimage`). When `π` is a surjective local
-homeomorphism, such as the projection of a space onto its quotient by a discrete group, continuity
-of the exit time therefore descends from `π⁻¹(P)` to `P`
-(`Flow.continuousOn_exitTime_of_isLocalHomeomorph`); this is how exit times of a flow on a
-quotient are computed from a lifted flow.
+Exit times are natural under semiconjugacies. If a map $`\pi : \beta \to \alpha` carries the
+trajectories of a flow $`\psi` on $`\beta` to those of $`\phi`, then the exit time of $`x` from
+$`\pi^{-1}(P)` under $`\psi` is the exit time of $`\pi x` from $`P` under $`\phi`
+({forward}`Flow.exitTime_preimage`). When $`\pi` is a surjective local homeomorphism, such as the
+projection of a space onto its quotient by a discrete group, continuity of the exit time therefore
+descends from $`\pi^{-1}(P)` to $`P` ({forward}`Flow.continuousOn_exitTime_of_isLocalHomeomorph`);
+this is how exit times of a flow on a quotient are computed from a lifted flow.
 
 ## Main definitions
 
-* `Flow.exitTime`: the exit time from a set, with values in `[0, ∞]`.
-* `Flow.stopAtExit`: the flow stopped on leaving a set.
-* `Flow.stopAtExitMap`: the stopped flow as a continuous self-map of a closed set, for a
+* {forward}`Flow.exitTime`: the exit time from a set, with values in $`[0, \infty]`.
+* {forward}`Flow.stopAtExit`: the flow stopped on leaving a set.
+* {forward}`Flow.stopAtExitMap`: the stopped flow as a continuous self-map of a closed set, for a
   continuous exit time.
 
 ## Main results
 
-* `Flow.le_exitTime_iff`: from a point of a closed set `P`, the trajectory stays in `P` during
-  `[0, t]` exactly when `t` is at most the exit time.
-* `Flow.exitTime_flow_eq_sub`: the exit time decreases at unit speed along the trajectory.
-* `Flow.isClosed_setOf_le_exitTime`, `Flow.isClosed_setOf_exitTime_le`: the sets `N_t` and `E_t`
-  are closed.
-* `Flow.exitTime_eq_zero_iff_frequently`: the exit time vanishes exactly at immediate exits.
-* `Flow.exitTime_preimage`: exit times are preserved by semiconjugacies of flows.
-* `Flow.upperSemicontinuous_exitTime`: the exit time from a closed set is upper semicontinuous.
-* `Flow.lowerSemicontinuousWithinAt_exitTime`, `Flow.continuousOn_exitTime`: lower
-  semicontinuity at a point with an interior trajectory and a common initial interval in `P` for
-  its neighbours, and continuity on `P` when this holds at every point of positive exit time.
-* `Flow.homotopicRel_stopAtExitMap`: the stopped flow is homotopic to the identity relative to
-  the points of exit time zero.
-* `Flow.mapsTo_stopAtExit_setOf_exitTime_le`: the stopped flow at time `t` sends the points
-  leaving by time `t` to points of exit time zero.
-* `Flow.continuousOn_exitTime_of_isLocalHomeomorph`: continuity of the exit time descends along a
-  local homeomorphism.
-* `Flow.eventually_mapsTo_setOf_exitTime_eq_top`: for compact `P`, the points whose forward orbit
-  stays in `P` eventually enter every open neighbourhood of the maximal invariant subset of `P`.
+* {forward}`Flow.le_exitTime_iff`: from a point of a closed set $`P`, the trajectory stays in $`P`
+  during $`[0, t]` exactly when $`t` is at most the exit time.
+* {forward}`Flow.exitTime_flow_eq_sub`: the exit time decreases at unit speed along the trajectory.
+* {forward}`Flow.isClosed_setOf_le_exitTime`, {forward}`Flow.isClosed_setOf_exitTime_le`: the sets
+  $`N_t` and $`E_t` are closed.
+* {forward}`Flow.exitTime_eq_zero_iff_frequently`: the exit time vanishes exactly at immediate
+  exits.
+* {forward}`Flow.exitTime_preimage`: exit times are preserved by semiconjugacies of flows.
+* {forward}`Flow.upperSemicontinuous_exitTime`: the exit time from a closed set is upper
+  semicontinuous.
+* {forward}`Flow.lowerSemicontinuousWithinAt_exitTime`, {forward}`Flow.continuousOn_exitTime`: lower
+  semicontinuity at a point with an interior trajectory and a common initial interval in $`P` for
+  its neighbours, and continuity on $`P` when this holds at every point of positive exit time.
+* {forward}`Flow.homotopicRel_stopAtExitMap`: the stopped flow is homotopic to the identity relative
+  to the points of exit time zero.
+* {forward}`Flow.mapsTo_stopAtExit_setOf_exitTime_le`: the stopped flow at time $`t` sends the
+  points leaving by time $`t` to points of exit time zero.
+* {forward}`Flow.continuousOn_exitTime_of_isLocalHomeomorph`: continuity of the exit time descends
+  along a local homeomorphism.
+* {forward}`Flow.eventually_mapsTo_setOf_exitTime_eq_top`: for compact $`P`, the points whose
+  forward orbit stays in $`P` eventually enter every open neighbourhood of the maximal invariant
+  subset of $`P`.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Inventiones Mathematicae 73 (1983), 33–49 (the deformation of an index pair by
   the flow stopped at the exit, and the injectivity of restriction to the invariant set).
-* D. Salamon, *Connected simple systems and the Conley index of isolated invariant sets*,
+* D. Salamon, _Connected simple systems and the Conley index of isolated invariant sets_,
   Transactions of the American Mathematical Society 291 (1985), 1–41 (exit times of index pairs).
 -/
 
@@ -130,33 +142,34 @@ section ExitTime
 
 variable (ϕ : Flow ℝ α) (P : Set α)
 
-/-- The **exit time** of `x` from `P`: the supremum in `[0, ∞]` of the times `t ≥ 0` such that
-the trajectory of `x` stays in `P` during `[0, t]`. It is `0` for `x ∉ P`. -/
+/-- The *exit time* of {lean}`x` from {lean}`P`: the supremum in $`[0, \infty]` of the times
+$`t \ge 0` such that the trajectory of {lean}`x` stays in {lean}`P` during $`[0, t]`. It is $`0` for
+$`x \notin P`. -/
 noncomputable def exitTime (x : α) : ℝ≥0∞ :=
   ⨆ (t : ℝ≥0) (_ : ∀ s ∈ Icc (0 : ℝ) t, ϕ s x ∈ P), (t : ℝ≥0∞)
 
 variable {ϕ P} {x : α}
 
-/-- A time during which the trajectory stays in `P` is at most the exit time. -/
+/-- A time during which the trajectory stays in {lean}`P` is at most the exit time. -/
 theorem le_exitTime {t : ℝ≥0} (h : ∀ s ∈ Icc (0 : ℝ) t, ϕ s x ∈ P) :
     (t : ℝ≥0∞) ≤ ϕ.exitTime P x :=
   le_iSup₂ (f := fun (t : ℝ≥0) (_ : ∀ s ∈ Icc (0 : ℝ) t, ϕ s x ∈ P) ↦ (t : ℝ≥0∞)) t h
 
-/-- Before its exit time the trajectory lies in `P`. -/
+/-- Before its exit time the trajectory lies in {lean}`P`. -/
 theorem apply_mem_of_lt_exitTime {s : ℝ} (hs₀ : 0 ≤ s) (hs : ENNReal.ofReal s < ϕ.exitTime P x) :
     ϕ s x ∈ P := by
   obtain ⟨t, ht⟩ := lt_iSup_iff.1 hs
   obtain ⟨hPt, hst⟩ := lt_iSup_iff.1 ht
   exact hPt s ⟨hs₀, ((ENNReal.ofReal_lt_coe_iff hs₀).1 hst).le⟩
 
-/-- Outside `P` the exit time is zero. -/
+/-- Outside {lean}`P` the exit time is zero. -/
 theorem exitTime_eq_zero_of_notMem (hx : x ∉ P) : ϕ.exitTime P x = 0 := by
   refine ENNReal.iSup_eq_zero.2 fun t ↦ ENNReal.iSup_eq_zero.2 fun h ↦ absurd ?_ hx
   simpa using h 0 ⟨le_rfl, t.coe_nonneg⟩
 
-/-- **Characterization of the exit time.** From a point of a closed set `P`, the trajectory stays
-in `P` during `[0, t]` exactly when `t` is at most the exit time: the supremum defining the exit
-time is attained when it is finite. -/
+/-- *Characterization of the exit time.* From a point of a closed set {lean}`P`, the trajectory
+stays in {lean}`P` during $`[0, t]` exactly when {lean}`t` is at most the exit time: the supremum
+defining the exit time is attained when it is finite. -/
 theorem le_exitTime_iff (hP : IsClosed P) (hx : x ∈ P) {t : ℝ≥0} :
     (t : ℝ≥0∞) ≤ ϕ.exitTime P x ↔ ∀ s ∈ Icc (0 : ℝ) t, ϕ s x ∈ P := by
   refine ⟨fun h ↦ ?_, le_exitTime⟩
@@ -171,19 +184,19 @@ theorem le_exitTime_iff (hP : IsClosed P) (hx : x ∈ P) {t : ℝ≥0} :
     simpa using hx
   · exact (closure_Ico ht.symm).symm.subset.trans (hA.closure_subset_iff.2 hIco)
 
-/-- From a point of a closed set `P`, the trajectory lies in `P` at every time `s ≥ 0` up to and
-including the exit time. -/
+/-- From a point of a closed set {lean}`P`, the trajectory lies in {lean}`P` at every time
+$`s \ge 0` up to and including the exit time. -/
 theorem apply_mem_of_le_exitTime (hP : IsClosed P) (hx : x ∈ P) {s : ℝ} (hs₀ : 0 ≤ s)
     (hs : ENNReal.ofReal s ≤ ϕ.exitTime P x) : ϕ s x ∈ P :=
   (le_exitTime_iff hP hx).1 hs s ⟨hs₀, (Real.coe_toNNReal s hs₀).ge⟩
 
-/-- The exit time is infinite exactly when the forward orbit stays in `P`. -/
+/-- The exit time is infinite exactly when the forward orbit stays in {lean}`P`. -/
 theorem exitTime_eq_top_iff : ϕ.exitTime P x = ∞ ↔ ∀ s : ℝ, 0 ≤ s → ϕ s x ∈ P :=
   ⟨fun h _ hs ↦ apply_mem_of_lt_exitTime hs (h ▸ ENNReal.ofReal_lt_top),
     fun h ↦ ENNReal.eq_top_of_forall_nnreal_le fun _ ↦ le_exitTime fun s hs ↦ h s hs.1⟩
 
-/-- **The exit time decreases at unit speed.** Flowing a point for a time `s` at most its exit time
-lowers the exit time by `s`. -/
+/-- *The exit time decreases at unit speed.* Flowing a point for a time {lean}`s` at most its exit
+time lowers the exit time by {lean}`s`. -/
 theorem exitTime_flow_eq_sub {s : ℝ≥0} (hs : (s : ℝ≥0∞) ≤ ϕ.exitTime P x) :
     ϕ.exitTime P (ϕ s x) = ϕ.exitTime P x - s := by
   -- the trajectory of `ϕ s x` during `[0, r]` is that of `x` during `[s, s + r]`, and the
@@ -212,7 +225,8 @@ theorem exitTime_flow_exitTime_eq_zero (h : ϕ.exitTime P x ≠ ∞) :
   rw [← ENNReal.coe_toNNReal_eq_toReal, exitTime_flow_eq_sub ENNReal.coe_toNNReal_le_self,
     ENNReal.coe_toNNReal h, tsub_self]
 
-/-- The points of a closed set `P` staying in `P` for time `t` form a closed set. -/
+/-- The points of a closed set {lean}`P` staying in {lean}`P` for time {lean}`t` form a closed set.
+-/
 theorem isClosed_setOf_le_exitTime (hP : IsClosed P) (t : ℝ≥0) :
     IsClosed {x ∈ P | (t : ℝ≥0∞) ≤ ϕ.exitTime P x} := by
   have : {x ∈ P | (t : ℝ≥0∞) ≤ ϕ.exitTime P x} = ⋂ s ∈ Icc (0 : ℝ) t, ϕ s ⁻¹' P := by
@@ -224,7 +238,7 @@ theorem isClosed_setOf_le_exitTime (hP : IsClosed P) (t : ℝ≥0) :
   rw [this]
   exact isClosed_biInter fun s _ ↦ hP.preimage (ϕ.continuous_toFun s)
 
-/-- The points whose forward orbit stays in a closed set `P` form a closed set. -/
+/-- The points whose forward orbit stays in a closed set {lean}`P` form a closed set. -/
 theorem isClosed_setOf_exitTime_eq_top (hP : IsClosed P) :
     IsClosed {x | ϕ.exitTime P x = ∞} := by
   have : {x | ϕ.exitTime P x = ∞} = ⋂ s ∈ Ici (0 : ℝ), ϕ s ⁻¹' P := by
@@ -233,13 +247,13 @@ theorem isClosed_setOf_exitTime_eq_top (hP : IsClosed P) :
   rw [this]
   exact isClosed_biInter fun s _ ↦ hP.preimage (ϕ.continuous_toFun s)
 
-/-- If the exit time is continuous on a closed set `P`, the points of `P` leaving it by time `t`
-form a closed set. -/
+/-- If the exit time is continuous on a closed set {lean}`P`, the points of {lean}`P` leaving it by
+time {lean}`t` form a closed set. -/
 theorem isClosed_setOf_exitTime_le (hP : IsClosed P) (hτ : ContinuousOn (ϕ.exitTime P) P)
     (t : ℝ≥0∞) : IsClosed {x ∈ P | ϕ.exitTime P x ≤ t} :=
   hτ.preimage_isClosed_of_isClosed hP isClosed_Iic
 
-/-- The points whose forward orbit stays in `P` form a forward invariant set. -/
+/-- The points whose forward orbit stays in {lean}`P` form a forward invariant set. -/
 theorem isForwardInvariant_setOf_exitTime_eq_top :
     IsForwardInvariant ϕ {x | ϕ.exitTime P x = ∞} := fun t ht x hx ↦ by
   simp only [mem_ofPred_eq, exitTime_eq_top_iff] at hx ⊢
@@ -255,29 +269,29 @@ section Semicontinuity
 
 variable {ϕ : Flow ℝ α} {P : Set α} {x : α}
 
-/-- A time `t` during which the trajectory stays in `P` is at most the exit time; for `t < 0`
-there is no condition. -/
+/-- A time {lean}`t` during which the trajectory stays in {lean}`P` is at most the exit time; for
+$`t < 0` there is no condition. -/
 theorem ofReal_le_exitTime {t : ℝ} (h : ∀ s ∈ Icc (0 : ℝ) t, ϕ s x ∈ P) :
     ENNReal.ofReal t ≤ ϕ.exitTime P x := by
   rcases lt_or_ge t 0 with ht | ht
   · simp [ENNReal.ofReal_of_nonpos ht.le]
   · exact le_exitTime fun s hs ↦ h s ⟨hs.1, hs.2.trans_eq (Real.coe_toNNReal t ht)⟩
 
-/-- **Exit times under a semiconjugacy.** If `f` carries the trajectories of a flow `ψ` to those
-of `ϕ`, the exit time of `y` from `f ⁻¹' P` under `ψ` is the exit time of `f y` from `P` under
-`ϕ`. -/
+/-- *Exit times under a semiconjugacy.* If {lean}`f` carries the trajectories of a flow {lean}`ψ` to
+those of {lean}`ϕ`, the exit time of {lean}`y` from {lean}`f ⁻¹' P` under {lean}`ψ` is the exit time
+of {lean}`f y` from {lean}`P` under {lean}`ϕ`. -/
 theorem exitTime_preimage {β : Type*} [TopologicalSpace β] {ψ : Flow ℝ β} {f : β → α}
     (hf : ∀ t y, f (ψ t y) = ϕ t (f y)) (y : β) :
     ψ.exitTime (f ⁻¹' P) y = ϕ.exitTime P (f y) := by
   simp only [exitTime, mem_preimage, hf]
 
-/-- A trajectory lying outside `P` at a time `s ≥ 0` leaves `P` by time `s`. -/
+/-- A trajectory lying outside {lean}`P` at a time $`s \ge 0` leaves {lean}`P` by time {lean}`s`. -/
 theorem exitTime_le_of_apply_notMem {s : ℝ} (hs : 0 ≤ s) (h : ϕ s x ∉ P) :
     ϕ.exitTime P x ≤ ENNReal.ofReal s :=
   not_lt.1 fun hlt ↦ h (apply_mem_of_lt_exitTime hs hlt)
 
-/-- **Immediate exits.** The exit time of `x` from `P` is zero exactly when the trajectory of `x`
-lies outside `P` at times `s ≥ 0` arbitrarily close to `0`. -/
+/-- *Immediate exits.* The exit time of {lean}`x` from {lean}`P` is zero exactly when the trajectory
+of {lean}`x` lies outside {lean}`P` at times $`s \ge 0` arbitrarily close to $`0`. -/
 theorem exitTime_eq_zero_iff_frequently :
     ϕ.exitTime P x = 0 ↔ ∃ᶠ s in 𝓝[≥] (0 : ℝ), ϕ s x ∉ P := by
   refine ⟨fun h hP ↦ ?_, fun h ↦ ?_⟩
@@ -295,15 +309,15 @@ theorem exitTime_eq_zero_iff_frequently :
     exact not_not.2 <| apply_mem_of_lt_exitTime hs.1
       (((ENNReal.ofReal_lt_ofReal_iff (ENNReal.ofReal_pos.1 hb0)).2 hs.2).trans hbx)
 
-/-- A trajectory lying outside `P` at all small times `s > 0` leaves `P` at once. -/
+/-- A trajectory lying outside {lean}`P` at all small times $`s > 0` leaves {lean}`P` at once. -/
 theorem exitTime_eq_zero_of_eventually_notMem (h : ∀ᶠ s in 𝓝[>] (0 : ℝ), ϕ s x ∉ P) :
     ϕ.exitTime P x = 0 :=
   exitTime_eq_zero_iff_frequently.2
     (h.frequently.filter_mono (nhdsWithin_mono _ Ioi_subset_Ici_self))
 
-/-- **Upper semicontinuity of the exit time.** The exit time from a closed set `P` is upper
-semicontinuous: the trajectories of points near `x` leave `P` at most slightly later than that of
-`x`. -/
+/-- *Upper semicontinuity of the exit time.* The exit time from a closed set {lean}`P` is upper
+semicontinuous: the trajectories of points near {lean}`x` leave {lean}`P` at most slightly later
+than that of {lean}`x`. -/
 theorem upperSemicontinuous_exitTime (hP : IsClosed P) : UpperSemicontinuous (ϕ.exitTime P) := by
   intro x r hr
   obtain ⟨s, -, hxs, hsr⟩ := ENNReal.lt_iff_exists_real_btwn.1 hr
@@ -317,18 +331,20 @@ theorem upperSemicontinuous_exitTime (hP : IsClosed P) : UpperSemicontinuous (ϕ
   exact (exitTime_le_of_apply_notMem hu.1 hy).trans_lt
     ((ENNReal.ofReal_le_ofReal hu.2).trans_lt hsr)
 
-/-- Near a point of a closed set `P` leaving `P` immediately, the exit times tend to `0`. -/
+/-- Near a point of a closed set {lean}`P` leaving {lean}`P` immediately, the exit times tend to
+$`0`. -/
 theorem tendsto_exitTime_nhds_zero (hP : IsClosed P) (hx : ϕ.exitTime P x = 0) :
     Tendsto (ϕ.exitTime P) (𝓝 x) (𝓝 0) :=
   ENNReal.tendsto_nhds_zero.2 fun ε hε ↦
     (upperSemicontinuousAt_iff.1 (upperSemicontinuous_exitTime hP x) ε (by rwa [hx])).mono
       fun _ h ↦ h.le
 
-/-- **Lower semicontinuity of the exit time.** Let `x` be a point whose trajectory lies in the
-interior of `P` at every time `s > 0` before its exit time, and suppose that the points of `P`
-near `x` all stay in `P` during a common time interval `[0, δ]`, `δ > 0`. Then the exit time is
-lower semicontinuous at `x` within `P`: the trajectories of the points of `P` near `x` stay in `P`
-at least almost as long as that of `x`. -/
+/-- *Lower semicontinuity of the exit time.* Let {lean}`x` be a point whose trajectory lies in the
+interior of {lean}`P` at every time $`s > 0` before its exit time, and suppose that the points of
+{lean}`P` near {lean}`x` all stay in {lean}`P` during a common time interval $`[0, \delta]`,
+$`\delta > 0`. Then the exit time is lower semicontinuous at {lean}`x` within {lean}`P`: the
+trajectories of the points of {lean}`P` near {lean}`x` stay in {lean}`P` at least almost as long as
+that of {lean}`x`. -/
 theorem lowerSemicontinuousWithinAt_exitTime
     (hin : ∃ δ > 0, ∀ᶠ y in 𝓝[P] x, ∀ s ∈ Icc (0 : ℝ) δ, ϕ s y ∈ P)
     (hint : ∀ s : ℝ, 0 < s → ENNReal.ofReal s < ϕ.exitTime P x → ϕ s x ∈ interior P) :
@@ -351,11 +367,11 @@ theorem lowerSemicontinuousWithinAt_exitTime
   · exact hyδ s ⟨hs.1, hsδ.trans (min_le_left _ _)⟩
   · exact interior_subset (hyK s ⟨hsδ, hs.2⟩)
 
-/-- **Continuity of the exit time.** Let `P` be closed. Suppose that the trajectory of every point
-of `P` lies in the interior of `P` at every time `s > 0` before its exit time, and that every point
-`x` of `P` of positive exit time has a common time interval `[0, δ]`, `δ > 0`, during which the
-points of `P` near `x` stay in `P`. Then the exit time is continuous on `P` as a map to
-`[0, ∞]`. -/
+/-- *Continuity of the exit time.* Let {lean}`P` be closed. Suppose that the trajectory of every
+point of {lean}`P` lies in the interior of {lean}`P` at every time $`s > 0` before its exit time,
+and that every point {lean}`x` of {lean}`P` of positive exit time has a common time interval
+$`[0, \delta]`, $`\delta > 0`, during which the points of {lean}`P` near {lean}`x` stay in
+{lean}`P`. Then the exit time is continuous on {lean}`P` as a map to $`[0, \infty]`. -/
 theorem continuousOn_exitTime (hP : IsClosed P)
     (hin : ∀ x ∈ P, ϕ.exitTime P x ≠ 0 →
       ∃ δ > 0, ∀ᶠ y in 𝓝[P] x, ∀ s ∈ Icc (0 : ℝ) δ, ϕ s y ∈ P)
@@ -374,18 +390,19 @@ section StopAtExit
 
 variable (ϕ : Flow ℝ α) (P : Set α)
 
-/-- The **flow stopped at the exit** from `P`: the position of `x` at time `min t (exitTime x)`.
-Points of `P` flow for time `t`, or until they leave `P` if that happens first. -/
+/-- The *flow stopped at the exit* from {lean}`P`: the position of {lean}`x` at time
+$`\min(t, \operatorname{exitTime}(x))`. Points of {lean}`P` flow for time {lean}`t`, or until they
+leave {lean}`P` if that happens first. -/
 noncomputable def stopAtExit (t : ℝ≥0) (x : α) : α :=
   ϕ (ENNReal.truncateToReal t (ϕ.exitTime P x)) x
 
 variable {ϕ P} {x : α} {t : ℝ≥0}
 
-/-- The stopped flow runs for the time `min t (exitTime x)`. -/
+/-- The stopped flow runs for the time $`\min(t, \operatorname{exitTime}(x))`. -/
 theorem stopAtExit_eq : ϕ.stopAtExit P t x = ϕ (min (t : ℝ≥0∞) (ϕ.exitTime P x)).toReal x := by
   rw [stopAtExit, ENNReal.truncateToReal]
 
-/-- Stopping the flow at time `0` does nothing. -/
+/-- Stopping the flow at time $`0` does nothing. -/
 @[simp]
 theorem stopAtExit_zero : ϕ.stopAtExit P 0 x = x := by
   simp [stopAtExit_eq]
@@ -404,20 +421,21 @@ theorem stopAtExit_of_exitTime_le (h : ϕ.exitTime P x ≤ t) :
     ϕ.stopAtExit P t x = ϕ (ϕ.exitTime P x).toReal x := by
   rw [stopAtExit, ENNReal.truncateToReal_eq_toReal ENNReal.coe_ne_top h]
 
-/-- The stopped flow maps a closed set `P` into itself. -/
+/-- The stopped flow maps a closed set {lean}`P` into itself. -/
 theorem mapsTo_stopAtExit (hP : IsClosed P) (t : ℝ≥0) : MapsTo (ϕ.stopAtExit P t) P P :=
   fun _ hx ↦ apply_mem_of_le_exitTime hP hx ENNReal.truncateToReal_nonneg
     (ENNReal.ofReal_truncateToReal_le _ _)
 
-/-- **The stopped flow ends at the exit.** At time `t`, the stopped flow sends the points of a
-closed set `P` which leave `P` by time `t` to points of `P` of exit time zero. -/
+/-- *The stopped flow ends at the exit.* At time {lean}`t`, the stopped flow sends the points of a
+closed set {lean}`P` which leave {lean}`P` by time {lean}`t` to points of {lean}`P` of exit time
+zero. -/
 theorem mapsTo_stopAtExit_setOf_exitTime_le (hP : IsClosed P) (t : ℝ≥0) :
     MapsTo (ϕ.stopAtExit P t) {x ∈ P | ϕ.exitTime P x ≤ t} {x ∈ P | ϕ.exitTime P x = 0} :=
   fun x hx ↦ ⟨mapsTo_stopAtExit hP t hx.1, by
     rw [stopAtExit_of_exitTime_le hx.2]
     exact exitTime_flow_exitTime_eq_zero (ne_top_of_le_ne_top ENNReal.coe_ne_top hx.2)⟩
 
-/-- If the exit time is continuous on `P`, so is the stopped flow. -/
+/-- If the exit time is continuous on {lean}`P`, so is the stopped flow. -/
 theorem continuousOn_stopAtExit (hτ : ContinuousOn (ϕ.exitTime P) P) (t : ℝ≥0) :
     ContinuousOn (ϕ.stopAtExit P t) P :=
   ϕ.cont'.comp_continuousOn
@@ -426,8 +444,8 @@ theorem continuousOn_stopAtExit (hτ : ContinuousOn (ϕ.exitTime P) P) (t : ℝ�
 
 variable (ϕ)
 
-/-- The flow stopped at the exit from a closed set `P` as a continuous self-map of `P`, for an exit
-time continuous on `P`. -/
+/-- The flow stopped at the exit from a closed set {lean}`P` as a continuous self-map of {lean}`P`,
+for an exit time continuous on {lean}`P`. -/
 noncomputable def stopAtExitMap (hP : IsClosed P) (hτ : ContinuousOn (ϕ.exitTime P) P)
     (t : ℝ≥0) : C(P, P) where
   toFun x := ⟨ϕ.stopAtExit P t x, mapsTo_stopAtExit hP t x.property⟩
@@ -439,10 +457,10 @@ theorem coe_stopAtExitMap_apply (hP : IsClosed P) (hτ : ContinuousOn (ϕ.exitTi
     (t : ℝ≥0) (x : P) : (ϕ.stopAtExitMap hP hτ t x : α) = ϕ.stopAtExit P t x :=
   (rfl)
 
-/-- **The stopped flow is a deformation of `P`.** For an exit time continuous on a closed set `P`,
-the stopped flow is homotopic to the identity of `P` relative to any set `L` of points of exit
-time zero, through the maps flowing each point for the fraction `u ∈ [0, 1]` of its stopped
-time. -/
+/-- *The stopped flow is a deformation of {lean}`P`.* For an exit time continuous on a closed set
+{lean}`P`, the stopped flow is homotopic to the identity of {lean}`P` relative to any set {lean}`L`
+of points of exit time zero, through the maps flowing each point for the fraction $`u \in [0, 1]` of
+its stopped time. -/
 theorem homotopicRel_stopAtExitMap (hP : IsClosed P) (hτ : ContinuousOn (ϕ.exitTime P) P)
     (t : ℝ≥0) {L : Set α} (hL : ∀ x ∈ L, ϕ.exitTime P x = 0) :
     (ContinuousMap.id P).HomotopicRel (ϕ.stopAtExitMap hP hτ t) {x : P | (x : α) ∈ L} := by
@@ -472,9 +490,9 @@ section Limit
 
 variable {ϕ : Flow ℝ α} {P : Set α}
 
-/-- If `P` is compact in a Hausdorff space, the points whose forward orbit stays in `P` are
-eventually carried by the flow into every open neighbourhood of the maximal invariant subset
-of `P`. -/
+/-- If {lean}`P` is compact in a Hausdorff space, the points whose forward orbit stays in {lean}`P`
+are eventually carried by the flow into every open neighbourhood of the maximal invariant subset of
+{lean}`P`. -/
 theorem eventually_mapsTo_setOf_exitTime_eq_top [T2Space α] (hP : IsCompact P) {U : Set α}
     (hU : IsOpen U) (hPU : {x | ∀ t, ϕ t x ∈ P} ⊆ U) :
     ∀ᶠ t in atTop, MapsTo (ϕ t) {x | ϕ.exitTime P x = ∞} U :=
@@ -490,11 +508,12 @@ section Semiconj
 
 variable {β : Type*} [TopologicalSpace β] {ϕ : Flow ℝ α} {ψ : Flow ℝ β} {π : β → α} {P : Set α}
 
-/-- **Continuity of the exit time descends along a local homeomorphism.** Let a local
-homeomorphism `π` carry the trajectories of `ψ` to those of `ϕ`, and let `P` lie in the range of
-`π`. If the exit time from `π⁻¹(P)` under `ψ` is continuous on `π⁻¹(P)`, then the exit time from
-`P` under `ϕ` is continuous on `P`: near each point of `P` it is the lifted exit time composed with
-a local inverse of `π` (`IsLocalHomeomorph.continuousOn_of_comp`). -/
+/-- *Continuity of the exit time descends along a local homeomorphism.* Let a local homeomorphism
+{lean}`π` carry the trajectories of {lean}`ψ` to those of {lean}`ϕ`, and let {lean}`P` lie in the
+range of {lean}`π`. If the exit time from $`\pi^{-1}(P)` under {lean}`ψ` is continuous on
+$`\pi^{-1}(P)`, then the exit time from {lean}`P` under {lean}`ϕ` is continuous on {lean}`P`: near
+each point of {lean}`P` it is the lifted exit time composed with a local inverse of {lean}`π`
+({name}`IsLocalHomeomorph.continuousOn_of_comp`). -/
 theorem continuousOn_exitTime_of_isLocalHomeomorph (hπ : IsLocalHomeomorph π)
     (h : ∀ t x, π (ψ t x) = ϕ t (π x)) (hP : P ⊆ range π)
     (hc : ContinuousOn (ψ.exitTime (π ⁻¹' P)) (π ⁻¹' P)) : ContinuousOn (ϕ.exitTime P) P :=

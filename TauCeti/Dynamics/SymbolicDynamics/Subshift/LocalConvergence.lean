@@ -9,26 +9,30 @@ public import TauCeti.Dynamics.SymbolicDynamics.Subshift
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.LocalConvergence.Basic
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.LocalConvergence.Compactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local compactness criteria on the full shift
 
-The compactness theorems for the topology of local convergence are stated for probability
-measures on the set `univ` of all configurations. Here they are restated for probability measures
-on the full shift `(⊤ : Subshift Γ I E)`, the configuration space of Gibbs measures.
+The compactness theorems for the topology of local convergence are stated for probability measures
+on the set {name}`Set.univ` of all configurations. Here they are restated for probability measures
+on the full shift, the top element of {name}`TauCeti.Subshift` (the subshift of all
+configurations), the configuration space of Gibbs measures.
 
 ## Main results
 
-* `TauCeti.Subshift.exists_tendsto_localConvergence_of_eventually_map_restrict_le`: a family of
-  probability measures on the full shift whose finite marginals are eventually dominated by
-  finite measures has a local limit along an ultrafilter.
-* `TauCeti.Subshift.isCompact_localConvergence_setOf_map_restrict_le`: the probability measures on
-  the full shift whose finite marginals are dominated by given finite measures form a compact set
-  for local convergence.
+* {forward}`TauCeti.Subshift.exists_tendsto_localConvergence_of_eventually_map_restrict_le`: a
+  family of probability measures on the full shift whose finite marginals are eventually dominated
+  by finite measures has a local limit along an ultrafilter.
+* {forward}`TauCeti.Subshift.isCompact_localConvergence_setOf_map_restrict_le`: the probability
+  measures on the full shift whose finite marginals are dominated by given finite measures form a
+  compact set for local convergence.
 
 ## References
 
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter (2011),
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter (2011),
   Proposition (4.9) and Theorem (4.22).
 -/
 

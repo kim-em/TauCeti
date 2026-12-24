@@ -11,33 +11,41 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Algebra.Module.ZLattice.Quotient
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates on the unit flat torus
 
-The unit flat torus `𝕋^d = ℝ^d / ℤ^d` (`TauCeti.HardSphere.UnitFlatTorus d`) and Mathlib's
-`UnitAddTorus (Fin d) = Fin d → ℝ / ℤ` are the same compact group: reducing each coordinate
-modulo `ℤ` identifies them (`TauCeti.HardSphere.UnitFlatTorus.coordEquiv`), as topological
-additive groups. It is the circle-coordinate isomorphism `Module.Basis.quotientLatticeEquiv`
-of a lattice basis, for the standard basis of `ℤ^d`. The lattice Haar measure of `𝕋^d` and the
-product of the Haar probability measures of the circle factors are both Haar probability
-measures, so the identification is measure preserving
-(`TauCeti.HardSphere.UnitFlatTorus.measurePreserving_coordEquiv`).
+The unit flat torus $`\mathbb{T}^d = \mathbb{R}^d / \mathbb{Z}^d`
+({forward_lean}`TauCeti.HardSphere.UnitFlatTorus d`) and Mathlib's
+$`\operatorname{UnitAddTorus}(\operatorname{Fin}(d)) = \operatorname{Fin}(d) \to \mathbb{R} / \mathbb{Z}`
+are the same compact group: reducing each coordinate modulo $`\mathbb{Z}` identifies them
+({forward}`TauCeti.HardSphere.UnitFlatTorus.coordEquiv`), as topological additive groups. It is the
+circle-coordinate isomorphism {name}`Module.Basis.quotientLatticeEquiv` of a lattice basis, for the
+standard basis of $`\mathbb{Z}^d`. The lattice Haar measure of $`\mathbb{T}^d` and the product of
+the Haar probability measures of the circle factors are both Haar probability measures, so the
+identification is measure preserving
+({forward}`TauCeti.HardSphere.UnitFlatTorus.measurePreserving_coordEquiv`).
 
-The norms differ: `𝕋^d` carries the Euclidean quotient norm, the distance to the lattice, while
-`UnitAddTorus (Fin d)` carries the supremum of the circle norms, so the identification is not an
-isometry in dimension at least two.
+The norms differ: $`\mathbb{T}^d` carries the Euclidean quotient norm, the distance to the lattice,
+while {forward_lean}`UnitAddTorus (Fin d)` carries the supremum of the circle norms, so the
+identification is not an isometry in dimension at least two.
 
 ## Main definitions
 
-* `TauCeti.HardSphere.UnitFlatTorus.coordEquiv`: the coordinate identification
-  `𝕋^d ≃ₜ+ UnitAddTorus (Fin d)`.
+* {forward}`TauCeti.HardSphere.UnitFlatTorus.coordEquiv`: the coordinate identification an
+  isomorphism of topological additive groups from $`\mathbb{T}^d` to
+  {forward_lean}`UnitAddTorus (Fin d)`.
 
 ## Main results
 
-* `TauCeti.HardSphere.UnitFlatTorus.coordEquiv_mk`: the identification reduces the coordinates of
-  a lift modulo `ℤ`, and `TauCeti.HardSphere.UnitFlatTorus.coordEquiv_symm_apply` inverts it.
-* `TauCeti.HardSphere.UnitFlatTorus.measurePreserving_coordEquiv`: it is measure preserving.
+* {forward}`TauCeti.HardSphere.UnitFlatTorus.coordEquiv_mk`: the identification reduces the
+  coordinates of a lift modulo $`\mathbb{Z}`, and
+  {forward}`TauCeti.HardSphere.UnitFlatTorus.coordEquiv_symm_apply` inverts it.
+* {forward}`TauCeti.HardSphere.UnitFlatTorus.measurePreserving_coordEquiv`: it is measure
+  preserving.
 -/
 
 public noncomputable section
@@ -52,11 +60,12 @@ variable {d : ℕ}
 
 namespace UnitFlatTorus
 
-/-- The coordinate identification of the unit flat torus `𝕋^d = ℝ^d / ℤ^d` with
-`UnitAddTorus (Fin d)`, reducing each coordinate of a lift modulo `ℤ`, as an isomorphism of
-topological additive groups: `Module.Basis.quotientLatticeEquiv` for the standard basis
-`FlatTorus.latticeBasis d` of `ℤ^d`. It is measure preserving (`measurePreserving_coordEquiv`)
-but not an isometry: the two tori carry the Euclidean and the supremum quotient norms. -/
+/-- The coordinate identification of the unit flat torus
+$`\mathbb{T}^d = \mathbb{R}^d / \mathbb{Z}^d` with {lean}`UnitAddTorus (Fin d)`, reducing each
+coordinate of a lift modulo $`\mathbb{Z}`, as an isomorphism of topological additive groups:
+{name}`Module.Basis.quotientLatticeEquiv` for the standard basis {lean}`FlatTorus.latticeBasis d` of
+$`\mathbb{Z}^d`. It is measure preserving ({forward}`measurePreserving_coordEquiv`) but not an
+isometry: the two tori carry the Euclidean and the supremum quotient norms. -/
 def coordEquiv (d : ℕ) : UnitFlatTorus d ≃ₜ+ UnitAddTorus (Fin d) :=
   -- `quotientLatticeEquiv` is stated for an additive subgroup `L` through `L.toIntSubmodule`; for
   -- `L = (FlatTorus.lattice d).toAddSubgroup` this is `FlatTorus.lattice d` by structure
@@ -65,7 +74,7 @@ def coordEquiv (d : ℕ) : UnitFlatTorus d ≃ₜ+ UnitAddTorus (Fin d) :=
     FlatTorus.instIsZLatticeLattice
   (FlatTorus.latticeBasis d).quotientLatticeEquiv (L := (FlatTorus.lattice d).toAddSubgroup)
 
-/-- The coordinate identification reduces the coordinates of a lift modulo `ℤ`. -/
+/-- The coordinate identification reduces the coordinates of a lift modulo $`\mathbb{Z}`. -/
 @[simp]
 theorem coordEquiv_mk (x : E[d]) :
     coordEquiv d (LatticeTorus.mk _ x) = fun i ↦ ((x i : ℝ) : UnitAddCircle) := by
@@ -90,8 +99,8 @@ theorem coordEquiv_symm_apply (x : Fin d → ℝ) :
       LatticeTorus.mk _ (WithLp.toLp 2 x) := by
   rw [ContinuousAddEquiv.symm_apply_eq, coordEquiv_mk]
 
-/-- The coordinate identification of `𝕋^d` with `UnitAddTorus (Fin d)` carries the lattice Haar
-measure to the product of the Haar probability measures of the circle factors. -/
+/-- The coordinate identification of $`\mathbb{T}^d` with {lean}`UnitAddTorus (Fin d)` carries the
+lattice Haar measure to the product of the Haar probability measures of the circle factors. -/
 theorem measurePreserving_coordEquiv :
     MeasurePreserving (coordEquiv d) volume volume := by
   have : IsProbabilityMeasure (volume : Measure (UnitFlatTorus d)) := ⟨volume_univ⟩

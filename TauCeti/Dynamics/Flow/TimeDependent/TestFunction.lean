@@ -12,26 +12,32 @@ public import TauCeti.Dynamics.Flow.TimeDependent
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Dynamics.Flow.Interval
 import TauCeti.Dynamics.Flow.Variational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test functions transported by a time-dependent flow
 
-Let `Y t T` be the two-time flow of a globally Lipschitz field `W` (`TauCeti.timeDependentFlow`),
-which carries a point at time `t` to its position at time `T`. For a test function `ζ` on space,
-`G (t, x) = ζ (Y t T x)` is constant along the trajectories of `W`, so it solves the transport
-equation `∂ₜG + ⟪W, ∇G⟫ = 0` (`TauCeti.fderiv_comp_timeDependentFlow_apply_eq_zero`). This is the
-test function of the duality method for continuity equations. The file records its smoothness, its
-transport equation, a bound on its spatial derivative, and where it vanishes.
+Let $`Y(t, T)` be the two-time flow of a globally Lipschitz field $`W`
+({name}`TauCeti.timeDependentFlow`), which carries a point at time $`t` to its position at time
+$`T`. For a test function $`\zeta` on space, $`G(t, x) = \zeta(Y(t, T, x))` is constant along the
+trajectories of $`W`, so it solves the transport equation
+$`\partial_t G + \langle W, \nabla G \rangle = 0`
+({forward}`TauCeti.fderiv_comp_timeDependentFlow_apply_eq_zero`). This is the test function of the
+duality method for continuity equations. The file records its smoothness, its transport equation, a
+bound on its spatial derivative, and where it vanishes.
 
 ## Main declarations
 
-* `TauCeti.contDiff_comp_timeDependentFlow`: `G` is smooth when `W` and `ζ` are.
-* `TauCeti.fderiv_comp_timeDependentFlow_apply_eq_zero`: `G` solves the transport equation.
-* `TauCeti.norm_fderiv_comp_timeDependentFlow_apply_le`: the spatial derivative of `G` is at most
-  `Lζ exp (L (T - t))` for `t ≤ T`.
-* `TauCeti.comp_timeDependentFlow_eq_zero_of_notMem_cthickening` and
-  `TauCeti.fderiv_comp_timeDependentFlow_eq_zero_of_notMem_cthickening`: `G` and its derivative
-  vanish off a thickening of `tsupport ζ`.
+* {forward}`TauCeti.contDiff_comp_timeDependentFlow`: $`G` is smooth when $`W` and $`\zeta` are.
+* {forward}`TauCeti.fderiv_comp_timeDependentFlow_apply_eq_zero`: $`G` solves the transport
+  equation.
+* {forward}`TauCeti.norm_fderiv_comp_timeDependentFlow_apply_le`: the spatial derivative of $`G` is
+  at most $`L_\zeta \exp(L (T - t))` for $`t \le T`.
+* {forward}`TauCeti.comp_timeDependentFlow_eq_zero_of_notMem_cthickening` and
+  {forward}`TauCeti.fderiv_comp_timeDependentFlow_eq_zero_of_notMem_cthickening`: $`G` and its
+  derivative vanish off a thickening of $`\operatorname{tsupport}(\zeta)`.
 -/
 
 public section
@@ -45,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {W : ℝ → E → E} {K : ℝ≥0} (hW : LipschitzWith K (timeDependentSuspension W)) {ζ : E → ℝ}
   (T : ℝ)
 
-/-- The test function `(t, x) ↦ ζ (Y t T x)` transported by a smooth flow is smooth. -/
+/-- The test function $`(t, x) \mapsto \zeta(Y(t, T, x))` transported by a smooth flow is smooth. -/
 theorem contDiff_comp_timeDependentFlow (hWs : ContDiff ℝ (⊤ : ℕ∞) fun p : ℝ × E ↦ W p.1 p.2)
     (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ) :
     ContDiff ℝ (⊤ : ℕ∞) fun p : ℝ × E ↦ ζ (timeDependentFlow W hW p.1 T p.2) := by
@@ -55,8 +61,8 @@ theorem contDiff_comp_timeDependentFlow (hWs : ContDiff ℝ (⊤ : ℕ∞) fun p
     h.comp (by fun_prop : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ ((p.1, T), p.2))
   exact ((hζ.of_le (by exact_mod_cast le_top)).comp h2).of_le (by exact_mod_cast Nat.le_succ n)
 
-/-- **The transported test function solves the transport equation**: `∂ₜG + ⟪W, ∇G⟫ = 0` for
-`G (t, x) = ζ (Y t T x)`. -/
+/-- *The transported test function solves the transport equation*:
+$`\partial_t G + \langle W, \nabla G \rangle = 0` for $`G(t, x) = \zeta(Y(t, T, x))`. -/
 theorem fderiv_comp_timeDependentFlow_apply_eq_zero
     (hWs : ContDiff ℝ (⊤ : ℕ∞) fun p : ℝ × E ↦ W p.1 p.2) (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ) (t : ℝ)
     (x : E) :
@@ -74,9 +80,10 @@ theorem fderiv_comp_timeDependentFlow_apply_eq_zero
   rw [hconst, timeDependentFlow_self] at hcomp
   exact ((hasDerivAt_const t _).unique hcomp).symm
 
-/-- **The spatial derivative of the transported test function.** If `ζ` is `Lζ`-Lipschitz and every
-`W s` is `L`-Lipschitz, then for `t ≤ T` the derivative of `G (t, x) = ζ (Y t T x)` in a spatial
-direction `h` is at most `Lζ exp (L (T - t)) ‖h‖`. -/
+/-- *The spatial derivative of the transported test function.* If {lean}`ζ` is {lean}`Lζ`-Lipschitz
+and every $`W(s)` is {lean}`L`-Lipschitz, then for $`t \le T` the derivative of
+$`G(t, x) = \zeta(Y(t, T, x))` in a spatial direction {lean}`h` is at most
+{lean}`Lζ * Real.exp (L * (T - t)) * ‖h‖`. -/
 theorem norm_fderiv_comp_timeDependentFlow_apply_le
     (hWs : ContDiff ℝ (⊤ : ℕ∞) fun p : ℝ × E ↦ W p.1 p.2) (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ)
     {Lζ L : ℝ≥0} (hζL : LipschitzWith Lζ ζ)
@@ -101,15 +108,16 @@ theorem norm_fderiv_comp_timeDependentFlow_apply_le
   refine (norm_fderiv_le_of_lipschitz ℝ hGL).trans_eq ?_
   rw [NNReal.coe_mul, Real.coe_toNNReal _ (Real.exp_nonneg _)]
 
-/-- The transported test function vanishes off the image of `tsupport ζ` under the flow back from
-time `T`. -/
+/-- The transported test function vanishes off the image of {lean}`tsupport ζ` under the flow back
+from time {lean}`T`. -/
 theorem comp_timeDependentFlow_eq_zero {S : Set ℝ} {t : ℝ} (ht : t ∈ S) {x : E}
     (hx : x ∉ (fun q : ℝ × E ↦ timeDependentFlow W hW T q.1 q.2) '' (S ×ˢ tsupport ζ)) :
     ζ (timeDependentFlow W hW t T x) = 0 :=
   image_eq_zero_of_notMem_tsupport fun h ↦ hx ⟨(t, timeDependentFlow W hW t T x), ⟨ht, h⟩,
     by simp [timeDependentFlow_trans, timeDependentFlow_self]⟩
 
-/-- For `χ` and `ζ` compactly supported, `χ(t) ζ (Y t T x)` is compactly supported. -/
+/-- For {lean}`χ` and {lean}`ζ` compactly supported, $`\chi(t) \zeta(Y(t, T, x))` is compactly
+supported. -/
 theorem hasCompactSupport_mul_comp_timeDependentFlow {χ : ℝ → ℝ} (hχc : HasCompactSupport χ)
     (hζc : HasCompactSupport ζ) :
     HasCompactSupport (fun p : ℝ × E ↦ χ p.1 * ζ (timeDependentFlow W hW p.1 T p.2)) := by
@@ -124,7 +132,7 @@ theorem hasCompactSupport_mul_comp_timeDependentFlow {χ : ℝ → ℝ} (hχc : 
       by simp [Φ, timeDependentFlow_trans, timeDependentFlow_self]⟩
   exact hcpt.of_isClosed_subset (isClosed_tsupport _) (closure_minimal hsub hcpt.isClosed)
 
-/-- A flow of a field bounded by `V` moves points by at most `V |s - T|`. -/
+/-- A flow of a field bounded by {lean}`V` moves points by at most {lean}`V * |s - T|`. -/
 theorem dist_timeDependentFlow_le {V : ℝ} (hWV : ∀ s x, ‖W s x‖ ≤ V) (s : ℝ) (x : E) :
     dist (timeDependentFlow W hW T s x) x ≤ V * |s - T| := by
   have h := convex_univ.norm_image_sub_le_of_norm_hasDerivWithin_le
@@ -133,8 +141,9 @@ theorem dist_timeDependentFlow_le {V : ℝ} (hWV : ∀ s x, ‖W s x‖ ≤ V) (
     (fun u _ ↦ hWV u _) (mem_univ T) (mem_univ s)
   rwa [timeDependentFlow_self, ← dist_eq_norm, Real.norm_eq_abs] at h
 
-/-- If `‖W‖ ≤ V` and `T ∈ [a, c]`, the transported test function `ζ (Y s T y)` vanishes at times
-`s ∈ (a - 1, c + 1)` and points `y` off the `V (c - a + 2)`-thickening of `tsupport ζ`. -/
+/-- If $`\|W\| \le V` and $`T \in [a, c]`, the transported test function $`\zeta(Y(s, T, y))`
+vanishes at times $`s \in (a - 1, c + 1)` and points {lean}`y` off the $`V(c - a + 2)`-thickening of
+{lean}`tsupport ζ`. -/
 private theorem comp_timeDependentFlow_eq_zero_of_mem_Ioo {V : ℝ} (hWV : ∀ s x, ‖W s x‖ ≤ V)
     {a c : ℝ} (hT : T ∈ Icc a c) {s : ℝ} (hs : s ∈ Ioo (a - 1) (c + 1)) {y : E}
     (hy : y ∉ cthickening (V * (c - a + 2)) (tsupport ζ)) :
@@ -146,8 +155,8 @@ private theorem comp_timeDependentFlow_eq_zero_of_mem_Ioo {V : ℝ} (hWV : ∀ s
   refine (dist_timeDependentFlow_le hW T hWV q.1 q.2).trans (mul_le_mul_of_nonneg_left ?_ hV)
   rw [abs_le]; constructor <;> linarith [hq.1.1, hq.1.2, hT.1, hT.2]
 
-/-- If `‖W‖ ≤ V` and `t, T ∈ [a, c]`, the transported test function `ζ (Y t T x)` vanishes off the
-`V (c - a + 2)`-thickening of `tsupport ζ`. -/
+/-- If $`\|W\| \le V` and $`t, T \in [a, c]`, the transported test function $`\zeta(Y(t, T, x))`
+vanishes off the $`V(c - a + 2)`-thickening of {lean}`tsupport ζ`. -/
 theorem comp_timeDependentFlow_eq_zero_of_notMem_cthickening {V : ℝ}
     (hWV : ∀ s x, ‖W s x‖ ≤ V) {a c : ℝ} (hT : T ∈ Icc a c) {t : ℝ} (ht : t ∈ Icc a c) {x : E}
     (hx : x ∉ cthickening (V * (c - a + 2)) (tsupport ζ)) :
@@ -155,9 +164,9 @@ theorem comp_timeDependentFlow_eq_zero_of_notMem_cthickening {V : ℝ}
   comp_timeDependentFlow_eq_zero_of_mem_Ioo hW T hWV hT
     ⟨by linarith [ht.1], by linarith [ht.2]⟩ hx
 
-/-- If `‖W‖ ≤ V` and `t, T ∈ [a, c]`, the derivative of the transported test function
-`(s, y) ↦ ζ (Y s T y)` vanishes at `(t, x)` for `x` off the `V (c - a + 2)`-thickening of
-`tsupport ζ`. -/
+/-- If $`\|W\| \le V` and $`t, T \in [a, c]`, the derivative of the transported test function
+$`(s, y) \mapsto \zeta(Y(s, T, y))` vanishes at $`(t, x)` for {lean}`x` off the
+$`V(c - a + 2)`-thickening of {lean}`tsupport ζ`. -/
 theorem fderiv_comp_timeDependentFlow_eq_zero_of_notMem_cthickening {V : ℝ}
     (hWV : ∀ s x, ‖W s x‖ ≤ V) {a c : ℝ} (hT : T ∈ Icc a c) {t : ℝ} (ht : t ∈ Icc a c) {x : E}
     (hx : x ∉ cthickening (V * (c - a + 2)) (tsupport ζ)) :

@@ -9,34 +9,42 @@ public import TauCeti.Dynamics.Billiard.ConvexTable.Comparison
 public import TauCeti.Dynamics.Billiard.ConvexTable.Exit
 public import TauCeti.Dynamics.Billiard.ConvexTable.OrientedLine.Measure
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The billiard ball map of a convex table preserves `sin δ dδ ds`
+# The billiard ball map of a convex table preserves $`\sin \delta \, d\delta \, ds`
 
-Let `γ` be a convex table of perimeter `ℓ` and `T = γ.billiardMap` its billiard map on
-`AddCircle ℓ × ℝ` in the coordinates `(s, δ)` (`TauCeti.ConvexTable.billiardMap`). This file
-proves:
+Let $`\gamma` be a convex table of perimeter $`\mathcal{l}` and $`T` =
+{name}`TauCeti.ConvexTable.billiardMap` of $`\gamma` its billiard map on
+{forward_lean (ns := TauCeti)}`AddCircle (ℓ : ℝ) × ℝ` in the coordinates $`(s, \delta)`
+({name}`TauCeti.ConvexTable.billiardMap`). This file proves:
 
-* `TauCeti.ConvexTable.measurable_billiardMap`: the total map is measurable, for every table of
-  class `C¹`. Off the phase cylinder `A = AddCircle ℓ × (0, π)` its values carry no meaning, but
-  its exit parameter is explicit there (`TauCeti.ConvexTable.billiardLift_fst_eq_ite`): `s` when
-  `sin δ < 0`, the junk value `0` when `cos δ = -1`, and otherwise the continuous exit parameter
-  `TauCeti.ConvexTable.exitParam`;
-* `TauCeti.measurePreserving_cosPhaseHomeomorph`: `Ψ(s, δ) = (s, cos δ)` carries the phase measure
-  `TauCeti.phaseMeasureOn ℓ` read on `A` to `ds ⊗ dv` on `AddCircle ℓ × (-1, 1)`;
-* `TauCeti.measurePreserving_phaseReversal`: the time reversal `I(s, δ) = (s, π − δ)` preserves the
-  phase measure on `A`;
-* `TauCeti.ConvexTable.measurePreserving_billiardHomeomorph` and
-  `TauCeti.ConvexTable.measurePreserving_billiardMap`: for every table of class `C¹`, the billiard
-  ball map preserves the phase measure `μ_A = ds ⊗ sin δ dδ` (`TauCeti.phaseMeasure`), on `A` and
-  as a self-map of `AddCircle ℓ × ℝ`.
+* {forward}`TauCeti.ConvexTable.measurable_billiardMap`: the total map is measurable, for every
+  table of class $`C^1`. Off the phase cylinder
+  $`A = \operatorname{AddCircle}(\ell) \times (0, \pi)` its values carry no meaning, but its exit
+  parameter is explicit there ({name}`TauCeti.ConvexTable.billiardLift_fst_eq_ite`): $`s` when
+  $`\sin \delta < 0`, the junk value $`0` when $`\cos \delta = -1`, and otherwise the continuous
+  exit parameter {name}`TauCeti.ConvexTable.exitParam`;
+* {forward}`TauCeti.measurePreserving_cosPhaseHomeomorph`: $`\Psi(s, \delta) = (s, \cos \delta)`
+  carries the phase measure {name}`TauCeti.phaseMeasureOn` at $`\ell` read on $`A` to
+  $`ds \otimes dv` on $`\operatorname{AddCircle}(\ell) \times (-1, 1)`;
+* {forward}`TauCeti.measurePreserving_phaseReversal`: the time reversal
+  $`I(s, \delta) = (s, \pi - \delta)` preserves the phase measure on $`A`;
+* {forward}`TauCeti.ConvexTable.measurePreserving_billiardHomeomorph` and
+  {forward}`TauCeti.ConvexTable.measurePreserving_billiardMap`: for every table of class $`C^1`, the
+  billiard ball map preserves the phase measure $`\mu_A = ds \otimes \sin \delta \, d\delta`
+  ({name}`TauCeti.phaseMeasure`), on $`A` and as a self-map of
+  {forward_lean (ns := TauCeti)}`AddCircle (ℓ : ℝ) × ℝ`.
 
-The proof needs no derivative of the billiard map, which for a table of class `C¹` need not be
-differentiable. The billiard ball map is `T = I ∘ Λ⁻¹ ∘ R ∘ Λ`
-(`TauCeti.ConvexTable.billiardHomeomorph`), where `Λ` sends a state to its oriented line and `R`
-reverses the orientation of lines. The map `Λ` carries `μ_A` to the measure `dθ ⊗ dc` on the
-oriented lines meeting the table (`TauCeti.ConvexTable.measurePreserving_orientedLineHomeomorph`),
-which `R` preserves (`TauCeti.measurePreserving_orientedLineReversal`), and `I` preserves `μ_A`.
+The proof needs no derivative of the billiard map, which for a table of class $`C^1` need not be
+differentiable. The billiard ball map is $`T = I \circ \Lambda^{-1} \circ R \circ \Lambda`
+({name}`TauCeti.ConvexTable.billiardHomeomorph`), where $`\Lambda` sends a state to its oriented
+line and $`R` reverses the orientation of lines. The map $`\Lambda` carries $`\mu_A` to the measure
+$`d\theta \otimes dc` on the oriented lines meeting the table
+({name}`TauCeti.ConvexTable.measurePreserving_orientedLineHomeomorph`), which $`R` preserves
+({name}`TauCeti.measurePreserving_orientedLineReversal`), and $`I` preserves $`\mu_A`.
 
 ## References
 
@@ -61,7 +69,7 @@ variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
 /-! ### Measurability -/
 
-/-- **The billiard lift is measurable** on `ℝ × ℝ`. -/
+/-- *The billiard lift is measurable* on $`\mathbb{R} \times \mathbb{R}`. -/
 theorem measurable_billiardLift : Measurable T.billiardLift := by
   have h₁ : Measurable fun p : ℝ × ℝ => (T.billiardLift p).1 := by
     have he : (fun p : ℝ × ℝ => (T.billiardLift p).1) = fun p =>
@@ -84,7 +92,7 @@ theorem measurable_billiardLift : Measurable T.billiardLift := by
   have := hd.comp h₁
   fun_prop
 
-/-- **The billiard map is measurable** on `AddCircle ℓ × ℝ`, for every table of class `C¹`. -/
+/-- *The billiard map is measurable* on {lean}`AddCircle ℓ × ℝ`, for every table of class $`C^1`. -/
 theorem measurable_billiardMap : Measurable T.billiardMap := by
   have hI : Measurable fun x : AddCircle ℓ => (AddCircle.equivIco ℓ 0 x : ℝ) :=
     measurable_subtypeVal.comp (AddCircle.measurableEquivIco ℓ 0).measurable
@@ -99,9 +107,9 @@ end ConvexTable
 
 variable {ℓ : ℝ} [Fact (0 < ℓ)]
 
-/-- **The phase measure in the coordinate `v = cos δ`.** The homeomorphism `Ψ(s, δ) = (s, cos δ)`
-of the phase cylinder carries `TauCeti.phaseMeasureOn ℓ` to the product of the Haar measure of
-`AddCircle ℓ` with Lebesgue measure on `(-1, 1)`. -/
+/-- *The phase measure in the coordinate $`v = \cos \delta`.* The homeomorphism
+$`\Psi(s, \delta) = (s, \cos \delta)` of the phase cylinder carries {lean}`TauCeti.phaseMeasureOn ℓ`
+to the product of the Haar measure of {lean}`AddCircle ℓ` with Lebesgue measure on $`(-1, 1)`. -/
 theorem measurePreserving_cosPhaseHomeomorph :
     MeasurePreserving (cosPhaseHomeomorph ℓ) (phaseMeasureOn ℓ)
       ((volume : Measure (AddCircle ℓ)).prod (volume.comap Subtype.val)) := by
@@ -124,9 +132,9 @@ theorem measurePreserving_cosPhaseHomeomorph :
   rw [hA.map_eq, hν]
   exact measurePreserving_cos_phaseMeasure ℓ
 
-/-- **The phase measure is invariant under time reversal.** The time reversal
-`I(s, δ) = (s, π − δ)` of the phase cylinder (`TauCeti.phaseReversal`) preserves
-`TauCeti.phaseMeasureOn ℓ`. -/
+/-- *The phase measure is invariant under time reversal.* The time reversal
+$`I(s, \delta) = (s, \pi - \delta)` of the phase cylinder ({name}`TauCeti.phaseReversal`) preserves
+{lean}`TauCeti.phaseMeasureOn ℓ`. -/
 theorem measurePreserving_phaseReversal :
     MeasurePreserving (phaseReversal ℓ) (phaseMeasureOn ℓ) (phaseMeasureOn ℓ) := by
   have hι := measurePreserving_prodMap_val_phaseMeasureOn (ℓ := ℓ)
@@ -146,8 +154,8 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {k : ℕ∞} (T : ConvexTable k ℓ)
 
-/-- **The billiard ball map preserves `sin δ dδ ds` on the phase cylinder**, for every table of
-class `C¹`: it preserves `TauCeti.phaseMeasureOn ℓ`. -/
+/-- *The billiard ball map preserves $`\sin \delta \, d\delta \, ds` on the phase cylinder*, for
+every table of class $`C^1`: it preserves {lean}`TauCeti.phaseMeasureOn ℓ`. -/
 theorem measurePreserving_billiardHomeomorph :
     MeasurePreserving T.billiardHomeomorph (phaseMeasureOn ℓ) (phaseMeasureOn ℓ) := by
   have hΛ := T.measurePreserving_orientedLineHomeomorph
@@ -165,8 +173,9 @@ theorem measurePreserving_billiardHomeomorph :
   rw [hT]
   exact measurePreserving_phaseReversal.comp (hΛ'.comp (hR.comp hΛ))
 
-/-- **The billiard ball map preserves `sin δ dδ ds`.** For every table of class `C¹`, the
-billiard map `T` of `AddCircle ℓ × ℝ` preserves the phase measure `μ_A = ds ⊗ sin δ dδ`. -/
+/-- *The billiard ball map preserves $`\sin \delta \, d\delta \, ds`.* For every table of class
+$`C^1`, the billiard map {lean}`T` of {lean}`AddCircle ℓ × ℝ` preserves the phase measure
+$`\mu_A = ds \otimes \sin \delta \, d\delta`. -/
 theorem measurePreserving_billiardMap :
     MeasurePreserving T.billiardMap (phaseMeasure ℓ) (phaseMeasure ℓ) := by
   have hι := measurePreserving_prodMap_val_phaseMeasureOn (ℓ := ℓ)

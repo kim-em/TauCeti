@@ -8,19 +8,23 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.IsomorphicModNull
 public import TauCeti.Dynamics.Ergodic.Action.Factor.Generators
 public import TauCeti.Dynamics.Ergodic.IsomorphicModNull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Isomorphism mod 0 of `ℕ`- and `ℤ`-actions
+# Isomorphism mod 0 of $`\mathbb{N}`- and $`\mathbb{Z}`-actions
 
-For additive actions of `ℕ` or `ℤ` whose generator `1 +ᵥ ·` (and, for `ℤ`, also `-1 +ᵥ ·`) is
-quasi-measure-preserving, an isomorphism mod 0 of the actions is an isomorphism mod 0 of the
-single systems given by the generator `1 +ᵥ ·`: a map through its iterates, and an invertible map
-through its integer powers. For the almost-everywhere inverse maps this is
-`TauCeti.isIsomorphismModNullVAdd_nat_iff` and `TauCeti.isIsomorphismModNullVAdd_int_iff`, from
-the corresponding statements for factor maps (`TauCeti.isFactorMapVAdd_nat_iff`,
-`TauCeti.isFactorMapVAdd_int_iff`). Isomorphism mod 0 of the actions is the conull-set notion
-`TauCeti.IsIsomorphicModNull` of the generators
-(`TauCeti.isIsomorphicModNullVAdd_nat_iff`, `TauCeti.isIsomorphicModNullVAdd_int_iff`).
+For additive actions of $`\mathbb{N}` or $`\mathbb{Z}` whose generator $`1 +_{v} \cdot` (and, for
+$`\mathbb{Z}`, also $`-1 +_{v} \cdot`) is quasi-measure-preserving, an isomorphism mod 0 of the
+actions is an isomorphism mod 0 of the single systems given by the generator $`1 +_{v} \cdot`: a map
+through its iterates, and an invertible map through its integer powers. For the almost-everywhere
+inverse maps this is {forward}`TauCeti.isIsomorphismModNullVAdd_nat_iff` and
+{forward}`TauCeti.isIsomorphismModNullVAdd_int_iff`, from the corresponding statements for factor
+maps ({name}`TauCeti.isFactorMapVAdd_nat_iff`, {name}`TauCeti.isFactorMapVAdd_int_iff`). Isomorphism
+mod 0 of the actions is the conull-set notion {name}`TauCeti.IsIsomorphicModNull` of the generators
+({forward}`TauCeti.isIsomorphicModNullVAdd_nat_iff`,
+{forward}`TauCeti.isIsomorphicModNullVAdd_int_iff`).
 -/
 
 public section
@@ -36,9 +40,10 @@ section Nat
 
 variable [AddAction ℕ X] [AddAction ℕ Y]
 
-/-- **Isomorphisms mod 0 of `ℕ`-actions.** For additive actions of `ℕ` whose generators
-`1 +ᵥ ·` are quasi-measure-preserving, two maps are an isomorphism mod 0 of the actions exactly
-when they are almost-everywhere inverse factor maps of the single systems `1 +ᵥ ·`. -/
+/-- *Isomorphisms mod 0 of $`\mathbb{N}`-actions.* For additive actions of $`\mathbb{N}` whose
+generators $`1 +_{v} \cdot` are quasi-measure-preserving, two maps are an isomorphism mod 0 of the
+actions exactly when they are almost-everywhere inverse factor maps of the single systems
+$`1 +_{v} \cdot`. -/
 theorem isIsomorphismModNullVAdd_nat_iff
     (hX : QuasiMeasurePreserving ((1 : ℕ) +ᵥ · : X → X) μ μ)
     (hY : QuasiMeasurePreserving ((1 : ℕ) +ᵥ · : Y → Y) ν ν) :
@@ -50,9 +55,10 @@ theorem isIsomorphismModNullVAdd_nat_iff
     fun ⟨hf, hg, hl, hr⟩ ↦
       ⟨(isFactorMapVAdd_nat_iff hX).2 hf, (isFactorMapVAdd_nat_iff hY).2 hg, hl, hr⟩⟩
 
-/-- **`ℕ`-actions are isomorphic mod 0 exactly when their generators are.** For additive actions
-of `ℕ` whose generators `1 +ᵥ ·` are quasi-measure-preserving, the actions are isomorphic mod 0
-exactly when the single systems `1 +ᵥ ·` are isomorphic mod 0 through conull invariant sets. -/
+/-- *$`\mathbb{N}`-actions are isomorphic mod 0 exactly when their generators are.* For additive
+actions of $`\mathbb{N}` whose generators $`1 +_{v} \cdot` are quasi-measure-preserving, the actions
+are isomorphic mod 0 exactly when the single systems $`1 +_{v} \cdot` are isomorphic mod 0 through
+conull invariant sets. -/
 theorem isIsomorphicModNullVAdd_nat_iff
     (hX : QuasiMeasurePreserving ((1 : ℕ) +ᵥ · : X → X) μ μ)
     (hY : QuasiMeasurePreserving ((1 : ℕ) +ᵥ · : Y → Y) ν ν) :
@@ -76,10 +82,10 @@ section Int
 
 variable [AddAction ℤ X] [AddAction ℤ Y]
 
-/-- **Isomorphisms mod 0 of `ℤ`-actions.** For additive actions of `ℤ` whose parameters
-`1 +ᵥ ·` and `-1 +ᵥ ·` are quasi-measure-preserving, two maps are an isomorphism mod 0 of the
-actions exactly when they are almost-everywhere inverse factor maps of the single systems
-`1 +ᵥ ·`. -/
+/-- *Isomorphisms mod 0 of $`\mathbb{Z}`-actions.* For additive actions of $`\mathbb{Z}` whose
+parameters $`1 +_{v} \cdot` and $`-1 +_{v} \cdot` are quasi-measure-preserving, two maps are an
+isomorphism mod 0 of the actions exactly when they are almost-everywhere inverse factor maps of the
+single systems $`1 +_{v} \cdot`. -/
 theorem isIsomorphismModNullVAdd_int_iff
     (hX : QuasiMeasurePreserving ((1 : ℤ) +ᵥ · : X → X) μ μ)
     (hX' : QuasiMeasurePreserving ((-1 : ℤ) +ᵥ · : X → X) μ μ)
@@ -93,10 +99,10 @@ theorem isIsomorphismModNullVAdd_int_iff
     fun ⟨hf, hg, hl, hr⟩ ↦
       ⟨(isFactorMapVAdd_int_iff hX hX').2 hf, (isFactorMapVAdd_int_iff hY hY').2 hg, hl, hr⟩⟩
 
-/-- **Invertible systems are isomorphic mod 0 exactly when their `ℤ`-actions are.** For additive
-actions of `ℤ` whose parameters `1 +ᵥ ·` and `-1 +ᵥ ·` are quasi-measure-preserving, the actions
-are isomorphic mod 0 exactly when the single systems `1 +ᵥ ·` are isomorphic mod 0 through conull
-invariant sets. -/
+/-- *Invertible systems are isomorphic mod 0 exactly when their $`\mathbb{Z}`-actions are.* For
+additive actions of $`\mathbb{Z}` whose parameters $`1 +_{v} \cdot` and $`-1 +_{v} \cdot` are
+quasi-measure-preserving, the actions are isomorphic mod 0 exactly when the single systems
+$`1 +_{v} \cdot` are isomorphic mod 0 through conull invariant sets. -/
 theorem isIsomorphicModNullVAdd_int_iff
     (hX : QuasiMeasurePreserving ((1 : ℤ) +ᵥ · : X → X) μ μ)
     (hX' : QuasiMeasurePreserving ((-1 : ℤ) +ᵥ · : X → X) μ μ)

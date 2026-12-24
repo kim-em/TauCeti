@@ -8,31 +8,37 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Group.MeasurableEquiv
 public import TauCeti.Topology.Algebra.Group.Conjugacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions subordinate to a subgroup
 
-Let a topological group `G` act on a measurable space `X` carrying a measure `μ`, and let `V` be
-a subgroup of `G`, with the subspace topology. A measurable partition of `X` is given by a label
-`a : X → Y` into a standard Borel space `Y`; the atom of `x` is `a ⁻¹' {a x}`. The space `Y` may
-be uncountable, so the partition may have uncountably many atoms.
+Let a topological group $`G` act on a measurable space $`X` carrying a measure $`\mu`, and let $`V`
+be a subgroup of $`G`, with the subspace topology. A measurable partition of $`X` is given by a
+label $`a : X \to Y` into a standard Borel space $`Y`; the atom of $`x` is
+{forward_lean}`a ⁻¹' {a x}`. The space $`Y` may be uncountable, so the partition may have
+uncountably many atoms.
 
-The partition is *subordinate to `V`* (`TauCeti.SubordinatePartition μ V Y`) if for almost every
-`x` the atom of `x` is contained in `K • x` for some compact `K ⊆ V` and contains `U • x` for some
-open identity neighbourhood `U` of `V` (`TauCeti.IsSubordinateAt`). In particular almost every
-atom lies in a single `V`-orbit. The compact set lives in `V`; no compact preimage in `V` is asked
-for the atom, which matters when the orbit map has a noncompact stabilizer.
+The partition is _subordinate to $`V`_ ({forward}`TauCeti.SubordinatePartition`) if for almost every
+$`x` the atom of $`x` is contained in $`K \cdot x` for some compact $`K \subseteq V` and contains
+$`U \cdot x` for some open identity neighbourhood $`U` of $`V` ({forward}`TauCeti.IsSubordinateAt`).
+In particular almost every atom lies in a single $`V`-orbit. The compact set lives in $`V`; no
+compact preimage in $`V` is asked for the atom, which matters when the orbit map has a noncompact
+stabilizer.
 
 ## Main results
 
-* `TauCeti.SubordinatePartition.ae_atom_subset_orbit`: almost every atom lies in one `V`-orbit.
-* `TauCeti.SubordinatePartition.relabel`: relabeling by a measurable equivalence of standard Borel
-  spaces.
-* `TauCeti.SubordinatePartition.ofAbsolutelyContinuous`: passage to an absolutely continuous
-  measure.
-* `TauCeti.SubordinatePartition.translate`: transport by an element `g` of the normalizer of `V`;
-  the translated partition `x ↦ a (g⁻¹ • x)` is subordinate to `V` for the pushforward of `μ`
-  under `g • ·`.
+* {forward}`TauCeti.SubordinatePartition.ae_atom_subset_orbit`: almost every atom lies in one
+  $`V`-orbit.
+* {forward}`TauCeti.SubordinatePartition.relabel`: relabeling by a measurable equivalence of
+  standard Borel spaces.
+* {forward}`TauCeti.SubordinatePartition.ofAbsolutelyContinuous`: passage to an absolutely
+  continuous measure.
+* {forward}`TauCeti.SubordinatePartition.translate`: transport by an element $`g` of the normalizer
+  of $`V`; the translated partition $`x \mapsto a (g^{-1} \cdot x)` is subordinate to $`V` for the
+  pushforward of $`\mu` under $`g \cdot \cdot`.
 
 ## References
 
@@ -50,9 +56,10 @@ namespace TauCeti
 
 variable {G X Y Y' : Type*} [Group G] [TopologicalSpace G] [MulAction G X]
 
-/-- The label `a` is *subordinate to the subgroup `V` at `x`*: the atom `a ⁻¹' {a x}` of `x` is
-contained in `K • x` for some compact `K ⊆ V` and contains `U • x` for some open identity
-neighbourhood `U` of `V`, `V` carrying the subspace topology. -/
+/-- The label {lean}`a` is _subordinate to the subgroup {lean}`V` at {lean}`x`_: the atom
+{lean}`a ⁻¹' {a x}` of {lean}`x` is contained in $`K \cdot x` for some compact $`K \subseteq V` and
+contains $`U \cdot x` for some open identity neighbourhood $`U` of {lean}`V`, {lean}`V` carrying the
+subspace topology. -/
 def IsSubordinateAt (V : Subgroup G) (a : X → Y) (x : X) : Prop :=
   (∃ K : Set V, IsCompact K ∧ a ⁻¹' {a x} ⊆ (fun v : V ↦ (v : G) • x) '' K) ∧
     ∃ U : Set V, IsOpen U ∧ (1 : V) ∈ U ∧ (fun v : V ↦ (v : G) • x) '' U ⊆ a ⁻¹' {a x}
@@ -63,7 +70,7 @@ theorem isSubordinateAt_iff {V : Subgroup G} {a : X → Y} {x : X} :
         ∃ U : Set V, IsOpen U ∧ (1 : V) ∈ U ∧ (fun v : V ↦ (v : G) • x) '' U ⊆ a ⁻¹' {a x} :=
   Iff.rfl
 
-/-- At a point where a label is subordinate to `V`, the atom lies in the `V`-orbit. -/
+/-- At a point where a label is subordinate to {lean}`V`, the atom lies in the {lean}`V`-orbit. -/
 theorem IsSubordinateAt.atom_subset_orbit {V : Subgroup G} {a : X → Y} {x : X}
     (h : IsSubordinateAt V a x) : a ⁻¹' {a x} ⊆ MulAction.orbit V x := by
   obtain ⟨⟨K, -, hK⟩, -⟩ := h
@@ -71,7 +78,8 @@ theorem IsSubordinateAt.atom_subset_orbit {V : Subgroup G} {a : X → Y} {x : X}
   obtain ⟨v, -, rfl⟩ := hK hy
   exact ⟨v, rfl⟩
 
-/-- Subordination at `x` depends only on the atoms: it is unchanged by an injective relabeling. -/
+/-- Subordination at {lean}`x` depends only on the atoms: it is unchanged by an injective
+relabeling. -/
 theorem IsSubordinateAt.comp_injective {V : Subgroup G} {a : X → Y} {x : X}
     (h : IsSubordinateAt V a x) {e : Y → Y'} (he : Function.Injective e) :
     IsSubordinateAt V (e ∘ a) x := by
@@ -85,10 +93,10 @@ theorem IsSubordinateAt.comp_injective {V : Subgroup G} {a : X → Y} {x : X}
 variable [MeasurableSpace Y] [StandardBorelSpace Y] {mX : MeasurableSpace X}
 
 variable (G) in
-/-- A measurable partition of `X`, given by a label into a standard Borel space `Y`, *subordinate
-to the subgroup `V`* for the measure `μ`: for `μ`-almost every `x`, the atom of `x` is contained
-in `K • x` for a compact `K ⊆ V` and contains `U • x` for an open identity neighbourhood `U` of
-`V`. -/
+/-- A measurable partition of {lean}`X`, given by a label into a standard Borel space {lean}`Y`,
+*subordinate to the subgroup {lean}`V`* for the measure {lean}`μ`: for {lean}`μ`-almost every $`x`,
+the atom of $`x` is contained in $`K \cdot x` for a compact $`K \subseteq V` and contains
+$`U \cdot x` for an open identity neighbourhood $`U` of {lean}`V`. -/
 @[ext]
 structure SubordinatePartition (μ : Measure X) (V : Subgroup G) (Y : Type*) [MeasurableSpace Y]
     [StandardBorelSpace Y] where
@@ -101,7 +109,7 @@ namespace SubordinatePartition
 
 variable {μ ν : Measure X} {V : Subgroup G}
 
-/-- Almost every atom of a subordinate partition lies in a single `V`-orbit. -/
+/-- Almost every atom of a subordinate partition lies in a single {lean}`V`-orbit. -/
 theorem ae_atom_subset_orbit (η : SubordinatePartition G μ V Y) :
     ∀ᵐ x ∂μ, η.label ⁻¹' {η.label x} ⊆ MulAction.orbit V x :=
   η.ae_isSubordinateAt.mono fun _ hx ↦ hx.atom_subset_orbit
@@ -119,8 +127,8 @@ theorem relabel_label (η : SubordinatePartition G μ V Y) [MeasurableSpace Y']
     [StandardBorelSpace Y'] (e : Y ≃ᵐ Y') (x : X) : (η.relabel e).label x = e (η.label x) :=
   (rfl)
 
-/-- A partition subordinate to `V` for `μ` is subordinate to `V` for every measure absolutely
-continuous with respect to `μ`. -/
+/-- A partition subordinate to {lean}`V` for {lean}`μ` is subordinate to {lean}`V` for every measure
+absolutely continuous with respect to {lean}`μ`. -/
 def ofAbsolutelyContinuous (η : SubordinatePartition G μ V Y) (h : ν ≪ μ) :
     SubordinatePartition G ν V Y where
   label := η.label
@@ -133,8 +141,8 @@ theorem ofAbsolutelyContinuous_label (η : SubordinatePartition G μ V Y) (h : �
   (rfl)
 
 omit [MeasurableSpace Y] [StandardBorelSpace Y] in
-/-- The translate of a label subordinate to `V` at `g⁻¹ • x` by an element `g` of the normalizer
-of `V` is subordinate to `V` at `x`. -/
+/-- The translate of a label subordinate to {lean}`V` at $`g^{-1} \cdot x` by an element {lean}`g`
+of the normalizer of {lean}`V` is subordinate to {lean}`V` at {lean}`x`. -/
 theorem _root_.TauCeti.IsSubordinateAt.translate [SeparatelyContinuousMul G] {a : X → Y} {g : G}
     (hg : g ∈ Subgroup.normalizer (V : Set G)) {x : X} (h : IsSubordinateAt V a (g⁻¹ • x)) :
     IsSubordinateAt V (fun y ↦ a (g⁻¹ • y)) x := by
@@ -155,9 +163,9 @@ theorem _root_.TauCeti.IsSubordinateAt.translate [SeparatelyContinuousMul G] {a 
 
 variable [MeasurableConstSMul G X]
 
-/-- **Transport by the normalizer.** For `g` in the normalizer of `V`, the translate
-`x ↦ η.label (g⁻¹ • x)` of a partition subordinate to `V` for `μ` is subordinate to `V` for the
-pushforward of `μ` under `g • ·`. -/
+/-- *Transport by the normalizer.* For {lean}`g` in the normalizer of {lean}`V`, the translate
+{lean}`fun x => η.label (g⁻¹ • x)` of a partition subordinate to {lean}`V` for {lean}`μ` is
+subordinate to {lean}`V` for the pushforward of {lean}`μ` under $`g \cdot \cdot`. -/
 def translate [SeparatelyContinuousMul G] (η : SubordinatePartition G μ V Y) {g : G}
     (hg : g ∈ Subgroup.normalizer (V : Set G)) : SubordinatePartition G (μ.map (g • ·)) V Y where
   label x := η.label (g⁻¹ • x)

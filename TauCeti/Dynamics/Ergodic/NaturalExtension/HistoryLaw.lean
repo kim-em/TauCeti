@@ -9,6 +9,8 @@ public import TauCeti.Dynamics.Ergodic.Factor
 public import TauCeti.Dynamics.Ergodic.NaturalExtension.SequenceLaw
 public import TauCeti.Dynamics.Ergodic.NaturalExtension.Space
 
+set_option doc.verso true
+
 /-!
 # The probability law of the natural extension
 
@@ -19,7 +21,7 @@ and the present-coordinate marginal uniquely determine the history law.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (2023), Definition 1.17 and Lemma 1.2.
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (2023), Definition 1.17 and Lemma 1.2.
 -/
 
 public section

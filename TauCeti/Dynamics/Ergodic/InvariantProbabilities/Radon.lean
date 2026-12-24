@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Dynamics.Ergodic.InvariantProbabilities
 public import TauCeti.MeasureTheory.Measure.RadonProbability.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant Radon probabilities and invariant probability measures
 
-For a continuous map `f` of a compact Hausdorff space, a Radon probability `μ` is invariant in the
-sense of `TauCeti.RadonProbability.map` exactly when its underlying probability measure lies in
-the map-level set `TauCeti.invariantProbabilities f`
-(`TauCeti.RadonProbability.map_eq_iff_mem_invariantProbabilities`). On a compact metrizable space,
-where every Borel probability is Radon, the homeomorphism
-`TauCeti.RadonProbability.homeomorphProbabilityMeasure` carries the invariant Radon probabilities
-onto `TauCeti.invariantProbabilities f`
-(`TauCeti.RadonProbability.image_homeomorphProbabilityMeasure_setOf_map_eq`).
+For a continuous map $`f` of a compact Hausdorff space, a Radon probability $`\mu` is invariant in
+the sense of {name}`TauCeti.RadonProbability.map` exactly when its underlying probability measure
+lies in the map-level set {name}`TauCeti.invariantProbabilities` $`f`
+({forward}`TauCeti.RadonProbability.map_eq_iff_mem_invariantProbabilities`). On a compact metrizable
+space, where every Borel probability is Radon, the homeomorphism
+{name}`TauCeti.RadonProbability.homeomorphProbabilityMeasure` carries the invariant Radon
+probabilities onto {name}`TauCeti.invariantProbabilities` $`f`
+({forward}`TauCeti.RadonProbability.image_homeomorphProbabilityMeasure_setOf_map_eq`).
 -/
 
 public section
@@ -44,7 +47,7 @@ theorem map_eq_iff_mem_invariantProbabilities (f : C(X, X)) (μ : RadonProbabili
   · intro h
     exact ext (by rw [toMeasure_map, h.map_eq])
 
-/-- **Invariant probabilities of a compact metrizable system.** On a compact metrizable space the
+/-- *Invariant probabilities of a compact metrizable system.* On a compact metrizable space the
 homeomorphism between Radon and Borel probabilities carries the invariant Radon probabilities of
 a continuous map onto its invariant probability measures. -/
 theorem image_homeomorphProbabilityMeasure_setOf_map_eq

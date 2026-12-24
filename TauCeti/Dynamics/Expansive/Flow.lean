@@ -12,6 +12,9 @@ public import TauCeti.Dynamics.Flow.Conjugacy
 import Mathlib.Topology.Separation.Connected
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Algebra.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bowen–Walters expansiveness for real flows
@@ -20,14 +23,14 @@ Two orbits that stay uniformly close under a continuous reparametrization fixing
 must differ by a small time shift. This condition is invariant under topological conjugacy
 on compact metric spaces.
 
-Translation at unit speed on a circle is expansive (`AddCircle.isExpansiveFlow`), while the
+Translation at unit speed on a circle is expansive ({forward}`AddCircle.isExpansiveFlow`), while the
 identity flow is not expansive on any space with a non-isolated point
-(`TauCeti.not_isExpansiveFlow_id`), in particular not on a circle
-(`AddCircle.not_isExpansiveFlow_id`).
+({forward}`TauCeti.not_isExpansiveFlow_id`), in particular not on a circle
+({forward}`AddCircle.not_isExpansiveFlow_id`).
 
 ## References
 
-* R. Bowen and P. Walters, *Expansive one-parameter flows*, J. Differential Equations 12
+* R. Bowen and P. Walters, _Expansive one-parameter flows_, J. Differential Equations 12
   (1972), 180–193.
 -/
 
@@ -101,8 +104,8 @@ namespace AddCircle
 
 open TauCeti
 
-/-- A flow on the circle `AddCircle p` translating at unit speed is expansive: two points closer
-than `ε` already differ by a time shift shorter than `ε`. -/
+/-- A flow on the circle {lean}`AddCircle p` translating at unit speed is expansive: two points
+closer than {lean}`ε` already differ by a time shift shorter than {lean}`ε`. -/
 theorem isExpansiveFlow {p : ℝ} {f : Flow ℝ (AddCircle p)} (hf : ∀ t x, f t x = x + t) :
     IsExpansiveFlow f := by
   intro ε hε
@@ -113,7 +116,7 @@ theorem isExpansiveFlow {p : ℝ} {f : Flow ℝ (AddCircle p)} (hf : ∀ t x, f 
     simpa [hs₀] using h 0
   · simp [hf, hz, coe_period]
 
-/-- The identity flow on the circle `AddCircle p` is not expansive. -/
+/-- The identity flow on the circle {lean}`AddCircle p` is not expansive. -/
 theorem not_isExpansiveFlow_id (p : ℝ) : ¬ IsExpansiveFlow (Flow.id ℝ (AddCircle p)) :=
   TauCeti.not_isExpansiveFlow_id (0 : AddCircle p)
 

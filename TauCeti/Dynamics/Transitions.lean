@@ -8,16 +8,19 @@ module
 public import Mathlib.Dynamics.Transitive
 public import Mathlib.GroupTheory.GroupAction.IterateAct
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded orbit transitions
 
-For a topologically transitive monoid action on a compact uniform space and any entourage `U`,
-a finite set of times suffices to connect the `U`-neighborhoods of arbitrary pairs of points
-(`MulAction.exists_finite_transitions`). Neither continuity of the action nor an order on the
-monoid is needed. For the action by the iterates of a map, these times have a common
-natural-number bound (`MulAction.exists_bounded_iterate_transitions`). The `_of_metric` forms
-state both results for balls of a positive radius in a compact pseudometric space.
+For a topologically transitive monoid action on a compact uniform space and any entourage $`U`, a
+finite set of times suffices to connect the $`U`-neighborhoods of arbitrary pairs of points
+({forward}`MulAction.exists_finite_transitions`). Neither continuity of the action nor an order on
+the monoid is needed. For the action by the iterates of a map, these times have a common
+natural-number bound ({forward}`MulAction.exists_bounded_iterate_transitions`). The `_of_metric`
+forms state both results for balls of a positive radius in a compact pseudometric space.
 -/
 
 public section
@@ -30,11 +33,11 @@ section UniformSpace
 
 variable (M : Type*) {X : Type*} [Monoid M] [UniformSpace X] [CompactSpace X]
 
-/-- A topologically transitive action on a compact uniform space has a finite set of times at
-which one can connect the `U`-neighborhoods of any two points, for each entourage `U`. -/
+/-- A topologically transitive action on a compact uniform space has a finite set of times at which
+one can connect the {lean}`U`-neighborhoods of any two points, for each entourage {lean}`U`. -/
 @[to_additive /-- A topologically transitive additive action on a compact uniform space has a
-finite set of times at which one can connect the `U`-neighborhoods of any two points, for each
-entourage `U`. -/]
+finite set of times at which one can connect the {lean}`U`-neighborhoods of any two points, for each
+entourage {lean}`U`. -/]
 theorem exists_finite_transitions [MulAction M X] [IsTopologicallyTransitive M X]
     {U : SetRel X X} (hU : U ∈ 𝓤 X) :
     ∃ s : Finset M, ∀ x z : X, ∃ m ∈ s, ∃ y, (y, x) ∈ U ∧ (m • y, z) ∈ U := by

@@ -12,50 +12,56 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Topology.Order.CountableSeparating
 import TauCeti.Dynamics.ForwardOrbit
 import TauCeti.Topology.Sets.OuterInnerLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré recurrence for open sets and invariance of sub-invariant functions
 
-Let `f` be a conservative self-map of a topological space `α` with a measure `μ` for which open
-sets are measurable, for instance a measurable map preserving a finite measure
-(`MeasureTheory.MeasurePreserving.conservative`). Mathlib's Poincaré recurrence theorem
-`MeasureTheory.Conservative.ae_mem_imp_frequently_image_mem` says that almost every point of a
-measurable set `s` returns to `s` infinitely often.
+Let $`f` be a conservative self-map of a topological space $`\alpha` with a measure $`\mu` for which
+open sets are measurable, for instance a measurable map preserving a finite measure
+({name}`MeasureTheory.MeasurePreserving.conservative`). Mathlib's Poincaré recurrence theorem
+{name}`MeasureTheory.Conservative.ae_mem_imp_frequently_image_mem` says that almost every point of a
+measurable set $`s` returns to $`s` infinitely often.
 
 For a conservative pre-ergodic map, almost every orbit visits a fixed null-measurable
 set of positive measure infinitely often. The total measure can be infinite.
 
-When `μ` has full support, that is, every nonempty open set has positive measure
-(`MeasureTheory.Measure.IsOpenPosMeasure`), this gives the topological form of the recurrence
-theorem: every nonempty open set `U` contains a point whose forward orbit returns to `U`
-infinitely often (`MeasureTheory.Conservative.exists_mem_frequently_iterate_mem_of_isOpen`): by
-`MeasureTheory.Conservative.frequently_ae_mem_and_frequently_image_mem`, the points of a set of
-positive measure that return to it infinitely often form a set of positive measure. In particular
-some point of `U` returns to `U` after a positive number of iterates. Together with the
+When $`\mu` has full support, that is, every nonempty open set has positive measure
+({name}`MeasureTheory.Measure.IsOpenPosMeasure`), this gives the topological form of the recurrence
+theorem: every nonempty open set $`U` contains a point whose forward orbit returns to $`U`
+infinitely often
+({forward}`MeasureTheory.Conservative.exists_mem_frequently_iterate_mem_of_isOpen`): by
+{name}`MeasureTheory.Conservative.frequently_ae_mem_and_frequently_image_mem`, the points of a set
+of positive measure that return to it infinitely often form a set of positive measure. In particular
+some point of $`U` returns to $`U` after a positive number of iterates. Together with the
 almost-everywhere recurrence to every neighbourhood of the starting point on a second countable
-space, `MeasureTheory.Conservative.ae_frequently_mem_of_mem_nhds`, this is the form in which the
-recurrence theorem is applied to area-preserving maps of surfaces of finite area and to
+space, {name}`MeasureTheory.Conservative.ae_frequently_mem_of_mem_nhds`, this is the form in which
+the recurrence theorem is applied to area-preserving maps of surfaces of finite area and to
 symplectomorphisms of symplectic manifolds of finite volume.
 
 No symplectic or smooth structure is involved: the statement is about measures alone.
 
-For any conservative map `T`, Poincaré recurrence also implies that any null-measurable function
-`h` into a second-countable order-topological linear order with `[OpensMeasurableSpace β]`
-satisfying `h ≤ᵐ[μ] h ∘ T` is almost everywhere `T`-invariant
-(`MeasureTheory.Conservative.comp_ae_eq_of_ae_le_comp`).
+For any conservative map $`T`, Poincaré recurrence also implies that any null-measurable function
+$`h` into a second-countable order-topological linear order with an instance
+{name}`OpensMeasurableSpace` on β satisfying $`h \le h \circ T` $`\mu`-almost everywhere is almost
+everywhere $`T`-invariant ({forward}`MeasureTheory.Conservative.comp_ae_eq_of_ae_le_comp`).
 
-For a projection from a second-countable subspace, `Conservative.ae_exists_lift_return`
-gives recurrent lifts near every point of almost every fiber. The proof adapts
-Mathlib's `Conservative.ae_frequently_mem_of_mem_nhds` to images of basis elements.
+For a projection from a second-countable subspace,
+{forward (full := MeasureTheory.Conservative.ae_exists_lift_return)}`Conservative.ae_exists_lift_return`
+gives recurrent lifts near every point of almost every fiber. The proof adapts Mathlib's
+{name (full := MeasureTheory.Conservative.ae_frequently_mem_of_mem_nhds)}`Conservative.ae_frequently_mem_of_mem_nhds`
+to images of basis elements.
 
 ## References
 
 * G. A. Margulis and G. M. Tomanov, *Invariant measures for actions of unipotent groups
   over local fields on homogeneous spaces*, Invent. Math. 116 (1994), §3.
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 5.3.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 16.
 -/
 
@@ -95,9 +101,9 @@ section OpenPos
 variable {α : Type*} [MeasurableSpace α] [TopologicalSpace α] [OpensMeasurableSpace α]
   {f : α → α} {μ : Measure α} [μ.IsOpenPosMeasure] {U : Set α}
 
-/-- **Poincaré recurrence for open sets.** If `f` is conservative for a measure of full support,
-then every nonempty open set `U` contains a point whose forward orbit returns to `U` infinitely
-often. -/
+/-- *Poincaré recurrence for open sets.* If {lean}`f` is conservative for a measure of full support,
+then every nonempty open set {lean}`U` contains a point whose forward orbit returns to {lean}`U`
+infinitely often. -/
 theorem exists_mem_frequently_iterate_mem_of_isOpen (hf : Conservative f μ) (hU : IsOpen U)
     (hne : U.Nonempty) : ∃ x ∈ U, ∃ᶠ n in atTop, f^[n] x ∈ U :=
   (hf.frequently_ae_mem_and_frequently_image_mem hU.nullMeasurableSet
@@ -105,9 +111,9 @@ theorem exists_mem_frequently_iterate_mem_of_isOpen (hf : Conservative f μ) (hU
 
 end OpenPos
 
-/-- A null-measurable function `h` into a second-countable order-topological linear order with open
-sets measurable (`[OpensMeasurableSpace β]`) satisfying `h ≤ᵐ[μ] h ∘ T` under a conservative map
-`T` satisfies `h ∘ T =ᵐ[μ] h`. -/
+/-- A null-measurable function {lean}`h` into a second-countable order-topological linear order with
+open sets measurable ({lean}`[OpensMeasurableSpace β]`) satisfying {lean}`h ≤ᵐ[μ] h ∘ T` under a
+conservative map {lean}`T` satisfies {lean}`h ∘ T =ᵐ[μ] h`. -/
 theorem comp_ae_eq_of_ae_le_comp {α β : Type*} [MeasurableSpace α] {μ : Measure α} {T : α → α}
     [LinearOrder β] [TopologicalSpace β] [OrderTopology β]
     [SecondCountableTopology β] [MeasurableSpace β] [OpensMeasurableSpace β]
@@ -135,8 +141,8 @@ theorem comp_ae_eq_of_ae_le_comp {α β : Type*} [MeasurableSpace α] {μ : Meas
 open TopologicalSpace
 open scoped Topology
 
-/-- For almost every base point, each of its lifts in `M` is a limit of lifts
-of returns at times tending to infinity. Only the subspace `M` needs a countable basis. -/
+/-- For almost every base point, each of its lifts in {lean}`M` is a limit of lifts
+of returns at times tending to infinity. Only the subspace {lean}`M` needs a countable basis. -/
 theorem ae_exists_lift_return {G X : Type*} [TopologicalSpace G] [MeasurableSpace X]
     {π : G → X} {M : Set G} [SecondCountableTopology M] {ν : Measure X}
     (hπ : ∀ V, IsOpen V → NullMeasurableSet (π '' (M ∩ V)) ν)

@@ -9,29 +9,33 @@ public import TauCeti.Dynamics.NBody.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Dynamics.NBody.LagrangeJacobi
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The virial theorem for the Newtonian `n`-body problem
+# The virial theorem for the Newtonian $`n`-body problem
 
-Along a solution `(x, v)` of the Newtonian `n`-body problem the virial `J = Σ mⱼ ⟪xⱼ, vⱼ⟫` has
-derivative `2T - U = T + H`, with `T` the kinetic energy, `U` the force function and `H` the
-energy, which is constant. Integrating gives `∫ₐᵇ T = J(b) - J(a) - (b - a) H`. So, along a
-solution on `[0, ∞)`, the time average `τ⁻¹ ∫₀^τ T` tends to `-H` exactly when `J(τ) / τ`
-tends to `0`, for instance when `J` stays bounded. This is the virial theorem `⟨T⟩ = ½ ⟨U⟩`, for
-arbitrary real masses.
+Along a solution $`(x, v)` of the Newtonian $`n`-body problem the virial
+$`J = \sum_j m_j \langle x_j, v_j \rangle` has derivative $`2T - U = T + H`, with $`T` the kinetic
+energy, $`U` the force function and $`H` the energy, which is constant. Integrating gives
+$`\int_a^b T = J(b) - J(a) - (b - a) H`. So, along a solution on $`[0, \infty)`, the time average
+$`\tau^{-1} \int_0^\tau T` tends to $`-H` exactly when $`J(\tau) / \tau` tends to $`0`, for instance
+when $`J` stays bounded. This is the virial theorem
+$`\langle T \rangle = \frac{1}{2} \langle U \rangle`, for arbitrary real masses.
 
 ## Main statements
 
-* `TauCeti.NBody.IsSolutionOn.integral_kineticEnergy_eq`: the integrated Lagrange-Jacobi
+* {forward}`TauCeti.NBody.IsSolutionOn.integral_kineticEnergy_eq`: the integrated Lagrange-Jacobi
   identity.
-* `TauCeti.NBody.IsSolutionOn.tendsto_average_kineticEnergy_iff`: the average of the kinetic
-  energy tends to `-H` exactly when `τ⁻¹ J(τ)` tends to `0`.
-* `TauCeti.NBody.IsSolutionOn.tendsto_average_kineticEnergy`: the **virial theorem** for a
+* {forward}`TauCeti.NBody.IsSolutionOn.tendsto_average_kineticEnergy_iff`: the average of the
+  kinetic energy tends to $`-H` exactly when $`\tau^{-1} J(\tau)` tends to $`0`.
+* {forward}`TauCeti.NBody.IsSolutionOn.tendsto_average_kineticEnergy`: the *virial theorem* for a
   bounded virial.
 
 ## References
 
-* D. Tong, *Cosmology*, lecture notes, University of Cambridge, 2019, on the author's page
+* D. Tong, _Cosmology_, lecture notes, University of Cambridge, 2019, on the author's page
   http://www.damtp.cam.ac.uk/user/tong/cosmo.html, §1.4.3, the Virial Theorem and its proof,
   pp. 60-61, where positions and velocities are assumed bounded and the time averages are
   assumed to exist.
@@ -49,8 +53,9 @@ open scoped RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   {m : Fin n → ℝ} {x v : ℝ → Fin n → E} {s : Set ℝ}
 
-/-- The integrated Lagrange-Jacobi identity: along a solution on an interval `s`, for `a, b ∈ s`,
-`∫ₐᵇ T = J(b) - J(a) - (b - a) H`, with `J = Σ mⱼ ⟪xⱼ, vⱼ⟫` the virial and `H` the energy. -/
+/-- The integrated Lagrange-Jacobi identity: along a solution on an interval {lean}`s`, for
+$`a, b \in s`, $`\int_a^b T = J(b) - J(a) - (b - a) H`, with
+$`J = \sum_j m_j \langle x_j, v_j \rangle` the virial and $`H` the energy. -/
 theorem integral_kineticEnergy_eq (h : IsSolutionOn m x v s) (hs : s.OrdConnected) {a b : ℝ}
     (ha : a ∈ s) (hb : b ∈ s) :
     ∫ t in a..b, kineticEnergy m (v t) =
@@ -78,8 +83,9 @@ theorem integral_kineticEnergy_eq (h : IsSolutionOn m x v s) (hs : s.OrdConnecte
   rw [hFTC]
   ring
 
-/-- The average `τ⁻¹ ∫₀^τ T` of the kinetic energy along a solution on `[0, ∞)` tends to minus
-the energy exactly when `τ⁻¹ J(τ)` tends to `0`, with `J = Σ mⱼ ⟪xⱼ, vⱼ⟫` the virial. -/
+/-- The average $`\tau^{-1} \int_0^\tau T` of the kinetic energy along a solution on $`[0, \infty)`
+tends to minus the energy exactly when $`\tau^{-1} J(\tau)` tends to $`0`, with
+$`J = \sum_j m_j \langle x_j, v_j \rangle` the virial. -/
 theorem tendsto_average_kineticEnergy_iff (h : IsSolutionOn m x v (Ici 0)) :
     Tendsto (fun τ ↦ τ⁻¹ * ∫ t in 0..τ, kineticEnergy m (v t)) atTop
         (𝓝 (-energy m (x 0) (v 0))) ↔
@@ -101,8 +107,9 @@ theorem tendsto_average_kineticEnergy_iff (h : IsSolutionOn m x v (Ici 0)) :
     have hsub := (hT.sub h0).sub_const (energy m (x 0) (v 0))
     rwa [sub_zero, zero_sub] at hsub
 
-/-- **The virial theorem.** Along a solution on `[0, ∞)` whose virial `Σ mⱼ ⟪xⱼ, vⱼ⟫` stays
-bounded, the time average `τ⁻¹ ∫₀^τ T` of the kinetic energy tends to minus the energy. -/
+/-- *The virial theorem.* Along a solution on $`[0, \infty)` whose virial
+$`\sum_j m_j \langle x_j, v_j \rangle` stays bounded, the time average $`\tau^{-1} \int_0^\tau T` of
+the kinetic energy tends to minus the energy. -/
 theorem tendsto_average_kineticEnergy (h : IsSolutionOn m x v (Ici 0))
     (hJ : ∃ R, ∀ t, 0 ≤ t → |∑ j, m j * ⟪x t j, v t j⟫| ≤ R) :
     Tendsto (fun τ ↦ τ⁻¹ * ∫ t in 0..τ, kineticEnergy m (v t)) atTop

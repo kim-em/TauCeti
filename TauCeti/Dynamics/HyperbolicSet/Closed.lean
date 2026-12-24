@@ -8,33 +8,37 @@ module
 public import TauCeti.Dynamics.HyperbolicSet.Uniqueness
 public import TauCeti.Topology.VectorBundle.ClosedComplementRank
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable and unstable bundles of a hyperbolic set are closed
 
-Let `Λ` be a closed set carrying a hyperbolic splitting `E^s ⊕ E^u` of a `C¹` diffeomorphism `f`,
-with constants `C` and `λ`, for a continuous Riemannian metric. The set of tangent vectors `v` with
-base point `x ∈ Λ` and `v ∈ E^s_x` is closed in the total space of the tangent bundle
-(`TauCeti.HyperbolicSplitting.isClosed_stableBundle`), and likewise for `E^u` when also
-`f⁻¹(Λ) ⊆ Λ`, which holds for a hyperbolic set
-(`TauCeti.HyperbolicSplitting.isClosed_unstableBundle`). The same holds for the corresponding
-subsets of the part of the tangent bundle over `Λ`
-(`TauCeti.HyperbolicSplitting.isClosed_setOf_snd_mem_stable`,
-`TauCeti.HyperbolicSplitting.isClosed_setOf_snd_mem_unstable`).
+Let $`\Lambda` be a closed set carrying a hyperbolic splitting $`E^s \oplus E^u` of a $`C^1`
+diffeomorphism $`f`, with constants $`C` and $`\lambda`, for a continuous Riemannian metric. The set
+of tangent vectors $`v` with base point $`x \in \Lambda` and $`v \in E^s_x` is closed in the total
+space of the tangent bundle ({forward}`TauCeti.HyperbolicSplitting.isClosed_stableBundle`), and
+likewise for $`E^u` when also $`f^{-1}(\Lambda) \subseteq \Lambda`, which holds for a hyperbolic set
+({forward}`TauCeti.HyperbolicSplitting.isClosed_unstableBundle`). The same holds for the
+corresponding subsets of the part of the tangent bundle over $`\Lambda`
+({forward}`TauCeti.HyperbolicSplitting.isClosed_setOf_snd_mem_stable`,
+{forward}`TauCeti.HyperbolicSplitting.isClosed_setOf_snd_mem_unstable`).
 
-The proof identifies the stable bundle with the set of vectors `v` over `Λ` satisfying
-`|D(fⁿ) v| ≤ Cλⁿ|v|` for every `n`: these vectors have bounded forward derivative orbit, so they
-are stable by the characterisation of the stable subspaces
-(`TauCeti.HyperbolicSplitting.mem_stable_iff_exists_bound_norm_mfderiv_iterate`). Each of these
-inequalities defines a closed set, since the tangent map of the `C¹` map `fⁿ` and the norm of the
-continuous metric are continuous on the total space. The unstable case is the stable case of
-`f⁻¹`.
+The proof identifies the stable bundle with the set of vectors $`v` over $`\Lambda` satisfying
+$`|D(f^n)\, v| \le C\lambda^n |v|` for every $`n`: these vectors have bounded forward derivative
+orbit, so they are stable by the characterisation of the stable subspaces
+({name}`TauCeti.HyperbolicSplitting.mem_stable_iff_exists_bound_norm_mfderiv_iterate`). Each of
+these inequalities defines a closed set, since the tangent map of the $`C^1` map $`f^n` and the norm
+of the continuous metric are continuous on the total space. The unstable case is the stable case of
+$`f^{-1}`.
 
-Closedness of the bundles is the input to the continuity of `x ↦ E^s_x` and `x ↦ E^u_x` on `Λ`.
+Closedness of the bundles is the input to the continuity of $`x \mapsto E^s_x` and
+$`x \mapsto E^u_x` on $`\Lambda`.
 
 ## References
 
-* A. Katok, B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems* (1995),
+* A. Katok, B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_ (1995),
   §6.4.
 -/
 
@@ -56,21 +60,22 @@ namespace HyperbolicSplitting
 
 variable {f : M ≃ₘ^1⟮I, I⟯ M} {Λ : Set M} (S : HyperbolicSplitting I f Λ)
 
-/-- The stable bundle of a hyperbolic splitting: the tangent vectors `v` with base point `x ∈ Λ`
-and `v ∈ E^s_x`. -/
+/-- The stable bundle of a hyperbolic splitting: the tangent vectors $`v` with base point
+$`x \in \Lambda` and $`v \in E^s_x`. -/
 def stableBundle : Set (TangentBundle I M) :=
   subspaceFamilySet E S.stable
 
-/-- The unstable bundle of a hyperbolic splitting: the tangent vectors `v` with base point
-`x ∈ Λ` and `v ∈ E^u_x`. -/
+/-- The unstable bundle of a hyperbolic splitting: the tangent vectors $`v` with base point
+$`x \in \Lambda` and $`v \in E^u_x`. -/
 def unstableBundle : Set (TangentBundle I M) :=
   subspaceFamilySet E S.unstable
 
-/-- The defining equation of the stable bundle: the union over `Λ` of the stable subspaces. -/
+/-- The defining equation of the stable bundle: the union over {lean}`Λ` of the stable subspaces. -/
 theorem stableBundle_eq_subspaceFamilySet : S.stableBundle = subspaceFamilySet E S.stable :=
   (rfl)
 
-/-- The defining equation of the unstable bundle: the union over `Λ` of the unstable subspaces. -/
+/-- The defining equation of the unstable bundle: the union over {lean}`Λ` of the unstable
+subspaces. -/
 theorem unstableBundle_eq_subspaceFamilySet :
     S.unstableBundle = subspaceFamilySet E S.unstable :=
   (rfl)
@@ -85,22 +90,22 @@ theorem mem_unstableBundle {v : TangentBundle I M} :
     v ∈ S.unstableBundle ↔ ∃ hx : v.proj ∈ Λ, v.snd ∈ S.unstable ⟨v.proj, hx⟩ :=
   mem_subspaceFamilySet
 
-/-- The unstable bundle of `f` is the stable bundle of the splitting of `f⁻¹`. -/
+/-- The unstable bundle of {lean}`f` is the stable bundle of the splitting of $`f^{-1}`. -/
 @[simp]
 theorem stableBundle_symm (hf : MapsTo f.symm Λ Λ) :
     (S.symm hf).stableBundle = S.unstableBundle := by
   ext
   rfl
 
-/-- The stable bundle of `f` is the unstable bundle of the splitting of `f⁻¹`. -/
+/-- The stable bundle of {lean}`f` is the unstable bundle of the splitting of $`f^{-1}`. -/
 @[simp]
 theorem unstableBundle_symm (hf : MapsTo f.symm Λ Λ) :
     (S.symm hf).unstableBundle = S.stableBundle := by
   ext
   rfl
 
-/-- The stable bundle is the set of tangent vectors over `Λ` satisfying the hyperbolicity
-estimates `|D(fⁿ) v| ≤ Cλⁿ|v|` for every `n`. -/
+/-- The stable bundle is the set of tangent vectors over {lean}`Λ` satisfying the hyperbolicity
+estimates $`|D(f^n)\, v| \le C\lambda^n |v|` for every $`n`. -/
 theorem stableBundle_eq :
     S.stableBundle = TotalSpace.proj ⁻¹' Λ ∩ ⋂ n : ℕ,
       {v | ‖mfderiv I I (⇑f)^[n] v.proj v.snd‖ ≤ S.C * S.rate ^ n * ‖v.snd‖} := by
@@ -113,32 +118,32 @@ theorem stableBundle_eq :
 
 variable [IsManifold I 1 M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The stable bundle is closed.** Over a closed set `Λ`, the tangent vectors `v` with base
-point `x ∈ Λ` and `v ∈ E^s_x` form a closed subset of the tangent bundle. -/
+/-- *The stable bundle is closed.* Over a closed set {lean}`Λ`, the tangent vectors $`v` with base
+point $`x \in \Lambda` and $`v \in E^s_x` form a closed subset of the tangent bundle. -/
 theorem isClosed_stableBundle (hΛ : IsClosed Λ) : IsClosed S.stableBundle := by
   rw [stableBundle_eq]
   refine (hΛ.preimage (FiberBundle.continuous_proj E _)).inter (isClosed_iInter fun n ↦ ?_)
   rw [← Diffeomorph.coe_pow]
   exact (f ^ n).contMDiff.isClosed_setOf_norm_mfderiv_le le_rfl _
 
-/-- **The unstable bundle is closed.** Over a closed set `Λ` with `f⁻¹(Λ) ⊆ Λ`, the tangent
-vectors `v` with base point `x ∈ Λ` and `v ∈ E^u_x` form a closed subset of the tangent
-bundle. -/
+/-- *The unstable bundle is closed.* Over a closed set {lean}`Λ` with
+$`f^{-1}(\Lambda) \subseteq \Lambda`, the tangent vectors $`v` with base point $`x \in \Lambda` and
+$`v \in E^u_x` form a closed subset of the tangent bundle. -/
 theorem isClosed_unstableBundle (hΛ : IsClosed Λ) (hf : MapsTo f.symm Λ Λ) :
     IsClosed S.unstableBundle := by
   rw [← S.stableBundle_symm hf]
   exact (S.symm hf).isClosed_stableBundle hΛ
 
-/-- Over a closed set `Λ`, the vectors `v ∈ E^s_x` form a closed subset of the part of the
-tangent bundle over `Λ`. -/
+/-- Over a closed set {lean}`Λ`, the vectors $`v \in E^s_x` form a closed subset of the part of the
+tangent bundle over {lean}`Λ`. -/
 theorem isClosed_setOf_snd_mem_stable (hΛ : IsClosed Λ) :
     IsClosed {v : {v : TangentBundle I M // v.proj ∈ Λ} |
       v.val.snd ∈ S.stable ⟨v.val.proj, v.property⟩} := by
   convert (S.isClosed_stableBundle hΛ).preimage continuous_subtypeVal using 1
   exact Set.ext fun v ↦ (S.mem_stableBundle.trans ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨v.property, h⟩⟩).symm
 
-/-- Over a closed set `Λ` with `f⁻¹(Λ) ⊆ Λ`, the vectors `v ∈ E^u_x` form a closed subset of the
-part of the tangent bundle over `Λ`. -/
+/-- Over a closed set {lean}`Λ` with $`f^{-1}(\Lambda) \subseteq \Lambda`, the vectors
+$`v \in E^u_x` form a closed subset of the part of the tangent bundle over {lean}`Λ`. -/
 theorem isClosed_setOf_snd_mem_unstable (hΛ : IsClosed Λ) (hf : MapsTo f.symm Λ Λ) :
     IsClosed {v : {v : TangentBundle I M // v.proj ∈ Λ} |
       v.val.snd ∈ S.unstable ⟨v.val.proj, v.property⟩} :=

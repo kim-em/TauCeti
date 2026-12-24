@@ -10,16 +10,20 @@ public import Mathlib.MeasureTheory.Group.Action
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Topology.Algebra.MulAction
 import TauCeti.MeasureTheory.Measure.Preimage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mautner phenomenon for events
 
-Let a subgroup `A` and an element `u` preserve the same finite measure.
-If conjugates of `u` by elements of `A` converge almost everywhere to the
-identity, then `u` preserves every almost invariant event for `A` up to a null set.
+Let a subgroup $`A` and an element $`u` preserve the same finite measure.
+If conjugates of $`u` by elements of $`A` converge almost everywhere to the
+identity, then $`u` preserves every almost invariant event for $`A` up to a null set.
 
-If conjugation by sequences in `A` contracts each element of a subgroup `U`,
-`aeSMulInvariants_le_of_tendsto_conj` gives `aeSMulInvariants A μ ≤ aeSMulInvariants U μ`.
+If conjugation by sequences in $`A` contracts each element of a subgroup $`U`,
+{forward (full := TauCeti.aeSMulInvariants_le_of_tendsto_conj)}`aeSMulInvariants_le_of_tendsto_conj`
+gives $`\operatorname{aeSMulInvariants}(A, \mu) \le \operatorname{aeSMulInvariants}(U, \mu)`.
 
 See G. A. Margulis and G. M. Tomanov, *Invariant measures for actions of unipotent
 groups over local fields on homogeneous spaces*, Invent. Math. 116 (1994),
@@ -37,9 +41,9 @@ variable {G X : Type*} [Group G] [TopologicalSpace X] [MeasurableSpace X] [Borel
   [MulAction G X] {μ : Measure X} [IsFiniteMeasure μ] {A : Subgroup G}
   {u : G} {s : Set X}
 
-/-- Suppose `A` and `u` preserve a finite measure and a sequence in `A` conjugates
-the action of `u` to maps that converge to the identity almost everywhere. Then `u`
-preserves each almost invariant event for `A` up to a null set. -/
+/-- Suppose {lean}`A` and {lean}`u` preserve a finite measure and a sequence in {lean}`A` conjugates
+the action of {lean}`u` to maps that converge to the identity almost everywhere. Then {lean}`u`
+preserves each almost invariant event for {lean}`A` up to a null set. -/
 theorem preimage_smul_ae_eq_of_tendsto_conj (a : ℕ → A)
     (hA : ∀ b : A, MeasurePreserving (b • ·) μ μ)
     (h : ∀ᵐ x ∂μ, Tendsto (fun n ↦ ((a n : G) * u * (a n : G)⁻¹) • x) atTop (𝓝 x))
@@ -64,8 +68,8 @@ theorem preimage_smul_ae_eq_of_tendsto_conj (a : ℕ → A)
 
 variable [SMulInvariantMeasure A X μ] [TopologicalSpace G] [ContinuousSMul G X]
 
-/-- If each element of `U` contracts under conjugation by a sequence in `A`, every
-almost invariant event for `A` is almost invariant for `U`. The sequence may depend
+/-- If each element of {lean}`U` contracts under conjugation by a sequence in {lean}`A`, every
+almost invariant event for {lean}`A` is almost invariant for {lean}`U`. The sequence may depend
 on the element. -/
 theorem aeSMulInvariants_le_of_tendsto_conj {U : Subgroup G} [SMulInvariantMeasure U X μ]
     (h : ∀ u : U, ∃ a : ℕ → A,

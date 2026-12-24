@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.LinearAlgebra.Reflection
 import TauCeti.Analysis.InnerProductSpace.Reflection
 
+set_option doc.verso true
+
 /-!
 # Scattering as an orthogonal reflection
 
@@ -20,7 +22,7 @@ On the Euclidean product, the scattering map is reflection across the hyperplane
 orthogonal to the pair of opposite normals. It preserves kinetic energy and
 finite-dimensional Haar measure.
 
-See Gallagher, Saint-Raymond and Texier, *From Newton to Boltzmann*, §§2.2 and 4.1.
+See Gallagher, Saint-Raymond and Texier, _From Newton to Boltzmann_, §§2.2 and 4.1.
 -/
 
 public section
@@ -32,10 +34,10 @@ namespace TauCeti.HardSphere
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Pair scattering with the normalized normal `NormedSpace.normalize q` reflects the relative
-velocity across the orthogonal complement of the line spanned by `q`. The normalized normal is
-zero when `q = 0`, so this includes that case: scattering is then the identity, as is the
-reflection across the whole space `(ℝ ∙ 0)ᗮ`. -/
+/-- Pair scattering with the normalized normal {lean}`NormedSpace.normalize q` reflects the relative
+velocity across the orthogonal complement of the line spanned by {lean}`q`. The normalized normal is
+zero when $`q = 0`, so this includes that case: scattering is then the identity, as is the
+reflection across the whole space {lean}`(ℝ ∙ (0 : E))ᗮ`. -/
 theorem scatter_fst_sub_snd_eq_reflection (q v w : E) :
     (scatter (NormedSpace.normalize q) (v, w)).1 -
         (scatter (NormedSpace.normalize q) (v, w)).2 =
@@ -46,7 +48,7 @@ theorem scatter_fst_sub_snd_eq_reflection (q v w : E) :
   simp only [smul_smul, div_eq_mul_inv, ← inv_pow]
   module
 
-/-- In the Euclidean product, scattering reflects across the perpendicular to `(ν, -ν)`. -/
+/-- In the Euclidean product, scattering reflects across the perpendicular to $`(\nu, -\nu)`. -/
 theorem toLp_scatter_eq_reflection (ν : E) (hν : ‖ν‖ = 1) (p : E × E) :
     WithLp.toLp 2 (scatter ν p) =
       (ℝ ∙ WithLp.toLp 2 (ν, -ν))ᗮ.reflection (WithLp.toLp 2 p) := by
@@ -82,7 +84,7 @@ theorem scatter_norm_sq_add (ν : E) (hν : ‖ν‖ = 1) (p : E × E) :
   rw [← WithLp.prod_norm_sq_eq_of_L2, ← WithLp.prod_norm_sq_eq_of_L2,
     toLp_scatter_eq_reflection ν hν p, LinearIsometryEquiv.norm_map]
 
-/-- In finite dimension the scattering map has determinant `-1`. -/
+/-- In finite dimension the scattering map has determinant $`-1`. -/
 theorem det_scatter [FiniteDimensional ℝ E] (ν : E) (hν : ‖ν‖ = 1) :
     LinearMap.det (scatter ν) = -1 := by
   have h : ((innerSL ℝ ν).toLinearMap.comp

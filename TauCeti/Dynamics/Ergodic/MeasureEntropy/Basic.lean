@@ -10,45 +10,53 @@ public import TauCeti.InformationTheory.PartitionEntropy
 public import Mathlib.MeasureTheory.MeasurableSpace.Pi
 import Mathlib.Analysis.Subadditive
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov–Sinai entropy
 
-For a map `T : X → X` and a countable label `a : X → ι`, the length-`n` itinerary
-`iteratedPartitionLabel T a n` sends `x` to `(a x, a (T x), …, a (T^[n-1] x))`; it labels the join
-of the partitions `T^[-k] a`, `k < n`. At `n = 0` it is the unique empty tuple.
+For a map $`T : X \to X` and a countable label $`a : X \to \iota`, the length-$`n` itinerary
+{forward_lean (ns := TauCeti)}`iteratedPartitionLabel T a n` sends $`x` to
+$`(a(x), a(T(x)), \ldots, a(T^{n-1}(x)))`; it labels the join of the partitions $`T^{-k} a`,
+$`k < n`. At $`n = 0` it is the unique empty tuple.
 
-* `TauCeti.partitionEntropyRate μ T a` is `⨅ n ≥ 1, H(iteratedPartitionLabel T a n) / n`, in
-  `[0, ∞]`.
-* `TauCeti.measureEntropy μ T`, the Kolmogorov–Sinai (measure-theoretic) entropy, is the supremum
-  of these rates over the measurable labels `a : X → ℕ` of finite entropy. Every countable label
-  space embeds in `ℕ` (`TauCeti.countablePartitionEntropy_comp_of_injective`). The value lies in
-  `[0, ∞]`, so infinite entropy is retained.
+* {forward_lean}`TauCeti.partitionEntropyRate μ T a` is
+  $`\inf_{n \ge 1} H(\operatorname{iteratedPartitionLabel}(T, a, n)) / n`, in $`[0, \infty]`.
+* {forward_lean}`TauCeti.measureEntropy μ T`, the Kolmogorov–Sinai (measure-theoretic) entropy, is
+  the supremum of these rates over the measurable labels $`a : X \to \mathbb{N}` of finite entropy.
+  Every countable label space embeds in $`\mathbb{N}`
+  ({name}`TauCeti.countablePartitionEntropy_comp_of_injective`). The value lies in $`[0, \infty]`,
+  so infinite entropy is retained.
 
 ## Main results
 
-* `TauCeti.orbitLabel_iterateWindow`: the orbit label of `IterateMulAct T` along the window
-  `{0, …, n - 1}` is the itinerary, reindexed along `TauCeti.iterateWindowEquivFin T n`.
-* `TauCeti.countablePartitionEntropy_orbitLabel_iterateWindow`: so that orbit label has the same
-  entropy as the itinerary.
-* `TauCeti.measurable_iteratedPartitionLabel`: itineraries of a measurable label under a
+* {forward}`TauCeti.orbitLabel_iterateWindow`: the orbit label of {forward_lean}`IterateMulAct T`
+  along the window $`\{0, \ldots, n - 1\}` is the itinerary, reindexed along
+  {forward_lean}`TauCeti.iterateWindowEquivFin T n`.
+* {forward}`TauCeti.countablePartitionEntropy_orbitLabel_iterateWindow`: so that orbit label has the
+  same entropy as the itinerary.
+* {forward}`TauCeti.measurable_iteratedPartitionLabel`: itineraries of a measurable label under a
   measurable map are measurable.
-* `TauCeti.countablePartitionEntropy_iteratedPartitionLabel_add_le`: for a measure-preserving map
-  under a probability (or zero) measure the itinerary entropies are subadditive,
-  `H(join_{m+n} a) ≤ H(join_m a) + H(join_n a)`.
-* `TauCeti.partitionEntropyRate_eq_iff_forall`: for a measure-preserving map under a probability
-  (or zero) measure and a measurable countable label, `h_μ(T, a) = H(a)` iff
-  `H(join_n a) = n * H(a)` for all `n`; the backward direction holds with no hypotheses
-  (`TauCeti.partitionEntropyRate_eq_of_forall`).
-* `TauCeti.tendsto_partitionEntropyRate`: by Fekete's lemma, `H(join_n a) / n` converges to the
-  entropy rate for a measure-preserving map under a probability (or zero) measure and a
-  measurable countable label.
-* `TauCeti.measureEntropy_id`: the identity has entropy zero; its itineraries repeat one label.
-* `TauCeti.measureEntropy_eq_zero_of_iterate_eq_id`: under a probability (or zero) measure, a
-  measure-preserving map with `T^[p] = id` for some `p ≥ 1` has entropy zero.
-* `TauCeti.measureEntropy_eq_zero_of_forall`: if every measurable label has entropy zero, for
-  instance under a Dirac probability (`TauCeti.countablePartitionEntropy_dirac`) or the zero
-  measure, then every map has entropy zero.
+* {forward}`TauCeti.countablePartitionEntropy_iteratedPartitionLabel_add_le`: for a
+  measure-preserving map under a probability (or zero) measure the itinerary entropies are
+  subadditive,
+  $`H(\operatorname{join}_{m+n} a) \le H(\operatorname{join}_m a) + H(\operatorname{join}_n a)`.
+* {forward}`TauCeti.partitionEntropyRate_eq_iff_forall`: for a measure-preserving map under a
+  probability (or zero) measure and a measurable countable label, $`h_{\mu}(T, a) = H(a)` iff
+  $`H(\operatorname{join}_n a) = n \cdot H(a)` for all $`n`; the backward direction holds with no
+  hypotheses ({forward}`TauCeti.partitionEntropyRate_eq_of_forall`).
+* {forward}`TauCeti.tendsto_partitionEntropyRate`: by Fekete's lemma,
+  $`H(\operatorname{join}_n a) / n` converges to the entropy rate for a measure-preserving map under
+  a probability (or zero) measure and a measurable countable label.
+* {forward}`TauCeti.measureEntropy_id`: the identity has entropy zero; its itineraries repeat one
+  label.
+* {forward}`TauCeti.measureEntropy_eq_zero_of_iterate_eq_id`: under a probability (or zero) measure,
+  a measure-preserving map with $`T^p = id` for some $`p \ge 1` has entropy zero.
+* {forward}`TauCeti.measureEntropy_eq_zero_of_forall`: if every measurable label has entropy zero,
+  for instance under a Dirac probability ({name}`TauCeti.countablePartitionEntropy_dirac`) or the
+  zero measure, then every map has entropy zero.
 
 ## References
 
@@ -66,8 +74,9 @@ namespace TauCeti
 
 variable {X ι ι' : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
-/-- The length-`n` itinerary of the label `a` under `T`: `x ↦ (a x, a (T x), …, a (T^[n-1] x))`.
-It labels the join of the partitions given by `a ∘ T^[k]` for `k < n`. -/
+/-- The length-{lean}`n` itinerary of the label {lean}`a` under {lean}`T`:
+$`x \mapsto (a(x), a(T(x)), \ldots, a(T^{n-1}(x)))`. It labels the join of the partitions given by
+$`a \circ T^k` for $`k < n`. -/
 def iteratedPartitionLabel (T : X → X) (a : X → ι) (n : ℕ) : X → (Fin n → ι) :=
   fun x k ↦ a (T^[k] x)
 
@@ -87,7 +96,8 @@ theorem iteratedPartitionLabel_one (T : X → X) (a : X → ι) :
     iteratedPartitionLabel T a 1 = Function.const (Fin 1) ∘ a :=
   funext fun x ↦ funext fun k ↦ by simp [Fin.fin_one_eq_zero k]
 
-/-- An itinerary of length `n + 1` is the label followed by the length-`n` itinerary of `T x`. -/
+/-- An itinerary of length $`n + 1` is the label followed by the length-{lean}`n` itinerary of
+{lean}`T x`. -/
 theorem iteratedPartitionLabel_succ (T : X → X) (a : X → ι) (n : ℕ) (x : X) :
     iteratedPartitionLabel T a (n + 1) x = Fin.cons (a x) (iteratedPartitionLabel T a n (T x)) := by
   funext k
@@ -95,8 +105,9 @@ theorem iteratedPartitionLabel_succ (T : X → X) (a : X → ι) (n : ℕ) (x : 
   · simp
   · simp [Function.iterate_succ_apply]
 
-/-- The atom of the length-`(n + 1)` itinerary containing `x` is the atom of `a` containing `x`
-intersected with the preimage under `T` of the atom of the length-`n` itinerary of `T x`. -/
+/-- The atom of the length-$`(n + 1)` itinerary containing {lean}`x` is the atom of {lean}`a`
+containing {lean}`x` intersected with the preimage under {lean}`T` of the atom of the
+length-{lean}`n` itinerary of {lean}`T x`. -/
 theorem iteratedPartitionLabel_succ_preimage_singleton (T : X → X) (a : X → ι) (n : ℕ)
     (x : X) : iteratedPartitionLabel T a (n + 1) ⁻¹' {iteratedPartitionLabel T a (n + 1) x} =
       a ⁻¹' {a x} ∩ (fun y ↦ iteratedPartitionLabel T a n (T y)) ⁻¹'
@@ -115,16 +126,16 @@ theorem iteratedPartitionLabel_comp (T : X → X) (a : X → ι) (e : ι → ι'
     iteratedPartitionLabel T (e ∘ a) n = (e ∘ ·) ∘ iteratedPartitionLabel T a n :=
   funext fun _ ↦ funext fun _ ↦ by simp
 
-/-- The orbit label of `IterateMulAct T` along `{0, …, n - 1}` is the itinerary
-`iteratedPartitionLabel T a n`, reindexed along `iterateWindowEquivFin T n`. -/
+/-- The orbit label of {lean}`IterateMulAct T` along $`\{0, \ldots, n - 1\}` is the itinerary
+{lean}`iteratedPartitionLabel T a n`, reindexed along {lean}`iterateWindowEquivFin T n`. -/
 theorem orbitLabel_iterateWindow (T : X → X) (a : X → ι) (n : ℕ) (x : X) :
     orbitLabel (iterateWindow T n) a x =
       iteratedPartitionLabel T a n x ∘ iterateWindowEquivFin T n := by
   funext ⟨⟨k⟩, hk⟩
   simp [IterateMulAct.mk_smul]
 
-/-- The orbit label of `IterateMulAct T` along `{0, …, n - 1}` has the same entropy as the
-itinerary `iteratedPartitionLabel T a n`. -/
+/-- The orbit label of {lean}`IterateMulAct T` along $`\{0, \ldots, n - 1\}` has the same entropy as
+the itinerary {lean}`iteratedPartitionLabel T a n`. -/
 theorem countablePartitionEntropy_orbitLabel_iterateWindow (μ : Measure X) (T : X → X)
     (a : X → ι) (n : ℕ) :
     countablePartitionEntropy μ (orbitLabel (iterateWindow T n) a) =
@@ -140,8 +151,8 @@ theorem measurable_iteratedPartitionLabel [MeasurableSpace ι] {T : X → X} (hT
     {a : X → ι} (ha : Measurable a) (n : ℕ) : Measurable (iteratedPartitionLabel T a n) :=
   measurable_pi_iff.mpr fun k ↦ ha.comp (hT.iterate k)
 
-/-- The entropy rate of the label `a` under `T`: the infimum over `n ≥ 1` of the entropy of the
-length-`n` itinerary divided by `n`. -/
+/-- The entropy rate of the label {lean}`a` under {lean}`T`: the infimum over $`n \ge 1` of the
+entropy of the length-$`n` itinerary divided by $`n`. -/
 noncomputable def partitionEntropyRate (μ : Measure X) (T : X → X) (a : X → ι) : ℝ≥0∞ :=
   ⨅ n : ℕ, countablePartitionEntropy μ (iteratedPartitionLabel T a (n + 1)) / (n + 1)
 
@@ -169,8 +180,8 @@ theorem le_partitionEntropyRate_iff {T : X → X} {a : X → ι} {c : ℝ≥0∞
   have := h (n + 1) n.succ_pos
   rwa [Nat.cast_succ] at this
 
-/-- A label whose length-`n` itineraries have entropy `n * c` for every positive `n` has entropy
-rate `c`. -/
+/-- A label whose length-$`n` itineraries have entropy $`n \cdot c` for every positive $`n` has
+entropy rate {lean}`c`. -/
 theorem partitionEntropyRate_eq_of_countablePartitionEntropy_eq_mul {T : X → X} {a : X → ι}
     {c : ℝ≥0∞}
     (h : ∀ n, 0 < n → countablePartitionEntropy μ (iteratedPartitionLabel T a n) = n * c) :
@@ -179,8 +190,8 @@ theorem partitionEntropyRate_eq_of_countablePartitionEntropy_eq_mul {T : X → X
   refine (iInf_congr fun n ↦ ?_).trans iInf_const
   simp [h (n + 1) n.succ_pos, mul_comm _ c, ENNReal.mul_div_cancel_right]
 
-/-- The Kolmogorov–Sinai entropy of `T` with respect to `μ`: the supremum of the entropy rates of
-the measurable labels `a : X → ℕ` of finite entropy. -/
+/-- The Kolmogorov–Sinai entropy of {lean}`T` with respect to {lean}`μ`: the supremum of the entropy
+rates of the measurable labels $`a : X \to \mathbb{N}` of finite entropy. -/
 noncomputable def measureEntropy (μ : Measure X) (T : X → X) : ℝ≥0∞ :=
   ⨆ (a : X → ℕ) (_ : Measurable a) (_ : countablePartitionEntropy μ a ≠ ∞),
     partitionEntropyRate μ T a
@@ -191,7 +202,7 @@ theorem measureEntropy_def (μ : Measure X) (T : X → X) :
   (rfl)
 
 /-- An upper bound for the measure entropy is an upper bound for the rate of every measurable
-label into `ℕ` of finite entropy. -/
+label into $`\mathbb{N}` of finite entropy. -/
 theorem measureEntropy_le_iff {T : X → X} {c : ℝ≥0∞} :
     measureEntropy μ T ≤ c ↔ ∀ a : X → ℕ, Measurable a → countablePartitionEntropy μ a ≠ ∞ →
       partitionEntropyRate μ T a ≤ c := by
@@ -217,8 +228,8 @@ theorem partitionEntropyRate_le (μ : Measure X) (T : X → X) (a : X → ι) :
   refine (partitionEntropyRate_le_div one_pos μ T a).trans_eq ?_
   rw [Nat.cast_one, div_one, countablePartitionEntropy_iteratedPartitionLabel_one]
 
-/-- **Maximal rate.** If every itinerary has the largest possible entropy,
-`H(join_n a) = n * H(a)` for all `n`, then the entropy rate is the entropy. -/
+/-- *Maximal rate.* If every itinerary has the largest possible entropy,
+$`H(\operatorname{join}_n a) = n \cdot H(a)` for all $`n`, then the entropy rate is the entropy. -/
 theorem partitionEntropyRate_eq_of_forall {T : X → X} {a : X → ι}
     (h : ∀ n : ℕ, countablePartitionEntropy μ (iteratedPartitionLabel T a n) =
       n * countablePartitionEntropy μ a) :
@@ -228,7 +239,7 @@ theorem partitionEntropyRate_eq_of_forall {T : X → X} {a : X → ι}
   rw [h n, ENNReal.le_div_iff_mul_le (Or.inl (by simpa using hn.ne')) (Or.inl (by simp)),
     mul_comm]
 
-/-- Under the identity the length-`(n + 1)` itinerary is the label repeated `n + 1` times, and so
+/-- Under the identity the length-$`(n + 1)` itinerary is the label repeated $`n + 1` times, and so
 has the same entropy as the label. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_id (μ : Measure X) (a : X → ι)
     (n : ℕ) :
@@ -256,7 +267,7 @@ theorem measureEntropy_id : measureEntropy μ id = 0 :=
   nonpos_iff_eq_zero.mp <|
     measureEntropy_le_iff.mpr fun _ _ hfin ↦ (partitionEntropyRate_id hfin).le
 
-/-- If every measurable label into `ℕ` has entropy zero, every map has entropy zero. -/
+/-- If every measurable label into $`\mathbb{N}` has entropy zero, every map has entropy zero. -/
 theorem measureEntropy_eq_zero_of_forall
     (h : ∀ a : X → ℕ, Measurable a → countablePartitionEntropy μ a = 0) (T : X → X) :
     measureEntropy μ T = 0 :=
@@ -273,8 +284,8 @@ theorem measureEntropy_dirac (x : X) (T : X → X) : measureEntropy (Measure.dir
 theorem measureEntropy_zero_measure (T : X → X) : measureEntropy (0 : Measure X) T = 0 :=
   measureEntropy_eq_zero_of_forall (fun a _ ↦ countablePartitionEntropy_zero_measure a) T
 
-/-- An itinerary of length `m + n` is the join of the length-`m` itinerary with the
-length-`n` itinerary started at `T^[m] x`, relabeled by `Fin.append`. -/
+/-- An itinerary of length $`m + n` is the join of the length-{lean}`m` itinerary with the
+length-{lean}`n` itinerary started at $`T^m x`, relabeled by {name}`Fin.append`. -/
 theorem iteratedPartitionLabel_add (T : X → X) (a : X → ι) (m n : ℕ) :
     iteratedPartitionLabel T a (m + n) = (fun p ↦ Fin.append p.1 p.2) ∘
       fun x ↦ (iteratedPartitionLabel T a m x, iteratedPartitionLabel T a n (T^[m] x)) := by
@@ -283,8 +294,8 @@ theorem iteratedPartitionLabel_add (T : X → X) (a : X → ι) (m n : ℕ) :
   · simp
   · simp [← Function.iterate_add_apply, add_comm]
 
-/-- The length-`(m + n)` itinerary has the entropy of the joint label of the length-`m`
-itinerary and the length-`n` itinerary started at `T^[m] x`, for every measure. -/
+/-- The length-$`(m + n)` itinerary has the entropy of the joint label of the length-{lean}`m`
+itinerary and the length-{lean}`n` itinerary started at $`T^m x`, for every measure. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_add (T : X → X) (a : X → ι)
     (m n : ℕ) :
     countablePartitionEntropy μ (iteratedPartitionLabel T a (m + n)) =
@@ -301,8 +312,8 @@ theorem countablePartitionEntropy_le_iteratedPartitionLabel [Countable ι] (T : 
   (countablePartitionEntropy_comp_le _ fun u ↦ u ⟨0, hn⟩).trans_eq' <|
     congrArg _ <| funext fun x ↦ by simp
 
-/-- The length-`n` itinerary of the length-`N` itinerary of `a` is read off the length-`(n + N)`
-itinerary of `a`. -/
+/-- The length-{lean}`n` itinerary of the length-{lean}`N` itinerary of {lean}`a` is read off the
+length-$`(n + N)` itinerary of {lean}`a`. -/
 theorem iteratedPartitionLabel_iteratedPartitionLabel (T : X → X) (a : X → ι) (N n : ℕ) :
     iteratedPartitionLabel T (iteratedPartitionLabel T a N) n =
       (fun w (j : Fin n) (i : Fin N) ↦ w ⟨j + i, Nat.add_lt_add j.isLt i.isLt⟩) ∘
@@ -325,8 +336,8 @@ theorem monotone_comap_iteratedPartitionLabel [MeasurableSpace ι] (T : X → X)
     (measurable_pi_iff.2 fun i ↦ measurable_pi_apply (Fin.castLE h i))
     (iteratedPartitionLabel_eq_comp_of_le T a h)
 
-/-- The σ-algebra generated by the shifted labels `a ∘ T^[k]` is contained in the supremum of the
-σ-algebras generated by the itineraries of `a`. -/
+/-- The σ-algebra generated by the shifted labels $`a \circ T^k` is contained in the supremum of the
+σ-algebras generated by the itineraries of {lean}`a`. -/
 theorem iSup_comap_iterate_le_iSup_comap_iteratedPartitionLabel [MeasurableSpace ι]
     (T : X → X) (a : X → ι) :
     (⨆ k : ℕ, MeasurableSpace.comap (fun x ↦ a (T^[k] x)) ‹MeasurableSpace ι›) ≤
@@ -342,8 +353,9 @@ section Subadditive
 variable [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] {T : X → X}
   {a : X → ι}
 
-/-- **Subadditivity of itinerary entropies.** For a measure-preserving map under a probability
-(or zero) measure, `H(join_{m+n} a) ≤ H(join_m a) + H(join_n a)`. -/
+/-- *Subadditivity of itinerary entropies.* For a measure-preserving map under a probability (or
+zero) measure,
+$`H(\operatorname{join}_{m+n} a) \le H(\operatorname{join}_m a) + H(\operatorname{join}_n a)`. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_add_le [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) (ha : Measurable a) (m n : ℕ) :
     countablePartitionEntropy μ (iteratedPartitionLabel T a (m + n)) ≤
@@ -355,8 +367,8 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_add_le [IsZeroOrProbabi
     ((hb n).comp (hT.measurable.iterate m))).trans_eq ?_
   rw [countablePartitionEntropy_comp_of_measurePreserving (hT.iterate m) (hb n)]
 
-/-- Under a probability (or zero) measure, the entropy of the length-`n` itinerary of a
-measure-preserving map is at most `n` times the entropy of the label. -/
+/-- Under a probability (or zero) measure, the entropy of the length-{lean}`n` itinerary of a
+measure-preserving map is at most {lean}`n` times the entropy of the label. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_le_mul [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) (ha : Measurable a) (n : ℕ) :
     countablePartitionEntropy μ (iteratedPartitionLabel T a n) ≤
@@ -368,9 +380,9 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_le_mul [IsZeroOrProbabi
     rw [countablePartitionEntropy_iteratedPartitionLabel_one, Nat.cast_succ, add_mul, one_mul]
     gcongr
 
-/-- **Maximal rate.** For a measure-preserving map of a probability space (or the zero measure)
-and a measurable countable label, the entropy rate equals the entropy exactly
-when every itinerary has the largest possible entropy: `H(join_n a) = n * H(a)` for all `n`. -/
+/-- *Maximal rate.* For a measure-preserving map of a probability space (or the zero measure) and a
+measurable countable label, the entropy rate equals the entropy exactly when every itinerary has the
+largest possible entropy: $`H(\operatorname{join}_n a) = n \cdot H(a)` for all $`n`. -/
 theorem partitionEntropyRate_eq_iff_forall [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) (ha : Measurable a) :
     partitionEntropyRate μ T a = countablePartitionEntropy μ a ↔
@@ -392,10 +404,10 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_ne_top [IsZeroOrProbabi
   ne_top_of_le_ne_top (ENNReal.mul_ne_top (ENNReal.natCast_ne_top n) hfin)
     (countablePartitionEntropy_iteratedPartitionLabel_le_mul hT ha n)
 
-/-- **Fekete limit.** For a measure-preserving map of a probability space (or the zero measure)
-and a measurable countable label `a`, the normalised itinerary entropies `H(join_n a) / n`
-converge to the entropy rate, which is their infimum over `n ≥ 1`. When `H(a) = ∞` all of them
-are `∞` for `n ≥ 1`. -/
+/-- *Fekete limit.* For a measure-preserving map of a probability space (or the zero measure) and a
+measurable countable label {lean}`a`, the normalised itinerary entropies
+$`H(\operatorname{join}_n a) / n` converge to the entropy rate, which is their infimum over
+$`n \ge 1`. When $`H(a) = \infty` all of them are $`\infty` for $`n \ge 1`. -/
 theorem tendsto_partitionEntropyRate [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) (ha : Measurable a) :
     Tendsto (fun n : ℕ ↦ countablePartitionEntropy μ (iteratedPartitionLabel T a n) / n) atTop
@@ -433,9 +445,9 @@ theorem tendsto_partitionEntropyRate [IsZeroOrProbabilityMeasure μ]
 
 end Subadditive
 
-/-- **Periodic maps.** If `T^[p] = id` for some `p ≥ 1` and `T` preserves `μ`, then `T` has
-Kolmogorov–Sinai entropy zero under a probability measure (or the zero measure): every itinerary is
-a relabeling of the length-`p` one. -/
+/-- *Periodic maps.* If $`T^p = id` for some $`p \ge 1` and {lean}`T` preserves {lean}`μ`, then
+{lean}`T` has Kolmogorov–Sinai entropy zero under a probability measure (or the zero measure): every
+itinerary is a relabeling of the length-{lean}`p` one. -/
 theorem measureEntropy_eq_zero_of_iterate_eq_id [IsZeroOrProbabilityMeasure μ] {T : X → X}
     (hT : MeasurePreserving T μ μ) {p : ℕ} (hp : 0 < p) (hTp : T^[p] = id) :
     measureEntropy μ T = 0 := by

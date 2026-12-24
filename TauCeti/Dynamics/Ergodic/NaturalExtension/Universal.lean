@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.NaturalExtension.HistoryLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the natural extension
 
-Let `R` be an invertible measure-preserving map of `(Z, ρ)` and `π : Z → X` a factor map from
-`R` to a measure-preserving endomorphism `T` of a standard Borel probability space `(X, μ)`.
-The sequences of past positions `k ↦ π (R.symm^[k] z)` are compatible histories of `T` for almost
-every `z`, and after redefining the map on a null set they give a factor map from `R` to the
-natural extension of `T` that lifts `π`. Any intertwiner from `R` to the forward shift of
-histories that lifts `π` almost everywhere has these coordinates almost everywhere, so the lift
-is unique modulo null sets.
+Let $`R` be an invertible measure-preserving map of $`(Z, \rho)` and $`\pi : Z \to X` a factor map
+from $`R` to a measure-preserving endomorphism $`T` of a standard Borel probability space
+$`(X, \mu)`. The sequences of past positions $`k \mapsto \pi((R^{-1})^{k}(z))` are compatible
+histories of $`T` for almost every $`z`, and after redefining the map on a null set they give a
+factor map from $`R` to the natural extension of $`T` that lifts $`\pi`. Any intertwiner from $`R`
+to the forward shift of histories that lifts $`\pi` almost everywhere has these coordinates almost
+everywhere, so the lift is unique modulo null sets.
 
-* `TauCeti.ae_naturalExtensionCoordinate_eq`: coordinates of an intertwiner lifting `π`.
-* `TauCeti.ae_eq_of_naturalExtensionProjection_comp`: uniqueness of the lift.
-* `TauCeti.exists_isFactorMap_naturalExtension`: existence of the lift as a factor map.
+* {forward}`TauCeti.ae_naturalExtensionCoordinate_eq`: coordinates of an intertwiner lifting $`\pi`.
+* {forward}`TauCeti.ae_eq_of_naturalExtensionProjection_comp`: uniqueness of the lift.
+* {forward}`TauCeti.exists_isFactorMap_naturalExtension`: existence of the lift as a factor map.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (2023), Theorem 1.6.
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (2023), Theorem 1.6.
 -/
 
 public section
@@ -36,9 +39,9 @@ namespace TauCeti
 variable {X Z : Type*} {T : X → X} [MeasurableSpace Z] {ρ : Measure Z}
   {R : Z ≃ᵐ Z} {π : Z → X}
 
-/-- **Coordinates of a lift.** Let `R.symm` be quasi-measure preserving. If `Ψ` intertwines `R`
-with the forward shift of histories and lifts `π` almost everywhere, then almost every `Ψ z` is the
-history `k ↦ π (R.symm^[k] z)`. -/
+/-- *Coordinates of a lift.* Let {lean}`R.symm` be quasi-measure preserving. If {lean}`Ψ`
+intertwines {lean}`R` with the forward shift of histories and lifts {lean}`π` almost everywhere,
+then almost every $`\Psi z` is the history $`k \mapsto \pi((R^{-1})^{k}(z))`. -/
 theorem ae_naturalExtensionCoordinate_eq (hR : QuasiMeasurePreserving R.symm ρ ρ)
     {Ψ : Z → NaturalExtensionSpace T} (hΨ : Ψ ∘ R =ᵐ[ρ] naturalExtensionForward ∘ Ψ)
     (hπ : naturalExtensionProjection ∘ Ψ =ᵐ[ρ] π) :
@@ -53,8 +56,8 @@ theorem ae_naturalExtensionCoordinate_eq (hR : QuasiMeasurePreserving R.symm ρ 
   simp only [comp_apply] at hz hz'
   rw [← naturalExtensionProjection_iterate_backward, ← hz, hz']
 
-/-- **Uniqueness of the lift.** Let `R.symm` be quasi-measure preserving. Two intertwiners from
-`R` to the forward shift of histories that both lift `π` almost everywhere agree almost
+/-- *Uniqueness of the lift.* Let {lean}`R.symm` be quasi-measure preserving. Two intertwiners from
+{lean}`R` to the forward shift of histories that both lift {lean}`π` almost everywhere agree almost
 everywhere. -/
 theorem ae_eq_of_naturalExtensionProjection_comp (hR : QuasiMeasurePreserving R.symm ρ ρ)
     {Ψ₁ Ψ₂ : Z → NaturalExtensionSpace T} (hΨ₁ : Ψ₁ ∘ R =ᵐ[ρ] naturalExtensionForward ∘ Ψ₁)
@@ -68,8 +71,9 @@ theorem ae_eq_of_naturalExtensionProjection_comp (hR : QuasiMeasurePreserving R.
 
 variable [MeasurableSpace X]
 
-/-- Off a null set, the sequences of past positions `k ↦ π (R.symm^[k] z)` are histories of `T`,
-and redefining them on that null set gives a measurable intertwiner lifting `π`. -/
+/-- Off a null set, the sequences of past positions $`k \mapsto \pi((R^{-1})^{k}(z))` are histories
+of {lean}`T`, and redefining them on that null set gives a measurable intertwiner lifting {lean}`π`.
+-/
 private theorem exists_measurable_lift (hR : MeasurePreserving R ρ ρ) (hπm : Measurable π)
     (hπ : π ∘ R =ᵐ[ρ] T ∘ π) (hρ : ρ ≠ 0) :
     ∃ Φ : Z → NaturalExtensionSpace T, Measurable Φ ∧
@@ -114,10 +118,10 @@ private theorem exists_measurable_lift (hR : MeasurePreserving R ρ ρ) (hπm : 
 
 variable [StandardBorelSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
 
-/-- **Universal property of the natural extension.** A factor map `π` from an invertible
-measure-preserving map `R` to `T` lifts to a factor map from `R` to the natural extension of `T`
-whose present coordinate is `π` almost everywhere; its coordinates are `π (R.symm^[k] z)`
-almost everywhere (`TauCeti.ae_naturalExtensionCoordinate_eq`). -/
+/-- *Universal property of the natural extension.* A factor map {lean}`π` from an invertible
+measure-preserving map {lean}`R` to {lean}`T` lifts to a factor map from {lean}`R` to the natural
+extension of {lean}`T` whose present coordinate is {lean}`π` almost everywhere; its coordinates are
+$`\pi((R^{-1})^{k}(z))` almost everywhere ({name}`TauCeti.ae_naturalExtensionCoordinate_eq`). -/
 theorem exists_isFactorMap_naturalExtension (hT : MeasurePreserving T μ μ)
     (hR : MeasurePreserving R ρ ρ) (hπ : IsFactorMap π R T ρ μ) :
     ∃ Φ : Z → NaturalExtensionSpace T,

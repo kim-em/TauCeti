@@ -8,50 +8,57 @@ module
 public import Mathlib.Dynamics.Flow
 public import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone and strongly monotone flows with respect to a set
 
-Let `φ` be a flow on a topological space `X`, mapped into an additive group `G` by `e : X → G`,
-and let `C ⊆ G`. Two points `x y : X` are *related* when `e x - e y ∈ C`. For a closed convex cone
-`K`, taking `C = K ∪ -K` (a cone of rank `1`) makes monotonicity the preservation of
-comparability with respect to `K`, which is implied by, but weaker than, the classical
-preservation of the order defined by `K`; the sets `C` of interest here are more general closed
-sets invariant under multiplication by real numbers, the cones of rank `k` of Sánchez and of Feng,
-Wang and Wu, for which the relation is reflexive and symmetric but not transitive.
+Let $`\varphi` be a flow on a topological space $`X`, mapped into an additive group $`G` by
+$`e : X \to G`, and let $`C \subseteq G`. Two points $`x, y \in X` are _related_ when
+$`e x - e y \in C`. For a closed convex cone $`K`, taking $`C = K \cup -K` (a cone of rank $`1`)
+makes monotonicity the preservation of comparability with respect to $`K`, which is implied by, but
+weaker than, the classical preservation of the order defined by $`K`; the sets $`C` of interest here
+are more general closed sets invariant under multiplication by real numbers, the cones of rank $`k`
+of Sánchez and of Feng, Wang and Wu, for which the relation is reflexive and symmetric but not
+transitive.
 
-* `Flow.IsMonotoneWrt φ e C`: the flow preserves the relation, at every time.
-* `Flow.IsStronglyMonotoneWrt φ e C`: the flow carries two distinct related points, after any
-  positive time, to points whose difference lies in `interior C`.
+* {forward}`Flow.IsMonotoneWrt` for φ, e, C: the flow preserves the relation, at every time.
+* {forward}`Flow.IsStronglyMonotoneWrt` for φ, e, C: the flow carries two distinct related points,
+  after any positive time, to points whose difference lies in $`\operatorname{interior}(C)`.
 
-The phase space is a space `X` with a map `e` rather than a subset of `G` so that the same
-statements cover a semiflow on a subset `D ⊆ G` (`X = ↥D`, `e = Subtype.val`) and a flow on `G`
-itself (`e = id`). The map `e` need not be injective. The time-dependent results are stated for
-semiflows, flows by the nonnegative reals `AddSubmonoid.nonneg ℝ`, where every time is `0` or
-positive and a later time is an earlier one plus a nonnegative time.
+The phase space is a space $`X` with a map $`e` rather than a subset of $`G` so that the same
+statements cover a semiflow on a subset $`D \subseteq G` ($`X = \uparrow D`,
+{forward_lean}`e = Subtype.val`) and a flow on $`G` itself ($`e = \operatorname{id}`). The map $`e`
+need not be injective. The time-dependent results are stated for semiflows, flows by the nonnegative
+reals {lean}`AddSubmonoid.nonneg ℝ`, where every time is $`0` or positive and a later time is an
+earlier one plus a nonnegative time.
 
 ## Main results
 
-* `Flow.IsStronglyMonotoneWrt.isMonotoneWrt`: a strongly monotone semiflow is monotone, for every
-  set `C`.
-* `Flow.IsStronglyMonotoneWrt.comp`: strong monotonicity pulls back along an injective map that
-  intertwines the time maps; `Flow.IsStronglyMonotoneWrt.restrict` restricts it to an invariant
-  set.
-* `Flow.IsStronglyMonotoneWrt.closure_interior`: strong monotonicity with respect to a closed set
-  `C` passes to `closure (interior C)`.
-* `Flow.IsStronglyMonotoneWrt.exists_isOpen_forall_sub_mem`: two disjoint compact sets whose
-  points are pairwise related have, for every positive time `T`, open neighbourhoods whose points
-  are related at all times `t ≥ T` (Feng–Wang–Wu, Lemma 4.1);
-  `Flow.IsStronglyMonotoneWrt.exists_mem_nhds_forall_sub_mem` is the case of two points
+* {forward}`Flow.IsStronglyMonotoneWrt.isMonotoneWrt`: a strongly monotone semiflow is monotone, for
+  every set $`C`.
+* {forward}`Flow.IsStronglyMonotoneWrt.comp`: strong monotonicity pulls back along an injective map
+  that intertwines the time maps; {forward}`Flow.IsStronglyMonotoneWrt.restrict` restricts it to an
+  invariant set.
+* {forward}`Flow.IsStronglyMonotoneWrt.closure_interior`: strong monotonicity with respect to a
+  closed set $`C` passes to $`\operatorname{closure}(\operatorname{interior}(C))`.
+* {forward}`Flow.IsStronglyMonotoneWrt.exists_isOpen_forall_sub_mem`: two disjoint compact sets
+  whose points are pairwise related have, for every positive time $`T`, open neighbourhoods whose
+  points are related at all times $`t \ge T` (Feng–Wang–Wu, Lemma 4.1);
+  {forward}`Flow.IsStronglyMonotoneWrt.exists_mem_nhds_forall_sub_mem` is the case of two points
   (Feng–Wang–Wu, Remark 3.2).
-* `Flow.IsStronglyMonotoneWrt.pairwise_sub_mem_interior`: a set of pairwise related points that
-  is covered by its own image at a positive time has its distinct points related through
-  `interior C`.
-* `Flow.IsMonotoneWrt.sub_mem_of_le`, `Flow.IsMonotoneWrt.sub_notMem_of_le`: under a monotone
-  semiflow, being related is inherited by later times, and being unrelated by earlier times.
-* `Flow.isMonotoneWrt_id_iff`, `Flow.isStronglyMonotoneWrt_id_iff`: for a flow on `G` whose time
-  maps commute with subtraction, such as the flow of a linear vector field, (strong) monotonicity
-  says that the time maps send `C` into `C` (send `C \ {0}` into `interior C` at positive times).
+* {forward}`Flow.IsStronglyMonotoneWrt.pairwise_sub_mem_interior`: a set of pairwise related points
+  that is covered by its own image at a positive time has its distinct points related through
+  $`\operatorname{interior}(C)`.
+* {forward}`Flow.IsMonotoneWrt.sub_mem_of_le`, {forward}`Flow.IsMonotoneWrt.sub_notMem_of_le`: under
+  a monotone semiflow, being related is inherited by later times, and being unrelated by earlier
+  times.
+* {forward}`Flow.isMonotoneWrt_id_iff`, {forward}`Flow.isStronglyMonotoneWrt_id_iff`: for a flow on
+  $`G` whose time maps commute with subtraction, such as the flow of a linear vector field, (strong)
+  monotonicity says that the time maps send $`C` into $`C` (send $`C \setminus \{0\}` into
+  $`\operatorname{interior}(C)` at positive times).
 
 ## References
 
@@ -74,14 +81,15 @@ section Defs
 
 variable [AddZero τ] [Sub G]
 
-/-- A flow `φ` is *monotone* with respect to `C` through `e` when it preserves the relation
-`e x - e y ∈ C`: if `e x - e y ∈ C`, then `e (φ t x) - e (φ t y) ∈ C` for every time `t`. -/
+/-- A flow {lean}`φ` is _monotone_ with respect to {lean}`C` through {lean}`e` when it preserves the
+relation $`e x - e y \in C`: if $`e x - e y \in C`, then
+$`e(\varphi(t, x)) - e(\varphi(t, y)) \in C` for every time $`t`. -/
 def IsMonotoneWrt (φ : Flow τ X) (e : X → G) (C : Set G) : Prop :=
   ∀ ⦃x y : X⦄, e x - e y ∈ C → ∀ t, e (φ t x) - e (φ t y) ∈ C
 
-/-- A flow `φ` is *strongly monotone* with respect to `C` through `e` when it carries two distinct
-points `x ≠ y` with `e x - e y ∈ C`, after any positive time `t`, to points with
-`e (φ t x) - e (φ t y) ∈ interior C`. -/
+/-- A flow {lean}`φ` is _strongly monotone_ with respect to {lean}`C` through {lean}`e` when it
+carries two distinct points $`x \ne y` with $`e x - e y \in C`, after any positive time $`t`, to
+points with $`e(\varphi(t, x)) - e(\varphi(t, y)) \in \operatorname{interior}(C)`. -/
 def IsStronglyMonotoneWrt [LT τ] [TopologicalSpace G] (φ : Flow τ X) (e : X → G) (C : Set G) :
     Prop :=
   ∀ ⦃x y : X⦄, x ≠ y → e x - e y ∈ C → ∀ ⦃t : τ⦄, 0 < t → e (φ t x) - e (φ t y) ∈ interior C
@@ -125,16 +133,18 @@ theorem isStronglyMonotoneWrt_univ [LT τ] [TopologicalSpace G] :
     IsStronglyMonotoneWrt φ e univ :=
   fun _ _ _ _ _ _ ↦ by rw [interior_univ]; exact mem_univ _
 
-/-- Monotonicity pulls back along a map `f` that intertwines the time maps of `ψ` and `φ`. -/
+/-- Monotonicity pulls back along a map {lean}`f` that intertwines the time maps of {lean}`ψ` and
+{lean}`φ`. -/
 theorem IsMonotoneWrt.comp {ψ : Flow τ Y} (hφ : IsMonotoneWrt φ e C) {f : Y → X}
     (hf : ∀ t, Semiconj f (ψ t) (φ t)) : IsMonotoneWrt ψ (e ∘ f) C := by
   intro x y h t
   simpa only [comp_apply, (hf t).eq] using hφ h t
 
-/-- Strong monotonicity pulls back along an injective map `f` that intertwines the time maps of
-`ψ` and `φ`. Injectivity is needed: a constant map `f` onto a fixed point of `φ` intertwines any
-`ψ` with `φ`, and if `0 ∈ C \ interior C` it makes any two distinct points of `Y` related through
-`e ∘ f` at every time but never through `interior C`. -/
+/-- Strong monotonicity pulls back along an injective map {lean}`f` that intertwines the time maps
+of {lean}`ψ` and {lean}`φ`. Injectivity is needed: a constant map {lean}`f` onto a fixed point of
+{lean}`φ` intertwines any {lean}`ψ` with {lean}`φ`, and if {forward_lean}`0 ∈ C \ interior C` it
+makes any two distinct points of {lean}`Y` related through $`e \circ f` at every time but never
+through {lean}`interior C`. -/
 theorem IsStronglyMonotoneWrt.comp [LT τ] [TopologicalSpace G] {ψ : Flow τ Y}
     (hφ : IsStronglyMonotoneWrt φ e C) {f : Y → X} (hinj : Injective f)
     (hf : ∀ t, Semiconj f (ψ t) (φ t)) : IsStronglyMonotoneWrt ψ (e ∘ f) C := by
@@ -152,17 +162,18 @@ theorem IsStronglyMonotoneWrt.restrict [LT τ] [TopologicalSpace G]
     IsStronglyMonotoneWrt (φ.restrict hs) (e ∘ Subtype.val) C :=
   hφ.comp Subtype.val_injective fun t x ↦ coe_restrict_apply φ hs t x
 
-/-- Strong monotonicity with respect to a closed set `C` passes to `closure (interior C)`, which
-is contained in `C` and whose interior contains `interior C`. -/
+/-- Strong monotonicity with respect to a closed set {lean}`C` passes to
+{lean}`closure (interior C)`, which is contained in {lean}`C` and whose interior contains
+{lean}`interior C`. -/
 theorem IsStronglyMonotoneWrt.closure_interior [LT τ] [TopologicalSpace G]
     (hφ : IsStronglyMonotoneWrt φ e C) (hC : IsClosed C) :
     IsStronglyMonotoneWrt φ e (closure (interior C)) := fun _ _ hxy h _ ht ↦
   interior_maximal subset_closure isOpen_interior
     (hφ hxy (closure_minimal interior_subset hC h) ht)
 
-/-- If a strongly monotone flow maps a set `S` of pairwise related points onto a superset of `S`
-at some positive time (for instance when `φ t '' S = S`), then any two distinct points of `S` are
-related through `interior C`. -/
+/-- If a strongly monotone flow maps a set {lean}`S` of pairwise related points onto a superset of
+{lean}`S` at some positive time (for instance when {lean}`φ t '' S = S`), then any two distinct
+points of {lean}`S` are related through {lean}`interior C`. -/
 theorem IsStronglyMonotoneWrt.pairwise_sub_mem_interior [LT τ] [TopologicalSpace G]
     (hφ : IsStronglyMonotoneWrt φ e C) {S : Set X} (hS : ∀ x ∈ S, ∀ y ∈ S, e x - e y ∈ C)
     {t : τ} (ht : 0 < t) (hSt : S ⊆ φ t '' S) : S.Pairwise fun x y ↦ e x - e y ∈ interior C := by
@@ -177,21 +188,22 @@ section AddGroup
 
 variable [AddGroup G]
 
-/-- A map on `G` that commutes with subtraction fixes `0`; this is shared by the two `_id_iff`
-characterisations below. -/
+/-- A map on {lean}`G` that commutes with subtraction fixes $`0`; this is shared by the
+characterisations {forward}`Flow.isMonotoneWrt_id_iff` and
+{forward}`Flow.isStronglyMonotoneWrt_id_iff` below. -/
 private theorem map_zero_of_map_sub [TopologicalSpace G] {φ : Flow τ G}
     (hφ : ∀ t x y, φ t (x - y) = φ t x - φ t y) (t : τ) : φ t 0 = 0 := by
   simpa using hφ t 0 0
 
-/-- A flow is strongly monotone with respect to `{0}` through any injective map, vacuously: two
-distinct points are never related. -/
+/-- A flow is strongly monotone with respect to {lean}`({0} : Set G)` through any injective map,
+vacuously: two distinct points are never related. -/
 theorem isStronglyMonotoneWrt_singleton_zero [LT τ] [TopologicalSpace G] (he : Injective e) :
     IsStronglyMonotoneWrt φ e {0} :=
   fun _ _ hxy h ↦ (hxy (he (sub_eq_zero.1 h))).elim
 
-/-- A flow on `G` whose time maps commute with subtraction, such as the flow `t ↦ exp (t A)` of a
-linear vector field, is monotone with respect to `C` exactly when every time map sends `C` into
-`C`. -/
+/-- A flow on {lean}`G` whose time maps commute with subtraction, such as the flow
+$`t \mapsto \exp(t A)` of a linear vector field, is monotone with respect to {lean}`C` exactly when
+every time map sends {lean}`C` into {lean}`C`. -/
 theorem isMonotoneWrt_id_iff [TopologicalSpace G] {φ : Flow τ G}
     (hφ : ∀ t x y, φ t (x - y) = φ t x - φ t y) :
     IsMonotoneWrt φ id C ↔ ∀ t, ∀ v ∈ C, φ t v ∈ C := by
@@ -199,9 +211,10 @@ theorem isMonotoneWrt_id_iff [TopologicalSpace G] {φ : Flow τ G}
   · simpa [map_zero_of_map_sub hφ] using h (x := v) (y := 0) (by simpa using hv) t
   · simpa [hφ] using h t _ hxy
 
-/-- A flow on `G` whose time maps commute with subtraction, such as the flow `t ↦ exp (t A)` of a
-linear vector field, is strongly monotone with respect to `C` exactly when every positive time map
-sends the nonzero points of `C` into `interior C`. -/
+/-- A flow on {lean}`G` whose time maps commute with subtraction, such as the flow
+$`t \mapsto \exp(t A)` of a linear vector field, is strongly monotone with respect to {lean}`C`
+exactly when every positive time map sends the nonzero points of {lean}`C` into {lean}`interior C`.
+-/
 theorem isStronglyMonotoneWrt_id_iff [LT τ] [TopologicalSpace G] {φ : Flow τ G}
     (hφ : ∀ t x y, φ t (x - y) = φ t x - φ t y) :
     IsStronglyMonotoneWrt φ id C ↔ ∀ ⦃t : τ⦄, 0 < t → ∀ v ∈ C, v ≠ 0 → φ t v ∈ interior C := by
@@ -217,7 +230,7 @@ section Semiflow
 
 /-! ### Semiflows
 
-From here on `φ` is a semiflow, a flow by the nonnegative reals. -/
+From here on $`\varphi` is a semiflow, a flow by the nonnegative reals. -/
 
 variable {φ : Flow (AddSubmonoid.nonneg ℝ) X} {e : X → G} {C : Set G}
 
@@ -238,8 +251,8 @@ theorem IsMonotoneWrt.sub_notMem_of_le [Sub G] (hφ : IsMonotoneWrt φ e C) {x y
     e (φ s x) - e (φ s y) ∉ C :=
   mt (hφ.sub_mem_of_le hst) h
 
-/-- A strongly monotone semiflow is monotone, for every set `C`: for `x = y` the hypothesis
-`e x - e y ∈ C` already says `0 ∈ C`. -/
+/-- A strongly monotone semiflow is monotone, for every set {lean}`C`: for $`x = y` the hypothesis
+{lean}`e x - e y ∈ C` already says $`0 \in C`. -/
 theorem IsStronglyMonotoneWrt.isMonotoneWrt [AddGroup G] [TopologicalSpace G]
     (hφ : IsStronglyMonotoneWrt φ e C) : IsMonotoneWrt φ e C := by
   intro x y h t
@@ -250,10 +263,10 @@ theorem IsStronglyMonotoneWrt.isMonotoneWrt [AddGroup G] [TopologicalSpace G]
     simpa only [map_zero_apply] using h
   exact interior_subset (hφ hxy h (Subtype.coe_lt_coe.1 (by simpa using ht)))
 
-/-- (Feng–Wang–Wu, Lemma 4.1.) Let `φ` be a strongly monotone semiflow and `K₁`, `K₂` disjoint
-compact sets with `e a - e b ∈ C` for all `a ∈ K₁`, `b ∈ K₂`. For every positive time `T` there
-are open sets `U ⊇ K₁` and `V ⊇ K₂` with `e (φ t u) - e (φ t v) ∈ C` for all `u ∈ U`, `v ∈ V`
-and `t ≥ T`. -/
+/-- (Feng–Wang–Wu, Lemma 4.1.) Let {lean}`φ` be a strongly monotone semiflow and {lean}`K₁`,
+{lean}`K₂` disjoint compact sets with $`e a - e b \in C` for all $`a \in K_1`, $`b \in K_2`. For
+every positive time {lean}`T` there are open sets $`U \supseteq K_1` and $`V \supseteq K_2` with
+$`e(\varphi(t, u)) - e(\varphi(t, v)) \in C` for all $`u \in U`, $`v \in V` and $`t \ge T`. -/
 theorem IsStronglyMonotoneWrt.exists_isOpen_forall_sub_mem [AddGroup G] [TopologicalSpace G]
     [ContinuousSub G] (hφ : IsStronglyMonotoneWrt φ e C) (he : Continuous e) {K₁ K₂ : Set X}
     (hK₁ : IsCompact K₁) (hK₂ : IsCompact K₂) (hK : Disjoint K₁ K₂)
@@ -267,9 +280,10 @@ theorem IsStronglyMonotoneWrt.exists_isOpen_forall_sub_mem [AddGroup G] [Topolog
   exact ⟨U, V, hU, hV, hKU, hKV, fun u hu v hv t ht ↦
     hφ.isMonotoneWrt.sub_mem_of_le ht (interior_subset (hUV (mk_mem_prod hu hv)))⟩
 
-/-- (Feng–Wang–Wu, Remark 3.2.) Let `φ` be a strongly monotone semiflow and `x ≠ y` with
-`e x - e y ∈ C`. For every positive time `T` there are neighbourhoods `U` of `x` and `V` of `y`
-with `e (φ t u) - e (φ t v) ∈ C` for all `u ∈ U`, `v ∈ V` and `t ≥ T`. -/
+/-- (Feng–Wang–Wu, Remark 3.2.) Let {lean}`φ` be a strongly monotone semiflow and $`x \ne y` with
+{lean}`e x - e y ∈ C`. For every positive time {lean}`T` there are neighbourhoods $`U` of {lean}`x`
+and $`V` of {lean}`y` with $`e(\varphi(t, u)) - e(\varphi(t, v)) \in C` for all $`u \in U`,
+$`v \in V` and $`t \ge T`. -/
 theorem IsStronglyMonotoneWrt.exists_mem_nhds_forall_sub_mem [AddGroup G] [TopologicalSpace G]
     [ContinuousSub G] (hφ : IsStronglyMonotoneWrt φ e C) (he : Continuous e) {x y : X}
     (hxy : x ≠ y) (h : e x - e y ∈ C) {T : AddSubmonoid.nonneg ℝ} (hT : 0 < T) :

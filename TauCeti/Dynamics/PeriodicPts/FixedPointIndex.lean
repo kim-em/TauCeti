@@ -10,48 +10,56 @@ public import TauCeti.Geometry.Manifold.MFDeriv.FixedPoint
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting periodic points of a perturbed map by the fixed-point index
 
-Let `φ` be a self-map of a finite-dimensional real normed space `E`, `k > 0`, and `W ⊆ E` a set
-from which every orbit of `φ` stays away until time `k`: `φ^[j] y ∉ W` for `y ∈ W` and
-`0 < j < k`. Let `U ⊆ W` be open and suppose that the points of `U` fixed by `φ^[k]` form a
-compact set. They may be degenerate, as for a family of periodic orbits, and they need not be
-isolated.
+Let $`\varphi` be a self-map of a finite-dimensional real normed space $`E`, $`k > 0`, and
+$`W \subseteq E` a set from which every orbit of $`\varphi` stays away until time $`k`:
+$`\varphi^j y \notin W` for $`y \in W` and $`0 < j < k`. Let $`U \subseteq W` be open and suppose
+that the points of $`U` fixed by $`\varphi^k` form a compact set. They may be degenerate, as for a
+family of periodic orbits, and they need not be isolated.
 
-This file shows that the periodic points of a perturbed map `φ ∘ ψ` count them, with the
-fixed-point index `ContinuousMap.fixedPointIndex` of `φ^[k]` on `U`, independently of the
-perturbation `ψ` (`TauCeti.exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex`):
+This file shows that the periodic points of a perturbed map $`\varphi \circ \psi` count them, with
+the fixed-point index {name}`ContinuousMap.fixedPointIndex` of $`\varphi^k` on $`U`, independently
+of the perturbation $`\psi`
+({forward}`TauCeti.exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex`):
 
-there are an open neighbourhood `V ⊆ U` of these fixed points and `δ > 0` such that, for every
-`ψ` continuous on `V`, moving the points of `V` by less than `δ` and fixing every point outside
-`W`, if the fixed points of `(φ ∘ ψ)^[k]` in `V` are nondegenerate, then they are finitely many
-and `∑ sign det (1 - d((φ ∘ ψ)^[k])_x)` over them is the index of `φ^[k]` on `U`.
+there are an open neighbourhood $`V \subseteq U` of these fixed points and $`\delta > 0` such that,
+for every $`\psi` continuous on $`V`, moving the points of $`V` by less than $`\delta` and fixing
+every point outside $`W`, if the fixed points of $`(\varphi \circ \psi)^k` in $`V` are
+nondegenerate, then they are finitely many and
+$`\sum \operatorname{sign} \det (1 - d((\varphi \circ \psi)^k)_x)` over them is the index of
+$`\varphi^k` on $`U`.
 
-The perturbation acts on `φ` itself, not on its iterate, so for `k > 1` it is not small in the
-sense of `ContinuousMap.exists_pos_forall_fixedPointIndex_eq` a priori. The orbit condition makes
-it so: a point `x` with `ψ x ∈ W` has its later orbit points `φ^[j] (ψ x)`, `0 < j < k`, outside
-`W`, where `ψ` is the identity, so `(φ ∘ ψ)^[k] x = φ^[k] (ψ x)`
-(`Function.iterate_comp_apply_eq_iterate_apply`). Uniform continuity of `φ^[k]` near the compact
-closure of `V` then makes `(φ ∘ ψ)^[k]` uniformly close to `φ^[k]` on `V`.
+The perturbation acts on $`\varphi` itself, not on its iterate, so for $`k > 1` it is not small in
+the sense of {name}`ContinuousMap.exists_pos_forall_fixedPointIndex_eq` a priori. The orbit
+condition makes it so: a point $`x` with $`\psi x \in W` has its later orbit points
+$`\varphi^j (\psi x)`, $`0 < j < k`, outside $`W`, where $`\psi` is the identity, so
+$`(\varphi \circ \psi)^k x = \varphi^k (\psi x)`
+({name}`Function.iterate_comp_apply_eq_iterate_apply`). Uniform continuity of $`\varphi^k` near the
+compact closure of $`V` then makes $`(\varphi \circ \psi)^k` uniformly close to $`\varphi^k` on
+$`V`.
 
 Localized Hamiltonian perturbations of an area-preserving map have this form
-(`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`), which is how a
-degenerate return map is replaced by one with nondegenerate periodic points without changing the
-signed count.
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.TranslationPerturbation")}`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`),
+which is how a degenerate return map is replaced by one with nondegenerate periodic points without
+changing the signed count.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex`: the signed count of
-  the nondegenerate periodic points of every small localized perturbation is the fixed-point
-  index.
+* {forward}`TauCeti.exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex`: the signed
+  count of the nondegenerate periodic points of every small localized perturbation is the
+  fixed-point index.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5.
 -/
 
 public section
@@ -63,14 +71,16 @@ namespace TauCeti
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The periodic points of a localized perturbation are counted by the fixed-point index.**
-Let `φ : E → E` and `k > 0`, and let `W` be a set such that `φ^[j] y ∉ W` for `y ∈ W` and
-`0 < j < k`. Let `f : U → E` be `φ^[k]` on an open set `U ⊆ W`, with compact fixed set. There are
-an open set `V ⊆ U` containing every fixed point of `f`, with compact closure contained in `U`, and
-`δ > 0` with the following property. Let `ψ` be continuous on `V`, with `‖ψ w - w‖ < δ` on `V` and
-`ψ w = w` outside `W`, such that every fixed point of `(φ ∘ ψ)^[k]` in `V` is nondegenerate. Then
-these fixed points are finitely many, and the sum of `sign det (1 - d((φ ∘ ψ)^[k])_x)` over them is
-the fixed-point index of `f`. -/
+/-- *The periodic points of a localized perturbation are counted by the fixed-point index.* Let
+$`\varphi : E \to E` and $`k > 0`, and let {lean}`W` be a set such that $`\varphi^j y \notin W` for
+$`y \in W` and $`0 < j < k`. Let $`f : U \to E` be $`\varphi^k` on an open set $`U \subseteq W`,
+with compact fixed set. There are an open set $`V \subseteq U` containing every fixed point of
+{lean}`f`, with compact closure contained in {lean}`U`, and $`\delta > 0` with the following
+property. Let $`\psi` be continuous on $`V`, with $`\|\psi w - w\| < \delta` on $`V` and
+$`\psi w = w` outside {lean}`W`, such that every fixed point of $`(\varphi \circ \psi)^k` in $`V` is
+nondegenerate. Then these fixed points are finitely many, and the sum of
+$`\operatorname{sign} \det (1 - d((\varphi \circ \psi)^k)_x)` over them is the fixed-point index of
+{lean}`f`. -/
 theorem exists_pos_forall_sum_sign_det_iterate_comp_eq_fixedPointIndex {φ : E → E} {k : ℕ}
     (hk : 0 < k) {W : Set E} (hret : ∀ y ∈ W, ∀ j, 0 < j → j < k → φ^[j] y ∉ W) {U : Opens E}
     (hUW : (U : Set E) ⊆ W)

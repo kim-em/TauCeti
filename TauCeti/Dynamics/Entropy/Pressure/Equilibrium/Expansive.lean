@@ -8,6 +8,8 @@ module
 public import TauCeti.Dynamics.Entropy.Pressure.Equilibrium.Compact
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.UpperSemicontinuous
 
+set_option doc.verso true
+
 /-!
 # Equilibrium states of expansive maps
 
@@ -19,7 +21,7 @@ entropy; it is finite for expansive homeomorphisms in any case.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Theorem 8.2 (upper semicontinuity of the entropy map of an expansive homeomorphism).
 -/
 

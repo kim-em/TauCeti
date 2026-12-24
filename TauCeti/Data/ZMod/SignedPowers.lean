@@ -8,6 +8,8 @@ module
 public import TauCeti.Data.ZMod.OrderOf
 import TauCeti.GroupTheory.OrderOfElement.SignedPowers
 
+set_option doc.verso true
+
 /-!
 # Avoiding pairs of short signed powers
 
@@ -16,17 +18,19 @@ from one point cannot be two distinct short signed powers of the same small prim
 prime, reduction modulo a power of two and squaring eliminate the signs. For the prime two,
 reduction modulo a power of three suffices, since the generator reduces to one there.
 
-The application to sparse sets is from `New.Parameters.exists_large_isSparse` in
-`grh/src/New/Reduction/Data/Existence.lean` of
+The application to sparse sets is from the source's lemma that large sparse sets exist in
+[grh/src/New/Reduction/Data/Existence.lean][Existence] of
 [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207).
+
+[Existence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean
 -/
 
 public section
 
 namespace ZMod
 
-/-- If `g` reduces to one modulo `3^(r+1)`, then two powers of `g` cannot differ
-by a signed power `2^i` with `0 < i < 3^r`. -/
+/-- If {lean}`g` reduces to one modulo $`3^{r+1}`, then two powers of {lean}`g` cannot differ
+by a signed power $`2^i` with $`0 < i < 3^r`. -/
 theorem not_exists_signed_two_pow_relation {m r i a b : ℕ} (hm : 3 ^ (r + 1) ∣ m)
     {g : ZMod m} (hg : castHom hm (ZMod (3 ^ (r + 1))) g = 1) (hi : 0 < i) (hir : i < 3 ^ r) :
     ¬ ∃ ε : ZMod m, ε ^ 2 = 1 ∧ g ^ b = ε * (2 : ZMod m) ^ i * g ^ a := by
@@ -45,10 +49,10 @@ theorem not_exists_signed_two_pow_relation {m r i a b : ℕ} (hm : 3 ^ (r + 1) �
     simpa using orderOf_one_add_mul_prime Nat.prime_three (by decide) 1 (by decide) r
   exact pow_ne_one_of_lt_orderOf hi.ne' (hord ▸ hir) hpow
 
-/-- Let `g = 1 + 2^(v+2) * u` with `u` odd, and let the modulus `m` be divisible by
-`2^(s+v+2)`. If `a, b, c` cannot give the indicated modular weighted mean unless `a = b`, then
-`g^b` and `g^c` cannot be short signed powers of `p` times `g^a`. Here signs are any residues
-with square one. -/
+/-- Let $`g = 1 + 2^{v+2} \cdot u` with {lean}`u` odd, and let the modulus {lean}`m` be divisible by
+$`2^{s+v+2}`. If $`a, b, c` cannot give the indicated modular weighted mean unless $`a = b`, then
+$`g^b` and $`g^c` cannot be short signed powers of {lean}`p` times $`g^a`. Here signs are any
+residues with square one. -/
 theorem not_exists_signed_pow_relations {m s v u p i j a b c : ℕ}
     (hu : Odd u) (hm : 2 ^ (s + (v + 2)) ∣ m) (hp : 1 < p) (hi : 0 < i) (hij : i ≤ j)
     (hsize : 2 * i * (p + 1) < 2 ^ s)

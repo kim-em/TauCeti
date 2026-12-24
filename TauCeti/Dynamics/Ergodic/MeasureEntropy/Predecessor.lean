@@ -13,39 +13,47 @@ import TauCeti.InformationTheory.CondExpPartitionEntropy.Kernel
 import TauCeti.InformationTheory.PartitionEntropy.Finite
 import TauCeti.InformationTheory.PartitionEntropy.Kernel
 import TauCeti.MeasureTheory.MeasurableSpace.FiniteLabels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy given the predecessor σ-algebra
 
-Let `T` be a measure-preserving map of a probability space `(X, μ)` and `a` a measurable
-countable label of finite entropy. Conditioning on `T⁻¹𝔅 = mX.comap T` forgets no more than
-conditioning on the future of the label, `⨆ j, σ(a ∘ T^[j + 1]) ≤ T⁻¹𝔅`, so by the future formula
+Let $`T` be a measure-preserving map of a probability space $`(X, \mu)` and $`a` a measurable
+countable label of finite entropy. Conditioning on $`T^{-1}\mathfrak{B}` (the pullback
+{name}`MeasurableSpace.comap` of $`mX` along $`T`) forgets no more than conditioning on the future
+of the label, $`\bigvee_j \sigma(a \circ T^{[j + 1]}) \le T^{-1}\mathfrak{B}`, so by the future
+formula
 
-`H(a | T⁻¹𝔅) ≤ h_μ(T, a) ≤ h_μ(T)`
+$`H(a | T^{-1}\mathfrak{B}) \le h_{\mu}(T, a) \le h_{\mu}(T)`
 
-(`TauCeti.condExpCountablePartitionEntropy_comap_le_partitionEntropyRate`,
-`TauCeti.condExpCountablePartitionEntropy_comap_le_measureEntropy`).
+({forward}`TauCeti.condExpCountablePartitionEntropy_comap_le_partitionEntropyRate`,
+{forward}`TauCeti.condExpCountablePartitionEntropy_comap_le_measureEntropy`).
 
 On a standard Borel space the conditional law of a point given its image is the kernel
-`K = condDistrib id T μ`, the conditional distribution of the predecessors. The conditional entropy
-given `T⁻¹𝔅` is the average over `y` of the entropy of the label under the fibre law `K y`
-(the case `f = T` of `TauCeti.condExpCountablePartitionEntropy_comap_eq_lintegral_condDistrib`
-in `TauCeti.InformationTheory.CondExpPartitionEntropy.Kernel`, stated for any measurable map
-`f : X → Y` with the average taken against `μ.map f`):
+$`K = \operatorname{condDistrib}(\mathrm{id}, T, \mu)`, the conditional distribution of the
+predecessors. The conditional entropy given $`T^{-1}\mathfrak{B}` is the average over $`y` of the
+entropy of the label under the fibre law $`K(y)` (the case $`f = T` of
+{name}`TauCeti.condExpCountablePartitionEntropy_comap_eq_lintegral_condDistrib` in
+{module}`TauCeti.InformationTheory.CondExpPartitionEntropy.Kernel`, stated for any measurable map
+$`f : X \to Y` with the average taken against the pushforward of $`\mu` by $`f`
+({name}`MeasureTheory.Measure.map`)):
 
-`H(a | T⁻¹𝔅) = ∫⁻ y, H_{K y}(a) ∂μ`.
+$`H(a \mid T^{-1}\mathfrak{B}) = \int^{-} H_{K(y)}(a) \, d\mu(y)`.
 
-If almost every fibre law `K y` is the uniform law `uniformOn s` on a set `s` of `d` points, then
-`log d ≤ h_μ(T)` (`TauCeti.ofReal_log_le_measureEntropy_of_ae_condDistrib`, Lyubich's conditional
-measure lemma): finite labels that separate the points of `s` have fibre entropy `log d`
-(`TauCeti.countablePartitionEntropy_uniformOn_of_injOn`), and the two results above bound their
-average by `h_μ(T)`.
+If almost every fibre law $`K(y)` is the uniform law $`\operatorname{uniformOn}(s)` on a set $`s` of
+$`d` points, then $`\log d \le h_{\mu}(T)`
+({forward}`TauCeti.ofReal_log_le_measureEntropy_of_ae_condDistrib`, Lyubich's conditional measure
+lemma): finite labels that separate the points of $`s` have fibre entropy $`\log d`
+({name}`TauCeti.countablePartitionEntropy_uniformOn_of_injOn`), and the two results above bound
+their average by $`h_{\mu}(T)`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), Theorem 4.2,
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), Theorem 4.2,
   p. 108, with natural logarithms.
-* M. Lyubich, *Entropy properties of rational endomorphisms of the Riemann sphere*, Ergodic Theory
+* M. Lyubich, _Entropy properties of rational endomorphisms of the Riemann sphere_, Ergodic Theory
   Dynam. Systems 3 (1983), §5, conditional measure lemma and Theorem 4(b).
 -/
 
@@ -59,8 +67,8 @@ namespace TauCeti
 variable {X ι : Type*} [mX : MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
   [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] {T : X → X} {a : X → ι}
 
-/-- **Entropy given the predecessors is at most the rate.** For a measure-preserving map and a
-measurable countable label of finite entropy, `H(a | T⁻¹𝔅) ≤ h_μ(T, a)`. -/
+/-- *Entropy given the predecessors is at most the rate.* For a measure-preserving map and a
+measurable countable label of finite entropy, $`H(a | T^{-1}\mathfrak{B}) \le h_{\mu}(T, a)`. -/
 theorem condExpCountablePartitionEntropy_comap_le_partitionEntropyRate
     (hT : MeasurePreserving T μ μ) (ha : Measurable a)
     (hfin : countablePartitionEntropy μ a ≠ ∞) :
@@ -70,18 +78,19 @@ theorem condExpCountablePartitionEntropy_comap_le_partitionEntropyRate
   rw [Function.iterate_succ, ← Function.comp_assoc, ← MeasurableSpace.comap_comp]
   exact MeasurableSpace.comap_mono (ha.comp (hT.measurable.iterate j)).comap_le
 
-/-- **Entropy given the predecessors is at most the entropy.** For a measure-preserving map and a
-measurable countable label of finite entropy, `H(a | T⁻¹𝔅) ≤ h_μ(T)`. -/
+/-- *Entropy given the predecessors is at most the entropy.* For a measure-preserving map and a
+measurable countable label of finite entropy, $`H(a | T^{-1}\mathfrak{B}) \le h_{\mu}(T)`. -/
 theorem condExpCountablePartitionEntropy_comap_le_measureEntropy (hT : MeasurePreserving T μ μ)
     (ha : Measurable a) (hfin : countablePartitionEntropy μ a ≠ ∞) :
     condExpCountablePartitionEntropy μ (mX.comap T) a ≤ measureEntropy μ T :=
   (condExpCountablePartitionEntropy_comap_le_partitionEntropyRate hT ha hfin).trans
     (partitionEntropyRate_le_measureEntropy_of_countable T ha hfin)
 
-/-- **Uniform fibres of size `d` give entropy at least `log d`.** On a standard Borel space, if
-for almost every `y` the conditional law `condDistrib id T μ y` of the predecessors of `y` is
-the uniform law `uniformOn s` on a set `s` of `d` points, then `log d ≤ h_μ(T)`. This is
-Lyubich's conditional measure lemma (Lyubich 1983, §5). -/
+/-- *Uniform fibres of size {lean}`d` give entropy at least {lean}`log d`.* On a standard Borel
+space, if for almost every $`y` the conditional law {lean}`condDistrib id T μ` at $`y` of the
+predecessors of $`y` is the uniform law $`\operatorname{uniformOn}(s)` on a set $`s` of {lean}`d`
+points, then $`\log d \le h_{\mu}(T)`. This is Lyubich's conditional measure lemma (Lyubich 1983,
+§5). -/
 theorem ofReal_log_le_measureEntropy_of_ae_condDistrib [StandardBorelSpace X] [Nonempty X]
     (hT : MeasurePreserving T μ μ) {d : ℕ}
     (hK : ∀ᵐ y ∂μ, ∃ s : Finset X, s.card = d ∧

@@ -10,61 +10,66 @@ public import TauCeti.Dynamics.Flow.ExitTime
 import TauCeti.AlgebraicTopology.AlexanderSpanier.Continuity
 import TauCeti.AlgebraicTopology.AlexanderSpanier.Homotopy
 import TauCeti.Dynamics.Flow.OmegaLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The injectivity lemma of Conley and Zehnder
 
-Let `ϕ` be a flow of `ℝ` on a space `α` and `P` a compact subset of `α` on which the exit time
-(`Flow.exitTime`) is continuous, and let `L` be the set of points of `P` leaving `P` immediately,
-that is, of exit time zero. Write `S = Inv(P) = {x | ∀ t, ϕ t x ∈ P}` for the maximal invariant
-subset of `P`. Conley and Zehnder detect `S` by Alexander–Spanier cohomology: suppose that cup
-product with a relative class `u ∈ H^K(P, L; Λ)` is injective on `Hⁿ(P; Λ)`. Then restriction
-`Hⁿ(P; Λ) → Hⁿ(S; Λ)` is injective
-(`Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`). For instance, a nonzero class
-of `Hⁿ(P; Λ)` survives on `S`, which is then nonempty.
+Let $`\phi` be a flow of $`\mathbb{R}` on a space $`\alpha` and $`P` a compact subset of $`\alpha`
+on which the exit time ({name}`Flow.exitTime`) is continuous, and let $`L` be the set of points of
+$`P` leaving $`P` immediately, that is, of exit time zero. Write
+$`S = \operatorname{Inv}(P) = \{x \mid \forall t,\ \phi(t, x) \in P\}` for the maximal invariant
+subset of $`P`. Conley and Zehnder detect $`S` by Alexander–Spanier cohomology: suppose that cup
+product with a relative class $`u \in H^K(P, L; \Lambda)` is injective on $`H^n(P; \Lambda)`. Then
+restriction $`H^n(P; \Lambda) \to H^n(S; \Lambda)` is injective
+({forward}`Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`). For instance, a nonzero
+class of $`H^n(P; \Lambda)` survives on $`S`, which is then nonempty.
 
-The argument runs through the sets `N_t = {x ∈ P | t ≤ exitTime x}` of points staying in `P` for
-time `t`, and `E_t = {x ∈ P | exitTime x ≤ t}` of points leaving `P` by time `t`.
+The argument runs through the sets $`N_t = \{x \in P \mid t \le \operatorname{exitTime}(x)\}` of
+points staying in $`P` for time $`t`, and $`E_t = \{x \in P \mid \operatorname{exitTime}(x) \le t\}`
+of points leaving $`P` by time $`t`.
 
-* The flow stopped at the exit after time `t` (`Flow.stopAtExitMap`) is homotopic to the identity
-  of `P` relative to `L`, and it carries `E_t` into `L`. So the identity map of pairs
-  `(P, L) → (P, E_t)` induces a surjection `H^K(P, E_t; M) → H^K(P, L; M)`, split by pulling back
-  along the stopped flow (`Flow.surjective_homologyMap_relativeCochainComplexMap_id`).
-* Let `v ∈ Hⁿ(P; Λ)` vanish on `N_t`, and write `u` as the image of a class `w` of
-  `H^K(P, E_{t+1}; Λ)`. By naturality `v ⌣ u` is the image of `v ⌣ w ∈ H^{n+K}(P, E_{t+1}; Λ)`. The
-  interiors of `E_{t+1}` and `N_t` cover `P`, so `v ⌣ w` vanishes by excision to
-  `(N_t, N_t ∩ E_{t+1})`
-  (`TauCeti.AlexanderSpanier.relativeCohomologyCup_eq_zero_of_cohomologyMap_subtypeVal_eq_zero`).
-  Hence `v ⌣ u = 0`, and `v = 0` by the hypothesis on `u`. So restriction to each `N_t` is
-  injective (`Flow.injective_cohomologyMap_subtypeVal_setOf_le_exitTime`).
-* The forward-trapped set `S⁺ = {x | exitTime x = ∞}` is the intersection of the decreasing compact
-  sets `N_t`. By the continuity of Alexander–Spanier cohomology, a class vanishing on `S⁺` vanishes
-  on some `N_t`, so restriction to `S⁺` is injective
-  (`Flow.injective_cohomologyMap_subtypeVal_setOf_exitTime_eq_top`).
-* A class vanishing on `S` vanishes on a neighbourhood `U` of `S`, again by continuity. The flow
-  eventually carries `S⁺` into `U` (`Flow.eventually_mapsTo_setOf_exitTime_eq_top`), and on the
-  forward invariant set `S⁺` its time-`T` map is homotopic to the identity. So the class vanishes
-  on `S⁺` (`Flow.cohomologyMap_subtypeVal_setOf_exitTime_eq_top_apply_eq_zero`), hence is zero.
-  This step uses neither the exit time nor cup products.
+* The flow stopped at the exit after time $`t` ({name}`Flow.stopAtExitMap`) is homotopic to the
+  identity of $`P` relative to $`L`, and it carries $`E_t` into $`L`. So the identity map of pairs
+  $`(P, L) \to (P, E_t)` induces a surjection $`H^K(P, E_t; M) \to H^K(P, L; M)`, split by pulling
+  back along the stopped flow ({forward}`Flow.surjective_homologyMap_relativeCochainComplexMap_id`).
+* Let $`v \in H^n(P; \Lambda)` vanish on $`N_t`, and write $`u` as the image of a class $`w` of
+  $`H^K(P, E_{t+1}; \Lambda)`. By naturality $`v \smile u` is the image of
+  $`v \smile w \in H^{n+K}(P, E_{t+1}; \Lambda)`. The interiors of $`E_{t+1}` and $`N_t` cover $`P`,
+  so $`v \smile w` vanishes by excision to $`(N_t, N_t \cap E_{t+1})`
+  ({name}`TauCeti.AlexanderSpanier.relativeCohomologyCup_eq_zero_of_cohomologyMap_subtypeVal_eq_zero`).
+  Hence $`v \smile u = 0`, and $`v = 0` by the hypothesis on $`u`. So restriction to each $`N_t` is
+  injective ({forward}`Flow.injective_cohomologyMap_subtypeVal_setOf_le_exitTime`).
+* The forward-trapped set $`S^+ = \{x \mid \operatorname{exitTime}(x) = \infty\}` is the
+  intersection of the decreasing compact sets $`N_t`. By the continuity of Alexander–Spanier
+  cohomology, a class vanishing on $`S^+` vanishes on some $`N_t`, so restriction to $`S^+` is
+  injective ({forward}`Flow.injective_cohomologyMap_subtypeVal_setOf_exitTime_eq_top`).
+* A class vanishing on $`S` vanishes on a neighbourhood $`U` of $`S`, again by continuity. The flow
+  eventually carries $`S^+` into $`U` ({name}`Flow.eventually_mapsTo_setOf_exitTime_eq_top`), and on
+  the forward invariant set $`S^+` its time-$`T` map is homotopic to the identity. So the class
+  vanishes on $`S^+` ({forward}`Flow.cohomologyMap_subtypeVal_setOf_exitTime_eq_top_apply_eq_zero`),
+  hence is zero. This step uses neither the exit time nor cup products.
 
-The first two steps need no metric: they hold for a closed compact set `P` in any topological
-space. The continuity steps use a uniform structure on `α`, and the last step uses that `α` is
-Hausdorff, as for a compact metric index pair.
+The first two steps need no metric: they hold for a closed compact set $`P` in any topological
+space. The continuity steps use a uniform structure on $`\alpha`, and the last step uses that
+$`\alpha` is Hausdorff, as for a compact metric index pair.
 
 ## Main results
 
-* `Flow.surjective_homologyMap_relativeCochainComplexMap_id`: the identity map of pairs
-  `(P, L) → (P, E_t)` induces a surjection in relative cohomology.
-* `Flow.subsingleton_relativeCohomology_of_exitTime_le`: if every point of `P` leaves `P` by some
-  fixed time, then `H^K(P, L)` vanishes.
-* `Flow.injective_cohomologyMap_subtypeVal_setOf_le_exitTime`: restriction to the points staying
-  in `P` for time `t` is injective.
-* `Flow.injective_cohomologyMap_subtypeVal_setOf_exitTime_eq_top`: restriction to the points whose
-  forward orbit stays in `P` is injective.
-* `Flow.cohomologyMap_subtypeVal_setOf_exitTime_eq_top_apply_eq_zero`: a class vanishing on the
-  maximal invariant subset of a compact set `P` vanishes on the forward-trapped points.
-* `Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`: **the injectivity lemma**,
-  restriction to the maximal invariant subset of `P` is injective.
+* {forward}`Flow.surjective_homologyMap_relativeCochainComplexMap_id`: the identity map of pairs
+  $`(P, L) \to (P, E_t)` induces a surjection in relative cohomology.
+* {forward}`Flow.subsingleton_relativeCohomology_of_exitTime_le`: if every point of $`P` leaves $`P`
+  by some fixed time, then $`H^K(P, L)` vanishes.
+* {forward}`Flow.injective_cohomologyMap_subtypeVal_setOf_le_exitTime`: restriction to the points
+  staying in $`P` for time $`t` is injective.
+* {forward}`Flow.injective_cohomologyMap_subtypeVal_setOf_exitTime_eq_top`: restriction to the
+  points whose forward orbit stays in $`P` is injective.
+* {forward}`Flow.cohomologyMap_subtypeVal_setOf_exitTime_eq_top_apply_eq_zero`: a class vanishing on
+  the maximal invariant subset of a compact set $`P` vanishes on the forward-trapped points.
+* {forward}`Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`: *the injectivity
+  lemma*, restriction to the maximal invariant subset of $`P` is injective.
 
 ## References
 
@@ -87,12 +92,12 @@ section Topological
 
 variable [TopologicalSpace α] {ϕ : Flow ℝ α} {P : Set α}
 
-/-- **The stopped flow deforms the points leaving by time `t` into the exit set.** Let `P` be a
-closed compact set on which the exit time is continuous, `L` the set of points of `P` of exit
-time zero, and `E` the set of points of `P` leaving `P` by time `t`. Then the identity map of pairs
-`(P, L) → (P, E)` induces a surjection `H^K(P, E; M) → H^K(P, L; M)`. The flow stopped at the exit
-after time `t` is a map of pairs `(P, E) → (P, L)` homotopic to the identity of `(P, L)` through
-maps of pairs. -/
+/-- *The stopped flow deforms the points leaving by time {lean}`t` into the exit set.* Let {lean}`P`
+be a closed compact set on which the exit time is continuous, {lean}`L` the set of points of
+{lean}`P` of exit time zero, and $`E` the set of points of {lean}`P` leaving {lean}`P` by time
+{lean}`t`. Then the identity map of pairs $`(P, L) \to (P, E)` induces a surjection
+$`H^K(P, E; M) \to H^K(P, L; M)`. The flow stopped at the exit after time {lean}`t` is a map of
+pairs $`(P, E) \to (P, L)` homotopic to the identity of $`(P, L)` through maps of pairs. -/
 theorem surjective_homologyMap_relativeCochainComplexMap_id {R : Type w} [Ring R] {M : Type v}
     [AddCommGroup M] [Module R M] (hPc : IsClosed P) (hPk : IsCompact P)
     (hτ : ContinuousOn (ϕ.exitTime P) P) {L : Set P} (hL : ∀ x : P, x ∈ L ↔ ϕ.exitTime P x = 0)
@@ -132,10 +137,11 @@ theorem surjective_homologyMap_relativeCochainComplexMap_id {R : Type w} [Ring R
     ← homologyMap_relativeCochainComplexMap_eq_of_homotopicWith R M hLc hid _ hhom K,
     relativeCochainComplexMap_id, homologyMap_id, ConcreteCategory.id_apply]
 
-/-- **Bounded exit time kills the relative cohomology of the exit pair.** Let `P` be a closed
-compact set on which the exit time is continuous, and `L` the set of points of `P` of exit time
-zero. If every point of `P` leaves `P` by time `t`, then `H^K(P, L; M) = 0`: it is a quotient of
-`H^K(P, P; M) = 0` (`Flow.surjective_homologyMap_relativeCochainComplexMap_id`). -/
+/-- *Bounded exit time kills the relative cohomology of the exit pair.* Let {lean}`P` be a closed
+compact set on which the exit time is continuous, and {lean}`L` the set of points of {lean}`P` of
+exit time zero. If every point of {lean}`P` leaves {lean}`P` by time {lean}`t`, then
+$`H^K(P, L; M) = 0`: it is a quotient of $`H^K(P, P; M) = 0`
+({name}`Flow.surjective_homologyMap_relativeCochainComplexMap_id`). -/
 theorem subsingleton_relativeCohomology_of_exitTime_le {R : Type w} [Ring R] {M : Type v}
     [AddCommGroup M] [Module R M] (hPc : IsClosed P) (hPk : IsCompact P)
     (hτ : ContinuousOn (ϕ.exitTime P) P) {L : Set P} (hL : ∀ x : P, x ∈ L ↔ ϕ.exitTime P x = 0)
@@ -151,10 +157,11 @@ theorem subsingleton_relativeCohomology_of_exitTime_le {R : Type w} [Ring R] {M 
   subst hE
   exact fun hsurj ↦ hsurj.subsingleton
 
-/-- **Restriction to the points staying for time `t` is injective.** Let `P` be a closed compact
-set on which the exit time is continuous, and `L` the set of points of `P` of exit time zero.
-If cup product with a class `u ∈ H^K(P, L; Λ)` is injective on `Hⁿ(P; Λ)`, then restriction from
-`P` to the points staying in `P` during `[0, t]` is injective on `Hⁿ(P; Λ)`. -/
+/-- *Restriction to the points staying for time {lean}`t` is injective.* Let {lean}`P` be a closed
+compact set on which the exit time is continuous, and {lean}`L` the set of points of {lean}`P` of
+exit time zero. If cup product with a class $`u \in H^K(P, L; \Lambda)` is injective on
+$`H^n(P; \Lambda)`, then restriction from {lean}`P` to the points staying in {lean}`P` during
+$`[0, t]` is injective on $`H^n(P; \Lambda)`. -/
 theorem injective_cohomologyMap_subtypeVal_setOf_le_exitTime {R : Type w} [CommRing R]
     {Λ : Type v} [Ring Λ] [Algebra R Λ] (hPc : IsClosed P) (hPk : IsCompact P)
     (hτ : ContinuousOn (ϕ.exitTime P) P) {L : Set P} (hL : ∀ x : P, x ∈ L ↔ ϕ.exitTime P x = 0)
@@ -199,10 +206,11 @@ section Uniform
 
 variable [UniformSpace α] {ϕ : Flow ℝ α} {P : Set α}
 
-/-- **Restriction to the forward-trapped points is injective.** Let `P` be a closed compact subset
-of a uniform space on which the exit time is continuous, and `L` the set of points of `P` of exit
-time zero. If cup product with a class `u ∈ H^K(P, L; Λ)` is injective on `Hⁿ(P; Λ)`, then
-restriction from `P` to the points whose forward orbit stays in `P` is injective on `Hⁿ(P; Λ)`. -/
+/-- *Restriction to the forward-trapped points is injective.* Let {lean}`P` be a closed compact
+subset of a uniform space on which the exit time is continuous, and {lean}`L` the set of points of
+{lean}`P` of exit time zero. If cup product with a class $`u \in H^K(P, L; \Lambda)` is injective on
+$`H^n(P; \Lambda)`, then restriction from {lean}`P` to the points whose forward orbit stays in
+{lean}`P` is injective on $`H^n(P; \Lambda)`. -/
 theorem injective_cohomologyMap_subtypeVal_setOf_exitTime_eq_top {R : Type w} [CommRing R]
     {Λ : Type v} [Ring Λ] [Algebra R Λ] (hPc : IsClosed P) (hPk : IsCompact P)
     (hτ : ContinuousOn (ϕ.exitTime P) P) {L : Set P} (hL : ∀ x : P, x ∈ L ↔ ϕ.exitTime P x = 0)
@@ -227,10 +235,10 @@ theorem injective_cohomologyMap_subtypeVal_setOf_exitTime_eq_top {R : Type w} [C
   exact (injective_iff_map_eq_zero _).1
     (injective_cohomologyMap_subtypeVal_setOf_le_exitTime hPc hPk hτ hL u hu t) v ht
 
-/-- **Vanishing passes from the maximal invariant subset to the forward-trapped points.** Let `P`
-be a compact subset of a Hausdorff uniform space. A class of `Hⁿ(P; M)` that restricts to zero on
-the maximal invariant subset `{x | ∀ t, ϕ t x ∈ P}` restricts to zero on the points whose forward
-orbit stays in `P`. -/
+/-- *Vanishing passes from the maximal invariant subset to the forward-trapped points.* Let
+{lean}`P` be a compact subset of a Hausdorff uniform space. A class of $`H^n(P; M)` that restricts
+to zero on the maximal invariant subset {lean}`{x | ∀ t, ϕ t x ∈ P}` restricts to zero on the points
+whose forward orbit stays in {lean}`P`. -/
 theorem cohomologyMap_subtypeVal_setOf_exitTime_eq_top_apply_eq_zero [T2Space α] {R : Type w}
     [Ring R] {M : Type v} [AddCommGroup M] [Module R M] (hP : IsCompact P) {n : ℕ}
     {v : cohomology R P M n}
@@ -284,11 +292,11 @@ theorem cohomologyMap_subtypeVal_setOf_exitTime_eq_top_apply_eq_zero [T2Space α
           ConcreteCategory.comp_apply]
     _ = 0 := by rw [hvU, _root_.map_zero]
 
-/-- **The injectivity lemma of Conley and Zehnder.** Let `P` be a compact subset of a Hausdorff
+/-- *The injectivity lemma of Conley and Zehnder.* Let {lean}`P` be a compact subset of a Hausdorff
 uniform space, for instance of a metric space, on which the exit time of a flow is continuous, and
-let `L` be the set of points of `P` of exit time zero. If cup product with a class
-`u ∈ H^K(P, L; Λ)` is injective on `Hⁿ(P; Λ)`, then restriction from `P` to its maximal invariant
-subset `{x | ∀ t, ϕ t x ∈ P}` is injective on `Hⁿ(P; Λ)`. -/
+let {lean}`L` be the set of points of {lean}`P` of exit time zero. If cup product with a class
+$`u \in H^K(P, L; \Lambda)` is injective on $`H^n(P; \Lambda)`, then restriction from {lean}`P` to
+its maximal invariant subset {lean}`{x | ∀ t, ϕ t x ∈ P}` is injective on $`H^n(P; \Lambda)`. -/
 theorem injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem [T2Space α] {R : Type w}
     [CommRing R] {Λ : Type v} [Ring Λ] [Algebra R Λ] (hP : IsCompact P)
     (hτ : ContinuousOn (ϕ.exitTime P) P) {L : Set P} (hL : ∀ x : P, x ∈ L ↔ ϕ.exitTime P x = 0)

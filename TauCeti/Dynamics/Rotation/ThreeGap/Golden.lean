@@ -8,43 +8,50 @@ module
 public import TauCeti.Data.Nat.Fib
 public import TauCeti.Dynamics.Rotation.ThreeGap.ContFract
 public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.GoldenRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gaps of the golden rotation
 
-For the golden ratio `φ` every partial quotient is `1`, the convergent denominators are the
-Fibonacci numbers `qₖ = Fₖ₊₁` and the absolute errors are `|eₖ| = φ⁻¹ ^ (k + 1)`. For
-`Fₖ₊₂ < N ≤ Fₖ₊₃`, that is `qₖ₊₁ < N ≤ qₖ₊₂`, the integer `m = (N - 1 - qₖ) / qₖ₊₁` of
-`TauCeti.Rotation.gaps_eq_replicate_of_convDen_lt` vanishes, because `qₖ₊₂ = qₖ₊₁ + qₖ`, and
-the return indices are `Fₖ₊₂` and `Fₖ₊₁`. So the first `N` points of the golden rotation cut the
-circle into `N - Fₖ₊₂` gaps `φ⁻¹ ^ (k + 2)`, `N - Fₖ₊₁` gaps `φ⁻¹ ^ (k + 1)` and `Fₖ₊₃ - N` gaps
-`φ⁻¹ ^ k = φ⁻¹ ^ (k + 1) + φ⁻¹ ^ (k + 2)`.
+For the golden ratio $`\varphi` every partial quotient is $`1`, the convergent denominators are the
+Fibonacci numbers $`q_k = F_{k+1}` and the absolute errors are $`|e_k| = {\varphi^{-1}}^{k + 1}`.
+For $`F_{k+2} < N \le F_{k+3}`, that is $`q_{k+1} < N \le q_{k+2}`, the integer
+$`m = (N - 1 - q_k) / q_{k+1}` of {name}`TauCeti.Rotation.gaps_eq_replicate_of_convDen_lt` vanishes,
+because $`q_{k+2} = q_{k+1} + q_k`, and the return indices are $`F_{k+2}` and $`F_{k+1}`. So the
+first $`N` points of the golden rotation cut the circle into $`N - F_{k+2}` gaps
+$`{\varphi^{-1}}^{k + 2}`, $`N - F_{k+1}` gaps $`{\varphi^{-1}}^{k + 1}` and $`F_{k+3} - N` gaps
+$`{\varphi^{-1}}^k = {\varphi^{-1}}^{k + 1} + {\varphi^{-1}}^{k + 2}`.
 
-Every gap is therefore a power of `φ⁻¹`, and the gaps present at any `N` are among three
-consecutive powers. There are exactly two gap lengths when `N ≥ 2` is a Fibonacci number, and
-three otherwise. Any two gaps differ by a factor of at most `φ ^ 2`, and the factor `φ ^ 2` is
-attained whenever there are three lengths, so the bound `φ ^ 2` is sharp for the golden rotation.
+Every gap is therefore a power of $`\varphi^{-1}`, and the gaps present at any $`N` are among three
+consecutive powers. There are exactly two gap lengths when $`N \ge 2` is a Fibonacci number, and
+three otherwise. Any two gaps differ by a factor of at most $`\varphi^2`, and the factor
+$`\varphi^2` is attained whenever there are three lengths, so the bound $`\varphi^2` is sharp for
+the golden rotation.
 
 ## Main statements
 
-* `TauCeti.Rotation.gaps_goldenRatio`: for `Fₖ₊₂ < N ≤ Fₖ₊₃`, the multiset of gaps of the first
-  `N` points of the golden rotation.
-* `TauCeti.Rotation.exists_eq_inv_goldenRatio_pow_of_mem_gaps`: every gap is a power of `φ⁻¹`.
-* `TauCeti.Rotation.exists_gaps_goldenRatio_toFinset_subset`: the gaps are among three
-  consecutive powers of `φ⁻¹`.
-* `TauCeti.Rotation.card_toFinset_gaps_goldenRatio_eq_two_iff`,
-  `TauCeti.Rotation.card_toFinset_gaps_goldenRatio_eq_three_iff`: for `N ≥ 2` there are two gap
-  lengths exactly when `N` is a Fibonacci number; for every `N` there are three exactly when `N`
-  is not a Fibonacci number.
-* `TauCeti.Rotation.gaps_goldenRatio_le_sq_mul`: every gap is at most `φ ^ 2` times every other.
-* `TauCeti.Rotation.exists_mem_gaps_goldenRatio_eq_sq_mul`: when `N` is not a Fibonacci number,
-  some gap is exactly `φ ^ 2` times another.
+* {forward}`TauCeti.Rotation.gaps_goldenRatio`: for $`F_{k+2} < N \le F_{k+3}`, the multiset of gaps
+  of the first $`N` points of the golden rotation.
+* {forward}`TauCeti.Rotation.exists_eq_inv_goldenRatio_pow_of_mem_gaps`: every gap is a power of
+  $`\varphi^{-1}`.
+* {forward}`TauCeti.Rotation.exists_gaps_goldenRatio_toFinset_subset`: the gaps are among three
+  consecutive powers of $`\varphi^{-1}`.
+* {forward}`TauCeti.Rotation.card_toFinset_gaps_goldenRatio_eq_two_iff`,
+  {forward}`TauCeti.Rotation.card_toFinset_gaps_goldenRatio_eq_three_iff`: for $`N \ge 2` there are
+  two gap lengths exactly when $`N` is a Fibonacci number; for every $`N` there are three exactly
+  when $`N` is not a Fibonacci number.
+* {forward}`TauCeti.Rotation.gaps_goldenRatio_le_sq_mul`: every gap is at most $`\varphi^2` times
+  every other.
+* {forward}`TauCeti.Rotation.exists_mem_gaps_goldenRatio_eq_sq_mul`: when $`N` is not a Fibonacci
+  number, some gap is exactly $`\varphi^2` times another.
 
 ## References
 
-* V. T. Sós, *On the distribution mod 1 of the sequence nα*, Ann. Univ. Sci. Budapest. Eötvös
+* V. T. Sós, _On the distribution mod 1 of the sequence nα_, Ann. Univ. Sci. Budapest. Eötvös
   Sect. Math. 1 (1958), 127–134.
-* P. Alessandri and V. Berthé, *Three distance theorems and combinatorics on words*,
+* P. Alessandri and V. Berthé, _Three distance theorems and combinatorics on words_,
   Enseign. Math. 44 (1998), 103–132, §3.
 -/
 
@@ -59,9 +66,10 @@ namespace Rotation
 
 variable {N k : ℕ}
 
-/-- **The gaps of the golden rotation.** For `Fₖ₊₂ < N ≤ Fₖ₊₃`, the points `Int.fract (n * φ)`,
-`n < N`, cut the circle into `N - Fₖ₊₂` gaps `φ⁻¹ ^ (k + 2)`, `N - Fₖ₊₁` gaps `φ⁻¹ ^ (k + 1)`
-and `Fₖ₊₃ - N` gaps `φ⁻¹ ^ k`. -/
+/-- *The gaps of the golden rotation.* For $`F_{k+2} < N \le F_{k+3}`, the points
+{forward_lean}`Int.fract (n * φ)`, $`n < N`, cut the circle into $`N - F_{k+2}` gaps
+$`{\varphi^{-1}}^{k + 2}`, $`N - F_{k+1}` gaps $`{\varphi^{-1}}^{k + 1}` and $`F_{k+3} - N` gaps
+$`{\varphi^{-1}}^k`. -/
 theorem gaps_goldenRatio (hlo : Nat.fib (k + 2) < N) (hup : N ≤ Nat.fib (k + 3)) :
     gaps φ N = Multiset.replicate (N - Nat.fib (k + 2)) (φ⁻¹ ^ (k + 2)) +
       Multiset.replicate (N - Nat.fib (k + 1)) (φ⁻¹ ^ (k + 1)) +
@@ -84,8 +92,9 @@ theorem gaps_goldenRatio (hlo : Nat.fib (k + 2) < N) (hup : N ≤ Nat.fib (k + 3
     Real.convDen_goldenRatio, add_comm (φ⁻¹ ^ (k + 1)), inv_goldenRatio_pow_add_two_add_pow_add_one,
     ← hfib]
 
-/-- For `Fₖ₊₂ < N ≤ Fₖ₊₃`, the gap lengths of the golden rotation are `φ⁻¹ ^ (k + 2)` and
-`φ⁻¹ ^ (k + 1)`, together with `φ⁻¹ ^ k` unless `N = Fₖ₊₃`. -/
+/-- For $`F_{k+2} < N \le F_{k+3}`, the gap lengths of the golden rotation are
+$`{\varphi^{-1}}^{k + 2}` and $`{\varphi^{-1}}^{k + 1}`, together with $`{\varphi^{-1}}^k` unless
+$`N = F_{k+3}`. -/
 theorem gaps_goldenRatio_toFinset (hlo : Nat.fib (k + 2) < N) (hup : N ≤ Nat.fib (k + 3)) :
     (gaps φ N).toFinset = if N = Nat.fib (k + 3) then {φ⁻¹ ^ (k + 2), φ⁻¹ ^ (k + 1)}
       else {φ⁻¹ ^ (k + 2), φ⁻¹ ^ (k + 1), φ⁻¹ ^ k} := by
@@ -100,7 +109,7 @@ theorem gaps_goldenRatio_toFinset (hlo : Nat.fib (k + 2) < N) (hup : N ≤ Nat.f
   · simp [show Nat.fib (k + 3) - N = 0 by omega]
   · simp [show Nat.fib (k + 3) - N ≠ 0 by omega, or_assoc]
 
-/-- **The gaps of the golden rotation are powers of `φ⁻¹`.** -/
+/-- *The gaps of the golden rotation are powers of $`\varphi^{-1}`.* -/
 theorem exists_eq_inv_goldenRatio_pow_of_mem_gaps {s : ℝ} (hs : s ∈ gaps φ N) :
     ∃ j : ℕ, s = φ⁻¹ ^ j := by
   rcases lt_or_ge N 2 with hN | hN
@@ -113,8 +122,8 @@ theorem exists_eq_inv_goldenRatio_pow_of_mem_gaps {s : ℝ} (hs : s ∈ gaps φ 
   simp only [Multiset.mem_add, Multiset.mem_replicate] at hs
   rcases hs with (⟨-, rfl⟩ | ⟨-, rfl⟩) | ⟨-, rfl⟩ <;> exact ⟨_, rfl⟩
 
-/-- **Three consecutive powers.** The gaps of the golden rotation are among three consecutive
-powers `φ⁻¹ ^ (k + 2)`, `φ⁻¹ ^ (k + 1)` and `φ⁻¹ ^ k` of `φ⁻¹`. -/
+/-- *Three consecutive powers.* The gaps of the golden rotation are among three consecutive powers
+$`{\varphi^{-1}}^{k + 2}`, $`{\varphi^{-1}}^{k + 1}` and $`{\varphi^{-1}}^k` of $`\varphi^{-1}`. -/
 theorem exists_gaps_goldenRatio_toFinset_subset (N : ℕ) :
     ∃ k : ℕ, (gaps φ N).toFinset ⊆ {φ⁻¹ ^ (k + 2), φ⁻¹ ^ (k + 1), φ⁻¹ ^ k} := by
   rcases lt_or_ge N 2 with hN | hN
@@ -133,8 +142,8 @@ theorem exists_gaps_goldenRatio_toFinset_subset (N : ℕ) :
     tauto
   · exact Finset.Subset.rfl
 
-/-- For `Fₖ₊₂ < N ≤ Fₖ₊₃`, the number of gap lengths of the golden rotation is `2` if `N = Fₖ₊₃`
-and `3` otherwise. -/
+/-- For $`F_{k+2} < N \le F_{k+3}`, the number of gap lengths of the golden rotation is $`2` if
+$`N = F_{k+3}` and $`3` otherwise. -/
 private theorem card_toFinset_gaps_goldenRatio (hlo : Nat.fib (k + 2) < N)
     (hup : N ≤ Nat.fib (k + 3)) :
     #(gaps φ N).toFinset = if N = Nat.fib (k + 3) then 2 else 3 := by
@@ -147,9 +156,9 @@ private theorem card_toFinset_gaps_goldenRatio (hlo : Nat.fib (k + 2) < N)
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
     exact ⟨h₁.ne, (h₁.trans h₂).ne⟩
 
-/-- **Two gap lengths at a Fibonacci number.** For `N ≥ 2`, the first `N` points of the golden
-rotation cut the circle into gaps of exactly two distinct lengths if and only if `N` is a
-Fibonacci number. -/
+/-- *Two gap lengths at a Fibonacci number.* For $`N \ge 2`, the first {lean}`N` points of the
+golden rotation cut the circle into gaps of exactly two distinct lengths if and only if {lean}`N` is
+a Fibonacci number. -/
 theorem card_toFinset_gaps_goldenRatio_eq_two_iff (hN : 2 ≤ N) :
     #(gaps φ N).toFinset = 2 ↔ ∃ j, Nat.fib j = N := by
   obtain ⟨k, hlo, hup⟩ := Nat.exists_fib_add_two_lt_and_le_fib_add_three hN
@@ -157,9 +166,9 @@ theorem card_toFinset_gaps_goldenRatio_eq_two_iff (hN : 2 ≤ N) :
     Nat.exists_fib_eq_iff_eq_fib_add_three_of_fib_lt_of_le hlo hup]
   split_ifs with h <;> simp [h]
 
-/-- **Three gap lengths away from the Fibonacci numbers.** The first `N` points of the golden
-rotation cut the circle into gaps of exactly three distinct lengths if and only if `N` is not a
-Fibonacci number. -/
+/-- *Three gap lengths away from the Fibonacci numbers.* The first {lean}`N` points of the golden
+rotation cut the circle into gaps of exactly three distinct lengths if and only if {lean}`N` is not
+a Fibonacci number. -/
 theorem card_toFinset_gaps_goldenRatio_eq_three_iff :
     #(gaps φ N).toFinset = 3 ↔ ∀ j, Nat.fib j ≠ N := by
   rcases lt_or_ge N 2 with hN | hN
@@ -171,8 +180,8 @@ theorem card_toFinset_gaps_goldenRatio_eq_three_iff :
     Nat.exists_fib_eq_iff_eq_fib_add_three_of_fib_lt_of_le hlo hup]
   split_ifs with h <;> simp [h]
 
-/-- **Gaps differ by at most a factor `φ ^ 2`.** Every gap between the points `Int.fract (n * φ)`,
-`n < N`, is at most `φ ^ 2` times every other gap. -/
+/-- *Gaps differ by at most a factor $`\varphi^2`.* Every gap between the points
+{forward_lean}`Int.fract (n * φ)`, $`n < N`, is at most $`\varphi^2` times every other gap. -/
 theorem gaps_goldenRatio_le_sq_mul (N : ℕ) :
     ∀ s ∈ gaps φ N, ∀ t ∈ gaps φ N, s ≤ φ ^ 2 * t := by
   intro s hs t ht
@@ -196,8 +205,8 @@ theorem gaps_goldenRatio_le_sq_mul (N : ℕ) :
     _ = φ ^ 2 * φ⁻¹ ^ (k + 2) := (goldenRatio_sq_mul_inv_goldenRatio_pow_add_two k).symm
     _ ≤ φ ^ 2 * t := by gcongr
 
-/-- **The factor `φ ^ 2` is attained.** When `N` is not a Fibonacci number, some gap of the
-first `N` points of the golden rotation is exactly `φ ^ 2` times another. -/
+/-- *The factor $`\varphi^2` is attained.* When {lean}`N` is not a Fibonacci number, some gap of the
+first {lean}`N` points of the golden rotation is exactly $`\varphi^2` times another. -/
 theorem exists_mem_gaps_goldenRatio_eq_sq_mul (hfib : ∀ j, Nat.fib j ≠ N) :
     ∃ s ∈ gaps φ N, ∃ t ∈ gaps φ N, s = φ ^ 2 * t := by
   have hN : 2 ≤ N := by

@@ -7,31 +7,37 @@ module
 
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import TauCeti.Dynamics.Ergodic.InducedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodicity of induced maps
 
-For an ergodic map `T` of a finite measure space, not necessarily invertible, and a measurable
-set `A`, the induced map `TauCeti.inducedMap T A` is ergodic for the restriction `μ.restrict A`
-(`TauCeti.ergodic_inducedMap`) and for the normalized restriction `(μ A)⁻¹ • μ.restrict A`
-(`TauCeti.ergodic_inducedMap_smul`).
+For an ergodic map $`T` of a finite measure space, not necessarily invertible, and a measurable set
+$`A`, the induced map {forward_lean}`TauCeti.inducedMap T A` is ergodic for the restriction
+$`\mu|_A` ({forward}`TauCeti.ergodic_inducedMap`) and for the normalized restriction
+$`(\mu(A))^{-1} \cdot \mu|_A` ({forward}`TauCeti.ergodic_inducedMap_smul`).
 
-Every visit of an orbit to `A` is a visit of the induced orbit: if `T^[n] x ∈ A` then
-`T^[n] x = (inducedMap T A)^[k] x` for some `k` (`TauCeti.exists_iterate_inducedMap_eq`, in
-`TauCeti.Dynamics.Ergodic.InducedMap`). So for a set `s` with `inducedMap T A ⁻¹' s = s`, a
-point of `A \ s` never visits `s ∩ A`, while every point of `s ∩ A` lies in the forward
-saturation `⋃ n, T^[n] ⁻¹' (s ∩ A)`. That saturation satisfies `T⁻¹ C ⊆ C`, so by ergodicity of
-`T` it is null or conull, and accordingly `s ∩ A` or `A \ s` is null.
+Every visit of an orbit to $`A` is a visit of the induced orbit: if $`T^n x \in A` then
+{forward_lean (ns := TauCeti)}`T^[n] x = (inducedMap T A)^[k] x` for some $`k`
+({name}`TauCeti.exists_iterate_inducedMap_eq`, in {module}`TauCeti.Dynamics.Ergodic.InducedMap`). So
+for a set $`s` with {forward_lean (ns := TauCeti)}`inducedMap T A ⁻¹' s = s`, a point of
+$`A \setminus s` never visits $`s \cap A`, while every point of $`s \cap A` lies in the forward
+saturation {forward_lean}`⋃ n, T^[n] ⁻¹' (s ∩ A)`. That saturation satisfies
+$`T^{-1} C \subseteq C`, so by ergodicity of $`T` it is null or conull, and accordingly $`s \cap A`
+or $`A \setminus s` is null.
 
 ## Main results
 
-* `TauCeti.iterate_notMem_inter_of_preimage_inducedMap_eq`: for `inducedMap T A ⁻¹' s = s`, the
-  orbit of a point outside `s` never visits `s ∩ A`.
-* `TauCeti.ergodic_inducedMap`, `TauCeti.ergodic_inducedMap_smul`.
+* {forward}`TauCeti.iterate_notMem_inter_of_preimage_inducedMap_eq`: for
+  {forward_lean (ns := TauCeti)}`inducedMap T A ⁻¹' s = s`, the orbit of a point outside $`s` never
+  visits $`s \cap A`.
+* {forward}`TauCeti.ergodic_inducedMap`, {forward}`TauCeti.ergodic_inducedMap_smul`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), Theorem 1.7,
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), Theorem 1.7,
   p. 28.
 -/
 
@@ -43,7 +49,8 @@ namespace TauCeti
 
 variable {X : Type*} {T : X → X} {A : Set X}
 
-/-- If `inducedMap T A ⁻¹' s = s` and `x ∉ s`, then the orbit of `x` never visits `s ∩ A`. -/
+/-- If {lean}`inducedMap T A ⁻¹' s = s` and $`x \notin s`, then the orbit of {lean}`x` never visits
+$`s \cap A`. -/
 theorem iterate_notMem_inter_of_preimage_inducedMap_eq {s : Set X}
     (hs : inducedMap T A ⁻¹' s = s) {x : X} (hx : x ∉ s) (n : ℕ) : T^[n] x ∉ s ∩ A := by
   have hc : MapsTo (inducedMap T A) sᶜ sᶜ := fun y hy h ↦ hy (hs ▸ mem_preimage.2 h)
@@ -53,8 +60,8 @@ theorem iterate_notMem_inter_of_preimage_inducedMap_eq {s : Set X}
 
 variable [MeasurableSpace X] {μ : Measure X}
 
-/-- **Ergodicity of the induced map.** For an ergodic map `T` of a finite measure space and a
-measurable set `A`, the induced map is ergodic for `μ.restrict A`. -/
+/-- *Ergodicity of the induced map.* For an ergodic map {lean}`T` of a finite measure space and a
+measurable set {lean}`A`, the induced map is ergodic for {lean}`μ.restrict A`. -/
 theorem ergodic_inducedMap [IsFiniteMeasure μ] (hT : Ergodic T μ) (hA : MeasurableSet A) :
     Ergodic (inducedMap T A) (μ.restrict A) := by
   refine Ergodic.of_preimage_eq (measurePreserving_inducedMap hT.toMeasurePreserving hA)
@@ -78,7 +85,8 @@ theorem ergodic_inducedMap [IsFiniteMeasure μ] (hT : Ergodic T μ) (hA : Measur
     obtain ⟨n, hn⟩ := mem_iUnion.1 hx
     exact iterate_notMem_inter_of_preimage_inducedMap_eq hinv hxs n hn
 
-/-- **Ergodicity of the induced map** for the normalized restriction `(μ A)⁻¹ • μ.restrict A`. -/
+/-- *Ergodicity of the induced map* for the normalized restriction {lean}`(μ A)⁻¹ • μ.restrict A`.
+-/
 theorem ergodic_inducedMap_smul [IsFiniteMeasure μ] (hT : Ergodic T μ) (hA : MeasurableSet A) :
     Ergodic (inducedMap T A) ((μ A)⁻¹ • μ.restrict A) :=
   (ergodic_inducedMap hT hA).smul_measure _

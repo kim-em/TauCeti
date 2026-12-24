@@ -22,6 +22,8 @@ import TauCeti.InformationTheory.PartitionEntropy.Finite
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.MeasureTheory.Measure.Regular
 
+set_option doc.verso true
+
 /-!
 # Entropy plus mean potential is bounded by topological pressure
 

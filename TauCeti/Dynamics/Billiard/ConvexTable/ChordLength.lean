@@ -10,42 +10,49 @@ import Mathlib.Analysis.Calculus.TangentCone.Real
 import TauCeti.Analysis.Calculus.Deriv.Norm.Sub
 import TauCeti.Dynamics.Billiard.GeneratingFunction
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chord length of a convex table
 
-Let `γ` be a convex table of perimeter `ℓ` and billiard lift `F(s, δ) = (s₁, δ₁)`
-(`TauCeti.ConvexTable.billiardLift`). The chord length `L(s, s₁) = |γ(s₁) − γ(s)|`
-(`TauCeti.ConvexTable.chordLength`) is minus the generating function `S` of the underlying strictly
-convex billiard table (`TauCeti.StrictConvexBilliardTable.generatingFunction`), and on the open set
-`s < s₁ < s + ℓ`:
+Let $`\gamma` be a convex table of perimeter $`\mathcal{l}` and billiard lift
+$`F(s, \delta) = (s_1, \delta_1)` ({name}`TauCeti.ConvexTable.billiardLift`). The chord length
+$`L(s, s_1) = |\gamma(s_1) - \gamma(s)|` ({forward}`TauCeti.ConvexTable.chordLength`) is minus the
+generating function $`S` of the underlying strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable.generatingFunction`), and on the open set
+$`s < s_1 < s + \mathcal{l}`:
 
-* it is positive (`TauCeti.ConvexTable.chordLength_pos`) and of class `C^k`
-  (`TauCeti.ConvexTable.contDiffOn_chordLength`), in particular differentiable
-  (`TauCeti.ConvexTable.differentiableAt_chordLength`), and invariant under the diagonal
-  translation (`TauCeti.ConvexTable.chordLength_add_period`) and under translating either argument
-  alone (`TauCeti.ConvexTable.chordLength_add_period_left`,
-  `TauCeti.ConvexTable.chordLength_add_period_right`);
-* along the graph of the lift, `∂L/∂s = −cos δ` and `∂L/∂s₁ = cos δ₁`
-  (`TauCeti.ConvexTable.hasDerivAt_chordLength_left`,
-  `TauCeti.ConvexTable.hasDerivAt_chordLength_right`), the identity
-  `cos δ₁ ds₁ − cos δ ds = dL`;
-* the mixed derivative is `∂_{s₁}∂_s L = sin δ sin δ₁ / L > 0`
-  (`TauCeti.ConvexTable.hasDerivAt_deriv_chordLength_left`,
-  `TauCeti.ConvexTable.sin_mul_sin_div_chordLength_pos`); it exists for every table of class
-  `C¹`, since `∂_s L(s, s₁) = −⟨τ(s), u⟩` with `u` the unit chord needs only one derivative of
-  `γ` at `s₁`.
+* it is positive ({forward}`TauCeti.ConvexTable.chordLength_pos`) and of class $`C^k`
+  ({forward}`TauCeti.ConvexTable.contDiffOn_chordLength`), in particular differentiable
+  ({forward}`TauCeti.ConvexTable.differentiableAt_chordLength`), and invariant under the diagonal
+  translation ({forward}`TauCeti.ConvexTable.chordLength_add_period`) and under translating either
+  argument alone ({forward}`TauCeti.ConvexTable.chordLength_add_period_left`,
+  {forward}`TauCeti.ConvexTable.chordLength_add_period_right`);
+* along the graph of the lift, $`\partial L/\partial s = -\cos \delta` and
+  $`\partial L/\partial s_1 = \cos \delta_1`
+  ({forward}`TauCeti.ConvexTable.hasDerivAt_chordLength_left`,
+  {forward}`TauCeti.ConvexTable.hasDerivAt_chordLength_right`), the identity
+  $`\cos \delta_1 \, ds_1 - \cos \delta \, ds = dL`;
+* the mixed derivative is $`\partial_{s_1}\partial_s L = \sin \delta \sin \delta_1 / L > 0`
+  ({forward}`TauCeti.ConvexTable.hasDerivAt_deriv_chordLength_left`,
+  {forward}`TauCeti.ConvexTable.sin_mul_sin_div_chordLength_pos`); it exists for every table of
+  class $`C^1`, since $`\partial_s L(s, s_1) = -\langle \tau(s), u \rangle` with $`u` the unit chord
+  needs only one derivative of $`\gamma` at $`s_1`.
 
-The chord length is continuous on all of `ℝ × ℝ` (`TauCeti.ConvexTable.continuous_chordLength`).
-At the boundary of the domain, `L` vanishes on the lines `s₁ = s` and `s₁ = s + ℓ`
-(`TauCeti.ConvexTable.chordLength_self`, `TauCeti.ConvexTable.chordLength_self_add_period`),
-where it is not differentiable in `s₁` (`TauCeti.ConvexTable.not_differentiableAt_chordLength_self`,
-`TauCeti.ConvexTable.not_differentiableAt_chordLength_self_add_period`): by unit speed, its
-one-sided derivatives in `s₁` there are `+1` from the right and `−1` from the left
-(`TauCeti.ConvexTable.hasDerivWithinAt_chordLength_Ici`,
-`TauCeti.ConvexTable.hasDerivWithinAt_chordLength_Iic`,
-`TauCeti.ConvexTable.hasDerivWithinAt_chordLength_Ici_add_period`,
-`TauCeti.ConvexTable.hasDerivWithinAt_chordLength_Iic_add_period`).
+The chord length is continuous on all of $`\mathbb{R} \times \mathbb{R}`
+({forward}`TauCeti.ConvexTable.continuous_chordLength`). At the boundary of the domain, $`L`
+vanishes on the lines $`s_1 = s` and $`s_1 = s + \mathcal{l}`
+({forward}`TauCeti.ConvexTable.chordLength_self`,
+{forward}`TauCeti.ConvexTable.chordLength_self_add_period`), where it is not differentiable in
+$`s_1` ({forward}`TauCeti.ConvexTable.not_differentiableAt_chordLength_self`,
+{forward}`TauCeti.ConvexTable.not_differentiableAt_chordLength_self_add_period`): by unit speed, its
+one-sided derivatives in $`s_1` there are $`+1` from the right and $`-1` from the left
+({forward}`TauCeti.ConvexTable.hasDerivWithinAt_chordLength_Ici`,
+{forward}`TauCeti.ConvexTable.hasDerivWithinAt_chordLength_Iic`,
+{forward}`TauCeti.ConvexTable.hasDerivWithinAt_chordLength_Ici_add_period`,
+{forward}`TauCeti.ConvexTable.hasDerivWithinAt_chordLength_Iic_add_period`).
 
 ## References
 
@@ -67,7 +74,7 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- The **chord length** `L(s, s₁) = |γ(s₁) − γ(s)|` of a convex table. -/
+/-- The *chord length* $`L(s, s_1) = |\gamma(s_1) - \gamma(s)|` of a convex table. -/
 def chordLength (s s₁ : ℝ) : ℝ := ‖T s₁ - T s‖
 
 theorem chordLength_def (s s₁ : ℝ) : T.chordLength s s₁ = ‖T s₁ - T s‖ :=
@@ -109,19 +116,19 @@ theorem chordLength_self (s : ℝ) : T.chordLength s s = 0 := by
 theorem chordLength_self_add_period (s : ℝ) : T.chordLength s (s + ℓ) = 0 := by
   rw [chordLength_add_period_right, chordLength_self]
 
-/-- The chord length is continuous on all of `ℝ × ℝ`, including the lines `s₁ = s` and
-`s₁ = s + ℓ` where it vanishes. -/
+/-- The chord length is continuous on all of $`\mathbb{R} \times \mathbb{R}`, including the lines
+$`s_1 = s` and $`s_1 = s + \mathcal{l}` where it vanishes. -/
 theorem continuous_chordLength : Continuous fun p : ℝ × ℝ => T.chordLength p.1 p.2 := by
   simp only [chordLength_def]
   have hT := T.contDiff.continuous
   fun_prop
 
-/-- The chord length is positive on its domain `s < s₁ < s + ℓ`. -/
+/-- The chord length is positive on its domain $`s < s_1 < s + \mathcal{l}`. -/
 theorem chordLength_pos {s s₁ : ℝ} (h : s₁ ∈ Ioo s (s + ℓ)) : 0 < T.chordLength s s₁ := by
   rw [← T.toStrictConvexBilliardTable_period] at h
   simpa [chordLength_def, sub_eq_zero] using T.toStrictConvexBilliardTable.apply_ne_of_mem_Ioo h
 
-/-- **The chord length is of class `C^k`** on its domain `{(s, s₁) : s < s₁ < s + ℓ}`. -/
+/-- *The chord length is of class $`C^k`* on its domain $`\{(s, s_1) : s < s_1 < s + \ell\}`. -/
 theorem contDiffOn_chordLength :
     ContDiffOn ℝ k (fun p : ℝ × ℝ => T.chordLength p.1 p.2) {p | p.2 ∈ Ioo p.1 (p.1 + ℓ)} := by
   intro p hp
@@ -131,7 +138,7 @@ theorem contDiffOn_chordLength :
   simp only [chordLength_def, billiardGeneratingFunction_def, neg_neg]
 
 /-- The chord length is differentiable, as a function of both endpoints, at every chord
-`(s, s₁)` with `s < s₁ < s + ℓ`. -/
+$`(s, s_1)` with $`s < s_1 < s + \mathcal{l}`. -/
 theorem differentiableAt_chordLength {p : ℝ × ℝ} (hp : p.2 ∈ Ioo p.1 (p.1 + ℓ)) :
     DifferentiableAt ℝ (fun q : ℝ × ℝ => T.chordLength q.1 q.2) p :=
   (T.contDiffOn_chordLength.contDiffAt ((isOpen_setOf_mem_Ioo_add ℓ).mem_nhds hp))
@@ -139,7 +146,8 @@ theorem differentiableAt_chordLength {p : ℝ × ℝ} (hp : p.2 ∈ Ioo p.1 (p.1
 
 /-! ### First and mixed derivatives along the graph of the lift -/
 
-/-- **`∂L/∂s = −cos δ`** along the graph of the lift: at `s₁ = F₁(s, δ)`. -/
+/-- *$`\partial L/\partial s = -\cos \delta`* along the graph of the lift: at
+$`s_1 = F_1(s, \delta)`. -/
 theorem hasDerivAt_chordLength_left {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     HasDerivAt (fun s' => T.chordLength s' (T.billiardLift (s, δ)).1) (-Real.cos δ) s := by
   have hv := Real.mapsTo_cos_Ioo hδ
@@ -149,8 +157,8 @@ theorem hasDerivAt_chordLength_left {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
   rw [T.billiardLift_fst hδ, T.exitParam_eq_nextParam hδ]
   exact h.congr_of_eventuallyEq (.of_forall fun s' => T.chordLength_eq_neg_generatingFunction _ _)
 
-/-- **`∂L/∂s₁ = cos δ₁`** along the graph of the lift: at `s₁ = F₁(s, δ)`, with
-`δ₁ = F₂(s, δ)`. -/
+/-- *$`\partial L/\partial s_1 = \cos \delta_1`* along the graph of the lift: at
+$`s_1 = F_1(s, \delta)`, with $`\delta_1 = F_2(s, \delta)`. -/
 theorem hasDerivAt_chordLength_right {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     HasDerivAt (T.chordLength s) (Real.cos (T.billiardLift (s, δ)).2)
       (T.billiardLift (s, δ)).1 := by
@@ -166,9 +174,9 @@ theorem hasDerivAt_chordLength_right {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
   rw [he]
   exact h
 
-/-- **The mixed derivative of the chord length** along the graph of the lift:
-`∂_{s₁}∂_s L = sin δ sin δ₁ / L` at `s₁ = F₁(s, δ)`, with `δ₁ = F₂(s, δ)` and
-`L = L(s, s₁)`. -/
+/-- *The mixed derivative of the chord length* along the graph of the lift:
+$`\partial_{s_1}\partial_s L = \sin \delta \sin \delta_1 / L` at $`s_1 = F_1(s, \delta)`, with
+$`\delta_1 = F_2(s, \delta)` and $`L = L(s, s_1)`. -/
 theorem hasDerivAt_deriv_chordLength_left {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     HasDerivAt (fun t => deriv (fun s' => T.chordLength s' t) s)
       (Real.sin δ * Real.sin (T.billiardLift (s, δ)).2 /
@@ -199,34 +207,37 @@ theorem sin_mul_sin_div_chordLength_pos {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi
 
 /-! ### Collapsed chords -/
 
-/-- On the diagonal `s₁ = s` the one-sided derivative of `L(s, ·)` from the right is `+1`. -/
+/-- On the diagonal $`s_1 = s` the one-sided derivative of $`L(s, \cdot)` from the right is $`+1`.
+-/
 theorem hasDerivWithinAt_chordLength_Ici (s : ℝ) :
     HasDerivWithinAt (T.chordLength s) 1 (Ici s) s := by
   have h := (T.hasDerivAt s).hasDerivWithinAt.hasDerivWithinAt_norm_sub_Ici
   rw [norm_deriv] at h
   exact h.congr (fun t _ => T.chordLength_def s t) (T.chordLength_def s s)
 
-/-- On the diagonal `s₁ = s` the one-sided derivative of `L(s, ·)` from the left is `−1`. -/
+/-- On the diagonal $`s_1 = s` the one-sided derivative of $`L(s, \cdot)` from the left is $`-1`. -/
 theorem hasDerivWithinAt_chordLength_Iic (s : ℝ) :
     HasDerivWithinAt (T.chordLength s) (-1) (Iic s) s := by
   have h := (T.hasDerivAt s).hasDerivWithinAt.hasDerivWithinAt_norm_sub_Iic
   rw [norm_deriv] at h
   exact h.congr (fun t _ => T.chordLength_def s t) (T.chordLength_def s s)
 
-/-- On the line `s₁ = s + ℓ` the one-sided derivative of `L(s, ·)` from the right is `+1`. -/
+/-- On the line $`s_1 = s + \mathcal{l}` the one-sided derivative of $`L(s, \cdot)` from the right
+is $`+1`. -/
 theorem hasDerivWithinAt_chordLength_Ici_add_period (s : ℝ) :
     HasDerivWithinAt (T.chordLength s) 1 (Ici (s + ℓ)) (s + ℓ) := by
   rw [← funext (T.chordLength_add_period_left s)]
   exact T.hasDerivWithinAt_chordLength_Ici (s + ℓ)
 
-/-- On the line `s₁ = s + ℓ` the one-sided derivative of `L(s, ·)` from the left is `−1`. -/
+/-- On the line $`s_1 = s + \mathcal{l}` the one-sided derivative of $`L(s, \cdot)` from the left is
+$`-1`. -/
 theorem hasDerivWithinAt_chordLength_Iic_add_period (s : ℝ) :
     HasDerivWithinAt (T.chordLength s) (-1) (Iic (s + ℓ)) (s + ℓ) := by
   rw [← funext (T.chordLength_add_period_left s)]
   exact T.hasDerivWithinAt_chordLength_Iic (s + ℓ)
 
-/-- **The chord length is not differentiable on the diagonal** `s₁ = s`, where it behaves like
-`|s₁ − s|`. -/
+/-- *The chord length is not differentiable on the diagonal* $`s_1 = s`, where it behaves like
+$`|s_1 - s|`. -/
 theorem not_differentiableAt_chordLength_self (s : ℝ) :
     ¬DifferentiableAt ℝ (T.chordLength s) s := fun h => by
   have h₁ := (uniqueDiffWithinAt_Ici s).eq_deriv _ h.hasDerivAt.hasDerivWithinAt
@@ -235,8 +246,8 @@ theorem not_differentiableAt_chordLength_self (s : ℝ) :
     (T.hasDerivWithinAt_chordLength_Iic s)
   linarith
 
-/-- **The chord length is not differentiable on the line** `s₁ = s + ℓ`, where it behaves like
-`|s₁ − s − ℓ|`. -/
+/-- *The chord length is not differentiable on the line* $`s_1 = s + \mathcal{l}`, where it behaves
+like $`|s_1 - s - \mathcal{l}|`. -/
 theorem not_differentiableAt_chordLength_self_add_period (s : ℝ) :
     ¬DifferentiableAt ℝ (T.chordLength s) (s + ℓ) := by
   rw [← funext (T.chordLength_add_period_left s)]

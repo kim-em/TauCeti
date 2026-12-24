@@ -9,12 +9,14 @@ public import Mathlib.MeasureTheory.Integral.IntervalAverage
 public import Mathlib.Probability.ConditionalProbability
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
+set_option doc.verso true
+
 /-!
 # Empirical measures of trajectories
 
-`TauCeti.flowEmpiricalMeasure q T` is the image of normalized length on `(0, T]`
-under the trajectory `q`. Integration against this measure gives the interval
-average of an observable along the trajectory.
+{forward}`TauCeti.flowEmpiricalMeasure` applied to $`q` and $`T` is the image of normalized length
+on $`(0, T]` under the trajectory $`q`. Integration against this measure gives the interval average
+of an observable along the trajectory.
 -/
 
 public section
@@ -26,7 +28,7 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {q : ℝ → X} {T : ℝ}
 
-/-- The empirical measure of a trajectory up to time `T`. It is zero for `T ≤ 0`. -/
+/-- The empirical measure of a trajectory up to time {lean}`T`. It is zero for $`T \le 0`. -/
 noncomputable def flowEmpiricalMeasure (q : ℝ → X) (T : ℝ) : Measure X :=
   (volume[|Ioc 0 T]).map q
 
@@ -74,7 +76,7 @@ theorem flowEmpiricalMeasure_compl_eq_zero (hq : Measurable q) {s : Set X}
   have he : q ⁻¹' sᶜ = ∅ := eq_empty_of_forall_notMem fun t ht ↦ ht (hsq (mem_range_self t))
   simp [flowEmpiricalMeasure_apply hq hs.compl, he]
 
-/-- The probability obtained by averaging along a trajectory for time `T`.
+/-- The probability obtained by averaging along a trajectory for time {lean}`T`.
 For nonpositive times we use the initial point. -/
 noncomputable def flowEmpiricalProbability (q : ℝ → X) (hq : Measurable q) (T : ℝ) :
     ProbabilityMeasure X :=
@@ -90,8 +92,8 @@ noncomputable def flowEmpiricalProbability (q : ℝ → X) (hq : Measurable q) (
     (flowEmpiricalProbability q hq T : Measure X) = Measure.dirac (q 0) := by
   simp [flowEmpiricalProbability, not_lt.mpr hT]
 
-/-- If a measurable set contains the trajectory on `[0,A]` with `A ≥ 0`, then its
-complement has zero mass for all empirical probabilities at times `T ≤ A`. -/
+/-- If a measurable set contains the trajectory on $`[0,A]` with $`A \ge 0`, then its
+complement has zero mass for all empirical probabilities at times $`T \le A`. -/
 theorem flowEmpiricalProbability_compl_eq_zero (hq : Measurable q) {K : Set X}
     (hm : MeasurableSet K) {T A : ℝ} (hA : 0 ≤ A) (hT : T ≤ A)
     (hs : ∀ t ∈ Icc 0 A, q t ∈ K) :

@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Dynamics.BirkhoffSum.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise norm bounds for Birkhoff averages
 
-Complements `Mathlib.Dynamics.BirkhoffSum.NormedSpace` with elementary pointwise norm
-inequalities for `birkhoffAverage ℝ` over any self-map `T` and normed-module-valued observable
-`f`, requiring no measure theory or ergodicity hypotheses.
+Complements {module}`Mathlib.Dynamics.BirkhoffSum.NormedSpace` with elementary pointwise norm
+inequalities for $`\operatorname{birkhoffAverage}(\mathbb{R})` over any self-map $`T` and
+normed-module-valued observable $`f`, requiring no measure theory or ergodicity hypotheses.
 
 ## Main results
 
-* `TauCeti.norm_birkhoffAverage_le` — the norm of `birkhoffAverage ℝ T f n x` is at most
-  `birkhoffAverage ℝ T (fun y ↦ ‖f y‖) n x`.
+* {forward}`TauCeti.norm_birkhoffAverage_le` — the norm of
+  $`\operatorname{birkhoffAverage}(\mathbb{R}, T, f, n, x)` is at most
+  $`\operatorname{birkhoffAverage}(\mathbb{R}, T, y \mapsto \|f(y)\|, n, x)`.
 -/
 
 public section

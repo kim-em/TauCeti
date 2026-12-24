@@ -9,22 +9,25 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic sets of diffeomorphisms and Anosov diffeomorphisms
 
-Let `f` be a `C¹` diffeomorphism of a manifold `M` whose tangent spaces carry the norms of a
-Riemannian metric, registered through `Bundle.RiemannianBundle`. A *hyperbolic splitting* of `f`
-over a set `Λ` mapped into itself by `f` (`TauCeti.HyperbolicSplitting`) consists of constants
-`C > 0` and `0 < λ < 1` and, at every `x ∈ Λ`, complementary subspaces `E^s_x` and `E^u_x` of
-`T_xM` carried by `Df_x` onto `E^s_(fx)` and `E^u_(fx)`, such that `|D(fⁿ)_x v| ≤ Cλⁿ|v|` on
-`E^s_x` and `|D(f⁻ⁿ)_x v| ≤ Cλⁿ|v|` on `E^u_x` for all `n ≥ 0`. The splitting is not required to
-be continuous in `x`.
+Let $`f` be a $`C^1` diffeomorphism of a manifold $`M` whose tangent spaces carry the norms of a
+Riemannian metric, registered through {name}`Bundle.RiemannianBundle`. A _hyperbolic splitting_ of
+$`f` over a set $`\Lambda` mapped into itself by $`f` ({forward}`TauCeti.HyperbolicSplitting`)
+consists of constants $`C > 0` and $`0 < \lambda < 1` and, at every $`x \in \Lambda`, complementary
+subspaces $`E^s_x` and $`E^u_x` of $`T_xM` carried by $`Df_x` onto $`E^s_{fx}` and $`E^u_{fx}`, such
+that $`|D(f^n)_x v| \le C\lambda^n|v|` on $`E^s_x` and $`|D(f^{-n})_x v| \le C\lambda^n|v|` on
+$`E^u_x` for all $`n \ge 0`. The splitting is not required to be continuous in $`x`.
 
-A compact set `Λ` with `f(Λ) = Λ` is a *hyperbolic set* of `f` (`TauCeti.IsHyperbolicSet`) when
-the metric varies continuously (`IsContinuousRiemannianBundle`) and `f` has a hyperbolic splitting
-over `Λ`, and `f` is *Anosov* (`TauCeti.IsAnosov`) when `M` is compact and is itself a hyperbolic
-set.
+A compact set $`\Lambda` with $`f(\Lambda) = \Lambda` is a _hyperbolic set_ of $`f`
+({forward}`TauCeti.IsHyperbolicSet`) when the metric varies continuously
+({name}`IsContinuousRiemannianBundle`) and $`f` has a hyperbolic splitting over $`\Lambda`, and $`f`
+is _Anosov_ ({forward}`TauCeti.IsAnosov`) when $`M` is compact and is itself a hyperbolic set.
 
 Continuity of the metric is part of the definition: for a discontinuous metric the estimates
 depend on the metric, and an irrational rotation of the torus would satisfy them. For continuous
@@ -32,28 +35,29 @@ metrics they do not depend on the metric, since any two are uniformly equivalent
 
 ## Main definitions
 
-* `TauCeti.HyperbolicSplitting I f Λ`: a hyperbolic splitting of `f` over `Λ`, with its
-  constants.
-* `TauCeti.IsHyperbolicSet I f Λ`: the metric is continuous and `Λ` is a compact hyperbolic set
-  of `f` with `f(Λ) = Λ`.
-* `TauCeti.IsAnosov I f`: `M` is compact and is a hyperbolic set of `f`.
+* {forward}`TauCeti.HyperbolicSplitting` applied to $`I`, $`f` and $`\Lambda`: a hyperbolic
+  splitting of $`f` over $`\Lambda`, with its constants.
+* {forward}`TauCeti.IsHyperbolicSet` applied to $`I`, $`f` and $`\Lambda`: the metric is
+  continuous and $`\Lambda` is a compact hyperbolic set of $`f` with $`f(\Lambda) = \Lambda`.
+* {forward}`TauCeti.IsAnosov` applied to $`I` and $`f`: $`M` is compact and is a hyperbolic set of
+  $`f`.
 
 ## Main results
 
-* `TauCeti.IsHyperbolicSet.subset`: a closed subset `Λ'` of a hyperbolic set with `f(Λ') = Λ'`
-  is hyperbolic. `TauCeti.HyperbolicSplitting.mono` restricts a splitting to such a subset with
-  the same constants.
-* `TauCeti.isHyperbolicSet_empty`: for a continuous metric, the empty set is a hyperbolic set of
-  every diffeomorphism.
-* `TauCeti.isHyperbolicSet_refl_iff`: if the model space is nontrivial and the metric
+* {forward}`TauCeti.IsHyperbolicSet.subset`: a closed subset $`\Lambda'` of a hyperbolic set with
+  $`f(\Lambda') = \Lambda'` is hyperbolic. {forward}`TauCeti.HyperbolicSplitting.mono` restricts a
+  splitting to such a subset with the same constants.
+* {forward}`TauCeti.isHyperbolicSet_empty`: for a continuous metric, the empty set is a hyperbolic
+  set of every diffeomorphism.
+* {forward}`TauCeti.isHyperbolicSet_refl_iff`: if the model space is nontrivial and the metric
   continuous, a set is hyperbolic for the identity exactly when it is empty, and
-  `TauCeti.not_isAnosov_refl`: the identity of a nonempty manifold of positive dimension is not
-  Anosov.
+  {forward}`TauCeti.not_isAnosov_refl`: the identity of a nonempty manifold of positive dimension is
+  not Anosov.
 
 ## References
 
-* S. Smale, *Differentiable dynamical systems*, Bull. Amer. Math. Soc. 73 (1967), Part I, §1.3.
-* A. Katok, B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems* (1995),
+* S. Smale, _Differentiable dynamical systems_, Bull. Amer. Math. Soc. 73 (1967), Part I, §1.3.
+* A. Katok, B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_ (1995),
   §6.4.
 -/
 
@@ -71,22 +75,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- A hyperbolic splitting of a `C¹` diffeomorphism `f` over a set `Λ` with `f(Λ) ⊆ Λ`: constants
-`C > 0` and `0 < λ < 1` and, at every `x ∈ Λ`, complementary subspaces `E^s_x`, `E^u_x` of
-`T_xM` with `Df_x(E^s_x) = E^s_(fx)` and `Df_x(E^u_x) = E^u_(fx)`, such that
-`|D(fⁿ)_x v| ≤ Cλⁿ|v|` for `v ∈ E^s_x` and `|D(f⁻ⁿ)_x v| ≤ Cλⁿ|v|` for `v ∈ E^u_x`, for all
-`n ≥ 0`. The norms are those of the Riemannian metric on the tangent bundle;
-`TauCeti.IsHyperbolicSet` adds the continuity of the metric. The subspaces are indexed by the
-points of `Λ` only. -/
+/-- A hyperbolic splitting of a $`C^1` diffeomorphism {lean}`f` over a set {lean}`Λ` with
+$`f(\Lambda) \subseteq \Lambda`: constants $`C > 0` and $`0 < \lambda < 1` and, at every
+$`x \in \Lambda`, complementary subspaces $`E^s_x`, $`E^u_x` of $`T_xM` with
+$`Df_x(E^s_x) = E^s_{fx}` and $`Df_x(E^u_x) = E^u_{fx}`, such that $`|D(f^n)_x v| \le C\lambda^n|v|`
+for $`v \in E^s_x` and $`|D(f^{-n})_x v| \le C\lambda^n|v|` for $`v \in E^u_x`, for all $`n \ge 0`.
+The norms are those of the Riemannian metric on the tangent bundle;
+{forward}`TauCeti.IsHyperbolicSet` adds the continuity of the metric. The subspaces are indexed by
+the points of {lean}`Λ` only. -/
 @[ext]
 structure HyperbolicSplitting (f : M ≃ₘ^1⟮I, I⟯ M) (Λ : Set M) where
-  /-- The multiplicative constant `C` of the hyperbolicity estimates. -/
+  /-- The multiplicative constant {forward (full := TauCeti.HyperbolicSplitting.C)}`C` of the
+  hyperbolicity estimates. -/
   C : ℝ
-  /-- The contraction rate `λ` of the hyperbolicity estimates. -/
+  /-- The contraction rate $`\lambda` of the hyperbolicity estimates. -/
   rate : ℝ
-  /-- The stable subspace `E^s_x` of `T_xM`. -/
+  /-- The stable subspace $`E^s_x` of $`T_xM`. -/
   stable : ∀ x : Λ, Submodule ℝ (TangentSpace I (x : M))
-  /-- The unstable subspace `E^u_x` of `T_xM`. -/
+  /-- The unstable subspace $`E^u_x` of $`T_xM`. -/
   unstable : ∀ x : Λ, Submodule ℝ (TangentSpace I (x : M))
   mapsTo : MapsTo f Λ Λ
   C_pos : 0 < C
@@ -102,23 +108,23 @@ structure HyperbolicSplitting (f : M ≃ₘ^1⟮I, I⟯ M) (Λ : Set M) where
   norm_unstable_le : ∀ x : Λ, ∀ n : ℕ, ∀ v ∈ unstable x,
     ‖mfderiv I I (⇑f.symm)^[n] x v‖ ≤ C * rate ^ n * ‖v‖
 
-/-- A compact set `Λ` with `f(Λ) = Λ` is a hyperbolic set of a `C¹` diffeomorphism `f`, for the
-norms of the Riemannian metric on the tangent bundle, when this metric varies continuously and
-`f` has a hyperbolic splitting over `Λ`. -/
+/-- A compact set {lean}`Λ` with $`f(\Lambda) = \Lambda` is a hyperbolic set of a $`C^1`
+diffeomorphism {lean}`f`, for the norms of the Riemannian metric on the tangent bundle, when this
+metric varies continuously and {lean}`f` has a hyperbolic splitting over {lean}`Λ`. -/
 def IsHyperbolicSet [IsManifold I 1 M] (f : M ≃ₘ^1⟮I, I⟯ M) (Λ : Set M) : Prop :=
   IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) ∧ IsCompact Λ ∧ ⇑f '' Λ = Λ ∧
     Nonempty (HyperbolicSplitting I f Λ)
 
-/-- A `C¹` diffeomorphism `f` is Anosov when `M` is compact and is itself a hyperbolic set of
-`f`. -/
+/-- A $`C^1` diffeomorphism {lean}`f` is Anosov when {lean}`M` is compact and is itself a hyperbolic
+set of {lean}`f`. -/
 def IsAnosov [IsManifold I 1 M] (f : M ≃ₘ^1⟮I, I⟯ M) : Prop :=
   CompactSpace M ∧ IsHyperbolicSet I f univ
 
 variable {I}
 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-/-- A family of subspaces of the tangent spaces at the points of a set `Λ` takes equal values at
-equal base points. -/
+/-- A family of subspaces of the tangent spaces at the points of a set {lean}`Λ` takes equal values
+at equal base points. -/
 theorem tangentSubspace_congr {Λ : Set M} (P : ∀ x : Λ, Submodule ℝ (TangentSpace I (x : M)))
     {x y : Λ} (h : (x : M) = y) : P x = P y := by
   obtain rfl : x = y := Subtype.ext h
@@ -128,27 +134,28 @@ namespace HyperbolicSplitting
 
 variable {f : M ≃ₘ^1⟮I, I⟯ M} {Λ Λ' : Set M}
 
-/-- The hyperbolicity bound `C λⁿ K` tends to zero as `n → ∞`. -/
+/-- The hyperbolicity bound $`C \lambda^n K` tends to zero as $`n \to \infty`. -/
 theorem tendsto_C_mul_rate_pow_mul (S : HyperbolicSplitting I f Λ) (K : ℝ) :
     Tendsto (fun n : ℕ ↦ S.C * S.rate ^ n * K) atTop (𝓝 0) := by
   simpa only [mul_zero, zero_mul] using
     ((tendsto_pow_atTop_nhds_zero_of_lt_one S.rate_pos.le S.rate_lt_one).const_mul S.C).mul_const K
 
-/-- For `K ≥ 0`, the hyperbolicity bound `C λⁿ K` is at most `C K`. -/
+/-- For $`K \ge 0`, the hyperbolicity bound $`C \lambda^n K` is at most $`C K`. -/
 theorem C_mul_rate_pow_mul_le (S : HyperbolicSplitting I f Λ) (n : ℕ) {K : ℝ} (hK : 0 ≤ K) :
     S.C * S.rate ^ n * K ≤ S.C * K :=
   mul_le_mul_of_nonneg_right
     (mul_le_of_le_one_right S.C_pos.le (pow_le_one₀ S.rate_pos.le S.rate_lt_one.le)) hK
 
-/-- For `K ≥ 0`, the hyperbolicity bound `C λⁿ K` is monotone in the constant and the rate. -/
+/-- For $`K \ge 0`, the hyperbolicity bound $`C \lambda^n K` is monotone in the constant and the
+rate. -/
 theorem C_mul_rate_pow_mul_le_of_le (S : HyperbolicSplitting I f Λ) {C r : ℝ} (hC : S.C ≤ C)
     (hr : S.rate ≤ r) (n : ℕ) {K : ℝ} (hK : 0 ≤ K) :
     S.C * S.rate ^ n * K ≤ C * r ^ n * K :=
   mul_le_mul_of_nonneg_right (mul_le_mul hC (pow_le_pow_left₀ S.rate_pos.le hr n)
     (pow_nonneg S.rate_pos.le n) (S.C_pos.le.trans hC)) hK
 
-/-- The restriction of a hyperbolic splitting over `Λ` to a subset `Λ'` mapped into itself by
-`f`, with the same subspaces and constants. -/
+/-- The restriction of a hyperbolic splitting over {lean}`Λ` to a subset {lean}`Λ'` mapped into
+itself by {lean}`f`, with the same subspaces and constants. -/
 @[expose, simps]
 def mono (S : HyperbolicSplitting I f Λ) (h : Λ' ⊆ Λ) (hf : MapsTo f Λ' Λ') :
     HyperbolicSplitting I f Λ' where
@@ -177,8 +184,8 @@ theorem unstable_congr (S : HyperbolicSplitting I f Λ) {x y : Λ} (h : (x : M) 
   tangentSubspace_congr S.unstable h
 
 variable (I f) in
-/-- The trivial hyperbolic splitting over the empty set, with zero subspaces, `C = 1` and
-`λ = 1 / 2`. -/
+/-- The trivial hyperbolic splitting over the empty set, with zero subspaces, $`C = 1` and
+$`\lambda = 1 / 2`. -/
 def empty : HyperbolicSplitting I f ∅ where
   C := 1
   rate := 1 / 2
@@ -203,8 +210,8 @@ theorem isHyperbolicSet_iff : IsHyperbolicSet I f Λ ↔
       ⇑f '' Λ = Λ ∧ Nonempty (HyperbolicSplitting I f Λ) :=
   Iff.rfl
 
-/-- A compact set `Λ` with `f(Λ) = Λ` carrying a hyperbolic splitting of `f` is a hyperbolic set
-of `f`, for a continuous Riemannian metric. -/
+/-- A compact set {lean}`Λ` with $`f(\Lambda) = \Lambda` carrying a hyperbolic splitting of
+{lean}`f` is a hyperbolic set of {lean}`f`, for a continuous Riemannian metric. -/
 theorem IsHyperbolicSet.mk [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (hcompact : IsCompact Λ) (himage : ⇑f '' Λ = Λ) (S : HyperbolicSplitting I f Λ) :
     IsHyperbolicSet I f Λ :=
@@ -220,7 +227,7 @@ theorem IsHyperbolicSet.isCompact (h : IsHyperbolicSet I f Λ) : IsCompact Λ :=
 theorem IsHyperbolicSet.image_eq (h : IsHyperbolicSet I f Λ) : ⇑f '' Λ = Λ :=
   h.2.2.1
 
-/-- A hyperbolic set is mapped into itself by `f⁻¹`. -/
+/-- A hyperbolic set is mapped into itself by $`f^{-1}`. -/
 theorem IsHyperbolicSet.mapsTo_symm (h : IsHyperbolicSet I f Λ) : MapsTo f.symm Λ Λ :=
   (f.image_eq_preimage_symm Λ ▸ h.image_eq).ge
 
@@ -228,8 +235,8 @@ theorem IsHyperbolicSet.nonempty_hyperbolicSplitting (h : IsHyperbolicSet I f Λ
     Nonempty (HyperbolicSplitting I f Λ) :=
   h.2.2.2
 
-/-- A closed subset `Λ'` of a hyperbolic set with `f(Λ') = Λ'` is hyperbolic. See
-`TauCeti.HyperbolicSplitting.mono` for the restriction of a splitting, which keeps its
+/-- A closed subset {lean}`Λ'` of a hyperbolic set with $`f(\Lambda') = \Lambda'` is hyperbolic. See
+{name}`TauCeti.HyperbolicSplitting.mono` for the restriction of a splitting, which keeps its
 constants. -/
 theorem IsHyperbolicSet.subset (h : IsHyperbolicSet I f Λ) (hcl : IsClosed Λ') (hsub : Λ' ⊆ Λ)
     (himage : ⇑f '' Λ' = Λ') : IsHyperbolicSet I f Λ' :=
@@ -240,7 +247,7 @@ theorem IsHyperbolicSet.subset (h : IsHyperbolicSet I f Λ) (hcl : IsClosed Λ')
 theorem isAnosov_iff : IsAnosov I f ↔ CompactSpace M ∧ IsHyperbolicSet I f univ :=
   Iff.rfl
 
-/-- A `C¹` diffeomorphism of a compact manifold for which the whole manifold is a hyperbolic set
+/-- A $`C^1` diffeomorphism of a compact manifold for which the whole manifold is a hyperbolic set
 is Anosov. -/
 theorem IsAnosov.mk [CompactSpace M] (h : IsHyperbolicSet I f univ) : IsAnosov I f :=
   ⟨inferInstance, h⟩
@@ -256,7 +263,7 @@ theorem IsAnosov.isContinuousRiemannianBundle (h : IsAnosov I f) :
   h.isHyperbolicSet.isContinuousRiemannianBundle
 
 variable (I f) in
-/-- For a continuous Riemannian metric, the empty set is a hyperbolic set of every `C¹`
+/-- For a continuous Riemannian metric, the empty set is a hyperbolic set of every $`C^1`
 diffeomorphism. -/
 @[simp]
 theorem isHyperbolicSet_empty [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] :

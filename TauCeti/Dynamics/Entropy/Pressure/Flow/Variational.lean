@@ -11,6 +11,8 @@ public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Basic
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.FlowAverage
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Pressure.Variational
 
+set_option doc.verso true
+
 /-!
 # The variational principle for continuous real flows
 
@@ -18,12 +20,12 @@ On a compact metric space the pressure of a continuous real flow is the supremum
 measure entropy plus the integral of the potential over all flow-invariant probabilities.
 
 The proof starts from the variational principle for the time-one map,
-`TauCeti.topologicalPressure_eq_iSup_measureEntropy_add_integral`, applied to the time-one
-potential. By `Flow.image_flowAverage_invariantProbabilities`, flow averaging maps the time-one
-invariant probabilities onto the flow-invariant probabilities. Averaging keeps the time-one
-entropy by `Flow.measureEntropy_flowAverage`, and converts the integral of the time-one
+{name}`TauCeti.topologicalPressure_eq_iSup_measureEntropy_add_integral`, applied to the time-one
+potential. By {name}`Flow.image_flowAverage_invariantProbabilities`, flow averaging maps the
+time-one invariant probabilities onto the flow-invariant probabilities. Averaging keeps the time-one
+entropy by {name}`Flow.measureEntropy_flowAverage`, and converts the integral of the time-one
 potential into the integral of the original potential by
-`Flow.integral_flowAverage_eq_integral_intervalIntegral`.
+{name}`Flow.integral_flowAverage_eq_integral_intervalIntegral`.
 -/
 
 public section

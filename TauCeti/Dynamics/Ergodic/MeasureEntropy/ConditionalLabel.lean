@@ -11,6 +11,8 @@ public import TauCeti.InformationTheory.ConditionalLabelEntropy.FiniteObservatio
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Future
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Congr
 
+set_option doc.verso true
+
 /-!
 # Entropy of increasing partitions
 

@@ -6,33 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.HyperbolicSet.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite unions of hyperbolic sets
 
-Let `S₁` and `S₂` be hyperbolic splittings of a `C¹` diffeomorphism `f` over sets `Λ₁` and `Λ₂`
-which `f` and `f⁻¹` map into themselves. By the characterisation of the stable and unstable
-subspaces through the growth of derivative orbits (`TauCeti.HyperbolicSplitting.stable_eq_at`,
-`TauCeti.HyperbolicSplitting.unstable_eq_at`), the two splittings agree on `Λ₁ ∩ Λ₂`, so they glue
-to a hyperbolic splitting over `Λ₁ ∪ Λ₂` with constant `max C₁ C₂` and rate `max λ₁ λ₂`
-(`TauCeti.HyperbolicSplitting.union`). Hence a finite union of hyperbolic sets is hyperbolic
-(`TauCeti.IsHyperbolicSet.union`, `TauCeti.IsHyperbolicSet.biUnion_finset`).
+Let $`S_1` and $`S_2` be hyperbolic splittings of a $`C^1` diffeomorphism $`f` over sets
+$`\Lambda_1` and $`\Lambda_2` which $`f` and $`f^{-1}` map into themselves. By the characterisation
+of the stable and unstable subspaces through the growth of derivative orbits
+({name}`TauCeti.HyperbolicSplitting.stable_eq_at`,
+{name}`TauCeti.HyperbolicSplitting.unstable_eq_at`), the two splittings agree on
+$`\Lambda_1 \cap \Lambda_2`, so they glue to a hyperbolic splitting over $`\Lambda_1 \cup \Lambda_2`
+with constant $`\max C_1 C_2` and rate $`\max \lambda_1 \lambda_2`
+({forward}`TauCeti.HyperbolicSplitting.union`). Hence a finite union of hyperbolic sets is
+hyperbolic ({forward}`TauCeti.IsHyperbolicSet.union`,
+{forward}`TauCeti.IsHyperbolicSet.biUnion_finset`).
 
 ## Main definitions
 
-* `TauCeti.HyperbolicSplitting.union`: the splitting over `Λ₁ ∪ Λ₂` glued from splittings over
-  `Λ₁` and `Λ₂`.
+* {forward}`TauCeti.HyperbolicSplitting.union`: the splitting over $`\Lambda_1 \cup \Lambda_2` glued
+  from splittings over $`\Lambda_1` and $`\Lambda_2`.
 
 ## Main results
 
-* `TauCeti.HyperbolicSplitting.stable_union_of_mem_left`, `stable_union_of_mem_right`, and their
-  unstable versions: the glued subspaces are those of either splitting.
-* `TauCeti.IsHyperbolicSet.union`: the union of two hyperbolic sets is hyperbolic.
-* `TauCeti.IsHyperbolicSet.biUnion_finset`: a finite union of hyperbolic sets is hyperbolic.
+* {forward}`TauCeti.HyperbolicSplitting.stable_union_of_mem_left`,
+  {forward (full := TauCeti.HyperbolicSplitting.stable_union_of_mem_right)}`stable_union_of_mem_right`,
+  and their unstable versions: the glued subspaces are those of either splitting.
+* {forward}`TauCeti.IsHyperbolicSet.union`: the union of two hyperbolic sets is hyperbolic.
+* {forward}`TauCeti.IsHyperbolicSet.biUnion_finset`: a finite union of hyperbolic sets is
+  hyperbolic.
 
 ## References
 
-* A. Katok, B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems* (1995),
+* A. Katok, B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_ (1995),
   §6.4.
 -/
 
@@ -57,10 +65,12 @@ variable (S₁ : HyperbolicSplitting I f Λ₁) (S₂ : HyperbolicSplitting I f 
   (h₁ : MapsTo f.symm Λ₁ Λ₁) (h₂ : MapsTo f.symm Λ₂ Λ₂)
 
 open Classical in
-/-- The splitting over `Λ₁ ∪ Λ₂` glued from hyperbolic splittings over `Λ₁` and `Λ₂`, both mapped
-into themselves by `f⁻¹`: the subspaces at `x` are those of `S₁` when `x ∈ Λ₁` and those of `S₂`
-otherwise, the constant is `max C₁ C₂` and the rate `max λ₁ λ₂`. The two splittings agree on
-`Λ₁ ∩ Λ₂` (`stable_union_of_mem_right`, `unstable_union_of_mem_right`). -/
+/-- The splitting over $`\Lambda_1 \cup \Lambda_2` glued from hyperbolic splittings over {lean}`Λ₁`
+and {lean}`Λ₂`, both mapped into themselves by $`f^{-1}`: the subspaces at $`x` are those of
+{lean}`S₁` when $`x \in \Lambda_1` and those of {lean}`S₂` otherwise, the constant is
+$`\max C_1 C_2` and the rate $`\max \lambda_1 \lambda_2`. The two splittings agree on
+$`\Lambda_1 \cap \Lambda_2` ({forward}`stable_union_of_mem_right`,
+{forward}`unstable_union_of_mem_right`). -/
 def union (h₁ : MapsTo f.symm Λ₁ Λ₁) (h₂ : MapsTo f.symm Λ₂ Λ₂) :
     HyperbolicSplitting I f (Λ₁ ∪ Λ₂) where
   C := max S₁.C S₂.C
@@ -118,26 +128,26 @@ theorem C_union : (S₁.union S₂ h₁ h₂).C = max S₁.C S₂.C := by
 theorem rate_union : (S₁.union S₂ h₁ h₂).rate = max S₁.rate S₂.rate := by
   unfold union; rfl
 
-/-- At a point of `Λ₁`, the glued stable subspace is that of `S₁`. -/
+/-- At a point of {lean}`Λ₁`, the glued stable subspace is that of {lean}`S₁`. -/
 @[simp]
 theorem stable_union_of_mem_left {x : M} (hx : x ∈ Λ₁) :
     (S₁.union S₂ h₁ h₂).stable ⟨x, Or.inl hx⟩ = S₁.stable ⟨x, hx⟩ :=
   dite_eq_left_of_eq_true (eq_true hx)
 
-/-- At a point of `Λ₂`, the glued stable subspace is that of `S₂`. -/
+/-- At a point of {lean}`Λ₂`, the glued stable subspace is that of {lean}`S₂`. -/
 theorem stable_union_of_mem_right {x : M} (hx : x ∈ Λ₂) :
     (S₁.union S₂ h₁ h₂).stable ⟨x, Or.inr hx⟩ = S₂.stable ⟨x, hx⟩ := by
   by_cases hx₁ : x ∈ Λ₁
   · exact (dite_eq_left_of_eq_true (eq_true hx₁)).trans (S₁.stable_eq_at S₂ hx₁ hx)
   · exact dite_eq_right_of_eq_false (eq_false hx₁)
 
-/-- At a point of `Λ₁`, the glued unstable subspace is that of `S₁`. -/
+/-- At a point of {lean}`Λ₁`, the glued unstable subspace is that of {lean}`S₁`. -/
 @[simp]
 theorem unstable_union_of_mem_left {x : M} (hx : x ∈ Λ₁) :
     (S₁.union S₂ h₁ h₂).unstable ⟨x, Or.inl hx⟩ = S₁.unstable ⟨x, hx⟩ :=
   dite_eq_left_of_eq_true (eq_true hx)
 
-/-- At a point of `Λ₂`, the glued unstable subspace is that of `S₂`. -/
+/-- At a point of {lean}`Λ₂`, the glued unstable subspace is that of {lean}`S₂`. -/
 theorem unstable_union_of_mem_right {x : M} (hx : x ∈ Λ₂) :
     (S₁.union S₂ h₁ h₂).unstable ⟨x, Or.inr hx⟩ = S₂.unstable ⟨x, hx⟩ := by
   by_cases hx₁ : x ∈ Λ₁
@@ -148,8 +158,10 @@ end HyperbolicSplitting
 
 variable [IsManifold I 1 M]
 
-/-- **The union of two hyperbolic sets is hyperbolic.** For explicit constants, see
-`TauCeti.HyperbolicSplitting.union` (`C_union`, `rate_union`). -/
+/-- *The union of two hyperbolic sets is hyperbolic.* For explicit constants, see
+{name}`TauCeti.HyperbolicSplitting.union`
+({name (full := TauCeti.HyperbolicSplitting.C_union)}`C_union`,
+{name (full := TauCeti.HyperbolicSplitting.rate_union)}`rate_union`). -/
 theorem IsHyperbolicSet.union (h₁ : IsHyperbolicSet I f Λ₁) (h₂ : IsHyperbolicSet I f Λ₂) :
     IsHyperbolicSet I f (Λ₁ ∪ Λ₂) :=
   have := h₁.isContinuousRiemannianBundle
@@ -157,7 +169,7 @@ theorem IsHyperbolicSet.union (h₁ : IsHyperbolicSet I f Λ₁) (h₂ : IsHyper
     (h₁.nonempty_hyperbolicSplitting.some.union h₂.nonempty_hyperbolicSplitting.some
       h₁.mapsTo_symm h₂.mapsTo_symm)
 
-/-- **A finite union of hyperbolic sets is hyperbolic**, for a continuous Riemannian metric. -/
+/-- *A finite union of hyperbolic sets is hyperbolic*, for a continuous Riemannian metric. -/
 theorem IsHyperbolicSet.biUnion_finset
     [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
     {ι : Type*} (s : Finset ι) {Λ : ι → Set M} (h : ∀ i ∈ s, IsHyperbolicSet I f (Λ i)) :

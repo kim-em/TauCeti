@@ -7,39 +7,43 @@ module
 
 public import TauCeti.Dynamics.Billiard.Continuous
 public import TauCeti.Dynamics.Billiard.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented-line coordinates of billiard states
 
-Let `χ` be an arclength parametrization of the boundary of a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable`) in an oriented Euclidean plane `E`, with period `L` and area
-form `ω`. An oriented line of `E` is represented by a pair `(e, c)` of a unit vector `e`, its
-direction, and a real number `c`: the line `{z | ω(e, z) = c}` oriented by `e`. Reversing the
-orientation sends `(e, c)` to `-(e, c) = (-e, -c)`, the same point set.
+Let $`\chi` be an arclength parametrization of the boundary of a strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable`) in an oriented Euclidean plane $`E`, with period $`L`
+and area form $`\omega`. An oriented line of $`E` is represented by a pair $`(e, c)` of a unit
+vector $`e`, its direction, and a real number $`c`: the line $`\{z \mid \omega(e, z) = c\}` oriented
+by $`e`. Reversing the orientation sends $`(e, c)` to $`-(e, c) = (-e, -c)`, the same point set.
 
-A collision state `(s, v)` of the strip `ℝ × (-1, 1)` determines the oriented line along which the
-ball leaves `χ(s)`:
+A collision state $`(s, v)` of the strip $`\mathbb{R} \times (-1, 1)` determines the oriented line
+along which the ball leaves $`\chi(s)`:
 
-`Λ(s, v) = (u, ω(u, χ(s)))`, where `u = outgoingDir s v`
+$`\Lambda(s, v) = (u, \omega(u, \chi(s)))`, where $`u = \operatorname{outgoingDir}(s, v)`
 
-(`TauCeti.StrictConvexBilliardTable.orientedLine`). It contains `χ(s)` and the next collision point
-`χ(t)` (`TauCeti.StrictConvexBilliardTable.areaForm_orientedLine_fst_apply_nextParam`), it is
-continuous (`TauCeti.StrictConvexBilliardTable.continuous_orientedLine`), and it is `L`-periodic in
-`s` (`TauCeti.StrictConvexBilliardTable.orientedLine_add_period`).
+({forward}`TauCeti.StrictConvexBilliardTable.orientedLine`). It contains $`\chi(s)` and the next
+collision point $`\chi(t)`
+({forward}`TauCeti.StrictConvexBilliardTable.areaForm_orientedLine_fst_apply_nextParam`), it is
+continuous ({forward}`TauCeti.StrictConvexBilliardTable.continuous_orientedLine`), and it is
+$`L`-periodic in $`s` ({forward}`TauCeti.StrictConvexBilliardTable.orientedLine_add_period`).
 
-* **Injectivity.** Two states of the strip have the same oriented line exactly when they have the
-  same base point `χ(s)` and the same tangential component
-  (`TauCeti.StrictConvexBilliardTable.orientedLine_eq_orientedLine_iff`). A second state on the
-  same oriented line would have its base point on the chord from `χ(s)`, so at the next collision
-  point `χ(t)`, where the direction points out of the table, while every outgoing direction points
-  into it.
-* **Time reversal reverses the line.** With `ι(s, v) = (s, -v)` and the next-collision map `B`,
-  `Λ ∘ ι ∘ B = -Λ` on the strip
-  (`TauCeti.StrictConvexBilliardTable.orientedLine_nextParam_neg_nextTangential`): the reversed
-  state at the next collision point leaves along `-u` from a point of the same line.
+* *Injectivity.* Two states of the strip have the same oriented line exactly when they have the same
+  base point $`\chi(s)` and the same tangential component
+  ({forward}`TauCeti.StrictConvexBilliardTable.orientedLine_eq_orientedLine_iff`). A second state on
+  the same oriented line would have its base point on the chord from $`\chi(s)`, so at the next
+  collision point $`\chi(t)`, where the direction points out of the table, while every outgoing
+  direction points into it.
+* *Time reversal reverses the line.* With $`\iota(s, v) = (s, -v)` and the next-collision map $`B`,
+  $`\Lambda \circ \iota \circ B = -\Lambda` on the strip
+  ({forward}`TauCeti.StrictConvexBilliardTable.orientedLine_nextParam_neg_nextTangential`): the
+  reversed state at the next collision point leaves along $`-u` from a point of the same line.
 
-That `Λ` is a homeomorphism from the space of collision states onto the open set of oriented lines
-meeting the interior of the table is not proved here.
+That $`\Lambda` is a homeomorphism from the space of collision states onto the open set of oriented
+lines meeting the interior of the table is not proved here.
 
 ## References
 
@@ -61,9 +65,10 @@ namespace StrictConvexBilliardTable
 
 variable {o : Orientation ℝ E (Fin 2)} (χ : StrictConvexBilliardTable o)
 
-/-- The **oriented line** of a collision state `(s, v)`: the pair `(u, ω(u, χ(s)))` of the
-outgoing direction `u` and the value of the area form `ω(u, ·)` on the line, which represents the
-line `{z | ω(u, z) = ω(u, χ(s))}` through `χ(s)` oriented by `u`. -/
+/-- The *oriented line* of a collision state $`(s, v)`: the pair $`(u, \omega(u, \chi(s)))` of the
+outgoing direction $`u` and the value of the area form $`\omega(u, \cdot)` on the line, which
+represents the line $`\{z \mid \omega(u, z) = \omega(u, \chi(s))\}` through $`\chi(s)` oriented by
+$`u`. -/
 def orientedLine (s v : ℝ) : E × ℝ :=
   (χ.outgoingDir s v, o.areaForm (χ.outgoingDir s v) (χ s))
 
@@ -97,9 +102,9 @@ theorem orientedLine_add_period (s v : ℝ) :
     χ.orientedLine (s + χ.period) v = χ.orientedLine s v := by
   rw [orientedLine_def, orientedLine_def, χ.outgoingDir_add_period, χ.periodic]
 
-/-- **Time reversal reverses the oriented line**: the state `(t, -w)` at the next collision point
-with reversed tangential component has the oriented line of `(s, v)` with the reverse orientation,
-`Λ(ι(B(s, v))) = -Λ(s, v)`. -/
+/-- *Time reversal reverses the oriented line*: the state $`(t, -w)` at the next collision point
+with reversed tangential component has the oriented line of $`(s, v)` with the reverse orientation,
+$`\Lambda(\iota(B(s, v))) = -\Lambda(s, v)`. -/
 theorem orientedLine_nextParam_neg_nextTangential {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.orientedLine (χ.nextParam s v) (-χ.nextTangential s v) = -χ.orientedLine s v := by
   have h := χ.areaForm_orientedLine_fst_apply_nextParam (s := s) hv
@@ -113,11 +118,11 @@ theorem orientedLine_eq_orientedLine_of_apply_eq {s s' : ℝ} (h : χ s = χ s')
     χ.orientedLine s v = χ.orientedLine s' v := by
   rw [orientedLine_def, orientedLine_def, χ.outgoingDir_eq_outgoingDir_of_apply_eq h, h]
 
-/-- **The oriented line determines the state.** A state `(s, v)` of the strip and any state
-`(s', v')` have the same oriented line exactly when they have the same base point and the same
-tangential component. Only `v` needs to lie in `(-1, 1)`: for `v' = ±1` the direction is tangent
-at `χ(s')`, and for `|v'| > 1` it is not a unit vector, so such a state never shares the line of
-`(s, v)`. -/
+/-- *The oriented line determines the state.* A state $`(s, v)` of the strip and any state
+$`(s', v')` have the same oriented line exactly when they have the same base point and the same
+tangential component. Only {lean}`v` needs to lie in $`(-1, 1)`: for $`v' = \pm1` the direction is
+tangent at $`\chi(s')`, and for $`|v'| > 1` it is not a unit vector, so such a state never shares
+the line of $`(s, v)`. -/
 theorem orientedLine_eq_orientedLine_iff {s v s' v' : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.orientedLine s v = χ.orientedLine s' v' ↔ χ s = χ s' ∧ v = v' := by
   refine ⟨fun h ↦ ?_, fun ⟨hs, hvv⟩ ↦ ?_⟩

@@ -7,38 +7,45 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.NetEntropy
 import TauCeti.Data.EReal.Quantale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological entropy of products
 
-For maps `S : X → X` and `T : Y → Y` of uniform spaces and subsets `F : Set X`, `G : Set Y` with
-`MapsTo T G G`, the product map `Prod.map S T` has topological entropy
-`coverEntropy S F + coverEntropy T G` on `F ×ˢ G` (`TauCeti.coverEntropy_prodMap`); in particular
-`h(S × T) = h(S) + h(T)` on the whole space (`TauCeti.coverEntropy_prodMap_univ`). No continuity
-or compactness is needed.
+For maps $`S : X \to X` and $`T : Y \to Y` of uniform spaces and subsets $`F \subseteq X`,
+$`G \subseteq Y` with {forward_lean}`Set.MapsTo T G G`, the product map {forward_lean}`Prod.map S T`
+has topological entropy $`\operatorname{coverEntropy}(S, F) + \operatorname{coverEntropy}(T, G)` on
+{forward_lean}`F ×ˢ G` ({forward}`TauCeti.coverEntropy_prodMap`); in particular
+$`h(S \times T) = h(S) + h(T)` on the whole space ({forward}`TauCeti.coverEntropy_prodMap_univ`). No
+continuity or compactness is needed.
 
-The product entourages `entourageProd U V` form a basis of the product uniformity, and two points
-are `entourageProd U V`-close for `n` steps of `Prod.map S T` exactly when their coordinates are
-`U`-close for `n` steps of `S` and `V`-close for `n` steps of `T`
-(`TauCeti.dynEntourage_prodMap`). Products of dynamical covers are dynamical covers, which bounds
-the minimal cardinality of a dynamical cover of the product by the product of the minimal
-cardinalities for the factors (`TauCeti.coverMincard_prodMap_le`); products of dynamical nets are
-dynamical nets, which bounds the maximal cardinality of a dynamical net of the product below
-(`TauCeti.netMaxcard_mul_le_netMaxcard_prodMap`). The upper bound for the exponential growth rate
-of a product is the sum of the upper rates, and the lower bound is the sum of an upper and a lower
-rate; Mathlib's `coverEntropyInf_eq_coverEntropy` shows that the lower and upper entropies of `T`
-on an invariant set agree, so the bounds meet.
+The product entourages {forward_lean}`entourageProd U V` form a basis of the product uniformity, and
+two points are {forward_lean}`entourageProd U V`-close for $`n` steps of
+{forward_lean}`Prod.map S T` exactly when their coordinates are $`U`-close for $`n` steps of $`S`
+and $`V`-close for $`n` steps of $`T` ({forward}`TauCeti.dynEntourage_prodMap`). Products of
+dynamical covers are dynamical covers, which bounds the minimal cardinality of a dynamical cover of
+the product by the product of the minimal cardinalities for the factors
+({forward}`TauCeti.coverMincard_prodMap_le`); products of dynamical nets are dynamical nets, which
+bounds the maximal cardinality of a dynamical net of the product below
+({forward}`TauCeti.netMaxcard_mul_le_netMaxcard_prodMap`). The upper bound for the exponential
+growth rate of a product is the sum of the upper rates, and the lower bound is the sum of an upper
+and a lower rate; Mathlib's
+{name (full := Dynamics.coverEntropyInf_eq_coverEntropy)}`coverEntropyInf_eq_coverEntropy` shows
+that the lower and upper entropies of $`T` on an invariant set agree, so the bounds meet.
 
 ## Main results
 
-* `TauCeti.dynEntourage_prodMap`: dynamical entourages of a product.
-* `TauCeti.coverEntropy_prodMap_le`: `h(S × T) ≤ h(S) + h(T)`.
-* `TauCeti.le_coverEntropy_prodMap`: `h(S) + h(T) ≤ h(S × T)`.
-* `TauCeti.coverEntropy_prodMap`, `TauCeti.coverEntropy_prodMap_univ`: `h(S × T) = h(S) + h(T)`.
+* {forward}`TauCeti.dynEntourage_prodMap`: dynamical entourages of a product.
+* {forward}`TauCeti.coverEntropy_prodMap_le`: $`h(S \times T) \le h(S) + h(T)`.
+* {forward}`TauCeti.le_coverEntropy_prodMap`: $`h(S) + h(T) \le h(S \times T)`.
+* {forward}`TauCeti.coverEntropy_prodMap`, {forward}`TauCeti.coverEntropy_prodMap_univ`:
+  $`h(S \times T) = h(S) + h(T)`.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Theorem 7.10(iv). The upper bound follows the product of spanning sets and the lower bound
   the product of separated sets.
 -/
@@ -52,9 +59,9 @@ open scoped Uniformity ENNReal
 
 variable {X Y : Type*} {S : X → X} {T : Y → Y}
 
-/-- Two points are `entourageProd U V`-close for `n` steps of `Prod.map S T` exactly when their
-first coordinates are `U`-close for `n` steps of `S` and their second coordinates are `V`-close for
-`n` steps of `T`. -/
+/-- Two points are {lean}`entourageProd U V`-close for {lean}`n` steps of {lean}`Prod.map S T`
+exactly when their first coordinates are {lean}`U`-close for {lean}`n` steps of {lean}`S` and their
+second coordinates are {lean}`V`-close for {lean}`n` steps of {lean}`T`. -/
 @[simp]
 theorem dynEntourage_prodMap (S : X → X) (T : Y → Y) (U : SetRel X X) (V : SetRel Y Y) (n : ℕ) :
     dynEntourage (Prod.map S T) (entourageProd U V) n =
@@ -64,8 +71,8 @@ theorem dynEntourage_prodMap (S : X → X) (T : Y → Y) (U : SetRel X X) (V : S
   exact ⟨fun h ↦ ⟨fun k hk ↦ (h k hk).1, fun k hk ↦ (h k hk).2⟩,
     fun h k hk ↦ ⟨h.1 k hk, h.2 k hk⟩⟩
 
-/-- The product of a dynamical cover of `F` and a dynamical cover of `G` is a dynamical cover of
-`F ×ˢ G` for the product map and the product entourage. -/
+/-- The product of a dynamical cover of {lean}`F` and a dynamical cover of {lean}`G` is a dynamical
+cover of {lean}`F ×ˢ G` for the product map and the product entourage. -/
 theorem _root_.Dynamics.IsDynCoverOf.prodMap {F : Set X} {G : Set Y} {U : SetRel X X}
     {V : SetRel Y Y} {n : ℕ} {s : Set X} {t : Set Y}
     (hs : IsDynCoverOf S F U n s) (ht : IsDynCoverOf T G V n t) :
@@ -77,8 +84,8 @@ theorem _root_.Dynamics.IsDynCoverOf.prodMap {F : Set X} {G : Set Y} {U : SetRel
   rw [dynEntourage_prodMap]
   exact mem_entourageProd.mpr ⟨hxx', hyy'⟩
 
-/-- The product of a dynamical net in `F` and a dynamical net in `G` is a dynamical net in
-`F ×ˢ G` for the product map and the product entourage. -/
+/-- The product of a dynamical net in {lean}`F` and a dynamical net in {lean}`G` is a dynamical net
+in {lean}`F ×ˢ G` for the product map and the product entourage. -/
 theorem _root_.Dynamics.IsDynNetIn.prodMap {F : Set X} {G : Set Y} {U : SetRel X X}
     {V : SetRel Y Y} {n : ℕ} {s : Set X} {t : Set Y}
     (hs : IsDynNetIn S F U n s) (ht : IsDynNetIn T G V n t) :
@@ -90,9 +97,9 @@ theorem _root_.Dynamics.IsDynNetIn.prodMap {F : Set X} {G : Set Y} {U : SetRel X
   · have h' : p.2 ≠ q.2 := fun h' ↦ hpq (Prod.ext h h')
     exact disjoint_prod.mpr (.inr (ht.2 hp.2 hq.2 h'))
 
-/-- The minimal cardinality of a dynamical cover of `F ×ˢ G` for a product map and a product
-entourage is at most the product of the minimal cardinalities of dynamical covers of `F` and `G`
-for the factors. -/
+/-- The minimal cardinality of a dynamical cover of {lean}`F ×ˢ G` for a product map and a product
+entourage is at most the product of the minimal cardinalities of dynamical covers of {lean}`F` and
+{lean}`G` for the factors. -/
 theorem coverMincard_prodMap_le (S : X → X) (T : Y → Y) (F : Set X) (G : Set Y)
     (U : SetRel X X) (V : SetRel Y Y) (n : ℕ) :
     coverMincard (Prod.map S T) (F ×ˢ G) (entourageProd U V) n ≤
@@ -119,9 +126,9 @@ theorem coverMincard_prodMap_le (S : X → X) (T : Y → Y) (F : Set X) (G : Set
       refine hst.coverMincard_le_card.trans ?_
       rw [Finset.card_product, ← hs_card, ← ht_card, Nat.cast_mul]
 
-/-- The product of the maximal cardinalities of dynamical nets in `F` and in `G` for the factors is
-at most the maximal cardinality of a dynamical net in `F ×ˢ G` for the product map and the product
-entourage. -/
+/-- The product of the maximal cardinalities of dynamical nets in {lean}`F` and in {lean}`G` for the
+factors is at most the maximal cardinality of a dynamical net in {lean}`F ×ˢ G` for the product map
+and the product entourage. -/
 theorem netMaxcard_mul_le_netMaxcard_prodMap (S : X → X) (T : Y → Y) (F : Set X) (G : Set Y)
     (U : SetRel X X) (V : SetRel Y Y) (n : ℕ) :
     netMaxcard S F U n * netMaxcard T G V n ≤
@@ -145,8 +152,8 @@ theorem netMaxcard_mul_le_netMaxcard_prodMap (S : X → X) (T : Y → Y) (F : Se
 
 variable [UniformSpace X] [UniformSpace Y]
 
-/-- The topological entropy of a product map on `F ×ˢ G` is at most the sum of the entropies of the
-factors on `F` and on `G`. -/
+/-- The topological entropy of a product map on {lean}`F ×ˢ G` is at most the sum of the entropies
+of the factors on {lean}`F` and on {lean}`G`. -/
 theorem coverEntropy_prodMap_le (S : X → X) (T : Y → Y) (F : Set X) (G : Set Y) :
     coverEntropy (Prod.map S T) (F ×ˢ G) ≤ coverEntropy S F + coverEntropy T G := by
   rcases F.eq_empty_or_nonempty with rfl | hF
@@ -172,8 +179,9 @@ theorem coverEntropy_prodMap_le (S : X → X) (T : Y → Y) (F : Set X) (G : Set
         add_le_add (coverEntropyEntourage_le_coverEntropy S F hU)
           (coverEntropyEntourage_le_coverEntropy T G hV)
 
-/-- If `T` maps `G` into itself, the sum of the topological entropies of `S` on `F` and of `T` on
-`G` is at most the entropy of the product map on `F ×ˢ G`. -/
+/-- If {lean}`T` maps {lean}`G` into itself, the sum of the topological entropies of {lean}`S` on
+{lean}`F` and of {lean}`T` on {lean}`G` is at most the entropy of the product map on {lean}`F ×ˢ G`.
+-/
 theorem le_coverEntropy_prodMap (S : X → X) {T : Y → Y} (F : Set X) {G : Set Y}
     (hG : MapsTo T G G) :
     coverEntropy S F + coverEntropy T G ≤ coverEntropy (Prod.map S T) (F ×ˢ G) := by
@@ -190,15 +198,15 @@ theorem le_coverEntropy_prodMap (S : X → X) {T : Y → Y} (F : Set X) {G : Set
   simp only [Pi.mul_apply, ← ENat.toENNReal_mul]
   exact ENat.toENNReal_mono (netMaxcard_mul_le_netMaxcard_prodMap S T F G U V n)
 
-/-- **Product formula for topological entropy.** If `T` maps `G` into itself, the topological
-entropy of the product map on `F ×ˢ G` is the sum of the entropies of `S` on `F` and of `T` on
-`G`. -/
+/-- *Product formula for topological entropy.* If {lean}`T` maps {lean}`G` into itself, the
+topological entropy of the product map on {lean}`F ×ˢ G` is the sum of the entropies of {lean}`S` on
+{lean}`F` and of {lean}`T` on {lean}`G`. -/
 theorem coverEntropy_prodMap (S : X → X) {T : Y → Y} (F : Set X) {G : Set Y}
     (hG : MapsTo T G G) :
     coverEntropy (Prod.map S T) (F ×ˢ G) = coverEntropy S F + coverEntropy T G :=
   (coverEntropy_prodMap_le S T F G).antisymm (le_coverEntropy_prodMap S F hG)
 
-/-- **Product formula for topological entropy** on the whole space: the topological entropy of the
+/-- *Product formula for topological entropy* on the whole space: the topological entropy of the
 product of two maps of uniform spaces is the sum of their entropies. -/
 theorem coverEntropy_prodMap_univ (S : X → X) (T : Y → Y) :
     coverEntropy (Prod.map S T) univ = coverEntropy S univ + coverEntropy T univ := by

@@ -11,56 +11,70 @@ public import Mathlib.Data.Set.Card
 import Mathlib.Topology.Algebra.Order.Floor
 import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unfolding billiard trajectories in a wedge
 
-Let `α > 0` (the corners of billiard tables have `α < 2π`). The wedge of angle `α` is the closed
-sector `W_α` of `ℂ` with vertex `0` between the rays through `1` and `exp(iα)`. A billiard
-trajectory in `W_α` is unfolded into a straight line of the plane: cut the plane, viewed through a
-continuous choice of polar angle `θ ∈ ℝ`, into the sectors `S_k = {kα ≤ θ ≤ (k+1)α}`, `k ∈ ℤ`, and
-fold `S_k` onto `W_α` by the isometry `sectorFold α k`, the rotation by `-kα` for even `k` and the
-reflection `σ` in the line at angle `(k+1)α/2` for odd `k`. Consecutive folds agree on the common
-ray of their sectors, and `sectorFold α (k + 1)` is `sectorFold α k` followed by the reflection in a
-side of the wedge (`sectorFold_succ`). So a straight line `t ↦ p + t·u` with `p = |p| exp(iψ)`,
-folded sector by sector, moves continuously and in a straight line inside the wedge, and its
-direction changes by the side reflection exactly when the line crosses one of the rays `θ = kα`: it
-is the billiard trajectory with initial state `(p, u)`. The real angle `ψ`, rather than `p` alone,
-fixes the lift of the polar angle and hence the indexing of the sectors; the trajectory starts at
-`p` when `ψ ∈ [0, α)`.
+Let $`\alpha > 0` (the corners of billiard tables have $`\alpha < 2\pi`). The wedge of angle
+$`\alpha` is the closed sector $`W_{\alpha}` of $`\mathbb{C}` with vertex $`0` between the rays
+through $`1` and $`\exp(i\alpha)`. A billiard trajectory in $`W_{\alpha}` is unfolded into a
+straight line of the plane: cut the plane, viewed through a continuous choice of polar angle
+$`\theta \in \mathbb{R}`, into the sectors $`S_k = \{k\alpha \le \theta \le (k+1)\alpha\}`,
+$`k \in \mathbb{Z}`, and fold $`S_k` onto $`W_{\alpha}` by the isometry
+{forward_lean (ns := TauCeti.Billiard)}`sectorFold α k`, the rotation by $`-k\alpha` for even $`k`
+and the reflection $`\sigma` in the line at angle $`(k+1)\alpha/2` for odd $`k`. Consecutive folds
+agree on the common ray of their sectors, and
+{forward_lean (ns := TauCeti.Billiard)}`sectorFold α (k + 1)` is
+{forward_lean (ns := TauCeti.Billiard)}`sectorFold α k` followed by the reflection in a side of the
+wedge ({forward (full := TauCeti.Billiard.sectorFold_succ)}`sectorFold_succ`). So a straight line
+$`t \mapsto p + t\cdot u` with $`p = |p| \exp(i\psi)`, folded sector by sector, moves continuously
+and in a straight line inside the wedge, and its direction changes by the side reflection exactly
+when the line crosses one of the rays $`\theta = k\alpha`: it is the billiard trajectory with
+initial state $`(p, u)`. The real angle $`\psi`, rather than $`p` alone, fixes the lift of the polar
+angle and hence the indexing of the sectors; the trajectory starts at $`p` when
+$`\psi \in [0, \alpha)`.
 
-A line avoiding the vertex sees it under a total angle `π`: along the line, the polar angle stays in
-an open interval of length `π` and takes each value at most once. Hence the line crosses at most
-`⌈π/α⌉` of the rays `θ = kα`, and the billiard trajectory of a state whose line avoids the vertex
-makes at most `⌈π/α⌉` reflections (the corner bound). For `α = π/2` and `α = 2π/3` this is `2`,
-and for the reflex angle `α = 3π/2` it is `1`.
+A line avoiding the vertex sees it under a total angle $`\pi`: along the line, the polar angle stays
+in an open interval of length $`\pi` and takes each value at most once. Hence the line crosses at
+most $`\lceil\pi/\alpha\rceil` of the rays $`\theta = k\alpha`, and the billiard trajectory of a
+state whose line avoids the vertex makes at most $`\lceil\pi/\alpha\rceil` reflections (the corner
+bound). For $`\alpha = \pi/2` and $`\alpha = 2\pi/3` this is $`2`, and for the reflex angle
+$`\alpha = 3\pi/2` it is $`1`.
 
 ## Main definitions
 
-* `TauCeti.Billiard.wedge α`: the closed wedge of angle `α`.
-* `TauCeti.Billiard.sectorFold α k`: the isometry folding the `k`-th sector onto the wedge.
-* `TauCeti.Billiard.unfoldedAngle ψ p u t`: the polar angle of `p + t·u` equal to `ψ` at `t = 0`,
-  continuous when `ψ` is a polar angle of `p` and the line avoids the vertex.
-* `TauCeti.Billiard.wedgeTrajectory α ψ p u t` and `TauCeti.Billiard.wedgeDirection α ψ p u t`:
-  the position and direction at time `t` of the billiard trajectory in the wedge, by unfolding.
-* `TauCeti.Billiard.wedgeReflectionTimes α ψ p u`: the times at which the trajectory reflects.
+* {forward_lean}`TauCeti.Billiard.wedge α`: the closed wedge of angle $`\alpha`.
+* {forward_lean}`TauCeti.Billiard.sectorFold α k`: the isometry folding the $`k`-th sector onto the
+  wedge.
+* {forward_lean}`TauCeti.Billiard.unfoldedAngle ψ p u t`: the polar angle of $`p + t\cdot u` equal
+  to $`\psi` at $`t = 0`, continuous when $`\psi` is a polar angle of $`p` and the line avoids the
+  vertex.
+* {forward_lean}`TauCeti.Billiard.wedgeTrajectory α ψ p u t` and
+  {forward_lean}`TauCeti.Billiard.wedgeDirection α ψ p u t`: the position and direction at time $`t`
+  of the billiard trajectory in the wedge, by unfolding.
+* {forward_lean}`TauCeti.Billiard.wedgeReflectionTimes α ψ p u`: the times at which the trajectory
+  reflects.
 
 ## Main results
 
-* `TauCeti.Billiard.sectorFold_succ`: consecutive folds differ by a side reflection.
-* `TauCeti.Billiard.wedgeTrajectory_mem_wedge`: the folded trajectory stays in the wedge.
-* `TauCeti.Billiard.continuous_wedgeTrajectory`: the folded trajectory is continuous.
-* `TauCeti.Billiard.wedgeSector_eq_of_disjoint` and `TauCeti.Billiard.wedgeTrajectory_eq_add_smul`:
-  between reflections it moves in a straight line at unit speed with constant direction.
-* `TauCeti.Billiard.wedgeSector_eq_add_one_or_eq_sub_one` and
-  `TauCeti.Billiard.wedgeDirection_eq_directionReflection`: across a reflection time the sector
-  changes by one and the direction is reflected in a side (the reflection law).
-* `TauCeti.Billiard.encard_wedgeReflectionTimes_le`: the corner bound, at most `⌈π/α⌉`
-  reflections.
+* {forward}`TauCeti.Billiard.sectorFold_succ`: consecutive folds differ by a side reflection.
+* {forward}`TauCeti.Billiard.wedgeTrajectory_mem_wedge`: the folded trajectory stays in the wedge.
+* {forward}`TauCeti.Billiard.continuous_wedgeTrajectory`: the folded trajectory is continuous.
+* {forward}`TauCeti.Billiard.wedgeSector_eq_of_disjoint` and
+  {forward}`TauCeti.Billiard.wedgeTrajectory_eq_add_smul`: between reflections it moves in a
+  straight line at unit speed with constant direction.
+* {forward}`TauCeti.Billiard.wedgeSector_eq_add_one_or_eq_sub_one` and
+  {forward}`TauCeti.Billiard.wedgeDirection_eq_directionReflection`: across a reflection time the
+  sector changes by one and the direction is reflected in a side (the reflection law).
+* {forward}`TauCeti.Billiard.encard_wedgeReflectionTimes_le`: the corner bound, at most
+  $`\lceil\pi/\alpha\rceil` reflections.
 
 ## References
 
-* S. Tabachnikov, *Geometry and Billiards*, Chapter 7.
+* S. Tabachnikov, _Geometry and Billiards_, Chapter 7.
 -/
 
 public section
@@ -73,8 +87,9 @@ namespace TauCeti.Billiard
 
 /-! ### The wedge and its folds -/
 
-/-- **The wedge of angle `α`.** The closed sector of `ℂ` with vertex `0` between the rays through
-`1` and `exp(iα)`, the points `r · exp(iψ)` with `r ≥ 0` and `0 ≤ ψ ≤ α`. -/
+/-- *The wedge of angle {lean}`α`.* The closed sector of $`\mathbb{C}` with vertex $`0` between the
+rays through $`1` and $`\exp(i\alpha)`, the points $`r \cdot \exp(i\psi)` with $`r \ge 0` and
+$`0 \le \psi \le \alpha`. -/
 def wedge (α : ℝ) : Set ℂ :=
   {z | ∃ r : ℝ, 0 ≤ r ∧ ∃ ψ ∈ Icc 0 α, z = r * exp (ψ * I)}
 
@@ -82,19 +97,20 @@ theorem mem_wedge_iff {α : ℝ} {z : ℂ} :
     z ∈ wedge α ↔ ∃ r : ℝ, 0 ≤ r ∧ ∃ ψ ∈ Icc 0 α, z = r * exp (ψ * I) :=
   Iff.rfl
 
-/-- **The fold of the `k`-th sector.** The linear isometry carrying the sector
-`{kα ≤ θ ≤ (k+1)α}` onto the wedge: the rotation by `-kα` for even `k`, and the reflection in the
-line at angle `(k+1)α/2` for odd `k`. -/
+/-- *The fold of the {lean}`k`-th sector.* The linear isometry carrying the sector
+$`\{k\alpha \le \theta \le (k+1)\alpha\}` onto the wedge: the rotation by $`-k\alpha` for even
+{lean}`k`, and the reflection in the line at angle $`(k+1)\alpha/2` for odd {lean}`k`. -/
 def sectorFold (α : ℝ) (k : ℤ) : ℂ ≃ₗᵢ[ℝ] ℂ :=
   if Even k then rotation (Circle.exp (-(k * α))) else sideReflection (Circle.exp ((k + 1) * α / 2))
 
-/-- The polar angle of the image of `exp(iθ)` under `sectorFold α k`: `θ - kα` for even `k` and
-`(k+1)α - θ` for odd `k`. -/
+/-- The polar angle of the image of $`\exp(i\theta)` under {lean}`sectorFold α k`:
+$`\theta - k\alpha` for even {lean}`k` and $`(k+1)\alpha - \theta` for odd {lean}`k`. -/
 def foldAngle (α : ℝ) (k : ℤ) (θ : ℝ) : ℝ :=
   if Even k then θ - k * α else (k + 1) * α - θ
 
-/-- The side of the wedge reflected in when the unfolded line passes from the `k`-th to the
-`(k+1)`-st sector: the side through `exp(iα)` for even `k` and the side through `1` for odd `k`. -/
+/-- The side of the wedge reflected in when the unfolded line passes from the {lean}`k`-th to the
+$`(k+1)`-st sector: the side through $`\exp(i\alpha)` for even {lean}`k` and the side through $`1`
+for odd {lean}`k`. -/
 def wedgeSide (α : ℝ) (k : ℤ) : Circle :=
   if Even k then Circle.exp α else 1
 
@@ -137,7 +153,7 @@ theorem foldAngle_mem_Icc {α : ℝ} {k : ℤ} {θ : ℝ} (hθ : θ ∈ Icc (k *
   unfold foldAngle
   split_ifs <;> constructor <;> linarith [hθ.1, hθ.2]
 
-/-- The fold of the `k`-th sector maps it into the wedge. -/
+/-- The fold of the {lean}`k`-th sector maps it into the wedge. -/
 theorem sectorFold_mem_wedge {α : ℝ} {k : ℤ} {r θ : ℝ} (hr : 0 ≤ r)
     (hθ : θ ∈ Icc (k * α) ((k + 1) * α)) : sectorFold α k (r * exp (θ * I)) ∈ wedge α :=
   ⟨r, hr, foldAngle α k θ, foldAngle_mem_Icc hθ, sectorFold_ofReal_mul_exp α k r θ⟩
@@ -147,7 +163,7 @@ theorem sectorFold_zero (α : ℝ) : sectorFold α 0 = LinearIsometryEquiv.refl 
   ext z
   simp [sectorFold]
 
-/-- The fold angles of consecutive sectors agree on their common ray `θ = (k+1)α`. -/
+/-- The fold angles of consecutive sectors agree on their common ray $`\theta = (k+1)\alpha`. -/
 theorem foldAngle_succ_add_one_mul (α : ℝ) (k : ℤ) :
     foldAngle α (k + 1) ((k + 1) * α) = foldAngle α k ((k + 1) * α) := by
   rcases Int.even_or_odd k with hk | hk
@@ -158,15 +174,15 @@ theorem foldAngle_succ_add_one_mul (α : ℝ) (k : ℤ) :
     push_cast
     ring
 
-/-- Consecutive folds agree on the common ray `θ = (k+1)α` of their sectors. -/
+/-- Consecutive folds agree on the common ray $`\theta = (k+1)\alpha` of their sectors. -/
 theorem sectorFold_succ_ofReal_mul_exp (α : ℝ) (k : ℤ) (r : ℝ) :
     sectorFold α (k + 1) (r * exp (((k + 1 : ℤ) * α : ℝ) * I)) =
       sectorFold α k (r * exp (((k + 1 : ℤ) * α : ℝ) * I)) := by
   rw [sectorFold_ofReal_mul_exp, sectorFold_ofReal_mul_exp, Int.cast_add, Int.cast_one,
     foldAngle_succ_add_one_mul]
 
-/-- The fold of the `k`-th sector maps the direction of its ray `θ = (k+1)α` to the side
-`wedgeSide α k` of the wedge. -/
+/-- The fold of the {lean}`k`-th sector maps the direction of its ray $`\theta = (k+1)\alpha` to the
+side {lean}`wedgeSide α k` of the wedge. -/
 theorem sectorFold_exp_succ (α : ℝ) (k : ℤ) :
     sectorFold α k (exp (((k + 1 : ℤ) * α : ℝ) * I)) = wedgeSide α k := by
   have h := sectorFold_ofReal_mul_exp α k 1 ((k + 1 : ℤ) * α)
@@ -179,8 +195,8 @@ theorem sectorFold_exp_succ (α : ℝ) (k : ℤ) :
   · push_cast
     simp
 
-/-- **Unfolding law.** The fold of the `(k+1)`-st sector is the fold of the `k`-th sector followed
-by the reflection in the side `wedgeSide α k` of the wedge. -/
+/-- *Unfolding law.* The fold of the $`(k+1)`-st sector is the fold of the {lean}`k`-th sector
+followed by the reflection in the side {lean}`wedgeSide α k` of the wedge. -/
 theorem sectorFold_succ (α : ℝ) (k : ℤ) :
     sectorFold α (k + 1) = (sectorFold α k).trans (sideReflection (wedgeSide α k)) := by
   ext z
@@ -201,13 +217,14 @@ theorem sectorFold_succ (α : ℝ) (k : ℤ) :
     push_cast
     ring
 
-/-- The pointwise form of `sectorFold_succ`. -/
+/-- The pointwise form of {name}`sectorFold_succ`. -/
 theorem sectorFold_succ_apply (α : ℝ) (k : ℤ) (z : ℂ) :
     sectorFold α (k + 1) z = sideReflection (wedgeSide α k) (sectorFold α k z) := by
   rw [sectorFold_succ, LinearIsometryEquiv.trans_apply]
 
-/-- On the closed sector `kα ≤ θ ≤ (k+1)α`, the fold angle of the sector `⌊θ/α⌋` of `θ` is that of
-the `k`-th sector: at `θ = (k+1)α` the two folds agree. -/
+/-- On the closed sector $`k\alpha \le \theta \le (k+1)\alpha`, the fold angle of the sector
+$`\lfloor\theta/\alpha\rfloor` of {lean}`θ` is that of the {lean}`k`-th sector: at
+$`\theta = (k+1)\alpha` the two folds agree. -/
 theorem foldAngle_floor_div_eq_of_mem_Icc {α : ℝ} (hα : 0 < α) {k : ℤ} {θ : ℝ}
     (hθ : θ ∈ Icc (k * α) ((k + 1) * α)) : foldAngle α ⌊θ / α⌋ θ = foldAngle α k θ := by
   rcases hθ.2.lt_or_eq with hlt | rfl
@@ -248,8 +265,9 @@ private theorem continuous_foldAngle_floor_div_of_pos {α : ℝ} (hα : 0 < α) 
     filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Iio_mem_nhds h₂)] with y hy hy'
     exact foldAngle_floor_div_eq_of_mem_Icc hα ⟨h₁.trans hy, le_of_lt hy'⟩
 
-/-- **The folded angle is continuous.** The angle `θ` folded by the fold of its sector `⌊θ/α⌋` is a
-continuous (triangle wave) function of `θ`, because consecutive folds agree on their common ray. -/
+/-- *The folded angle is continuous.* The angle $`\theta` folded by the fold of its sector
+$`\lfloor\theta/\alpha\rfloor` is a continuous (triangle wave) function of $`\theta`, because
+consecutive folds agree on their common ray. -/
 theorem continuous_foldAngle_floor_div (α : ℝ) : Continuous fun θ ↦ foldAngle α ⌊θ / α⌋ θ := by
   rcases lt_trichotomy α 0 with hα | rfl | hα
   · -- reflect `θ ↦ -θ` to reduce to the step `-α > 0`
@@ -267,11 +285,13 @@ theorem continuous_foldAngle_floor_div (α : ℝ) : Continuous fun θ ↦ foldAn
 
 /-! ### The unfolded line -/
 
-/-- **The unfolded polar angle.** Writing `p + t · u = u · (conj u · p + t)`, the angle
-`ψ + arg (conj u · p + t) - arg (conj u · p)`, equal to `ψ` at `t = 0`. When `ψ` is a polar angle
-of `p` and the line `t ↦ p + t · u` avoids the vertex `0`, it is the continuous choice of polar
-angle of `p + t · u` along the line (`add_mul_eq_norm_mul_exp`, `continuous_unfoldedAngle`);
-otherwise it is just this formula. -/
+/-- *The unfolded polar angle.* Writing
+$`p + t \cdot u = u \cdot (\operatorname{conj}(u) \cdot p + t)`, the angle
+$`\psi + \arg(\operatorname{conj}(u) \cdot p + t) - \arg(\operatorname{conj}(u) \cdot p)`, equal to
+{lean}`ψ` at $`t = 0`. When {lean}`ψ` is a polar angle of {lean}`p` and the line
+$`t \mapsto p + t \cdot u` avoids the vertex $`0`, it is the continuous choice of polar angle of
+$`p + t \cdot u` along the line ({forward}`add_mul_eq_norm_mul_exp`,
+{forward}`continuous_unfoldedAngle`); otherwise it is just this formula. -/
 def unfoldedAngle (ψ : ℝ) (p : ℂ) (u : Circle) (t : ℝ) : ℝ :=
   ψ + arg (conj (u : ℂ) * p + t) - arg (conj (u : ℂ) * p)
 
@@ -279,8 +299,9 @@ theorem unfoldedAngle_def (ψ : ℝ) (p : ℂ) (u : Circle) (t : ℝ) :
     unfoldedAngle ψ p u t = ψ + arg (conj (u : ℂ) * p + t) - arg (conj (u : ℂ) * p) :=
   (rfl)
 
-/-- **Polar form of the unfolded line.** If `p ≠ 0` has polar angle `ψ`, then
-`p + t · u = ‖p + t · u‖ · exp(i · unfoldedAngle ψ p u t)`. -/
+/-- *Polar form of the unfolded line.* If $`p \ne 0` has polar angle {lean}`ψ`, then
+$`p + t \cdot u = \|p + t \cdot u\| \cdot \exp(i \cdot \operatorname{unfoldedAngle}(\psi, p, u, t))`.
+-/
 theorem add_mul_eq_norm_mul_exp {ψ : ℝ} {p : ℂ} (u : Circle) (hp0 : p ≠ 0)
     (hp : p = ‖p‖ * exp (ψ * I)) (t : ℝ) :
     p + t * u = ‖p + t * u‖ * exp (unfoldedAngle ψ p u t * I) := by
@@ -305,7 +326,7 @@ theorem add_mul_eq_norm_mul_exp {ψ : ℝ} {p : ℂ} (u : Circle) (hp0 : p ≠ 0
   push_cast
   ring
 
-/-- At time `0` the unfolded angle is `ψ`. -/
+/-- At time $`0` the unfolded angle is {lean}`ψ`. -/
 @[simp]
 theorem unfoldedAngle_zero (ψ : ℝ) (p : ℂ) (u : Circle) : unfoldedAngle ψ p u 0 = ψ := by
   simp [unfoldedAngle]
@@ -332,8 +353,8 @@ theorem unfoldedAngle_injective {ψ : ℝ} {p : ℂ} {u : Circle} (hs : (conj (u
     rw [← norm_mul_exp_arg_mul_I (w + t₁), ← norm_mul_exp_arg_mul_I (w + t₂), hn, harg]
   exact_mod_cast add_left_cancel hw
 
-/-- If the line avoids the vertex, its unfolded angle stays in an open interval of length `π`:
-the line sees the vertex under the angle `π`. -/
+/-- If the line avoids the vertex, its unfolded angle stays in an open interval of length $`\pi`:
+the line sees the vertex under the angle $`\pi`. -/
 theorem exists_unfoldedAngle_mem_Ioo {ψ : ℝ} {p : ℂ} {u : Circle}
     (hs : (conj (u : ℂ) * p).im ≠ 0) :
     ∃ c : ℝ, ∀ t, unfoldedAngle ψ p u t ∈ Ioo c (c + Real.pi) := by
@@ -367,7 +388,8 @@ theorem continuous_unfoldedAngle {ψ : ℝ} {p : ℂ} {u : Circle}
 
 /-! ### The billiard trajectory in the wedge -/
 
-/-- The index of the sector `{kα ≤ θ < (k+1)α}` containing the unfolded angle at time `t`. -/
+/-- The index of the sector $`\{k\alpha \le \theta < (k+1)\alpha\}` containing the unfolded angle at
+time {lean}`t`. -/
 def wedgeSector (α ψ : ℝ) (p : ℂ) (u : Circle) (t : ℝ) : ℤ :=
   ⌊unfoldedAngle ψ p u t / α⌋
 
@@ -375,18 +397,19 @@ theorem wedgeSector_def (α ψ : ℝ) (p : ℂ) (u : Circle) (t : ℝ) :
     wedgeSector α ψ p u t = ⌊unfoldedAngle ψ p u t / α⌋ :=
   (rfl)
 
-/-- For `α > 0`, the trajectory is in the `k`-th sector at time `t` exactly when its unfolded
-angle lies in `[kα, (k+1)α)`. -/
+/-- For $`\alpha > 0`, the trajectory is in the {lean}`k`-th sector at time {lean}`t` exactly when
+its unfolded angle lies in $`[k\alpha, (k+1)\alpha)`. -/
 theorem wedgeSector_eq_iff {α ψ : ℝ} {p : ℂ} {u : Circle} {t : ℝ} {k : ℤ} (hα : 0 < α) :
     wedgeSector α ψ p u t = k ↔ unfoldedAngle ψ p u t ∈ Ico (k * α) ((k + 1) * α) := by
   rw [wedgeSector, Int.floor_eq_iff, le_div_iff₀ hα, div_lt_iff₀ hα, mem_Ico]
 
-/-- **The billiard trajectory in the wedge**, by unfolding: the point `p + t · u` of the unfolded
-line, folded onto the wedge by the fold of its sector. When `ψ ∈ [0, α)` is a
-polar angle of `p` and the line avoids the vertex, it is the billiard trajectory of `(p, u)`
-(`wedgeTrajectory_zero`, `continuous_wedgeTrajectory`, `wedgeTrajectory_eq_add_smul`,
-`wedgeDirection_eq_directionReflection`); for another polar angle `ψ` it is the billiard trajectory
-of the folded state, and otherwise it is just this formula. -/
+/-- *The billiard trajectory in the wedge*, by unfolding: the point $`p + t \cdot u` of the unfolded
+line, folded onto the wedge by the fold of its sector. When $`\psi \in [0, \alpha)` is a polar angle
+of {lean}`p` and the line avoids the vertex, it is the billiard trajectory of $`(p, u)`
+({forward}`wedgeTrajectory_zero`, {forward}`continuous_wedgeTrajectory`,
+{forward}`wedgeTrajectory_eq_add_smul`, {forward}`wedgeDirection_eq_directionReflection`); for
+another polar angle {lean}`ψ` it is the billiard trajectory of the folded state, and otherwise it is
+just this formula. -/
 def wedgeTrajectory (α ψ : ℝ) (p : ℂ) (u : Circle) (t : ℝ) : ℂ :=
   sectorFold α (wedgeSector α ψ p u t) (p + t * u)
 
@@ -394,8 +417,8 @@ theorem wedgeTrajectory_def (α ψ : ℝ) (p : ℂ) (u : Circle) (t : ℝ) :
     wedgeTrajectory α ψ p u t = sectorFold α (wedgeSector α ψ p u t) (p + t * u) :=
   (rfl)
 
-/-- **The direction of the billiard trajectory in the wedge** at time `t`: the direction `u` of
-the unfolded line, folded by the fold of the current sector. -/
+/-- *The direction of the billiard trajectory in the wedge* at time {lean}`t`: the direction
+{lean}`u` of the unfolded line, folded by the fold of the current sector. -/
 def wedgeDirection (α ψ : ℝ) (p : ℂ) (u : Circle) (t : ℝ) : Circle :=
   ⟨sectorFold α (wedgeSector α ψ p u t) u, mem_sphere_zero_iff_norm.2 (by simp)⟩
 
@@ -404,8 +427,8 @@ theorem coe_wedgeDirection (α ψ : ℝ) (p : ℂ) (u : Circle) (t : ℝ) :
     (wedgeDirection α ψ p u t : ℂ) = sectorFold α (wedgeSector α ψ p u t) u :=
   (rfl)
 
-/-- **The reflection times** of the billiard trajectory in the wedge: the times at which the
-unfolded line crosses one of the rays `θ = kα`, where the folded trajectory meets a side. -/
+/-- *The reflection times* of the billiard trajectory in the wedge: the times at which the unfolded
+line crosses one of the rays $`\theta = k\alpha`, where the folded trajectory meets a side. -/
 def wedgeReflectionTimes (α ψ : ℝ) (p : ℂ) (u : Circle) : Set ℝ :=
   {t | ∃ k : ℤ, unfoldedAngle ψ p u t = k * α}
 
@@ -421,20 +444,22 @@ theorem wedgeSector_zero {α ψ : ℝ} (p : ℂ) (u : Circle) (hψ : ψ ∈ Ico 
   · simpa using div_nonneg hψ.1 hα.le
   · simpa using (div_lt_one hα).2 hψ.2
 
-/-- For `ψ ∈ [0, α)` the unfolding starts in the sector `0`, so the trajectory starts at `p`. -/
+/-- For $`\psi \in [0, \alpha)` the unfolding starts in the sector $`0`, so the trajectory starts at
+{lean}`p`. -/
 theorem wedgeTrajectory_zero {α ψ : ℝ} (p : ℂ) (u : Circle) (hψ : ψ ∈ Ico 0 α) :
     wedgeTrajectory α ψ p u 0 = p := by
   simp [wedgeTrajectory, wedgeSector_zero p u hψ]
 
-/-- For `ψ ∈ [0, α)` the unfolding starts in the sector `0`, so the trajectory starts with
-direction `u`. -/
+/-- For $`\psi \in [0, \alpha)` the unfolding starts in the sector $`0`, so the trajectory starts
+with direction {lean}`u`. -/
 theorem wedgeDirection_zero {α ψ : ℝ} (p : ℂ) (u : Circle) (hψ : ψ ∈ Ico 0 α) :
     wedgeDirection α ψ p u 0 = u := by
   ext
   simp [wedgeSector_zero p u hψ]
 
-/-- **Polar form of the trajectory.** If `p ≠ 0` has polar angle `ψ`, the trajectory at time `t`
-is `‖p + t · u‖ · exp(i φ)`, where `φ` is the unfolded angle folded by the fold of its sector. -/
+/-- *Polar form of the trajectory.* If $`p \ne 0` has polar angle {lean}`ψ`, the trajectory at time
+{lean}`t` is $`\|p + t \cdot u\| \cdot \exp(i \varphi)`, where $`\varphi` is the unfolded angle
+folded by the fold of its sector. -/
 theorem wedgeTrajectory_eq_norm_mul_exp {α ψ : ℝ} {p : ℂ} (u : Circle) (hp0 : p ≠ 0)
     (hp : p = ‖p‖ * exp (ψ * I)) (t : ℝ) :
     wedgeTrajectory α ψ p u t = ‖p + t * u‖ *
@@ -443,8 +468,8 @@ theorem wedgeTrajectory_eq_norm_mul_exp {α ψ : ℝ} {p : ℂ} (u : Circle) (hp
   nth_rewrite 1 [add_mul_eq_norm_mul_exp u hp0 hp t]
   rw [sectorFold_ofReal_mul_exp]
 
-/-- **The trajectory is continuous.** If `ψ` is a polar angle of `p` and the line avoids the
-vertex, the folded trajectory does not jump at the reflection times, because consecutive folds
+/-- *The trajectory is continuous.* If {lean}`ψ` is a polar angle of {lean}`p` and the line avoids
+the vertex, the folded trajectory does not jump at the reflection times, because consecutive folds
 agree on the common ray of their sectors. -/
 theorem continuous_wedgeTrajectory {α ψ : ℝ} {p : ℂ} {u : Circle}
     (hs : (conj (u : ℂ) * p).im ≠ 0) (hp : p = ‖p‖ * exp (ψ * I)) :
@@ -457,7 +482,7 @@ theorem continuous_wedgeTrajectory {α ψ : ℝ} {p : ℂ} {u : Circle}
   exact (continuous_ofReal.comp (by fun_prop)).mul
     (Complex.continuous_exp.comp ((continuous_ofReal.comp hθ).mul continuous_const))
 
-/-- **The trajectory stays in the wedge.** -/
+/-- *The trajectory stays in the wedge.* -/
 theorem wedgeTrajectory_mem_wedge {α ψ : ℝ} {p : ℂ} (u : Circle) (hα : 0 < α) (hp0 : p ≠ 0)
     (hp : p = ‖p‖ * exp (ψ * I)) (t : ℝ) : wedgeTrajectory α ψ p u t ∈ wedge α := by
   rw [wedgeTrajectory, add_mul_eq_norm_mul_exp u hp0 hp t]
@@ -471,7 +496,7 @@ theorem wedgeTrajectory_mem_wedge {α ψ : ℝ} {p : ℂ} (u : Circle) (hα : 0 
   · rw [div_lt_iff₀ hα] at h2
     linarith
 
-/-- **Straight motion between reflections.** While the trajectory stays in one sector of the
+/-- *Straight motion between reflections.* While the trajectory stays in one sector of the
 unfolding, it moves in a straight line at unit speed. -/
 theorem wedgeTrajectory_eq_add_smul {α ψ : ℝ} {p : ℂ} {u : Circle} {t₁ t₂ : ℝ}
     (h : wedgeSector α ψ p u t₁ = wedgeSector α ψ p u t₂) :
@@ -490,9 +515,9 @@ theorem wedgeDirection_eq_of_wedgeSector_eq {α ψ : ℝ} {p : ℂ} {u : Circle}
   ext
   simp only [coe_wedgeDirection, h]
 
-/-- **The sector changes only at reflection times.** If no reflection happens in `[t₁, t₂]`, the
+/-- *The sector changes only at reflection times.* If no reflection happens in $`[t_1, t_2]`, the
 trajectory stays in one sector of the unfolding, so it moves in a straight line by
-`wedgeTrajectory_eq_add_smul`. -/
+{name}`wedgeTrajectory_eq_add_smul`. -/
 theorem wedgeSector_eq_of_disjoint {α ψ : ℝ} {p : ℂ} {u : Circle} (hα : 0 < α)
     (hs : (conj (u : ℂ) * p).im ≠ 0) {t₁ t₂ : ℝ} (ht : t₁ ≤ t₂)
     (hdisj : Disjoint (Icc t₁ t₂) (wedgeReflectionTimes α ψ p u)) :
@@ -502,8 +527,8 @@ theorem wedgeSector_eq_of_disjoint {α ψ : ℝ} {p : ℂ} {u : Circle} (hα : 0
   rw [uIcc_of_le ht] at ht'
   exact disjoint_left.1 hdisj ht' ⟨m, hθt⟩
 
-/-- If `t₀` is the only reflection time between `t` and `t₀`, every multiple of `α` between the
-unfolded angles at `t` and at `t₀` is the angle at `t₀`. -/
+/-- If {lean}`t₀` is the only reflection time between {lean}`t` and {lean}`t₀`, every multiple of
+{lean}`α` between the unfolded angles at {lean}`t` and at {lean}`t₀` is the angle at {lean}`t₀`. -/
 private theorem intCast_mul_eq_of_mem_uIcc {α ψ : ℝ} {p : ℂ} {u : Circle}
     (hs : (conj (u : ℂ) * p).im ≠ 0) {t t₀ : ℝ}
     (huniq : ∀ s ∈ uIcc t t₀, s ∈ wedgeReflectionTimes α ψ p u → s = t₀) {m : ℤ}
@@ -512,8 +537,8 @@ private theorem intCast_mul_eq_of_mem_uIcc {α ψ : ℝ} {p : ℂ} {u : Circle}
   obtain ⟨s, hs', hθs⟩ := intermediate_value_uIcc (continuous_unfoldedAngle hs).continuousOn hm
   rw [← hθs, huniq s hs' ⟨m, hθs⟩]
 
-/-- Before the only reflection time `t₀` between `t` and `t₀`, at which the unfolded angle is
-`kα`, an angle below `kα` is in the sector `k - 1`. -/
+/-- Before the only reflection time {lean}`t₀` between {lean}`t` and {lean}`t₀`, at which the
+unfolded angle is $`k\alpha`, an angle below $`k\alpha` is in the sector $`k - 1`. -/
 private theorem wedgeSector_eq_sub_one_of_lt {α ψ : ℝ} {p : ℂ} {u : Circle} (hα : 0 < α)
     (hs : (conj (u : ℂ) * p).im ≠ 0) {t t₀ : ℝ} {k : ℤ} (hk : unfoldedAngle ψ p u t₀ = k * α)
     (huniq : ∀ s ∈ uIcc t t₀, s ∈ wedgeReflectionTimes α ψ p u → s = t₀)
@@ -526,8 +551,8 @@ private theorem wedgeSector_eq_sub_one_of_lt {α ψ : ℝ} {p : ℂ} {u : Circle
   push_cast at this
   linarith
 
-/-- After the only reflection time `t₀` between `t` and `t₀`, at which the unfolded angle is
-`kα`, an angle above `kα` is in the sector `k`. -/
+/-- After the only reflection time {lean}`t₀` between {lean}`t` and {lean}`t₀`, at which the
+unfolded angle is $`k\alpha`, an angle above $`k\alpha` is in the sector {lean}`k`. -/
 private theorem wedgeSector_eq_of_gt {α ψ : ℝ} {p : ℂ} {u : Circle} (hα : 0 < α)
     (hs : (conj (u : ℂ) * p).im ≠ 0) {t t₀ : ℝ} {k : ℤ} (hk : unfoldedAngle ψ p u t₀ = k * α)
     (huniq : ∀ s ∈ uIcc t t₀, s ∈ wedgeReflectionTimes α ψ p u → s = t₀)
@@ -539,8 +564,8 @@ private theorem wedgeSector_eq_of_gt {α ψ : ℝ} {p : ℂ} {u : Circle} (hα :
   push_cast at this
   linarith
 
-/-- Across a reflection time `t₀` at which the unfolded angle is `kα`, the only one in
-`[t₁, t₂]`, the trajectory passes between the sectors `k - 1` and `k`. -/
+/-- Across a reflection time {lean}`t₀` at which the unfolded angle is $`k\alpha`, the only one in
+$`[t_1, t_2]`, the trajectory passes between the sectors $`k - 1` and {lean}`k`. -/
 private theorem wedgeSector_of_mem_wedgeReflectionTimes {α ψ : ℝ} {p : ℂ} {u : Circle}
     (hα : 0 < α) (hs : (conj (u : ℂ) * p).im ≠ 0) {t₁ t₀ t₂ : ℝ} (h₁ : t₁ < t₀) (h₂ : t₀ < t₂)
     {k : ℤ} (hk : unfoldedAngle ψ p u t₀ = k * α)
@@ -558,8 +583,8 @@ private theorem wedgeSector_of_mem_wedgeReflectionTimes {α ψ : ℝ} {p : ℂ} 
   · exact Or.inr ⟨wedgeSector_eq_of_gt hα hs hk hu₁ (hk ▸ hθ h₁),
       wedgeSector_eq_sub_one_of_lt hα hs hk hu₂ (hk ▸ hθ h₂)⟩
 
-/-- **The sector changes by one at a reflection.** If `t₀` is the only reflection time in
-`[t₁, t₂]` and `t₁ < t₀ < t₂`, the trajectory passes into a neighbouring sector of the
+/-- *The sector changes by one at a reflection.* If {lean}`t₀` is the only reflection time in
+$`[t_1, t_2]` and $`t_1 < t_0 < t_2`, the trajectory passes into a neighbouring sector of the
 unfolding. -/
 theorem wedgeSector_eq_add_one_or_eq_sub_one {α ψ : ℝ} {p : ℂ} {u : Circle} (hα : 0 < α)
     (hs : (conj (u : ℂ) * p).im ≠ 0) {t₁ t₀ t₂ : ℝ} (h₁ : t₁ < t₀) (h₂ : t₀ < t₂)
@@ -573,10 +598,11 @@ theorem wedgeSector_eq_add_one_or_eq_sub_one {α ψ : ℝ} {p : ℂ} {u : Circle
   · exact Or.inl (by omega)
   · exact Or.inr (by omega)
 
-/-- **The reflection law.** If `t₀` is the only reflection time in `[t₁, t₂]`, with
-`t₁ < t₀ < t₂`, and the unfolded angle at `t₀` is `kα`, then the direction of the trajectory after
-the reflection is the direction before it, reflected in the side `wedgeSide α (k - 1)` of the
-wedge: the side through `exp(iα)` for odd `k` and the side through `1` for even `k`. -/
+/-- *The reflection law.* If {lean}`t₀` is the only reflection time in $`[t_1, t_2]`, with
+$`t_1 < t_0 < t_2`, and the unfolded angle at {lean}`t₀` is $`k\alpha`, then the direction of the
+trajectory after the reflection is the direction before it, reflected in the side
+{lean}`wedgeSide α (k - 1)` of the wedge: the side through $`\exp(i\alpha)` for odd {lean}`k` and
+the side through $`1` for even {lean}`k`. -/
 theorem wedgeDirection_eq_directionReflection {α ψ : ℝ} {p : ℂ} {u : Circle} (hα : 0 < α)
     (hs : (conj (u : ℂ) * p).im ≠ 0) {t₁ t₀ t₂ : ℝ} (h₁ : t₁ < t₀) (h₂ : t₀ < t₂) {k : ℤ}
     (hk : unfoldedAngle ψ p u t₀ = k * α)
@@ -594,8 +620,8 @@ theorem wedgeDirection_eq_directionReflection {α ψ : ℝ} {p : ℂ} {u : Circl
 
 /-! ### The corner bound -/
 
-/-- **The corner bound.** In a wedge of angle `α > 0`, a billiard trajectory whose unfolded line
-avoids the vertex makes at most `⌈π/α⌉` reflections. -/
+/-- *The corner bound.* In a wedge of angle $`\alpha > 0`, a billiard trajectory whose unfolded line
+avoids the vertex makes at most $`\lceil\pi/\alpha\rceil` reflections. -/
 theorem encard_wedgeReflectionTimes_le {α ψ : ℝ} {p : ℂ} {u : Circle} (hα : 0 < α)
     (hs : (conj (u : ℂ) * p).im ≠ 0) :
     (wedgeReflectionTimes α ψ p u).encard ≤ ⌈Real.pi / α⌉₊ := by
@@ -612,26 +638,29 @@ theorem encard_wedgeReflectionTimes_le {α ψ : ℝ} {p : ℂ} {u : Circle} (hα
 
 /-! #### Checks -/
 
-/-- `⌈π/α⌉₊ = 2` for `α = π/2`, so `encard_wedgeReflectionTimes_le` gives at most `2` reflections
-in a right-angled corner. -/
+/-- $`\lceil\pi/\alpha\rceil_+ = 2` for $`\alpha = \pi/2`, so {name}`encard_wedgeReflectionTimes_le`
+gives at most $`2` reflections in a right-angled corner. -/
 theorem natCeil_pi_div_pi_div_two : ⌈Real.pi / (Real.pi / 2)⌉₊ = 2 := by
   rw [show Real.pi / (Real.pi / 2) = 2 by field_simp]
   exact Nat.ceil_ofNat 2
 
-/-- `⌈π/α⌉₊ = ⌈3/2⌉₊ = 2` for `α = 2π/3`, so `encard_wedgeReflectionTimes_le` gives at most `2`
-reflections in a corner of angle `2π/3`. -/
+/-- $`\lceil\pi/\alpha\rceil_+ = \lceil3/2\rceil_+ = 2` for $`\alpha = 2\pi/3`, so
+{name}`encard_wedgeReflectionTimes_le` gives at most $`2` reflections in a corner of angle
+$`2\pi/3`. -/
 theorem natCeil_pi_div_two_pi_div_three : ⌈Real.pi / (2 * Real.pi / 3)⌉₊ = 2 := by
   rw [show Real.pi / (2 * Real.pi / 3) = 3 / 2 by field_simp, Nat.ceil_eq_iff (by norm_num)]
   norm_num
 
-/-- `⌈π/α⌉₊ = ⌈2/3⌉₊ = 1` for `α = 3π/2`, so `encard_wedgeReflectionTimes_le` gives at most `1`
-reflection in a reflex corner of angle `3π/2`. -/
+/-- $`\lceil\pi/\alpha\rceil_+ = \lceil2/3\rceil_+ = 1` for $`\alpha = 3\pi/2`, so
+{name}`encard_wedgeReflectionTimes_le` gives at most $`1` reflection in a reflex corner of angle
+$`3\pi/2`. -/
 theorem natCeil_pi_div_three_pi_div_two : ⌈Real.pi / (3 * Real.pi / 2)⌉₊ = 1 := by
   rw [show Real.pi / (3 * Real.pi / 2) = 2 / 3 by field_simp, Nat.ceil_eq_iff (by norm_num)]
   norm_num
 
-/-- In the square corner, the state at `ε(1 + i)` with direction `-(1 + i)/√2` does not avoid the
-vertex: its line reaches `0` at time `√2 ε`, so the corner bound does not apply to it. -/
+/-- In the square corner, the state at $`\varepsilon(1 + i)` with direction $`-(1 + i)/\sqrt{2}`
+does not avoid the vertex: its line reaches $`0` at time $`\sqrt{2} \varepsilon`, so the corner
+bound does not apply to it. -/
 theorem square_corner_reaches_vertex (ε : ℝ) {u : Circle} (hu : (u : ℂ) = -(1 + I) / √2) :
     (conj (u : ℂ) * (ε * (1 + I))).im = 0 ∧ ε * (1 + I) + ((√2 * ε : ℝ) : ℂ) * u = 0 := by
   have h2 : (√2 : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 two_pos).ne'

@@ -12,63 +12,70 @@ import TauCeti.Dynamics.Billiard.Continuous
 import TauCeti.Dynamics.Billiard.GeneratingFunction
 import TauCeti.Topology.Constructions.SumProd
 import TauCeti.Topology.Instances.AddCircle.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The billiard map on the closed cylinder
 
-Let `χ` be an arclength parametrization of the boundary of a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable`), with period `L`, and let `B(s, v) = (t, w)` be its
-next-collision map on the open strip `ℝ × (-1, 1)`. The tangential component `v = cos δ` of a state
-is the cosine of the angle `δ` between the outgoing velocity and the tangent, so the open strip is
-the phase space `δ ∈ (0, π)` read in the coordinate `cos δ`.
+Let $`\chi` be an arclength parametrization of the boundary of a strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable`), with period $`L`, and let $`B(s, v) = (t, w)` be its
+next-collision map on the open strip $`\mathbb{R} \times (-1, 1)`. The tangential component
+$`v = \cos \delta` of a state is the cosine of the angle $`\delta` between the outgoing velocity and
+the tangent, so the open strip is the phase space $`\delta \in (0, \pi)` read in the coordinate
+$`\cos \delta`.
 
-As `v → 1` the ball leaves almost along the tangent `χ'(s)` and lands almost at once: the next
-collision parameter tends to `s` and the next tangential component to `1`. As `v → -1` it leaves
-almost along `-χ'(s)` and lands just short of `χ(s + L)`, with tangential component tending to `-1`.
-So `B` extends to the closed strip `ℝ × [-1, 1]` by the identity on the line `v = 1` and by the
-deck translation `(s, -1) ↦ (s + L, -1)` on the line `v = -1`
-(`TauCeti.StrictConvexBilliardTable.closedNextParam`,
-`TauCeti.StrictConvexBilliardTable.closedNextTangential`). For fixed `s` the extended collision
-parameter is strictly decreasing on `[-1, 1]`
-(`TauCeti.StrictConvexBilliardTable.strictAntiOn_closedNextParam`), and the extension still
-satisfies the time reversal `B'(t, -w) = (s + L, -v)`, so it is a bijection of the closed strip
-with inverse `τ⁻¹ ∘ ι ∘ B' ∘ ι` (`TauCeti.StrictConvexBilliardTable.closedNextCollisionEquiv`),
-where `ι(s, v) = (s, -v)` and `τ(s, v) = (s + L, v)`.
+As $`v \to 1` the ball leaves almost along the tangent $`\chi'(s)` and lands almost at once: the
+next collision parameter tends to $`s` and the next tangential component to $`1`. As $`v \to -1` it
+leaves almost along $`-\chi'(s)` and lands just short of $`\chi(s + L)`, with tangential component
+tending to $`-1`. So $`B` extends to the closed strip $`\mathbb{R} \times [-1, 1]` by the identity
+on the line $`v = 1` and by the deck translation $`(s, -1) \mapsto (s + L, -1)` on the line
+$`v = -1` ({forward}`TauCeti.StrictConvexBilliardTable.closedNextParam`,
+{forward}`TauCeti.StrictConvexBilliardTable.closedNextTangential`). For fixed $`s` the extended
+collision parameter is strictly decreasing on $`[-1, 1]`
+({forward}`TauCeti.StrictConvexBilliardTable.strictAntiOn_closedNextParam`), and the extension still
+satisfies the time reversal $`B'(t, -w) = (s + L, -v)`, so it is a bijection of the closed strip
+with inverse $`\tau^{-1} \circ \iota \circ B' \circ \iota`
+({forward}`TauCeti.StrictConvexBilliardTable.closedNextCollisionEquiv`), where
+$`\iota(s, v) = (s, -v)` and $`\tau(s, v) = (s + L, v)`.
 
 The extension is continuous, for every table without further smoothness
-(`TauCeti.StrictConvexBilliardTable.continuousOn_closedNextParam`,
-`TauCeti.StrictConvexBilliardTable.continuousOn_closedNextTangential`). At the boundary this rests
-on the monotonicity in `v`: the collision parameter of `(s, v)` lies between `s` and the collision
-parameter of `(s, v₀)` for `v₀ < v`, and the latter is close to `s` uniformly for `s` near `s₀`
-once `v₀` is close to `1`. The tangential component is `⟪u, χ'(t)⟫` on the whole closed strip,
-where `u` is the outgoing velocity, so it is continuous as soon as the collision parameter is.
+({forward}`TauCeti.StrictConvexBilliardTable.continuousOn_closedNextParam`,
+{forward}`TauCeti.StrictConvexBilliardTable.continuousOn_closedNextTangential`). At the boundary
+this rests on the monotonicity in $`v`: the collision parameter of $`(s, v)` lies between $`s` and
+the collision parameter of $`(s, v_0)` for $`v_0 < v`, and the latter is close to $`s` uniformly for
+$`s` near $`s_0` once $`v_0` is close to $`1`. The tangential component is
+$`\langle u, \chi'(t) \rangle` on the whole closed strip, where $`u` is the outgoing velocity, so it
+is continuous as soon as the collision parameter is.
 
-The extension descends to a homeomorphism `T'` of the closed cylinder `AddCircle L × [-1, 1]`
-(`TauCeti.StrictConvexBilliardTable.closedBilliardHomeomorph`) that fixes both boundary circles
-pointwise (`TauCeti.StrictConvexBilliardTable.closedBilliardMap_one`,
-`TauCeti.StrictConvexBilliardTable.closedBilliardMap_neg_one`) and restricts to the billiard map on
-the open cylinder, which is dense in the closed one
-(`TauCeti.StrictConvexBilliardTable.closedBilliardMap_cylinderInclusion`,
-`TauCeti.denseRange_cylinderInclusion`). In the angle coordinate `δ`, the circle `v = 1` is `δ = 0`
-and `v = -1` is `δ = π`.
+The extension descends to a homeomorphism $`T'` of the closed cylinder
+$`\operatorname{AddCircle}(L) \times [-1, 1]`
+({forward}`TauCeti.StrictConvexBilliardTable.closedBilliardHomeomorph`) that fixes both boundary
+circles pointwise ({forward}`TauCeti.StrictConvexBilliardTable.closedBilliardMap_one`,
+{forward}`TauCeti.StrictConvexBilliardTable.closedBilliardMap_neg_one`) and restricts to the
+billiard map on the open cylinder, which is dense in the closed one
+({forward}`TauCeti.StrictConvexBilliardTable.closedBilliardMap_cylinderInclusion`,
+{name}`TauCeti.denseRange_cylinderInclusion`). In the angle coordinate $`\delta`, the circle
+$`v = 1` is $`\delta = 0` and $`v = -1` is $`\delta = \pi`.
 
 ## Main definitions
 
-* `TauCeti.StrictConvexBilliardTable.closedNextParam`,
-  `TauCeti.StrictConvexBilliardTable.closedNextTangential`: the next-collision map extended to the
-  closed strip `ℝ × [-1, 1]`.
-* `TauCeti.StrictConvexBilliardTable.closedNextCollisionEquiv`: the extension as a bijection of
-  `ℝ × [-1, 1]`, and `TauCeti.StrictConvexBilliardTable.closedNextCollisionHomeomorph`, as a
-  homeomorphism.
-* `TauCeti.StrictConvexBilliardTable.closedBilliardMap`: the billiard map extended to the closed
-  cylinder `AddCircle L × [-1, 1]`, and
-  `TauCeti.StrictConvexBilliardTable.closedBilliardHomeomorph`, as a homeomorphism.
+* {forward}`TauCeti.StrictConvexBilliardTable.closedNextParam`,
+  {forward}`TauCeti.StrictConvexBilliardTable.closedNextTangential`: the next-collision map extended
+  to the closed strip $`\mathbb{R} \times [-1, 1]`.
+* {forward}`TauCeti.StrictConvexBilliardTable.closedNextCollisionEquiv`: the extension as a
+  bijection of $`\mathbb{R} \times [-1, 1]`, and
+  {forward}`TauCeti.StrictConvexBilliardTable.closedNextCollisionHomeomorph`, as a homeomorphism.
+* {forward}`TauCeti.StrictConvexBilliardTable.closedBilliardMap`: the billiard map extended to the
+  closed cylinder $`\operatorname{AddCircle}(L) \times [-1, 1]`, and
+  {forward}`TauCeti.StrictConvexBilliardTable.closedBilliardHomeomorph`, as a homeomorphism.
 
 ## References
 
-* Anatole Katok and Boris Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*,
+* Anatole Katok and Boris Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_,
   Cambridge University Press, 1995, Section 9.2.
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3.
 -/
 
@@ -89,14 +96,16 @@ variable {o : Orientation ℝ E (Fin 2)} (χ : StrictConvexBilliardTable o)
 
 /-! ### The extension to the closed strip -/
 
-/-- The next collision parameter extended to the closed strip `ℝ × [-1, 1]`: it is `s` on the line
-`v = 1`, `s + L` on the line `v = -1`, and the next collision parameter `nextParam s v` on the open
-strip. Its values for `v ∉ [-1, 1]` carry no meaning. -/
+/-- The next collision parameter extended to the closed strip $`\mathbb{R} \times [-1, 1]`: it is
+{lean}`s` on the line $`v = 1`, $`s + L` on the line $`v = -1`, and the next collision parameter
+$`\operatorname{nextParam}(s, v)` on the open strip. Its values for $`v \notin [-1, 1]` carry no
+meaning. -/
 def closedNextParam (s v : ℝ) : ℝ :=
   if v ≤ -1 then s + χ.period else if 1 ≤ v then s else χ.nextParam s v
 
-/-- The next tangential component extended to the closed strip `ℝ × [-1, 1]`: it is `v` on the two
-boundary lines `v = ±1`, and `nextTangential s v` on the open strip. -/
+/-- The next tangential component extended to the closed strip $`\mathbb{R} \times [-1, 1]`: it is
+{lean}`v` on the two boundary lines $`v = \pm1`, and $`\operatorname{nextTangential}(s, v)` on the
+open strip. -/
 def closedNextTangential (s v : ℝ) : ℝ :=
   if v ≤ -1 then v else if 1 ≤ v then v else χ.nextTangential s v
 
@@ -124,7 +133,8 @@ theorem closedNextTangential_one (s : ℝ) : χ.closedNextTangential s 1 = 1 := 
 theorem closedNextTangential_neg_one (s : ℝ) : χ.closedNextTangential s (-1) = -1 := by
   simp [closedNextTangential]
 
-/-- The extended next-collision map commutes with the deck translation `τ(s, v) = (s + L, v)`. -/
+/-- The extended next-collision map commutes with the deck translation $`\tau(s, v) = (s + L, v)`.
+-/
 @[simp]
 theorem closedNextParam_add_period (s v : ℝ) :
     χ.closedNextParam (s + χ.period) v = χ.closedNextParam s v + χ.period := by
@@ -158,7 +168,7 @@ theorem closedNextTangential_of_notMem_Ioo (s : ℝ) {v : ℝ} (hv : v ∉ Ioo (
   · rfl
   · exact absurd ⟨not_le.1 h₁, not_le.1 h₂⟩ hv
 
-/-- The extended next collision parameter lies in `[s, s + L]`. -/
+/-- The extended next collision parameter lies in $`[s, s + L]`. -/
 theorem closedNextParam_mem_Icc (s v : ℝ) : χ.closedNextParam s v ∈ Icc s (s + χ.period) := by
   by_cases hv : v ∈ Ioo (-1) 1
   · rw [χ.closedNextParam_of_mem_Ioo hv]
@@ -167,7 +177,7 @@ theorem closedNextParam_mem_Icc (s v : ℝ) : χ.closedNextParam s v ∈ Icc s (
   · simp [χ.closedNextParam_of_le_neg_one s h, χ.period_pos.le]
   · simp [χ.closedNextParam_of_one_le s (not_lt.1 fun h' ↦ hv ⟨h, h'⟩), χ.period_pos.le]
 
-/-- The extended next tangential component maps `[-1, 1]` into itself. -/
+/-- The extended next tangential component maps $`[-1, 1]` into itself. -/
 theorem closedNextTangential_mem_Icc (s : ℝ) {v : ℝ} (hv : v ∈ Icc (-1) 1) :
     χ.closedNextTangential s v ∈ Icc (-1) 1 := by
   rcases hv.1.eq_or_lt with rfl | h₁
@@ -177,8 +187,8 @@ theorem closedNextTangential_mem_Icc (s : ℝ) {v : ℝ} (hv : v ∈ Icc (-1) 1)
   rw [χ.closedNextTangential_of_mem_Ioo ⟨h₁, h₂⟩]
   exact Ioo_subset_Icc_self (χ.nextTangential_mem_Ioo ⟨h₁, h₂⟩)
 
-/-- For fixed `s`, the extended next collision parameter is strictly decreasing on `[-1, 1]`, from
-`s + L` at `v = -1` to `s` at `v = 1`. -/
+/-- For fixed {lean}`s`, the extended next collision parameter is strictly decreasing on $`[-1, 1]`,
+from $`s + L` at $`v = -1` to {lean}`s` at $`v = 1`. -/
 theorem strictAntiOn_closedNextParam (s : ℝ) :
     StrictAntiOn (χ.closedNextParam s) (Icc (-1) 1) := by
   intro v hv w hw hvw
@@ -194,8 +204,9 @@ theorem strictAntiOn_closedNextParam (s : ℝ) :
   rw [χ.closedNextParam_of_mem_Ioo ⟨hw₁, h₂⟩]
   exact χ.strictAntiOn_nextParam s ⟨h₁, hv₂⟩ ⟨hw₁, h₂⟩ hvw
 
-/-- The extended next tangential component is the tangential component `⟪u, χ'(t)⟫` of the
-outgoing velocity `u` at the extended next collision point `χ(t)`. -/
+/-- The extended next tangential component is the tangential component
+$`\langle u, \chi'(t) \rangle` of the outgoing velocity $`u` at the extended next collision point
+$`\chi(t)`. -/
 theorem closedNextTangential_eq_inner (s v : ℝ) :
     χ.closedNextTangential s v = ⟪χ.outgoingDir s v, deriv χ (χ.closedNextParam s v)⟫ := by
   by_cases hv : v ∈ Ioo (-1) 1
@@ -209,8 +220,8 @@ theorem closedNextTangential_eq_inner (s v : ℝ) :
 
 /-! ### Time reversal and bijectivity -/
 
-/-- Time reversal of the extended collision parameter: `B'(t, -w)` has parameter `s + L`, where
-`(t, w) = B'(s, v)`. -/
+/-- Time reversal of the extended collision parameter: $`B'(t, -w)` has parameter $`s + L`, where
+$`(t, w) = B'(s, v)`. -/
 theorem closedNextParam_closedNextParam_neg_closedNextTangential (s v : ℝ) :
     χ.closedNextParam (χ.closedNextParam s v) (-χ.closedNextTangential s v) = s + χ.period := by
   by_cases hv : v ∈ Ioo (-1) 1
@@ -224,8 +235,8 @@ theorem closedNextParam_closedNextParam_neg_closedNextTangential (s v : ℝ) :
   · have h' : 1 ≤ v := not_lt.1 fun h' ↦ hv ⟨h, h'⟩
     rw [χ.closedNextParam_of_one_le s h', χ.closedNextParam_of_le_neg_one _ (by linarith)]
 
-/-- Time reversal of the extended tangential component: `B'(t, -w)` has tangential component `-v`,
-where `(t, w) = B'(s, v)`. -/
+/-- Time reversal of the extended tangential component: $`B'(t, -w)` has tangential component $`-v`,
+where $`(t, w) = B'(s, v)`. -/
 theorem closedNextTangential_closedNextParam_neg_closedNextTangential (s v : ℝ) :
     χ.closedNextTangential (χ.closedNextParam s v) (-χ.closedNextTangential s v) = -v := by
   by_cases hv : v ∈ Ioo (-1) 1
@@ -236,17 +247,17 @@ theorem closedNextTangential_closedNextParam_neg_closedNextTangential (s v : ℝ
   rw [χ.closedNextTangential_of_notMem_Ioo s hv,
     χ.closedNextTangential_of_notMem_Ioo _ fun h ↦ hv (by simpa using Set.neg_mem_Ioo_iff.1 h)]
 
-/-- The tangential component `-w` of the extended next collision of `(s, -v)` lies in `[-1, 1]`: it
-is the tangential component of the state that the inverse of the extended map assigns to
-`(s, v)`. -/
+/-- The tangential component $`-w` of the extended next collision of $`(s, -v)` lies in $`[-1, 1]`:
+it is the tangential component of the state that the inverse of the extended map assigns to
+$`(s, v)`. -/
 theorem neg_closedNextTangential_neg_mem_Icc (s : ℝ) (v : Icc (-1 : ℝ) 1) :
     -χ.closedNextTangential s (-v) ∈ Icc (-1 : ℝ) 1 :=
   Set.neg_mem_Icc_iff.2 <| by
     simpa using χ.closedNextTangential_mem_Icc s (Set.neg_mem_Icc_iff.2 (by simp))
 
-/-- The next-collision map extended to the closed strip `ℝ × [-1, 1]`, as a bijection. It is the
-identity on the line `v = 1` and the deck translation on the line `v = -1`; its inverse is
-`τ⁻¹ ∘ ι ∘ B' ∘ ι`. -/
+/-- The next-collision map extended to the closed strip $`\mathbb{R} \times [-1, 1]`, as a
+bijection. It is the identity on the line $`v = 1` and the deck translation on the line $`v = -1`;
+its inverse is $`\tau^{-1} \circ \iota \circ B' \circ \iota`. -/
 def closedNextCollisionEquiv : ℝ × Icc (-1 : ℝ) 1 ≃ ℝ × Icc (-1 : ℝ) 1 where
   toFun x := (χ.closedNextParam x.1 x.2, ⟨χ.closedNextTangential x.1 x.2,
       χ.closedNextTangential_mem_Icc x.1 x.2.property⟩)
@@ -282,9 +293,9 @@ theorem closedNextCollisionEquiv_symm_apply (x : ℝ × Icc (-1 : ℝ) 1) :
 
 /-! ### Continuity -/
 
-/-- Near a state `(s₀, v₀)` of the open strip, the displacement `nextParam s v₀ - s` of the
-collision parameter at the fixed tangential component `v₀` stays in any neighbourhood of its value
-at `s₀`. -/
+/-- Near a state $`(s_0, v_0)` of the open strip, the displacement
+$`\operatorname{nextParam}(s, v_0) - s` of the collision parameter at the fixed tangential component
+{lean}`v₀` stays in any neighbourhood of its value at {lean}`s₀`. -/
 private theorem eventually_nextParam_sub_mem {s₀ v₀ : ℝ}
     (hv₀ : v₀ ∈ Ioo (-1) 1) {U : Set ℝ} (hU : U ∈ 𝓝 (χ.nextParam s₀ v₀ - s₀)) (w : ℝ) :
     ∀ᶠ p : ℝ × ℝ in 𝓝 (s₀, w), χ.nextParam p.1 v₀ - p.1 ∈ U := by
@@ -293,7 +304,7 @@ private theorem eventually_nextParam_sub_mem {s₀ v₀ : ℝ}
       (continuous_id.prodMk continuous_const).continuousAt
   exact (continuous_fst.tendsto (s₀, w)).eventually ((hB.sub continuousAt_id).eventually_mem hU)
 
-/-- As `v → 1` on the closed strip, the extended next collision parameter approaches `s`
+/-- As $`v \to 1` on the closed strip, the extended next collision parameter approaches $`s`
 uniformly. -/
 private theorem tendsto_closedNextParam_sub_one (s₀ : ℝ) :
     Tendsto (fun p : ℝ × ℝ ↦ χ.closedNextParam p.1 p.2 - p.1)
@@ -320,7 +331,7 @@ private theorem tendsto_closedNextParam_sub_one (s₀ : ℝ) :
   rw [χ.closedNextParam_of_mem_Ioo hpI]
   linarith [χ.strictAntiOn_nextParam p.1 hv₀ hpI hp₂, mem_Iio.1 hp₁]
 
-/-- As `v → -1` on the closed strip, the extended next collision parameter approaches `s + L`
+/-- As $`v \to -1` on the closed strip, the extended next collision parameter approaches $`s + L`
 uniformly. -/
 private theorem tendsto_closedNextParam_sub_neg_one (s₀ : ℝ) :
     Tendsto (fun p : ℝ × ℝ ↦ χ.closedNextParam p.1 p.2 - p.1)
@@ -349,9 +360,9 @@ private theorem tendsto_closedNextParam_sub_neg_one (s₀ : ℝ) :
   rw [χ.closedNextParam_of_mem_Ioo hpI]
   linarith [χ.strictAntiOn_nextParam p.1 hpI hv₀ hp₂, mem_Ioi.1 hp₁]
 
-/-- **Continuity of the extended collision parameter.** The next collision
-parameter, extended by `s` on `v = 1` and by `s + L` on `v = -1`, is continuous on the closed
-strip `ℝ × [-1, 1]`. -/
+/-- *Continuity of the extended collision parameter.* The next collision
+parameter, extended by $`s` on $`v = 1` and by $`s + L` on $`v = -1`, is continuous on the closed
+strip $`\mathbb{R} \times [-1, 1]`. -/
 theorem continuousOn_closedNextParam :
     ContinuousOn (fun p : ℝ × ℝ ↦ χ.closedNextParam p.1 p.2) (univ ×ˢ Icc (-1) 1) := by
   rintro ⟨s, v⟩ ⟨-, hv⟩
@@ -374,9 +385,9 @@ theorem continuousOn_closedNextParam :
     exact (χ.closedNextParam_of_mem_Ioo hp.2).symm
   exact (χ.continuousAt_nextParam ⟨h₁, h₂⟩).congr hev
 
-/-- **Continuity of the extended tangential component.** The next tangential
-component, extended by `v` on the lines `v = ±1`, is continuous on the closed strip
-`ℝ × [-1, 1]`. -/
+/-- *Continuity of the extended tangential component.* The next tangential
+component, extended by $`v` on the lines $`v = \pm1`, is continuous on the closed strip
+$`\mathbb{R} \times [-1, 1]`. -/
 theorem continuousOn_closedNextTangential :
     ContinuousOn (fun p : ℝ × ℝ ↦ χ.closedNextTangential p.1 p.2) (univ ×ˢ Icc (-1) 1) := by
   have hd : Continuous (deriv χ) := χ.continuous_deriv
@@ -388,14 +399,15 @@ theorem continuousOn_closedNextTangential :
   exact (hu.continuousOn.inner (hd.comp_continuousOn χ.continuousOn_closedNextParam)).congr
     fun p _ ↦ χ.closedNextTangential_eq_inner p.1 p.2
 
-/-- The extended next-collision bijection of `ℝ × [-1, 1]` is continuous. -/
+/-- The extended next-collision bijection of $`\mathbb{R} \times [-1, 1]` is continuous. -/
 theorem continuous_closedNextCollisionEquiv :
     Continuous χ.closedNextCollisionEquiv :=
   ((χ.continuousOn_closedNextParam.prodMk
     χ.continuousOn_closedNextTangential).continuous_restrict_univ_prod
       fun x ↦ χ.closedNextTangential_mem_Icc x.1 x.2.property).congr fun x ↦ by simp
 
-/-- The inverse of the extended next-collision bijection of `ℝ × [-1, 1]` is continuous. -/
+/-- The inverse of the extended next-collision bijection of $`\mathbb{R} \times [-1, 1]` is
+continuous. -/
 theorem continuous_closedNextCollisionEquiv_symm :
     Continuous χ.closedNextCollisionEquiv.symm := by
   have hι : ContinuousOn (fun p : ℝ × ℝ ↦ (p.1, -p.2)) (univ ×ˢ Icc (-1 : ℝ) 1) :=
@@ -408,9 +420,9 @@ theorem continuous_closedNextCollisionEquiv_symm :
     (χ.continuousOn_closedNextTangential.comp hι hmaps).neg).continuous_restrict_univ_prod
       fun x ↦ χ.neg_closedNextTangential_neg_mem_Icc x.1 x.2).congr fun x ↦ by simp
 
-/-- **The closed strip.** The next-collision map extends to a homeomorphism of the
-closed strip `ℝ × [-1, 1]`, equal to the identity on `v = 1` and to the deck translation
-`(s, -1) ↦ (s + L, -1)` on `v = -1`. -/
+/-- *The closed strip.* The next-collision map extends to a homeomorphism of the closed strip
+$`\mathbb{R} \times [-1, 1]`, equal to the identity on $`v = 1` and to the deck translation
+$`(s, -1) \mapsto (s + L, -1)` on $`v = -1`. -/
 def closedNextCollisionHomeomorph :
     ℝ × Icc (-1 : ℝ) 1 ≃ₜ ℝ × Icc (-1 : ℝ) 1 where
   toEquiv := χ.closedNextCollisionEquiv
@@ -429,14 +441,14 @@ theorem coe_closedNextCollisionHomeomorph_symm :
 
 /-! ### The closed cylinder -/
 
-/-- The billiard map extended to the closed cylinder `AddCircle L × [-1, 1]`, induced by the
-extended next-collision map of the closed strip. It fixes both boundary circles pointwise and
-restricts to the billiard map on the open cylinder. -/
+/-- The billiard map extended to the closed cylinder $`\operatorname{AddCircle}(L) \times [-1, 1]`,
+induced by the extended next-collision map of the closed strip. It fixes both boundary circles
+pointwise and restricts to the billiard map on the open cylinder. -/
 def closedBilliardMap :
     AddCircle χ.period × Icc (-1 : ℝ) 1 ≃ AddCircle χ.period × Icc (-1 : ℝ) 1 :=
   AddCircle.prodEquivOfLift χ.closedNextCollisionEquiv fun s v ↦ by simp
 
-/-- The extended billiard map sends the class of a state `(s, v)` of the closed strip to the class
+/-- The extended billiard map sends the class of a state $`(s, v)` of the closed strip to the class
 of its extended next collision. -/
 @[simp]
 theorem closedBilliardMap_coe (s : ℝ) (v : Icc (-1 : ℝ) 1) :
@@ -445,8 +457,8 @@ theorem closedBilliardMap_coe (s : ℝ) (v : Icc (-1 : ℝ) 1) :
         ⟨χ.closedNextTangential s v, χ.closedNextTangential_mem_Icc s v.property⟩) := by
   simp [closedBilliardMap]
 
-/-- The inverse of the extended billiard map sends the class of a state `(s, v)` of the closed
-strip to the class of `(t, -w)`, where `(t, w)` is the extended next collision of `(s, -v)`. -/
+/-- The inverse of the extended billiard map sends the class of a state $`(s, v)` of the closed
+strip to the class of $`(t, -w)`, where $`(t, w)` is the extended next collision of $`(s, -v)`. -/
 @[simp]
 theorem closedBilliardMap_symm_coe (s : ℝ) (v : Icc (-1 : ℝ) 1) :
     χ.closedBilliardMap.symm ((s : AddCircle χ.period), v) =
@@ -456,21 +468,22 @@ theorem closedBilliardMap_symm_coe (s : ℝ) (v : Icc (-1 : ℝ) 1) :
     closedNextCollisionEquiv_symm_apply]
   rw [← AddCircle.coe_add_period, sub_add_cancel]
 
-/-- The extended billiard map fixes the boundary circle `v = 1` pointwise. -/
+/-- The extended billiard map fixes the boundary circle $`v = 1` pointwise. -/
 @[simp]
 theorem closedBilliardMap_one (θ : AddCircle χ.period) :
     χ.closedBilliardMap (θ, ⟨1, by norm_num, le_rfl⟩) = (θ, ⟨1, by norm_num, le_rfl⟩) := by
   induction θ using QuotientAddGroup.induction_on with | H s => ?_
   simp
 
-/-- The extended billiard map fixes the boundary circle `v = -1` pointwise. -/
+/-- The extended billiard map fixes the boundary circle $`v = -1` pointwise. -/
 @[simp]
 theorem closedBilliardMap_neg_one (θ : AddCircle χ.period) :
     χ.closedBilliardMap (θ, ⟨-1, le_rfl, by norm_num⟩) = (θ, ⟨-1, le_rfl, by norm_num⟩) := by
   induction θ using QuotientAddGroup.induction_on with | H s => ?_
   ext <;> simp
 
-/-- On the open cylinder `AddCircle L × (-1, 1)` the extended billiard map is the billiard map. -/
+/-- On the open cylinder $`\operatorname{AddCircle}(L) \times (-1, 1)` the extended billiard map is
+the billiard map. -/
 theorem closedBilliardMap_cylinderInclusion (x : AddCircle χ.period × Ioo (-1 : ℝ) 1) :
     χ.closedBilliardMap (cylinderInclusion x) = cylinderInclusion (χ.billiardMap x) := by
   obtain ⟨θ, v⟩ := x
@@ -485,11 +498,12 @@ theorem semiconj_cylinderInclusion :
     Semiconj cylinderInclusion χ.billiardMap χ.closedBilliardMap :=
   fun x ↦ (χ.closedBilliardMap_cylinderInclusion x).symm
 
-/-- **The closed cylinder.** The billiard map extends to a homeomorphism `T'` of
-the closed cylinder `AddCircle L × [-1, 1]` that fixes both boundary circles pointwise
-(`TauCeti.StrictConvexBilliardTable.closedBilliardMap_one`,
-`TauCeti.StrictConvexBilliardTable.closedBilliardMap_neg_one`) and restricts to the billiard map on
-the open cylinder (`TauCeti.StrictConvexBilliardTable.closedBilliardMap_cylinderInclusion`). -/
+/-- *The closed cylinder.* The billiard map extends to a homeomorphism $`T'` of the closed cylinder
+$`\operatorname{AddCircle}(L) \times [-1, 1]` that fixes both boundary circles pointwise
+({name}`TauCeti.StrictConvexBilliardTable.closedBilliardMap_one`,
+{name}`TauCeti.StrictConvexBilliardTable.closedBilliardMap_neg_one`) and restricts to the billiard
+map on the open cylinder
+({name}`TauCeti.StrictConvexBilliardTable.closedBilliardMap_cylinderInclusion`). -/
 def closedBilliardHomeomorph :
     AddCircle χ.period × Icc (-1 : ℝ) 1 ≃ₜ AddCircle χ.period × Icc (-1 : ℝ) 1 where
   toEquiv := χ.closedBilliardMap

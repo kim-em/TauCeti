@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Dynamics.Flow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacies of flows
@@ -16,13 +19,14 @@ stable and unstable sets to be transferred through coordinate conjugacies.
 
 ## Main declarations
 
-* `Homeomorph.conjFlow`: the flow `e ∘ φ t ∘ e.symm` transported along a homeomorphism `e`.
-* `Homeomorph.isSemiconjugacy_conjFlow`: `e` semiconjugates a flow to its transport.
-* `Topology.IsInducing.tendsto_flow_iff`: an inducing map intertwining two flows transports
+* {forward}`Homeomorph.conjFlow`: the flow $`e \circ \varphi(t) \circ e^{-1}` transported along a
+  homeomorphism $`e`.
+* {forward}`Homeomorph.isSemiconjugacy_conjFlow`: $`e` semiconjugates a flow to its transport.
+* {forward}`Topology.IsInducing.tendsto_flow_iff`: an inducing map intertwining two flows transports
   convergence of flow trajectories in either direction.
-* `Homeomorph.tendsto_flow_iff`: a homeomorphic semiconjugacy transports convergence of flow
-  trajectories in either direction.
-* `Homeomorph.map_flow_symm`: the inverse of a homeomorphic semiconjugacy satisfies the
+* {forward}`Homeomorph.tendsto_flow_iff`: a homeomorphic semiconjugacy transports convergence of
+  flow trajectories in either direction.
+* {forward}`Homeomorph.map_flow_symm`: the inverse of a homeomorphic semiconjugacy satisfies the
   conjugacy equation in the reverse direction.
 -/
 
@@ -36,9 +40,9 @@ section AddZero
 
 variable [AddZero τ]
 
-/-- An inducing map `f` intertwining two flows, `f (φ t y) = ψ t (f y)`, transports convergence of
-flow trajectories in either direction. The map need not be surjective, so this also applies to the
-inclusion of an invariant subset. -/
+/-- An inducing map {lean}`f` intertwining two flows, {lean}`∀ t, f (φ t y) = ψ t (f y)`, transports
+convergence of flow trajectories in either direction. The map need not be surjective, so this also
+applies to the inclusion of an invariant subset. -/
 theorem Topology.IsInducing.tendsto_flow_iff {φ : _root_.Flow τ α} {ψ : _root_.Flow τ β}
     {f : α → β} (hf : IsInducing f) (hconj : ∀ t, Function.Semiconj f (φ t) (ψ t))
     {l : Filter τ} {x y : α} :
@@ -57,7 +61,8 @@ section AddZero
 
 variable [AddZero τ]
 
-/-- The flow `e ∘ φ t ∘ e.symm` obtained by transporting a flow `φ` along a homeomorphism `e`. -/
+/-- The flow $`e \circ \varphi(t) \circ e^{-1}` obtained by transporting a flow {lean}`φ` along a
+homeomorphism {lean}`e`. -/
 def conjFlow (φ : _root_.Flow τ α) : _root_.Flow τ β where
   toFun t y := e (φ t (e.symm y))
   cont' := e.continuous.comp (φ.continuous continuous_fst (e.symm.continuous.comp continuous_snd))
@@ -73,7 +78,8 @@ end AddZero
 
 variable [AddMonoid τ] {φ : _root_.Flow τ α} {ψ : _root_.Flow τ β}
 
-/-- A homeomorphism `e` semiconjugates a flow `φ` to its transport `e.conjFlow φ`. -/
+/-- A homeomorphism {lean}`e` semiconjugates a flow {lean}`φ` to its transport {lean}`e.conjFlow φ`.
+-/
 theorem isSemiconjugacy_conjFlow (φ : _root_.Flow τ α) :
     _root_.Flow.IsSemiconjugacy e φ (e.conjFlow φ) :=
   ⟨e.continuous, e.surjective, fun t x ↦ by simp⟩

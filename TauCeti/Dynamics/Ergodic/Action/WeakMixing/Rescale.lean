@@ -8,21 +8,26 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.WeakMixing.Basic
 public import Mathlib.MeasureTheory.Group.Action
 public import TauCeti.Analysis.SpecificLimits.Cesaro.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak mixing under time rescaling
 
-Let `ℝ` act on `X`, preserving a measure `μ`, and let `c ≠ 0`. Running the action at
-speed `c`, `t ↦ (ct) +ᵥ x`, does not change weak mixing
-(`MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_mul`): for all measurable `A`, `B`,
-the Cesàro means of `|μ(((ct) +ᵥ ·)⁻¹' A ∩ B) − μ(A)μ(B)|` tend to `0` exactly when the action is
-weakly mixing. As a statement about actions: the action `AddAction.compHom X (AddMonoidHom.mulLeft
-c)` obtained by rescaling time is weakly mixing exactly when the original one is
-(`MeasureTheory.Measure.isWeaklyMixing_compHom_mulLeft_iff`).
+Let $`\mathbb{R}` act on $`X`, preserving a measure $`\mu`, and let $`c \ne 0`. Running the action
+at speed $`c`, $`t \mapsto (ct) +_v x`, does not change weak mixing
+({forward}`MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_mul`): for all measurable $`A`,
+$`B`, the Cesàro means of $`|\mu(((ct) +_v \cdot)^{-1}(A) \cap B) - \mu(A)\mu(B)|` tend to $`0`
+exactly when the action is weakly mixing. As a statement about actions: the action
+{name}`AddAction.compHom` applied to $`X` and {name}`AddMonoidHom.mulLeft` of $`c` obtained by
+rescaling time is weakly mixing exactly when the original one is
+({forward}`MeasureTheory.Measure.isWeaklyMixing_compHom_mulLeft_iff`).
 
-For `c > 0` the substitution `s = ct` turns the average over `[0, T]` into the average over
-`[0, cT]`. For `c < 0` it turns it into an average over negative times, and invariance of `μ`
-exchanges the roles of `A` and `B`: `μ(((−s) +ᵥ ·)⁻¹' A ∩ B) = μ((s +ᵥ ·)⁻¹' B ∩ A)`.
+For $`c > 0` the substitution $`s = ct` turns the average over $`[0, T]` into the average over
+$`[0, cT]`. For $`c < 0` it turns it into an average over negative times, and invariance of $`\mu`
+exchanges the roles of $`A` and $`B`:
+$`\mu(((-s) +_v \cdot)^{-1}(A) \cap B) = \mu((s +_v \cdot)^{-1}(B) \cap A)`.
 -/
 
 public section
@@ -34,15 +39,16 @@ namespace MeasureTheory.Measure
 variable {X : Type*} [MeasurableSpace X] [AddAction ℝ X] {μ : Measure X}
   [VAddInvariantMeasure ℝ X μ]
 
-/-- Invariance of `μ` turns the residual of `(A, B)` at time `−s` into that of `(B, A)` at
-time `s`: `μ(((−s) +ᵥ ·)⁻¹' A ∩ B) = μ((s +ᵥ ·)⁻¹' B ∩ A)` is Mathlib's `measure_neg_vadd_inter`. -/
+/-- Invariance of {lean}`μ` turns the residual of $`(A, B)` at time $`-s` into that of $`(B, A)` at
+time {lean}`s`: $`\mu(((-s) +_v \cdot)^{-1}(A) \cap B) = \mu((s +_v \cdot)^{-1}(B) \cap A)` is
+Mathlib's {name}`measure_neg_vadd_inter`. -/
 private theorem residual_neg (s : ℝ) (A B : Set X) :
     |μ.real ((fun x => -s +ᵥ x) ⁻¹' A ∩ B) - μ.real A * μ.real B| =
       |μ.real ((fun x => s +ᵥ x) ⁻¹' B ∩ A) - μ.real B * μ.real A| := by
   simp only [preimage_vadd, measureReal_def]
   rw [measure_neg_vadd_inter, inter_comm, mul_comm]
 
-/-- Weak mixing gives the rescaled averages for every `c ≠ 0`. -/
+/-- Weak mixing gives the rescaled averages for every $`c \ne 0`. -/
 private theorem IsWeaklyMixing.tendsto_average_mul (h : IsWeaklyMixing μ) {c : ℝ} (hc : c ≠ 0)
     {A B : Set X} (hA : MeasurableSet A) (hB : MeasurableSet B) :
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T,
@@ -55,10 +61,10 @@ private theorem IsWeaklyMixing.tendsto_average_mul (h : IsWeaklyMixing μ) {c : 
     rw [← residual_neg _ A B, neg_mul, neg_neg]
   · exact TauCeti.tendsto_average_comp_mul hc (isWeaklyMixing_def.1 h A B hA hB)
 
-/-- **Weak mixing under time rescaling.** For an action of `ℝ` preserving `μ` and
-`c ≠ 0`, the action is weakly mixing exactly when, for all measurable sets `A` and `B`, the time
-averages `T⁻¹ ∫₀ᵀ |μ(((ct) +ᵥ ·)⁻¹' A ∩ B) − μ(A)μ(B)| dt` of the action run at speed `c` tend
-to `0`. -/
+/-- *Weak mixing under time rescaling.* For an action of $`\mathbb{R}` preserving {lean}`μ` and
+$`c \ne 0`, the action is weakly mixing exactly when, for all measurable sets $`A` and $`B`, the
+time averages $`T^{-1} \int_0^T |\mu(((ct) +_v \cdot)^{-1}(A) \cap B) - \mu(A)\mu(B)|\,dt` of the
+action run at speed {lean}`c` tend to $`0`. -/
 theorem isWeaklyMixing_iff_tendsto_average_mul {c : ℝ} (hc : c ≠ 0) :
     IsWeaklyMixing μ ↔ ∀ A B : Set X, MeasurableSet A → MeasurableSet B →
       Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T,
@@ -80,9 +86,10 @@ theorem isWeaklyMixing_iff_tendsto_average_mul {c : ℝ} (hc : c ≠ 0) :
   refine intervalIntegral.integral_congr fun t _ => ?_
   rw [mul_inv_cancel_left₀ (abs_ne_zero.2 hc)]
 
-/-- **Weak mixing under time rescaling**, for actions: for `c ≠ 0`, the action
-`t +ᵥ x = (ct) +ᵥ x` obtained by rescaling time (`AddAction.compHom X (AddMonoidHom.mulLeft c)`)
-is weakly mixing exactly when the original action is. -/
+/-- *Weak mixing under time rescaling*, for actions: for $`c \ne 0`, the action
+$`t +_v x = (ct) +_v x` obtained by rescaling time
+({lean}`AddAction.compHom X (AddMonoidHom.mulLeft c)`) is weakly mixing exactly when the original
+action is. -/
 theorem isWeaklyMixing_compHom_mulLeft_iff {c : ℝ} (hc : c ≠ 0) :
     @IsWeaklyMixing X _ (AddAction.compHom X (AddMonoidHom.mulLeft c)) μ ↔ IsWeaklyMixing μ :=
   -- under `compHom`, `t +ᵥ x` unfolds by `rfl` to `(c * t) +ᵥ x`

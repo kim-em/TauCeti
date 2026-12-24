@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Dynamics.BirkhoffSum.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Companion lemmas for the maximal ergodic operator
 
-Complements `Mathlib.Dynamics.BirkhoffSum.Maximal` with almost-everywhere finiteness of
-`birkhoffAverageSup T (‖f ·‖)` when `fun y ↦ ‖f y‖` is integrable under a measure-preserving
-endomorphism of a finite measure space.
+Complements {module}`Mathlib.Dynamics.BirkhoffSum.Maximal` with almost-everywhere finiteness of
+$`\operatorname{birkhoffAverageSup}(T, \|f(\cdot)\|)` when $`y \mapsto \|f(y)\|` is integrable under
+a measure-preserving endomorphism of a finite measure space.
 
 ## Main results
 
-* `MeasureTheory.MeasurePreserving.ae_birkhoffAverageSup_norm_lt_top` — almost-everywhere
-  finiteness of `birkhoffAverageSup T (‖f ·‖)` when `fun y ↦ ‖f y‖` is integrable on a finite
-  measure space, derived from Mathlib's `mul_measureReal_lt_birkhoffAverageSup_le_norm`.
+* {forward}`MeasureTheory.MeasurePreserving.ae_birkhoffAverageSup_norm_lt_top` — almost-everywhere
+  finiteness of $`\operatorname{birkhoffAverageSup}(T, \|f(\cdot)\|)` when $`y \mapsto \|f(y)\|` is
+  integrable on a finite measure space, derived from Mathlib's
+  {name}`mul_measureReal_lt_birkhoffAverageSup_le_norm`.
 -/
 
 public section
@@ -29,7 +33,7 @@ open scoped Topology
 namespace MeasureTheory.MeasurePreserving
 
 /-- For a measure-preserving endomorphism of a finite measure space and an observable whose
-pointwise norm is integrable, the maximal ergodic function `birkhoffAverageSup T (‖f ·‖)` is
+pointwise norm is integrable, the maximal ergodic function {lean}`birkhoffAverageSup T (‖f ·‖)` is
 almost everywhere finite. -/
 theorem ae_birkhoffAverageSup_norm_lt_top {Ω E : Type*} [MeasurableSpace Ω]
     [SeminormedAddCommGroup E] {μ : Measure Ω} [IsFiniteMeasure μ]

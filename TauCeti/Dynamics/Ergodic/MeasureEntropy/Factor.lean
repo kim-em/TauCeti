@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Dynamics.Ergodic.IsomorphicModNull
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure entropy of factors and of isomorphic systems
 
-Let `π` be a factor map from `T` on `(X, μ)` to `S` on `(Y, ν)` (`TauCeti.IsFactorMap`). A label
-`a` on `Y` pulls back to the label `a ∘ π` on `X`, whose itineraries under `T` are almost
-everywhere the pullbacks of the itineraries of `a` under `S`. Since `π` preserves the measures,
-the two labels have the same itinerary entropies and the same entropy rate, so the factor has
-at most the entropy of the extension. Isomorphic systems mod 0 are factors of each other, so
-they have the same entropy.
+Let $`\pi` be a factor map from $`T` on $`(X, \mu)` to $`S` on $`(Y, \nu)`
+({name}`TauCeti.IsFactorMap`). A label $`a` on $`Y` pulls back to the label $`a \circ \pi` on $`X`,
+whose itineraries under $`T` are almost everywhere the pullbacks of the itineraries of $`a` under
+$`S`. Since $`\pi` preserves the measures, the two labels have the same itinerary entropies and the
+same entropy rate, so the factor has at most the entropy of the extension. Isomorphic systems mod 0
+are factors of each other, so they have the same entropy.
 
 ## Main results
 
-* `TauCeti.IsFactorMap.partitionEntropyRate_comp`: `h_μ(T, a ∘ π) = h_ν(S, a)`.
-* `TauCeti.IsFactorMap.measureEntropy_le`: a factor has at most the entropy of the extension,
-  `h_ν(S) ≤ h_μ(T)`.
-* `TauCeti.IsIsomorphicModNull.measureEntropy_eq`: the measure entropy is invariant under
-  isomorphism mod 0; in particular (`TauCeti.measureEntropy_eq_of_measurableEquiv`) under
+* {forward}`TauCeti.IsFactorMap.partitionEntropyRate_comp`:
+  $`h_{\mu}(T, a \circ \pi) = h_{\nu}(S, a)`.
+* {forward}`TauCeti.IsFactorMap.measureEntropy_le`: a factor has at most the entropy of the
+  extension, $`h_{\nu}(S) \le h_{\mu}(T)`.
+* {forward}`TauCeti.IsIsomorphicModNull.measureEntropy_eq`: the measure entropy is invariant under
+  isomorphism mod 0; in particular ({forward}`TauCeti.measureEntropy_eq_of_measurableEquiv`) under
   conjugacy by a measure-preserving measurable equivalence.
-* `TauCeti.measureEntropy_restrict_of_ae_mem`: restricting a system to an invariant measurable set
-  of full measure, which gives a system isomorphic mod 0
-  (`TauCeti.isIsomorphicModNull_restrict_of_ae_mem`), keeps the measure entropy.
+* {forward}`TauCeti.measureEntropy_restrict_of_ae_mem`: restricting a system to an invariant
+  measurable set of full measure, which gives a system isomorphic mod 0
+  ({name}`TauCeti.isIsomorphicModNull_restrict_of_ae_mem`), keeps the measure entropy.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Problem 4.3, p. 130.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Problem 4.3, p. 130.
 -/
 
 public section
@@ -47,8 +51,8 @@ variable {X Y ι : Type*} {mX : MeasurableSpace X} {mY : MeasurableSpace Y}
 
 namespace IsFactorMap
 
-/-- The itineraries under `T` of the pulled-back label `a ∘ π` are almost everywhere the
-pullbacks of the itineraries of `a` under `S`. -/
+/-- The itineraries under {lean}`T` of the pulled-back label $`a \circ \pi` are almost everywhere
+the pullbacks of the itineraries of {lean}`a` under {lean}`S`. -/
 theorem iteratedPartitionLabel_comp_ae_eq (h : IsFactorMap π T S μ ν)
     (hT : QuasiMeasurePreserving T μ μ) (a : Y → ι) (n : ℕ) :
     iteratedPartitionLabel T (a ∘ π) n =ᵐ[μ] iteratedPartitionLabel S a n ∘ π := by
@@ -59,7 +63,7 @@ theorem iteratedPartitionLabel_comp_ae_eq (h : IsFactorMap π T S μ ν)
 
 variable [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
-/-- The pulled-back label `a ∘ π` has the itinerary entropies of `a`. -/
+/-- The pulled-back label $`a \circ \pi` has the itinerary entropies of {lean}`a`. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_comp (h : IsFactorMap π T S μ ν)
     (hT : QuasiMeasurePreserving T μ μ) (hS : Measurable S) {a : Y → ι} (ha : Measurable a)
     (n : ℕ) :
@@ -69,7 +73,8 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_comp (h : IsFactorMap �
     countablePartitionEntropy_comp_of_measurePreserving h.measurePreserving
       (measurable_iteratedPartitionLabel hS ha n)]
 
-/-- The pulled-back label `a ∘ π` has the entropy rate of `a`: `h_μ(T, a ∘ π) = h_ν(S, a)`. -/
+/-- The pulled-back label $`a \circ \pi` has the entropy rate of {lean}`a`:
+$`h_{\mu}(T, a \circ \pi) = h_{\nu}(S, a)`. -/
 theorem partitionEntropyRate_comp (h : IsFactorMap π T S μ ν)
     (hT : QuasiMeasurePreserving T μ μ) (hS : Measurable S) {a : Y → ι} (ha : Measurable a) :
     partitionEntropyRate μ T (a ∘ π) = partitionEntropyRate ν S a := by
@@ -78,8 +83,9 @@ theorem partitionEntropyRate_comp (h : IsFactorMap π T S μ ν)
 
 end IsFactorMap
 
-/-- **Entropy of a factor.** If `π` is a factor map from `T` on `(X, μ)` to `S` on `(Y, ν)`, with
-`T` quasi-measure-preserving and `S` measurable, then `h_ν(S) ≤ h_μ(T)`. -/
+/-- *Entropy of a factor.* If {lean}`π` is a factor map from {lean}`T` on $`(X, \mu)` to {lean}`S`
+on $`(Y, \nu)`, with {lean}`T` quasi-measure-preserving and {lean}`S` measurable, then
+$`h_{\nu}(S) \le h_{\mu}(T)`. -/
 theorem IsFactorMap.measureEntropy_le (h : IsFactorMap π T S μ ν)
     (hT : QuasiMeasurePreserving T μ μ) (hS : Measurable S) :
     measureEntropy ν S ≤ measureEntropy μ T := by
@@ -89,8 +95,8 @@ theorem IsFactorMap.measureEntropy_le (h : IsFactorMap π T S μ ν)
   refine partitionEntropyRate_le_measureEntropy (ha.comp hπ.measurable) ?_
   rwa [countablePartitionEntropy_comp_of_measurePreserving hπ ha]
 
-/-- **Isomorphism invariance.** Systems that are isomorphic mod 0 have the same measure entropy,
-for measure-preserving `T` and measurable `S`. -/
+/-- *Isomorphism invariance.* Systems that are isomorphic mod 0 have the same measure entropy,
+for measure-preserving {lean}`T` and measurable {lean}`S`. -/
 theorem IsIsomorphicModNull.measureEntropy_eq (h : IsIsomorphicModNull T μ S ν)
     (hT : MeasurePreserving T μ μ) (hS : Measurable S) :
     measureEntropy μ T = measureEntropy ν S :=
@@ -101,7 +107,7 @@ theorem IsIsomorphicModNull.measureEntropy_eq (h : IsIsomorphicModNull T μ S ν
       (e.isFactorMap.measureEntropy_le hT.quasiMeasurePreserving hS)
 
 /-- Systems conjugate by a measure-preserving measurable equivalence have the same measure
-entropy, for measure-preserving `T`. -/
+entropy, for measure-preserving {lean}`T`. -/
 theorem measureEntropy_eq_of_measurableEquiv (e : X ≃ᵐ Y) (he : MeasurePreserving e μ ν)
     (hconj : Semiconj e T S) (hT : MeasurePreserving T μ μ) :
     measureEntropy μ T = measureEntropy ν S := by

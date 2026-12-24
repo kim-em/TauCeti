@@ -13,24 +13,29 @@ import Mathlib.Topology.MetricSpace.Pseudo.Pi
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Analysis.Normed.Field.ProdMap
 import TauCeti.Topology.Homeomorph.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic local product structure for homeomorphisms
 
-For a map `f` of a pseudometric space, the *local stable set* `W^s_δ(x)`
-(`TauCeti.localStableSet f x δ`) consists of the points whose forward orbit stays within `δ` of
-that of `x`. For a homeomorphism `f`, the *local unstable set* `W^u_δ(x)`
-(`Homeomorph.localUnstableSet f x δ`) is the local stable set of `f⁻¹`.
+For a map $`f` of a pseudometric space, the _local stable set_ $`W^s_{\delta}(x)`
+({forward_lean}`TauCeti.localStableSet f x δ`) consists of the points whose forward orbit stays
+within $`\delta` of that of $`x`. For a homeomorphism $`f`, the _local unstable set_
+$`W^u_{\delta}(x)` ({forward_lean}`Homeomorph.localUnstableSet f x δ`) is the local stable set
+of $`f^{-1}`.
 
-A homeomorphism has *hyperbolic local product structure*
-(`Homeomorph.HasHyperbolicLocalProductStructure`) when it satisfies Bowen's axioms (A2) and (A3):
+A homeomorphism has _hyperbolic local product structure_
+({forward}`Homeomorph.HasHyperbolicLocalProductStructure`) when it satisfies Bowen's axioms (A2) and
+(A3):
 
-* (A2) for every `δ > 0` there is `e > 0` such that `W^s_δ(x) ∩ W^u_δ(z)` is nonempty whenever
-  `dist x z < e`;
-* (A3) at some scale `δ*`, the local stable sets contract exponentially in forward time and the
-  local unstable sets in backward time: there are `0 < ρ < 1` and `c ≥ 1` with
-  `dist (f^[n] x) (f^[n] y) ≤ c * ρ ^ n * dist x y` for `y ∈ W^s_{δ*}(x)`, and the same for `f⁻¹`
-  on `W^u_{δ*}(x)`.
+* (A2) for every $`\delta > 0` there is $`e > 0` such that $`W^s_{\delta}(x) \cap W^u_{\delta}(z)`
+  is nonempty whenever $`\operatorname{dist}(x, z) < e`;
+* (A3) at some scale $`\delta^*`, the local stable sets contract exponentially in forward time and
+  the local unstable sets in backward time: there are $`0 < \rho < 1` and $`c \ge 1` with
+  {lean}`∀ (f : ℝ → ℝ) (n : ℕ) (x y c ρ : ℝ), dist (f^[n] x) (f^[n] y) ≤ c * ρ ^ n * dist x y` for
+  $`y \in W^s_{\delta^*}(x)`, and the same for $`f^{-1}` on $`W^u_{\delta^*}(x)`.
 
 These are the abstract axioms through which uniform hyperbolicity enters Bowen's uniqueness theory
 of equilibrium states: they hold for a diffeomorphism restricted to a locally maximal hyperbolic
@@ -39,30 +44,33 @@ alone. The first of these consequences, expansivity, is proved here.
 
 ## Main results
 
-* `Homeomorph.HasHyperbolicLocalProductStructure.exists_isExpansive`: a homeomorphism with
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.exists_isExpansive`: a homeomorphism with
   hyperbolic local product structure is expansive. More precisely,
-  `Homeomorph.isExpansive_toEquiv_of_contraction` makes it expansive with the scale `δ*` of (A3)
-  as constant.
-* `existsUnique_mem_localStableSet_inter_localUnstableSet`, in the namespace
-  `Homeomorph.HasHyperbolicLocalProductStructure`: at small scales `δ`, the intersection
-  `W^s_δ(x) ∩ W^u_δ(z)` of close points is a single point, the bracket `[x, z]`;
-  `TauCeti.IsExpansive.apply_eq_of_mem_localStableSet_inter_localUnstableSet` states that
-  `f [x, z] = [f x, f z]` at scales `δ` with `4 δ` at most an expansivity constant, whenever
-  `f x` and `f z` are `δ`-close and both brackets are defined.
-* `Homeomorph.HasHyperbolicLocalProductStructure.symm` and `.pow`: the structure passes to `f⁻¹`,
-  with the roles of the stable and unstable sets exchanged, and to the powers `f ^ k`, `k ≥ 1`, of
+  {forward}`Homeomorph.isExpansive_toEquiv_of_contraction` makes it expansive with the scale
+  $`\delta^*` of (A3) as constant.
+* {forward (full := Homeomorph.HasHyperbolicLocalProductStructure.existsUnique_mem_localStableSet_inter_localUnstableSet)}`existsUnique_mem_localStableSet_inter_localUnstableSet`,
+  in the namespace {forward}`Homeomorph.HasHyperbolicLocalProductStructure`: at small scales
+  $`\delta`, the intersection $`W^s_{\delta}(x) \cap W^u_{\delta}(z)` of close points is a single
+  point, the bracket $`[x, z]`;
+  {forward}`TauCeti.IsExpansive.apply_eq_of_mem_localStableSet_inter_localUnstableSet` states that
+  $`f([x, z]) = [f(x), f(z)]` at scales $`\delta` with $`4 \delta` at most an expansivity constant,
+  whenever $`f(x)` and $`f(z)` are $`\delta`-close and both brackets are defined.
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.symm` and
+  {forward}`Homeomorph.HasHyperbolicLocalProductStructure.pow`: the structure passes to $`f^{-1}`,
+  with the roles of the stable and unstable sets exchanged, and to the powers $`f^k`, $`k \ge 1`, of
   a homeomorphism that is uniformly continuous in both directions.
-* `Homeomorph.HasHyperbolicLocalProductStructure.of_conjugacy`: the structure is invariant under
-  conjugacy by a homeomorphism that is Lipschitz in both directions. In particular it depends on
-  the metric only up to bi-Lipschitz equivalence.
-* `Homeomorph.hasHyperbolicLocalProductStructure_prodCongr_mulLeft₀`: the linear saddle
-  `(u, v) ↦ (a u, b v)` of `ℝ × ℝ` with `|b| < 1 < |a|` has hyperbolic local product structure,
-  while `Isometry.not_hasHyperbolicLocalProductStructure`: no isometry of a space with a
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.of_conjugacy`: the structure is invariant
+  under conjugacy by a homeomorphism that is Lipschitz in both directions. In particular it depends
+  on the metric only up to bi-Lipschitz equivalence.
+* {forward}`Homeomorph.hasHyperbolicLocalProductStructure_prodCongr_mulLeft₀`: the linear saddle
+  $`(u, v) \mapsto (a u, b v)` of $`\mathbb{R} \times \mathbb{R}` with $`|b| < 1 < |a|` has
+  hyperbolic local product structure, while
+  {forward}`Isometry.not_hasHyperbolicLocalProductStructure`: no isometry of a space with a
   non-isolated point has it.
 
 ## References
 
-* R. Bowen, *Periodic points and measures for Axiom A diffeomorphisms*, Trans. Amer. Math. Soc.
+* R. Bowen, _Periodic points and measures for Axiom A diffeomorphisms_, Trans. Amer. Math. Soc.
   154 (1971), 377–397, §§1–2: the local stable and unstable sets, the axioms (A2) and (A3), and
   Lemma 2.3 on expansivity.
 -/
@@ -76,8 +84,9 @@ namespace TauCeti
 
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
-/-- The local stable set `W^s_δ(x)` of a map `f`: the points `y` whose forward orbit stays within
-distance `δ` of that of `x`, `dist (f^[n] x) (f^[n] y) ≤ δ` for every `n : ℕ`. -/
+/-- The local stable set $`W^s_{\delta}(x)` of a map {lean}`f`: the points $`y` whose forward orbit
+stays within distance {lean}`δ` of that of {lean}`x`,
+$`\operatorname{dist} (f^n x) (f^n y) \le \delta` for every $`n : \mathbb{N}`. -/
 def localStableSet (f : X → X) (x : X) (δ : ℝ) : Set X :=
   {y | ∀ n : ℕ, dist (f^[n] x) (f^[n] y) ≤ δ}
 
@@ -106,14 +115,15 @@ theorem apply_mem_localStableSet (hy : y ∈ localStableSet f x δ) :
     f y ∈ localStableSet f (f x) δ := fun n ↦ by
   simpa only [← iterate_succ_apply] using hy (n + 1)
 
-/-- A local stable set of `f` lies in the local stable set of each iterate `f^[k]` of the same
+/-- A local stable set of {lean}`f` lies in the local stable set of each iterate $`f^k` of the same
 radius. -/
 theorem localStableSet_subset_iterate (k : ℕ) :
     localStableSet f x δ ⊆ localStableSet f^[k] x δ := fun _ hy n ↦ by
   simpa only [← iterate_mul] using hy (k * n)
 
-/-- Conversely, for a uniformly continuous map `f` and `k ≥ 1`, the local stable sets of `f^[k]`
-of some positive radius lie in the local stable sets of `f` of a given radius `ε > 0`. -/
+/-- Conversely, for a uniformly continuous map {lean}`f` and $`k \ge 1`, the local stable sets of
+$`f^k` of some positive radius lie in the local stable sets of {lean}`f` of a given radius
+$`\varepsilon > 0`. -/
 theorem exists_localStableSet_iterate_subset (hf : UniformContinuous f) {k : ℕ} (hk : 0 < k)
     (hε : 0 < ε) : ∃ δ > 0, ∀ x, localStableSet f^[k] x δ ⊆ localStableSet f x ε := by
   have hF : UniformContinuous fun a (j : Fin k) ↦ f^[j] a :=
@@ -135,8 +145,9 @@ open TauCeti
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → X} {g : Y → Y}
   {h : X → Y}
 
-/-- A `K`-Lipschitz semiconjugacy from `f` to `g` maps the local stable sets of `f` of radius `δ`
-into the local stable sets of `g` of radius `K * δ`. -/
+/-- A {lean}`K`-Lipschitz semiconjugacy from {lean}`f` to {lean}`g` maps the local stable sets of
+{lean}`f` of radius {lean}`δ` into the local stable sets of {lean}`g` of radius $`K \cdot \delta`.
+-/
 theorem mapsTo_localStableSet (hh : Semiconj h f g) {K : ℝ≥0} (hK : LipschitzWith K h) (x : X)
     (δ : ℝ) : MapsTo h (localStableSet f x δ) (localStableSet g (h x) (K * δ)) := fun y hy n ↦ by
   rw [← (hh.iterate_right n).eq, ← (hh.iterate_right n).eq]
@@ -150,8 +161,9 @@ open TauCeti
 
 variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
-/-- The local unstable set `W^u_δ(x)` of a homeomorphism `f`: the points `y` whose backward orbit
-stays within distance `δ` of that of `x`; it is the local stable set of `f.symm`. -/
+/-- The local unstable set $`W^u_{\delta}(x)` of a homeomorphism {lean}`f`: the points $`y` whose
+backward orbit stays within distance {lean}`δ` of that of {lean}`x`; it is the local stable set of
+{lean}`f.symm`. -/
 def localUnstableSet (f : X ≃ₜ X) (x : X) (δ : ℝ) : Set X :=
   localStableSet f.symm x δ
 
@@ -188,8 +200,8 @@ theorem symm_apply_mem_localUnstableSet (hy : y ∈ f.localUnstableSet x δ) :
     f.symm y ∈ f.localUnstableSet (f.symm x) δ :=
   apply_mem_localStableSet hy
 
-/-- The map `f` carries a point of `W^u_δ(x)` into `W^u_δ(f x)` as soon as the two images are
-`δ`-close, the only new time constraint. -/
+/-- The map {lean}`f` carries a point of $`W^u_{\delta}(x)` into $`W^u_{\delta}(f x)` as soon as the
+two images are {lean}`δ`-close, the only new time constraint. -/
 theorem apply_mem_localUnstableSet (hy : y ∈ f.localUnstableSet x δ)
     (h : dist (f x) (f y) ≤ δ) : f y ∈ f.localUnstableSet (f x) δ := by
   refine mem_localUnstableSet_iff.2 fun n ↦ ?_
@@ -197,21 +209,22 @@ theorem apply_mem_localUnstableSet (hy : y ∈ f.localUnstableSet x δ)
   | zero => simpa using h
   | succ n => simpa only [iterate_succ_apply, symm_apply_apply] using hy n
 
-/-- The inverse map carries a point of `W^s_δ(x)` into `W^s_δ(f⁻¹ x)` as soon as the two images
-are `δ`-close. -/
+/-- The inverse map carries a point of $`W^s_{\delta}(x)` into $`W^s_{\delta}(f^{-1} x)` as soon as
+the two images are {lean}`δ`-close. -/
 theorem symm_apply_mem_localStableSet (hy : y ∈ localStableSet f x δ)
     (h : dist (f.symm x) (f.symm y) ≤ δ) : f.symm y ∈ localStableSet f (f.symm x) δ := by
   simpa using f.symm.apply_mem_localUnstableSet (by simpa using hy) h
 
-/-- The local unstable sets of a power `f ^ k` are the local stable sets of the iterate
-`f.symm^[k]` of the inverse. -/
+/-- The local unstable sets of a power $`f^k` are the local stable sets of the iterate
+{lean}`f.symm^[k]` of the inverse. -/
 @[simp]
 theorem localUnstableSet_pow (k : ℕ) :
     (f ^ k).localUnstableSet x δ = localStableSet f.symm^[k] x δ := by
   rw [localUnstableSet, coe_pow_symm]
 
-/-- A point lies in both the local stable and the local unstable set of `x` of radius `δ` exactly
-when its orbit stays within `δ` of that of `x` at every integer time. -/
+/-- A point lies in both the local stable and the local unstable set of {lean}`x` of radius
+{lean}`δ` exactly when its orbit stays within {lean}`δ` of that of {lean}`x` at every integer time.
+-/
 theorem mem_localStableSet_inter_localUnstableSet_iff :
     y ∈ localStableSet f x δ ∩ f.localUnstableSet x δ ↔
       ∀ n : ℤ, dist ((f ^ n) x) ((f ^ n) y) ≤ δ := by
@@ -224,17 +237,19 @@ theorem mem_localStableSet_inter_localUnstableSet_iff :
 
 end LocalUnstableSet
 
-/-- A homeomorphism `f` has hyperbolic local product structure when it satisfies Bowen's axioms
-(A2) and (A3): close points `x` and `z` have local stable and unstable sets `W^s_δ(x)` and
-`W^u_δ(z)` that meet, at every scale `δ > 0`, and at some scale the local stable sets contract
-exponentially in forward time and the local unstable sets in backward time. -/
+/-- A homeomorphism {lean}`f` has hyperbolic local product structure when it satisfies Bowen's
+axioms (A2) and (A3): close points $`x` and $`z` have local stable and unstable sets
+$`W^s_{\delta}(x)` and $`W^u_{\delta}(z)` that meet, at every scale $`\delta > 0`, and at some scale
+the local stable sets contract exponentially in forward time and the local unstable sets in backward
+time. -/
 structure HasHyperbolicLocalProductStructure (f : X ≃ₜ X) : Prop where
-  /-- (A2): at every scale `δ > 0`, close points have intersecting local stable and unstable
+  /-- (A2): at every scale $`\delta > 0`, close points have intersecting local stable and unstable
   sets. -/
   inter_nonempty : ∀ δ > (0 : ℝ), ∃ e > (0 : ℝ), ∀ ⦃x z : X⦄, dist x z < e →
     (localStableSet f x δ ∩ f.localUnstableSet z δ).Nonempty
-  /-- (A3): at some scale `δ*`, the local stable sets contract exponentially in forward time and
-  the local unstable sets in backward time, at rate `c * ρ ^ n` with `0 < ρ < 1` and `c ≥ 1`. -/
+  /-- (A3): at some scale $`\delta^*`, the local stable sets contract exponentially in forward time
+  and the local unstable sets in backward time, at rate $`c \cdot \rho^n` with $`0 < \rho < 1` and
+  $`c \ge 1`. -/
   contraction : ∃ δ > (0 : ℝ), ∃ ρ ∈ Ioo (0 : ℝ) 1, ∃ c ≥ (1 : ℝ),
     (∀ ⦃x y : X⦄, y ∈ localStableSet f x δ →
       ∀ n : ℕ, dist (f^[n] x) (f^[n] y) ≤ c * ρ ^ n * dist x y) ∧
@@ -258,9 +273,9 @@ protected theorem symm (hf : f.HasHyperbolicLocalProductStructure) :
     obtain ⟨δ, hδ, ρ, hρ, c, hc, hs, hu⟩ := hf.contraction
     exact ⟨δ, hδ, ρ, hρ, c, hc, hu, by simpa using hs⟩
 
-/-- Powers `f ^ k`, `k ≥ 1`, of a homeomorphism with hyperbolic local product structure that is
-uniformly continuous in both directions have hyperbolic local product structure. The local
-stable sets of `f ^ k` at a small scale lie in those of `f`, so they contract at rate `ρ ^ k`. -/
+/-- Powers $`f^k`, $`k \ge 1`, of a homeomorphism with hyperbolic local product structure that is
+uniformly continuous in both directions have hyperbolic local product structure. The local stable
+sets of $`f^k` at a small scale lie in those of {lean}`f`, so they contract at rate $`\rho^k`. -/
 protected theorem pow (hf : f.HasHyperbolicLocalProductStructure) (hu : UniformContinuous f)
     (hu' : UniformContinuous f.symm) {k : ℕ} (hk : 0 < k) :
     (f ^ k).HasHyperbolicLocalProductStructure := by
@@ -283,7 +298,7 @@ protected theorem pow (hf : f.HasHyperbolicLocalProductStructure) (hu : UniformC
       exact hun (h₂ x (localStableSet_mono (min_le_right _ _) hy)) (k * n)
 
 /-- The forward contraction estimate on local stable sets passes along a bi-Lipschitz
-conjugacy `φ`, with inverse `ψ`, at a smaller scale and with a larger constant. -/
+conjugacy {lean}`φ`, with inverse {lean}`ψ`, at a smaller scale and with a larger constant. -/
 private theorem contraction_of_semiconj {f : X → X} {g : Y → Y} {φ : X → Y} {ψ : Y → X}
     (hφ : Semiconj φ f g) (hψ : Semiconj ψ g f) (hφψ : LeftInverse φ ψ) {K K' : ℝ≥0}
     (hK : LipschitzWith K φ) (hK' : LipschitzWith K' ψ) (hK'₀ : (0 : ℝ) < K') {δ ρ c : ℝ}
@@ -302,10 +317,10 @@ private theorem contraction_of_semiconj {f : X → X} {g : Y → Y} {φ : X → 
         exact (hcon hy' n).trans (by gcongr; exact hK'.dist_le_mul x y)
     _ = K * c * K' * ρ ^ n * dist x y := by ring
 
-/-- Hyperbolic local product structure is invariant under conjugacy by a homeomorphism `h` that
-is Lipschitz in both directions; only the constants `e`, `δ*` and `c` change. Applied to the
-identity map between two bi-Lipschitz equivalent metrics, this says that the structure depends on
-the metric only up to bi-Lipschitz equivalence. -/
+/-- Hyperbolic local product structure is invariant under conjugacy by a homeomorphism {lean}`h`
+that is Lipschitz in both directions; only the constants $`e`, $`\delta^*` and $`c` change. Applied
+to the identity map between two bi-Lipschitz equivalent metrics, this says that the structure
+depends on the metric only up to bi-Lipschitz equivalence. -/
 theorem of_conjugacy (hf : f.HasHyperbolicLocalProductStructure) {g : Y ≃ₜ Y} (h : X ≃ₜ Y)
     (hfg : Semiconj h f g) {K K' : ℝ≥0} (hK : LipschitzWith K h)
     (hK' : LipschitzWith K' h.symm) : g.HasHyperbolicLocalProductStructure := by
@@ -355,9 +370,10 @@ open Homeomorph
 
 variable {X : Type*} [MetricSpace X] {f : X ≃ₜ X} {x y z w w' : X} {δ ε : ℝ}
 
-/-- For a homeomorphism `f` that is expansive with constant `ε`, the intersection
-`W^s_δ(a) ∩ W^u_η(b)` has at most one point when `2 δ ≤ ε` and `2 η ≤ ε`: two of its points stay
-within `ε` of each other at all integer times. -/
+/-- For a homeomorphism {lean}`f` that is expansive with constant {lean}`ε`, the intersection
+$`W^s_{\delta}(a) \cap W^u_{\eta}(b)` has at most one point when $`2 \delta \le \varepsilon` and
+$`2 \eta \le \varepsilon`: two of its points stay within {lean}`ε` of each other at all integer
+times. -/
 theorem IsExpansive.subsingleton_localStableSet_inter_localUnstableSet
     (h : IsExpansive f.toEquiv ε) {η : ℝ} (hδ : 2 * δ ≤ ε) (hη : 2 * η ≤ ε) (a b : X) :
     (localStableSet f a δ ∩ f.localUnstableSet b η).Subsingleton := by
@@ -369,9 +385,10 @@ theorem IsExpansive.subsingleton_localStableSet_inter_localUnstableSet
   · linarith [dist_triangle_left (f.symm^[m] w) (f.symm^[m] w') (f.symm^[m] b), hwu m, hw'u m]
 
 /-- The intersections of local stable and unstable sets are carried to each other by an expansive
-homeomorphism `f`: if `w ∈ W^s_δ(x) ∩ W^u_δ(z)` and `w' ∈ W^s_δ(f x) ∩ W^u_δ(f z)`, where
-`f x` and `f z` are `δ`-close and `4 δ` is at most an expansivity constant, then `f w = w'`. In
-terms of the bracket, `f [x, z] = [f x, f z]`. -/
+homeomorphism {lean}`f`: if $`w \in W^s_{\delta}(x) \cap W^u_{\delta}(z)` and
+$`w' \in W^s_{\delta}(f x) \cap W^u_{\delta}(f z)`, where {lean}`f x` and {lean}`f z` are
+{lean}`δ`-close and $`4 \delta` is at most an expansivity constant, then {lean}`f w = w'`. In terms
+of the bracket, $`f([x, z]) = [f(x), f(z)]`. -/
 theorem IsExpansive.apply_eq_of_mem_localStableSet_inter_localUnstableSet
     (h : IsExpansive f.toEquiv ε) (hδ : 4 * δ ≤ ε) (hxz : dist (f x) (f z) ≤ δ)
     (hw : w ∈ localStableSet f x δ ∩ f.localUnstableSet z δ)
@@ -393,10 +410,10 @@ open TauCeti
 
 variable {X : Type*} [MetricSpace X] {f : X ≃ₜ X}
 
-/-- Under an exponential contraction of the local unstable sets of radius `δ` in backward time,
-a point whose orbit stays within `δ` of that of `x` at all integer times is `x`: its forward
-iterates stay in the local unstable sets along the orbit of `x`, and pulling them back contracts
-their distance to `0`. -/
+/-- Under an exponential contraction of the local unstable sets of radius {lean}`δ` in backward
+time, a point whose orbit stays within {lean}`δ` of that of {lean}`x` at all integer times is
+{lean}`x`: its forward iterates stay in the local unstable sets along the orbit of {lean}`x`, and
+pulling them back contracts their distance to $`0`. -/
 private theorem eq_of_mem_localStableSet_inter_localUnstableSet {δ ρ c : ℝ} (hρ₀ : 0 ≤ ρ)
     (hρ₁ : ρ < 1) (hc : 0 ≤ c)
     (hcon : ∀ ⦃x y : X⦄, y ∈ f.localUnstableSet x δ →
@@ -417,10 +434,10 @@ private theorem eq_of_mem_localStableSet_inter_localUnstableSet {δ ρ c : ℝ} 
     simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one hρ₀ hρ₁).const_mul c).mul_const δ
   exact dist_le_zero.1 (ge_of_tendsto' hlim hle)
 
-/-- A homeomorphism whose local unstable sets of radius `δ` contract exponentially in backward
-time is expansive with constant `δ`. Applied to the backward estimate of the contraction axiom
-(A3), a homeomorphism with hyperbolic local product structure is expansive with the (A3) scale `δ*`
-as constant. -/
+/-- A homeomorphism whose local unstable sets of radius {lean}`δ` contract exponentially in backward
+time is expansive with constant {lean}`δ`. Applied to the backward estimate of the contraction axiom
+(A3), a homeomorphism with hyperbolic local product structure is expansive with the (A3) scale
+$`\delta^*` as constant. -/
 theorem isExpansive_toEquiv_of_contraction {δ ρ c : ℝ} (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1) (hc : 0 ≤ c)
     (hcon : ∀ ⦃x y : X⦄, y ∈ f.localUnstableSet x δ →
       ∀ n : ℕ, dist (f.symm^[n] x) (f.symm^[n] y) ≤ c * ρ ^ n * dist x y) :
@@ -438,16 +455,18 @@ open TauCeti
 
 variable {X : Type*} [MetricSpace X] {f : X ≃ₜ X}
 
-/-- A homeomorphism with hyperbolic local product structure is expansive: for some `δ > 0`, two
-points whose orbits stay `δ`-close at all integer times coincide. The constant can be taken to be
-the scale of the contraction axiom (A3), see `Homeomorph.isExpansive_toEquiv_of_contraction`. -/
+/-- A homeomorphism with hyperbolic local product structure is expansive: for some $`\delta > 0`,
+two points whose orbits stay $`\delta`-close at all integer times coincide. The constant can be
+taken to be the scale of the contraction axiom (A3), see
+{name}`Homeomorph.isExpansive_toEquiv_of_contraction`. -/
 theorem exists_isExpansive (hf : f.HasHyperbolicLocalProductStructure) :
     ∃ δ > 0, IsExpansive f.toEquiv δ := by
   obtain ⟨δ, hδ, ρ, ⟨hρ₀, hρ₁⟩, c, hc, -, hu⟩ := hf.contraction
   exact ⟨δ, hδ, isExpansive_toEquiv_of_contraction hρ₀.le hρ₁ (by linarith) hu⟩
 
-/-- At every sufficiently small scale `δ`, close points `x` and `z` have local stable and unstable
-sets `W^s_δ(x)` and `W^u_δ(z)` meeting in exactly one point, the bracket `[x, z]`. -/
+/-- At every sufficiently small scale $`\delta`, close points $`x` and $`z` have local stable and
+unstable sets $`W^s_{\delta}(x)` and $`W^u_{\delta}(z)` meeting in exactly one point, the bracket
+$`[x, z]`. -/
 theorem existsUnique_mem_localStableSet_inter_localUnstableSet
     (hf : f.HasHyperbolicLocalProductStructure) :
     ∃ δ₀ > (0 : ℝ), ∀ δ ∈ Ioc 0 δ₀, ∃ e > (0 : ℝ), ∀ ⦃x z : X⦄, dist x z < e →
@@ -479,25 +498,26 @@ namespace Homeomorph
 
 open TauCeti
 
-/-- On the local stable sets of `(u, v) ↦ (α u, β v)` with `1 < |α|`, the first coordinate is
-constant. -/
+/-- On the local stable sets of $`(u, v) \mapsto (\alpha u, \beta v)` with $`1 < |\alpha|`, the
+first coordinate is constant. -/
 private theorem fst_eq_of_mem_localStableSet_map_mul_left {α β δ : ℝ} (hα : 1 < |α|)
     {p q : ℝ × ℝ} (hq : q ∈ localStableSet (Prod.map (α * ·) (β * ·)) p δ) :
     dist p.1 q.1 = 0 :=
   eq_zero_of_forall_pow_mul_le (Real.norm_eq_abs α ▸ hα) dist_nonneg fun n ↦
     (le_max_left _ _).trans ((dist_iterate_prodMap_mul_left α β n p q).symm.trans_le (hq n))
 
-/-- On the local stable sets of `(u, v) ↦ (α u, β v)` with `1 < |β|`, the second coordinate is
-constant. -/
+/-- On the local stable sets of $`(u, v) \mapsto (\alpha u, \beta v)` with $`1 < |\beta|`, the
+second coordinate is constant. -/
 private theorem snd_eq_of_mem_localStableSet_map_mul_left {α β δ : ℝ} (hβ : 1 < |β|)
     {p q : ℝ × ℝ} (hq : q ∈ localStableSet (Prod.map (α * ·) (β * ·)) p δ) :
     dist p.2 q.2 = 0 :=
   eq_zero_of_forall_pow_mul_le (Real.norm_eq_abs β ▸ hβ) dist_nonneg fun n ↦
     (le_max_right _ _).trans ((dist_iterate_prodMap_mul_left α β n p q).symm.trans_le (hq n))
 
-/-- The linear saddle `(u, v) ↦ (a u, b v)` of `ℝ × ℝ`, with `|b| < 1 < |a|`, has hyperbolic
-local product structure for the maximum distance: its local stable sets are vertical segments, its
-local unstable sets horizontal segments, and they contract at the rate `max |b| |a|⁻¹`. -/
+/-- The linear saddle $`(u, v) \mapsto (a u, b v)` of $`\mathbb{R} \times \mathbb{R}`, with
+$`|b| < 1 < |a|`, has hyperbolic local product structure for the maximum distance: its local stable
+sets are vertical segments, its local unstable sets horizontal segments, and they contract at the
+rate {lean}`max |b| |a|⁻¹`. -/
 theorem hasHyperbolicLocalProductStructure_prodCongr_mulLeft₀ {a b : ℝ} (ha : 1 < |a|)
     (hb₀ : b ≠ 0) (hb : |b| < 1) :
     ((Homeomorph.mulLeft₀ a (abs_pos.1 (one_pos.trans ha))).prodCongr

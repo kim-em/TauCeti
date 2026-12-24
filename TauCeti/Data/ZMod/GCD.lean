@@ -13,12 +13,12 @@ set_option doc.verso true
 /-!
 # Gcd detection by reduction of residues
 
-For a divisor $`d \mid n`, reduction of a residue `t : ZMod n` modulo $`d` vanishes exactly
-when `d ∣ gcd(t.val, n)`, that is, when `d ∣ t.val`. This holds even for $`n = 0`, where `t.val`
-is an absolute value.
-For positive $`n`, vanishing modulo one prime divisor and nonvanishing modulo another
-therefore certify a proper factor of $`n`. The positivity restriction matters: a gcd
-with $`0` cannot be strictly smaller than $`0`.
+For a divisor $`d \mid n`, reduction of a residue {forward_lean}`(t : ZMod n)` modulo $`d` vanishes
+exactly when {forward_lean}`d ∣ Nat.gcd (t : ZMod n).val n`, that is, when
+{forward_lean}`d ∣ (t : ZMod n).val`. This holds even for $`n = 0`, where
+{forward_lean}`(t : ZMod n).val` is an absolute value. For positive $`n`, vanishing modulo one prime
+divisor and nonvanishing modulo another therefore certify a proper factor of $`n`. The positivity
+restriction matters: a gcd with $`0` cannot be strictly smaller than $`0`.
 
 These statements distinguish detection of a prime divisor from detection of a proper
 factor. They apply, in particular, to denominators in elliptic-curve factorization.

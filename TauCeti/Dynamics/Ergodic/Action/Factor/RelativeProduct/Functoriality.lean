@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.Action.Factor.RelativeProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the relatively independent product
 
-Let `π : X → Z` and `q : Y → Z` carry finite measures `μ` and `ν` to `ρ`. If `e : X → X'` and
-`f : Y → Y'` are measurable maps over the base, `π' ∘ e = π` and `q' ∘ f = q`, then the relatively
-independent product of the image measures over `π'` and `q'` is the image of
-`relativeIndependentJoining π q μ ν` under `Prod.map e f`
-(`TauCeti.relativeIndependentJoining_map_map`). The disintegration of `μ.map e` over `π'` is the
-image of the disintegration of `μ` over `π` (`TauCeti.factorDisintegration_map_ae_eq`), by
-Mathlib's `ProbabilityTheory.condDistrib_map` and `ProbabilityTheory.condDistrib_comp`. In
+Let $`\pi : X \to Z` and $`q : Y \to Z` carry finite measures $`\mu` and $`\nu` to $`\rho`. If
+$`e : X \to X'` and $`f : Y \to Y'` are measurable maps over the base, $`\pi' \circ e = \pi` and
+$`q' \circ f = q`, then the relatively independent product of the image measures over $`\pi'` and
+$`q'` is the image of $`\operatorname{relativeIndependentJoining}(\pi, q, \mu, \nu)` under
+{forward_lean}`Prod.map e f` ({forward}`TauCeti.relativeIndependentJoining_map_map`). The
+disintegration of $`\operatorname{map}(e, \mu)` over $`\pi'` is the image of the disintegration of
+$`\mu` over $`\pi` ({name}`TauCeti.factorDisintegration_map_ae_eq`), by Mathlib's
+{name}`ProbabilityTheory.condDistrib_map` and {name}`ProbabilityTheory.condDistrib_comp`. In
 particular this applies to measurable equivalences over the base, the isomorphisms of factors.
 
 ## Main results
 
-* `TauCeti.relativeIndependentJoining_map_map`: functoriality of the relatively independent
+* {forward}`TauCeti.relativeIndependentJoining_map_map`: functoriality of the relatively independent
   product under maps over the base.
 -/
 
@@ -38,11 +42,13 @@ variable {X Y Z X' Y' : Type*} [MeasurableSpace X] [StandardBorelSpace X] [Nonem
   {μ : Measure X} [IsFiniteMeasure μ] {ν : Measure Y} [IsFiniteMeasure ν] {ρ : Measure Z}
   {π : X → Z} {q : Y → Z} {π' : X' → Z} {q' : Y' → Z}
 
-/-- **Functoriality over the base.** Let `π` and `q` carry `μ` and `ν` to `ρ`, and let `e` and `f`
-be measurable maps over the base, `π' ∘ e = π` and `q' ∘ f = q`. Then the relatively independent
-product of `μ.map e` and `ν.map f` over `π'` and `q'` is the image of the relatively independent
-product of `μ` and `ν` under `Prod.map e f`. This applies in particular to measurable
-equivalences `e : X ≃ᵐ X'` and `f : Y ≃ᵐ Y'` over the base, via `e.measurable` and `f.measurable`.
+/-- *Functoriality over the base.* Let {lean}`π` and {lean}`q` carry {lean}`μ` and {lean}`ν` to
+{lean}`ρ`, and let {lean}`e` and {lean}`f` be measurable maps over the base, $`\pi' \circ e = \pi`
+and $`q' \circ f = q`. Then the relatively independent product of {lean}`μ.map e` and
+{lean}`ν.map f` over {lean}`π'` and {lean}`q'` is the image of the relatively independent product of
+{lean}`μ` and {lean}`ν` under {lean}`Prod.map e f`. This applies in particular to measurable
+equivalences {lean}`e : X ≃ᵐ X'` and {lean}`f : Y ≃ᵐ Y'` over the base, via
+{name}`MeasurableEquiv.measurable` of $`e` and {name}`MeasurableEquiv.measurable` of $`f`.
 -/
 theorem relativeIndependentJoining_map_map (hπ : MeasurePreserving π μ ρ)
     (hq : MeasurePreserving q ν ρ) {e : X → X'} {f : Y → Y'} (he : Measurable e)

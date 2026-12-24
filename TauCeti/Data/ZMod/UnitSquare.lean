@@ -10,24 +10,27 @@ import TauCeti.Data.ZMod.BinaryQuadraticForm
 import Mathlib.Algebra.Ring.Int.Parity
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit squares modulo powers of two
 
-Every element of the form `1 + 8a` is the square of a unit modulo `2^{k+1}`.
-The square root has the form `1 + 4t`: the bijection `t ↦ 2t² + t` supplies `t`.
+Every element of the form $`1 + 8a` is the square of a unit modulo $`2^{k+1}`.
+The square root has the form $`1 + 4t`: the bijection $`t \mapsto 2t^2 + t` supplies $`t`.
 In particular, an integer congruent to one modulo eight gives a unit square at every
-positive dyadic exponent. The variant `5 - 4r`, for a unit `r`, provides the rotation
+positive dyadic exponent. The variant $`5 - 4r`, for a unit $`r`, provides the rotation
 coefficient for pairs of odd cyclic dyadic forms.
 
 For any modulus divisible by sixteen, the kernel of reduction to half the modulus
-consists of squares (`ZMod.isSquare_of_cast_half_eq_one`). This also applies when the
+consists of squares ({forward}`ZMod.isSquare_of_cast_half_eq_one`). This also applies when the
 modulus has odd factors and gives the dyadic conductor bound for quadratic characters.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §93.
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §93.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(c).
 -/
 
@@ -50,7 +53,7 @@ theorem unit_val_sq_modEq_eight {k : ℕ} [NeZero k] (u : (ZMod (2 ^ k))ˣ) :
   simpa only [neg_sub] using dvd_neg.mpr (Int.eight_dvd_sq_sub_one_of_odd hodd)
 
 /-- If sixteen divides the modulus, every residue that becomes one modulo half the
-modulus is a square. The modulus may be zero, in which case the hypothesis forces `x = 1`. -/
+modulus is a square. The modulus may be zero, in which case the hypothesis forces $`x = 1`. -/
 theorem isSquare_of_cast_half_eq_one {N : ℕ} (x : ZMod N) (hN : 16 ∣ N)
     (hx : (x.cast : ZMod (N / 2)) = 1) : IsSquare x := by
   obtain ⟨m, rfl⟩ := hN
@@ -73,7 +76,7 @@ theorem isSquare_of_cast_half_eq_one {N : ℕ} (x : ZMod N) (hN : 16 ∣ N)
   refine (isSquare_iff_exists_sq _).mpr ⟨1 + 4 * (m : ZMod (16 * m)) * t, ?_⟩
   linear_combination ht' - (m * (t : ZMod (16 * m)) ^ 2) * hz
 
-/-- Every residue `1 + 8a` modulo `2^{k+1}` is the square of a unit. -/
+/-- Every residue $`1 + 8a` modulo $`2^{k+1}` is the square of a unit. -/
 theorem exists_unit_sq_eq_one_add_eight_mul (a : ZMod (2 ^ (k + 1))) :
     ∃ u : (ZMod (2 ^ (k + 1)))ˣ, (u : ZMod (2 ^ (k + 1))) ^ 2 = 1 + 8 * a := by
   obtain ⟨t, ht⟩ := (two_mul_sq_add_bijective (c := 1) isUnit_one).2 a
@@ -82,7 +85,7 @@ theorem exists_unit_sq_eq_one_add_eight_mul (a : ZMod (2 ^ (k + 1))) :
   rw [hu.unit_spec]
   linear_combination 8 * ht
 
-/-- The residue `5 - 4r` is a unit square whenever `r` is a unit modulo `2^{k+1}`. -/
+/-- The residue $`5 - 4r` is a unit square whenever {lean}`r` is a unit modulo $`2^{k+1}`. -/
 theorem exists_unit_sq_eq_five_sub_four_mul {r : ZMod (2 ^ (k + 1))} (hr : IsUnit r) :
     ∃ u : (ZMod (2 ^ (k + 1)))ˣ, (u : ZMod (2 ^ (k + 1))) ^ 2 = 5 - 4 * r := by
   obtain ⟨s, rfl⟩ | ⟨s, rfl⟩ := eq_two_mul_or_eq_two_mul_add_one r

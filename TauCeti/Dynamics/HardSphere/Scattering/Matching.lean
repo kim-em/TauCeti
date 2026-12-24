@@ -7,19 +7,21 @@ module
 
 public import TauCeti.Dynamics.HardSphere.Scattering
 
+set_option doc.verso true
+
 /-!
 # Scattering along a partner function
 
-Given a partner function `e` on the particle labels and a normal `ν i` at every label, the
-velocity of particle `i` is replaced by the first component of `scatter (ν i)` applied to the
-velocities of `i` and of its partner `e i`. A fixed point `e i = i` keeps its velocity, whatever
-its normal.
+Given a partner function $`e` on the particle labels and a normal $`\nu i` at every label, the
+velocity of particle $`i` is replaced by the first component of $`\operatorname{scatter}(\nu(i))`
+applied to the velocities of $`i` and of its partner $`e(i)`. A fixed point $`e(i) = i` keeps its
+velocity, whatever its normal.
 
-These local updates assemble into disjoint pair collisions when `e` is involutive and the two
-normals of every nonfixed pair give the same scattering map, for instance when they are opposite
-as contact normals are: the two members of such a pair then receive the two components of one
-application of `scatter`. If moreover every paired normal is zero or a unit vector, the update is
-an involution of the velocity vector.
+These local updates assemble into disjoint pair collisions when $`e` is involutive and the two
+normals of every nonfixed pair give the same scattering map, for instance when they are opposite as
+contact normals are: the two members of such a pair then receive the two components of one
+application of {name}`TauCeti.HardSphere.scatter`. If moreover every paired normal is zero or a unit
+vector, the update is an involution of the velocity vector.
 -/
 
 public section
@@ -30,13 +32,13 @@ namespace TauCeti.HardSphere
 
 variable {α β E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Replace the velocity at each label `i` by the first component of `scatter (ν i)` applied to
-the velocities of `i` and its partner `e i`. -/
+/-- Replace the velocity at each label $`i` by the first component of
+$`\operatorname{scatter}(\nu(i))` applied to the velocities of $`i` and its partner $`e(i)`. -/
 noncomputable def matchingVelocityScatter (e : α → α) (ν : α → E) (v : α → E) : α → E :=
   fun i ↦ (scatter (ν i) (v i, v (e i))).1
 
-/-- The updated velocity at `i` is the first component of `scatter (ν i)` applied to the
-velocities of `i` and `e i`. -/
+/-- The updated velocity at {lean}`i` is the first component of {lean}`scatter (ν i)` applied to the
+velocities of {lean}`i` and {lean}`e i`. -/
 theorem matchingVelocityScatter_apply (e : α → α) (ν v : α → E) (i : α) :
     matchingVelocityScatter e ν v i = (scatter (ν i) (v i, v (e i))).1 := (rfl)
 
@@ -46,10 +48,10 @@ theorem matchingVelocityScatter_apply_of_fixed (e : α → α) (ν v : α → E)
     (hi : e i = i) : matchingVelocityScatter e ν v i = v i := by
   rw [matchingVelocityScatter_apply, hi, scatter_diag]
 
-/-- If `e (e i) = i` and, when `i` is not fixed, the normals at `i` and `e i` give the same
-scattering map (for instance, when they are opposite), then the updated velocities of `i` and
-`e i` are the two components of `scatter (ν i)` applied to their velocities. At a fixed point
-both components are the unchanged velocity. -/
+/-- If {lean}`e (e i) = i` and, when {lean}`i` is not fixed, the normals at {lean}`i` and
+{lean}`e i` give the same scattering map (for instance, when they are opposite), then the updated
+velocities of {lean}`i` and {lean}`e i` are the two components of {lean}`scatter (ν i)` applied to
+their velocities. At a fixed point both components are the unchanged velocity. -/
 theorem matchingVelocityScatter_pair (e : α → α) (ν v : α → E) {i : α} (he : e (e i) = i)
     (hν : e i ≠ i → scatter (ν (e i)) = scatter (ν i)) :
     (matchingVelocityScatter e ν v i, matchingVelocityScatter e ν v (e i)) =
@@ -67,7 +69,7 @@ theorem matchingVelocityScatter_neg (e : α → α) (ν v : α → E) :
   funext i
   simp [matchingVelocityScatter_apply, ← Prod.neg_mk]
 
-/-- Relabelling the particles by `σ` conjugates the partner function and transports the
+/-- Relabelling the particles by {lean}`σ` conjugates the partner function and transports the
 normals and velocities. -/
 theorem matchingVelocityScatter_comp_equiv (e : α → α) (ν v : α → E) (σ : β ≃ α) :
     matchingVelocityScatter (σ.symm ∘ e ∘ σ) (ν ∘ σ) (v ∘ σ) =

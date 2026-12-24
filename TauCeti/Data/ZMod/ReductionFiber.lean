@@ -12,14 +12,16 @@ public import Mathlib.Basic.Real.Basic
 import Mathlib.GroupTheory.Index
 import TauCeti.Data.Nat.Totient
 
+set_option doc.verso true
+
 /-!
 # Fibers of unit reduction with unchanged prime factors
 
-Passing from `ℤ/(nk)` to `ℤ/n` gives exactly `k` unit lifts of each unit provided `n * k ≠ 0`
-and `k` introduces no new prime factors. The fibers are cosets of the kernel, whose cardinality
-is the ratio of the two totients, so every fiber has that many elements. When the prime support
-is unchanged, `Nat.totient_mul_of_primeFactors_subset` identifies the totient ratio with the
-modulus ratio.
+Passing from $`\mathbb{Z}/(nk)` to $`\mathbb{Z}/n` gives exactly $`k` unit lifts of each unit
+provided $`n \cdot k \ne 0` and $`k` introduces no new prime factors. The fibers are cosets of the
+kernel, whose cardinality is the ratio of the two totients, so every fiber has that many elements.
+When the prime support is unchanged, {name}`Nat.totient_mul_of_primeFactors_subset` identifies the
+totient ratio with the modulus ratio.
 
 Conversely, statements about finite samples of naturals descend from the unit lifts of a class to
 the class itself: nonemptiness from a single lift, and a bound for the proportion of samples with a
@@ -31,8 +33,8 @@ public section
 
 namespace ZMod
 
-/-- For `m ≠ 0`, the kernel of the reduction `(ZMod m)ˣ → (ZMod n)ˣ` along `n ∣ m` has
-`φ m / φ n` elements, stated without division. -/
+/-- For $`m \ne 0`, the kernel of the reduction {lean}`(ZMod m)ˣ → (ZMod n)ˣ` along $`n \mid m` has
+$`\varphi m / \varphi n` elements, stated without division. -/
 theorem card_ker_unitsMap_mul_totient {m n : ℕ} [NeZero m] (h : n ∣ m) :
     Nat.card (unitsMap h).ker * n.totient = m.totient := by
   have : NeZero n := ⟨fun hn ↦ NeZero.ne m (eq_zero_of_zero_dvd (hn ▸ h))⟩
@@ -40,8 +42,8 @@ theorem card_ker_unitsMap_mul_totient {m n : ℕ} [NeZero m] (h : n ∣ m) :
   rwa [Nat.card_eq_fintype_card (α := (ZMod n)ˣ), Nat.card_eq_fintype_card (α := (ZMod m)ˣ),
     card_units_eq_totient, card_units_eq_totient] at hcard
 
-/-- If `m ≠ 0`, `n ∣ m`, and `m` and `n` have the same prime factors, each unit modulo `n`
-has exactly `m / n` unit lifts modulo `m`. -/
+/-- If $`m \ne 0`, $`n \mid m`, and {lean}`m` and {lean}`n` have the same prime factors, each unit
+modulo {lean}`n` has exactly $`m / n` unit lifts modulo {lean}`m`. -/
 theorem card_unitsMap_fiber_of_primeFactors_subset {m n : ℕ} [NeZero m] (hmn : n ∣ m)
     (hs : m.primeFactors ⊆ n.primeFactors) (u : (ZMod n)ˣ) :
     Nat.card {v : (ZMod m)ˣ // unitsMap hmn v = u} = m / n := by
@@ -58,15 +60,16 @@ theorem card_unitsMap_fiber_of_primeFactors_subset {m n : ℕ} [NeZero m] (hmn :
       Nat.card_congr (MonoidHom.fiberEquivKerOfSurjective (unitsMap_surjective hmn) u)
     _ = k := Nat.eq_of_mul_eq_mul_right (Nat.totient_pos.mpr hn) h
 
-/-- Every fiber of the reduction `(ZMod m)ˣ → (ZMod n)ˣ` along `n ∣ m`, for `m ≠ 0`, has
-`φ m / φ n` elements, stated without division. -/
+/-- Every fiber of the reduction {lean}`(ZMod m)ˣ → (ZMod n)ˣ` along $`n \mid m`, for $`m \ne 0`,
+has $`\varphi m / \varphi n` elements, stated without division. -/
 theorem card_filter_unitsMap_mul_totient {m n : ℕ} [NeZero m] (h : n ∣ m) (w : (ZMod n)ˣ) :
     (Finset.univ.filter fun v : (ZMod m)ˣ ↦ unitsMap h v = w).card * n.totient = m.totient := by
   rw [← card_ker_unitsMap_mul_totient h, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   congr 1
   exact Nat.card_congr (MonoidHom.fiberEquivKerOfSurjective (unitsMap_surjective h) w)
 
-/-- A sample in the class of a unit lift `b` of `a` along `m ∣ M` lies in the class of `a`. -/
+/-- A sample in the class of a unit lift {lean}`b` of {lean}`a` along $`m \mid M` lies in the class
+of {lean}`a`. -/
 theorem filter_natCast_eq_nonempty_of_unitsMap_eq {m M : ℕ} (d : m ∣ M) {a : (ZMod m)ˣ}
     {b : (ZMod M)ˣ} (hb : unitsMap d b = a) {S : Finset ℕ}
     (h : (S.filter fun p : ℕ ↦ (p : ZMod M) = b).Nonempty) :
@@ -76,9 +79,9 @@ theorem filter_natCast_eq_nonempty_of_unitsMap_eq {m M : ℕ} (d : m ∣ M) {a :
   refine ⟨p, Finset.mem_filter.mpr ⟨hpS, ?_⟩⟩
   rw [← hb, unitsMap_val, ← hpb, cast_natCast d]
 
-/-- Along `m ∣ M`, a bound `η` for the proportion of `bad` samples in every unit lift of `a`
-gives the same bound in the class of `a`, provided the samples in the class of `a` are units
-modulo `M`. There is no loss from the number of lifts. -/
+/-- Along $`m \mid M`, a bound {lean}`η` for the proportion of {lean}`bad` samples in every unit
+lift of {lean}`a` gives the same bound in the class of {lean}`a`, provided the samples in the class
+of {lean}`a` are units modulo {lean}`M`. There is no loss from the number of lifts. -/
 theorem card_filter_le_of_forall_unitsMap_eq {m M : ℕ} [NeZero M] (d : m ∣ M) {a : (ZMod m)ˣ}
     {S : Finset ℕ} (hS : ∀ p ∈ S, (p : ZMod m) = a → IsUnit (p : ZMod M))
     (bad : ℕ → Prop) [DecidablePred bad] {η : ℝ}

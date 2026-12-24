@@ -12,27 +12,34 @@ public import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.MetricSpace.CoveringNumbers
 import Mathlib.Analysis.Asymptotics.ExpGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lipschitz bound for topological entropy
 
-Let `T` be a self-map of a pseudo-emetric space `X`, and `F ⊆ X` a forward-invariant set on
-which `T` is `K`-Lipschitz and whose covering numbers satisfy `N(ε) ≤ C ε^(-D)` for `ε ∈ (0, 1]`
-(Mathlib's `Metric.coveringNumber`). Then `coverEntropy T F ≤ D * log⁺ K = D * max 0 (log K)`
-(`TauCeti.coverEntropy_le_of_lipschitzOnWith`); in particular the entropy is not `⊤`.
+Let $`T` be a self-map of a pseudo-emetric space $`X`, and $`F \subseteq X` a forward-invariant set
+on which $`T` is $`K`-Lipschitz and whose covering numbers satisfy
+$`N(\varepsilon) \le C \varepsilon^{-D}` for $`\varepsilon \in (0, 1]` (Mathlib's
+{name}`Metric.coveringNumber`). Then
+$`\operatorname{coverEntropy}(T, F) \le D \cdot \log^+ K = D \cdot \max(0, \log K)`
+({forward}`TauCeti.coverEntropy_le_of_lipschitzOnWith`); in particular the entropy is not
+{lean}`(⊤ : EReal)`.
 
-With `L = max 1 K`, two points at distance at most `ε / L^n` stay within `ε` of each other for `n`
-steps of `T`, so an `ε / L^n`-cover of `F` is a dynamical cover at scale `ε` and time `n`. It has
-at most `C (L^n / ε)^D = C ε^(-D) (L^D)^n` points, whose exponential growth rate is
-`D log L = D log⁺ K`.
+With {forward_lean}`L = max 1 K`, two points at distance at most $`\varepsilon / L^n` stay within
+$`\varepsilon` of each other for $`n` steps of $`T`, so an $`\varepsilon / L^n`-cover of $`F` is a
+dynamical cover at scale $`\varepsilon` and time $`n`. It has at most
+$`C (L^n / \varepsilon)^D = C \varepsilon^{-D} (L^D)^n` points, whose exponential growth rate is
+$`D \log L = D \log^+ K`.
 
 ## Main results
 
-* `TauCeti.coverEntropy_le_of_lipschitzOnWith`: the bound `D * log⁺ K`.
+* {forward}`TauCeti.coverEntropy_le_of_lipschitzOnWith`: the bound $`D \cdot \log^+ K`.
 
 ## References
 
-* A. Katok and B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*,
+* A. Katok and B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_,
   Encyclopedia of Mathematics and its Applications 54, Cambridge University Press, 1995, §3.2
   (topological entropy; the bound for Lipschitz maps in terms of box dimension).
 -/
@@ -46,8 +53,9 @@ open scoped Uniformity ENNReal NNReal Real
 
 variable {X : Type*} [PseudoEMetricSpace X] {T : X → X} {F : Set X} {K C : ℝ≥0} {D : ℝ}
 
-/-- At scale `ε ∈ (0, 1]` and time `n`, the minimal dynamical covers of a forward-invariant set
-`F` on which `T` is `K`-Lipschitz are bounded by `C ε^(-D) (max 1 K ^ D)^n`. -/
+/-- At scale $`\varepsilon \in (0, 1]` and time {lean}`n`, the minimal dynamical covers of a
+forward-invariant set {lean}`F` on which {lean}`T` is {lean}`K`-Lipschitz are bounded by
+$`C \varepsilon^{-D} (\max 1 K^D)^n`. -/
 private lemma coverMincard_le_of_lipschitzOnWith (hT : LipschitzOnWith K T F) (hF : MapsTo T F F)
     (hN : ∀ ε : ℝ≥0, 0 < ε → ε ≤ 1 →
       (coveringNumber ε F : ℝ≥0∞) ≤ ((C * ε⁻¹ ^ D : ℝ≥0) : ℝ≥0∞))
@@ -103,11 +111,13 @@ private lemma coverEntropyEntourage_le_of_lipschitzOnWith (hT : LipschitzOnWith 
     (Eventually.of_forall (coverMincard_le_of_lipschitzOnWith hT hF hN hε0 hε1))).trans_eq
     expGrowthSup_pow
 
-/-- **Lipschitz bound.** If `F` is forward-invariant under `T`, `T` is `K`-Lipschitz on `F`, and
-the covering numbers of `F` satisfy `N(ε) ≤ C ε^(-D)` for `ε ∈ (0, 1]`, then
-`coverEntropy T F ≤ D * log⁺ K`, where `log⁺ K = max 0 (log K)`; in particular the topological
-entropy of `T` on `F` is not `⊤`. For a globally `K`-Lipschitz `T` and `F = univ`, use
-`hT.lipschitzOnWith` and `mapsTo_univ`. -/
+/-- *Lipschitz bound.* If {lean}`F` is forward-invariant under {lean}`T`, {lean}`T` is
+{lean}`K`-Lipschitz on {lean}`F`, and the covering numbers of {lean}`F` satisfy
+$`N(\varepsilon) \le C \varepsilon^{-D}` for $`\varepsilon \in (0, 1]`, then
+{lean}`coverEntropy T F ≤ D * log⁺ K`, where $`\log^+ K = \max 0 (\log K)`; in particular the
+topological entropy of {lean}`T` on {lean}`F` is not {lean}`(⊤ : EReal)`. For a globally
+{lean}`K`-Lipschitz {lean}`T` and {lean}`F = univ`, use {name}`LipschitzWith.lipschitzOnWith`
+(applied to the global Lipschitz hypothesis hT) and {name}`mapsTo_univ`. -/
 theorem coverEntropy_le_of_lipschitzOnWith (hT : LipschitzOnWith K T F) (hF : MapsTo T F F)
     (hN : ∀ ε : ℝ≥0, 0 < ε → ε ≤ 1 →
       (coveringNumber ε F : ℝ≥0∞) ≤ ((C * ε⁻¹ ^ D : ℝ≥0) : ℝ≥0∞)) :

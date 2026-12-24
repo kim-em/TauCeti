@@ -15,6 +15,8 @@ import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso true
+
 /-!
 # Invariant probabilities of continuous flows
 

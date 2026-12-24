@@ -8,35 +8,40 @@ module
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import TauCeti.Dynamics.PeriodicPts.ToralEndomorphism
 import TauCeti.Dynamics.PeriodicPts.MinimalPeriodCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of minimal period `m` of a toral endomorphism
+# Points of minimal period $`m` of a toral endomorphism
 
-Let `A` be a square integer matrix and `f_A = TauCeti.toralEndomorphism A` the endomorphism of the
-torus `UnitAddTorus ι` it induces. For every `k`, the `Nat.card` of the set of fixed points of
-`f_A^k` is `|det (1 - A ^ k)|` (`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism`); both
-are `0` when there are infinitely many fixed points. If
-`det (1 - A ^ m) ≠ 0`, then `f_A^m` has finitely many fixed points, and for `m ≠ 0` Möbius
-inversion on the divisors of `m` (`Function.natCard_setOfPred_minimalPeriod_eq_sum_moebius`)
-counts the points of minimal period `m`:
+Let $`A` be a square integer matrix and $`f_A` = {forward_lean}`TauCeti.toralEndomorphism A` the
+endomorphism of the torus {forward_lean}`UnitAddTorus ι` it induces. For every $`k`, the
+{name}`Nat.card` of the set of fixed points of $`f_A^k` is $`|\det (1 - A^k)|`
+({name}`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism`); both are $`0` when there are
+infinitely many fixed points. If $`\det (1 - A^m) \ne 0`, then $`f_A^m` has finitely many fixed
+points, and for $`m \ne 0` Möbius inversion on the divisors of $`m`
+({name}`Function.natCard_setOfPred_minimalPeriod_eq_sum_moebius`) counts the points of minimal
+period $`m`:
 
-`#{x | minimalPeriod f_A x = m} = ∑_{k ∣ m} μ (m / k) |det (1 - A ^ k)|`
+$`\#\{x \mid \operatorname{minimalPeriod}(f_A, x) = m\} = \sum_{k \mid m} \mu(m / k) \, |\det (1 - A^k)|`
 
-(`TauCeti.natCard_setOfPred_minimalPeriod_toralEndomorphism_eq_sum_moebius`). The points of
-minimal period `m` form orbits of `m` points each, so `m` divides this integer
-(`Matrix.dvd_sum_moebius_mul_abs_det_one_sub_pow`). For `m = 0` the hypothesis
-`det (1 - A ^ 0) = det 0 ≠ 0` holds only when `ι` is empty; then no point has minimal period `0`,
-and both statements hold with both sides `0`.
+({forward}`TauCeti.natCard_setOfPred_minimalPeriod_toralEndomorphism_eq_sum_moebius`). The points of
+minimal period $`m` form orbits of $`m` points each, so $`m` divides this integer
+({forward}`Matrix.dvd_sum_moebius_mul_abs_det_one_sub_pow`). For $`m = 0` the hypothesis
+$`\det (1 - A^0) = \det 0 \ne 0` holds only when $`\iota` is empty; then no point has minimal period
+$`0`, and both statements hold with both sides $`0`.
 
-The hypothesis `det (1 - A ^ m) ≠ 0` is needed for the count. For the `1 × 1` matrix `A = (-1)`
-and `m = 2`, `f_A` is the map `x ↦ -x` of the circle, all of whose points except `0` and `1/2`
-have minimal period `2`, so `Nat.card` gives `0`, while the sum is `-|det (1 - A)| = -2`.
+The hypothesis $`\det (1 - A^m) \ne 0` is needed for the count. For the $`1 \times 1` matrix
+$`A = (-1)` and $`m = 2`, $`f_A` is the map $`x \mapsto -x` of the circle, all of whose points
+except $`0` and $`1/2` have minimal period $`2`, so {name}`Nat.card` gives $`0`, while the sum is
+$`-|\det (1 - A)| = -2`.
 
 ## Main statements
 
-* `TauCeti.natCard_setOfPred_minimalPeriod_toralEndomorphism_eq_sum_moebius`: the number of
-  points of minimal period `m` of `f_A` is `∑_{k ∣ m} μ (m / k) |det (1 - A ^ k)|`.
-* `Matrix.dvd_sum_moebius_mul_abs_det_one_sub_pow`: `m` divides this sum.
+* {forward}`TauCeti.natCard_setOfPred_minimalPeriod_toralEndomorphism_eq_sum_moebius`: the number of
+  points of minimal period $`m` of $`f_A` is $`\sum_{k \mid m} \mu (m / k) |\det (1 - A^k)|`.
+* {forward}`Matrix.dvd_sum_moebius_mul_abs_det_one_sub_pow`: $`m` divides this sum.
 
 ## References
 
@@ -53,10 +58,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Points of minimal period `m` of a toral endomorphism.** If `det (1 - A ^ m) ≠ 0`, the
-number of points of minimal period `m` of the toral endomorphism of `A` is
-`∑_{k ∣ m} μ (m / k) |det (1 - A ^ k)|`. For `m = 0` the hypothesis says that `ι` is empty, and
-both sides are `0`. -/
+/-- *Points of minimal period {lean}`m` of a toral endomorphism.* If $`\det (1 - A^m) \ne 0`, the
+number of points of minimal period {lean}`m` of the toral endomorphism of {lean}`A` is
+$`\sum_{k \mid m} \mu (m / k) |\det (1 - A^k)|`. For $`m = 0` the hypothesis says that {lean}`ι` is
+empty, and both sides are $`0`. -/
 theorem natCard_setOfPred_minimalPeriod_toralEndomorphism_eq_sum_moebius (A : Matrix ι ι ℤ)
     {m : ℕ} (h : (1 - A ^ m).det ≠ 0) :
     (Nat.card {x | minimalPeriod (toralEndomorphism A) x = m} : ℤ) =
@@ -76,9 +81,9 @@ theorem natCard_setOfPred_minimalPeriod_toralEndomorphism_eq_sum_moebius (A : Ma
   simp only [ptsOfPeriod_eq_fixedPoints_iterate, natCard_fixedPoints_iterate_toralEndomorphism,
     Int.natCast_natAbs]
 
-/-- **Divisibility of the orbit counts of a toral endomorphism.** If `det (1 - A ^ m) ≠ 0`, then
-`m` divides `∑_{k ∣ m} μ (m / k) |det (1 - A ^ k)|`, the number of points of minimal period `m`
-of the toral endomorphism of `A`. -/
+/-- *Divisibility of the orbit counts of a toral endomorphism.* If $`\det (1 - A^m) \ne 0`, then
+{lean}`m` divides $`\sum_{k \mid m} \mu (m / k) |\det (1 - A^k)|`, the number of points of minimal
+period {lean}`m` of the toral endomorphism of {lean}`A`. -/
 theorem _root_.Matrix.dvd_sum_moebius_mul_abs_det_one_sub_pow (A : Matrix ι ι ℤ) {m : ℕ}
     (h : (1 - A ^ m).det ≠ 0) :
     (m : ℤ) ∣ ∑ k ∈ m.divisors, μ (m / k) * |(1 - A ^ k).det| := by

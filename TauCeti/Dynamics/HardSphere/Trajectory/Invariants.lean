@@ -8,17 +8,21 @@ module
 public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Invariants
 public import TauCeti.Dynamics.HardSphere.FreeFlow.Invariants
 public import TauCeti.Dynamics.HardSphere.Trajectory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collision invariants along hard-sphere trajectories
 
-A function of the phase point that is invariant under the free flow and under the contact
-scattering `σ_M` is constant along every hard-sphere trajectory on an order-connected set of times
-(`TauCeti.HardSphere.IsTrajectory.apply_eq_apply_of_invariant`): near each time a trajectory is
-the free motion of its state after that time and of the scattered state before it. In particular
-the total momentum `P(V) = Σ_i v_i` and the kinetic energy `H(V) = ½ Σ_i |v_i|²` are conserved
-along trajectories (`TauCeti.HardSphere.IsTrajectory.totalMomentum_eq`,
-`TauCeti.HardSphere.IsTrajectory.kineticEnergy_eq`), for every diameter `ε`.
+A function of the phase point that is invariant under the free flow and under the contact scattering
+$`\sigma_M` is constant along every hard-sphere trajectory on an order-connected set of times
+({forward}`TauCeti.HardSphere.IsTrajectory.apply_eq_apply_of_invariant`): near each time a
+trajectory is the free motion of its state after that time and of the scattered state before it. In
+particular the total momentum $`P(V) = \Sigma_i v_i` and the kinetic energy
+$`H(V) = \frac{1}{2} \Sigma_i |v_i|^2` are conserved along trajectories
+({forward}`TauCeti.HardSphere.IsTrajectory.totalMomentum_eq`,
+{forward}`TauCeti.HardSphere.IsTrajectory.kineticEnergy_eq`), for every diameter $`\varepsilon`.
 
 ## References
 
@@ -51,7 +55,7 @@ theorem IsTrajectory.apply_eq_apply_of_invariant {β : Type*}
   split_ifs
   exacts [(hfσ _).symm, rfl]
 
-/-- **Conservation of momentum**: the total momentum is constant along a trajectory on an
+/-- *Conservation of momentum*: the total momentum is constant along a trajectory on an
 order-connected set of times. -/
 theorem IsTrajectory.totalMomentum_eq (hZ : IsTrajectory d ε J Z) (hJ : J.OrdConnected)
     {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :
@@ -59,7 +63,7 @@ theorem IsTrajectory.totalMomentum_eq (hZ : IsTrajectory d ε J Z) (hJ : J.OrdCo
   hZ.apply_eq_apply_of_invariant (f := fun W ↦ totalMomentum fun i ↦ (W i).2)
     (totalMomentum_freeFlow) (totalMomentum_contactScatter ε) hJ hs ht
 
-/-- **Conservation of energy**: the kinetic energy is constant along a trajectory on an
+/-- *Conservation of energy*: the kinetic energy is constant along a trajectory on an
 order-connected set of times. -/
 theorem IsTrajectory.kineticEnergy_eq (hZ : IsTrajectory d ε J Z) (hJ : J.OrdConnected)
     {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :

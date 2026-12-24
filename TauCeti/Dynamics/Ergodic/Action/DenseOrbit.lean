@@ -11,6 +11,9 @@ public import TauCeti.Dynamics.Ergodic.Action.AEInvariants
 public import TauCeti.GroupTheory.Subgroup.OneParameterRange
 import Mathlib.Dynamics.Ergodic.Conservative
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dense orbits of ergodic actions
@@ -19,7 +22,7 @@ For an ergodic action, almost every orbit meets each open set of positive measur
 A countable basis then gives a single conull set of points whose orbits are dense
 in the support. For an ergodic one-parameter group that preserves a finite measure
 on a second-countable space,
-`TauCeti.ae_support_subset_closure_image_Ici` gives this density for each forward tail.
+{forward}`TauCeti.ae_support_subset_closure_image_Ici` gives this density for each forward tail.
 -/
 
 public section

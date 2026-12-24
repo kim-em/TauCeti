@@ -9,30 +9,37 @@ public import TauCeti.Dynamics.Ergodic.Action.Joining
 public import Mathlib.MeasureTheory.Measure.Prokhorov
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Action
 public import TauCeti.MeasureTheory.OptimalTransport.Compactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The set of joinings of continuous actions
 
-Let `M` act on measurable spaces `X` and `Y`, and let `μ`, `ν` be measures on them. This file
-studies the set of all joinings of `μ` and `ν` for the two actions (`TauCeti.IsJoiningSMul`).
+Let $`M` act on measurable spaces $`X` and $`Y`, and let $`\mu`, $`\nu` be measures on them. This
+file studies the set of all joinings of $`\mu` and $`\nu` for the two actions
+({name}`TauCeti.IsJoiningSMul`).
 
-The joinings form a convex subset of `Measure (X × Y)` over `ℝ≥0∞`, with no topological
-hypotheses. For continuous actions on Borel pseudometrizable spaces, one of them second-countable,
-the joinings form a closed subset of `ProbabilityMeasure (X × Y)` with its topology of
-convergence in distribution (the weak topology): the intersection of the closed set of couplings
-(`TauCeti.isClosed_setOfPred_isCoupling`) with the closed set of invariant probability measures
-(`MeasureTheory.ProbabilityMeasure.isClosed_setOf_smulInvariantMeasure`). On compact metrizable
-spaces they therefore form a compact set, and when `μ` and `ν` are invariant probability measures
-this set is nonempty: it contains the product joining.
+The joinings form a convex subset of the measures {name}`MeasureTheory.Measure` on $`X \times Y`
+over $`\mathbb{R}\ge0\infty`, with no topological hypotheses. For continuous actions on Borel
+pseudometrizable spaces, one of them second-countable, the joinings form a closed subset of the
+probability measures {name}`MeasureTheory.ProbabilityMeasure` on $`X \times Y` with its topology
+of convergence in distribution (the weak topology): the intersection of the closed set of
+couplings ({name}`TauCeti.isClosed_setOfPred_isCoupling`) with the closed set of invariant
+probability measures ({name}`MeasureTheory.ProbabilityMeasure.isClosed_setOf_smulInvariantMeasure`).
+On compact metrizable spaces they therefore form a compact set, and when $`\mu` and $`\nu` are
+invariant probability measures this set is nonempty: it contains the product joining.
 
 ## Main results
 
-* `TauCeti.convex_setOf_isJoiningSMul`: the joinings of `μ` and `ν` form a convex set.
-* `TauCeti.isClosed_setOf_isJoiningSMul`: for continuous actions on pseudometrizable spaces, one
-  of them second-countable, the joinings form a closed set of probability measures.
-* `TauCeti.isCompact_setOf_isJoiningSMul`: on compact metrizable spaces they form a compact set.
-* `TauCeti.nonempty_setOf_isJoiningSMul`: if `μ` and `ν` are invariant probability measures, the
-  set of joinings is nonempty.
+* {forward}`TauCeti.convex_setOf_isJoiningSMul`: the joinings of $`\mu` and $`\nu` form a convex
+  set.
+* {forward}`TauCeti.isClosed_setOf_isJoiningSMul`: for continuous actions on pseudometrizable
+  spaces, one of them second-countable, the joinings form a closed set of probability measures.
+* {forward}`TauCeti.isCompact_setOf_isJoiningSMul`: on compact metrizable spaces they form a compact
+  set.
+* {forward}`TauCeti.nonempty_setOf_isJoiningSMul`: if $`\mu` and $`\nu` are invariant probability
+  measures, the set of joinings is nonempty.
 -/
 
 public section
@@ -46,10 +53,10 @@ variable {M X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X
 
 variable (M μ ν)
 
-/-- **Convexity.** The joinings of `μ` and `ν` form a convex subset of `Measure (X × Y)` over
-`ℝ≥0∞`. -/
-@[to_additive /-- **Convexity.** The joinings of `μ` and `ν` for additive actions form a convex
-subset of `Measure (X × Y)` over `ℝ≥0∞`. -/]
+/-- *Convexity.* The joinings of {lean}`μ` and {lean}`ν` form a convex subset of
+{lean}`Measure (X × Y)` over $`\mathbb{R}\ge0\infty`. -/
+@[to_additive /-- *Convexity.* The joinings of {lean}`μ` and {lean}`ν` for additive actions form a
+convex subset of {lean}`Measure (X × Y)` over $`\mathbb{R}\ge0\infty`. -/]
 theorem convex_setOf_isJoiningSMul [SMul M X] [SMul M Y] :
     Convex ℝ≥0∞ {ξ : Measure (X × Y) | IsJoiningSMul M μ ν ξ} := by
   rintro ξ ⟨hξ, hξi⟩ ξ' ⟨hξ', hξ'i⟩ a b - - hab
@@ -64,12 +71,12 @@ variable [TopologicalSpace X] [TopologicalSpace Y] [BorelSpace X] [BorelSpace Y]
 
 variable (M μ ν)
 
-/-- **Closedness.** For continuous actions on Borel pseudometrizable spaces, one of them
-second-countable, the joinings of `μ` and `ν` form a closed subset of
-`ProbabilityMeasure (X × Y)` in the topology of convergence in distribution. -/
-@[to_additive /-- **Closedness.** For continuous additive actions on Borel pseudometrizable
-spaces, one of them second-countable, the joinings of `μ` and `ν` form a
-closed subset of `ProbabilityMeasure (X × Y)` in the topology of convergence in distribution. -/]
+/-- *Closedness.* For continuous actions on Borel pseudometrizable spaces, one of them
+second-countable, the joinings of {lean}`μ` and {lean}`ν` form a closed subset of
+{lean}`ProbabilityMeasure (X × Y)` in the topology of convergence in distribution. -/
+@[to_additive /-- *Closedness.* For continuous additive actions on Borel pseudometrizable spaces,
+one of them second-countable, the joinings of {lean}`μ` and {lean}`ν` form a closed subset of
+{lean}`ProbabilityMeasure (X × Y)` in the topology of convergence in distribution. -/]
 theorem isClosed_setOf_isJoiningSMul [SecondCountableTopologyEither X Y] [SMul M X] [SMul M Y]
     [ContinuousConstSMul M X] [ContinuousConstSMul M Y] :
     IsClosed {ξ : ProbabilityMeasure (X × Y) | IsJoiningSMul M μ ν ξ} := by
@@ -87,12 +94,12 @@ theorem isClosed_setOf_isJoiningSMul [SecondCountableTopologyEither X Y] [SMul M
     rw [h]
     exact isClosed_empty
 
-/-- **Compactness.** For continuous actions on compact metrizable spaces, the joinings of `μ` and
-`ν` form a compact subset of `ProbabilityMeasure (X × Y)` in the
-topology of convergence in distribution. -/
-@[to_additive /-- **Compactness.** For continuous additive actions on compact metrizable spaces,
-the joinings of `μ` and `ν` form a compact subset of `ProbabilityMeasure (X × Y)` in the
-topology of convergence in distribution. -/]
+/-- *Compactness.* For continuous actions on compact metrizable spaces, the joinings of {lean}`μ`
+and {lean}`ν` form a compact subset of {lean}`ProbabilityMeasure (X × Y)` in the topology of
+convergence in distribution. -/
+@[to_additive /-- *Compactness.* For continuous additive actions on compact metrizable spaces, the
+joinings of {lean}`μ` and {lean}`ν` form a compact subset of {lean}`ProbabilityMeasure (X × Y)` in
+the topology of convergence in distribution. -/]
 theorem isCompact_setOf_isJoiningSMul [T2Space X] [T2Space Y] [CompactSpace X] [CompactSpace Y]
     [SMul M X] [SMul M Y] [ContinuousConstSMul M X] [ContinuousConstSMul M Y] :
     IsCompact {ξ : ProbabilityMeasure (X × Y) | IsJoiningSMul M μ ν ξ} :=
@@ -102,12 +109,12 @@ end Topology
 
 variable (M μ ν)
 
-/-- **Nonemptiness.** If the probability measures `μ` and `ν` are invariant, the set of joinings
-of `μ` and `ν` is nonempty. The product joining `μ.prod ν` is a joining by
-`TauCeti.IsJoiningSMul.prod`. -/
-@[to_additive /-- **Nonemptiness.** If the probability measures `μ` and `ν` are invariant under
-the additive actions, the set of joinings of `μ` and `ν` is nonempty. The product joining
-`μ.prod ν` is a joining by `TauCeti.IsJoiningVAdd.prod`. -/]
+/-- *Nonemptiness.* If the probability measures {lean}`μ` and {lean}`ν` are invariant, the set of
+joinings of {lean}`μ` and {lean}`ν` is nonempty. The product joining {lean}`μ.prod ν` is a joining
+by {name}`TauCeti.IsJoiningSMul.prod`. -/
+@[to_additive /-- *Nonemptiness.* If the probability measures {lean}`μ` and {lean}`ν` are invariant
+under the additive actions, the set of joinings of {lean}`μ` and {lean}`ν` is nonempty. The product
+joining {lean}`μ.prod ν` is a joining by {name}`TauCeti.IsJoiningVAdd.prod`. -/]
 theorem nonempty_setOf_isJoiningSMul [SMul M X] [SMul M Y] [MeasurableConstSMul M X]
     [MeasurableConstSMul M Y] [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     [SMulInvariantMeasure M X μ] [SMulInvariantMeasure M Y ν] :

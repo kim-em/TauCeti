@@ -13,50 +13,61 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global flows of time-dependent vector fields
 
-A time-dependent vector field `v : ℝ → E → E` can be made autonomous on `ℝ × E` by
-adjoining the clock equation `t' = 1`.  If this suspended vector field is globally Lipschitz,
-then `v` is continuous in time at each point and uniformly Lipschitz in space, so
-`ODE.nonautonomousSolution` defines its global evolution map from an initial time `s` to a
-final time `t`, and `globalSolution_timeDependentSuspension` identifies this evolution with the
-autonomous global solution of the suspended field from `TauCeti.Analysis.ODE.GlobalSolution`.
+A time-dependent vector field $`v : \mathbb{R} \to E \to E` can be made autonomous on
+$`\mathbb{R} \times E` by adjoining the clock equation $`t' = 1`. If this suspended vector field is
+globally Lipschitz, then $`v` is continuous in time at each point and uniformly Lipschitz in space,
+so {name}`ODE.nonautonomousSolution` defines its global evolution map from an initial time $`s` to a
+final time $`t`, and
+{forward (full := TauCeti.globalSolution_timeDependentSuspension)}`globalSolution_timeDependentSuspension`
+identifies this evolution with the autonomous global solution of the suspended field from
+{module}`TauCeti.Analysis.ODE.GlobalSolution`.
 
 The resulting map starts at the prescribed point, solves the original time-dependent equation, is
 jointly continuous in both times and the initial point, and satisfies the two-time composition law.
 It is also the unique global solution with a given value at a given time.  These properties are the
-nonautonomous replacement for the group law of an ordinary `Flow`.
+nonautonomous replacement for the group law of an ordinary
+{name (scope := "Mathlib.Dynamics.Flow")}`Flow`.
 
 ## Main declarations
 
-* `TauCeti.timeDependentSuspension`: the autonomous field `(t, x) ↦ (1, v t x)`.
-* `TauCeti.lipschitzWith_timeDependentSuspension`: a jointly Lipschitz field has a Lipschitz
-  suspension.
-* `TauCeti.timeDependentFlow`: the global evolution map of a time-dependent field whose
-  suspension is globally Lipschitz, specializing `ODE.nonautonomousSolution`.
-* `TauCeti.timeDependentFlow_eq_nonautonomousSolution`: agreement with
-  `ODE.nonautonomousSolution` for any continuity and spatial Lipschitz witnesses.
-* `TauCeti.globalSolution_timeDependentSuspension`: identification with the autonomous global
-  solution of the suspended field.
-* `TauCeti.hasDerivAt_timeDependentFlow`: the evolution solves `x' = v(t, x)`.
-* `TauCeti.timeDependentFlow_trans`: evolution through an intermediate time composes.
-* `TauCeti.lipschitzWith_timeDependentFlow`, `TauCeti.norm_fderiv_timeDependentFlow_le`: the
-  evolution from time `s` to time `t` is `exp (K |t - s|)`-Lipschitz, and its derivative has norm
-  at most `exp (K |t - s|)`.
-* `TauCeti.timeDependentFlow_eq_integral`: the integral equation from time `s` to time `t`.
-* `TauCeti.eq_timeDependentFlow`: uniqueness for global solutions with prescribed initial time.
-* `TauCeti.timeDependentFlow_add_const`: the flow of a translation-invariant field commutes with
-  the translation.
-* `TauCeti.timeDependentFlow_snd_eq_of_snd_eq`: the flow of a field on a product `E × F`
-  tangent to a slice `E × {c}` preserves that slice.
-* `TauCeti.timeDependentFlow_snd_mem_Icc`: the flow of a field on `E × ℝ` tangent to the slices
-  `E × {a}` and `E × {b}` preserves the band `E × [a, b]`.
-* `TauCeti.bijOn_timeDependentFlow_univ_prod_Icc`: its time maps map that band bijectively onto
-  itself.
-* `TauCeti.timeDependentFlow_freeze`: for a family of fields `v u` depending on a parameter `u`,
-  the flow of `(x, u) ↦ (v u t x, 0)` on `E × F` moves `x` by the flow of `v u` and keeps `u`.
+* {forward}`TauCeti.timeDependentSuspension`: the autonomous field $`(t, x) \mapsto (1, v t x)`.
+* {forward}`TauCeti.lipschitzWith_timeDependentSuspension`: a jointly Lipschitz field has a
+  Lipschitz suspension.
+* {forward}`TauCeti.timeDependentFlow`: the global evolution map of a time-dependent field whose
+  suspension is globally Lipschitz, specializing {name}`ODE.nonautonomousSolution`.
+* {forward}`TauCeti.timeDependentFlow_eq_nonautonomousSolution`: agreement with
+  {name}`ODE.nonautonomousSolution` for any continuity and spatial Lipschitz witnesses.
+* {forward}`TauCeti.globalSolution_timeDependentSuspension`: identification with the autonomous
+  global solution of the suspended field.
+* {forward}`TauCeti.hasDerivAt_timeDependentFlow`: the evolution solves $`x' = v(t, x)`.
+* {forward}`TauCeti.timeDependentFlow_trans`: evolution through an intermediate time composes.
+* {forward}`TauCeti.lipschitzWith_timeDependentFlow`,
+  {forward}`TauCeti.norm_fderiv_timeDependentFlow_le`: the evolution from time $`s` to time $`t` is
+  $`\exp(K \lvert t - s \rvert)`-Lipschitz, and its derivative has norm at most
+  $`\exp(K \lvert t - s \rvert)`.
+* {forward}`TauCeti.timeDependentFlow_eq_integral`: the integral equation from time $`s` to time
+  $`t`.
+* {forward}`TauCeti.eq_timeDependentFlow`: uniqueness for global solutions with prescribed initial
+  time.
+* {forward}`TauCeti.timeDependentFlow_add_const`: the flow of a translation-invariant field commutes
+  with the translation.
+* {forward}`TauCeti.timeDependentFlow_snd_eq_of_snd_eq`: the flow of a field on a product
+  $`E \times F` tangent to a slice $`E \times \{c\}` preserves that slice.
+* {forward}`TauCeti.timeDependentFlow_snd_mem_Icc`: the flow of a field on $`E \times \mathbb{R}`
+  tangent to the slices $`E \times \{a\}` and $`E \times \{b\}` preserves the band
+  $`E \times [a, b]`.
+* {forward}`TauCeti.bijOn_timeDependentFlow_univ_prod_Icc`: its time maps map that band bijectively
+  onto itself.
+* {forward}`TauCeti.timeDependentFlow_freeze`: for a family of fields $`v(u)` depending on a
+  parameter $`u`, the flow of $`(x, u) \mapsto (v u t x, 0)` on $`E \times F` moves $`x` by the flow
+  of $`v(u)` and keeps $`u`.
 -/
 
 public section
@@ -110,17 +121,17 @@ theorem lipschitzWith_timeDependentSuspension {v : ℝ → E → E} {K : ℝ≥0
   LipschitzWith.of_dist_le_mul fun p q ↦ by
     simpa [timeDependentSuspension, Prod.dist_eq] using hv.dist_le_mul p q
 
-/-- The global **time-dependent flow** of `v`.  The value `timeDependentFlow v hv s t x` is the
-value at time `t` of the solution which equals `x` at time `s`, obtained by specializing
-`ODE.nonautonomousSolution` to a field whose suspension is globally Lipschitz. -/
+/-- The global *time-dependent flow* of {lean}`v`. The value {lean}`timeDependentFlow v hv s t x` is
+the value at time {lean}`t` of the solution which equals {lean}`x` at time {lean}`s`, obtained by
+specializing {name}`ODE.nonautonomousSolution` to a field whose suspension is globally Lipschitz. -/
 noncomputable def timeDependentFlow (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v)) (s t : ℝ) (x : E) : E :=
   ODE.nonautonomousSolution v
     (continuous_of_lipschitzWith_timeDependentSuspension v hv)
     (lipschitzWith_of_lipschitzWith_timeDependentSuspension v hv) s x t
 
-/-- The time-dependent flow agrees with `ODE.nonautonomousSolution` for any continuity and
-spatial Lipschitz witnesses of `v`. -/
+/-- The time-dependent flow agrees with {name}`ODE.nonautonomousSolution` for any continuity and
+spatial Lipschitz witnesses of {lean}`v`. -/
 theorem timeDependentFlow_eq_nonautonomousSolution (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v))
     (hvc : ∀ x, Continuous (v · x)) {K' : ℝ≥0} (hv' : ∀ t, LipschitzWith K' (v t))
@@ -165,13 +176,15 @@ theorem timeDependentFlow_trans (v : ℝ → E → E) {K : ℝ≥0}
       timeDependentFlow v hv r t x :=
   ODE.nonautonomousSolution_trans v _ _ r s t x
 
-/-- The evolution from `t` back to `s` is a left inverse of the evolution from `s` to `t`. -/
+/-- The evolution from {lean}`t` back to {lean}`s` is a left inverse of the evolution from {lean}`s`
+to {lean}`t`. -/
 theorem leftInverse_timeDependentFlow (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v)) (s t : ℝ) :
     LeftInverse (timeDependentFlow v hv t s) (timeDependentFlow v hv s t) :=
   fun _ ↦ by simp
 
-/-- The evolution from `t` back to `s` is a right inverse of the evolution from `s` to `t`. -/
+/-- The evolution from {lean}`t` back to {lean}`s` is a right inverse of the evolution from
+{lean}`s` to {lean}`t`. -/
 theorem rightInverse_timeDependentFlow (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v)) (s t : ℝ) :
     RightInverse (timeDependentFlow v hv t s) (timeDependentFlow v hv s t) :=
@@ -191,8 +204,9 @@ theorem continuous_timeDependentFlow (v : ℝ → E → E) {K : ℝ≥0}
   (ODE.continuous_nonautonomousSolution v _ _).comp
     (by fun_prop : Continuous fun p : (ℝ × ℝ) × E ↦ (p.1.1, p.2, p.1.2))
 
-/-- **The time maps of the time-dependent flow are Lipschitz**: if the suspension of `v` is
-`K`-Lipschitz, the evolution `φ(s, t)` from time `s` to time `t` is `exp (K |t - s|)`-Lipschitz. -/
+/-- *The time maps of the time-dependent flow are Lipschitz*: if the suspension of {lean}`v` is
+{lean}`K`-Lipschitz, the evolution $`\varphi(s, t)` from time {lean}`s` to time {lean}`t` is
+$`\exp(K \lvert t - s \rvert)`-Lipschitz. -/
 theorem lipschitzWith_timeDependentFlow (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v)) (s t : ℝ) :
     LipschitzWith (Real.exp (K * |t - s|)).toNNReal (timeDependentFlow v hv s t) :=
@@ -203,10 +217,10 @@ theorem lipschitzWith_timeDependentFlow (v : ℝ → E → E) {K : ℝ≥0}
     rw [globalSolution_timeDependentSuspension, globalSolution_timeDependentSuspension] at h
     simpa [Prod.dist_eq] using h
 
-/-- **A bound on the derivative of the time maps**: if the suspension of `v` is `K`-Lipschitz,
-the derivative of the evolution `φ(s, t)` has norm at most `exp (K |t - s|)`. This bounds Lean's
-`fderiv`, which is the genuine derivative where `φ(s, t)` is differentiable, for instance for a
-jointly `C¹` field. -/
+/-- *A bound on the derivative of the time maps*: if the suspension of {lean}`v` is
+{lean}`K`-Lipschitz, the derivative of the evolution $`\varphi(s, t)` has norm at most
+$`\exp(K \lvert t - s \rvert)`. This bounds Lean's {name}`fderiv`, which is the genuine derivative
+where $`\varphi(s, t)` is differentiable, for instance for a jointly $`C^1` field. -/
 theorem norm_fderiv_timeDependentFlow_le (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v)) (s t : ℝ) (x : E) :
     ‖fderiv ℝ (timeDependentFlow v hv s t) x‖ ≤ Real.exp (K * |t - s|) := by
@@ -221,15 +235,15 @@ theorem timeDependentFlow_congr (v : ℝ → E → E) {K K' : ℝ≥0}
   funext s t x
   exact congrFun (congrFun (congrFun (ODE.nonautonomousSolution_congr v _ _ _) s) x) t
 
-/-- **The integral equation of the time-dependent flow**:
-`φ(s, t) x = x + ∫ₛᵗ v(u, φ(s, u) x) du`. -/
+/-- *The integral equation of the time-dependent flow*:
+$`\varphi(s, t)(x) = x + \int_s^t v(u, \varphi(s, u)(x)) \, du`. -/
 theorem timeDependentFlow_eq_integral (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v)) (s t : ℝ) (x : E) :
     timeDependentFlow v hv s t x =
       x + ∫ u in s..t, v u (timeDependentFlow v hv s u x) :=
   ODE.nonautonomousSolution_eq_integral v _ _ s x t
 
-/-- **Uniqueness of the time-dependent flow.** A global solution of `y' = v(t, y)` is the
+/-- *Uniqueness of the time-dependent flow.* A global solution of $`y' = v(t, y)` is the
 time-dependent flow through its value at any chosen initial time. -/
 theorem eq_timeDependentFlow (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v)) {y : ℝ → E}
@@ -244,8 +258,8 @@ theorem timeDependentFlow_eq_self_of_forall_eq_zero (v : ℝ → E → E) {K : �
   (eq_timeDependentFlow v hv (y := fun _ ↦ x)
     (fun t ↦ by simpa only [hx t] using hasDerivAt_const t x) s t).symm
 
-/-- If a time-dependent field is invariant under the translation by `c`, its flow commutes with
-that translation. -/
+/-- If a time-dependent field is invariant under the translation by {lean}`c`, its flow commutes
+with that translation. -/
 theorem timeDependentFlow_add_const (v : ℝ → E → E) {K : ℝ≥0}
     (hv : LipschitzWith K (timeDependentSuspension v)) {c : E}
     (hc : ∀ t x, v t (x + c) = v t x) (s t : ℝ) (x : E) :
@@ -260,8 +274,8 @@ section Slice
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {K : ℝ≥0}
 
-/-- The time-dependent flow of a field on a product `E × F` whose second component vanishes on
-the slice `E × {c}` preserves that slice. -/
+/-- The time-dependent flow of a field on a product $`E \times F` whose second component vanishes on
+the slice $`E \times \{c\}` preserves that slice. -/
 theorem timeDependentFlow_snd_eq_of_snd_eq {v : ℝ → E × F → E × F}
     (hv : LipschitzWith K (timeDependentSuspension v)) {c : F} (hc : ∀ t x, (v t (x, c)).2 = 0)
     (s t : ℝ) {p : E × F} (hp : p.2 = c) : (timeDependentFlow v hv s t p).2 = c := by
@@ -280,8 +294,8 @@ theorem timeDependentFlow_snd_eq_of_snd_eq {v : ℝ → E × F → E × F}
     (fun u ↦ ⟨by simpa only [hc] using hasDerivAt_const u c, trivial⟩) (by simpa [hφ] using hp)
   exact congrFun h t
 
-/-- The time-dependent flow of a field on `E × ℝ` whose second component vanishes on the slices
-`E × {a}` and `E × {b}` preserves the band `E × [a, b]`. -/
+/-- The time-dependent flow of a field on $`E \times \mathbb{R}` whose second component vanishes on
+the slices $`E \times \{a\}` and $`E \times \{b\}` preserves the band $`E \times [a, b]`. -/
 theorem timeDependentFlow_snd_mem_Icc {v : ℝ → E × ℝ → E × ℝ}
     (hv : LipschitzWith K (timeDependentSuspension v))
     {a b : ℝ} (ha : ∀ t x, (v t (x, a)).2 = 0) (hb : ∀ t x, (v t (x, b)).2 = 0) (s t : ℝ)
@@ -304,8 +318,9 @@ theorem timeDependentFlow_snd_mem_Icc {v : ℝ → E × ℝ → E × ℝ}
       (mem_uIcc.2 (Or.inl ⟨hs ▸ hp.2, hlt.le⟩))
     exact hlt.ne' (hline b hb u hu)
 
-/-- The time maps of the time-dependent flow of a field on `E × ℝ` whose second component vanishes
-on the slices `E × {a}` and `E × {b}` map the band `E × [a, b]` bijectively onto itself. -/
+/-- The time maps of the time-dependent flow of a field on $`E \times \mathbb{R}` whose second
+component vanishes on the slices $`E \times \{a\}` and $`E \times \{b\}` map the band
+$`E \times [a, b]` bijectively onto itself. -/
 theorem bijOn_timeDependentFlow_univ_prod_Icc {v : ℝ → E × ℝ → E × ℝ}
     (hv : LipschitzWith K (timeDependentSuspension v))
     {a b : ℝ} (ha : ∀ t x, (v t (x, a)).2 = 0) (hb : ∀ t x, (v t (x, b)).2 = 0) (s t : ℝ) :
@@ -325,8 +340,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F
   {v : F → ℝ → E → E}
 
 omit [NormedSpace ℝ E] [CompleteSpace E] [NormedSpace ℝ F] [CompleteSpace F] in
-/-- For a family of time-dependent fields `v u` which is jointly Lipschitz in the parameter `u`,
-the time and the point, each field `v u` has a Lipschitz suspension, with the same constant. -/
+/-- For a family of time-dependent fields {lean}`v u` which is jointly Lipschitz in the parameter
+{lean}`u`, the time and the point, each field {lean}`v u` has a Lipschitz suspension, with the same
+constant. -/
 theorem lipschitzWith_timeDependentSuspension_of_parametric
     (hv : LipschitzWith K fun q : F × ℝ × E ↦ v q.1 q.2.1 q.2.2) (u : F) :
     LipschitzWith K (timeDependentSuspension (v u)) := by
@@ -337,9 +353,11 @@ theorem lipschitzWith_timeDependentSuspension_of_parametric
   exact h
 
 omit [NormedSpace ℝ E] [CompleteSpace E] [NormedSpace ℝ F] [CompleteSpace F] in
-/-- For a family of time-dependent fields `v u` which is jointly Lipschitz in the parameter `u`,
-the time and the point, the field `(x, u) ↦ (v u t x, 0)` on `E × F`, which moves `x` along `v u`
-and freezes the parameter, has a Lipschitz suspension, with the same constant. -/
+/-- For a family of time-dependent fields $`v(u)` which is jointly Lipschitz in the parameter $`u`,
+the time and the point, the field $`(x, u) \mapsto (v u t x, 0)` on $`E \times F`, which moves
+{lean}`x` along $`v(u)` and freezes the parameter, has a Lipschitz suspension, with the same
+constant.
+-/
 theorem lipschitzWith_timeDependentSuspension_freeze
     (hv : LipschitzWith K fun q : F × ℝ × E ↦ v q.1 q.2.1 q.2.2) :
     LipschitzWith K (timeDependentSuspension fun t (q : E × F) ↦ (v q.2 t q.1, (0 : F))) := by
@@ -350,11 +368,11 @@ theorem lipschitzWith_timeDependentSuspension_freeze
   exact max_le (le_max_of_le_right (le_max_right _ _))
     (max_le (le_max_left _ _) (le_max_of_le_right (le_max_left _ _)))
 
-/-- **Flowing with a frozen parameter.** For a family of time-dependent fields `v u` which is
-jointly Lipschitz in the parameter `u`, the time and the point, the flow of the field
-`(x, u) ↦ (v u t x, 0)` on `E × F` keeps the parameter `u` and moves `x` by the flow of `v u`.
-So the flows of the fields `v u` inherit from this single flow their joint regularity in the
-parameter. -/
+/-- *Flowing with a frozen parameter.* For a family of time-dependent fields {lean}`v u` which is
+jointly Lipschitz in the parameter {lean}`u`, the time and the point, the flow of the field
+$`(x, u) \mapsto (v u t x, 0)` on $`E \times F` keeps the parameter {lean}`u` and moves {lean}`x` by
+the flow of {lean}`v u`. So the flows of the fields {lean}`v u` inherit from this single flow their
+joint regularity in the parameter. -/
 theorem timeDependentFlow_freeze (hv : LipschitzWith K fun q : F × ℝ × E ↦ v q.1 q.2.1 q.2.2)
     (s t : ℝ) (x : E) (u : F) :
     timeDependentFlow (fun t (q : E × F) ↦ (v q.2 t q.1, (0 : F)))

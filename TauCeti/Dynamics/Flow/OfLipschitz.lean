@@ -10,57 +10,64 @@ public import TauCeti.Analysis.ODE.InitialCondition
 import Mathlib.Analysis.ODE.ExistUnique
 import TauCeti.Analysis.Calculus.Taylor.LipschitzDeriv
 import TauCeti.Analysis.ODE.Gronwall.TwoSided
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow of a globally Lipschitz vector field
 
 A vector field whose solutions may blow up in finite time generates no flow: the group law
-`φ (t₁ + t₂) = φ t₁ ∘ φ t₂` needs solutions defined for all time. A globally Lipschitz vector
-field on a Banach space has them, by `ODE.globalSolution`, and this file assembles them into a
-`Flow ℝ E`.
+$`\varphi (t_1 + t_2) = \varphi t_1 \circ \varphi t_2` needs solutions defined for all time. A
+globally Lipschitz vector field on a Banach space has them, by {name}`ODE.globalSolution`, and this
+file assembles them into a $`\operatorname{Flow}(\mathbb{R}, E)`.
 
 The group law is uniqueness of solutions applied to the time-translated orbit, the identity law is
-the initial condition, and the joint continuity required by `Flow` is
-`ODE.continuous_globalSolution`.
+the initial condition, and the joint continuity required by {name}`Flow` is
+{name}`ODE.continuous_globalSolution`.
 
 ## Main declarations
 
-* `TauCeti.flowOfLipschitz`: the flow of a globally Lipschitz vector field on a Banach space.
-* `TauCeti.contDiff_flowOfLipschitz` and `TauCeti.contDiff_flowOfLipschitz_apply`: a globally
-  `C^(n+1)` field has a `C^(n+1)` flow, jointly and at each fixed time.
-* `TauCeti.hasDerivAt_flowOfLipschitz` and `TauCeti.isIntegralCurve_flowOfLipschitz`: its
-  orbits solve the differential equation.
-* `TauCeti.eq_flowOfLipschitz`: every global solution is an orbit of the flow.
-* `TauCeti.eq_flowOfLipschitz_of_isIntegralCurveOn`: the corresponding uniqueness statement for a
-  solution on any time set containing the interval between zero and the chosen time.
-* `TauCeti.isIntegralCurve_flowOfLipschitz_sub` and
-  `TauCeti.flowOfLipschitz_eq_add_of_isIntegralCurveOn`: read in the displacement from a base
-  point `x`, the orbits are exactly the solutions of the recentred equation `y' = v (x + y)`.
-* `TauCeti.flowOfLipschitz_congr`: it does not depend on the chosen Lipschitz bound.
-* `TauCeti.flowOfLipschitz_apply_eq_of_eqOn`: flows of two Lipschitz fields agree at time `t` on
-  `y` when the fields agree along the orbit segment from `0` to `t`.
-* `TauCeti.forall_flowOfLipschitz_eq_self_iff`: the rest points of the flow are the zeros of the
-  vector field.
-* `TauCeti.flowOfLipschitz_eq_self_of_vectorField_flow_eq_zero`: an orbit that meets a rest point
-  is constant.
-* `TauCeti.norm_flowOfLipschitz_sub_le`: a bound `M` on the vector field bounds the displacement
-  of the time-`t` map by `M |t|`.
-* `TauCeti.flowOfLipschitz_apply_eq_add_smul`: where the vector field is the constant `c` along the
-  segment from `x` to `x + t • c`, the time-`t` map translates `x` by `t • c`.
-* `TauCeti.lipschitzWith_flowOfLipschitz`, `TauCeti.norm_fderiv_flowOfLipschitz_le`: the time-`t`
-  map is `exp (K |t|)`-Lipschitz, and its `fderiv` has norm at most `exp (K |t|)`.
-* `TauCeti.norm_flowOfLipschitz_sub_sub_le`, `TauCeti.lipschitzWith_flowOfLipschitz_sub_id`,
-  `TauCeti.norm_fderiv_flowOfLipschitz_sub_id_le`:
-  the displacement `x ↦ φₜ x - x` is `(exp (K |t|) - 1)`-Lipschitz, so the time-`t` map is within
-  `exp (K |t|) - 1` of the identity in derivative. This is Grönwall's inequality for the difference
+* {forward}`TauCeti.flowOfLipschitz`: the flow of a globally Lipschitz vector field on a Banach
+  space.
+* {forward}`TauCeti.contDiff_flowOfLipschitz` and {forward}`TauCeti.contDiff_flowOfLipschitz_apply`:
+  a globally $`C^{n+1}` field has a $`C^{n+1}` flow, jointly and at each fixed time.
+* {forward}`TauCeti.hasDerivAt_flowOfLipschitz` and
+  {forward}`TauCeti.isIntegralCurve_flowOfLipschitz`: its orbits solve the differential equation.
+* {forward}`TauCeti.eq_flowOfLipschitz`: every global solution is an orbit of the flow.
+* {forward}`TauCeti.eq_flowOfLipschitz_of_isIntegralCurveOn`: the corresponding uniqueness statement
+  for a solution on any time set containing the interval between zero and the chosen time.
+* {forward}`TauCeti.isIntegralCurve_flowOfLipschitz_sub` and
+  {forward}`TauCeti.flowOfLipschitz_eq_add_of_isIntegralCurveOn`: read in the displacement from a
+  base point $`x`, the orbits are exactly the solutions of the recentred equation $`y' = v(x + y)`.
+* {forward}`TauCeti.flowOfLipschitz_congr`: it does not depend on the chosen Lipschitz bound.
+* {forward}`TauCeti.flowOfLipschitz_apply_eq_of_eqOn`: flows of two Lipschitz fields agree at time
+  $`t` on $`y` when the fields agree along the orbit segment from $`0` to $`t`.
+* {forward}`TauCeti.forall_flowOfLipschitz_eq_self_iff`: the rest points of the flow are the zeros
+  of the vector field.
+* {forward}`TauCeti.flowOfLipschitz_eq_self_of_vectorField_flow_eq_zero`: an orbit that meets a rest
+  point is constant.
+* {forward}`TauCeti.norm_flowOfLipschitz_sub_le`: a bound $`M` on the vector field bounds the
+  displacement of the time-$`t` map by $`M |t|`.
+* {forward}`TauCeti.flowOfLipschitz_apply_eq_add_smul`: where the vector field is the constant $`c`
+  along the segment from $`x` to $`x + t \cdot c`, the time-$`t` map translates $`x` by
+  $`t \cdot c`.
+* {forward}`TauCeti.lipschitzWith_flowOfLipschitz`,
+  {forward}`TauCeti.norm_fderiv_flowOfLipschitz_le`: the time-$`t` map is $`\exp(K |t|)`-Lipschitz,
+  and its {name}`fderiv` has norm at most $`\exp(K |t|)`.
+* {forward}`TauCeti.norm_flowOfLipschitz_sub_sub_le`,
+  {forward}`TauCeti.lipschitzWith_flowOfLipschitz_sub_id`,
+  {forward}`TauCeti.norm_fderiv_flowOfLipschitz_sub_id_le`: the displacement
+  $`x \mapsto \varphi_t x - x` is $`(\exp(K |t|) - 1)`-Lipschitz, so the time-$`t` map is within
+  $`\exp(K |t|) - 1` of the identity in derivative. This is Grönwall's inequality for the difference
   of two orbits and their initial points.
-* `TauCeti.flowOfLipschitz_eq_add_integral`: orbits satisfy the integral equation.
-* `TauCeti.flowOfLipschitz_sub_sub_smul_isBigO`: the first-order expansion
-  `φₜ y = y + t • v y + O(t²)`, for a merely Lipschitz field.
+* {forward}`TauCeti.flowOfLipschitz_eq_add_integral`: orbits satisfy the integral equation.
+* {forward}`TauCeti.flowOfLipschitz_sub_sub_smul_isBigO`: the first-order expansion
+  $`\varphi_t y = y + t \cdot v y + O(t^2)`, for a merely Lipschitz field.
 
 ## References
 
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press, 1969, Chapter X.
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press, 1969, Chapter X.
 -/
 
 public section
@@ -73,8 +80,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {v : E → E} {K : ℝ≥0}
 
-/-- **The flow of a globally Lipschitz vector field** on a Banach space: the time-`t` map sends an
-initial point to the value at time `t` of the unique global solution of `γ' = v ∘ γ` through it. -/
+/-- *The flow of a globally Lipschitz vector field* on a Banach space: the time-$`t` map sends an
+initial point to the value at time $`t` of the unique global solution of $`\gamma' = v \circ \gamma`
+through it. -/
 noncomputable def flowOfLipschitz (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) : Flow ℝ E where
   toFun t x := ODE.globalSolution v hv x t
   cont' := ODE.continuous_globalSolution v hv
@@ -86,13 +94,13 @@ noncomputable def flowOfLipschitz (v : E → E) {K : ℝ≥0} (hv : LipschitzWit
 theorem flowOfLipschitz_apply (hv : LipschitzWith K v) (t : ℝ) (x : E) :
     flowOfLipschitz v hv t x = ODE.globalSolution v hv x t := (rfl)
 
-/-- **Independence of the Lipschitz bound.** Two Lipschitz witnesses for the same vector field,
+/-- *Independence of the Lipschitz bound.* Two Lipschitz witnesses for the same vector field,
 with possibly different constants, produce the same flow. -/
 theorem flowOfLipschitz_congr {K' : ℝ≥0} (hv : LipschitzWith K v) (hv' : LipschitzWith K' v) :
     flowOfLipschitz v hv = flowOfLipschitz v hv' :=
   Flow.ext fun t x ↦ congrFun (ODE.globalSolution_congr v hv hv' x) t
 
-/-- **A globally Lipschitz `C^(n+1)` vector field has a `C^(n+1)` global flow**, jointly in time
+/-- *A globally Lipschitz $`C^{n+1}` vector field has a $`C^{n+1}` global flow*, jointly in time
 and the initial condition. -/
 theorem contDiff_flowOfLipschitz (n : ℕ) (v : E → E) (hv : LipschitzWith K v)
     (hvs : ContDiff ℝ (n + 1) v) :
@@ -102,7 +110,7 @@ theorem contDiff_flowOfLipschitz (n : ℕ) (v : E → E) (hv : LipschitzWith K v
   funext p
   rw [Function.comp_apply, Function.uncurry_apply_pair, flowOfLipschitz_apply]
 
-/-- At each fixed time, the flow of a globally Lipschitz `C^(n+1)` vector field is `C^(n+1)` in
+/-- At each fixed time, the flow of a globally Lipschitz $`C^{n+1}` vector field is $`C^{n+1}` in
 the initial condition. -/
 theorem contDiff_flowOfLipschitz_apply (n : ℕ) (v : E → E) (hv : LipschitzWith K v)
     (hvs : ContDiff ℝ (n + 1) v) (t : ℝ) :
@@ -121,13 +129,13 @@ theorem isIntegralCurve_flowOfLipschitz (hv : LipschitzWith K v) (x : E) :
     IsIntegralCurve (fun t ↦ flowOfLipschitz v hv t x) fun _ y ↦ v y :=
   ODE.isIntegralCurve_globalSolution v hv x
 
-/-- **Every global solution is an orbit** of the flow, namely the one through its initial value. -/
+/-- *Every global solution is an orbit* of the flow, namely the one through its initial value. -/
 theorem eq_flowOfLipschitz (hv : LipschitzWith K v) {γ : ℝ → E}
     (hγ : ∀ t, HasDerivAt γ (v (γ t)) t) (t : ℝ) : γ t = flowOfLipschitz v hv t (γ 0) :=
   congrFun (ODE.eq_globalSolution v hv hγ) t
 
-/-- **Uniqueness on a time set.** An integral curve on a set containing the interval between zero
-and `t` agrees at `t` with the globally Lipschitz flow through its value at zero. -/
+/-- *Uniqueness on a time set.* An integral curve on a set containing the interval between zero
+and {lean}`t` agrees at {lean}`t` with the globally Lipschitz flow through its value at zero. -/
 theorem eq_flowOfLipschitz_of_isIntegralCurveOn (hv : LipschitzWith K v) {γ : ℝ → E}
     {s : Set ℝ} (hγ : IsIntegralCurveOn γ (fun _ y ↦ v y) s) {t : ℝ}
     (hst : uIcc 0 t ⊆ s) :
@@ -154,15 +162,15 @@ theorem eq_flowOfLipschitz_of_isIntegralCurveOn (hv : LipschitzWith K v) {γ : �
       (fun s _ ↦ (hη s).hasDerivWithinAt) (fun _ _ ↦ mem_univ _) hinit
     exact heq ⟨le_rfl, ht⟩
 
-/-- An orbit of the flow, read in the displacement from a base point `x`, is an integral curve of
-the recentred field `w ↦ v (x + w)`. -/
+/-- An orbit of the flow, read in the displacement from a base point {lean}`x`, is an integral curve
+of the recentred field $`w \mapsto v (x + w)`. -/
 theorem isIntegralCurve_flowOfLipschitz_sub (hv : LipschitzWith K v) (x y : E) :
     IsIntegralCurve (fun t ↦ flowOfLipschitz v hv t y - x) fun _ w ↦ v (x + w) := fun t ↦ by
   simpa only [add_sub_cancel] using (isIntegralCurve_flowOfLipschitz hv y t).sub_const x
 
-/-- **Uniqueness for the recentred equation.** A solution `y` of `y' = v (x + y)` on an
-order-connected time set containing `0` and `t` is, at `t`, the orbit of the flow through
-`x + y 0`, read in the displacement from `x`. -/
+/-- *Uniqueness for the recentred equation.* A solution {lean}`y` of $`y' = v(x + y)` on an
+order-connected time set containing $`0` and {lean}`t` is, at {lean}`t`, the orbit of the flow
+through {lean}`x + y 0`, read in the displacement from {lean}`x`. -/
 theorem flowOfLipschitz_eq_add_of_isIntegralCurveOn (hv : LipschitzWith K v) {x : E} {s : Set ℝ}
     (hs : s.OrdConnected) (h0 : 0 ∈ s) {y : ℝ → E}
     (hy : IsIntegralCurveOn y (fun _ w ↦ v (x + w)) s) {t : ℝ} (ht : t ∈ s) :
@@ -170,7 +178,7 @@ theorem flowOfLipschitz_eq_add_of_isIntegralCurveOn (hv : LipschitzWith K v) {x 
   (eq_flowOfLipschitz_of_isIntegralCurveOn hv (γ := fun t ↦ x + y t)
     (fun τ hτ ↦ (hy τ hτ).const_add x) (hs.uIcc_subset h0 ht)).symm
 
-/-- **The rest points of the flow are the zeros of the vector field.** -/
+/-- *The rest points of the flow are the zeros of the vector field.* -/
 theorem forall_flowOfLipschitz_eq_self_iff (hv : LipschitzWith K v) (x : E) :
     (∀ t, flowOfLipschitz v hv t x = x) ↔ v x = 0 := by
   refine ⟨fun h ↦ ?_, fun h t ↦ ?_⟩
@@ -185,8 +193,8 @@ theorem forall_flowOfLipschitz_eq_self_iff (hv : LipschitzWith K v) (x : E) :
       simpa [h] using hasDerivAt_const s x
     simpa using (eq_flowOfLipschitz hv hconst t).symm
 
-/-- **An orbit through a rest point is constant.** If the flow carries `x` at some time `s` to a
-zero of the vector field, then the flow fixes `x` at every time. -/
+/-- *An orbit through a rest point is constant.* If the flow carries {lean}`x` at some time
+{lean}`s` to a zero of the vector field, then the flow fixes {lean}`x` at every time. -/
 theorem flowOfLipschitz_eq_self_of_vectorField_flow_eq_zero (hv : LipschitzWith K v) {x : E}
     {s : ℝ} (hs : v (flowOfLipschitz v hv s x) = 0) (t : ℝ) : flowOfLipschitz v hv t x = x := by
   have hrest := (forall_flowOfLipschitz_eq_self_iff hv _).2 hs
@@ -200,9 +208,9 @@ theorem flowOfLipschitz_eq_self_of_vectorField_flow_eq_zero (hv : LipschitzWith 
     _ = x := hx
 
 
-/-- **Flows agree where the fields agree.** If the Lipschitz fields `v` and `w` coincide along the
-orbit segment `{ψ_τ y | τ ∈ [[0, t]]}` of the flow `ψ` of `w`, then the flow of `v` sends `y` at
-time `t` to the same point. -/
+/-- *Flows agree where the fields agree.* If the Lipschitz fields {lean}`v` and {lean}`w` coincide
+along the orbit segment $`\{\psi_\tau(y) \mid \tau \in [\![0, t]\!]\}` of the flow $`\psi` of
+{lean}`w`, then the flow of {lean}`v` sends {lean}`y` at time {lean}`t` to the same point. -/
 theorem flowOfLipschitz_apply_eq_of_eqOn {w : E → E} {K' : ℝ≥0} (hv : LipschitzWith K v)
     (hw : LipschitzWith K' w) {y : E} {t : ℝ}
     (h : ∀ τ ∈ uIcc 0 t, v (flowOfLipschitz w hw τ y) = w (flowOfLipschitz w hw τ y)) :
@@ -216,8 +224,8 @@ theorem flowOfLipschitz_apply_eq_of_eqOn {w : E → E} {K' : ℝ≥0} (hv : Lips
   rw [Flow.map_zero_apply] at this
   exact this.symm
 
-/-- **Displacement bound.** If the vector field is bounded by `M`, the time-`t` map moves no point
-by more than `M |t|`. -/
+/-- *Displacement bound.* If the vector field is bounded by {lean}`M`, the time-{lean}`t` map moves
+no point by more than $`M |t|`. -/
 theorem norm_flowOfLipschitz_sub_le (hv : LipschitzWith K v) {M : ℝ} (hM : ∀ z, ‖v z‖ ≤ M)
     (t : ℝ) (x : E) : ‖flowOfLipschitz v hv t x - x‖ ≤ M * |t| := by
   have h := convex_univ.norm_image_sub_le_of_norm_hasDerivWithin_le
@@ -226,8 +234,9 @@ theorem norm_flowOfLipschitz_sub_le (hv : LipschitzWith K v) {M : ℝ} (hM : ∀
     (mem_univ 0) (mem_univ t)
   simpa using h
 
-/-- **Flow along a constant field.** If the vector field equals `c` along the segment
-`{x + τ • c | τ ∈ [[0, t]]}`, then the time-`t` map sends `x` to `x + t • c`. -/
+/-- *Flow along a constant field.* If the vector field equals {lean}`c` along the segment
+{lean}`(fun τ : ℝ ↦ x + τ • c) '' uIcc 0 t`, then the time-{lean}`t` map sends {lean}`x` to
+$`x + t \cdot c`. -/
 theorem flowOfLipschitz_apply_eq_add_smul (hv : LipschitzWith K v) {x c : E} {t : ℝ}
     (hc : ∀ τ ∈ uIcc 0 t, v (x + τ • c) = c) : flowOfLipschitz v hv t x = x + t • c := by
   have hγ : IsIntegralCurveOn (fun τ : ℝ ↦ x + τ • c) (fun _ y ↦ v y) (uIcc 0 t) :=
@@ -238,7 +247,8 @@ theorem flowOfLipschitz_apply_eq_add_smul (hv : LipschitzWith K v) {x c : E} {t 
   simp only [zero_smul, add_zero] at h
   exact h.symm
 
-/-- **The time-`t` map of the flow of a `K`-Lipschitz vector field is `exp (K |t|)`-Lipschitz.** -/
+/-- *The time-{lean}`t` map of the flow of a {lean}`K`-Lipschitz vector field is
+$`\exp(K |t|)`-Lipschitz.* -/
 theorem lipschitzWith_flowOfLipschitz (hv : LipschitzWith K v) (t : ℝ) :
     LipschitzWith (Real.exp (K * |t|)).toNNReal (flowOfLipschitz v hv t) :=
   LipschitzWith.of_dist_le_mul fun a b ↦ by
@@ -246,18 +256,19 @@ theorem lipschitzWith_flowOfLipschitz (hv : LipschitzWith K v) (t : ℝ) :
       Real.coe_toNNReal _ (Real.exp_pos _).le, mul_comm]
     exact ODE.dist_globalSolution_le v hv a b t
 
-/-- **A bound on the derivative of the flow.** For a `K`-Lipschitz vector field, `fderiv` of the
-time-`t` map of the flow has norm at most `exp (K |t|)`. The field need not be differentiable, so
-this is a bound on Lean's `fderiv`, which is `0` where the time-`t` map is not differentiable; where
-it is differentiable (e.g. for a `C¹` field), it bounds the genuine derivative. -/
+/-- *A bound on the derivative of the flow.* For a {lean}`K`-Lipschitz vector field, {name}`fderiv`
+of the time-{lean}`t` map of the flow has norm at most $`\exp(K |t|)`. The field need not be
+differentiable, so this is a bound on Lean's {name}`fderiv`, which is $`0` where the time-{lean}`t`
+map is not differentiable; where it is differentiable (e.g. for a $`C^1` field), it bounds the
+genuine derivative. -/
 theorem norm_fderiv_flowOfLipschitz_le (hv : LipschitzWith K v) (x : E) (t : ℝ) :
     ‖fderiv ℝ (flowOfLipschitz v hv t) x‖ ≤ Real.exp (K * |t|) := by
   simpa [Real.coe_toNNReal _ (Real.exp_pos _).le] using
     norm_fderiv_le_of_lipschitz ℝ (lipschitzWith_flowOfLipschitz hv t) (x₀ := x)
 
-/-- **The displacements of two orbits are close.** For a `K`-Lipschitz vector field, the
-displacements `φₜ a - a` and `φₜ b - b` of the time-`t` map differ by at most
-`(exp (K |t|) - 1) ‖a - b‖`. -/
+/-- *The displacements of two orbits are close.* For a {lean}`K`-Lipschitz vector field, the
+displacements $`\varphi_t a - a` and $`\varphi_t b - b` of the time-{lean}`t` map differ by at most
+$`(\exp (K |t|) - 1) \|a - b\|`. -/
 theorem norm_flowOfLipschitz_sub_sub_le (hv : LipschitzWith K v) (t : ℝ) (a b : E) :
     ‖(flowOfLipschitz v hv t a - a) - (flowOfLipschitz v hv t b - b)‖ ≤
       (Real.exp (K * |t|) - 1) * ‖a - b‖ := by
@@ -281,9 +292,10 @@ theorem norm_flowOfLipschitz_sub_sub_le (hv : LipschitzWith K v) (t : ℝ) (a b 
   · simp [hK, gronwallBound_K0]
   · simp only [gronwallBound_of_K_ne_0 hK, zero_mul, zero_add, mul_div_cancel_left₀ _ hK]
 
-/-- **The time-`t` map of the flow is close to the identity.** For a `K`-Lipschitz vector field,
-the displacement `x ↦ φₜ x - x` of the time-`t` map is `(exp (K |t|) - 1)`-Lipschitz. In
-particular it tends to a constant map in the Lipschitz sense as `K |t| → 0`. -/
+/-- *The time-{lean}`t` map of the flow is close to the identity.* For a {lean}`K`-Lipschitz vector
+field, the displacement $`x \mapsto \varphi_t x - x` of the time-{lean}`t` map is
+$`(\exp(K |t|) - 1)`-Lipschitz. In particular it tends to a constant map in the Lipschitz sense as
+$`K |t| \to 0`. -/
 theorem lipschitzWith_flowOfLipschitz_sub_id (hv : LipschitzWith K v) (t : ℝ) :
     LipschitzWith (Real.exp (K * |t|) - 1).toNNReal (fun x ↦ flowOfLipschitz v hv t x - x) :=
   LipschitzWith.of_dist_le_mul fun a b ↦ by
@@ -291,9 +303,9 @@ theorem lipschitzWith_flowOfLipschitz_sub_id (hv : LipschitzWith K v) (t : ℝ) 
       dist_eq_norm]
     exact norm_flowOfLipschitz_sub_sub_le hv t a b
 
-/-- **The derivative of the time-`t` map is close to the identity.** For a `K`-Lipschitz vector
-field, wherever the time-`t` map of the flow is differentiable (everywhere for a `C¹` field), its
-derivative differs from the identity by at most `exp (K |t|) - 1` in operator norm. -/
+/-- *The derivative of the time-{lean}`t` map is close to the identity.* For a {lean}`K`-Lipschitz
+vector field, wherever the time-{lean}`t` map of the flow is differentiable (everywhere for a $`C^1`
+field), its derivative differs from the identity by at most $`\exp(K |t|) - 1` in operator norm. -/
 theorem norm_fderiv_flowOfLipschitz_sub_id_le (hv : LipschitzWith K v) {x : E} {t : ℝ}
     (hx : DifferentiableAt ℝ (flowOfLipschitz v hv t) x) :
     ‖fderiv ℝ (flowOfLipschitz v hv t) x - ContinuousLinearMap.id ℝ E‖ ≤
@@ -304,14 +316,15 @@ theorem norm_fderiv_flowOfLipschitz_sub_id_le (hv : LipschitzWith K v) {x : E} {
     hx.hasFDerivAt.sub (hasFDerivAt_id x)
   rwa [hd.fderiv, Real.coe_toNNReal _ (sub_nonneg.2 (Real.one_le_exp (by positivity)))] at h
 
-/-- **The integral equation of the flow**: `φₜ y = y + ∫₀ᵗ v (φ_τ y) dτ`. -/
+/-- *The integral equation of the flow*: $`\varphi_t(y) = y + \int_0^t v(\varphi_\tau(y))\, d\tau`.
+-/
 theorem flowOfLipschitz_eq_add_integral (hv : LipschitzWith K v) (y : E) (t : ℝ) :
     flowOfLipschitz v hv t y = y + ∫ τ in (0 : ℝ)..t, v (flowOfLipschitz v hv τ y) := by
   simpa only [flowOfLipschitz_apply] using ODE.globalSolution_eq_integral v hv y t
 
-/-- **First-order expansion of the flow.** For a Lipschitz vector field `v`,
-`φₜ y = y + t • v y + O(t²)` as `t → 0`; no smoothness of `v` is needed, since the velocity
-`v (φₜ y)` of the orbit is Lipschitz in `t` near `0`. -/
+/-- *First-order expansion of the flow.* For a Lipschitz vector field {lean}`v`,
+$`\varphi_t y = y + t \cdot v y + O(t^2)` as $`t \to 0`; no smoothness of {lean}`v` is needed, since
+the velocity $`v(\varphi_t(y))` of the orbit is Lipschitz in $`t` near $`0`. -/
 theorem flowOfLipschitz_sub_sub_smul_isBigO (hv : LipschitzWith K v) (y : E) :
     (fun t ↦ flowOfLipschitz v hv t y - y - t • v y) =O[𝓝 0] fun t ↦ t ^ 2 := by
   have hd := hasDerivAt_flowOfLipschitz hv y

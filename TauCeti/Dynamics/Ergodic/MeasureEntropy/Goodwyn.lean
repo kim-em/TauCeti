@@ -13,39 +13,46 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.Iterate
 import TauCeti.Dynamics.TopologicalEntropy.Basic
 import TauCeti.Dynamics.TopologicalEntropy.Iterate
 import TauCeti.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Goodwyn's inequality
 
-For a continuous map `T` of a compact uniform space (for instance a compact metric space) and a
-`T`-invariant weakly regular Borel probability measure `μ`, the measure entropy is at most the
-topological entropy: `h_μ(T) ≤ h_top(T)`, with `h_top(T) = coverEntropy T univ`
-(`TauCeti.measureEntropy_le_coverEntropy`). Finite Borel measures on pseudo-metrizable spaces are
-weakly regular, so the regularity hypothesis is automatic for compact metric spaces.
+For a continuous map $`T` of a compact uniform space (for instance a compact metric space) and a
+$`T`-invariant weakly regular Borel probability measure $`\mu`, the measure entropy is at most the
+topological entropy: $`h_\mu(T) \le h_{\mathrm{top}}(T)`, with
+$`h_{\mathrm{top}}(T) = \operatorname{coverEntropy}(T, \operatorname{univ})`
+({forward}`TauCeti.measureEntropy_le_coverEntropy`). Finite Borel measures on pseudo-metrizable
+spaces are weakly regular, so the regularity hypothesis is automatic for compact metric spaces.
 
-The proof follows Sarig's: a finite label `a` is approximated by its restriction `ζ` to closed sets
-`F i ⊆ a ⁻¹' {i}` covering all but `δ` of the measure. An entourage `U` separating the `F i`
-separates the `Sum.inl` values of `ζ`, so a dynamical cover of `X` by `U` at time `n` with
-`r_n` points gives at most `r_n * 2 ^ n` itineraries of length `n`, and the counting step in
-`TauCeti.Dynamics.Ergodic.MeasureEntropy.CoverCount` bounds the entropy rate of `ζ` by
-`log 2 + liminf (log r_n) / n` (`TauCeti.IsInlSeparated.partitionEntropyRate_le_log_two_add`).
-Adding the cost `H(a | ζ) ≤ δ log (card ι)` of the restriction and letting `δ → 0` gives
-`h_μ(T) ≤ log 2 + h_top(T)` for every measure-preserving `T`
-(`TauCeti.measureEntropy_le_log_two_add_coverEntropy`). Applied to `T^[k]`, whose measure and
-topological entropies are `k` times those of `T`, this gives
-`h_μ(T) ≤ (log 2) / k + h_top(T)` for all `k ≥ 1`.
+The proof follows Sarig's: a finite label $`a` is approximated by its restriction $`\zeta` to closed
+sets $`F(i) \subseteq a^{-1}(\{i\})` covering all but $`\delta` of the measure. An entourage $`U`
+separating the $`F(i)` separates the {name}`Sum.inl` values of $`\zeta`, so a dynamical cover of
+$`X` by $`U` at time $`n` with $`r_n` points gives at most $`r_n \cdot 2^n` itineraries of length
+$`n`, and the counting step in {module}`TauCeti.Dynamics.Ergodic.MeasureEntropy.CoverCount` bounds
+the entropy rate of $`\zeta` by $`\log 2 + \liminf(\log r_n) / n`
+({forward}`TauCeti.IsInlSeparated.partitionEntropyRate_le_log_two_add`). Adding the cost
+$`H(a | \zeta) \le \delta \log (\operatorname{card} \iota)` of the restriction and letting
+$`\delta \to 0` gives $`h_\mu(T) \le \log 2 + h_{\mathrm{top}}(T)` for every measure-preserving $`T`
+({forward}`TauCeti.measureEntropy_le_log_two_add_coverEntropy`). Applied to $`T^k`, whose measure
+and topological entropies are $`k` times those of $`T`, this gives
+$`h_\mu(T) \le (\log 2) / k + h_{\mathrm{top}}(T)` for all $`k \ge 1`.
 
 ## Main results
 
-* `TauCeti.IsInlSeparated.partitionEntropyRate_le_log_two_add`: the rate step,
-  `h(T, ζ) ≤ log 2 + coverEntropyInfEntourage T univ U` for a label `ζ` whose `Sum.inl` values
-  are separated by `U`.
-* `TauCeti.measureEntropy_le_log_two_add_coverEntropy`: `h_μ(T) ≤ log 2 + h_top(T)`.
-* `TauCeti.measureEntropy_le_coverEntropy`: **Goodwyn's inequality** `h_μ(T) ≤ h_top(T)`.
+* {forward}`TauCeti.IsInlSeparated.partitionEntropyRate_le_log_two_add`: the rate step,
+  $`h(T, \zeta) \le \log 2 + \operatorname{coverEntropyInfEntourage}(T, \operatorname{univ}, U)` for
+  a label $`\zeta` whose {name}`Sum.inl` values are separated by $`U`.
+* {forward}`TauCeti.measureEntropy_le_log_two_add_coverEntropy`:
+  $`h_\mu(T) \le \log 2 + h_{\mathrm{top}}(T)`.
+* {forward}`TauCeti.measureEntropy_le_coverEntropy`: *Goodwyn's inequality*
+  $`h_\mu(T) \le h_{\mathrm{top}}(T)`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, §4.6.3, pp. 122–123.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, §4.6.3, pp. 122–123.
 -/
 
 public section
@@ -62,9 +69,9 @@ section RateStep
 variable [MeasurableSpace X] {μ : Measure X} [IsZeroOrProbabilityMeasure μ] [MeasurableSpace ι]
   [MeasurableSingletonClass ι] {T : X → X} {ζ : X → ι ⊕ Unit} {U : SetRel X X}
 
-/-- For a nonempty space and an entourage `U` separating the `Sum.inl` values of a measurable
-label `ζ`, the entropy rate of `ζ` is at most `log (2 ^ n * r_n) / n` at every time `n ≥ 1`, where
-`r_n = coverMincard T univ U n`. -/
+/-- For a nonempty space and an entourage {lean}`U` separating the {name}`Sum.inl` values of a
+measurable label {lean}`ζ`, the entropy rate of {lean}`ζ` is at most $`\log (2^n \cdot r_n) / n` at
+every time $`n \ge 1`, where $`r_n` = {lean}`coverMincard T univ U n`. -/
 theorem IsInlSeparated.partitionEntropyRate_le_log_div [Nonempty X] (hT : Measurable T)
     (hζ : Measurable ζ) (h : IsInlSeparated ζ U) {n : ℕ} (hn : n ≠ 0) :
     (partitionEntropyRate μ T ζ : EReal) ≤
@@ -98,9 +105,9 @@ theorem IsInlSeparated.partitionEntropyRate_le_log_div [Nonempty X] (hT : Measur
     simp [mul_comm]
   rw [← hcard, hval, ENNReal.log_ofReal_of_pos (by linarith), EReal.coe_div, EReal.coe_natCast]
 
-/-- **The rate step of Goodwyn's inequality.** For a nonempty space and an entourage `U`
-separating the `Sum.inl` values of a measurable label `ζ`,
-`h(T, ζ) ≤ log 2 + coverEntropyInfEntourage T univ U`. -/
+/-- *The rate step of Goodwyn's inequality.* For a nonempty space and an entourage {lean}`U`
+separating the {name}`Sum.inl` values of a measurable label {lean}`ζ`,
+$`h(T, \zeta) \le \log 2 + \operatorname{coverEntropyInfEntourage}(T, \operatorname{univ}, U)`. -/
 theorem IsInlSeparated.partitionEntropyRate_le_log_two_add [Nonempty X] (hT : Measurable T)
     (hζ : Measurable ζ) (h : IsInlSeparated ζ U) :
     (partitionEntropyRate μ T ζ : EReal) ≤ Real.log 2 + coverEntropyInfEntourage T univ U := by
@@ -123,9 +130,9 @@ section Bound
 variable [UniformSpace X] [CompactSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   {μ : Measure X} [IsProbabilityMeasure μ] [μ.WeaklyRegular] {T : X → X}
 
-/-- For a measure-preserving map `T` of a compact uniform space with a weakly regular Borel
-probability measure, and a real number `t` equal to the topological entropy of `T`, every
-measurable finite label has entropy rate at most `log 2 + t`. -/
+/-- For a measure-preserving map {lean}`T` of a compact uniform space with a weakly regular Borel
+probability measure, and a real number {lean}`t` equal to the topological entropy of {lean}`T`,
+every measurable finite label has entropy rate at most $`\log 2 + t`. -/
 private theorem partitionEntropyRate_le_ofReal_log_two_add (hT : MeasurePreserving T μ μ) {n : ℕ}
     {a : X → Fin n} (ha : Measurable a) {t : ℝ} (ht : coverEntropy T univ = t) :
     partitionEntropyRate μ T a ≤ ENNReal.ofReal (Real.log 2 + t) := by
@@ -161,17 +168,17 @@ private theorem partitionEntropyRate_le_ofReal_log_two_add (hT : MeasurePreservi
         partitionEntropyRate_le_add_conditionalPartitionEntropy hT ha hζ
     _ ≤ ENNReal.ofReal (Real.log 2 + t) + ε := add_le_add hrate (hcost.trans hδ)
 
-/-- For a measure-preserving map `T` of a compact uniform space with a weakly regular Borel
-probability measure, and a real number `t` equal to the topological entropy of `T`,
-`h_μ(T) ≤ log 2 + t`. -/
+/-- For a measure-preserving map {lean}`T` of a compact uniform space with a weakly regular Borel
+probability measure, and a real number {lean}`t` equal to the topological entropy of {lean}`T`,
+$`h_{\mu}(T) \le \log 2 + t`. -/
 private theorem measureEntropy_le_ofReal_log_two_add (hT : MeasurePreserving T μ μ) {t : ℝ}
     (ht : coverEntropy T univ = t) :
     measureEntropy μ T ≤ ENNReal.ofReal (Real.log 2 + t) := by
   rw [measureEntropy_eq_iSup_fin hT]
   exact iSup₂_le fun _ _ ↦ iSup_le fun ha ↦ partitionEntropyRate_le_ofReal_log_two_add hT ha ht
 
-/-- For a measure-preserving map `T` of a compact uniform space with a weakly regular Borel
-probability measure, `h_μ(T) ≤ log 2 + h_top(T)`. -/
+/-- For a measure-preserving map {lean}`T` of a compact uniform space with a weakly regular Borel
+probability measure, $`h_\mu(T) \le \log 2 + h_{\mathrm{top}}(T)`. -/
 theorem measureEntropy_le_log_two_add_coverEntropy (hT : MeasurePreserving T μ μ) :
     (measureEntropy μ T : EReal) ≤ Real.log 2 + coverEntropy T univ := by
   have hX : Nonempty X := nonempty_of_isProbabilityMeasure μ
@@ -190,9 +197,11 @@ theorem measureEntropy_ne_top_of_coverEntropy_lt_top (hT : MeasurePreserving T �
   rw [h, EReal.coe_ennreal_top, top_le_iff, EReal.coe_add_eq_top_iff] at hle
   exact hfinite.ne hle
 
-/-- **Goodwyn's inequality.** For a continuous map `T` of a compact uniform space (for instance a
-compact metric space) and a `T`-invariant weakly regular Borel probability measure `μ`, the
-measure entropy is at most the topological entropy: `h_μ(T) ≤ coverEntropy T univ`. -/
+/-- *Goodwyn's inequality.* For a continuous map {lean}`T` of a compact uniform space (for instance
+a compact metric space) and a {lean}`T`-invariant weakly regular Borel probability measure
+{lean}`μ`, the measure entropy is at most the topological entropy: $`h_\mu(T) \le`
+{lean}`coverEntropy T univ`.
+-/
 theorem measureEntropy_le_coverEntropy (hT : MeasurePreserving T μ μ) (hTc : Continuous T) :
     (measureEntropy μ T : EReal) ≤ coverEntropy T univ := by
   have hX : Nonempty X := nonempty_of_isProbabilityMeasure μ

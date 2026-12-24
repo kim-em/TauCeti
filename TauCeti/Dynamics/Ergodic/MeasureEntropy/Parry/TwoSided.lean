@@ -13,6 +13,9 @@ public import TauCeti.Dynamics.Entropy.Pressure.Equilibrium.Basic
 import TauCeti.Dynamics.Entropy.FiniteType.TwoSided
 import TauCeti.MeasureTheory.Constructions.FullShift.Shift
 import Mathlib.Dynamics.TopologicalEntropy.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-sided Parry process
@@ -24,17 +27,17 @@ On the subshift its measure entropy attains the topological entropy, the logarit
 of the spectral radius. Every nonempty irreducible finite-type shift therefore has
 its Parry probability as a measure of maximal entropy.
 
-The one-sided process gives an admissible word `w 0, …, w n` the cylinder mass
-`left (w 0) * right (w n) / (root ^ n * normalization)`
-(`TauCeti.ParryData.oneSidedLaw_setOf_forall_eq_of_forall`), and the two-sided process restricts
-to it at the nonnegative times (`TauCeti.ParryData.map_twoSidedLaw_natCast`). For an irreducible
-relation the Parry probability does not depend on the scaling of the Perron eigenvectors
-(`TauCeti.ParryData.probabilityMeasure_eq_of_isIrreducible`).
+The one-sided process gives an admissible word $`w 0, \ldots, w n` the cylinder mass
+$`\operatorname{left}(w(0)) \cdot \operatorname{right}(w(n)) / (\operatorname{root}^n \cdot \operatorname{normalization})`
+({forward}`TauCeti.ParryData.oneSidedLaw_setOf_forall_eq_of_forall`), and the two-sided process
+restricts to it at the nonnegative times ({forward}`TauCeti.ParryData.map_twoSidedLaw_natCast`). For
+an irreducible relation the Parry probability does not depend on the scaling of the Perron
+eigenvectors ({forward}`TauCeti.ParryData.probabilityMeasure_eq_of_isIrreducible`).
 
 ## References
 
-* W. Parry, *Intrinsic Markov chains*, Trans. Amer. Math. Soc. 112 (1964), 55–66.
-* P. Walters, *An Introduction to Ergodic Theory*, GTM 79, Springer, 1982, Chapter 8.
+* W. Parry, _Intrinsic Markov chains_, Trans. Amer. Math. Soc. 112 (1964), 55–66.
+* P. Walters, _An Introduction to Ergodic Theory_, GTM 79, Springer, 1982, Chapter 8.
 * W. Parry and M. Pollicott, *Zeta functions and the periodic orbit structure of hyperbolic
   dynamics*, Astérisque 187–188 (1990), Chapter 1.
 -/
@@ -68,8 +71,8 @@ theorem measurePreserving_shift_oneSidedLaw :
   rw [fullShift_shift_one_eq_shift, oneSidedLaw]
   exact P.invariant_toMeasure_pmf.measurePreserving_shift_markovChainLaw
 
-/-- **Cylinder masses of the one-sided Parry process.** The probability of seeing the word `w`
-at the first `n + 1` times is the Parry mass of its first letter times its transition
+/-- *Cylinder masses of the one-sided Parry process.* The probability of seeing the word {lean}`w`
+at the first $`n + 1` times is the Parry mass of its first letter times its transition
 probabilities. -/
 theorem oneSidedLaw_setOf_forall_eq (n : ℕ) (w : Fin (n + 1) → α) :
     P.oneSidedLaw {x | ∀ i : Fin (n + 1), x i = w i} =
@@ -85,8 +88,10 @@ theorem oneSidedLaw_setOf_forall_eq (n : ℕ) (w : Fin (n + 1) → α) :
   rw [← ENNReal.ofReal_prod_of_nonneg fun i _ ↦ P.transition_nonneg _ _,
     ← ENNReal.ofReal_mul (P.mass_pos _).le]
 
-/-- **Cylinder masses of admissible words.** The one-sided Parry process gives an admissible
-word `w` of length `n + 1` the mass `left (w 0) * right (w n) / (root ^ n * normalization)`. -/
+/-- *Cylinder masses of admissible words.* The one-sided Parry process gives an admissible word
+{lean}`w` of length $`n + 1` the mass
+$`\operatorname{left}(w(0)) \cdot \operatorname{right}(w(n)) / (\operatorname{root}^n \cdot \operatorname{normalization})`.
+-/
 theorem oneSidedLaw_setOf_forall_eq_of_forall {n : ℕ} {w : Fin (n + 1) → α}
     (hw : ∀ i : Fin n, A (w i.castSucc) (w i.succ)) :
     P.oneSidedLaw {x | ∀ i : Fin (n + 1), x i = w i} =
@@ -160,7 +165,7 @@ theorem measureEntropy_twoSidedLaw :
   rw [h, P.measureEntropy_markovChainLaw]
 
 /-- The two-sided Parry process restricts at the nonnegative times to the one-sided process, so
-its cylinder masses there are given by `oneSidedLaw_setOf_forall_eq`. -/
+its cylinder masses there are given by {name}`oneSidedLaw_setOf_forall_eq`. -/
 theorem map_twoSidedLaw_natCast :
     P.twoSidedLaw.map (fun (x : ℤ → α) (k : ℕ) ↦ x k) = P.oneSidedLaw := by
   have h : (fun (x : ℤ → α) (k : ℕ) ↦ x k) = restrictNat 0 :=

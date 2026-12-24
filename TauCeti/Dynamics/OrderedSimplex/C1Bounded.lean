@@ -12,40 +12,46 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise `C¹` bounds on the ordered simplex
+# Pointwise $`C^1` bounds on the ordered simplex
 
-A complex-valued function `f` on the chart `ℝ^d` satisfies `TauCeti.C1BoundedOn d f K` when it is
-`C¹` on the ordered simplex `Δ = TauCeti.orderedSimplex d` and `‖f x‖ + ‖Df(x)‖ ≤ K` at every point
-`x ∈ Δ`, where `Df` is the derivative within `Δ`. This is the bound in which the spectral gap of the
-transfer operators of the accelerated branches is measured: their iterates, renormalised, converge
-exponentially fast in it.
+A complex-valued function $`f` on the chart $`\mathbb{R}^d` satisfies
+{forward_lean}`TauCeti.C1BoundedOn d f K` when it is $`C^1` on the ordered simplex
+$`\Delta = \operatorname{orderedSimplex}(d)` (see {name}`TauCeti.orderedSimplex`) and
+$`\|f(x)\| + \|Df(x)\| \le K` at every point $`x \in \Delta`, where $`Df` is the derivative within
+$`\Delta`. This is the bound in which the spectral gap of the transfer operators of the accelerated
+branches is measured: their iterates, renormalised, converge exponentially fast in it.
 
-The predicate depends only on the values of `f` on `Δ`, is monotone in `K`, adds bounds under sums
-and scales them by `‖c‖` under multiplication by `c`. It is comparable with the norm
-`‖f‖_∞ + ‖Df‖_∞` of the Banach space `TauCeti.C1Jet ℂ Δ ℂ` of `C¹` jets on `Δ`: a jet of norm at
-most `K` has values satisfying the bound with `K`, and a function satisfying the bound with `K` has
-a jet of norm at most `2 K`.
+The predicate depends only on the values of $`f` on $`\Delta`, is monotone in $`K`, adds bounds
+under sums and scales them by $`\|c\|` under multiplication by $`c`. It is comparable with the norm
+$`\|f\|_\infty + \|Df\|_\infty` of the Banach space {name}`TauCeti.C1Jet` (written
+$`\operatorname{C1Jet}(\mathbb{C}, \Delta, \mathbb{C})`, with scalars and values in ℂ, on Δ) of
+$`C^1` jets on $`\Delta`: a jet of norm at most $`K` has values satisfying the bound with $`K`, and
+a function satisfying the bound with $`K` has a jet of norm at most $`2 K`.
 
 ## Main definitions
 
-* `TauCeti.C1BoundedOn d f K`: the pointwise `C¹` bound on the ordered simplex.
+* {forward_lean}`TauCeti.C1BoundedOn d f K`: the pointwise $`C^1` bound on the ordered simplex.
 
 ## Main results
 
-* `TauCeti.C1BoundedOn.mono`, `TauCeti.C1BoundedOn.congr`, `TauCeti.C1BoundedOn.add`,
-  `TauCeti.C1BoundedOn.const_mul`: the bound is monotone, depends only on the values on `Δ`, and
-  is subadditive and homogeneous.
-* `TauCeti.C1BoundedOn.norm_image_sub_le`: the Lipschitz bound via the mean-value estimate on `Δ`.
-* `TauCeti.C1Jet.c1BoundedOn` and `TauCeti.C1BoundedOn.norm_ofContDiffOn_le`: the comparison with
-  the jet norm, up to a factor `2`.
+* {forward}`TauCeti.C1BoundedOn.mono`, {forward}`TauCeti.C1BoundedOn.congr`,
+  {forward}`TauCeti.C1BoundedOn.add`, {forward}`TauCeti.C1BoundedOn.const_mul`: the bound is
+  monotone, depends only on the values on $`\Delta`, and is subadditive and homogeneous.
+* {forward}`TauCeti.C1BoundedOn.norm_image_sub_le`: the Lipschitz bound via the mean-value estimate
+  on $`\Delta`.
+* {forward}`TauCeti.C1Jet.c1BoundedOn` and {forward}`TauCeti.C1BoundedOn.norm_ofContDiffOn_le`: the
+  comparison with the jet norm, up to a factor $`2`.
 
 ## References
 
 * A. Gamburd, M. Magee, R. Ronan, *An asymptotic formula for integer points on Markoff–Hurwitz
-  varieties*, Ann. of Math. 190 (2019), §4.2, where the transfer operators act on `C¹` functions on
-  the ordered simplex with the norm `‖f‖_∞ + ‖∇f‖_∞`.
+  varieties*, Ann. of Math. 190 (2019), §4.2, where the transfer operators act on $`C^1` functions
+  on the ordered simplex with the norm $`\|f\|_{\infty} + \|\nabla f\|_{\infty}`.
 -/
 
 public section
@@ -56,8 +62,9 @@ namespace TauCeti
 
 variable {d : ℕ}
 
-/-- The pointwise `C¹` bound on the ordered simplex: `f` is `C¹` on `Δ = orderedSimplex d` and
-`‖f x‖ + ‖Df(x)‖ ≤ K` at every point `x ∈ Δ`, where `Df` is the derivative within `Δ`. -/
+/-- The pointwise $`C^1` bound on the ordered simplex: {lean}`f` is $`C^1` on
+$`\Delta = \operatorname{orderedSimplex}(d)` and $`\|f(x)\| + \|Df(x)\| \le K` at every point
+$`x \in \Delta`, where $`Df` is the derivative within $`\Delta`. -/
 def C1BoundedOn (d : ℕ) (f : (Fin d → ℝ) → ℂ) (K : ℝ) : Prop :=
   ContDiffOn ℝ 1 f (orderedSimplex d) ∧
     ∀ x ∈ orderedSimplex d, ‖f x‖ + ‖fderivWithin ℝ f (orderedSimplex d) x‖ ≤ K
@@ -87,8 +94,8 @@ theorem norm_fderivWithin_le (h : C1BoundedOn d f K) {x : Fin d → ℝ}
     (hx : x ∈ orderedSimplex d) : ‖fderivWithin ℝ f (orderedSimplex d) x‖ ≤ K :=
   (le_add_of_nonneg_left (norm_nonneg _)).trans (h.2 x hx)
 
-/-- A function satisfying `C1BoundedOn d f K` obeys the Lipschitz bound with constant `K`
-on `orderedSimplex d`. -/
+/-- A function satisfying {lean}`C1BoundedOn d f K` obeys the Lipschitz bound with constant
+{lean}`K` on {lean}`orderedSimplex d`. -/
 theorem norm_image_sub_le (h : C1BoundedOn d f K) {x y : Fin d → ℝ}
     (hx : x ∈ orderedSimplex d) (hy : y ∈ orderedSimplex d) :
     ‖f y - f x‖ ≤ K * ‖y - x‖ := by
@@ -102,7 +109,7 @@ theorem nonneg (h : C1BoundedOn d f K) : 0 ≤ K := by
   obtain ⟨x, hx⟩ := (interior_orderedSimplex_nonempty d).mono interior_subset
   exact (norm_nonneg _).trans (h.norm_le hx)
 
-/-- The bound is monotone in `K`. -/
+/-- The bound is monotone in {lean}`K`. -/
 theorem mono (h : C1BoundedOn d f K) (hKL : K ≤ L) : C1BoundedOn d f L :=
   ⟨h.1, fun x hx ↦ (h.2 x hx).trans hKL⟩
 
@@ -127,7 +134,7 @@ theorem add (hf : C1BoundedOn d f K) (hg : C1BoundedOn d g L) : C1BoundedOn d (f
           (fderivWithin ℝ g (orderedSimplex d) x)]
     _ ≤ K + L := add_le_add (hf.2 x hx) (hg.2 x hx)
 
-/-- Multiplication by `c` scales the bound by `‖c‖`. -/
+/-- Multiplication by {lean}`c` scales the bound by $`\|c\|`. -/
 theorem const_mul (h : C1BoundedOn d f K) (c : ℂ) :
     C1BoundedOn d (fun x ↦ c * f x) (‖c‖ * K) := by
   refine ⟨contDiffOn_const.mul h.1, fun x hx ↦ ?_⟩
@@ -135,7 +142,7 @@ theorem const_mul (h : C1BoundedOn d f K) (c : ℂ) :
     (h.1.differentiableOn one_ne_zero x hx), norm_mul, norm_smul, ← mul_add]
   exact mul_le_mul_of_nonneg_left (h.2 x hx) (norm_nonneg c)
 
-/-- A function with the pointwise bound `K` has a `C¹` jet of norm at most `2 K`. -/
+/-- A function with the pointwise bound {lean}`K` has a $`C^1` jet of norm at most $`2 K`. -/
 theorem norm_ofContDiffOn_le (h : C1BoundedOn d f K) :
     ‖C1Jet.ofContDiffOn ℂ (uniqueDiffOn_orderedSimplex d) h.contDiffOn‖ ≤ 2 * K := by
   rw [C1Jet.norm_def, two_mul]
@@ -146,8 +153,8 @@ theorem norm_ofContDiffOn_le (h : C1BoundedOn d f K) :
 
 end C1BoundedOn
 
-/-- The values of a `C¹` jet of norm at most `K` on the simplex, extended in any way to `ℝ^d`,
-satisfy the pointwise bound with `K`. -/
+/-- The values of a $`C^1` jet of norm at most {lean}`K` on the simplex, extended in any way to
+$`\mathbb{R}^d`, satisfy the pointwise bound with {lean}`K`. -/
 theorem C1Jet.c1BoundedOn (j : C1Jet ℂ (orderedSimplex d) ℂ) {f : (Fin d → ℝ) → ℂ}
     (hf : ∀ x : orderedSimplex d, f x = j.value x) {K : ℝ} (hK : ‖j‖ ≤ K) :
     C1BoundedOn d f K := by

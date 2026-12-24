@@ -13,54 +13,63 @@ import Mathlib.Topology.Order.Compact
 import TauCeti.Dynamics.Flow.Basic
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Topology.Neighborhoods
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lusternik–Schnirelmann bounds for flows with a Lyapunov function
 
-Let `ϕ` be a flow of `ℝ` on a compact space `α`, and let `W : α → ℝ` be a continuous
-**Lyapunov function** which strictly decreases along every nonconstant orbit:
-`W (ϕ t x) < W x` whenever `t > 0` and `ϕ t x ≠ x`. The rest points of `ϕ` are the points `x` with
-`ϕ t x = x` for all `t`. This file bounds their number from below by any **index** of `α` adapted
-to the flow, in the sense of Lusternik and Schnirelmann: a function `ν : Set α → ℕ∞` which
+Let $`\phi` be a flow of $`\mathbb{R}` on a compact space $`\alpha`, and let
+$`W : \alpha \to \mathbb{R}` be a continuous *Lyapunov function* which strictly decreases along
+every nonconstant orbit: $`W(\phi(t, x)) < W(x)` whenever $`t > 0` and $`\phi t x \ne x`. The rest
+points of $`\phi` are the points $`x` with $`\phi t x = x` for all $`t`. This file bounds their
+number from below by any *index* of $`\alpha` adapted to the flow, in the sense of Lusternik and
+Schnirelmann: a function $`\nu : \operatorname{Set}(\alpha) \to \mathbb{N}_\infty` which
 
-* is monotone and vanishes on `∅`,
-* is subadditive, `ν (A ∪ B) ≤ ν A + ν B`,
-* does not increase under the flow, `ν (ϕ t ⁻¹' A) ≤ ν A` for `t ≥ 0`,
-* is at most `1` on some neighbourhood of each rest point.
+* is monotone and vanishes on $`\emptyset`,
+* is subadditive, $`\nu (A \cup B) \le \nu A + \nu B`,
+* does not increase under the flow, $`\nu(\phi(t, \cdot)^{-1}(A)) \le \nu(A)` for $`t \ge 0`,
+* is at most $`1` on some neighbourhood of each rest point.
 
-Then `ν univ` is at most the number of rest points (`Flow.index_univ_le_encard`), and more
-precisely, for every level `b`, the index of the sublevel `{W ≤ b}` is at most the number of rest
-points in it (`Flow.index_sublevel_le_encard`). An infinite set of rest points has count `⊤`.
+Then $`\nu(\operatorname{univ})` is at most the number of rest points
+({forward}`Flow.index_univ_le_encard`), and more precisely, for every level $`b`, the index of the
+sublevel $`\{W \le b\}` is at most the number of rest points in it
+({forward}`Flow.index_sublevel_le_encard`). An infinite set of rest points has count
+{lean}`(⊤ : ℕ∞)`.
 
 The standard example is the Lusternik–Schnirelmann count of categorical open covers on a locally
-contractible space, which gives `Flow.lsCategoryCount_univ_le_encard` and the cup-length bound
-`Flow.lsCupLength_add_one_le_encard` for singular cohomology, in
-`TauCeti.Topology.Homotopy.LusternikSchnirelmann.Flow`. The axioms above do not mention local
-contractibility, so the bound also applies to indices, such as a Čech-cohomological index, on
-compact spaces which are not locally contractible.
+contractible space, which gives
+{name (scope := "TauCeti.Topology.Homotopy.LusternikSchnirelmann.Flow")}`Flow.lsCategoryCount_univ_le_encard`
+and the cup-length bound
+{name (scope := "TauCeti.Topology.Homotopy.LusternikSchnirelmann.Flow")}`Flow.lsCupLength_add_one_le_encard`
+for singular cohomology, in {module -checked}`TauCeti.Topology.Homotopy.LusternikSchnirelmann.Flow`.
+The axioms above do not mention local contractibility, so the bound also applies to indices, such as
+a Čech-cohomological index, on compact spaces which are not locally contractible.
 
-The proof is the Lusternik–Schnirelmann minimax argument, with the deformation lemma supplied by
-the flow and compactness (`Flow.exists_pos_forall_apply_le_sub`): given a level `c` and an open set
-`U` containing the rest points on that level, there are `ε > 0` and `T ≥ 0` such that the time-`T`
-map of the flow carries every point of `{W ≤ c + ε}` outside `U` into `{W ≤ c - ε}`. Otherwise a
-cluster point of counterexamples for `ε → 0`, `T → ∞` would be a point outside `U` on whose forward
-orbit `W` stays equal to `c`, hence a rest point on the level `c`. So crossing a level `c` costs at
-most the index of `U`, which is at most the number of rest points on the level. No metric,
-separation axiom, local contractibility or smoothness is used.
+The proof is the Lusternik–Schnirelmann minimax argument, with the deformation lemma supplied by the
+flow and compactness ({forward}`Flow.exists_pos_forall_apply_le_sub`): given a level $`c` and an
+open set $`U` containing the rest points on that level, there are $`\varepsilon > 0` and $`T \ge 0`
+such that the time-$`T` map of the flow carries every point of $`\{W \le c + \varepsilon\}` outside
+$`U` into $`\{W \le c - \varepsilon\}`. Otherwise a cluster point of counterexamples for
+$`\varepsilon \to 0`, $`T \to \infty` would be a point outside $`U` on whose forward orbit $`W`
+stays equal to $`c`, hence a rest point on the level $`c`. So crossing a level $`c` costs at most
+the index of $`U`, which is at most the number of rest points on the level. No metric, separation
+axiom, local contractibility or smoothness is used.
 
 ## Main results
 
-* `Flow.exists_pos_forall_apply_le_sub`: the deformation lemma across a level.
-* `Flow.index_sublevel_le_encard`: the index of a sublevel is at most the number of rest points in
-  it.
-* `Flow.index_univ_le_encard`: the index of the space is at most the number of rest points.
+* {forward}`Flow.exists_pos_forall_apply_le_sub`: the deformation lemma across a level.
+* {forward}`Flow.index_sublevel_le_encard`: the index of a sublevel is at most the number of rest
+  points in it.
+* {forward}`Flow.index_univ_le_encard`: the index of the space is at most the number of rest points.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49, the cup-length estimate for flows with a Lyapunov
   function.
-* O. Cornea, G. Lupton, J. Oprea and D. Tanré, *Lusternik–Schnirelmann Category*, Mathematical
+* O. Cornea, G. Lupton, J. Oprea and D. Tanré, _Lusternik–Schnirelmann Category_, Mathematical
   Surveys and Monographs 103, AMS, 2003, Chapter 1.
 -/
 
@@ -72,11 +81,11 @@ namespace Flow
 
 variable {α : Type*} [TopologicalSpace α] {ϕ : Flow ℝ α} {W : α → ℝ}
 
-/-- **The deformation lemma.** Let `W` be a continuous function on a compact space which strictly
-decreases along every nonconstant orbit of the flow `ϕ`, and let `U` be an open set containing
-every rest point on the level `W = c`. Then for some `ε > 0` and `T ≥ 0` the time-`T` map of the
-flow carries every point of the sublevel `{W ≤ c + ε}` outside `U` into the sublevel
-`{W ≤ c - ε}`. -/
+/-- *The deformation lemma.* Let {lean}`W` be a continuous function on a compact space which
+strictly decreases along every nonconstant orbit of the flow {lean}`ϕ`, and let {lean}`U` be an open
+set containing every rest point on the level $`W = c`. Then for some $`\varepsilon > 0` and
+$`T \ge 0` the time-$`T` map of the flow carries every point of the sublevel
+$`\{W \le c + \varepsilon\}` outside {lean}`U` into the sublevel $`\{W \le c - \varepsilon\}`. -/
 theorem exists_pos_forall_apply_le_sub [CompactSpace α] (hWc : Continuous W)
     (hW : ∀ x t, 0 < t → ϕ t x ≠ x → W (ϕ t x) < W x) (c : ℝ) {U : Set α} (hU : IsOpen U)
     (hcU : ∀ x, (∀ t, ϕ t x = x) → W x = c → x ∈ U) :
@@ -118,11 +127,12 @@ section Index
 
 variable {ν : Set α → ℕ∞}
 
-/-- **The Lusternik–Schnirelmann bound on sublevels.** Let `W` be a continuous function on a
-compact space which strictly decreases along every nonconstant orbit of the flow `ϕ`, and let `ν`
-be an index on `α`: monotone, zero on `∅`, subadditive, not increased by the flow in forward time,
-and at most `1` on some neighbourhood of each rest point. Then for every level `b` the index of the
-sublevel `{W ≤ b}` is at most the number of rest points in it. -/
+/-- *The Lusternik–Schnirelmann bound on sublevels.* Let {lean}`W` be a continuous function on a
+compact space which strictly decreases along every nonconstant orbit of the flow {lean}`ϕ`, and let
+{lean}`ν` be an index on {lean}`α`: monotone, zero on $`\emptyset`, subadditive, not increased by
+the flow in forward time, and at most $`1` on some neighbourhood of each rest point. Then for every
+level {lean}`b` the index of the sublevel $`\{W \le b\}` is at most the number of rest points in it.
+-/
 theorem index_sublevel_le_encard [CompactSpace α] (hWc : Continuous W)
     (hW : ∀ x t, 0 < t → ϕ t x ≠ x → W (ϕ t x) < W x) (hmono : Monotone ν) (hempty : ν ∅ = 0)
     (hunion : ∀ A B, ν (A ∪ B) ≤ ν A + ν B) (hflow : ∀ t, 0 ≤ t → ∀ A, ν (ϕ t ⁻¹' A) ≤ ν A)
@@ -175,11 +185,11 @@ theorem index_sublevel_le_encard [CompactSpace α] (hWc : Continuous W)
     _ ≤ h a := encard_le_encard <| union_subset (fun x hx ↦ ⟨hx.1, by linarith [hx.2]⟩)
       fun x hx ↦ ⟨hx.1, hx.2.trans_le hsa⟩
 
-/-- **The Lusternik–Schnirelmann bound for flows.** Let `W` be a continuous function on a compact
-space which strictly decreases along every nonconstant orbit of the flow `ϕ`, and let `ν` be an
-index on `α`: monotone, zero on `∅`, subadditive, not increased by the flow in forward time, and
-at most `1` on some neighbourhood of each rest point. Then the flow has at least `ν univ` rest
-points. -/
+/-- *The Lusternik–Schnirelmann bound for flows.* Let {lean}`W` be a continuous function on a
+compact space which strictly decreases along every nonconstant orbit of the flow {lean}`ϕ`, and let
+{lean}`ν` be an index on {lean}`α`: monotone, zero on $`\emptyset`, subadditive, not increased by
+the flow in forward time, and at most $`1` on some neighbourhood of each rest point. Then the flow
+has at least {lean}`ν univ` rest points. -/
 theorem index_univ_le_encard [CompactSpace α] (hWc : Continuous W)
     (hW : ∀ x t, 0 < t → ϕ t x ≠ x → W (ϕ t x) < W x) (hmono : Monotone ν) (hempty : ν ∅ = 0)
     (hunion : ∀ A B, ν (A ∪ B) ≤ ν A + ν B) (hflow : ∀ t, 0 ≤ t → ∀ A, ν (ϕ t ⁻¹' A) ≤ ν A)

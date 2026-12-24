@@ -8,20 +8,24 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Dynamics.Flow
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives along the trajectories of a flow
 
-Let `ϕ` be a flow of `ℝ` on a topological space `α`. A *derivative of `g : α → F` along the flow*
-at `y` is the derivative at time `0` of `t ↦ g (ϕ t y)`; for the flow of a vector field `V` on a
-manifold and a differentiable function `g` it is `dg(V)`. Such derivatives can be read at every
-point of a trajectory: the derivative of `s ↦ g (ϕ s x)` at time `t` is the derivative along the
-flow at `ϕ t x` (`Flow.hasDerivAt_apply_flow_iff`), since the trajectory of `ϕ t x` is the
-trajectory of `x` shifted in time by `t`.
+Let $`\phi` be a flow of $`\mathbb{R}` on a topological space $`\alpha`. A _derivative of
+$`g : \alpha \to F` along the flow_ at $`y` is the derivative at time $`0` of
+$`t \mapsto g(\phi(t, y))`; for the flow of a vector field $`V` on a manifold and a differentiable
+function $`g` it is $`\operatorname{dg}(V)`. Such derivatives can be read at every point of a
+trajectory: the derivative of $`s \mapsto g(\phi(s, x))` at time $`t` is the derivative along the
+flow at $`\phi t x` ({forward}`Flow.hasDerivAt_apply_flow_iff`), since the trajectory of $`\phi t x`
+is the trajectory of $`x` shifted in time by $`t`.
 
 ## Main results
 
-* `Flow.hasDerivAt_apply_flow_iff`: derivatives along a trajectory at any time.
+* {forward}`Flow.hasDerivAt_apply_flow_iff`: derivatives along a trajectory at any time.
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace Flow
 
 variable {α : Type*} [TopologicalSpace α] {ϕ : Flow ℝ α} {x : α}
 
-/-- **Derivatives along a trajectory.** The derivative of `s ↦ g (ϕ s x)` at time `t` is the
-derivative at time `0` of the same function along the trajectory of `ϕ t x`. -/
+/-- *Derivatives along a trajectory.* The derivative of $`s \mapsto g(\phi(s, x))` at time {lean}`t`
+is the derivative at time $`0` of the same function along the trajectory of {lean}`ϕ t x`. -/
 theorem hasDerivAt_apply_flow_iff {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {g : α → F} {g' : F} {t : ℝ} :
     HasDerivAt (fun s ↦ g (ϕ s x)) g' t ↔ HasDerivAt (fun s ↦ g (ϕ s (ϕ t x))) g' 0 := by

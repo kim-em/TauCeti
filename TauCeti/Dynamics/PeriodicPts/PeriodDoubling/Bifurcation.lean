@@ -14,88 +14,100 @@ import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Fredholm.DeterminantLine.Endomorphism
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.Topology.Algebra.Module.Determinant.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period doubling of a fixed point, from the derivatives of the family
 
-Let `φ s : E → E` be a one-parameter family of maps of a real Banach space, jointly `C³` near
-`(t, p t)`, with a `C³` branch of fixed points `φ s (p s) = p s`. Suppose that the derivative
-`P = D(φ t)_{p t}` has no eigenvalue `1`, in the sense that `P - 1` is bijective, that the kernel
-of `P + 1` is the line through `v`, and that the range of `P + 1` is the kernel of a functional `ψ`,
-so has codimension one. Then `-1` is an eigenvalue of `P` with a one-dimensional eigenspace; it is
-algebraically simple exactly when `ψ v ≠ 0`, which is not assumed. Let `a` solve
-`P a - a = D²(φ t)_{p t} (v, v)` and put
+Let $`\varphi s : E \to E` be a one-parameter family of maps of a real Banach space, jointly $`C^3`
+near $`(t, p t)`, with a $`C^3` branch of fixed points $`\varphi s (p s) = p s`. Suppose that the
+derivative $`P = D(\varphi t)_{p t}` has no eigenvalue $`1`, in the sense that $`P - 1` is
+bijective, that the kernel of $`P + 1` is the line through $`v`, and that the range of $`P + 1` is
+the kernel of a functional $`\psi`, so has codimension one. Then $`-1` is an eigenvalue of $`P` with
+a one-dimensional eigenspace; it is algebraically simple exactly when $`\psi v \ne 0`, which is not
+assumed. Let $`a` solve $`P a - a = D^2(\varphi t)_{p t} (v, v)` and put
 
-`κ = (ψ (D³(φ t)_{p t} (v, v, v)) - 3 ψ (D²(φ t)_{p t} (a, v))) · ψ (∂ₛ D(φ s)_{p s} v)`.
+$`\kappa = (\psi(D^3(\varphi t)_{p t} (v, v, v)) - 3 \psi(D^2(\varphi t)_{p t} (a, v))) \cdot \psi(\partial_s D(\varphi s)_{p s} v)`.
 
-When `κ ≠ 0`, the fixed point undergoes a *flip*, or *period doubling*, bifurcation
-(`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`): there is a neighbourhood
-`U` of `p t` such that, for `s` near `t`,
+When $`\kappa \ne 0`, the fixed point undergoes a _flip_, or _period doubling_, bifurcation
+({forward}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`): there is a
+neighbourhood $`U` of $`p t` such that, for $`s` near $`t`,
 
-* if `κ (s - t) ≥ 0`, the only point of `U` fixed by `φ s ∘ φ s` is `p s`;
-* if `κ (s - t) < 0`, the points of `U` fixed by `φ s ∘ φ s` are exactly `p s`, `q` and `φ s q`,
-  for some `q` with `φ s q ≠ q`, an orbit of period two;
+* if $`\kappa (s - t) \ge 0`, the only point of $`U` fixed by $`\varphi s \circ \varphi s` is
+  $`p s`;
+* if $`\kappa (s - t) < 0`, the points of $`U` fixed by $`\varphi s \circ \varphi s` are exactly
+  $`p s`, $`q` and $`\varphi s q`, for some $`q` with $`\varphi s q \ne q`, an orbit of period two;
 
-and these points converge to `p t` as `s` tends to `t`. The first factor of `κ` is the cubic
-coefficient of the reduced map on the `-1` eigendirection, corrected by the curvature of the
-centre manifold through `a`; the second measures how the derivative moves off `-1` along `v`. When
-`ψ v ≠ 0`, so that `-1` is algebraically simple, the eigenvalue `-1` is crossed at speed
-`ψ (∂ₛ D(φ s)_{p s} v) / ψ v`.
+and these points converge to $`p t` as $`s` tends to $`t`. The first factor of $`\kappa` is the
+cubic coefficient of the reduced map on the $`-1` eigendirection, corrected by the curvature of the
+centre manifold through $`a`; the second measures how the derivative moves off $`-1` along $`v`.
+When $`\psi v \ne 0`, so that $`-1` is algebraically simple, the eigenvalue $`-1` is crossed at
+speed $`\psi(\partial_s D(\varphi s)_{p s} v) / \psi v`.
 
-**The proof.** The points of period two of `φ s` near `p s` are the zeros of the *doubled
+*The proof.* The points of period two of $`\varphi s` near $`p s` are the zeros of the *doubled
 displacement*
 
-`F s (u, w) = (φ s (p s + u) - p s - w, φ s (p s + w) - p s - u)`
+$`F s (u, w) = (\varphi s (p s + u) - p s - w, \varphi s (p s + w) - p s - u)`
 
-on `E × E`: a zero `(u, w)` is the orbit `p s + u ↦ p s + w ↦ p s + u`. The family `F` is
-equivariant under the exchange `(u, w) ↦ (w, u)` of the two points of the orbit, `F s (0, 0) = 0`
-is the fixed point `p s`, and `D(F t)₀ (u, w) = (P u - w, P w - u)`. Since `P - 1` is bijective,
-its kernel is the line through `(v, -v)`, on which the exchange acts by `-1`, and its range is the
-kernel of `(x, y) ↦ ψ x - ψ y`, which the exchange negates. So the equivariant pitchfork theorem
-(`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`) applies, with
-`w = (a, a)`, and its coefficient is `4 κ`: the trivial zero is the fixed point `p s`, and the
-orbit `{(u, w), (w, u)}` of the exchange born at the pitchfork is the orbit of period two. The
-convergence of the zeros of the pitchfork to `0` lets them be read back as points of a fixed
-neighbourhood of `p t`.
+on $`E \times E`: a zero $`(u, w)` is the orbit $`p s + u \mapsto p s + w \mapsto p s + u`. The
+family $`F` is equivariant under the exchange $`(u, w) \mapsto (w, u)` of the two points of the
+orbit, $`F s (0, 0) = 0` is the fixed point $`p s`, and $`D(F t)_0 (u, w) = (P u - w, P w - u)`.
+Since $`P - 1` is bijective, its kernel is the line through $`(v, -v)`, on which the exchange acts
+by $`-1`, and its range is the kernel of $`(x, y) \mapsto \psi x - \psi y`, which the exchange
+negates. So the equivariant pitchfork theorem
+({name}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_equivariant`) applies, with
+$`w = (a, a)`, and its coefficient is $`4 \kappa`: the trivial zero is the fixed point $`p s`, and
+the orbit $`\{(u, w), (w, u)\}` of the exchange born at the pitchfork is the orbit of period two.
+The convergence of the zeros of the pitchfork to $`0` lets them be read back as points of a fixed
+neighbourhood of $`p t`.
 
-**The signs.** When `E` is finite-dimensional, the nondegenerate fixed points of `φ s ∘ φ s` near
-the flip have determined signs (`TauCeti.exists_sign_det_one_sub_fderiv_comp_periodDoubling`):
-there is a sign `ε ≠ 0` with
+*The signs.* When $`E` is finite-dimensional, the nondegenerate fixed points of
+$`\varphi s \circ \varphi s` near the flip have determined signs
+({forward}`TauCeti.exists_sign_det_one_sub_fderiv_comp_periodDoubling`): there is a sign
+$`\varepsilon \ne 0` with
 
-* `sign det (1 - P s ∘ P s) = ε · sign (κ (s - t))` for `s ≠ t`, where `P s = D(φ s)_{p s}`;
-* `sign det (1 - D(φ s)_{φ s q} ∘ D(φ s)_q) = ε` at the born orbit `{q, φ s q}`.
+* $`\operatorname{sign} \det(1 - P s \circ P s) = \varepsilon \cdot \operatorname{sign}(\kappa (s - t))`
+  for $`s \ne t`, where $`P s = D(\varphi s)_{p s}`;
+* $`\operatorname{sign} \det(1 - D(\varphi s)_{\varphi s q} \circ D(\varphi s)_q) = \varepsilon` at
+  the born orbit $`\{q, \varphi s q\}`.
 
-So the orbit of period two carries, as a fixed point of `φ s ∘ φ s`, the sign that `p s` has on the
-other side of `t`. The derivative of the doubled displacement at a zero `(u, w)` is
-`(u', w') ↦ (A u' - w', B w' - u')` with `A = D(φ s)_{p s + u}` and `B = D(φ s)_{p s + w}`, whose
-determinant is `det (1 - B A)` times that of the exchange of factors, and `B A` is the derivative
-of `φ s ∘ φ s` at `p s + u`. The equivariant pitchfork theorem for oriented determinant lines
-(`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn`), applied to the
-coherent orientation by the normalized generators of the determinant lines of endomorphisms
-(`TauCeti.isDetLineCoherentOn_detLineEndGenerator`), gives the signs of these determinants.
+So the orbit of period two carries, as a fixed point of $`\varphi s \circ \varphi s`, the sign that
+$`p s` has on the other side of $`t`. The derivative of the doubled displacement at a zero $`(u, w)`
+is $`(u', w') \mapsto (A u' - w', B w' - u')` with $`A = D(\varphi s)_{p s + u}` and
+$`B = D(\varphi s)_{p s + w}`, whose determinant is $`\det(1 - B(A))` times that of the exchange of
+factors, and $`B A` is the derivative of $`\varphi s \circ \varphi s` at $`p s + u`. The equivariant
+pitchfork theorem for oriented determinant lines
+({name}`TauCeti.exists_mem_nhds_setOf_apply_eq_zero_pitchfork_of_isDetLineCoherentOn`), applied to
+the coherent orientation by the normalized generators of the determinant lines of endomorphisms
+({name}`TauCeti.isDetLineCoherentOn_detLineEndGenerator`), gives the signs of these determinants.
 
-**Plane maps.** For a family of maps of the plane, the return map `Q = D(φ s)_{φ s q} ∘ D(φ s)_q`
-of the born orbit also has `det (1 + Q) > 0` close to the flip
-(`TauCeti.eventually_det_one_add_fderiv_comp_fderiv_pos`): `Q` is close to `P²` for the derivative
-`P = D(φ t)_{p t}` with eigenvalue `-1`, and `det (1 + P²) = 2 + 2 (det P)² > 0`
-(`Matrix.det_one_add_sq_of_det_one_add_eq_zero`).
+*Plane maps.* For a family of maps of the plane, the return map
+$`Q = D(\varphi s)_{\varphi s q} \circ D(\varphi s)_q` of the born orbit also has
+$`\det (1 + Q) > 0` close to the flip
+({forward}`TauCeti.eventually_det_one_add_fderiv_comp_fderiv_pos`): $`Q` is close to $`P^2` for the
+derivative $`P = D(\varphi t)_{p t}` with eigenvalue $`-1`, and
+$`\det (1 + P^2) = 2 + 2 (\det P)^2 > 0` ({name}`Matrix.det_one_add_sq_of_det_one_add_eq_zero`).
 
 ## Main results
 
-* `TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`: the points of period at
-  most two near a flip point.
-* `TauCeti.exists_sign_det_one_sub_fderiv_comp_periodDoubling`: in finite dimensions, the signs
-  of `det (1 - D(φ s ∘ φ s))` at these points.
-* `TauCeti.exists_mem_nhds_eventually_sign_det_periodDoubling`: the resulting signs of
-  `det (1 ∓ D(φ s))` at the fixed point and of `det (1 - D(φ s ∘ φ s))` at the born orbit, on the
-  two sides of the flip.
-* `TauCeti.eventually_det_one_add_fderiv_comp_fderiv_pos`: `det (1 + Q) > 0` for the derivatives
-  `Q` of the second iterates of a family of plane maps near a fixed point with eigenvalue `-1`.
+* {forward}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`: the points of period
+  at most two near a flip point.
+* {forward}`TauCeti.exists_sign_det_one_sub_fderiv_comp_periodDoubling`: in finite dimensions, the
+  signs of $`\det (1 - D(\varphi s \circ \varphi s))` at these points.
+* {forward}`TauCeti.exists_mem_nhds_eventually_sign_det_periodDoubling`: the resulting signs of
+  $`\det (1 \mp D(\varphi s))` at the fixed point and of $`\det (1 - D(\varphi s \circ \varphi s))`
+  at the born orbit, on the two sides of the flip.
+* {forward}`TauCeti.eventually_det_one_add_fderiv_comp_fderiv_pos`: $`\det (1 + Q) > 0` for the
+  derivatives $`Q` of the second iterates of a family of plane maps near a fixed point with
+  eigenvalue $`-1`.
 
 ## References
 
-* M. Golubitsky and D. G. Schaeffer, *Singularities and Groups in Bifurcation Theory, Vol. I*,
-  Applied Mathematical Sciences 51, Springer, 1985, Chapter VI (bifurcation with `ℤ/2` symmetry).
+* M. Golubitsky and D. G. Schaeffer, _Singularities and Groups in Bifurcation Theory, Vol. I_,
+  Applied Mathematical Sciences 51, Springer, 1985, Chapter VI (bifurcation with $`\mathbb{Z}/2`
+  symmetry).
 * J. Guckenheimer and P. Holmes, *Nonlinear Oscillations, Dynamical Systems, and Bifurcations of
   Vector Fields*, Applied Mathematical Sciences 42, Springer, 1983, Section 3.5 (the flip
   bifurcation).
@@ -114,8 +126,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Doubled
 
-/-- The doubled displacement `(u, w) ↦ (g u - w, g w - u)` of a map `g`, whose zeros are the
-orbits `u ↦ w ↦ u` of period at most two. -/
+/-- The doubled displacement $`(u, w) \mapsto (g u - w, g w - u)` of a map {lean}`g`, whose zeros
+are the orbits $`u \mapsto w \mapsto u` of period at most two. -/
 private def doubled (g : E → E) : E × E → E × E := fun z ↦ Prod.map g g z - z.swap
 
 omit [NormedSpace ℝ E] in
@@ -134,8 +146,9 @@ private theorem hasFDerivAt_doubled {g : E → E} {z : E × E} (h₁ : Different
   (HasFDerivAt.prodMap z h₁.hasFDerivAt h₂.hasFDerivAt).sub
     (ContinuousLinearEquiv.prodComm ℝ E E : E × E →L[ℝ] E × E).hasFDerivAt
 
-/-- Near a point at both of whose coordinates `g` is differentiable nearby, the second derivative
-of the doubled displacement is that of `Prod.map g g`, since the exchange is linear. -/
+/-- Near a point at both of whose coordinates {lean}`g` is differentiable nearby, the second
+derivative of the doubled displacement is that of {lean}`Prod.map g g`, since the exchange is
+linear. -/
 private theorem fderiv_fderiv_doubled_eventuallyEq {g : E → E} {z : E × E}
     (h₁ : ∀ᶠ x in 𝓝 z.1, DifferentiableAt ℝ g x) (h₂ : ∀ᶠ x in 𝓝 z.2, DifferentiableAt ℝ g x) :
     fderiv ℝ (fderiv ℝ (doubled g)) =ᶠ[𝓝 z] fderiv ℝ (fderiv ℝ (Prod.map g g)) := by
@@ -156,8 +169,8 @@ end Doubled
 
 section Linear
 
-/-- The derivative `(u, w) ↦ (P u - w, P w - u)` of the doubled displacement at a fixed point
-with derivative `P`. -/
+/-- The derivative $`(u, w) \mapsto (P u - w, P w - u)` of the doubled displacement at a fixed point
+with derivative {lean}`P`. -/
 private noncomputable def doubledLin (P : E →L[ℝ] E) : E × E →L[ℝ] E × E :=
   P.prodMap P - (ContinuousLinearEquiv.prodComm ℝ E E : E × E →L[ℝ] E × E)
 
@@ -170,8 +183,8 @@ private theorem doubledLin_apply (P : E →L[ℝ] E) (z : E × E) :
 
 variable {P : E →L[ℝ] E}
 
-/-- The kernel of `(u, w) ↦ (P u - w, P w - u)` is the line through `(v, -v)` when `P - 1` is
-injective and the kernel of `P + 1` is the line through `v`. -/
+/-- The kernel of $`(u, w) \mapsto (P u - w, P w - u)` is the line through $`(v, -v)` when $`P - 1`
+is injective and the kernel of $`P + 1` is the line through {lean}`v`. -/
 private theorem ker_doubledLin (h1 : Injective ((P - 1 : E →L[ℝ] E) : E → E)) {v : E}
     (hker : LinearMap.ker ((P + 1 : E →L[ℝ] E) : E →ₗ[ℝ] E) = ℝ ∙ v) :
     LinearMap.ker (doubledLin P : E × E →ₗ[ℝ] E × E) = ℝ ∙ ((v, -v) : E × E) := by
@@ -198,8 +211,9 @@ private theorem ker_doubledLin (h1 : Injective ((P - 1 : E →L[ℝ] E) : E → 
     obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hc
     simp [hv]
 
-/-- The range of `(u, w) ↦ (P u - w, P w - u)` is the kernel of `(x, y) ↦ ψ x - ψ y` when `P - 1`
-is surjective and the range of `P + 1` is the kernel of `ψ`. -/
+/-- The range of $`(u, w) \mapsto (P u - w, P w - u)` is the kernel of
+$`(x, y) \mapsto \psi x - \psi y` when $`P - 1` is surjective and the range of $`P + 1` is the
+kernel of {lean}`ψ`. -/
 private theorem range_doubledLin (h1 : Surjective ((P - 1 : E →L[ℝ] E) : E → E))
     {ψ : StrongDual ℝ E}
     (hrange : LinearMap.range ((P + 1 : E →L[ℝ] E) : E →ₗ[ℝ] E) =
@@ -247,11 +261,13 @@ section Family
 
 variable {φ : ℝ → E → E} {p : ℝ → E} {t : ℝ}
 
-/-- The translate `x ↦ φ s (x + p s) - p s` of `φ s`, which fixes `0` when `φ s` fixes `p s`. -/
+/-- The translate {lean}`fun x ↦ φ s (x + p s) - p s` of {lean}`φ s`, which fixes $`0` when
+{lean}`φ s` fixes {lean}`p s`. -/
 private def translate (φ : ℝ → E → E) (p : ℝ → E) (s : ℝ) : E → E := fun x ↦ φ s (x + p s) - p s
 
-/-- The doubled displacement `(u, w) ↦ (φ s (u + p s) - p s - w, φ s (w + p s) - p s - u)` of the
-family: its zeros are the orbits of period at most two of `φ s`, read from `p s`. -/
+/-- The doubled displacement {lean}`fun (u, w) ↦ (φ s (u + p s) - p s - w, φ s (w + p s) - p s - u)`
+of the family: its zeros are the orbits of period at most two of {lean}`φ s`, read from {lean}`p s`.
+-/
 private def periodDoublingFamily (φ : ℝ → E → E) (p : ℝ → E) (s : ℝ) : E × E → E × E :=
   doubled (translate φ p s)
 
@@ -276,7 +292,7 @@ private theorem fderiv_fderiv_fderiv_translate (s : ℝ) :
   funext x
   rw [fderiv_fderiv_translate, fderiv_comp_add_right]
 
-/-- Near `0`, the translate of `φ t` is `C³`. -/
+/-- Near $`0`, the translate of {lean}`φ t` is $`C^3`. -/
 private theorem eventually_contDiffAt_translate (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t)) :
     ∀ᶠ x in 𝓝 (0 : E), ContDiffAt ℝ 3 (translate φ p t) x := by
   have htr : Tendsto (fun x : E ↦ x + p t) (𝓝 0) (𝓝 (p t)) :=
@@ -284,9 +300,9 @@ private theorem eventually_contDiffAt_translate (hφ : ContDiffAt ℝ 3 (uncurry
   filter_upwards [htr.eventually (hφ.uncurry_left.eventually (by simp))] with x hx
   exact (hx.comp x (contDiffAt_id.add contDiffAt_const)).sub contDiffAt_const
 
-/-- Where `φ r` is differentiable at `z.1 + p r` and at `z.2 + p r`, the derivative of the
-doubled displacement at `z` is `(u, w) ↦ (A u - w, B w - u)` with `A = D(φ r)_{z.1 + p r}` and
-`B = D(φ r)_{z.2 + p r}`. -/
+/-- Where {lean}`φ r` is differentiable at {lean}`z.1 + p r` and at {lean}`z.2 + p r`, the
+derivative of the doubled displacement at {lean}`z` is $`(u, w) \mapsto (A u - w, B w - u)` with
+$`A` = {lean}`fderiv ℝ (φ r) (z.1 + p r)` and $`B` = {lean}`fderiv ℝ (φ r) (z.2 + p r)`. -/
 private theorem fderiv_periodDoublingFamily_of_differentiableAt {r : ℝ} {z : E × E}
     (h₁ : DifferentiableAt ℝ (φ r) (z.1 + p r)) (h₂ : DifferentiableAt ℝ (φ r) (z.2 + p r)) :
     fderiv ℝ (periodDoublingFamily φ p r) z =
@@ -298,8 +314,8 @@ private theorem fderiv_periodDoublingFamily_of_differentiableAt {r : ℝ} {z : E
   rw [periodDoublingFamily, (hasFDerivAt_doubled (hd h₁) (hd h₂)).fderiv]
   simp only [fderiv_translate]
 
-/-- At a parameter where `φ r` is differentiable at `p r`, the derivative of the doubled
-displacement at `0` is `(u, w) ↦ (P u - w, P w - u)` with `P = D(φ r)_{p r}`. -/
+/-- At a parameter where {lean}`φ r` is differentiable at {lean}`p r`, the derivative of the doubled
+displacement at $`0` is $`(u, w) \mapsto (P u - w, P w - u)` with $`P = D(\varphi r)_{p r}`. -/
 private theorem fderiv_periodDoublingFamily {r : ℝ} (hr : DifferentiableAt ℝ (φ r) (p r)) :
     fderiv ℝ (periodDoublingFamily φ p r) 0 = doubledLin (fderiv ℝ (φ r) (p r)) := by
   have hr' : DifferentiableAt ℝ (φ r) ((0 : E × E).1 + p r) := by rwa [Prod.fst_zero, zero_add]
@@ -331,8 +347,8 @@ private theorem fderiv_fderiv_fderiv_periodDoublingFamily_apply
     fderiv_fderiv_fderiv_translate]
   simp only [Prod.fst_zero, Prod.snd_zero, zero_add]
 
-/-- The parameter derivative of `D(F r)₀ (v, -v) = (A r v + v, -(A r v + v))`, with
-`A r = D(φ r)_{p r}`. -/
+/-- The parameter derivative of $`D(F r)_0 (v, -v) = (A r v + v, -(A r v + v))`, with
+$`A r = D(\varphi r)_{p r}`. -/
 private theorem deriv_fderiv_periodDoublingFamily_apply (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t))
     (hp : ContDiffAt ℝ 3 p t) (v : E) :
     deriv (fun r ↦ fderiv ℝ (periodDoublingFamily φ p r) 0 (v, -v)) t =
@@ -369,8 +385,8 @@ private theorem contDiffAt_uncurry_periodDoublingFamily (hφ : ContDiffAt ℝ 3 
   exact (h₁.sub contDiffAt_snd.snd).prodMk (h₂.sub contDiffAt_snd.fst)
 
 omit [NormedSpace ℝ E] in
-/-- The points of period two of `φ s` near `p t` are zeros of the doubled displacement in any
-given neighbourhood `UF` of `0`, through `x ↦ (x - p s, φ s x - p s)`. -/
+/-- The points of period two of $`\varphi s` near {lean}`p t` are zeros of the doubled displacement
+in any given neighbourhood {lean}`UF` of $`0`, through $`x \mapsto (x - p s, \varphi s x - p s)`. -/
 private theorem exists_pos_forall_mem_setOf_periodDoublingFamily_eq_zero
     (hφ : ContinuousAt (uncurry φ) (t, p t)) (hp : ContinuousAt p t) (hpt : φ t (p t) = p t)
     {UF : Set (E × E)} (hUF : UF ∈ 𝓝 0) :
@@ -394,7 +410,9 @@ private theorem exists_pos_forall_mem_setOf_periodDoublingFamily_eq_zero
   simp [hxx]
 
 omit [NormedSpace ℝ E] in
-/-- A zero `z` of the doubled displacement is the orbit `z.1 + p s ↦ z.2 + p s ↦ z.1 + p s`. -/
+/-- A zero {lean}`z` of the doubled displacement is the orbit {lean}`z.1 + p s` $`\mapsto`
+{lean}`z.2 + p s` $`\mapsto` {lean}`z.1 + p s`.
+-/
 private theorem apply_eq_of_periodDoublingFamily_eq_zero {s : ℝ} {z : E × E}
     (hz : periodDoublingFamily φ p s z = 0) :
     φ s (z.1 + p s) = z.2 + p s ∧ φ s (z.2 + p s) = z.1 + p s := by
@@ -402,7 +420,8 @@ private theorem apply_eq_of_periodDoublingFamily_eq_zero {s : ℝ} {z : E × E}
   exact ⟨by rw [← hz.1, sub_add_cancel], by rw [← hz.2, sub_add_cancel]⟩
 
 omit [NormedSpace ℝ E] in
-/-- Points `z.i + p s` of a small `z` lie in `ball (p t) r` when `p s` is close to `p t`. -/
+/-- Points $`z_i + p s` of a small {lean}`z` lie in $`\operatorname{ball}(p(t), r)` when {lean}`p s`
+is close to {lean}`p t`. -/
 private theorem dist_add_lt {s : ℝ} {r : ℝ} (hps : dist (p s) (p t) < r / 2) {z : E × E}
     (hz : ‖z‖ < r / 2) : dist (z.1 + p s) (p t) < r ∧ dist (z.2 + p s) (p t) < r := by
   have h₁ : ‖z.1‖ < r / 2 := (norm_fst_le z).trans_lt hz
@@ -412,8 +431,8 @@ private theorem dist_add_lt {s : ℝ} {r : ℝ} (hps : dist (p s) (p t) < r / 2)
   exact ⟨by linarith [dist_triangle (z.1 + p s) (p s) (p t)],
     by linarith [dist_triangle (z.2 + p s) (p s) (p t)]⟩
 
-/-- Near `(t, 0)`, `φ s` is differentiable at both points `z.1 + p s` and `z.2 + p s` of a pair
-`z`. -/
+/-- Near $`(t, 0)`, $`\varphi s` is differentiable at both points $`z_1 + p s` and $`z_2 + p s` of a
+pair $`z`. -/
 private theorem exists_mem_nhds_eventually_forall_differentiableAt
     (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t)) (hp : ContinuousAt p t) :
     ∃ V ∈ 𝓝 (0 : E × E), ∀ᶠ s in 𝓝 t, ∀ z ∈ V,
@@ -439,13 +458,13 @@ end Family
 variable [CompleteSpace E] {φ : ℝ → E → E} {p : ℝ → E} {t : ℝ}
 
 omit [CompleteSpace E] in
-/-- **The pitchfork data of the doubled displacement.** Under the hypotheses of
-`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, the doubled displacement
-satisfies the hypotheses of the equivariant pitchfork theorem for the exchange of the two factors
-and the functional `(x, y) ↦ ψ x - ψ y`: it vanishes at `0`, commutes with the exchange, its
-derivative at `0` has kernel the line through `(v, -v)` and range the kernel of the functional and
-sends `(a, a)` to its second derivative at `(v, -v)` twice, and its pitchfork coefficient is
-`4 κ`. -/
+/-- *The pitchfork data of the doubled displacement.* Under the hypotheses of
+{forward}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, the doubled
+displacement satisfies the hypotheses of the equivariant pitchfork theorem for the exchange of the
+two factors and the functional $`(x, y) \mapsto \psi x - \psi y`: it vanishes at $`0`, commutes with
+the exchange, its derivative at $`0` has kernel the line through $`(v, -v)` and range the kernel of
+the functional and sends $`(a, a)` to its second derivative at $`(v, -v)` twice, and its pitchfork
+coefficient is $`4 \kappa`. -/
 private theorem pitchfork_data_periodDoublingFamily
     (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t)) (hp : ContDiffAt ℝ 3 p t)
     (hfix : ∀ᶠ s in 𝓝 t, φ s (p s) = p s)
@@ -493,8 +512,8 @@ private theorem pitchfork_data_periodDoublingFamily
       ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', sub_neg_eq_add]
     ring
 
-/-- The side conditions and the sign of `4 κ x` are those of `κ x`: the pitchfork coefficient of
-the doubled displacement is `4 κ`. -/
+/-- The side conditions and the sign of $`4 \kappa x` are those of $`\kappa x`: the pitchfork
+coefficient of the doubled displacement is $`4 \kappa`. -/
 private theorem four_mul_mul_iff (κ x : ℝ) :
     (0 ≤ 4 * κ * x ↔ 0 ≤ κ * x) ∧ (4 * κ * x < 0 ↔ κ * x < 0) ∧
       SignType.sign (4 * κ * x) = SignType.sign (κ * x) := by
@@ -503,10 +522,10 @@ private theorem four_mul_mul_iff (κ x : ℝ) :
   exact ⟨mul_nonneg_iff_of_pos_left h4, ⟨(neg_of_mul_neg_right · h4.le), mul_neg_of_pos_of_neg h4⟩,
     by rw [sign_mul, sign_pos h4, one_mul]⟩
 
-/-- **The pitchfork of the doubled displacement.** Under the hypotheses of
-`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, the doubled displacement
-satisfies the hypotheses of the equivariant pitchfork theorem for the exchange of the two factors,
-with coefficient `4 κ`, whose side conditions are those of `κ`. -/
+/-- *The pitchfork of the doubled displacement.* Under the hypotheses of
+{forward}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, the doubled
+displacement satisfies the hypotheses of the equivariant pitchfork theorem for the exchange of the
+two factors, with coefficient $`4 \kappa`, whose side conditions are those of {lean}`κ`. -/
 private theorem exists_mem_nhds_setOf_periodDoublingFamily_eq_zero
     (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t)) (hp : ContDiffAt ℝ 3 p t)
     (hfix : ∀ᶠ s in 𝓝 t, φ s (p s) = p s)
@@ -533,13 +552,14 @@ private theorem exists_mem_nhds_setOf_periodDoublingFamily_eq_zero
   simpa only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.prodComm_apply,
     (four_mul_mul_iff κ _).1, (four_mul_mul_iff κ _).2.1] using h
 
-/-- **The Jacobian signs of the zeros of the doubled displacement.** Under the hypotheses of
-`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, with `E` finite-dimensional,
-there are a sign `ε ≠ 0` and a neighbourhood `UF` of `0` such that, for `s` near `t`, the trivial
-zero has Jacobian sign `ε · sign (κ (s - t))` when `s ≠ t`, and, when `κ (s - t) < 0`, every other
-zero in `UF` has Jacobian sign `ε`. This is the equivariant pitchfork theorem for the coherent
-orientation of the determinant lines by their normalized generators
-(`TauCeti.isDetLineCoherentOn_detLineEndGenerator`). -/
+/-- *The Jacobian signs of the zeros of the doubled displacement.* Under the hypotheses of
+{forward}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, with {lean}`E`
+finite-dimensional, there are a sign $`\varepsilon \ne 0` and a neighbourhood $`UF` of $`0` such
+that, for $`s` near {lean}`t`, the trivial zero has Jacobian sign
+$`\varepsilon \cdot \operatorname{sign}(\kappa(s - t))` when $`s \ne t`, and, when
+$`\kappa (s - t) < 0`, every other zero in $`UF` has Jacobian sign $`\varepsilon`. This is the
+equivariant pitchfork theorem for the coherent orientation of the determinant lines by their
+normalized generators ({name}`TauCeti.isDetLineCoherentOn_detLineEndGenerator`). -/
 private theorem exists_sign_det_fderiv_periodDoublingFamily [FiniteDimensional ℝ E]
     (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t)) (hp : ContDiffAt ℝ 3 p t)
     (hfix : ∀ᶠ s in 𝓝 t, φ s (p s) = p s)
@@ -578,8 +598,9 @@ private theorem exists_sign_det_fderiv_periodDoublingFamily [FiniteDimensional �
     · exact h₂
 
 omit [NormedSpace ℝ E] [CompleteSpace E] in
-/-- The zeros of the doubled displacement, read as points of period two of `φ s` in a fixed
-neighbourhood of `p t`. The born orbit `{q, φ s q}` is the zero `(q - p s, φ s q - p s)`. -/
+/-- The zeros of the doubled displacement, read as points of period two of $`\varphi s` in a fixed
+neighbourhood of {lean}`p t`. The born orbit $`\{q, \varphi s q\}` is the zero
+$`(q - p s, \varphi s q - p s)`. -/
 private theorem exists_mem_nhds_setOf_apply_apply_eq_self_of_periodDoublingFamily
     (hφ : ContinuousAt (uncurry φ) (t, p t)) (hp : ContinuousAt p t)
     (hfix : ∀ᶠ s in 𝓝 t, φ s (p s) = p s) {c : ℝ} {UF : Set (E × E)} (hUF : UF ∈ 𝓝 0)
@@ -644,23 +665,25 @@ private theorem exists_mem_nhds_setOf_apply_apply_eq_self_of_periodDoublingFamil
 
 /-! ### The flip bifurcation of a fixed point -/
 
-/-- **The flip bifurcation of a fixed point.** Let `φ s : E → E` be a family of maps of a real
-Banach space, jointly `C³` near `(t, p t)`, with a `C³` branch of fixed points `φ s (p s) = p s`
-for `s` near `t`. Let `P = D(φ t)_{p t}`, with `P - 1` bijective, let the kernel of `P + 1` be the
-line through `v` and its range the kernel of `ψ`, let `P a - a = D²(φ t)_{p t} (v, v)`, and
-suppose that
+/-- *The flip bifurcation of a fixed point.* Let $`\varphi s : E \to E` be a family of maps of a
+real Banach space, jointly $`C^3` near {lean}`(t, p t)`, with a $`C^3` branch of fixed points
+$`\varphi s (p s) = p s` for $`s` near {lean}`t`. Let $`P = D(\varphi t)_{p t}`, with $`P - 1`
+bijective, let the kernel of $`P + 1` be the line through {lean}`v` and its range the kernel of
+{lean}`ψ`, let $`P a - a = D^2(\varphi t)_{p t} (v, v)`, and suppose that
 
-`κ = (ψ (D³(φ t)_{p t} (v, v, v)) - 3 ψ (D²(φ t)_{p t} (a, v))) · ψ (∂ₛ D(φ s)_{p s} v) ≠ 0`.
+$`\kappa = (\psi(D^3(\varphi t)_{p t} (v, v, v)) - 3 \psi(D^2(\varphi t)_{p t} (a, v))) \cdot \psi(\partial_s D(\varphi s)_{p s} v) \ne 0`.
 
-Then there is a neighbourhood `U` of `p t` such that, for every `s` near `t`:
+Then there is a neighbourhood $`U` of {lean}`p t` such that, for every $`s` near {lean}`t`:
 
-* if `κ (s - t) ≥ 0`, then `p s` is the only point of `U` with `φ s (φ s x) = x`;
-* if `κ (s - t) < 0`, then the points of `U` with `φ s (φ s x) = x` are exactly `p s`, `q` and
-  `φ s q`, for some `q` with `φ s q ≠ q`.
+* if $`\kappa (s - t) \ge 0`, then $`p s` is the only point of $`U` with
+  $`\varphi s (\varphi s x) = x`;
+* if $`\kappa (s - t) < 0`, then the points of $`U` with $`\varphi s (\varphi s x) = x` are exactly
+  $`p s`, $`q` and $`\varphi s q`, for some $`q` with $`\varphi s q \ne q`.
 
-So an orbit `{q, φ s q}` of period two is born from `p s` on one side of `t`. Moreover the points of
-`U` fixed by `φ s ∘ φ s` converge to `p t` as `s` tends to `t`: they lie in any given neighbourhood
-`V` of `p t` for `s` near `t`. -/
+So an orbit $`\{q, \varphi s q\}` of period two is born from $`p s` on one side of {lean}`t`.
+Moreover the points of $`U` fixed by $`\varphi s \circ \varphi s` converge to {lean}`p t` as $`s`
+tends to {lean}`t`: they lie in any given neighbourhood $`V` of {lean}`p t` for $`s` near {lean}`t`.
+-/
 theorem exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling
     (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t)) (hp : ContDiffAt ℝ 3 p t)
     (hfix : ∀ᶠ s in 𝓝 t, φ s (p s) = p s)
@@ -691,22 +714,26 @@ theorem exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling
   obtain ⟨q, hq, hset, -⟩ := hs.2 hlt
   exact ⟨q, hq, hset⟩
 
-/-- **The signs of the fixed points at a flip bifurcation.** Let `E` be finite-dimensional, and let
-`φ`, `p`, `v`, `ψ`, `a` satisfy the hypotheses of
-`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, with
-`κ = (ψ (D³(φ t)_{p t} (v, v, v)) - 3 ψ (D²(φ t)_{p t} (a, v))) · ψ (∂ₛ D(φ s)_{p s} v) ≠ 0`.
-Write `P s = D(φ s)_{p s}`. There are a sign `ε ≠ 0` and a neighbourhood `U` of `p t` such that the
-points of `U` fixed by `φ s ∘ φ s` converge to `p t` as `s` tends to `t`, and, for every `s` near
-`t`:
+/-- *The signs of the fixed points at a flip bifurcation.* Let {lean}`E` be finite-dimensional, and
+let {lean}`φ`, {lean}`p`, {lean}`v`, {lean}`ψ`, {lean}`a` satisfy the hypotheses of
+{name}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, with
+$`\kappa = (\psi(D^3(\varphi t)_{p t} (v, v, v)) - 3 \psi(D^2(\varphi t)_{p t} (a, v))) \cdot \psi(\partial_s D(\varphi s)_{p s} v) \ne 0`.
+Write $`P s = D(\varphi s)_{p s}`. There are a sign $`\varepsilon \ne 0` and a neighbourhood $`U` of
+{lean}`p t` such that the points of $`U` fixed by $`\varphi s \circ \varphi s` converge to
+{lean}`p t` as $`s` tends to {lean}`t`, and, for every $`s` near {lean}`t`:
 
-* if `s ≠ t`, then `sign det (1 - P s ∘ P s) = ε · sign (κ (s - t))`;
-* if `κ (s - t) ≥ 0`, then `p s` is the only point of `U` with `φ s (φ s x) = x`;
-* if `κ (s - t) < 0`, then the points of `U` with `φ s (φ s x) = x` are exactly `p s`, `q` and
-  `φ s q`, for some `q` with `φ s q ≠ q`, and the derivative `D(φ s)_{φ s q} ∘ D(φ s)_q` of
-  `φ s ∘ φ s` at `q` has `sign det (1 - D(φ s)_{φ s q} ∘ D(φ s)_q) = ε`.
+* if $`s \ne t`, then
+  $`\operatorname{sign} \det(1 - P s \circ P s) = \varepsilon \cdot \operatorname{sign}(\kappa (s - t))`;
+* if $`\kappa (s - t) \ge 0`, then $`p s` is the only point of $`U` with
+  $`\varphi s (\varphi s x) = x`;
+* if $`\kappa (s - t) < 0`, then the points of $`U` with $`\varphi s (\varphi s x) = x` are exactly
+  $`p s`, $`q` and $`\varphi s q`, for some $`q` with $`\varphi s q \ne q`, and the derivative
+  $`D(\varphi s)_{\varphi s q} \circ D(\varphi s)_q` of $`\varphi s \circ \varphi s` at $`q` has
+  $`\operatorname{sign} \det(1 - D(\varphi s)_{\varphi s q} \circ D(\varphi s)_q) = \varepsilon`.
 
-So the orbit of period two born on one side of `t` is a nondegenerate fixed point of `φ s ∘ φ s`,
-with the sign that the fixed point `p s` has as a fixed point of `φ s ∘ φ s` on the other side. -/
+So the orbit of period two born on one side of {lean}`t` is a nondegenerate fixed point of
+$`\varphi s \circ \varphi s`, with the sign that the fixed point $`p s` has as a fixed point of
+$`\varphi s \circ \varphi s` on the other side. -/
 theorem exists_sign_det_one_sub_fderiv_comp_periodDoubling [FiniteDimensional ℝ E]
     (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t)) (hp : ContDiffAt ℝ 3 p t)
     (hfix : ∀ᶠ s in 𝓝 t, φ s (p s) = p s)
@@ -780,26 +807,30 @@ theorem exists_sign_det_one_sub_fderiv_comp_periodDoubling [FiniteDimensional �
     exact hσx h
 
 
-/-- **The signs of the fixed points on the two sides of a flip.** Let `E` be finite-dimensional,
-and let `φ`, `p`, `v`, `ψ`, `a` satisfy the hypotheses of
-`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, with
-`κ = (ψ (D³(φ t)_{p t} (v, v, v)) - 3 ψ (D²(φ t)_{p t} (a, v))) · ψ (∂ₛ D(φ s)_{p s} v) ≠ 0`.
-Write `P s = D(φ s)_{p s}`. There is a neighbourhood `U` of `p t` such that the points of `U` fixed
-by `φ s ∘ φ s` converge to `p t` as `s` tends to `t`, and such that for `s₀` and `s₁` near `t` on
-the two sides of the flip, `κ (s₀ - t) > 0 > κ (s₁ - t)`:
+/-- *The signs of the fixed points on the two sides of a flip.* Let {lean}`E` be finite-dimensional,
+and let {lean}`φ`, {lean}`p`, {lean}`v`, {lean}`ψ`, {lean}`a` satisfy the hypotheses of
+{name}`TauCeti.exists_mem_nhds_setOf_apply_apply_eq_self_periodDoubling`, with
+$`\kappa = (\psi(D^3(\varphi t)_{p t} (v, v, v)) - 3 \psi(D^2(\varphi t)_{p t} (a, v))) \cdot \psi(\partial_s D(\varphi s)_{p s} v) \ne 0`.
+Write $`P s = D(\varphi s)_{p s}`. There is a neighbourhood $`U` of {lean}`p t` such that the points
+of $`U` fixed by $`\varphi s \circ \varphi s` converge to {lean}`p t` as $`s` tends to {lean}`t`,
+and such that for $`s_0` and $`s_1` near {lean}`t` on the two sides of the flip,
+$`\kappa (s_0 - t) > 0 > \kappa (s_1 - t)`:
 
-* the only point of `U` fixed by `φ s₀ ∘ φ s₀` is `p s₀`, and the points of `U` fixed by
-  `φ s₁ ∘ φ s₁` are `p s₁` and an orbit `{q, φ s₁ q}` of period two;
-* `p s₀` is nondegenerate: `det (1 - P s₀) ≠ 0` and `det (1 + P s₀) ≠ 0`;
-* `sign det (1 - P s₁) = sign det (1 - P s₀)` and `sign det (1 + P s₁) = -sign det (1 + P s₀)`;
-* the derivative `Q = D(φ s₁)_{φ s₁ q} ∘ D(φ s₁)_q` of `φ s₁ ∘ φ s₁` at `q` has
-  `sign det (1 - Q) = sign det (1 - P s₀ ∘ P s₀)`.
+* the only point of $`U` fixed by $`\varphi s_0 \circ \varphi s_0` is $`p s_0`, and the points of
+  $`U` fixed by $`\varphi s_1 \circ \varphi s_1` are $`p s_1` and an orbit $`\{q, \varphi s_1 q\}`
+  of period two;
+* $`p s_0` is nondegenerate: $`\det(1 - P(s_0)) \ne 0` and $`\det(1 + P(s_0)) \ne 0`;
+* $`\operatorname{sign} \det(1 - P s_1) = \operatorname{sign} \det(1 - P s_0)` and
+  $`\operatorname{sign} \det(1 + P s_1) = -\operatorname{sign} \det(1 + P s_0)`;
+* the derivative $`Q = D(\varphi s_1)_{\varphi s_1 q} \circ D(\varphi s_1)_q` of
+  $`\varphi s_1 \circ \varphi s_1` at $`q` has
+  $`\operatorname{sign} \det(1 - Q) = \operatorname{sign} \det(1 - P s_0 \circ P s_0)`.
 
 These are the signs of a topological period doubling
-(`ContinuousMap.Homotopy.IsPeriodDoubling.sign_det_one_sub_eq`,
-`ContinuousMap.Homotopy.IsPeriodDoubling.sign_det_one_add_eq_neg`,
-`ContinuousMap.Homotopy.IsPeriodDoubling.sign_det_one_sub_comp_eq`), here derived from the
-derivatives of the family. -/
+({name (scope := "TauCeti.Dynamics.PeriodicPts.PeriodDoubling.Basic")}`ContinuousMap.Homotopy.IsPeriodDoubling.sign_det_one_sub_eq`,
+{name (scope := "TauCeti.Dynamics.PeriodicPts.PeriodDoubling.Basic")}`ContinuousMap.Homotopy.IsPeriodDoubling.sign_det_one_add_eq_neg`,
+{name (scope := "TauCeti.Dynamics.PeriodicPts.PeriodDoubling.Basic")}`ContinuousMap.Homotopy.IsPeriodDoubling.sign_det_one_sub_comp_eq`),
+here derived from the derivatives of the family. -/
 theorem exists_mem_nhds_eventually_sign_det_periodDoubling [FiniteDimensional ℝ E]
     (hφ : ContDiffAt ℝ 3 (uncurry φ) (t, p t)) (hp : ContDiffAt ℝ 3 p t)
     (hfix : ∀ᶠ s in 𝓝 t, φ s (p s) = p s)
@@ -873,12 +904,13 @@ theorem exists_mem_nhds_eventually_sign_det_periodDoubling [FiniteDimensional �
 
 section Plane
 
-/-- **The return maps of the orbits of period two near a period doubling of a family** have
-`det (1 + Q) > 0`. Let `φ s` be a family of maps of the plane, jointly `C¹` near `(t, x₀)`, such
-that `φ t` fixes `x₀` and `D(φ t)_{x₀}` has eigenvalue `-1`. Then
-`det (1 + D(φ s)_{φ s x} ∘ D(φ s)_x) > 0` for `(s, x)` near `(t, x₀)`: the map
-`D(φ s)_{φ s x} ∘ D(φ s)_x` is close to `P²` for `P = D(φ t)_{x₀}`, and
-`det (1 + P²) = 2 + 2 (det P)² > 0` (`Matrix.det_one_add_sq_of_det_one_add_eq_zero`). -/
+/-- *The return maps of the orbits of period two near a period doubling of a family* have
+$`\det (1 + Q) > 0`. Let $`\varphi s` be a family of maps of the plane, jointly $`C^1` near
+$`(t, x_0)`, such that {lean}`φ t` fixes {lean}`x₀` and $`D(\varphi t)_{x_0}` has eigenvalue $`-1`.
+Then $`\det (1 + D(\varphi s)_{\varphi s x} \circ D(\varphi s)_x) > 0` for $`(s, x)` near
+$`(t, x_0)`: the map $`D(\varphi s)_{\varphi s x} \circ D(\varphi s)_x` is close to $`P^2` for
+$`P = D(\varphi t)_{x_0}`, and $`\det (1 + P^2) = 2 + 2 (\det P)^2 > 0`
+({name}`Matrix.det_one_add_sq_of_det_one_add_eq_zero`). -/
 theorem eventually_det_one_add_fderiv_comp_fderiv_pos {φ : ℝ → (Fin 2 → ℝ) → Fin 2 → ℝ}
     {t : ℝ} {x₀ : Fin 2 → ℝ} (hφ : ContDiffAt ℝ 1 (Function.uncurry φ) (t, x₀))
     (hx₀ : φ t x₀ = x₀) (hP : (1 + fderiv ℝ (φ t) x₀).det = 0) :

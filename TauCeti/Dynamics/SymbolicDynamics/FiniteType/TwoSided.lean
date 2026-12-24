@@ -7,45 +7,57 @@ module
 
 public import TauCeti.Dynamics.SymbolicDynamics.Basic
 public import TauCeti.Dynamics.SymbolicDynamics.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided one-step subshifts of finite type
 
-For a relation `A : α → α → Bool` on an alphabet `α`, the two-sided one-step subshift of finite
-type `TauCeti.sftTwoSided A ⊆ ℤ → α` consists of the configurations `x` with `A (x k) (x (k + 1))`
-for every `k : ℤ`; every shift maps it into itself. Reading a configuration from a coordinate `c`
-on (`TauCeti.restrictNat c`) maps it into the one-sided subshift `TauCeti.sftOneSided A`, and if
-every symbol has a predecessor this map is onto: a point of `sftOneSided A` extends to the left by
+For a relation $`A : \alpha \to \alpha \to \operatorname{Bool}` on an alphabet $`\alpha`, the
+two-sided one-step subshift of finite type
+$`\operatorname{sftTwoSided}(A) \subseteq \mathbb{Z} \to \alpha` consists of the configurations $`x`
+with $`A(x(k), x(k + 1))` for every $`k : \mathbb{Z}`; every shift maps it into itself. Reading a
+configuration from a coordinate $`c` on ({forward_lean}`TauCeti.restrictNat c`) maps it into the
+one-sided subshift {forward_lean}`TauCeti.sftOneSided A`, and if every symbol has a predecessor this
+map is onto: a point of {forward_lean (ns := TauCeti)}`sftOneSided A` extends to the left by
 choosing predecessors.
 
-Without that hypothesis, a point of `sftOneSided A` and a point of the one-sided subshift of the
-reversed relation `flip A` that start with the same symbol glue to a point of `sftTwoSided A`.
-For a finite alphabet, two of the first `card α + 1` symbols of an admissible word coincide, and so
-do two of its last `card α + 1`; closing these cycles to the left and to the right, the middle of
-an admissible word of length `n + 2 card α + 1` is read from the coordinate `0` on in a point of
-`sftTwoSided A` (two-sided pruning). Hence the admissible words and the words of
-`restrictNat 0 '' sftTwoSided A` differ by at most the factor `card α ^ (2 card α)` after a shift
-of `2 card α`.
+Without that hypothesis, a point of {forward_lean (ns := TauCeti)}`sftOneSided A` and a point of the
+one-sided subshift of the reversed relation {forward_lean}`flip A` that start with the same symbol
+glue to a point of {forward_lean (ns := TauCeti)}`sftTwoSided A`. For a finite alphabet, two of the
+first $`\operatorname{card} \alpha + 1` symbols of an admissible word coincide, and so do two of its
+last $`\operatorname{card} \alpha + 1`; closing these cycles to the left and to the right, the
+middle of an admissible word of length $`n + 2 \operatorname{card} \alpha + 1` is read from the
+coordinate $`0` on in a point of {forward_lean (ns := TauCeti)}`sftTwoSided A` (two-sided pruning).
+Hence the admissible words and the words of
+{forward_lean (ns := TauCeti)}`restrictNat 0 '' sftTwoSided A` differ by at most the factor
+$`\operatorname{card} \alpha^{2 \operatorname{card} \alpha}` after a shift of
+$`2 \operatorname{card} \alpha`.
 
 ## Main definitions
 
-* `TauCeti.sftTwoSided A`: the two-sided one-step subshift of finite type of `A`.
+* {forward_lean}`TauCeti.sftTwoSided A`: the two-sided one-step subshift of finite type of $`A`.
 
 ## Main results
 
-* `TauCeti.mapsTo_shift_sftTwoSided`: every shift maps `sftTwoSided A` into itself.
-* `TauCeti.image_restrictNat_sftTwoSided`: if every symbol has a predecessor, reading from any
-  coordinate on maps `sftTwoSided A` onto `sftOneSided A`.
-* `TauCeti.exists_mem_sftTwoSided_restrictNat_zero_eq_of_flip`: gluing a point of
-  `sftOneSided A` to a point of `sftOneSided (flip A)`.
-* `TauCeti.mem_wordsOf_image_restrictNat_sftTwoSided_of_admissible`: two-sided pruning.
-* `TauCeti.card_sftAdmissibleWords_le_mul_languageCount_sftTwoSided`: the admissible words of
-  length `n + 2 card α + 1` are at most `card α ^ (2 card α)` times the words of length `n + 1`
-  of `restrictNat 0 '' sftTwoSided A`, for every relation `A`.
+* {forward}`TauCeti.mapsTo_shift_sftTwoSided`: every shift maps
+  {forward_lean (ns := TauCeti)}`sftTwoSided A` into itself.
+* {forward}`TauCeti.image_restrictNat_sftTwoSided`: if every symbol has a predecessor, reading from
+  any coordinate on maps {forward_lean (ns := TauCeti)}`sftTwoSided A` onto
+  {forward_lean (ns := TauCeti)}`sftOneSided A`.
+* {forward}`TauCeti.exists_mem_sftTwoSided_restrictNat_zero_eq_of_flip`: gluing a point of
+  {forward_lean (ns := TauCeti)}`sftOneSided A` to a point of
+  {forward_lean (ns := TauCeti)}`sftOneSided (flip A)`.
+* {forward}`TauCeti.mem_wordsOf_image_restrictNat_sftTwoSided_of_admissible`: two-sided pruning.
+* {forward}`TauCeti.card_sftAdmissibleWords_le_mul_languageCount_sftTwoSided`: the admissible words
+  of length $`n + 2 \operatorname{card} \alpha + 1` are at most
+  $`\operatorname{card} \alpha^{2 \operatorname{card} \alpha}` times the words of length $`n + 1` of
+  {forward_lean (ns := TauCeti)}`restrictNat 0 '' sftTwoSided A`, for every relation $`A`.
 
 ## References
 
-* D. Lind and B. Marcus, *An Introduction to Symbolic Dynamics and Coding*, Cambridge University
+* D. Lind and B. Marcus, _An Introduction to Symbolic Dynamics and Coding_, Cambridge University
   Press, 1995, §2.2 (essential graphs and the pruning of stranded vertices).
 -/
 
@@ -57,8 +69,8 @@ namespace TauCeti
 
 variable {α : Type*}
 
-/-- The two-sided one-step subshift of finite type of a relation `A`: the configurations `x` with
-`A (x k) (x (k + 1))` for every `k : ℤ`. -/
+/-- The two-sided one-step subshift of finite type of a relation {lean}`A`: the configurations $`x`
+with $`A(x(k), x(k + 1))` for every $`k : \mathbb{Z}`. -/
 def sftTwoSided (A : α → α → Bool) : Set (ℤ → α) :=
   {x | ∀ k, A (x k) (x (k + 1))}
 
@@ -87,14 +99,16 @@ theorem mapsTo_shift_sftTwoSided (A : α → α → Bool) (n : ℤ) :
   intro k
   simpa [shift_apply, add_assoc] using hx (n + k)
 
-/-- Reading a point of `sftTwoSided A` from any coordinate on gives a point of `sftOneSided A`. -/
+/-- Reading a point of {lean}`sftTwoSided A` from any coordinate on gives a point of
+{lean}`sftOneSided A`. -/
 theorem restrictNat_mem_sftOneSided {A : α → α → Bool} {x : ℤ → α} (hx : x ∈ sftTwoSided A)
     (c : ℤ) : restrictNat c x ∈ sftOneSided A :=
   mem_sftOneSided.2 fun k ↦ by simpa [add_assoc] using hx (c + k)
 
-/-- **Gluing.** A point `y` of `sftOneSided A` and a point `z` of the one-sided subshift of the
-reversed relation `flip A` with `y 0 = z 0` are the right and the left half of a point of
-`sftTwoSided A`: the point reads `y` from the coordinate `0` on and `z` from `0` down. -/
+/-- *Gluing.* A point {lean}`y` of {lean}`sftOneSided A` and a point {lean}`z` of the one-sided
+subshift of the reversed relation {lean}`flip A` with {lean}`y 0 = z 0` are the right and the left
+half of a point of {lean}`sftTwoSided A`: the point reads {lean}`y` from the coordinate $`0` on and
+{lean}`z` from $`0` down. -/
 theorem exists_mem_sftTwoSided_restrictNat_zero_eq_of_flip {A : α → α → Bool} {y z : ℕ → α}
     (hy : y ∈ sftOneSided A) (hz : z ∈ sftOneSided (flip A)) (hyz : y 0 = z 0) :
     ∃ x ∈ sftTwoSided A, restrictNat 0 x = y ∧ ∀ n : ℕ, x (-n) = z n := by
@@ -112,8 +126,8 @@ theorem exists_mem_sftTwoSided_restrictNat_zero_eq_of_flip {A : α → α → Bo
     simp only [x, hm, hm1, ↓reduceIte, show (m + 1).toNat = m.toNat + 1 by omega]
     exact mem_sftOneSided.1 hy _
 
-/-- If every symbol has a predecessor, every point of `sftOneSided A` is read from the coordinate
-`c` on in some point of `sftTwoSided A`. -/
+/-- If every symbol has a predecessor, every point of {lean}`sftOneSided A` is read from the
+coordinate {lean}`c` on in some point of {lean}`sftTwoSided A`. -/
 theorem exists_mem_sftTwoSided_restrictNat_eq {A : α → α → Bool} (hcol : ∀ j, ∃ i, A i j)
     (c : ℤ) {y : ℕ → α} (hy : y ∈ sftOneSided A) :
     ∃ x ∈ sftTwoSided A, restrictNat c x = y := by
@@ -126,8 +140,8 @@ theorem exists_mem_sftTwoSided_restrictNat_eq {A : α → α → Bool} (hcol : �
   refine ⟨shift (-c) x, mapsTo_shift_sftTwoSided A (-c) hx, funext fun n ↦ ?_⟩
   simpa using congrFun hxy n
 
-/-- If every symbol has a predecessor, reading from any coordinate on maps `sftTwoSided A` onto
-`sftOneSided A`. -/
+/-- If every symbol has a predecessor, reading from any coordinate on maps {lean}`sftTwoSided A`
+onto {lean}`sftOneSided A`. -/
 theorem image_restrictNat_sftTwoSided {A : α → α → Bool} (hcol : ∀ j, ∃ i, A i j) (c : ℤ) :
     restrictNat c '' sftTwoSided A = sftOneSided A := by
   refine Subset.antisymm ?_ fun y hy ↦ exists_mem_sftTwoSided_restrictNat_eq hcol c hy
@@ -138,11 +152,12 @@ section Finite
 
 variable [Fintype α]
 
-/-- **Two-sided pruning.** For a finite alphabet, any relation `A` and `c ≥ card α`, the middle
-`n + 1` symbols of an admissible word of length `n + 2 c + 1`, in the positions `c, …, c + n`, are
-read from the coordinate `0` on in a point of `sftTwoSided A`: two of the last `c + 1` symbols
-coincide, closing a cycle to the right, and two of the first `c + 1` coincide, closing a cycle to
-the left. No symbol needs a predecessor or a successor. -/
+/-- *Two-sided pruning.* For a finite alphabet, any relation {lean}`A` and
+$`c \ge \operatorname{card} \alpha`, the middle $`n + 1` symbols of an admissible word of length
+$`n + 2 c + 1`, in the positions $`c, \ldots, c + n`, are read from the coordinate $`0` on in a
+point of {lean}`sftTwoSided A`: two of the last $`c + 1` symbols coincide, closing a cycle to the
+right, and two of the first $`c + 1` coincide, closing a cycle to the left. No symbol needs a
+predecessor or a successor. -/
 theorem mem_wordsOf_image_restrictNat_sftTwoSided_of_admissible {A : α → α → Bool} {n c : ℕ}
     (hc : Fintype.card α ≤ c) {w : Fin (n + 2 * c + 1) → α}
     (hw : ∀ k : Fin (n + 2 * c), A (w k.castSucc) (w k.succ)) :
@@ -171,10 +186,11 @@ theorem mem_wordsOf_image_restrictNat_sftTwoSided_of_admissible {A : α → α �
   refine mem_wordsOf.2 ⟨y, ⟨x, hx, hxy⟩, fun i ↦ ?_⟩
   simpa using hyw i
 
-/-- **Two-sided pruning, counting form.** For any relation `A`, the admissible words of length
-`n + 2 card α + 1` are at most `card α ^ (2 card α)` times the words of length `n + 1` read off
-`restrictNat 0 '' sftTwoSided A`: such a word is its first and last `card α` symbols together with
-its middle `n + 1` symbols. -/
+/-- *Two-sided pruning, counting form.* For any relation {lean}`A`, the admissible words of length
+$`n + 2 \operatorname{card} \alpha + 1` are at most
+$`\operatorname{card} \alpha^{2 \operatorname{card} \alpha}` times the words of length $`n + 1` read
+off {lean}`restrictNat 0 '' sftTwoSided A`: such a word is its first and last
+$`\operatorname{card} \alpha` symbols together with its middle $`n + 1` symbols. -/
 theorem card_sftAdmissibleWords_le_mul_languageCount_sftTwoSided (A : α → α → Bool) (n : ℕ) :
     (sftAdmissibleWords A (n + 2 * Fintype.card α)).card ≤
       Fintype.card α ^ (2 * Fintype.card α) *

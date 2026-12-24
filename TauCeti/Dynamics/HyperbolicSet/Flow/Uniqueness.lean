@@ -9,43 +9,50 @@ public import TauCeti.Dynamics.HyperbolicSet.Flow.Basic
 import TauCeti.Dynamics.Flow.Diffeomorph
 import TauCeti.Dynamics.HyperbolicSet.Flow.TimeChange
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characterisation and uniqueness of the stable and unstable subspaces of a hyperbolic flow
 
-Let `Λ` be a hyperbolic set of a `C¹` flow `g` with generator `X`, and let
-`T_xM = E^s_x ⊕ ℝX(x) ⊕ E^u_x` be a hyperbolic splitting over `Λ`, with constants `C` and `κ`. For
-`x ∈ Λ`:
+Let $`\Lambda` be a hyperbolic set of a $`C^1` flow $`g` with generator $`X`, and let
+$`T_xM = E^s_x \oplus \mathbb{R}X(x) \oplus E^u_x` be a hyperbolic splitting over $`\Lambda`, with
+constants $`C` and $`\kappa`. For $`x \in \Lambda`:
 
-* `E^s_x ⊕ ℝX(x)` is the set of tangent vectors `v` whose forward derivative orbit
-  `t ↦ |Dg^t v|`, `t ≥ 0`, is bounded
-  (`TauCeti.FlowHyperbolicSplitting.mem_stable_sup_span_iff_exists_bound`);
-* `E^s_x` is the set of `v` with `|Dg^t v| → 0` as `t → ∞`
-  (`TauCeti.FlowHyperbolicSplitting.mem_stable_iff_tendsto_norm_mfderiv`).
+* $`E^s_x \oplus \mathbb{R}X(x)` is the set of tangent vectors $`v` whose forward derivative orbit
+  $`t \mapsto |Dg^t v|`, $`t \ge 0`, is bounded
+  ({forward}`TauCeti.FlowHyperbolicSplitting.mem_stable_sup_span_iff_exists_bound`);
+* $`E^s_x` is the set of $`v` with $`|Dg^t v| \to 0` as $`t \to \infty`
+  ({forward}`TauCeti.FlowHyperbolicSplitting.mem_stable_iff_tendsto_norm_mfderiv`).
 
-Write `v = p + u` with `p ∈ E^s_x ⊕ ℝX(x)` and `u ∈ E^u_x`. The forward orbit of `p` is bounded,
-since `Dg^t X(x) = X(g^t x)` and `|X|` is bounded on `Λ`, while `|u| ≤ Ce^(−κt)|Dg^t u|`, so a
-bounded forward orbit forces `u = 0`. If moreover `|Dg^t v| → 0`, then writing `p = s + cX(x)`
-with `s ∈ E^s_x`, the length `|c||X(g^t x)|` is at least `|c|` times the positive lower bound of
-`|X|` on `Λ` and at most `|Dg^t v| + |Dg^t s| → 0`, so `c = 0`.
+Write $`v = p + u` with $`p \in E^s_x \oplus \mathbb{R}X(x)` and $`u \in E^u_x`. The forward orbit
+of $`p` is bounded, since $`Dg^t X(x) = X(g^t x)` and $`|X|` is bounded on $`\Lambda`, while
+$`|u| \le Ce^{-\kappa t}|Dg^t u|`, so a bounded forward orbit forces $`u = 0`. If moreover
+$`|Dg^t v| \to 0`, then writing $`p = s + \operatorname{cX}(x)` with $`s \in E^s_x`, the length
+$`|c||X(g^t x)|` is at least $`|c|` times the positive lower bound of $`|X|` on $`\Lambda` and at
+most $`|Dg^t v| + |Dg^t s| \to 0`, so $`c = 0`.
 
 Hence the stable subspaces of a hyperbolic flow do not depend on the splitting
-(`TauCeti.FlowHyperbolicSplitting.stable_eq_at`, `TauCeti.FlowHyperbolicSplitting.stable_eq`).
+({forward}`TauCeti.FlowHyperbolicSplitting.stable_eq_at`,
+{forward}`TauCeti.FlowHyperbolicSplitting.stable_eq`).
 
-Applied to the reversed flow `t ↦ g^(−t)` (`TauCeti.FlowHyperbolicSplitting.reverse`), which
-exchanges `E^s` and `E^u`, these give the symmetric statements for the unstable subspaces:
-`E^u_x ⊕ ℝX(x)` is the set of `v` whose backward derivative orbit `t ↦ |Dg^(−t) v|`, `t ≥ 0`, is
-bounded (`TauCeti.FlowHyperbolicSplitting.mem_unstable_sup_span_iff_exists_bound`), `E^u_x` the set
-of `v` with `|Dg^(−t) v| → 0`
-(`TauCeti.FlowHyperbolicSplitting.mem_unstable_iff_tendsto_norm_mfderiv`), and the unstable
+Applied to the reversed flow $`t \mapsto g^{-t}` ({name}`TauCeti.FlowHyperbolicSplitting.reverse`),
+which exchanges $`E^s` and $`E^u`, these give the symmetric statements for the unstable subspaces:
+$`E^u_x \oplus \mathbb{R}X(x)` is the set of $`v` whose backward derivative orbit
+$`t \mapsto |Dg^{-t} v|`, $`t \ge 0`, is bounded
+({forward}`TauCeti.FlowHyperbolicSplitting.mem_unstable_sup_span_iff_exists_bound`), $`E^u_x` the
+set of $`v` with $`|Dg^{-t} v| \to 0`
+({forward}`TauCeti.FlowHyperbolicSplitting.mem_unstable_iff_tendsto_norm_mfderiv`), and the unstable
 subspaces do not depend on the splitting either
-(`TauCeti.FlowHyperbolicSplitting.unstable_eq_at`, `TauCeti.FlowHyperbolicSplitting.unstable_eq`).
-Hence two splittings over the same hyperbolic set with the same constants are equal
-(`TauCeti.FlowHyperbolicSplitting.eq_of_C_rate_eq`).
+({forward}`TauCeti.FlowHyperbolicSplitting.unstable_eq_at`,
+{forward}`TauCeti.FlowHyperbolicSplitting.unstable_eq`). Hence two splittings over the same
+hyperbolic set with the same constants are equal
+({forward}`TauCeti.FlowHyperbolicSplitting.eq_of_C_rate_eq`).
 
 ## References
 
-* A. Katok, B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems* (1995),
+* A. Katok, B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_ (1995),
   §6.4.
 -/
 
@@ -65,8 +72,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
   {g : Flow ℝ M} {Λ : Set M} (S : FlowHyperbolicSplitting I g Λ)
 
-/-- An unstable vector `u` at `x ∈ Λ` satisfies `|u| ≤ Ce^(−κt)|Dg^t u|` for `t ≥ 0`: the
-backward estimate at `g^t x` applied to `Dg^t u`. -/
+/-- An unstable vector {lean}`u` at $`x \in \Lambda` satisfies $`|u| \le Ce^{-\kappa t}|Dg^t u|` for
+$`t \ge 0`: the backward estimate at $`g^t x` applied to $`Dg^t u`. -/
 private theorem norm_le_of_mem_unstable (h : IsFlowHyperbolicSet I g Λ) {x : M} (hx : x ∈ Λ)
     {t : ℝ} (ht : 0 ≤ t) {u : TangentSpace I x} (hu : u ∈ S.unstable x) :
     ‖u‖ ≤ S.C * Real.exp (-(S.rate * t)) * ‖mfderiv I I (g t) x u‖ := by
@@ -83,7 +90,7 @@ private theorem norm_le_of_mem_unstable (h : IsFlowHyperbolicSet I g Λ) {x : M}
   rw [← hD]
   rwa [D.mfderiv_symm_apply_mfderiv_apply one_ne_zero x u, D.symm_apply_apply] at hb
 
-/-- A vector of `E^s_x ⊕ ℝX(x)` has bounded forward derivative orbit. -/
+/-- A vector of $`E^s_x \oplus \mathbb{R}X(x)` has bounded forward derivative orbit. -/
 theorem exists_bound_of_mem_stable_sup_span (h : IsFlowHyperbolicSet I g Λ) {x : M}
     (hx : x ∈ Λ) {v : TangentSpace I x}
     (hv : v ∈ S.stable x ⊔ Submodule.span ℝ {g.generator I x}) :
@@ -102,7 +109,8 @@ theorem exists_bound_of_mem_stable_sup_span (h : IsFlowHyperbolicSet I g Λ) {x 
           (mul_le_mul_of_nonneg_right (S.C_mul_exp_le ht) (norm_nonneg s))
       · exact (hab _ (h.isInvariant t hx)).2
 
-/-- A vector whose forward derivative orbit is eventually bounded lies in `E^s_x ⊕ ℝX(x)`. -/
+/-- A vector whose forward derivative orbit is eventually bounded lies in
+$`E^s_x \oplus \mathbb{R}X(x)`. -/
 theorem mem_stable_sup_span_of_eventually_le (h : IsFlowHyperbolicSet I g Λ) {x : M}
     (hx : x ∈ Λ) {v : TangentSpace I x} {B : ℝ}
     (hv : ∀ᶠ t in atTop, ‖mfderiv I I (g t) x v‖ ≤ B) :
@@ -125,8 +133,9 @@ theorem mem_stable_sup_span_of_eventually_le (h : IsFlowHyperbolicSet I g Λ) {x
             _ ≤ B + Bp := add_le_add hvt (hBp t ht)
   exact norm_le_zero_iff.1 (ge_of_tendsto (S.tendsto_C_mul_exp_mul _) hev)
 
-/-- **Characterisation of `E^s ⊕ ℝX`.** A tangent vector at `x ∈ Λ` lies in `E^s_x ⊕ ℝX(x)`
-exactly when its forward derivative orbit `t ↦ |Dg^t v|`, `t ≥ 0`, is bounded. -/
+/-- *Characterisation of $`E^s \oplus \mathbb{R}X`.* A tangent vector at $`x \in \Lambda` lies in
+$`E^s_x \oplus \mathbb{R}X(x)` exactly when its forward derivative orbit $`t \mapsto |Dg^t v|`,
+$`t \ge 0`, is bounded. -/
 theorem mem_stable_sup_span_iff_exists_bound (h : IsFlowHyperbolicSet I g Λ) {x : M}
     (hx : x ∈ Λ) (v : TangentSpace I x) :
     v ∈ S.stable x ⊔ Submodule.span ℝ {g.generator I x} ↔
@@ -135,7 +144,7 @@ theorem mem_stable_sup_span_iff_exists_bound (h : IsFlowHyperbolicSet I g Λ) {x
   exact S.mem_stable_sup_span_of_eventually_le h hx
     ((eventually_ge_atTop 0).mono fun t ht ↦ hB t ht)
 
-/-- The forward derivative orbit of a stable vector decays: `|Dg^t v| → 0` as `t → ∞`. -/
+/-- The forward derivative orbit of a stable vector decays: $`|Dg^t v| \to 0` as $`t \to \infty`. -/
 theorem tendsto_norm_mfderiv_of_mem_stable {x : M} (hx : x ∈ Λ) {v : TangentSpace I x}
     (hv : v ∈ S.stable x) :
     Tendsto (fun t : ℝ ↦ ‖mfderiv I I (g t) x v‖) atTop (𝓝 0) :=
@@ -143,8 +152,8 @@ theorem tendsto_norm_mfderiv_of_mem_stable {x : M} (hx : x ∈ Λ) {v : TangentS
     ((eventually_ge_atTop 0).mono fun t ht ↦ S.norm_stable_le x hx t ht v hv)
     (S.tendsto_C_mul_exp_mul ‖v‖)
 
-/-- **Characterisation of `E^s`.** A tangent vector at `x ∈ Λ` is stable exactly when
-`|Dg^t v| → 0` as `t → ∞`. -/
+/-- *Characterisation of $`E^s`.* A tangent vector at $`x \in \Lambda` is stable exactly when
+$`|Dg^t v| \to 0` as $`t \to \infty`. -/
 theorem mem_stable_iff_tendsto_norm_mfderiv (h : IsFlowHyperbolicSet I g Λ) {x : M}
     (hx : x ∈ Λ) (v : TangentSpace I x) :
     v ∈ S.stable x ↔ Tendsto (fun t : ℝ ↦ ‖mfderiv I I (g t) x v‖) atTop (𝓝 0) := by
@@ -172,7 +181,7 @@ theorem mem_stable_iff_tendsto_norm_mfderiv (h : IsFlowHyperbolicSet I g Λ) {x 
   have hca : ‖c‖ * a ≤ 0 := ge_of_tendsto hlim hev
   exact norm_eq_zero.1 (le_antisymm (nonpos_of_mul_nonpos_left hca ha) (norm_nonneg c))
 
-/-- **Uniqueness of the stable subspaces.** Two hyperbolic splittings of a flow have the same
+/-- *Uniqueness of the stable subspaces.* Two hyperbolic splittings of a flow have the same
 stable subspace at a point of both hyperbolic sets. -/
 theorem stable_eq_at {Λ' : Set M} (T : FlowHyperbolicSplitting I g Λ')
     (h : IsFlowHyperbolicSet I g Λ) (h' : IsFlowHyperbolicSet I g Λ') {x : M} (hx : x ∈ Λ)
@@ -189,8 +198,9 @@ theorem stable_eq (T : FlowHyperbolicSplitting I g Λ) (h : IsFlowHyperbolicSet 
   · exact S.stable_eq_at T h h hx hx
   · rw [S.stable_eq_bot x hx, T.stable_eq_bot x hx]
 
-/-- **Characterisation of `E^u ⊕ ℝX`.** A tangent vector at `x ∈ Λ` lies in `E^u_x ⊕ ℝX(x)`
-exactly when its backward derivative orbit `t ↦ |Dg^(−t) v|`, `t ≥ 0`, is bounded. -/
+/-- *Characterisation of $`E^u \oplus \mathbb{R}X`.* A tangent vector at $`x \in \Lambda` lies in
+$`E^u_x \oplus \mathbb{R}X(x)` exactly when its backward derivative orbit $`t \mapsto |Dg^{-t} v|`,
+$`t \ge 0`, is bounded. -/
 theorem mem_unstable_sup_span_iff_exists_bound (h : IsFlowHyperbolicSet I g Λ) {x : M}
     (hx : x ∈ Λ) (v : TangentSpace I x) :
     v ∈ S.unstable x ⊔ Submodule.span ℝ {g.generator I x} ↔
@@ -199,15 +209,15 @@ theorem mem_unstable_sup_span_iff_exists_bound (h : IsFlowHyperbolicSet I g Λ) 
   rwa [reverse_stable, Flow.generator_reverse, ← Set.neg_singleton, Submodule.span_neg,
     Flow.coe_reverse] at this
 
-/-- **Characterisation of `E^u`.** A tangent vector at `x ∈ Λ` is unstable exactly when
-`|Dg^(−t) v| → 0` as `t → ∞`. -/
+/-- *Characterisation of $`E^u`.* A tangent vector at $`x \in \Lambda` is unstable exactly when
+$`|Dg^{-t} v| \to 0` as $`t \to \infty`. -/
 theorem mem_unstable_iff_tendsto_norm_mfderiv (h : IsFlowHyperbolicSet I g Λ) {x : M}
     (hx : x ∈ Λ) (v : TangentSpace I x) :
     v ∈ S.unstable x ↔ Tendsto (fun t : ℝ ↦ ‖mfderiv I I (g (-t)) x v‖) atTop (𝓝 0) := by
   rw [← reverse_stable, S.reverse.mem_stable_iff_tendsto_norm_mfderiv h.reverse hx v,
     Flow.coe_reverse]
 
-/-- **Uniqueness of the unstable subspaces.** Two hyperbolic splittings of a flow have the same
+/-- *Uniqueness of the unstable subspaces.* Two hyperbolic splittings of a flow have the same
 unstable subspace at a point of both hyperbolic sets. -/
 theorem unstable_eq_at {Λ' : Set M} (T : FlowHyperbolicSplitting I g Λ')
     (h : IsFlowHyperbolicSet I g Λ) (h' : IsFlowHyperbolicSet I g Λ') {x : M} (hx : x ∈ Λ)

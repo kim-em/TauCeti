@@ -11,6 +11,8 @@ public import TauCeti.Data.ENNReal.Inv
 public import TauCeti.MeasureTheory.MeasurableSpace.Prod
 public import Mathlib.Probability.ConditionalProbability
 
+set_option doc.verso true
+
 /-!
 # Haar measure on a partition atom
 
@@ -56,7 +58,7 @@ theorem leafVolume_def (m : Measure V) (a : X → Y) (x : X) :
 
 variable [MeasurableSpace X]
 
-/-- Push forward the restriction of `m` to the leaf set by the orbit map. -/
+/-- Push forward the restriction of {lean}`m` to the leaf set by the orbit map. -/
 noncomputable def leafMeasure (m : Measure V) (a : X → Y) (x : X) : Measure X :=
   (m.restrict (leafSet V a x)).map (fun v : V ↦ v • x)
 
@@ -146,7 +148,7 @@ section Measurable
 variable [MeasurableSpace Y] [MeasurableEq Y] [SFinite m]
 
 omit [MeasurableSMul V X] in
-/-- For s-finite `m` the restricted orbit measure depends measurably on the base point. -/
+/-- For s-finite {lean}`m` the restricted orbit measure depends measurably on the base point. -/
 theorem measurable_leafMeasure [MeasurableSMul₂ V X] (ha : Measurable a) :
     Measurable (leafMeasure m a) := by
   apply Measure.measurable_of_measurable_coe
@@ -158,14 +160,14 @@ theorem measurable_leafMeasure [MeasurableSMul₂ V X] (ha : Measurable a) :
   exact measurable_measure_prodMk_left hS
 
 omit [MeasurableSMul V X] in
-/-- The volume of each leaf is measurable in the base point for s-finite `m`. -/
+/-- The volume of each leaf is measurable in the base point for s-finite {lean}`m`. -/
 theorem measurable_leafVolume [MeasurableSMul₂ V X] (ha : Measurable a) :
     Measurable (leafVolume m a) := by
   have h := Measure.measurable_measure.mp (measurable_leafMeasure m ha) univ MeasurableSet.univ
   simpa only [leafMeasure_univ] using h
 
 omit [MeasurableSMul V X] in
-/-- The normalized leaf is measurable in its base point for s-finite `m`. -/
+/-- The normalized leaf is measurable in its base point for s-finite {lean}`m`. -/
 theorem measurable_normalizedLeaf [MeasurableSMul₂ V X] (ha : Measurable a) :
     Measurable (normalizedLeaf m a) := by
   apply Measure.measurable_of_measurable_coe
@@ -180,7 +182,7 @@ section ChangePoint
 
 variable [MeasurableMul V] [m.IsMulRightInvariant] {x y : X}
 
-/-- For right-invariant `m`, the leaf measure is constant on each atom within an orbit. -/
+/-- For right-invariant {lean}`m`, the leaf measure is constant on each atom within an orbit. -/
 theorem leafMeasure_eq_of_mem (hy : a y = a x) (ho : y ∈ MulAction.orbit V x) :
     leafMeasure m a y = leafMeasure m a x := by
   obtain ⟨g, rfl⟩ := ho

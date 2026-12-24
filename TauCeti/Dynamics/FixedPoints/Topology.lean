@@ -8,26 +8,29 @@ module
 public import Mathlib.Dynamics.FixedPoints.Topology
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import TauCeti.Order.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondecreasing orbits on a closed interval
 
-A self-map of a closed interval `[a, b]` of a conditionally complete linear order which moves no
-point down has nondecreasing orbits (`Set.MapsTo.monotone_iterate_of_le_map`), and each orbit
-converges to its supremum. When the map is continuous on `[a, b]`, that limit is a fixed point,
-so if `b` is the only fixed point in `[a, b]`, every orbit starting in `[a, b]` converges to `b`.
-If `a` is fixed as well, the same holds for orbits starting in `(a, b]`.
+A self-map of a closed interval $`[a, b]` of a conditionally complete linear order which moves no
+point down has nondecreasing orbits ({name}`Set.MapsTo.monotone_iterate_of_le_map`), and each orbit
+converges to its supremum. When the map is continuous on $`[a, b]`, that limit is a fixed point, so
+if $`b` is the only fixed point in $`[a, b]`, every orbit starting in $`[a, b]` converges to $`b`.
+If $`a` is fixed as well, the same holds for orbits starting in $`(a, b]`.
 
 This is the usual way to prove convergence of a scalar iteration from below, such as the
-Newton–Schulz iterations `t ↦ (3t - t³)/2` on `(0, 1]`.
+Newton–Schulz iterations $`t \mapsto (3t - t^3)/2` on $`(0, 1]`.
 
 ## Main statements
 
-* `Set.MapsTo.tendsto_iterate_of_le_map`: if `f` maps `[a, b]` to itself, `y ≤ f y` on
-  `[a, b]`, `f` is continuous on `[a, b]` and `b` is its only fixed point there, the orbit of
-  every point of `[a, b]` converges to `b`.
-* `Set.MapsTo.tendsto_iterate_of_le_map_of_mem_Ioc`: the same conclusion for orbits starting in
-  `(a, b]`, when `b` is only assumed to be the only fixed point in `(a, b]`.
+* {forward}`Set.MapsTo.tendsto_iterate_of_le_map`: if $`f` maps $`[a, b]` to itself, $`y \le f y` on
+  $`[a, b]`, $`f` is continuous on $`[a, b]` and $`b` is its only fixed point there, the orbit of
+  every point of $`[a, b]` converges to $`b`.
+* {forward}`Set.MapsTo.tendsto_iterate_of_le_map_of_mem_Ioc`: the same conclusion for orbits
+  starting in $`(a, b]`, when $`b` is only assumed to be the only fixed point in $`(a, b]`.
 -/
 
 public section
@@ -39,9 +42,9 @@ namespace Set.MapsTo
 variable {α : Type*} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [OrderTopology α]
   {f : α → α} {a b x : α}
 
-/-- If `f` maps the closed interval `[a, b]` to itself, moves no point of it down, is continuous
-on it, and has `b` as its only fixed point there, then the orbit of every point of `[a, b]`
-converges to `b`. -/
+/-- If {lean}`f` maps the closed interval $`[a, b]` to itself, moves no point of it down, is
+continuous on it, and has {lean}`b` as its only fixed point there, then the orbit of every point of
+$`[a, b]` converges to {lean}`b`. -/
 theorem tendsto_iterate_of_le_map (hf : MapsTo f (Icc a b) (Icc a b))
     (hle : ∀ y ∈ Icc a b, y ≤ f y) (hcont : ContinuousOn f (Icc a b))
     (hfix : ∀ y ∈ Icc a b, f y = y → y = b) (hx : x ∈ Icc a b) :
@@ -56,9 +59,10 @@ theorem tendsto_iterate_of_le_map (hf : MapsTo f (Icc a b) (Icc a b))
     (hcont.mapsToRestrict hf).continuousAt
   rwa [← hfix _ hL (congrArg Subtype.val hfixed)]
 
-/-- If `f` maps the closed interval `[a, b]` to itself, moves no point of it down, is continuous
-on it, and has no fixed point in `(a, b)`, then the orbit of every point of `(a, b]` converges
-to `b`. Unlike `Set.MapsTo.tendsto_iterate_of_le_map`, the endpoint `a` may be fixed. -/
+/-- If {lean}`f` maps the closed interval $`[a, b]` to itself, moves no point of it down, is
+continuous on it, and has no fixed point in $`(a, b)`, then the orbit of every point of $`(a, b]`
+converges to {lean}`b`. Unlike {name}`Set.MapsTo.tendsto_iterate_of_le_map`, the endpoint {lean}`a`
+may be fixed. -/
 theorem tendsto_iterate_of_le_map_of_mem_Ioc (hf : MapsTo f (Icc a b) (Icc a b))
     (hle : ∀ y ∈ Icc a b, y ≤ f y) (hcont : ContinuousOn f (Icc a b))
     (hfix : ∀ y ∈ Ioc a b, f y = y → y = b) (hx : x ∈ Ioc a b) :

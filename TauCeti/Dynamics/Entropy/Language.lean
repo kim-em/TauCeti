@@ -8,39 +8,45 @@ module
 public import TauCeti.Dynamics.Entropy.FullShift
 public import TauCeti.Dynamics.SymbolicDynamics.Language
 import TauCeti.Analysis.Asymptotics.ExpGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological entropy of the one-sided shift on a set of sequences
 
-For a finite alphabet `α` with the discrete uniformity and any set `F ⊆ ℕ → α`, the topological
-entropy of the one-sided shift on `F` is the exponential growth rate of the number of words of
-length `n` read off points of `F` at the coordinates `0, …, n - 1`:
+For a finite alphabet $`\alpha` with the discrete uniformity and any set
+$`F \subseteq \mathbb{N} \to \alpha`, the topological entropy of the one-sided shift on $`F` is the
+exponential growth rate of the number of words of length $`n` read off points of $`F` at the
+coordinates $`0, \ldots, n - 1`:
 
-```text
+```
 coverEntropy (shift 1) F = limsup_{n → ∞} (1/n) log #{(x 0, …, x (n - 1)) | x ∈ F}.
 ```
 
-Agreeing on a finite set of coordinates inside `{0, …, c - 1}` for `n` steps of the shift is
-implied by agreeing on `{0, …, n + c - 1}`, so one point of `F` for each word of length `n + c`
-gives a dynamical cover; agreeing at the coordinate `0` for `n` steps is agreeing on
-`{0, …, n - 1}`, so every dynamical cover has a point for each word of length `n`. The word counts
-are monotone (`TauCeti.languageCount_mono`), so the shift by `c` does not change their growth
-rate. The words and their counts are defined in `TauCeti.Dynamics.SymbolicDynamics.Language`.
+Agreeing on a finite set of coordinates inside $`\{0, \ldots, c - 1\}` for $`n` steps of the shift
+is implied by agreeing on $`\{0, \ldots, n + c - 1\}`, so one point of $`F` for each word of length
+$`n + c` gives a dynamical cover; agreeing at the coordinate $`0` for $`n` steps is agreeing on
+$`\{0, \ldots, n - 1\}`, so every dynamical cover has a point for each word of length $`n`. The word
+counts are monotone ({name}`TauCeti.languageCount_mono`), so the shift by $`c` does not change their
+growth rate. The words and their counts are defined in
+{module}`TauCeti.Dynamics.SymbolicDynamics.Language`.
 
 ## Main results
 
-* `TauCeti.coverMincard_shift_le_languageCount`,
-  `TauCeti.languageCount_le_coverMincard_shift`: the two comparisons above.
-* `TauCeti.coverEntropy_shift_nat_eq_expGrowthSup`: the entropy formula.
+* {forward}`TauCeti.coverMincard_shift_le_languageCount`,
+  {forward}`TauCeti.languageCount_le_coverMincard_shift`: the two comparisons above.
+* {forward}`TauCeti.coverEntropy_shift_nat_eq_expGrowthSup`: the entropy formula.
 
-Used to compute the entropy of subshifts of finite type (`TauCeti.Dynamics.Entropy.FiniteType`).
+Used to compute the entropy of subshifts of finite type
+({module -checked}`TauCeti.Dynamics.Entropy.FiniteType`).
 
 ## References
 
-* D. Lind and B. Marcus, *An Introduction to Symbolic Dynamics and Coding*, Cambridge University
+* D. Lind and B. Marcus, _An Introduction to Symbolic Dynamics and Coding_, Cambridge University
   Press, 1995, §4.1 (entropy as the growth rate of the number of words) and §6.3 (topological
   entropy of shift spaces).
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, §7.2.
 -/
 
@@ -53,9 +59,9 @@ open scoped Uniformity ENNReal
 
 variable {α : Type*} [Finite α] (F : Set (ℕ → α))
 
-/-- If the coordinates `S` lie in `{0, …, c - 1}`, the minimal dynamical covers of `F` for
-agreement on `S` over `n` steps of the shift have at most as many points as there are words of
-length `n + c` read off `F`. -/
+/-- If the coordinates {lean}`S` lie in $`\{0, \ldots, c - 1\}`, the minimal dynamical covers of
+{lean}`F` for agreement on {lean}`S` over {lean}`n` steps of the shift have at most as many points
+as there are words of length $`n + c` read off {lean}`F`. -/
 theorem coverMincard_shift_le_languageCount {S : Set ℕ} {c : ℕ} (hS : S ⊆ Iio c) (n : ℕ) :
     coverMincard (shift (1 : ℕ)) F (agreeOn S : SetRel (ℕ → α) (ℕ → α)) n ≤
       languageCount F (n + c) := by
@@ -83,8 +89,8 @@ theorem coverMincard_shift_le_languageCount {S : Set ℕ} {c : ℕ} (hS : S ⊆ 
     _ = languageCount F (n + c) := by rw [languageCount_def, ncard_eq_toFinset_card _ hfin]
 
 omit [Finite α] in
-/-- Every dynamical cover of `F` for agreement at the coordinate `0` over `n` steps of the shift
-has at least as many points as there are words of length `n` read off `F`. -/
+/-- Every dynamical cover of {lean}`F` for agreement at the coordinate $`0` over {lean}`n` steps of
+the shift has at least as many points as there are words of length {lean}`n` read off {lean}`F`. -/
 theorem languageCount_le_coverMincard_shift (n : ℕ) :
     (languageCount F n : ℕ∞) ≤
       coverMincard (shift (1 : ℕ)) F (agreeOn {0} : SetRel (ℕ → α) (ℕ → α)) n := by
@@ -105,9 +111,9 @@ theorem languageCount_le_coverMincard_shift (n : ℕ) :
 
 variable [UniformSpace α] [DiscreteUniformity α]
 
-/-- **Entropy of the shift on a set of sequences.** For a finite discrete alphabet, the
-topological entropy of the one-sided shift on any `F ⊆ ℕ → α` is the exponential growth rate of
-the number of words of length `n` read off `F`. -/
+/-- *Entropy of the shift on a set of sequences.* For a finite discrete alphabet, the topological
+entropy of the one-sided shift on any $`F \subseteq \mathbb{N} \to \alpha` is the exponential growth
+rate of the number of words of length $`n` read off {lean}`F`. -/
 theorem coverEntropy_shift_nat_eq_expGrowthSup :
     coverEntropy (shift (1 : ℕ)) F = expGrowthSup fun n ↦ (languageCount F n : ℝ≥0∞) := by
   have hmono : Monotone fun n ↦ (languageCount F n : ℝ≥0∞) :=

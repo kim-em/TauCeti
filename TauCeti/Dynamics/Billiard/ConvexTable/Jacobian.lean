@@ -10,23 +10,28 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import TauCeti.Dynamics.Billiard.ConvexTable.Smooth
 import TauCeti.Dynamics.Billiard.Measure
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobian of the billiard ball map of a convex table
 
-Let `γ` be a convex table of class `C^k`, `k ≥ 2`, with billiard lift `F(s, δ) = (s₁, δ₁)`
-(`TauCeti.ConvexTable.billiardLift`). On the open strip `0 < δ < π` the lift is differentiable
-with Jacobian determinant
+Let $`\gamma` be a convex table of class $`C^k`, $`k \ge 2`, with billiard lift
+$`F(s, \delta) = (s_1, \delta_1)` ({name}`TauCeti.ConvexTable.billiardLift`). On the open strip
+$`0 < \delta < \pi` the lift is differentiable with Jacobian determinant
 
-`det DF(s, δ) = sin δ / sin δ₁`
+$`\det DF(s, \delta) = \sin \delta / \sin \delta_1`
 
-(`TauCeti.ConvexTable.det_fderiv_billiardLift`). The lift is the next-collision map
-`B` of the underlying strictly convex billiard table read through `Ψ(s, δ) = (s, cos δ)` and
-`(t, w) ↦ (t, arccos w)` (`TauCeti.ConvexTable.billiardLift_eq_nextCollision`); `B` has Jacobian
-determinant `1` (`TauCeti.StrictConvexBilliardTable.det_fderiv_nextCollision`),
-`det DΨ(s, δ) = -sin δ` and the inverse change of coordinates contributes `-1 / sin δ₁`.
+({forward}`TauCeti.ConvexTable.det_fderiv_billiardLift`). The lift is the next-collision map $`B` of
+the underlying strictly convex billiard table read through $`\Psi(s, \delta) = (s, \cos \delta)` and
+$`(t, w) \mapsto (t, \arccos w)` ({name}`TauCeti.ConvexTable.billiardLift_eq_nextCollision`); $`B`
+has Jacobian determinant $`1` ({name}`TauCeti.StrictConvexBilliardTable.det_fderiv_nextCollision`),
+$`\det D\Psi(s, \delta) = -\sin \delta` and the inverse change of coordinates contributes
+$`-1 / \sin \delta_1`.
 
-So `F` multiplies `dδ ds` by `sin δ / sin δ₁` and preserves `sin δ dδ ds`.
+So $`F` multiplies $`d\delta\, ds` by $`\sin \delta / \sin \delta_1` and preserves
+$`\sin \delta\, d\delta\, ds`.
 
 ## References
 
@@ -48,10 +53,10 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- **The Jacobian of the billiard lift.** For a table of class `C²`, the billiard lift has
-Jacobian determinant `det DF(s, δ) = sin δ / sin δ₁` at every state `(s, δ)` of the open strip,
-where `δ₁ = F₂(s, δ)`. (The lift is differentiable there by
-`TauCeti.ConvexTable.contDiffOn_billiardLift`.) -/
+/-- *The Jacobian of the billiard lift.* For a table of class $`C^2`, the billiard lift has Jacobian
+determinant $`\det DF(s, \delta) = \sin \delta / \sin \delta_1` at every state $`(s, \delta)` of the
+open strip, where $`\delta_1 = F_2(s, \delta)`. (The lift is differentiable there by
+{name}`TauCeti.ConvexTable.contDiffOn_billiardLift`.) -/
 theorem det_fderiv_billiardLift (hk : 2 ≤ k) {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     (fderiv ℝ T.billiardLift (s, δ)).det = Real.sin δ / Real.sin (T.billiardLift (s, δ)).2 := by
   set χ := T.toStrictConvexBilliardTable

@@ -11,15 +11,17 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import TauCeti.Topology.Algebra.MulAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Returns in a locally closed orbit
 
-If a trajectory stays in a locally closed orbit and its `omegaLimit` contains
+If a trajectory stays in a locally closed orbit and its {name}`omegaLimit` contains
 that orbit, each neighborhood in the acting subgroup contains lifts
 of arbitrarily late returns.
 
 This gives the recurrence step for the density proof in
-`TauCeti.Dynamics.PolynomialDensity`. See the references there.
+{module -checked}`TauCeti.Dynamics.PolynomialDensity`. See the references there.
 -/
 
 public section
@@ -35,8 +37,8 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [ContinuousSMul G X]
   [SigmaCompactSpace G]
   [LocallyCompactSpace X] [T2Space X]
 
-/-- For each neighborhood `V` of `a` and each time `T`, some `b ∈ V` satisfies
-`b • x = u t • x` at a time `t ≥ T`. -/
+/-- For each neighborhood {lean}`V` of {lean}`a` and each time {lean}`T`, some $`b \in V` satisfies
+$`b \cdot x = u t \cdot x` at a time $`t \ge T`. -/
 theorem exists_smul_eq_of_orbit_subset_omegaLimit
     (hd : orbit H x ⊆ omegaLimit atTop (fun t y ↦ u t • y) {x})
     (hH : IsClosed (H : Set G)) (ho : IsLocallyClosed (orbit H x)) (hu : ∀ t, u t ∈ H)

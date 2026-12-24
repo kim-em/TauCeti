@@ -8,22 +8,27 @@ module
 public import TauCeti.Dynamics.HardSphere.Configurations.Velocity
 public import TauCeti.Dynamics.HardSphere.Scattering.Matching
 import TauCeti.Dynamics.HardSphere.Scattering.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Momentum and kinetic energy of a finite collision matching
 
-A collision matching is given by an involutive partner function `e` on the particle labels,
+A collision matching is given by an involutive partner function $`e` on the particle labels,
 whose fixed points are the unpaired particles, together with normals such that the two members of
 every nonfixed pair give the same scattering map, for instance opposite normals. The two members
-of a pair then receive the two components of one pair collision `scatter`.
+of a pair then receive the two components of one pair collision {name}`TauCeti.HardSphere.scatter`.
 
 Every pair collision preserves the sum of its two velocities, so the matching preserves total
 momentum. If every paired normal is zero or a unit vector, every pair collision also preserves the
 sum of its two squared speeds, so the matching preserves the sum of all squared speeds. Hence it
-preserves kinetic energy and every velocity cutoff `∑ i, ‖v i‖ ^ 2 ≤ R ^ 2`. Both laws are
-instances of `sum_comp_matchingVelocityScatter`: the matching preserves `∑ i, φ (v i)` whenever
-every pair collision preserves the pair sum of `φ`, because the difference between the scattered
-and the original summands cancels along each pair and vanishes at fixed points.
+preserves kinetic energy and every velocity cutoff $`\sum_i \|v(i)\|^2 \le R^2`. Both laws are
+instances of
+{forward (full := TauCeti.HardSphere.sum_comp_matchingVelocityScatter)}`sum_comp_matchingVelocityScatter`:
+the matching preserves $`\sum_i \varphi(v(i))` whenever every pair collision preserves the pair sum
+of $`\varphi`, because the difference between the scattered and the original summands cancels along
+each pair and vanishes at fixed points.
 
 ## References
 
@@ -39,9 +44,10 @@ namespace TauCeti.HardSphere
 
 variable {α E : Type*} [Fintype α] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Let `e` be an involutive partner function whose nonfixed pairs carry normals with a common
-scattering map. If a quantity `φ` of a single velocity has its pair sum preserved by the collision
-of every nonfixed pair, then the collision matching preserves the sum of `φ` over all labels. -/
+/-- Let {lean}`e` be an involutive partner function whose nonfixed pairs carry normals with a common
+scattering map. If a quantity {lean}`φ` of a single velocity has its pair sum preserved by the
+collision of every nonfixed pair, then the collision matching preserves the sum of {lean}`φ` over
+all labels. -/
 theorem sum_comp_matchingVelocityScatter {M : Type*} [AddCommGroup M] (φ : E → M) (e : α → α)
     (he : Involutive e) (ν v : α → E) (hν : ∀ i, e i ≠ i → scatter (ν (e i)) = scatter (ν i))
     (hφ : ∀ i, e i ≠ i → φ (scatter (ν i) (v i, v (e i))).1 + φ (scatter (ν i) (v i, v (e i))).2 =

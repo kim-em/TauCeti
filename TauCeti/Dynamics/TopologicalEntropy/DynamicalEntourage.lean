@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.DynamicalEntourage
 
+set_option doc.verso true
+
 /-!
 # Concatenating dynamical entourages
 
@@ -22,8 +24,8 @@ open scoped Function
 
 variable {X : Type*} {T : X → X} {U : SetRel X X} {m n : ℕ}
 
-/-- If an orbit pair stays in an entourage for `m` steps and then for a further `n` steps, it
-stays there for `m + n` steps. -/
+/-- If an orbit pair stays in an entourage for {lean}`m` steps and then for a further {lean}`n`
+steps, it stays there for $`m + n` steps. -/
 theorem dynEntourage_add_of_mem {x y : X} (hm : (x, y) ∈ dynEntourage T U m)
     (hn : (T^[m] x, T^[m] y) ∈ dynEntourage T U n) :
     (x, y) ∈ dynEntourage T U (m + n) := by

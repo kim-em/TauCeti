@@ -11,54 +11,65 @@ import Mathlib.Algebra.Order.Floor.Extended
 import TauCeti.Analysis.Asymptotics.ExpGrowth
 import TauCeti.Data.EReal.Quantale
 import TauCeti.Dynamics.TopologicalEntropy.NetCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spanning-set form of topological pressure
 
-`TauCeti.topologicalPressure T φ` is defined through dynamical nets (separated sets). This file
-defines the spanning-set version, with infima over dynamical covers in place of suprema over nets,
+The pressure $`P(T, \varphi)` ({name}`TauCeti.topologicalPressure`) is defined through dynamical
+nets (separated sets). This file defines the spanning-set version, with infima over dynamical
+covers in place of suprema over nets,
 
-```text
+```
 P_cover(T, φ) = ⨆ U ∈ 𝓤 X, limsup_{n → ∞} (1/n) log inf { ∑_{x ∈ s} exp (birkhoffSum T φ n x) |
                                                       s finite, IsDynCoverOf T univ U n s },
 ```
 
-and proves that the two agree for a uniformly continuous map `T` and a uniformly continuous
-potential `φ` on a compact uniform space (`TauCeti.coverPressure_eq_topologicalPressure`).
+and proves that the two agree for a uniformly continuous map $`T` and a uniformly continuous
+potential $`\varphi` on a compact uniform space
+({forward}`TauCeti.coverPressure_eq_topologicalPressure`).
 
-* A net of maximal cardinality for `U` is a dynamical cover for `U ○ U`
-  (`Dynamics.IsDynNetIn.isDynCoverOf_comp`, the argument of Mathlib's
-  `Dynamics.coverMincard_le_netMaxcard`), so the cover sum for `U ○ U` is at most the net sum for
-  `U` (`TauCeti.pressureCoverSum_comp_le_pressureNetSum`).
-* If `V ⊆ U` and `φ` varies by at most `δ` across `V`, sending each point of a `(U, n)`-net to a
-  point of a `(V, n)`-cover that shadows it is injective, and the Birkhoff sums at the two points
-  differ by at most `n δ`, so the net sum for `U` is at most `exp (n δ)` times the cover sum for
-  `V` (`TauCeti.pressureNetSum_le_pressureCoverSum_add_const`). The injection is the argument of
-  Mathlib's `Dynamics.IsDynNetIn.card_le_card_of_isDynCoverOf`. Letting `δ → 0` uses uniform
-  continuity of `φ`.
+* A net of maximal cardinality for $`U` is a dynamical cover for $`U \circ U`
+  ({name}`Dynamics.IsDynNetIn.isDynCoverOf_comp`, the argument of Mathlib's
+  {name}`Dynamics.coverMincard_le_netMaxcard`), so the cover sum for $`U \circ U` is at most the net
+  sum for $`U` ({forward}`TauCeti.pressureCoverSum_comp_le_pressureNetSum`).
+* If $`V \subseteq U` and $`\varphi` varies by at most $`\delta` across $`V`, sending each point of
+  a $`(U, n)`-net to a point of a $`(V, n)`-cover that shadows it is injective, and the Birkhoff
+  sums at the two points differ by at most $`n \delta`, so the net sum for $`U` is at most
+  $`\exp(n(\delta))` times the cover sum for $`V`
+  ({forward}`TauCeti.pressureNetSum_le_pressureCoverSum_add_const`). The injection is the argument
+  of Mathlib's {name}`Dynamics.IsDynNetIn.card_le_card_of_isDynCoverOf`. Letting $`\delta \to 0`
+  uses uniform continuity of $`\varphi`.
 
 ## Main definitions
 
-* `TauCeti.pressureCoverSum T φ U n` — the infimum over finite `(U, n)`-dynamical covers `s` of
-  `X` of `∑ x ∈ s, exp (birkhoffSum T φ n x)`, in `ℝ≥0∞`.
-* `TauCeti.coverPressureEntourage T φ U` — the exponential growth rate (`limsup`) of these sums.
-* `TauCeti.coverPressure T φ` — the supremum over entourages of `coverPressureEntourage`.
+* {forward_lean}`TauCeti.pressureCoverSum T φ U n` — the infimum over finite $`(U, n)`-dynamical
+  covers $`s` of $`X` of $`\sum_{x \in s} \exp(\operatorname{birkhoffSum}(T, \varphi, n, x))`, in
+  $`\mathbb{R}\ge0\infty`.
+* {forward_lean}`TauCeti.coverPressureEntourage T φ U` — the exponential growth rate ($`\limsup`) of
+  these sums.
+* {forward_lean}`TauCeti.coverPressure T φ` — the supremum over entourages of
+  {forward (full := TauCeti.coverPressureEntourage)}`coverPressureEntourage`.
 
 ## Main results
 
-* `TauCeti.coverPressure_le_topologicalPressure`: `P_cover(T, φ) ≤ P(T, φ)` for uniformly
-  continuous `T` on a compact space.
-* `TauCeti.topologicalPressure_le_coverPressure`: `P(T, φ) ≤ P_cover(T, φ)` for uniformly
-  continuous `φ`.
-* `TauCeti.coverPressure_eq_topologicalPressure`: the two agree.
-* `TauCeti.coverPressure_zero`: for the zero potential the spanning form is Mathlib's
-  `Dynamics.coverEntropy`.
-* `TauCeti.coverPressure_mono`, `TauCeti.coverPressure_add_const`: the spanning form is monotone
-  in the potential, and adding a constant to the potential adds it to the spanning form.
+* {forward}`TauCeti.coverPressure_le_topologicalPressure`:
+  $`P_{\mathrm{cover}}(T, \varphi) \le P(T, \varphi)` for uniformly continuous $`T` on a compact
+  space.
+* {forward}`TauCeti.topologicalPressure_le_coverPressure`:
+  $`P(T, \varphi) \le P_{\mathrm{cover}}(T, \varphi)` for uniformly continuous $`\varphi`.
+* {forward}`TauCeti.coverPressure_eq_topologicalPressure`: the two agree.
+* {forward}`TauCeti.coverPressure_zero`: for the zero potential the spanning form is Mathlib's
+  {name}`Dynamics.coverEntropy`.
+* {forward}`TauCeti.coverPressure_mono`, {forward}`TauCeti.coverPressure_add_const`: the spanning
+  form is monotone in the potential, and adding a constant to the potential adds it to the spanning
+  form.
 
 ## References
 
-* Peter Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* Peter Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Chapter 9: §9.1 defines the pressure through separated and spanning sets.
 -/
 
@@ -71,19 +82,20 @@ open scoped ENNReal Uniformity SetRel
 
 variable {X : Type*} {T : X → X} {φ ψ : X → ℝ} {U V : SetRel X X} {n : ℕ}
 
-/-- The spanning pressure sum at entourage `U` and time `n`: the infimum, over finite
-`(U, n)`-dynamical covers `s` of `X`, of `∑ x ∈ s, exp (birkhoffSum T φ n x)`. -/
+/-- The spanning pressure sum at entourage {lean}`U` and time {lean}`n`: the infimum, over finite
+$`(U, n)`-dynamical covers $`s` of {lean}`X`, of
+$`\sum_{x \in s} \exp(\operatorname{birkhoffSum}(T, \varphi, n, x))`. -/
 noncomputable def pressureCoverSum (T : X → X) (φ : X → ℝ) (U : SetRel X X) (n : ℕ) : ℝ≥0∞ :=
   ⨅ (s : Finset X) (_ : IsDynCoverOf T univ U n s),
     ∑ x ∈ s, ENNReal.ofReal (Real.exp (birkhoffSum T φ n x))
 
-/-- The spanning pressure of a potential at the entourage `U`: the exponential growth rate
-(`limsup`) of the spanning pressure sums. -/
+/-- The spanning pressure of a potential at the entourage {lean}`U`: the exponential growth rate
+({name}`limsup`) of the spanning pressure sums. -/
 noncomputable def coverPressureEntourage (T : X → X) (φ : X → ℝ) (U : SetRel X X) : EReal :=
   expGrowthSup (pressureCoverSum T φ U)
 
 /-- The spanning-set form of the topological pressure: the supremum over entourages of the
-uniformity of `coverPressureEntourage`. -/
+uniformity of {name}`coverPressureEntourage`. -/
 noncomputable def coverPressure [UniformSpace X] (T : X → X) (φ : X → ℝ) : EReal :=
   ⨆ U ∈ 𝓤 X, coverPressureEntourage T φ U
 
@@ -94,7 +106,7 @@ theorem _root_.Dynamics.IsDynCoverOf.pressureCoverSum_le {s : Finset X}
   iInf₂_le (f := fun (s : Finset X) (_ : IsDynCoverOf T univ U n s) ↦
     ∑ x ∈ s, ENNReal.ofReal (Real.exp (birkhoffSum T φ n x))) s hs
 
-/-- The spanning pressure sum is at least `a` exactly when every cover sum is. -/
+/-- The spanning pressure sum is at least {lean}`a` exactly when every cover sum is. -/
 theorem le_pressureCoverSum_iff {a : ℝ≥0∞} :
     a ≤ pressureCoverSum T φ U n ↔ ∀ s : Finset X, IsDynCoverOf T univ U n s →
       a ≤ ∑ x ∈ s, ENNReal.ofReal (Real.exp (birkhoffSum T φ n x)) :=
@@ -128,14 +140,14 @@ theorem coverPressureEntourage_le_coverPressure [UniformSpace X] (h : U ∈ 𝓤
     coverPressureEntourage T φ U ≤ coverPressure T φ :=
   le_iSup₂ (f := fun U (_ : U ∈ 𝓤 X) ↦ coverPressureEntourage T φ U) U h
 
-/-- The spanning pressure is at most `a` exactly when the spanning pressure at every entourage of
-the uniformity is. -/
+/-- The spanning pressure is at most {lean}`a` exactly when the spanning pressure at every entourage
+of the uniformity is. -/
 theorem coverPressure_le_iff [UniformSpace X] {a : EReal} :
     coverPressure T φ ≤ a ↔ ∀ U ∈ 𝓤 X, coverPressureEntourage T φ U ≤ a :=
   iSup₂_le_iff
 
 /-- For the zero potential the spanning pressure sum is the minimal cardinality
-`coverMincard T univ U n` of a `(U, n)`-dynamical cover. -/
+{lean}`coverMincard T univ U n` of a $`(U, n)`-dynamical cover. -/
 @[simp]
 theorem pressureCoverSum_zero (T : X → X) (U : SetRel X X) (n : ℕ) :
     pressureCoverSum T 0 U n = coverMincard T univ U n := by
@@ -165,8 +177,8 @@ theorem coverPressure_mono [UniformSpace X] (h : φ ≤ ψ) :
     coverPressure T φ ≤ coverPressure T ψ :=
   iSup₂_mono fun U _ ↦ expGrowthSup_monotone fun n ↦ pressureCoverSum_mono h U n
 
-/-- Adding a constant `c` to the potential multiplies the spanning pressure sum at time `n` by
-`exp (n * c)`. -/
+/-- Adding a constant {lean}`c` to the potential multiplies the spanning pressure sum at time
+{lean}`n` by $`\exp (n \cdot c)`. -/
 theorem pressureCoverSum_add_const (T : X → X) (φ : X → ℝ) (c : ℝ) (U : SetRel X X) (n : ℕ) :
     pressureCoverSum T (fun x ↦ φ x + c) U n =
       ENNReal.ofReal (Real.exp (n * c)) * pressureCoverSum T φ U n := by
@@ -177,38 +189,39 @@ theorem pressureCoverSum_add_const (T : X → X) (φ : X → ℝ) (c : ℝ) (U :
   refine iInf_congr fun s ↦ iInf_congr fun _ ↦ Finset.sum_congr rfl fun x _ ↦ ?_
   rw [mul_comm, ENNReal.ofReal_mul (Real.exp_pos _).le]
 
-/-- Adding a constant `c` to the potential multiplies the spanning pressure sum at time `n` by
-`EReal.exp (c * n)`: the form of `pressureCoverSum_add_const` used with growth rates. -/
+/-- Adding a constant {lean}`c` to the potential multiplies the spanning pressure sum at time
+{lean}`n` by {lean}`EReal.exp (c * n)`: the form of {name}`pressureCoverSum_add_const` used with
+growth rates. -/
 theorem pressureCoverSum_add_const_eq_exp_mul (T : X → X) (φ : X → ℝ) (c : ℝ) (U : SetRel X X)
     (n : ℕ) :
     pressureCoverSum T (fun x ↦ φ x + c) U n = EReal.exp (c * n) * pressureCoverSum T φ U n := by
   simp [pressureCoverSum_add_const, ← EReal.exp_coe, mul_comm]
 
-/-- Adding a constant `c` to the potential adds `c` to the spanning pressure at every
+/-- Adding a constant {lean}`c` to the potential adds {lean}`c` to the spanning pressure at every
 entourage. -/
 theorem coverPressureEntourage_add_const (T : X → X) (φ : X → ℝ) (c : ℝ) (U : SetRel X X) :
     coverPressureEntourage T (fun x ↦ φ x + c) U = coverPressureEntourage T φ U + c := by
   rw [coverPressureEntourage_def, coverPressureEntourage_def,
     funext (pressureCoverSum_add_const_eq_exp_mul T φ c U), expGrowthSup_exp_mul, add_comm]
 
-/-- Adding a constant `c` to the potential adds `c` to the spanning pressure. -/
+/-- Adding a constant {lean}`c` to the potential adds {lean}`c` to the spanning pressure. -/
 theorem coverPressure_add_const [UniformSpace X] (T : X → X) (φ : X → ℝ) (c : ℝ) :
     coverPressure T (fun x ↦ φ x + c) = coverPressure T φ + c := by
   simp only [coverPressure, coverPressureEntourage_add_const, iSup_subtype',
     AddQuantale.iSup_add_distrib]
 
-/-- If some `(U, n)`-dynamical net has maximal cardinality, the spanning pressure sum for `U ○ U`
-is at most the pressure sum for `U`. -/
+/-- If some $`(U, n)`-dynamical net has maximal cardinality, the spanning pressure sum for
+{lean}`U ○ U` is at most the pressure sum for {lean}`U`. -/
 theorem pressureCoverSum_comp_le_pressureNetSum [U.IsRefl] [U.IsSymm]
     (h : netMaxcard T univ U n < ⊤) :
     pressureCoverSum T φ (U ○ U) n ≤ pressureNetSum T φ U n := by
   obtain ⟨s, s_net, s_card⟩ := (netMaxcard_finite_iff T univ U n).1 h
   exact (s_net.isDynCoverOf_comp s_card).pressureCoverSum_le.trans s_net.sum_le_pressureNetSum
 
-/-- **Nets inject into covers.** If `V ⊆ U` and `φ a ≤ φ b + δ` whenever `(a, b) ∈ V`, the pressure
-sum for `U` is at most the spanning pressure sum for `V` of the potential `φ + δ`. The injection
-from a net into a cover is the argument of Mathlib's
-`Dynamics.IsDynNetIn.card_le_card_of_isDynCoverOf`. -/
+/-- *Nets inject into covers.* If $`V \subseteq U` and $`\varphi a \le \varphi b + \delta` whenever
+$`(a, b) \in V`, the pressure sum for {lean}`U` is at most the spanning pressure sum for {lean}`V`
+of the potential $`\varphi + \delta`. The injection from a net into a cover is the argument of
+Mathlib's {name}`Dynamics.IsDynNetIn.card_le_card_of_isDynCoverOf`. -/
 theorem pressureNetSum_le_pressureCoverSum_add_const (hVU : V ⊆ U) {δ : ℝ}
     (hφ : ∀ a b, (a, b) ∈ V → φ a ≤ φ b + δ) :
     pressureNetSum T φ U n ≤ pressureCoverSum T (fun x ↦ φ x + δ) V n := by
@@ -237,8 +250,8 @@ theorem pressureNetSum_le_pressureCoverSum_add_const (hVU : V ⊆ U) {δ : ℝ}
 
 variable [UniformSpace X]
 
-/-- **Spanning form below the net form.** For a uniformly continuous map of a compact uniform
-space, `P_cover(T, φ) ≤ P(T, φ)`. -/
+/-- *Spanning form below the net form.* For a uniformly continuous map of a compact uniform
+space, $`P_{\mathrm{cover}}(T, \varphi) \le P(T, \varphi)`. -/
 theorem coverPressure_le_topologicalPressure [CompactSpace X] (hT : UniformContinuous T)
     (φ : X → ℝ) : coverPressure T φ ≤ topologicalPressure T φ := by
   refine iSup₂_le fun W hW ↦ ?_
@@ -251,8 +264,8 @@ theorem coverPressure_le_topologicalPressure [CompactSpace X] (hT : UniformConti
   exact (netMaxcard_le_coverMincard T univ n).trans_lt
     (coverMincard_finite_of_isCompact_uniformContinuous isCompact_univ hT hU n)
 
-/-- **Net form below the spanning form.** For a uniformly continuous potential,
-`P(T, φ) ≤ P_cover(T, φ)`. -/
+/-- *Net form below the spanning form.* For a uniformly continuous potential,
+$`P(T, \varphi) \le P_{\mathrm{cover}}(T, \varphi)`. -/
 theorem topologicalPressure_le_coverPressure (hφ : UniformContinuous φ) (T : X → X) :
     topologicalPressure T φ ≤ coverPressure T φ := by
   have key : ∀ δ : ℝ, 0 < δ → topologicalPressure T φ ≤ coverPressure T φ + δ := by
@@ -277,9 +290,9 @@ theorem topologicalPressure_le_coverPressure (hφ : UniformContinuous φ) (T : X
           add_le_add (coverPressureEntourage_le_coverPressure (inter_mem hU hV)) le_rfl
   exact EReal.le_of_forall_pos_le_add key
 
-/-- **Separated and spanning forms agree.** For a uniformly continuous map `T` of a compact
-uniform space and a uniformly continuous potential `φ`, the spanning-set form of the pressure is
-the topological pressure. -/
+/-- *Separated and spanning forms agree.* For a uniformly continuous map {lean}`T` of a compact
+uniform space and a uniformly continuous potential {lean}`φ`, the spanning-set form of the pressure
+is the topological pressure. -/
 theorem coverPressure_eq_topologicalPressure [CompactSpace X] (hT : UniformContinuous T)
     (hφ : UniformContinuous φ) : coverPressure T φ = topologicalPressure T φ :=
   (coverPressure_le_topologicalPressure hT φ).antisymm (topologicalPressure_le_coverPressure hφ T)

@@ -13,6 +13,8 @@ import TauCeti.Dynamics.Entropy.Pressure.Perturbation
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Goodwyn
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 
+set_option doc.verso true
+
 /-!
 # Equilibrium states and measures of maximal entropy
 

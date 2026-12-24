@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Dynamics.HardSphere.TwoBody.Collision.Time
 
+set_option doc.verso true
+
 /-!
 # Differential of the hard-sphere contact time
 
@@ -25,8 +27,9 @@ namespace TauCeti.HardSphere
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The differential of the collision time in the direction `(da, du)` is
-`-⟪q, da + τ • du⟫ / ⟪q, u⟫`, where `τ` is the smaller root and `q` the contact point. -/
+/-- The differential of the collision time in the direction $`(da, du)` is
+$`-\langle q, da + \tau \cdot du \rangle / \langle q, u \rangle`, where $`\tau` is the smaller root
+and $`q` the contact point. -/
 theorem hasFDerivAt_collisionTime {ε : ℝ} {p : E × E}
     (hD : 0 < collisionDiscriminant ε p.fst p.snd) :
     let τ := collisionTime ε p.fst p.snd

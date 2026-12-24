@@ -10,6 +10,8 @@ public import TauCeti.Dynamics.Ergodic.OrbitChart.Volume
 import TauCeti.Geometry.Lie.Subgroup.LogProduct
 public import TauCeti.Analysis.Normed.Algebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform bounds on exponential charts
 
@@ -38,9 +40,9 @@ variable {k : ℕ} {G R : Type*} [Group G] [NormedRing R] [NormedAlgebra ℝ R]
   [FiniteDimensional ℝ R] [TopologicalSpace G] {ρ : G →* Rˣ} (hρ : IsClosedEmbedding ρ)
 
 include hρ in
-/-- For all frames with norms bounded by `N`, there is a common
+/-- For all frames with norms bounded by {lean}`N`, there is a common
 chart radius and a common expansion bound. The larger charts are
-injective and contained in `V`. -/
+injective and contained in {lean}`V`. -/
 theorem exists_uniform_chart_bounds {V : Set G} (hv : V ∈ 𝓝 1) {N : ℝ≥0} (hn : 1 ≤ N) :
     ∃ (r : ℝ) (K : ℝ≥0), 0 < r ∧ 1 ≤ K ∧ ∀ {H : Subgroup G}
       {B : (Fin k → ℝ) →L[ℝ] R} {P : R →L[ℝ] (Fin k → ℝ)},

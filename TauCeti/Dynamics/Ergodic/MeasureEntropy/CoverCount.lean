@@ -9,43 +9,51 @@ public import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Basic
 public import TauCeti.InformationTheory.PartitionEntropy.RestrictLabel
 import TauCeti.InformationTheory.PartitionEntropy.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting itineraries along dynamical covers
 
-This is the counting step of Goodwyn's inequality `h_μ(T) ≤ h_top(T)`.
-Let `ζ : X → ι ⊕ Unit` be a label whose `Sum.inl` values are *separated by an entourage `U`*: two
-points `U`-close to a common point never carry different `Sum.inl` values. This is the case for
-the restriction `restrictLabel a (⋃ i, F i)` of a label `a` to closed sets `F i ⊆ a ⁻¹' {i}` when
-the images `U.image (F i)` are pairwise disjoint
-(`TauCeti.isInlSeparated_restrictLabel_iUnion`), and on a compact uniform space such an entourage
-exists for finitely many pairwise disjoint closed sets
-(`TauCeti.exists_mem_uniformity_disjoint_image` in `TauCeti.Topology.UniformSpace.Compact`).
+This is the counting step of Goodwyn's inequality $`h_\mu(T) \le h_{\mathrm{top}}(T)`. Let
+$`\zeta : X \to \iota \oplus \operatorname{Unit}` be a label whose {name}`Sum.inl` values are
+_separated by an entourage $`U`_: two points $`U`-close to a common point never carry different
+{name}`Sum.inl` values. This is the case for the restriction
+$`\operatorname{restrictLabel}(a, \bigcup_i F(i))` of a label $`a` to closed sets
+$`F(i) \subseteq a^{-1}(\{i\})` when the images $`U`-image of $`F(i)` are pairwise disjoint
+({forward}`TauCeti.isInlSeparated_restrictLabel_iUnion`), and on a compact uniform space such an
+entourage exists for finitely many pairwise disjoint closed sets
+({name (scope := "TauCeti.Topology.UniformSpace.Compact")}`TauCeti.exists_mem_uniformity_disjoint_image`
+in {module -checked}`TauCeti.Topology.UniformSpace.Compact`).
 
-Then the itineraries of length `n` of the points in one dynamical ball for `U` are determined by
-which of their entries are `Sum.inl`, so there are at most `2 ^ n` of them, and a dynamical cover
-`s` gives at most `card s * 2 ^ n` itineraries in all. By the support bound, the entropy of the
-itinerary is at most `log (card s * 2 ^ n) = n log 2 + log (card s)`
-(`TauCeti.countablePartitionEntropy_iteratedPartitionLabel_le_ofReal_log_card_mul_two_pow`).
+Then the itineraries of length $`n` of the points in one dynamical ball for $`U` are determined by
+which of their entries are {name}`Sum.inl`, so there are at most $`2^n` of them, and a dynamical
+cover $`s` gives at most $`\operatorname{card} s \cdot 2^n` itineraries in all. By the support
+bound, the entropy of the itinerary is at most
+$`\log(\operatorname{card} s \cdot 2^n) = n \log 2 + \log(\operatorname{card} s)`
+({forward}`TauCeti.countablePartitionEntropy_iteratedPartitionLabel_le_ofReal_log_card_mul_two_pow`).
 
 ## Main definitions
 
-* `TauCeti.IsInlSeparated ζ U`: points `U`-close to a common point carry equal `Sum.inl` values.
+* {forward_lean}`TauCeti.IsInlSeparated ζ U`: points $`U`-close to a common point carry equal
+  {name}`Sum.inl` values.
 
 ## Main results
 
-* `TauCeti.isInlSeparated_iff`, `TauCeti.IsInlSeparated.mono`: the defining property and
-  monotonicity in the entourage.
-* `TauCeti.IsInlSeparated.iteratedPartitionLabel_eq`: in a dynamical ball, an itinerary is
-  determined by the positions of its `Sum.inl` entries.
-* `TauCeti.countablePartitionEntropy_iteratedPartitionLabel_le_ofReal_log_card_mul_two_pow`: for a
-  dynamical cover `s` of `X`, `H(join_n ζ) ≤ log (card s * 2 ^ n)`.
-* `TauCeti.isInlSeparated_restrictLabel_iUnion`: restrictions to sets with disjoint `U`-images are
-  separated.
+* {forward}`TauCeti.isInlSeparated_iff`, {forward}`TauCeti.IsInlSeparated.mono`: the defining
+  property and monotonicity in the entourage.
+* {forward}`TauCeti.IsInlSeparated.iteratedPartitionLabel_eq`: in a dynamical ball, an itinerary is
+  determined by the positions of its {name}`Sum.inl` entries.
+* {forward}`TauCeti.countablePartitionEntropy_iteratedPartitionLabel_le_ofReal_log_card_mul_two_pow`:
+  for a dynamical cover $`s` of $`X`,
+  $`H(\operatorname{join}_n \zeta) \le \log(\operatorname{card} s \cdot 2^n)`.
+* {forward}`TauCeti.isInlSeparated_restrictLabel_iUnion`: restrictions to sets with disjoint
+  $`U`-images are separated.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, §4.6.3, pp. 122–123.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, §4.6.3, pp. 122–123.
 -/
 
 public section
@@ -57,12 +65,12 @@ namespace TauCeti
 
 variable {X ι : Type*}
 
-/-- A label `ζ : X → ι ⊕ Unit` is `Sum.inl`-separated by `U` if any two points `U`-close to a
-common point that both carry `Sum.inl` values carry the same one. -/
+/-- A label {lean}`ζ : X → ι ⊕ Unit` is {name}`Sum.inl`-separated by {lean}`U` if any two points
+{lean}`U`-close to a common point that both carry {name}`Sum.inl` values carry the same one. -/
 def IsInlSeparated (ζ : X → ι ⊕ Unit) (U : SetRel X X) : Prop :=
   ∀ ⦃y z z' : X⦄, (z, y) ∈ U → (z', y) ∈ U → ∀ ⦃i j : ι⦄, ζ z = .inl i → ζ z' = .inl j → i = j
 
-/-- Characterization of `IsInlSeparated` by its defining property. -/
+/-- Characterization of {name}`IsInlSeparated` by its defining property. -/
 theorem isInlSeparated_iff {ζ : X → ι ⊕ Unit} {U : SetRel X X} :
     IsInlSeparated ζ U ↔ ∀ ⦃y z z' : X⦄, (z, y) ∈ U → (z', y) ∈ U →
       ∀ ⦃i j : ι⦄, ζ z = .inl i → ζ z' = .inl j → i = j :=
@@ -73,8 +81,8 @@ theorem IsInlSeparated.mono {ζ : X → ι ⊕ Unit} {U V : SetRel X X} (h : IsI
     (hVU : V ⊆ U) : IsInlSeparated ζ V :=
   fun _ _ _ hz hz' _ _ hi hj ↦ h (hVU hz) (hVU hz') hi hj
 
-/-- In a dynamical ball for an entourage separating the `Sum.inl` values of `ζ`, the itinerary of
-`ζ` is determined by the positions of its `Sum.inl` entries. -/
+/-- In a dynamical ball for an entourage separating the {name}`Sum.inl` values of {lean}`ζ`, the
+itinerary of {lean}`ζ` is determined by the positions of its {name}`Sum.inl` entries. -/
 theorem IsInlSeparated.iteratedPartitionLabel_eq {ζ : X → ι ⊕ Unit} {U : SetRel X X}
     (h : IsInlSeparated ζ U) {T : X → X} {n : ℕ} {y z z' : X}
     (hz : (z, y) ∈ dynEntourage T U n) (hz' : (z', y) ∈ dynEntourage T U n)
@@ -92,8 +100,9 @@ theorem IsInlSeparated.iteratedPartitionLabel_eq {ζ : X → ι ⊕ Unit} {U : S
   · simp at hk
   · rfl
 
-/-- The itineraries of length `n` of the points of `X` take at most `card s * 2 ^ n` values for a
-dynamical cover `s` by an entourage separating the `Sum.inl` values of `ζ`. -/
+/-- The itineraries of length {lean}`n` of the points of {lean}`X` take at most
+$`\operatorname{card} s \cdot 2^n` values for a dynamical cover {lean}`s` by an entourage separating
+the {name}`Sum.inl` values of {lean}`ζ`. -/
 theorem IsInlSeparated.exists_finset_iteratedPartitionLabel {ζ : X → ι ⊕ Unit} {U : SetRel X X}
     (h : IsInlSeparated ζ U) {T : X → X} {n : ℕ} {s : Finset X} (hs : IsDynCoverOf T univ U n s) :
     ∃ S : Finset (Fin n → ι ⊕ Unit), S.card ≤ s.card * 2 ^ n ∧
@@ -117,9 +126,10 @@ theorem IsInlSeparated.exists_finset_iteratedPartitionLabel {ζ : X → ι ⊕ U
     simp only [G, dite_eq_left_of_eq_true (eq_true hp)]
     exact h.iteratedPartitionLabel_eq hp.choose_spec.1 hzy (congrFun hp.choose_spec.2)
 
-/-- **Counting step of Goodwyn's inequality.** Under a probability measure (or the zero measure),
-if `U` separates the `Sum.inl` values of a measurable label `ζ` and `s` is a dynamical cover of
-`X` by `U` at time `n`, then `H(join_n ζ) ≤ log (card s * 2 ^ n)`. -/
+/-- *Counting step of Goodwyn's inequality.* Under a probability measure (or the zero measure), if
+{lean}`U` separates the {name}`Sum.inl` values of a measurable label {lean}`ζ` and {lean}`s` is a
+dynamical cover of {lean}`X` by {lean}`U` at time {lean}`n`, then
+$`H(\operatorname{join}_n \zeta) \le \log(\operatorname{card} s \cdot 2^n)`. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_le_ofReal_log_card_mul_two_pow
     [MeasurableSpace X] {μ : Measure X} [IsZeroOrProbabilityMeasure μ] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] {T : X → X} (hT : Measurable T) {ζ : X → ι ⊕ Unit}
@@ -135,8 +145,9 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_le_ofReal_log_card_mul_
   refine ENNReal.ofReal_le_ofReal (Real.log_le_log (by exact_mod_cast hne.card_pos) ?_)
   exact_mod_cast hS
 
-/-- The restriction of a label `a` to the union of sets `F i ⊆ a ⁻¹' {i}` is `Sum.inl`-separated
-by every entourage `U` whose images of the `F i` are pairwise disjoint. -/
+/-- The restriction of a label {lean}`a` to the union of sets {lean}`F i ⊆ a ⁻¹' {i}` is
+{name}`Sum.inl`-separated by every entourage {lean}`U` whose images of the {lean}`F i` are pairwise
+disjoint. -/
 theorem isInlSeparated_restrictLabel_iUnion {a : X → ι} {F : ι → Set X}
     (hF : ∀ i, F i ⊆ a ⁻¹' {i}) {U : SetRel X X}
     (hU : Pairwise (Disjoint on fun i ↦ U.image (F i))) :

@@ -13,41 +13,49 @@ import TauCeti.Analysis.SpecificLimits.Cesaro.Integral
 import TauCeti.Dynamics.Ergodic.Action.MeanErgodic
 import TauCeti.Analysis.InnerProductSpace.L2.Product
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplier property of weak mixing
 
-Let `ℝ` act jointly measurably on `X` and on `Y`, preserving probability measures `μ` and `ν`, and
-let `ℝ` act on `X × Y` diagonally, `t +ᵥ (x, y) = (t +ᵥ x, t +ᵥ y)`. If the action on `X` is weakly
-mixing and the action on `Y` is ergodic, then the diagonal action is ergodic for `μ.prod ν`
-(`MeasureTheory.Measure.IsWeaklyMixing.ergodicVAdd_prod`).
+Let $`\mathbb{R}` act jointly measurably on $`X` and on $`Y`, preserving probability measures $`\mu`
+and $`\nu`, and let $`\mathbb{R}` act on $`X \times Y` diagonally,
+$`t +_v (x, y) = (t +_v x, t +_v y)`. If the action on $`X` is weakly mixing and the action on $`Y`
+is ergodic, then the diagonal action is ergodic for $`\mu \times \nu`
+({forward}`MeasureTheory.Measure.IsWeaklyMixing.ergodicVAdd_prod`).
 
-The proof goes through the Koopman groups `U_t f = f ∘ (t +ᵥ ·)` on complex `L²`, and uses that
-an action preserving a finite measure is ergodic exactly when the only Koopman-fixed vectors are
-the almost everywhere constant functions (`TauCeti.ergodicVAdd_of_forall_koopmanGroup_eq`).
+The proof goes through the Koopman groups $`U_t f = f \circ (t +_v \cdot)` on complex $`L^2`, and
+uses that an action preserving a finite measure is ergodic exactly when the only Koopman-fixed
+vectors are the almost everywhere constant functions
+({name}`TauCeti.ergodicVAdd_of_forall_koopmanGroup_eq`).
 
-* For indicators of rectangles `F₁ = 1_{C × D}`, `F₂ = 1_{A × B}`, the correlation
-  `⟪F₁, U_t F₂⟫` is the product `c₁(t) c₂(t)` of `c₁(t) = μ((t +ᵥ ·)⁻¹' A ∩ C)` and
-  `c₂(t) = ν((t +ᵥ ·)⁻¹' B ∩ D)`. Weak mixing gives `T⁻¹ ∫₀ᵀ |c₁(t) - μ(A) μ(C)| dt → 0`, and
-  ergodicity of `Y` gives `T⁻¹ ∫₀ᵀ c₂(t) dt → ν(B) ν(D)`
-  (`TauCeti.tendsto_average_inner_koopmanGroup_of_ergodicVAdd`). As `0 ≤ c₂ ≤ 1`, the averaged
-  correlation tends to `μ(A) μ(C) ν(B) ν(D) = ⟪F₁, 1⟫ ⟪1, F₂⟫`
-  (`TauCeti.tendsto_average_mul_of_tendsto_average_abs_sub`).
-* So the mean ergodic limit `P F₂` of the averages of `U_t F₂` has the same inner products with
-  rectangle indicators as `⟪1, F₂⟫ 1`. Indicators of rectangles are total in `L²(μ.prod ν)`
-  (`MeasureTheory.Lp.eq_zero_of_forall_inner_indicatorConstLp_prod`), so `P F₂ = ⟪1, F₂⟫ 1`. For a
-  vector `F` fixed by the Koopman group, `⟪F, F₂⟫ = ⟪F, U_t F₂⟫` for every `t`, hence
-  `⟪F, F₂⟫ = ⟪F, P F₂⟫ = ⟪F, 1⟫ ⟪1, F₂⟫`, and the totality of rectangle indicators again shows
-  `F = ⟪1, F⟫ 1`.
+* For indicators of rectangles $`F_1 = 1_{C \times D}`, $`F_2 = 1_{A \times B}`, the correlation
+  $`\langle F_1, U_t F_2 \rangle` is the product $`c_1(t) c_2(t)` of
+  $`c_1(t) = \mu((t +_v \cdot)^{-1}(A) \cap C)` and $`c_2(t) = \nu((t +_v \cdot)^{-1}(B) \cap D)`.
+  Weak mixing gives $`T^{-1} \int_0^T |c_1(t) - \mu(A) \mu(C)| \, dt \to 0`, and ergodicity of $`Y`
+  gives $`T^{-1} \int_0^T c_2(t) \, dt \to \nu(B) \nu(D)`
+  ({name}`TauCeti.tendsto_average_inner_koopmanGroup_of_ergodicVAdd`). As $`0 \le c_2 \le 1`, the
+  averaged correlation tends to
+  $`\mu(A) \mu(C) \nu(B) \nu(D) = \langle F_1, 1 \rangle \langle 1, F_2 \rangle`
+  ({name}`TauCeti.tendsto_average_mul_of_tendsto_average_abs_sub`).
+* So the mean ergodic limit $`P F_2` of the averages of $`U_t F_2` has the same inner products with
+  rectangle indicators as $`\langle 1, F_2 \rangle 1`. Indicators of rectangles are total in
+  $`L^2(\mu \times \nu)` ({name}`MeasureTheory.Lp.eq_zero_of_forall_inner_indicatorConstLp_prod`),
+  so $`P F_2 = \langle 1, F_2 \rangle 1`. For a vector $`F` fixed by the Koopman group,
+  $`\langle F, F_2 \rangle = \langle F, U_t F_2 \rangle` for every $`t`, hence
+  $`\langle F, F_2 \rangle = \langle F, P F_2 \rangle = \langle F, 1 \rangle \langle 1, F_2 \rangle`,
+  and the totality of rectangle indicators again shows $`F = \langle 1, F \rangle 1`.
 
 ## Main results
 
-* `MeasureTheory.Measure.IsWeaklyMixing.ergodicVAdd_prod`: the multiplier property of weak
+* {forward}`MeasureTheory.Measure.IsWeaklyMixing.ergodicVAdd_prod`: the multiplier property of weak
   mixing.
 
 ## References
 
-* M. Hochman, *Notes on ergodic theory*, 2012, Proposition 6.2.1 (for actions of `ℤ`).
+* M. Hochman, _Notes on ergodic theory_, 2012, Proposition 6.2.1 (for actions of $`\mathbb{Z}`).
 -/
 
 public section
@@ -62,7 +70,7 @@ namespace MeasureTheory.Measure
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] [AddAction ℝ X] [AddAction ℝ Y]
   [MeasurableVAdd₂ ℝ X] [MeasurableVAdd₂ ℝ Y] {μ : Measure X} {ν : Measure Y}
 
-/-- The indicator of a measurable rectangle in complex `L²(μ.prod ν)`. -/
+/-- The indicator of a measurable rectangle in complex $`L^2(\mu \times \nu)`. -/
 private abbrev rectL2 [IsFiniteMeasure μ] [IsFiniteMeasure ν] {A : Set X} {B : Set Y}
     (hA : MeasurableSet A) (hB : MeasurableSet B) : Lp ℂ 2 (μ.prod ν) :=
   indicatorConstLp 2 (hA.prod hB) (measure_ne_top _ _) 1
@@ -88,8 +96,8 @@ private theorem inner_rectL2_koopmanGroup [IsProbabilityMeasure μ] [IsProbabili
     (measure_ne_top _ _) (measure_ne_top _ _) t, hpre,
     prod_inter_prod, measureReal_prod_prod]
 
-/-- The averaged Koopman correlations of two rectangles, for `X` weakly mixing and `Y` ergodic,
-tend to `μ(A) μ(C) ν(B) ν(D)`. -/
+/-- The averaged Koopman correlations of two rectangles, for {lean}`X` weakly mixing and {lean}`Y`
+ergodic, tend to $`\mu(A) \mu(C) \nu(B) \nu(D)`. -/
 private theorem tendsto_average_inner_rectL2 [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     [VAddInvariantMeasure ℝ X μ] [ErgodicVAdd ℝ Y ν] (hμ : IsWeaklyMixing μ) {A C : Set X}
     {B D : Set Y} (hA : MeasurableSet A) (hB : MeasurableSet B) (hC : MeasurableSet C)
@@ -121,8 +129,8 @@ private theorem tendsto_average_inner_rectL2 [IsProbabilityMeasure μ] [IsProbab
   refine ((Complex.continuous_ofReal.tendsto _).comp hlim).congr fun T => ?_
   simp
 
-/-- For `X` weakly mixing and `Y` ergodic, the averaged Koopman correlations of any `F` with a
-rectangle `G` tend to `(∫ G) conj (∫ F)`. -/
+/-- For {lean}`X` weakly mixing and {lean}`Y` ergodic, the averaged Koopman correlations of any
+{lean}`F` with a rectangle $`G` tend to $`\left(\int G\right) \overline{\left(\int F\right)}`. -/
 private theorem tendsto_average_inner_koopmanGroup_rectL2 [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] [VAddInvariantMeasure ℝ X μ] [ErgodicVAdd ℝ Y ν]
     (hμ : IsWeaklyMixing μ) {A : Set X} {B : Set Y} (hA : MeasurableSet A)
@@ -149,9 +157,10 @@ private theorem tendsto_average_inner_koopmanGroup_rectL2 [IsProbabilityMeasure 
   push_cast
   ring
 
-/-- **The multiplier property of weak mixing.** Let `ℝ` act jointly measurably on `X` and on `Y`,
-preserving probability measures `μ` and `ν`. If the action on `X` is weakly mixing and the action
-on `Y` is ergodic, then the diagonal action on `X × Y` is ergodic for `μ.prod ν`. -/
+/-- *The multiplier property of weak mixing.* Let $`\mathbb{R}` act jointly measurably on {lean}`X`
+and on {lean}`Y`, preserving probability measures {lean}`μ` and {lean}`ν`. If the action on
+{lean}`X` is weakly mixing and the action on {lean}`Y` is ergodic, then the diagonal action on
+$`X \times Y` is ergodic for {lean}`μ.prod ν`. -/
 theorem IsWeaklyMixing.ergodicVAdd_prod [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     [VAddInvariantMeasure ℝ X μ] [ErgodicVAdd ℝ Y ν] (hμ : IsWeaklyMixing μ) :
     ErgodicVAdd ℝ (X × Y) (μ.prod ν) := by

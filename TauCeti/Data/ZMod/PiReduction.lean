@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinatewise reduction modulo `k`
+# Coordinatewise reduction modulo $`k`
 
-The reduction `ℤ ^ ι → (ℤ / k) ^ ι` of every coordinate modulo `k`, as a homomorphism of
-additive groups. It is surjective, and its kernel consists of the multiples of `k`.
+The reduction $`\mathbb{Z}^{\iota} \to (\mathbb{Z} / k)^{\iota}` of every coordinate modulo $`k`, as
+a homomorphism of additive groups. It is surjective, and its kernel consists of the multiples of
+$`k`.
 
 ## Main definitions
 
-* `TauCeti.ZMod.piReduction ι k`: the coordinatewise reduction `ℤ ^ ι → (ℤ / k) ^ ι`.
+* {forward_lean}`TauCeti.ZMod.piReduction ι k`: the coordinatewise reduction
+  $`\mathbb{Z}^{\iota} \to (\mathbb{Z} / k)^{\iota}`.
 
 ## Main results
 
-* `TauCeti.ZMod.piReduction_surjective`: the reduction is surjective.
-* `TauCeti.ZMod.mem_ker_piReduction_iff`: its kernel consists of the multiples of `k`.
+* {forward}`TauCeti.ZMod.piReduction_surjective`: the reduction is surjective.
+* {forward}`TauCeti.ZMod.mem_ker_piReduction_iff`: its kernel consists of the multiples of $`k`.
 -/
 
 public section
@@ -31,21 +36,22 @@ namespace ZMod
 
 variable (ι : Type*) (k : ℕ)
 
-/-- The coordinatewise reduction `ℤ ^ ι → (ℤ / k) ^ ι`. -/
+/-- The coordinatewise reduction $`\mathbb{Z}^{\iota} \to (\mathbb{Z} / k)^{\iota}`. -/
 def piReduction : (ι → ℤ) →+ (ι → ZMod k) :=
   (Int.castAddHom (ZMod k)).compLeft ι
 
-/-- The reduction `ℤ ^ ι → (ℤ / k) ^ ι` reduces each coordinate modulo `k`. -/
+/-- The reduction $`\mathbb{Z}^{\iota} \to (\mathbb{Z} / k)^{\iota}` reduces each coordinate modulo
+{lean}`k`. -/
 @[simp]
 theorem piReduction_apply (x : ι → ℤ) (i : ι) : piReduction ι k x i = (x i : ZMod k) :=
   (rfl)
 
-/-- The reduction `ℤ ^ ι → (ℤ / k) ^ ι` is surjective. -/
+/-- The reduction $`\mathbb{Z}^{\iota} \to (\mathbb{Z} / k)^{\iota}` is surjective. -/
 theorem piReduction_surjective : Function.Surjective (piReduction ι k) :=
   Function.Surjective.piMap fun _ ↦ _root_.ZMod.intCast_surjective
 
-/-- The kernel of the reduction `ℤ ^ ι → (ℤ / k) ^ ι` consists exactly of the multiples
-of `k`. -/
+/-- The kernel of the reduction $`\mathbb{Z}^{\iota} \to (\mathbb{Z} / k)^{\iota}` consists exactly
+of the multiples of {lean}`k`. -/
 theorem mem_ker_piReduction_iff (x : ι → ℤ) :
     x ∈ (piReduction ι k).ker ↔ ∃ y : ι → ℤ, x = (k : ℤ) • y := by
   rw [AddMonoidHom.mem_ker, funext_iff]

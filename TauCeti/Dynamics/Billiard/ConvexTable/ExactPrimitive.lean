@@ -9,21 +9,27 @@ public import TauCeti.Dynamics.Billiard.ConvexTable.Exactness
 public import TauCeti.Dynamics.Billiard.ConvexTable.Smooth
 public import TauCeti.Dynamics.TwistMap.Exact.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The billiard lift of a convex table is exact
 
-Let `γ` be a convex table of class `C^k`, `k ≥ 2`, of perimeter `ℓ`, with billiard lift
-`F(s, δ) = (s₁, δ₁)` (`TauCeti.ConvexTable.billiardLift`) and chord length
-`L(s, s₁) = |γ(s₁) − γ(s)|` (`TauCeti.ConvexTable.chordLength`). Along the graph of the lift
-`dL = cos δ₁ ds₁ − cos δ ds` (`TauCeti.ConvexTable.hasFDerivAt_chordLength_billiardLift`). In the
-language of exact maps of an open strip (`TauCeti.IsExactForPrimitive`) this says:
+Let $`\gamma` be a convex table of class $`C^k`, $`k \ge 2`, of perimeter $`\mathcal{l}`, with
+billiard lift $`F(s, \delta) = (s_1, \delta_1)` ({name}`TauCeti.ConvexTable.billiardLift`) and chord
+length $`L(s, s_1) = |\gamma(s_1) - \gamma(s)|` ({name}`TauCeti.ConvexTable.chordLength`). Along the
+graph of the lift $`dL = \cos \delta_1 \, ds_1 - \cos \delta \, ds`
+({name}`TauCeti.ConvexTable.hasFDerivAt_chordLength_billiardLift`). In the language of exact maps of
+an open strip ({name}`TauCeti.IsExactForPrimitive`) this says:
 
-* `TauCeti.ConvexTable.isExactForPrimitive_billiardLift`: in the coordinates `(s, δ)` the lift is
-  exact for the primitive `λ = −cos δ ds` of the area form `ω = −dλ = sin δ ds ∧ dδ`, that is
-  `F*λ − λ = dS` for some `ℓ`-periodic `C¹` function `S`;
-* `TauCeti.ConvexTable.isExactForPrimitive_billiardLift_negCos`: in the coordinates `(s, y)`,
-  `y = −cos δ`, the lift is exact for `λ = y ds`, the convention of exact symplectic twist maps.
+* {forward}`TauCeti.ConvexTable.isExactForPrimitive_billiardLift`: in the coordinates $`(s, \delta)`
+  the lift is exact for the primitive $`\lambda = -\cos \delta \, ds` of the area form
+  $`\omega = -d\lambda = \sin \delta \, ds \wedge d\delta`, that is $`F^*\lambda - \lambda = dS` for
+  some $`\mathcal{l}`-periodic $`C^1` function $`S`;
+* {forward}`TauCeti.ConvexTable.isExactForPrimitive_billiardLift_negCos`: in the coordinates
+  $`(s, y)`, $`y = -\cos \delta`, the lift is exact for $`\lambda = y \, ds`, the convention of
+  exact symplectic twist maps.
 
 Together with the monotone twist condition, exactness is the input for treating the billiard lift
 as an exact area-preserving twist map of the strip.
@@ -48,9 +54,10 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- **The billiard lift is exact in the coordinates `(s, δ)`.** If the table is `C²`, the lift
-is exact on the strip `ℝ × (0, π)` for the primitive `λ = −cos δ ds`: `F*λ − λ = dS` for some
-`ℓ`-periodic `C¹` function `S`. -/
+/-- *The billiard lift is exact in the coordinates $`(s, \delta)`.* If the table is $`C^2`, the lift
+is exact on the strip $`\mathbb{R} \times (0, \pi)` for the primitive
+$`\lambda = -\cos \delta \, ds`: $`F^*\lambda - \lambda = dS` for some {lean}`ℓ`-periodic $`C^1`
+function $`S`. -/
 theorem isExactForPrimitive_billiardLift (hk : 2 ≤ k) :
     IsExactForPrimitive ℓ (Ioo 0 Real.pi) T.billiardLift fun p => -Real.cos p.2 := by
   set Q : ℝ × ℝ → ℝ × ℝ := fun p => (p.1, (T.billiardLift p).1)
@@ -83,10 +90,11 @@ theorem isExactForPrimitive_billiardLift (hk : 2 ≤ k) :
     sub_neg_eq_add]
   ring
 
-/-- **The billiard lift is exact in the coordinates `(s, y)`, `y = −cos δ`.** If the table is
-`C²`, the lift read through `(s, δ) ↦ (s, −cos δ)`, that is
-`(s, y) ↦ (s₁, −cos δ₁)` with `(s₁, δ₁) = F(s, arccos(−y))`, is exact on the strip `ℝ × (−1, 1)`
-for the primitive `λ = y ds`: `F*(y ds) − y ds = dS` for some `ℓ`-periodic `C¹` function `S`. -/
+/-- *The billiard lift is exact in the coordinates $`(s, y)`, $`y = -\cos \delta`.* If the table is
+$`C^2`, the lift read through $`(s, \delta) \mapsto (s, -\cos \delta)`, that is
+$`(s, y) \mapsto (s_1, -\cos \delta_1)` with $`(s_1, \delta_1) = F(s, \operatorname{arccos}(-y))`,
+is exact on the strip $`\mathbb{R} \times (-1, 1)` for the primitive $`\lambda = y \, ds`:
+$`F^*(y \, ds) - y \, ds = dS` for some {lean}`ℓ`-periodic $`C^1` function $`S`. -/
 theorem isExactForPrimitive_billiardLift_negCos (hk : 2 ≤ k) :
     IsExactForPrimitive ℓ (Ioo (-1) 1)
       ((fun p : ℝ × ℝ => (p.1, -Real.cos p.2)) ∘ T.billiardLift ∘

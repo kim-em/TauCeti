@@ -10,6 +10,8 @@ import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.FinitePartition
 import TauCeti.InformationTheory.PartitionEntropy.Mismatch
 
+set_option doc.verso true
+
 /-!
 # Approximating finite-label entropy rates
 
@@ -45,7 +47,7 @@ theorem partitionEntropyRate_le_of_tendsto_measure_ne {X κ : Type*} [Measurable
         (conditionalPartitionEntropy_le_countablePartitionEntropy_mismatchLabel ha (hb n)))
 
 /-- A reciprocal-natural error bound gives the vanishing disagreement required for
-`partitionEntropyRate_le_of_tendsto_measure_ne`. -/
+{name}`partitionEntropyRate_le_of_tendsto_measure_ne`. -/
 theorem partitionEntropyRate_le_of_measure_ne_le_inv_nat {X κ : Type*} [MeasurableSpace X]
     {μ : Measure X} [IsProbabilityMeasure μ] [Finite κ] [MeasurableSpace κ]
     [MeasurableSingletonClass κ] {T : X → X} (hT : MeasurePreserving T μ μ)

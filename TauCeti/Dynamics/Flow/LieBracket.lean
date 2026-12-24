@@ -8,34 +8,41 @@ module
 public import TauCeti.Dynamics.Flow.Variational
 public import Mathlib.Analysis.Calculus.VectorField
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie brackets and commuting flows on Banach spaces
 
-For a globally Lipschitz `C¹` vector field `v`, differentiating the pullback of a differentiable
-field `w` along its flow gives the pullback of `[v, w]`. Consequently, `[v, w] = 0` if and only if
-every time map of the flow of `v` preserves `w`. If `w` is also globally Lipschitz, this is
+For a globally Lipschitz $`C^1` vector field $`v`, differentiating the pullback of a differentiable
+field $`w` along its flow gives the pullback of $`[v, w]`. Consequently, $`[v, w] = 0` if and only
+if every time map of the flow of $`v` preserves $`w`. If $`w` is also globally Lipschitz, this is
 equivalent to commutation of the two flows.
 
-Both consequences are local along orbits. If `[v, w]` vanishes along the orbit segment
-`{Φ_σ x | σ ∈ [[0, t]]}` of the flow `Φ` of `v`, then the pullback of `w` by `Φ_t` agrees with
-`w` at `x` (`TauCeti.pullback_flowOfLipschitz_apply_eq_of_forall_lieBracket_eq_zero`), that is,
-`dΦ_t` sends `w x` to `w (Φ_t x)`
-(`TauCeti.fderiv_flowOfLipschitz_apply_of_forall_lieBracket_eq_zero`). If `[v, w]` vanishes at the
-points `Φ_σ (Ψ_τ x)` with `σ ∈ [[0, s]]` and `τ ∈ [[0, t]]`, where `Ψ` is the flow of `w`, then
-`Φ_s (Ψ_t x) = Ψ_t (Φ_s x)` (`TauCeti.flowOfLipschitz_comm_of_forall_lieBracket_eq_zero`). So if
-`[v, w]` vanishes near a point `a`, the flows commute for short times near `a`
-(`TauCeti.eventually_flowOfLipschitz_comm_of_lieBracket_eventuallyEq_zero`). This is what the
-straightening of commuting vector fields needs after cutting them off to globally Lipschitz fields.
+Both consequences are local along orbits. If $`[v, w]` vanishes along the orbit segment
+$`\{\Phi_\sigma(x) \mid \sigma \in [[0, t]]\}` of the flow $`\Phi` of $`v`, then the pullback of
+$`w` by $`\Phi_t` agrees with $`w` at $`x`
+({forward}`TauCeti.pullback_flowOfLipschitz_apply_eq_of_forall_lieBracket_eq_zero`), that is,
+$`d\Phi_t` sends $`w(x)` to $`w(\Phi_t(x))`
+({forward}`TauCeti.fderiv_flowOfLipschitz_apply_of_forall_lieBracket_eq_zero`). If $`[v, w]`
+vanishes at the points $`\Phi_\sigma(\Psi_\tau(x))` with $`\sigma \in [[0, s]]` and
+$`\tau \in [[0, t]]`, where $`\Psi` is the flow of $`w`, then
+$`\Phi_s(\Psi_t(x)) = \Psi_t(\Phi_s(x))`
+({forward}`TauCeti.flowOfLipschitz_comm_of_forall_lieBracket_eq_zero`). So if $`[v, w]` vanishes
+near a point $`a`, the flows commute for short times near $`a`
+({forward}`TauCeti.eventually_flowOfLipschitz_comm_of_lieBracket_eventuallyEq_zero`). This is what
+the straightening of commuting vector fields needs after cutting them off to globally Lipschitz
+fields.
 
-These statements use the existing `flowOfLipschitz`, not a separate choice of solutions.
-The variational equation gives the derivative of the spatial Jacobian; differentiation of its
-inverse then gives the bracket, with the convention `[v, w] = Dw(v) - Dv(w)`.
-No finite-dimensionality or second derivative of either field is needed.
+These statements use the existing {name}`TauCeti.flowOfLipschitz`, not a separate choice of
+solutions. The variational equation gives the derivative of the spatial Jacobian; differentiation of
+its inverse then gives the bracket, with the convention $`[v, w] = Dw(v) - Dv(w)`. No
+finite-dimensionality or second derivative of either field is needed.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012,
   Theorems 9.38 and 9.44 (the same flow argument, here on a Banach space).
 -/
 
@@ -67,9 +74,11 @@ theorem hasDerivAt_pullback_flowOfLipschitz (x : E) (t : ℝ)
   simpa only [pullback, lieBracket, ContinuousLinearMap.comp_apply, Function.comp_apply,
     hi.self_apply_inverse, map_sub] using h
 
-/-- **Local preservation of a field with vanishing bracket.** If `[v, w]` vanishes along the
-orbit segment `{Φ_σ x | σ ∈ [[0, t]]}` of the flow `Φ` of `v`, and `w` is differentiable there,
-then the pullback of `w` by the time-`t` map agrees with `w` at `x`. -/
+/-- *Local preservation of a field with vanishing bracket.* If $`[v, w]` vanishes along the orbit
+segment $`\{\Phi_\sigma(x) \mid \sigma \in [[0, t]]\}` of the flow $`\Phi` of {lean}`v`, and
+{lean}`w` is differentiable there, then the pullback of {lean}`w` by the time-{lean}`t` map agrees
+with {lean}`w` at {lean}`x`.
+-/
 theorem pullback_flowOfLipschitz_apply_eq_of_forall_lieBracket_eq_zero {t : ℝ} {x : E}
     (hw : ∀ σ ∈ Set.uIcc 0 t, DifferentiableAt ℝ w (flowOfLipschitz v hv σ x))
     (hvw : ∀ σ ∈ Set.uIcc 0 t, lieBracket ℝ v w (flowOfLipschitz v hv σ x) = 0) :
@@ -93,7 +102,8 @@ theorem pullback_flowOfLipschitz_eq_of_lieBracket_eq_zero (hw : Differentiable �
   funext fun _ ↦ pullback_flowOfLipschitz_apply_eq_of_forall_lieBracket_eq_zero hv hvs
     (fun _ _ ↦ hw _) fun _ _ ↦ congrFun hvw _
 
-/-- A differentiable field has zero bracket with `v` exactly when the flow of `v` preserves it. -/
+/-- A differentiable field has zero bracket with {lean}`v` exactly when the flow of {lean}`v`
+preserves it. -/
 theorem lieBracket_eq_zero_iff_pullback_flowOfLipschitz_eq (hw : Differentiable ℝ w) :
     lieBracket ℝ v w = 0 ↔ ∀ t, pullback ℝ (flowOfLipschitz v hv t) w = w := by
   refine ⟨fun h t ↦ pullback_flowOfLipschitz_eq_of_lieBracket_eq_zero hv hvs hw h t, ?_⟩
@@ -107,9 +117,10 @@ theorem lieBracket_eq_zero_iff_pullback_flowOfLipschitz_eq (hw : Differentiable 
   simpa only [Flow.map_zero, pullback, fderiv_id, ContinuousLinearMap.inverse_id,
     ContinuousLinearMap.id_apply, id_eq, Pi.zero_apply] using hd.unique hc
 
-/-- **Local preservation of a field with vanishing bracket.** If `[v, w]` vanishes along the
-orbit segment `{Φ_σ x | σ ∈ [[0, t]]}` of the flow `Φ` of `v`, and `w` is differentiable there,
-then the differential of the time-`t` map sends `w x` to `w (Φ_t x)`. -/
+/-- *Local preservation of a field with vanishing bracket.* If $`[v, w]` vanishes along the orbit
+segment $`\{\Phi_\sigma(x) \mid \sigma \in [[0, t]]\}` of the flow $`\Phi` of {lean}`v`, and
+{lean}`w` is differentiable there, then the differential of the time-{lean}`t` map sends {lean}`w x`
+to $`w(\Phi_t(x))`. -/
 theorem fderiv_flowOfLipschitz_apply_of_forall_lieBracket_eq_zero {t : ℝ} {x : E}
     (hw : ∀ σ ∈ Set.uIcc 0 t, DifferentiableAt ℝ w (flowOfLipschitz v hv σ x))
     (hvw : ∀ σ ∈ Set.uIcc 0 t, lieBracket ℝ v w (flowOfLipschitz v hv σ x) = 0) :
@@ -119,17 +130,17 @@ theorem fderiv_flowOfLipschitz_apply_of_forall_lieBracket_eq_zero {t : ℝ} {x :
   rw [← pullback_flowOfLipschitz_apply_eq_of_forall_lieBracket_eq_zero hv hvs hw hvw, pullback,
     hi.self_apply_inverse]
 
-/-- If the bracket vanishes, the differential of each time map carries `w` to `w`. -/
+/-- If the bracket vanishes, the differential of each time map carries {lean}`w` to {lean}`w`. -/
 theorem fderiv_flowOfLipschitz_apply_of_lieBracket_eq_zero (hw : Differentiable ℝ w)
     (hvw : lieBracket ℝ v w = 0) (t : ℝ) (x : E) :
     fderiv ℝ (flowOfLipschitz v hv t) x (w x) = w (flowOfLipschitz v hv t x) :=
   fderiv_flowOfLipschitz_apply_of_forall_lieBracket_eq_zero hv hvs (fun _ _ ↦ hw _)
     fun _ _ ↦ congrFun hvw _
 
-/-- **Local commutation of flows with vanishing bracket.** Let `Φ` and `Ψ` be the flows of `v`
-and of a globally Lipschitz field `w`. If `[v, w]` vanishes at every point
-`Φ_σ (Ψ_τ x)` with `σ ∈ [[0, s]]` and `τ ∈ [[0, t]]`, and `w` is differentiable at these points,
-then `Φ_s (Ψ_t x) = Ψ_t (Φ_s x)`. -/
+/-- *Local commutation of flows with vanishing bracket.* Let $`\Phi` and $`\Psi` be the flows of
+{lean}`v` and of a globally Lipschitz field {lean}`w`. If $`[v, w]` vanishes at every point
+$`\Phi_\sigma(\Psi_\tau(x))` with $`\sigma \in [[0, s]]` and $`\tau \in [[0, t]]`, and {lean}`w` is
+differentiable at these points, then $`\Phi_s(\Psi_t(x)) = \Psi_t(\Phi_s(x))`. -/
 theorem flowOfLipschitz_comm_of_forall_lieBracket_eq_zero (hw : LipschitzWith L w) {s t : ℝ}
     {x : E}
     (hwd : ∀ σ ∈ Set.uIcc 0 s, ∀ τ ∈ Set.uIcc 0 t,
@@ -148,10 +159,10 @@ theorem flowOfLipschitz_comm_of_forall_lieBracket_eq_zero (hw : LipschitzWith L 
     exact h.hasDerivWithinAt
   simpa only [Flow.map_zero_apply] using eq_flowOfLipschitz_of_isIntegralCurveOn hw hγ le_rfl
 
-/-- **Short-time commutation of flows with bracket vanishing near a point.** Let `Φ` and `Ψ` be
-the flows of `v` and of a globally Lipschitz field `w`. If `w` is differentiable and `[v, w]`
-vanishes on a neighbourhood of `a`, then `Φ_s (Ψ_t y) = Ψ_t (Φ_s y)` for all `(s, t, y)` near
-`(0, 0, a)`. -/
+/-- *Short-time commutation of flows with bracket vanishing near a point.* Let $`\Phi` and $`\Psi`
+be the flows of {lean}`v` and of a globally Lipschitz field {lean}`w`. If {lean}`w` is
+differentiable and $`[v, w]` vanishes on a neighbourhood of {lean}`a`, then
+$`\Phi_s(\Psi_t(y)) = \Psi_t(\Phi_s(y))` for all $`(s, t, y)` near $`(0, 0, a)`. -/
 theorem eventually_flowOfLipschitz_comm_of_lieBracket_eventuallyEq_zero (hw : LipschitzWith L w)
     {a : E} (hwd : ∀ᶠ y in 𝓝 a, DifferentiableAt ℝ w y) (hvw : lieBracket ℝ v w =ᶠ[𝓝 a] 0) :
     ∀ᶠ q : ℝ × ℝ × E in 𝓝 (0, 0, a),
@@ -189,7 +200,7 @@ theorem eventually_flowOfLipschitz_comm_of_lieBracket_eventuallyEq_zero (hw : Li
   exact max_le_max hσ' (max_le_max hτ' le_rfl)
 
 /-- Globally Lipschitz fields with zero bracket have commuting flows. Only the first field must
-be `C¹`; differentiability of the second suffices. -/
+be $`C^1`; differentiability of the second suffices. -/
 theorem flowOfLipschitz_comm_of_lieBracket_eq_zero (hw : LipschitzWith L w)
     (hwd : Differentiable ℝ w) (hvw : lieBracket ℝ v w = 0) (s t : ℝ) (x : E) :
     flowOfLipschitz v hv s (flowOfLipschitz w hw t x) =

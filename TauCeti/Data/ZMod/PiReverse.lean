@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing a list-indexed product of cyclic groups
 
-For a list `l : List ℕ`, the product `∏ᵢ ZMod lᵢ` of the cyclic rings over the positions of `l`
-is written `(i : Fin l.length) → ZMod l[i]`, as in `TauCeti.AddCommGroup.invariantFactors`.
-Listing the factors in the opposite order gives an isomorphic ring: position `j` of the reversed
-list `l.reverse` is position `l.length - 1 - j` of `l`.
+For a list $`l` of type {lean}`List ℕ`, the product $`\prod_i \operatorname{ZMod}(l_i)` of the
+cyclic rings over the positions of $`l` is written
+{forward_lean}`fun l : List ℕ => (i : Fin l.length) → ZMod l[i]`, as in
+{name (scope := "TauCeti.GroupTheory.FiniteAbelian.InvariantFactors")}`TauCeti.AddCommGroup.invariantFactors`.
+Listing the factors in the opposite order gives an isomorphic ring: position $`j` of the reversed
+list {name}`List.reverse` of $`l` is position $`\operatorname{length}(l) - 1 - j` of $`l`.
 
 ## Main definitions
 
-* `TauCeti.ZMod.piReverseRingEquiv l`: the ring isomorphism between the products over `l` and
-  over `l.reverse` that reindexes the factors.
+* {forward_lean}`TauCeti.ZMod.piReverseRingEquiv l`: the ring isomorphism between the products over
+  $`l` and over {name}`List.reverse` of $`l` that reindexes the factors.
 
 ## Main results
 
-* `TauCeti.ZMod.val_piReverseRingEquiv_apply`: the coordinate `j` of the image of `x` has the
-  canonical representative of the coordinate `l.length - 1 - j` of `x`.
+* {forward}`TauCeti.ZMod.val_piReverseRingEquiv_apply`: the coordinate $`j` of the image of $`x` has
+  the canonical representative of the coordinate $`\operatorname{length}(l) - 1 - j` of $`x`.
 -/
 
 public section
@@ -34,9 +39,11 @@ namespace ZMod
 
 variable (l : List ℕ)
 
-/-- The ring isomorphism `∏ ZMod lᵢ ≃+* ∏ ZMod (l.reverse)ⱼ` between the products of the cyclic
-rings over the positions of a list `l` and over the positions of its reverse: coordinate `j` of
-the image is coordinate `l.length - 1 - j` of the argument. -/
+/-- The ring isomorphism
+$`\prod_i \operatorname{ZMod}(l_i) \simeq_{+*} \prod_j \operatorname{ZMod}(\operatorname{reverse}(l)_j)`
+between the products of the cyclic rings over the positions of a list {lean}`l` and over the
+positions of its reverse: coordinate $`j` of the image is coordinate
+$`\operatorname{length}(l) - 1 - j` of the argument. -/
 def piReverseRingEquiv :
     ((i : Fin l.length) → _root_.ZMod l[i]) ≃+*
       ((j : Fin l.reverse.length) → _root_.ZMod l.reverse[j]) :=
@@ -52,8 +59,8 @@ def piReverseRingEquiv :
 
 variable {l}
 
-/-- Coordinate `j` of the image of `x` under `TauCeti.ZMod.piReverseRingEquiv` has the canonical
-representative of coordinate `l.length - 1 - j` of `x`. -/
+/-- Coordinate {lean}`j` of the image of {lean}`x` under {name}`TauCeti.ZMod.piReverseRingEquiv` has
+the canonical representative of coordinate {lean}`l.length - 1 - j` of {lean}`x`. -/
 @[simp]
 theorem val_piReverseRingEquiv_apply (x : (i : Fin l.length) → _root_.ZMod l[i])
     (j : Fin l.reverse.length) :

@@ -8,44 +8,51 @@ module
 public import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 public import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 public import Mathlib.Topology.Instances.AddCircle.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit of a rotation of the circle
 
-For a point `a` of the circle `AddCircle p` of period `p > 0`, the rotation `(a + ·)` moves a
-point `x` along the forward orbit `n ↦ x + n • a`, `n : ℕ`. This file records the elementary
-dichotomy for these orbits:
+For a point $`a` of the circle $`\operatorname{AddCircle}(p)` of period $`p > 0`, the rotation
+$`(a + \cdot)` moves a point $`x` along the forward orbit $`n \mapsto x + n \cdot a`,
+$`n : \mathbb{N}`. This file records the elementary dichotomy for these orbits:
 
-* if `a` has infinite additive order, every forward orbit is dense, and the rotation is minimal:
-  a nonempty closed set mapped into itself by `(a + ·)` is the whole circle;
-* if `a` has finite additive order, the orbit of `0` is finite. When `a` is the class of a
-  rational multiple `q * p` of the period, the orbit of `0` is exactly the `q.den`-torsion of the
-  circle, so it has `q.den` points; these purely algebraic counting statements,
-  `AddCircle.range_nsmul_coe_rat` and `AddCircle.ncard_range_nsmul_coe_rat`, hold for a positive
-  period in any linearly ordered field and live in `TauCeti.Algebra.AddCircle`, beside the
-  torsion API they use.
+* if $`a` has infinite additive order, every forward orbit is dense, and the rotation is minimal:
+  a nonempty closed set mapped into itself by $`(a + \cdot)` is the whole circle;
+* if $`a` has finite additive order, the orbit of $`0` is finite. When $`a` is the class of a
+  rational multiple $`q \cdot p` of the period, the orbit of $`0` is exactly the
+  $`\operatorname{den}(q)`-torsion of the circle, so it has $`\operatorname{den}(q)` points; these
+  purely algebraic counting statements,
+  {name (scope := "TauCeti.Algebra.AddCircle")}`AddCircle.range_nsmul_coe_rat` and
+  {name (scope := "TauCeti.Algebra.AddCircle")}`AddCircle.ncard_range_nsmul_coe_rat`, hold for a
+  positive period in any linearly ordered field and live in
+  {module -checked}`TauCeti.Algebra.AddCircle`, beside the torsion API they use.
 
-In the language of rhythm, a pulse of period `q * p` played against a cycle of length `p`
-resolves after `q.den` beats, while a pulse of irrational ratio to the cycle comes arbitrarily
-close to every point of the cycle.
+In the language of rhythm, a pulse of period $`q \cdot p` played against a cycle of length $`p`
+resolves after $`\operatorname{den}(q)` beats, while a pulse of irrational ratio to the cycle comes
+arbitrarily close to every point of the cycle.
 
-The dense case reduces to Mathlib's `AddCircle.denseRange_zsmul_iff` through
-`denseRange_zsmul_iff_nsmul`, which says that in a compact group the forward multiples of a
+The dense case reduces to Mathlib's {name}`AddCircle.denseRange_zsmul_iff` through
+{name}`denseRange_zsmul_iff_nsmul`, which says that in a compact group the forward multiples of a
 point are dense exactly when all of its integer multiples are.
 
 ## Main statements
 
-* `AddCircle.denseRange_nsmul_iff`: the `ℕ`-orbit of `a` is dense iff `addOrderOf a = 0`.
-* `AddCircle.denseRange_add_nsmul_iff`: the same for the forward orbit of any point.
-* `AddCircle.eq_univ_of_isClosed_of_mapsTo_add`: minimality of a rotation of infinite order.
-* `AddCircle.denseRange_nsmul_xor_finite_range`: every `ℕ`-orbit is dense or finite, and never
-  both.
-* `Irrational.exists_int_sub_nat_mul_mem_Ioo`: for irrational `α`, some positive multiple `q α`
-  lies within any `ε > 0` below an integer.
+* {forward}`AddCircle.denseRange_nsmul_iff`: the $`\mathbb{N}`-orbit of $`a` is dense iff
+  $`\operatorname{addOrderOf}(a) = 0`.
+* {forward}`AddCircle.denseRange_add_nsmul_iff`: the same for the forward orbit of any point.
+* {forward}`AddCircle.eq_univ_of_isClosed_of_mapsTo_add`: minimality of a rotation of infinite
+  order.
+* {forward}`AddCircle.denseRange_nsmul_xor_finite_range`: every $`\mathbb{N}`-orbit is dense or
+  finite, and never both.
+* {forward}`Irrational.exists_int_sub_nat_mul_mem_Ioo`: for irrational $`\alpha`, some positive
+  multiple $`q \alpha` lies within any $`\varepsilon > 0` below an integer.
 
 ## References
 
-* M. Einsiedler and T. Ward, *Ergodic Theory with a view towards Number Theory*, GTM 259,
+* M. Einsiedler and T. Ward, _Ergodic Theory with a view towards Number Theory_, GTM 259,
   §1.1 (circle rotations and minimality of irrational rotations).
 -/
 
@@ -60,20 +67,20 @@ section Real
 
 variable {p : ℝ} [Fact (0 < p)] {a : AddCircle p}
 
-/-- The `ℕ`-orbit of a point of the circle is dense exactly when the point has infinite additive
-order. This is the forward-orbit form of `AddCircle.denseRange_zsmul_iff`. -/
+/-- The $`\mathbb{N}`-orbit of a point of the circle is dense exactly when the point has infinite
+additive order. This is the forward-orbit form of {name}`AddCircle.denseRange_zsmul_iff`. -/
 theorem denseRange_nsmul_iff : DenseRange (· • a : ℕ → AddCircle p) ↔ addOrderOf a = 0 :=
   denseRange_zsmul_iff_nsmul.symm.trans denseRange_zsmul_iff
 
-/-- The `ℕ`-orbit of the class of a real number `x` is dense in the circle of period `p` exactly
-when `x / p` is irrational. This is the forward-orbit form of
-`AddCircle.denseRange_zsmul_coe_iff`. -/
+/-- The $`\mathbb{N}`-orbit of the class of a real number {lean}`x` is dense in the circle of period
+{lean}`p` exactly when $`x / p` is irrational. This is the forward-orbit form of
+{name}`AddCircle.denseRange_zsmul_coe_iff`. -/
 theorem denseRange_nsmul_coe_iff {x : ℝ} :
     DenseRange (· • (x : AddCircle p) : ℕ → AddCircle p) ↔ Irrational (x / p) :=
   denseRange_zsmul_iff_nsmul.symm.trans denseRange_zsmul_coe_iff
 
-/-- The forward orbit `n ↦ x + n • a` of any point `x` under the rotation by `a` is dense exactly
-when `a` has infinite additive order. -/
+/-- The forward orbit $`n \mapsto x + n \cdot a` of any point {lean}`x` under the rotation by
+{lean}`a` is dense exactly when {lean}`a` has infinite additive order. -/
 theorem denseRange_add_nsmul_iff (x : AddCircle p) :
     DenseRange (fun n : ℕ ↦ x + n • a) ↔ addOrderOf a = 0 := by
   have key (y : AddCircle p) {f : ℕ → AddCircle p} (hf : DenseRange f) :
@@ -92,8 +99,8 @@ theorem eq_univ_of_isClosed_of_mapsTo_add (ha : addOrderOf a = 0) {s : Set (AddC
   rintro _ ⟨n, rfl⟩
   simpa [add_left_iterate, add_comm] using hmaps.iterate n hx
 
-/-- The rhythmic dichotomy: the `ℕ`-orbit of a point of the circle is either dense or finite, and
-never both. It is dense for a point of infinite additive order and finite otherwise. -/
+/-- The rhythmic dichotomy: the $`\mathbb{N}`-orbit of a point of the circle is either dense or
+finite, and never both. It is dense for a point of infinite additive order and finite otherwise. -/
 theorem denseRange_nsmul_xor_finite_range (a : AddCircle p) :
     Xor (DenseRange (· • a : ℕ → AddCircle p)) (range (· • a : ℕ → AddCircle p)).Finite := by
   rw [denseRange_nsmul_iff, ← AddSubmonoid.coe_multiples, finite_multiples,
@@ -104,8 +111,8 @@ end Real
 
 end AddCircle
 
-/-- For irrational `α` and `ε > 0`, some positive multiple `q α` lies less than `ε` below an
-integer `p`: `0 < p - q α < ε`. -/
+/-- For irrational {lean}`α` and $`\varepsilon > 0`, some positive multiple $`q \alpha` lies less
+than {lean}`ε` below an integer $`p`: $`0 < p - q \alpha < \varepsilon`. -/
 theorem Irrational.exists_int_sub_nat_mul_mem_Ioo {α ε : ℝ} (hα : Irrational α) (hε : 0 < ε) :
     ∃ q : ℕ, 0 < q ∧ ∃ p : ℤ, (p : ℝ) - q * α ∈ Ioo 0 ε := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩

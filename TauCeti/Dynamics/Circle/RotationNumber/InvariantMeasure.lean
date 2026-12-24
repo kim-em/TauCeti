@@ -11,23 +11,26 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import TauCeti.Dynamics.Ergodic.MeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational rotation number and an invariant measure of full support
 
-Let `f` be a continuous strictly increasing lift of a circle homeomorphism (a
-`CircleDeg1Lift`) with translation number `p / q`, `q ≥ 1`. Then `f^q(x) = x + p` for some `x`
-(Mathlib's `CircleDeg1Lift.translationNumber_eq_rat_iff`). If moreover `f` preserves a measure
-of full support on the circle, then `f^q(x) = x + p` for every `x`: every orbit is periodic of
-type `(p, q)` (`CircleDeg1Lift.iterate_eq_add_of_measurePreserving`). The measure is given on
-the line as a locally finite measure with full support, invariant under `f` and under the
-integer translations, as the lift of a measure on the circle is.
+Let $`f` be a continuous strictly increasing lift of a circle homeomorphism (a
+{name}`CircleDeg1Lift`) with translation number $`p / q`, $`q \ge 1`. Then $`f^q(x) = x + p` for
+some $`x` (Mathlib's {name}`CircleDeg1Lift.translationNumber_eq_rat_iff`). If moreover $`f`
+preserves a measure of full support on the circle, then $`f^q(x) = x + p` for every $`x`: every
+orbit is periodic of type $`(p, q)` ({forward}`CircleDeg1Lift.iterate_eq_add_of_measurePreserving`).
+The measure is given on the line as a locally finite measure with full support, invariant under $`f`
+and under the integer translations, as the lift of a measure on the circle is.
 
-The proof: the map `h = f^q − p` is strictly increasing, preserves the measure, and has a fixed
-point, hence fixed points below and above every `x`. Such a map fixes every point between two of
-its fixed points (`MeasureTheory.MeasurePreserving.isFixedPt_of_strictMono`): if `x < h(x)`
-below a fixed point `y`, the intervals `[hⁿ(x), hⁿ⁺¹(x))` are pairwise disjoint subsets of
-`[x, y]` of equal positive measure, which contradicts the finiteness of the measure of `[x, y]`.
+The proof: the map $`h = f^q - p` is strictly increasing, preserves the measure, and has a fixed
+point, hence fixed points below and above every $`x`. Such a map fixes every point between two of
+its fixed points ({name}`MeasureTheory.MeasurePreserving.isFixedPt_of_strictMono`): if $`x < h(x)`
+below a fixed point $`y`, the intervals $`[h^n(x), h^{n+1}(x))` are pairwise disjoint subsets of
+$`[x, y]` of equal positive measure, which contradicts the finiteness of the measure of $`[x, y]`.
 
 ## References
 
@@ -43,11 +46,12 @@ namespace CircleDeg1Lift
 
 variable {μ : Measure ℝ} [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
-/-- **Rational rotation number with an invariant measure of full support.** Let `f` be a
-continuous strictly increasing `CircleDeg1Lift` with translation number `p / q`, `q ≥ 1`, and
-let `μ` be a locally finite measure on `ℝ` of full support, invariant under `f` and under the
-integer translations (the lift of an invariant measure of full support on the circle). Then
-`f^q(x) = x + p` for every `x`: every orbit is periodic of type `(p, q)`. -/
+/-- *Rational rotation number with an invariant measure of full support.* Let {lean}`f` be a
+continuous strictly increasing {name}`CircleDeg1Lift` with translation number $`p / q`, $`q \ge 1`,
+and let {lean}`μ` be a locally finite measure on $`\mathbb{R}` of full support, invariant under
+{lean}`f` and under the integer translations (the lift of an invariant measure of full support on
+the circle). Then $`f^q(x) = x + p` for every {lean}`x`: every orbit is periodic of type $`(p, q)`.
+-/
 theorem iterate_eq_add_of_measurePreserving {f : CircleDeg1Lift} (hf : StrictMono f)
     (hfc : Continuous f) {p : ℤ} {q : ℕ} (hq : 0 < q) (hτ : f.translationNumber = p / q)
     (hμ : MeasurePreserving f μ μ) (hμℤ : ∀ m : ℤ, MeasurePreserving (· + (m : ℝ)) μ μ)

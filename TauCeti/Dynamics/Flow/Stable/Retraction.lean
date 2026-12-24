@@ -11,53 +11,61 @@ public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 public import TauCeti.Dynamics.Flow.Stable
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import TauCeti.Dynamics.Flow.Lyapunov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable set of a compact set of rest points under a length bound
 
-Let `φ` be a real flow on a metric space, `g` a continuous function that is antitone along every
-orbit, and `C` a compact set on which `g` takes the constant value `b`. The **stable set** of `C`
-is the union `S = ⋃ p ∈ C, stableSet φ p` of the points whose forward orbits converge to a point
-of `C`. For a point `x ∈ S` write `ℓ x` for the limit of its orbit, `limUnder atTop (φ · x)`.
+Let $`\varphi` be a real flow on a metric space, $`g` a continuous function that is antitone along
+every orbit, and $`C` a compact set on which $`g` takes the constant value $`b`. The *stable set* of
+$`C` is the union $`S = \bigcup_{p \in C} \operatorname{stableSet}(\varphi, p)` of the points whose
+forward orbits converge to a point of $`C`. For a point $`x \in S` write $`\mathcal{l} x` for the
+limit of its orbit, $`\operatorname{limUnder}(\operatorname{atTop}, \varphi(\cdot, x))`.
 
-Suppose that near `C` the displacement of an orbit is controlled by the drop of `g`: there are a
-neighbourhood `U` of `C` and a function `Ψ` with `Ψ e → 0` as `e → 0⁺` such that
+Suppose that near $`C` the displacement of an orbit is controlled by the drop of $`g`: there are a
+neighbourhood $`U` of $`C` and a function $`\Psi` with $`\Psi e \to 0` as $`e \to 0^+` such that
 
-`dist (φ T x) x ≤ Ψ (g x - b)`
+$`\operatorname{dist}(\varphi(T, x), x) \le \Psi(g(x) - b)`
 
-whenever the orbit segment `φ t x`, `0 ≤ t ≤ T`, lies in `U` and `g (φ T x) ≥ b`. For the negative
-gradient flow of a function satisfying a Łojasiewicz inequality `‖∇g‖ ≥ c (g - b) ^ θ` on `U`
-this holds with `Ψ e = e ^ (1 - θ) / (c (1 - θ))`, by the finite-length argument
-(`TauCeti.Analysis.Calculus.Morse.Lojasiewicz.Retraction`). Under this hypothesis:
+whenever the orbit segment $`\varphi t x`, $`0 \le t \le T`, lies in $`U` and
+$`g(\varphi(T, x)) \ge b`. For the negative gradient flow of a function satisfying a Łojasiewicz
+inequality $`\|\nabla g\| \ge c (g - b)^{\theta}` on $`U` this holds with
+$`\Psi e = e^{1 - \theta} / (c (1 - \theta))`, by the finite-length argument
+({module -checked}`TauCeti.Analysis.Calculus.Morse.Lojasiewicz.Retraction`). Under this hypothesis:
 
-* **Trapping.** An orbit that starts close enough to `C`, with `g - b` small enough and `g ≥ b`
-  along it, never leaves `U`, and moves by at most `Ψ (g x - b)` in all forward time
-  (`Flow.dist_apply_le_of_infDist_lt`). The orbit cannot leave without first spending a time
-  interval in `U` over which the length bound applies. For a point of `S`, along whose orbit
-  `g ≥ b` automatically (`Flow.le_apply_of_mem_biUnion_stableSet`), this bounds the distance of
-  the tail of the orbit from its limit (`Flow.dist_limUnder_apply_le_of_infDist_lt`).
-* **Locally uniform convergence.** On `S`, the time maps `φ t` converge to `ℓ` locally
-  uniformly as `t → ∞` (`Flow.tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet`): after a
-  common time, all orbits starting near a point of `S` are trapped near the same point of `C`.
-  Hence the limit map `ℓ` is continuous on `S`
-  (`Flow.continuousOn_limUnder_biUnion_stableSet`), and on compact subsets of `S` the
-  convergence is uniform (`Flow.tendstoUniformlyOn_limUnder_of_subset_biUnion_stableSet`).
-* **Strong deformation retraction.** If the points of `C` are rest points, then `C ⊆ S`, and `S`
-  strong deformation retracts onto `C`
-  (`Flow.exists_strong_deformation_retraction_biUnion_stableSet`). The proof deforms `S` along
-  the reparametrized flow `(s, x) ↦ φ (s / (1 - s)) x` for `s < 1`, ending at `(1, x) ↦ ℓ x`.
+* *Trapping.* An orbit that starts close enough to $`C`, with $`g - b` small enough and $`g \ge b`
+  along it, never leaves $`U`, and moves by at most $`\Psi(g(x) - b)` in all forward time
+  ({forward}`Flow.dist_apply_le_of_infDist_lt`). The orbit cannot leave without first spending a
+  time interval in $`U` over which the length bound applies. For a point of $`S`, along whose orbit
+  $`g \ge b` automatically ({forward}`Flow.le_apply_of_mem_biUnion_stableSet`), this bounds the
+  distance of the tail of the orbit from its limit
+  ({forward}`Flow.dist_limUnder_apply_le_of_infDist_lt`).
+* *Locally uniform convergence.* On $`S`, the time maps $`\varphi t` converge to $`\mathcal{l}`
+  locally uniformly as $`t \to \infty`
+  ({forward}`Flow.tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet`): after a common time, all
+  orbits starting near a point of $`S` are trapped near the same point of $`C`. Hence the limit map
+  $`\mathcal{l}` is continuous on $`S` ({forward}`Flow.continuousOn_limUnder_biUnion_stableSet`),
+  and on compact subsets of $`S` the convergence is uniform
+  ({forward}`Flow.tendstoUniformlyOn_limUnder_of_subset_biUnion_stableSet`).
+* *Strong deformation retraction.* If the points of $`C` are rest points, then $`C \subseteq S`, and
+  $`S` strong deformation retracts onto $`C`
+  ({forward}`Flow.exists_strong_deformation_retraction_biUnion_stableSet`). The proof deforms $`S`
+  along the reparametrized flow $`(s, x) \mapsto \varphi (s / (1 - s)) x` for $`s < 1`, ending at
+  $`(1, x) \mapsto \mathcal{l} x`.
 
-Some such bound is needed: without it, orbits starting near `C` need not converge. A smooth
+Some such bound is needed: without it, orbits starting near $`C` need not converge. A smooth
 gradient flow can have an orbit spiralling towards a circle of critical points, with no limit at
-all. Nothing here assumes that `C` is a manifold, that the critical points are nondegenerate in
-any sense, or that the ambient space is locally compact; the compactness of `C` alone makes the
+all. Nothing here assumes that $`C` is a manifold, that the critical points are nondegenerate in
+any sense, or that the ambient space is locally compact; the compactness of $`C` alone makes the
 trapping neighbourhood uniform.
 
 ## References
 
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. 51 (2005),
   117–127, arXiv:math/0410568, proof of Theorem 1.1.
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
 -/
 
@@ -72,12 +80,13 @@ section Trapping
 variable {α : Type*} [PseudoMetricSpace α] {φ : _root_.Flow ℝ α} {g : α → ℝ} {C U : Set α}
   {b δ : ℝ} {Ψ : ℝ → ℝ}
 
-/-- **Trapping near `C` under a length bound.** Let the displacement of orbit segments in `U`
-along which `g ≥ b` be bounded by `Ψ` of the drop of `g`, and let the `δ`-thickening of `C` lie
-in `U`. If `g ≥ b` along the forward orbit of `y`, and `y` is so close to `C` that
-`infDist y C < δ` and `infDist y C + Ψ (g y - b) < δ`, then every point `φ T y`, `T ≥ 0`, of the
-forward orbit is within `Ψ (g y - b)` of `y`. In particular the forward orbit never leaves the
-`δ`-thickening of `C`. -/
+/-- *Trapping near {lean}`C` under a length bound.* Let the displacement of orbit segments in
+{lean}`U` along which $`g \ge b` be bounded by {lean}`Ψ` of the drop of {lean}`g`, and let the
+{lean}`δ`-thickening of {lean}`C` lie in {lean}`U`. If $`g \ge b` along the forward orbit of
+{lean}`y`, and {lean}`y` is so close to {lean}`C` that {lean}`infDist y C < δ` and
+{lean}`infDist y C + Ψ (g y - b) < δ`, then every point {lean}`φ T y`, $`T \ge 0`, of the forward
+orbit is within {lean}`Ψ (g y - b)` of {lean}`y`. In particular the forward orbit never leaves the
+{lean}`δ`-thickening of {lean}`C`. -/
 theorem dist_apply_le_of_infDist_lt (hC : C.Nonempty) (hδU : thickening δ C ⊆ U)
     (hlen : ∀ x T, 0 ≤ T → (∀ t ∈ Icc 0 T, φ t x ∈ U) → b ≤ g (φ T x) →
       dist (φ T x) x ≤ Ψ (g x - b))
@@ -126,8 +135,8 @@ variable {α : Type*} [MetricSpace α] {φ : _root_.Flow ℝ α} {g : α → ℝ
 include hg hanti hC hCb hU hΨ hlen
 
 omit [Nonempty α] hC hU hΨ hlen in
-/-- Along the orbit of a point of the stable set of `C`, the function `g` stays above its value
-`b` on `C`. -/
+/-- Along the orbit of a point of the stable set of {lean}`C`, the function {lean}`g` stays above
+its value {lean}`b` on {lean}`C`. -/
 theorem le_apply_of_mem_biUnion_stableSet {y : α} (hy : y ∈ ⋃ p ∈ C, φ.stableSet p) (t : ℝ) :
     b ≤ g (φ t y) := by
   obtain ⟨p, hp, hyp⟩ := mem_iUnion₂.1 hy
@@ -135,10 +144,10 @@ theorem le_apply_of_mem_biUnion_stableSet {y : α} (hy : y ∈ ⋃ p ∈ C, φ.s
     hg.continuousAt (hanti _)
 
 omit hC hU hΨ in
-/-- **Tail bound in the stable set.** Let the `δ`-thickening of `C` lie in `U`, and let `y` be a
-point of the stable set of `C` whose orbit at time `T` satisfies the closeness conditions of the
-trapping lemma `Flow.dist_apply_le_of_infDist_lt`. Then from time `T` on, the orbit of `y` stays
-within `2 Ψ (g (φ T y) - b)` of its limit. -/
+/-- *Tail bound in the stable set.* Let the {lean}`δ`-thickening of {lean}`C` lie in {lean}`U`, and
+let {lean}`y` be a point of the stable set of {lean}`C` whose orbit at time {lean}`T` satisfies the
+closeness conditions of the trapping lemma {name}`Flow.dist_apply_le_of_infDist_lt`. Then from time
+{lean}`T` on, the orbit of {lean}`y` stays within {lean}`2 * Ψ (g (φ T y) - b)` of its limit. -/
 theorem dist_limUnder_apply_le_of_infDist_lt {δ : ℝ} (hδU : thickening δ C ⊆ U) {y : α}
     (hy : y ∈ ⋃ p ∈ C, φ.stableSet p) {T : ℝ} (hT : infDist (φ T y) C < δ)
     (hTΨ : infDist (φ T y) C + Ψ (g (φ T y) - b) < δ) {t : ℝ} (ht : T ≤ t) :
@@ -159,10 +168,11 @@ theorem dist_limUnder_apply_le_of_infDist_lt {δ : ℝ} (hδU : thickening δ C 
         dist_triangle_right _ _ _
     _ ≤ 2 * Ψ (g (φ T y) - b) := by linarith [hmove t ht]
 
-/-- **Orbits in the stable set of `C` converge locally uniformly.** If near the compact set `C`,
-on which `g = b`, the displacement of orbit segments is bounded by `Ψ` of the drop of `g`, with
-`Ψ e → 0` as `e → 0⁺`, then on the stable set of `C` the time maps `φ t` converge locally
-uniformly to the limit map `x ↦ limUnder atTop (φ · x)` as `t → ∞`. -/
+/-- *Orbits in the stable set of {lean}`C` converge locally uniformly.* If near the compact set
+{lean}`C`, on which $`g = b`, the displacement of orbit segments is bounded by {lean}`Ψ` of the drop
+of {lean}`g`, with $`\Psi e \to 0` as $`e \to 0^+`, then on the stable set of {lean}`C` the time
+maps $`\varphi t` converge locally uniformly to the limit map {lean}`fun x ↦ limUnder atTop (φ · x)`
+as $`t \to \infty`. -/
 theorem tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet :
     TendstoLocallyUniformlyOn (fun t x ↦ φ t x) (fun x ↦ limUnder atTop fun t ↦ φ t x) atTop
       (⋃ p ∈ C, φ.stableSet p) := by
@@ -214,25 +224,27 @@ theorem tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet :
           (by linarith) (by linarith) hn
     _ < ε := by linarith
 
-/-- **Orbits in the stable set of `C` converge uniformly on compact sets.** Under the length bound
-of `Flow.tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet`, the time maps `φ t` converge to
-the limit map uniformly on every compact subset of the stable set of `C`. -/
+/-- *Orbits in the stable set of {lean}`C` converge uniformly on compact sets.* Under the length
+bound of {name}`Flow.tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet`, the time maps
+$`\varphi t` converge to the limit map uniformly on every compact subset of the stable set of
+{lean}`C`. -/
 theorem tendstoUniformlyOn_limUnder_of_subset_biUnion_stableSet {K : Set α} (hK : IsCompact K)
     (hKS : K ⊆ ⋃ p ∈ C, φ.stableSet p) :
     TendstoUniformlyOn (fun t x ↦ φ t x) (fun x ↦ limUnder atTop fun t ↦ φ t x) atTop K :=
   (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK).1
     ((tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet hg hanti hC hCb hU hΨ hlen).mono hKS)
 
-/-- **The limit map is continuous on the stable set.** Under the length bound of
-`Flow.tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet`, the map sending a point of the
-stable set of `C` to the limit of its orbit is continuous on that stable set. -/
+/-- *The limit map is continuous on the stable set.* Under the length bound of
+{name}`Flow.tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet`, the map sending a point of the
+stable set of {lean}`C` to the limit of its orbit is continuous on that stable set. -/
 theorem continuousOn_limUnder_biUnion_stableSet :
     ContinuousOn (fun x ↦ limUnder atTop fun t ↦ φ t x) (⋃ p ∈ C, φ.stableSet p) :=
   (tendstoLocallyUniformlyOn_limUnder_biUnion_stableSet hg hanti hC hCb hU hΨ hlen).continuousOn
     (Frequently.of_forall fun _ ↦ (φ.continuous continuous_const continuous_id).continuousOn)
 
-/-- The reparametrization `s ↦ φ (s / (1 - s)) x` of the forward orbit by `s ∈ [0, 1)`, ending at
-the limit `limUnder atTop (φ · x)` at `s = 1`. -/
+/-- The reparametrization $`s \mapsto \varphi (s / (1 - s)) x` of the forward orbit by
+$`s \in [0, 1)`, ending at the limit
+$`\operatorname{limUnder}(\operatorname{atTop}, \varphi(\cdot, x))` at $`s = 1`. -/
 private noncomputable def retractionMap (φ : _root_.Flow ℝ α) (q : I × α) : α :=
   if (q.1 : ℝ) < 1 then φ (q.1 / (1 - q.1)) q.2 else limUnder atTop fun t ↦ φ t q.2
 
@@ -251,8 +263,8 @@ private theorem retractionMap_one (x : α) :
     retractionMap φ (1, x) = limUnder atTop fun t ↦ φ t x := by
   simp [retractionMap]
 
-/-- The reparametrized orbits converge to the limit map, jointly in the time `s → 1` and the
-point, on the stable set of `C`. -/
+/-- The reparametrized orbits converge to the limit map, jointly in the time $`s \to 1` and the
+point, on the stable set of {lean}`C`. -/
 private theorem continuousOn_retractionMap :
     ContinuousOn (retractionMap φ) (univ ×ˢ ⋃ p ∈ C, φ.stableSet p) := by
   rintro ⟨s₀, x₀⟩ ⟨-, hx₀⟩
@@ -299,11 +311,12 @@ private theorem continuousOn_retractionMap :
     · rw [retractionMap_of_not_lt hs1]
       simpa using (half_pos hε).le
 
-/-- **The stable set of a compact set of rest points deformation retracts onto it.** Let `φ` be a
-real flow on a metric space, `g` a continuous function antitone along every orbit, and `C` a
-compact set of rest points of `φ` on which `g = b`. Suppose that near `C` the displacement of
-orbit segments along which `g ≥ b` is bounded by `Ψ` of the drop of `g`, with `Ψ e → 0` as
-`e → 0⁺`. Then the stable set `⋃ p ∈ C, stableSet φ p` strong deformation retracts onto `C`. -/
+/-- *The stable set of a compact set of rest points deformation retracts onto it.* Let {lean}`φ` be
+a real flow on a metric space, {lean}`g` a continuous function antitone along every orbit, and
+{lean}`C` a compact set of rest points of {lean}`φ` on which $`g = b`. Suppose that near {lean}`C`
+the displacement of orbit segments along which $`g \ge b` is bounded by {lean}`Ψ` of the drop of
+{lean}`g`, with $`\Psi e \to 0` as $`e \to 0^+`. Then the stable set {lean}`⋃ p ∈ C, stableSet φ p`
+strong deformation retracts onto {lean}`C`. -/
 theorem exists_strong_deformation_retraction_biUnion_stableSet
     (hfix : ∀ p ∈ C, ∀ t, φ t p = p) :
     ∃ r : C(↥(⋃ p ∈ C, φ.stableSet p), C),

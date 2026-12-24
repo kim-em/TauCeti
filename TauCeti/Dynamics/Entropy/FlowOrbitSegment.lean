@@ -8,20 +8,23 @@ module
 public import TauCeti.Dynamics.Flow.Basic
 public import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 import TauCeti.Dynamics.TopologicalEntropy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero entropy on flow orbit segments
 
-On a compact uniform space, the time-`r` maps of a flow converge uniformly to the time-`s` map
-as `r → s` (`Flow.tendstoUniformly_nhds`). Covering a compact set `K` of phases by finitely many
-such neighbourhoods bounds, for each time map `g t` and each entourage, the minimal dynamical
-cover sizes of the orbit segment `(g · x) '' K` independently of the horizon
-(`Flow.exists_coverMincard_image_le`). Hence every nonempty compact orbit segment has zero
-topological entropy under every time map (`Flow.coverEntropy_image_eq_zero`).
+On a compact uniform space, the time-$`r` maps of a flow converge uniformly to the time-$`s` map as
+$`r \to s` ({name}`Flow.tendstoUniformly_nhds`). Covering a compact set $`K` of phases by finitely
+many such neighbourhoods bounds, for each time map $`g(t)` and each entourage, the minimal dynamical
+cover sizes of the orbit segment $`(g \cdot x) '' K` independently of the horizon
+({forward}`Flow.exists_coverMincard_image_le`). Hence every nonempty compact orbit segment has zero
+topological entropy under every time map ({forward}`Flow.coverEntropy_image_eq_zero`).
 
 ## References
 
-* R. Bowen, *Entropy-expansive maps*, Trans. Amer. Math. Soc. 164 (1972), 323–331,
+* R. Bowen, _Entropy-expansive maps_, Trans. Amer. Math. Soc. 164 (1972), 323–331,
   Example 1.6.
 -/
 
@@ -35,8 +38,8 @@ namespace Flow
 variable {τ X : Type*} [TopologicalSpace τ] [UniformSpace X] [CompactSpace X] [AddCommMonoid τ]
   (g : Flow τ X)
 
-/-- For each time map `g t` and each entourage, the minimal dynamical cover sizes of the orbit
-segment of `x` over a compact set of phases are bounded independently of the horizon. -/
+/-- For each time map {lean}`g t` and each entourage, the minimal dynamical cover sizes of the orbit
+segment of {lean}`x` over a compact set of phases are bounded independently of the horizon. -/
 theorem exists_coverMincard_image_le {K : Set τ} (hK : IsCompact K) (x : X) (t : τ)
     {U : SetRel X X} (hU : U ∈ 𝓤 X) :
     ∃ C : ℕ, ∀ n, coverMincard (g t) ((g · x) '' K) U n ≤ C := by

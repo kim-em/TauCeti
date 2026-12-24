@@ -8,15 +8,19 @@ module
 public import TauCeti.MeasureTheory.Group.Action
 import TauCeti.MeasureTheory.Group.Action.Fiber
 import TauCeti.MeasureTheory.Measure.Haar.NormalizerConj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous returns along a normal subgroup
 
-Let a closed normal subgroup `N` preserve a nonzero measure. For any set `Q` with
-sufficiently small complement, `exists_simultaneous_return_of_measure_compl_lt`
-gives a set `A` of positive measure. If `g` near the identity gives a return to `A`,
-every nearby element of the coset `N g` sends some point of `Q` into `Q`.
-This gives the simultaneous returns used in the shearing argument for measure classification.
+Let a closed normal subgroup $`N` preserve a nonzero measure. For any set $`Q` with sufficiently
+small complement,
+{forward (full := MeasureTheory.exists_simultaneous_return_of_measure_compl_lt)}`exists_simultaneous_return_of_measure_compl_lt`
+gives a set $`A` of positive measure. If $`g` near the identity gives a return to $`A`, every nearby
+element of the coset $`N g` sends some point of $`Q` into $`Q`. This gives the simultaneous returns
+used in the shearing argument for measure classification.
 
 ## References
 
@@ -92,10 +96,10 @@ private theorem mapsTo_triple_product {G : Type*} [Group G] {N : Subgroup G}
     exact mul_mem_mul (mul_mem_mul hc.2 hu) hg.1
 
 omit [LocallyCompactSpace N] in
-/-- There are a positive threshold `ε` and a neighborhood `V` of the identity such that
-for every measurable `Q` with `μ Qᶜ < ε` there is a measurable set `A` of positive measure
-with the following property. If `x ∈ A`, `g ∈ V` and `g • x ∈ A`, each `c ∈ V` with
-`c * g⁻¹ ∈ N` sends some point of `Q` into `Q`. -/
+/-- There are a positive threshold $`\varepsilon` and a neighborhood $`V` of the identity such that
+for every measurable $`Q` with $`\mu Q^c < \varepsilon` there is a measurable set $`A` of positive
+measure with the following property. If $`x \in A`, $`g \in V` and $`g \cdot x \in A`, each
+$`c \in V` with $`c \cdot g^{-1} \in N` sends some point of $`Q` into $`Q`. -/
 theorem exists_simultaneous_return_of_measure_compl_lt [LocallyCompactSpace G]
     (hn : IsClosed (N : Set G))
     [SMulInvariantMeasure N X μ] [SFinite μ] [NeZero μ] [MeasurableSMul₂ N X]

@@ -11,6 +11,8 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.Approximation
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.FinitePartition
 import TauCeti.MeasureTheory.Measure.MonotoneApproximation
 
+set_option doc.verso true
+
 /-!
 # Approximation of measure entropy by increasing σ-algebras
 
@@ -52,9 +54,10 @@ theorem partitionEntropyRate_le_of_monotone [IsProbabilityMeasure μ]
   exact partitionEntropyRate_le_of_measure_ne_le_inv_nat hT hη hb' happrox
     (fun k ↦ hc (N k) (b k) (hb k))
 
-/-- **Entropy rates under generating labels.** Let `ζ N` be measurable countable labels whose
-σ-algebras increase and generate the σ-algebra of `X` modulo `μ`-null sets, with entropy rates
-`h(T, ζ N) ≤ c`. Then every measurable finite label `η` has `h(T, η) ≤ c`. -/
+/-- *Entropy rates under generating labels.* Let $`\zeta N` be measurable countable labels whose
+σ-algebras increase and generate the σ-algebra of {lean}`X` modulo {lean}`μ`-null sets, with entropy
+rates $`h(T, \zeta N) \le c`. Then every measurable finite label {lean}`η` has $`h(T, \eta) \le c`.
+-/
 theorem partitionEntropyRate_le_of_monotone_comap [IsProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) {α : ℕ → Type*} [∀ N, MeasurableSpace (α N)]
     [∀ N, Countable (α N)] {ζ : ∀ N, X → α N}

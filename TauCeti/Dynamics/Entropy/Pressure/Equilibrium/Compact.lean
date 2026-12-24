@@ -10,6 +10,8 @@ public import TauCeti.Dynamics.Entropy.Pressure.Equilibrium.Basic
 import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Pressure.Variational
 
+set_option doc.verso true
+
 /-!
 # Attainment and compactness of equilibrium states
 

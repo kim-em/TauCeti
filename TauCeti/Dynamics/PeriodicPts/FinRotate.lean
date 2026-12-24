@@ -8,6 +8,8 @@ module
 public import Mathlib.Dynamics.PeriodicPts.Defs
 public import Mathlib.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+
 /-!
 # Cyclic enumeration of periodic orbits
 

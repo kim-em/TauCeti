@@ -9,31 +9,35 @@ public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Congr
 public import TauCeti.InformationTheory.LabelEntropy
 public import TauCeti.InformationTheory.PartitionEntropy.Conditional
 import TauCeti.InformationTheory.PartitionEntropy.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy rates under conditional entropy, and the finite-partition formula
 
-For a measure-preserving map `T` of a probability space and measurable countable labels `a`, `b`,
-the entropy rate of `a` exceeds that of `b` by at most the conditional entropy of `a` given `b`:
-`h(T, a) ≤ h(T, b) + H(a | b)`. Consequently the entropy rate is continuous on finite labels for
-the Rokhlin distance `H(a | b) + H(b | a)`, and truncating a label of finite entropy shows that
-the Kolmogorov–Sinai entropy `TauCeti.measureEntropy μ T` is the supremum of the entropy rates of
-the measurable finite labels.
+For a measure-preserving map $`T` of a probability space and measurable countable labels $`a`, $`b`,
+the entropy rate of $`a` exceeds that of $`b` by at most the conditional entropy of $`a` given $`b`:
+$`h(T, a) \le h(T, b) + H(a | b)`. Consequently the entropy rate is continuous on finite labels for
+the Rokhlin distance $`H(a | b) + H(b | a)`, and truncating a label of finite entropy shows that the
+Kolmogorov–Sinai entropy {forward_lean}`TauCeti.measureEntropy μ T` is the supremum of the entropy
+rates of the measurable finite labels.
 
 ## Main results
 
-* `TauCeti.conditionalPartitionEntropy_iteratedPartitionLabel_le_mul`: for measure-preserving `T`,
-  `H(join_n a | join_n b) ≤ n * H(a | b)`.
-* `TauCeti.partitionEntropyRate_le_add_conditionalPartitionEntropy`:
-  `h(T, a) ≤ h(T, b) + H(a | b)`.
-* `TauCeti.abs_toReal_partitionEntropyRate_sub_le`: on finite labels,
-  `|h(T, a) - h(T, b)| ≤ H(a | b) + H(b | a)`.
-* `TauCeti.measureEntropy_eq_iSup_fin`: `h(T)` is the supremum of the entropy rates of measurable
-  labels into `Fin n`, `n : ℕ`; the value `∞` is retained.
+* {forward}`TauCeti.conditionalPartitionEntropy_iteratedPartitionLabel_le_mul`: for
+  measure-preserving $`T`,
+  $`H(\operatorname{join}_n(a) | \operatorname{join}_n(b)) \le n \cdot H(a | b)`.
+* {forward}`TauCeti.partitionEntropyRate_le_add_conditionalPartitionEntropy`:
+  $`h(T, a) \le h(T, b) + H(a | b)`.
+* {forward}`TauCeti.abs_toReal_partitionEntropyRate_sub_le`: on finite labels,
+  $`|h(T, a) - h(T, b)| \le H(a | b) + H(b | a)`.
+* {forward}`TauCeti.measureEntropy_eq_iSup_fin`: $`h(T)` is the supremum of the entropy rates of
+  measurable labels into {forward_lean}`Fin n`, $`n : \mathbb{N}`; the value $`\infty` is retained.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, §§4.1–4.3, pp. 103–108; Problems 4.8–4.9,
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, §§4.1–4.3, pp. 103–108; Problems 4.8–4.9,
   p. 130. Entropies there are in base 2; here they use natural logarithms.
 -/
 
@@ -51,9 +55,9 @@ section Countable
 variable [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable κ]
   [MeasurableSpace κ] [MeasurableSingletonClass κ] {a : X → ι} {b : X → κ}
 
-/-- For a measure-preserving map under a probability measure (or the zero measure), the
-conditional entropy of the length-`n` itinerary of `a` given that of `b` is at most
-`n * H(a | b)`. -/
+/-- For a measure-preserving map under a probability measure (or the zero measure), the conditional
+entropy of the length-{lean}`n` itinerary of {lean}`a` given that of {lean}`b` is at most
+$`n \cdot H(a | b)`. -/
 theorem conditionalPartitionEntropy_iteratedPartitionLabel_le_mul [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) (ha : Measurable a) (hb : Measurable b) (n : ℕ) :
     conditionalPartitionEntropy μ (iteratedPartitionLabel T a n) (iteratedPartitionLabel T b n) ≤
@@ -85,9 +89,9 @@ theorem conditionalPartitionEntropy_iteratedPartitionLabel_le_mul [IsZeroOrProba
       add_mul, one_mul]
     exact add_le_add ih hone
 
-/-- **Entropy rate and conditional entropy.** For a measure-preserving map of a probability space
-(or the zero measure) and measurable countable labels `a`, `b`,
-`h(T, a) ≤ h(T, b) + H(a | b)`. -/
+/-- *Entropy rate and conditional entropy.* For a measure-preserving map of a probability space
+(or the zero measure) and measurable countable labels {lean}`a`, {lean}`b`,
+$`h(T, a) \le h(T, b) + H(a | b)`. -/
 theorem partitionEntropyRate_le_add_conditionalPartitionEntropy [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) (ha : Measurable a) (hb : Measurable b) :
     partitionEntropyRate μ T a ≤
@@ -116,9 +120,9 @@ theorem partitionEntropyRate_le_add_conditionalPartitionEntropy [IsZeroOrProbabi
 
 end Countable
 
-/-- **Continuity in the Rokhlin distance.** For a measure-preserving map of a probability space
-(or the zero measure) and measurable finite labels `a`, `b`, the entropy rates differ by at most
-the Rokhlin distance: `|h(T, a) - h(T, b)| ≤ H(a | b) + H(b | a)`. -/
+/-- *Continuity in the Rokhlin distance.* For a measure-preserving map of a probability space (or
+the zero measure) and measurable finite labels {lean}`a`, {lean}`b`, the entropy rates differ by at
+most the Rokhlin distance: $`|h(T, a) - h(T, b)| \le H(a | b) + H(b | a)`. -/
 theorem abs_toReal_partitionEntropyRate_sub_le [IsZeroOrProbabilityMeasure μ] [Finite ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] [Finite κ] [MeasurableSpace κ]
     [MeasurableSingletonClass κ] {a : X → ι} {b : X → κ} (hT : MeasurePreserving T μ μ)
@@ -142,9 +146,10 @@ theorem abs_toReal_partitionEntropyRate_sub_le [IsZeroOrProbabilityMeasure μ] [
   rw [abs_sub_le_iff]
   constructor <;> linarith
 
-/-- **The finite-partition formula.** For a measure-preserving map of a probability space (or the
-zero measure), the Kolmogorov–Sinai entropy is the supremum of the entropy rates of the
-measurable finite labels `a : X → Fin n`, the value `∞` included (Sarig 2023, Problem 4.9). -/
+/-- *The finite-partition formula.* For a measure-preserving map of a probability space (or the zero
+measure), the Kolmogorov–Sinai entropy is the supremum of the entropy rates of the measurable finite
+labels $`a : X \to \operatorname{Fin}(n)`, the value $`\infty` included (Sarig 2023, Problem 4.9).
+-/
 theorem measureEntropy_eq_iSup_fin [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) :
     measureEntropy μ T =
@@ -176,8 +181,8 @@ section FiniteRate
 
 variable {X ι : Type*} [MeasurableSpace X] {μ : Measure X} {T : X → X}
 
-/-- The real entropy rate of a finite label is bounded by its length-`n` itinerary entropy
-divided by `n` for each positive block length. -/
+/-- The real entropy rate of a finite label is bounded by its length-{lean}`n` itinerary entropy
+divided by {lean}`n` for each positive block length. -/
 theorem partitionEntropyRate_toReal_le_div_labelEntropy
     [IsZeroOrProbabilityMeasure μ] [Fintype ι] (ζ : X → ι) {n : ℕ} (hn : 0 < n) :
     (partitionEntropyRate μ T ζ).toReal ≤ labelEntropy μ (iteratedPartitionLabel T ζ n) / n := by

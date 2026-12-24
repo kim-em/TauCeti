@@ -13,52 +13,61 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.LinearAlgebra.Projectivization.Basic
 import TauCeti.LinearAlgebra.Projectivization.Forms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a rational map on the points of the projective line
 
-A rational self-map `f` of `ℙ¹` over a field `K` with homogeneous lift `F = (F₀, F₁)` acts on the
-points of `ℙ¹(K) = ℙ K (Fin 2 → K)` by `[x] ↦ [F(x)] = [F₀(x) : F₁(x)]`. This is well defined
-because `F(x) ≠ 0` for `x ≠ 0` and `F(c x) = cᵈ F(x)`, and it does not depend on the lift, since
-scaling `F` by `c ∈ Kˣ` scales `F(x)` by `c`. Composition of lifts evaluates as composition of
-maps, so the action is a monoid homomorphism `TauCeti.RationalMap.toEnd` from the monoid of
-rational maps to the monoid `Function.End (ℙ K (Fin 2 → K))` of self-maps of `ℙ¹(K)`. In
-particular the point map of the `n`-th power `f ^ n` is the `n`-th iterate of the point map of
-`f`, which is what orbits, periodic points and preperiodic points of `f` are taken with respect
-to.
+A rational self-map $`f` of $`\mathbb{P}^1` over a field $`K` with homogeneous lift
+$`F = (F_0, F_1)` acts on the points of
+$`\mathbb{P}^1(K) = \mathbb{P}(K, \operatorname{Fin}(2) \to K)` by
+$`[x] \mapsto [F(x)] = [F_0(x) : F_1(x)]`. This is well defined because $`F(x) \ne 0` for $`x \ne 0`
+and $`F(c x) = c^d F(x)`, and it does not depend on the lift, since scaling $`F` by $`c \in K^x`
+scales $`F(x)` by $`c`. Composition of lifts evaluates as composition of maps, so the action is a
+monoid homomorphism {forward}`TauCeti.RationalMap.toEnd` from the monoid of rational maps to the
+monoid {name}`Function.End` of self-maps of $`\mathbb{P}^1(K)`. In particular the point
+map of the $`n`-th power $`f^n` is the $`n`-th iterate of the point map of $`f`, which is what
+orbits, periodic points and preperiodic points of $`f` are taken with respect to.
 
-Over an infinite field a rational map is determined by its action on `ℙ¹(K)`: if lifts `F` and
-`G` give the same point everywhere, then `F₀ G₁ - G₀ F₁` vanishes at every `(t, 1)`, so the
-dehomogenizations satisfy `F₀(X, 1) G₁(X, 1) = G₀(X, 1) F₁(X, 1)`, and this identity determines a
-map of positive degree (`TauCeti.RationalMap.mk_eq_mk_of_aeval_X_one_mul_eq`). Over a finite
-field `K` with `q` elements this fails: `z ↦ z ^ q` fixes every point of `ℙ¹(K)` but is not the
-identity map, as its degree is `q`. So the action is injective exactly when `K` is infinite.
+Over an infinite field a rational map is determined by its action on $`\mathbb{P}^1(K)`: if lifts
+$`F` and $`G` give the same point everywhere, then $`F_0 G_1 - G_0 F_1` vanishes at every $`(t, 1)`,
+so the dehomogenizations satisfy $`F_0(X, 1) G_1(X, 1) = G_0(X, 1) F_1(X, 1)`, and this identity
+determines a map of positive degree ({name}`TauCeti.RationalMap.mk_eq_mk_of_aeval_X_one_mul_eq`).
+Over a finite field $`K` with $`q` elements this fails: $`z \mapsto z^q` fixes every point of
+$`\mathbb{P}^1(K)` but is not the identity map, as its degree is $`q`. So the action is injective
+exactly when $`K` is infinite.
 
 ## Main definitions
 
-* `TauCeti.RationalMap.toEnd`: the action of rational maps on `ℙ¹(K)`, as a monoid homomorphism
-  `RationalMap K →* Function.End (ℙ K (Fin 2 → K))`.
+* {forward}`TauCeti.RationalMap.toEnd`: the action of rational maps on $`\mathbb{P}^1(K)`, as a
+  monoid homomorphism from {name}`TauCeti.RationalMap` $`K` to {name}`Function.End` of
+  $`\mathbb{P}(K, \operatorname{Fin}(2) \to K)`.
 
 ## Main results
 
-* `TauCeti.RationalMap.toEnd_mk`: the class of a lift `F` sends `[x]` to `[F(x)]`.
-* `TauCeti.RationalMap.toEnd_mul_apply`, `TauCeti.RationalMap.toEnd_pow`: the action of a
-  composite is the composite of the actions, and `f ^ n` acts by the `n`-th iterate.
-* `TauCeti.RationalMap.toEnd_ofPolynomial_mk`, `TauCeti.RationalMap.toEnd_ofPolynomial_mk_one_zero`:
-  the polynomial map `z ↦ p(z)` sends `[x : 1]` to `[p(x) : 1]`, and fixes `∞ = [1 : 0]` when
-  `p` has positive degree.
-* `TauCeti.RationalMap.toEnd_mk_ofConst`, `TauCeti.RationalMap.toEnd_mk_ofGL`: a constant map
-  sends every point to its value, and the map of `γ ∈ GL₂(K)` acts by `γ`.
-* `TauCeti.RationalMap.toEnd_injective`: over an infinite field a rational map is determined by
-  its action on `ℙ¹(K)`.
-* `TauCeti.RationalMap.toEnd_ofPolynomial_X_pow_card`: over a finite field with `q` elements,
-  `z ↦ z ^ q` acts as the identity.
-* `TauCeti.RationalMap.toEnd_injective_iff`: the action is injective exactly when `K` is infinite.
+* {forward}`TauCeti.RationalMap.toEnd_mk`: the class of a lift $`F` sends $`[x]` to $`[F(x)]`.
+* {forward}`TauCeti.RationalMap.toEnd_mul_apply`, {forward}`TauCeti.RationalMap.toEnd_pow`: the
+  action of a composite is the composite of the actions, and $`f^n` acts by the $`n`-th iterate.
+* {forward}`TauCeti.RationalMap.toEnd_ofPolynomial_mk`,
+  {forward}`TauCeti.RationalMap.toEnd_ofPolynomial_mk_one_zero`: the polynomial map
+  $`z \mapsto p(z)` sends $`[x : 1]` to $`[p(x) : 1]`, and fixes $`\infty = [1 : 0]` when $`p` has
+  positive degree.
+* {forward}`TauCeti.RationalMap.toEnd_mk_ofConst`, {forward}`TauCeti.RationalMap.toEnd_mk_ofGL`: a
+  constant map sends every point to its value, and the map of $`\gamma \in \operatorname{GL}_2(K)`
+  acts by $`\gamma`.
+* {forward}`TauCeti.RationalMap.toEnd_injective`: over an infinite field a rational map is
+  determined by its action on $`\mathbb{P}^1(K)`.
+* {forward}`TauCeti.RationalMap.toEnd_ofPolynomial_X_pow_card`: over a finite field with $`q`
+  elements, $`z \mapsto z^q` acts as the identity.
+* {forward}`TauCeti.RationalMap.toEnd_injective_iff`: the action is injective exactly when $`K` is
+  infinite.
 
 ## References
 
-* J. H. Silverman, *Lecture Notes on Arithmetic Dynamics*, Arizona Winter School (2010), §2.1.
-* R. Rumely, *The minimal resultant locus*, Acta Arith. 169 (2015), §0.
+* J. H. Silverman, _Lecture Notes on Arithmetic Dynamics_, Arizona Winter School (2010), §2.1.
+* R. Rumely, _The minimal resultant locus_, Acta Arith. 169 (2015), §0.
 -/
 
 public section
@@ -72,7 +81,8 @@ namespace RationalMap
 
 variable {K : Type*} [Field K] {d e : ℕ}
 
-/-- The self-map `[x] ↦ [F(x)]` of `ℙ¹(K)` induced by a homogeneous lift `F`. -/
+/-- The self-map $`[x] \mapsto [F(x)]` of $`\mathbb{P}^1(K)` induced by a homogeneous lift
+{lean}`F`. -/
 private noncomputable def pointMap (F : HomogeneousLift K d) :
     ℙ K (Fin 2 → K) → ℙ K (Fin 2 → K) :=
   projectiveFormsMap F.forms F.isHomogeneous_forms fun x hx ↦
@@ -85,7 +95,7 @@ private theorem pointMap_mk (F : HomogeneousLift K d) {x : Fin 2 → K} (hx : x 
   congr 1
   exact (funext (F.eval_apply x)).symm
 
-/-- Scaling a lift does not change its map of `ℙ¹(K)`. -/
+/-- Scaling a lift does not change its map of $`\mathbb{P}^1(K)`. -/
 private theorem pointMap_smul (c : Kˣ) (F : HomogeneousLift K d) :
     pointMap (c • F) = pointMap F := by
   funext P
@@ -117,32 +127,34 @@ private theorem toEndFun_mul (f g : RationalMap K) :
   congr 1
   exact HomogeneousLift.eval_comp F G x
 
-/-- The **action of rational maps on `ℙ¹(K)`**: the rational map with lift `F` sends the point
-`[x]` to `[F(x)] = [F₀(x) : F₁(x)]`. It is a monoid homomorphism to `Function.End (ℙ¹(K))`, whose
-multiplication is composition, so the `n`-th power of a map acts by the `n`-th iterate of its
-action (`TauCeti.RationalMap.toEnd_pow`). -/
+/-- The *action of rational maps on $`\mathbb{P}^1(K)`*: the rational map with lift $`F` sends the
+point $`[x]` to $`[F(x)] = [F_0(x) : F_1(x)]`. It is a monoid homomorphism to
+{lean}`Function.End (ℙ K (Fin 2 → K))`, whose multiplication is composition, so the $`n`-th
+power of a map acts by the $`n`-th iterate of its action
+({forward}`TauCeti.RationalMap.toEnd_pow`). -/
 noncomputable def toEnd : RationalMap K →* Function.End (ℙ K (Fin 2 → K)) where
   toFun := toEndFun
   map_one' := toEndFun_one
   map_mul' := toEndFun_mul
 
-/-- The rational map with lift `F` sends `[x]` to `[F(x)] = [F₀(x) : F₁(x)]`. -/
+/-- The rational map with lift {lean}`F` sends $`[x]` to $`[F(x)] = [F_0(x) : F_1(x)]`. -/
 @[simp]
 theorem toEnd_mk (F : HomogeneousLift K d) {x : Fin 2 → K} (hx : x ≠ 0) :
     toEnd (mk F) (Projectivization.mk K x hx) =
       Projectivization.mk K (F.eval x) (F.eval_ne_zero hx) :=
   (congrFun (toEndFun_mk F) _).trans (pointMap_mk F hx)
 
-/-- The action of a composite `f * g` is the composite of the actions: first `g`, then `f`. -/
+/-- The action of a composite $`f \cdot g` is the composite of the actions: first {lean}`g`, then
+{lean}`f`. -/
 theorem toEnd_mul_apply (f g : RationalMap K) (P : ℙ K (Fin 2 → K)) :
     toEnd (f * g) P = toEnd f (toEnd g P) :=
   congrFun (toEndFun_mul f g) P
 
-/-- **The `n`-th power of a rational map acts by the `n`-th iterate of its action.** -/
+/-- *The {lean}`n`-th power of a rational map acts by the {lean}`n`-th iterate of its action.* -/
 theorem toEnd_pow (f : RationalMap K) (n : ℕ) : toEnd (f ^ n) = (toEnd f)^[n] :=
   funext fun P ↦ by rw [map_pow, Function.End.pow_apply]
 
-/-- The constant map with value `[c]` sends every point of `ℙ¹(K)` to `[c]`. -/
+/-- The constant map with value $`[c]` sends every point of $`\mathbb{P}^1(K)` to $`[c]`. -/
 @[simp]
 theorem toEnd_mk_ofConst (c : Fin 2 → K) (hc : c ≠ 0) (P : ℙ K (Fin 2 → K)) :
     toEnd (mk (HomogeneousLift.ofConst c hc)) P = Projectivization.mk K c hc := by
@@ -151,7 +163,8 @@ theorem toEnd_mk_ofConst (c : Fin 2 → K) (hc : c ≠ 0) (P : ℙ K (Fin 2 → 
   congr 1
   exact HomogeneousLift.eval_ofConst c hc x
 
-/-- The map of the linear lift of `γ ∈ GL₂(K)` acts on `ℙ¹(K)` by Mathlib's action of `γ`. -/
+/-- The map of the linear lift of $`\gamma \in \operatorname{GL}_2(K)` acts on $`\mathbb{P}^1(K)` by
+Mathlib's action of {lean}`γ`. -/
 @[simp]
 theorem toEnd_mk_ofGL (γ : GL (Fin 2) K) (P : ℙ K (Fin 2 → K)) :
     toEnd (mk (HomogeneousLift.ofGL γ)) P = γ • P := by
@@ -160,7 +173,7 @@ theorem toEnd_mk_ofGL (γ : GL (Fin 2) K) (P : ℙ K (Fin 2 → K)) :
   congr 1
   exact HomogeneousLift.eval_ofGL γ x
 
-/-- The polynomial map `z ↦ p(z)` sends `[x : 1]` to `[p(x) : 1]`. -/
+/-- The polynomial map $`z \mapsto p(z)` sends $`[x : 1]` to $`[p(x) : 1]`. -/
 @[simp]
 theorem toEnd_ofPolynomial_mk (p : K[X]) (x : K) :
     toEnd (ofPolynomial p) (Projectivization.mk K ![x, 1] (by simp)) =
@@ -169,7 +182,7 @@ theorem toEnd_ofPolynomial_mk (p : K[X]) (x : K) :
   congr 1
   exact HomogeneousLift.eval_ofPolynomial p x
 
-/-- A polynomial map `z ↦ p(z)` of positive degree fixes `∞ = [1 : 0]`. -/
+/-- A polynomial map $`z \mapsto p(z)` of positive degree fixes $`\infty = [1 : 0]`. -/
 @[simp]
 theorem toEnd_ofPolynomial_mk_one_zero {p : K[X]} (hp : p.natDegree ≠ 0) :
     toEnd (ofPolynomial p) (Projectivization.mk K ![1, 0] (by simp)) =
@@ -181,7 +194,7 @@ theorem toEnd_ofPolynomial_mk_one_zero {p : K[X]} (hp : p.natDegree ≠ 0) :
 
 /-! ### Faithfulness over infinite fields -/
 
-/-- **Over an infinite field, a rational map is determined by its action on `ℙ¹(K)`.** -/
+/-- *Over an infinite field, a rational map is determined by its action on $`\mathbb{P}^1(K)`.* -/
 theorem toEnd_injective [Infinite K] : Function.Injective (toEnd (K := K)) := by
   intro f g h
   induction f with | mk d F => induction g with | mk e G =>
@@ -211,8 +224,8 @@ theorem toEnd_injective [Infinite K] : Function.Injective (toEnd (K := K)) := by
 
 /-! ### Finite fields -/
 
-/-- **Over a finite field with `q` elements, `z ↦ z ^ q` fixes every point of `ℙ¹(K)`**, by
-Fermat's little theorem `x ^ q = x`. -/
+/-- *Over a finite field with $`q` elements, $`z \mapsto z^q` fixes every point of
+$`\mathbb{P}^1(K)`*, by Fermat's little theorem $`x^q = x`. -/
 theorem toEnd_ofPolynomial_X_pow_card [Fintype K] :
     toEnd (ofPolynomial (Polynomial.X ^ Fintype.card K : K[X])) = 1 := by
   classical
@@ -227,8 +240,8 @@ theorem toEnd_ofPolynomial_X_pow_card [Fintype K] :
     rw [OnePoint.equivProjectivization_apply_coe, toEnd_ofPolynomial_mk]
     simp [FiniteField.pow_card]
 
-/-- Over a finite field the action on `ℙ¹(K)` is not injective: `z ↦ z ^ q` and the identity
-act identically, but have the different degrees `q` and `1`. -/
+/-- Over a finite field the action on $`\mathbb{P}^1(K)` is not injective: $`z \mapsto z^q` and the
+identity act identically, but have the different degrees $`q` and $`1`. -/
 theorem not_injective_toEnd [Finite K] : ¬ Function.Injective (toEnd (K := K)) := by
   intro h
   have := Fintype.ofFinite K
@@ -236,7 +249,8 @@ theorem not_injective_toEnd [Finite K] : ¬ Function.Injective (toEnd (K := K)) 
   rw [degree_ofPolynomial, Polynomial.natDegree_X_pow, degree_one] at hq
   exact (Fintype.one_lt_card (α := K)).ne' hq
 
-/-- **A rational map is determined by its action on `ℙ¹(K)` exactly when `K` is infinite.** -/
+/-- *A rational map is determined by its action on $`\mathbb{P}^1(K)` exactly when {lean}`K` is
+infinite.* -/
 theorem toEnd_injective_iff : Function.Injective (toEnd (K := K)) ↔ Infinite K := by
   refine ⟨fun h ↦ ?_, fun _ ↦ toEnd_injective⟩
   by_contra hK

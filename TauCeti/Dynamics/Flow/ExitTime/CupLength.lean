@@ -9,55 +9,62 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Circle
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Flow
 public import TauCeti.Dynamics.Flow.ExitTime.Cohomology
 import TauCeti.Dynamics.Flow.OmegaLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting rest points in an isolating block by cup length
 
-Let `ϕ` be a flow of `ℝ` on a Hausdorff uniform space `α`, for instance a metric space, and let
-`P ⊆ α` be a nonempty compact set on which the exit time of `ϕ` (`Flow.exitTime`) is continuous,
-with exit set `L`, the points of `P` of exit time zero. Suppose that cup product with a relative
-class `u ∈ H^K(P, L; Λ)` of Alexander–Spanier cohomology is injective on `Hⁿ(P; Λ)` in every
-degree `n`, for nonzero coefficients `Λ`, and that a function `W` continuous on the maximal
-invariant subset `S = Inv(P) = {x | ∀ t, ϕ t x ∈ P}` strictly decreases along every nonconstant
-orbit in `S`. Then the flow has at least `cl(H*(P; Λ)) + 1` rest points in `P`, where `cl` is the
-cup length (`Flow.cupLength_add_one_le_encard_setOf_mem_and_forall_apply_eq`). This is the
-topological count of Conley and Zehnder, by which they find critical points of the action
-functional of a Hamiltonian system inside a compact isolating block of its cut-off gradient flow.
+Let $`\phi` be a flow of $`\mathbb{R}` on a Hausdorff uniform space $`\alpha`, for instance a metric
+space, and let $`P \subseteq \alpha` be a nonempty compact set on which the exit time of $`\phi`
+({name}`Flow.exitTime`) is continuous, with exit set $`L`, the points of $`P` of exit time zero.
+Suppose that cup product with a relative class $`u \in H^K(P, L; \Lambda)` of Alexander–Spanier
+cohomology is injective on $`H^n(P; \Lambda)` in every degree $`n`, for nonzero coefficients
+$`\Lambda`, and that a function $`W` continuous on the maximal invariant subset
+$`S = \operatorname{Inv}(P) = \{x \mid \forall t,\ \phi(t, x) \in P\}` strictly decreases along
+every nonconstant orbit in $`S`. Then the flow has at least
+$`\operatorname{cl}(H^*(P; \Lambda)) + 1` rest points in $`P`, where $`\operatorname{cl}` is the cup
+length ({forward}`Flow.cupLength_add_one_le_encard_setOf_mem_and_forall_apply_eq`). This is the
+topological count of Conley and Zehnder, by which they find critical points of the action functional
+of a Hamiltonian system inside a compact isolating block of its cut-off gradient flow.
 
 It combines two results.
 
-* **The injectivity lemma** (`Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`):
-  restriction `H*(P; Λ) → H*(S; Λ)` is injective. Restriction preserves cup products, so the cup
-  length of `S` is at least that of `P`
-  (`TauCeti.AlexanderSpanier.cupLength_le_cupLength_of_injective`), and in degree zero the unit
-  class of `P` survives on `S`, so `S` is nonempty
-  (`TauCeti.AlexanderSpanier.cohomologyOne_ne_zero_iff`).
-* **The cup-length bound** (`Flow.cupLength_add_one_le_encard`): the flow restricted to the
-  nonempty compact invariant set `S`, with the Lyapunov function `W`, has at least
-  `cl(H*(S; Λ)) + 1` rest points.
+* *The injectivity lemma* ({name}`Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`):
+  restriction $`H^*(P; \Lambda) \to H^*(S; \Lambda)` is injective. Restriction preserves cup
+  products, so the cup length of $`S` is at least that of $`P`
+  ({name}`TauCeti.AlexanderSpanier.cupLength_le_cupLength_of_injective`), and in degree zero the
+  unit class of $`P` survives on $`S`, so $`S` is nonempty
+  ({name}`TauCeti.AlexanderSpanier.cohomologyOne_ne_zero_iff`).
+* *The cup-length bound* ({name}`Flow.cupLength_add_one_le_encard`): the flow restricted to the
+  nonempty compact invariant set $`S`, with the Lyapunov function $`W`, has at least
+  $`\operatorname{cl}(H^*(S; \Lambda)) + 1` rest points.
 
-Neither nonzero coefficients nor a nonempty `P` can be dropped. For `P = ∅` the cup hypothesis
-holds and there is no rest point. The flow `(x, y) ↦ (x, y + t)` on the cylinder `(ℝ / ℤ) × ℝ`
-leaves the annulus `P = (ℝ / ℤ) × [0, 1]` through its upper circle, with continuous exit time
-`1 - y`, so the maximal invariant subset of `P` is empty and the flow has no rest point in `P`;
+Neither nonzero coefficients nor a nonempty $`P` can be dropped. For $`P = \emptyset` the cup
+hypothesis holds and there is no rest point. The flow $`(x, y) \mapsto (x, y + t)` on the cylinder
+$`(\mathbb{R} / \mathbb{Z}) \times \mathbb{R}` leaves the annulus
+$`P = (\mathbb{R} / \mathbb{Z}) \times [0, 1]` through its upper circle, with continuous exit time
+$`1 - y`, so the maximal invariant subset of $`P` is empty and the flow has no rest point in $`P`;
 with coefficients in the zero ring every cohomology group vanishes and the cup hypothesis holds.
 
-A map `f : P → ℝ / pℤ` with nonzero angle class `[f] ∈ H¹(P; ℝ)`
-(`TauCeti.AlexanderSpanier.angleClass`), for instance a map with a continuous section
-(`TauCeti.AlexanderSpanier.angleClass_ne_zero_of_comp_eq_id`), gives cup length at least one, hence
-**two rest points** in `P`
-(`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`). In the
+A map $`f \colon P \to \mathbb{R} / p\mathbb{Z}` with nonzero angle class
+$`[f] \in H^1(P; \mathbb{R})` ({name}`TauCeti.AlexanderSpanier.angleClass`), for instance a map with
+a continuous section ({name}`TauCeti.AlexanderSpanier.angleClass_ne_zero_of_comp_eq_id`), gives cup
+length at least one, hence *two rest points* in $`P`
+({forward}`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`). In the
 generating-function proof of the Poincaré–Birkhoff theorem the block is homotopy equivalent to the
 product of a circle with a cube, relative to the product of the circle with the boundary of the
 cube, and this count gives two critical points of the action functional.
 
 ## Main results
 
-* `Flow.cupLength_add_one_le_encard_setOf_mem_and_forall_apply_eq`: a gradient-like flow has at
-  least `cl(H*(P; Λ)) + 1` rest points in a block `P` whose cohomology embeds by cup product with
-  a relative class into that of the pair `(P, L)`.
-* `Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`: when moreover some
-  map of `P` to a circle has nonzero angle class, the flow has two distinct rest points in `P`.
+* {forward}`Flow.cupLength_add_one_le_encard_setOf_mem_and_forall_apply_eq`: a gradient-like flow
+  has at least $`\operatorname{cl}(H^*(P; \Lambda)) + 1` rest points in a block $`P` whose
+  cohomology embeds by cup product with a relative class into that of the pair $`(P, L)`.
+* {forward}`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`: when moreover
+  some map of $`P` to a circle has nonzero angle class, the flow has two distinct rest points in
+  $`P`.
 
 ## References
 
@@ -75,10 +82,11 @@ namespace Flow
 
 variable {α : Type u} [UniformSpace α] [T2Space α] {ϕ : Flow ℝ α} {P : Set α}
 
-/-- **The injectivity lemma, on the maximal invariant subset of `α`.** Restriction from `P` to the
-maximal invariant subset `{x | ∀ t, ϕ t x ∈ P}`, a subset of `α`, is injective on `Hⁿ(P; Λ)` under
-the hypotheses of `Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`, which states it
-for the same set seen as a subset of `P`. -/
+/-- *The injectivity lemma, on the maximal invariant subset of {lean}`α`.* Restriction from
+{lean}`P` to the maximal invariant subset {lean}`{x | ∀ t, ϕ t x ∈ P}`, a subset of {lean}`α`, is
+injective on $`H^n(P; \Lambda)` under the hypotheses of
+{name}`Flow.injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem`, which states it for the same
+set seen as a subset of {lean}`P`. -/
 private theorem injective_cohomologyMap_inclusion_setOf_forall_apply_mem {R : Type w}
     [CommRing R] {Λ : Type v} [Ring Λ] [Algebra R Λ] (hP : IsCompact P)
     (hτ : ContinuousOn (ϕ.exitTime P) P) {L : Set P} (hL : ∀ x : P, x ∈ L ↔ ϕ.exitTime P x = 0)
@@ -101,13 +109,14 @@ private theorem injective_cohomologyMap_inclusion_setOf_forall_apply_mem {R : Ty
   rw [hfac, cohomologyMap_comp, ModuleCat.hom_comp, LinearMap.coe_comp]
   exact hinj.comp (injective_cohomologyMap_subtypeVal_setOf_forall_apply_mem hP hτ hL u hu)
 
-/-- **The Conley–Zehnder count of rest points.** Let `P` be a nonempty compact subset of a
+/-- *The Conley–Zehnder count of rest points.* Let {lean}`P` be a nonempty compact subset of a
 Hausdorff uniform space, for instance of a metric space, on which the exit time of a flow is
-continuous, and let `L` be the set of points of `P` of exit time zero. Suppose that cup product
-with a class `u ∈ H^K(P, L; Λ)` is injective on `Hⁿ(P; Λ)` for every `n`, for nonzero coefficients
-`Λ`, and that a function `W` continuous on the maximal invariant subset of `P` strictly decreases
-along every nonconstant orbit in it. Then the flow has at least `cl(H*(P; Λ)) + 1` rest points in
-`P`, for the cup length `cl` of Alexander–Spanier cohomology. -/
+continuous, and let {lean}`L` be the set of points of {lean}`P` of exit time zero. Suppose that cup
+product with a class $`u \in H^K(P, L; \Lambda)` is injective on $`H^n(P; \Lambda)` for every $`n`,
+for nonzero coefficients {lean}`Λ`, and that a function {lean}`W` continuous on the maximal
+invariant subset of {lean}`P` strictly decreases along every nonconstant orbit in it. Then the flow
+has at least $`\operatorname{cl}(H^*(P; \Lambda)) + 1` rest points in {lean}`P`, for the cup length
+$`\operatorname{cl}` of Alexander–Spanier cohomology. -/
 theorem cupLength_add_one_le_encard_setOf_mem_and_forall_apply_eq {R : Type w} [CommRing R]
     {Λ : Type v} [Ring Λ] [Algebra R Λ] [Nontrivial Λ] (hP : IsCompact P) (hPne : P.Nonempty)
     (hτ : ContinuousOn (ϕ.exitTime P) P) {L : Set P} (hL : ∀ x : P, x ∈ L ↔ ϕ.exitTime P x = 0)
@@ -144,10 +153,10 @@ theorem cupLength_add_one_le_encard_setOf_mem_and_forall_apply_eq {R : Type w} [
         rintro _ ⟨x, hx, rfl⟩
         exact ⟨hSP x.property, fun t ↦ congrArg Subtype.val (hx t)⟩
 
-/-- **Two rest points in an isolating block over a circle.** Under the hypotheses of
-`Flow.cupLength_add_one_le_encard_setOf_mem_and_forall_apply_eq` with real coefficients, if some
-continuous map `f : P → ℝ / pℤ` has nonzero angle class `[f] ∈ H¹(P; ℝ)`, then the flow has at
-least two rest points in `P`. -/
+/-- *Two rest points in an isolating block over a circle.* Under the hypotheses of
+{name}`Flow.cupLength_add_one_le_encard_setOf_mem_and_forall_apply_eq` with real coefficients, if
+some continuous map $`f \colon P \to \mathbb{R} / p\mathbb{Z}` has nonzero angle class
+$`[f] \in H^1(P; \mathbb{R})`, then the flow has at least two rest points in {lean}`P`. -/
 theorem two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero {R : Type w}
     [CommRing R] [Algebra R ℝ] (hP : IsCompact P) (hPne : P.Nonempty)
     (hτ : ContinuousOn (ϕ.exitTime P) P) {L : Set P} (hL : ∀ x : P, x ∈ L ↔ ϕ.exitTime P x = 0)

@@ -8,37 +8,40 @@ module
 public import TauCeti.Dynamics.LocalProduct.Shadowing
 public import TauCeti.Dynamics.NonwanderingSet
 
+set_option doc.verso true
+
 /-!
 # Periodic points of homeomorphisms with hyperbolic local product structure
 
-For a homeomorphism `f` of a compact metric space with hyperbolic local product structure
-(Bowen's axioms (A2) and (A3), `Homeomorph.HasHyperbolicLocalProductStructure`), the closing
+For a homeomorphism $`f` of a compact metric space with hyperbolic local product structure
+(Bowen's axioms (A2) and (A3), {name}`Homeomorph.HasHyperbolicLocalProductStructure`), the closing
 lemma turns every near return of an orbit into a nearby periodic orbit. Since a non-wandering
-point has near returns of points arbitrarily close to it, the non-wandering set `Ω(f)` is the
+point has near returns of points arbitrarily close to it, the non-wandering set $`\Omega(f)` is the
 closure of the set of periodic points.
 
-If moreover `f` is topologically transitive in forward time, every point is non-wandering, so the
-periodic points of `f` are dense: `f` satisfies Bowen's axiom (A1), and with (A2) and (A3) it
-satisfies Axiom A*. Dense periodic points are the starting point of spectral decomposition, in
-which the global unstable sets of periodic points cut `X` into finitely many pieces.
+If moreover $`f` is topologically transitive in forward time, every point is non-wandering, so the
+periodic points of $`f` are dense: $`f` satisfies Bowen's axiom (A1), and with (A2) and (A3) it
+satisfies Axiom A\*. Dense periodic points are the starting point of spectral decomposition, in
+which the global unstable sets of periodic points cut $`X` into finitely many pieces.
 
-Forward time matters: a homeomorphism with hyperbolic local product structure whose `ℤ`-action is
-transitive may have only finitely many periodic points, as for the shift on nondecreasing
-two-sided sequences of `0`s and `1`s.
+Forward time matters: a homeomorphism with hyperbolic local product structure whose
+$`\mathbb{Z}`-action is transitive may have only finitely many periodic points, as for the shift
+on nondecreasing two-sided sequences of $`0`s and $`1`s.
 
 ## Main results
 
-* `Homeomorph.HasHyperbolicLocalProductStructure.nonwanderingSet_eq_closure_periodicPts`: the
-  non-wandering set is the closure of the set of periodic points.
-* `Homeomorph.HasHyperbolicLocalProductStructure.dense_periodicPts`: if `f` is topologically
-  transitive in forward time, its periodic points are dense.
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.nonwanderingSet_eq_closure_periodicPts`:
+  the non-wandering set is the closure of the set of periodic points.
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.dense_periodicPts`: if $`f` is
+  topologically transitive in forward time, its periodic points are dense.
 
 ## References
 
-* R. Bowen, *Periodic points and measures for Axiom A diffeomorphisms*, Trans. Amer. Math. Soc.
+* R. Bowen, _Periodic points and measures for Axiom A diffeomorphisms_, Trans. Amer. Math. Soc.
   154 (1971), 377–397, Section 2: the axioms (A1)–(A3) and the closing property 2.5.
-* R. Bowen, *Equilibrium states and the ergodic theory of Anosov diffeomorphisms*, Lecture Notes
-  in Mathematics 470, Springer (1975), Chapter 3: `Ω(f)` is the closure of the periodic points.
+* R. Bowen, _Equilibrium states and the ergodic theory of Anosov diffeomorphisms_, Lecture Notes
+  in Mathematics 470, Springer (1975), Chapter 3: $`\Omega(f)` is the closure of the periodic
+  points.
 -/
 
 public section
@@ -49,7 +52,7 @@ namespace Homeomorph.HasHyperbolicLocalProductStructure
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X] {f : X ≃ₜ X}
 
-/-- For a homeomorphism `f` of a compact metric space with hyperbolic local product structure,
+/-- For a homeomorphism {lean}`f` of a compact metric space with hyperbolic local product structure,
 the non-wandering set is the closure of the set of periodic points. -/
 theorem nonwanderingSet_eq_closure_periodicPts (hf : f.HasHyperbolicLocalProductStructure) :
     nonwanderingSet f = closure (periodicPts f) := by
@@ -68,9 +71,9 @@ theorem nonwanderingSet_eq_closure_periodicPts (hf : f.HasHyperbolicLocalProduct
   have hzy₀ : dist z y ≤ ε / 2 := by simpa using hzy 0 n.zero_le
   exact ⟨z, mk_mem_periodicPts hn hz, by linarith [dist_triangle_right x z y, dist_comm x y]⟩
 
-/-- **Density of periodic points.** A homeomorphism `f` of a compact metric space with hyperbolic
-local product structure that is topologically transitive in forward time has dense periodic
-points, so it satisfies Bowen's Axiom A*. -/
+/-- *Density of periodic points.* A homeomorphism {lean}`f` of a compact metric space with
+hyperbolic local product structure that is topologically transitive in forward time has dense
+periodic points, so it satisfies Bowen's Axiom A\*. -/
 theorem dense_periodicPts (hf : f.HasHyperbolicLocalProductStructure)
     [MulAction.IsTopologicallyTransitive (IterateMulAct ⇑f) X] : Dense (periodicPts f) := by
   rw [dense_iff_closure_eq, ← hf.nonwanderingSet_eq_closure_periodicPts]

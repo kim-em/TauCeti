@@ -8,19 +8,23 @@ module
 public import TauCeti.Algebra.Group.Action.WithOne
 public import TauCeti.Dynamics.Ergodic.Action.AEInvariants
 public import TauCeti.Dynamics.Ergodic.Action.Factor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure-theoretic objects of a semigroup action with an identity adjoined
 
-An action of a semigroup `S` on `X` extends to a monoid action of `WithOne S`, the adjoined
-identity acting trivially (`TauCeti.instMulActionWithOne`). The following measure-theoretic objects
-are unchanged by this extension, since the identity imposes no condition, so results stated for
-measure-preserving monoid actions apply to actions of a bare semigroup through `WithOne S`:
+An action of a semigroup $`S` on $`X` extends to a monoid action of {forward_lean}`WithOne S`, the
+adjoined identity acting trivially ({name}`TauCeti.instMulActionWithOne`). The following
+measure-theoretic objects are unchanged by this extension, since the identity imposes no condition,
+so results stated for measure-preserving monoid actions apply to actions of a bare semigroup through
+{forward_lean}`WithOne S`:
 
-* `TauCeti.smulInvariantMeasure_withOne_iff`, `TauCeti.ergodicSMul_withOne_iff`: invariance and
-  ergodicity of a measure;
-* `TauCeti.aeSMulInvariants_withOne`: the invariant σ-algebra;
-* `TauCeti.isFactorMapSMul_withOne_iff`: factor maps.
+* {forward}`TauCeti.smulInvariantMeasure_withOne_iff`, {forward}`TauCeti.ergodicSMul_withOne_iff`:
+  invariance and ergodicity of a measure;
+* {forward}`TauCeti.aeSMulInvariants_withOne`: the invariant σ-algebra;
+* {forward}`TauCeti.isFactorMapSMul_withOne_iff`: factor maps.
 -/
 
 public section
@@ -73,7 +77,7 @@ theorem ergodicSMul_withOne_iff : ErgodicSMul (WithOne S) X μ ↔ ErgodicSMul S
 instance instErgodicSMulWithOne [ErgodicSMul S X μ] : ErgodicSMul (WithOne S) X μ :=
   ergodicSMul_withOne_iff.2 inferInstance
 
-/-- Each parameter of the extended action preserves `μ` when each semigroup parameter does. -/
+/-- Each parameter of the extended action preserves {lean}`μ` when each semigroup parameter does. -/
 theorem measurePreserving_withOne_smul (hμ : ∀ s : S, MeasurePreserving (s • ·) μ μ) :
     ∀ g : WithOne S, MeasurePreserving (g • · : X → X) μ μ :=
   (forall_withOne_smul_iff (P := fun f ↦ MeasurePreserving f μ μ) (.id μ)).2 hμ

@@ -8,19 +8,22 @@ module
 public import TauCeti.Dynamics.Ergodic.GaussMap.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Analysis.SpecialFunctions.Integrals.Log.NegLogDivOneAdd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss integral of the negative logarithm
 
-The function `x ↦ -log x` is integrable for the Gauss measure `μ_G`, and
-`∫ -log x dμ_G = π ^ 2 / (12 log 2)`. The Gauss measure is Lebesgue measure on `(0, 1]` with
-density `1 / ((1 + x) log 2)`, so the integral is `1 / log 2` times
-`∫₀¹ -log x / (1 + x) dx = π ^ 2 / 12` (`TauCeti.integral_neg_log_div_one_add`).
+The function $`x \mapsto -\log x` is integrable for the Gauss measure $`\mu_G`, and
+$`\int -\log x \, d\mu_G = \pi^2 / (12 \log 2)`. The Gauss measure is Lebesgue measure on $`(0, 1]`
+with density $`1 / ((1 + x) \log 2)`, so the integral is $`1 / \log 2` times
+$`\int_0^1 -\log x / (1 + x) \, dx = \pi^2 / 12` ({name}`TauCeti.integral_neg_log_div_one_add`).
 
 ## Main statements
 
-* `TauCeti.integrable_neg_log_gaussMeasure`: `x ↦ -log x` is `μ_G`-integrable.
-* `TauCeti.integral_neg_log_gaussMeasure`: `∫ -log x dμ_G = π ^ 2 / (12 log 2)`.
+* {forward}`TauCeti.integrable_neg_log_gaussMeasure`: $`x \mapsto -\log x` is $`\mu_G`-integrable.
+* {forward}`TauCeti.integral_neg_log_gaussMeasure`: $`\int -\log x \, d\mu_G = \pi^2 / (12 \log 2)`.
 
 ## References
 
@@ -35,7 +38,7 @@ open MeasureTheory Real Set
 
 namespace TauCeti
 
-/-- On `(0, 1]`, the Gauss density times `-log x` is `-log x / (1 + x) / log 2`. -/
+/-- On $`(0, 1]`, the Gauss density times $`-\log x` is {lean}`-log x / (1 + x) / log 2`. -/
 private theorem eqOn_gaussDensity_smul_neg_log :
     EqOn (fun x : ℝ ↦ (ENNReal.ofReal (1 / ((1 + x) * log 2))).toReal • -log x)
       (fun x ↦ -log x / (1 + x) / log 2) (Ioc 0 1) := fun x hx ↦ by
@@ -44,8 +47,8 @@ private theorem eqOn_gaussDensity_smul_neg_log :
     (log_nonneg one_le_two))), smul_eq_mul, one_div, mul_inv]
   ring
 
-/-- **Integrability of the negative logarithm for the Gauss measure.** The function
-`x ↦ -log x` is integrable for the Gauss measure `μ_G`. -/
+/-- *Integrability of the negative logarithm for the Gauss measure.* The function
+$`x \mapsto -\log x` is integrable for the Gauss measure $`\mu_G`. -/
 theorem integrable_neg_log_gaussMeasure : Integrable (fun x : ℝ ↦ -log x) gaussMeasure := by
   rw [gaussMeasure_def, integrable_withDensity_iff_integrable_smul' (by fun_prop)
     (ae_of_all _ fun _ ↦ ENNReal.ofReal_lt_top)]
@@ -53,8 +56,8 @@ theorem integrable_neg_log_gaussMeasure : Integrable (fun x : ℝ ↦ -log x) ga
   exact ((intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).1
     intervalIntegrable_neg_log_div_one_add).div_const (log 2)
 
-/-- **Evaluation of the Gauss logarithmic observable.**
-`∫ -log x dμ_G = π ^ 2 / (12 log 2)`. -/
+/-- *Evaluation of the Gauss logarithmic observable.*
+$`\int -\log x \, d\mu_G = \pi^2 / (12 \log 2)`. -/
 theorem integral_neg_log_gaussMeasure : ∫ x, -log x ∂gaussMeasure = π ^ 2 / (12 * log 2) := by
   rw [gaussMeasure_def, integral_withDensity_eq_integral_toReal_smul (by fun_prop)
     (ae_of_all _ fun _ ↦ ENNReal.ofReal_lt_top),

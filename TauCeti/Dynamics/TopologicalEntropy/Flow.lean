@@ -13,49 +13,60 @@ import TauCeti.Data.EReal.Operations
 import TauCeti.Dynamics.Entropy.Equicontinuous
 import TauCeti.Dynamics.TopologicalEntropy.Inverse
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Topological entropy of the time-`t` maps of a continuous flow
+# Topological entropy of the time-$`t` maps of a continuous flow
 
-For a continuous real flow `ϕ` on a compact uniform space, the topological entropy of the
-time-`t` map is proportional to `|t|`:
-`coverEntropy (ϕ t) univ = |t| * coverEntropy (ϕ 1) univ`. In particular the entropy of a flow
-depends on its time scale: the time change `t ↦ ϕ (c * t)` multiplies it by `c > 0`.
+For a continuous real flow $`\phi` on a compact uniform space, the topological entropy of the
+time-$`t` map is proportional to $`|t|`:
+$`\operatorname{coverEntropy}(\phi(t), \operatorname{univ}) = |t| \cdot \operatorname{coverEntropy}(\phi(1), \operatorname{univ})`.
+In particular the entropy of a flow depends on its time scale: the time change
+$`t \mapsto \phi(c \cdot t)` multiplies it by $`c > 0`.
 
-The proof compares Bowen balls at two positive times `s` and `t`. By uniform continuity of
-`(u, x) ↦ ϕ u x` on the compact set `[0, s] × X`, every entourage `U` has an entourage `V` such
-that `V`-close points stay `U`-close under `ϕ u` for all `u ∈ [0, s]`. Then two points that are
-`V`-close along `N` steps of `ϕ s` are `U`-close along the whole flow segment of length `N * s`,
-hence along `m` steps of `ϕ t` whenever `m * t ≤ N * s`. Taking `N = ⌈(t / s) * m⌉₊` gives
-`coverEntropy (ϕ t) F ≤ (t / s) * coverEntropy (ϕ s) F` for every set `F`; exchanging `s` and `t`
-gives equality. Negative times reduce to positive ones through the inverse homeomorphism, and
-time `0` is the identity, of entropy `0`.
+The proof compares Bowen balls at two positive times $`s` and $`t`. By uniform continuity of
+$`(u, x) \mapsto \phi u x` on the compact set $`[0, s] \times X`, every entourage $`U` has an
+entourage $`V` such that $`V`-close points stay $`U`-close under $`\phi u` for all $`u \in [0, s]`.
+Then two points that are $`V`-close along $`N` steps of $`\phi s` are $`U`-close along the whole
+flow segment of length $`N \cdot s`, hence along $`m` steps of $`\phi t` whenever
+$`m \cdot t \le N \cdot s`. Taking $`N = \lceil(t / s) \cdot m\rceil_+` gives
+$`\operatorname{coverEntropy}(\phi(t), F) \le (t / s) \cdot \operatorname{coverEntropy}(\phi(s), F)`
+for every set $`F`; exchanging $`s` and $`t` gives equality. Negative times reduce to positive ones
+through the inverse homeomorphism, and time $`0` is the identity, of entropy $`0`.
 
 ## Main results
 
-* `Flow.flowBowenEntourage`: continuous-orbit closeness through a closed time window.
-* `Flow.mem_flowBowenEntourage_add`: closeness on two consecutive time blocks concatenates.
-* `Flow.flowBowenEntourage_comp_subset` and `Flow.flowBowenEntourage_inv`: compatibility with
-  composition and inversion of relations.
-* `Flow.flowBowenEntourage_subset_dynEntourage` and
-  `Flow.dynEntourage_subset_flowBowenEntourage`: comparison with the time-one dynamical entourage.
-* `TauCeti.exists_mem_uniformity_forall_mem_flow_mem_of_isCompact`: uniform equicontinuity of the
-  time-`u` maps for `u` in a compact set of times.
-* `TauCeti.dynEntourage_flow_subset`: the comparison of dynamical entourages of `ϕ s` and `ϕ t`.
-* `TauCeti.coverEntropy_flow_le`, `TauCeti.coverEntropyInf_flow_le`: for `0 < s` and `0 < t`, the
-  entropy of `ϕ t` on any set is at most `t / s` times that of `ϕ s`.
-* `TauCeti.coverEntropy_flow_eq_div_mul`, `TauCeti.coverEntropyInf_flow_eq_div_mul`: equality.
-* `TauCeti.coverEntropy_flow_of_pos`: `coverEntropy (ϕ t) F = t * coverEntropy (ϕ 1) F` for
-  `t > 0`.
-* `TauCeti.coverEntropy_flow_univ`: `coverEntropy (ϕ t) univ = |t| * coverEntropy (ϕ 1) univ` for
-  every real `t`, on a nonempty compact space.
-* `TauCeti.coverEntropyInf_flow_univ`: the same for the `liminf` entropy `coverEntropyInf`.
+* {forward}`Flow.flowBowenEntourage`: continuous-orbit closeness through a closed time window.
+* {forward}`Flow.mem_flowBowenEntourage_add`: closeness on two consecutive time blocks concatenates.
+* {forward}`Flow.flowBowenEntourage_comp_subset` and {forward}`Flow.flowBowenEntourage_inv`:
+  compatibility with composition and inversion of relations.
+* {forward}`Flow.flowBowenEntourage_subset_dynEntourage` and
+  {forward}`Flow.dynEntourage_subset_flowBowenEntourage`: comparison with the time-one dynamical
+  entourage.
+* {forward}`TauCeti.exists_mem_uniformity_forall_mem_flow_mem_of_isCompact`: uniform equicontinuity
+  of the time-$`u` maps for $`u` in a compact set of times.
+* {forward}`TauCeti.dynEntourage_flow_subset`: the comparison of dynamical entourages of $`\phi s`
+  and $`\phi t`.
+* {forward}`TauCeti.coverEntropy_flow_le`, {forward}`TauCeti.coverEntropyInf_flow_le`: for $`0 < s`
+  and $`0 < t`, the entropy of $`\phi t` on any set is at most $`t / s` times that of $`\phi s`.
+* {forward}`TauCeti.coverEntropy_flow_eq_div_mul`,
+  {forward}`TauCeti.coverEntropyInf_flow_eq_div_mul`: equality.
+* {forward}`TauCeti.coverEntropy_flow_of_pos`:
+  $`\operatorname{coverEntropy}(\phi(t), F) = t \cdot \operatorname{coverEntropy}(\phi(1), F)` for
+  $`t > 0`.
+* {forward}`TauCeti.coverEntropy_flow_univ`:
+  $`\operatorname{coverEntropy}(\phi(t), \operatorname{univ}) = |t| \cdot \operatorname{coverEntropy}(\phi(1), \operatorname{univ})`
+  for every real $`t`, on a nonempty compact space.
+* {forward}`TauCeti.coverEntropyInf_flow_univ`: the same for the $`\liminf` entropy
+  {name}`Dynamics.coverEntropyInf`.
 
 ## References
 
-* R. Bowen, *Entropy for group endomorphisms and homogeneous spaces*, Trans. Amer. Math. Soc. 153
-  (1971), 401–414: the entropy of the time-`t` maps of a continuous flow on a compact metric space
-  is `|t|` times that of the time-`1` map.
+* R. Bowen, _Entropy for group endomorphisms and homogeneous spaces_, Trans. Amer. Math. Soc. 153
+  (1971), 401–414: the entropy of the time-$`t` maps of a continuous flow on a compact metric space
+  is $`|t|` times that of the time-$`1` map.
 -/
 
 public section
@@ -71,8 +82,9 @@ section Comparison
 
 variable [TopologicalSpace X]
 
-/-- If `V`-close points stay `U`-close under `ϕ u` for `u ∈ [0, s]`, then points `V`-close along
-`N` steps of `ϕ s` are `U`-close along `m` steps of `ϕ t` whenever `m * t ≤ N * s`. -/
+/-- If {lean}`V`-close points stay {lean}`U`-close under $`\phi u` for $`u \in [0, s]`, then points
+{lean}`V`-close along {lean}`N` steps of {lean}`ϕ s` are {lean}`U`-close along {lean}`m` steps of
+$`\phi t` whenever $`m \cdot t \le N \cdot s`. -/
 theorem dynEntourage_flow_subset (ϕ : Flow ℝ X) {s t : ℝ} (ht : 0 < t) {U V : SetRel X X}
     (hV : ∀ x y, (x, y) ∈ V → ∀ u ∈ Icc 0 s, (ϕ u x, ϕ u y) ∈ U) {m N : ℕ}
     (hmN : m * t ≤ N * s) :
@@ -98,8 +110,8 @@ theorem dynEntourage_flow_subset (ϕ : Flow ℝ X) {s t : ℝ} (ht : 0 < t) {U V
   rw [key, key]
   exact hV _ _ (hxy k hkN) _ hu
 
-/-- Minimal covers for `ϕ t` at `m` steps are no larger than those for `ϕ s` at `N` steps, under
-the hypotheses of `dynEntourage_flow_subset`. -/
+/-- Minimal covers for {lean}`ϕ t` at {lean}`m` steps are no larger than those for {lean}`ϕ s` at
+{lean}`N` steps, under the hypotheses of {name}`dynEntourage_flow_subset`. -/
 theorem coverMincard_flow_le (ϕ : Flow ℝ X) {s t : ℝ} (ht : 0 < t) {U V : SetRel X X}
     (hV : ∀ x y, (x, y) ∈ V → ∀ u ∈ Icc 0 s, (ϕ u x, ϕ u y) ∈ U) (F : Set X) {m N : ℕ}
     (hmN : m * t ≤ N * s) :
@@ -112,7 +124,7 @@ private theorem le_natCeil_mul {s t : ℝ} (hs : 0 < s) (m : ℕ) :
   calc (m : ℝ) * t = t / s * m * s := by field_simp
     _ ≤ ⌈t / s * m⌉₊ * s := mul_le_mul_of_nonneg_right this hs.le
 
-/-- The entourage-level `limsup` comparison between `ϕ t` and `ϕ s`. -/
+/-- The entourage-level {name}`limsup` comparison between {lean}`ϕ t` and {lean}`ϕ s`. -/
 theorem coverEntropyEntourage_flow_le (ϕ : Flow ℝ X) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) {U V : SetRel X X}
     (hV : ∀ x y, (x, y) ∈ V → ∀ u ∈ Icc 0 s, (ϕ u x, ϕ u y) ∈ U) (F : Set X) :
@@ -129,7 +141,7 @@ theorem coverEntropyEntourage_flow_le (ϕ : Flow ℝ X) {s t : ℝ}
           (EReal.tendsto_natCeil_mul_div_atTop hts.le) (EReal.coe_ne_zero.2 hts.ne')
           (EReal.coe_ne_top _)
 
-/-- The entourage-level `liminf` comparison between `ϕ t` and `ϕ s`. -/
+/-- The entourage-level {name}`liminf` comparison between {lean}`ϕ t` and {lean}`ϕ s`. -/
 theorem coverEntropyInfEntourage_flow_le (ϕ : Flow ℝ X) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) {U V : SetRel X X}
     (hV : ∀ x y, (x, y) ∈ V → ∀ u ∈ Icc 0 s, (ϕ u x, ϕ u y) ∈ U) (F : Set X) :
@@ -153,9 +165,9 @@ section Compact
 
 variable [UniformSpace X] [CompactSpace X] (ϕ : Flow ℝ X)
 
-/-- On a compact uniform space, the time-`u` maps of a real flow for `u` in a compact set `K` of
-times are uniformly equicontinuous: every entourage `U` has an entourage `V` whose pairs stay in
-`U` under all of them. -/
+/-- On a compact uniform space, the time-$`u` maps of a real flow for $`u` in a compact set
+{lean}`K` of times are uniformly equicontinuous: every entourage {lean}`U` has an entourage $`V`
+whose pairs stay in {lean}`U` under all of them. -/
 theorem exists_mem_uniformity_forall_mem_flow_mem_of_isCompact {K : Set ℝ} (hK : IsCompact K)
     {U : SetRel X X} (hU : U ∈ 𝓤 X) :
     ∃ V ∈ 𝓤 X, ∀ x y, (x, y) ∈ V → ∀ u ∈ K, (ϕ u x, ϕ u y) ∈ U := by
@@ -172,8 +184,8 @@ theorem exists_mem_uniformity_forall_mem_flow_mem_of_isCompact {K : Set ℝ} (hK
   refine ⟨B, hB, fun x y hxy u hu ↦ ?_⟩
   exact hAB (mk_mem_prod (refl_mem_uniformity hA) hxy) ⟨⟨hu, mem_univ x⟩, ⟨hu, mem_univ y⟩⟩
 
-/-- For a continuous flow on a compact uniform space and `0 < s`, `0 < t`, the topological entropy
-of `ϕ t` on any set is at most `t / s` times that of `ϕ s`. -/
+/-- For a continuous flow on a compact uniform space and $`0 < s`, $`0 < t`, the topological entropy
+of {lean}`ϕ t` on any set is at most $`t / s` times that of {lean}`ϕ s`. -/
 theorem coverEntropy_flow_le {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (F : Set X) :
     coverEntropy (ϕ t) F ≤ ((t / s : ℝ) : EReal) * coverEntropy (ϕ s) F := by
   refine iSup₂_le fun U hU ↦ ?_
@@ -183,8 +195,8 @@ theorem coverEntropy_flow_le {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (F : Set X) :
     mul_le_mul_of_nonneg_left (coverEntropyEntourage_le_coverEntropy _ F hV)
       (EReal.coe_nonneg.2 (div_pos ht hs).le)
 
-/-- For a continuous flow on a compact uniform space and `0 < s`, `0 < t`, the `liminf`
-topological entropy of `ϕ t` on any set is at most `t / s` times that of `ϕ s`. -/
+/-- For a continuous flow on a compact uniform space and $`0 < s`, $`0 < t`, the {name}`liminf`
+topological entropy of {lean}`ϕ t` on any set is at most $`t / s` times that of {lean}`ϕ s`. -/
 theorem coverEntropyInf_flow_le {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (F : Set X) :
     coverEntropyInf (ϕ t) F ≤ ((t / s : ℝ) : EReal) * coverEntropyInf (ϕ s) F := by
   refine iSup₂_le fun U hU ↦ ?_
@@ -194,36 +206,36 @@ theorem coverEntropyInf_flow_le {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (F : Set X
     mul_le_mul_of_nonneg_left (coverEntropyInfEntourage_le_coverEntropyInf _ F hV)
       (EReal.coe_nonneg.2 (div_pos ht hs).le)
 
-/-- For a continuous flow on a compact uniform space and `0 < s`, `0 < t`, the topological entropy
-of `ϕ t` on any set is `t / s` times that of `ϕ s`. -/
+/-- For a continuous flow on a compact uniform space and $`0 < s`, $`0 < t`, the topological entropy
+of {lean}`ϕ t` on any set is $`t / s` times that of {lean}`ϕ s`. -/
 theorem coverEntropy_flow_eq_div_mul {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (F : Set X) :
     coverEntropy (ϕ t) F = ((t / s : ℝ) : EReal) * coverEntropy (ϕ s) F :=
   (coverEntropy_flow_le ϕ hs ht F).antisymm
     ((EReal.coe_mul_le_iff_le_coe_inv_mul (div_pos ht hs)).2
       (inv_div t s ▸ coverEntropy_flow_le ϕ ht hs F))
 
-/-- For a continuous flow on a compact uniform space and `0 < s`, `0 < t`, the `liminf`
-topological entropy of `ϕ t` on any set is `t / s` times that of `ϕ s`. -/
+/-- For a continuous flow on a compact uniform space and $`0 < s`, $`0 < t`, the {name}`liminf`
+topological entropy of {lean}`ϕ t` on any set is $`t / s` times that of {lean}`ϕ s`. -/
 theorem coverEntropyInf_flow_eq_div_mul {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (F : Set X) :
     coverEntropyInf (ϕ t) F = ((t / s : ℝ) : EReal) * coverEntropyInf (ϕ s) F :=
   (coverEntropyInf_flow_le ϕ hs ht F).antisymm
     ((EReal.coe_mul_le_iff_le_coe_inv_mul (div_pos ht hs)).2
       (inv_div t s ▸ coverEntropyInf_flow_le ϕ ht hs F))
 
-/-- For a continuous flow on a compact uniform space and `t > 0`, the topological entropy of the
-time-`t` map on any set is `t` times that of the time-`1` map. -/
+/-- For a continuous flow on a compact uniform space and $`t > 0`, the topological entropy of the
+time-{lean}`t` map on any set is {lean}`t` times that of the time-$`1` map. -/
 theorem coverEntropy_flow_of_pos {t : ℝ} (ht : 0 < t) (F : Set X) :
     coverEntropy (ϕ t) F = t * coverEntropy (ϕ 1) F := by
   simpa using coverEntropy_flow_eq_div_mul ϕ one_pos ht F
 
-/-- For a continuous flow on a compact uniform space and `t > 0`, the `liminf` topological entropy
-of the time-`t` map on any set is `t` times that of the time-`1` map. -/
+/-- For a continuous flow on a compact uniform space and $`t > 0`, the {name}`liminf` topological
+entropy of the time-{lean}`t` map on any set is {lean}`t` times that of the time-$`1` map. -/
 theorem coverEntropyInf_flow_of_pos {t : ℝ} (ht : 0 < t) (F : Set X) :
     coverEntropyInf (ϕ t) F = t * coverEntropyInf (ϕ 1) F := by
   simpa using coverEntropyInf_flow_eq_div_mul ϕ one_pos ht F
 
 /-- For a continuous flow on a nonempty compact uniform space, the topological entropy of the
-time-`t` map is `|t|` times that of the time-`1` map, for every real `t`. -/
+time-{lean}`t` map is $`|t|` times that of the time-$`1` map, for every real {lean}`t`. -/
 theorem coverEntropy_flow_univ [Nonempty X] (t : ℝ) :
     coverEntropy (ϕ t) univ = |t| * coverEntropy (ϕ 1) univ := by
   rcases lt_trichotomy t 0 with ht | rfl | ht
@@ -235,8 +247,9 @@ theorem coverEntropy_flow_univ [Nonempty X] (t : ℝ) :
   · rw [abs_of_pos ht]
     exact coverEntropy_flow_of_pos ϕ ht univ
 
-/-- For a continuous flow on a nonempty compact uniform space, the `liminf` topological entropy of
-the time-`t` map is `|t|` times that of the time-`1` map, for every real `t`. -/
+/-- For a continuous flow on a nonempty compact uniform space, the {name}`liminf` topological
+entropy of the time-{lean}`t` map is $`|t|` times that of the time-$`1` map, for every real
+{lean}`t`. -/
 theorem coverEntropyInf_flow_univ [Nonempty X] (t : ℝ) :
     coverEntropyInf (ϕ t) univ = |t| * coverEntropyInf (ϕ 1) univ := by
   rcases lt_trichotomy t 0 with ht | rfl | ht
@@ -261,7 +274,7 @@ open scoped SetRel
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Pairs whose flow orbits stay in `U` at each time in the closed interval `[0,t]`. -/
+/-- Pairs whose flow orbits stay in {lean}`U` at each time in the closed interval $`[0,t]`. -/
 def flowBowenEntourage (ϕ : Flow ℝ X) (U : SetRel X X) (t : ℝ) : SetRel X X :=
   {p | ∀ s ∈ Icc 0 t, (ϕ s p.1, ϕ s p.2) ∈ U}
 
@@ -271,9 +284,9 @@ theorem mem_flowBowenEntourage_iff (ϕ : Flow ℝ X) {U : SetRel X X} {t : ℝ} 
     (x, y) ∈ flowBowenEntourage ϕ U t ↔ ∀ s ∈ Icc 0 t, (ϕ s x, ϕ s y) ∈ U :=
   Iff.rfl
 
-/-- Bowen closeness on two consecutive time blocks concatenates: closeness through `[0, a]`,
-followed by closeness of the time-`a` images through `[0, b]`, gives closeness through
-`[0, a + b]`. -/
+/-- Bowen closeness on two consecutive time blocks concatenates: closeness through $`[0, a]`,
+followed by closeness of the time-{lean}`a` images through $`[0, b]`, gives closeness through
+$`[0, a + b]`. -/
 theorem mem_flowBowenEntourage_add (ϕ : Flow ℝ X) {U : SetRel X X} {a b : ℝ} {x y : X}
     (h₁ : (x, y) ∈ flowBowenEntourage ϕ U a) (h₂ : (ϕ a x, ϕ a y) ∈ flowBowenEntourage ϕ U b) :
     (x, y) ∈ flowBowenEntourage ϕ U (a + b) := by
@@ -333,8 +346,8 @@ theorem dynEntourage_subset_flowBowenEntourage (ϕ : Flow ℝ X) {U V : SetRel X
     rw [← ϕ.map_nsmul, nsmul_one, ← ϕ.map_add, sub_add_cancel]
   simpa only [heq] using hV _ _ (hxy k hk) _ hu
 
-/-- Closeness through the window `[0,t]` for the time change by `c > 0` is closeness through the
-window `[0,c * t]` for the original flow. -/
+/-- Closeness through the window $`[0,t]` for the time change by $`c > 0` is closeness through the
+window $`[0,c \cdot t]` for the original flow. -/
 theorem flowBowenEntourage_timeChange (ϕ : Flow ℝ X) (U : SetRel X X) {c : ℝ} (hc : 0 < c)
     (t : ℝ) : flowBowenEntourage (ϕ.timeChange c) U t = flowBowenEntourage ϕ U (c * t) := by
   ext ⟨x, y⟩

@@ -12,27 +12,31 @@ import Mathlib.Dynamics.TopologicalEntropy.Semiconj
 import TauCeti.Analysis.Normed.Group.AddCircle
 import TauCeti.Dynamics.Circle.BinaryExpansion
 import TauCeti.Dynamics.Entropy.FullShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological entropy of the doubling map
 
-The doubling map `x ↦ 2 • x` of `UnitAddCircle` has topological entropy `log 2`
-(`TauCeti.coverEntropy_two_nsmul_unitAddCircle`).
+The doubling map $`x \mapsto 2 \cdot x` of {name}`UnitAddCircle` has topological entropy $`\log 2`
+({forward}`TauCeti.coverEntropy_two_nsmul_unitAddCircle`).
 
-* Upper bound: binary expansion `TauCeti.binaryExpansion` is a uniformly continuous surjection
-  from the one-sided full shift on `Fin 2` onto the circle which semiconjugates the shift to the
-  doubling map, so the entropy is at most that of the full shift, `log 2`
-  (`TauCeti.coverEntropy_shift_nat`).
-* Lower bound: the `2^n` points `j / 2^n`, the image of `ZMod.toAddCircle` on `ZMod (2^n)`, form
-  a dynamical net at scale `1/8` and time `n`. For
-  `d ≠ 0` with `2^n • d = 0`, some `2^k • d` with `k < n` has norm at least `1/4`
-  (`AddCircle.exists_le_norm_two_pow_nsmul`), since doubling a point of norm less than `1/4`
+* Upper bound: binary expansion {name}`TauCeti.binaryExpansion` is a uniformly continuous surjection
+  from the one-sided full shift on {lean}`Fin 2` onto the circle which semiconjugates the shift to
+  the doubling map, so the entropy is at most that of the full shift, $`\log 2`
+  ({name}`TauCeti.coverEntropy_shift_nat`).
+* Lower bound: the $`2^n` points $`j / 2^n`, the image of {name}`ZMod.toAddCircle` on
+  {forward_lean}`ZMod (2^n)`, form a dynamical net at scale $`1/8` and time $`n`. For $`d \ne 0`
+  with $`2^n \cdot d = 0`, some $`2^k \cdot d` with $`k < n` has norm at least $`1/4`
+  ({name}`AddCircle.exists_le_norm_two_pow_nsmul`), since doubling a point of norm less than $`1/4`
   doubles its norm.
 
 ## Main results
 
-* `TauCeti.coverEntropy_two_nsmul_unitAddCircle`,
-  `TauCeti.coverEntropyInf_two_nsmul_unitAddCircle`: the doubling map has entropy `log 2`.
+* {forward}`TauCeti.coverEntropy_two_nsmul_unitAddCircle`,
+  {forward}`TauCeti.coverEntropyInf_two_nsmul_unitAddCircle`: the doubling map has entropy
+  $`\log 2`.
 -/
 
 public section
@@ -42,14 +46,14 @@ namespace TauCeti
 open Dynamics Set Filter ExpGrowth
 open scoped ENNReal
 
-/-- The discrete uniform structure on `Fin n`, whose topology is Mathlib's discrete topology on
-`Fin n`. -/
+/-- The discrete uniform structure on {lean}`Fin n`, whose topology is Mathlib's discrete topology
+on {lean}`Fin n`. -/
 private abbrev finUniformSpace (n : ℕ) : UniformSpace (Fin n) := ⊥
 
 attribute [local instance] finUniformSpace
 
-/-- Distinct points `a / 2^n`, `b / 2^n` of the circle (images of `ZMod.toAddCircle`) are
-`1/4`-separated by some iterate of the doubling map before time `n`. -/
+/-- Distinct points $`a / 2^n`, $`b / 2^n` of the circle (images of {name}`ZMod.toAddCircle`) are
+$`1/4`-separated by some iterate of the doubling map before time {lean}`n`. -/
 private lemma exists_le_dist_toAddCircle {n : ℕ} {a b : ZMod (2 ^ n)} (hab : a ≠ b) :
     ∃ k < n, 1 / 4 ≤
       dist ((fun z : UnitAddCircle ↦ 2 • z)^[k] (ZMod.toAddCircle a))
@@ -63,7 +67,8 @@ private lemma exists_le_dist_toAddCircle {n : ℕ} {a b : ZMod (2 ^ n)} (hab : a
   refine ⟨k, hk, ?_⟩
   rwa [smul_iterate_apply, smul_iterate_apply, dist_eq_norm, ← smul_sub, ← map_sub]
 
-/-- The `2^n` points `j / 2^n` of the circle form a dynamical net at scale `1/8` and time `n`. -/
+/-- The $`2^n` points $`j / 2^n` of the circle form a dynamical net at scale $`1/8` and time
+{lean}`n`. -/
 private lemma pow_le_netMaxcard (n : ℕ) :
     (2 : ℕ∞) ^ n ≤ netMaxcard (fun z : UnitAddCircle ↦ 2 • z) univ
       {p | dist p.1 p.2 < 1 / 8} n := by
@@ -93,7 +98,7 @@ private lemma pow_le_netMaxcard (n : ℕ) :
   have := hnet.card_le_netMaxcard
   rwa [hcard, Nat.cast_pow, Nat.cast_ofNat] at this
 
-/-- The doubling map of the circle has topological entropy at least `log 2`. -/
+/-- The doubling map of the circle has topological entropy at least $`\log 2`. -/
 private lemma log_two_le_netEntropyInfEntourage :
     ENNReal.log 2 ≤ netEntropyInfEntourage (fun z : UnitAddCircle ↦ 2 • z) univ
       {p | dist p.1 p.2 < 1 / 8} := by
@@ -105,7 +110,8 @@ private lemma mem_uniformity_dist_lt_eighth :
     {p : UnitAddCircle × UnitAddCircle | dist p.1 p.2 < 1 / 8} ∈ uniformity UnitAddCircle :=
   Metric.dist_mem_uniformity (by norm_num)
 
-/-- **Check.** The doubling map `x ↦ 2 • x` of the circle has topological entropy `log 2`. -/
+/-- *Check.* The doubling map $`x \mapsto 2 \cdot x` of the circle has topological entropy
+$`\log 2`. -/
 theorem coverEntropy_two_nsmul_unitAddCircle :
     coverEntropy (fun z : UnitAddCircle ↦ 2 • z) univ = ENNReal.log 2 := by
   refine le_antisymm ?_ ?_
@@ -120,7 +126,8 @@ theorem coverEntropy_two_nsmul_unitAddCircle :
       (netEntropyInfEntourage_le_coverEntropyInf _ _ mem_uniformity_dist_lt_eighth).trans
         (coverEntropyInf_le_coverEntropy _ _)
 
-/-- **Check.** The `liminf` topological entropy of the doubling map of the circle is `log 2`. -/
+/-- *Check.* The {name}`liminf` topological entropy of the doubling map of the circle is $`\log 2`.
+-/
 theorem coverEntropyInf_two_nsmul_unitAddCircle :
     coverEntropyInf (fun z : UnitAddCircle ↦ 2 • z) univ = ENNReal.log 2 :=
   (coverEntropyInf_eq_coverEntropy _ (mapsTo_univ _ _)).trans coverEntropy_two_nsmul_unitAddCircle

@@ -7,16 +7,21 @@ module
 
 public import TauCeti.Dynamics.SymbolicDynamics.Subshift
 public import Mathlib.Dynamics.SymbolicDynamics.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subshifts of a group acting on itself are Mathlib's subshifts
 
-When the index set is the group `Γ` itself, acting by left multiplication, a subshift
-`TauCeti.Subshift Γ Γ S` is the same as Mathlib's `SymbolicDynamics.FullShift.MulSubshift S Γ`,
-a closed set of configurations invariant under the shifts
-`SymbolicDynamics.FullShift.mulShift g ω = fun h => ω (g * h)`. The two invariance conditions
-match through `g • ω = mulShift g⁻¹ ω` (`TauCeti.Subshift.coe_smul_eq_mulShift`), and as `g` runs
-over `Γ` so does `g⁻¹`. The identification is `TauCeti.Subshift.equivMulSubshift`.
+When the index set is the group $`\Gamma` itself, acting by left multiplication, a subshift
+{name}`TauCeti.Subshift` over $`\Gamma` with alphabet $`S` is the same as Mathlib's
+{name}`SymbolicDynamics.FullShift.MulSubshift` over $`\Gamma` with alphabet $`S`, a closed set of
+configurations invariant under the shifts
+$`\operatorname{mulShift}(g, \omega) = (h \mapsto \omega(g h))`. The two invariance conditions match
+through $`g \cdot \omega = \operatorname{mulShift}(g^{-1}, \omega)`
+({forward}`TauCeti.Subshift.coe_smul_eq_mulShift`), and as $`g` runs over $`\Gamma` so does
+$`g^{-1}`. The identification is {forward}`TauCeti.Subshift.equivMulSubshift`.
 -/
 
 public section
@@ -25,8 +30,8 @@ open Set SymbolicDynamics.FullShift
 
 namespace SymbolicDynamics.FullShift
 
-/-- Mathlib's shift by `g` is precomposition with the action of `g` on `G` by left
-multiplication: `mulShift g ω = fun i => ω (g • i)`. -/
+/-- Mathlib's shift by {lean}`g` is precomposition with the action of {lean}`g` on {lean}`G` by left
+multiplication: {lean}`mulShift g ω = fun i => ω (g • i)`. -/
 theorem mulShift_eq_fun_smul {G S : Type*} [Monoid G] (g : G) (ω : G → S) :
     mulShift g ω = fun i => ω (g • i) :=
   (rfl)
@@ -37,14 +42,14 @@ namespace TauCeti.Subshift
 
 variable {Γ S : Type*} [Group Γ] [TopologicalSpace S]
 
-/-- For `Γ` acting on itself by left multiplication, the action on a subshift is Mathlib's shift
-by the inverse: `g • ω = mulShift g⁻¹ ω`. -/
+/-- For {lean}`Γ` acting on itself by left multiplication, the action on a subshift is Mathlib's
+shift by the inverse: $`g \cdot \omega = \operatorname{mulShift}(g^{-1}, \omega)`. -/
 theorem coe_smul_eq_mulShift {X : Subshift Γ Γ S} (g : Γ) (ω : X) :
     ((g • ω : X) : Γ → S) = mulShift g⁻¹ (ω : Γ → S) :=
   (coe_smul g ω).trans (mulShift_eq_fun_smul g⁻¹ (ω : Γ → S)).symm
 
-/-- A subshift of `Γ` acting on itself as one of Mathlib's subshifts: the carrier is invariant
-under every `mulShift g`, which is the action of `g⁻¹`. -/
+/-- A subshift of {lean}`Γ` acting on itself as one of Mathlib's subshifts: the carrier is invariant
+under every $`\operatorname{mulShift}(g)`, which is the action of $`g^{-1}`. -/
 def toMulSubshift (X : Subshift Γ Γ S) : MulSubshift S Γ where
   carrier := X
   isClosed := X.isClosed
@@ -52,8 +57,8 @@ def toMulSubshift (X : Subshift Γ Γ S) : MulSubshift S Γ where
     rw [SetLike.mem_coe, mulShift_eq_fun_smul, ← inv_inv g]
     exact X.smul_mem g⁻¹ hω
 
-/-- One of Mathlib's subshifts as a subshift of `Γ` acting on itself: the action of `g` is
-`mulShift g⁻¹`. -/
+/-- One of Mathlib's subshifts as a subshift of {lean}`Γ` acting on itself: the action of $`g` is
+$`\operatorname{mulShift}(g^{-1})`. -/
 def ofMulSubshift (Y : MulSubshift S Γ) : Subshift Γ Γ S where
   carrier := Y.carrier
   isClosed := Y.isClosed
@@ -87,21 +92,22 @@ theorem ofMulSubshift_toMulSubshift (X : Subshift Γ Γ S) : ofMulSubshift X.toM
 theorem toMulSubshift_ofMulSubshift (Y : MulSubshift S Γ) : (ofMulSubshift Y).toMulSubshift = Y :=
   (rfl)
 
-/-- **Subshifts of a group acting on itself are Mathlib's subshifts.** For `Γ` acting on itself by
-left multiplication, `TauCeti.Subshift Γ Γ S` and `SymbolicDynamics.FullShift.MulSubshift S Γ` are
-the same closed invariant sets of configurations. -/
+/-- *Subshifts of a group acting on itself are Mathlib's subshifts.* For {lean}`Γ` acting on itself
+by left multiplication, {lean}`TauCeti.Subshift Γ Γ S` and
+{lean}`SymbolicDynamics.FullShift.MulSubshift S Γ` are the same closed invariant sets of
+configurations. -/
 def equivMulSubshift : Subshift Γ Γ S ≃ MulSubshift S Γ where
   toFun := toMulSubshift
   invFun := ofMulSubshift
   left_inv := ofMulSubshift_toMulSubshift
   right_inv := toMulSubshift_ofMulSubshift
 
-/-- The equivalence sends a subshift to its Mathlib subshift `toMulSubshift`. -/
+/-- The equivalence sends a subshift to its Mathlib subshift {name}`toMulSubshift`. -/
 @[simp]
 theorem equivMulSubshift_apply (X : Subshift Γ Γ S) : equivMulSubshift X = X.toMulSubshift :=
   (rfl)
 
-/-- The inverse equivalence sends a Mathlib subshift to `ofMulSubshift` of it. -/
+/-- The inverse equivalence sends a Mathlib subshift to {name}`ofMulSubshift` of it. -/
 @[simp]
 theorem equivMulSubshift_symm_apply (Y : MulSubshift S Γ) :
     equivMulSubshift.symm Y = ofMulSubshift Y :=

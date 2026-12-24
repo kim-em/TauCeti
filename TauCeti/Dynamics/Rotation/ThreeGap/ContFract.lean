@@ -7,62 +7,80 @@ module
 
 public import TauCeti.Dynamics.Rotation.ThreeGap.Basic
 public import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.BestApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The three gap lengths through the continued fraction
 
-Fix a real number `α`, with convergents `pⱼ / qⱼ = α.convergent j` in lowest terms and signed
-errors `eⱼ = qⱼ α - pⱼ = α.convErr j`. The three-gap theorem
-(`TauCeti.Rotation.gaps_toFinset_subset`) says that the gaps between the points
-`Int.fract (n * α)`, `n < N`, are among the least positive point `etaPos α N`, the wrap-around
-gap `etaNeg α N` and their sum. This file computes the two lengths from the continued fraction.
+Fix a real number $`\alpha`, with convergents $`p_j / q_j`, which is {name}`Real.convergent` applied
+to $`\alpha` and $`j` in lowest terms and signed errors $`e_j = q_j \alpha - p_j`, which is
+{name}`Real.convErr` applied to $`\alpha` and $`j`. The three-gap theorem
+({name}`TauCeti.Rotation.gaps_toFinset_subset`) says that the gaps between the points
+$`\operatorname{fract}(n \alpha)`, $`n < N`, are among the least positive point
+{forward_lean (ns := TauCeti.Rotation)}`etaPos α N`, the wrap-around gap
+{forward_lean (ns := TauCeti.Rotation)}`etaNeg α N` and their sum. This file computes the two
+lengths from the continued fraction.
 
-Let `qₖ₊₁ < N ≤ qₖ₊₂` and `m = (N - 1 - qₖ) / qₖ₊₁` (natural-number division), the largest `m`
-with `qₖ + m qₖ₊₁ < N`. Then the two lengths are `|eₖ₊₁|` and `|eₖ| - m |eₖ₊₁|`, attained by the
-points of index `qₖ₊₁` and `qₖ + m qₖ₊₁`. Which of the two is `etaPos α N` depends on the sign of
-`eₖ₊₁`, which is that of `(-1) ^ (k + 1)` (`Real.convErr_pos_iff`): for odd `k` the error
-`eₖ₊₁` is positive and `etaPos α N = |eₖ₊₁|`, for even `k` it is negative and
-`etaNeg α N = |eₖ₊₁|`. So the gaps lie among `|eₖ₊₁|`, `|eₖ| - m |eₖ₊₁|` and the sum of the two.
-The range `N ≤ q₁` is not of this form; there the points are `n {α}` and the lengths are
-`{α}`, `1 - (N - 1) {α}` and their sum. No hypothesis on `α` is needed: once the continued
-fraction has terminated the denominators are constant, and the range `qₖ₊₁ < N ≤ qₖ₊₂` is empty.
+Let $`q_{k+1} < N \le q_{k+2}` and $`m = (N - 1 - q_k) / q_{k+1}` (natural-number division), the
+largest $`m` with $`q_k + m q_{k+1} < N`. Then the two lengths are $`|e_{k+1}|` and
+$`|e_k| - m |e_{k+1}|`, attained by the points of index $`q_{k+1}` and $`q_k + m q_{k+1}`. Which of
+the two is {forward_lean (ns := TauCeti.Rotation)}`etaPos α N` depends on the sign of $`e_{k+1}`,
+which is that of $`(-1)^{k + 1}` ({name}`Real.convErr_pos_iff`): for odd $`k` the error $`e_{k+1}`
+is positive and $`\operatorname{etaPos}(\alpha, N) = |e_{k+1}|`, for even $`k` it is negative and
+$`\operatorname{etaNeg}(\alpha, N) = |e_{k+1}|`. So the gaps lie among $`|e_{k+1}|`,
+$`|e_k| - m |e_{k+1}|` and the sum of the two. The range $`N \le q_1` is not of this form; there the
+points are $`n \{\alpha\}` and the lengths are $`\{\alpha\}`, $`1 - (N - 1) \{\alpha\}` and their
+sum. No hypothesis on $`\alpha` is needed: once the continued fraction has terminated the
+denominators are constant, and the range $`q_{k+1} < N \le q_{k+2}` is empty.
 
 The proof is the lattice argument of the theory of best approximations. Since
-`pₖ qₖ₊₁ - pₖ₊₁ qₖ = ±1`, every pair of integers `(n, p)` is `a (qₖ, pₖ) + b (qₖ₊₁, pₖ₊₁)` for
-integers `a` and `b`, and then `(-1) ^ (k + 1) (n α - p) = -a |eₖ| + b |eₖ₊₁|`. Together with
-`|eₖ| = aₖ₊₂ |eₖ₊₁| + |eₖ₊₂|` and `qₖ₊₂ = aₖ₊₂ qₖ₊₁ + qₖ`, the constraint `0 ≤ n < N ≤ qₖ₊₂`
-bounds `a` and `b` so that a signed error of the sign of `eₖ₊₁` is at least `|eₖ₊₁|`
-(`Real.abs_convErr_succ_le_neg_one_pow_mul_sub`), and one of the opposite sign is at least
-`|eₖ| - m |eₖ₊₁|` in absolute value.
+$`p_k q_{k+1} - p_{k+1} q_k = \pm1`, every pair of integers $`(n, p)` is
+$`a (q_k, p_k) + b (q_{k+1}, p_{k+1})` for integers $`a` and $`b`, and then
+$`(-1)^{k + 1} (n \alpha - p) = -a |e_k| + b |e_{k+1}|`. Together with
+$`|e_k| = a_{k+2} |e_{k+1}| + |e_{k+2}|` and $`q_{k+2} = a_{k+2} q_{k+1} + q_k`, the constraint
+$`0 \le n < N \le q_{k+2}` bounds $`a` and $`b` so that a signed error of the sign of $`e_{k+1}` is
+at least $`|e_{k+1}|` ({name}`Real.abs_convErr_succ_le_neg_one_pow_mul_sub`), and one of the
+opposite sign is at least $`|e_k| - m |e_{k+1}|` in absolute value.
 
-At `N = qₖ₊₂` the third length does not occur: the `qₖ₊₂` points cut the circle into
-`qₖ₊₂ - qₖ₊₁` gaps of length `|eₖ₊₁|` and `qₖ₊₁` gaps of length `|eₖ₊₁| + |eₖ₊₂|`.
+At $`N = q_{k+2}` the third length does not occur: the $`q_{k+2}` points cut the circle into
+$`q_{k+2} - q_{k+1}` gaps of length $`|e_{k+1}|` and $`q_{k+1}` gaps of length
+$`|e_{k+1}| + |e_{k+2}|`.
 
 ## Main statements
 
-* `card_orbitFract_of_le_convDen`: for `N ≤ qⱼ` the first `N` points are distinct.
-* `etaPos_eq_abs_convErr_succ_of_odd`, `etaNeg_eq_abs_convErr_sub_mul_of_odd`,
-  `etaNeg_eq_abs_convErr_succ_of_even`, `etaPos_eq_abs_convErr_sub_mul_of_even`: the two lengths
-  for `qₖ₊₁ < N ≤ qₖ₊₂`.
-* `returnPos_eq_convDen_succ_of_odd`, `returnNeg_eq_convDen_add_mul_of_odd`,
-  `returnNeg_eq_convDen_succ_of_even`, `returnPos_eq_convDen_add_mul_of_even`: the two return
-  indices are `qₖ₊₁` and `qₖ + m qₖ₊₁`.
-* `gaps_eq_replicate_of_convDen_lt`: for `qₖ₊₁ < N ≤ qₖ₊₂` there are `N - qₖ₊₁` gaps `|eₖ₊₁|`,
-  `N - (qₖ + m qₖ₊₁)` gaps `|eₖ| - m |eₖ₊₁|` and `qₖ + (m + 1) qₖ₊₁ - N` gaps of their sum.
-* `gaps_toFinset_subset_of_convDen_lt`: for `qₖ₊₁ < N ≤ qₖ₊₂` the gap lengths are among
-  `|eₖ₊₁|`, `|eₖ| - m |eₖ₊₁|` and their sum.
-* `gaps_toFinset_subset_of_le_convDen_one`: for `N ≤ q₁` the gap lengths are among `{α}`,
-  `1 - (N - 1) {α}` and their sum.
-* `gaps_convDen_add_two`: at `N = qₖ₊₂` there are `qₖ₊₂ - qₖ₊₁` gaps `|eₖ₊₁|` and `qₖ₊₁` gaps
-  `|eₖ₊₁| + |eₖ₊₂|`.
+* {forward (full := TauCeti.Rotation.card_orbitFract_of_le_convDen)}`card_orbitFract_of_le_convDen`:
+  for $`N \le q_j` the first $`N` points are distinct.
+* {forward (full := TauCeti.Rotation.etaPos_eq_abs_convErr_succ_of_odd)}`etaPos_eq_abs_convErr_succ_of_odd`,
+  {forward (full := TauCeti.Rotation.etaNeg_eq_abs_convErr_sub_mul_of_odd)}`etaNeg_eq_abs_convErr_sub_mul_of_odd`,
+  {forward (full := TauCeti.Rotation.etaNeg_eq_abs_convErr_succ_of_even)}`etaNeg_eq_abs_convErr_succ_of_even`,
+  {forward (full := TauCeti.Rotation.etaPos_eq_abs_convErr_sub_mul_of_even)}`etaPos_eq_abs_convErr_sub_mul_of_even`:
+  the two lengths for $`q_{k+1} < N \le q_{k+2}`.
+* {forward (full := TauCeti.Rotation.returnPos_eq_convDen_succ_of_odd)}`returnPos_eq_convDen_succ_of_odd`,
+  {forward (full := TauCeti.Rotation.returnNeg_eq_convDen_add_mul_of_odd)}`returnNeg_eq_convDen_add_mul_of_odd`,
+  {forward (full := TauCeti.Rotation.returnNeg_eq_convDen_succ_of_even)}`returnNeg_eq_convDen_succ_of_even`,
+  {forward (full := TauCeti.Rotation.returnPos_eq_convDen_add_mul_of_even)}`returnPos_eq_convDen_add_mul_of_even`:
+  the two return indices are $`q_{k+1}` and $`q_k + m q_{k+1}`.
+* {forward (full := TauCeti.Rotation.gaps_eq_replicate_of_convDen_lt)}`gaps_eq_replicate_of_convDen_lt`:
+  for $`q_{k+1} < N \le q_{k+2}` there are $`N - q_{k+1}` gaps $`|e_{k+1}|`,
+  $`N - (q_k + m q_{k+1})` gaps $`|e_k| - m |e_{k+1}|` and $`q_k + (m + 1) q_{k+1} - N` gaps of
+  their sum.
+* {forward (full := TauCeti.Rotation.gaps_toFinset_subset_of_convDen_lt)}`gaps_toFinset_subset_of_convDen_lt`:
+  for $`q_{k+1} < N \le q_{k+2}` the gap lengths are among $`|e_{k+1}|`, $`|e_k| - m |e_{k+1}|` and
+  their sum.
+* {forward (full := TauCeti.Rotation.gaps_toFinset_subset_of_le_convDen_one)}`gaps_toFinset_subset_of_le_convDen_one`:
+  for $`N \le q_1` the gap lengths are among $`\{\alpha\}`, $`1 - (N - 1) \{\alpha\}` and their sum.
+* {forward (full := TauCeti.Rotation.gaps_convDen_add_two)}`gaps_convDen_add_two`: at $`N = q_{k+2}`
+  there are $`q_{k+2} - q_{k+1}` gaps $`|e_{k+1}|` and $`q_{k+1}` gaps $`|e_{k+1}| + |e_{k+2}|`.
 
 ## References
 
-* P. Alessandri and V. Berthé, *Three distance theorems and combinatorics on words*,
-  Enseign. Math. 44 (1998), 103–132, §3, the *Three distance theorem*.
-* V. T. Sós, *On the distribution mod 1 of the sequence nα*, Ann. Univ. Sci. Budapest. Eötvös
+* P. Alessandri and V. Berthé, _Three distance theorems and combinatorics on words_,
+  Enseign. Math. 44 (1998), 103–132, §3, the _Three distance theorem_.
+* V. T. Sós, _On the distribution mod 1 of the sequence nα_, Ann. Univ. Sci. Budapest. Eötvös
   Sect. Math. 1 (1958), 127–134.
-* N. B. Slater, *Gaps and steps for the sequence nθ mod 1*, Proc. Cambridge Philos. Soc. 63
+* N. B. Slater, _Gaps and steps for the sequence nθ mod 1_, Proc. Cambridge Philos. Soc. 63
   (1967), 1115–1123.
 -/
 
@@ -77,10 +95,11 @@ namespace Rotation
 
 variable {α : ℝ} {N k : ℕ}
 
-/-! ### The first `qⱼ` points are distinct -/
+/-! ### The first $`q_j` points are distinct -/
 
-/-- For `N ≤ qⱼ`, the first `N` points of the orbit are distinct. For irrational `α` this holds
-for every `N`; for rational `α` the denominators `qⱼ` are at most the denominator of `α`. -/
+/-- For $`N \le q_j`, the first {lean}`N` points of the orbit are distinct. For irrational {lean}`α`
+this holds for every {lean}`N`; for rational {lean}`α` the denominators $`q_j` are at most the
+denominator of {lean}`α`. -/
 theorem card_orbitFract_of_le_convDen {j : ℕ} (hN : N ≤ α.convDen j) :
     #(orbitFract α N) = N := by
   by_cases hα : Irrational α
@@ -97,11 +116,11 @@ theorem card_orbitFract_of_le_convDen {j : ℕ} (hN : N ≤ α.convDen j) :
 
 /-! ### The lattice argument
 
-Let `c = aₖ₊₂` be the next partial denominator. Writing `(n, p) = a (qₖ, pₖ) + b (qₖ₊₁, pₖ₊₁)`,
-the signed error `(-1) ^ (k + 1) (n α - p)` is `-a |eₖ| + b |eₖ₊₁|`
-(`Real.exists_convDen_add_two_eq_and_neg_one_pow_mul_sub_eq`). -/
+Let $`c = a_{k+2}` be the next partial denominator. Writing
+$`(n, p) = a (q_k, p_k) + b (q_{k+1}, p_{k+1})`, the signed error $`(-1)^{k + 1} (n \alpha - p)` is
+$`-a |e_k| + b |e_{k+1}|` ({name}`Real.exists_convDen_add_two_eq_and_neg_one_pow_mul_sub_eq`). -/
 
-/-- The integer `m = (N - 1 - qₖ) / qₖ₊₁` is the largest with `qₖ + m qₖ₊₁ < N`. -/
+/-- The integer $`m = (N - 1 - q_k) / q_{k+1}` is the largest with $`q_k + m q_{k+1} < N`. -/
 private theorem convDen_add_mul_lt (hk : α.convDen (k + 1) < N) :
     α.convDen k + (N - 1 - α.convDen k) / α.convDen (k + 1) * α.convDen (k + 1) < N ∧
       N ≤ α.convDen k +
@@ -113,9 +132,9 @@ private theorem convDen_add_mul_lt (hk : α.convDen (k + 1) < N) :
   rw [add_one_mul]
   constructor <;> omega
 
-/-- For `0 ≤ n < N ≤ qₖ₊₂` with `qₖ₊₁ < N`, a signed error `(-1) ^ (k + 1) (n α - p)` of the sign
-opposite to `eₖ₊₁` is at least `|eₖ| - m |eₖ₊₁|` in absolute value, where
-`m = (N - 1 - qₖ) / qₖ₊₁`. -/
+/-- For $`0 \le n < N \le q_{k+2}` with $`q_{k+1} < N`, a signed error
+$`(-1)^{k + 1} (n \alpha - p)` of the sign opposite to $`e_{k+1}` is at least $`|e_k| - m |e_{k+1}|`
+in absolute value, where $`m = (N - 1 - q_k) / q_{k+1}`. -/
 private theorem abs_convErr_sub_mul_le (hk : α.convDen (k + 1) < N)
     (hN : N ≤ α.convDen (k + 2)) {n : ℕ} (hnN : n < N) {p : ℤ}
     (hs : (-1) ^ (k + 1) * (n * α - p) < 0) :
@@ -166,7 +185,7 @@ private theorem abs_convErr_sub_mul_le (hk : α.convDen (k + 1) < N)
 
 /-! ### The two lengths and the return indices -/
 
-/-- The two lengths `|eₖ₊₁|` and `|eₖ| - m |eₖ₊₁|` lie in `(0, 1)`. -/
+/-- The two lengths $`|e_{k+1}|` and $`|e_k| - m |e_{k+1}|` lie in $`(0, 1)`. -/
 private theorem lengths_mem_Ioo (hk : α.convDen (k + 1) < N) (hN : N ≤ α.convDen (k + 2)) :
     0 < |α.convErr (k + 1)| ∧ |α.convErr (k + 1)| < 1 ∧
       0 < |α.convErr k| -
@@ -198,14 +217,14 @@ section Range
 variable (hk : α.convDen (k + 1) < N) (hN : N ≤ α.convDen (k + 2))
 include hk hN
 
-/-- For odd `k`, the point of index `qₖ₊₁` is `|eₖ₊₁|`. -/
+/-- For odd {lean}`k`, the point of index $`q_{k+1}` is $`|e_{k+1}|`. -/
 private theorem fract_convDen_succ_mul_of_odd (hodd : Odd k) :
     Int.fract (α.convDen (k + 1) * α) = |α.convErr (k + 1)| := by
   obtain ⟨hF0, hF1, -⟩ := lengths_mem_Ioo hk hN
   refine Int.fract_eq_iff.2 ⟨hF0.le, hF1, α.convNum (k + 1), ?_⟩
   rw [Real.abs_convErr, hodd.add_one.neg_one_pow, one_mul, Real.convErr_def, sub_sub_cancel]
 
-/-- For even `k`, the point of index `qₖ₊₁` is `1 - |eₖ₊₁|`. -/
+/-- For even {lean}`k`, the point of index $`q_{k+1}` is $`1 - |e_{k+1}|`. -/
 private theorem fract_convDen_succ_mul_of_even (heven : Even k) :
     Int.fract (α.convDen (k + 1) * α) = 1 - |α.convErr (k + 1)| := by
   obtain ⟨hF0, hF1, -⟩ := lengths_mem_Ioo hk hN
@@ -214,7 +233,7 @@ private theorem fract_convDen_succ_mul_of_even (heven : Even k) :
   push_cast
   ring
 
-/-- For odd `k`, the point of index `qₖ + m qₖ₊₁` is `1 - (|eₖ| - m |eₖ₊₁|)`. -/
+/-- For odd {lean}`k`, the point of index $`q_k + m q_{k+1}` is $`1 - (|e_k| - m |e_{k+1}|)`. -/
 private theorem fract_convDen_add_mul_mul_of_odd (hodd : Odd k) :
     Int.fract (((α.convDen k + (N - 1 - α.convDen k) / α.convDen (k + 1) * α.convDen (k + 1) :
       ℕ) : ℝ) * α) = 1 - (|α.convErr k| -
@@ -227,7 +246,7 @@ private theorem fract_convDen_add_mul_mul_of_odd (hodd : Odd k) :
   push_cast at this ⊢
   linarith
 
-/-- For even `k`, the point of index `qₖ + m qₖ₊₁` is `|eₖ| - m |eₖ₊₁|`. -/
+/-- For even {lean}`k`, the point of index $`q_k + m q_{k+1}` is $`|e_k| - m |e_{k+1}|`. -/
 private theorem fract_convDen_add_mul_mul_of_even (heven : Even k) :
     Int.fract (((α.convDen k + (N - 1 - α.convDen k) / α.convDen (k + 1) * α.convDen (k + 1) :
       ℕ) : ℝ) * α) = |α.convErr k| -
@@ -240,8 +259,8 @@ private theorem fract_convDen_add_mul_mul_of_even (heven : Even k) :
   push_cast at this ⊢
   linarith
 
-/-- For odd `k` and `qₖ₊₁ < N ≤ qₖ₊₂`, the least positive point is `|eₖ₊₁|`, the point of index
-`qₖ₊₁`. -/
+/-- For odd {lean}`k` and $`q_{k+1} < N \le q_{k+2}`, the least positive point is $`|e_{k+1}|`, the
+point of index $`q_{k+1}`. -/
 theorem etaPos_eq_abs_convErr_succ_of_odd (hodd : Odd k) :
     etaPos α N = |α.convErr (k + 1)| := by
   have h := Real.not_terminatedAt_of_convDen_lt (hk.trans_le hN)
@@ -252,8 +271,8 @@ theorem etaPos_eq_abs_convErr_succ_of_odd (hodd : Odd k) :
     (by rw [hσ, one_mul, Int.self_sub_floor]; exact Int.fract_nonneg _)
   rwa [hσ, one_mul, Int.self_sub_floor] at this
 
-/-- For odd `k` and `qₖ₊₁ < N ≤ qₖ₊₂`, the wrap-around gap is `|eₖ| - m |eₖ₊₁|` with
-`m = (N - 1 - qₖ) / qₖ₊₁`: the largest point is the point of index `qₖ + m qₖ₊₁`. -/
+/-- For odd {lean}`k` and $`q_{k+1} < N \le q_{k+2}`, the wrap-around gap is $`|e_k| - m |e_{k+1}|`
+with $`m = (N - 1 - q_k) / q_{k+1}`: the largest point is the point of index $`q_k + m q_{k+1}`. -/
 theorem etaNeg_eq_abs_convErr_sub_mul_of_odd (hodd : Odd k) :
     etaNeg α N = |α.convErr k| -
       ((N - 1 - α.convDen k) / α.convDen (k + 1) : ℕ) * |α.convErr (k + 1)| := by
@@ -267,8 +286,8 @@ theorem etaNeg_eq_abs_convErr_sub_mul_of_odd (hodd : Odd k) :
   rw [hσ, one_mul] at this
   linarith [Int.self_sub_floor (n * α)]
 
-/-- For even `k` and `qₖ₊₁ < N ≤ qₖ₊₂`, the wrap-around gap is `|eₖ₊₁|`: the largest point is
-the point of index `qₖ₊₁`. -/
+/-- For even {lean}`k` and $`q_{k+1} < N \le q_{k+2}`, the wrap-around gap is $`|e_{k+1}|`: the
+largest point is the point of index $`q_{k+1}`. -/
 theorem etaNeg_eq_abs_convErr_succ_of_even (heven : Even k) :
     etaNeg α N = |α.convErr (k + 1)| := by
   have hσ : ((-1 : ℝ) ^ (k + 1)) = -1 := heven.add_one.neg_one_pow
@@ -281,8 +300,9 @@ theorem etaNeg_eq_abs_convErr_succ_of_even (heven : Even k) :
   rw [hσ] at this
   linarith [Int.self_sub_floor (n * α)]
 
-/-- For even `k` and `qₖ₊₁ < N ≤ qₖ₊₂`, the least positive point is `|eₖ| - m |eₖ₊₁|` with
-`m = (N - 1 - qₖ) / qₖ₊₁`, the point of index `qₖ + m qₖ₊₁`. -/
+/-- For even {lean}`k` and $`q_{k+1} < N \le q_{k+2}`, the least positive point is
+$`|e_k| - m |e_{k+1}|` with $`m = (N - 1 - q_k) / q_{k+1}`, the point of index $`q_k + m q_{k+1}`.
+-/
 theorem etaPos_eq_abs_convErr_sub_mul_of_even (heven : Even k) :
     etaPos α N = |α.convErr k| -
       ((N - 1 - α.convDen k) / α.convDen (k + 1) : ℕ) * |α.convErr (k + 1)| := by
@@ -303,14 +323,15 @@ theorem etaPos_eq_abs_convErr_sub_mul_of_even (heven : Even k) :
   rw [hσ, Int.self_sub_floor] at this
   linarith
 
-/-- For odd `k` and `qₖ₊₁ < N ≤ qₖ₊₂`, the return index `returnPos α N` is `qₖ₊₁`. -/
+/-- For odd {lean}`k` and $`q_{k+1} < N \le q_{k+2}`, the return index {lean}`returnPos α N` is
+$`q_{k+1}`. -/
 theorem returnPos_eq_convDen_succ_of_odd (hodd : Odd k) : returnPos α N = α.convDen (k + 1) :=
   ((eq_returnPos_iff (by rwa [card_orbitFract_of_le_convDen hN])).2
     ((fract_convDen_succ_mul_of_odd hk hN hodd).trans
       (etaPos_eq_abs_convErr_succ_of_odd hk hN hodd).symm)).symm
 
-/-- For odd `k` and `qₖ₊₁ < N ≤ qₖ₊₂`, the return index `returnNeg α N` is `qₖ + m qₖ₊₁` with
-`m = (N - 1 - qₖ) / qₖ₊₁`. -/
+/-- For odd {lean}`k` and $`q_{k+1} < N \le q_{k+2}`, the return index {lean}`returnNeg α N` is
+$`q_k + m q_{k+1}` with $`m = (N - 1 - q_k) / q_{k+1}`. -/
 theorem returnNeg_eq_convDen_add_mul_of_odd (hodd : Odd k) :
     returnNeg α N =
       α.convDen k + (N - 1 - α.convDen k) / α.convDen (k + 1) * α.convDen (k + 1) :=
@@ -318,14 +339,15 @@ theorem returnNeg_eq_convDen_add_mul_of_odd (hodd : Odd k) :
     ((fract_convDen_add_mul_mul_of_odd hk hN hodd).trans
       (by rw [etaNeg_eq_abs_convErr_sub_mul_of_odd hk hN hodd]))).symm
 
-/-- For even `k` and `qₖ₊₁ < N ≤ qₖ₊₂`, the return index `returnNeg α N` is `qₖ₊₁`. -/
+/-- For even {lean}`k` and $`q_{k+1} < N \le q_{k+2}`, the return index {lean}`returnNeg α N` is
+$`q_{k+1}`. -/
 theorem returnNeg_eq_convDen_succ_of_even (heven : Even k) : returnNeg α N = α.convDen (k + 1) :=
   ((eq_returnNeg_iff (by rwa [card_orbitFract_of_le_convDen hN])).2
     ((fract_convDen_succ_mul_of_even hk hN heven).trans
       (by rw [etaNeg_eq_abs_convErr_succ_of_even hk hN heven]))).symm
 
-/-- For even `k` and `qₖ₊₁ < N ≤ qₖ₊₂`, the return index `returnPos α N` is `qₖ + m qₖ₊₁` with
-`m = (N - 1 - qₖ) / qₖ₊₁`. -/
+/-- For even {lean}`k` and $`q_{k+1} < N \le q_{k+2}`, the return index {lean}`returnPos α N` is
+$`q_k + m q_{k+1}` with $`m = (N - 1 - q_k) / q_{k+1}`. -/
 theorem returnPos_eq_convDen_add_mul_of_even (heven : Even k) :
     returnPos α N =
       α.convDen k + (N - 1 - α.convDen k) / α.convDen (k + 1) * α.convDen (k + 1) :=
@@ -333,10 +355,10 @@ theorem returnPos_eq_convDen_add_mul_of_even (heven : Even k) :
     ((fract_convDen_add_mul_mul_of_even hk hN heven).trans
       (etaPos_eq_abs_convErr_sub_mul_of_even hk hN heven).symm)).symm
 
-/-- **The gaps through the continued fraction.** For `qₖ₊₁ < N ≤ qₖ₊₂` and
-`m = (N - 1 - qₖ) / qₖ₊₁`, the points `Int.fract (n * α)`, `n < N`, cut the circle into
-`N - qₖ₊₁` gaps `|eₖ₊₁|`, `N - (qₖ + m qₖ₊₁)` gaps `|eₖ| - m |eₖ₊₁|` and
-`qₖ + (m + 1) qₖ₊₁ - N` gaps `|eₖ| - m |eₖ₊₁| + |eₖ₊₁|`. -/
+/-- *The gaps through the continued fraction.* For $`q_{k+1} < N \le q_{k+2}` and
+$`m = (N - 1 - q_k) / q_{k+1}`, the points $`\operatorname{fract}(n \alpha)`, $`n < N`, cut the
+circle into $`N - q_{k+1}` gaps $`|e_{k+1}|`, $`N - (q_k + m q_{k+1})` gaps $`|e_k| - m |e_{k+1}|`
+and $`q_k + (m + 1) q_{k+1} - N` gaps $`|e_k| - m |e_{k+1}| + |e_{k+1}|`. -/
 theorem gaps_eq_replicate_of_convDen_lt :
     gaps α N = Multiset.replicate (N - α.convDen (k + 1)) |α.convErr (k + 1)| +
       Multiset.replicate
@@ -367,9 +389,9 @@ theorem gaps_eq_replicate_of_convDen_lt :
     congr 2
     omega
 
-/-- **The gap lengths through the continued fraction.** For `qₖ₊₁ < N ≤ qₖ₊₂`, every gap
-between the points `Int.fract (n * α)`, `n < N`, is `|eₖ₊₁|`, `|eₖ| - m |eₖ₊₁|` or their sum,
-where `m = (N - 1 - qₖ) / qₖ₊₁`. -/
+/-- *The gap lengths through the continued fraction.* For $`q_{k+1} < N \le q_{k+2}`, every gap
+between the points $`\operatorname{fract}(n \alpha)`, $`n < N`, is $`|e_{k+1}|`,
+$`|e_k| - m |e_{k+1}|` or their sum, where $`m = (N - 1 - q_k) / q_{k+1}`. -/
 theorem gaps_toFinset_subset_of_convDen_lt :
     (gaps α N).toFinset ⊆
       {|α.convErr (k + 1)|,
@@ -386,9 +408,9 @@ end Range
 
 /-! ### Two gap lengths at a convergent denominator -/
 
-/-- **Two gap lengths at a convergent denominator.** If `qₖ₊₁ < qₖ₊₂`, the first `qₖ₊₂` points
-cut the circle into `qₖ₊₂ - qₖ₊₁` gaps of length `|eₖ₊₁|` and `qₖ₊₁` gaps of length
-`|eₖ₊₁| + |eₖ₊₂|`. -/
+/-- *Two gap lengths at a convergent denominator.* If $`q_{k+1} < q_{k+2}`, the first $`q_{k+2}`
+points cut the circle into $`q_{k+2} - q_{k+1}` gaps of length $`|e_{k+1}|` and $`q_{k+1}` gaps of
+length $`|e_{k+1}| + |e_{k+2}|`. -/
 theorem gaps_convDen_add_two (h : α.convDen (k + 1) < α.convDen (k + 2)) :
     gaps α (α.convDen (k + 2)) =
       Multiset.replicate (α.convDen (k + 2) - α.convDen (k + 1)) |α.convErr (k + 1)| +
@@ -417,11 +439,11 @@ theorem gaps_convDen_add_two (h : α.convDen (k + 1) < α.convDen (k + 2)) :
     omega
   rw [hX, h₁, h₀, Multiset.replicate_zero, add_zero]
 
-/-! ### The first range `N ≤ q₁` -/
+/-! ### The first range $`N \le q_1` -/
 
-/-- **The gap lengths before the first convergent denominator.** For `N ≤ q₁`, the points
-`Int.fract (n * α)`, `n < N`, are the multiples `n {α}`, and every gap is `{α}`,
-`1 - (N - 1) {α}` or their sum. -/
+/-- *The gap lengths before the first convergent denominator.* For $`N \le q_1`, the points
+$`\operatorname{fract}(n \alpha)`, $`n < N`, are the multiples $`n \{\alpha\}`, and every gap is
+$`\{\alpha\}`, $`1 - (N - 1) \{\alpha\}` or their sum. -/
 theorem gaps_toFinset_subset_of_le_convDen_one (hN : N ≤ α.convDen 1) :
     (gaps α N).toFinset ⊆
       {Int.fract α, 1 - (N - 1 : ℕ) * Int.fract α,

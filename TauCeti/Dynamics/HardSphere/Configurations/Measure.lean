@@ -8,14 +8,17 @@ module
 public import TauCeti.Dynamics.HardSphere.Configurations
 public import TauCeti.MeasureTheory.Constructions.Pi.Restriction
 
+set_option doc.verso true
+
 /-!
 # Phase-space symmetries preserving volume
 
 Permuting the labels preserves product volume and either hard-core condition,
 so it preserves the restriction of product volume to each configuration set.
 
-The velocity negation `(X, V) ↦ (X, −V)` (`TauCeti.HardSphere.negVelocities`) is measurable and
-preserves a product of position measures and velocity laws invariant under `v ↦ −v`.
+The velocity negation $`(X, V) \mapsto (X, -V)` ({name}`TauCeti.HardSphere.negVelocities`) is
+measurable and preserves a product of position measures and velocity laws invariant under
+$`v \mapsto -v`.
 -/
 
 public section
@@ -61,7 +64,7 @@ theorem measurable_negVelocities [MeasurableSpace Y] [MeasurableSpace V] [Neg V]
   fun_prop
 
 /-- Negating velocities preserves a product of position measures and velocity laws invariant
-under `v ↦ −v`. -/
+under $`v \mapsto -v`. -/
 theorem measurePreserving_negVelocities [MeasurableSpace Y] [MeasurableSpace V] [Neg V]
     [MeasurableNeg V] (μ : Measure Y) (ν : Fin N → Measure V) [SigmaFinite μ]
     [∀ i, SigmaFinite (ν i)] [∀ i, (ν i).IsNegInvariant] :

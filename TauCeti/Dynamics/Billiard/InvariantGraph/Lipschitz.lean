@@ -10,38 +10,45 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant graphs of the billiard map are Lipschitz
 
-Let `χ` be a `C²` strictly convex billiard table with period `L` and next-collision map
-`B(s, v) = (t(s, v), w(s, v))` on the strip `ℝ × (-1, 1)`, and let `ψ` be an invariant graph
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph`). This file proves that `ψ` is Lipschitz,
-with Lipschitz constant at most the largest of the ratios `|∂_v w / ∂_v t|` of `B` at the points
-`(s, ψ(s))` of the graph and the same ratios at the points `(s, -ψ(s))` of the reversed graph; the
-latter are, up to sign, the ratios `∂_w v / ∂_w s` of `B⁻¹` at the points of the graph, since
-`B⁻¹ = ι ∘ B ∘ ι` up to a period for the time reversal `ι(s, v) = (s, -v)`. More precisely, `ψ`
-is `K`-Lipschitz as soon as all these ratios `∂_v w / ∂_v t`, without absolute values, are at least
-`-K` (`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.lipschitzWith_of_forall_le`). The ratios
-are continuous and `L`-periodic along the graph, so such a bound exists
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.exists_lipschitzWith`).
+Let $`\chi` be a $`C^2` strictly convex billiard table with period $`L` and next-collision map
+$`B(s, v) = (t(s, v), w(s, v))` on the strip $`\mathbb{R} \times (-1, 1)`, and let $`\psi` be an
+invariant graph ({name}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph`). This file proves that
+$`\psi` is Lipschitz, with Lipschitz constant at most the largest of the ratios
+$`|\partial_v w / \partial_v t|` of $`B` at the points $`(s, \psi(s))` of the graph and the same
+ratios at the points $`(s, -\psi(s))` of the reversed graph; the latter are, up to sign, the ratios
+$`\partial_w v / \partial_w s` of $`B^{-1}` at the points of the graph, since
+$`B^{-1} = \iota \circ B \circ \iota` up to a period for the time reversal $`\iota(s, v) = (s, -v)`.
+More precisely, $`\psi` is $`K`-Lipschitz as soon as all these ratios
+$`\partial_v w / \partial_v t`, without absolute values, are at least $`-K`
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.lipschitzWith_of_forall_le`). The
+ratios are continuous and $`L`-periodic along the graph, so such a bound exists
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.exists_lipschitzWith`).
 
-The route is Birkhoff's comparison of the graph with the image of a vertical. Let `p = B(s', ψ(s'))`
-be a point of the graph, with first coordinate `x₀`. The image `v ↦ B(s', v)` of the vertical
-through `(s', ψ(s'))` passes through `p`. For `v < ψ(s')` its point `B(s', v) = (z, w(s', v))` lies
-to the right of `p`, and the graph lies above it there: the point `(z, ψ(z))` of the graph is the
-image of a state `(s, ψ(s))` with `s > s'`, and the inverse map, which on the vertical through `z`
-is `w ↦ t(z, -w) - L`, is strictly increasing in `w`
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.nextTangential_lt_apply_nextParam`). So the
-right difference quotients of `ψ` at `x₀` are, along `z = t(s', v)` with `v ↑ ψ(s')`, larger than
-those of the image curve, which tend to `∂_v w / ∂_v t` at `(s', ψ(s'))`. This bounds the lower
-right Dini derivative of `ψ` from below; applied to the reversed graph `-ψ`, it bounds the upper
-right Dini derivative from above, and a continuous function with bounded right Dini derivatives is
-Lipschitz (`image_le_of_liminf_slope_right_le_deriv_boundary`).
+The route is Birkhoff's comparison of the graph with the image of a vertical. Let
+$`p = B(s', \psi(s'))` be a point of the graph, with first coordinate $`x_0`. The image
+$`v \mapsto B(s', v)` of the vertical through $`(s', \psi(s'))` passes through $`p`. For
+$`v < \psi(s')` its point $`B(s', v) = (z, w(s', v))` lies to the right of $`p`, and the graph lies
+above it there: the point $`(z, \psi(z))` of the graph is the image of a state $`(s, \psi(s))` with
+$`s > s'`, and the inverse map, which on the vertical through $`z` is $`w \mapsto t(z, -w) - L`, is
+strictly increasing in $`w`
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.nextTangential_lt_apply_nextParam`).
+So the right difference quotients of $`\psi` at $`x_0` are, along $`z = t(s', v)` with
+$`v \uparrow \psi(s')`, larger than those of the image curve, which tend to
+$`\partial_v w / \partial_v t` at $`(s', \psi(s'))`. This bounds the lower right Dini derivative of
+$`\psi` from below; applied to the reversed graph $`-\psi`, it bounds the upper right Dini
+derivative from above, and a continuous function with bounded right Dini derivatives is Lipschitz
+({name}`image_le_of_liminf_slope_right_le_deriv_boundary`).
 
 ## References
 
-* Michael-R. Herman, *Sur les courbes invariantes par les difféomorphismes de l'anneau*, Vol. 1,
+* Michael-R. Herman, _Sur les courbes invariantes par les difféomorphismes de l'anneau_, Vol. 1,
   Astérisque 103–104, 1983, Chapitre I, 2.2 and 5.2.
 -/
 
@@ -59,9 +66,9 @@ namespace StrictConvexBilliardTable
 
 variable {o : Orientation ℝ E (Fin 2)} {χ : StrictConvexBilliardTable o}
 
-/-- The ratio `∂_v w / ∂_v t` of the partial derivatives in `v` of the next tangential component
-`w(s, v)` and the next collision parameter `t(s, v)`: the slope at `B(s, v)` of the image under
-the next-collision map `B` of the vertical through `(s, v)`. -/
+/-- The ratio $`\partial_v w / \partial_v t` of the partial derivatives in {lean}`v` of the next
+tangential component $`w(s, v)` and the next collision parameter $`t(s, v)`: the slope at $`B(s, v)`
+of the image under the next-collision map $`B` of the vertical through $`(s, v)`. -/
 def verticalImageSlope (χ : StrictConvexBilliardTable o) (s v : ℝ) : ℝ :=
   deriv (χ.nextTangential s) v / deriv (χ.nextParam s) v
 
@@ -69,7 +76,7 @@ theorem verticalImageSlope_def (s v : ℝ) :
     χ.verticalImageSlope s v = deriv (χ.nextTangential s) v / deriv (χ.nextParam s) v :=
   (rfl)
 
-/-- The slope of the image of the vertical is `L`-periodic in `s`. -/
+/-- The slope of the image of the vertical is $`L`-periodic in {lean}`s`. -/
 theorem verticalImageSlope_add_period {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.verticalImageSlope (s + χ.period) v = χ.verticalImageSlope s v := by
   have hnhds := Ioo_mem_nhds hv.1 hv.2
@@ -79,8 +86,8 @@ theorem verticalImageSlope_add_period {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     Filter.eventuallyEq_of_mem hnhds fun u hu ↦ χ.nextTangential_add_period hu
   rw [verticalImageSlope_def, verticalImageSlope_def, hT.deriv_eq, hW.deriv_eq, deriv_add_const]
 
-/-- Along a continuous curve `s ↦ (s, φ(s))` in the open strip, the slope of the image of the
-vertical is continuous, for a `C²` table. -/
+/-- Along a continuous curve $`s \mapsto (s, \varphi(s))` in the open strip, the slope of the image
+of the vertical is continuous, for a $`C^2` table. -/
 theorem continuous_verticalImageSlope (hχ : ContDiff ℝ 2 χ) {φ : ℝ → ℝ} (hφ : Continuous φ)
     (hφI : ∀ s, φ s ∈ Ioo (-1) 1) : Continuous fun s ↦ χ.verticalImageSlope s (φ s) := by
   simp only [verticalImageSlope_def]
@@ -97,9 +104,10 @@ namespace IsInvariantGraph
 variable {ψ : ℝ → ℝ} (h : χ.IsInvariantGraph ψ)
 include h
 
-/-- **The graph lies above the image of a vertical, to the right.** Let `(s', ψ(s'))` be a point
-of an invariant graph of a `C²` table and `v < ψ(s')` a height in `(-1, 1)`. The image
-`B(s', v) = (z, w(s', v))` of the point below it lies strictly below the graph: `w(s', v) < ψ(z)`.
+/-- *The graph lies above the image of a vertical, to the right.* Let $`(s', \psi(s'))` be a point
+of an invariant graph of a $`C^2` table and $`v < \psi(s')` a height in $`(-1, 1)`. The image
+$`B(s', v) = (z, w(s', v))` of the point below it lies strictly below the graph:
+$`w(s', v) < \psi(z)`.
 -/
 theorem nextTangential_lt_apply_nextParam (hχ : ContDiff ℝ 2 χ) {s' v : ℝ}
     (hv : v ∈ Ioo (-1) 1) (hvψ : v < ψ s') :
@@ -124,10 +132,10 @@ theorem nextTangential_lt_apply_nextParam (hχ : ContDiff ℝ 2 χ) {s' v : ℝ}
     ⟨neg_lt_neg hψz.2, neg_lt.1 hψz.1⟩ (neg_le_neg hle)
   linarith
 
-/-- **Lower bound on the right Dini derivative.** At the point `x₀ = t(s', ψ(s'))` of an invariant
-graph of a `C²` table, the right difference quotients of `ψ` exceed every `r` below the slope
-`∂_v w / ∂_v t` of the image of the vertical at `(s', ψ(s'))`, for points `z` arbitrarily close to
-`x₀` on the right. -/
+/-- *Lower bound on the right Dini derivative.* At the point $`x_0 = t(s', \psi(s'))` of an
+invariant graph of a $`C^2` table, the right difference quotients of {lean}`ψ` exceed every
+{lean}`r` below the slope $`\partial_v w / \partial_v t` of the image of the vertical at
+$`(s', \psi(s'))`, for points $`z` arbitrarily close to $`x_0` on the right. -/
 theorem frequently_lt_slope (hχ : ContDiff ℝ 2 χ) (s' : ℝ) {r : ℝ}
     (hr : r < χ.verticalImageSlope s' (ψ s')) :
     ∃ᶠ z in 𝓝[>] (χ.graphLift ψ s'), r < slope ψ (χ.graphLift ψ s') z := by
@@ -163,8 +171,8 @@ theorem frequently_lt_slope (hχ : ContDiff ℝ 2 χ) (s' : ℝ) {r : ℝ}
   refine hv.trans ((div_lt_div_iff_of_pos_right (sub_pos.2 hTv)).2 ?_)
   linarith
 
-/-- If the slopes of the images of the verticals along an invariant graph are at least `-K`, the
-graph drops by at most `K (b - a)` from `a` to `b ≥ a`. -/
+/-- If the slopes of the images of the verticals along an invariant graph are at least $`-K`, the
+graph drops by at most $`K(b - a)` from {lean}`a` to $`b \ge a`. -/
 private theorem sub_le_mul_of_forall_le (hχ : ContDiff ℝ 2 χ) {K : ℝ}
     (hK : ∀ s, -K ≤ χ.verticalImageSlope s (ψ s)) {a b : ℝ} (hab : a ≤ b) :
     ψ a - ψ b ≤ K * (b - a) := by
@@ -179,11 +187,12 @@ private theorem sub_le_mul_of_forall_le (hχ : ContDiff ℝ 2 χ) {K : ℝ}
     simp only [slope_neg_fun, Pi.neg_apply]
     linarith
 
-/-- **Invariant graphs are Lipschitz, with explicit constant.** An invariant graph `ψ` of a `C²`
-table is `K`-Lipschitz as soon as the slopes `∂_v w / ∂_v t` of the images of the verticals are at
-least `-K` at the points `(s, ψ(s))` of the graph and at the points `(s, -ψ(s))` of the reversed
-graph. This holds when `K` bounds the absolute values of these slopes, which at the points of the
-reversed graph are the corresponding slopes for the inverse map at the points of the graph. -/
+/-- *Invariant graphs are Lipschitz, with explicit constant.* An invariant graph {lean}`ψ` of a
+$`C^2` table is {lean}`K`-Lipschitz as soon as the slopes $`\partial_v w / \partial_v t` of the
+images of the verticals are at least $`-K` at the points $`(s, \psi(s))` of the graph and at the
+points $`(s, -\psi(s))` of the reversed graph. This holds when {lean}`K` bounds the absolute values
+of these slopes, which at the points of the reversed graph are the corresponding slopes for the
+inverse map at the points of the graph. -/
 theorem lipschitzWith_of_forall_le (hχ : ContDiff ℝ 2 χ) {K : ℝ≥0}
     (hK : ∀ s, -(K : ℝ) ≤ χ.verticalImageSlope s (ψ s))
     (hK' : ∀ s, -(K : ℝ) ≤ χ.verticalImageSlope s (-ψ s)) : LipschitzWith K ψ := by
@@ -201,8 +210,8 @@ theorem lipschitzWith_of_forall_le (hχ : ContDiff ℝ 2 χ) {K : ℝ≥0}
   · rw [abs_of_nonneg (sub_nonneg.2 hxy)]
     exact key hxy
 
-/-- **Invariant graphs are Lipschitz.** Every invariant graph of a `C²` table is Lipschitz: the
-slopes of the images of the verticals are continuous and `L`-periodic along the graph and along
+/-- *Invariant graphs are Lipschitz.* Every invariant graph of a $`C^2` table is Lipschitz: the
+slopes of the images of the verticals are continuous and $`L`-periodic along the graph and along
 the reversed graph, hence bounded. -/
 theorem exists_lipschitzWith (hχ : ContDiff ℝ 2 χ) : ∃ K, LipschitzWith K ψ := by
   have hbdd {φ : ℝ → ℝ} (hφ : χ.IsInvariantGraph φ) :

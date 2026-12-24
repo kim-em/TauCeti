@@ -9,37 +9,42 @@ public import Mathlib.Dynamics.Ergodic.Action.Basic
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodicity of an action from one ergodic element
 
-For an action of `M` on a measure space `(X, μ)` preserving `μ`, a set invariant up to null sets
-under every `(m • ·)` is in particular invariant under a single `(m₀ • ·)`. So if one map
-`(m₀ • ·)` is ergodic, the whole action is ergodic (`ErgodicSMul.of_ergodic_smul`). For a
-measurable flow, an `AddAction ℝ X`, this says that ergodicity of one time-`t` map `(t +ᵥ ·)`
-implies `ErgodicVAdd ℝ X μ` (`ErgodicVAdd.of_ergodic_vadd`). Each time-`t` map of a measurable
-flow is an invertible system: Mathlib's `MeasurableEquiv.vadd t` has inverse
-`MeasurableEquiv.vadd (-t)` (`MeasurableEquiv.symm_vadd`) and preserves every invariant measure
-(`MeasureTheory.measurePreserving_vadd`).
+For an action of $`M` on a measure space $`(X, \mu)` preserving $`\mu`, a set invariant up to null
+sets under every $`(m \cdot \cdot)` is in particular invariant under a single $`(m_0 \cdot \cdot)`.
+So if one map $`(m_0 \cdot \cdot)` is ergodic, the whole action is ergodic
+({forward}`ErgodicSMul.of_ergodic_smul`). For a measurable flow, an {forward_lean}`AddAction ℝ X`,
+this says that ergodicity of one time-$`t` map $`(t +_{v} \cdot)` implies
+{forward_lean}`ErgodicVAdd ℝ X μ` ({forward}`ErgodicVAdd.of_ergodic_vadd`). Each time-$`t` map of a
+measurable flow is an invertible system: Mathlib's {name}`MeasurableEquiv.vadd` applied to $`t` has
+inverse {name}`MeasurableEquiv.vadd` applied to $`-t` ({name}`MeasurableEquiv.symm_vadd`) and
+preserves every invariant measure ({name}`MeasureTheory.measurePreserving_vadd`).
 
 Conversely, an action in which every element acts as the identity is not ergodic as soon as some
 null-measurable set and its complement both have positive measure
-(`not_ergodicSMul_of_forall_smul_eq`), while an invariant point mass is always ergodic
-(`TauCeti.ergodicSMul_dirac`); a point mass at a point fixed by every element is invariant
-(`TauCeti.smulInvariantMeasure_dirac_of_forall_smul_eq`).
+({forward}`not_ergodicSMul_of_forall_smul_eq`), while an invariant point mass is always ergodic
+({forward}`TauCeti.ergodicSMul_dirac`); a point mass at a point fixed by every element is invariant
+({forward}`TauCeti.smulInvariantMeasure_dirac_of_forall_smul_eq`).
 
 ## Main results
 
-* `ErgodicSMul.ergodic_of_zpowers` and `ErgodicVAdd.ergodic_of_zmultiples` give
+* {forward}`ErgodicSMul.ergodic_of_zpowers` and {forward}`ErgodicVAdd.ergodic_of_zmultiples` give
   ergodicity of the generator of an ergodic cyclic action.
-* `ErgodicSMul.of_ergodic_smul`, `ErgodicVAdd.of_ergodic_vadd`: an invariant measure for which one
-  element of the acting monoid acts ergodically is ergodic for the action.
-* `not_ergodicSMul_of_forall_smul_eq`, `not_ergodicVAdd_of_forall_vadd_eq`: the trivial action on a
-  space that is not almost a point is not ergodic.
-* `TauCeti.smulInvariantMeasure_dirac_of_forall_smul_eq`,
-  `TauCeti.vaddInvariantMeasure_dirac_of_forall_vadd_eq`: a point mass at a fixed point is
+* {forward}`ErgodicSMul.of_ergodic_smul`, {forward}`ErgodicVAdd.of_ergodic_vadd`: an invariant
+  measure for which one element of the acting monoid acts ergodically is ergodic for the action.
+* {forward}`not_ergodicSMul_of_forall_smul_eq`, {forward}`not_ergodicVAdd_of_forall_vadd_eq`: the
+  trivial action on a space that is not almost a point is not ergodic.
+* {forward}`TauCeti.smulInvariantMeasure_dirac_of_forall_smul_eq`,
+  {forward}`TauCeti.vaddInvariantMeasure_dirac_of_forall_vadd_eq`: a point mass at a fixed point is
   invariant.
-* `TauCeti.ergodicSMul_dirac`, `TauCeti.ergodicVAdd_dirac`: an invariant point mass is ergodic.
+* {forward}`TauCeti.ergodicSMul_dirac`, {forward}`TauCeti.ergodicVAdd_dirac`: an invariant point
+  mass is ergodic.
 -/
 
 public section
@@ -48,21 +53,23 @@ open MeasureTheory Filter Set
 
 variable {M X : Type*} [SMul M X] {_ : MeasurableSpace X} {μ : Measure X}
 
-/-- **One ergodic element makes the action ergodic.** If `μ` is invariant under the action of `M`
-and the map `(m • ·)` is ergodic for one `m : M`, then the action of `M` is ergodic. -/
-@[to_additive /-- **One ergodic element makes the action ergodic.** If `μ` is invariant under the
-action of `M` and the map `(m +ᵥ ·)` is ergodic for one `m : M`, then the action of `M` is
-ergodic. For a measurable flow, ergodicity of one time-`t` map implies ergodicity of the flow. -/]
+/-- *One ergodic element makes the action ergodic.* If {lean}`μ` is invariant under the action of
+{lean}`M` and the map $`(m \cdot \cdot)` is ergodic for one $`m : M`, then the action of {lean}`M`
+is ergodic. -/
+@[to_additive /-- *One ergodic element makes the action ergodic.* If {lean}`μ` is invariant under
+the action of {lean}`M` and the map $`(m +_{v} \cdot)` is ergodic for one $`m : M`, then the action
+of {lean}`M` is ergodic. For a measurable flow, ergodicity of one time-$`t` map implies ergodicity
+of the flow. -/]
 theorem ErgodicSMul.of_ergodic_smul [SMulInvariantMeasure M X μ] (m : M)
     (h : Ergodic (m • ·) μ) : ErgodicSMul M X μ where
   aeconst_of_forall_preimage_smul_ae_eq hs hinv :=
     h.quasiErgodic.aeconst_set hs.nullMeasurableSet (hinv m)
 
-/-- **The trivial action is not ergodic.** If every element of `M` acts as the identity, and some
-null-measurable set `s` and its complement both have positive measure, then the action is not
-ergodic. -/
-@[to_additive /-- **The trivial action is not ergodic.** If every element of `M` acts as the
-identity, and some null-measurable set `s` and its complement both have positive measure, then
+/-- *The trivial action is not ergodic.* If every element of {lean}`M` acts as the identity, and
+some null-measurable set {lean}`s` and its complement both have positive measure, then the action is
+not ergodic. -/
+@[to_additive /-- *The trivial action is not ergodic.* If every element of {lean}`M` acts as the
+identity, and some null-measurable set {lean}`s` and its complement both have positive measure, then
 the action is not ergodic. -/]
 theorem not_ergodicSMul_of_forall_smul_eq (h : ∀ (m : M) (x : X), m • x = x) {s : Set X}
     (hs : NullMeasurableSet s μ) (hs₀ : μ s ≠ 0) (hsc : μ sᶜ ≠ 0) : ¬ErgodicSMul M X μ := by
@@ -76,10 +83,10 @@ theorem not_ergodicSMul_of_forall_smul_eq (h : ∀ (m : M) (x : X), m • x = x)
 
 namespace TauCeti
 
-/-- **Point masses at fixed points are invariant.** If every `m : M` fixes `x`, the point mass
-`δ_x` is invariant under the action of `M`. -/
-@[to_additive /-- **Point masses at fixed points are invariant.** If every `m : M` fixes `x`, the
-point mass `δ_x` is invariant under the action of `M`. -/]
+/-- *Point masses at fixed points are invariant.* If every $`m : M` fixes {lean}`x`, the point mass
+$`\delta_x` is invariant under the action of {lean}`M`. -/
+@[to_additive /-- *Point masses at fixed points are invariant.* If every $`m : M` fixes {lean}`x`,
+the point mass $`\delta_x` is invariant under the action of {lean}`M`. -/]
 theorem smulInvariantMeasure_dirac_of_forall_smul_eq [MeasurableConstSMul M X] {x : X}
     (h : ∀ m : M, m • x = x) : SMulInvariantMeasure M X (Measure.dirac x) :=
   ⟨fun m s hs => by
@@ -88,10 +95,10 @@ theorem smulInvariantMeasure_dirac_of_forall_smul_eq [MeasurableConstSMul M X] {
     · rw [indicator_of_mem hx, indicator_of_mem (by rwa [mem_preimage, h m])]
     · rw [indicator_of_notMem hx, indicator_of_notMem (by rwa [mem_preimage, h m])]⟩
 
-/-- **Invariant point masses are ergodic.** Under the point mass `δ_x`, every measurable set has
-measure `0` or `1`, so it is almost empty or almost everything. -/
-@[to_additive /-- **Invariant point masses are ergodic.** Under the point mass `δ_x`, every
-measurable set has measure `0` or `1`, so it is almost empty or almost everything. -/]
+/-- *Invariant point masses are ergodic.* Under the point mass $`\delta_x`, every measurable set has
+measure $`0` or $`1`, so it is almost empty or almost everything. -/
+@[to_additive /-- *Invariant point masses are ergodic.* Under the point mass $`\delta_x`, every
+measurable set has measure $`0` or $`1`, so it is almost empty or almost everything. -/]
 theorem ergodicSMul_dirac (x : X) [SMulInvariantMeasure M X (Measure.dirac x)] :
     ErgodicSMul M X (Measure.dirac x) where
   aeconst_of_forall_preimage_smul_ae_eq hs _ :=

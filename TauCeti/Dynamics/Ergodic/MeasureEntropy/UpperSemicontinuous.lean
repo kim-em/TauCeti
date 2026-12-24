@@ -13,36 +13,40 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.WeakConvergence
 import TauCeti.InformationTheory.LabelEntropy.WeakConvergence
 import TauCeti.InformationTheory.PartitionEntropy.Finite
 import TauCeti.MeasureTheory.Measure.SmallPartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper semicontinuity of the entropy map for expansive maps
 
-On the invariant probabilities of a continuous map, carrying the weak topology, the
-Kolmogorov–Sinai entropy `ν ↦ h_ν(T)` need not be upper semicontinuous. It is when the map is
-expansive. Upper semicontinuity is what turns the variational principle into the existence of
-equilibrium states and of measures of maximal entropy.
+On the invariant probabilities of a continuous map, carrying the weak topology, the Kolmogorov–Sinai
+entropy $`\nu \mapsto h_{\nu}(T)` need not be upper semicontinuous. It is when the map is expansive.
+Upper semicontinuity is what turns the variational principle into the existence of equilibrium
+states and of measures of maximal entropy.
 
-The entropy rate of a finite label is the infimum over `n` of `H_η(ξⁿ) / n`. If the atoms of `ξ`
-have `ν`-null frontiers, so do the atoms of each itinerary `ξⁿ` for invariant `ν`, so weak
-convergence `η → ν` gives `H_η(ξⁿ) → H_ν(ξⁿ)` for each `n`. An infimum of functions continuous
-at `ν` is upper semicontinuous at `ν`. For expansive dynamics every label with atoms smaller than
-an expansivity constant is a generator for every invariant probability, so its rate is the
-entropy, and around each `ν` such a label with `ν`-null frontiers exists.
+The entropy rate of a finite label is the infimum over $`n` of $`H_{\eta}(\xi^n) / n`. If the atoms
+of $`\xi` have $`\nu`-null frontiers, so do the atoms of each itinerary $`\xi^n` for invariant
+$`\nu`, so weak convergence $`\eta \to \nu` gives $`H_{\eta}(\xi^n) \to H_{\nu}(\xi^n)` for each
+$`n`. An infimum of functions continuous at $`\nu` is upper semicontinuous at $`\nu`. For expansive
+dynamics every label with atoms smaller than an expansivity constant is a generator for every
+invariant probability, so its rate is the entropy, and around each $`\nu` such a label with
+$`\nu`-null frontiers exists.
 
 ## Main results
 
-* `TauCeti.upperSemicontinuousAt_partitionEntropyRate`: for a continuous map and a finite label
-  whose atoms have null frontiers for an invariant probability `ν`, the entropy rate of the label
-  is upper semicontinuous at `ν`.
-* `TauCeti.IsPositivelyExpansive.upperSemicontinuousOn_measureEntropy`: the entropy map of a
-  continuous positively expansive map of a compact metric space is upper semicontinuous on its
+* {forward}`TauCeti.upperSemicontinuousAt_partitionEntropyRate`: for a continuous map and a finite
+  label whose atoms have null frontiers for an invariant probability $`\nu`, the entropy rate of the
+  label is upper semicontinuous at $`\nu`.
+* {forward}`TauCeti.IsPositivelyExpansive.upperSemicontinuousOn_measureEntropy`: the entropy map of
+  a continuous positively expansive map of a compact metric space is upper semicontinuous on its
   invariant probabilities.
-* `TauCeti.IsExpansive.upperSemicontinuousOn_measureEntropy`: the same for an expansive
+* {forward}`TauCeti.IsExpansive.upperSemicontinuousOn_measureEntropy`: the same for an expansive
   homeomorphism, given as a continuous permutation.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Theorem 8.2.
 -/
 
@@ -58,9 +62,9 @@ section Rate
 variable {X ι : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
   [HasOuterApproxClosed X] [Finite ι] {T : X → X}
 
-/-- For a continuous map `T`, the entropy rate of a finite label `a` is upper semicontinuous, in
-the weak topology on probability measures, at every invariant probability `ν` for which the
-atoms of `a` have null frontiers. -/
+/-- For a continuous map {lean}`T`, the entropy rate of a finite label {lean}`a` is upper
+semicontinuous, in the weak topology on probability measures, at every invariant probability
+{lean}`ν` for which the atoms of {lean}`a` have null frontiers. -/
 theorem upperSemicontinuousAt_partitionEntropyRate (hT : Continuous T)
     {ν : ProbabilityMeasure X} (hν : MeasurePreserving T ν ν) {a : X → ι}
     (ha : ∀ i, (ν : Measure X) (frontier (a ⁻¹' {i})) = 0) :
@@ -81,7 +85,7 @@ section Metric
 variable {X : Type*} [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
   {T : X → X} {δ : ℝ}
 
-/-- If every finite measurable label whose fibres have diameter at most `δ > 0` computes the
+/-- If every finite measurable label whose fibres have diameter at most $`\delta > 0` computes the
 entropy of every invariant probability, then entropy is upper semicontinuous on the invariant
 probabilities. -/
 private theorem upperSemicontinuousOn_measureEntropy_of_forall_small (hT : Continuous T)
@@ -102,8 +106,8 @@ private theorem upperSemicontinuousOn_measureEntropy_of_forall_small (hT : Conti
   filter_upwards [self_mem_nhdsWithin] with η hη
   simp [h m a ha hsmall η hη]
 
-/-- The entropy map `ν ↦ h_ν(T)` of a continuous positively expansive map of a compact metric
-space is upper semicontinuous on the invariant probabilities, with the weak topology. -/
+/-- The entropy map $`\nu \mapsto h_{\nu}(T)` of a continuous positively expansive map of a compact
+metric space is upper semicontinuous on the invariant probabilities, with the weak topology. -/
 theorem IsPositivelyExpansive.upperSemicontinuousOn_measureEntropy
     (h : IsPositivelyExpansive T δ) (hδ : 0 < δ) (hT : Continuous T) :
     UpperSemicontinuousOn (fun η : ProbabilityMeasure X ↦
@@ -111,9 +115,10 @@ theorem IsPositivelyExpansive.upperSemicontinuousOn_measureEntropy
   upperSemicontinuousOn_measureEntropy_of_forall_small hT hδ fun _ _ ha hsmall _ hη ↦
     h.measureEntropy_eq_partitionEntropyRate_of_finite (mem_invariantProbabilities.1 hη) ha hsmall
 
-/-- The entropy map `ν ↦ h_ν(T)` of an expansive homeomorphism `T` of a compact metric space is
-upper semicontinuous on the invariant probabilities, with the weak topology. The inverse of the
-continuous permutation `T` is automatically continuous, since `X` is compact and Hausdorff. -/
+/-- The entropy map $`\nu \mapsto h_{\nu}(T)` of an expansive homeomorphism {lean}`T` of a compact
+metric space is upper semicontinuous on the invariant probabilities, with the weak topology. The
+inverse of the continuous permutation {lean}`T` is automatically continuous, since {lean}`X` is
+compact and Hausdorff. -/
 theorem IsExpansive.upperSemicontinuousOn_measureEntropy {T : Equiv.Perm X}
     (h : IsExpansive T δ) (hδ : 0 < δ) (hT : Continuous T) :
     UpperSemicontinuousOn (fun η : ProbabilityMeasure X ↦

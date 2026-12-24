@@ -10,59 +10,64 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.Dynamics.Flow.OrbitIntegral
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local sections of real flows: the Whitney–Bebutov theorem
 
-Let `φ` be a continuous flow of `ℝ` on a topological space `X`. A set `S ⊆ X` is a *section of
-length `ε`* for `φ` (`Flow.IsSection φ S ε`) when `ε > 0` and the *flow box map*
-`(t, s) ↦ φ t s` from `Ioo (-ε) ε × S` to `X` is an open embedding. Its image, the *flow box*
-`image2 φ (Ioo (-ε) ε) S`, is then an open set in which every point reaches `S` at exactly one
-time of absolute value less than `ε`, and that time depends continuously on the point. Local
-sections are the basic tool of the topological theory of flows: they straighten the flow near
-a point that is not fixed, and on a surface they lead to the transversal arcs of the
-Poincaré–Bendixson theory.
+Let $`\varphi` be a continuous flow of $`\mathbb{R}` on a topological space $`X`. A set
+$`S \subseteq X` is a *section of length $`\varepsilon`* for $`\varphi` ({forward}`Flow.IsSection` φ
+S ε) when $`\varepsilon > 0` and the _flow box map_ $`(t, s) \mapsto \varphi t s` from
+$`(-\varepsilon, \varepsilon) \times S` to $`X` is an open embedding. Its image, the _flow box_
+{forward_lean (ns := Flow)}`Set.image2 φ (Set.Ioo (-ε) ε) S`, is then an open set in which every
+point reaches $`S` at exactly one time of absolute value less than $`\varepsilon`, and that time
+depends continuously on the point. Local sections are the basic tool of the topological theory of
+flows: they straighten the flow near a point that is not fixed, and on a surface they lead to the
+transversal arcs of the Poincaré–Bendixson theory.
 
-The Whitney–Bebutov theorem (`Flow.exists_isSection`) produces a section through every point `p`
-that some continuous real function `u` distinguishes from another point of its orbit, on any
-topological space. In a completely regular `T₀` space this is every point that is not fixed
-(`Flow.exists_isSection_of_not_fixed`); this includes every locally compact Hausdorff space
-(`TauCeti.completelyRegularSpace_of_locallyCompact`).
+The Whitney–Bebutov theorem ({forward}`Flow.exists_isSection`) produces a section through every
+point $`p` that some continuous real function $`u` distinguishes from another point of its orbit, on
+any topological space. In a completely regular $`T_0` space this is every point that is not fixed
+({forward}`Flow.exists_isSection_of_not_fixed`); this includes every locally compact Hausdorff space
+({name (scope := "TauCeti.Topology.Separation.CompletelyRegular")}`TauCeti.completelyRegularSpace_of_locallyCompact`).
 
-The construction is Hájek's. If `u (φ T p) > u p`, the average
-`θ y = ∫ s in 0..T, u (φ s y)` changes along an orbit by
-`θ (φ b y) - θ (φ a y) = ∫ s in a..b, (u (φ T (φ s y)) - u (φ s y))`, so it is strictly
-increasing along the orbits of the points near `p` for small times. The section is a small piece
-of the level set `θ ⁻¹' {θ p}` through `p`: strict monotonicity makes the flow box map injective,
-and the intermediate value theorem, applied to `θ` along the orbits of nearby points, makes it
-open.
+The construction is Hájek's. If $`u(\varphi(T, p)) > u(p)`, the average
+$`\theta(y) = \int_0^T u(\varphi(s, y))\,ds` changes along an orbit by
+$`\theta(\varphi(b, y)) - \theta(\varphi(a, y)) = \int_a^b \left(u(\varphi(T, \varphi(s, y))) - u(\varphi(s, y))\right)\,ds`,
+so it is strictly increasing along the orbits of the points near $`p` for small times. The section
+is a small piece of the level set {forward_lean}`θ ⁻¹' {θ p}` through $`p`: strict monotonicity
+makes the flow box map injective, and the intermediate value theorem, applied to $`\theta` along the
+orbits of nearby points, makes it open.
 
 ## Main definitions
 
-* `Flow.IsSection φ S ε`: `S` is a section of length `ε` for the real flow `φ`.
+* {forward}`Flow.IsSection` φ S ε: $`S` is a section of length $`\varepsilon` for the real flow
+  $`\varphi`.
 
 ## Main results
 
-* `Flow.exists_isSection`: **the Whitney–Bebutov theorem.** If `u (φ t p) ≠ u p` for a continuous
-  `u : X → ℝ`, then `p` lies on a section.
-* `Flow.exists_isSection_of_not_fixed`: in a completely regular `T₀` space every point that is not
-  fixed lies on a section.
-* `Flow.IsSection.exists_continuousOn_hittingTime`: the time at which a point of the flow box
-  reaches the section is unique and continuous on the flow box.
-* `Flow.IsSection.isClosed_preimage_val`: a section is closed in its flow box.
-* `Flow.IsSection.mono`: an open piece of a section is a section of every smaller length.
-* `Flow.IsSection.reverse`: a section of a flow is a section of the reversed flow.
-* `Flow.IsSection.apply_ne_self`: no point of a section returns to itself within the length of the
-  section; in particular a fixed point lies on no section.
+* {forward}`Flow.exists_isSection`: *the Whitney–Bebutov theorem.* If $`u(\varphi(t, p)) \ne u(p)`
+  for a continuous $`u : X \to \mathbb{R}`, then $`p` lies on a section.
+* {forward}`Flow.exists_isSection_of_not_fixed`: in a completely regular $`T_0` space every point
+  that is not fixed lies on a section.
+* {forward}`Flow.IsSection.exists_continuousOn_hittingTime`: the time at which a point of the flow
+  box reaches the section is unique and continuous on the flow box.
+* {forward}`Flow.IsSection.isClosed_preimage_val`: a section is closed in its flow box.
+* {forward}`Flow.IsSection.mono`: an open piece of a section is a section of every smaller length.
+* {forward}`Flow.IsSection.reverse`: a section of a flow is a section of the reversed flow.
+* {forward}`Flow.IsSection.apply_ne_self`: no point of a section returns to itself within the length
+  of the section; in particular a fixed point lies on no section.
 
 ## References
 
-* O. Hájek, *Sections of dynamical systems in E²*, Czechoslovak Math. J. 15 (1965), 205–211,
+* O. Hájek, _Sections of dynamical systems in E²_, Czechoslovak Math. J. 15 (1965), 205–211,
   Lemma 7 and its proof, pp. 208–209.
-* H. Whitney, *Regular families of curves*, Ann. of Math. 34 (1933), 244–270.
+* H. Whitney, _Regular families of curves_, Ann. of Math. 34 (1933), 244–270.
 * M. Bebutoff, *Sur la représentation des trajectoires d'un système dynamique sur un système de
   droites parallèles*, Bull. Math. Univ. Moscou 2 (1939), 1–22.
-* K. Ciesielski, *The Poincaré–Bendixson theorem: from Poincaré to the XXIst century*, Cent. Eur.
+* K. Ciesielski, _The Poincaré–Bendixson theorem: from Poincaré to the XXIst century_, Cent. Eur.
   J. Math. 10 (2012), 2110–2128, p. 2116.
 -/
 
@@ -74,8 +79,9 @@ namespace Flow
 
 variable {X : Type*} [TopologicalSpace X] (φ : Flow ℝ X)
 
-/-- A set `S` is a *section of length `ε`* for a real flow `φ` when `ε > 0` and the flow box map
-`(t, s) ↦ φ t s` from `Ioo (-ε) ε × S` to `X` is an open embedding. -/
+/-- A set {lean}`S` is a _section of length {lean}`ε`_ for a real flow {lean}`φ` when
+$`\varepsilon > 0` and the flow box map $`(t, s) \mapsto \varphi t s` from {lean}`Ioo (-ε) ε × S` to
+{lean}`X` is an open embedding. -/
 structure IsSection (S : Set X) (ε : ℝ) : Prop where
   /-- The length of a section is positive. -/
   pos : 0 < ε
@@ -90,8 +96,8 @@ namespace IsSection
 theorem isOpen_image2 (h : φ.IsSection S ε) : IsOpen (image2 φ (Ioo (-ε) ε) S) :=
   image2_eq_range φ _ _ ▸ h.isOpenEmbedding.isOpen_range
 
-/-- A point of a section of length `ε` does not return to itself at any nonzero time of absolute
-value less than `ε`. In particular a fixed point lies on no section. -/
+/-- A point of a section of length {lean}`ε` does not return to itself at any nonzero time of
+absolute value less than {lean}`ε`. In particular a fixed point lies on no section. -/
 theorem apply_ne_self (h : φ.IsSection S ε) {s : X} (hs : s ∈ S) {t : ℝ}
     (ht : t ∈ Ioo (-ε) ε) (ht₀ : t ≠ 0) : φ t s ≠ s := by
   intro hts
@@ -100,9 +106,10 @@ theorem apply_ne_self (h : φ.IsSection S ε) {s : X} (hs : s ∈ S) {t : ℝ}
     (by simpa [map_zero_apply] using hts)
   exact ht₀ (congrArg (fun p : Ioo (-ε) ε × S ↦ (p.1 : ℝ)) this)
 
-/-- **Hitting time.** Every point `y` of the flow box of a section `S` of length `ε` reaches `S`
-at exactly one time `τ y` of absolute value less than `ε`, and `τ` is continuous on the flow box.
-The inverse of the flow box map is `y ↦ (-τ y, φ (τ y) y)`. -/
+/-- *Hitting time.* Every point $`y` of the flow box of a section {lean}`S` of length {lean}`ε`
+reaches {lean}`S` at exactly one time $`\tau y` of absolute value less than {lean}`ε`, and $`\tau`
+is continuous on the flow box. The inverse of the flow box map is
+$`y \mapsto (-\tau(y), \varphi(\tau(y), y))`. -/
 theorem exists_continuousOn_hittingTime (h : φ.IsSection S ε) :
     ∃ τ : X → ℝ, ContinuousOn τ (image2 φ (Ioo (-ε) ε) S) ∧
       ∀ y ∈ image2 φ (Ioo (-ε) ε) S, τ y ∈ Ioo (-ε) ε ∧
@@ -143,8 +150,9 @@ theorem isClosed_preimage_val (h : φ.IsSection S ε) :
   rw [this]
   exact isClosed_eq (continuousOn_iff_continuous_domRestrict.1 hτc) continuous_const
 
-/-- **Restriction.** A piece `S'` of a section `S` of length `ε` that is open in `S` is a section
-of every length `ε' ∈ (0, ε]`. So sections have arbitrarily small flow boxes. -/
+/-- *Restriction.* A piece {lean}`S'` of a section {lean}`S` of length {lean}`ε` that is open in
+{lean}`S` is a section of every length $`\varepsilon' \in (0, \varepsilon]`. So sections have
+arbitrarily small flow boxes. -/
 theorem mono (h : φ.IsSection S ε) {S' : Set X} {ε' : ℝ} (hS' : S' ⊆ S)
     (hS'S : IsOpen (((↑) : S → X) ⁻¹' S')) (hε' : 0 < ε') (hε'ε : ε' ≤ ε) :
     φ.IsSection S' ε' := by
@@ -172,10 +180,11 @@ end IsSection
 
 /-! ### Existence of sections -/
 
-/-- **Local surjectivity of the flow box map.** Let `θ` be continuous and strictly increasing on
-the time interval `(-δ, δ)` along the orbit of every point of `W₀`, let `s₀ ∈ W₀`, `B` a
-neighbourhood of `s₀` and `t₀ ∈ (l, r)`. Every point `y` near `φ t₀ s₀` is `φ t z` for a time
-`t ∈ (l, r)` and a point `z = φ (-t) y ∈ B` of the level set of `θ` through `s₀`. -/
+/-- *Local surjectivity of the flow box map.* Let {lean}`θ` be continuous and strictly increasing on
+the time interval $`(-\delta, \delta)` along the orbit of every point of {lean}`W₀`, let
+$`s_0 \in W_0`, {lean}`B` a neighbourhood of {lean}`s₀` and $`t_0 \in (l, r)`. Every point $`y` near
+{lean}`φ t₀ s₀` is $`\varphi t z` for a time $`t \in (l, r)` and a point $`z = \varphi (-t) y \in B`
+of the level set of {lean}`θ` through {lean}`s₀`. -/
 private theorem eventually_exists_apply_neg_mem {θ : X → ℝ} (hθ : Continuous θ) {W₀ : Set X}
     {δ : ℝ} (hδ : 0 < δ)
     (hmono : ∀ z ∈ W₀, ∀ a ∈ Ioo (-δ) δ, ∀ b ∈ Ioo (-δ) δ, a < b → θ (φ a z) < θ (φ b z))
@@ -221,10 +230,10 @@ private theorem eventually_exists_apply_neg_mem {θ : X → ℝ} (hθ : Continuo
   rw [Real.ball_eq_Ioo]
   exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
 
-/-- **Injectivity of the flow box map.** If `θ` strictly increases along the orbit of every point
-of `W₀` on the time interval `(-δ, δ)`, two points of a level set of `θ` in `W₀` that lie on one
-orbit within time `δ` coincide; so the flow box map of the level set is injective on
-`Ioo (-(δ / 2)) (δ / 2)`. -/
+/-- *Injectivity of the flow box map.* If {lean}`θ` strictly increases along the orbit of every
+point of {lean}`W₀` on the time interval $`(-\delta, \delta)`, two points of a level set of
+{lean}`θ` in {lean}`W₀` that lie on one orbit within time {lean}`δ` coincide; so the flow box map of
+the level set is injective on {lean}`Ioo (-(δ / 2)) (δ / 2)`. -/
 private theorem injective_flowBoxMap {θ : X → ℝ} {W₀ : Set X} {δ : ℝ} (hδ : 0 < δ)
     (hmono : ∀ z ∈ W₀, ∀ a ∈ Ioo (-δ) δ, ∀ b ∈ Ioo (-δ) δ, a < b → θ (φ a z) < θ (φ b z))
     (c : ℝ) :
@@ -250,10 +259,11 @@ private theorem injective_flowBoxMap {θ : X → ℝ} {W₀ : Set X} {δ : ℝ} 
   subst hs'
   rfl
 
-/-- **Openness of the flow box map.** If `θ` is continuous and strictly increases along the orbit
-of every point of an open set `W₀` on the time interval `(-δ, δ)`, the flow box map of a level set
-of `θ` in `W₀` is open: by `eventually_exists_apply_neg_mem`, the image of a neighbourhood of a
-point of its domain is a neighbourhood of the image of the point. -/
+/-- *Openness of the flow box map.* If {lean}`θ` is continuous and strictly increases along the
+orbit of every point of an open set {lean}`W₀` on the time interval $`(-\delta, \delta)`, the flow
+box map of a level set of {lean}`θ` in {lean}`W₀` is open: by
+{name}`eventually_exists_apply_neg_mem`, the image of a neighbourhood of a point of its domain is a
+neighbourhood of the image of the point. -/
 private theorem isOpenMap_flowBoxMap {θ : X → ℝ} (hθ : Continuous θ) {W₀ : Set X}
     (hW₀ : IsOpen W₀) {δ : ℝ} (hδ : 0 < δ)
     (hmono : ∀ z ∈ W₀, ∀ a ∈ Ioo (-δ) δ, ∀ b ∈ Ioo (-δ) δ, a < b → θ (φ a z) < θ (φ b z))
@@ -275,8 +285,8 @@ private theorem isOpenMap_flowBoxMap {θ : X → ℝ} (hθ : Continuous θ) {W�
     hAB ⟨hA'A (hlrA ht).1, hB'B hyB.1⟩, ?_⟩
   simp [← map_add]
 
-/-- The Whitney–Bebutov theorem when `u (φ T p) > u p`: the section is a piece of the level set
-through `p` of the average `θ y = ∫ s in 0..T, u (φ s y)`. -/
+/-- The Whitney–Bebutov theorem when {lean}`u (φ T p) > u p`: the section is a piece of the level
+set through {lean}`p` of the average $`\theta(y) = \int_0^T u(\varphi(s, y))\,ds`. -/
 private theorem exists_isSection_of_lt {u : X → ℝ} (hu : Continuous u) {T : ℝ} {p : X}
     (hp : u p < u (φ T p)) : ∃ S ε, p ∈ S ∧ φ.IsSection S ε := by
   set θ : X → ℝ := fun y ↦ ∫ s in 0..T, u (φ s y)
@@ -302,9 +312,10 @@ private theorem exists_isSection_of_lt {u : X → ℝ} (hu : Continuous u) {T : 
     .of_continuous_injective_isOpenMap (by fun_prop) (injective_flowBoxMap hδ hmono _)
       (isOpenMap_flowBoxMap hθ isOpen_interior hδ hmono _ _)⟩
 
-/-- **The Whitney–Bebutov theorem.** Let `φ` be a real flow on a topological space. Through every
-point `p` that some continuous real function `u` distinguishes from another point `φ t p` of its
-orbit there is a section. See Hájek, *Sections of dynamical systems in E²*, Lemma 7. -/
+/-- *The Whitney–Bebutov theorem.* Let {lean}`φ` be a real flow on a topological space. Through
+every point {lean}`p` that some continuous real function $`u` distinguishes from another point
+$`\varphi t p` of its orbit there is a section. See Hájek, _Sections of dynamical systems in E²_,
+Lemma 7. -/
 theorem exists_isSection {p : X} (hp : ∃ (t : ℝ) (u : C(X, ℝ)), u (φ t p) ≠ u p) :
     ∃ S ε, p ∈ S ∧ φ.IsSection S ε := by
   obtain ⟨T, u, hu⟩ := hp
@@ -312,9 +323,9 @@ theorem exists_isSection {p : X} (hp : ∃ (t : ℝ) (u : C(X, ℝ)), u (φ t p)
   · exact exists_isSection_of_lt (u := fun x ↦ -u x) (by fun_prop) (T := T) (neg_lt_neg h)
   · exact exists_isSection_of_lt u.continuous h
 
-/-- In a completely regular `T₀` space, every point that is not fixed by a real flow lies on a
+/-- In a completely regular $`T_0` space, every point that is not fixed by a real flow lies on a
 section. This applies to every locally compact Hausdorff space, by
-`TauCeti.completelyRegularSpace_of_locallyCompact`. -/
+the fact that a locally compact Hausdorff space is completely regular. -/
 theorem exists_isSection_of_not_fixed [T0Space X] [CompletelyRegularSpace X] {p : X}
     (hp : ∃ t, φ t p ≠ p) : ∃ S ε, p ∈ S ∧ φ.IsSection S ε := by
   have : T35Space X := ⟨⟩

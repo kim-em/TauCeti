@@ -10,32 +10,36 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import TauCeti.Dynamics.BirkhoffSum.Integrable
 import TauCeti.Dynamics.Ergodic.EmpiricalMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique ergodicity and uniform convergence of Birkhoff averages
 
-For a continuous map `T` of a nonempty compact Hausdorff space `X` with `HasOuterApproxClosed`
-(for instance a nonempty compact metrizable space), `T` is uniquely ergodic if and only if, for
-every continuous `f : C(X, ℝ)`, the Birkhoff averages `birkhoffAverage ℝ T f n` converge uniformly
-to a constant; the constant is then `∫ x, f x ∂μ` for the unique invariant probability `μ`.
+For a continuous map $`T` of a nonempty compact Hausdorff space $`X` with
+{name}`HasOuterApproxClosed` (for instance a nonempty compact metrizable space), $`T` is uniquely
+ergodic if and only if, for every continuous $`f : C(X, \mathbb{R})`, the Birkhoff averages
+$`\operatorname{birkhoffAverage}(\mathbb{R}, T, f, n)` converge uniformly to a constant; the
+constant is then $`\int f(x) \, d\mu(x)` for the unique invariant probability $`\mu`.
 
 The forward direction takes, for a hypothetical bad sequence of points, a cluster point of the
-corresponding orbit empirical measures in the compact space of probability measures: it is
-invariant by `TauCeti.mem_invariantProbabilities_of_mapClusterPt_empiricalMeasure`, hence equal
-to `μ`. The converse integrates the Birkhoff averages against an invariant probability.
+corresponding orbit empirical measures in the compact space of probability measures: it is invariant
+by {name}`TauCeti.mem_invariantProbabilities_of_mapClusterPt_empiricalMeasure`, hence equal to
+$`\mu`. The converse integrates the Birkhoff averages against an invariant probability.
 
 ## Main results
 
-* `TauCeti.UniquelyErgodic.tendstoUniformly_birkhoffAverage`: for a uniquely ergodic continuous
-  map with invariant probability `μ`, the Birkhoff averages of `f` converge uniformly to
-  `∫ x, f x ∂μ`.
-* `TauCeti.uniquelyErgodic_of_tendstoUniformly_birkhoffAverage`: uniform convergence of the
-  Birkhoff averages of every `f : C(X, ℝ)` to a constant implies unique ergodicity.
-* `TauCeti.uniquelyErgodic_iff_tendstoUniformly_birkhoffAverage`: the equivalence.
+* {forward}`TauCeti.UniquelyErgodic.tendstoUniformly_birkhoffAverage`: for a uniquely ergodic
+  continuous map with invariant probability $`\mu`, the Birkhoff averages of $`f` converge uniformly
+  to $`\int f(x) \, d\mu(x)`.
+* {forward}`TauCeti.uniquelyErgodic_of_tendstoUniformly_birkhoffAverage`: uniform convergence of the
+  Birkhoff averages of every $`f : C(X, \mathbb{R})` to a constant implies unique ergodicity.
+* {forward}`TauCeti.uniquelyErgodic_iff_tendstoUniformly_birkhoffAverage`: the equivalence.
 
 ## References
 
-* M. Hochman, *Notes on ergodic theory*, 2012 course notes, Proposition 4.5.2, p. 41,
+* M. Hochman, _Notes on ergodic theory_, 2012 course notes, Proposition 4.5.2, p. 41,
   https://math.huji.ac.il/~mhochman/courses/ergodic-theory-2012/notes.final.pdf
 -/
 
@@ -49,7 +53,8 @@ namespace TauCeti
 variable {X : Type*} [MeasurableSpace X] {T : X → X}
 
 /-- The integral of an integrable function against an invariant probability is a limit of the
-integrals of its Birkhoff averages; if these converge uniformly to `c`, the integral is `c`. -/
+integrals of its Birkhoff averages; if these converge uniformly to {lean}`c`, the integral is
+{lean}`c`. -/
 theorem integral_eq_of_tendstoUniformly_birkhoffAverage {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {ν : ProbabilityMeasure X}
     (hν : ν ∈ invariantProbabilities T) {f : X → E} (hfi : Integrable f (ν : Measure X)) {c : E}
@@ -70,10 +75,10 @@ theorem integral_eq_of_tendstoUniformly_birkhoffAverage {E : Type*} [NormedAddCo
 
 variable [TopologicalSpace X] [BorelSpace X]
 
-/-- **Uniform convergence implies unique ergodicity.** If the Birkhoff averages of every
-continuous function on a nonempty compact Hausdorff space with `HasOuterApproxClosed` (for
+/-- *Uniform convergence implies unique ergodicity.* If the Birkhoff averages of every
+continuous function on a nonempty compact Hausdorff space with {name}`HasOuterApproxClosed` (for
 instance a nonempty compact metrizable space) converge uniformly to a constant, then the
-continuous map `T` is uniquely ergodic. -/
+continuous map {lean}`T` is uniquely ergodic. -/
 theorem uniquelyErgodic_of_tendstoUniformly_birkhoffAverage [T2Space X] [HasOuterApproxClosed X]
     [CompactSpace X] [Nonempty X] (hT : Continuous T)
     (h : ∀ f : C(X, ℝ), ∃ c : ℝ,
@@ -86,10 +91,10 @@ theorem uniquelyErgodic_of_tendstoUniformly_birkhoffAverage [T2Space X] [HasOute
   exact (integral_eq_of_tendstoUniformly_birkhoffAverage h₁ (g.integrable _) hc).trans
     (integral_eq_of_tendstoUniformly_birkhoffAverage h₂ (g.integrable _) hc).symm
 
-/-- **Unique ergodicity implies uniform convergence.** For a continuous uniquely ergodic map `T`
-of a compact Hausdorff space with `HasOuterApproxClosed` (for instance a compact metrizable
-space) with invariant probability `μ`, the Birkhoff averages of every `f : C(X, ℝ)` converge
-uniformly to `∫ x, f x ∂μ`. -/
+/-- *Unique ergodicity implies uniform convergence.* For a continuous uniquely ergodic map {lean}`T`
+of a compact Hausdorff space with {name}`HasOuterApproxClosed` (for instance a compact metrizable
+space) with invariant probability {lean}`μ`, the Birkhoff averages of every $`f : C(X, \mathbb{R})`
+converge uniformly to {lean}`∫ x, f x ∂μ`. -/
 theorem UniquelyErgodic.tendstoUniformly_birkhoffAverage [T2Space X] [HasOuterApproxClosed X]
     [CompactSpace X] (hT : Continuous T) (h : UniquelyErgodic T) {μ : ProbabilityMeasure X}
     (hμ : μ ∈ invariantProbabilities T) (f : C(X, ℝ)) :
@@ -127,8 +132,8 @@ theorem UniquelyErgodic.tendstoUniformly_birkhoffAverage [T2Space X] [HasOuterAp
     rw [Measure.coe_toProbabilityMeasure, integral_empiricalMeasure_eq_birkhoffAverage_real]
   simpa [dist_comm, he, c] using h1n
 
-/-- **Unique ergodicity and uniform convergence.** A continuous map of a nonempty compact
-Hausdorff space with `HasOuterApproxClosed` (for instance a nonempty compact metrizable space) is
+/-- *Unique ergodicity and uniform convergence.* A continuous map of a nonempty compact Hausdorff
+space with {name}`HasOuterApproxClosed` (for instance a nonempty compact metrizable space) is
 uniquely ergodic if and only if the Birkhoff averages of every continuous real function converge
 uniformly to a constant. -/
 theorem uniquelyErgodic_iff_tendstoUniformly_birkhoffAverage [T2Space X] [HasOuterApproxClosed X]

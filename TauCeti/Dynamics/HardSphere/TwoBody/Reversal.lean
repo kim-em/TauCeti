@@ -8,22 +8,24 @@ module
 public import TauCeti.Dynamics.HardSphere.TwoBody.Map
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 
+set_option doc.verso true
+
 /-!
 # Reversal of the Euclidean two-body map
 
-For a collision radius `0 ≤ ε`, an initially strictly separated displacement `ε < ‖a‖` and a
-time `0 ≤ s`, running the two-body map for time `s` from the final position with negated final
-velocity returns `(a, -u)`. An outgoing flight reverses to an incoming flight with the same
-contact point. At that reverse impact the map records the outgoing reverse velocity: the
-reflection of the negated forward outgoing velocity, which is the negated incoming forward
-velocity `-u`.
+For a collision radius $`0 \le \varepsilon`, an initially strictly separated displacement
+$`\varepsilon < \|a\|` and a time $`0 \le s`, running the two-body map for time $`s` from the final
+position with negated final velocity returns $`(a, -u)`. An outgoing flight reverses to an incoming
+flight with the same contact point. At that reverse impact the map records the outgoing reverse
+velocity: the reflection of the negated forward outgoing velocity, which is the negated incoming
+forward velocity $`-u`.
 
 ## References
 
 * I. Gallagher, L. Saint-Raymond and B. Texier, *From Newton to Boltzmann: Hard Spheres and
   Short-range Potentials*, §4.1.
 * T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella,
-  *Statistical dynamics of a hard sphere gas*, §1.1.
+  _Statistical dynamics of a hard sphere gas_, §1.1.
 -/
 
 public section
@@ -50,10 +52,10 @@ private theorem not_hasCollisionBy_reverse_free {ε s : ℝ} {a u : E}
     ⟨inner_neg_of_collisionTime_neg_velocity_nonpos hε ha hD (by linarith), hD,
       by linarith [collisionTime_le_neg_collisionTime_neg_velocity ε a u]⟩)
 
-/-- **Retracing an outgoing flight to its contact.** For a contact point `‖q‖ = ε`, an outgoing
-velocity `0 < ⟪q, w⟫` and a time `0 ≤ d`, the reversed flight from `q + d • w` with velocity `-w`
-reaches the contact at time `d`, where the two-body map records the reflected velocity
-`R_q (-w)`. -/
+/-- *Retracing an outgoing flight to its contact.* For a contact point $`\|q\| = \varepsilon`, an
+outgoing velocity {lean}`0 < ⟪q, w⟫_ℝ` and a time $`0 \le d`, the reversed flight from
+$`q + d \cdot w` with velocity $`-w` reaches the contact at time {lean}`d`, where the two-body map
+records the reflected velocity $`R_q (-w)`. -/
 theorem twoBodyMap_add_smul_neg {ε d : ℝ} {q w : E} (hq : ‖q‖ = ε) (hout : 0 < inner ℝ q w)
     (hd : 0 ≤ d) : twoBodyMap ε d (q + d • w) (-w) = (q, (ℝ ∙ q)ᗮ.reflection (-w)) := by
   have hqw : inner ℝ q (-w) < 0 := by
@@ -108,10 +110,10 @@ private theorem reverse_from_collision {ε s : ℝ} {a u : E}
   rw [collisionPoint_def]
   module
 
-/-- For `0 ≤ ε < ‖a‖` and `0 ≤ s`, running the two-body map for time `s` from the final
-position with negated final velocity returns `(a, -u)`, including when the final position lies on
-the collision sphere. At the reverse impact the recorded velocity is the outgoing reverse velocity,
-the negation of the incoming forward velocity. -/
+/-- For $`0 \le \varepsilon < \|a\|` and $`0 \le s`, running the two-body map for time {lean}`s`
+from the final position with negated final velocity returns $`(a, -u)`, including when the final
+position lies on the collision sphere. At the reverse impact the recorded velocity is the outgoing
+reverse velocity, the negation of the incoming forward velocity. -/
 theorem twoBodyMap_reverse {ε s : ℝ} {a u : E}
     (hε : 0 ≤ ε) (ha : ε < ‖a‖) (hs : 0 ≤ s) :
     twoBodyMap ε s (twoBodyMap ε s a u).1 (-(twoBodyMap ε s a u).2) = (a, -u) := by

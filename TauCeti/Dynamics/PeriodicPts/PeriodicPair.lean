@@ -10,30 +10,33 @@ public import Mathlib.Dynamics.PeriodicPts.Defs
 public import Mathlib.Logic.Equiv.Defs
 
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of the iterates of a map, sorted by periodic orbit
 
-Let `f : α → α` and let `x i` be points of least periods `d i > 0`, one on each periodic orbit of
-`f`. The pairs `(n, y)` with `n > 0` and `f^[n] y = y` are then the pairs
-`(d i * (k + 1), f^[j] (x i))` with `k : ℕ` and `j < d i`, each exactly once
-(`Function.periodicPairEquiv`). Indeed the least period of a point `y` on the orbit of `x i` is
-`d i`, which divides every period of `y`, and the points `f^[j] (x i)`, `j < d i`, are distinct.
-Such a choice of representatives always exists, indexed by the periodic orbits of `f`
-(`Function.exists_forall_mem_periodicPts_existsUnique_iterate_eq`), and its points lie on pairwise
-distinct orbits (`Function.eq_of_iterate_eq_of_existsUnique_iterate`), so it is injective
-(`Function.injective_of_existsUnique_iterate`).
+Let $`f : \alpha \to \alpha` and let $`x(i)` be points of least periods $`d(i) > 0`, one on each
+periodic orbit of $`f`. The pairs $`(n, y)` with $`n > 0` and $`f^n y = y` are then the pairs
+$`(d(i)(k + 1), f^j(x(i)))` with $`k : \mathbb{N}` and $`j < d(i)`, each exactly once
+({forward}`Function.periodicPairEquiv`). Indeed the least period of a point $`y` on the orbit of
+$`x(i)` is $`d(i)`, which divides every period of $`y`, and the points $`f^j (x i)`, $`j < d(i)`,
+are distinct. Such a choice of representatives always exists, indexed by the periodic orbits of $`f`
+({forward}`Function.exists_forall_mem_periodicPts_existsUnique_iterate_eq`), and its points lie on
+pairwise distinct orbits ({forward}`Function.eq_of_iterate_eq_of_existsUnique_iterate`), so it is
+injective ({forward}`Function.injective_of_existsUnique_iterate`).
 
-This is the reindexing by which a sum over the fixed points of the iterates of `f`, such as the
+This is the reindexing by which a sum over the fixed points of the iterates of $`f`, such as the
 fixed-point form of a zeta function, becomes a sum over periodic orbits and their iterates. The
-fixed points of a single iterate `f^[n]`, `n > 0`, are the pairs `(n, y)`, so a sum over the pairs
-cut off to the first entry `n` is a sum over these fixed points
-(`Function.finsum_ite_fst_eq_finsum_fixedPoints_iterate`). When they are finitely many, the
-reindexing sorts them by orbit: they are the `d i` points of the orbits of the `x i` with
-`d i ∣ n`, so a sum of labels `s (n, y)` over them, constant along each orbit, is
-`∑_{d i ∣ n} d i • ε i (n / d i)`
-(`Function.finsum_fixedPoints_iterate_eq_finsum_ite`). No finiteness is needed for the other
-iterates.
+fixed points of a single iterate $`f^n`, $`n > 0`, are the pairs $`(n, y)`, so a sum over the pairs
+cut off to the first entry $`n` is a sum over these fixed points
+({forward}`Function.finsum_ite_fst_eq_finsum_fixedPoints_iterate`). When they are finitely many, the
+reindexing sorts them by orbit: they are the $`d(i)` points of the orbits of the $`x(i)` with
+$`d i \mid n`, so a sum of labels $`s(n, y)` over them, constant along each orbit, is
+$`\sum_{d(i) \mid n} d(i) \cdot \varepsilon(i, n / d(i))`
+({forward}`Function.finsum_fixedPoints_iterate_eq_finsum_ite`). No finiteness is needed for the
+other iterates.
 -/
 
 public section
@@ -42,23 +45,24 @@ namespace Function
 
 variable {α ι : Type*} {f : α → α} {x : ι → α} {d : ι → ℕ}
 
-/-- If the `x i` are periodic points of `f` and every periodic point lies on the orbit of exactly
-one `x i`, then distinct `x i` lie on distinct orbits: `f^[j] (x i) = x k` forces `i = k`. -/
+/-- If the {lean}`x i` are periodic points of {lean}`f` and every periodic point lies on the orbit
+of exactly one {lean}`x i`, then distinct {lean}`x i` lie on distinct orbits:
+{lean}`f^[j] (x i) = x k` forces $`i = k`. -/
 theorem eq_of_iterate_eq_of_existsUnique_iterate (hper : ∀ i, x i ∈ periodicPts f)
     (hrep : ∀ y ∈ periodicPts f, ∃! i, ∃ j, f^[j] (x i) = y) {i k : ι} {j : ℕ}
     (h : f^[j] (x i) = x k) : i = k :=
   (hrep _ (hper k)).unique ⟨j, h⟩ ⟨0, rfl⟩
 
-/-- If the `x i` are periodic points of `f` and every periodic point lies on the orbit of exactly
-one `x i`, then the `x i` are pairwise distinct. -/
+/-- If the $`x(i)` are periodic points of {lean}`f` and every periodic point lies on the orbit of
+exactly one $`x(i)`, then the $`x(i)` are pairwise distinct. -/
 theorem injective_of_existsUnique_iterate (hper : ∀ i, x i ∈ periodicPts f)
     (hrep : ∀ y ∈ periodicPts f, ∃! i, ∃ j, f^[j] (x i) = y) : Injective x :=
   fun _ _ h ↦ eq_of_iterate_eq_of_existsUnique_iterate (j := 0) hper hrep h
 
-/-- **The fixed points of the iterates, sorted by orbit.** If `x i` has least period `d i > 0` and
-every periodic point of `f` lies on the orbit of exactly one `x i`, then
-`(i, k, j) ↦ (d i * (k + 1), f^[j] (x i))`, `j < d i`, is an equivalence onto the pairs `(n, y)`
-with `n > 0` and `f^[n] y = y`. -/
+/-- *The fixed points of the iterates, sorted by orbit.* If $`x(i)` has least period $`d(i) > 0` and
+every periodic point of {lean}`f` lies on the orbit of exactly one $`x(i)`, then
+$`(i, k, j) \mapsto (d(i)(k + 1), f^j(x(i)))`, $`j < d(i)`, is an equivalence onto the pairs
+$`(n, y)` with $`n > 0` and $`f^n y = y`. -/
 noncomputable def periodicPairEquiv (hmin : ∀ i, minimalPeriod f (x i) = d i)
     (hd : ∀ i, 0 < d i) (hrep : ∀ y ∈ periodicPts f, ∃! i, ∃ j, f^[j] (x i) = y) :
     ((p : ι × ℕ) × Fin (d p.1)) ≃ {q : ℕ × α // 0 < q.1 ∧ IsPeriodicPt f q.1 q.2} :=
@@ -97,8 +101,8 @@ noncomputable def periodicPairEquiv (hmin : ∀ i, minimalPeriod f (x i) = d i)
       refine ⟨by rw [Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 hm)], ?_⟩
       rw [← hj, ← hmin i, iterate_mod_minimalPeriod_eq]
 
-/-- The pair `(n, y)` that `Function.periodicPairEquiv` assigns to `(i, k, j)` is
-`(d i * (k + 1), f^[j] (x i))`. -/
+/-- The pair $`(n, y)` that {name}`Function.periodicPairEquiv` assigns to $`(i, k, j)` is
+$`(d(i)(k + 1), f^j(x(i)))`. -/
 @[simp]
 theorem coe_periodicPairEquiv_apply (hmin : ∀ i, minimalPeriod f (x i) = d i)
     (hd : ∀ i, 0 < d i) (hrep : ∀ y ∈ periodicPts f, ∃! i, ∃ j, f^[j] (x i) = y)
@@ -106,9 +110,9 @@ theorem coe_periodicPairEquiv_apply (hmin : ∀ i, minimalPeriod f (x i) = d i)
     (periodicPairEquiv hmin hd hrep q : ℕ × α) = (d q.1.1 * (q.1.2 + 1), f^[q.2] (x q.1.1)) :=
   (rfl)
 
-/-- **The fixed points of one iterate among the periodic pairs.** For `n > 0`, a sum over the pairs
-`(m, y)` with `m > 0` and `f^[m] y = y` of a function `s` cut off to the pairs with `m = n` is the
-sum of `s (n, y)` over the fixed points `y` of `f^[n]`. -/
+/-- *The fixed points of one iterate among the periodic pairs.* For $`n > 0`, a sum over the pairs
+$`(m, y)` with $`m > 0` and $`f^m y = y` of a function {lean}`s` cut off to the pairs with $`m = n`
+is the sum of $`s(n, y)` over the fixed points $`y` of $`f^n`. -/
 theorem finsum_ite_fst_eq_finsum_fixedPoints_iterate {M : Type*} [AddCommMonoid M] {n : ℕ}
     (hn : 0 < n) (s : {q : ℕ × α // 0 < q.1 ∧ IsPeriodicPt f q.1 q.2} → M) :
     ∑ᶠ q : {q : ℕ × α // 0 < q.1 ∧ IsPeriodicPt f q.1 q.2}, (if q.val.1 = n then s q else 0) =
@@ -124,13 +128,13 @@ theorem finsum_ite_fst_eq_finsum_fixedPoints_iterate {M : Type*} [AddCommMonoid 
   rw [← Set.indicator_eq_self.2 hsupp, ← finsum_mem_def, finsum_mem_range he]
   exact finsum_congr fun y ↦ ite_eq_left rfl
 
-/-- **The fixed points of one iterate, sorted by orbit.** Let `x i` be points of least periods
-`d i > 0` such that every periodic point of `f` lies on the orbit of exactly one `x i`, and let
-`n > 0` be such that `f^[n]` has finitely many fixed points. Label each pair `(m, y)` with `m > 0`
-and `f^[m] y = y` by `s (m, y)`, such that the pair `(d i * k, f^[j] (x i))` has label `ε i k` for
-`k ≥ 1`. Then the labels `s (n, y)` of the fixed points `y` of `f^[n]` add up to
-`∑_{d i ∣ n} d i • ε i (n / d i)`: these fixed points are the `d i` points of the orbits of the
-`x i` with `d i ∣ n`. -/
+/-- *The fixed points of one iterate, sorted by orbit.* Let $`x(i)` be points of least periods
+$`d(i) > 0` such that every periodic point of {lean}`f` lies on the orbit of exactly one $`x(i)`,
+and let $`n > 0` be such that $`f^n` has finitely many fixed points. Label each pair $`(m, y)` with
+$`m > 0` and $`f^m y = y` by $`s(m, y)`, such that the pair $`(d(i) k, f^j(x(i)))` has label
+$`\varepsilon i k` for $`k \ge 1`. Then the labels $`s(n, y)` of the fixed points $`y` of $`f^n` add
+up to $`\sum_{d(i) \mid n} d(i) \cdot \varepsilon(i, n / d(i))`: these fixed points are the $`d(i)`
+points of the orbits of the $`x(i)` with $`d i \mid n`. -/
 theorem finsum_fixedPoints_iterate_eq_finsum_ite {M : Type*} [AddCommMonoid M]
     (hmin : ∀ i, minimalPeriod f (x i) = d i) (hd : ∀ i, 0 < d i)
     (hrep : ∀ y ∈ periodicPts f, ∃! i, ∃ j, f^[j] (x i) = y) {n : ℕ} (hn : 0 < n)
@@ -179,10 +183,11 @@ theorem finsum_fixedPoints_iterate_eq_finsum_ite {M : Type*} [AddCommMonoid M]
   exact TauCeti.finsum_ite_mul_succ_eq hn fun k ↦ d i • ε i k
 
 variable (f) in
-/-- **One point on each periodic orbit.** Every map `f` has points `x o`, indexed by the periodic
-orbits `o` of `f` (`Function.periodicOrbit`), each a periodic point of `f`, such that every periodic
-point of `f` lies on the orbit of exactly one `x o`. With `d o = minimalPeriod f (x o)`, these are
-the representatives taken by `Function.periodicPairEquiv`. -/
+/-- *One point on each periodic orbit.* Every map {lean}`f` has points $`x(o)`, indexed by the
+periodic orbits $`o` of {lean}`f` ({name}`Function.periodicOrbit`), each a periodic point of
+{lean}`f`, such that every periodic point of {lean}`f` lies on the orbit of exactly one $`x(o)`.
+With $`d(o) = \operatorname{minimalPeriod}(f, x(o))`, these are the representatives taken by
+{name}`Function.periodicPairEquiv`. -/
 theorem exists_forall_mem_periodicPts_existsUnique_iterate_eq :
     ∃ x : Set.range (fun y : periodicPts f ↦ periodicOrbit f y) → α,
       (∀ o, x o ∈ periodicPts f) ∧ ∀ y ∈ periodicPts f, ∃! o, ∃ j, f^[j] (x o) = y := by

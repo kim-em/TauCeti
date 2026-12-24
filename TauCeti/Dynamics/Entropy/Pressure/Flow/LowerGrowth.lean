@@ -10,29 +10,32 @@ import TauCeti.Analysis.Asymptotics.ExpGrowth
 import TauCeti.Dynamics.Entropy.Pressure.LowerGrowth
 import TauCeti.Topology.MetricSpace.Pseudo.Defs
 import TauCeti.Topology.Order.Monotone.OneSidedLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flow pressure from lower growth rates of continuous-orbit Bowen nets
 
 The flow pressure of a continuous flow on a compact uniform space is also the supremum over
-entourages of the *lower* exponential growth rates of the continuous-orbit Bowen net sums, at
-natural horizons (`Flow.flowTopologicalPressure_eq_iSup_expGrowthInf_flowPressureNetSum`) and at
-real horizons (`Flow.flowTopologicalPressure_eq_iSup_liminf_flowPressureNetSum`). On a compact
-metric space the lower growth rates for open or closed Bowen balls converge to the flow pressure
-as the radius decreases to zero. Together with `TauCeti.Dynamics.Entropy.Pressure.Flow.Bowen`
-this shows that the growth rate may be taken with `limsup` or `liminf`, over real or natural
-horizons, and with either separation convention.
+entourages of the _lower_ exponential growth rates of the continuous-orbit Bowen net sums, at
+natural horizons ({forward}`Flow.flowTopologicalPressure_eq_iSup_expGrowthInf_flowPressureNetSum`)
+and at real horizons ({forward}`Flow.flowTopologicalPressure_eq_iSup_liminf_flowPressureNetSum`). On
+a compact metric space the lower growth rates for open or closed Bowen balls converge to the flow
+pressure as the radius decreases to zero. Together with
+{module}`TauCeti.Dynamics.Entropy.Pressure.Flow.Bowen` this shows that the growth rate may be taken
+with $`\limsup` or $`\liminf`, over real or natural horizons, and with either separation convention.
 
 The lower bound comes from the time-one map: its separated sums are dominated by the flow sums,
 and the liminf separated form of its pressure is
-`TauCeti.topologicalPressure_eq_iSup_expGrowthInf_pressureNetSum`. The upper bound is the
-`limsup` formula. Between natural and real horizons, an orbit integral changes by at most `‖F‖`
+{name}`TauCeti.topologicalPressure_eq_iSup_expGrowthInf_pressureNetSum`. The upper bound is the
+$`\limsup` formula. Between natural and real horizons, an orbit integral changes by at most $`\|F\|`
 when rounding the horizon down to an integer, so
-`ExpGrowth.liminf_log_div_eq_expGrowthInf_of_le_exp_mul` applies.
+{name}`ExpGrowth.liminf_log_div_eq_expGrowthInf_of_le_exp_mul` applies.
 
 ## References
 
-* R. Bowen and D. Ruelle, *The ergodic theory of Axiom A flows*, Invent. Math. 29 (1975),
+* R. Bowen and D. Ruelle, _The ergodic theory of Axiom A flows_, Invent. Math. 29 (1975),
   181–202.
 -/
 

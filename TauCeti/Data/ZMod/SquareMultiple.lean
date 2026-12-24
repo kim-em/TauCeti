@@ -7,33 +7,37 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Nat.Factorization.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Square multiples modulo `n` are detected at prime powers
+# Square multiples modulo $`n` are detected at prime powers
 
-A residue `x` is congruent to `y z²` modulo a nonzero `n` for some residue `z` exactly when it is
-so modulo every nontrivial prime power dividing `n`. The residues found modulo the coprime
-prime-power factors of `n` glue by the Chinese remainder theorem.
+A residue $`x` is congruent to $`y z^2` modulo a nonzero $`n` for some residue $`z` exactly when it
+is so modulo every nontrivial prime power dividing $`n`. The residues found modulo the coprime
+prime-power factors of $`n` glue by the Chinese remainder theorem.
 
-This is the form in which square classes of residues are compared: for instance, for `s ≠ 0`,
-`c₀ ≠ 0`, and `c, c'` coprime to `s`, binary lattices with norm forms `c₀ (sxy + cy²)` and
-`c₀ (sxy + c'y²)` lie in one genus exactly when `c'` is a square multiple of `c` modulo `s`, and
-the local computation produces this congruence one prime power at a time.
+This is the form in which square classes of residues are compared: for instance, for $`s \ne 0`,
+$`c_0 \ne 0`, and $`c, c'` coprime to $`s`, binary lattices with norm forms $`c_0 (sxy + cy^2)` and
+$`c_0 (sxy + c'y^2)` lie in one genus exactly when $`c'` is a square multiple of $`c` modulo $`s`,
+and the local computation produces this congruence one prime power at a time.
 
 ## Main results
 
-* `ZMod.exists_intCast_eq_mul_sq_iff`: `x ≡ y z² (mod n)` is solvable exactly when it is solvable
-  modulo every nontrivial prime power dividing `n`.
-* `ZMod.exists_eq_mul_sq_iff`: the same statement for residues `x, y : ZMod n`.
+* {forward}`ZMod.exists_intCast_eq_mul_sq_iff`: $`x \equiv y(z^2, \operatorname{mod}(n))` is
+  solvable exactly when it is solvable modulo every nontrivial prime power dividing $`n`.
+* {forward}`ZMod.exists_eq_mul_sq_iff`: the same statement for residues
+  {lean}`fun (n : ℕ) (x y : ZMod n) => (x, y)`.
 -/
 
 public section
 
 namespace ZMod
 
-/-- **Square multiples modulo `n` are detected at prime powers.** For `n ≠ 0`, an integer `x` is
-congruent to `y z²` modulo `n` for some residue `z` exactly when the same holds modulo every
-nontrivial prime power dividing `n`. -/
+/-- *Square multiples modulo {lean}`n` are detected at prime powers.* For $`n \ne 0`, an integer
+{lean}`x` is congruent to $`y z^2` modulo {lean}`n` for some residue $`z` exactly when the same
+holds modulo every nontrivial prime power dividing {lean}`n`. -/
 theorem exists_intCast_eq_mul_sq_iff {n : ℕ} (hn : n ≠ 0) (x y : ℤ) :
     (∃ z : ZMod n, (x : ZMod n) = y * z ^ 2) ↔
       ∀ p k : ℕ, p.Prime → k ≠ 0 → p ^ k ∣ n →
@@ -56,9 +60,9 @@ theorem exists_intCast_eq_mul_sq_iff {n : ℕ} (hn : n ≠ 0) (x y : ℤ) :
       simp only [map_intCast, map_mul, map_pow, RingEquiv.apply_symm_apply]
       ext <;> simp [hu, hv]
 
-/-- **Square multiples modulo `n` are detected at prime powers.** For `n ≠ 0`, a residue `x` is
-a square multiple `y z²` of a residue `y` modulo `n` exactly when the same holds for their images
-modulo every nontrivial prime power dividing `n`. -/
+/-- *Square multiples modulo {lean}`n` are detected at prime powers.* For $`n \ne 0`, a residue
+{lean}`x` is a square multiple $`y z^2` of a residue {lean}`y` modulo {lean}`n` exactly when the
+same holds for their images modulo every nontrivial prime power dividing {lean}`n`. -/
 theorem exists_eq_mul_sq_iff {n : ℕ} (hn : n ≠ 0) (x y : ZMod n) :
     (∃ z : ZMod n, x = y * z ^ 2) ↔
       ∀ p k : ℕ, p.Prime → k ≠ 0 → p ^ k ∣ n →

@@ -11,73 +11,81 @@ public import TauCeti.Topology.JordanCurve.Basic
 import TauCeti.Algebra.Order.ToIntervalMod
 import TauCeti.Topology.Instances.AddCircle.Coe
 import TauCeti.Topology.JordanCurve.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time reversal and the inverse of the billiard map
 
-Let `χ` be an arclength parametrization of the boundary of a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable`), with period `L`, and let
-`B(s, v) = (t, w)` be its next-collision map on the strip `ℝ × (-1, 1)`
-(`TauCeti.StrictConvexBilliardTable.nextCollision`): a ball leaving `χ(s)` with unit velocity `u` of
-tangential component `v` next hits the boundary at `χ(t)`, `t ∈ (s, s + L)`, and `w = ⟪u, χ'(t)⟫`.
+Let $`\chi` be an arclength parametrization of the boundary of a strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable`), with period $`L`, and let $`B(s, v) = (t, w)` be its
+next-collision map on the strip $`\mathbb{R} \times (-1, 1)`
+({name}`TauCeti.StrictConvexBilliardTable.nextCollision`): a ball leaving $`\chi(s)` with unit
+velocity $`u` of tangential component $`v` next hits the boundary at $`\chi(t)`,
+$`t \in (s, s + L)`, and $`w = \langle u, \chi'(t) \rangle`.
 
-Billiard motion is reversible. Reflecting the tangential component, `ι(s, v) = (s, -v)`, turns the
-outgoing velocity of the state `(t, w)` into the reversed incoming velocity `-u`
-(`TauCeti.StrictConvexBilliardTable.outgoingDir_nextParam_neg_nextTangential`). Travelling back
-along the same chord, the ball returns to `χ(s) = χ(s + L)` with tangential component `-v`:
+Billiard motion is reversible. Reflecting the tangential component, $`\iota(s, v) = (s, -v)`, turns
+the outgoing velocity of the state $`(t, w)` into the reversed incoming velocity $`-u`
+({forward}`TauCeti.StrictConvexBilliardTable.outgoingDir_nextParam_neg_nextTangential`). Travelling
+back along the same chord, the ball returns to $`\chi(s) = \chi(s + L)` with tangential component
+$`-v`:
 
-`B(t, -w) = (s + L, -v)`
+$`B(t, -w) = (s + L, -v)`
 
-(`TauCeti.StrictConvexBilliardTable.nextParam_nextParam_neg_nextTangential`,
-`TauCeti.StrictConvexBilliardTable.nextTangential_nextParam_neg_nextTangential`). The parameter
-`s + L` rather than `s` appears because the next collision parameter always increases, by less than
-one period. So `ι ∘ B ∘ ι ∘ B` is the deck translation `τ(s, v) = (s + L, v)`, and `B` is a
-bijection of the strip with inverse `τ⁻¹ ∘ ι ∘ B ∘ ι`
-(`TauCeti.StrictConvexBilliardTable.nextCollisionEquiv`).
+({forward}`TauCeti.StrictConvexBilliardTable.nextParam_nextParam_neg_nextTangential`,
+{forward}`TauCeti.StrictConvexBilliardTable.nextTangential_nextParam_neg_nextTangential`). The
+parameter $`s + L` rather than $`s` appears because the next collision parameter always increases,
+by less than one period. So $`\iota \circ B \circ \iota \circ B` is the deck translation
+$`\tau(s, v) = (s + L, v)`, and $`B` is a bijection of the strip with inverse
+$`\tau^{-1} \circ \iota \circ B \circ \iota`
+({forward}`TauCeti.StrictConvexBilliardTable.nextCollisionEquiv`).
 
-Both `B` and its inverse commute with `τ`, so they descend to mutually inverse maps of the space of
-collision states `AddCircle L × (-1, 1)`. This is the billiard map `β`
-(`TauCeti.StrictConvexBilliardTable.billiardMap`), a bijection whose inverse is `ι ∘ β ∘ ι`
-(`TauCeti.StrictConvexBilliardTable.billiardMap_symm_coe`). Boundary parameters give the same
-boundary point exactly when they agree in `AddCircle L`
-(`TauCeti.StrictConvexBilliardTable.apply_eq_apply_iff`), so a collision state and its image under
-`β` have distinct base points (`TauCeti.StrictConvexBilliardTable.fst_billiardMap_ne`). So `χ`
-descends to a homeomorphism of `AddCircle L` onto its image
-(`TauCeti.StrictConvexBilliardTable.isClosedEmbedding_circleParam`), and that image is a Jordan
-curve (`TauCeti.StrictConvexBilliardTable.isJordanCurve_range`).
+Both $`B` and its inverse commute with $`\tau`, so they descend to mutually inverse maps of the
+space of collision states $`\operatorname{AddCircle}(L) \times (-1, 1)`. This is the billiard map
+$`\beta` ({forward}`TauCeti.StrictConvexBilliardTable.billiardMap`), a bijection whose inverse is
+$`\iota \circ \beta \circ \iota`
+({forward}`TauCeti.StrictConvexBilliardTable.billiardMap_symm_coe`). Boundary parameters give the
+same boundary point exactly when they agree in {name}`AddCircle` $`L`
+({forward}`TauCeti.StrictConvexBilliardTable.apply_eq_apply_iff`), so a collision state and its
+image under $`\beta` have distinct base points
+({forward}`TauCeti.StrictConvexBilliardTable.fst_billiardMap_ne`). So $`\chi` descends to a
+homeomorphism of {name}`AddCircle` $`L` onto its image
+({forward}`TauCeti.StrictConvexBilliardTable.isClosedEmbedding_circleParam`), and that image is a
+Jordan curve ({forward}`TauCeti.StrictConvexBilliardTable.isJordanCurve_range`).
 
-The continuity and smoothness of `B` and of its inverse are not treated here.
+The continuity and smoothness of $`B` and of its inverse are not treated here.
 
 ## Main definitions
 
-* `TauCeti.StrictConvexBilliardTable.nextCollisionEquiv`: the next-collision map as a bijection of
-  `ℝ × (-1, 1)`.
-* `TauCeti.StrictConvexBilliardTable.billiardMap`: the billiard map, a bijection of
-  `AddCircle L × (-1, 1)`.
-* `TauCeti.StrictConvexBilliardTable.circleParam`: the parametrization of the boundary by
-  `AddCircle L`.
+* {forward}`TauCeti.StrictConvexBilliardTable.nextCollisionEquiv`: the next-collision map as a
+  bijection of $`\mathbb{R} \times (-1, 1)`.
+* {forward}`TauCeti.StrictConvexBilliardTable.billiardMap`: the billiard map, a bijection of
+  $`\operatorname{AddCircle}(L) \times (-1, 1)`.
+* {forward}`TauCeti.StrictConvexBilliardTable.circleParam`: the parametrization of the boundary by
+  {name}`AddCircle` $`L`.
 
 ## Main results
 
-* `TauCeti.StrictConvexBilliardTable.outgoingDir_nextParam_neg_nextTangential`: the reversed state
-  leaves along `-u`.
-* `TauCeti.StrictConvexBilliardTable.nextParam_nextParam_neg_nextTangential`,
-  `TauCeti.StrictConvexBilliardTable.nextTangential_nextParam_neg_nextTangential`: time reversal,
-  `B(t, -w) = (s + L, -v)`.
-* `TauCeti.StrictConvexBilliardTable.nextCollisionEquiv_symm_apply`: the inverse of the
-  next-collision map is `τ⁻¹ ∘ ι ∘ B ∘ ι`.
-* `TauCeti.StrictConvexBilliardTable.billiardMap_coe`,
-  `TauCeti.StrictConvexBilliardTable.billiardMap_symm_coe`: the billiard map is induced by the
-  next-collision map, and its inverse is `ι ∘ β ∘ ι`.
-* `TauCeti.StrictConvexBilliardTable.isClosedEmbedding_circleParam`,
-  `TauCeti.StrictConvexBilliardTable.isJordanCurve_range`: the boundary is homeomorphic to
-  `AddCircle L` and is a Jordan curve.
+* {forward}`TauCeti.StrictConvexBilliardTable.outgoingDir_nextParam_neg_nextTangential`: the
+  reversed state leaves along $`-u`.
+* {forward}`TauCeti.StrictConvexBilliardTable.nextParam_nextParam_neg_nextTangential`,
+  {forward}`TauCeti.StrictConvexBilliardTable.nextTangential_nextParam_neg_nextTangential`: time
+  reversal, $`B(t, -w) = (s + L, -v)`.
+* {forward}`TauCeti.StrictConvexBilliardTable.nextCollisionEquiv_symm_apply`: the inverse of the
+  next-collision map is $`\tau^{-1} \circ \iota \circ B \circ \iota`.
+* {forward}`TauCeti.StrictConvexBilliardTable.billiardMap_coe`,
+  {forward}`TauCeti.StrictConvexBilliardTable.billiardMap_symm_coe`: the billiard map is induced by
+  the next-collision map, and its inverse is $`\iota \circ \beta \circ \iota`.
+* {forward}`TauCeti.StrictConvexBilliardTable.isClosedEmbedding_circleParam`,
+  {forward}`TauCeti.StrictConvexBilliardTable.isJordanCurve_range`: the boundary is homeomorphic to
+  {name}`AddCircle` $`L` and is a Jordan curve.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2 (the billiard map of a convex table).
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3 (the billiard ball map and its reversibility).
 -/
 
@@ -97,14 +105,14 @@ namespace StrictConvexBilliardTable
 variable {o : Orientation ℝ E (Fin 2)} (χ : StrictConvexBilliardTable o)
 
 /-- The length of the boundary of a billiard table is positive. As an instance, this gives the
-circle `AddCircle L` of boundary parameters its manifold structure. -/
+circle {name}`AddCircle` $`L` of boundary parameters its manifold structure. -/
 instance fact_period_pos : Fact (0 < χ.period) :=
   ⟨χ.period_pos⟩
 
 /-! ### Time reversal -/
 
 /-- The state at the next collision point with reversed tangential component leaves along the
-reversed incoming velocity `-u`. -/
+reversed incoming velocity $`-u`. -/
 theorem outgoingDir_nextParam_neg_nextTangential {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.outgoingDir (χ.nextParam s v) (-χ.nextTangential s v) = -χ.outgoingDir s v := by
   rw [outgoingDir_neg, χ.outgoingDir_nextCollision hv, Submodule.reflection_singleton_apply,
@@ -112,8 +120,8 @@ theorem outgoingDir_nextParam_neg_nextTangential {s v : ℝ} (hv : v ∈ Ioo (-1
   simp only [RCLike.ofReal_real_eq_id, id, one_pow, div_one]
   module
 
-/-- Time reversal of the collision parameter: from the next collision point `χ(t)` with reversed
-tangential component `-w`, the ball returns to `χ(s) = χ(s + L)`. -/
+/-- Time reversal of the collision parameter: from the next collision point $`\chi(t)` with reversed
+tangential component $`-w`, the ball returns to $`\chi(s) = \chi(s + L)`. -/
 theorem nextParam_nextParam_neg_nextTangential {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.nextParam (χ.nextParam s v) (-χ.nextTangential s v) = s + χ.period := by
   have hw := χ.nextTangential_mem_Ioo (s := s) hv
@@ -124,8 +132,8 @@ theorem nextParam_nextParam_neg_nextTangential {s v : ℝ} (hv : v ∈ Ioo (-1) 
     LinearMap.neg_apply, neg_neg]
   exact χ.areaForm_outgoingDir_sub_nextParam hv
 
-/-- Time reversal of the tangential component: the reversed state arrives back at `χ(s)` with
-tangential component `-v`. -/
+/-- Time reversal of the tangential component: the reversed state arrives back at $`\chi(s)` with
+tangential component $`-v`. -/
 theorem nextTangential_nextParam_neg_nextTangential {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.nextTangential (χ.nextParam s v) (-χ.nextTangential s v) = -v := by
   rw [nextTangential_def, χ.nextParam_nextParam_neg_nextTangential hv,
@@ -134,17 +142,18 @@ theorem nextTangential_nextParam_neg_nextTangential {s v : ℝ} (hv : v ∈ Ioo 
 
 /-! ### The next-collision map as a bijection of the strip -/
 
-/-- The tangential component `-w` of the next collision of `(s, -v)` lies in `(-1, 1)`: it is the
-tangential component of the state that the inverse of the next-collision map assigns to `(s, v)`. -/
+/-- The tangential component $`-w` of the next collision of $`(s, -v)` lies in $`(-1, 1)`: it is the
+tangential component of the state that the inverse of the next-collision map assigns to $`(s, v)`.
+-/
 theorem neg_nextTangential_neg_mem_Ioo (s : ℝ) (v : Ioo (-1 : ℝ) 1) :
     -χ.nextTangential s (-v) ∈ Ioo (-1 : ℝ) 1 := by
   have hw := χ.nextTangential_mem_Ioo (s := s) (v := -v) ⟨by linarith [v.property.2], by linarith
       [v.property.1]⟩
   exact ⟨by linarith [hw.2], by linarith [hw.1]⟩
 
-/-- The next-collision map `(s, v) ↦ (t, w)` as a bijection of the strip `ℝ × (-1, 1)`. Its inverse
-reverses time: it sends `(t, w)` to `(s - L, -v)`, where `(s, v)` is the next collision of
-`(t, -w)`. -/
+/-- The next-collision map $`(s, v) \mapsto (t, w)` as a bijection of the strip
+$`\mathbb{R} \times (-1, 1)`. Its inverse reverses time: it sends $`(t, w)` to $`(s - L, -v)`, where
+$`(s, v)` is the next collision of $`(t, -w)`. -/
 def nextCollisionEquiv : ℝ × Ioo (-1 : ℝ) 1 ≃ ℝ × Ioo (-1 : ℝ) 1 where
   toFun x := (χ.nextParam x.1 x.2, ⟨χ.nextTangential x.1 x.2,
       χ.nextTangential_mem_Ioo x.2.property⟩)
@@ -167,14 +176,14 @@ def nextCollisionEquiv : ℝ × Ioo (-1 : ℝ) 1 ≃ ℝ × Ioo (-1 : ℝ) 1 whe
       linarith [χ.nextParam_nextParam_neg_nextTangential (s := x.1) hv]
     · simp [← ht, χ.nextTangential_nextParam_neg_nextTangential hv]
 
-/-- The bijection `nextCollisionEquiv` acts on the strip as the next-collision map. -/
+/-- The bijection {name}`nextCollisionEquiv` acts on the strip as the next-collision map. -/
 @[simp]
 theorem nextCollisionEquiv_apply (x : ℝ × Ioo (-1 : ℝ) 1) :
     χ.nextCollisionEquiv x =
       (χ.nextParam x.1 x.2, ⟨χ.nextTangential x.1 x.2, χ.nextTangential_mem_Ioo x.2.property⟩) := by
   rfl
 
-/-- The next-collision map is injective on the strip `ℝ × (-1, 1)`. -/
+/-- The next-collision map is injective on the strip $`\mathbb{R} \times (-1, 1)`. -/
 theorem injOn_nextCollision : InjOn χ.nextCollision (univ ×ˢ Ioo (-1 : ℝ) 1) := by
   rintro ⟨s, v⟩ ⟨-, hv⟩ ⟨s', v'⟩ ⟨-, hv'⟩ h
   simp only [nextCollision_apply, Prod.mk.injEq] at h
@@ -183,8 +192,8 @@ theorem injOn_nextCollision : InjOn χ.nextCollision (univ ×ˢ Ioo (-1 : ℝ) 1
     exact Prod.ext h.1 (Subtype.ext h.2))
   simpa using this
 
-/-- The inverse of the next-collision map `B` is `τ⁻¹ ∘ ι ∘ B ∘ ι`, where `ι(s, v) = (s, -v)` and
-`τ(s, v) = (s + L, v)`. -/
+/-- The inverse of the next-collision map $`B` is $`\tau^{-1} \circ \iota \circ B \circ \iota`,
+where $`\iota(s, v) = (s, -v)` and $`\tau(s, v) = (s + L, v)`. -/
 @[simp]
 theorem nextCollisionEquiv_symm_apply (x : ℝ × Ioo (-1 : ℝ) 1) :
     χ.nextCollisionEquiv.symm x = (χ.nextParam x.1 (-x.2) - χ.period,
@@ -193,15 +202,15 @@ theorem nextCollisionEquiv_symm_apply (x : ℝ × Ioo (-1 : ℝ) 1) :
 
 /-! ### The billiard map on the space of collision states -/
 
-/-- The billiard map `β` of the table on the space of collision states `AddCircle L × (-1, 1)`,
-induced by the next-collision map on the strip `ℝ × (-1, 1)`
-(`TauCeti.StrictConvexBilliardTable.billiardMap_coe`). It is a bijection, whose inverse is
-induced by the inverse of the next-collision map. -/
+/-- The billiard map $`\beta` of the table on the space of collision states
+$`\operatorname{AddCircle}(L) \times (-1, 1)`, induced by the next-collision map on the strip
+$`\mathbb{R} \times (-1, 1)` ({forward}`TauCeti.StrictConvexBilliardTable.billiardMap_coe`). It is a
+bijection, whose inverse is induced by the inverse of the next-collision map. -/
 def billiardMap : AddCircle χ.period × Ioo (-1 : ℝ) 1 ≃ AddCircle χ.period × Ioo (-1 : ℝ) 1 :=
   AddCircle.prodEquivOfLift χ.nextCollisionEquiv fun s v ↦ by
     simp [χ.nextParam_add_period v.property, χ.nextTangential_add_period v.property]
 
-/-- The billiard map sends the class of a state `(s, v)` of the strip to the class of its next
+/-- The billiard map sends the class of a state $`(s, v)` of the strip to the class of its next
 collision. -/
 @[simp]
 theorem billiardMap_coe (s : ℝ) (v : Ioo (-1 : ℝ) 1) :
@@ -211,7 +220,7 @@ theorem billiardMap_coe (s : ℝ) (v : Ioo (-1 : ℝ) 1) :
   simp [billiardMap]
 
 /-- Two boundary parameters give the same boundary point exactly when they agree modulo the
-period `L`. -/
+period $`L`. -/
 theorem apply_eq_apply_iff {s t : ℝ} : χ s = χ t ↔ (s : AddCircle χ.period) = t :=
   (χ.periodic.lift_injective χ.period_pos χ.injOn).eq_iff (a := s) (b := t)
 
@@ -229,8 +238,8 @@ theorem outgoingDir_eq_outgoingDir_of_apply_eq {s t : ℝ} (h : χ s = χ t) (v 
 
 /-! ### The boundary as a circle -/
 
-/-- The parametrization of the boundary by the circle `AddCircle L`, induced by the `L`-periodic
-map `χ`. -/
+/-- The parametrization of the boundary by the circle {name}`AddCircle` $`L`, induced by the
+$`L`-periodic map {lean}`χ`. -/
 def circleParam : AddCircle χ.period → E := χ.periodic.lift
 
 @[simp]
@@ -248,13 +257,13 @@ theorem continuous_circleParam : Continuous χ.circleParam :=
   (QuotientAddGroup.isQuotientMap_mk _).continuous_iff.2 <| by
     simpa only [comp_def, circleParam_coe] using χ.continuous
 
-/-- The boundary parametrization descends to a homeomorphism of the circle `AddCircle L` onto its
-image. -/
+/-- The boundary parametrization descends to a homeomorphism of the circle {name}`AddCircle` $`L`
+onto its image. -/
 theorem isClosedEmbedding_circleParam : IsClosedEmbedding χ.circleParam :=
   χ.continuous_circleParam.isClosedEmbedding χ.circleParam_injective
 
-/-- **The boundary of a strictly convex billiard table is a Jordan curve**: it is the image of one
-period `[0, L]`, on which the parametrization is continuous, closed and injective on `[0, L)`. -/
+/-- *The boundary of a strictly convex billiard table is a Jordan curve*: it is the image of one
+period $`[0, L]`, on which the parametrization is continuous, closed and injective on $`[0, L)`. -/
 theorem isJordanCurve_range : IsJordanCurve (range χ) := by
   rw [← χ.periodic.image_Icc χ.period_pos 0]
   exact isJordanCurve_image_Icc (by simpa using χ.period_pos) χ.continuous.continuousOn
@@ -268,8 +277,8 @@ theorem fst_billiardMap_ne (x : AddCircle χ.period × Ioo (-1 : ℝ) 1) :
   rw [billiardMap_coe]
   exact fun h ↦ χ.apply_nextParam_ne (s := s) v.property (χ.apply_eq_apply_iff.2 h)
 
-/-- The inverse of the billiard map is `ι ∘ β ∘ ι`, where `ι([s], v) = ([s], -v)` reverses the
-tangential component. -/
+/-- The inverse of the billiard map is $`\iota \circ \beta \circ \iota`, where
+$`\iota([s], v) = ([s], -v)` reverses the tangential component. -/
 @[simp]
 theorem billiardMap_symm_coe (s : ℝ) (v : Ioo (-1 : ℝ) 1) :
     χ.billiardMap.symm ((s : AddCircle χ.period), v) =

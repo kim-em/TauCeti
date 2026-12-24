@@ -10,30 +10,34 @@ public import TauCeti.Dynamics.Flow.TimeSlice
 public import Mathlib.Topology.Homeomorph.Quotient
 public import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level slices of connecting orbits
 
-Let `φ` be a real flow on a topological space `X`, `S` a set invariant under `φ` and `f : X → ℝ` a
-function that is continuous on `S` and strictly decreasing along every orbit in `S`, as a Morse
-function is along the trajectories of its negative gradient or of an adapted pseudo-gradient. The
-main example is the connecting set `S = Wᵘ(p) ∩ Wˢ(q)`; unions of such sets, the trajectories
-between two critical submanifolds of a Morse–Bott function, are another. If every orbit of `S`
-meets the level `{f = c}`, it meets it exactly once, at the time `Flow.levelCrossingTime φ f c x`,
-and this time depends continuously on the point of `S`. When `f` is continuous along the orbits and
-at `p` and `q`, every level strictly between `f q` and `f p` is met by the orbits of
-`Wᵘ(p) ∩ Wˢ(q)` (`Flow.exists_apply_flow_eq_of_mem_unstableSet_inter_stableSet`).
+Let $`\varphi` be a real flow on a topological space $`X`, $`S` a set invariant under $`\varphi` and
+$`f : X \to \mathbb{R}` a function that is continuous on $`S` and strictly decreasing along every
+orbit in $`S`, as a Morse function is along the trajectories of its negative gradient or of an
+adapted pseudo-gradient. The main example is the connecting set $`S = W^u(p) \cap W^s(q)`; unions of
+such sets, the trajectories between two critical submanifolds of a Morse–Bott function, are another.
+If every orbit of $`S` meets the level $`\{f = c\}`, it meets it exactly once, at the time
+{forward_lean}`Flow.levelCrossingTime φ f c x`, and this time depends continuously on the point of
+$`S`. When $`f` is continuous along the orbits and at $`p` and $`q`, every level strictly
+between $`f(q)` and $`f(p)` is met by the orbits of $`W^u(p) \cap W^s(q)`
+({forward}`Flow.exists_apply_flow_eq_of_mem_unstableSet_inter_stableSet`).
 
-The crossing time is a global time coordinate on `S`, so:
+The crossing time is a global time coordinate on $`S`, so:
 
-* `S` is the product of `ℝ` with the level slice `S ∩ {f = c}`, the flow acting by translation
-  of the first factor (`Flow.homeomorphProdLevelSlice`);
-* the action of time translation on `S` is proper (`Flow.isProperMap_restrict_pair`);
-* the space of unparametrized orbits in `S`, the quotient of `S` by time translation
-  (`Flow.orbitRelOn`), is homeomorphic to the level slice
-  (`Flow.orbitQuotientHomeomorphLevelSlice`);
+* $`S` is the product of $`\mathbb{R}` with the level slice $`S \cap \{f = c\}`, the flow acting by
+  translation of the first factor ({forward}`Flow.homeomorphProdLevelSlice`);
+* the action of time translation on $`S` is proper ({forward}`Flow.isProperMap_restrict_pair`);
+* the space of unparametrized orbits in $`S`, the quotient of $`S` by time translation
+  ({name}`Flow.orbitRelOn`), is homeomorphic to the level slice
+  ({forward}`Flow.orbitQuotientHomeomorphLevelSlice`);
 * the level slices at two such levels are homeomorphic by following the flow
-  (`Flow.levelSliceHomeomorph`).
+  ({forward}`Flow.levelSliceHomeomorph`).
 
 These are the topological statements behind the spaces of unparametrized Morse trajectories:
 their quotient topology is the topology of any intermediate level slice, independently of the
@@ -41,31 +45,35 @@ level. They use neither smoothness nor transversality.
 
 ## Main definitions
 
-* `Flow.levelCrossingTime`: the time at which an orbit meets a level.
-* `Flow.homeomorphProdLevelSlice`: `S ≃ₜ ℝ × (S ∩ {f = c})`.
-* `Flow.orbitQuotientHomeomorphLevelSlice`: the orbit quotient of `S` is homeomorphic to
-  `S ∩ {f = c}`.
-* `Flow.levelSliceHomeomorph`: `S ∩ {f = c} ≃ₜ S ∩ {f = c'}`.
+* {forward}`Flow.levelCrossingTime`: the time at which an orbit meets a level.
+* {forward}`Flow.homeomorphProdLevelSlice`: $`S \simeq_{t} \mathbb{R} \times (S \cap \{f = c\})`.
+* {forward}`Flow.orbitQuotientHomeomorphLevelSlice`: the orbit quotient of $`S` is homeomorphic to
+  $`S \cap \{f = c\}`.
+* {forward}`Flow.levelSliceHomeomorph`: $`S \cap \{f = c\} \simeq_{t} S \cap \{f = c'\}`.
 
 ## Main results
 
-* `Flow.continuousOn_levelCrossingTime`: the crossing time is continuous on `S`.
-* `Flow.exists_apply_flow_eq_of_mem_unstableSet`, `Flow.exists_apply_flow_eq_of_mem_stableSet`:
-  an orbit leaving or arriving at a point meets the levels between its value and that point's.
-* `Flow.lt_levelCrossingTime_iff`, `Flow.levelCrossingTime_lt_iff`: the orbit lies above the level
-  exactly before the crossing time, and below it exactly after.
-* `Flow.sign_apply_flow_sub_eq_sign_levelCrossingTime_sub`: the position of the orbit relative to
-  the level has the sign of the time remaining until the crossing.
-* `Flow.pos_mul_apply_flow_levelCrossingTime_sub_iff`: at the crossing time of one orbit, another
-  orbit lies above the level exactly when it crosses later.
-* `Flow.levelCrossingTime_flow`: flowing for time `t` subtracts `t` from the crossing time.
-* `Flow.flow_levelCrossingTime_flow`: all points of one orbit cross the level at the same point.
-* `Flow.isProperMap_restrict_pair`: time translation on `S` is a proper action.
-* `Flow.bijOn_flow_levelCrossingTime`: following the flow is a bijection between two level slices.
+* {forward}`Flow.continuousOn_levelCrossingTime`: the crossing time is continuous on $`S`.
+* {forward}`Flow.exists_apply_flow_eq_of_mem_unstableSet`,
+  {forward}`Flow.exists_apply_flow_eq_of_mem_stableSet`: an orbit leaving or arriving at a point
+  meets the levels between its value and that point's.
+* {forward}`Flow.lt_levelCrossingTime_iff`, {forward}`Flow.levelCrossingTime_lt_iff`: the orbit lies
+  above the level exactly before the crossing time, and below it exactly after.
+* {forward}`Flow.sign_apply_flow_sub_eq_sign_levelCrossingTime_sub`: the position of the orbit
+  relative to the level has the sign of the time remaining until the crossing.
+* {forward}`Flow.pos_mul_apply_flow_levelCrossingTime_sub_iff`: at the crossing time of one orbit,
+  another orbit lies above the level exactly when it crosses later.
+* {forward}`Flow.levelCrossingTime_flow`: flowing for time $`t` subtracts $`t` from the crossing
+  time.
+* {forward}`Flow.flow_levelCrossingTime_flow`: all points of one orbit cross the level at the same
+  point.
+* {forward}`Flow.isProperMap_restrict_pair`: time translation on $`S` is a proper action.
+* {forward}`Flow.bijOn_flow_levelCrossingTime`: following the flow is a bijection between two level
+  slices.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (connecting trajectories modulo time translation, represented on a level).
 -/
 
@@ -80,8 +88,8 @@ namespace Flow
 variable {X : Type*} [TopologicalSpace X] {φ : _root_.Flow ℝ X} {f : X → ℝ} {p q x : X}
   {c c' : ℝ}
 
-/-- A connecting orbit along which `f` is continuous, with `f` continuous at the two ends, meets
-every level strictly between `f q` and `f p`. -/
+/-- A connecting orbit along which {lean}`f` is continuous, with {lean}`f` continuous at the two
+ends, meets every level strictly between {lean}`f q` and {lean}`f p`. -/
 theorem exists_apply_flow_eq_of_mem_unstableSet_inter_stableSet
     (hf : Continuous fun t ↦ f (φ t x)) (hfp : ContinuousAt f p) (hfq : ContinuousAt f q)
     (hx : x ∈ unstableSet φ p ∩ stableSet φ q) (hc : f q < c ∧ c < f p) :
@@ -92,8 +100,9 @@ theorem exists_apply_flow_eq_of_mem_unstableSet_inter_stableSet
     (((hfp.tendsto.comp (mem_unstableSet.mp hx.1)).eventually
       (eventually_gt_nhds hc.2)).exists.imp fun _ h ↦ h.le)
 
-/-- A connecting orbit along which `f` is continuous and strictly decreasing, with `f` continuous
-at the two ends, crosses every value strictly between `f q` and `f p` at exactly one time. -/
+/-- A connecting orbit along which {lean}`f` is continuous and strictly decreasing, with {lean}`f`
+continuous at the two ends, crosses every value strictly between {lean}`f q` and {lean}`f p` at
+exactly one time. -/
 theorem existsUnique_apply_flow_eq_of_mem_unstableSet_inter_stableSet
     (hf : Continuous fun t ↦ f (φ t x)) (hfp : ContinuousAt f p) (hfq : ContinuousAt f q)
     (hanti : StrictAnti fun t ↦ f (φ t x)) (hx : x ∈ unstableSet φ p ∩ stableSet φ q)
@@ -102,8 +111,8 @@ theorem existsUnique_apply_flow_eq_of_mem_unstableSet_inter_stableSet
   obtain ⟨t, ht⟩ := exists_apply_flow_eq_of_mem_unstableSet_inter_stableSet hf hfp hfq hx hc
   exact ⟨t, ht, fun s hs ↦ hanti.injective (hs.trans ht.symm)⟩
 
-/-- An orbit leaving `p` along which `f` is continuous, with `f` continuous at `p`, meets every
-level between its value at `x` and `f p`. -/
+/-- An orbit leaving {lean}`p` along which {lean}`f` is continuous, with {lean}`f` continuous at
+{lean}`p`, meets every level between its value at {lean}`x` and {lean}`f p`. -/
 theorem exists_apply_flow_eq_of_mem_unstableSet (hf : Continuous fun t ↦ f (φ t x))
     (hfp : ContinuousAt f p) (hx : x ∈ unstableSet φ p) (hc : f x ≤ c ∧ c < f p) :
     ∃ t : ℝ, f (φ t x) = c :=
@@ -111,8 +120,8 @@ theorem exists_apply_flow_eq_of_mem_unstableSet (hf : Continuous fun t ↦ f (φ
     (((hfp.tendsto.comp (mem_unstableSet.mp hx)).eventually
       (eventually_gt_nhds hc.2)).exists.imp fun _ h ↦ h.le)
 
-/-- An orbit arriving at `q` along which `f` is continuous, with `f` continuous at `q`, meets every
-level between `f q` and its value at `x`. -/
+/-- An orbit arriving at {lean}`q` along which {lean}`f` is continuous, with {lean}`f` continuous at
+{lean}`q`, meets every level between {lean}`f q` and its value at {lean}`x`. -/
 theorem exists_apply_flow_eq_of_mem_stableSet (hf : Continuous fun t ↦ f (φ t x))
     (hfq : ContinuousAt f q) (hx : x ∈ stableSet φ q) (hc : f q < c ∧ c ≤ f x) :
     ∃ t : ℝ, f (φ t x) = c :=
@@ -121,9 +130,9 @@ theorem exists_apply_flow_eq_of_mem_stableSet (hf : Continuous fun t ↦ f (φ t
       (eventually_lt_nhds hc.1)).exists.imp fun _ h ↦ h.le)
     ⟨0, by simpa only [φ.map_zero_apply] using hc.2⟩
 
-/-- The time at which the orbit of `x` meets the level `c` of `f`, or `0` if it never does. When
-`f` is strictly decreasing along the orbit, this time is the unique one
-(`Flow.eq_levelCrossingTime_iff`). -/
+/-- The time at which the orbit of {lean}`x` meets the level {lean}`c` of {lean}`f`, or $`0` if it
+never does. When {lean}`f` is strictly decreasing along the orbit, this time is the unique one
+({forward}`Flow.eq_levelCrossingTime_iff`). -/
 def levelCrossingTime (φ : _root_.Flow ℝ X) (f : X → ℝ) (c : ℝ) (x : X) : ℝ :=
   open Classical in if h : ∃ t, f (φ t x) = c then h.choose else 0
 
@@ -133,12 +142,12 @@ theorem apply_flow_levelCrossingTime (h : ∃ t, f (φ t x) = c) :
   have ht : levelCrossingTime φ f c x = h.choose := by simp [levelCrossingTime, h]
   exact ht ▸ h.choose_spec
 
-/-- If the orbit never meets the level, the crossing time is `0` by convention. -/
+/-- If the orbit never meets the level, the crossing time is $`0` by convention. -/
 theorem levelCrossingTime_of_forall_ne (h : ∀ t, f (φ t x) ≠ c) : levelCrossingTime φ f c x = 0 :=
   by simp [levelCrossingTime, h]
 
-/-- Along an orbit on which `f` is strictly decreasing, the crossing time is the only time at which
-the orbit lies on the level. -/
+/-- Along an orbit on which {lean}`f` is strictly decreasing, the crossing time is the only time at
+which the orbit lies on the level. -/
 theorem eq_levelCrossingTime_iff (hanti : StrictAnti fun t ↦ f (φ t x))
     (h : ∃ t, f (φ t x) = c) {t : ℝ} :
     t = levelCrossingTime φ f c x ↔ f (φ t x) = c := by
@@ -153,25 +162,25 @@ theorem levelCrossingTime_eq_zero_iff (hanti : StrictAnti fun t ↦ f (φ t x))
     levelCrossingTime φ f c x = 0 ↔ f x = c := by
   rw [eq_comm, eq_levelCrossingTime_iff hanti h, φ.map_zero_apply]
 
-/-- Along an orbit on which `f` is strictly decreasing, the times before the crossing time are those
-at which the orbit lies above the level. -/
+/-- Along an orbit on which {lean}`f` is strictly decreasing, the times before the crossing time are
+those at which the orbit lies above the level. -/
 theorem lt_levelCrossingTime_iff (hanti : StrictAnti fun t ↦ f (φ t x))
     (h : ∃ t, f (φ t x) = c) {t : ℝ} :
     t < levelCrossingTime φ f c x ↔ c < f (φ t x) := by
   conv_rhs => rw [← apply_flow_levelCrossingTime h]
   exact hanti.lt_iff_gt.symm
 
-/-- Along an orbit on which `f` is strictly decreasing, the times after the crossing time are those
-at which the orbit lies below the level. -/
+/-- Along an orbit on which {lean}`f` is strictly decreasing, the times after the crossing time are
+those at which the orbit lies below the level. -/
 theorem levelCrossingTime_lt_iff (hanti : StrictAnti fun t ↦ f (φ t x))
     (h : ∃ t, f (φ t x) = c) {t : ℝ} :
     levelCrossingTime φ f c x < t ↔ f (φ t x) < c := by
   conv_rhs => rw [← apply_flow_levelCrossingTime h]
   exact hanti.lt_iff_gt.symm
 
-/-- Along an orbit on which `f` is strictly decreasing, the orbit lies above, on or below the level
-at a time `t` according as `t` is before, at or after the crossing time: `f (φ t x) - c` and
-`levelCrossingTime φ f c x - t` have the same sign. -/
+/-- Along an orbit on which {lean}`f` is strictly decreasing, the orbit lies above, on or below the
+level at a time {lean}`t` according as {lean}`t` is before, at or after the crossing time:
+{lean}`f (φ t x) - c` and {lean}`levelCrossingTime φ f c x - t` have the same sign. -/
 theorem sign_apply_flow_sub_eq_sign_levelCrossingTime_sub (hanti : StrictAnti fun t ↦ f (φ t x))
     (h : ∃ t, f (φ t x) = c) (t : ℝ) :
     SignType.sign (f (φ t x) - c) = SignType.sign (levelCrossingTime φ f c x - t) := by
@@ -181,11 +190,12 @@ theorem sign_apply_flow_sub_eq_sign_levelCrossingTime_sub (hanti : StrictAnti fu
   · rw [ht, sub_self, sub_self]
   · rw [sign_neg (sub_neg.2 (hanti ht)), sign_neg (sub_neg.2 ht)]
 
-/-- **From the order of the levels to the order of the crossing times.** Let the orbit of `w` meet
-the level `c`, and let `f` strictly decrease along the orbit of `x`, which meets the level too. At
-the crossing time `τ w` of `w`, the orbit of `x` lies above the level exactly when `τ w` is before
-the crossing time `τ x` of `x`: so `ε (f (φ_{τ w} x) - f (φ_{τ w} w))` is positive exactly when
-`ε (τ x - τ w)` is. -/
+/-- *From the order of the levels to the order of the crossing times.* Let the orbit of {lean}`w`
+meet the level {lean}`c`, and let {lean}`f` strictly decrease along the orbit of {lean}`x`, which
+meets the level too. At the crossing time $`\tau w` of {lean}`w`, the orbit of {lean}`x` lies above
+the level exactly when $`\tau w` is before the crossing time $`\tau x` of {lean}`x`: so
+$`\varepsilon (f(\varphi_{\tau w}(x)) - f(\varphi_{\tau w}(w)))` is positive exactly when
+$`\varepsilon (\tau x - \tau w)` is. -/
 theorem pos_mul_apply_flow_levelCrossingTime_sub_iff {w : X} (hw : ∃ t, f (φ t w) = c)
     (hanti : StrictAnti fun t ↦ f (φ t x)) (h : ∃ t, f (φ t x) = c) (ε : ℝ) :
     0 < ε * (f (φ (levelCrossingTime φ f c w) x) - f (φ (levelCrossingTime φ f c w) w)) ↔
@@ -193,7 +203,7 @@ theorem pos_mul_apply_flow_levelCrossingTime_sub_iff {w : X} (hw : ∃ t, f (φ 
   rw [apply_flow_levelCrossingTime hw, ← sign_eq_one_iff, ← sign_eq_one_iff, sign_mul, sign_mul,
     sign_apply_flow_sub_eq_sign_levelCrossingTime_sub hanti h]
 
-/-- Flowing a point for time `t` subtracts `t` from its crossing time. -/
+/-- Flowing a point for time {lean}`t` subtracts {lean}`t` from its crossing time. -/
 @[simp]
 theorem levelCrossingTime_flow (hanti : StrictAnti fun t ↦ f (φ t x))
     (h : ∃ t, f (φ t x) = c) (t : ℝ) :
@@ -206,8 +216,8 @@ theorem levelCrossingTime_flow (hanti : StrictAnti fun t ↦ f (φ t x))
   rw [← φ.map_add, sub_add_cancel]
   exact apply_flow_levelCrossingTime ⟨s, hs⟩
 
-/-- Along an orbit on which `f` strictly decreases, the orbit through any of its points crosses the
-level `f (φ s x)` at `φ s x`. -/
+/-- Along an orbit on which {lean}`f` strictly decreases, the orbit through any of its points
+crosses the level {lean}`f (φ s x)` at {lean}`φ s x`. -/
 theorem flow_levelCrossingTime_flow {s : ℝ} (hanti : StrictAnti fun t ↦ f (φ t x))
     (hs : f (φ s x) = c) (t : ℝ) :
     φ (levelCrossingTime φ f c (φ t x)) (φ t x) = φ s x := by
@@ -220,8 +230,8 @@ variable {S : Set X} (hS : IsInvariant φ S) (hf : ContinuousOn f S)
   (hanti : ∀ x ∈ S, StrictAnti fun t ↦ f (φ t x)) (hex : ∀ x ∈ S, ∃ t, f (φ t x) = c)
 
 include hS hf hanti hex in
-/-- **The crossing time is continuous** on an invariant set along whose orbits `f` is continuous and
-strictly decreasing, and each of whose orbits meets the level. -/
+/-- *The crossing time is continuous* on an invariant set along whose orbits {lean}`f` is continuous
+and strictly decreasing, and each of whose orbits meets the level. -/
 theorem continuousOn_levelCrossingTime : ContinuousOn (levelCrossingTime φ f c) S := by
   rw [continuousOn_iff_continuous_domRestrict, continuous_iff_continuousAt]
   intro x
@@ -241,7 +251,7 @@ theorem continuousOn_levelCrossingTime : ContinuousOn (levelCrossingTime φ f c)
     by_contra hle
     exact (ht y).symm.trans_le ((hanti y y.property).antitone (not_lt.1 hle)) |>.not_gt hy
 
-/-- The negative crossing time, a time coordinate on the invariant set `S`. -/
+/-- The negative crossing time, a time coordinate on the invariant set {lean}`S`. -/
 private def levelTimeCoord (φ : _root_.Flow ℝ X) (f : X → ℝ) (S : Set X) (c : ℝ) (x : ↥S) : ℝ :=
   -levelCrossingTime φ f c x
 
@@ -281,7 +291,7 @@ private theorem coe_zeroCrossingTimeHomeomorphLevelSlice
     (zeroCrossingTimeHomeomorphLevelSlice hanti hex x : X) = x.val.val :=
   rfl
 
-/-- **An invariant set is the product of time with a level slice.** The first coordinate is the
+/-- *An invariant set is the product of time with a level slice.* The first coordinate is the
 negative crossing time, and the inverse flows a point of the slice for the given time. -/
 def homeomorphProdLevelSlice : ↥S ≃ₜ ℝ × ↥(S ∩ {x | f x = c}) :=
   ((φ.restrict hS).timeSliceHomeomorph
@@ -321,9 +331,9 @@ theorem homeomorphProdLevelSlice_flow (t : ℝ) (x : ↥S) :
       sub_add_cancel]
 
 include hS hf hanti hex in
-/-- **Time translation on the invariant set is proper.** This is properness of the action map
-`(t, x) ↦ (φ t x, x)` for the subspace topology of `S`, such as the connecting set
-`Wᵘ(p) ∩ Wˢ(q)`, not properness of an individual trajectory in `X`. -/
+/-- *Time translation on the invariant set is proper.* This is properness of the action map
+$`(t, x) \mapsto (\varphi t x, x)` for the subspace topology of {lean}`S`, such as the connecting
+set $`W^u(p) \cap W^s(q)`, not properness of an individual trajectory in {lean}`X`. -/
 theorem isProperMap_restrict_pair [T2Space X] :
     IsProperMap fun tx : ℝ × ↥S ↦ ((φ.restrict hS) tx.1 tx.2, tx.2) :=
   isProperMap_flow_pair_of_timeCoordinate _ _ (continuous_levelTimeCoord hS hf hanti hex)
@@ -361,10 +371,10 @@ private theorem exists_homeomorph_levelSlice :
   -- inverse of `Homeomorph.Quotient.congrRight` preserves representatives.
   rfl
 
-/-- **Unparametrized orbits are a level slice.** The quotient of the invariant set `S` by time
+/-- *Unparametrized orbits are a level slice.* The quotient of the invariant set {lean}`S` by time
 translation is homeomorphic to its level slice; the inverse sends a point of the slice to its orbit
-class. For the connecting set `S = Wᵘ(p) ∩ Wˢ(q)` the quotient is the space of unparametrized
-orbits from `p` to `q`. -/
+class. For the connecting set $`S = W^u(p) \cap W^s(q)` the quotient is the space of unparametrized
+orbits from $`p` to $`q`. -/
 def orbitQuotientHomeomorphLevelSlice : Quotient (orbitRelOn φ S) ≃ₜ ↥(S ∩ {x | f x = c}) :=
   Classical.choose (exists_homeomorph_levelSlice hS hf hanti hex)
 
@@ -392,9 +402,9 @@ theorem coe_orbitQuotientHomeomorphLevelSlice_mk (x : ↥S) :
   rw [(orbitQuotientHomeomorphLevelSlice_mk_eq_iff hS hf hanti hex x ⟨_, hy⟩).2
     ⟨-levelCrossingTime φ f c x, by rw [← φ.map_add, neg_add_cancel, φ.map_zero_apply]⟩]
 
-/-- **Level slices do not depend on the level.** Two level slices of the invariant set `S`, each met
-by every orbit in `S`, are homeomorphic by following the flow: a point of the first slice is sent to
-the point of its orbit on the second. -/
+/-- *Level slices do not depend on the level.* Two level slices of the invariant set {lean}`S`, each
+met by every orbit in {lean}`S`, are homeomorphic by following the flow: a point of the first slice
+is sent to the point of its orbit on the second. -/
 def levelSliceHomeomorph (hex' : ∀ x ∈ S, ∃ t, f (φ t x) = c') :
     ↥(S ∩ {x | f x = c}) ≃ₜ ↥(S ∩ {x | f x = c'}) :=
   (orbitQuotientHomeomorphLevelSlice hS hf hanti hex).symm.trans
@@ -406,7 +416,8 @@ theorem coe_levelSliceHomeomorph (hex' : ∀ x ∈ S, ∃ t, f (φ t x) = c')
     (levelSliceHomeomorph hS hf hanti hex hex' x : X) = φ (levelCrossingTime φ f c' x) x := by
   simp [levelSliceHomeomorph]
 
-/-- Following the flow back from the second slice to the first inverts `Flow.levelSliceHomeomorph`.
+/-- Following the flow back from the second slice to the first inverts
+{name}`Flow.levelSliceHomeomorph`.
 -/
 @[simp]
 theorem levelSliceHomeomorph_symm (hex' : ∀ x ∈ S, ∃ t, f (φ t x) = c') :
@@ -417,9 +428,9 @@ theorem levelSliceHomeomorph_symm (hex' : ∀ x ∈ S, ∃ t, f (φ t x) = c') :
     Homeomorph.trans_apply]
 
 include hS hanti hex in
-/-- **Following the flow is a bijection between level slices.** Sending a point of the slice
-`S ∩ {f = c}` to the point of its orbit on the level `c'` is a bijection onto `S ∩ {f = c'}`;
-no continuity of `f` is needed. -/
+/-- *Following the flow is a bijection between level slices.* Sending a point of the slice
+$`S \cap \{f = c\}` to the point of its orbit on the level {lean}`c'` is a bijection onto
+$`S \cap \{f = c'\}`; no continuity of {lean}`f` is needed. -/
 theorem bijOn_flow_levelCrossingTime (hex' : ∀ x ∈ S, ∃ t, f (φ t x) = c') :
     BijOn (fun x ↦ φ (levelCrossingTime φ f c' x) x) (S ∩ {x | f x = c}) (S ∩ {x | f x = c'}) := by
   refine ⟨fun x hx ↦ ⟨hS _ hx.1, apply_flow_levelCrossingTime (hex' x hx.1)⟩,

@@ -11,43 +11,49 @@ public import TauCeti.Dynamics.TopologicalEntropy.Iterate
 public import Mathlib.Topology.ContinuousMap.Compact
 import TauCeti.Analysis.Asymptotics.ExpGrowth
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological pressure of iterates
 
-For `k ≥ 1` and a potential `φ` bounded below, the pressure of the iterate `T^[k]` with the
-potential `birkhoffSum T φ k` is `k` times the pressure of `T` with `φ`:
-`P(T^[k], birkhoffSum T φ k) = k * P(T, φ)` for a uniformly continuous `T` (in particular a
-continuous map of a compact space and a continuous potential), and `≤` holds for every map and
-every potential.
+For $`k \ge 1` and a potential $`\varphi` bounded below, the pressure of the iterate $`T^k` with the
+potential $`\operatorname{birkhoffSum}(T, \varphi, k)` is $`k` times the pressure of $`T` with
+$`\varphi`: $`P(T^k, \operatorname{birkhoffSum}(T, \varphi, k)) = k \cdot P(T, \varphi)` for a
+uniformly continuous $`T` (in particular a continuous map of a compact space and a continuous
+potential), and $`\le` holds for every map and every potential.
 
-Two identities reduce this to a statement about growth rates. The dynamical nets of `T^[k]` at
-`dynEntourage T U k` for `n` steps are those of `T` at `U` for `k * n` steps
-(`TauCeti.isDynNetIn_iterate`), and the Birkhoff sums of `birkhoffSum T φ k` along `T^[k]` are
-the Birkhoff sums of `φ` along `T` at time `k * n` (`TauCeti.birkhoffSum_iterate_birkhoffSum`).
-So the pressure sums of the iterate at `dynEntourage T U k` are the pressure sums of `T` at the
-times `k * n` (`TauCeti.pressureNetSum_iterate`). The upper growth rate along the times `k * n` is
-at most `k` times the upper growth rate (`ExpGrowth.expGrowthSup_comp_mul_le`). When `0 ≤ φ + c`,
-the sums weighted by `exp (c * n)` are monotone in time (`TauCeti.pressureNetSum_monotone_time`),
-and then equality holds (`ExpGrowth.expGrowthSup_comp_mul_of_monotone_exp_mul`).
+Two identities reduce this to a statement about growth rates. The dynamical nets of $`T^k` at
+$`\operatorname{dynEntourage}(T, U, k)` for $`n` steps are those of $`T` at $`U` for $`k \cdot n`
+steps ({name}`TauCeti.isDynNetIn_iterate`), and the Birkhoff sums of
+$`\operatorname{birkhoffSum}(T, \varphi, k)` along $`T^k` are the Birkhoff sums of $`\varphi` along
+$`T` at time $`k \cdot n` ({name}`TauCeti.birkhoffSum_iterate_birkhoffSum`). So the pressure sums of
+the iterate at $`\operatorname{dynEntourage}(T, U, k)` are the pressure sums of $`T` at the times
+$`k \cdot n` ({forward}`TauCeti.pressureNetSum_iterate`). The upper growth rate along the times
+$`k \cdot n` is at most $`k` times the upper growth rate
+({name}`ExpGrowth.expGrowthSup_comp_mul_le`). When $`0 \le \varphi + c`, the sums weighted by
+$`\exp (c \cdot n)` are monotone in time ({name}`TauCeti.pressureNetSum_monotone_time`), and then
+equality holds ({name}`ExpGrowth.expGrowthSup_comp_mul_of_monotone_exp_mul`).
 
 ## Main results
 
-* `TauCeti.pressureNetSum_iterate`: the pressure sums of the iterate.
-* `TauCeti.netPressureEntourage_iterate_le`, `TauCeti.netPressureEntourage_iterate`: the
-  entourage-level inequality and identity.
-* `TauCeti.topologicalPressure_iterate_le`: `P(T^[k], birkhoffSum T φ k) ≤ k * P(T, φ)`.
-* `TauCeti.topologicalPressure_iterate`: equality for uniformly continuous `T`, and
-  `TauCeti.topologicalPressure_iterate_of_compactSpace` for continuous `T` and `φ` on a compact
-  space.
+* {forward}`TauCeti.pressureNetSum_iterate`: the pressure sums of the iterate.
+* {forward}`TauCeti.netPressureEntourage_iterate_le`,
+  {forward}`TauCeti.netPressureEntourage_iterate`: the entourage-level inequality and identity.
+* {forward}`TauCeti.topologicalPressure_iterate_le`:
+  $`P(T^k, \operatorname{birkhoffSum}(T, \varphi, k)) \le k \cdot P(T, \varphi)`.
+* {forward}`TauCeti.topologicalPressure_iterate`: equality for uniformly continuous $`T`, and
+  {forward}`TauCeti.topologicalPressure_iterate_of_compactSpace` for continuous $`T` and $`\varphi`
+  on a compact space.
 
-The proof follows the entropy version, `TauCeti.coverEntropy_iterate` in
-`TauCeti/Dynamics/TopologicalEntropy/Iterate.lean`.
+The proof follows the entropy version, {name}`TauCeti.coverEntropy_iterate` in
+{module}`TauCeti.Dynamics.TopologicalEntropy.Iterate`.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
-  1982, Theorem 9.8(i): `P(T^n, S_n f) = n P(T, f)`.
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
+  1982, Theorem 9.8(i): $`P(T^n, S_n f) = n P(T, f)`.
 -/
 
 public section
@@ -61,24 +67,27 @@ open ExpGrowth
 
 variable {X : Type*} {T : X → X} {φ : X → ℝ} {k : ℕ}
 
-/-- The pressure sums of `T^[k]` with the potential `birkhoffSum T φ k` at the entourage
-`dynEntourage T U k` and time `n` are the pressure sums of `T` with `φ` at `U` and time `k * n`. -/
+/-- The pressure sums of $`T^k` with the potential {lean}`birkhoffSum T φ k` at the entourage
+{lean}`dynEntourage T U k` and time {lean}`n` are the pressure sums of {lean}`T` with {lean}`φ` at
+{lean}`U` and time $`k \cdot n`. -/
 @[simp]
 theorem pressureNetSum_iterate (T : X → X) (φ : X → ℝ) (U : SetRel X X) (k n : ℕ) :
     pressureNetSum (T^[k]) (birkhoffSum T φ k) (dynEntourage T U k) n =
       pressureNetSum T φ U (k * n) := by
   simp only [pressureNetSum_def, isDynNetIn_iterate, birkhoffSum_iterate_birkhoffSum]
 
-/-- The pressure of `T^[k]` with the potential `birkhoffSum T φ k` at the entourage
-`dynEntourage T U k` is at most `k` times the pressure of `T` with `φ` at `U`. -/
+/-- The pressure of $`T^k` with the potential {lean}`birkhoffSum T φ k` at the entourage
+{lean}`dynEntourage T U k` is at most {lean}`k` times the pressure of {lean}`T` with {lean}`φ` at
+{lean}`U`. -/
 theorem netPressureEntourage_iterate_le (hk : k ≠ 0) (T : X → X) (φ : X → ℝ) (U : SetRel X X) :
     netPressureEntourage (T^[k]) (birkhoffSum T φ k) (dynEntourage T U k) ≤
       k * netPressureEntourage T φ U := by
   rw [netPressureEntourage_def, netPressureEntourage_def, funext (pressureNetSum_iterate T φ U k)]
   exact expGrowthSup_comp_mul_le hk _
 
-/-- If `0 ≤ φ + c`, the pressure of `T^[k]` with the potential `birkhoffSum T φ k` at the entourage
-`dynEntourage T U k` is `k` times the pressure of `T` with `φ` at `U`. -/
+/-- If $`0 \le \varphi + c`, the pressure of $`T^k` with the potential {lean}`birkhoffSum T φ k` at
+the entourage {lean}`dynEntourage T U k` is {lean}`k` times the pressure of {lean}`T` with {lean}`φ`
+at {lean}`U`. -/
 theorem netPressureEntourage_iterate (hk : k ≠ 0) {c : ℝ} (hφ : ∀ x, 0 ≤ φ x + c) (T : X → X)
     (U : SetRel X X) :
     netPressureEntourage (T^[k]) (birkhoffSum T φ k) (dynEntourage T U k) =
@@ -90,8 +99,8 @@ theorem netPressureEntourage_iterate (hk : k ≠ 0) {c : ℝ} (hφ : ∀ x, 0 �
 
 variable [UniformSpace X]
 
-/-- For `k ≥ 1`, the pressure of `T^[k]` with the potential `birkhoffSum T φ k` is at most `k`
-times the pressure of `T` with `φ`. -/
+/-- For $`k \ge 1`, the pressure of $`T^k` with the potential {lean}`birkhoffSum T φ k` is at most
+{lean}`k` times the pressure of {lean}`T` with {lean}`φ`. -/
 theorem topologicalPressure_iterate_le (hk : k ≠ 0) (T : X → X) (φ : X → ℝ) :
     topologicalPressure (T^[k]) (birkhoffSum T φ k) ≤ k * topologicalPressure T φ := by
   rw [topologicalPressure_le_iff]
@@ -105,8 +114,8 @@ theorem topologicalPressure_iterate_le (hk : k ≠ 0) (T : X → X) (φ : X → 
         mul_le_mul_of_nonneg_left (netPressureEntourage_le_topologicalPressure hU)
           (Nat.cast_nonneg' k)
 
-/-- **Pressure of iterates.** For a uniformly continuous `T`, `k ≥ 1` and a potential bounded
-below, `P(T^[k], birkhoffSum T φ k) = k * P(T, φ)`. -/
+/-- *Pressure of iterates.* For a uniformly continuous {lean}`T`, $`k \ge 1` and a potential bounded
+below, $`P(T^k, \operatorname{birkhoffSum}(T, \varphi, k)) = k \cdot P(T, \varphi)`. -/
 theorem topologicalPressure_iterate (hT : UniformContinuous T) (hk : k ≠ 0) {c : ℝ}
     (hφ : ∀ x, 0 ≤ φ x + c) :
     topologicalPressure (T^[k]) (birkhoffSum T φ k) = k * topologicalPressure T φ := by
@@ -118,8 +127,9 @@ theorem topologicalPressure_iterate (hT : UniformContinuous T) (hk : k ≠ 0) {c
   rw [← netPressureEntourage_iterate hk hφ T U]
   exact netPressureEntourage_le_topologicalPressure (dynEntourage_mem_uniformity hT hU k)
 
-/-- **Pressure of iterates on a compact space.** For a continuous map `T` of a compact space, a
-continuous potential `φ` and `k ≥ 1`, `P(T^[k], birkhoffSum T φ k) = k * P(T, φ)`. -/
+/-- *Pressure of iterates on a compact space.* For a continuous map {lean}`T` of a compact space, a
+continuous potential {lean}`φ` and $`k \ge 1`,
+$`P(T^k, \operatorname{birkhoffSum}(T, \varphi, k)) = k \cdot P(T, \varphi)`. -/
 theorem topologicalPressure_iterate_of_compactSpace [CompactSpace X] (hT : Continuous T)
     (hk : k ≠ 0) (φ : C(X, ℝ)) :
     topologicalPressure (T^[k]) (birkhoffSum T φ k) = k * topologicalPressure T φ :=

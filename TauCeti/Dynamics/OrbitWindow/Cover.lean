@@ -8,40 +8,46 @@ module
 public import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 public import Mathlib.Dynamics.TopologicalEntropy.NetEntropy
 public import TauCeti.Dynamics.OrbitWindow.Factor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-window spanning and separated sets
 
-For an action of `M` on `X`, a window `F : Finset M` and an entourage `U`,
-`TauCeti.IsOrbitCoverOf F K U s` says that every point of `K` stays `U`-close along `F` to a point
-of `s` (a spanning set), and `TauCeti.IsOrbitNetIn F K U s` says that `s ⊆ K` and the
-`orbitEntourage F U`-balls around points of `s` are pairwise disjoint (a separated set). They are
-Mathlib's `Dynamics.IsDynCoverOf` and `Dynamics.IsDynNetIn` with the dynamical entourage replaced
-by the orbit entourage `TauCeti.orbitEntourage F U`, and for `IterateMulAct T` along
-`{0, …, n - 1}` they are exactly those (`TauCeti.isOrbitCoverOf_iterateWindow_iff`,
-`TauCeti.isOrbitNetIn_iterateWindow_iff`). No amenability is needed.
+For an action of $`M` on $`X`, a window {forward_lean}`(F : Finset M)` and an entourage $`U`,
+{forward}`TauCeti.IsOrbitCoverOf` $`F` $`K` $`U` $`s` says that every point of $`K` stays $`U`-close
+along $`F` to a point of $`s` (a spanning set), and {forward}`TauCeti.IsOrbitNetIn` $`F` $`K` $`U`
+$`s` says that $`s \subseteq K` and the $`\operatorname{orbitEntourage}(F, U)`-balls around points
+of $`s` are pairwise disjoint (a separated set). They are Mathlib's {name}`Dynamics.IsDynCoverOf`
+and {name}`Dynamics.IsDynNetIn` with the dynamical entourage replaced by the orbit entourage
+{forward}`TauCeti.orbitEntourage` $`F` $`U`, and for {forward_lean}`IterateMulAct T` along
+$`\{0, \ldots, n - 1\}` they are exactly those ({forward}`TauCeti.isOrbitCoverOf_iterateWindow_iff`,
+{forward}`TauCeti.isOrbitNetIn_iterateWindow_iff`). No amenability is needed.
 
 Spanning sets stay spanning for smaller windows, larger entourages and smaller sets, separated
 sets stay separated for larger windows, smaller entourages and larger sets, and an equivariant
-map sending `U`-close pairs to `V`-close pairs carries `U`-spanning sets of `K` to `V`-spanning
-sets of the image, and separated sets of the image lift to separated sets of `K`.
+map sending $`U`-close pairs to $`V`-close pairs carries $`U`-spanning sets of $`K` to $`V`-spanning
+sets of the image, and separated sets of the image lift to separated sets of $`K`.
 
 ## Main definitions
 
-* `TauCeti.IsOrbitCoverOf F K U s`, `TauCeti.IsOrbitNetIn F K U s`.
+* {forward}`TauCeti.IsOrbitCoverOf` $`F` $`K` $`U` $`s`, {forward}`TauCeti.IsOrbitNetIn` $`F` $`K`
+  $`U` $`s`.
 
 ## Main results
 
-* `TauCeti.isOrbitCoverOf_iterateWindow_iff`, `TauCeti.isOrbitNetIn_iterateWindow_iff`.
-* `TauCeti.IsOrbitCoverOf.anti_window`, `TauCeti.IsOrbitCoverOf.mono_entourage`,
-  `TauCeti.IsOrbitCoverOf.anti_set`, `TauCeti.IsOrbitNetIn.mono_window`,
-  `TauCeti.IsOrbitNetIn.anti_entourage`, `TauCeti.IsOrbitNetIn.mono_set`.
-* `TauCeti.isOrbitCoverOf_empty`, `TauCeti.isOrbitCoverOf_empty_right`,
-  `TauCeti.isOrbitCoverOf_empty_window`, `TauCeti.isOrbitNetIn_empty`,
-  `TauCeti.isOrbitNetIn_singleton`: degenerate cases.
-* `TauCeti.IsOrbitCoverOf.image`: factor transport of spanning sets.
-* `TauCeti.IsOrbitNetIn.of_image`, `TauCeti.IsOrbitNetIn.exists_lift`: factor transport of
-  separated sets.
+* {forward}`TauCeti.isOrbitCoverOf_iterateWindow_iff`,
+  {forward}`TauCeti.isOrbitNetIn_iterateWindow_iff`.
+* {forward}`TauCeti.IsOrbitCoverOf.anti_window`, {forward}`TauCeti.IsOrbitCoverOf.mono_entourage`,
+  {forward}`TauCeti.IsOrbitCoverOf.anti_set`, {forward}`TauCeti.IsOrbitNetIn.mono_window`,
+  {forward}`TauCeti.IsOrbitNetIn.anti_entourage`, {forward}`TauCeti.IsOrbitNetIn.mono_set`.
+* {forward}`TauCeti.isOrbitCoverOf_empty`, {forward}`TauCeti.isOrbitCoverOf_empty_right`,
+  {forward}`TauCeti.isOrbitCoverOf_empty_window`, {forward}`TauCeti.isOrbitNetIn_empty`,
+  {forward}`TauCeti.isOrbitNetIn_singleton`: degenerate cases.
+* {forward}`TauCeti.IsOrbitCoverOf.image`: factor transport of spanning sets.
+* {forward}`TauCeti.IsOrbitNetIn.of_image`, {forward}`TauCeti.IsOrbitNetIn.exists_lift`: factor
+  transport of separated sets.
 -/
 
 public section
@@ -54,13 +60,13 @@ section SMul
 
 variable [SMul M X]
 
-/-- `s` spans `K` along the window `F` at scale `U`: every point of `K` stays `U`-close along `F`
-to some point of `s`. -/
+/-- {lean}`s` spans {lean}`K` along the window {lean}`F` at scale {lean}`U`: every point of
+{lean}`K` stays {lean}`U`-close along {lean}`F` to some point of {lean}`s`. -/
 def IsOrbitCoverOf (F : Finset M) (K : Set X) (U : SetRel X X) (s : Set X) : Prop :=
   SetRel.IsCover (orbitEntourage F U) K s
 
-/-- `s` is a separated subset of `K` along the window `F` at scale `U`: the `orbitEntourage F U`
-balls around the points of `s` are pairwise disjoint. -/
+/-- {lean}`s` is a separated subset of {lean}`K` along the window {lean}`F` at scale {lean}`U`: the
+{lean}`orbitEntourage F U` balls around the points of {lean}`s` are pairwise disjoint. -/
 def IsOrbitNetIn (F : Finset M) (K : Set X) (U : SetRel X X) (s : Set X) : Prop :=
   s ⊆ K ∧ s.PairwiseDisjoint fun x ↦ (orbitEntourage F U).inv.ball x
 
@@ -88,7 +94,8 @@ theorem isOrbitCoverOf_empty_right : IsOrbitCoverOf F K U ∅ ↔ K = ∅ :=
 theorem IsOrbitCoverOf.nonempty (hK : K.Nonempty) (h : IsOrbitCoverOf F K U s) : s.Nonempty :=
   SetRel.IsCover.nonempty h hK
 
-/-- Along the empty window, `s` spans `K` exactly when `K` is empty or `s` is nonempty. -/
+/-- Along the empty window, {lean}`s` spans {lean}`K` exactly when {lean}`K` is empty or {lean}`s`
+is nonempty. -/
 @[simp]
 theorem isOrbitCoverOf_empty_window :
     IsOrbitCoverOf (∅ : Finset M) K U s ↔ K = ∅ ∨ s.Nonempty := by
@@ -98,7 +105,7 @@ theorem isOrbitCoverOf_empty_window :
   obtain ⟨y, hy⟩ := h.resolve_left hK.ne_empty
   exact fun _ _ ↦ ⟨y, hy, by simp⟩
 
-/-- Spanning sets of `K` span every subset of `K`. -/
+/-- Spanning sets of {lean}`K` span every subset of {lean}`K`. -/
 theorem IsOrbitCoverOf.anti_set (hKL : K ⊆ L) (h : IsOrbitCoverOf F L U s) :
     IsOrbitCoverOf F K U s :=
   SetRel.IsCover.anti hKL h
@@ -107,11 +114,11 @@ theorem IsOrbitCoverOf.anti_set (hKL : K ⊆ L) (h : IsOrbitCoverOf F L U s) :
 theorem isOrbitNetIn_empty : IsOrbitNetIn F K U (∅ : Set X) :=
   ⟨Set.empty_subset K, Set.pairwiseDisjoint_empty⟩
 
-/-- A singleton of a point of `K` is separated in `K`. -/
+/-- A singleton of a point of {lean}`K` is separated in {lean}`K`. -/
 theorem isOrbitNetIn_singleton {x : X} (hx : x ∈ K) : IsOrbitNetIn F K U {x} :=
   ⟨Set.singleton_subset_iff.2 hx, Set.pairwiseDisjoint_singleton x _⟩
 
-/-- Separated subsets of `K` are separated in every superset of `K`. -/
+/-- Separated subsets of {lean}`K` are separated in every superset of {lean}`K`. -/
 theorem IsOrbitNetIn.mono_set (hKL : K ⊆ L) (h : IsOrbitNetIn F K U s) :
     IsOrbitNetIn F L U s :=
   ⟨h.1.trans hKL, h.2⟩
@@ -121,7 +128,7 @@ theorem IsOrbitCoverOf.anti_window (hFG : F ⊆ G) (h : IsOrbitCoverOf G K U s) 
     IsOrbitCoverOf F K U s :=
   SetRel.IsCover.mono_entourage (orbitEntourage_anti hFG U) h
 
-/-- Spanning sets at scale `U` span at every larger scale. -/
+/-- Spanning sets at scale {lean}`U` span at every larger scale. -/
 theorem IsOrbitCoverOf.mono_entourage (hUV : U ⊆ V) (h : IsOrbitCoverOf F K U s) :
     IsOrbitCoverOf F K V s :=
   SetRel.IsCover.mono_entourage (orbitEntourage_mono F hUV) h
@@ -131,13 +138,14 @@ theorem IsOrbitNetIn.mono_window (hFG : F ⊆ G) (h : IsOrbitNetIn F K U s) :
     IsOrbitNetIn G K U s :=
   ⟨h.1, h.2.mono fun x ↦ SetRel.ball_mono (SetRel.inv_mono (orbitEntourage_anti hFG U)) x⟩
 
-/-- Separated sets at scale `U` are separated at every smaller scale. -/
+/-- Separated sets at scale {lean}`U` are separated at every smaller scale. -/
 theorem IsOrbitNetIn.anti_entourage (hVU : V ⊆ U) (h : IsOrbitNetIn F K U s) :
     IsOrbitNetIn F K V s :=
   ⟨h.1, h.2.mono fun x ↦ SetRel.ball_mono (SetRel.inv_mono (orbitEntourage_mono F hVU)) x⟩
 
-/-- **Factor transport.** An equivariant map sending `U`-close pairs to `V`-close pairs carries a
-set spanning `K` along `F` at scale `U` to a set spanning the image of `K` at scale `V`. -/
+/-- *Factor transport.* An equivariant map sending {lean}`U`-close pairs to {lean}`V`-close pairs
+carries a set spanning {lean}`K` along {lean}`F` at scale {lean}`U` to a set spanning the image of
+{lean}`K` at scale {lean}`V`. -/
 theorem IsOrbitCoverOf.image [SMul M Y] {π : X → Y} (hπ : ∀ (g : M) (x : X), π (g • x) = g • π x)
     {V : SetRel Y Y} (hUV : ∀ x y, (x, y) ∈ U → (π x, π y) ∈ V) (h : IsOrbitCoverOf F K U s) :
     IsOrbitCoverOf F (π '' K) V (π '' s) := by
@@ -145,9 +153,10 @@ theorem IsOrbitCoverOf.image [SMul M Y] {π : X → Y} (hπ : ∀ (g : M) (x : X
   obtain ⟨y, hy, hxy⟩ := h hx
   exact ⟨π y, Set.mem_image_of_mem π hy, mapsTo_orbitEntourage hπ F (fun p hp ↦ hUV p.1 p.2 hp) hxy⟩
 
-/-- **Factor transport of separated sets.** Let an equivariant map send `U`-close pairs to
-`V`-close pairs. If `s ⊆ K`, the map is injective on `s`, and the image of `s` is separated in the
-image of `K` along `F` at scale `V`, then `s` is separated in `K` along `F` at scale `U`. -/
+/-- *Factor transport of separated sets.* Let an equivariant map send {lean}`U`-close pairs to
+{lean}`V`-close pairs. If $`s \subseteq K`, the map is injective on {lean}`s`, and the image of
+{lean}`s` is separated in the image of {lean}`K` along {lean}`F` at scale {lean}`V`, then {lean}`s`
+is separated in {lean}`K` along {lean}`F` at scale {lean}`U`. -/
 theorem IsOrbitNetIn.of_image [SMul M Y] {π : X → Y}
     (hπ : ∀ (g : M) (x : X), π (g • x) = g • π x) {V : SetRel Y Y}
     (hUV : ∀ x y, (x, y) ∈ U → (π x, π y) ∈ V) (hsK : s ⊆ K) (hinj : Set.InjOn π s)
@@ -158,9 +167,10 @@ theorem IsOrbitNetIn.of_image [SMul M Y] {π : X → Y}
     (h.2 (Set.mem_image_of_mem π hx) (Set.mem_image_of_mem π hy) fun he ↦ hxy (hinj hx hy he))
     (hmaps hzx) (hmaps hzy)
 
-/-- **Separated sets lift along factors.** Let an equivariant map send `U`-close pairs to
-`V`-close pairs. Every set `t` separated in the image of `K` along `F` at scale `V` is the
-injective image of a set separated in `K` along `F` at scale `U`. -/
+/-- *Separated sets lift along factors.* Let an equivariant map send {lean}`U`-close pairs to
+{lean}`V`-close pairs. Every set {lean}`t` separated in the image of {lean}`K` along {lean}`F` at
+scale {lean}`V` is the injective image of a set separated in {lean}`K` along {lean}`F` at scale
+{lean}`U`. -/
 theorem IsOrbitNetIn.exists_lift [SMul M Y] {π : X → Y}
     (hπ : ∀ (g : M) (x : X), π (g • x) = g • π x) {V : SetRel Y Y}
     (hUV : ∀ x y, (x, y) ∈ U → (π x, π y) ∈ V) {t : Set Y} (h : IsOrbitNetIn F (π '' K) V t) :
@@ -175,13 +185,17 @@ section Iterate
 
 variable (T : X → X) {K : Set X} {U : SetRel X X} {s : Set X} {n : ℕ}
 
-/-- For `IterateMulAct T` along `{0, …, n - 1}`, spanning sets are Mathlib's dynamical covers. -/
+/-- For {lean}`IterateMulAct T` along $`\{0, \ldots, n - 1\}`, spanning sets are Mathlib's dynamical
+covers.
+-/
 theorem isOrbitCoverOf_iterateWindow_iff :
     IsOrbitCoverOf (iterateWindow T n) K U s ↔ Dynamics.IsDynCoverOf T K U n s := by
   rw [isOrbitCoverOf_def, orbitEntourage_iterateWindow]
   rfl
 
-/-- For `IterateMulAct T` along `{0, …, n - 1}`, separated sets are Mathlib's dynamical nets. -/
+/-- For {lean}`IterateMulAct T` along $`\{0, \ldots, n - 1\}`, separated sets are Mathlib's
+dynamical nets.
+-/
 theorem isOrbitNetIn_iterateWindow_iff :
     IsOrbitNetIn (iterateWindow T n) K U s ↔ Dynamics.IsDynNetIn T K U n s := by
   rw [isOrbitNetIn_def, orbitEntourage_iterateWindow]

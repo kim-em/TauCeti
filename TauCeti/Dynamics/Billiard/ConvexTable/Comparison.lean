@@ -7,34 +7,42 @@ module
 
 public import TauCeti.Dynamics.Billiard.ConvexTable.BilliardMap
 public import TauCeti.Dynamics.Billiard.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The billiard ball map in the coordinates `(s, δ)` and `(s, cos δ)`
+# The billiard ball map in the coordinates $`(s, \delta)` and $`(s, \cos \delta)`
 
-A convex table `γ` of perimeter `ℓ` is also a strictly convex billiard table
-`T.toStrictConvexBilliardTable` (`TauCeti.StrictConvexBilliardTable`), whose billiard map
-`β = T.toStrictConvexBilliardTable.billiardHomeomorph` acts on `AddCircle ℓ × (-1, 1)` in the
-coordinate `v = cos δ`, the tangential component of the outgoing velocity. This file compares it
-with the billiard ball map `T = T.billiardHomeomorph` of the phase cylinder
-`A = AddCircle ℓ × (0, π)`:
+A convex table $`\gamma` of perimeter $`\mathcal{l}` is also a strictly convex billiard table
+{name}`TauCeti.ConvexTable.toStrictConvexBilliardTable` of $`T`
+({name}`TauCeti.StrictConvexBilliardTable`), whose billiard map $`\beta`
+({name}`TauCeti.StrictConvexBilliardTable.billiardHomeomorph` of that table) acts on
+$`\operatorname{AddCircle}(\ell) \times (-1, 1)` in the coordinate $`v = \cos \delta`, the
+tangential component of the outgoing velocity. This file compares it with the billiard ball map
+$`T` ({name}`TauCeti.ConvexTable.billiardHomeomorph`) of the phase cylinder
+$`A = \operatorname{AddCircle}(\ell) \times (0, \pi)`:
 
-* `TauCeti.cosPhaseHomeomorph`: the homeomorphism `Ψ(s, δ) = (s, cos δ)` of `A` onto
-  `AddCircle ℓ × (-1, 1)`;
-* `TauCeti.ConvexTable.cosPhaseHomeomorph_billiardHomeomorph`: `Ψ ∘ T = β ∘ Ψ`, and
-  `TauCeti.ConvexTable.billiardHomeomorph_eq_trans`: `T = Ψ⁻¹ ∘ β ∘ Ψ`;
-* `TauCeti.ConvexTable.isPeriodicPt_billiardHomeomorph_iff`: periodic points correspond.
+* {forward}`TauCeti.cosPhaseHomeomorph`: the homeomorphism $`\Psi(s, \delta) = (s, \cos \delta)` of
+  $`A` onto $`\operatorname{AddCircle}(\ell) \times (-1, 1)`;
+* {forward}`TauCeti.ConvexTable.cosPhaseHomeomorph_billiardHomeomorph`:
+  $`\Psi \circ T = \beta \circ \Psi`, and
+  {forward}`TauCeti.ConvexTable.billiardHomeomorph_eq_trans`:
+  $`T = \Psi^{-1} \circ \beta \circ \Psi`;
+* {forward}`TauCeti.ConvexTable.isPeriodicPt_billiardHomeomorph_iff`: periodic points correspond.
 
-The conjugacy holds for every table of class `C¹`. On the circle of radius `R`, where
-`T(s, δ) = (s + 2Rδ, δ)` (`TauCeti.ConvexTable.billiardHomeomorph_circle_mk`) and the underlying
-strictly convex table is `TauCeti.StrictConvexBilliardTable.circle`
-(`TauCeti.ConvexTable.toStrictConvexBilliardTable_circle`), a state returns after `n` bounces
-exactly when `nδ ∈ πℤ` (`TauCeti.ConvexTable.isPeriodicPt_billiardHomeomorph_circle_iff`), and it
-is periodic exactly when `δ` is a rational multiple of `π`
-(`TauCeti.ConvexTable.exists_isPeriodicPt_billiardHomeomorph_circle_iff`). These are the
-`δ`-coordinate forms, under `Ψ`, of the criteria
-`TauCeti.StrictConvexBilliardTable.isPeriodicPt_billiardMap_circle_iff` and
-`TauCeti.StrictConvexBilliardTable.exists_isPeriodicPt_billiardMap_circle_iff` in the coordinate
-`v = cos δ`.
+The conjugacy holds for every table of class $`C^1`. On the circle of radius $`R`, where
+$`T(s, \delta) = (s + 2R\delta, \delta)` ({name}`TauCeti.ConvexTable.billiardHomeomorph_circle_mk`)
+and the underlying strictly convex table is {name}`TauCeti.StrictConvexBilliardTable.circle`
+({name}`TauCeti.ConvexTable.toStrictConvexBilliardTable_circle`), a state returns after $`n` bounces
+exactly when $`n\delta \in \pi\mathbb{Z}`
+({forward}`TauCeti.ConvexTable.isPeriodicPt_billiardHomeomorph_circle_iff`), and it is periodic
+exactly when $`\delta` is a rational multiple of $`\pi`
+({forward}`TauCeti.ConvexTable.exists_isPeriodicPt_billiardHomeomorph_circle_iff`). These are the
+$`\delta`-coordinate forms, under $`\Psi`, of the criteria
+{name}`TauCeti.StrictConvexBilliardTable.isPeriodicPt_billiardMap_circle_iff` and
+{name}`TauCeti.StrictConvexBilliardTable.exists_isPeriodicPt_billiardMap_circle_iff` in the
+coordinate $`v = \cos \delta`.
 
 ## References
 
@@ -50,9 +58,10 @@ open Function Set
 
 namespace TauCeti
 
-/-- The homeomorphism `Ψ(s, δ) = (s, cos δ)` from the phase cylinder `AddCircle ℓ × (0, π)` in the
-angle coordinate onto `AddCircle ℓ × (-1, 1)`, in the coordinate `v = cos δ` of the tangential
-component of the outgoing velocity. -/
+/-- The homeomorphism $`\Psi(s, \delta) = (s, \cos \delta)` from the phase cylinder
+$`\operatorname{AddCircle}(\ell) \times (0, \pi)` in the angle coordinate onto
+$`\operatorname{AddCircle}(\ell) \times (-1, 1)`, in the coordinate $`v = \cos \delta` of the
+tangential component of the outgoing velocity. -/
 def cosPhaseHomeomorph (ℓ : ℝ) :
     AddCircle ℓ × Ioo 0 Real.pi ≃ₜ AddCircle ℓ × Ioo (-1 : ℝ) 1 :=
   (Homeomorph.refl (AddCircle ℓ)).prodCongr Real.cosPartialHomeomorph.toHomeomorphSourceTarget
@@ -83,10 +92,10 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- **Comparison with the billiard map in the coordinate `cos δ`.** `Ψ ∘ T = β ∘ Ψ`, where `T`
-is the billiard ball map of the table in the coordinates `(s, δ)`, `β` the billiard map of the
-underlying strictly convex billiard table in the coordinates `(s, cos δ)`, and
-`Ψ(s, δ) = (s, cos δ)`. -/
+/-- *Comparison with the billiard map in the coordinate $`\cos \delta`.*
+$`\Psi \circ T = \beta \circ \Psi`, where {lean}`T` is the billiard ball map of the table in the
+coordinates $`(s, \delta)`, $`\beta` the billiard map of the underlying strictly convex billiard
+table in the coordinates $`(s, \cos \delta)`, and $`\Psi(s, \delta) = (s, \cos \delta)`. -/
 theorem cosPhaseHomeomorph_billiardHomeomorph (x : AddCircle ℓ × Ioo 0 Real.pi) :
     cosPhaseHomeomorph ℓ (T.billiardHomeomorph x) =
       T.toStrictConvexBilliardTable.billiardHomeomorph (cosPhaseHomeomorph ℓ x) := by
@@ -104,22 +113,24 @@ theorem cosPhaseHomeomorph_billiardHomeomorph (x : AddCircle ℓ × Ioo 0 Real.p
     rfl
   · exact T.cos_billiardLift_snd δ.property
 
-/-- The billiard ball map semiconjugates to the billiard map in the coordinate `cos δ`. -/
+/-- The billiard ball map semiconjugates to the billiard map in the coordinate $`\cos \delta`. -/
 theorem semiconj_cosPhaseHomeomorph :
     Semiconj (cosPhaseHomeomorph ℓ) T.billiardHomeomorph
       T.toStrictConvexBilliardTable.billiardHomeomorph :=
   T.cosPhaseHomeomorph_billiardHomeomorph
 
-/-- `T = Ψ⁻¹ ∘ β ∘ Ψ`: the billiard ball map in the coordinates `(s, δ)` is the billiard map of
-the underlying strictly convex billiard table read through `Ψ(s, δ) = (s, cos δ)`. -/
+/-- $`T = \Psi^{-1} \circ \beta \circ \Psi`: the billiard ball map in the coordinates $`(s, \delta)`
+is the billiard map of the underlying strictly convex billiard table read through
+$`\Psi(s, \delta) = (s, \cos \delta)`. -/
 theorem billiardHomeomorph_eq_trans :
     T.billiardHomeomorph = (cosPhaseHomeomorph ℓ).trans
       (T.toStrictConvexBilliardTable.billiardHomeomorph.trans (cosPhaseHomeomorph ℓ).symm) :=
   Homeomorph.ext fun x =>
     (cosPhaseHomeomorph ℓ).eq_symm_apply.2 (T.cosPhaseHomeomorph_billiardHomeomorph x)
 
-/-- A state of the phase cylinder returns after `n` bounces exactly when its image under
-`Ψ(s, δ) = (s, cos δ)` does for the billiard map of the underlying strictly convex table. -/
+/-- A state of the phase cylinder returns after {lean}`n` bounces exactly when its image under
+$`\Psi(s, \delta) = (s, \cos \delta)` does for the billiard map of the underlying strictly convex
+table. -/
 theorem isPeriodicPt_billiardHomeomorph_iff {n : ℕ} {x : AddCircle ℓ × Ioo 0 Real.pi} :
     IsPeriodicPt T.billiardHomeomorph n x ↔
       IsPeriodicPt T.toStrictConvexBilliardTable.billiardHomeomorph n (cosPhaseHomeomorph ℓ x) := by
@@ -129,9 +140,9 @@ theorem isPeriodicPt_billiardHomeomorph_iff {n : ℕ} {x : AddCircle ℓ × Ioo 
 
 /-! ### The circle -/
 
-/-- A property of the states of `TauCeti.StrictConvexBilliardTable.circle` holds at the image under
-`Ψ` of every state of the phase cylinder of `circle R`, read for its underlying strictly convex
-table: transport along `toStrictConvexBilliardTable_circle`. -/
+/-- A property of the states of {name}`TauCeti.StrictConvexBilliardTable.circle` holds at the image
+under $`\Psi` of every state of the phase cylinder of {lean}`circle R`, read for its underlying
+strictly convex table: transport along {name}`toStrictConvexBilliardTable_circle`. -/
 private theorem toStrictConvexBilliardTable_circle_cosPhaseHomeomorph (R : ℝ)
     [Fact (0 < 2 * Real.pi * R)]
     (P : ∀ χ : StrictConvexBilliardTable Complex.orientation,
@@ -149,9 +160,10 @@ private theorem toStrictConvexBilliardTable_circle_cosPhaseHomeomorph (R : ℝ)
     exact h
   exact key _ (toStrictConvexBilliardTable_circle R) (cosPhaseHomeomorph (2 * Real.pi * R) x)
 
-/-- **The periodicity criterion of the circle**, in the angle coordinate: a state `(θ, δ)`
-returns after `n` bounces exactly when `nδ` is a multiple of `π`. This is
-`TauCeti.StrictConvexBilliardTable.isPeriodicPt_billiardMap_circle_iff` read through `Ψ`. -/
+/-- *The periodicity criterion of the circle*, in the angle coordinate: a state $`(\theta, \delta)`
+returns after {lean}`n` bounces exactly when $`n\delta` is a multiple of $`\pi`. This is
+{name}`TauCeti.StrictConvexBilliardTable.isPeriodicPt_billiardMap_circle_iff` read through $`\Psi`.
+-/
 theorem isPeriodicPt_billiardHomeomorph_circle_iff (R : ℝ) [Fact (0 < 2 * Real.pi * R)] {n : ℕ}
     {x : AddCircle (2 * Real.pi * R) × Ioo 0 Real.pi} :
     IsPeriodicPt (circle R).billiardHomeomorph n x ↔ ∃ m : ℤ, n * (x.2 : ℝ) = m * Real.pi := by
@@ -161,10 +173,10 @@ theorem isPeriodicPt_billiardHomeomorph_circle_iff (R : ℝ) [Fact (0 < 2 * Real
     (fun _ => StrictConvexBilliardTable.isPeriodicPt_billiardMap_circle_iff) x).trans ?_
   rw [coe_cosPhaseHomeomorph_apply_snd, Real.arccos_cos x.2.property.1.le x.2.property.2.le]
 
-/-- **Rational rotation numbers on the circle**: a state `(θ, δ)` is periodic exactly when `δ` is
-a rational multiple of `π`. This is
-`TauCeti.StrictConvexBilliardTable.exists_isPeriodicPt_billiardMap_circle_iff` read through
-`Ψ`. -/
+/-- *Rational rotation numbers on the circle*: a state $`(\theta, \delta)` is periodic exactly when
+$`\delta` is a rational multiple of $`\pi`. This is
+{name}`TauCeti.StrictConvexBilliardTable.exists_isPeriodicPt_billiardMap_circle_iff` read through
+$`\Psi`. -/
 theorem exists_isPeriodicPt_billiardHomeomorph_circle_iff (R : ℝ) [Fact (0 < 2 * Real.pi * R)]
     {x : AddCircle (2 * Real.pi * R) × Ioo 0 Real.pi} :
     (∃ n, 0 < n ∧ IsPeriodicPt (circle R).billiardHomeomorph n x) ↔

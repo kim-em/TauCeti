@@ -9,42 +9,47 @@ public import Mathlib.Dynamics.PeriodicPts.Defs
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Dynamics.PeriodicPts.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of points of a given minimal period
 
-Let `f : α → α` be a self-map and `m ≠ 0`. A point is fixed by `f^[n]`, `n ≠ 0`, exactly when its
-minimal period divides `n` (`Function.isPeriodicPt_iff_minimalPeriod_dvd`), so the set
-`Function.ptsOfPeriod f n` of points fixed by `f^[n]` is the disjoint union of the sets of points
-of minimal period `k`, for the divisors `k` of `n`. When `f^[n]` has finitely many fixed points,
-this gives
+Let $`f : \alpha \to \alpha` be a self-map and $`m \ne 0`. A point is fixed by $`f^n`, $`n \ne 0`,
+exactly when its minimal period divides $`n` ({name}`Function.isPeriodicPt_iff_minimalPeriod_dvd`),
+so the set {forward_lean}`Function.ptsOfPeriod f n` of points fixed by $`f^n` is the disjoint union
+of the sets of points of minimal period $`k`, for the divisors $`k` of $`n`. When $`f^n` has
+finitely many fixed points, this gives
 
-`#Fix(f^[n]) = ∑_{k ∣ n} #{x | minimalPeriod f x = k}`
+$`\#\operatorname{Fix}(f^{[n]}) = \sum_{k \mid n} \#\{x \mid \operatorname{minimalPeriod}(f, x) = k\}`
 
-(`Function.natCard_ptsOfPeriod_eq_sum_natCard_setOfPred_minimalPeriod_eq`). If `f^[m]` has
-finitely many fixed points, then so has `f^[n]` for each divisor `n` of `m`, and Möbius inversion
-on the divisors of `m` gives the number of points of minimal period `m`:
+({forward}`Function.natCard_ptsOfPeriod_eq_sum_natCard_setOfPred_minimalPeriod_eq`). If $`f^m` has
+finitely many fixed points, then so has $`f^n` for each divisor $`n` of $`m`, and Möbius inversion
+on the divisors of $`m` gives the number of points of minimal period $`m`:
 
-`#{x | minimalPeriod f x = m} = ∑_{k ∣ m} μ (m / k) #Fix(f^[k])`
+$`\#\{x \mid \operatorname{minimalPeriod}(f, x) = m\} = \sum_{k \mid m} \mu(m / k) \, \#\operatorname{Fix}(f^{[k]})`
 
-(`Function.natCard_setOfPred_minimalPeriod_eq_sum_moebius`). The points of minimal period `m`
-form the disjoint union of the orbits of their points, and each orbit has exactly `m` points, so
-`m` divides their number (`Function.dvd_natCard_setOfPred_minimalPeriod_eq`). If there are
-infinitely many such points, `Nat.card` takes the value `0`, and the divisibility still holds.
+({forward}`Function.natCard_setOfPred_minimalPeriod_eq_sum_moebius`). The points of minimal period
+$`m` form the disjoint union of the orbits of their points, and each orbit has exactly $`m` points,
+so $`m` divides their number ({forward}`Function.dvd_natCard_setOfPred_minimalPeriod_eq`). If there
+are infinitely many such points, {name}`Nat.card` takes the value $`0`, and the divisibility still
+holds.
 
-Both statements need `m ≠ 0`: the points of minimal period `0` are the points that are not
-periodic, and every point is fixed by `f^[0] = id`.
+Both statements need $`m \ne 0`: the points of minimal period $`0` are the points that are not
+periodic, and every point is fixed by {forward_lean}`f^[0] = id`.
 
 ## Main statements
 
-* `Function.ptsOfPeriod_eq_fixedPoints_iterate`: the points of period `n` are the fixed points of
-  `f^[n]`.
-* `Function.natCard_ptsOfPeriod_eq_sum_natCard_setOfPred_minimalPeriod_eq`: the number of points
-  of period `n ≠ 0` is the sum over the divisors `k` of `n` of the number of points of minimal
-  period `k`.
-* `Function.natCard_setOfPred_minimalPeriod_eq_sum_moebius`: the Möbius inversion of this sum.
-* `Function.dvd_natCard_setOfPred_minimalPeriod_eq`: `m ≠ 0` divides the number of points of
-  minimal period `m`.
+* {forward}`Function.ptsOfPeriod_eq_fixedPoints_iterate`: the points of period $`n` are the fixed
+  points of $`f^n`.
+* {forward}`Function.natCard_ptsOfPeriod_eq_sum_natCard_setOfPred_minimalPeriod_eq`: the number of
+  points of period $`n \ne 0` is the sum over the divisors $`k` of $`n` of the number of points of
+  minimal period $`k`.
+* {forward}`Function.natCard_setOfPred_minimalPeriod_eq_sum_moebius`: the Möbius inversion of this
+  sum.
+* {forward}`Function.dvd_natCard_setOfPred_minimalPeriod_eq`: $`m \ne 0` divides the number of
+  points of minimal period $`m`.
 
 ## References
 
@@ -60,15 +65,16 @@ namespace Function
 
 variable {α : Type*} {f : α → α} {m n : ℕ}
 
-/-- The points of period `n` of `f` are the fixed points of the `n`-th iterate of `f`. -/
+/-- The points of period {lean}`n` of {lean}`f` are the fixed points of the {lean}`n`-th iterate of
+{lean}`f`. -/
 theorem ptsOfPeriod_eq_fixedPoints_iterate (f : α → α) (n : ℕ) :
     ptsOfPeriod f n = fixedPoints f^[n] :=
   -- `IsPeriodicPt f n x` is defined as `IsFixedPt f^[n] x`.
   (rfl)
 
-/-- **Points of period `n` by minimal period.** If `n ≠ 0` and `f` has finitely many points of
-period `n`, their number is the sum, over the divisors `k` of `n`, of the number of points of
-minimal period `k`. -/
+/-- *Points of period {lean}`n` by minimal period.* If $`n \ne 0` and {lean}`f` has finitely many
+points of period {lean}`n`, their number is the sum, over the divisors $`k` of {lean}`n`, of the
+number of points of minimal period $`k`. -/
 theorem natCard_ptsOfPeriod_eq_sum_natCard_setOfPred_minimalPeriod_eq (hn : n ≠ 0)
     (h : (ptsOfPeriod f n).Finite) :
     Nat.card (ptsOfPeriod f n) = ∑ k ∈ n.divisors, Nat.card {x | minimalPeriod f x = k} := by
@@ -86,9 +92,9 @@ theorem natCard_ptsOfPeriod_eq_sum_natCard_setOfPred_minimalPeriod_eq (hn : n �
   rintro rfl
   exact mem_ptsOfPeriod.2 (isPeriodicPt_iff_minimalPeriod_dvd.2 (Nat.dvd_of_mem_divisors hk))
 
-/-- **Möbius inversion for the number of points of minimal period `m`.** If `m ≠ 0` and `f` has
-finitely many points of period `m`, the number of points of minimal period `m` is
-`∑_{k ∣ m} μ (m / k) #Fix(f^[k])`. -/
+/-- *Möbius inversion for the number of points of minimal period {lean}`m`.* If $`m \ne 0` and
+{lean}`f` has finitely many points of period {lean}`m`, the number of points of minimal period
+{lean}`m` is $`\sum_{k \mid m} \mu(m / k) \, \#\operatorname{Fix}(f^{[k]})`. -/
 theorem natCard_setOfPred_minimalPeriod_eq_sum_moebius (hm : m ≠ 0)
     (h : (ptsOfPeriod f m).Finite) :
     (Nat.card {x | minimalPeriod f x = m} : ℤ) =
@@ -104,9 +110,9 @@ theorem natCard_setOfPred_minimalPeriod_eq_sum_moebius (hm : m ≠ 0)
   rw [← hinv, Nat.sum_divisorsAntidiagonal' (fun a b ↦ μ a • (Nat.card (ptsOfPeriod f b) : ℤ))]
   simp only [smul_eq_mul]
 
-/-- **The number of points of minimal period `m` is divisible by `m`.** For `m ≠ 0`, `m` divides
-the number of points of minimal period `m` of `f`. If there are infinitely many such points,
-`Nat.card` gives `0`. -/
+/-- *The number of points of minimal period {lean}`m` is divisible by {lean}`m`.* For $`m \ne 0`,
+{lean}`m` divides the number of points of minimal period {lean}`m` of {lean}`f`. If there are
+infinitely many such points, {name}`Nat.card` gives $`0`. -/
 theorem dvd_natCard_setOfPred_minimalPeriod_eq (hm : m ≠ 0) :
     m ∣ Nat.card {x | minimalPeriod f x = m} := by
   set S := {x | minimalPeriod f x = m}

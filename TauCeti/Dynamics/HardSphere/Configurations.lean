@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Logic.Equiv.Pairwise
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hard-core configuration spaces
@@ -18,10 +21,10 @@ in a pseudometric position space with an arbitrary velocity type.
 
 The closed set is the phase space of Deng, Hani and Ma, *Long time derivation of the
 Boltzmann equation from hard sphere dynamics*, (1.1). The strict version is used in
-Gallagher, Saint-Raymond and Texier, *From Newton to Boltzmann*, Chapter 4.
+Gallagher, Saint-Raymond and Texier, _From Newton to Boltzmann_, Chapter 4.
 
-The velocity negation `(X, V) ↦ (X, −V)` (`TauCeti.HardSphere.negVelocities`) is an involution
-that keeps both hard-core sets.
+The velocity negation $`(X, V) \mapsto (X, -V)` ({forward}`TauCeti.HardSphere.negVelocities`) is an
+involution that keeps both hard-core sets.
 -/
 
 public section
@@ -32,11 +35,11 @@ namespace HardSphere
 
 variable {X V : Type*} [PseudoMetricSpace X] {ε : ℝ} {N M : ℕ}
 
-/-- The configurations with distances at least `ε` between distinct particle positions. -/
+/-- The configurations with distances at least {lean}`ε` between distinct particle positions. -/
 def hardCoreSet (ε : ℝ) (N : ℕ) : Set (Fin N → X × V) :=
   {Z | Pairwise fun i j ↦ ε ≤ dist (Z i).1 (Z j).1}
 
-/-- The configurations with distances strictly greater than `ε` between distinct positions. -/
+/-- The configurations with distances strictly greater than {lean}`ε` between distinct positions. -/
 def openHardCoreSet (ε : ℝ) (N : ℕ) : Set (Fin N → X × V) :=
   {Z | Pairwise fun i j ↦ ε < dist (Z i).1 (Z j).1}
 
@@ -179,7 +182,7 @@ open _root_.HardSphere
 
 variable {N : ℕ} {Y V : Type*}
 
-/-- The velocity negation `(X, V) ↦ (X, −V)` of a phase point. -/
+/-- The velocity negation $`(X, V) \mapsto (X, -V)` of a phase point. -/
 def negVelocities [Neg V] (Z : Fin N → Y × V) : Fin N → Y × V :=
   fun i ↦ ((Z i).1, -(Z i).2)
 

@@ -13,54 +13,59 @@ import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The λ-lemma for `C¹` maps at a hyperbolic fixed point
+# The λ-lemma for $`C^1` maps at a hyperbolic fixed point
 
-Let `F` be a map of a product `Eₛ × Eᵤ` of real normed spaces, `C¹` near the origin, with `Eᵤ`
-proper (finite-dimensional). Suppose that, near the origin, `F` preserves the stable axis `y = 0`
-and the unstable axis `x = 0`, and that its derivative at the origin is the block-diagonal map
-`S × T` with `‖S‖ < 1` and `‖T⁻¹‖⁻¹ > 1`, so that `S` contracts and `T` expands (the second
-condition excludes `Eᵤ = 0`, where `‖T⁻¹‖ = 0`). These are coordinates in which the local stable
-and unstable manifolds of a hyperbolic fixed point have been straightened onto the two axes, for a
-norm in which the linear part contracts the first factor and expands the second.
+Let $`F` be a map of a product $`E_s \times E_u` of real normed spaces, $`C^1` near the origin, with
+$`E_u` proper (finite-dimensional). Suppose that, near the origin, $`F` preserves the stable axis
+$`y = 0` and the unstable axis $`x = 0`, and that its derivative at the origin is the block-diagonal
+map $`S \times T` with $`\|S\| < 1` and $`\|T^{-1}\|^{-1} > 1`, so that $`S` contracts and $`T`
+expands (the second condition excludes $`E_u = 0`, where $`\|T^{-1}\| = 0`). These are coordinates
+in which the local stable and unstable manifolds of a hyperbolic fixed point have been straightened
+onto the two axes, for a norm in which the linear part contracts the first factor and expands the
+second.
 
-The **λ-lemma** (inclination lemma) says that the forward images of a disc crossing the stable axis
-accumulate on the unstable axis, as graphs converging in `C¹`. Given a slope bound `σ`, this file
-proves it in Lipschitz form, which replaces `C¹` convergence by uniform convergence together with
-Lipschitz constants tending to zero, on every small enough box `‖x‖, ‖y‖ ≤ r`
-(`ContDiffAt.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`): if `g₀` is a
-`σ`-Lipschitz map on a ball of radius `ρ₀ ≤ r` of `Eᵤ` with values in the ball of radius `r` of
-`Eₛ`, then for every large `n` the `n`-th image of its graph `{(g₀ y, y)}` contains the graph of a
-map `gₙ` on the whole ball of radius `r`, the maps `gₙ` tend to zero uniformly, and their Lipschitz
-constants tend to zero.
+The *λ-lemma* (inclination lemma) says that the forward images of a disc crossing the stable axis
+accumulate on the unstable axis, as graphs converging in $`C^1`. Given a slope bound $`\sigma`, this
+file proves it in Lipschitz form, which replaces $`C^1` convergence by uniform convergence together
+with Lipschitz constants tending to zero, on every small enough box $`\|x\|, \|y\| \le r`
+({forward}`ContDiffAt.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`): if $`g_0`
+is a $`\sigma`-Lipschitz map on a ball of radius $`\rho_0 \le r` of $`E_u` with values in the ball
+of radius $`r` of $`E_s`, then for every large $`n` the $`n`-th image of its graph
+$`\{(g_0(y), y)\}` contains the graph of a map $`g_n` on the whole ball of radius $`r`, the maps
+$`g_n` tend to zero uniformly, and their Lipschitz constants tend to zero.
 
 This is the λ-lemma for maps in Lipschitz form,
-`TauCeti.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`, whose box hypotheses
-a `C¹` map satisfies on a small box:
+{name}`TauCeti.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`, whose box
+hypotheses a $`C^1` map satisfies on a small box:
 
-* Strict differentiability at the origin makes `F` approximate `S × T` with an arbitrarily small
-  constant `ε` on a small box (`HasStrictFDerivAt.approximates_deriv_on_nhds`). So the stable
-  component contracts with constant `‖S‖ + ε`, its dependence on `y` is `ε`-Lipschitz, and the
-  unstable component is `T` up to an `ε`-Lipschitz error.
-* Since `F` preserves the unstable axis, the derivative of `(F p).1` in `y` vanishes along it. The
-  derivative of `F` is continuous near the origin and the segment `{0} × closedBall 0 r` of the
-  axis is compact, so this partial derivative is less than `η` on a thin slab `‖x‖ ≤ δ` around the
-  segment, for every `η > 0`. By the mean value inequality, the `y`-dependence of `(F p).1` is
-  `η`-Lipschitz on that slab.
+* Strict differentiability at the origin makes $`F` approximate $`S \times T` with an arbitrarily
+  small constant $`\varepsilon` on a small box
+  ({name}`HasStrictFDerivAt.approximates_deriv_on_nhds`). So the stable component contracts with
+  constant $`\|S\| + \varepsilon`, its dependence on $`y` is $`\varepsilon`-Lipschitz, and the
+  unstable component is $`T` up to an $`\varepsilon`-Lipschitz error.
+* Since $`F` preserves the unstable axis, the derivative of $`F(p)_1` in $`y` vanishes along it. The
+  derivative of $`F` is continuous near the origin and the segment
+  $`\{0\} \times \operatorname{closedBall}(0, r)` of the axis is compact, so this partial derivative
+  is less than $`\eta` on a thin slab $`\|x\| \le \delta` around the segment, for every $`\eta > 0`.
+  By the mean value inequality, the $`y`-dependence of $`F(p)_1` is $`\eta`-Lipschitz on that slab.
 
-The slope bound `σ` constrains only the size of the box: the smaller `ε`, the steeper the discs the
-graph transform accepts.
+The slope bound $`\sigma` constrains only the size of the box: the smaller $`\varepsilon`, the
+steeper the discs the graph transform accepts.
 
 ## Main results
 
-* `ContDiffAt.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`: **the λ-lemma**
-  for a `C¹` map at a hyperbolic fixed point whose local stable and unstable manifolds are the
-  coordinate axes.
+* {forward}`ContDiffAt.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`: *the
+  λ-lemma* for a $`C^1` map at a hyperbolic fixed point whose local stable and unstable manifolds
+  are the coordinate axes.
 
 ## References
 
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2,
   §7 (the λ-lemma).
 -/
 
@@ -75,11 +80,11 @@ variable {Eₛ Eᵤ : Type*} [NormedAddCommGroup Eₛ] [NormedSpace ℝ Eₛ]
   [NormedAddCommGroup Eᵤ] [NormedSpace ℝ Eᵤ] [ProperSpace Eᵤ]
   {F : Eₛ × Eᵤ → Eₛ × Eᵤ} {S : Eₛ →L[ℝ] Eₛ} {T : Eᵤ ≃L[ℝ] Eᵤ}
 
-/-- Let `F` be `C¹` on the ball of radius `R` and let its stable component vanish on the unstable
-axis there. Then the `y`-derivative of the stable component vanishes on the compact segment
-`{0} × closedBall 0 r` of the axis, for `r < R`, so it is small on a thin slab around that segment:
-for every `η > 0`, the stable component is `η`-Lipschitz in `y` on the slab `‖x‖ ≤ δ`,
-`‖y‖ ≤ r`, for some `δ > 0`. -/
+/-- Let {lean}`F` be $`C^1` on the ball of radius {lean}`R` and let its stable component vanish on
+the unstable axis there. Then the $`y`-derivative of the stable component vanishes on the compact
+segment $`\{0\} \times \operatorname{closedBall}(0, r)` of the axis, for $`r < R`, so it is small on
+a thin slab around that segment: for every $`\eta > 0`, the stable component is {lean}`η`-Lipschitz
+in $`y` on the slab $`\|x\| \le \delta`, $`\|y\| \le r`, for some $`\delta > 0`. -/
 private theorem exists_slab {R r : ℝ} (hrR : r < R) (hcd : ContDiffOn ℝ 1 F (ball 0 R))
     (hFs : ∀ y : Eᵤ, ‖y‖ < R → (F (0, y)).1 = 0) {η : ℝ≥0} (hη : 0 < η) :
     ∃ δ > 0, ∀ x : Eₛ, ‖x‖ ≤ δ → ∀ y ∈ closedBall (0 : Eᵤ) r, ∀ y' ∈ closedBall (0 : Eᵤ) r,
@@ -122,9 +127,9 @@ private theorem exists_slab {R r : ℝ} (hrR : r < R) (hcd : ContDiffOn ℝ 1 F 
     (fun z hz ↦ (hφderiv x z (hslice z hz).1).hasFDerivWithinAt)
     (fun z hz ↦ (mem_ball_zero_iff.1 (hslice z hz).2).le) hy' hy
 
-/-- The box hypotheses of the λ-lemma in Lipschitz form hold on a small box for a `C¹` map
-preserving the two axes, with derivative `S × T` at the origin, contraction constant `‖S‖ + ε`
-and errors `ε`, for any `ε > 0`. -/
+/-- The box hypotheses of the λ-lemma in Lipschitz form hold on a small box for a $`C^1` map
+preserving the two axes, with derivative $`S \times T` at the origin, contraction constant
+$`\|S\| + \varepsilon` and errors {lean}`ε`, for any $`\varepsilon > 0`. -/
 private theorem exists_box (hF : ContDiffAt ℝ 1 F 0)
     (hF' : HasFDerivAt F (S.prodMap (T : Eᵤ →L[ℝ] Eᵤ)) 0)
     (hFs : ∀ᶠ y in 𝓝 (0 : Eᵤ), (F (0, y)).1 = 0) (hFu : ∀ᶠ x in 𝓝 (0 : Eₛ), (F (x, 0)).2 = 0)
@@ -176,15 +181,16 @@ private theorem exists_box (hF : ContDiffAt ℝ 1 F 0)
         add_le_add (by simpa using hF₁ p hp (q.1, p.2) ⟨hq.1, hp.2⟩)
           (hslab q.1 hq₁ p.2 hp.2 q.2 hq.2)
 
-/-- **The λ-lemma** for a `C¹` map at a hyperbolic fixed point whose local stable and unstable
-manifolds are the coordinate axes. Let `F` be `C¹` near the origin of `Eₛ × Eᵤ`, with `Eᵤ` proper,
-preserve the stable axis `y = 0` and the unstable axis `x = 0` near the origin, and have derivative
-`S × T` at the origin with `‖S‖ < 1` and `‖T⁻¹‖⁻¹ > 1`. Then for every slope bound `σ` there is
-`r₀ > 0` such that on every box of radius `r ≤ r₀` the following holds. If `g₀` is `σ`-Lipschitz on
-a ball of radius `ρ₀ ≤ r` with values in the ball of radius `r`, then for every large `n` the `n`-th
-image of the graph `{(g₀ y, y)}` contains the graph of a map `g n` on the whole ball of radius `r`,
-the maps `g n` tend to zero uniformly, and their Lipschitz constants tend to zero: the images of
-the disc converge to the unstable axis. -/
+/-- *The λ-lemma* for a $`C^1` map at a hyperbolic fixed point whose local stable and unstable
+manifolds are the coordinate axes. Let {lean}`F` be $`C^1` near the origin of $`E_s \times E_u`,
+with {lean}`Eᵤ` proper, preserve the stable axis $`y = 0` and the unstable axis $`x = 0` near the
+origin, and have derivative $`S \times T` at the origin with $`\|S\| < 1` and
+$`\|T^{-1}\|^{-1} > 1`. Then for every slope bound {lean}`σ` there is $`r_0 > 0` such that on every
+box of radius $`r \le r_0` the following holds. If $`g_0` is {lean}`σ`-Lipschitz on a ball of radius
+$`\rho_0 \le r` with values in the ball of radius $`r`, then for every large $`n` the $`n`-th image
+of the graph $`\{(g_0(y), y)\}` contains the graph of a map $`g(n)` on the whole ball of radius
+$`r`, the maps $`g(n)` tend to zero uniformly, and their Lipschitz constants tend to zero: the
+images of the disc converge to the unstable axis. -/
 theorem exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn
     (hF : ContDiffAt ℝ 1 F 0) (hF' : HasFDerivAt F (S.prodMap (T : Eᵤ →L[ℝ] Eᵤ)) 0)
     (hFs : ∀ᶠ y in 𝓝 (0 : Eᵤ), (F (0, y)).1 = 0) (hFu : ∀ᶠ x in 𝓝 (0 : Eₛ), (F (x, 0)).2 = 0)

@@ -19,55 +19,64 @@ import TauCeti.Analysis.ODE.VariationalEquation
 -- inside proofs.
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variational equation of a flow
 
-Let `v` be a globally Lipschitz, continuously differentiable vector field on a Banach space and
-`φ` its flow (`TauCeti.flowOfLipschitz`). The derivative `Dφₜ(x)` of the time-`t` map at `x`
-describes how a perturbation of the initial condition `x` evolves along the orbit of `x`. It is
-the solution of the linear equation
+Let $`v` be a globally Lipschitz, continuously differentiable vector field on a Banach space and
+$`\varphi` its flow ({name}`TauCeti.flowOfLipschitz`). The derivative $`D\varphi_t(x)` of the
+time-$`t` map at $`x` describes how a perturbation of the initial condition $`x` evolves along the
+orbit of $`x`. It is the solution of the linear equation
 
-`Dφₜ(x) = id + ∫₀ᵗ Dv(φ_τ x) ∘ Dφ_τ(x) dτ`,
+$`D\varphi_t(x) = \operatorname{id} + \int_0^t Dv(\varphi_\tau(x)) \circ D\varphi_\tau(x)\, d\tau`,
 
-equivalently `d/dt Dφₜ(x) = Dv(φₜ x) ∘ Dφₜ(x)`, with `Dφ₀(x) = id`. This is the equation used to
-compute the first-order dependence of the flow on parameters of the vector field.
+equivalently $`\frac{d}{dt} D\varphi_t(x) = Dv(\varphi_t(x)) \circ D\varphi_t(x)`, with
+$`D\varphi_0(x) = \operatorname{id}`. This is the equation used to compute the first-order
+dependence of the flow on parameters of the vector field.
 
 ## Main results
 
-* `TauCeti.differentiable_flowOfLipschitz_apply`: the time-`t` map is differentiable.
-* `TauCeti.fderiv_flowOfLipschitz_eq_id_add_integral`: the integral form.
-* `TauCeti.hasDerivAt_fderiv_flowOfLipschitz`: the differential form.
-* `TauCeti.hasDerivAt_fderiv_flowOfLipschitz_apply`: the differential form applied to a vector.
-* `Flow.fderiv_add`, `Flow.fderiv_neg_comp`, `Flow.fderiv_comp_neg`,
-  `Flow.fderivUnit`, `Flow.ringInverse_fderiv`: for a flow whose time maps are
-  differentiable at the relevant points, `Dϕ_{s+t}(x) = Dϕ_s(ϕ_t x) ∘ Dϕ_t(x)`, and `Dϕ_t(x)` is
-  invertible with inverse `Dϕ_{-t}(ϕ_t x)`.
-* `Flow.fderiv_apply_of_hasDerivAt`: the derivative of a flow carries its velocity field
+* {forward}`TauCeti.differentiable_flowOfLipschitz_apply`: the time-$`t` map is differentiable.
+* {forward}`TauCeti.fderiv_flowOfLipschitz_eq_id_add_integral`: the integral form.
+* {forward}`TauCeti.hasDerivAt_fderiv_flowOfLipschitz`: the differential form.
+* {forward}`TauCeti.hasDerivAt_fderiv_flowOfLipschitz_apply`: the differential form applied to a
+  vector.
+* {forward}`Flow.fderiv_add`, {forward}`Flow.fderiv_neg_comp`, {forward}`Flow.fderiv_comp_neg`,
+  {forward}`Flow.fderivUnit`, {forward}`Flow.ringInverse_fderiv`: for a flow whose time maps are
+  differentiable at the relevant points, $`D\phi_{s+t}(x) = D\phi_s(\phi_t(x)) \circ D\phi_t(x)`,
+  and $`D\phi_t(x)` is invertible with inverse $`D\phi_{-t}(\phi_t(x))`.
+* {forward}`Flow.fderiv_apply_of_hasDerivAt`: the derivative of a flow carries its velocity field
   along.
-* `TauCeti.continuous_fderiv_flowOfLipschitz`, `TauCeti.continuous_fderiv_flowOfLipschitz_neg`:
-  for a `C¹` field, `τ ↦ Dφ_τ(x)` and its inverse `σ ↦ Dφ_{-σ}(φ_σ x)` are continuous.
-* `TauCeti.contDiff_succ_timeDependentFlow` and `TauCeti.hasDerivAt_fderiv_timeDependentFlow`: the
-  time-dependent flow `φ(s, t)` of a jointly `C^(n+1)` field (`TauCeti.timeDependentFlow`) is
-  `C^(n+1)` in `(s, t, x)`, and `∂ₜ Dφ(s, t)(x) = Dvₜ(φ(s, t) x) ∘ Dφ(s, t)(x)`.
-* `TauCeti.contDiff_timeDependentFlow`, `TauCeti.contDiff_timeDependentFlow_apply`: the
-  time-dependent flow of a jointly `C^r` field is `C^r` in `(s, t, x)`, and so are its time maps,
-  for every `r : ℕ∞`.
-* `TauCeti.differentiable_timeDependentFlow` and
-  `TauCeti.fderiv_timeDependentFlow_eq_dysonSeriesLeft`: consequently `Dφ(s, t)(x)` exists and is
-  the propagator `TauCeti.dysonSeriesLeft` of the linearized equation `ξ' = Dv_r(φ(s, r) x) ξ`
-  along the orbit of `x`, from time `s` to time `t`.
-* `TauCeti.contDiff_fderiv_timeDependentFlow_uncurry`: for a jointly `C^(n+1)` field,
-  `(t, x) ↦ Dφ(s, t)(x)` is jointly `C^n`.
-* `TauCeti.exists_forall_norm_fderiv_fderiv_timeDependentFlow_le`: for a jointly `C²` field the
-  second derivatives of the time maps are bounded on compact sets of times and points.
-* `TauCeti.fderiv_timeDependentFlow_comp_fderiv_timeDependentFlow`,
-  `TauCeti.surjective_fderiv_timeDependentFlow`: `Dφ(s, t)(φ(t, s) x) ∘ Dφ(t, s)(x)` is the
-  identity, so every `Dφ(s, t)(x)` is onto.
-* `ContDiffAt.hasDerivAt_fderiv_of_eventually_hasDerivAt`: the variational equation at the initial
-  time holds for any family of maps of a finite-dimensional space whose curves solve the equation
-  of a field which is `C¹` near the initial point, not only for a global flow. This is the form in
-  which it applies to a maximal flow on a manifold read in a chart.
+* {forward}`TauCeti.continuous_fderiv_flowOfLipschitz`,
+  {forward}`TauCeti.continuous_fderiv_flowOfLipschitz_neg`: for a $`C^1` field,
+  $`\tau \mapsto D\varphi_\tau(x)` and its inverse
+  $`\sigma \mapsto D\varphi_{-\sigma}(\varphi_\sigma(x))` are continuous.
+* {forward}`TauCeti.contDiff_succ_timeDependentFlow` and
+  {forward}`TauCeti.hasDerivAt_fderiv_timeDependentFlow`: the time-dependent flow $`\varphi(s, t)`
+  of a jointly $`C^{n+1}` field ({name}`TauCeti.timeDependentFlow`) is $`C^{n+1}` in $`(s, t, x)`,
+  and $`\partial_t D\varphi(s, t)(x) = Dv_t(\varphi(s, t)(x)) \circ D\varphi(s, t)(x)`.
+* {forward}`TauCeti.contDiff_timeDependentFlow`,
+  {forward}`TauCeti.contDiff_timeDependentFlow_apply`: the time-dependent flow of a jointly $`C^r`
+  field is $`C^r` in $`(s, t, x)`, and so are its time maps, for every $`r \in \mathbb{N}_\infty`.
+* {forward}`TauCeti.differentiable_timeDependentFlow` and
+  {forward}`TauCeti.fderiv_timeDependentFlow_eq_dysonSeriesLeft`: consequently $`D\varphi(s, t)(x)`
+  exists and is the propagator {name}`TauCeti.dysonSeriesLeft` of the linearized equation
+  $`\xi' = Dv_r(\varphi(s, r)(x))\, \xi` along the orbit of $`x`, from time $`s` to time $`t`.
+* {forward}`TauCeti.contDiff_fderiv_timeDependentFlow_uncurry`: for a jointly $`C^{n+1}` field,
+  $`(t, x) \mapsto D\varphi(s, t)(x)` is jointly $`C^n`.
+* {forward}`TauCeti.exists_forall_norm_fderiv_fderiv_timeDependentFlow_le`: for a jointly $`C^2`
+  field the second derivatives of the time maps are bounded on compact sets of times and points.
+* {forward}`TauCeti.fderiv_timeDependentFlow_comp_fderiv_timeDependentFlow`,
+  {forward}`TauCeti.surjective_fderiv_timeDependentFlow`:
+  $`D\varphi(s, t)(\varphi(t, s)(x)) \circ D\varphi(t, s)(x)` is the identity, so every
+  $`D\varphi(s, t)(x)` is onto.
+* {forward}`ContDiffAt.hasDerivAt_fderiv_of_eventually_hasDerivAt`: the variational equation at the
+  initial time holds for any family of maps of a finite-dimensional space whose curves solve the
+  equation of a field which is $`C^1` near the initial point, not only for a global flow. This is
+  the form in which it applies to a maximal flow on a manifold read in a chart.
 -/
 
 public section
@@ -89,13 +98,13 @@ private theorem contDiff_uncurry_flowOfLipschitz :
     ContDiff ℝ 1 (Function.uncurry (flowOfLipschitz v hv)) := by
   simpa using contDiff_flowOfLipschitz 0 v hv (by simpa using hvs)
 
-/-- The time-`t` map of the flow of a Lipschitz `C¹` vector field is differentiable. -/
+/-- The time-{lean}`t` map of the flow of a Lipschitz $`C^1` vector field is differentiable. -/
 theorem differentiable_flowOfLipschitz_apply (t : ℝ) :
     Differentiable ℝ (flowOfLipschitz v hv t) :=
   (contDiff_flowOfLipschitz_apply 0 v hv (by simpa using hvs) t).differentiable
     (by norm_num)
 
-/-- The derivative of the time-`τ` map at a fixed point is continuous in `τ`. -/
+/-- The derivative of the time-$`\tau` map at a fixed point is continuous in $`\tau`. -/
 theorem continuous_fderiv_flowOfLipschitz (x : E) :
     Continuous fun τ : ℝ ↦ fderiv ℝ (flowOfLipschitz v hv τ) x :=
   Continuous.fderiv_one (contDiff_uncurry_flowOfLipschitz hv hvs) continuous_const
@@ -108,8 +117,9 @@ private theorem continuous_variational_integrand (x : E) :
     ((flowOfLipschitz v hv).continuous continuous_id continuous_const)).clm_comp
     (continuous_fderiv_flowOfLipschitz hv hvs x)
 
-/-- **The variational equation, differential form.** For a globally Lipschitz `C¹` vector field,
-`t ↦ Dφₜ(x)` is differentiable with derivative `Dv(φₜ x) ∘ Dφₜ(x)`. -/
+/-- *The variational equation, differential form.* For a globally Lipschitz $`C^1` vector field,
+$`t \mapsto D\varphi_t(x)` is differentiable with derivative
+$`Dv(\varphi_t(x)) \circ D\varphi_t(x)`. -/
 theorem hasDerivAt_fderiv_flowOfLipschitz (x : E) (t : ℝ) :
     HasDerivAt (fun τ ↦ fderiv ℝ (flowOfLipschitz v hv τ) x)
       ((fderiv ℝ v (flowOfLipschitz v hv t x)).comp (fderiv ℝ (flowOfLipschitz v hv t) x)) t := by
@@ -122,9 +132,9 @@ theorem hasDerivAt_fderiv_flowOfLipschitz (x : E) (t : ℝ) :
   exact ODE.hasDerivAt_fderiv_nonautonomousSolution _ _ (fun _ ↦ hvs.differentiable one_ne_zero)
     ((hvs.continuous_fderiv one_ne_zero).comp continuous_snd) 0 x t
 
-/-- **The variational equation, integral form.** For a globally Lipschitz `C¹` vector field, the
-derivative of the time-`t` map of its flow at `x` is
-`id + ∫₀ᵗ Dv(φ_τ x) ∘ Dφ_τ(x) dτ`. -/
+/-- *The variational equation, integral form.* For a globally Lipschitz $`C^1` vector field, the
+derivative of the time-{lean}`t` map of its flow at {lean}`x` is
+$`\operatorname{id} + \int_0^t Dv(\varphi_\tau(x)) \circ D\varphi_\tau(x)\, d\tau`. -/
 theorem fderiv_flowOfLipschitz_eq_id_add_integral (x : E) (t : ℝ) :
     fderiv ℝ (flowOfLipschitz v hv t) x = ContinuousLinearMap.id ℝ E +
       ∫ τ in (0 : ℝ)..t,
@@ -133,8 +143,8 @@ theorem fderiv_flowOfLipschitz_eq_id_add_integral (x : E) (t : ℝ) :
     ((continuous_variational_integrand hv hvs x).intervalIntegrable 0 t)]
   simp
 
-/-- **The variational equation applied to a vector**: the derivative of the orbit of the
-variation `Dφₜ(x) w` is `Dv(φₜ x) (Dφₜ(x) w)`. -/
+/-- *The variational equation applied to a vector*: the derivative of the orbit of the
+variation $`D\varphi_t(x)\, w` is $`Dv(\varphi_t(x))(D\varphi_t(x)\, w)`. -/
 theorem hasDerivAt_fderiv_flowOfLipschitz_apply (x w : E) (t : ℝ) :
     HasDerivAt (fun τ ↦ fderiv ℝ (flowOfLipschitz v hv τ) x w)
       (fderiv ℝ v (flowOfLipschitz v hv t x) (fderiv ℝ (flowOfLipschitz v hv t) x w)) t :=
@@ -150,7 +160,8 @@ namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ϕ : Flow ℝ E} {s t : ℝ} {x : E}
 
-/-- **The chain rule for the group law of a flow**: `Dϕ_{s+t}(x) = Dϕ_s(ϕ_t x) ∘ Dϕ_t(x)`. -/
+/-- *The chain rule for the group law of a flow*:
+$`D\phi_{s+t}(x) = D\phi_s(\phi_t(x)) \circ D\phi_t(x)`. -/
 theorem fderiv_add (hs : DifferentiableAt ℝ (ϕ s) (ϕ t x))
     (ht : DifferentiableAt ℝ (ϕ t) x) :
     fderiv ℝ (ϕ (s + t)) x = (fderiv ℝ (ϕ s) (ϕ t x)).comp (fderiv ℝ (ϕ t) x) := by
@@ -158,14 +169,14 @@ theorem fderiv_add (hs : DifferentiableAt ℝ (ϕ s) (ϕ t x))
   rw [e]
   exact fderiv_comp x hs ht
 
-/-- The derivative of the time-`(-t)` map at `ϕ t x` is a left inverse of `Dϕ_t(x)`. -/
+/-- The derivative of the time-$`(-t)` map at {lean}`ϕ t x` is a left inverse of $`D\phi_t(x)`. -/
 @[simp]
 theorem fderiv_neg_comp (hs : DifferentiableAt ℝ (ϕ (-t)) (ϕ t x))
     (ht : DifferentiableAt ℝ (ϕ t) x) :
     (fderiv ℝ (ϕ (-t)) (ϕ t x)).comp (fderiv ℝ (ϕ t) x) = ContinuousLinearMap.id ℝ E := by
   rw [← Flow.fderiv_add hs ht, neg_add_cancel, Flow.map_zero, fderiv_id]
 
-/-- The derivative of the time-`(-t)` map at `ϕ t x` is a right inverse of `Dϕ_t(x)`. -/
+/-- The derivative of the time-$`(-t)` map at {lean}`ϕ t x` is a right inverse of $`D\phi_t(x)`. -/
 @[simp]
 theorem fderiv_comp_neg (hs : DifferentiableAt ℝ (ϕ (-t)) (ϕ t x))
     (ht : DifferentiableAt ℝ (ϕ t) x) :
@@ -182,31 +193,31 @@ theorem isInvertible_fderiv (ϕ : Flow ℝ E)
     (fderiv ℝ (ϕ t) x).IsInvertible :=
   ContinuousLinearMap.IsInvertible.of_inverse (ϕ.fderiv_comp_neg hs ht) (ϕ.fderiv_neg_comp hs ht)
 
-/-- **The derivative of a flow as a unit.** When the time-`t` map is differentiable at `x` and the
-time-`(-t)` map at `ϕ t x`, the derivative `Dϕ_t(x)` is invertible, with inverse
-`Dϕ_{-t}(ϕ_t x)`. -/
+/-- *The derivative of a flow as a unit.* When the time-{lean}`t` map is differentiable at {lean}`x`
+and the time-$`(-t)` map at {lean}`ϕ t x`, the derivative $`D\phi_t(x)` is invertible, with inverse
+$`D\phi_{-t}(\phi_t(x))`. -/
 noncomputable def fderivUnit (hs : DifferentiableAt ℝ (ϕ (-t)) (ϕ t x))
     (ht : DifferentiableAt ℝ (ϕ t) x) : (E →L[ℝ] E)ˣ :=
   ⟨_, _, Flow.fderiv_comp_neg hs ht, Flow.fderiv_neg_comp hs ht⟩
 
-/-- The unit `fderivUnit` is the derivative `Dϕ_t(x)`. -/
+/-- The unit {name}`fderivUnit` is the derivative $`D\phi_t(x)`. -/
 @[simp]
 theorem coe_fderivUnit (hs : DifferentiableAt ℝ (ϕ (-t)) (ϕ t x))
     (ht : DifferentiableAt ℝ (ϕ t) x) :
     (Flow.fderivUnit hs ht : E →L[ℝ] E) = fderiv ℝ (ϕ t) x :=
   (rfl)
 
-/-- The inverse of the unit `fderivUnit` is the derivative `Dϕ_{-t}(ϕ_t x)` of the reverse time
-map. -/
+/-- The inverse of the unit {name}`fderivUnit` is the derivative $`D\phi_{-t}(\phi_t(x))` of the
+reverse time map. -/
 @[simp]
 theorem coe_inv_fderivUnit (hs : DifferentiableAt ℝ (ϕ (-t)) (ϕ t x))
     (ht : DifferentiableAt ℝ (ϕ t) x) :
     ((Flow.fderivUnit hs ht)⁻¹ : (E →L[ℝ] E)ˣ) = fderiv ℝ (ϕ (-t)) (ϕ t x) :=
   (rfl)
 
-/-- **The inverse of the derivative of a flow** is the derivative of the reverse time map. No
-differentiability of the reverse time map is assumed: when `Dϕ_t(x)` is not invertible, the reverse
-time map is not differentiable at `ϕ t x`, and both sides are `0`. -/
+/-- *The inverse of the derivative of a flow* is the derivative of the reverse time map. No
+differentiability of the reverse time map is assumed: when $`D\phi_t(x)` is not invertible, the
+reverse time map is not differentiable at {lean}`ϕ t x`, and both sides are $`0`. -/
 @[simp]
 theorem ringInverse_fderiv (ht : DifferentiableAt ℝ (ϕ t) x) :
     Ring.inverse (fderiv ℝ (ϕ t) x) = fderiv ℝ (ϕ (-t)) (ϕ t x) := by
@@ -227,8 +238,8 @@ theorem ringInverse_fderiv (ht : DifferentiableAt ℝ (ϕ t) x) :
       exact ht.hasFDerivAt
     · exact Filter.Eventually.of_forall fun y ↦ ϕ.map_apply_map_neg t y
 
-/-- **The derivative of a flow carries its velocity field along**: if the orbits of `x` and of
-`ϕ t x` have velocities `a` and `b` at time `0`, then `Dϕ_t(x) a = b`. -/
+/-- *The derivative of a flow carries its velocity field along*: if the orbits of {lean}`x` and of
+{lean}`ϕ t x` have velocities {lean}`a` and {lean}`b` at time $`0`, then $`D\phi_t(x)\, a = b`. -/
 theorem fderiv_apply_of_hasDerivAt {a b : E} (hx : HasDerivAt (fun s ↦ ϕ s x) a 0)
     (hy : HasDerivAt (fun s ↦ ϕ s (ϕ t x)) b 0) (ht : DifferentiableAt ℝ (ϕ t) x) :
     fderiv ℝ (ϕ t) x a = b := by
@@ -252,8 +263,9 @@ variable (hv : LipschitzWith K v) (hvs : ContDiff ℝ 1 v)
 
 include hvs
 
-/-- **The inverse derivative along an orbit is continuous**: for a globally Lipschitz `C¹` field,
-`σ ↦ Dφ_{-σ}(φ_σ x)`, the inverse of `Dφ_σ(x)`, is continuous. -/
+/-- *The inverse derivative along an orbit is continuous*: for a globally Lipschitz $`C^1` field,
+$`\sigma \mapsto D\varphi_{-\sigma}(\varphi_\sigma(x))`, the inverse of $`D\varphi_\sigma(x)`, is
+continuous. -/
 theorem continuous_fderiv_flowOfLipschitz_neg (x : E) :
     Continuous fun σ ↦ fderiv ℝ (flowOfLipschitz v hv (-σ)) (flowOfLipschitz v hv σ x) :=
   Continuous.fderiv_one (f := fun σ ↦ flowOfLipschitz v hv (-σ))
@@ -271,7 +283,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 /-! ### Time-dependent flows
 
 The time-dependent flow is the space component of the flow of the suspended autonomous field
-`(t, x) ↦ (1, v t x)`, so its smoothness follows from that of autonomous flows. It is also a
+$`(t, x) \mapsto (1, v t x)`, so its smoothness follows from that of autonomous flows. It is also a
 solution of a nonautonomous equation, which gives its variational equation. -/
 
 section TimeDependent
@@ -283,7 +295,7 @@ private theorem timeDependentSuspension_eq (v : ℝ → E → E) :
     timeDependentSuspension v = fun p ↦ (1, v p.1 p.2) :=
   funext fun p ↦ timeDependentSuspension_apply v p.1 p.2
 
-/-- A time-dependent field which is jointly `C^(n+1)` has a `C^(n+1)` time-dependent flow,
+/-- A time-dependent field which is jointly $`C^{n+1}` has a $`C^{n+1}` time-dependent flow,
 jointly in the initial time, the final time and the initial point. -/
 theorem contDiff_succ_timeDependentFlow (n : ℕ)
     (hvs : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ v p.1 p.2) :
@@ -296,8 +308,8 @@ theorem contDiff_succ_timeDependentFlow (n : ℕ)
   funext p
   simp [globalSolution_timeDependentSuspension]
 
-/-- A time-dependent field which is jointly `C^r` has a time-dependent flow which is `C^r` jointly
-in the initial time, the final time and the initial point, for every `r : ℕ∞`. -/
+/-- A time-dependent field which is jointly $`C^r` has a time-dependent flow which is $`C^r` jointly
+in the initial time, the final time and the initial point, for every {lean}`r : ℕ∞`. -/
 theorem contDiff_timeDependentFlow {r : ℕ∞}
     (hvs : ContDiff ℝ r fun p : ℝ × E ↦ v p.1 p.2) :
     ContDiff ℝ r fun p : (ℝ × ℝ) × E ↦ timeDependentFlow v hv p.1.1 p.1.2 p.2 := by
@@ -306,14 +318,16 @@ theorem contDiff_timeDependentFlow {r : ℕ∞}
   | zero => exact contDiff_zero.2 (continuous_timeDependentFlow v hv)
   | succ m => exact contDiff_succ_timeDependentFlow hv m (hvs.of_le (by exact_mod_cast hm))
 
-/-- A time-dependent field which is jointly `C^r` has `C^r` time maps, for every `r : ℕ∞`. -/
+/-- A time-dependent field which is jointly $`C^r` has $`C^r` time maps, for every {lean}`r : ℕ∞`.
+-/
 theorem contDiff_timeDependentFlow_apply {r : ℕ∞} (hvs : ContDiff ℝ r fun p : ℝ × E ↦ v p.1 p.2)
     (s t : ℝ) : ContDiff ℝ r (timeDependentFlow v hv s t) :=
   (contDiff_timeDependentFlow hv hvs).comp
     (contDiff_const.prodMk contDiff_id : ContDiff ℝ r fun x : E ↦ ((s, t), x))
 
-/-- For a jointly `C^(n+1)` field and an initial time `s`, the derivative `Dφ(s, t)(x)` of the
-time maps is jointly `C^n` in the final time `t` and the point `x`. -/
+/-- For a jointly $`C^{n+1}` field and an initial time {lean}`s`, the derivative
+$`D\varphi(s, t)(x)` of the time maps is jointly $`C^n` in the final time $`t` and the point $`x`.
+-/
 theorem contDiff_fderiv_timeDependentFlow_uncurry (n : ℕ)
     (hvs : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ v p.1 p.2) (s : ℝ) :
     ContDiff ℝ n fun p : ℝ × E ↦ fderiv ℝ (timeDependentFlow v hv s p.1) p.2 :=
@@ -322,10 +336,10 @@ theorem contDiff_fderiv_timeDependentFlow_uncurry (n : ℕ)
       (by fun_prop : ContDiff ℝ (n + 1) fun q : (ℝ × E) × E ↦ ((s, q.1.1), q.2)))
     contDiff_snd le_rfl
 
-/-- **The second derivative of the time maps is bounded on compact sets.** For a jointly `C²`
-field, an initial time `s`, a compact set `T` of final times and a compact set `B` of points, the
-second derivatives `D²φ(s, t)(x)` with `t ∈ T` and `x ∈ B` are bounded, since they depend
-continuously on `(t, x)`. -/
+/-- *The second derivative of the time maps is bounded on compact sets.* For a jointly $`C^2` field,
+an initial time {lean}`s`, a compact set {lean}`T` of final times and a compact set {lean}`B` of
+points, the second derivatives $`D^2\varphi(s, t)(x)` with $`t \in T` and $`x \in B` are bounded,
+since they depend continuously on $`(t, x)`. -/
 theorem exists_forall_norm_fderiv_fderiv_timeDependentFlow_le
     (hvs : ContDiff ℝ 2 fun p : ℝ × E ↦ v p.1 p.2) (s : ℝ) {T : Set ℝ} (hT : IsCompact T)
     {B : Set E} (hB : IsCompact B) :
@@ -351,7 +365,7 @@ private theorem continuous_fderiv_field :
   Continuous.fderiv_one (f := fun (p : ℝ × E) ↦ v p.1)
     (hvs.comp (contDiff_fst.fst.prodMk contDiff_snd)) continuous_snd
 
-/-- The time-dependent flow of a jointly `C¹` field, as a solution of a nonautonomous equation. -/
+/-- The time-dependent flow of a jointly $`C^1` field, as a solution of a nonautonomous equation. -/
 private theorem timeDependentFlow_eq :
     timeDependentFlow v hv = fun s t x ↦ ODE.nonautonomousSolution v
       (fun _ ↦ hvs.continuous.comp (continuous_id.prodMk continuous_const))
@@ -359,9 +373,9 @@ private theorem timeDependentFlow_eq :
   funext s t x
   exact timeDependentFlow_eq_nonautonomousSolution v hv _ _ s t x
 
-/-- **The variational equation of a time-dependent flow.** For a jointly `C¹` time-dependent
-field whose suspension is globally Lipschitz, `u ↦ Dφ(s, u)(x)` is differentiable with derivative
-`D(v t)(φ(s, t) x) ∘ Dφ(s, t)(x)` at `t`. -/
+/-- *The variational equation of a time-dependent flow.* For a jointly $`C^1` time-dependent field
+whose suspension is globally Lipschitz, $`u \mapsto D\varphi(s, u)(x)` is differentiable with
+derivative $`D(v(t))(\varphi(s, t)(x)) \circ D\varphi(s, t)(x)` at {lean}`t`. -/
 theorem hasDerivAt_fderiv_timeDependentFlow (s t : ℝ) (x : E) :
     HasDerivAt (fun u ↦ fderiv ℝ (timeDependentFlow v hv s u) x)
       ((fderiv ℝ (v t) (timeDependentFlow v hv s t x)).comp
@@ -371,14 +385,15 @@ theorem hasDerivAt_fderiv_timeDependentFlow (s t : ℝ) (x : E) :
     (fun r ↦ (hvs.comp (contDiff_prodMk_right r)).differentiable one_ne_zero)
     (continuous_fderiv_field hvs) s x t
 
-/-- Each time map of the time-dependent flow of a jointly `C¹` field is differentiable. -/
+/-- Each time map of the time-dependent flow of a jointly $`C^1` field is differentiable. -/
 theorem differentiable_timeDependentFlow (s t : ℝ) :
     Differentiable ℝ (timeDependentFlow v hv s t) :=
   (contDiff_timeDependentFlow_apply hv (r := 1) (by simpa using hvs) s t).differentiable
     one_ne_zero
 
-/-- **The derivatives of the evolutions from `s` to `t` and back are inverse.** For a jointly `C¹`
-field, `Dφ(s, t)(φ(t, s) x) ∘ Dφ(t, s)(x)` is the identity, since `φ(s, t) ∘ φ(t, s)` is. -/
+/-- *The derivatives of the evolutions from {lean}`s` to {lean}`t` and back are inverse.* For a
+jointly $`C^1` field, $`D\varphi(s, t)(\varphi(t, s)(x)) \circ D\varphi(t, s)(x)` is the identity,
+since $`\varphi(s, t) \circ \varphi(t, s)` is. -/
 theorem fderiv_timeDependentFlow_comp_fderiv_timeDependentFlow (s t : ℝ) (x : E) :
     (fderiv ℝ (timeDependentFlow v hv s t) (timeDependentFlow v hv t s x)).comp
       (fderiv ℝ (timeDependentFlow v hv t s) x) = ContinuousLinearMap.id ℝ E := by
@@ -387,7 +402,7 @@ theorem fderiv_timeDependentFlow_comp_fderiv_timeDependentFlow (s t : ℝ) (x : 
   have h : timeDependentFlow v hv s t ∘ timeDependentFlow v hv t s = id := funext fun y ↦ by simp
   rw [h, fderiv_id]
 
-/-- The derivative of each time map of the time-dependent flow of a jointly `C¹` field is onto. -/
+/-- The derivative of each time map of the time-dependent flow of a jointly $`C^1` field is onto. -/
 theorem surjective_fderiv_timeDependentFlow (s t : ℝ) (x : E) :
     Function.Surjective (fderiv ℝ (timeDependentFlow v hv s t) x) := fun w ↦ by
   refine ⟨fderiv ℝ (timeDependentFlow v hv t s) (timeDependentFlow v hv s t x) w, ?_⟩
@@ -396,11 +411,12 @@ theorem surjective_fderiv_timeDependentFlow (s t : ℝ) (x : E) :
       (timeDependentFlow v hv s t x)) w
   simpa using h
 
-/-- **The derivative of a time-dependent flow is the propagator of the linearized equation.**
-For a jointly `C¹` time-dependent field whose suspension is globally Lipschitz, the derivative
-`Dφ(s, t)(x)` of the evolution from time `s` to time `t` is the propagator from `0` to `t - s`
-of the linear equation `ξ' = M r ξ` with `M r = Dv_{s + r}(φ(s, s + r) x)`, the linearization of
-the field along the orbit of `x`. -/
+/-- *The derivative of a time-dependent flow is the propagator of the linearized equation.* For a
+jointly $`C^1` time-dependent field whose suspension is globally Lipschitz, the derivative
+$`D\varphi(s, t)(x)` of the evolution from time {lean}`s` to time {lean}`t` is the propagator from
+$`0` to $`t - s` of the linear equation $`\xi' = M r \xi` with
+$`M(r) = Dv_{s + r}(\varphi(s, s + r)(x))`, the linearization of the field along the orbit of
+{lean}`x`. -/
 theorem fderiv_timeDependentFlow_eq_dysonSeriesLeft (s t : ℝ) (x : E) :
     fderiv ℝ (timeDependentFlow v hv s t) x =
       dysonSeriesLeft (fun r ↦ fderiv ℝ (v (s + r)) (timeDependentFlow v hv s (s + r) x))
@@ -418,7 +434,7 @@ end TimeDependent
 /-! ### Local flows
 
 A maximal flow on a manifold, read in a chart, is defined only near a point and solves the
-equation of a field which is `C¹` only on the chart. Cutting the field off away from the point
+equation of a field which is $`C^1` only on the chart. Cutting the field off away from the point
 makes it globally Lipschitz without changing it nearby, and by uniqueness of solutions the curves
 of the family near the point are then curves of the global flow of the cut-off field. -/
 
@@ -426,12 +442,13 @@ section Local
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The variational equation of a local flow at its initial time.** Let `ψ u` be maps of a
-finite-dimensional space which are the identity near `z₀` at time `t₀`, depend jointly
-continuously on `(u, z)` at `(t₀, z₀)`, and whose curves `u ↦ ψ u z` solve near `(t₀, z₀)` the
-equation `y' = Y u y` of a time-dependent field `Y` which is jointly `C¹` at `(t₀, z₀)`. Then
-`u ↦ Dψ_u(z₀)` has derivative `DY_{t₀}(z₀)` at `t₀`: only the spatial derivative of the field
-enters. A maximal flow on a manifold read in a chart is such a family. -/
+/-- *The variational equation of a local flow at its initial time.* Let $`\psi u` be maps of a
+finite-dimensional space which are the identity near {lean}`z₀` at time {lean}`t₀`, depend jointly
+continuously on $`(u, z)` at $`(t_0, z_0)`, and whose curves $`u \mapsto \psi u z` solve near
+$`(t_0, z_0)` the equation $`y' = Y(u, y)` of a time-dependent field {lean}`Y` which is jointly
+$`C^1` at $`(t_0, z_0)`. Then $`u \mapsto D\psi_u(z_0)` has derivative $`DY_{t_0}(z_0)` at
+{lean}`t₀`: only the spatial derivative of the field enters. A maximal flow on a manifold read in a
+chart is such a family. -/
 theorem _root_.ContDiffAt.hasDerivAt_fderiv_of_eventually_hasDerivAt {Y ψ : ℝ → E → E} {t₀ : ℝ}
     {z₀ : E}
     (hY : ContDiffAt ℝ 1 (fun p : ℝ × E ↦ Y p.1 p.2) (t₀, z₀))

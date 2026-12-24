@@ -13,33 +13,38 @@ public import Mathlib.MeasureTheory.Measure.Real
 public import TauCeti.Dynamics.Ergodic.Action.Mixing
 
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixing of higher order for a map
 
-Let `T` preserve a probability measure `μ`. For `k : ℕ`, `T` is *mixing of order `k`*
-(`TauCeti.IsMixingOfOrder T μ k`) when for all measurable `A₀, …, A_k`,
+Let $`T` preserve a probability measure $`\mu`. For $`k : \mathbb{N}`, $`T` is _mixing of order
+$`k`_ ($`\operatorname{IsMixingOfOrder}(T, \mu, k)`) when for all measurable $`A_0, \ldots, A_k`,
 
-`μ.real (⋂ i, T^[n_i] ⁻¹' A_i) → ∏ i, μ.real A_i`
+$`\mu\left(\bigcap_i (T^{n_i})^{-1}(A_i)\right) \to \prod_i \mu(A_i)`
 
-as `n_0 = 0` and the gaps `n_(i+1) - n_i` all tend to infinity. The times are the partial sums
-`n_i = Fin.partialSum g i` of a gap vector `g : Fin k → ℕ`, and the limit is taken along the
-product `Filter.pi (fun _ ↦ atTop)` of the `atTop` filters on the gaps. Order `1` is strong
-mixing, `TauCeti.MixingAlong` for the iterates of `T` along `atTop`
-(`TauCeti.isMixingOfOrder_one_iff`), and order `0` holds for every measure-preserving map.
-Mixing of order `k + 1` implies mixing of order `k` (`TauCeti.IsMixingOfOrder.of_succ`), so the
-orders form a decreasing chain of conditions (`TauCeti.IsMixingOfOrder.mono`).
+as $`n_0 = 0` and the gaps $`n_{i+1} - n_i` all tend to infinity. The times are the partial sums
+$`n_i = g_0 + \cdots + g_{i-1}` ({name}`Fin.partialSum`) of a gap vector
+$`g : \operatorname{Fin}(k) \to \mathbb{N}`, and the limit is taken along the product
+filter {name}`Filter.pi` of the {name}`Filter.atTop` filters on the gaps.
+Order $`1` is strong mixing, {name}`TauCeti.MixingAlong` for the iterates of $`T` along
+{name}`Filter.atTop` ({forward}`TauCeti.isMixingOfOrder_one_iff`), and order $`0` holds for every
+measure-preserving map. Mixing of order $`k + 1` implies mixing of order $`k`
+({forward}`TauCeti.IsMixingOfOrder.of_succ`), so the orders form a decreasing chain of conditions
+({forward}`TauCeti.IsMixingOfOrder.mono`).
 
 ## Main definitions
 
-* `TauCeti.IsMixingOfOrder T μ k`: `T` preserves `μ` and is mixing of order `k`.
+* $`\operatorname{IsMixingOfOrder}(T, \mu, k)`: $`T` preserves $`\mu` and is mixing of order $`k`.
 
 ## Main results
 
-* `TauCeti.isMixingOfOrder_zero_iff`: order `0` is measure preservation.
-* `TauCeti.isMixingOfOrder_one_iff`: order `1` is strong mixing.
-* `TauCeti.IsMixingOfOrder.of_succ`, `TauCeti.IsMixingOfOrder.mono`: for a probability measure,
-  mixing of order `m` implies mixing of every order `k ≤ m`.
+* {forward}`TauCeti.isMixingOfOrder_zero_iff`: order $`0` is measure preservation.
+* {forward}`TauCeti.isMixingOfOrder_one_iff`: order $`1` is strong mixing.
+* {forward}`TauCeti.IsMixingOfOrder.of_succ`, {forward}`TauCeti.IsMixingOfOrder.mono`: for a
+  probability measure, mixing of order $`m` implies mixing of every order $`k \le m`.
 -/
 
 public section
@@ -50,20 +55,21 @@ open MeasureTheory Filter Topology
 
 variable {X : Type*} [MeasurableSpace X] {T : X → X} {μ : Measure X} {k : ℕ}
 
-/-- A measure-preserving map `T` is *mixing of order `k`* if for all measurable sets
-`A₀, …, A_k`, the measure of `⋂ i, T^[n_i] ⁻¹' A_i` tends to `∏ i, μ.real A_i` as `n_0 = 0` and
-the gaps `n_(i+1) - n_i` tend to infinity. The times are the partial sums
-`n_i = Fin.partialSum g i` of the gap vector `g : Fin k → ℕ`, along the product of the `atTop`
-filters on the gaps. -/
+/-- A measure-preserving map {lean}`T` is _mixing of order {lean}`k`_ if for all measurable sets
+$`A_0, \ldots, A_k`, the measure of $`\bigcap_i (T^{n_i})^{-1}(A_i)` tends to $`\prod_i \mu(A_i)` as
+$`n_0 = 0` and the gaps $`n_{i+1} - n_i` tend to infinity. The times are the partial sums
+$`n_i = g_0 + \cdots + g_{i-1}` ({name}`Fin.partialSum`) of the gap vector
+$`g : \operatorname{Fin}(k) \to \mathbb{N}`, along the product of the {name}`atTop` filters on the
+gaps. -/
 structure IsMixingOfOrder (T : X → X) (μ : Measure X) (k : ℕ) : Prop
     extends MeasurePreserving T μ μ where
-  /-- The correlations of `k + 1` measurable sets at times with gaps tending to infinity tend to
+  /-- The correlations of $`k + 1` measurable sets at times with gaps tending to infinity tend to
   the product of their measures. -/
   tendsto_measureReal_iInter : ∀ ⦃A : Fin (k + 1) → Set X⦄, (∀ i, MeasurableSet (A i)) →
     Tendsto (fun g : Fin k → ℕ ↦ μ.real (⋂ i, T^[Fin.partialSum g i] ⁻¹' A i))
       (Filter.pi fun _ ↦ atTop) (𝓝 (∏ i, μ.real (A i)))
 
-/-- Every measure-preserving map is mixing of order `0`. -/
+/-- Every measure-preserving map is mixing of order $`0`. -/
 @[simp]
 theorem isMixingOfOrder_zero_iff : IsMixingOfOrder T μ 0 ↔ MeasurePreserving T μ μ := by
   refine ⟨fun h ↦ h.toMeasurePreserving, fun h ↦ ⟨h, fun A _ ↦ ?_⟩⟩
@@ -75,10 +81,10 @@ theorem isMixingOfOrder_zero_iff : IsMixingOfOrder T μ 0 ↔ MeasurePreserving 
   simp only [hA]
   exact tendsto_const_nhds
 
-/-- **Order one is strong mixing.** `T` is mixing of order `1` exactly when it preserves `μ` and
-the action of its iterates is mixing along `atTop`, that is,
-`μ.real (A ∩ T^[n] ⁻¹' B) → μ.real A * μ.real B` for all measurable `A`, `B`
-(`TauCeti.mixingAlong_iterateMulAct_iff`). -/
+/-- *Order one is strong mixing.* {lean}`T` is mixing of order $`1` exactly when it preserves
+{lean}`μ` and the action of its iterates is mixing along {name}`atTop`, that is,
+$`\mu(A \cap (T^n)^{-1}(B)) \to \mu(A)\,\mu(B)` for all measurable $`A`, $`B`
+({name}`TauCeti.mixingAlong_iterateMulAct_iff`). -/
 theorem isMixingOfOrder_one_iff : IsMixingOfOrder T μ 1 ↔ MeasurePreserving T μ μ ∧
     MixingAlong (IterateMulAct T) X μ (map IterateMulAct.mk atTop) := by
   rw [mixingAlong_iterateMulAct_iff]
@@ -108,8 +114,8 @@ theorem isMixingOfOrder_one_iff : IsMixingOfOrder T μ 1 ↔ MeasurePreserving T
     simp only [hset]
     exact htend.2 (h (hA 0) (hA 1))
 
-/-- **Order `k + 1` implies order `k`.** For a probability measure, mixing of order `k + 1`
-implies mixing of order `k`. -/
+/-- *Order $`k + 1` implies order {lean}`k`.* For a probability measure, mixing of order $`k + 1`
+implies mixing of order {lean}`k`. -/
 theorem IsMixingOfOrder.of_succ [IsProbabilityMeasure μ] (h : IsMixingOfOrder T μ (k + 1)) :
     IsMixingOfOrder T μ k := by
   rcases k with _ | k
@@ -140,8 +146,8 @@ theorem IsMixingOfOrder.of_succ [IsProbabilityMeasure μ] (h : IsMixingOfOrder T
     mul_one] at key
   exact key
 
-/-- **Lower orders.** For a probability measure, mixing of order `m` implies mixing of every
-order `k ≤ m`. -/
+/-- *Lower orders.* For a probability measure, mixing of order {lean}`m` implies mixing of every
+order $`k \le m`. -/
 theorem IsMixingOfOrder.mono [IsProbabilityMeasure μ] {m : ℕ} (h : IsMixingOfOrder T μ m)
     (hkm : k ≤ m) : IsMixingOfOrder T μ k := by
   induction m, hkm using Nat.le_induction with

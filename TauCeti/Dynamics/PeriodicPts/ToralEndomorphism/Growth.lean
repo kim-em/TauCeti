@@ -13,33 +13,40 @@ import TauCeti.Analysis.SpecificLimits.LogOneSubPow
 import TauCeti.Dynamics.PeriodicPts.ToralEndomorphism
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
 import TauCeti.RingTheory.PolynomialLaw.Determinant.RootProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential growth of the fixed-point counts of toral endomorphisms
 
-Let `A` be a square integer matrix, `f_A = TauCeti.toralEndomorphism A` the endomorphism of the
-torus `UnitAddTorus ι` that it induces, and `λ` the complex characteristic roots of `A`, counted
-with algebraic multiplicity. The number of fixed points of `f_A^m` is `|det (1 - A ^ m)|`
-(`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism`), and `det (1 - A ^ m) = ∏ (1 - λ ^ m)`,
-so for every `m`
+Let $`A` be a square integer matrix, $`f_A` =
+{forward_lean (ns := TauCeti)}`TauCeti.toralEndomorphism A` the endomorphism of the torus
+{forward_lean}`UnitAddTorus ι` that it induces, and $`\lambda` the complex characteristic roots of
+$`A`, counted with algebraic multiplicity. The number of fixed points of $`f_A^m` is
+$`|\det (1 - A^m)|` ({name}`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism`), and
+$`\det(1 - A^m) = \prod (1 - \lambda^m)`, so for every $`m`
 
-`#Fix(f_A^m) = ∏ ‖1 - λ ^ m‖`.
+$`\#\operatorname{Fix}(f_A^m) = \prod \|1 - \lambda^m\|`.
 
-When `A` is hyperbolic, that is `‖λ‖ ≠ 1` for every `λ`, each factor satisfies
-`log ‖1 - λ ^ m‖ / m → log⁺ ‖λ‖`. So `log #Fix(f_A^m) / m` tends to `∑ log⁺ ‖λ‖`, the logarithmic
-Mahler measure of the characteristic polynomial of `A` over `ℂ`. Here `#Fix` is `Nat.card`, and for
-`m = 0` the term `log #Fix(f_A^0) / 0` is the junk value `0`; this does not change the limit.
+When $`A` is hyperbolic, that is $`\|\lambda\| \ne 1` for every $`\lambda`, each factor satisfies
+$`\log \|1 - \lambda^m\| / m \to \log^+ \|\lambda\|`. So $`\log \#\operatorname{Fix}(f_A^m) / m`
+tends to $`\sum \log^+ \|\lambda\|`, the logarithmic Mahler measure of the characteristic polynomial
+of $`A` over $`\mathbb{C}`. Here $`\#\operatorname{Fix}` is {name}`Nat.card`, and for $`m = 0` the
+term $`\log \#\operatorname{Fix}(f_A^0) / 0` is the junk value $`0`; this does not change the limit.
 
-The hyperbolicity hypothesis is needed: for `A = !![2, 0; 0, -1]` the count is `2 (2 ^ m - 1)` for
-odd `m` and `0` (infinitely many fixed points) for even `m`, so the sequence has no limit.
+The hyperbolicity hypothesis is needed: for {forward_lean}`A = !![2, 0; 0, -1]` the count is
+$`2 (2^m - 1)` for odd $`m` and $`0` (infinitely many fixed points) for even $`m`, so the sequence
+has no limit.
 
 ## Main statements
 
-* `TauCeti.natCard_fixedPoints_iterate_toralEndomorphism_eq_prod_aroots`:
-  `#Fix(f_A^m) = ∏ ‖1 - λ ^ m‖` over the complex characteristic roots `λ` of `A`.
-* `TauCeti.tendsto_log_natCard_fixedPoints_iterate_toralEndomorphism`: for hyperbolic `A`,
-  `log #Fix(f_A^m) / m` tends to the logarithmic Mahler measure of the characteristic polynomial
-  of `A`.
+* {forward}`TauCeti.natCard_fixedPoints_iterate_toralEndomorphism_eq_prod_aroots`:
+  $`\#\operatorname{Fix}(f_A^m) = \prod \|1 - \lambda^m\|` over the complex characteristic roots
+  $`\lambda` of $`A`.
+* {forward}`TauCeti.tendsto_log_natCard_fixedPoints_iterate_toralEndomorphism`: for hyperbolic $`A`,
+  $`\log \#\operatorname{Fix}(f_A^m) / m` tends to the logarithmic Mahler measure of the
+  characteristic polynomial of $`A`.
 
 -/
 
@@ -51,10 +58,11 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The fixed-point count as a product over the eigenvalues.** For every square integer matrix
-`A` and every `m`, the number of fixed points of the `m`-th iterate of the toral endomorphism of
-`A` is `∏ ‖1 - λ ^ m‖` over the complex characteristic roots `λ` of `A`, counted with algebraic
-multiplicity. Both sides are `0` when there are infinitely many fixed points. -/
+/-- *The fixed-point count as a product over the eigenvalues.* For every square integer matrix
+{lean}`A` and every {lean}`m`, the number of fixed points of the {lean}`m`-th iterate of the toral
+endomorphism of {lean}`A` is $`\prod \|1 - \lambda^m\|` over the complex characteristic roots
+$`\lambda` of {lean}`A`, counted with algebraic multiplicity. Both sides are $`0` when there are
+infinitely many fixed points. -/
 theorem natCard_fixedPoints_iterate_toralEndomorphism_eq_prod_aroots (A : Matrix ι ι ℤ) (m : ℕ) :
     (Nat.card (fixedPoints (⇑(toralEndomorphism A))^[m]) : ℝ) =
       ((A.charpoly.aroots ℂ).map fun z ↦ ‖1 - z ^ m‖).prod := by
@@ -67,10 +75,11 @@ theorem natCard_fixedPoints_iterate_toralEndomorphism_eq_prod_aroots (A : Matrix
   rw [natCard_fixedPoints_iterate_toralEndomorphism, Nat.cast_natAbs, Int.cast_abs,
     ← Complex.norm_intCast, hdet, Multiset.norm_prod, Multiset.map_map, comp_def]
 
-/-- **Growth of the fixed-point counts of a hyperbolic toral endomorphism.** If no complex
-characteristic root of the integer matrix `A` has norm `1`, then `log #Fix(f_A^m) / m` tends to
-the logarithmic Mahler measure of the characteristic polynomial of `A` over `ℂ`, that is, to
-`∑ log ‖λ‖` over the characteristic roots `λ` with `‖λ‖ > 1`. -/
+/-- *Growth of the fixed-point counts of a hyperbolic toral endomorphism.* If no complex
+characteristic root of the integer matrix {lean}`A` has norm $`1`, then
+$`\log \#\operatorname{Fix}(f_A^m) / m` tends to the logarithmic Mahler measure of the
+characteristic polynomial of {lean}`A` over $`\mathbb{C}`, that is, to $`\sum \log \|\lambda\|` over
+the characteristic roots $`\lambda` with $`\|\lambda\| > 1`. -/
 theorem tendsto_log_natCard_fixedPoints_iterate_toralEndomorphism (A : Matrix ι ι ℤ)
     (hA : ∀ z ∈ A.charpoly.aroots ℂ, ‖z‖ ≠ 1) :
     Tendsto (fun m : ℕ ↦ Real.log (Nat.card (fixedPoints (⇑(toralEndomorphism A))^[m])) / m)

@@ -11,6 +11,8 @@ import Mathlib.MeasureTheory.Function.FactorsThrough
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.FinitePartition
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Generator
 
+set_option doc.verso true
+
 /-!
 # Measure entropy on countably generated spaces
 

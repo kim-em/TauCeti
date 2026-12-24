@@ -6,56 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Flow.ExitTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exit times from a band of a function decreasing along a flow
 
-Let `ϕ` be a flow of `ℝ` on a topological space `α` and `g : α → ℝ` a continuous function which
-is antitone along every orbit, such as a Morse function along the flow of an adapted
-pseudo-gradient. For `a ≤ b` the **band** `g⁻¹[a, b]` is closed, and its trajectories can only
-leave it downwards, through the lower level `g⁻¹(a)`: an orbit starting in the band stays below
-`b`. Suppose that the orbits through the lower level strictly decrease below it, as the orbits of
-a pseudo-gradient through a regular level do. This file describes the exit times
-`Flow.exitTime ϕ (g ⁻¹' Icc a b)` from the band.
+Let $`\phi` be a flow of $`\mathbb{R}` on a topological space $`\alpha` and
+$`g : \alpha \to \mathbb{R}` a continuous function which is antitone along every orbit, such as a
+Morse function along the flow of an adapted pseudo-gradient. For $`a \le b` the *band*
+$`g^{-1}[a, b]` is closed, and its trajectories can only leave it downwards, through the lower level
+$`g^{-1}(a)`: an orbit starting in the band stays below $`b`. Suppose that the orbits through the
+lower level strictly decrease below it, as the orbits of a pseudo-gradient through a regular level
+do. This file describes the exit times $`\operatorname{exitTime}(\phi, g^{-1}[a, b])` from the band.
 
-* **Exits are through the lower level.** A point of the band leaves it at once exactly when it lies
-  on the lower level (`Flow.exitTime_preimage_Icc_eq_zero_iff`). The exit time is the time at
-  which the orbit reaches the lower level (`Flow.exitTime_preimage_Icc_eq_ofReal_iff`), so at a
-  finite exit time the orbit lies on `g⁻¹(a)` (`Flow.apply_exitTime_preimage_Icc`). The exit time
-  is infinite exactly when the orbit stays above `a` forever
-  (`Flow.exitTime_preimage_Icc_eq_top_iff`).
-* **Continuity.** If the orbits through the upper level `g⁻¹(b)` also strictly decrease, the
-  orbit of a point of the band lies in the open band `g⁻¹(a, b)` at every positive time before its
-  exit (`Flow.apply_mem_preimage_Ioo_of_lt_exitTime`), and the exit time is continuous on the band
-  as a map to `[0, ∞]` (`Flow.continuousOn_exitTime_preimage_Icc`). Without the strict decrease
-  at the upper level continuity can fail: a rest point on `g⁻¹(b)` never leaves the band, while
-  the points of the band near it may leave it in bounded time.
-* **The stopped flow.** Hence the flow stopped at the exit from the band
-  (`Flow.stopAtExitMap`) is a continuous self-map of the band, homotopic to the identity relative
-  to the lower level (`Flow.homotopicRel_stopAtExitMap_preimage_Icc`), which carries every point
-  leaving the band by time `t` to the lower level (`Flow.mapsTo_stopAtExit_preimage_Icc`).
+* *Exits are through the lower level.* A point of the band leaves it at once exactly when it lies on
+  the lower level ({forward}`Flow.exitTime_preimage_Icc_eq_zero_iff`). The exit time is the time at
+  which the orbit reaches the lower level ({forward}`Flow.exitTime_preimage_Icc_eq_ofReal_iff`), so
+  at a finite exit time the orbit lies on $`g^{-1}(a)`
+  ({forward}`Flow.apply_exitTime_preimage_Icc`). The exit time is infinite exactly when the orbit
+  stays above $`a` forever ({forward}`Flow.exitTime_preimage_Icc_eq_top_iff`).
+* *Continuity.* If the orbits through the upper level $`g^{-1}(b)` also strictly decrease, the orbit
+  of a point of the band lies in the open band $`g^{-1}(a, b)` at every positive time before its
+  exit ({forward}`Flow.apply_mem_preimage_Ioo_of_lt_exitTime`), and the exit time is continuous on
+  the band as a map to $`[0, \infty]` ({forward}`Flow.continuousOn_exitTime_preimage_Icc`). Without
+  the strict decrease at the upper level continuity can fail: a rest point on $`g^{-1}(b)` never
+  leaves the band, while the points of the band near it may leave it in bounded time.
+* *The stopped flow.* Hence the flow stopped at the exit from the band ({name}`Flow.stopAtExitMap`)
+  is a continuous self-map of the band, homotopic to the identity relative to the lower level
+  ({forward}`Flow.homotopicRel_stopAtExitMap_preimage_Icc`), which carries every point leaving the
+  band by time $`t` to the lower level ({forward}`Flow.mapsTo_stopAtExit_preimage_Icc`).
 
 These are the stopped forward trajectories of the relative Morse theory of a cobordism
-`(W; W₀, W₁)` cut out by `f⁻¹[0, 1]`: the negative pseudo-gradient flow enters through `W₁`, and
-instead of assuming that the flow preserves `W`, each trajectory is stopped at its first exit
-through `W₀`. The Morse-theoretic specialization is
-`TauCeti.Geometry.Manifold.Morse.PseudoGradient.ExitTime`.
+$`(W; W_0, W_1)` cut out by $`f^{-1}[0, 1]`: the negative pseudo-gradient flow enters through
+$`W_1`, and instead of assuming that the flow preserves $`W`, each trajectory is stopped at its
+first exit through $`W_0`. The Morse-theoretic specialization is
+{module -checked}`TauCeti.Geometry.Manifold.Morse.PseudoGradient.ExitTime`.
 
 ## Main results
 
-* `Flow.exitTime_preimage_Icc_eq_zero_iff`: the points of exit time zero are those of the lower
-  level.
-* `Flow.exitTime_preimage_Icc_eq_ofReal_iff`, `Flow.apply_exitTime_preimage_Icc`: the exit time
-  is the time of arrival at the lower level.
-* `Flow.exitTime_preimage_Icc_eq_top_iff`: the orbits that never exit are those staying above the
+* {forward}`Flow.exitTime_preimage_Icc_eq_zero_iff`: the points of exit time zero are those of the
   lower level.
-* `Flow.continuousOn_exitTime_preimage_Icc`: the exit time is continuous on the band.
-* `Flow.homotopicRel_stopAtExitMap_preimage_Icc`, `Flow.mapsTo_stopAtExit_preimage_Icc`: the
-  stopped flow is a deformation of the band relative to the lower level, ending on it.
+* {forward}`Flow.exitTime_preimage_Icc_eq_ofReal_iff`, {forward}`Flow.apply_exitTime_preimage_Icc`:
+  the exit time is the time of arrival at the lower level.
+* {forward}`Flow.exitTime_preimage_Icc_eq_top_iff`: the orbits that never exit are those staying
+  above the lower level.
+* {forward}`Flow.continuousOn_exitTime_preimage_Icc`: the exit time is continuous on the band.
+* {forward}`Flow.homotopicRel_stopAtExitMap_preimage_Icc`,
+  {forward}`Flow.mapsTo_stopAtExit_preimage_Icc`: the stopped flow is a deformation of the band
+  relative to the lower level, ending on it.
 
 ## References
 
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965, §3
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965, §3
   (the flow of a gradient-like vector field on a cobordism).
 -/
 
@@ -68,20 +72,21 @@ namespace Flow
 
 variable {α : Type*} [TopologicalSpace α] {ϕ : Flow ℝ α} {g : α → ℝ} {a b : ℝ} {x : α}
 
-/-- If `g` is antitone along the orbit of `x`, it is at most `g x` along the orbit at every time
-`s ≥ 0`. -/
+/-- If {lean}`g` is antitone along the orbit of {lean}`x`, it is at most {lean}`g x` along the orbit
+at every time $`s \ge 0`. -/
 theorem apply_le_of_nonneg (hanti : Antitone fun t ↦ g (ϕ t x)) {s : ℝ} (hs : 0 ≤ s) :
     g (ϕ s x) ≤ g x :=
   (hanti hs).trans_eq (by simp only [map_zero_apply])
 
-/-- An orbit starting in the band `g⁻¹[a, b]`, along which `g` is antitone, lies in the band
-during `[0, t]` as long as it is at least `a` at time `t`. -/
+/-- An orbit starting in the band $`g^{-1}[a, b]`, along which {lean}`g` is antitone, lies in the
+band during $`[0, t]` as long as it is at least {lean}`a` at time {lean}`t`. -/
 theorem apply_mem_preimage_Icc (hanti : Antitone fun t ↦ g (ϕ t x))
     (hx : x ∈ g ⁻¹' Icc a b) {s t : ℝ} (hs : s ∈ Icc 0 t) (ht : a ≤ g (ϕ t x)) :
     ϕ s x ∈ g ⁻¹' Icc a b :=
   ⟨ht.trans (hanti hs.2), (apply_le_of_nonneg hanti hs.1).trans hx.2⟩
 
-/-- An orbit strictly above `a` at time `0` is strictly above `a` at some positive time. -/
+/-- An orbit strictly above {lean}`a` at time $`0` is strictly above {lean}`a` at some positive
+time. -/
 theorem exists_pos_lt_apply (hg : Continuous g) (h : a < g x) : ∃ δ > 0, a < g (ϕ δ x) := by
   have hc : Continuous fun t ↦ g (ϕ t x) := hg.comp (ϕ.continuous_eval_const x)
   have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), a < g (ϕ t x) :=
@@ -89,8 +94,8 @@ theorem exists_pos_lt_apply (hg : Continuous g) (h : a < g x) : ∃ δ > 0, a < 
   obtain ⟨δ, hδ, hδ'⟩ := (hev.and self_mem_nhdsWithin).exists
   exact ⟨δ, hδ', hδ⟩
 
-/-- **The orbits that never exit.** A point of the band `g⁻¹[a, b]` along whose orbit `g` is
-antitone never leaves the band exactly when its orbit stays above `a` forever. -/
+/-- *The orbits that never exit.* A point of the band $`g^{-1}[a, b]` along whose orbit {lean}`g` is
+antitone never leaves the band exactly when its orbit stays above {lean}`a` forever. -/
 theorem exitTime_preimage_Icc_eq_top_iff (hanti : Antitone fun t ↦ g (ϕ t x))
     (hx : x ∈ g ⁻¹' Icc a b) :
     ϕ.exitTime (g ⁻¹' Icc a b) x = ∞ ↔ ∀ t, 0 ≤ t → a ≤ g (ϕ t x) := by
@@ -98,9 +103,10 @@ theorem exitTime_preimage_Icc_eq_top_iff (hanti : Antitone fun t ↦ g (ϕ t x))
   exact ⟨fun h t ht ↦ (h t ht).1,
     fun h t ht ↦ apply_mem_preimage_Icc hanti hx ⟨ht, le_rfl⟩ (h t ht)⟩
 
-/-- **No arrival at the lower level before the exit.** If the orbits through the level `g⁻¹(a)`
-strictly decrease below it, the orbit of a point is not on `g⁻¹(a)` at a time `s ≥ 0` before its
-exit time from the band `g⁻¹[a, b]`: it would be below `a`, outside the band, right after `s`. -/
+/-- *No arrival at the lower level before the exit.* If the orbits through the level $`g^{-1}(a)`
+strictly decrease below it, the orbit of a point is not on $`g^{-1}(a)` at a time $`s \ge 0` before
+its exit time from the band $`g^{-1}[a, b]`: it would be below {lean}`a`, outside the band, right
+after {lean}`s`. -/
 theorem apply_ne_of_ofReal_lt_exitTime (ha : ∀ y, g y = a → ∀ t, 0 < t → g (ϕ t y) < a)
     {s : ℝ} (hs : 0 ≤ s) (hlt : ENNReal.ofReal s < ϕ.exitTime (g ⁻¹' Icc a b) x) :
     g (ϕ s x) ≠ a := fun h ↦ by
@@ -117,9 +123,9 @@ variable (hg : Continuous g) (hanti : ∀ y, Antitone fun t ↦ g (ϕ t y))
   (ha : ∀ y, g y = a → ∀ t, 0 < t → g (ϕ t y) < a)
 include hg hanti ha
 
-/-- **Exits are through the lower level.** If the orbits through the level `g⁻¹(a)` strictly
-decrease below it, a point of the band `g⁻¹[a, b]` leaves the band at once exactly when it lies on
-the lower level `g⁻¹(a)`. -/
+/-- *Exits are through the lower level.* If the orbits through the level $`g^{-1}(a)` strictly
+decrease below it, a point of the band $`g^{-1}[a, b]` leaves the band at once exactly when it lies
+on the lower level $`g^{-1}(a)`. -/
 theorem exitTime_preimage_Icc_eq_zero_iff (hx : x ∈ g ⁻¹' Icc a b) :
     ϕ.exitTime (g ⁻¹' Icc a b) x = 0 ↔ g x = a := by
   refine ⟨fun h ↦ ?_, fun h ↦ exitTime_eq_zero_of_eventually_notMem <|
@@ -132,9 +138,9 @@ theorem exitTime_preimage_Icc_eq_zero_iff (hx : x ∈ g ⁻¹' Icc a b) :
   rw [h, nonpos_iff_eq_zero, ENNReal.ofReal_eq_zero] at this
   exact this.not_gt hδ
 
-/-- **The exit time is the time of arrival at the lower level.** For a point of the band
-`g⁻¹[a, b]` and a time `t ≥ 0`, the exit time from the band is `t` exactly when the orbit is on the
-lower level `g⁻¹(a)` at time `t`. -/
+/-- *The exit time is the time of arrival at the lower level.* For a point of the band
+$`g^{-1}[a, b]` and a time $`t \ge 0`, the exit time from the band is {lean}`t` exactly when the
+orbit is on the lower level $`g^{-1}(a)` at time {lean}`t`. -/
 theorem exitTime_preimage_Icc_eq_ofReal_iff (hx : x ∈ g ⁻¹' Icc a b) {t : ℝ} (ht : 0 ≤ t) :
     ϕ.exitTime (g ⁻¹' Icc a b) x = ENNReal.ofReal t ↔ g (ϕ t x) = a := by
   have hP : IsClosed (g ⁻¹' Icc a b) := isClosed_Icc.preimage hg
@@ -149,17 +155,17 @@ theorem exitTime_preimage_Icc_eq_ofReal_iff (hx : x ∈ g ⁻¹' Icc a b) {t : �
   · by_contra! hlt
     exact apply_ne_of_ofReal_lt_exitTime ha ht hlt h
 
-/-- **The exit is on the lower level.** At a finite exit time from the band `g⁻¹[a, b]`, the orbit
-of a point of the band lies on the lower level `g⁻¹(a)`. -/
+/-- *The exit is on the lower level.* At a finite exit time from the band $`g^{-1}[a, b]`, the orbit
+of a point of the band lies on the lower level $`g^{-1}(a)`. -/
 theorem apply_exitTime_preimage_Icc (hx : x ∈ g ⁻¹' Icc a b)
     (h : ϕ.exitTime (g ⁻¹' Icc a b) x ≠ ∞) :
     g (ϕ (ϕ.exitTime (g ⁻¹' Icc a b) x).toReal x) = a :=
   (exitTime_preimage_Icc_eq_ofReal_iff hg hanti ha hx ENNReal.toReal_nonneg).1
     (ENNReal.ofReal_toReal h).symm
 
-/-- **The stopped flow ends on the lower level.** At time `t`, the flow stopped at the exit from
-the band `g⁻¹[a, b]` sends the points of the band leaving it by time `t` to the lower level
-`g⁻¹(a)`. -/
+/-- *The stopped flow ends on the lower level.* At time {lean}`t`, the flow stopped at the exit from
+the band $`g^{-1}[a, b]` sends the points of the band leaving it by time {lean}`t` to the lower
+level $`g^{-1}(a)`. -/
 theorem mapsTo_stopAtExit_preimage_Icc (t : ℝ≥0) :
     MapsTo (ϕ.stopAtExit (g ⁻¹' Icc a b) t)
       {x ∈ g ⁻¹' Icc a b | ϕ.exitTime (g ⁻¹' Icc a b) x ≤ t} (g ⁻¹' {a}) := fun _ hx ↦ by
@@ -175,9 +181,9 @@ variable (hg : Continuous g) (hanti : ∀ y, Antitone fun t ↦ g (ϕ t y))
   (hb : ∀ y, g y = b → ∀ t, 0 < t → g (ϕ t y) < b)
 include hanti ha hb
 
-/-- **Trajectories cross the open band.** If the orbits through both levels `g⁻¹(a)` and `g⁻¹(b)`
-strictly decrease, the orbit of a point of the band `g⁻¹[a, b]` lies in the open band `g⁻¹(a, b)`
-at every positive time before its exit time. -/
+/-- *Trajectories cross the open band.* If the orbits through both levels $`g^{-1}(a)` and
+$`g^{-1}(b)` strictly decrease, the orbit of a point of the band $`g^{-1}[a, b]` lies in the open
+band $`g^{-1}(a, b)` at every positive time before its exit time. -/
 theorem apply_mem_preimage_Ioo_of_lt_exitTime (hx : x ∈ g ⁻¹' Icc a b) {s : ℝ} (hs : 0 < s)
     (hlt : ENNReal.ofReal s < ϕ.exitTime (g ⁻¹' Icc a b) x) : ϕ s x ∈ g ⁻¹' Ioo a b := by
   refine ⟨lt_of_le_of_ne (apply_mem_of_lt_exitTime hs.le hlt).1
@@ -188,9 +194,9 @@ theorem apply_mem_preimage_Ioo_of_lt_exitTime (hx : x ∈ g ⁻¹' Icc a b) {s :
 
 include hg
 
-/-- **Continuity of the exit time from a band.** If `g` is continuous and antitone along orbits,
-and the orbits through both levels `g⁻¹(a)` and `g⁻¹(b)` strictly decrease, the exit time from the
-band `g⁻¹[a, b]` is continuous on the band as a map to `[0, ∞]`. -/
+/-- *Continuity of the exit time from a band.* If {lean}`g` is continuous and antitone along orbits,
+and the orbits through both levels $`g^{-1}(a)` and $`g^{-1}(b)` strictly decrease, the exit time
+from the band $`g^{-1}[a, b]` is continuous on the band as a map to $`[0, \infty]`. -/
 theorem continuousOn_exitTime_preimage_Icc :
     ContinuousOn (ϕ.exitTime (g ⁻¹' Icc a b)) (g ⁻¹' Icc a b) := by
   refine continuousOn_exitTime (isClosed_Icc.preimage hg) (fun x hx h0 ↦ ?_)
@@ -206,10 +212,10 @@ theorem continuousOn_exitTime_preimage_Icc :
     with y hy hyP s hs
   exact apply_mem_preimage_Icc (hanti y) hyP hs hy.le
 
-/-- **The stopped flow is a deformation of the band relative to its lower level.** If `g` is
-continuous and antitone along orbits, and the orbits through both levels `g⁻¹(a)` and `g⁻¹(b)`
-strictly decrease, the flow stopped at the exit from the band `g⁻¹[a, b]` is homotopic to the
-identity of the band relative to the lower level `g⁻¹(a)`. -/
+/-- *The stopped flow is a deformation of the band relative to its lower level.* If {lean}`g` is
+continuous and antitone along orbits, and the orbits through both levels $`g^{-1}(a)` and
+$`g^{-1}(b)` strictly decrease, the flow stopped at the exit from the band $`g^{-1}[a, b]` is
+homotopic to the identity of the band relative to the lower level $`g^{-1}(a)`. -/
 theorem homotopicRel_stopAtExitMap_preimage_Icc (t : ℝ≥0) :
     (ContinuousMap.id (g ⁻¹' Icc a b)).HomotopicRel
       (ϕ.stopAtExitMap (isClosed_Icc.preimage hg)

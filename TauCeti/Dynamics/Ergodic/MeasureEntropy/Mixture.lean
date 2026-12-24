@@ -10,37 +10,43 @@ public import TauCeti.InformationTheory.PartitionEntropy.Mixture
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.FinitePartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy of mixtures of invariant probabilities
 
-For probability measures `μ`, `ν` and `a ∈ [0, 1]` (in `ℝ≥0∞`), write `m = a • μ + (1 - a) • ν`
-for their mixture. For a measurable countable label `ξ`, the entropy `H_m(ξ)` lies between
-`a H_μ(ξ) + (1 - a) H_ν(ξ)` and that value plus the bounded error
-`binEntropy a = negMulLog a + negMulLog (1 - a)`
-(`TauCeti.mul_add_mul_le_countablePartitionEntropy_smul_add_smul` and
-`TauCeti.countablePartitionEntropy_smul_add_smul_le`). Applied to itineraries and divided by `n`,
-the error disappears, so entropy rates are affine in the measure:
-`h_m(T, ξ) = a h_μ(T, ξ) + (1 - a) h_ν(T, ξ)` when `T` preserves `μ` and `ν`. Taking suprema
-gives `h_m(T) ≤ a h_μ(T) + (1 - a) h_ν(T)`.
+For probability measures $`\mu`, $`\nu` and $`a \in [0, 1]` (in $`\mathbb{R}\ge0\infty`), write
+$`m = a \cdot \mu + (1 - a) \cdot \nu` for their mixture. For a measurable countable label $`\xi`,
+the entropy $`H_m(\xi)` lies between $`a H_{\mu}(\xi) + (1 - a) H_{\nu}(\xi)` and that value plus
+the bounded error
+$`\operatorname{binEntropy}(a) = \operatorname{negMulLog}(a) + \operatorname{negMulLog}(1 - a)`
+({name}`TauCeti.mul_add_mul_le_countablePartitionEntropy_smul_add_smul` and
+{name}`TauCeti.countablePartitionEntropy_smul_add_smul_le`). Applied to itineraries and divided by
+$`n`, the error disappears, so entropy rates are affine in the measure:
+$`h_m(T, \xi) = a h_{\mu}(T, \xi) + (1 - a) h_{\nu}(T, \xi)` when $`T` preserves $`\mu` and $`\nu`.
+Taking suprema gives $`h_m(T) \le a h_{\mu}(T) + (1 - a) h_{\nu}(T)`.
 
-The reverse inequality needs a single label that is good for `μ` and for `ν` at once. By the
-finite-partition formula (`TauCeti.measureEntropy_eq_iSup_fin`) it suffices to compare finite
-labels `ξ` and `η`: their join `x ↦ (ξ x, η x)` refines both, so
-`a h_μ(T, ξ) + (1 - a) h_ν(T, η) ≤ a h_μ(T, ξ ∨ η) + (1 - a) h_ν(T, ξ ∨ η) = h_m(T, ξ ∨ η)`.
+The reverse inequality needs a single label that is good for $`\mu` and for $`\nu` at once. By the
+finite-partition formula ({name}`TauCeti.measureEntropy_eq_iSup_fin`) it suffices to compare finite
+labels $`\xi` and $`\eta`: their join $`x \mapsto (\xi x, \eta x)` refines both, so
+$`a h_{\mu}(T, \xi) + (1 - a) h_{\nu}(T, \eta) \le a h_{\mu}(T, \xi \lor \eta) + (1 - a) h_{\nu}(T, \xi \lor \eta) = h_m(T, \xi \lor \eta)`.
 Together, the Kolmogorov–Sinai entropy is affine on invariant probabilities.
 
 ## Main results
 
-* `TauCeti.partitionEntropyRate_smul_add_smul`:
-  `h_m(T, ξ) = a h_μ(T, ξ) + (1 - a) h_ν(T, ξ)`.
-* `TauCeti.measureEntropy_smul_add_smul_le`: `h_m(T) ≤ a h_μ(T) + (1 - a) h_ν(T)`.
-* `TauCeti.le_measureEntropy_smul_add_smul`: `a h_μ(T) + (1 - a) h_ν(T) ≤ h_m(T)`.
-* `TauCeti.measureEntropy_smul_add_smul`: `h_m(T) = a h_μ(T) + (1 - a) h_ν(T)`.
+* {forward}`TauCeti.partitionEntropyRate_smul_add_smul`:
+  $`h_m(T, \xi) = a h_{\mu}(T, \xi) + (1 - a) h_{\nu}(T, \xi)`.
+* {forward}`TauCeti.measureEntropy_smul_add_smul_le`:
+  $`h_m(T) \le a h_{\mu}(T) + (1 - a) h_{\nu}(T)`.
+* {forward}`TauCeti.le_measureEntropy_smul_add_smul`:
+  $`a h_{\mu}(T) + (1 - a) h_{\nu}(T) \le h_m(T)`.
+* {forward}`TauCeti.measureEntropy_smul_add_smul`: $`h_m(T) = a h_{\mu}(T) + (1 - a) h_{\nu}(T)`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Problem 4.6, p. 130.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Problem 4.6, p. 130.
 -/
 
 public section
@@ -54,9 +60,9 @@ variable {X ι : Type*} {mX : MeasurableSpace X} {μ ν : Measure X} {a : ℝ≥
   [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
   [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι] {T : X → X}
 
-/-- **Affinity of entropy rates.** For a map preserving the probability measures `μ` and `ν` and
-a measurable countable label `ξ`, the entropy rate under the mixture `a • μ + (1 - a) • ν` is
-`a h_μ(T, ξ) + (1 - a) h_ν(T, ξ)`. -/
+/-- *Affinity of entropy rates.* For a map preserving the probability measures {lean}`μ` and
+{lean}`ν` and a measurable countable label {lean}`ξ`, the entropy rate under the mixture
+$`a \cdot \mu + (1 - a) \cdot \nu` is $`a h_{\mu}(T, \xi) + (1 - a) h_{\nu}(T, \xi)`. -/
 theorem partitionEntropyRate_smul_add_smul (ha : a ≤ 1) (hμ : MeasurePreserving T μ μ)
     (hν : MeasurePreserving T ν ν) {ξ : X → ι} (hξ : Measurable ξ) :
     partitionEntropyRate (a • μ + (1 - a) • ν) T ξ =
@@ -90,8 +96,8 @@ theorem partitionEntropyRate_smul_add_smul (ha : a ≤ 1) (hμ : MeasurePreservi
       (countablePartitionEntropy_smul_add_smul_le ha (hb n)) _).trans_eq ?_
     rw [ENNReal.add_div, hsplit, div_eq_mul_inv]
 
-/-- **Upper bound for mixtures.** For a map preserving the probability measures `μ` and `ν`,
-`h_{a μ + (1 - a) ν}(T) ≤ a h_μ(T) + (1 - a) h_ν(T)`. -/
+/-- *Upper bound for mixtures.* For a map preserving the probability measures {lean}`μ` and
+{lean}`ν`, $`h_{a \mu + (1 - a) \nu}(T) \le a h_{\mu}(T) + (1 - a) h_{\nu}(T)`. -/
 theorem measureEntropy_smul_add_smul_le (ha : a ≤ 1) (hμ : MeasurePreserving T μ μ)
     (hν : MeasurePreserving T ν ν) :
     measureEntropy (a • μ + (1 - a) • ν) T ≤
@@ -119,8 +125,8 @@ private theorem measureEntropy_eq_iSup_sigma (hT : MeasurePreserving T μ μ) :
   rw [measureEntropy_eq_iSup_fin hT, iSup_sigma]
   simp only [iSup_subtype]
 
-/-- **Lower bound for mixtures.** For a map preserving the probability measures `μ` and `ν`,
-`a h_μ(T) + (1 - a) h_ν(T) ≤ h_{a μ + (1 - a) ν}(T)`. -/
+/-- *Lower bound for mixtures.* For a map preserving the probability measures {lean}`μ` and
+{lean}`ν`, $`a h_{\mu}(T) + (1 - a) h_{\nu}(T) \le h_{a \mu + (1 - a) \nu}(T)`. -/
 theorem le_measureEntropy_smul_add_smul (ha : a ≤ 1) (hμ : MeasurePreserving T μ μ)
     (hν : MeasurePreserving T ν ν) :
     a * measureEntropy μ T + (1 - a) * measureEntropy ν T ≤
@@ -142,8 +148,9 @@ theorem le_measureEntropy_smul_add_smul (ha : a ≤ 1) (hμ : MeasurePreserving 
     _ ≤ measureEntropy (a • μ + (1 - a) • ν) T :=
         partitionEntropyRate_le_measureEntropy_of_finite T hζ
 
-/-- **Affinity of the Kolmogorov–Sinai entropy.** For a map preserving the probability measures
-`μ` and `ν` and `a ∈ [0, 1]`, `h_{a μ + (1 - a) ν}(T) = a h_μ(T) + (1 - a) h_ν(T)`. -/
+/-- *Affinity of the Kolmogorov–Sinai entropy.* For a map preserving the probability measures
+{lean}`μ` and {lean}`ν` and $`a \in [0, 1]`,
+$`h_{a \mu + (1 - a) \nu}(T) = a h_{\mu}(T) + (1 - a) h_{\nu}(T)`. -/
 theorem measureEntropy_smul_add_smul (ha : a ≤ 1) (hμ : MeasurePreserving T μ μ)
     (hν : MeasurePreserving T ν ν) :
     measureEntropy (a • μ + (1 - a) • ν) T =

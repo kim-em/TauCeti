@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.Action.Factor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodic actions along equivariant maps
 
-Let a group act on two measurable spaces `α` and `β`, and let `f : α → β` be equivariant. Then
-ergodicity passes to factors: if the action on `(α, μ)` is ergodic, so is the action on
-`(β, μ.map f)` (`ErgodicSMul.map`, a special case of `TauCeti.IsFactorMapSMul.ergodicSMul`).
-When `f` is a measurable embedding the converse holds as well: the pushforward is invariant,
-respectively ergodic, exactly when `μ` is
-(`MeasurableEmbedding.smulInvariantMeasure_map_iff`, `MeasurableEmbedding.ergodicSMul_map_iff`).
-This lets ergodicity of a law be checked on whichever of two equivariantly embedded carriers is
-more convenient, for instance a structure and its coordinate array.
+Let a group act on two measurable spaces $`\alpha` and $`\beta`, and let $`f : \alpha \to \beta` be
+equivariant. Then ergodicity passes to factors: if the action on $`(\alpha, \mu)` is ergodic, so is
+the action on $`(\beta, f_* \mu)` ({forward}`ErgodicSMul.map`, a special case of
+{name}`TauCeti.IsFactorMapSMul.ergodicSMul`). When $`f` is a measurable embedding the converse holds
+as well: the pushforward is invariant, respectively ergodic, exactly when $`\mu` is
+({forward}`MeasurableEmbedding.smulInvariantMeasure_map_iff`,
+{forward}`MeasurableEmbedding.ergodicSMul_map_iff`). This lets ergodicity of a law be checked on
+whichever of two equivariantly embedded carriers is more convenient, for instance a structure and
+its coordinate array.
 
 ## Main results
 
-* `ErgodicSMul.map` — the pushforward of an ergodic measure along a measurable equivariant map is
-  ergodic;
-* `MeasurableEmbedding.smulInvariantMeasure_map_iff` — along an equivariant measurable embedding,
-  the pushforward is invariant exactly when the measure is (additive version
-  `MeasurableEmbedding.vaddInvariantMeasure_map_iff`);
-* `MeasurableEmbedding.ergodicSMul_map_iff` — along an equivariant measurable embedding, the
-  pushforward is ergodic exactly when the measure is.
+* {forward}`ErgodicSMul.map` — the pushforward of an ergodic measure along a measurable equivariant
+  map is ergodic;
+* {forward}`MeasurableEmbedding.smulInvariantMeasure_map_iff` — along an equivariant measurable
+  embedding, the pushforward is invariant exactly when the measure is (additive version
+  {forward}`MeasurableEmbedding.vaddInvariantMeasure_map_iff`);
+* {forward}`MeasurableEmbedding.ergodicSMul_map_iff` — along an equivariant measurable embedding,
+  the pushforward is ergodic exactly when the measure is.
 -/
 
 public section
@@ -38,7 +42,7 @@ variable {G α β : Type*} [SMul G α] [SMul G β] [MeasurableSpace α] [Measura
   {μ : Measure α} {f : α → β}
 
 omit [MeasurableSpace α] [MeasurableSpace β] in
-/-- Along an equivariant map, taking the preimage under `f` commutes with taking the preimage
+/-- Along an equivariant map, taking the preimage under {lean}`f` commutes with taking the preimage
 under the action. -/
 @[to_additive]
 private theorem preimage_smul_preimage (hfg : ∀ (g : G) x, f (g • x) = g • f x) (g : G)
@@ -46,7 +50,7 @@ private theorem preimage_smul_preimage (hfg : ∀ (g : G) x, f (g • x) = g •
   ext x
   simp [hfg]
 
-/-- **Ergodicity passes to factors**: the pushforward of an ergodic measure along a measurable
+/-- *Ergodicity passes to factors*: the pushforward of an ergodic measure along a measurable
 equivariant map is ergodic. -/
 theorem ErgodicSMul.map [MeasurableConstSMul G β] [ErgodicSMul G α μ] (hf : Measurable f)
     (hfg : ∀ (g : G) x, f (g • x) = g • f x) : ErgodicSMul G β (μ.map f) :=
@@ -54,9 +58,9 @@ theorem ErgodicSMul.map [MeasurableConstSMul G β] [ErgodicSMul G α μ] (hf : M
 
 namespace MeasurableEmbedding
 
-/-- **Invariance along an equivariant embedding**: the pushforward of a measure along an
+/-- *Invariance along an equivariant embedding*: the pushforward of a measure along an
 equivariant measurable embedding is invariant exactly when the measure is. -/
-@[to_additive /-- **Invariance along an equivariant embedding**: the pushforward of a measure
+@[to_additive /-- *Invariance along an equivariant embedding*: the pushforward of a measure
 along an equivariant measurable embedding is invariant under an additive action exactly when the
 measure is. -/]
 theorem smulInvariantMeasure_map_iff (hf : MeasurableEmbedding f)
@@ -69,7 +73,7 @@ theorem smulInvariantMeasure_map_iff (hf : MeasurableEmbedding f)
   · rw [hf.map_apply, hf.map_apply, ← preimage_smul_preimage hfg,
       h.measure_preimage_smul g (hf.measurable hs)]
 
-/-- **Ergodicity along an equivariant embedding**: the pushforward of a measure along an
+/-- *Ergodicity along an equivariant embedding*: the pushforward of a measure along an
 equivariant measurable embedding is ergodic exactly when the measure is. -/
 theorem ergodicSMul_map_iff (hf : MeasurableEmbedding f)
     (hfg : ∀ (g : G) x, f (g • x) = g • f x) :

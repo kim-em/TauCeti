@@ -11,34 +11,41 @@ public import TauCeti.Dynamics.Ergodic.Action.Koopman
 import TauCeti.Analysis.Semigroups.Group.MeanErgodic
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Group.ErgodicExtreme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodicity and the Koopman group of a flow
 
-Let `ℝ` act jointly measurably on `X`, preserving a finite measure `μ`, and let `U_t` be the
-Koopman group on complex `L²(μ)`, `U_t f = f ∘ (t +ᵥ ·)` (`TauCeti.koopmanGroup`).
+Let $`\mathbb{R}` act jointly measurably on $`X`, preserving a finite measure $`\mu`, and let $`U_t`
+be the Koopman group on complex $`L^2(\mu)`, $`U_t f = f \circ (t +_v \cdot)`
+({name}`TauCeti.koopmanGroup`).
 
-The action is ergodic exactly when the only vectors of `L²(μ)` fixed by the Koopman group are the
-almost everywhere constant functions (`TauCeti.ergodicVAdd_iff_forall_koopmanGroup_eq`): a fixed
-vector of an ergodic action is almost invariant, hence constant, and conversely the indicator of an
-almost invariant set is a fixed vector.
+The action is ergodic exactly when the only vectors of $`L^2(\mu)` fixed by the Koopman group are
+the almost everywhere constant functions
+({forward}`TauCeti.ergodicVAdd_iff_forall_koopmanGroup_eq`): a fixed vector of an ergodic action is
+almost invariant, hence constant, and conversely the indicator of an almost invariant set is a fixed
+vector.
 
 For an ergodic action preserving a probability measure, the projection onto the fixed vectors is
-therefore `f ↦ (∫ f) 1`, and the continuous-time mean ergodic theorem
-(`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_inner`) gives the limit of
-the averaged correlations: `T⁻¹ ∫₀ᵀ ⟪g, U_t f⟫ dt → (∫ f) conj (∫ g)`
-(`TauCeti.tendsto_average_inner_koopmanGroup_of_ergodicVAdd`).
+therefore $`f \mapsto (\int f) 1`, and the continuous-time mean ergodic theorem
+({name}`TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_inner`) gives the limit
+of the averaged correlations:
+$`T^{-1} \int_0^T \langle g, U_t f \rangle \, dt \to (\int f) \overline{\int g}`
+({forward}`TauCeti.tendsto_average_inner_koopmanGroup_of_ergodicVAdd`).
 
 ## Main results
 
-* `TauCeti.exists_ae_eq_const_of_koopmanGroup_eq`: Koopman-fixed vectors of an ergodic action are
-  almost everywhere constant;
-* `TauCeti.ergodicVAdd_of_forall_koopmanGroup_eq`, `TauCeti.ergodicVAdd_iff_forall_koopmanGroup_eq`:
-  the converse, and the characterisation of ergodicity by Koopman-fixed vectors;
-* `TauCeti.tendsto_average_inner_koopmanGroup_of_sub_const_mem_orthogonal`: averaged correlations
-  of `f` whose projection onto the fixed vectors is the constant `∫ f`;
-* `TauCeti.tendsto_average_inner_koopmanGroup_of_ergodicVAdd`: averaged correlations of an ergodic
-  action.
+* {forward}`TauCeti.exists_ae_eq_const_of_koopmanGroup_eq`: Koopman-fixed vectors of an ergodic
+  action are almost everywhere constant;
+* {forward}`TauCeti.ergodicVAdd_of_forall_koopmanGroup_eq`,
+  {forward}`TauCeti.ergodicVAdd_iff_forall_koopmanGroup_eq`: the converse, and the characterisation
+  of ergodicity by Koopman-fixed vectors;
+* {forward}`TauCeti.tendsto_average_inner_koopmanGroup_of_sub_const_mem_orthogonal`: averaged
+  correlations of $`f` whose projection onto the fixed vectors is the constant $`\int f`;
+* {forward}`TauCeti.tendsto_average_inner_koopmanGroup_of_ergodicVAdd`: averaged correlations of an
+  ergodic action.
 -/
 
 public section
@@ -53,9 +60,9 @@ namespace TauCeti
 variable {X : Type*} [MeasurableSpace X] [AddAction ℝ X] [MeasurableVAdd₂ ℝ X]
   {μ : Measure X} [SFinite μ]
 
-/-- **Koopman-fixed vectors of an ergodic action are constant.** For an ergodic jointly
-measurable action of `ℝ` preserving `μ`, a vector of complex `L²(μ)` fixed by the Koopman group is
-almost everywhere constant. -/
+/-- *Koopman-fixed vectors of an ergodic action are constant.* For an ergodic jointly measurable
+action of $`\mathbb{R}` preserving {lean}`μ`, a vector of complex $`L^2(\mu)` fixed by the Koopman
+group is almost everywhere constant. -/
 theorem exists_ae_eq_const_of_koopmanGroup_eq [ErgodicVAdd ℝ X μ] (u : Lp ℂ 2 μ)
     (hu : ∀ t : ℝ, koopmanGroup μ ℂ 2 ENNReal.ofNat_ne_top t u = u) :
     ∃ c : ℂ, u =ᵐ[μ] Function.const X c := by
@@ -65,9 +72,9 @@ theorem exists_ae_eq_const_of_koopmanGroup_eq [ErgodicVAdd ℝ X μ] (u : Lp ℂ
   rw [← koopmanGroup_apply μ ℂ 2 ENNReal.ofNat_ne_top, hu t] at h
   exact h.symm
 
-/-- **Ergodicity from Koopman-fixed vectors.** A jointly measurable action of `ℝ` preserving a
-finite measure `μ` is ergodic if every vector of complex `L²(μ)` fixed by the Koopman group is
-almost everywhere constant. -/
+/-- *Ergodicity from Koopman-fixed vectors.* A jointly measurable action of $`\mathbb{R}` preserving
+a finite measure {lean}`μ` is ergodic if every vector of complex $`L^2(\mu)` fixed by the Koopman
+group is almost everywhere constant. -/
 theorem ergodicVAdd_of_forall_koopmanGroup_eq [VAddInvariantMeasure ℝ X μ] [IsFiniteMeasure μ]
     (h : ∀ u : Lp ℂ 2 μ, (∀ t : ℝ, koopmanGroup μ ℂ 2 ENNReal.ofNat_ne_top t u = u) →
       ∃ c : ℂ, u =ᵐ[μ] Function.const X c) :
@@ -88,20 +95,21 @@ theorem ergodicVAdd_of_forall_koopmanGroup_eq [VAddInvariantMeasure ℝ X μ] [I
     exact EventuallyEmptyOrUniv.of_indicator_const
       (eventuallyConst_iff_exists_eventuallyEq.2 ⟨c, hcoe.symm.trans hc⟩) one_ne_zero
 
-/-- **Ergodicity and Koopman-fixed vectors.** A jointly measurable action of `ℝ` preserving a
-finite measure `μ` is ergodic exactly when every vector of complex `L²(μ)` fixed by the Koopman
-group is almost everywhere constant. -/
+/-- *Ergodicity and Koopman-fixed vectors.* A jointly measurable action of $`\mathbb{R}` preserving
+a finite measure {lean}`μ` is ergodic exactly when every vector of complex $`L^2(\mu)` fixed by the
+Koopman group is almost everywhere constant. -/
 theorem ergodicVAdd_iff_forall_koopmanGroup_eq [VAddInvariantMeasure ℝ X μ] [IsFiniteMeasure μ] :
     ErgodicVAdd ℝ X μ ↔ ∀ u : Lp ℂ 2 μ,
       (∀ t : ℝ, koopmanGroup μ ℂ 2 ENNReal.ofNat_ne_top t u = u) →
         ∃ c : ℂ, u =ᵐ[μ] Function.const X c :=
   ⟨fun _ => exists_ae_eq_const_of_koopmanGroup_eq, ergodicVAdd_of_forall_koopmanGroup_eq⟩
 
-/-- **Averaged correlations of a vector orthogonal to the fixed vectors up to its mean.** For a
-jointly measurable action of `ℝ` preserving a finite measure `μ`, if `f - ∫ f` is orthogonal to
-the Koopman-fixed vectors of complex `L²(μ)`, so that the projection of `f` onto them is the
-constant `∫ f`, then for every `g` the averages `T⁻¹ ∫₀ᵀ ⟪g, U_t f⟫ dt` of the Koopman
-correlations tend to `(∫ f) conj (∫ g)`. -/
+/-- *Averaged correlations of a vector orthogonal to the fixed vectors up to its mean.* For a
+jointly measurable action of $`\mathbb{R}` preserving a finite measure {lean}`μ`, if $`f - \int f`
+is orthogonal to the Koopman-fixed vectors of complex $`L^2(\mu)`, so that the projection of
+{lean}`f` onto them is the constant $`\int f`, then for every {lean}`g` the averages
+$`T^{-1} \int_0^T \langle g, U_t f \rangle \, dt` of the Koopman correlations tend to
+$`(\int f) \overline{\int g}`. -/
 theorem tendsto_average_inner_koopmanGroup_of_sub_const_mem_orthogonal
     [VAddInvariantMeasure ℝ X μ] [IsFiniteMeasure μ] {f : Lp ℂ 2 μ}
     (hf : f - Lp.const 2 μ (∫ x, f x ∂μ) ∈
@@ -121,9 +129,10 @@ theorem tendsto_average_inner_koopmanGroup_of_sub_const_mem_orthogonal
   rw [Submodule.eq_starProjection_of_mem_orthogonal hconst hf, L2.inner_const_right,
     RCLike.inner_apply, mul_comm]
 
-/-- **Averaged correlations of an ergodic action.** For an ergodic jointly measurable action of
-`ℝ` preserving a probability measure `μ`, and `f g` in complex `L²(μ)`, the averages
-`T⁻¹ ∫₀ᵀ ⟪g, U_t f⟫ dt` of the Koopman correlations tend to `(∫ f) conj (∫ g)`. -/
+/-- *Averaged correlations of an ergodic action.* For an ergodic jointly measurable action of
+$`\mathbb{R}` preserving a probability measure {lean}`μ`, and $`f, g` in complex $`L^2(\mu)`, the
+averages $`T^{-1} \int_0^T \langle g, U_t f \rangle \, dt` of the Koopman correlations tend to
+$`(\int f) \overline{\int g}`. -/
 theorem tendsto_average_inner_koopmanGroup_of_ergodicVAdd [IsProbabilityMeasure μ]
     [ErgodicVAdd ℝ X μ] (f g : Lp ℂ 2 μ) :
     Tendsto (fun T : ℝ => (T⁻¹ : ℂ) * ∫ t in (0 : ℝ)..T,

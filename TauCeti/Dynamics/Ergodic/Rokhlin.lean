@@ -8,61 +8,66 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import TauCeti.Dynamics.Ergodic.InducedMap.Kac
 public import TauCeti.Logic.Function.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rokhlin lemma
 
-Let `T : X ≃ᵐ X` preserve a measure `μ`. A *Rokhlin tower* of height `n` with base `B` is a
-measurable set `B` whose first `n` images `B, T B, …, T^(n-1) B` are pairwise disjoint. The
-**Rokhlin lemma** (`MeasureTheory.MeasurePreserving.exists_rokhlinTower_of_aperiodic`) says that if
-`μ` is finite, `X` is countably separated (for instance standard Borel) and `T` is aperiodic, then
-for every `n ≥ 1` and `ε > 0` there is a tower of height `n` whose union misses a set of measure
-less than `ε`. No ergodicity is assumed.
+Let $`T`, a measurable equivalence from $`X` to itself, preserve a measure $`\mu`. A _Rokhlin tower_
+of height $`n` with base $`B` is a measurable set $`B` whose first $`n` images
+$`B, T B, \ldots, T^{n-1} B` are pairwise disjoint. The *Rokhlin lemma*
+({forward}`MeasureTheory.MeasurePreserving.exists_rokhlinTower_of_aperiodic`) says that if $`\mu` is
+finite, $`X` is countably separated (for instance standard Borel) and $`T` is aperiodic, then for
+every $`n \ge 1` and $`\varepsilon > 0` there is a tower of height $`n` whose union misses a set of
+measure less than $`\varepsilon`. No ergodicity is assumed.
 
-A set `A` is a *complete section* (`MeasurableEquiv.IsCompleteSection`) when its orbit saturation
-`⋃ k : ℤ, T^k A` (`MeasurableEquiv.orbitSaturation`) is conull, that is, when almost every point
-visits `A` in forward or backward time (`MeasurableEquiv.isCompleteSection_iff`). The lemma
-combines two results.
+A set $`A` is a _complete section_ ({forward}`MeasurableEquiv.IsCompleteSection`) when its orbit
+saturation $`\bigcup k : \mathbb{Z}, T^k A` ({forward}`MeasurableEquiv.orbitSaturation`) is conull,
+that is, when almost every point visits $`A` in forward or backward time
+({forward}`MeasurableEquiv.isCompleteSection_iff`). The lemma combines two results.
 
-* `MeasureTheory.MeasurePreserving.exists_rokhlinTower`: if almost every point visits `A` in
-  backward time, then for every `n ≥ 1` there is a tower of height `n` whose union misses a set of
-  measure at most `(n - 1) μ(A)`. This needs no aperiodicity and no finiteness of `μ`. For a
-  finite measure, almost every point visits a complete section in backward time, by Poincaré
-  recurrence (`MeasureTheory.MeasurePreserving.ae_exists_symm_iterate_mem`).
-* `MeasureTheory.MeasurePreserving.exists_completeSection_mul_measure_le`: an aperiodic system on
-  a countably separated space has, for every `N`, a complete section `A` with `N μ(A) ≤ μ(X)`. For
-  a finite measure this gives complete sections of arbitrarily small measure
-  (`MeasureTheory.MeasurePreserving.exists_small_completeSection`).
+* {forward}`MeasureTheory.MeasurePreserving.exists_rokhlinTower`: if almost every point visits $`A`
+  in backward time, then for every $`n \ge 1` there is a tower of height $`n` whose union misses a
+  set of measure at most $`(n - 1) \mu(A)`. This needs no aperiodicity and no finiteness of $`\mu`.
+  For a finite measure, almost every point visits a complete section in backward time, by Poincaré
+  recurrence ({forward}`MeasureTheory.MeasurePreserving.ae_exists_symm_iterate_mem`).
+* {forward}`MeasureTheory.MeasurePreserving.exists_completeSection_mul_measure_le`: an aperiodic
+  system on a countably separated space has, for every $`N`, a complete section $`A` with
+  $`N \mu(A) \le \mu(X)`. For a finite measure this gives complete sections of arbitrarily small
+  measure ({forward}`MeasureTheory.MeasurePreserving.exists_small_completeSection`).
 
 For an ergodic system almost every point visits every set of positive measure in backward time,
-which gives towers from any set of small positive measure without assumptions on `X`
-(`Ergodic.exists_rokhlinTower`).
+which gives towers from any set of small positive measure without assumptions on $`X`
+({forward}`Ergodic.exists_rokhlinTower`).
 
 ## Implementation notes
 
-The base of the tower over `A` is cut out of the Kakutani tower over `A`. A point `x` that has
-visited `A` in backward time has a *level*, the number `k` of steps since its last visit, so that
-`x ∈ disjointed (fun j ↦ T.symm^[j] ⁻¹' A) k`. The base consists of the points whose level is a
-multiple of `n` and which do not visit `A` at the times `1, …, n - 1`. Then `T^[i] '' B` consists
-of points whose level is `i` modulo `n`, so these sets are disjoint for `i < n`, and every point
-that does not visit `A` at the times `1, …, n - 1` lies in one of them.
+The base of the tower over $`A` is cut out of the Kakutani tower over $`A`. A point $`x` that has
+visited $`A` in backward time has a _level_, the number $`k` of steps since its last visit, so that
+$`x \in \operatorname{disjointed}(j \mapsto (T^{-j})^{-1}(A))(k)`. The base consists of the points
+whose level is a multiple of $`n` and which do not visit $`A` at the times $`1, \ldots, n - 1`. Then
+{forward_lean}`T^[i] '' B` consists of points whose level is $`i` modulo $`n`, so these sets are
+disjoint for $`i < n`, and every point that does not visit $`A` at the times $`1, \ldots, n - 1`
+lies in one of them.
 
-The small complete section is built without measure theory, following the marker lemma of
-Kechris and Miller. A countable separating family of
-measurable sets covers the points with `T^[j] x ≠ x` for `0 < j < N` by countably many
-measurable sets `C m` none of whose points returns to `C m` at these times. Keeping on each orbit
-the points of the first `C m` that the orbit meets gives a measurable set `A` with the same
-property that meets every such orbit (`MeasurableEquiv.exists_separated_completeSection`). Then
-`A, T⁻¹ A, …, T^(-(N-1)) A` are pairwise disjoint, so `N μ(A) ≤ μ(X)` (Mathlib's
-`MeasurePreserving.exists_mem_iterate_mem_of_measure_univ_lt_mul_measure`).
+The small complete section is built without measure theory, following the marker lemma of Kechris
+and Miller. A countable separating family of measurable sets covers the points with $`T^j x \ne x`
+for $`0 < j < N` by countably many measurable sets $`C(m)` none of whose points returns to $`C(m)`
+at these times. Keeping on each orbit the points of the first $`C(m)` that the orbit meets gives a
+measurable set $`A` with the same property that meets every such orbit
+({forward}`MeasurableEquiv.exists_separated_completeSection`). Then
+$`A, T^{-1} A, \ldots, T^{-(N-1)} A` are pairwise disjoint, so $`N \mu(A) \le \mu(X)` (Mathlib's
+{name (full := MeasureTheory.MeasurePreserving.exists_mem_iterate_mem_of_measure_univ_lt_mul_measure)}`MeasurePreserving.exists_mem_iterate_mem_of_measure_univ_lt_mul_measure`).
 
 ## References
 
-* V. A. Rokhlin, *A general measure-preserving transformation is not mixing*, Dokl. Akad. Nauk
+* V. A. Rokhlin, _A general measure-preserving transformation is not mixing_, Dokl. Akad. Nauk
   SSSR 60 (1948), 349–351.
-* P. R. Halmos, *Lectures on Ergodic Theory*, Mathematical Society of Japan (1956), Rohlin's
+* P. R. Halmos, _Lectures on Ergodic Theory_, Mathematical Society of Japan (1956), Rohlin's
   theorem.
-* A. S. Kechris and B. D. Miller, *Topics in Orbit Equivalence*, Lecture Notes in Mathematics
+* A. S. Kechris and B. D. Miller, _Topics in Orbit Equivalence_, Lecture Notes in Mathematics
   1852, Springer (2004), §6, the marker lemma (Lemma 6.7).
 -/
 
@@ -75,15 +80,16 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {T : X ≃ᵐ X} {A : Set X}
 
-/-- Membership in the `k`-th disjointed set of the backward visits to `A`: the last visit of `x`
-to `A` in backward time happened exactly `k` steps ago. -/
+/-- Membership in the {lean}`k`-th disjointed set of the backward visits to {lean}`A`: the last
+visit of {lean}`x` to {lean}`A` in backward time happened exactly {lean}`k` steps ago. -/
 private theorem mem_disjointed_symm_iterate_preimage_iff {k : ℕ} {x : X} :
     x ∈ disjointed (fun j ↦ T.symm^[j] ⁻¹' A) k ↔
       T.symm^[k] x ∈ A ∧ ∀ j < k, T.symm^[j] x ∉ A := by
   simp [disjointed_eq_inter_compl]
 
-/-- If the last backward visit of `x` to `A` was `k` steps ago and `x` does not visit `A` at the
-times `1, …, i`, then the last backward visit of `T^[i] x` to `A` was `k + i` steps ago. -/
+/-- If the last backward visit of {lean}`x` to {lean}`A` was {lean}`k` steps ago and {lean}`x` does
+not visit {lean}`A` at the times $`1, \ldots, i`, then the last backward visit of $`T^i x` to
+{lean}`A` was $`k + i` steps ago. -/
 private theorem iterate_mem_disjointed {k i : ℕ} {x : X}
     (hx : x ∈ disjointed (fun j ↦ T.symm^[j] ⁻¹' A) k)
     (hi : ∀ j, 0 < j → j ≤ i → T^[j] x ∉ A) :
@@ -98,9 +104,9 @@ private theorem iterate_mem_disjointed {k i : ℕ} {x : X}
   · rw [hl.iterate_iterate_of_ge hij]
     exact hx.2 _ (by omega)
 
-/-- If the last backward visit of `x` to `A` was `k` steps ago and `x` does not visit `A` at the
-times `1, …, n - 1`, then `T.symm^[i] x` does not visit `A` at the times `1, …, n - 1` either, for
-every `i ≤ k`. -/
+/-- If the last backward visit of {lean}`x` to {lean}`A` was {lean}`k` steps ago and {lean}`x` does
+not visit {lean}`A` at the times $`1, \ldots, n - 1`, then {lean}`T.symm^[i] x` does not visit
+{lean}`A` at the times $`1, \ldots, n - 1` either, for every $`i \le k`. -/
 private theorem symm_iterate_notMem {k n i : ℕ} {x : X}
     (hx : x ∈ disjointed (fun j ↦ T.symm^[j] ⁻¹' A) k)
     (hxn : ∀ j, 0 < j → j < n → T^[j] x ∉ A) (hik : i ≤ k) :
@@ -113,8 +119,9 @@ private theorem symm_iterate_notMem {k n i : ℕ} {x : X}
   · rw [hl.iterate_iterate_of_ge hij.le]
     exact hxn _ (by omega) (by omega)
 
-/-- The base of the Rokhlin tower of height `n` over `A`: the points whose last backward visit to
-`A` happened a multiple of `n` steps ago and which do not visit `A` at the times `1, …, n - 1`. -/
+/-- The base of the Rokhlin tower of height {lean}`n` over {lean}`A`: the points whose last backward
+visit to {lean}`A` happened a multiple of {lean}`n` steps ago and which do not visit {lean}`A` at
+the times $`1, \ldots, n - 1`. -/
 private def rokhlinBase (T : X ≃ᵐ X) (A : Set X) (n : ℕ) : Set X :=
   (⋃ q : ℕ, disjointed (fun j ↦ T.symm^[j] ⁻¹' A) (q * n)) \
     ⋃ i ∈ Finset.Ioo 0 n, T^[i] ⁻¹' A
@@ -130,8 +137,8 @@ private theorem measurableSet_rokhlinBase (hA : MeasurableSet A) (n : ℕ) :
       .disjointed (fun j ↦ T.symm.measurable.iterate j hA) _).diff <|
     .biUnion (Finset.Ioo 0 n).countable_toSet fun i _ ↦ T.measurable.iterate i hA
 
-/-- The `i`-th level `T^[i] '' rokhlinBase T A n` of the tower, `i < n`, consists of points whose
-last backward visit to `A` happened `i` steps ago modulo `n`. -/
+/-- The {lean}`i`-th level {lean}`T^[i] '' rokhlinBase T A n` of the tower, $`i < n`, consists of
+points whose last backward visit to {lean}`A` happened {lean}`i` steps ago modulo {lean}`n`. -/
 private theorem image_rokhlinBase_subset {n i : ℕ} (hi : i < n) :
     T^[i] '' rokhlinBase T A n ⊆
       ⋃ q : ℕ, disjointed (fun j ↦ T.symm^[j] ⁻¹' A) (q * n + i) := by
@@ -150,8 +157,8 @@ private theorem pairwiseDisjoint_image_rokhlinBase (n : ℕ) :
   simp only [Nat.mul_add_mod_of_lt hi, Nat.mul_add_mod_of_lt hi'] at this
   exact this
 
-/-- Every point that has visited `A` in backward time and does not visit `A` at the times
-`1, …, n - 1` lies in the Rokhlin tower of height `n ≥ 1` over `A`. -/
+/-- Every point that has visited {lean}`A` in backward time and does not visit {lean}`A` at the
+times $`1, \ldots, n - 1` lies in the Rokhlin tower of height $`n \ge 1` over {lean}`A`. -/
 private theorem mem_iUnion_image_rokhlinBase {n : ℕ} (hn : n ≠ 0) {x : X}
     (hx : ∃ k, T.symm^[k] x ∈ A) (hxn : ∀ j, 0 < j → j < n → T^[j] x ∉ A) :
     x ∈ ⋃ i < n, T^[i] '' rokhlinBase T A n := by
@@ -178,8 +185,9 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {T : X ≃ᵐ X} {A : 
 
 namespace MeasurableEquiv
 
-/-- The *orbit saturation* of `s` under `T`: the set `⋃ k : ℤ, T^(-k) s` of the points whose orbit
-meets `s`. It is also the union of the images `T^k s`, `k : ℤ`. -/
+/-- The _orbit saturation_ of {lean}`s` under {lean}`T`: the set $`\bigcup k : \mathbb{Z}, T^{-k} s`
+of the points whose orbit meets {lean}`s`. It is also the union of the images $`T^k s`,
+$`k : \mathbb{Z}`. -/
 def orbitSaturation (T : X ≃ᵐ X) (s : Set X) : Set X :=
   ⋃ k : ℤ, (T.toEquiv ^ k) ⁻¹' s
 
@@ -188,7 +196,8 @@ theorem mem_orbitSaturation_iff {s : Set X} {x : X} :
     x ∈ T.orbitSaturation s ↔ ∃ k : ℤ, (T.toEquiv ^ k) x ∈ s := by
   simp [orbitSaturation]
 
-/-- A point lies in the orbit saturation of `s` iff it visits `s` in forward or backward time. -/
+/-- A point lies in the orbit saturation of {lean}`s` iff it visits {lean}`s` in forward or backward
+time. -/
 theorem mem_orbitSaturation_iff_exists_iterate {s : Set X} {x : X} :
     x ∈ T.orbitSaturation s ↔ ∃ k : ℕ, T^[k] x ∈ s ∨ T.symm^[k] x ∈ s := by
   simp only [mem_orbitSaturation_iff]
@@ -202,8 +211,8 @@ theorem mem_orbitSaturation_iff_exists_iterate {s : Set X} {x : X} :
     · exact ⟨n, by simpa [Equiv.Perm.coe_pow] using hn⟩
     · exact ⟨-n, by simpa [zpow_neg, ← inv_pow, Equiv.Perm.coe_pow, Equiv.Perm.inv_def] using hn⟩
 
-/-- A point lies in the orbit saturation of `s` iff its forward orbit meets the forward orbit of a
-point of `s`. -/
+/-- A point lies in the orbit saturation of {lean}`s` iff its forward orbit meets the forward orbit
+of a point of {lean}`s`. -/
 private theorem mem_orbitSaturation_iff_exists_iterate_eq {s : Set X} {x : X} :
     x ∈ T.orbitSaturation s ↔ ∃ y ∈ s, ∃ a b, T^[a] x = T^[b] y := by
   have hl : LeftInverse T.symm T := T.symm_apply_apply
@@ -228,19 +237,20 @@ theorem measurableSet_orbitSaturation {s : Set X} (hs : MeasurableSet s) :
   rw [this]
   exact .iUnion fun k ↦ (T.measurable.iterate k hs).union (T.symm.measurable.iterate k hs)
 
-/-- A set `A` is a *complete section* of `T` for `μ` when its orbit saturation `⋃ k : ℤ, T^k A`
-is conull. -/
+/-- A set {lean}`A` is a _complete section_ of {lean}`T` for {lean}`μ` when its orbit saturation
+$`\bigcup k : \mathbb{Z}, T^k A` is conull. -/
 def IsCompleteSection (T : X ≃ᵐ X) (μ : Measure X) (A : Set X) : Prop :=
   ∀ᵐ x ∂μ, x ∈ T.orbitSaturation A
 
-/-- `A` is a complete section iff almost every point visits `A` in forward or backward time. -/
+/-- {lean}`A` is a complete section iff almost every point visits {lean}`A` in forward or backward
+time. -/
 theorem isCompleteSection_iff :
     T.IsCompleteSection μ A ↔ ∀ᵐ x ∂μ, ∃ k : ℕ, T^[k] x ∈ A ∨ T.symm^[k] x ∈ A := by
   simp only [IsCompleteSection, mem_orbitSaturation_iff_exists_iterate]
 
 /-- From countably many measurable sets none of whose points returns to the set at the times
-`1, …, N - 1`, keep on each orbit the points of the first set that the orbit meets. The result is
-a measurable set with the same separation property whose orbit saturation contains all the given
+$`1, \ldots, N - 1`, keep on each orbit the points of the first set that the orbit meets. The result
+is a measurable set with the same separation property whose orbit saturation contains all the given
 sets. -/
 private theorem exists_separated_subset_orbitSaturation {N : ℕ} {C : ℕ → Set X}
     (hC : ∀ m, MeasurableSet (C m)) (hsep : ∀ m, ∀ x ∈ C m, ∀ j ∈ Ioo 0 N, T^[j] x ∉ C m) :
@@ -273,8 +283,8 @@ private theorem exists_separated_subset_orbitSaturation {N : ℕ} {C : ℕ → S
     ← iterate_add_apply]
 
 /-- In a countably separated measurable space, the points that do not return to themselves at the
-times `1, …, N - 1` are covered by countably many measurable sets none of whose points returns to
-the set at these times. -/
+times $`1, \ldots, N - 1` are covered by countably many measurable sets none of whose points returns
+to the set at these times. -/
 private theorem exists_separated_cover [MeasurableSpace.CountablySeparated X] (T : X ≃ᵐ X)
     (N : ℕ) : ∃ C : ℕ → Set X, (∀ m, MeasurableSet (C m)) ∧
       (∀ m, ∀ x ∈ C m, ∀ j ∈ Ioo 0 N, T^[j] x ∉ C m) ∧
@@ -310,10 +320,11 @@ private theorem exists_separated_cover [MeasurableSpace.CountablySeparated X] (T
     obtain ⟨m, rfl⟩ := he u
     exact mem_iUnion.2 ⟨m, hD.2 hu⟩
 
-/-- **Separated complete sections.** Let `T` be a measurable equivalence of a countably separated
-measurable space (for instance a standard Borel space), and `N : ℕ`. There is a measurable set `A`
-none of whose points returns to `A` at the times `1, …, N - 1` and which meets the orbit of every
-point `x` with `T^[j] x ≠ x` for `0 < j < N`: such `x` lie in the orbit saturation of `A`. -/
+/-- *Separated complete sections.* Let {lean}`T` be a measurable equivalence of a countably
+separated measurable space (for instance a standard Borel space), and $`N : \mathbb{N}`. There is a
+measurable set $`A` none of whose points returns to $`A` at the times $`1, \ldots, N - 1` and which
+meets the orbit of every point $`x` with $`T^j x \ne x` for $`0 < j < N`: such $`x` lie in the orbit
+saturation of $`A`. -/
 theorem exists_separated_completeSection [MeasurableSpace.CountablySeparated X] (T : X ≃ᵐ X)
     (N : ℕ) : ∃ A, MeasurableSet A ∧ (∀ x ∈ A, ∀ j ∈ Ioo 0 N, T^[j] x ∉ A) ∧
       ∀ x, (∀ j ∈ Ioo 0 N, T^[j] x ≠ x) → x ∈ T.orbitSaturation A := by
@@ -325,11 +336,11 @@ end MeasurableEquiv
 
 namespace MeasureTheory.MeasurePreserving
 
-/-- **The Rokhlin lemma from a set visited in backward time.** Let `T` preserve `μ`, and let
-almost every point visit the measurable set `A` in backward time. Then for every `n ≥ 1` there is
-a measurable base `B` of a Rokhlin tower of height `n`: the sets `T^[i] '' B`, `i < n`, are
-pairwise disjoint, and their union misses a set of measure at most `(n - 1) μ(A)`. No ergodicity,
-aperiodicity or finiteness of `μ` is needed. -/
+/-- *The Rokhlin lemma from a set visited in backward time.* Let {lean}`T` preserve {lean}`μ`, and
+let almost every point visit the measurable set {lean}`A` in backward time. Then for every
+$`n \ge 1` there is a measurable base $`B` of a Rokhlin tower of height {lean}`n`: the sets
+{forward_lean}`T^[i] '' B`, $`i < n`, are pairwise disjoint, and their union misses a set of measure
+at most $`(n - 1) \mu(A)`. No ergodicity, aperiodicity or finiteness of {lean}`μ` is needed. -/
 theorem exists_rokhlinTower (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A)
     (hvisit : ∀ᵐ x ∂μ, ∃ k, T.symm^[k] x ∈ A) {n : ℕ} (hn : n ≠ 0) :
     ∃ B, MeasurableSet B ∧ (Iio n).PairwiseDisjoint (fun i ↦ T^[i] '' B) ∧
@@ -353,8 +364,8 @@ theorem exists_rokhlinTower (hT : MeasurePreserving T μ μ) (hA : MeasurableSet
         simp_rw [(hT.iterate _).measure_preimage hA.nullMeasurableSet]
         simp [Finset.sum_const, Nat.card_Ioo, nsmul_eq_mul, ENNReal.natCast_sub]
 
-/-- For a finite measure, almost every point visiting `A` in forward time also visits `A` in
-backward time. This is Poincaré recurrence for `T.symm`. -/
+/-- For a finite measure, almost every point visiting {lean}`A` in forward time also visits
+{lean}`A` in backward time. This is Poincaré recurrence for {lean}`T.symm`. -/
 theorem ae_exists_symm_iterate_mem_of_exists_iterate_mem [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : NullMeasurableSet A μ) :
     ∀ᵐ x ∂μ, (∃ k, T^[k] x ∈ A) → ∃ k, T.symm^[k] x ∈ A := by
@@ -367,7 +378,8 @@ theorem ae_exists_symm_iterate_mem_of_exists_iterate_mem [IsFiniteMeasure μ]
     rwa [hl.iterate_iterate_of_ge hkm] at hm
   filter_upwards [ae_all_iff.2 hk] with x hx ⟨k, hkx⟩ using hx k hkx
 
-/-- For a finite measure, almost every point visits a complete section `A` in backward time. -/
+/-- For a finite measure, almost every point visits a complete section {lean}`A` in backward time.
+-/
 theorem ae_exists_symm_iterate_mem [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     (hA : NullMeasurableSet A μ) (hcs : T.IsCompleteSection μ A) :
     ∀ᵐ x ∂μ, ∃ k, T.symm^[k] x ∈ A := by
@@ -375,8 +387,8 @@ theorem ae_exists_symm_iterate_mem [IsFiniteMeasure μ] (hT : MeasurePreserving 
     hT.ae_exists_symm_iterate_mem_of_exists_iterate_mem hA] with x ⟨k, hk⟩ hx
   exact hk.elim (fun h ↦ hx ⟨k, h⟩) fun h ↦ ⟨k, h⟩
 
-/-- For a finite measure, the forward saturation `⋃ n, T^[n] ⁻¹' A` of a null-measurable
-complete section `A` has full measure. -/
+/-- For a finite measure, the forward saturation {lean}`⋃ n, T^[n] ⁻¹' A` of a null-measurable
+complete section {lean}`A` has full measure. -/
 theorem measure_iUnion_preimage_iterate_eq_measure_univ_of_isCompleteSection [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : NullMeasurableSet A μ)
     (hcs : T.IsCompleteSection μ A) :
@@ -391,10 +403,10 @@ theorem measure_iUnion_preimage_iterate_eq_measure_univ_of_isCompleteSection [Is
   filter_upwards [h] with x ⟨k, hk⟩ hx
   exact hx (mem_iUnion.2 ⟨k, hk⟩)
 
-/-- **Small complete sections.** Let `T` preserve `μ` on a countably separated measurable space
-(for instance a standard Borel space), and let `T` be aperiodic: for every `n ≥ 1` the points
-with `T^[n] x = x` form a null set. Then for every `N` there is a measurable set `A` with
-`N μ(A) ≤ μ(X)` that is a complete section of `T`. -/
+/-- *Small complete sections.* Let {lean}`T` preserve {lean}`μ` on a countably separated measurable
+space (for instance a standard Borel space), and let {lean}`T` be aperiodic: for every $`n \ge 1`
+the points with $`T^n x = x` form a null set. Then for every {lean}`N` there is a measurable set
+$`A` with $`N \mu(A) \le \mu(X)` that is a complete section of {lean}`T`. -/
 theorem exists_completeSection_mul_measure_le [MeasurableSpace.CountablySeparated X]
     (hT : MeasurePreserving T μ μ) (haperiodic : ∀ n, 0 < n → μ {x | T^[n] x = x} = 0) (N : ℕ) :
     ∃ A, MeasurableSet A ∧ N * μ A ≤ μ univ ∧ T.IsCompleteSection μ A := by
@@ -410,10 +422,11 @@ theorem exists_completeSection_mul_measure_le [MeasurableSpace.CountablySeparate
       · exact .of_forall fun x h ↦ absurd h hn
     exact hper.mono fun x hx ↦ hEcs x fun j hj ↦ hx j hj.1
 
-/-- **Small complete sections.** Let `T` preserve a finite measure `μ` on a countably separated
-measurable space (for instance a standard Borel space), and let `T` be aperiodic: for every
-`n ≥ 1` the points with `T^[n] x = x` form a null set. Then for every `ε > 0` there is a measurable
-set `A` with `μ(A) < ε` that is a complete section of `T`. -/
+/-- *Small complete sections.* Let {lean}`T` preserve a finite measure {lean}`μ` on a countably
+separated measurable space (for instance a standard Borel space), and let {lean}`T` be aperiodic:
+for every $`n \ge 1` the points with $`T^n x = x` form a null set. Then for every $`\varepsilon > 0`
+there is a measurable set $`A` with $`\mu(A) < \varepsilon` that is a complete section of {lean}`T`.
+-/
 theorem exists_small_completeSection [IsFiniteMeasure μ] [MeasurableSpace.CountablySeparated X]
     (hT : MeasurePreserving T μ μ) (haperiodic : ∀ n, 0 < n → μ {x | T^[n] x = x} = 0)
     {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -427,11 +440,12 @@ theorem exists_small_completeSection [IsFiniteMeasure μ] [MeasurableSpace.Count
   exact ⟨A, hAm, (ENNReal.mul_lt_mul_iff_right hN0 (ENNReal.natCast_ne_top N)).1
     (hAN.trans_lt hN), hAcs⟩
 
-/-- **The Rokhlin lemma.** Let `T` preserve a finite measure `μ` on a countably separated
-measurable space (for instance a standard Borel space), and let `T` be aperiodic: for every
-`n ≥ 1` the points with `T^[n] x = x` form a null set. Then for every `n ≥ 1` and `ε > 0` there is
-a measurable base `B` of a Rokhlin tower of height `n`: the sets `T^[i] '' B`, `i < n`, are
-pairwise disjoint, and their union misses a set of measure less than `ε`. -/
+/-- *The Rokhlin lemma.* Let {lean}`T` preserve a finite measure {lean}`μ` on a countably separated
+measurable space (for instance a standard Borel space), and let {lean}`T` be aperiodic: for every
+$`n \ge 1` the points with $`T^n x = x` form a null set. Then for every $`n \ge 1` and
+$`\varepsilon > 0` there is a measurable base $`B` of a Rokhlin tower of height {lean}`n`: the sets
+{forward_lean}`T^[i] '' B`, $`i < n`, are pairwise disjoint, and their union misses a set of measure
+less than {lean}`ε`. -/
 theorem exists_rokhlinTower_of_aperiodic [IsFiniteMeasure μ] [MeasurableSpace.CountablySeparated X]
     (hT : MeasurePreserving T μ μ) (haperiodic : ∀ n, 0 < n → μ {x | T^[n] x = x} = 0) {n : ℕ}
     (hn : n ≠ 0) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -450,10 +464,11 @@ end MeasureTheory.MeasurePreserving
 
 namespace Ergodic
 
-/-- **The Rokhlin lemma for ergodic systems.** Let `T` be an ergodic measurable equivalence of a
-finite measure space and `A` a measurable set of positive measure. Then for every `n ≥ 1` there is
-a measurable base `B` of a Rokhlin tower of height `n`: the sets `T^[i] '' B`, `i < n`, are
-pairwise disjoint, and their union misses a set of measure at most `(n - 1) μ(A)`. -/
+/-- *The Rokhlin lemma for ergodic systems.* Let {lean}`T` be an ergodic measurable equivalence of a
+finite measure space and {lean}`A` a measurable set of positive measure. Then for every $`n \ge 1`
+there is a measurable base $`B` of a Rokhlin tower of height {lean}`n`: the sets
+{forward_lean}`T^[i] '' B`, $`i < n`, are pairwise disjoint, and their union misses a set of measure
+at most $`(n - 1) \mu(A)`. -/
 theorem exists_rokhlinTower [IsFiniteMeasure μ] (hT : Ergodic T μ) (hA : MeasurableSet A)
     (hA0 : μ A ≠ 0) {n : ℕ} (hn : n ≠ 0) :
     ∃ B, MeasurableSet B ∧ (Iio n).PairwiseDisjoint (fun i ↦ T^[i] '' B) ∧

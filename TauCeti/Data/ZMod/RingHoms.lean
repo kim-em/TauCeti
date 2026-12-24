@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Algebra.Ring.CompTypeclasses
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of integer reduction
 
-The canonical map from `ℤ` to `ZMod n` is surjective, including at modulus zero.
-The instance makes semilinear submodule images along integer reduction available.
+The canonical map from $`\mathbb{Z}` to {forward_lean}`ZMod n` is surjective, including at modulus
+zero. The instance makes semilinear submodule images along integer reduction available.
 -/
 
 public section

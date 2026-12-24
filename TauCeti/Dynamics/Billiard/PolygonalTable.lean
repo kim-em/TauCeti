@@ -14,52 +14,59 @@ import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.Normed.Module.FilledHull
 import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polygonal billiard tables
 
-A *polygonal billiard table* is a compact set `P ⊆ ℂ` with connected nonempty interior, equal to
-the closure of its interior, whose frontier is the union of the boundaries of finitely many simple
-polygons `P₀, …, P_h` with pairwise disjoint boundaries. One of these polygons is the outer
-boundary and the others bound the `h` polygonal holes (Chernov and Markarian, Chapter 2;
-Boldrighini, Keane and Marchetti, Section 2). The vertices of the table are the vertices of the
-polygons, and its sides are their edges; a vertex may be flat (of angle `π`), since a simple polygon
-may have consecutive collinear edges.
+A _polygonal billiard table_ is a compact set $`P \subseteq \mathbb{C}` with connected nonempty
+interior, equal to the closure of its interior, whose frontier is the union of the boundaries of
+finitely many simple polygons $`P_0, \ldots, P_h` with pairwise disjoint boundaries. One of these
+polygons is the outer boundary and the others bound the $`h` polygonal holes (Chernov and Markarian,
+Chapter 2; Boldrighini, Keane and Marchetti, Section 2). The vertices of the table are the vertices
+of the polygons, and its sides are their edges; a vertex may be flat (of angle $`\pi`), since a
+simple polygon may have consecutive collinear edges.
 
-The sides are indexed by the finite type `TauCeti.PolygonalTable.Side`: a side is an edge `j` of
-the boundary polygon `i`. Its relative interior is the open segment between its endpoints. The
-relative interiors of distinct sides are disjoint, and every point of the frontier of the table
+The sides are indexed by the finite type {forward}`TauCeti.PolygonalTable.Side`: a side is an edge
+$`j` of the boundary polygon $`i`. Its relative interior is the open segment between its endpoints.
+The relative interiors of distinct sides are disjoint, and every point of the frontier of the table
 which is not a vertex lies in the relative interior of exactly one side: this is the point set on
 which the reflection of the billiard flow in the side is defined.
 
 ## Main definitions
 
-* `TauCeti.PolygonalTable`: a polygonal billiard table, possibly with polygonal holes.
-* `TauCeti.PolygonalTable.vertexSet`: the set of vertices of the table.
-* `TauCeti.PolygonalTable.Side`, `TauCeti.PolygonalTable.side`: the sides of the table.
-* `TauCeti.PolygonalTable.sideInterior`: the relative interior of a side.
-* `TauCeti.PolygonalTable.Side.direction`: the unit direction of a side.
-* `TauCeti.PolygonalTable.ofSimplePolygon`: the table without holes bounded by a simple polygon.
-* `TauCeti.PolygonalTable.ofSimplePolygonSideEquiv`: the sides of `ofSimplePolygon p` are indexed
-  by the edges of `p`.
+* {forward}`TauCeti.PolygonalTable`: a polygonal billiard table, possibly with polygonal holes.
+* {forward}`TauCeti.PolygonalTable.vertexSet`: the set of vertices of the table.
+* {forward}`TauCeti.PolygonalTable.Side`, {forward}`TauCeti.PolygonalTable.side`: the sides of the
+  table.
+* {forward}`TauCeti.PolygonalTable.sideInterior`: the relative interior of a side.
+* {forward}`TauCeti.PolygonalTable.Side.direction`: the unit direction of a side.
+* {forward}`TauCeti.PolygonalTable.ofSimplePolygon`: the table without holes bounded by a simple
+  polygon.
+* {forward}`TauCeti.PolygonalTable.ofSimplePolygonSideEquiv`: the sides of
+  {forward_lean (ns := TauCeti.PolygonalTable.Side)}`ofSimplePolygon p` are indexed by the edges of
+  $`p`.
 
 ## Main results
 
-* `TauCeti.PolygonalTable.frontier_eq_iUnion_side`: the frontier of the table is the union of its
-  sides.
-* `TauCeti.PolygonalTable.finite_vertexSet`: a table has finitely many vertices.
-* `TauCeti.PolygonalTable.disjoint_sideInterior`, `TauCeti.PolygonalTable.eq_of_mem_sideInterior`:
-  the relative interiors of distinct sides are disjoint.
-* `TauCeti.PolygonalTable.sideInterior_eq_side_sdiff_vertexSet`: the relative interior of a side
-  is the side minus the vertices.
-* `TauCeti.PolygonalTable.existsUnique_mem_sideInterior_iff`: a point lies in the relative interior
-  of exactly one side if and only if it lies in the frontier off the vertices.
+* {forward}`TauCeti.PolygonalTable.frontier_eq_iUnion_side`: the frontier of the table is the union
+  of its sides.
+* {forward}`TauCeti.PolygonalTable.finite_vertexSet`: a table has finitely many vertices.
+* {forward}`TauCeti.PolygonalTable.disjoint_sideInterior`,
+  {forward}`TauCeti.PolygonalTable.eq_of_mem_sideInterior`: the relative interiors of distinct sides
+  are disjoint.
+* {forward}`TauCeti.PolygonalTable.sideInterior_eq_side_sdiff_vertexSet`: the relative interior of a
+  side is the side minus the vertices.
+* {forward}`TauCeti.PolygonalTable.existsUnique_mem_sideInterior_iff`: a point lies in the relative
+  interior of exactly one side if and only if it lies in the frontier off the vertices.
 
 ## References
 
-* N. Chernov, R. Markarian, *Chaotic Billiards*, Mathematical Surveys and Monographs 127, AMS
+* N. Chernov, R. Markarian, _Chaotic Billiards_, Mathematical Surveys and Monographs 127, AMS
   (2006), Chapter 2.
-* C. Boldrighini, M. Keane, F. Marchetti, *Billiards in polygons*, Ann. Probab. 6 (1978),
+* C. Boldrighini, M. Keane, F. Marchetti, _Billiards in polygons_, Ann. Probab. 6 (1978),
   532–540, Section 2.
 -/
 
@@ -69,12 +76,13 @@ open Set Topology
 
 namespace TauCeti
 
-/-- A **polygonal billiard table**, possibly with polygonal holes: a compact set `P ⊆ ℂ` with
-connected nonempty interior and `P = closure (interior P)`, whose frontier is the union of the
-boundaries of finitely many simple polygons `P₀, …, P_h` with pairwise disjoint boundaries. One of
-the polygons is the outer boundary of the table and the other `h` bound its holes. -/
+/-- A *polygonal billiard table*, possibly with polygonal holes: a compact set
+$`P \subseteq \mathbb{C}` with connected nonempty interior and
+$`P = \operatorname{closure}(\operatorname{interior}(P))`, whose frontier is the union of the
+boundaries of finitely many simple polygons $`P_0, \ldots, P_h` with pairwise disjoint boundaries.
+One of the polygons is the outer boundary of the table and the other $`h` bound its holes. -/
 structure PolygonalTable where
-  /-- The number `h` of holes; the frontier has `h + 1` components. -/
+  /-- The number $`h` of holes; the frontier has $`h + 1` components. -/
   numHoles : ℕ
   /-- The simple polygons bounding the table. -/
   component : Fin (numHoles + 1) → SimplePolygon ℝ ℂ
@@ -97,12 +105,12 @@ namespace PolygonalTable
 
 variable (T : PolygonalTable)
 
-/-- The **vertices** of a polygonal table: the vertices of its boundary polygons. -/
+/-- The *vertices* of a polygonal table: the vertices of its boundary polygons. -/
 def vertexSet : Set ℂ :=
   ⋃ i, range (T.component i).toPolygon.vertices
 
-/-- The index type of the **sides** of a polygonal table: a side is an edge `j` of the boundary
-polygon `i`. -/
+/-- The index type of the *sides* of a polygonal table: a side is an edge $`j` of the boundary
+polygon $`i`. -/
 abbrev Side : Type := Σ i : Fin (T.numHoles + 1), Fin (T.component i).numVertices
 
 variable {T}
@@ -115,13 +123,15 @@ def Side.start (s : T.Side) : ℂ :=
 def Side.finish (s : T.Side) : ℂ :=
   (T.component s.1).toPolygon (finRotate _ s.2)
 
-/-- The starting vertex of the side `⟨i, j⟩` is vertex `j` of the boundary polygon `i`. -/
+/-- The starting vertex of the side $`\langle i, j\rangle` is vertex {lean}`j` of the boundary
+polygon {lean}`i`. -/
 @[simp]
 theorem Side.start_mk (i : Fin (T.numHoles + 1)) (j : Fin (T.component i).numVertices) :
     Side.start (⟨i, j⟩ : T.Side) = (T.component i).toPolygon j :=
   (rfl)
 
-/-- The end vertex of the side `⟨i, j⟩` is the vertex after `j` of the boundary polygon `i`. -/
+/-- The end vertex of the side $`\langle i, j\rangle` is the vertex after {lean}`j` of the boundary
+polygon {lean}`i`. -/
 @[simp]
 theorem Side.finish_mk (i : Fin (T.numHoles + 1)) (j : Fin (T.component i).numVertices) :
     Side.finish (⟨i, j⟩ : T.Side) = (T.component i).toPolygon (finRotate _ j) :=
@@ -129,12 +139,12 @@ theorem Side.finish_mk (i : Fin (T.numHoles + 1)) (j : Fin (T.component i).numVe
 
 variable (T)
 
-/-- The **side** `s` of a polygonal table, as a set of points: the segment between its endpoints,
-an edge of one of the boundary polygons. -/
+/-- The *side* {lean}`s` of a polygonal table, as a set of points: the segment between its
+endpoints, an edge of one of the boundary polygons. -/
 noncomputable def side (s : T.Side) : Set ℂ :=
   (T.component s.1).toPolygon.edgeSet ℝ s.2
 
-/-- The **relative interior** of the side `s`: the open segment between its endpoints. -/
+/-- The *relative interior* of the side {lean}`s`: the open segment between its endpoints. -/
 noncomputable def sideInterior (s : T.Side) : Set ℂ :=
   openSegment ℝ s.start s.finish
 
@@ -187,7 +197,7 @@ theorem Side.finish_notMem_sideInterior (s : T.Side) : s.finish ∉ T.sideInteri
   rw [sideInterior_eq_openSegment, right_mem_openSegment_iff]
   exact s.start_ne_finish
 
-/-- The unit direction `exp(i arg(b − a))` of a side from its start `a` to its finish `b`. -/
+/-- The unit direction $`\exp(i \arg(b - a))` of a side from its start $`a` to its finish $`b`. -/
 noncomputable def Side.direction (s : T.Side) : Circle :=
   Circle.exp (Complex.arg (s.finish - s.start))
 
@@ -195,7 +205,7 @@ theorem Side.direction_def (s : T.Side) :
     s.direction = Circle.exp (Complex.arg (s.finish - s.start)) :=
   (rfl)
 
-/-- The unit direction of a side is the side vector `b − a` divided by its length. -/
+/-- The unit direction of a side is the side vector $`b - a` divided by its length. -/
 theorem Side.coe_direction (s : T.Side) :
     (s.direction : ℂ) = (s.finish - s.start) / ‖s.finish - s.start‖ := by
   rw [direction_def, Circle.coe_exp, Complex.exp_arg_mul_I (sub_ne_zero.2 s.start_ne_finish.symm)]
@@ -215,7 +225,7 @@ theorem interior_carrier :
     interior T.carrier = T.carrier \ ⋃ i, (T.component i).toPolygon.boundary ℝ := by
   rw [← T.frontier_carrier, self_sdiff_frontier]
 
-/-- **The frontier of a table is the union of its sides.** -/
+/-- *The frontier of a table is the union of its sides.* -/
 theorem frontier_eq_iUnion_side : frontier T.carrier = ⋃ s, T.side s := by
   rw [T.frontier_carrier, iUnion_sigma]
   rfl
@@ -267,7 +277,7 @@ theorem vertexSet_subset_frontier : T.vertexSet ⊆ frontier T.carrier := by
 theorem finite_vertexSet : T.vertexSet.Finite :=
   finite_iUnion fun _ => finite_range _
 
-/-- **The relative interiors of distinct sides of a table are disjoint.** -/
+/-- *The relative interiors of distinct sides of a table are disjoint.* -/
 theorem disjoint_sideInterior {s t : T.Side} (hst : s ≠ t) :
     Disjoint (T.sideInterior s) (T.sideInterior t) := by
   obtain ⟨i, j⟩ := s
@@ -339,23 +349,23 @@ theorem notMem_side_of_mem_sideInterior {s t : T.Side} {p : ℂ} (hp : p ∈ T.s
 theorem iUnion_sideInterior : ⋃ s, T.sideInterior s = frontier T.carrier \ T.vertexSet := by
   simp_rw [sideInterior_eq_side_sdiff_vertexSet, ← iUnion_sdiff, ← frontier_eq_iUnion_side]
 
-/-- **Every point of the frontier of a table off its vertices lies in the relative interior of
-exactly one side.** -/
+/-- *Every point of the frontier of a table off its vertices lies in the relative interior of
+exactly one side.* -/
 theorem existsUnique_mem_sideInterior {x : ℂ} (hx : x ∈ frontier T.carrier)
     (hxv : x ∉ T.vertexSet) : ∃! s : T.Side, x ∈ T.sideInterior s := by
   have hx' : x ∈ ⋃ s, T.sideInterior s := T.iUnion_sideInterior ▸ ⟨hx, hxv⟩
   obtain ⟨s, hs⟩ := mem_iUnion.1 hx'
   exact ⟨s, hs, fun t ht => T.eq_of_mem_sideInterior ht hs⟩
 
-/-- **A point lies in the relative interior of exactly one side of a table if and only if it lies
-in the frontier of the table off its vertices.** -/
+/-- *A point lies in the relative interior of exactly one side of a table if and only if it lies
+in the frontier of the table off its vertices.* -/
 theorem existsUnique_mem_sideInterior_iff {x : ℂ} :
     (∃! s : T.Side, x ∈ T.sideInterior s) ↔ x ∈ frontier T.carrier \ T.vertexSet := by
   refine ⟨fun ⟨s, hs, _⟩ => ?_, fun hx => T.existsUnique_mem_sideInterior hx.1 hx.2⟩
   rw [← iUnion_sideInterior]
   exact mem_iUnion_of_mem s hs
 
-/-- **A simple polygon bounds a table without holes**: the filled region of its boundary, which is a
+/-- *A simple polygon bounds a table without holes*: the filled region of its boundary, which is a
 Jordan curve. -/
 noncomputable def ofSimplePolygon (p : SimplePolygon ℝ ℂ) : PolygonalTable where
   numHoles := 0
@@ -381,7 +391,7 @@ noncomputable def ofSimplePolygon (p : SimplePolygon ℝ ℂ) : PolygonalTable w
 theorem ofSimplePolygon_numHoles (p : SimplePolygon ℝ ℂ) : (ofSimplePolygon p).numHoles = 0 :=
   (rfl)
 
-/-- The boundary polygon of `ofSimplePolygon p` is `p`. -/
+/-- The boundary polygon of {lean}`ofSimplePolygon p` is {lean}`p`. -/
 @[simp]
 theorem ofSimplePolygon_component (p : SimplePolygon ℝ ℂ)
     (i : Fin ((ofSimplePolygon p).numHoles + 1)) :
@@ -406,7 +416,8 @@ theorem interior_ofSimplePolygon_carrier (p : SimplePolygon ℝ ℂ) :
       filledHull (p.toPolygon.boundary ℝ) \ p.toPolygon.boundary ℝ :=
   p.isSimple.isJordanCurve_boundary.interior_filledHull
 
-/-- The sides of the table bounded by a simple polygon `p` are indexed by the edges of `p`. -/
+/-- The sides of the table bounded by a simple polygon {lean}`p` are indexed by the edges of
+{lean}`p`. -/
 noncomputable def ofSimplePolygonSideEquiv (p : SimplePolygon ℝ ℂ) :
     Fin p.numVertices ≃ (ofSimplePolygon p).Side where
   toFun j := ⟨0, j⟩
@@ -416,33 +427,36 @@ noncomputable def ofSimplePolygonSideEquiv (p : SimplePolygon ℝ ℂ) :
     obtain rfl := Subsingleton.elim (α := Fin 1) i 0
     rfl
 
-/-- The side of `ofSimplePolygon p` indexed by the edge `j` of `p` starts at vertex `j` of `p`. -/
+/-- The side of {lean}`ofSimplePolygon p` indexed by the edge {lean}`j` of {lean}`p` starts at
+vertex {lean}`j` of {lean}`p`. -/
 @[simp]
 theorem Side.start_ofSimplePolygonSideEquiv (p : SimplePolygon ℝ ℂ) (j : Fin p.numVertices) :
     (ofSimplePolygonSideEquiv p j).start = p.toPolygon j :=
   (rfl)
 
-/-- The side of `ofSimplePolygon p` indexed by the edge `j` of `p` ends at the vertex after `j`. -/
+/-- The side of {lean}`ofSimplePolygon p` indexed by the edge {lean}`j` of {lean}`p` ends at the
+vertex after {lean}`j`. -/
 @[simp]
 theorem Side.finish_ofSimplePolygonSideEquiv (p : SimplePolygon ℝ ℂ) (j : Fin p.numVertices) :
     (ofSimplePolygonSideEquiv p j).finish = p.toPolygon (finRotate _ j) :=
   (rfl)
 
-/-- The side of `ofSimplePolygon p` indexed by the edge `j` of `p` is that edge. -/
+/-- The side of {lean}`ofSimplePolygon p` indexed by the edge {lean}`j` of {lean}`p` is that edge.
+-/
 @[simp]
 theorem side_ofSimplePolygonSideEquiv (p : SimplePolygon ℝ ℂ) (j : Fin p.numVertices) :
     (ofSimplePolygon p).side (ofSimplePolygonSideEquiv p j) = p.toPolygon.edgeSet ℝ j :=
   (rfl)
 
-/-- The relative interior of the side of `ofSimplePolygon p` indexed by the edge `j` of `p` is the
-open segment between the endpoints of that edge. -/
+/-- The relative interior of the side of {lean}`ofSimplePolygon p` indexed by the edge {lean}`j` of
+{lean}`p` is the open segment between the endpoints of that edge. -/
 @[simp]
 theorem sideInterior_ofSimplePolygonSideEquiv (p : SimplePolygon ℝ ℂ) (j : Fin p.numVertices) :
     (ofSimplePolygon p).sideInterior (ofSimplePolygonSideEquiv p j) =
       openSegment ℝ (p.toPolygon j) (p.toPolygon (finRotate _ j)) :=
   (rfl)
 
-/-- The vertices of `ofSimplePolygon p` are the vertices of `p`. -/
+/-- The vertices of {lean}`ofSimplePolygon p` are the vertices of {lean}`p`. -/
 @[simp]
 theorem vertexSet_ofSimplePolygon (p : SimplePolygon ℝ ℂ) :
     (ofSimplePolygon p).vertexSet = range p.toPolygon.vertices := by

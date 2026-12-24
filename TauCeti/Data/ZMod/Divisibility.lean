@@ -20,23 +20,24 @@ for {forward_lean}`ZMod n` and {forward_lean}`(ZMod n)ˣ`, and divisibility insi
 {forward_lean}`ZMod n` itself.
 
 A linear congruence with unit coefficient is solvable: if $`b` is a unit modulo $`n`, then some
-residue `j : ZMod n` satisfies `n ∣ a - j.val * b` over $`\mathbb{Z}`. The solution is
-$`j = a b^{-1}`, and it is returned as a residue class together with its canonical representative
-`j.val`, which is the form a coset representative indexed by {forward_lean}`Fin n` needs.
+residue {forward_lean}`(j : ZMod n)` satisfies $`n \mid a - \operatorname{val}(j) \cdot b` over
+$`\mathbb{Z}`. The solution is $`j = a b^{-1}`, and it is returned as a residue class together with
+its canonical representative {forward_lean}`(j : ZMod n).val`, which is the form a coset
+representative indexed by {forward_lean}`Fin n` needs.
 
-{forward}`ZMod.exists_dvd_sub_val_mul` is adapted from the AINTLIB `LeanModularForms` project
+{forward}`ZMod.exists_dvd_sub_val_mul` is adapted from the AINTLIB LeanModularForms project
 ([LeanModularForms/HeckeRIngs/GL2/CongruenceIndex.lean][CongruenceIndex], Chris Birkbeck,
 Apache-2.0). {forward}`ZMod.natCast_dvd_val_sub_of_unitsMap_eq` is adapted from the same project
 (Chris Birkbeck, [github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
 [2baa76f74][AINTLIB-2baa76f], file
 [projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean][ConductorTheorem],
-declaration `natCast_val_sub_dvd_of_unitsMap_eq` (:665), generalized to an arbitrary divisor
-$`d \mid N` without `[NeZero N]`.
+declaration [natCast_val_sub_dvd_of_unitsMap_eq][ConductorTheorem-665], generalized to an arbitrary
+divisor $`d \mid N` without a {forward_lean}`NeZero N` instance.
 
 ## Main definitions
 
 * {forward}`ZMod.unitsEquivPi`: the Chinese remainder isomorphism for units,
-  `(ℤ/n)ˣ ≃* Π p ∣ n, (ℤ/p ^ v_p(n))ˣ`.
+  $`(\mathbb{Z}/n)^\times \simeq_{*} \prod_{p \mid n} (\mathbb{Z}/p^{v_p(n)})^\times`.
 
 ## Main results
 
@@ -51,13 +52,13 @@ $`d \mid N` without `[NeZero N]`.
 * {forward}`ZMod.natCast_val_div_eq_intCast_div`: division of a residue representative agrees with
   division of the original integer modulo the corresponding divisor of the residue modulus.
 * {forward}`ZMod.exists_dvd_sub_val_mul`: the congruence $`j(b) \equiv a(\operatorname{mod}(n))` has
-  a solution `j : ZMod n` whenever $`b` is a unit modulo $`n`.
+  a solution {forward_lean}`(j : ZMod n)` whenever $`b` is a unit modulo $`n`.
 * {forward}`ZMod.natCast_dvd_val_sub_of_unitsMap_eq`: two units with the same image under
   {name}`ZMod.unitsMap` along $`d \mid N` have {name}`ZMod.val`s congruent modulo $`d`, as integers.
-* {forward}`ZMod.intCast_eq_intCast_lcm_iff`: two integers agree modulo `lcm a b` if and only if
-  they agree modulo both $`a` and $`b`.
-* {forward}`ZMod.eq_of_castHom_eq_of_castHom_eq`: a residue modulo `lcm a b` is determined by its
-  reductions modulo $`a` and $`b`.
+* {forward}`ZMod.intCast_eq_intCast_lcm_iff`: two integers agree modulo {forward_lean}`Nat.lcm a b`
+  if and only if they agree modulo both $`a` and $`b`.
+* {forward}`ZMod.eq_of_castHom_eq_of_castHom_eq`: a residue modulo {forward_lean}`Nat.lcm a b` is
+  determined by its reductions modulo $`a` and $`b`.
 * {forward}`ZMod.eq_of_forall_cast_eq_of_prime_pow_dvd`: a residue modulo $`n` is determined by its
   reductions modulo the prime powers dividing $`n`.
 * {forward}`ZMod.units_eq_of_forall_unitsMap_eq_of_prime_pow_dvd`: the same for units, through
@@ -67,13 +68,14 @@ $`d \mid N` without `[NeZero N]`.
 * {forward}`ZMod.unitsEquivPi_apply`, {forward}`ZMod.unitsMap_unitsEquivPi_symm`: the same for
   {forward}`ZMod.unitsEquivPi`.
 * {forward}`ZMod.dvd_iff_forall_mul_eq_zero`: divisibility inside {forward_lean}`ZMod n`
-  ($`n \ne 0`) from annihilators: $`d \mid x` if and only if every $`r` with `r d = 0` has
-  `r x = 0`.
+  ($`n \ne 0`) from annihilators: $`d \mid x` if and only if every $`r` with
+  {forward_lean}`r * d = 0` has {forward_lean}`r * x = 0`.
 
 [CongruenceIndex]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/CongruenceIndex.lean
 [AINTLIB]: https://github.com/CBirkbeck/AINTLIB
 [AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 [ConductorTheorem]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean
+[ConductorTheorem-665]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean#L665
 -/
 
 public section
@@ -135,7 +137,8 @@ theorem natCast_val_div_eq_intCast_div {N m d : ℕ} [NeZero N] (hmd : m * d ∣
   exact ⟨-k, by ring⟩
 
 /-- *A linear congruence with unit coefficient is solvable.* If {lean}`b` is a unit modulo
-{lean}`n`, then `n ∣ a - j.val * b` for some `j : ZMod n`, namely $`j = a b^{-1}`. -/
+{lean}`n`, then $`n \mid a - \operatorname{val}(j) \cdot b` for some {forward_lean}`(j : ZMod n)`,
+namely $`j = a b^{-1}`. -/
 theorem exists_dvd_sub_val_mul (n : ℕ) [NeZero n] (a b : ℤ) (hb : IsUnit (b : ZMod n)) :
     ∃ j : ZMod n, (n : ℤ) ∣ a - (j.val : ℤ) * b := by
   obtain ⟨u, hu⟩ := hb
@@ -220,7 +223,7 @@ theorem units_eq_of_forall_unitsMap_eq_of_prime_pow_dvd {n : ℕ} {u v : (ZMod n
     congr_arg Units.val (h p k hp hk hpk)
 
 /-- The component at {lean}`p` of the Chinese remainder isomorphism {name}`ZMod.equivPi` is
-reduction modulo `p ^ n.factorization p`. -/
+reduction modulo {lean}`(p : ℕ) ^ n.factorization p`. -/
 @[simp]
 theorem equivPi_apply (n : ℕ) (hn : n ≠ 0) (x : ZMod n) (p : n.primeFactors) :
     equivPi n hn x p = castHom (Nat.ordProj_dvd n p) (ZMod (p ^ n.factorization p)) x :=
@@ -251,8 +254,8 @@ theorem unitsMap_unitsEquivPi_symm {n : ℕ} (hn : n ≠ 0)
 
 /-! ### Divisibility inside {forward_lean}`ZMod n` -/
 
-/-- *Divisibility in `ℤ/nℤ` from annihilators.* For $`n \ne 0`, $`d \mid x` in {lean}`ZMod n` if and
-only if every annihilator of {lean}`d` also annihilates {lean}`x`. -/
+/-- *Divisibility in $`\mathbb{Z}/n\mathbb{Z}` from annihilators.* For $`n \ne 0`, $`d \mid x` in
+{lean}`ZMod n` if and only if every annihilator of {lean}`d` also annihilates {lean}`x`. -/
 theorem dvd_iff_forall_mul_eq_zero {n : ℕ} [NeZero n] {d x : ZMod n} :
     d ∣ x ↔ ∀ r : ZMod n, r * d = 0 → r * x = 0 := by
   refine ⟨by rintro ⟨c, rfl⟩ r hr; rw [← mul_assoc, hr, zero_mul], fun h ↦ ?_⟩

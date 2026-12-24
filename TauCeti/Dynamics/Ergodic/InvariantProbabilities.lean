@@ -8,33 +8,37 @@ module
 public import Mathlib.Dynamics.Ergodic.EmpiricalMeasure
 public import Mathlib.MeasureTheory.Measure.Prokhorov
 public import Mathlib.Analysis.Convex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant probability measures of a map
 
-For a map `T : X → X` of a measurable space, `TauCeti.invariantProbabilities T` is the set of
-probability measures `ν` with `MeasurePreserving T ν ν`, as a subset of `ProbabilityMeasure X`
-with its topology of convergence in distribution. A map is *uniquely ergodic* when this set is a
-singleton.
+For a map $`T : X \to X` of a measurable space, {forward}`TauCeti.invariantProbabilities` of $`T` is
+the set of probability measures $`\nu` with $`\operatorname{MeasurePreserving}(T, \nu, \nu)`, as a
+subset of {name}`MeasureTheory.ProbabilityMeasure` on $`X` with its topology of convergence in
+distribution. A map is _uniquely ergodic_ when this set is a singleton.
 
 ## Main definitions
 
-* `TauCeti.invariantProbabilities T` — the `T`-invariant probability measures.
-* `TauCeti.UniquelyErgodic T` — `T` has exactly one invariant probability measure.
+* {forward}`TauCeti.invariantProbabilities` of $`T` — the $`T`-invariant probability measures.
+* {forward}`TauCeti.UniquelyErgodic` of $`T` — $`T` has exactly one invariant probability measure.
 
 ## Main results
 
-* `TauCeti.isClosed_invariantProbabilities` — for continuous `T` on a space with
-  `HasOuterApproxClosed` (for instance a pseudometrizable space), the invariant probabilities form
-  a closed set.
-* `TauCeti.isCompact_invariantProbabilities` — on a compact Hausdorff such space they form a
-  compact set.
-* `TauCeti.invariantProbabilities_nonempty` — on a nonempty compact Hausdorff space they form a
-  nonempty set (Mathlib's Krylov–Bogolyubov theorem).
-* `TauCeti.convex_setOf_measurePreserving` — the invariant probabilities form a convex subset of
-  `Measure X` over `ℝ≥0∞`, the set whose extreme points are the ergodic measures by Mathlib's
-  `Ergodic.iff_mem_extremePoints`.
-* `TauCeti.not_uniquelyErgodic_id_bool` — the identity of a two-point space is not uniquely
+* {forward}`TauCeti.isClosed_invariantProbabilities` — for continuous $`T` on a space with
+  {name}`HasOuterApproxClosed` (for instance a pseudometrizable space), the invariant probabilities
+  form a closed set.
+* {forward}`TauCeti.isCompact_invariantProbabilities` — on a compact Hausdorff such space they form
+  a compact set.
+* {forward}`TauCeti.invariantProbabilities_nonempty` — on a nonempty compact Hausdorff space they
+  form a nonempty set (Mathlib's Krylov–Bogolyubov theorem).
+* {forward}`TauCeti.convex_setOf_measurePreserving` — the invariant probabilities form a convex
+  subset of {name}`MeasureTheory.Measure` on $`X` over $`\mathbb{R}\ge0\infty`, the set whose
+  extreme points are the ergodic measures by Mathlib's
+  {name (scope := "Mathlib.Dynamics.Ergodic.Extreme")}`Ergodic.iff_mem_extremePoints`.
+* {forward}`TauCeti.not_uniquelyErgodic_id_bool` — the identity of a two-point space is not uniquely
   ergodic.
 -/
 
@@ -47,8 +51,8 @@ open scoped ENNReal
 
 variable {X : Type*} [MeasurableSpace X] {T : X → X}
 
-/-- The invariant probability measures of a map `T : X → X`: the probability measures `ν` with
-`MeasurePreserving T ν ν`. -/
+/-- The invariant probability measures of a map $`T : X \to X`: the probability measures $`\nu` with
+$`\operatorname{MeasurePreserving}(T, \nu, \nu)`. -/
 def invariantProbabilities (T : X → X) : Set (ProbabilityMeasure X) :=
   {ν | MeasurePreserving T ν ν}
 
@@ -71,23 +75,23 @@ theorem invariantProbabilities_eq_setOf_map_eq (hT : Measurable T) :
     invariantProbabilities T = {ν | ν.map T = ν} :=
   ext fun _ ↦ mem_invariantProbabilities_iff_map_eq hT
 
-/-- `T` is *uniquely ergodic* if it has exactly one invariant probability measure. -/
+/-- {lean}`T` is _uniquely ergodic_ if it has exactly one invariant probability measure. -/
 def UniquelyErgodic (T : X → X) : Prop :=
   ∃ ν, invariantProbabilities T = {ν}
 
-/-- `T` is uniquely ergodic if and only if its invariant probability measures form a
+/-- {lean}`T` is uniquely ergodic if and only if its invariant probability measures form a
 singleton. -/
 theorem uniquelyErgodic_def : UniquelyErgodic T ↔ ∃ ν, invariantProbabilities T = {ν} :=
   Iff.rfl
 
-/-- `T` is uniquely ergodic if and only if it has an invariant probability measure and any two
+/-- {lean}`T` is uniquely ergodic if and only if it has an invariant probability measure and any two
 invariant probability measures are equal. -/
 theorem uniquelyErgodic_iff :
     UniquelyErgodic T ↔
       (invariantProbabilities T).Nonempty ∧ (invariantProbabilities T).Subsingleton :=
   exists_eq_singleton_iff_nonempty_subsingleton
 
-/-- An invariant probability measure that every invariant probability measure equals makes `T`
+/-- An invariant probability measure that every invariant probability measure equals makes {lean}`T`
 uniquely ergodic. -/
 theorem UniquelyErgodic.of_mem {ν : ProbabilityMeasure X} (hν : ν ∈ invariantProbabilities T)
     (h : ∀ μ ∈ invariantProbabilities T, μ = ν) : UniquelyErgodic T :=
@@ -102,7 +106,8 @@ theorem UniquelyErgodic.eq_of_mem (h : UniquelyErgodic T) {μ ν : ProbabilityMe
     (hμ : μ ∈ invariantProbabilities T) (hν : ν ∈ invariantProbabilities T) : μ = ν :=
   (uniquelyErgodic_iff.mp h).2 hμ hν
 
-/-- The invariant probability measures form a convex subset of `Measure X` over `ℝ≥0∞`. -/
+/-- The invariant probability measures form a convex subset of {lean}`Measure X` over
+$`\mathbb{R}\ge0\infty`. -/
 theorem convex_setOf_measurePreserving :
     Convex ℝ≥0∞ {ν : Measure X | MeasurePreserving T ν ν ∧ IsProbabilityMeasure ν} := by
   rintro μ ⟨hμ, hμ₁⟩ ν ⟨hν, hν₁⟩ a b - - hab
@@ -116,15 +121,15 @@ section Topology
 
 variable [TopologicalSpace X] [BorelSpace X]
 
-/-- For a continuous map of a space with `HasOuterApproxClosed` (for instance a pseudometrizable
-space), the invariant probability measures form a closed set. -/
+/-- For a continuous map of a space with {name}`HasOuterApproxClosed` (for instance a
+pseudometrizable space), the invariant probability measures form a closed set. -/
 theorem isClosed_invariantProbabilities [HasOuterApproxClosed X] (hT : Continuous T) :
     IsClosed (invariantProbabilities T) := by
   rw [invariantProbabilities_eq_setOf_map_eq hT.measurable]
   exact isClosed_eq (ProbabilityMeasure.continuous_map hT) continuous_id
 
-/-- For a continuous map of a compact Hausdorff space with `HasOuterApproxClosed` (for instance a
-compact metrizable space), the invariant probability measures form a compact set. -/
+/-- For a continuous map of a compact Hausdorff space with {name}`HasOuterApproxClosed` (for
+instance a compact metrizable space), the invariant probability measures form a compact set. -/
 theorem isCompact_invariantProbabilities [HasOuterApproxClosed X] [CompactSpace X] [T2Space X]
     (hT : Continuous T) : IsCompact (invariantProbabilities T) :=
   (isClosed_invariantProbabilities hT).isCompact

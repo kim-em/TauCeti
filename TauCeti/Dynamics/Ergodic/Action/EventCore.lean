@@ -12,6 +12,8 @@ import TauCeti.Geometry.Lie.Exponential.OneParameter
 import TauCeti.LinearAlgebra.Submodule.Selection
 import Mathlib.Analysis.Real.Cardinality
 
+set_option doc.verso true
+
 /-!
 # A flow that detects invariant events
 
@@ -24,7 +26,7 @@ In a separable finite measure space, some member of an uncountable family of eve
 a limit in measure of other members. For this event the intersection of all
 pairwise closed joins of the normal cores of the stabilizers is its own core.
 The same assertion holds for the tangent spaces. Apply this to the lines
-`v + t • w` to reduce the number of directions in a finite generating set.
+$`v + t \cdot w` to reduce the number of directions in a finite generating set.
 
 This is the selection step of the argument for unipotent groups. In that
 application one also needs the Mautner argument to pass from invariance under
@@ -32,7 +34,7 @@ a flow to invariance under its conjugates.
 
 ## References
 
-* N. A. Shah, *Unipotent flows on homogeneous spaces*, Ph.D. thesis,
+* N. A. Shah, _Unipotent flows on homogeneous spaces_, Ph.D. thesis,
   Tata Institute of Fundamental Research, 1994, Theorem 2.4 and Proposition 2.11.
 -/
 

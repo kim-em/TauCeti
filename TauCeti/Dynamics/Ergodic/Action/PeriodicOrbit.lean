@@ -10,17 +10,20 @@ public import TauCeti.Dynamics.Ergodic.EmpiricalMeasure.Flow.Periodic
 import TauCeti.Analysis.ODE.PeriodicAveraging.Limit
 import TauCeti.GroupTheory.Subgroup.OneParameterRange
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equidistribution on a periodic orbit
 
-`TauCeti.equidistributes_of_return` gives equidistribution for a point that returns
+{forward}`TauCeti.equidistributes_of_return` gives equidistribution for a point that returns
 to itself after a positive time. The invariant probability is the image of
 normalized length over a period. The parameter subgroup need not be closed.
 
 ## References
 
-* Dave Witte Morris, *Introduction to Arithmetic Groups* (2015, version 6),
+* Dave Witte Morris, _Introduction to Arithmetic Groups_ (2015, version 6),
   Definition 20.3.2 and Theorem 20.3.3, pp. 412–413, for the equidistribution conclusion.
 -/
 

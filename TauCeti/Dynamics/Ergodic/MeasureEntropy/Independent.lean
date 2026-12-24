@@ -10,42 +10,46 @@ public import Mathlib.Probability.Independence.Basic
 import TauCeti.InformationTheory.PartitionEntropy.Independence
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Congr
 import TauCeti.MeasureTheory.MeasurableSpace.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy rate of a label with independent iterates
 
-The entropy rate of a label is at most its entropy, `h_μ(T, a) ≤ H_μ(a)`
-(`TauCeti.partitionEntropyRate_le`). For a measure-preserving map of a probability space and a
-measurable countable label, equality holds exactly when every itinerary has
-the largest possible entropy, `H(join_n a) = n * H(a)`
-(`TauCeti.partitionEntropyRate_eq_iff_forall`). This holds when the labels `a ∘ T^[k]` are
-independent (`TauCeti.partitionEntropyRate_of_iIndepFun`): the itinerary of length `n + 1` is the
-join of the itinerary of length `n` with the independent label `a ∘ T^[n]`.
+The entropy rate of a label is at most its entropy, $`h_{\mu}(T, a) \le H_{\mu}(a)`
+({name}`TauCeti.partitionEntropyRate_le`). For a measure-preserving map of a probability space and a
+measurable countable label, equality holds exactly when every itinerary has the largest possible
+entropy, $`H(\operatorname{join}_n(a)) = n \cdot H(a)`
+({name}`TauCeti.partitionEntropyRate_eq_iff_forall`). This holds when the labels $`a \circ T^k` are
+independent ({forward}`TauCeti.partitionEntropyRate_of_iIndepFun`): the itinerary of length $`n + 1`
+is the join of the itinerary of length $`n` with the independent label $`a \circ T^n`.
 
 For a label with finitely many values the converse holds
-(`TauCeti.iIndepFun_of_partitionEntropyRate_eq`): if `H(join_n a) = n * H(a)` for every `n`, then
-`H(join_{n+1} a) = H(join_n a) + H(a ∘ T^[n])`, so by the equality case of subadditivity
-(`TauCeti.indepFun_of_countablePartitionEntropy_pair_eq_add`) the itinerary of length `n` is
-independent of `a ∘ T^[n]`, and these independences combine into independence of all the labels
-`a ∘ T^[k]`.
+({forward}`TauCeti.iIndepFun_of_partitionEntropyRate_eq`): if
+$`H(\operatorname{join}_n(a)) = n \cdot H(a)` for every $`n`, then
+$`H(\operatorname{join}_{n+1}(a)) = H(\operatorname{join}_n(a)) + H(a \circ T^n)`, so by the
+equality case of subadditivity ({name}`TauCeti.indepFun_of_countablePartitionEntropy_pair_eq_add`)
+the itinerary of length $`n` is independent of $`a \circ T^n`, and these independences combine into
+independence of all the labels $`a \circ T^k`.
 
 ## Main results
 
-* `TauCeti.countablePartitionEntropy_iteratedPartitionLabel_of_iIndepFun`: if the labels
-  `a ∘ T^[k]` are independent, `H(join_n a) = n * H(a)`.
-* `TauCeti.partitionEntropyRate_of_iIndepFun`: if the labels `a ∘ T^[k]` are independent, the
-  rate of `a` is its entropy.
-* `TauCeti.countablePartitionEntropy_le_measureEntropy_of_iIndepFun`: system entropy also
+* {forward}`TauCeti.countablePartitionEntropy_iteratedPartitionLabel_of_iIndepFun`: if the labels
+  $`a \circ T^k` are independent, $`H(\operatorname{join}_n(a)) = n \cdot H(a)`.
+* {forward}`TauCeti.partitionEntropyRate_of_iIndepFun`: if the labels $`a \circ T^k` are
+  independent, the rate of $`a` is its entropy.
+* {forward}`TauCeti.countablePartitionEntropy_le_measureEntropy_of_iIndepFun`: system entropy also
   bounds the label entropy, including for infinite label entropy.
-* `TauCeti.iIndepFun_of_forall_countablePartitionEntropy_iteratedPartitionLabel_eq`: for a label
-  with finitely many values, `H(join_n a) = n * H(a)` for all `n` forces the labels `a ∘ T^[k]` to
-  be independent.
-* `TauCeti.partitionEntropyRate_eq_iff_iIndepFun`: for a label with finitely many values, the rate
-  of `a` is its entropy exactly when the labels `a ∘ T^[k]` are independent.
+* {forward}`TauCeti.iIndepFun_of_forall_countablePartitionEntropy_iteratedPartitionLabel_eq`: for a
+  label with finitely many values, $`H(\operatorname{join}_n(a)) = n \cdot H(a)` for all $`n` forces
+  the labels $`a \circ T^k` to be independent.
+* {forward}`TauCeti.partitionEntropyRate_eq_iff_iIndepFun`: for a label with finitely many values,
+  the rate of $`a` is its entropy exactly when the labels $`a \circ T^k` are independent.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Proposition 4.3, p. 106.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Proposition 4.3, p. 106.
 -/
 
 public section
@@ -58,9 +62,9 @@ namespace TauCeti
 variable {X ι : Type*} {mX : MeasurableSpace X} {μ : Measure X} {T : X → X} {a : X → ι}
   [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι]
 
-/-- **Independent iterates.** For a measure-preserving map of a probability space and a
-measurable countable label `a` whose iterates `a ∘ T^[k]` are independent, the length-`n`
-itinerary has entropy `n * H(a)`. -/
+/-- *Independent iterates.* For a measure-preserving map of a probability space and a measurable
+countable label {lean}`a` whose iterates $`a \circ T^k` are independent, the length-{lean}`n`
+itinerary has entropy $`n \cdot H(a)`. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_of_iIndepFun
     (hT : MeasurePreserving T μ μ) (ha : Measurable a)
     (hind : iIndepFun (fun k x ↦ a (T^[k] x)) μ) (n : ℕ) :
@@ -93,9 +97,9 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_of_iIndepFun
     rw [ih, countablePartitionEntropy_comp_of_measurePreserving (hT.iterate n) (hb 1),
       countablePartitionEntropy_iteratedPartitionLabel_one, Nat.cast_succ, add_mul, one_mul]
 
-/-- **Independent iterates.** For a measure-preserving map of a probability space and a
-measurable countable label whose iterates `a ∘ T^[k]` are independent, the entropy rate is the
-entropy: `h_μ(T, a) = H(a)`. -/
+/-- *Independent iterates.* For a measure-preserving map of a probability space and a
+measurable countable label whose iterates $`a \circ T^k` are independent, the entropy rate is the
+entropy: $`h_{\mu}(T, a) = H(a)`. -/
 theorem partitionEntropyRate_of_iIndepFun (hT : MeasurePreserving T μ μ) (ha : Measurable a)
     (hind : iIndepFun (fun k x ↦ a (T^[k] x)) μ) :
     partitionEntropyRate μ T a = countablePartitionEntropy μ a :=
@@ -159,7 +163,7 @@ theorem measureEntropy_eq_of_iIndepFun_of_entropy_ne_top
   · exact (hfin hne).trans (partitionEntropyRate_of_iIndepFun hT ha hind)
 
 /-- For labels with independent past and present, intersections of preimages over an initial
-segment `{0, ..., N - 1}` have product measure. -/
+segment $`\{0, \ldots, N - 1\}` have product measure. -/
 private lemma measure_biInter_range_eq_prod [IsProbabilityMeasure μ]
     (hstep : ∀ n, IndepFun (iteratedPartitionLabel T a n) (fun x ↦ a (T^[n] x)) μ)
     (t : ℕ → Set ι) (ht : ∀ i, MeasurableSet (t i)) (N : ℕ) :
@@ -182,9 +186,9 @@ private lemma measure_biInter_range_eq_prod [IsProbabilityMeasure μ]
     rw [Finset.range_add_one, Finset.set_biInter_insert, Set.inter_comm, hN, ih,
       Finset.prod_insert Finset.notMem_range_self, mul_comm]
 
-/-- **Maximal itinerary entropies force independence.** For a measure-preserving map of a
-probability space and a measurable label with finitely many values, if every itinerary has the
-largest possible entropy, `H(join_n a) = n * H(a)`, then the labels `a ∘ T^[k]` are
+/-- *Maximal itinerary entropies force independence.* For a measure-preserving map of a probability
+space and a measurable label with finitely many values, if every itinerary has the largest possible
+entropy, $`H(\operatorname{join}_n(a)) = n \cdot H(a)`, then the labels $`a \circ T^k` are
 independent. -/
 theorem iIndepFun_of_forall_countablePartitionEntropy_iteratedPartitionLabel_eq [Finite ι]
     [IsProbabilityMeasure μ] (hT : MeasurePreserving T μ μ) (ha : Measurable a)
@@ -226,9 +230,9 @@ theorem iIndepFun_of_forall_countablePartitionEntropy_iteratedPartitionLabel_eq 
   rw [← hinter, key, ← Finset.prod_subset hN fun i _ hi ↦ by simp [t, hi]]
   exact Finset.prod_congr rfl fun i hi ↦ by simp [t, hi]
 
-/-- **Maximal rate forces independence.** For a measure-preserving map of a probability space and
-a measurable label with finitely many values, if the entropy rate of `a` equals its entropy, the
-labels `a ∘ T^[k]` are independent. -/
+/-- *Maximal rate forces independence.* For a measure-preserving map of a probability space and a
+measurable label with finitely many values, if the entropy rate of {lean}`a` equals its entropy, the
+labels $`a \circ T^k` are independent. -/
 theorem iIndepFun_of_partitionEntropyRate_eq [Finite ι] [IsProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) (ha : Measurable a)
     (h : partitionEntropyRate μ T a = countablePartitionEntropy μ a) :
@@ -236,9 +240,9 @@ theorem iIndepFun_of_partitionEntropyRate_eq [Finite ι] [IsProbabilityMeasure �
   iIndepFun_of_forall_countablePartitionEntropy_iteratedPartitionLabel_eq hT ha
     ((partitionEntropyRate_eq_iff_forall hT ha).mp h)
 
-/-- **Equality case of `h_μ(T, a) ≤ H_μ(a)`.** For a measure-preserving map of a probability space
-and a measurable label with finitely many values, the entropy rate of `a` equals its entropy
-exactly when the labels `a ∘ T^[k]` are independent. -/
+/-- *Equality case of $`h_{\mu}(T, a) \le H_{\mu}(a)`.* For a measure-preserving map of a
+probability space and a measurable label with finitely many values, the entropy rate of {lean}`a`
+equals its entropy exactly when the labels $`a \circ T^k` are independent. -/
 theorem partitionEntropyRate_eq_iff_iIndepFun [Finite ι] [IsProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) (ha : Measurable a) :
     partitionEntropyRate μ T a = countablePartitionEntropy μ a ↔

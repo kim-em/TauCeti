@@ -9,6 +9,8 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import TauCeti.Dynamics.Ergodic.Factor
 import Mathlib.Probability.Kernel.Composition.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Factor maps of a joint kernel law
 

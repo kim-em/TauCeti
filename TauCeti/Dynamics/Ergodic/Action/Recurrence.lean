@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Dynamics.Ergodic.Conservative
 
+set_option doc.verso true
+
 /-!
 # Recurrence inside a prescribed measurable set
 
@@ -25,8 +27,8 @@ namespace MeasureTheory.Conservative
 variable {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
   [SecondCountableTopology Y] {ν : Measure Y} {T : Y → Y}
 
-/-- For almost every `y ∈ Q` with an open orbit map, each neighborhood `V` of the identity
-gives infinitely many returns to `Q` of the form `g • y` with `g ∈ V`. -/
+/-- For almost every $`y \in Q` with an open orbit map, each neighborhood $`V` of the identity
+gives infinitely many returns to {lean}`Q` of the form $`g \cdot y` with $`g \in V`. -/
 theorem ae_frequently_smul_return (G : Type*) [Monoid G] [TopologicalSpace G]
     [MulAction G Y]
     (hT : Conservative T ν) {Q : Set Y} (hQ : NullMeasurableSet Q ν) :

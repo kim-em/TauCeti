@@ -10,6 +10,8 @@ public import Mathlib.Dynamics.Flow
 import Mathlib.Order.Filter.AtTopBot.Field
 import TauCeti.Dynamics.Flow.Basic
 
+set_option doc.verso true
+
 /-!
 # Hyperbolic local product structure for flows
 
@@ -19,9 +21,9 @@ small time shifts giving local intersections and uniform exponential contraction
 
 ## References
 
-* R. Bowen and D. Ruelle, *The ergodic theory of Axiom A flows*,
+* R. Bowen and D. Ruelle, _The ergodic theory of Axiom A flows_,
   Invent. Math. 29 (1975), 181–202, §1: the local strong stable and unstable sets.
-* R. Bowen, *Periodic points and measures for Axiom A diffeomorphisms*,
+* R. Bowen, _Periodic points and measures for Axiom A diffeomorphisms_,
   Trans. Amer. Math. Soc. 154 (1971), 377–397: the axioms (A2) and (A3), whose flow
   analogues define hyperbolic local product structure.
 -/
@@ -35,14 +37,17 @@ namespace Flow
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- The local strong stable set: the points `y` with `dist (g t x) (g t y) ≤ δ` for all `t ≥ 0`
-and `dist (g t x) (g t y) → 0` as `t → ∞`, comparing the two orbits at equal times. -/
+/-- The local strong stable set: the points $`y` with
+$`\operatorname{dist}(g(t, x), g(t, y)) \le \delta` for all $`t \ge 0` and
+$`\operatorname{dist}(g(t, x), g(t, y)) \to 0` as $`t \to \infty`, comparing the two orbits at equal
+times. -/
 def localStrongStableSet (g : Flow ℝ X) (x : X) (δ : ℝ) : Set X :=
   {y | (∀ t : ℝ, 0 ≤ t → dist (g t x) (g t y) ≤ δ) ∧
     Tendsto (fun t : ℝ ↦ dist (g t x) (g t y)) atTop (𝓝 0)}
 
-/-- The local strong unstable set: the points `y` with `dist (g (-t) x) (g (-t) y) ≤ δ` for all
-`t ≥ 0` and tending to `0` as `t → ∞`; it is the local strong stable set of the reversed flow. -/
+/-- The local strong unstable set: the points $`y` with
+$`\operatorname{dist} (g (-t) x) (g (-t) y) \le \delta` for all $`t \ge 0` and tending to $`0` as
+$`t \to \infty`; it is the local strong stable set of the reversed flow. -/
 def localStrongUnstableSet (g : Flow ℝ X) (x : X) (δ : ℝ) : Set X :=
   g.reverse.localStrongStableSet x δ
 
@@ -100,7 +105,7 @@ theorem localStrongUnstableSet_mono (h : δ ≤ ε) :
   localStrongStableSet_mono h
 
 /-- Membership of a pair moved by the flow in the local strong stable set: the bound is required
-from time `s` onwards. -/
+from time {lean}`s` onwards. -/
 theorem apply_mem_localStrongStableSet_iff (s : ℝ) :
     g s y ∈ g.localStrongStableSet (g s x) δ ↔
       (∀ t : ℝ, s ≤ t → dist (g t x) (g t y) ≤ δ) ∧
@@ -113,7 +118,7 @@ theorem apply_mem_localStrongStableSet_iff (s : ℝ) :
     rwa [map_add_atTop_eq] at h
 
 /-- Membership of a pair moved backwards by the flow in the local strong unstable set: the bound
-is required from backward time `s` onwards. -/
+is required from backward time {lean}`s` onwards. -/
 theorem apply_neg_mem_localStrongUnstableSet_iff (s : ℝ) :
     g (-s) y ∈ g.localStrongUnstableSet (g (-s) x) δ ↔
       (∀ t : ℝ, s ≤ t → dist (g (-t) x) (g (-t) y) ≤ δ) ∧
@@ -143,11 +148,11 @@ namespace TauCeti
 variable {X : Type*} [PseudoMetricSpace X]
 
 /-- A fixed-point-free flow has hyperbolic local product structure when, at every small scale
-`δ`, close points `x` and `z` have a unique time shift `v ∈ [-δ, δ]` for which the local strong
-stable set of `g v x` meets the local strong unstable set of `z`, and, at some scale `δ*`, the
-local strong stable and unstable sets contract exponentially, at rate `c * exp (-(κ * t))`, in
-their respective time directions. These axioms are the flow analogues of Bowen's (A2) and (A3)
-in *Periodic points and measures for Axiom A diffeomorphisms*. -/
+$`\delta`, close points $`x` and $`z` have a unique time shift $`v \in [-\delta, \delta]` for which
+the local strong stable set of $`g(v, x)` meets the local strong unstable set of $`z`, and, at some
+scale $`\delta^*`, the local strong stable and unstable sets contract exponentially, at rate
+$`c \cdot \exp (-(\kappa \cdot t))`, in their respective time directions. These axioms are the flow
+analogues of Bowen's (A2) and (A3) in _Periodic points and measures for Axiom A diffeomorphisms_. -/
 structure HasFlowHyperbolicLocalProductStructure (g : Flow ℝ X) : Prop where
   no_fixed_point : ∀ x, ∃ t : ℝ, g t x ≠ x
   gluing : ∃ δ₀ > (0 : ℝ), ∀ δ ∈ Ioc 0 δ₀, ∃ e > (0 : ℝ),

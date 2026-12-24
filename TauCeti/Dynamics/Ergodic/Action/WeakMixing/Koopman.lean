@@ -12,55 +12,63 @@ import TauCeti.Analysis.Semigroups.Group.SpectralMeasure.Correlation
 import TauCeti.Analysis.SpecificLimits.Cesaro.Integral
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak mixing in `L²` and eigenfunctions
+# Weak mixing in $`L^2` and eigenfunctions
 
-Let `ℝ` act jointly measurably on `X`, preserving a finite measure `μ`, and let `U_t` be the
-Koopman group on complex `L²(μ)`, `U_t f = f ∘ (t +ᵥ ·)` (`TauCeti.koopmanGroup`).
+Let $`\mathbb{R}` act jointly measurably on $`X`, preserving a finite measure $`\mu`, and let $`U_t`
+be the Koopman group on complex $`L^2(\mu)`, $`U_t f = f \circ (t +_v \cdot)`
+({name}`TauCeti.koopmanGroup`).
 
-The action is weakly mixing exactly when, for all `f g ∈ L²(μ)`, the centered correlations
-`⟪g, U_t f⟫ - (∫ f) conj (∫ g)` tend to `0` in Cesàro mean in absolute value:
-`T⁻¹ ∫₀ᵀ |⟪g, U_t f⟫ - (∫ f) conj (∫ g)| dt → 0`
-(`MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_norm_inner_koopmanGroup`). For
-indicator functions `f = 1_A`, `g = 1_B` the centered correlation is
-`μ((t +ᵥ ·)⁻¹' A ∩ B) - μ(A) μ(B)`, which gives one direction. For the other, the set of pairs
-`(f, g)` with vanishing Cesàro mean is closed under addition in each variable, since the centered
-correlation is additive in each, and closed, since it is Lipschitz in each variable uniformly in
-`t`; simple functions are dense in `L²(μ)`.
+The action is weakly mixing exactly when, for all $`f g \in L^2(\mu)`, the centered correlations
+$`\langle g, U_t f\rangle - \left(\int f\right) \operatorname{conj}\left(\int g\right)` tend to $`0`
+in Cesàro mean in absolute value:
+$`T^{-1} \int_0^T \left|\langle g, U_t f\rangle - \left(\int f\right) \operatorname{conj}\left(\int g\right)\right| \, dt \to 0`
+({forward}`MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_norm_inner_koopmanGroup`). For
+indicator functions $`f = 1_A`, $`g = 1_B` the centered correlation is
+$`\mu((t +_v \cdot)^{-1}(A) \cap B) - \mu(A) \mu(B)`, which gives one direction. For the other, the
+set of pairs $`(f, g)` with vanishing Cesàro mean is closed under addition in each variable, since
+the centered correlation is additive in each, and closed, since it is Lipschitz in each variable
+uniformly in $`t`; simple functions are dense in $`L^2(\mu)`.
 
-As a consequence, a measurable eigenfunction of a weakly mixing action is almost everywhere
-constant (`MeasureTheory.Measure.IsWeaklyMixing.exists_ae_eq_const_of_eigenfunction`): the action
-is ergodic, so for frequency `0` the eigenfunction is almost invariant, hence constant; for a
-frequency `a ≠ 0` it is in `L²(μ)`, has integral `0` because `∫ f = exp(2πiat) ∫ f`, and its
-centered correlation `⟪f, U_t f⟫ = exp(2πiat) ‖f‖²` has constant absolute value `‖f‖²`, which
+As a consequence, a measurable eigenfunction of a weakly mixing action is almost everywhere constant
+({forward}`MeasureTheory.Measure.IsWeaklyMixing.exists_ae_eq_const_of_eigenfunction`): the action is
+ergodic, so for frequency $`0` the eigenfunction is almost invariant, hence constant; for a
+frequency $`a \ne 0` it is in $`L^2(\mu)`, has integral $`0` because
+$`\int f = \exp(2\pi i a t) \int f`, and its centered correlation
+$`\langle f, U_t f\rangle = \exp(2\pi i a t) \|f\|^2` has constant absolute value $`\|f\|^2`, which
 must therefore vanish. This is the easy half of the eigenfunction criterion for weak mixing.
 
 Conversely, for a probability measure, if every measurable eigenfunction is almost everywhere
 constant then the action is weakly mixing
-(`MeasureTheory.Measure.isWeaklyMixing_of_forall_eigenfunction`), so weak mixing is equivalent to
-the triviality of eigenfunctions (`MeasureTheory.Measure.isWeaklyMixing_iff_forall_eigenfunction`).
-Every Koopman eigenvector is then a multiple of `1`, so the centered parts `f - (∫ f) 1` and
-`g - (∫ g) 1` are orthogonal to every eigenspace of the Koopman group, and their correlation is
-the centered correlation of `f` and `g`. Its Cesàro averages vanish by the spectral theory of
-unitary groups: Bochner's theorem, Wiener's lemma and the atomic-mass identity, then
-polarization (`IsUnitary.tendsto_average_norm_inner_sub_of_forall_mem_eigenspace` in the namespace
-`TauCeti.Semigroups.StronglyContinuousGroup`).
+({forward}`MeasureTheory.Measure.isWeaklyMixing_of_forall_eigenfunction`), so weak mixing is
+equivalent to the triviality of eigenfunctions
+({forward}`MeasureTheory.Measure.isWeaklyMixing_iff_forall_eigenfunction`). Every Koopman
+eigenvector is then a multiple of $`1`, so the centered parts $`f - \left(\int f\right) 1` and
+$`g - \left(\int g\right) 1` are orthogonal to every eigenspace of the Koopman group, and their
+correlation is the centered correlation of $`f` and $`g`. Its Cesàro averages vanish by the spectral
+theory of unitary groups: Bochner's theorem, Wiener's lemma and the atomic-mass identity, then
+polarization
+({name (full := TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.tendsto_average_norm_inner_sub_of_forall_mem_eigenspace)}`IsUnitary.tendsto_average_norm_inner_sub_of_forall_mem_eigenspace`
+in the namespace {name}`TauCeti.Semigroups.StronglyContinuousGroup`).
 
 ## Main results
 
-* `MeasureTheory.Measure.IsWeaklyMixing.tendsto_average_norm_inner_koopmanGroup`: the `L²` form
-  of weak mixing;
-* `MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_norm_inner_koopmanGroup`: weak mixing
-  is equivalent to its `L²` form;
-* `MeasureTheory.Measure.IsWeaklyMixing.exists_ae_eq_const_of_eigenfunction`: every measurable
-  eigenfunction of a weakly mixing action is almost everywhere constant;
-* `MeasureTheory.Measure.isWeaklyMixing_iff_forall_eigenfunction`: the eigenfunction criterion,
-  for a probability measure.
+* {forward}`MeasureTheory.Measure.IsWeaklyMixing.tendsto_average_norm_inner_koopmanGroup`: the
+  $`L^2` form of weak mixing;
+* {forward}`MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_norm_inner_koopmanGroup`: weak
+  mixing is equivalent to its $`L^2` form;
+* {forward}`MeasureTheory.Measure.IsWeaklyMixing.exists_ae_eq_const_of_eigenfunction`: every
+  measurable eigenfunction of a weakly mixing action is almost everywhere constant;
+* {forward}`MeasureTheory.Measure.isWeaklyMixing_iff_forall_eigenfunction`: the eigenfunction
+  criterion, for a probability measure.
 
 ## References
 
-* M. Hochman, *Notes on ergodic theory*, 2012, Section 6.1 (for actions of `ℤ`).
+* M. Hochman, _Notes on ergodic theory_, 2012, Section 6.1 (for actions of $`\mathbb{Z}`).
 -/
 
 public section
@@ -79,8 +87,9 @@ section Correlation
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   (U : StronglyContinuousGroup H) (e : H)
 
-/-- The centered correlation `⟪g, U_t f⟫ - ⟪e, f⟫ ⟪g, e⟫` of a group `U` relative to a vector
-`e`. For the Koopman group and `e = 1`, it is `⟪g, U_t f⟫ - (∫ f) conj (∫ g)`. -/
+/-- The centered correlation $`\langle g, U_t f\rangle - \langle e, f\rangle \langle g, e\rangle` of
+a group {lean}`U` relative to a vector {lean}`e`. For the Koopman group and $`e = 1`, it is
+$`\langle g, U_t f\rangle - \left(\int f\right) \operatorname{conj}\left(\int g\right)`. -/
 private def corr (f g : H) (t : ℝ) : ℂ :=
   ⟪g, U t f⟫_ℂ - ⟪e, f⟫_ℂ * ⟪g, e⟫_ℂ
 
@@ -119,7 +128,7 @@ private theorem norm_corr_le (hU : U.IsUnitary) (f g : H) (t : ℝ) :
 
 end Correlation
 
-/-! ### The `L²` form of weak mixing -/
+/-! ### The $`L^2` form of weak mixing -/
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
 
@@ -166,10 +175,10 @@ private theorem norm_corr_indicatorConstLp {A B : Set X} (hA : MeasurableSet A)
   rw [corr_indicatorConstLp, norm_mul, norm_mul, RCLike.norm_conj, Complex.norm_real,
     Real.norm_eq_abs]
 
-/-- **The `L²` form of weak mixing.** For a weakly mixing jointly measurable action of `ℝ`
-preserving a finite measure `μ`, and all `f g` in complex `L²(μ)`, the centered correlations
-`⟪g, U_t f⟫ - (∫ f) conj (∫ g)` of the Koopman group tend to `0` in Cesàro mean in absolute
-value. -/
+/-- *The $`L^2` form of weak mixing.* For a weakly mixing jointly measurable action of $`\mathbb{R}`
+preserving a finite measure {lean}`μ`, and all $`f, g` in complex $`L^2(\mu)`, the centered
+correlations $`\langle g, U_t f\rangle - \left(\int f\right) \operatorname{conj}\left(\int g\right)`
+of the Koopman group tend to $`0` in Cesàro mean in absolute value. -/
 theorem IsWeaklyMixing.tendsto_average_norm_inner_koopmanGroup (h : IsWeaklyMixing μ)
     (f g : Lp ℂ 2 μ) :
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T,
@@ -213,10 +222,11 @@ theorem IsWeaklyMixing.tendsto_average_norm_inner_koopmanGroup (h : IsWeaklyMixi
     exact isClosed_setOf_tendsto_average_norm (continuous_corr U e f) (corr_add_right U e f)
       (C := (1 + ‖e‖ ^ 2) * ‖f‖) fun g t => (norm_corr_le e hU f g t).trans_eq (by ring)
 
-/-- **Weak mixing is equivalent to its `L²` form.** A jointly measurable action of `ℝ` preserving
-a finite measure `μ` is weakly mixing exactly when, for all `f g` in complex `L²(μ)`, the
-centered correlations `⟪g, U_t f⟫ - (∫ f) conj (∫ g)` of the Koopman group tend to `0` in Cesàro
-mean in absolute value. -/
+/-- *Weak mixing is equivalent to its $`L^2` form.* A jointly measurable action of $`\mathbb{R}`
+preserving a finite measure {lean}`μ` is weakly mixing exactly when, for all $`f, g` in complex
+$`L^2(\mu)`, the centered correlations
+$`\langle g, U_t f\rangle - \left(\int f\right) \operatorname{conj}\left(\int g\right)` of the
+Koopman group tend to $`0` in Cesàro mean in absolute value. -/
 theorem isWeaklyMixing_iff_tendsto_average_norm_inner_koopmanGroup :
     IsWeaklyMixing μ ↔ ∀ f g : Lp ℂ 2 μ,
       Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T,
@@ -231,10 +241,11 @@ theorem isWeaklyMixing_iff_tendsto_average_norm_inner_koopmanGroup :
 
 /-! ### Eigenfunctions of a weakly mixing action -/
 
-/-- **Eigenfunctions of a weakly mixing action are constant.** For a weakly mixing jointly
-measurable action of `ℝ` preserving a finite measure `μ`, every a.e. strongly measurable
-`f : X → ℂ` with, for some `a` and every `t`, `f(t +ᵥ x) = exp(2πiat) f(x)` for almost every `x`,
-is almost everywhere constant. This is one half of the eigenfunction criterion for weak mixing. -/
+/-- *Eigenfunctions of a weakly mixing action are constant.* For a weakly mixing jointly measurable
+action of $`\mathbb{R}` preserving a finite measure {lean}`μ`, every a.e. strongly measurable
+$`f : X \to \mathbb{C}` with, for some {lean}`a` and every $`t`,
+$`f(t +_v x) = \exp(2\pi i a t) f(x)` for almost every $`x`, is almost everywhere constant. This is
+one half of the eigenfunction criterion for weak mixing. -/
 theorem IsWeaklyMixing.exists_ae_eq_const_of_eigenfunction (h : IsWeaklyMixing μ) {f : X → ℂ}
     (hf : AEStronglyMeasurable f μ) {a : ℝ}
     (heig : ∀ t : ℝ, (fun x => f (t +ᵥ x)) =ᵐ[μ]
@@ -280,10 +291,10 @@ theorem IsWeaklyMixing.exists_ae_eq_const_of_eigenfunction (h : IsWeaklyMixing �
 
 /-! ### The eigenfunction criterion -/
 
-/-- **Trivial eigenfunctions imply weak mixing.** For a jointly measurable action of `ℝ`
-preserving a probability measure `μ`, if every a.e. strongly measurable `f : X → ℂ` with, for some
-`a` and every `t`, `f(t +ᵥ x) = exp(2πiat) f(x)` for almost every `x`, is almost everywhere
-constant, then the action is weakly mixing. -/
+/-- *Trivial eigenfunctions imply weak mixing.* For a jointly measurable action of $`\mathbb{R}`
+preserving a probability measure {lean}`μ`, if every a.e. strongly measurable
+$`f : X \to \mathbb{C}` with, for some $`a` and every $`t`, $`f(t +_v x) = \exp(2\pi i a t) f(x)`
+for almost every $`x`, is almost everywhere constant, then the action is weakly mixing. -/
 theorem isWeaklyMixing_of_forall_eigenfunction [IsProbabilityMeasure μ]
     (h : ∀ f : X → ℂ, AEStronglyMeasurable f μ → ∀ a : ℝ,
       (∀ t : ℝ, (fun x => f (t +ᵥ x)) =ᵐ[μ]
@@ -311,10 +322,10 @@ theorem isWeaklyMixing_of_forall_eigenfunction [IsProbabilityMeasure μ]
     rw [h₁, h₂, Pi.smul_apply, h₃]
     simp only [Function.const_apply, smul_eq_mul, mul_one]
 
-/-- **The eigenfunction criterion for weak mixing.** A jointly measurable action of `ℝ` preserving
-a probability measure `μ` is weakly mixing exactly when every a.e. strongly measurable
-`f : X → ℂ` with, for some `a` and every `t`, `f(t +ᵥ x) = exp(2πiat) f(x)` for almost every
-`x`, is almost everywhere constant. -/
+/-- *The eigenfunction criterion for weak mixing.* A jointly measurable action of $`\mathbb{R}`
+preserving a probability measure {lean}`μ` is weakly mixing exactly when every a.e. strongly
+measurable $`f : X \to \mathbb{C}` with, for some $`a` and every $`t`,
+$`f(t +_v x) = \exp(2\pi i a t) f(x)` for almost every $`x`, is almost everywhere constant. -/
 theorem isWeaklyMixing_iff_forall_eigenfunction [IsProbabilityMeasure μ] :
     IsWeaklyMixing μ ↔ ∀ f : X → ℂ, AEStronglyMeasurable f μ → ∀ a : ℝ,
       (∀ t : ℝ, (fun x => f (t +ᵥ x)) =ᵐ[μ]

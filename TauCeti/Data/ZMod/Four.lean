@@ -15,24 +15,28 @@ set_option doc.verso true
 /-!
 # The carry from $`\mathbb{Z}/4` to $`\mathbb{F}_2`
 
-A residue $`x` modulo four has canonical representative `x.val ∈ {0, 1, 2, 3}`, whose binary digits
-are `x mod 2` and the carry `⌊x.val / 2⌋`. Reducing the carry modulo two gives the function
-`ZMod.carryFour : ℤ/4 → 𝔽₂`. Its failure to be additive is measured by the product of the residues
-modulo two: `⌊(u + v)/2⌋ = ⌊u/2⌋ + ⌊v/2⌋ + (u mod 2)(v mod 2)`. This is the identity behind the
-vanishing of the cup square of a class of $`H^1(G, \mathbb{F}_2)` that lifts to a character to
-$`\mathbb{Z}/4`.
+A residue $`x` modulo four has canonical representative {name}`ZMod.val` of $`x`, in
+$`\{0, 1, 2, 3\}`, whose binary digits are $`x \bmod 2` and the carry
+$`\lfloor \operatorname{val}(x) / 2 \rfloor`. Reducing the carry modulo two gives the function
+{forward}`ZMod.carryFour`, a map $`\mathbb{Z}/4 \to \mathbb{F}_2`. Its failure to be additive is
+measured by the product of the residues modulo two:
+$`\lfloor (u + v)/2 \rfloor = \lfloor u/2 \rfloor + \lfloor v/2 \rfloor + (u \bmod 2)(v \bmod 2)`.
+This is the identity behind the vanishing of the cup square of a class of $`H^1(G, \mathbb{F}_2)`
+that lifts to a character to $`\mathbb{Z}/4`.
 
 ## Main results
 
-* {forward}`ZMod.carryFour`: the carry `⌊x.val / 2⌋ : ℤ/4 → 𝔽₂`.
+* {forward}`ZMod.carryFour`: the carry
+  $`\lfloor \operatorname{val}(x) / 2 \rfloor : \mathbb{Z}/4 \to \mathbb{F}_2`.
 * {forward}`ZMod.carryFour_add`: *the carry identity*
-  `⌊(u + v)/2⌋ = ⌊u/2⌋ + ⌊v/2⌋ + (u mod 2)(v mod 2)`.
+  $`\lfloor (u + v)/2 \rfloor = \lfloor u/2 \rfloor + \lfloor v/2 \rfloor + (u \bmod 2)(v \bmod 2)`.
 * {forward}`ZMod.carryFour_zero`: the carry of $`0` is $`0`.
 * {forward}`ZMod.cast_add_two_mul_cast_sub_mul`: the lift $`(u, s) \mapsto u + 2s` of a pair of
-  residues modulo two to $`\mathbb{Z}/4` is additive up to the carry `u v` in the second coordinate.
+  residues modulo two to $`\mathbb{Z}/4` is additive up to the carry $`u v` in the second
+  coordinate.
 * {forward}`ZMod.cast_cast_add_two_mul_cast`: that lift reduces to its first coordinate modulo $`2`.
-* {forward}`ZMod.cast_add_two_mul_cast_sub_add_eq_zero`: if $`a - b + c = 0` and `p - q + r = c a`
-  in $`\mathbb{F}_2`, the lifts `a + 2 p`, `b + 2 q`, `c + 2 r` have alternating sum $`0` in
+* {forward}`ZMod.cast_add_two_mul_cast_sub_add_eq_zero`: if $`a - b + c = 0` and $`p - q + r = c a`
+  in $`\mathbb{F}_2`, the lifts $`a + 2 p`, $`b + 2 q`, $`c + 2 r` have alternating sum $`0` in
   $`\mathbb{Z}/4`.
 * {forward}`ZMod.castHom_eq_zero_of_two_smul_eq_zero`: an element of $`\mathbb{Z}/4` killed by $`2`
   reduces to $`0` modulo $`2`.
@@ -50,8 +54,8 @@ public section
 
 namespace ZMod
 
-/-- The carry `⌊x.val / 2⌋ : ℤ/4 → 𝔽₂`: the binary digit of weight two of the canonical
-representative of a residue modulo four. -/
+/-- The carry $`\lfloor \operatorname{val}(x) / 2 \rfloor : \mathbb{Z}/4 \to \mathbb{F}_2`: the
+binary digit of weight two of the canonical representative of a residue modulo four. -/
 def carryFour (x : ZMod 4) : ZMod 2 := ((x.val / 2 : ℕ) : ZMod 2)
 
 /-- The carry of $`0` is $`0`. -/
@@ -59,7 +63,8 @@ def carryFour (x : ZMod 4) : ZMod 2 := ((x.val / 2 : ℕ) : ZMod 2)
 theorem carryFour_zero : carryFour 0 = 0 := by
   decide
 
-/-- *The carry identity in $`\mathbb{Z}/4`*: `⌊(u + v)/2⌋ = ⌊u/2⌋ + ⌊v/2⌋ + (u mod 2)(v mod 2)` in
+/-- *The carry identity in $`\mathbb{Z}/4`*:
+$`\lfloor (u + v)/2 \rfloor = \lfloor u/2 \rfloor + \lfloor v/2 \rfloor + (u \bmod 2)(v \bmod 2)` in
 $`\mathbb{F}_2`. -/
 @[simp]
 theorem carryFour_add (u v : ZMod 4) :
@@ -67,7 +72,7 @@ theorem carryFour_add (u v : ZMod 4) :
   decide +revert
 
 /-- *The lift $`(u, s) \mapsto u + 2s` of two residues modulo two to $`\mathbb{Z}/4` is additive up
-to the carry*: `(u + v) + 2 (s + t - u v) = (u + 2 s) + (v + 2 t)` in $`\mathbb{Z}/4`, where the
+to the carry*: $`(u + v) + 2 (s + t - u v) = (u + 2 s) + (v + 2 t)` in $`\mathbb{Z}/4`, where the
 residues are lifted through {name}`ZMod.cast`. This is the identity that turns a character
 $`G \to \mathbb{F}_2` with vanishing cup square into a character $`G \to \mathbb{Z}/4`. -/
 theorem cast_add_two_mul_cast_sub_mul (u v s t : ZMod 2) :
@@ -76,8 +81,8 @@ theorem cast_add_two_mul_cast_sub_mul (u v s t : ZMod 2) :
   decide +revert
 
 /-- The lift $`(u, s) \mapsto u + 2s` on the three faces of a $`2`-simplex: if $`a - b + c = 0` and
-`p - q + r = c a` in $`\mathbb{F}_2`, the lifts `a + 2 p`, `b + 2 q`, `c + 2 r` have alternating sum
-$`0` in $`\mathbb{Z}/4`. -/
+$`p - q + r = c a` in $`\mathbb{F}_2`, the lifts $`a + 2 p`, $`b + 2 q`, $`c + 2 r` have alternating
+sum $`0` in $`\mathbb{Z}/4`. -/
 theorem cast_add_two_mul_cast_sub_add_eq_zero {a b c p q r : ZMod 2} (h : a - b + c = 0)
     (h' : p - q + r = c * a) :
     ((cast a : ZMod 4) + 2 * cast p) - ((cast b : ZMod 4) + 2 * cast q) +

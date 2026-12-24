@@ -18,6 +18,8 @@ import TauCeti.InformationTheory.LabelEntropy.WeakConvergence
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.MeasureTheory.Measure.SmallPartition
 
+set_option doc.verso true
+
 /-!
 # Invariant measures bound topological pressure from above
 

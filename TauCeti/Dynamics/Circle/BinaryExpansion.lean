@@ -11,24 +11,27 @@ public import Mathlib.Dynamics.SymbolicDynamics.Basic
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import Mathlib.Topology.UniformSpace.DiscreteUniformity
 import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary expansion as a factor map onto the circle
 
-Binary expansion `x ↦ ∑ xᵢ 2^(-(i+1))` (Mathlib's `Real.ofDigits`), read in `UnitAddCircle`, is a
-continuous surjection from the one-sided full shift on `Fin 2` onto the circle which
-semiconjugates the shift to the doubling map `z ↦ 2 • z`. So the doubling map is a factor of the
-one-sided full shift on two symbols.
+Binary expansion $`x \mapsto \sum_i x_i 2^{-(i+1)}` (Mathlib's {name}`Real.ofDigits`), read in
+{name}`UnitAddCircle`, is a continuous surjection from the one-sided full shift on {lean}`Fin 2`
+onto the circle which semiconjugates the shift to the doubling map $`z \mapsto 2 \cdot z`. So the
+doubling map is a factor of the one-sided full shift on two symbols.
 
 ## Main results
 
-* `TauCeti.binaryExpansion`: the point of the circle with given binary digits, the class of
-  `Real.ofDigits x` (`TauCeti.binaryExpansion_apply`).
-* `TauCeti.continuous_binaryExpansion`, `TauCeti.binaryExpansion_surjective`: it is a continuous
-  surjection.
-* `TauCeti.uniformContinuous_binaryExpansion`: it is uniformly continuous for the product of
-  discrete uniformities on `ℕ → Fin 2`.
-* `TauCeti.semiconj_binaryExpansion`: it turns the shift into the doubling map.
+* {forward}`TauCeti.binaryExpansion`: the point of the circle with given binary digits, the class of
+  {forward_lean}`Real.ofDigits x` ({forward}`TauCeti.binaryExpansion_apply`).
+* {forward}`TauCeti.continuous_binaryExpansion`, {forward}`TauCeti.binaryExpansion_surjective`: it
+  is a continuous surjection.
+* {forward}`TauCeti.uniformContinuous_binaryExpansion`: it is uniformly continuous for the product
+  of discrete uniformities on {lean}`ℕ → Fin 2`.
+* {forward}`TauCeti.semiconj_binaryExpansion`: it turns the shift into the doubling map.
 -/
 
 public section
@@ -37,28 +40,29 @@ namespace TauCeti
 
 open Set
 
-/-- The point of the circle with binary digits `x`, that is, the class of `Real.ofDigits x`. -/
+/-- The point of the circle with binary digits {lean}`x`, that is, the class of
+{lean}`Real.ofDigits x`. -/
 noncomputable def binaryExpansion (x : ℕ → Fin 2) : UnitAddCircle :=
   (Real.ofDigits x : UnitAddCircle)
 
-/-- Binary expansion is the class of `Real.ofDigits x` in the circle. -/
+/-- Binary expansion is the class of {lean}`Real.ofDigits x` in the circle. -/
 theorem binaryExpansion_apply (x : ℕ → Fin 2) :
     binaryExpansion x = (Real.ofDigits x : UnitAddCircle) :=
   (rfl)
 
-/-- Binary expansion is `Real.ofDigits` followed by the projection onto the circle. -/
+/-- Binary expansion is {name}`Real.ofDigits` followed by the projection onto the circle. -/
 theorem binaryExpansion_eq_comp :
     binaryExpansion = ((↑) : ℝ → UnitAddCircle) ∘ Real.ofDigits :=
   funext binaryExpansion_apply
 
-/-- Binary expansion is continuous for the product of discrete topologies on `ℕ → Fin 2`. -/
+/-- Binary expansion is continuous for the product of discrete topologies on {lean}`ℕ → Fin 2`. -/
 theorem continuous_binaryExpansion : Continuous binaryExpansion := by
   rw [binaryExpansion_eq_comp]
   exact (AddCircle.continuous_mk' 1).comp Real.continuous_ofDigits
 
 /-- Binary expansion is uniformly continuous for the product of discrete uniformities on
-`ℕ → Fin 2`. The uniformity `u` on `Fin 2` is an implicit argument, found by unification, since
-Mathlib has no global uniform structure on `Fin 2`. -/
+{lean}`ℕ → Fin 2`. The uniformity {lean}`u` on {lean}`Fin 2` is an implicit argument, found by
+unification, since Mathlib has no global uniform structure on {lean}`Fin 2`. -/
 theorem uniformContinuous_binaryExpansion {u : UniformSpace (Fin 2)} [DiscreteUniformity (Fin 2)] :
     UniformContinuous binaryExpansion := by
   refine CompactSpace.uniformContinuous_of_continuous ?_

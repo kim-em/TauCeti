@@ -11,16 +11,19 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Dynamics.Ergodic.EmpiricalMeasure
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Measure.Portmanteau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of empirical probabilities
 
-`TauCeti.isCompact_closure_range_flowEmpiricalProbability` gives compactness under
-tightness at large times. Every weak limit gives mass zero to sets that satisfy
-the open neighborhood bounds in `TauCeti.measure_eq_zero_of_tendsto_flowEmpiricalProbability`.
+{forward}`TauCeti.isCompact_closure_range_flowEmpiricalProbability` gives compactness under
+tightness at large times. Every weak limit gives mass zero to sets that satisfy the open
+neighborhood bounds in {forward}`TauCeti.measure_eq_zero_of_tendsto_flowEmpiricalProbability`.
 
 Every weak limit has support in the closure of the trajectory.
-By `TauCeti.measurePreserving_of_tendsto_flowEmpiricalProbability`, each continuous
+By {forward}`TauCeti.measurePreserving_of_tendsto_flowEmpiricalProbability`, each continuous
 map that shifts time along the trajectory preserves this limit.
 
 Under tightness at large times, the empirical probabilities converge weakly
@@ -28,7 +31,7 @@ if all their weak limits agree.
 
 ## References
 
-* Nimish A. Shah, *Unipotent Flows on Homogeneous Spaces*, PhD thesis (1994),
+* Nimish A. Shah, _Unipotent Flows on Homogeneous Spaces_, PhD thesis (1994),
   Theorem 2.29 and its proof, pp. 29–30, on probability limits and invariance.
 -/
 

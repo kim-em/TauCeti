@@ -18,6 +18,8 @@ import TauCeti.InformationTheory.PartitionEntropy.Finite
 import TauCeti.InformationTheory.PartitionEntropy.Kernel
 import TauCeti.Probability.Kernel.ProbabilityMeasure
 
+set_option doc.verso true
+
 /-!
 # Entropy of invariant probability kernels
 
@@ -193,7 +195,7 @@ theorem partitionEntropyRate_kernel_comp (hT : Measurable T)
   simp only [η, g, TauCeti.Probability.samplingKernel_apply, Kernel.probabilityMeasure_toMeasure]
 
 omit [Nonempty X] in
-/-- **Jacobs' entropy formula.** The measure entropy of a measurable mixture of invariant
+/-- *Jacobs' entropy formula.* The measure entropy of a measurable mixture of invariant
 probabilities on a standard Borel space is the integral of their measure entropies. The
 parameter space may carry any measurable structure, and the value may be infinite. -/
 theorem measureEntropy_kernel_comp (hT : Measurable T)

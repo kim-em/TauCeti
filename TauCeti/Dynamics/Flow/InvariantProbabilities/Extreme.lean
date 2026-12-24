@@ -11,6 +11,8 @@ public import Mathlib.Dynamics.Ergodic.Action.Basic
 import Mathlib.Algebra.Group.Action.TypeTags
 import TauCeti.MeasureTheory.Group.ErgodicExtreme
 
+set_option doc.verso true
+
 /-!
 # Extreme invariant probabilities of continuous flows
 

@@ -12,30 +12,40 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Algebra.Module.Submodule.Pointwise
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling of lattice tori
 
-Let `L` and `L'` be full lattices in `ℝ^d` with `L' = c • L` for some `c > 0`. Multiplication by
-`c` on `ℝ^d` descends to an isomorphism of topological additive groups
-`TauCeti.HardSphere.LatticeTorus.scale : ℝ^d / L ≃ₜ+ ℝ^d / L'` which multiplies the quotient
-norm, hence all distances, by `c` (`TauCeti.HardSphere.LatticeTorus.norm_scale`, `dist_scale`),
-and the lattice Haar measure by `c^d` (`TauCeti.HardSphere.LatticeTorus.volume_eq_smul_map_scale`).
+Let $`L` and $`L'` be full lattices in $`\mathbb{R}^d` with $`L' = c \cdot L` for some $`c > 0`.
+Multiplication by $`c` on $`\mathbb{R}^d` descends to an isomorphism of topological additive groups
+{forward}`TauCeti.HardSphere.LatticeTorus.scale` from $`\mathbb{R}^d / L` to $`\mathbb{R}^d / L'`
+which multiplies the quotient norm,
+hence all distances, by $`c` ({forward}`TauCeti.HardSphere.LatticeTorus.norm_scale`,
+{forward (full := TauCeti.HardSphere.LatticeTorus.dist_scale)}`dist_scale`), and the lattice Haar
+measure by $`c^d` ({forward}`TauCeti.HardSphere.LatticeTorus.volume_eq_smul_map_scale`).
 
 The measure statement follows from the uniqueness of Haar measures on the compact group
-`ℝ^d / L'`, comparing the two measures on the image of a small ball, on which the covering maps are
-injective.
+$`\mathbb{R}^d / L'`, comparing the two measures on the image of a small ball, on which the covering
+maps are injective.
 
 ## Main definitions
 
-* `TauCeti.HardSphere.LatticeTorus.scale`: the scaling isomorphism `ℝ^d / L ≃ₜ+ ℝ^d / (c • L)`.
+* {forward}`TauCeti.HardSphere.LatticeTorus.scale`: the scaling isomorphism
+  $`\mathbb{R}^d / L \simeq_{t+} \mathbb{R}^d / (c \cdot L)`.
 
 ## Main results
 
-* `TauCeti.HardSphere.LatticeTorus.scale_mk`, `scale_symm_mk`: it is induced by multiplication
-  by `c`, and its inverse by multiplication by `c⁻¹`.
-* `TauCeti.HardSphere.LatticeTorus.norm_scale`, `dist_scale`: it multiplies distances by `c`.
-* `TauCeti.HardSphere.LatticeTorus.volume_eq_smul_map_scale`: it multiplies the measure by `c^d`.
+* {forward}`TauCeti.HardSphere.LatticeTorus.scale_mk`,
+  {forward (full := TauCeti.HardSphere.LatticeTorus.scale_symm_mk)}`scale_symm_mk`: it is induced by
+  multiplication by $`c`, and its inverse by multiplication by $`c^{-1}`.
+* {forward}`TauCeti.HardSphere.LatticeTorus.norm_scale`,
+  {forward (full := TauCeti.HardSphere.LatticeTorus.dist_scale)}`dist_scale`: it multiplies
+  distances by $`c`.
+* {forward}`TauCeti.HardSphere.LatticeTorus.volume_eq_smul_map_scale`: it multiplies the measure by
+  $`c^d`.
 -/
 
 public noncomputable section
@@ -50,7 +60,8 @@ local notation "E[" n "]" => EuclideanSpace ℝ (Fin n)
 variable {d : ℕ} (L L' : Submodule ℤ E[d]) {c : ℝ} (hc : 0 < c) (hL : L' = c • L)
 
 include hL in
-/-- The scaling isomorphism `ℝ^d / L ≃+ ℝ^d / L'` induced by multiplication by `c`. -/
+/-- The scaling isomorphism $`\mathbb{R}^d / L \simeq_{+} \mathbb{R}^d / L'` induced by
+multiplication by {lean}`c`. -/
 private def scaleAddEquiv : LatticeTorus L ≃+ LatticeTorus L' :=
   QuotientAddGroup.congr _ _ (LinearEquiv.smulOfNeZero ℝ E[d] c hc.ne').toAddEquiv <| by
     ext x
@@ -61,13 +72,13 @@ private def scaleAddEquiv : LatticeTorus L ≃+ LatticeTorus L' :=
       exact hL ▸ (Submodule.smul_mem_pointwise_smul_iff₀ hc.ne' L y).2 hy
     · rwa [← Submodule.smul_mem_pointwise_smul_iff₀ hc.ne', smul_inv_smul₀ hc.ne', ← hL]
 
-/-- The scaling isomorphism maps the class of `a` to the class of `c • a`. -/
+/-- The scaling isomorphism maps the class of {lean}`a` to the class of $`c \cdot a`. -/
 private theorem scaleAddEquiv_mk (a : E[d]) :
     scaleAddEquiv L L' hc hL (mk L a) = mk L' (c • a) := by
   rw [coe_mk, coe_mk]
   exact QuotientAddGroup.congr_mk _ _ _ _ a
 
-/-- The scaling isomorphism multiplies the quotient norm by `c`. -/
+/-- The scaling isomorphism multiplies the quotient norm by {lean}`c`. -/
 private theorem norm_scaleAddEquiv (x : LatticeTorus L) :
     ‖scaleAddEquiv L L' hc hL x‖ = c * ‖x‖ := by
   induction x using QuotientAddGroup.induction_on with | H a => ?_
@@ -77,9 +88,10 @@ private theorem norm_scaleAddEquiv (x : LatticeTorus L) :
 
 variable [DiscreteTopology L] [IsZLattice ℝ L] [DiscreteTopology L']
 
-/-- **Scaling of lattice tori.** If `L' = c • L` with `c > 0`, multiplication by `c` induces an
-isomorphism of topological additive groups `ℝ^d / L ≃ₜ+ ℝ^d / L'`, which multiplies distances by
-`c` (`dist_scale`) and the measure by `c^d` (`volume_eq_smul_map_scale`). -/
+/-- *Scaling of lattice tori.* If $`L' = c \cdot L` with $`c > 0`, multiplication by {lean}`c`
+induces an isomorphism of topological additive groups
+$`\mathbb{R}^d / L \simeq_{t+} \mathbb{R}^d / L'`, which multiplies distances by {lean}`c`
+({forward}`dist_scale`) and the measure by $`c^d` ({forward}`volume_eq_smul_map_scale`). -/
 def scale : LatticeTorus L ≃ₜ+ LatticeTorus L' :=
   have hcont : Continuous (scaleAddEquiv L L' hc hL) :=
     AddMonoidHomClass.continuous_of_bound (scaleAddEquiv L L' hc hL) c fun x ↦
@@ -89,29 +101,30 @@ def scale : LatticeTorus L ≃ₜ+ LatticeTorus L' :=
     continuous_invFun := (hcont.homeoOfEquivCompactToT2
       (f := (scaleAddEquiv L L' hc hL).toEquiv)).symm.continuous }
 
-/-- The scaling isomorphism maps the class of `a` to the class of `c • a`. -/
+/-- The scaling isomorphism maps the class of {lean}`a` to the class of $`c \cdot a`. -/
 @[simp]
 theorem scale_mk (a : E[d]) : scale L L' hc hL (mk L a) = mk L' (c • a) :=
   scaleAddEquiv_mk L L' hc hL a
 
-/-- The inverse of the scaling isomorphism maps the class of `a` to the class of `c⁻¹ • a`. -/
+/-- The inverse of the scaling isomorphism maps the class of {lean}`a` to the class of
+$`c^{-1} \cdot a`. -/
 @[simp]
 theorem scale_symm_mk (a : E[d]) : (scale L L' hc hL).symm (mk L' a) = mk L (c⁻¹ • a) := by
   rw [ContinuousAddEquiv.symm_apply_eq, scale_mk, smul_inv_smul₀ hc.ne']
 
-/-- The scaling isomorphism multiplies the quotient norm by `c`. -/
+/-- The scaling isomorphism multiplies the quotient norm by {lean}`c`. -/
 @[simp]
 theorem norm_scale (x : LatticeTorus L) : ‖scale L L' hc hL x‖ = c * ‖x‖ :=
   norm_scaleAddEquiv L L' hc hL x
 
-/-- The scaling isomorphism multiplies distances by `c`. -/
+/-- The scaling isomorphism multiplies distances by {lean}`c`. -/
 @[simp]
 theorem dist_scale (x y : LatticeTorus L) :
     dist (scale L L' hc hL x) (scale L L' hc hL y) = c * dist x y := by
   rw [dist_eq_norm, dist_eq_norm, ← map_sub, norm_scale]
 
-/-- **The scaling isomorphism multiplies the measure by `c^d`**: the lattice Haar measure of
-`ℝ^d / (c • L)` is `c^d` times the image of that of `ℝ^d / L`. -/
+/-- *The scaling isomorphism multiplies the measure by $`c^d`*: the lattice Haar measure of
+$`\mathbb{R}^d / (c \cdot L)` is $`c^d` times the image of that of $`\mathbb{R}^d / L`. -/
 theorem volume_eq_smul_map_scale [IsZLattice ℝ L'] :
     (volume : Measure (LatticeTorus L')) =
       ENNReal.ofReal (c ^ d) • Measure.map (scale L L' hc hL) volume := by

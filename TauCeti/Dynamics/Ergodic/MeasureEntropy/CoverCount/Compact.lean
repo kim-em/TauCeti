@@ -9,6 +9,8 @@ public import TauCeti.Dynamics.Ergodic.MeasureEntropy.CoverCount
 public import TauCeti.MeasureTheory.Measure.Regular
 import TauCeti.Topology.UniformSpace.Compact
 
+set_option doc.verso true
+
 /-!
 # Separated restrictions of finite labels
 
@@ -23,7 +25,7 @@ open scoped ENNReal Uniformity
 
 namespace TauCeti
 
-/-- Outside a set of mass at most `δ`, a finite measurable label on a compact uniform
+/-- Outside a set of mass at most {lean}`δ`, a finite measurable label on a compact uniform
 space admits a restriction whose ordinary values are separated by an open entourage. -/
 theorem exists_isOpen_entourage_isInlSeparated_restrictLabel {X ι : Type*}
     [UniformSpace X] [CompactSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]

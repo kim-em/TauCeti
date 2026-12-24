@@ -8,13 +8,16 @@ module
 public import TauCeti.Dynamics.Flow.Transitive
 public import TauCeti.Dynamics.Transitions
 
+set_option doc.verso true
+
 /-!
 # Bounded orbit transitions of flows
 
 For a transitive flow on a compact uniform space and any entourage, a finite set of times
 suffices to connect neighborhoods of arbitrary pairs of points. This is the flow form of
-`AddAction.exists_finite_transitions`; the `_of_metric` form states it for balls of a positive
-radius in a compact pseudometric space.
+{name}`AddAction.exists_finite_transitions`;
+{forward}`Flow.IsTopologicallyTransitive.exists_finite_orbit_transitions_of_metric` states it for
+balls of a positive radius in a compact pseudometric space.
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace Flow
 
 variable {τ X : Type*} [TopologicalSpace τ] [AddMonoid τ]
 
-/-- A transitive flow on a compact uniform space has a finite set of times at which one can
-connect the `U`-neighborhoods of any two points, for each entourage `U`. The acting monoid does
+/-- A transitive flow on a compact uniform space has a finite set of times at which one can connect
+the {lean}`U`-neighborhoods of any two points, for each entourage {lean}`U`. The acting monoid does
 not need an order. -/
 theorem IsTopologicallyTransitive.exists_finite_orbit_transitions [UniformSpace X]
     [CompactSpace X] {g : Flow τ X} (hg : g.IsTopologicallyTransitive) {U : SetRel X X}

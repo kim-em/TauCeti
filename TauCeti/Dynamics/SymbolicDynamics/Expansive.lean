@@ -10,6 +10,9 @@ public import TauCeti.Dynamics.Expansive
 public import TauCeti.Dynamics.SymbolicDynamics.Shift
 public import TauCeti.Dynamics.SymbolicDynamics.Subshift
 public import TauCeti.Topology.UniformSpace.DiscreteUniformity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifts are expansive
@@ -17,17 +20,19 @@ public import TauCeti.Topology.UniformSpace.DiscreteUniformity
 Over an alphabet with the discrete uniformity, configurations whose translates all agree at a
 fixed finite set of coordinates meeting every orbit are equal. Hence:
 
-* every subshift `X : TauCeti.Subshift Γ I S` whose index set `I` has a finite set of coordinates
-  meeting every `Γ`-orbit is an expansive `Γ`-action (`TauCeti.Subshift.isExpansiveAction`); in
-  particular every subshift of `Γ → S` with `Γ` acting on itself, such as the two-sided full shift
-  and its subshifts for `Γ = Multiplicative ℤ`, is expansive
-  (`TauCeti.Subshift.isExpansiveAction_self`);
-* the one-sided full shift on `ℕ → α` is expansive as the `ℕ`-action of its iterates
-  (`TauCeti.isExpansiveAction_iterateMulAct_shift_nat`), and so is its restriction to every
-  shift-invariant subset (`TauCeti.IsExpansiveAction.subMulAction`);
-* for the metric `dist x y = (1/2)^n`, where `n` is the first coordinate at which `x` and `y`
-  differ (Mathlib's `PiNat.metricSpace`), the one-sided full shift over a discrete alphabet is
-  positively expansive with constant `3/4` (`TauCeti.isPositivelyExpansive_shift_piNat`).
+* every subshift $`X`, an element of {name}`TauCeti.Subshift` for $`\Gamma`, $`I` and $`S`, whose
+  index set $`I` has a finite set of coordinates meeting every $`\Gamma`-orbit is an expansive
+  $`\Gamma`-action ({forward}`TauCeti.Subshift.isExpansiveAction`); in particular every subshift of
+  $`\Gamma \to S` with $`\Gamma` acting on itself, such as the two-sided full shift and its
+  subshifts for {forward_lean}`Γ = Multiplicative ℤ`, is expansive
+  ({forward}`TauCeti.Subshift.isExpansiveAction_self`);
+* the one-sided full shift on $`\mathbb{N} \to \alpha` is expansive as the $`\mathbb{N}`-action of
+  its iterates ({forward}`TauCeti.isExpansiveAction_iterateMulAct_shift_nat`), and so is its
+  restriction to every shift-invariant subset ({name}`TauCeti.IsExpansiveAction.subMulAction`);
+* for the metric $`\operatorname{dist} x y = (1/2)^n`, where $`n` is the first coordinate at which
+  $`x` and $`y` differ (Mathlib's {name}`PiNat.metricSpace`), the one-sided full shift over a
+  discrete alphabet is positively expansive with constant $`3/4`
+  ({forward}`TauCeti.isPositivelyExpansive_shift_piNat`).
 -/
 
 public section
@@ -41,9 +46,9 @@ namespace Subshift
 
 variable {Γ I S : Type*} [Group Γ] [MulAction Γ I] [UniformSpace S] [DiscreteUniformity S]
 
-/-- A subshift is an expansive action as soon as a finite set `F` of coordinates meets every orbit
-of `Γ` on the index set: the entourage "agree on `F`" witnesses expansiveness, since distinct
-configurations have translates that differ somewhere on `F`. -/
+/-- A subshift is an expansive action as soon as a finite set {lean}`F` of coordinates meets every
+orbit of {lean}`Γ` on the index set: the entourage "agree on {lean}`F`" witnesses expansiveness,
+since distinct configurations have translates that differ somewhere on {lean}`F`. -/
 theorem isExpansiveAction (X : Subshift Γ I S) {F : Set I} (hF : F.Finite)
     (hFI : ∀ i : I, ∃ g : Γ, g • i ∈ F) : IsExpansiveAction Γ X := by
   rw [isExpansiveAction_iff]
@@ -55,8 +60,8 @@ theorem isExpansiveAction (X : Subshift Γ I S) {F : Set I} (hF : F.Finite)
   have := hxy g _ hg
   simpa [smul_apply] using this
 
-/-- A subshift of `Γ → S`, with `Γ` acting on itself by left multiplication, is an expansive
-action: configurations whose translates agree at the identity coordinate are equal. -/
+/-- A subshift of $`\Gamma \to S`, with {lean}`Γ` acting on itself by left multiplication, is an
+expansive action: configurations whose translates agree at the identity coordinate are equal. -/
 theorem isExpansiveAction_self (X : Subshift Γ Γ S) : IsExpansiveAction Γ X :=
   X.isExpansiveAction (finite_singleton 1) fun i ↦ ⟨i⁻¹, by simp⟩
 
@@ -64,9 +69,9 @@ end Subshift
 
 variable {α : Type*}
 
-/-- The one-sided full shift on `ℕ → α` over an alphabet with the discrete uniformity is expansive
-as the `ℕ`-action of its iterates: sequences whose shifts all agree at the coordinate `0` are
-equal. -/
+/-- The one-sided full shift on $`\mathbb{N} \to \alpha` over an alphabet with the discrete
+uniformity is expansive as the $`\mathbb{N}`-action of its iterates: sequences whose shifts all
+agree at the coordinate $`0` are equal. -/
 theorem isExpansiveAction_iterateMulAct_shift_nat [UniformSpace α] [DiscreteUniformity α] :
     IsExpansiveAction (IterateMulAct (shift (1 : ℕ) : (ℕ → α) → ℕ → α)) (ℕ → α) := by
   rw [isExpansiveAction_iff]
@@ -76,9 +81,9 @@ theorem isExpansiveAction_iterateMulAct_shift_nat [UniformSpace α] [DiscreteUni
   have := hxy ⟨n⟩ 0 rfl
   simpa [IterateMulAct.mk_smul, shift_iterate] using this
 
-/-- For the metric `dist x y = (1/2)^n` on `ℕ → α`, where `n` is the first coordinate at which `x`
-and `y` differ, the one-sided full shift over a discrete alphabet is positively expansive with
-constant `3/4`. -/
+/-- For the metric $`\operatorname{dist} x y = (1/2)^n` on $`\mathbb{N} \to \alpha`, where $`n` is
+the first coordinate at which {lean}`x` and {lean}`y` differ, the one-sided full shift over a
+discrete alphabet is positively expansive with constant $`3/4`. -/
 theorem isPositivelyExpansive_shift_piNat [TopologicalSpace α] [DiscreteTopology α] :
     letI := PiNat.metricSpace (E := fun _ : ℕ ↦ α)
     IsPositivelyExpansive (shift (1 : ℕ) : (ℕ → α) → ℕ → α) (3 / 4) := by

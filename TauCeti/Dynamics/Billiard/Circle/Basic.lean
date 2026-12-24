@@ -16,54 +16,60 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Billiard dynamics on a circle
 
-For a circular billiard table of center `c` and radius `R > 0` in an oriented Euclidean plane `E`,
-the positively oriented arclength parametrization `Orientation.circleCurve` (from
-`TauCeti.Geometry.Euclidean.Circle`),
+For a circular billiard table of center $`c` and radius $`R > 0` in an oriented Euclidean plane
+$`E`, the positively oriented arclength parametrization {name}`Orientation.circleCurve` (from
+{module}`TauCeti.Geometry.Euclidean.Circle`),
 
-`χ(s) = c + R • (cos (s / R) • e + sin (s / R) • J e) = c + R • o.rotation (s / R) e`
+$`\chi(s) = c + R \cdot (\cos(s / R) \cdot e + \sin(s / R) \cdot J(e)) = c + R \cdot \operatorname{rotation}(o, s / R)(e)`
 
-of period `L = 2 π R`, makes the next-collision map completely integrable: the tangential velocity
-`v ∈ (-1, 1)` is conserved at every bounce and the arclength parameter advances by `2 R arccos v`.
-This file constructs the circular billiard table, computes its strip and quotient billiard maps,
-proves the chord-length primitive identity and invariant-measure properties, and establishes the
-rational-rotation periodicity criterion and irrational-rotation density. Explicit inscribed `N`-gon
-perimeter maximizers and reflection-law checks for `N = 2, 3, 4` live in
-`TauCeti.Dynamics.Billiard.Circle.Polygon`.
+of period $`L = 2 \pi R`, makes the next-collision map completely integrable: the tangential
+velocity $`v \in (-1, 1)` is conserved at every bounce and the arclength parameter advances by
+$`2 R \operatorname{arccos}(v)`. This file constructs the circular billiard table, computes its
+strip and quotient billiard maps, proves the chord-length primitive identity and invariant-measure
+properties, and establishes the rational-rotation periodicity criterion and irrational-rotation
+density. Explicit inscribed $`N`-gon perimeter maximizers and reflection-law checks for
+$`N = 2, 3, 4` live in {module -checked}`TauCeti.Dynamics.Billiard.Circle.Polygon`.
 
 ## Main definitions
 
-* `Orientation.circleBilliardTable`: the circular `TauCeti.StrictConvexBilliardTable` of center `c`,
-  starting unit radial vector `e`, and radius `R > 0`, with boundary length `2 π R`.
-* `TauCeti.circleBilliardQuotient`: the quotient billiard homeomorphism
-  `(q, v) ↦ (q + ↑(2 R arccos v), v)` on `AddCircle (2 π R) × Ioo (-1) 1`.
+* {forward}`Orientation.circleBilliardTable`: the circular {name}`TauCeti.StrictConvexBilliardTable`
+  of center $`c`, starting unit radial vector $`e`, and radius $`R > 0`, with boundary length
+  $`2 \pi R`.
+* {forward}`TauCeti.circleBilliardQuotient`: the quotient billiard homeomorphism
+  $`(q, v) \mapsto (q + \uparrow(2 R \operatorname{arccos}(v)), v)` on
+  $`\operatorname{AddCircle}(2 \pi R) \times (-1, 1)`.
 
 ## Main results
 
-* `Orientation.circleBilliardTable_nextCollision`,
-  `Orientation.circleBilliardTable_norm_nextParam_sub`: on `ℝ × Ioo (-1) 1`, the next-collision map
-  is `(s, v) ↦ (s + 2 R arccos v, v)` and the chord length to the next collision is
-  `ℓ(s, v) = 2 R √(1 - v ^ 2)`.
-* `Orientation.circleBilliardTable_pullback_liouvilleForm_sub`,
-  `Orientation.circleBilliardTable_pullback_symplecticForm`: the exactness identity
-  `β*(v ds) - v ds = dℓ` and area preservation `β*(ds ∧ dv) = ds ∧ dv` on the open strip.
-* `TauCeti.measurePreserving_circleBilliardQuotient`,
-  `TauCeti.isPeriodicPt_circleBilliardQuotient_iff`,
-  `TauCeti.minimalPeriod_circleBilliardQuotient`,
-  `TauCeti.denseRange_zsmul_circleBilliardQuotient_iff`: the quotient billiard map preserves the
-  product of Haar measure on `AddCircle (2 π R)` with any vertical measure (of total mass
-  `4 π R = 2 L` for Lebesgue measure on `(-1, 1)`), `(q, v)` is `n`-periodic if and only if
-  `n arccos v` is an integer multiple of `π`, and the angular orbit is dense if and only if
-  `arccos v / π` is irrational.
+* {forward}`Orientation.circleBilliardTable_nextCollision`,
+  {forward}`Orientation.circleBilliardTable_norm_nextParam_sub`: on {lean}`ℝ × Set.Ioo (-1 : ℝ) 1`,
+  the next-collision map is $`(s, v) \mapsto (s + 2 R \operatorname{arccos}(v), v)` and the chord
+  length to the next collision is $`\mathcal{l}(s, v) = 2 R \sqrt{1 - v^2}`.
+* {forward}`Orientation.circleBilliardTable_pullback_liouvilleForm_sub`,
+  {forward}`Orientation.circleBilliardTable_pullback_symplecticForm`: the exactness identity
+  $`\beta^*(v\,ds) - v\,ds = d\ell` and area preservation $`\beta\cdot(ds \land dv) = ds \land dv`
+  on the open strip.
+* {forward}`TauCeti.measurePreserving_circleBilliardQuotient`,
+  {forward}`TauCeti.isPeriodicPt_circleBilliardQuotient_iff`,
+  {forward}`TauCeti.minimalPeriod_circleBilliardQuotient`,
+  {forward}`TauCeti.denseRange_zsmul_circleBilliardQuotient_iff`: the quotient billiard map
+  preserves the product of Haar measure on $`\operatorname{AddCircle}(2 \pi R)` with any vertical
+  measure (of total mass $`4 \pi R = 2 L` for Lebesgue measure on $`(-1, 1)`), $`(q, v)` is
+  $`n`-periodic if and only if $`n \operatorname{arccos}(v)` is an integer multiple of $`\pi`, and
+  the angular orbit is dense if and only if $`\operatorname{arccos}(v) / \pi` is irrational.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2.
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapters 3 and 6.
 -/
 
@@ -84,8 +90,8 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 2)]
 
-/-- The circular billiard table of center `c`, starting unit radial vector `e`, and radius `R > 0`
-in the plane `E` oriented by `o`, with boundary length `2 π R`. -/
+/-- The circular billiard table of center {lean}`c`, starting unit radial vector {lean}`e`, and
+radius $`R > 0` in the plane {lean}`E` oriented by {lean}`o`, with boundary length $`2 \pi R`. -/
 def circleBilliardTable (o : Orientation ℝ E (Fin 2)) (c e : E) (R : ℝ) (he : ‖e‖ = 1)
     (hR : 0 < R) : StrictConvexBilliardTable o where
   toFun := o.circleCurve c e R
@@ -114,8 +120,8 @@ theorem circleBilliardTable_period (o : Orientation ℝ E (Fin 2)) (c e : E) (R 
 
 /-! ### Next-collision map, chord length, and exactness on the strip -/
 
-/-- On the circular billiard table, the outgoing velocity at `(s, v)` is the unit tangent vector at
-angle `s / R + arccos v`. -/
+/-- On the circular billiard table, the outgoing velocity at $`(s, v)` is the unit tangent vector at
+angle $`s / R + \operatorname{arccos}(v)`. -/
 private theorem circleBilliardTable_outgoingDir_eq (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 < R) {s v : ℝ} (hv : v ∈ Icc (-1) 1) :
     (o.circleBilliardTable c e R he hR).outgoingDir s v =
@@ -131,8 +137,8 @@ private theorem circleBilliardTable_outgoingDir_eq (o : Orientation ℝ E (Fin 2
     ← map_add o.rightAngleRotation, ← o.rotation_apply, o.rotation_rotation,
     ← Real.Angle.coe_add, add_comm α (s / R)]
 
-/-- On the circle of radius `R`, the next collision from `(s, v)` with `v ∈ (-1, 1)` occurs at
-arclength parameter `s + 2 R arccos v`. -/
+/-- On the circle of radius {lean}`R`, the next collision from $`(s, v)` with $`v \in (-1, 1)`
+occurs at arclength parameter {lean}`s + 2 * R * Real.arccos v`. -/
 @[simp]
 theorem circleBilliardTable_nextParam (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 < R) {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
@@ -146,8 +152,8 @@ theorem circleBilliardTable_nextParam (o : Orientation ℝ E (Fin 2)) (c e : E) 
       o.circleCurve_add_two_mul_sub c e R s (Real.arccos v), map_smul,
       o.areaForm_apply_self, smul_zero]
 
-/-- On the circle of radius `R`, the Euclidean length of the chord from `(s, v)` with `v ∈ (-1, 1)`
-to the next collision is `2 R √(1 - v ^ 2)`. -/
+/-- On the circle of radius {lean}`R`, the Euclidean length of the chord from $`(s, v)` with
+$`v \in (-1, 1)` to the next collision is $`2 R \sqrt{1 - v^2}`. -/
 theorem circleBilliardTable_norm_nextParam_sub (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 < R) {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     ‖o.circleCurve c e R ((o.circleBilliardTable c e R he hR).nextParam s v) -
@@ -159,7 +165,7 @@ theorem circleBilliardTable_norm_nextParam_sub (o : Orientation ℝ E (Fin 2)) (
     LinearIsometryEquiv.norm_map, LinearIsometryEquiv.norm_map, he, mul_one,
     Real.norm_of_nonneg hsqrt]
 
-/-- On the circle, the tangential component `v ∈ (-1, 1)` is conserved at the next collision. -/
+/-- On the circle, the tangential component $`v \in (-1, 1)` is conserved at the next collision. -/
 @[simp]
 theorem circleBilliardTable_nextTangential (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 < R) {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
@@ -180,8 +186,8 @@ theorem circleBilliardTable_nextTangential (o : Orientation ℝ E (Fin 2)) (c e 
     real_inner_smul_right, real_inner_smul_right, hu, hJu, mul_one, mul_zero, add_zero,
     Real.cos_arccos hv.1.le hv.2.le]
 
-/-- **The next-collision map of a circle.** On `ℝ × Ioo (-1) 1`, the strip billiard map of a circle
-of radius `R` is `(s, v) ↦ (s + 2 R arccos v, v)`. -/
+/-- *The next-collision map of a circle.* On {lean}`ℝ × Ioo (-1) 1`, the strip billiard map of a
+circle of radius {lean}`R` is $`(s, v) \mapsto (s + 2 R \operatorname{arccos}(v), v)`. -/
 theorem circleBilliardTable_nextCollision (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 < R) {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     (o.circleBilliardTable c e R he hR).nextCollision (s, v) =
@@ -189,8 +195,8 @@ theorem circleBilliardTable_nextCollision (o : Orientation ℝ E (Fin 2)) (c e :
   rw [StrictConvexBilliardTable.nextCollision_apply, o.circleBilliardTable_nextParam c e he hR hv,
     o.circleBilliardTable_nextTangential c e he hR hv]
 
-/-- The `n`-th iterate of the strip billiard map on the circle advances `s` by `2 n R arccos v` and
-preserves `v`. -/
+/-- The {lean}`n`-th iterate of the strip billiard map on the circle advances {lean}`s` by
+{lean}`2 * n * R * Real.arccos v` and preserves {lean}`v`. -/
 theorem circleBilliardTable_iterate_nextCollision (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 < R) (n : ℕ) {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     ((o.circleBilliardTable c e R he hR).nextCollision^[n]) (s, v) =
@@ -204,7 +210,7 @@ theorem circleBilliardTable_iterate_nextCollision (o : Orientation ℝ E (Fin 2)
     ring
 
 /-- Fréchet derivative of the strip billiard map of the circle at an interior collision state
-`x = (s, v)` with `v ∈ (-1, 1)`. -/
+$`x = (s, v)` with $`v \in (-1, 1)`. -/
 theorem hasFDerivAt_circleBilliardTable_nextCollision (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 < R) {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) :
     HasFDerivAt (o.circleBilliardTable c e R he hR).nextCollision
@@ -227,8 +233,8 @@ theorem hasFDerivAt_circleBilliardTable_nextCollision (o : Orientation ℝ E (Fi
   filter_upwards [hnhds] with ⟨s, v⟩ hsv
   exact o.circleBilliardTable_nextCollision c e he hR hsv.2
 
-/-- Fréchet derivative of the chord-length function `ℓ(s, v) = 2 R √(1 - v ^ 2)` on the open strip
-`v ∈ (-1, 1)`. -/
+/-- Fréchet derivative of the chord-length function $`\mathcal{l}(s, v) = 2 R \sqrt{1 - v^2}` on the
+open strip $`v \in (-1, 1)`. -/
 theorem hasFDerivAt_circleBilliardTable_norm_nextParam_sub (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 < R) {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) :
     HasFDerivAt
@@ -252,10 +258,11 @@ theorem hasFDerivAt_circleBilliardTable_norm_nextParam_sub (o : Orientation ℝ 
   filter_upwards [hnhds] with ⟨s, v⟩ hsv
   exact o.circleBilliardTable_norm_nextParam_sub c e he hR hsv.2
 
-/-- **Chord-length primitive formula on the circle.** With `λ = v ds` (`x.2 • Prod.realPlaneDx x`)
-and `ℓ(s, v) = ‖χ(nextParam s v) - χ(s)‖` the chord length to the next collision, the strip
-billiard map `β` of the circle satisfies `β*λ - λ = dℓ` at every `x = (s, v)` with
-`v ∈ (-1, 1)`. -/
+/-- *Chord-length primitive formula on the circle.* With $`\lambda = v\,ds`
+({lean}`x.2 • Prod.realPlaneDx x`) and
+$`\ell(s, v) = \|\chi(\operatorname{nextParam}(s, v)) - \chi(s)\|` the chord length to the next
+collision, the strip billiard map $`\beta` of the circle satisfies
+$`\beta^*\lambda - \lambda = d\ell` at every $`x = (s, v)` with $`v \in (-1, 1)`. -/
 theorem circleBilliardTable_pullback_liouvilleForm_sub (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 < R) {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) :
     ContinuousAlternatingMap.compContinuousLinearMap
@@ -281,8 +288,8 @@ theorem circleBilliardTable_pullback_liouvilleForm_sub (o : Orientation ℝ E (F
     ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', smul_eq_mul]
   ring
 
-/-- **Area preservation on the strip.** The strip billiard map `β` of the circle preserves the
-two-form `ω = ds ∧ dv` at every `x = (s, v)` with `v ∈ (-1, 1)`. -/
+/-- *Area preservation on the strip.* The strip billiard map $`\beta` of the circle preserves the
+two-form $`\omega = ds \land dv` at every $`x = (s, v)` with $`v \in (-1, 1)`. -/
 theorem circleBilliardTable_pullback_symplecticForm (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 < R) {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) :
     ContinuousAlternatingMap.compContinuousLinearMap
@@ -311,8 +318,9 @@ end Orientation
 
 namespace TauCeti
 
-/-- **The quotient billiard homeomorphism of a circle of radius `R`.** On the topological phase
-space `AddCircle (2 π R) × Ioo (-1) 1`, it sends `(q, v)` to `(q + ↑(2 R arccos v), v)`. -/
+/-- *The quotient billiard homeomorphism of a circle of radius {lean}`R`.* On the topological phase
+space $`\operatorname{AddCircle}(2 \pi R) \times (-1, 1)`, it sends $`(q, v)` to
+$`(q + \uparrow(2 R \operatorname{arccos}(v)), v)`. -/
 def circleBilliardQuotient (R : ℝ) :
     AddCircle (2 * Real.pi * R) × Ioo (-1 : ℝ) 1 ≃ₜ
       AddCircle (2 * Real.pi * R) × Ioo (-1 : ℝ) 1 where
@@ -355,8 +363,8 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 2)]
 
-/-- `TauCeti.circleBilliardQuotient R` is the quotient of
-`(o.circleBilliardTable c e R he hR).nextCollision` modulo deck translations by `2 π R`. -/
+/-- {lean}`TauCeti.circleBilliardQuotient R` is the quotient of
+{lean}`(o.circleBilliardTable c e R he hR).nextCollision` modulo deck translations by $`2 \pi R`. -/
 theorem circleBilliardQuotient_coe (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ} (he : ‖e‖ = 1)
     (hR : 0 < R) (s : ℝ) (v : Ioo (-1 : ℝ) 1) :
     circleBilliardQuotient R (↑s, v) =
@@ -371,9 +379,9 @@ end Orientation
 
 namespace TauCeti
 
-/-- **Measure preservation on the quotient.** For any measure `ν` on `Ioo (-1) 1` (in particular
-Lebesgue measure), `circleBilliardQuotient R` preserves the product of the Haar measure `volume` on
-`AddCircle (2 π R)` with `ν`. -/
+/-- *Measure preservation on the quotient.* For any measure {lean}`ν` on {lean}`Ioo (-1) 1` (in
+particular Lebesgue measure), {lean}`circleBilliardQuotient R` preserves the product of the Haar
+measure {name}`volume` on $`\operatorname{AddCircle}(2 \pi R)` with {lean}`ν`. -/
 theorem measurePreserving_circleBilliardQuotient (R : ℝ) [Fact (0 < 2 * Real.pi * R)]
     (ν : Measure (Ioo (-1 : ℝ) 1)) :
     MeasurePreserving (circleBilliardQuotient R) (volume.prod ν) (volume.prod ν) := by
@@ -395,8 +403,9 @@ theorem measurePreserving_circleBilliardQuotient (R : ℝ) [Fact (0 < 2 * Real.p
   · rw [Measure.prod_eq_zero_of_not_sfinite hν]
     exact ⟨(circleBilliardQuotient R).continuous.measurable, Measure.map_zero _⟩
 
-/-- Total mass `4 π R = 2 L` of the product of `volume` on `AddCircle (2 π R)` with Lebesgue
-measure `Measure.comap Subtype.val volume` on `Ioo (-1) 1`. -/
+/-- Total mass $`4 \pi R = 2 L` of the product of {name}`volume` on
+$`\operatorname{AddCircle}(2 \pi R)` with Lebesgue measure
+{lean}`Measure.comap (Subtype.val : Ioo (-1 : ℝ) 1 → ℝ) volume` on {lean}`Ioo (-1) 1`. -/
 theorem measure_univ_circleBilliardPhaseSpace (R : ℝ) [hL : Fact (0 < 2 * Real.pi * R)] :
     ((volume : Measure (AddCircle (2 * Real.pi * R))).prod
         (Measure.comap (Subtype.val : Ioo (-1 : ℝ) 1 → ℝ) volume)) univ =
@@ -414,8 +423,8 @@ theorem measure_univ_circleBilliardPhaseSpace (R : ℝ) [hL : Fact (0 < 2 * Real
   congr 1
   ring
 
-/-- The `n`-th forward iterate of `circleBilliardQuotient R` rotates the first coordinate by
-`n • ↑(2 R arccos v)` and fixes `v`. -/
+/-- The {lean}`n`-th forward iterate of {lean}`circleBilliardQuotient R` rotates the first
+coordinate by $`n \cdot \uparrow(2 R \operatorname{arccos}(v))` and fixes $`v`. -/
 @[simp]
 theorem iterate_circleBilliardQuotient (R : ℝ) (n : ℕ)
     (p : AddCircle (2 * Real.pi * R) × Ioo (-1 : ℝ) 1) :
@@ -427,8 +436,8 @@ theorem iterate_circleBilliardQuotient (R : ℝ) (n : ℕ)
     rw [Function.iterate_succ_apply, ih]
     simp [succ_nsmul', add_assoc]
 
-/-- The `n`-th backward iterate of `circleBilliardQuotient R` subtracts `n • ↑(2 R arccos v)` from
-the first coordinate and fixes `v`. -/
+/-- The {lean}`n`-th backward iterate of {lean}`circleBilliardQuotient R` subtracts
+$`n \cdot \uparrow(2 R \operatorname{arccos}(v))` from the first coordinate and fixes $`v`. -/
 @[simp]
 theorem iterate_circleBilliardQuotient_symm (R : ℝ) (n : ℕ)
     (p : AddCircle (2 * Real.pi * R) × Ioo (-1 : ℝ) 1) :
@@ -442,9 +451,9 @@ theorem iterate_circleBilliardQuotient_symm (R : ℝ) (n : ℕ)
     simp only [circleBilliardQuotient_symm_apply, succ_nsmul', sub_eq_add_neg, neg_add_rev]
     abel
 
-/-- **Rational-rotation periodicity criterion.** For `R ≠ 0`, a quotient collision state
-`p = (q, v)` has period `n` under `circleBilliardQuotient R` if and only if `n * arccos v` is an
-integer multiple of `π`. -/
+/-- *Rational-rotation periodicity criterion.* For $`R \ne 0`, a quotient collision state
+$`p = (q, v)` has period {lean}`n` under {lean}`circleBilliardQuotient R` if and only if
+$`n \cdot \operatorname{arccos}(v)` is an integer multiple of $`\pi`. -/
 theorem isPeriodicPt_circleBilliardQuotient_iff {R : ℝ} (hR : R ≠ 0) (n : ℕ)
     (p : AddCircle (2 * Real.pi * R) × Ioo (-1 : ℝ) 1) :
     IsPeriodicPt (circleBilliardQuotient R) n p ↔
@@ -456,8 +465,8 @@ theorem isPeriodicPt_circleBilliardQuotient_iff {R : ℝ} (hR : R ≠ 0) (n : �
   have hmul : (2 * R) * ((n : ℝ) * Real.arccos p.2.val - k * Real.pi) = 0 := by linarith
   linarith [(mul_eq_zero.1 hmul).resolve_left (mul_ne_zero two_ne_zero hR)]
 
-/-- A state `p = (q, v)` lies on a periodic orbit of `circleBilliardQuotient R` (`R ≠ 0`) if and
-only if `arccos v` is a rational multiple of `π`. -/
+/-- A state $`p = (q, v)` lies on a periodic orbit of {lean}`circleBilliardQuotient R` ($`R \ne 0`)
+if and only if $`\operatorname{arccos}(v)` is a rational multiple of $`\pi`. -/
 theorem exists_pos_isPeriodicPt_circleBilliardQuotient_iff {R : ℝ} (hR : R ≠ 0)
     (p : AddCircle (2 * Real.pi * R) × Ioo (-1 : ℝ) 1) :
     (∃ n > 0, IsPeriodicPt (circleBilliardQuotient R) n p) ↔
@@ -478,9 +487,10 @@ theorem exists_pos_isPeriodicPt_circleBilliardQuotient_iff {R : ℝ} (hR : R ≠
     rw [hr, hrat]
     field_simp
 
-/-- **Exact least period under coprime rotation number.** If `n * arccos v = k * π` with `n > 0`
-and `k` coprime to `n`, then the least period of `(q, v)` under `circleBilliardQuotient R` (`R ≠ 0`)
-is `n`. -/
+/-- *Exact least period under coprime rotation number.* If
+$`n \cdot \operatorname{arccos}(v) = k \cdot \pi` with $`n > 0` and {lean}`k` coprime to {lean}`n`,
+then the least period of $`(q, v)` under {lean}`circleBilliardQuotient R` ($`R \ne 0`) is {lean}`n`.
+-/
 theorem minimalPeriod_circleBilliardQuotient {R : ℝ} (hR : R ≠ 0) {n : ℕ} (hn : 0 < n) {k : ℤ}
     {p : AddCircle (2 * Real.pi * R) × Ioo (-1 : ℝ) 1}
     (hk : (n : ℝ) * Real.arccos p.2.val = k * Real.pi) (hcop : IsCoprime k (n : ℤ)) :
@@ -505,8 +515,8 @@ theorem minimalPeriod_circleBilliardQuotient {R : ℝ} (hR : R ≠ 0) {n : ℕ} 
     hcop.symm.dvd_of_dvd_mul_right ⟨l, hint⟩
   exact Nat.le_of_dvd hm (Int.ofNat_dvd.1 hdvd)
 
-/-- A diameter billiard state (`v = 0`) on `circleBilliardQuotient R` (`R ≠ 0`) has least period
-`2`. -/
+/-- A diameter billiard state ($`v = 0`) on {lean}`circleBilliardQuotient R` ($`R \ne 0`) has least
+period $`2`. -/
 theorem minimalPeriod_circleBilliardQuotient_zero {R : ℝ} (hR : R ≠ 0)
     (q : AddCircle (2 * Real.pi * R)) {hv : (0 : ℝ) ∈ Ioo (-1) 1} :
     minimalPeriod (circleBilliardQuotient R) (q, ⟨0, hv⟩) = 2 := by
@@ -515,8 +525,8 @@ theorem minimalPeriod_circleBilliardQuotient_zero {R : ℝ} (hR : R ≠ 0)
   push_cast
   ring
 
-/-- An equilateral-triangle billiard state (`v = 1 / 2`) on `circleBilliardQuotient R` (`R ≠ 0`)
-has least period `3`. -/
+/-- An equilateral-triangle billiard state ($`v = 1 / 2`) on {lean}`circleBilliardQuotient R`
+($`R \ne 0`) has least period $`3`. -/
 theorem minimalPeriod_circleBilliardQuotient_half {R : ℝ} (hR : R ≠ 0)
     (q : AddCircle (2 * Real.pi * R)) {hv : (1 / 2 : ℝ) ∈ Ioo (-1) 1} :
     minimalPeriod (circleBilliardQuotient R) (q, ⟨1 / 2, hv⟩) = 3 := by
@@ -526,7 +536,7 @@ theorem minimalPeriod_circleBilliardQuotient_half {R : ℝ} (hR : R ≠ 0)
   ring
 
 /-- Although not a global perimeter maximizer, the inscribed square corresponds to a quotient
-billiard state `(q, √2 / 2)` of genuine least period `4` (`R ≠ 0`). -/
+billiard state $`(q, \sqrt{2} / 2)` of genuine least period $`4` ($`R \ne 0`). -/
 theorem minimalPeriod_circleBilliardQuotient_sqrt_two_div_two {R : ℝ} (hR : R ≠ 0)
     (q : AddCircle (2 * Real.pi * R)) {hv : √2 / 2 ∈ Ioo (-1 : ℝ) 1} :
     minimalPeriod (circleBilliardQuotient R) (q, ⟨√2 / 2, hv⟩) = 4 := by
@@ -537,9 +547,10 @@ theorem minimalPeriod_circleBilliardQuotient_sqrt_two_div_two {R : ℝ} (hR : R 
   push_cast
   ring
 
-/-- **Irrational-rotation density.** For `R ≠ 0`, the two-sided angular orbit
-`z ↦ q + z • ↑(2 R arccos v)` is dense in `AddCircle (2 π R)` if and only if `arccos v / π` is
-irrational. -/
+/-- *Irrational-rotation density.* For $`R \ne 0`, the two-sided angular orbit
+$`z \mapsto q + z \cdot \uparrow(2 R \operatorname{arccos}(v))` is dense in
+$`\operatorname{AddCircle}(2 \pi R)` if and only if $`\operatorname{arccos}(v) / \pi` is irrational.
+-/
 theorem denseRange_zsmul_circleBilliardQuotient_iff {R : ℝ} (hR : R ≠ 0)
     (p : AddCircle (2 * Real.pi * R) × Ioo (-1 : ℝ) 1) :
     DenseRange

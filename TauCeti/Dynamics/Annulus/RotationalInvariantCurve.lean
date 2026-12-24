@@ -9,39 +9,48 @@ public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Instances.AddCircle.Defs
 public import TauCeti.Topology.JordanCurve.Basic
 public import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotational invariant curves of annulus maps
 
-For a self-map `f` of an annulus `AddCircle ℓ × Y`, where `Y` is a topological space (in the
-applications an interval of `ℝ`), a *rotational invariant curve* is a set `C` with `f '' C = C`
-that is a Jordan curve (`TauCeti.IsJordanCurve`) with a parametrization
-`TauCeti.jordanParam e : Circle → AddCircle ℓ × Y` which is not null-homotopic
-(`TauCeti.IsRotationalInvariantCurve`). Non-null-homotopy excludes the invariant curves bounding
-a disc in the annulus, such as a small circle around a fixed point. For a genuine
-annulus, with `ℓ ≠ 0` and `Y` a nonempty interval of `ℝ`, the second factor is contractible, so a
-loop that is not null-homotopic winds around the circle factor; for an arbitrary `Y` the
-nontrivial homotopy class may come from `Y` instead. This is the notion of Birkhoff's theorem on
-invariant curves of twist maps, and of the rotational caustics of convex billiards
-(Bialy–Mironov).
+For a self-map $`f` of an annulus $`\operatorname{AddCircle}(\ell) \times Y`, where $`Y` is a
+topological space (in the applications an interval of $`\mathbb{R}`), a _rotational invariant curve_
+is a set $`C` with $`f '' C = C` that is a Jordan curve ({name}`TauCeti.IsJordanCurve`) with a
+parametrization
+$`\operatorname{jordanParam}(e) : \operatorname{Circle} \to \operatorname{AddCircle}(\ell) \times Y`
+which is not null-homotopic ({forward}`TauCeti.IsRotationalInvariantCurve`). Non-null-homotopy
+excludes the invariant curves bounding a disc in the annulus, such as a small circle around a fixed
+point. For a genuine annulus, with $`\mathcal{l} \ne 0` and $`Y` a nonempty interval of
+$`\mathbb{R}`, the second factor is contractible, so a loop that is not null-homotopic winds around
+the circle factor; for an arbitrary $`Y` the nontrivial homotopy class may come from $`Y` instead.
+This is the notion of Birkhoff's theorem on invariant curves of twist maps, and of the rotational
+caustics of convex billiards (Bialy–Mironov).
 
-The definition asks only `f '' C = C` of an arbitrary self-map `f`. We record:
+The definition asks only $`f '' C = C` of an arbitrary self-map $`f`. We record:
 
-* the parametrization `TauCeti.jordanParam e` is not null-homotopic for *every* homeomorphism
-  `e : C ≃ₜ Circle` (`TauCeti.IsRotationalInvariantCurve.not_nullhomotopic`), and, when `Y` is
-  Hausdorff, the predicate holds exactly when `C` is the range of an injective continuous map
-  `c : C(Circle, AddCircle ℓ × Y)` that is not null-homotopic
-  (`TauCeti.IsRotationalInvariantCurve.of_injective`, `TauCeti.isRotationalInvariantCurve_iff`);
-* conjugating `f` by a homeomorphism `e` of the annulus carries rotational invariant curves of `f`
-  to rotational invariant curves of `e ∘ f ∘ e⁻¹`
-  (`TauCeti.IsRotationalInvariantCurve.image_homeomorph`, with the iff form
-  `TauCeti.isRotationalInvariantCurve_image_homeomorph_iff`); for instance a fibre reflection
-  `I`, an involution, carries rotational invariant curves of `f` to those of `I ∘ f ∘ I`;
+* the parametrization {name}`TauCeti.jordanParam` of $`e` is not null-homotopic for _every_
+  homeomorphism $`e : C \simeq_{t} \operatorname{Circle}`
+  ({forward}`TauCeti.IsRotationalInvariantCurve.not_nullhomotopic`), and, when $`Y` is Hausdorff,
+  the predicate holds exactly when $`C` is the range of an injective continuous map
+  $`c \in C(\operatorname{Circle}, \operatorname{AddCircle}(\ell) \times Y)` that is not
+  null-homotopic ({forward}`TauCeti.IsRotationalInvariantCurve.of_injective`,
+  {forward}`TauCeti.isRotationalInvariantCurve_iff`);
+* conjugating $`f` by a homeomorphism $`e` of the annulus carries rotational invariant curves of
+  $`f` to rotational invariant curves of $`e \circ f \circ e^{-1}`
+  ({forward}`TauCeti.IsRotationalInvariantCurve.image_homeomorph`, with the iff form
+  {forward}`TauCeti.isRotationalInvariantCurve_image_homeomorph_iff`); for instance a fibre
+  reflection $`I`, an involution, carries rotational invariant curves of $`f` to those of
+  $`I \circ f \circ I`;
 * a rotational invariant curve is a Jordan curve
-  (`TauCeti.IsRotationalInvariantCurve.isJordanCurve`), hence nonempty and compact, so if it lies
-  in an open band `a < φ y < b`, for `φ : Y → ℝ` with `φ ∘ Prod.snd` continuous on the curve, it
-  lies in a closed band `a' ≤ φ y ≤ b'` with `a < a' ≤ b' < b`
-  (`TauCeti.IsRotationalInvariantCurve.exists_subset_Icc`, from `IsCompact.exists_Icc_between`).
+  ({forward}`TauCeti.IsRotationalInvariantCurve.isJordanCurve`), hence nonempty and compact, so if
+  it lies in an open band $`a < \varphi y < b`, for $`\varphi : Y \to \mathbb{R}` with
+  {forward_lean}`φ ∘ Prod.snd` continuous on the curve, it lies in a closed band
+  $`a' \le \varphi y \le b'` with $`a < a' \le b' < b`
+  ({forward}`TauCeti.IsRotationalInvariantCurve.exists_subset_Icc`, from
+  {name}`IsCompact.exists_Icc_between`).
 
 ## References
 
@@ -57,15 +66,15 @@ namespace TauCeti
 
 variable {ℓ : ℝ} {Y : Type*} [TopologicalSpace Y]
 
-/-- A rotational invariant curve of a self-map `f` of the annulus `AddCircle ℓ × Y`: a set `C`
-with `f '' C = C` that is a Jordan curve with a parametrization by the circle which is not
-null-homotopic (Bialy–Mironov, Theorem 1.1). -/
+/-- A rotational invariant curve of a self-map {lean}`f` of the annulus {lean}`AddCircle ℓ × Y`: a
+set {lean}`C` with $`f '' C = C` that is a Jordan curve with a parametrization by the circle which
+is not null-homotopic (Bialy–Mironov, Theorem 1.1). -/
 structure IsRotationalInvariantCurve (f : AddCircle ℓ × Y → AddCircle ℓ × Y)
     (C : Set (AddCircle ℓ × Y)) : Prop where
-  /-- The curve is invariant: `f '' C = C`. -/
+  /-- The curve is invariant: $`f '' C = C`. -/
   image_eq : f '' C = C
-  /-- The curve is a Jordan curve whose parametrization `TauCeti.jordanParam e` by the circle is
-  not null-homotopic. -/
+  /-- The curve is a Jordan curve whose parametrization {name}`TauCeti.jordanParam` of $`e` by the
+  circle is not null-homotopic. -/
   exists_not_nullhomotopic : ∃ e : C ≃ₜ Circle,
     ¬ (⟨jordanParam e, continuous_jordanParam e⟩ : C(Circle, AddCircle ℓ × Y)).Nullhomotopic
 
@@ -78,8 +87,8 @@ theorem isJordanCurve (hC : IsRotationalInvariantCurve f C) : IsJordanCurve C :=
   let ⟨e, _⟩ := hC.exists_not_nullhomotopic
   isJordanCurve_iff.2 ⟨e⟩
 
-/-- The parametrization `TauCeti.jordanParam e` of a rotational invariant curve is not
-null-homotopic for every homeomorphism `e : C ≃ₜ Circle`, not only for the one supplied by the
+/-- The parametrization {lean}`TauCeti.jordanParam e` of a rotational invariant curve is not
+null-homotopic for every homeomorphism {lean}`e : C ≃ₜ Circle`, not only for the one supplied by the
 definition: two parametrizations differ by a homeomorphism of the circle. -/
 theorem not_nullhomotopic (hC : IsRotationalInvariantCurve f C) (e : C ≃ₜ Circle) :
     ¬ (⟨jordanParam e, continuous_jordanParam e⟩ : C(Circle, AddCircle ℓ × Y)).Nullhomotopic := by
@@ -90,9 +99,9 @@ theorem not_nullhomotopic (hC : IsRotationalInvariantCurve f C) (e : C ≃ₜ Ci
   ext1 u
   simp
 
-/-- An invariant set `C` that is the range of an injective continuous map
-`c : C(Circle, AddCircle ℓ × Y)` which is not null-homotopic is a rotational invariant curve. The
-fibre `Y` is Hausdorff, so that `c` is a homeomorphism onto `C`. -/
+/-- An invariant set {lean}`C` that is the range of an injective continuous map
+{lean}`c : C(Circle, AddCircle ℓ × Y)` which is not null-homotopic is a rotational invariant curve.
+The fibre {lean}`Y` is Hausdorff, so that {lean}`c` is a homeomorphism onto {lean}`C`. -/
 theorem of_injective [T2Space Y] (hf : f '' C = C) (c : C(Circle, AddCircle ℓ × Y))
     (hc : Function.Injective c) (hcr : range c = C) (hnc : ¬ c.Nullhomotopic) :
     IsRotationalInvariantCurve f C := by
@@ -103,8 +112,8 @@ theorem of_injective [T2Space Y] (hf : f '' C = C) (c : C(Circle, AddCircle ℓ 
   ext1 u
   simp [e]
 
-/-- Conjugating by a homeomorphism `e` of the annulus carries a rotational invariant curve `C` of
-`f` to the rotational invariant curve `e '' C` of `e ∘ f ∘ e⁻¹`. -/
+/-- Conjugating by a homeomorphism {lean}`e` of the annulus carries a rotational invariant curve
+{lean}`C` of {lean}`f` to the rotational invariant curve $`e '' C` of $`e \circ f \circ e^{-1}`. -/
 theorem image_homeomorph (hC : IsRotationalInvariantCurve f C)
     (e : AddCircle ℓ × Y ≃ₜ AddCircle ℓ × Y) :
     IsRotationalInvariantCurve (e ∘ f ∘ e.symm) (e '' C) := by
@@ -130,9 +139,9 @@ theorem nonempty (hC : IsRotationalInvariantCurve f C) : C.Nonempty :=
 theorem isCompact (hC : IsRotationalInvariantCurve f C) : IsCompact C :=
   hC.isJordanCurve.isCompact
 
-/-- A rotational invariant curve in an open band `a < φ y < b`, for a function `φ : Y → ℝ` such
-that `φ ∘ Prod.snd` is continuous on the curve, lies in a closed band `a' ≤ φ y ≤ b'` with
-`a < a' ≤ b' < b`. -/
+/-- A rotational invariant curve in an open band $`a < \varphi y < b`, for a function
+$`\varphi : Y \to \mathbb{R}` such that {lean}`φ ∘ Prod.snd` is continuous on the curve, lies in a
+closed band $`a' \le \varphi y \le b'` with $`a < a' \le b' < b`. -/
 theorem exists_subset_Icc (hC : IsRotationalInvariantCurve f C) {φ : Y → ℝ}
     (hφ : ContinuousOn (fun x : AddCircle ℓ × Y => φ x.2) C) {a b : ℝ}
     (hCab : ∀ x ∈ C, φ x.2 ∈ Ioo a b) :
@@ -146,8 +155,9 @@ theorem exists_subset_Icc (hC : IsRotationalInvariantCurve f C) {φ : Y → ℝ}
 
 end IsRotationalInvariantCurve
 
-/-- For a Hausdorff fibre `Y`, a rotational invariant curve of `f` is an invariant set that is the
-range of an injective continuous map `c : C(Circle, AddCircle ℓ × Y)` which is not
+/-- For a Hausdorff fibre {lean}`Y`, a rotational invariant curve of {lean}`f` is an invariant set
+that is the range of an injective continuous map
+$`c \in C(\operatorname{Circle}, \operatorname{AddCircle}(\ell) \times Y)` which is not
 null-homotopic. -/
 theorem isRotationalInvariantCurve_iff [T2Space Y] :
     IsRotationalInvariantCurve f C ↔ f '' C = C ∧ ∃ c : C(Circle, AddCircle ℓ × Y),
@@ -156,8 +166,8 @@ theorem isRotationalInvariantCurve_iff [T2Space Y] :
   obtain ⟨e, he⟩ := hC.exists_not_nullhomotopic
   exact ⟨hC.image_eq, _, jordanParam_injective e, range_jordanParam e, he⟩
 
-/-- For a homeomorphism `e` of the annulus, `e '' C` is a rotational invariant curve of
-`e ∘ f ∘ e⁻¹` if and only if `C` is a rotational invariant curve of `f`. -/
+/-- For a homeomorphism {lean}`e` of the annulus, $`e '' C` is a rotational invariant curve of
+$`e \circ f \circ e^{-1}` if and only if {lean}`C` is a rotational invariant curve of {lean}`f`. -/
 @[simp]
 theorem isRotationalInvariantCurve_image_homeomorph_iff (e : AddCircle ℓ × Y ≃ₜ AddCircle ℓ × Y) :
     IsRotationalInvariantCurve (e ∘ f ∘ e.symm) (e '' C) ↔ IsRotationalInvariantCurve f C := by

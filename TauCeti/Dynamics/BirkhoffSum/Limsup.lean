@@ -9,22 +9,26 @@ public import Mathlib.Dynamics.BirkhoffSum.Average
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Order.LiminfLimsup
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orbit invariance of extended-real `limsup` and `liminf` of Birkhoff averages
+# Orbit invariance of extended-real $`\limsup` and $`\liminf` of Birkhoff averages
 
-For any self-map `T : Ω → Ω` and any real-valued function `g : Ω → ℝ` (requiring no measure theory
-or boundedness), shifting the starting point along an orbit from `x` to `T x` leaves both the
-extended-real `limsup` and `liminf` of `birkhoffAverage ℝ T g n` unchanged.
+For any self-map $`T : \Omega \to \Omega` and any real-valued function $`g : \Omega \to \mathbb{R}`
+(requiring no measure theory or boundedness), shifting the starting point along an orbit from $`x`
+to $`T(x)` leaves both the extended-real $`\limsup` and $`\liminf` of
+$`\operatorname{birkhoffAverage}(\mathbb{R}, T, g, n)` unchanged.
 
 ## Main results
 
-* `TauCeti.coe_birkhoffAverage_eq_neg_neg` — coercing the Birkhoff averages of `g` to `EReal`
-  negates the coerced Birkhoff averages of `-g`.
-* `TauCeti.limsup_birkhoffAverage_apply_eq_limsup_birkhoffAverage` — orbit invariance of the
-  extended-real `limsup` of Birkhoff averages.
-* `TauCeti.liminf_birkhoffAverage_apply_eq_liminf_birkhoffAverage` — orbit invariance of the
-  extended-real `liminf` of Birkhoff averages.
+* {forward}`TauCeti.coe_birkhoffAverage_eq_neg_neg` — coercing the Birkhoff averages of $`g` to
+  {name}`EReal` negates the coerced Birkhoff averages of $`-g`.
+* {forward}`TauCeti.limsup_birkhoffAverage_apply_eq_limsup_birkhoffAverage` — orbit invariance of
+  the extended-real $`\limsup` of Birkhoff averages.
+* {forward}`TauCeti.liminf_birkhoffAverage_apply_eq_liminf_birkhoffAverage` — orbit invariance of
+  the extended-real $`\liminf` of Birkhoff averages.
 -/
 
 public section
@@ -34,16 +38,16 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- Coercing the Birkhoff averages of `g` to `EReal` negates the coerced Birkhoff averages of
-`-g`. -/
+/-- Coercing the Birkhoff averages of {lean}`g` to {name}`EReal` negates the coerced Birkhoff
+averages of $`-g`. -/
 theorem coe_birkhoffAverage_eq_neg_neg {Ω : Type*} (T : Ω → Ω) (g : Ω → ℝ) (x : Ω) :
     (fun n ↦ ((birkhoffAverage ℝ T g n x : ℝ) : EReal)) =
       -(fun n ↦ ((birkhoffAverage ℝ T (-g) n x : ℝ) : EReal)) := by
   ext n
   simp [birkhoffAverage_neg_apply]
 
-/-- The extended-real `limsup` of the Birkhoff averages of a real-valued function along a forward
-orbit is invariant under shifting the starting point from `x` to `T x`. -/
+/-- The extended-real {name}`limsup` of the Birkhoff averages of a real-valued function along a
+forward orbit is invariant under shifting the starting point from {lean}`x` to {lean}`T x`. -/
 theorem limsup_birkhoffAverage_apply_eq_limsup_birkhoffAverage {Ω : Type*} (T : Ω → Ω)
     (g : Ω → ℝ) (x : Ω) :
     limsup (fun n ↦ ((birkhoffAverage ℝ T g n (T x) : ℝ) : EReal)) atTop =
@@ -63,8 +67,8 @@ theorem limsup_birkhoffAverage_apply_eq_limsup_birkhoffAverage {Ω : Type*} (T :
     simp only [birkhoffAverage, smul_eq_mul, inv_mul_eq_div]
   rw [heq, heq', EReal.limsup_add_div_natCast_add]
 
-/-- The extended-real `liminf` of the Birkhoff averages of a real-valued function along a forward
-orbit is invariant under shifting the starting point from `x` to `T x`. -/
+/-- The extended-real {name}`liminf` of the Birkhoff averages of a real-valued function along a
+forward orbit is invariant under shifting the starting point from {lean}`x` to {lean}`T x`. -/
 theorem liminf_birkhoffAverage_apply_eq_liminf_birkhoffAverage {Ω : Type*} (T : Ω → Ω)
     (g : Ω → ℝ) (x : Ω) :
     liminf (fun n ↦ ((birkhoffAverage ℝ T g n (T x) : ℝ) : EReal)) atTop =

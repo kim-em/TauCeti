@@ -15,22 +15,28 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
 import TauCeti.Probability.Kernel.ConditionalExpectation
 import TauCeti.RepresentationTheory.Continuous.LpKoopman.Pullback
 import TauCeti.RepresentationTheory.Continuous.Unitary.OrbitConvexHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodic decomposition for monoid actions
 
-The kernel `actionComponentKernel G μ` conditions a finite invariant measure on the
-invariant σ-algebra. We prove that almost every component is ergodic for a countable
-monoid or for a continuous action of a separable first-countable monoid.
+The kernel $`\operatorname{actionComponentKernel}(G, \mu)` conditions a finite invariant measure on
+the invariant σ-algebra. We prove that almost every component is ergodic for a countable monoid or
+for a continuous action of a separable first-countable monoid.
 
-The theorem `ae_eq_map_actionComponentKernel` transfers a selector on ergodic
-probabilities to the image of almost every component under a measurable map.
+The theorem
+{forward (full := TauCeti.ae_eq_map_actionComponentKernel)}`ae_eq_map_actionComponentKernel`
+transfers a selector on ergodic probabilities to the image of almost every component under a
+measurable map.
 
-The main step is `ae_ergodicSMul_actionComponentKernel_of_ae_smulInvariantMeasure`.
-It suffices to prove that almost every component is invariant. Convex combinations of
-translates of indicators in `L²` give tests on one conull set. A countable family of
-these tests identifies a component with its conditional law on any invariant event
-of positive measure. This proves ergodicity without a Følner sequence.
+The main step is
+{forward (full := TauCeti.ae_ergodicSMul_actionComponentKernel_of_ae_smulInvariantMeasure)}`ae_ergodicSMul_actionComponentKernel_of_ae_smulInvariantMeasure`.
+It suffices to prove that almost every component is invariant. Convex combinations of translates of
+indicators in $`L^2` give tests on one conull set. A countable family of these tests identifies a
+component with its conditional law on any invariant event of positive measure. This proves
+ergodicity without a Følner sequence.
 
 For a continuous action we first obtain invariance on a countable dense set.
 The parameters that preserve the component form a closed set. Thus all parameters preserve it.
@@ -39,8 +45,8 @@ The parameters that preserve the component form a closed set. Thus all parameter
 
 * G. A. Margulis and G. M. Tomanov, *Invariant measures for actions of unipotent groups
   over local fields on homogeneous spaces*, Invent. Math. 116 (1994), §7.
-* `TauCeti.Probability.Ergodic.Decomposition` uses the conditional law and a countable
-  family of tests for a single endomorphism.
+* {module -checked}`TauCeti.Probability.Ergodic.Decomposition` uses the conditional law and a
+  countable family of tests for a single endomorphism.
 -/
 
 public section
@@ -53,7 +59,7 @@ namespace TauCeti
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
 /-- A bounded measurable representative whose integral against each invariant
-probability equals the integral of the indicator of `A`. -/
+probability equals the integral of the indicator of {lean}`A`. -/
 private def RepresentsAverage (G : Type*) [SMul G X] (A : Set X)
     (v : Lp ℝ 2 μ) (f : X → ℝ) : Prop :=
   v =ᵐ[μ] f ∧ Measurable f ∧ (∀ y, ‖f y‖ ≤ 1) ∧
@@ -124,10 +130,10 @@ private theorem exists_tendsto_average_indicator {A : Set X} (hA : MeasurableSet
   rw [← he]
   exact hx.congr h
 
-/-- There are an `aeSMulInvariants G μ`-measurable function `z` and a set `Q` of full
-`μ`-measure with the following property. If an invariant probability `ν` gives full measure
-to `Q` and `z = a` almost everywhere for `ν`, then `ν.real A = a`. This holds even if `ν`
-is singular with respect to `μ`. -/
+/-- There are an {lean}`aeSMulInvariants G μ`-measurable function $`z` and a set $`Q` of full
+{lean}`μ`-measure with the following property. If an invariant probability $`\nu` gives full measure
+to $`Q` and $`z = a` almost everywhere for $`\nu`, then $`\nu(A) = a`. This holds even if $`\nu`
+is singular with respect to {lean}`μ`. -/
 theorem _root_.MeasurableSet.exists_measurable_aeSMulInvariants_measureReal_eq
     {A : Set X} (hA : MeasurableSet A) (hμA : μ A ≠ ∞) :
     ∃ (z : X → ℝ) (Q : Set X), Measurable[aeSMulInvariants G μ] z ∧ (∀ᵐ x ∂μ, x ∈ Q) ∧
@@ -225,10 +231,11 @@ end TauCeti
 
 namespace TauCeti
 
-/-- Suppose almost every component of `μ` is ergodic and `f` maps `μ`-almost every point
-into `S`. Suppose also that for each ergodic probability `η` carried by `f ⁻¹' S`,
-`F (f x) = η.map f` for `η`-almost every `x`. Then for `μ`-almost every `x`, the value
-`F (f x)` is the image under `f` of the component at `x`. -/
+/-- Suppose almost every component of {lean}`μ` is ergodic and {lean}`f` maps {lean}`μ`-almost every
+point into {lean}`S`. Suppose also that for each ergodic probability $`\eta` carried by
+{lean}`f ⁻¹' S`, $`F(f(x))` is the image of $`\eta` under {lean}`f` for $`\eta`-almost every $`x`.
+Then for {lean}`μ`-almost every $`x`, the value $`F(f(x))` is the image under {lean}`f` of the
+component at $`x`. -/
 theorem ae_eq_map_actionComponentKernel (G : Type*) {X : Type*} [MeasurableSpace X]
     [StandardBorelSpace X] [SMul G X] {μ : Measure X} [IsFiniteMeasure μ]
     (hG : ∀ᵐ x ∂μ, ErgodicSMul G X (actionComponentKernel G μ x))

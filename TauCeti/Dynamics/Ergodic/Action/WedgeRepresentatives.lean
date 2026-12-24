@@ -10,20 +10,22 @@ public import TauCeti.Topology.Algebra.ProperAction.Basic
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Topology.Algebra.Group.ZPow
 
+set_option doc.verso true
+
 /-!
 # Unoriented wedge representatives of points in a homogeneous space
 
-Let `p` be a top wedge for a subgroup. A point `gΓ` does not determine a single
-translated wedge. Its representatives are the classes of `(g * γ) • p` for `γ ∈ Γ`.
-The action of `ℤˣ` identifies the two choices of orientation.
+Let $`p` be a top wedge for a subgroup. A point $`g\Gamma` does not determine a single translated
+wedge. Its representatives are the classes of $`(g \cdot \gamma) \cdot p` for $`\gamma \in \Gamma`.
+The action of $`\mathbb{Z}^x` identifies the two choices of orientation.
 
-Suppose that `Γp` is closed. If representatives of `gΓ` meet every open neighborhood
-of a set in the image of an incidence space, then some `(g * γ) • p` belongs to that
+Suppose that $`\Gamma p` is closed. If representatives of $`g\Gamma` meet every open neighborhood
+of a set in the image of an incidence space, then some $`(g \cdot \gamma) \cdot p` belongs to that
 space. This is the separation step in singular orbit detection.
 
 ## References
 
-* N. A. Shah, *Unipotent flows on homogeneous spaces*, Notations 2.15, 2.17
+* N. A. Shah, _Unipotent flows on homogeneous spaces_, Notations 2.15, 2.17
   and 2.25, Theorem 2.23 and Proposition 2.24.
 -/
 
@@ -35,15 +37,15 @@ namespace Subgroup
 
 variable {G E : Type*} [Group G] [AddGroup E] [MulAction G E]
 
-/-- The unoriented translates of `p` above the subset `A` of `G ⧸ Γ`. In the
-exterior power representation, `p` is a unit wedge for the Lie algebra of a subgroup. -/
+/-- The unoriented translates of {lean}`p` above the subset {lean}`A` of $`G / \Gamma`. In the
+exterior power representation, {lean}`p` is a unit wedge for the Lie algebra of a subgroup. -/
 def homogeneousWedgeRepresentatives (Γ : Subgroup G) (p : E) (A : Set (G ⧸ Γ)) :
     Set (orbitRel.Quotient ℤˣ E) :=
   (fun g : G ↦ Quotient.mk (orbitRel ℤˣ E) (g • p)) '' (QuotientGroup.mk ⁻¹' A)
 
 variable {Γ : Subgroup G} {p : E} {A B : Set (G ⧸ Γ)}
 
-/-- A representative is the class of a translate by a lift of a point in `A`. -/
+/-- A representative is the class of a translate by a lift of a point in {lean}`A`. -/
 @[simp] theorem mem_homogeneousWedgeRepresentatives {z : orbitRel.Quotient ℤˣ E} :
     z ∈ homogeneousWedgeRepresentatives Γ p A ↔
       ∃ g : G, (g : G ⧸ Γ) ∈ A ∧ Quotient.mk (orbitRel ℤˣ E) (g • p) = z :=
@@ -71,7 +73,8 @@ theorem eq_singleton (hA : A.Nonempty)
     ((hA.preimage QuotientGroup.mk_surjective).image_const _)
   exact fun g _ ↦ hp g
 
-/-- Replacing `p` by `γ • p` for `γ ∈ Γ` preserves its representatives over every subset. -/
+/-- Replacing {lean}`p` by $`\gamma \cdot p` for $`\gamma \in \Gamma` preserves its representatives
+over every subset. -/
 @[simp] theorem smul (γ : Γ) (p : E) (A : Set (G ⧸ Γ)) :
     homogeneousWedgeRepresentatives Γ (γ • p) A = homogeneousWedgeRepresentatives Γ p A := by
   ext z
@@ -94,8 +97,8 @@ theorem eq_singleton (hA : A.Nonempty)
   ext z
   simp only [mem_homogeneousWedgeRepresentatives, he]
 
-/-- The representatives over a single point are the image of the orbit `Γ • p`.
-The formula holds for each lift `g` of the point. -/
+/-- The representatives over a single point are the image of the orbit $`\Gamma \cdot p`.
+The formula holds for each lift {lean}`g` of the point. -/
 theorem singleton (Γ : Subgroup G) (p : E) (g : G) :
     homogeneousWedgeRepresentatives Γ p {(g : G ⧸ Γ)} =
       (fun v ↦ Quotient.mk (orbitRel ℤˣ E) (g • v)) '' orbit Γ p := by
@@ -110,16 +113,16 @@ theorem singleton (Γ : Subgroup G) (p : E) (g : G) :
     exact ⟨g * γ, QuotientGroup.mk_mul_of_mem g γ.property, by
       simp only [mul_smul, Subgroup.smul_def]⟩
 
-/-- The representative set of a point is closed if the orbit `Γ • p` is closed. -/
+/-- The representative set of a point is closed if the orbit $`\Gamma \cdot p` is closed. -/
 theorem isClosed_singleton [TopologicalSpace E] [ContinuousSMul ℤˣ E]
     [ContinuousConstSMul G E] (h : IsClosed (orbit Γ p)) (g : G) :
     IsClosed (homogeneousWedgeRepresentatives Γ p {(g : G ⧸ Γ)}) := by
   rw [singleton, ← Function.comp_def, image_comp]
   exact isClosedMap_quotientMk_of_compactSpace _ ((Homeomorph.smul g).isClosedMap _ h)
 
-/-- Suppose the orbit `Γ • p` is closed. Let `V` be stable under negation and
-suppose its image covers `D`. If each open neighborhood of `D` contains a representative
-of `gΓ`, some lift `g * γ` satisfies `(g * γ) • p ∈ V`.
+/-- Suppose the orbit $`\Gamma \cdot p` is closed. Let {lean}`V` be stable under negation and
+suppose its image covers {lean}`D`. If each open neighborhood of {lean}`D` contains a representative
+of $`g\Gamma`, some lift $`g \cdot \gamma` satisfies $`(g \cdot \gamma) \cdot p \in V`.
 For the incidence space, this is the last step of singular orbit detection. -/
 theorem exists_mul_smul_mem [TopologicalSpace E] [ContinuousSMul ℤˣ E]
     [ContinuousConstSMul G E] {S : Type*} [SetLike S E] [NegMemClass S E] {V : S}

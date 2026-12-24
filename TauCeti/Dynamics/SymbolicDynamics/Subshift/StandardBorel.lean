@@ -8,6 +8,8 @@ module
 public import TauCeti.Dynamics.SymbolicDynamics.Subshift
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
+set_option doc.verso true
+
 /-!
 # Standard Borel structure on subshifts
 

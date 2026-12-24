@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Dynamics.HardSphere.PositionSpace
 
+set_option doc.verso true
+
 /-!
 # Short-lift contact normals
 

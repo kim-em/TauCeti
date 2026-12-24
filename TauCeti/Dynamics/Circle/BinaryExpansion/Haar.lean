@@ -14,23 +14,27 @@ import TauCeti.Data.Int.Factorization.Basic
 import TauCeti.MeasureTheory.Measure.AddCircle
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Fourier
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary expansion of fair digits is uniform on the circle
 
-Under the fair law `TauCeti.fairDigits` on binary digits `ℕ → Fin 2` (independent uniform digits),
-binary expansion `TauCeti.binaryExpansion` pushes the law forward to Haar probability on
-`UnitAddCircle` (`TauCeti.measurePreserving_binaryExpansion`). So the doubling map `z ↦ 2 • z`
-with Haar probability is a measure-theoretic factor of the one-sided fair Bernoulli shift
-(`TauCeti.isFactorMap_binaryExpansion`). Real binary expansion itself is uniform on the
-half-open unit interval (`TauCeti.measurePreserving_ofDigits`).
+Under the fair law {forward}`TauCeti.fairDigits` on binary digits {lean}`ℕ → Fin 2` (independent
+uniform digits), binary expansion {name}`TauCeti.binaryExpansion` pushes the law forward to Haar
+probability on {name}`UnitAddCircle` ({forward}`TauCeti.measurePreserving_binaryExpansion`). So the
+doubling map $`z \mapsto 2 \cdot z` with Haar probability is a measure-theoretic factor of the
+one-sided fair Bernoulli shift ({forward}`TauCeti.isFactorMap_binaryExpansion`). Real binary
+expansion itself is uniform on the half-open unit interval
+({forward}`TauCeti.measurePreserving_ofDigits`).
 
-The proof compares Fourier coefficients. Write a nonzero frequency as `n = 2 ^ k * m` with `m`
-odd. Flipping the digit `k` preserves the fair law and moves binary expansion by `± 2^(-(k+1))`,
-which multiplies the character `fourier n` by `exp (± π i m) = -1`. So the integral of
-`fourier n` against the pushforward equals its own negative and vanishes, as for Haar
-probability; a probability on the circle is determined by its Fourier coefficients
-(`MeasureTheory.ProbabilityMeasure.ext_of_forall_integral_fourier_eq`).
+The proof compares Fourier coefficients. Write a nonzero frequency as $`n = 2^k \cdot m` with $`m`
+odd. Flipping the digit $`k` preserves the fair law and moves binary expansion by $`\pm 2^{-(k+1)}`,
+which multiplies the character {forward_lean}`fourier n` by $`\exp(\pm \pi(i, m)) = -1`. So the
+integral of {forward_lean}`fourier n` against the pushforward equals its own negative and vanishes,
+as for Haar probability; a probability on the circle is determined by its Fourier coefficients
+({name}`MeasureTheory.ProbabilityMeasure.ext_of_forall_integral_fourier_eq`).
 -/
 
 public section
@@ -40,15 +44,16 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The fair law on binary digits: independent digits, uniform on `Fin 2`. -/
+/-- The fair law on binary digits: independent digits, uniform on {lean}`Fin 2`. -/
 noncomputable abbrev fairDigits : Measure (ℕ → Fin 2) :=
   Measure.infinitePi fun _ : ℕ ↦ (uniformOn univ : Measure (Fin 2))
 
-/-- Flip the binary digit at position `k`. -/
+/-- Flip the binary digit at position {lean}`k`. -/
 private def flipDigit (k : ℕ) (x : ℕ → Fin 2) : ℕ → Fin 2 :=
   fun i ↦ if i = k then Fin.rev (x i) else x i
 
-/-- `flipDigit k` acts coordinatewise, in the form `Measure.infinitePi_map_pi` expects. -/
+/-- {lean}`flipDigit k` acts coordinatewise, in the form {name}`Measure.infinitePi_map_pi` expects.
+-/
 private theorem flipDigit_eq_coord (k : ℕ) :
     flipDigit k = fun x i ↦ (fun d : Fin 2 ↦ if i = k then Fin.rev d else d) (x i) :=
   rfl
@@ -68,7 +73,7 @@ private theorem measurePreserving_flipDigit (k : ℕ) :
     exact ((Fin.revPerm (n := 2)).measurePreserving_uniformOn_univ .of_discrete).map_eq
   · simp [hik]
 
-/-- Flipping the digit `k` moves the binary expansion by `± 2^(-(k+1))`. -/
+/-- Flipping the digit {lean}`k` moves the binary expansion by $`\pm 2^{-(k+1)}`. -/
 private theorem ofDigits_flipDigit (k : ℕ) (x : ℕ → Fin 2) :
     Real.ofDigits (flipDigit k x) = Real.ofDigits x + (1 - 2 * (x k : ℝ)) / 2 ^ (k + 1) := by
   have h : Real.ofDigitsTerm (flipDigit k x) =
@@ -85,7 +90,8 @@ private theorem ofDigits_flipDigit (k : ℕ) (x : ℕ → Fin 2) :
   rw [Summable.tsum_add Real.summable_ofDigitsTerm
     (hasSum_pi_single k _).summable, tsum_pi_single]
 
-/-- Flipping the digit `k` negates the character of frequency `2 ^ k * m` with `m` odd. -/
+/-- Flipping the digit {lean}`k` negates the character of frequency $`2^k \cdot m` with {lean}`m`
+odd. -/
 private theorem fourier_binaryExpansion_flipDigit {k : ℕ} {m : ℤ} (hm : Odd m)
     (x : ℕ → Fin 2) :
     AddCircle.fourier (2 ^ k * m) (binaryExpansion (flipDigit k x)) =
@@ -121,7 +127,7 @@ theorem integral_fourier_binaryExpansion_eq_zero {n : ℤ} (hn : n ≠ 0) :
   simp only [fourier_binaryExpansion_flipDigit hm, integral_neg] at h
   linear_combination h / 2
 
-/-- **Binary expansion of fair digits is uniform.** Binary expansion pushes the fair law on
+/-- *Binary expansion of fair digits is uniform.* Binary expansion pushes the fair law on
 binary digits forward to Haar probability on the circle. -/
 theorem measurePreserving_binaryExpansion :
     MeasurePreserving binaryExpansion fairDigits AddCircle.haarAddCircle := by
@@ -140,7 +146,7 @@ theorem measurePreserving_binaryExpansion :
       · exact integral_fourier_binaryExpansion_eq_zero hn
   exact congrArg Subtype.val h
 
-/-- Real binary expansion sends independent fair digits to Lebesgue probability on `[0, 1)`.
+/-- Real binary expansion sends independent fair digits to Lebesgue probability on $`[0, 1)`.
 The endpoint expansion consisting of all ones has measure zero. -/
 theorem measurePreserving_ofDigits : MeasurePreserving (Real.ofDigits : (ℕ → Fin 2) → ℝ)
     fairDigits (volume.restrict (Ico 0 1)) := by
@@ -166,8 +172,8 @@ theorem measurePreserving_ofDigits : MeasurePreserving (Real.ofDigits : (ℕ →
   rw [binaryExpansion_apply, heq]
   exact (AddCircle.coe_eq_zero_iff 1).2 ⟨1, by simp⟩
 
-/-- **Check: the doubling map is a factor of the fair Bernoulli shift.** Binary expansion is a
-factor map from the one-sided shift on fair binary digits to the doubling map `z ↦ 2 • z` on the
+/-- *Check: the doubling map is a factor of the fair Bernoulli shift.* Binary expansion is a factor
+map from the one-sided shift on fair binary digits to the doubling map $`z \mapsto 2 \cdot z` on the
 circle with Haar probability. -/
 theorem isFactorMap_binaryExpansion :
     IsFactorMap binaryExpansion (SymbolicDynamics.FullShift.shift (1 : ℕ))

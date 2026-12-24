@@ -7,67 +7,75 @@ module
 
 public import TauCeti.Dynamics.Billiard.Smooth
 public import TauCeti.Dynamics.Circle.RotationNumber.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotation numbers of invariant graphs of the billiard map
 
-Let `χ` be an arclength parametrization of the boundary of a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable`), with period `L`, and let `B(s, v) = (t, w)` be its
-next-collision map on the strip `ℝ × (-1, 1)`. An *invariant graph* is a continuous `L`-periodic
-function `ψ : ℝ → (-1, 1)` whose graph `{v = ψ(s)}` is mapped into itself by `B`
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph`): it is a rotational invariant curve of the
-billiard map on `AddCircle L × (-1, 1)` written as a graph over the boundary.
+Let $`\chi` be an arclength parametrization of the boundary of a strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable`), with period $`L`, and let $`B(s, v) = (t, w)` be its
+next-collision map on the strip $`\mathbb{R} \times (-1, 1)`. An _invariant graph_ is a continuous
+$`L`-periodic function $`\psi : \mathbb{R} \to (-1, 1)` whose graph $`\{v = \psi(s)\}` is mapped
+into itself by $`B` ({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph`): it is a
+rotational invariant curve of the billiard map on $`\operatorname{AddCircle}(L) \times (-1, 1)`
+written as a graph over the boundary.
 
-On the graph, `B` acts through its first coordinate `g(s) = t(s, ψ(s))`
-(`TauCeti.StrictConvexBilliardTable.graphLift`): `B(s, ψ(s)) = (g(s), ψ(g(s)))`. For a `C²` table
-`g` is continuous, injective because `B` is, and commutes with `s ↦ s + L`, so it is strictly
-increasing (`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.strictMono_graphLift`). Rescaled
-by the period, `x ↦ g(L x) / L` is a lift of a circle homeomorphism
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.circleLift`), and the *rotation number* of
-the invariant graph is its translation number
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber`). It is the asymptotic
+On the graph, $`B` acts through its first coordinate $`g(s) = t(s, \psi(s))`
+({forward}`TauCeti.StrictConvexBilliardTable.graphLift`): $`B(s, \psi(s)) = (g(s), \psi(g(s)))`. For
+a $`C^2` table $`g` is continuous, injective because $`B` is, and commutes with $`s \mapsto s + L`,
+so it is strictly increasing
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.strictMono_graphLift`). Rescaled by
+the period, $`x \mapsto g(L x) / L` is a lift of a circle homeomorphism
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.circleLift`), and the _rotation
+number_ of the invariant graph is its translation number
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber`). It is the asymptotic
 average displacement along any orbit on the graph, measured in periods:
-`(tₙ - s) / (n L) → ρ`, where `tₙ` is the parameter of `Bⁿ(s, ψ(s))`
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.tendsto_rotationNumber`).
+$`(t_n - s) / (n L) \to \rho`, where $`t_n` is the parameter of $`B^n(s, \psi(s))`
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.tendsto_rotationNumber`).
 
-Since `s < g(s) < s + L`, the rotation number lies strictly between `0` and `1`
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_mem_Ioo`). Time reversal
-`ι(s, v) = (s, -v)` maps invariant graphs to invariant graphs
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.neg`), and the reversed graph has rotation
-number `1 - ρ` (`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_neg`): its lift
-composed with `g` is the deck translation `s ↦ s + L`. Since `t(s, v)` is decreasing in `v`, a
-higher invariant graph has a rotation number that is no larger
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_anti`); for two graphs
-`ψ₁ < ψ₂` it is strictly smaller when one of the two rotation numbers is irrational
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_lt_of_irrational`), by the
-strict comparison of circle lifts
-(`CircleDeg1Lift.translationNumber_lt_of_forall_lt_of_irrational_left`).
-The rotation numbers of the circular table are computed in `TauCeti.Dynamics.Billiard.Circle`.
+Since $`s < g(s) < s + L`, the rotation number lies strictly between $`0` and $`1`
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_mem_Ioo`). Time
+reversal $`\iota(s, v) = (s, -v)` maps invariant graphs to invariant graphs
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.neg`), and the reversed graph has
+rotation number $`1 - \rho`
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_neg`): its lift
+composed with $`g` is the deck translation $`s \mapsto s + L`. Since $`t(s, v)` is decreasing in
+$`v`, a higher invariant graph has a rotation number that is no larger
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_anti`); for two graphs
+$`\psi_1 < \psi_2` it is strictly smaller when one of the two rotation numbers is irrational
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_lt_of_irrational`), by
+the strict comparison of circle lifts
+({name}`CircleDeg1Lift.translationNumber_lt_of_forall_lt_of_irrational_left`). The rotation numbers
+of the circular table are computed in {module -checked}`TauCeti.Dynamics.Billiard.Circle`.
 
-The rotation number is a rational `p / q` (`q ≥ 1`) exactly when some state on the graph returns
-after `q` collisions to itself, displaced by `p` periods: `B^q(s, ψ(s)) = (s + p L, ψ(s))`
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_eq_div_iff`), which is a
-periodic orbit of type `(p, q)` of the billiard map on the graph. In particular a graph with
+The rotation number is a rational $`p / q` ($`q \ge 1`) exactly when some state on the graph returns
+after $`q` collisions to itself, displaced by $`p` periods: $`B^q(s, \psi(s)) = (s + p L, \psi(s))`
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber_eq_div_iff`), which is
+a periodic orbit of type $`(p, q)` of the billiard map on the graph. In particular a graph with
 irrational rotation number carries no periodic orbit
-(`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.iterate_nextCollision_ne_of_irrational`).
+({forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.iterate_nextCollision_ne_of_irrational`).
 
-In the angle coordinate `δ` with `v = cos δ`, the graph `{v = ψ}` is the graph
-`{δ = arccos ψ}`, the time reversal is `δ ↦ π - δ`, and rotation numbers are nondecreasing in `δ`.
+In the angle coordinate $`\delta` with $`v = \cos \delta`, the graph $`\{v = \psi\}` is the graph
+$`\{\delta = \arccos \psi\}`, the time reversal is $`\delta \mapsto \pi - \delta`, and rotation
+numbers are nondecreasing in $`\delta`.
 
 ## Main definitions
 
-* `TauCeti.StrictConvexBilliardTable.IsInvariantGraph`: an invariant graph of the billiard map.
-* `TauCeti.StrictConvexBilliardTable.graphLift`: the first coordinate of the next-collision map
-  along a graph.
-* `TauCeti.StrictConvexBilliardTable.IsInvariantGraph.circleLift`,
-  `TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber`: the rescaled circle lift and
-  the rotation number of an invariant graph.
+* {forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph`: an invariant graph of the billiard
+  map.
+* {forward}`TauCeti.StrictConvexBilliardTable.graphLift`: the first coordinate of the next-collision
+  map along a graph.
+* {forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.circleLift`,
+  {forward}`TauCeti.StrictConvexBilliardTable.IsInvariantGraph.rotationNumber`: the rescaled circle
+  lift and the rotation number of an invariant graph.
 
 ## References
 
-* Michael-R. Herman, *Sur les courbes invariantes par les difféomorphismes de l'anneau*, Vol. 1,
+* Michael-R. Herman, _Sur les courbes invariantes par les difféomorphismes de l'anneau_, Vol. 1,
   Astérisque 103–104, 1983, Chapitre I, 2.4.
-* Anatole Katok and Boris Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*,
+* Anatole Katok and Boris Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_,
   Cambridge University Press, 1995, Chapter 13.
 -/
 
@@ -85,17 +93,18 @@ namespace StrictConvexBilliardTable
 
 variable {o : Orientation ℝ E (Fin 2)} (χ : StrictConvexBilliardTable o)
 
-/-- An **invariant graph** of the billiard map: a continuous `L`-periodic function
-`ψ : ℝ → (-1, 1)` whose graph `{(s, ψ(s))}` the next-collision map sends into itself, so that the
-state `(s, ψ(s))` goes to `(t, ψ(t))` with `t = nextParam s (ψ s)`. -/
+/-- An *invariant graph* of the billiard map: a continuous $`L`-periodic function
+$`\psi : \mathbb{R} \to (-1, 1)` whose graph $`\{(s, \psi(s))\}` the next-collision map sends into
+itself, so that the state $`(s, \psi(s))` goes to $`(t, \psi(t))` with
+$`t = \operatorname{nextParam}(s, \psi(s))`. -/
 structure IsInvariantGraph (ψ : ℝ → ℝ) : Prop where
   continuous : Continuous ψ
   periodic : Periodic ψ χ.period
   mem_Ioo : ∀ s, ψ s ∈ Ioo (-1) 1
   nextTangential_eq : ∀ s, χ.nextTangential s (ψ s) = ψ (χ.nextParam s (ψ s))
 
-/-- The first coordinate `g(s) = nextParam s (ψ s)` of the next-collision map along the graph of
-`ψ`. -/
+/-- The first coordinate $`g(s) = \operatorname{nextParam}(s, \psi(s))` of the next-collision map
+along the graph of {lean}`ψ`. -/
 def graphLift (ψ : ℝ → ℝ) (s : ℝ) : ℝ :=
   χ.nextParam s (ψ s)
 
@@ -107,7 +116,7 @@ namespace IsInvariantGraph
 variable {χ} {ψ : ℝ → ℝ} (h : χ.IsInvariantGraph ψ)
 include h
 
-/-- On an invariant graph the next-collision map is `(s, ψ(s)) ↦ (g(s), ψ(g(s)))`. -/
+/-- On an invariant graph the next-collision map is $`(s, \psi(s)) \mapsto (g(s), \psi(g(s)))`. -/
 theorem nextCollision_eq (s : ℝ) :
     χ.nextCollision (s, ψ s) = (χ.graphLift ψ s, ψ (χ.graphLift ψ s)) := by
   simp [graphLift_def, h.nextTangential_eq]
@@ -150,7 +159,7 @@ theorem continuous_graphLift (hχ : ContDiff ℝ 2 χ) : Continuous (χ.graphLif
       (hχ.contDiffAt.of_le (by norm_num)) (h.mem_Ioo s)).continuousAt.comp
       (f := fun s ↦ (s, ψ s)) (continuous_id.prodMk h.continuous).continuousAt
 
-/-- The rescaled graph lift `x ↦ g(L x) / L` is continuous for a `C²` table. -/
+/-- The rescaled graph lift $`x \mapsto g(L x) / L` is continuous for a $`C^2` table. -/
 private theorem continuous_rescale (hχ : ContDiff ℝ 2 χ) :
     Continuous fun x ↦ χ.graphLift ψ (χ.period * x) / χ.period :=
   ((h.continuous_graphLift hχ).comp (continuous_const.mul continuous_id)).div_const _
@@ -166,7 +175,7 @@ private theorem rescale_add_one (x : ℝ) :
       χ.graphLift ψ (χ.period * x) / χ.period + 1 := by
   rw [mul_add_one, h.graphLift_add_period, add_div, div_self χ.period_pos.ne']
 
-/-- For a `C²` table the graph lift of an invariant graph is strictly increasing. -/
+/-- For a $`C^2` table the graph lift of an invariant graph is strictly increasing. -/
 theorem strictMono_graphLift (hχ : ContDiff ℝ 2 χ) : StrictMono (χ.graphLift ψ) := by
   have hL := χ.period_pos
   intro x y hxy
@@ -174,8 +183,9 @@ theorem strictMono_graphLift (hχ : ContDiff ℝ 2 χ) : StrictMono (χ.graphLif
     h.rescale_add_one (div_lt_div_of_pos_right hxy hL)
   simpa only [mul_div_cancel₀ _ hL.ne', div_lt_div_iff_of_pos_right hL] using this
 
-/-- The **circle lift** of an invariant graph of a `C²` table: the graph lift rescaled by the
-period, `x ↦ g(L x) / L`, a lift of a homeomorphism of the circle `ℝ / ℤ`. -/
+/-- The *circle lift* of an invariant graph of a $`C^2` table: the graph lift rescaled by the
+period, $`x \mapsto g(L x) / L`, a lift of a homeomorphism of the circle $`\mathbb{R} / \mathbb{Z}`.
+-/
 def circleLift (hχ : ContDiff ℝ 2 χ) : CircleDeg1Lift :=
   CircleDeg1Lift.ofInjective _ (h.continuous_rescale hχ) h.injective_rescale h.rescale_add_one
 
@@ -195,9 +205,9 @@ theorem iterate_circleLift (hχ : ContDiff ℝ 2 χ) (n : ℕ) (x : ℝ) :
     rw [iterate_succ_apply', ih, circleLift_apply, iterate_succ_apply',
       mul_div_cancel₀ _ χ.period_pos.ne']
 
-/-- The **rotation number** of an invariant graph of a `C²` table: the translation number of its
-circle lift `x ↦ g(L x) / L`, the asymptotic displacement along the graph per collision, measured
-in periods. -/
+/-- The *rotation number* of an invariant graph of a $`C^2` table: the translation number of its
+circle lift $`x \mapsto g(L x) / L`, the asymptotic displacement along the graph per collision,
+measured in periods. -/
 def rotationNumber (hχ : ContDiff ℝ 2 χ) : ℝ :=
   (h.circleLift hχ).translationNumber
 
@@ -205,8 +215,8 @@ theorem rotationNumber_def (hχ : ContDiff ℝ 2 χ) :
     h.rotationNumber hχ = (h.circleLift hχ).translationNumber :=
   (rfl)
 
-/-- Along every orbit on an invariant graph, the parameters `tₙ` of the iterates `Bⁿ(s, ψ(s))`
-satisfy `(tₙ - s) / (n L) → ρ`. -/
+/-- Along every orbit on an invariant graph, the parameters $`t_n` of the iterates
+$`B^n(s, \psi(s))` satisfy $`(t_n - s) / (n L) \to \rho`. -/
 theorem tendsto_rotationNumber (hχ : ContDiff ℝ 2 χ) (s : ℝ) :
     Tendsto (fun n : ℕ ↦ ((χ.nextCollision^[n] (s, ψ s)).1 - s) / (n * χ.period)) atTop
       (𝓝 (h.rotationNumber hχ)) := by
@@ -215,8 +225,8 @@ theorem tendsto_rotationNumber (hχ : ContDiff ℝ 2 χ) (s : ℝ) :
     mul_div_cancel₀ _ χ.period_pos.ne']
   field_simp
 
-/-- **The rotation number lies strictly between `0` and `1`**: every collision advances the
-parameter by more than `0` and less than one period. -/
+/-- *The rotation number lies strictly between $`0` and $`1`*: every collision advances the
+parameter by more than $`0` and less than one period. -/
 theorem rotationNumber_mem_Ioo (hχ : ContDiff ℝ 2 χ) : h.rotationNumber hχ ∈ Ioo 0 1 := by
   have hL := χ.period_pos
   have h₁ := (h.circleLift hχ).translationNumber_lt_int_iff (h.continuous_circleLift hχ) (n := 1)
@@ -228,7 +238,7 @@ theorem rotationNumber_mem_Ioo (hχ : ContDiff ℝ 2 χ) : h.rotationNumber hχ 
   · rw [circleLift_apply, div_lt_iff₀ hL, add_mul, one_mul, mul_comm]
     exact (h.graphLift_mem_Ioo _).2
 
-/-- For a `C²` table the graph lift of an invariant graph is onto. -/
+/-- For a $`C^2` table the graph lift of an invariant graph is onto. -/
 theorem surjective_graphLift (hχ : ContDiff ℝ 2 χ) : Surjective (χ.graphLift ψ) := by
   intro t
   obtain ⟨x, hx⟩ := (h.circleLift hχ).continuous_iff_surjective.1 (h.continuous_circleLift hχ)
@@ -239,8 +249,8 @@ theorem surjective_graphLift (hχ : ContDiff ℝ 2 χ) : Surjective (χ.graphLif
 
 /-! ### Time reversal -/
 
-/-- **Time reversal of invariant graphs.** For a `C²` table, the image `{v = -ψ(s)}` of an
-invariant graph under the time reversal `ι(s, v) = (s, -v)` is an invariant graph. -/
+/-- *Time reversal of invariant graphs.* For a $`C^2` table, the image $`\{v = -\psi(s)\}` of an
+invariant graph under the time reversal $`\iota(s, v) = (s, -v)` is an invariant graph. -/
 theorem neg (hχ : ContDiff ℝ 2 χ) : χ.IsInvariantGraph (-ψ) where
   continuous := h.continuous.neg
   periodic s := by simp [h.periodic s]
@@ -260,7 +270,7 @@ theorem graphLift_neg_graphLift (s : ℝ) :
   rw [graphLift_def, graphLift_def, Pi.neg_apply, ← h.nextTangential_eq s,
     χ.nextParam_nextParam_neg_nextTangential (h.mem_Ioo s)]
 
-/-- **Rotation number under time reversal**: `ρ(ι C) = 1 - ρ(C)`. -/
+/-- *Rotation number under time reversal*: $`\rho(\iota C) = 1 - \rho(C)`. -/
 theorem rotationNumber_neg (hχ : ContDiff ℝ 2 χ) :
     (h.neg hχ).rotationNumber hχ = 1 - h.rotationNumber hχ := by
   have hL := χ.period_pos.ne'
@@ -283,9 +293,9 @@ theorem rotationNumber_neg (hχ : ContDiff ℝ 2 χ) :
 
 /-! ### Periodic orbits -/
 
-/-- **Rational rotation numbers and periodic orbits.** The rotation number of an invariant graph
-of a `C²` table is `p / q`, for `q ≥ 1`, exactly when some state on the graph is sent by `q`
-collisions to the same state displaced by `p` periods. -/
+/-- *Rational rotation numbers and periodic orbits.* The rotation number of an invariant graph of a
+$`C^2` table is $`p / q`, for $`q \ge 1`, exactly when some state on the graph is sent by {lean}`q`
+collisions to the same state displaced by {lean}`p` periods. -/
 theorem rotationNumber_eq_div_iff (hχ : ContDiff ℝ 2 χ) {p : ℤ} {q : ℕ} (hq : 0 < q) :
     h.rotationNumber hχ = p / q ↔
       ∃ s, χ.nextCollision^[q] (s, ψ s) = (s + p * χ.period, ψ s) := by
@@ -305,8 +315,8 @@ theorem rotationNumber_eq_div_iff (hχ : ContDiff ℝ 2 χ) {p : ℤ} {q : ℕ} 
     rw [mul_div_cancel₀ _ hL, hs]
     field_simp
 
-/-- **No periodic orbit at an irrational rotation number.** If an invariant graph of a `C²` table
-has irrational rotation number, no state on it returns after `q ≥ 1` collisions to itself
+/-- *No periodic orbit at an irrational rotation number.* If an invariant graph of a $`C^2` table
+has irrational rotation number, no state on it returns after $`q \ge 1` collisions to itself
 displaced by a whole number of periods. -/
 theorem iterate_nextCollision_ne_of_irrational (hχ : ContDiff ℝ 2 χ)
     (hirr : Irrational (h.rotationNumber hχ)) {q : ℕ} (hq : 0 < q) (p : ℤ) (s : ℝ) :
@@ -315,9 +325,9 @@ theorem iterate_nextCollision_ne_of_irrational (hχ : ContDiff ℝ 2 χ)
 
 end IsInvariantGraph
 
-/-- **Monotonicity of rotation numbers.** Of two invariant graphs `ψ₁ ≤ ψ₂` of a `C²` table, the
-higher one has a rotation number no larger than the lower one: a larger tangential component
-lands earlier. -/
+/-- *Monotonicity of rotation numbers.* Of two invariant graphs $`\psi_1 \le \psi_2` of a $`C^2`
+table, the higher one has a rotation number no larger than the lower one: a larger tangential
+component lands earlier. -/
 theorem IsInvariantGraph.rotationNumber_anti (hχ : ContDiff ℝ 2 χ) {ψ₁ ψ₂ : ℝ → ℝ}
     (h₁ : χ.IsInvariantGraph ψ₁) (h₂ : χ.IsInvariantGraph ψ₂) (hle : ψ₁ ≤ ψ₂) :
     h₂.rotationNumber hχ ≤ h₁.rotationNumber hχ := by
@@ -326,8 +336,8 @@ theorem IsInvariantGraph.rotationNumber_anti (hχ : ContDiff ℝ 2 χ) {ψ₁ ψ
   exact div_le_div_of_nonneg_right ((χ.strictAntiOn_nextParam _).antitoneOn (h₁.mem_Ioo _)
     (h₂.mem_Ioo _) (hle _)) χ.period_pos.le
 
-/-- **Strict monotonicity at irrational rotation numbers.** Of two invariant graphs `ψ₁ < ψ₂` of a
-`C²` table, if one of the two rotation numbers is irrational, the higher graph has a strictly
+/-- *Strict monotonicity at irrational rotation numbers.* Of two invariant graphs $`\psi_1 < \psi_2`
+of a $`C^2` table, if one of the two rotation numbers is irrational, the higher graph has a strictly
 smaller rotation number. -/
 theorem IsInvariantGraph.rotationNumber_lt_of_irrational (hχ : ContDiff ℝ 2 χ) {ψ₁ ψ₂ : ℝ → ℝ}
     (h₁ : χ.IsInvariantGraph ψ₁) (h₂ : χ.IsInvariantGraph ψ₂) (hlt : ∀ s, ψ₁ s < ψ₂ s)

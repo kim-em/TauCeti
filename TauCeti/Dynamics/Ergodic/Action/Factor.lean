@@ -8,55 +8,63 @@ module
 public import Mathlib.Algebra.Module.PUnit
 public import Mathlib.Dynamics.Ergodic.Action.Basic
 public import TauCeti.Dynamics.Ergodic.Factor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factor maps of measure-preserving actions
 
-Let a monoid `M` act on measurable spaces `X` and `Y`. A *factor map* of the actions from
-`(X, μ)` to `(Y, ν)` is a measure-preserving map `π : X → Y` that intertwines each parameter
-almost everywhere: `π ∘ (m • ·) =ᵐ[μ] (m • ·) ∘ π` for every `m : M`. This is the action interface
-of `TauCeti.IsFactorMap`, which is the case of a single map; the additive version
-`TauCeti.IsFactorMapVAdd` covers actions of additive monoids such as flows.
+Let a monoid $`M` act on measurable spaces $`X` and $`Y`. A _factor map_ of the actions from
+$`(X, \mu)` to $`(Y, \nu)` is a measure-preserving map $`\pi : X \to Y` that intertwines each
+parameter almost everywhere: $`\pi \circ (m \cdot) =_{\mu\text{-a.e.}} (m \cdot) \circ \pi` for
+every $`m : M`. This is the action interface of {name}`TauCeti.IsFactorMap`, which is the case of a
+single map; the additive version {forward}`TauCeti.IsFactorMapVAdd` covers actions of additive
+monoids such as flows.
 
 ## Main definitions
 
-* `TauCeti.IsFactorMapSMul M π μ ν`, `TauCeti.IsFactorMapVAdd M π μ ν`: `π` is a factor map of
-  the `M`-actions.
+* {forward_lean}`TauCeti.IsFactorMapSMul M π μ ν`,
+  {forward_lean}`TauCeti.IsFactorMapVAdd M π μ ν`: $`\pi` is a factor map of the $`M`-actions.
 
 ## Main results
 
-* `TauCeti.IsFactorMapSMul.toIsFactorMap`: each parameter of a factor map of actions gives a
-  factor map of single systems.
-* `TauCeti.IsFactorMapSMul.id`, `TauCeti.IsFactorMapSMul.comp`: factor maps contain the identity
-  and compose.
-* `TauCeti.IsFactorMapSMul.of_map_smul`: an equivariant measure-preserving map is a factor map.
-  `TauCeti.IsFactorMapSMul.of_measurableEquiv_symm`: so is the inverse of an equivariant
-  measure-preserving measurable equivalence. More generally,
-  `TauCeti.IsFactorMapSMul.of_measure_compl_eq_zero` needs equivariance only on a conull set.
-* `TauCeti.IsFactorMapSMul.exists_measurableSet_mapsTo_smul`: **invariant conull realization**.
-  A factor map of actions of a countable type acting by quasi-measure-preserving maps
-  intertwines every parameter exactly on a measurable conull set that is forward invariant under
-  the action; `TauCeti.isFactorMapSMul_iff_exists_measurableSet` is the equivalence with the
+* {forward}`TauCeti.IsFactorMapSMul.toIsFactorMap`: each parameter of a factor map of actions gives
+  a factor map of single systems.
+* {forward}`TauCeti.IsFactorMapSMul.id`, {forward}`TauCeti.IsFactorMapSMul.comp`: factor maps
+  contain the identity and compose.
+* {forward}`TauCeti.IsFactorMapSMul.of_map_smul`: an equivariant measure-preserving map is a factor
+  map. {forward}`TauCeti.IsFactorMapSMul.of_measurableEquiv_symm`: so is the inverse of an
+  equivariant measure-preserving measurable equivalence. More generally,
+  {forward}`TauCeti.IsFactorMapSMul.of_measure_compl_eq_zero` needs equivariance only on a conull
+  set.
+* {forward}`TauCeti.IsFactorMapSMul.exists_measurableSet_mapsTo_smul`: *invariant conull
+  realization*. A factor map of actions of a countable type acting by quasi-measure-preserving maps
+  intertwines every parameter exactly on a measurable conull set that is forward invariant under the
+  action; {forward}`TauCeti.isFactorMapSMul_iff_exists_measurableSet` is the equivalence with the
   conull-set definition. The invariant set comes from
-  `MeasureTheory.exists_measurableSet_forall_mapsTo_of_ae`; the single-map version is
-  `TauCeti.isFactorMap_iff_exists_measurableSet`. The realization needs a countable index type,
-  such as `ℕ` or `ℤ`; for uncountable ones, such as the `ℝ`-parameter of a flow, only the converse
-  `TauCeti.IsFactorMapVAdd.of_measure_compl_eq_zero` applies.
-* `TauCeti.IsFactorMapSMul.toPUnit`: the constant map to a point is a factor map onto the trivial
-  action.
-* `TauCeti.IsFactorMapSMul.prodMap`, `TauCeti.IsFactorMapSMul.fst`,
-  `TauCeti.IsFactorMapSMul.snd`: products of factor maps are factor maps for the diagonal action,
-  and the coordinate projections of a product are factor maps.
-* `TauCeti.IsFactorMapSMul.of_smul_eq`: restriction of the parameters along a map `f : N → M`
-  with `f n • x = n • x`, for instance a monoid homomorphism.
-* `TauCeti.IsFactorMapSMul.smulInvariantMeasure`, `TauCeti.IsFactorMapSMul.ergodicSMul`:
-  invariance of the measure and ergodicity pass to factors;
-  `TauCeti.IsFactorMapSMul.aeconst_of_forall_preimage_smul_ae_eq` is the zero-one part of the
-  latter, which needs no measurability of the target action.
+  {name}`MeasureTheory.exists_measurableSet_forall_mapsTo_of_ae`; the single-map version is
+  {name}`TauCeti.isFactorMap_iff_exists_measurableSet`. The realization needs a countable index
+  type, such as $`\mathbb{N}` or $`\mathbb{Z}`; for uncountable ones, such as the
+  $`\mathbb{R}`-parameter of a flow, only the converse
+  {forward}`TauCeti.IsFactorMapVAdd.of_measure_compl_eq_zero` applies.
+* {forward}`TauCeti.IsFactorMapSMul.toPUnit`: the constant map to a point is a factor map onto the
+  trivial action.
+* {forward}`TauCeti.IsFactorMapSMul.prodMap`, {forward}`TauCeti.IsFactorMapSMul.fst`,
+  {forward}`TauCeti.IsFactorMapSMul.snd`: products of factor maps are factor maps for the diagonal
+  action, and the coordinate projections of a product are factor maps.
+* {forward}`TauCeti.IsFactorMapSMul.of_smul_eq`: restriction of the parameters along a map
+  $`f : N \to M` with $`f n \cdot x = n \cdot x`, for instance a monoid homomorphism.
+* {forward}`TauCeti.IsFactorMapSMul.smulInvariantMeasure`,
+  {forward}`TauCeti.IsFactorMapSMul.ergodicSMul`: invariance of the measure and ergodicity pass to
+  factors; {forward}`TauCeti.IsFactorMapSMul.aeconst_of_forall_preimage_smul_ae_eq` is the zero-one
+  part of the latter, which needs no measurability of the target action.
 
-The descent of ergodicity adapts the proof of `ErgodicSMul.map`
-(`TauCeti/Dynamics/Ergodic/Action/Map.lean`) from everywhere-equivariant maps to
-almost-everywhere intertwiners; `ErgodicSMul.map` is derived from it there.
+The descent of ergodicity adapts the proof of
+{name (scope := "TauCeti.Dynamics.Ergodic.Action.Map")}`ErgodicSMul.map`
+({module -checked}`TauCeti.Dynamics.Ergodic.Action.Map`) from everywhere-equivariant maps to
+almost-everywhere intertwiners;
+{name (scope := "TauCeti.Dynamics.Ergodic.Action.Map")}`ErgodicSMul.map` is derived from it there.
 -/
 
 public section
@@ -68,9 +76,9 @@ open MeasureTheory Filter
 variable {M N X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
   {μ : Measure X} {ν : Measure Y} {ρ : Measure Z} {π : X → Y} {σ : Y → Z}
 
-/-- `π : X → Y` is a factor map from the additive `M`-action on `(X, μ)` to the additive
-`M`-action on `(Y, ν)`: it is measure-preserving and intertwines every parameter almost
-everywhere, `π ∘ (m +ᵥ ·) =ᵐ[μ] (m +ᵥ ·) ∘ π`. -/
+/-- $`\pi : X \to Y` is a factor map from the additive {lean}`M`-action on $`(X, \mu)` to the
+additive {lean}`M`-action on $`(Y, \nu)`: it is measure-preserving and intertwines every parameter
+almost everywhere, {lean}`∀ m : M, π ∘ (m +ᵥ ·) =ᵐ[μ] (m +ᵥ ·) ∘ π`. -/
 structure IsFactorMapVAdd (M : Type*) [VAdd M X] [VAdd M Y] (π : X → Y) (μ : Measure X)
     (ν : Measure Y) : Prop where
   /-- A factor map is measure-preserving. -/
@@ -78,9 +86,9 @@ structure IsFactorMapVAdd (M : Type*) [VAdd M X] [VAdd M Y] (π : X → Y) (μ :
   /-- A factor map intertwines every parameter almost everywhere. -/
   comp_vadd_ae_eq : ∀ m : M, π ∘ (m +ᵥ ·) =ᵐ[μ] (m +ᵥ ·) ∘ π
 
-/-- `π : X → Y` is a factor map from the `M`-action on `(X, μ)` to the `M`-action on `(Y, ν)`: it
-is measure-preserving and intertwines every parameter almost everywhere,
-`π ∘ (m • ·) =ᵐ[μ] (m • ·) ∘ π`. -/
+/-- $`\pi : X \to Y` is a factor map from the {lean}`M`-action on $`(X, \mu)` to the
+{lean}`M`-action on $`(Y, \nu)`: it is measure-preserving and intertwines every parameter almost
+everywhere, $`\pi \circ (m \cdot) =_{\mu\text{-a.e.}} (m \cdot) \circ \pi`. -/
 @[to_additive existing]
 structure IsFactorMapSMul (M : Type*) [SMul M X] [SMul M Y] (π : X → Y) (μ : Measure X)
     (ν : Measure Y) : Prop where
@@ -95,10 +103,10 @@ section SMul
 
 variable [SMul M X] [SMul M Y] [SMul M Z]
 
-/-- A factor map of actions is, for each parameter `m`, a factor map from the system `(m • ·)` on
-`(X, μ)` to the system `(m • ·)` on `(Y, ν)`. -/
-@[to_additive /-- A factor map of additive actions is, for each parameter `m`, a factor map from
-the system `(m +ᵥ ·)` on `(X, μ)` to the system `(m +ᵥ ·)` on `(Y, ν)`. -/]
+/-- A factor map of actions is, for each parameter {lean}`m`, a factor map from the system
+$`(m \cdot \cdot)` on $`(X, \mu)` to the system $`(m \cdot \cdot)` on $`(Y, \nu)`. -/
+@[to_additive /-- A factor map of additive actions is, for each parameter {lean}`m`, a factor map
+from the system $`(m +_v \cdot)` on $`(X, \mu)` to the system $`(m +_v \cdot)` on $`(Y, \nu)`. -/]
 theorem toIsFactorMap (h : IsFactorMapSMul M π μ ν) (m : M) :
     IsFactorMap π (m • ·) (m • ·) μ ν :=
   ⟨h.measurePreserving, h.comp_smul_ae_eq m⟩
@@ -145,11 +153,13 @@ theorem toPUnit [IsProbabilityMeasure μ] :
     IsFactorMapSMul M (fun _ : X ↦ PUnit.unit) μ (Measure.dirac PUnit.unit) :=
   of_map_smul ⟨measurable_const, by simp [Measure.map_const]⟩ fun _ _ ↦ rfl
 
-/-- Restriction of parameters: a factor map of `M`-actions is a factor map of `N`-actions for any
-`f : N → M` with `f n • x = n • x` on both spaces, for instance a monoid homomorphism defining the
-`N`-actions. -/
-@[to_additive /-- Restriction of parameters: a factor map of additive `M`-actions is a factor map
-of additive `N`-actions for any `f : N → M` with `f n +ᵥ x = n +ᵥ x` on both spaces. -/]
+/-- Restriction of parameters: a factor map of {lean}`M`-actions is a factor map of
+{lean}`N`-actions for any $`f : N \to M` with $`f n \cdot x = n \cdot x` on both spaces, for
+instance a monoid homomorphism defining the {lean}`N`-actions. -/
+@[to_additive /-- Restriction of parameters: a factor map of additive {lean}`M`-actions is a factor
+map of additive {lean}`N`-actions for any $`f : N \to M` with $`f(n) +_v x = n +_v x` on both
+spaces.
+-/]
 theorem of_smul_eq [SMul N X] [SMul N Y] (h : IsFactorMapSMul M π μ ν) (f : N → M)
     (hX : ∀ (n : N) (x : X), f n • x = n • x) (hY : ∀ (n : N) (y : Y), f n • y = n • y) :
     IsFactorMapSMul N π μ ν := by
@@ -159,10 +169,10 @@ theorem of_smul_eq [SMul N X] [SMul N Y] (h : IsFactorMapSMul M π μ ν) (f : N
   rw [hXf, hYf]
   exact h.comp_smul_ae_eq (f n)
 
-/-- If `π` is a factor map of actions, the target action is measurable and `μ` is invariant, then
-`ν` is invariant. -/
-@[to_additive /-- If `π` is a factor map of additive actions, the target action is measurable and
-`μ` is invariant, then `ν` is invariant. -/]
+/-- If {lean}`π` is a factor map of actions, the target action is measurable and {lean}`μ` is
+invariant, then {lean}`ν` is invariant. -/
+@[to_additive /-- If {lean}`π` is a factor map of additive actions, the target action is measurable
+and {lean}`μ` is invariant, then {lean}`ν` is invariant. -/]
 theorem smulInvariantMeasure [SMulInvariantMeasure M X μ] [MeasurableConstSMul M Y]
     (h : IsFactorMapSMul M π μ ν) : SMulInvariantMeasure M Y ν where
   measure_preimage_smul m s hs := by
@@ -175,10 +185,10 @@ theorem smulInvariantMeasure [SMulInvariantMeasure M X μ] [MeasurableConstSMul 
           measure_preimage_smul_of_nullMeasurableSet
             (hs.preimage hπ.measurable).nullMeasurableSet m
 
-/-- **The zero-one law passes to factors.** If `π` is a factor map of actions and the source
+/-- *The zero-one law passes to factors.* If {lean}`π` is a factor map of actions and the source
 action is ergodic, then every measurable set of the target that is almost invariant under every
 parameter is null or conull. -/
-@[to_additive /-- **The zero-one law passes to factors.** If `π` is a factor map of additive
+@[to_additive /-- *The zero-one law passes to factors.* If {lean}`π` is a factor map of additive
 actions and the source action is ergodic, then every measurable set of the target that is almost
 invariant under every parameter is null or conull. -/]
 theorem aeconst_of_forall_preimage_smul_ae_eq [ErgodicSMul M X μ] (h : IsFactorMapSMul M π μ ν)
@@ -191,9 +201,9 @@ theorem aeconst_of_forall_preimage_smul_ae_eq [ErgodicSMul M X μ] (h : IsFactor
   exact ((h.comp_smul_ae_eq m).preimage s).trans
     (hπ.quasiMeasurePreserving.preimage_ae_eq (hinv m))
 
-/-- **Ergodicity passes to factors.** If `π` is a factor map of actions, the target action is
+/-- *Ergodicity passes to factors.* If {lean}`π` is a factor map of actions, the target action is
 measurable and the source action is ergodic, then the target action is ergodic. -/
-@[to_additive /-- **Ergodicity passes to factors.** If `π` is a factor map of additive actions,
+@[to_additive /-- *Ergodicity passes to factors.* If {lean}`π` is a factor map of additive actions,
 the target action is measurable and the source action is ergodic, then the target action is
 ergodic. -/]
 theorem ergodicSMul [ErgodicSMul M X μ] [MeasurableConstSMul M Y]
@@ -207,10 +217,10 @@ section Countable
 
 variable [SMul M X] [SMul M Y] [Countable M]
 
-/-- **Invariant conull realization.** A factor map of actions of a countable type acting by
+/-- *Invariant conull realization.* A factor map of actions of a countable type acting by
 quasi-measure-preserving maps intertwines every parameter exactly on a measurable conull set that
 is forward invariant under the action. -/
-@[to_additive /-- **Invariant conull realization.** A factor map of additive actions of a
+@[to_additive /-- *Invariant conull realization.* A factor map of additive actions of a
 countable type acting by quasi-measure-preserving maps intertwines every parameter exactly on a
 measurable conull set that is forward invariant under the action. -/]
 theorem exists_measurableSet_mapsTo_smul (h : IsFactorMapSMul M π μ ν)

@@ -9,32 +9,36 @@ public import TauCeti.Dynamics.Ergodic.Action.WeakMixing.Basic
 public import Mathlib.MeasureTheory.Group.Action
 import TauCeti.Analysis.SpecificLimits.Cesaro.Integral
 import TauCeti.Dynamics.Ergodic.Action.Koopman
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak mixing with squared residuals
 
-Let `ℝ` act jointly measurably on `X`, preserving a finite measure `μ`. For measurable sets `A`
-and `B` write `r(t) = μ((t +ᵥ ·)⁻¹' A ∩ B) − μ(A)μ(B)` for the residual of the pair, read as a
-real number. The definition of weak mixing (`MeasureTheory.Measure.IsWeaklyMixing`) asks that the
-Cesàro means `T⁻¹ ∫₀ᵀ |r(t)| dt` tend to `0`. This file proves that the same condition with the
-squared residuals `T⁻¹ ∫₀ᵀ r(t)² dt → 0` is equivalent
-(`MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_sq`).
+Let $`\mathbb{R}` act jointly measurably on $`X`, preserving a finite measure $`\mu`. For measurable
+sets $`A` and $`B` write $`r(t) = \mu((t \mathbin{+_v} \cdot)^{-1}(A) \cap B) - \mu(A)\mu(B)` for
+the residual of the pair, read as a real number. The definition of weak mixing
+({name}`MeasureTheory.Measure.IsWeaklyMixing`) asks that the Cesàro means
+$`T^{-1} \int_0^T |r(t)|\,dt` tend to $`0`. This file proves that the same condition with the
+squared residuals $`T^{-1} \int_0^T r(t)^2\,dt \to 0` is equivalent
+({forward}`MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_sq`).
 
-The residual is continuous in `t` (`TauCeti.continuous_measureReal_preimage_vadd_inter`) and
-bounded by `C = μ(X) + μ(X)²`, so both results follow from the equivalence of the two Cesàro
-conditions for bounded functions (`TauCeti.tendsto_average_abs_iff_tendsto_average_sq`).
+The residual is continuous in $`t` ({name}`TauCeti.continuous_measureReal_preimage_vadd_inter`) and
+bounded by $`C = \mu(X) + \mu(X)^2`, so both results follow from the equivalence of the two Cesàro
+conditions for bounded functions ({name}`TauCeti.tendsto_average_abs_iff_tendsto_average_sq`).
 
 ## Main results
 
-* `MeasureTheory.Measure.IsWeaklyMixing.tendsto_average_sq`: the squared residuals of a weakly
-  mixing action tend to `0` in Cesàro mean;
-* `MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_sq`: weak mixing is equivalent to the
-  condition with squared residuals.
+* {forward}`MeasureTheory.Measure.IsWeaklyMixing.tendsto_average_sq`: the squared residuals of a
+  weakly mixing action tend to $`0` in Cesàro mean;
+* {forward}`MeasureTheory.Measure.isWeaklyMixing_iff_tendsto_average_sq`: weak mixing is equivalent
+  to the condition with squared residuals.
 
 ## References
 
-* M. Hochman, *Notes on ergodic theory*, 2012, Theorem 6.1.7 and Lemma 6.1.6 (for actions of
-  `ℤ`).
+* M. Hochman, _Notes on ergodic theory_, 2012, Theorem 6.1.7 and Lemma 6.1.6 (for actions of
+  $`\mathbb{Z}`).
 -/
 
 public section
@@ -46,7 +50,8 @@ namespace MeasureTheory.Measure
 variable {X : Type*} [MeasurableSpace X] [AddAction ℝ X] [MeasurableVAdd₂ ℝ X] {μ : Measure X}
   [IsFiniteMeasure μ] [VAddInvariantMeasure ℝ X μ]
 
-/-- The residual `μ((t +ᵥ ·)⁻¹' A ∩ B) − μ(A)μ(B)` is continuous in `t`. -/
+/-- The residual $`\mu((t \mathbin{+_v} \cdot)^{-1}(A) \cap B) - \mu(A)\mu(B)` is continuous in
+$`t`. -/
 private theorem continuous_residual {A B : Set X} (hA : MeasurableSet A)
     (hB : MeasurableSet B) :
     Continuous fun t : ℝ => μ.real ((fun x => t +ᵥ x) ⁻¹' A ∩ B) - μ.real A * μ.real B :=
@@ -54,7 +59,7 @@ private theorem continuous_residual {A B : Set X} (hA : MeasurableSet A)
     (measure_ne_top _ _)).sub continuous_const
 
 omit [MeasurableVAdd₂ ℝ X] [VAddInvariantMeasure ℝ X μ] in
-/-- The residual is bounded by `μ(X) + μ(X)²`. -/
+/-- The residual is bounded by $`\mu(X) + \mu(X)^2`. -/
 private theorem abs_residual_le (A B : Set X) (t : ℝ) :
     |μ.real ((fun x => t +ᵥ x) ⁻¹' A ∩ B) - μ.real A * μ.real B| ≤
       μ.real univ + μ.real univ ^ 2 := by
@@ -67,9 +72,10 @@ private theorem abs_residual_le (A B : Set X) (t : ℝ) :
   rw [abs_le]
   constructor <;> nlinarith [measureReal_nonneg (μ := μ) (s := (fun x => t +ᵥ x) ⁻¹' A ∩ B)]
 
-/-- **Weak mixing with squared residuals.** For a weakly mixing jointly measurable action of `ℝ`
-preserving a finite measure `μ`, and measurable sets `A` and `B`, the squared residuals
-`(μ((t +ᵥ ·)⁻¹' A ∩ B) − μ(A)μ(B))²` tend to `0` in Cesàro mean. -/
+/-- *Weak mixing with squared residuals.* For a weakly mixing jointly measurable action of
+$`\mathbb{R}` preserving a finite measure {lean}`μ`, and measurable sets {lean}`A` and {lean}`B`,
+the squared residuals $`(\mu((t \mathbin{+_v} \cdot)^{-1}(A) \cap B) - \mu(A)\mu(B))^2` tend to $`0`
+in Cesàro mean. -/
 theorem IsWeaklyMixing.tendsto_average_sq (h : IsWeaklyMixing μ) {A B : Set X}
     (hA : MeasurableSet A) (hB : MeasurableSet B) :
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T,
@@ -78,9 +84,10 @@ theorem IsWeaklyMixing.tendsto_average_sq (h : IsWeaklyMixing μ) {A B : Set X}
     (fun T => (continuous_residual hA hB).intervalIntegrable 0 T) (abs_residual_le A B)).1
     (isWeaklyMixing_def.1 h A B hA hB)
 
-/-- **Weak mixing is equivalent to its form with squared residuals.** A jointly measurable action
-of `ℝ` preserving a finite measure `μ` is weakly mixing exactly when, for all measurable sets `A`
-and `B`, the squared residuals `(μ((t +ᵥ ·)⁻¹' A ∩ B) − μ(A)μ(B))²` tend to `0` in Cesàro mean. -/
+/-- *Weak mixing is equivalent to its form with squared residuals.* A jointly measurable action of
+$`\mathbb{R}` preserving a finite measure {lean}`μ` is weakly mixing exactly when, for all
+measurable sets $`A` and $`B`, the squared residuals
+$`(\mu((t \mathbin{+_v} \cdot)^{-1}(A) \cap B) - \mu(A)\mu(B))^2` tend to $`0` in Cesàro mean. -/
 theorem isWeaklyMixing_iff_tendsto_average_sq :
     IsWeaklyMixing μ ↔ ∀ A B : Set X, MeasurableSet A → MeasurableSet B →
       Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T,

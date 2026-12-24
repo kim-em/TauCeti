@@ -9,53 +9,58 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by `k` from `ZMod m` to `ZMod (m * k)`
+# Multiplication by $`k` from {forward_lean}`ZMod m` to {forward_lean}`ZMod (m * k)`
 
-For natural numbers `m`, `k` and `n = m * k`, multiplication by `k` is a well-defined additive
-homomorphism `ZMod m →+ ZMod n`: the class of an integer `a` modulo `m` goes to the class of
-`a * k` modulo `n`. Together with the reduction `ZMod.castHom : ZMod n →+* ZMod k` it forms, for
-`k ≠ 0`, the short exact sequence of cyclic groups
+For natural numbers $`m`, $`k` and $`n = m \cdot k`, multiplication by $`k` is a well-defined
+additive homomorphism {forward_lean}`ZMod m →+ ZMod n`: the class of an integer $`a` modulo $`m`
+goes to the class of $`a \cdot k` modulo $`n`. Together with the reduction {name}`ZMod.castHom`, a
+ring homomorphism {forward_lean}`ZMod n →+* ZMod k` it forms, for $`k \ne 0`, the short exact
+sequence of cyclic groups
 
-```text
-0 → ZMod m → ZMod n → ZMod k → 0
-```
+$$`0 \to \operatorname{ZMod} m \to \operatorname{ZMod} n \to \operatorname{ZMod} k \to 0`
 
-since multiplication by `k ≠ 0` is injective, the reduction is surjective, and the classes killed
-by the reduction are exactly the multiples of `k` (for `k = 0` the multiplication is the zero map,
-and only the exactness at `ZMod n` and the surjectivity survive). The multiplications compose, and
-they commute with the reductions. The instance of interest is `m = pⁱ`, `k = pʲ`, `n = pⁱ⁺ʲ`, which
-gives the sequences `0 → ℤ/pⁱ → ℤ/pⁱ⁺ʲ → ℤ/pʲ → 0` of the coefficient systems of `p`-adic
-characters.
+since multiplication by $`k \ne 0` is injective, the reduction is surjective, and the classes killed
+by the reduction are exactly the multiples of $`k` (for $`k = 0` the multiplication is the zero map,
+and only the exactness at {forward_lean}`ZMod n` and the surjectivity survive). The multiplications
+compose, and they commute with the reductions. The instance of interest is $`m = p^i`, $`k = p^j`,
+$`n = p^{i+j}`, which gives the sequences
+$`0 \to \mathbb{Z}/p^i \to \mathbb{Z}/p^{i+j} \to \mathbb{Z}/p^j \to 0` of the coefficient systems
+of $`p`-adic characters.
 
 ## Main definitions
 
-* `ZMod.mulCastHom k h`: multiplication by `k`, `ZMod m →+ ZMod n`, for `h : m * k = n`.
+* {forward_lean}`ZMod.mulCastHom k h`: multiplication by $`k`, {forward_lean}`ZMod m →+ ZMod n`, for
+  $`h : m \cdot k = n`.
 
 ## Main results
 
-* `ZMod.mulCastHom_injective`: multiplication by `k ≠ 0` is injective.
-* `ZMod.val_natCast_mul_val`: the residue `k x` modulo `m * k` of a residue `x` modulo `m` has
-  value `k * x.val`.
-* `ZMod.exact_mulCastHom_castHom`: exactness of `ZMod m → ZMod n → ZMod k`.
-* `ZMod.mulCastHom_mulCastHom`: two successive multiplications compose to one.
-* `ZMod.castHom_mulCastHom_eq_mulCastHom_castHom`: the reductions commute with the
+* {forward}`ZMod.mulCastHom_injective`: multiplication by $`k \ne 0` is injective.
+* {forward}`ZMod.val_natCast_mul_val`: the residue $`k x` modulo $`m \cdot k` of a residue $`x`
+  modulo $`m` has value {forward_lean}`k * (x : ZMod m).val`.
+* {forward}`ZMod.exact_mulCastHom_castHom`: exactness of {forward_lean}`ZMod m → ZMod n → ZMod k`.
+* {forward}`ZMod.mulCastHom_mulCastHom`: two successive multiplications compose to one.
+* {forward}`ZMod.castHom_mulCastHom_eq_mulCastHom_castHom`: the reductions commute with the
   multiplications.
-* `ZMod.natCard_ker_castHom`: for `k ≠ 0` the kernel of the reduction `ZMod n → ZMod k` has
-  `Nat.card` equal to `m`; for `m ≠ 0` it has `m` elements.
-* `ZMod.natCard_ker_compLeft_castHom`: the kernel of the coordinatewise reduction
-  `(ZMod n)^σ → (ZMod k)^σ` has `Nat.card` equal to `m ^ |σ|`.
-* `ZMod.castHom_eq_zero_iff_natCast_dvd`: that kernel consists of the multiples of `k`.
-* `ZMod.natCast_mul_eq_zero_iff`: for `m ≠ 0` that kernel is the annihilator of `m`, so that
-  multiplying by `m` and reducing modulo `k` detect the same classes.
-* `ZMod.ker_castHom_sq_eq_bot`: for `m ∣ k` that kernel is a square-zero ideal, so that
-  `ZMod n → ZMod k` is a square-zero extension; for `pʳ⁺¹ → pʳ` with `r ≥ 1` this is the step
-  in which Hensel-type lifting arguments over `ℤ/pʳ` take place.
-* `ZMod.mul_eq_zero_of_castHom_eq_zero`: for `m ∣ k`, two residues modulo `n` that vanish modulo
-  `k` have product zero.
-* `ZMod.filter_castHom_eq_and_not_isUnit`: for a prime `k` not dividing `m`, the only non-unit
-  modulo `n` reducing to a unit `t` modulo `m` is `k (k⁻¹ t)`.
+* {forward}`ZMod.natCard_ker_castHom`: for $`k \ne 0` the kernel of the reduction
+  {forward_lean}`ZMod n → ZMod k` has {name}`Nat.card` equal to $`m`; for $`m \ne 0` it has $`m`
+  elements.
+* {forward}`ZMod.natCard_ker_compLeft_castHom`: the kernel of the coordinatewise reduction
+  {forward_lean}`(σ → ZMod n) → (σ → ZMod k)` has {name}`Nat.card` equal to $`m^{|\sigma|}`.
+* {forward}`ZMod.castHom_eq_zero_iff_natCast_dvd`: that kernel consists of the multiples of $`k`.
+* {forward}`ZMod.natCast_mul_eq_zero_iff`: for $`m \ne 0` that kernel is the annihilator of $`m`, so
+  that multiplying by $`m` and reducing modulo $`k` detect the same classes.
+* {forward}`ZMod.ker_castHom_sq_eq_bot`: for $`m \mid k` that kernel is a square-zero ideal, so that
+  {forward_lean}`ZMod n → ZMod k` is a square-zero extension; for $`p^{r+1} \to p^r` with $`r \ge 1`
+  this is the step in which Hensel-type lifting arguments over $`\mathbb{Z}/p^r` take place.
+* {forward}`ZMod.mul_eq_zero_of_castHom_eq_zero`: for $`m \mid k`, two residues modulo $`n` that
+  vanish modulo $`k` have product zero.
+* {forward}`ZMod.filter_castHom_eq_and_not_isUnit`: for a prime $`k` not dividing $`m`, the only
+  non-unit modulo $`n` reducing to a unit $`t` modulo $`m` is $`k (k^{-1} t)`.
 -/
 
 public section
@@ -64,23 +69,26 @@ namespace ZMod
 
 variable {m n : ℕ} (k : ℕ) (h : m * k = n)
 
-/-- **Multiplication by `k`, `ZMod m →+ ZMod n`** for `n = m * k`: the class of an integer `a`
-modulo `m` goes to the class of `a * k` modulo `n`. -/
+/-- *Multiplication by {lean}`k`, {lean}`ZMod m →+ ZMod n`* for $`n = m \cdot k`: the class of an
+integer $`a` modulo {lean}`m` goes to the class of $`a \cdot k` modulo {lean}`n`. -/
 def mulCastHom : ZMod m →+ ZMod n :=
   ZMod.lift m ⟨zmultiplesHom (ZMod n) (k : ZMod n), by
     rw [zmultiplesHom_apply, natCast_zsmul, nsmul_eq_mul, ← Nat.cast_mul, h, natCast_self]⟩
 
-/-- Multiplication by `k` on the class of an integer `a` is the class of `a * k`. -/
+/-- Multiplication by {lean}`k` on the class of an integer {lean}`a` is the class of $`a \cdot k`.
+-/
 @[simp]
 theorem mulCastHom_intCast (a : ℤ) : mulCastHom k h (a : ZMod m) = (a : ZMod n) * k := by
   rw [mulCastHom, lift_coe, zmultiplesHom_apply, zsmul_eq_mul]
 
-/-- Multiplication by `k` sends a class to `k` times its cast, for any representative. -/
+/-- Multiplication by {lean}`k` sends a class to {lean}`k` times its cast, for any representative.
+-/
 theorem mulCastHom_apply (a : ZMod m) : mulCastHom k h a = (a.cast : ZMod n) * k := by
   conv_lhs => rw [← intCast_zmod_cast a]
   rw [mulCastHom_intCast, intCast_cast]
 
-/-- Multiplication by `k ≠ 0` is injective on `ZMod m`: if `m * k ∣ a * k` then `m ∣ a`. -/
+/-- Multiplication by $`k \ne 0` is injective on {lean}`ZMod m`: if $`m \cdot k \mid a \cdot k` then
+$`m \mid a`. -/
 theorem mulCastHom_injective (hk : k ≠ 0) : Function.Injective (mulCastHom k h) := by
   rw [mulCastHom, lift_injective]
   intro a ha
@@ -91,7 +99,8 @@ theorem mulCastHom_injective (hk : k ≠ 0) : Function.Injective (mulCastHom k h
     mul_dvd_mul_iff_right (by exact_mod_cast hk)] at ha'
   exact (intCast_zmod_eq_zero_iff_dvd a m).2 ha'
 
-/-- The residue `k x` modulo `n = m * k` of a residue `x` modulo `m` has value `k * x.val`. -/
+/-- The residue $`k x` modulo $`n = m \cdot k` of a residue {lean}`x` modulo {lean}`m` has value
+{lean}`k * x.val`. -/
 theorem val_natCast_mul_val {k : ℕ} (hn : n = m * k) (x : ZMod m) :
     ((k * x.val : ℕ) : ZMod n).val = k * x.val := by
   rcases n.eq_zero_or_pos with rfl | hpos
@@ -103,25 +112,25 @@ theorem val_natCast_mul_val {k : ℕ} (hn : n = m * k) (x : ZMod m) :
       rw [hn, mul_comm m]
       exact Nat.mul_lt_mul_of_pos_left x.val_lt hk)
 
-/-- Multiplication by `1` is the identity. -/
+/-- Multiplication by $`1` is the identity. -/
 @[simp]
 theorem mulCastHom_one : mulCastHom 1 (mul_one m) = AddMonoidHom.id (ZMod m) :=
   AddMonoidHom.ext fun a ↦ by
     obtain ⟨a, rfl⟩ := intCast_surjective a
     rw [mulCastHom_intCast, Nat.cast_one, mul_one, AddMonoidHom.id_apply]
 
-/-- Two successive multiplications, by `k` and then by `k₂`, compose to the multiplication by
-`k * k₂`. The index equation of the composite is taken as a hypothesis, so that any proof of it
-may be used. -/
+/-- Two successive multiplications, by {lean}`k` and then by {lean}`k₂`, compose to the
+multiplication by $`k \cdot k_2`. The index equation of the composite is taken as a hypothesis, so
+that any proof of it may be used. -/
 theorem mulCastHom_mulCastHom {n₂ : ℕ} (k₂ : ℕ) (h₂ : n * k₂ = n₂) (h₁₂ : m * (k * k₂) = n₂)
     (a : ZMod m) : mulCastHom k₂ h₂ (mulCastHom k h a) = mulCastHom (k * k₂) h₁₂ a := by
   obtain ⟨a, rfl⟩ := intCast_surjective a
   rw [mulCastHom_intCast, ← Int.cast_natCast k, ← Int.cast_mul, mulCastHom_intCast,
     mulCastHom_intCast, Int.cast_mul, Int.cast_natCast, Nat.cast_mul, mul_assoc]
 
-/-- Multiplication by `k` is semilinear for the reduction `ZMod n → ZMod m`: scaling a class of
-`ZMod m` by the reduction of `b : ZMod n` and then multiplying by `k` is scaling the result by
-`b`. -/
+/-- Multiplication by {lean}`k` is semilinear for the reduction {lean}`ZMod n → ZMod m`: scaling a
+class of {lean}`ZMod m` by the reduction of {lean}`b : ZMod n` and then multiplying by {lean}`k` is
+scaling the result by {lean}`b`. -/
 theorem mulCastHom_castHom_mul (b : ZMod n) (a : ZMod m) :
     mulCastHom k h (castHom (Dvd.intro k h) (ZMod m) b * a) = b * mulCastHom k h a := by
   obtain ⟨a, rfl⟩ := intCast_surjective a
@@ -132,20 +141,20 @@ theorem mulCastHom_castHom_mul (b : ZMod n) (a : ZMod m) :
 -- Not `@[simp]`: Mathlib's simp lemma `ZMod.castHom_apply` rewrites the left-hand side to
 -- `(mulCastHom k h a).cast` first, so the tagged lemma fails the `simpNF` linter; the simp normal
 -- form is `cast_mulCastHom` below.
-/-- The reduction modulo `k` kills the multiples of `k`. -/
+/-- The reduction modulo {lean}`k` kills the multiples of {lean}`k`. -/
 theorem castHom_mulCastHom (a : ZMod m) :
     castHom (Dvd.intro_left m h) (ZMod k) (mulCastHom k h a) = 0 := by
   obtain ⟨a, rfl⟩ := intCast_surjective a
   rw [mulCastHom_intCast, map_mul, map_natCast, natCast_self, mul_zero]
 
-/-- The cast of a multiple of `k` to `ZMod k` vanishes: the simp normal form of
-`castHom_mulCastHom`. -/
+/-- The cast of a multiple of {lean}`k` to {lean}`ZMod k` vanishes: the simp normal form of
+{name}`castHom_mulCastHom`. -/
 @[simp]
 theorem cast_mulCastHom (a : ZMod m) : ((mulCastHom k h a).cast : ZMod k) = 0 := by
   rw [← castHom_apply (h := Dvd.intro_left m h), castHom_mulCastHom]
 
-/-- **Exactness of `ZMod m → ZMod n → ZMod k`**: the classes modulo `n = m * k` killed by the
-reduction modulo `k` are exactly the multiples of `k`. -/
+/-- *Exactness of {lean}`ZMod m → ZMod n → ZMod k`*: the classes modulo $`n = m \cdot k` killed by
+the reduction modulo {lean}`k` are exactly the multiples of {lean}`k`. -/
 theorem exact_mulCastHom_castHom :
     Function.Exact (mulCastHom k h) (castHom (Dvd.intro_left m h) (ZMod k)) := by
   intro y
@@ -163,19 +172,19 @@ theorem exact_mulCastHom_castHom :
     have hk : (k : ℤ) ∣ n := by exact_mod_cast Dvd.intro_left m h
     simpa using (hk.trans hx').add (dvd_mul_left (k : ℤ) a)
 
-/-- The reductions commute with the multiplications: reducing `k * a` modulo `n'` is `k` times the
-reduction of `a` modulo `m'`, for `m' * k = n'`. Both divisibilities are hypotheses, so that any
-proofs of them may be used. -/
+/-- The reductions commute with the multiplications: reducing $`k \cdot a` modulo {lean}`n'` is
+{lean}`k` times the reduction of {lean}`a` modulo {lean}`m'`, for $`m' \cdot k = n'`. Both
+divisibilities are hypotheses, so that any proofs of them may be used. -/
 theorem castHom_mulCastHom_eq_mulCastHom_castHom {m' n' : ℕ} (h' : m' * k = n') (hm : m' ∣ m)
     (hn : n' ∣ n) (a : ZMod m) :
     castHom hn (ZMod n') (mulCastHom k h a) = mulCastHom k h' (castHom hm (ZMod m') a) := by
   obtain ⟨a, rfl⟩ := intCast_surjective a
   rw [mulCastHom_intCast, map_mul, map_intCast, map_natCast, map_intCast, mulCastHom_intCast]
 
-/-- **The kernel of the reduction `ZMod n → ZMod k` has `Nat.card` equal to `m`** for
-`n = m * k` and `k ≠ 0`: by exactness it is the image of the injective multiplication by `k` on
-`ZMod m`. For `m ≠ 0` the kernel therefore has exactly `m` elements; for `m = 0` it is infinite
-and both sides are `0`. -/
+/-- *The kernel of the reduction {lean}`ZMod n → ZMod k` has {name}`Nat.card` equal to {lean}`m`*
+for $`n = m \cdot k` and $`k \ne 0`: by exactness it is the image of the injective multiplication by
+{lean}`k` on {lean}`ZMod m`. For $`m \ne 0` the kernel therefore has exactly {lean}`m` elements; for
+$`m = 0` it is infinite and both sides are $`0`. -/
 theorem natCard_ker_castHom (hk : k ≠ 0) :
     Nat.card (RingHom.ker (castHom (Dvd.intro_left m h) (ZMod k))) = m := by
   refine (Nat.card_congr ((Equiv.ofInjective _ (mulCastHom_injective k h hk)).trans
@@ -183,9 +192,9 @@ theorem natCard_ker_castHom (hk : k ≠ 0) :
   rw [RingHom.mem_ker]
   exact ((exact_mulCastHom_castHom k h) y).symm
 
-/-- **The coordinatewise reduction `(ZMod n)^σ → (ZMod k)^σ` has `m ^ |σ|` elements in its
-kernel** for `n = m * k` and `k ≠ 0`: its kernel is the product of `|σ|` copies of the kernel of
-the reduction `ZMod n → ZMod k`. -/
+/-- *The coordinatewise reduction {forward_lean}`(σ → ZMod n) → (σ → ZMod k)` has $`m^{|\sigma|}`
+elements in its kernel* for $`n = m \cdot k` and $`k \ne 0`: its kernel is the product of
+$`|\sigma|` copies of the kernel of the reduction {lean}`ZMod n → ZMod k`. -/
 theorem natCard_ker_compLeft_castHom (σ : Type*) [Fintype σ] (hk : k ≠ 0) :
     Nat.card ((castHom (Dvd.intro_left m h) (ZMod k)).toAddMonoidHom.compLeft σ).ker =
       m ^ Fintype.card σ := by
@@ -198,8 +207,9 @@ theorem natCard_ker_compLeft_castHom (σ : Type*) [Fintype σ] (hk : k ≠ 0) :
   rw [Nat.card_congr e, Nat.card_fun, Nat.card_eq_fintype_card (α := σ),
     natCard_ker_castHom k h hk]
 
-/-- **The kernel of the reduction `ZMod n → ZMod k` consists of the multiples of `k`** for
-`n = m * k`: a class reduces to zero modulo `k` exactly when `k` divides it in `ZMod n`. -/
+/-- *The kernel of the reduction {lean}`ZMod n → ZMod k` consists of the multiples of {lean}`k`* for
+$`n = m \cdot k`: a class reduces to zero modulo {lean}`k` exactly when {lean}`k` divides it in
+{lean}`ZMod n`. -/
 theorem castHom_eq_zero_iff_natCast_dvd (z : ZMod n) :
     castHom (Dvd.intro_left m h) (ZMod k) z = 0 ↔ (k : ZMod n) ∣ z := by
   constructor
@@ -209,8 +219,9 @@ theorem castHom_eq_zero_iff_natCast_dvd (z : ZMod n) :
   · rintro ⟨c, rfl⟩
     rw [map_mul, map_natCast, natCast_self, zero_mul]
 
-/-- **The kernel of the reduction `ZMod n → ZMod k` is the annihilator of `m`** for `n = m * k`
-and `m ≠ 0`: `m * z` vanishes modulo `m * k` exactly when `z` vanishes modulo `k`. -/
+/-- *The kernel of the reduction {lean}`ZMod n → ZMod k` is the annihilator of {lean}`m`* for
+$`n = m \cdot k` and $`m \ne 0`: $`m \cdot z` vanishes modulo $`m \cdot k` exactly when {lean}`z`
+vanishes modulo {lean}`k`. -/
 theorem natCast_mul_eq_zero_iff (hm : m ≠ 0) (z : ZMod n) :
     (m : ZMod n) * z = 0 ↔ castHom (Dvd.intro_left m h) (ZMod k) z = 0 := by
   obtain ⟨a, rfl⟩ := intCast_surjective z
@@ -218,8 +229,9 @@ theorem natCast_mul_eq_zero_iff (hm : m ≠ 0) (z : ZMod n) :
     intCast_zmod_eq_zero_iff_dvd, ← h, Nat.cast_mul,
     mul_dvd_mul_iff_left (Int.natCast_ne_zero.mpr hm)]
 
-/-- **The kernel of the reduction `ZMod n → ZMod k` squares to zero** for `n = m * k` with
-`m ∣ k`: the product of two multiples of `k` is a multiple of `k * k`, which `n` divides. -/
+/-- *The kernel of the reduction {lean}`ZMod n → ZMod k` squares to zero* for $`n = m \cdot k` with
+$`m \mid k`: the product of two multiples of {lean}`k` is a multiple of $`k \cdot k`, which
+{lean}`n` divides. -/
 theorem ker_castHom_sq_eq_bot (hmk : m ∣ k) :
     RingHom.ker (castHom (Dvd.intro_left m h) (ZMod k)) ^ 2 = ⊥ := by
   rw [eq_bot_iff, pow_two, Ideal.mul_le]
@@ -232,17 +244,19 @@ theorem ker_castHom_sq_eq_bot (hmk : m ∣ k) :
   rw [Ideal.mem_bot, mulCastHom_apply, mulCastHom_apply, mul_mul_mul_comm, ← Nat.cast_mul, hkk,
     mul_zero]
 
-/-- Two residues modulo `n = m * k` with `m ∣ k` that both reduce to zero modulo `k` have product
-zero. -/
+/-- Two residues modulo $`n = m \cdot k` with $`m \mid k` that both reduce to zero modulo {lean}`k`
+have product zero. -/
 theorem mul_eq_zero_of_castHom_eq_zero (hmk : m ∣ k) {x y : ZMod n}
     (hx : castHom (Dvd.intro_left m h) (ZMod k) x = 0)
     (hy : castHom (Dvd.intro_left m h) (ZMod k) y = 0) : x * y = 0 := by
   rw [← Ideal.mem_bot, ← ker_castHom_sq_eq_bot k h hmk, pow_two]
   exact Ideal.mul_mem_mul (RingHom.mem_ker.2 hx) (RingHom.mem_ker.2 hy)
 
-/-- **The non-unit in a fibre over a unit.** For a prime `k` not dividing `m`, `n = m * k` and a
-unit `t` modulo `m`, exactly one residue modulo `n` reducing to `t` modulo `m` is not a unit: the
-multiple `mulCastHom k h (k⁻¹ t)` of `k`, where `k⁻¹` is the inverse of `k` in `ZMod m`. -/
+/-- *The non-unit in a fibre over a unit.* For a prime {lean}`k` not dividing {lean}`m`,
+$`n = m \cdot k` and a unit {lean}`t` modulo {lean}`m`, exactly one residue modulo {lean}`n`
+reducing to {lean}`t` modulo {lean}`m` is not a unit: the multiple
+{lean}`mulCastHom k h ((k : ZMod m)⁻¹ * (t : ZMod m))` of {lean}`k`, where $`k^{-1}` is the inverse
+of {lean}`k` in {lean}`ZMod m`. -/
 theorem filter_castHom_eq_and_not_isUnit [Fact k.Prime] [NeZero m] [NeZero n]
     (hkm : k.Coprime m) (t : (ZMod m)ˣ) :
     ({y : ZMod n | castHom (Dvd.intro k h) (ZMod m) y = t ∧ ¬IsUnit y} : Finset _) =

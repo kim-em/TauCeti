@@ -9,25 +9,32 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import TauCeti.Data.ZMod.MulCastHom
 import Mathlib.Algebra.BigOperators.Pi
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sums over `ι → ZMod n` along reduction and multiplication
+# Sums over {forward_lean}`ι → ZMod n` along reduction and multiplication
 
-For `n = m * k`, the coordinatewise reduction `(ι → ZMod n) → (ι → ZMod k)` is a surjective
-additive homomorphism whose fibers have `m ^ #ι` elements, so summing a function of the reduction
-over `ι → ZMod n` counts every value `m ^ #ι` times. Dually, the vectors of `ι → ZMod n` killed by
-`m` are exactly the images of `ι → ZMod m` under the coordinatewise multiplication by `k`
-(`ZMod.mulCastHom`), each attained once, so a sum restricted to them is a sum over `ι → ZMod m`.
+For $`n = m \cdot k`, the coordinatewise reduction {forward_lean}`(ι → ZMod n) → (ι → ZMod k)` is a
+surjective additive homomorphism whose fibers have $`m^{\#\iota}` elements, so summing a function of
+the reduction over {forward_lean}`ι → ZMod n` counts every value $`m^{\#\iota}` times. Dually, the
+vectors of {forward_lean}`ι → ZMod n` killed by $`m` are exactly the images of
+{forward_lean}`ι → ZMod m` under the coordinatewise multiplication by $`k`
+({name}`ZMod.mulCastHom`), each attained once, so a sum restricted to them is a sum over
+{forward_lean}`ι → ZMod m`.
 
-These are the two reindexings by which a character sum modulo `p ^ 2 * M` is reduced to one
-modulo `M`.
+These are the two reindexings by which a character sum modulo $`p^2 \cdot M` is reduced to one
+modulo $`M`.
 
 ## Main results
 
-* `ZMod.sum_comp_castHom`: summing a function of the reduction modulo `k` over `ι → ZMod n`.
-* `ZMod.card_filter_castHom_comp_mem`: a set of vectors modulo `k` has `m ^ #ι` times as many
-  lifts modulo `n`.
-* `ZMod.sum_ite_natCast_smul_eq_zero`: summing over the vectors of `ι → ZMod n` killed by `m`.
+* {forward}`ZMod.sum_comp_castHom`: summing a function of the reduction modulo $`k` over
+  {forward_lean}`ι → ZMod n`.
+* {forward}`ZMod.card_filter_castHom_comp_mem`: a set of vectors modulo $`k` has $`m^{\#\iota}`
+  times as many lifts modulo $`n`.
+* {forward}`ZMod.sum_ite_natCast_smul_eq_zero`: summing over the vectors of
+  {forward_lean}`ι → ZMod n` killed by $`m`.
 -/
 
 public section
@@ -39,8 +46,10 @@ namespace ZMod
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {m n : ℕ} (k : ℕ) (h : m * k = n)
   {R : Type*} [AddCommMonoid R]
 
-/-- **Summing a function of the reduction.** For `n = m * k`, summing a function of the
-coordinatewise reduction modulo `k` over `ι → ZMod n` counts every value `m ^ #ι` times. -/
+/-- *Summing a function of the reduction.* For $`n = m \cdot k`, summing a function of the
+coordinatewise reduction modulo {lean}`k` over {lean}`ι → ZMod n` counts every value $`m^{\#\iota}`
+times.
+-/
 theorem sum_comp_castHom [NeZero k] [NeZero n] (F : (ι → ZMod k) → R) :
     ∑ w : ι → ZMod n, F (fun i ↦ castHom (Dvd.intro_left m h) (ZMod k) (w i)) =
       m ^ Fintype.card ι • ∑ y, F y := by
@@ -57,8 +66,8 @@ theorem sum_comp_castHom [NeZero k] [NeZero n] (F : (ι → ZMod k) → R) :
   rw [← hK]
   exact hsum
 
-/-- **Counting lifts.** For `n = m * k`, every set `X` of vectors modulo `k` has `m ^ #ι` times as
-many lifts to vectors modulo `n`. -/
+/-- *Counting lifts.* For $`n = m \cdot k`, every set {lean}`X` of vectors modulo {lean}`k` has
+$`m^{\#\iota}` times as many lifts to vectors modulo {lean}`n`. -/
 theorem card_filter_castHom_comp_mem [NeZero k] [NeZero n] (X : Finset (ι → ZMod k)) :
     #{w : ι → ZMod n | castHom (Dvd.intro_left m h) (ZMod k) ∘ w ∈ X} =
       m ^ Fintype.card ι * #X := by
@@ -66,9 +75,10 @@ theorem card_filter_castHom_comp_mem [NeZero k] [NeZero n] (X : Finset (ι → Z
   simpa only [sum_boole, Nat.cast_id, filter_mem_eq_inter, univ_inter, Function.comp_def,
     smul_eq_mul] using hsum
 
-/-- **Summing over the vectors killed by `m`.** For `n = m * k`, the vectors `x ∈ (ℤ/n)^ι` with
-`m • x = 0` are exactly the images of the vectors `w ∈ (ℤ/m)^ι` under the coordinatewise
-multiplication by `k`, each attained once. -/
+/-- *Summing over the vectors killed by {lean}`m`.* For $`n = m \cdot k`, the vectors
+$`x \in (\mathbb{Z}/n)^{\iota}` with $`m \cdot x = 0` are exactly the images of the vectors
+$`w \in (\mathbb{Z}/m)^{\iota}` under the coordinatewise multiplication by {lean}`k`, each attained
+once. -/
 theorem sum_ite_natCast_smul_eq_zero [NeZero m] [NeZero n] (g : (ι → ZMod n) → R) :
     ∑ x : ι → ZMod n, (if (m : ZMod n) • x = 0 then g x else 0) =
       ∑ w : ι → ZMod m, g fun i ↦ mulCastHom k h (w i) := by

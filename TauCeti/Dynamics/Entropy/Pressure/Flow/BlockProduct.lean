@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Dynamics.Entropy.Pressure.Flow.Bowen
 
+set_option doc.verso true
+
 /-!
 # Upper bounds from two consecutive flow blocks
 
@@ -43,9 +45,9 @@ private theorem flowBowenEntourage_of_block_codes {V : SetRel X X} {a b : ℝ}
       (SetRel.prodMk_mem_comp hp (g.flowBowenEntourage_inv V t ▸ SetRel.mem_inv.mpr hq))
   exact g.mem_flowBowenEntourage_add (hcomp hx hy) (hcomp hx' hy')
 
-/-- Two finite orbit covers at scale `V` bound the Bowen pressure sum at scale `V ○ V.inv`
-for the combined horizon. The constants bound the one-sided orbit-integral distortion for the
-respective blocks. -/
+/-- Two finite orbit covers at scale {lean}`V` bound the Bowen pressure sum at scale
+{lean}`V ○ V.inv` for the combined horizon. The constants bound the one-sided orbit-integral
+distortion for the respective blocks. -/
 theorem flowPressureNetSum_add_le_mul_sum_mul_sum (g : Flow ℝ X) (F : C(X, ℝ))
     {V : SetRel X X} {a b K L : ℝ} (E D : Finset X)
     (hE : ∀ x : X, ∃ y ∈ E, (x, y) ∈ g.flowBowenEntourage V a)

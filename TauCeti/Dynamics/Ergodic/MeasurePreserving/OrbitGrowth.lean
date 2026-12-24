@@ -9,6 +9,8 @@ public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Probability.IdentDistrib.Basic
 
+set_option doc.verso true
+
 /-!
 # Sublinear growth along an orbit
 

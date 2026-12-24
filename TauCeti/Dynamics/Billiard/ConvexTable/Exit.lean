@@ -9,40 +9,52 @@ public import TauCeti.Dynamics.Billiard.ConvexTable
 public import TauCeti.Dynamics.Billiard.ClosedCylinder
 public import TauCeti.Dynamics.Billiard.ConvexTable.Region
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chords and exit points of a convex table
 
-Let `γ` be a convex table with unit tangent `τ`. A ball leaving `γ(s)` at the angle `δ ∈ (0, π)`
-from `τ(s)` travels along the ray `{γ(s) + r exp(iδ) τ(s) : r > 0}`, which meets the curve again in
-exactly one point `γ(s₁)` with `s < s₁ < s + ℓ`. This file defines the exit parameter
-`s₁ = TauCeti.ConvexTable.exitParam T s δ` and proves:
+Let $`\gamma` be a convex table with unit tangent $`\tau`. A ball leaving $`\gamma(s)` at the angle
+$`\delta \in (0, \pi)` from $`\tau(s)` travels along the ray
+$`\{\gamma(s) + r \exp(i\delta)\,\tau(s) : r > 0\}`, which meets the curve again in exactly one
+point $`\gamma(s_1)` with $`s < s_1 < s + \mathcal{l}`. This file defines the exit parameter
+{forward_lean}`s₁ = TauCeti.ConvexTable.exitParam T s δ` and proves:
 
-* `TauCeti.ConvexTable.exitParam_mem_Ioo`: `s < s₁ < s + ℓ`;
-* `TauCeti.ConvexTable.apply_exitParam_sub_eq_norm_smul`: `γ(s₁) − γ(s) = r exp(iδ) τ(s)` with
-  `r = ‖γ(s₁) − γ(s)‖ > 0`;
-* `TauCeti.ConvexTable.eq_exitParam`: uniqueness, every `t ∈ (s, s + ℓ)` with `γ(t)` on the ray
-  is `s₁`;
-* `TauCeti.ConvexTable.exitParam_shift`: the effect of `ConvexTable.shift` on the exit parameter;
-* `TauCeti.ConvexTable.setOf_mem_range_ray_eq`: the open ray meets the image of `γ` exactly at
-  `γ(s₁)`;
-* `TauCeti.ConvexTable.openSegment_exitParam_subset_interior_region`: the open chord between
-  `γ(s)` and `γ(s₁)` lies in the interior of the region `Ω` bounded by `γ`, so the ray points into
-  the interior (`TauCeti.ConvexTable.eventually_add_smul_mem_interior_region`);
-* `TauCeti.ConvexTable.continuous_exitParam`: `s₁` is continuous in `(s, δ)`, where it is
-  extended by `s₁ = s` at `δ = 0` and `s₁ = s + ℓ` at `δ = π` (`exitParam_zero`, `exitParam_pi`),
-  so `s₁ → s` as `δ → 0` and `s₁ → s + ℓ` as `δ → π`, locally uniformly in `s`
-  (`tendsto_exitParam_zero`, `tendsto_exitParam_pi`);
-* `TauCeti.ConvexTable.strictMonoOn_exitParam`: `s₁` is strictly increasing in `δ ∈ [0, π]`.
+* {forward}`TauCeti.ConvexTable.exitParam_mem_Ioo`: $`s < s_1 < s + \mathcal{l}`;
+* {forward}`TauCeti.ConvexTable.apply_exitParam_sub_eq_norm_smul`:
+  $`\gamma(s_1) - \gamma(s) = r \exp(i\delta)\,\tau(s)` with $`r = \|\gamma(s_1) - \gamma(s)\| > 0`;
+* {forward}`TauCeti.ConvexTable.eq_exitParam`: uniqueness, every $`t \in (s, s + \mathcal{l})` with
+  $`\gamma(t)` on the ray is $`s_1`;
+* {forward}`TauCeti.ConvexTable.exitParam_shift`: the effect of
+  {name (full := TauCeti.ConvexTable.shift)}`ConvexTable.shift` on the exit parameter;
+* {forward}`TauCeti.ConvexTable.setOf_mem_range_ray_eq`: the open ray meets the image of $`\gamma`
+  exactly at $`\gamma(s_1)`;
+* {forward}`TauCeti.ConvexTable.openSegment_exitParam_subset_interior_region`: the open chord
+  between $`\gamma(s)` and $`\gamma(s_1)` lies in the interior of the region $`\Omega` bounded by
+  $`\gamma`, so the ray points into the interior
+  ({forward}`TauCeti.ConvexTable.eventually_add_smul_mem_interior_region`);
+* {forward}`TauCeti.ConvexTable.continuous_exitParam`: $`s_1` is continuous in $`(s, \delta)`, where
+  it is extended by $`s_1 = s` at $`\delta = 0` and $`s_1 = s + \mathcal{l}` at $`\delta = \pi`
+  ({forward (full := TauCeti.ConvexTable.exitParam_zero)}`exitParam_zero`,
+  {forward (full := TauCeti.ConvexTable.exitParam_pi)}`exitParam_pi`), so $`s_1 \to s` as
+  $`\delta \to 0` and $`s_1 \to s + \mathcal{l}` as $`\delta \to \pi`, locally uniformly in $`s`
+  ({forward (full := TauCeti.ConvexTable.tendsto_exitParam_zero)}`tendsto_exitParam_zero`,
+  {forward (full := TauCeti.ConvexTable.tendsto_exitParam_pi)}`tendsto_exitParam_pi`);
+* {forward}`TauCeti.ConvexTable.strictMonoOn_exitParam`: $`s_1` is strictly increasing in
+  $`\delta \in [0, \pi]`.
 
-The exit parameter is the next collision parameter `TauCeti.StrictConvexBilliardTable.nextParam`
-of the billiard table `T.toStrictConvexBilliardTable` at the tangential component `cos δ`, extended
-to the closed strip (`TauCeti.StrictConvexBilliardTable.closedNextParam`); the outgoing direction
-`cos δ τ + sin δ i τ` of that table is `exp(iδ) τ`.
+The exit parameter is the next collision parameter
+{name}`TauCeti.StrictConvexBilliardTable.nextParam` of the billiard table
+{name}`TauCeti.ConvexTable.toStrictConvexBilliardTable` of $`T` at the tangential component
+$`\cos \delta`, extended to the closed strip
+({name}`TauCeti.StrictConvexBilliardTable.closedNextParam`); the outgoing direction
+$`\cos \delta \tau + \sin \delta i \tau` of that table is $`\exp(i\delta)\,\tau`.
 
 ## References
 
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3.
 -/
 
@@ -61,10 +73,12 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- The **exit parameter** `s₁` of the chord leaving `γ(s)` at the angle `δ` from the unit tangent:
-for `δ ∈ (0, π)`, the unique `s₁ ∈ (s, s + ℓ)` with `γ(s₁)` on the ray from `γ(s)` in the direction
-`exp(iδ) τ(s)` (`TauCeti.ConvexTable.eq_exitParam`). It is `s` at `δ = 0` and `s + ℓ` at `δ = π`,
-the continuous extension (`TauCeti.ConvexTable.continuous_exitParam`). -/
+/-- The *exit parameter* $`s_1` of the chord leaving $`\gamma(s)` at the angle {lean}`δ` from the
+unit tangent: for $`\delta \in (0, \pi)`, the unique $`s_1 \in (s, s + \mathcal{l})` with
+$`\gamma(s_1)` on the ray from $`\gamma(s)` in the direction $`\exp(i\delta)\,\tau(s)`
+({forward}`TauCeti.ConvexTable.eq_exitParam`). It is {lean}`s` at $`\delta = 0` and
+$`s + \mathcal{l}` at $`\delta = \pi`, the continuous extension
+({forward}`TauCeti.ConvexTable.continuous_exitParam`). -/
 def exitParam (s δ : ℝ) : ℝ := T.toStrictConvexBilliardTable.closedNextParam s (Real.cos δ)
 
 theorem exitParam_def (s δ : ℝ) :
@@ -82,13 +96,14 @@ theorem exitParam_zero (s : ℝ) : T.exitParam s 0 = s := by
 theorem exitParam_pi (s : ℝ) : T.exitParam s Real.pi = s + ℓ := by
   simp [exitParam_def]
 
-/-- The exit parameter commutes with the deck translation `s ↦ s + ℓ`. -/
+/-- The exit parameter commutes with the deck translation $`s \mapsto s + \mathcal{l}`. -/
 @[simp]
 theorem exitParam_add_period (s δ : ℝ) : T.exitParam (s + ℓ) δ = T.exitParam s δ + ℓ := by
   simpa [exitParam_def] using
     T.toStrictConvexBilliardTable.closedNextParam_add_period s (Real.cos δ)
 
-/-- The exit parameter commutes with the deck translations `s ↦ s + mℓ`, `m ∈ ℤ`. -/
+/-- The exit parameter commutes with the deck translations $`s \mapsto s + m\mathcal{l}`,
+$`m \in \mathbb{Z}`. -/
 theorem exitParam_add_zsmul (s δ : ℝ) (m : ℤ) :
     T.exitParam (s + m • ℓ) δ = T.exitParam s δ + m • ℓ := by
   have h : Periodic (fun s => T.exitParam s δ - s) ℓ := fun s => by
@@ -96,14 +111,14 @@ theorem exitParam_add_zsmul (s δ : ℝ) (m : ℤ) :
     ring
   linarith [(h.zsmul m) s]
 
-/-- The exit parameter lies strictly between `s` and `s + ℓ`. -/
+/-- The exit parameter lies strictly between {lean}`s` and $`s + \mathcal{l}`. -/
 theorem exitParam_mem_Ioo {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     T.exitParam s δ ∈ Ioo s (s + ℓ) := by
   rw [exitParam_eq_nextParam T hδ]
   simpa using T.toStrictConvexBilliardTable.nextParam_mem_Ioo (s := s) (Real.mapsTo_cos_Ioo hδ)
 
-/-- The outgoing direction of the billiard table at the tangential component `cos δ`,
-`0 ≤ δ ≤ π`, is `exp(iδ) τ(s)`. -/
+/-- The outgoing direction of the billiard table at the tangential component {lean}`cos δ`,
+$`0 \le \delta \le \pi`, is $`\exp(i\delta)\,\tau(s)`. -/
 theorem toStrictConvexBilliardTable_outgoingDir_cos {s δ : ℝ} (hδ : δ ∈ Icc 0 Real.pi) :
     T.toStrictConvexBilliardTable.outgoingDir s (Real.cos δ) = exp (δ * I) * deriv T s := by
   rw [StrictConvexBilliardTable.outgoingDir_def, ← Real.sin_eq_sqrt_one_sub_cos_sq hδ.1 hδ.2,
@@ -111,8 +126,9 @@ theorem toStrictConvexBilliardTable_outgoingDir_cos {s δ : ℝ} (hδ : δ ∈ I
     real_smul, ← ofReal_cos, ← ofReal_sin]
   ring
 
-/-- **The chord lies on the ray.** For `0 < δ < π`, `γ(s₁) − γ(s) = r exp(iδ) τ(s)` with
-`r = ‖γ(s₁) − γ(s)‖ > 0`. -/
+/-- *The chord lies on the ray.* For $`0 < \delta < \pi`,
+$`\gamma(s_1) - \gamma(s) = r \exp(i\delta)\,\tau(s)` with $`r = \|\gamma(s_1) - \gamma(s)\| > 0`.
+-/
 theorem apply_exitParam_sub_eq_norm_smul {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     T (T.exitParam s δ) - T s = ‖T (T.exitParam s δ) - T s‖ • (exp (δ * I) * deriv T s) := by
   rw [← toStrictConvexBilliardTable_outgoingDir_cos T ⟨hδ.1.le, hδ.2.le⟩,
@@ -124,8 +140,9 @@ theorem apply_exitParam_ne {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) : T (T.exit
   rw [exitParam_eq_nextParam T hδ]
   simpa using T.toStrictConvexBilliardTable.apply_nextParam_ne (s := s) (Real.mapsTo_cos_Ioo hδ)
 
-/-- **Uniqueness of the exit point.** For `0 < δ < π`, a parameter `t ∈ (s, s + ℓ)` whose point
-`γ(t)` lies on the line through `γ(s)` in the direction `exp(iδ) τ(s)` is the exit parameter. -/
+/-- *Uniqueness of the exit point.* For $`0 < \delta < \pi`, a parameter
+$`t \in (s, s + \mathcal{l})` whose point $`\gamma(t)` lies on the line through $`\gamma(s)` in the
+direction $`\exp(i\delta)\,\tau(s)` is the exit parameter. -/
 theorem eq_exitParam {s δ t r : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) (ht : t ∈ Ioo s (s + ℓ))
     (h : T t = T s + r • (exp (δ * I) * deriv T s)) : t = T.exitParam s δ := by
   rw [exitParam_eq_nextParam T hδ]
@@ -135,8 +152,8 @@ theorem eq_exitParam {s δ t r : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) (ht : t ∈ I
     coe_toStrictConvexBilliardTable, h, add_sub_cancel_left, map_smul,
     Orientation.areaForm_apply_self, smul_zero]
 
-/-- Shifting the table by `c` shifts the starting parameter by `c` and subtracts `c` from
-the exit parameter, for every angle `δ`. -/
+/-- Shifting the table by {lean}`c` shifts the starting parameter by {lean}`c` and subtracts
+{lean}`c` from the exit parameter, for every angle {lean}`δ`. -/
 theorem exitParam_shift (c s δ : ℝ) : (T.shift c).exitParam s δ = T.exitParam (s + c) δ - c := by
   rcases eq_or_lt_of_le (Real.neg_one_le_cos δ) with h | h
   · simp only [exitParam_def, ← h, StrictConvexBilliardTable.closedNextParam_neg_one,
@@ -155,8 +172,9 @@ theorem exitParam_shift (c s δ : ℝ) : (T.shift c).exitParam s δ = T.exitPara
       (eq_add_of_sub_eq' (T.apply_exitParam_sub_eq_norm_smul (s := s + c) hθ))
   simpa only [θ, exitParam_def, Real.cos_arccos h.le h'.le] using hexit
 
-/-- **The ray meets the curve exactly once.** For `0 < δ < π`, the open ray
-`{γ(s) + r exp(iδ) τ(s) : r > 0}` meets the image of `γ` exactly at the exit point `γ(s₁)`. -/
+/-- *The ray meets the curve exactly once.* For $`0 < \delta < \pi`, the open ray
+$`\{\gamma(s) + r \exp(i\delta)\,\tau(s) : r > 0\}` meets the image of $`\gamma` exactly at the exit
+point $`\gamma(s_1)`. -/
 theorem setOf_mem_range_ray_eq {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     {z | z ∈ range T ∧ ∃ r : ℝ, 0 < r ∧ z = T s + r • (exp (δ * I) * deriv T s)} =
       {T (T.exitParam s δ)} := by
@@ -181,15 +199,16 @@ theorem setOf_mem_range_ray_eq {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
       norm_pos_iff.2 (sub_ne_zero.2 (T.apply_exitParam_ne (s := s) hδ)), ?_⟩
     rw [← T.apply_exitParam_sub_eq_norm_smul hδ, add_sub_cancel]
 
-/-- **The open chord lies in the interior of the region.** For `0 < δ < π`, the open segment
-between `γ(s)` and the exit point `γ(s₁)` lies in the interior of the region `Ω` bounded by `γ`. -/
+/-- *The open chord lies in the interior of the region.* For $`0 < \delta < \pi`, the open segment
+between $`\gamma(s)` and the exit point $`\gamma(s_1)` lies in the interior of the region $`\Omega`
+bounded by $`\gamma`. -/
 theorem openSegment_exitParam_subset_interior_region {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     openSegment ℝ (T s) (T (T.exitParam s δ)) ⊆ interior T.region :=
   T.strictConvex_region.openSegment_subset (T.apply_mem_region s) (T.apply_mem_region _)
     (T.apply_exitParam_ne hδ).symm
 
-/-- **The ray points into the interior of the region.** For `0 < δ < π`, the points
-`γ(s) + r exp(iδ) τ(s)` with `r > 0` small lie in the interior of `Ω`. -/
+/-- *The ray points into the interior of the region.* For $`0 < \delta < \pi`, the points
+$`\gamma(s) + r \exp(i\delta)\,\tau(s)` with $`r > 0` small lie in the interior of $`\Omega`. -/
 theorem eventually_add_smul_mem_interior_region {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), T s + r • (exp (δ * I) * deriv T s) ∈ interior T.region := by
   set d := ‖T (T.exitParam s δ) - T s‖
@@ -203,31 +222,32 @@ theorem eventually_add_smul_mem_interior_region {s δ : ℝ} (hδ : δ ∈ Ioo 0
     div_mul_cancel₀ _ hd.ne']
   module
 
-/-- **Continuity of the exit parameter** in `(s, δ)`. -/
+/-- *Continuity of the exit parameter* in $`(s, \delta)`. -/
 theorem continuous_exitParam : Continuous (fun p : ℝ × ℝ => T.exitParam p.1 p.2) :=
   T.toStrictConvexBilliardTable.continuousOn_closedNextParam.comp_continuous
     (continuous_fst.prodMk (Real.continuous_cos.comp continuous_snd))
     fun _ => ⟨mem_univ _, Real.neg_one_le_cos _, Real.cos_le_one _⟩
 
-/-- **The exit parameter is strictly increasing in the angle** on `[0, π]`. -/
+/-- *The exit parameter is strictly increasing in the angle* on $`[0, \pi]`. -/
 theorem strictMonoOn_exitParam (s : ℝ) : StrictMonoOn (T.exitParam s) (Icc 0 Real.pi) :=
   fun _ ha _ hb hab => T.toStrictConvexBilliardTable.strictAntiOn_closedNextParam s
     ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩ ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩
     (Real.strictAntiOn_cos ha hb hab)
 
-/-- As `δ → 0` the exit parameter tends to `s`, locally uniformly in `s`: jointly in `(s, δ)`. -/
+/-- As $`\delta \to 0` the exit parameter tends to {lean}`s`, locally uniformly in {lean}`s`:
+jointly in $`(s, \delta)`. -/
 theorem tendsto_exitParam_zero (s : ℝ) :
     Tendsto (fun p : ℝ × ℝ => T.exitParam p.1 p.2) (𝓝 (s, 0)) (𝓝 s) := by
   simpa using T.continuous_exitParam.tendsto (s, 0)
 
-/-- As `δ → π` the exit parameter tends to `s + ℓ`, locally uniformly in `s`: jointly in
-`(s, δ)`. -/
+/-- As $`\delta \to \pi` the exit parameter tends to $`s + \mathcal{l}`, locally uniformly in
+{lean}`s`: jointly in $`(s, \delta)`. -/
 theorem tendsto_exitParam_pi (s : ℝ) :
     Tendsto (fun p : ℝ × ℝ => T.exitParam p.1 p.2) (𝓝 (s, Real.pi)) (𝓝 (s + ℓ)) := by
   simpa using T.continuous_exitParam.tendsto (s, Real.pi)
 
-/-- On the circle of radius `R` the exit parameter is `s + 2Rδ`: the chord leaving at the angle
-`δ` subtends the arc `2δ`. -/
+/-- On the circle of radius {lean}`R` the exit parameter is $`s + 2R\delta`: the chord leaving at
+the angle {lean}`δ` subtends the arc $`2\delta`. -/
 theorem exitParam_circle (R : ℝ) [Fact (0 < 2 * Real.pi * R)] (s : ℝ) {δ : ℝ}
     (hδ : δ ∈ Icc 0 Real.pi) : (circle R).exitParam s δ = s + 2 * R * δ := by
   rcases eq_or_lt_of_le hδ.1 with rfl | h0

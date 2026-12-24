@@ -10,19 +10,22 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.ConstantSpeed
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frontier of a polygonal table is a null set
 
 The frontier of a polygonal billiard table is the union of its finitely many sides. Each side is a
-segment in `ℂ`, the image of a Lipschitz curve, so it is Lebesgue-null
-(`LocallyBoundedVariationOn.addHaar_image_eq_zero`). Hence the frontier is a Lebesgue-null set
-(`TauCeti.PolygonalTable.volume_frontier_carrier`). This is the planar input for showing that
-frontier states are null for a phase-space measure built from Lebesgue measure.
+segment in $`\mathbb{C}`, the image of a Lipschitz curve, so it is Lebesgue-null
+({name}`LocallyBoundedVariationOn.addHaar_image_eq_zero`). Hence the frontier is a Lebesgue-null set
+({forward}`TauCeti.PolygonalTable.volume_frontier_carrier`). This is the planar input for showing
+that frontier states are null for a phase-space measure built from Lebesgue measure.
 
 ## References
 
-* N. Chernov, R. Markarian, *Chaotic Billiards*, Mathematical Surveys and Monographs 127, AMS
+* N. Chernov, R. Markarian, _Chaotic Billiards_, Mathematical Surveys and Monographs 127, AMS
   (2006), Chapter 2.
 -/
 
@@ -34,7 +37,7 @@ namespace TauCeti.PolygonalTable
 
 variable (T : PolygonalTable)
 
-/-- **The frontier of a polygonal table is Lebesgue-null**: it is the union of the finitely many
+/-- *The frontier of a polygonal table is Lebesgue-null*: it is the union of the finitely many
 sides of the table, which are segments. -/
 theorem volume_frontier_carrier : volume (frontier T.carrier) = 0 := by
   rw [frontier_eq_iUnion_side, measure_iUnion_null_iff]

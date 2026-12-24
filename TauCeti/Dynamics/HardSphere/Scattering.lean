@@ -9,13 +9,15 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.LinearAlgebra.Prod
 import Mathlib.LinearAlgebra.Reflection
 
+set_option doc.verso true
+
 /-!
 # Equal-mass hard-sphere scattering
 
 The scattering map exchanges the normal components of two velocities and keeps
 their tangential components. The normal points along the line of centers.
 
-See Gallagher, Saint-Raymond and Texier, *From Newton to Boltzmann*, §§2.2 and 4.1.
+See Gallagher, Saint-Raymond and Texier, _From Newton to Boltzmann_, §§2.2 and 4.1.
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti.HardSphere
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The change of two velocities in an equal-mass collision with normal `ν`.
+/-- The change of two velocities in an equal-mass collision with normal {lean}`ν`.
 For a unit normal this is the elastic scattering map. -/
 noncomputable def scatter (ν : E) : E × E →ₗ[ℝ] E × E :=
   Module.preReflection (ν, -ν) ((innerSL ℝ ν).toLinearMap.comp

@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Flow.TimeDependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chords of time-dependent vector fields through isolated intersection points
 
-Let `v` be a time-dependent vector field on a Banach space `E` whose suspension is globally
-Lipschitz, so that its evolution `TauCeti.timeDependentFlow v hv s s'` from time `s` to time `s'`
-is defined, and let `L₀` and `L₁` be subsets of `E`. A *chord* from `L₀` to `L₁` on `[s, s']` is a
-solution `x` of `x' = v(t, x)` on `[s, s']`, with one-sided derivatives at the end points, such
-that `x(s) ∈ L₀` and `x(s') ∈ L₁`. By uniqueness of solutions on an interval, a chord is the
-evolution of its initial point, so the chords correspond to the points `p ∈ L₀` whose evolution
-lies in `L₁`, the intersection of the image of `L₀` under the evolution with `L₁`.
+Let $`v` be a time-dependent vector field on a Banach space $`E` whose suspension is globally
+Lipschitz, so that its evolution {name}`TauCeti.timeDependentFlow` applied to $`v`, $`hv`, $`s` and
+$`s'` from time $`s` to time $`s'` is defined, and let $`L_0` and $`L_1` be subsets of $`E`. A
+_chord_ from $`L_0` to $`L_1` on $`[s, s']` is a solution $`x` of $`x' = v(t, x)` on $`[s, s']`,
+with one-sided derivatives at the end points, such that $`x(s) \in L_0` and $`x(s') \in L_1`. By
+uniqueness of solutions on an interval, a chord is the evolution of its initial point, so the chords
+correspond to the points $`p \in L_0` whose evolution lies in $`L_1`, the intersection of the image
+of $`L_0` under the evolution with $`L_1`.
 
 This file shows that a chord through an isolated point of this intersection is isolated among the
-chords: every chord whose initial point is close enough to that of `x` is `x` itself on `[s, s']`
-(`TauCeti.exists_pos_forall_eqOn_of_eventually_notMem`). For Lagrangian submanifolds `L₀` and `L₁`
-and a Hamiltonian vector field, the intersection points of the image of `L₀` with `L₁` are
-isolated when the chords are nondegenerate, that is, when this intersection is transverse
-(`TauCeti.IsNondegenerateChord.eventually_timeDependentFlowOf_apply_ne_apply`, for the chords of a
-field on a manifold defined for all time). This is the chord counterpart, for solutions on an
-interval, of `TauCeti.exists_pos_forall_periodic_eq_of_eventually_not_isFixedPt` for periodic
-solutions and the fixed points of the return map.
+chords: every chord whose initial point is close enough to that of $`x` is $`x` itself on $`[s, s']`
+({forward}`TauCeti.exists_pos_forall_eqOn_of_eventually_notMem`). For Lagrangian submanifolds $`L_0`
+and $`L_1` and a Hamiltonian vector field, the intersection points of the image of $`L_0` with
+$`L_1` are isolated when the chords are nondegenerate, that is, when this intersection is transverse
+({name (scope := "TauCeti.Geometry.Manifold.Flow.TimeDependent.Chord")}`TauCeti.IsNondegenerateChord.eventually_timeDependentFlowOf_apply_ne_apply`,
+for the chords of a field on a manifold defined for all time). This is the chord counterpart, for
+solutions on an interval, of
+{name (scope := "TauCeti.Dynamics.Flow.Periodic.Basic")}`TauCeti.exists_pos_forall_periodic_eq_of_eventually_not_isFixedPt`
+for periodic solutions and the fixed points of the return map.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on Floer
+* D. McDuff, D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on Floer
   homology, for the Hamiltonian chords of a pair of Lagrangian submanifolds.
 -/
 
@@ -44,10 +49,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {v : ℝ → E → E} {K : ℝ≥0}
 
-/-- **Chords through isolated intersection points are isolated.** Let `x` be a solution of
-`x' = v(t, x)` on `[s, s']`. If `x(s)` is isolated among the points `p ∈ L₀` whose evolution from
-time `s` to time `s'` lies in `L₁`, then every solution `y` on `[s, s']` with `y(s) ∈ L₀`,
-`y(s') ∈ L₁` and `y(s)` close enough to `x(s)` agrees with `x` on `[s, s']`. -/
+/-- *Chords through isolated intersection points are isolated.* Let {lean}`x` be a solution of
+$`x' = v(t, x)` on $`[s, s']`. If $`x(s)` is isolated among the points $`p \in L_0` whose evolution
+from time {lean}`s` to time {lean}`s'` lies in {lean}`L₁`, then every solution $`y` on $`[s, s']`
+with $`y(s) \in L_0`, $`y(s') \in L_1` and $`y(s)` close enough to $`x(s)` agrees with {lean}`x` on
+$`[s, s']`. -/
 theorem exists_pos_forall_eqOn_of_eventually_notMem
     (hv : LipschitzWith K (timeDependentSuspension v)) {L₀ L₁ : Set E} {s s' : ℝ} {x : ℝ → E}
     (hx : ∀ t ∈ Icc s s', HasDerivWithinAt x (v t (x t)) (Icc s s') t)

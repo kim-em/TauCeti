@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Dynamics.HardSphere.CollisionKernel
 public import TauCeti.Dynamics.HardSphere.Scattering.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre- and post-collisional variables
 
-The change of variables `Θ(v, w, ω) = (σ_ω(v, w), −ω)` passes between pre- and post-collisional
-velocities: it scatters the two velocities along the unit normal `ω` and reverses the normal.
-The fixed-normal identities `TauCeti.HardSphere.scatter_tangential` and
-`TauCeti.HardSphere.scatter_inner` give tangential preservation and signed normal exchange
-for `Θ` (`TauCeti.HardSphere.collisionScatter_tangent_fst`,
-`TauCeti.HardSphere.collisionScatter_tangent_snd`,
-`TauCeti.HardSphere.collisionScatter_normal_fst`, and
-`TauCeti.HardSphere.collisionScatter_normal_snd`).
-It is an involution (`TauCeti.HardSphere.collisionScatter_involutive`), it preserves the
-hard-sphere collision kernel `((w − v)·ω)₊` (`TauCeti.HardSphere.collisionKernel_collisionScatter`),
+The change of variables $`\Theta(v, w, \omega) = (\sigma_{\omega}(v, w), -\omega)` passes between
+pre- and post-collisional velocities: it scatters the two velocities along the unit normal $`\omega`
+and reverses the normal. The fixed-normal identities {name}`TauCeti.HardSphere.scatter_tangential`
+and {name}`TauCeti.HardSphere.scatter_inner` give tangential preservation and signed normal exchange
+for $`\Theta` ({forward}`TauCeti.HardSphere.collisionScatter_tangent_fst`,
+{forward}`TauCeti.HardSphere.collisionScatter_tangent_snd`,
+{forward}`TauCeti.HardSphere.collisionScatter_normal_fst`, and
+{forward}`TauCeti.HardSphere.collisionScatter_normal_snd`). It is an involution
+({forward}`TauCeti.HardSphere.collisionScatter_involutive`), it preserves the hard-sphere collision
+kernel $`((w - v)\cdot\omega)_+` ({forward}`TauCeti.HardSphere.collisionKernel_collisionScatter`),
 and in finite dimension it preserves the product of a Haar measure on the velocities with an
-antipodally invariant measure on the normals, in particular `vol ⊗ vol ⊗ σ_S`
-(`TauCeti.HardSphere.measurePreserving_collisionScatter_volume`). The particle exchange
-`(v, w, ω) ↦ (w, v, −ω)` with the same properties is `TauCeti.HardSphere.collisionSwap`, and
-the two changes of variables commute (`TauCeti.HardSphere.collisionScatter_collisionSwap`).
+antipodally invariant measure on the normals, in particular
+$`\operatorname{vol} \otimes \operatorname{vol} \otimes \sigma_S`
+({forward}`TauCeti.HardSphere.measurePreserving_collisionScatter_volume`). The particle exchange
+$`(v, w, \omega) \mapsto (w, v, -\omega)` with the same properties is
+{name}`TauCeti.HardSphere.collisionSwap`, and the two changes of variables commute
+({forward}`TauCeti.HardSphere.collisionScatter_collisionSwap`).
 
-See Gallagher, Saint-Raymond and Texier, *From Newton to Boltzmann* (arXiv:1208.5753v2),
+See Gallagher, Saint-Raymond and Texier, _From Newton to Boltzmann_ (arXiv:1208.5753v2),
 Chapter 2, for the involution and, at (2.2.1), for the unit Jacobian of the change of
 variables.
 -/
@@ -41,32 +46,34 @@ namespace TauCeti.HardSphere
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The pre/post-collisional change of variables `Θ(v, w, ω) = (σ_ω(v, w), −ω)`: scatter the
-two velocities along the unit normal `ω` and reverse the normal. -/
+/-- The pre/post-collisional change of variables
+$`\Theta(v, w, \omega) = (\sigma_{\omega}(v, w), -\omega)`: scatter the two velocities along the
+unit normal $`\omega` and reverse the normal. -/
 noncomputable def collisionScatter (z : (E × E) × sphere (0 : E) 1) :
     (E × E) × sphere (0 : E) 1 :=
   (scatter (z.2 : E) z.1, -z.2)
 
-/-- `Θ(v, w, ω)` is the scattered pair `σ_ω(v, w)` with the reversed normal `−ω`. -/
+/-- $`\Theta(v, w, \omega)` is the scattered pair $`\sigma_{\omega}(v, w)` with the reversed normal
+$`-\omega`. -/
 theorem collisionScatter_def (z : (E × E) × sphere (0 : E) 1) :
     collisionScatter z = (scatter (z.2 : E) z.1, -z.2) := by
   unfold collisionScatter
   rfl
 
-/-- The velocities of `Θ(v, w, ω)` are the scattered pair `σ_ω(v, w)`. -/
+/-- The velocities of $`\Theta(v, w, \omega)` are the scattered pair $`\sigma_{\omega}(v, w)`. -/
 @[simp]
 theorem collisionScatter_fst (z : (E × E) × sphere (0 : E) 1) :
     (collisionScatter z).1 = scatter (z.2 : E) z.1 := by
   rw [collisionScatter_def]
 
-/-- The normal of `Θ(v, w, ω)` is `−ω`. -/
+/-- The normal of $`\Theta(v, w, \omega)` is $`-\omega`. -/
 @[simp]
 theorem collisionScatter_snd (z : (E × E) × sphere (0 : E) 1) :
     (collisionScatter z).2 = -z.2 := by
   rw [collisionScatter_def]
 
 /-- The first post-collisional velocity has the second incoming velocity's signed normal
-component with the sign reversed, since `collisionScatter` reverses the unit normal. -/
+component with the sign reversed, since {name}`collisionScatter` reverses the unit normal. -/
 theorem collisionScatter_normal_fst (z : (E × E) × sphere (0 : E) 1) :
     ⟪(collisionScatter z).1.1, ((collisionScatter z).2 : E)⟫_ℝ = -⟪z.1.2, (z.2 : E)⟫_ℝ := by
   rw [collisionScatter_fst, collisionScatter_snd]
@@ -74,14 +81,14 @@ theorem collisionScatter_normal_fst (z : (E × E) × sphere (0 : E) 1) :
     (scatter_inner (z.2 : E) (norm_eq_of_mem_sphere z.2) z.1).1]
 
 /-- The second post-collisional velocity has the first incoming velocity's signed normal
-component with the sign reversed, since `collisionScatter` reverses the unit normal. -/
+component with the sign reversed, since {name}`collisionScatter` reverses the unit normal. -/
 theorem collisionScatter_normal_snd (z : (E × E) × sphere (0 : E) 1) :
     ⟪(collisionScatter z).1.2, ((collisionScatter z).2 : E)⟫_ℝ = -⟪z.1.1, (z.2 : E)⟫_ℝ := by
   rw [collisionScatter_fst, collisionScatter_snd]
   simp only [coe_neg_sphere, inner_neg_right,
     (scatter_inner (z.2 : E) (norm_eq_of_mem_sphere z.2) z.1).2]
 
-/-- For a unit collision normal, `collisionScatter` preserves the first velocity's tangential
+/-- For a unit collision normal, {name}`collisionScatter` preserves the first velocity's tangential
 component, computed using the incoming and outgoing normals on the respective sides. -/
 theorem collisionScatter_tangent_fst (z : (E × E) × sphere (0 : E) 1) :
     (collisionScatter z).1.1 -
@@ -92,7 +99,7 @@ theorem collisionScatter_tangent_fst (z : (E × E) × sphere (0 : E) 1) :
   simpa only [coe_neg_sphere, inner_neg_right, neg_smul_neg] using
     (scatter_tangential (z.2 : E) (norm_eq_of_mem_sphere z.2) z.1).1
 
-/-- For a unit collision normal, `collisionScatter` preserves the second velocity's tangential
+/-- For a unit collision normal, {name}`collisionScatter` preserves the second velocity's tangential
 component, computed using the incoming and outgoing normals on the respective sides. -/
 theorem collisionScatter_tangent_snd (z : (E × E) × sphere (0 : E) 1) :
     (collisionScatter z).1.2 -
@@ -115,7 +122,7 @@ theorem collisionScatter_collisionScatter (z : (E × E) × sphere (0 : E) 1) :
     collisionScatter (collisionScatter z) = z :=
   collisionScatter_involutive z
 
-/-- The change of variables preserves the signed normal relative velocity `(w − v)·ω`. -/
+/-- The change of variables preserves the signed normal relative velocity $`(w - v)\cdot\omega`. -/
 theorem collisionScatter_inner (z : (E × E) × sphere (0 : E) 1) :
     ⟪(collisionScatter z).1.2 - (collisionScatter z).1.1, ((collisionScatter z).2 : E)⟫_ℝ =
       ⟪z.1.2 - z.1.1, (z.2 : E)⟫_ℝ := by
@@ -154,8 +161,9 @@ theorem measurePreserving_collisionScatter [FiniteDimensional ℝ E] [Measurable
   rw [hcomp]
   exact hneg.comp (Measure.measurePreserving_swap.comp (hskew.comp Measure.measurePreserving_swap))
 
-/-- The pre/post-collisional change of variables preserves `vol ⊗ vol ⊗ σ_S`, the product of
-the ambient volume on the velocities with its unit-sphere surface measure on the normal. -/
+/-- The pre/post-collisional change of variables preserves
+$`\operatorname{vol} \otimes \operatorname{vol} \otimes \sigma_S`, the product of the ambient volume
+on the velocities with its unit-sphere surface measure on the normal. -/
 theorem measurePreserving_collisionScatter_volume [FiniteDimensional ℝ E] [MeasureSpace E]
     [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure] :
     MeasurePreserving collisionScatter

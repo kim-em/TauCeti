@@ -11,60 +11,69 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.Topology.Algebra.Order.Archimedean
 public import TauCeti.MeasureTheory.Group.AEStabilizer
 public import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation by a dense subgroup is ergodic
 
-Let `G` be a locally compact topological group with a left Haar measure `μ`, and let `Γ` be a
-dense subgroup of `G`, acting on `G` by left multiplication. This file proves that the action is
-ergodic (`Subgroup.ergodicSMul_dense_subgroup` for countable `Γ`): every measurable set that is
-invariant up to null sets under left translation by each element of `Γ` is null or conull.
-Consequently, by `ErgodicSMul.ae_eq_const_of_forall_ae_eq_comp_smul₀`, every `Γ`-invariant
-null-measurable function into a countably separated space (for instance `ℝ` or `ℂ`), in
-particular every `Γ`-invariant class in `L∞(G, μ)`, is almost everywhere constant. Neither
-finiteness of `μ` nor second countability of `G` is assumed. For instance the power of the circle
-indexed by the reals is compact, nonmetrizable and separable, and its product with `ℝ` is
-noncompact, nonmetrizable and separable; both have countable dense subgroups.
+Let $`G` be a locally compact topological group with a left Haar measure $`\mu`, and let $`\Gamma`
+be a dense subgroup of $`G`, acting on $`G` by left multiplication. This file proves that the action
+is ergodic ({forward}`Subgroup.ergodicSMul_dense_subgroup` for countable $`\Gamma`): every
+measurable set that is invariant up to null sets under left translation by each element of $`\Gamma`
+is null or conull. Consequently, by
+{name (scope := "TauCeti.MeasureTheory.Group.ErgodicExtreme")}`ErgodicSMul.ae_eq_const_of_forall_ae_eq_comp_smul₀`,
+every $`\Gamma`-invariant null-measurable function into a countably separated space (for instance
+$`\mathbb{R}` or $`\mathbb{C}`), in particular every $`\Gamma`-invariant class in
+$`L^\infty(G, \mu)`, is almost everywhere constant. Neither finiteness of $`\mu` nor second
+countability of $`G` is assumed. For instance the power of the circle indexed by the reals is
+compact, nonmetrizable and separable, and its product with $`\mathbb{R}` is noncompact,
+nonmetrizable and separable; both have countable dense subgroups.
 
 The proof has three steps.
 
-* **The a.e. stabilizer is closed** (`TauCeti.isClosed_aestabilizer`). For a continuous
-  measure-preserving action of a topological group on a space with a σ-finite locally finite
-  measure that is inner regular on sets of finite measure, the elements `g` with `g • s =ᵐ[μ] s`
-  form a closed subgroup, whatever the measure of `s`.
-* **Left translation of `G` on itself is ergodic**
-  (`MeasureTheory.Measure.ergodicSMul_self_of_isHaarMeasure`). If `s` is invariant up to null
-  sets under every left translation, the restriction `μ.restrict s` is a left-invariant measure
-  (`MeasureTheory.Measure.isMulLeftInvariant_restrict`), so uniqueness of Haar measure makes it a
-  multiple `c • μ`; then `s` is null if `c = 0` and conull otherwise.
-  Mathlib's instance for `ErgodicSMul G G μ` instead uses Fubini's theorem, so it needs
-  multiplication to be measurable for the product σ-algebra on `G × G`, which Mathlib supplies for
-  topological groups only under second countability.
-* **Density** (`TauCeti.aeconst_of_dense_aestabilizer_smul`, `Subgroup.ergodicSMul_of_dense`).
-  For any ergodic action of `G` on a space `X` as in the first step, a set whose a.e. stabilizer
-  is dense has, by the first step, all of `G` as a.e. stabilizer, so it is null or conull. The
-  a.e. stabilizer of a `Γ`-invariant set contains `Γ`, hence is dense. The second step supplies
-  the ergodic action of `G` on itself. A countable dense subgroup makes `G` separable, hence
-  σ-compact, so every Haar measure on `G` is σ-finite.
+* *The a.e. stabilizer is closed* ({name}`TauCeti.isClosed_aestabilizer`). For a continuous
+  measure-preserving action of a topological group on a space with a σ-finite locally finite measure
+  that is inner regular on sets of finite measure, the elements $`g` with
+  $`g \cdot s =_{\mu\text{-a.e.}} s` form a closed subgroup, whatever the measure of $`s`.
+* *Left translation of $`G` on itself is ergodic*
+  ({forward}`MeasureTheory.Measure.ergodicSMul_self_of_isHaarMeasure`). If $`s` is invariant up to
+  null sets under every left translation, the restriction $`\mu|_s` is a left-invariant measure
+  ({name}`MeasureTheory.Measure.isMulLeftInvariant_restrict`), so uniqueness of Haar measure makes
+  it a multiple $`c \cdot \mu`; then $`s` is null if $`c = 0` and conull otherwise. Mathlib's
+  {name}`ErgodicSMul` instance for $`G` acting on itself instead uses Fubini's theorem, so it
+  needs multiplication to be measurable for the product σ-algebra on $`G \times G`, which Mathlib
+  supplies for topological groups only under second countability.
+* *Density* ({forward}`TauCeti.aeconst_of_dense_aestabilizer_smul`,
+  {forward}`Subgroup.ergodicSMul_of_dense`). For any ergodic action of $`G` on a space $`X` as in
+  the first step, a set whose a.e. stabilizer is dense has, by the first step, all of $`G` as a.e.
+  stabilizer, so it is null or conull. The a.e. stabilizer of a $`\Gamma`-invariant set contains
+  $`\Gamma`, hence is dense. The second step supplies the ergodic action of $`G` on itself. A
+  countable dense subgroup makes $`G` separable, hence σ-compact, so every Haar measure on $`G` is
+  σ-finite.
 
 As instances, Haar measure on a compact group with a countable dense subgroup and the translation
-action of `ℚ` on `ℝ` (`TauCeti.ergodicVAdd_rat_real`) are ergodic.
+action of $`\mathbb{Q}` on $`\mathbb{R}` ({forward}`TauCeti.ergodicVAdd_rat_real`) are ergodic.
 
 ## Main results
 
-* `MeasureTheory.Measure.ergodicSMul_self_of_isHaarMeasure`: left translation is ergodic for a
-  σ-finite Haar measure that is inner regular on sets of finite measure.
-* `TauCeti.aeconst_of_dense_aestabilizer_smul`: for an ergodic action of `G` on `X`, a set with
-  dense a.e. stabilizer is null or conull.
-* `Subgroup.ergodicSMul_of_dense`: if `G` acts ergodically on `X`, so does every dense subgroup.
-* `Subgroup.ergodicSMul_dense_subgroup`: translation by a countable dense subgroup of a locally
-  compact group is ergodic.
-* `TauCeti.ergodicVAdd_rat_real`: translation of `ℝ` by `ℚ` is ergodic for Lebesgue measure.
+* {forward}`MeasureTheory.Measure.ergodicSMul_self_of_isHaarMeasure`: left translation is ergodic
+  for a σ-finite Haar measure that is inner regular on sets of finite measure.
+* {forward}`TauCeti.aeconst_of_dense_aestabilizer_smul`: for an ergodic action of $`G` on $`X`, a
+  set with dense a.e. stabilizer is null or conull.
+* {forward}`Subgroup.ergodicSMul_of_dense`: if $`G` acts ergodically on $`X`, so does every dense
+  subgroup.
+* {forward}`Subgroup.ergodicSMul_dense_subgroup`: translation by a countable dense subgroup of a
+  locally compact group is ergodic.
+* {forward}`TauCeti.ergodicVAdd_rat_real`: translation of $`\mathbb{R}` by $`\mathbb{Q}` is ergodic
+  for Lebesgue measure.
 
 ## References
 
-* V. F. R. Jones, *Von Neumann Algebras*, lecture notes, §11.2, p. 75 (translation by a countable
-  dense subgroup of a compact group) and Example 11.2.21, p. 76 (`ℚ` acting on `ℝ`).
+* V. F. R. Jones, _Von Neumann Algebras_, lecture notes, §11.2, p. 75 (translation by a countable
+  dense subgroup of a compact group) and Example 11.2.21, p. 76 ($`\mathbb{Q}` acting on
+  $`\mathbb{R}`).
 -/
 
 public section
@@ -80,28 +89,29 @@ variable {G X : Type*} [Group G] [TopologicalSpace G]
   {μ : Measure X} [μ.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure μ] [SigmaFinite μ]
   [ErgodicSMul G X μ]
 
-/-- **A set with dense a.e. stabilizer is null or conull.** If a topological group `G` acts
+/-- *A set with dense a.e. stabilizer is null or conull.* If a topological group {lean}`G` acts
 continuously and ergodically on an R₁ space with a σ-finite locally finite measure that is inner
-regular on sets of finite measure, then a null measurable set whose a.e. stabilizer is dense in `G`
-is null or conull. This is the σ-finite analogue of Mathlib's finite-measure
-`aeconst_of_dense_aestabilizer_smul`. -/
-@[to_additive /-- **A set with dense additive a.e. stabilizer is null or conull.** If a
-topological additive group `G` acts continuously and ergodically on an R₁ space with a σ-finite
-locally finite measure that is inner regular on sets of finite measure, then a null measurable set
-whose additive a.e. stabilizer is dense in `G` is null or conull. -/]
+regular on sets of finite measure, then a null measurable set whose a.e. stabilizer is dense in
+{lean}`G` is null or conull. This is the σ-finite analogue of Mathlib's finite-measure
+{name (full := TauCeti.aeconst_of_dense_aestabilizer_smul)}`aeconst_of_dense_aestabilizer_smul`. -/
+@[to_additive /-- *A set with dense additive a.e. stabilizer is null or conull.* If a topological
+additive group {lean}`G` acts continuously and ergodically on an R₁ space with a σ-finite locally
+finite measure that is inner regular on sets of finite measure, then a null measurable set whose
+additive a.e. stabilizer is dense in {lean}`G` is null or conull. -/]
 theorem TauCeti.aeconst_of_dense_aestabilizer_smul {s : Set X} (hsm : NullMeasurableSet s μ)
     (hd : Dense (MulAction.aestabilizer G μ s : Set G)) : EventuallyEmptyOrUniv s (ae μ) := by
   refine MulAction.aeconst_of_aestabilizer_eq_top G hsm (eq_top_iff.2 fun g _ ↦ ?_)
   rw [← SetLike.mem_coe, ← (isClosed_aestabilizer hsm).closure_eq, hd.closure_eq]
   exact mem_univ g
 
-/-- **A dense subgroup of an ergodic group acts ergodically.** If a topological group `G` acts
+/-- *A dense subgroup of an ergodic group acts ergodically.* If a topological group {lean}`G` acts
 continuously and ergodically on an R₁ space with a σ-finite locally finite measure that is inner
-regular on sets of finite measure, then every dense subgroup `Γ` of `G` acts ergodically. -/
-@[to_additive /-- **A dense additive subgroup of an ergodic additive group acts ergodically.** If
-a topological additive group `G` acts continuously and ergodically on an R₁ space with a σ-finite
-locally finite measure that is inner regular on sets of finite measure, then every dense additive
-subgroup `Γ` of `G` acts ergodically. -/]
+regular on sets of finite measure, then every dense subgroup {lean}`Γ` of {lean}`G` acts
+ergodically. -/
+@[to_additive /-- *A dense additive subgroup of an ergodic additive group acts ergodically.* If a
+topological additive group {lean}`G` acts continuously and ergodically on an R₁ space with a
+σ-finite locally finite measure that is inner regular on sets of finite measure, then every dense
+additive subgroup {lean}`Γ` of {lean}`G` acts ergodically. -/]
 theorem Subgroup.ergodicSMul_of_dense (Γ : Subgroup G) (hΓ : Dense (Γ : Set G)) :
     ErgodicSMul Γ X μ := by
   refine ⟨fun {s} hs h ↦ ?_⟩
@@ -118,14 +128,14 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Loca
   [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure] [μ.InnerRegularCompactLTTop]
   [SigmaFinite μ]
 
-/-- **Left translation of a locally compact group on itself is ergodic** for every σ-finite Haar
+/-- *Left translation of a locally compact group on itself is ergodic* for every σ-finite Haar
 measure that is inner regular on sets of finite measure. Unlike Mathlib's instance for
-`ErgodicSMul G G μ`, this needs no measurability of multiplication on `G × G`, hence no second
-countability: the proof applies uniqueness of Haar measure to the restriction of `μ` to an
-invariant set instead of Fubini's theorem. -/
-@[to_additive /-- **Translation of a locally compact additive group on itself is ergodic** for
+{lean}`ErgodicSMul G G μ`, this needs no measurability of multiplication on $`G \times G`, hence no
+second countability: the proof applies uniqueness of Haar measure to the restriction of {lean}`μ` to
+an invariant set instead of Fubini's theorem. -/
+@[to_additive /-- *Translation of a locally compact additive group on itself is ergodic* for
 every σ-finite additive Haar measure that is inner regular on sets of finite measure, with no
-measurability assumption on addition on `G × G`. -/]
+measurability assumption on addition on $`G \times G`. -/]
 instance (priority := 100) MeasureTheory.Measure.ergodicSMul_self_of_isHaarMeasure :
     ErgodicSMul G G μ := by
   refine ⟨fun {s} hs h ↦ ?_⟩
@@ -156,15 +166,16 @@ instance (priority := 100) MeasureTheory.Measure.ergodicSMul_self_of_isHaarMeasu
 
 omit [SigmaFinite μ] in
 variable {μ} in
-/-- **Translation by a countable dense subgroup is ergodic.** If `Γ` is a countable dense subgroup
-of a locally compact group `G` and `μ` is a Haar measure on `G` that is inner regular on sets of
-finite measure (for instance a regular Haar measure), then the action of `Γ` on `G` by left
-multiplication is ergodic. No second countability of `G` and no finiteness of `μ` is assumed:
-`G` is separable, hence σ-compact, so `μ` is σ-finite. -/
-@[to_additive /-- **Translation by a countable dense additive subgroup is ergodic.** If `Γ` is a
-countable dense additive subgroup of a locally compact additive group `G` and `μ` is an additive
-Haar measure on `G` that is inner regular on sets of finite measure, then the action of `Γ` on `G`
-by translation is ergodic. -/]
+/-- *Translation by a countable dense subgroup is ergodic.* If {lean}`Γ` is a countable dense
+subgroup of a locally compact group {lean}`G` and {lean}`μ` is a Haar measure on {lean}`G` that is
+inner regular on sets of finite measure (for instance a regular Haar measure), then the action of
+{lean}`Γ` on {lean}`G` by left multiplication is ergodic. No second countability of {lean}`G` and no
+finiteness of {lean}`μ` is assumed: {lean}`G` is separable, hence σ-compact, so {lean}`μ` is
+σ-finite. -/
+@[to_additive /-- *Translation by a countable dense additive subgroup is ergodic.* If {lean}`Γ` is a
+countable dense additive subgroup of a locally compact additive group {lean}`G` and {lean}`μ` is an
+additive Haar measure on {lean}`G` that is inner regular on sets of finite measure, then the action
+of {lean}`Γ` on {lean}`G` by translation is ergodic. -/]
 theorem Subgroup.ergodicSMul_dense_subgroup (Γ : Subgroup G) [Countable Γ]
     (hΓ : Dense (Γ : Set G)) :
     ErgodicSMul Γ G μ := by
@@ -175,8 +186,9 @@ end Haar
 
 namespace TauCeti
 
-/-- **Translation of `ℝ` by `ℚ` is ergodic** for Lebesgue measure: every measurable set of reals
-that is invariant up to null sets under all rational translations is null or conull. -/
+/-- *Translation of $`\mathbb{R}` by $`\mathbb{Q}` is ergodic* for Lebesgue measure: every
+measurable set of reals that is invariant up to null sets under all rational translations is null or
+conull. -/
 theorem ergodicVAdd_rat_real : ErgodicVAdd (Rat.castHom ℝ).toAddMonoidHom.range ℝ volume := by
   have hrange : ((Rat.castHom ℝ).toAddMonoidHom.range : Set ℝ) = range ((↑) : ℚ → ℝ) :=
     AddMonoidHom.coe_range _

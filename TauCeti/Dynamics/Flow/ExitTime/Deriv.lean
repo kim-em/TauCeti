@@ -11,49 +11,55 @@ import TauCeti.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Dynamics.Flow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exit tests by derivatives along a flow
 
-Let `ϕ` be a flow of `ℝ` on a topological space `α` and let `P` be a set described near a point by
-finitely many inequalities `g_i ≥ 0`, such as a compact block bounded by faces. A *derivative of
-`g : α → ℝ` along the flow* at `y` is the derivative at time `0` of `t ↦ g (ϕ t y)`; for the flow of
-a vector field `V` on a manifold and a differentiable function `g` it is `dg(V)`. This file gives
-sufficient conditions, by the signs of such derivatives, for trajectories to leave `P` at once or
-to stay in it for a common time. They serve the exit time `Flow.exitTime` from `P` in the
-index-pair arguments of Conley index theory: its zeros are the points leaving `P` at once, and it
-is continuous on a closed set `P` (`Flow.continuousOn_exitTime`) when every point of `P` of
-positive exit time has a trajectory lying in `interior P` at every positive time before its exit,
-and has neighbours staying in `P` for a common time. The two strict exit tests below give points
-of exit time zero, and the inflow test supplies the common-initial-interval hypothesis `hin` of
-`Flow.continuousOn_exitTime`; the interior-trajectory hypothesis `hint` is not addressed here and
-must be proved separately.
+Let $`\phi` be a flow of $`\mathbb{R}` on a topological space $`\alpha` and let $`P` be a set
+described near a point by finitely many inequalities $`g_i \ge 0`, such as a compact block bounded
+by faces. A *derivative of $`g : \alpha \to \mathbb{R}` along the flow* at $`y` is the derivative at
+time $`0` of $`t \mapsto g(\phi(t, y))`; for the flow of a vector field $`V` on a manifold and a
+differentiable function $`g` it is $`\operatorname{dg}(V)`. This file gives sufficient conditions,
+by the signs of such derivatives, for trajectories to leave $`P` at once or to stay in it for a
+common time. They serve the exit time {name}`Flow.exitTime` from $`P` in the index-pair arguments of
+Conley index theory: its zeros are the points leaving $`P` at once, and it is continuous on a closed
+set $`P` ({name}`Flow.continuousOn_exitTime`) when every point of $`P` of positive exit time has a
+trajectory lying in $`\operatorname{interior}(P)` at every positive time before its exit, and has
+neighbours staying in $`P` for a common time. The two strict exit tests below give points of exit
+time zero, and the inflow test supplies the common-initial-interval hypothesis hin of
+{name}`Flow.continuousOn_exitTime`; the interior-trajectory hypothesis {tactic}`hint` is not
+addressed here and must be proved separately.
 
-* **Strict first-order exit.** If `g ≥ 0` on `P` near `x`, `g x ≤ 0` and the derivative of `g`
-  along the flow at `x` is negative, then the trajectory of `x` leaves `P` at once: its exit time
-  is zero (`Flow.exitTime_eq_zero_of_hasDerivAt_neg`).
-* **Strict second-order exit.** If instead the derivative `g'` of `g` along the flow only satisfies
-  `g' x ≤ 0`, but `g'` has a negative derivative along the flow at `x`, the exit time is still zero
-  (`Flow.exitTime_eq_zero_of_hasDerivAt_of_hasDerivAt_neg`). This is the case of a trajectory
-  touching a face of `P` from outside.
-* **Inflow.** If near `x` the set `P` is `{y | ∀ i, 0 ≤ g i y}` for finitely many functions `g i`,
-  each of which is either nonnegative near `x` or has a nonnegative derivative along the flow near
-  `x`, then the points of `P` near `x` stay in `P` during a common time interval `[0, δ]`, `δ > 0`
-  (`Flow.exists_pos_eventually_forall_apply_mem_of_hasDerivAt_nonneg`). This holds in particular
-  when each `g i` is continuous at `x`, and its derivative along the flow is defined near `x`,
-  continuous at `x` and positive at `x` whenever `g i x = 0`: every face through `x` is strictly
-  entering.
+* *Strict first-order exit.* If $`g \ge 0` on $`P` near $`x`, $`g x \le 0` and the derivative of
+  $`g` along the flow at $`x` is negative, then the trajectory of $`x` leaves $`P` at once: its exit
+  time is zero ({forward}`Flow.exitTime_eq_zero_of_hasDerivAt_neg`).
+* *Strict second-order exit.* If instead the derivative $`g'` of $`g` along the flow only satisfies
+  $`g' x \le 0`, but $`g'` has a negative derivative along the flow at $`x`, the exit time is still
+  zero ({forward}`Flow.exitTime_eq_zero_of_hasDerivAt_of_hasDerivAt_neg`). This is the case of a
+  trajectory touching a face of $`P` from outside.
+* *Inflow.* If near $`x` the set $`P` is $`\{y \mid \forall i,\ 0 \le g_i(y)\}` for finitely many
+  functions $`g_i`, each of which is either nonnegative near $`x` or has a nonnegative derivative
+  along the flow near $`x`, then the points of $`P` near $`x` stay in $`P` during a common time
+  interval $`[0, \delta]`, $`\delta > 0`
+  ({forward}`Flow.exists_pos_eventually_forall_apply_mem_of_hasDerivAt_nonneg`). This holds in
+  particular when each $`g_i` is continuous at $`x`, and its derivative along the flow is defined
+  near $`x`, continuous at $`x` and positive at $`x` whenever $`g_i(x) = 0`: every face through $`x`
+  is strictly entering.
 
 Derivatives along the flow can be read at every point of a trajectory: the derivative of
-`s ↦ g (ϕ s x)` at time `t` is the derivative along the flow at `ϕ t x`
-(`Flow.hasDerivAt_apply_flow_iff` in `TauCeti/Dynamics/Flow/Deriv.lean`).
+$`s \mapsto g(\phi(s, x))` at time $`t` is the derivative along the flow at $`\phi t x`
+({name}`Flow.hasDerivAt_apply_flow_iff` in {module}`TauCeti.Dynamics.Flow.Deriv`).
 
 ## Main results
 
-* `Flow.exitTime_eq_zero_of_hasDerivAt_neg`,
-  `Flow.exitTime_eq_zero_of_hasDerivAt_of_hasDerivAt_neg`: strict first- and second-order exit.
-* `Flow.exists_pos_eventually_forall_apply_mem_of_hasDerivAt_nonneg`: a common initial interval in
-  `P` for the points near an inflow point.
+* {forward}`Flow.exitTime_eq_zero_of_hasDerivAt_neg`,
+  {forward}`Flow.exitTime_eq_zero_of_hasDerivAt_of_hasDerivAt_neg`: strict first- and second-order
+  exit.
+* {forward}`Flow.exists_pos_eventually_forall_apply_mem_of_hasDerivAt_nonneg`: a common initial
+  interval in $`P` for the points near an inflow point.
 
 ## References
 
@@ -71,9 +77,10 @@ namespace Flow
 
 variable {α : Type*} [TopologicalSpace α] {ϕ : Flow ℝ α} {P : Set α} {x : α}
 
-/-- **Strict first-order exit.** Let `g` be nonnegative on the points of `P` near `x`, with
-`g x ≤ 0`. If the derivative of `g` along the flow at `x` is negative, the trajectory of `x` leaves
-`P` at once: its exit time from `P` is zero. -/
+/-- *Strict first-order exit.* Let {lean}`g` be nonnegative on the points of {lean}`P` near
+{lean}`x`, with {lean}`g x ≤ 0`. If the derivative of {lean}`g` along the flow at {lean}`x` is
+negative, the trajectory of {lean}`x` leaves {lean}`P` at once: its exit time from {lean}`P` is
+zero. -/
 theorem exitTime_eq_zero_of_hasDerivAt_neg {g : α → ℝ} {g' : ℝ}
     (hPg : ∀ᶠ y in 𝓝 x, y ∈ P → 0 ≤ g y) (hgx : g x ≤ 0)
     (hg : HasDerivAt (fun t ↦ g (ϕ t x)) g' 0) (hg' : g' < 0) : ϕ.exitTime P x = 0 := by
@@ -86,10 +93,11 @@ theorem exitTime_eq_zero_of_hasDerivAt_neg {g : α → ℝ} {g' : ℝ}
   rw [ϕ.map_zero_apply] at ht
   linarith [hPt hP]
 
-/-- **Strict second-order exit.** Let `g` be nonnegative on the points of `P` near `x`, with
-`g x ≤ 0`, and let `g'` be a derivative of `g` along the flow near `x`, with `g' x ≤ 0`. If `g'`
-has a negative derivative along the flow at `x`, the trajectory of `x` leaves `P` at once: its exit
-time from `P` is zero. -/
+/-- *Strict second-order exit.* Let {lean}`g` be nonnegative on the points of {lean}`P` near
+{lean}`x`, with {lean}`g x ≤ 0`, and let {lean}`g'` be a derivative of {lean}`g` along the flow near
+{lean}`x`, with {lean}`g' x ≤ 0`. If {lean}`g'` has a negative derivative along the flow at
+{lean}`x`, the trajectory of {lean}`x` leaves {lean}`P` at once: its exit time from {lean}`P` is
+zero. -/
 theorem exitTime_eq_zero_of_hasDerivAt_of_hasDerivAt_neg {g g' : α → ℝ} {g'' : ℝ}
     (hPg : ∀ᶠ y in 𝓝 x, y ∈ P → 0 ≤ g y) (hgx : g x ≤ 0)
     (hg : ∀ᶠ y in 𝓝 x, HasDerivAt (fun t ↦ g (ϕ t y)) (g' y) 0) (hg'x : g' x ≤ 0)
@@ -120,10 +128,11 @@ theorem exitTime_eq_zero_of_hasDerivAt_of_hasDerivAt_neg {g g' : α → ℝ} {g'
   rw [ϕ.map_zero_apply] at hlt
   linarith [hPt hP]
 
-/-- **Inflow.** Suppose that near `x` the set `P` is described by finitely many inequalities,
-`y ∈ P ↔ ∀ i, 0 ≤ g i y`, and that each `g i` is either nonnegative near `x`, or has a
-nonnegative derivative `g' i` along the flow at every point near `x`. Then the points of `P` near
-`x` stay in `P` during a common time interval `[0, δ]` with `δ > 0`. -/
+/-- *Inflow.* Suppose that near {lean}`x` the set {lean}`P` is described by finitely many
+inequalities, {lean}`fun y => y ∈ P ↔ ∀ i, 0 ≤ g i y`, and that each $`g_i` is either nonnegative
+near {lean}`x`, or has a nonnegative derivative $`g'_i` along the flow at every point near
+{lean}`x`. Then the points of {lean}`P` near {lean}`x` stay in {lean}`P` during a common time
+interval $`[0, \delta]` with $`\delta > 0`. -/
 theorem exists_pos_eventually_forall_apply_mem_of_hasDerivAt_nonneg {ι : Type*} [Finite ι]
     {g g' : ι → α → ℝ} (hP : ∀ᶠ y in 𝓝 x, y ∈ P ↔ ∀ i, 0 ≤ g i y)
     (hg : ∀ i, (∀ᶠ y in 𝓝 x, 0 ≤ g i y) ∨

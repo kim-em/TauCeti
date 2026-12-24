@@ -9,51 +9,58 @@ public import TauCeti.Dynamics.Billiard.Circle.Basic
 public import TauCeti.Dynamics.Billiard.SpherePolygon
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos
 import TauCeti.Data.ZMod.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inscribed perimeter maximizers and reflection-law checks on a circle
 
-This file studies explicit inscribed `N`-gons on the arclength-parametrized circle
-`Orientation.circleCurve` for `N = 2, 3, 4`, characterizing global maximizers of
-`TauCeti.inscribedPerimeter` and testing the equal-angle billiard reflection law on regular and
-non-regular examples.
+This file studies explicit inscribed $`N`-gons on the arclength-parametrized circle
+{name}`Orientation.circleCurve` for $`N = 2, 3, 4`, characterizing global maximizers of
+{name}`TauCeti.inscribedPerimeter` and testing the equal-angle billiard reflection law on regular
+and non-regular examples.
 
 ## Main definitions
 
-* `TauCeti.circleDiameter`: the diameter `2`-gon on a circle of radius `R`.
-* `TauCeti.circleDoubledDiameter`: the doubled-diameter `4`-gon traversing a diameter twice.
-* `TauCeti.circleInscribedSquare`: the regular inscribed square with quarter-circle step
-  `π R / 2`.
-* `TauCeti.circleEquilateralTriangle`: the positively oriented regular inscribed equilateral
-  triangle with step `2 π R / 3`.
-* `TauCeti.circleRightTriangle`: the inscribed triangle at central angles `0`, `π / 2`, `π`.
+* {forward}`TauCeti.circleDiameter`: the diameter $`2`-gon on a circle of radius $`R`.
+* {forward}`TauCeti.circleDoubledDiameter`: the doubled-diameter $`4`-gon traversing a diameter
+  twice.
+* {forward}`TauCeti.circleInscribedSquare`: the regular inscribed square with quarter-circle step
+  $`\pi R / 2`.
+* {forward}`TauCeti.circleEquilateralTriangle`: the positively oriented regular inscribed
+  equilateral triangle with step $`2 \pi R / 3`.
+* {forward}`TauCeti.circleRightTriangle`: the inscribed triangle at central angles $`0`, $`\pi / 2`,
+  $`\pi`.
 
 ## Main results
 
-* `Orientation.isMaxOn_inscribedPerimeter_circleCurve_zmod_two_iff`: the `N = 2` perimeter
-  maximizers on the circle are the diameters, of perimeter `4 R`.
-* `Orientation.isMaxOn_inscribedPerimeter_circleCurve_zmod_four_iff`,
-  `Orientation.circleCurve_add_two_of_isMaxOn_zmod_four`,
-  `Orientation.not_isMaxOn_circleInscribedSquare`: for `N = 4` the perimeter maximizers on the
-  circle are doubled diameters of perimeter `8 R` and period `2`, whereas the inscribed square has
-  strictly smaller perimeter `4 √2 R` despite corresponding to a period-`4` circular billiard orbit.
-* `Orientation.isMaxOn_inscribedPerimeter_circleCurve_zmod_three_iff`,
-  `Orientation.inner_incoming_circleEquilateralTriangle`,
-  `Orientation.inner_outgoing_circleEquilateralTriangle`: for `N = 3` the perimeter maximizers are
-  the equilateral triangles of perimeter `3 √3 R`, where both sides of the equal-angle reflection
-  law equal `1 / 2` at every vertex.
-* `Orientation.inner_incoming_circleRightTriangle_zero`,
-  `Orientation.inner_outgoing_circleRightTriangle_zero`,
-  `Orientation.incoming_ne_outgoing_circleRightTriangle_zero`,
-  `Orientation.not_isLocalExtr_circleRightTriangle`: the inscribed triangle at angles
-  `0, π / 2, π` has incoming and outgoing unit-chord inner products `0` and `1 / √2` at angle `0`,
-  fails the reflection law there, and is not a local extremum of `inscribedPerimeter`.
+* {forward}`Orientation.isMaxOn_inscribedPerimeter_circleCurve_zmod_two_iff`: the $`N = 2` perimeter
+  maximizers on the circle are the diameters, of perimeter $`4 R`.
+* {forward}`Orientation.isMaxOn_inscribedPerimeter_circleCurve_zmod_four_iff`,
+  {forward}`Orientation.circleCurve_add_two_of_isMaxOn_zmod_four`,
+  {forward}`Orientation.not_isMaxOn_circleInscribedSquare`: for $`N = 4` the perimeter maximizers on
+  the circle are doubled diameters of perimeter $`8 R` and period $`2`, whereas the inscribed square
+  has strictly smaller perimeter $`4 \sqrt{2} R` despite corresponding to a period-$`4` circular
+  billiard orbit.
+* {forward}`Orientation.isMaxOn_inscribedPerimeter_circleCurve_zmod_three_iff`,
+  {forward}`Orientation.inner_incoming_circleEquilateralTriangle`,
+  {forward}`Orientation.inner_outgoing_circleEquilateralTriangle`: for $`N = 3` the perimeter
+  maximizers are the equilateral triangles of perimeter $`3 \sqrt{3} R`, where both sides of the
+  equal-angle reflection law equal $`1 / 2` at every vertex.
+* {forward}`Orientation.inner_incoming_circleRightTriangle_zero`,
+  {forward}`Orientation.inner_outgoing_circleRightTriangle_zero`,
+  {forward}`Orientation.incoming_ne_outgoing_circleRightTriangle_zero`,
+  {forward}`Orientation.not_isLocalExtr_circleRightTriangle`: the inscribed triangle at angles
+  $`0, \pi / 2, \pi` has incoming and outgoing unit-chord inner products $`0` and $`1 / \sqrt{2}` at
+  angle $`0`, fails the reflection law there, and is not a local extremum of
+  {name}`TauCeti.inscribedPerimeter`.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2.
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 6.
 -/
 
@@ -68,15 +75,16 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- The diameter `2`-gon on a circle of radius `R` starting at arclength parameter `s₀`. -/
+/-- The diameter $`2`-gon on a circle of radius {lean}`R` starting at arclength parameter
+{lean}`s₀`. -/
 def circleDiameter (R s₀ : ℝ) : ZMod 2 → ℝ := ![s₀, s₀ + Real.pi * R]
 
 theorem circleDiameter_def (R s₀ : ℝ) :
     circleDiameter R s₀ = ![s₀, s₀ + Real.pi * R] :=
   (rfl)
 
-/-- The doubled-diameter `4`-gon on a circle of radius `R`, traversing the diameter from `s₀` to
-`s₀ + π R` twice. -/
+/-- The doubled-diameter $`4`-gon on a circle of radius {lean}`R`, traversing the diameter from
+{lean}`s₀` to $`s_0 + \pi R` twice. -/
 def circleDoubledDiameter (R s₀ : ℝ) : ZMod 4 → ℝ :=
   ![s₀, s₀ + Real.pi * R, s₀, s₀ + Real.pi * R]
 
@@ -84,8 +92,8 @@ theorem circleDoubledDiameter_def (R s₀ : ℝ) :
     circleDoubledDiameter R s₀ = ![s₀, s₀ + Real.pi * R, s₀, s₀ + Real.pi * R] :=
   (rfl)
 
-/-- The regular inscribed square on a circle of radius `R` starting at arclength parameter `s₀`,
-with quarter-circle step `π R / 2`. -/
+/-- The regular inscribed square on a circle of radius {lean}`R` starting at arclength parameter
+{lean}`s₀`, with quarter-circle step $`\pi R / 2`. -/
 def circleInscribedSquare (R s₀ : ℝ) (k : ZMod 4) : ℝ :=
   s₀ + (k.val : ℝ) * (Real.pi * R / 2)
 
@@ -94,8 +102,8 @@ theorem circleInscribedSquare_apply (R s₀ : ℝ) (k : ZMod 4) :
     circleInscribedSquare R s₀ k = s₀ + (k.val : ℝ) * (Real.pi * R / 2) :=
   (rfl)
 
-/-- The positively oriented inscribed equilateral triangle on a circle of radius `R` starting at
-arclength parameter `s₀`, with one-third-turn step `2 π R / 3`. -/
+/-- The positively oriented inscribed equilateral triangle on a circle of radius {lean}`R` starting
+at arclength parameter {lean}`s₀`, with one-third-turn step $`2 \pi R / 3`. -/
 def circleEquilateralTriangle (R s₀ : ℝ) (k : ZMod 3) : ℝ :=
   s₀ + (k.val : ℝ) * (2 * Real.pi * R / 3)
 
@@ -104,8 +112,8 @@ theorem circleEquilateralTriangle_apply (R s₀ : ℝ) (k : ZMod 3) :
     circleEquilateralTriangle R s₀ k = s₀ + (k.val : ℝ) * (2 * Real.pi * R / 3) :=
   (rfl)
 
-/-- The right-angled inscribed triangle on a circle of radius `R` with vertices at central angles
-`0`, `π / 2`, and `π` (arclength parameters `0`, `π R / 2`, `π R`). -/
+/-- The right-angled inscribed triangle on a circle of radius {lean}`R` with vertices at central
+angles $`0`, $`\pi / 2`, and $`\pi` (arclength parameters $`0`, $`\pi R / 2`, $`\pi R`). -/
 def circleRightTriangle (R : ℝ) : ZMod 3 → ℝ :=
   ![0, Real.pi * R / 2, Real.pi * R]
 
@@ -115,7 +123,7 @@ theorem circleRightTriangle_def (R : ℝ) :
 
 end TauCeti
 
-/-! ### Perimeter maximizers and reflection-law checks on the circle (`N = 2, 3, 4`) -/
+/-! ### Perimeter maximizers and reflection-law checks on the circle ($`N = 2, 3, 4`) -/
 
 namespace Orientation
 
@@ -125,7 +133,7 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 2)]
 
-/-! #### `N = 2`: diameters -/
+/-! #### $`N = 2`: diameters -/
 
 private theorem inscribedPerimeter_circleDiameter_eq (o : Orientation ℝ E (Fin 2)) (c e : E)
     (R s₀ : ℝ) :
@@ -134,15 +142,16 @@ private theorem inscribedPerimeter_circleDiameter_eq (o : Orientation ℝ E (Fin
     (fun k ↦ o.circleCurve_mem_sphere_norm_smul c e R _)).2 ?_
   simpa [circleDiameter] using o.circleCurve_add_pi_mul_sub_center c e R s₀
 
-/-- A diameter `2`-gon on `o.circleCurve c e R` (`R ≥ 0`) has inscribed perimeter `4 R`. -/
+/-- A diameter $`2`-gon on {lean}`o.circleCurve c e R` ($`R \ge 0`) has inscribed perimeter $`4 R`.
+-/
 @[simp]
 theorem inscribedPerimeter_circleDiameter (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 ≤ R) (s₀ : ℝ) :
     inscribedPerimeter (o.circleCurve c e R) (circleDiameter R s₀) = 4 * R := by
   rw [o.inscribedPerimeter_circleDiameter_eq, norm_smul, he, mul_one, Real.norm_of_nonneg hR]
 
-/-- A `2`-gon maximizes the inscribed perimeter on `o.circleCurve c e R` if and only if its two
-vertices are antipodal across `c` (a diameter). -/
+/-- A $`2`-gon maximizes the inscribed perimeter on {lean}`o.circleCurve c e R` if and only if its
+two vertices are antipodal across {lean}`c` (a diameter). -/
 theorem isMaxOn_inscribedPerimeter_circleCurve_zmod_two_iff (o : Orientation ℝ E (Fin 2)) (c e : E)
     (R : ℝ) (s : ZMod 2 → ℝ) :
     IsMaxOn (inscribedPerimeter (o.circleCurve c e R)) univ s ↔
@@ -162,7 +171,7 @@ theorem isMaxOn_inscribedPerimeter_circleCurve_zmod_two_iff (o : Orientation ℝ
     exact inscribedPerimeter_zmod_two_le_of_mem_sphere
       fun k ↦ o.circleCurve_mem_sphere_norm_smul c e R _
 
-/-! #### `N = 4`: the doubled diameter maximizes perimeter, not the inscribed square -/
+/-! #### $`N = 4`: the doubled diameter maximizes perimeter, not the inscribed square -/
 
 private theorem inscribedPerimeter_circleDoubledDiameter_eq (o : Orientation ℝ E (Fin 2)) (c e : E)
     (R s₀ : ℝ) :
@@ -191,7 +200,7 @@ private theorem inscribedPerimeter_circleDoubledDiameter_eq (o : Orientation ℝ
   · exact h2
   · exact h3
 
-/-- For `‖e‖ = 1` and `R ≥ 0`, the doubled diameter has inscribed perimeter `8 R`. -/
+/-- For $`\|e\| = 1` and $`R \ge 0`, the doubled diameter has inscribed perimeter $`8 R`. -/
 @[simp]
 theorem inscribedPerimeter_circleDoubledDiameter (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 ≤ R) (s₀ : ℝ) :
@@ -199,9 +208,9 @@ theorem inscribedPerimeter_circleDoubledDiameter (o : Orientation ℝ E (Fin 2))
   rw [o.inscribedPerimeter_circleDoubledDiameter_eq, norm_smul, he, mul_one,
     Real.norm_of_nonneg hR]
 
-/-- **For `N = 4`, perimeter maximizers on the circle are doubled diameters.** A `4`-gon maximizes
-`inscribedPerimeter` on `o.circleCurve c e R` if and only if consecutive vertices are antipodal
-across `c`. -/
+/-- *For $`N = 4`, perimeter maximizers on the circle are doubled diameters.* A $`4`-gon maximizes
+{name}`inscribedPerimeter` on {lean}`o.circleCurve c e R` if and only if consecutive vertices are
+antipodal across {lean}`c`. -/
 theorem isMaxOn_inscribedPerimeter_circleCurve_zmod_four_iff (o : Orientation ℝ E (Fin 2))
     (c e : E) (R : ℝ) (s : ZMod 4 → ℝ) :
     IsMaxOn (inscribedPerimeter (o.circleCurve c e R)) univ s ↔
@@ -221,8 +230,8 @@ theorem isMaxOn_inscribedPerimeter_circleCurve_zmod_four_iff (o : Orientation �
     exact inscribedPerimeter_zmod_four_le_of_mem_sphere
       fun k ↦ o.circleCurve_mem_sphere_norm_smul c e R _
 
-/-- Every `N = 4` perimeter maximizer on `o.circleCurve c e R` repeats its vertices with period
-`2`: `χ(s_(k+2)) = χ(s_k)`. -/
+/-- Every $`N = 4` perimeter maximizer on {lean}`o.circleCurve c e R` repeats its vertices with
+period $`2`: $`\chi(s_{k+2}) = \chi(s_k)`. -/
 theorem circleCurve_add_two_of_isMaxOn_zmod_four (o : Orientation ℝ E (Fin 2)) (c e : E)
     (R : ℝ) {s : ZMod 4 → ℝ}
     (hs : IsMaxOn (inscribedPerimeter (o.circleCurve c e R)) univ s) (k : ZMod 4) :
@@ -243,8 +252,8 @@ private theorem circleCurve_circleInscribedSquare_succ (o : Orientation ℝ E (F
   simpa only [circleInscribedSquare_apply, hstep] using
     (o.periodic_circleCurve c e R).apply_add_val_add_one_mul_div s₀ k
 
-/-- For `‖e‖ = 1` and `R ≥ 0`, each side of `circleInscribedSquare R s₀` has length `√2 R`, so the
-inscribed square has perimeter `4 √2 R`. -/
+/-- For $`\|e\| = 1` and $`R \ge 0`, each side of {lean}`circleInscribedSquare R s₀` has length
+$`\sqrt{2} R`, so the inscribed square has perimeter $`4 \sqrt{2} R`. -/
 @[simp]
 theorem inscribedPerimeter_circleInscribedSquare (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 ≤ R) (s₀ : ℝ) :
@@ -280,9 +289,9 @@ theorem inscribedPerimeter_circleInscribedSquare (o : Orientation ℝ E (Fin 2))
     push_cast
     ring
 
-/-- **The inscribed square does not maximize perimeter for `N = 4`.** Whenever `e ≠ 0` and `R ≠ 0`,
-consecutive vertices of `circleInscribedSquare R s₀` differ by a quarter turn rather than being
-antipodal. -/
+/-- *The inscribed square does not maximize perimeter for $`N = 4`.* Whenever $`e \ne 0` and
+$`R \ne 0`, consecutive vertices of {lean}`circleInscribedSquare R s₀` differ by a quarter turn
+rather than being antipodal. -/
 theorem not_isMaxOn_circleInscribedSquare (o : Orientation ℝ E (Fin 2)) (c : E) {e : E} {R : ℝ}
     (he : e ≠ 0) (hR : R ≠ 0) (s₀ : ℝ) :
     ¬ IsMaxOn (inscribedPerimeter (o.circleCurve c e R)) univ (circleInscribedSquare R s₀) := by
@@ -305,7 +314,7 @@ theorem not_isMaxOn_circleInscribedSquare (o : Orientation ℝ E (Fin 2)) (c : E
     neg_eq_zero, sq_eq_zero_iff, norm_eq_zero] at hin
   exact he hin
 
-/-! #### `N = 3`: the equilateral triangle versus the `0, π / 2, π` inscribed triangle -/
+/-! #### $`N = 3`: the equilateral triangle versus the $`0, \pi / 2, \pi` inscribed triangle -/
 
 private theorem circleCurve_circleEquilateralTriangle_succ (o : Orientation ℝ E (Fin 2)) (c e : E)
     (R s₀ : ℝ) (k : ZMod 3) :
@@ -319,8 +328,9 @@ private theorem circleCurve_circleEquilateralTriangle_pred (o : Orientation ℝ 
       o.circleCurve c e R (circleEquilateralTriangle R s₀ k - 2 * Real.pi * R / 3) := by
   simpa using (o.periodic_circleCurve c e R).apply_add_val_sub_one_mul_div s₀ k
 
-/-- Stepping by `2 π R / 3` along `o.circleCurve c e R` (`R > 0`) traces the chord of `nextParam`
-at tangential component `v = 1 / 2`, of length `√3 R` and direction `outgoingDir t (1 / 2)`. -/
+/-- Stepping by $`2 \pi R / 3` along {lean}`o.circleCurve c e R` ($`R > 0`) traces the chord of
+{name}`TauCeti.StrictConvexBilliardTable.nextParam` at tangential component $`v = 1 / 2`, of length
+$`\sqrt{3} R` and direction $`\operatorname{outgoingDir}(t, 1 / 2)`. -/
 private theorem circleCurve_step_third_eq (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 < R) (t : ℝ) :
     o.circleCurve c e R (t + 2 * Real.pi * R / 3) - o.circleCurve c e R t =
@@ -342,7 +352,7 @@ private theorem circleCurve_step_third_eq (o : Orientation ℝ E (Fin 2)) (c e :
   have hsub := (o.circleBilliardTable c e R he hR).sub_eq_norm_smul_outgoingDir (s := t) hv
   simpa only [coe_circleBilliardTable, ← hparam, hlen] using hsub
 
-/-- Every side of `circleEquilateralTriangle R s₀` (`R ≥ 0`) has length `√3 R`. -/
+/-- Every side of {lean}`circleEquilateralTriangle R s₀` ($`R \ge 0`) has length $`\sqrt{3} R`. -/
 theorem norm_sub_circleEquilateralTriangle (o : Orientation ℝ E (Fin 2)) (c e : E) {R : ℝ}
     (he : ‖e‖ = 1) (hR : 0 ≤ R) (s₀ : ℝ) (k : ZMod 3) :
     ‖o.circleCurve c e R (circleEquilateralTriangle R s₀ (k + 1)) -
@@ -353,7 +363,7 @@ theorem norm_sub_circleEquilateralTriangle (o : Orientation ℝ E (Fin 2)) (c e 
       norm_smul, (o.circleBilliardTable c e R he hRpos).norm_outgoingDir (by norm_num),
       mul_one, Real.norm_of_nonneg (by positivity)]
 
-/-- `circleEquilateralTriangle R s₀` (`R ≥ 0`) has inscribed perimeter `3 √3 R`. -/
+/-- {lean}`circleEquilateralTriangle R s₀` ($`R \ge 0`) has inscribed perimeter $`3 \sqrt{3} R`. -/
 @[simp]
 theorem inscribedPerimeter_circleEquilateralTriangle (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 ≤ R) (s₀ : ℝ) :
@@ -362,9 +372,9 @@ theorem inscribedPerimeter_circleEquilateralTriangle (o : Orientation ℝ E (Fin
     fun _ ↦ o.circleCurve_mem_sphere c e he hR _).2
     (o.norm_sub_circleEquilateralTriangle c e he hR s₀)
 
-/-- **For `N = 3`, perimeter maximizers on the circle are equilateral triangles.** A `3`-gon
-maximizes `inscribedPerimeter` on `o.circleCurve c e R` (`R ≥ 0`) if and only if every side has
-length `√3 R`. -/
+/-- *For $`N = 3`, perimeter maximizers on the circle are equilateral triangles.* A $`3`-gon
+maximizes {name}`inscribedPerimeter` on {lean}`o.circleCurve c e R` ($`R \ge 0`) if and only if
+every side has length $`\sqrt{3} R`. -/
 theorem isMaxOn_inscribedPerimeter_circleCurve_zmod_three_iff (o : Orientation ℝ E (Fin 2))
     (c e : E) {R : ℝ} (he : ‖e‖ = 1) (hR : 0 ≤ R) (s : ZMod 3 → ℝ) :
     IsMaxOn (inscribedPerimeter (o.circleCurve c e R)) univ s ↔
@@ -384,9 +394,9 @@ theorem isMaxOn_inscribedPerimeter_circleCurve_zmod_three_iff (o : Orientation �
     exact inscribedPerimeter_zmod_three_le_of_mem_sphere
       fun k ↦ o.circleCurve_mem_sphere c e he hR _
 
-/-- **Outgoing side of the reflection law on the equilateral triangle.** At every vertex `k` of
-`circleEquilateralTriangle R s₀` (`R > 0`), the unit outgoing chord has inner product `1 / 2` with
-the unit tangent `χ'(s_k)`. -/
+/-- *Outgoing side of the reflection law on the equilateral triangle.* At every vertex {lean}`k` of
+{lean}`circleEquilateralTriangle R s₀` ($`R > 0`), the unit outgoing chord has inner product
+$`1 / 2` with the unit tangent $`\chi'(s_k)`. -/
 theorem inner_outgoing_circleEquilateralTriangle (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 < R) (s₀ : ℝ) (k : ZMod 3) :
     ⟪‖o.circleCurve c e R (circleEquilateralTriangle R s₀ (k + 1)) -
@@ -400,9 +410,9 @@ theorem inner_outgoing_circleEquilateralTriangle (o : Orientation ℝ E (Fin 2))
     inv_smul_smul₀ hpos, real_inner_comm, ← o.coe_circleBilliardTable c e R he hR]
   exact (o.circleBilliardTable c e R he hR).inner_deriv_outgoingDir _ (1 / 2)
 
-/-- **Incoming side of the reflection law on the equilateral triangle.** At every vertex `k` of
-`circleEquilateralTriangle R s₀` (`R > 0`), the unit incoming chord also has inner product `1 / 2`
-with the unit tangent `χ'(s_k)`. -/
+/-- *Incoming side of the reflection law on the equilateral triangle.* At every vertex {lean}`k` of
+{lean}`circleEquilateralTriangle R s₀` ($`R > 0`), the unit incoming chord also has inner product
+$`1 / 2` with the unit tangent $`\chi'(s_k)`. -/
 theorem inner_incoming_circleEquilateralTriangle (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 < R) (s₀ : ℝ) (k : ZMod 3) :
     ⟪‖o.circleCurve c e R (circleEquilateralTriangle R s₀ k) -
@@ -438,7 +448,7 @@ private theorem circleCurve_circleRightTriangle_one_sub_zero (o : Orientation �
   rw [hs1, hs0, o.circleCurve_pi_mul_div_two, o.circleCurve_zero]
   module
 
-/-- Consecutive vertices of `circleRightTriangle R` (`e ≠ 0`, `R ≠ 0`) are distinct. -/
+/-- Consecutive vertices of {lean}`circleRightTriangle R` ($`e \ne 0`, $`R \ne 0`) are distinct. -/
 theorem apply_add_one_ne_circleRightTriangle (o : Orientation ℝ E (Fin 2)) (c : E) {e : E} {R : ℝ}
     (he : e ≠ 0) (hR : R ≠ 0) (k : ZMod 3) :
     o.circleCurve c e R (circleRightTriangle R (k + 1)) ≠
@@ -482,9 +492,9 @@ theorem apply_add_one_ne_circleRightTriangle (o : Orientation ℝ E (Fin 2)) (c 
   · exact hk1
   · exact hk2
 
-/-- **Incoming inner product at angle `0` of the `0, π / 2, π` triangle.** At vertex `0` of
-`circleRightTriangle R`, the incoming unit chord from angle `π` to angle `0` has inner product `0`
-with the tangent `χ'(0)`. -/
+/-- *Incoming inner product at angle $`0` of the $`0, \pi / 2, \pi` triangle.* At vertex $`0` of
+{lean}`circleRightTriangle R`, the incoming unit chord from angle $`\pi` to angle $`0` has inner
+product $`0` with the tangent $`\chi'(0)`. -/
 theorem inner_incoming_circleRightTriangle_zero (o : Orientation ℝ E (Fin 2)) (c e : E) (R : ℝ) :
     ⟪‖o.circleCurve c e R (circleRightTriangle R 0) -
           o.circleCurve c e R (circleRightTriangle R (0 - 1))‖⁻¹ •
@@ -501,9 +511,9 @@ theorem inner_incoming_circleRightTriangle_zero (o : Orientation ℝ E (Fin 2)) 
     rw [hs0, hs2, hdiff, o.deriv_circleCurve_zero c e hR, smul_smul, real_inner_smul_left,
       o.inner_rightAngleRotation_right, o.areaForm_apply_self, neg_zero, mul_zero]
 
-/-- **Outgoing inner product at angle `0` of the `0, π / 2, π` triangle.** At vertex `0` of
-`circleRightTriangle R` (`R > 0`), the outgoing unit chord from angle `0` to angle `π / 2` has
-inner product `1 / √2` with the unit tangent `χ'(0)`. -/
+/-- *Outgoing inner product at angle $`0` of the $`0, \pi / 2, \pi` triangle.* At vertex $`0` of
+{lean}`circleRightTriangle R` ($`R > 0`), the outgoing unit chord from angle $`0` to angle
+$`\pi / 2` has inner product $`1 / \sqrt{2}` with the unit tangent $`\chi'(0)`. -/
 theorem inner_outgoing_circleRightTriangle_zero (o : Orientation ℝ E (Fin 2)) (c e : E)
     {R : ℝ} (he : ‖e‖ = 1) (hR : 0 < R) :
     ⟪‖o.circleCurve c e R (circleRightTriangle R (0 + 1)) -
@@ -527,8 +537,9 @@ theorem inner_outgoing_circleRightTriangle_zero (o : Orientation ℝ E (Fin 2)) 
     o.areaForm_apply_self]
   ring
 
-/-- **Failure of the reflection law at angle `0` for the `0, π / 2, π` triangle.** Whenever `e ≠ 0`
-and `R ≠ 0`, the incoming and outgoing unit-chord inner products at vertex `0` differ. -/
+/-- *Failure of the reflection law at angle $`0` for the $`0, \pi / 2, \pi` triangle.* Whenever
+$`e \ne 0` and $`R \ne 0`, the incoming and outgoing unit-chord inner products at vertex $`0`
+differ. -/
 theorem incoming_ne_outgoing_circleRightTriangle_zero (o : Orientation ℝ E (Fin 2)) (c : E) {e : E}
     {R : ℝ} (he : e ≠ 0) (hR : R ≠ 0) :
     ⟪‖o.circleCurve c e R (circleRightTriangle R 0) -
@@ -554,8 +565,8 @@ theorem incoming_ne_outgoing_circleRightTriangle_zero (o : Orientation ℝ E (Fi
   exact (mul_ne_zero (mul_ne_zero (inv_ne_zero (norm_ne_zero_iff.2 hne)) hR)
     (pow_ne_zero 2 (norm_ne_zero_iff.2 he))).symm
 
-/-- The `0, π / 2, π` inscribed triangle is not a local extremum of `inscribedPerimeter` on
-`o.circleCurve c e R` (`e ≠ 0`, `R ≠ 0`). -/
+/-- The $`0, \pi / 2, \pi` inscribed triangle is not a local extremum of {name}`inscribedPerimeter`
+on {lean}`o.circleCurve c e R` ($`e \ne 0`, $`R \ne 0`). -/
 theorem not_isLocalExtr_circleRightTriangle (o : Orientation ℝ E (Fin 2)) (c : E) {e : E} {R : ℝ}
     (he : e ≠ 0) (hR : R ≠ 0) :
     ¬ IsLocalExtr (inscribedPerimeter (o.circleCurve c e R)) (circleRightTriangle R) := by

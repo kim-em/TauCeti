@@ -16,49 +16,56 @@ import TauCeti.Analysis.ODE.VariationalEquation
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 import TauCeti.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows of time-dependent vector fields on a closed interval
 
-`IsFlowOn v φ a b` records that `φ` starts at the identity at time `a` and each trajectory solves
-the ODE for `v` on `[a, b]`. A flow restricts to shorter intervals
-(`TauCeti.IsFlowOn.mono`), and it stays a flow when the map or the field is replaced by one
-agreeing with it on `[a, b]` (`TauCeti.IsFlowOn.congr`, `TauCeti.IsFlowOn.congr_field`). A uniform
-Lipschitz bound on `v` in space gives uniqueness and exponential distance bounds in both time
-directions. These bounds give joint continuity on
-the interval and control the distortion of each time map and its inverse. When the field is
-also continuous in time, the speed of each trajectory grows at most affinely in its starting
-point.
+$`\operatorname{IsFlowOn}(v, \varphi, a, b)` records that $`\varphi` starts at the identity at time
+$`a` and each trajectory solves the ODE for $`v` on $`[a, b]`. A flow restricts to shorter intervals
+({forward}`TauCeti.IsFlowOn.mono`), and it stays a flow when the map or the field is replaced by one
+agreeing with it on $`[a, b]` ({forward}`TauCeti.IsFlowOn.congr`,
+{forward}`TauCeti.IsFlowOn.congr_field`). A uniform Lipschitz bound on $`v` in space gives
+uniqueness and exponential distance bounds in both time directions. These bounds give joint
+continuity on the interval and control the distortion of each time map and its inverse. When the
+field is also continuous in time, the speed of each trajectory grows at most affinely in its
+starting point.
 
-The flows of two fields drift apart at a rate controlled by their difference: if `w` is
-continuous in time and `K`-Lipschitz in space, and `s ↦ u s (φ s x)` is continuous on `[a, b]`
-(for instance when `u` is jointly continuous), the distance between the flows of `u` and `w`
-at time `t` is at most `∫ s in a..t, exp (K (t - s)) ‖u s (φ s x) - w s (φ s x)‖`, the difference
-of the fields being measured along the trajectory of the flow `φ` of `u`
-(`TauCeti.IsFlowOn.dist_le_integral`). This is the pathwise sampling error of replacing an exact
-field by an approximate one. Without a Lipschitz condition on either field, the distance is still
-at most the integral of the difference of the two velocities, each taken along its own
-trajectory (`TauCeti.IsFlowOn.dist_le_integral_norm_sub`). Averaging this pathwise bound against
-a weight `|f|` bounds the mean distance `∫ |f x| ‖φ t x - ψ t x‖ dμ` of the two flows by the time
-integral of the weighted mean difference of the velocities
-(`TauCeti.IsFlowOn.ofReal_integral_norm_mul_dist_le`). For fields bounded by `V`, each trajectory
-moves by at most `V (t - a)` (`TauCeti.IsFlowOn.norm_sub_le_mul`), and by at most `V |t - s|`
-between times `s` and `t` (`TauCeti.IsFlowOn.dist_le_mul_abs_sub`), so this mean distance is finite
-(`TauCeti.IsFlowOn.integrable_norm_mul_dist`) and continuous in time
-(`TauCeti.IsFlowOn.continuousOn_integral_norm_mul_dist`). For `1 ≤ p < ∞`, the extended `Lᵖ`
-distance at time `b`, measured over the shared initial point, is bounded by the exponentially
-weighted integral of the field error along the first flow
-(`TauCeti.IsFlowOn.eLpNorm_dist_le_lintegral`).
+The flows of two fields drift apart at a rate controlled by their difference: if $`w` is continuous
+in time and $`K`-Lipschitz in space, and $`s \mapsto u(s, \varphi(s, x))` is continuous on $`[a, b]`
+(for instance when $`u` is jointly continuous), the distance between the flows of $`u` and $`w` at
+time $`t` is at most $`\int_a^t \exp(K(t - s)) \|u(s, \varphi(s, x)) - w(s, \varphi(s, x))\| \, ds`,
+the difference of the fields being measured along the trajectory of the flow $`\varphi` of $`u`
+({forward}`TauCeti.IsFlowOn.dist_le_integral`). This is the pathwise sampling error of replacing an
+exact field by an approximate one. Without a Lipschitz condition on either field, the distance is
+still at most the integral of the difference of the two velocities, each taken along its own
+trajectory ({forward}`TauCeti.IsFlowOn.dist_le_integral_norm_sub`). Averaging this pathwise bound
+against a weight $`|f|` bounds the mean distance
+$`\int |f(x)| \|\varphi(t, x) - \psi(t, x)\| \, d\mu` of the two flows by the time integral of the
+weighted mean difference of the velocities
+({forward}`TauCeti.IsFlowOn.ofReal_integral_norm_mul_dist_le`). For fields bounded by $`V`, each
+trajectory moves by at most $`V(t - a)` ({forward}`TauCeti.IsFlowOn.norm_sub_le_mul`), and by at
+most $`V |t - s|` between times $`s` and $`t` ({forward}`TauCeti.IsFlowOn.dist_le_mul_abs_sub`), so
+this mean distance is finite ({forward}`TauCeti.IsFlowOn.integrable_norm_mul_dist`) and continuous
+in time ({forward}`TauCeti.IsFlowOn.continuousOn_integral_norm_mul_dist`). For $`1 \le p < \infty`,
+the extended $`L^p` distance at time $`b`, measured over the shared initial point, is bounded by the
+exponentially weighted integral of the field error along the first flow
+({forward}`TauCeti.IsFlowOn.eLpNorm_dist_le_lintegral`).
 
-On a Banach space, a field continuous in time and uniformly Lipschitz in space on `[a, b]`
+On a Banach space, a field continuous in time and uniformly Lipschitz in space on $`[a, b]`
 admits a jointly continuous flow with bijective time maps. The existence proof extends the
-field constantly in time at each endpoint and applies `ODE.nonautonomousSolution`. The flow
+field constantly in time at each endpoint and applies {name}`ODE.nonautonomousSolution`. The flow
 itself can then be extended constantly past the endpoints.
 
 If the field is also differentiable in space, with a derivative jointly continuous on
-`[a, b] × E`, then each time map is differentiable (`IsFlowOn.differentiable`), its derivative is
-jointly continuous (`IsFlowOn.continuousOn_fderiv`) and solves the variational equation
-(`IsFlowOn.hasDerivWithinAt_fderiv`).
+$`[a, b] \times E`, then each time map is differentiable
+({forward (full := TauCeti.IsFlowOn.differentiable)}`IsFlowOn.differentiable`), its derivative is
+jointly continuous
+({forward (full := TauCeti.IsFlowOn.continuousOn_fderiv)}`IsFlowOn.continuousOn_fderiv`) and solves
+the variational equation
+({forward (full := TauCeti.IsFlowOn.hasDerivWithinAt_fderiv)}`IsFlowOn.hasDerivWithinAt_fderiv`).
 -/
 
 public section
@@ -70,8 +77,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A flow on `[a, b]` starts at the identity at time `a` and follows `v` on `[a, b]`.
-Its values away from `[a, b]` are unrestricted except for the initial condition at `a`. -/
+/-- A flow on $`[a, b]` starts at the identity at time {lean}`a` and follows {lean}`v` on $`[a, b]`.
+Its values away from $`[a, b]` are unrestricted except for the initial condition at {lean}`a`. -/
 structure IsFlowOn (v φ : ℝ → E → E) (a b : ℝ) : Prop where
   /-- The initial map is the identity. -/
   initial (x : E) : φ a x = x
@@ -82,11 +89,11 @@ variable {v φ ψ : ℝ → E → E} {a b : ℝ} {K : ℝ≥0}
 
 namespace IsFlowOn
 
-/-- A flow on `[a, b]` is a flow on `[a, b']` for every `b' ≤ b`. -/
+/-- A flow on $`[a, b]` is a flow on $`[a, b']` for every $`b' \le b`. -/
 theorem mono {b' : ℝ} (hφ : IsFlowOn v φ a b) (hb : b' ≤ b) : IsFlowOn v φ a b' :=
   ⟨hφ.initial, fun x ↦ (hφ.isIntegralCurveOn x).mono (Icc_subset_Icc_right hb)⟩
 
-/-- A map that starts at the identity and agrees with a flow on `[a, b]` is a flow on `[a, b]`. -/
+/-- A map that starts at the identity and agrees with a flow on $`[a, b]` is a flow on $`[a, b]`. -/
 theorem congr (hφ : IsFlowOn v φ a b) (hψ : ∀ x, ψ a x = x) (h : EqOn ψ φ (Icc a b)) :
     IsFlowOn v ψ a b where
   initial := hψ
@@ -94,7 +101,8 @@ theorem congr (hφ : IsFlowOn v φ a b) (hψ : ∀ x, ψ a x = x) (h : EqOn ψ �
     ((hφ.isIntegralCurveOn x t ht).congr_of_mem (fun _ hs ↦ congrFun (h hs) x) ht).congr_deriv
       (congrArg (v t) (congrFun (h ht) x).symm)
 
-/-- A flow of `v` on `[a, b]` is a flow of every field that agrees with `v` on `[a, b]`. -/
+/-- A flow of {lean}`v` on $`[a, b]` is a flow of every field that agrees with {lean}`v` on
+$`[a, b]`. -/
 theorem congr_field {w : ℝ → E → E} (hφ : IsFlowOn v φ a b) (h : ∀ s ∈ Icc a b, w s = v s) :
     IsFlowOn w φ a b where
   initial := hφ.initial
@@ -112,7 +120,8 @@ theorem eqOn (hφ : IsFlowOn v φ a b) (hψ : IsFlowOn v ψ a b)
     (left_mem_Icc.mpr (ht.1.trans ht.2)) ht
   simpa only [hφ.initial, hψ.initial, dist_self, zero_mul, dist_le_zero] using h
 
-/-- The spatial Lipschitz constant of the time map at `t` is at most `exp (K * (t - a))`. -/
+/-- The spatial Lipschitz constant of the time map at {lean}`t` is at most
+$`\exp (K \cdot (t - a))`. -/
 theorem lipschitzWith (hφ : IsFlowOn v φ a b) (hLip : ∀ s ∈ Icc a b, LipschitzWith K (v s))
     {t : ℝ} (ht : t ∈ Icc a b) :
     LipschitzWith (Real.exp (K * (t - a))).toNNReal (φ t) := by
@@ -122,7 +131,7 @@ theorem lipschitzWith (hφ : IsFlowOn v φ a b) (hLip : ∀ s ∈ Icc a b, Lipsc
   simpa only [hφ.initial, abs_of_nonneg (sub_nonneg.mpr ht.1), mul_comm (dist x y),
     Real.coe_toNNReal _ (Real.exp_nonneg _)] using h
 
-/-- On the whole interval, every time map is `exp (K * (b - a))`-Lipschitz. -/
+/-- On the whole interval, every time map is $`\exp (K \cdot (b - a))`-Lipschitz. -/
 theorem lipschitzWith_uniform (hφ : IsFlowOn v φ a b)
     (hLip : ∀ s ∈ Icc a b, LipschitzWith K (v s)) {t : ℝ} (ht : t ∈ Icc a b) :
     LipschitzWith (Real.exp (K * (b - a))).toNNReal (φ t) := by
@@ -130,8 +139,8 @@ theorem lipschitzWith_uniform (hφ : IsFlowOn v φ a b)
   gcongr
   exact ht.2
 
-/-- Along a flow of a field continuous in time and uniformly Lipschitz in space on `[a, b]`,
-the speed of the trajectory starting at `x` grows at most affinely in `‖x‖`. -/
+/-- Along a flow of a field continuous in time and uniformly Lipschitz in space on $`[a, b]`,
+the speed of the trajectory starting at $`x` grows at most affinely in $`\|x\|`. -/
 theorem exists_nnNorm_le_add_mul (hφ : IsFlowOn v φ a b)
     (hcont : ∀ x, ContinuousOn (v · x) (Icc a b)) (hLip : ∀ s ∈ Icc a b, LipschitzWith K (v s)) :
     ∃ A B : ℝ≥0, ∀ t ∈ Icc a b, ∀ x, ‖v t (φ t x)‖₊ ≤ A + B * ‖x‖₊ := by
@@ -160,7 +169,7 @@ theorem exists_nnNorm_le_add_mul (hφ : IsFlowOn v φ a b)
       · exact hφx.trans (add_le_add ((hM₂ t ht).trans (Real.le_coe_toNNReal M₂)) le_rfl)
     _ = M₁.toNNReal + K * M₂.toNNReal + K * Real.exp (K * (b - a)) * ‖x‖ := by ring
 
-/-- The reverse spatial distance bound has the same factor `exp (K * (t - a))`.
+/-- The reverse spatial distance bound has the same factor $`\exp (K \cdot (t - a))`.
 In particular, every time map is injective, including on incomplete spaces. -/
 theorem antilipschitzWith (hφ : IsFlowOn v φ a b) (hLip : ∀ s ∈ Icc a b, LipschitzWith K (v s))
     {t : ℝ} (ht : t ∈ Icc a b) : AntilipschitzWith (Real.exp (K * (t - a))).toNNReal (φ t) := by
@@ -170,7 +179,7 @@ theorem antilipschitzWith (hφ : IsFlowOn v φ a b) (hLip : ∀ s ∈ Icc a b, L
   simpa only [hφ.initial, abs_sub_comm a t, abs_of_nonneg (sub_nonneg.mpr ht.1),
     mul_comm (dist (φ t x) (φ t y)), Real.coe_toNNReal _ (Real.exp_nonneg _)] using h
 
-/-- A flow of a uniformly spatially Lipschitz field is jointly continuous on `[a, b] × E`. -/
+/-- A flow of a uniformly spatially Lipschitz field is jointly continuous on $`[a, b] \times E`. -/
 theorem continuousOn (hφ : IsFlowOn v φ a b) (hLip : ∀ s ∈ Icc a b, LipschitzWith K (v s)) :
     ContinuousOn (uncurry φ) (Icc a b ×ˢ univ) := by
   refine continuousOn_prod_of_continuousOn_lipschitzOnWith' (uncurry φ)
@@ -178,11 +187,12 @@ theorem continuousOn (hφ : IsFlowOn v φ a b) (hLip : ∀ s ∈ Icc a b, Lipsch
     fun x _ ↦ (hφ.isIntegralCurveOn x).continuousOn
   exact (hφ.lipschitzWith_uniform hLip ht).lipschitzOnWith
 
-/-- **Comparison of two flows.** Let `φ` be a flow of `u` and `ψ` a flow of `w` on `[a, b]`,
-with `w` continuous in time and `K`-Lipschitz in space. If `s ↦ u s (φ s x)` is continuous on
-`[a, b]`, for instance when `u` is jointly continuous on `[a, b] × E`, then for `t ∈ [a, b]` the
-distance `dist (φ t x) (ψ t x)` is at most the difference `u - w` along the trajectory `φ · x`,
-integrated against the weight `exp (K (t - s))`. No Lipschitz condition is placed on `u`. -/
+/-- *Comparison of two flows.* Let {lean}`φ` be a flow of {lean}`u` and {lean}`ψ` a flow of
+{lean}`w` on $`[a, b]`, with {lean}`w` continuous in time and {lean}`K`-Lipschitz in space. If
+$`s \mapsto u(s, \varphi(s, x))` is continuous on $`[a, b]`, for instance when {lean}`u` is jointly
+continuous on $`[a, b] \times E`, then for $`t \in [a, b]` the distance {lean}`dist (φ t x) (ψ t x)`
+is at most the difference $`u - w` along the trajectory $`\varphi \cdot x`, integrated against the
+weight $`\exp(K(t - s))`. No Lipschitz condition is placed on {lean}`u`. -/
 theorem dist_le_integral {u w : ℝ → E → E} (hφ : IsFlowOn u φ a b) (hψ : IsFlowOn w ψ a b)
     (hwc : ∀ y, ContinuousOn (w · y) (Icc a b)) (hLip : ∀ s ∈ Icc a b, LipschitzWith K (w s))
     {x : E} (hu : ContinuousOn (fun s ↦ u s (φ s x)) (Icc a b)) {t : ℝ} (ht : t ∈ Icc a b) :
@@ -199,10 +209,10 @@ theorem dist_le_integral {u w : ℝ → E → E} (hφ : IsFlowOn u φ a b) (hψ 
     (fun s _ ↦ (dist_eq_norm _ _).le) ht
   simpa only [hφ.initial, hψ.initial, dist_self, zero_mul, zero_add, Pi.sub_apply] using h
 
-/-- The distance between the trajectories from `x` of a flow `φ` of `u` and a flow `ψ` of `w` on
-`[a, b]` is at most the integral of the difference of the two velocities, each taken along its own
-trajectory, provided that this difference is continuous in time. No regularity in space is
-placed on `u` or on `w`. -/
+/-- The distance between the trajectories from {lean}`x` of a flow {lean}`φ` of {lean}`u` and a flow
+{lean}`ψ` of {lean}`w` on $`[a, b]` is at most the integral of the difference of the two velocities,
+each taken along its own trajectory, provided that this difference is continuous in time. No
+regularity in space is placed on {lean}`u` or on {lean}`w`. -/
 theorem dist_le_integral_norm_sub {u w : ℝ → E → E} (hφ : IsFlowOn u φ a b)
     (hψ : IsFlowOn w ψ a b) {x : E}
     (hc : ContinuousOn (fun s ↦ u s (φ s x) - w s (ψ s x)) (Icc a b)) {t : ℝ} (ht : t ∈ Icc a b) :
@@ -217,8 +227,8 @@ theorem dist_le_integral_norm_sub {u w : ℝ → E → E} (hφ : IsFlowOn u φ a
   simpa only [hφ.initial, hψ.initial, dist_self, zero_mul, NNReal.coe_zero, Real.exp_zero,
     one_mul, zero_add] using h
 
-/-- A trajectory of a flow of a field bounded by `V` on `[a, b]` moves by at most `V |t - s|`
-between any two times `s, t ∈ [a, b]`. -/
+/-- A trajectory of a flow of a field bounded by {lean}`V` on $`[a, b]` moves by at most
+$`V |t - s|` between any two times $`s, t \in [a, b]`. -/
 theorem dist_le_mul_abs_sub {V : ℝ} (hφ : IsFlowOn v φ a b)
     (hV : ∀ s ∈ Icc a b, ∀ y, ‖v s y‖ ≤ V) {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
     (x : E) : dist (φ t x) (φ s x) ≤ V * |t - s| := by
@@ -229,8 +239,8 @@ theorem dist_le_mul_abs_sub {V : ℝ} (hφ : IsFlowOn v φ a b)
       exact hV r hr _
   simpa [Real.coe_toNNReal _ hV0, Real.dist_eq] using h.dist_le_mul t ht s hs
 
-/-- A trajectory of a flow of a field bounded by `V` on `[a, b]` moves by at most `V (t - a)` by
-time `t ∈ [a, b]`. -/
+/-- A trajectory of a flow of a field bounded by {lean}`V` on $`[a, b]` moves by at most $`V(t - a)`
+by time $`t \in [a, b]`. -/
 theorem norm_sub_le_mul {V : ℝ} (hφ : IsFlowOn v φ a b) (hV : ∀ s ∈ Icc a b, ∀ y, ‖v s y‖ ≤ V)
     {t : ℝ} (ht : t ∈ Icc a b) (x : E) : ‖φ t x - x‖ ≤ V * (t - a) := by
   have h := hφ.dist_le_mul_abs_sub hV (left_mem_Icc.2 (ht.1.trans ht.2)) ht x
@@ -242,8 +252,8 @@ open _root_.MeasureTheory
 
 variable {f : E → ℝ} {u w : ℝ → E → E} {V : ℝ}
 
-/-- Along flows of two fields bounded by `V` on `[a, b]`, the weighted distance of the
-trajectories from `x` is at most `|f x| 2 V (b - a)`. -/
+/-- Along flows of two fields bounded by {lean}`V` on $`[a, b]`, the weighted distance of the
+trajectories from {lean}`x` is at most $`|f(x)| \cdot 2V(b - a)`. -/
 private theorem norm_norm_mul_dist_le (hφ : IsFlowOn u φ a b) (hψ : IsFlowOn w ψ a b)
     (hu : ∀ s ∈ Icc a b, ∀ y, ‖u s y‖ ≤ V) (hw : ∀ s ∈ Icc a b, ∀ y, ‖w s y‖ ≤ V) {t : ℝ}
     (ht : t ∈ Icc a b) (x : E) :
@@ -256,9 +266,10 @@ private theorem norm_norm_mul_dist_le (hφ : IsFlowOn u φ a b) (hψ : IsFlowOn 
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
 
-/-- Along flows `φ` of `u` and `ψ` of `w`, two fields bounded by `V` on `[a, b]`, the distance
-`x ↦ ‖φ t x - ψ t x‖` of the trajectories is integrable against `|f|` for an integrable `f`,
-provided that the time maps at `t ∈ [a, b]` are measurable. -/
+/-- Along flows {lean}`φ` of {lean}`u` and {lean}`ψ` of {lean}`w`, two fields bounded by {lean}`V`
+on $`[a, b]`, the distance $`x \mapsto \|\varphi t x - \psi t x\|` of the trajectories is integrable
+against $`|f|` for an integrable {lean}`f`, provided that the time maps at $`t \in [a, b]` are
+measurable. -/
 theorem integrable_norm_mul_dist [SecondCountableTopology E] (hφ : IsFlowOn u φ a b)
     (hψ : IsFlowOn w ψ a b) (hf : Integrable f μ) (hu : ∀ s ∈ Icc a b, ∀ y, ‖u s y‖ ≤ V)
     (hw : ∀ s ∈ Icc a b, ∀ y, ‖w s y‖ ≤ V) {t : ℝ} (ht : t ∈ Icc a b) (hmφ : Measurable (φ t))
@@ -268,9 +279,11 @@ theorem integrable_norm_mul_dist [SecondCountableTopology E] (hφ : IsFlowOn u �
     (hf.aestronglyMeasurable.norm.mul (hmφ.dist hmψ).aestronglyMeasurable)
     (.of_forall (hφ.norm_norm_mul_dist_le hψ hu hw ht))
 
-/-- Along flows `φ` of `u` and `ψ` of `w`, two fields bounded by `V` on `[a, b]`, the mean
-distance `∫ |f x| ‖φ t x - ψ t x‖ dμ` of the trajectories, weighted by an integrable `|f|`, is
-continuous in time on `[a, b]`, provided that the time maps are measurable. -/
+/-- Along flows {lean}`φ` of {lean}`u` and {lean}`ψ` of {lean}`w`, two fields bounded by {lean}`V`
+on $`[a, b]`, the mean distance $`\int |f(x)| \|\varphi(t, x) - \psi(t, x)\| \, d\mu` of the
+trajectories, weighted by an integrable $`|f|`, is continuous in time on $`[a, b]`, provided that
+the time maps are measurable.
+-/
 theorem continuousOn_integral_norm_mul_dist [SecondCountableTopology E] (hφ : IsFlowOn u φ a b)
     (hψ : IsFlowOn w ψ a b) (hf : Integrable f μ) (hu : ∀ s ∈ Icc a b, ∀ y, ‖u s y‖ ≤ V)
     (hw : ∀ s ∈ Icc a b, ∀ y, ‖w s y‖ ≤ V) (hmφ : ∀ t ∈ Icc a b, Measurable (φ t))
@@ -282,10 +295,11 @@ theorem continuousOn_integral_norm_mul_dist [SecondCountableTopology E] (hφ : I
     (.of_forall fun x ↦ continuousOn_const.mul (continuous_dist.comp_continuousOn
       ((hφ.isIntegralCurveOn x).continuousOn.prodMk (hψ.isIntegralCurveOn x).continuousOn)))
 
-/-- Along flows `φ` of `u` and `ψ` of `w` on `[a, b]`, with a velocity difference
-`(s, x) ↦ u s (φ s x) - w s (ψ s x)` jointly continuous on `[a, b] × E`, the mean distance at time
-`t` of the trajectories, weighted by `|f|`, is at most the time integral of the weighted mean
-difference `∫ |f x| ‖u s (φ s x) - w s (ψ s x)‖ dμ` of the velocities. -/
+/-- Along flows {lean}`φ` of {lean}`u` and {lean}`ψ` of {lean}`w` on $`[a, b]`, with a velocity
+difference {lean}`fun ((s, x) : ℝ × E) ↦ u s (φ s x) - w s (ψ s x)` jointly continuous on
+$`[a, b] \times E`, the mean distance at time {lean}`t` of the trajectories, weighted by $`|f|`, is
+at most the time integral of the weighted mean difference
+$`\int |f(x)| \|u(s, \varphi(s, x)) - w(s, \psi(s, x))\| \, d\mu` of the velocities. -/
 theorem ofReal_integral_norm_mul_dist_le [SFinite μ] (hφ : IsFlowOn u φ a b)
     (hψ : IsFlowOn w ψ a b) (hf : AEStronglyMeasurable f μ)
     (hg : ContinuousOn (fun q : ℝ × E ↦ u q.1 (φ q.1 q.2) - w q.1 (ψ q.1 q.2)) (Icc a b ×ˢ univ))
@@ -326,8 +340,8 @@ open scoped ENNReal
 
 variable [SecondCountableTopology E] [SFinite μ] {p : ℝ≥0∞}
 
-/-- The `Lᵖ` distance between trajectories started at the same point is bounded by the time
-integral of the `Lᵖ` field error along the first flow, weighted by `exp (K (b - t))`.
+/-- The $`L^p` distance between trajectories started at the same point is bounded by the time
+integral of the $`L^p` field error along the first flow, weighted by $`\exp(K(b - t))`.
 The first field is jointly continuous on the time interval; only the second needs a spatial
 Lipschitz bound. The initial measure may be s-finite, and both sides may be infinite. -/
 theorem eLpNorm_dist_le_lintegral (hφ : IsFlowOn u φ a b) (hψ : IsFlowOn w ψ a b)
@@ -429,8 +443,8 @@ private theorem exists_isFlowOn_continuous_bijective
     exact ⟨fun _ x ↦ x, ⟨fun _ ↦ rfl, fun _ t ht ↦ (hempty.subset ht).elim⟩, continuous_snd,
       fun _ ht ↦ (hempty.subset ht).elim⟩
 
-/-- A field continuous in time and uniformly Lipschitz in space on `[a, b]` has a flow
-jointly continuous on all of `ℝ × E`. -/
+/-- A field continuous in time and uniformly Lipschitz in space on $`[a, b]` has a flow
+jointly continuous on all of $`\mathbb{R} \times E`. -/
 theorem exists_isFlowOn (hcont : ∀ x, ContinuousOn (v · x) (Icc a b))
     (hLip : ∀ s ∈ Icc a b, LipschitzWith K (v s)) :
     ∃ φ : ℝ → E → E, IsFlowOn v φ a b ∧ Continuous (uncurry φ) := by
@@ -446,7 +460,7 @@ theorem IsFlowOn.bijective (hφ : IsFlowOn v φ a b) (hcont : ∀ x, ContinuousO
   exact (hφ.eqOn hψ hLip ht).symm ▸ hb t ht
 
 /-- A time map of a flow on a Banach space is a homeomorphism whose inverse is
-`exp (K * (t - a))`-Lipschitz. -/
+$`\exp (K \cdot (t - a))`-Lipschitz. -/
 theorem IsFlowOn.exists_homeomorph (hφ : IsFlowOn v φ a b)
     (hcont : ∀ x, ContinuousOn (v · x) (Icc a b)) (hLip : ∀ s ∈ Icc a b, LipschitzWith K (v s))
     {t : ℝ} (ht : t ∈ Icc a b) :
@@ -473,8 +487,9 @@ variable (hφ : IsFlowOn v φ a b) (hcont : ∀ x, ContinuousOn (v · x) (Icc a 
 
 include hφ hcont hLip hd hdc
 
-/-- On `[a, b]`, a flow of a field which is `C¹` in space agrees with the solutions of a field with
-the same regularity on the whole time axis, obtained by freezing the field outside `[a, b]`. -/
+/-- On $`[a, b]`, a flow of a field which is $`C^1` in space agrees with the solutions of a field
+with the same regularity on the whole time axis, obtained by freezing the field outside $`[a, b]`.
+-/
 theorem IsFlowOn.exists_eq_nonautonomousSolution (hab : a ≤ b) :
     ∃ (w : ℝ → E → E) (hwc : ∀ x, Continuous (w · x)) (hw : ∀ t, LipschitzWith K (w t)),
       (∀ t, Differentiable ℝ (w t)) ∧ (Continuous fun p : ℝ × E ↦ fderiv ℝ (w p.1) p.2) ∧
@@ -491,15 +506,16 @@ theorem IsFlowOn.exists_eq_nonautonomousSolution (hab : a ≤ b) :
     (fun s hs ↦ by simpa only [hfix hs] using hφ.isIntegralCurveOn x s hs) ht
   simpa only [hφ.initial] using h
 
-/-- Each time map of a flow of a field which is `C¹` in space is differentiable. -/
+/-- Each time map of a flow of a field which is $`C^1` in space is differentiable. -/
 theorem IsFlowOn.differentiable {t : ℝ} (ht : t ∈ Icc a b) : Differentiable ℝ (φ t) := by
   obtain ⟨w, hwc, hw, hwd, hwdc, -, hφw⟩ :=
     hφ.exists_eq_nonautonomousSolution hcont hLip hd hdc (ht.1.trans ht.2)
   rw [hφw t ht]
   exact ODE.differentiable_nonautonomousSolution hwc hw hwd hwdc a t
 
-/-- **The variational equation of a flow on an interval.** The derivative `Dφ_t(x)` of a flow of a
-field `v` which is `C¹` in space satisfies `d/dt Dφ_t(x) = Dv_t(φ_t x) ∘ Dφ_t(x)` on `[a, b]`. -/
+/-- *The variational equation of a flow on an interval.* The derivative $`D\varphi_t(x)` of a flow
+of a field {lean}`v` which is $`C^1` in space satisfies
+$`\frac{d}{dt} D\varphi_t(x) = Dv_t(\varphi_t(x)) \circ D\varphi_t(x)` on $`[a, b]`. -/
 theorem IsFlowOn.hasDerivWithinAt_fderiv {t : ℝ} (ht : t ∈ Icc a b) (x : E) :
     HasDerivWithinAt (fun s ↦ fderiv ℝ (φ s) x)
       (fderiv ℝ (v t) (φ t x) ∘L fderiv ℝ (φ t) x) (Icc a b) t := by
@@ -509,7 +525,7 @@ theorem IsFlowOn.hasDerivWithinAt_fderiv {t : ℝ} (ht : t ∈ Icc a b) (x : E) 
   exact (ODE.hasDerivAt_fderiv_nonautonomousSolution hwc hw hwd hwdc a x t).hasDerivWithinAt
     |>.congr (fun s hs ↦ by rw [hφw s hs]) (by rw [hφw t ht])
 
-/-- The derivative of a flow of a field which is `C¹` in space is jointly continuous. -/
+/-- The derivative of a flow of a field which is $`C^1` in space is jointly continuous. -/
 theorem IsFlowOn.continuousOn_fderiv :
     ContinuousOn (fun p : ℝ × E ↦ fderiv ℝ (φ p.1) p.2) (Icc a b ×ˢ univ) := by
   by_cases hab : a ≤ b

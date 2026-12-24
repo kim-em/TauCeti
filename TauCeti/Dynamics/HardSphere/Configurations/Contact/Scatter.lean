@@ -8,29 +8,36 @@ module
 public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Basic
 public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Normal
 public import TauCeti.Dynamics.HardSphere.Scattering.Matching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact scattering and time reversal
 
-For a phase point `Z = (X, V)` of `N` hard spheres of diameter `ε` in a flat position space,
-the **partner normal** of a particle `i` (`TauCeti.HardSphere.partnerNormal`) is the contact
-normal between `i` and its contact partner (`TauCeti.HardSphere.contactPartner`), a particle `j`
-at contact with `i` (`‖x_i − x_j‖ = ε`, `j ≠ i`), or `i` itself when there is none.
+For a phase point $`Z = (X, V)` of $`N` hard spheres of diameter $`\varepsilon` in a flat position
+space, the *partner normal* of a particle $`i` ({forward}`TauCeti.HardSphere.partnerNormal`) is the
+contact normal between $`i` and its contact partner ({name}`TauCeti.HardSphere.contactPartner`), a
+particle $`j` at contact with $`i` ($`\|x_i - x_j\| = \varepsilon`, $`j \ne i`), or $`i` itself when
+there is none.
 
-The **contact scattering** `σ_M(X, V)` (`TauCeti.HardSphere.contactScatter`) keeps the positions
-and, when the contact pairs form a matching, replaces each pair of velocities `(v_i, v_j)` of
-particles at contact by `σ_{ν_ij}(v_i, v_j)`, where `ν_ij` is the contact normal; particles without
-contact keep their velocities. When the contacts are not a matching it is the identity. The
-**reversal** is `ℛ(X, V) = (X, −σ_M V)` (`TauCeti.HardSphere.reversal`).
+The *contact scattering* $`\sigma_M(X, V)` ({forward}`TauCeti.HardSphere.contactScatter`) keeps the
+positions and, when the contact pairs form a matching, replaces each pair of velocities
+$`(v_i, v_j)` of particles at contact by $`\sigma_{\nu_{ij}}(v_i, v_j)`, where $`\nu_{ij}` is the
+contact normal; particles without contact keep their velocities. When the contacts are not a
+matching it is the identity. The *reversal* is $`\mathcal{R}(X, V) = (X, -\sigma_M V)`
+({forward}`TauCeti.HardSphere.reversal`).
 
-For every diameter `ε`, `σ_M` and `ℛ` are involutions
-(`TauCeti.HardSphere.contactScatter_contactScatter`, `TauCeti.HardSphere.reversal_reversal`):
-when `0 < ε` and `ε` is below the injectivity radius the contact normals are unit vectors and each
-`σ_ν` is an involution; otherwise every contact normal is `0`, since the displacement at contact
-is `0` (`ε = 0`) or has no short lift (`ε` at least the injectivity radius), and `σ_0` is the
-identity. Without contacts `σ_M` is the identity and `ℛ(X, V) = (X, −V)`
-(`TauCeti.HardSphere.contactScatter_of_contactPairs_eq_empty`,
-`TauCeti.HardSphere.reversal_of_contactPairs_eq_empty`).
+For every diameter $`\varepsilon`, $`\sigma_M` and $`\mathcal{R}` are involutions
+({forward}`TauCeti.HardSphere.contactScatter_contactScatter`,
+{forward}`TauCeti.HardSphere.reversal_reversal`): when $`0 < \varepsilon` and $`\varepsilon` is
+below the injectivity radius the contact normals are unit vectors and each $`\sigma_{\nu}` is an
+involution; otherwise every contact normal is $`0`, since the displacement at contact is $`0`
+($`\varepsilon = 0`) or has no short lift ($`\varepsilon` at least the injectivity radius), and
+$`\sigma_0` is the identity. Without contacts $`\sigma_M` is the identity and
+$`\mathcal{R}(X, V) = (X, -V)`
+({forward}`TauCeti.HardSphere.contactScatter_of_contactPairs_eq_empty`,
+{forward}`TauCeti.HardSphere.reversal_of_contactPairs_eq_empty`).
 
 ## References
 
@@ -50,7 +57,8 @@ open _root_.HardSphere FlatPositionSpace
 variable {d N : ℕ} {X : Type*} [NormedAddCommGroup X] [ProperSpace X] [MeasureTheory.MeasureSpace X]
   [BorelSpace X] [FlatPositionSpace d X]
 
-/-- The contact normal `ν_{i, e i}` of each particle `i` and its contact partner `e i`. -/
+/-- The contact normal $`\nu_{i, e i}` of each particle {lean}`i` and its contact partner $`e(i)`.
+-/
 noncomputable def partnerNormal (d : ℕ) [FlatPositionSpace d X] (ε : ℝ)
     (Z : Fin N → X × EuclideanSpace ℝ (Fin d)) (i : Fin N) : EuclideanSpace ℝ (Fin d) :=
   contactNormal d ε (Z i).1 (Z (contactPartner ε Z i)).1
@@ -73,8 +81,8 @@ theorem scatter_partnerNormal_contactPartner {ε : ℝ} {Z : Fin N → X × Eucl
   rw [partnerNormal, contactPartner_involutive hM i, contactNormal_swap, scatter_neg,
     partnerNormal]
 
-/-- The normal of a particle at contact with its partner is `0` or a unit vector, for every
-diameter `ε`. -/
+/-- The normal of a particle at contact with its partner is $`0` or a unit vector, for every
+diameter {lean}`ε`. -/
 theorem partnerNormal_eq_zero_or_norm_eq_one {ε : ℝ} {Z : Fin N → X × EuclideanSpace ℝ (Fin d)}
     {i : Fin N} (hi : contactPartner ε Z i ≠ i) :
     partnerNormal d ε Z i = 0 ∨ ‖partnerNormal d ε Z i‖ = 1 := by
@@ -89,8 +97,9 @@ theorem partnerNormal_eq_zero_or_norm_eq_one {ε : ℝ} {Z : Fin N → X × Eucl
     refine Or.inl ?_
     rw [partnerNormal, contactNormal_def, hε0, inv_zero, zero_smul]
 
-/-- The velocities `(σ_{ν_{i, e i}}(v_i, v_{e i}))_1`, where `e i` is the contact partner of `i`.
-When the contacts form a matching, this scatters every contact pair along its contact normal. -/
+/-- The velocities $`(\sigma_{\nu_{i, e(i)}}(v_i, v_{e(i)}))_1`, where $`e(i)` is the contact
+partner of $`i`. When the contacts form a matching, this scatters every contact pair along its
+contact normal. -/
 noncomputable def contactVelocity (d : ℕ) [FlatPositionSpace d X] (ε : ℝ)
     (Z : Fin N → X × EuclideanSpace ℝ (Fin d)) : Fin N → EuclideanSpace ℝ (Fin d) :=
   matchingVelocityScatter (contactPartner ε Z) (partnerNormal d ε Z) fun i ↦ (Z i).2
@@ -101,14 +110,14 @@ theorem contactVelocity_def (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ (F
   (rfl)
 
 open Classical in
-/-- The **contact scattering** `σ_M(X, V)`: the positions are kept, and when the contact pairs
+/-- The *contact scattering* $`\sigma_M(X, V)`: the positions are kept, and when the contact pairs
 form a matching each pair of velocities at contact is scattered along its contact normal. It is
 the identity when the contacts are not a matching. -/
 noncomputable def contactScatter (d : ℕ) [FlatPositionSpace d X] (ε : ℝ)
     (Z : Fin N → X × EuclideanSpace ℝ (Fin d)) : Fin N → X × EuclideanSpace ℝ (Fin d) :=
   if IsContactMatching ε Z then fun i ↦ ((Z i).1, contactVelocity d ε Z i) else Z
 
-/-- The **reversal** `ℛ(X, V) = (X, −σ_M V)`. -/
+/-- The *reversal* $`\mathcal{R}(X, V) = (X, -\sigma_M V)`. -/
 noncomputable def reversal (d : ℕ) [FlatPositionSpace d X] (ε : ℝ)
     (Z : Fin N → X × EuclideanSpace ℝ (Fin d)) : Fin N → X × EuclideanSpace ℝ (Fin d) :=
   fun i ↦ ((Z i).1, -(contactScatter d ε Z i).2)
@@ -167,8 +176,8 @@ theorem reversal_snd (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ (Fin d)) 
     (reversal d ε Z i).2 = -(contactScatter d ε Z i).2 :=
   (rfl)
 
-/-- The contact velocities of a phase point `Z'` with the positions of `Z` scatter the velocities
-of `Z'` along the contacts of `Z`. -/
+/-- The contact velocities of a phase point {lean}`Z'` with the positions of {lean}`Z` scatter the
+velocities of {lean}`Z'` along the contacts of {lean}`Z`. -/
 theorem contactVelocity_eq_of_fst_eq {ε : ℝ} {Z Z' : Fin N → X × EuclideanSpace ℝ (Fin d)}
     (h : ∀ i, (Z i).1 = (Z' i).1) :
     contactVelocity d ε Z' =
@@ -183,7 +192,7 @@ theorem matchingVelocityScatter_contactPartner_involutive {ε : ℝ}
     (fun i _ ↦ scatter_partnerNormal_contactPartner hM i)
     fun _ hi ↦ partnerNormal_eq_zero_or_norm_eq_one hi
 
-/-- **The contact scattering is an involution**, for every diameter `ε`. -/
+/-- *The contact scattering is an involution*, for every diameter {lean}`ε`. -/
 @[simp]
 theorem contactScatter_contactScatter (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ (Fin d)) :
     contactScatter d ε (contactScatter d ε Z) = Z := by
@@ -201,7 +210,7 @@ theorem contactScatter_involutive (ε : ℝ) :
     Involutive (contactScatter (N := N) (X := X) d ε) :=
   contactScatter_contactScatter ε
 
-/-- **The reversal is an involution**, for every diameter `ε`. -/
+/-- *The reversal is an involution*, for every diameter {lean}`ε`. -/
 @[simp]
 theorem reversal_reversal (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ (Fin d)) :
     reversal d ε (reversal d ε Z) = Z := by
@@ -223,7 +232,7 @@ theorem reversal_reversal (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ (Fin
 theorem reversal_involutive (ε : ℝ) : Involutive (reversal (N := N) (X := X) d ε) :=
   reversal_reversal ε
 
-/-- **Without contacts the contact scattering is the identity.** -/
+/-- *Without contacts the contact scattering is the identity.* -/
 theorem contactScatter_of_contactPairs_eq_empty {ε : ℝ}
     {Z : Fin N → X × EuclideanSpace ℝ (Fin d)} (h : contactPairs ε Z = ∅) :
     contactScatter d ε Z = Z := by
@@ -233,14 +242,14 @@ theorem contactScatter_of_contactPairs_eq_empty {ε : ℝ}
   rw [contactVelocity_def, matchingVelocityScatter_apply_of_fixed _ _ _
     (contactPartner_of_contactPairs_eq_empty h i)]
 
-/-- **Without contacts the reversal reverses every velocity**: `ℛ(X, V) = (X, −V)`. -/
+/-- *Without contacts the reversal reverses every velocity*: $`\mathcal{R}(X, V) = (X, -V)`. -/
 theorem reversal_of_contactPairs_eq_empty {ε : ℝ} {Z : Fin N → X × EuclideanSpace ℝ (Fin d)}
     (h : contactPairs ε Z = ∅) (i : Fin N) :
     reversal d ε Z i = ((Z i).1, -(Z i).2) := by
   rw [reversal_apply, contactScatter_of_contactPairs_eq_empty h]
 
 /-- For a contact matching, the velocities of a pair at contact are scattered together:
-`((σ_M V)_i, (σ_M V)_j) = σ_{ν_ij}(v_i, v_j)`. -/
+$`((\sigma_M V)_i, (\sigma_M V)_j) = \sigma_{\nu_{ij}}(v_i, v_j)`. -/
 theorem contactScatter_pair {ε : ℝ} {Z : Fin N → X × EuclideanSpace ℝ (Fin d)}
     (hM : IsContactMatching ε Z) {i j : Fin N} (h : s(i, j) ∈ contactPairs ε Z) :
     ((contactScatter d ε Z i).2, (contactScatter d ε Z j).2) =
@@ -253,7 +262,7 @@ theorem contactScatter_pair {ε : ℝ} {Z : Fin N → X × EuclideanSpace ℝ (F
   rw [contactScatter_of_isContactMatching hM]
   simpa [contactVelocity_def, partnerNormal_def, hj] using this
 
-/-- **The contact scattering commutes with relabelling.** -/
+/-- *The contact scattering commutes with relabelling.* -/
 theorem contactScatter_comp (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ (Fin d))
     (e : Equiv.Perm (Fin N)) :
     contactScatter d ε (Z ∘ e) = contactScatter d ε Z ∘ e := by
@@ -266,7 +275,7 @@ theorem contactScatter_comp (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ (F
       simpa [Function.comp_assoc] using h.comp e.symm
     rw [contactScatter_of_not_isContactMatching hM, contactScatter_of_not_isContactMatching hM']
 
-/-- **The reversal commutes with relabelling.** -/
+/-- *The reversal commutes with relabelling.* -/
 theorem reversal_comp (ε : ℝ) (Z : Fin N → X × EuclideanSpace ℝ (Fin d))
     (e : Equiv.Perm (Fin N)) :
     reversal d ε (Z ∘ e) = reversal d ε Z ∘ e := by

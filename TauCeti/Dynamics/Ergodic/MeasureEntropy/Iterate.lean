@@ -7,37 +7,45 @@ module
 
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Congr
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure entropy of iterates and of inverses
 
-For a measure-preserving map `T` of a probability space and `k : ℕ`, the Kolmogorov–Sinai entropy
-of the iterate is `h_μ(T^[k]) = k * h_μ(T)`, and for an invertible measure-preserving map
-`h_μ(T.symm) = h_μ(T)`.
+For a measure-preserving map $`T` of a probability space and $`k : \mathbb{N}`, the Kolmogorov–Sinai
+entropy of the iterate is $`h_{\mu}(T^k) = k \cdot h_{\mu}(T)`, and for an invertible
+measure-preserving map $`h_{\mu}(T^{-1}) = h_{\mu}(T)`.
 
-For the iterate, the length-`m` itinerary under `T^[k]` of the length-`k` itinerary
-`join_k a` of a label `a` under `T` is a relabeling of the length-`m * k` itinerary of `a`
-(`TauCeti.iteratedPartitionLabel_iterate_iteratedPartitionLabel`), so
-`h_μ(T^[k], join_k a) = k * h_μ(T, a)`; and `a` is a coarsening of `join_k a`. For the inverse,
-the length-`n` itinerary under `T.symm`, composed with `T^[n - 1]`, is the length-`n` itinerary
-under `T` read backwards, so every label has the same entropy rate under `T` and `T.symm`.
+For the iterate, the length-$`m` itinerary under $`T^k` of the length-$`k` itinerary
+$`\operatorname{join}_k(a)` of a label $`a` under $`T` is a relabeling of the length-$`m \cdot k`
+itinerary of $`a` ({forward}`TauCeti.iteratedPartitionLabel_iterate_iteratedPartitionLabel`), so
+$`h_{\mu}(T^k, \operatorname{join}_k(a)) = k \cdot h_{\mu}(T, a)`; and $`a` is a coarsening of
+$`\operatorname{join}_k(a)`. For the inverse, the length-$`n` itinerary under
+{name}`MeasurableEquiv.symm` of $`T`, composed with {forward_lean}`T^[n - 1]`, is the length-$`n`
+itinerary under $`T` read backwards, so every label has the same entropy rate under $`T` and
+{name}`MeasurableEquiv.symm` of $`T`.
 
 ## Main results
 
-* `TauCeti.countablePartitionEntropy_iteratedPartitionLabel_iterate`:
-  `H(join^{T^[k]}_m (join^T_k a)) = H(join^T_{m * k} a)`, for every measure.
-* `TauCeti.partitionEntropyRate_iterate_iteratedPartitionLabel`:
-  `h_μ(T^[k], join_k a) = k * h_μ(T, a)` for measure-preserving `T` under a probability (or zero)
-  measure.
-* `TauCeti.partitionEntropyRate_iteratedPartitionLabel`: `h_μ(T, join_N a) = h_μ(T, a)` for
-  `0 < N`, for measure-preserving `T` under a probability (or zero) measure.
-* `TauCeti.measureEntropy_iterate`: `h_μ(T^[k]) = k * h_μ(T)`.
-* `TauCeti.partitionEntropyRate_symm`, `TauCeti.measureEntropy_symm`: for a measure-preserving
-  measurable equivalence `e`, `h_μ(e.symm, a) = h_μ(e, a)` and `h_μ(e.symm) = h_μ(e)`.
+* {forward}`TauCeti.countablePartitionEntropy_iteratedPartitionLabel_iterate`:
+  $`H(\operatorname{join}^{T^k}_m(\operatorname{join}^T_k(a))) = H(\operatorname{join}^T_{m \cdot k}(a))`,
+  for every measure.
+* {forward}`TauCeti.partitionEntropyRate_iterate_iteratedPartitionLabel`:
+  $`h_{\mu}(T^k, \operatorname{join}_k(a)) = k \cdot h_{\mu}(T, a)` for measure-preserving $`T`
+  under a probability (or zero) measure.
+* {forward}`TauCeti.partitionEntropyRate_iteratedPartitionLabel`:
+  $`h_{\mu}(T, \operatorname{join}_N(a)) = h_{\mu}(T, a)` for $`0 < N`, for measure-preserving $`T`
+  under a probability (or zero) measure.
+* {forward}`TauCeti.measureEntropy_iterate`: $`h_{\mu}(T^k) = k \cdot h_{\mu}(T)`.
+* {forward}`TauCeti.partitionEntropyRate_symm`, {forward}`TauCeti.measureEntropy_symm`: for a
+  measure-preserving measurable equivalence $`e`, $`h_{\mu}(e^{-1}, a) = h_{\mu}(e, a)` and
+  $`h_{\mu}(e^{-1}) = h_{\mu}(e)`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Problems 4.4–4.5, p. 130.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Problems 4.4–4.5, p. 130.
 -/
 
 public section
@@ -49,8 +57,9 @@ namespace TauCeti
 
 variable {X ι : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
-/-- The length-`m` itinerary under `T^[k]` of the length-`k` itinerary of `a` under `T` is the
-length-`m * k` itinerary of `a` under `T`, cut into `m` blocks of length `k`. -/
+/-- The length-{lean}`m` itinerary under $`T^k` of the length-{lean}`k` itinerary of {lean}`a` under
+{lean}`T` is the length-$`m \cdot k` itinerary of {lean}`a` under {lean}`T`, cut into {lean}`m`
+blocks of length {lean}`k`. -/
 theorem iteratedPartitionLabel_iterate_iteratedPartitionLabel (T : X → X) (a : X → ι)
     (k m : ℕ) :
     iteratedPartitionLabel T^[k] (iteratedPartitionLabel T a k) m =
@@ -59,8 +68,9 @@ theorem iteratedPartitionLabel_iterate_iteratedPartitionLabel (T : X → X) (a :
   simp only [iteratedPartitionLabel_apply, Function.comp_apply, finProdFinEquiv_apply_val,
     ← Function.iterate_mul, ← Function.iterate_add_apply]
 
-/-- The length-`m` itinerary under `T^[k]` of the length-`k` itinerary of `a` under `T` has the
-entropy of the length-`m * k` itinerary of `a` under `T`, for every measure. -/
+/-- The length-{lean}`m` itinerary under $`T^k` of the length-{lean}`k` itinerary of {lean}`a` under
+{lean}`T` has the entropy of the length-$`m \cdot k` itinerary of {lean}`a` under {lean}`T`, for
+every measure. -/
 theorem countablePartitionEntropy_iteratedPartitionLabel_iterate (T : X → X) (a : X → ι)
     (k m : ℕ) :
     countablePartitionEntropy μ (iteratedPartitionLabel T^[k] (iteratedPartitionLabel T a k) m) =
@@ -71,9 +81,9 @@ theorem countablePartitionEntropy_iteratedPartitionLabel_iterate (T : X → X) (
 
 variable [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι] {T : X → X}
 
-/-- **Rate of a block label.** For a measure-preserving map under a probability (or zero)
-measure and a measurable countable label `a`, the length-`k` itinerary of `a` has rate
-`k * h_μ(T, a)` under `T^[k]`. -/
+/-- *Rate of a block label.* For a measure-preserving map under a probability (or zero) measure and
+a measurable countable label {lean}`a`, the length-{lean}`k` itinerary of {lean}`a` has rate
+$`k \cdot h_{\mu}(T, a)` under $`T^k`. -/
 theorem partitionEntropyRate_iterate_iteratedPartitionLabel [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) {a : X → ι} (ha : Measurable a) (k : ℕ) :
     partitionEntropyRate μ T^[k] (iteratedPartitionLabel T a k) =
@@ -101,8 +111,8 @@ theorem partitionEntropyRate_iterate_iteratedPartitionLabel [IsZeroOrProbability
     exact partitionEntropyRate_le_div (Nat.mul_pos m.succ_pos (Nat.pos_of_ne_zero hk)) μ T a
 
 /-- For a measure-preserving map of a probability space (or the zero measure) and a measurable
-countable label `a`, the entropy rate of a finite itinerary of `a` is at most that of `a`:
-`h(T, join_N a) ≤ h(T, a)`. -/
+countable label {lean}`a`, the entropy rate of a finite itinerary of {lean}`a` is at most that of
+{lean}`a`: $`h(T, \operatorname{join}_N(a)) \le h(T, a)`. -/
 theorem partitionEntropyRate_iteratedPartitionLabel_le [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) {a : X → ι} (ha : Measurable a) (N : ℕ) :
     partitionEntropyRate μ T (iteratedPartitionLabel T a N) ≤ partitionEntropyRate μ T a := by
@@ -132,9 +142,9 @@ theorem partitionEntropyRate_iteratedPartitionLabel_le [IsZeroOrProbabilityMeasu
   exact (countablePartitionEntropy_comp_le _ _).trans
     (countablePartitionEntropy_iteratedPartitionLabel_add_le hT ha n N)
 
-/-- **Rate of an itinerary.** For a measure-preserving map of a probability space (or the zero
-measure) and a measurable countable label `a`, a finite itinerary of positive length has the
-entropy rate of `a`: `h(T, join_N a) = h(T, a)` for `0 < N`. -/
+/-- *Rate of an itinerary.* For a measure-preserving map of a probability space (or the zero
+measure) and a measurable countable label {lean}`a`, a finite itinerary of positive length has the
+entropy rate of {lean}`a`: $`h(T, \operatorname{join}_N(a)) = h(T, a)` for $`0 < N`. -/
 theorem partitionEntropyRate_iteratedPartitionLabel [IsZeroOrProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) {a : X → ι} (ha : Measurable a) {N : ℕ} (hN : 0 < N) :
     partitionEntropyRate μ T (iteratedPartitionLabel T a N) = partitionEntropyRate μ T a := by
@@ -145,8 +155,8 @@ theorem partitionEntropyRate_iteratedPartitionLabel [IsZeroOrProbabilityMeasure 
   conv_lhs => rw [ha']
   exact partitionEntropyRate_comp_le T _ _
 
-/-- **Entropy of an iterate.** For a measure-preserving map of a probability space (or the zero
-measure), `h_μ(T^[k]) = k * h_μ(T)`. -/
+/-- *Entropy of an iterate.* For a measure-preserving map of a probability space (or the zero
+measure), $`h_{\mu}(T^k) = k \cdot h_{\mu}(T)`. -/
 theorem measureEntropy_iterate [IsZeroOrProbabilityMeasure μ] (hT : MeasurePreserving T μ μ)
     (k : ℕ) : measureEntropy μ T^[k] = k * measureEntropy μ T := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -175,8 +185,8 @@ theorem measureEntropy_iterate [IsZeroOrProbabilityMeasure μ] (hT : MeasurePres
       (countablePartitionEntropy_iteratedPartitionLabel_ne_top hT ha hfin k)
 
 omit [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι] in
-/-- Following the itinerary under `e.symm` from `e^[n] x` reads the itinerary under `e` from `x`
-backwards. -/
+/-- Following the itinerary under {lean}`e.symm` from $`e^n x` reads the itinerary under {lean}`e`
+from $`x` backwards. -/
 theorem iteratedPartitionLabel_symm_comp_iterate (e : X ≃ X) (a : X → ι) (n : ℕ) :
     iteratedPartitionLabel e.symm a (n + 1) ∘ e^[n] =
       (fun w ↦ w ∘ Fin.rev) ∘ iteratedPartitionLabel e a (n + 1) := by
@@ -193,8 +203,8 @@ theorem iteratedPartitionLabel_symm_comp_iterate (e : X ≃ X) (a : X → ι) (n
   omega
 
 omit [Countable ι] in
-/-- **Inverse.** For a measure-preserving measurable equivalence `e`, every measurable label has
-the same entropy rate under `e.symm` as under `e`. -/
+/-- *Inverse.* For a measure-preserving measurable equivalence {lean}`e`, every measurable label has
+the same entropy rate under {lean}`e.symm` as under {lean}`e`. -/
 theorem partitionEntropyRate_symm (e : X ≃ᵐ X) (he : MeasurePreserving e μ μ) {a : X → ι}
     (ha : Measurable a) : partitionEntropyRate μ e.symm a = partitionEntropyRate μ e a := by
   simp only [partitionEntropyRate_def]
@@ -206,8 +216,8 @@ theorem partitionEntropyRate_symm (e : X ≃ᵐ X) (he : MeasurePreserving e μ 
   rw [e.coe_toEquiv_symm, e.coe_toEquiv] at h
   rw [h, countablePartitionEntropy_comp_of_injective _ Fin.rev_surjective.injective_comp_right]
 
-/-- **Entropy of the inverse.** A measure-preserving measurable equivalence has the same
-Kolmogorov–Sinai entropy as its inverse: `h_μ(e.symm) = h_μ(e)`. -/
+/-- *Entropy of the inverse.* A measure-preserving measurable equivalence has the same
+Kolmogorov–Sinai entropy as its inverse: $`h_{\mu}(e^{-1}) = h_{\mu}(e)`. -/
 theorem measureEntropy_symm (e : X ≃ᵐ X) (he : MeasurePreserving e μ μ) :
     measureEntropy μ e.symm = measureEntropy μ e := by
   simp only [measureEntropy_def]

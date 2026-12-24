@@ -14,6 +14,8 @@ import TauCeti.InformationTheory.PartitionEntropy.Mismatch
 import TauCeti.MeasureTheory.MeasurableSpace.BoolIndicator
 import TauCeti.MeasureTheory.Measure.Continuity
 
+set_option doc.verso true
+
 /-!
 # The Pinsker σ-algebra
 

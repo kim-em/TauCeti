@@ -18,56 +18,72 @@ import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Algebra.Order.ToIntervalMod
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.Calculus.PeriodicDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The next-collision map of a strictly convex billiard table
 
-Let `χ : ℝ → E` be an `L`-periodic arclength parametrization of the boundary of a bounded strictly
-convex table in an oriented Euclidean plane `E`, positively oriented, with `L > 0` and `χ` injective
-on `[0, L)`. A ball leaving the boundary point `χ(s)` with unit velocity `u` whose component along
-the unit tangent `χ'(s)` is `v ∈ (-1, 1)` travels along a straight chord, hits the boundary again at
-`χ(t)` and reflects specularly there. The *next-collision map* (the billiard ball map, lifted to the
-strip `ℝ × (-1, 1)`) sends the collision state `(s, v)` to the next one `(t, w)`, where `w` is the
-component of the reflected velocity along `χ'(t)`.
+Let $`\chi : \mathbb{R} \to E` be an $`L`-periodic arclength parametrization of the boundary of a
+bounded strictly convex table in an oriented Euclidean plane $`E`, positively oriented, with
+$`L > 0` and $`\chi` injective on $`[0, L)`. A ball leaving the boundary point $`\chi(s)` with unit
+velocity $`u` whose component along the unit tangent $`\chi'(s)` is $`v \in (-1, 1)` travels along a
+straight chord, hits the boundary again at $`\chi(t)` and reflects specularly there. The
+_next-collision map_ (the billiard ball map, lifted to the strip $`\mathbb{R} \times (-1, 1)`) sends
+the collision state $`(s, v)` to the next one $`(t, w)`, where $`w` is the component of the
+reflected velocity along $`\chi'(t)`.
 
-This file constructs that map, `TauCeti.StrictConvexBilliardTable.nextCollision`, and proves that it
-is well defined:
+This file constructs that map, {forward}`TauCeti.StrictConvexBilliardTable.nextCollision`, and
+proves that it is well defined:
 
-* the outgoing velocity `u = v χ'(s) + √(1 - v ^ 2) J χ'(s)` is a unit vector pointing into the
-  table, `J` being the rotation by a right angle (`outgoingDir`);
-* the chord from `χ(s)` in the direction `u` meets the boundary again at exactly one parameter
-  `t ∈ (s, s + L)` (`exists_collision`, `eq_nextParam_of_areaForm_eq_zero`), and
-  `χ(t) - χ(s) = ‖χ(t) - χ(s)‖ u` (`sub_eq_norm_smul_outgoingDir`);
-* the new tangential component `w = ⟪u, χ'(t)⟫` lies in `(-1, 1)`, that is, the chord is never
-  tangent to the boundary (`nextTangential_mem_Ioo`);
-* the outgoing velocity of the new state is the mirror image of `u` in the tangent line at `χ(t)`
-  (`outgoingDir_nextCollision`), which is the law of specular reflection;
-* the map commutes with the deck translation `τ(s, v) = (s + L, v)`
-  (`nextCollision_add_period`).
+* the outgoing velocity $`u = v \chi'(s) + \sqrt{1 - v^2} J \chi'(s)` is a unit vector pointing into
+  the table, $`J` being the rotation by a right angle
+  ({forward (full := TauCeti.StrictConvexBilliardTable.outgoingDir)}`outgoingDir`);
+* the chord from $`\chi(s)` in the direction $`u` meets the boundary again at exactly one parameter
+  $`t \in (s, s + L)`
+  ({forward (full := TauCeti.StrictConvexBilliardTable.exists_collision)}`exists_collision`,
+  {forward (full := TauCeti.StrictConvexBilliardTable.eq_nextParam_of_areaForm_eq_zero)}`eq_nextParam_of_areaForm_eq_zero`),
+  and $`\chi(t) - \chi(s) = \|\chi(t) - \chi(s)\| u`
+  ({forward (full := TauCeti.StrictConvexBilliardTable.sub_eq_norm_smul_outgoingDir)}`sub_eq_norm_smul_outgoingDir`);
+* the new tangential component $`w = \langle u, \chi'(t) \rangle` lies in $`(-1, 1)`, that is, the
+  chord is never tangent to the boundary
+  ({forward (full := TauCeti.StrictConvexBilliardTable.nextTangential_mem_Ioo)}`nextTangential_mem_Ioo`);
+* the outgoing velocity of the new state is the mirror image of $`u` in the tangent line at
+  $`\chi(t)`
+  ({forward (full := TauCeti.StrictConvexBilliardTable.outgoingDir_nextCollision)}`outgoingDir_nextCollision`),
+  which is the law of specular reflection;
+* the map commutes with the deck translation $`\tau(s, v) = (s + L, v)`
+  ({forward (full := TauCeti.StrictConvexBilliardTable.nextCollision_add_period)}`nextCollision_add_period`).
 
-The *strict convexity* and *positive orientation* of the table enter through a single hypothesis:
+The _strict convexity_ and _positive orientation_ of the table enter through a single hypothesis:
 the table lies strictly to the left of each oriented tangent line, meeting it only at its point of
-tangency, `0 < ω(χ'(s), χ(t) - χ(s))` whenever `χ(t) ≠ χ(s)`, where `ω` is the area form of the
-orientation (`StrictConvexBilliardTable.areaForm_pos`). No smoothness beyond a unit-speed derivative
-is assumed here; the smoothness of the map, its inverse and its generating function are separate.
+tangency, $`0 < \omega(\chi'(s), \chi(t) - \chi(s))` whenever $`\chi(t) \ne \chi(s)`, where
+$`\omega` is the area form of the orientation
+({forward (full := TauCeti.StrictConvexBilliardTable.areaForm_pos)}`StrictConvexBilliardTable.areaForm_pos`).
+No smoothness beyond a unit-speed derivative is assumed here; the smoothness of the map, its inverse
+and its generating function are separate.
 
 The same hypothesis shows that no boundary point lies strictly between two others
-(`apply_notMem_openSegment`), so the boundary contains no nondegenerate segment
-(`not_segment_subset_range`).
+({forward (full := TauCeti.StrictConvexBilliardTable.apply_notMem_openSegment)}`apply_notMem_openSegment`),
+so the boundary contains no nondegenerate segment
+({forward (full := TauCeti.StrictConvexBilliardTable.not_segment_subset_range)}`not_segment_subset_range`).
 
 ## Main definitions
 
-* `TauCeti.StrictConvexBilliardTable`: an arclength parametrization of the boundary of a strictly
-  convex table.
-* `TauCeti.StrictConvexBilliardTable.outgoingDir`: the unit velocity of the state `(s, v)`.
-* `TauCeti.StrictConvexBilliardTable.nextParam`, `TauCeti.StrictConvexBilliardTable.nextTangential`
-  and `TauCeti.StrictConvexBilliardTable.nextCollision`: the next-collision map on the strip.
+* {forward}`TauCeti.StrictConvexBilliardTable`: an arclength parametrization of the boundary of a
+  strictly convex table.
+* {forward}`TauCeti.StrictConvexBilliardTable.outgoingDir`: the unit velocity of the state
+  $`(s, v)`.
+* {forward}`TauCeti.StrictConvexBilliardTable.nextParam`,
+  {forward}`TauCeti.StrictConvexBilliardTable.nextTangential` and
+  {forward}`TauCeti.StrictConvexBilliardTable.nextCollision`: the next-collision map on the strip.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2 (the billiard map of a convex table).
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3.
 -/
 
@@ -84,16 +100,17 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 2)]
 
-/-- An arclength parametrization `χ : ℝ → E` of the boundary of a bounded strictly convex table in
-the plane `E` oriented by `o`. It is `L`-periodic with `L > 0`, has unit speed, is injective on
-`[0, L)`, and the table lies strictly to the left of each oriented tangent line, which it meets only
-at the point of tangency: `0 < ω(χ'(s), χ(t) - χ(s))` whenever `χ(t) ≠ χ(s)`. The last condition
+/-- An arclength parametrization $`\chi : \mathbb{R} \to E` of the boundary of a bounded strictly
+convex table in the plane {lean}`E` oriented by {lean}`o`. It is $`L`-periodic with $`L > 0`, has
+unit speed, is injective on $`[0, L)`, and the table lies strictly to the left of each oriented
+tangent line, which it meets only at the point of tangency:
+$`0 < \omega(\chi'(s), \chi(t) - \chi(s))` whenever $`\chi(t) \ne \chi(s)`. The last condition
 combines the strict convexity of the table with the positive orientation of its boundary. -/
 @[ext]
 structure StrictConvexBilliardTable (o : Orientation ℝ E (Fin 2)) where
   /-- The parametrization of the boundary. -/
   toFun : ℝ → E
-  /-- The length `L` of the boundary. -/
+  /-- The length $`L` of the boundary. -/
   period : ℝ
   period_pos : 0 < period
   periodic : Periodic toFun period
@@ -122,7 +139,7 @@ theorem continuous : Continuous χ :=
 theorem deriv_add_period (s : ℝ) : deriv χ (s + χ.period) = deriv χ s :=
   χ.periodic.deriv s
 
-/-- The parametrization is injective on every half-open interval of length `L`. -/
+/-- The parametrization is injective on every half-open interval of length $`L`. -/
 theorem injOn_Ico (s : ℝ) : InjOn χ (Ico s (s + χ.period)) :=
   χ.periodic.injOn_Ico χ.period_pos χ.injOn s
 
@@ -131,10 +148,10 @@ theorem apply_ne_of_mem_Ioo {s t : ℝ} (ht : t ∈ Ioo s (s + χ.period)) : χ 
 
 /-! ### The boundary contains no segment -/
 
-/-- **No boundary point lies strictly between two others.** If `p ≠ q` are points of the boundary,
-no boundary point `χ(s)` lies on the open segment between them: the tangent line at `χ(s)` would
-have `p` and `q` strictly on its left, while they lie on opposite sides of `χ(s)` along a line. In
-particular a line meets the boundary in at most two points. -/
+/-- *No boundary point lies strictly between two others.* If $`p \ne q` are points of the boundary,
+no boundary point $`\chi(s)` lies on the open segment between them: the tangent line at $`\chi(s)`
+would have {lean}`p` and {lean}`q` strictly on its left, while they lie on opposite sides of
+$`\chi(s)` along a line. In particular a line meets the boundary in at most two points. -/
 theorem apply_notMem_openSegment {p q : E} (hp : p ∈ range χ) (hq : q ∈ range χ) (hpq : p ≠ q)
     (s : ℝ) : χ s ∉ openSegment ℝ p q := by
   intro hs
@@ -149,7 +166,7 @@ theorem apply_notMem_openSegment {p q : E} (hp : p ∈ range χ) (hq : q ∈ ran
   simp only [map_add, map_smul, map_zero, smul_eq_mul] at h
   linarith [mul_pos ha h₁, mul_pos hb h₂]
 
-/-- **The boundary contains no segment.** No nondegenerate segment lies in the boundary of a
+/-- *The boundary contains no segment.* No nondegenerate segment lies in the boundary of a
 strictly convex billiard table: its midpoint would lie strictly between its endpoints. -/
 theorem not_segment_subset_range {p q : E} (hpq : p ≠ q) : ¬segment ℝ p q ⊆ range χ := by
   intro h
@@ -159,8 +176,8 @@ theorem not_segment_subset_range {p q : E} (hpq : p ≠ q) : ¬segment ℝ p q �
 
 /-! ### The outgoing velocity -/
 
-/-- The unit velocity `v χ'(s) + √(1 - v ^ 2) J χ'(s)` of a ball leaving `χ(s)` into the table
-with tangential component `v`, where `J` is the rotation by a right angle. -/
+/-- The unit velocity $`v \chi'(s) + \sqrt{1 - v^2} J \chi'(s)` of a ball leaving $`\chi(s)` into
+the table with tangential component {lean}`v`, where $`J` is the rotation by a right angle. -/
 def outgoingDir (s v : ℝ) : E :=
   v • deriv χ s + √(1 - v ^ 2) • o.rightAngleRotation (deriv χ s)
 
@@ -191,8 +208,8 @@ theorem norm_outgoingDir {s v : ℝ} (hv : v ∈ Icc (-1) 1) : ‖χ.outgoingDir
   have : ‖χ.outgoingDir s v‖ ^ 2 = 1 ^ 2 := by linarith
   exact (pow_left_inj₀ (norm_nonneg _) zero_le_one two_ne_zero).1 this
 
-/-- A collision parameter: a point `χ(t)` on the line through `χ(s)` in the direction `u` is
-`χ(s) + ‖χ(t) - χ(s)‖ u`. -/
+/-- A collision parameter: a point $`\chi(t)` on the line through $`\chi(s)` in the direction $`u`
+is $`\chi(s) + \|\chi(t) - \chi(s)\| u`. -/
 theorem sub_eq_norm_smul_outgoingDir_of_areaForm_eq_zero {s v t : ℝ} (hv : v ∈ Ioo (-1) 1)
     (h : o.areaForm (χ.outgoingDir s v) (χ t - χ s) = 0) :
     χ t - χ s = ‖χ t - χ s‖ • χ.outgoingDir s v := by
@@ -210,15 +227,15 @@ theorem sub_eq_norm_smul_outgoingDir_of_areaForm_eq_zero {s v t : ℝ} (hv : v �
 
 /-! ### Existence and uniqueness of the next collision -/
 
-/-- The signed area `t ↦ ω(u, χ(t) - χ(s))` of the chord from `χ(s)` against a direction `u` has
-derivative `ω(u, χ'(t))`. -/
+/-- The signed area $`t \mapsto \omega(u, \chi(t) - \chi(s))` of the chord from $`\chi(s)` against a
+direction {lean}`u` has derivative $`\omega(u, \chi'(t))`. -/
 theorem hasDerivAt_areaForm_sub (u : E) (s t : ℝ) :
     HasDerivAt (fun t ↦ o.areaForm u (χ t - χ s)) (o.areaForm u (deriv χ t)) t :=
   (o.areaForm u).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t
     ((χ.differentiableAt t).hasDerivAt.sub_const (χ s))
 
-/-- The chord leaving `χ(s)` with tangential component `v ∈ (-1, 1)` meets the boundary again at a
-parameter `t ∈ (s, s + L)`. -/
+/-- The chord leaving $`\chi(s)` with tangential component $`v \in (-1, 1)` meets the boundary again
+at a parameter $`t \in (s, s + L)`. -/
 theorem exists_collision {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     ∃ t ∈ Ioo s (s + χ.period), o.areaForm (χ.outgoingDir s v) (χ t - χ s) = 0 := by
   set u := χ.outgoingDir s v
@@ -254,8 +271,8 @@ theorem exists_collision {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     hf.continuousOn ⟨hft₁, hft₂⟩
   exact ⟨t, ⟨by linarith [ht.1, ht₁'.1], by linarith [ht.2, ht₂'.2]⟩, hft⟩
 
-/-- The parameter `t ∈ (s, s + L)` of the next collision of the state `(s, v)`, for
-`v ∈ (-1, 1)`; it is `s` for other values of `v`. -/
+/-- The parameter $`t \in (s, s + L)` of the next collision of the state $`(s, v)`, for
+$`v \in (-1, 1)`; it is {lean}`s` for other values of {lean}`v`. -/
 def nextParam (s v : ℝ) : ℝ :=
   open Classical in
   if h : ∃ t ∈ Ioo s (s + χ.period), o.areaForm (χ.outgoingDir s v) (χ t - χ s) = 0 then
@@ -275,7 +292,7 @@ theorem areaForm_outgoingDir_sub_nextParam {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
   · exact h.choose_spec.2
   · exact absurd (χ.exists_collision hv) h
 
-/-- The next collision point lies on the ray from `χ(s)` in the outgoing direction. -/
+/-- The next collision point lies on the ray from $`\chi(s)` in the outgoing direction. -/
 theorem sub_eq_norm_smul_outgoingDir {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ (χ.nextParam s v) - χ s = ‖χ (χ.nextParam s v) - χ s‖ • χ.outgoingDir s v :=
   χ.sub_eq_norm_smul_outgoingDir_of_areaForm_eq_zero hv (χ.areaForm_outgoingDir_sub_nextParam hv)
@@ -283,8 +300,8 @@ theorem sub_eq_norm_smul_outgoingDir {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
 theorem apply_nextParam_ne {s v : ℝ} (hv : v ∈ Ioo (-1) 1) : χ (χ.nextParam s v) ≠ χ s :=
   χ.apply_ne_of_mem_Ioo (χ.nextParam_mem_Ioo hv)
 
-/-- The next collision is unique: a parameter `t ∈ (s, s + L)` whose boundary point lies on the
-line through `χ(s)` in the outgoing direction is `nextParam s v`. -/
+/-- The next collision is unique: a parameter $`t \in (s, s + L)` whose boundary point lies on the
+line through $`\chi(s)` in the outgoing direction is {lean}`χ.nextParam s v`. -/
 theorem eq_nextParam_of_areaForm_eq_zero {s v t : ℝ} (hv : v ∈ Ioo (-1) 1)
     (ht : t ∈ Ioo s (s + χ.period)) (h : o.areaForm (χ.outgoingDir s v) (χ t - χ s) = 0) :
     t = χ.nextParam s v := by
@@ -321,9 +338,9 @@ theorem eq_nextParam_of_areaForm_eq_zero {s v t : ℝ} (hv : v ∈ Ioo (-1) 1)
 
 /-! ### The new tangential component and specular reflection -/
 
-/-- The tangential component `⟪u, χ'(t)⟫` at the next collision point `χ(t)` of the velocity `u`
-of the state `(s, v)`. Specular reflection preserves it, so it is the tangential component of the
-next state. -/
+/-- The tangential component $`\langle u, \chi'(t) \rangle` at the next collision point $`\chi(t)`
+of the velocity $`u` of the state $`(s, v)`. Specular reflection preserves it, so it is the
+tangential component of the next state. -/
 def nextTangential (s v : ℝ) : ℝ :=
   ⟪χ.outgoingDir s v, deriv χ (χ.nextParam s v)⟫
 
@@ -333,8 +350,9 @@ theorem nextTangential_def (s v : ℝ) :
     χ.nextTangential s v = ⟪χ.outgoingDir s v, deriv χ (χ.nextParam s v)⟫ :=
   (rfl)
 
-/-- The next-collision map `(s, v) ↦ (t, w)` on the strip `ℝ × (-1, 1)`, defined by the straight
-chord and specular reflection. Its values outside the strip carry no meaning. -/
+/-- The next-collision map $`(s, v) \mapsto (t, w)` on the strip $`\mathbb{R} \times (-1, 1)`,
+defined by the straight chord and specular reflection. Its values outside the strip carry no
+meaning. -/
 def nextCollision (x : ℝ × ℝ) : ℝ × ℝ :=
   (χ.nextParam x.1 x.2, χ.nextTangential x.1 x.2)
 
@@ -344,7 +362,7 @@ theorem nextCollision_apply (x : ℝ × ℝ) :
   (rfl)
 
 /-- At the next collision point the velocity points out of the table:
-`ω(χ'(t), u) < 0`. -/
+$`\omega(\chi'(t), u) < 0`. -/
 theorem areaForm_deriv_nextParam_outgoingDir_neg {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     o.areaForm (deriv χ (χ.nextParam s v)) (χ.outgoingDir s v) < 0 := by
   have h := χ.areaForm_pos _ _ (χ.apply_nextParam_ne (s := s) hv).symm
@@ -361,7 +379,7 @@ theorem areaForm_deriv_nextParam_outgoingDir {s v : ℝ} (hv : v ∈ Ioo (-1) 1)
     abs_of_neg (χ.areaForm_deriv_nextParam_outgoingDir_neg hv), neg_neg]
 
 /-- The chord is never tangent to the boundary at its far end: the next tangential component lies
-in `(-1, 1)`. -/
+in $`(-1, 1)`. -/
 theorem nextTangential_mem_Ioo {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.nextTangential s v ∈ Ioo (-1) 1 := by
   rw [nextTangential_def, real_inner_comm]
@@ -369,7 +387,7 @@ theorem nextTangential_mem_Ioo {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     (χ.areaForm_deriv_nextParam_outgoingDir_neg hv).ne
 
 /-- The law of specular reflection: the outgoing velocity of the next state is the mirror image of
-the incoming velocity `u` in the tangent line at the next collision point. -/
+the incoming velocity $`u` in the tangent line at the next collision point. -/
 theorem outgoingDir_nextCollision {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     χ.outgoingDir (χ.nextParam s v) (χ.nextTangential s v) =
       (ℝ ∙ deriv χ (χ.nextParam s v)).reflection (χ.outgoingDir s v) := by
@@ -410,13 +428,13 @@ theorem nextTangential_add_period {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
   rw [nextTangential_def, nextTangential_def, χ.nextParam_add_period hv, χ.deriv_add_period,
     χ.outgoingDir_add_period]
 
-/-- The next-collision map commutes with the deck translation `τ(s, v) = (s + L, v)`. -/
+/-- The next-collision map commutes with the deck translation $`\tau(s, v) = (s + L, v)`. -/
 theorem nextCollision_add_period {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) :
     χ.nextCollision (x.1 + χ.period, x.2) =
       ((χ.nextCollision x).1 + χ.period, (χ.nextCollision x).2) := by
   simp [χ.nextParam_add_period hx, χ.nextTangential_add_period hx]
 
-/-- The next-collision map sends the strip `ℝ × (-1, 1)` to itself. -/
+/-- The next-collision map sends the strip $`\mathbb{R} \times (-1, 1)` to itself. -/
 theorem nextCollision_snd_mem_Ioo {x : ℝ × ℝ} (hx : x.2 ∈ Ioo (-1) 1) :
     (χ.nextCollision x).2 ∈ Ioo (-1) 1 :=
   χ.nextTangential_mem_Ioo hx

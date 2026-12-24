@@ -11,16 +11,20 @@ import TauCeti.Algebra.Module.ZLattice.Quotient
 public import TauCeti.Algebra.Module.ZLattice.SuccessiveMinima
 public import TauCeti.Analysis.Normed.Group.Quotient
 import TauCeti.Geometry.Manifold.Riemannian.FlatTorus.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice flat tori as hard-sphere position spaces
 
-For any integer submodule `L` of Euclidean space, the quotient projection is injective on
-every open ball of radius `LatticeTorus.injectivityRadius L`. This radius is half
-the first successive minimum in positive dimension and infinity in dimension zero.
+For any integer submodule $`L` of Euclidean space, the quotient projection is injective on every
+open ball of radius
+{forward_lean (ns := TauCeti.HardSphere.LatticeTorus)}`LatticeTorus.injectivityRadius L`. This
+radius is half the first successive minimum in positive dimension and infinity in dimension zero.
 
 For a discrete full lattice the radius is positive and the quotient is a compact flat
-position space. Its Haar measure has total mass equal to the covolume of `L`.
+position space. Its Haar measure has total mass equal to the covolume of $`L`.
 -/
 
 public noncomputable section
@@ -36,22 +40,23 @@ local notation "E[" n "]" => EuclideanSpace ℝ (Fin n)
 
 variable (L : Submodule ℤ E[d])
 
-/-- The additive quotient of Euclidean space by `L`, a flat torus when `L` is a full lattice. -/
+/-- The additive quotient of Euclidean space by {lean}`L`, a flat torus when {lean}`L` is a full
+lattice. -/
 abbrev LatticeTorus := E[d] ⧸ L.toAddSubgroup
 
 namespace LatticeTorus
 
-/-! ### Quotient projection -/
+/-! ## Quotient projection -/
 
-/-- The additive quotient projection, the Euclidean covering map when `L` is discrete. -/
+/-- The additive quotient projection, the Euclidean covering map when {lean}`L` is discrete. -/
 def mk : E[d] →+ LatticeTorus L := QuotientAddGroup.mk' L.toAddSubgroup
 
-/-- The underlying function of `mk L` is the quotient map. -/
+/-- The underlying function of {lean}`mk L` is the quotient map. -/
 theorem coe_mk : ⇑(mk L) = ((↑) : E[d] → E[d] ⧸ L.toAddSubgroup) :=
   QuotientAddGroup.coe_mk' L.toAddSubgroup
 
-/-- The function induced on a lattice torus by an `L`-periodic function `g` on `ℝ^d` takes the
-value `g a` at the class `mk L a`. -/
+/-- The function induced on a lattice torus by an {lean}`L`-periodic function {lean}`g` on
+$`\mathbb{R}^d` takes the value {lean}`g a` at the class {lean}`mk L a`. -/
 @[simp]
 theorem liftPeriodic_mk {α : Type*} (g : E[d] → α)
     (hg : ∀ a, ∀ v ∈ L.toAddSubgroup, g (a + v) = g a) (a : E[d]) :
@@ -59,12 +64,12 @@ theorem liftPeriodic_mk {α : Type*} (g : E[d] → α)
   rw [coe_mk]
   exact QuotientAddGroup.liftPeriodic_mk _ _ _ a
 
-/-- Two vectors represent the same class exactly when their difference lies in `L`. -/
+/-- Two vectors represent the same class exactly when their difference lies in {lean}`L`. -/
 theorem mk_eq_mk_iff {a b : E[d]} : mk L a = mk L b ↔ a - b ∈ L := by
   rw [coe_mk]
   exact QuotientAddGroup.eq_iff_sub_mem
 
-/-- A vector projects to zero exactly when it lies in `L`. -/
+/-- A vector projects to zero exactly when it lies in {lean}`L`. -/
 @[simp]
 theorem mk_eq_zero_iff {a : E[d]} : mk L a = 0 ↔ a ∈ L := by
   rw [coe_mk]
@@ -81,7 +86,8 @@ theorem isOpenMap_mk : IsOpenMap (mk L) := by
   rw [coe_mk]
   exact QuotientAddGroup.isOpenMap_coe
 
-/-- Pushing the restriction of `μ` to `s` through the projection gives total mass `μ s`. -/
+/-- Pushing the restriction of {lean}`μ` to {lean}`s` through the projection gives total mass
+{lean}`μ s`. -/
 theorem map_restrict_apply_univ {μ : Measure E[d]} (s : Set E[d]) :
     (μ.restrict s).map (mk L) univ = μ s := by
   rw [coe_mk, Measure.map_apply measurable_quotient_mk'' MeasurableSet.univ, preimage_univ,

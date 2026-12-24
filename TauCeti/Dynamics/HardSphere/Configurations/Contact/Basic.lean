@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Sym.Sym2
 public import TauCeti.Data.Sym.Sym2
 public import TauCeti.Dynamics.HardSphere.Configurations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contact pairs in hard-sphere phase space
@@ -16,10 +19,10 @@ Contact pairs record the distinct particle labels whose positions are exactly on
 A contact matching has no two different contact pairs sharing a particle. The definitions apply
 to arbitrary pseudometric positions and arbitrary velocity labels.
 
-The contact partner of a particle `i` (`TauCeti.HardSphere.contactPartner`) is a particle at
-contact with `i`, or `i` itself when there is none. For a contact matching it is the unique
-particle at contact with `i`, and the partner function is an involution
-(`TauCeti.HardSphere.contactPartner_involutive`).
+The contact partner of a particle $`i` ({forward}`TauCeti.HardSphere.contactPartner`) is a particle
+at contact with $`i`, or $`i` itself when there is none. For a contact matching it is the unique
+particle at contact with $`i`, and the partner function is an involution
+({forward}`TauCeti.HardSphere.contactPartner_involutive`).
 -/
 
 public section
@@ -30,12 +33,12 @@ open _root_.HardSphere Set
 
 variable {X V : Type*} [PseudoMetricSpace X] {N : ℕ}
 
-/-- The unordered contact pairs of a phase point at diameter `ε`. -/
+/-- The unordered contact pairs of a phase point at diameter {lean}`ε`. -/
 def contactPairs (ε : ℝ) (Z : Fin N → X × V) : Set (Sym2 (Fin N)) :=
   Sym2.fromRel (r := fun i j ↦ i ≠ j ∧ dist (Z i).1 (Z j).1 = ε)
     ⟨fun _ _ h ↦ ⟨h.1.symm, (dist_comm _ _).trans h.2⟩⟩
 
-/-- Membership of a represented pair means distinct labels at separation exactly `ε`. -/
+/-- Membership of a represented pair means distinct labels at separation exactly {lean}`ε`. -/
 @[simp] theorem mk_mem_contactPairs {ε : ℝ} {Z : Fin N → X × V} {i j : Fin N} :
     s(i, j) ∈ contactPairs ε Z ↔ i ≠ j ∧ dist (Z i).1 (Z j).1 = ε :=
   Sym2.fromRel_prop
@@ -117,10 +120,10 @@ theorem isContactMatching_of_subsingleton {ε : ℝ} {Z : Fin N → X × V}
     (h : (contactPairs ε Z).Subsingleton) : IsContactMatching ε Z :=
   h.pairwise _
 
-/-! ### Contact partners -/
+/-! ## Contact partners -/
 
-/-- The **contact partner** of `i`: a particle at contact with `i`, or `i` itself if there is
-none. When the contact pairs form a matching it is the unique particle at contact with `i`. -/
+/-- The *contact partner* of $`i`: a particle at contact with $`i`, or $`i` itself if there is
+none. When the contact pairs form a matching it is the unique particle at contact with $`i`. -/
 noncomputable def contactPartner (ε : ℝ) (Z : Fin N → X × V) : Fin N → Fin N :=
   (contactPairs ε Z).pairPartner
 
@@ -140,7 +143,7 @@ theorem mk_contactPartner_mem_contactPairs_of_ne {ε : ℝ} {Z : Fin N → X × 
   by_contra h'
   exact h (contactPartner_of_not_exists fun hex ↦ h' (mk_contactPartner_mem_contactPairs hex))
 
-/-- For a contact matching, the partner of `i` is the particle at contact with `i`. -/
+/-- For a contact matching, the partner of {lean}`i` is the particle at contact with {lean}`i`. -/
 theorem contactPartner_eq_of_mem {ε : ℝ} {Z : Fin N → X × V} (hM : IsContactMatching ε Z)
     {i j : Fin N} (h : s(i, j) ∈ contactPairs ε Z) : contactPartner ε Z i = j := by
   have hk := mk_contactPartner_mem_contactPairs ⟨j, h⟩
@@ -167,7 +170,8 @@ theorem contactPartner_congr {ε : ℝ} {Z Z' : Fin N → X × V} (h : ∀ i, (Z
     contactPartner ε Z = contactPartner ε Z' := by
   rw [contactPartner, contactPartner, contactPairs_congr h]
 
-/-- For a contact matching, relabelling by `e` conjugates the partner function by `e`. -/
+/-- For a contact matching, relabelling by {lean}`e` conjugates the partner function by {lean}`e`.
+-/
 theorem contactPartner_comp {ε : ℝ} {Z : Fin N → X × V} (hM : IsContactMatching ε Z)
     (e : Equiv.Perm (Fin N)) (i : Fin N) :
     contactPartner ε (Z ∘ e) i = e.symm (contactPartner ε Z (e i)) := by

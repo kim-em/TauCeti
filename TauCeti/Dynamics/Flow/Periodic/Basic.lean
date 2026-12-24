@@ -9,6 +9,9 @@ public import TauCeti.Dynamics.Flow.TimeDependent
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Dynamics.FixedPoints.Defs
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic solutions of time-dependent vector fields
@@ -19,17 +22,18 @@ initial point is fixed by the return map. Evaluation at the initial time gives a
 between periodic solutions of the differential equation and fixed points of that map.
 
 The results apply to Banach spaces whenever the suspended field is globally Lipschitz, the
-hypothesis of `TauCeti.timeDependentFlow`. In particular they apply to the time-dependent
-Hamiltonian evolution by taking `v t x = omega.hamiltonianVectorField (H t) x`. The period is an
-arbitrary real number; taking it to be one gives the parametrized periodic trajectories used in
-Hamiltonian dynamics. No minimal-period assertion is made. A solution through an isolated fixed
-point of the return map, such as a nondegenerate one, is isolated among the periodic solutions: no
-other periodic solution starts close to it
-(`TauCeti.exists_pos_forall_periodic_eq_of_eventually_not_isFixedPt`).
+hypothesis of {name}`TauCeti.timeDependentFlow`. In particular they apply to the time-dependent
+Hamiltonian evolution by taking
+$`v(t, x) = \operatorname{hamiltonianVectorField}_{\omega}(H(t))(x)`. The period is an arbitrary
+real number; taking it to be one gives the parametrized periodic trajectories used in Hamiltonian
+dynamics. No minimal-period assertion is made. A solution through an isolated fixed point of the
+return map, such as a nondegenerate one, is isolated among the periodic solutions: no other periodic
+solution starts close to it
+({forward}`TauCeti.exists_pos_forall_periodic_eq_of_eventually_not_isFixedPt`).
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, the discussion of time-dependent
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, the discussion of time-dependent
   Hamiltonian flows and their periodic orbits.
 -/
 
@@ -54,8 +58,8 @@ theorem timeDependentFlow_add_period (hT : Periodic v T) (s t : ℝ) (x : E) :
       (hasDerivAt_timeDependentFlow v hv (s + T) (u + T) x).comp_add_const u T
   simpa only [timeDependentFlow_self] using eq_timeDependentFlow v hv hsol s t
 
-/-- For a time-periodic field, evolving for a period and then to time `t` gives the value at
-`t + T` of the original trajectory. -/
+/-- For a time-periodic field, evolving for a period and then to time {lean}`t` gives the value at
+$`t + T` of the original trajectory. -/
 theorem timeDependentFlow_add_period_right (hT : Periodic v T) (s t : ℝ) (x : E) :
     timeDependentFlow v hv s (t + T) x =
       timeDependentFlow v hv s t (timeDependentFlow v hv s (s + T) x) := by
@@ -118,11 +122,12 @@ theorem periodicSolutionEquivFixedPoints_symm_apply (hT : Periodic v T) (s : ℝ
       timeDependentFlow v hv s t x :=
   (rfl)
 
-/-- **Periodic solutions through isolated fixed points are isolated.** If the value `x s` of a
-solution `x` is isolated among the fixed points of the return map from time `s` to time `s + T`,
-then every `T`-periodic solution `y` with `y s` close enough to `x s` is `x` itself. For a
-nondegenerate fixed point the isolation is
-`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`. -/
+/-- *Periodic solutions through isolated fixed points are isolated.* If the value {lean}`x s` of a
+solution {lean}`x` is isolated among the fixed points of the return map from time {lean}`s` to time
+$`s + T`, then every {lean}`T`-periodic solution $`y` with $`y(s)` close enough to {lean}`x s` is
+{lean}`x` itself. For a nondegenerate fixed point the isolation is
+{name (scope := "TauCeti.Geometry.Manifold.MFDeriv.FixedPoint")}`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`.
+-/
 theorem exists_pos_forall_periodic_eq_of_eventually_not_isFixedPt {x : ℝ → E}
     (hx : ∀ t, HasDerivAt x (v t (x t)) t) {s : ℝ}
     (hiso : ∀ᶠ p in 𝓝[≠] x s, ¬IsFixedPt (timeDependentFlow v hv s (s + T)) p) :

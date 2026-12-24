@@ -9,37 +9,43 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Scatter
 public import TauCeti.Dynamics.HardSphere.Configurations.SignedContact
 public import TauCeti.Dynamics.HardSphere.FreeFlow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hard-sphere trajectories
 
-A **trajectory** of `N` hard spheres of diameter `ε` in a flat position space `X`, on a set of
-times `J`, is a path `Z = (X, V) : ℝ → (Fin N → X × E)` such that, at the times of `J`
-(`TauCeti.HardSphere.IsTrajectory`):
+A *trajectory* of $`N` hard spheres of diameter $`\varepsilon` in a flat position space $`X`, on a
+set of times $`J`, is a path $`Z = (X, V) : \mathbb{R} \to (\operatorname{Fin}(N) \to X \times E)`
+such that, at the times of $`J` ({forward}`TauCeti.HardSphere.IsTrajectory`):
 
-1. the configuration lies in the closed hard-core set `{‖x_i − x_j‖ ≥ ε}`;
-2. positions are the time integrals of the velocities, `x_i(t) = x_i(s) + π(∫_s^t v_i)`;
-3. the velocities are constant on every order-connected part of `J` avoiding a set of times that
+1. the configuration lies in the closed hard-core set
+   $`\{\lVert x_i - x_j \rVert \ge \varepsilon\}`;
+2. positions are the time integrals of the velocities, $`x_i(t) = x_i(s) + \pi(\int_s^t v_i)`;
+3. the velocities are constant on every order-connected part of $`J` avoiding a set of times that
    is finite in every bounded interval;
 4. the contact pairs form a matching;
-5. every contact pair is outgoing, `⟨v_i − v_j, ν_ij⟩ > 0`;
-6. the state is right-continuous within `J`;
-7. the left limit of the state within `J` is its contact scattering `σ_M Z(t)`, so that the
-   velocities before a collision are `σ_M` of the velocities after it.
+5. every contact pair is outgoing, $`\langle v_i - v_j, \nu_{ij}\rangle > 0`;
+6. the state is right-continuous within $`J`;
+7. the left limit of the state within $`J` is its contact scattering $`\sigma_M Z(t)`, so that the
+   velocities before a collision are $`\sigma_M` of the velocities after it.
 
 So velocities are right-continuous: at a collision time the state carries the outgoing
-velocities. Only the values on `J` are constrained, and nothing is assumed on `ε`.
+velocities. Only the values on $`J` are constrained, and nothing is assumed on $`\varepsilon`.
 
-On an order-connected `J`, a trajectory is a free motion just after each time `t` of `J`,
-`Z(r) = S_{r − t} Z(t)` (`TauCeti.HardSphere.IsTrajectory.eventually_eq_freeFlow_nhdsWithin_Ici`),
-and just before it the free motion of the scattered state, `Z(r) = S_{r − t}(σ_M Z(t))`
-(`TauCeti.HardSphere.IsTrajectory.eventually_eq_freeFlow_contactScatter_nhdsWithin_Iio`), where
-`S` is the free flow; `TauCeti.HardSphere.IsTrajectory.eventually_eq_freeFlow_nhdsWithin` combines
-the two. Consequently, positions are continuous
-(`TauCeti.HardSphere.IsTrajectory.continuousOn_fst`), and a trajectory without contacts after a
-time `s` is the free motion of its state at `s` (`TauCeti.HardSphere.IsTrajectory.eq_freeFlow`).
-A free motion that stays strictly separated is a trajectory
-(`TauCeti.HardSphere.isTrajectory_freeFlow`).
+On an order-connected $`J`, a trajectory is a free motion just after each time $`t` of $`J`,
+$`Z(r) = S_{r - t} Z(t)`
+({forward}`TauCeti.HardSphere.IsTrajectory.eventually_eq_freeFlow_nhdsWithin_Ici`), and just before
+it the free motion of the scattered state, $`Z(r) = S_{r - t}(\sigma_M Z(t))`
+({forward}`TauCeti.HardSphere.IsTrajectory.eventually_eq_freeFlow_contactScatter_nhdsWithin_Iio`),
+where $`S` is the free flow;
+{forward}`TauCeti.HardSphere.IsTrajectory.eventually_eq_freeFlow_nhdsWithin` combines the two.
+Consequently, positions are continuous
+({forward}`TauCeti.HardSphere.IsTrajectory.continuousOn_fst`), and a trajectory without contacts
+after a time $`s` is the free motion of its state at $`s`
+({forward}`TauCeti.HardSphere.IsTrajectory.eq_freeFlow`). A free motion that stays strictly
+separated is a trajectory ({forward}`TauCeti.HardSphere.isTrajectory_freeFlow`).
 
 ## References
 
@@ -63,12 +69,12 @@ open _root_.HardSphere FlatPositionSpace
 variable {d N : ℕ} {X : Type*} [NormedAddCommGroup X] [ProperSpace X] [MeasureSpace X]
   [BorelSpace X] [FlatPositionSpace d X]
 
-/-- A **hard-sphere trajectory** on a set of times `J` for the diameter `ε`: at every time of `J`
-the configuration is weakly separated, positions are the time integrals of the velocities, the
-velocities are constant on the order-connected parts of `J` avoiding a locally finite set of
-times, the contact pairs form a matching and are outgoing, the state is right-continuous within
-`J`, and its left limit within `J` is the contact scattering of the state. The values outside `J`
-are not constrained. -/
+/-- A *hard-sphere trajectory* on a set of times {lean}`J` for the diameter {lean}`ε`: at every time
+of {lean}`J` the configuration is weakly separated, positions are the time integrals of the
+velocities, the velocities are constant on the order-connected parts of {lean}`J` avoiding a locally
+finite set of times, the contact pairs form a matching and are outgoing, the state is
+right-continuous within {lean}`J`, and its left limit within {lean}`J` is the contact scattering of
+the state. The values outside {lean}`J` are not constrained. -/
 structure IsTrajectory (d : ℕ) [FlatPositionSpace d X] (ε : ℝ) (J : Set ℝ)
     (Z : ℝ → Fin N → X × EuclideanSpace ℝ (Fin d)) : Prop where
   /-- At every time the configuration lies in the closed hard-core set. -/
@@ -76,7 +82,7 @@ structure IsTrajectory (d : ℕ) [FlatPositionSpace d X] (ε : ℝ) (J : Set ℝ
   /-- Positions are the time integrals of the velocities. -/
   fst_eq_add_cover_integral : ∀ s ∈ J, ∀ t ∈ J, s ≤ t → ∀ i,
     (Z t i).1 = (Z s i).1 + cover (∫ r in s..t, (Z r i).2)
-  /-- The velocities are constant on the order-connected parts of `J` that avoid a set of
+  /-- The velocities are constant on the order-connected parts of {lean}`J` that avoid a set of
   collision times finite in every bounded interval. -/
   exists_snd_eq : ∃ T ⊆ J, (∀ a b, (T ∩ Icc a b).Finite) ∧
     ∀ I ⊆ J, I.OrdConnected → Disjoint I T → ∀ s ∈ I, ∀ t ∈ I, ∀ i, (Z s i).2 = (Z t i).2
@@ -85,14 +91,14 @@ structure IsTrajectory (d : ℕ) [FlatPositionSpace d X] (ε : ℝ) (J : Set ℝ
   /-- At every time every contact pair is outgoing. -/
   normalVelocity_pos : ∀ t ∈ J, ∀ i j, s(i, j) ∈ contactPairs ε (Z t) →
     0 < normalVelocity d ε (Z t) i j
-  /-- The state is right-continuous within `J`. -/
+  /-- The state is right-continuous within {lean}`J`. -/
   continuousWithinAt_Ioi : ∀ t ∈ J, ContinuousWithinAt Z (J ∩ Ioi t) t
-  /-- The left limit of the state within `J` is its contact scattering. -/
+  /-- The left limit of the state within {lean}`J` is its contact scattering. -/
   tendsto_contactScatter : ∀ t ∈ J, Tendsto Z (𝓝[J ∩ Iio t] t) (𝓝 (contactScatter d ε (Z t)))
 
 variable {ε : ℝ} {J : Set ℝ} {Z : ℝ → Fin N → X × EuclideanSpace ℝ (Fin d)}
 
-/-- **Restriction**: a trajectory on `J` is a trajectory on every subset of `J`. -/
+/-- *Restriction*: a trajectory on {lean}`J` is a trajectory on every subset of {lean}`J`. -/
 theorem IsTrajectory.mono {J' : Set ℝ} (hZ : IsTrajectory d ε J Z) (hJ' : J' ⊆ J) :
     IsTrajectory d ε J' Z where
   mem_hardCoreSet t ht := hZ.mem_hardCoreSet t (hJ' ht)
@@ -131,8 +137,8 @@ private theorem snd_eq_of_tendsto {ι Y V : Type*} [TopologicalSpace Y] [Topolog
   tendsto_nhds_unique (tendsto_const_nhds.congr' (hv.mono fun _ h ↦ h.symm))
     ((continuous_snd.tendsto _).comp (tendsto_pi_nhds.1 hZ i))
 
-/-- **Free motion after each time**: just after a time `t` of an order-connected `J`, a trajectory
-is the free motion of its state at `t`, `Z(r) = S_{r − t} Z(t)`. -/
+/-- *Free motion after each time*: just after a time {lean}`t` of an order-connected {lean}`J`, a
+trajectory is the free motion of its state at {lean}`t`, $`Z(r) = S_{r - t} Z(t)`. -/
 theorem IsTrajectory.eventually_eq_freeFlow_nhdsWithin_Ici (hZ : IsTrajectory d ε J Z)
     (hJ : J.OrdConnected) {t : ℝ} (ht : t ∈ J) :
     ∀ᶠ r in 𝓝[J ∩ Ici t] t, Z r = freeFlow d X N (r - t) (Z t) := by
@@ -163,9 +169,9 @@ theorem IsTrajectory.eventually_eq_freeFlow_nhdsWithin_Ici (hZ : IsTrajectory d 
       fun q hq ↦ (hconst q (Ioo_subset_Ioc_self hq) i).trans (hv i),
     intervalIntegral.integral_const]
 
-/-- **Free motion before each time**: just before a time `t` of an order-connected `J`, a
-trajectory is the free motion of the contact scattering of its state at `t`,
-`Z(r) = S_{r − t}(σ_M Z(t))`. -/
+/-- *Free motion before each time*: just before a time {lean}`t` of an order-connected {lean}`J`, a
+trajectory is the free motion of the contact scattering of its state at {lean}`t`,
+$`Z(r) = S_{r - t}(\sigma_M Z(t))`. -/
 theorem IsTrajectory.eventually_eq_freeFlow_contactScatter_nhdsWithin_Iio
     (hZ : IsTrajectory d ε J Z) (hJ : J.OrdConnected) {t : ℝ} (ht : t ∈ J) :
     ∀ᶠ r in 𝓝[J ∩ Iio t] t, Z r = freeFlow d X N (r - t) (contactScatter d ε (Z t)) := by
@@ -196,9 +202,9 @@ theorem IsTrajectory.eventually_eq_freeFlow_contactScatter_nhdsWithin_Iio
   -- the two displacements add up to `(t - r) + (r - t) = 0`
   simp [add_assoc, ← map_add, ← add_smul]
 
-/-- **Free motion around each time**: near a time `t` of an order-connected `J`, a trajectory is
-the free motion of its state at `t` after `t` and of the contact scattering of that state before
-`t`. -/
+/-- *Free motion around each time*: near a time {lean}`t` of an order-connected {lean}`J`, a
+trajectory is the free motion of its state at {lean}`t` after {lean}`t` and of the contact
+scattering of that state before {lean}`t`. -/
 theorem IsTrajectory.eventually_eq_freeFlow_nhdsWithin (hZ : IsTrajectory d ε J Z)
     (hJ : J.OrdConnected) {t : ℝ} (ht : t ∈ J) :
     ∀ᶠ r in 𝓝[J] t,
@@ -212,10 +218,10 @@ theorem IsTrajectory.eventually_eq_freeFlow_nhdsWithin (hZ : IsTrajectory d ε J
       with r hr hrt
     rwa [ite_eq_right (not_lt.2 hrt.2)]
 
-/-- **Free motion between contacts**: on an order-connected `J`, a trajectory that has no contact
-at the times of `J` after `s` is the free motion of its state at `s` from `s` on,
-`Z(t) = S_{t − s} Z(s)`. Restrict a trajectory with `TauCeti.HardSphere.IsTrajectory.mono` to
-apply this on an interval free of contacts. -/
+/-- *Free motion between contacts*: on an order-connected {lean}`J`, a trajectory that has no
+contact at the times of {lean}`J` after {lean}`s` is the free motion of its state at {lean}`s` from
+{lean}`s` on, $`Z(t) = S_{t - s} Z(s)`. Restrict a trajectory with
+{name}`TauCeti.HardSphere.IsTrajectory.mono` to apply this on an interval free of contacts. -/
 theorem IsTrajectory.eq_freeFlow (hZ : IsTrajectory d ε J Z) (hJ : J.OrdConnected) {s : ℝ}
     (hs : s ∈ J) (hc : ∀ q ∈ J, s < q → contactPairs ε (Z q) = ∅) {t : ℝ} (ht : t ∈ J)
     (hst : s ≤ t) : Z t = freeFlow d X N (t - s) (Z s) := by
@@ -233,8 +239,8 @@ theorem IsTrajectory.eq_freeFlow (hZ : IsTrajectory d ε J Z) (hJ : J.OrdConnect
     · rfl
   rw [sub_eq_add_neg, Flow.map_add, key, ← Flow.map_add, add_neg_cancel, Flow.map_zero_apply]
 
-/-- **Continuity of positions**: along a trajectory on an order-connected `J`, every position is
-continuous on `J`. -/
+/-- *Continuity of positions*: along a trajectory on an order-connected {lean}`J`, every position is
+continuous on {lean}`J`. -/
 theorem IsTrajectory.continuousOn_fst (hZ : IsTrajectory d ε J Z) (hJ : J.OrdConnected)
     (i : Fin N) : ContinuousOn (fun t ↦ (Z t i).1) J := by
   intro t ht
@@ -253,8 +259,8 @@ theorem IsTrajectory.continuousOn_fst (hZ : IsTrajectory d ε J Z) (hJ : J.OrdCo
         congrArg (fun W ↦ (W i).1) hr)
       (by rw [sub_self, Flow.map_zero_apply])
 
-/-- **Free motion without contacts is a trajectory**: a free motion whose configurations are
-strictly separated at every time of `J` is a trajectory on `J`. -/
+/-- *Free motion without contacts is a trajectory*: a free motion whose configurations are
+strictly separated at every time of {lean}`J` is a trajectory on {lean}`J`. -/
 theorem isTrajectory_freeFlow {Z₀ : Fin N → X × EuclideanSpace ℝ (Fin d)}
     (h : ∀ t ∈ J, freeFlow d X N t Z₀ ∈ openHardCoreSet ε N) :
     IsTrajectory d ε J fun t ↦ freeFlow d X N t Z₀ := by

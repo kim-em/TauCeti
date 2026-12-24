@@ -9,13 +9,16 @@ public import Mathlib.Dynamics.Ergodic.Action.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
 import TauCeti.Dynamics.Ergodic.Action.AEInvariants
 
+set_option doc.verso true
+
 /-!
 # Positive intersections under ergodic actions
 
-For an s-finite measure, countably many translates of a null measurable set of
-positive measure cover almost every point if the group action is ergodic.
-For the same s-finite measure and ergodic action, if `A` and `B` have positive measure
-and `B` is null measurable, there is some `g` such that `μ (A ∩ (g • ·) ⁻¹' B) ≠ 0`.
+For an s-finite measure, countably many translates of a null measurable set of positive measure
+cover almost every point if the group action is ergodic. For the same s-finite measure and ergodic
+action, if $`A` and $`B` have positive measure and $`B` is null measurable, there is some $`g` such
+that
+{forward_lean (ns := MeasureTheory)}`∀ {X G : Type} [MeasurableSpace X] [Group G] [MulAction G X] (μ : MeasureTheory.Measure X) (A B : Set X) (g : G), μ (A ∩ (g • ·) ⁻¹' B) ≠ 0`.
 The group needs no topology.
 
 ## References

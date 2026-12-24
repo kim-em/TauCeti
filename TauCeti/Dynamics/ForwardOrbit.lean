@@ -9,48 +9,54 @@ public import Mathlib.Data.Set.Function
 public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Filter.AtTopBot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The forward orbit of a point under a self-map
 
-For a self-map `f : α → α` of an arbitrary type and a point `x : α`, the *forward orbit* of `x`
-is the set `{f^[n] x | n : ℕ}` of all its iterates, including `x = f^[0] x` itself. In arithmetic
-dynamics a point is preperiodic exactly when its forward orbit is finite, and a point of canonical
-height zero is preperiodic because its forward orbit has bounded height; this file supplies the
-set-theoretic API for these arguments.
+For a self-map $`f : \alpha \to \alpha` of an arbitrary type and a point $`x : \alpha`, the _forward
+orbit_ of $`x` is the set {forward_lean}`{f^[n] x | n : ℕ}` of all its iterates, including
+{forward_lean}`x = f^[0] x` itself. In arithmetic dynamics a point is preperiodic exactly when its
+forward orbit is finite, and a point of canonical height zero is preperiodic because its forward
+orbit has bounded height; this file supplies the set-theoretic API for these arguments.
 
 ## Main definitions
 
-* `Function.forwardOrbit f x`: the forward orbit of `x` under `f`, the range of `n ↦ f^[n] x`.
+* {forward_lean}`Function.forwardOrbit f x`: the forward orbit of $`x` under $`f`, the range of
+  $`n \mapsto f^n x`.
 
 ## Main results
 
-* `Function.frequently_iterate_mem_iff` says that removal of an initial segment of an orbit
+* {forward}`Function.frequently_iterate_mem_iff` says that removal of an initial segment of an orbit
   preserves infinitely frequent visits.
-* `Function.mem_forwardOrbit`: `y` lies in the forward orbit of `x` iff `f^[n] x = y` for
-  some `n`.
-* `Function.mem_forwardOrbit_iff_exists_lt_ncard`: if the forward orbit of `x` is finite, every
-  point of it is reached in fewer iterations than the number of points of the orbit.
-* `Function.mem_forwardOrbit_iff_exists_lt_card`: on a finite type, every point of the forward
-  orbit of `x` is reached in fewer iterations than the number of points of the type.
-* `Function.forwardOrbit_eq_insert`: the forward orbit of `x` is `x` together with the forward
-  orbit of `f x`.
-* `Function.exists_iterate_eq_iff_exists_iterate_apply_eq`: a point `x ≠ y` reaches `y` under
-  iteration of `f` exactly when `f x` does.
-* `Set.MapsTo.forwardOrbit_subset_iff`: the forward orbit of `x` is the smallest set containing
-  `x` and mapped into itself by `f`.
-* `Function.Semiconj.image_forwardOrbit`: a semiconjugacy `g` from `fa` to `fb` maps the forward
-  orbit of `x` under `fa` onto the forward orbit of `g x` under `fb`.
+* {forward}`Function.mem_forwardOrbit`: $`y` lies in the forward orbit of $`x` iff $`f^n x = y` for
+  some $`n`.
+* {forward}`Function.mem_forwardOrbit_iff_exists_lt_ncard`: if the forward orbit of $`x` is finite,
+  every point of it is reached in fewer iterations than the number of points of the orbit.
+* {forward}`Function.mem_forwardOrbit_iff_exists_lt_card`: on a finite type, every point of the
+  forward orbit of $`x` is reached in fewer iterations than the number of points of the type.
+* {forward}`Function.forwardOrbit_eq_insert`: the forward orbit of $`x` is $`x` together with the
+  forward orbit of $`f(x)`.
+* {forward}`Function.exists_iterate_eq_iff_exists_iterate_apply_eq`: a point $`x \ne y` reaches $`y`
+  under iteration of $`f` exactly when $`f(x)` does.
+* {forward}`Set.MapsTo.forwardOrbit_subset_iff`: the forward orbit of $`x` is the smallest set
+  containing $`x` and mapped into itself by $`f`.
+* {forward}`Function.Semiconj.image_forwardOrbit`: a semiconjugacy $`g` from $`fa` to $`fb` maps the
+  forward orbit of $`x` under $`fa` onto the forward orbit of $`g(x)` under $`fb`.
 
-The forward orbit is the orbit of `x` under the `ℕ`-action `IterateMulAct f`
-(`MulAction.orbit_iterateMulAct`); as a range it is indexed directly by the number of iterations.
-Unlike the orbit of a group action, it only moves forwards: under `n ↦ n + 1` on `ℤ`, the point
-`1` is not in the forward orbit of `2`.
+The forward orbit is the orbit of $`x` under the $`\mathbb{N}`-action
+{name (scope := "Mathlib.GroupTheory.GroupAction.IterateAct")}`IterateMulAct` of $`f`
+({name (scope := "TauCeti.GroupTheory.GroupAction.Orbit.Basic")}`MulAction.orbit_iterateMulAct`); as
+a range it is indexed directly by the number of iterations. Unlike the orbit of a group action, it
+only moves forwards: under $`n \mapsto n + 1` on $`\mathbb{Z}`, the point $`1` is not in the forward
+orbit of $`2`.
 
 ## References
 
-* J. H. Silverman, *Lecture notes on arithmetic dynamics*, Arizona Winter School 2010, §1.
-* G. S. Call and J. H. Silverman, *Canonical heights on varieties with morphisms*,
+* J. H. Silverman, _Lecture notes on arithmetic dynamics_, Arizona Winter School 2010, §1.
+* G. S. Call and J. H. Silverman, _Canonical heights on varieties with morphisms_,
   Compositio Math. 89 (1993), §1.
 -/
 
@@ -63,14 +69,15 @@ namespace Function
 variable {α β : Type*} {f : α → α} {x y : α}
 
 open Filter in
-/-- An orbit visits `s` infinitely often if and only if its tail after `k` steps does. -/
+/-- An orbit visits {lean}`s` infinitely often if and only if its tail after {lean}`k` steps does.
+-/
 theorem frequently_iterate_mem_iff {s : Set α} (k : ℕ) :
     (∃ᶠ n in atTop, f^[n] (f^[k] x) ∈ s) ↔ ∃ᶠ n in atTop, f^[n] x ∈ s := by
   conv_rhs => rw [← map_add_atTop_eq_nat k, frequently_map]
   simp only [iterate_add_apply]
 
-/-- The forward orbit `{f^[n] x | n : ℕ}` of a point `x` under a self-map `f`. It contains `x`
-itself, as `f^[0] x`. -/
+/-- The forward orbit {lean}`{f^[n] x | n : ℕ}` of a point {lean}`x` under a self-map {lean}`f`. It
+contains {lean}`x` itself, as {lean}`f^[0] x`. -/
 def forwardOrbit (f : α → α) (x : α) : Set α :=
   range fun n : ℕ ↦ f^[n] x
 
@@ -93,12 +100,13 @@ theorem self_mem_forwardOrbit (f : α → α) (x : α) : x ∈ forwardOrbit f x 
 theorem apply_mem_forwardOrbit (f : α → α) (x : α) : f x ∈ forwardOrbit f x :=
   iterate_mem_forwardOrbit f x 1
 
-/-- The forward orbit of `x` is the smallest set containing `x` and mapped into itself by `f`. -/
+/-- The forward orbit of {lean}`x` is the smallest set containing {lean}`x` and mapped into itself
+by {lean}`f`. -/
 theorem _root_.Set.MapsTo.forwardOrbit_subset_iff {s : Set α} (hs : MapsTo f s s) :
     forwardOrbit f x ⊆ s ↔ x ∈ s :=
   ⟨fun h ↦ h (self_mem_forwardOrbit f x), fun hx _ ⟨n, hn⟩ ↦ hn ▸ hs.iterate n hx⟩
 
-/-- `f` maps the forward orbit of any point into itself. -/
+/-- {lean}`f` maps the forward orbit of any point into itself. -/
 theorem mapsTo_forwardOrbit (f : α → α) (x : α) : MapsTo f (forwardOrbit f x) (forwardOrbit f x) :=
   by rintro _ ⟨n, rfl⟩; exact ⟨n + 1, iterate_succ_apply' f n x⟩
 
@@ -113,7 +121,7 @@ theorem forwardOrbit_apply_iterate_subset (f : α → α) (x : α) (n : ℕ) :
 theorem forwardOrbit_apply_subset (f : α → α) (x : α) : forwardOrbit f (f x) ⊆ forwardOrbit f x :=
   forwardOrbit_apply_iterate_subset f x 1
 
-/-- The forward orbit of `x` is `x` together with the forward orbit of `f x`. -/
+/-- The forward orbit of {lean}`x` is {lean}`x` together with the forward orbit of {lean}`f x`. -/
 theorem forwardOrbit_eq_insert (f : α → α) (x : α) :
     forwardOrbit f x = insert x (forwardOrbit f (f x)) := by
   refine (insert_subset (self_mem_forwardOrbit f x) (forwardOrbit_apply_subset f x)).antisymm' ?_
@@ -121,14 +129,16 @@ theorem forwardOrbit_eq_insert (f : α → α) (x : α) :
   · exact mem_insert _ _
   · exact mem_insert_of_mem _ ⟨n, (iterate_succ_apply f n x).symm⟩
 
-/-- A point `x ≠ y` reaches `y` under iteration of `f` exactly when its image `f x` does. -/
+/-- A point $`x \ne y` reaches {lean}`y` under iteration of {lean}`f` exactly when its image
+{lean}`f x` does. -/
 theorem exists_iterate_eq_iff_exists_iterate_apply_eq (hxy : x ≠ y) :
     (∃ n : ℕ, f^[n] x = y) ↔ ∃ n : ℕ, f^[n] (f x) = y := by
   simp only [← mem_forwardOrbit, forwardOrbit_eq_insert f x, Set.mem_insert_iff, hxy.symm,
     false_or]
 
-/-- If every point reaches `y` by iterating `f`, there is a natural-valued height that
-strictly decreases under `f` away from `y`. The point `y` need not be fixed by `f`. -/
+/-- If every point reaches {lean}`y` by iterating {lean}`f`, there is a natural-valued height that
+strictly decreases under {lean}`f` away from {lean}`y`. The point {lean}`y` need not be fixed by
+{lean}`f`. -/
 theorem exists_height_of_forall_exists_iterate_eq (h : ∀ x : α, ∃ n : ℕ, f^[n] x = y) :
     ∃ d : α → ℕ, ∀ x, x ≠ y → d (f x) < d x := by
   classical
@@ -141,8 +151,8 @@ theorem exists_height_of_forall_exists_iterate_eq (h : ∀ x : α, ∃ n : ℕ, 
   rw [← iterate_succ_apply, Nat.succ_eq_add_one, Nat.sub_add_cancel hpos]
   exact Nat.find_spec (h x)
 
-/-- The forward orbit of `x` under an iterate `f^[k]` is contained in its forward orbit under
-`f`. -/
+/-- The forward orbit of {lean}`x` under an iterate $`f^k` is contained in its forward orbit under
+{lean}`f`. -/
 theorem forwardOrbit_iterate_subset (f : α → α) (x : α) (k : ℕ) :
     forwardOrbit f^[k] x ⊆ forwardOrbit f x := by
   rintro _ ⟨n, rfl⟩
@@ -156,18 +166,19 @@ theorem forwardOrbit_id (x : α) : forwardOrbit id x = {x} := by
 theorem IsFixedPt.forwardOrbit_eq (hx : IsFixedPt f x) : forwardOrbit f x = {x} := by
   simp [forwardOrbit, iterate_fixed hx]
 
-/-- A semiconjugacy `g` from `fa` to `fb` maps the forward orbit of `x` under `fa` onto the forward
-orbit of `g x` under `fb`. -/
+/-- A semiconjugacy {lean}`g` from {lean}`fa` to {lean}`fb` maps the forward orbit of {lean}`x`
+under {lean}`fa` onto the forward orbit of {lean}`g x` under {lean}`fb`. -/
 theorem Semiconj.image_forwardOrbit {fa : α → α} {fb : β → β} {g : α → β}
     (h : Semiconj g fa fb) (x : α) : g '' forwardOrbit fa x = forwardOrbit fb (g x) := by
   simp only [forwardOrbit, ← range_comp, comp_def, (h.iterate_right _).eq]
 
-/-- The forward orbit of `f x` is the image of the forward orbit of `x` under `f`. -/
+/-- The forward orbit of {lean}`f x` is the image of the forward orbit of {lean}`x` under {lean}`f`.
+-/
 theorem forwardOrbit_apply (f : α → α) (x : α) : forwardOrbit f (f x) = f '' forwardOrbit f x :=
   (Semiconj.image_forwardOrbit (Commute.refl f) x).symm
 
-/-- If the forward orbit of `x` is finite, a point `y` lies in it exactly when it is reached
-from `x` in fewer iterations of `f` than the number of points of the orbit. -/
+/-- If the forward orbit of {lean}`x` is finite, a point {lean}`y` lies in it exactly when it is
+reached from {lean}`x` in fewer iterations of {lean}`f` than the number of points of the orbit. -/
 theorem mem_forwardOrbit_iff_exists_lt_ncard (hfin : (forwardOrbit f x).Finite) :
     y ∈ forwardOrbit f x ↔ ∃ n < (forwardOrbit f x).ncard, f^[n] x = y := by
   classical
@@ -195,8 +206,8 @@ theorem mem_forwardOrbit_iff_exists_lt_ncard (hfin : (forwardOrbit f x).Finite) 
   rw [Nat.card_coe_set_eq, Nat.card_eq_fintype_card, Fintype.card_fin] at this
   omega
 
-/-- On a finite type, a point `y` lies in the forward orbit of `x` exactly when it is reached
-from `x` in fewer iterations of `f` than the number of points. -/
+/-- On a finite type, a point {lean}`y` lies in the forward orbit of {lean}`x` exactly when it is
+reached from {lean}`x` in fewer iterations of {lean}`f` than the number of points. -/
 theorem mem_forwardOrbit_iff_exists_lt_card [Finite α] :
     y ∈ forwardOrbit f x ↔ ∃ n < Nat.card α, f^[n] x = y := by
   refine ⟨fun h ↦ ?_, fun ⟨n, _, hn⟩ ↦ ⟨n, hn⟩⟩

@@ -9,13 +9,15 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Dynamics.HardSphere.Configurations.Contact.Basic
 
+set_option doc.verso true
+
 /-!
 # Collision configurations have measure zero
 
 When each position sphere of the contact radius is null, the contact constraint
 between two different particle labels gives a null set in product phase space.
 This supplies boundary nullity for the Euclidean hard-core configurations of Deng,
-Hani and Ma, *Long time derivation of the Boltzmann equation from hard sphere dynamics*, (1.1).
+Hani and Ma, _Long time derivation of the Boltzmann equation from hard sphere dynamics_, (1.1).
 -/
 
 public section

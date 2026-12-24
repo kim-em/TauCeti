@@ -9,33 +9,38 @@ public import TauCeti.Dynamics.NBody.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lagrange-Jacobi identity and bounded motions
 
-Along a solution `(x, v)` of the Newtonian `n`-body problem, the moment of inertia
-`I = Σ mⱼ ‖xⱼ‖²` has derivative `2 Σ mⱼ ⟪xⱼ, vⱼ⟫`, and the virial `J = Σ mⱼ ⟪xⱼ, vⱼ⟫` has
-derivative `2T - U`, with `T` the kinetic energy and `U` the force function. So `Ï = 4T - 2U`
-(the first identity is `TauCeti.NBody.hasDerivWithinAt_inertia`). This holds for all real
-masses and about every origin, because the forces sum to zero.
+Along a solution $`(x, v)` of the Newtonian $`n`-body problem, the moment of inertia
+$`I = \sum_j m_j \|x_j\|^2` has derivative $`2 \sum_j m_j \langle x_j, v_j \rangle`, and the virial
+$`J = \sum_j m_j \langle x_j, v_j \rangle` has derivative $`2T - U`, with $`T` the kinetic energy
+and $`U` the force function. So $`\ddot{I} = 4T - 2U` (the first identity is
+{name}`TauCeti.NBody.hasDerivWithinAt_inertia`). This holds for all real masses and about every
+origin, because the forces sum to zero.
 
-As a consequence, a solution on `[0, ∞)` with nonnegative masses, two of them positive, total
-momentum `0` and bounded mutual distances has negative energy: otherwise `Ï ≥ ε > 0` and the
-moment of inertia about the centre of mass would grow quadratically.
+As a consequence, a solution on $`[0, \infty)` with nonnegative masses, two of them positive, total
+momentum $`0` and bounded mutual distances has negative energy: otherwise
+$`\ddot{I} \ge \varepsilon > 0` and the moment of inertia about the centre of mass would grow
+quadratically.
 
 ## Main statements
 
-* `TauCeti.NBody.IsSolutionOn.hasDerivWithinAt_sum_mul_inner_sub`,
-  `TauCeti.NBody.IsSolutionOn.hasDerivWithinAt_sum_mul_inner`: the **Lagrange-Jacobi identity**,
-  the derivative `2T - U` of the virial about an arbitrary origin and about the origin.
-* `TauCeti.NBody.IsSolutionOn.energy_neg_of_bounded`: bounded motions with total momentum `0`
-  have negative energy.
+* {forward}`TauCeti.NBody.IsSolutionOn.hasDerivWithinAt_sum_mul_inner_sub`,
+  {forward}`TauCeti.NBody.IsSolutionOn.hasDerivWithinAt_sum_mul_inner`: the *Lagrange-Jacobi
+  identity*, the derivative $`2T - U` of the virial about an arbitrary origin and about the origin.
+* {forward}`TauCeti.NBody.IsSolutionOn.energy_neg_of_bounded`: bounded motions with total momentum
+  $`0` have negative energy.
 
 ## References
 
-* S. B. Volchan, *Some insights from total collapse*, arXiv:0803.2258v1 (2008), the
-  Lagrange-Jacobi lemma, p. 7, eq. (6), which reads `Ï' = 2T - U` for `I' = I/2`.
-* R. Montgomery, *The three-body problem and the shape sphere*, arXiv:1402.0841v1 (2014),
+* S. B. Volchan, _Some insights from total collapse_, arXiv:0803.2258v1 (2008), the
+  Lagrange-Jacobi lemma, p. 7, eq. (6), which reads $`\ddot{I}' = 2T - U` for $`I' = I/2`.
+* R. Montgomery, _The three-body problem and the shape sphere_, arXiv:1402.0841v1 (2014),
   Exercise 3(B), p. 5, and Corollary 1, p. 7.
 -/
 public section
@@ -53,9 +58,10 @@ namespace IsSolutionOn
 
 variable {m : Fin n → ℝ} {x v : ℝ → Fin n → E} {s : Set ℝ}
 
-/-- **The Lagrange-Jacobi identity.** Along a solution, the virial `Σ mⱼ ⟪xⱼ - c, vⱼ⟫` about an
-arbitrary origin `c` has derivative `2T - U`. With `hasDerivWithinAt_inertia` this gives
-`Ï = 4T - 2U` for the moment of inertia about `c`. -/
+/-- *The Lagrange-Jacobi identity.* Along a solution, the virial
+$`\sum_j m_j \langle x_j - c, v_j \rangle` about an arbitrary origin {lean}`c` has derivative
+$`2T - U`. With {name}`hasDerivWithinAt_inertia` this gives $`\ddot{I} = 4T - 2U` for the moment of
+inertia about {lean}`c`. -/
 theorem hasDerivWithinAt_sum_mul_inner_sub (h : IsSolutionOn m x v s) (c : E) {t : ℝ}
     (ht : t ∈ s) :
     HasDerivWithinAt (fun τ ↦ ∑ j, m j * ⟪x τ j - c, v τ j⟫)
@@ -69,16 +75,18 @@ theorem hasDerivWithinAt_sum_mul_inner_sub (h : IsSolutionOn m x v s) (c : E) {t
   simp only [mul_add, sum_add_distrib, real_inner_self_eq_norm_sq, kineticEnergy_def]
   linarith
 
-/-- **The Lagrange-Jacobi identity** about the origin: along a solution, the virial
-`Σ mⱼ ⟪xⱼ, vⱼ⟫` has derivative `2T - U`. -/
+/-- *The Lagrange-Jacobi identity* about the origin: along a solution, the virial
+$`\sum_j m_j \langle x_j, v_j \rangle` has derivative $`2T - U`. -/
 theorem hasDerivWithinAt_sum_mul_inner (h : IsSolutionOn m x v s) {t : ℝ} (ht : t ∈ s) :
     HasDerivWithinAt (fun τ ↦ ∑ j, m j * ⟪x τ j, v τ j⟫)
       (2 * kineticEnergy m (v t) - forceFunction m (x t)) s t := by
   simpa only [sub_zero] using h.hasDerivWithinAt_sum_mul_inner_sub 0 ht
 
-/-- If the energy is nonnegative and the force function is at least `δ` on `[0, ∞)`, the
-moment of inertia `I` about any origin `c` grows at least quadratically:
-`I(t) ≥ I(0) + 2 K(0) t + δ t²`, with `K = Σ mⱼ ⟪xⱼ - c, vⱼ⟫` the virial about `c`. -/
+/-- If the energy is nonnegative and the force function is at least {lean}`δ` on $`[0, \infty)`, the
+moment of inertia $`I` about any origin {lean}`c` grows at least quadratically:
+$`I(t) \ge I(0) + 2 K(0) t + \delta t^2`, with $`K = \sum_j m_j \langle x_j - c, v_j \rangle` the
+virial about {lean}`c`.
+-/
 private theorem inertia_sub_ge (h : IsSolutionOn m x v (Ici 0)) (c : E) {δ : ℝ}
     (hH : 0 ≤ energy m (x 0) (v 0)) (hU : ∀ t, 0 ≤ t → δ ≤ forceFunction m (x t)) {t : ℝ}
     (ht : 0 ≤ t) :
@@ -123,9 +131,9 @@ private theorem inertia_sub_ge (h : IsSolutionOn m x v (Ici 0)) (c : E) {δ : �
     ring
   · linarith [hKlow τ (Ico_subset_Icc_self hτ)]
 
-/-- **Bounded motions have negative energy.** Let `(x, v)` be a solution on `[0, ∞)` with
-nonnegative masses, two of them positive, total momentum `0`, and all mutual distances bounded
-on `[0, ∞)`. Then the energy is negative. -/
+/-- *Bounded motions have negative energy.* Let $`(x, v)` be a solution on $`[0, \infty)` with
+nonnegative masses, two of them positive, total momentum $`0`, and all mutual distances bounded
+on $`[0, \infty)`. Then the energy is negative. -/
 theorem energy_neg_of_bounded (h : IsSolutionOn m x v (Ici 0)) (hm : ∀ k, 0 ≤ m k)
     {i j : Fin n} (hij : i ≠ j) (hi : 0 < m i) (hj : 0 < m j)
     (hP : totalMomentum m (v 0) = 0) (hR : ∃ R, ∀ t, 0 ≤ t → ∀ k l, ‖x t k - x t l‖ ≤ R) :

@@ -12,6 +12,8 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.Factor
 import TauCeti.Dynamics.Flow.TimeSkew
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso true
+
 /-!
 # Entropy of the unit-interval average for continuous flows
 

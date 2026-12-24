@@ -11,41 +11,45 @@ public import TauCeti.Analysis.Normed.Operator.LinearIsometry.Eigenspace
 public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 public import TauCeti.MeasureTheory.Function.Lp.Const
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenfunctions of the Koopman operator of an ergodic map
 
-Let `T` preserve a measure `μ`. Composition with `T` is a linear isometry of `Lᵖ(μ)`, the Koopman
-operator `U f = f ∘ T` (`MeasureTheory.Lp.compMeasurePreservingₗᵢ`). A class `f` lies in its
-eigenspace for `c` exactly when `f ∘ T = c f` almost everywhere
-(`MeasureTheory.Lp.mem_eigenspace_compMeasurePreservingₗᵢ_iff`), and every eigenvalue has modulus
-one because `U` is an isometry (`LinearIsometry.norm_eq_one_of_hasEigenvalue`). The constants are
-eigenfunctions for `1` (`MeasureTheory.Lp.hasEigenvector_compMeasurePreservingₗᵢ_const`), and for
-`RCLike` scalars the conjugate of an eigenfunction for `c` is an eigenfunction for `conj c`
-(`MeasureTheory.Lp.hasEigenvector_compMeasurePreservingₗᵢ_star`).
+Let $`T` preserve a measure $`\mu`. Composition with $`T` is a linear isometry of $`L^p(\mu)`, the
+Koopman operator $`U f = f \circ T` ({name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ`). A class $`f`
+lies in its eigenspace for $`c` exactly when $`f \circ T = c f` almost everywhere
+({forward}`MeasureTheory.Lp.mem_eigenspace_compMeasurePreservingₗᵢ_iff`), and every eigenvalue has
+modulus one because $`U` is an isometry ({name}`LinearIsometry.norm_eq_one_of_hasEigenvalue`). The
+constants are eigenfunctions for $`1`
+({forward}`MeasureTheory.Lp.hasEigenvector_compMeasurePreservingₗᵢ_const`), and for {name}`RCLike`
+scalars the conjugate of an eigenfunction for $`c` is an eigenfunction for $`\operatorname{conj}(c)`
+({forward}`MeasureTheory.Lp.hasEigenvector_compMeasurePreservingₗᵢ_star`).
 
 For an ergodic map the eigenfunctions, with values in a normed field, are rigid.
 
 * An eigenfunction has constant nonzero modulus
-  (`Ergodic.exists_ae_eq_const_norm_of_hasEigenvector`): its modulus is invariant under `T`, hence
-  almost everywhere constant. In particular it is almost everywhere nonzero
-  (`Ergodic.ae_ne_zero_of_hasEigenvector`).
-* Every eigenvalue is simple (`Ergodic.eigenspace_eq_span_singleton`,
-  `Ergodic.finrank_eigenspace_eq_one`): the quotient of two eigenfunctions for the same eigenvalue
-  is invariant, hence constant. For a finite measure the eigenfunctions for `1` are the constants
-  (`Ergodic.eigenspace_one_eq_span_const`).
+  ({forward}`Ergodic.exists_ae_eq_const_norm_of_hasEigenvector`): its modulus is invariant under
+  $`T`, hence almost everywhere constant. In particular it is almost everywhere nonzero
+  ({forward}`Ergodic.ae_ne_zero_of_hasEigenvector`).
+* Every eigenvalue is simple ({forward}`Ergodic.eigenspace_eq_span_singleton`,
+  {forward}`Ergodic.finrank_eigenspace_eq_one`): the quotient of two eigenfunctions for the same
+  eigenvalue is invariant, hence constant. For a finite measure the eigenfunctions for $`1` are the
+  constants ({forward}`Ergodic.eigenspace_one_eq_span_const`).
 * For complex scalars and a finite nonzero measure the eigenvalues form a subgroup of the unit
-  circle (`Ergodic.koopmanEigenvalues`): since eigenfunctions have constant modulus, the product of
-  eigenfunctions for `c` and `d` is in `Lᵖ(μ)` and is an eigenfunction for `c * d`
-  (`Ergodic.hasEigenvalue_mul`), and the conjugate of an eigenfunction for `c` is one for
-  `c⁻¹ = conj c`.
+  circle ({forward}`Ergodic.koopmanEigenvalues`): since eigenfunctions have constant modulus, the
+  product of eigenfunctions for $`c` and $`d` is in $`L^p(\mu)` and is an eigenfunction for
+  $`c \cdot d` ({forward}`Ergodic.hasEigenvalue_mul`), and the conjugate of an eigenfunction for
+  $`c` is one for $`c^{-1} = \operatorname{conj}(c)`.
 
 These are the facts on which the theory of ergodic maps with discrete spectrum rests: the
 eigenvalue group is the invariant of the Halmos–von Neumann theorem.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Theorem 3.1.
 -/
 
@@ -62,8 +66,9 @@ namespace MeasureTheory.Lp
 
 /-! ### Eigenfunctions of the Koopman operator of a measure-preserving map -/
 
-/-- A class `f` lies in the eigenspace for `c` of the Koopman operator `g ↦ g ∘ T` of a
-measure-preserving map if and only if `f ∘ T = c • f` almost everywhere. -/
+/-- A class {lean}`f` lies in the eigenspace for {lean}`c` of the Koopman operator
+$`g \mapsto g \circ T` of a measure-preserving map if and only if $`f \circ T = c \cdot f` almost
+everywhere. -/
 theorem mem_eigenspace_compMeasurePreservingₗᵢ_iff {𝕜 E : Type*} [NormedCommRing 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (hT : MeasurePreserving T μ μ)
     {c : 𝕜} {f : Lp E p μ} :
@@ -71,7 +76,7 @@ theorem mem_eigenspace_compMeasurePreservingₗᵢ_iff {𝕜 E : Type*} [NormedC
   rw [mem_eigenspace_iff, LinearIsometry.coe_toLinearMap, compMeasurePreservingₗᵢ_apply, Lp.ext_iff,
     (coeFn_compMeasurePreserving f hT).congr_left, (coeFn_smul c f).congr_right]
 
-/-- For a finite nonzero measure, a nonzero constant is an eigenfunction for `1` of the Koopman
+/-- For a finite nonzero measure, a nonzero constant is an eigenfunction for $`1` of the Koopman
 operator of a measure-preserving map. -/
 theorem hasEigenvector_compMeasurePreservingₗᵢ_const {𝕜 E : Type*} [NormedCommRing 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [IsFiniteMeasure μ] [NeZero μ]
@@ -85,8 +90,8 @@ theorem hasEigenvector_compMeasurePreservingₗᵢ_const {𝕜 E : Type*} [Norme
   refine norm_eq_zero.1 (h.resolve_right ?_)
   exact (Real.rpow_pos_of_pos (measureReal_univ_pos (μ := μ)) _).ne'
 
-/-- The complex conjugate of an eigenfunction for `c` of the Koopman operator of a
-measure-preserving map is an eigenfunction for `conj c`. -/
+/-- The complex conjugate of an eigenfunction for {lean}`c` of the Koopman operator of a
+measure-preserving map is an eigenfunction for {lean}`conj c`. -/
 theorem hasEigenvector_compMeasurePreservingₗᵢ_star {𝕜 : Type*} [RCLike 𝕜]
     {hT : MeasurePreserving T μ μ} {c : 𝕜} {f : Lp 𝕜 p μ}
     (hf : HasEigenvector (compMeasurePreservingₗᵢ 𝕜 T hT).toLinearMap c f) :
@@ -111,8 +116,8 @@ namespace Ergodic
 variable {𝕜 : Type*} [NormedField 𝕜] (h : Ergodic T μ)
 include h
 
-/-- **Eigenfunctions of an ergodic map have constant modulus.** An eigenfunction `f ∘ T = c f` in
-`Lᵖ(μ)` of the Koopman operator of an ergodic map has almost everywhere constant, nonzero
+/-- *Eigenfunctions of an ergodic map have constant modulus.* An eigenfunction $`f \circ T = c f` in
+$`L^p(\mu)` of the Koopman operator of an ergodic map has almost everywhere constant, nonzero
 modulus. -/
 theorem exists_ae_eq_const_norm_of_hasEigenvector {c : 𝕜} {f : Lp 𝕜 p μ}
     (hf : HasEigenvector (Lp.compMeasurePreservingₗᵢ 𝕜 T h.toMeasurePreserving).toLinearMap c f) :
@@ -141,8 +146,9 @@ theorem ae_ne_zero_of_hasEigenvector {c : 𝕜} {f : Lp 𝕜 p μ}
   rw [← norm_ne_zero_iff, hx, const_apply]
   exact hr0.ne'
 
-/-- **Eigenvalues of an ergodic map are simple.** If `f` is an eigenfunction for `c` of the Koopman
-operator of an ergodic map, then the eigenspace for `c` is the line spanned by `f`. -/
+/-- *Eigenvalues of an ergodic map are simple.* If {lean}`f` is an eigenfunction for {lean}`c` of
+the Koopman operator of an ergodic map, then the eigenspace for {lean}`c` is the line spanned by
+{lean}`f`. -/
 theorem eigenspace_eq_span_singleton {c : 𝕜} {f : Lp 𝕜 p μ}
     (hf : HasEigenvector (Lp.compMeasurePreservingₗᵢ 𝕜 T h.toMeasurePreserving).toLinearMap c f) :
     eigenspace (Lp.compMeasurePreservingₗᵢ 𝕜 T h.toMeasurePreserving).toLinearMap c =
@@ -166,7 +172,7 @@ theorem eigenspace_eq_span_singleton {c : 𝕜} {f : Lp 𝕜 p μ}
   simp only [hx, Pi.smul_apply, smul_eq_mul, const_apply, Pi.div_apply] at hax ⊢
   rw [← hax, div_mul_cancel₀ _ hfx]
 
-/-- **Eigenvalues of an ergodic map are simple.** Every eigenvalue of the Koopman operator of an
+/-- *Eigenvalues of an ergodic map are simple.* Every eigenvalue of the Koopman operator of an
 ergodic map has a one-dimensional eigenspace. -/
 theorem finrank_eigenspace_eq_one {c : 𝕜}
     (hc : HasEigenvalue (Lp.compMeasurePreservingₗᵢ (E := 𝕜) (p := p) 𝕜 T
@@ -177,7 +183,7 @@ theorem finrank_eigenspace_eq_one {c : 𝕜}
   rw [h.eigenspace_eq_span_singleton hf, finrank_span_singleton (hasEigenvector_iff.1 hf).2]
 
 /-- For an ergodic map preserving a finite measure, the eigenfunctions of the Koopman operator for
-the eigenvalue `1`, that is its fixed vectors, are the constants. -/
+the eigenvalue $`1`, that is its fixed vectors, are the constants. -/
 theorem eigenspace_one_eq_span_const [IsFiniteMeasure μ] :
     eigenspace (Lp.compMeasurePreservingₗᵢ (E := 𝕜) (p := p) 𝕜 T h.toMeasurePreserving).toLinearMap
       1 = Submodule.span 𝕜 {Lp.const p μ (1 : 𝕜)} := by
@@ -186,8 +192,8 @@ theorem eigenspace_one_eq_span_const [IsFiniteMeasure μ] :
   exact h.eigenspace_eq_span_singleton
     (Lp.hasEigenvector_compMeasurePreservingₗᵢ_const _ one_ne_zero)
 
-/-- The product of eigenfunctions of the Koopman operator of an ergodic map for `c` and `d` gives
-an eigenfunction for `c * d`, so `c * d` is an eigenvalue. -/
+/-- The product of eigenfunctions of the Koopman operator of an ergodic map for {lean}`c` and
+{lean}`d` gives an eigenfunction for $`c \cdot d`, so $`c \cdot d` is an eigenvalue. -/
 theorem hasEigenvalue_mul {c d : 𝕜}
     (hc : HasEigenvalue (Lp.compMeasurePreservingₗᵢ (E := 𝕜) (p := p) 𝕜 T
       h.toMeasurePreserving).toLinearMap c)
@@ -225,9 +231,9 @@ namespace Ergodic
 
 variable [IsFiniteMeasure μ] [NeZero μ]
 
-/-- **The eigenvalues of an ergodic map form a subgroup of the circle.** For an ergodic map
-preserving a finite nonzero measure, the eigenvalues of the Koopman operator `f ↦ f ∘ T` on
-`Lᵖ(μ)`, which lie on the unit circle, form a subgroup of the circle group. -/
+/-- *The eigenvalues of an ergodic map form a subgroup of the circle.* For an ergodic map preserving
+a finite nonzero measure, the eigenvalues of the Koopman operator $`f \mapsto f \circ T` on
+$`L^p(\mu)`, which lie on the unit circle, form a subgroup of the circle group. -/
 def koopmanEigenvalues (h : Ergodic T μ) (p : ℝ≥0∞) [Fact (1 ≤ p)] : Subgroup Circle where
   carrier := {z | HasEigenvalue (Lp.compMeasurePreservingₗᵢ (E := ℂ) (p := p) ℂ T
     h.toMeasurePreserving).toLinearMap z}
@@ -240,8 +246,8 @@ def koopmanEigenvalues (h : Ergodic T μ) (p : ℝ≥0∞) [Fact (1 ≤ p)] : Su
     simpa only [Set.mem_ofPred_eq, Circle.coe_inv_eq_conj] using
       hasEigenvalue_of_hasEigenvector (Lp.hasEigenvector_compMeasurePreservingₗᵢ_star hf)
 
-/-- A point of the circle lies in `Ergodic.koopmanEigenvalues` exactly when it is an eigenvalue of
-the Koopman operator. -/
+/-- A point of the circle lies in {name}`Ergodic.koopmanEigenvalues` exactly when it is an
+eigenvalue of the Koopman operator. -/
 @[simp]
 theorem mem_koopmanEigenvalues_iff (h : Ergodic T μ) {z : Circle} :
     z ∈ h.koopmanEigenvalues p ↔ HasEigenvalue (Lp.compMeasurePreservingₗᵢ (E := ℂ) (p := p) ℂ T
@@ -249,7 +255,7 @@ theorem mem_koopmanEigenvalues_iff (h : Ergodic T μ) {z : Circle} :
   Iff.rfl
 
 /-- The complex eigenvalues of the Koopman operator of an ergodic map preserving a finite nonzero
-measure are exactly the images of the elements of `Ergodic.koopmanEigenvalues`. -/
+measure are exactly the images of the elements of {name}`Ergodic.koopmanEigenvalues`. -/
 theorem image_coe_koopmanEigenvalues (h : Ergodic T μ) :
     ((↑) : Circle → ℂ) '' (h.koopmanEigenvalues p : Set Circle) = {c | HasEigenvalue
       (Lp.compMeasurePreservingₗᵢ (E := ℂ) (p := p) ℂ T h.toMeasurePreserving).toLinearMap c} := by

@@ -11,30 +11,35 @@ public import TauCeti.Dynamics.Entropy.Pressure
 public import TauCeti.Topology.UniformSpace.DiscreteUniformity
 import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 import TauCeti.Dynamics.SymbolicDynamics.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pressure of one-coordinate potentials on the one-sided full shift
 
-For a finite nonempty discrete alphabet `α` and `f : α → ℝ`, the potential `x ↦ f (x 0)` on the
-one-sided full shift `ℕ → α` has topological pressure `log (∑ a, exp (f a))`. The Birkhoff sum
-of the potential over `n` steps is `∑ k < n, f (x k)`, so it only depends on the first `n`
-coordinates.
+For a finite nonempty discrete alphabet $`\alpha` and $`f : \alpha \to \mathbb{R}`, the potential
+$`x \mapsto f (x 0)` on the one-sided full shift $`\mathbb{N} \to \alpha` has topological pressure
+$`\log\left(\sum_a \exp(f(a))\right)`. The Birkhoff sum of the potential over $`n` steps is
+$`\sum_{k < n} f(x(k))`, so it only depends on the first $`n` coordinates.
 
-* Upper bound: every entourage contains agreement on the first `c` coordinates for some `c`.
-  Two points of a net for this entourage over `n` steps differ in one of the first `n + c`
-  coordinates, so the pressure sum is at most the sum over all words of length `n + c`, which is
-  `card α ^ c * (∑ a, exp (f a)) ^ n`.
-* Lower bound: for agreement at the coordinate `0`, one point for each word of length `n` gives a
-  net whose sum is `(∑ a, exp (f a)) ^ n`.
+* Upper bound: every entourage contains agreement on the first $`c` coordinates for some $`c`.
+  Two points of a net for this entourage over $`n` steps differ in one of the first $`n + c`
+  coordinates, so the pressure sum is at most the sum over all words of length $`n + c`, which is
+  $`\operatorname{card}(\alpha)^c \cdot \left(\sum_a \exp(f(a))\right)^n`.
+* Lower bound: for agreement at the coordinate $`0`, one point for each word of length $`n` gives a
+  net whose sum is $`\left(\sum_a \exp(f(a))\right)^n`.
 
-For `α = Bool` with `f false = a`, `f true = b` this is `log (exp a + exp b)`, and for `f = 0` it
-is the topological entropy `log (card α)` of the full shift.
+For {forward_lean}`α = Bool` with $`f(\operatorname{false}) = a`, $`f(\operatorname{true}) = b` this
+is $`\log(\exp a + \exp b)`, and for $`f = 0` it is the topological entropy
+$`\log(\operatorname{card} \alpha)` of the full shift.
 
 ## Main results
 
-* `TauCeti.topologicalPressure_shift_nat_comp_eval_zero`:
-  `P(shift 1, f ∘ eval 0) = log (∑ a, exp (f a))`.
-* `TauCeti.topologicalPressure_shift_nat_two`: the two-symbol case `log (exp a + exp b)`.
+* {forward}`TauCeti.topologicalPressure_shift_nat_comp_eval_zero`:
+  $`P(\operatorname{shift}(1), f \circ \operatorname{eval}(0)) = \log\left(\sum_a \exp(f(a))\right)`.
+* {forward}`TauCeti.topologicalPressure_shift_nat_two`: the two-symbol case
+  $`\log(\exp a + \exp b)`.
 -/
 
 public section
@@ -51,7 +56,8 @@ private lemma birkhoffSum_shift_comp_eval_zero (f : α → ℝ) (n : ℕ) (x : �
     birkhoffSum (shift (1 : ℕ)) (fun y ↦ f (y 0)) n x = ∑ k ∈ Finset.range n, f (x k) := by
   simp [birkhoffSum]
 
-/-- The weight `exp (birkhoffSum ...)` as a product over the first `n` coordinates. -/
+/-- The weight {name}`Real.exp` of the {name}`birkhoffSum` as a product over the first {lean}`n`
+coordinates. -/
 private lemma ofReal_exp_birkhoffSum_shift (f : α → ℝ) (n : ℕ) (x : ℕ → α) :
     ENNReal.ofReal (Real.exp (birkhoffSum (shift (1 : ℕ)) (fun y ↦ f (y 0)) n x)) =
       ∏ k : Fin n, ENNReal.ofReal (Real.exp (f (x k))) := by
@@ -60,7 +66,7 @@ private lemma ofReal_exp_birkhoffSum_shift (f : α → ℝ) (n : ℕ) (x : ℕ �
 
 variable [Fintype α]
 
-/-- Summing the product weights over all words of length `n + c`. -/
+/-- Summing the product weights over all words of length $`n + c`. -/
 private lemma sum_prod_ofReal_exp (f : α → ℝ) (n c : ℕ) :
     ∑ w : Fin (n + c) → α, ∏ k : Fin n, ENNReal.ofReal (Real.exp (f (w (Fin.castAdd c k)))) =
       (Fintype.card α : ℝ≥0∞) ^ c * (∑ a, ENNReal.ofReal (Real.exp (f a))) ^ n := by
@@ -69,8 +75,8 @@ private lemma sum_prod_ofReal_exp (f : α → ℝ) (n c : ℕ) :
   refine Finset.sum_congr rfl fun u _ ↦ ?_
   simp [Finset.sum_const, nsmul_eq_mul]
 
-/-- Upper bound: the pressure sums at agreement on the first `c` coordinates grow at most like
-`card α ^ c * (∑ a, exp (f a)) ^ n`. -/
+/-- Upper bound: the pressure sums at agreement on the first {lean}`c` coordinates grow at most like
+$`\operatorname{card}(\alpha)^c \cdot \left(\sum_a \exp(f(a))\right)^n`. -/
 private lemma pressureNetSum_agreeOn_Iio_le (f : α → ℝ) (c n : ℕ) :
     pressureNetSum (shift (1 : ℕ)) (fun y ↦ f (y 0)) (agreeOn (Iio c)) n ≤
       (Fintype.card α : ℝ≥0∞) ^ c * (∑ a, ENNReal.ofReal (Real.exp (f a))) ^ n := by
@@ -106,8 +112,8 @@ private lemma pressureNetSum_agreeOn_Iio_le (f : α → ℝ) (c n : ℕ) :
 
 variable [Nonempty α]
 
-/-- Lower bound: at agreement on the coordinate `0`, the pressure sums are at least
-`(∑ a, exp (f a)) ^ n`. -/
+/-- Lower bound: at agreement on the coordinate $`0`, the pressure sums are at least
+$`\left(\sum_a \exp(f(a))\right)^n`. -/
 private lemma pow_le_pressureNetSum_agreeOn_zero (f : α → ℝ) (n : ℕ) :
     (∑ a, ENNReal.ofReal (Real.exp (f a))) ^ n ≤
       pressureNetSum (shift (1 : ℕ)) (fun y ↦ f (y 0)) (agreeOn {0}) n := by
@@ -143,9 +149,9 @@ private lemma pow_le_pressureNetSum_agreeOn_zero (f : α → ℝ) (n : ℕ) :
 
 variable [UniformSpace α] [DiscreteUniformity α]
 
-/-- **Pressure of a one-coordinate potential on the full shift.** For a finite nonempty discrete
-alphabet `α` and `f : α → ℝ`, the potential `x ↦ f (x 0)` on the one-sided full shift has
-topological pressure `log (∑ a, exp (f a))`. -/
+/-- *Pressure of a one-coordinate potential on the full shift.* For a finite nonempty discrete
+alphabet {lean}`α` and $`f : \alpha \to \mathbb{R}`, the potential $`x \mapsto f (x 0)` on the
+one-sided full shift has topological pressure $`\log\left(\sum_a \exp(f(a))\right)`. -/
 theorem topologicalPressure_shift_nat_comp_eval_zero (f : α → ℝ) :
     topologicalPressure (shift (1 : ℕ)) (fun x : ℕ → α ↦ f (x 0)) =
       Real.log (∑ a, Real.exp (f a)) := by
@@ -169,9 +175,9 @@ theorem topologicalPressure_shift_nat_comp_eval_zero (f : α → ℝ) :
     rw [netPressureEntourage_def]
     exact expGrowthSup_monotone (pow_le_pressureNetSum_agreeOn_zero f)
 
-/-- **Pressure on the two-symbol full shift.** On the one-sided full shift on two symbols, the
-potential equal to `a` where the first symbol is `false` and to `b` where it is `true` has pressure
-`log (exp a + exp b)`. -/
+/-- *Pressure on the two-symbol full shift.* On the one-sided full shift on two symbols, the
+potential equal to {lean}`a` where the first symbol is {name}`false` and to {lean}`b` where it is
+{name}`true` has pressure $`\log(\exp a + \exp b)`. -/
 theorem topologicalPressure_shift_nat_two (a b : ℝ) :
     topologicalPressure (shift (1 : ℕ)) (fun x : ℕ → Bool ↦ if x 0 then b else a) =
       Real.log (Real.exp a + Real.exp b) := by

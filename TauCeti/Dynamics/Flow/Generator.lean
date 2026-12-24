@@ -12,6 +12,8 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.Translation
 
+set_option doc.verso true
+
 /-!
 # The infinitesimal generator of a real flow
 
@@ -19,7 +21,7 @@ The generator is the velocity at zero of an orbit. Differentiating the flow law 
 that orbits are integral curves of the generator. Its tangent section has one fewer
 derivative than the joint flow, and a differentiable semiconjugacy transports generators.
 
-See J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 9.
+See J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 9.
 -/
 
 public section
@@ -103,7 +105,7 @@ theorem generator_reverse (ϕ : Flow ℝ M) (x : M) :
     ϕ.reverse.generator I x = -ϕ.generator I x := by
   rw [reverse_eq_timeChange_neg_one, generator_timeChange, neg_one_smul]
 
-/-- The derivative of an orbit at time `t` equals the generator at the orbit point. -/
+/-- The derivative of an orbit at time {lean}`t` equals the generator at the orbit point. -/
 theorem mfderiv_orbit_apply_one (ϕ : Flow ℝ M) (x : M) (t : ℝ) :
     mfderiv 𝓘(ℝ) I (fun s : ℝ ↦ ϕ s x) t (1 : ℝ) = ϕ.generator I (ϕ t x) := by
   have h := TauCeti.mfderiv_comp_add_right (I := I) (fun s : ℝ ↦ ϕ s x) 0 t
@@ -132,7 +134,7 @@ theorem generator_eq_mfderiv_uncurry {ϕ : Flow ℝ M}
   rw [generator_def]
   exact h
 
-/-- The generator of a `C^n` flow is a `C^m` tangent section when `m + 1 ≤ n`. -/
+/-- The generator of a $`C^n` flow is a $`C^m` tangent section when $`m + 1 \le n`. -/
 theorem contMDiff_generator [IsManifold I 1 M] {ϕ : Flow ℝ M} {m n : ℕ∞ω}
     (hϕ : ContMDiff (𝓘(ℝ).prod I) I n (uncurry ϕ.toFun)) (hmn : m + 1 ≤ n) :
     ContMDiff I I.tangent m (fun x ↦ (⟨x, ϕ.generator I x⟩ : TangentBundle I M)) := by
@@ -150,7 +152,7 @@ theorem contMDiff_generator [IsManifold I 1 M] {ϕ : Flow ℝ M} {m n : ℕ∞ω
     (hϕ.mdifferentiable (ne_of_gt (zero_lt_one.trans_le hn))) x
   exact TotalSpace.ext (ϕ.map_zero_apply x).symm (heq_of_eq hg)
 
-/-- The generator of a `C¹` flow is a continuous tangent section. -/
+/-- The generator of a $`C^1` flow is a continuous tangent section. -/
 theorem continuous_generator [IsManifold I 1 M] {ϕ : Flow ℝ M}
     (hϕ : ContMDiff (𝓘(ℝ).prod I) I 1 (uncurry ϕ.toFun)) :
     Continuous (fun x ↦ (⟨x, ϕ.generator I x⟩ : TangentBundle I M)) :=

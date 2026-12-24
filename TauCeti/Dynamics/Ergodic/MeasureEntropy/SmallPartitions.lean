@@ -9,6 +9,9 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.FinitePartition
 public import TauCeti.MeasureTheory.Measure.Regular
 import TauCeti.InformationTheory.PartitionEntropy.SmallAtoms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy rates of partitions with shrinking atoms
@@ -17,14 +20,14 @@ For a measure-preserving map on a compact uniform space, the entropy rates of an
 of finite measurable partitions whose atoms become uniformly small converge to the full
 measure entropy. The partitions need not refine one another.
 
-* `MeasureTheory.MeasurePreserving.tendsto_partitionEntropyRate_of_small_atoms`: entropy
+* {forward}`MeasureTheory.MeasurePreserving.tendsto_partitionEntropyRate_of_small_atoms`: entropy
   rates for shrinking atoms converge to Kolmogorov–Sinai entropy.
-* `MeasureTheory.MeasurePreserving.tendsto_partitionEntropyRate_of_diam_le`: the metric-space
-  version with diameter bounds converging to zero.
+* {forward}`MeasureTheory.MeasurePreserving.tendsto_partitionEntropyRate_of_diam_le`: the
+  metric-space version with diameter bounds converging to zero.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Proposition 4.5.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Proposition 4.5.
 -/
 
 public section
@@ -64,8 +67,8 @@ theorem tendsto_partitionEntropyRate_of_small_atoms {T : X → X}
 
 end UniformSpace
 
-/-- If the diameters of all atoms of the `n`th partition are bounded by `δ n` and `δ n → 0`,
-the entropy rates converge to the full measure entropy. -/
+/-- If the diameters of all atoms of the $`n`th partition are bounded by $`\delta n` and
+$`\delta n \to 0`, the entropy rates converge to the full measure entropy. -/
 theorem tendsto_partitionEntropyRate_of_diam_le {X : Type*} [PseudoMetricSpace X]
     [CompactSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X}
     [IsProbabilityMeasure μ] [μ.WeaklyRegular] {T : X → X} (hT : MeasurePreserving T μ μ)

@@ -14,26 +14,28 @@ set_option doc.verso true
 /-!
 # Applying {name}`ZMod.finEquiv`
 
-Mathlib defines `ZMod.finEquiv : Fin n ≃+* ZMod n` for `[NeZero n]` and states nothing about
-applying it. This file states the two evaluation rules as {attr}`@[simp]` lemmas, so that an
-argument indexed by {forward_lean}`Fin n` rewrites into {forward_lean}`ZMod n` arithmetic instead of
-being unfolded at each use. Through {name}`ZMod.finEquiv`, for $`n > 0`, a sum or product over the
-residues modulo $`n` of a function of the least nonnegative representative is a sum or product over
-`range n`.
+Mathlib defines {name}`ZMod.finEquiv`, a ring isomorphism from {forward_lean}`Fin n` to
+{forward_lean}`ZMod n` for $`n \ne 0` and states nothing about applying it. This file states the two
+evaluation rules as {attr}`@[simp]` lemmas, so that an argument indexed by {forward_lean}`Fin n`
+rewrites into {forward_lean}`ZMod n` arithmetic instead of being unfolded at each use. Through
+{name}`ZMod.finEquiv`, for $`n > 0`, a sum or product over the residues modulo $`n` of a function of
+the least nonnegative representative is a sum or product over {forward_lean}`Finset.range n`.
 
 ## Main results
 
-* {forward}`ZMod.finEquiv_apply`: `ZMod.finEquiv n j` is the natural cast of `j.val`.
-* {forward}`ZMod.finEquiv_symm_apply_val`: the canonical {forward_lean}`Fin n` representative
-  `(ZMod.finEquiv n).symm z` of `z : ZMod n` has natural value `z.val`.
+* {forward}`ZMod.finEquiv_apply`: {name}`ZMod.finEquiv` applied to $`n` and $`j` is the natural cast
+  of {forward_lean}`(j : Fin n).val`.
+* {forward}`ZMod.finEquiv_symm_apply_val`: the canonical {forward_lean}`Fin n` representative of
+  {forward_lean}`(z : ZMod n)`, its image under the inverse of {name}`ZMod.finEquiv`, has natural
+  value {forward_lean}`(z : ZMod n).val`.
 * {forward}`ZMod.prod_val_eq_prod_range`, {forward}`ZMod.sum_val_eq_sum_range`: multiplying or
-  summing a function of the representatives over `range n`.
+  summing a function of the representatives over {forward_lean}`Finset.range n`.
 * {forward}`ZMod.prod_val_sub_eq_prod_range`, {forward}`ZMod.sum_val_sub_eq_sum_range`: the same for
   the representatives of a shift $`x - c`.
 * {forward}`TauCeti.mulModEquiv`: multiplication by $`d` modulo $`p` as a permutation of
   {forward_lean}`Fin p`, for $`d` coprime to $`p`, with its evaluation rule
   {forward}`TauCeti.mulModEquiv_apply_val`. These take a modulus rather than a {name}`ZMod` value,
-  so they are not dot notation on {name}`ZMod` and live in `TauCeti`.
+  so they are not dot notation on {name}`ZMod` and live in the TauCeti namespace.
 -/
 
 public section
@@ -69,18 +71,22 @@ lemma finEquiv_symm_apply_val {n : ℕ} [NeZero n] (z : ZMod n) :
     RingEquiv.apply_symm_apply]
 
 /-- *Multiplying over the representatives.* For $`n > 0`, a function of the least nonnegative
-representative multiplied over the residues modulo {lean}`n` is its product over `range n`. -/
+representative multiplied over the residues modulo {lean}`n` is its product over
+{forward_lean}`Finset.range n`. -/
 @[to_additive /-- *Summing over the representatives.* For $`n > 0`, a function of the least
-nonnegative representative summed over the residues modulo {lean}`n` is its sum over `range n`. -/]
+nonnegative representative summed over the residues modulo {lean}`n` is its sum over
+{forward_lean}`Finset.range n`. -/]
 theorem prod_val_eq_prod_range {n : ℕ} {M : Type*} [CommMonoid M] [NeZero n] (f : ℕ → M) :
     ∏ x : ZMod n, f x.val = ∏ i ∈ Finset.range n, f i := by
   rw [Finset.prod_range, ← (finEquiv n).symm.toEquiv.prod_comp]
   simp
 
-/-- *Multiplying over shifted representatives.* For $`n > 0`, a function of the representative
-of $`x - c` multiplied over the residues modulo {lean}`n` is its product over `range n`. -/
+/-- *Multiplying over shifted representatives.* For $`n > 0`, a function of the representative of
+$`x - c` multiplied over the residues modulo {lean}`n` is its product over
+{forward_lean}`Finset.range n`. -/
 @[to_additive /-- *Summing over shifted representatives.* For $`n > 0`, a function of the
-representative of $`x - c` summed over the residues modulo {lean}`n` is its sum over `range n`. -/]
+representative of $`x - c` summed over the residues modulo {lean}`n` is its sum over
+{forward_lean}`Finset.range n`. -/]
 theorem prod_val_sub_eq_prod_range {n : ℕ} {M : Type*} [CommMonoid M] [NeZero n] (f : ℕ → M)
     (c : ZMod n) : ∏ x : ZMod n, f (x - c).val = ∏ i ∈ Finset.range n, f i := by
   simpa only [Equiv.subRight_apply] using
@@ -91,14 +97,14 @@ end ZMod
 namespace TauCeti
 
 /-- *Multiplication by a unit permutes the residues*: for {lean}`d` coprime to {lean}`p`, the map
-`b ↦ d b mod p` is a permutation of {lean}`Fin p`. It is multiplication by the unit
+$`b \mapsto d b \bmod p` is a permutation of {lean}`Fin p`. It is multiplication by the unit
 {lean}`ZMod.unitOfCoprime d hdp` of {lean}`ZMod p`, read through {name}`ZMod.finEquiv`. -/
 noncomputable def mulModEquiv (p : ℕ) {d : ℕ} [NeZero p] (hdp : Nat.Coprime d p) :
     Fin p ≃ Fin p :=
   (ZMod.finEquiv p).toEquiv.trans <|
     (Units.mulLeft (ZMod.unitOfCoprime d hdp)).trans (ZMod.finEquiv p).toEquiv.symm
 
-/-- *The value of {name}`TauCeti.mulModEquiv`*: it sends {lean}`b` to the residue `d b mod p`. -/
+/-- *The value of {name}`TauCeti.mulModEquiv`*: it sends {lean}`b` to the residue $`d b \bmod p`. -/
 @[simp]
 lemma mulModEquiv_apply_val (p : ℕ) {d : ℕ} [NeZero p] (hdp : Nat.Coprime d p) (b : Fin p) :
     (mulModEquiv p hdp b : ℕ) = d * (b : ℕ) % p := by

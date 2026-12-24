@@ -8,21 +8,23 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Cone estimates for the Hadamard–Perron graph transform
 
 On the unstable cone, bounds on the nonlinear increments give a lower factor
-`μ - (1 + γ) * δ` for the unstable component and preserve the cone. This factor gives
-expansion when it exceeds one. On the complementary cone, the norm of the new stable component
-is at most `λ + (1 + γ⁻¹) * δ` times the original one. On a convex subset of `U × S`,
-derivative bounds imply the required nonlinear increment bounds.
+$`\mu - (1 + \gamma) \cdot \delta` for the unstable component and preserve the cone. This factor
+gives expansion when it exceeds one. On the complementary cone, the norm of the new stable component
+is at most $`\lambda + (1 + \gamma^{-1}) \cdot \delta` times the original one. On a convex subset of
+$`U \times S`, derivative bounds imply the required nonlinear increment bounds.
 
 ## References
 
-* V. Climenhaga and Ya. Pesin, *Hadamard–Perron theorems and effective hyperbolicity*,
-  Theorem 11.1, *Ergodic Theory and Dynamical Systems*, 2016.
+* V. Climenhaga and Ya. Pesin, _Hadamard–Perron theorems and effective hyperbolicity_,
+  Theorem 11.1, _Ergodic Theory and Dynamical Systems_, 2016.
   [arXiv:1303.2375](https://arxiv.org/abs/1303.2375).
-* A. Katok and B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*,
+* A. Katok and B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_,
   Theorem 6.2.8, Cambridge University Press, 1995.
 -/
 
@@ -32,8 +34,8 @@ open Set
 
 namespace TauCeti
 
-/-- If a nonnegative quantity is at most `δ * (x + y)` with `x` and `y` nonnegative, then
-either `δ` is nonnegative or `x` and `y` both vanish. -/
+/-- If a nonnegative quantity is at most $`\delta \cdot (x + y)` with {lean}`x` and {lean}`y`
+nonnegative, then either {lean}`δ` is nonnegative or {lean}`x` and {lean}`y` both vanish. -/
 private theorem nonneg_or_eq_zero_of_le_mul_add {c δ x y : ℝ} (hc : 0 ≤ c) (hx : 0 ≤ x)
     (hy : 0 ≤ y) (h : c ≤ δ * (x + y)) : 0 ≤ δ ∨ x = 0 ∧ y = 0 := by
   rcases le_or_gt 0 δ with hδ | hδ
@@ -41,11 +43,12 @@ private theorem nonneg_or_eq_zero_of_le_mul_add {c δ x y : ℝ} (hc : 0 ≤ c) 
   · have h0 : x + y ≤ 0 := nonpos_of_mul_nonneg_right (hc.trans h) hδ
     exact Or.inr ⟨by linarith, by linarith⟩
 
-/-- Let `a` and `b` be vectors with `μ * ‖u‖ ≤ ‖a‖` and `‖b‖ ≤ λ * ‖v‖`, typically the images of
-`u` and `v` under the linear parts, and let `e` and `d` be increments bounded by
-`δ * (‖u‖ + ‖v‖)`. Under the Hadamard–Perron smallness inequality, if `(u, v)` lies in the
-unstable cone then so does `(a + e, b + d)`, and `‖a + e‖` is at least `μ - (1 + γ) * δ` times
-`‖u‖`. -/
+/-- Let {lean}`a` and {lean}`b` be vectors with $`\mu \cdot \|u\| \le \|a\|` and
+$`\|b\| \le \lambda \cdot \|v\|`, typically the images of {lean}`u` and {lean}`v` under the linear
+parts, and let {lean}`e` and {lean}`d` be increments bounded by $`\delta \cdot (\|u\| + \|v\|)`.
+Under the Hadamard–Perron smallness inequality, if $`(u, v)` lies in the unstable cone then so does
+$`(a + e, b + d)`, and $`\|a + e\|` is at least $`\mu - (1 + \gamma) \cdot \delta` times $`\|u\|`.
+-/
 theorem hadamardPerron_cone_step {U S : Type*} [SeminormedAddCommGroup U]
     [SeminormedAddCommGroup S] {μ lam δ γ : ℝ} (hγ : 0 ≤ γ) (hlam : 0 ≤ lam)
     (hsmall : δ * (1 + γ) ^ 2 ≤ γ * (μ - lam))
@@ -75,10 +78,11 @@ theorem hadamardPerron_cone_step {U S : Type*} [SeminormedAddCommGroup U]
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left hu hγ
 
-/-- Let `b` be a vector with `‖b‖ ≤ λ * ‖v‖`, typically the image of `v` under the stable linear
-part, and let `d` be an increment bounded by `δ * (‖u‖ + ‖v‖)`. In the complementary cone, the
-norm of `b + d` is at most `λ + (1 + γ⁻¹) * δ` times `‖v‖`; this is the factor λ′ of Climenhaga
-and Pesin (2016), Theorem 11.1. -/
+/-- Let {lean}`b` be a vector with $`\|b\| \le \lambda \cdot \|v\|`, typically the image of
+{lean}`v` under the stable linear part, and let {lean}`d` be an increment bounded by
+$`\delta \cdot (\|u\| + \|v\|)`. In the complementary cone, the norm of $`b + d` is at most
+$`\lambda + (1 + \gamma^{-1}) \cdot \delta` times $`\|v\|`; this is the factor λ′ of Climenhaga and
+Pesin (2016), Theorem 11.1. -/
 theorem hadamardPerron_stable_increment_le {U S : Type*} [SeminormedAddCommGroup U]
     [SeminormedAddCommGroup S] {lam δ γ : ℝ} (hγ : 0 < γ)
     {u : U} {v b d : S} (hb : ‖b‖ ≤ lam * ‖v‖) (hcone : γ * ‖u‖ ≤ ‖v‖)
@@ -95,10 +99,10 @@ theorem hadamardPerron_stable_increment_le {U S : Type*} [SeminormedAddCommGroup
     _ ≤ lam * ‖v‖ + δ * (γ⁻¹ * ‖v‖ + ‖v‖) := add_le_add hb (hd.trans hinc)
     _ = _ := by ring
 
-/-- For the map `(u, v) ↦ (A u + r (u, v), B v + s (u, v))` on a convex subset of
-`U × S`, derivative bounds on `r` and `s` preserve the unstable-cone condition on differences.
-The norm of the new unstable difference is at least `μ - (1 + γ) * δ` times the original norm
-`‖x.1 - y.1‖`. -/
+/-- For the map $`(u, v) \mapsto (A u + r (u, v), B v + s (u, v))` on a convex subset of
+$`U \times S`, derivative bounds on {lean}`r` and {lean}`s` preserve the unstable-cone condition on
+differences. The norm of the new unstable difference is at least $`\mu - (1 + \gamma) \cdot \delta`
+times the original norm {lean}`‖x.1 - y.1‖`. -/
 theorem hadamardPerron_map_cone_step {U S : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
     [NormedAddCommGroup S] [NormedSpace ℝ S]
     (A : U →L[ℝ] U) (B : S →L[ℝ] S) {μ lam δ γ : ℝ}

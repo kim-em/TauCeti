@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.DynamicalEntourage
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete dynamical distance
 
-The distance `TauCeti.dynamicalDistance` takes the maximum of the distances along the first `n`
-iterates of a map. Its open balls of positive radius and closed balls of nonnegative radius
-are the corresponding Bowen balls defined using Mathlib’s `Dynamics.dynEntourage`.
+The distance {forward}`TauCeti.dynamicalDistance` takes the maximum of the distances along the first
+$`n` iterates of a map. Its open balls of positive radius and closed balls of nonnegative radius are
+the corresponding Bowen balls defined using Mathlib’s {name}`Dynamics.dynEntourage`.
 -/
 
 public section
@@ -28,21 +31,21 @@ section NNDist
 
 variable [NNDist X]
 
-/-- The maximum of the distances between the first `n` iterates of `x` and `y` under `T`.
-At `n = 0` the distance is zero. -/
+/-- The maximum of the distances between the first {lean}`n` iterates of {lean}`x` and {lean}`y`
+under {lean}`T`. At $`n = 0` the distance is zero. -/
 noncomputable def dynamicalDistance (T : X → X) (n : ℕ) (x y : X) : ℝ :=
   ((Finset.range n).sup fun k ↦ nnDist (T^[k] x) (T^[k] y) : NNReal)
 
-/-- `dynamicalDistance` is the supremum of the first `n` orbit `nnDist` values, computed in
-`NNReal` and coerced to `ℝ`.
+/-- {name}`dynamicalDistance` is the supremum of the first {lean}`n` orbit {name}`nnDist` values,
+computed in {name}`NNReal` and coerced to $`\mathbb{R}`.
 
-Use this formula explicitly to unfold `dynamicalDistance` at a general horizon. -/
+Use this formula explicitly to unfold {name}`dynamicalDistance` at a general horizon. -/
 theorem dynamicalDistance_def (T : X → X) (n : ℕ) (x y : X) :
     dynamicalDistance T n x y =
       ((Finset.range n).sup fun k ↦ nnDist (T^[k] x) (T^[k] y) : NNReal) := by
   rfl
 
-/-- The dynamical distance over zero iterates is `0`. -/
+/-- The dynamical distance over zero iterates is $`0`. -/
 @[simp] theorem dynamicalDistance_zero (T : X → X) (x y : X) : dynamicalDistance T 0 x y = 0 := by
   rw [dynamicalDistance_def, Finset.range_zero, Finset.sup_empty, bot_eq_zero,
     NNReal.coe_zero]
@@ -59,7 +62,7 @@ theorem dynamicalDistance_monotone (T : X → X) (x y : X) :
   simp only [dynamicalDistance_def, NNReal.coe_le_coe]
   exact Finset.sup_mono (Finset.range_subset_range.mpr hmn)
 
-/-- The dynamical distance at time `n` is bounded by the distance at time `n + 1`. -/
+/-- The dynamical distance at time {lean}`n` is bounded by the distance at time $`n + 1`. -/
 theorem dynamicalDistance_le_succ (T : X → X) (n : ℕ) (x y : X) :
     dynamicalDistance T n x y ≤ dynamicalDistance T (n + 1) x y :=
   dynamicalDistance_monotone T x y (Nat.le_succ n)
@@ -74,16 +77,16 @@ theorem dynamicalDistance_comm (T : X → X) (n : ℕ) (x y : X) :
   rw [dynamicalDistance_def, dynamicalDistance_def]
   exact congrArg NNReal.toReal (Finset.sup_congr rfl fun k _ ↦ nnDist_comm _ _)
 
-/-- The distance at any time `k < n` is bounded by the dynamical distance. -/
+/-- The distance at any time $`k < n` is bounded by the dynamical distance. -/
 theorem dist_iterate_le_dynamicalDistance {T : X → X} {k n : ℕ} (x y : X) (hk : k < n) :
     dist (T^[k] x) (T^[k] y) ≤ dynamicalDistance T n x y := by
   rw [← coe_nnDist, dynamicalDistance_def, NNReal.coe_le_coe]
   exact Finset.le_sup (f := fun i ↦ nnDist (T^[i] x) (T^[i] y)) (Finset.mem_range.mpr hk)
 
-/-- The dynamical distance is less than a positive radius iff every iterate before `n`
+/-- The dynamical distance is less than a positive radius iff every iterate before {lean}`n`
 has distance less than that radius.
 
-This is not a `@[simp]` lemma: it expands a single comparison into a quantified family. -/
+This is not a {attr}`@[simp]` lemma: it expands a single comparison into a quantified family. -/
 theorem dynamicalDistance_lt_iff {T : X → X} {n : ℕ} {x y : X} {ε : ℝ} (hε : 0 < ε) :
     dynamicalDistance T n x y < ε ↔ ∀ k < n, dist (T^[k] x) (T^[k] y) < ε := by
   lift ε to NNReal using hε.le
@@ -92,10 +95,10 @@ theorem dynamicalDistance_lt_iff {T : X → X} {n : ℕ} {x y : X} {ε : ℝ} (h
   simp only [← coe_nnDist, NNReal.coe_lt_coe, Finset.sup_lt_iff hε',
     Finset.mem_range]
 
-/-- The dynamical distance is at most a nonnegative radius iff every iterate before `n`
+/-- The dynamical distance is at most a nonnegative radius iff every iterate before {lean}`n`
 has distance at most that radius.
 
-This is not a `@[simp]` lemma: it expands a single comparison into a quantified family. -/
+This is not a {attr}`@[simp]` lemma: it expands a single comparison into a quantified family. -/
 theorem dynamicalDistance_le_iff {T : X → X} {n : ℕ} {x y : X} {ε : ℝ} (hε : 0 ≤ ε) :
     dynamicalDistance T n x y ≤ ε ↔ ∀ k < n, dist (T^[k] x) (T^[k] y) ≤ ε := by
   lift ε to NNReal using hε
@@ -145,14 +148,14 @@ theorem dynamicalDistance_succ (T : X → X) (n : ℕ) (x y : X) :
       simpa only [iterate_succ_apply] using
         (dist_iterate_le_dynamicalDistance (T := T) x y (Nat.succ_lt_succ hk))
 
-/-- The dynamical distance over one iterate is the original `dist`. -/
+/-- The dynamical distance over one iterate is the original {name}`dist`. -/
 @[simp] theorem dynamicalDistance_one (T : X → X) (x y : X) :
     dynamicalDistance T 1 x y = dist x y := by
   rw [dynamicalDistance_succ, dynamicalDistance_zero, max_eq_left dist_nonneg]
 
-/-- Membership in the Bowen ball of positive radius `ε`, defined by the distance inequalities
-at each time `k < n`, is equivalent to `dynamicalDistance T n x y < ε`.
-This is not a `@[simp]` lemma because `SetRel.mem_ball` already simplifies the left-hand side. -/
+/-- Membership in the Bowen ball of positive radius {lean}`ε`, defined by the distance inequalities
+at each time $`k < n`, is equivalent to {lean}`dynamicalDistance T n x y < ε`. This is not a
+{attr}`@[simp]` lemma because {name}`SetRel.mem_ball` already simplifies the left-hand side. -/
 theorem mem_ball_dynEntourage_iff_dynamicalDistance_lt {T : X → X} {n : ℕ}
     {x y : X} {ε : ℝ} (hε : 0 < ε) :
     y ∈ (Dynamics.dynEntourage T {p | dist p.1 p.2 < ε} n).ball x ↔
@@ -160,9 +163,9 @@ theorem mem_ball_dynEntourage_iff_dynamicalDistance_lt {T : X → X} {n : ℕ}
   rw [Dynamics.mem_ball_dynEntourage, dynamicalDistance_comm T n x y]
   simp only [SetRel.mem_ball, Set.mem_ofPred_eq, dynamicalDistance_lt_iff hε]
 
-/-- Membership in the closed Bowen ball of nonnegative radius `ε` is equivalent to
-`dynamicalDistance T n x y ≤ ε`.
-This is not a `@[simp]` lemma because `SetRel.mem_ball` already simplifies the left-hand side. -/
+/-- Membership in the closed Bowen ball of nonnegative radius {lean}`ε` is equivalent to
+{lean}`dynamicalDistance T n x y ≤ ε`. This is not a {attr}`@[simp]` lemma because
+{name}`SetRel.mem_ball` already simplifies the left-hand side. -/
 theorem mem_ball_dynEntourage_iff_dynamicalDistance_le {T : X → X} {n : ℕ}
     {x y : X} {ε : ℝ} (hε : 0 ≤ ε) :
     y ∈ (Dynamics.dynEntourage T {p | dist p.1 p.2 ≤ ε} n).ball x ↔

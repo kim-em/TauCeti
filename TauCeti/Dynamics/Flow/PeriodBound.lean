@@ -8,6 +8,8 @@ module
 public import TauCeti.Dynamics.Flow.ClosedOrbit
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+
 /-!
 # Positive lower bounds for periods of a flow
 
@@ -46,7 +48,7 @@ theorem exists_pos_period_le_nhds_of_eventually_not_mem {X : Type*} [Topological
     linarith [hk.2]
   exact (@hsub (k • T, y) ⟨htime, hy⟩) (zsmul_mem hmem k)
 
-/-- Local positive lower bounds for times satisfying `P` at each point of a compact set
+/-- Local positive lower bounds for times satisfying {lean}`P` at each point of a compact set
 give a uniform positive lower bound on a neighborhood of the set. -/
 theorem exists_pos_eventually_period_le_of_isCompact_of_locally {X : Type*} [TopologicalSpace X]
     {K : Set X} (hK : IsCompact K) {P : X → ℝ → Prop}
@@ -100,7 +102,7 @@ theorem exists_pos_period_le_closedOrbit_of_isCompact {K : Set X} (hK : IsCompac
   simpa only [PeriodicTrajectory.period_vadd, PeriodicTrajectory.point_vadd] using
     (s +ᵥ c).apply_period
 
-/-- On a compact space without stationary points, closed orbits of `ϕ` have periods uniformly
+/-- On a compact space without stationary points, closed orbits of {lean}`ϕ` have periods uniformly
 bounded away from zero. -/
 theorem exists_pos_period_le_closedOrbit [CompactSpace X] (hmove : ∀ x, ∃ s, ϕ s x ≠ x) :
     ∃ ε > 0, ∀ γ : ϕ.ClosedOrbit, ε ≤ γ.period := by

@@ -8,54 +8,63 @@ module
 public import TauCeti.Dynamics.Ergodic.Factor
 public import TauCeti.Dynamics.Ergodic.KakutaniTower
 import TauCeti.Dynamics.Ergodic.InducedMap.Kac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kakutani tower over an induced map
 
-Let `T` be a measure-preserving map of a finite measure space `(X, μ)` and `A` a measurable set
-whose forward saturation `⋃ n, T^[n] ⁻¹' A` has full measure. Build the Kakutani tower over the
-induced map `TauCeti.inducedMap T A` on `(X, μ.restrict A)`, with the return time as height
-(`TauCeti.returnHeight T A`, set to `1` where the return time is infinite, a null set of `A`).
-The tower projection `TauCeti.kakutaniTowerProjection T (y, k) = T^[k] y` is a factor map from
-the tower onto `(X, T, μ)` (`TauCeti.isFactorMap_kakutaniTowerProjection`): it sends the tower
-measure to `μ` and intertwines the tower map with `T` almost everywhere. Every such system is thus
-a factor of the tower built from its first-return map; no invertibility is needed.
+Let $`T` be a measure-preserving map of a finite measure space $`(X, \mu)` and $`A` a measurable set
+whose forward saturation {forward_lean}`⋃ n, T^[n] ⁻¹' A` has full measure. Build the Kakutani tower
+over the induced map {forward_lean}`TauCeti.inducedMap T A` on $`(X, \mu|_A)`, with the return
+time as height ({forward_lean}`TauCeti.returnHeight T A`, set to $`1` where the return time is
+infinite, a null set of $`A`). The tower projection
+{forward_lean}`TauCeti.kakutaniTowerProjection T (y, k) = T^[k] y` is a factor map from the tower
+onto $`(X, T, \mu)` ({forward}`TauCeti.isFactorMap_kakutaniTowerProjection`): it sends the tower
+measure to $`\mu` and intertwines the tower map with $`T` almost everywhere. Every such system is
+thus a factor of the tower built from its first-return map; no invertibility is needed.
 
-So the tower has total mass `μ univ` (`TauCeti.kakutaniTowerMeasure_univ_returnHeight`), and the
-projection is also a factor map between the normalized probabilities: from the normalized tower
-measure `TauCeti.kakutaniTowerNormalizedMeasure` to `μ[|univ] = (μ univ)⁻¹ • μ`
-(`TauCeti.isFactorMap_kakutaniTowerProjection_normalized`). The base may equally carry the
-normalized restriction `(μ A)⁻¹ • μ.restrict A`, which the induced map preserves
-(`TauCeti.isFactorMap_kakutaniTowerProjection_normalized_smul`).
+So the tower has total mass $`\mu(\operatorname{univ})`
+({forward}`TauCeti.kakutaniTowerMeasure_univ_returnHeight`), and the projection is also a factor map
+between the normalized probabilities: from the normalized tower measure
+{name}`TauCeti.kakutaniTowerNormalizedMeasure` to
+$`\mu[|\operatorname{univ}] = (\mu(\operatorname{univ}))^{-1} \cdot \mu`
+({forward}`TauCeti.isFactorMap_kakutaniTowerProjection_normalized`). The base may equally carry the
+normalized restriction $`(\mu(A))^{-1} \cdot \mu|_A`, which the induced map preserves
+({forward}`TauCeti.isFactorMap_kakutaniTowerProjection_normalized_smul`).
 
 The measure identity behind this is the level decomposition
-`μ E = ∑' k, μ ({x | k < positiveReturnTime T A x} ∩ A ∩ T^[k] ⁻¹' E)`
-(`TauCeti.measure_eq_tsum_lt_positiveReturnTime_inter_preimage`), whose levels are those of the
-tower.
+$`\mu(E) = \sum_{k} \mu(\{x \mid k < \operatorname{positiveReturnTime}(T, A, x)\} \cap A \cap (T^{[k]})^{-1}(E))`
+({name}`TauCeti.measure_eq_tsum_lt_positiveReturnTime_inter_preimage`), whose levels are those of
+the tower.
 
 ## Main definitions
 
-* `TauCeti.returnHeight T A`: the positive return time to `A` as an `ℕ+`-valued height.
-* `TauCeti.kakutaniTowerProjection T`: the projection `(y, k) ↦ T^[k] y` of a Kakutani tower.
+* {forward_lean}`TauCeti.returnHeight T A`: the positive return time to $`A` as an
+  $`\mathbb{N}+`-valued height.
+* {forward_lean}`TauCeti.kakutaniTowerProjection T`: the projection $`(y, k) \mapsto T^k y` of a
+  Kakutani tower.
 
 ## Main results
 
-* `TauCeti.measurePreserving_kakutaniTowerProjection`: the projection sends the tower measure
-  over the induced map to `μ`.
-* `TauCeti.kakutaniTowerProjection_kakutaniTowerMap`: the projection intertwines the tower map
-  with `T` on columns with finite return time.
-* `TauCeti.isFactorMap_kakutaniTowerProjection`: the projection is a factor map.
-* `TauCeti.kakutaniTowerMeasure_univ_returnHeight`: the tower over the induced map has mass
-  `μ univ`.
-* `TauCeti.isFactorMap_kakutaniTowerProjection_normalized`,
-  `TauCeti.isFactorMap_kakutaniTowerProjection_normalized_smul`: the normalized form of the factor
-  map, with base measure `μ.restrict A` or `(μ A)⁻¹ • μ.restrict A`.
+* {forward}`TauCeti.measurePreserving_kakutaniTowerProjection`: the projection sends the tower
+  measure over the induced map to $`\mu`.
+* {forward}`TauCeti.kakutaniTowerProjection_kakutaniTowerMap`: the projection intertwines the tower
+  map with $`T` on columns with finite return time.
+* {forward}`TauCeti.isFactorMap_kakutaniTowerProjection`: the projection is a factor map.
+* {forward}`TauCeti.kakutaniTowerMeasure_univ_returnHeight`: the tower over the induced map has mass
+  $`\mu(\operatorname{univ})`.
+* {forward}`TauCeti.isFactorMap_kakutaniTowerProjection_normalized`,
+  {forward}`TauCeti.isFactorMap_kakutaniTowerProjection_normalized_smul`: the normalized form of the
+  factor map, with base measure the restriction of $`\mu` to $`A` or $`(\mu(A))^{-1}` times the
+  restriction of $`\mu` to $`A`.
 
 ## References
 
-* S. Kakutani, *Induced measure preserving transformations*, Proc. Imp. Acad. Tokyo 19 (1943),
+* S. Kakutani, _Induced measure preserving transformations_, Proc. Imp. Acad. Tokyo 19 (1943),
   635–641.
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), the sections on
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), the sections on
   induced transformations and Kakutani skyscrapers.
 -/
 
@@ -68,8 +77,8 @@ namespace TauCeti
 
 variable {X : Type*} {T : X → X} {A : Set X}
 
-/-- The positive return time to `A` as a positive height: `positiveReturnTime T A x` where it is
-finite, and `1` where it is infinite. -/
+/-- The positive return time to {lean}`A` as a positive height: {lean}`positiveReturnTime T A x`
+where it is finite, and $`1` where it is infinite. -/
 noncomputable def returnHeight (T : X → X) (A : Set X) (x : X) : ℕ+ :=
   (positiveReturnTime T A x).toNat.toPNat'
 
@@ -87,14 +96,14 @@ theorem coe_returnHeight_of_ne_top {x : X} (h : positiveReturnTime T A x ≠ ⊤
   rw [returnHeight_def, ← hn, ENat.toNat_natCast, Nat.toPNat'_coe]
   simp [hpos]
 
-/-- Where the return time is infinite, the height is `1`. -/
+/-- Where the return time is infinite, the height is $`1`. -/
 @[simp]
 theorem returnHeight_of_eq_top {x : X} (h : positiveReturnTime T A x = ⊤) :
     returnHeight T A x = 1 := by
   rw [returnHeight_def, h, ENat.toNat_top, Nat.toPNat'_zero]
 
-/-- A point `(y, k)` of the tower with the return time as height has `k` less than the return time
-of `y`; where the return time is infinite the height is `1` and the bound holds trivially. -/
+/-- A point $`(y, k)` of the tower with the return time as height has $`k` less than the return time
+of $`y`; where the return time is infinite the height is $`1` and the bound holds trivially. -/
 theorem lt_positiveReturnTime_of_mem_kakutaniTowerSet {p : X × ℕ}
     (hp : p ∈ kakutaniTowerSet (returnHeight T A)) :
     (p.2 : ℕ∞) < positiveReturnTime T A p.1 := by
@@ -104,8 +113,8 @@ theorem lt_positiveReturnTime_of_mem_kakutaniTowerSet {p : X × ℕ}
   · rw [← coe_returnHeight_of_ne_top hr]
     exact_mod_cast (mem_kakutaniTowerSet.1 hp)
 
-/-- The projection of a Kakutani tower to `X`: the level `k` of the column over `y` goes to
-`T^[k] y`. -/
+/-- The projection of a Kakutani tower to {lean}`X`: the level $`k` of the column over $`y` goes to
+$`T^k y`. -/
 def kakutaniTowerProjection (T : X → X) (p : X × ℕ) : X :=
   T^[p.2] p.1
 
@@ -118,9 +127,9 @@ theorem kakutaniTowerProjection_mk (T : X → X) (y : X) (k : ℕ) :
     kakutaniTowerProjection T (y, k) = T^[k] y :=
   (rfl)
 
-/-- **The projection intertwines the tower map with `T`.** On the tower over the induced map with
-the return time as height, `kakutaniTowerProjection T` turns the tower map into `T` at every point
-of a column whose return time is finite. -/
+/-- *The projection intertwines the tower map with {lean}`T`.* On the tower over the induced map
+with the return time as height, {lean}`kakutaniTowerProjection T` turns the tower map into {lean}`T`
+at every point of a column whose return time is finite. -/
 theorem kakutaniTowerProjection_kakutaniTowerMap {p : X × ℕ}
     (hp : p ∈ kakutaniTowerSet (returnHeight T A)) (hr : positiveReturnTime T A p.1 ≠ ⊤) :
     kakutaniTowerProjection T (kakutaniTowerMap (inducedMap T A) (returnHeight T A) p) =
@@ -146,8 +155,8 @@ theorem measurable_returnHeight (hT : Measurable T) (hA : MeasurableSet A) :
   (measurable_of_countable fun r : ℕ∞ ↦ (r.toNat.toPNat' : ℕ)).comp
     (measurable_positiveReturnTime hT hA)
 
-/-- For the tower measure over the induced map of a measurable `T`, with the return time as
-height, almost every point `(y, k)` has `y ∈ A` and `k` less than the return time of `y`. -/
+/-- For the tower measure over the induced map of a measurable {lean}`T`, with the return time as
+height, almost every point $`(y, k)` has $`y \in A` and $`k` less than the return time of $`y`. -/
 theorem ae_kakutaniTowerMeasure_mem_lt_positiveReturnTime (hT : Measurable T)
     (hA : MeasurableSet A) :
     ∀ᵐ p ∂kakutaniTowerMeasure (μ.restrict A) (returnHeight T A),
@@ -161,10 +170,10 @@ theorem measurable_kakutaniTowerProjection (hT : Measurable T) :
     Measurable (kakutaniTowerProjection T) :=
   measurable_from_prod_countable_left fun k ↦ hT.iterate k
 
-/-- **The projection preserves the measure.** For a measure-preserving map `T` of a finite measure
-space and a measurable set `A` whose forward saturation has full measure, the projection
-`(y, k) ↦ T^[k] y` sends the tower measure over the induced map, with base measure
-`μ.restrict A` and the return time as height, to `μ`. -/
+/-- *The projection preserves the measure.* For a measure-preserving map {lean}`T` of a finite
+measure space and a measurable set {lean}`A` whose forward saturation has full measure, the
+projection $`(y, k) \mapsto T^k y` sends the tower measure over the induced map, with base measure
+{lean}`μ.restrict A` and the return time as height, to {lean}`μ`. -/
 theorem measurePreserving_kakutaniTowerProjection [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A) (hsat : μ (⋃ n, T^[n] ⁻¹' A) = μ univ) :
     MeasurePreserving (kakutaniTowerProjection T)
@@ -187,10 +196,10 @@ theorem measurePreserving_kakutaniTowerProjection [IsFiniteMeasure μ]
   · rw [← coe_returnHeight_of_ne_top (hx hxA)] at hk
     exact_mod_cast hk
 
-/-- **The tower over the induced map is an extension of the system.** For a measure-preserving
-map `T` of a finite measure space and a measurable set `A` whose forward saturation has full
-measure, the projection `(y, k) ↦ T^[k] y` is a factor map from the Kakutani tower over the
-induced map on `(X, μ.restrict A)`, with the return time as height, onto `(X, T, μ)`. -/
+/-- *The tower over the induced map is an extension of the system.* For a measure-preserving map
+{lean}`T` of a finite measure space and a measurable set {lean}`A` whose forward saturation has full
+measure, the projection $`(y, k) \mapsto T^k y` is a factor map from the Kakutani tower over the
+induced map on {lean}`(X, μ.restrict A)`, with the return time as height, onto $`(X, T, \mu)`. -/
 theorem isFactorMap_kakutaniTowerProjection [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     (hA : MeasurableSet A) (hsat : μ (⋃ n, T^[n] ⁻¹' A) = μ univ) :
     IsFactorMap (kakutaniTowerProjection T)
@@ -203,9 +212,10 @@ theorem isFactorMap_kakutaniTowerProjection [IsFiniteMeasure μ] (hT : MeasurePr
     ae_kakutaniTowerMeasure_of_ae ((ae_restrict_iff' hA).2 hfin)] with p hp hr
   exact kakutaniTowerProjection_kakutaniTowerMap hp hr
 
-/-- **Mass of the tower over the induced map.** For a measure-preserving `T` of a finite measure
-space and a measurable `A` whose forward saturation has full measure, the tower over the induced
-map, with base measure `μ.restrict A` and the return time as height, has total mass `μ univ`. -/
+/-- *Mass of the tower over the induced map.* For a measure-preserving {lean}`T` of a finite measure
+space and a measurable {lean}`A` whose forward saturation has full measure, the tower over the
+induced map, with base measure {lean}`μ.restrict A` and the return time as height, has total mass
+{lean}`μ univ`. -/
 theorem kakutaniTowerMeasure_univ_returnHeight [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     (hA : MeasurableSet A) (hsat : μ (⋃ n, T^[n] ⁻¹' A) = μ univ) :
     kakutaniTowerMeasure (μ.restrict A) (returnHeight T A) univ = μ univ := by
@@ -213,11 +223,11 @@ theorem kakutaniTowerMeasure_univ_returnHeight [IsFiniteMeasure μ] (hT : Measur
   conv_rhs => rw [← h.map_eq]
   rw [Measure.map_apply h.measurable MeasurableSet.univ, preimage_univ]
 
-/-- **The normalized tower over the induced map is an extension of the normalized system.** For
-a measure-preserving `T` of a finite measure space and a measurable `A` whose forward saturation
-has full measure, the projection `(y, k) ↦ T^[k] y` is a factor map from the normalized Kakutani
-tower over the induced map on `(X, μ.restrict A)`, with the return time as height, onto
-`(X, T, μ[|univ])`. -/
+/-- *The normalized tower over the induced map is an extension of the normalized system.* For a
+measure-preserving {lean}`T` of a finite measure space and a measurable {lean}`A` whose forward
+saturation has full measure, the projection $`(y, k) \mapsto T^k y` is a factor map from the
+normalized Kakutani tower over the induced map on {lean}`(X, μ.restrict A)`, with the return time as
+height, onto {lean}`(X, T, μ[|univ])`. -/
 theorem isFactorMap_kakutaniTowerProjection_normalized [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A) (hsat : μ (⋃ n, T^[n] ⁻¹' A) = μ univ) :
     IsFactorMap (kakutaniTowerProjection T)
@@ -227,8 +237,8 @@ theorem isFactorMap_kakutaniTowerProjection_normalized [IsFiniteMeasure μ]
     ProbabilityTheory.cond, Measure.restrict_univ]
   exact (isFactorMap_kakutaniTowerProjection hT hA hsat).smul_measure (μ univ)⁻¹
 
-/-- The normalized form with the normalized restriction `(μ A)⁻¹ • μ.restrict A` as base measure,
-which the induced map preserves (`TauCeti.measurePreserving_inducedMap_smul`). -/
+/-- The normalized form with the normalized restriction {lean}`(μ A)⁻¹ • μ.restrict A` as base
+measure, which the induced map preserves ({name}`TauCeti.measurePreserving_inducedMap_smul`). -/
 theorem isFactorMap_kakutaniTowerProjection_normalized_smul [IsFiniteMeasure μ]
     (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A) (hsat : μ (⋃ n, T^[n] ⁻¹' A) = μ univ) :
     IsFactorMap (kakutaniTowerProjection T)

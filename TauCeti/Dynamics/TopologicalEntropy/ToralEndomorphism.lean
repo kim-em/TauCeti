@@ -10,12 +10,14 @@ public import TauCeti.Dynamics.Ergodic.ToralEndomorphism
 public import TauCeti.Dynamics.TopologicalEntropy.AdditiveBowen
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 
+set_option doc.verso true
+
 /-!
 # Toral Bowen covering estimates in real coordinates
 
 The coordinate quotient carries Lebesgue measure in a unit fundamental box to torus volume
-by `TauCeti.UnitAddTorus.map_coe_restrict_pi_Ioc`. It intertwines the real matrix action with
-the toral endomorphism by `TauCeti.toralEndomorphism_coe_pi`. The quotient does not
+by {name}`TauCeti.UnitAddTorus.map_coe_restrict_pi_Ioc`. It intertwines the real matrix action with
+the toral endomorphism by {name}`TauCeti.toralEndomorphism_coe_pi`. The quotient does not
 increase any coordinate norm. Hence the Lebesgue volume of a small real Bowen ball bounds the
 toral Bowen-ball volume from below. The packing estimate for additive endomorphisms then bounds
 spanning numbers. No determinant or invertibility assumption is needed.

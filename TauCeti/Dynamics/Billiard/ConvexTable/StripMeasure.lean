@@ -10,25 +10,33 @@ import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.Dynamics.Billiard.ConvexTable.Jacobian
 import TauCeti.Dynamics.Billiard.ConvexTable.Smooth
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The billiard lift preserves `ds ⊗ sin δ dδ` on the strip
+# The billiard lift preserves $`ds \otimes \sin \delta \, d\delta` on the strip
 
-Let `γ` be a convex table of perimeter `ℓ`, of class `C^k` with `k ≥ 2`, and
-`F(s, δ) = (s₁, δ₁)` its billiard lift on `ℝ × ℝ` (`TauCeti.ConvexTable.billiardLift`). Write
-`ds ⊗ sin δ dδ` for the measure `(volume : Measure ℝ).prod sinAngleMeasure` on `ℝ × ℝ`: Lebesgue
-measure on the open strip `ℝ × (0, π)` with density `sin δ`
-(`TauCeti.volume_prod_sinAngleMeasure`). Then `F` preserves it
-(`TauCeti.ConvexTable.measurePreserving_billiardLift`): `F` is a `C¹` bijection of the strip with
-Jacobian determinant `sin δ / sin δ₁` (`TauCeti.ConvexTable.det_fderiv_billiardLift`), so the
-change of variables formula turns `sin δ₁ dδ₁ ds₁` into `sin δ dδ ds`. This is the area preservation
-of the billiard lift, as a twist map of the strip, for the density `ρ = sin δ` (Bialy–Mironov,
-Section 2). Off the strip the measure vanishes and the values of `F` carry no meaning.
+Let $`\gamma` be a convex table of perimeter $`\mathcal{l}`, of class $`C^k` with $`k \ge 2`, and
+$`F(s, \delta) = (s_1, \delta_1)` its billiard lift on $`\mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.ConvexTable.billiardLift`). Write $`ds \otimes \sin \delta \, d\delta` for the
+measure {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℝ).prod TauCeti.sinAngleMeasure` on
+$`\mathbb{R} \times \mathbb{R}`: Lebesgue measure on the open strip $`\mathbb{R} \times (0, \pi)`
+with density $`\sin \delta` ({name}`TauCeti.volume_prod_sinAngleMeasure`). Then $`F` preserves it
+({forward}`TauCeti.ConvexTable.measurePreserving_billiardLift`): $`F` is a $`C^1` bijection of the
+strip with Jacobian determinant $`\sin \delta / \sin \delta_1`
+({name}`TauCeti.ConvexTable.det_fderiv_billiardLift`), so the change of variables formula turns
+$`\sin \delta_1 \, d\delta_1 \, ds_1` into $`\sin \delta \, d\delta \, ds`. This is the area
+preservation of the billiard lift, as a twist map of the strip, for the density
+$`\rho = \sin \delta` (Bialy–Mironov, Section 2). Off the strip the measure vanishes and the values
+of $`F` carry no meaning.
 
-In the coordinates `(s, y)`, `y = −cos δ`, where the lift reads `(s, y) ↦ (s₁, −cos δ₁)` with
-`(s₁, δ₁) = F(s, arccos(−y))`, the density becomes `ρ = 1`: the lift preserves Lebesgue measure on
-the open strip `ℝ × (−1, 1)` (`TauCeti.ConvexTable.measurePreserving_billiardLift_negCos`), since
-`δ ↦ −cos δ` carries `sin δ dδ` to `dy` (`TauCeti.map_neg_cos_sinAngleMeasure`).
+In the coordinates $`(s, y)`, $`y = -\cos \delta`, where the lift reads
+$`(s, y) \mapsto (s_1, -\cos \delta_1)` with $`(s_1, \delta_1) = F(s, \operatorname{arccos}(-y))`,
+the density becomes $`\rho = 1`: the lift preserves Lebesgue measure on the open strip
+$`\mathbb{R} \times (-1, 1)` ({forward}`TauCeti.ConvexTable.measurePreserving_billiardLift_negCos`),
+since $`\delta \mapsto -\cos \delta` carries $`\sin \delta \, d\delta` to $`dy`
+({name}`TauCeti.map_neg_cos_sinAngleMeasure`).
 
 ## References
 
@@ -49,9 +57,9 @@ namespace ConvexTable
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- **The billiard lift preserves `ds ⊗ sin δ dδ`.** For a table of class `C²`, the billiard lift
-preserves the measure `(volume : Measure ℝ).prod sinAngleMeasure`, Lebesgue measure on the open
-strip `ℝ × (0, π)` with density `sin δ`. -/
+/-- *The billiard lift preserves $`ds \otimes \sin \delta \, d\delta`.* For a table of class $`C^2`,
+the billiard lift preserves the measure {lean}`(volume : Measure ℝ).prod sinAngleMeasure`, Lebesgue
+measure on the open strip $`\mathbb{R} \times (0, \pi)` with density $`\sin \delta`. -/
 theorem measurePreserving_billiardLift (hk : 2 ≤ k) :
     MeasurePreserving T.billiardLift ((volume : Measure ℝ).prod sinAngleMeasure)
       ((volume : Measure ℝ).prod sinAngleMeasure) := by
@@ -93,10 +101,12 @@ theorem measurePreserving_billiardLift (hk : 2 ≤ k) :
   rw [T.det_fderiv_billiardLift hk hδ, abs_of_pos (div_pos hsin hsin₁),
     ← ENNReal.ofReal_mul (div_pos hsin hsin₁).le, div_mul_cancel₀ _ hsin₁.ne']
 
-/-- **The billiard lift preserves `ds dy` in the coordinates `(s, y)`, `y = −cos δ`.** For a table
-of class `C²`, the lift read through `(s, δ) ↦ (s, −cos δ)`, that is `(s, y) ↦ (s₁, −cos δ₁)` with
-`(s₁, δ₁) = F(s, arccos(−y))`, preserves Lebesgue measure on the open strip `ℝ × (−1, 1)`: the
-density `ρ = sin δ` of `TauCeti.ConvexTable.measurePreserving_billiardLift` becomes `ρ = 1`. -/
+/-- *The billiard lift preserves $`ds \, dy` in the coordinates $`(s, y)`, $`y = -\cos \delta`.* For
+a table of class $`C^2`, the lift read through $`(s, \delta) \mapsto (s, -\cos \delta)`, that is
+$`(s, y) \mapsto (s_1, -\cos \delta_1)` with $`(s_1, \delta_1) = F(s, \operatorname{arccos}(-y))`,
+preserves Lebesgue measure on the open strip $`\mathbb{R} \times (-1, 1)`: the density
+$`\rho = \sin \delta` of {name}`TauCeti.ConvexTable.measurePreserving_billiardLift` becomes
+$`\rho = 1`. -/
 theorem measurePreserving_billiardLift_negCos (hk : 2 ≤ k) :
     MeasurePreserving
       ((fun p : ℝ × ℝ => (p.1, -Real.cos p.2)) ∘ T.billiardLift ∘

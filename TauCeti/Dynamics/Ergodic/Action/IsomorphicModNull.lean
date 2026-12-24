@@ -8,50 +8,61 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.Factor
 public import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
 import TauCeti.MeasureTheory.Measure.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism mod 0 of actions through almost-everywhere inverse maps
 
-`TauCeti.IsomorphismModNull` describes an isomorphism mod 0 of two systems through conull
-invariant sets on which the maps are mutually inverse and conjugate the systems exactly. For
-actions of arbitrary monoids, such as the `ℝ`-parameter of a flow, a common conull set for all
-parameters cannot be chosen in general, so isomorphism mod 0 of actions is formulated almost
-everywhere: `TauCeti.IsIsomorphismModNullSMul M f g μ ν` says that `f : X → Y` and `g : Y → X`
-are factor maps of the `M`-actions (measure-preserving, intertwining each parameter almost
-everywhere) and are mutually inverse almost everywhere.
+{name (scope := "TauCeti.Dynamics.Ergodic.IsomorphicModNull")}`TauCeti.IsomorphismModNull` describes
+an isomorphism mod 0 of two systems through conull invariant sets on which the maps are mutually
+inverse and conjugate the systems exactly. For actions of arbitrary monoids, such as the
+$`\mathbb{R}`-parameter of a flow, a common conull set for all parameters cannot be chosen in
+general, so isomorphism mod 0 of actions is formulated almost everywhere:
+{forward_lean}`TauCeti.IsIsomorphismModNullSMul M f g μ ν` says that $`f : X \to Y` and
+$`g : Y \to X` are factor maps of the $`M`-actions (measure-preserving, intertwining each parameter
+almost everywhere) and are mutually inverse almost everywhere.
 
-For actions of countable types by quasi-measure-preserving maps, this agrees with
-the conull-set definition: the almost-everywhere identities hold exactly on measurable conull sets
-that are forward invariant, mapped into each other by `f` and `g`
-(`TauCeti.isIsomorphismModNullSMul_iff_exists_measurableSet`). The construction starts from an
-invariant conull set `X₁` on which `g ∘ f = id` and `f` intertwines, takes an invariant conull
-`Y₀` on which `f ∘ g = id` and `g` lands in `X₁`
-(`MeasureTheory.exists_measurableSet_forall_mapsTo_of_ae`), and sets `X₀ = X₁ ∩ f ⁻¹' Y₀`
-(`MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_invOn`).
-The single-map version is `TauCeti.isIsomorphicModNull_iff_exists_ae`.
+For actions of countable types by quasi-measure-preserving maps, this agrees with the conull-set
+definition: the almost-everywhere identities hold exactly on measurable conull sets that are forward
+invariant, mapped into each other by $`f` and $`g`
+({forward}`TauCeti.isIsomorphismModNullSMul_iff_exists_measurableSet`). The construction starts from
+an invariant conull set $`X_1` on which $`g \circ f = id` and $`f` intertwines, takes an invariant
+conull $`Y_0` on which $`f \circ g = id` and $`g` lands in $`X_1`
+({name}`MeasureTheory.exists_measurableSet_forall_mapsTo_of_ae`), and sets
+{forward_lean}`X₀ = X₁ ∩ f ⁻¹' Y₀`
+({name}`MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_invOn`). The single-map version is
+{name (scope := "TauCeti.Dynamics.Ergodic.IsomorphicModNull")}`TauCeti.isIsomorphicModNull_iff_exists_ae`.
 
 ## Main definitions
 
-* `TauCeti.IsIsomorphismModNullSMul M f g μ ν`, `TauCeti.IsIsomorphismModNullVAdd M f g μ ν`:
-  `f` and `g` are almost-everywhere inverse factor maps of the actions.
-* `TauCeti.IsIsomorphicModNullSMul M μ ν`, `TauCeti.IsIsomorphicModNullVAdd M μ ν`: such maps
-  exist (`TauCeti.isIsomorphicModNullSMul_iff`).
+* {forward_lean}`TauCeti.IsIsomorphismModNullSMul M f g μ ν`,
+  {forward_lean}`TauCeti.IsIsomorphismModNullVAdd M f g μ ν`: $`f` and $`g` are
+  almost-everywhere inverse factor maps of the actions.
+* {forward_lean}`TauCeti.IsIsomorphicModNullSMul M μ ν`,
+  {forward_lean}`TauCeti.IsIsomorphicModNullVAdd M μ ν`: such maps exist
+  ({forward}`TauCeti.isIsomorphicModNullSMul_iff`).
 
 ## Main results
 
-* `TauCeti.IsIsomorphismModNullSMul.toMod0MeasureIso`: the maps of an isomorphism mod 0 of
-  actions are a `TauCeti.Mod0MeasureIso`.
-* `TauCeti.IsIsomorphismModNullSMul.refl`, `.symm`, `.trans`, and the same for
-  `IsIsomorphicModNullSMul`: an equivalence relation.
-* `TauCeti.IsIsomorphismModNullSMul.ergodicSMul_iff`,
-  `TauCeti.IsIsomorphicModNullSMul.ergodicSMul_iff`: ergodicity of measurable actions is invariant.
-* `TauCeti.IsIsomorphismModNullSMul.of_invOn`: measure-preserving maps that are inverse on conull
-  sets `X₀`, `Y₀`, with `X₀` forward invariant, `g` mapping `Y₀` into `X₀` and `f` intertwining
-  every parameter on `X₀`, are almost-everywhere inverse factor maps.
-* `TauCeti.IsIsomorphismModNullSMul.exists_measurableSet`: conversely, for a countable type
+* {forward}`TauCeti.IsIsomorphismModNullSMul.toMod0MeasureIso`: the maps of an isomorphism mod 0 of
+  actions are a {name}`TauCeti.Mod0MeasureIso`.
+* {forward}`TauCeti.IsIsomorphismModNullSMul.refl`,
+  {forward}`TauCeti.IsIsomorphismModNullSMul.symm`,
+  {forward}`TauCeti.IsIsomorphismModNullSMul.trans`, and the same for
+  {forward (full := TauCeti.IsIsomorphicModNullSMul)}`IsIsomorphicModNullSMul`: an equivalence
+  relation.
+* {forward}`TauCeti.IsIsomorphismModNullSMul.ergodicSMul_iff`,
+  {forward}`TauCeti.IsIsomorphicModNullSMul.ergodicSMul_iff`: ergodicity of measurable actions is
+  invariant.
+* {forward}`TauCeti.IsIsomorphismModNullSMul.of_invOn`: measure-preserving maps that are inverse on
+  conull sets $`X_0`, $`Y_0`, with $`X_0` forward invariant, $`g` mapping $`Y_0` into $`X_0` and
+  $`f` intertwining every parameter on $`X_0`, are almost-everywhere inverse factor maps.
+* {forward}`TauCeti.IsIsomorphismModNullSMul.exists_measurableSet`: conversely, for a countable type
   acting by quasi-measure-preserving maps, they are mutually inverse and intertwine
   every parameter exactly on measurable conull forward-invariant sets;
-  `TauCeti.isIsomorphismModNullSMul_iff_exists_measurableSet` is the equivalence.
+  {forward}`TauCeti.isIsomorphismModNullSMul_iff_exists_measurableSet` is the equivalence.
 -/
 
 public section
@@ -63,9 +74,9 @@ open MeasureTheory Filter Set Function
 variable {M X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
   {μ : Measure X} {ν : Measure Y} {ρ : Measure Z} {f : X → Y} {g : Y → X}
 
-/-- `f : X → Y` and `g : Y → X` are an isomorphism mod 0 of the additive `M`-actions on `(X, μ)`
-and `(Y, ν)`: both are factor maps of the actions, and they are mutually inverse almost
-everywhere. -/
+/-- $`f : X \to Y` and $`g : Y \to X` are an isomorphism mod 0 of the additive {lean}`M`-actions on
+$`(X, \mu)` and $`(Y, \nu)`: both are factor maps of the actions, and they are mutually inverse
+almost everywhere. -/
 structure IsIsomorphismModNullVAdd (M : Type*) [VAdd M X] [VAdd M Y] (f : X → Y) (g : Y → X)
     (μ : Measure X) (ν : Measure Y) : Prop where
   /-- The forward map is a factor map. -/
@@ -77,8 +88,9 @@ structure IsIsomorphismModNullVAdd (M : Type*) [VAdd M X] [VAdd M Y] (f : X → 
   /-- The inverse map is a right inverse almost everywhere. -/
   right_inv : f ∘ g =ᵐ[ν] id
 
-/-- `f : X → Y` and `g : Y → X` are an isomorphism mod 0 of the `M`-actions on `(X, μ)` and
-`(Y, ν)`: both are factor maps of the actions, and they are mutually inverse almost everywhere. -/
+/-- $`f : X \to Y` and $`g : Y \to X` are an isomorphism mod 0 of the {lean}`M`-actions on
+$`(X, \mu)` and $`(Y, \nu)`: both are factor maps of the actions, and they are mutually inverse
+almost everywhere. -/
 @[to_additive existing]
 structure IsIsomorphismModNullSMul (M : Type*) [SMul M X] [SMul M Y] (f : X → Y) (g : Y → X)
     (μ : Measure X) (ν : Measure Y) : Prop where
@@ -91,14 +103,14 @@ structure IsIsomorphismModNullSMul (M : Type*) [SMul M X] [SMul M Y] (f : X → 
   /-- The inverse map is a right inverse almost everywhere. -/
   right_inv : f ∘ g =ᵐ[ν] id
 
-/-- The additive `M`-actions on `(X, μ)` and `(Y, ν)` are isomorphic mod 0: there are
+/-- The additive {lean}`M`-actions on $`(X, \mu)` and $`(Y, \nu)` are isomorphic mod 0: there are
 almost-everywhere inverse factor maps between them. -/
 def IsIsomorphicModNullVAdd (M : Type*) [VAdd M X] [VAdd M Y] (μ : Measure X)
     (ν : Measure Y) : Prop :=
   ∃ (f : X → Y) (g : Y → X), IsIsomorphismModNullVAdd M f g μ ν
 
-/-- The `M`-actions on `(X, μ)` and `(Y, ν)` are isomorphic mod 0: there are almost-everywhere
-inverse factor maps between them. -/
+/-- The {lean}`M`-actions on $`(X, \mu)` and $`(Y, \nu)` are isomorphic mod 0: there are
+almost-everywhere inverse factor maps between them. -/
 @[to_additive existing]
 def IsIsomorphicModNullSMul (M : Type*) [SMul M X] [SMul M Y] (μ : Measure X)
     (ν : Measure Y) : Prop :=
@@ -176,12 +188,14 @@ theorem ergodicSMul_iff [MeasurableConstSMul M X] [MeasurableConstSMul M Y]
     (h : IsIsomorphismModNullSMul M f g μ ν) : ErgodicSMul M X μ ↔ ErgodicSMul M Y ν :=
   ⟨fun _ ↦ h.isFactorMapSMul.ergodicSMul, fun _ ↦ h.isFactorMapSMul_symm.ergodicSMul⟩
 
-/-- Measure-preserving maps `f` and `g` that are mutually inverse on conull sets `X₀` and `Y₀`,
-with `g` mapping `Y₀` into `X₀`, `X₀` forward invariant and `f` intertwining every parameter on
-`X₀`, are an isomorphism mod 0 of the actions: `g` intertwines every parameter on `Y₀`. -/
-@[to_additive /-- Measure-preserving maps `f` and `g` that are mutually inverse on conull sets
-`X₀` and `Y₀`, with `g` mapping `Y₀` into `X₀`, `X₀` forward invariant and `f` intertwining every
-parameter on `X₀`, are an isomorphism mod 0 of the additive actions. -/]
+/-- Measure-preserving maps {lean}`f` and {lean}`g` that are mutually inverse on conull sets
+{lean}`X₀` and {lean}`Y₀`, with {lean}`g` mapping {lean}`Y₀` into {lean}`X₀`, {lean}`X₀` forward
+invariant and {lean}`f` intertwining every parameter on {lean}`X₀`, are an isomorphism mod 0 of the
+actions: {lean}`g` intertwines every parameter on {lean}`Y₀`. -/
+@[to_additive /-- Measure-preserving maps {lean}`f` and {lean}`g` that are mutually inverse on
+conull sets {lean}`X₀` and {lean}`Y₀`, with {lean}`g` mapping {lean}`Y₀` into {lean}`X₀`, {lean}`X₀`
+forward invariant and {lean}`f` intertwining every parameter on {lean}`X₀`, are an isomorphism mod 0
+of the additive actions. -/]
 theorem of_invOn (hf : MeasurePreserving f μ ν) (hg : MeasurePreserving g ν μ) {X₀ : Set X}
     {Y₀ : Set Y} (hX₀ : μ X₀ᶜ = 0) (hY₀ : ν Y₀ᶜ = 0) (hX₀M : ∀ m : M, MapsTo (m • ·) X₀ X₀)
     (hgY : MapsTo g Y₀ X₀) (hinv : InvOn g f X₀ Y₀)
@@ -201,14 +215,15 @@ section Countable
 
 variable [SMul M X] [SMul M Y] [Countable M]
 
-/-- **Invariant conull realization of an isomorphism mod 0.** For a countable type acting by
-quasi-measure-preserving maps on both sides, the maps of an isomorphism mod 0 are mutually
-inverse, and the forward map intertwines every parameter, exactly on measurable conull
-forward-invariant sets `X₀` and `Y₀` with `f '' X₀ ⊆ Y₀` and `g '' Y₀ ⊆ X₀`. -/
-@[to_additive /-- **Invariant conull realization of an isomorphism mod 0.** For a countable type
+/-- *Invariant conull realization of an isomorphism mod 0.* For a countable type acting by
+quasi-measure-preserving maps on both sides, the maps of an isomorphism mod 0 are mutually inverse,
+and the forward map intertwines every parameter, exactly on measurable conull forward-invariant sets
+$`X_0` and $`Y_0` with $`f '' X_0 \subseteq Y_0` and $`g '' Y_0 \subseteq X_0`. -/
+@[to_additive /-- *Invariant conull realization of an isomorphism mod 0.* For a countable type
 acting additively by quasi-measure-preserving maps on both sides, the maps of an isomorphism mod 0
 are mutually inverse, and the forward map intertwines every parameter, exactly on measurable conull
-forward-invariant sets `X₀` and `Y₀` with `f '' X₀ ⊆ Y₀` and `g '' Y₀ ⊆ X₀`. -/]
+forward-invariant sets $`X_0` and $`Y_0` with $`f '' X_0 \subseteq Y_0` and
+$`g '' Y_0 \subseteq X_0`. -/]
 theorem exists_measurableSet (h : IsIsomorphismModNullSMul M f g μ ν)
     (hMX : ∀ m : M, QuasiMeasurePreserving (m • ·) μ μ)
     (hMY : ∀ m : M, QuasiMeasurePreserving (m • ·) ν ν) :
@@ -268,13 +283,14 @@ theorem ergodicSMul_iff [MeasurableConstSMul M X] [MeasurableConstSMul M Y]
 
 end IsIsomorphicModNullSMul
 
-/-- For a countable type acting by quasi-measure-preserving maps, measure-preserving maps `f` and
-`g` are an isomorphism mod 0 of the actions exactly when they are mutually inverse, and `f`
-intertwines every parameter, on measurable conull forward-invariant sets mapped into each other. -/
+/-- For a countable type acting by quasi-measure-preserving maps, measure-preserving maps {lean}`f`
+and {lean}`g` are an isomorphism mod 0 of the actions exactly when they are mutually inverse, and
+{lean}`f` intertwines every parameter, on measurable conull forward-invariant sets mapped into each
+other. -/
 @[to_additive /-- For a countable type acting additively by quasi-measure-preserving maps,
-measure-preserving maps `f` and `g` are an isomorphism mod 0 of the additive actions exactly when
-they are mutually inverse, and `f` intertwines every parameter, on measurable conull
-forward-invariant sets mapped into each other. -/]
+measure-preserving maps {lean}`f` and {lean}`g` are an isomorphism mod 0 of the additive actions
+exactly when they are mutually inverse, and {lean}`f` intertwines every parameter, on measurable
+conull forward-invariant sets mapped into each other. -/]
 theorem isIsomorphismModNullSMul_iff_exists_measurableSet [SMul M X] [SMul M Y] [Countable M]
     (hMX : ∀ m : M, QuasiMeasurePreserving (m • ·) μ μ)
     (hMY : ∀ m : M, QuasiMeasurePreserving (m • ·) ν ν) (hf : MeasurePreserving f μ ν)

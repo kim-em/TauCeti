@@ -9,49 +9,55 @@ public import TauCeti.Dynamics.Billiard.NextCollision
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Calculus.Deriv.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The next-collision map is continuous
 
-Let `χ` be an arclength parametrization of the boundary of a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable`), with period `L`, and let `B(s, v) = (t, w)` be its
-next-collision map on the strip `ℝ × (-1, 1)`. This file proves that the unit tangent `χ'` is
-continuous (`TauCeti.StrictConvexBilliardTable.continuous_deriv`) and that `B` is continuous on the
-strip (`TauCeti.StrictConvexBilliardTable.continuousOn_nextCollision`). That `B` and the billiard
-map it induces on `AddCircle L × (-1, 1)` are homeomorphisms is proved in
-`TauCeti.Dynamics.Billiard.Homeomorph`.
+Let $`\chi` be an arclength parametrization of the boundary of a strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable`), with period $`L`, and let $`B(s, v) = (t, w)` be its
+next-collision map on the strip $`\mathbb{R} \times (-1, 1)`. This file proves that the unit tangent
+$`\chi'` is continuous ({forward}`TauCeti.StrictConvexBilliardTable.continuous_deriv`) and that $`B`
+is continuous on the strip
+({forward}`TauCeti.StrictConvexBilliardTable.continuousOn_nextCollision`). That $`B` and the
+billiard map it induces on $`\operatorname{AddCircle}(L) \times (-1, 1)` are homeomorphisms is
+proved in {module -checked}`TauCeti.Dynamics.Billiard.Homeomorph`.
 
-The unit tangent is continuous because strict convexity determines it: a cluster value `u` of `χ'`
-at `s` keeps the whole table weakly to its left, so `t ↦ ω(u, χ(t) - χ(s))` has a minimum at `s`,
-where `ω` is the area form. Its derivative `ω(u, χ'(s))` there vanishes, so `u = ±χ'(s)`, and the
-table cannot lie to the left of `-χ'(s)`.
+The unit tangent is continuous because strict convexity determines it: a cluster value $`u` of
+$`\chi'` at $`s` keeps the whole table weakly to its left, so
+$`t \mapsto \omega(u, \chi(t) - \chi(s))` has a minimum at $`s`, where $`\omega` is the area form.
+Its derivative $`\omega(u, \chi'(s))` there vanishes, so $`u = \pm\chi'(s)`, and the table cannot
+lie to the left of $`-\chi'(s)`.
 
-The proof of continuity of `B` uses only the transversality of the chord at its far end. For the
-state `x = (s, v)` with outgoing velocity `u(x)`, the next collision parameter `t₀` is the unique
-zero in `(s, s + L)` of `f_x(t) = ω(u(x), χ(t) - χ(s))`. Its derivative there is
-`ω(u(x), χ'(t₀)) = √(1 - w ^ 2) > 0`, since the chord is not tangent to the boundary at
-`χ(t₀)`. So `f_x` changes sign from negative to positive on any small interval `[a, b]` around
-`t₀`. Since `f_y(a)` and `f_y(b)` depend continuously on the state `y`, the same sign change holds
-for every nearby state, and the intermediate value theorem and the uniqueness of the next collision
-put the next collision parameter of `y` in `(a, b)`. No second derivative of `χ` is used.
+The proof of continuity of $`B` uses only the transversality of the chord at its far end. For the
+state $`x = (s, v)` with outgoing velocity $`u(x)`, the next collision parameter $`t_0` is the
+unique zero in $`(s, s + L)` of $`f_x(t) = \omega(u(x), \chi(t) - \chi(s))`. Its derivative there is
+$`\omega(u(x), \chi'(t_0)) = \sqrt{1 - w^2} > 0`, since the chord is not tangent to the boundary at
+$`\chi(t_0)`. So $`f_x` changes sign from negative to positive on any small interval $`[a, b]`
+around $`t_0`. Since $`f_y(a)` and $`f_y(b)` depend continuously on the state $`y`, the same sign
+change holds for every nearby state, and the intermediate value theorem and the uniqueness of the
+next collision put the next collision parameter of $`y` in $`(a, b)`. No second derivative of
+$`\chi` is used.
 
 ## Main results
 
-* `TauCeti.StrictConvexBilliardTable.continuous_deriv`: the unit tangent is continuous.
-* `TauCeti.StrictConvexBilliardTable.continuous_outgoingDir`: the outgoing velocity depends
+* {forward}`TauCeti.StrictConvexBilliardTable.continuous_deriv`: the unit tangent is continuous.
+* {forward}`TauCeti.StrictConvexBilliardTable.continuous_outgoingDir`: the outgoing velocity depends
   continuously on the state.
-* `TauCeti.StrictConvexBilliardTable.continuousAt_nextParam`,
-  `TauCeti.StrictConvexBilliardTable.continuousAt_nextTangential`,
-  `TauCeti.StrictConvexBilliardTable.continuousOn_nextCollision`: the next-collision map is
+* {forward}`TauCeti.StrictConvexBilliardTable.continuousAt_nextParam`,
+  {forward}`TauCeti.StrictConvexBilliardTable.continuousAt_nextTangential`,
+  {forward}`TauCeti.StrictConvexBilliardTable.continuousOn_nextCollision`: the next-collision map is
   continuous on the strip.
-* `TauCeti.StrictConvexBilliardTable.continuousOn_nextParam`: for fixed `s`, the next collision
-  parameter depends continuously on the tangential component.
+* {forward}`TauCeti.StrictConvexBilliardTable.continuousOn_nextParam`: for fixed $`s`, the next
+  collision parameter depends continuously on the tangential component.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2 (the billiard map of a convex table).
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3 (the billiard ball map).
 -/
 
@@ -74,8 +80,9 @@ variable {o : Orientation ℝ E (Fin 2)} (χ : StrictConvexBilliardTable o)
 
 /-! ### Continuity of the unit tangent -/
 
-/-- The unit tangent `χ'` of a strictly convex table is continuous: a cluster value `u` of `χ'` at
-`s` keeps the whole table weakly to its left, `0 ≤ ω(u, χ(t) - χ(s))`, which forces `u = χ'(s)`. -/
+/-- The unit tangent $`\chi'` of a strictly convex table is continuous: a cluster value $`u` of
+$`\chi'` at $`s` keeps the whole table weakly to its left, $`0 \le \omega(u, \chi(t) - \chi(s))`,
+which forces $`u = \chi'(s)`. -/
 theorem continuous_deriv : Continuous (deriv χ) := by
   have hnonneg : ∀ r t, 0 ≤ o.areaForm (deriv χ r) (χ t - χ r) := fun r t ↦ by
     by_cases h : χ t = χ r
@@ -110,16 +117,16 @@ theorem continuous_deriv : Continuous (deriv χ) := by
 
 /-! ### Continuity of the next-collision map on the strip -/
 
-/-- The outgoing velocity `u(s, v)` depends continuously on the state `(s, v)`. -/
+/-- The outgoing velocity $`u(s, v)` depends continuously on the state $`(s, v)`. -/
 theorem continuous_outgoingDir : Continuous fun x : ℝ × ℝ ↦ χ.outgoingDir x.1 x.2 := by
   simp only [outgoingDir_def]
   exact (continuous_snd.smul (χ.continuous_deriv.comp continuous_fst)).add
     ((Real.continuous_sqrt.comp (continuous_const.sub (continuous_snd.pow 2))).smul
       (o.rightAngleRotation.continuous.comp (χ.continuous_deriv.comp continuous_fst)))
 
-/-- The chord of a state `(s, v)` crosses the boundary transversally at its next collision
-parameter `t₀`: arbitrarily close to `t₀` there are parameters `a < t₀ < b` in `(s, s + L)` with
-`ω(u, χ(a) - χ(s)) < 0 < ω(u, χ(b) - χ(s))`. -/
+/-- The chord of a state $`(s, v)` crosses the boundary transversally at its next collision
+parameter $`t_0`: arbitrarily close to $`t_0` there are parameters $`a < t_0 < b` in $`(s, s + L)`
+with $`\omega(u, \chi(a) - \chi(s)) < 0 < \omega(u, \chi(b) - \chi(s))`. -/
 private theorem exists_areaForm_neg_pos_near_nextParam {s v ε : ℝ} (hv : v ∈ Ioo (-1) 1)
     (hε : 0 < ε) : ∃ a b, s < a ∧ χ.nextParam s v - ε < a ∧ a < χ.nextParam s v ∧
       χ.nextParam s v < b ∧ b < χ.nextParam s v + ε ∧ b < s + χ.period ∧
@@ -143,7 +150,7 @@ private theorem exists_areaForm_neg_pos_near_nextParam {s v ε : ℝ} (hv : v �
     hb'.1, hb'.2.trans_le (min_le_left _ _), hb'.2.trans_le (min_le_right _ _),
     ha.trans_eq hzero, hzero.symm.trans_lt hb⟩
 
-/-- The next collision parameter `t(s, v)` is continuous on the strip. -/
+/-- The next collision parameter $`t(s, v)` is continuous on the strip. -/
 theorem continuousAt_nextParam {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     ContinuousAt (fun x : ℝ × ℝ ↦ χ.nextParam x.1 x.2) (s, v) := by
   -- `f x t = ω(u(x), χ(t) - χ(x.1))` vanishes at the next collision parameter of `x`.
@@ -170,19 +177,20 @@ theorem continuousAt_nextParam {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
   rw [← heq, Real.dist_eq, abs_sub_lt_iff]
   constructor <;> linarith [ht.1, ht.2]
 
-/-- For fixed `s`, the next collision parameter depends continuously on the tangential component. -/
+/-- For fixed {lean}`s`, the next collision parameter depends continuously on the tangential
+component. -/
 theorem continuousOn_nextParam (s : ℝ) : ContinuousOn (χ.nextParam s) (Ioo (-1) 1) :=
   fun _ hv ↦ ((χ.continuousAt_nextParam hv).comp
     (continuous_const.prodMk continuous_id).continuousAt).continuousWithinAt
 
-/-- The next tangential component `w(s, v)` is continuous on the strip. -/
+/-- The next tangential component $`w(s, v)` is continuous on the strip. -/
 theorem continuousAt_nextTangential {s v : ℝ} (hv : v ∈ Ioo (-1) 1) :
     ContinuousAt (fun x : ℝ × ℝ ↦ χ.nextTangential x.1 x.2) (s, v) := by
   simp only [nextTangential_def]
   exact χ.continuous_outgoingDir.continuousAt.inner
     (χ.continuous_deriv.continuousAt.comp (χ.continuousAt_nextParam hv))
 
-/-- The next-collision map is continuous on the strip `ℝ × (-1, 1)`. -/
+/-- The next-collision map is continuous on the strip $`\mathbb{R} \times (-1, 1)`. -/
 theorem continuousOn_nextCollision : ContinuousOn χ.nextCollision (univ ×ˢ Ioo (-1) 1) := by
   rintro ⟨s, v⟩ ⟨-, hv⟩
   rw [show χ.nextCollision = fun x ↦ (χ.nextParam x.1 x.2, χ.nextTangential x.1 x.2) from

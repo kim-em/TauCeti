@@ -13,19 +13,21 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Dynamics.BirkhoffSum.NormedSpace
 import TauCeti.Dynamics.BirkhoffSum.Basic
 
+set_option doc.verso true
+
 /-!
 # Bowen property of observables
 
-An observable has the Bowen property when sufficiently close finite orbit segments
-have uniformly bounded differences of their Birkhoff sums. The property is closed under the
-linear operations and invariant under adding a bounded coboundary `ψ ∘ f - ψ` and a constant.
-A Hölder observable has a uniform distortion bound whenever two orbit segments are
-exponentially close towards both ends, or a third orbit tracks one segment with geometric
-forward error and the other with geometric backward error.
+An observable has the Bowen property when sufficiently close finite orbit segments have uniformly
+bounded differences of their Birkhoff sums. The property is closed under the linear operations and
+invariant under adding a bounded coboundary $`\psi \circ f - \psi` and a constant. A Hölder
+observable has a uniform distortion bound whenever two orbit segments are exponentially close
+towards both ends, or a third orbit tracks one segment with geometric forward error and the other
+with geometric backward error.
 
 ## References
 
-* R. Bowen, *Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms*,
+* R. Bowen, _Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms_,
   Lecture Notes in Mathematics, vol. 470, Springer, 1975, Chapter 1.
 -/
 
@@ -44,8 +46,8 @@ def HasBowenProperty (f : X → X) (φ : X → ℝ) : Prop :=
     (∀ j < n, dist (f^[j] x) (f^[j] y) ≤ ε) →
       |birkhoffSum f φ n x - birkhoffSum f φ n y| ≤ K
 
-/-- The defining property of `HasBowenProperty`, for use in importing modules, which do not see
-the unexposed body of the definition. -/
+/-- The defining property of {name}`HasBowenProperty`, for use in importing modules, which do not
+see the unexposed body of the definition. -/
 theorem hasBowenProperty_iff {f : X → X} {φ : X → ℝ} :
     HasBowenProperty f φ ↔ ∃ ε > 0, ∃ K ≥ 0, ∀ (n : ℕ) ⦃x y : X⦄,
       (∀ j < n, dist (f^[j] x) (f^[j] y) ≤ ε) →
@@ -53,7 +55,8 @@ theorem hasBowenProperty_iff {f : X → X} {φ : X → ℝ} :
   Iff.rfl
 
 /-- The Bowen property in terms of the closed dynamical entourages
-`Dynamics.dynEntourage f {p | dist p.1 p.2 ≤ ε} n` used by the pressure API. -/
+{lean}`fun (ε : ℝ) (n : ℕ) => Dynamics.dynEntourage f {p : X × X | dist p.1 p.2 ≤ ε} n` used by the
+pressure API. -/
 theorem hasBowenProperty_iff_dynEntourage {f : X → X} {φ : X → ℝ} :
     HasBowenProperty f φ ↔ ∃ ε > 0, ∃ K ≥ 0, ∀ (n : ℕ) ⦃x y : X⦄,
       (x, y) ∈ Dynamics.dynEntourage f {p | dist p.1 p.2 ≤ ε} n →
@@ -110,7 +113,7 @@ variable {f : X → X} {φ : X → ℝ}
 theorem hasBowenProperty_neg_iff : HasBowenProperty f (-φ) ↔ HasBowenProperty f φ :=
   ⟨fun h ↦ by simpa only [neg_neg] using h.neg, HasBowenProperty.neg⟩
 
-/-- A bounded coboundary `ψ ∘ f - ψ` has the Bowen property. -/
+/-- A bounded coboundary $`\psi \circ f - \psi` has the Bowen property. -/
 theorem hasBowenProperty_comp_sub_self {ψ : X → ℝ} {M : ℝ} (hψ : ∀ x, |ψ x| ≤ M) :
     HasBowenProperty f (ψ ∘ f - ψ) := by
   refine ⟨1, one_pos, 4 * |M|, by positivity, fun n x y _ ↦ ?_⟩
@@ -122,7 +125,7 @@ theorem hasBowenProperty_comp_sub_self {ψ : X → ℝ} {M : ℝ} (hψ : ∀ x, 
   obtain ⟨h₇, h₈⟩ := h y
   constructor <;> linarith
 
-/-- Adding a bounded coboundary `ψ ∘ f - ψ` and a constant does not change the Bowen
+/-- Adding a bounded coboundary $`\psi \circ f - \psi` and a constant does not change the Bowen
 property. -/
 theorem hasBowenProperty_add_comp_sub_self_add_const_iff {ψ : X → ℝ} {M : ℝ}
     (hψ : ∀ x, |ψ x| ≤ M) (c : ℝ) :
@@ -134,8 +137,8 @@ theorem hasBowenProperty_add_comp_sub_self_add_const_iff {ψ : X → ℝ} {M : �
 
 end
 
-/-- Two Birkhoff sums differ by at most `2 * A / (1 - q)` when, for `0 ≤ q < 1`, their summands
-at each time `j < n` differ by at most `A * q ^ j + A * q ^ (n - 1 - j)`. -/
+/-- Two Birkhoff sums differ by at most $`2 \cdot A / (1 - q)` when, for $`0 \le q < 1`, their
+summands at each time $`j < n` differ by at most $`A \cdot q^j + A \cdot q^{n - 1 - j}`. -/
 theorem abs_birkhoffSum_sub_le_of_abs_sub_le_geom {α : Type*} {f : α → α} {φ : α → ℝ} {A q : ℝ}
     (hA : 0 ≤ A) (hq₀ : 0 ≤ q) (hq₁ : q < 1) {n : ℕ} {x y : α}
     (h : ∀ j < n, |φ (f^[j] x) - φ (f^[j] y)| ≤ A * q ^ j + A * q ^ (n - 1 - j)) :
@@ -201,7 +204,7 @@ theorem abs_birkhoffSum_sub_le_of_dist_le_pow_min {f : X → X} {φ : X → ℝ}
   · exact le_add_of_nonneg_right (by positivity)
   · exact le_add_of_nonneg_left (by positivity)
 
-/-- A Hölder observable has the Bowen property when every pair of `ε`-close orbit segments
+/-- A Hölder observable has the Bowen property when every pair of {lean}`ε`-close orbit segments
 is tracked by a third orbit with geometric forward and backward errors. -/
 theorem hasBowenProperty_of_geometric_tracking {f : X → X} {φ : X → ℝ}
     {C θ : ℝ≥0} (hφ : HolderWith C θ φ) (hθ : 0 < (θ : ℝ))
@@ -215,7 +218,7 @@ theorem hasBowenProperty_of_geometric_tracking {f : X → X} {φ : X → ℝ}
   obtain ⟨z, hx, hy⟩ := htrack n hxy
   exact hφ.abs_birkhoffSum_sub_le_of_geometric_tracking hθ hB hr₀ hr₁ n hx hy
 
-/-- A Hölder observable has the Bowen property when `ε`-closeness of orbit segments forces
+/-- A Hölder observable has the Bowen property when {lean}`ε`-closeness of orbit segments forces
 them to be exponentially close towards both ends. -/
 theorem hasBowenProperty_of_dist_le_pow_min {f : X → X} {φ : X → ℝ}
     {C θ : ℝ≥0} (hφ : HolderWith C θ φ) (hθ : 0 < (θ : ℝ))

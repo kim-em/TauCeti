@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Dynamics.HardSphere.PositionSpace.UnitTorus
 import TauCeti.Geometry.Euclidean.Volume.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ball of radius one half is not a fundamental domain of `ℤ^d`
+# The ball of radius one half is not a fundamental domain of $`\mathbb{Z}^d`
 
-The covering map `ℝ^d → 𝕋^d` of the unit flat torus is injective on the open ball `B(0, 1/2)`
-(`TauCeti.HardSphere.UnitFlatTorus.injOn_mk_ball_half`), but for `d ≥ 2` this ball is not a
-fundamental domain of the integer lattice
-(`TauCeti.HardSphere.UnitFlatTorus.not_isAddFundamentalDomain_ball_half`): no integer translate
-of a point near `(1/2, 1/2, 0, …, 0)` lies in the ball, since such a point is at distance at least
-`√2 · 2/5 > 1/2` from every point of `ℤ^d`. So the image of Lebesgue measure restricted to the
-ball is not the torus measure for `d ≥ 2`
-(`TauCeti.HardSphere.UnitFlatTorus.map_restrict_ball_half_ne_volume`): its total mass is the
-volume of the ball (`TauCeti.HardSphere.LatticeTorus.map_restrict_apply_univ`), which is `π/4` in
-dimension two (`TauCeti.HardSphere.UnitFlatTorus.map_restrict_ball_half_univ_two`), and it gives
-no mass to the class of a small ball about `(1/2, 1/2, 0, …, 0)`. By contrast the image of
-Lebesgue measure restricted to any fundamental domain is the torus measure
-(`TauCeti.HardSphere.LatticeTorus.map_restrict_eq_volume`).
+The covering map $`\mathbb{R}^d \to \mathbb{T}^d` of the unit flat torus is injective on the open
+ball $`B(0, 1/2)` ({forward}`TauCeti.HardSphere.UnitFlatTorus.injOn_mk_ball_half`), but for
+$`d \ge 2` this ball is not a fundamental domain of the integer lattice
+({forward}`TauCeti.HardSphere.UnitFlatTorus.not_isAddFundamentalDomain_ball_half`): no integer
+translate of a point near $`(1/2, 1/2, 0, \ldots, 0)` lies in the ball, since such a point is at
+distance at least $`\sqrt{2} \cdot 2/5 > 1/2` from every point of $`\mathbb{Z}^d`. So the image of
+Lebesgue measure restricted to the ball is not the torus measure for $`d \ge 2`
+({forward}`TauCeti.HardSphere.UnitFlatTorus.map_restrict_ball_half_ne_volume`): its total mass is
+the volume of the ball ({name}`TauCeti.HardSphere.LatticeTorus.map_restrict_apply_univ`), which is
+$`\pi/4` in dimension two
+({forward}`TauCeti.HardSphere.UnitFlatTorus.map_restrict_ball_half_univ_two`), and it gives no mass
+to the class of a small ball about $`(1/2, 1/2, 0, \ldots, 0)`. By contrast the image of Lebesgue
+measure restricted to any fundamental domain is the torus measure
+({name (scope := "TauCeti.Dynamics.HardSphere.PositionSpace.Torus.Integral")}`TauCeti.HardSphere.LatticeTorus.map_restrict_eq_volume`).
 -/
 
 public noncomputable section
@@ -39,7 +43,7 @@ variable {d : ℕ}
 
 namespace UnitFlatTorus
 
-/-- The covering map of the unit flat torus is injective on every open ball of radius `1/2`. -/
+/-- The covering map of the unit flat torus is injective on every open ball of radius $`1/2`. -/
 theorem injOn_mk_ball_half (c : E[d]) :
     InjOn (LatticeTorus.mk (FlatTorus.lattice d)) (ball c (1 / 2)) := by
   refine LatticeTorus.injOn_mk_ball _ c ?_
@@ -48,8 +52,8 @@ theorem injOn_mk_ball_half (c : E[d]) :
     exact le_top
   · rw [← LatticeTorus.radius_eq, radius_eq hd]
 
-/-- An integer translate of a real number within `1/10` of `1/2` has absolute value at least
-`2/5`. -/
+/-- An integer translate of a real number within $`1/10` of $`1/2` has absolute value at least
+$`2/5`. -/
 private theorem le_abs_intCast_add {y : ℝ} (hy : |y - 1 / 2| < 1 / 10) (k : ℤ) :
     2 / 5 ≤ |(k : ℝ) + y| := by
   rw [abs_lt] at hy
@@ -61,8 +65,8 @@ private theorem le_abs_intCast_add {y : ℝ} (hy : |y - 1 / 2| < 1 / 10) (k : �
     rw [abs_of_neg (by linarith)]
     linarith
 
-/-- For `d ≥ 2` there is a ball of radius `1/10` none of whose integer translates meets the ball
-`B(0, 1/2)`: the ball about `(1/2, 1/2, 0, …, 0)`. -/
+/-- For $`d \ge 2` there is a ball of radius $`1/10` none of whose integer translates meets the ball
+$`B(0, 1/2)`: the ball about $`(1/2, 1/2, 0, \ldots, 0)`. -/
 private theorem exists_add_notMem_ball_half (hd : 2 ≤ d) :
     ∃ c : E[d], ∀ x ∈ ball c (1 / 10), ∀ g ∈ FlatTorus.lattice d,
       g + x ∉ ball (0 : E[d]) (1 / 2) := by
@@ -91,9 +95,9 @@ private theorem exists_add_notMem_ball_half (hd : 2 ≤ d) :
       (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ ↦ sq_nonneg _)
   nlinarith [norm_nonneg (g + x), hcoord hc₀, hcoord hc₁]
 
-/-- For `d ≥ 2` the ball `B(0, 1/2)` is not a fundamental domain of the integer lattice `ℤ^d`:
-the integer translates of the points within `1/10` of `(1/2, 1/2, 0, …, 0)`, a set of positive
-measure, all miss the ball. -/
+/-- For $`d \ge 2` the ball $`B(0, 1/2)` is not a fundamental domain of the integer lattice
+$`\mathbb{Z}^d`: the integer translates of the points within $`1/10` of $`(1/2, 1/2, 0, \ldots, 0)`,
+a set of positive measure, all miss the ball. -/
 theorem not_isAddFundamentalDomain_ball_half (hd : 2 ≤ d) :
     ¬IsAddFundamentalDomain (FlatTorus.lattice d).toAddSubgroup (ball (0 : E[d]) (1 / 2))
       volume := by
@@ -107,8 +111,8 @@ theorem not_isAddFundamentalDomain_ball_half (hd : 2 ≤ d) :
   exact (measure_ball_pos volume c (by norm_num : (0 : ℝ) < 1 / 10)).ne'
     (measure_mono_null hsub h.ae_covers)
 
-/-- In dimension two the image of Lebesgue measure restricted to the ball `B(0, 1/2)` under the
-covering map of the unit flat torus has total mass `π/4`. -/
+/-- In dimension two the image of Lebesgue measure restricted to the ball $`B(0, 1/2)` under the
+covering map of the unit flat torus has total mass $`\pi/4`. -/
 theorem map_restrict_ball_half_univ_two :
     (volume.restrict (ball (0 : E[2]) (1 / 2))).map (LatticeTorus.mk (FlatTorus.lattice 2))
       univ = ENNReal.ofReal (π / 4) := by
@@ -117,9 +121,9 @@ theorem map_restrict_ball_half_univ_two :
   congr 1
   ring
 
-/-- For `d ≥ 2` the image of Lebesgue measure restricted to the ball `B(0, 1/2)` is not the
-measure of the unit flat torus: it gives no mass to the class of the ball of radius `1/10` about
-`(1/2, 1/2, 0, …, 0)`, an open set of positive torus measure. -/
+/-- For $`d \ge 2` the image of Lebesgue measure restricted to the ball $`B(0, 1/2)` is not the
+measure of the unit flat torus: it gives no mass to the class of the ball of radius $`1/10` about
+$`(1/2, 1/2, 0, \ldots, 0)`, an open set of positive torus measure. -/
 theorem map_restrict_ball_half_ne_volume (hd : 2 ≤ d) :
     (volume.restrict (ball (0 : E[d]) (1 / 2))).map (LatticeTorus.mk (FlatTorus.lattice d)) ≠
       volume := by

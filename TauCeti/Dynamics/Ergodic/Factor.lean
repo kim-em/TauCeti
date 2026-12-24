@@ -9,45 +9,51 @@ public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import TauCeti.MeasureTheory.Measure.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factor maps of measure-preserving systems
 
-A *factor map* from a system `T : X → X` on `(X, μ)` to a system `S : Y → Y` on `(Y, ν)` is a
-measure-preserving map `π : X → Y` intertwining the two systems almost everywhere:
-`π ∘ T =ᵐ[μ] S ∘ π`.
+A _factor map_ from a system $`T : X \to X` on $`(X, \mu)` to a system $`S : Y \to Y` on $`(Y, \nu)`
+is a measure-preserving map $`\pi : X \to Y` intertwining the two systems almost everywhere:
+$`\pi \circ T =_{\mu\text{-a.e.}} S \circ \pi`.
 
 ## Main definitions
 
-* `TauCeti.IsFactorMap π T S μ ν` — `π` is a factor map from `(X, μ, T)` to `(Y, ν, S)`.
+* {forward_lean}`TauCeti.IsFactorMap π T S μ ν` — $`\pi` is a factor map from
+  $`(X, \mu, T)` to $`(Y, \nu, S)`.
 
 ## Main results
 
-* `TauCeti.IsFactorMap.id`, `TauCeti.IsFactorMap.comp` — factor maps contain the identity and
-  compose.
-* `TauCeti.IsFactorMap.of_semiconj` — a measure-preserving map that semiconjugates everywhere is a
-  factor map.
-* `TauCeti.IsFactorMap.toUnit` — the constant map to a point is a factor map onto the trivial
-  system.
-* `TauCeti.IsFactorMap.fst`, `TauCeti.IsFactorMap.snd` — the coordinate projections of a product of
-  probability systems are factor maps.
-* `TauCeti.IsFactorMap.smul_measure` — scaling both measures by the same constant preserves factor
-  maps.
-* `TauCeti.IsFactorMap.prodMap` — the product of two factor maps is a factor map between the
-  product systems.
-* `TauCeti.IsFactorMap.measurePreserving_target` — if `T` preserves `μ` and `S` is measurable,
-  then `S` preserves `ν`.
-* `TauCeti.IsFactorMap.comp_iterate_ae_eq` — a factor map intertwines all iterates almost
-  everywhere when `T` is quasi-measure-preserving.
-* `TauCeti.IsFactorMap.exists_measurableSet_mapsTo`, `TauCeti.IsFactorMap.of_measure_compl_eq_zero`,
-  `TauCeti.isFactorMap_iff_exists_measurableSet` — for a quasi-measure-preserving `T`,
-  a measure-preserving map is a factor map exactly when it intertwines `T` and `S` exactly on a
-  measurable conull set that is forward invariant under `T`.
-* `TauCeti.IsFactorMap.preErgodic`, `TauCeti.IsFactorMap.ergodic` — pre-ergodicity passes to
-  factors, and ergodicity passes to factors whose target map is measurable.
+* {forward}`TauCeti.IsFactorMap.id`, {forward}`TauCeti.IsFactorMap.comp` — factor maps contain the
+  identity and compose.
+* {forward}`TauCeti.IsFactorMap.of_semiconj` — a measure-preserving map that semiconjugates
+  everywhere is a factor map.
+* {forward}`TauCeti.IsFactorMap.toUnit` — the constant map to a point is a factor map onto the
+  trivial system.
+* {forward}`TauCeti.IsFactorMap.fst`, {forward}`TauCeti.IsFactorMap.snd` — the coordinate
+  projections of a product of probability systems are factor maps.
+* {forward}`TauCeti.IsFactorMap.smul_measure` — scaling both measures by the same constant preserves
+  factor maps.
+* {forward}`TauCeti.IsFactorMap.prodMap` — the product of two factor maps is a factor map between
+  the product systems.
+* {forward}`TauCeti.IsFactorMap.measurePreserving_target` — if $`T` preserves $`\mu` and $`S` is
+  measurable, then $`S` preserves $`\nu`.
+* {forward}`TauCeti.IsFactorMap.comp_iterate_ae_eq` — a factor map intertwines all iterates almost
+  everywhere when $`T` is quasi-measure-preserving.
+* {forward}`TauCeti.IsFactorMap.exists_measurableSet_mapsTo`,
+  {forward}`TauCeti.IsFactorMap.of_measure_compl_eq_zero`,
+  {forward}`TauCeti.isFactorMap_iff_exists_measurableSet` — for a quasi-measure-preserving $`T`, a
+  measure-preserving map is a factor map exactly when it intertwines $`T` and $`S` exactly on a
+  measurable conull set that is forward invariant under $`T`.
+* {forward}`TauCeti.IsFactorMap.preErgodic`, {forward}`TauCeti.IsFactorMap.ergodic` — pre-ergodicity
+  passes to factors, and ergodicity passes to factors whose target map is measurable.
 
-The last two adapt Mathlib's `MeasureTheory.MeasurePreserving.preErgodic_of_preErgodic_semiconj`
-and `MeasureTheory.MeasurePreserving.ergodic_of_ergodic_semiconj` from everywhere to
+The last two adapt Mathlib's
+{name}`MeasureTheory.MeasurePreserving.preErgodic_of_preErgodic_semiconj` and
+{name}`MeasureTheory.MeasurePreserving.ergodic_of_ergodic_semiconj` from everywhere to
 almost-everywhere semiconjugacies.
 -/
 
@@ -62,8 +68,9 @@ variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpac
   {μ : Measure X} {ν : Measure Y} {ρ : Measure Z}
   {T : X → X} {S : Y → Y} {R : Z → Z} {π : X → Y} {σ : Y → Z}
 
-/-- `π : X → Y` is a factor map from the system `T` on `(X, μ)` to the system `S` on `(Y, ν)`: it
-is measure-preserving and intertwines the systems almost everywhere, `π ∘ T =ᵐ[μ] S ∘ π`. -/
+/-- $`\pi : X \to Y` is a factor map from the system {lean}`T` on $`(X, \mu)` to the system
+{lean}`S` on $`(Y, \nu)`: it is measure-preserving and intertwines the systems almost everywhere,
+{lean}`π ∘ T =ᵐ[μ] S ∘ π`. -/
 structure IsFactorMap (π : X → Y) (T : X → X) (S : Y → Y) (μ : Measure X) (ν : Measure Y) :
     Prop where
   /-- A factor map is measure-preserving. -/
@@ -77,7 +84,8 @@ namespace IsFactorMap
 protected theorem id (T : X → X) (μ : Measure X) : IsFactorMap id T T μ μ :=
   ⟨.id μ, .rfl⟩
 
-/-- A measure-preserving map that semiconjugates `T` to `S` everywhere is a factor map. -/
+/-- A measure-preserving map that semiconjugates {lean}`T` to {lean}`S` everywhere is a factor map.
+-/
 theorem of_semiconj (hπ : MeasurePreserving π μ ν) (h : Semiconj π T S) :
     IsFactorMap π T S μ ν :=
   ⟨hπ, .of_eq h.comp_eq⟩
@@ -114,8 +122,9 @@ theorem smul_measure (h : IsFactorMap π T S μ ν) (c : ℝ≥0∞) :
     IsFactorMap π T S (c • μ) (c • ν) :=
   ⟨h.measurePreserving.smul_measure c, Measure.smul_absolutelyContinuous.ae_le h.comp_ae_eq⟩
 
-/-- The product of two factor maps, from `T` to `S` and from `T'` to `S'`, is a factor map from
-`Prod.map T T'` on `μ × μ'` to `Prod.map S S'` on `ν × ν'`. -/
+/-- The product of two factor maps, from {lean}`T` to {lean}`S` and from {lean}`T'` to {lean}`S'`,
+is a factor map from {lean}`Prod.map T T'` on $`\mu \times \mu'` to {lean}`Prod.map S S'` on
+$`\nu \times \nu'`. -/
 theorem prodMap {X' Y' : Type*} [MeasurableSpace X'] [MeasurableSpace Y'] {μ' : Measure X'}
     {ν' : Measure Y'} {T' : X' → X'} {S' : Y' → Y'} {π' : X' → Y'} [SFinite μ] [SFinite μ']
     (h : IsFactorMap π T S μ ν) (h' : IsFactorMap π' T' S' μ' ν') :
@@ -126,8 +135,8 @@ theorem prodMap {X' Y' : Type*} [MeasurableSpace X'] [MeasurableSpace Y'] {μ' :
   simp only [Function.comp_apply] at h₁ h₂ ⊢
   exact Prod.ext h₁ h₂
 
-/-- If `π` is a factor map from `T` to `S`, `T` preserves `μ` and `S` is measurable, then `S`
-preserves `ν`. -/
+/-- If {lean}`π` is a factor map from {lean}`T` to {lean}`S`, {lean}`T` preserves {lean}`μ` and
+{lean}`S` is measurable, then {lean}`S` preserves {lean}`ν`. -/
 theorem measurePreserving_target (h : IsFactorMap π T S μ ν) (hT : MeasurePreserving T μ μ)
     (hS : Measurable S) : MeasurePreserving S ν ν := by
   refine ⟨hS, ?_⟩
@@ -137,23 +146,23 @@ theorem measurePreserving_target (h : IsFactorMap π T S μ ν) (hT : MeasurePre
     _ = μ.map (π ∘ T) := (Measure.map_congr h.comp_ae_eq).symm
     _ = ν := (hπ.comp hT).map_eq
 
-/-- A factor map intertwines all iterates almost everywhere, when `T` is quasi-measure-preserving:
-`π ∘ T^[k] =ᵐ[μ] S^[k] ∘ π`. -/
+/-- A factor map intertwines all iterates almost everywhere, when {lean}`T` is
+quasi-measure-preserving: {lean}`π ∘ T^[k] =ᵐ[μ] S^[k] ∘ π`. -/
 theorem comp_iterate_ae_eq (h : IsFactorMap π T S μ ν) (hT : QuasiMeasurePreserving T μ μ)
     (k : ℕ) : π ∘ T^[k] =ᵐ[μ] S^[k] ∘ π :=
   hT.comp_iterate_ae_eq h.comp_ae_eq k
 
-/-- **Invariant conull realization for a single map.** A factor map from a
-quasi-measure-preserving system `T` satisfies `π ∘ T = S ∘ π` on a measurable conull set that is
-forward invariant under `T`. -/
+/-- *Invariant conull realization for a single map.* A factor map from a quasi-measure-preserving
+system {lean}`T` satisfies $`\pi \circ T = S \circ \pi` on a measurable conull set that is forward
+invariant under {lean}`T`. -/
 theorem exists_measurableSet_mapsTo (h : IsFactorMap π T S μ ν)
     (hT : QuasiMeasurePreserving T μ μ) :
     ∃ X₀ : Set X, MeasurableSet X₀ ∧ μ X₀ᶜ = 0 ∧ Set.MapsTo T X₀ X₀ ∧
       ∀ x ∈ X₀, π (T x) = S (π x) :=
   hT.exists_measurableSet_mapsTo_of_ae h.comp_ae_eq
 
-/-- A measure-preserving map that satisfies `π ∘ T = S ∘ π` exactly on a conull set is a factor
-map. -/
+/-- A measure-preserving map that satisfies $`\pi \circ T = S \circ \pi` exactly on a conull set is
+a factor map. -/
 theorem of_measure_compl_eq_zero (hπ : MeasurePreserving π μ ν) {X₀ : Set X} (h0 : μ X₀ᶜ = 0)
     (h : ∀ x ∈ X₀, π (T x) = S (π x)) : IsFactorMap π T S μ ν :=
   ⟨hπ, by filter_upwards [mem_ae_iff.mpr h0] with x hx using h x hx⟩
@@ -173,8 +182,9 @@ theorem ergodic (h : IsFactorMap π T S μ ν) (hT : Ergodic T μ) (hS : Measura
 
 end IsFactorMap
 
-/-- For a quasi-measure-preserving map `T`, a measure-preserving map `π` is a factor
-map exactly when `π ∘ T = S ∘ π` on a measurable conull set that is forward invariant under `T`. -/
+/-- For a quasi-measure-preserving map {lean}`T`, a measure-preserving map {lean}`π` is a factor map
+exactly when $`\pi \circ T = S \circ \pi` on a measurable conull set that is forward invariant under
+{lean}`T`. -/
 theorem isFactorMap_iff_exists_measurableSet
     (hT : QuasiMeasurePreserving T μ μ) (hπ : MeasurePreserving π μ ν) :
     IsFactorMap π T S μ ν ↔ ∃ X₀ : Set X, MeasurableSet X₀ ∧ μ X₀ᶜ = 0 ∧ Set.MapsTo T X₀ X₀ ∧

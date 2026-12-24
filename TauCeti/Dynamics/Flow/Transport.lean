@@ -12,53 +12,60 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Bochner.MeasurePreserving
 import TauCeti.MeasureTheory.Integral.WeakContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport along a measure-preserving flow
 
-Let `φ` be a flow on `[a, b]` of a time-dependent vector field `v` on `E` (`TauCeti.IsFlowOn`),
-whose time maps preserve a measure `μ`, and let `ω` be carried along by the flow:
-`ω t (φ t x) = ω a x`, so that `ω t = ω a ∘ (φ t)⁻¹`. Then `ω` is a weak solution of the transport
-equation `∂ₜω + v · ∇ω = 0` on `[a, b)` with initial value `ω a`: for every `C¹` test function
-`ψ` on `ℝ × E` with compact support in `(-∞, b) × E`,
+Let $`\varphi` be a flow on $`[a, b]` of a time-dependent vector field $`v` on $`E`
+({name}`TauCeti.IsFlowOn`), whose time maps preserve a measure $`\mu`, and let $`\omega` be carried
+along by the flow: $`\omega(t, \varphi(t, x)) = \omega(a, x)`, so that
+$`\omega t = \omega a \circ (\varphi t)^{-1}`. Then $`\omega` is a weak solution of the transport
+equation $`\partial_t \omega + v \cdot \nabla \omega = 0` on $`[a, b)` with initial value
+$`\omega a`: for every $`C^1` test function $`\psi` on $`\mathbb{R} \times E` with compact support
+in $`(-\infty, b) \times E`,
 
-`∫_{t > a} ∫ (∂ₜψ + v · ∇ψ)(t, x) ω(t, x) dμ(x) dt = -∫ ψ(a, x) ω(a, x) dμ(x)`,
+$`\int_{t > a} \int (\partial_t \psi + v \cdot \nabla \psi)(t, x)\, \omega(t, x)\, d\mu(x)\, dt = -\int \psi(a, x)\, \omega(a, x)\, d\mu(x)`,
 
-where `∂ₜψ + v · ∇ψ` at `(t, x)` is `fderiv ℝ ψ (t, x) (1, v t x)`. Thus Lagrangian solutions of
-the transport equation by a measure-preserving flow, such as the flow of a divergence-free field
-for Lebesgue measure, are solutions in the sense of distributions. No differentiability of `v` or
-of `ω` is assumed: `v` need only be continuous, and `ω a` integrable. This is the form in which
-the vorticity of Yudovich's solutions of the two-dimensional Euler equations is transported by
+where $`\partial_t \psi + v \cdot \nabla \psi` at $`(t, x)` is
+$`\operatorname{fderiv}(\mathbb{R}, \psi, (t, x), (1, v(t, x)))`. Thus Lagrangian solutions of the
+transport equation by a measure-preserving flow, such as the flow of a divergence-free field for
+Lebesgue measure, are solutions in the sense of distributions. No differentiability of $`v` or of
+$`\omega` is assumed: $`v` need only be continuous, and $`\omega a` integrable. This is the form in
+which the vorticity of Yudovich's solutions of the two-dimensional Euler equations is transported by
 the flow of its velocity.
 
-For a nonnegative density and test functions supported in `(a, b) × E`, the Lagrangian form of
+For a nonnegative density and test functions supported in $`(a, b) \times E`, the Lagrangian form of
 this identity is the statement that the pushforwards of a finite measure along the trajectories
-solve the continuity equation (`TauCeti.isContinuityEquation_map`,
-`TauCeti.IsFlowOn.isContinuityEquation_map`). Here the density may change sign or take values in
-a Banach space, as a vorticity does, and the identity keeps the term at the initial time `a`,
-which carries the initial value.
+solve the continuity equation
+({name (scope := "TauCeti.MeasureTheory.OptimalTransport.ContinuityEquation.Basic")}`TauCeti.isContinuityEquation_map`,
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.ContinuityEquation.Flow")}`TauCeti.IsFlowOn.isContinuityEquation_map`).
+Here the density may change sign or take values in a Banach space, as a vorticity does, and the
+identity keeps the term at the initial time $`a`, which carries the initial value.
 
 ## Main declarations
 
-* `IsIntegralCurveOn.integral_fderiv_eq_sub`: the fundamental theorem of calculus for a function
-  of time and space along an integral curve.
-* `TauCeti.IsFlowOn.integral_integral_fderiv_comp_smul_eq_neg_integral`: the weak transport
+* {forward}`IsIntegralCurveOn.integral_fderiv_eq_sub`: the fundamental theorem of calculus for a
+  function of time and space along an integral curve.
+* {forward}`TauCeti.IsFlowOn.integral_integral_fderiv_comp_smul_eq_neg_integral`: the weak transport
   equation in Lagrangian coordinates, for any flow and any s-finite measure.
-* `TauCeti.IsFlowOn.integral_integral_fderiv_smul_eq_neg_integral`: the weak transport equation
-  for a density carried along by a measure-preserving flow.
-* `TauCeti.integrable_comp_invFun` and `TauCeti.integral_norm_comp_invFun`: a density transported
-  by a measure-preserving homeomorphism is integrable and keeps its `L¹` norm.
-* `TauCeti.IsFlowOn.continuousOn_integral_comp_invFun_mul`: the transported density
-  `ω₀ ∘ (φ t)⁻¹` is weakly continuous in time.
-* `TauCeti.IsFlowOn.integral_integral_sub_comp_invFun_mul_eq_zero`: subtracting the transported
-  initial density from a weak solution leaves a weak solution with initial value `0`.
+* {forward}`TauCeti.IsFlowOn.integral_integral_fderiv_smul_eq_neg_integral`: the weak transport
+  equation for a density carried along by a measure-preserving flow.
+* {forward}`TauCeti.integrable_comp_invFun` and {forward}`TauCeti.integral_norm_comp_invFun`: a
+  density transported by a measure-preserving homeomorphism is integrable and keeps its $`L^1` norm.
+* {forward}`TauCeti.IsFlowOn.continuousOn_integral_comp_invFun_mul`: the transported density
+  $`\omega_0 \circ (\varphi t)^{-1}` is weakly continuous in time.
+* {forward}`TauCeti.IsFlowOn.integral_integral_sub_comp_invFun_mul_eq_zero`: subtracting the
+  transported initial density from a weak solution leaves a weak solution with initial value $`0`.
 
 ## References
 
-* L. Ambrosio, G. Crippa, *Continuity equations and ODE flows with non-smooth velocity*,
+* L. Ambrosio, G. Crippa, _Continuity equations and ODE flows with non-smooth velocity_,
   Proc. Roy. Soc. Edinburgh Sect. A 144 (2014), 1191–1244 (Lagrangian and distributional
   solutions of the transport equation).
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 8, §8.2 (the particle-trajectory form of Yudovich's solutions).
 -/
 
@@ -69,10 +76,12 @@ open Function MeasureTheory Set
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [CompleteSpace F] {v : ℝ → E → E} {a b : ℝ}
 
-/-- **The fundamental theorem of calculus along an integral curve.** If `γ` is an integral curve
-of `v` on `[a, b]` with `t ↦ v t (γ t)` continuous there, and `ψ` is a `C¹` function of time and
-space, then `∫ₐᵇ (∂ₜψ + v · ∇ψ)(t, γ t) dt = ψ (b, γ b) - ψ (a, γ a)`, where `∂ₜψ + v · ∇ψ` at
-`(t, γ t)` is `fderiv ℝ ψ (t, γ t) (1, v t (γ t))`. -/
+/-- *The fundamental theorem of calculus along an integral curve.* If {lean}`γ` is an integral curve
+of {lean}`v` on $`[a, b]` with {lean}`fun t ↦ v t (γ t)` continuous there, and {lean}`ψ` is a $`C^1`
+function of time and space, then
+$`\int_a^b (\partial_t \psi + v \cdot \nabla \psi)(t, \gamma(t))\, dt = \psi(b, \gamma(b)) - \psi(a, \gamma(a))`,
+where $`\partial_t \psi + v \cdot \nabla \psi` at $`(t, \gamma t)` is
+$`\operatorname{fderiv}(\mathbb{R}, \psi, (t, \gamma(t)), (1, v(t, \gamma(t))))`. -/
 theorem IsIntegralCurveOn.integral_fderiv_eq_sub {γ : ℝ → E} {ψ : ℝ × E → F}
     (hγ : IsIntegralCurveOn γ v (Icc a b)) (hab : a ≤ b) (hψ : ContDiff ℝ 1 ψ)
     (hv : ContinuousOn (fun t ↦ v t (γ t)) (Icc a b)) :
@@ -95,16 +104,17 @@ variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [SFinite μ] {φ : 
   {ψ : ℝ × E → ℝ}
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] [CompleteSpace F] [SFinite μ] in
-/-- **Transported densities are integrable.** If `f` is a homeomorphism preserving `μ` and `ω₀`
-is integrable, then the transported density `ω₀ ∘ f⁻¹` is integrable. -/
+/-- *Transported densities are integrable.* If {lean}`f` is a homeomorphism preserving {lean}`μ` and
+{lean}`ω₀` is integrable, then the transported density $`\omega_0 \circ f^{-1}` is integrable. -/
 theorem integrable_comp_invFun {f : E → E} (hf : ∃ e : E ≃ₜ E, ⇑e = f ∧ MeasurePreserving e μ μ)
     {ω₀ : E → F} (hω₀ : Integrable ω₀ μ) : Integrable (fun y ↦ ω₀ (invFun f y)) μ := by
   obtain ⟨e, rfl, hmp⟩ := hf
   exact MeasurePreserving.integrable_comp_invFun (e := e.toMeasurableEquiv) hmp hω₀
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] [CompleteSpace F] [SFinite μ] in
-/-- **Transported densities keep their `L¹` norm.** If `f` is a homeomorphism preserving `μ`,
-then the transported density `ω₀ ∘ f⁻¹` has the `L¹` norm of `ω₀`. -/
+/-- *Transported densities keep their $`L^1` norm.* If {lean}`f` is a homeomorphism preserving
+{lean}`μ`, then the transported density $`\omega_0 \circ f^{-1}` has the $`L^1` norm of {lean}`ω₀`.
+-/
 theorem integral_norm_comp_invFun {f : E → E}
     (hf : ∃ e : E ≃ₜ E, ⇑e = f ∧ MeasurePreserving e μ μ) (ω₀ : E → F) :
     ∫ y, ‖ω₀ (invFun f y)‖ ∂μ = ∫ x, ‖ω₀ x‖ ∂μ := by
@@ -113,13 +123,16 @@ theorem integral_norm_comp_invFun {f : E → E}
 
 namespace IsFlowOn
 
-/-- **The weak transport equation in Lagrangian coordinates.** Let `φ` be a flow of `v` on
-`[a, b]`, with `v` and `φ` jointly continuous on `[a, b] × E`, and let `ω₀` be integrable. Then for
-every `C¹` test function `ψ` on `ℝ × E` with compact support in `(-∞, b) × E`,
+/-- *The weak transport equation in Lagrangian coordinates.* Let {lean}`φ` be a flow of {lean}`v` on
+$`[a, b]`, with {lean}`v` and {lean}`φ` jointly continuous on $`[a, b] \times E`, and let {lean}`ω₀`
+be integrable. Then for every $`C^1` test function {lean}`ψ` on $`\mathbb{R} \times E` with compact
+support in $`(-\infty, b) \times E`,
 
-`∫_{a < t ≤ b} ∫ (∂ₜψ + v · ∇ψ)(t, φ t x) • ω₀ x dμ dt = -∫ ψ (a, x) • ω₀ x dμ`,
+$`\int_{a < t \le b} \int (\partial_t \psi + v \cdot \nabla \psi)(t, \varphi(t, x)) \bullet \omega_0(x)\, d\mu\, dt = -\int \psi(a, x) \bullet \omega_0(x)\, d\mu`,
 
-where `∂ₜψ + v · ∇ψ` is `fderiv ℝ ψ (t, y) (1, v t y)`. No measure preservation is needed. -/
+where $`\partial_t \psi + v \cdot \nabla \psi` is
+$`\operatorname{fderiv}(\mathbb{R}, \psi, (t, y), (1, v(t, y)))`. No measure preservation is needed.
+-/
 theorem integral_integral_fderiv_comp_smul_eq_neg_integral (hφ : IsFlowOn v φ a b)
     (hv : ContinuousOn (uncurry v) (Icc a b ×ˢ univ))
     (hφc : ContinuousOn (uncurry φ) (Icc a b ×ˢ univ)) {ω₀ : E → F} (hω₀ : Integrable ω₀ μ)
@@ -171,15 +184,17 @@ theorem integral_integral_fderiv_comp_smul_eq_neg_integral (hφ : IsFlowOn v φ 
         fun t ht ↦ ⟨ht, mem_univ _⟩),
     image_eq_zero_of_notMem_tsupport (hnot b le_rfl _), hφ.initial, zero_sub, neg_smul]
 
-/-- **A density carried by a measure-preserving flow solves the transport equation weakly.** Let
-`φ` be a flow of `v` on `[a, b]`, with `v` and `φ` jointly continuous on `[a, b] × E`, whose time
-maps are measurable embeddings preserving `μ`, and let `ω t (φ t x) = ω a x` for `t ∈ [a, b]`, with
-`ω a` integrable. Then for every `C¹` test function `ψ` on `ℝ × E` with compact support in
-`(-∞, b) × E`,
+/-- *A density carried by a measure-preserving flow solves the transport equation weakly.* Let
+{lean}`φ` be a flow of {lean}`v` on $`[a, b]`, with {lean}`v` and {lean}`φ` jointly continuous on
+$`[a, b] \times E`, whose time maps are measurable embeddings preserving {lean}`μ`, and let
+$`\omega(t, \varphi(t, x)) = \omega(a, x)` for $`t \in [a, b]`, with {lean}`ω a` integrable. Then
+for every $`C^1` test function {lean}`ψ` on $`\mathbb{R} \times E` with compact support in
+$`(-\infty, b) \times E`,
 
-`∫_{t > a} ∫ (∂ₜψ + v · ∇ψ)(t, x) • ω t x dμ dt = -∫ ψ (a, x) • ω a x dμ`,
+$`\int_{t > a} \int (\partial_t \psi + v \cdot \nabla \psi)(t, x) \bullet \omega(t, x)\, d\mu\, dt = -\int \psi(a, x) \bullet \omega(a, x)\, d\mu`,
 
-where `∂ₜψ + v · ∇ψ` is `fderiv ℝ ψ (t, x) (1, v t x)`. -/
+where $`\partial_t \psi + v \cdot \nabla \psi` is
+$`\operatorname{fderiv}(\mathbb{R}, \psi, (t, x), (1, v(t, x)))`. -/
 theorem integral_integral_fderiv_smul_eq_neg_integral (hφ : IsFlowOn v φ a b)
     (hv : ContinuousOn (uncurry v) (Icc a b ×ˢ univ))
     (hφc : ContinuousOn (uncurry φ) (Icc a b ×ˢ univ))
@@ -201,10 +216,10 @@ theorem integral_integral_fderiv_smul_eq_neg_integral (hφ : IsFlowOn v φ a b)
     simp [fderiv_of_notMem_tsupport ℝ (hnot _)]
 
 omit [SFinite μ] in
-/-- **A density carried by a measure-preserving flow is weakly continuous.** Let the time maps of a
-flow `φ` of `v` on `[a, b]` be homeomorphisms preserving `μ`, and let `ω₀` be integrable. Then the
-transported density `ω₀ ∘ (φ t)⁻¹` is weakly continuous on `[a, b]` against continuous compactly
-supported functions. -/
+/-- *A density carried by a measure-preserving flow is weakly continuous.* Let the time maps of a
+flow {lean}`φ` of {lean}`v` on $`[a, b]` be homeomorphisms preserving {lean}`μ`, and let {lean}`ω₀`
+be integrable. Then the transported density $`\omega_0 \circ (\varphi t)^{-1}` is weakly continuous
+on $`[a, b]` against continuous compactly supported functions. -/
 theorem continuousOn_integral_comp_invFun_mul (hφ : IsFlowOn v φ a b)
     (he : ∀ t ∈ Icc a b, ∃ e : E ≃ₜ E, ⇑e = φ t ∧ MeasurePreserving e μ μ) {ω₀ : E → ℝ}
     (hω₀ : Integrable ω₀ μ) {g : E → ℝ} (hg : Continuous g) (hgc : HasCompactSupport g) :
@@ -224,11 +239,13 @@ theorem continuousOn_integral_comp_invFun_mul (hφ : IsFlowOn v φ a b)
   · rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hB _) (norm_nonneg _)
   · exact continuousOn_const.mul (hg.comp_continuousOn (hφ.isIntegralCurveOn x).continuousOn)
 
-/-- **The transported density solves the weak transport equation.** Let the time maps of a flow `φ`
-of `v` on `[a, b]` be homeomorphisms preserving `μ`, with `v` and `φ` jointly continuous on
-`[a, b] × E`, and let `ω₀` be integrable. Then `ω₀ ∘ (φ t)⁻¹` solves `∂ₜω + v · ∇ω = 0` weakly
-against every `C¹` test function `ψ` with compact support in `(-∞, b) × E`, with initial value
-`ω₀`. -/
+/-- *The transported density solves the weak transport equation.* Let the time maps of a flow
+{lean}`φ` of {lean}`v` on $`[a, b]` be homeomorphisms preserving {lean}`μ`, with {lean}`v` and
+{lean}`φ` jointly continuous on $`[a, b] \times E`, and let {lean}`ω₀` be integrable. Then
+$`\omega_0 \circ (\varphi t)^{-1}` solves $`\partial_t \omega + v \cdot \nabla \omega = 0` weakly
+against every $`C^1` test function {lean}`ψ` with compact support in $`(-\infty, b) \times E`, with
+initial value {lean}`ω₀`.
+-/
 theorem integral_integral_comp_invFun_mul_fderiv_eq_neg_integral (hφ : IsFlowOn v φ a b)
     (hv : ContinuousOn (uncurry v) (Icc a b ×ˢ univ))
     (hφc : ContinuousOn (uncurry φ) (Icc a b ×ˢ univ))
@@ -260,11 +277,13 @@ theorem integral_integral_comp_invFun_mul_fderiv_eq_neg_integral (hφ : IsFlowOn
       (hψs h).1.not_ge (not_lt.1 fun h' ↦ ht.2 ⟨ht.1, h'⟩)
     simp [fderiv_of_notMem_tsupport ℝ (hnot _)]
 
-/-- **The difference with the transported initial density solves the linear equation.** Let `w`
-be bounded in `L¹(μ)` and weakly continuous on `[a, b]`, and let it solve `∂ₜw + v · ∇w = 0`
-weakly against a `C¹` test function `ψ` with compact support in `(-∞, b) × E`, with initial value
-`w a`. If the time maps of the flow `φ` of `v` are homeomorphisms preserving `μ`, then
-`w t - w a ∘ (φ t)⁻¹` solves the same equation against `ψ` with initial value `0`. -/
+/-- *The difference with the transported initial density solves the linear equation.* Let {lean}`w`
+be bounded in $`L^1(\mu)` and weakly continuous on $`[a, b]`, and let it solve
+$`\partial_t w + v \cdot \nabla w = 0` weakly against a $`C^1` test function {lean}`ψ` with compact
+support in $`(-\infty, b) \times E`, with initial value {lean}`w a`. If the time maps of the flow
+{lean}`φ` of {lean}`v` are homeomorphisms preserving {lean}`μ`, then
+$`w t - w a \circ (\varphi t)^{-1}` solves the same equation against {lean}`ψ` with initial value
+$`0`. -/
 theorem integral_integral_sub_comp_invFun_mul_eq_zero (hφ : IsFlowOn v φ a b) (hab : a < b)
     {w : ℝ → E → ℝ} {A : ℝ} (hw : ∀ t ∈ Icc a b, Integrable (w t) μ)
     (hA : ∀ t ∈ Icc a b, ∫ y, ‖w t y‖ ∂μ ≤ A)

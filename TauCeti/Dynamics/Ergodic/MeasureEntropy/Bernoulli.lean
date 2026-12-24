@@ -13,6 +13,8 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.TwoSidedGenerator
 import TauCeti.Dynamics.SymbolicDynamics.Shift
 import TauCeti.InformationTheory.PartitionEntropy.ProductMeasure
 
+set_option doc.verso true
+
 /-!
 # Entropy of a countable Bernoulli shift
 
@@ -32,7 +34,7 @@ namespace TauCeti
 variable {A : Type*} [MeasurableSpace A] [MeasurableSingletonClass A] [Countable A]
 
 /-- The one-sided countable Bernoulli shift has the entropy of the alphabet law, with value
-`∞` when the sum of the single-symbol entropies diverges. -/
+$`\infty` when the sum of the single-symbol entropies diverges. -/
 theorem measureEntropy_bernoulliShift (p : Measure A) [IsProbabilityMeasure p] :
     measureEntropy (Measure.infinitePi fun _ : ℕ ↦ p) (shift A) =
       countablePartitionEntropy p id := by

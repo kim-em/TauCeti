@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.InvariantProbabilities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empirical measures of orbits
 
-* `TauCeti.integral_empiricalMeasure_eq_birkhoffAverage_real`: Mathlib's
-  `MeasureTheory.integral_empiricalMeasure_eq_birkhoffaverage` with the Birkhoff average taken
-  over `ℝ` rather than `NNReal`.
-* `TauCeti.norm_integral_comp_sub_integral_empiricalMeasure_le`: a uniform, quantitative form of
-  Mathlib's `MeasureTheory.tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBoundedUnder`:
-  for a function `g` bounded by `C`, the integrals of `g ∘ T` and `g` against the empirical
-  measure of an orbit of length `n + 1` differ by at most `2 * C / (n + 1)`, whatever the starting
-  point.
-* `TauCeti.mem_invariantProbabilities_of_mapClusterPt_empiricalMeasure`: for a continuous map,
-  a cluster point along a filter `F ≤ atTop` of the empirical measures of orbits of lengths
-  `n + 1` with arbitrary starting points `x n` is invariant, as in Mathlib's proof of the
-  Krylov–Bogolyubov theorem.
+* {forward}`TauCeti.integral_empiricalMeasure_eq_birkhoffAverage_real`: Mathlib's
+  {name}`MeasureTheory.integral_empiricalMeasure_eq_birkhoffaverage` with the Birkhoff average taken
+  over $`\mathbb{R}` rather than {name}`NNReal`.
+* {forward}`TauCeti.norm_integral_comp_sub_integral_empiricalMeasure_le`: a uniform, quantitative
+  form of Mathlib's
+  {name}`MeasureTheory.tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBounded`: for a
+  function $`g` bounded by $`C`, the integrals of $`g \circ T` and $`g` against the empirical
+  measure of an orbit of length $`n + 1` differ by at most $`2 \cdot C / (n + 1)`, whatever the
+  starting point.
+* {forward}`TauCeti.mem_invariantProbabilities_of_mapClusterPt_empiricalMeasure`: for a continuous
+  map, a cluster point along a filter {forward_lean (ns := TauCeti)}`(F : Filter ℕ) ≤ Filter.atTop`
+  of the empirical measures of orbits of lengths $`n + 1` with arbitrary starting points $`x(n)` is
+  invariant, as in Mathlib's proof of the Krylov–Bogolyubov theorem.
 -/
 
 public section
@@ -33,17 +37,17 @@ namespace TauCeti
 variable {X : Type*} [MeasurableSpace X] [MeasurableSingletonClass X]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The integral of `g` against the empirical measure of the orbit of `x` of length `n + 1` is the
-real Birkhoff average of `g` at `x`. -/
+/-- The integral of {lean}`g` against the empirical measure of the orbit of {lean}`x` of length
+$`n + 1` is the real Birkhoff average of {lean}`g` at {lean}`x`. -/
 theorem integral_empiricalMeasure_eq_birkhoffAverage_real [CompleteSpace E] (T : X → X)
     (g : X → E) (x : X) (n : ℕ) :
     ∫ y, g y ∂(empiricalMeasure T x n) = birkhoffAverage ℝ T g (n + 1) x := by
   rw [integral_empiricalMeasure_eq_birkhoffaverage,
     birkhoffAverage_apply_congr_ring (R := NNReal) ℝ]
 
-/-- The empirical measure of the orbit of `x` of length `n + 1` integrates `g ∘ T - g` to
-`(g (T^[n + 1] x) - g x) / (n + 1)`, which is at most `2 * C / (n + 1)` in norm when `g` is
-bounded by `C`. -/
+/-- The empirical measure of the orbit of {lean}`x` of length $`n + 1` integrates $`g \circ T - g`
+to $`(g(T^{[n + 1]}(x)) - g(x)) / (n + 1)`, which is at most $`2 \cdot C / (n + 1)` in norm when
+{lean}`g` is bounded by {lean}`C`. -/
 theorem norm_integral_comp_sub_integral_empiricalMeasure_le (T : X → X) {g : X → E} {C : ℝ}
     (hg : ∀ y, ‖g y‖ ≤ C) (x : X) (n : ℕ) :
     ‖(∫ y, (g ∘ T) y ∂(empiricalMeasure T x n)) - ∫ y, g y ∂(empiricalMeasure T x n)‖ ≤
@@ -62,9 +66,9 @@ theorem norm_integral_comp_sub_integral_empiricalMeasure_le (T : X → X) {g : X
   have h2 := hg x
   exact (dist_le_norm_add_norm _ _).trans (by linarith)
 
-/-- For a continuous map `T` of a space with `HasOuterApproxClosed` (for instance a
-pseudometrizable space), a cluster point along a filter `F ≤ atTop` of the empirical measures of
-the orbits of `x n` of lengths `n + 1` is a `T`-invariant probability measure. -/
+/-- For a continuous map {lean}`T` of a space with {name}`HasOuterApproxClosed` (for instance a
+pseudometrizable space), a cluster point along a filter {lean}`F ≤ atTop` of the empirical measures
+of the orbits of $`x(n)` of lengths $`n + 1` is a {lean}`T`-invariant probability measure. -/
 theorem mem_invariantProbabilities_of_mapClusterPt_empiricalMeasure [TopologicalSpace X]
     [BorelSpace X] [HasOuterApproxClosed X] {T : X → X} (hT : Continuous T) {F : Filter ℕ}
     (hF : F ≤ atTop) {x : ℕ → X} {ν : ProbabilityMeasure X}

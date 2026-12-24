@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.List.Prime
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gcds of products of residues
 
-Taking a product in `ZMod n` before taking its representative does not change the gcd with `n`.
-A prime therefore divides this gcd exactly when it divides a leaf gcd. This
-includes the empty product and modulus zero.
+Taking a product in {forward_lean}`ZMod n` before taking its representative does not change the gcd
+with $`n`. A prime therefore divides this gcd exactly when it divides a leaf gcd. This includes the
+empty product and modulus zero.
 
 For positive modulus, a prime detected at some leaf and a prime absent from every leaf certify
 that the product gcd is a proper factor. Without the second condition a product gcd can equal
-`n` even though some leaf gcds are proper factors. These facts are useful for batching
-cross-differences in elliptic-curve factorization; see P. Zimmermann, *20 years of ECM* (2006),
+$`n` even though some leaf gcds are proper factors. These facts are useful for batching
+cross-differences in elliptic-curve factorization; see P. Zimmermann, _20 years of ECM_ (2006),
 §1, for the stage-2 product test.
 -/
 
@@ -27,8 +30,9 @@ public section
 
 namespace List
 
-/-- Computing a product modulo `n` does not change its gcd with `n`, compared with multiplying
-its natural representatives first. At modulus zero, representatives are absolute values. -/
+/-- Computing a product modulo {lean}`n` does not change its gcd with {lean}`n`, compared with
+multiplying its natural representatives first. At modulus zero, representatives are absolute values.
+-/
 theorem gcd_val_prod {n : ℕ} (L : List (ZMod n)) :
     Nat.gcd L.prod.val n = Nat.gcd (L.map ZMod.val).prod n := by
   rcases eq_or_ne n 0 with rfl | hn

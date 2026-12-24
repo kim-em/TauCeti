@@ -12,35 +12,41 @@ import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Dynamics.Billiard.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the billiard lift of a convex table
 
-Let `γ` be a convex table of class `C^k` and perimeter `ℓ`, with billiard lift
-`F(s, δ) = (s₁, δ₁)` (`TauCeti.ConvexTable.billiardLift`). On the open strip `ℝ × (0, π)` the lift
-is `F(s, δ) = (t(s, cos δ), arccos w(s, cos δ))`, where `(t, w)` is the next-collision map of the
-underlying strictly convex billiard table (`TauCeti.ConvexTable.billiardLift_eq_nextCollision`).
-That map is `C^n` on its strip `ℝ × (-1, 1)` when the table is `C^(n+1)`
-(`TauCeti.StrictConvexBilliardTable.contDiffOn_nextCollision`), the implicit function theorem
-applied to the generating function, and `arccos` is smooth on `(-1, 1)`. So for `n + 1 ≤ k` the
-lift is `C^n` on the open strip (`TauCeti.ConvexTable.contDiffOn_billiardLift`; for `k ≥ 2` it is
-differentiable there, `TauCeti.ConvexTable.differentiableAt_billiardLift`), and so is its
-inverse `(s, δ) ↦ (s₁ − ℓ, π − δ₁)` with `(s₁, δ₁) = F(s, π − δ)`
-(`TauCeti.ConvexTable.billiardLift_billiardLiftInv`,
-`TauCeti.ConvexTable.billiardLiftInv_billiardLift`), by time reversal
-(`TauCeti.ConvexTable.billiardLift_billiardLift_fst_pi_sub`). Hence for `k ≥ 2`
-the lift is a `C^(k−1)` diffeomorphism of the open strip onto itself
-(`TauCeti.ConvexTable.billiardLiftPartialDiffeomorph`). For `k = ∞` it is smooth.
+Let $`\gamma` be a convex table of class $`C^k` and perimeter $`\mathcal{l}`, with billiard lift
+$`F(s, \delta) = (s_1, \delta_1)` ({name}`TauCeti.ConvexTable.billiardLift`). On the open strip
+$`\mathbb{R} \times (0, \pi)` the lift is
+$`F(s, \delta) = (t(s, \cos \delta), \arccos w(s, \cos \delta))`, where $`(t, w)` is the
+next-collision map of the underlying strictly convex billiard table
+({forward}`TauCeti.ConvexTable.billiardLift_eq_nextCollision`). That map is $`C^n` on its strip
+$`\mathbb{R} \times (-1, 1)` when the table is $`C^{n+1}`
+({name}`TauCeti.StrictConvexBilliardTable.contDiffOn_nextCollision`), the implicit function theorem
+applied to the generating function, and {name}`Real.arccos` is smooth on $`(-1, 1)`. So for
+$`n + 1 \le k` the lift is $`C^n` on the open strip
+({forward}`TauCeti.ConvexTable.contDiffOn_billiardLift`; for $`k \ge 2` it is differentiable there,
+{forward}`TauCeti.ConvexTable.differentiableAt_billiardLift`), and so is its inverse
+$`(s, \delta) \mapsto (s_1 - \mathcal{l}, \pi - \delta_1)` with
+$`(s_1, \delta_1) = F(s, \pi - \delta)` ({name}`TauCeti.ConvexTable.billiardLift_billiardLiftInv`,
+{name}`TauCeti.ConvexTable.billiardLiftInv_billiardLift`), by time reversal
+({name}`TauCeti.ConvexTable.billiardLift_billiardLift_fst_pi_sub`). Hence for $`k \ge 2` the lift is
+a $`C^{k-1}` diffeomorphism of the open strip onto itself
+({forward}`TauCeti.ConvexTable.billiardLiftPartialDiffeomorph`). For $`k = \infty` it is smooth.
 
-For `k ≥ 2` the exit parameter has, besides `∂s₁/∂δ = L / sin δ₁`
-(`TauCeti.ConvexTable.hasDerivAt_exitParam`), the derivative
-`∂s₁/∂s = (κ(s) L − sin δ) / sin δ₁` in the base point
-(`TauCeti.ConvexTable.hasDerivAt_exitParam_left`), where `κ` is the curvature and
-`L = |γ(s₁) − γ(s)|`.
+For $`k \ge 2` the exit parameter has, besides $`\partial s_1/\partial\delta = L / \sin \delta_1`
+({name}`TauCeti.ConvexTable.hasDerivAt_exitParam`), the derivative
+$`\partial s_1/\partial s = (\kappa(s) L - \sin \delta) / \sin \delta_1` in the base point
+({forward}`TauCeti.ConvexTable.hasDerivAt_exitParam_left`), where $`\kappa` is the curvature and
+$`L = |\gamma(s_1) - \gamma(s)|`.
 
 ## References
 
-* A. Katok and B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*, Cambridge
+* A. Katok and B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_, Cambridge
   University Press, 1995, Section 9.2.
 -/
 
@@ -60,9 +66,9 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- On the open strip the billiard lift is the next-collision map of the underlying strictly
-convex billiard table read through `(s, δ) ↦ (s, cos δ)`, with the angle `δ₁` recovered as the
-arccosine of the next tangential component. -/
+/-- On the open strip the billiard lift is the next-collision map of the underlying strictly convex
+billiard table read through $`(s, \delta) \mapsto (s, \cos \delta)`, with the angle $`\delta_1`
+recovered as the arccosine of the next tangential component. -/
 theorem billiardLift_eq_nextCollision {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     T.billiardLift (s, δ) = (T.toStrictConvexBilliardTable.nextParam s (Real.cos δ),
       Real.arccos (T.toStrictConvexBilliardTable.nextTangential s (Real.cos δ))) := by
@@ -71,8 +77,8 @@ theorem billiardLift_eq_nextCollision {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) 
   · rw [T.billiardLift_fst hδ, T.exitParam_eq_nextParam hδ]
   · rw [← T.cos_billiardLift_snd hδ, Real.arccos_cos h.1.le h.2.le]
 
-/-- **Regularity of the billiard lift.** If the table is `C^(n+1)`, the billiard lift is `C^n` on
-the open strip `ℝ × (0, π)`. -/
+/-- *Regularity of the billiard lift.* If the table is $`C^{n+1}`, the billiard lift is $`C^n` on
+the open strip $`\mathbb{R} \times (0, \pi)`. -/
 theorem contDiffOn_billiardLift {n : WithTop ℕ∞} (hn : n + 1 ≤ k) :
     ContDiffOn ℝ n T.billiardLift (univ ×ˢ Ioo 0 Real.pi) := by
   have hT : ContDiff ℝ (n + 1) T.toStrictConvexBilliardTable := by
@@ -94,14 +100,14 @@ theorem contDiffOn_billiardLift {n : WithTop ℕ∞} (hn : n + 1 ≤ k) :
       simpa [comp_def] using (contDiff_snd.comp_contDiffOn hB) x hx
   exact hG.congr fun x hx => T.billiardLift_eq_nextCollision hx.2
 
-/-- If the table is `C²`, the billiard lift is differentiable at every state of the open strip. -/
+/-- If the table is $`C^2`, the billiard lift is differentiable at every state of the open strip. -/
 theorem differentiableAt_billiardLift (hk : 2 ≤ k) {p : ℝ × ℝ} (hp : p ∈ univ ×ˢ Ioo 0 Real.pi) :
     DifferentiableAt ℝ T.billiardLift p :=
   ((T.contDiffOn_billiardLift (n := 1)
     (by rw [one_add_one_eq_two]; exact WithTop.coe_le_coe.2 hk)).differentiableOn
       one_ne_zero).differentiableAt ((isOpen_univ.prod isOpen_Ioo).mem_nhds hp)
 
-/-- If the table is `C^(n+1)`, the inverse lift is `C^n` on the open strip. -/
+/-- If the table is $`C^{n+1}`, the inverse lift is $`C^n` on the open strip. -/
 theorem contDiffOn_billiardLiftInv {n : WithTop ℕ∞} (hn : n + 1 ≤ k) :
     ContDiffOn ℝ n T.billiardLiftInv (univ ×ˢ Ioo 0 Real.pi) := by
   have hι : ContDiff ℝ n (fun x : ℝ × ℝ => (x.1, Real.pi - x.2)) :=
@@ -117,10 +123,11 @@ theorem contDiffOn_billiardLiftInv {n : WithTop ℕ∞} (hn : n + 1 ≤ k) :
     contDiffOn_const.sub (contDiff_snd.comp_contDiffOn h)
   exact (h₁.prodMk h₂).congr fun x _ => T.billiardLiftInv_def x
 
-/-- **The billiard lift is a diffeomorphism of the open strip.** If the table is `C^(n+1)`, the
-billiard lift is a `C^n` diffeomorphism of the open strip `ℝ × (0, π)` onto itself, with inverse
-`(s, δ) ↦ (s₁ − ℓ, π − δ₁)`, `(s₁, δ₁) = F(s, π − δ)`. For a table of class `C^k`, `k ≥ 2`, take
-`n = k − 1`. -/
+/-- *The billiard lift is a diffeomorphism of the open strip.* If the table is $`C^{n+1}`, the
+billiard lift is a $`C^n` diffeomorphism of the open strip $`\mathbb{R} \times (0, \pi)` onto
+itself, with inverse $`(s, \delta) \mapsto (s_1 - \mathcal{l}, \pi - \delta_1)`,
+$`(s_1, \delta_1) = F(s, \pi - \delta)`. For a table of class $`C^k`, $`k \ge 2`, take $`n = k - 1`.
+-/
 def billiardLiftPartialDiffeomorph {n : WithTop ℕ∞} (hn : n + 1 ≤ k) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) n where
   toFun := T.billiardLift
@@ -159,8 +166,8 @@ theorem billiardLiftPartialDiffeomorph_target {n : WithTop ℕ∞} (hn : n + 1 �
 
 /-! ### The derivative of the exit parameter in the base point -/
 
-/-- If the table is `C²`, the exit parameter `s₁ = F₁(s, δ)` is differentiable in the base
-point `s` for every angle `δ` of the open strip. -/
+/-- If the table is $`C^2`, the exit parameter $`s_1 = F_1(s, \delta)` is differentiable in the base
+point {lean}`s` for every angle {lean}`δ` of the open strip. -/
 theorem differentiableAt_exitParam_left (hk : 2 ≤ k) {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     DifferentiableAt ℝ (fun s' => T.exitParam s' δ) s := by
   have hF : DifferentiableAt ℝ T.billiardLift (s, δ) :=
@@ -172,8 +179,9 @@ theorem differentiableAt_exitParam_left (hk : 2 ≤ k) {s δ : ℝ} (hδ : δ �
       (differentiableAt_const δ)))
   exact h.congr_of_eventuallyEq (.of_forall fun s' => (T.billiardLift_fst hδ).symm)
 
-/-- The derivative in `s` of `conj(e(s)) (γ(s₁) − γ(s))`, `e(s) = exp(iδ) τ(s)`, along the exit
-parameter `s₁`, given its derivative `d`: it is `−iκL + d exp(iδ₁) − exp(−iδ)`. -/
+/-- The derivative in {lean}`s` of $`\overline{e(s)}\,(\gamma(s_1) - \gamma(s))`,
+$`e(s) = \exp(i\delta)\,\tau(s)`, along the exit parameter $`s_1`, given its derivative {lean}`d`:
+it is $`-i\kappa L + d \exp(i\delta_1) - \exp(-i\delta)`. -/
 private theorem hasDerivAt_conj_mul_apply_exitParam_sub (hk : 2 ≤ k) {s δ d : ℝ}
     (hδ : δ ∈ Ioo 0 Real.pi) (hd : HasDerivAt (fun s' => T.exitParam s' δ) d s) :
     HasDerivAt (fun s' => conj (exp (δ * I) * deriv T s') * (T (T.exitParam s' δ) - T s'))
@@ -202,9 +210,10 @@ private theorem hasDerivAt_conj_mul_apply_exitParam_sub (hk : 2 ≤ k) {s δ d :
   simp only [map_mul, conj_I, conj_ofReal, real_smul] at he ⊢
   linear_combination (-I * T.curvature s * L + d * w) * he - conj (exp (δ * I)) * ht
 
-/-- **The derivative of the exit parameter in the base point.** If the table is `C²`, then on
-the open strip `∂s₁/∂s = (κ(s) L − sin δ) / sin δ₁`, where `κ` is the curvature,
-`L = |γ(s₁) − γ(s)|` the length of the chord and `(s₁, δ₁)` the billiard lift of `(s, δ)`. -/
+/-- *The derivative of the exit parameter in the base point.* If the table is $`C^2`, then on the
+open strip $`\partial s_1/\partial s = (\kappa(s) L - \sin \delta) / \sin \delta_1`, where $`\kappa`
+is the curvature, $`L = |\gamma(s_1) - \gamma(s)|` the length of the chord and $`(s_1, \delta_1)`
+the billiard lift of $`(s, \delta)`. -/
 theorem hasDerivAt_exitParam_left (hk : 2 ≤ k) {s δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     HasDerivAt (fun s' => T.exitParam s' δ)
       ((T.curvature s * ‖T (T.billiardLift (s, δ)).1 - T s‖ - Real.sin δ) /

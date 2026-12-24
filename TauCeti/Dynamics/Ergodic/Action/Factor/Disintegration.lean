@@ -10,41 +10,48 @@ public import TauCeti.Dynamics.Ergodic.Action.Factor
 
 import TauCeti.Probability.Kernel.CondDistrib
 import TauCeti.Probability.Kernel.Disintegration.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disintegration of a measure over a factor
 
-Let `π : X → Z` be a measurable map from a standard Borel space carrying a finite measure `μ`.
-The *factor disintegration* `TauCeti.factorDisintegration π μ : Kernel Z X` is Mathlib's
-conditional distribution `condDistrib id π μ` of the identity given `π`, so that
-`μ = ∫ μ_z d(μ.map π)(z)` with `μ_z = factorDisintegration π μ z`. The kernel is concentrated on
-the fibres of `π` (`π x = z` for `μ_z`-almost every `x`, for almost every `z`), and it is the
-unique such kernel averaging to `μ`, up to null sets of the base.
+Let $`\pi : X \to Z` be a measurable map from a standard Borel space carrying a finite measure
+$`\mu`. The _factor disintegration_ of $`\mu` over $`\pi`, the kernel from $`Z` to $`X` given by
+{forward}`TauCeti.factorDisintegration`, is Mathlib's conditional distribution
+{name (full := ProbabilityTheory.condDistrib)}`condDistrib` of the identity given $`\pi`, so that
+$`\mu = \int \mu_z \, d(\pi_* \mu)(z)` with
+$`\mu_z = \operatorname{factorDisintegration}(\pi, \mu, z)`. The kernel is concentrated on the
+fibres of $`\pi` ($`\pi x = z` for $`\mu_z`-almost every $`x`, for almost every $`z`), and it is the
+unique such kernel averaging to $`\mu`, up to null sets of the base.
 
-For a measure-preserving action of a group `G` and a factor map `π` of actions onto `(Z, ρ)`, the
-uniqueness of the disintegration and the group inverse give equivariance: for every `g`,
-`(g • ·)_* μ_z = μ_(g • z)` for `ρ`-almost every `z`. These are the inputs of the relatively
-independent product of two systems over a common factor.
+For a measure-preserving action of a group $`G` and a factor map $`\pi` of actions onto
+$`(Z, \rho)`, the uniqueness of the disintegration and the group inverse give equivariance: for
+every $`g`, $`(g \cdot {-})_* \mu_z = \mu_{g \cdot z}` for $`\rho`-almost every $`z`. These are the
+inputs of the relatively independent product of two systems over a common factor.
 
 ## Main definitions
 
-* `TauCeti.factorDisintegration π μ`: the disintegration of `μ` over `π`.
+* {forward}`TauCeti.factorDisintegration`: the disintegration of $`\mu` over $`\pi`.
 
 ## Main results
 
-* `TauCeti.compProd_factorDisintegration`: `ρ ⊗ₘ factorDisintegration π μ` is the law of
-  `x ↦ (π x, x)` under `μ`, where `ρ` is the law of `π`.
-* `TauCeti.factorDisintegration_comp`: averaging the disintegration over `ρ` returns `μ`.
-* `TauCeti.ae_ae_factorDisintegration`: the disintegration is concentrated on the fibres.
-* `TauCeti.ae_eq_factorDisintegration`: uniqueness among finite kernels concentrated on the fibres
-  and averaging to `μ`.
-* `TauCeti.factorDisintegration_map_ae_eq`: disintegrations are transported along maps over the
-  base.
-* `TauCeti.factorDisintegration_id_ae_eq`, `TauCeti.factorDisintegration_const_apply`: over the
-  identity factor the fibre measures are Dirac masses, and over a one-point factor the fibre
-  measure is `μ`.
-* `TauCeti.IsFactorMapSMul.ae_map_smul_factorDisintegration`: equivariance of the disintegration
-  under a measure-preserving group action.
+* {forward}`TauCeti.compProd_factorDisintegration`:
+  $`\rho \otimes_m \operatorname{factorDisintegration}(\pi, \mu)` is the law of
+  $`x \mapsto (\pi x, x)` under $`\mu`, where $`\rho` is the law of $`\pi`.
+* {forward}`TauCeti.factorDisintegration_comp`: averaging the disintegration over $`\rho` returns
+  $`\mu`.
+* {forward}`TauCeti.ae_ae_factorDisintegration`: the disintegration is concentrated on the fibres.
+* {forward}`TauCeti.ae_eq_factorDisintegration`: uniqueness among finite kernels concentrated on the
+  fibres and averaging to $`\mu`.
+* {forward}`TauCeti.factorDisintegration_map_ae_eq`: disintegrations are transported along maps over
+  the base.
+* {forward}`TauCeti.factorDisintegration_id_ae_eq`,
+  {forward}`TauCeti.factorDisintegration_const_apply`: over the identity factor the fibre measures
+  are Dirac masses, and over a one-point factor the fibre measure is $`\mu`.
+* {forward}`TauCeti.IsFactorMapSMul.ae_map_smul_factorDisintegration`: equivariance of the
+  disintegration under a measure-preserving group action.
 -/
 
 public section
@@ -56,8 +63,8 @@ open MeasureTheory ProbabilityTheory
 variable {X Z : Type*} [MeasurableSpace X] [StandardBorelSpace X] [Nonempty X]
   [MeasurableSpace Z] {μ : Measure X} [IsFiniteMeasure μ] {ρ : Measure Z} {π : X → Z}
 
-/-- The **disintegration of `μ` over the factor `π`**: the conditional distribution of a point
-of `X` given its image under `π`, Mathlib's `condDistrib id π μ`. -/
+/-- The *disintegration of {lean}`μ` over the factor {lean}`π`*: the conditional distribution of a
+point of {lean}`X` given its image under {lean}`π`, Mathlib's {lean}`condDistrib id π μ`. -/
 noncomputable def factorDisintegration (π : X → Z) (μ : Measure X) [IsFiniteMeasure μ] :
     Kernel Z X :=
   condDistrib id π μ
@@ -71,35 +78,36 @@ instance isMarkovKernel_factorDisintegration (π : X → Z) (μ : Measure X) [Is
   rw [factorDisintegration_def]
   infer_instance
 
-/-- **Disintegration.** If `π` carries `μ` to `ρ`, then `ρ ⊗ₘ factorDisintegration π μ` is the law
-of `x ↦ (π x, x)` under `μ`. -/
+/-- *Disintegration.* If {lean}`π` carries {lean}`μ` to {lean}`ρ`, then
+{lean}`ρ ⊗ₘ factorDisintegration π μ` is the law of $`x \mapsto (\pi x, x)` under {lean}`μ`. -/
 theorem compProd_factorDisintegration (hπ : MeasurePreserving π μ ρ) :
     ρ ⊗ₘ factorDisintegration π μ = μ.map fun x ↦ (π x, x) := by
   rw [← hπ.map_eq, factorDisintegration_def]
   exact compProd_map_condDistrib hπ.measurable.aemeasurable aemeasurable_id
 
-/-- **Averaging the disintegration.** If `π` carries `μ` to `ρ`, then averaging the fibre measures
-`factorDisintegration π μ z` over `ρ` returns `μ`. -/
+/-- *Averaging the disintegration.* If {lean}`π` carries {lean}`μ` to {lean}`ρ`, then averaging the
+fibre measures {lean}`factorDisintegration π μ` at $`z` over {lean}`ρ` returns {lean}`μ`. -/
 theorem factorDisintegration_comp (hπ : MeasurePreserving π μ ρ) :
     factorDisintegration π μ ∘ₘ ρ = μ := by
   rw [← hπ.map_eq, factorDisintegration_def,
     condDistrib_comp_map hπ.measurable.aemeasurable aemeasurable_id, Measure.map_id]
 
-/-- Over the identity factor, the fibre measure over `x` is the Dirac mass at `x`, for `μ`-almost
-every `x`. -/
+/-- Over the identity factor, the fibre measure over $`x` is the Dirac mass at $`x`, for
+{lean}`μ`-almost every $`x`. -/
 theorem factorDisintegration_id_ae_eq :
     factorDisintegration (id : X → X) μ =ᵐ[μ] Kernel.id := by
   simpa [factorDisintegration_def] using condDistrib_self (μ := μ) aemeasurable_id
 
-/-- Over a one-point factor, the fibre measure is the probability measure `μ` itself. -/
+/-- Over a one-point factor, the fibre measure is the probability measure {lean}`μ` itself. -/
 theorem factorDisintegration_const_apply [MeasurableSingletonClass Z] [IsProbabilityMeasure μ]
     (c : Z) : factorDisintegration (fun _ : X ↦ c) μ c = μ := by
   rw [factorDisintegration_def, condDistrib_const_right_apply aemeasurable_id c]
   simp
 
-/-- **Transport of disintegrations.** If `e` is a measurable map over the base, `π' ∘ e = π`, and
-`π` carries `μ` to `ρ`, then the disintegration of `μ.map e` over `π'` is, `ρ`-almost everywhere,
-the image under `e` of the disintegration of `μ` over `π`. -/
+/-- *Transport of disintegrations.* If {lean}`e` is a measurable map over the base,
+$`\pi' \circ e = \pi`, and {lean}`π` carries {lean}`μ` to {lean}`ρ`, then the disintegration of
+{lean}`μ.map e` over {lean}`π'` is, {lean}`ρ`-almost everywhere, the image under {lean}`e` of the
+disintegration of {lean}`μ` over {lean}`π`. -/
 theorem factorDisintegration_map_ae_eq {X' : Type*} [MeasurableSpace X'] [StandardBorelSpace X']
     [Nonempty X'] {π' : X' → Z} (hπ : MeasurePreserving π μ ρ) {e : X → X'}
     (he : Measurable e) (hπ' : Measurable π') (hcomp : π' ∘ e = π) :
@@ -110,16 +118,18 @@ theorem factorDisintegration_map_ae_eq {X' : Type*} [MeasurableSpace X'] [Standa
 
 variable [MeasurableEq Z]
 
-/-- **Concentration on the fibres.** If `π` carries `μ` to `ρ`, then for `ρ`-almost every `z`, the
-fibre measure `factorDisintegration π μ z` is concentrated on the fibre `π ⁻¹' {z}`. -/
+/-- *Concentration on the fibres.* If {lean}`π` carries {lean}`μ` to {lean}`ρ`, then for
+{lean}`ρ`-almost every $`z`, the fibre measure {lean}`factorDisintegration π μ` at $`z` is
+concentrated on the fibre {forward_lean}`π ⁻¹' {z}`. -/
 theorem ae_ae_factorDisintegration (hπ : MeasurePreserving π μ ρ) :
     ∀ᵐ z ∂ρ, ∀ᵐ x ∂factorDisintegration π μ z, π x = z := by
   have := hπ.sfinite
   exact ae_ae_of_map_prodMk_eq_compProd hπ.measurable (compProd_factorDisintegration hπ).symm
 
-/-- **Uniqueness of the disintegration.** If `π` carries `μ` to `ρ` and a finite kernel `η` is
-concentrated on the fibres of `π` for `ρ`-almost every point and averages to `μ` over `ρ`, then
-`η` agrees with `factorDisintegration π μ` at `ρ`-almost every point. -/
+/-- *Uniqueness of the disintegration.* If {lean}`π` carries {lean}`μ` to {lean}`ρ` and a finite
+kernel {lean}`η` is concentrated on the fibres of {lean}`π` for {lean}`ρ`-almost every point and
+averages to {lean}`μ` over {lean}`ρ`, then {lean}`η` agrees with {lean}`factorDisintegration π μ` at
+{lean}`ρ`-almost every point. -/
 theorem ae_eq_factorDisintegration (hπ : MeasurePreserving π μ ρ) {η : Kernel Z X}
     [IsFiniteKernel η] (hfib : ∀ᵐ z ∂ρ, ∀ᵐ x ∂η z, π x = z) (hcomp : η ∘ₘ ρ = μ) :
     η =ᵐ[ρ] factorDisintegration π μ := by
@@ -132,14 +142,16 @@ section Action
 variable {G : Type*} [Group G] [MulAction G X] [MulAction G Z] [MeasurableConstSMul G X]
   [MeasurableConstSMul G Z]
 
-/-- **Equivariance of the disintegration.** Let a group `G` act measurably on `X` and `Z`, let `μ`
-be invariant and let `π` be a factor map of the actions from `(X, μ)` to `(Z, ρ)`. Then for every
-`g`, pushing the fibre measure over `z` forward along `(g • ·)` gives the fibre measure over
-`g • z`, for `ρ`-almost every `z`. -/
-@[to_additive /-- **Equivariance of the disintegration.** Let an additive group `G` act measurably
-on `X` and `Z`, let `μ` be invariant and let `π` be a factor map of the actions from `(X, μ)` to
-`(Z, ρ)`. Then for every `g`, pushing the fibre measure over `z` forward along `(g +ᵥ ·)` gives the
-fibre measure over `g +ᵥ z`, for `ρ`-almost every `z`. -/]
+/-- *Equivariance of the disintegration.* Let a group {lean}`G` act measurably on {lean}`X` and
+{lean}`Z`, let {lean}`μ` be invariant and let {lean}`π` be a factor map of the actions from
+$`(X, \mu)` to $`(Z, \rho)`. Then for every {lean}`g`, pushing the fibre measure over $`z` forward
+along $`(g \cdot \cdot)` gives the fibre measure over $`g \cdot z`, for {lean}`ρ`-almost every $`z`.
+-/
+@[to_additive /-- *Equivariance of the disintegration.* Let an additive group {lean}`G` act
+measurably on {lean}`X` and {lean}`Z`, let {lean}`μ` be invariant and let {lean}`π` be a factor map
+of the actions from $`(X, \mu)` to $`(Z, \rho)`. Then for every {lean}`g`, pushing the fibre measure
+over $`z` forward along $`(g +_{v} {\cdot})` gives the fibre measure over $`g +_{v} z`, for
+{lean}`ρ`-almost every $`z`. -/]
 theorem IsFactorMapSMul.ae_map_smul_factorDisintegration [SMulInvariantMeasure G X μ]
     (hπ : IsFactorMapSMul G π μ ρ) (g : G) :
     ∀ᵐ z ∂ρ, (factorDisintegration π μ z).map (g • ·) = factorDisintegration π μ (g • z) := by

@@ -9,19 +9,22 @@ public import TauCeti.Dynamics.Ergodic.Action.Decomposition
 import TauCeti.MeasureTheory.Group.ErgodicExtreme
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
 import TauCeti.Probability.Kernel.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A common domain for the ergodic component map
 
-`TauCeti.exists_conull_forall_ergodicSMul_ae_actionComponentKernel_eq` gives one
-`μ`-conull set `Q` for a countable monoid action on a standard Borel space with
-finite invariant measure `μ`. For every ergodic probability `η` carried by `Q`,
-`actionComponentKernel D μ x = η` for `η`-almost every `x`. This also holds when
-`η` is singular to `μ`.
+{forward}`TauCeti.exists_conull_forall_ergodicSMul_ae_actionComponentKernel_eq` gives one
+$`\mu`-conull set $`Q` for a countable monoid action on a standard Borel space with finite invariant
+measure $`\mu`. For every ergodic probability $`\eta` carried by $`Q`,
+$`\operatorname{actionComponentKernel}(D, \mu, x) = \eta` for $`\eta`-almost every $`x`. This also
+holds when $`\eta` is singular to $`\mu`.
 
 This common set lets us identify the component measure after transport by a
 measurable map. We can check that the image probability is ergodic and gives
-full mass to `Q` without choosing a new exceptional set for each probability.
+full mass to $`Q` without choosing a new exceptional set for each probability.
 -/
 
 public section
@@ -62,9 +65,10 @@ private theorem exists_conull_component_test {A : Set X} (ha : MeasurableSet A) 
   apply (measureReal_eq_measureReal_iff (measure_ne_top _ _) (measure_ne_top _ _)).mp
   exact hx.2.2.trans (h.trans hv.symm)
 
-/-- There is a `μ`-conull set `Q` such that every ergodic invariant probability `η`
-with `η`-almost every point in `Q` satisfies `actionComponentKernel D μ x = η`
-for `η`-almost every `x`, even if `η` is singular with respect to `μ`. -/
+/-- There is a {lean}`μ`-conull set $`Q` such that every ergodic invariant probability $`\eta` with
+$`\eta`-almost every point in $`Q` satisfies
+$`\operatorname{actionComponentKernel}(D, \mu, x) = \eta` for $`\eta`-almost every $`x`, even if
+$`\eta` is singular with respect to {lean}`μ`. -/
 theorem exists_conull_forall_ergodicSMul_ae_actionComponentKernel_eq :
     ∃ Q : Set X, (∀ᵐ x ∂μ, x ∈ Q) ∧
       ∀ η : Measure X, IsProbabilityMeasure η → ErgodicSMul D X η →

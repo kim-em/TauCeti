@@ -7,35 +7,41 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.NetEntropy
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological entropy of iterates
 
-For `k ≥ 1`, the topological entropy of `T^[k]` is `k` times that of `T`:
-`coverEntropy (T^[k]) F = k * coverEntropy T F` for a uniformly continuous `T` (in particular a
-continuous map of a compact space). The inequality `≤` holds for every map.
+For $`k \ge 1`, the topological entropy of $`T^k` is $`k` times that of $`T`:
+$`\operatorname{coverEntropy}(T^k, F) = k \cdot \operatorname{coverEntropy}(T, F)` for a uniformly
+continuous $`T` (in particular a continuous map of a compact space). The inequality $`\le` holds for
+every map.
 
-The key identity is `dynEntourage (T^[k]) (dynEntourage T U k) n = dynEntourage T U (k * n)`: being
-close for `n` steps of `T^[k]`, at the scale of `k` steps of `T`, is being close for `k * n` steps
-of `T`.
+The key identity is
+$`\operatorname{dynEntourage}(T^k, \operatorname{dynEntourage}(T, U, k), n) = \operatorname{dynEntourage}(T, U, k \cdot n)`:
+being close for $`n` steps of $`T^k`, at the scale of $`k` steps of $`T`, is being close for
+$`k \cdot n` steps of $`T`.
 
 ## Main results
 
-* `TauCeti.dynEntourage_iterate` — the identity above.
-* `TauCeti.isDynNetIn_iterate` — dynamical nets of `T^[k]` at `dynEntourage T U k` for `n` steps
-  are dynamical nets of `T` at `U` for `k * n` steps.
-* `TauCeti.coverEntropyEntourage_iterate`, `TauCeti.coverEntropyInfEntourage_iterate` — the
-  entourage-level identities.
-* `TauCeti.coverEntropy_iterate_le`, `TauCeti.coverEntropyInf_iterate_le` — the entropy of `T^[k]`
-  is at most `k` times that of `T`.
-* `TauCeti.coverEntropy_iterate`, `TauCeti.coverEntropyInf_iterate` — equality for uniformly
-  continuous `T`, and `TauCeti.coverEntropy_iterate_of_compactSpace`,
-  `TauCeti.coverEntropyInf_iterate_of_compactSpace` for continuous `T` on a compact space.
+* {forward}`TauCeti.dynEntourage_iterate` — the identity above.
+* {forward}`TauCeti.isDynNetIn_iterate` — dynamical nets of $`T^k` at
+  $`\operatorname{dynEntourage}(T, U, k)` for $`n` steps are dynamical nets of $`T` at $`U` for
+  $`k \cdot n` steps.
+* {forward}`TauCeti.coverEntropyEntourage_iterate`,
+  {forward}`TauCeti.coverEntropyInfEntourage_iterate` — the entourage-level identities.
+* {forward}`TauCeti.coverEntropy_iterate_le`, {forward}`TauCeti.coverEntropyInf_iterate_le` — the
+  entropy of $`T^k` is at most $`k` times that of $`T`.
+* {forward}`TauCeti.coverEntropy_iterate`, {forward}`TauCeti.coverEntropyInf_iterate` — equality for
+  uniformly continuous $`T`, and {forward}`TauCeti.coverEntropy_iterate_of_compactSpace`,
+  {forward}`TauCeti.coverEntropyInf_iterate_of_compactSpace` for continuous $`T` on a compact space.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Problem 4.13, p. 131.
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Problem 4.13, p. 131.
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Theorem 7.10.
 -/
 
@@ -48,8 +54,8 @@ open scoped Uniformity
 
 variable {X : Type*} {T : X → X} {k : ℕ}
 
-/-- Being `dynEntourage T U k`-close for `n` steps of `T^[k]` is being `U`-close for `k * n` steps
-of `T`. -/
+/-- Being {lean}`dynEntourage T U k`-close for {lean}`n` steps of $`T^k` is being {lean}`U`-close
+for $`k \cdot n` steps of {lean}`T`. -/
 @[simp]
 theorem dynEntourage_iterate (T : X → X) (U : SetRel X X) (k n : ℕ) :
     dynEntourage (T^[k]) (dynEntourage T U k) n = dynEntourage T U (k * n) := by
@@ -63,30 +69,32 @@ theorem dynEntourage_iterate (T : X → X) (U : SetRel X X) (k n : ℕ) :
       _ = k * (j + 1) := by ring
       _ ≤ k * n := Nat.mul_le_mul_left k hj
 
-/-- A set is a dynamical net in `F` for `n` steps of `T^[k]` at the entourage `dynEntourage T U k`
-if and only if it is one for `k * n` steps of `T` at `U`. -/
+/-- A set is a dynamical net in {lean}`F` for {lean}`n` steps of $`T^k` at the entourage
+{lean}`dynEntourage T U k` if and only if it is one for $`k \cdot n` steps of {lean}`T` at
+{lean}`U`. -/
 @[simp]
 theorem isDynNetIn_iterate (T : X → X) (F : Set X) (U : SetRel X X) (k n : ℕ) (s : Set X) :
     IsDynNetIn (T^[k]) F (dynEntourage T U k) n s ↔ IsDynNetIn T F U (k * n) s := by
   simp only [IsDynNetIn, dynEntourage_iterate]
 
-/-- The minimal cardinality of a dynamical cover of `F` for `T^[k]` at the entourage
-`dynEntourage T U k` and time `n` equals that for `T` at `U` and time `k * n`. -/
+/-- The minimal cardinality of a dynamical cover of {lean}`F` for $`T^k` at the entourage
+{lean}`dynEntourage T U k` and time {lean}`n` equals that for {lean}`T` at {lean}`U` and time
+$`k \cdot n`. -/
 @[simp]
 theorem coverMincard_iterate (T : X → X) (F : Set X) (U : SetRel X X) (k n : ℕ) :
     coverMincard (T^[k]) F (dynEntourage T U k) n = coverMincard T F U (k * n) := by
   simp only [coverMincard, IsDynCoverOf, dynEntourage_iterate]
 
-/-- The cover entropy of `T^[k]` at the entourage `dynEntourage T U k` is `k` times the cover
-entropy of `T` at `U`. -/
+/-- The cover entropy of $`T^k` at the entourage {lean}`dynEntourage T U k` is {lean}`k` times the
+cover entropy of {lean}`T` at {lean}`U`. -/
 theorem coverEntropyEntourage_iterate (hk : k ≠ 0) (T : X → X) (F : Set X) (U : SetRel X X) :
     coverEntropyEntourage (T^[k]) F (dynEntourage T U k) = k * coverEntropyEntourage T F U := by
   simp only [coverEntropyEntourage, coverMincard_iterate]
   exact Monotone.expGrowthSup_comp_mul
     (fun _ _ h ↦ ENat.toENNReal_mono (coverMincard_monotone_time T F U h)) hk
 
-/-- The `liminf` cover entropy of `T^[k]` at the entourage `dynEntourage T U k` is `k` times the
-`liminf` cover entropy of `T` at `U`. -/
+/-- The {name}`liminf` cover entropy of $`T^k` at the entourage {lean}`dynEntourage T U k` is
+{lean}`k` times the {name}`liminf` cover entropy of {lean}`T` at {lean}`U`. -/
 theorem coverEntropyInfEntourage_iterate (hk : k ≠ 0) (T : X → X) (F : Set X)
     (U : SetRel X X) :
     coverEntropyInfEntourage (T^[k]) F (dynEntourage T U k) =
@@ -97,7 +105,7 @@ theorem coverEntropyInfEntourage_iterate (hk : k ≠ 0) (T : X → X) (F : Set X
 
 variable [UniformSpace X]
 
-/-- The topological entropy of `T^[k]` is at most `k` times that of `T`. -/
+/-- The topological entropy of $`T^k` is at most {lean}`k` times that of {lean}`T`. -/
 theorem coverEntropy_iterate_le (hk : k ≠ 0) (T : X → X) (F : Set X) :
     coverEntropy (T^[k]) F ≤ k * coverEntropy T F := by
   refine iSup₂_le fun U hU ↦ ?_
@@ -110,7 +118,8 @@ theorem coverEntropy_iterate_le (hk : k ≠ 0) (T : X → X) (F : Set X) :
         mul_le_mul_of_nonneg_left (coverEntropyEntourage_le_coverEntropy T F hU)
           (Nat.cast_nonneg' k)
 
-/-- The `liminf` topological entropy of `T^[k]` is at most `k` times that of `T`. -/
+/-- The {name}`liminf` topological entropy of $`T^k` is at most {lean}`k` times that of {lean}`T`.
+-/
 theorem coverEntropyInf_iterate_le (hk : k ≠ 0) (T : X → X) (F : Set X) :
     coverEntropyInf (T^[k]) F ≤ k * coverEntropyInf T F := by
   refine iSup₂_le fun U hU ↦ ?_
@@ -123,8 +132,8 @@ theorem coverEntropyInf_iterate_le (hk : k ≠ 0) (T : X → X) (F : Set X) :
         mul_le_mul_of_nonneg_left (coverEntropyInfEntourage_le_coverEntropyInf T F hU)
           (Nat.cast_nonneg' k)
 
-/-- For a uniformly continuous `T` and `k ≥ 1`, the topological entropy of `T^[k]` is `k` times
-that of `T`. -/
+/-- For a uniformly continuous {lean}`T` and $`k \ge 1`, the topological entropy of $`T^k` is
+{lean}`k` times that of {lean}`T`. -/
 theorem coverEntropy_iterate (hT : UniformContinuous T) (hk : k ≠ 0) (F : Set X) :
     coverEntropy (T^[k]) F = k * coverEntropy T F := by
   have hk₀ : (0 : EReal) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
@@ -134,8 +143,8 @@ theorem coverEntropy_iterate (hT : UniformContinuous T) (hk : k ≠ 0) (F : Set 
   rw [← coverEntropyEntourage_iterate hk T F U]
   exact coverEntropyEntourage_le_coverEntropy _ F (dynEntourage_mem_uniformity hT hU k)
 
-/-- For a uniformly continuous `T` and `k ≥ 1`, the `liminf` topological entropy of `T^[k]` is `k`
-times that of `T`. -/
+/-- For a uniformly continuous {lean}`T` and $`k \ge 1`, the {name}`liminf` topological entropy of
+$`T^k` is {lean}`k` times that of {lean}`T`. -/
 theorem coverEntropyInf_iterate (hT : UniformContinuous T) (hk : k ≠ 0) (F : Set X) :
     coverEntropyInf (T^[k]) F = k * coverEntropyInf T F := by
   have hk₀ : (0 : EReal) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
@@ -145,14 +154,14 @@ theorem coverEntropyInf_iterate (hT : UniformContinuous T) (hk : k ≠ 0) (F : S
   rw [← coverEntropyInfEntourage_iterate hk T F U]
   exact coverEntropyInfEntourage_le_coverEntropyInf _ F (dynEntourage_mem_uniformity hT hU k)
 
-/-- For a continuous map `T` of a compact space and `k ≥ 1`, the topological entropy of `T^[k]` is
-`k` times that of `T`. -/
+/-- For a continuous map {lean}`T` of a compact space and $`k \ge 1`, the topological entropy of
+$`T^k` is {lean}`k` times that of {lean}`T`. -/
 theorem coverEntropy_iterate_of_compactSpace [CompactSpace X] (hT : Continuous T) (hk : k ≠ 0)
     (F : Set X) : coverEntropy (T^[k]) F = k * coverEntropy T F :=
   coverEntropy_iterate (CompactSpace.uniformContinuous_of_continuous hT) hk F
 
-/-- For a continuous map `T` of a compact space and `k ≥ 1`, the `liminf` topological entropy of
-`T^[k]` is `k` times that of `T`. -/
+/-- For a continuous map {lean}`T` of a compact space and $`k \ge 1`, the {name}`liminf` topological
+entropy of $`T^k` is {lean}`k` times that of {lean}`T`. -/
 theorem coverEntropyInf_iterate_of_compactSpace [CompactSpace X] (hT : Continuous T)
     (hk : k ≠ 0) (F : Set X) : coverEntropyInf (T^[k]) F = k * coverEntropyInf T F :=
   coverEntropyInf_iterate (CompactSpace.uniformContinuous_of_continuous hT) hk F

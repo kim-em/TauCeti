@@ -101,7 +101,7 @@ namespace TauCeti
 when {lean}`Q` is an exact divisor of {lean}`N`
 ({forward}`Nat.IsExactDivisor.eq_exactDivisorIdempotent_iff`). It is $`(N / Q) \cdot y` for the
 Bézout coefficient $`y` of $`Q \cdot x + (N / Q) \cdot y = 1`, the coefficient that also builds the
-Atkin–Lehner matrix {name}`TauCeti.atkinLehnerMatrix` of $`N` and $`Q`. -/
+Atkin–Lehner matrix $`\operatorname{atkinLehnerMatrix}(N, Q)`. -/
 def exactDivisorIdempotent (N Q : ℕ) : ZMod N :=
   (((N / Q : ℕ) : ℤ) * Nat.gcdB Q (N / Q) : ℤ)
 

@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.NaturalExtension.HistoryLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The natural extension of an invertible system
 
-For a measurable equivalence `e : X ≃ᵐ X`, every compatible backward history is determined by its
-present: `x (k + 1) = e⁻¹ (x k)`. Hence `x ↦ (e⁻ᵏ x)_k` is a measurable equivalence
-`TauCeti.naturalExtensionOfEquiv e : X ≃ᵐ NaturalExtensionSpace e` with inverse the present
-projection, and it conjugates `e` to the forward shift of histories
-(`TauCeti.naturalExtensionForward_naturalExtensionOfEquiv`). If `e` preserves a probability `μ`
-on a standard Borel space, it carries `μ` to the history law
-(`TauCeti.measurePreserving_naturalExtensionOfEquiv`), since its inverse, the present projection,
-carries the history law to `μ`.
+For a measurable equivalence $`e` on $`X`, every compatible backward history is determined by its
+present: $`x(k + 1) = e^{-1}(x(k))`. Hence $`x \mapsto (e^{-k} x)_k` is a measurable equivalence
+{forward_lean (ns := TauCeti)}`naturalExtensionOfEquiv e : X ≃ᵐ NaturalExtensionSpace e` with
+inverse the present projection, and it conjugates $`e` to the forward shift of histories
+({forward}`TauCeti.naturalExtensionForward_naturalExtensionOfEquiv`). If $`e` preserves a
+probability $`\mu` on a standard Borel space, it carries $`\mu` to the history law
+({forward}`TauCeti.measurePreserving_naturalExtensionOfEquiv`), since its inverse, the present
+projection, carries the history law to $`\mu`.
 
 ## Main definitions
 
-* `TauCeti.naturalExtensionOfEquiv e`: the history `(e⁻ᵏ x)_k` of a point.
+* {forward}`TauCeti.naturalExtensionOfEquiv` of $`e`: the history $`(e^{-k} x)_k` of a point.
 
 ## Main results
 
-* `TauCeti.naturalExtensionCoordinate_eq_symm_iterate`: every compatible history of `e` is
+* {forward}`TauCeti.naturalExtensionCoordinate_eq_symm_iterate`: every compatible history of $`e` is
   determined by its present.
-* `TauCeti.naturalExtensionForward_naturalExtensionOfEquiv`: the conjugacy with the forward
+* {forward}`TauCeti.naturalExtensionForward_naturalExtensionOfEquiv`: the conjugacy with the forward
   shift.
-* `TauCeti.measurePreserving_naturalExtensionOfEquiv`: the conjugacy preserves the laws.
+* {forward}`TauCeti.measurePreserving_naturalExtensionOfEquiv`: the conjugacy preserves the laws.
 -/
 
 public section
@@ -40,9 +43,9 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] (e : X ≃ᵐ X)
 
-/-- **A history of an invertible system is determined by its present.** For a measurable
-equivalence `e`, the coordinates of a compatible history are the backward iterates
-`x k = e⁻ᵏ (x 0)`. -/
+/-- *A history of an invertible system is determined by its present.* For a measurable
+equivalence {lean}`e`, the coordinates of a compatible history are the backward iterates
+$`x k = e^{-k} (x 0)`. -/
 theorem naturalExtensionCoordinate_eq_symm_iterate (x : NaturalExtensionSpace e) (k : ℕ) :
     naturalExtensionCoordinate k x = e.symm^[k] (naturalExtensionProjection x) := by
   induction k with
@@ -51,9 +54,9 @@ theorem naturalExtensionCoordinate_eq_symm_iterate (x : NaturalExtensionSpace e)
     rw [Function.iterate_succ_apply', ← ih, ← naturalExtensionCoordinate_succ_apply x k,
       MeasurableEquiv.symm_apply_apply]
 
-/-- **The natural extension of an invertible system.** For a measurable equivalence `e`, the map
-`x ↦ (e⁻ᵏ x)_k` is a measurable equivalence onto the compatible histories, with inverse the
-present projection: every compatible history of `e` is determined by its present. -/
+/-- *The natural extension of an invertible system.* For a measurable equivalence {lean}`e`, the map
+$`x \mapsto (e^{-k} x)_k` is a measurable equivalence onto the compatible histories, with inverse
+the present projection: every compatible history of {lean}`e` is determined by its present. -/
 def naturalExtensionOfEquiv : X ≃ᵐ NaturalExtensionSpace e where
   toFun x := ⟨fun k ↦ e.symm^[k] x, mem_naturalExtensionHistories.2 fun k ↦ by
     rw [Function.iterate_succ_apply', MeasurableEquiv.apply_symm_apply]⟩
@@ -66,7 +69,7 @@ def naturalExtensionOfEquiv : X ≃ᵐ NaturalExtensionSpace e where
     (measurable_pi_iff.2 fun k ↦ e.symm.measurable.iterate k).subtype_mk
   measurable_invFun := measurable_naturalExtensionProjection
 
-/-- The coordinates of the history of `x` are the backward iterates of `x`. -/
+/-- The coordinates of the history of {lean}`x` are the backward iterates of {lean}`x`. -/
 @[simp]
 theorem naturalExtensionCoordinate_naturalExtensionOfEquiv (x : X) (k : ℕ) :
     naturalExtensionCoordinate k (naturalExtensionOfEquiv e x) = e.symm^[k] x :=
@@ -84,14 +87,14 @@ theorem coe_naturalExtensionOfEquiv_symm :
     ⇑(naturalExtensionOfEquiv e).symm = naturalExtensionProjection :=
   funext (naturalExtensionOfEquiv_symm_apply e)
 
-/-- The history map conjugates `e` to the forward shift of histories. -/
+/-- The history map conjugates {lean}`e` to the forward shift of histories. -/
 @[simp]
 theorem naturalExtensionForward_naturalExtensionOfEquiv (x : X) :
     naturalExtensionForward (naturalExtensionOfEquiv e x) = naturalExtensionOfEquiv e (e x) := by
   ext k
   cases k <;> simp [Function.iterate_succ_apply]
 
-/-- The history map conjugates `e⁻¹` to the backward shift of histories. -/
+/-- The history map conjugates $`e^{-1}` to the backward shift of histories. -/
 @[simp]
 theorem naturalExtensionBackward_naturalExtensionOfEquiv (x : X) :
     naturalExtensionBackward (naturalExtensionOfEquiv e x) =
@@ -99,8 +102,8 @@ theorem naturalExtensionBackward_naturalExtensionOfEquiv (x : X) :
   rw [← naturalExtensionBackward_forward (naturalExtensionOfEquiv e (e.symm x)),
     naturalExtensionForward_naturalExtensionOfEquiv, MeasurableEquiv.apply_symm_apply]
 
-/-- **Check.** If `e` preserves a probability `μ` on a standard Borel space, the history map
-`x ↦ (e⁻ᵏ x)_k` carries `μ` to the history law of the natural extension. -/
+/-- *Check.* If {lean}`e` preserves a probability {lean}`μ` on a standard Borel space, the history
+map $`x \mapsto (e^{-k} x)_k` carries {lean}`μ` to the history law of the natural extension. -/
 theorem measurePreserving_naturalExtensionOfEquiv [StandardBorelSpace X] {μ : Measure X}
     [IsProbabilityMeasure μ] (hT : MeasurePreserving e μ μ) :
     MeasurePreserving (naturalExtensionOfEquiv e) μ (naturalExtensionHistoryLaw hT) := by

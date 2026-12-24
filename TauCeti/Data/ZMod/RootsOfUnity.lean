@@ -9,35 +9,38 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 public import Mathlib.RingTheory.ZMod.UnitsCyclic
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting roots of unity in residue rings
 
-Modulo an odd prime power, cyclicity bounds the number of `e`-th roots of unity by `e`.
-Modulo a power of two, the quotient by `±1` is cyclic, so the bound is `2 * e`.
+Modulo an odd prime power, cyclicity bounds the number of $`e`-th roots of unity by $`e`.
+Modulo a power of two, the quotient by $`\pm1` is cyclic, so the bound is $`2 \cdot e`.
 
-Each residue class modulo `m` meets a natural interval `[L, U]` in at most `(U - L) / m + 1`
-points. So the integers in `[L, U]` whose residue satisfies a condition with finitely many
-solutions number at most the number of solutions times `(U - L) / m + 1`. In particular this
-bounds the integers in `[L, U]` whose residue modulo `m` is an `e`-th root of unity by the number
-of roots times `(U - L) / m + 1`.
+Each residue class modulo $`m` meets a natural interval $`[L, U]` in at most $`(U - L) / m + 1`
+points. So the integers in $`[L, U]` whose residue satisfies a condition with finitely many
+solutions number at most the number of solutions times $`(U - L) / m + 1`. In particular this
+bounds the integers in $`[L, U]` whose residue modulo $`m` is an $`e`-th root of unity by the number
+of roots times $`(U - L) / m + 1`.
 
 ## Main results
 
-* `ZMod.card_rootsOfUnity_prime_pow_le`: modulo a prime power there are at most `2 * e` roots of
-  unity of degree `e > 0`.
-* `ZMod.card_Icc_filter_natCast_le`: the integers in `[L, U]` whose residue modulo `m` satisfies
-  `P` number at most `Nat.card {x // P x} * ((U - L) / m + 1)`.
-* `ZMod.card_Icc_filter_pow_eq_one_le`: the case where `P x` is `x ^ e = 1`, counted by
-  `Nat.card (rootsOfUnity e (ZMod m))`.
+* {forward}`ZMod.card_rootsOfUnity_prime_pow_le`: modulo a prime power there are at most
+  $`2 \cdot e` roots of unity of degree $`e > 0`.
+* {forward}`ZMod.card_Icc_filter_natCast_le`: the integers in $`[L, U]` whose residue modulo $`m`
+  satisfies $`P` number at most $`\left|\{x \mid P(x)\}\right| \cdot ((U - L) / m + 1)`.
+* {forward}`ZMod.card_Icc_filter_pow_eq_one_le`: the case where $`P(x)` is $`x^e = 1`, counted by
+  {forward_lean}`Nat.card (rootsOfUnity e (ZMod m))`.
 -/
 
 public section
 
 namespace ZMod
 
-/-- Modulo a prime power, there are at most `2 * e` roots of unity of positive degree `e`.
-The factor two accounts for the quotient by `±1` at the prime two. -/
+/-- Modulo a prime power, there are at most $`2 \cdot e` roots of unity of positive degree
+{lean}`e`. The factor two accounts for the quotient by $`\pm1` at the prime two. -/
 theorem card_rootsOfUnity_prime_pow_le {p a e : ℕ} (hp : p.Prime) (he : 0 < e) :
     Nat.card (rootsOfUnity e (ZMod (p ^ a))) ≤ 2 * e := by
   classical
@@ -56,10 +59,10 @@ theorem card_rootsOfUnity_prime_pow_le {p a e : ℕ} (hp : p.Prime) (he : 0 < e)
       (IsCyclic.card_pow_eq_one_le (α := (ZMod (p ^ a))ˣ) he).trans
         (Nat.le_mul_of_pos_left e (by decide : 0 < (2 : ℕ)))
 
-/-- **Residue conditions in an interval.** Let `P` be a condition on residues modulo `m` with
-finitely many solutions. At most `Nat.card {x // P x} * ((U - L) / m + 1)` integers in the natural
-interval `[L, U]` have residue satisfying `P`, since each residue class meets the interval in at
-most `(U - L) / m + 1` points. -/
+/-- *Residue conditions in an interval.* Let {lean}`P` be a condition on residues modulo {lean}`m`
+with finitely many solutions. At most {lean}`Nat.card {x // P x} * ((U - L) / m + 1)` integers in
+the natural interval $`[L, U]` have residue satisfying {lean}`P`, since each residue class meets the
+interval in at most $`(U - L) / m + 1` points. -/
 theorem card_Icc_filter_natCast_le {m L U : ℕ} (P : ZMod m → Prop) [DecidablePred P]
     [Finite {x : ZMod m // P x}] :
     ((Finset.Icc L U).filter fun n : ℕ ↦ P n).card ≤
@@ -85,8 +88,8 @@ theorem card_Icc_filter_natCast_le {m L U : ℕ} (P : ZMod m → Prop) [Decidabl
   simpa only [s, Nat.card_prod, Nat.card_fin, Nat.card_eq_fintype_card (α := ↥s),
     Fintype.card_coe] using Nat.card_le_card_of_injective f hf
 
-/-- In a natural interval `[L, U]`, each `e`-th root of unity modulo `m` accounts for at
-most `(U - L) / m + 1` integers. -/
+/-- In a natural interval $`[L, U]`, each {lean}`e`-th root of unity modulo {lean}`m` accounts for
+at most $`(U - L) / m + 1` integers. -/
 theorem card_Icc_filter_pow_eq_one_le {m e L U : ℕ} (he : e ≠ 0) :
     ((Finset.Icc L U).filter fun n : ℕ ↦ (n : ZMod m) ^ e = 1).card ≤
       Nat.card (rootsOfUnity e (ZMod m)) * ((U - L) / m + 1) := by

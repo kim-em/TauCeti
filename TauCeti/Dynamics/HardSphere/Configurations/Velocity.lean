@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Analysis.Normed.Group.Continuity
 
+set_option doc.verso true
+
 /-!
 # Total momentum and kinetic energy of finitely many velocities
 

@@ -8,14 +8,16 @@ module
 public import TauCeti.Dynamics.Flow.Generator
 public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 
+set_option doc.verso true
+
 /-!
 # The generator and the flow of a complete vector field
 
-For complete `C¹` vector fields, the global flow construction recovers the given
-field as its generator. A differentiable flow whose generator is `C¹` is the
+For complete $`C^1` vector fields, the global flow construction recovers the given
+field as its generator. A differentiable flow whose generator is $`C^1` is the
 global flow of that generator, by uniqueness of integral curves.
 
-See J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 9.12.
+See J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 9.12.
 -/
 
 public section
@@ -38,7 +40,7 @@ theorem isCompleteVectorField_generator {ϕ : Flow ℝ M}
 
 variable [CompleteSpace E] [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- The generator of the global flow of a complete `C¹` field is the field itself. -/
+/-- The generator of the global flow of a complete $`C^1` field is the field itself. -/
 @[simp]
 theorem generator_globalFlow {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -52,7 +54,7 @@ theorem generator_globalFlow {v : (x : M) → TangentSpace I x}
   change (1 : ℝ) • v (globalFlow v hv hc 0 x) = v x
   rw [Flow.map_zero_apply, one_smul]
 
-/-- A differentiable flow with a `C¹` generator is its generator's global flow. -/
+/-- A differentiable flow with a $`C^1` generator is its generator's global flow. -/
 @[simp]
 theorem globalFlow_generator {ϕ : Flow ℝ M}
     (hϕ : MDifferentiable (𝓘(ℝ).prod I) I (uncurry ϕ.toFun))

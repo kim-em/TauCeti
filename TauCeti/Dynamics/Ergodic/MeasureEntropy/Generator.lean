@@ -11,44 +11,50 @@ public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Iterate
 public import TauCeti.InformationTheory.PartitionEntropy.Mismatch
 import Mathlib.MeasureTheory.Function.FactorsThrough
 import TauCeti.MeasureTheory.Measure.MonotoneApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kolmogorov–Sinai theorem for one-sided generators
 
-A measurable countable label `ξ` of finite entropy is a one-sided generator of a measure-preserving
-map `T` when the σ-algebras of the labels `ξ ∘ T^[k]`, `k : ℕ`, generate the σ-algebra of `X`
-modulo `μ`-null sets. The Kolmogorov–Sinai theorem says that the entropy rate of such a generator
-is the Kolmogorov–Sinai entropy: `h_μ(T) = h_μ(T, ξ)`.
+A measurable countable label $`\xi` of finite entropy is a one-sided generator of a
+measure-preserving map $`T` when the σ-algebras of the labels $`\xi \circ T^k`, $`k : \mathbb{N}`,
+generate the σ-algebra of $`X` modulo $`\mu`-null sets. The Kolmogorov–Sinai theorem says that the
+entropy rate of such a generator is the Kolmogorov–Sinai entropy: $`h_{\mu}(T) = h_{\mu}(T, \xi)`.
 
-The proof approximates every finite label `η` by labels `b` that factor through a finite
-itinerary of `ξ` (`TauCeti.exists_measure_ne_le_of_monotone`, applied to the increasing
-σ-algebras of the itineraries): the probability that `η` and `b` disagree can be made arbitrarily
-small, and then so can the conditional entropy `H(η | b)`
-(`TauCeti.tendsto_countablePartitionEntropy_mismatchLabel`). The bound
-`h(T, η) ≤ h(T, b) + H(η | b)` of `TauCeti.partitionEntropyRate_le_add_conditionalPartitionEntropy`,
-the bound `h(T, join_N ξ) ≤ h(T, ξ)` of `TauCeti.partitionEntropyRate_iteratedPartitionLabel_le`,
-and the finite-partition formula `TauCeti.measureEntropy_eq_iSup_fin` then give the theorem.
+The proof approximates every finite label $`\eta` by labels $`b` that factor through a finite
+itinerary of $`\xi` ({name}`TauCeti.exists_measure_ne_le_of_monotone`, applied to the increasing
+σ-algebras of the itineraries): the probability that $`\eta` and $`b` disagree can be made
+arbitrarily small, and then so can the conditional entropy $`H(\eta | b)`
+({name}`TauCeti.tendsto_countablePartitionEntropy_mismatchLabel`). The bound
+$`h(T, \eta) \le h(T, b) + H(\eta | b)` of
+{name}`TauCeti.partitionEntropyRate_le_add_conditionalPartitionEntropy`, the bound
+$`h(T, \operatorname{join}_N \xi) \le h(T, \xi)` of
+{name}`TauCeti.partitionEntropyRate_iteratedPartitionLabel_le`, and the finite-partition formula
+{name}`TauCeti.measureEntropy_eq_iSup_fin` then give the theorem.
 
 The approximation and the rate bound hold for any increasing sequence of labels whose σ-algebras
-generate (`TauCeti.exists_measure_ne_comp_le_of_monotone`,
-`TauCeti.partitionEntropyRate_le_of_monotone_comap`); the two-sided theorem in
-`TauCeti/Dynamics/Ergodic/MeasureEntropy/TwoSidedGenerator.lean` applies them to windows.
+generate ({forward}`TauCeti.exists_measure_ne_comp_le_of_monotone`,
+{name}`TauCeti.partitionEntropyRate_le_of_monotone_comap`); the two-sided theorem in
+{module -checked}`TauCeti.Dynamics.Ergodic.MeasureEntropy.TwoSidedGenerator` applies them to
+windows.
 
 ## Main results
 
-* `TauCeti.exists_measure_ne_comp_le_of_monotone`: approximation through increasing
+* {forward}`TauCeti.exists_measure_ne_comp_le_of_monotone`: approximation through increasing
   generating labels.
-* `TauCeti.exists_measure_ne_comp_iteratedPartitionLabel_le`: for a one-sided generator `ξ`, every
-  measurable finite label agrees, outside a set of small measure, with a label factoring through an
-  itinerary of `ξ`.
-* `TauCeti.partitionEntropyRate_le_of_generator`: `h(T, η) ≤ h(T, ξ)` for every measurable finite
-  label `η` and one-sided generator `ξ`.
-* `TauCeti.measureEntropy_eq_partitionEntropyRate_of_generator`: the Kolmogorov–Sinai theorem
-  for one-sided generators.
+* {forward}`TauCeti.exists_measure_ne_comp_iteratedPartitionLabel_le`: for a one-sided generator
+  $`\xi`, every measurable finite label agrees, outside a set of small measure, with a label
+  factoring through an itinerary of $`\xi`.
+* {forward}`TauCeti.partitionEntropyRate_le_of_generator`: $`h(T, \eta) \le h(T, \xi)` for every
+  measurable finite label $`\eta` and one-sided generator $`\xi`.
+* {forward}`TauCeti.measureEntropy_eq_partitionEntropyRate_of_generator`: the Kolmogorov–Sinai
+  theorem for one-sided generators.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Definition 4.4 and Theorem 4.4, p. 111
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Definition 4.4 and Theorem 4.4, p. 111
   (a one-sided generator there is a strong generator). Entropies there are in base 2; here they
   use natural logarithms.
 -/
@@ -62,10 +68,11 @@ namespace TauCeti
 
 variable {X ι κ : Type*} {mX : MeasurableSpace X} {μ : Measure X} {T : X → X}
 
-/-- **Approximation through an increasing sequence of labels.** Let `ζ N` be measurable labels
-whose σ-algebras increase and generate the σ-algebra of `X` modulo `μ`-null sets. Every measurable
-label `η` into a finite type is approximated by labels factoring through some `ζ N`: for `ε > 0`
-there are `N` and `g` with `μ {η ≠ g ∘ ζ N} ≤ card κ * ε`. -/
+/-- *Approximation through an increasing sequence of labels.* Let $`\zeta N` be measurable labels
+whose σ-algebras increase and generate the σ-algebra of {lean}`X` modulo {lean}`μ`-null sets. Every
+measurable label {lean}`η` into a finite type is approximated by labels factoring through some
+$`\zeta N`: for $`\varepsilon > 0` there are $`N` and $`g` with
+$`\mu\{\eta \ne g \circ \zeta N\} \le \operatorname{card}(\kappa) \cdot \varepsilon`. -/
 theorem exists_measure_ne_comp_le_of_monotone [IsFiniteMeasure μ] {α : ℕ → Type*}
     [∀ N, MeasurableSpace (α N)] {ζ : ∀ N, X → α N} (hζ : ∀ N, Measurable (ζ N))
     (hmono : Monotone fun N ↦ MeasurableSpace.comap (ζ N) inferInstance)
@@ -83,10 +90,12 @@ theorem exists_measure_ne_comp_le_of_monotone [IsFiniteMeasure μ] {α : ℕ →
   refine ⟨N, Function.extend (ζ N) b fun _ ↦ Classical.arbitrary κ, ?_⟩
   simpa only [hbm.factorsThrough.extend_apply] using hlt
 
-/-- **Approximation through itineraries.** Let `ξ` be a measurable label whose shifted
-labels `ξ ∘ T^[k]` generate the σ-algebra of `X` modulo `μ`-null sets. Every measurable label `η`
-into a finite type is approximated by labels factoring through an itinerary of `ξ`: for `ε > 0`
-there are `N` and `g` with `μ {η ≠ g ∘ join_N ξ} ≤ card κ * ε`. -/
+/-- *Approximation through itineraries.* Let {lean}`ξ` be a measurable label whose shifted labels
+$`\xi \circ T^k` generate the σ-algebra of {lean}`X` modulo {lean}`μ`-null sets. Every measurable
+label {lean}`η` into a finite type is approximated by labels factoring through an itinerary of
+{lean}`ξ`: for $`\varepsilon > 0` there are $`N` and $`g` with
+$`\mu\{\eta \ne g \circ \operatorname{join}_N \xi\} \le \operatorname{card}(\kappa) \cdot \varepsilon`.
+-/
 theorem exists_measure_ne_comp_iteratedPartitionLabel_le [IsFiniteMeasure μ] (hT : Measurable T)
     [MeasurableSpace ι] {ξ : X → ι} (hξ : Measurable ξ)
     (hgen : ∀ s : Set X, MeasurableSet s → ∃ t : Set X,
@@ -115,10 +124,11 @@ theorem partitionEntropyRate_le_of_generator [IsProbabilityMeasure μ]
       ⟨iSup_comap_iterate_le_iSup_comap_iteratedPartitionLabel T ξ _ ht.1, ht.2⟩)
     (partitionEntropyRate_iteratedPartitionLabel_le hT hξ) hη
 
-/-- **The Kolmogorov–Sinai theorem.** Let `T` preserve a probability measure `μ`, and let `ξ` be a
-measurable countable label of finite entropy that is a one-sided generator: the σ-algebras of the
-labels `ξ ∘ T^[k]`, `k : ℕ`, generate the σ-algebra of `X` modulo `μ`-null sets. Then the
-Kolmogorov–Sinai entropy is the entropy rate of `ξ` (Sarig 2023, Theorem 4.4). -/
+/-- *The Kolmogorov–Sinai theorem.* Let {lean}`T` preserve a probability measure {lean}`μ`, and let
+{lean}`ξ` be a measurable countable label of finite entropy that is a one-sided generator: the
+σ-algebras of the labels $`\xi \circ T^k`, $`k : \mathbb{N}`, generate the σ-algebra of {lean}`X`
+modulo {lean}`μ`-null sets. Then the Kolmogorov–Sinai entropy is the entropy rate of {lean}`ξ`
+(Sarig 2023, Theorem 4.4). -/
 theorem measureEntropy_eq_partitionEntropyRate_of_generator [IsProbabilityMeasure μ]
     (hT : MeasurePreserving T μ μ) [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
     {ξ : X → ι} (hξ : Measurable ξ) (hH : countablePartitionEntropy μ ξ ≠ ∞)

@@ -9,14 +9,16 @@ public import Mathlib.Dynamics.Flow
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso true
+
 /-!
 # Global time slices of real flows
 
-A continuous function `c` satisfying `c (φ t x) = t + c x` is a global time coordinate.
+A continuous function $`c` satisfying $`c(\varphi(t, x)) = t + c(x)` is a global time coordinate.
 Its zero fibre meets every orbit exactly once. The flow identifies the phase space with
-`ℝ × {x | c x = 0}`, and its action map `(t, x) ↦ (φ t x, x)` is proper on a Hausdorff
-phase space. In particular this applies to connecting gradient trajectories after choosing
-an intermediate level of the potential.
+$`\mathbb{R} \times \{x \mid c(x) = 0\}`, and its action map $`(t, x) \mapsto (\varphi t x, x)` is
+proper on a Hausdorff phase space. In particular this applies to connecting gradient trajectories
+after choosing an intermediate level of the potential.
 -/
 
 public section

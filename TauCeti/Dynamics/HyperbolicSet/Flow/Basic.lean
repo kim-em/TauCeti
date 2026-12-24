@@ -8,63 +8,71 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import TauCeti.Dynamics.Flow.Generator
 public import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic sets of flows and Anosov flows
 
-Let `g` be a real flow on a manifold `M` whose tangent spaces carry the norms of a continuous
-Riemannian metric, registered through `Bundle.RiemannianBundle` and
-`Bundle.IsContinuousRiemannianBundle`, and let `X = Flow.generator I g` be its
-generator, the velocity of `t ↦ g^t x` at `t = 0`. A *hyperbolic splitting* of `g` over a set `Λ`
-(`TauCeti.FlowHyperbolicSplitting`) consists of constants `C > 0`, `κ > 0` and, at every `x ∈ Λ`,
-subspaces `E^s_x`, `E^u_x` of `T_xM` with `T_xM = E^s_x ⊕ ℝX(x) ⊕ E^u_x`, carried by every
-`Dg^t_x` onto `E^s_(g^t x)` and `E^u_(g^t x)`, such that `|Dg^t v| ≤ Ce^(−κt)|v|` on `E^s_x` and
-`|Dg^(−t) v| ≤ Ce^(−κt)|v|` on `E^u_x` for all `t ≥ 0`; off `Λ` the subspaces are zero. The
-splitting is not required to be continuous in `x`.
+Let $`g` be a real flow on a manifold $`M` whose tangent spaces carry the norms of a continuous
+Riemannian metric, registered through {name}`Bundle.RiemannianBundle` and
+{name (scope := "Mathlib.Topology.VectorBundle.Riemannian")}`Bundle.IsContinuousRiemannianBundle`,
+and let $`X`, given by {name}`Flow.generator` applied to $`I` and $`g` be its generator, the
+velocity of $`t \mapsto g^t x` at $`t = 0`. A _hyperbolic splitting_ of $`g` over a set $`\Lambda`
+({forward}`TauCeti.FlowHyperbolicSplitting`) consists of constants $`C > 0`, $`\kappa > 0` and, at
+every $`x \in \Lambda`, subspaces $`E^s_x`, $`E^u_x` of $`T_xM` with
+$`T_xM = E^s_x \oplus \mathbb{R}X(x) \oplus E^u_x`, carried by every $`Dg^t_x` onto $`E^s_{g^t x}`
+and $`E^u_{g^t x}`, such that $`|Dg^t v| \le Ce^{-\kappa t}|v|` on $`E^s_x` and
+$`|Dg^{-t} v| \le Ce^{-\kappa t}|v|` on $`E^u_x` for all $`t \ge 0`; off $`\Lambda` the subspaces
+are zero. The splitting is not required to be continuous in $`x`.
 
-For a flow `g` that is jointly `C¹` in time and space, a compact invariant set `Λ` on which the
-generator has no zero is a *hyperbolic set* (`TauCeti.IsFlowHyperbolicSet`) when `g` has a
-hyperbolic splitting over it. A flow is *Anosov* (`TauCeti.IsAnosovFlow`) when the whole
-manifold is a hyperbolic set.
+For a flow $`g` that is jointly $`C^1` in time and space, a compact invariant set $`\Lambda` on
+which the generator has no zero is a _hyperbolic set_ ({forward}`TauCeti.IsFlowHyperbolicSet`) when
+$`g` has a hyperbolic splitting over it. A flow is _Anosov_ ({forward}`TauCeti.IsAnosovFlow`) when
+the whole manifold is a hyperbolic set.
 
-The direct sum `T_xM = E^s_x ⊕ ℝX(x) ⊕ E^u_x` is stated as `E^s_x ∩ ℝX(x) = 0` together with
-`E^s_x ⊕ ℝX(x)` and `E^u_x` being complementary.
+The direct sum $`T_xM = E^s_x \oplus \mathbb{R}X(x) \oplus E^u_x` is stated as
+$`E^s_x \cap \mathbb{R}X(x) = 0` together with $`E^s_x \oplus \mathbb{R}X(x)` and $`E^u_x` being
+complementary.
 
 ## Main definitions
 
-* `TauCeti.FlowHyperbolicSplitting I g Λ`: a hyperbolic splitting of `g` over `Λ`, with its
-  constants.
-* `TauCeti.IsFlowHyperbolicSet I g Λ`: `Λ` is a compact invariant hyperbolic set of a `C¹` flow `g`.
-  The generator is nonvanishing on `Λ`.
-* `TauCeti.IsAnosovFlow I g`: `g` is `C¹`, `M` is compact, and `M` is a hyperbolic set of `g`.
+* {forward}`TauCeti.FlowHyperbolicSplitting` of $`I`, $`g` and $`\Lambda`: a hyperbolic splitting of
+  $`g` over $`\Lambda`, with its constants.
+* {forward}`TauCeti.IsFlowHyperbolicSet` of $`I`, $`g` and $`\Lambda`: $`\Lambda` is a compact
+  invariant hyperbolic set of a $`C^1` flow $`g`. The generator is nonvanishing on $`\Lambda`.
+* {forward}`TauCeti.IsAnosovFlow` of $`I` and $`g`: $`g` is $`C^1`, $`M` is compact, and $`M` is a
+  hyperbolic set of $`g`.
 
 ## Main results
 
-* `TauCeti.FlowHyperbolicSplitting.ext`: a hyperbolic splitting is determined by its constants and
-  its subspaces at the points of `Λ`.
-* `TauCeti.IsFlowHyperbolicSet.subset`: a closed invariant subset of a hyperbolic set is
+* {forward}`TauCeti.FlowHyperbolicSplitting.ext`: a hyperbolic splitting is determined by its
+  constants and its subspaces at the points of $`\Lambda`.
+* {forward}`TauCeti.IsFlowHyperbolicSet.subset`: a closed invariant subset of a hyperbolic set is
   hyperbolic.
-* `TauCeti.isFlowHyperbolicSet_empty`: the empty set is a hyperbolic set of every jointly `C¹` flow.
-* `TauCeti.IsFlowHyperbolicSet.exists_pos_le_norm_generator_le`: for a `C¹` flow, the length
-  `|X|` of the generator is bounded below by a positive constant and bounded above on a hyperbolic
-  set.
-* `TauCeti.FlowHyperbolicSplitting.span_generator_eq_top_of_le_norm_mfderiv`: for a hyperbolic
-  splitting over `Λ`, at a point `x ∈ Λ` where every `Dg^t_x` is norm-nondecreasing, the generator
-  spans `T_xM`.
-* `TauCeti.IsFlowHyperbolicSet.notMem_of_le_norm_mfderiv`: on a manifold with model
-  dimension different from one, a hyperbolic set contains no point at which every `Dg^t_x`
+* {forward}`TauCeti.isFlowHyperbolicSet_empty`: the empty set is a hyperbolic set of every jointly
+  $`C^1` flow.
+* {forward}`TauCeti.IsFlowHyperbolicSet.exists_pos_le_norm_generator_le`: for a $`C^1` flow, the
+  length $`|X|` of the generator is bounded below by a positive constant and bounded above on a
+  hyperbolic set.
+* {forward}`TauCeti.FlowHyperbolicSplitting.span_generator_eq_top_of_le_norm_mfderiv`: for a
+  hyperbolic splitting over $`\Lambda`, at a point $`x \in \Lambda` where every $`Dg^t_x` is
+  norm-nondecreasing, the generator spans $`T_xM`.
+* {forward}`TauCeti.IsFlowHyperbolicSet.notMem_of_le_norm_mfderiv`: on a manifold with model
+  dimension different from one, a hyperbolic set contains no point at which every $`Dg^t_x`
   is norm-nondecreasing.
-* `TauCeti.not_isAnosovFlow_of_le_norm_mfderiv`: on a manifold with model dimension
+* {forward}`TauCeti.not_isAnosovFlow_of_le_norm_mfderiv`: on a manifold with model dimension
   different from one, a flow whose derivative is norm-nondecreasing at some point is not Anosov.
   This includes the flow of a constant vector field on a flat torus of dimension at least two.
 
-The invariance `Dg^t X(x) = X(g^t x)` of the generator is `Flow.mfderiv_time_generator`.
+The invariance $`Dg^t X(x) = X(g^t x)` of the generator is {name}`Flow.mfderiv_time_generator`.
 
 ## References
 
-* R. Bowen, D. Ruelle, *The ergodic theory of Axiom A flows*, Invent. Math. 29 (1975), 181–202,
+* R. Bowen, D. Ruelle, _The ergodic theory of Axiom A flows_, Invent. Math. 29 (1975), 181–202,
   §1.
-* T. Fisher, B. Hasselblatt, *Hyperbolic Flows*, Zurich Lectures in Advanced Mathematics, EMS
+* T. Fisher, B. Hasselblatt, _Hyperbolic Flows_, Zurich Lectures in Advanced Mathematics, EMS
   (2019), Ch. 5 (hyperbolic sets of flows) and Ch. 8 (Anosov flows).
 -/
 
@@ -82,21 +90,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- A hyperbolic splitting of a real flow `g` over a set `Λ`: constants `C > 0`, `κ > 0` and, at
-every `x ∈ Λ`, subspaces `E^s_x`, `E^u_x` of `T_xM` with `T_xM = E^s_x ⊕ ℝX(x) ⊕ E^u_x` for the
-generator `X`, carried by every `Dg^t_x` onto `E^s_(g^t x)` and `E^u_(g^t x)`, such that
-`|Dg^t v| ≤ Ce^(−κt)|v|` for `v ∈ E^s_x` and `|Dg^(−t) v| ≤ Ce^(−κt)|v|` for `v ∈ E^u_x`, for all
-`t ≥ 0`. Off `Λ` both subspaces are zero. The norms are those of the continuous Riemannian metric
-on the tangent bundle. -/
+/-- A hyperbolic splitting of a real flow {lean}`g` over a set {lean}`Λ`: constants $`C > 0`,
+$`\kappa > 0` and, at every $`x \in \Lambda`, subspaces $`E^s_x`, $`E^u_x` of $`T_xM` with
+$`T_xM = E^s_x \oplus \mathbb{R}X(x) \oplus E^u_x` for the generator $`X`, carried by every
+$`Dg^t_x` onto $`E^s_{g^t x}` and $`E^u_{g^t x}`, such that $`|Dg^t v| \le Ce^{-\kappa t}|v|` for
+$`v \in E^s_x` and $`|Dg^{-t} v| \le Ce^{-\kappa t}|v|` for $`v \in E^u_x`, for all $`t \ge 0`. Off
+{lean}`Λ` both subspaces are zero. The norms are those of the continuous Riemannian metric on the
+tangent bundle. -/
 structure FlowHyperbolicSplitting [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] (g : Flow ℝ M) (Λ : Set M) where
-  /-- The multiplicative constant `C` of the hyperbolicity estimates. -/
+  /-- The multiplicative constant {forward (full := TauCeti.FlowHyperbolicSplitting.C)}`C` of the
+  hyperbolicity estimates. -/
   C : ℝ
-  /-- The exponential rate `κ` of the hyperbolicity estimates. -/
+  /-- The exponential rate $`\kappa` of the hyperbolicity estimates. -/
   rate : ℝ
-  /-- The stable subspace `E^s_x` of `T_xM`. -/
+  /-- The stable subspace $`E^s_x` of $`T_xM`. -/
   stable : ∀ x : M, Submodule ℝ (TangentSpace I x)
-  /-- The unstable subspace `E^u_x` of `T_xM`. -/
+  /-- The unstable subspace $`E^u_x` of $`T_xM`. -/
   unstable : ∀ x : M, Submodule ℝ (TangentSpace I x)
   C_pos : 0 < C
   rate_pos : 0 < rate
@@ -115,10 +125,10 @@ structure FlowHyperbolicSplitting [IsManifold I 1 M]
   norm_unstable_le : ∀ x ∈ Λ, ∀ t : ℝ, 0 ≤ t → ∀ v ∈ unstable x,
     ‖mfderiv I I (g (-t)) x v‖ ≤ C * Real.exp (-(rate * t)) * ‖v‖
 
-/-- A compact invariant set `Λ` is a hyperbolic set of a real flow `g`, for the norms of the
-continuous Riemannian metric on the tangent bundle, when `g` is jointly `C¹`, its generator has
-no zero on `Λ`, and `g` has a hyperbolic splitting over `Λ` [Bowen–Ruelle 1975, §1],
-[Fisher–Hasselblatt 2019, Ch. 5]. -/
+/-- A compact invariant set {lean}`Λ` is a hyperbolic set of a real flow {lean}`g`, for the norms of
+the continuous Riemannian metric on the tangent bundle, when {lean}`g` is jointly $`C^1`, its
+generator has no zero on {lean}`Λ`, and {lean}`g` has a hyperbolic splitting over {lean}`Λ`
+\[Bowen–Ruelle 1975, §1\], \[Fisher–Hasselblatt 2019, Ch. 5\]. -/
 def IsFlowHyperbolicSet [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] (g : Flow ℝ M) (Λ : Set M) :
     Prop :=
@@ -126,8 +136,9 @@ def IsFlowHyperbolicSet [IsManifold I 1 M]
     IsCompact Λ ∧ IsInvariant g Λ ∧ (∀ x ∈ Λ, g.generator I x ≠ 0) ∧
     Nonempty (FlowHyperbolicSplitting I g Λ)
 
-/-- A real flow `g` is Anosov when `(t, x) ↦ g^t x` is `C¹` on `ℝ × M`, `M` is compact, and `M`
-is itself a hyperbolic set of `g` [Fisher–Hasselblatt 2019, Ch. 8]. -/
+/-- A real flow {lean}`g` is Anosov when $`(t, x) \mapsto g^t x` is $`C^1` on
+$`\mathbb{R} \times M`, {lean}`M` is compact, and {lean}`M` is itself a hyperbolic set of {lean}`g`
+\[Fisher–Hasselblatt 2019, Ch. 8\]. -/
 def IsAnosovFlow [IsManifold I 1 M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] (g : Flow ℝ M) : Prop :=
   CompactSpace M ∧ IsFlowHyperbolicSet I g univ
@@ -139,7 +150,7 @@ namespace FlowHyperbolicSplitting
 variable {g : Flow ℝ M} {Λ Λ' : Set M}
 
 /-- A hyperbolic splitting is determined by its constants and its subspaces at the points
-of `Λ`. -/
+of {lean}`Λ`. -/
 @[ext]
 theorem ext {S T : FlowHyperbolicSplitting I g Λ} (hC : S.C = T.C) (hrate : S.rate = T.rate)
     (hs : ∀ x ∈ Λ, S.stable x = T.stable x) (hu : ∀ x ∈ Λ, S.unstable x = T.unstable x) :
@@ -156,8 +167,8 @@ theorem ext {S T : FlowHyperbolicSplitting I g Λ} (hC : S.C = T.C) (hrate : S.r
   simp_all
 
 open Classical in
-/-- The restriction of a hyperbolic splitting over `Λ` to an invariant subset `Λ'`, with the same
-constants and the same subspaces at the points of `Λ'`. -/
+/-- The restriction of a hyperbolic splitting over {lean}`Λ` to an invariant subset {lean}`Λ'`, with
+the same constants and the same subspaces at the points of {lean}`Λ'`. -/
 @[expose, simps]
 def restrict (S : FlowHyperbolicSplitting I g Λ) (h : Λ' ⊆ Λ) (hinv : IsInvariant g Λ') :
     FlowHyperbolicSplitting I g Λ' where
@@ -180,7 +191,8 @@ def restrict (S : FlowHyperbolicSplitting I g Λ) (h : Λ' ⊆ Λ) (hinv : IsInv
   norm_unstable_le x hx := by simpa only [hx, ↓reduceIte] using S.norm_unstable_le x (h hx)
 
 variable (I g) in
-/-- The trivial hyperbolic splitting over the empty set, with zero subspaces and `C = κ = 1`. -/
+/-- The trivial hyperbolic splitting over the empty set, with zero subspaces and $`C = \kappa = 1`.
+-/
 @[expose, simps] def empty : FlowHyperbolicSplitting I g ∅ where
   C := 1
   rate := 1
@@ -197,21 +209,21 @@ variable (I g) in
   norm_stable_le _ hx := hx.elim
   norm_unstable_le _ hx := hx.elim
 
-/-- The hyperbolicity bound `Ce^(−κt)K` tends to zero as `t → ∞`. -/
+/-- The hyperbolicity bound $`Ce^{-\kappa t}K` tends to zero as $`t \to \infty`. -/
 theorem tendsto_C_mul_exp_mul (S : FlowHyperbolicSplitting I g Λ) (K : ℝ) :
     Filter.Tendsto (fun t : ℝ ↦ S.C * Real.exp (-(S.rate * t)) * K) Filter.atTop (nhds 0) := by
   have h := ((Real.tendsto_exp_atBot.comp (Filter.tendsto_neg_atTop_atBot.comp
     (Filter.tendsto_id.const_mul_atTop S.rate_pos))).const_mul S.C).mul_const K
   simpa only [mul_zero, zero_mul, Function.comp_apply, id_eq] using h
 
-/-- For `t ≥ 0`, the hyperbolicity factor `Ce^(−κt)` is at most `C`. -/
+/-- For $`t \ge 0`, the hyperbolicity factor $`Ce^{-\kappa t}` is at most {name}`C`. -/
 theorem C_mul_exp_le (S : FlowHyperbolicSplitting I g Λ) {t : ℝ} (ht : 0 ≤ t) :
     S.C * Real.exp (-(S.rate * t)) ≤ S.C :=
   mul_le_of_le_one_right S.C_pos.le
     (Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg S.rate_pos.le ht)))
 
-/-- A vector `v` with `|v| ≤ Ce^(−κt)|v|` for every `t ≥ 0`, for the constants of a hyperbolic
-splitting, is zero. -/
+/-- A vector {lean}`v` with $`|v| \le Ce^{-\kappa t}|v|` for every $`t \ge 0`, for the constants of
+a hyperbolic splitting, is zero. -/
 private theorem eq_zero_of_norm_le (S : FlowHyperbolicSplitting I g Λ) {V : Type*}
     [NormedAddCommGroup V] {v : V}
     (h : ∀ t : ℝ, 0 ≤ t → ‖v‖ ≤ S.C * Real.exp (-(S.rate * t)) * ‖v‖) : v = 0 := by
@@ -224,8 +236,8 @@ private theorem eq_zero_of_norm_le (S : FlowHyperbolicSplitting I g Λ) {V : Typ
   have := h t ht
   nlinarith [norm_pos_iff.2 hv]
 
-/-- For a hyperbolic splitting over `Λ`, at a point `x ∈ Λ` where every `Dg^t_x` is
-norm-nondecreasing, the generator spans `T_xM`. -/
+/-- For a hyperbolic splitting over {lean}`Λ`, at a point $`x \in \Lambda` where every $`Dg^t_x` is
+norm-nondecreasing, the generator spans $`T_xM`. -/
 theorem span_generator_eq_top_of_le_norm_mfderiv (S : FlowHyperbolicSplitting I g Λ) {x : M}
     (hx : x ∈ Λ) (h : ∀ (t : ℝ) (v : TangentSpace I x), ‖v‖ ≤ ‖mfderiv I I (g t) x v‖) :
     Submodule.span ℝ {g.generator I x} = ⊤ := by
@@ -241,8 +253,9 @@ end FlowHyperbolicSplitting
 
 variable {g : Flow ℝ M} {Λ Λ' : Set M}
 
-/-- `Λ` is a hyperbolic set of a jointly `C¹` flow `g` exactly when it is compact and invariant,
-the generator has no zero on `Λ`, and `g` has a hyperbolic splitting over `Λ`. -/
+/-- {lean}`Λ` is a hyperbolic set of a jointly $`C^1` flow {lean}`g` exactly when it is compact and
+invariant, the generator has no zero on {lean}`Λ`, and {lean}`g` has a hyperbolic splitting over
+{lean}`Λ`. -/
 theorem isFlowHyperbolicSet_iff :
     IsFlowHyperbolicSet I g Λ ↔ ContMDiff (𝓘(ℝ).prod I) I 1 (uncurry g.toFun) ∧
       IsCompact Λ ∧ IsInvariant g Λ ∧
@@ -250,7 +263,7 @@ theorem isFlowHyperbolicSet_iff :
   Iff.rfl
 
 /-- A hyperbolic splitting over a compact invariant set on which the generator has no zero makes
-it a hyperbolic set of a jointly `C¹` flow. -/
+it a hyperbolic set of a jointly $`C^1` flow. -/
 theorem FlowHyperbolicSplitting.isFlowHyperbolicSet (S : FlowHyperbolicSplitting I g Λ)
     (hg : ContMDiff (𝓘(ℝ).prod I) I 1 (uncurry g.toFun)) (hc : IsCompact Λ)
     (hinv : IsInvariant g Λ) (hX : ∀ x ∈ Λ, g.generator I x ≠ 0) :
@@ -284,13 +297,13 @@ theorem IsFlowHyperbolicSet.subset (h : IsFlowHyperbolicSet I g Λ) (hcl : IsClo
     ⟨h.nonempty_flowHyperbolicSplitting.some.restrict hsub hinv⟩⟩
 
 variable (I g) in
-/-- The empty set is a hyperbolic set of every jointly `C¹` real flow. -/
+/-- The empty set is a hyperbolic set of every jointly $`C^1` real flow. -/
 theorem isFlowHyperbolicSet_empty (hg : ContMDiff (𝓘(ℝ).prod I) I 1 (uncurry g.toFun)) :
     IsFlowHyperbolicSet I g ∅ :=
   ⟨hg, isCompact_empty, fun _ ↦ mapsTo_empty _ _, fun _ hx ↦ hx.elim,
     ⟨FlowHyperbolicSplitting.empty I g⟩⟩
 
-/-- On a hyperbolic set of a `C¹` flow, the length of the generator is bounded below by a positive
+/-- On a hyperbolic set of a $`C^1` flow, the length of the generator is bounded below by a positive
 constant and bounded above. -/
 theorem IsFlowHyperbolicSet.exists_pos_le_norm_generator_le
     (h : IsFlowHyperbolicSet I g Λ) :
@@ -304,7 +317,7 @@ theorem IsFlowHyperbolicSet.exists_pos_le_norm_generator_le
   exact ⟨‖g.generator I x₀‖, ‖g.generator I x₁‖, norm_pos_iff.2 (h.generator_ne_zero hx₀),
     fun x hx ↦ ⟨hmin hx, hmax hx⟩⟩
 
-/-- A flow is Anosov exactly when `M` is compact and is a hyperbolic set of the flow. -/
+/-- A flow is Anosov exactly when {lean}`M` is compact and is a hyperbolic set of the flow. -/
 theorem isAnosovFlow_iff :
     IsAnosovFlow I g ↔ CompactSpace M ∧ IsFlowHyperbolicSet I g univ :=
   Iff.rfl
@@ -327,7 +340,7 @@ theorem IsAnosovFlow.exists_pos_le_norm_generator_le (h : IsAnosovFlow I g) :
   exact ⟨a, b, ha, fun x ↦ hab x (mem_univ x)⟩
 
 /-- When the model space does not have dimension one, a hyperbolic set of a flow contains no
-point `x` at which `Dg^t_x` is norm-nondecreasing for every `t`. -/
+point {lean}`x` at which $`Dg^t_x` is norm-nondecreasing for every $`t`. -/
 theorem IsFlowHyperbolicSet.notMem_of_le_norm_mfderiv (h : IsFlowHyperbolicSet I g Λ)
     (hE : Module.finrank ℝ E ≠ 1) {x : M}
     (hx : ∀ (t : ℝ) (v : TangentSpace I x), ‖v‖ ≤ ‖mfderiv I I (g t) x v‖) : x ∉ Λ := by
@@ -338,8 +351,8 @@ theorem IsFlowHyperbolicSet.notMem_of_le_norm_mfderiv (h : IsFlowHyperbolicSet I
   rw [htop, finrank_top] at h1
   exact hE h1
 
-/-- On a manifold with model dimension different from one, a flow whose derivative `Dg^t_x`
-is norm-nondecreasing for every `t` at some point `x` is not Anosov. -/
+/-- On a manifold with model dimension different from one, a flow whose derivative $`Dg^t_x`
+is norm-nondecreasing for every $`t` at some point {lean}`x` is not Anosov. -/
 theorem not_isAnosovFlow_of_le_norm_mfderiv (hE : Module.finrank ℝ E ≠ 1) {x : M}
     (hx : ∀ (t : ℝ) (v : TangentSpace I x), ‖v‖ ≤ ‖mfderiv I I (g t) x v‖) :
     ¬IsAnosovFlow I g := fun h ↦

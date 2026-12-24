@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.Ergodic.ReturnTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced maps
 
-For a map `T : X → X` and a set `A ⊆ X`, the first-return (induced) map
-`TauCeti.inducedMap T A x = T^[positiveReturnTime T A x] x` sends a point to its first return to
-`A`; where the return time is infinite it fixes the point (`ℕ∞.toNat ⊤ = 0`).
+For a map $`T : X \to X` and a set $`A \subseteq X`, the first-return (induced) map
+{forward_lean (ns := TauCeti)}`inducedMap T A x = T^[(positiveReturnTime T A x).toNat] x` sends a
+point to its first return to $`A`; where the return time is infinite it fixes the point
+({lean}`(⊤ : ℕ∞).toNat = 0`).
 
-For a measure-preserving map of a finite measure space and a measurable set `A`, the induced map
-preserves the restriction `μ.restrict A` (`TauCeti.measurePreserving_inducedMap`), and so the
-normalized restriction `(μ A)⁻¹ • μ.restrict A`
-(`TauCeti.measurePreserving_inducedMap_smul`). No invertibility is needed: the return time is
-finite almost everywhere on `A` by Poincaré recurrence
-(`MeasureTheory.Conservative.ae_mem_imp_positiveReturnTime_ne_top`). For measurable `B ⊆ A`,
-splitting `μ B = μ (T⁻¹ B)` according to whether `x ∈ A` gives
+For a measure-preserving map of a finite measure space and a measurable set $`A`, the induced map
+preserves the restriction $`\mu|_A` ({forward}`TauCeti.measurePreserving_inducedMap`), and so
+the normalized restriction $`(\mu(A))^{-1} \cdot \mu|_A`
+({forward}`TauCeti.measurePreserving_inducedMap_smul`). No invertibility is needed: the return time
+is finite almost everywhere on $`A` by Poincaré recurrence
+({name}`MeasureTheory.Conservative.ae_mem_imp_positiveReturnTime_ne_top`). For measurable
+$`B \subseteq A`, splitting $`\mu(B) = \mu(T^{-1}(B))` according to whether $`x \in A` gives
 
-`μ B = ∑_{1 ≤ k ≤ n} μ (A ∩ {τ = k} ∩ T^[k]⁻¹ B) + μ D_n`,
+$`\mu(B) = \sum_{1 \le k \le n} \mu(A \cap \{\tau = k\} \cap (T^{k})^{-1}(B)) + \mu(D_n)`,
 
-where `D_n` is the set of points avoiding `A` before time `n` and lying in `B` at time `n`, that
-is, first entering `A` at time `n`, inside `B`. These sets are disjoint, so `μ D_n → 0`.
+where $`D_n` is the set of points avoiding $`A` before time $`n` and lying in $`B` at time $`n`,
+that is, first entering $`A` at time $`n`, inside $`B`. These sets are disjoint, so
+$`\mu D_n \to 0`.
 
 ## Main definitions
 
-* `TauCeti.inducedMap T A`: the first-return map of `T` to `A`.
+* {forward_lean}`TauCeti.inducedMap T A`: the first-return map of $`T` to $`A`.
 
 ## Main results
 
-* `TauCeti.inducedMap_mem`: points with finite return time return to `A`.
-* `TauCeti.exists_iterate_inducedMap_eq`: visits to `A` are iterates of the induced map.
-* `TauCeti.measurable_inducedMap`.
-* `TauCeti.measure_inter_inducedMap_preimage`: `μ (A ∩ inducedMap T A ⁻¹' B) = μ B` for
-  measurable `B ⊆ A`.
-* `TauCeti.measurePreserving_inducedMap`, `TauCeti.measurePreserving_inducedMap_smul`.
+* {forward}`TauCeti.inducedMap_mem`: points with finite return time return to $`A`.
+* {forward}`TauCeti.exists_iterate_inducedMap_eq`: visits to $`A` are iterates of the induced map.
+* {forward}`TauCeti.measurable_inducedMap`.
+* {forward}`TauCeti.measure_inter_inducedMap_preimage`:
+  $`\mu(A \cap \operatorname{inducedMap}(T, A)^{-1}(B)) = \mu(B)` for measurable $`B \subseteq A`.
+* {forward}`TauCeti.measurePreserving_inducedMap`,
+  {forward}`TauCeti.measurePreserving_inducedMap_smul`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), Theorem 1.7,
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), Theorem 1.7,
   p. 28.
 -/
 
@@ -55,8 +61,9 @@ namespace TauCeti
 
 variable {X : Type*}
 
-/-- The first-return (induced) map of `T` to `A`: `x ↦ T^[positiveReturnTime T A x] x`, and `x`
-itself where the return time is infinite. -/
+/-- The first-return (induced) map of {lean}`T` to {lean}`A`:
+$`x \mapsto T^{\operatorname{positiveReturnTime}(T, A, x)}(x)`, and {lean}`x` itself where the
+return time is infinite. -/
 noncomputable def inducedMap (T : X → X) (A : Set X) (x : X) : X :=
   T^[(positiveReturnTime T A x).toNat] x
 
@@ -64,7 +71,7 @@ theorem inducedMap_def (T : X → X) (A : Set X) (x : X) :
     inducedMap T A x = T^[(positiveReturnTime T A x).toNat] x :=
   (rfl)
 
-/-- Where the return time is a natural number `n`, the induced map is `T^[n]`. -/
+/-- Where the return time is a natural number {lean}`n`, the induced map is $`T^n`. -/
 theorem inducedMap_eq_iterate_of_positiveReturnTime_eq {T : X → X} {A : Set X} {x : X} {n : ℕ}
     (h : positiveReturnTime T A x = n) : inducedMap T A x = T^[n] x := by
   rw [inducedMap_def, h, ENat.toNat_natCast]
@@ -75,13 +82,13 @@ theorem inducedMap_eq_self_of_positiveReturnTime_eq_top {T : X → X} {A : Set X
     (h : positiveReturnTime T A x = ⊤) : inducedMap T A x = x := by
   simp [inducedMap_def, h]
 
-/-- A point with finite return time is sent into `A`. -/
+/-- A point with finite return time is sent into {lean}`A`. -/
 theorem inducedMap_mem {T : X → X} {A : Set X} {x : X} (h : positiveReturnTime T A x ≠ ⊤) :
     inducedMap T A x ∈ A :=
   iterate_toNat_positiveReturnTime_mem h
 
-/-- **Visits to `A` are induced iterates.** If the orbit of `x` is in `A` at time `n`, then
-`T^[n] x` is an iterate of `x` under the induced map. -/
+/-- *Visits to {lean}`A` are induced iterates.* If the orbit of {lean}`x` is in {lean}`A` at time
+{lean}`n`, then $`T^n x` is an iterate of {lean}`x` under the induced map. -/
 theorem exists_iterate_inducedMap_eq {T : X → X} {A : Set X} {n : ℕ} {x : X}
     (hx : T^[n] x ∈ A) : ∃ k, (inducedMap T A)^[k] x = T^[n] x := by
   induction n using Nat.strong_induction_on generalizing x with
@@ -101,7 +108,7 @@ theorem exists_iterate_inducedMap_eq {T : X → X} {A : Set X} {n : ℕ} {x : X}
     obtain ⟨k, hk⟩ := ih (n - m) (by omega) (hT ▸ hx)
     exact ⟨k + 1, by rw [Function.iterate_succ_apply, hk, hT]⟩
 
-/-- **Check.** The induced map of the identity is the identity. -/
+/-- *Check.* The induced map of the identity is the identity. -/
 @[simp]
 theorem inducedMap_id (A : Set X) : inducedMap id A = id :=
   funext fun x ↦ by simp [inducedMap_def]
@@ -122,13 +129,13 @@ section Core
 
 variable {T : X → X} {A B : Set X}
 
-/-- The points avoiding `A` before time `n` and lying in `B` at time `n`: `T^[i] x ∉ A` for
-`i < n` and `T^[n] x ∈ B`. When `B ⊆ A`, these are the points first entering `A` at time `n`,
-inside `B`. -/
+/-- The points avoiding {lean}`A` before time {lean}`n` and lying in {lean}`B` at time {lean}`n`:
+$`T^i x \notin A` for $`i < n` and $`T^n x \in B`. When $`B \subseteq A`, these are the points first
+entering {lean}`A` at time {lean}`n`, inside {lean}`B`. -/
 def firstEntrySet (T : X → X) (A B : Set X) (n : ℕ) : Set X :=
   {x | (∀ i < n, T^[i] x ∉ A) ∧ T^[n] x ∈ B}
 
-/-- The points of `A` returning first at time `n + 1`, into `B`. -/
+/-- The points of {lean}`A` returning first at time $`n + 1`, into {lean}`B`. -/
 def returnSet (T : X → X) (A B : Set X) (n : ℕ) : Set X :=
   A ∩ {x | positiveReturnTime T A x = (n + 1 : ℕ)} ∩ T^[n + 1] ⁻¹' B
 
@@ -170,7 +177,8 @@ theorem measurableSet_returnSet (hT : Measurable T) (hA : MeasurableSet A)
     (hT.iterate _ hB)
 
 omit [MeasurableSpace X] in
-/-- Splitting `T⁻¹ (firstEntrySet n)` according to `A`: the part in `A` is `returnSet n`. -/
+/-- Splitting $`T^{-1}(\operatorname{firstEntrySet}(n))` according to {lean}`A`: the part in
+{lean}`A` is {forward_lean}`returnSet n`. -/
 theorem preimage_firstEntrySet_inter (hBA : B ⊆ A) (n : ℕ) :
     T ⁻¹' firstEntrySet T A B n ∩ A = returnSet T A B n := by
   ext x
@@ -186,8 +194,8 @@ theorem preimage_firstEntrySet_inter (hBA : B ⊆ A) (n : ℕ) :
     exact ⟨⟨fun i hi ↦ h (i + 1) (by omega) (by omega), hB⟩, hx⟩
 
 omit [MeasurableSpace X] in
-/-- Splitting `T⁻¹ (firstEntrySet n)` according to `A`: the part outside `A` is
-`firstEntrySet (n + 1)`. -/
+/-- Splitting $`T^{-1}(\operatorname{firstEntrySet}(n))` according to {lean}`A`: the part outside
+{lean}`A` is $`\operatorname{firstEntrySet}(n + 1)`. -/
 theorem preimage_firstEntrySet_sdiff (n : ℕ) :
     T ⁻¹' firstEntrySet T A B n \ A = firstEntrySet T A B (n + 1) := by
   ext x
@@ -202,7 +210,7 @@ theorem preimage_firstEntrySet_sdiff (n : ℕ) :
     exact ⟨⟨fun i hi ↦ h (i + 1) (by omega), hB⟩, h 0 (by omega)⟩
 
 omit [MeasurableSpace X] in
-/-- The first-entry sets into `B ⊆ A` at different times are disjoint. -/
+/-- The first-entry sets into $`B \subseteq A` at different times are disjoint. -/
 theorem pairwise_disjoint_firstEntrySet (hBA : B ⊆ A) :
     Pairwise (Function.onFun Disjoint (firstEntrySet T A B)) := by
   intro m n hmn
@@ -220,8 +228,9 @@ theorem pairwise_disjoint_returnSet : Pairwise (Function.onFun Disjoint (returnS
   have := ENat.natCast_inj.1 (hm.1.2.symm.trans hn.1.2)
   omega
 
-/-- Telescoping `μ B = μ (T⁻¹ B)` along the splitting by `A`:
-`μ B = ∑_{k < n} μ (T⁻¹ (firstEntrySet k) ∩ A) + μ (firstEntrySet n)`. -/
+/-- Telescoping $`\mu(B) = \mu(T^{-1}(B))` along the splitting by {lean}`A`:
+$`\mu(B) = \sum_{k < n} \mu(T^{-1}(\operatorname{firstEntrySet}(k)) \cap A) + \mu(\operatorname{firstEntrySet}(n))`.
+-/
 theorem measure_eq_sum_preimage_firstEntrySet_inter_add (hT : MeasurePreserving T μ μ)
     (hA : MeasurableSet A) (hB : MeasurableSet B) (n : ℕ) :
     μ B = ∑ k ∈ Finset.range n, μ (T ⁻¹' firstEntrySet T A B k ∩ A) +
@@ -237,14 +246,16 @@ theorem measure_eq_sum_preimage_firstEntrySet_inter_add (hT : MeasurePreserving 
       (measurableSet_firstEntrySet hT.measurable hA hB n).nullMeasurableSet,
       ← measure_inter_add_sdiff _ hA, preimage_firstEntrySet_sdiff]
 
-/-- `μ B = ∑_{k < n} μ (returnSet k) + μ (firstEntrySet n)`. -/
+/-- $`\mu(B) = \sum_{k < n} \mu(\operatorname{returnSet}(k))
++ \mu(\operatorname{firstEntrySet}(n))`.
+-/
 theorem measure_eq_sum_returnSet_add (hT : MeasurePreserving T μ μ) (hA : MeasurableSet A)
     (hB : MeasurableSet B) (hBA : B ⊆ A) (n : ℕ) :
     μ B = ∑ k ∈ Finset.range n, μ (returnSet T A B k) + μ (firstEntrySet T A B n) := by
   simpa only [preimage_firstEntrySet_inter hBA] using
     measure_eq_sum_preimage_firstEntrySet_inter_add hT hA hB n
 
-/-- `μ B` is the sum of the measures of the return sets. -/
+/-- {lean}`μ B` is the sum of the measures of the return sets. -/
 theorem measure_eq_tsum_returnSet [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     (hA : MeasurableSet A) (hB : MeasurableSet B) (hBA : B ⊆ A) :
     μ B = ∑' k, μ (returnSet T A B k) := by
@@ -258,7 +269,7 @@ theorem measure_eq_tsum_returnSet [IsFiniteMeasure μ] (hT : MeasurePreserving T
   exact tendsto_nhds_unique (tendsto_const_nhds.congr
     (measure_eq_sum_returnSet_add hT hA hB hBA)) h
 
-/-- For measurable `B ⊆ A`, `μ (A ∩ inducedMap T A ⁻¹' B) = μ B`. -/
+/-- For measurable $`B \subseteq A`, {lean}`μ (A ∩ inducedMap T A ⁻¹' B) = μ B`. -/
 theorem measure_inter_inducedMap_preimage [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     (hA : MeasurableSet A) (hB : MeasurableSet B) (hBA : B ⊆ A) :
     μ (A ∩ inducedMap T A ⁻¹' B) = μ B := by
@@ -282,8 +293,8 @@ theorem measure_inter_inducedMap_preimage [IsFiniteMeasure μ] (hT : MeasurePres
 
 end Core
 
-/-- **The induced map preserves the restricted measure.** For a measure-preserving map of a
-finite measure space and a measurable set `A`, the induced map preserves `μ.restrict A`. -/
+/-- *The induced map preserves the restricted measure.* For a measure-preserving map of a finite
+measure space and a measurable set {lean}`A`, the induced map preserves {lean}`μ.restrict A`. -/
 theorem measurePreserving_inducedMap [IsFiniteMeasure μ] {T : X → X}
     (hT : MeasurePreserving T μ μ) {A : Set X} (hA : MeasurableSet A) :
     MeasurePreserving (inducedMap T A) (μ.restrict A) (μ.restrict A) where
@@ -300,7 +311,7 @@ theorem measurePreserving_inducedMap [IsFiniteMeasure μ] {T : X → X}
     simp only [mem_inter_iff, mem_preimage]
     exact ⟨fun h ↦ ⟨h.2, h.1, inducedMap_mem (hx h.2)⟩, fun h ↦ ⟨h.2.1, h.1⟩⟩
 
-/-- The induced map preserves the normalized restriction `(μ A)⁻¹ • μ.restrict A`. -/
+/-- The induced map preserves the normalized restriction {lean}`(μ A)⁻¹ • μ.restrict A`. -/
 theorem measurePreserving_inducedMap_smul [IsFiniteMeasure μ] {T : X → X}
     (hT : MeasurePreserving T μ μ) {A : Set X} (hA : MeasurableSet A) :
     MeasurePreserving (inducedMap T A) ((μ A)⁻¹ • μ.restrict A) ((μ A)⁻¹ • μ.restrict A) :=

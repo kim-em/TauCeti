@@ -6,15 +6,18 @@ Authors: Claude
 module
 
 public import Mathlib.Dynamics.TopologicalEntropy.NetEntropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting dynamical nets along a semiconjugacy
 
-Let `h : X → Y` semiconjugate `T : X → X` to `S : Y → Y`, and let `g` be a right inverse of `h`.
-The image under `g` of a dynamical net of `S` in `F` at the entourage `U` is a dynamical net of
-`T` in `h ⁻¹' F` at the pulled-back entourage `Prod.map h h ⁻¹' U`
-(`Dynamics.IsDynNetIn.image_of_semiconj`). This complements Mathlib's
-`Function.Semiconj.preimage_dynEntourage`.
+Let $`h : X \to Y` semiconjugate $`T : X \to X` to $`S : Y \to Y`, and let $`g` be a right inverse
+of $`h`. The image under $`g` of a dynamical net of $`S` in $`F` at the entourage $`U` is a
+dynamical net of $`T` in {forward_lean}`h ⁻¹' F` at the pulled-back entourage
+{forward_lean}`Prod.map h h ⁻¹' U` ({forward}`Dynamics.IsDynNetIn.image_of_semiconj`). This
+complements Mathlib's {name}`Function.Semiconj.preimage_dynEntourage`.
 -/
 
 public section
@@ -26,9 +29,10 @@ open Set Function
 variable {X Y : Type*} {T : X → X} {S : Y → Y} {h : X → Y} {g : Y → X} {F : Set Y}
   {U : SetRel Y Y} {n : ℕ} {s : Set Y}
 
-/-- If `h` semiconjugates `T` to `S` and `g` is a right inverse of `h`, the image under `g` of a
-dynamical net of `S` in `F` at `U` is a dynamical net of `T` in `h ⁻¹' F` at the pulled-back
-entourage `Prod.map h h ⁻¹' U`. -/
+/-- If {lean}`h` semiconjugates {lean}`T` to {lean}`S` and {lean}`g` is a right inverse of
+{lean}`h`, the image under {lean}`g` of a dynamical net of {lean}`S` in {lean}`F` at {lean}`U` is a
+dynamical net of {lean}`T` in {lean}`h ⁻¹' F` at the pulled-back entourage
+{lean}`Prod.map h h ⁻¹' U`. -/
 theorem image_of_semiconj (hsc : Semiconj h T S) (hg : RightInverse g h)
     (hs : IsDynNetIn S F U n s) : IsDynNetIn T (h ⁻¹' F) (Prod.map h h ⁻¹' U) n (g '' s) := by
   refine ⟨?_, fun x₁ hx₁ x₂ hx₂ hne ↦ ?_⟩

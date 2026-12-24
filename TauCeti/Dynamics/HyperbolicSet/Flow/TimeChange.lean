@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Dynamics.HyperbolicSet.Flow.Basic
 public import TauCeti.Dynamics.HyperbolicSet.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time reversal, time changes and time maps of hyperbolic sets of flows
 
-Let `Λ` carry a hyperbolic splitting `T_xM = E^s_x ⊕ ℝX(x) ⊕ E^u_x` of a real flow `g`, with
-constants `C` and `κ`.
+Let $`\Lambda` carry a hyperbolic splitting $`T_xM = E^s_x \oplus \mathbb{R}X(x) \oplus E^u_x` of a
+real flow $`g`, with constants $`C` and $`\kappa`.
 
-* The reversed flow `t ↦ g^(−t)` (`Flow.reverse`) has generator `−X`, and the same subspaces with
-  `E^s` and `E^u` exchanged form a hyperbolic splitting of it with the same constants
-  (`TauCeti.FlowHyperbolicSplitting.reverse`).
-* For `a > 0`, the rescaled flow `t ↦ g^(at)` (`Flow.timeChange`) has generator `aX`, and the same
-  subspaces form a hyperbolic splitting of it with constant `C` and rate `aκ`
-  (`TauCeti.FlowHyperbolicSplitting.timeChange`).
+* The reversed flow $`t \mapsto g^{-t}` ({name}`Flow.reverse`) has generator $`-X`, and the same
+  subspaces with $`E^s` and $`E^u` exchanged form a hyperbolic splitting of it with the same
+  constants ({forward}`TauCeti.FlowHyperbolicSplitting.reverse`).
+* For $`a > 0`, the rescaled flow $`t \mapsto g^{at}` ({name}`Flow.timeChange`) has generator $`aX`,
+  and the same subspaces form a hyperbolic splitting of it with constant $`C` and rate $`a\kappa`
+  ({forward}`TauCeti.FlowHyperbolicSplitting.timeChange`).
 
-Hence a hyperbolic set of `g` is a hyperbolic set of the reversed flow and of every positive
-rescaling of `g`, and the same holds for Anosov flows. Finally, no time map of an Anosov flow on a
-nonempty manifold is an Anosov diffeomorphism (`TauCeti.IsAnosovFlow.not_isAnosov_of_coe_eq`):
-the time-`t` map carries the generator `X(x)` to `X(g^t x)`, so the forward derivative orbit of
-`X(x)` stays bounded, forcing `X(x)` into the stable subspace, while its length stays bounded
-below, contradicting the decay of stable vectors.
+Hence a hyperbolic set of $`g` is a hyperbolic set of the reversed flow and of every positive
+rescaling of $`g`, and the same holds for Anosov flows. Finally, no time map of an Anosov flow on a
+nonempty manifold is an Anosov diffeomorphism
+({forward}`TauCeti.IsAnosovFlow.not_isAnosov_of_coe_eq`): the time-$`t` map carries the generator
+$`X(x)` to $`X(g^t x)`, so the forward derivative orbit of $`X(x)` stays bounded, forcing $`X(x)`
+into the stable subspace, while its length stays bounded below, contradicting the decay of stable
+vectors.
 
 ## Main results
 
-* `TauCeti.IsFlowHyperbolicSet.reverse`, `TauCeti.IsAnosovFlow.reverse`: hyperbolicity passes to
-  the reversed flow.
-* `TauCeti.IsFlowHyperbolicSet.timeChange`, `TauCeti.IsAnosovFlow.timeChange`: hyperbolicity
-  passes to positive rescalings of time.
-* `TauCeti.IsAnosovFlow.not_isAnosov_of_coe_eq`: a time map of an Anosov flow on a nonempty
+* {forward}`TauCeti.IsFlowHyperbolicSet.reverse`, {forward}`TauCeti.IsAnosovFlow.reverse`:
+  hyperbolicity passes to the reversed flow.
+* {forward}`TauCeti.IsFlowHyperbolicSet.timeChange`, {forward}`TauCeti.IsAnosovFlow.timeChange`:
+  hyperbolicity passes to positive rescalings of time.
+* {forward}`TauCeti.IsAnosovFlow.not_isAnosov_of_coe_eq`: a time map of an Anosov flow on a nonempty
   manifold is not an Anosov diffeomorphism.
 
 ## References
 
-* T. Fisher, B. Hasselblatt, *Hyperbolic Flows*, Zurich Lectures in Advanced Mathematics, EMS
+* T. Fisher, B. Hasselblatt, _Hyperbolic Flows_, Zurich Lectures in Advanced Mathematics, EMS
   (2019), Ch. 5 (hyperbolic sets of flows).
-* A. Katok, B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems* (1995),
+* A. Katok, B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_ (1995),
   §6.4 (hyperbolic sets of diffeomorphisms).
 -/
 
@@ -63,8 +67,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace FlowHyperbolicSplitting
 
-/-- The splitting of the reversed flow `t ↦ g^(−t)`: the same subspaces with stable and unstable
-exchanged, and the same constants. Its generator is `−X`, which spans the same line as `X`. -/
+/-- The splitting of the reversed flow $`t \mapsto g^{-t}`: the same subspaces with stable and
+unstable exchanged, and the same constants. Its generator is $`-X`, which spans the same line as
+$`X`. -/
 @[expose, simps]
 def reverse (S : FlowHyperbolicSplitting I g Λ) : FlowHyperbolicSplitting I g.reverse Λ where
   C := S.C
@@ -91,8 +96,9 @@ def reverse (S : FlowHyperbolicSplitting I g Λ) : FlowHyperbolicSplitting I g.r
     rw [Flow.coe_reverse_apply, neg_neg]
     exact S.norm_stable_le x hx t ht v hv
 
-/-- The splitting of the rescaled flow `t ↦ g^(at)` for `a > 0`: the same subspaces, constant `C`
-and rate `aκ`. Its generator is `aX`, which spans the same line as `X`. -/
+/-- The splitting of the rescaled flow $`t \mapsto g^{at}` for $`a > 0`: the same subspaces,
+constant {name}`C` and rate $`a\kappa`. Its generator is $`aX`, which spans the same line as $`X`.
+-/
 @[expose, simps]
 def timeChange (S : FlowHyperbolicSplitting I g Λ) {a : ℝ} (ha : 0 < a) :
     FlowHyperbolicSplitting I (g.timeChange a) Λ where
@@ -130,8 +136,8 @@ theorem IsFlowHyperbolicSet.reverse (h : IsFlowHyperbolicSet I g Λ) :
       rw [Flow.generator_reverse, neg_ne_zero]
       exact h.generator_ne_zero hx
 
-/-- A hyperbolic set of a flow `g` is a hyperbolic set of the rescaled flow `t ↦ g^(at)` for every
-`a > 0`. -/
+/-- A hyperbolic set of a flow {lean}`g` is a hyperbolic set of the rescaled flow
+$`t \mapsto g^{at}` for every $`a > 0`. -/
 theorem IsFlowHyperbolicSet.timeChange (h : IsFlowHyperbolicSet I g Λ) {a : ℝ} (ha : 0 < a) :
     IsFlowHyperbolicSet I (g.timeChange a) Λ :=
   (h.nonempty_flowHyperbolicSplitting.some.timeChange ha).isFlowHyperbolicSet
@@ -144,13 +150,13 @@ theorem IsFlowHyperbolicSet.timeChange (h : IsFlowHyperbolicSet I g Λ) {a : ℝ
 theorem IsAnosovFlow.reverse (h : IsAnosovFlow I g) : IsAnosovFlow I g.reverse :=
   isAnosovFlow_iff.2 ⟨h.compactSpace, h.isFlowHyperbolicSet.reverse⟩
 
-/-- Every positive rescaling `t ↦ g^(at)` of an Anosov flow is Anosov. -/
+/-- Every positive rescaling $`t \mapsto g^{at}` of an Anosov flow is Anosov. -/
 theorem IsAnosovFlow.timeChange (h : IsAnosovFlow I g) {a : ℝ} (ha : 0 < a) :
     IsAnosovFlow I (g.timeChange a) :=
   isAnosovFlow_iff.2 ⟨h.compactSpace, h.isFlowHyperbolicSet.timeChange ha⟩
 
-/-- If a `C¹` diffeomorphism `f` coincides with a time map `g t` of an Anosov flow on a nonempty
-manifold, then `f` is not Anosov. -/
+/-- If a $`C^1` diffeomorphism {lean}`f` coincides with a time map {lean}`g t` of an Anosov flow on
+a nonempty manifold, then {lean}`f` is not Anosov. -/
 theorem IsAnosovFlow.not_isAnosov_of_coe_eq [Nonempty M] (h : IsAnosovFlow I g)
     {f : M ≃ₘ^1⟮I, I⟯ M} {t : ℝ} (hf : ⇑f = g t) : ¬IsAnosov I f := by
   intro hA

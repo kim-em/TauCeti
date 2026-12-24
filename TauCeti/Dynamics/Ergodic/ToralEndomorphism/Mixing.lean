@@ -16,43 +16,48 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.WeakSpace
 import TauCeti.Dynamics.PeriodicPts.Preperiodic
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodic toral endomorphisms are mixing
 
-Let `T = toralEndomorphism A` be ergodic for the Haar probability on `UnitAddTorus ι`. By the
-Fourier criterion (`TauCeti.ergodic_toralEndomorphism_iff`) every nonzero frequency `m` has an
-infinite orbit under the frequency map `F : n ↦ Aᵀ *ᵥ n`, that is, it is not preperiodic, so the
-frequencies `F^[k] m` leave every finite set
-(`Function.tendsto_iterate_cofinite_of_not_isPreperiodicPt`).
+Let $`T = \operatorname{toralEndomorphism}(A)` be ergodic for the Haar probability on
+{forward_lean}`UnitAddTorus ι`. By the Fourier criterion
+({name}`TauCeti.ergodic_toralEndomorphism_iff`) every nonzero frequency $`m` has an infinite orbit
+under the frequency map $`F : n \mapsto A^\top n`, that is, it is not preperiodic, so the
+frequencies $`F^k m` leave every finite set
+({name}`Function.tendsto_iterate_cofinite_of_not_isPreperiodicPt`).
 
-The Koopman operator of `T^[k]` sends the monomial `mFourier m` to `mFourier (F^[k] m)`
-(`TauCeti.mFourier_iterate_toralEndomorphism`). For `f ∈ L²` the inner products
-`⟪f, mFourier (F^[k] m)⟫` are conjugates of the coefficients of `f` along the orthonormal
-monomials, which tend to `0` along the cofinite filter by Bessel's inequality
-(`Orthonormal.tendsto_inner_cofinite`), so `⟪f, U^k mFourier m⟫ → ⟪f, 1⟫ ⟪1, mFourier m⟫` for
-every `m`. Both sides are linear in the second argument, and the correlations `g ↦ ⟪f, U^k g⟫` are
-`‖f‖`-Lipschitz for all `k`, hence equicontinuous, so the convergence passes from the span of the
-monomials to its closure, all of `L²`
-(`TauCeti.tendsto_inner_compMeasurePreserving_iterate_toralEndomorphism`). Indicators of measurable
-sets give strong mixing (`TauCeti.mixingAlong_iterateMulAct_toralEndomorphism`,
-`TauCeti.isMixingOfOrder_one_toralEndomorphism`).
+The Koopman operator of $`T^k` sends the monomial $`\operatorname{mFourier}(m)` to
+$`\operatorname{mFourier}(F^k m)` ({forward}`TauCeti.mFourier_iterate_toralEndomorphism`). For
+$`f \in L^2` the inner products $`\langle f, \operatorname{mFourier}(F^k m)\rangle` are conjugates
+of the coefficients of $`f` along the orthonormal monomials, which tend to $`0` along the cofinite
+filter by Bessel's inequality ({name}`Orthonormal.tendsto_inner_cofinite`), so
+$`\langle f, U^k \operatorname{mFourier}(m)\rangle \to \langle f, 1\rangle \langle 1, \operatorname{mFourier}(m)\rangle`
+for every $`m`. Both sides are linear in the second argument, and the correlations
+$`g \mapsto \langle f, U^k g\rangle` are $`\|f\|`-Lipschitz for all $`k`, hence equicontinuous, so
+the convergence passes from the span of the monomials to its closure, all of $`L^2`
+({forward}`TauCeti.tendsto_inner_compMeasurePreserving_iterate_toralEndomorphism`). Indicators of
+measurable sets give strong mixing ({forward}`TauCeti.mixingAlong_iterateMulAct_toralEndomorphism`,
+{forward}`TauCeti.isMixingOfOrder_one_toralEndomorphism`).
 
 ## Main results
 
-* `TauCeti.tendsto_inner_compMeasurePreserving_iterate_toralEndomorphism`: correlations of `L²`
-  functions under an ergodic toral endomorphism converge to the product of the means.
-* `TauCeti.mixingAlong_iterateMulAct_toralEndomorphism`,
-  `TauCeti.isMixingOfOrder_one_toralEndomorphism`: an ergodic toral endomorphism is strongly
-  mixing.
+* {forward}`TauCeti.tendsto_inner_compMeasurePreserving_iterate_toralEndomorphism`: correlations of
+  $`L^2` functions under an ergodic toral endomorphism converge to the product of the means.
+* {forward}`TauCeti.mixingAlong_iterateMulAct_toralEndomorphism`,
+  {forward}`TauCeti.isMixingOfOrder_one_toralEndomorphism`: an ergodic toral endomorphism is
+  strongly mixing.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Chapter 1, §1.7 (mixing: an ergodic endomorphism of a compact abelian group is strongly
   mixing). We follow its argument: the Fourier coefficients along an infinite frequency orbit
-  leave every finite set, and the convergence passes from the characters to all of `L²`.
-* M. Einsiedler and T. Ward, *Ergodic Theory with a view towards Number Theory*, Graduate Texts in
+  leave every finite set, and the convergence passes from the characters to all of $`L^2`.
+* M. Einsiedler and T. Ward, _Ergodic Theory with a view towards Number Theory_, Graduate Texts in
   Mathematics 259, Springer, 2011, Chapter 2, §2.7 (strong mixing, and its verification on a
   dense set of functions).
 -/
@@ -66,8 +71,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {A : Matrix ι ι ℤ}
 
-/-- The pullback of the monomial `mFourier n` by the `k`-th iterate of the toral endomorphism of
-`A` is the monomial at `(Aᵀ *ᵥ ·)^[k] n`. -/
+/-- The pullback of the monomial {lean}`mFourier n` by the {lean}`k`-th iterate of the toral
+endomorphism of {lean}`A` is the monomial at {lean}`(Aᵀ *ᵥ ·)^[k] n`. -/
 theorem mFourier_iterate_toralEndomorphism (A : Matrix ι ι ℤ) (n : ι → ℤ) (k : ℕ)
     (x : UnitAddTorus ι) :
     mFourier n ((toralEndomorphism A)^[k] x) = mFourier ((Aᵀ *ᵥ ·)^[k] n) x := by
@@ -77,8 +82,8 @@ theorem mFourier_iterate_toralEndomorphism (A : Matrix ι ι ℤ) (n : ι → �
     rw [Function.iterate_succ_apply, ih, Function.iterate_succ_apply', toralEndomorphism_def,
       mFourier_smulVecHom]
 
-/-- The Koopman operator of the `k`-th iterate of a measure-preserving toral endomorphism sends
-the monomial `mFourierLp 2 n` to `mFourierLp 2 ((Aᵀ *ᵥ ·)^[k] n)`. -/
+/-- The Koopman operator of the {lean}`k`-th iterate of a measure-preserving toral endomorphism
+sends the monomial {lean}`mFourierLp 2 n` to {lean}`mFourierLp 2 ((Aᵀ *ᵥ ·)^[k] n)`. -/
 theorem compMeasurePreserving_iterate_toralEndomorphism_mFourierLp
     (hT : MeasurePreserving (toralEndomorphism A) (Measure.pi fun _ : ι ↦ AddCircle.haarAddCircle)
       (Measure.pi fun _ : ι ↦ AddCircle.haarAddCircle)) (n : ι → ℤ) (k : ℕ) :
@@ -91,11 +96,12 @@ theorem compMeasurePreserving_iterate_toralEndomorphism_mFourierLp
   simp only [Function.comp_apply] at h₁ h₂
   rw [h₁, h₃, h₂, mFourier_iterate_toralEndomorphism]
 
-/-- **Correlations with a monomial.** If the toral endomorphism `T` of `A` preserves the product
-of the Haar probabilities on the circle factors and every nonzero frequency has an infinite orbit
-under `n ↦ Aᵀ *ᵥ n`, then `⟪f, mFourier m ∘ T^[k]⟫ → ⟪f, 1⟫ ⟪1, mFourier m⟫` for `f ∈ L²`: for
-`m ≠ 0` the left side is the coefficient of `f` along the monomials at the frequencies
-`(Aᵀ *ᵥ ·)^[k] m`, which leave every finite set. -/
+/-- *Correlations with a monomial.* If the toral endomorphism $`T` of {lean}`A` preserves the
+product of the Haar probabilities on the circle factors and every nonzero frequency has an infinite
+orbit under {lean}`fun n : ι → ℤ ↦ Aᵀ *ᵥ n`, then
+$`\langle f, \operatorname{mFourier}(m) \circ T^k\rangle \to \langle f, 1\rangle \langle 1, \operatorname{mFourier}(m)\rangle`
+for $`f \in L^2`: for $`m \ne 0` the left side is the coefficient of {lean}`f` along the monomials
+at the frequencies {lean}`fun k : ℕ ↦ (Aᵀ *ᵥ ·)^[k] m`, which leave every finite set. -/
 theorem tendsto_inner_compMeasurePreserving_iterate_toralEndomorphism_mFourierLp
     (hT : MeasurePreserving (toralEndomorphism A) (Measure.pi fun _ : ι ↦ AddCircle.haarAddCircle)
       (Measure.pi fun _ : ι ↦ AddCircle.haarAddCircle))
@@ -121,13 +127,13 @@ theorem tendsto_inner_compMeasurePreserving_iterate_toralEndomorphism_mFourierLp
   simp only [hon, Ne.symm hm, ite_false, mul_zero]
   exact hcoeff.comp (Function.tendsto_iterate_cofinite_of_not_isPreperiodicPt hwand)
 
-/-- **Correlations of an ergodic toral endomorphism.** If the toral endomorphism `T` of `A`
-preserves the product `ν` of the Haar probabilities on the circle factors and every nonzero
-frequency has an infinite orbit under `n ↦ Aᵀ *ᵥ n` (that is, `T` is ergodic,
-`TauCeti.ergodic_toralEndomorphism_iff`), then for all `f, g ∈ L²(ν)`,
-`⟪f, g ∘ T^[k]⟫ → ⟪f, 1⟫ ⟪1, g⟫` as `k → ∞`. The measure `ν` is the volume
-(`TauCeti.UnitAddTorus.volume_eq_pi_haarAddCircle`); it is the measure of Mathlib's Fourier basis
-`UnitAddTorus.mFourierBasis`. -/
+/-- *Correlations of an ergodic toral endomorphism.* If the toral endomorphism $`T` of {lean}`A`
+preserves the product $`\nu` of the Haar probabilities on the circle factors and every nonzero
+frequency has an infinite orbit under {lean}`fun n : ι → ℤ ↦ Aᵀ *ᵥ n` (that is, $`T` is ergodic,
+{name}`TauCeti.ergodic_toralEndomorphism_iff`), then for all $`f, g \in L^2(\nu)`,
+$`\langle f, g \circ T^k\rangle \to \langle f, 1\rangle \langle 1, g\rangle` as $`k \to \infty`. The
+measure $`\nu` is the volume ({name}`TauCeti.UnitAddTorus.volume_eq_pi_haarAddCircle`); it is the
+measure of Mathlib's Fourier basis {name}`UnitAddTorus.mFourierBasis`. -/
 theorem tendsto_inner_compMeasurePreserving_iterate_toralEndomorphism
     (hT : MeasurePreserving (toralEndomorphism A) (Measure.pi fun _ : ι ↦ AddCircle.haarAddCircle)
       (Measure.pi fun _ : ι ↦ AddCircle.haarAddCircle))
@@ -174,8 +180,9 @@ theorem tendsto_inner_compMeasurePreserving_iterate_toralEndomorphism
     trivial
   exact closure_minimal hspan hclosed hg
 
-/-- **Ergodic toral endomorphisms are mixing.** If the toral endomorphism `T` of `A` is ergodic
-for the Haar probability, then `μ (s ∩ T^[k] ⁻¹' t) → μ s * μ t` for all measurable `s`, `t`. -/
+/-- *Ergodic toral endomorphisms are mixing.* If the toral endomorphism $`T` of {lean}`A` is ergodic
+for the Haar probability, then $`\mu(s \cap (T^k)^{-1}(t)) \to \mu(s)\,\mu(t)` for all measurable
+$`s`, $`t`. -/
 theorem mixingAlong_iterateMulAct_toralEndomorphism (h : Ergodic (toralEndomorphism A) volume) :
     MixingAlong (IterateMulAct (toralEndomorphism A)) (UnitAddTorus ι) volume
       (map IterateMulAct.mk atTop) := by
@@ -200,7 +207,7 @@ theorem mixingAlong_iterateMulAct_toralEndomorphism (h : Ergodic (toralEndomorph
   have := (Complex.continuous_re.tendsto _).comp key
   simpa [Function.comp_def] using this
 
-/-- **Ergodic toral endomorphisms are mixing of order one.** -/
+/-- *Ergodic toral endomorphisms are mixing of order one.* -/
 theorem isMixingOfOrder_one_toralEndomorphism (h : Ergodic (toralEndomorphism A) volume) :
     IsMixingOfOrder (toralEndomorphism A) volume 1 :=
   isMixingOfOrder_one_iff.2 ⟨h.toMeasurePreserving, mixingAlong_iterateMulAct_toralEndomorphism h⟩

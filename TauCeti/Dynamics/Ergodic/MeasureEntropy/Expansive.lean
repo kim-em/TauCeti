@@ -9,23 +9,27 @@ public import TauCeti.Dynamics.Ergodic.MeasureEntropy.TwoSidedGenerator
 public import TauCeti.Dynamics.Expansive
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.MeasureTheory.Constructions.Polish.SeparatesPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small generating partitions for expansive dynamics
 
-For expansive dynamics, a countable measurable label whose fibers have pairwise distances at
-most an expansivity constant generates the original σ-algebra exactly. The itinerary map is
-injective by expansiveness. The theorem `TauCeti.measurableSpace_eq_iSup_comap_of_separatesPoints`
-turns this separation into exact generation using Mathlib's `Measurable.measurableEmbedding`.
-The entropy formulas then follow from `TauCeti.measureEntropy_eq_partitionEntropyRate_of_generator`
-and `TauCeti.measureEntropy_eq_partitionEntropyRate_of_twoSidedGenerator`.
+For expansive dynamics, a countable measurable label whose fibers have pairwise distances at most an
+expansivity constant generates the original σ-algebra exactly. The itinerary map is injective by
+expansiveness. The theorem {name}`TauCeti.measurableSpace_eq_iSup_comap_of_separatesPoints` turns
+this separation into exact generation using Mathlib's {name}`Measurable.measurableEmbedding`. The
+entropy formulas then follow from
+{name}`TauCeti.measureEntropy_eq_partitionEntropyRate_of_generator` and
+{name}`TauCeti.measureEntropy_eq_partitionEntropyRate_of_twoSidedGenerator`.
 
-* `TauCeti.IsPositivelyExpansive.iSup_comap_iterate_eq`: generation by forward labels.
-* `TauCeti.IsExpansive.iSup_comap_zpow_eq`: generation by the labels at all integer times.
-* `TauCeti.IsPositivelyExpansive.measureEntropy_eq_partitionEntropyRate` and
-  `TauCeti.IsExpansive.measureEntropy_eq_partitionEntropyRate`: the entropy formulas for
+* {forward}`TauCeti.IsPositivelyExpansive.iSup_comap_iterate_eq`: generation by forward labels.
+* {forward}`TauCeti.IsExpansive.iSup_comap_zpow_eq`: generation by the labels at all integer times.
+* {forward}`TauCeti.IsPositivelyExpansive.measureEntropy_eq_partitionEntropyRate` and
+  {forward}`TauCeti.IsExpansive.measureEntropy_eq_partitionEntropyRate`: the entropy formulas for
   countable labels of finite entropy and invariant probability measures.
-  The corollaries with suffix `_of_finite` apply to finite labels.
+  The corollaries with suffix {lit}`_of_finite` apply to finite labels.
 -/
 
 public section

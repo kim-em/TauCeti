@@ -10,6 +10,8 @@ import Mathlib.Dynamics.Ergodic.EmpiricalMeasure
 public import Mathlib.Dynamics.BirkhoffSum.Basic
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 
+set_option doc.verso true
+
 /-!
 # Orbit averages of probability measures
 
@@ -148,8 +150,8 @@ theorem integral_measureOrbitAverage (hT : Measurable T) (μ : ProbabilityMeasur
       (n : ℝ)⁻¹ * ∑ j ∈ Finset.range n, ∫ x, g (T^[j] x) ∂(μ : Measure X) :=
   integral_measureOrbitAverage_bounded hT μ (BoundedContinuousFunction.mkOfCompact g) n
 
-/-- The integral of the length-`n` Birkhoff sum equals `n` times the mean of the potential
-under the length-`n` orbit average. -/
+/-- The integral of the length-{lean}`n` Birkhoff sum equals {lean}`n` times the mean of the
+potential under the length-{lean}`n` orbit average. -/
 theorem integral_birkhoffSum_eq_mul_integral_orbitAverage {φ : X → ℝ} (hT : Continuous T)
     (hφ : Continuous φ) (σ : ProbabilityMeasure X) {n : ℕ} (hn : 0 < n) :
     (∫ x, birkhoffSum T φ n x ∂(σ : Measure X)) =

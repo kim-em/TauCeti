@@ -9,27 +9,32 @@ public import TauCeti.Dynamics.Ergodic.Action.AEInvariants
 public import TauCeti.Dynamics.Ergodic.Action.Factor
 public import TauCeti.Dynamics.Ergodic.Action.WeakMixing.Basic
 public import TauCeti.Dynamics.Ergodic.MeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant sets and weak mixing of factors
 
-Let `π : X → Y` be a factor map of measure-preserving actions of a monoid `M`
-(`TauCeti.IsFactorMapSMul M π μ ν`). This file shows that, when each `(m • ·)` is measurable on
-`Y`, the invariant σ-algebra of the factor is the σ-algebra of the measurable sets whose preimages
-are invariant, and that weak mixing of an action of `ℝ` passes to its factors.
+Let $`\pi : X \to Y` be a factor map of measure-preserving actions of a monoid $`M`
+({name}`TauCeti.IsFactorMapSMul` applied to $`M`, $`π`, $`μ`, $`ν`). This file shows that, when each
+$`(m \cdot \cdot)` is measurable on $`Y`, the invariant σ-algebra of the factor is the σ-algebra of
+the measurable sets whose preimages are invariant, and that weak mixing of an action of
+$`\mathbb{R}` passes to its factors.
 
 For any factor map, the pullback of the invariant σ-algebra of the factor lies in the invariant
-σ-algebra of the source: this is `TauCeti.comap_aeSMulInvariants_le` applied to the fields of
-`TauCeti.IsFactorMapSMul`.
+σ-algebra of the source: this is {name}`TauCeti.comap_aeSMulInvariants_le` applied to the fields of
+{name}`TauCeti.IsFactorMapSMul`.
 
 ## Main results
 
-* `TauCeti.IsFactorMapSMul.measurableSet_aeSMulInvariants_preimage_iff`: when the factor's action
-  is measurable by each fixed element of `M`, a measurable subset of the factor is invariant
+* {forward}`TauCeti.IsFactorMapSMul.measurableSet_aeSMulInvariants_preimage_iff`: when the factor's
+  action is measurable by each fixed element of $`M`, a measurable subset of the factor is invariant
   exactly when its preimage is.
-* `TauCeti.IsFactorMapVAdd.isWeaklyMixing`: weak mixing of an action of `ℝ` passes to factors.
-* `MeasureTheory.Measure.IsWeaklyMixing.map`: the pushforward along an equivariant measurable map
-  to a space with a measurable translation action is weakly mixing.
+* {forward}`TauCeti.IsFactorMapVAdd.isWeaklyMixing`: weak mixing of an action of $`\mathbb{R}`
+  passes to factors.
+* {forward}`MeasureTheory.Measure.IsWeaklyMixing.map`: the pushforward along an equivariant
+  measurable map to a space with a measurable translation action is weakly mixing.
 -/
 
 public section
@@ -45,10 +50,10 @@ namespace IsFactorMapSMul
 
 variable [SMul M X] [SMul M Y]
 
-/-- **Invariant sets of a factor.** For a factor map `π` of actions whose target action is
-measurable, a measurable set `s` of the factor is invariant exactly when its preimage is. -/
-@[to_additive /-- **Invariant sets of a factor.** For a factor map `π` of additive actions whose
-target action is measurable, a measurable set `s` of the factor is invariant exactly when its
+/-- *Invariant sets of a factor.* For a factor map {lean}`π` of actions whose target action is
+measurable, a measurable set {lean}`s` of the factor is invariant exactly when its preimage is. -/
+@[to_additive /-- *Invariant sets of a factor.* For a factor map {lean}`π` of additive actions whose
+target action is measurable, a measurable set {lean}`s` of the factor is invariant exactly when its
 preimage is. -/]
 theorem measurableSet_aeSMulInvariants_preimage_iff [MeasurableConstSMul M Y]
     (h : IsFactorMapSMul M π μ ν) {s : Set Y} (hs : MeasurableSet s) :
@@ -63,9 +68,9 @@ theorem measurableSet_aeSMulInvariants_preimage_iff [MeasurableConstSMul M Y]
 
 end IsFactorMapSMul
 
-/-- **Weak mixing passes to factors.** If `π` is a factor map of actions of `ℝ` whose target
-action is measurable and the source measure is weakly mixing, then so is the target measure. This
-is the almost-everywhere form of `MeasureTheory.Measure.IsWeaklyMixing.map`. -/
+/-- *Weak mixing passes to factors.* If {lean}`π` is a factor map of actions of $`\mathbb{R}` whose
+target action is measurable and the source measure is weakly mixing, then so is the target measure.
+This is the almost-everywhere form of {forward}`MeasureTheory.Measure.IsWeaklyMixing.map`. -/
 theorem IsFactorMapVAdd.isWeaklyMixing [AddAction ℝ X] [AddAction ℝ Y]
     [MeasurableConstVAdd ℝ Y] (h : IsFactorMapVAdd ℝ π μ ν) (hμ : μ.IsWeaklyMixing) :
     ν.IsWeaklyMixing := by
@@ -83,8 +88,9 @@ theorem IsFactorMapVAdd.isWeaklyMixing [AddAction ℝ X] [AddAction ℝ Y]
 
 end TauCeti
 
-/-- **Weak mixing passes to factors**: the pushforward of a weakly mixing measure along an
-equivariant measurable map is weakly mixing, as `ErgodicSMul.map` is for ergodicity. -/
+/-- *Weak mixing passes to factors*: the pushforward of a weakly mixing measure along an equivariant
+measurable map is weakly mixing, as
+{name (scope := "TauCeti.Dynamics.Ergodic.Action.Map")}`ErgodicSMul.map` is for ergodicity. -/
 theorem MeasureTheory.Measure.IsWeaklyMixing.map [AddAction ℝ X] [AddAction ℝ Y]
     [MeasurableConstVAdd ℝ Y] {f : X → Y} (h : μ.IsWeaklyMixing) (hf : Measurable f)
     (hfg : ∀ (t : ℝ) x, f (t +ᵥ x) = t +ᵥ f x) : (μ.map f).IsWeaklyMixing :=

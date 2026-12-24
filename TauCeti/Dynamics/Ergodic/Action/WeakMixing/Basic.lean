@@ -8,44 +8,49 @@ module
 public import Mathlib.Dynamics.Ergodic.Action.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak mixing of actions of `ℝ`
+# Weak mixing of actions of $`\mathbb{R}`
 
-Let `ℝ` act on a measurable space `X` carrying a measure `μ`. The action is *weakly mixing*
-(`MeasureTheory.Measure.IsWeaklyMixing`) when for all measurable sets `A` and `B` the time
-averages `T⁻¹ ∫₀ᵀ |μ((t +ᵥ ·)⁻¹' A ∩ B) − μ(A)μ(B)| dt` tend to `0` as `T → ∞`, with the measures
-read as real numbers. An integrand that is not interval integrable has integral `0` by Lean's
-convention, so the condition holds trivially for such a pair `A`, `B`. The definition therefore
-expresses weak mixing only for probability measures invariant under a jointly measurable action,
-where the integrand is measurable in `t` and bounded by `1`.
+Let $`\mathbb{R}` act on a measurable space $`X` carrying a measure $`\mu`. The action is _weakly
+mixing_ ({forward}`MeasureTheory.Measure.IsWeaklyMixing`) when for all measurable sets $`A` and $`B`
+the time averages $`T^{-1} \int_0^T |\mu((t +_v \cdot)^{-1}(A) \cap B) - \mu(A)\mu(B)| \, dt` tend
+to $`0` as $`T \to \infty`, with the measures read as real numbers. An integrand that is not
+interval integrable has integral $`0` by Lean's convention, so the condition holds trivially for
+such a pair $`A`, $`B`. The definition therefore expresses weak mixing only for probability measures
+invariant under a jointly measurable action, where the integrand is measurable in $`t` and bounded
+by $`1`.
 
 A weakly mixing action preserving a finite measure is ergodic
-(`MeasureTheory.Measure.IsWeaklyMixing.ergodicVAdd`): a measurable set `A` whose translates are
-almost everywhere equal to `A` makes the integrand for `A = B` the constant `|μ(A) − μ(A)²|`,
-which must therefore vanish, so `μ(A)` is `0` or `1`
-(`MeasureTheory.Measure.IsWeaklyMixing.measureReal_eq_zero_or_one`). The converse fails: the
-translation flow on `AddCircle 1` is ergodic and has the nonconstant eigenfunction
-`x ↦ exp(2πix)`.
+({forward}`MeasureTheory.Measure.IsWeaklyMixing.ergodicVAdd`): a measurable set $`A` whose
+translates are almost everywhere equal to $`A` makes the integrand for $`A = B` the constant
+$`|\mu(A) - \mu(A)^2|`, which must therefore vanish, so $`\mu(A)` is $`0` or $`1`
+({forward}`MeasureTheory.Measure.IsWeaklyMixing.measureReal_eq_zero_or_one`). The converse fails:
+the translation flow on {lean}`AddCircle (1 : ℝ)` is ergodic and has the nonconstant eigenfunction
+$`x \mapsto \exp(2\pi i x)`.
 
 ## Main results
 
-* `MeasureTheory.Measure.IsWeaklyMixing`: weak mixing of a measure under an action of `ℝ`;
-* `MeasureTheory.Measure.IsWeaklyMixing.measureReal_eq_zero_or_one`: an almost invariant
-  measurable set has measure `0` or `1`, read as a real number;
-* `MeasureTheory.Measure.IsWeaklyMixing.ergodicVAdd`: weak mixing of a finite invariant measure
-  implies ergodicity;
-* `MeasurableEmbedding.isWeaklyMixing_map_iff`: along an equivariant measurable embedding, the
-  pushforward is weakly mixing exactly when the measure is; in particular weak mixing is
+* {forward}`MeasureTheory.Measure.IsWeaklyMixing`: weak mixing of a measure under an action of
+  $`\mathbb{R}`;
+* {forward}`MeasureTheory.Measure.IsWeaklyMixing.measureReal_eq_zero_or_one`: an almost invariant
+  measurable set has measure $`0` or $`1`, read as a real number;
+* {forward}`MeasureTheory.Measure.IsWeaklyMixing.ergodicVAdd`: weak mixing of a finite invariant
+  measure implies ergodicity;
+* {forward}`MeasurableEmbedding.isWeaklyMixing_map_iff`: along an equivariant measurable embedding,
+  the pushforward is weakly mixing exactly when the measure is; in particular weak mixing is
   invariant under measure-preserving isomorphism of actions
-  (`MeasureTheory.MeasurePreserving.isWeaklyMixing_iff`);
-* `MeasureTheory.Measure.isWeaklyMixing_zero`: the zero measure is weakly mixing;
-* `MeasureTheory.Measure.isWeaklyMixing_of_subsingleton`: the action on a one-point space is
-  weakly mixing for the zero measure and for the probability measure.
+  ({forward}`MeasureTheory.MeasurePreserving.isWeaklyMixing_iff`);
+* {forward}`MeasureTheory.Measure.isWeaklyMixing_zero`: the zero measure is weakly mixing;
+* {forward}`MeasureTheory.Measure.isWeaklyMixing_of_subsingleton`: the action on a one-point space
+  is weakly mixing for the zero measure and for the probability measure.
 
 ## References
 
-* M. Hochman, *Notes on ergodic theory*, 2012, Section 6.1 (for actions of `ℤ`).
+* M. Hochman, _Notes on ergodic theory_, 2012, Section 6.1 (for actions of $`\mathbb{Z}`).
 -/
 
 public section
@@ -56,28 +61,29 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*} [MeasurableSpace X] [AddAction ℝ X] {μ : Measure X}
 
-/-- An action of `ℝ` on `X` is *weakly mixing* for the measure `μ` if for all measurable sets
-`A` and `B` the time averages `T⁻¹ ∫₀ᵀ |μ((t +ᵥ ·)⁻¹' A ∩ B) − μ(A)μ(B)| dt` tend to `0` as
-`T → ∞`, the measures being read as real numbers.
+/-- An action of $`\mathbb{R}` on {lean}`X` is _weakly mixing_ for the measure {lean}`μ` if for all
+measurable sets $`A` and $`B` the time averages
+$`T^{-1} \int_0^T |\mu((t +_v \cdot)^{-1}(A) \cap B) - \mu(A)\mu(B)| \, dt` tend to $`0` as
+$`T \to \infty`, the measures being read as real numbers.
 
-When the integrand is not interval integrable, the integral is `0` by Lean's convention and the
+When the integrand is not interval integrable, the integral is $`0` by Lean's convention and the
 condition holds trivially for that pair. The definition expresses weak mixing only when the action
-is jointly measurable and `μ` is an invariant probability measure: the integrand is then
-measurable in `t` and bounded by `1`. -/
+is jointly measurable and {lean}`μ` is an invariant probability measure: the integrand is then
+measurable in $`t` and bounded by $`1`. -/
 def IsWeaklyMixing (μ : Measure X) : Prop :=
   ∀ A B : Set X, MeasurableSet A → MeasurableSet B →
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T,
         |μ.real ((fun x => t +ᵥ x) ⁻¹' A ∩ B) - μ.real A * μ.real B|) atTop (𝓝 0)
 
-/-- Unfolding `IsWeaklyMixing`. -/
+/-- Unfolding {name}`IsWeaklyMixing`. -/
 theorem isWeaklyMixing_def : IsWeaklyMixing μ ↔ ∀ A B : Set X, MeasurableSet A → MeasurableSet B →
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T,
         |μ.real ((fun x => t +ᵥ x) ⁻¹' A ∩ B) - μ.real A * μ.real B|) atTop (𝓝 0) :=
   Iff.rfl
 
-/-- **The zero-one law of weak mixing.** If the translates of a measurable set `s` are almost
-everywhere equal to `s`, then `μ.real s` is `0` or `1`. No finiteness is assumed, so a set of
-infinite measure also qualifies, its real measure being `0`. -/
+/-- *The zero-one law of weak mixing.* If the translates of a measurable set {lean}`s` are almost
+everywhere equal to {lean}`s`, then {lean}`μ.real s` is $`0` or $`1`. No finiteness is assumed, so a
+set of infinite measure also qualifies, its real measure being $`0`. -/
 theorem IsWeaklyMixing.measureReal_eq_zero_or_one (h : IsWeaklyMixing μ) {s : Set X}
     (hs : MeasurableSet s) (hinv : ∀ t : ℝ, (fun x => t +ᵥ x) ⁻¹' s =ᵐ[μ] s) :
     μ.real s = 0 ∨ μ.real s = 1 := by
@@ -89,14 +95,14 @@ theorem IsWeaklyMixing.measureReal_eq_zero_or_one (h : IsWeaklyMixing μ) {s : S
   have hc := abs_eq_zero.1 (TauCeti.intervalIntegral.eq_zero_of_tendsto_average_const h0)
   exact eq_zero_or_one_of_sq_eq_self (by simpa only [pow_two] using (sub_eq_zero.mp hc).symm)
 
-/-- The total mass of a weakly mixing measure, read as a real number (`μ.real univ`), is `0` or
-`1`. An infinite measure also qualifies, since its real total mass is `0`. -/
+/-- The total mass of a weakly mixing measure, read as a real number ({lean}`μ.real univ`), is $`0`
+or $`1`. An infinite measure also qualifies, since its real total mass is $`0`. -/
 theorem IsWeaklyMixing.measureReal_univ_eq_zero_or_one (h : IsWeaklyMixing μ) :
     μ.real univ = 0 ∨ μ.real univ = 1 :=
   h.measureReal_eq_zero_or_one .univ fun t => by rw [preimage_univ]
 
-/-- **Weak mixing implies ergodicity.** A weakly mixing action of `ℝ` preserving a finite measure
-is ergodic. -/
+/-- *Weak mixing implies ergodicity.* A weakly mixing action of $`\mathbb{R}` preserving a finite
+measure is ergodic. -/
 theorem IsWeaklyMixing.ergodicVAdd [IsFiniteMeasure μ] [VAddInvariantMeasure ℝ X μ]
     (h : IsWeaklyMixing μ) : ErgodicVAdd ℝ X μ where
   aeconst_of_forall_preimage_vadd_ae_eq {s} hs hinv := by
@@ -116,8 +122,8 @@ theorem isWeaklyMixing_zero : IsWeaklyMixing (0 : Measure X) := by
   intro A B _ _
   simp
 
-/-- The action of `ℝ` on a space with at most one point is weakly mixing for a measure that is
-zero or a probability measure. -/
+/-- The action of $`\mathbb{R}` on a space with at most one point is weakly mixing for a measure
+that is zero or a probability measure. -/
 theorem isWeaklyMixing_of_subsingleton [Subsingleton X] [IsZeroOrProbabilityMeasure μ] :
     IsWeaklyMixing μ := by
   rcases eq_zero_or_isProbabilityMeasure μ with rfl | _
@@ -137,10 +143,10 @@ namespace MeasurableEmbedding
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] [AddAction ℝ X] [AddAction ℝ Y]
   {μ : Measure X} {f : X → Y}
 
-/-- **Weak mixing along an equivariant embedding**: the pushforward of a measure along an
-equivariant measurable embedding is weakly mixing exactly when the measure is. This is the
-weak-mixing analogue of `MeasurableEmbedding.ergodicSMul_map_iff` in
-`TauCeti/Dynamics/Ergodic/Action/Map.lean`. -/
+/-- *Weak mixing along an equivariant embedding*: the pushforward of a measure along an equivariant
+measurable embedding is weakly mixing exactly when the measure is. This is the weak-mixing analogue
+of {name (scope := "TauCeti.Dynamics.Ergodic.Action.Map")}`MeasurableEmbedding.ergodicSMul_map_iff`
+in {module -checked}`TauCeti.Dynamics.Ergodic.Action.Map`. -/
 theorem isWeaklyMixing_map_iff (hf : MeasurableEmbedding f)
     (hfg : ∀ (t : ℝ) x, f (t +ᵥ x) = t +ᵥ f x) :
     (μ.map f).IsWeaklyMixing ↔ μ.IsWeaklyMixing := by
@@ -155,7 +161,7 @@ theorem isWeaklyMixing_map_iff (hf : MeasurableEmbedding f)
 
 end MeasurableEmbedding
 
-/-- **Weak mixing is invariant under isomorphism**: along an equivariant measure-preserving
+/-- *Weak mixing is invariant under isomorphism*: along an equivariant measure-preserving
 measurable embedding, the target measure is weakly mixing exactly when the source measure is. -/
 theorem MeasureTheory.MeasurePreserving.isWeaklyMixing_iff {X Y : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] [AddAction ℝ X] [AddAction ℝ Y] {μ : Measure X} {ν : Measure Y}

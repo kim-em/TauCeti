@@ -11,6 +11,8 @@ public import TauCeti.InformationTheory.LabelEntropy
 import Mathlib.Analysis.Convex.Jensen
 import TauCeti.InformationTheory.PartitionEntropy.Finite
 
+set_option doc.verso true
+
 /-!
 # Finite-block entropy estimates
 

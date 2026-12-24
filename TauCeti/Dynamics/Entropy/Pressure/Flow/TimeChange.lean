@@ -8,38 +8,43 @@ module
 public import TauCeti.Dynamics.Entropy.Pressure.Flow.Bowen
 import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 import TauCeti.Data.EReal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pressure of time changes and of time-`t` maps of a flow
+# Pressure of time changes and of time-$`t` maps of a flow
 
-Let `ϕ` be a continuous real flow on a compact uniform space and `F` a continuous potential.
-Speeding the flow up by a factor `c > 0` multiplies its pressure for the potential `c • F` by `c`:
+Let $`\phi` be a continuous real flow on a compact uniform space and $`F` a continuous potential.
+Speeding the flow up by a factor $`c > 0` multiplies its pressure for the potential $`c \cdot F` by
+$`c`:
 
-```text
-flowTopologicalPressure (ϕ.timeChange c) (c • F) = c * flowTopologicalPressure ϕ F.
-```
+$$`\operatorname{flowTopologicalPressure}(\phi.\operatorname{timeChange}(c), c \cdot F)
+  = c \cdot \operatorname{flowTopologicalPressure}(\phi, F).`
 
-Equivalently, the pressure of the time-`t` map `ϕ t`, `t > 0`, for the orbit integral
-`F_t x = ∫ s in 0..t, F (ϕ s x)` is `t` times the pressure of the flow. For `F = 0` this recovers
-the proportionality `coverEntropy (ϕ t) univ = t * coverEntropy (ϕ 1) univ` of the entropy.
+Equivalently, the pressure of the time-$`t` map $`\phi t`, $`t > 0`, for the orbit integral
+$`F_t(x) = \int_0^t F(\phi(s, x))\, ds` is $`t` times the pressure of the flow. For $`F = 0` this
+recovers the proportionality
+$`\operatorname{coverEntropy}(\phi(t), \operatorname{univ}) = t \cdot \operatorname{coverEntropy}(\phi(1), \operatorname{univ})`
+of the entropy.
 
 The proof reads both pressures off the separated-set form at real time horizons
-(`Flow.flowTopologicalPressure_eq_iSup_limsup_flowPressureNetSum`): continuous-orbit Bowen nets
-over `[0,t]` for the time change are Bowen nets over `[0,c * t]` for `ϕ`, with the same weights,
-so the growth rate at each entourage is multiplied by `c`.
+({name}`Flow.flowTopologicalPressure_eq_iSup_limsup_flowPressureNetSum`): continuous-orbit Bowen
+nets over $`[0,t]` for the time change are Bowen nets over $`[0,c \cdot t]` for $`\phi`, with the
+same weights, so the growth rate at each entourage is multiplied by $`c`.
 
 ## Main results
 
-* `Flow.flowPressureNetSum_timeChange`: the Bowen net sums of the time change at horizon `t` are
-  those of `ϕ` at horizon `c * t`.
-* `TauCeti.flowTopologicalPressure_timeChange`:
-  `flowTopologicalPressure (ϕ.timeChange c) (c • F) = c * flowTopologicalPressure ϕ F`.
-* `TauCeti.topologicalPressure_flow_of_pos`: for `t > 0`,
-  `topologicalPressure (ϕ t) F_t = t * flowTopologicalPressure ϕ F`.
+* {forward}`Flow.flowPressureNetSum_timeChange`: the Bowen net sums of the time change at horizon
+  $`t` are those of $`\phi` at horizon $`c \cdot t`.
+* {forward}`TauCeti.flowTopologicalPressure_timeChange`:
+  {forward_lean (ns := TauCeti)}`∀ (X : Type) [UniformSpace X] [CompactSpace X] (ϕ : Flow ℝ X) (F : C(X, ℝ)) (c : ℝ), flowTopologicalPressure (ϕ.timeChange c) (c • F) = c * flowTopologicalPressure ϕ F`.
+* {forward}`TauCeti.topologicalPressure_flow_of_pos`: for $`t > 0`,
+  $`\operatorname{topologicalPressure}(\phi(t), F_t) = t \cdot \operatorname{flowTopologicalPressure}(\phi, F)`.
 
 ## References
 
-* R. Bowen and D. Ruelle, *The ergodic theory of Axiom A flows*, Invent. Math. 29 (1975),
+* R. Bowen and D. Ruelle, _The ergodic theory of Axiom A flows_, Invent. Math. 29 (1975),
   181–202: the pressure of a flow as the pressure of its time-one map, and (Remark 4.5) the
   rescaling of time.
 -/
@@ -53,8 +58,8 @@ variable {X : Type*}
 
 namespace Flow
 
-/-- The continuous-orbit Bowen net sums of `c • F` for the time change by `c > 0` at horizon `t`
-are those of `F` for the original flow at horizon `c * t`. -/
+/-- The continuous-orbit Bowen net sums of $`c \cdot F` for the time change by $`c > 0` at horizon
+{lean}`t` are those of {lean}`F` for the original flow at horizon $`c \cdot t`. -/
 theorem flowPressureNetSum_timeChange [TopologicalSpace X] (ϕ : Flow ℝ X) (F : C(X, ℝ))
     (U : SetRel X X) {c : ℝ} (hc : 0 < c) (t : ℝ) :
     flowPressureNetSum (ϕ.timeChange c) (c • F) U t = flowPressureNetSum ϕ F U (c * t) := by
@@ -67,8 +72,8 @@ namespace TauCeti
 
 variable [UniformSpace X] [CompactSpace X] (ϕ : Flow ℝ X) (F : C(X, ℝ))
 
-/-- Speeding a flow up by a factor `c > 0` multiplies its pressure for `c • F` by `c`:
-`P(ϕ (c * ·), c • F) = c * P(ϕ, F)`. -/
+/-- Speeding a flow up by a factor $`c > 0` multiplies its pressure for $`c \cdot F` by {lean}`c`:
+$`P(\phi(c \cdot \cdot), c \cdot F) = c \cdot P(\phi, F)`. -/
 theorem flowTopologicalPressure_timeChange {c : ℝ} (hc : 0 < c) :
     flowTopologicalPressure (ϕ.timeChange c) (c • F) = c * flowTopologicalPressure ϕ F := by
   set L : SetRel X X → EReal := fun U ↦
@@ -92,8 +97,8 @@ theorem flowTopologicalPressure_timeChange {c : ℝ} (hc : 0 < c) :
     Flow.flowTopologicalPressure_eq_iSup_limsup_flowPressureNetSum]
   simp only [hL, L, EReal.mul_iSup hc' (EReal.coe_ne_top c)]
 
-/-- For `t > 0`, the pressure of the time-`t` map of a flow for the orbit integral
-`F_t x = ∫ s in 0..t, F (ϕ s x)` is `t` times the pressure of the flow. -/
+/-- For $`t > 0`, the pressure of the time-{lean}`t` map of a flow for the orbit integral
+$`F_t(x) = \int_0^t F(\phi(s, x))\, ds` is {lean}`t` times the pressure of the flow. -/
 theorem topologicalPressure_flow_of_pos {t : ℝ} (ht : 0 < t) :
     topologicalPressure (ϕ t) (fun x ↦ ∫ s in (0 : ℝ)..t, F (ϕ s x)) =
       t * flowTopologicalPressure ϕ F := by

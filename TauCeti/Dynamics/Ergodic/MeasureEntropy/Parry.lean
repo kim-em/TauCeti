@@ -14,25 +14,28 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import TauCeti.Probability.Kernel.Invariance
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Nonnegative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parry transition probabilities for finite-type shifts
 
-The positive right Perron eigenvector normalizes the transition matrix row by row.
-Products of corresponding left and right eigenvector entries, normalized to sum to one,
-give the invariant initial distribution of the resulting Markov kernel.
-The stationary mean of the transition entropy and the measure entropy of the
-one-sided stationary chain both equal the logarithm of the Perron root.
-The Parry weight of an admissible word telescopes to the left Perron entry of its first letter
-times the right Perron entry of its last letter (`TauCeti.ParryData.mass_mul_prod_transition`).
-For an irreducible relation the Perron vectors are unique up to positive scaling, so the
-transition probabilities and state masses do not depend on the chosen Parry data
-(`TauCeti.ParryData.transition_eq_of_isIrreducible`, `TauCeti.ParryData.mass_eq_of_isIrreducible`).
+The positive right Perron eigenvector normalizes the transition matrix row by row. Products of
+corresponding left and right eigenvector entries, normalized to sum to one, give the invariant
+initial distribution of the resulting Markov kernel. The stationary mean of the transition entropy
+and the measure entropy of the one-sided stationary chain both equal the logarithm of the Perron
+root. The Parry weight of an admissible word telescopes to the left Perron entry of its first letter
+times the right Perron entry of its last letter
+({forward}`TauCeti.ParryData.mass_mul_prod_transition`). For an irreducible relation the Perron
+vectors are unique up to positive scaling, so the transition probabilities and state masses do not
+depend on the chosen Parry data ({forward}`TauCeti.ParryData.transition_eq_of_isIrreducible`,
+{forward}`TauCeti.ParryData.mass_eq_of_isIrreducible`).
 
 ## References
 
-* W. Parry, *Intrinsic Markov chains*, Trans. Amer. Math. Soc. 112 (1964), 55–66.
-* P. Walters, *An Introduction to Ergodic Theory*, GTM 79, Springer, 1982, Chapter 8.
+* W. Parry, _Intrinsic Markov chains_, Trans. Amer. Math. Soc. 112 (1964), 55–66.
+* P. Walters, _An Introduction to Ergodic Theory_, GTM 79, Springer, 1982, Chapter 8.
 -/
 
 public section
@@ -218,7 +221,7 @@ theorem log_root_nonneg : 0 ≤ Real.log P.root := by
 
 omit [Nonempty α] in
 /-- The Parry weight of an admissible word telescopes: it is the left Perron entry of its first
-letter times the right Perron entry of its last letter, divided by `root ^ n` times the
+letter times the right Perron entry of its last letter, divided by {lean}`P.root ^ n` times the
 normalization. -/
 theorem mass_mul_prod_transition {n : ℕ} {w : Fin (n + 1) → α}
     (hw : ∀ i : Fin n, A (w i.castSucc) (w i.succ)) :

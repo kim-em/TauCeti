@@ -9,42 +9,52 @@ public import TauCeti.Dynamics.Entropy.FiniteType
 public import TauCeti.Dynamics.SymbolicDynamics.FiniteType.TwoSided
 import Mathlib.Dynamics.TopologicalEntropy.Semiconj
 import Mathlib.Dynamics.TopologicalEntropy.Subset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological entropy of two-sided one-step subshifts of finite type
 
-For a finite discrete alphabet `α` and any relation `A : α → α → Bool`, the two-sided subshift of
-finite type `TauCeti.sftTwoSided A` has the topological entropy of the one-sided one, `log` of the
-spectral radius of the `0`-`1` transition matrix `M` of `A`:
+For a finite discrete alphabet $`\alpha` and any relation
+$`A : \alpha \to \alpha \to \mathrm{Bool}`, the two-sided subshift of finite type
+{forward_lean}`TauCeti.sftTwoSided A` has the topological entropy of the one-sided one, $`\log` of
+the spectral radius of the $`0`-$`1` transition matrix $`M` of $`A`:
 
-```text
-coverEntropy (shift 1) (sftTwoSided A) = log (spectralRadius ℝ M).
+```leanTerm
+fun {α : Type} [Fintype α] [UniformSpace α] [DiscreteUniformity α] (A : α → α → Bool) =>
+  Dynamics.coverEntropy (SymbolicDynamics.FullShift.shift (1 : ℤ)) (TauCeti.sftTwoSided A) =
+    ENNReal.log (spectralRadius ℝ (TauCeti.sftTransitionMatrix ℝ A))
 ```
 
-Both inequalities come from the semiconjugacies `TauCeti.restrictNat c` to the one-sided shift on
-`ℕ → α`, reading a configuration from the coordinate `c` on. Restriction to the coordinates
-`n : ℕ` is uniformly continuous; when every symbol has a predecessor it maps `sftTwoSided A` onto
-`sftOneSided A` (predecessors extend points to the left), so in that case the two-sided entropy is
-at least the one-sided one. The general lower bound goes through two-sided pruning instead, as
-described below. Conversely, an
-entourage "agree on a finite set `S ⊆ [-c, c)`" contains the pullback of the entourage "agree on
-`[0, 2 c)`" along `restrictNat (-c) : x ↦ (m ↦ x (-c + m))`, which maps `sftTwoSided A` into
-`sftOneSided A`; by Mathlib's `Dynamics.le_coverEntropyEntourage_image` the two-sided entropy
-is at most the one-sided one. This inequality needs no hypothesis on `A`.
+Both inequalities come from the semiconjugacies {forward_lean}`TauCeti.restrictNat c` to the
+one-sided shift on $`\mathbb{N} \to \alpha`, reading a configuration from the coordinate $`c` on.
+Restriction to the coordinates $`n : \mathbb{N}` is uniformly continuous; when every symbol has a
+predecessor it maps {forward_lean (ns := TauCeti)}`sftTwoSided A` onto
+{forward_lean (ns := TauCeti)}`sftOneSided A` (predecessors extend points to the left), so in that
+case the two-sided entropy is at least the one-sided one. The general lower bound goes through
+two-sided pruning instead, as described below. Conversely, an entourage "agree on a finite set
+$`S \subseteq [-c, c)`" contains the pullback of the entourage "agree on $`[0, 2 c)`" along
+$`\operatorname{restrictNat}(-c) : x \mapsto (m \mapsto x(-c + m))`, which maps
+{forward_lean (ns := TauCeti)}`sftTwoSided A` into {forward_lean (ns := TauCeti)}`sftOneSided A`; by
+Mathlib's {name}`Dynamics.le_coverEntropyEntourage_image` the two-sided entropy is at most the
+one-sided one. This inequality needs no hypothesis on $`A`.
 
-Without predecessors, `restrictNat 0` maps `sftTwoSided A` onto a shift-invariant part of
-`sftOneSided A`, whose words still grow at the rate `log ρ`: by two-sided pruning
-(`TauCeti.card_sftAdmissibleWords_le_mul_languageCount_sftTwoSided`), the admissible words of
-length `n + 2 card α + 1` are at most `card α ^ (2 card α)` times its words of length `n + 1`.
-So no symbol needs to be pruned first.
+Without predecessors, {forward_lean (ns := TauCeti)}`restrictNat 0` maps
+{forward_lean (ns := TauCeti)}`sftTwoSided A` onto a shift-invariant part of
+{forward_lean (ns := TauCeti)}`sftOneSided A`, whose words still grow at the rate $`\log \rho`: by
+two-sided pruning ({name}`TauCeti.card_sftAdmissibleWords_le_mul_languageCount_sftTwoSided`), the
+admissible words of length $`n + 2 \operatorname{card} \alpha + 1` are at most
+$`\operatorname{card} \alpha^{2 \operatorname{card} \alpha}` times its words of length $`n + 1`. So
+no symbol needs to be pruned first.
 
 ## Main results
 
-* `TauCeti.coverEntropy_shift_sftTwoSided_le_sftOneSided`: the two-sided entropy is at most the
-  one-sided one.
-* `TauCeti.log_spectralRadius_le_coverEntropy_shift_sftTwoSided`: the lower bound `log ρ`, for
-  every relation.
-* `TauCeti.coverEntropy_shift_sftTwoSided`: the entropy formula, for every relation.
+* {forward}`TauCeti.coverEntropy_shift_sftTwoSided_le_sftOneSided`: the two-sided entropy is at most
+  the one-sided one.
+* {forward}`TauCeti.log_spectralRadius_le_coverEntropy_shift_sftTwoSided`: the lower bound
+  $`\log \rho`, for every relation.
+* {forward}`TauCeti.coverEntropy_shift_sftTwoSided`: the entropy formula, for every relation.
 -/
 
 public section
@@ -58,8 +68,8 @@ variable {α : Type*}
 
 variable [UniformSpace α] [DiscreteUniformity α]
 
-/-- The topological entropy of the two-sided subshift of finite type of any relation `A` is at most
-that of the one-sided one. -/
+/-- The topological entropy of the two-sided subshift of finite type of any relation {lean}`A` is at
+most that of the one-sided one. -/
 theorem coverEntropy_shift_sftTwoSided_le_sftOneSided (A : α → α → Bool) :
     coverEntropy (shift (1 : ℤ)) (sftTwoSided A) ≤
       coverEntropy (shift (1 : ℕ)) (sftOneSided A) := by
@@ -103,11 +113,11 @@ theorem coverEntropy_shift_sftOneSided_le_sftTwoSided (A : α → α → Bool)
   exact coverEntropy_image_le_of_uniformContinuous (semiconj_restrictNat 0)
     (uniformContinuous_restrictNat 0) _
 
-/-- For a finite discrete alphabet and any relation `A`, the topological entropy of the two-sided
-subshift of finite type `sftTwoSided A` is at least `log (spectralRadius ℝ M)` for the `0`-`1`
-transition matrix `M` of `A`. No symbol needs a predecessor or a successor: the words read from
-the coordinate `0` on in `sftTwoSided A` grow at the rate of the admissible words, by two-sided
-pruning. -/
+/-- For a finite discrete alphabet and any relation {lean}`A`, the topological entropy of the
+two-sided subshift of finite type {lean}`sftTwoSided A` is at least
+$`\log(\operatorname{spectralRadius}(\mathbb{R}, M))` for the $`0`-$`1` transition matrix $`M` of
+{lean}`A`. No symbol needs a predecessor or a successor: the words read from the coordinate $`0` on
+in {lean}`sftTwoSided A` grow at the rate of the admissible words, by two-sided pruning. -/
 theorem log_spectralRadius_le_coverEntropy_shift_sftTwoSided [Fintype α] (A : α → α → Bool) :
     ENNReal.log (spectralRadius ℝ (sftTransitionMatrix ℝ A)) ≤
       coverEntropy (shift (1 : ℤ)) (sftTwoSided A) := by
@@ -119,18 +129,18 @@ theorem log_spectralRadius_le_coverEntropy_shift_sftTwoSided [Fintype α] (A : �
         coverEntropy_image_le_of_uniformContinuous (semiconj_restrictNat 0)
           (uniformContinuous_restrictNat 0) _
 
-/-- **Entropy of a two-sided subshift of finite type.** For a finite discrete alphabet and any
-relation `A`, the two-sided subshift of finite type `sftTwoSided A` has topological entropy
-`log (spectralRadius ℝ M)` for the `0`-`1` transition matrix `M` of `A`. Symbols without
-predecessors or successors need not be pruned first. -/
+/-- *Entropy of a two-sided subshift of finite type.* For a finite discrete alphabet and any
+relation {lean}`A`, the two-sided subshift of finite type {lean}`sftTwoSided A` has topological
+entropy $`\log(\operatorname{spectralRadius}(\mathbb{R}, M))` for the $`0`-$`1` transition matrix
+$`M` of {lean}`A`. Symbols without predecessors or successors need not be pruned first. -/
 theorem coverEntropy_shift_sftTwoSided [Fintype α] (A : α → α → Bool) :
     coverEntropy (shift (1 : ℤ)) (sftTwoSided A) =
       ENNReal.log (spectralRadius ℝ (sftTransitionMatrix ℝ A)) :=
   le_antisymm ((coverEntropy_shift_sftTwoSided_le_sftOneSided A).trans_eq
     (coverEntropy_shift_sftOneSided A)) (log_spectralRadius_le_coverEntropy_shift_sftTwoSided A)
 
-/-- The `liminf` topological entropy of a two-sided subshift of finite type is also
-`log (spectralRadius ℝ M)`, for every relation. -/
+/-- The $`\liminf` topological entropy of a two-sided subshift of finite type is also
+$`\log(\operatorname{spectralRadius}(\mathbb{R}, M))`, for every relation. -/
 theorem coverEntropyInf_shift_sftTwoSided [Fintype α] (A : α → α → Bool) :
     coverEntropyInf (shift (1 : ℤ)) (sftTwoSided A) =
       ENNReal.log (spectralRadius ℝ (sftTransitionMatrix ℝ A)) :=

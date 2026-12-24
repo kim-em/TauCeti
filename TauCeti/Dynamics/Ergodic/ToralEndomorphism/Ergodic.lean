@@ -14,49 +14,55 @@ import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodicity of toral endomorphisms by Fourier series
 
-For an integer matrix `A` with `det A ≠ 0`, the toral endomorphism `T = toralEndomorphism A` of
-`UnitAddTorus ι` pulls the Fourier monomial `mFourier n` back to `mFourier (Aᵀ *ᵥ n)`
-(`Matrix.mFourier_smulVecHom`). Since `T` preserves the Haar probability, the Fourier coefficient
-of `f ∘ T` at `Aᵀ *ᵥ n` is the coefficient of `f` at `n`. Hence the Fourier coefficients of a
-`T`-invariant function are constant along the orbits of the frequency map `n ↦ Aᵀ *ᵥ n` on
-`ι → ℤ`.
+For an integer matrix $`A` with $`\det A \ne 0`, the toral endomorphism
+$`T = \operatorname{toralEndomorphism}(A)` of {forward_lean}`UnitAddTorus ι` pulls the Fourier
+monomial $`\operatorname{mFourier}(n)` back to $`\operatorname{mFourier}(A^T n)`
+({name}`Matrix.mFourier_smulVecHom`). Since $`T` preserves the Haar probability, the Fourier
+coefficient of $`f \circ T` at $`A^T n` is the coefficient of $`f` at $`n`. Hence the Fourier
+coefficients of a $`T`-invariant function are constant along the orbits of the frequency map
+$`n \mapsto A^T n` on $`\iota \to \mathbb{Z}`.
 
-* If no nonzero frequency has a finite orbit, the coefficients of the indicator of an invariant
-  set vanish off `0` by Parseval's identity, so the set has measure `0` or `1`, and `T` is ergodic
-  (`TauCeti.ergodic_toralEndomorphism_of_forall_infinite`).
-* If a nonzero frequency `n` has a finite orbit `O`, the trigonometric polynomial
-  `∑ m ∈ O, mFourier m` is invariant and has Fourier coefficient `1` at `n ≠ 0`, so it is not
-  almost everywhere constant, and `T` is not ergodic.
+* If no nonzero frequency has a finite orbit, the coefficients of the indicator of an invariant set
+  vanish off $`0` by Parseval's identity, so the set has measure $`0` or $`1`, and $`T` is ergodic
+  ({forward}`TauCeti.ergodic_toralEndomorphism_of_forall_infinite`).
+* If a nonzero frequency $`n` has a finite orbit $`O`, the trigonometric polynomial
+  $`\sum_{m \in O} \operatorname{mFourier}(m)` is invariant and has Fourier coefficient $`1` at
+  $`n \ne 0`, so it is not almost everywhere constant, and $`T` is not ergodic.
 
-Measure preservation alone forces `det A ≠ 0`: a nonzero kernel vector `n` of `Aᵀ` would pull
-`mFourier n`, of integral `0`, back to the constant `1`
-(`TauCeti.det_ne_zero_of_measurePreserving_toralEndomorphism`, packaged with the converse as
-`TauCeti.measurePreserving_toralEndomorphism_iff`). So neither direction needs a determinant
-hypothesis.
+Measure preservation alone forces $`\det A \ne 0`: a nonzero kernel vector $`n` of $`A^T` would pull
+$`\operatorname{mFourier}(n)`, of integral $`0`, back to the constant $`1`
+({forward}`TauCeti.det_ne_zero_of_measurePreserving_toralEndomorphism`, packaged with the converse
+as {forward}`TauCeti.measurePreserving_toralEndomorphism_iff`). So neither direction needs a
+determinant hypothesis.
 
-Together: `T` is ergodic iff every nonzero frequency has an infinite orbit under `Aᵀ`
-(`TauCeti.ergodic_toralEndomorphism_iff`). This is the Fourier criterion of the statement that a
-toral endomorphism is ergodic iff no eigenvalue of `A` is a root of unity.
+Together: $`T` is ergodic iff every nonzero frequency has an infinite orbit under $`A^T`
+({forward}`TauCeti.ergodic_toralEndomorphism_iff`). This is the Fourier criterion of the statement
+that a toral endomorphism is ergodic iff no eigenvalue of $`A` is a root of unity.
 
 ## Main results
 
-* `TauCeti.mFourierCoeff_comp_toralEndomorphism`: the Fourier coefficients of `f ∘ T` along the
-  frequency map, with the invariant forms `TauCeti.mFourierCoeff_transpose_mulVec_of_comp_eq` and
-  `TauCeti.mFourierCoeff_iterate_transpose_mulVec_of_comp_eq`.
-* `TauCeti.measurePreserving_toralEndomorphism_iff`: a toral endomorphism preserves the Haar
-  probability iff `det A ≠ 0`.
-* `TauCeti.ergodic_toralEndomorphism_of_forall_infinite`,
-  `TauCeti.not_ergodic_toralEndomorphism_of_finite`, `TauCeti.ergodic_toralEndomorphism_iff`.
+* {forward}`TauCeti.mFourierCoeff_comp_toralEndomorphism`: the Fourier coefficients of $`f \circ T`
+  along the frequency map, with the invariant forms
+  {forward}`TauCeti.mFourierCoeff_transpose_mulVec_of_comp_eq` and
+  {forward}`TauCeti.mFourierCoeff_iterate_transpose_mulVec_of_comp_eq`.
+* {forward}`TauCeti.measurePreserving_toralEndomorphism_iff`: a toral endomorphism preserves the
+  Haar probability iff $`\det A \ne 0`.
+* {forward}`TauCeti.ergodic_toralEndomorphism_of_forall_infinite`,
+  {forward}`TauCeti.not_ergodic_toralEndomorphism_of_finite`,
+  {forward}`TauCeti.ergodic_toralEndomorphism_iff`.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Chapter 1, §1.5 (ergodicity of endomorphisms of compact abelian groups and of tori).
-* M. Einsiedler and T. Ward, *Ergodic Theory with a view towards Number Theory*, Graduate Texts in
+* M. Einsiedler and T. Ward, _Ergodic Theory with a view towards Number Theory_, Graduate Texts in
   Mathematics 259, Springer, 2011, Chapter 2.
 -/
 
@@ -69,8 +75,9 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℤ}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Fourier coefficients of a pullback by a toral endomorphism.** For `det A ≠ 0`, the Fourier
-coefficient of `f ∘ toralEndomorphism A` at `Aᵀ *ᵥ n` is the Fourier coefficient of `f` at `n`. -/
+/-- *Fourier coefficients of a pullback by a toral endomorphism.* For {lean}`det A ≠ 0`, the Fourier
+coefficient of {lean}`f ∘ toralEndomorphism A` at {lean}`Aᵀ *ᵥ n` is the Fourier coefficient of
+{lean}`f` at {lean}`n`. -/
 theorem mFourierCoeff_comp_toralEndomorphism (hA : A.det ≠ 0) {f : UnitAddTorus ι → E}
     (hf : AEStronglyMeasurable f volume) (n : ι → ℤ) :
     mFourierCoeff (f ∘ toralEndomorphism A) (Aᵀ *ᵥ n) = mFourierCoeff f n := by
@@ -83,8 +90,8 @@ theorem mFourierCoeff_comp_toralEndomorphism (hA : A.det ≠ 0) {f : UnitAddToru
   simp only [Function.comp_apply]
   rw [toralEndomorphism_def, mFourier_smulVecHom, mulVec_neg]
 
-/-- The Fourier coefficients of a function invariant almost everywhere under the toral
-endomorphism of `A`, `det A ≠ 0`, are invariant under the frequency map `n ↦ Aᵀ *ᵥ n`. -/
+/-- The Fourier coefficients of a function invariant almost everywhere under the toral endomorphism
+of {lean}`A`, {lean}`det A ≠ 0`, are invariant under the frequency map $`n \mapsto A^T n`. -/
 theorem mFourierCoeff_transpose_mulVec_of_comp_eq (hA : A.det ≠ 0) {f : UnitAddTorus ι → E}
     (hf : AEStronglyMeasurable f volume) (hinv : f ∘ toralEndomorphism A =ᵐ[volume] f)
     (n : ι → ℤ) : mFourierCoeff f (Aᵀ *ᵥ n) = mFourierCoeff f n := by
@@ -92,7 +99,7 @@ theorem mFourierCoeff_transpose_mulVec_of_comp_eq (hA : A.det ≠ 0) {f : UnitAd
   rw [← mFourierCoeff_comp_toralEndomorphism hA hf n, UnitAddTorus.mFourierCoeff_congr_ae hinv]
 
 /-- The Fourier coefficients of a function invariant almost everywhere under the toral
-endomorphism of `A`, `det A ≠ 0`, are constant along the orbits of the frequency map. -/
+endomorphism of {lean}`A`, {lean}`det A ≠ 0`, are constant along the orbits of the frequency map. -/
 theorem mFourierCoeff_iterate_transpose_mulVec_of_comp_eq (hA : A.det ≠ 0)
     {f : UnitAddTorus ι → E} (hf : AEStronglyMeasurable f volume)
     (hinv : f ∘ toralEndomorphism A =ᵐ[volume] f) (n : ι → ℤ) (k : ℕ) :
@@ -102,9 +109,9 @@ theorem mFourierCoeff_iterate_transpose_mulVec_of_comp_eq (hA : A.det ≠ 0)
   | succ k ih =>
     rw [Function.iterate_succ_apply', mFourierCoeff_transpose_mulVec_of_comp_eq hA hf hinv, ih]
 
-/-- **Measure preservation forces `det A ≠ 0`.** If the toral endomorphism of `A` preserves the
-Haar probability, then `det A ≠ 0`: a nonzero kernel vector `n` of `Aᵀ` would pull `mFourier n`,
-of integral `0`, back to the constant `1`. -/
+/-- *Measure preservation forces {lean}`det A ≠ 0`.* If the toral endomorphism of {lean}`A`
+preserves the Haar probability, then {lean}`det A ≠ 0`: a nonzero kernel vector $`n` of $`A^T` would
+pull $`\operatorname{mFourier}(n)`, of integral $`0`, back to the constant $`1`. -/
 theorem det_ne_zero_of_measurePreserving_toralEndomorphism
     (hT : MeasurePreserving (toralEndomorphism A) volume volume) : A.det ≠ 0 := by
   intro hA
@@ -115,16 +122,17 @@ theorem det_ne_zero_of_measurePreserving_toralEndomorphism
     UnitAddTorus.mFourierCoeff_mFourier, Pi.single_eq_of_ne' hn] at h
   simp [toralEndomorphism_def, mFourier_smulVecHom, hker, mFourier_zero] at h
 
-/-- The toral endomorphism of an integer matrix `A` preserves the Haar probability iff
-`det A ≠ 0`. -/
+/-- The toral endomorphism of an integer matrix {lean}`A` preserves the Haar probability iff
+{lean}`det A ≠ 0`. -/
 theorem measurePreserving_toralEndomorphism_iff :
     MeasurePreserving (toralEndomorphism A) volume volume ↔ A.det ≠ 0 :=
   ⟨det_ne_zero_of_measurePreserving_toralEndomorphism, measurePreserving_toralEndomorphism⟩
 
 omit [DecidableEq ι] in
-/-- **Ergodicity from infinite frequency orbits.** If every nonzero frequency `n : ι → ℤ` has an
-infinite orbit under `n ↦ Aᵀ *ᵥ n`, the toral endomorphism of `A` is ergodic for the Haar
-probability. Such an `A` has `det A ≠ 0`: a nonzero kernel vector of `Aᵀ` has orbit `{n, 0}`. -/
+/-- *Ergodicity from infinite frequency orbits.* If every nonzero frequency
+$`n : \iota \to \mathbb{Z}` has an infinite orbit under $`n \mapsto A^T n`, the toral endomorphism
+of {lean}`A` is ergodic for the Haar probability. Such an {lean}`A` has $`\det A \ne 0`: a nonzero
+kernel vector of $`A^T` has orbit $`\{n, 0\}`. -/
 theorem ergodic_toralEndomorphism_of_forall_infinite
     (h : ∀ n : ι → ℤ, n ≠ 0 → (range fun k : ℕ ↦ (Aᵀ *ᵥ ·)^[k] n).Infinite) :
     Ergodic (toralEndomorphism A) volume := by
@@ -165,9 +173,9 @@ theorem ergodic_toralEndomorphism_of_forall_infinite
   · exact .inr ((prob_compl_eq_zero_iff hs).2 ((ENNReal.toReal_eq_one_iff _).1 h1))
 
 omit [DecidableEq ι] in
-/-- **Non-ergodicity from a finite frequency orbit.** If some nonzero frequency has a finite orbit
-under `n ↦ Aᵀ *ᵥ n`, the toral endomorphism of `A` is not ergodic: the sum of the monomials over
-the orbit is an invariant function that is not almost everywhere constant. -/
+/-- *Non-ergodicity from a finite frequency orbit.* If some nonzero frequency has a finite orbit
+under $`n \mapsto A^T n`, the toral endomorphism of {lean}`A` is not ergodic: the sum of the
+monomials over the orbit is an invariant function that is not almost everywhere constant. -/
 theorem not_ergodic_toralEndomorphism_of_finite {n : ι → ℤ} (hn : n ≠ 0)
     (hfin : (range fun k : ℕ ↦ (Aᵀ *ᵥ ·)^[k] n).Finite) :
     ¬ Ergodic (toralEndomorphism A) volume := by
@@ -205,9 +213,9 @@ theorem not_ergodic_toralEndomorphism_of_finite {n : ι → ℤ} (hn : n ≠ 0)
   exact one_ne_zero h1
 
 omit [DecidableEq ι] in
-/-- **Fourier criterion for ergodicity of toral endomorphisms.** The toral endomorphism of an
-integer matrix `A` is ergodic for the Haar probability iff every nonzero frequency `n : ι → ℤ` has
-an infinite orbit under `n ↦ Aᵀ *ᵥ n`. -/
+/-- *Fourier criterion for ergodicity of toral endomorphisms.* The toral endomorphism of an integer
+matrix {lean}`A` is ergodic for the Haar probability iff every nonzero frequency
+$`n : \iota \to \mathbb{Z}` has an infinite orbit under $`n \mapsto A^T n`. -/
 theorem ergodic_toralEndomorphism_iff :
     Ergodic (toralEndomorphism A) volume ↔
       ∀ n : ι → ℤ, n ≠ 0 → (range fun k : ℕ ↦ (Aᵀ *ᵥ ·)^[k] n).Infinite :=

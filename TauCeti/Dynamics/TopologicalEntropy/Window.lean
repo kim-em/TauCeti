@@ -7,35 +7,38 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.NetEntropy
 public import TauCeti.Analysis.Asymptotics.ExpGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing scales of topological entropy through a time window
 
-If closeness at a coarse scale `V` during a window of times forces closeness at a fine scale `U`,
+If closeness at a coarse scale $`V` during a window of times forces closeness at a fine scale $`U`,
 then dynamical nets at the fine scale give dynamical nets at the coarse scale for a slightly
 longer time. Since a shift of the time does not change the exponential growth rate
-(`Monotone.expGrowthSup_comp_add`), the topological entropy is then computed at the single
-scale `V`.
+({name}`Monotone.expGrowthSup_comp_add`), the topological entropy is then computed at the single
+scale $`V`.
 
 ## Main results
 
-* `TauCeti.netMaxcard_le_netMaxcard_add_of_window`: for a permutation `T`, if pairs `V`-close at
-  all times `|i| ≤ N` are `U`-close, then `T ^ (-N)` carries `(U, n)`-nets of the space to
-  `(V, n + 2 N)`-nets.
-* `TauCeti.netMaxcard_le_netMaxcard_add_of_forward_window`: the forward version for a map `T`
-  and times `i ≤ N`, where `(U, n)`-nets are themselves `(V, n + N)`-nets.
-* `TauCeti.coverEntropy_eq_netEntropyEntourage_of_window`: if every scale of a basis of the
-  uniformity compares in this way with `V ∈ 𝓤 X`, then
-  `coverEntropy T F = netEntropyEntourage T F V`.
-* `TauCeti.coverEntropy_lt_top_of_window`: under the same hypothesis, the entropy of `T` on a
-  compact invariant set is finite.
+* {forward}`TauCeti.netMaxcard_le_netMaxcard_add_of_window`: for a permutation $`T`, if pairs
+  $`V`-close at all times $`|i| \le N` are $`U`-close, then $`T^{-N}` carries $`(U, n)`-nets of the
+  space to $`(V, n + 2 N)`-nets.
+* {forward}`TauCeti.netMaxcard_le_netMaxcard_add_of_forward_window`: the forward version for a map
+  $`T` and times $`i \le N`, where $`(U, n)`-nets are themselves $`(V, n + N)`-nets.
+* {forward}`TauCeti.coverEntropy_eq_netEntropyEntourage_of_window`: if every scale of a basis of the
+  uniformity compares in this way with $`V \in \mathcal{U} X`, then
+  $`\operatorname{coverEntropy}(T, F) = \operatorname{netEntropyEntourage}(T, F, V)`.
+* {forward}`TauCeti.coverEntropy_lt_top_of_window`: under the same hypothesis, the entropy of $`T`
+  on a compact invariant set is finite.
 
 These are the comparisons in the proof that the entropy of an expansive homeomorphism is computed
 at one scale.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, proof of Theorem 7.11.
 -/
 
@@ -48,10 +51,11 @@ open scoped ENNReal Uniformity
 
 variable {X : Type*}
 
-/-- **Comparison of scales through a two-sided window.** Let `T` be a permutation and `U`, `V`
-relations such that a pair is `U`-related as soon as its images under `T ^ i` are `V`-related for
-all `|i| ≤ N`. Then a `(U, n)`-dynamical net of the whole space is carried by `T ^ (-N)` to a
-`(V, n + 2 N)`-dynamical net, so `netMaxcard T univ U n ≤ netMaxcard T univ V (n + 2 N)`. -/
+/-- *Comparison of scales through a two-sided window.* Let {lean}`T` be a permutation and {lean}`U`,
+{lean}`V` relations such that a pair is {lean}`U`-related as soon as its images under $`T^i` are
+{lean}`V`-related for all $`|i| \le N`. Then a $`(U, n)`-dynamical net of the whole space is carried
+by $`T^{-N}` to a $`(V, n + 2 N)`-dynamical net, so
+{lean}`netMaxcard T univ U n ≤ netMaxcard T univ V (n + 2 * N)`. -/
 theorem netMaxcard_le_netMaxcard_add_of_window (T : Equiv.Perm X) {U V : SetRel X X} {N : ℕ}
     (hwin : ∀ x y, (∀ i : ℤ, |i| ≤ N → ((T ^ i) x, (T ^ i) y) ∈ V) → (x, y) ∈ U) (n : ℕ) :
     netMaxcard T univ U n ≤ netMaxcard T univ V (n + 2 * N) := by
@@ -97,10 +101,10 @@ theorem netMaxcard_le_netMaxcard_add_of_window (T : Equiv.Perm X) {U V : SetRel 
     rwa [e₁, e₂]
   exact hs.2 hx hy hxy |>.ne_of_mem (key x hzx) (key y hzy) rfl
 
-/-- **Comparison of scales through a forward window.** Let `T` be a map and `U`, `V` relations
-such that a pair is `U`-related as soon as its images under `T^[i]` are `V`-related for all
-`i ≤ N`. Then every `(U, n)`-dynamical net is a `(V, n + N)`-dynamical net, so
-`netMaxcard T F U n ≤ netMaxcard T F V (n + N)`. -/
+/-- *Comparison of scales through a forward window.* Let {lean}`T` be a map and {lean}`U`, {lean}`V`
+relations such that a pair is {lean}`U`-related as soon as its images under $`T^i` are
+{lean}`V`-related for all $`i \le N`. Then every $`(U, n)`-dynamical net is a
+$`(V, n + N)`-dynamical net, so {lean}`netMaxcard T F U n ≤ netMaxcard T F V (n + N)`. -/
 theorem netMaxcard_le_netMaxcard_add_of_forward_window (T : X → X) (F : Set X)
     {U V : SetRel X X} {N : ℕ}
     (hwin : ∀ x y, (∀ i ≤ N, (T^[i] x, T^[i] y) ∈ V) → (x, y) ∈ U) (n : ℕ) :
@@ -119,10 +123,11 @@ theorem netMaxcard_le_netMaxcard_add_of_forward_window (T : X → X) (F : Set X)
 
 variable [UniformSpace X]
 
-/-- **Entropy at a single scale.** Let `V ∈ 𝓤 X` and let `s` be a basis of the uniformity such
-that for each `s i` some time shift `N` gives `netMaxcard T F (s i) n ≤ netMaxcard T F V (n + N)`
-for all `n`. Then the topological entropy of `T` on `F` is the growth rate of the largest
-dynamical nets for `V`. -/
+/-- *Entropy at a single scale.* Let {lean}`V ∈ 𝓤 X` and let {lean}`s` be a basis of the uniformity
+such that for each $`s(i)` some time shift $`N` gives
+$`\operatorname{netMaxcard}(T, F, s(i), n) \le \operatorname{netMaxcard}(T, F, V, n + N)` for all
+$`n`. Then the topological entropy of {lean}`T` on {lean}`F` is the growth rate of the largest
+dynamical nets for {lean}`V`. -/
 theorem coverEntropy_eq_netEntropyEntourage_of_window {ι : Sort*} {p : ι → Prop}
     {s : ι → SetRel X X} (hb : (𝓤 X).HasBasis p s) {T : X → X} {F : Set X} {V : SetRel X X}
     (hV : V ∈ 𝓤 X)
@@ -138,9 +143,9 @@ theorem coverEntropy_eq_netEntropyEntourage_of_window {ι : Sort*} {p : ι → P
     _ = netEntropyEntourage T F V :=
         (ENat.toENNReal_mono.comp (netMaxcard_monotone_time T F V)).expGrowthSup_comp_add N
 
-/-- **Finite entropy from a window.** Under the hypotheses of
-`TauCeti.coverEntropy_eq_netEntropyEntourage_of_window`, the topological entropy of `T` on a
-compact invariant set `F` is finite. -/
+/-- *Finite entropy from a window.* Under the hypotheses of
+{name}`TauCeti.coverEntropy_eq_netEntropyEntourage_of_window`, the topological entropy of {lean}`T`
+on a compact invariant set {lean}`F` is finite. -/
 theorem coverEntropy_lt_top_of_window {ι : Sort*} {p : ι → Prop} {s : ι → SetRel X X}
     (hb : (𝓤 X).HasBasis p s) {T : X → X} {F : Set X} {V : SetRel X X} (hV : V ∈ 𝓤 X)
     (hwin : ∀ i, p i → ∃ N : ℕ, ∀ n, netMaxcard T F (s i) n ≤ netMaxcard T F V (n + N))

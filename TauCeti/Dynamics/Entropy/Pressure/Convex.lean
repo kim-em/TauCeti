@@ -10,31 +10,38 @@ import Mathlib.Analysis.MeanInequalities
 import TauCeti.Analysis.Asymptotics.ExpGrowth
 import TauCeti.Data.EReal.Operations
 import TauCeti.Dynamics.BirkhoffSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of topological pressure
 
-For a map `T : X → X` of a uniform space, the topological pressure `φ ↦ P(T, φ)` is convex:
-for `0 ≤ t ≤ 1`, `P(T, t • φ + (1 - t) • ψ) ≤ t * P(T, φ) + (1 - t) * P(T, ψ)` in `EReal`,
-unless one of `P(T, φ)` and `P(T, ψ)` is `⊤` and the other `⊥`. The proof applies Hölder's
-inequality with exponents `1 / t` and `1 / (1 - t)` to the sum over each dynamical net: the weight
-of the combined potential at `x` is
-`exp (birkhoffSum T φ n x) ^ t * exp (birkhoffSum T ψ n x) ^ (1 - t)`.
+For a map $`T : X \to X` of a uniform space, the topological pressure
+$`\varphi \mapsto P(T, \varphi)` is convex: for $`0 \le t \le 1`,
+$`P(T, t \cdot \varphi + (1 - t) \cdot \psi) \le t \cdot P(T, \varphi) + (1 - t) \cdot P(T, \psi)`
+in {name}`EReal`, unless one of $`P(T, \varphi)` and $`P(T, \psi)` is {lean}`(⊤ : EReal)` and the
+other {lean}`(⊥ : EReal)`. The proof applies Hölder's inequality with exponents $`1 / t` and
+$`1 / (1 - t)` to the sum over each dynamical net: the weight of the combined potential at $`x` is
+$`\exp(\operatorname{birkhoffSum}(T, \varphi, n, x))^t \cdot \exp(\operatorname{birkhoffSum}(T, \psi, n, x))^{1 - t}`.
 
-The hypotheses exclude only the indeterminate sum `⊤ + ⊥` on the right, where the pressure of
-one potential grows faster than any exponential and that of the other decays faster. When one
-pressure is `⊤` and the other is not `⊥`, the right-hand side is `⊤`.
+The hypotheses exclude only the indeterminate sum {lean}`(⊤ : EReal) + ⊥` on the right, where the
+pressure of one potential grows faster than any exponential and that of the other decays faster.
+When one pressure is {lean}`(⊤ : EReal)` and the other is not {lean}`(⊥ : EReal)`, the right-hand
+side is {lean}`(⊤ : EReal)`.
 
 ## Main results
 
-* `TauCeti.pressureNetSum_smul_add_smul_le`: the pressure sum of `t • φ + (1 - t) • ψ` is at most
-  `pressureNetSum T φ U n ^ t * pressureNetSum T ψ U n ^ (1 - t)`.
-* `TauCeti.netPressureEntourage_smul_add_smul_le`: convexity of the pressure at an entourage.
-* `TauCeti.topologicalPressure_smul_add_smul_le`: convexity of the topological pressure.
+* {forward}`TauCeti.pressureNetSum_smul_add_smul_le`: the pressure sum of
+  $`t \cdot \varphi + (1 - t) \cdot \psi` is at most
+  {forward_lean (ns := TauCeti)}`pressureNetSum T φ U n ^ t * pressureNetSum T ψ U n ^ (1 - t)`.
+* {forward}`TauCeti.netPressureEntourage_smul_add_smul_le`: convexity of the pressure at an
+  entourage.
+* {forward}`TauCeti.topologicalPressure_smul_add_smul_le`: convexity of the topological pressure.
 
 ## References
 
-* Peter Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* Peter Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Theorem 9.7: convexity of the pressure, proved by Hölder's inequality on the sums over
   separated sets.
 -/
@@ -48,8 +55,9 @@ open scoped ENNReal Uniformity
 
 variable {X : Type*} {T : X → X} {φ ψ : X → ℝ} {U : SetRel X X} {t : ℝ}
 
-/-- The Birkhoff sums of `t • φ + (1 - t) • ψ` give the weights
-`exp (birkhoffSum T φ n x) ^ t * exp (birkhoffSum T ψ n x) ^ (1 - t)`. -/
+/-- The Birkhoff sums of $`t \cdot \varphi + (1 - t) \cdot \psi` give the weights
+$`\exp(\operatorname{birkhoffSum}(T, \varphi, n, x))^t \cdot \exp(\operatorname{birkhoffSum}(T, \psi, n, x))^{1 - t}`.
+-/
 private theorem ofReal_exp_birkhoffSum_smul_add_smul (T : X → X) (φ ψ : X → ℝ) (t : ℝ) (n : ℕ)
     (x : X) :
     ENNReal.ofReal (Real.exp (birkhoffSum T (t • φ + (1 - t) • ψ) n x)) =
@@ -64,8 +72,9 @@ private theorem ofReal_exp_birkhoffSum_smul_add_smul (T : X → X) (φ ψ : X �
     ← Real.exp_mul, ← Real.exp_mul, ← Real.exp_add]
   ring_nf
 
-/-- **Hölder's inequality for pressure sums.** For `0 < t < 1`, the pressure sum of
-`t • φ + (1 - t) • ψ` is at most `pressureNetSum T φ U n ^ t * pressureNetSum T ψ U n ^ (1 - t)`.
+/-- *Hölder's inequality for pressure sums.* For $`0 < t < 1`, the pressure sum of
+$`t \cdot \varphi + (1 - t) \cdot \psi` is at most
+{lean}`pressureNetSum T φ U n ^ t * pressureNetSum T ψ U n ^ (1 - t)`.
 -/
 theorem pressureNetSum_smul_add_smul_le (ht₀ : 0 < t) (ht₁ : t < 1) (T : X → X) (φ ψ : X → ℝ)
     (U : SetRel X X) (n : ℕ) :
@@ -93,9 +102,10 @@ theorem pressureNetSum_smul_add_smul_le (ht₀ : 0 < t) (ht₁ : t < 1) (T : X �
         · exact hs.sum_le_pressureNetSum
         · exact hs.sum_le_pressureNetSum
 
-/-- **Convexity at an entourage.** For `0 < t < 1`, unless one of the pressures of `φ` and `ψ`
-at the entourage `U` is `⊤` and the other `⊥`, the pressure of `t • φ + (1 - t) • ψ` at `U` is at
-most `t * netPressureEntourage T φ U + (1 - t) * netPressureEntourage T ψ U`. -/
+/-- *Convexity at an entourage.* For $`0 < t < 1`, unless one of the pressures of {lean}`φ` and
+{lean}`ψ` at the entourage {lean}`U` is {lean}`(⊤ : EReal)` and the other {lean}`(⊥ : EReal)`, the
+pressure of $`t \cdot \varphi + (1 - t) \cdot \psi` at {lean}`U` is at most
+{lean}`t * netPressureEntourage T φ U + (1 - t) * netPressureEntourage T ψ U`. -/
 theorem netPressureEntourage_smul_add_smul_le (ht₀ : 0 < t) (ht₁ : t < 1)
     (h : netPressureEntourage T φ U ≠ ⊤ ∨ netPressureEntourage T ψ U ≠ ⊥)
     (h' : netPressureEntourage T φ U ≠ ⊥ ∨ netPressureEntourage T ψ U ≠ ⊤) :
@@ -119,8 +129,9 @@ theorem netPressureEntourage_smul_add_smul_le (ht₀ : 0 < t) (ht₁ : t < 1)
     rw [expGrowthSup_rpow ht₀.le]
     simp [EReal.mul_ne_top, ht₀.le, hφ]
 
-/-- **Convexity of topological pressure.** For `0 ≤ t ≤ 1`, unless one of `P(T, φ)` and
-`P(T, ψ)` is `⊤` and the other `⊥`, `P(T, t • φ + (1 - t) • ψ) ≤ t * P(T, φ) + (1 - t) * P(T, ψ)`.
+/-- *Convexity of topological pressure.* For $`0 \le t \le 1`, unless one of $`P(T, \varphi)` and
+$`P(T, \psi)` is {lean}`(⊤ : EReal)` and the other {lean}`(⊥ : EReal)`,
+$`P(T, t \cdot \varphi + (1 - t) \cdot \psi) \le t \cdot P(T, \varphi) + (1 - t) \cdot P(T, \psi)`.
 -/
 theorem topologicalPressure_smul_add_smul_le [UniformSpace X] (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1)
     (h : topologicalPressure T φ ≠ ⊤ ∨ topologicalPressure T ψ ≠ ⊥)

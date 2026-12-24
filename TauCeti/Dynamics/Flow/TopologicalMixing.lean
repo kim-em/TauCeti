@@ -12,32 +12,35 @@ import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topologically mixing flows
 
-A flow `ϕ` is *topologically mixing* when for all nonempty open sets `U` and `V` the image
-`ϕ t '' U` meets `V` at every large time `t`. This is the continuous-time form of
-`TauCeti.IsTopologicallyMixing` for maps.
+A flow $`\phi` is _topologically mixing_ when for all nonempty open sets $`U` and $`V` the image
+$`\phi t '' U` meets $`V` at every large time $`t`. This is the continuous-time form of
+{name}`TauCeti.IsTopologicallyMixing` for maps.
 
 ## Main definitions
 
-* `Flow.IsTopologicallyMixing ϕ`: the flow `ϕ` is topologically mixing.
+* {forward_lean}`Flow.IsTopologicallyMixing ϕ`: the flow $`\phi` is topologically mixing.
 
 ## Main results
 
-* `Flow.IsTopologicallyMixing.isTopologicallyTransitive_restrictNonneg`,
-  `Flow.IsTopologicallyMixing.isTopologicallyTransitive`: a mixing flow is transitive in forward
-  time, hence also in signed time.
-* `Flow.IsTopologicallyMixing.of_isSemiconjugacy`: mixing passes to factors.
-* `Homeomorph.isTopologicallyMixing_conjFlow_iff`: mixing is invariant under conjugacy by a
+* {forward}`Flow.IsTopologicallyMixing.isTopologicallyTransitive_restrictNonneg`,
+  {forward}`Flow.IsTopologicallyMixing.isTopologicallyTransitive`: a mixing flow is transitive in
+  forward time, hence also in signed time.
+* {forward}`Flow.IsTopologicallyMixing.of_isSemiconjugacy`: mixing passes to factors.
+* {forward}`Homeomorph.isTopologicallyMixing_conjFlow_iff`: mixing is invariant under conjugacy by a
   homeomorphism.
-* `Flow.isTopologicallyMixing_iff_apply`: a real flow is mixing if and only if its time-`t` map is
-  mixing, for any `t > 0`. The forward implication restricts to the times `n t`; the converse
-  covers the offsets `[0, t]` by finitely many short intervals, along each of which a fixed open
-  set flows into `V`.
-* `Flow.not_isTopologicallyMixing_of_apply_eq_id`: a real flow on a Hausdorff space with two points
-  whose time-`t` map is the identity for some `t > 0` is not mixing.
+* {forward}`Flow.isTopologicallyMixing_iff_apply`: a real flow is mixing if and only if its
+  time-$`t` map is mixing, for any $`t > 0`. The forward implication restricts to the times $`n t`;
+  the converse covers the offsets $`[0, t]` by finitely many short intervals, along each of which a
+  fixed open set flows into $`V`.
+* {forward}`Flow.not_isTopologicallyMixing_of_apply_eq_id`: a real flow on a Hausdorff space with
+  two points whose time-$`t` map is the identity for some $`t > 0` is not mixing.
 -/
 
 public section
@@ -52,8 +55,8 @@ section Monoid
 
 variable [AddMonoid τ] [Preorder τ]
 
-/-- A flow is *topologically mixing* when for nonempty open sets `U` and `V` the image
-`ϕ t '' U` meets `V` at every large time `t`. -/
+/-- A flow is _topologically mixing_ when for nonempty open sets $`U` and $`V` the image
+$`\phi t '' U` meets $`V` at every large time $`t`. -/
 def IsTopologicallyMixing (ϕ : Flow τ X) : Prop :=
   ∀ ⦃U V : Set X⦄, IsOpen U → U.Nonempty → IsOpen V → V.Nonempty →
     ∀ᶠ t in atTop, (ϕ t '' U ∩ V).Nonempty
@@ -66,8 +69,8 @@ theorem isTopologicallyMixing_iff :
       ∀ᶠ t in atTop, (ϕ t '' U ∩ V).Nonempty :=
   Iff.rfl
 
-/-- **Mixing implies forward transitivity**: nonempty open sets `U` and `V` meet after some time
-`t ≥ 0`. -/
+/-- *Mixing implies forward transitivity*: nonempty open sets $`U` and $`V` meet after some time
+$`t \ge 0`. -/
 theorem IsTopologicallyMixing.isTopologicallyTransitive_restrictNonneg [IsDirectedOrder τ]
     [AddLeftMono τ] (h : ϕ.IsTopologicallyMixing) :
     ϕ.restrictNonneg.IsTopologicallyTransitive :=
@@ -79,7 +82,7 @@ theorem IsTopologicallyMixing.isTopologicallyTransitive [IsDirectedOrder τ]
     (h : ϕ.IsTopologicallyMixing) : ϕ.IsTopologicallyTransitive :=
   isTopologicallyTransitive_iff.2 fun _ _ hU hU₀ hV hV₀ ↦ (h hU hU₀ hV hV₀).exists
 
-/-- **Factors.** Topological mixing passes from a flow to its factors. -/
+/-- *Factors.* Topological mixing passes from a flow to its factors. -/
 theorem IsTopologicallyMixing.of_isSemiconjugacy {e : X → Y} (he : IsSemiconjugacy e ϕ ψ)
     (h : ϕ.IsTopologicallyMixing) : ψ.IsTopologicallyMixing := by
   intro U V hU hU₀ hV hV₀
@@ -93,8 +96,8 @@ section Real
 
 variable {ϕ : Flow ℝ X}
 
-/-- **Time-`t` maps of a mixing flow.** For `t > 0` the time-`t` map of a topologically mixing
-real flow is topologically mixing. -/
+/-- *Time-{lean}`t` maps of a mixing flow.* For $`t > 0` the time-{lean}`t` map of a topologically
+mixing real flow is topologically mixing. -/
 theorem IsTopologicallyMixing.isTopologicallyMixing_apply (h : ϕ.IsTopologicallyMixing) {t : ℝ}
     (ht : 0 < t) : TauCeti.IsTopologicallyMixing (ϕ t) := by
   refine TauCeti.isTopologicallyMixing_iff.2 fun U V hU hU₀ hV hV₀ ↦ ?_
@@ -103,8 +106,8 @@ theorem IsTopologicallyMixing.isTopologicallyMixing_apply (h : ϕ.IsTopologicall
   filter_upwards [hlim.eventually (h hU hU₀ hV hV₀)] with n hn
   rwa [← ϕ.map_nsmul, nsmul_eq_mul]
 
-/-- **Mixing from one time-`t` map.** If the time-`t` map of a real flow is topologically mixing
-for some `t > 0`, then so is the flow. -/
+/-- *Mixing from one time-{lean}`t` map.* If the time-{lean}`t` map of a real flow is topologically
+mixing for some $`t > 0`, then so is the flow. -/
 theorem isTopologicallyMixing_of_apply {t : ℝ} (ht : 0 < t)
     (h : TauCeti.IsTopologicallyMixing (ϕ t)) : ϕ.IsTopologicallyMixing := by
   intro U V hU hU₀ hV ⟨v, hv⟩
@@ -130,13 +133,14 @@ theorem isTopologicallyMixing_of_apply {t : ℝ} (ht : 0 < t)
   rw [hsplit]
   exact hIW r _ hr hxW
 
-/-- A real flow is topologically mixing if and only if its time-`t` map is, for any `t > 0`. -/
+/-- A real flow is topologically mixing if and only if its time-{lean}`t` map is, for any $`t > 0`.
+-/
 theorem isTopologicallyMixing_iff_apply {t : ℝ} (ht : 0 < t) :
     ϕ.IsTopologicallyMixing ↔ TauCeti.IsTopologicallyMixing (ϕ t) :=
   ⟨fun h ↦ h.isTopologicallyMixing_apply ht, isTopologicallyMixing_of_apply ht⟩
 
-/-- **Periodic flows are not mixing.** A real flow on a Hausdorff space with two distinct points
-whose time-`t` map is the identity for some `t > 0` is not topologically mixing. -/
+/-- *Periodic flows are not mixing.* A real flow on a Hausdorff space with two distinct points
+whose time-{lean}`t` map is the identity for some $`t > 0` is not topologically mixing. -/
 theorem not_isTopologicallyMixing_of_apply_eq_id [T2Space X] [Nontrivial X] {t : ℝ} (ht : 0 < t)
     (hϕ : ϕ t = id) : ¬ ϕ.IsTopologicallyMixing := fun h ↦
   TauCeti.not_isTopologicallyMixing_id (hϕ ▸ h.isTopologicallyMixing_apply ht)
@@ -150,7 +154,7 @@ namespace Homeomorph
 variable {τ X Y : Type*} [TopologicalSpace τ] [TopologicalSpace X] [TopologicalSpace Y]
   [AddMonoid τ] [Preorder τ]
 
-/-- **Conjugacy invariance.** A flow is topologically mixing if and only if its transport along a
+/-- *Conjugacy invariance.* A flow is topologically mixing if and only if its transport along a
 homeomorphism is. -/
 @[simp]
 theorem isTopologicallyMixing_conjFlow_iff (e : X ≃ₜ Y) {ϕ : Flow τ X} :

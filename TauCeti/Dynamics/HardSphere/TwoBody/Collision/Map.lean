@@ -9,34 +9,39 @@ public import TauCeti.Dynamics.HardSphere.TwoBody.Map
 public import TauCeti.Dynamics.HardSphere.TwoBody.Collision.Differential
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collision map and its Jacobian
 
-For a relative position `a` and velocity `u` of two hard spheres of diameter `ε`, let `τ` be the
-collision time, `q = a + τ u` the contact point, `R_q` the reflection in the hyperplane
-orthogonal to `q` and `D` the reduced discriminant. The **collision map** is
+For a relative position $`a` and velocity $`u` of two hard spheres of diameter $`\varepsilon`, let
+$`\tau` be the collision time, $`q = a + \tau u` the contact point, $`R_q` the reflection in the
+hyperplane orthogonal to $`q` and $`D` the reduced discriminant. The *collision map* is
 
-`C(a, u) = (a + τ (u − R_q u), R_q u)` (`TauCeti.HardSphere.collisionMap`):
+$`C(a, u) = (a + \tau (u - R_q u), R_q u)` ({forward}`TauCeti.HardSphere.collisionMap`):
 
-the state that, moved freely for time `s`, gives the two-body map after a collision by time `s`,
-`B_s = S_s ∘ C` with `S_s(a, u) = (a + s u, u)` (`TauCeti.HardSphere.twoBodyMap_eq_collisionMap`).
+the state that, moved freely for time $`s`, gives the two-body map after a collision by time $`s`,
+$`B_s = S_s \circ C` with $`S_s(a, u) = (a + s u, u)`
+({forward}`TauCeti.HardSphere.twoBodyMap_eq_collisionMap`).
 
-Where `D` is positive, the data `(Y, U') = C(a, u)` determine `(a, u)`: the line `t ↦ Y + t U'`
-meets the collision sphere at the times `τ` and earlier, and `τ` is its *later* root, since
-`⟨q, U'⟩ = −⟨q, u⟩ > 0` (`TauCeti.HardSphere.neg_collisionTime_neg_velocity_collisionMap`). From
-`τ` one recovers `q = Y + τ U'`, then `u = R_q U'` and `a = q − τ u`. So `C` is injective on
-`{D > 0}` (`TauCeti.HardSphere.injOn_collisionMap`).
+Where $`D` is positive, the data $`(Y, U') = C(a, u)` determine $`(a, u)`: the line
+$`t \mapsto Y + t U'` meets the collision sphere at the times $`\tau` and earlier, and $`\tau` is
+its _later_ root, since $`\langle q, U'\rangle = -\langle q, u\rangle > 0`
+({forward}`TauCeti.HardSphere.neg_collisionTime_neg_velocity_collisionMap`). From $`\tau` one
+recovers $`q = Y + \tau U'`, then $`u = R_q U'` and $`a = q - \tau u`. So $`C` is injective on
+$`\{D > 0\}` ({forward}`TauCeti.HardSphere.injOn_collisionMap`).
 
-Where `D` is positive, `C` is also smooth
-(`TauCeti.HardSphere.contDiffOn_collisionMap`) and its derivative has determinant `1`
-(`TauCeti.HardSphere.det_fderiv_collisionMap`). With `w = da + τ du`, the combination
-`dY + τ dU'` of the differentials of `(Y, U') = C(a, u)` is `R_q w`, and `dU'` is `R_q du` plus a
-term depending only on `w`; so, after the shears `(da, du) ↦ (w, du)` and
-`(dY, dU') ↦ (dY + τ dU', dU')` of determinant `1`, the derivative is block triangular with
-diagonal blocks `R_q`, `R_q`, of determinant `(det R_q)² = 1`
-(`LinearMap.det_eq_one_of_add_smul_eq_of_involutive`). The derivative itself, in terms of those of
-`q` and `τ`, is `TauCeti.HardSphere.fderiv_collisionMap_apply`.
+Where $`D` is positive, $`C` is also smooth ({forward}`TauCeti.HardSphere.contDiffOn_collisionMap`)
+and its derivative has determinant $`1` ({forward}`TauCeti.HardSphere.det_fderiv_collisionMap`).
+With $`w = da + \tau du`, the combination $`dY + \tau\, dU'` of the differentials of
+$`(Y, U') = C(a, u)` is $`R_q w`, and $`dU'` is $`R_q du` plus a term depending only on $`w`; so,
+after the shears $`(da, du) \mapsto (w, du)` and $`(dY, dU') \mapsto (dY + \tau\, dU', dU')` of
+determinant $`1`, the derivative is block triangular with diagonal blocks $`R_q`, $`R_q`, of
+determinant $`(\det R_q)^2 = 1` ({name}`LinearMap.det_eq_one_of_add_smul_eq_of_involutive`). The
+derivative itself, in terms of those of $`q` and $`\tau`, is
+{forward}`TauCeti.HardSphere.fderiv_collisionMap_apply`.
 
 ## References
 
@@ -58,8 +63,9 @@ namespace TauCeti.HardSphere
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **collision map** `C(a, u) = (a + τ (u − R_q u), R_q u)`, with `τ` the collision time,
-`q = a + τ u` the contact point and `R_q` the reflection in the hyperplane orthogonal to `q`. -/
+/-- The *collision map* $`C(a, u) = (a + \tau (u - R_q u), R_q u)`, with $`\tau` the collision time,
+$`q = a + \tau u` the contact point and $`R_q` the reflection in the hyperplane orthogonal to $`q`.
+-/
 def collisionMap (ε : ℝ) (p : E × E) : E × E :=
   (p.1 + collisionTime ε p.1 p.2 •
       (p.2 - (ℝ ∙ collisionPoint ε p.1 p.2)ᗮ.reflection p.2),
@@ -72,21 +78,21 @@ theorem collisionMap_def (ε : ℝ) (p : E × E) :
         (ℝ ∙ collisionPoint ε p.1 p.2)ᗮ.reflection p.2) :=
   (rfl)
 
-/-- The position coordinate of the collision map is `q + (−τ) R_q u`: the free motion from the
-contact point `q` with velocity `R_q u`, run back for time `τ`. -/
+/-- The position coordinate of the collision map is $`q + (-\tau) R_q u`: the free motion from the
+contact point $`q` with velocity $`R_q u`, run back for time $`\tau`. -/
 @[simp] theorem collisionMap_fst (ε : ℝ) (p : E × E) :
     (collisionMap ε p).1 = collisionPoint ε p.1 p.2 +
       (-collisionTime ε p.1 p.2) • (ℝ ∙ collisionPoint ε p.1 p.2)ᗮ.reflection p.2 := by
   rw [collisionMap_def, collisionPoint_def]
   module
 
-/-- The velocity coordinate of the collision map is `R_q u`. -/
+/-- The velocity coordinate of the collision map is $`R_q u`. -/
 @[simp] theorem collisionMap_snd (ε : ℝ) (p : E × E) :
     (collisionMap ε p).2 = (ℝ ∙ collisionPoint ε p.1 p.2)ᗮ.reflection p.2 :=
   (rfl)
 
-/-- **The two-body map after a collision is free transport after the collision map**:
-`B_s = S_s ∘ C` when the collision happens by time `s`. -/
+/-- *The two-body map after a collision is free transport after the collision map*:
+$`B_s = S_s \circ C` when the collision happens by time {lean}`s`. -/
 theorem twoBodyMap_eq_collisionMap {ε s : ℝ} {a u : E} (h : HasCollisionBy ε s a u) :
     twoBodyMap ε s a u =
       ((collisionMap ε (a, u)).1 + s • (collisionMap ε (a, u)).2, (collisionMap ε (a, u)).2) := by
@@ -94,9 +100,9 @@ theorem twoBodyMap_eq_collisionMap {ε s : ℝ} {a u : E} (h : HasCollisionBy ε
   simp only [Prod.mk.injEq, and_true]
   module
 
-/-- **The collision time is the later root after the collision map.** Where the reduced
-discriminant is positive, the later root `-collisionTime ε Y (-U')` of the contact equation of
-`(Y, U') = C(a, u)` is the collision time of `(a, u)`. -/
+/-- *The collision time is the later root after the collision map.* Where the reduced discriminant
+is positive, the later root $`-\operatorname{collisionTime}(\varepsilon, Y, -U')` of the contact
+equation of $`(Y, U') = C(a, u)` is the collision time of $`(a, u)`. -/
 theorem neg_collisionTime_neg_velocity_collisionMap {ε : ℝ} {a u : E}
     (hD : 0 < collisionDiscriminant ε a u) :
     -collisionTime ε (collisionMap ε (a, u)).1 (-(collisionMap ε (a, u)).2) =
@@ -114,7 +120,7 @@ theorem neg_collisionTime_neg_velocity_collisionMap {ε : ℝ} {a u : E}
   field_simp [norm_ne_zero_iff.2 hu]
   ring
 
-/-- **The collision map is injective** where the reduced discriminant is positive. -/
+/-- *The collision map is injective* where the reduced discriminant is positive. -/
 theorem injOn_collisionMap (ε : ℝ) :
     Set.InjOn (collisionMap ε) {p : E × E | 0 < collisionDiscriminant ε p.1 p.2} := by
   rintro ⟨a, u⟩ hp ⟨b, v⟩ hp' h
@@ -135,7 +141,7 @@ theorem injOn_collisionMap (ε : ℝ) :
   rw [ha a u, ha b v, hq', hτ, huv]
 
 /-- Near a point of positive reduced discriminant, the collision map is given by the explicit
-reflection formula with `‖q‖² = ε²`. -/
+reflection formula with $`\|q\|^2 = \varepsilon^2`. -/
 private theorem collisionMap_eventuallyEq {ε : ℝ} {p : E × E}
     (hD : 0 < collisionDiscriminant ε p.1 p.2) :
     collisionMap ε =ᶠ[𝓝 p] fun z : E × E ↦
@@ -147,7 +153,7 @@ private theorem collisionMap_eventuallyEq {ε : ℝ} {p : E × E}
   rw [collisionMap_def, reflection_orthogonal_singleton_apply_div_norm_sq, hn, collisionPoint_def]
   refine Prod.ext ?_ ?_ <;> dsimp only <;> module
 
-/-- **The collision map is smooth** where the reduced discriminant is positive. -/
+/-- *The collision map is smooth* where the reduced discriminant is positive. -/
 theorem contDiffOn_collisionMap {n : WithTop ℕ∞} (ε : ℝ) :
     ContDiffOn ℝ n (collisionMap ε) {p : E × E | 0 < collisionDiscriminant ε p.1 p.2} := by
   intro p hp
@@ -161,10 +167,10 @@ theorem contDiffOn_collisionMap {n : WithTop ℕ∞} (ε : ℝ) :
     contDiffAt_snd.sub ((contDiffAt_const.mul (hq.inner ℝ contDiffAt_snd)).smul hq)
   exact (hq.sub (hτ.smul hU)).prodMk hU
 
-/-- **The derivative of the collision map**, where the reduced discriminant is positive, in terms
-of the derivatives `dq` of the contact point and `dτ` of the collision time: with
-`U = R_q u = u - (2 / ε²) ⟪q, u⟫ q`, it is `(dq - dτ U - τ dU, dU)` where `dU` is the derivative of
-`U`. -/
+/-- *The derivative of the collision map*, where the reduced discriminant is positive, in terms of
+the derivatives $`dq` of the contact point and $`d\tau` of the collision time: with
+$`U = R_q u = u - (2 / \varepsilon^2) \langle q, u\rangle q`, it is
+$`(dq - d\tau\, U - \tau\, dU, dU)` where $`dU` is the derivative of $`U`. -/
 theorem fderiv_collisionMap_apply {ε : ℝ} {p : E × E} (hD : 0 < collisionDiscriminant ε p.1 p.2)
     (v : E × E) :
     let τ := collisionTime ε p.1 p.2
@@ -183,8 +189,8 @@ theorem fderiv_collisionMap_apply {ε : ℝ} {p : E × E} (hD : 0 < collisionDis
     add_apply, smul_apply, coe_snd', smulRight_apply, comp_apply, fderivInnerCLM_apply, smul_eq_mul,
     smul_add, sub_right_inj] <;> module
 
-/-- **The collision map has unit Jacobian**: where the reduced discriminant is positive, the
-derivative of `C` has determinant `1`. -/
+/-- *The collision map has unit Jacobian*: where the reduced discriminant is positive, the
+derivative of $`C` has determinant $`1`. -/
 theorem det_fderiv_collisionMap {ε : ℝ} {p : E × E}
     (hD : 0 < collisionDiscriminant ε p.1 p.2) :
     LinearMap.det (fderiv ℝ (collisionMap ε) p : (E × E) →ₗ[ℝ] (E × E)) = 1 := by

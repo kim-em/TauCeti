@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.MeasureTheory.Measure.Filter
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 
+set_option doc.verso true
+
 /-!
 # Orbit closure from separate tests on generating flows
 
@@ -43,9 +45,9 @@ theorem ae_subgroupClosure_le_of_forall_ae_mem {S : Set G}
     (hs.trans (closure_minimal (fun g hg ↦ hy g hg J hJ) hclosed))
 
 omit [SecondCountableTopology G] in
-/-- Almost everywhere, suppose some closed candidate has closed orbit through `x`
-and has orbit through the test point inside the closure of `U • x`.
-If almost every closed candidate contains `U`, one recovers the full closure. -/
+/-- Almost everywhere, suppose some closed candidate has closed orbit through {lean}`x`
+and has orbit through the test point inside the closure of $`U \cdot x`.
+If almost every closed candidate contains {lean}`U`, one recovers the full closure. -/
 theorem exists_closure_orbit_eq_orbit_of_ae_le [TopologicalSpace X] [MulAction G X]
     [NeZero μ] (x : X)
     (hc : ∀ᵐ y ∂μ, ∃ J, C y J ∧ IsClosed (J : Set G) ∧ IsClosed (orbit J x) ∧
@@ -61,7 +63,7 @@ theorem exists_closure_orbit_eq_orbit_of_ae_le [TopologicalSpace X] [MulAction G
   rw [← orbit_eq_iff.mpr hmem]
   exact hs
 
-/-- For any set that generates a group containing `U`, separate membership tests
+/-- For any set that generates a group containing {lean}`U`, separate membership tests
 and closed candidate orbits identify an orbit that equals the orbit closure. -/
 theorem exists_closure_orbit_eq_orbit_of_ae_mem [TopologicalSpace X] [MulAction G X]
     [NeZero μ] {S : Set G} (hU : U ≤ Subgroup.closure S) (x : X)

@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import TauCeti.Dynamics.Flow.Basic
 
+set_option doc.verso true
+
 /-!
 # The time-skew equivalence of a real flow
 
@@ -23,7 +25,7 @@ namespace Flow
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- The measurable equivalence taking `(s, x)` to `(s, ϕ s x)`. -/
+/-- The measurable equivalence taking $`(s, x)` to $`(s, \phi s x)`. -/
 def flowTimeSkewEquiv (ϕ : Flow ℝ X) : (ℝ × X) ≃ᵐ (ℝ × X) where
   toEquiv := Equiv.prodCongrRight fun s ↦ (ϕ.toHomeomorph s).toEquiv
   measurable_toFun := by

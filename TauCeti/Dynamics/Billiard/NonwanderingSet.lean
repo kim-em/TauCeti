@@ -9,26 +9,29 @@ public import TauCeti.Dynamics.Billiard.ClosedCylinder
 public import TauCeti.Dynamics.Billiard.Measure
 public import TauCeti.Dynamics.NonwanderingSet
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The billiard map has no wandering points
 
-Let `χ` be a twice differentiable arclength parametrization of the boundary of a strictly convex
-billiard table (`TauCeti.StrictConvexBilliardTable`). The billiard map `T` of the open cylinder
-`AddCircle L × (-1, 1)` preserves a finite area of full support
-(`TauCeti.StrictConvexBilliardTable.measurePreserving_billiardMap`), so by Poincaré recurrence
-(`MeasureTheory.MeasurePreserving.nonwanderingSet_eq_univ`) every state is non-wandering
-(`TauCeti.StrictConvexBilliardTable.nonwanderingSet_billiardMap`).
+Let $`\chi` be a twice differentiable arclength parametrization of the boundary of a strictly convex
+billiard table ({name}`TauCeti.StrictConvexBilliardTable`). The billiard map $`T` of the open
+cylinder $`\operatorname{AddCircle}(L) \times (-1, 1)` preserves a finite area of full support
+({name}`TauCeti.StrictConvexBilliardTable.measurePreserving_billiardMap`), so by Poincaré recurrence
+({name}`MeasureTheory.MeasurePreserving.nonwanderingSet_eq_univ`) every state is non-wandering
+({forward}`TauCeti.StrictConvexBilliardTable.nonwanderingSet_billiardMap`).
 
-The extension `T'` of `T` to the closed cylinder `AddCircle L × [-1, 1]`
-(`TauCeti.StrictConvexBilliardTable.closedBilliardMap`) restricts to `T` on the open cylinder,
-which is dense in the closed one, so every point of the closed cylinder is non-wandering for `T'`
-(`TauCeti.StrictConvexBilliardTable.nonwanderingSet_closedBilliardMap`, from
-`Function.Semiconj.nonwanderingSet_eq_univ`); the points of the two boundary circles are moreover
-fixed by `T'`.
+The extension $`T'` of $`T` to the closed cylinder $`\operatorname{AddCircle}(L) \times [-1, 1]`
+({name}`TauCeti.StrictConvexBilliardTable.closedBilliardMap`) restricts to $`T` on the open
+cylinder, which is dense in the closed one, so every point of the closed cylinder is non-wandering
+for $`T'` ({forward}`TauCeti.StrictConvexBilliardTable.nonwanderingSet_closedBilliardMap`, from
+{name}`Function.Semiconj.nonwanderingSet_eq_univ`); the points of the two boundary circles are
+moreover fixed by $`T'`.
 
-Both results assume that `χ` is twice differentiable, because the invariance of the area is only
-available in that case; tables whose boundary is merely `C¹` are not covered here.
+Both results assume that $`\chi` is twice differentiable, because the invariance of the area is only
+available in that case; tables whose boundary is merely $`C^1` are not covered here.
 -/
 
 public section
@@ -43,16 +46,16 @@ namespace StrictConvexBilliardTable
 
 variable {o : Orientation ℝ E (Fin 2)} {χ : StrictConvexBilliardTable o}
 
-/-- **Every state of a convex billiard is non-wandering.** If the arclength parametrization `χ`
+/-- *Every state of a convex billiard is non-wandering.* If the arclength parametrization {lean}`χ`
 is twice differentiable, the non-wandering set of the billiard map of the open cylinder is the
 whole cylinder. -/
 theorem nonwanderingSet_billiardMap (hχ : Differentiable ℝ (deriv χ)) :
     nonwanderingSet χ.billiardMap = univ :=
   (measurePreserving_billiardMap hχ).nonwanderingSet_eq_univ
 
-/-- **Every point of the closed cylinder is non-wandering.** If the arclength parametrization `χ`
-is twice differentiable, the non-wandering set of the billiard map extended to the closed cylinder
-is the whole closed cylinder. -/
+/-- *Every point of the closed cylinder is non-wandering.* If the arclength parametrization
+{lean}`χ` is twice differentiable, the non-wandering set of the billiard map extended to the closed
+cylinder is the whole closed cylinder. -/
 theorem nonwanderingSet_closedBilliardMap (hχ : Differentiable ℝ (deriv χ)) :
     nonwanderingSet χ.closedBilliardMap = univ :=
   χ.semiconj_cylinderInclusion.nonwanderingSet_eq_univ continuous_cylinderInclusion

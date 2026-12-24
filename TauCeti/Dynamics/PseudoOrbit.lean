@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Logic.Function.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterates along pseudo-orbits
 
-An `α`-*pseudo-orbit* of a map `f` is a sequence `x` with `dist (f (x n)) (x (n + 1)) < α` for
-every `n`: each step follows `f` up to an error `α`. For a uniformly continuous map, the true
-orbit of each point of a fine enough pseudo-orbit follows the pseudo-orbit for any prescribed
-number of steps.
+An $`\alpha`-_pseudo-orbit_ of a map $`f` is a sequence $`x` with
+$`\operatorname{dist}(f(x(n)), x(n + 1)) < \alpha` for every $`n`: each step follows $`f` up to an
+error $`\alpha`. For a uniformly continuous map, the true orbit of each point of a fine enough
+pseudo-orbit follows the pseudo-orbit for any prescribed number of steps.
 
 ## Main results
 
-* `UniformContinuous.exists_pos_forall_dist_iterate_lt`: along a fine enough pseudo-orbit of a
-  uniformly continuous map, the first `N` iterates of each point stay close to the pseudo-orbit.
+* {forward}`UniformContinuous.exists_pos_forall_dist_iterate_lt`: along a fine enough pseudo-orbit
+  of a uniformly continuous map, the first $`N` iterates of each point stay close to the
+  pseudo-orbit.
 -/
 
 public section
@@ -30,9 +34,10 @@ namespace UniformContinuous
 
 variable {X : Type*} [PseudoMetricSpace X] {f : X → X}
 
-/-- Along an `α`-pseudo-orbit `x` of a uniformly continuous map `f`, with `α` small enough in terms
-of `N` and `γ > 0`, the first `N` iterates of each `x m` stay `γ`-close to the pseudo-orbit:
-`dist (f^[r] (x m)) (x (m + r)) < γ` for `r ≤ N`. -/
+/-- Along an $`\alpha`-pseudo-orbit $`x` of a uniformly continuous map {lean}`f`, with $`\alpha`
+small enough in terms of {lean}`N` and $`\gamma > 0`, the first {lean}`N` iterates of each $`x(m)`
+stay {lean}`γ`-close to the pseudo-orbit: $`\operatorname{dist} (f^r (x m)) (x (m + r)) < \gamma`
+for $`r \le N`. -/
 theorem exists_pos_forall_dist_iterate_lt (hf : UniformContinuous f) (N : ℕ) {γ : ℝ}
     (hγ : 0 < γ) :
     ∃ α > 0, ∀ x : ℕ → X, (∀ n, dist (f (x n)) (x (n + 1)) < α) →

@@ -16,6 +16,8 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.Pressure.Basic
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Pressure.Upper
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # The variational principle for map pressure
 

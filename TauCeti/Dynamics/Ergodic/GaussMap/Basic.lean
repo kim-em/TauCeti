@@ -10,40 +10,46 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Function.Floor
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.NumberTheory.Real.Irrational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss map and the Gauss measure
 
-The Gauss map is `T x = Int.fract x⁻¹`. Lean's total inverse gives `T 0 = 0`. The Gauss measure
-`μ_G` is Lebesgue measure on `(0, 1]` with density `1 / ((1 + x) log 2)`. We prove that `μ_G` is
-a probability measure with the same null sets as Lebesgue measure on `(0, 1]`, compute its
-values on intervals, and prove that `T` preserves `μ_G`.
+The Gauss map is $`T(x) = \operatorname{fract}(x^{-1})`. Lean's total inverse gives $`T(0) = 0`. The
+Gauss measure $`\mu_G` is Lebesgue measure on $`(0, 1]` with density $`\frac{1}{(1 + x) \log 2}`. We
+prove that $`\mu_G` is a probability measure with the same null sets as Lebesgue measure on
+$`(0, 1]`, compute its values on intervals, and prove that $`T` preserves $`\mu_G`.
 
-For `0 ≤ c < 1`, the points of `(0, 1]` that `T` sends into `(-∞, c]` are the disjoint closed
-intervals `[1 / (n + c), 1 / n]` for `n ≥ 1`. Their masses telescope to `log (1 + c) / log 2`,
-which is the mass of `(-∞, c]`. Measure extensionality on the intervals `(-∞, c]` then gives
-the invariance.
+For $`0 \le c < 1`, the points of $`(0, 1]` that $`T` sends into $`(-\infty, c]` are the disjoint
+closed intervals $`[1 / (n + c), 1 / n]` for $`n \ge 1`. Their masses telescope to
+$`\log (1 + c) / \log 2`, which is the mass of $`(-\infty, c]`. Measure extensionality on the
+intervals $`(-\infty, c]` then gives the invariance.
 
 ## Main definitions
 
-* `TauCeti.gaussMap`: the Gauss map `x ↦ Int.fract x⁻¹`.
-* `TauCeti.gaussMeasure`: Lebesgue measure on `(0, 1]` with density `1 / ((1 + x) log 2)`.
+* {forward}`TauCeti.gaussMap`: the Gauss map {lean}`fun x : ℝ => Int.fract x⁻¹`.
+* {forward}`TauCeti.gaussMeasure`: Lebesgue measure on $`(0, 1]` with density
+  $`\frac{1}{(1 + x) \log 2}`.
 
 ## Main statements
 
-* `TauCeti.range_gaussMap`: the range of the Gauss map is `[0, 1)`.
-* `TauCeti.gaussMap_inv_intCast_add`: for an integer `a` and `x ∈ [0, 1)`, the Gauss map sends
-  `(a + x)⁻¹` to `x`. For `a ≥ 1` these maps are the inverse branches on `(0, 1]`.
-* `TauCeti.gaussMeasure_Ioc`: for `0 ≤ a ≤ b ≤ 1`, the mass of `(a, b]` is
-  `(log (1 + b) - log (1 + a)) / log 2`.
-* `TauCeti.isProbabilityMeasure_gaussMeasure`: the Gauss measure is a probability measure.
-* `TauCeti.gaussMeasure_absolutelyContinuous`, `TauCeti.absolutelyContinuous_gaussMeasure`:
-  the Gauss measure and Lebesgue measure on `(0, 1]` have the same null sets.
-* `TauCeti.measurePreserving_gaussMap`: the Gauss map preserves the Gauss measure.
+* {forward}`TauCeti.range_gaussMap`: the range of the Gauss map is $`[0, 1)`.
+* {forward}`TauCeti.gaussMap_inv_intCast_add`: for an integer $`a` and $`x \in [0, 1)`, the Gauss
+  map sends $`(a + x)^{-1}` to $`x`. For $`a \ge 1` these maps are the inverse branches on
+  $`(0, 1]`.
+* {forward}`TauCeti.gaussMeasure_Ioc`: for $`0 \le a \le b \le 1`, the mass of $`(a, b]` is
+  $`(\log (1 + b) - \log (1 + a)) / \log 2`.
+* {forward}`TauCeti.isProbabilityMeasure_gaussMeasure`: the Gauss measure is a probability measure.
+* {forward}`TauCeti.gaussMeasure_absolutelyContinuous`,
+  {forward}`TauCeti.absolutelyContinuous_gaussMeasure`: the Gauss measure and Lebesgue measure on
+  $`(0, 1]` have the same null sets.
+* {forward}`TauCeti.measurePreserving_gaussMap`: the Gauss map preserves the Gauss measure.
 
 ## References
 
-* O. Sarig, *Introduction to the transfer operator method*, HMI/Bonn lecture notes (2020 file),
+* O. Sarig, _Introduction to the transfer operator method_, HMI/Bonn lecture notes (2020 file),
   §2.3 and Appendix A.2.
 -/
 
@@ -55,29 +61,31 @@ namespace TauCeti
 
 /-! ### The Gauss map -/
 
-/-- The Gauss map `x ↦ Int.fract x⁻¹`. Lean's total inverse gives `gaussMap 0 = 0`. -/
+/-- The Gauss map {lean}`fun x : ℝ => Int.fract x⁻¹`. Lean's total inverse gives
+{lean}`gaussMap 0 = 0`. -/
 noncomputable def gaussMap (x : ℝ) : ℝ := Int.fract x⁻¹
 
 /-- The defining formula of the Gauss map. -/
 theorem gaussMap_apply (x : ℝ) : gaussMap x = Int.fract x⁻¹ := by
   rw [gaussMap]
 
-/-- The Gauss map sends `0` to `0`. -/
+/-- The Gauss map sends $`0` to $`0`. -/
 @[simp]
 theorem gaussMap_zero : gaussMap 0 = 0 := by
   simp [gaussMap]
 
-/-- The Gauss map takes values in `[0, 1)`. -/
+/-- The Gauss map takes values in $`[0, 1)`. -/
 theorem gaussMap_mem_Ico (x : ℝ) : gaussMap x ∈ Ico (0 : ℝ) 1 :=
   ⟨Int.fract_nonneg _, Int.fract_lt_one _⟩
 
-/-- For an integer `a` and `x ∈ [0, 1)`, the Gauss map sends `(a + x)⁻¹` to `x`. For `a ≥ 1` the
-maps `x ↦ (a + x)⁻¹` are the inverse branches of the Gauss map on `(0, 1]`. -/
+/-- For an integer {lean}`a` and $`x \in [0, 1)`, the Gauss map sends $`(a + x)^{-1}` to {lean}`x`.
+For $`a \ge 1` the maps $`x \mapsto (a + x)^{-1}` are the inverse branches of the Gauss map on
+$`(0, 1]`. -/
 theorem gaussMap_inv_intCast_add (a : ℤ) {x : ℝ} (hx : x ∈ Ico (0 : ℝ) 1) :
     gaussMap (a + x)⁻¹ = x := by
   rw [gaussMap_apply, inv_inv, Int.fract_intCast_add, Int.fract_eq_self.2 hx]
 
-/-- The range of the Gauss map is `[0, 1)`. -/
+/-- The range of the Gauss map is $`[0, 1)`. -/
 theorem range_gaussMap : range gaussMap = Ico (0 : ℝ) 1 :=
   Subset.antisymm (range_subset_iff.2 gaussMap_mem_Ico) fun _ hx =>
     ⟨_, gaussMap_inv_intCast_add 0 hx⟩
@@ -95,7 +103,7 @@ theorem _root_.Irrational.gaussMap {x : ℝ} (hx : Irrational x) :
 
 /-! ### The Gauss measure -/
 
-/-- The Gauss measure: Lebesgue measure on `(0, 1]` with density `1 / ((1 + x) log 2)`. -/
+/-- The Gauss measure: Lebesgue measure on $`(0, 1]` with density $`\frac{1}{(1 + x) \log 2}`. -/
 noncomputable def gaussMeasure : Measure ℝ :=
   (volume.restrict (Ioc (0 : ℝ) 1)).withDensity
     fun x => ENNReal.ofReal (1 / ((1 + x) * Real.log 2))
@@ -105,7 +113,7 @@ theorem gaussMeasure_def : gaussMeasure = (volume.restrict (Ioc (0 : ℝ) 1)).wi
     fun x => ENNReal.ofReal (1 / ((1 + x) * Real.log 2)) := by
   rw [gaussMeasure]
 
-/-- The Gauss density is positive on `[0, ∞)`. -/
+/-- The Gauss density is positive on $`[0, \infty)`. -/
 private theorem one_div_one_add_mul_log_two_pos {x : ℝ} (hx : 0 ≤ x) :
     0 < 1 / ((1 + x) * Real.log 2) :=
   one_div_pos.2 (mul_pos (by linarith) (Real.log_pos one_lt_two))
@@ -115,25 +123,25 @@ instance nullSingletonClass_gaussMeasure : NullSingletonClass gaussMeasure := by
   unfold gaussMeasure
   infer_instance
 
-/-- A set that meets `(0, 1]` in a Lebesgue null set is a Gauss null set. -/
+/-- A set that meets $`(0, 1]` in a Lebesgue null set is a Gauss null set. -/
 theorem gaussMeasure_absolutelyContinuous : gaussMeasure ≪ volume.restrict (Ioc (0 : ℝ) 1) :=
   withDensity_absolutelyContinuous _ _
 
-/-- A Gauss null set meets `(0, 1]` in a Lebesgue null set. -/
+/-- A Gauss null set meets $`(0, 1]` in a Lebesgue null set. -/
 theorem absolutelyContinuous_gaussMeasure : volume.restrict (Ioc (0 : ℝ) 1) ≪ gaussMeasure := by
   refine withDensity_absolutelyContinuous' (by fun_prop)
     (ae_restrict_of_forall_mem measurableSet_Ioc fun x hx =>
       (ENNReal.ofReal_pos.2 (one_div_one_add_mul_log_two_pos hx.1.le)).ne')
 
-/-- The Gauss measure is concentrated on `(0, 1]`. -/
+/-- The Gauss measure is concentrated on $`(0, 1]`. -/
 theorem gaussMeasure_compl_Ioc : gaussMeasure (Ioc (0 : ℝ) 1)ᶜ = 0 :=
   gaussMeasure_absolutelyContinuous (by simp [Measure.restrict_apply' measurableSet_Ioc])
 
-/-- The Gauss measure of a set only depends on its part in `(0, 1]`. -/
+/-- The Gauss measure of a set only depends on its part in $`(0, 1]`. -/
 theorem gaussMeasure_inter_Ioc (s : Set ℝ) : gaussMeasure (s ∩ Ioc 0 1) = gaussMeasure s :=
   measure_inter_conull gaussMeasure_compl_Ioc
 
-/-- The Gauss measure of `(a, b]` for `0 ≤ a ≤ b ≤ 1`. -/
+/-- The Gauss measure of $`(a, b]` for $`0 \le a \le b \le 1`. -/
 theorem gaussMeasure_Ioc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     gaussMeasure (Ioc a b) =
       ENNReal.ofReal ((Real.log (1 + b) - Real.log (1 + a)) / Real.log 2) := by
@@ -154,13 +162,13 @@ theorem gaussMeasure_Ioc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 
       Real.log_div (by linarith : (1 : ℝ) + b ≠ 0) (by linarith : (1 : ℝ) + a ≠ 0)]
   · exact (one_div_one_add_mul_log_two_pos (ha.trans hx.1.le)).le
 
-/-- The Gauss measure of `[a, b]` for `0 ≤ a ≤ b ≤ 1`. -/
+/-- The Gauss measure of $`[a, b]` for $`0 \le a \le b \le 1`. -/
 theorem gaussMeasure_Icc {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     gaussMeasure (Icc a b) =
       ENNReal.ofReal ((Real.log (1 + b) - Real.log (1 + a)) / Real.log 2) := by
   rw [← measure_congr Ioc_ae_eq_Icc, gaussMeasure_Ioc ha hab hb]
 
-/-- The Gauss measure of `(0, 1]` is `1`. -/
+/-- The Gauss measure of $`(0, 1]` is $`1`. -/
 theorem gaussMeasure_Ioc_zero_one : gaussMeasure (Ioc 0 1) = 1 := by
   rw [gaussMeasure_Ioc le_rfl zero_le_one le_rfl]
   norm_num [div_self (Real.log_pos one_lt_two).ne']
@@ -171,8 +179,8 @@ instance isProbabilityMeasure_gaussMeasure : IsProbabilityMeasure gaussMeasure :
 
 /-! ### Invariance -/
 
-/-- For `0 ≤ c`, the points of `(0, 1]` that the Gauss map sends into `(-∞, c]` form the
-union of the intervals `[1 / (n + 1 + c), 1 / (n + 1)]`. -/
+/-- For $`0 \le c`, the points of $`(0, 1]` that the Gauss map sends into $`(-\infty, c]` form the
+union of the intervals $`[1 / (n + 1 + c), 1 / (n + 1)]`. -/
 private theorem gaussMap_preimage_Iic_inter_Ioc {c : ℝ} (hc₀ : 0 ≤ c) :
     gaussMap ⁻¹' Iic c ∩ Ioc 0 1 = ⋃ n : ℕ, Icc ((n + 1 + c)⁻¹) ((n + 1 : ℝ)⁻¹) := by
   ext x
@@ -206,7 +214,7 @@ private theorem gaussMap_preimage_Iic_inter_Ioc {c : ℝ} (hc₀ : 0 ≤ c) :
       linarith
     · exact (Int.fract_lt_one _).le.trans hc₁
 
-/-- For `0 ≤ c < 1`, the intervals `[1 / (n + 1 + c), 1 / (n + 1)]` are pairwise disjoint. -/
+/-- For $`0 \le c < 1`, the intervals $`[1 / (n + 1 + c), 1 / (n + 1)]` are pairwise disjoint. -/
 private theorem pairwise_disjoint_Icc_inv {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c < 1) :
     Pairwise (Function.onFun Disjoint fun n : ℕ => Icc ((n + 1 + c)⁻¹) ((n + 1 : ℝ)⁻¹)) := by
   refine (pairwise_disjoint_on _).2 fun m n hmn => disjoint_left.2 fun x hxm hxn => ?_
@@ -215,9 +223,9 @@ private theorem pairwise_disjoint_Icc_inv {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c
   have : (n : ℝ) < m + 1 := by linarith
   exact_mod_cast (Nat.lt_succ_iff.1 (by exact_mod_cast this)).not_gt hmn
 
-/-- For `0 ≤ c`, the numbers `(log (1 + 1 / (n + 1)) - log (1 + 1 / (n + 1 + c))) / log 2` add up
-to `log (1 + c) / log 2`. Term `n` is the Gauss mass of `[1 / (n + 1 + c), 1 / (n + 1)]`. Only
-for `c ≤ 1` is the sum the Gauss mass of `(0, c]`. -/
+/-- For $`0 \le c`, the numbers $`(\log (1 + 1 / (n + 1)) - \log (1 + 1 / (n + 1 + c))) / \log 2`
+add up to $`\log (1 + c) / \log 2`. Term $`n` is the Gauss mass of
+$`[1 / (n + 1 + c), 1 / (n + 1)]`. Only for $`c \le 1` is the sum the Gauss mass of $`(0, c]`. -/
 private theorem tsum_ofReal_log_pieces {c : ℝ} (hc₀ : 0 ≤ c) :
     ∑' n : ℕ, ENNReal.ofReal
         ((Real.log (1 + (n + 1 : ℝ)⁻¹) - Real.log (1 + (n + 1 + c)⁻¹)) / Real.log 2) =

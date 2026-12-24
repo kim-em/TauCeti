@@ -12,28 +12,32 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import TauCeti.Dynamics.TopologicalEntropy.LinearBowenVolume
 import TauCeti.LinearAlgebra.Charpoly.Roots
 import TauCeti.LinearAlgebra.Charpoly.SpectralSplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral entropy bound for toral endomorphisms
 
-For an integer matrix `A`, the topological entropy of the toral endomorphism of `A` is at most
-the sum of `log ‖λ‖` over the complex roots `λ` of the characteristic polynomial of `A` with
-`1 < ‖λ‖`, counted with multiplicity
-(`TauCeti.coverEntropy_toralEndomorphism_le_sum_log_norm_aroots`).
+For an integer matrix $`A`, the topological entropy of the toral endomorphism of $`A` is at most the
+sum of $`\log \|\lambda\|` over the complex roots $`\lambda` of the characteristic polynomial of
+$`A` with $`1 < \|\lambda\|`, counted with multiplicity
+({forward}`TauCeti.coverEntropy_toralEndomorphism_le_sum_log_norm_aroots`).
 
 The real matrix action splits as the sum of invariant subspaces on which its characteristic roots
-have modulus at most one and above one (`LinearMap.exists_isCompl_restrict_aroots_norm_le_one`).
-The volume of real Bowen balls then decays at least like `|det|⁻¹` of the expanding block
-(`MeasureTheory.Measure.log_inv_det_restrict_le_expGrowthInf_measure_linearBowenBall`), which
+have modulus at most one and above one
+({name}`LinearMap.exists_isCompl_restrict_aroots_norm_le_one`). The volume of real Bowen balls then
+decays at least like $`|\det|^{-1}` of the expanding block
+({name}`MeasureTheory.Measure.log_inv_det_restrict_le_expGrowthInf_measure_linearBowenBall`), which
 bounds the entropy through the toral covering estimate
-(`TauCeti.coverEntropy_toralEndomorphism_le_of_expGrowthInf_volume_bowenBall_mulVec`). The
+({name}`TauCeti.coverEntropy_toralEndomorphism_le_of_expGrowthInf_volume_bowenBall_mulVec`). The
 determinant of the expanding block is the product of its characteristic roots.
 
 ## References
 
-* R. Bowen, *Entropy for group endomorphisms and homogeneous spaces*, Trans. Amer. Math. Soc. 153
+* R. Bowen, _Entropy for group endomorphisms and homogeneous spaces_, Trans. Amer. Math. Soc. 153
   (1971), 401–414.
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, §8.4.
 -/
 
@@ -46,10 +50,10 @@ open scoped ENNReal
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Entropy of toral endomorphisms is bounded by the expanding eigenvalues.** For an integer
-matrix `A`, the topological entropy of the toral endomorphism of `A` is at most
-`∑ log ‖λ‖` over the complex characteristic roots `λ` of `A` with `1 < ‖λ‖`, counted with
-multiplicity. -/
+/-- *Entropy of toral endomorphisms is bounded by the expanding eigenvalues.* For an integer matrix
+{lean}`A`, the topological entropy of the toral endomorphism of {lean}`A` is at most
+$`\sum \log \|\lambda\|` over the complex characteristic roots $`\lambda` of {lean}`A` with
+$`1 < \|\lambda\|`, counted with multiplicity. -/
 theorem coverEntropy_toralEndomorphism_le_sum_log_norm_aroots (A : Matrix ι ι ℤ) :
     coverEntropy (toralEndomorphism A) univ ≤
       (((A.charpoly.aroots ℂ).filter fun z ↦ 1 < ‖z‖).map fun z ↦ Real.log ‖z‖).sum := by

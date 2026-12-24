@@ -17,64 +17,70 @@ import Mathlib.Topology.Instances.Sign
 import TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic
 import TauCeti.Analysis.Normed.Operator.CompactFamily
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Persistence of nondegenerate fixed points under small `C¹` perturbations
+# Persistence of nondegenerate fixed points under small $`C^1` perturbations
 
-Let `f` be a self-map of a real Banach space `E` with a fixed point `x` at which the derivative of
-`f` is continuous and `1 - Df(x)` is invertible. Then `x` survives every sufficiently small `C¹`
-perturbation: on each sufficiently small closed ball around `x` there is a threshold `δ > 0` such
-that every map `g`, differentiable on the ball, with `‖g x - f x‖ ≤ δ` and whose derivative stays
-within `δ` of that of `f` on the ball, has exactly one fixed point `y` in the ball. At `y` the
-operator `1 - Dg(y)` is again invertible, and `y` lies within a constant times `‖g x - f x‖` of
-`x` (`Function.IsFixedPt.exists_isFixedPt_perturbation`). In finite dimensions `y` is a
-nondegenerate fixed point in the sense of `TauCeti.IsNondegenerateFixedPt`, and the sign of
-`det (1 - Dg(y))`, the local contribution of `y` to the Lefschetz fixed-point formula, is that of
-`det (1 - Df(x))` (`TauCeti.IsNondegenerateFixedPt.exists_isNondegenerateFixedPt_perturbation`).
+Let $`f` be a self-map of a real Banach space $`E` with a fixed point $`x` at which the derivative
+of $`f` is continuous and $`1 - Df(x)` is invertible. Then $`x` survives every sufficiently small
+$`C^1` perturbation: on each sufficiently small closed ball around $`x` there is a threshold
+$`\delta > 0` such that every map $`g`, differentiable on the ball, with $`\|g x - f x\| \le \delta`
+and whose derivative stays within $`\delta` of that of $`f` on the ball, has exactly one fixed point
+$`y` in the ball. At $`y` the operator $`1 - Dg(y)` is again invertible, and $`y` lies within a
+constant times $`\|g x - f x\|` of $`x`
+({forward}`Function.IsFixedPt.exists_isFixedPt_perturbation`). In finite dimensions $`y` is a
+nondegenerate fixed point in the sense of {name}`TauCeti.IsNondegenerateFixedPt`, and the sign of
+$`\det (1 - Dg(y))`, the local contribution of $`y` to the Lefschetz fixed-point formula, is that of
+$`\det (1 - Df(x))`
+({forward}`TauCeti.IsNondegenerateFixedPt.exists_isNondegenerateFixedPt_perturbation`).
 
 The perturbation is an arbitrary map, not a member of a parametrized family as in
-`TauCeti.IsNondegenerateFixedPt.exists_contMDiffAt_fixedPt_continuation`, and the size of the
-admissible perturbation is uniform on the ball. The fixed points of `g` are the zeros of
-`y ↦ y - g y`, whose derivative `1 - Dg` approximates the invertible operator `1 - Df(x)` on a
-small ball. Its unique zero there comes from
-`ContinuousLinearMap.IsInvertible.exists_eq_zero_perturbation`, which rests on the quantitative
-inverse function theorem `ApproximatesLinearOn.exists_eq_zero_of_two_mul_norm_le`.
+{name (scope := "TauCeti.Geometry.Manifold.MFDeriv.Parametric.FixedPoint")}`TauCeti.IsNondegenerateFixedPt.exists_contMDiffAt_fixedPt_continuation`,
+and the size of the admissible perturbation is uniform on the ball. The fixed points of $`g` are the
+zeros of $`y \mapsto y - g y`, whose derivative $`1 - Dg` approximates the invertible operator
+$`1 - Df(x)` on a small ball. Its unique zero there comes from
+{name}`ContinuousLinearMap.IsInvertible.exists_eq_zero_perturbation`, which rests on the
+quantitative inverse function theorem
+{name}`ApproximatesLinearOn.exists_eq_zero_of_two_mul_norm_le`.
 
-On a compact set `K` the local statements combine.
+On a compact set $`K` the local statements combine.
 
-* If every fixed point of `f` in `K` has `1 - Df` invertible, the same holds for every map that
-  is `C⁰`- and `C¹`-close to `f` on `K`
-  (`IsCompact.exists_pos_forall_isInvertible_id_sub_fderiv`), and in finite dimensions
-  nondegeneracy of all fixed points in `K` is preserved
-  (`IsCompact.exists_pos_forall_isNondegenerateFixedPt`). At a point of `K`, either `f` moves it
-  by a definite amount, and then so does `g`, or `1 - Df` is far from the closed set of
-  non-invertible operators, and then `1 - Dg` is invertible; compactness makes the alternatives
+* If every fixed point of $`f` in $`K` has $`1 - Df` invertible, the same holds for every map that
+  is $`C^0`- and $`C^1`-close to $`f` on $`K`
+  ({forward}`IsCompact.exists_pos_forall_isInvertible_id_sub_fderiv`), and in finite dimensions
+  nondegeneracy of all fixed points in $`K` is preserved
+  ({forward}`IsCompact.exists_pos_forall_isNondegenerateFixedPt`). At a point of $`K`, either $`f`
+  moves it by a definite amount, and then so does $`g`, or $`1 - Df` is far from the closed set of
+  non-invertible operators, and then $`1 - Dg` is invertible; compactness makes the alternatives
   uniform.
-* In finite dimensions, if `f` is continuous on `K`, with derivative continuous at its fixed points
-  in `K`, which are nondegenerate and lie in the interior of `K`, then the fixed points in `K` of a
-  map `g` that is `C¹`-close to `f` on `K` correspond bijectively to those of `f`, each within a
-  prescribed distance of its partner and with the same sign of `det (1 - D)`
-  (`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_inter`). So the number of fixed points
-  in `K` and their signed count `∑ sign det (1 - D)` do not change
-  (`IsCompact.exists_pos_forall_ncard_fixedPoints_inter_eq`,
-  `IsCompact.exists_pos_forall_finsum_sign_det_eq`).
+* In finite dimensions, if $`f` is continuous on $`K`, with derivative continuous at its fixed
+  points in $`K`, which are nondegenerate and lie in the interior of $`K`, then the fixed points in
+  $`K` of a map $`g` that is $`C^1`-close to $`f` on $`K` correspond bijectively to those of $`f`,
+  each within a prescribed distance of its partner and with the same sign of $`\det (1 - D)`
+  ({forward}`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_inter`). So the number of fixed
+  points in $`K` and their signed count $`\sum \operatorname{sign} \det (1 - D)` do not change
+  ({forward}`IsCompact.exists_pos_forall_ncard_fixedPoints_inter_eq`,
+  {forward}`IsCompact.exists_pos_forall_finsum_sign_det_eq`).
 
 These are the openness statements behind the genericity of nondegenerate fixed points: the maps
-whose fixed points in `K` are all nondegenerate form a `C¹`-open set. Once a localized
+whose fixed points in $`K` are all nondegenerate form a $`C^1`-open set. Once a localized
 perturbation, such as the Hamiltonian translations of
-`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`, has made the fixed
-points of a surface map in a chart nondegenerate, every further perturbation that is small in `C¹`
-on that chart keeps them nondegenerate, with the same number and the same signs.
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.TranslationPerturbation")}`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`,
+has made the fixed points of a surface map in a chart nondegenerate, every further perturbation that
+is small in $`C^1` on that chart keeps them nondegenerate, with the same number and the same signs.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 3 (openness of transversality).
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603, for the genericity of nondegenerate periodic points of conservative maps.
-* V. Guillemin, A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 3, §4
-  (local Lefschetz numbers). That reference uses the sign of `det (df_x - I)`; this file uses the
-  sign of `det (1 - Df)`, which differs from it by `(-1) ^ dim E`.
+* V. Guillemin, A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 3, §4
+  (local Lefschetz numbers). That reference uses the sign of $`\det (df_x - I)`; this file uses the
+  sign of $`\det (1 - Df)`, which differs from it by $`(-1)^{\dim E}`.
 -/
 
 public section
@@ -86,15 +92,16 @@ namespace Function.IsFixedPt
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → E} {x : E}
 
-/-- **Persistence of a fixed point under small `C¹` perturbations.**
+/-- *Persistence of a fixed point under small $`C^1` perturbations.*
 
-Let `x` be a fixed point of `f`, a map of a Banach space whose derivative is continuous at `x`,
-such that `1 - Df(x)` is invertible. For every sufficiently small radius `r` there is `δ > 0` with
-the following property. If `g` is differentiable at every point of the closed ball of radius `r`
-around `x`, its derivative stays within `δ` of that of `f` on the ball, and `‖g x - f x‖ ≤ δ`,
-then `g` has a fixed point `y` in the ball, and it is the only one there. At `y` the operator
-`1 - Dg(y)` is invertible, and `y` lies within `K * ‖g x - f x‖` of `x`, for a constant `K`
-depending only on `f` and `x`. -/
+Let {lean}`x` be a fixed point of {lean}`f`, a map of a Banach space whose derivative is continuous
+at {lean}`x`, such that $`1 - Df(x)` is invertible. For every sufficiently small radius $`r` there
+is $`\delta > 0` with the following property. If $`g` is differentiable at every point of the closed
+ball of radius $`r` around {lean}`x`, its derivative stays within $`\delta` of that of {lean}`f` on
+the ball, and $`\|g x - f x\| \le \delta`, then $`g` has a fixed point $`y` in the ball, and it is
+the only one there. At $`y` the operator $`1 - Dg(y)` is invertible, and $`y` lies within
+$`K \cdot \|g(x) - f(x)\|` of {lean}`x`, for a constant $`K` depending only on {lean}`f` and
+{lean}`x`. -/
 theorem exists_isFixedPt_perturbation [CompleteSpace E] (hx : IsFixedPt f x)
     (hf : ContinuousAt (fderiv ℝ f) x)
     (hinv : (ContinuousLinearMap.id ℝ E - fderiv ℝ f x).IsInvertible) :
@@ -130,16 +137,16 @@ namespace TauCeti.IsNondegenerateFixedPt
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {f : E → E} {x : E}
 
-/-- **Persistence of a nondegenerate fixed point under small `C¹` perturbations.**
+/-- *Persistence of a nondegenerate fixed point under small $`C^1` perturbations.*
 
-Let `x` be a nondegenerate fixed point of a map `f` of a finite-dimensional real normed space,
-with derivative continuous at `x`. For every sufficiently small radius `r` there is `δ > 0` with
-the following property.
-If `g` is differentiable at every point of the closed ball of radius `r` around `x`, its derivative
-stays within `δ` of that of `f` on the ball, and `‖g x - f x‖ ≤ δ`, then `g` has a fixed point `y`
-in the ball, and it is the only one there. It is nondegenerate, the sign of `det (1 - Dg(y))` is
-that of `det (1 - Df(x))`, and `y` lies within `K * ‖g x - f x‖` of `x`, for a constant `K`
-depending only on `f` and `x`. -/
+Let {lean}`x` be a nondegenerate fixed point of a map {lean}`f` of a finite-dimensional real normed
+space, with derivative continuous at {lean}`x`. For every sufficiently small radius $`r` there is
+$`\delta > 0` with the following property. If $`g` is differentiable at every point of the closed
+ball of radius $`r` around {lean}`x`, its derivative stays within $`\delta` of that of {lean}`f` on
+the ball, and $`\|g x - f x\| \le \delta`, then $`g` has a fixed point $`y` in the ball, and it is
+the only one there. It is nondegenerate, the sign of $`\det (1 - Dg(y))` is that of
+$`\det (1 - Df(x))`, and $`y` lies within $`K \cdot \|g(x) - f(x)\|` of {lean}`x`, for a constant
+$`K` depending only on {lean}`f` and {lean}`x`. -/
 theorem exists_isNondegenerateFixedPt_perturbation (h : IsNondegenerateFixedPt 𝓘(ℝ, E) f x)
     (hf : ContinuousAt (fderiv ℝ f) x) :
     ∃ K : ℝ, ∀ᶠ r in 𝓝[>] 0, ∃ δ > 0, ∀ g : E → E,
@@ -194,13 +201,14 @@ open TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → E} {K : Set E}
 
-/-- **Invertibility at the fixed points in a compact set persists under small `C¹`
-perturbations.**
+/-- *Invertibility at the fixed points in a compact set persists under small $`C^1`
+perturbations.*
 
-Let `f` be a self-map of a Banach space, continuous on a compact set `K` with derivative continuous
-on `K`, such that `1 - Df(x)` is invertible at every fixed point `x` of `f` in `K`. Then there is
-`δ > 0` such that every map `g` within `δ` of `f` on `K`, whose derivative is within `δ` of that of
-`f` on `K`, again has `1 - Dg(x)` invertible at every fixed point `x` in `K`. -/
+Let {lean}`f` be a self-map of a Banach space, continuous on a compact set {lean}`K` with derivative
+continuous on {lean}`K`, such that $`1 - Df(x)` is invertible at every fixed point $`x` of {lean}`f`
+in {lean}`K`. Then there is $`\delta > 0` such that every map $`g` within $`\delta` of {lean}`f` on
+{lean}`K`, whose derivative is within $`\delta` of that of {lean}`f` on {lean}`K`, again has
+$`1 - Dg(x)` invertible at every fixed point $`x` in {lean}`K`. -/
 theorem exists_pos_forall_isInvertible_id_sub_fderiv [CompleteSpace E] (hK : IsCompact K)
     (hf₀ : ContinuousOn f K) (hf₁ : ContinuousOn (fderiv ℝ f) K)
     (hf : ∀ x ∈ K, IsFixedPt f x → (ContinuousLinearMap.id ℝ E - fderiv ℝ f x).IsInvertible) :
@@ -215,13 +223,14 @@ theorem exists_pos_forall_isInvertible_id_sub_fderiv [CompleteSpace E] (hK : IsC
   rw [sub_sub_sub_cancel_left, norm_sub_rev]
   exact hg₁ x hx
 
-/-- **Nondegeneracy of the fixed points in a compact set persists under small `C¹`
-perturbations.**
+/-- *Nondegeneracy of the fixed points in a compact set persists under small $`C^1`
+perturbations.*
 
-Let `f` be a self-map of a finite-dimensional real normed space, continuous on a compact set `K`
-with derivative continuous on `K`, all of whose fixed points in `K` are nondegenerate. Then there is
-`δ > 0` such that every map `g` differentiable on `K`, within `δ` of `f` on `K` and whose
-derivative is within `δ` of that of `f` on `K`, again has only nondegenerate fixed points in `K`. -/
+Let {lean}`f` be a self-map of a finite-dimensional real normed space, continuous on a compact set
+{lean}`K` with derivative continuous on {lean}`K`, all of whose fixed points in {lean}`K` are
+nondegenerate. Then there is $`\delta > 0` such that every map $`g` differentiable on {lean}`K`,
+within $`\delta` of {lean}`f` on {lean}`K` and whose derivative is within $`\delta` of that of
+{lean}`f` on {lean}`K`, again has only nondegenerate fixed points in {lean}`K`. -/
 theorem exists_pos_forall_isNondegenerateFixedPt [FiniteDimensional ℝ E] (hK : IsCompact K)
     (hf₀ : ContinuousOn f K) (hf₁ : ContinuousOn (fderiv ℝ f) K)
     (hf : ∀ x ∈ K, IsFixedPt f x → IsNondegenerateFixedPt 𝓘(ℝ, E) f x) :
@@ -235,8 +244,8 @@ theorem exists_pos_forall_isNondegenerateFixedPt [FiniteDimensional ℝ E] (hK :
       (h g hg₀ hg₁ x hx hgx)⟩
 
 omit [NormedSpace ℝ E] in
-/-- Away from the open balls of radius `r` around its fixed points in a compact set `K`, a map
-continuous on `K` moves the points of `K` by at least a positive amount. -/
+/-- Away from the open balls of radius {lean}`r` around its fixed points in a compact set {lean}`K`,
+a map continuous on {lean}`K` moves the points of {lean}`K` by at least a positive amount. -/
 private theorem exists_pos_forall_le_norm_sub (hK : IsCompact K) (hf₀ : ContinuousOn f K)
     {r : ℝ} (hr : 0 < r) :
     ∃ m > 0, ∀ y ∈ K, (∀ x ∈ fixedPoints f ∩ K, y ∉ ball x r) → m ≤ ‖y - f y‖ := by
@@ -248,17 +257,17 @@ private theorem exists_pos_forall_le_norm_sub (hK : IsCompact K) (hf₀ : Contin
       mem_iInter₂.1 hy.2 y ⟨(sub_eq_zero.1 h).symm, hy.1⟩ (mem_ball_self hr)
   exact ⟨m, hm, fun y hy hball ↦ hmK' y ⟨hy, mem_iInter₂.2 hball⟩⟩
 
-/-- **The fixed points in a compact set persist under small `C¹` perturbations, with their
-signs.**
+/-- *The fixed points in a compact set persist under small $`C^1` perturbations, with their
+signs.*
 
-Let `f` be a self-map of a finite-dimensional real normed space, continuous on a compact set `K`
-with derivative continuous at its fixed points in `K`, which are all nondegenerate and lie in the
-interior of `K`.
-For every `ε > 0` there is `δ > 0` with the following property. If `g` is differentiable on `K`,
-within `δ` of `f` on `K`, and its derivative is within `δ` of that of `f` on `K`, then some map `φ`
-is a bijection from the fixed points of `f` in `K` to those of `g` in `K`. It moves each point by at
-most `ε`, its values are nondegenerate fixed points of `g`, and it preserves the sign of
-`det (1 - D)`. -/
+Let {lean}`f` be a self-map of a finite-dimensional real normed space, continuous on a compact set
+{lean}`K` with derivative continuous at its fixed points in {lean}`K`, which are all nondegenerate
+and lie in the interior of {lean}`K`. For every $`\varepsilon > 0` there is $`\delta > 0` with the
+following property. If $`g` is differentiable on {lean}`K`, within $`\delta` of {lean}`f` on
+{lean}`K`, and its derivative is within $`\delta` of that of {lean}`f` on {lean}`K`, then some map
+$`\varphi` is a bijection from the fixed points of {lean}`f` in {lean}`K` to those of $`g` in
+{lean}`K`. It moves each point by at most {lean}`ε`, its values are nondegenerate fixed points of
+$`g`, and it preserves the sign of $`\det (1 - D)`. -/
 theorem exists_pos_forall_exists_bijOn_fixedPoints_inter [FiniteDimensional ℝ E]
     (hK : IsCompact K) (hf₀ : ContinuousOn f K)
     (hf : ∀ x ∈ K, IsFixedPt f x → ContinuousAt (fderiv ℝ f) x)
@@ -317,10 +326,11 @@ theorem exists_pos_forall_exists_bijOn_fixedPoints_inter [FiniteDimensional ℝ 
       rw [mem_fixedPoints.1 hgy] at h₂
       linarith
 
-/-- **The number of fixed points in a compact set is stable under small `C¹` perturbations.**
+/-- *The number of fixed points in a compact set is stable under small $`C^1` perturbations.*
 
-Under the hypotheses of `IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_inter`, every map
-`g` that is `C¹`-close to `f` on `K` has as many fixed points in `K` as `f`. -/
+Under the hypotheses of {name}`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_inter`, every
+map $`g` that is $`C^1`-close to {lean}`f` on {lean}`K` has as many fixed points in {lean}`K` as
+{lean}`f`. -/
 theorem exists_pos_forall_ncard_fixedPoints_inter_eq [FiniteDimensional ℝ E]
     (hK : IsCompact K) (hf₀ : ContinuousOn f K)
     (hf : ∀ x ∈ K, IsFixedPt f x → ContinuousAt (fderiv ℝ f) x)
@@ -334,12 +344,13 @@ theorem exists_pos_forall_ncard_fixedPoints_inter_eq [FiniteDimensional ℝ E]
   obtain ⟨φ, hφ, -⟩ := h g hg hg₀ hg₁
   exact hφ.ncard_eq.symm
 
-/-- **The signed count of the fixed points in a compact set is stable under small `C¹`
-perturbations.**
+/-- *The signed count of the fixed points in a compact set is stable under small $`C^1`
+perturbations.*
 
-Under the hypotheses of `IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_inter`, every map
-`g` that is `C¹`-close to `f` on `K` has the same sum of the local Lefschetz signs
-`sign det (1 - Dg(y))` over its fixed points `y` in `K` as `f`. -/
+Under the hypotheses of {name}`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_inter`, every
+map $`g` that is $`C^1`-close to {lean}`f` on {lean}`K` has the same sum of the local Lefschetz
+signs $`\operatorname{sign} \det (1 - Dg(y))` over its fixed points $`y` in {lean}`K` as {lean}`f`.
+-/
 theorem exists_pos_forall_finsum_sign_det_eq [FiniteDimensional ℝ E]
     (hK : IsCompact K) (hf₀ : ContinuousOn f K)
     (hf : ∀ x ∈ K, IsFixedPt f x → ContinuousAt (fderiv ℝ f) x)

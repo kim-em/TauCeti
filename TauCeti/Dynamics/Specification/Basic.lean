@@ -10,49 +10,52 @@ public import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.Topology.MetricSpace.Basic
 
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak and strong specification
 
-A system has *weak specification* when, at every scale `ε > 0`, there is a gap bound `τ`,
-independent of the number, base points and lengths of the segments, such that every finite list
-of orbit segments is `ε`-shadowed by a single orbit, the successive segments being separated by
-gluing gaps in `[0, τ]`. *Strong specification* asks that every gap be exactly `τ`.
-Specification is one of the hypotheses of Bowen's uniqueness criterion for equilibrium states,
-and weak specification on a collection of orbit segments is one of the hypotheses of the
+A system has _weak specification_ when, at every scale $`\varepsilon > 0`, there is a gap bound
+$`\tau`, independent of the number, base points and lengths of the segments, such that every finite
+list of orbit segments is $`\varepsilon`-shadowed by a single orbit, the successive segments being
+separated by gluing gaps in $`[0, \tau]`. _Strong specification_ asks that every gap be exactly
+$`\tau`. Specification is one of the hypotheses of Bowen's uniqueness criterion for equilibrium
+states, and weak specification on a collection of orbit segments is one of the hypotheses of the
 non-uniform version by Climenhaga and Thompson.
 
 This file defines both properties for maps and for real flows on pseudometric spaces and proves
 their first consequences.
 
-A shadowing orbit starts the first segment at time zero. The definitions record the start time
-of each segment; `hasWeakSpecification_iff` and its variants restate them with the gluing gaps,
-each start time being the sum of the lengths and gaps of the earlier segments. An empty family
-still requires a shadowing point. Map segments contain the integer times strictly below their
+A shadowing orbit starts the first segment at time zero. The definitions record the start time of
+each segment; {forward}`TauCeti.hasWeakSpecification_iff` and its variants restate them with the
+gluing gaps, each start time being the sum of the lengths and gaps of the earlier segments. An empty
+family still requires a shadowing point. Map segments contain the integer times strictly below their
 length. Flow segments include both endpoints, so a flow segment of length zero still requires
 closeness at its start.
 
 ## Main definitions
 
-* `TauCeti.HasWeakSpecification T`, `TauCeti.HasStrongSpecification T`: weak and strong
-  specification of a map `T`.
-* `Flow.HasWeakSpecification g`, `Flow.HasStrongSpecification g`: weak and strong specification
-  of a real flow `g`.
+* {forward}`TauCeti.HasWeakSpecification` of $`T`, {forward}`TauCeti.HasStrongSpecification` of
+  $`T`: weak and strong specification of a map $`T`.
+* {forward}`Flow.HasWeakSpecification` of $`g`, {forward}`Flow.HasStrongSpecification` of $`g`: weak
+  and strong specification of a real flow $`g`.
 
 ## Main results
 
-* `TauCeti.HasStrongSpecification.hasWeakSpecification`,
-  `Flow.HasStrongSpecification.hasWeakSpecification`: strong specification implies weak
+* {forward}`TauCeti.HasStrongSpecification.hasWeakSpecification`,
+  {forward}`Flow.HasStrongSpecification.hasWeakSpecification`: strong specification implies weak
   specification.
-* `TauCeti.HasWeakSpecification.nonempty`, `Flow.HasWeakSpecification.nonempty`: a system with
-  weak specification lives on a nonempty space.
-* `TauCeti.HasWeakSpecification.isTopologicallyTransitive_fromIter`,
-  `Flow.HasWeakSpecification.isTopologicallyTransitive_restrictNonneg`: weak specification
+* {forward}`TauCeti.HasWeakSpecification.nonempty`, {forward}`Flow.HasWeakSpecification.nonempty`: a
+  system with weak specification lives on a nonempty space.
+* {forward}`TauCeti.HasWeakSpecification.isTopologicallyTransitive_fromIter`,
+  {forward}`Flow.HasWeakSpecification.isTopologicallyTransitive_restrictNonneg`: weak specification
   gives transitivity in forward time, through a visit at a positive time
-  (`TauCeti.HasWeakSpecification.exists_pos_iterate_mem`,
-  `Flow.HasWeakSpecification.exists_pos_apply_mem`).
-* `TauCeti.HasWeakSpecification.of_semiconj_surjective`,
-  `Flow.HasWeakSpecification.of_isSemiconjugacy` and their strong versions: weak and strong
+  ({forward}`TauCeti.HasWeakSpecification.exists_pos_iterate_mem`,
+  {forward}`Flow.HasWeakSpecification.exists_pos_apply_mem`).
+* {forward}`TauCeti.HasWeakSpecification.of_semiconj_surjective`,
+  {forward}`Flow.HasWeakSpecification.of_isSemiconjugacy` and their strong versions: weak and strong
   specification pass to factors by uniformly continuous surjective semiconjugacies.
 
 ## References
@@ -60,7 +63,7 @@ closeness at its start.
 * V. Climenhaga and D. J. Thompson, *Unique equilibrium states for flows and homeomorphisms with
   non-uniform structure*, Adv. Math. 303 (2016), arXiv:1505.03803. The definitions follow its
   orbit-segment formulation of specification with bounded gluing times.
-* R. Bowen, *Some systems with unique equilibrium states*, Math. Systems Theory 8 (1974), the
+* R. Bowen, _Some systems with unique equilibrium states_, Math. Systems Theory 8 (1974), the
   uniqueness criterion under expansivity, specification and the Bowen property that Climenhaga
   and Thompson generalize.
 -/
@@ -74,9 +77,9 @@ namespace TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- A map `T` has *weak specification* when for every `ε > 0` there is a gap bound `τ`,
-independent of the list, such that every finite list of orbit segments is `ε`-shadowed by one
-orbit with successive gaps in `[0, τ]`. -/
+/-- A map {lean}`T` has _weak specification_ when for every $`\varepsilon > 0` there is a gap bound
+$`\tau`, independent of the list, such that every finite list of orbit segments is
+$`\varepsilon`-shadowed by one orbit with successive gaps in $`[0, \tau]`. -/
 def HasWeakSpecification (T : X → X) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ τ : ℕ, ∀ k : ℕ, ∀ (x : Fin k → X) (length : Fin k → ℕ),
     ∃ (y : X) (start : Fin k → ℕ),
@@ -85,9 +88,9 @@ def HasWeakSpecification (T : X → X) : Prop :=
         start i + length i ≤ start j ∧ start j ≤ start i + length i + τ) ∧
       ∀ i n, n < length i → dist (T^[start i + n] y) (T^[n] (x i)) < ε
 
-/-- A map `T` has *strong specification* when for every `ε > 0` there is a single gap `τ`,
-independent of the list, such that every finite list of orbit segments is `ε`-shadowed by one
-orbit with all successive gaps exactly `τ`. -/
+/-- A map {lean}`T` has _strong specification_ when for every $`\varepsilon > 0` there is a single
+gap $`\tau`, independent of the list, such that every finite list of orbit segments is
+$`\varepsilon`-shadowed by one orbit with all successive gaps exactly $`\tau`. -/
 def HasStrongSpecification (T : X → X) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ τ : ℕ, ∀ k : ℕ, ∀ (x : Fin k → X) (length : Fin k → ℕ),
     ∃ (y : X) (start : Fin k → ℕ),
@@ -116,8 +119,8 @@ theorem hasStrongSpecification_def {T : X → X} :
           ∀ i n, n < length i → dist (T^[start i + n] y) (T^[n] (x i)) < ε :=
   Iff.rfl
 
-/-- Weak specification in terms of gluing gaps: the `i`-th segment starts after the lengths and
-gaps of the earlier segments, and every gap is at most `τ`. -/
+/-- Weak specification in terms of gluing gaps: the $`i`-th segment starts after the lengths and
+gaps of the earlier segments, and every gap is at most $`\tau`. -/
 theorem hasWeakSpecification_iff {T : X → X} :
     HasWeakSpecification T ↔
       ∀ ε : ℝ, 0 < ε → ∃ τ : ℕ, ∀ k : ℕ, ∀ (x : Fin k → X) (length : Fin k → ℕ),
@@ -148,8 +151,8 @@ theorem hasWeakSpecification_iff {T : X → X} :
     rw [hstep i j hij]
     omega
 
-/-- Strong specification in terms of gluing gaps: the `i`-th segment starts after the lengths of
-the earlier segments and a gap `τ` after each of them. -/
+/-- Strong specification in terms of gluing gaps: the $`i`-th segment starts after the lengths of
+the earlier segments and a gap $`\tau` after each of them. -/
 theorem hasStrongSpecification_iff {T : X → X} :
     HasStrongSpecification T ↔
       ∀ ε : ℝ, 0 < ε → ∃ τ : ℕ, ∀ k : ℕ, ∀ (x : Fin k → X) (length : Fin k → ℕ),
@@ -202,8 +205,8 @@ theorem HasWeakSpecification.exists_pos_iterate_mem {T : X → X}
   exact ⟨start 1, h1, y, hballU (hu'.trans_le (min_le_left _ _)),
     hballV (hv'.trans_le (min_le_right _ _))⟩
 
-/-- Weak specification of a continuous map gives transitivity in forward time: the `ℕ`-flow of
-its iterates is topologically transitive. -/
+/-- Weak specification of a continuous map gives transitivity in forward time: the
+$`\mathbb{N}`-flow of its iterates is topologically transitive. -/
 theorem HasWeakSpecification.isTopologicallyTransitive_fromIter {T : X → X}
     (h : HasWeakSpecification T) (hT : Continuous T) :
     (Flow.fromIter hT).IsTopologicallyTransitive := by
@@ -247,10 +250,10 @@ namespace Flow
 
 variable {X : Type*} [PseudoMetricSpace X]
 
-/-- A real flow `g` has *weak specification* when for every `ε > 0` there is a gap bound
-`τ ≥ 0`, independent of the list, such that every finite list of flow orbit segments of
-nonnegative lengths, endpoints included, is `ε`-shadowed by one orbit with successive real gaps
-in `[0, τ]`. -/
+/-- A real flow {lean}`g` has _weak specification_ when for every $`\varepsilon > 0` there is a gap
+bound $`\tau \ge 0`, independent of the list, such that every finite list of flow orbit segments of
+nonnegative lengths, endpoints included, is $`\varepsilon`-shadowed by one orbit with successive
+real gaps in $`[0, \tau]`. -/
 def HasWeakSpecification (g : Flow ℝ X) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ τ : ℝ, 0 ≤ τ ∧
     ∀ k : ℕ, ∀ (x : Fin k → X) (length : Fin k → ℝ), (∀ i, 0 ≤ length i) →
@@ -260,10 +263,10 @@ def HasWeakSpecification (g : Flow ℝ X) : Prop :=
           start i + length i ≤ start j ∧ start j ≤ start i + length i + τ) ∧
         ∀ i t, t ∈ Icc 0 (length i) → dist (g (start i + t) y) (g t (x i)) < ε
 
-/-- A real flow `g` has *strong specification* when for every `ε > 0` there is a single gap
-`τ ≥ 0`, independent of the list, such that every finite list of flow orbit segments of
-nonnegative lengths, endpoints included, is `ε`-shadowed by one orbit with all successive gaps
-exactly `τ`. -/
+/-- A real flow {lean}`g` has _strong specification_ when for every $`\varepsilon > 0` there is a
+single gap $`\tau \ge 0`, independent of the list, such that every finite list of flow orbit
+segments of nonnegative lengths, endpoints included, is $`\varepsilon`-shadowed by one orbit with
+all successive gaps exactly $`\tau`. -/
 def HasStrongSpecification (g : Flow ℝ X) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ τ : ℝ, 0 ≤ τ ∧
     ∀ k : ℕ, ∀ (x : Fin k → X) (length : Fin k → ℝ), (∀ i, 0 ≤ length i) →
@@ -295,8 +298,8 @@ theorem hasStrongSpecification_def {g : Flow ℝ X} :
             ∀ i t, t ∈ Icc 0 (length i) → dist (g (start i + t) y) (g t (x i)) < ε :=
   Iff.rfl
 
-/-- Weak flow specification in terms of gluing gaps: the `i`-th segment starts after the lengths
-and gaps of the earlier segments, and every gap lies in `[0, τ]`. -/
+/-- Weak flow specification in terms of gluing gaps: the $`i`-th segment starts after the lengths
+and gaps of the earlier segments, and every gap lies in $`[0, \tau]`. -/
 theorem hasWeakSpecification_iff {g : Flow ℝ X} :
     g.HasWeakSpecification ↔
       ∀ ε : ℝ, 0 < ε → ∃ τ : ℝ, 0 ≤ τ ∧
@@ -328,8 +331,8 @@ theorem hasWeakSpecification_iff {g : Flow ℝ X} :
     rw [hstep i j hij]
     constructor <;> linarith [this.1, this.2]
 
-/-- Strong flow specification in terms of gluing gaps: the `i`-th segment starts after the
-lengths of the earlier segments and a gap `τ` after each of them. -/
+/-- Strong flow specification in terms of gluing gaps: the $`i`-th segment starts after the
+lengths of the earlier segments and a gap $`\tau` after each of them. -/
 theorem hasStrongSpecification_iff {g : Flow ℝ X} :
     g.HasStrongSpecification ↔
       ∀ ε : ℝ, 0 < ε → ∃ τ : ℝ, 0 ≤ τ ∧

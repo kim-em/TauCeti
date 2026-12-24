@@ -8,22 +8,26 @@ module
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Algebra.Group.Submonoid.Membership
 public import TauCeti.Dynamics.Ergodic.Action.Factor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factor maps of actions from generators
 
-A measure-preserving map `π` that intertwines almost everywhere the parameters in a generating
-set of a monoid `M` is a factor map of the `M`-actions, provided these generators act
-quasi-measure-preservingly on the source (`TauCeti.IsFactorMapSMul.of_submonoidClosure_eq_top`).
-For a group it suffices to intertwine a generating set of the group whose elements and their
-inverses act quasi-measure-preservingly on the source
-(`TauCeti.IsFactorMapSMul.of_subgroupClosure_eq_top`), since a map intertwining `g` also
-intertwines `g⁻¹` (`MeasureTheory.QuasiMeasurePreserving.comp_inv_smul_ae_eq`).
+A measure-preserving map $`\pi` that intertwines almost everywhere the parameters in a generating
+set of a monoid $`M` is a factor map of the $`M`-actions, provided these generators act
+quasi-measure-preservingly on the source
+({forward}`TauCeti.IsFactorMapSMul.of_submonoidClosure_eq_top`). For a group it suffices to
+intertwine a generating set of the group whose elements and their inverses act
+quasi-measure-preservingly on the source
+({forward}`TauCeti.IsFactorMapSMul.of_subgroupClosure_eq_top`), since a map intertwining $`g` also
+intertwines $`g^{-1}` ({forward}`MeasureTheory.QuasiMeasurePreserving.comp_inv_smul_ae_eq`).
 
-This identifies the action interface for `ℕ` and `ℤ` with the interface for a single map
-`TauCeti.IsFactorMap` applied to the generator `1 +ᵥ ·`
-(`TauCeti.isFactorMapVAdd_nat_iff`, `TauCeti.isFactorMapVAdd_int_iff`): a map, through its
-iterates, and an invertible map, through its integer powers.
+This identifies the action interface for $`\mathbb{N}` and $`\mathbb{Z}` with the interface for a
+single map {name}`TauCeti.IsFactorMap` applied to the generator $`1 +_{v} \cdot`
+({forward}`TauCeti.isFactorMapVAdd_nat_iff`, {forward}`TauCeti.isFactorMapVAdd_int_iff`): a map,
+through its iterates, and an invertible map, through its integer powers.
 -/
 
 public section
@@ -37,10 +41,12 @@ variable {M G X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure
 namespace MeasureTheory.QuasiMeasurePreserving
 
 omit [MeasurableSpace Y] in
-/-- If `π` intertwines `g • ·` almost everywhere and `g⁻¹ • ·` is quasi-measure-preserving on the
-source, then `π` intertwines `g⁻¹ • ·` almost everywhere. -/
-@[to_additive /-- If `π` intertwines `g +ᵥ ·` almost everywhere and `-g +ᵥ ·` is
-quasi-measure-preserving on the source, then `π` intertwines `-g +ᵥ ·` almost everywhere. -/]
+/-- If {lean}`π` intertwines $`g \cdot \cdot` almost everywhere and $`g^{-1} \cdot \cdot` is
+quasi-measure-preserving on the source, then {lean}`π` intertwines $`g^{-1} \cdot \cdot` almost
+everywhere. -/
+@[to_additive /-- If {lean}`π` intertwines $`g +_{v} \cdot` almost everywhere and $`-g +_{v} \cdot`
+is quasi-measure-preserving on the source, then {lean}`π` intertwines $`-g +_{v} \cdot` almost
+everywhere. -/]
 theorem comp_inv_smul_ae_eq [Group G] [MulAction G X] [MulAction G Y] {g : G}
     (hg : QuasiMeasurePreserving (g⁻¹ • · : X → X) μ μ)
     (h : π ∘ (g • ·) =ᵐ[μ] (g • ·) ∘ π) :
@@ -54,12 +60,12 @@ namespace TauCeti
 
 namespace IsFactorMapSMul
 
-/-- **Factor maps from generators of a monoid.** A measure-preserving map that intertwines almost
-everywhere every parameter of a set `s` generating the monoid `M` is a factor map of the
-`M`-actions, if every parameter in `s` is quasi-measure-preserving on the source. -/
-@[to_additive /-- **Factor maps from generators of an additive monoid.** A measure-preserving map
-that intertwines almost everywhere every parameter of a set `s` generating the additive monoid
-`M` is a factor map of the additive `M`-actions, if every parameter in `s` is
+/-- *Factor maps from generators of a monoid.* A measure-preserving map that intertwines almost
+everywhere every parameter of a set {lean}`s` generating the monoid {lean}`M` is a factor map of the
+{lean}`M`-actions, if every parameter in {lean}`s` is quasi-measure-preserving on the source. -/
+@[to_additive /-- *Factor maps from generators of an additive monoid.* A measure-preserving map
+that intertwines almost everywhere every parameter of a set {lean}`s` generating the additive monoid
+{lean}`M` is a factor map of the additive {lean}`M`-actions, if every parameter in {lean}`s` is
 quasi-measure-preserving on the source. -/]
 theorem of_submonoidClosure_eq_top [Monoid M] [MulAction M X] [MulAction M Y]
     (hπ : MeasurePreserving π μ ν) {s : Set M}
@@ -78,14 +84,14 @@ theorem of_submonoidClosure_eq_top [Monoid M] [MulAction M X] [MulAction M Y]
     rw [hX', hY']
     exact ⟨ha.1.comp hb.1, (hb.1.ae_eq_comp ha.2).trans (hb.2.fun_comp (a • ·))⟩
 
-/-- **Factor maps from generators of a group.** A measure-preserving map that intertwines almost
-everywhere every parameter of a set `s` generating the group `G` is a factor map of the
-`G`-actions, if every parameter in `s` and its inverse are quasi-measure-preserving on the
-source. -/
-@[to_additive /-- **Factor maps from generators of an additive group.** A measure-preserving map
-that intertwines almost everywhere every parameter of a set `s` generating the additive group `G`
-is a factor map of the additive `G`-actions, if every parameter in `s` and its negative are
-quasi-measure-preserving on the source. -/]
+/-- *Factor maps from generators of a group.* A measure-preserving map that intertwines almost
+everywhere every parameter of a set {lean}`s` generating the group {lean}`G` is a factor map of the
+{lean}`G`-actions, if every parameter in {lean}`s` and its inverse are quasi-measure-preserving on
+the source. -/
+@[to_additive /-- *Factor maps from generators of an additive group.* A measure-preserving map that
+intertwines almost everywhere every parameter of a set {lean}`s` generating the additive group
+{lean}`G` is a factor map of the additive {lean}`G`-actions, if every parameter in {lean}`s` and its
+negative are quasi-measure-preserving on the source. -/]
 theorem of_subgroupClosure_eq_top [Group G] [MulAction G X] [MulAction G Y]
     (hπ : MeasurePreserving π μ ν) {s : Set G}
     (hX : ∀ g ∈ s, QuasiMeasurePreserving (g • · : X → X) μ μ ∧
@@ -103,18 +109,19 @@ theorem of_subgroupClosure_eq_top [Group G] [MulAction G X] [MulAction G Y]
 
 end IsFactorMapSMul
 
-/-- **Factor maps of `ℕ`-actions.** For additive actions of `ℕ` whose generator `1 +ᵥ ·` is
-quasi-measure-preserving on the source, a measure-preserving map is a factor map of the actions
-exactly when it is a factor map of the single systems `1 +ᵥ ·`. -/
+/-- *Factor maps of $`\mathbb{N}`-actions.* For additive actions of $`\mathbb{N}` whose generator
+$`1 +_{v} \cdot` is quasi-measure-preserving on the source, a measure-preserving map is a factor map
+of the actions exactly when it is a factor map of the single systems $`1 +_{v} \cdot`. -/
 theorem isFactorMapVAdd_nat_iff [AddAction ℕ X] [AddAction ℕ Y]
     (hX : QuasiMeasurePreserving ((1 : ℕ) +ᵥ · : X → X) μ μ) :
     IsFactorMapVAdd ℕ π μ ν ↔ IsFactorMap π ((1 : ℕ) +ᵥ ·) ((1 : ℕ) +ᵥ ·) μ ν :=
   ⟨fun h ↦ h.toIsFactorMap 1, fun h ↦ IsFactorMapVAdd.of_addSubmonoidClosure_eq_top
     h.measurePreserving (s := {1}) (fun _ hn ↦ hn ▸ hX) (by simp) fun _ hn ↦ hn ▸ h.comp_ae_eq⟩
 
-/-- **Factor maps of `ℤ`-actions.** For additive actions of `ℤ` whose parameters `1 +ᵥ ·` and
-`-1 +ᵥ ·` are quasi-measure-preserving on the source, a measure-preserving map is a factor map of
-the actions exactly when it is a factor map of the single systems `1 +ᵥ ·`. -/
+/-- *Factor maps of $`\mathbb{Z}`-actions.* For additive actions of $`\mathbb{Z}` whose parameters
+$`1 +_{v} \cdot` and {lean}`((-1 : ℤ) +ᵥ · : X → X)` are quasi-measure-preserving on the source, a
+measure-preserving map is a factor map of the actions exactly when it is a factor map of the single
+systems $`1 +_{v} \cdot`. -/
 theorem isFactorMapVAdd_int_iff [AddAction ℤ X] [AddAction ℤ Y]
     (hX : QuasiMeasurePreserving ((1 : ℤ) +ᵥ · : X → X) μ μ)
     (hX' : QuasiMeasurePreserving ((-1 : ℤ) +ᵥ · : X → X) μ μ) :

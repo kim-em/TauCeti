@@ -11,83 +11,92 @@ public import TauCeti.Dynamics.Flow.Variational
 public import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 public import TauCeti.Geometry.Manifold.Flow.Diffeomorph
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow box of a time-dependent vector field
 
-Let `v : ℝ → E → E` be a time-dependent vector field on a Banach space whose suspension
-`(τ, y) ↦ (1, v τ y)` (`TauCeti.timeDependentSuspension`) is globally Lipschitz, and let `φ` be its
-time-dependent flow (`TauCeti.timeDependentFlow`). For a base time `τ₀`, the map
+Let $`v : \mathbb{R} \to E \to E` be a time-dependent vector field on a Banach space whose
+suspension $`(\tau, y) \mapsto (1, v \tau y)` ({name}`TauCeti.timeDependentSuspension`) is globally
+Lipschitz, and let $`\varphi` be its time-dependent flow ({name}`TauCeti.timeDependentFlow`). For a
+base time $`\tau_0`, the map
 
-`Ψ (τ, z) = (τ, φ(τ₀, τ) z)` (`TauCeti.timeDependentFlowBox`)
+$`\Psi (\tau, z) = (\tau, \varphi(\tau_0, \tau) z)` ({forward}`TauCeti.timeDependentFlowBox`)
 
-is a homeomorphism of `ℝ × E` preserving the time coordinate, with inverse
-`(τ, y) ↦ (τ, φ(τ, τ₀) y)`, and it is a `C^(n+1)` diffeomorphism when `v` is jointly `C^(n+1)`
-(`TauCeti.timeDependentFlowBoxDiffeomorph`).
-It is the flow box of the suspension of `v`: it carries the lines `t ↦ (t, z)`, the integral curves
-of the constant field `(1, 0)`, to the integral curves of `(1, v)`.
+is a homeomorphism of $`\mathbb{R} \times E` preserving the time coordinate, with inverse
+$`(\tau, y) \mapsto (\tau, \varphi(\tau, \tau_0) y)`, and it is a $`C^{n+1}` diffeomorphism when
+$`v` is jointly $`C^{n+1}` ({forward}`TauCeti.timeDependentFlowBoxDiffeomorph`). It is the flow box
+of the suspension of $`v`: it carries the lines $`t \mapsto (t, z)`, the integral curves of the
+constant field $`(1, 0)`, to the integral curves of $`(1, v)`.
 
-More generally, `Ψ` carries the suspension `(1, w)` of any time-dependent field `w` to the
-suspension `(1, Ψ_* w)` of the field
+More generally, $`\Psi` carries the suspension $`(1, w)` of any time-dependent field $`w` to the
+suspension $`(1, \Psi_* w)` of the field
 
-`(Ψ_* w) τ y = v τ y + Dφ(τ₀, τ)(z) (w τ z)`, where `z = φ(τ, τ₀) y`
+$`(\Psi_* w)(\tau, y) = v(\tau, y) + D\varphi(\tau_0, \tau)(z)(w(\tau, z))`, where
+$`z = \varphi(\tau, \tau_0) y`
 
-(`TauCeti.timeDependentFlowBoxPushforward`), which agrees with `v` wherever `w` vanishes. For a
-jointly `C¹` field `v` the differential of `Ψ` sends `(1, w τ z)` at `(τ, z)` to
-`(1, (Ψ_* w) τ y)` at `Ψ (τ, z) = (τ, y)`
-(`TauCeti.fderiv_timeDependentFlowBox_timeDependentSuspension`), so that `(1, Ψ_* w)` is Mathlib's
-`VectorField.pullback` of `(1, w)` along `Ψ⁻¹`
-(`TauCeti.timeDependentSuspension_timeDependentFlowBoxPushforward`), and the integral
-curves of the suspension of `Ψ_* w` are exactly the images under `Ψ` of those of the suspension of
-`w` (`TauCeti.isIntegralCurveOn_timeDependentFlowBox_comp_iff`). So a modification `w` of the
-straightened field `(1, 0)` in flow-box coordinates is carried back to a modification `Ψ_* w - v`
-of `v`, with the same transit behaviour, and it is `C^n` when `v` is `C^(n+1)` and `w` is `C^n`
-(`TauCeti.contDiff_timeDependentFlowBoxPushforward`).
+({forward}`TauCeti.timeDependentFlowBoxPushforward`), which agrees with $`v` wherever $`w` vanishes.
+For a jointly $`C^1` field $`v` the differential of $`\Psi` sends $`(1, w \tau z)` at $`(\tau, z)`
+to $`(1, (\Psi_* w)(\tau, y))` at $`\Psi (\tau, z) = (\tau, y)`
+({forward}`TauCeti.fderiv_timeDependentFlowBox_timeDependentSuspension`), so that $`(1, \Psi_* w)`
+is Mathlib's {name}`VectorField.pullback` of $`(1, w)` along $`\Psi^{-1}`
+({forward}`TauCeti.timeDependentSuspension_timeDependentFlowBoxPushforward`), and the integral
+curves of the suspension of $`\Psi_* w` are exactly the images under $`\Psi` of those of the
+suspension of $`w` ({forward}`TauCeti.isIntegralCurveOn_timeDependentFlowBox_comp_iff`). So a
+modification $`w` of the straightened field $`(1, 0)` in flow-box coordinates is carried back to a
+modification $`\Psi_* w - v` of $`v`, with the same transit behaviour, and it is $`C^n` when $`v` is
+$`C^{n+1}` and $`w` is $`C^n` ({forward}`TauCeti.contDiff_timeDependentFlowBoxPushforward`).
 
-The size of that modification is controlled by the size of `w`. Jointly in `(τ, y)`, for a jointly
-`C^(n+1)` field `v` and compact sets `T` of times and `B` of points, the derivatives of orders `0`
-to `n` of `Ψ_* w - v` at the times of `T` are at most a constant times those of a jointly `C^n`
-field `w` whose slices are supported in `B`
-(`TauCeti.exists_norm_iteratedFDeriv_timeDependentFlowBoxPushforward_sub_le`). The difference is
-`G ∘ Ψ⁻¹` with `G (τ, x) = Dφ(τ₀, τ)(x) (w τ x)`. The derivatives of `(τ, x) ↦ Dφ(τ₀, τ)(x)` on
-`T × B` (`TauCeti.contDiff_fderiv_timeDependentFlow_uncurry`), and those of `Ψ⁻¹` on `Ψ (T × B)`,
-are bounded by continuity and compactness, and Leibniz' rule for `G` and the chain rule for
-`G ∘ Ψ⁻¹` give the estimate.
+The size of that modification is controlled by the size of $`w`. Jointly in $`(\tau, y)`, for a
+jointly $`C^{n+1}` field $`v` and compact sets $`T` of times and $`B` of points, the derivatives of
+orders $`0` to $`n` of $`\Psi_* w - v` at the times of $`T` are at most a constant times those of a
+jointly $`C^n` field $`w` whose slices are supported in $`B`
+({forward}`TauCeti.exists_norm_iteratedFDeriv_timeDependentFlowBoxPushforward_sub_le`). The
+difference is $`G \circ \Psi^{-1}` with $`G(\tau, x) = D\varphi(\tau_0, \tau)(x)(w(\tau, x))`. The
+derivatives of $`(\tau, x) \mapsto D\varphi(\tau_0, \tau)(x)` on $`T \times B`
+({name}`TauCeti.contDiff_fderiv_timeDependentFlow_uncurry`), and those of $`\Psi^{-1}` on
+$`\Psi (T \times B)`, are bounded by continuity and compactness, and Leibniz' rule for $`G` and the
+chain rule for $`G \circ \Psi^{-1}` give the estimate.
 
 ## Main definitions
 
-* `TauCeti.timeDependentFlowBox`: the flow box `(τ, z) ↦ (τ, φ(τ₀, τ) z)`, as a homeomorphism.
-* `TauCeti.timeDependentFlowBoxDiffeomorph`: the flow box of a jointly `C^(n+1)` field, as a
-  `C^(n+1)` diffeomorphism.
-* `TauCeti.timeDependentFlowBoxPushforward`: the time-dependent field `Ψ_* w` whose suspension is
-  the image of the suspension of `w` under the flow box.
+* {forward}`TauCeti.timeDependentFlowBox`: the flow box
+  $`(\tau, z) \mapsto (\tau, \varphi(\tau_0, \tau) z)`, as a homeomorphism.
+* {forward}`TauCeti.timeDependentFlowBoxDiffeomorph`: the flow box of a jointly $`C^{n+1}` field, as
+  a $`C^{n+1}` diffeomorphism.
+* {forward}`TauCeti.timeDependentFlowBoxPushforward`: the time-dependent field $`\Psi_* w` whose
+  suspension is the image of the suspension of $`w` under the flow box.
 
 ## Main results
 
-* `TauCeti.contDiff_timeDependentFlowBox`, `TauCeti.contDiff_timeDependentFlowBox_symm`: the flow
-  box and its inverse are `C^(n+1)` for a jointly `C^(n+1)` field.
-* `TauCeti.fderiv_timeDependentFlowBox_timeDependentSuspension`: the differential of the flow box
-  carries the suspension of `w` to the suspension of `Ψ_* w`.
-* `TauCeti.timeDependentSuspension_timeDependentFlowBoxPushforward`: the suspension of `Ψ_* w` is
-  the pullback of the suspension of `w` along `Ψ⁻¹`.
-* `TauCeti.isIntegralCurveOn_timeDependentFlowBox_comp_iff`: a curve is an integral curve of the
-  suspension of `w` exactly when its image under the flow box is an integral curve of the
-  suspension of `Ψ_* w`.
-* `TauCeti.timeDependentFlowBoxPushforward_apply_of_eq_zero`: `Ψ_* w` agrees with `v` where `w`
-  vanishes.
-* `TauCeti.contDiff_timeDependentFlowBoxPushforward`: `Ψ_* w` is `C^n` for a `C^(n+1)` field `v`
-  and a `C^n` field `w`.
-* `TauCeti.norm_timeDependentFlowBoxPushforward_sub_le`,
-  `TauCeti.norm_fderiv_timeDependentFlowBoxPushforward_sub_le`: `Ψ_* w τ - v τ` and its derivative
-  are bounded in terms of `w τ` and its derivative at the flow-box coordinate, the bound
-  `exp (K |τ - τ₀|)` on the derivatives of the time maps, and the second derivative of `φ(τ₀, τ)`.
-* `TauCeti.exists_norm_iteratedFDeriv_timeDependentFlowBoxPushforward_sub_le`: the joint `C^n`
-  size of `Ψ_* w - v` is at most a constant times that of a field `w` with slices supported in a
-  fixed compact set.
+* {forward}`TauCeti.contDiff_timeDependentFlowBox`,
+  {forward}`TauCeti.contDiff_timeDependentFlowBox_symm`: the flow box and its inverse are $`C^{n+1}`
+  for a jointly $`C^{n+1}` field.
+* {forward}`TauCeti.fderiv_timeDependentFlowBox_timeDependentSuspension`: the differential of the
+  flow box carries the suspension of $`w` to the suspension of $`\Psi_* w`.
+* {forward}`TauCeti.timeDependentSuspension_timeDependentFlowBoxPushforward`: the suspension of
+  $`\Psi_* w` is the pullback of the suspension of $`w` along $`\Psi^{-1}`.
+* {forward}`TauCeti.isIntegralCurveOn_timeDependentFlowBox_comp_iff`: a curve is an integral curve
+  of the suspension of $`w` exactly when its image under the flow box is an integral curve of the
+  suspension of $`\Psi_* w`.
+* {forward}`TauCeti.timeDependentFlowBoxPushforward_apply_of_eq_zero`: $`\Psi_* w` agrees with $`v`
+  where $`w` vanishes.
+* {forward}`TauCeti.contDiff_timeDependentFlowBoxPushforward`: $`\Psi_* w` is $`C^n` for a
+  $`C^{n+1}` field $`v` and a $`C^n` field $`w`.
+* {forward}`TauCeti.norm_timeDependentFlowBoxPushforward_sub_le`,
+  {forward}`TauCeti.norm_fderiv_timeDependentFlowBoxPushforward_sub_le`:
+  $`(\Psi_* w)(\tau) - v(\tau)` and its derivative are bounded in terms of $`w \tau` and its
+  derivative at the flow-box coordinate, the bound $`\exp (K |\tau - \tau_0|)` on the derivatives of
+  the time maps, and the second derivative of $`\varphi(\tau_0, \tau)`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_timeDependentFlowBoxPushforward_sub_le`: the joint
+  $`C^n` size of $`\Psi_* w - v` is at most a constant times that of a field $`w` with slices
+  supported in a fixed compact set.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.22 (flow-box coordinates) and Theorem 9.48 (time-dependent flows).
 -/
 
@@ -103,10 +112,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {K : ℝ≥0}
   {v : ℝ → E → E} (hv : LipschitzWith K (timeDependentSuspension v)) (τ₀ : ℝ)
 
-/-- The **flow box** of a time-dependent field `v` based at the time `τ₀`: the time-preserving
-homeomorphism `(τ, z) ↦ (τ, φ(τ₀, τ) z)` of `ℝ × E`, where `φ` is the time-dependent flow of `v`.
-It carries the line `t ↦ (t, z)` to the integral curve of the suspension of `v` through
-`(τ₀, z)`. -/
+/-- The *flow box* of a time-dependent field {lean}`v` based at the time {lean}`τ₀`: the
+time-preserving homeomorphism $`(\tau, z) \mapsto (\tau, \varphi(\tau_0, \tau) z)` of
+$`\mathbb{R} \times E`, where $`\varphi` is the time-dependent flow of {lean}`v`. It carries the
+line $`t \mapsto (t, z)` to the integral curve of the suspension of {lean}`v` through
+$`(\tau_0, z)`. -/
 def timeDependentFlowBox (hv : LipschitzWith K (timeDependentSuspension v)) (τ₀ : ℝ) :
     ℝ × E ≃ₜ ℝ × E where
   toFun p := (p.1, timeDependentFlow v hv τ₀ p.1 p.2)
@@ -128,11 +138,11 @@ theorem timeDependentFlowBox_symm_apply (p : ℝ × E) :
     (timeDependentFlowBox hv τ₀).symm p = (p.1, timeDependentFlow v hv p.1 τ₀ p.2) :=
   (rfl)
 
-/-- The flow box is the identity on the slice `{τ₀} × E` of its base time. -/
+/-- The flow box is the identity on the slice $`\{\tau_0\} \times E` of its base time. -/
 theorem timeDependentFlowBox_base (z : E) : timeDependentFlowBox hv τ₀ (τ₀, z) = (τ₀, z) := by
   simp
 
-/-- The flow box of a jointly `C^(n+1)` time-dependent field is `C^(n+1)`. -/
+/-- The flow box of a jointly $`C^{n+1}` time-dependent field is $`C^{n+1}`. -/
 theorem contDiff_timeDependentFlowBox (n : ℕ)
     (hvs : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ v p.1 p.2) :
     ContDiff ℝ (n + 1) (timeDependentFlowBox hv τ₀) := by
@@ -143,7 +153,7 @@ theorem contDiff_timeDependentFlowBox (n : ℕ)
   exact contDiff_fst.prodMk <| (contDiff_succ_timeDependentFlow hv n hvs).comp
     (by fun_prop : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ ((τ₀, p.1), p.2))
 
-/-- The inverse of the flow box of a jointly `C^(n+1)` time-dependent field is `C^(n+1)`. -/
+/-- The inverse of the flow box of a jointly $`C^{n+1}` time-dependent field is $`C^{n+1}`. -/
 theorem contDiff_timeDependentFlowBox_symm (n : ℕ)
     (hvs : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ v p.1 p.2) :
     ContDiff ℝ (n + 1) (timeDependentFlowBox hv τ₀).symm := by
@@ -154,8 +164,8 @@ theorem contDiff_timeDependentFlowBox_symm (n : ℕ)
   exact contDiff_fst.prodMk <| (contDiff_succ_timeDependentFlow hv n hvs).comp
     (by fun_prop : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ ((p.1, τ₀), p.2))
 
-/-- The flow box of a jointly `C^(n+1)` time-dependent field, as a `C^(n+1)` diffeomorphism of
-`ℝ × E`. -/
+/-- The flow box of a jointly $`C^{n+1}` time-dependent field, as a $`C^{n+1}` diffeomorphism of
+$`\mathbb{R} \times E`. -/
 def timeDependentFlowBoxDiffeomorph (hv : LipschitzWith K (timeDependentSuspension v)) (τ₀ : ℝ)
     (n : ℕ) (hvs : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ v p.1 p.2) :
     (ℝ × E) ≃ₘ^(n + 1)⟮𝓘(ℝ, ℝ × E), 𝓘(ℝ, ℝ × E)⟯ ℝ × E where
@@ -175,11 +185,14 @@ theorem coe_timeDependentFlowBoxDiffeomorph_symm (n : ℕ)
     ⇑(timeDependentFlowBoxDiffeomorph hv τ₀ n hvs).symm = (timeDependentFlowBox hv τ₀).symm :=
   (rfl)
 
-/-- The **pushforward of a time-dependent field `w` by the flow box** of `v` based at `τ₀`:
+/-- The *pushforward of a time-dependent field {lean}`w` by the flow box* of {lean}`v` based at
+{lean}`τ₀`:
 
-`(Ψ_* w) τ y = v τ y + Dφ(τ₀, τ)(z) (w τ z)`, where `z = φ(τ, τ₀) y`.
+$`(\Psi_* w)(\tau, y) = v(\tau, y) + D\varphi(\tau_0, \tau)(z)(w(\tau, z))`, where
+$`z = \varphi(\tau, \tau_0) y`.
 
-Its suspension `(1, Ψ_* w)` is the image of the suspension `(1, w)` under the flow box `Ψ`. -/
+Its suspension $`(1, \Psi_* w)` is the image of the suspension $`(1, w)` under the flow box $`\Psi`.
+-/
 def timeDependentFlowBoxPushforward (hv : LipschitzWith K (timeDependentSuspension v)) (τ₀ : ℝ)
     (w : ℝ → E → E) : ℝ → E → E := fun τ y ↦
   v τ y + fderiv ℝ (timeDependentFlow v hv τ₀ τ) (timeDependentFlow v hv τ τ₀ y)
@@ -191,8 +204,8 @@ theorem timeDependentFlowBoxPushforward_apply (w : ℝ → E → E) (τ : ℝ) (
         (w τ (timeDependentFlow v hv τ τ₀ y)) :=
   (rfl)
 
-/-- The pushforward read in flow-box coordinates: at `y = φ(τ₀, τ) z` it is
-`v τ y + Dφ(τ₀, τ)(z) (w τ z)`. -/
+/-- The pushforward read in flow-box coordinates: at $`y = \varphi(\tau_0, \tau) z` it is
+$`v(\tau, y) + D\varphi(\tau_0, \tau)(z)(w(\tau, z))`. -/
 @[simp]
 theorem timeDependentFlowBoxPushforward_apply_timeDependentFlow (w : ℝ → E → E) (τ : ℝ) (z : E) :
     timeDependentFlowBoxPushforward hv τ₀ w τ (timeDependentFlow v hv τ₀ τ z) =
@@ -200,26 +213,28 @@ theorem timeDependentFlowBoxPushforward_apply_timeDependentFlow (w : ℝ → E �
         fderiv ℝ (timeDependentFlow v hv τ₀ τ) z (w τ z) := by
   simp [timeDependentFlowBoxPushforward_apply]
 
-/-- The pushforward of `w` agrees with `v` at the points whose flow-box coordinates are a zero
-of `w`. -/
+/-- The pushforward of {lean}`w` agrees with {lean}`v` at the points whose flow-box coordinates are
+a zero of {lean}`w`. -/
 theorem timeDependentFlowBoxPushforward_apply_of_eq_zero {w : ℝ → E → E} {τ : ℝ} {y : E}
     (hw : w τ (timeDependentFlow v hv τ τ₀ y) = 0) :
     timeDependentFlowBoxPushforward hv τ₀ w τ y = v τ y := by
   simp [timeDependentFlowBoxPushforward_apply, hw]
 
-/-- The pushforward of `w` agrees with `v` at every time at which `w` vanishes identically. -/
+/-- The pushforward of {lean}`w` agrees with {lean}`v` at every time at which {lean}`w` vanishes
+identically. -/
 theorem timeDependentFlowBoxPushforward_of_eq_zero {w : ℝ → E → E} {τ : ℝ} (hw : w τ = 0) :
     timeDependentFlowBoxPushforward hv τ₀ w τ = v τ :=
   funext fun _ ↦ timeDependentFlowBoxPushforward_apply_of_eq_zero hv τ₀ (by simp [hw])
 
-/-- The pushforward of the zero field, the field of the straightened flow `(1, 0)`, is `v`. -/
+/-- The pushforward of the zero field, the field of the straightened flow $`(1, 0)`, is {lean}`v`.
+-/
 @[simp]
 theorem timeDependentFlowBoxPushforward_zero :
     timeDependentFlowBoxPushforward hv τ₀ (fun _ _ ↦ 0) = v :=
   funext fun _ ↦ timeDependentFlowBoxPushforward_of_eq_zero hv τ₀ rfl
 
-/-- The pushforward of a `C^n` field `w` by the flow box of a jointly `C^(n+1)` field `v` is
-jointly `C^n`. -/
+/-- The pushforward of a $`C^n` field {lean}`w` by the flow box of a jointly $`C^{n+1}` field
+{lean}`v` is jointly $`C^n`. -/
 theorem contDiff_timeDependentFlowBoxPushforward (n : ℕ) {w : ℝ → E → E}
     (hvs : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ v p.1 p.2)
     (hws : ContDiff ℝ n fun p : ℝ × E ↦ w p.1 p.2) :
@@ -238,9 +253,9 @@ theorem contDiff_timeDependentFlowBoxPushforward (n : ℕ) {w : ℝ → E → E}
 
 variable {hv τ₀}
 
-/-- **The differential of the flow box carries the suspension of `w` to that of its
-pushforward.** For a jointly `C¹` field `v`, the differential of the flow box at `p` sends
-`(1, w p.1 p.2)` to `(1, (Ψ_* w) τ y)` at `Ψ p = (τ, y)`. -/
+/-- *The differential of the flow box carries the suspension of {lean}`w` to that of its
+pushforward.* For a jointly $`C^1` field {lean}`v`, the differential of the flow box at {lean}`p`
+sends {lean}`(1, w p.1 p.2)` to $`(1, (\Psi_* w)(\tau, y))` at $`\Psi p = (\tau, y)`. -/
 theorem fderiv_timeDependentFlowBox_timeDependentSuspension
     (hvs : ContDiff ℝ 1 fun p : ℝ × E ↦ v p.1 p.2) (w : ℝ → E → E) (p : ℝ × E) :
     fderiv ℝ (timeDependentFlowBox hv τ₀) p (timeDependentSuspension w p) =
@@ -271,9 +286,10 @@ theorem fderiv_timeDependentFlowBox_timeDependentSuspension
     ContinuousLinearMap.coe_fst']
   rw [hdecomp, map_add, htime, hspace, timeDependentFlowBoxPushforward_apply_timeDependentFlow]
 
-/-- **The suspension of the pushforward is the pullback along the inverse flow box**: for a
-jointly `C¹` field `v`, `(1, Ψ_* w)` is the vector field `VectorField.pullback ℝ Ψ⁻¹ (1, w)`, the
-image of `(1, w)` under the diffeomorphism `Ψ`. -/
+/-- *The suspension of the pushforward is the pullback along the inverse flow box*: for a jointly
+$`C^1` field {lean}`v`, $`(1, \Psi_* w)` is the vector field
+$`\operatorname{pullback}_{\mathbb{R}}(\Psi^{-1}, (1, w))`, the image of $`(1, w)` under the
+diffeomorphism $`\Psi`. -/
 theorem timeDependentSuspension_timeDependentFlowBoxPushforward
     (hvs : ContDiff ℝ 1 fun p : ℝ × E ↦ v p.1 p.2) (w : ℝ → E → E) :
     timeDependentSuspension (timeDependentFlowBoxPushforward hv τ₀ w) =
@@ -291,9 +307,10 @@ theorem timeDependentSuspension_timeDependentFlowBoxPushforward
     Homeomorph.toOpenPartialHomeomorph_symm_apply] at h
   rw [h, fderiv_timeDependentFlowBox_timeDependentSuspension hvs]
 
-/-- **The flow box carries the integral curves of the suspension of `w` to those of its
-pushforward, and no others.** For a jointly `C¹` field `v`, a curve `γ` is an integral curve of
-`(1, w)` on `s` exactly when `Ψ ∘ γ` is an integral curve of `(1, Ψ_* w)` on `s`. -/
+/-- *The flow box carries the integral curves of the suspension of {lean}`w` to those of its
+pushforward, and no others.* For a jointly $`C^1` field {lean}`v`, a curve {lean}`γ` is an integral
+curve of $`(1, w)` on {lean}`s` exactly when $`\Psi \circ \gamma` is an integral curve of
+$`(1, \Psi_* w)` on {lean}`s`. -/
 theorem isIntegralCurveOn_timeDependentFlowBox_comp_iff
     (hvs : ContDiff ℝ 1 fun p : ℝ × E ↦ v p.1 p.2) {w : ℝ → E → E} {γ : ℝ → ℝ × E}
     {s : Set ℝ} :
@@ -308,7 +325,7 @@ theorem isIntegralCurveOn_timeDependentFlowBox_comp_iff
   exact isMIntegralCurveOn_iff_isIntegralCurveOn.symm.trans <|
     (D.isMIntegralCurveOn_comp_iff (by simp) hXY).trans isMIntegralCurveOn_iff_isIntegralCurveOn
 
-/-- The image under the flow box of an integral curve of the suspension of `w` is an integral
+/-- The image under the flow box of an integral curve of the suspension of {lean}`w` is an integral
 curve of the suspension of its pushforward. -/
 theorem _root_.IsIntegralCurveOn.timeDependentFlowBox_comp
     (hvs : ContDiff ℝ 1 fun p : ℝ × E ↦ v p.1 p.2)
@@ -319,7 +336,7 @@ theorem _root_.IsIntegralCurveOn.timeDependentFlowBox_comp
   (isIntegralCurveOn_timeDependentFlowBox_comp_iff hvs).2 hγ
 
 /-- The image under the inverse flow box of an integral curve of the suspension of the pushforward
-of `w` is an integral curve of the suspension of `w`. -/
+of {lean}`w` is an integral curve of the suspension of {lean}`w`. -/
 theorem _root_.IsIntegralCurveOn.timeDependentFlowBox_symm_comp
     (hvs : ContDiff ℝ 1 fun p : ℝ × E ↦ v p.1 p.2) {w : ℝ → E → E} {η : ℝ → ℝ × E} {s : Set ℝ}
     (hη : IsIntegralCurveOn η
@@ -330,8 +347,9 @@ theorem _root_.IsIntegralCurveOn.timeDependentFlowBox_symm_comp
     (timeDependentFlowBox hv τ₀).self_comp_symm, id_comp]
   exact hη
 
-/-- **Size of a flow-box pushforward**: the pushforward of `w` differs from `v` at `(τ, y)` by at
-most `exp (K |τ - τ₀|) ‖w τ z‖`, where `z = φ(τ, τ₀) y` is the flow-box coordinate of `y`. -/
+/-- *Size of a flow-box pushforward*: the pushforward of {lean}`w` differs from {lean}`v` at
+$`(\tau, y)` by at most $`\exp (K |\tau - \tau_0|) \|w \tau z\|`, where
+$`z = \varphi(\tau, \tau_0) y` is the flow-box coordinate of {lean}`y`. -/
 theorem norm_timeDependentFlowBoxPushforward_sub_le (w : ℝ → E → E) (τ : ℝ) (y : E) :
     ‖timeDependentFlowBoxPushforward hv τ₀ w τ y - v τ y‖ ≤
       Real.exp (K * |τ - τ₀|) * ‖w τ (timeDependentFlow v hv τ τ₀ y)‖ := by
@@ -339,10 +357,11 @@ theorem norm_timeDependentFlowBoxPushforward_sub_le (w : ℝ → E → E) (τ : 
   exact (ContinuousLinearMap.le_opNorm _ _).trans
     (mul_le_mul_of_nonneg_right (norm_fderiv_timeDependentFlow_le v hv τ₀ τ _) (norm_nonneg _))
 
-/-- **Derivative of a flow-box pushforward**: for a jointly `C²` field `v` and a field `w τ` which
-is differentiable in space, the derivative of `Ψ_* w τ - v τ` at `y` has norm at most
-`exp (K |τ - τ₀|) (exp (K |τ - τ₀|) ‖D(w τ)(z)‖ + ‖D²φ(τ₀, τ)(z)‖ ‖w τ z‖)`, where
-`z = φ(τ, τ₀) y` is the flow-box coordinate of `y`. -/
+/-- *Derivative of a flow-box pushforward*: for a jointly $`C^2` field {lean}`v` and a field
+{lean}`w τ` which is differentiable in space, the derivative of $`(\Psi_* w)(\tau) - v(\tau)` at
+{lean}`y` has norm at most
+$`\exp (K |\tau - \tau_0|) (\exp (K |\tau - \tau_0|) \|D(w \tau)(z)\| + \|D^2\varphi(\tau_0, \tau)(z)\| \|w \tau z\|)`,
+where $`z = \varphi(\tau, \tau_0) y` is the flow-box coordinate of {lean}`y`. -/
 theorem norm_fderiv_timeDependentFlowBoxPushforward_sub_le
     (hvs : ContDiff ℝ 2 fun p : ℝ × E ↦ v p.1 p.2) {w : ℝ → E → E} {τ : ℝ}
     (hw : Differentiable ℝ (w τ)) (y : E) :
@@ -374,12 +393,13 @@ theorem norm_fderiv_timeDependentFlowBoxPushforward_sub_le
         ContinuousLinearMap.le_opNorm _ _
     _ = _ := by rw [ContinuousLinearMap.opNorm_flip]
 
-/-- **The flow-box pushforward is `C^n`-continuous at the zero field, jointly in the time and the
-point.** Let `v` be jointly `C^(n+1)`, let `T` be a compact set of times and `B` a compact subset
-of `E`. There is a constant `C` such that, for every jointly `C^n` field `w` whose slices are
-supported in `B` and whose derivatives of orders `0` to `n` in `(τ, z)` are bounded by `ε` at the
-times of `T`, the derivatives of orders `0` to `n` in `(τ, y)` of the difference
-`(Ψ_* w) τ y - v τ y` are bounded by `C ε` at the times of `T`. -/
+/-- *The flow-box pushforward is $`C^n`-continuous at the zero field, jointly in the time and the
+point.* Let {lean}`v` be jointly $`C^{n+1}`, let {lean}`T` be a compact set of times and {lean}`B` a
+compact subset of {lean}`E`. There is a constant $`C` such that, for every jointly $`C^n` field $`w`
+whose slices are supported in {lean}`B` and whose derivatives of orders $`0` to {lean}`n` in
+$`(\tau, z)` are bounded by $`\varepsilon` at the times of {lean}`T`, the derivatives of orders $`0`
+to {lean}`n` in $`(\tau, y)` of the difference $`(\Psi_* w)(\tau, y) - v(\tau, y)` are bounded by
+$`C \varepsilon` at the times of {lean}`T`. -/
 theorem exists_norm_iteratedFDeriv_timeDependentFlowBoxPushforward_sub_le {n : ℕ}
     (hvs : ContDiff ℝ (n + 1) fun p : ℝ × E ↦ v p.1 p.2) {T : Set ℝ} (hT : IsCompact T)
     {B : Set E} (hB : IsCompact B) :

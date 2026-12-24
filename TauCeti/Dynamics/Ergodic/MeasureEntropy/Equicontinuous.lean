@@ -9,17 +9,19 @@ public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Pinsker
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Goodwyn
 import TauCeti.Dynamics.Entropy.Equicontinuous
 import TauCeti.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure entropy of equicontinuous systems
 
-A map of a compact uniform space whose iterates are uniformly equicontinuous has
-topological entropy zero, so by Goodwyn's inequality it has measure entropy zero for every
-invariant weakly regular Borel probability
-(`TauCeti.measureEntropy_eq_zero_of_uniformEquicontinuous`).
-Such a system is therefore its own Pinsker factor. `1`-Lipschitz maps of compact pseudo-emetric
-spaces, in particular isometries, are the main instance (`LipschitzWith.measureEntropy_eq_zero`,
-`LipschitzWith.pinsker_eq`).
+A map of a compact uniform space whose iterates are uniformly equicontinuous has topological entropy
+zero, so by Goodwyn's inequality it has measure entropy zero for every invariant weakly regular
+Borel probability ({forward}`TauCeti.measureEntropy_eq_zero_of_uniformEquicontinuous`). Such a
+system is therefore its own Pinsker factor. $`1`-Lipschitz maps of compact pseudo-emetric spaces, in
+particular isometries, are the main instance ({forward}`LipschitzWith.measureEntropy_eq_zero`,
+{forward}`LipschitzWith.pinsker_eq`).
 -/
 
 public section
@@ -61,13 +63,13 @@ variable {X : Type*} [PseudoEMetricSpace X] [CompactSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ] [μ.WeaklyRegular]
   {T : X → X}
 
-/-- A `1`-Lipschitz map of a compact pseudo-emetric space has measure entropy zero for every
+/-- A $`1`-Lipschitz map of a compact pseudo-emetric space has measure entropy zero for every
 invariant weakly regular Borel probability. -/
 theorem measureEntropy_eq_zero (hL : LipschitzWith 1 T) (hT : MeasurePreserving T μ μ) :
     measureEntropy μ T = 0 :=
   measureEntropy_eq_zero_of_uniformEquicontinuous hT hL.uniformEquicontinuous_iterate
 
-/-- The Pinsker σ-algebra of a `1`-Lipschitz map of a compact pseudo-emetric space with an
+/-- The Pinsker σ-algebra of a $`1`-Lipschitz map of a compact pseudo-emetric space with an
 invariant weakly regular Borel probability is the whole σ-algebra. -/
 theorem pinsker_eq (hL : LipschitzWith 1 T) (hT : MeasurePreserving T μ μ) :
     pinsker T μ = ‹MeasurableSpace X› :=

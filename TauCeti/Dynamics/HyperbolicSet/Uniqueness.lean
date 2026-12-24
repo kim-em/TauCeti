@@ -9,6 +9,9 @@ public import TauCeti.Dynamics.HyperbolicSet.Basic
 public import TauCeti.Geometry.Diffeomorphism.Group
 import Mathlib.Topology.MetricSpace.Bounded
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the splitting for a hyperbolic diffeomorphism
@@ -18,12 +21,12 @@ of that orbit forces the unstable component to vanish. Applying the same argumen
 inverse diffeomorphism characterizes the unstable spaces. The characterizations determine
 the two tangent subspaces independently of the decay constants. A tangent vector whose forward
 and backward derivative orbits are both bounded is therefore zero
-(`TauCeti.HyperbolicSplitting.eq_zero_of_forall_norm_mfderiv_iterate_le`,
-`TauCeti.IsHyperbolicSet.eq_zero_of_forall_norm_mfderiv_iterate_le`).
+({forward}`TauCeti.HyperbolicSplitting.eq_zero_of_forall_norm_mfderiv_iterate_le`,
+{forward}`TauCeti.IsHyperbolicSet.eq_zero_of_forall_norm_mfderiv_iterate_le`).
 
 ## References
 
-* A. Katok, B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*, Cambridge
+* A. Katok, B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_, Cambridge
   University Press (1995), §6.4.
 -/
 
@@ -93,27 +96,28 @@ private theorem map_symm_family (hf : MapsTo f Λ Λ) (hf' : MapsTo f.symm Λ Λ
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
   (S : HyperbolicSplitting I f Λ)
 
-/-- The derivative of `fⁿ` maps the stable subspace at `x` onto the stable subspace at `fⁿ x`. -/
+/-- The derivative of $`f^n` maps the stable subspace at {lean}`x` onto the stable subspace at
+$`f^n x`. -/
 theorem map_stable_pow (x : Λ) (n : ℕ) :
     (S.stable x).map (mfderiv I I (f ^ n) x).toLinearMap =
       S.stable ⟨(f ^ n) x, Diffeomorph.mapsTo_pow S.mapsTo n x.property⟩ :=
   map_family_pow S.mapsTo S.stable S.map_stable x n
 
-/-- The derivative of `fⁿ` maps the unstable subspace at `x` onto the unstable subspace at
-`fⁿ x`. -/
+/-- The derivative of $`f^n` maps the unstable subspace at {lean}`x` onto the unstable subspace at
+$`f^n x`. -/
 theorem map_unstable_pow (x : Λ) (n : ℕ) :
     (S.unstable x).map (mfderiv I I (f ^ n) x).toLinearMap =
       S.unstable ⟨(f ^ n) x, Diffeomorph.mapsTo_pow S.mapsTo n x.property⟩ :=
   map_family_pow S.mapsTo S.unstable S.map_unstable x n
 
-/-- When `f⁻¹` maps `Λ` into itself, the derivative of `f⁻¹` maps the stable subspace at `x`
-onto the stable subspace at `f⁻¹ x`. -/
+/-- When $`f^{-1}` maps {lean}`Λ` into itself, the derivative of $`f^{-1}` maps the stable subspace
+at {lean}`x` onto the stable subspace at {lean}`f⁻¹ x`. -/
 theorem map_stable_symm (hf : MapsTo f.symm Λ Λ) (x : Λ) :
     (S.stable x).map (mfderiv I I f.symm x).toLinearMap = S.stable ⟨f.symm x, hf x.property⟩ :=
   map_symm_family S.mapsTo hf S.stable S.map_stable x
 
-/-- When `f⁻¹` maps `Λ` into itself, the derivative of `f⁻¹` maps the unstable subspace at `x`
-onto the unstable subspace at `f⁻¹ x`. -/
+/-- When $`f^{-1}` maps {lean}`Λ` into itself, the derivative of $`f^{-1}` maps the unstable
+subspace at {lean}`x` onto the unstable subspace at {lean}`f⁻¹ x`. -/
 theorem map_unstable_symm (hf : MapsTo f.symm Λ Λ) (x : Λ) :
     (S.unstable x).map (mfderiv I I f.symm x).toLinearMap =
       S.unstable ⟨f.symm x, hf x.property⟩ :=
@@ -207,9 +211,9 @@ theorem mem_unstable_iff_exists_bound_norm_mfderiv_iterate
   (S.symm hf).mem_stable_iff_exists_bound_norm_mfderiv_iterate x v
 
 include S in
-/-- **A vector with bounded two-sided derivative orbit vanishes.** Over a set mapped into itself
-by `f⁻¹`, a tangent vector whose forward and backward derivative orbits are bounded lies in both
-`E^s` and `E^u`, so it is zero. -/
+/-- *A vector with bounded two-sided derivative orbit vanishes.* Over a set mapped into itself
+by $`f^{-1}`, a tangent vector whose forward and backward derivative orbits are bounded lies in both
+$`E^s` and $`E^u`, so it is zero. -/
 theorem eq_zero_of_forall_norm_mfderiv_iterate_le (hf : MapsTo f.symm Λ Λ) (x : Λ)
     {v : TangentSpace I (x : M)} {B : ℝ} (hfwd : ∀ n : ℕ, ‖mfderiv I I (⇑f)^[n] x v‖ ≤ B)
     (hbwd : ∀ n : ℕ, ‖mfderiv I I (⇑f.symm)^[n] x v‖ ≤ B) : v = 0 :=

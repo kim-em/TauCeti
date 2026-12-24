@@ -11,37 +11,47 @@ public import TauCeti.Dynamics.Billiard.ConvexTable.PhaseMeasure
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The phase measure of a convex table on the space of oriented lines
 
-An oriented line of the plane is a pair `(e, c) ∈ Circle × ℝ` (`TauCeti.orientedLineSet`), and the
-space of oriented lines carries the measure `dθ ⊗ dc`, the product of the arclength measure
-`TauCeti.circleArcLength` with Lebesgue measure. This file proves that for a convex table `γ` of
-class `C¹` the oriented-line map `Λ(s, δ) = (exp(iδ) τ(s), exp(iδ) τ(s) × γ(s))` carries the phase
-measure `μ_A = ds ⊗ sin δ dδ` to the restriction of `dθ ⊗ dc` to the lines meeting the interior of
-the region `Ω` bounded by `γ`:
+An oriented line of the plane is a pair $`(e, c) \in \operatorname{Circle} \times \mathbb{R}`
+({name}`TauCeti.orientedLineSet`), and the space of oriented lines carries the measure
+$`d\theta \otimes dc`, the product of the arclength measure {name}`TauCeti.circleArcLength` with
+Lebesgue measure. This file proves that for a convex table $`\gamma` of class $`C^1` the
+oriented-line map
+$`\Lambda(s, \delta) = (\exp(i\delta) \tau(s), \exp(i\delta) \tau(s) \times \gamma(s))` carries the
+phase measure $`\mu_A = ds \otimes \sin \delta \, d\delta` to the restriction of
+$`d\theta \otimes dc` to the lines meeting the interior of the region $`\Omega` bounded by
+$`\gamma`:
 
-* `TauCeti.ConvexTable.map_addCircleOrientedLine_phaseMeasure`: the pushforward of
-  `TauCeti.phaseMeasure ℓ` by `Λ` on `AddCircle ℓ × ℝ`;
-* `TauCeti.ConvexTable.measurePreserving_orientedLineHomeomorph`: the homeomorphism `Λ` from the
-  phase cylinder onto the lines meeting the interior (`TauCeti.ConvexTable.orientedLineHomeomorph`)
-  is measure preserving.
+* {forward}`TauCeti.ConvexTable.map_addCircleOrientedLine_phaseMeasure`: the pushforward of
+  {name}`TauCeti.phaseMeasure` $`\ell` by $`\Lambda` on
+  $`\operatorname{AddCircle}(\ell) \times \mathbb{R}`;
+* {forward}`TauCeti.ConvexTable.measurePreserving_orientedLineHomeomorph`: the homeomorphism
+  $`\Lambda` from the phase cylinder onto the lines meeting the interior
+  ({name}`TauCeti.ConvexTable.orientedLineHomeomorph`) is measure preserving.
 
-Together with the invariance of `dθ ⊗ dc` under the reversal `R(e, c) = (−e, −c)` of oriented lines
-(`TauCeti.measurePreserving_orientedLineReversal`) and the identity `T = I ∘ Λ⁻¹ ∘ R ∘ Λ` for the
-billiard ball map (`TauCeti.ConvexTable.billiardHomeomorph`), these give invariance of `μ_A` with
-no derivative of the billiard map, so for tables of class `C¹`.
+Together with the invariance of $`d\theta \otimes dc` under the reversal $`R(e, c) = (-e, -c)` of
+oriented lines ({name}`TauCeti.measurePreserving_orientedLineReversal`) and the identity
+$`T = I \circ \Lambda^{-1} \circ R \circ \Lambda` for the billiard ball map
+({name (scope := "TauCeti.Dynamics.Billiard.ConvexTable.BilliardMap")}`TauCeti.ConvexTable.billiardHomeomorph`),
+these give invariance of $`\mu_A` with no derivative of the billiard map, so for tables of class
+$`C^1`.
 
-The proof uses no derivative of `Λ` in the base point either. For a fixed base point `s`, the
-direction `e = exp(iδ) τ(s)` is a rotation of `δ`, and `sin δ = τ(s) × e`
-(`TauCeti.lintegral_Ioo_sin_mul_circleExp_mul`). After exchanging the integrals, for a fixed
-direction `e` the offset `s ↦ e × γ(s)` has derivative `e × τ(s) = −sin δ`. On the parameters
-where it is negative it is injective, because `Λ` is
-(`TauCeti.ConvexTable.orientedLine_eq_orientedLine_iff`), and its image is the set of offsets of
-the lines of direction `e` meeting the interior, since every such line is the line of its entry
-state (`TauCeti.ConvexTable.exists_orientedLine_eq`). The one-dimensional change of variables
-`MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul` concludes.
+The proof uses no derivative of $`\Lambda` in the base point either. For a fixed base point $`s`,
+the direction $`e = \exp(i\delta) \tau(s)` is a rotation of $`\delta`, and
+$`\sin \delta = \tau(s) \times e` ({name}`TauCeti.lintegral_Ioo_sin_mul_circleExp_mul`). After
+exchanging the integrals, for a fixed direction $`e` the offset $`s \mapsto e \times \gamma(s)` has
+derivative $`e \times \tau(s) = -\sin \delta`. On the parameters where it is negative it is
+injective, because $`\Lambda` is ({name}`TauCeti.ConvexTable.orientedLine_eq_orientedLine_iff`), and
+its image is the set of offsets of the lines of direction $`e` meeting the interior, since every
+such line is the line of its entry state ({name}`TauCeti.ConvexTable.exists_orientedLine_eq`). The
+one-dimensional change of variables {name}`MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul`
+concludes.
 
 ## References
 
@@ -64,21 +74,24 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- The oriented line `Λ(s, δ)` is the line through `γ(s)` in the direction `exp(iδ) τ(s)`. -/
+/-- The oriented line $`\Lambda(s, \delta)` is the line through $`\gamma(s)` in the direction
+$`\exp(i\delta) \tau(s)`. -/
 private theorem orientedLine_eq_mk (s δ : ℝ) :
     T.orientedLine s δ =
       (Circle.exp δ * T.tangent s, (conj ((Circle.exp δ * T.tangent s : Circle) : ℂ) * T s).im) :=
   by rw [orientedLine_def, orientedLineThrough_def]
 
-/-- The weight `τ(s) × e` is minus the derivative `e × τ(s)` of the offset `s ↦ e × γ(s)`. -/
+/-- The weight $`\tau(s) \times e` is minus the derivative $`e \times \tau(s)` of the offset
+$`s \mapsto e \times \gamma(s)`. -/
 private theorem im_conj_deriv_mul (e : Circle) (s : ℝ) :
     (conj (deriv T s) * e).im = -(conj (e : ℂ) * deriv T s).im := by
   have h : conj (conj (deriv T s) * e) = conj (e : ℂ) * deriv T s := by
     rw [map_mul, conj_conj, mul_comm]
   rw [← h, conj_im, neg_neg]
 
-/-- A base point `s` at which the offset `s ↦ e × γ(s)` is decreasing is the base point of a state
-`(s, δ)` with `0 < δ < π` and direction `e`, whose line is `(e, e × γ(s))`. -/
+/-- A base point {lean}`s` at which the offset $`s \mapsto e \times \gamma(s)` is decreasing is the
+base point of a state $`(s, \delta)` with $`0 < \delta < \pi` and direction {lean}`e`, whose line is
+$`(e, e \times \gamma(s))`. -/
 private theorem exists_orientedLine_eq_of_im_neg {e : Circle} {s : ℝ}
     (hs : (conj (e : ℂ) * deriv T s).im < 0) :
     ∃ δ ∈ Ioo 0 Real.pi, T.orientedLine s δ = (e, (conj (e : ℂ) * T s).im) := by
@@ -86,8 +99,9 @@ private theorem exists_orientedLine_eq_of_im_neg {e : Circle} {s : ℝ}
     T.exists_orientedLine_eq_orientedLineThrough (e := e) (by rw [T.im_conj_deriv_mul]; linarith)
   exact ⟨δ, hδ, by rw [hΛ, orientedLineThrough_def]⟩
 
-/-- On the base points where the offset `s ↦ e × γ(s)` is decreasing, it is injective modulo `ℓ`:
-two such base points with the same offset give the same oriented line, and `Λ` is injective. -/
+/-- On the base points where the offset $`s \mapsto e \times \gamma(s)` is decreasing, it is
+injective modulo {lean}`ℓ`: two such base points with the same offset give the same oriented line,
+and $`\Lambda` is injective. -/
 private theorem injOn_im_conj_mul (e : Circle) :
     InjOn (fun s => (conj (e : ℂ) * T s).im)
       ({s | (conj (e : ℂ) * deriv T s).im < 0} ∩ Ioc 0 ℓ) := by
@@ -101,8 +115,8 @@ private theorem injOn_im_conj_mul (e : Circle) :
   have hIoc {s : ℝ} (hs : s ∈ Ioc 0 ℓ) : s ∈ Ioc 0 (0 + ℓ) := by rwa [zero_add]
   exact (AddCircle.coe_eq_coe_iff_of_mem_Ioc (hIoc hs₁.2) (hIoc hs₂.2)).1 hmod
 
-/-- The offsets `e × γ(s)` of the base points where `s ↦ e × γ(s)` is decreasing are the offsets
-`c` of the lines `(e, c)` meeting the interior of `Ω`. -/
+/-- The offsets $`e \times \gamma(s)` of the base points where $`s \mapsto e \times \gamma(s)` is
+decreasing are the offsets $`c` of the lines $`(e, c)` meeting the interior of $`\Omega`. -/
 private theorem image_im_conj_mul (e : Circle) :
     (fun s => (conj (e : ℂ) * T s).im) '' ({s | (conj (e : ℂ) * deriv T s).im < 0} ∩ Ioc 0 ℓ) =
       {c | (orientedLineSet (e, c) ∩ interior T.region).Nonempty} := by
@@ -128,9 +142,9 @@ private theorem image_im_conj_mul (e : Circle) :
   rw [mem_ofPred_eq, ← neg_pos, ← T.im_conj_deriv_mul, hw]
   exact Real.sin_pos_of_pos_of_lt_pi hδ.1 hδ.2
 
-/-- **The fibre of a direction.** For a fixed direction `e`, integrating `F(e × γ(s))` over a
-period against the weight `(τ(s) × e)⁺` is integrating `F` over the offsets `c` of the lines
-`(e, c)` meeting the interior of `Ω`. -/
+/-- *The fibre of a direction.* For a fixed direction {lean}`e`, integrating
+$`F(e \times \gamma(s))` over a period against the weight $`(\tau(s) \times e)^+` is integrating
+{lean}`F` over the offsets $`c` of the lines $`(e, c)` meeting the interior of $`\Omega`. -/
 private theorem lintegral_Ioc_ofReal_mul (e : Circle) (F : ℝ → ℝ≥0∞) :
     ∫⁻ s in Ioc 0 ℓ, ENNReal.ofReal (conj (deriv T s) * e).im * F (conj (e : ℂ) * T s).im =
       ∫⁻ c in {c | (orientedLineSet (e, c) ∩ interior T.region).Nonempty}, F c := by
@@ -157,8 +171,9 @@ private theorem lintegral_Ioc_ofReal_mul (e : Circle) (F : ℝ → ℝ≥0∞) :
           (fun s _ => (hderiv s).hasDerivWithinAt) (T.injOn_im_conj_mul e) F).symm
     _ = _ := by rw [T.image_im_conj_mul e]
 
-/-- Integrating `f ∘ Λ` against the phase measure `μ_A = ds ⊗ sin δ dδ` is integrating `f` against
-`dθ ⊗ dc` over the lines meeting the interior of the region `Ω`. -/
+/-- Integrating $`f \circ \Lambda` against the phase measure
+$`\mu_A = ds \otimes \sin \delta \, d\delta` is integrating {lean}`f` against $`d\theta \otimes dc`
+over the lines meeting the interior of the region $`\Omega`. -/
 private theorem lintegral_phaseMeasure_comp_addCircleOrientedLine {f : Circle × ℝ → ℝ≥0∞}
     (hf : Measurable f) :
     ∫⁻ x, f (T.addCircleOrientedLine x) ∂phaseMeasure ℓ =
@@ -193,9 +208,10 @@ private theorem lintegral_phaseMeasure_comp_addCircleOrientedLine {f : Circle ×
   refine (lintegral_indicator (f := fun c => f (e, c)) (measurable_prodMk_left hL)).symm.trans ?_
   exact lintegral_congr fun c => indicator_comp_right (Prod.mk e)
 
-/-- **`Λ` carries the phase measure to `dθ ⊗ dc`.** For a convex table of class `C¹`, the
-pushforward of the phase measure `μ_A = ds ⊗ sin δ dδ` by the oriented-line map `Λ` is the
-restriction of `dθ ⊗ dc` to the oriented lines meeting the interior of the region `Ω`. -/
+/-- *$`\Lambda` carries the phase measure to $`d\theta \otimes dc`.* For a convex table of class
+$`C^1`, the pushforward of the phase measure $`\mu_A = ds \otimes \sin \delta \, d\delta` by the
+oriented-line map $`\Lambda` is the restriction of $`d\theta \otimes dc` to the oriented lines
+meeting the interior of the region $`\Omega`. -/
 theorem map_addCircleOrientedLine_phaseMeasure :
     (phaseMeasure ℓ).map T.addCircleOrientedLine =
       (circleArcLength.prod volume).restrict
@@ -204,10 +220,11 @@ theorem map_addCircleOrientedLine_phaseMeasure :
     rw [lintegral_map hf T.addCircleOrientedLine.continuous.measurable,
       T.lintegral_phaseMeasure_comp_addCircleOrientedLine hf]
 
-/-- **The oriented-line homeomorphism is measure preserving.** For a convex table of class `C¹`,
-the homeomorphism `Λ` from the phase cylinder `AddCircle ℓ × (0, π)` onto the oriented lines
-meeting the interior of `Ω` (`TauCeti.ConvexTable.orientedLineHomeomorph`) carries the phase
-measure `TauCeti.phaseMeasureOn ℓ` to `dθ ⊗ dc`. -/
+/-- *The oriented-line homeomorphism is measure preserving.* For a convex table of class $`C^1`, the
+homeomorphism $`\Lambda` from the phase cylinder $`\operatorname{AddCircle}(\ell) \times (0, \pi)`
+onto the oriented lines meeting the interior of $`\Omega`
+({name}`TauCeti.ConvexTable.orientedLineHomeomorph`) carries the phase measure
+{lean}`TauCeti.phaseMeasureOn ℓ` to $`d\theta \otimes dc`. -/
 theorem measurePreserving_orientedLineHomeomorph :
     MeasurePreserving T.orientedLineHomeomorph (phaseMeasureOn ℓ)
       ((circleArcLength.prod volume).comap Subtype.val) := by

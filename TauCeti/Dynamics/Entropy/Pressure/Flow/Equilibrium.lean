@@ -10,6 +10,8 @@ public import TauCeti.Dynamics.Entropy.Pressure.Flow
 public import TauCeti.Dynamics.Flow.InvariantProbabilities.Basic
 import TauCeti.Dynamics.Entropy.Pressure.Flow.Variational
 
+set_option doc.verso true
+
 /-!
 # Equilibrium states of continuous real flows
 

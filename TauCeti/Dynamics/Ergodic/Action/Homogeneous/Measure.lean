@@ -12,6 +12,8 @@ import Mathlib.Topology.Connected.TotallyDisconnected
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 import TauCeti.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # Closed orbits and homogeneous ergodic measures
 
@@ -40,7 +42,7 @@ namespace MeasureTheory.Measure
 variable [TopologicalSpace G]
 
 /-- The closed homogeneous orbit conclusion of measure classification. A connected
-closed subgroup containing `U` preserves `μ` and has a closed orbit of full measure. -/
+closed subgroup containing {lean}`U` preserves {lean}`μ` and has a closed orbit of full measure. -/
 def HasClosedHomogeneousOrbit (μ : Measure X) (U : Subgroup G) : Prop :=
   ∃ (L : Subgroup G) (x : X), U ≤ L ∧ IsClosed (L : Set G) ∧ ConnectedSpace L ∧
     IsClosed (orbit L x) ∧ μ (orbit L x)ᶜ = 0 ∧
@@ -96,7 +98,7 @@ end MeasureTheory
 variable [TopologicalSpace G] [IsTopologicalGroup G] {U V : Subgroup G}
 
 /-- For almost every point, its orbit under the connected stabilizer equals the support.
-The subgroup `V` need not act ergodically or be connected. -/
+The subgroup {lean}`V` need not act ergodically or be connected. -/
 theorem MeasureTheory.Measure.HasClosedHomogeneousOrbit.ae_orbit_connectedSMulStabilizer_eq_support
     [MeasurableConstSMul G X] [ContinuousConstSMul G X] [HereditarilyLindelofSpace X]
     (h : μ.HasClosedHomogeneousOrbit V) :
@@ -127,8 +129,8 @@ theorem HasClosedHomogeneousOrbit.of_orbit_connectedSMulStabilizer_eq_support
       inferInstance, hx.symm ▸ Measure.isClosed_support,
       by rw [hx]; exact Measure.measure_compl_support, fun l ↦ measurePreserving_smul l μ⟩
 
-/-- If `μ` has a closed homogeneous orbit for a subgroup `V`, it has one for
-every connected subgroup `U` that preserves `μ`. -/
+/-- If {lean}`μ` has a closed homogeneous orbit for a subgroup {lean}`V`, it has one for
+every connected subgroup {lean}`U` that preserves {lean}`μ`. -/
 theorem HasClosedHomogeneousOrbit.of_smulInvariantMeasure
     [HereditarilyLindelofSpace X] [NeZero μ]
     (h : μ.HasClosedHomogeneousOrbit V) (U : Subgroup G) [ConnectedSpace U]
@@ -168,8 +170,9 @@ theorem HasClosedHomogeneousOrbit.of_measure_setOf_isClosed_orbit_ne_zero (U : S
 
 end Criterion
 
-/-- If the action of a connected subgroup `U` is ergodic and `μ {x} ≠ 0`, then `μ` has a
-closed homogeneous orbit for `U`. The closure of `U` fixes `x`, and `μ` is carried by `{x}`. -/
+/-- If the action of a connected subgroup {lean}`U` is ergodic and {lean}`μ {x} ≠ 0`, then {lean}`μ`
+has a closed homogeneous orbit for {lean}`U`. The closure of {lean}`U` fixes {lean}`x`, and
+{lean}`μ` is carried by {lean}`({x} : Set X)`. -/
 theorem HasClosedHomogeneousOrbit.of_measure_singleton_ne_zero [T1Space X]
     [MeasurableSingletonClass X] [ContinuousSMul G X] [MeasurableConstSMul G X]
     (U : Subgroup G) [ConnectedSpace U] [ErgodicSMul U X μ] {x : X} (hx : μ {x} ≠ 0) :

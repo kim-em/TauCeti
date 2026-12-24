@@ -13,44 +13,52 @@ import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.Analysis.Convex.Caratheodory
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The region bounded by a convex table
 
-The *region* `Ω` of a convex billiard table `γ` (`TauCeti.ConvexTable.region`) is the convex hull
-of the image of `γ`. It is the closed convex hull: the image is compact, so its convex hull is
-compact in the plane.
+The _region_ $`\Omega` of a convex billiard table $`\gamma` ({forward}`TauCeti.ConvexTable.region`)
+is the convex hull of the image of $`\gamma`. It is the closed convex hull: the image is compact, so
+its convex hull is compact in the plane.
 
-The defining inequality of a table, `0 < τ(s) × (γ t − γ s)` for `t ≢ s`, passes to the convex
-hull: every point of `Ω` other than `γ s` lies strictly to the left of the tangent line at `γ s`
-(`TauCeti.ConvexTable.im_conj_deriv_mul_sub_pos_of_mem_region`), since the open half-plane with
-the point `γ s` added is convex. Every linear functional on `ℂ` that kills the unit tangent
-`τ(s)` is a multiple of `w ↦ τ(s) × w`. Hence the image of `γ` spans the plane (a functional
-constant on the image kills every tangent), and a supporting line of `Ω` at a point `z` of its
-frontier, which supports `Ω` at a point `γ s` of the curve where the functional is maximal on the
-curve, is the tangent line at `γ s`, so `z = γ s`.
+The defining inequality of a table, $`0 < \tau(s) \times (\gamma t - \gamma s)` for
+$`t \not\equiv s`, passes to the convex hull: every point of $`\Omega` other than $`\gamma s` lies
+strictly to the left of the tangent line at $`\gamma s`
+({forward}`TauCeti.ConvexTable.im_conj_deriv_mul_sub_pos_of_mem_region`), since the open half-plane
+with the point $`\gamma s` added is convex. Every linear functional on $`\mathbb{C}` that kills the
+unit tangent $`\tau(s)` is a multiple of $`w \mapsto \tau(s) \times w`. Hence the image of $`\gamma`
+spans the plane (a functional constant on the image kills every tangent), and a supporting line of
+$`\Omega` at a point $`z` of its frontier, which supports $`\Omega` at a point $`\gamma s` of the
+curve where the functional is maximal on the curve, is the tangent line at $`\gamma s`, so
+$`z = \gamma s`.
 
 ## Main declarations
 
-* `TauCeti.ConvexTable.region`: the region `Ω` bounded by a table.
-* `TauCeti.ConvexTable.isCompact_region`: `Ω` is compact.
-* `TauCeti.ConvexTable.region_shift`, `TauCeti.ConvexTable.region_ofLE`,
-  `TauCeti.ConvexTable.region_rigidMotion`: the region under the operations on tables.
-* `TauCeti.ConvexTable.im_conj_deriv_mul_sub_pos_of_mem_region`: `Ω` minus the point of tangency
-  lies in the open half-plane to the left of each tangent line.
-* `TauCeti.ConvexTable.interior_region_nonempty`: `Ω` has nonempty interior.
-* `TauCeti.ConvexTable.frontier_region`: the frontier of `Ω` is the image of the table.
-* `TauCeti.ConvexTable.mem_region_iff`: `Ω` is the set of points to the left of or on every
-  tangent line.
-* `TauCeti.ConvexTable.interior_region`: the interior of `Ω` is `Ω` minus the image of the table.
-* `TauCeti.ConvexTable.mem_interior_region_iff`: the interior of `Ω` is the set of points strictly
-  to the left of every tangent line.
-* `TauCeti.ConvexTable.strictConvex_region`: `Ω` is strictly convex.
-* `TauCeti.ConvexTable.region_circle`: the region of the circle of radius `R` is the closed disc.
+* {forward}`TauCeti.ConvexTable.region`: the region $`\Omega` bounded by a table.
+* {forward}`TauCeti.ConvexTable.isCompact_region`: $`\Omega` is compact.
+* {forward}`TauCeti.ConvexTable.region_shift`, {forward}`TauCeti.ConvexTable.region_ofLE`,
+  {forward}`TauCeti.ConvexTable.region_rigidMotion`: the region under the operations on tables.
+* {forward}`TauCeti.ConvexTable.im_conj_deriv_mul_sub_pos_of_mem_region`: $`\Omega` minus the point
+  of tangency lies in the open half-plane to the left of each tangent line.
+* {forward}`TauCeti.ConvexTable.interior_region_nonempty`: $`\Omega` has nonempty interior.
+* {forward}`TauCeti.ConvexTable.frontier_region`: the frontier of $`\Omega` is the image of the
+  table.
+* {forward}`TauCeti.ConvexTable.mem_region_iff`: $`\Omega` is the set of points to the left of or on
+  every tangent line.
+* {forward}`TauCeti.ConvexTable.interior_region`: the interior of $`\Omega` is $`\Omega` minus the
+  image of the table.
+* {forward}`TauCeti.ConvexTable.mem_interior_region_iff`: the interior of $`\Omega` is the set of
+  points strictly to the left of every tangent line.
+* {forward}`TauCeti.ConvexTable.strictConvex_region`: $`\Omega` is strictly convex.
+* {forward}`TauCeti.ConvexTable.region_circle`: the region of the circle of radius $`R` is the
+  closed disc.
 
 ## References
 
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3.
 -/
 
@@ -67,8 +75,9 @@ namespace ConvexTable
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- The **region** `Ω` bounded by a convex table: the convex hull of the image of the table. It is
-compact (`TauCeti.ConvexTable.isCompact_region`), so it is also the closed convex hull. -/
+/-- The *region* $`\Omega` bounded by a convex table: the convex hull of the image of the table. It
+is compact ({forward}`TauCeti.ConvexTable.isCompact_region`), so it is also the closed convex hull.
+-/
 def region : Set ℂ := convexHull ℝ (range T)
 
 theorem region_def : T.region = convexHull ℝ (range T) := (rfl)
@@ -99,7 +108,8 @@ theorem region_shift (c : ℝ) : (T.shift c).region = T.region := by
 theorem region_ofLE {j : ℕ∞} (hj : 1 ≤ j) (hjk : j ≤ k) : (T.ofLE hj hjk).region = T.region := by
   rw [region_def, region_def, coe_ofLE]
 
-/-- The region of a table moved by the rigid motion `z ↦ a z + b` is the image of its region. -/
+/-- The region of a table moved by the rigid motion $`z \mapsto a z + b` is the image of its region.
+-/
 @[simp]
 theorem region_rigidMotion (a : Circle) (b : ℂ) :
     (T.rigidMotion a b).region = (fun z => a * z + b) '' T.region := by
@@ -112,15 +122,15 @@ theorem region_rigidMotion (a : Circle) (b : ℂ) :
   funext s
   simp [hf]
 
-/-- At a local maximum of `f ∘ γ` for a continuous linear functional `f`, the functional kills the
-unit tangent. -/
+/-- At a local maximum of $`f \circ \gamma` for a continuous linear functional {lean}`f`, the
+functional kills the unit tangent. -/
 private theorem map_deriv_eq_zero_of_isLocalMax {f : ℂ →L[ℝ] ℝ} {s : ℝ}
     (h : IsLocalMax (fun t => f (T t)) s) : f (deriv T s) = 0 :=
   h.hasDerivAt_eq_zero (f.hasFDerivAt.comp_hasDerivAt s (T.hasDerivAt s))
 
-/-- **A supporting line of the region is tangent to the table.** A continuous linear functional
-`f` attains its maximum on the region at a point `γ s` of the curve, and there it kills the unit
-tangent, so `f w = f (i τ(s)) · (τ(s) × w)`. -/
+/-- *A supporting line of the region is tangent to the table.* A continuous linear functional
+{lean}`f` attains its maximum on the region at a point $`\gamma s` of the curve, and there it kills
+the unit tangent, so $`f w = f (i \tau(s)) \cdot (\tau(s) \times w)`. -/
 private theorem exists_forall_mem_region_le_and_apply_eq (f : ℂ →L[ℝ] ℝ) :
     ∃ s, (∀ w ∈ T.region, f w ≤ f (T s)) ∧
       ∀ w, f w = f (I * deriv T s) * (conj (deriv T s) * w).im := by
@@ -130,8 +140,8 @@ private theorem exists_forall_mem_region_le_and_apply_eq (f : ℂ →L[ℝ] ℝ)
     hw, f.toLinearMap.apply_eq_mul_im_conj_mul (T.conj_deriv_mul_deriv s) ?_⟩
   exact T.map_deriv_eq_zero_of_isLocalMax (Eventually.of_forall fun t => hmax (mem_range_self t))
 
-/-- **The region lies to the left of each tangent line.** Every point `z ≠ γ s` of the region
-satisfies `0 < τ(s) × (z − γ s)`. -/
+/-- *The region lies to the left of each tangent line.* Every point $`z \ne \gamma s` of the region
+satisfies $`0 < \tau(s) \times (z - \gamma s)`. -/
 theorem im_conj_deriv_mul_sub_pos_of_mem_region {s : ℝ} {z : ℂ} (hz : z ∈ T.region)
     (hzs : z ≠ T s) : 0 < (conj (deriv T s) * (z - T s)).im := by
   set τ := deriv T s
@@ -158,12 +168,13 @@ theorem im_conj_deriv_mul_sub_pos_of_mem_region {s : ℝ} {z : ℂ} (hz : z ∈ 
   · exact h
   · exact absurd h hzs
 
-/-- A point of the region with `τ(s) × (z − γ s) ≤ 0` is the point of tangency `γ s`. -/
+/-- A point of the region with $`\tau(s) \times (z - \gamma s) \le 0` is the point of tangency
+$`\gamma s`. -/
 theorem eq_of_mem_region_of_im_conj_deriv_mul_sub_nonpos {s : ℝ} {z : ℂ} (hz : z ∈ T.region)
     (h : (conj (deriv T s) * (z - T s)).im ≤ 0) : z = T s :=
   by_contra fun hzs => (T.im_conj_deriv_mul_sub_pos_of_mem_region hz hzs).not_ge h
 
-/-- Every point of the region satisfies `0 ≤ τ(s) × (z − γ s)`. -/
+/-- Every point of the region satisfies $`0 \le \tau(s) \times (z - \gamma s)`. -/
 theorem im_conj_deriv_mul_sub_nonneg_of_mem_region {s : ℝ} {z : ℂ} (hz : z ∈ T.region) :
     0 ≤ (conj (deriv T s) * (z - T s)).im := by
   by_cases h : z = T s
@@ -200,8 +211,8 @@ theorem affineSpan_range_eq_top : affineSpan ℝ (range T) = ⊤ := by
 theorem interior_region_nonempty : (interior T.region).Nonempty :=
   interior_convexHull_nonempty_iff_affineSpan_eq_top.2 T.affineSpan_range_eq_top
 
-/-- The points `γ s − ε i τ(s)` with `ε > 0`, strictly to the right of the tangent line at `γ s`,
-lie outside the region. -/
+/-- The points $`\gamma s - \varepsilon i \tau(s)` with $`\varepsilon > 0`, strictly to the right of
+the tangent line at $`\gamma s`, lie outside the region. -/
 private theorem sub_smul_I_mul_deriv_notMem_region (s : ℝ) {ε : ℝ} (hε : 0 < ε) :
     T s - ε • (I * deriv T s) ∉ T.region := fun h => by
   have := T.im_conj_deriv_mul_sub_pos_of_mem_region (s := s) h (by
@@ -214,7 +225,7 @@ private theorem sub_smul_I_mul_deriv_notMem_region (s : ℝ) {ε : ℝ} (hε : 0
   have hneg : 0 < -ε := by simpa using this
   linarith
 
-/-- **The frontier of the region is the image of the table.** -/
+/-- *The frontier of the region is the image of the table.* -/
 @[simp]
 theorem frontier_region : frontier T.region = range T := by
   refine Subset.antisymm (fun z hz => ?_) ?_
@@ -251,12 +262,12 @@ theorem frontier_region : frontier T.region = range T := by
       eventually_mem_nhdsWithin).exists
     exact T.sub_smul_I_mul_deriv_notMem_region s hε (interior_subset hmem)
 
-/-- **The interior of the region** is the region with the image of the table removed. -/
+/-- *The interior of the region* is the region with the image of the table removed. -/
 theorem interior_region : interior T.region = T.region \ range T := by
   rw [← self_sdiff_frontier, frontier_region]
 
 /-- A point outside the region lies strictly to the right of some tangent line:
-`τ(s) × (z − γ s) < 0` for some `s`. -/
+$`\tau(s) \times (z - \gamma s) < 0` for some $`s`. -/
 private theorem exists_im_conj_deriv_mul_sub_neg_of_notMem_region {z : ℂ}
     (hz : z ∉ T.region) : ∃ s, (conj (deriv T s) * (z - T s)).im < 0 := by
   -- A functional separating `z` from the region, maximal on the curve at `γ s`.
@@ -276,7 +287,7 @@ private theorem exists_im_conj_deriv_mul_sub_neg_of_notMem_region {z : ℂ}
     (T.im_conj_deriv_mul_sub_pos_of_mem_region ha.1 fun h => ha.2 ⟨s, h.symm⟩))⟩
 
 /-- A point lies in the region exactly when it lies to the left of every tangent line, or on it:
-`0 ≤ τ(s) × (z − γ s)` for all `s`. -/
+$`0 \le \tau(s) \times (z - \gamma s)` for all $`s`. -/
 theorem mem_region_iff {z : ℂ} :
     z ∈ T.region ↔ ∀ s, 0 ≤ (conj (deriv T s) * (z - T s)).im :=
   ⟨fun hz _ => T.im_conj_deriv_mul_sub_nonneg_of_mem_region hz, fun h => by_contra fun hz =>
@@ -284,14 +295,14 @@ theorem mem_region_iff {z : ℂ} :
     (h s).not_gt hs⟩
 
 /-- A point lies in the interior of the region exactly when it lies strictly to the left of every
-tangent line: `0 < τ(s) × (z − γ s)` for all `s`. -/
+tangent line: $`0 < \tau(s) \times (z - \gamma s)` for all $`s`. -/
 theorem mem_interior_region_iff {z : ℂ} :
     z ∈ interior T.region ↔ ∀ s, 0 < (conj (deriv T s) * (z - T s)).im := by
   rw [interior_region]
   exact ⟨fun hz s => T.im_conj_deriv_mul_sub_pos_of_mem_region hz.1 fun h => hz.2 ⟨s, h.symm⟩,
     fun h => ⟨T.mem_region_iff.2 fun s => (h s).le, fun ⟨s, hs⟩ => by simpa [hs] using h s⟩⟩
 
-/-- **The region of a table is strictly convex.** -/
+/-- *The region of a table is strictly convex.* -/
 theorem strictConvex_region : StrictConvex ℝ T.region := by
   intro x hx y hy hxy a b ha hb hab
   have hp : a • x + b • y ∈ T.region := T.convex_region hx hy ha.le hb.le hab
@@ -308,7 +319,7 @@ theorem strictConvex_region : StrictConvex ℝ T.region := by
   exact hxy (h1.trans h2.symm)
 
 attribute [local instance] Complex.finrank_real_complex_fact in
-/-- The region of the circle of radius `R` is the closed disc of radius `R`. -/
+/-- The region of the circle of radius {lean}`R` is the closed disc of radius {lean}`R`. -/
 @[simp]
 theorem region_circle (R : ℝ) [Fact (0 < 2 * Real.pi * R)] :
     (circle R).region = Metric.closedBall 0 R := by

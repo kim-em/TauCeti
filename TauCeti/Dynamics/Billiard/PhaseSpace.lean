@@ -9,41 +9,47 @@ public import TauCeti.Dynamics.Billiard.PolygonalTable
 public import TauCeti.Dynamics.Billiard.SideReflection
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Dynamics.Billiard.PolygonalTable.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The phase space of a polygonal billiard table
 
-A state of the billiard in a polygonal table `P` is a position `x ∈ P` and a unit direction
-`v ∈ Circle`. At a point `x` of the relative interior of a side `S` with unit direction `d`
-(`TauCeti.PolygonalTable.Side.direction`), the incoming and the reflected directions describe the
-same state: the *phase space* `Z_P = (P × Circle)/∼` (`TauCeti.PolygonalTable.PhaseSpace`)
-identifies `(x, v)` with `(x, σ_S v)`, where `σ_S v = d² conj v` is the reflection of directions
-in `S` (`TauCeti.Billiard.directionReflection`). It carries the quotient topology and the
-quotient σ-algebra.
+A state of the billiard in a polygonal table $`P` is a position $`x \in P` and a unit direction
+$`v \in \operatorname{Circle}`. At a point $`x` of the relative interior of a side $`S` with unit
+direction $`d` ({name}`TauCeti.PolygonalTable.Side.direction`), the incoming and the reflected
+directions describe the same state: the _phase space_ $`Z_P = (P \times \operatorname{Circle})/\sim`
+({forward}`TauCeti.PolygonalTable.PhaseSpace`) identifies $`(x, v)` with $`(x, \sigma_S v)`, where
+$`\sigma_S v = d^2 \operatorname{conj} v` is the reflection of directions in $`S`
+({name}`TauCeti.Billiard.directionReflection`). It carries the quotient topology and the quotient
+σ-algebra.
 
-* `TauCeti.PolygonalTable.PhaseRel`, `TauCeti.PolygonalTable.phaseSetoid`: the identification,
-  an equivalence relation because the relative interiors of distinct sides are disjoint and each
-  `σ_S` is an involution.
-* `TauCeti.PolygonalTable.PhaseSpace.lift`, `TauCeti.PolygonalTable.PhaseSpace.ind`: maps out of
-  the phase space and induction on it.
-* `TauCeti.PolygonalTable.encard_setOf_mk_eq_le_two`: every class has at most two points.
-* `TauCeti.PolygonalTable.PhaseSpace.flip`: the time reversal `J(x, v) = (x, -v)` descends to
-  the phase space, because `σ_S (-v) = -σ_S v`; it is a continuous and measurable involution.
-* `TauCeti.PolygonalTable.PhaseSpace.position`: the position of a state, well defined because
-  identified states have the same position.
-* `TauCeti.PolygonalTable.liouville`: the Liouville probability measure `μ_P`, the image of
-  `(2π area P)⁻¹ Leb_P ⊗ dθ` (`TauCeti.circleArcLength`).
-* `TauCeti.PolygonalTable.liouville_setOf_position_mem_eq_zero`: the states whose position lies
-  in a Lebesgue-null set form a `μ_P`-null set.
-* `TauCeti.PolygonalTable.liouville_setOf_position_mem_frontier_eq_zero`: the states whose
-  position lies on the frontier of the table form a `μ_P`-null set, since the frontier is
-  Lebesgue-null (`TauCeti.PolygonalTable.volume_frontier_carrier`).
+* {forward}`TauCeti.PolygonalTable.PhaseRel`, {forward}`TauCeti.PolygonalTable.phaseSetoid`: the
+  identification, an equivalence relation because the relative interiors of distinct sides are
+  disjoint and each $`\sigma_S` is an involution.
+* {forward}`TauCeti.PolygonalTable.PhaseSpace.lift`,
+  {forward}`TauCeti.PolygonalTable.PhaseSpace.ind`: maps out of the phase space and induction on it.
+* {forward}`TauCeti.PolygonalTable.encard_setOf_mk_eq_le_two`: every class has at most two points.
+* {forward}`TauCeti.PolygonalTable.PhaseSpace.flip`: the time reversal $`J(x, v) = (x, -v)` descends
+  to the phase space, because $`\sigma_S (-v) = -\sigma_S v`; it is a continuous and measurable
+  involution.
+* {forward}`TauCeti.PolygonalTable.PhaseSpace.position`: the position of a state, well defined
+  because identified states have the same position.
+* {forward}`TauCeti.PolygonalTable.liouville`: the Liouville probability measure $`\mu_P`, the image
+  of $`(2\pi \operatorname{area} P)^{-1} \operatorname{Leb}_P \otimes d\theta`
+  ({name}`TauCeti.circleArcLength`).
+* {forward}`TauCeti.PolygonalTable.liouville_setOf_position_mem_eq_zero`: the states whose position
+  lies in a Lebesgue-null set form a $`\mu_P`-null set.
+* {forward}`TauCeti.PolygonalTable.liouville_setOf_position_mem_frontier_eq_zero`: the states whose
+  position lies on the frontier of the table form a $`\mu_P`-null set, since the frontier is
+  Lebesgue-null ({name}`TauCeti.PolygonalTable.volume_frontier_carrier`).
 
 ## References
 
-* N. Chernov, R. Markarian, *Chaotic Billiards*, Mathematical Surveys and Monographs 127, AMS
+* N. Chernov, R. Markarian, _Chaotic Billiards_, Mathematical Surveys and Monographs 127, AMS
   (2006), Chapter 2.
-* C. Boldrighini, M. Keane, F. Marchetti, *Billiards in polygons*, Ann. Probab. 6 (1978),
+* C. Boldrighini, M. Keane, F. Marchetti, _Billiards in polygons_, Ann. Probab. 6 (1978),
   Section 2.
 -/
 
@@ -60,8 +66,9 @@ namespace PolygonalTable
 
 variable (T : PolygonalTable)
 
-/-- The identification of states of a polygonal table: `(x, v)` and `(y, w)` are identified when
-they are equal, or when `x = y` lies in the relative interior of a side `S` and `w = σ_S v`. -/
+/-- The identification of states of a polygonal table: $`(x, v)` and $`(y, w)` are identified when
+they are equal, or when $`x = y` lies in the relative interior of a side $`S` and $`w = \sigma_S v`.
+-/
 def PhaseRel (p q : T.carrier × Circle) : Prop :=
   p = q ∨ (p.1 = q.1 ∧ ∃ s : T.Side, (p.1 : ℂ) ∈ T.sideInterior s ∧
     q.2 = Billiard.directionReflection s.direction p.2)
@@ -73,8 +80,8 @@ theorem phaseRel_iff {p q : T.carrier × Circle} :
       q.2 = Billiard.directionReflection s.direction p.2) :=
   Iff.rfl
 
-/-- At a point `x` of the relative interior of a side `S`, the state `(x, v)` is identified exactly
-with itself and with `(x, σ_S v)`. -/
+/-- At a point $`x` of the relative interior of a side $`S`, the state $`(x, v)` is identified
+exactly with itself and with $`(x, \sigma_S v)`. -/
 theorem phaseRel_iff_of_mem_sideInterior {p q : T.carrier × Circle} {s : T.Side}
     (hs : (p.1 : ℂ) ∈ T.sideInterior s) :
     T.PhaseRel p q ↔ q = p ∨ q = (p.1, Billiard.directionReflection s.direction p.2) := by
@@ -120,8 +127,9 @@ def phaseSetoid : Setoid (T.carrier × Circle) where
   r := T.PhaseRel
   iseqv := ⟨fun _ => Or.inl rfl, PhaseRel.symm, PhaseRel.trans⟩
 
-/-- **The phase space** `Z_P = (P × Circle)/∼` of a polygonal table, identifying `(x, v)` with
-`(x, σ_S v)` at points `x` of the relative interior of a side `S`. -/
+/-- *The phase space* $`Z_P = (P \times \operatorname{Circle})/\sim` of a polygonal table,
+identifying $`(x, v)` with $`(x, \sigma_S v)` at points $`x` of the relative interior of a side
+$`S`. -/
 def PhaseSpace : Type := Quotient T.phaseSetoid
 
 instance : TopologicalSpace T.PhaseSpace :=
@@ -178,7 +186,7 @@ theorem PhaseSpace.measurable_lift {X : Type*} [MeasurableSpace X] {f : T.carrie
     Measurable (PhaseSpace.lift f hf) :=
   measurable_from_quotient.2 h
 
-/-- At a point of the relative interior of a side `S`, the states `(x, v)` and `(x, σ_S v)`
+/-- At a point of the relative interior of a side $`S`, the states $`(x, v)` and $`(x, \sigma_S v)`
 agree. -/
 theorem PhaseSpace.mk_directionReflection {x : T.carrier} {s : T.Side}
     (hx : (x : ℂ) ∈ T.sideInterior s) (v : Circle) :
@@ -186,7 +194,7 @@ theorem PhaseSpace.mk_directionReflection {x : T.carrier} {s : T.Side}
   PhaseSpace.mk_eq_mk.2
     (Or.inr ⟨rfl, s, hx, (Billiard.directionReflection_directionReflection _ _).symm⟩)
 
-/-- **Every class of the phase space has at most two points.** -/
+/-- *Every class of the phase space has at most two points.* -/
 theorem encard_setOf_mk_eq_le_two (p : T.carrier × Circle) :
     {q | PhaseSpace.mk q = PhaseSpace.mk p}.encard ≤ 2 := by
   by_cases hp : ∃ s : T.Side, (p.1 : ℂ) ∈ T.sideInterior s
@@ -199,14 +207,14 @@ theorem encard_setOf_mk_eq_le_two (p : T.carrier × Circle) :
       (phaseRel_iff_of_forall_notMem (not_exists.1 hp)).1 (PhaseSpace.mk_eq_mk.1 hq).symm
     exact (encard_le_encard hsub).trans (by simp)
 
-/-- Time reversal `J(x, v) = (x, -v)` preserves the identification of states. -/
+/-- Time reversal $`J(x, v) = (x, -v)` preserves the identification of states. -/
 theorem PhaseRel.neg {p q : T.carrier × Circle} (h : T.PhaseRel p q) :
     T.PhaseRel (p.1, -p.2) (q.1, -q.2) := by
   rcases h with rfl | ⟨h₁, s, hs, h₂⟩
   · exact Or.inl rfl
   · exact Or.inr ⟨h₁, s, hs, by rw [h₂, Billiard.directionReflection_apply_neg]⟩
 
-/-- **Time reversal** `J(x, v) = (x, -v)` on the phase space. -/
+/-- *Time reversal* $`J(x, v) = (x, -v)` on the phase space. -/
 def PhaseSpace.flip : T.PhaseSpace → T.PhaseSpace :=
   Quotient.map (fun p => (p.1, -p.2)) fun _ _ => PhaseRel.neg
 
@@ -260,9 +268,9 @@ theorem PhaseSpace.measurable_position : Measurable (PhaseSpace.position (T := T
 
 variable (T)
 
-/-- **The Liouville probability measure** `μ_P` on the phase space: the image of the normalised
-product `(2π area P)⁻¹ Leb_P ⊗ dθ` of the area measure on the table and the arclength measure on
-directions. -/
+/-- *The Liouville probability measure* $`\mu_P` on the phase space: the image of the normalised
+product $`(2\pi \operatorname{area} P)^{-1} \operatorname{Leb}_P \otimes d\theta` of the area
+measure on the table and the arclength measure on directions. -/
 def liouville : Measure T.PhaseSpace :=
   ((ENNReal.ofReal (2 * π) * volume T.carrier)⁻¹ •
     ((volume.comap ((↑) : T.carrier → ℂ)).prod circleArcLength)).map PhaseSpace.mk
@@ -278,7 +286,7 @@ theorem liouville_apply {s : Set T.PhaseSpace} (hs : MeasurableSet s) :
   rw [liouville_def, Measure.map_apply PhaseSpace.measurable_mk hs, smul_apply, smul_eq_mul]
 
 /-- The product of the area measure on the table and the arclength measure on directions has total
-mass `2π area P`. -/
+mass $`2\pi \operatorname{area} P`. -/
 theorem comap_volume_prod_circleArcLength_univ :
     (volume.comap ((↑) : T.carrier → ℂ)).prod circleArcLength univ =
       ENNReal.ofReal (2 * π) * volume T.carrier := by
@@ -301,7 +309,7 @@ instance : IsProbabilityMeasure T.liouville := by
     (ENNReal.mul_ne_top ENNReal.ofReal_ne_top T.volume_carrier_lt_top.ne)
 
 /-- The states of the phase space whose position lies in a Lebesgue-null set of positions form a
-`μ_P`-null set. -/
+$`\mu_P`-null set. -/
 theorem liouville_setOf_position_mem_eq_zero {s : Set ℂ} (hs : volume s = 0) :
     T.liouville {z | (PhaseSpace.position z : ℂ) ∈ s} = 0 := by
   set t := toMeasurable volume s
@@ -320,8 +328,8 @@ theorem liouville_setOf_position_mem_eq_zero {s : Set ℂ} (hs : volume s = 0) :
   rw [liouville_apply T hm, hpre, Measure.prod_prod, ht]
   simp
 
-/-- **The frontier states are null**: the states of the phase space whose position lies on the
-frontier of the table form a `μ_P`-null set, because the frontier is Lebesgue-null. -/
+/-- *The frontier states are null*: the states of the phase space whose position lies on the
+frontier of the table form a $`\mu_P`-null set, because the frontier is Lebesgue-null. -/
 theorem liouville_setOf_position_mem_frontier_eq_zero :
     T.liouville {z | (PhaseSpace.position z : ℂ) ∈ frontier T.carrier} = 0 :=
   T.liouville_setOf_position_mem_eq_zero T.volume_frontier_carrier

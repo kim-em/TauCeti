@@ -12,47 +12,55 @@ import TauCeti.Dynamics.Ergodic.MeasureEntropy.SmallPartitions
 import TauCeti.MeasureTheory.Measure.Continuity
 import TauCeti.MeasureTheory.Measure.SmallPartition
 import TauCeti.Probability.Ergodic.PointwiseErgodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measure entropy is bounded by the covering growth of any set of positive measure
 
-Let `T` be an ergodic measure-preserving map of a compact pseudometric space with an
-invariant weakly regular Borel probability `μ` (automatic for the Borel σ-algebra), and let `Y` be
-any set with `μ Y ≠ 0`. Then the measure entropy is
-at most the lower covering growth of `Y`: `h_μ(T) ≤ coverEntropyInf T Y`
-(`TauCeti.measureEntropy_le_coverEntropyInf`), where `coverEntropyInf T Y` is the limit as the
-scale `ε → 0` of `liminf (log r_n(Y, ε)) / n`, with `r_n(Y, ε)` the least number of `(ε, n)`
-dynamical balls covering `Y` (Mathlib's `Dynamics.coverMincard`). No continuity of `T` and no
-measurability of `Y` are needed. For a nonergodic `μ` the bound fails: on the disjoint union of a
-fixed point and a fair binary shift, the fixed point has positive measure and covering growth `0`.
+Let $`T` be an ergodic measure-preserving map of a compact pseudometric space with an invariant
+weakly regular Borel probability $`\mu` (automatic for the Borel σ-algebra), and let $`Y` be any set
+with $`\mu Y \ne 0`. Then the measure entropy is at most the lower covering growth of $`Y`:
+$`h_{\mu}(T) \le \operatorname{coverEntropyInf}(T, Y)`
+({forward}`TauCeti.measureEntropy_le_coverEntropyInf`), where
+$`\operatorname{coverEntropyInf}(T, Y)` is the limit as the scale $`\varepsilon \to 0` of
+$`\liminf (\log r_n(Y, \varepsilon)) / n`, with $`r_n(Y, \varepsilon)` the least number of
+$`(\varepsilon, n)` dynamical balls covering $`Y` (Mathlib's {name}`Dynamics.coverMincard`). No
+continuity of $`T` and no measurability of $`Y` are needed. For a nonergodic $`\mu` the bound fails:
+on the disjoint union of a fixed point and a fair binary shift, the fixed point has positive measure
+and covering growth $`0`.
 
 The proof uses the Shannon–McMillan–Breiman theorem
-(`TauCeti.ae_tendsto_neg_log_measureReal_div_partitionEntropyRate`) and Birkhoff's theorem. Fix
-a finite partition `P`, given by a label `a`, whose atoms have frontiers of measure zero. The
-points within distance `η` of a point with a different label (`TauCeti.nearLabelBoundary a η`)
-form a set of measure tending to `0` with `η`. By Birkhoff's theorem almost every orbit visits it
-at a fraction of times less than `α`, and by SMB the atom of `Pⁿ` containing almost every `x` has
-measure at most `exp (-n (h_μ(T, P) - γ))` for large `n`. Two points in a dynamical ball of radius
-`η / 2` can only have different labels at the times when the first one is near a boundary, so
-such a ball meets at most `card ι ^ (α n)` atoms of `Pⁿ` among these points
-(`TauCeti.measure_le_pow_mul_of_forall_mem`). Covering a large part of `Y` gives
-`μ Y / 2 ≤ r_n card ι ^ (α n) exp (-n (h_μ(T, P) - γ))`, hence
-`h_μ(T, P) ≤ coverEntropyInf T Y` (`TauCeti.partitionEntropyRate_le_coverEntropyInf`). Partitions
-with small atoms and null frontiers exist in compact spaces, and their entropy rates converge to
-`h_μ(T)`.
+({name}`TauCeti.ae_tendsto_neg_log_measureReal_div_partitionEntropyRate`) and Birkhoff's theorem.
+Fix a finite partition $`P`, given by a label $`a`, whose atoms have frontiers of measure zero. The
+points within distance $`\eta` of a point with a different label
+($`\operatorname{nearLabelBoundary}(a, \eta)`) form a set of measure tending to $`0` with $`\eta`.
+By Birkhoff's theorem almost every orbit visits it at a fraction of times less than $`\alpha`, and
+by SMB the atom of $`P^n` containing almost every $`x` has measure at most
+$`\exp (-n (h_{\mu}(T, P) - \gamma))` for large $`n`. Two points in a dynamical ball of radius
+$`\eta / 2` can only have different labels at the times when the first one is near a boundary, so
+such a ball meets at most $`\operatorname{card} \iota^{\alpha n}` atoms of $`P^n` among these points
+({forward}`TauCeti.measure_le_pow_mul_of_forall_mem`). Covering a large part of $`Y` gives
+$`\mu Y / 2 \le r_n \operatorname{card} \iota^{\alpha n} \exp (-n (h_{\mu}(T, P) - \gamma))`, hence
+$`h_{\mu}(T, P) \le \operatorname{coverEntropyInf}(T, Y)`
+({forward}`TauCeti.partitionEntropyRate_le_coverEntropyInf`). Partitions with small atoms and null
+frontiers exist in compact spaces, and their entropy rates converge to $`h_{\mu}(T)`.
 
 ## Main results
 
-* `TauCeti.measure_le_card_mul_pow_mul_of_isDynCoverOf`: the counting step.
-* `TauCeti.partitionEntropyRate_le_coverEntropyInf`: `h_μ(T, P) ≤ coverEntropyInf T Y` for a
-  finite partition with null frontiers.
-* `TauCeti.measureEntropy_le_coverEntropyInf`: `h_μ(T) ≤ coverEntropyInf T Y`.
+* {forward}`TauCeti.measure_le_card_mul_pow_mul_of_isDynCoverOf`: the counting step.
+* {forward}`TauCeti.partitionEntropyRate_le_coverEntropyInf`:
+  $`h_{\mu}(T, P) \le \operatorname{coverEntropyInf}(T, Y)` for a finite partition with null
+  frontiers.
+* {forward}`TauCeti.measureEntropy_le_coverEntropyInf`:
+  $`h_{\mu}(T) \le \operatorname{coverEntropyInf}(T, Y)`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), §4.6.3,
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), §4.6.3,
   pp. 122–123.
-* M. Yu. Lyubich, *Entropy properties of rational endomorphisms of the Riemann sphere*, Ergodic
+* M. Yu. Lyubich, _Entropy properties of rational endomorphisms of the Riemann sphere_, Ergodic
   Theory and Dynamical Systems 3 (1983), 351–385, §7, Lemma 1, pp. 379–380.
 -/
 
@@ -70,11 +78,12 @@ section Counting
 variable [MeasurableSpace X] {μ : Measure X} {T : X → X} {a : X → ι} [Fintype ι] {V : SetRel X X}
   {B : Set X} [DecidablePred (· ∈ B)] {n m : ℕ} {c : ℝ≥0∞}
 
-/-- **Counting atoms in a dynamical ball.** Suppose that two points related by `V` have the same
-label whenever the first lies outside `B`. Let `E` be a set any two points of which are
-`V`-related at every time `i < n`, whose points visit `B` at most `m` times before `n`, and whose
-points lie in atoms of `Pⁿ` of measure at most `c`. Then `μ E ≤ card ι ^ m * c`: the labels of the
-points of `E` agree with those of one of them outside its visits to `B`. -/
+/-- *Counting atoms in a dynamical ball.* Suppose that two points related by {lean}`V` have the same
+label whenever the first lies outside {lean}`B`. Let {lean}`E` be a set any two points of which are
+{lean}`V`-related at every time $`i < n`, whose points visit {lean}`B` at most {lean}`m` times
+before {lean}`n`, and whose points lie in atoms of $`P^n` of measure at most {lean}`c`. Then
+$`\mu(E) \le \operatorname{card} \iota^m \cdot c`: the labels of the points of {lean}`E` agree with
+those of one of them outside its visits to {lean}`B`. -/
 theorem measure_le_pow_mul_of_forall_mem (hV : ∀ z w, z ∉ B → (z, w) ∈ V → a w = a z)
     {E : Set X} (hE : ∀ x ∈ E, ∀ y ∈ E, ∀ i < n, (T^[i] x, T^[i] y) ∈ V)
     (hbad : ∀ x ∈ E, ((Finset.range n).filter fun i ↦ T^[i] x ∈ B).card ≤ m)
@@ -115,11 +124,12 @@ theorem measure_le_pow_mul_of_forall_mem (hV : ∀ z w, z ∉ B → (z, w) ∈ V
     _ = S.card * c := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ Fintype.card ι ^ m * c := by gcongr; exact_mod_cast hcard
 
-/-- **The counting step.** Suppose that two points related by `V` have the same label whenever
-the first lies outside `B`, and that two points `U`-related to a common point are `V`-related.
-If `s` is a dynamical `(U, n)`-cover of `E`, every point of `E` visits `B` at most `m` times
-before `n`, and every point of `E` lies in an atom of `Pⁿ` of measure at most `c`, then
-`μ E ≤ card s * (card ι ^ m * c)`. -/
+/-- *The counting step.* Suppose that two points related by {lean}`V` have the same label whenever
+the first lies outside {lean}`B`, and that two points {lean}`U`-related to a common point are
+{lean}`V`-related. If {lean}`s` is a dynamical $`(U, n)`-cover of {lean}`E`, every point of
+{lean}`E` visits {lean}`B` at most {lean}`m` times before {lean}`n`, and every point of {lean}`E`
+lies in an atom of $`P^n` of measure at most {lean}`c`, then
+$`\mu(E) \le \operatorname{card} s \cdot (\operatorname{card} \iota^m \cdot c)`. -/
 theorem measure_le_card_mul_pow_mul_of_isDynCoverOf
     (hV : ∀ z w, z ∉ B → (z, w) ∈ V → a w = a z) {U : SetRel X X}
     (hUV : ∀ x y z, (x, z) ∈ U → (y, z) ∈ U → (x, y) ∈ V) {E : Set X} {s : Finset X}
@@ -145,8 +155,9 @@ section Bound
 
 variable [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ] {T : X → X}
 
-/-- The exponential bookkeeping of the covering bound: if `b ≤ r * (K * exp (-(h - γ) n))` with
-`K ≤ exp (γ n)`, then `b * exp ((h - 2 γ) n) ≤ r`. -/
+/-- The exponential bookkeeping of the covering bound: if
+$`b \le r \cdot (K \cdot \exp(-(h - \gamma)(n)))` with $`K \le \exp(\gamma(n))`, then
+$`b \cdot \exp((h - 2 \gamma) n) \le r`. -/
 private theorem mul_exp_le_of_le_mul {b r K : ℝ≥0∞} {h γ t : ℝ}
     (hK : K ≤ ENNReal.ofReal (Real.exp (γ * t)))
     (hb : b ≤ r * (K * ENNReal.ofReal (Real.exp (-(h - γ) * t)))) :
@@ -168,7 +179,7 @@ private theorem mul_exp_le_of_le_mul {b r K : ℝ≥0∞} {h γ t : ℝ}
     _ = r := by rw [hone, mul_one]
 
 omit [MeasurableSpace X] in
-/-- `k ^ ⌊α t⌋ ≤ exp (γ t)` when `α log k ≤ γ`. -/
+/-- $`k^{\lfloor \alpha t \rfloor} \le \exp(\gamma t)` when $`\alpha \log k \le \gamma`. -/
 private theorem natCast_pow_floor_le_ofReal_exp {k : ℕ} (hk : 0 < k) {α γ : ℝ} (hα : 0 ≤ α)
     (hαk : α * Real.log k ≤ γ) (n : ℕ) :
     (k : ℝ≥0∞) ^ ⌊α * n⌋₊ ≤ ENNReal.ofReal (Real.exp (γ * n)) := by
@@ -188,10 +199,12 @@ variable [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {μ 
   [IsProbabilityMeasure μ] {T : X → X}
 
 omit [OpensMeasurableSpace X] [IsProbabilityMeasure μ] in
-/-- **The covering step.** Let `F ⊆ Y` consist of points visiting `nearLabelBoundary a η` at most
-`⌊α n⌋` times before `n` and lying in atoms of `Pⁿ` of measure at most `exp (-(h - γ) n)`, where
-`card ι ^ ⌊α n⌋ ≤ exp (γ n)`. Then `μ F * exp ((h - 2 γ) n)` is at most the least number of
-dynamical `(U, n)`-balls covering `Y`, for the entourage `U = {dist < η / 2}`. -/
+/-- *The covering step.* Let $`F \subseteq Y` consist of points visiting
+{lean}`nearLabelBoundary a η` at most $`\lfloor\alpha n\rfloor` times before {lean}`n` and lying in
+atoms of $`P^n` of measure at most $`\exp (-(h - \gamma) n)`, where
+$`\operatorname{card} \iota^{\lfloor \alpha n \rfloor} \le \exp(\gamma n)`. Then
+$`\mu(F) \cdot \exp((h - 2 \gamma) n)` is at most the least number of dynamical $`(U, n)`-balls
+covering {lean}`Y`, for the entourage $`U = \{\operatorname{dist} < \eta / 2\}`. -/
 private theorem measure_mul_exp_le_coverMincard [Fintype ι] {a : X → ι} {η α γ h : ℝ} {n : ℕ}
     [DecidablePred (· ∈ nearLabelBoundary a η)] {F Y : Set X} (hFY : F ⊆ Y)
     (hbad : ∀ x ∈ F,
@@ -214,10 +227,11 @@ private theorem measure_mul_exp_le_coverMincard [Fintype ι] {a : X → ι} {η 
     (hs.anti hFY) hbad hc
   exact_mod_cast mul_exp_le_of_le_mul hK hE
 
-/-- **Entropy rates are bounded by the covering growth of a set of positive measure.** For an
-ergodic measure-preserving map `T` of a pseudometric space with an invariant Borel probability
-`μ`, a measurable label `a` with finitely many values whose atoms have frontiers of measure zero,
-and any set `Y` with `μ Y ≠ 0`, the entropy rate of `a` is at most `coverEntropyInf T Y`. -/
+/-- *Entropy rates are bounded by the covering growth of a set of positive measure.* For an ergodic
+measure-preserving map {lean}`T` of a pseudometric space with an invariant Borel probability
+{lean}`μ`, a measurable label {lean}`a` with finitely many values whose atoms have frontiers of
+measure zero, and any set {lean}`Y` with {lean}`μ Y ≠ 0`, the entropy rate of {lean}`a` is at most
+{lean}`coverEntropyInf T Y`. -/
 theorem partitionEntropyRate_le_coverEntropyInf [Finite ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] (hT : Ergodic T μ) {a : X → ι} (ha : Measurable a)
     (hnull : ∀ i, μ (frontier (a ⁻¹' {i})) = 0) {Y : Set X} (hY : μ Y ≠ 0) :
@@ -269,11 +283,11 @@ theorem partitionEntropyRate_le_coverEntropyInf [Finite ι] [MeasurableSpace ι]
     (fun x hx ↦ (hx.2 n hn).1) (fun x hx ↦ (hx.2 n hn).2)
     (natCast_pow_floor_le_ofReal_exp hk0 hα.le hαk n))
 
-/-- **Measure entropy is bounded by the covering growth of a set of positive measure.** For an
-ergodic measure-preserving map `T` of a compact pseudometric space with an invariant weakly regular
-Borel probability `μ` (every Borel probability is weakly regular for the Borel σ-algebra), and any
-set `Y` with `μ Y ≠ 0`, the measure entropy is at most the lower covering growth of `Y`:
-`h_μ(T) ≤ coverEntropyInf T Y`. -/
+/-- *Measure entropy is bounded by the covering growth of a set of positive measure.* For an ergodic
+measure-preserving map {lean}`T` of a compact pseudometric space with an invariant weakly regular
+Borel probability {lean}`μ` (every Borel probability is weakly regular for the Borel σ-algebra), and
+any set {lean}`Y` with {lean}`μ Y ≠ 0`, the measure entropy is at most the lower covering growth of
+{lean}`Y`: $`h_{\mu}(T) \le \operatorname{coverEntropyInf}(T, Y)`. -/
 theorem measureEntropy_le_coverEntropyInf [CompactSpace X] [μ.WeaklyRegular] (hT : Ergodic T μ)
     {Y : Set X}
     (hY : μ Y ≠ 0) :

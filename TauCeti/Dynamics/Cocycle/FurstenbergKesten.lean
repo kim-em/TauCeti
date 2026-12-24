@@ -9,36 +9,41 @@ public import TauCeti.Dynamics.Cocycle.LyapunovExponent
 public import TauCeti.Dynamics.Cocycle.VolumeGrowth
 import TauCeti.Dynamics.BirkhoffSum.Integrable
 import TauCeti.Probability.Ergodic.Kingman
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Furstenberg–Kesten theorem
 
-Let `T` preserve a finite measure `μ` and let `A : Ω → E →L[ℝ] E` be a linear generator over `T`
-on a finite-dimensional real inner product space, almost everywhere invertible, with `log⁺ ‖A‖`
-and `log⁺ ‖A⁻¹‖` integrable. For every `k`, the normalised logarithmic `k`-volume growth
-`(1 / n) log ‖⋀ᵏ A_n‖` of the cocycle `A_n(x) = A(T^{n-1} x) ∘ ⋯ ∘ A(x)` converges almost
-everywhere and in `L¹` to the sum `lyapunovSum A T k` of the first `k` Lyapunov exponents, which
-is integrable and almost everywhere `T`-invariant. In particular the operator norm `‖A_n‖` grows
-at the rate of the exponent of index `0`, and the conorm `‖A_n⁻¹‖⁻¹` at the rate of the exponent
-of index `dim E - 1`.
+Let $`T` preserve a finite measure $`\mu` and let $`A`, a map from $`\Omega` to the continuous
+$`\mathbb{R}`-linear maps from $`E` to $`E`, be a linear generator over $`T` on a finite-dimensional
+real inner product space, almost everywhere invertible, with $`\log^+ \|A\|` and
+$`\log^+ \|A^{-1}\|` integrable. For every $`k`, the normalised logarithmic $`k`-volume growth
+$`\frac{1}{n} \log \|\bigwedge^k A_n\|` of the cocycle
+$`A_n(x) = A(T^{n-1} x) \circ \cdots \circ A(x)` converges almost everywhere and in $`L^1` to the
+sum $`\operatorname{lyapunovSum}(A, T, k)` of the first $`k` Lyapunov exponents, which is integrable
+and almost everywhere $`T`-invariant. In particular the operator norm $`\|A_n\|` grows at the rate
+of the exponent of index $`0`, and the conorm $`\|A_n^{-1}\|^{-1}` at the rate of the exponent of
+index $`\dim E - 1`.
 
-The process `n ↦ log ‖⋀ᵏ A_n‖` is subadditive, and it is bounded in absolute value by the Birkhoff
-sums of `k (log⁺ ‖A‖ + log⁺ ‖A⁻¹‖)`, so its terms are integrable (both are proved in
-`TauCeti.Dynamics.Cocycle.VolumeGrowth`). Then its rate is finite, and Kingman's theorem applies.
-For `k > dim E` the exterior power vanishes, and all the statements hold with the value `0` by the
-convention `Real.log 0 = 0`.
+The process $`n \mapsto \log \|\bigwedge^k A_n\|` is subadditive, and it is bounded in absolute
+value by the Birkhoff sums of $`k (\log^+ \|A\| + \log^+ \|A^{-1}\|)`, so its terms are integrable
+(both are proved in {module}`TauCeti.Dynamics.Cocycle.VolumeGrowth`). Then its rate is finite, and
+Kingman's theorem applies. For $`k > \dim E` the exterior power vanishes, and all the statements
+hold with the value $`0` by the convention {lean}`Real.log 0 = 0`.
 
 ## Main results
 
-* `MeasureTheory.MeasurePreserving.tendsto_lyapunovSum`: **the Furstenberg–Kesten theorem** for
-  every exterior power.
-* `MeasureTheory.MeasurePreserving.tendsto_log_norm_cocycle`: the two extremal exponents.
+* {forward}`MeasureTheory.MeasurePreserving.tendsto_lyapunovSum`: *the Furstenberg–Kesten theorem*
+  for every exterior power.
+* {forward}`MeasureTheory.MeasurePreserving.tendsto_log_norm_cocycle`: the two extremal exponents.
 
 ## References
 
-* L. Barreira, *Lyapunov Exponents*, Birkhäuser, 2017, Theorem 10.1.8 and (10.6)–(10.9),
+* L. Barreira, _Lyapunov Exponents_, Birkhäuser, 2017, Theorem 10.1.8 and (10.6)–(10.9),
   pp. 207–208.
-* M. Viana, *Lectures on Lyapunov Exponents*, Cambridge Studies in Advanced Mathematics 145,
+* M. Viana, _Lectures on Lyapunov Exponents_, Cambridge Studies in Advanced Mathematics 145,
   Cambridge University Press, 2014, Theorem 3.12, p. 28.
 -/
 
@@ -58,11 +63,12 @@ namespace MeasurePreserving
 
 /-! ### The Furstenberg–Kesten theorem -/
 
-/-- **The Furstenberg–Kesten theorem**, for every exterior power. Let `T` preserve a finite
-measure and let the generator `A` be almost everywhere invertible with `log⁺ ‖A‖` and
-`log⁺ ‖A⁻¹‖` integrable. Then `(1 / n) log ‖⋀ᵏ A_n‖` converges to `lyapunovSum A T k` almost
-everywhere and in `L¹`, the limit is integrable and almost everywhere `T`-invariant, and its
-integral is the limit of `(1 / n) ∫ log ‖⋀ᵏ A_n‖`. -/
+/-- *The Furstenberg–Kesten theorem*, for every exterior power. Let {lean}`T` preserve a finite
+measure and let the generator {lean}`A` be almost everywhere invertible with $`\log^+ \|A\|` and
+$`\log^+ \|A^{-1}\|` integrable. Then $`\frac{1}{n} \log \|\bigwedge^k A_n\|` converges to
+{lean}`lyapunovSum A T k` almost everywhere and in $`L^1`, the limit is integrable and almost
+everywhere {lean}`T`-invariant, and its integral is the limit of
+$`\frac{1}{n} \int \log \|\bigwedge^k A_n\|`. -/
 theorem tendsto_lyapunovSum [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     (hA : AEStronglyMeasurable A μ) (hinv : ∀ᵐ x ∂μ, IsUnit (A x))
     (hA₁ : Integrable (fun x ↦ Real.posLog ‖A x‖) μ)
@@ -103,10 +109,10 @@ theorem tendsto_lyapunovSum [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ
     rw [hgx]
   · rwa [integral_congr_ae hg_eq]
 
-/-- **The extremal Lyapunov exponents.** Under the hypotheses of the Furstenberg–Kesten theorem,
-almost everywhere the operator norm `‖A_n‖` grows at the exponential rate of the exponent of index
-`0`, and the conorm `‖A_n⁻¹‖⁻¹` at that of the exponent of index `dim E - 1`. For `E = 0` both
-rates are `0`. -/
+/-- *The extremal Lyapunov exponents.* Under the hypotheses of the Furstenberg–Kesten theorem,
+almost everywhere the operator norm $`\|A_n\|` grows at the exponential rate of the exponent of
+index $`0`, and the conorm $`\|A_n^{-1}\|^{-1}` at that of the exponent of index $`\dim E - 1`. For
+$`E = 0` both rates are $`0`. -/
 theorem tendsto_log_norm_cocycle [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     (hA : AEStronglyMeasurable A μ) (hinv : ∀ᵐ x ∂μ, IsUnit (A x))
     (hA₁ : Integrable (fun x ↦ Real.posLog ‖A x‖) μ)

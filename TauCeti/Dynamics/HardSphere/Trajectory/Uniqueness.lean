@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Dynamics.HardSphere.Trajectory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of hard-sphere trajectories
 
-Two hard-sphere trajectories on an order-connected set of times `J` that agree at one time of `J`
-agree on all of `J` (`TauCeti.HardSphere.IsTrajectory.eqOn`). This holds for every diameter `ε`
-and at every initial state, including states with contacts.
+Two hard-sphere trajectories on an order-connected set of times $`J` that agree at one time of $`J`
+agree on all of $`J` ({forward}`TauCeti.HardSphere.IsTrajectory.eqOn`). This holds for every
+diameter $`\varepsilon` and at every initial state, including states with contacts.
 
-Near a time `t` of `J`, each trajectory is, after `t`, the free motion of its state at `t`, and,
-before `t`, the free motion of the contact scattering of its state at `t`. The free flow and the
-contact scattering are injective, so whether two trajectories agree at a time `r` close to `t` is
-decided by whether they agree at `t` (`TauCeti.HardSphere.IsTrajectory.eventually_eq_iff`). An
-order-connected set of reals is preconnected, so the set of agreement times is all of `J` as soon
-as it is nonempty. The outgoing condition on contacts is not used.
+Near a time $`t` of $`J`, each trajectory is, after $`t`, the free motion of its state at $`t`, and,
+before $`t`, the free motion of the contact scattering of its state at $`t`. The free flow and the
+contact scattering are injective, so whether two trajectories agree at a time $`r` close to $`t` is
+decided by whether they agree at $`t`
+({forward}`TauCeti.HardSphere.IsTrajectory.eventually_eq_iff`). An order-connected set of reals is
+preconnected, so the set of agreement times is all of $`J` as soon as it is nonempty. The outgoing
+condition on contacts is not used.
 
 ## References
 
@@ -43,8 +47,8 @@ variable {d N : ℕ} {X : Type*} [NormedAddCommGroup X] [ProperSpace X] [Measure
   [BorelSpace X] [FlatPositionSpace d X] {ε : ℝ} {J : Set ℝ}
   {Z Z' : ℝ → Fin N → X × EuclideanSpace ℝ (Fin d)}
 
-/-- Near each time `t` of an order-connected `J`, two trajectories on `J` agree at a time exactly
-when they agree at `t`. -/
+/-- Near each time {lean}`t` of an order-connected {lean}`J`, two trajectories on {lean}`J` agree at
+a time exactly when they agree at {lean}`t`. -/
 theorem IsTrajectory.eventually_eq_iff (hZ : IsTrajectory d ε J Z)
     (hZ' : IsTrajectory d ε J Z') (hJ : J.OrdConnected) {t : ℝ} (ht : t ∈ J) :
     ∀ᶠ r in 𝓝[J] t, Z r = Z' r ↔ Z t = Z' t := by
@@ -55,8 +59,8 @@ theorem IsTrajectory.eventually_eq_iff (hZ : IsTrajectory d ε J Z)
   split_ifs
   exacts [(contactScatter_involutive ε).injective.eq_iff, Iff.rfl]
 
-/-- **Uniqueness of hard-sphere trajectories**: two trajectories on an order-connected set of
-times `J` that agree at one time of `J` agree on `J`, for every diameter `ε`. -/
+/-- *Uniqueness of hard-sphere trajectories*: two trajectories on an order-connected set of times
+{lean}`J` that agree at one time of {lean}`J` agree on {lean}`J`, for every diameter {lean}`ε`. -/
 theorem IsTrajectory.eqOn (hJ : J.OrdConnected) (hZ : IsTrajectory d ε J Z)
     (hZ' : IsTrajectory d ε J Z') {t₀ : ℝ} (ht₀ : t₀ ∈ J) (h : Z t₀ = Z' t₀) : EqOn Z Z' J :=
   fun _ ht ↦ (hJ.isPreconnected.induction₂ (fun a b ↦ Z a = Z' a ↔ Z b = Z' b)

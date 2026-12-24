@@ -12,11 +12,13 @@ public import TauCeti.GroupTheory.GroupAction.Hom
 import TauCeti.GroupTheory.GroupAction.Free
 import TauCeti.MeasureTheory.Group.ThickPart
 
+set_option doc.verso true
+
 /-!
 # Freeness and displacement on contracting leaves
 
-Suppose `T` is conservative and intertwines the action with an injective map
-`D` whose iterates converge pointwise to the identity element. Then almost
+Suppose $`T` is conservative and intertwines the action with an injective map
+$`D` whose iterates converge pointwise to the identity element. Then almost
 every point with discrete stabilizer has an injective orbit map. A nontrivial stabilizer
 element would contract into a neighborhood that excludes it at a return.
 
@@ -26,7 +28,7 @@ the next visit. Uniqueness of the small displacement then extends this
 control along the whole future trajectory. For the construction of a subordinate
 partition, this identifies the displacement on a contracting leaf. If the iterates
 of a tracked quotient of lifts converge and both points recur on the support
-of `μ.restrict B`, the limit is the identity.
+of $`\mu|_B`, the limit is the identity.
 
 ## References
 
@@ -41,8 +43,8 @@ open MeasureTheory Set Filter MulAction TopologicalSpace
 open scoped Topology
 
 open TauCeti in
-/-- Suppose `T` is conservative and intertwines the action with an injective map
-`D` whose iterates tend pointwise to the identity element. Then almost every
+/-- Suppose {lean}`T` is conservative and intertwines the action with an injective map
+{lean}`D` whose iterates tend pointwise to the identity element. Then almost every
 point with discrete stabilizer has an injective orbit map. -/
 theorem MeasureTheory.Conservative.ae_smul_left_injective_of_tendsto_iterate
     {G X : Type*} [Group G] [TopologicalSpace G] [T2Space G] [LocallyCompactSpace G]
@@ -90,9 +92,9 @@ namespace LocalBox
 
 variable (L : LocalBox G X)
 
-/-- Whenever `T^[n] x ∈ B`, also `T^[n] y ∈ B`. Each iterate under D of
-the quotient of the two lifts at that visit belongs to `L.U` for every index
-below the return depth of `T^[n] x`. -/
+/-- Whenever $`T^n x \in B`, also $`T^n y \in B`. Each iterate under D of
+the quotient of the two lifts at that visit belongs to {lean}`L.U` for every index
+below the return depth of $`T^n x`. -/
 def Tracks (T : X → X) (D : G → G) (B : Set X) (x y : X) : Prop :=
   ∀ n : ℕ, T^[n] x ∈ B → T^[n] y ∈ B ∧
     ∀ j < returnDepth T B (T^[n] x), D^[j] (L.lift (T^[n] y) / L.lift (T^[n] x)) ∈ L.U
@@ -117,7 +119,7 @@ theorem Tracks.mem_of_mem (h : L.Tracks T D B x y) (n : ℕ) (hn : T^[n] x ∈ B
     T^[n] y ∈ B :=
   (tracks_iff.mp h n hn).1
 
-/-- At a visit, the iterated displacement lies in `L.U` before the return depth. -/
+/-- At a visit, the iterated displacement lies in {lean}`L.U` before the return depth. -/
 theorem Tracks.iterate_div_lift_mem_of_lt_returnDepth (h : L.Tracks T D B x y)
     (n : ℕ) (hn : T^[n] x ∈ B) {j : ℕ} (hj : j < returnDepth T B (T^[n] x)) :
     D^[j] (L.lift (T^[n] y) / L.lift (T^[n] x)) ∈ L.U :=
@@ -129,8 +131,8 @@ theorem iterate_div_lift_smul (hx : x ∈ L.domain) (hy : y ∈ L.domain)
     D^[n] (L.lift y / L.lift x) • T^[n] x = T^[n] y := by
   rw [← iterate_smul_of_equivariant he, L.div_lift_smul hx hy]
 
-/-- If `x` returns to `B` infinitely often, every iterate under `D` of the initial
-quotient of lifts lies in `L.U`. -/
+/-- If {lean}`x` returns to {lean}`B` infinitely often, every iterate under {lean}`D` of the initial
+quotient of lifts lies in {lean}`L.U`. -/
 theorem Tracks.iterate_div_lift_mem (h : L.Tracks T D B x y) (hB : B ⊆ L.domain) (hx : x ∈ B)
     (ho : ∃ᶠ n in atTop, T^[n] x ∈ B)
     (he : ∀ (g : G) (x : X), T (g • x) = D g • T x) :
@@ -148,8 +150,8 @@ theorem Tracks.iterate_div_lift_mem (h : L.Tracks T D B x y) (hB : B ⊆ L.domai
     rw [← hr, ← Function.iterate_add_apply, Nat.sub_add_cancel hj.le] at hsm
     exact hsm
 
-/-- If `y = g • x`, the iterates of `g` under `D` tend to one and `x` returns to `B`
-infinitely often, then `g` equals the quotient `L.lift y / L.lift x`. -/
+/-- If $`y = g \cdot x`, the iterates of {lean}`g` under {lean}`D` tend to one and {lean}`x` returns
+to {lean}`B` infinitely often, then {lean}`g` equals the quotient {lean}`L.lift y / L.lift x`. -/
 theorem Tracks.eq_div_lift_of_tendsto (h : L.Tracks T D B x y)
     (hB : B ⊆ L.domain) (hx : x ∈ B) (ho : ∃ᶠ n in atTop, T^[n] x ∈ B)
     (he : ∀ (g : G) (x : X), T (g • x) = D g • T x) (hi : Function.Injective D)

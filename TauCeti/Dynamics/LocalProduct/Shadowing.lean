@@ -12,48 +12,55 @@ import Mathlib.Topology.Sequences
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Dynamics.PseudoOrbit
 import TauCeti.Topology.Homeomorph.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shadowing and closing for homeomorphisms with hyperbolic local product structure
 
-An `α`-*pseudo-orbit* of a map `f` is a sequence `x` with `dist (f (x n)) (x (n + 1)) < α` for
-every `n`: each step follows `f` up to an error `α`. A point `y` `β`-*shadows* it when
-`dist (f^[n] y) (x n) ≤ β` for every `n`. This file proves that a homeomorphism `f` with
-hyperbolic local product structure (Bowen's axioms (A2) and (A3),
-`Homeomorph.HasHyperbolicLocalProductStructure`) has the shadowing property: for every `β > 0`
-there is `α > 0` such that every `α`-pseudo-orbit is `β`-shadowed by a true orbit. On a compact
-space the same holds for bi-infinite pseudo-orbits, and the shadowing point is unique at scales
-up to half an expansivity constant. Applied to periodic pseudo-orbits, this gives the closing
-lemma: an orbit that nearly returns to its starting point is followed by a periodic orbit.
+An $`\alpha`-_pseudo-orbit_ of a map $`f` is a sequence $`x` with
+$`\operatorname{dist}(f(x(n)), x(n + 1)) < \alpha` for every $`n`: each step follows $`f` up to an
+error $`\alpha`. A point $`y` $`\beta`-_shadows_ it when
+$`\operatorname{dist} (f^n y) (x n) \le \beta` for every $`n`. This file proves that a homeomorphism
+$`f` with hyperbolic local product structure (Bowen's axioms (A2) and (A3),
+{name}`Homeomorph.HasHyperbolicLocalProductStructure`) has the shadowing property: for every
+$`\beta > 0` there is $`\alpha > 0` such that every $`\alpha`-pseudo-orbit is $`\beta`-shadowed by a
+true orbit. On a compact space the same holds for bi-infinite pseudo-orbits, and the shadowing point
+is unique at scales up to half an expansivity constant. Applied to periodic pseudo-orbits, this
+gives the closing lemma: an orbit that nearly returns to its starting point is followed by a
+periodic orbit.
 
 Shadowing and closing are the tools from which density of periodic points, spectral
 decomposition and specification are derived for such homeomorphisms.
 
-The proof of shadowing glues the pseudo-orbit at the times `0, N, 2N, …` with the local product
-structure: the point `y j` is taken in `W^s_δ(x (j N)) ∩ W^u_δ(f^N (y (j - 1)))`. The forward
-contraction (A3) along local stable sets keeps `f^N (y (j - 1))` close enough to `x (j N)` for
-this intersection to be nonempty, and the backward contraction along local unstable sets makes
-the pulled back points `f^(-j N) (y j)` converge geometrically.
+The proof of shadowing glues the pseudo-orbit at the times $`0, N, 2N, \ldots` with the local
+product structure: the point $`y(j)` is taken in
+$`W^s_\delta(x(jN)) \cap W^u_\delta(f^N(y(j - 1)))`. The forward contraction (A3) along local stable
+sets keeps $`f^N (y (j - 1))` close enough to $`x(jN)` for this intersection to be nonempty, and the
+backward contraction along local unstable sets makes the pulled back points $`f^{-j N} (y j)`
+converge geometrically.
 
 ## Main results
 
-* `Homeomorph.HasHyperbolicLocalProductStructure.exists_forall_dist_iterate_le`: shadowing of
-  finite pseudo-orbits, for a homeomorphism that is uniformly continuous.
-* `Homeomorph.HasHyperbolicLocalProductStructure.exists_forall_dist_zpow_le`: shadowing of
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.exists_forall_dist_iterate_le`: shadowing
+  of finite pseudo-orbits, for a homeomorphism that is uniformly continuous.
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.exists_forall_dist_zpow_le`: shadowing of
   bi-infinite pseudo-orbits on a compact space.
-* `Homeomorph.HasHyperbolicLocalProductStructure.existsUnique_forall_dist_zpow_le`: at scales up
-  to half an expansivity constant the shadowing point of a bi-infinite pseudo-orbit is unique.
-* `Homeomorph.HasHyperbolicLocalProductStructure.exists_isPeriodicPt_forall_dist_iterate_le`:
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.existsUnique_forall_dist_zpow_le`: at
+  scales up to half an expansivity constant the shadowing point of a bi-infinite pseudo-orbit is
+  unique.
+* {forward}`Homeomorph.HasHyperbolicLocalProductStructure.exists_isPeriodicPt_forall_dist_iterate_le`:
   the closing lemma.
 
 ## References
 
-* R. Bowen, *Periodic points and measures for Axiom A diffeomorphisms*, Trans. Amer. Math. Soc.
+* R. Bowen, _Periodic points and measures for Axiom A diffeomorphisms_, Trans. Amer. Math. Soc.
   154 (1971), 377–397: the axioms (A2) and (A3), the closing property 2.5 and the gluing of orbit
   segments by brackets in the proof of 2.10.
-* R. Bowen, *Equilibrium states and the ergodic theory of Anosov diffeomorphisms*, Lecture Notes
+* R. Bowen, _Equilibrium states and the ergodic theory of Anosov diffeomorphisms_, Lecture Notes
   in Mathematics 470, Springer (1975), Chapter 3: the shadowing lemma.
-* A. Katok and B. Hasselblatt, *Introduction to the modern theory of dynamical systems*,
+* A. Katok and B. Hasselblatt, _Introduction to the modern theory of dynamical systems_,
   Cambridge University Press (1995), Section 18.1.
 -/
 
@@ -68,10 +75,11 @@ open TauCeti
 
 variable {X : Type*} [PseudoMetricSpace X] {f : X ≃ₜ X}
 
-/-- The chain of brackets along a pseudo-orbit `x`, glued at the times `0, N, 2N, …`: if (A3)
-brings `δ`-close points of a local stable set `e / 2`-close after `N` steps and `f^[N] (x (j N))`
-is `e / 2`-close to `x ((j + 1) N)`, then there are points `y j ∈ W^s_δ(x (j N))`, starting at
-`x 0`, with `y (j + 1) ∈ W^u_δ(f^[N] (y j))`. -/
+/-- The chain of brackets along a pseudo-orbit {lean}`x`, glued at the times $`0, N, 2N, \ldots`: if
+(A3) brings {lean}`δ`-close points of a local stable set $`e / 2`-close after {lean}`N` steps and
+$`f^N(x(jN))` is $`e / 2`-close to $`x((j + 1)N)`, then there are points
+$`y(j) \in W^s_\delta(x(jN))`, starting at {lean}`x 0`, with
+$`y (j + 1) \in W^u_{\delta}(f^N (y j))`. -/
 private theorem exists_bracket_chain {δ δs e c ρ : ℝ} {N : ℕ} (hδ : 0 ≤ δ) (hδs : δ ≤ δs)
     (hc : 0 ≤ c) (hρ : 0 ≤ ρ)
     (hprod : ∀ ⦃a b : X⦄, dist a b < e →
@@ -111,8 +119,10 @@ private theorem exists_bracket_chain {δ δs e c ρ : ℝ} {N : ℕ} (hδ : 0 �
   exact (hbr _ _ (hclose j (hys j))).2
 
 /-- One step of the geometric series in the shadowing estimate: pulled back to a time
-`t < (k + 1) N`, the consecutive points `y (k + i)` and `y (k + i + 1)` of a chain of brackets
-are `c δ ρ ^ i`-close, by the backward contraction (A3) along local unstable sets. -/
+{lean}`t < (k + 1) * N`, the consecutive points {lean}`y (k + i)` and {lean}`y (k + i + 1)` of a
+chain of brackets are $`c \delta \rho^i`-close, by the backward contraction (A3) along local
+unstable sets.
+-/
 private theorem dist_zpow_bracket_chain_le {δ δs c ρ : ℝ} {N : ℕ} (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1)
     (hc : 0 ≤ c) (hδs : δ ≤ δs)
     (hun : ∀ ⦃a b : X⦄, b ∈ f.localUnstableSet a δs →
@@ -140,10 +150,10 @@ private theorem dist_zpow_bracket_chain_le {δ δs c ρ : ℝ} {N : ℕ} (hρ₀
         · exact dist_le_of_mem_localUnstableSet (hyu (k + i))
     _ = c * δ * ρ ^ i := by ring
 
-/-- The shadowing estimate for a chain of brackets `y` along a pseudo-orbit `x` glued at the times
-`0, N, 2N, …`: the point `y K` pulled back to time zero follows `x` up to time `K N`, within the
-sum of a geometric series, the radius `δ` of the local stable sets, and the drift `γ` of the
-pseudo-orbit over fewer than `N` steps. -/
+/-- The shadowing estimate for a chain of brackets {lean}`y` along a pseudo-orbit {lean}`x` glued at
+the times $`0, N, 2N, \ldots`: the point {lean}`y K` pulled back to time zero follows {lean}`x` up
+to time {lean}`K * N`, within the sum of a geometric series, the radius {lean}`δ` of the local
+stable sets, and the drift {lean}`γ` of the pseudo-orbit over fewer than {lean}`N` steps. -/
 private theorem dist_iterate_zpow_bracket_chain_le {δ δs c ρ γ : ℝ} {N : ℕ} (hN : 0 < N)
     (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ < 1) (hc : 0 ≤ c) (hδs : δ ≤ δs)
     (hun : ∀ ⦃a b : X⦄, b ∈ f.localUnstableSet a δs →
@@ -231,9 +241,10 @@ private theorem exists_forall_dist_iterate_le_of_forall
     _ = C * δ + β / 2 := by rw [hC]; ring
     _ ≤ β := by linarith
 
-/-- **Shadowing lemma** for finite pseudo-orbits: for a uniformly continuous homeomorphism `f` with
-hyperbolic local product structure and every `β > 0` there is `α > 0` such that every finite
-`α`-pseudo-orbit `x 0, …, x m` of `f` is `β`-shadowed by the orbit of some point `y`. -/
+/-- *Shadowing lemma* for finite pseudo-orbits: for a uniformly continuous homeomorphism {lean}`f`
+with hyperbolic local product structure and every $`\beta > 0` there is $`\alpha > 0` such that
+every finite $`\alpha`-pseudo-orbit $`x 0, \ldots, x m` of {lean}`f` is {lean}`β`-shadowed by the
+orbit of some point $`y`. -/
 theorem exists_forall_dist_iterate_le (hf : f.HasHyperbolicLocalProductStructure)
     (hu : UniformContinuous f) {β : ℝ} (hβ : 0 < β) :
     ∃ α > 0, ∀ (x : ℕ → X) (m : ℕ), (∀ n < m, dist (f (x n)) (x (n + 1)) < α) →
@@ -257,9 +268,10 @@ theorem exists_forall_dist_iterate_le (hf : f.HasHyperbolicLocalProductStructure
   obtain ⟨y, hy⟩ := h x' hx' m
   exact ⟨y, fun n hn ↦ by rw [← hx'le n hn]; exact hy n hn⟩
 
-/-- **Shadowing lemma** for bi-infinite pseudo-orbits: for a homeomorphism `f` of a compact space
-with hyperbolic local product structure and every `β > 0` there is `α > 0` such that every
-`α`-pseudo-orbit `x : ℤ → X` of `f` is `β`-shadowed by the orbit of some point `y`. -/
+/-- *Shadowing lemma* for bi-infinite pseudo-orbits: for a homeomorphism {lean}`f` of a compact
+space with hyperbolic local product structure and every $`\beta > 0` there is $`\alpha > 0` such
+that every $`\alpha`-pseudo-orbit $`x : \mathbb{Z} \to X` of {lean}`f` is {lean}`β`-shadowed by the
+orbit of some point $`y`. -/
 theorem exists_forall_dist_zpow_le [CompactSpace X] (hf : f.HasHyperbolicLocalProductStructure)
     {β : ℝ} (hβ : 0 < β) :
     ∃ α > 0, ∀ x : ℤ → X, (∀ n, dist (f (x n)) (x (n + 1)) < α) →
@@ -295,10 +307,11 @@ open TauCeti
 
 variable {X : Type*} [MetricSpace X] {f : X ≃ₜ X}
 
-/-- **Shadowing lemma** with uniqueness: for a homeomorphism `f` of a compact space with
-hyperbolic local product structure, expansive with constant `δ`, and every `β > 0` with
-`2 β ≤ δ`, some `α > 0` makes every bi-infinite `α`-pseudo-orbit of `f` `β`-shadowed by exactly
-one orbit. By `Homeomorph.isExpansive_toEquiv_of_contraction`, `δ` can be the scale `δ*` of the
+/-- *Shadowing lemma* with uniqueness: for a homeomorphism {lean}`f` of a compact space with
+hyperbolic local product structure, expansive with constant {lean}`δ`, and every $`\beta > 0` with
+$`2 \beta \le \delta`, some $`\alpha > 0` makes every bi-infinite $`\alpha`-pseudo-orbit of
+{lean}`f` {lean}`β`-shadowed by exactly one orbit. By
+{name}`Homeomorph.isExpansive_toEquiv_of_contraction`, {lean}`δ` can be the scale $`\delta^*` of the
 contraction axiom (A3). -/
 theorem existsUnique_forall_dist_zpow_le [CompactSpace X]
     (hf : f.HasHyperbolicLocalProductStructure) {δ β : ℝ} (hexp : IsExpansive f.toEquiv δ)
@@ -316,10 +329,10 @@ theorem existsUnique_forall_dist_zpow_le [CompactSpace X]
     rw [← coe_zpow]
     exact hy n
 
-/-- **Closing lemma**: for a homeomorphism `f` of a compact space with hyperbolic local product
-structure and every `ε > 0` there is `η > 0` such that every point `y` with
-`dist (f^[m] y) y < η` has a point `z` with `f^[m] z = z` whose orbit `ε`-shadows that of `y` at
-the times `0, …, m`. -/
+/-- *Closing lemma*: for a homeomorphism {lean}`f` of a compact space with hyperbolic local product
+structure and every $`\varepsilon > 0` there is $`\eta > 0` such that every point $`y` with
+$`\operatorname{dist} (f^m y) y < \eta` has a point $`z` with $`f^m z = z` whose orbit
+{lean}`ε`-shadows that of $`y` at the times $`0, \ldots, m`. -/
 theorem exists_isPeriodicPt_forall_dist_iterate_le [CompactSpace X]
     (hf : f.HasHyperbolicLocalProductStructure) {ε : ℝ} (hε : 0 < ε) :
     ∃ η > 0, ∀ (y : X) (m : ℕ), dist (f^[m] y) y < η →

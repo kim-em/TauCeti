@@ -11,40 +11,46 @@ public import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 -- Private: the variational derivative is constant when its time derivative vanishes.
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent flows near a rest point
 
-Let `X` be a time-dependent vector field on a finite-dimensional real normed space, defined and
-jointly `C^r` (`r ≥ 1`) only on `T × U`, for an open set of times `T ⊇ [0, 1]` and an open set
-`U`, and suppose that `x₀ ∈ U` is a rest point: `X t x₀ = 0` for all `t ∈ T`. The orbit of `x₀` is
-then constant, so the orbits of nearby points stay close to `x₀` up to time one, and the field
-generates a family of maps `ψₜ` near `x₀` for `t ∈ [0, 1]`.
+Let $`X` be a time-dependent vector field on a finite-dimensional real normed space, defined and
+jointly $`C^r` ($`r \ge 1`) only on $`T \times U`, for an open set of times $`T \supseteq [0, 1]`
+and an open set $`U`, and suppose that $`x_0 \in U` is a rest point: $`X t x_0 = 0` for all
+$`t \in T`. The orbit of $`x_0` is then constant, so the orbits of nearby points stay close to
+$`x_0` up to time one, and the field generates a family of maps $`\psi_t` near $`x_0` for
+$`t \in [0, 1]`.
 
-`TauCeti.exists_eventually_forall_hasDerivAt_fderiv_of_contDiffOn` makes this precise. It cuts the
-field off by a bump function equal to one near `[0, 1] × {x₀}`, so that the suspended field is
-globally Lipschitz, and takes the global time-dependent flow `TauCeti.timeDependentFlow` from time
-`0`. The resulting maps satisfy `ψ₀ = id` and fix every rest point of the field, in particular
-`ψₜ x₀ = x₀`; the time-one map is a `C^r`
-diffeomorphism of the whole space, and for every `x` near `x₀` and `t ∈ [0, 1]` the point `ψₜ x`
-stays in `U`, the orbit solves `∂ₜ ψₜ x = Xₜ (ψₜ x)`, and the derivative `Dψₜ(x)` solves the
-variational equation `∂ₜ Dψₜ(x) = DXₜ(ψₜ x) ∘ Dψₜ(x)`.
+{forward}`TauCeti.exists_eventually_forall_hasDerivAt_fderiv_of_contDiffOn` makes this precise. It
+cuts the field off by a bump function equal to one near $`[0, 1] \times \{x_0\}`, so that the
+suspended field is globally Lipschitz, and takes the global time-dependent flow
+{name}`TauCeti.timeDependentFlow` from time $`0`. The resulting maps satisfy $`\psi_0 = id` and fix
+every rest point of the field, in particular $`\psi_t x_0 = x_0`; the time-one map is a $`C^r`
+diffeomorphism of the whole space, and for every $`x` near $`x_0` and $`t \in [0, 1]` the point
+$`\psi_t x` stays in $`U`, the orbit solves $`\partial_t \psi_t x = X_t(\psi_t x)`, and the
+derivative $`D\psi_t(x)` solves the variational equation
+$`\partial_t D\psi_t(x) = DX_t(\psi_t x) \circ D\psi_t(x)`.
 
 These are exactly the hypotheses of Moser's identity
-(`TauCeti.compContinuousLinearMap_fderiv_eq_of_curryLeft_eq_neg`), so this is the flow used in
-Moser's deformation argument, for instance in the proof of Darboux's theorem, where the Moser field
-vanishes at the centre of the chart. In the relative Darboux theorem the Moser field vanishes along
-a whole submanifold, which the flow therefore fixes pointwise.
+({name (scope := "TauCeti.Analysis.Calculus.Moser")}`TauCeti.compContinuousLinearMap_fderiv_eq_of_curryLeft_eq_neg`),
+so this is the flow used in Moser's deformation argument, for instance in the proof of Darboux's
+theorem, where the Moser field vanishes at the centre of the chart. In the relative Darboux theorem
+the Moser field vanishes along a whole submanifold, which the flow therefore fixes pointwise.
 
-If both the field and its spatial derivative vanish at `x₀` for `t ∈ [0, 1]`,
-`TauCeti.exists_localFlow_hasFDerivAt_id` gives a family `ψ` with `ψ₀ = id` and identity derivative
-of `ψ₁` at `x₀`, whose nearby orbits stay in `U` and solve the field equation on `[0, 1]`.
+If both the field and its spatial derivative vanish at $`x_0` for $`t \in [0, 1]`,
+{forward}`TauCeti.exists_localFlow_hasFDerivAt_id` gives a family $`\psi` with $`\psi_0 = id` and
+identity derivative of $`\psi_1` at $`x_0`, whose nearby orbits stay in $`U` and solve the field
+equation on $`[0, 1]`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (the Moser flow in the proof of Darboux's theorem).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 9.48 (time-dependent flows).
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 9.48 (time-dependent flows).
 -/
 
 public section
@@ -56,9 +62,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A time-dependent field which is `C^r` on `T × U`, with `T ⊇ [0, 1]` and `U ∋ x₀` open, agrees
-near `[0, 1] × {x₀}` with a compactly supported field which is `C^r` on all of `ℝ × E`. The cut-off
-field vanishes at every point where the field vanishes for all times in `T`. -/
+/-- A time-dependent field which is $`C^r` on $`T \times U`, with $`T \supseteq [0, 1]` and
+$`U \ni x_0` open, agrees near $`[0, 1] \times \{x_0\}` with a compactly supported field which is
+$`C^r` on all of $`\mathbb{R} \times E`. The cut-off field vanishes at every point where the field
+vanishes for all times in {lean}`T`. -/
 private theorem exists_contDiff_hasCompactSupport_eq {X : ℝ → E → E} {T : Set ℝ} {U : Set E}
     {x₀ : E} {r : ℕ∞} (hT : IsOpen T) (hU : IsOpen U) (hTI : Icc 0 1 ⊆ T) (hx₀ : x₀ ∈ U)
     (hX : ContDiffOn ℝ r (fun p : ℝ × E ↦ X p.1 p.2) (T ×ˢ U)) :
@@ -79,14 +86,16 @@ private theorem exists_contDiff_hasCompactSupport_eq {X : ℝ → E → E} {T : 
   by_contra h
   exact hgX h (hy t (hgTU (subset_tsupport _ h)).1)
 
-/-- **The local flow of a time-dependent field near a rest point.** Let `X` be a time-dependent
-vector field on a finite-dimensional space, jointly `C^r` (`r ≥ 1`) on `T × U` for an open set of
-times `T ⊇ [0, 1]` and an open set `U`, and vanishing at `x₀ ∈ U` for all times in `T`. Then there
-is a family of maps `ψ t`, with `ψ 0 = id` and `ψ t y = y` at every point `y` where the field
-vanishes for all times in `T` (in particular `ψ t x₀ = x₀`), whose time-one map is a `C^r`
-diffeomorphism of the whole space, such that for every `x` near `x₀` and every `t ∈ [0, 1]`, the
-point `ψ t x` lies in `U`, the orbit `s ↦ ψ s x` solves `x' = X(t, x)` at `t`, and the derivative
-`Dψ_t(x)` solves the variational equation `∂ₜ Dψ_t(x) = DX_t(ψ_t x) ∘ Dψ_t(x)`. -/
+/-- *The local flow of a time-dependent field near a rest point.* Let {lean}`X` be a time-dependent
+vector field on a finite-dimensional space, jointly $`C^r` ($`r \ge 1`) on $`T \times U` for an open
+set of times $`T \supseteq [0, 1]` and an open set {lean}`U`, and vanishing at $`x_0 \in U` for all
+times in {lean}`T`. Then there is a family of maps $`\psi t`, with $`\psi 0 = id` and
+$`\psi t y = y` at every point $`y` where the field vanishes for all times in {lean}`T` (in
+particular $`\psi t x_0 = x_0`), whose time-one map is a $`C^r` diffeomorphism of the whole space,
+such that for every $`x` near {lean}`x₀` and every $`t \in [0, 1]`, the point $`\psi t x` lies in
+{lean}`U`, the orbit $`s \mapsto \psi s x` solves $`x' = X(t, x)` at $`t`, and the derivative
+$`D\psi_t(x)` solves the variational equation
+$`\partial_t D\psi_t(x) = DX_t(\psi_t x) \circ D\psi_t(x)`. -/
 theorem exists_eventually_forall_hasDerivAt_fderiv_of_contDiffOn {X : ℝ → E → E} {T : Set ℝ}
     {U : Set E} {x₀ : E} {r : ℕ∞} (hr : 1 ≤ r) (hT : IsOpen T) (hU : IsOpen U) (hTI : Icc 0 1 ⊆ T)
     (hx₀ : x₀ ∈ U) (hX : ContDiffOn ℝ r (fun p : ℝ × E ↦ X p.1 p.2) (T ×ˢ U))
@@ -132,10 +141,10 @@ theorem exists_eventually_forall_hasDerivAt_fderiv_of_contDiffOn {X : ℝ → E 
   · rw [← hEq.fderiv_eq]
     exact hasDerivAt_fderiv_timeDependentFlow hS (hY.of_le hr') 0 t x
 
-/-- A jointly `C¹` time-dependent field on `T × U`, with `T ⊇ [0, 1]` and `U ∋ z₀` open,
-which vanishes at `z₀` and has zero spatial derivative there on `[0, 1]`,
-admits a local flow whose time-one map has identity derivative at `z₀`. Nearby orbits stay in `U`
-and solve the given field equation up to time one. -/
+/-- A jointly $`C^1` time-dependent field on $`T \times U`, with $`T \supseteq [0, 1]` and
+$`U \ni z_0` open, which vanishes at {lean}`z₀` and has zero spatial derivative there on $`[0, 1]`,
+admits a local flow whose time-one map has identity derivative at {lean}`z₀`. Nearby orbits stay in
+{lean}`U` and solve the given field equation up to time one. -/
 theorem exists_localFlow_hasFDerivAt_id {Y : ℝ → E → E} {T : Set ℝ} {U : Set E} {z₀ : E}
     (hT : IsOpen T) (hU : IsOpen U) (hTI : Icc 0 1 ⊆ T) (hz₀ : z₀ ∈ U)
     (hY : ContDiffOn ℝ 1 (fun p : ℝ × E ↦ Y p.1 p.2) (T ×ˢ U))

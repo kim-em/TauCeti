@@ -13,6 +13,9 @@ import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.ZMod.LocalRing
 -- Supplies completeness of Artinian local rings, needed by the Henselian instance.
 import Mathlib.RingTheory.AdicCompletion.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of two squares modulo odd prime powers
@@ -24,11 +27,11 @@ the trivial ring.
 
 ## Main declarations
 
-* `ZMod.exists_sq_add_sq_eq_of_isUnit_prime_pow`: the unit sum-of-squares representation.
+* {forward}`ZMod.exists_sq_add_sq_eq_of_isUnit_prime_pow`: the unit sum-of-squares representation.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(a), for the doubled odd cyclic relation that this arithmetic supplies.
 -/
 

@@ -11,15 +11,18 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Continuity
 import TauCeti.Dynamics.BirkhoffSum.Basic
 
+set_option doc.verso true
+
 /-!
 # Simultaneous visits to sets of large measure
 
-For a positive threshold `a`, the exceptional set consists of the points whose orbits
-spend more than a proportion `a` of some initial interval outside a test set `A`.
+For a positive threshold $`a`, the exceptional set consists of the points whose orbits
+spend more than a proportion $`a` of some initial interval outside a test set $`A`.
 
-* If `a < 1 / 2`, any two points outside the exceptional set visit `A` together at
+* If $`a < 1 / 2`, any two points outside the exceptional set visit $`A` together at
   arbitrarily late times.
-* The maximal ergodic inequality gives `μ (maximalMissSet T a A) ≤ μ Aᶜ / a`.
+* The maximal ergodic inequality gives
+  $`\mu(\operatorname{maximalMissSet}(T, a, A)) \le \mu(A^c) / a`.
 * If the missing masses of a sequence of test sets are summable, a single conull set
   works for all pairs. Each pair visits every sufficiently late test set together
   at arbitrarily late times. The threshold index can depend on the pair.
@@ -40,7 +43,7 @@ variable {X : Type*} {T : X → X} {A : Set X}
 
 namespace TauCeti
 
-/-- The points that spend too much time outside `A` in some initial interval. -/
+/-- The points that spend too much time outside {lean}`A` in some initial interval. -/
 def maximalMissSet (T : X → X) (a : ℝ) (A : Set X) : Set X :=
   {x | (a : EReal) < birkhoffAverageSup T (Aᶜ.indicator (fun _ ↦ (1 : ℝ))) x}
 
@@ -52,7 +55,8 @@ theorem maximalMissSet_def (T : X → X) (a : ℝ) (A : Set X) :
 
 variable {a : ℝ}
 
-/-- Membership means that some initial interval exceeds the threshold for visits outside `A`. -/
+/-- Membership means that some initial interval exceeds the threshold for visits outside {lean}`A`.
+-/
 @[simp]
 theorem mem_maximalMissSet_iff {x : X} :
     x ∈ maximalMissSet T a A ↔
@@ -194,9 +198,9 @@ theorem measure_maximalMissSet_le (ht : MeasurePreserving T μ μ) (ha₀ : 0 �
   exact (ht.measure_maximalMissSet_le_of_measurable ha₀ hm (he.trans_ne ha)).trans_eq
     (congrArg (· / ENNReal.ofReal a) he)
 
-/-- If the masses of `(M k)ᶜ` are summable, there is a conull set `Z` such that for
-each pair `x, y ∈ Z` and all sufficiently large `k` (depending on the pair), the two
-points visit `M k` together at arbitrarily late times. -/
+/-- If the masses of $`(M k)^c` are summable, there is a conull set $`Z` such that for
+each pair $`x, y \in Z` and all sufficiently large $`k` (depending on the pair), the two
+points visit $`M k` together at arbitrarily late times. -/
 theorem exists_conull_eventually_frequently_iterate_mem_and_mem (ht : MeasurePreserving T μ μ)
     {M : ℕ → Set X} (hs : (∑' k, μ (M k)ᶜ) ≠ ∞) :
     ∃ Z : Set X, (∀ᵐ x ∂μ, x ∈ Z) ∧ ∀ x ∈ Z, ∀ y ∈ Z, ∀ᶠ k in atTop,

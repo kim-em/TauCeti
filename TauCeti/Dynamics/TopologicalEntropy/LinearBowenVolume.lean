@@ -17,6 +17,8 @@ import TauCeti.Analysis.Normed.Operator.SpectralPower
 import TauCeti.LinearAlgebra.End.Basic
 import TauCeti.LinearAlgebra.End.Prod
 
+set_option doc.verso true
+
 /-!
 # Volume lower bounds for real linear Bowen balls
 

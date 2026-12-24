@@ -10,45 +10,52 @@ public import TauCeti.Dynamics.Ergodic.Action.AEInvariants
 public import TauCeti.Probability.Kernel.Invariant
 import TauCeti.MeasureTheory.Group.TranslationStabilizer
 import TauCeti.Probability.Kernel.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component kernel of a group action
 
-For an action of `M` on a standard Borel space `X` with a finite measure `μ`, conditioning on the
-invariant σ-algebra `TauCeti.aeSMulInvariants M μ` gives the component kernel
-`TauCeti.actionComponentKernel M μ`, the conditional expectation kernel `x ↦ μ_x`. It is the
-candidate for the ergodic decomposition of the action: its integral against `μ` is `μ`, it
-computes the conditional expectation on the invariant σ-algebra, it ties each component to its
-point through `μ_x(A) = 1_A(x)` for invariant `A`, its values are invariant for countable
-measure-preserving actions, it is constant for ergodic `μ`, and it is unique almost everywhere
+For an action of $`M` on a standard Borel space $`X` with a finite measure $`\mu`, conditioning on
+the invariant σ-algebra {name}`TauCeti.aeSMulInvariants` of $`M` and $`\mu` gives the component
+kernel {forward}`TauCeti.actionComponentKernel`, the conditional expectation kernel
+$`x \mapsto \mu_x`. It is
+the candidate for the ergodic decomposition of the action: its integral against $`\mu` is $`\mu`, it
+computes the conditional expectation on the invariant σ-algebra, it ties each component to its point
+through $`\mu_x(A) = 1_A(x)` for invariant $`A`, its values are invariant for countable
+measure-preserving actions, it is constant for ergodic $`\mu`, and it is unique almost everywhere
 among probability-valued families with these conditional expectations.
 
 ## Main definitions
 
-* `TauCeti.actionComponentKernel M μ`: the law of a point conditioned on the invariant
+* {forward}`TauCeti.actionComponentKernel`: the law of a point conditioned on the invariant
   σ-algebra of the action.
 
 ## Main results
 
-* `TauCeti.condExp_aeSMulInvariants_ae_eq_integral_actionComponentKernel`: the integral
-  identity `μ[f | aeSMulInvariants M μ] = ∫ f dμ_x` for integrable `f`.
-* `TauCeti.actionComponentKernel_comp_trim`, `TauCeti.measure_eq_lintegral_actionComponentKernel`,
-  `TauCeti.integral_eq_integral_actionComponentKernel`: averaging the components gives `μ`.
-* `TauCeti.ae_actionComponentKernel_apply_eq_indicator`: `μ_x(A) = 1_A(x)` almost everywhere
-  for every invariant set `A`.
-* `TauCeti.eq_of_ae_ergodicSMul_actionComponentKernel` identifies a probability
+* {forward}`TauCeti.condExp_aeSMulInvariants_ae_eq_integral_actionComponentKernel`: the integral
+  identity $`\mu[f \mid \operatorname{aeSMulInvariants}(M, \mu)] = \int f \, d\mu_x` for integrable
+  $`f`.
+* {forward}`TauCeti.actionComponentKernel_comp_trim`,
+  {forward}`TauCeti.measure_eq_lintegral_actionComponentKernel`,
+  {forward}`TauCeti.integral_eq_integral_actionComponentKernel`: averaging the components gives
+  $`\mu`.
+* {forward}`TauCeti.ae_actionComponentKernel_apply_eq_indicator`: $`\mu_x(A) = 1_A(x)` almost
+  everywhere for every invariant set $`A`.
+* {forward}`TauCeti.eq_of_ae_ergodicSMul_actionComponentKernel` identifies a probability
   from uniqueness for its ergodic components.
-* `TauCeti.ae_forall_map_smul_actionComponentKernel`,
-  `TauCeti.ae_smulInvariantMeasure_actionComponentKernel`: for a countable measurable action
-  preserving `μ`, almost every component is invariant.
-* `TauCeti.ae_smulInvariantMeasure_actionComponentKernel_of_le`: suppose that a separable,
-  first-countable space `S` acts continuously and preserves `μ`. If every almost invariant
-  event for `M` is almost invariant for `S`, almost every `M`-component is `S`-invariant.
-* `TauCeti.ae_eq_actionComponentKernel_of_indicator`: almost everywhere uniqueness.
-* `ErgodicSMul.ae_actionComponentKernel_eq`: for an ergodic probability, almost every component
-  is `μ`.
-* `TauCeti.ae_actionComponentKernel_eq_dirac_of_forall_smul_eq`: for a trivial action, almost
-  every component is the Dirac mass at its point.
+* {forward}`TauCeti.ae_forall_map_smul_actionComponentKernel`,
+  {forward}`TauCeti.ae_smulInvariantMeasure_actionComponentKernel`: for a countable measurable
+  action preserving $`\mu`, almost every component is invariant.
+* {forward}`TauCeti.ae_smulInvariantMeasure_actionComponentKernel_of_le`: suppose that a separable,
+  first-countable space $`S` acts continuously and preserves $`\mu`. If every almost invariant
+  event for $`M` is almost invariant for $`S`, almost every $`M`-component is $`S`-invariant.
+* {forward}`TauCeti.ae_eq_actionComponentKernel_of_indicator`: almost everywhere uniqueness.
+* {forward}`ErgodicSMul.ae_actionComponentKernel_eq`: for an ergodic probability, almost every
+  component is $`\mu`.
+* {forward}`TauCeti.ae_actionComponentKernel_eq_dirac_of_forall_smul_eq`: for a trivial action,
+  almost every component is the Dirac mass at its point.
 
 ## References
 
@@ -68,13 +75,13 @@ variable {M X : Type*} [MeasurableSpace X] [StandardBorelSpace X] [SMul M X]
   {μ : Measure X} [IsFiniteMeasure μ]
 
 variable (M μ) in
-/-- The law of a point conditioned on the invariant σ-algebra `aeSMulInvariants M μ` of an
-action: the component kernel `x ↦ μ_x`. -/
+/-- The law of a point conditioned on the invariant σ-algebra {lean}`aeSMulInvariants M μ` of an
+action: the component kernel $`x \mapsto \mu_x`. -/
 noncomputable abbrev actionComponentKernel :
     @Kernel X X (aeSMulInvariants M μ) ‹MeasurableSpace X› :=
   condExpKernel μ (aeSMulInvariants M μ)
 
-/-- **Integral identity.** For every integrable observable, the conditional expectation on the
+/-- *Integral identity.* For every integrable observable, the conditional expectation on the
 invariant σ-algebra is its integral against the component law almost everywhere. -/
 theorem condExp_aeSMulInvariants_ae_eq_integral_actionComponentKernel {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : X → F}
@@ -99,8 +106,8 @@ theorem integral_eq_integral_actionComponentKernel {F : Type*} [NormedAddCommGro
     ∫ x, f x ∂μ = ∫ x, ∫ y, f y ∂actionComponentKernel M μ x ∂μ :=
   Probability.integral_eq_integral_condExpKernel (aeSMulInvariants_le (M := M) (μ := μ)) hf
 
-/-- **The component is tied to its point.** For every set `A` of the invariant σ-algebra,
-`μ_x(A) = 1_A(x)` for almost every `x`. -/
+/-- *The component is tied to its point.* For every set {lean}`A` of the invariant σ-algebra,
+$`\mu_x(A) = 1_A(x)` for almost every $`x`. -/
 theorem ae_actionComponentKernel_apply_eq_indicator {A : Set X}
     (hA : MeasurableSet[aeSMulInvariants M μ] A) :
     ∀ᵐ x ∂μ, actionComponentKernel M μ x A = A.indicator 1 x :=
@@ -124,7 +131,7 @@ theorem eq_of_ae_ergodicSMul_actionComponentKernel (G : Type*) [SMul G X]
   apply lintegral_eq_const
   exact heq.mono fun x hx ↦ congrArg (· s) hx
 
-/-- **Uniqueness.** The conditional expectations of measurable indicators on the invariant
+/-- *Uniqueness.* The conditional expectations of measurable indicators on the invariant
 σ-algebra determine an almost surely probability-valued family up to almost-everywhere equality
 with the component kernel. -/
 theorem ae_eq_actionComponentKernel_of_indicator {ν : X → Measure X}
@@ -134,7 +141,7 @@ theorem ae_eq_actionComponentKernel_of_indicator {ν : X → Measure X}
     ∀ᵐ x ∂μ, ν x = actionComponentKernel M μ x :=
   Probability.ae_eq_condExpKernel_of_indicator (aeSMulInvariants_le (M := M) (μ := μ)) hν h
 
-/-- **Trivial actions.** If every parameter acts as the identity, every measurable set is
+/-- *Trivial actions.* If every parameter acts as the identity, every measurable set is
 invariant, and almost every component is the Dirac mass at its point. -/
 theorem ae_actionComponentKernel_eq_dirac_of_forall_smul_eq (h : ∀ (c : M) (x : X), c • x = x) :
     ∀ᵐ x ∂μ, actionComponentKernel M μ x = Measure.dirac x := by
@@ -147,8 +154,8 @@ theorem ae_actionComponentKernel_eq_dirac_of_forall_smul_eq (h : ∀ (c : M) (x 
   refine .of_forall fun x ↦ ?_
   by_cases hx : x ∈ s <;> simp [measureReal_def, Measure.dirac_apply' _ hs, hx]
 
-/-- **Ergodic measures are their own components.** For an ergodic invariant probability, almost
-every component law is `μ`. -/
+/-- *Ergodic measures are their own components.* For an ergodic invariant probability, almost
+every component law is {lean}`μ`. -/
 theorem _root_.ErgodicSMul.ae_actionComponentKernel_eq {μ : Measure X} [IsProbabilityMeasure μ]
     (hμ : ErgodicSMul M X μ) : ∀ᵐ x ∂μ, actionComponentKernel M μ x = μ := by
   have := hμ.toSMulInvariantMeasure
@@ -166,8 +173,8 @@ variable {S : Type*} [SMul S X] [SMulInvariantMeasure S X μ]
   [TopologicalSpace S] [FirstCountableTopology S] [TopologicalSpace.SeparableSpace S]
   [TopologicalSpace X] [BorelSpace X] [HasOuterApproxClosed X] [ContinuousSMul S X]
 
-/-- If every almost invariant event for `M` is almost invariant for `S`, almost every
-component for `M` is invariant under all of `S`. -/
+/-- If every almost invariant event for {lean}`M` is almost invariant for {lean}`S`, almost every
+component for {lean}`M` is invariant under all of {lean}`S`. -/
 theorem ae_smulInvariantMeasure_actionComponentKernel_of_le
     (h : aeSMulInvariants M μ ≤ aeSMulInvariants S μ) :
     ∀ᵐ x ∂μ, SMulInvariantMeasure S X (actionComponentKernel M μ x) := by
@@ -189,14 +196,14 @@ end
 
 variable [MeasurableConstSMul M X] [SMulInvariantMeasure M X μ]
 
-/-- **The components are invariant.** For a countable measurable action preserving `μ`, almost
-every component law is preserved by every `m • ·`. -/
+/-- *The components are invariant.* For a countable measurable action preserving {lean}`μ`, almost
+every component law is preserved by every $`m \cdot \cdot`. -/
 theorem ae_forall_map_smul_actionComponentKernel [Countable M] :
     ∀ᵐ x ∂μ, ∀ c : M, (actionComponentKernel M μ x).map (c • ·) = actionComponentKernel M μ x :=
   ae_all_iff.2 fun c ↦ Probability.map_condExpKernel_ae_eq_of_invariant
     (measurePreserving_smul c μ) fun _ hs ↦ (measurableSet_aeSMulInvariants.1 hs).2 c
 
-/-- For a countable measurable action preserving `μ`, almost every component is an invariant
+/-- For a countable measurable action preserving {lean}`μ`, almost every component is an invariant
 measure. -/
 theorem ae_smulInvariantMeasure_actionComponentKernel [Countable M] :
     ∀ᵐ x ∂μ, SMulInvariantMeasure M X (actionComponentKernel M μ x) := by

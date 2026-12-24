@@ -15,64 +15,79 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Order.Filter.Finite
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Zify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Equally spaced cyclic points and periodic functions indexed by `ZMod`
+# Equally spaced cyclic points and periodic functions indexed by {name}`ZMod`
 
-Stepping from `k : ZMod N` to `k + 1` (`N ≠ 0`) either increments the canonical representative
-`ZMod.val` by `1` or wraps around from `N - 1` to `0` (`ZMod.val_add_one_eq_or`). Consequently, for
-equally spaced points `k.val * (L / N)` of step `L / N` in any division semiring, advancing `k` to
-`k + 1` either adds `L / N` or shifts by `L / N - L` (`ZMod.val_add_one_mul_div_eq_or`), and an
-`L`-periodic function evaluated at `s₀ + k.val * (L / N)` advances by `±L / N` when `k` steps to
-`k ± 1` (`Function.Periodic.apply_add_val_add_one_mul_div`,
-`Function.Periodic.apply_add_val_sub_one_mul_div`).
+Stepping from {forward_lean}`(k : ZMod N)` to $`k + 1` ($`N \ne 0`) either increments the canonical
+representative {name}`ZMod.val` by $`1` or wraps around from $`N - 1` to $`0`
+({forward}`ZMod.val_add_one_eq_or`). Consequently, for equally spaced points
+$`\operatorname{val}(k) \cdot (L / N)` of step $`L / N` in any division semiring, advancing $`k` to
+$`k + 1` either adds $`L / N` or shifts by $`L / N - L` ({forward}`ZMod.val_add_one_mul_div_eq_or`),
+and an $`L`-periodic function evaluated at $`s_0 + \operatorname{val}(k) \cdot (L / N)` advances by
+$`\pm L / N` when $`k` steps to $`k \pm 1`
+({forward}`Function.Periodic.apply_add_val_add_one_mul_div`,
+{forward}`Function.Periodic.apply_add_val_sub_one_mul_div`).
 
-Stepping back by a natural number `a` lowers `ZMod.val` by `a` and adds `N` once for each wrap
-around, that is, for each `i < a` with `i ≡ k` (`ZMod.val_sub_natCast`).
+Stepping back by a natural number $`a` lowers {name}`ZMod.val` by $`a` and adds $`N` once for each
+wrap around, that is, for each $`i < a` with $`i \equiv k` ({forward}`ZMod.val_sub_natCast`).
 
-The multiples of a unit `d : ZMod N` exhaust `ZMod N`, so a function on `ZMod N` with a unit period
-is constant (`Function.Periodic.apply_eq_apply_zmod_of_isUnit`); over a prime `p` every nonzero
-period is a unit (`Function.Periodic.apply_eq_apply_zmod`). Hence, when a
-map `g` advances a family `u` indexed by `ZMod p` by one step, a single coincidence `u k = u l` with
-`k ≠ l` makes `u` constant (`Function.Semiconj.apply_eq_apply_of_collision_zmod_add_one`); for any
-`N ≠ 0`, so does a fixed point of `g` among the values
-(`Function.Semiconj.apply_eq_of_isFixedPt_zmod_add_one`).
+The multiples of a unit {forward_lean}`(d : ZMod N)` exhaust {forward_lean}`ZMod N`, so a function
+on {forward_lean}`ZMod N` with a unit period is constant
+({forward}`Function.Periodic.apply_eq_apply_zmod_of_isUnit`); over a prime $`p` every nonzero period
+is a unit ({forward}`Function.Periodic.apply_eq_apply_zmod`). Hence, when a map $`g` advances a
+family $`u` indexed by {forward_lean}`ZMod p` by one step, a single coincidence $`u(k) = u(l)` with
+$`k \ne l` makes $`u` constant
+({forward}`Function.Semiconj.apply_eq_apply_of_collision_zmod_add_one`); for any $`N \ne 0`, so does
+a fixed point of $`g` among the values
+({forward}`Function.Semiconj.apply_eq_of_isFixedPt_zmod_add_one`).
 
-A function on `ZMod N` (`N ≠ 0`) with values in a torsion-free additive group is determined by its
-differences along a unit and its total sum (`ZMod.eq_of_apply_add_sub_eq_of_sum_eq`).
+A function on {forward_lean}`ZMod N` ($`N \ne 0`) with values in a torsion-free additive group is
+determined by its differences along a unit and its total sum
+({forward}`ZMod.eq_of_apply_add_sub_eq_of_sum_eq`).
 
 ## Main results
 
-* `ZMod.val_add_one_eq_or`: `(k + 1).val = k.val + 1 ∨ (k + 1).val + N = k.val + 1` for `N ≠ 0`.
-* `ZMod.one_add_val_sub_one`: `1 + (k - 1).val` is `N` if `k = 0` and `k.val` otherwise.
-* `ZMod.val_sub_natCast`: `(k - a).val = k.val - a + N * #{i < a | i ≡ k}` for `N ≠ 0`.
-* `ZMod.val_add_one_mul_div_eq_or`: advancing `k : ZMod N` to `k + 1` in `k.val * (L / N)` either
-  adds `L / N` or adds `L / N - L`.
-* `Set.Finite.eventually_forall_grid_notMem_of_prime`: in a characteristic-zero division semiring,
-  grids of sufficiently large prime size avoid any finite set missing zero.
-* `Function.Periodic.apply_add_val_add_one_mul_div`,
-  `Function.Periodic.apply_add_val_sub_one_mul_div`: stepping `k : ZMod N` by `±1` inside an
-  `L`-periodic function evaluated at `s₀ + k.val * (L / N)` shifts the argument by `±L / N`.
-* `Function.Periodic.apply_eq_apply_zmod_of_isUnit`: a function on `ZMod N` with a unit period is
-  constant.
-* `Function.Periodic.apply_eq_apply_zmod`: a function on `ZMod p`, `p` prime, with a nonzero
-  period is constant.
-* `ZMod.eq_of_apply_add_sub_eq_of_sum_eq`: two functions on `ZMod N` into a torsion-free additive
-  group with the same differences along a unit and the same sum are equal.
-* `ZMod.injective_comp_sub`: the rotations `fun i ↦ u (i - c)` of a nonconstant function `u` on
-  `ZMod p`, `p` prime, are pairwise distinct.
-* `Function.Semiconj.apply_eq_of_isFixedPt_zmod_add_one`,
-  `Function.Semiconj.apply_eq_apply_of_collision_zmod_add_one`: a family indexed by `ZMod N` that a
-  map advances by one step is constant once, for `N ≠ 0`, one of its values is a fixed point of the
-  map, or, for `N` prime, its values at two distinct indices coincide.
+* {forward}`ZMod.val_add_one_eq_or`:
+  {forward_lean}`((k : ZMod N) + 1).val = k.val + 1 ∨ (k + 1).val + N = k.val + 1` for $`N \ne 0`.
+* {forward}`ZMod.one_add_val_sub_one`: {forward_lean}`1 + ((k : ZMod N) - 1).val` is $`N` if
+  $`k = 0` and {forward_lean}`(k : ZMod N).val` otherwise.
+* {forward}`ZMod.val_sub_natCast`:
+  $`\operatorname{val}(k - a) = \operatorname{val}(k) - a + N \cdot \#\{i < a \mid i \equiv k\}` for
+  $`N \ne 0`.
+* {forward}`ZMod.val_add_one_mul_div_eq_or`: advancing {forward_lean}`(k : ZMod N)` to $`k + 1` in
+  $`\operatorname{val}(k) \cdot (L / N)` either adds $`L / N` or adds $`L / N - L`.
+* {forward}`Set.Finite.eventually_forall_grid_notMem_of_prime`: in a characteristic-zero division
+  semiring, grids of sufficiently large prime size avoid any finite set missing zero.
+* {forward}`Function.Periodic.apply_add_val_add_one_mul_div`,
+  {forward}`Function.Periodic.apply_add_val_sub_one_mul_div`: stepping {forward_lean}`(k : ZMod N)`
+  by $`\pm1` inside an $`L`-periodic function evaluated at
+  $`s_0 + \operatorname{val}(k) \cdot (L / N)` shifts the argument by $`\pm L / N`.
+* {forward}`Function.Periodic.apply_eq_apply_zmod_of_isUnit`: a function on {forward_lean}`ZMod N`
+  with a unit period is constant.
+* {forward}`Function.Periodic.apply_eq_apply_zmod`: a function on {forward_lean}`ZMod p`, $`p`
+  prime, with a nonzero period is constant.
+* {forward}`ZMod.eq_of_apply_add_sub_eq_of_sum_eq`: two functions on {forward_lean}`ZMod N` into a
+  torsion-free additive group with the same differences along a unit and the same sum are equal.
+* {forward}`ZMod.injective_comp_sub`: the rotations $`i \mapsto u(i - c)` of a nonconstant function
+  $`u` on {forward_lean}`ZMod p`, $`p` prime, are pairwise distinct.
+* {forward}`Function.Semiconj.apply_eq_of_isFixedPt_zmod_add_one`,
+  {forward}`Function.Semiconj.apply_eq_apply_of_collision_zmod_add_one`: a family indexed by
+  {forward_lean}`ZMod N` that a map advances by one step is constant once, for $`N \ne 0`, one of
+  its values is a fixed point of the map, or, for $`N` prime, its values at two distinct indices
+  coincide.
 -/
 
 public section
 
 namespace ZMod
 
-/-- Stepping by `1` in `ZMod N` (`N ≠ 0`) either increments the canonical representative
-`ZMod.val` by `1` or wraps around from `N - 1` to `0` so that `(k + 1).val + N = k.val + 1`. -/
+/-- Stepping by $`1` in {lean}`ZMod N` ($`N \ne 0`) either increments the canonical representative
+{name}`ZMod.val` by $`1` or wraps around from $`N - 1` to $`0` so that
+{lean}`(k + 1).val + N = k.val + 1`. -/
 theorem val_add_one_eq_or {N : ℕ} [NeZero N] (k : ZMod N) :
     (k + 1).val = k.val + 1 ∨ (k + 1).val + N = k.val + 1 := by
   have hk : k + 1 = ((k.val + 1 : ℕ) : ZMod N) := by
@@ -83,17 +98,17 @@ theorem val_add_one_eq_or {N : ℕ} [NeZero N] (k : ZMod N) :
     have hN : k.val + 1 = N := by have := k.val_lt; omega
     rw [hk, hN, ZMod.natCast_self, ZMod.val_zero, zero_add]
 
-/-- Stepping back by `1` in `ZMod N` (`N ≠ 0`): one more than the canonical representative of
-`k - 1` is `N` if `k = 0`, and `k.val` otherwise. -/
+/-- Stepping back by $`1` in {lean}`ZMod N` ($`N \ne 0`): one more than the canonical representative
+of $`k - 1` is {lean}`N` if $`k = 0`, and {lean}`k.val` otherwise. -/
 theorem one_add_val_sub_one {N : ℕ} [NeZero N] (k : ZMod N) :
     1 + (k - 1).val = if k = 0 then N else k.val := by
   zify
   simp [ZMod.cast_sub_one]
 
 open Finset in
-/-- Stepping back by a natural number `a` in `ZMod N` (`N ≠ 0`) lowers the canonical representative
-by `a`, and adds `N` once for each wrap around from `0` to `N - 1`: one for each `i < a` with
-`i ≡ k`. -/
+/-- Stepping back by a natural number {lean}`a` in {lean}`ZMod N` ($`N \ne 0`) lowers the canonical
+representative by {lean}`a`, and adds {lean}`N` once for each wrap around from $`0` to $`N - 1`: one
+for each $`i < a` with $`i \equiv k`. -/
 theorem val_sub_natCast {N : ℕ} [NeZero N] (k : ZMod N) (a : ℕ) :
     ((k - (a : ZMod N)).val : ℤ) = k.val - a + N * #{i ∈ range a | ((i : ℕ) : ZMod N) = k} := by
   induction a with
@@ -112,8 +127,9 @@ theorem val_sub_natCast {N : ℕ} [NeZero N] (k : ZMod N) (a : ℕ) :
     · push_cast
       omega
 
-/-- For equally spaced points `k.val * (L / N)` of step `L / N` in a division semiring (such as
-`ℝ`), advancing `k : ZMod N` to `k + 1` either adds `L / N` or adds `L / N - L`. -/
+/-- For equally spaced points {lean}`k.val * (L / N)` of step $`L / N` in a division semiring (such
+as $`\mathbb{R}`), advancing {lean}`k : ZMod N` to $`k + 1` either adds $`L / N` or adds
+$`L / N - L`. -/
 theorem val_add_one_mul_div_eq_or {𝕜 : Type*} [DivisionSemiring 𝕜] {N : ℕ}
     (k : ZMod N) (L : 𝕜) :
     ((k + 1).val : 𝕜) * (L / N) = (k.val : 𝕜) * (L / N) + L / N ∨
@@ -137,8 +153,8 @@ end ZMod
 
 open Filter Set in
 /-- All sufficiently large prime grids avoid any given finite set missing zero.
-A nonzero point of a grid of size `N` cannot occur on a prime grid of size greater
-than `N`, since its reduced denominator as a fraction of the period divides `N`. -/
+A nonzero point of a grid of size $`N` cannot occur on a prime grid of size greater
+than $`N`, since its reduced denominator as a fraction of the period divides $`N`. -/
 theorem Set.Finite.eventually_forall_grid_notMem_of_prime {K : Type*} [DivisionSemiring K]
     [CharZero K] {s : Set K} (hs : s.Finite) (h0 : 0 ∉ s) (T : K) :
     ∀ᶠ p : ℕ in atTop, p.Prime → ∀ k : ZMod p, T * k.val / p ∉ s := by
@@ -167,8 +183,8 @@ theorem Set.Finite.eventually_forall_grid_notMem_of_prime {K : Type*} [DivisionS
 
 namespace Function
 
-/-- Evaluating an `L`-periodic function at equally spaced points `s₀ + k.val * (L / N)` indexed by
-`k : ZMod N` advances the argument by `L / N` when `k` steps to `k + 1`. -/
+/-- Evaluating an {lean}`L`-periodic function at equally spaced points {lean}`s₀ + k.val * (L / N)`
+indexed by {lean}`k : ZMod N` advances the argument by $`L / N` when {lean}`k` steps to $`k + 1`. -/
 theorem Periodic.apply_add_val_add_one_mul_div {α β : Type*} [DivisionSemiring α] {f : α → β}
     {L : α} (hf : Periodic f L) {N : ℕ} (s₀ : α) (k : ZMod N) :
     f (s₀ + ((k + 1).val : α) * (L / N)) = f (s₀ + (k.val : α) * (L / N) + L / N) := by
@@ -176,8 +192,8 @@ theorem Periodic.apply_add_val_add_one_mul_div {α β : Type*} [DivisionSemiring
   · rw [h, add_assoc]
   · rw [← hf (s₀ + ((k + 1).val : α) * (L / N)), add_assoc s₀, h, ← add_assoc]
 
-/-- Evaluating an `L`-periodic function at equally spaced points `s₀ + k.val * (L / N)` indexed by
-`k : ZMod N` shifts the argument by `-L / N` when `k` steps to `k - 1`. -/
+/-- Evaluating an {lean}`L`-periodic function at equally spaced points {lean}`s₀ + k.val * (L / N)`
+indexed by {lean}`k : ZMod N` shifts the argument by $`-L / N` when {lean}`k` steps to $`k - 1`. -/
 theorem Periodic.apply_add_val_sub_one_mul_div {α β : Type*} [DivisionRing α] {f : α → β}
     {L : α} (hf : Periodic f L) {N : ℕ} (s₀ : α) (k : ZMod N) :
     f (s₀ + ((k - 1).val : α) * (L / N)) = f (s₀ + (k.val : α) * (L / N) - L / N) := by
@@ -190,8 +206,8 @@ theorem Periodic.apply_add_val_sub_one_mul_div {α β : Type*} [DivisionRing α]
       rw [sub_add_eq_add_sub, add_assoc s₀, h, ← add_assoc, add_sub_cancel_right]
     rw [← hsub, hf]
 
-/-- A function on `ZMod N` with a period `d` that is a unit is constant: the multiples of `d`
-exhaust `ZMod N`. -/
+/-- A function on {lean}`ZMod N` with a period {lean}`d` that is a unit is constant: the multiples
+of {lean}`d` exhaust {lean}`ZMod N`. -/
 theorem Periodic.apply_eq_apply_zmod_of_isUnit {α : Type*} {N : ℕ} {u : ZMod N → α}
     {d : ZMod N} (hu : Periodic u d) (hd : IsUnit d) (k l : ZMod N) : u k = u l := by
   obtain ⟨d, rfl⟩ := hd
@@ -199,16 +215,16 @@ theorem Periodic.apply_eq_apply_zmod_of_isUnit {α : Type*} {N : ℕ} {u : ZMod 
     rw [ZMod.intCast_zmod_cast, Units.inv_mul_cancel_right, add_sub_cancel]
   rw [← hl, hu.int_mul _ k]
 
-/-- A function on `ZMod p`, `p` prime, with a nonzero period `d` is constant: the multiples of `d`
-exhaust `ZMod p`. -/
+/-- A function on {lean}`ZMod p`, {lean}`p` prime, with a nonzero period {lean}`d` is constant: the
+multiples of {lean}`d` exhaust {lean}`ZMod p`. -/
 theorem Periodic.apply_eq_apply_zmod {α : Type*} {p : ℕ} [Fact p.Prime] {u : ZMod p → α}
     {d : ZMod p} (hu : Periodic u d) (hd : d ≠ 0) (k l : ZMod p) : u k = u l :=
   hu.apply_eq_apply_zmod_of_isUnit hd.isUnit k l
 
 end Function
 
-/-- A function `c` on `ZMod N` (`N ≠ 0`) with values in a torsion-free additive group is determined
-by its differences `c (r + a) - c r` along a unit `a` and its total sum. -/
+/-- A function {lean}`c` on {lean}`ZMod N` ($`N \ne 0`) with values in a torsion-free additive group
+is determined by its differences $`c(r + a) - c(r)` along a unit {lean}`a` and its total sum. -/
 theorem ZMod.eq_of_apply_add_sub_eq_of_sum_eq {M : Type*} [AddCommGroup M] [IsAddTorsionFree M]
     {N : ℕ} [NeZero N] {a : ZMod N} (ha : IsUnit a) {c c' : ZMod N → M}
     (h : ∀ r, c (r + a) - c r = c' (r + a) - c' r) (hsum : ∑ r, c r = ∑ r, c' r) : c = c' := by
@@ -222,8 +238,9 @@ theorem ZMod.eq_of_apply_add_sub_eq_of_sum_eq {M : Type*} [AddCommGroup M] [IsAd
   funext r
   rw [← sub_eq_zero, ← Pi.sub_apply, hconst, hzero]
 
-/-- A nonconstant function on `ZMod p`, `p` prime, has `p` distinct rotations: the shifts
-`c ↦ fun i ↦ u (i - c)` are injective, since two equal shifts would give `u` a nonzero period. -/
+/-- A nonconstant function on {lean}`ZMod p`, {lean}`p` prime, has {lean}`p` distinct rotations: the
+shifts {lean}`fun c ↦ fun i ↦ u (i - c)` are injective, since two equal shifts would give {lean}`u`
+a nonzero period. -/
 theorem ZMod.injective_comp_sub {α : Type*} {p : ℕ} [Fact p.Prime] {u : ZMod p → α}
     {k l : ZMod p} (hkl : u k ≠ u l) : Function.Injective fun c i ↦ u (i - c) := by
   intro c d h
@@ -238,9 +255,9 @@ namespace Semiconj
 
 variable {α : Type*} {g : α → α}
 
-/-- If a map `g` advances a family `u` indexed by `ZMod N`, `N ≠ 0`, by one step,
-`u (k + 1) = g (u k)`, and one of the values `u k` is a fixed point of `g`, then every value `u l`
-equals it. -/
+/-- If a map {lean}`g` advances a family {lean}`u` indexed by {lean}`ZMod N`, $`N \ne 0`, by one
+step, {lean}`u (k + 1) = g (u k)`, and one of the values {lean}`u k` is a fixed point of {lean}`g`,
+then every value {lean}`u l` equals it. -/
 theorem apply_eq_of_isFixedPt_zmod_add_one {N : ℕ} [NeZero N] {u : ZMod N → α}
     (hu : Semiconj u (· + 1) g) {v : α} (hv : IsFixedPt g v) {k : ZMod N} (hk : u k = v)
     (l : ZMod N) : u l = v := by
@@ -249,8 +266,9 @@ theorem apply_eq_of_isFixedPt_zmod_add_one {N : ℕ} [NeZero N] {u : ZMod N → 
     rw [nsmul_one, ZMod.natCast_zmod_val, add_sub_cancel]
   rw [← hl, ← add_right_iterate_apply, (hu.iterate_right _).eq, hk, iterate_fixed hv]
 
-/-- If a map `g` advances a family `u` indexed by `ZMod p`, `p` prime, by one step,
-`u (k + 1) = g (u k)`, then a single coincidence `u k = u l` with `k ≠ l` makes `u` constant. -/
+/-- If a map {lean}`g` advances a family {lean}`u` indexed by {lean}`ZMod p`, {lean}`p` prime, by
+one step, {lean}`u (k + 1) = g (u k)`, then a single coincidence {lean}`u k = u l` with $`k \ne l`
+makes {lean}`u` constant. -/
 theorem apply_eq_apply_of_collision_zmod_add_one {p : ℕ} [Fact p.Prime] {u : ZMod p → α}
     (hu : Semiconj u (· + 1) g) {k l : ZMod p} (hkl : k ≠ l) (h : u k = u l) (a b : ZMod p) :
     u a = u b := by

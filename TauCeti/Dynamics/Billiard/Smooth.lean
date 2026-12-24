@@ -16,66 +16,73 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Analysis.Calculus.JointImplicitFunction
 import TauCeti.Dynamics.Billiard.Continuous
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the billiard map
 
-Let `χ` be an arclength parametrization of the boundary of a strictly convex billiard table
-(`TauCeti.StrictConvexBilliardTable`), with period `L`, and let `B(s, v) = (t, w)` be its
-next-collision map on the strip `ℝ × (-1, 1)` (`TauCeti.StrictConvexBilliardTable.nextCollision`).
-If `χ` is `C^(n+1)`, then `B` is `C^n` on the strip
-(`TauCeti.StrictConvexBilliardTable.contDiffOn_nextCollision`), and so is its inverse: `B` is a
-`C^n` diffeomorphism of the strip onto itself
-(`TauCeti.StrictConvexBilliardTable.nextCollisionPartialDiffeomorph`). One derivative is lost
-because the tangential components are inner products with the derivative `χ'`. That `B` and the
-billiard map `β` on `AddCircle L × (-1, 1)` are homeomorphisms needs no smoothness at all; see
-`TauCeti.Dynamics.Billiard.Homeomorph`.
+Let $`\chi` be an arclength parametrization of the boundary of a strictly convex billiard table
+({name}`TauCeti.StrictConvexBilliardTable`), with period $`L`, and let $`B(s, v) = (t, w)` be its
+next-collision map on the strip $`\mathbb{R} \times (-1, 1)`
+({name}`TauCeti.StrictConvexBilliardTable.nextCollision`). If $`\chi` is $`C^{n+1}`, then $`B` is
+$`C^n` on the strip ({forward}`TauCeti.StrictConvexBilliardTable.contDiffOn_nextCollision`), and so
+is its inverse: $`B` is a $`C^n` diffeomorphism of the strip onto itself
+({forward}`TauCeti.StrictConvexBilliardTable.nextCollisionPartialDiffeomorph`). One derivative is
+lost because the tangential components are inner products with the derivative $`\chi'`. That $`B`
+and the billiard map $`\beta` on $`\operatorname{AddCircle}(L) \times (-1, 1)` are homeomorphisms
+needs no smoothness at all; see {module -checked}`TauCeti.Dynamics.Billiard.Homeomorph`.
 
-For `n ≠ 0` the proof is the implicit function theorem for the generating function
-`S(s, t) = -‖χ(t) - χ(s)‖` (`TauCeti.StrictConvexBilliardTable.generatingFunction`). On the domain
-`s < t < s + L` of chords between distinct boundary points, the derivative
+For $`n \ne 0` the proof is the implicit function theorem for the generating function
+$`S(s, t) = -\|\chi(t) - \chi(s)\|` ({name}`TauCeti.StrictConvexBilliardTable.generatingFunction`).
+On the domain $`s < t < s + L` of chords between distinct boundary points, the derivative
 
-`∂_s S(s, t) = ⟪χ'(s), u⟫`,
+$`\partial_s S(s, t) = \langle \chi'(s), u \rangle`,
 
-where `u` is the unit vector along the chord, is `C^n`
-(`TauCeti.StrictConvexBilliardTable.contDiffAt_inner_deriv_chordDir`), and the next collision
-parameter `t(s, v)` solves `∂_s S(s, t) = v`: the generating function generates the next-collision
-map. The partial derivative `∂_t ∂_s S` is negative by the twist condition
-(`TauCeti.StrictConvexBilliardTable.deriv_deriv_generatingFunction_left_neg`). So the joint
-implicit function theorem (`HasStrictFDerivAt.jointImplicitFunctionOfProdDomain`) applies at every
-point, and its `C^n` solutions agree with `t(s, v)` because chords of the window are determined by
-their tangential components. For `n = 0` it is the continuity of `B`, which needs no smoothness
-(`TauCeti.StrictConvexBilliardTable.continuousAt_nextParam`). The next tangential component
-`w = ⟪u, χ'(t)⟫` is then `C^n` too. These statements are pointwise: at a state `(s, v)` they only
-need `χ` to be `C^(n+1)` at `s` and at `t`
-(`TauCeti.StrictConvexBilliardTable.contDiffAt_nextCollision`).
+where $`u` is the unit vector along the chord, is $`C^n`
+({forward}`TauCeti.StrictConvexBilliardTable.contDiffAt_inner_deriv_chordDir`), and the next
+collision parameter $`t(s, v)` solves $`\partial_s S(s, t) = v`: the generating function generates
+the next-collision map. The partial derivative $`\partial_t \partial_s S` is negative by the twist
+condition ({name}`TauCeti.StrictConvexBilliardTable.deriv_deriv_generatingFunction_left_neg`). So
+the joint implicit function theorem ({name}`HasStrictFDerivAt.jointImplicitFunctionOfProdDomain`)
+applies at every point, and its $`C^n` solutions agree with $`t(s, v)` because chords of the window
+are determined by their tangential components. For $`n = 0` it is the continuity of $`B`, which
+needs no smoothness ({name}`TauCeti.StrictConvexBilliardTable.continuousAt_nextParam`). The next
+tangential component $`w = \langle u, \chi'(t) \rangle` is then $`C^n` too. These statements are
+pointwise: at a state $`(s, v)` they only need $`\chi` to be $`C^{n+1}` at $`s` and at $`t`
+({forward}`TauCeti.StrictConvexBilliardTable.contDiffAt_nextCollision`).
 
-The inverse of `B` is `τ⁻¹ ∘ ι ∘ B ∘ ι`, where `ι(s, v) = (s, -v)` and `τ(s, v) = (s + L, v)`
-(`TauCeti.StrictConvexBilliardTable.nextCollisionEquiv_symm_apply`), so it is `C^n` as well.
+The inverse of $`B` is $`\tau^{-1} \circ \iota \circ B \circ \iota`, where $`\iota(s, v) = (s, -v)`
+and $`\tau(s, v) = (s + L, v)`
+({name}`TauCeti.StrictConvexBilliardTable.nextCollisionEquiv_symm_apply`), so it is $`C^n` as well.
 
 ## Main results
 
-* `TauCeti.StrictConvexBilliardTable.contDiffAt_chordDir`,
-  `TauCeti.StrictConvexBilliardTable.contDiffAt_inner_deriv_chordDir`: smoothness of the chord
-  direction and of `∂_s S`, jointly in both endpoints.
-* `TauCeti.StrictConvexBilliardTable.contDiffAt_nextParam`,
-  `TauCeti.StrictConvexBilliardTable.contDiffAt_nextTangential`,
-  `TauCeti.StrictConvexBilliardTable.contDiffOn_nextCollision`,
-  `TauCeti.StrictConvexBilliardTable.contDiffAt_nextCollision`: the next-collision map is `C^n`
-  at a state `(s, v)` of the strip when `χ` is `C^(n+1)` at `s` and at `t`, hence on the whole
-  strip when `χ` is `C^(n+1)`.
-* `TauCeti.StrictConvexBilliardTable.differentiableAt_nextCollision`: the next-collision map is
-  differentiable at a state `(s, v)` of the strip when `χ` is `C²` at `s` and at `t`.
-* `TauCeti.StrictConvexBilliardTable.hasDerivAt_nextTangential`: the next tangential component
-  `w(s, v)` is differentiable in `v` at a state of the strip when `χ` is `C²` at `s` and at `t`.
-* `TauCeti.StrictConvexBilliardTable.nextCollisionPartialDiffeomorph`: the next-collision map as a
-  `C^n` diffeomorphism of the strip, with inverse `τ⁻¹ ∘ ι ∘ B ∘ ι`.
+* {forward}`TauCeti.StrictConvexBilliardTable.contDiffAt_chordDir`,
+  {forward}`TauCeti.StrictConvexBilliardTable.contDiffAt_inner_deriv_chordDir`: smoothness of the
+  chord direction and of $`\partial_s S`, jointly in both endpoints.
+* {forward}`TauCeti.StrictConvexBilliardTable.contDiffAt_nextParam`,
+  {forward}`TauCeti.StrictConvexBilliardTable.contDiffAt_nextTangential`,
+  {forward}`TauCeti.StrictConvexBilliardTable.contDiffOn_nextCollision`,
+  {forward}`TauCeti.StrictConvexBilliardTable.contDiffAt_nextCollision`: the next-collision map is
+  $`C^n` at a state $`(s, v)` of the strip when $`\chi` is $`C^{n+1}` at $`s` and at $`t`, hence on
+  the whole strip when $`\chi` is $`C^{n+1}`.
+* {forward}`TauCeti.StrictConvexBilliardTable.differentiableAt_nextCollision`: the next-collision
+  map is differentiable at a state $`(s, v)` of the strip when $`\chi` is $`C^2` at $`s` and at
+  $`t`.
+* {forward}`TauCeti.StrictConvexBilliardTable.hasDerivAt_nextTangential`: the next tangential
+  component $`w(s, v)` is differentiable in $`v` at a state of the strip when $`\chi` is $`C^2` at
+  $`s` and at $`t`.
+* {forward}`TauCeti.StrictConvexBilliardTable.nextCollisionPartialDiffeomorph`: the next-collision
+  map as a $`C^n` diffeomorphism of the strip, with inverse
+  $`\tau^{-1} \circ \iota \circ B \circ \iota`.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2 (the billiard map of a convex table).
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 3.
 -/
 
@@ -96,8 +103,8 @@ variable {o : Orientation ℝ E (Fin 2)} (χ : StrictConvexBilliardTable o) {n :
 
 /-! ### Smoothness of the chord data -/
 
-/-- The chord direction `u = (χ(t) - χ(s)) / ‖χ(t) - χ(s)‖` is as smooth as `χ` is at both
-endpoints, jointly in the endpoints, at every chord between distinct boundary points. -/
+/-- The chord direction $`u = (\chi(t) - \chi(s)) / \|\chi(t) - \chi(s)\|` is as smooth as {lean}`χ`
+is at both endpoints, jointly in the endpoints, at every chord between distinct boundary points. -/
 theorem contDiffAt_chordDir {s t : ℝ} (hs : ContDiffAt ℝ n χ s) (ht : ContDiffAt ℝ n χ t)
     (h : χ t ≠ χ s) : ContDiffAt ℝ n (fun p : ℝ × ℝ ↦ χ.chordDir p.1 p.2) (s, t) := by
   have hd : ContDiffAt ℝ n (fun p : ℝ × ℝ ↦ χ p.2 - χ p.1) (s, t) :=
@@ -106,9 +113,9 @@ theorem contDiffAt_chordDir {s t : ℝ} (hs : ContDiffAt ℝ n χ s) (ht : ContD
   simp only [chordDir_def, NormedSpace.normalize]
   exact (((contDiffAt_norm ℝ h0).comp (s, t) hd).inv (norm_ne_zero_iff.2 h0)).smul hd
 
-/-- The derivative `∂_s S(s, t) = ⟪χ'(s), u⟫` of the generating function in its first argument is
-`C^n`, jointly in both endpoints, at every chord between distinct boundary points, when `χ` is
-`C^(n+1)` at `s` and `C^n` at `t`. -/
+/-- The derivative $`\partial_s S(s, t) = \langle \chi'(s), u \rangle` of the generating function in
+its first argument is $`C^n`, jointly in both endpoints, at every chord between distinct boundary
+points, when {lean}`χ` is $`C^{n+1}` at {lean}`s` and $`C^n` at {lean}`t`. -/
 theorem contDiffAt_inner_deriv_chordDir {s t : ℝ} (hs : ContDiffAt ℝ (n + 1) χ s)
     (ht : ContDiffAt ℝ n χ t) (h : χ t ≠ χ s) :
     ContDiffAt ℝ n (fun p : ℝ × ℝ ↦ ⟪deriv χ p.1, χ.chordDir p.1 p.2⟫) (s, t) :=
@@ -117,9 +124,10 @@ theorem contDiffAt_inner_deriv_chordDir {s t : ℝ} (hs : ContDiffAt ℝ (n + 1)
 
 /-! ### Smoothness of the next-collision map -/
 
-/-- The partial derivative in `t` of `∂_s S(s, t) = ⟪χ'(s), u⟫` at a chord between distinct
-boundary points is invertible, when `χ` is `C^(n+1)` at `s` and `C^n` at `t` with `n ≠ 0`: it is
-the mixed partial derivative `∂_t ∂_s S`, which is negative by the twist condition. -/
+/-- The partial derivative in {lean}`t` of $`\partial_s S(s, t) = \langle \chi'(s), u \rangle` at a
+chord between distinct boundary points is invertible, when {lean}`χ` is $`C^{n+1}` at {lean}`s` and
+$`C^n` at {lean}`t` with $`n \ne 0`: it is the mixed partial derivative $`\partial_t \partial_s S`,
+which is negative by the twist condition. -/
 private theorem isInvertible_fderiv_inner_deriv_chordDir_comp_inr (hn : n ≠ 0) {s t : ℝ}
     (hs : ContDiffAt ℝ (n + 1) χ s) (ht : ContDiffAt ℝ n χ t) (hst : χ t ≠ χ s) :
     (fderiv ℝ (fun p : ℝ × ℝ ↦ ⟪deriv χ p.1, χ.chordDir p.1 p.2⟫) (s, t) ∘L
@@ -143,10 +151,11 @@ private theorem isInvertible_fderiv_inner_deriv_chordDir_comp_inr (hn : n ≠ 0)
   rw [ContinuousLinearMap.ext_ring (ContinuousLinearMap.toSpanSingleton_apply_one ℝ c).symm]
   exact ContinuousLinearMap.isInvertible_toSpanSingleton_iff.2 hc
 
-/-- **Smoothness of the next collision parameter.** If `χ` is `C^(n+1)` at `s` and `C^n` at the
-next collision parameter `t(s, v)`, then `t` is `C^n`, jointly in `s` and `v`, at the state
-`(s, v)` of the strip `ℝ × (-1, 1)`. For `n ≠ 0` it is the joint implicit function of
-`(s, t) ↦ ∂_s S(s, t)`, given by the implicit function theorem and the twist condition. -/
+/-- *Smoothness of the next collision parameter.* If {lean}`χ` is $`C^{n+1}` at {lean}`s` and $`C^n`
+at the next collision parameter $`t(s, v)`, then $`t` is $`C^n`, jointly in {lean}`s` and {lean}`v`,
+at the state $`(s, v)` of the strip $`\mathbb{R} \times (-1, 1)`. For $`n \ne 0` it is the joint
+implicit function of $`(s, t) \mapsto \partial_s S(s, t)`, given by the implicit function theorem
+and the twist condition. -/
 theorem contDiffAt_nextParam {s v : ℝ} (hs : ContDiffAt ℝ (n + 1) χ s)
     (ht : ContDiffAt ℝ n χ (χ.nextParam s v)) (hv : v ∈ Ioo (-1) 1) :
     ContDiffAt ℝ n (fun x : ℝ × ℝ ↦ χ.nextParam x.1 x.2) (s, v) := by
@@ -173,9 +182,10 @@ theorem contDiffAt_nextParam {s v : ℝ} (hs : ContDiffAt ℝ (n + 1) χ s)
   rw [hpt] at hψ heq
   exact hψ.congr_of_eventuallyEq heq
 
-/-- **Smoothness of the next tangential component.** If `χ` is `C^(n+1)` at `s` and at the next
-collision parameter `t(s, v)`, then the next tangential component `w(s, v)` is `C^n`, jointly in
-`s` and `v`, at the state `(s, v)` of the strip `ℝ × (-1, 1)`. -/
+/-- *Smoothness of the next tangential component.* If {lean}`χ` is $`C^{n+1}` at {lean}`s` and at
+the next collision parameter $`t(s, v)`, then the next tangential component $`w(s, v)` is $`C^n`,
+jointly in {lean}`s` and {lean}`v`, at the state $`(s, v)` of the strip
+$`\mathbb{R} \times (-1, 1)`. -/
 theorem contDiffAt_nextTangential {s v : ℝ} (hs : ContDiffAt ℝ (n + 1) χ s)
     (ht : ContDiffAt ℝ (n + 1) χ (χ.nextParam s v)) (hv : v ∈ Ioo (-1) 1) :
     ContDiffAt ℝ n (fun x : ℝ × ℝ ↦ χ.nextTangential x.1 x.2) (s, v) := by
@@ -191,9 +201,9 @@ theorem contDiffAt_nextTangential {s v : ℝ} (hs : ContDiffAt ℝ (n + 1) χ s)
   exact hout.inner ℝ (ContDiffAt.comp (g := deriv χ) (s, v) (ht.derivWithin le_rfl)
     (χ.contDiffAt_nextParam hs (ht.of_le le_self_add) hv))
 
-/-- If `χ` is `C²` at `s` and at the next collision parameter `t(s, v)`, then the partial
-derivative in `v` of the next tangential component exists at the state `(s, v)` of the open
-strip. -/
+/-- If {lean}`χ` is $`C^2` at {lean}`s` and at the next collision parameter $`t(s, v)`, then the
+partial derivative in {lean}`v` of the next tangential component exists at the state $`(s, v)` of
+the open strip. -/
 theorem hasDerivAt_nextTangential {s v : ℝ} (hs : ContDiffAt ℝ 2 χ s)
     (ht : ContDiffAt ℝ 2 χ (χ.nextParam s v)) (hv : v ∈ Ioo (-1) 1) :
     HasDerivAt (χ.nextTangential s) (deriv (χ.nextTangential s) v) v := by
@@ -202,9 +212,9 @@ theorem hasDerivAt_nextTangential {s v : ℝ} (hs : ContDiffAt ℝ 2 χ s)
     ((differentiableAt_const s).prodMk differentiableAt_id)
   exact hd.hasDerivAt
 
-/-- **Smoothness of the billiard map at a state.** If `χ` is `C^(n+1)` at `s` and at the next
-collision parameter `t(s, v)`, then the next-collision map `(s, v) ↦ (t, w)` is `C^n` at the state
-`x = (s, v)` of the open strip `ℝ × (-1, 1)`. -/
+/-- *Smoothness of the billiard map at a state.* If {lean}`χ` is $`C^{n+1}` at $`s` and at the next
+collision parameter $`t(s, v)`, then the next-collision map $`(s, v) \mapsto (t, w)` is $`C^n` at
+the state $`x = (s, v)` of the open strip $`\mathbb{R} \times (-1, 1)`. -/
 theorem contDiffAt_nextCollision {x : ℝ × ℝ} (hs : ContDiffAt ℝ (n + 1) χ x.1)
     (ht : ContDiffAt ℝ (n + 1) χ (χ.nextParam x.1 x.2)) (hx : x.2 ∈ Ioo (-1) 1) :
     ContDiffAt ℝ n χ.nextCollision x := by
@@ -212,21 +222,22 @@ theorem contDiffAt_nextCollision {x : ℝ × ℝ} (hs : ContDiffAt ℝ (n + 1) �
     (χ.contDiffAt_nextTangential hs ht hx)).congr_of_eventuallyEq
       (.of_forall χ.nextCollision_apply)
 
-/-- **Smoothness of the billiard map.** If `χ` is `C^(n+1)`, the next-collision map
-`(s, v) ↦ (t, w)` is `C^n` on the strip `ℝ × (-1, 1)`. -/
+/-- *Smoothness of the billiard map.* If {lean}`χ` is $`C^{n+1}`, the next-collision map
+$`(s, v) \mapsto (t, w)` is $`C^n` on the strip $`\mathbb{R} \times (-1, 1)`. -/
 theorem contDiffOn_nextCollision (hχ : ContDiff ℝ (n + 1) χ) :
     ContDiffOn ℝ n χ.nextCollision (univ ×ˢ Ioo (-1) 1) :=
   fun _ hx ↦ (χ.contDiffAt_nextCollision hχ.contDiffAt hχ.contDiffAt hx.2).contDiffWithinAt
 
-/-- If `χ` is `C²` at `s` and at the next collision parameter `t(s, v)`, the next-collision map
-is differentiable at the state `x = (s, v)` of the open strip `ℝ × (-1, 1)`. -/
+/-- If {lean}`χ` is $`C^2` at $`s` and at the next collision parameter $`t(s, v)`, the
+next-collision map is differentiable at the state $`x = (s, v)` of the open strip
+$`\mathbb{R} \times (-1, 1)`. -/
 theorem differentiableAt_nextCollision {x : ℝ × ℝ} (hs : ContDiffAt ℝ 2 χ x.1)
     (ht : ContDiffAt ℝ 2 χ (χ.nextParam x.1 x.2)) (hx : x.2 ∈ Ioo (-1) 1) :
     DifferentiableAt ℝ χ.nextCollision x :=
   (χ.contDiffAt_nextCollision (n := 1) hs ht hx).differentiableAt one_ne_zero
 
-/-- The inverse `(t, w) ↦ (s - L, -v)` of the next-collision map, where `(s, v)` is the next
-collision of `(t, -w)`, is `C^n` on the strip when `χ` is `C^(n+1)`. -/
+/-- The inverse $`(t, w) \mapsto (s - L, -v)` of the next-collision map, where $`(s, v)` is the next
+collision of $`(t, -w)`, is $`C^n` on the strip when {lean}`χ` is $`C^{n+1}`. -/
 private theorem contDiffOn_nextCollision_inv (hχ : ContDiff ℝ (n + 1) χ) :
     ContDiffOn ℝ n (fun x : ℝ × ℝ ↦ (χ.nextParam x.1 (-x.2) - χ.period,
       -χ.nextTangential x.1 (-x.2))) (univ ×ˢ Ioo (-1) 1) := by
@@ -239,10 +250,10 @@ private theorem contDiffOn_nextCollision_inv (hχ : ContDiff ℝ (n + 1) χ) :
 
 /-! ### The next-collision map as a diffeomorphism of the strip -/
 
-/-- **The billiard map is a diffeomorphism of the strip.** If `χ` is `C^(n+1)`, the next-collision
-map `B` is a `C^n` diffeomorphism of the strip `ℝ × (-1, 1)` onto itself. Its inverse
-`τ⁻¹ ∘ ι ∘ B ∘ ι` sends `(t, w)` to `(s - L, -v)`, where `(s, v)` is the next collision of
-`(t, -w)`. -/
+/-- *The billiard map is a diffeomorphism of the strip.* If {lean}`χ` is $`C^{n+1}`, the
+next-collision map $`B` is a $`C^n` diffeomorphism of the strip $`\mathbb{R} \times (-1, 1)` onto
+itself. Its inverse $`\tau^{-1} \circ \iota \circ B \circ \iota` sends $`(t, w)` to $`(s - L, -v)`,
+where $`(s, v)` is the next collision of $`(t, -w)`. -/
 def nextCollisionPartialDiffeomorph (hχ : ContDiff ℝ (n + 1) χ) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) (ℝ × ℝ) n where
   toFun := χ.nextCollision
@@ -262,13 +273,15 @@ def nextCollisionPartialDiffeomorph (hχ : ContDiff ℝ (n + 1) χ) :
   contMDiffOn_toFun := contMDiffOn_iff_contDiffOn.2 (χ.contDiffOn_nextCollision hχ)
   contMDiffOn_invFun := contMDiffOn_iff_contDiffOn.2 (χ.contDiffOn_nextCollision_inv hχ)
 
-/-- The partial diffeomorphism `nextCollisionPartialDiffeomorph` acts as the next-collision map. -/
+/-- The partial diffeomorphism {name}`nextCollisionPartialDiffeomorph` acts as the next-collision
+map. -/
 @[simp]
 theorem coe_nextCollisionPartialDiffeomorph (hχ : ContDiff ℝ (n + 1) χ) :
     ⇑(χ.nextCollisionPartialDiffeomorph hχ) = χ.nextCollision :=
   (rfl)
 
-/-- The inverse of the next-collision map on the strip is `τ⁻¹ ∘ ι ∘ B ∘ ι`. -/
+/-- The inverse of the next-collision map on the strip is
+$`\tau^{-1} \circ \iota \circ B \circ \iota`. -/
 @[simp]
 theorem nextCollisionPartialDiffeomorph_symm_apply (hχ : ContDiff ℝ (n + 1) χ)
     (x : ℝ × ℝ) :
@@ -276,13 +289,13 @@ theorem nextCollisionPartialDiffeomorph_symm_apply (hχ : ContDiff ℝ (n + 1) �
       (χ.nextParam x.1 (-x.2) - χ.period, -χ.nextTangential x.1 (-x.2)) :=
   (rfl)
 
-/-- The source of the next-collision diffeomorphism is the strip `ℝ × (-1, 1)`. -/
+/-- The source of the next-collision diffeomorphism is the strip $`\mathbb{R} \times (-1, 1)`. -/
 @[simp]
 theorem nextCollisionPartialDiffeomorph_source (hχ : ContDiff ℝ (n + 1) χ) :
     (χ.nextCollisionPartialDiffeomorph hχ).source = univ ×ˢ Ioo (-1) 1 :=
   (rfl)
 
-/-- The target of the next-collision diffeomorphism is the strip `ℝ × (-1, 1)`. -/
+/-- The target of the next-collision diffeomorphism is the strip $`\mathbb{R} \times (-1, 1)`. -/
 @[simp]
 theorem nextCollisionPartialDiffeomorph_target (hχ : ContDiff ℝ (n + 1) χ) :
     (χ.nextCollisionPartialDiffeomorph hχ).target = univ ×ˢ Ioo (-1) 1 :=

@@ -10,69 +10,79 @@ public import TauCeti.Dynamics.Ergodic.Factor
 public import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
 public import TauCeti.MeasureTheory.Measure.Subtype
 public import Mathlib.MeasureTheory.Measure.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism of measure-preserving systems mod 0
 
-Two systems `T : X → X` on `(X, μ)` and `S : Y → Y` on `(Y, ν)` are *isomorphic mod 0* when, after
-discarding null sets, they are conjugate by a measure-preserving bijection. Here an
-`IsomorphismModNull T μ S ν` records measurable conull sets `X₀ ⊆ X`, `Y₀ ⊆ Y` invariant under `T`
-and `S`, and measure-preserving maps `X → Y`, `Y → X` that restrict to mutually inverse bijections
-`X₀ ≃ Y₀` and conjugate `T` to `S` on `X₀`. The restricted bijection is a measurable equivalence
-`X₀ ≃ᵐ Y₀` preserving the restricted measures and conjugating the restrictions of `T` and `S`
-(`IsomorphismModNull.toMeasurableEquiv`); recording it through maps on the whole spaces makes the
-composition of isomorphisms a matter of intersecting conull sets.
+Two systems $`T : X \to X` on $`(X, \mu)` and $`S : Y \to Y` on $`(Y, \nu)` are _isomorphic mod 0_
+when, after discarding null sets, they are conjugate by a measure-preserving bijection. Here an
+{forward_lean (ns := TauCeti)}`IsomorphismModNull T μ S ν` records measurable conull sets
+$`X_0 \subseteq X`, $`Y_0 \subseteq Y`
+invariant under $`T` and $`S`, and measure-preserving maps $`X \to Y`, $`Y \to X` that restrict to
+mutually inverse bijections $`X_0 \simeq Y_0` and conjugate $`T` to $`S` on $`X_0`. The restricted
+bijection is a measurable equivalence $`X_0 \simeq_m Y_0` preserving the restricted measures and
+conjugating the restrictions of $`T` and $`S`
+({forward (full := TauCeti.IsomorphismModNull.toMeasurableEquiv)}`IsomorphismModNull.toMeasurableEquiv`);
+recording it through maps on the whole spaces makes the composition of isomorphisms a matter of
+intersecting conull sets.
 
-Conversely, such a measurable equivalence `X₀ ≃ᵐ Y₀` gives an isomorphism mod 0 by extending
-the two maps by constants off the conull sets (`IsomorphismModNull.ofMeasurableEquivRestrict`).
-This needs `X` and `Y` nonempty: when `Y` is empty, `X` is not and both measures vanish, the empty
-sets `X₀ = Y₀ = ∅` are conull and `∅ ≃ᵐ ∅`, but there is no map `X → Y`, so the systems are not
-isomorphic mod 0 in the sense of `IsIsomorphicModNull`.
+Conversely, such a measurable equivalence $`X_0 \simeq_m Y_0` gives an isomorphism mod 0 by
+extending the two maps by constants off the conull sets
+({forward (full := TauCeti.IsomorphismModNull.ofMeasurableEquivRestrict)}`IsomorphismModNull.ofMeasurableEquivRestrict`).
+This needs $`X` and $`Y` nonempty: when $`Y` is empty, $`X` is not and both measures vanish, the
+empty sets $`X_0 = Y_0 = \emptyset` are conull and $`\emptyset \simeq_m \emptyset`, but there is no
+map $`X \to Y`, so the systems are not isomorphic mod 0 in the sense of
+{forward (full := TauCeti.IsIsomorphicModNull)}`IsIsomorphicModNull`.
 
 ## Main definitions
 
-* `TauCeti.IsomorphismModNull T μ S ν`: an isomorphism mod 0 of the two systems.
-* `TauCeti.IsIsomorphicModNull T μ S ν`: there is an isomorphism mod 0.
+* {forward_lean}`TauCeti.IsomorphismModNull T μ S ν`: an isomorphism mod 0 of the two systems.
+* {forward_lean}`TauCeti.IsIsomorphicModNull T μ S ν`: there is an isomorphism mod 0.
 
 ## Main results
 
-* `TauCeti.IsIsomorphicModNull.refl`, `.symm`, `.trans`: isomorphism mod 0 is an equivalence
-  relation.
-* `TauCeti.IsomorphismModNull.ofMeasurableEquiv`: a measure-preserving conjugacy `X ≃ᵐ Y` is an
-  isomorphism mod 0.
-* `TauCeti.IsomorphismModNull.toMeasurableEquiv`: the measurable equivalence `X₀ ≃ᵐ Y₀` of the
-  conull invariant sets, which preserves the restricted measures
-  (`IsomorphismModNull.measurePreserving_toMeasurableEquiv`) and conjugates the restricted systems
-  (`IsomorphismModNull.toMeasurableEquiv_restrict`).
-* `TauCeti.IsomorphismModNull.ofMeasurableEquivRestrict`: conversely, for nonempty `X` and `Y`, a
-  measurable equivalence of conull invariant sets preserving the restricted measures and
+* {forward}`TauCeti.IsIsomorphicModNull.refl`, {forward}`TauCeti.IsIsomorphicModNull.symm`,
+  {forward}`TauCeti.IsIsomorphicModNull.trans`: isomorphism mod 0 is an equivalence relation.
+* {forward}`TauCeti.IsomorphismModNull.ofMeasurableEquiv`: a measure-preserving conjugacy
+  $`X \simeq_m Y` is an isomorphism mod 0.
+* {forward}`TauCeti.IsomorphismModNull.toMeasurableEquiv`: the measurable equivalence
+  $`X_0 \simeq_m Y_0` of the conull invariant sets, which preserves the restricted measures
+  ({forward (full := TauCeti.IsomorphismModNull.measurePreserving_toMeasurableEquiv)}`IsomorphismModNull.measurePreserving_toMeasurableEquiv`)
+  and conjugates the restricted systems
+  ({forward (full := TauCeti.IsomorphismModNull.toMeasurableEquiv_restrict)}`IsomorphismModNull.toMeasurableEquiv_restrict`).
+* {forward}`TauCeti.IsomorphismModNull.ofMeasurableEquivRestrict`: conversely, for nonempty $`X` and
+  $`Y`, a measurable equivalence of conull invariant sets preserving the restricted measures and
   conjugating the restricted systems gives an isomorphism mod 0.
-* `TauCeti.IsomorphismModNull.isFactorMap`, `TauCeti.IsomorphismModNull.isFactorMap_invFun`: the
-  forward and inverse maps of an isomorphism mod 0 are factor maps.
-* `TauCeti.IsIsomorphicModNull.ergodic_iff`: for measurable `T` and `S`, ergodicity is invariant
-  under isomorphism mod 0.
-* `TauCeti.IsomorphismModNull.toMod0MeasureIso`: the maps of an isomorphism mod 0 are a
-  `TauCeti.Mod0MeasureIso`.
-* `TauCeti.exists_isomorphismModNull_of_ae`, `TauCeti.isIsomorphicModNull_iff_exists_ae`: for
-  quasi-measure-preserving `T` and `S`, isomorphism mod 0 is the existence of a
-  `TauCeti.Mod0MeasureIso` (measure-preserving maps inverse almost everywhere) conjugating the
-  systems almost everywhere. The conull sets are built from
-  `MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_mapsTo_of_ae`: an invariant conull
-  `X₁` where `g ∘ f = id` and `f ∘ T = S ∘ f`, an invariant conull `Y₀` where `f ∘ g = id` and
-  `g` lands in `X₁`, and `X₁ ∩ f ⁻¹' Y₀`
-  (`MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_invOn`).
-* `TauCeti.isIsomorphicModNull_restrict_of_ae_mem`: a measure-preserving system is isomorphic mod 0
-  to its restriction to an invariant measurable set of full measure, with the pulled-back measure.
-  The left inverse of the inclusion is the factor map
-  (`TauCeti.isFactorMap_invFun_restrict_of_ae_mem`), and the restriction preserves the pulled-back
-  measure (`TauCeti.measurePreserving_restrict_of_ae_mem`).
-* `TauCeti.not_isIsomorphicModNull_id_not`: on two points of equal mass the identity and the
-  swap are not isomorphic mod 0 (the swap is ergodic, the identity is not), although both preserve
-  the measure.
+* {forward}`TauCeti.IsomorphismModNull.isFactorMap`,
+  {forward}`TauCeti.IsomorphismModNull.isFactorMap_invFun`: the forward and inverse maps of an
+  isomorphism mod 0 are factor maps.
+* {forward}`TauCeti.IsIsomorphicModNull.ergodic_iff`: for measurable $`T` and $`S`, ergodicity is
+  invariant under isomorphism mod 0.
+* {forward}`TauCeti.IsomorphismModNull.toMod0MeasureIso`: the maps of an isomorphism mod 0 are a
+  {name}`TauCeti.Mod0MeasureIso`.
+* {forward}`TauCeti.exists_isomorphismModNull_of_ae`,
+  {forward}`TauCeti.isIsomorphicModNull_iff_exists_ae`: for quasi-measure-preserving $`T` and $`S`,
+  isomorphism mod 0 is the existence of a {name}`TauCeti.Mod0MeasureIso` (measure-preserving maps
+  inverse almost everywhere) conjugating the systems almost everywhere. The conull sets are built
+  from {name}`MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_mapsTo_of_ae`: an invariant
+  conull $`X_1` where $`g \circ f = id` and $`f \circ T = S \circ f`, an invariant conull $`Y_0`
+  where $`f \circ g = id` and $`g` lands in $`X_1`, and {forward_lean}`X₁ ∩ f ⁻¹' Y₀`
+  ({name}`MeasureTheory.QuasiMeasurePreserving.exists_measurableSet_invOn`).
+* {forward}`TauCeti.isIsomorphicModNull_restrict_of_ae_mem`: a measure-preserving system is
+  isomorphic mod 0 to its restriction to an invariant measurable set of full measure, with the
+  pulled-back measure. The left inverse of the inclusion is the factor map
+  ({forward}`TauCeti.isFactorMap_invFun_restrict_of_ae_mem`), and the restriction preserves the
+  pulled-back measure ({forward}`TauCeti.measurePreserving_restrict_of_ae_mem`).
+* {forward}`TauCeti.not_isIsomorphicModNull_id_not`: on two points of equal mass the identity and
+  the swap are not isomorphic mod 0 (the swap is ergodic, the identity is not), although both
+  preserve the measure.
 
 ## References
 
-* P. Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* P. Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Chapter 2.
 -/
 
@@ -85,19 +95,24 @@ open MeasureTheory Function Set
 variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
   {μ : Measure X} {ν : Measure Y} {ρ : Measure Z} {T : X → X} {S : Y → Y} {R : Z → Z}
 
-/-- An isomorphism mod 0 from the system `T` on `(X, μ)` to the system `S` on `(Y, ν)`: measurable
-conull sets `source ⊆ X`, `target ⊆ Y` invariant under `T` and `S`, and measure-preserving maps
-`toFun : X → Y`, `invFun : Y → X` restricting to mutually inverse bijections between `source` and
-`target`, with `toFun ∘ T = S ∘ toFun` on `source`. -/
+/-- An isomorphism mod 0 from the system {lean}`T` on $`(X, \mu)` to the system {lean}`S` on
+$`(Y, \nu)`: measurable conull sets $`\operatorname{source} \subseteq X`,
+$`\operatorname{target} \subseteq Y` invariant under {lean}`T` and {lean}`S`, and measure-preserving
+maps $`\operatorname{toFun} : X \to Y`, $`\operatorname{invFun} : Y \to X` restricting to mutually
+inverse bijections between {forward (full := TauCeti.IsomorphismModNull.source)}`source` and
+{forward (full := TauCeti.IsomorphismModNull.target)}`target`, with
+$`\operatorname{toFun} \circ T = S \circ \operatorname{toFun}` on
+{forward (full := TauCeti.IsomorphismModNull.source)}`source`. -/
 @[ext]
 structure IsomorphismModNull (T : X → X) (μ : Measure X) (S : Y → Y) (ν : Measure Y) where
   /-- The forward map. -/
   toFun : X → Y
   /-- The inverse map. -/
   invFun : Y → X
-  /-- The conull invariant set of `X` on which `toFun` is a bijection. -/
+  /-- The conull invariant set of {lean}`X` on which
+  {name (full := TauCeti.IsomorphismModNull.toFun)}`toFun` is a bijection. -/
   source : Set X
-  /-- The conull invariant set of `Y` on which `invFun` is a bijection. -/
+  /-- The conull invariant set of {lean}`Y` on which {name}`invFun` is a bijection. -/
   target : Set Y
   /-- The source is measurable. -/
   measurableSet_source : MeasurableSet source
@@ -107,9 +122,9 @@ structure IsomorphismModNull (T : X → X) (μ : Measure X) (S : Y → Y) (ν : 
   measure_compl_source : μ sourceᶜ = 0
   /-- The target is conull. -/
   measure_compl_target : ν targetᶜ = 0
-  /-- The source is invariant under `T`. -/
+  /-- The source is invariant under {lean}`T`. -/
   mapsTo_source : MapsTo T source source
-  /-- The target is invariant under `S`. -/
+  /-- The target is invariant under {lean}`S`. -/
   mapsTo_target : MapsTo S target target
   /-- The forward map sends the source to the target. -/
   mapsTo_toFun : MapsTo toFun source target
@@ -123,11 +138,11 @@ structure IsomorphismModNull (T : X → X) (μ : Measure X) (S : Y → Y) (ν : 
   measurePreserving_toFun : MeasurePreserving toFun μ ν
   /-- The inverse map is measure-preserving. -/
   measurePreserving_invFun : MeasurePreserving invFun ν μ
-  /-- The forward map conjugates `T` to `S` on the source. -/
+  /-- The forward map conjugates {lean}`T` to {lean}`S` on the source. -/
   toFun_comp : ∀ x ∈ source, toFun (T x) = S (toFun x)
 
-/-- The systems `T` on `(X, μ)` and `S` on `(Y, ν)` are isomorphic mod 0: there is an
-`IsomorphismModNull T μ S ν`. -/
+/-- The systems {lean}`T` on $`(X, \mu)` and {lean}`S` on $`(Y, \nu)` are isomorphic mod 0: there is
+an {lean}`IsomorphismModNull T μ S ν`. -/
 def IsIsomorphicModNull (T : X → X) (μ : Measure X) (S : Y → Y) (ν : Measure Y) : Prop :=
   Nonempty (IsomorphismModNull T μ S ν)
 
@@ -137,7 +152,7 @@ namespace IsomorphismModNull
 theorem isIsomorphicModNull (e : IsomorphismModNull T μ S ν) : IsIsomorphicModNull T μ S ν :=
   ⟨e⟩
 
-/-- The inverse map conjugates `S` to `T` on the target. -/
+/-- The inverse map conjugates {lean}`S` to {lean}`T` on the target. -/
 theorem invFun_comp (e : IsomorphismModNull T μ S ν) {y : Y} (hy : y ∈ e.target) :
     e.invFun (S y) = T (e.invFun y) := by
   have hx := e.mapsTo_invFun hy
@@ -190,9 +205,9 @@ protected def symm (e : IsomorphismModNull T μ S ν) : IsomorphismModNull S ν 
 theorem symm_symm (e : IsomorphismModNull T μ S ν) : e.symm.symm = e :=
   rfl
 
-/-- The composition of two isomorphisms mod 0. The new conull sets are the points of `source` whose
-image lies in the second source, and the points of the second target whose inverse image lies in
-`target`. -/
+/-- The composition of two isomorphisms mod 0. The new conull sets are the points of {name}`source`
+whose image lies in the second source, and the points of the second target whose inverse image lies
+in {name}`target`. -/
 @[expose, simps]
 protected def trans (e : IsomorphismModNull T μ S ν) (f : IsomorphismModNull S ν R ρ) :
     IsomorphismModNull T μ R ρ where
@@ -235,8 +250,8 @@ protected def trans (e : IsomorphismModNull T μ S ν) (f : IsomorphismModNull S
   toFun_comp x hx := by
     rw [comp_apply, comp_apply, e.toFun_comp _ hx.1, f.toFun_comp _ hx.2]
 
-/-- A measure-preserving measurable equivalence conjugating `T` to `S` is an isomorphism mod 0,
-with full source and target. -/
+/-- A measure-preserving measurable equivalence conjugating {lean}`T` to {lean}`S` is an isomorphism
+mod 0, with full source and target. -/
 @[expose, simps]
 def ofMeasurableEquiv (e : X ≃ᵐ Y) (he : MeasurePreserving e μ ν) (h : Semiconj e T S) :
     IsomorphismModNull T μ S ν where
@@ -327,10 +342,10 @@ variable [Nonempty X] [Nonempty Y] {X₀ : Set X} {Y₀ : Set Y}
   (he : MeasurePreserving e (μ.comap (↑)) (ν.comap (↑)))
   (h : Semiconj e (hT.restrict T X₀ X₀) (hS.restrict S Y₀ Y₀))
 
-/-- An isomorphism mod 0 from a measurable equivalence `e : X₀ ≃ᵐ Y₀` of measurable conull
+/-- An isomorphism mod 0 from a measurable equivalence {lean}`e : X₀ ≃ᵐ Y₀` of measurable conull
 invariant sets that preserves the restricted measures and conjugates the restricted systems. The
-maps of the whole spaces extend `e` and `e.symm` by constants. This is the converse of
-`toMeasurableEquiv`; it needs `X` and `Y` nonempty, see the module docstring. -/
+maps of the whole spaces extend {lean}`e` and {lean}`e.symm` by constants. This is the converse of
+{name}`toMeasurableEquiv`; it needs {lean}`X` and {lean}`Y` nonempty, see the module docstring. -/
 noncomputable def ofMeasurableEquivRestrict : IsomorphismModNull T μ S ν where
   toFun := extend (↑) (fun x ↦ (e x : Y)) fun _ ↦ Classical.arbitrary Y
   invFun := extend (↑) (fun y ↦ (e.symm y : X)) fun _ ↦ Classical.arbitrary X
@@ -360,24 +375,26 @@ noncomputable def ofMeasurableEquivRestrict : IsomorphismModNull T μ S ν where
     rw [extend_val_apply (hT hx), extend_val_apply hx]
     exact congrArg Subtype.val (h ⟨x, hx⟩)
 
-/-- The source of `ofMeasurableEquivRestrict` is `X₀`. -/
+/-- The source of {name}`ofMeasurableEquivRestrict` is {lean}`X₀`. -/
 @[simp]
 theorem ofMeasurableEquivRestrict_source :
     (ofMeasurableEquivRestrict hX₀ hY₀ hμ hν hT hS e he h).source = X₀ :=
   (rfl)
 
-/-- The target of `ofMeasurableEquivRestrict` is `Y₀`. -/
+/-- The target of {name}`ofMeasurableEquivRestrict` is {lean}`Y₀`. -/
 @[simp]
 theorem ofMeasurableEquivRestrict_target :
     (ofMeasurableEquivRestrict hX₀ hY₀ hμ hν hT hS e he h).target = Y₀ :=
   (rfl)
 
-/-- On the conull set `X₀`, the forward map of `ofMeasurableEquivRestrict` is `e`. -/
+/-- On the conull set {lean}`X₀`, the forward map of {name}`ofMeasurableEquivRestrict` is {lean}`e`.
+-/
 theorem ofMeasurableEquivRestrict_toFun_of_mem {x : X} (hx : x ∈ X₀) :
     (ofMeasurableEquivRestrict hX₀ hY₀ hμ hν hT hS e he h).toFun x = e ⟨x, hx⟩ :=
   extend_val_apply (g := fun x ↦ (e x : Y)) (j := fun _ ↦ Classical.arbitrary Y) hx
 
-/-- On the conull set `Y₀`, the inverse map of `ofMeasurableEquivRestrict` is `e.symm`. -/
+/-- On the conull set {lean}`Y₀`, the inverse map of {name}`ofMeasurableEquivRestrict` is
+{lean}`e.symm`. -/
 theorem ofMeasurableEquivRestrict_invFun_of_mem {y : Y} (hy : y ∈ Y₀) :
     (ofMeasurableEquivRestrict hX₀ hY₀ hμ hν hT hS e he h).invFun y = e.symm ⟨y, hy⟩ :=
   extend_val_apply (g := fun y ↦ (e.symm y : X)) (j := fun _ ↦ Classical.arbitrary X) hy
@@ -420,9 +437,9 @@ theorem toMod0MeasureIso_invFun (e : IsomorphismModNull T μ S ν) :
 
 end IsomorphismModNull
 
-/-- **Conull realization of an almost-everywhere isomorphism.** For quasi-measure-preserving
-systems `T` and `S`, the maps of a measure-preserving isomorphism `e` modulo null sets with
-`e.toFun ∘ T = S ∘ e.toFun` almost everywhere are the maps of an isomorphism mod 0 of the
+/-- *Conull realization of an almost-everywhere isomorphism.* For quasi-measure-preserving systems
+{lean}`T` and {lean}`S`, the maps of a measure-preserving isomorphism {lean}`e` modulo null sets
+with {lean}`e.toFun ∘ T = S ∘ e.toFun` almost everywhere are the maps of an isomorphism mod 0 of the
 systems. -/
 theorem exists_isomorphismModNull_of_ae (hT : QuasiMeasurePreserving T μ μ)
     (hS : QuasiMeasurePreserving S ν ν) (e : Mod0MeasureIso X Y μ ν)

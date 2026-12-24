@@ -10,29 +10,33 @@ public import Mathlib.GroupTheory.GroupAction.IterateAct
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topologically mixing maps
 
-A map `T : X → X` of a topological space is *topologically mixing* if for all nonempty open sets
-`U` and `V`, the set `T^[n] '' U ∩ V` is nonempty for all large `n`. Topological transitivity of a
-map is Mathlib's `MulAction.IsTopologicallyTransitive` for the `ℕ`-action `IterateMulAct T` of its
-iterates.
+A map $`T : X \to X` of a topological space is _topologically mixing_ if for all nonempty open sets
+$`U` and $`V`, the set {forward_lean}`T^[n] '' U ∩ V` is nonempty for all large $`n`. Topological
+transitivity of a map is Mathlib's {name}`MulAction.IsTopologicallyTransitive` for the
+$`\mathbb{N}`-action {forward_lean}`IterateMulAct T` of its iterates.
 
 ## Main definitions
 
-* `TauCeti.IsTopologicallyMixing T` — `T` is topologically mixing.
+* `TauCeti.IsTopologicallyMixing T` — $`T` is topologically mixing.
 
 ## Main results
 
-* `TauCeti.IsTopologicallyMixing.isTopologicallyTransitive` — a topologically mixing map is
+* {forward}`TauCeti.IsTopologicallyMixing.isTopologicallyTransitive` — a topologically mixing map is
   topologically transitive.
-* `TauCeti.not_isTopologicallyTransitive_id` and `TauCeti.not_isTopologicallyMixing_id` — the
-  identity of a Hausdorff space with two points is neither topologically transitive nor
-  topologically mixing.
-* `TauCeti.isTopologicallyTransitive_not` and `TauCeti.not_isTopologicallyMixing_not` — the swap
-  `Bool.not` of the discrete two-point space is topologically transitive but not topologically
-  mixing: `T^[n] '' {false} ∩ {false}` is empty for every odd `n`.
+* {forward}`TauCeti.not_isTopologicallyTransitive_id` and
+  {forward}`TauCeti.not_isTopologicallyMixing_id` — the identity of a Hausdorff space with two
+  points is neither topologically transitive nor topologically mixing.
+* {forward}`TauCeti.isTopologicallyTransitive_not` and
+  {forward}`TauCeti.not_isTopologicallyMixing_not` — the swap {name}`Bool.not` of the discrete
+  two-point space is topologically transitive but not topologically mixing:
+  {forward_lean}`T^[n] '' {false} ∩ {false}` is empty for every odd $`n`.
 -/
 
 public section
@@ -43,14 +47,14 @@ open Filter Set MulAction
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- A map `T : X → X` is *topologically mixing* if for all nonempty open sets `U` and `V`,
-`T^[n] '' U ∩ V` is nonempty for all large `n`. -/
+/-- A map $`T : X \to X` is _topologically mixing_ if for all nonempty open sets $`U` and $`V`,
+{forward_lean}`T^[n] '' U ∩ V` is nonempty for all large $`n`. -/
 def IsTopologicallyMixing (T : X → X) : Prop :=
   ∀ ⦃U V : Set X⦄, IsOpen U → U.Nonempty → IsOpen V → V.Nonempty →
     ∀ᶠ n in atTop, (T^[n] '' U ∩ V).Nonempty
 
-/-- The characterization of topological mixing: for all nonempty open sets `U` and `V`,
-`T^[n] '' U ∩ V` is nonempty for all large `n`. -/
+/-- The characterization of topological mixing: for all nonempty open sets $`U` and $`V`,
+{forward_lean}`T^[n] '' U ∩ V` is nonempty for all large $`n`. -/
 theorem isTopologicallyMixing_iff {T : X → X} :
     IsTopologicallyMixing T ↔ ∀ ⦃U V : Set X⦄, IsOpen U → U.Nonempty → IsOpen V → V.Nonempty →
       ∀ᶠ n in atTop, (T^[n] '' U ∩ V).Nonempty :=
@@ -99,8 +103,8 @@ theorem isTopologicallyTransitive_not :
     rw [IterateMulAct.mk_smul, Function.iterate_one]
     cases u <;> cases v <;> simp_all
 
-/-- The swap of two points is not topologically mixing: `T^[n] '' {false} ∩ {false}` is empty for
-every odd `n`. -/
+/-- The swap of two points is not topologically mixing: {forward_lean}`T^[n] '' {false} ∩ {false}`
+is empty for every odd $`n`. -/
 theorem not_isTopologicallyMixing_not : ¬ IsTopologicallyMixing Bool.not := by
   intro h
   obtain ⟨n, hn⟩ := (h (isOpen_discrete {false}) (singleton_nonempty _)

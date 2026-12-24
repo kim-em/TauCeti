@@ -12,36 +12,40 @@ import TauCeti.Dynamics.Flow.Diffeomorph
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.Semiconj
 import TauCeti.Geometry.Manifold.Riemannian.DerivativeBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of hyperbolic sets of flows
 
-A `C¹` diffeomorphism `h : M → N` conjugating a `C¹` flow `g` on `M` to a flow `ψ` on `N`
-(`h ∘ g^t = ψ^t ∘ h` for every `t`) carries hyperbolic splittings and compact hyperbolic sets of
-`g` to those of `ψ`. The generator of `ψ` at `h x` is `Dh_x X(x)`
-(`Flow.mfderiv_generator_of_semiconj`), so `Dh_x` carries the decomposition
-`T_xM = E^s_x ⊕ ℝX(x) ⊕ E^u_x` to a decomposition of `T_(h x)N` of the same shape, and the
-hyperbolicity estimates transfer with the constant scaled by bounds for `‖Dh‖` on `Λ` and
-`‖D(h⁻¹)‖` on `h '' Λ`, which exist by compactness.
+A $`C^1` diffeomorphism $`h : M \to N` conjugating a $`C^1` flow $`g` on $`M` to a flow $`\psi` on
+$`N` ($`h \circ g^t = \psi^t \circ h` for every $`t`) carries hyperbolic splittings and compact
+hyperbolic sets of $`g` to those of $`\psi`. The generator of $`\psi` at $`h(x)` is $`Dh_x X(x)`
+({name}`Flow.mfderiv_generator_of_semiconj`), so $`Dh_x` carries the decomposition
+$`T_xM = E^s_x \oplus \mathbb{R}X(x) \oplus E^u_x` to a decomposition of $`T_{h x}N` of the same
+shape, and the hyperbolicity estimates transfer with the constant scaled by bounds for $`\|Dh\|` on
+$`\Lambda` and $`\|D(h^{-1})\|` on $`h '' \Lambda`, which exist by compactness.
 
 ## Main definitions
 
-* `TauCeti.FlowHyperbolicSplitting.map`: the image of a hyperbolic splitting of `g` over `Λ` under
-  a conjugacy `h` from `g` to `ψ`, a hyperbolic splitting of `ψ` over `h '' Λ`. Its stable and
-  unstable subspaces at `h x` are the images under `Dh_x`
-  (`TauCeti.FlowHyperbolicSplitting.stable_map`, `TauCeti.FlowHyperbolicSplitting.unstable_map`,
-  and at any point `y = h x` `TauCeti.FlowHyperbolicSplitting.stable_map_of_eq`,
-  `TauCeti.FlowHyperbolicSplitting.unstable_map_of_eq`),
-  its rate is unchanged, and its constant is scaled by bounds for `‖Dh‖` and `‖D(h⁻¹)‖`.
+* {forward}`TauCeti.FlowHyperbolicSplitting.map`: the image of a hyperbolic splitting of $`g` over
+  $`\Lambda` under a conjugacy $`h` from $`g` to $`\psi`, a hyperbolic splitting of $`\psi` over
+  $`h '' \Lambda`. Its stable and unstable subspaces at $`h(x)` are the images under $`Dh_x`
+  ({forward}`TauCeti.FlowHyperbolicSplitting.stable_map`,
+  {forward}`TauCeti.FlowHyperbolicSplitting.unstable_map`, and at any point $`y = h(x)`
+  {forward}`TauCeti.FlowHyperbolicSplitting.stable_map_of_eq`,
+  {forward}`TauCeti.FlowHyperbolicSplitting.unstable_map_of_eq`), its rate is unchanged, and its
+  constant is scaled by bounds for $`\|Dh\|` and $`\|D(h^{-1})\|`.
 
 ## Main results
 
-* `TauCeti.IsFlowHyperbolicSet.image_of_semiconj`: the image of a hyperbolic set of a flow under
-  a `C¹` conjugacy is a hyperbolic set of the conjugate flow.
-* `TauCeti.IsFlowHyperbolicSet.image_conjFlow`: in particular for the conjugate flow
-  `Homeomorph.conjFlow` along `h`.
-* `TauCeti.IsAnosovFlow.of_semiconj`, `TauCeti.IsAnosovFlow.conjFlow`: a flow `C¹` conjugate to
-  an Anosov flow is Anosov.
+* {forward}`TauCeti.IsFlowHyperbolicSet.image_of_semiconj`: the image of a hyperbolic set of a flow
+  under a $`C^1` conjugacy is a hyperbolic set of the conjugate flow.
+* {forward}`TauCeti.IsFlowHyperbolicSet.image_conjFlow`: in particular for the conjugate flow
+  {name}`Homeomorph.conjFlow` along $`h`.
+* {forward}`TauCeti.IsAnosovFlow.of_semiconj`, {forward}`TauCeti.IsAnosovFlow.conjFlow`: a flow
+  $`C^1` conjugate to an Anosov flow is Anosov.
 -/
 
 public section
@@ -59,7 +63,8 @@ variable {E F H G M N : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   [TopologicalSpace N] [ChartedSpace G N]
 
-/-- `Dh_x` carries the generator line of `g` at `x` to the generator line of `ψ` at `h x`. -/
+/-- $`Dh_x` carries the generator line of {lean}`g` at {lean}`x` to the generator line of {lean}`ψ`
+at {lean}`h x`. -/
 private theorem span_generator_of_semiconj {g : Flow ℝ M} {ψ : Flow ℝ N} (h : M ≃ₘ^1⟮I, J⟯ N)
     (hc : ∀ t, Semiconj h (g t) (ψ t)) (hg : MDifferentiable (𝓘(ℝ).prod I) I (uncurry g.toFun))
     (x : M) :
@@ -76,10 +81,11 @@ variable [IsManifold I 1 M] [IsManifold J 1 N]
   [IsContinuousRiemannianBundle F (TangentSpace J : N → Type _)]
   {g : Flow ℝ M} {ψ : Flow ℝ N} {Λ : Set M} {A B : ℝ}
 
-/-- The image of a hyperbolic splitting of a flow `g` over an invariant set `Λ` under a `C¹`
-diffeomorphism `h` conjugating `g` to a flow `ψ`, a hyperbolic splitting of `ψ` over `h '' Λ`.
-Its subspaces at `h x` are the images under `Dh_x`, the rate is unchanged, and the constant `C`
-becomes `A * C * B` for bounds `A` and `B` on `‖Dh‖` over `Λ` and on `‖D(h⁻¹)‖` over `h '' Λ`. -/
+/-- The image of a hyperbolic splitting of a flow {lean}`g` over an invariant set {lean}`Λ` under a
+$`C^1` diffeomorphism {lean}`h` conjugating {lean}`g` to a flow {lean}`ψ`, a hyperbolic splitting of
+{lean}`ψ` over $`h '' \Lambda`. Its subspaces at $`h(x)` are the images under $`Dh_x`, the rate is
+unchanged, and the constant {name}`C` becomes $`A \cdot C \cdot B` for bounds {lean}`A` and
+{lean}`B` on $`\|Dh\|` over {lean}`Λ` and on $`\|D(h^{-1})\|` over $`h '' \Lambda`. -/
 def map (S : FlowHyperbolicSplitting I g Λ) (h : M ≃ₘ^1⟮I, J⟯ N)
     (hc : ∀ t, Semiconj h (g t) (ψ t)) (hg : MDifferentiable (𝓘(ℝ).prod I) I (uncurry g.toFun))
     (hinv : IsInvariant g Λ) (hA : 0 < A) (hB : 0 < B)
@@ -153,31 +159,31 @@ theorem C_map : (S.map h hc hg hinv hA hB hAB hBA).C = A * S.C * B := by
 theorem rate_map : (S.map h hc hg hinv hA hB hAB hBA).rate = S.rate := by
   unfold map; rfl
 
-/-- The stable subspace of `S.map h hc hg hinv hA hB hAB hBA` at `h x` is the image of the stable
-subspace of `S` at `x` under `Dh_x`. -/
+/-- The stable subspace of {lean}`S.map h hc hg hinv hA hB hAB hBA` at {lean}`h x` is the image of
+the stable subspace of {lean}`S` at {lean}`x` under $`Dh_x`. -/
 @[simp]
 theorem stable_map (x : M) :
     (S.map h hc hg hinv hA hB hAB hBA).stable (h x) =
       (S.stable x).map (mfderiv I J h x).toLinearMap := by
   unfold map; exact h.pushTangentSubspace_apply_image S.stable x
 
-/-- The unstable subspace of `S.map h hc hg hinv hA hB hAB hBA` at `h x` is the image of the
-unstable subspace of `S` at `x` under `Dh_x`. -/
+/-- The unstable subspace of {lean}`S.map h hc hg hinv hA hB hAB hBA` at {lean}`h x` is the image of
+the unstable subspace of {lean}`S` at {lean}`x` under $`Dh_x`. -/
 @[simp]
 theorem unstable_map (x : M) :
     (S.map h hc hg hinv hA hB hAB hBA).unstable (h x) =
       (S.unstable x).map (mfderiv I J h x).toLinearMap := by
   unfold map; exact h.pushTangentSubspace_apply_image S.unstable x
 
-/-- The stable subspace of `S.map h hc hg hinv hA hB hAB hBA` at any point `y = h x` is the image of
-the stable subspace of `S` at `x` under `Dh_x`. -/
+/-- The stable subspace of {lean}`S.map h hc hg hinv hA hB hAB hBA` at any point {lean}`y = h x` is
+the image of the stable subspace of {lean}`S` at {lean}`x` under $`Dh_x`. -/
 theorem stable_map_of_eq {x : M} {y : N} (hxy : h x = y) :
     (S.map h hc hg hinv hA hB hAB hBA).stable y =
       (S.stable x).map (mfderiv I J h x).toLinearMap := by
   unfold map; exact h.pushTangentSubspace_apply_of_eq S.stable hxy
 
-/-- The unstable subspace of `S.map h hc hg hinv hA hB hAB hBA` at any point `y = h x` is the image
-of the unstable subspace of `S` at `x` under `Dh_x`. -/
+/-- The unstable subspace of {lean}`S.map h hc hg hinv hA hB hAB hBA` at any point {lean}`y = h x`
+is the image of the unstable subspace of {lean}`S` at {lean}`x` under $`Dh_x`. -/
 theorem unstable_map_of_eq {x : M} {y : N} (hxy : h x = y) :
     (S.map h hc hg hinv hA hB hAB hBA).unstable y =
       (S.unstable x).map (mfderiv I J h x).toLinearMap := by
@@ -194,11 +200,11 @@ variable [IsManifold I 1 M] [IsManifold J 1 N]
   [IsContinuousRiemannianBundle F (TangentSpace J : N → Type _)]
   {g : Flow ℝ M} {ψ : Flow ℝ N} {Λ : Set M}
 
-/-- **Hyperbolicity is invariant under `C¹` conjugacy of flows.** If a `C¹` diffeomorphism `h`
-conjugates a flow `g` to a flow `ψ`, then the image under `h` of a hyperbolic set of `g` is a
-hyperbolic set of `ψ`, for any continuous Riemannian metric on the target. See
-`TauCeti.FlowHyperbolicSplitting.map` for the image of a splitting, with its subspaces and
-constants. -/
+/-- *Hyperbolicity is invariant under $`C^1` conjugacy of flows.* If a $`C^1` diffeomorphism
+{lean}`h` conjugates a flow {lean}`g` to a flow {lean}`ψ`, then the image under {lean}`h` of a
+hyperbolic set of {lean}`g` is a hyperbolic set of {lean}`ψ`, for any continuous Riemannian metric
+on the target. See {name}`TauCeti.FlowHyperbolicSplitting.map` for the image of a splitting, with
+its subspaces and constants. -/
 theorem IsFlowHyperbolicSet.image_of_semiconj (hΛ : IsFlowHyperbolicSet I g Λ)
     (h : M ≃ₘ^1⟮I, J⟯ N) (hc : ∀ t, Semiconj h (g t) (ψ t)) :
     IsFlowHyperbolicSet J ψ (h '' Λ) := by
@@ -219,14 +225,14 @@ theorem IsFlowHyperbolicSet.image_of_semiconj (hΛ : IsFlowHyperbolicSet I g Λ)
     exact (map_ne_zero_iff _ (h.mfderivToContinuousLinearEquiv one_ne_zero x).injective).2
       (hΛ.generator_ne_zero hx)
 
-/-- The image under a `C¹` diffeomorphism `h` of a hyperbolic set of a flow `g` is a hyperbolic
-set of the conjugate flow `Homeomorph.conjFlow` along `h`. -/
+/-- The image under a $`C^1` diffeomorphism {lean}`h` of a hyperbolic set of a flow {lean}`g` is a
+hyperbolic set of the conjugate flow {name}`Homeomorph.conjFlow` along {lean}`h`. -/
 theorem IsFlowHyperbolicSet.image_conjFlow (hΛ : IsFlowHyperbolicSet I g Λ)
     (h : M ≃ₘ^1⟮I, J⟯ N) :
     IsFlowHyperbolicSet J (h.toHomeomorph.conjFlow g) (h '' Λ) :=
   hΛ.image_of_semiconj h (h.toHomeomorph.isSemiconjugacy_conjFlow g).semiconj
 
-/-- **Being Anosov is invariant under `C¹` conjugacy of flows.** -/
+/-- *Being Anosov is invariant under $`C^1` conjugacy of flows.* -/
 theorem IsAnosovFlow.of_semiconj (hg : IsAnosovFlow I g) (h : M ≃ₘ^1⟮I, J⟯ N)
     (hc : ∀ t, Semiconj h (g t) (ψ t)) : IsAnosovFlow J ψ := by
   have := hg.compactSpace
@@ -235,8 +241,8 @@ theorem IsAnosovFlow.of_semiconj (hg : IsAnosovFlow I g) (h : M ≃ₘ^1⟮I, J�
   simpa [Set.image_univ_of_surjective h.surjective] using
     hg.isFlowHyperbolicSet.image_of_semiconj h hc
 
-/-- The conjugate flow `Homeomorph.conjFlow` of an Anosov flow along a `C¹` diffeomorphism is
-Anosov. -/
+/-- The conjugate flow {name}`Homeomorph.conjFlow` of an Anosov flow along a $`C^1` diffeomorphism
+is Anosov. -/
 theorem IsAnosovFlow.conjFlow (hg : IsAnosovFlow I g) (h : M ≃ₘ^1⟮I, J⟯ N) :
     IsAnosovFlow J (h.toHomeomorph.conjFlow g) :=
   hg.of_semiconj h (h.toHomeomorph.isSemiconjugacy_conjFlow g).semiconj

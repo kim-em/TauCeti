@@ -8,6 +8,8 @@ module
 public import TauCeti.Dynamics.Ergodic.EmpiricalMeasure.Flow.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
+set_option doc.verso true
+
 /-!
 # The empirical measure of a periodic trajectory
 

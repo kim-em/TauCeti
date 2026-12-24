@@ -10,6 +10,8 @@ public import TauCeti.Dynamics.HardSphere.PositionSpace.Measure
 import Mathlib.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi
 
+set_option doc.verso true
+
 /-!
 # Invariant measures of the free flow
 

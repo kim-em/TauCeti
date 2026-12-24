@@ -10,82 +10,92 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.RingTheory.ZMod.UnitsCyclic
 public import TauCeti.GroupTheory.OrderOfElement.NegOne
 import TauCeti.NumberTheory.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of residues
 
-Let `ℓ` and `a ≠ 1` be natural numbers. For every `j`, the power `ℓ ^ j` divides the
-multiplicative order of `a` modulo `ℓ ^ r` for all large `r`
-(`ZMod.eventually_pow_dvd_orderOf_natCast`). For a prime `ℓ` not dividing `a`, this order is
-positive, so its `ℓ`-adic valuation is unbounded as `r` grows; for a prime `ℓ` dividing `a`, the
-order is instead eventually `0`.
+Let $`\mathcal{l}` and $`a \ne 1` be natural numbers. For every $`j`, the power $`\mathcal{l}^j`
+divides the multiplicative order of $`a` modulo $`\mathcal{l}^r` for all large $`r`
+({forward}`ZMod.eventually_pow_dvd_orderOf_natCast`). For a prime $`\mathcal{l}` not dividing $`a`,
+this order is positive, so its $`\mathcal{l}`-adic valuation is unbounded as $`r` grows; for a prime
+$`\mathcal{l}` dividing $`a`, the order is instead eventually $`0`.
 
-When `a` and `ℓ` are not coprime, the residue of `a` is not a unit and its order is `0` from
-`r = 1` on. Otherwise it suffices to treat the prime factors of `ℓ`, so let `ℓ` be a prime not
-dividing `a`. Then `a > 1`, and the order divides `φ(ℓ ^ r) = ℓ ^ (r - 1) (ℓ - 1)`, so if `ℓ ^ j`
-did not divide it, it would divide the number `ℓ ^ (j - 1) (ℓ - 1)`, which does not depend on `r`;
-then `ℓ ^ r` would divide the positive number `a ^ (ℓ ^ (j - 1) (ℓ - 1)) - 1` for every `r`,
-which is absurd.
+When $`a` and $`\mathcal{l}` are not coprime, the residue of $`a` is not a unit and its order is
+$`0` from $`r = 1` on. Otherwise it suffices to treat the prime factors of $`\mathcal{l}`, so let
+$`\mathcal{l}` be a prime not dividing $`a`. Then $`a > 1`, and the order divides
+$`\varphi(\mathcal{l}^r) = \mathcal{l}^{r - 1} (\mathcal{l} - 1)`, so if $`\mathcal{l}^j` did not
+divide it, it would divide the number $`\mathcal{l}^{j - 1} (\mathcal{l} - 1)`, which does not
+depend on $`r`; then $`\mathcal{l}^r` would divide the positive number
+$`a^{\mathcal{l}^{j - 1} (\mathcal{l} - 1)} - 1` for every $`r`, which is absurd.
 
-For the residue `a = 𝔑𝔭` of a prime `𝔭 ∤ ℓ` of a number field, this order is the residue degree
-of `𝔭` in the cyclotomic extension of level `ℓ ^ r`, so the statement says that these residue
-degrees become divisible by any given power of `ℓ` along the cyclotomic tower.
+For the residue $`a = \mathfrak{N}\mathfrak{p}` of a prime $`\mathfrak{p} \nmid \mathcal{l}` of a
+number field, this order is the residue degree of $`\mathfrak{p}` in the cyclotomic extension of
+level $`\mathcal{l}^r`, so the statement says that these residue degrees become divisible by any
+given power of $`\mathcal{l}` along the cyclotomic tower.
 
-Unless `n` is `1` or `2`, the residue `-1` has order `2`, so `2` divides the exponent of `(ℤ/n)ˣ`.
+Unless $`n` is $`1` or $`2`, the residue $`-1` has order $`2`, so $`2` divides the exponent of
+$`(\mathbb{Z}/n)^x`.
 
-For `n ≠ 0`, a residue whose order is `φ(n)` is a primitive root modulo `n`. A primitive root
-modulo `n` is one modulo every divisor of `n`, and for an odd prime `p` a primitive root modulo
-`p ²` is one modulo every power of `p`.
+For $`n \ne 0`, a residue whose order is $`\varphi(n)` is a primitive root modulo $`n`. A primitive
+root modulo $`n` is one modulo every divisor of $`n`, and for an odd prime $`p` a primitive root
+modulo $`p^2` is one modulo every power of $`p`.
 
-The order of `q` modulo `n` decides which of the numbers `q ^ k - 1` are divisible by `n`: those
-with `k` a multiple of the order. In particular `p > 1` has order `f` modulo `p ^ f - 1`. Modulo
-a prime `p`, an element of even order `2 * m` has `m`-th power `-1`, so if `a / b` has order
-`2 * m` then `p` divides `a ^ k + b ^ k` exactly for the odd multiples `k` of `m`; for `b = 1` this
-decides which `q ^ k + 1` are divisible by `p`.
+The order of $`q` modulo $`n` decides which of the numbers $`q^k - 1` are divisible by $`n`: those
+with $`k` a multiple of the order. In particular $`p > 1` has order $`f` modulo $`p^f - 1`. Modulo a
+prime $`p`, an element of even order $`2 \cdot m` has $`m`-th power $`-1`, so if $`a / b` has order
+$`2 \cdot m` then $`p` divides $`a^k + b^k` exactly for the odd multiples $`k` of $`m`; for $`b = 1`
+this decides which $`q^k + 1` are divisible by $`p`.
 
 ## Main results
 
-* `ZMod.orderOf_one_add_natCast_mul_two_pow`: the order of `1 + m` modulo `m * 2 ^ s`
-  is `2 ^ s` if `m` is a nonzero multiple of `4`.
-* `ZMod.orderOf_natCast_pos_iff`, `ZMod.orderOf_natCast_pos_of_not_dvd`: `(a : ZMod n)` has
-  positive multiplicative order iff `a.Coprime n`, and in particular whenever `a` is a prime not
-  dividing `n`.
-* `ZMod.orderOf_natCast_dvd_orderOf_natCast`: for `m ∣ n`, the order of `a` modulo `m` divides its
-  order modulo `n`.
-* `ZMod.dvd_pow_sub_one_iff_orderOf_natCast_dvd`: for `q > 0`, `n ∣ q ^ k - 1` iff the order of
-  `q` modulo `n` divides `k`.
-* `ZMod.eventually_pow_dvd_orderOf_natCast`: for `a ≠ 1` and every `j`, `ℓ ^ j` divides the
-  order of `a` modulo `ℓ ^ r` for all large `r`.
-* `ZMod.two_pow_le_mul_succ_of_pow_eq_one`: if `a > 1` and `a ^ n ≡ 1` modulo `2 ^ (s + 1)`
-  for `n > 0`, then `2 ^ s ≤ n * (a + 1)`.
-* `ZMod.orderOf_natCast_two_pow_of_mod_four_eq_three`: for `q ≡ 3 mod 4` and `m ≥ 2`, the order
-  of `q` modulo `2 ^ m` is `2 ^ max 1 (m - v₂(q + 1))`.
-* `ZMod.two_dvd_exponent_units`: for `n ≠ 1, 2`, `2` divides the exponent of `(ℤ/n)ˣ`.
-* `ZMod.isUnit_of_orderOf_eq_totient`, `ZMod.zpowers_eq_top_of_orderOf_eq_totient`: a residue of
-  order `φ(n)` is a unit, and generates `(ℤ/n)ˣ`.
-* `TauCeti.sum_eq_add_sum_units_pow_val`: a sum over `ZMod p` is the term at zero plus a sum
-  over powers of a unit of order `p - 1`, indexed by `ZMod (p - 1)`.
-* `ZMod.exists_orderOf_natCast_eq_totient`: if `(ℤ/n)ˣ` is cyclic, some natural number has order
-  `φ(n)` modulo `n`, that is, is a primitive root modulo `n` when `n ≠ 0`; for `n = 0` the
-  witness is the junk value `0`.
-* `ZMod.orderOf_natCast_eq_totient_of_dvd`: a primitive root modulo `n` is a primitive root
-  modulo every divisor of `n`.
-* `ZMod.orderOf_natCast_prime_pow_eq_totient`: for odd `p`, a primitive root modulo `p ²` is a
-  primitive root modulo every `p ^ e`.
-* `ZMod.natCast_pow_eq_one`: for `0 < n`, the residue of `n` modulo `n ^ k - 1` is a `k`-th root
-  of unity, a specialisation of `ZMod.natCast_self` to the modulus `n ^ k - 1`.
-* `ZMod.addOrderOf_natCast_mul`: cancelling a common factor `n` from the residue and the
-  modulus, `c * n` has additive order `m / gcd (m, c)` modulo `m * n`.
-* `TauCeti.ZMod.orderOf_natCast_pow_sub_one`: for `p > 1`, the order of `p` modulo `p ^ f - 1` is
-  `f`.
-* `Nat.Prime.dvd_pow_add_pow_iff_of_orderOf_eq_two_mul`: if `a / b` has order `2 * m ≠ 0` modulo
-  a prime `p`, then `p ∣ a ^ k + b ^ k` iff `m ∣ k` and `¬ 2 * m ∣ k`.
-* `Nat.Prime.dvd_pow_add_one_iff_of_orderOf_natCast_eq_two_mul`: if `q` has order `2 * m ≠ 0`
-  modulo a prime `p`, then `p ∣ q ^ k + 1` iff `m ∣ k` and `¬ 2 * m ∣ k`.
+* {forward}`ZMod.orderOf_one_add_natCast_mul_two_pow`: the order of $`1 + m` modulo $`m \cdot 2^s`
+  is $`2^s` if $`m` is a nonzero multiple of $`4`.
+* {forward}`ZMod.orderOf_natCast_pos_iff`, {forward}`ZMod.orderOf_natCast_pos_of_not_dvd`:
+  {forward_lean}`(a : ZMod n)` has positive multiplicative order iff $`\gcd(a, n) = 1`, and in
+  particular whenever $`a` is a prime not dividing $`n`.
+* {forward}`ZMod.orderOf_natCast_dvd_orderOf_natCast`: for $`m \mid n`, the order of $`a` modulo
+  $`m` divides its order modulo $`n`.
+* {forward}`ZMod.dvd_pow_sub_one_iff_orderOf_natCast_dvd`: for $`q > 0`, $`n \mid q^k - 1` iff the
+  order of $`q` modulo $`n` divides $`k`.
+* {forward}`ZMod.eventually_pow_dvd_orderOf_natCast`: for $`a \ne 1` and every $`j`,
+  $`\mathcal{l}^j` divides the order of $`a` modulo $`\mathcal{l}^r` for all large $`r`.
+* {forward}`ZMod.two_pow_le_mul_succ_of_pow_eq_one`: if $`a > 1` and $`a^n \equiv 1` modulo
+  $`2^{s + 1}` for $`n > 0`, then $`2^s \le n \cdot (a + 1)`.
+* {forward}`ZMod.orderOf_natCast_two_pow_of_mod_four_eq_three`: for $`q \equiv 3 \pmod 4` and
+  $`m \ge 2`, the order of $`q` modulo $`2^m` is $`2^{\max(1, m - v_2(q + 1))}`.
+* {forward}`ZMod.two_dvd_exponent_units`: for $`n \ne 1, 2`, $`2` divides the exponent of
+  $`(\mathbb{Z}/n)^x`.
+* {forward}`ZMod.isUnit_of_orderOf_eq_totient`,
+  {forward}`ZMod.zpowers_eq_top_of_orderOf_eq_totient`: a residue of order $`\varphi(n)` is a unit,
+  and generates $`(\mathbb{Z}/n)^x`.
+* {forward}`TauCeti.sum_eq_add_sum_units_pow_val`: a sum over {forward_lean}`ZMod p` is the term at
+  zero plus a sum over powers of a unit of order $`p - 1`, indexed by {forward_lean}`ZMod (p - 1)`.
+* {forward}`ZMod.exists_orderOf_natCast_eq_totient`: if $`(\mathbb{Z}/n)^x` is cyclic, some natural
+  number has order $`\varphi(n)` modulo $`n`, that is, is a primitive root modulo $`n` when
+  $`n \ne 0`; for $`n = 0` the witness is the junk value $`0`.
+* {forward}`ZMod.orderOf_natCast_eq_totient_of_dvd`: a primitive root modulo $`n` is a primitive
+  root modulo every divisor of $`n`.
+* {forward}`ZMod.orderOf_natCast_prime_pow_eq_totient`: for odd $`p`, a primitive root modulo $`p^2`
+  is a primitive root modulo every $`p^e`.
+* {forward}`ZMod.natCast_pow_eq_one`: for $`0 < n`, the residue of $`n` modulo $`n^k - 1` is a
+  $`k`-th root of unity, a specialisation of {name}`ZMod.natCast_self` to the modulus $`n^k - 1`.
+* {forward}`ZMod.addOrderOf_natCast_mul`: cancelling a common factor $`n` from the residue and the
+  modulus, $`c \cdot n` has additive order $`m / \gcd (m, c)` modulo $`m \cdot n`.
+* {forward}`TauCeti.ZMod.orderOf_natCast_pow_sub_one`: for $`p > 1`, the order of $`p` modulo
+  $`p^f - 1` is $`f`.
+* {forward}`Nat.Prime.dvd_pow_add_pow_iff_of_orderOf_eq_two_mul`: if $`a / b` has order
+  $`2 \cdot m \ne 0` modulo a prime $`p`, then $`p \mid a^k + b^k` iff $`m \mid k` and
+  $`\neg 2 \cdot m \mid k`.
+* {forward}`Nat.Prime.dvd_pow_add_one_iff_of_orderOf_natCast_eq_two_mul`: if $`q` has order
+  $`2 \cdot m \ne 0` modulo a prime $`p`, then $`p \mid q^k + 1` iff $`m \mid k` and
+  $`\neg 2 \cdot m \mid k`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 4, §1,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 4, §1,
   Theorem 2.
 -/
 
@@ -93,8 +103,8 @@ public section
 
 namespace ZMod
 
-/-- If `m` is a nonzero multiple of `4`, then the order of `1 + m` modulo `m * 2 ^ s` is `2 ^ s`.
-The odd factor of the modulus does not contribute to the order. -/
+/-- If {lean}`m` is a nonzero multiple of $`4`, then the order of $`1 + m` modulo $`m \cdot 2^s` is
+$`2^s`. The odd factor of the modulus does not contribute to the order. -/
 theorem orderOf_one_add_natCast_mul_two_pow {m : ℕ} (hm : m ≠ 0) (h₄ : 4 ∣ m) (s : ℕ) :
     orderOf (1 + (m : ZMod (m * 2 ^ s))) = 2 ^ s := by
   obtain ⟨v, u, hu, rfl⟩ := Nat.exists_eq_two_pow_mul_odd hm
@@ -118,8 +128,9 @@ theorem orderOf_one_add_natCast_mul_two_pow {m : ℕ} (hm : m ≠ 0) (h₄ : 4 �
   simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Int.cast_natCast] using
     orderOf_one_add_mul_prime_pow Nat.prime_two v (by omega) (u : ℤ) hu' s
 
-/-- For any natural numbers `a` and `n` (including `n = 0`), the residue of `a` modulo `n` has
-positive multiplicative order if and only if `a` and `n` are coprime. -/
+/-- For any natural numbers {lean}`a` and {lean}`n` (including $`n = 0`), the residue of {lean}`a`
+modulo {lean}`n` has positive multiplicative order if and only if {lean}`a` and {lean}`n` are
+coprime. -/
 theorem orderOf_natCast_pos_iff {n a : ℕ} :
     0 < orderOf (a : ZMod n) ↔ a.Coprime n := by
   have : Finite (ZMod n)ˣ := by
@@ -128,27 +139,28 @@ theorem orderOf_natCast_pos_iff {n a : ℕ} :
     · infer_instance
   rw [orderOf_pos_iff, isOfFinOrder_iff_isUnit, isUnit_iff_coprime]
 
-/-- If a prime `p` does not divide `m`, then the residue of `p` modulo `m` has positive
-multiplicative order. -/
+/-- If a prime {lean}`p` does not divide {lean}`m`, then the residue of {lean}`p` modulo {lean}`m`
+has positive multiplicative order. -/
 theorem orderOf_natCast_pos_of_not_dvd {m p : ℕ} (hp : p.Prime) (hm : ¬ p ∣ m) :
     0 < orderOf (p : ZMod m) :=
   orderOf_natCast_pos_iff.mpr (hp.coprime_iff_not_dvd.mpr hm)
 
-/-- For `m ∣ n`, the order of a natural number `a` modulo `m` divides its order modulo `n`, since
-reduction modulo `m` is a ring homomorphism `ZMod n →+* ZMod m`. -/
+/-- For $`m \mid n`, the order of a natural number {lean}`a` modulo {lean}`m` divides its order
+modulo {lean}`n`, since reduction modulo {lean}`m` is a ring homomorphism {lean}`ZMod n →+* ZMod m`.
+-/
 theorem orderOf_natCast_dvd_orderOf_natCast {m n : ℕ} (h : m ∣ n) (a : ℕ) :
     orderOf (a : ZMod m) ∣ orderOf (a : ZMod n) := by
   simpa using orderOf_map_dvd (ZMod.castHom h (ZMod m)).toMonoidHom (a : ZMod n)
 
-/-- For a positive natural number `q` and any modulus `n`, `n` divides `q ^ k - 1` if and only if
-the order of `q` modulo `n` divides `k`. -/
+/-- For a positive natural number {lean}`q` and any modulus {lean}`n`, {lean}`n` divides $`q^k - 1`
+if and only if the order of {lean}`q` modulo {lean}`n` divides {lean}`k`. -/
 theorem dvd_pow_sub_one_iff_orderOf_natCast_dvd {n q : ℕ} (hq : 0 < q) (k : ℕ) :
     n ∣ q ^ k - 1 ↔ orderOf (q : ZMod n) ∣ k := by
   rw [orderOf_dvd_iff_pow_eq_one, ← natCast_eq_zero_iff]
   simp [Nat.cast_sub (Nat.one_le_pow _ _ hq), sub_eq_zero]
 
-/-- If a positive power of an integer `a > 1` is one modulo `2^(s+1)`, then the exponent
-times `a + 1` is at least `2^s`. -/
+/-- If a positive power of an integer $`a > 1` is one modulo $`2^{s+1}`, then the exponent
+times $`a + 1` is at least $`2^s`. -/
 theorem two_pow_le_mul_succ_of_pow_eq_one {a n s : ℕ} (ha : 1 < a) (hn : 0 < n)
     (h : (a : ZMod (2 ^ (s + 1))) ^ n = 1) : 2 ^ s ≤ n * (a + 1) := by
   have hd : 2 ^ (s + 1) ∣ a ^ n - 1 :=
@@ -193,7 +205,8 @@ theorem two_pow_le_mul_succ_of_pow_eq_one {a n s : ℕ} (ha : 1 < a) (hn : 0 < n
         Nat.pow_le_pow_right (by decide) (by omega)
       _ ≤ n * (a + 1) := by rw [pow_add]; gcongr
 
-/-- The case of `eventually_pow_dvd_orderOf_natCast` where `ℓ` is a prime not dividing `a`. -/
+/-- The case of {forward}`eventually_pow_dvd_orderOf_natCast` where {lean}`ℓ` is a prime not
+dividing {lean}`a`. -/
 private theorem eventually_pow_dvd_orderOf_natCast_of_prime {ℓ : ℕ} (hℓ : ℓ.Prime) {a : ℕ}
     (ha : a ≠ 1) (hdvd : ¬ ℓ ∣ a) (j : ℕ) :
     ∀ᶠ r in Filter.atTop, ℓ ^ j ∣ orderOf (a : ZMod (ℓ ^ r)) := by
@@ -234,8 +247,8 @@ private theorem eventually_pow_dvd_orderOf_natCast_of_prime {ℓ : ℕ} (hℓ : 
   have hlt : r < ℓ ^ r := Nat.lt_pow_self hℓ.one_lt
   omega
 
-/-- For `q ≡ 3 mod 4` and `m ≥ 2`, the order of `q` modulo `2^m` is two until `m` reaches
-`v₂(q+1)+1`, and then doubles at each step. -/
+/-- For $`q \equiv 3 \pmod 4` and $`m \ge 2`, the order of {lean}`q` modulo $`2^m` is two until
+{lean}`m` reaches $`v_2(q+1)+1`, and then doubles at each step. -/
 theorem orderOf_natCast_two_pow_of_mod_four_eq_three {q m : ℕ} (hq : q % 4 = 3) (hm : 2 ≤ m) :
     orderOf (q : ZMod (2 ^ m)) = 2 ^ max 1 (m - multiplicity 2 (q + 1)) := by
   let v := multiplicity 2 (q + 1)
@@ -266,11 +279,12 @@ theorem orderOf_natCast_two_pow_of_mod_four_eq_three {q m : ℕ} (hq : q % 4 = 3
   have heq : i + 1 = max 1 (m - v) := by dsimp [k] at hj; omega
   rw [hord, Nat.succ_eq_add_one, heq]
 
-/-- For natural numbers `ℓ` and `a ≠ 1`, every power `ℓ ^ j` divides the multiplicative order of
-`a` modulo `ℓ ^ r` for all large `r`. For a prime `ℓ` not dividing `a`, this order is positive, so
-its `ℓ`-adic valuation is unbounded as `r` grows. When `a` and `ℓ` are not coprime (for a prime `ℓ`:
-when `ℓ ∣ a`), the order is instead `0` from `r = 1` on. The hypothesis `a ≠ 1` is needed, since
-`1` has order `1`. -/
+/-- For natural numbers {lean}`ℓ` and $`a \ne 1`, every power $`\mathcal{l}^j` divides the
+multiplicative order of {lean}`a` modulo $`\mathcal{l}^r` for all large $`r`. For a prime {lean}`ℓ`
+not dividing {lean}`a`, this order is positive, so its {lean}`ℓ`-adic valuation is unbounded as $`r`
+grows. When {lean}`a` and {lean}`ℓ` are not coprime (for a prime {lean}`ℓ`: when
+$`\mathcal{l} \mid a`), the order is instead $`0` from $`r = 1` on. The hypothesis $`a \ne 1` is
+needed, since $`1` has order $`1`. -/
 theorem eventually_pow_dvd_orderOf_natCast (ℓ : ℕ) {a : ℕ} (ha : a ≠ 1) (j : ℕ) :
     ∀ᶠ r in Filter.atTop, ℓ ^ j ∣ orderOf (a : ZMod (ℓ ^ r)) := by
   by_cases hcop : a.Coprime ℓ
@@ -302,8 +316,9 @@ theorem eventually_pow_dvd_orderOf_natCast (ℓ : ℕ) {a : ℕ} (ha : a ≠ 1) 
   · -- A prime not dividing `ℓ` does not occur in `ℓ ^ j`.
     simp [Nat.factorization_eq_zero_of_not_dvd hpℓ]
 
-/-- Unless `n` is `1` or `2`, the residue `-1` has order `2` in `(ℤ/n)ˣ` (for `n = 0` this is
-`ℤˣ = {±1}`), so `2` divides the exponent of the unit group. -/
+/-- Unless {lean}`n` is $`1` or $`2`, the residue $`-1` has order $`2` in $`(\mathbb{Z}/n)^x` (for
+$`n = 0` this is $`\mathbb{Z}^\times = \{\pm 1\}`), so $`2` divides the exponent of the unit group.
+-/
 theorem two_dvd_exponent_units {n : ℕ} (h1 : n ≠ 1) (h2 : n ≠ 2) :
     2 ∣ Monoid.exponent (ZMod n)ˣ := by
   have : Nontrivial (ZMod n) := nontrivial_iff.2 h1
@@ -311,12 +326,12 @@ theorem two_dvd_exponent_units {n : ℕ} (h1 : n ≠ 1) (h2 : n ≠ 2) :
 
 /-! ### Primitive roots -/
 
-/-- A residue modulo `n` whose order is `φ(n)` is a unit. -/
+/-- A residue modulo {lean}`n` whose order is $`\varphi(n)` is a unit. -/
 theorem isUnit_of_orderOf_eq_totient {n : ℕ} [NeZero n] {x : ZMod n}
     (h : orderOf x = n.totient) : IsUnit x :=
   (orderOf_pos_iff.mp (h ▸ Nat.totient_pos.mpr (NeZero.pos n))).isUnit
 
-/-- A unit modulo `n` whose order is `φ(n)` generates `(ℤ/n)ˣ`. -/
+/-- A unit modulo {lean}`n` whose order is $`\varphi(n)` generates $`(\mathbb{Z}/n)^x`. -/
 theorem zpowers_eq_top_of_orderOf_eq_totient {n : ℕ} {u : (ZMod n)ˣ}
     (h : orderOf u = n.totient) : Subgroup.zpowers u = ⊤ := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -331,9 +346,10 @@ end ZMod
 
 namespace TauCeti
 
-/-- For a unit `g` of `ZMod p` of order `p - 1`, with `p ≠ 0` and `p ≠ 1`, a sum over `ZMod p`
-is the term at `0` plus the sum over the powers `g ^ u`, with `u` modulo `p - 1`: these powers
-run once through the nonzero residues modulo `p` (and `p` is then prime). -/
+/-- For a unit {lean}`g` of {lean}`ZMod p` of order $`p - 1`, with $`p \ne 0` and $`p \ne 1`, a sum
+over {lean}`ZMod p` is the term at $`0` plus the sum over the powers $`g^u`, with $`u` modulo
+$`p - 1`: these powers run once through the nonzero residues modulo {lean}`p` (and {lean}`p` is then
+prime). -/
 theorem sum_eq_add_sum_units_pow_val {p : ℕ} [NeZero p] [NeZero (p - 1)]
     {M : Type*} [AddCommMonoid M] {g : (ZMod p)ˣ}
     (hg : orderOf g = p - 1) (f : ZMod p → M) :
@@ -362,9 +378,10 @@ end TauCeti
 
 namespace ZMod
 
-/-- If `(ℤ/n)ˣ` is cyclic, some natural number has order `φ(n)` modulo `n`, that is, is a primitive
-root modulo `n` when `n ≠ 0`. For `n = 0` the statement holds with the junk witness `g = 0`, since
-`φ 0 = 0`; it says nothing about generators of `ℤˣ`. -/
+/-- If $`(\mathbb{Z}/n)^x` is cyclic, some natural number has order $`\varphi(n)` modulo {lean}`n`,
+that is, is a primitive root modulo {lean}`n` when $`n \ne 0`. For $`n = 0` the statement holds with
+the junk witness $`g = 0`, since $`\varphi 0 = 0`; it says nothing about generators of
+$`\mathbb{Z}^x`. -/
 theorem exists_orderOf_natCast_eq_totient {n : ℕ} [IsCyclic (ZMod n)ˣ] :
     ∃ g : ℕ, orderOf (g : ZMod n) = n.totient := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -375,7 +392,8 @@ theorem exists_orderOf_natCast_eq_totient {n : ℕ} [IsCyclic (ZMod n)ˣ] :
   refine ⟨(u : ZMod n).val, ?_⟩
   rw [natCast_zmod_val, orderOf_units, hu, Nat.card_eq_fintype_card, card_units_eq_totient]
 
-/-- A primitive root modulo `n` is a primitive root modulo every divisor `d` of `n`. -/
+/-- A primitive root modulo {lean}`n` is a primitive root modulo every divisor {lean}`d` of
+{lean}`n`. -/
 theorem orderOf_natCast_eq_totient_of_dvd {d n g : ℕ} [NeZero n] (hdn : d ∣ n)
     (hg : orderOf (g : ZMod n) = n.totient) : orderOf (g : ZMod d) = d.totient := by
   have : NeZero d := ⟨fun hd ↦ NeZero.ne n (Nat.eq_zero_of_zero_dvd (hd ▸ hdn))⟩
@@ -391,8 +409,8 @@ theorem orderOf_natCast_eq_totient_of_dvd {d n g : ℕ} [NeZero n] (hdn : d ∣ 
   rw [← hcoe, orderOf_units, orderOf_eq_card_of_zpowers_eq_top htop', Nat.card_eq_fintype_card,
     card_units_eq_totient]
 
-/-- **A primitive root modulo `p ²` is a primitive root modulo every power of `p`**, for an odd
-prime `p`. -/
+/-- *A primitive root modulo $`p^2` is a primitive root modulo every power of {lean}`p`*, for an odd
+prime {lean}`p`. -/
 theorem orderOf_natCast_prime_pow_eq_totient {p g : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hg : orderOf (g : ZMod (p ^ 2)) = (p ^ 2).totient) (e : ℕ) :
     orderOf (g : ZMod (p ^ e)) = (p ^ e).totient := by
@@ -435,14 +453,15 @@ theorem orderOf_natCast_prime_pow_eq_totient {p g : ℕ} (hp : p.Prime) (hp2 : p
   rw [orderOf_pow_of_dvd hp1 hdvd] at hpow
   rw [Nat.totient_prime_pow_succ hp, ← hpow, Nat.div_mul_cancel hdvd]
 
-/-- For `0 < n`, the residue of `n` modulo `n ^ k - 1` satisfies `n ^ k = 1`. For `1 < n`,
-`TauCeti.ZMod.orderOf_natCast_pow_sub_one` computes the exact order `k`. -/
+/-- For $`0 < n`, the residue of {lean}`n` modulo $`n^k - 1` satisfies $`n^k = 1`. For $`1 < n`,
+{forward}`TauCeti.ZMod.orderOf_natCast_pow_sub_one` computes the exact order {lean}`k`. -/
 theorem natCast_pow_eq_one {n : ℕ} (hn : 0 < n) (k : ℕ) : (n : ZMod (n ^ k - 1)) ^ k = 1 := by
   have h := natCast_self (n ^ k - 1)
   rwa [Nat.cast_sub (Nat.one_le_pow k n hn), Nat.cast_pow, Nat.cast_one, sub_eq_zero] at h
 
-/-- Cancelling a common factor `n` from the residue and the modulus in `ZMod.addOrderOf_coe`, the
-residue of `c * n` modulo `m * n` has additive order `m / gcd (m, c)`. -/
+/-- Cancelling a common factor {lean}`n` from the residue and the modulus in
+{name}`ZMod.addOrderOf_coe`, the residue of $`c \cdot n` modulo $`m \cdot n` has additive order
+$`m / \gcd (m, c)`. -/
 theorem addOrderOf_natCast_mul (c : ℕ) {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
     addOrderOf ((c * n : ℕ) : ZMod (m * n)) = m / m.gcd c := by
   rw [addOrderOf_coe _ (mul_ne_zero hm hn), Nat.gcd_mul_right,
@@ -452,8 +471,9 @@ end ZMod
 
 namespace TauCeti.ZMod
 
-/-- For `1 < p`, the order of `p` modulo `p ^ f - 1` is `f`. At `f = 0` the modulus is `0`, and
-the order `0` in `ZMod 0 = ℤ` means that `p` has infinite multiplicative order. -/
+/-- For $`1 < p`, the order of {lean}`p` modulo $`p^f - 1` is {lean}`f`. At $`f = 0` the modulus is
+$`0`, and the order $`0` in {lean}`ZMod 0 = ℤ` means that {lean}`p` has infinite multiplicative
+order. -/
 @[simp]
 theorem orderOf_natCast_pow_sub_one {p : ℕ} (hp : 1 < p) (f : ℕ) :
     orderOf (p : ZMod (p ^ f - 1)) = f := by
@@ -465,13 +485,14 @@ theorem orderOf_natCast_pow_sub_one {p : ℕ} (hp : 1 < p) (f : ℕ) :
 
 end TauCeti.ZMod
 
-/-! ### Divisibility of `a ^ k + b ^ k` -/
+/-! ### Divisibility of $`a^k + b^k` -/
 
 namespace Nat.Prime
 
-/-- Suppose that `a / b` has order `2 * m` modulo a prime `p`, with `m ≠ 0`. Then `p` divides
-`a ^ k + b ^ k` exactly for the odd multiples `k` of `m`. The inverse is that of `ZMod p`, which is
-the field inverse since `p` is prime; the hypothesis on the order forces `p ∤ b`. -/
+/-- Suppose that $`a / b` has order $`2 \cdot m` modulo a prime {lean}`p`, with $`m \ne 0`. Then
+{lean}`p` divides $`a^k + b^k` exactly for the odd multiples {lean}`k` of {lean}`m`. The inverse is
+that of {lean}`ZMod p`, which is the field inverse since {lean}`p` is prime; the hypothesis on the
+order forces $`p \nmid b`. -/
 theorem dvd_pow_add_pow_iff_of_orderOf_eq_two_mul {p a b m : ℕ} (hp : p.Prime)
     (h : orderOf ((a : ZMod p) * (b : ZMod p)⁻¹) = 2 * m) (hm : m ≠ 0) (k : ℕ) :
     p ∣ a ^ k + b ^ k ↔ m ∣ k ∧ ¬ 2 * m ∣ k := by
@@ -487,8 +508,8 @@ theorem dvd_pow_add_pow_iff_of_orderOf_eq_two_mul {p a b m : ℕ} (hp : p.Prime)
   push_cast
   constructor <;> intro h <;> linear_combination h
 
-/-- If `q` has order `2 * m` modulo a prime `p`, with `m ≠ 0`, then `p` divides `q ^ k + 1`
-exactly for the odd multiples `k` of `m`. -/
+/-- If {lean}`q` has order $`2 \cdot m` modulo a prime {lean}`p`, with $`m \ne 0`, then {lean}`p`
+divides $`q^k + 1` exactly for the odd multiples {lean}`k` of {lean}`m`. -/
 theorem dvd_pow_add_one_iff_of_orderOf_natCast_eq_two_mul {p q m : ℕ} (hp : p.Prime)
     (h : orderOf (q : ZMod p) = 2 * m) (hm : m ≠ 0) (k : ℕ) :
     p ∣ q ^ k + 1 ↔ m ∣ k ∧ ¬ 2 * m ∣ k := by

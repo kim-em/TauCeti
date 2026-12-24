@@ -15,39 +15,45 @@ import TauCeti.Analysis.ODE.LogLipschitz
 import TauCeti.Topology.MetricSpace.Equicontinuity
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.UniformSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows of log-Lipschitz fields
 
-Let `v : ℝ → E → E` be a time-dependent field which, for `s ∈ [a, b]`, is log-Lipschitz in space
-with a constant `C` independent of `s` (`TauCeti.LogLipschitzWith`). If `v` is also continuous in
-time and `E` is a Banach space, then `v` has a flow on `[a, b]` (`TauCeti.IsFlowOn`). The flow is
-unique and jointly continuous, and its time maps are homeomorphisms. The time maps need not be
-Lipschitz. At small scales both `φ t` and its inverse are Hölder continuous with exponent
-`exp (-C (t - a))`, which decreases with time.
+Let $`v : \mathbb{R} \to E \to E` be a time-dependent field which, for $`s \in [a, b]`, is
+log-Lipschitz in space with a constant $`C` independent of $`s` ({name}`TauCeti.LogLipschitzWith`).
+If $`v` is also continuous in time and $`E` is a Banach space, then $`v` has a flow on $`[a, b]`
+({name}`TauCeti.IsFlowOn`). The flow is unique and jointly continuous, and its time maps are
+homeomorphisms. The time maps need not be Lipschitz. At small scales both $`\varphi t` and its
+inverse are Hölder continuous with exponent $`\exp(-C(t - a))`, which decreases with time.
 
-A flow depends continuously on its field: when a field changes by at most `ε`, its flow changes by
-at most a power of `ε`. Hence the flows of fields that converge uniformly to `v` converge
-uniformly to the flow of `v`, even if those fields are Lipschitz only with constants that tend to
-infinity. This carries properties of flows of smooth fields over to flows of log-Lipschitz ones.
+A flow depends continuously on its field: when a field changes by at most $`\varepsilon`, its flow
+changes by at most a power of $`\varepsilon`. Hence the flows of fields that converge uniformly to
+$`v` converge uniformly to the flow of $`v`, even if those fields are Lipschitz only with constants
+that tend to infinity. This carries properties of flows of smooth fields over to flows of
+log-Lipschitz ones.
 
 ## Main results
 
-* `TauCeti.exists_isFlowOn_of_logLipschitzWith`: existence.
-* `TauCeti.IsFlowOn.eqOn_of_logLipschitzWith`: uniqueness.
-* `TauCeti.IsFlowOn.dist_le_exp_mul_dist_rpow`, `TauCeti.IsFlowOn.holderOnWith_ball`: the time maps
-  are Hölder continuous at small scales.
-* `TauCeti.IsFlowOn.dist_le_exp_mul_dist_apply_rpow`: so are their inverses.
-* `TauCeti.IsFlowOn.continuousOn_of_logLipschitzWith`: the flow is jointly continuous.
-* `TauCeti.IsFlowOn.exists_homeomorph_of_logLipschitzWith`: the time maps are homeomorphisms.
-* `TauCeti.IsFlowOn.dist_le_exp_mul_rpow_of_dist_le`,
-  `TauCeti.IsFlowOn.tendstoUniformlyOn_of_logLipschitzWith`: dependence on the field.
+* {forward}`TauCeti.exists_isFlowOn_of_logLipschitzWith`: existence.
+* {forward}`TauCeti.IsFlowOn.eqOn_of_logLipschitzWith`: uniqueness.
+* {forward}`TauCeti.IsFlowOn.dist_le_exp_mul_dist_rpow`,
+  {forward}`TauCeti.IsFlowOn.holderOnWith_ball`: the time maps are Hölder continuous at small
+  scales.
+* {forward}`TauCeti.IsFlowOn.dist_le_exp_mul_dist_apply_rpow`: so are their inverses.
+* {forward}`TauCeti.IsFlowOn.continuousOn_of_logLipschitzWith`: the flow is jointly continuous.
+* {forward}`TauCeti.IsFlowOn.exists_homeomorph_of_logLipschitzWith`: the time maps are
+  homeomorphisms.
+* {forward}`TauCeti.IsFlowOn.dist_le_exp_mul_rpow_of_dist_le`,
+  {forward}`TauCeti.IsFlowOn.tendstoUniformlyOn_of_logLipschitzWith`: dependence on the field.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Chapter 3, §3.1 (flows of log-Lipschitz vector fields).
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 8, §8.2 (particle trajectories of Yudovich solutions).
 -/
 
@@ -69,16 +75,16 @@ variable (hφ : IsFlowOn v φ a b) (hLL : ∀ s ∈ Icc a b, LogLipschitzWith C 
 
 include hφ hLL
 
-/-- **Uniqueness.** Two flows of the same log-Lipschitz field agree on the interval. -/
+/-- *Uniqueness.* Two flows of the same log-Lipschitz field agree on the interval. -/
 theorem eqOn_of_logLipschitzWith (hψ : IsFlowOn v ψ a b) : EqOn φ ψ (Icc a b) := fun t ht ↦ by
   funext x
   exact (hφ.isIntegralCurveOn x).eqOn_Icc_of_logLipschitz_of_left (hψ.isIntegralCurveOn x)
     (fun s hs hd ↦ (hLL s (Ioo_subset_Icc_self hs)).dist_le hd)
     (by rw [hφ.initial, hψ.initial]) ht
 
-/-- **Hölder estimate for the time maps.** If `dist x y < exp (1 - exp (C (t - a)))`, then
-`dist (φ t x) (φ t y)` is at most
-`exp (1 - exp (-C (t - a))) * dist x y ^ exp (-C (t - a))`. -/
+/-- *Hölder estimate for the time maps.* If $`\operatorname{dist}(x, y) < \exp(1 - \exp(C(t - a)))`,
+then {lean}`dist (φ t x) (φ t y)` is at most
+{lean}`Real.exp (1 - Real.exp (-(C * (t - a)))) * dist x y ^ Real.exp (-(C * (t - a)))`. -/
 theorem dist_le_exp_mul_dist_rpow (ht : t ∈ Icc a b) {x y : E}
     (hxy : dist x y < Real.exp (1 - Real.exp (C * (t - a)))) :
     dist (φ t x) (φ t y) ≤
@@ -90,9 +96,11 @@ theorem dist_le_exp_mul_dist_rpow (ht : t ∈ Icc a b) {x y : E}
   simp only [hφ.initial] at h
   exact h hxy
 
-/-- **Hölder estimate for the inverses of the time maps.** If
-`dist (φ t x) (φ t y) < exp (1 - exp (C (t - a)))`, then `dist x y` is at most
-`exp (1 - exp (-C (t - a))) * dist (φ t x) (φ t y) ^ exp (-C (t - a))`. -/
+/-- *Hölder estimate for the inverses of the time maps.* If
+$`\operatorname{dist}(\varphi(t, x), \varphi(t, y)) < \exp(1 - \exp(C(t - a)))`, then
+{lean}`dist x y` is at most
+{lean}`Real.exp (1 - Real.exp (-(C * (t - a)))) * dist (φ t x) (φ t y) ^ Real.exp (-(C * (t - a)))`.
+-/
 theorem dist_le_exp_mul_dist_apply_rpow (ht : t ∈ Icc a b) {x y : E}
     (hxy : dist (φ t x) (φ t y) < Real.exp (1 - Real.exp (C * (t - a)))) :
     dist x y ≤ Real.exp (1 - Real.exp (-(C * (t - a)))) *
@@ -104,8 +112,8 @@ theorem dist_le_exp_mul_dist_apply_rpow (ht : t ∈ Icc a b) {x y : E}
   simp only [hφ.initial] at h
   exact h hxy
 
-/-- Each time map is Hölder continuous with exponent `exp (-C (t - a))` on every ball of radius
-`exp (1 - exp (C (t - a))) / 2`. -/
+/-- Each time map is Hölder continuous with exponent $`\exp(-C(t - a))` on every ball of radius
+$`\exp(1 - \exp(C(t - a))) / 2`. -/
 theorem holderOnWith_ball (ht : t ∈ Icc a b) (x : E) :
     HolderOnWith (Real.exp (1 - Real.exp (-(C * (t - a))))).toNNReal
       (Real.exp (-(C * (t - a)))).toNNReal (φ t)
@@ -115,7 +123,7 @@ theorem holderOnWith_ball (ht : t ∈ Icc a b) (x : E) :
   refine hφ.dist_le_exp_mul_dist_rpow hLL ht ((dist_triangle_right y z x).trans_lt ?_)
   linarith [mem_ball.1 hy, mem_ball.1 hz]
 
-/-- The time maps on `[a, b]` are uniformly equicontinuous. -/
+/-- The time maps on $`[a, b]` are uniformly equicontinuous. -/
 theorem uniformEquicontinuous_of_logLipschitzWith :
     UniformEquicontinuous fun s : Icc a b ↦ φ s := by
   set θ := Real.exp (1 - Real.exp (C * (b - a)))
@@ -129,16 +137,17 @@ theorem uniformEquicontinuous_of_logLipschitzWith :
   exact hxy.trans_le
     ((min_le_left _ _).trans (Real.antitone_exp_one_sub_exp_mul_sub C.coe_nonneg a hs.2))
 
-/-- A flow of a log-Lipschitz field is jointly continuous on `[a, b] × E`. -/
+/-- A flow of a log-Lipschitz field is jointly continuous on $`[a, b] \times E`. -/
 theorem continuousOn_of_logLipschitzWith : ContinuousOn (uncurry φ) (Icc a b ×ˢ univ) :=
   (hφ.uniformEquicontinuous_of_logLipschitzWith hLL).equicontinuous.continuousOn_uncurry
     fun x ↦ (hφ.isIntegralCurveOn x).continuousOn
 
-/-- **Change of the field.** Let `φ` be a flow of a log-Lipschitz field `v` and `ψ` a flow of a
-field `w` with `dist (w s y) (v s y) ≤ ε` for all `s ∈ [a, b]` and all `y`. If
-`ε < exp (1 - exp ((C + 1) (t - a)))`, then `dist (ψ t x) (φ t x)` is at most
-`exp (1 - exp (-(C + 1) (t - a))) * ε ^ exp (-(C + 1) (t - a))`. No regularity of `w` is
-assumed. -/
+/-- *Change of the field.* Let {lean}`φ` be a flow of a log-Lipschitz field {lean}`v` and {lean}`ψ`
+a flow of a field {lean}`w` with $`\operatorname{dist}(w(s, y), v(s, y)) \le \varepsilon` for all
+$`s \in [a, b]` and all $`y`. If $`\varepsilon < \exp (1 - \exp ((C + 1) (t - a)))`, then
+{lean}`dist (ψ t x) (φ t x)` is at most
+{lean}`Real.exp (1 - Real.exp (-((C + 1) * (t - a)))) * (ε : ℝ) ^ Real.exp (-((C + 1) * (t - a)))`.
+No regularity of {lean}`w` is assumed. -/
 theorem dist_le_exp_mul_rpow_of_dist_le {w : ℝ → E → E} (hψ : IsFlowOn w ψ a b) {ε : ℝ≥0}
     (hw : ∀ s ∈ Icc a b, ∀ y, dist (w s y) (v s y) ≤ ε) (ht : t ∈ Icc a b)
     (hε : ε < Real.exp (1 - Real.exp ((C + 1) * (t - a)))) (x : E) :
@@ -151,9 +160,9 @@ theorem dist_le_exp_mul_rpow_of_dist_le {w : ℝ → E → E} (hψ : IsFlowOn w 
   simp only [hφ.initial, hψ.initial, dist_self, NNReal.coe_zero, add_zero, zero_add] at h
   exact h hε
 
-/-- **Convergence of flows.** If fields `w i` converge uniformly on `[a, b] × E` to a
-log-Lipschitz field `v`, then their flows converge uniformly on `[a, b] × E` to the flow of `v`. No
-regularity of the fields `w i` is assumed. -/
+/-- *Convergence of flows.* If fields $`w(i)` converge uniformly on $`[a, b] \times E` to a
+log-Lipschitz field {lean}`v`, then their flows converge uniformly on $`[a, b] \times E` to the flow
+of {lean}`v`. No regularity of the fields $`w(i)` is assumed. -/
 theorem tendstoUniformlyOn_of_logLipschitzWith {ι : Type*} {l : Filter ι} {w Ψ : ι → ℝ → E → E}
     (hΨ : ∀ i, IsFlowOn (w i) (Ψ i) a b)
     (hw : TendstoUniformlyOn (fun i ↦ uncurry (w i)) (uncurry v) l (Icc a b ×ˢ univ)) :
@@ -191,9 +200,9 @@ section Complete
 
 variable [CompleteSpace E]
 
-/-- **Existence of the flow of a log-Lipschitz field.** On a Banach space, a field which is
-continuous in time and log-Lipschitz in space on `[a, b]`, with a uniform constant, has a flow on
-`[a, b]`. -/
+/-- *Existence of the flow of a log-Lipschitz field.* On a Banach space, a field which is
+continuous in time and log-Lipschitz in space on $`[a, b]`, with a uniform constant, has a flow on
+$`[a, b]`. -/
 theorem exists_isFlowOn_of_logLipschitzWith (hcont : ∀ x, ContinuousOn (v · x) (Icc a b))
     (hLL : ∀ s ∈ Icc a b, LogLipschitzWith C (v s)) : ∃ φ : ℝ → E → E, IsFlowOn v φ a b := by
   by_cases hab : a ≤ b
@@ -203,8 +212,8 @@ theorem exists_isFlowOn_of_logLipschitzWith (hcont : ∀ x, ContinuousOn (v · x
   · exact ⟨fun _ x ↦ x, fun _ ↦ rfl, fun _ t ht ↦ (hab (ht.1.trans ht.2)).elim⟩
 
 /-- On a Banach space, each time map of a flow of a log-Lipschitz field is a homeomorphism. Its
-inverse is Hölder continuous with exponent `exp (-C (t - a))` on every ball of radius
-`exp (1 - exp (C (t - a))) / 2`, like the time map itself (`IsFlowOn.holderOnWith_ball`). -/
+inverse is Hölder continuous with exponent $`\exp(-C(t - a))` on every ball of radius
+$`\exp(1 - \exp(C(t - a))) / 2`, like the time map itself ({name}`IsFlowOn.holderOnWith_ball`). -/
 theorem IsFlowOn.exists_homeomorph_of_logLipschitzWith (hφ : IsFlowOn v φ a b)
     (hcont : ∀ x, ContinuousOn (v · x) (Icc a b)) (hLL : ∀ s ∈ Icc a b, LogLipschitzWith C (v s))
     (ht : t ∈ Icc a b) :

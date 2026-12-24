@@ -12,6 +12,8 @@ import Mathlib.Order.Filter.Finite
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
+set_option doc.verso true
+
 /-!
 # Orbit transitions for mixing maps
 
@@ -31,8 +33,8 @@ open Filter Function Set
 variable {X : Type*} [PseudoMetricSpace X]
 
 /-- Each sufficiently long orbit length connects the balls of a prescribed positive radius around
-any point of a totally bounded set `K` to those around any point of a totally bounded set `L`, for
-a topologically mixing map. -/
+any point of a totally bounded set {lean}`K` to those around any point of a totally bounded set
+{lean}`L`, for a topologically mixing map. -/
 theorem IsTopologicallyMixing.eventually_orbit_transitions_of_totallyBounded {f : X → X}
     (hf : IsTopologicallyMixing f) {K L : Set X} (hK : TotallyBounded K) (hL : TotallyBounded L)
     {ε : ℝ} (hε : 0 < ε) :

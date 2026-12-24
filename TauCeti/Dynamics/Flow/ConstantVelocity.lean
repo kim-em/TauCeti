@@ -8,16 +8,21 @@ module
 public import Mathlib.Dynamics.Flow
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Algebra.Ring.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow of a constant vector field
 
-On a real topological module `G`, the flow of the constant vector field `v : G` translates each
-point along `v`: at time `t` it sends `x` to `x + t • v` (`TauCeti.constantVelocityFlow`).
+On a real topological module $`G`, the flow of the constant vector field $`v : G` translates each
+point along $`v`: at time $`t` it sends $`x` to $`x + t \cdot v`
+({forward}`TauCeti.constantVelocityFlow`).
 
 ## Main definitions
 
-* `TauCeti.constantVelocityFlow v`: the flow `(t, x) ↦ x + t • v` of a constant vector field.
+* {forward}`TauCeti.constantVelocityFlow` of $`v`: the flow $`(t, x) \mapsto x + t \cdot v` of a
+  constant vector field.
 -/
 
 public section
@@ -27,8 +32,8 @@ namespace TauCeti
 variable {G : Type*} [TopologicalSpace G] [AddCommMonoid G] [ContinuousAdd G] [Module ℝ G]
   [ContinuousSMul ℝ G]
 
-/-- The flow of the constant vector field `v` on a real topological module: at time `t` it sends
-`x` to `x + t • v`. -/
+/-- The flow of the constant vector field {lean}`v` on a real topological module: at time $`t` it
+sends $`x` to $`x + t \cdot v`. -/
 def constantVelocityFlow (v : G) : Flow ℝ G where
   toFun t x := x + t • v
   cont' := continuous_snd.add (continuous_fst.smul continuous_const)

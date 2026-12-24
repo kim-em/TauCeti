@@ -13,32 +13,36 @@ public import Mathlib.Topology.Order.Compact
 public import TauCeti.MeasureTheory.Measure.Restrict.Partition
 import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.Order.SuccPred.IntervalSucc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction, gluing, finiteness, trimming and fixed points of measure-preserving maps
 
 ## Main results
 
-* `MeasureTheory.MeasurePreserving.restrict_of_preimage_eq` and
-  `MeasureTheory.MeasurePreserving.symm_restrict_of_preimage_eq` — a measure-preserving map, and
-  the inverse of a measure-preserving measurable equivalence, preserve the measures restricted to
-  `t = f ⁻¹' s` and `s`.
-* `MeasureTheory.MeasurePreserving.isFiniteMeasure` — a finite source measure makes the target of
-  a measure-preserving map finite.
-* `MeasureTheory.MeasurePreserving.trim_comap` — a measure-preserving map preserves the measures
-  trimmed to a target sub-σ-algebra and its pullback on the source.
-* `MeasureTheory.MeasurePreserving.preimage_ae_eq_preimage_iff` — a measure-preserving map
+* {forward}`MeasureTheory.MeasurePreserving.restrict_of_preimage_eq` and
+  {forward}`MeasureTheory.MeasurePreserving.symm_restrict_of_preimage_eq` — a measure-preserving
+  map, and the inverse of a measure-preserving measurable equivalence, preserve the measures
+  restricted to {forward_lean}`t = f ⁻¹' s` and $`s`.
+* {forward}`MeasureTheory.MeasurePreserving.isFiniteMeasure` — a finite source measure makes the
+  target of a measure-preserving map finite.
+* {forward}`MeasureTheory.MeasurePreserving.trim_comap` — a measure-preserving map preserves the
+  measures trimmed to a target sub-σ-algebra and its pullback on the source.
+* {forward}`MeasureTheory.MeasurePreserving.preimage_ae_eq_preimage_iff` — a measure-preserving map
   identifies almost-everywhere equality of null-measurable sets with that of their preimages.
-* `MeasureTheory.MeasurePreserving.comp_ae_eq_comp_iff` — a measure-preserving measurable
+* {forward}`MeasureTheory.MeasurePreserving.comp_ae_eq_comp_iff` — a measure-preserving measurable
   equivalence identifies almost-everywhere equality of functions with that of their compositions
   with it.
-* `MeasureTheory.MeasurePreserving.piecewise` — gluing two measure-preserving maps `f` and `g`
-  along a set `s` preserves the measure when both pull a measurable set back to `s`; for
-  instance, swapping the coordinates of a product `μ.prod μ` exactly off a swap-invariant set.
-* `MeasureTheory.MeasurePreserving.of_countable_fibers` — gluing measure-preserving maps between
-  corresponding fibers of measurable countable-valued index maps preserves the measure.
-* `MeasureTheory.MeasurePreserving.isFixedPt_of_strictMono` — a strictly increasing map of a
-  densely ordered space preserving a locally finite measure of full support fixes every point
+* {forward}`MeasureTheory.MeasurePreserving.piecewise` — gluing two measure-preserving maps $`f` and
+  $`g` along a set $`s` preserves the measure when both pull a measurable set back to $`s`; for
+  instance, swapping the coordinates of a product $`\mu \times \mu` exactly off a swap-invariant
+  set.
+* {forward}`MeasureTheory.MeasurePreserving.of_countable_fibers` — gluing measure-preserving maps
+  between corresponding fibers of measurable countable-valued index maps preserves the measure.
+* {forward}`MeasureTheory.MeasurePreserving.isFixedPt_of_strictMono` — a strictly increasing map of
+  a densely ordered space preserving a locally finite measure of full support fixes every point
   between two of its fixed points.
 -/
 
@@ -50,15 +54,15 @@ variable {α β : Type*} {m : MeasurableSpace β}
   [mα : MeasurableSpace α] [mβ : MeasurableSpace β]
   {μ : Measure α} {ν : Measure β} {f g : α → β}
 
-/-- If `t = f ⁻¹' s` for a measurable `s`, a measure-preserving `f` is measure-preserving between
-the restrictions of the measures to `t` and to `s`. -/
+/-- If {lean}`t = f ⁻¹' s` for a measurable {lean}`s`, a measure-preserving {lean}`f` is
+measure-preserving between the restrictions of the measures to {lean}`t` and to {lean}`s`. -/
 theorem restrict_of_preimage_eq (hf : MeasurePreserving f μ ν) {s : Set β} {t : Set α}
     (hs : MeasurableSet s) (hts : t = f ⁻¹' s) :
     MeasurePreserving f (μ.restrict t) (ν.restrict s) :=
   hts ▸ hf.restrict_preimage hs
 
-/-- If `t = e ⁻¹' s`, the inverse of a measure-preserving measurable equivalence `e` is
-measure-preserving between the restrictions of the measures to `s` and to `t`. -/
+/-- If {lean}`t = e ⁻¹' s`, the inverse of a measure-preserving measurable equivalence {lean}`e` is
+measure-preserving between the restrictions of the measures to {lean}`s` and to {lean}`t`. -/
 theorem symm_restrict_of_preimage_eq (e : α ≃ᵐ β) (he : MeasurePreserving e μ ν) {s : Set β}
     {t : Set α} (hts : t = e ⁻¹' s) : MeasurePreserving e.symm (ν.restrict s) (μ.restrict t) :=
   (hts ▸ he.restrict_preimage_emb e.measurableEmbedding s).symm e
@@ -96,8 +100,9 @@ theorem comp_ae_eq_comp_iff {γ : Type*} {e : α ≃ᵐ β} (he : MeasurePreserv
   simpa [Function.comp_def] using (he.symm e).quasiMeasurePreserving.ae_eq_comp h
 
 /-- Gluing two measure-preserving maps along a set preserves the measure when both maps pull the
-same measurable set `t` back to the gluing set `s`: on `s` the map `f` sends `μ` to `ν` restricted
-to `t`, and off `s` the map `g` sends `μ` to `ν` restricted to the complement of `t`. -/
+same measurable set {lean}`t` back to the gluing set {lean}`s`: on {lean}`s` the map {lean}`f` sends
+{lean}`μ` to {lean}`ν` restricted to {lean}`t`, and off {lean}`s` the map {lean}`g` sends {lean}`μ`
+to {lean}`ν` restricted to the complement of {lean}`t`. -/
 theorem piecewise {s : Set α} {t : Set β} {_ : DecidablePred (· ∈ s)}
     (hf : MeasurePreserving f μ ν) (hg : MeasurePreserving g μ ν) (ht : MeasurableSet t)
     (hfs : f ⁻¹' t = s) (hgs : g ⁻¹' t = s) : MeasurePreserving (s.piecewise f g) μ ν := by
@@ -137,9 +142,9 @@ variable {α : Type*} [LinearOrder α] [DenselyOrdered α] [TopologicalSpace α]
   [CompactIccSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
   {μ : Measure α} [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] {h : α → α}
 
-/-- A strictly increasing map of a densely ordered space preserving a locally finite measure of
-full support does not move a point `x` up when it fixes a point `y ≥ x`: otherwise the intervals
-`[hⁿ(x), hⁿ⁺¹(x))` would be disjoint subsets of `[x, y]` of equal positive measure. -/
+/-- A strictly increasing map of a densely ordered space preserving a locally finite measure of full
+support does not move a point {lean}`x` up when it fixes a point $`y \ge x`: otherwise the intervals
+$`[h^n(x), h^{n+1}(x))` would be disjoint subsets of $`[x, y]` of equal positive measure. -/
 theorem apply_le_self_of_strictMono (hμ : MeasurePreserving h μ μ) (hh : StrictMono h) {x y : α}
     (hxy : x ≤ y) (hy : IsFixedPt h y) : h x ≤ x := by
   by_contra! hx

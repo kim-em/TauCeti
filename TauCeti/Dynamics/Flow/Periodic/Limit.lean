@@ -15,33 +15,38 @@ import TauCeti.Dynamics.Flow.ClosedOrbit
 import TauCeti.Topology.Homotopy.AddCircle
 import TauCeti.Topology.Homotopy.Path
 import TauCeti.Topology.Homotopy.TubeNeighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of periodic orbits of a flow
 
-Let `ϕ` be a continuous flow by `ℝ` on a space `X`, and let `xᵢ` be points with return times
-`Tᵢ`, `ϕ Tᵢ xᵢ = xᵢ`, converging along a filter to `x₀` and `T₀`. This file proves the three facts
-which turn such a family of periodic orbits into a periodic orbit through `x₀`:
+Let $`\phi` be a continuous flow by $`\mathbb{R}` on a space $`X`, and let $`x_i` be points with
+return times $`T_i`, $`\phi T_i x_i = x_i`, converging along a filter to $`x_0` and $`T_0`. This
+file proves the three facts which turn such a family of periodic orbits into a periodic orbit
+through $`x_0`:
 
-* `x₀` returns at time `T₀`, `ϕ T₀ x₀ = x₀`, when `X` is Hausdorff
-  (`Flow.apply_eq_self_of_tendsto`), since the return condition is closed;
-* if the return times are positive and tend to `0`, then `x₀` is a rest point
-  (`Flow.apply_eq_self_of_tendsto_zero`): each `xᵢ` returns at every integer multiple of `Tᵢ`, and
-  these multiples approximate any given time;
-* if `T₀ > 0` and the loops `t ↦ ϕ t xᵢ` on the circles `ℝ/Tᵢℤ` become null-homotopic after a
-  continuous map `j : X → Y`, then so does the limit loop `t ↦ ϕ t x₀` on `ℝ/T₀ℤ`, when `X` is
-  locally path-connected and semilocally simply connected (`Flow.exists_nullhomotopic_of_tendsto`),
-  as for instance every manifold and every open subset of one is. Taking for `j` the identity gives
-  null-homotopy in `X`; taking for `X` an invariant open subset of a space and for `j` its inclusion
-  into a larger subset `Y` gives null-homotopy in `Y`, although the flow need not preserve `Y`
-  (`Flow.exists_nullhomotopic_of_tendsto_of_isInvariant`).
+* $`x_0` returns at time $`T_0`, $`\phi T_0 x_0 = x_0`, when $`X` is Hausdorff
+  ({forward}`Flow.apply_eq_self_of_tendsto`), since the return condition is closed;
+* if the return times are positive and tend to $`0`, then $`x_0` is a rest point
+  ({forward}`Flow.apply_eq_self_of_tendsto_zero`): each $`x_i` returns at every integer multiple of
+  $`T_i`, and these multiples approximate any given time;
+* if $`T_0 > 0` and the loops $`t \mapsto \phi t x_i` on the circles $`\mathbb{R}/T_i\mathbb{Z}`
+  become null-homotopic after a continuous map $`j : X \to Y`, then so does the limit loop
+  $`t \mapsto \phi t x_0` on $`\mathbb{R}/T_0\mathbb{Z}`, when $`X` is locally path-connected and
+  semilocally simply connected ({forward}`Flow.exists_nullhomotopic_of_tendsto`), as for instance
+  every manifold and every open subset of one is. Taking for $`j` the identity gives null-homotopy
+  in $`X`; taking for $`X` an invariant open subset of a space and for $`j` its inclusion into a
+  larger subset $`Y` gives null-homotopy in $`Y`, although the flow need not preserve $`Y`
+  ({forward}`Flow.exists_nullhomotopic_of_tendsto_of_isInvariant`).
 
 For the last statement, the limit loop lies in a tube: a chain of open sets along a partition of
 the loop, in which any two paths with common ends are homotopic. Tubes are open in the
 compact-open topology, so the nearby loops lie in the same tube, and joining the base points of a
 nearby loop and of the limit loop by a short path at both ends of the tube shows that the limit
-loop is conjugate to the nearby loop by that path. Applying `j` to this conjugation transports
-the null-homotopy of the nearby loop in `Y` to the limit loop.
+loop is conjugate to the nearby loop by that path. Applying $`j` to this conjugation transports
+the null-homotopy of the nearby loop in $`Y` to the limit loop.
 
 These are the compactness steps by which closed orbits of bounded period on nearby energy levels,
 produced by a variational or capacity argument, give a closed orbit on the limiting level, as in
@@ -49,17 +54,18 @@ the Hofer–Zehnder–Struwe almost existence theorem.
 
 ## Main results
 
-* `Flow.apply_eq_self_of_tendsto`: limits of periodic points are periodic, with the limit period.
-* `Flow.apply_eq_self_of_tendsto_zero`: limits of periodic points with periods tending to `0` are
-  rest points.
-* `Flow.exists_nullhomotopic_of_tendsto`: limits of periodic orbits of positive limit period that
-  are contractible after a continuous map are contractible after that map.
-* `Flow.exists_nullhomotopic_of_tendsto_of_isInvariant`: limits of periodic orbits in an invariant
-  open set `U ⊆ W` that are contractible in `W` are contractible in `W`.
+* {forward}`Flow.apply_eq_self_of_tendsto`: limits of periodic points are periodic, with the limit
+  period.
+* {forward}`Flow.apply_eq_self_of_tendsto_zero`: limits of periodic points with periods tending to
+  $`0` are rest points.
+* {forward}`Flow.exists_nullhomotopic_of_tendsto`: limits of periodic orbits of positive limit
+  period that are contractible after a continuous map are contractible after that map.
+* {forward}`Flow.exists_nullhomotopic_of_tendsto_of_isInvariant`: limits of periodic orbits in an
+  invariant open set $`U \subseteq W` that are contractible in $`W` are contractible in $`W`.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 4.2.
 -/
 
@@ -75,18 +81,18 @@ namespace Flow
 variable {X : Type*} [TopologicalSpace X] (ϕ : Flow ℝ X) {ι : Type*} {l : Filter ι}
   {x : ι → X} {T : ι → ℝ} {x₀ : X} {T₀ : ℝ}
 
-/-- **Limits of periodic points are periodic.** If `xᵢ → x₀` and `Tᵢ → T₀` along a nontrivial
-filter, and eventually `xᵢ` returns to itself at time `Tᵢ`, then `x₀` returns to itself at time
-`T₀`. -/
+/-- *Limits of periodic points are periodic.* If $`x_i \to x_0` and $`T_i \to T_0` along a
+nontrivial filter, and eventually $`x_i` returns to itself at time $`T_i`, then {lean}`x₀` returns
+to itself at time {lean}`T₀`. -/
 theorem apply_eq_self_of_tendsto [T2Space X] [l.NeBot] (hx : Tendsto x l (𝓝 x₀))
     (hT : Tendsto T l (𝓝 T₀)) (hper : ∀ᶠ i in l, ϕ (T i) (x i) = x i) : ϕ T₀ x₀ = x₀ :=
   tendsto_nhds_unique
     (((ϕ.continuous continuous_fst continuous_snd).tendsto (T₀, x₀)).comp (hT.prodMk_nhds hx))
     (hx.congr' (hper.mono fun _ h ↦ h.symm))
 
-/-- **Limits of fast periodic points are rest points.** If `xᵢ → x₀` along a nontrivial filter, and
-eventually `xᵢ` returns to itself at a positive time `Tᵢ`, where `Tᵢ → 0`, then `x₀` is fixed by
-the flow at every time. -/
+/-- *Limits of fast periodic points are rest points.* If $`x_i \to x_0` along a nontrivial filter,
+and eventually $`x_i` returns to itself at a positive time $`T_i`, where $`T_i \to 0`, then
+{lean}`x₀` is fixed by the flow at every time. -/
 theorem apply_eq_self_of_tendsto_zero [T2Space X] [l.NeBot] (hx : Tendsto x l (𝓝 x₀))
     (hT : Tendsto T l (𝓝 0)) (hpos : ∀ᶠ i in l, 0 < T i)
     (hper : ∀ᶠ i in l, ϕ (T i) (x i) = x i) (t : ℝ) : ϕ t x₀ = x₀ := by
@@ -102,7 +108,9 @@ theorem apply_eq_self_of_tendsto_zero [T2Space X] [l.NeBot] (hx : Tendsto x l (�
     have hz := (ϕ.periods (x i)).zsmul_mem (ϕ.mem_periods.2 hi) ⌊t / T i⌋
     rwa [ϕ.mem_periods, zsmul_eq_mul] at hz
 
-/-- The orbit segment `θ ↦ ϕ (θ τ) y`, `θ ∈ [0, 1]`, depends continuously on `(τ, y)`. -/
+/-- The orbit segment $`\theta \mapsto \phi(\theta \tau, y)`, $`\theta \in [0, 1]`, depends
+continuously on $`(\tau, y)`.
+-/
 private def orbitSegment (p : ℝ × X) : C(I, X) :=
   ⟨fun θ ↦ ϕ (θ * p.1) p.2, ϕ.continuous (by fun_prop) continuous_const⟩
 
@@ -110,14 +118,15 @@ private theorem continuous_orbitSegment : Continuous ϕ.orbitSegment :=
   ContinuousMap.continuous_of_continuous_uncurry _
     (ϕ.continuous (by fun_prop) (continuous_snd.comp continuous_fst))
 
-/-- The orbit segment of a point returning at time `τ`, as a based loop. -/
+/-- The orbit segment of a point returning at time {lean}`τ`, as a based loop. -/
 private def orbitLoop {τ : ℝ} {y : X} (hy : ϕ τ y = y) : Path y y where
   toContinuousMap := ϕ.orbitSegment (τ, y)
   source' := by simp [orbitSegment, ϕ.map_zero_apply]
   target' := by simpa [orbitSegment] using hy
 
-/-- The loop `t ↦ j (ϕ t y)` on `ℝ/τℤ` is null-homotopic exactly when the image under `j` of the
-orbit segment `θ ↦ ϕ (θ τ) y` is homotopic to the constant loop. -/
+/-- The loop {lean}`fun t : ℝ => j (ϕ t y)` on $`\mathbb{R}/\tau\mathbb{Z}` is null-homotopic
+exactly when the image under {lean}`j` of the orbit segment $`\theta \mapsto \phi(\theta \tau, y)`
+is homotopic to the constant loop. -/
 private theorem nullhomotopic_iff_orbitLoop {Y : Type*} [TopologicalSpace Y] (j : C(X, Y))
     {τ : ℝ} [Fact (0 < τ)] {y : X} (hy : ϕ τ y = y) {g : C(AddCircle τ, Y)}
     (hg : ∀ t : ℝ, g t = j (ϕ t y)) :
@@ -125,11 +134,13 @@ private theorem nullhomotopic_iff_orbitLoop {Y : Type*} [TopologicalSpace Y] (j 
   g.nullhomotopic_iff_homotopic_refl _ fun θ ↦ by
     simp [orbitLoop, orbitSegment, hg]
 
-/-- **Limits of contractible periodic orbits are contractible.** Let `X` be locally path-connected
-and semilocally simply connected, and let `j : X → Y` be continuous. Suppose that `xᵢ → x₀` and
-`Tᵢ → T₀ > 0` along a nontrivial filter, that `x₀` returns to itself at time `T₀` and eventually
-`xᵢ` at time `Tᵢ`, and that eventually the loop `t ↦ j (ϕ t xᵢ)` lifts to a null-homotopic map
-`ℝ/Tᵢℤ → Y`. Then the loop `t ↦ j (ϕ t x₀)` lifts to a null-homotopic map `ℝ/T₀ℤ → Y`. -/
+/-- *Limits of contractible periodic orbits are contractible.* Let {lean}`X` be locally
+path-connected and semilocally simply connected, and let $`j : X \to Y` be continuous. Suppose that
+$`x_i \to x_0` and $`T_i \to T_0 > 0` along a nontrivial filter, that {lean}`x₀` returns to itself
+at time {lean}`T₀` and eventually $`x_i` at time $`T_i`, and that eventually the loop
+$`t \mapsto j(\phi(t, x_i))` lifts to a null-homotopic map $`\mathbb{R}/T_i\mathbb{Z} \to Y`. Then
+the loop {lean}`fun t : ℝ => j (ϕ t x₀)` lifts to a null-homotopic map
+$`\mathbb{R}/T_0\mathbb{Z} \to Y`. -/
 theorem exists_nullhomotopic_of_tendsto [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] [l.NeBot] {Y : Type*} [TopologicalSpace Y] (j : C(X, Y))
     (hx : Tendsto x l (𝓝 x₀)) (hT : Tendsto T l (𝓝 T₀)) (hT₀ : 0 < T₀) (h₀ : ϕ T₀ x₀ = x₀)
@@ -178,14 +189,15 @@ theorem exists_nullhomotopic_of_tendsto [LocallyPathConnectedSpace X]
   exact Path.Homotopic.trans_right_cancel <| key.trans <|
     (Path.Homotopic.trans_right_of_nullhomotopic hγ).trans (Path.Homotopic.refl_trans _).symm
 
-/-- **Limits of periodic orbits contractible in a subset.** Let `X` be strongly locally
-contractible, as every manifold is, and let `U ⊆ W` be an open set invariant under `ϕ`. Suppose that
-`xᵢ → x₀` and `Tᵢ → T₀ > 0` along a nontrivial filter, with `x₀ ∈ U` returning to itself at time
-`T₀` and eventually `xᵢ ∈ U` returning to itself at time `Tᵢ`, and that eventually the loop
-`t ↦ ϕ t xᵢ` lifts to a null-homotopic map `ℝ/Tᵢℤ → W`. Then the loop `t ↦ ϕ t x₀` lifts to a
-null-homotopic map `ℝ/T₀ℤ → W`. The flow need not preserve `W`: the statement applies
-`exists_nullhomotopic_of_tendsto` to the flow restricted to `U` and to the inclusion of `U`
-into `W`. -/
+/-- *Limits of periodic orbits contractible in a subset.* Let {lean}`X` be strongly locally
+contractible, as every manifold is, and let $`U \subseteq W` be an open set invariant under
+{lean}`ϕ`. Suppose that $`x_i \to x_0` and $`T_i \to T_0 > 0` along a nontrivial filter, with
+$`x_0 \in U` returning to itself at time {lean}`T₀` and eventually $`x_i \in U` returning to itself
+at time $`T_i`, and that eventually the loop $`t \mapsto \phi t x_i` lifts to a null-homotopic map
+$`\mathbb{R}/T_i\mathbb{Z} \to W`. Then the loop $`t \mapsto \phi t x_0` lifts to a null-homotopic
+map $`\mathbb{R}/T_0\mathbb{Z} \to W`. The flow need not preserve {lean}`W`: the statement applies
+{name}`exists_nullhomotopic_of_tendsto` to the flow restricted to {lean}`U` and to the inclusion of
+{lean}`U` into {lean}`W`. -/
 theorem exists_nullhomotopic_of_tendsto_of_isInvariant [StronglyLocallyContractibleSpace X]
     [l.NeBot] {U W : Set X} (hU : IsOpen U) (hinv : IsInvariant ϕ U) (hUW : U ⊆ W)
     (hxU : ∀ᶠ i in l, x i ∈ U) (hx₀ : x₀ ∈ U) (hx : Tendsto x l (𝓝 x₀))

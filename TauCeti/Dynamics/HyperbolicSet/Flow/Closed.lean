@@ -8,30 +8,36 @@ module
 public import TauCeti.Dynamics.HyperbolicSet.Flow.TimeChange
 public import TauCeti.Dynamics.HyperbolicSet.Flow.Uniqueness
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable and unstable bundles of a hyperbolic set of a flow are closed
 
-Let `Λ` be a closed hyperbolic set of a `C¹` flow `g`, with a hyperbolic splitting
-`E^s ⊕ ℝX ⊕ E^u` with constants `C` and `κ`, for a continuous Riemannian metric. The set of
-tangent vectors `v` with base point `x ∈ Λ` and `v ∈ E^s_x` is closed in the total space of the
-tangent bundle (`TauCeti.FlowHyperbolicSplitting.isClosed_stableBundle`), and likewise for `E^u`
-(`TauCeti.FlowHyperbolicSplitting.isClosed_unstableBundle`). On a Hausdorff manifold the
-closedness of `Λ` follows from its compactness (`TauCeti.IsFlowHyperbolicSet.isClosed_stableBundle`,
-`TauCeti.IsFlowHyperbolicSet.isClosed_unstableBundle`).
+Let $`\Lambda` be a closed hyperbolic set of a $`C^1` flow $`g`, with a hyperbolic splitting
+$`E^s \oplus \mathbb{R}X \oplus E^u` with constants $`C` and $`\kappa`, for a continuous Riemannian
+metric. The set of tangent vectors $`v` with base point $`x \in \Lambda` and $`v \in E^s_x` is
+closed in the total space of the tangent bundle
+({forward}`TauCeti.FlowHyperbolicSplitting.isClosed_stableBundle`), and likewise for $`E^u`
+({forward}`TauCeti.FlowHyperbolicSplitting.isClosed_unstableBundle`). On a Hausdorff manifold the
+closedness of $`\Lambda` follows from its compactness
+({forward}`TauCeti.IsFlowHyperbolicSet.isClosed_stableBundle`,
+{forward}`TauCeti.IsFlowHyperbolicSet.isClosed_unstableBundle`).
 
-The proof identifies the stable bundle with the set of vectors `v` over `Λ` satisfying
-`|Dg^t v| ≤ Ce^(−κt)|v|` for every `t ≥ 0`. These inequalities force `|Dg^t v| → 0`, so such
-vectors are stable by the characterisation of the stable subspaces
-(`TauCeti.FlowHyperbolicSplitting.mem_stable_iff_tendsto_norm_mfderiv`). Each inequality defines a
-closed set, since the tangent map of the `C¹` map `g^t` and the norm of the continuous metric are
-continuous on the total space. The unstable case is the stable case of the reversed flow.
+The proof identifies the stable bundle with the set of vectors $`v` over $`\Lambda` satisfying
+$`|Dg^t v| \le C e^{-\kappa t} |v|` for every $`t \ge 0`. These inequalities force
+$`|Dg^t v| \to 0`, so such vectors are stable by the characterisation of the stable subspaces
+({name}`TauCeti.FlowHyperbolicSplitting.mem_stable_iff_tendsto_norm_mfderiv`). Each inequality
+defines a closed set, since the tangent map of the $`C^1` map $`g^t` and the norm of the continuous
+metric are continuous on the total space. The unstable case is the stable case of the reversed flow.
 
-Closedness of the bundles is the input to the continuity of `x ↦ E^s_x` and `x ↦ E^u_x` on `Λ`.
+Closedness of the bundles is the input to the continuity of $`x \mapsto E^s_x` and
+$`x \mapsto E^u_x` on $`\Lambda`.
 
 ## References
 
-* A. Katok, B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems* (1995),
+* A. Katok, B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_ (1995),
   §6.4.
 -/
 
@@ -54,13 +60,13 @@ namespace FlowHyperbolicSplitting
 
 variable {g : Flow ℝ M} {Λ : Set M} (S : FlowHyperbolicSplitting I g Λ)
 
-/-- The stable bundle of a hyperbolic splitting of a flow: the tangent vectors `v` with base
-point `x ∈ Λ` and `v ∈ E^s_x`. -/
+/-- The stable bundle of a hyperbolic splitting of a flow: the tangent vectors $`v` with base
+point $`x \in \Lambda` and $`v \in E^s_x`. -/
 def stableBundle : Set (TangentBundle I M) :=
   {v | v.proj ∈ Λ ∧ v.snd ∈ S.stable v.proj}
 
-/-- The unstable bundle of a hyperbolic splitting of a flow: the tangent vectors `v` with base
-point `x ∈ Λ` and `v ∈ E^u_x`. -/
+/-- The unstable bundle of a hyperbolic splitting of a flow: the tangent vectors $`v` with base
+point $`x \in \Lambda` and $`v \in E^u_x`. -/
 def unstableBundle : Set (TangentBundle I M) :=
   {v | v.proj ∈ Λ ∧ v.snd ∈ S.unstable v.proj}
 
@@ -86,8 +92,8 @@ theorem unstableBundle_reverse : S.reverse.unstableBundle = S.stableBundle := by
   ext
   rfl
 
-/-- The stable bundle of a hyperbolic set of a flow is the set of tangent vectors over `Λ`
-satisfying the hyperbolicity estimates `|Dg^t v| ≤ Ce^(−κt)|v|` for every `t ≥ 0`. -/
+/-- The stable bundle of a hyperbolic set of a flow is the set of tangent vectors over {lean}`Λ`
+satisfying the hyperbolicity estimates $`|Dg^t v| \le C e^{-\kappa t} |v|` for every $`t \ge 0`. -/
 theorem stableBundle_eq (h : IsFlowHyperbolicSet I g Λ) :
     S.stableBundle = TotalSpace.proj ⁻¹' Λ ∩ ⋂ t : ℝ, ⋂ _ : 0 ≤ t,
       {v | ‖mfderiv I I (g t) v.proj v.snd‖ ≤ S.C * Real.exp (-(S.rate * t)) * ‖v.snd‖} := by
@@ -99,9 +105,9 @@ theorem stableBundle_eq (h : IsFlowHyperbolicSet I g Λ) :
     (squeeze_zero' (Eventually.of_forall fun _ ↦ norm_nonneg _)
       ((eventually_ge_atTop 0).mono fun t ht ↦ hv t ht) (S.tendsto_C_mul_exp_mul ‖v.snd‖))
 
-/-- **The stable bundle of a closed hyperbolic set of a flow is closed.** Over a closed hyperbolic
-set `Λ` of a flow, the tangent vectors `v` with base point `x ∈ Λ` and `v ∈ E^s_x` form a closed
-subset of the tangent bundle. -/
+/-- *The stable bundle of a closed hyperbolic set of a flow is closed.* Over a closed hyperbolic set
+{lean}`Λ` of a flow, the tangent vectors $`v` with base point $`x \in \Lambda` and $`v \in E^s_x`
+form a closed subset of the tangent bundle. -/
 theorem isClosed_stableBundle (h : IsFlowHyperbolicSet I g Λ) (hΛ : IsClosed Λ) :
     IsClosed S.stableBundle := by
   rw [S.stableBundle_eq h]
@@ -110,9 +116,9 @@ theorem isClosed_stableBundle (h : IsFlowHyperbolicSet I g Λ) (hΛ : IsClosed �
   exact (h.contMDiff.comp (contMDiff_const.prodMk contMDiff_id)).isClosed_setOf_norm_mfderiv_le
     le_rfl _
 
-/-- **The unstable bundle of a closed hyperbolic set of a flow is closed.** Over a closed
-hyperbolic set `Λ` of a flow, the tangent vectors `v` with base point `x ∈ Λ` and `v ∈ E^u_x`
-form a closed subset of the tangent bundle. -/
+/-- *The unstable bundle of a closed hyperbolic set of a flow is closed.* Over a closed hyperbolic
+set {lean}`Λ` of a flow, the tangent vectors $`v` with base point $`x \in \Lambda` and
+$`v \in E^u_x` form a closed subset of the tangent bundle. -/
 theorem isClosed_unstableBundle (h : IsFlowHyperbolicSet I g Λ) (hΛ : IsClosed Λ) :
     IsClosed S.unstableBundle := by
   rw [← S.stableBundle_reverse]

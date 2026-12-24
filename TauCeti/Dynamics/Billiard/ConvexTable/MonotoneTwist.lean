@@ -10,28 +10,33 @@ public import TauCeti.Dynamics.TwistMap.OpenStrip.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Dynamics.Billiard.ConvexTable.TwistLift
 import TauCeti.Dynamics.TwistMap.OpenStrip.OfClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The billiard lift of a convex table is a monotone twist map of the open strip
 
-Let `γ` be a convex table of perimeter `ℓ`, of class `C^k`, with billiard lift
-`F(s, δ) = (s₁, δ₁)` (`TauCeti.ConvexTable.billiardLift`). On the open strip `ℝ × (0, π)` the lift
-is a homeomorphism onto the strip, the open partial homeomorphism underlying
-`TauCeti.ConvexTable.billiardLiftPartialDiffeomorph`, and:
+Let $`\gamma` be a convex table of perimeter $`\mathcal{l}`, of class $`C^k`, with billiard lift
+$`F(s, \delta) = (s_1, \delta_1)` ({name}`TauCeti.ConvexTable.billiardLift`). On the open strip
+$`\mathbb{R} \times (0, \pi)` the lift is a homeomorphism onto the strip, the open partial
+homeomorphism underlying {name}`TauCeti.ConvexTable.billiardLiftPartialDiffeomorph`, and:
 
 * for every table it is a positive twist lift of the open strip
-  (`TauCeti.ConvexTable.isOpenStripTwistLift_billiardLiftPartialDiffeomorph`): it commutes with
-  the deck translation, its exit parameter `s₁(s, ·)` is strictly increasing, and `δ₁ → 0` as
-  `δ → 0`, `δ₁ → π` as `δ → π`, uniformly in `s`. This is the twist lift of the closed strip
-  (`TauCeti.ConvexTable.isTwistLift_closedBilliardLift`) read on the open strip
-  (`TauCeti.IsTwistLift.isOpenStripTwistLift`).
-* for `k ≥ 2` it is a monotone twist map of the open strip in the coordinates `(s, δ)`
-  (`TauCeti.ConvexTable.isMonotoneTwistMap_billiardLiftPartialDiffeomorph`): a `C¹`
-  diffeomorphism of the strip with `∂s₁/∂δ > 0` (`TauCeti.ConvexTable.deriv_exitParam_pos`).
+  ({forward}`TauCeti.ConvexTable.isOpenStripTwistLift_billiardLiftPartialDiffeomorph`): it commutes
+  with the deck translation, its exit parameter $`s_1(s, \cdot)` is strictly increasing, and
+  $`\delta_1 \to 0` as $`\delta \to 0`, $`\delta_1 \to \pi` as $`\delta \to \pi`, uniformly in $`s`.
+  This is the twist lift of the closed strip
+  ({name}`TauCeti.ConvexTable.isTwistLift_closedBilliardLift`) read on the open strip
+  ({name}`TauCeti.IsTwistLift.isOpenStripTwistLift`).
+* for $`k \ge 2` it is a monotone twist map of the open strip in the coordinates $`(s, \delta)`
+  ({forward}`TauCeti.ConvexTable.isMonotoneTwistMap_billiardLiftPartialDiffeomorph`): a $`C^1`
+  diffeomorphism of the strip with $`\partial s_1/\partial\delta > 0`
+  ({name}`TauCeti.ConvexTable.deriv_exitParam_pos`).
 
 ## References
 
-* A. Katok and B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*, Cambridge
+* A. Katok and B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_, Cambridge
   University Press, 1995, Section 9.2.
 -/
 
@@ -48,12 +53,13 @@ namespace ConvexTable
 
 variable {k : ℕ∞} {ℓ : ℝ} [Fact (0 < ℓ)] (T : ConvexTable k ℓ)
 
-/-- **The billiard lift is a twist lift of the open strip.** For every convex table the billiard
-lift, as the open partial homeomorphism underlying
-`TauCeti.ConvexTable.billiardLiftPartialDiffeomorph` (for any admissible smoothness `n`), is a
-positive twist lift with period `ℓ` on the open strip `ℝ × (0, π)`: it commutes with the deck
-translation, the exit parameter `s₁(s, ·)` is strictly increasing, and `δ₁` tends to `0` as `δ`
-does and to `π` as `δ` does, uniformly in `s`. -/
+/-- *The billiard lift is a twist lift of the open strip.* For every convex table the billiard lift,
+as the open partial homeomorphism underlying
+{name}`TauCeti.ConvexTable.billiardLiftPartialDiffeomorph` (for any admissible smoothness
+{lean}`n`), is a positive twist lift with period {lean}`ℓ` on the open strip
+$`\mathbb{R} \times (0, \pi)`: it commutes with the deck translation, the exit parameter
+$`s_1(s, \cdot)` is strictly increasing, and $`\delta_1` tends to $`0` as $`\delta` does and to
+$`\pi` as $`\delta` does, uniformly in $`s`. -/
 theorem isOpenStripTwistLift_billiardLiftPartialDiffeomorph {n : WithTop ℕ∞} (hn : n + 1 ≤ k) :
     IsOpenStripTwistLift ℓ (Ioo 0 Real.pi)
       (T.billiardLiftPartialDiffeomorph hn).toOpenPartialHomeomorph :=
@@ -63,8 +69,8 @@ theorem isOpenStripTwistLift_billiardLiftPartialDiffeomorph {n : WithTop ℕ∞}
       rw [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph, coe_billiardLiftPartialDiffeomorph]
       exact T.closedBilliardLift_of_mem_Ioo x hy
 
-/-- On the strip, the derivative of the billiard lift in the direction `(0, 1)` has first
-component `∂s₁/∂δ`, for a table of class `C²`. -/
+/-- On the strip, the derivative of the billiard lift in the direction $`(0, 1)` has first
+component $`\partial s_1/\partial\delta`, for a table of class $`C^2`. -/
 theorem fderiv_billiardLift_apply_zero_one_fst (hk : 2 ≤ k) {s δ : ℝ}
     (hδ : δ ∈ Ioo 0 Real.pi) :
     (fderiv ℝ T.billiardLift (s, δ) (0, 1)).1 = deriv (T.exitParam s) δ := by
@@ -80,11 +86,12 @@ theorem fderiv_billiardLift_apply_zero_one_fst (hk : 2 ≤ k) {s δ : ℝ}
     exact T.billiardLift_fst hδ'
   exact (h.congr_of_eventuallyEq he.symm).deriv.symm
 
-/-- **The billiard map is a monotone twist map.** For a convex table of class `C^k`, `k ≥ 2`, the
+/-- *The billiard map is a monotone twist map.* For a convex table of class $`C^k`, $`k \ge 2`, the
 billiard lift, as the open partial homeomorphism underlying
-`TauCeti.ConvexTable.billiardLiftPartialDiffeomorph` (for any admissible smoothness `n`), is a
-monotone twist map with period `ℓ` of the open strip `ℝ × (0, π)` in the coordinates `(s, δ)`: a
-`C¹` diffeomorphism of the strip, a positive twist lift preserving both ends, with `∂s₁/∂δ > 0`
+{name}`TauCeti.ConvexTable.billiardLiftPartialDiffeomorph` (for any admissible smoothness
+{lean}`n`), is a monotone twist map with period {lean}`ℓ` of the open strip
+$`\mathbb{R} \times (0, \pi)` in the coordinates $`(s, \delta)`: a $`C^1` diffeomorphism of the
+strip, a positive twist lift preserving both ends, with $`\partial s_1/\partial\delta > 0`
 everywhere (Katok–Hasselblatt, Section 9.2). -/
 theorem isMonotoneTwistMap_billiardLiftPartialDiffeomorph (hk : 2 ≤ k) {n : WithTop ℕ∞}
     (hn : n + 1 ≤ k) :

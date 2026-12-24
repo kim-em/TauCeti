@@ -9,6 +9,8 @@ public import Mathlib.Basic.NNReal.Defs
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Effective rates for the Hadamard–Perron theorem
 
@@ -19,10 +21,10 @@ and graph-transform contraction.
 
 ## References
 
-* V. Climenhaga and Y. Pesin, *Hadamard–Perron theorems and effective hyperbolicity*,
+* V. Climenhaga and Y. Pesin, _Hadamard–Perron theorems and effective hyperbolicity_,
   Ergodic Theory Dynam. Systems (2016), Theorem 11.1.
-  <https://arxiv.org/abs/1303.2375>
-* A. Katok and B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*,
+  {url}`https://arxiv.org/abs/1303.2375`
+* A. Katok and B. Hasselblatt, _Introduction to the Modern Theory of Dynamical Systems_,
   Cambridge University Press (1995), Theorem 6.2.8.
 -/
 
@@ -32,7 +34,7 @@ open scoped NNReal
 
 namespace TauCeti.HadamardPerron
 
-/-- The complementary cone increment rate `λ′` after a derivative perturbation
+/-- The complementary cone increment rate $`\lambda'` after a derivative perturbation
 (Climenhaga–Pesin 2016, Theorem 11.1). -/
 noncomputable def stableRate (lam : ℝ) (γ δ : ℝ≥0) : ℝ :=
   lam + (1 + (γ : ℝ)⁻¹) * δ
@@ -43,7 +45,7 @@ theorem stableRate_def (lam : ℝ) (γ δ : ℝ≥0) :
 @[simp] theorem stableRate_zero (lam : ℝ) (γ : ℝ≥0) :
     stableRate lam γ 0 = lam := by simp [stableRate_def]
 
-/-- The reduced unstable expansion rate `μ′` after a perturbation and cone conversion
+/-- The reduced unstable expansion rate $`\mu'` after a perturbation and cone conversion
 (Climenhaga–Pesin 2016, Theorem 11.1). -/
 noncomputable def unstableRate (μ : ℝ) (γ δ : ℝ≥0) : ℝ :=
   (μ - (1 + (γ : ℝ)) * δ) / (1 + (γ : ℝ))

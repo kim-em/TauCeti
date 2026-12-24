@@ -7,58 +7,63 @@ module
 
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The λ-lemma for nonlinear maps near a hyperbolic fixed point
 
-Let `F` be a map of a product `Eₛ × Eᵤ` of a normed group `Eₛ` and a real Banach space `Eᵤ`,
-defined near the origin. Write `x` for the stable and `y` for the unstable coordinate, and work on
-the box `‖x‖ ≤ r`, `‖y‖ ≤ r`. Suppose that on this box
+Let $`F` be a map of a product $`E_s \times E_u` of a normed group $`E_s` and a real Banach space
+$`E_u`, defined near the origin. Write $`x` for the stable and $`y` for the unstable coordinate, and
+work on the box $`\|x\| \le r`, $`\|y\| \le r`. Suppose that on this box
 
-* the unstable axis `x = 0` and the stable axis `y = 0` are invariant: `(F (0, y)).1 = 0` and
-  `(F (x, 0)).2 = 0`;
-* the stable component contracts: `(F p).1` is `k`-Lipschitz in `x` with `k < 1`, and its
-  dependence on `y` is `ε`-Lipschitz on the box and `η`-Lipschitz for every `η > 0` on a thin
-  enough slab `‖x‖ ≤ δ` around the unstable axis;
-* the unstable component expands: `y ↦ (F p).2` differs from an invertible linear map `B` by an
-  `ε`-Lipschitz error, with `‖B⁻¹‖⁻¹` larger than `1` plus a multiple of `ε`.
+* the unstable axis $`x = 0` and the stable axis $`y = 0` are invariant: $`F(0, y)_1 = 0` and
+  $`F(x, 0)_2 = 0`;
+* the stable component contracts: $`F(p)_1` is $`k`-Lipschitz in $`x` with $`k < 1`, and its
+  dependence on $`y` is $`\varepsilon`-Lipschitz on the box and $`\eta`-Lipschitz for every
+  $`\eta > 0` on a thin enough slab $`\|x\| \le \delta` around the unstable axis;
+* the unstable component expands: $`y \mapsto F(p)_2` differs from an invertible linear map $`B` by
+  an $`\varepsilon`-Lipschitz error, with $`\|B^{-1}\|^{-1}` larger than $`1` plus a multiple of
+  $`\varepsilon`.
 
 These are the conditions satisfied, on a small enough box, by a map with a hyperbolic fixed point at
 the origin and uniformly continuous derivative near it, in coordinates that straighten its local
-stable and unstable manifolds onto the two axes and for a norm on `Eₛ` adapted to the contraction:
-the derivative of `(F p).1` in `y` vanishes on the unstable axis, so the `y`-dependence is small
-near that axis. `TauCeti.Dynamics.LambdaLemma.ContDiff` checks them for a `C¹` map and states the
-λ-lemma in that form.
+stable and unstable manifolds onto the two axes and for a norm on $`E_s` adapted to the contraction:
+the derivative of $`F(p)_1` in $`y` vanishes on the unstable axis, so the $`y`-dependence is small
+near that axis. {module -checked}`TauCeti.Dynamics.LambdaLemma.ContDiff` checks them for a $`C^1`
+map and states the λ-lemma in that form.
 
-The **λ-lemma** (inclination lemma) says that the forward images of a disc crossing the stable axis
-accumulate on the unstable axis, as graphs converging in `C¹`. This file proves it in Lipschitz
-form (`TauCeti.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`): if `g₀` is a
-map on the ball of radius `ρ₀` of `Eᵤ` whose Lipschitz constant is at most a slope bound `S`
-preserved by `F`, its graph `D = {(g₀ y, y)}` is a disc through the point `(g₀ 0, 0)` of the stable
-axis. Then for every large `n`, the image `Fⁿ(D)` contains the graph of a map `gₙ` on the whole
-ball of radius `r`, and the maps `gₙ` tend to zero uniformly with Lipschitz constants tending to
-zero. Unlike the λ-lemma for linear hyperbolic maps
-(`TauCeti.exists_graph_tendstoUniformlyOn_iteratedFDeriv`), no linearizing chart is assumed.
+The *λ-lemma* (inclination lemma) says that the forward images of a disc crossing the stable axis
+accumulate on the unstable axis, as graphs converging in $`C^1`. This file proves it in Lipschitz
+form ({forward}`TauCeti.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`): if
+$`g_0` is a map on the ball of radius $`\rho_0` of $`E_u` whose Lipschitz constant is at most a
+slope bound $`S` preserved by $`F`, its graph $`D = \{(g_0(y), y)\}` is a disc through the point
+$`(g_0 0, 0)` of the stable axis. Then for every large $`n`, the image $`F^n(D)` contains the graph
+of a map $`g_n` on the whole ball of radius $`r`, and the maps $`g_n` tend to zero uniformly with
+Lipschitz constants tending to zero. Unlike the λ-lemma for linear hyperbolic maps
+({name (scope := "TauCeti.Dynamics.LambdaLemma")}`TauCeti.exists_graph_tendstoUniformlyOn_iteratedFDeriv`),
+no linearizing chart is assumed.
 
-The proof is the graph transform. The image under `F` of the graph of a map `g` on the ball of
-radius `ρ` is the graph of a map on the ball of radius `m ρ`, where `m > 1` bounds the expansion
-of `y ↦ (F (g y, y)).2`. This map approximates `B` on the ball, so it is onto a ball of radius
-`m ρ` and expands distances by at least `m` (`ApproximatesLinearOn`); composing `F` with a right
-inverse of it gives the new graph map. Its sup norm is at most `k` times that of `g`, so it tends
-to zero geometrically. Its Lipschitz constant is at most `(k L + η) / m` when `g` is
-`L`-Lipschitz and takes values in the slab where the `y`-dependence of `(F p).1` is
-`η`-Lipschitz. Once the graphs are in that slab, the Lipschitz constants therefore approach
-`η / (m - k)`, and `η` is arbitrary. The domains grow by the factor `m` until they fill the ball of
-radius `r`.
+The proof is the graph transform. The image under $`F` of the graph of a map $`g` on the ball of
+radius $`\rho` is the graph of a map on the ball of radius $`m \rho`, where $`m > 1` bounds the
+expansion of $`y \mapsto F(g(y), y)_2`. This map approximates $`B` on the ball, so it is onto a ball
+of radius $`m \rho` and expands distances by at least $`m` ({name}`ApproximatesLinearOn`); composing
+$`F` with a right inverse of it gives the new graph map. Its sup norm is at most $`k` times that of
+$`g`, so it tends to zero geometrically. Its Lipschitz constant is at most $`(k L + \eta) / m` when
+$`g` is $`L`-Lipschitz and takes values in the slab where the $`y`-dependence of $`F(p)_1` is
+$`\eta`-Lipschitz. Once the graphs are in that slab, the Lipschitz constants therefore approach
+$`\eta / (m - k)`, and $`\eta` is arbitrary. The domains grow by the factor $`m` until they fill the
+ball of radius $`r`.
 
 ## Main results
 
-* `TauCeti.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`: **the λ-lemma**
-  in Lipschitz form.
+* {forward}`TauCeti.exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn`: *the
+  λ-lemma* in Lipschitz form.
 
 ## References
 
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2,
   §7 (the λ-lemma and its proof by the graph transform).
 -/
 
@@ -72,17 +77,18 @@ namespace TauCeti
 variable {Eₛ Eᵤ : Type*} [NormedAddCommGroup Eₛ] [NormedAddCommGroup Eᵤ] [NormedSpace ℝ Eᵤ]
   {F : Eₛ × Eᵤ → Eₛ × Eᵤ} {B : Eᵤ ≃L[ℝ] Eᵤ} {r : ℝ} {k ε : ℝ≥0}
 
-/-- The graph transform: the map whose graph over `Eᵤ` is the image under `F` of the graph
-`{(g y, y)}` of `g` over the closed ball of radius `ρ`. It reads the image point over `z` through a
-preimage of `z` under `y ↦ (F (g y, y)).2`, and is meaningful where such a preimage exists. -/
+/-- The graph transform: the map whose graph over {lean}`Eᵤ` is the image under {lean}`F` of the
+graph $`\{(g(y), y)\}` of {lean}`g` over the closed ball of radius {lean}`ρ`. It reads the image
+point over $`z` through a preimage of $`z` under $`y \mapsto F(g(y), y)_2`, and is meaningful where
+such a preimage exists. -/
 private noncomputable def graphTransform (F : Eₛ × Eᵤ → Eₛ × Eᵤ) (ρ : ℝ) (g : Eᵤ → Eₛ) :
     Eᵤ → Eₛ :=
   fun z ↦ (F (g (invFunOn (fun y ↦ (F (g y, y)).2) (closedBall 0 ρ) z),
     invFunOn (fun y ↦ (F (g y, y)).2) (closedBall 0 ρ) z)).1
 
-/-- Along the graph of an `S`-Lipschitz map `g` over the ball of radius `ρ`, the unstable
-component `y ↦ (F (g y, y)).2` expands distances by at least `m` and covers the ball of radius
-`m ρ`. -/
+/-- Along the graph of an {lean}`S`-Lipschitz map {lean}`g` over the ball of radius {lean}`ρ`, the
+unstable component $`y \mapsto F(g(y), y)_2` expands distances by at least {lean}`m` and covers the
+ball of radius $`m \rho`. -/
 private theorem mul_norm_sub_le_and_exists_snd_eq [CompleteSpace Eᵤ]
     (hF₂₀ : ∀ x ∈ closedBall (0 : Eₛ) r, (F (x, 0)).2 = 0)
     (hF₂ : ∀ p ∈ closedBall (0 : Eₛ) r ×ˢ closedBall (0 : Eᵤ) r,
@@ -123,11 +129,12 @@ private theorem mul_norm_sub_le_and_exists_snd_eq [CompleteSpace Eᵤ]
     rw [h0] at this
     exact this (closedBall_subset_closedBall (mul_le_mul_of_nonneg_right hmle hρ) hz)
 
-/-- One step of the graph transform. Over the ball of radius `m ρ`, the image under `F` of the
-graph of `g` over the ball of radius `ρ` is the graph of `graphTransform F ρ g`, whose Lipschitz
-constant is at most `(k L + η) / m` and whose sup norm is at most `k s`, when `g` is `L`-Lipschitz
-with sup norm at most `s`, and `η` bounds the `y`-dependence of `(F p).1` on the slab of width
-`δ ≥ s`. -/
+/-- One step of the graph transform. Over the ball of radius $`m \rho`, the image under {lean}`F` of
+the graph of {lean}`g` over the ball of radius {lean}`ρ` is the graph of
+{lean}`graphTransform F ρ g`, whose Lipschitz constant is at most $`(k L + \eta) / m` and whose sup
+norm is at most {lean}`k * s`, when {lean}`g` is {lean}`L`-Lipschitz with sup norm at most
+{lean}`s`, and {lean}`η` bounds the $`y`-dependence of $`F(p)_1` on the slab of width
+$`\delta \ge s`. -/
 private theorem graphTransform_spec [CompleteSpace Eᵤ]
     (hF₁₀ : ∀ y ∈ closedBall (0 : Eᵤ) r, (F (0, y)).1 = 0)
     (hF₂₀ : ∀ x ∈ closedBall (0 : Eₛ) r, (F (x, 0)).2 = 0)
@@ -182,15 +189,15 @@ private theorem graphTransform_spec [CompleteSpace Eᵤ]
     simp only [sub_zero, sub_self, norm_zero, mul_zero, add_zero] at this
     exact this.trans (mul_le_mul_of_nonneg_left (hgs y hy) k.coe_nonneg)
 
-/-- The iterated graph transform, starting from `g₀` on the ball of radius `ρ₀` and transforming
-the `n`-th map on the ball of radius `min (m ^ n * ρ₀) r`. -/
+/-- The iterated graph transform, starting from {lean}`g₀` on the ball of radius {lean}`ρ₀` and
+transforming the $`n`-th map on the ball of radius $`\min(m^n \cdot \rho_0, r)`. -/
 private noncomputable def graphIter (F : Eₛ × Eᵤ → Eₛ × Eᵤ) (m : ℝ≥0) (ρ₀ r : ℝ)
     (g₀ : Eᵤ → Eₛ) : ℕ → Eᵤ → Eₛ
   | 0 => g₀
   | n + 1 => graphTransform F (min (m ^ n * ρ₀) r) (graphIter F m ρ₀ r g₀ n)
 
-/-- One step of the iterated graph transform, from the ball of radius `min (m ^ n * ρ₀) r` to the
-ball of radius `min (m ^ (n + 1) * ρ₀) r`. -/
+/-- One step of the iterated graph transform, from the ball of radius {lean}`min (m ^ n * ρ₀) r` to
+the ball of radius {lean}`min (m ^ (n + 1) * ρ₀) r`. -/
 private theorem graphIter_succ [CompleteSpace Eᵤ]
     (hF₁₀ : ∀ y ∈ closedBall (0 : Eᵤ) r, (F (0, y)).1 = 0)
     (hF₂₀ : ∀ x ∈ closedBall (0 : Eₛ) r, (F (x, 0)).2 = 0)
@@ -225,9 +232,9 @@ private theorem graphIter_succ [CompleteSpace Eᵤ]
     exact min_le_min le_rfl (le_mul_of_one_le_left hr (by exact_mod_cast hm))
   exact ⟨fun z hz ↦ h₁ z (hsub hz), h₂.mono hsub, fun z hz ↦ h₃ z (hsub hz)⟩
 
-/-- The invariants of the iterated graph transform: the `n`-th map is defined on the ball of
-radius `min (m ^ n * ρ₀) r`, its graph lies in the `n`-th image of the initial graph, it is
-`S`-Lipschitz, and its sup norm is at most `k ^ n * r`. -/
+/-- The invariants of the iterated graph transform: the {lean}`n`-th map is defined on the ball of
+radius {lean}`min (m ^ n * ρ₀) r`, its graph lies in the {lean}`n`-th image of the initial graph, it
+is {lean}`S`-Lipschitz, and its sup norm is at most $`k^n \cdot r`. -/
 private theorem graphIter_spec [CompleteSpace Eᵤ]
     (hF₁₀ : ∀ y ∈ closedBall (0 : Eᵤ) r, (F (0, y)).1 = 0)
     (hF₂₀ : ∀ x ∈ closedBall (0 : Eₛ) r, (F (x, 0)).2 = 0)
@@ -267,8 +274,9 @@ private theorem graphIter_spec [CompleteSpace Eᵤ]
     · calc ‖graphIter F m ρ₀ r g₀ (n + 1) z‖ ≤ k * ((k : ℝ) ^ n * r) := h₃ z hz
         _ = (k : ℝ) ^ (n + 1) * r := by ring
 
-/-- Once the iterated graphs lie in a slab `‖x‖ ≤ δ` on which the `y`-dependence of `(F p).1` is
-`η`-Lipschitz, their Lipschitz constants approach `η / (m - k)` geometrically. -/
+/-- Once the iterated graphs lie in a slab $`\|x\| \le \delta` on which the {lean}`y`-dependence of
+$`F(p)_1` is {lean}`η`-Lipschitz, their Lipschitz constants approach $`\eta / (m - k)`
+geometrically. -/
 private theorem graphIter_lipschitzOnWith [CompleteSpace Eᵤ]
     (hF₁₀ : ∀ y ∈ closedBall (0 : Eᵤ) r, (F (0, y)).1 = 0)
     (hF₂₀ : ∀ x ∈ closedBall (0 : Eₛ) r, (F (x, 0)).2 = 0)
@@ -315,13 +323,14 @@ private theorem graphIter_lipschitzOnWith [CompleteSpace Eᵤ]
     field_simp
     ring
 
-/-- **The λ-lemma** near a hyperbolic fixed point, in Lipschitz form. Let `F` preserve the stable
-axis `y = 0` and the unstable axis `x = 0` of the box `‖x‖, ‖y‖ ≤ r` in `Eₛ × Eᵤ`, contract the
-stable coordinate by `k < 1`, and expand the unstable one by at least `m > 1`, up to the errors
-bounded by `ε` and, near the unstable axis, by arbitrarily small `η`. Let `g₀` be `S`-Lipschitz on
-the ball of radius `ρ₀`, for a slope bound `S` preserved by `F` (`k S + ε ≤ m S`), with values in
-the box. Then for every large `n` the `n`-th image of the graph `{(g₀ y, y)}` contains the graph
-of a map `g n` on the whole ball of radius `r`, the maps `g n` tend to zero uniformly, and their
+/-- *The λ-lemma* near a hyperbolic fixed point, in Lipschitz form. Let {lean}`F` preserve the
+stable axis $`y = 0` and the unstable axis $`x = 0` of the box $`\|x\|, \|y\| \le r` in
+$`E_s \times E_u`, contract the stable coordinate by $`k < 1`, and expand the unstable one by at
+least $`m > 1`, up to the errors bounded by {lean}`ε` and, near the unstable axis, by arbitrarily
+small $`\eta`. Let {lean}`g₀` be {lean}`S`-Lipschitz on the ball of radius {lean}`ρ₀`, for a slope
+bound {lean}`S` preserved by {lean}`F` ($`k S + \varepsilon \le m S`), with values in the box. Then
+for every large $`n` the $`n`-th image of the graph $`\{(g_0(y), y)\}` contains the graph of a map
+$`g(n)` on the whole ball of radius {lean}`r`, the maps $`g(n)` tend to zero uniformly, and their
 Lipschitz constants tend to zero: the images of the disc converge to the unstable axis. -/
 theorem exists_graph_mem_image_iterate_lipschitzOnWith_tendstoUniformlyOn [CompleteSpace Eᵤ]
     (hF₁₀ : ∀ y ∈ closedBall (0 : Eᵤ) r, (F (0, y)).1 = 0)

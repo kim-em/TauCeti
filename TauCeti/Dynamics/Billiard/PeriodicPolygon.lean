@@ -19,94 +19,102 @@ import Mathlib.Analysis.InnerProductSpace.Convex
 import TauCeti.Analysis.Calculus.Deriv.PeriodicSegment
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.InnerProductSpace.Triangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic billiard polygons by perimeter maximization
 
-Let `χ : ℝ → F` be an `L`-periodic curve, `L ≠ 0`, in a real inner product space, whose
-derivative vanishes nowhere. For the boundary of a convex billiard table, parametrized by
-arclength, a closed billiard trajectory with `N` bounces is a closed polygon with vertices
-`χ(s_k)`, `k ∈ ℤ/N`, obeying the reflection law at each vertex: the incoming and the outgoing
-chords make equal angles with the tangent line. This file proves, by perimeter maximization (the
-variational step of Birkhoff's argument), that such polygons exist for every `N ≥ 2`
-(`TauCeti.exists_billiard_periodic_reflection`): there are
-`s_k` with `χ(s_(k+1)) ≠ χ(s_k)` and
+Let $`\chi : \mathbb{R} \to F` be an $`L`-periodic curve, $`L \ne 0`, in a real inner product space,
+whose derivative vanishes nowhere. For the boundary of a convex billiard table, parametrized by
+arclength, a closed billiard trajectory with $`N` bounces is a closed polygon with vertices
+$`\chi(s_k)`, $`k \in \mathbb{Z}/N`, obeying the reflection law at each vertex: the incoming and the
+outgoing chords make equal angles with the tangent line. This file proves, by perimeter maximization
+(the variational step of Birkhoff's argument), that such polygons exist for every $`N \ge 2`
+({forward}`TauCeti.exists_billiard_periodic_reflection`): there are $`s_k` with
+$`\chi(s_{k+1}) \ne \chi(s_k)` and
 
-`⟪u_(k-1), χ'(s_k)⟫ = ⟪u_k, χ'(s_k)⟫` for every `k`,
+$`\langle u_{k-1}, \chi'(s_k) \rangle = \langle u_k, \chi'(s_k) \rangle` for every $`k`,
 
-where `u_k` is the unit vector from `χ(s_k)` to `χ(s_(k+1))`. Nonconsecutive vertices may
-coincide, and the least period of the polygon may be a proper divisor of `N`. The rotation number
+where $`u_k` is the unit vector from $`\chi(s_k)` to $`\chi(s_{k+1})`. Nonconsecutive vertices may
+coincide, and the least period of the polygon may be a proper divisor of $`N`. The rotation number
 is not controlled, so this is not Birkhoff's theorem on periodic orbits of every rotation number
-`p/N`: for even `N` the polygon can be a double normal traversed `N / 2` times, as for the
+$`p/N`: for even $`N` the polygon can be a double normal traversed $`N / 2` times, as for the
 doubled diameter of a circle.
 
 The polygons are the maximizers of the inscribed perimeter
-`P(s) = ∑ₖ ‖χ(s_(k+1)) - χ(s_k)‖` (`TauCeti.inscribedPerimeter`), defined for a curve on any
-parameter type. For a continuous periodic curve on `ℝ` it is continuous and periodic in each
-vertex parameter, so it has a global maximum (`TauCeti.exists_isMaxOn_inscribedPerimeter`). If
-two consecutive vertices `χ(s_(k-1)) = χ(s_k)` of a maximizer coincide, maximality in the
-parameter `s_k` alone gives
-`‖χ(t) - χ(s_(k-1))‖ + ‖χ(s_(k+1)) - χ(t)‖ ≤ ‖χ(s_(k+1)) - χ(s_(k-1))‖` for every `t`, so by the
-equality case of the triangle inequality the whole curve lies in the segment between
-`χ(s_(k-1))` and `χ(s_(k+1))` (`TauCeti.mem_segment_of_isMaxOn_inscribedPerimeter_of_eq`). A
-closed curve in a segment turns back at the maximum of its coordinate along the segment, where
-its derivative vanishes, so for the curves above consecutive vertices of a maximizer are distinct
-(`TauCeti.apply_add_one_ne_of_isMaxOn_inscribedPerimeter`). Where the consecutive vertices are
-distinct, each term of `P` is differentiable in `s_k`
-(`TauCeti.hasDerivAt_inscribedPerimeter_update`), and Fermat's rule in the parameter `s_k` at a
-local extremum gives `⟪u_(k-1), χ'(s_k)⟫ = ⟪u_k, χ'(s_k)⟫`
-(`TauCeti.inner_eq_inner_of_isLocalExtr_inscribedPerimeter`), the reflection law when
-`χ'(s_k) ≠ 0`. For `N = 2` it says that the chord is orthogonal to the velocity vectors at both
-ends (`TauCeti.inner_eq_inner_zmod_two_iff`). There nonconstancy of the curve suffices for the
-maximal chord to be nondegenerate, so every nonconstant differentiable periodic curve has a chord
-between distinct points `χ(a)` and `χ(b)` orthogonal to `χ'(a)` and to `χ'(b)`
-(`TauCeti.exists_ne_and_inner_sub_deriv_eq_zero`), a double normal when `χ'(a) ≠ 0` and
-`χ'(b) ≠ 0`.
+$`P(s) = \sum_k \|\chi(s_{k+1}) - \chi(s_k)\|` ({forward}`TauCeti.inscribedPerimeter`), defined for
+a curve on any parameter type. For a continuous periodic curve on $`\mathbb{R}` it is continuous and
+periodic in each vertex parameter, so it has a global maximum
+({forward}`TauCeti.exists_isMaxOn_inscribedPerimeter`). If two consecutive vertices
+$`\chi(s_{k-1}) = \chi(s_k)` of a maximizer coincide, maximality in the parameter $`s_k` alone gives
+$`\|\chi(t) - \chi(s_{k-1})\| + \|\chi(s_{k+1}) - \chi(t)\| \le \|\chi(s_{k+1}) - \chi(s_{k-1})\|`
+for every $`t`, so by the equality case of the triangle inequality the whole curve lies in the
+segment between $`\chi(s_{k-1})` and $`\chi(s_{k+1})`
+({forward}`TauCeti.mem_segment_of_isMaxOn_inscribedPerimeter_of_eq`). A closed curve in a segment
+turns back at the maximum of its coordinate along the segment, where its derivative vanishes, so for
+the curves above consecutive vertices of a maximizer are distinct
+({forward}`TauCeti.apply_add_one_ne_of_isMaxOn_inscribedPerimeter`). Where the consecutive vertices
+are distinct, each term of $`P` is differentiable in $`s_k`
+({forward}`TauCeti.hasDerivAt_inscribedPerimeter_update`), and Fermat's rule in the parameter $`s_k`
+at a local extremum gives $`\langle u_{k-1}, \chi'(s_k) \rangle = \langle u_k, \chi'(s_k) \rangle`
+({forward}`TauCeti.inner_eq_inner_of_isLocalExtr_inscribedPerimeter`), the reflection law when
+$`\chi'(s_k) \ne 0`. For $`N = 2` it says that the chord is orthogonal to the velocity vectors at
+both ends ({forward}`TauCeti.inner_eq_inner_zmod_two_iff`). There nonconstancy of the curve suffices
+for the maximal chord to be nondegenerate, so every nonconstant differentiable periodic curve has a
+chord between distinct points $`\chi(a)` and $`\chi(b)` orthogonal to $`\chi'(a)` and to $`\chi'(b)`
+({forward}`TauCeti.exists_ne_and_inner_sub_deriv_eq_zero`), a double normal when $`\chi'(a) \ne 0`
+and $`\chi'(b) \ne 0`.
 
 Neither convexity of the curve nor injectivity of the parametrization is used. For the boundary
 of a bounded strictly convex planar table, positively oriented and parametrized by arclength,
 these polygons are closed orbits of the billiard map; for a general curve the chords of the
 polygon need not stay on one side of it.
 
-For a curve in the closed ball of radius `R`, an inscribed `N`-gon has perimeter at most `2 N R`
-(`TauCeti.inscribedPerimeter_le_of_forall_norm_le`); in a strictly convex space, one inscribed in
-the boundary sphere attains it exactly when each side is a diameter
-(`TauCeti.inscribedPerimeter_eq_iff_of_forall_norm_eq`). In an inner product space an inscribed
-triangle has perimeter at most `3 √3 R` (`TauCeti.inscribedPerimeter_le_three_mul_sqrt_three`),
-and one inscribed in the boundary sphere attains it exactly when its centroid is the centre
-(`TauCeti.inscribedPerimeter_eq_three_mul_sqrt_three_iff`).
+For a curve in the closed ball of radius $`R`, an inscribed $`N`-gon has perimeter at most $`2 N R`
+({forward}`TauCeti.inscribedPerimeter_le_of_forall_norm_le`); in a strictly convex space, one
+inscribed in the boundary sphere attains it exactly when each side is a diameter
+({forward}`TauCeti.inscribedPerimeter_eq_iff_of_forall_norm_eq`). In an inner product space an
+inscribed triangle has perimeter at most $`3 \sqrt{3} R`
+({forward}`TauCeti.inscribedPerimeter_le_three_mul_sqrt_three`), and one inscribed in the boundary
+sphere attains it exactly when its centroid is the centre
+({forward}`TauCeti.inscribedPerimeter_eq_three_mul_sqrt_three_iff`).
 
 ## Main results
 
-* `TauCeti.inscribedPerimeter_zmod_three`: three-term expansion of `inscribedPerimeter` for
-  `N = 3`.
-* `TauCeti.exists_isMaxOn_inscribedPerimeter`: the inscribed perimeter has a global maximum.
-* `TauCeti.apply_add_one_ne_of_isMaxOn_inscribedPerimeter`: at a maximizer, consecutive vertices
-  are distinct.
-* `TauCeti.hasDerivAt_inscribedPerimeter_update`: the derivative of the inscribed perimeter in
-  one vertex parameter.
-* `TauCeti.inner_eq_inner_of_isLocalExtr_inscribedPerimeter`: at a local extremum, the unit
-  vectors along the two sides at a vertex `χ(s_k)` that is distinct from its neighbours, and
-  where the curve is differentiable, have equal inner products with `χ'(s_k)`.
-* `TauCeti.exists_billiard_periodic_reflection`: periodic billiard polygons with `N` vertices, for
-  every `N ≥ 2`.
-* `TauCeti.inner_eq_inner_zmod_two_iff`: for `N = 2`, equality of the incoming and outgoing
-  unit-chord inner products at both vertices is equivalent to orthogonality of the chord to both
-  tangent directions.
-* `TauCeti.exists_ne_and_inner_sub_deriv_eq_zero`: a chord orthogonal to the velocity vectors of
-  the curve at both of its endpoints.
-* `TauCeti.inscribedPerimeter_eq_iff_of_forall_norm_eq`: in a strictly convex space, an `N`-gon
-  inscribed in a sphere has the maximal perimeter `2 N R` exactly when its sides are diameters.
-* `TauCeti.inscribedPerimeter_eq_three_mul_sqrt_three_iff`: in an inner product space, a triangle
-  inscribed in a sphere has the maximal perimeter `3 √3 R` exactly when its centroid is the centre.
+* {forward}`TauCeti.inscribedPerimeter_zmod_three`: three-term expansion of
+  {forward (full := TauCeti.inscribedPerimeter)}`inscribedPerimeter` for $`N = 3`.
+* {forward}`TauCeti.exists_isMaxOn_inscribedPerimeter`: the inscribed perimeter has a global
+  maximum.
+* {forward}`TauCeti.apply_add_one_ne_of_isMaxOn_inscribedPerimeter`: at a maximizer, consecutive
+  vertices are distinct.
+* {forward}`TauCeti.hasDerivAt_inscribedPerimeter_update`: the derivative of the inscribed perimeter
+  in one vertex parameter.
+* {forward}`TauCeti.inner_eq_inner_of_isLocalExtr_inscribedPerimeter`: at a local extremum, the unit
+  vectors along the two sides at a vertex $`\chi(s_k)` that is distinct from its neighbours, and
+  where the curve is differentiable, have equal inner products with $`\chi'(s_k)`.
+* {forward}`TauCeti.exists_billiard_periodic_reflection`: periodic billiard polygons with $`N`
+  vertices, for every $`N \ge 2`.
+* {forward}`TauCeti.inner_eq_inner_zmod_two_iff`: for $`N = 2`, equality of the incoming and
+  outgoing unit-chord inner products at both vertices is equivalent to orthogonality of the chord to
+  both tangent directions.
+* {forward}`TauCeti.exists_ne_and_inner_sub_deriv_eq_zero`: a chord orthogonal to the velocity
+  vectors of the curve at both of its endpoints.
+* {forward}`TauCeti.inscribedPerimeter_eq_iff_of_forall_norm_eq`: in a strictly convex space, an
+  $`N`-gon inscribed in a sphere has the maximal perimeter $`2 N R` exactly when its sides are
+  diameters.
+* {forward}`TauCeti.inscribedPerimeter_eq_three_mul_sqrt_three_iff`: in an inner product space, a
+  triangle inscribed in a sphere has the maximal perimeter $`3 \sqrt{3} R` exactly when its centroid
+  is the centre.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 5.2 (periodic billiard trajectories as critical inscribed polygons).
-* G. D. Birkhoff, *Dynamical Systems*, American Mathematical Society Colloquium Publications 9,
+* G. D. Birkhoff, _Dynamical Systems_, American Mathematical Society Colloquium Publications 9,
   1927, Chapter VI (periodic billiard orbits by perimeter maximization).
-* Serge Tabachnikov, *Geometry and Billiards*, Student Mathematical Library 30, American
+* Serge Tabachnikov, _Geometry and Billiards_, Student Mathematical Library 30, American
   Mathematical Society, 2005, Chapter 6 (Birkhoff periodic trajectories).
 -/
 
@@ -125,8 +133,8 @@ section General
 
 variable {χ : α → F}
 
-/-- The perimeter `∑ₖ ‖χ(s_(k+1)) - χ(s_k)‖` of the closed polygon inscribed in the curve `χ`
-with vertices `χ(s_k)`, `k ∈ ℤ/N`. -/
+/-- The perimeter $`\sum_k \|\chi(s_{k+1}) - \chi(s_k)\|` of the closed polygon inscribed in the
+curve {lean}`χ` with vertices $`\chi(s_k)`, $`k \in \mathbb{Z}/N`. -/
 def inscribedPerimeter (χ : α → F) (s : ZMod N → α) : ℝ :=
   ∑ k, ‖χ (s (k + 1)) - χ (s k)‖
 
@@ -139,18 +147,18 @@ theorem inscribedPerimeter_nonneg (χ : α → F) (s : ZMod N → α) : 0 ≤ in
   rw [inscribedPerimeter_def]
   exact Finset.sum_nonneg fun _ _ ↦ norm_nonneg _
 
-/-- The inscribed perimeter depends only on the vertices `χ(s_k)`. -/
+/-- The inscribed perimeter depends only on the vertices $`\chi(s_k)`. -/
 theorem inscribedPerimeter_congr {s s' : ZMod N → α} (h : ∀ k, χ (s k) = χ (s' k)) :
     inscribedPerimeter χ s = inscribedPerimeter χ s' := by
   simp only [inscribedPerimeter_def, h]
 
-/-- Reparametrizing the vertices by `f` is the same as reparametrizing the curve. -/
+/-- Reparametrizing the vertices by {lean}`f` is the same as reparametrizing the curve. -/
 @[simp]
 theorem inscribedPerimeter_comp {β : Type*} (χ : β → F) (f : α → β) (s : ZMod N → α) :
     inscribedPerimeter χ (f ∘ s) = inscribedPerimeter (χ ∘ f) s :=
   (rfl)
 
-/-- Explicit three-term expansion of `inscribedPerimeter` for `N = 3`. -/
+/-- Explicit three-term expansion of {name}`inscribedPerimeter` for $`N = 3`. -/
 theorem inscribedPerimeter_zmod_three (χ : α → F) (s : ZMod 3 → α) :
     inscribedPerimeter χ s =
       ‖χ (s 1) - χ (s 0)‖ + ‖χ (s 2) - χ (s 1)‖ + ‖χ (s 0) - χ (s 2)‖ := by
@@ -167,8 +175,8 @@ theorem continuous_inscribedPerimeter [TopologicalSpace α] (hχ : Continuous χ
   continuous_finsetSum _ fun _ _ ↦
     ((hχ.comp (continuous_apply _)).sub (hχ.comp (continuous_apply _))).norm
 
-/-- For at least two vertices, moving the vertex `j` to `χ(t)` changes the inscribed perimeter only
-in the two sides at `χ(s_j)`. -/
+/-- For at least two vertices, moving the vertex {lean}`j` to $`\chi(t)` changes the inscribed
+perimeter only in the two sides at $`\chi(s_j)`. -/
 theorem inscribedPerimeter_update (hN : 2 ≤ N) (s : ZMod N → α) (j : ZMod N) (t : α) :
     inscribedPerimeter χ (update s j t) = inscribedPerimeter χ s -
       (‖χ (s j) - χ (s (j - 1))‖ + ‖χ (s (j + 1)) - χ (s j)‖) +
@@ -192,10 +200,10 @@ theorem inscribedPerimeter_update (hN : 2 ≤ N) (s : ZMod N → α) (j : ZMod N
   rw [hsplit, hsplit s, hrest, sub_add_cancel, update_self, update_of_ne h1, update_of_ne h2]
   ring
 
-/-- **A coincidence at a perimeter maximizer puts the curve in a segment.** For at least two
-vertices in a strictly convex real normed space, if two consecutive vertices `χ(s_k)` and
-`χ(s_(k+1))` of an inscribed polygon of maximal perimeter coincide, then the whole curve lies in the
-segment between the neighbours `χ(s_k)` and `χ(s_(k+2))` of the vertex `k + 1`. -/
+/-- *A coincidence at a perimeter maximizer puts the curve in a segment.* For at least two vertices
+in a strictly convex real normed space, if two consecutive vertices $`\chi(s_k)` and
+$`\chi(s_{k+1})` of an inscribed polygon of maximal perimeter coincide, then the whole curve lies in
+the segment between the neighbours $`\chi(s_k)` and $`\chi(s_{k+2})` of the vertex $`k + 1`. -/
 theorem mem_segment_of_isMaxOn_inscribedPerimeter_of_eq [NormedSpace ℝ F] [StrictConvexSpace ℝ F]
     (hN : 2 ≤ N) {s : ZMod N → α} (hs : IsMaxOn (inscribedPerimeter χ) univ s) {k : ZMod N}
     (hk : χ (s (k + 1)) = χ (s k)) (t : α) :
@@ -226,14 +234,16 @@ private theorem norm_sub_le_two_mul_of_forall_norm_le (h : ∀ t, ‖χ t‖ ≤
     ‖χ b - χ a‖ ≤ 2 * R :=
   (norm_sub_le_of_le (h b) (h a)).trans_eq (two_mul R).symm
 
-/-- An `N`-gon inscribed in the closed ball of radius `R` has perimeter at most `2 N R`. -/
+/-- An {lean}`N`-gon inscribed in the closed ball of radius {lean}`R` has perimeter at most
+$`2 N R`.
+-/
 theorem inscribedPerimeter_le_of_forall_norm_le (h : ∀ t, ‖χ t‖ ≤ R) (s : ZMod N → α) :
     inscribedPerimeter χ s ≤ 2 * N * R := by
   rw [inscribedPerimeter_def, ← sum_two_mul]
   exact Finset.sum_le_sum fun k _ ↦ norm_sub_le_two_mul_of_forall_norm_le h _ _
 
-/-- In a strictly convex space, an `N`-gon inscribed in the sphere of radius `R` has the largest
-possible perimeter `2 N R` exactly when each of its sides is a diameter. -/
+/-- In a strictly convex space, an {lean}`N`-gon inscribed in the sphere of radius {lean}`R` has the
+largest possible perimeter $`2 N R` exactly when each of its sides is a diameter. -/
 theorem inscribedPerimeter_eq_iff_of_forall_norm_eq [NormedSpace ℝ F] [StrictConvexSpace ℝ F]
     (h : ∀ t, ‖χ t‖ = R) (s : ZMod N → α) :
     inscribedPerimeter χ s = 2 * N * R ↔ ∀ k, χ (s (k + 1)) = -χ (s k) := by
@@ -261,8 +271,9 @@ private theorem sq_inscribedPerimeter_three_le (χ : α → F) (s : ZMod 3 → �
 private theorem three_mul_sqrt_three_mul_sq : (3 * √3 * R) ^ 2 = 27 * R ^ 2 := by
   rw [mul_pow, mul_pow, Real.sq_sqrt (by norm_num)]; ring
 
-/-- A triangle inscribed in the closed ball of radius `R` has perimeter at most `3 √3 R`, the
-perimeter of an equilateral triangle inscribed in a circle of radius `R`. -/
+/-- A triangle inscribed in the closed ball of radius {lean}`R` has perimeter at most
+$`3 \sqrt{3} R`, the perimeter of an equilateral triangle inscribed in a circle of radius {lean}`R`.
+-/
 theorem inscribedPerimeter_le_three_mul_sqrt_three (h : ∀ t, ‖χ t‖ ≤ R) (s : ZMod 3 → α) :
     inscribedPerimeter χ s ≤ 3 * √3 * R := by
   have hR : 0 ≤ R := (norm_nonneg _).trans (h (s 0))
@@ -272,9 +283,9 @@ theorem inscribedPerimeter_le_three_mul_sqrt_three (h : ∀ t, ‖χ t‖ ≤ R)
   linarith [sq_inscribedPerimeter_three_le χ s, sq_nonneg ‖χ (s 0) + χ (s 1) + χ (s 2)‖, hle 0,
     hle 1, hle 2]
 
-/-- A triangle inscribed in the sphere of radius `R` has the largest possible perimeter `3 √3 R`
-exactly when the centre of the sphere is its centroid, in which case it is equilateral with sides
-`√3 R`. -/
+/-- A triangle inscribed in the sphere of radius {lean}`R` has the largest possible perimeter
+$`3 \sqrt{3} R` exactly when the centre of the sphere is its centroid, in which case it is
+equilateral with sides $`\sqrt{3} R`. -/
 theorem inscribedPerimeter_eq_three_mul_sqrt_three_iff (h : ∀ t, ‖χ t‖ = R) (s : ZMod 3 → α) :
     inscribedPerimeter χ s = 3 * √3 * R ↔ χ (s 0) + χ (s 1) + χ (s 2) = 0 := by
   constructor
@@ -315,7 +326,7 @@ section NormedSpace
 
 variable [NormedSpace ℝ F]
 
-/-- **Consecutive vertices of a perimeter maximizer are distinct.** For a periodic curve with
+/-- *Consecutive vertices of a perimeter maximizer are distinct.* For a periodic curve with
 nowhere vanishing derivative in a strictly convex real normed space, and at least two vertices,
 two consecutive vertices of an inscribed polygon of maximal perimeter never coincide. -/
 theorem apply_add_one_ne_of_isMaxOn_inscribedPerimeter [StrictConvexSpace ℝ F]
@@ -329,11 +340,11 @@ end NormedSpace
 
 variable [InnerProductSpace ℝ F]
 
-/-- **The derivative of the inscribed perimeter in one vertex parameter.** At a vertex `χ(s_k)`
-that is distinct from its two neighbours and where the curve is differentiable, moving the
-parameter `s_k` alone changes the inscribed perimeter at the rate `⟪u_(k-1), χ'(s_k)⟫ -
-⟪u_k, χ'(s_k)⟫`, where `u_(k-1)` and `u_k` are the unit vectors along the incoming and the
-outgoing sides. -/
+/-- *The derivative of the inscribed perimeter in one vertex parameter.* At a vertex $`\chi(s_k)`
+that is distinct from its two neighbours and where the curve is differentiable, moving the parameter
+$`s_k` alone changes the inscribed perimeter at the rate
+$`\langle u_{k-1}, \chi'(s_k) \rangle - \langle u_k, \chi'(s_k) \rangle`, where $`u_{k-1}` and
+$`u_k` are the unit vectors along the incoming and the outgoing sides. -/
 theorem hasDerivAt_inscribedPerimeter_update {s : ZMod N → ℝ} {k : ZMod N}
     (hχ : DifferentiableAt ℝ χ (s k)) (hk₁ : χ (s k) ≠ χ (s (k - 1)))
     (hk₂ : χ (s (k + 1)) ≠ χ (s k)) :
@@ -360,10 +371,10 @@ theorem hasDerivAt_inscribedPerimeter_update {s : ZMod N → ℝ} {k : ZMod N}
     rw [inscribedPerimeter_update hN, Pi.add_apply, comp_apply, comp_apply]
   · ring
 
-/-- **The reflection law at a critical inscribed polygon.** For an inscribed polygon whose
-perimeter has a local extremum, at each vertex `χ(s_k)` that is distinct from its two neighbours
-and where the curve is differentiable, the unit vectors `u_(k-1)` and `u_k` along the incoming and
-the outgoing sides have equal inner products with `χ'(s_k)`. When `χ'(s_k) ≠ 0` this is the
+/-- *The reflection law at a critical inscribed polygon.* For an inscribed polygon whose perimeter
+has a local extremum, at each vertex $`\chi(s_k)` that is distinct from its two neighbours and where
+the curve is differentiable, the unit vectors $`u_{k-1}` and $`u_k` along the incoming and the
+outgoing sides have equal inner products with $`\chi'(s_k)`. When $`\chi'(s_k) \ne 0` this is the
 reflection law. -/
 theorem inner_eq_inner_of_isLocalExtr_inscribedPerimeter {s : ZMod N → ℝ}
     (hs : IsLocalExtr (inscribedPerimeter χ) s) {k : ZMod N} (hχ : DifferentiableAt ℝ χ (s k))
@@ -376,14 +387,15 @@ theorem inner_eq_inner_of_isLocalExtr_inscribedPerimeter {s : ZMod N → ℝ}
   exact sub_eq_zero.1 (hloc.hasDerivAt_eq_zero (hasDerivAt_inscribedPerimeter_update hχ hk₁ hk₂))
 
 omit [NeZero N] in
-/-- **Periodic billiard polygons by perimeter maximization.** Let `χ` be an `L`-periodic curve,
-`L ≠ 0`, in a real inner product space, with nowhere vanishing derivative. For every `N ≥ 2` there
-are parameters `s_k`, `k ∈ ℤ/N`, such that consecutive vertices `χ(s_k)` and `χ(s_(k+1))` are
-distinct and the reflection law holds at every vertex: with `u_k` the unit vector from `χ(s_k)` to
-`χ(s_(k+1))`, `⟪u_(k-1), χ'(s_k)⟫ = ⟪u_k, χ'(s_k)⟫`. For the arclength parametrization of the
-boundary of a strictly convex planar table, these are closed billiard trajectories with `N`
-bounces, whose least period divides `N`. The rotation number is not controlled: for even `N` the
-polygon can be a double normal traversed `N / 2` times. -/
+/-- *Periodic billiard polygons by perimeter maximization.* Let {lean}`χ` be an {lean}`L`-periodic
+curve, $`L \ne 0`, in a real inner product space, with nowhere vanishing derivative. For every
+$`N \ge 2` there are parameters $`s_k`, $`k \in \mathbb{Z}/N`, such that consecutive vertices
+$`\chi(s_k)` and $`\chi(s_{k+1})` are distinct and the reflection law holds at every vertex: with
+$`u_k` the unit vector from $`\chi(s_k)` to $`\chi(s_{k+1})`,
+$`\langle u_{k-1}, \chi'(s_k) \rangle = \langle u_k, \chi'(s_k) \rangle`. For the arclength
+parametrization of the boundary of a strictly convex planar table, these are closed billiard
+trajectories with {lean}`N` bounces, whose least period divides {lean}`N`. The rotation number is
+not controlled: for even {lean}`N` the polygon can be a double normal traversed $`N / 2` times. -/
 theorem exists_billiard_periodic_reflection (hper : Periodic χ L) (hL : L ≠ 0)
     (hχ' : ∀ t, deriv χ t ≠ 0) (hN : 2 ≤ N) :
     ∃ s : ZMod N → ℝ, ∀ k, χ (s (k + 1)) ≠ χ (s k) ∧
@@ -397,9 +409,9 @@ theorem exists_billiard_periodic_reflection (hper : Periodic χ L) (hL : L ≠ 0
     (hs.isExtrOn.isLocalExtr Filter.univ_mem) (hχ (s k))
     (by simpa only [sub_add_cancel] using hne (k - 1)) (hne k)⟩⟩
 
-/-- **For `N = 2`, the equal-angle reflection law is double normality.** Equality of the incoming
-and outgoing unit-chord inner products at both vertices of a `2`-gon is equivalent to orthogonality
-of the chord `χ(s_1) - χ(s_0)` to both `d(s_0)` and `d(s_1)`. -/
+/-- *For $`N = 2`, the equal-angle reflection law is double normality.* Equality of the incoming
+and outgoing unit-chord inner products at both vertices of a $`2`-gon is equivalent to orthogonality
+of the chord $`\chi(s_1) - \chi(s_0)` to both $`d(s_0)` and $`d(s_1)`. -/
 theorem inner_eq_inner_zmod_two_iff {β G : Type*} [SeminormedAddCommGroup G]
     [InnerProductSpace ℝ G] (χ d : β → G) (s : ZMod 2 → β) :
     (∀ k : ZMod 2,
@@ -425,10 +437,10 @@ theorem inner_eq_inner_zmod_two_iff {β G : Type*} [SeminormedAddCommGroup G]
       exact ⟨fun h ↦ (hunit _ _).1 (by linarith), fun h ↦ by rw [(hunit _ _).2 h]; ring⟩)
 
 omit [NeZero N] in
-/-- **Double normals.** A nonconstant differentiable periodic curve has a chord, between distinct
-points `χ(a)` and `χ(b)`, that is orthogonal to the velocity vectors `χ'(a)` and `χ'(b)`. When
-`χ'(a) ≠ 0` and `χ'(b) ≠ 0` this chord is a double normal, orthogonal to the curve at both of its
-endpoints. -/
+/-- *Double normals.* A nonconstant differentiable periodic curve has a chord, between distinct
+points $`\chi(a)` and $`\chi(b)`, that is orthogonal to the velocity vectors $`\chi'(a)` and
+$`\chi'(b)`. When $`\chi'(a) \ne 0` and $`\chi'(b) \ne 0` this chord is a double normal, orthogonal
+to the curve at both of its endpoints. -/
 theorem exists_ne_and_inner_sub_deriv_eq_zero (hχ : Differentiable ℝ χ) (hper : Periodic χ L)
     (hL : L ≠ 0) (hχc : ∃ a b, χ a ≠ χ b) :
     ∃ a b, χ a ≠ χ b ∧ ⟪χ b - χ a, deriv χ a⟫ = 0 ∧ ⟪χ b - χ a, deriv χ b⟫ = 0 := by

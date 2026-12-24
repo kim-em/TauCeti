@@ -12,22 +12,25 @@ import TauCeti.Dynamics.Ergodic.EmpiricalMeasure.Basic
 import TauCeti.Dynamics.Ergodic.RotationUniquelyErgodic
 import TauCeti.Dynamics.Ergodic.UniquelyErgodic
 import TauCeti.Dynamics.Rotation.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empirical measures of circle rotations
 
-`AddCircle.empiricalMeasure_add_nsmul_eq_empiricalMeasure_add` identifies the empirical measure
-of a finite segment of a circle rotation with `MeasureTheory.empiricalMeasure`, using
-`TauCeti.Probability.empiricalMeasure_iterate_toMeasure`.
+{forward}`AddCircle.empiricalMeasure_add_nsmul_eq_empiricalMeasure_add` identifies the empirical
+measure of a finite segment of a circle rotation with {name}`MeasureTheory.empiricalMeasure`, using
+{name}`TauCeti.Probability.empiricalMeasure_iterate_toMeasure`.
 
-`TauCeti.Rotation.tendsto_empiricalMeasure_nsmul` uses that identity and
-`TauCeti.UniquelyErgodic.tendstoUniformly_birkhoffAverage` to prove equidistribution for
+{forward}`TauCeti.Rotation.tendsto_empiricalMeasure_nsmul` uses that identity and
+{name}`TauCeti.UniquelyErgodic.tendstoUniformly_birkhoffAverage` to prove equidistribution for
 infinite-order rotations at any positive period.
 
-`TauCeti.Rotation.tendsto_empiricalMeasure_nsmul_iff` adds the converse: a point of finite order
-has a finite orbit, which is not dense, while a weak limit of empirical measures that charges
+{forward}`TauCeti.Rotation.tendsto_empiricalMeasure_nsmul_iff` adds the converse: a point of finite
+order has a finite orbit, which is not dense, while a weak limit of empirical measures that charges
 every nonempty open set forces a dense orbit
-(`TauCeti.Probability.denseRange_of_tendsto_empiricalMeasure`). So the orbit of a point is
+({name}`TauCeti.Probability.denseRange_of_tendsto_empiricalMeasure`). So the orbit of a point is
 equidistributed exactly when the point has infinite order.
 -/
 
@@ -35,8 +38,9 @@ public section
 
 namespace AddCircle
 
-/-- The measure underlying `TauCeti.Probability.empiricalMeasure` of the first `N + 1` points
-`x₀ + n • a` is `MeasureTheory.empiricalMeasure` for the translation `(a + ·)` at `x₀`. -/
+/-- The measure underlying {name}`TauCeti.Probability.empiricalMeasure` of the first $`N + 1` points
+$`x_0 + n \cdot a` is {name}`MeasureTheory.empiricalMeasure` for the translation $`(a + \cdot)` at
+{lean}`x₀`. -/
 theorem empiricalMeasure_add_nsmul_eq_empiricalMeasure_add {T : ℝ}
     [MeasurableSpace (AddCircle T)] (x₀ a : AddCircle T) (N : ℕ) :
     (TauCeti.Probability.empiricalMeasure (fun n : ℕ ↦ x₀ + n • a) N :
@@ -53,7 +57,7 @@ open scoped Topology
 
 /-- On a circle of positive period, the empirical measures of the nonnegative multiples of a
 point of infinite additive order converge weakly to the normalized Haar measure
-`AddCircle.haarAddCircle`. -/
+{name}`AddCircle.haarAddCircle`. -/
 theorem tendsto_empiricalMeasure_nsmul {T : ℝ} [Fact (0 < T)] {a : AddCircle T}
     (ha : addOrderOf a = 0) :
     Tendsto (Probability.empiricalMeasure (fun n : ℕ ↦ n • a)) atTop
@@ -73,9 +77,9 @@ theorem tendsto_empiricalMeasure_nsmul {T : ℝ} [Fact (0 < T)] {a : AddCircle T
   rw [horbit, integral_empiricalMeasure_eq_birkhoffAverage_real]
   simp only [Function.comp_apply, BoundedContinuousFunction.coe_toContinuousMap]
 
-/-- **Weyl's equidistribution theorem on a circle of any period, with its converse.** The
-empirical measures of the nonnegative multiples of a point `a` of `AddCircle T` converge weakly to
-the normalized Haar measure exactly when `a` has infinite additive order. -/
+/-- *Weyl's equidistribution theorem on a circle of any period, with its converse.* The empirical
+measures of the nonnegative multiples of a point {lean}`a` of {lean}`AddCircle T` converge weakly to
+the normalized Haar measure exactly when {lean}`a` has infinite additive order. -/
 theorem tendsto_empiricalMeasure_nsmul_iff {T : ℝ} [Fact (0 < T)] {a : AddCircle T} :
     Tendsto (Probability.empiricalMeasure (fun n : ℕ ↦ n • a)) atTop
         (𝓝 (AddCircle.haarAddCircle (T := T)).toProbabilityMeasure) ↔

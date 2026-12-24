@@ -11,99 +11,106 @@ import Mathlib.Dynamics.FixedPoints.Topology
 import Mathlib.Order.Filter.Finite
 import Mathlib.Topology.Order.LeftRightNhds
 import TauCeti.Analysis.Calculus.ContDiff.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Persistence of periodic points under small `C¹` perturbations
+# Persistence of periodic points under small $`C^1` perturbations
 
-Let `f` be a self-map of a finite-dimensional real normed space, `K` a compact set and `k` a
-period. A point `x` with `f^[k] x = x` is a nondegenerate periodic point of period `k` when `1` is
-not an eigenvalue of the linearized return map `D(f^[k])(x)`, that is, when `x` is a nondegenerate
-fixed point of `f^[k]` (`TauCeti.IsNondegenerateFixedPt`). Suppose that `f` is `C¹` along the
-first `k` points `f^[j] x`, `j < k`, of the orbits of the points `x ∈ K`, and let `U` be a
-neighbourhood of these orbit points. This file shows that the periodic points of period `k` in `K`
-are stable under every perturbation `g` of `f` that is small in `C¹` on `U`, that is, whose values
-and derivatives are uniformly close to those of `f` on `U`:
+Let $`f` be a self-map of a finite-dimensional real normed space, $`K` a compact set and $`k` a
+period. A point $`x` with $`f^k x = x` is a nondegenerate periodic point of period $`k` when $`1` is
+not an eigenvalue of the linearized return map $`D(f^k)(x)`, that is, when $`x` is a nondegenerate
+fixed point of $`f^k` ({name}`TauCeti.IsNondegenerateFixedPt`). Suppose that $`f` is $`C^1` along
+the first $`k` points $`f^j x`, $`j < k`, of the orbits of the points $`x \in K`, and let $`U` be a
+neighbourhood of these orbit points. This file shows that the periodic points of period $`k` in $`K`
+are stable under every perturbation $`g` of $`f` that is small in $`C^1` on $`U`, that is, whose
+values and derivatives are uniformly close to those of $`f` on $`U`:
 
-* if all the points of period `k` of `f` in `K` are nondegenerate, so are those of `g`
-  (`IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`);
-* if moreover they lie in the interior of `K`, those of `g` correspond to them bijectively, each
-  close to its partner and with the same sign of `det (1 - D(g^[k]))`
-  (`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter`), so the number of points
-  of period `k` in `K` and their signed count `∑ sign det (1 - D(f^[k]))` do not change
-  (`IsCompact.exists_pos_forall_ncard_fixedPoints_iterate_inter_eq`,
-  `IsCompact.exists_pos_forall_finsum_sign_det_iterate_eq`).
+* if all the points of period $`k` of $`f` in $`K` are nondegenerate, so are those of $`g`
+  ({forward}`IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`);
+* if moreover they lie in the interior of $`K`, those of $`g` correspond to them bijectively, each
+  close to its partner and with the same sign of $`\det (1 - D(g^k))`
+  ({forward}`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter`), so the number of
+  points of period $`k` in $`K` and their signed count $`\sum \operatorname{sign} \det (1 - D(f^k))`
+  do not change ({forward}`IsCompact.exists_pos_forall_ncard_fixedPoints_iterate_inter_eq`,
+  {forward}`IsCompact.exists_pos_forall_finsum_sign_det_iterate_eq`).
 
 The proofs apply the persistence of nondegenerate fixed points of
-`TauCeti.Dynamics.FixedPoints.Persistence` to `f^[k]` and `g^[k]`, which are `C¹`-close on `K`
-when `f` and `g` are `C¹`-close on `U`
-(`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`).
+{module}`TauCeti.Dynamics.FixedPoints.Persistence` to $`f^k` and $`g^k`, which are $`C^1`-close on
+$`K` when $`f` and $`g` are $`C^1`-close on $`U`
+({name}`IsCompact.exists_pos_forall_differentiableAt_iterate_and_norm_sub_le`).
 
 Since finitely many conditions of this kind hold together for small enough perturbations, the
-nondegeneracy, the number and the signed count of the points of period `k` in `K` are preserved
-for all periods `1 ≤ k ≤ N` up to a cutoff `N` at once
-(`IsCompact.exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate`,
-`IsCompact.exists_pos_forall_mem_Icc_ncard_fixedPoints_iterate_inter_eq`,
-`IsCompact.exists_pos_forall_mem_Icc_finsum_sign_det_iterate_eq`). The first statement says that
-the maps all of whose periodic points of period at most `N` in `K` are nondegenerate form a
-`C¹`-open set, as a Baire argument making the periodic points of an area-preserving surface map
+nondegeneracy, the number and the signed count of the points of period $`k` in $`K` are preserved
+for all periods $`1 \le k \le N` up to a cutoff $`N` at once
+({forward}`IsCompact.exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate`,
+{forward}`IsCompact.exists_pos_forall_mem_Icc_ncard_fixedPoints_iterate_inter_eq`,
+{forward}`IsCompact.exists_pos_forall_mem_Icc_finsum_sign_det_iterate_eq`). The first statement says
+that the maps all of whose periodic points of period at most $`N` in $`K` are nondegenerate form a
+$`C^1`-open set, as a Baire argument making the periodic points of an area-preserving surface map
 nondegenerate up to a period cutoff requires: once a localized perturbation has made the periodic
-points of some period nondegenerate, every later perturbation small enough in `C¹` keeps them so.
-The signed counts `∑ sign det (1 - D(f^[k]))`, `1 ≤ k ≤ N`, are the contributions from `K` to the
-Lefschetz numbers of the iterates of `f`, which are the coefficients of the logarithmic derivative
-of the Lefschetz zeta function of `f`; the unsigned counts play the same role for the Artin–Mazur
-zeta function. The last two statements say that these contributions through order `N` do not
-depend on the perturbation, among small nondegenerate ones.
+points of some period nondegenerate, every later perturbation small enough in $`C^1` keeps them so.
+The signed counts $`\sum \operatorname{sign} \det (1 - D(f^k))`, $`1 \le k \le N`, are the
+contributions from $`K` to the Lefschetz numbers of the iterates of $`f`, which are the coefficients
+of the logarithmic derivative of the Lefschetz zeta function of $`f`; the unsigned counts play the
+same role for the Artin–Mazur zeta function. The last two statements say that these contributions
+through order $`N` do not depend on the perturbation, among small nondegenerate ones.
 
-For a `C¹` map `f`, three more statements of this kind hold for all small enough `δ > 0` and all
-maps `g` that are `δ`-close to `f` in value and derivative at every point. If no point of `K` has
-period `j`, neither has any for `g` (`IsCompact.eventually_forall_not_isFixedPt_iterate`). If the
-points of period `k` in `K` are nondegenerate and remain periodic for `g`, then `g` has no other
-points of period `k` in `K` (`IsCompact.eventually_forall_fixedPoints_iterate_inter_eq`): on a
-compact neighbourhood of `K` whose points of period `k` are interior, those of `g` correspond
-bijectively to those of `f`. If, for some `n ≤ N`, every point of `K` of period at most `n` is a
-nondegenerate fixed point of each `f^[k]`, `1 ≤ k ≤ N`, fixing it, the same holds for `g`
-(`IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_of_exists_isFixedPt`): these orbits
-are finitely many, near them persistence applies, and away from them avoidance does. This is the
-invariant of the induction over the periods that makes all periodic points of period at most `N`
-of an area-preserving map of the plane nondegenerate
-(`TauCeti.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`).
+For a $`C^1` map $`f`, three more statements of this kind hold for all small enough $`\delta > 0`
+and all maps $`g` that are $`\delta`-close to $`f` in value and derivative at every point. If no
+point of $`K` has period $`j`, neither has any for $`g`
+({forward}`IsCompact.eventually_forall_not_isFixedPt_iterate`). If the points of period $`k` in $`K`
+are nondegenerate and remain periodic for $`g`, then $`g` has no other points of period $`k` in $`K`
+({forward}`IsCompact.eventually_forall_fixedPoints_iterate_inter_eq`): on a compact neighbourhood of
+$`K` whose points of period $`k` are interior, those of $`g` correspond bijectively to those of
+$`f`. If, for some $`n \le N`, every point of $`K` of period at most $`n` is a nondegenerate fixed
+point of each $`f^k`, $`1 \le k \le N`, fixing it, the same holds for $`g`
+({forward}`IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_of_exists_isFixedPt`): these
+orbits are finitely many, near them persistence applies, and away from them avoidance does. This is
+the invariant of the induction over the periods that makes all periodic points of period at most
+$`N` of an area-preserving map of the plane nondegenerate
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodPerturbation")}`TauCeti.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`).
 
-For perturbations of the form `g ∘ ψ` with `ψ` close to the identity in `C¹` (`TauCeti.IsNearId`),
-as they arise when localized perturbations are composed one after another, nondegeneracy and the
-avoidance of a closed set by the graph of an iterate hold for all `ψ` close enough to the identity
-(`TauCeti.eventually_forall_isNearId_isNondegenerateFixedPt_iterate_comp`,
-`TauCeti.eventually_forall_isNearId_iterate_comp_notMem`).
+For perturbations of the form $`g \circ \psi` with $`\psi` close to the identity in $`C^1`
+({name}`TauCeti.IsNearId`), as they arise when localized perturbations are composed one after
+another, nondegeneracy and the avoidance of a closed set by the graph of an iterate hold for all
+$`\psi` close enough to the identity
+({forward}`TauCeti.eventually_forall_isNearId_isNondegenerateFixedPt_iterate_comp`,
+{forward}`TauCeti.eventually_forall_isNearId_iterate_comp_notMem`).
 
 ## Main results
 
-* `IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`: nondegeneracy of the periodic
-  points of period `k` in a compact set is `C¹`-open.
-* `IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter`: the periodic points of
-  period `k` in a compact set persist, with the signs of their linearized return maps.
-* `IsCompact.exists_pos_forall_ncard_fixedPoints_iterate_inter_eq`,
-  `IsCompact.exists_pos_forall_finsum_sign_det_iterate_eq`: their number and signed count are
-  unchanged.
-* `IsCompact.exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate`,
-  `IsCompact.exists_pos_forall_mem_Icc_ncard_fixedPoints_iterate_inter_eq`,
-  `IsCompact.exists_pos_forall_mem_Icc_finsum_sign_det_iterate_eq`: nondegeneracy, number and
-  signed count for all periods `1 ≤ k ≤ N` at once.
-* `IsCompact.eventually_forall_not_isFixedPt_iterate`: the absence of points of period `j` from a
-  compact set is `C¹`-open.
-* `IsCompact.eventually_forall_fixedPoints_iterate_inter_eq`: a small `C¹` perturbation keeping the
-  nondegenerate points of period `k` in a compact set periodic has no other such points there.
-* `IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_of_exists_isFixedPt`: nondegeneracy
-  of the orbits of period at most `n` in all their covers of period at most `N` is `C¹`-open.
-* `TauCeti.eventually_forall_isNearId_isNondegenerateFixedPt_iterate_comp`,
-  `TauCeti.eventually_forall_isNearId_iterate_comp_notMem`: nondegeneracy and avoidance persist
-  for `g ∘ ψ` with `ψ` close enough to the identity in `C¹`.
+* {forward}`IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`: nondegeneracy of the
+  periodic points of period $`k` in a compact set is $`C^1`-open.
+* {forward}`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter`: the periodic points
+  of period $`k` in a compact set persist, with the signs of their linearized return maps.
+* {forward}`IsCompact.exists_pos_forall_ncard_fixedPoints_iterate_inter_eq`,
+  {forward}`IsCompact.exists_pos_forall_finsum_sign_det_iterate_eq`: their number and signed count
+  are unchanged.
+* {forward}`IsCompact.exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate`,
+  {forward}`IsCompact.exists_pos_forall_mem_Icc_ncard_fixedPoints_iterate_inter_eq`,
+  {forward}`IsCompact.exists_pos_forall_mem_Icc_finsum_sign_det_iterate_eq`: nondegeneracy, number
+  and signed count for all periods $`1 \le k \le N` at once.
+* {forward}`IsCompact.eventually_forall_not_isFixedPt_iterate`: the absence of points of period $`j`
+  from a compact set is $`C^1`-open.
+* {forward}`IsCompact.eventually_forall_fixedPoints_iterate_inter_eq`: a small $`C^1` perturbation
+  keeping the nondegenerate points of period $`k` in a compact set periodic has no other such points
+  there.
+* {forward}`IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_of_exists_isFixedPt`:
+  nondegeneracy of the orbits of period at most $`n` in all their covers of period at most $`N` is
+  $`C^1`-open.
+* {forward}`TauCeti.eventually_forall_isNearId_isNondegenerateFixedPt_iterate_comp`,
+  {forward}`TauCeti.eventually_forall_isNearId_iterate_comp_notMem`: nondegeneracy and avoidance
+  persist for $`g \circ \psi` with $`\psi` close enough to the identity in $`C^1`.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603, for the openness of nondegeneracy of the periodic points of bounded period, and its use
   in the genericity of nondegenerate periodic points of conservative maps.
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
-  Chapters 2 and 3, for the `C¹` topology and the openness of transversality.
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
+  Chapters 2 and 3, for the $`C^1` topology and the openness of transversality.
 -/
 
 public section
@@ -119,9 +126,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {f : E → E} {K U : Set E} {k N : ℕ}
 
 omit [FiniteDimensional ℝ E] in
-/-- A conclusion about the maps that are `C¹`-close to `f^[k]` on `K` holds for the iterates
-`g^[k]` of the maps `g` that are `C¹`-close enough to `f` on a neighbourhood `U` of the first `k`
-points of the orbits of the points of `K`. -/
+/-- A conclusion about the maps that are $`C^1`-close to $`f^k` on {lean}`K` holds for the iterates
+$`g^k` of the maps $`g` that are $`C^1`-close enough to {lean}`f` on a neighbourhood {lean}`U` of
+the first {lean}`k` points of the orbits of the points of {lean}`K`. -/
 private theorem exists_pos_forall_iterate_of_exists_pos (hK : IsCompact K)
     (hf : ∀ j < k, ∀ x ∈ K, ContDiffAt ℝ 1 f (f^[j] x)) (hU : U ∈ 𝓝ˢ (⋃ j < k, f^[j] '' K))
     {P : (E → E) → Prop}
@@ -134,14 +141,15 @@ private theorem exists_pos_forall_iterate_of_exists_pos (hK : IsCompact K)
   exact ⟨δ, hδ, fun g hg₁ hg₂ hg₃ ↦ hP g^[k] (fun x hx ↦ (h g hg₁ hg₂ hg₃ x hx).1)
     (fun x hx ↦ (h g hg₁ hg₂ hg₃ x hx).2.1) fun x hx ↦ (h g hg₁ hg₂ hg₃ x hx).2.2⟩
 
-/-- **Nondegeneracy of the periodic points of period `k` in a compact set persists under small `C¹`
-perturbations.**
+/-- *Nondegeneracy of the periodic points of period {lean}`k` in a compact set persists under small
+$`C^1` perturbations.*
 
-Let `f` be `C¹` at the first `k` points `f^[j] x`, `j < k`, of the orbit of every `x ∈ K`, and let
-every `x ∈ K` with `f^[k] x = x` be a nondegenerate fixed point of `f^[k]`. For every neighbourhood
-`U` of these orbit points there is `δ > 0` such that every map `g`, differentiable on `U`, within
-`δ` of `f` on `U` and whose derivative is within `δ` of that of `f` on `U`, again has only
-nondegenerate periodic points of period `k` in `K`. -/
+Let {lean}`f` be $`C^1` at the first {lean}`k` points $`f^j x`, $`j < k`, of the orbit of every
+$`x \in K`, and let every $`x \in K` with $`f^k x = x` be a nondegenerate fixed point of $`f^k`. For
+every neighbourhood {lean}`U` of these orbit points there is $`\delta > 0` such that every map $`g`,
+differentiable on {lean}`U`, within $`\delta` of {lean}`f` on {lean}`U` and whose derivative is
+within $`\delta` of that of {lean}`f` on {lean}`U`, again has only nondegenerate periodic points of
+period {lean}`k` in {lean}`K`. -/
 theorem exists_pos_forall_isNondegenerateFixedPt_iterate (hK : IsCompact K)
     (hf : ∀ j < k, ∀ x ∈ K, ContDiffAt ℝ 1 f (f^[j] x))
     (hnd : ∀ x ∈ K, IsFixedPt f^[k] x → IsNondegenerateFixedPt 𝓘(ℝ, E) f^[k] x)
@@ -156,16 +164,18 @@ theorem exists_pos_forall_isNondegenerateFixedPt_iterate (hK : IsCompact K)
       (fun x hx ↦ (hfk x hx).continuousAt.continuousWithinAt)
       (fun x hx ↦ ((hfk x hx).continuousAt_fderiv one_ne_zero).continuousWithinAt) hnd
 
-/-- **The periodic points of period `k` in a compact set persist under small `C¹` perturbations,
-with their signs.**
+/-- *The periodic points of period {lean}`k` in a compact set persist under small $`C^1`
+perturbations, with their signs.*
 
-Let `f` be `C¹` at the first `k` points `f^[j] x`, `j < k`, of the orbit of every `x ∈ K`, and let
-the points `x ∈ K` with `f^[k] x = x` be nondegenerate fixed points of `f^[k]` lying in the interior
-of `K`. Let `U` be a neighbourhood of these orbit points and `ε > 0`. There is `δ > 0` with the
-following property. If `g` is differentiable on `U`, within `δ` of `f` on `U`, and its derivative
-is within `δ` of that of `f` on `U`, then some map `φ` is a bijection from the points of period `k`
-of `f` in `K` to those of `g` in `K`. It moves each point by at most `ε`, its values are
-nondegenerate fixed points of `g^[k]`, and it preserves the sign of `det (1 - D(·^[k]))`. -/
+Let {lean}`f` be $`C^1` at the first {lean}`k` points $`f^j x`, $`j < k`, of the orbit of every
+$`x \in K`, and let the points $`x \in K` with $`f^k x = x` be nondegenerate fixed points of $`f^k`
+lying in the interior of {lean}`K`. Let {lean}`U` be a neighbourhood of these orbit points and
+$`\varepsilon > 0`. There is $`\delta > 0` with the following property. If $`g` is differentiable on
+{lean}`U`, within $`\delta` of {lean}`f` on {lean}`U`, and its derivative is within $`\delta` of
+that of {lean}`f` on {lean}`U`, then some map $`\varphi` is a bijection from the points of period
+{lean}`k` of {lean}`f` in {lean}`K` to those of $`g` in {lean}`K`. It moves each point by at most
+{lean}`ε`, its values are nondegenerate fixed points of $`g^k`, and it preserves the sign of
+$`\det (1 - D(\cdot^k))`. -/
 theorem exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter (hK : IsCompact K)
     (hf : ∀ j < k, ∀ x ∈ K, ContDiffAt ℝ 1 f (f^[j] x))
     (hnd : ∀ x ∈ K, IsFixedPt f^[k] x → IsNondegenerateFixedPt 𝓘(ℝ, E) f^[k] x)
@@ -185,11 +195,12 @@ theorem exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter (hK : IsCompact
       (fun x hx ↦ (hfk x hx).continuousAt.continuousWithinAt)
       (fun x hx _ ↦ (hfk x hx).continuousAt_fderiv one_ne_zero) hnd hint hε
 
-/-- **The number of periodic points of period `k` in a compact set is stable under small `C¹`
-perturbations.**
+/-- *The number of periodic points of period {lean}`k` in a compact set is stable under small $`C^1`
+perturbations.*
 
-Under the hypotheses of `IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter`, every
-map `g` that is `C¹`-close to `f` on `U` has as many points of period `k` in `K` as `f`. -/
+Under the hypotheses of {name}`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter`,
+every map $`g` that is $`C^1`-close to {lean}`f` on {lean}`U` has as many points of period {lean}`k`
+in {lean}`K` as {lean}`f`. -/
 theorem exists_pos_forall_ncard_fixedPoints_iterate_inter_eq (hK : IsCompact K)
     (hf : ∀ j < k, ∀ x ∈ K, ContDiffAt ℝ 1 f (f^[j] x))
     (hnd : ∀ x ∈ K, IsFixedPt f^[k] x → IsNondegenerateFixedPt 𝓘(ℝ, E) f^[k] x)
@@ -204,12 +215,13 @@ theorem exists_pos_forall_ncard_fixedPoints_iterate_inter_eq (hK : IsCompact K)
       (fun x hx ↦ (hfk x hx).continuousAt.continuousWithinAt)
       (fun x hx _ ↦ (hfk x hx).continuousAt_fderiv one_ne_zero) hnd hint
 
-/-- **The signed count of the periodic points of period `k` in a compact set is stable under small
-`C¹` perturbations.**
+/-- *The signed count of the periodic points of period {lean}`k` in a compact set is stable under
+small $`C^1` perturbations.*
 
-Under the hypotheses of `IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter`, every
-map `g` that is `C¹`-close to `f` on `U` has the same sum of the local Lefschetz signs
-`sign det (1 - D(g^[k])(y))` over its points `y` of period `k` in `K` as `f`. -/
+Under the hypotheses of {name}`IsCompact.exists_pos_forall_exists_bijOn_fixedPoints_iterate_inter`,
+every map $`g` that is $`C^1`-close to {lean}`f` on {lean}`U` has the same sum of the local
+Lefschetz signs $`\operatorname{sign} \det (1 - D(g^k)(y))` over its points $`y` of period {lean}`k`
+in {lean}`K` as {lean}`f`. -/
 theorem exists_pos_forall_finsum_sign_det_iterate_eq (hK : IsCompact K)
     (hf : ∀ j < k, ∀ x ∈ K, ContDiffAt ℝ 1 f (f^[j] x))
     (hnd : ∀ x ∈ K, IsFixedPt f^[k] x → IsNondegenerateFixedPt 𝓘(ℝ, E) f^[k] x)
@@ -230,16 +242,16 @@ theorem exists_pos_forall_finsum_sign_det_iterate_eq (hK : IsCompact K)
 /-! ### All periods up to a cutoff -/
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- A neighbourhood of the first `N` points of the orbits of the points of `K` is a neighbourhood
-of their first `k` points for `k ≤ N`. -/
+/-- A neighbourhood of the first {lean}`N` points of the orbits of the points of {lean}`K` is a
+neighbourhood of their first {lean}`k` points for $`k \le N`. -/
 private theorem nhdsSet_iUnion_iterate_image_mono {s : Set E} (hk : k ≤ N)
     (hU : s ∈ 𝓝ˢ (⋃ j < N, f^[j] '' K)) : s ∈ 𝓝ˢ (⋃ j < k, f^[j] '' K) :=
   nhdsSet_mono (iUnion₂_subset fun j hj ↦
     subset_iUnion₂ (s := fun j (_ : j < N) ↦ f^[j] '' K) j (by omega)) hU
 
 omit [FiniteDimensional ℝ E] in
-/-- A conclusion about the perturbations `g` of `f` that are `δ`-close in `C¹` on `U`, which holds
-for some `δ > 0`, holds for every smaller `δ > 0`. -/
+/-- A conclusion about the perturbations $`g` of {lean}`f` that are $`\delta`-close in $`C^1` on
+{lean}`U`, which holds for some $`\delta > 0`, holds for every smaller $`\delta > 0`. -/
 private theorem eventually_nhdsGT_of_exists_pos {P : (E → E) → Prop}
     (h : ∃ δ > 0, ∀ g : E → E, (∀ y ∈ U, DifferentiableAt ℝ g y) → (∀ y ∈ U, ‖g y - f y‖ ≤ δ) →
       (∀ y ∈ U, ‖fderiv ℝ g y - fderiv ℝ f y‖ ≤ δ) → P g) :
@@ -250,8 +262,9 @@ private theorem eventually_nhdsGT_of_exists_pos {P : (E → E) → Prop}
   exact h g hg₁ (fun y hy ↦ (hg₂ y hy).trans hδ'.2.le) fun y hy ↦ (hg₃ y hy).trans hδ'.2.le
 
 omit [FiniteDimensional ℝ E] in
-/-- Finitely many conclusions about the perturbations `g` of `f` that are `δ`-close in `C¹` on `U`,
-each of which holds for some `δ > 0`, hold together for some `δ > 0`. -/
+/-- Finitely many conclusions about the perturbations $`g` of {lean}`f` that are $`\delta`-close in
+$`C^1` on {lean}`U`, each of which holds for some $`\delta > 0`, hold together for some
+$`\delta > 0`. -/
 private theorem exists_pos_forall_mem_finset {s : Finset ℕ} {P : ℕ → (E → E) → Prop}
     (h : ∀ k ∈ s, ∃ δ > 0, ∀ g : E → E, (∀ y ∈ U, DifferentiableAt ℝ g y) →
       (∀ y ∈ U, ‖g y - f y‖ ≤ δ) → (∀ y ∈ U, ‖fderiv ℝ g y - fderiv ℝ f y‖ ≤ δ) → P k g) :
@@ -261,16 +274,17 @@ private theorem exists_pos_forall_mem_finset {s : Finset ℕ} {P : ℕ → (E �
     eventually_nhdsGT_of_exists_pos (h k hk)).and self_mem_nhdsWithin).exists
   exact ⟨δ, hδ₀, fun g hg₁ hg₂ hg₃ k hk ↦ hδ k hk g hg₁ hg₂ hg₃⟩
 
-/-- **Nondegeneracy of all periodic points of period at most `N` in a compact set persists under
-small `C¹` perturbations.**
+/-- *Nondegeneracy of all periodic points of period at most {lean}`N` in a compact set persists
+under small $`C^1` perturbations.*
 
-Let `f` be `C¹` at the first `N` points `f^[j] x`, `j < N`, of the orbit of every `x ∈ K`, and
-for every `1 ≤ k ≤ N` let every `x ∈ K` with `f^[k] x = x` be a nondegenerate fixed point of
-`f^[k]`. For every neighbourhood `U` of these orbit points there is `δ > 0` such that every map
-`g`, differentiable on `U`, within `δ` of `f` on `U` and whose derivative is within `δ` of that of
-`f` on `U`, has the same property: for every `1 ≤ k ≤ N`, its periodic points of period `k` in `K`
-are nondegenerate. So the maps all of whose periodic points of period at most `N` in `K` are
-nondegenerate form a `C¹`-open set. -/
+Let {lean}`f` be $`C^1` at the first {lean}`N` points $`f^j x`, $`j < N`, of the orbit of every
+$`x \in K`, and for every $`1 \le k \le N` let every $`x \in K` with $`f^k x = x` be a nondegenerate
+fixed point of $`f^k`. For every neighbourhood {lean}`U` of these orbit points there is
+$`\delta > 0` such that every map $`g`, differentiable on {lean}`U`, within $`\delta` of {lean}`f`
+on {lean}`U` and whose derivative is within $`\delta` of that of {lean}`f` on {lean}`U`, has the
+same property: for every $`1 \le k \le N`, its periodic points of period $`k` in {lean}`K` are
+nondegenerate. So the maps all of whose periodic points of period at most {lean}`N` in {lean}`K` are
+nondegenerate form a $`C^1`-open set. -/
 theorem exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate (hK : IsCompact K)
     (hf : ∀ j < N, ∀ x ∈ K, ContDiffAt ℝ 1 f (f^[j] x))
     (hnd : ∀ k ∈ Finset.Icc 1 N, ∀ x ∈ K, IsFixedPt f^[k] x →
@@ -284,15 +298,16 @@ theorem exists_pos_forall_mem_Icc_isNondegenerateFixedPt_iterate (hK : IsCompact
     (fun j hj ↦ hf j (hj.trans_le (Finset.mem_Icc.1 hk).2)) (hnd k hk)
     (nhdsSet_iUnion_iterate_image_mono (Finset.mem_Icc.1 hk).2 hU)
 
-/-- **The signed counts of the periodic points of all periods at most `N` in a compact set are
-stable under small `C¹` perturbations.**
+/-- *The signed counts of the periodic points of all periods at most {lean}`N` in a compact set are
+stable under small $`C^1` perturbations.*
 
-Let `f` be `C¹` at the first `N` points `f^[j] x`, `j < N`, of the orbit of every `x ∈ K`, and
-for every `1 ≤ k ≤ N` let the points `x ∈ K` with `f^[k] x = x` be nondegenerate fixed points of
-`f^[k]` lying in the interior of `K`. For every neighbourhood `U` of these orbit points there is
-`δ > 0` such that every map `g` that is `δ`-close to `f` in `C¹` on `U` has, for every
-`1 ≤ k ≤ N`, the same sum of the local Lefschetz signs `sign det (1 - D(g^[k])(y))` over its points
-`y` of period `k` in `K` as `f`. -/
+Let {lean}`f` be $`C^1` at the first {lean}`N` points $`f^j x`, $`j < N`, of the orbit of every
+$`x \in K`, and for every $`1 \le k \le N` let the points $`x \in K` with $`f^k x = x` be
+nondegenerate fixed points of $`f^k` lying in the interior of {lean}`K`. For every neighbourhood
+{lean}`U` of these orbit points there is $`\delta > 0` such that every map $`g` that is
+$`\delta`-close to {lean}`f` in $`C^1` on {lean}`U` has, for every $`1 \le k \le N`, the same sum of
+the local Lefschetz signs $`\operatorname{sign} \det (1 - D(g^k)(y))` over its points $`y` of period
+$`k` in {lean}`K` as {lean}`f`. -/
 theorem exists_pos_forall_mem_Icc_finsum_sign_det_iterate_eq (hK : IsCompact K)
     (hf : ∀ j < N, ∀ x ∈ K, ContDiffAt ℝ 1 f (f^[j] x))
     (hnd : ∀ k ∈ Finset.Icc 1 N, ∀ x ∈ K, IsFixedPt f^[k] x →
@@ -311,12 +326,12 @@ theorem exists_pos_forall_mem_Icc_finsum_sign_det_iterate_eq (hK : IsCompact K)
     (fun j hj ↦ hf j (hj.trans_le (Finset.mem_Icc.1 hk).2)) (hnd k hk) (hint k hk)
     (nhdsSet_iUnion_iterate_image_mono (Finset.mem_Icc.1 hk).2 hU)
 
-/-- **The numbers of periodic points of all periods at most `N` in a compact set are stable under
-small `C¹` perturbations.**
+/-- *The numbers of periodic points of all periods at most {lean}`N` in a compact set are stable
+under small $`C^1` perturbations.*
 
-Under the hypotheses of `IsCompact.exists_pos_forall_mem_Icc_finsum_sign_det_iterate_eq`, every map
-`g` that is `C¹`-close to `f` on `U` has, for every `1 ≤ k ≤ N`, as many points of period `k` in `K`
-as `f`. -/
+Under the hypotheses of {name}`IsCompact.exists_pos_forall_mem_Icc_finsum_sign_det_iterate_eq`,
+every map $`g` that is $`C^1`-close to {lean}`f` on {lean}`U` has, for every $`1 \le k \le N`, as
+many points of period $`k` in {lean}`K` as {lean}`f`. -/
 theorem exists_pos_forall_mem_Icc_ncard_fixedPoints_iterate_inter_eq (hK : IsCompact K)
     (hf : ∀ j < N, ∀ x ∈ K, ContDiffAt ℝ 1 f (f^[j] x))
     (hnd : ∀ k ∈ Finset.Icc 1 N, ∀ x ∈ K, IsFixedPt f^[k] x →
@@ -337,9 +352,10 @@ section Short
 open Metric
 
 omit [FiniteDimensional ℝ E] in
-/-- **Avoiding periodic points is `C¹`-open.** If no point of the compact set `K` is fixed by
-`f^[j]`, for a `C¹` map `f`, then for all small enough `δ > 0` the same holds for every
-differentiable map `g` that is `δ`-close to `f` in value and derivative at every point. -/
+/-- *Avoiding periodic points is $`C^1`-open.* If no point of the compact set {lean}`K` is fixed by
+$`f^j`, for a $`C^1` map {lean}`f`, then for all small enough $`\delta > 0` the same holds for every
+differentiable map $`g` that is $`\delta`-close to {lean}`f` in value and derivative at every point.
+-/
 theorem eventually_forall_not_isFixedPt_iterate (hK : IsCompact K) (hf : ContDiff ℝ 1 f) (j : ℕ)
     (h : ∀ y ∈ K, ¬IsFixedPt f^[j] y) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ g : E → E, Differentiable ℝ g → (∀ y, ‖g y - f y‖ ≤ δ) →
@@ -356,11 +372,12 @@ theorem eventually_forall_not_isFixedPt_iterate (hK : IsCompact K) (hf : ContDif
   rw [hfix.eq, norm_sub_rev] at h1
   linarith
 
-/-- **No new periodic points appear in a compact set.** Let `f` be `C¹` and let every point of
-period `k` of `f` in the compact set `K` be a nondegenerate fixed point of `f^[k]`. For all small
-enough `δ > 0`, every differentiable map `g` that is `δ`-close to `f` in value and derivative at
-every point, and keeps the points of period `k` of `f` in `K` periodic of period `k`, has no other
-points of period `k` in `K`. -/
+/-- *No new periodic points appear in a compact set.* Let {lean}`f` be $`C^1` and let every point of
+period {lean}`k` of {lean}`f` in the compact set {lean}`K` be a nondegenerate fixed point of $`f^k`.
+For all small enough $`\delta > 0`, every differentiable map $`g` that is $`\delta`-close to
+{lean}`f` in value and derivative at every point, and keeps the points of period {lean}`k` of
+{lean}`f` in {lean}`K` periodic of period {lean}`k`, has no other points of period {lean}`k` in
+{lean}`K`. -/
 theorem eventually_forall_fixedPoints_iterate_inter_eq (hK : IsCompact K) (hf : ContDiff ℝ 1 f)
     (k : ℕ) (hnd : ∀ x ∈ K, IsFixedPt f^[k] x → IsNondegenerateFixedPt 𝓘(ℝ, E) f^[k] x) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ g : E → E, Differentiable ℝ g → (∀ y, ‖g y - f y‖ ≤ δ) →
@@ -401,12 +418,13 @@ theorem eventually_forall_fixedPoints_iterate_inter_eq (hK : IsCompact K) (hf : 
   exact Subset.antisymm (fun y hy ↦ hT ▸ (⟨hy.1, Or.inl hy.2⟩ : y ∈ fixedPoints g^[k] ∩ K₂))
     fun y hy ↦ ⟨hsub hy, hy.2⟩
 
-/-- **Nondegeneracy of the covers of short orbits is `C¹`-open.** Let `f` be `C¹`, `K` compact and
-`n ≤ N`. Suppose that every point `x ∈ K` fixed by some `f^[j]` with `1 ≤ j ≤ n` is a
-nondegenerate fixed point of every `f^[k]`, `1 ≤ k ≤ N`, that fixes it: the periodic orbits of
-period at most `n` through `K` are nondegenerate in all their covers of period at most `N`. Then for
-all small enough `δ > 0` the same holds for every differentiable map `g` that is `δ`-close to `f`
-in value and derivative at every point. -/
+/-- *Nondegeneracy of the covers of short orbits is $`C^1`-open.* Let {lean}`f` be $`C^1`, {lean}`K`
+compact and $`n \le N`. Suppose that every point $`x \in K` fixed by some $`f^j` with
+$`1 \le j \le n` is a nondegenerate fixed point of every $`f^k`, $`1 \le k \le N`, that fixes it:
+the periodic orbits of period at most {lean}`n` through {lean}`K` are nondegenerate in all their
+covers of period at most {lean}`N`. Then for all small enough $`\delta > 0` the same holds for every
+differentiable map $`g` that is $`\delta`-close to {lean}`f` in value and derivative at every point.
+-/
 theorem eventually_forall_isNondegenerateFixedPt_iterate_of_exists_isFixedPt (hK : IsCompact K)
     (hf : ContDiff ℝ 1 f) {n : ℕ} (hnN : n ≤ N)
     (hnd : ∀ k ∈ Finset.Icc 1 N, ∀ x ∈ K, IsFixedPt f^[k] x →
@@ -474,7 +492,7 @@ open Metric
 
 /-! ### Openness under composition with maps close to the identity -/
 
-/-- A compact neighbourhood of the first `l` points of the orbits of a compact set under a
+/-- A compact neighbourhood of the first {lean}`l` points of the orbits of a compact set under a
 continuous map. -/
 theorem exists_isCompact_mem_nhdsSet_iUnion_iterate_image {X : Type*} [TopologicalSpace X]
     [WeaklyLocallyCompactSpace X] {g : X → X} (hg : Continuous g) {C : Set X} (hC : IsCompact C)
@@ -485,9 +503,10 @@ theorem exists_isCompact_mem_nhdsSet_iUnion_iterate_image {X : Type*} [Topologic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Avoidance is `C¹`-open.** If the `l`-th iterate of a `C¹` map `g` sends every point `y` of a
-compact set `C` to a point `z` with `(y, z)` off a closed set `T`, then so does the `l`-th iterate
-of `g ∘ ψ` for every `ψ` close enough to the identity in `C¹`. -/
+/-- *Avoidance is $`C^1`-open.* If the {lean}`l`-th iterate of a $`C^1` map {lean}`g` sends every
+point $`y` of a compact set {lean}`C` to a point $`z` with $`(y, z)` off a closed set {lean}`T`,
+then so does the {lean}`l`-th iterate of $`g \circ \psi` for every $`\psi` close enough to the
+identity in $`C^1`. -/
 theorem eventually_forall_isNearId_iterate_comp_notMem {g : E → E} (hg : ContDiff ℝ 1 g)
     {C : Set E} (hC : IsCompact C) (l : ℕ) {T : Set (E × E)} (hT : IsClosed T)
     (h : ∀ y ∈ C, (y, g^[l] y) ∉ T) :
@@ -505,9 +524,9 @@ theorem eventually_forall_isNearId_iterate_comp_notMem {g : E → E} (hg : ContD
   refine mem_cthickening_of_dist_le _ (y, g^[l] y) θ _ (mem_image_of_mem _ hy) ?_
   simpa [Prod.dist_eq, dist_eq_norm, hθ.le] using (hit g' hg' hg'₀ hg'₁ y hy).2.1
 
-/-- **Nondegeneracy is `C¹`-open under composition with maps close to the identity.** If the
-points of period `k` of a `C¹` map `g` in a compact set `L` are nondegenerate, so are those of
-`g ∘ ψ` for every `ψ` close enough to the identity in `C¹`. -/
+/-- *Nondegeneracy is $`C^1`-open under composition with maps close to the identity.* If the points
+of period {lean}`k` of a $`C^1` map {lean}`g` in a compact set {lean}`L` are nondegenerate, so are
+those of $`g \circ \psi` for every $`\psi` close enough to the identity in $`C^1`. -/
 theorem eventually_forall_isNearId_isNondegenerateFixedPt_iterate_comp {g : E → E}
     (hg : ContDiff ℝ 1 g) {L : Set E} (hL : IsCompact L) (k : ℕ)
     (hnd : ∀ x ∈ L, IsFixedPt g^[k] x → IsNondegenerateFixedPt 𝓘(ℝ, E) g^[k] x) :

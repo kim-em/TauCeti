@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Analysis.Normed.Group.Uniform
 
+set_option doc.verso true
+
 /-!
 # Bowen covering estimates for additive endomorphisms
 
@@ -31,8 +33,8 @@ namespace Dynamics
 
 variable {G : Type*} [SeminormedAddCommGroup G]
 
-/-- The Bowen ball at zero of a map fixing zero is the set of points whose first `n` iterates
-have norm below `r`. -/
+/-- The Bowen ball at zero of a map fixing zero is the set of points whose first {lean}`n` iterates
+have norm below {lean}`r`. -/
 theorem dynEntourage_dist_lt_ball_zero {T : G → G} (hT : T 0 = 0) (r : ℝ) (n : ℕ) :
     (dynEntourage T {p | dist p.1 p.2 < r} n).ball 0 = {x | ∀ k < n, ‖T^[k] x‖ < r} := by
   ext x

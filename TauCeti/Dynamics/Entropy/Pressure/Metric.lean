@@ -10,32 +10,40 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import TauCeti.Dynamics.Entropy.Pressure.LowerGrowth
 import TauCeti.Topology.MetricSpace.Pseudo.Defs
 import TauCeti.Topology.Order.Monotone.OneSidedLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric forms of topological pressure
 
-The topological pressure `TauCeti.topologicalPressure T φ` is a supremum over the entourages of the
-uniformity; it is enough to take the supremum over a basis of the uniformity
-(`TauCeti.topologicalPressure_eq_iSup_basis`). On a pseudometric space this gives the
-Bowen–Dinaburg forms: the pressure at the entourages `{p | dist p.1 p.2 < ε}` and
-`{p | dist p.1 p.2 ≤ ε}` (sums over `(n, ε)`-separated sets in the disjoint-Bowen-ball sense of
-`Dynamics.IsDynNetIn`) tends to the topological pressure as `ε → 0⁺`. These are the pressure
-analogues of `TauCeti.tendsto_netEntropyEntourage_dist_lt` and
-`TauCeti.tendsto_netEntropyEntourage_dist_le`.
+The topological pressure $`\operatorname{topologicalPressure}(T, \varphi)` is a supremum over the
+entourages of the uniformity; it is enough to take the supremum over a basis of the uniformity
+({name}`TauCeti.topologicalPressure_eq_iSup_basis`). On a pseudometric space this gives the
+Bowen–Dinaburg forms: the pressure at the entourages
+$`\{p \mid \operatorname{dist}(p_1, p_2) < \varepsilon\}` and
+$`\{p \mid \operatorname{dist}(p_1, p_2) \le \varepsilon\}` (sums over $`(n, \varepsilon)`-separated
+sets in the disjoint-Bowen-ball sense of {name}`Dynamics.IsDynNetIn`) tends to the topological
+pressure as $`\varepsilon \to 0^+`. These are the pressure analogues of
+{name (scope := "TauCeti.Dynamics.Entropy.Topological.Metric")}`TauCeti.tendsto_netEntropyEntourage_dist_lt`
+and
+{name (scope := "TauCeti.Dynamics.Entropy.Topological.Metric")}`TauCeti.tendsto_netEntropyEntourage_dist_le`.
 
 ## Main results
 
-* `TauCeti.tendsto_netPressureEntourage_dist_lt`, `TauCeti.tendsto_netPressureEntourage_dist_le`:
-  the metric forms, for open and closed Bowen balls.
+* {forward}`TauCeti.tendsto_netPressureEntourage_dist_lt`,
+  {forward}`TauCeti.tendsto_netPressureEntourage_dist_le`: the metric forms, for open and closed
+  Bowen balls.
 
-* `TauCeti.tendsto_expGrowthInf_pressureNetSum_dist_lt`,
-  `TauCeti.tendsto_expGrowthInf_pressureNetSum_dist_le`: the corresponding lower-growth limits
-  for open and closed Bowen balls on compact spaces.
+* {forward}`TauCeti.tendsto_expGrowthInf_pressureNetSum_dist_lt`,
+  {forward}`TauCeti.tendsto_expGrowthInf_pressureNetSum_dist_le`: the corresponding lower-growth
+  limits for open and closed Bowen balls on compact spaces.
 
 ## References
 
-* Peter Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
-  1982, Chapter 9: §9.1 defines the pressure through `(n, ε)`-separated sets and lets `ε → 0`.
+* Peter Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
+  1982, Chapter 9: §9.1 defines the pressure through $`(n, \varepsilon)`-separated sets and lets
+  $`\varepsilon \to 0`.
 -/
 
 public section
@@ -49,8 +57,9 @@ section UpperGrowth
 
 variable {X : Type*} [PseudoMetricSpace X] (T : X → X) (φ : X → ℝ)
 
-/-- **Metric form of pressure, open Bowen balls.** The pressure at the entourage
-`{p | dist p.1 p.2 < ε}` tends to the topological pressure as `ε → 0⁺`. -/
+/-- *Metric form of pressure, open Bowen balls.* The pressure at the entourage
+$`\{p \mid \operatorname{dist}(p_1, p_2) < \varepsilon\}` tends to the topological pressure as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_netPressureEntourage_dist_lt :
     Tendsto (fun ε : ℝ ↦ netPressureEntourage T φ {p | dist p.1 p.2 < ε}) (𝓝[>] 0)
       (𝓝 (topologicalPressure T φ)) := by
@@ -58,8 +67,9 @@ theorem tendsto_netPressureEntourage_dist_lt :
   exact ((netPressureEntourage_antitone T φ).comp_monotone
     Metric.monotone_ofPred_dist_lt).tendsto_nhdsGT_biSup 0
 
-/-- **Metric form of pressure, closed Bowen balls.** The pressure at the entourage
-`{p | dist p.1 p.2 ≤ ε}` tends to the topological pressure as `ε → 0⁺`. -/
+/-- *Metric form of pressure, closed Bowen balls.* The pressure at the entourage
+$`\{p \mid \operatorname{dist}(p_1, p_2) \le \varepsilon\}` tends to the topological pressure as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_netPressureEntourage_dist_le :
     Tendsto (fun ε : ℝ ↦ netPressureEntourage T φ {p | dist p.1 p.2 ≤ ε}) (𝓝[>] 0)
       (𝓝 (topologicalPressure T φ)) := by

@@ -17,17 +17,20 @@ set_option doc.verso true
 /-!
 # Residues of half-open intervals
 
-The natural numbers `k ∈ Ico 1 n` cast to nonzero residues in {forward_lean}`ZMod n`. For a prime
-$`p` these residues are exactly the units of {forward_lean}`ZMod p`, so a sum over `k ∈ Ico 1 p` of
-a function of the residue {forward_lean}`(k : ZMod p)` is the sum over {forward_lean}`(ZMod p)ˣ`.
-This reindexing turns the classical sums $`\sum_{k=1}^{p-1} f(k)` modulo $`p` into sums over the
-multiplicative group of $`\mathbb{F}_p`. For positive $`n`, any interval of $`n` consecutive
-integers represents all the residues modulo $`n`.
+The natural numbers {forward_lean}`(k : ℕ) ∈ Finset.Ico 1 n` cast to nonzero residues in
+{forward_lean}`ZMod n`. For a prime $`p` these residues are exactly the units of
+{forward_lean}`ZMod p`, so a sum over {forward_lean}`(k : ℕ) ∈ Finset.Ico 1 p` of a function of the
+residue {forward_lean}`(k : ZMod p)` is the sum over {forward_lean}`(ZMod p)ˣ`. This reindexing
+turns the classical sums $`\sum_{k=1}^{p-1} f(k)` modulo $`p` into sums over the multiplicative
+group of $`\mathbb{F}_p`. For positive $`n`, any interval of $`n` consecutive integers represents
+all the residues modulo $`n`.
 
 ## Main results
 
-* {forward}`ZMod.natCast_ne_zero_of_mem_Ico`: {forward_lean}`(k : ZMod n) ≠ 0` for `k ∈ Ico 1 n`.
-* {forward}`ZMod.sum_Ico_one_natCast_eq_sum_units`: `∑ k ∈ Ico 1 p, f k = ∑ u : (ZMod p)ˣ, f u`.
+* {forward}`ZMod.natCast_ne_zero_of_mem_Ico`: {forward_lean}`(k : ZMod n) ≠ 0` for
+  {forward_lean}`(k : ℕ) ∈ Finset.Ico 1 n`.
+* {forward}`ZMod.sum_Ico_one_natCast_eq_sum_units`:
+  $`\sum_{k \in \operatorname{Ico}(1, p)} f(k) = \sum_{u \in (\operatorname{ZMod} p)^\times} f(u)`.
 * {forward}`ZMod.sum_Ico_intCast_eq_sum`: sum over any $`n` consecutive integers modulo $`n`.
 -/
 

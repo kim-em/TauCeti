@@ -12,6 +12,8 @@ import TauCeti.InformationTheory.PartitionEntropy.Finite
 import TauCeti.InformationTheory.LabelEntropy.Weighted
 import TauCeti.MeasureTheory.Function.MeasurableSelection
 
+set_option doc.verso true
+
 /-!
 # Weighted counting for dynamical covers
 

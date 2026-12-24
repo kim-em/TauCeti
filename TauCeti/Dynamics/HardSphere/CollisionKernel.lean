@@ -8,13 +8,15 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import TauCeti.MeasureTheory.Constructions.HaarToSphere
 
+set_option doc.verso true
+
 /-!
 # The hard-sphere collision kernel and particle exchange
 
 The incoming collision rate is the positive part of the normal relative velocity.
 Exchanging the particle labels also reverses the normal direction and preserves this rate.
 
-See Gallagher, Saint-Raymond and Texier, *From Newton to Boltzmann*,
+See Gallagher, Saint-Raymond and Texier, _From Newton to Boltzmann_,
 Chapter 2, lines 432–437 and 674.
 -/
 

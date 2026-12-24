@@ -9,12 +9,14 @@ public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.Dynamics.Ergodic.Conservative
 import TauCeti.Dynamics.ForwardOrbit
 
+set_option doc.verso true
+
 /-!
 # Returns to the support of a restricted measure
 
-Let `T` be conservative and pre-ergodic, for example ergodic on a finite measure space.
-For almost every point, visits to a fixed null-measurable set `B` of positive measure
-accumulate at every point of the support of the restriction to `B`.
+Let $`T` be conservative and pre-ergodic, for example ergodic on a finite measure space.
+For almost every point, visits to a fixed null-measurable set $`B` of positive measure
+accumulate at every point of the support of the restriction to $`B`.
 If a convergent sequence of displacements maps all sufficiently late visits into
 this support, its limit maps the support into itself.
 -/
@@ -30,7 +32,7 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {T : X → X} {B : Set
 
 variable [TopologicalSpace X] {x y : X}
 
-/-- Visits to `B` stay in the restricted support and accumulate everywhere in it. -/
+/-- Visits to {lean}`B` stay in the restricted support and accumulate everywhere in it. -/
 structure ReturnsOn (μ : Measure X) (T : X → X) (B : Set X) (x : X) : Prop where
   /-- There are arbitrarily late visits. -/
   often : ∃ᶠ n in atTop, T^[n] x ∈ B
@@ -39,8 +41,8 @@ structure ReturnsOn (μ : Measure X) (T : X → X) (B : Set X) (x : X) : Prop wh
   /-- Every neighborhood of a support point receives arbitrarily late visits. -/
   dense : ∀ z ∈ (μ.restrict B).support, ∀ U ∈ 𝓝 z, ∃ᶠ n in atTop, T^[n] x ∈ U ∩ B
 
-/-- For a conservative and pre-ergodic map, almost every orbit visits `B` arbitrarily late.
-These visits accumulate at every point of the support of `μ.restrict B`. -/
+/-- For a conservative and pre-ergodic map, almost every orbit visits {lean}`B` arbitrarily late.
+These visits accumulate at every point of the support of {lean}`μ.restrict B`. -/
 theorem Conservative.ae_returnsOn [SecondCountableTopology X] [OpensMeasurableSpace X]
     (hc : Conservative T μ) (he : PreErgodic T μ)
     (hB : NullMeasurableSet B μ) (hp : μ B ≠ 0) :

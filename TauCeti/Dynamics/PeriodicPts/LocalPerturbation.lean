@@ -12,44 +12,49 @@ public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.MetricSpace.Defs
 import Mathlib.Order.Filter.Finite
 import Mathlib.Topology.Order.LeftRightNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perturbing a map near one point of an orbit
 
-Let `φ` be a self-map, `p` a point and `k > 0`. A perturbation `ψ` which fixes `p` and is the
-identity near the later orbit points `φ^[j] p`, `0 < j < k`, changes the `k`-th iterate near `p`
-only by precomposition: near `p`,
+Let $`\varphi` be a self-map, $`p` a point and $`k > 0`. A perturbation $`\psi` which fixes $`p` and
+is the identity near the later orbit points $`\varphi^j p`, $`0 < j < k`, changes the $`k`-th
+iterate near $`p` only by precomposition: near $`p`,
 
-`(φ ∘ ψ)^[k] = φ^[k] ∘ ψ`
+$`(\varphi \circ \psi)^k = \varphi^k \circ \psi`
 
-(`Function.iterate_comp_eventuallyEq_of_eventuallyEq_id`). Indeed the orbit of a point near `p`
-under `φ ∘ ψ` passes through the neighbourhoods of the points `φ^[j] p`, where `ψ` does nothing.
-The same holds for a perturbation that moves `p`, such as a small translation, provided it is the
-identity near the later points `φ^[j] (ψ p)` of the orbit of `ψ p`
-(`Function.iterate_comp_eventuallyEq_iterate_comp`); pointwise, it suffices that `ψ` fixes these
-points (`Function.iterate_comp_apply_eq_iterate_apply`). In particular, if `ψ` is the translation by
-`c` near `p`, then near `p` the `k`-th iterate of `φ ∘ ψ` is `w ↦ φ^[k] (w + c)`
-(`Function.iterate_comp_eventuallyEq_comp_add`). A perturbation which fixes the first `n` points of
-an orbit leaves them unchanged (`Function.iterate_comp_apply_eq_of_forall_apply_iterate_eq`), and
-one which is the identity near all of its points does not change the iterates near it
-(`Function.iterate_comp_eventuallyEq_iterate`).
+({forward}`Function.iterate_comp_eventuallyEq_of_eventuallyEq_id`). Indeed the orbit of a point near
+$`p` under $`\varphi \circ \psi` passes through the neighbourhoods of the points $`\varphi^j p`,
+where $`\psi` does nothing. The same holds for a perturbation that moves $`p`, such as a small
+translation, provided it is the identity near the later points $`\varphi^j (\psi p)` of the orbit of
+$`\psi p` ({forward}`Function.iterate_comp_eventuallyEq_iterate_comp`); pointwise, it suffices that
+$`\psi` fixes these points ({forward}`Function.iterate_comp_apply_eq_iterate_apply`). In particular,
+if $`\psi` is the translation by $`c` near $`p`, then near $`p` the $`k`-th iterate of
+$`\varphi \circ \psi` is $`w \mapsto \varphi^k (w + c)`
+({forward}`Function.iterate_comp_eventuallyEq_comp_add`). A perturbation which fixes the first $`n`
+points of an orbit leaves them unchanged
+({forward}`Function.iterate_comp_apply_eq_of_forall_apply_iterate_eq`), and one which is the
+identity near all of its points does not change the iterates near it
+({forward}`Function.iterate_comp_eventuallyEq_iterate`).
 
-When `p` is a periodic point of period `k`, the derivative of `φ^[k]` at `p` is the linearized
-return map of its orbit. The return map of the perturbed map `φ ∘ ψ` is then the return map of
-`φ` composed with the derivative of `ψ` at `p`
-(`HasFDerivAt.iterate_comp_of_eventuallyEq_id`). This is how a perturbation supported in a small
-neighbourhood of one point of a periodic orbit, for instance a Hamiltonian twist, changes the
+When $`p` is a periodic point of period $`k`, the derivative of $`\varphi^k` at $`p` is the
+linearized return map of its orbit. The return map of the perturbed map $`\varphi \circ \psi` is
+then the return map of $`\varphi` composed with the derivative of $`\psi` at $`p`
+({forward}`HasFDerivAt.iterate_comp_of_eventuallyEq_id`). This is how a perturbation supported in a
+small neighbourhood of one point of a periodic orbit, for instance a Hamiltonian twist, changes the
 linearized return map of that orbit.
 
-Such localized perturbations need neighbourhoods of `p` that the orbits starting in them leave
-before returning. Near a point of least period `k` of a continuous self-map of a metric space,
-small closed balls are left by every orbit starting in them until time `k`
-(`TauCeti.exists_pos_closedBall_subset_and_iterate_notMem`).
+Such localized perturbations need neighbourhoods of $`p` that the orbits starting in them leave
+before returning. Near a point of least period $`k` of a continuous self-map of a metric space,
+small closed balls are left by every orbit starting in them until time $`k`
+({forward}`TauCeti.exists_pos_closedBall_subset_and_iterate_notMem`).
 
-The hypotheses on the later orbit points hold for all points near `p` when `p` is not fixed by any
-`φ^[j]`, `0 < j < k`: in a metric space, the orbits of the points of every small enough ball around
-`p` leave that ball until time `k`, with a margin proportional to its radius
-(`Continuous.eventually_forall_mul_le_dist_iterate`).
+The hypotheses on the later orbit points hold for all points near $`p` when $`p` is not fixed by any
+$`\varphi^j`, $`0 < j < k`: in a metric space, the orbits of the points of every small enough ball
+around $`p` leave that ball until time $`k`, with a margin proportional to its radius
+({forward}`Continuous.eventually_forall_mul_le_dist_iterate`).
 -/
 
 public section
@@ -61,9 +66,9 @@ namespace Function
 variable {X : Type*} [TopologicalSpace X] {φ ψ : X → X} {p : X} {k : ℕ}
 
 omit [TopologicalSpace X] in
-/-- **Iterates of a map perturbed off an orbit, pointwise.** If `ψ` fixes the later points
-`φ^[j] (ψ p)`, `0 < j < k`, of the orbit of `ψ p`, then the `k`-th iterate of `φ ∘ ψ` at `p` is
-`φ^[k] (ψ p)`. -/
+/-- *Iterates of a map perturbed off an orbit, pointwise.* If {lean}`ψ` fixes the later points
+$`\varphi^j (\psi p)`, $`0 < j < k`, of the orbit of {lean}`ψ p`, then the {lean}`k`-th iterate of
+$`\varphi \circ \psi` at {lean}`p` is {lean}`φ^[k] (ψ p)`. -/
 theorem iterate_comp_apply_eq_iterate_apply (hk : 0 < k)
     (hψ : ∀ j, 0 < j → j < k → ψ (φ^[j] (ψ p)) = φ^[j] (ψ p)) : (φ ∘ ψ)^[k] p = φ^[k] (ψ p) := by
   obtain ⟨k, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, by omega⟩
@@ -73,10 +78,11 @@ theorem iterate_comp_apply_eq_iterate_apply (hk : 0 < k)
     rw [iterate_succ_apply', ih (by omega) fun j hj hjk ↦ hψ j hj (by omega), comp_apply,
       hψ (k + 1) (by omega) (by omega), ← iterate_succ_apply' φ]
 
-/-- **Iterates of a map perturbed near the later points of an orbit.** If `ψ` is continuous at
-`p` and is the identity near `φ^[j] (ψ p)` for `0 < j < k`, and `φ` is continuous at the orbit
-points `φ^[j] (ψ p)` for `j < k`, then near `p` the `k`-th iterate of `φ ∘ ψ` is `φ^[k] ∘ ψ`. The
-perturbation need not fix `p`: the orbit that matters is the `φ`-orbit of `ψ p`. -/
+/-- *Iterates of a map perturbed near the later points of an orbit.* If {lean}`ψ` is continuous at
+{lean}`p` and is the identity near $`\varphi^j (\psi p)` for $`0 < j < k`, and {lean}`φ` is
+continuous at the orbit points $`\varphi^j (\psi p)` for $`j < k`, then near {lean}`p` the
+{lean}`k`-th iterate of $`\varphi \circ \psi` is $`\varphi^k \circ \psi`. The perturbation need not
+fix {lean}`p`: the orbit that matters is the {lean}`φ`-orbit of {lean}`ψ p`. -/
 theorem iterate_comp_eventuallyEq_iterate_comp (hk : 0 < k) (hψ : ContinuousAt ψ p)
     (hφ : ∀ j < k, ContinuousAt φ (φ^[j] (ψ p)))
     (hid : ∀ j, 0 < j → j < k → ψ =ᶠ[𝓝 (φ^[j] (ψ p))] id) :
@@ -103,9 +109,10 @@ theorem iterate_comp_eventuallyEq_iterate_comp (hk : 0 < k) (hψ : ContinuousAt 
     simp only [comp_apply] at hx hx' ⊢
     rw [hx, hx']
 
-/-- **Iterates of a map perturbed near one point of an orbit.** If `ψ` fixes `p`, is continuous at
-`p` and is the identity near `φ^[j] p` for `0 < j < k`, and `φ` is continuous at the orbit points
-`φ^[j] p` for `j < k`, then near `p` the `k`-th iterate of `φ ∘ ψ` is `φ^[k] ∘ ψ`. -/
+/-- *Iterates of a map perturbed near one point of an orbit.* If {lean}`ψ` fixes {lean}`p`, is
+continuous at {lean}`p` and is the identity near $`\varphi^j p` for $`0 < j < k`, and {lean}`φ` is
+continuous at the orbit points $`\varphi^j p` for $`j < k`, then near {lean}`p` the {lean}`k`-th
+iterate of $`\varphi \circ \psi` is $`\varphi^k \circ \psi`. -/
 theorem iterate_comp_eventuallyEq_of_eventuallyEq_id (hk : 0 < k) (hψp : ψ p = p)
     (hψ : ContinuousAt ψ p) (hφ : ∀ j < k, ContinuousAt φ (φ^[j] p))
     (hid : ∀ j, 0 < j → j < k → ψ =ᶠ[𝓝 (φ^[j] p)] id) :
@@ -113,10 +120,11 @@ theorem iterate_comp_eventuallyEq_of_eventuallyEq_id (hk : 0 < k) (hψp : ψ p =
   iterate_comp_eventuallyEq_iterate_comp hk hψ (by simpa only [hψp] using hφ)
     (by simpa only [hψp] using hid)
 
-/-- **Iterates of a map perturbed by a local translation.** If `ψ` is the translation by `c` near
-`p` and the identity near the later points `φ^[j] (p + c)`, `0 < j < k`, of the orbit of `p + c`,
-and `φ` is continuous at the orbit points `φ^[j] (p + c)` for `j < k`, then near `p` the `k`-th
-iterate of `φ ∘ ψ` is `w ↦ φ^[k] (w + c)`. -/
+/-- *Iterates of a map perturbed by a local translation.* If {lean}`ψ` is the translation by
+{lean}`c` near {lean}`p` and the identity near the later points $`\varphi^j (p + c)`, $`0 < j < k`,
+of the orbit of $`p + c`, and {lean}`φ` is continuous at the orbit points $`\varphi^j (p + c)` for
+$`j < k`, then near {lean}`p` the {lean}`k`-th iterate of $`\varphi \circ \psi` is
+$`w \mapsto \varphi^k (w + c)`. -/
 theorem iterate_comp_eventuallyEq_comp_add [Add X] [ContinuousAdd X] (hk : 0 < k) {c : X}
     (hadd : ψ =ᶠ[𝓝 p] fun w ↦ w + c) (hφ : ∀ j < k, ContinuousAt φ (φ^[j] (p + c)))
     (hid : ∀ j, 0 < j → j < k → ψ =ᶠ[𝓝 (φ^[j] (p + c))] id) :
@@ -127,9 +135,9 @@ theorem iterate_comp_eventuallyEq_comp_add [Add X] [ContinuousAdd X] (hk : 0 < k
     (hadd.fun_comp φ^[k])
 
 omit [TopologicalSpace X] in
-/-- **Orbits fixed by a perturbation.** If `ψ` fixes the orbit points `φ^[j] p` for `j < n`,
-then the `n`-th iterate of `φ ∘ ψ` at `p` is `φ^[n] p`. This is
-`Function.iterate_comp_apply_eq_iterate_apply` for a perturbation fixing `p`. -/
+/-- *Orbits fixed by a perturbation.* If {lean}`ψ` fixes the orbit points $`\varphi^j p` for
+$`j < n`, then the {lean}`n`-th iterate of $`\varphi \circ \psi` at {lean}`p` is $`\varphi^n p`.
+This is {name}`Function.iterate_comp_apply_eq_iterate_apply` for a perturbation fixing {lean}`p`. -/
 theorem iterate_comp_apply_eq_of_forall_apply_iterate_eq {n : ℕ}
     (hψ : ∀ j < n, ψ (φ^[j] p) = φ^[j] p) : (φ ∘ ψ)^[n] p = φ^[n] p := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -137,9 +145,9 @@ theorem iterate_comp_apply_eq_of_forall_apply_iterate_eq {n : ℕ}
   have hp : ψ p = p := hψ 0 hn
   rw [iterate_comp_apply_eq_iterate_apply hn fun j _ hj ↦ by rw [hp]; exact hψ j hj, hp]
 
-/-- **Iterates of a map perturbed away from an orbit.** If `ψ` is the identity near the orbit
-points `φ^[j] p` for `j < n`, and `φ` is continuous at them, then near `p` the `n`-th iterate of
-`φ ∘ ψ` is that of `φ`. -/
+/-- *Iterates of a map perturbed away from an orbit.* If {lean}`ψ` is the identity near the orbit
+points $`\varphi^j p` for $`j < n`, and {lean}`φ` is continuous at them, then near {lean}`p` the
+{lean}`n`-th iterate of $`\varphi \circ \psi` is that of {lean}`φ`. -/
 theorem iterate_comp_eventuallyEq_iterate {n : ℕ} (hφ : ∀ j < n, ContinuousAt φ (φ^[j] p))
     (hid : ∀ j < n, ψ =ᶠ[𝓝 (φ^[j] p)] id) : (φ ∘ ψ)^[n] =ᶠ[𝓝 p] φ^[n] := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -154,9 +162,10 @@ namespace Continuous
 
 variable {X : Type*} [MetricSpace X] {φ : X → X} {p : X} {k : ℕ}
 
-/-- **Orbits leave small balls with a margin.** If no iterate `φ^[j] p` with `0 < j < k` equals
-`p`, then for every `c` and all small enough `ρ > 0`, the points `φ^[j] y` with
-`y ∈ closedBall p ρ` and `0 < j < k` lie at distance at least `c * ρ` from `p`. -/
+/-- *Orbits leave small balls with a margin.* If no iterate $`\varphi^j p` with $`0 < j < k` equals
+{lean}`p`, then for every {lean}`c` and all small enough $`\rho > 0`, the points $`\varphi^j y` with
+$`y \in \operatorname{closedBall}(p, \rho)` and $`0 < j < k` lie at distance at least
+$`c \cdot \rho` from {lean}`p`. -/
 theorem eventually_forall_mul_le_dist_iterate (hφ : Continuous φ)
     (hp : ∀ j, 0 < j → j < k → φ^[j] p ≠ p) (c : ℝ) :
     ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ j, 0 < j → j < k → ∀ y ∈ Metric.closedBall p ρ,
@@ -180,9 +189,10 @@ end Continuous
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {φ ψ : E → E} {p : E} {k : ℕ} {A B : E →L[𝕜] E}
 
-/-- **The linearized return map of a locally perturbed map.** If `ψ` fixes `p` and is the identity
-near the orbit points `φ^[j] p`, `0 < j < k`, then the derivative at `p` of the `k`-th iterate
-of `φ ∘ ψ` is the derivative of `φ^[k]` at `p` composed with that of `ψ`. -/
+/-- *The linearized return map of a locally perturbed map.* If {lean}`ψ` fixes {lean}`p` and is the
+identity near the orbit points $`\varphi^j p`, $`0 < j < k`, then the derivative at {lean}`p` of the
+{lean}`k`-th iterate of $`\varphi \circ \psi` is the derivative of $`\varphi^k` at {lean}`p`
+composed with that of {lean}`ψ`. -/
 theorem HasFDerivAt.iterate_comp_of_eventuallyEq_id (hA : HasFDerivAt φ^[k] A p)
     (hB : HasFDerivAt ψ B p) (hk : 0 < k) (hψp : ψ p = p)
     (hφ : ∀ j < k, ContinuousAt φ (φ^[j] p))
@@ -196,11 +206,11 @@ namespace TauCeti
 
 open Metric
 
-/-! ### Small balls around points of least period `k` -/
+/-! ## Small balls around points of least period $`k` -/
 
-/-- Around a point `x ∈ W` whose first `k - 1` iterates under a continuous self-map `φ` of a
-metric space differ from it, the closed balls of small enough radius `r` lie in `W` and are left
-by every orbit starting in them until time `k`. -/
+/-- Around a point $`x \in W` whose first $`k - 1` iterates under a continuous self-map {lean}`φ` of
+a metric space differ from it, the closed balls of small enough radius $`r` lie in {lean}`W` and are
+left by every orbit starting in them until time {lean}`k`. -/
 theorem exists_pos_closedBall_subset_and_iterate_notMem {X : Type*} [MetricSpace X] {φ : X → X}
     (hφ : Continuous φ) {W : Set X} (hW : IsOpen W) {x : X} (hx : x ∈ W) {k : ℕ}
     (hmin : ∀ j, 0 < j → j < k → φ^[j] x ≠ x) :

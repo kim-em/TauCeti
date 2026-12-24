@@ -11,19 +11,21 @@ import TauCeti.Analysis.Asymptotics.ExpGrowth
 import TauCeti.Topology.MetricSpace.Pseudo.Defs
 import TauCeti.Topology.Order.Monotone.OneSidedLimit
 
+set_option doc.verso true
+
 /-!
 # Flow pressure from continuous-orbit Bowen balls
 
 At an integer horizon, uniform continuity of a compact flow over unit time segments compares
 its continuous-orbit Bowen balls with the dynamical balls of the time-one map. The orbit-integral
 weights are exactly the Birkhoff weights for its time-one potential. This gives the Bowen-net
-formula at natural horizons. An orbit integral changes by at most `‖F‖` when rounding its
+formula at natural horizons. An orbit integral changes by at most $`\|F\|` when rounding its
 horizon up to the next integer. The upper growth rates at real and natural horizons are
 therefore equal at each entourage, giving flow pressure by both open and closed Bowen balls.
 
 ## References
 
-* R. Bowen and D. Ruelle, *The ergodic theory of Axiom A flows*, Invent. Math. 29 (1975),
+* R. Bowen and D. Ruelle, _The ergodic theory of Axiom A flows_, Invent. Math. 29 (1975),
   181–202.
 -/
 
@@ -43,7 +45,7 @@ section FiniteHorizon
 variable [TopologicalSpace X]
 
 /-- The supremum of orbit-integral weights of finite sets with pairwise disjoint continuous-orbit
-Bowen balls over `[0,t]`. -/
+Bowen balls over $`[0,t]`. -/
 noncomputable def flowPressureNetSum (ϕ : Flow ℝ X) (F : C(X, ℝ)) (U : SetRel X X)
     (t : ℝ) : ℝ≥0∞ :=
   ⨆ (s : Finset X)
@@ -94,8 +96,8 @@ theorem pressureNetSum_timeOne_le_flowPressureNetSum (ϕ : Flow ℝ X) (F : C(X,
   simp only [birkhoffSum_flowTimeOnePotential]
   exact ϕ.sum_le_flowPressureNetSum F hs'
 
-/-- A continuous-orbit Bowen net at scale `U` is a time-one dynamical net at scale `V` when
-`V`-close pairs stay `U`-close over a unit time interval. -/
+/-- A continuous-orbit Bowen net at scale {lean}`U` is a time-one dynamical net at scale {lean}`V`
+when {lean}`V`-close pairs stay {lean}`U`-close over a unit time interval. -/
 theorem flowPressureNetSum_le_pressureNetSum_timeOne (ϕ : Flow ℝ X) (F : C(X, ℝ))
     {U V : SetRel X X}
     (hV : ∀ x y, (x, y) ∈ V → ∀ u ∈ Icc (0 : ℝ) 1, (ϕ u x, ϕ u y) ∈ U) {n : ℕ} (hn : 0 < n) :

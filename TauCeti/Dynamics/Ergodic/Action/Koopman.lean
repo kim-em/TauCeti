@@ -17,45 +17,52 @@ import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Continuous
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Function.Lp.Const
 import TauCeti.MeasureTheory.Group.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Koopman group of a measurable action of `ℝ`
+# The Koopman group of a measurable action of $`\mathbb{R}`
 
-Let `ℝ` act on a measurable space `X`, jointly measurably (`MeasurableVAdd₂ ℝ X`), preserving an
-s-finite measure `μ`. Each translate `(t +ᵥ ·)` is measure preserving, so it pulls `Lᵖ(μ)` back to
-itself (`MeasureTheory.Lp.compMeasurePreserving`). For `1 ≤ p < ∞` the orbit
-`t ↦ f ∘ (t +ᵥ ·)` of every `f ∈ Lᵖ(μ)` is continuous. No topology on `X` and no separability
-are assumed.
+Let $`\mathbb{R}` act on a measurable space $`X`, jointly measurably
+($`\operatorname{MeasurableVAdd_2}(\mathbb{R}, X)`), preserving an s-finite measure $`\mu`. Each
+translate $`(t +_v \cdot)` is measure preserving, so it pulls $`L^p(\mu)` back to itself
+({name}`MeasureTheory.Lp.compMeasurePreserving`). For $`1 \le p < \infty` the orbit
+$`t \mapsto f \circ (t +_v \cdot)` of every $`f \in L^p(\mu)` is continuous. No topology on $`X` and
+no separability are assumed.
 
-By `MeasureTheory.Lp.continuous_compMeasurePreserving_of_tendsto_measure_symmDiff` (density of
-simple functions), for a measurable set `A` of finite measure it remains to show
-`μ (((t +ᵥ ·) ⁻¹' A) ∆ A) → 0` as `t → 0`. For `g = 1_A` the orbit averages
-`A_h g x = h⁻¹ ∫₀ʰ g (r +ᵥ x) dr` satisfy `∫ |A_h g (t +ᵥ x) - A_h g x| dμ ≤ 2 |t| μ(A) / h` by
-invariance of `μ` and Fubini, and `∫ |A_h g - g| dμ → 0` as `h → 0⁺`: by invariance and Fubini this
-integral is the integral over `x` of `∫₀¹ |A_h g (s +ᵥ x) - g (s +ᵥ x)| ds`, which tends to `0` for
-every `x` by the Lebesgue differentiation theorem along the orbit of `x` and dominated convergence,
-and is dominated by `2 ∫₀² g (u +ᵥ x) du`.
+By {name}`MeasureTheory.Lp.continuous_compMeasurePreserving_of_tendsto_measure_symmDiff` (density of
+simple functions), for a measurable set $`A` of finite measure it remains to show
+$`\mu((t +_v \cdot)^{-1}(A) \mathbin{\triangle} A) \to 0` as $`t \to 0`. For $`g = 1_A` the orbit
+averages $`A_h g(x) = h^{-1} \int_0^h g(r +_v x)\,dr` satisfy
+$`\int |A_h g(t +_v x) - A_h g(x)|\,d\mu \le 2|t|\mu(A)/h` by invariance of $`\mu` and Fubini, and
+$`\int |A_h g - g|\,d\mu \to 0` as $`h \to 0^+`: by invariance and Fubini this integral is the
+integral over $`x` of $`\int_0^1 |A_h g(s +_v x) - g(s +_v x)|\,ds`, which tends to $`0` for every
+$`x` by the Lebesgue differentiation theorem along the orbit of $`x` and dominated convergence, and
+is dominated by $`2\int_0^2 g(u +_v x)\,du`.
 
 ## Main results
 
-* `MeasureTheory.tendsto_measure_preimage_vadd_symmDiff`: the measure of `((t +ᵥ ·) ⁻¹' A) ∆ A`
-  tends to `0` as `t → 0`;
-* `MeasureTheory.Lp.continuous_compMeasurePreserving_vadd`: the Koopman orbits are continuous
-  from `ℝ` to `Lᵖ(μ)` for `p ≠ ∞`;
-* `TauCeti.koopmanGroup`: the Koopman operators as a strongly continuous group on `Lᵖ(μ)`;
-  `TauCeti.koopmanGroup_isUnitary`: on `L²(μ)` with values in a complex inner product space,
-  such as complex `L²(μ)`, it is unitary;
-* `TauCeti.koopmanGroup_indicatorConstLp`: the Koopman operator at time `t` sends the indicator
-  of `A` to the indicator of `(t +ᵥ ·)⁻¹' A`; `TauCeti.koopmanGroup_const`: it fixes constants;
-* `TauCeti.inner_indicatorConstLp_koopmanGroup`: the Koopman correlation of the indicators of `C`
-  and `A` is `μ((t +ᵥ ·)⁻¹' A ∩ C)`, which depends continuously on `t`
-  (`TauCeti.continuous_measureReal_preimage_vadd_inter`).
+* {forward}`MeasureTheory.tendsto_measure_preimage_vadd_symmDiff`: the measure of
+  $`(t +_v \cdot)^{-1}(A) \mathbin{\triangle} A` tends to $`0` as $`t \to 0`;
+* {forward}`MeasureTheory.Lp.continuous_compMeasurePreserving_vadd`: the Koopman orbits are
+  continuous from $`\mathbb{R}` to $`L^p(\mu)` for $`p \ne \infty`;
+* {forward}`TauCeti.koopmanGroup`: the Koopman operators as a strongly continuous group on
+  $`L^p(\mu)`; {forward}`TauCeti.koopmanGroup_isUnitary`: on $`L^2(\mu)` with values in a complex
+  inner product space, such as complex $`L^2(\mu)`, it is unitary;
+* {forward}`TauCeti.koopmanGroup_indicatorConstLp`: the Koopman operator at time $`t` sends the
+  indicator of $`A` to the indicator of $`(t +_v \cdot)^{-1}(A)`;
+  {forward}`TauCeti.koopmanGroup_const`: it fixes constants;
+* {forward}`TauCeti.inner_indicatorConstLp_koopmanGroup`: the Koopman correlation of the indicators
+  of $`C` and $`A` is $`\mu((t +_v \cdot)^{-1}(A) \cap C)`, which depends continuously on $`t`
+  ({forward}`TauCeti.continuous_measureReal_preimage_vadd_inter`).
 
-The s-finiteness of `μ` cannot be dropped: for the action of `ℝ` on itself by translation with
-counting measure, which is not s-finite, `‖1_{{-t}} - 1_{{0}}‖₂ = √2` for every `t ≠ 0`. Joint
-measurability cannot be dropped either: translating `AddCircle 1` by `φ t` for a discontinuous
-additive `φ : ℝ → ℝ` preserves Haar measure, but the orbit `t ↦ exp(2πiφ(t)) e₁` of the unit mode
-is discontinuous.
+The s-finiteness of $`\mu` cannot be dropped: for the action of $`\mathbb{R}` on itself by
+translation with counting measure, which is not s-finite, $`\|1_{\{-t\}} - 1_{\{0\}}\|_2 = \sqrt{2}`
+for every $`t \ne 0`. Joint measurability cannot be dropped either: translating
+{lean}`AddCircle (1 : ℝ)` by $`\varphi t` for a discontinuous additive
+$`\varphi : \mathbb{R} \to \mathbb{R}` preserves Haar measure, but the orbit
+$`t \mapsto \exp(2\pi i \varphi(t))\, e_1` of the unit mode is discontinuous.
 -/
 
 public section
@@ -79,11 +86,11 @@ private theorem norm_abs_sub_le_two {a b : ℝ} (ha : ‖a‖ ≤ 1) (hb : ‖b�
   rw [Real.norm_eq_abs] at ha hb
   linarith [abs_sub a b]
 
-/-- The average of `g` over the time interval `[0, h]` along the orbit of `x`. -/
+/-- The average of {lean}`g` over the time interval $`[0, h]` along the orbit of {lean}`x`. -/
 private def orbitAverage (g : X → ℝ) (h : ℝ) (x : X) : ℝ :=
   h⁻¹ * ∫ r in (0 : ℝ)..h, g (r +ᵥ x)
 
-/-- A measurable function bounded by `1` is integrable along every orbit over a set of times of
+/-- A measurable function bounded by $`1` is integrable along every orbit over a set of times of
 finite measure. -/
 private theorem integrableOn_orbit (hg : Measurable g) (hg1 : ∀ x, ‖g x‖ ≤ 1) (x : X)
     {s : Set ℝ} (hs : volume s ≠ ∞) : IntegrableOn (fun r : ℝ => g (r +ᵥ x)) s :=
@@ -125,7 +132,7 @@ private theorem norm_orbitAverage_le (hg1 : ∀ x, ‖g x‖ ≤ 1) {h : ℝ} (h
   calc h⁻¹ * ‖∫ r in (0 : ℝ)..h, g (r +ᵥ x)‖ ≤ h⁻¹ * h := by gcongr
     _ = 1 := inv_mul_cancel₀ hh.ne'
 
-/-- The orbit averages of `g` are integrable along every orbit over a set of times of finite
+/-- The orbit averages of {lean}`g` are integrable along every orbit over a set of times of finite
 measure. -/
 private theorem integrableOn_orbitAverage (hg : Measurable g) (hg1 : ∀ x, ‖g x‖ ≤ 1) {h : ℝ}
     (hh : 0 < h) (x : X) {s : Set ℝ} (hs : volume s ≠ ∞) :
@@ -135,8 +142,8 @@ private theorem integrableOn_orbitAverage (hg : Measurable g) (hg1 : ∀ x, ‖g
     (measurable_vadd_const x)).aestronglyMeasurable
     (ae_of_all _ fun _ => norm_orbitAverage_le hg1 hh _)
 
-/-- Moving the time window by `t` changes the orbit average by at most the mass of `g` on two
-time windows of length `|t|`. -/
+/-- Moving the time window by {lean}`t` changes the orbit average by at most the mass of {lean}`g`
+on two time windows of length $`|t|`. -/
 private theorem abs_orbitAverage_vadd_sub_le (hg : Measurable g) (hg1 : ∀ x, ‖g x‖ ≤ 1) {h : ℝ}
     (hh : 0 < h) (t : ℝ) (x : X) :
     |orbitAverage g h (t +ᵥ x) - orbitAverage g h x| ≤
@@ -158,8 +165,8 @@ private theorem integrable_orbitAverage [SFinite μ] [VAddInvariantMeasure ℝ X
     ).const_mul h⁻¹).congr (ae_of_all _ fun x => ?_)
   simp [orbitAverage, intervalIntegral.integral_of_le hh.le]
 
-/-- For `0 ≤ g` and `h ≤ 1`, the orbit averages over the times `(0, 1]` carry at most the mass of
-`g` over the times `(0, 2]`. -/
+/-- For $`0 \le g` and $`h \le 1`, the orbit averages over the times $`(0, 1]` carry at most the
+mass of {lean}`g` over the times $`(0, 2]`. -/
 private theorem integral_orbitAverage_vadd_le (hg : Measurable g) (hg0 : ∀ x, 0 ≤ g x)
     (hg1 : ∀ x, ‖g x‖ ≤ 1) {h : ℝ} (hh : 0 < h) (hh1 : h ≤ 1) (x : X) :
     ∫ s in Ioc (0 : ℝ) 1, orbitAverage g h (s +ᵥ x) ≤ ∫ u in Ioc (0 : ℝ) 2, g (u +ᵥ x) := by
@@ -191,8 +198,8 @@ private theorem integral_orbitAverage_vadd_le (hg : Measurable g) (hg0 : ∀ x, 
         rw [setIntegral_const, smul_eq_mul, ← mul_assoc]
         simp [Real.volume_real_Ioc_of_le hh.le, hh.ne']
 
-/-- Lebesgue differentiation along the orbit of `x`: the orbit averages of `g` converge to `g` in
-`L¹` over the times `(0, 1]`. -/
+/-- Lebesgue differentiation along the orbit of {lean}`x`: the orbit averages of {lean}`g` converge
+to {lean}`g` in $`L^1` over the times $`(0, 1]`. -/
 private theorem tendsto_integral_abs_orbitAverage_vadd_sub (hg : Measurable g)
     (hg1 : ∀ x, ‖g x‖ ≤ 1) (x : X) :
     Tendsto (fun h => ∫ s in Ioc (0 : ℝ) 1, |orbitAverage g h (s +ᵥ x) - g (s +ᵥ x)|)
@@ -217,8 +224,8 @@ private theorem tendsto_integral_abs_orbitAverage_vadd_sub (hg : Measurable g)
   rw [orbitAverage_vadd, intervalIntegral.integral_interval_sub_left (hi _ _) (hi _ _),
     smul_eq_mul]
 
-/-- The orbit averages of an integrable function with values in `[0, 1]` converge to it in
-`L¹(μ)`. -/
+/-- The orbit averages of an integrable function with values in $`[0, 1]` converge to it in
+$`L^1(\mu)`. -/
 private theorem tendsto_integral_abs_orbitAverage_sub [SFinite μ] [VAddInvariantMeasure ℝ X μ]
     (hg : Measurable g) (hg0 : ∀ x, 0 ≤ g x) (hg1 : ∀ x, ‖g x‖ ≤ 1) (hgi : Integrable g μ) :
     Tendsto (fun h => ∫ x, |orbitAverage g h x - g x| ∂μ) (𝓝[>] 0) (𝓝 0) := by
@@ -260,7 +267,7 @@ private theorem tendsto_integral_abs_orbitAverage_sub [SFinite μ] [VAddInvarian
         rw [integral_add iA (iG 1)]
         linarith
 
-/-- Integrating `abs_orbitAverage_vadd_sub_le` over `x` with Fubini and invariance. -/
+/-- Integrating {name}`abs_orbitAverage_vadd_sub_le` over $`x` with Fubini and invariance. -/
 private theorem integral_abs_orbitAverage_vadd_sub_le [SFinite μ] [VAddInvariantMeasure ℝ X μ]
     (hg : Measurable g) (hg1 : ∀ x, ‖g x‖ ≤ 1) (hgi : Integrable g μ) {h : ℝ} (hh : 0 < h)
     (t : ℝ) :
@@ -283,7 +290,7 @@ private theorem integral_abs_orbitAverage_vadd_sub_le [SFinite μ] [VAddInvarian
           ENNReal.toReal_ofReal (abs_nonneg _), sub_zero, add_sub_cancel_right]
         ring
 
-/-- Comparing `g` and its translate through the orbit average `A_h g`. -/
+/-- Comparing {lean}`g` and its translate through the orbit average $`A_h g`. -/
 private theorem integral_abs_vadd_sub_le [SFinite μ] [VAddInvariantMeasure ℝ X μ]
     (hg : Measurable g) (hg1 : ∀ x, ‖g x‖ ≤ 1) (hgi : Integrable g μ) {h : ℝ} (hh : 0 < h)
     (t : ℝ) :
@@ -319,9 +326,9 @@ end OrbitAverage
 
 variable [SFinite μ] [VAddInvariantMeasure ℝ X μ]
 
-/-- For a jointly measurable action of `ℝ` preserving an s-finite measure `μ`, the measure of the
-symmetric difference of a measurable set `A` of finite measure and its translate `(t +ᵥ ·) ⁻¹' A`
-tends to `0` as `t → 0`. -/
+/-- For a jointly measurable action of $`\mathbb{R}` preserving an s-finite measure {lean}`μ`, the
+measure of the symmetric difference of a measurable set {lean}`A` of finite measure and its
+translate $`(t +_v \cdot)^{-1}(A)` tends to $`0` as $`t \to 0`. -/
 theorem tendsto_measure_preimage_vadd_symmDiff {A : Set X} (hA : MeasurableSet A)
     (hμA : μ A ≠ ∞) : Tendsto (fun t : ℝ => μ (((t +ᵥ ·) ⁻¹' A) ∆ A)) (𝓝 0) (𝓝 0) := by
   set g : X → ℝ := A.indicator 1
@@ -362,9 +369,10 @@ namespace Lp
 
 variable {E : Type*} [NormedAddCommGroup E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Strong continuity of the Koopman representation.** For a jointly measurable action of `ℝ`
-preserving an s-finite measure `μ` and `p ≠ ∞`, the orbit `t ↦ f ∘ (t +ᵥ ·)` of every
-`f ∈ Lᵖ(μ)` is continuous from `ℝ` to `Lᵖ(μ)`. -/
+/-- *Strong continuity of the Koopman representation.* For a jointly measurable action of
+$`\mathbb{R}` preserving an s-finite measure {lean}`μ` and $`p \ne \infty`, the orbit
+$`t \mapsto f \circ (t +_v \cdot)` of every $`f \in L^p(\mu)` is continuous from $`\mathbb{R}` to
+$`L^p(\mu)`. -/
 theorem continuous_compMeasurePreserving_vadd (hp : p ≠ ∞) (f : Lp E p μ) :
     Continuous fun t : ℝ => compMeasurePreserving (t +ᵥ ·) (measurePreserving_vadd t μ) f := by
   refine continuous_compMeasurePreserving_of_tendsto_measure_symmDiff
@@ -390,8 +398,9 @@ variable {X : Type*} [MeasurableSpace X] [AddAction ℝ X] [MeasurableVAdd₂ �
   (μ : Measure X) [SFinite μ] [VAddInvariantMeasure ℝ X μ]
   (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The Koopman group `U_t f = f ∘ (t +ᵥ ·)` of a jointly measurable action of `ℝ` preserving an
-s-finite measure `μ`, as a strongly continuous group on `Lᵖ(μ)` for `p ≠ ∞`. -/
+/-- The Koopman group $`U_t f = f \circ (t +_v \cdot)` of a jointly measurable action of
+$`\mathbb{R}` preserving an s-finite measure {lean}`μ`, as a strongly continuous group on
+$`L^p(\mu)` for $`p \ne \infty`. -/
 def koopmanGroup (hp : p ≠ ∞) : Semigroups.StronglyContinuousGroup (Lp E p μ) where
   toFun t :=
     (Lp.compMeasurePreservingₗᵢ ℝ (t +ᵥ ·) (measurePreserving_vadd t μ)).toContinuousLinearMap
@@ -411,14 +420,14 @@ def koopmanGroup (hp : p ≠ ∞) : Semigroups.StronglyContinuousGroup (Lp E p �
     exact Lp.compMeasurePreserving_comp_apply f _ _
   continuousAt_zero' f := (Lp.continuous_compMeasurePreserving_vadd hp f).continuousAt
 
-/-- The Koopman operator at time `t` is the pullback along `(t +ᵥ ·)`. -/
+/-- The Koopman operator at time {lean}`t` is the pullback along $`(t +_v \cdot)`. -/
 @[simp]
 theorem koopmanGroup_apply (hp : p ≠ ∞) (t : ℝ) (f : Lp E p μ) :
     koopmanGroup μ E p hp t f = Lp.compMeasurePreserving (t +ᵥ ·) (measurePreserving_vadd t μ) f :=
   (rfl)
 
-/-- The Koopman operator at time `t` sends the indicator of `A` to the indicator of
-`(t +ᵥ ·)⁻¹' A`. -/
+/-- The Koopman operator at time {lean}`t` sends the indicator of {lean}`A` to the indicator of
+{lean}`(t +ᵥ ·)⁻¹' A`. -/
 theorem koopmanGroup_indicatorConstLp (hp : p ≠ ∞) {A : Set X} (hA : MeasurableSet A)
     (hμA : μ A ≠ ∞) (c : E) (t : ℝ) :
     koopmanGroup μ E p hp t (indicatorConstLp p hA hμA c) =
@@ -426,13 +435,13 @@ theorem koopmanGroup_indicatorConstLp (hp : p ≠ ∞) {A : Set X} (hA : Measura
         (by rwa [(measurePreserving_vadd t μ).measure_preimage hA.nullMeasurableSet]) c :=
   Lp.indicatorConstLp_compMeasurePreserving hA hμA c (measurePreserving_vadd t μ)
 
-/-- For a finite measure `μ`, the Koopman group fixes the constant classes of `Lᵖ(μ)`. -/
+/-- For a finite measure {lean}`μ`, the Koopman group fixes the constant classes of $`L^p(\mu)`. -/
 theorem koopmanGroup_const [IsFiniteMeasure μ] (hp : p ≠ ∞) (c : E) (t : ℝ) :
     koopmanGroup μ E p hp t (Lp.const p μ c) = Lp.const p μ c :=
   (koopmanGroup_apply μ E p hp t _).trans (Lp.compMeasurePreserving_const _ c)
 
-/-- On `L²(μ)` with values in a complex inner product space, such as complex `L²(μ)`, the Koopman
-group is unitary. -/
+/-- On $`L^2(\mu)` with values in a complex inner product space, such as complex $`L^2(\mu)`, the
+Koopman group is unitary. -/
 theorem koopmanGroup_isUnitary (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℂ F] :
     Semigroups.StronglyContinuousGroup.IsUnitary (H := Lp F 2 μ)
       (koopmanGroup μ F 2 ENNReal.ofNat_ne_top) :=
@@ -440,7 +449,7 @@ theorem koopmanGroup_isUnitary (F : Type*) [NormedAddCommGroup F] [InnerProductS
     (Lp.compMeasurePreservingₗᵢ ℂ (t +ᵥ ·) (measurePreserving_vadd t μ)).inner_map_map f g
 
 /-- The Koopman correlation of two indicators is the measure of an intersection:
-`⟪1_C, U_t 1_A⟫ = μ((t +ᵥ ·)⁻¹' A ∩ C)`. -/
+$`\langle 1_C, U_t 1_A \rangle = \mu((t +_v \cdot)^{-1}(A) \cap C)`. -/
 theorem inner_indicatorConstLp_koopmanGroup {A C : Set X} (hA : MeasurableSet A)
     (hC : MeasurableSet C) (hμA : μ A ≠ ∞) (hμC : μ C ≠ ∞) (t : ℝ) :
     ⟪indicatorConstLp 2 hC hμC (1 : ℂ),
@@ -451,8 +460,9 @@ theorem inner_indicatorConstLp_koopmanGroup {A C : Set X} (hA : MeasurableSet A)
     Set.inter_comm C]
   simp
 
-/-- For a jointly measurable action of `ℝ` preserving an s-finite measure `μ`, and sets `A`, `C`
-of finite measure, the measure `μ((t +ᵥ ·)⁻¹' A ∩ C)` depends continuously on `t`. -/
+/-- For a jointly measurable action of $`\mathbb{R}` preserving an s-finite measure {lean}`μ`, and
+sets {lean}`A`, {lean}`C` of finite measure, the measure $`\mu((t +_v \cdot)^{-1}(A) \cap C)`
+depends continuously on $`t`. -/
 theorem continuous_measureReal_preimage_vadd_inter {A C : Set X} (hA : MeasurableSet A)
     (hC : MeasurableSet C) (hμA : μ A ≠ ∞) (hμC : μ C ≠ ∞) :
     Continuous fun t : ℝ => μ.real ((fun x => t +ᵥ x) ⁻¹' A ∩ C) := by

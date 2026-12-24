@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Dynamics.TopologicalEntropy.NetEntropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal dynamical nets are dynamical covers
 
-A `(U, n)`-dynamical net of `F` of maximal cardinality is a `(U ○ U, n)`-dynamical cover of `F`
-(`Dynamics.IsDynNetIn.isDynCoverOf_comp`). This is the argument of Mathlib's
-`Dynamics.coverMincard_le_netMaxcard`, stated for the net itself so that weighted sums over the net
-(as in topological pressure) can be compared with weighted sums over covers.
+A $`(U, n)`-dynamical net of $`F` of maximal cardinality is a $`(U \circ U, n)`-dynamical cover of
+$`F` ({forward}`Dynamics.IsDynNetIn.isDynCoverOf_comp`). This is the argument of Mathlib's
+{name}`Dynamics.coverMincard_le_netMaxcard`, stated for the net itself so that weighted sums over
+the net (as in topological pressure) can be compared with weighted sums over covers.
 -/
 
 public section
@@ -25,9 +28,9 @@ open scoped SetRel
 
 variable {X : Type*} {T : X → X} {U : SetRel X X} {n : ℕ}
 
-/-- **Maximal nets are covers.** A `(U, n)`-dynamical net of `F` of maximal cardinality is a
-`(U ○ U, n)`-dynamical cover of `F`. The proof is the argument of Mathlib's
-`Dynamics.coverMincard_le_netMaxcard`: a point left uncovered could be added to the net. -/
+/-- *Maximal nets are covers.* A $`(U, n)`-dynamical net of {lean}`F` of maximal cardinality is a
+{lean}`(U ○ U, n)`-dynamical cover of {lean}`F`. The proof is the argument of Mathlib's
+{name}`Dynamics.coverMincard_le_netMaxcard`: a point left uncovered could be added to the net. -/
 theorem IsDynNetIn.isDynCoverOf_comp {F : Set X} [U.IsRefl] [U.IsSymm]
     {s : Finset X} (s_net : IsDynNetIn T F U n s) (s_card : (s.card : ℕ∞) = netMaxcard T F U n) :
     IsDynCoverOf T F (U ○ U) n s := by

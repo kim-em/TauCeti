@@ -7,43 +7,48 @@ module
 
 public import TauCeti.Dynamics.Ergodic.MeasureEntropy.Generator
 import TauCeti.Dynamics.Ergodic.MeasureEntropy.Factor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kolmogorov–Sinai theorem for two-sided generators
 
-Let `e : X ≃ᵐ X` preserve a probability measure `μ`. A measurable countable label `ξ` of finite
-entropy is a two-sided generator when the σ-algebras of the labels `ξ ∘ (e ^ k)`, `k : ℤ`,
-generate the σ-algebra of `X` modulo `μ`-null sets. Then `h_μ(e) = h_μ(e, ξ)`.
+Let a measurable equivalence $`e` of $`X` preserve a probability measure $`\mu`. A measurable
+countable label $`\xi` of finite entropy is a two-sided generator when the σ-algebras of the labels
+$`\xi \circ (e^k)`, $`k : \mathbb{Z}`, generate the σ-algebra of $`X` modulo $`\mu`-null sets. Then
+$`h_{\mu}(e) = h_{\mu}(e, \xi)`.
 
-The σ-algebra of these labels is that of the forward labels `ξ ∘ e^[k]` and the backward labels
-`ξ ∘ e.symm^[k]`, `k : ℕ` (`TauCeti.iSup_comap_zpow_eq_iSup_comap_iterate`).
+The σ-algebra of these labels is that of the forward labels $`\xi \circ e^k` and the backward labels
+$`\xi \circ e^{-k}`, $`k : \mathbb{N}` ({forward}`TauCeti.iSup_comap_zpow_eq_iSup_comap_iterate`).
 
 The proof runs the one-sided argument with the windows
-`windowLabel e ξ N x = (ξ (e^[j] (e.symm^[N] x)))_{j < 2 N + 1}`, the itinerary of length
-`2 N + 1` started at `e.symm^[N] x`, that is the labels of `e^k x` for `-N ≤ k ≤ N`. Their
-σ-algebras increase (`TauCeti.monotone_comap_windowLabel`) and contain those of the forward and
-backward labels (`TauCeti.iSup_comap_le_iSup_comap_windowLabel`), and each has entropy rate at
-most `h_μ(e, ξ)`, since `e.symm^[N]` is a factor map from `e` to itself
-(`TauCeti.partitionEntropyRate_windowLabel_le`); then
-`TauCeti.partitionEntropyRate_le_of_monotone_comap` applies.
+$`\operatorname{windowLabel}(e, \xi, N)(x) = (\xi(e^j(e^{-N}(x))))_{j < 2N + 1}`, the itinerary of
+length $`2N + 1` started at $`e^{-N}(x)`, that is the labels of $`e^k x` for $`-N \le k \le N`.
+Their σ-algebras increase ({forward}`TauCeti.monotone_comap_windowLabel`) and contain those of the
+forward and backward labels ({forward}`TauCeti.iSup_comap_le_iSup_comap_windowLabel`), and each has
+entropy rate at most $`h_{\mu}(e, \xi)`, since $`e^{-N}` is a factor map from $`e` to itself
+({forward}`TauCeti.partitionEntropyRate_windowLabel_le`); then
+{name}`TauCeti.partitionEntropyRate_le_of_monotone_comap` applies.
 
 ## Main definitions
 
-* `TauCeti.windowLabel e ξ N`: the labels `ξ (e^[j] (e.symm^[N] x))`, `j < 2 N + 1`, of a
-  point `x`.
+* {forward_lean}`TauCeti.windowLabel e ξ N`: the labels $`\xi(e^j(e^{-N}(x)))`, $`j < 2N + 1`,
+  of a point $`x`.
 
 ## Main results
 
-* `TauCeti.iSup_comap_zpow_eq_iSup_comap_iterate`: the labels `ξ ∘ (e ^ k)`, `k : ℤ`, generate
-  the σ-algebra of the forward and backward labels `ξ ∘ e^[k]` and `ξ ∘ e.symm^[k]`, `k : ℕ`.
-* `TauCeti.partitionEntropyRate_le_of_twoSidedGenerator`: `h(e, η) ≤ h(e, ξ)` for every
-  measurable finite label `η` and two-sided generator `ξ`.
-* `TauCeti.measureEntropy_eq_partitionEntropyRate_of_twoSidedGenerator`: the Kolmogorov–Sinai
-  theorem for two-sided generators.
+* {forward}`TauCeti.iSup_comap_zpow_eq_iSup_comap_iterate`: the labels $`\xi \circ (e^k)`,
+  $`k : \mathbb{Z}`, generate the σ-algebra of the forward and backward labels $`\xi \circ e^k` and
+  $`\xi \circ e^{-k}`, $`k : \mathbb{N}`.
+* {forward}`TauCeti.partitionEntropyRate_le_of_twoSidedGenerator`: $`h(e, \eta) \le h(e, \xi)` for
+  every measurable finite label $`\eta` and two-sided generator $`\xi`.
+* {forward}`TauCeti.measureEntropy_eq_partitionEntropyRate_of_twoSidedGenerator`: the
+  Kolmogorov–Sinai theorem for two-sided generators.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Definition 4.4 and Theorem 4.4, p. 111.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Definition 4.4 and Theorem 4.4, p. 111.
 -/
 
 public section
@@ -55,13 +60,13 @@ namespace TauCeti
 
 variable {X ι κ : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
-/-- The window of width `2 N + 1` of a label `ξ` along an invertible map `e`: the labels
-`ξ (e^[j] (e.symm^[N] x))`, `j < 2 N + 1`. This is `ξ (e.symm^[N - j] x)` for `j ≤ N` and
-`ξ (e^[j - N] x)` for `N ≤ j`: the labels of `e^k x` for `-N ≤ k ≤ N`. -/
+/-- The window of width $`2N + 1` of a label {lean}`ξ` along an invertible map {lean}`e`: the labels
+$`\xi(e^j(e^{-N}(x)))`, $`j < 2N + 1`. This is $`\xi(e^{-(N - j)}(x))` for $`j \le N` and
+$`\xi(e^{j - N}(x))` for $`N \le j`: the labels of $`e^k x` for $`-N \le k \le N`. -/
 noncomputable def windowLabel (e : X ≃ X) (ξ : X → ι) (N : ℕ) : X → (Fin (2 * N + 1) → ι) :=
   iteratedPartitionLabel e ξ (2 * N + 1) ∘ e.symm^[N]
 
-/-- A window is the itinerary of length `2 N + 1` started at `e.symm^[N] x`. -/
+/-- A window is the itinerary of length $`2N + 1` started at $`e^{-N}(x)`. -/
 theorem windowLabel_def (e : X ≃ X) (ξ : X → ι) (N : ℕ) :
     windowLabel e ξ N = iteratedPartitionLabel e ξ (2 * N + 1) ∘ e.symm^[N] :=
   (rfl)
@@ -95,7 +100,9 @@ theorem monotone_comap_windowLabel (e : X ≃ X) (ξ : X → ι) :
   MeasurableSpace.comap_le_comap_of_eq_comp _
     (measurable_pi_iff.mpr fun _ ↦ measurable_pi_apply _) (windowLabel_eq_comp_of_le e ξ h)
 
-/-- The σ-algebras of the labels `ξ ∘ e^[k]` and `ξ ∘ e.symm^[k]` lie in those of the windows. -/
+/-- The σ-algebras of the labels $`\xi \circ e^k` and $`\xi \circ e^{-k}` lie in those of the
+windows.
+-/
 theorem iSup_comap_le_iSup_comap_windowLabel (e : X ≃ X) (ξ : X → ι) :
     (⨆ k : ℕ, MeasurableSpace.comap (fun x ↦ ξ (e^[k] x)) ‹MeasurableSpace ι› ⊔
         MeasurableSpace.comap (fun x ↦ ξ (e.symm^[k] x)) ‹MeasurableSpace ι›) ≤
@@ -111,8 +118,8 @@ theorem iSup_comap_le_iSup_comap_windowLabel (e : X ≃ X) (ξ : X → ι) :
     funext x
     simp [windowLabel_apply]
 
-/-- The σ-algebra of the labels `ξ ∘ (e ^ k)`, `k : ℤ`, is generated by those of the forward
-labels `ξ ∘ e^[k]` and the backward labels `ξ ∘ e.symm^[k]`, `k : ℕ`. -/
+/-- The σ-algebra of the labels $`\xi \circ (e^k)`, $`k : \mathbb{Z}`, is generated by those of the
+forward labels $`\xi \circ e^k` and the backward labels $`\xi \circ e^{-k}`, $`k : \mathbb{N}`. -/
 theorem iSup_comap_zpow_eq_iSup_comap_iterate (e : X ≃ X) (ξ : X → ι) :
     (⨆ k : ℤ, MeasurableSpace.comap (fun x ↦ ξ ((e ^ k) x)) ‹MeasurableSpace ι›) =
       ⨆ k : ℕ, MeasurableSpace.comap (fun x ↦ ξ (e^[k] x)) ‹MeasurableSpace ι› ⊔
@@ -128,8 +135,8 @@ theorem iSup_comap_zpow_eq_iSup_comap_iterate (e : X ≃ X) (ξ : X → ι) :
 
 variable [Countable ι] [MeasurableSingletonClass ι]
 
-/-- The windows of `ξ` have entropy rate at most that of `ξ`: `e.symm^[N]` is a factor map from
-`e` to itself, so the window has the rate of an itinerary of `ξ`. -/
+/-- The windows of {lean}`ξ` have entropy rate at most that of {lean}`ξ`: {lean}`e.symm^[N]` is a
+factor map from {lean}`e` to itself, so the window has the rate of an itinerary of {lean}`ξ`. -/
 theorem partitionEntropyRate_windowLabel_le [IsZeroOrProbabilityMeasure μ] (e : X ≃ᵐ X)
     (he : MeasurePreserving e μ μ) {ξ : X → ι} (hξ : Measurable ξ) (N : ℕ) :
     partitionEntropyRate μ e (windowLabel e.toEquiv ξ N) ≤ partitionEntropyRate μ e ξ := by
@@ -162,10 +169,11 @@ theorem partitionEntropyRate_le_of_twoSidedGenerator (e : X ≃ᵐ X) (he : Meas
         (iSup_comap_le_iSup_comap_windowLabel e.toEquiv ξ)) _ ht.1, ht.2⟩)
     (partitionEntropyRate_windowLabel_le e he hξ) hη
 
-/-- **The Kolmogorov–Sinai theorem for two-sided generators.** Let `e : X ≃ᵐ X` preserve a
-probability measure `μ`, and let `ξ` be a measurable countable label of finite entropy whose
-labels `ξ ∘ (e ^ k)`, `k : ℤ`, generate the σ-algebra of `X` modulo `μ`-null sets. Then the
-Kolmogorov–Sinai entropy is the entropy rate of `ξ` (Sarig 2023, Theorem 4.4). -/
+/-- *The Kolmogorov–Sinai theorem for two-sided generators.* Let {lean}`e : X ≃ᵐ X` preserve a
+probability measure {lean}`μ`, and let {lean}`ξ` be a measurable countable label of finite entropy
+whose labels $`\xi \circ (e^k)`, $`k : \mathbb{Z}`, generate the σ-algebra of {lean}`X` modulo
+{lean}`μ`-null sets. Then the Kolmogorov–Sinai entropy is the entropy rate of {lean}`ξ` (Sarig 2023,
+Theorem 4.4). -/
 theorem measureEntropy_eq_partitionEntropyRate_of_twoSidedGenerator (e : X ≃ᵐ X)
     (he : MeasurePreserving e μ μ) {ξ : X → ι} (hξ : Measurable ξ)
     (hH : countablePartitionEntropy μ ξ ≠ ∞)

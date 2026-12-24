@@ -9,6 +9,9 @@ public import TauCeti.Dynamics.HardSphere.TwoBody.Collision.Time
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
 import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right-continuous two-body map
@@ -17,18 +20,21 @@ A free relative trajectory that reaches a nongrazing collision is reflected at t
 contact. The velocity at the contact time is the outgoing velocity. The map retains a free
 trajectory through a grazing contact.
 
-The map is total. Its contact condition `HasCollisionBy` and the reflection use the
-smaller-root formulas `collisionTime` and `collisionPoint` for every input. These describe the
-physical hard-sphere flow only on the hard-core region: collision radius `0 ≤ ε`, initial
-displacement with `ε ≤ ‖a‖` and time `0 ≤ s`. The branch lemmas below are stated through
-`HasCollisionBy`, and the physical statements carry these hypotheses explicitly.
+The map is total. Its contact condition
+{forward (full := TauCeti.HardSphere.HasCollisionBy)}`HasCollisionBy` and the reflection use the
+smaller-root formulas {name (full := TauCeti.HardSphere.collisionTime)}`collisionTime` and
+{name (full := TauCeti.HardSphere.collisionPoint)}`collisionPoint` for every input. These describe
+the physical hard-sphere flow only on the hard-core region: collision radius $`0 \le \varepsilon`,
+initial displacement with $`\varepsilon \le \|a\|` and time $`0 \le s`. The branch lemmas below are
+stated through {forward (full := TauCeti.HardSphere.HasCollisionBy)}`HasCollisionBy`, and the
+physical statements carry these hypotheses explicitly.
 
 ## References
 
 * I. Gallagher, L. Saint-Raymond and B. Texier, *From Newton to Boltzmann: Hard Spheres and
   Short-range Potentials*, §§2.2 and 4.1, post-collisional velocity and the right-continuous flow.
 * T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella,
-  *Statistical dynamics of a hard sphere gas*, §1.1.
+  _Statistical dynamics of a hard sphere gas_, §1.1.
 -/
 
 public section
@@ -43,14 +49,14 @@ namespace TauCeti.HardSphere
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- The pair is approaching, the reduced discriminant is positive and the smaller root
-`collisionTime ε a u` is at most `s`. For a collision radius `0 ≤ ε` and an initial displacement
-with `ε ≤ ‖a‖`, this says that the nongrazing first contact occurs by time `s`. Outside that
-region the smaller root may be negative, so the condition can hold without any contact in
-`[0, s]`. -/
+{lean}`collisionTime ε a u` is at most {lean}`s`. For a collision radius $`0 \le \varepsilon` and an
+initial displacement with $`\varepsilon \le \|a\|`, this says that the nongrazing first contact
+occurs by time {lean}`s`. Outside that region the smaller root may be negative, so the condition can
+hold without any contact in $`[0, s]`. -/
 def HasCollisionBy (ε s : ℝ) (a u : E) : Prop :=
   inner ℝ a u < 0 ∧ 0 < collisionDiscriminant ε a u ∧ collisionTime ε a u ≤ s
 
-/-- Unfold `HasCollisionBy` into its approach, discriminant and smaller-root conditions. -/
+/-- Unfold {name}`HasCollisionBy` into its approach, discriminant and smaller-root conditions. -/
 theorem hasCollisionBy_iff (ε s : ℝ) (a u : E) :
     HasCollisionBy ε s a u ↔
       inner ℝ a u < 0 ∧ 0 < collisionDiscriminant ε a u ∧ collisionTime ε a u ≤ s := .rfl
@@ -59,16 +65,16 @@ theorem hasCollisionBy_iff (ε s : ℝ) (a u : E) :
 theorem HasCollisionBy.ne_zero {ε s : ℝ} {a u : E} (h : HasCollisionBy ε s a u) : u ≠ 0 :=
   ne_zero_of_collisionDiscriminant_pos h.2.1
 
-/-- The condition `HasCollisionBy ε s a u` is monotone in the time `s`. -/
+/-- The condition {lean}`HasCollisionBy ε s a u` is monotone in the time {lean}`s`. -/
 theorem HasCollisionBy.mono {ε s s' : ℝ} {a u : E} (h : HasCollisionBy ε s a u) (hss' : s ≤ s') :
     HasCollisionBy ε s' a u :=
   ⟨h.1, h.2.1, h.2.2.trans hss'⟩
 
-/-- Evolve a relative position `a` and velocity `u` for time `s` with collision radius `ε`,
-reflecting at the first nongrazing contact and reading the outgoing velocity at the collision.
-This is the right-continuous hard-sphere flow for initial states with `0 ≤ ε ≤ ‖a‖` and times
-`0 ≤ s`. Elsewhere it is a total extension with no physical meaning: it may reflect at a contact
-point reached at a negative time. -/
+/-- Evolve a relative position {lean}`a` and velocity {lean}`u` for time {lean}`s` with collision
+radius {lean}`ε`, reflecting at the first nongrazing contact and reading the outgoing velocity at
+the collision. This is the right-continuous hard-sphere flow for initial states with
+$`0 \le \varepsilon \le \|a\|` and times $`0 \le s`. Elsewhere it is a total extension with no
+physical meaning: it may reflect at a contact point reached at a negative time. -/
 def twoBodyMap (ε s : ℝ) (a u : E) : E × E := by
   classical
   exact if HasCollisionBy ε s a u then
@@ -78,9 +84,9 @@ def twoBodyMap (ε s : ℝ) (a u : E) : E × E := by
     (q + (s - t) • w, w)
   else (a + s • u, u)
 
-/-- When `HasCollisionBy ε s a u` holds, the two-body map reflects the velocity at
-`collisionPoint ε a u` and moves freely from there for the remaining time
-`s - collisionTime ε a u`. -/
+/-- When {lean}`HasCollisionBy ε s a u` holds, the two-body map reflects the velocity at
+{lean}`collisionPoint ε a u` and moves freely from there for the remaining time
+{lean}`s - collisionTime ε a u`. -/
 theorem twoBodyMap_of_hasCollisionBy {ε s : ℝ} {a u : E} (h : HasCollisionBy ε s a u) :
     twoBodyMap ε s a u =
       (collisionPoint ε a u +
@@ -88,19 +94,19 @@ theorem twoBodyMap_of_hasCollisionBy {ε s : ℝ} {a u : E} (h : HasCollisionBy 
         (ℝ ∙ collisionPoint ε a u)ᗮ.reflection u) := by
   simp [twoBodyMap, h]
 
-/-- When `HasCollisionBy ε s a u` fails, the two-body map is free transport. -/
+/-- When {lean}`HasCollisionBy ε s a u` fails, the two-body map is free transport. -/
 theorem twoBodyMap_of_not_hasCollisionBy {ε s : ℝ} {a u : E} (h : ¬ HasCollisionBy ε s a u) :
     twoBodyMap ε s a u = (a + s • u, u) := by
   simp [twoBodyMap, h]
 
-/-- A pair with `0 ≤ ⟪a, u⟫` is not approaching, so the two-body map is free transport. -/
+/-- A pair with {lean}`0 ≤ ⟪a, u⟫_ℝ` is not approaching, so the two-body map is free transport. -/
 theorem twoBodyMap_of_inner_nonneg {ε s : ℝ} {a u : E} (h : 0 ≤ inner ℝ a u) :
     twoBodyMap ε s a u = (a + s • u, u) :=
   twoBodyMap_of_not_hasCollisionBy fun hc ↦ hc.1.not_ge h
 
-/-- For a collision radius `0 ≤ ε` and an initial displacement with `ε ≤ ‖a‖`, the two-body map
-at a negative time `s < 0` is free transport: the smaller root `collisionTime ε a u` is
-nonnegative there. -/
+/-- For a collision radius $`0 \le \varepsilon` and an initial displacement with
+$`\varepsilon \le \|a\|`, the two-body map at a negative time $`s < 0` is free transport: the
+smaller root {lean}`collisionTime ε a u` is nonnegative there. -/
 theorem twoBodyMap_of_neg {ε s : ℝ} {a u : E} (hε : 0 ≤ ε) (hs : s < 0) (ha : ε ≤ ‖a‖) :
     twoBodyMap ε s a u = (a + s • u, u) :=
   twoBodyMap_of_not_hasCollisionBy fun hc ↦
@@ -115,7 +121,7 @@ theorem norm_twoBodyMap_snd (ε s : ℝ) (a u : E) : ‖(twoBodyMap ε s a u).2�
   · rw [twoBodyMap_of_not_hasCollisionBy h]
 
 /-- Starting outside the collision sphere, being strictly inside it at a nonnegative free-flight
-time `s` forces a nongrazing collision by time `s`. -/
+time {lean}`s` forces a nongrazing collision by time {lean}`s`. -/
 theorem hasCollisionBy_of_norm_lt {ε s : ℝ} {a u : E} (ha : ε ≤ ‖a‖)
     (hs : 0 ≤ s) (h : ‖a + s • u‖ < ε) : HasCollisionBy ε s a u := by
   have happ : inner ℝ a u < 0 := by
@@ -126,7 +132,7 @@ theorem hasCollisionBy_of_norm_lt {ε s : ℝ} {a u : E} (ha : ε ≤ ‖a‖)
     (collisionTime_lt_of_norm_add_smul_lt hu h).le⟩
 
 /-- At positive reduced discriminant, the velocity reflected across the orthogonal complement of
-`collisionPoint ε a u` has positive inner product with that point. -/
+{lean}`collisionPoint ε a u` has positive inner product with that point. -/
 theorem inner_collisionPoint_reflection_pos {ε : ℝ} {a u : E}
     (hD : 0 < collisionDiscriminant ε a u) :
     0 < inner ℝ (collisionPoint ε a u) ((ℝ ∙ collisionPoint ε a u)ᗮ.reflection u) := by
@@ -134,8 +140,9 @@ theorem inner_collisionPoint_reflection_pos {ε : ℝ} {a u : E}
   exact neg_pos.mpr
     ((inner_collisionPoint_velocity_lt_zero_iff (ne_zero_of_collisionDiscriminant_pos hD)).2 hD)
 
-/-- For an initial displacement with `ε ≤ ‖a‖`, including initial contact, and a time `0 ≤ s`,
-the position after the two-body map also satisfies `ε ≤ ‖(twoBodyMap ε s a u).1‖`. -/
+/-- For an initial displacement with $`\varepsilon \le \|a\|`, including initial contact, and a time
+$`0 \le s`, the position after the two-body map also satisfies {lean}`ε ≤ ‖(twoBodyMap ε s a u).1‖`.
+-/
 theorem le_norm_twoBodyMap_fst {ε s : ℝ} {a u : E}
     (ha : ε ≤ ‖a‖) (hs : 0 ≤ s) : ε ≤ ‖(twoBodyMap ε s a u).1‖ := by
   by_cases hε : 0 ≤ ε
@@ -153,8 +160,9 @@ theorem le_norm_twoBodyMap_fst {ε s : ℝ} {a u : E}
   · rw [twoBodyMap_of_not_hasCollisionBy h]
     exact le_of_not_gt fun hn ↦ h (hasCollisionBy_of_norm_lt ha hs hn)
 
-/-- For a collision radius `0 ≤ ε` and a displacement with `ε ≤ ‖a‖`, `HasCollisionBy ε 0 a u`
-holds exactly when the pair is on the collision sphere and approaching. -/
+/-- For a collision radius $`0 \le \varepsilon` and a displacement with $`\varepsilon \le \|a\|`,
+{lean}`HasCollisionBy ε 0 a u` holds exactly when the pair is on the collision sphere and
+approaching. -/
 theorem hasCollisionBy_zero_iff {ε : ℝ} {a u : E} (hε : 0 ≤ ε) (ha : ε ≤ ‖a‖) :
     HasCollisionBy ε 0 a u ↔ ‖a‖ = ε ∧ inner ℝ a u < 0 := by
   rw [hasCollisionBy_iff]
@@ -169,7 +177,7 @@ theorem hasCollisionBy_zero_iff {ε : ℝ} {a u : E} (hε : 0 ≤ ε) (ha : ε �
     exact ⟨hi, collisionDiscriminant_pos_of_norm_eq hn hi.ne,
       (collisionTime_eq_zero_of_norm_eq hn hi).le⟩
 
-/-- When `HasCollisionBy ε 0 a u` fails, the two-body map at time zero leaves the state
+/-- When {lean}`HasCollisionBy ε 0 a u` fails, the two-body map at time zero leaves the state
 unchanged. -/
 theorem twoBodyMap_zero_of_not_hasCollisionBy {ε : ℝ} {a u : E}
     (h : ¬ HasCollisionBy ε 0 a u) : twoBodyMap ε 0 a u = (a, u) := by

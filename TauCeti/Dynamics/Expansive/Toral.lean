@@ -12,32 +12,37 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import TauCeti.Analysis.Normed.Group.AddCircle.Basic
 import TauCeti.Analysis.Normed.Operator.BoundedOrbit
 import TauCeti.Analysis.Normed.Operator.SpectralPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansive toral endomorphisms and automorphisms
 
-Let `A` be an integer matrix all of whose complex eigenvalues have modulus `> 1` (so `det A ≠ 0`).
-Then the toral endomorphism `TauCeti.toralEndomorphism A` of `UnitAddTorus ι = (ℝ / ℤ)^ι`, with
-its sup metric, is positively expansive (`TauCeti.exists_isPositivelyExpansive_toralEndomorphism`).
+Let $`A` be an integer matrix all of whose complex eigenvalues have modulus $`> 1` (so
+$`\det A \ne 0`). Then the toral endomorphism {forward}`TauCeti.toralEndomorphism` applied to $`A`
+of $`\operatorname{UnitAddTorus}(\iota) = (\mathbb{R} / \mathbb{Z})^\iota`, with its sup metric, is
+positively expansive ({forward}`TauCeti.exists_isPositivelyExpansive_toralEndomorphism`).
 
-By `LinearMap.exists_mul_norm_le_norm_pow_apply_of_one_lt_aroots`, some power `B = A^N` of the
-real matrix at least doubles every sup norm. Choose `δ > 0` with `‖B‖ δ < 1/2`. If two points
-stayed `δ`-close at all times, their difference `d` would lift to a vector `v` with `‖v‖ = ‖d‖`
-and coordinates in `[-1/2, 1/2]`. Inductively `‖Bᵏ v‖ ≤ δ`: since `‖Bᵏ⁺¹ v‖ < 1/2`, the sup norm
-of `Bᵏ⁺¹ v` is the torus norm of its image `Tᴺ⁽ᵏ⁺¹⁾ d`, which is at most `δ`. But
-`‖Bᵏ v‖ ≥ 2ᵏ ‖v‖`, so `v = 0` and the points agree.
+By {name}`LinearMap.exists_mul_norm_le_norm_pow_apply_of_one_lt_aroots`, some power $`B = A^N` of
+the real matrix at least doubles every sup norm. Choose $`\delta > 0` with $`\|B\| \delta < 1/2`. If
+two points stayed $`\delta`-close at all times, their difference $`d` would lift to a vector $`v`
+with $`\|v\| = \|d\|` and coordinates in $`[-1/2, 1/2]`. Inductively $`\|B^k v\| \le \delta`: since
+$`\|B^{k+1} v\| < 1/2`, the sup norm of $`B^{k+1} v` is the torus norm of its image $`T^{N(k+1)} d`,
+which is at most $`\delta`. But $`\|B^k v\| \ge 2^k \|v\|`, so $`v = 0` and the points agree.
 
-If instead `det A = ±1` and no complex eigenvalue of `A` has modulus `1`, the toral automorphism
-`TauCeti.toralAutomorphism A hA` is expansive (`TauCeti.exists_isExpansive_toralAutomorphism`).
-The same induction, with `N = 1`, applied to `A` and to `A⁻¹` bounds the two-sided orbit of the
-lift `v`, which then vanishes by
-`LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_hyperbolic`.
+If instead $`\det A = \pm1` and no complex eigenvalue of $`A` has modulus $`1`, the toral
+automorphism {forward}`TauCeti.toralAutomorphism` applied to $`A` and hA is expansive
+({forward}`TauCeti.exists_isExpansive_toralAutomorphism`). The same induction, with $`N = 1`,
+applied to $`A` and to $`A^{-1}` bounds the two-sided orbit of the lift $`v`, which then vanishes by
+{name}`LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_hyperbolic`.
 
 ## Main results
 
-* `TauCeti.exists_isPositivelyExpansive_toralEndomorphism`: expanding toral endomorphisms are
-  positively expansive.
-* `TauCeti.exists_isExpansive_toralAutomorphism`: hyperbolic toral automorphisms are expansive.
+* {forward}`TauCeti.exists_isPositivelyExpansive_toralEndomorphism`: expanding toral endomorphisms
+  are positively expansive.
+* {forward}`TauCeti.exists_isExpansive_toralAutomorphism`: hyperbolic toral automorphisms are
+  expansive.
 -/
 
 public section
@@ -48,9 +53,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- If `‖B‖ δ < 1/2` for a power `B = A^N` of the real matrix, and the forward orbit of a point `d`
-of the torus stays in the `δ`-ball around `0`, then so does the `B`-orbit of any lift `v` of `d`
-with `‖v‖ ≤ δ`: while the next lift is below `1/2`, its norm is the torus norm. -/
+/-- If $`\|B\| \delta < 1/2` for a power $`B = A^N` of the real matrix, and the forward orbit of a
+point $`d` of the torus stays in the {lean}`δ`-ball around $`0`, then so does the $`B`-orbit of any
+lift {lean}`v` of $`d` with $`\|v\| \le \delta`: while the next lift is below $`1/2`, its norm is
+the torus norm. -/
 private theorem norm_pow_apply_le_of_forall_norm_toralEndomorphism_iterate_le (A : Matrix ι ι ℤ)
     {N : ℕ} {δ : ℝ}
     (hKδ : ‖LinearMap.toContinuousLinearMap ((A.map ((↑) : ℤ → ℝ)).toLin' ^ N)‖ * δ < 1 / 2)
@@ -74,8 +80,9 @@ private theorem norm_pow_apply_le_of_forall_norm_toralEndomorphism_iterate_le (A
     have := hd (N * (k + 1))
     rwa [toralEndomorphism_iterate_coe_pi, pow_mul] at this
 
-/-- If a power `B = A^N` of the real matrix at least doubles every sup norm and `‖B‖ δ < 1/2`,
-then the only point of the torus whose forward orbit stays in the `δ`-ball around `0` is `0`. -/
+/-- If a power $`B = A^N` of the real matrix at least doubles every sup norm and
+$`\|B\| \delta < 1/2`, then the only point of the torus whose forward orbit stays in the
+{lean}`δ`-ball around $`0` is $`0`. -/
 private theorem eq_zero_of_forall_norm_toralEndomorphism_iterate_le (A : Matrix ι ι ℤ) {N : ℕ}
     (hdouble : ∀ v, 2 * ‖v‖ ≤ ‖((A.map ((↑) : ℤ → ℝ)).toLin' ^ N) v‖) {δ : ℝ}
     (hKδ : ‖LinearMap.toContinuousLinearMap ((A.map ((↑) : ℤ → ℝ)).toLin' ^ N)‖ * δ < 1 / 2)
@@ -91,9 +98,9 @@ private theorem eq_zero_of_forall_norm_toralEndomorphism_iterate_le (A : Matrix 
   funext _
   simp
 
-/-- **Expanding toral endomorphisms are positively expansive.** If every complex eigenvalue of the
-integer matrix `A` has modulus `> 1`, then the toral endomorphism of `A` is positively expansive
-for the sup metric of `(ℝ / ℤ)^ι`. -/
+/-- *Expanding toral endomorphisms are positively expansive.* If every complex eigenvalue of the
+integer matrix {lean}`A` has modulus $`> 1`, then the toral endomorphism of {lean}`A` is positively
+expansive for the sup metric of $`(\mathbb{R} / \mathbb{Z})^{\iota}`. -/
 theorem exists_isPositivelyExpansive_toralEndomorphism (A : Matrix ι ι ℤ)
     (hA : ∀ z ∈ (A.map ((↑) : ℤ → ℝ)).charpoly.aroots ℂ, 1 < ‖z‖) :
     ∃ δ > 0, IsPositivelyExpansive (toralEndomorphism A) δ := by
@@ -111,16 +118,17 @@ theorem exists_isPositivelyExpansive_toralEndomorphism (A : Matrix ι ι ℤ)
   · rw [iterate_map_sub, ← dist_eq_norm]
     exact hclose n
 
-/-- Two nonnegative constants `a`, `b` admit a common `δ > 0` with `a δ < 1/2` and `b δ < 1/2`. -/
+/-- Two nonnegative constants {lean}`a`, {lean}`b` admit a common $`\delta > 0` with
+$`a \delta < 1/2` and $`b \delta < 1/2`. -/
 private theorem exists_pos_mul_lt_half {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ∃ δ > 0, a * δ < 1 / 2 ∧ b * δ < 1 / 2 := by
   refine ⟨1 / (4 * (a + b + 1)), by positivity, ?_, ?_⟩ <;>
   · rw [mul_one_div, div_lt_iff₀ (by positivity)]
     linarith
 
-/-- **Hyperbolic toral automorphisms are expansive.** If `det A = ±1` and no complex eigenvalue of
-the integer matrix `A` has modulus `1`, then the toral automorphism of `A` is an expansive
-homeomorphism for the sup metric of `(ℝ / ℤ)^ι`. -/
+/-- *Hyperbolic toral automorphisms are expansive.* If $`\det A = \pm1` and no complex eigenvalue of
+the integer matrix {lean}`A` has modulus $`1`, then the toral automorphism of {lean}`A` is an
+expansive homeomorphism for the sup metric of $`(\mathbb{R} / \mathbb{Z})^{\iota}`. -/
 theorem exists_isExpansive_toralAutomorphism (A : Matrix ι ι ℤ) (hA : IsUnit A.det)
     (hhyp : ∀ z ∈ (A.map ((↑) : ℤ → ℝ)).charpoly.aroots ℂ, ‖z‖ ≠ 1) :
     ∃ δ > 0, IsExpansive (toralAutomorphism A hA).toEquiv δ := by

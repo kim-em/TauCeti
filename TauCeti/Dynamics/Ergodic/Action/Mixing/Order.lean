@@ -7,43 +7,51 @@ module
 
 public import TauCeti.Dynamics.Ergodic.Action.Mixing
 public import TauCeti.MeasureTheory.Measure.CorrelationApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixing of higher order for group actions
 
-Let a topological group `G` act measurably on `(X, μ)`. A configuration of `k + 1` group elements
-`g : Fin (k + 1) → G` *spreads out* when all pairwise relative displacements `(g i)⁻¹ * g j`,
-`i ≠ j`, escape every compact set. The *configuration filter* `TauCeti.mixingConfigurations G k` is
-the infimum of the comaps of `cocompact G` under these displacement maps. The action is *mixing of
-order `k`* (`TauCeti.IsMixingOfOrderSMul G X μ k`) if for all measurable `A₀, …, A_k`
+Let a topological group $`G` act measurably on $`(X, \mu)`. A configuration of $`k + 1` group
+elements $`g \colon \operatorname{Fin}(k + 1) \to G` _spreads out_ when all pairwise relative
+displacements $`(g(i))^{-1} g(j)`, $`i \ne j`, escape every compact set. The _configuration filter_
+{forward}`TauCeti.mixingConfigurations` of $`G` and $`k` is the infimum of the comaps of
+$`\operatorname{cocompact}(G)` under these displacement maps. The action is *mixing of order $`k`*
+({forward_lean (ns := TauCeti)}`IsMixingOfOrderSMul G X μ k`) if for all measurable
+$`A_0, \ldots, A_k`
 
-`μ.real (⋂ i, g i • A_i) → ∏ i, μ.real A_i`
+$`\mu\left(\bigcap_i g(i) \cdot A_i\right) \to \prod_i \mu(A_i)`
 
-along the configuration filter. The images `g i • A_i` are the preimages of `A_i` under
-`(g i)⁻¹ • ·`, so in terms of preimages the condition reads along the filter of configurations
-`h` whose reversed displacements `h i * (h j)⁻¹` escape compact sets
-(`TauCeti.isMixingOfOrderSMul_iff_preimage`).
+along the configuration filter. The images $`g i \cdot A_i` are the preimages of $`A_i` under
+$`(g i)^{-1} \cdot \cdot`, so in terms of preimages the condition reads along the filter of
+configurations $`h` whose reversed displacements $`h(i) (h(j))^{-1}` escape compact sets
+({forward}`TauCeti.isMixingOfOrderSMul_iff_preimage`).
 
-Order `0` is invariance of `μ.real` under translation of measurable sets, which is invariance of
-`μ` for finite measures (`TauCeti.isMixingOfOrderSMul_zero_iff`). For a noncompact group and a
-probability measure, mixing of order `k + 1` implies mixing of order `k`
-(`TauCeti.IsMixingOfOrderSMul.of_succ`): a spreading
-configuration of `k + 1` elements can always be extended by one element far from all of them
-(`TauCeti.mixingConfigurations_le_map_init`). Noncompactness is needed: in a compact group the
-configuration filter of every positive order is `⊥`
-(`TauCeti.mixingConfigurations_succ_of_compactSpace`), so every action is vacuously mixing of every
-positive order (`TauCeti.isMixingOfOrderSMul_succ_of_compactSpace`). Mixing of every order
-passes to factors (`TauCeti.IsFactorMapSMul.isMixingOfOrderSMul`) and is invariant under equivariant
-measure-preserving measurable equivalences
-(`MeasureTheory.MeasurePreserving.isMixingOfOrderSMul_iff`). For an invariant finite
+Order $`0` is invariance of the real-valued measure
+{name (full := MeasureTheory.Measure.real)}`Measure.real` $`\mu` under translation of measurable
+sets, which is invariance of $`\mu` for finite measures
+({forward}`TauCeti.isMixingOfOrderSMul_zero_iff`). For a noncompact group and a probability
+measure, mixing of order $`k + 1` implies mixing of order $`k`
+({forward}`TauCeti.IsMixingOfOrderSMul.of_succ`): a spreading configuration of $`k + 1` elements can
+always be extended by one element far from all of them
+({forward}`TauCeti.mixingConfigurations_le_map_init`). Noncompactness is needed: in a compact group
+the configuration filter of every positive order is $`\bot`
+({forward}`TauCeti.mixingConfigurations_succ_of_compactSpace`), so every action is vacuously mixing
+of every positive order ({forward}`TauCeti.isMixingOfOrderSMul_succ_of_compactSpace`). Mixing of
+every order passes to factors ({forward}`TauCeti.IsFactorMapSMul.isMixingOfOrderSMul`) and is
+invariant under equivariant measure-preserving measurable equivalences
+({forward}`MeasureTheory.MeasurePreserving.isMixingOfOrderSMul_iff`). For an invariant finite
 measure it suffices to test sets from a ring of sets generating the σ-algebra
-(`TauCeti.IsMixingOfOrderSMul.of_isSetRing`), by the approximation lemma
-`TauCeti.tendsto_measureReal_iInter_preimage_of_isSetRing`.
+({forward}`TauCeti.IsMixingOfOrderSMul.of_isSetRing`), by the approximation lemma
+{name}`TauCeti.tendsto_measureReal_iInter_preimage_of_isSetRing`.
 
 ## Main definitions
 
-* `TauCeti.mixingConfigurations G k`: the filter of spreading configurations of `k + 1` elements.
-* `TauCeti.IsMixingOfOrderSMul G X μ k`: the action is mixing of order `k`.
+* {forward}`TauCeti.mixingConfigurations` of $`G` and $`k`: the filter of spreading configurations
+  of $`k + 1` elements.
+* {forward_lean (ns := TauCeti)}`IsMixingOfOrderSMul G X μ k`: the action is mixing of order $`k`.
 -/
 
 public section
@@ -55,12 +63,11 @@ namespace TauCeti
 
 variable {G X Y : Type*} [Group G] [TopologicalSpace G] {k : ℕ}
 
-/-- The *configuration filter* on `Fin (k + 1) → G`: configurations `g` all of whose pairwise
-relative displacements `(g i)⁻¹ * g j`, `i ≠ j`, escape every compact set. -/
-@[to_additive addMixingConfigurations /-- The *configuration filter* on `Fin (k + 1) → G` for an
-additive group:
-configurations `g` all of whose pairwise relative displacements `-g i + g j`, `i ≠ j`, escape
-every compact set. -/]
+/-- The _configuration filter_ on {lean}`Fin (k + 1) → G`: configurations $`g` all of whose pairwise
+relative displacements $`(g(i))^{-1} g(j)`, $`i \ne j`, escape every compact set. -/
+@[to_additive addMixingConfigurations /-- The _configuration filter_ on {lean}`Fin (k + 1) → G` for
+an additive group: configurations $`g` all of whose pairwise relative displacements $`-g(i) + g(j)`,
+$`i \ne j`, escape every compact set. -/]
 def mixingConfigurations (G : Type*) [Group G] [TopologicalSpace G] (k : ℕ) :
     Filter (Fin (k + 1) → G) :=
   ⨅ p : {p : Fin (k + 1) × Fin (k + 1) // p.1 ≠ p.2},
@@ -72,11 +79,12 @@ theorem mixingConfigurations_def :
       comap (fun g ↦ (g p.val.1)⁻¹ * g p.val.2) (cocompact G) :=
   (rfl)
 
-/-- The action of `G` on `(X, μ)` is *mixing of order `k`* if for all measurable `A₀, …, A_k`, the
-measure of `⋂ i, g i • A_i` tends to `∏ i, μ.real A_i` along the configuration filter. -/
-@[to_additive /-- The additive action of `G` on `(X, μ)` is *mixing of order `k`* if for all
-measurable `A₀, …, A_k`, the measure of `⋂ i, g i +ᵥ A_i` tends to `∏ i, μ.real A_i` along the
-configuration filter. -/]
+/-- The action of {lean}`G` on $`(X, \mu)` is _mixing of order {lean}`k`_ if for all measurable
+$`A_0, \ldots, A_k`, the measure of $`\bigcap i, g i \cdot A_i` tends to $`\prod_i \mu(A_i)` along
+the configuration filter. -/
+@[to_additive /-- The additive action of {lean}`G` on $`(X, \mu)` is _mixing of order {lean}`k`_ if
+for all measurable $`A_0, \ldots, A_k`, the measure of $`\bigcap_i \left(g(i) + A_i\right)` tends to
+$`\prod_i \mu(A_i)` along the configuration filter. -/]
 def IsMixingOfOrderSMul (G X : Type*) [Group G] [TopologicalSpace G] [MulAction G X]
     [MeasurableSpace X] (μ : Measure X) (k : ℕ) : Prop :=
   ∀ ⦃A : Fin (k + 1) → Set X⦄, (∀ i, MeasurableSet (A i)) →
@@ -84,8 +92,8 @@ def IsMixingOfOrderSMul (G X : Type*) [Group G] [TopologicalSpace G] [MulAction 
       (𝓝 (∏ i, μ.real (A i)))
 
 
-/-- A configuration of one element has no pairs, so the configuration filter of order `0` is
-`⊤`. -/
+/-- A configuration of one element has no pairs, so the configuration filter of order $`0` is
+{lean}`(⊤ : Filter (Fin (0 + 1) → G))`. -/
 @[to_additive (attr := simp) addMixingConfigurations_zero]
 theorem mixingConfigurations_zero : mixingConfigurations G 0 = ⊤ := by
   rw [mixingConfigurations_def]
@@ -94,7 +102,7 @@ theorem mixingConfigurations_zero : mixingConfigurations G 0 = ⊤ := by
   exact iInf_of_empty _
 
 /-- In a compact group no displacement escapes every compact set, so the configuration filter of
-every order `k + 1 ≥ 1` is `⊥`. -/
+every order $`k + 1 \ge 1` is $`\bot`. -/
 @[to_additive (attr := simp) addMixingConfigurations_succ_of_compactSpace]
 theorem mixingConfigurations_succ_of_compactSpace [CompactSpace G] :
     mixingConfigurations G (k + 1) = ⊥ := by
@@ -103,10 +111,10 @@ theorem mixingConfigurations_succ_of_compactSpace [CompactSpace G] :
   exact eq_bot_iff.2 (iInf_le_of_le ⟨(0, Fin.last _), (Fin.last_pos' ..).ne⟩ le_rfl)
 
 /-- A map tends to the configuration filter exactly when each of its pairwise relative
-displacements `(f x i)⁻¹ * f x j`, `i ≠ j`, tends to `cocompact G`. -/
+displacements $`(f(x)(i))^{-1} f(x)(j)`, $`i \ne j`, tends to {lean}`cocompact G`. -/
 @[to_additive tendsto_addMixingConfigurations_iff /-- A map tends to the configuration filter of
-an additive group exactly when each of its pairwise relative displacements `-f x i + f x j`,
-`i ≠ j`, tends to `cocompact G`. -/]
+an additive group exactly when each of its pairwise relative displacements $`-f(x)(i) + f(x)(j)`,
+$`i \ne j`, tends to {lean}`cocompact G`. -/]
 theorem tendsto_mixingConfigurations_iff {ι : Type*} {f : ι → Fin (k + 1) → G} {l : Filter ι} :
     Tendsto f l (mixingConfigurations G k) ↔
       ∀ i j, i ≠ j → Tendsto (fun x ↦ (f x i)⁻¹ * f x j) l (cocompact G) := by
@@ -122,24 +130,25 @@ theorem isMixingOfOrderSMul_iff : IsMixingOfOrderSMul G X μ k ↔
         (𝓝 (∏ i, μ.real (A i))) :=
   Iff.rfl
 
-/-- **Elimination for mixing of order `k`.** If the action is mixing of order `k`, then for
-measurable `A₀, …, A_k` the measure of `⋂ i, g i • A_i` tends to `∏ i, μ.real A_i` along the
-configuration filter. -/
-@[to_additive /-- **Elimination for mixing of order `k`.** If the additive action is mixing of
-order `k`, then for measurable `A₀, …, A_k` the measure of `⋂ i, g i +ᵥ A_i` tends to
-`∏ i, μ.real A_i` along the configuration filter. -/]
+/-- *Elimination for mixing of order {lean}`k`.* If the action is mixing of order {lean}`k`, then
+for measurable $`A_0, \ldots, A_k` the measure of $`\bigcap i, g i \cdot A_i` tends to
+$`\prod_i \mu(A_i)` along the configuration filter. -/
+@[to_additive /-- *Elimination for mixing of order {lean}`k`.* If the additive action is mixing of
+order {lean}`k`, then for measurable $`A_0, \ldots, A_k` the measure of
+$`\bigcap_i \left(g(i) + A_i\right)` tends to $`\prod_i \mu(A_i)` along the configuration filter.
+-/]
 theorem IsMixingOfOrderSMul.tendsto (h : IsMixingOfOrderSMul G X μ k) {A : Fin (k + 1) → Set X}
     (hA : ∀ i, MeasurableSet (A i)) :
     Tendsto (fun g : Fin (k + 1) → G ↦ μ.real (⋂ i, g i • A i)) (mixingConfigurations G k)
       (𝓝 (∏ i, μ.real (A i))) :=
   h hA
 
-/-- **Order zero is invariance.** The action is mixing of order `0` exactly when every measurable
-set has the same real measure `μ.real` as each of its translates (for a finite measure, exactly when
-the measure is invariant on measurable sets). -/
-@[to_additive /-- **Order zero is invariance.** The additive action is mixing of order `0` exactly
-when every measurable set has the same real measure `μ.real` as each of its translates (for a finite
-measure, exactly when the measure is invariant on measurable sets). -/]
+/-- *Order zero is invariance.* The action is mixing of order $`0` exactly when every measurable set
+has the same real measure {lean}`μ.real` as each of its translates (for a finite measure, exactly
+when the measure is invariant on measurable sets). -/
+@[to_additive /-- *Order zero is invariance.* The additive action is mixing of order $`0` exactly
+when every measurable set has the same real measure {lean}`μ.real` as each of its translates (for a
+finite measure, exactly when the measure is invariant on measurable sets). -/]
 theorem isMixingOfOrderSMul_zero_iff : IsMixingOfOrderSMul G X μ 0 ↔
     ∀ (g : G) ⦃A : Set X⦄, MeasurableSet A → μ.real (g • A) = μ.real A := by
   simp only [isMixingOfOrderSMul_iff, mixingConfigurations_zero]
@@ -158,23 +167,25 @@ theorem isMixingOfOrderSMul_zero_iff : IsMixingOfOrderSMul G X μ 0 ↔
     simp only [hc, hp]
     exact tendsto_const_nhds
 
-/-- In a compact group every action is mixing of every order `k + 1 ≥ 1`, vacuously, since the
-configuration filter is `⊥`. Mixing of order `0` is invariance, so the implication from order
-`k + 1` to order `k` needs a noncompact group. -/
-@[to_additive /-- In a compact additive group every action is mixing of every order `k + 1 ≥ 1`,
-vacuously, since the configuration filter is `⊥`. -/]
+/-- In a compact group every action is mixing of every order $`k + 1 \ge 1`, vacuously, since the
+configuration filter is $`\bot`. Mixing of order $`0` is invariance, so the implication from order
+$`k + 1` to order {lean}`k` needs a noncompact group. -/
+@[to_additive /-- In a compact additive group every action is mixing of every order $`k + 1 \ge 1`,
+vacuously, since the configuration filter is $`\bot`. -/]
 theorem isMixingOfOrderSMul_succ_of_compactSpace [CompactSpace G] :
     IsMixingOfOrderSMul G X μ (k + 1) := by
   intro A _
   rw [mixingConfigurations_succ_of_compactSpace]
   exact tendsto_bot
 
-/-- **The preimage formulation.** The action is mixing of order `k` exactly when the measures of
-`⋂ i, (h i • ·) ⁻¹' A_i` tend to `∏ i, μ.real A_i` along the configurations `h` whose reversed
-displacements `h i * (h j)⁻¹`, `i ≠ j`, escape every compact set. -/
-@[to_additive /-- **The preimage formulation.** The additive action is mixing of order `k` exactly
-when the measures of `⋂ i, (h i +ᵥ ·) ⁻¹' A_i` tend to `∏ i, μ.real A_i` along the configurations
-`h` whose reversed displacements `h i - h j`, `i ≠ j`, escape every compact set. -/]
+/-- *The preimage formulation.* The action is mixing of order {lean}`k` exactly when the measures of
+$`\bigcap_i (h(i) \cdot \cdot)^{-1}(A_i)` tend to $`\prod_i \mu(A_i)` along the configurations $`h`
+whose reversed displacements $`h(i) (h(j))^{-1}`, $`i \ne j`, escape every compact set. -/
+@[to_additive /-- *The preimage formulation.* The additive action is mixing of order {lean}`k`
+exactly when the measures of $`\bigcap_i (h(i) + \cdot)^{-1}(A_i)` tend to $`\prod_i \mu(A_i)` along
+the configurations $`h` whose reversed displacements $`h(i) - h(j)`, $`i \ne j`, escape every
+compact set.
+-/]
 theorem isMixingOfOrderSMul_iff_preimage : IsMixingOfOrderSMul G X μ k ↔
     ∀ ⦃A : Fin (k + 1) → Set X⦄, (∀ i, MeasurableSet (A i)) →
       Tendsto (fun h : Fin (k + 1) → G ↦ μ.real (⋂ i, (h i • ·) ⁻¹' A i))
@@ -195,14 +206,14 @@ theorem isMixingOfOrderSMul_iff_preimage : IsMixingOfOrderSMul G X μ k ↔
   rw [← hmap, tendsto_map'_iff]
   simp only [Function.comp_def, Pi.inv_apply, preimage_smul]
 
-/-- **Extending a spreading configuration.** In a noncompact topological group, a spreading
-configuration of `k + 1` elements is the restriction of a spreading configuration of `k + 2`
-elements: the configuration filter of order `k` is below the image of that of order `k + 1` under
-forgetting the last element. -/
-@[to_additive addMixingConfigurations_le_map_init /-- **Extending a spreading configuration.** In
+/-- *Extending a spreading configuration.* In a noncompact topological group, a spreading
+configuration of $`k + 1` elements is the restriction of a spreading configuration of $`k + 2`
+elements: the configuration filter of order {lean}`k` is below the image of that of order $`k + 1`
+under forgetting the last element. -/
+@[to_additive addMixingConfigurations_le_map_init /-- *Extending a spreading configuration.* In
 a noncompact additive topological
-group, a spreading configuration of `k + 1` elements is the restriction of a spreading
-configuration of `k + 2` elements. -/]
+group, a spreading configuration of $`k + 1` elements is the restriction of a spreading
+configuration of $`k + 2` elements. -/]
 theorem mixingConfigurations_le_map_init [IsTopologicalGroup G] [NoncompactSpace G] :
     mixingConfigurations G k ≤ (mixingConfigurations G (k + 1)).map Fin.init := by
   intro S hS
@@ -247,10 +258,10 @@ theorem mixingConfigurations_le_map_init [IsTopologicalGroup G] [NoncompactSpace
       simpa [pl] using this
     | cast j => simpa [pin] using hg ⟨(i, j), fun h : i = j ↦ hij (by simp [h])⟩
 
-/-- **Lower orders.** For an action of a noncompact topological group on a probability space,
-mixing of order `k + 1` implies mixing of order `k`. -/
-@[to_additive /-- **Lower orders.** For an additive action of a noncompact topological group on a
-probability space, mixing of order `k + 1` implies mixing of order `k`. -/]
+/-- *Lower orders.* For an action of a noncompact topological group on a probability space,
+mixing of order $`k + 1` implies mixing of order {lean}`k`. -/
+@[to_additive /-- *Lower orders.* For an additive action of a noncompact topological group on a
+probability space, mixing of order $`k + 1` implies mixing of order {lean}`k`. -/]
 theorem IsMixingOfOrderSMul.of_succ [IsTopologicalGroup G] [NoncompactSpace G]
     [IsProbabilityMeasure μ] (h : IsMixingOfOrderSMul G X μ (k + 1)) :
     IsMixingOfOrderSMul G X μ k := by
@@ -273,11 +284,11 @@ theorem IsMixingOfOrderSMul.of_succ [IsTopologicalGroup G] [NoncompactSpace G]
   simp only [tendsto_map'_iff, Function.comp_def]
   exact key
 
-/-- **Mixing of order `k` passes to factors.** If `π` is a factor map of measurable actions and
-the source action is mixing of order `k`, so is the target action. -/
-@[to_additive /-- **Mixing of order `k` passes to factors.**
-If `π` is a factor map of measurable additive actions and the source action is mixing of order
-`k`, so is the target action. -/]
+/-- *Mixing of order {lean}`k` passes to factors.* If {lean}`π` is a factor map of measurable
+actions and the source action is mixing of order {lean}`k`, so is the target action. -/
+@[to_additive /-- *Mixing of order {lean}`k` passes to factors.*
+If {lean}`π` is a factor map of measurable additive actions and the source action is mixing of order
+{lean}`k`, so is the target action. -/]
 theorem IsFactorMapSMul.isMixingOfOrderSMul [MulAction G Y] [MeasurableSpace Y] {ν : Measure Y}
     [MeasurableConstSMul G Y] {π : X → Y}
     (hπ : IsFactorMapSMul G π μ ν) (h : IsMixingOfOrderSMul G X μ k) :
@@ -294,15 +305,15 @@ theorem IsFactorMapSMul.isMixingOfOrderSMul [MulAction G Y] [MeasurableSpace Y] 
   simp only [hset, ← hmp.measureReal_preimage (hB _).nullMeasurableSet]
   exact h fun i ↦ (hB i).preimage hmp.measurable
 
-/-- **Testing mixing of order `k` on a generating ring of sets.** Let `μ` be an invariant finite
-measure, and let `C` be a ring of sets generating the σ-algebra and covering the space up to a
-null set by countably many members. If the defining limit of mixing of order `k` holds whenever
-all `A₀, …, A_k` lie in `C`, the action is mixing of order `k`. -/
-@[to_additive /-- **Testing mixing of order `k` on a generating ring of sets.** Let `μ` be an
-invariant finite measure for an additive action, and let `C` be a ring of sets generating the
-σ-algebra and covering the space up to a null set by countably many members. If the defining limit
-of mixing of order `k` holds whenever all `A₀, …, A_k` lie in `C`, the action is mixing of order
-`k`. -/]
+/-- *Testing mixing of order {lean}`k` on a generating ring of sets.* Let {lean}`μ` be an invariant
+finite measure, and let {lean}`C` be a ring of sets generating the σ-algebra and covering the space
+up to a null set by countably many members. If the defining limit of mixing of order {lean}`k` holds
+whenever all $`A_0, \ldots, A_k` lie in {lean}`C`, the action is mixing of order {lean}`k`. -/
+@[to_additive /-- *Testing mixing of order {lean}`k` on a generating ring of sets.* Let {lean}`μ` be
+an invariant finite measure for an additive action, and let {lean}`C` be a ring of sets generating
+the σ-algebra and covering the space up to a null set by countably many members. If the defining
+limit of mixing of order {lean}`k` holds whenever all $`A_0, \ldots, A_k` lie in {lean}`C`, the
+action is mixing of order {lean}`k`. -/]
 theorem IsMixingOfOrderSMul.of_isSetRing [SMulInvariantMeasure G X μ] [IsFiniteMeasure μ]
     {C : Set (Set X)} (hC : IsSetRing C)
     (hcover : ∃ D : Set (Set X), D.Countable ∧ D ⊆ C ∧ μ (⋃₀ D)ᶜ = 0)
@@ -331,12 +342,12 @@ variable {G X Y : Type*} [Group G] [TopologicalSpace G] [MulAction G X] [MulActi
   [MeasurableSpace X] [MeasurableSpace Y] [MeasurableConstSMul G X] [MeasurableConstSMul G Y]
   {μ : Measure X} {ν : Measure Y} {e : X ≃ᵐ Y} {k : ℕ}
 
-/-- **Mixing of order `k` is invariant under isomorphism.** Along an equivariant
-measure-preserving measurable equivalence, the target action is mixing of order `k` exactly when
-the source action is. -/
-@[to_additive /-- **Mixing of order `k` is invariant under
-isomorphism.** Along an equivariant measure-preserving measurable equivalence, the target additive
-action is mixing of order `k` exactly when the source action is. -/]
+/-- *Mixing of order {lean}`k` is invariant under isomorphism.* Along an equivariant
+measure-preserving measurable equivalence, the target action is mixing of order {lean}`k` exactly
+when the source action is. -/
+@[to_additive /-- *Mixing of order {lean}`k` is invariant under
+isomorphism.* Along an equivariant measure-preserving measurable equivalence, the target additive
+action is mixing of order {lean}`k` exactly when the source action is. -/]
 theorem isMixingOfOrderSMul_iff (he : MeasurePreserving e μ ν)
     (h : ∀ (g : G) (x : X), e (g • x) = g • e x) :
     IsMixingOfOrderSMul G Y ν k ↔ IsMixingOfOrderSMul G X μ k :=

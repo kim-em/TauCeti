@@ -9,39 +9,50 @@ public import TauCeti.Algebra.Module.ZLattice.Dual
 public import TauCeti.Dynamics.Ergodic.Action.WeakMixing.Basic
 import TauCeti.Dynamics.Ergodic.Action.Eigenfunction
 import TauCeti.Dynamics.Ergodic.Action.WeakMixing.Koopman
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear flows on flat tori are not weakly mixing
 
-For an additive subgroup `Λ` of `ℂ` and `θ ∈ ℂ`, the linear flow `z ↦ z + tθ` is an action of `ℝ`
-on `ℂ / Λ` (`TauCeti.FlatTorusFlow Λ θ`), a flat torus when `Λ` is a lattice. Each time-`t` map is
-a translation, so every left-invariant measure on `ℂ / Λ` is invariant under the flow
-(`TauCeti.FlatTorusFlow.instVAddInvariantMeasure`). For closed `Λ` the flow is jointly measurable
-in time and position.
+For an additive subgroup $`\Lambda` of $`\mathbb{C}` and $`\theta \in \mathbb{C}`, the linear flow
+$`z \mapsto z + t\theta` is an action of $`\mathbb{R}` on $`\mathbb{C} / \Lambda`
+({forward_lean}`TauCeti.FlatTorusFlow Λ θ`), a flat torus when $`\Lambda` is a lattice. Each
+time-$`t` map is a translation, so every left-invariant measure on $`\mathbb{C} / \Lambda` is
+invariant under the flow ({forward}`TauCeti.FlatTorusFlow.instVAddInvariantMeasure`). For closed
+$`\Lambda` the flow is jointly measurable in time and position.
 
-For `μ` in the dual lattice of `Λ` (`ZLattice.dual`), that is `⟨μ, λ⟩ ∈ ℤ` for every `λ ∈ Λ` with
-the real inner product of `ℂ`, the function `f(z) = exp(2πi⟨μ, z⟩)` is a well-defined additive
-character of `ℂ / Λ` of modulus `1` (`TauCeti.FlatTorusFlow.mode`). It satisfies the eigenfunction
-equation `f(t +ᵥ x) = exp(2πiat) f(x)` everywhere, with eigenvalue `a = ⟨μ, θ⟩`
-(`TauCeti.FlatTorusFlow.mode_vadd`), so for `⟨μ, θ⟩ ≠ 0` it is not almost everywhere constant for
-any nonzero invariant measure (`TauCeti.FlatTorusFlow.not_exists_ae_eq_const_mode`).
+For $`\mu` in the dual lattice of $`\Lambda` ({name}`ZLattice.dual`), that is
+$`\langle\mu, \lambda\rangle \in \mathbb{Z}` for every $`\lambda \in \Lambda` with the real inner
+product of $`\mathbb{C}`, the function $`f(z) = \exp(2\pi i\langle\mu, z\rangle)` is a well-defined
+additive character of $`\mathbb{C} / \Lambda` of modulus $`1`
+({forward}`TauCeti.FlatTorusFlow.mode`). It satisfies the eigenfunction equation
+$`f(t +_{\mathrm{v}} x) = \exp(2\pi i a t) f(x)` everywhere, with eigenvalue
+$`a = \langle\mu, \theta\rangle` ({forward}`TauCeti.FlatTorusFlow.mode_vadd`), so for
+$`\langle\mu, \theta\rangle \ne 0` it is not almost everywhere constant for any nonzero invariant
+measure ({forward}`TauCeti.FlatTorusFlow.not_exists_ae_eq_const_mode`).
 
-When `Λ` is discrete and `θ ≠ 0`, the dual lattice contains some `μ` with `⟨μ, θ⟩ ≠ 0`
-(`ZLattice.exists_mem_dual_inner_ne_zero`). Its mode is a nonconstant eigenfunction, so by the
-eigenfunction criterion of weak mixing the linear flow is not weakly mixing for any nonzero finite
-invariant measure (`TauCeti.FlatTorusFlow.not_isWeaklyMixing`). Discreteness is not fullness:
-cylinders `ℂ / ℤv` are included.
+When $`\Lambda` is discrete and $`\theta \ne 0`, the dual lattice contains some $`\mu` with
+$`\langle\mu, \theta\rangle \ne 0` ({name}`ZLattice.exists_mem_dual_inner_ne_zero`). Its mode is a
+nonconstant eigenfunction, so by the eigenfunction criterion of weak mixing the linear flow is not
+weakly mixing for any nonzero finite invariant measure
+({forward}`TauCeti.FlatTorusFlow.not_isWeaklyMixing`). Discreteness is not fullness: cylinders
+$`\mathbb{C} / \mathbb{Z}v` are included.
 
 ## Main definitions
 
-* `TauCeti.FlatTorusFlow Λ θ`: the quotient `ℂ / Λ` with the linear flow `t +ᵥ [z] = [z + tθ]`.
-* `TauCeti.FlatTorusFlow.mode μ`: the character `[z] ↦ exp(2πi⟨μ, z⟩)` for `μ` in the dual lattice.
+* {forward_lean}`TauCeti.FlatTorusFlow Λ θ`: the quotient $`\mathbb{C} / \Lambda` with the linear
+  flow $`t +_{\mathrm{v}} [z] = [z + t\theta]`.
+* {forward_lean}`TauCeti.FlatTorusFlow.mode μ`: the character
+  $`[z] \mapsto \exp(2\pi i\langle\mu, z\rangle)` for $`\mu` in the dual lattice.
 
 ## Main results
 
-* `TauCeti.FlatTorusFlow.mode_vadd`: the mode is an eigenfunction with eigenvalue `⟨μ, θ⟩`.
-* `TauCeti.FlatTorusFlow.not_isWeaklyMixing`: for discrete `Λ` and `θ ≠ 0`, the linear flow is not
-  weakly mixing for any nonzero finite invariant measure.
+* {forward}`TauCeti.FlatTorusFlow.mode_vadd`: the mode is an eigenfunction with eigenvalue
+  $`\langle\mu, \theta\rangle`.
+* {forward}`TauCeti.FlatTorusFlow.not_isWeaklyMixing`: for discrete $`\Lambda` and $`\theta \ne 0`,
+  the linear flow is not weakly mixing for any nonzero finite invariant measure.
 -/
 
 public section
@@ -53,8 +64,8 @@ open scoped Real RealInnerProductSpace
 
 namespace TauCeti
 
-/-- The quotient `ℂ / Λ`, a flat torus when `Λ` is a lattice, carrying the linear flow `z ↦ z + tθ`
-as its action of `ℝ`. -/
+/-- The quotient $`\mathbb{C} / \Lambda`, a flat torus when {lean}`Λ` is a lattice, carrying the
+linear flow $`z \mapsto z + t\theta` as its action of $`\mathbb{R}`. -/
 def FlatTorusFlow (Λ : AddSubgroup ℂ) (_θ : ℂ) : Type := ℂ ⧸ Λ
 
 namespace FlatTorusFlow
@@ -67,7 +78,7 @@ instance instAddCommGroup : AddCommGroup (FlatTorusFlow Λ θ) :=
 instance instMeasurableSpace : MeasurableSpace (FlatTorusFlow Λ θ) :=
   inferInstanceAs (MeasurableSpace (ℂ ⧸ Λ))
 
-/-- The class in `ℂ / Λ` of a complex number. -/
+/-- The class in $`\mathbb{C} / \Lambda` of a complex number. -/
 def mk (z : ℂ) : FlatTorusFlow Λ θ := (z : ℂ ⧸ Λ)
 
 theorem mk_surjective : Function.Surjective (mk : ℂ → FlatTorusFlow Λ θ) :=
@@ -87,7 +98,8 @@ theorem mk_eq_mk_iff {z w : ℂ} : (mk z : FlatTorusFlow Λ θ) = mk w ↔ -z + 
 @[simp] theorem mk_eq_zero_iff {z : ℂ} : (mk z : FlatTorusFlow Λ θ) = 0 ↔ z ∈ Λ :=
   QuotientAddGroup.eq_zero_iff z
 
-/-- A function on `ℂ / Λ` is measurable exactly when its composite with `mk` is. -/
+/-- A function on $`\mathbb{C} / \Lambda` is measurable exactly when its composite with {name}`mk`
+is. -/
 theorem measurable_from_mk {β : Type*} [MeasurableSpace β] {f : FlatTorusFlow Λ θ → β} :
     Measurable f ↔ Measurable (f ∘ mk) :=
   measurable_from_quotient
@@ -95,31 +107,32 @@ theorem measurable_from_mk {β : Type*} [MeasurableSpace β] {f : FlatTorusFlow 
 @[fun_prop] theorem measurable_mk : Measurable (mk : ℂ → FlatTorusFlow Λ θ) :=
   measurable_from_mk.1 measurable_id
 
-/-- The flow `t ↦ [tθ]` as an additive map `ℝ → ℂ / Λ`. -/
+/-- The flow $`t \mapsto [t\theta]` as an additive map $`\mathbb{R} \to \mathbb{C} / \Lambda`. -/
 def flowHom (Λ : AddSubgroup ℂ) (θ : ℂ) : ℝ →+ FlatTorusFlow Λ θ :=
   (QuotientAddGroup.mk' Λ).comp ((AddMonoidHom.mulRight θ).comp Complex.ofRealHom.toAddMonoidHom)
 
 @[simp] theorem flowHom_apply (t : ℝ) : flowHom Λ θ t = mk (t * θ) := (rfl)
 
-/-- The linear flow `z ↦ z + tθ` on `ℂ / Λ`, `t +ᵥ [z] = [z + tθ]`. -/
+/-- The linear flow $`z \mapsto z + t\theta` on $`\mathbb{C} / \Lambda`,
+$`t +_{\mathrm{v}} [z] = [z + t\theta]`. -/
 instance instAddAction : AddAction ℝ (FlatTorusFlow Λ θ) :=
   AddAction.compHom (FlatTorusFlow Λ θ) (flowHom Λ θ)
 
-/-- The flow at time `t` is translation by the class of `tθ`. -/
+/-- The flow at time {lean}`t` is translation by the class of $`t\theta`. -/
 theorem vadd_eq_mk_add (t : ℝ) (x : FlatTorusFlow Λ θ) : t +ᵥ x = mk (t * θ) + x :=
   (AddAction.compHom_vadd_def (flowHom Λ θ) t x).trans (by rw [flowHom_apply, vadd_eq_add])
 
 @[simp] theorem vadd_mk (t : ℝ) (z : ℂ) : t +ᵥ (mk z : FlatTorusFlow Λ θ) = mk (z + t * θ) := by
   rw [vadd_eq_mk_add, ← mk_add, add_comm]
 
-/-- Each time-`t` map of the flow is measurable. -/
+/-- Each time-$`t` map of the flow is measurable. -/
 instance instMeasurableConstVAdd : MeasurableConstVAdd ℝ (FlatTorusFlow Λ θ) where
   measurable_const_vadd t := by
     refine measurable_from_mk.2 ?_
     simp only [Function.comp_def, vadd_mk]
     exact measurable_mk.comp (measurable_add_const _)
 
-/-- For closed `Λ` (a lattice, say), the flow is jointly measurable in time and position. -/
+/-- For closed {lean}`Λ` (a lattice, say), the flow is jointly measurable in time and position. -/
 instance instMeasurableVAdd₂ [IsClosed (Λ : Set ℂ)] : MeasurableVAdd₂ ℝ (FlatTorusFlow Λ θ) where
   measurable_vadd := by
     have h : (Function.uncurry (· +ᵥ ·) : ℝ × FlatTorusFlow Λ θ → FlatTorusFlow Λ θ) =
@@ -130,8 +143,8 @@ instance instMeasurableVAdd₂ [IsClosed (Λ : Set ℂ)] : MeasurableVAdd₂ ℝ
     -- σ-algebra on `ℂ ⧸ Λ` is Borel as `Λ` is closed.
     exact (by fun_prop : Continuous fun p : ℝ × (ℂ ⧸ Λ) => ((p.1 * θ : ℂ) : ℂ ⧸ Λ) + p.2).measurable
 
-/-- A left-invariant measure on `ℂ / Λ` is invariant under the flow, whose time-`t` maps are
-translations. -/
+/-- A left-invariant measure on $`\mathbb{C} / \Lambda` is invariant under the flow, whose time-$`t`
+maps are translations. -/
 instance instVAddInvariantMeasure (ν : Measure (FlatTorusFlow Λ θ)) [ν.IsAddLeftInvariant] :
     VAddInvariantMeasure ℝ (FlatTorusFlow Λ θ) ν where
   measure_preimage_vadd t s hs := by
@@ -140,7 +153,8 @@ instance instVAddInvariantMeasure (ν : Measure (FlatTorusFlow Λ θ)) [ν.IsAdd
         funext (vadd_eq_mk_add t),
       Measure.IsAddLeftInvariant.map_add_left_eq_self]
 
-/-- `exp(2πi⟨μ, z⟩)` only depends on `z` modulo `Λ` for `μ` in the dual lattice of `Λ`. -/
+/-- $`\exp(2\pi i\langle\mu, z\rangle)` only depends on {lean}`z` modulo {lean}`Λ` for {lean}`μ` in
+the dual lattice of {lean}`Λ`. -/
 private theorem exp_inner_eq_of_sub_mem {μ : ℂ} (hμ : μ ∈ ZLattice.dual Λ.toIntSubmodule)
     {z w : ℂ} (h : -z + w ∈ Λ) :
     exp (2 * π * ⟪μ, z⟫ * I) = exp (2 * π * ⟪μ, w⟫ * I) := by
@@ -149,8 +163,8 @@ private theorem exp_inner_eq_of_sub_mem {μ : ℂ} (hμ : μ ∈ ZLattice.dual �
     rw [← hn, ← inner_add_right, add_neg_cancel_left]
   exact exp_eq_exp_iff_exists_int.2 ⟨-n, by rw [hw]; push_cast; ring⟩
 
-/-- The mode `[z] ↦ exp(2πi⟨μ, z⟩)` on `ℂ / Λ`, for `μ` in the dual lattice of `Λ`, as an additive
-character. -/
+/-- The mode $`[z] \mapsto \exp(2\pi i\langle\mu, z\rangle)` on $`\mathbb{C} / \Lambda`, for
+{lean}`μ` in the dual lattice of {lean}`Λ`, as an additive character. -/
 def mode (μ : ZLattice.dual Λ.toIntSubmodule) : AddChar (FlatTorusFlow Λ θ) ℂ where
   toFun := Quotient.lift (fun z : ℂ => exp (2 * π * ⟪(μ : ℂ), z⟫ * I)) fun _ _ h =>
     exp_inner_eq_of_sub_mem μ.property (QuotientAddGroup.leftRel_apply.1 h)
@@ -176,7 +190,7 @@ variable (μ : ZLattice.dual Λ.toIntSubmodule)
     mode (θ := θ) μ (mk z) = exp (2 * π * ⟪(μ : ℂ), z⟫ * I) :=
   (rfl)
 
-/-- The mode has modulus `1`. -/
+/-- The mode has modulus $`1`. -/
 @[simp] theorem norm_mode (x : FlatTorusFlow Λ θ) : ‖mode μ x‖ = 1 := by
   obtain ⟨z, rfl⟩ := mk_surjective x
   rw [mode_mk, show 2 * π * (⟪(μ : ℂ), z⟫ : ℂ) * I = ((2 * π * ⟪(μ : ℂ), z⟫ : ℝ) : ℂ) * I by
@@ -187,8 +201,8 @@ variable (μ : ZLattice.dual Λ.toIntSubmodule)
     simp only [Function.comp_def, mode_mk]
     fun_prop
 
-/-- **The mode is an eigenfunction** of the linear flow, with eigenvalue `⟨μ, θ⟩`:
-`f(t +ᵥ x) = exp(2πi⟨μ, θ⟩t) f(x)` for every `x`. -/
+/-- *The mode is an eigenfunction* of the linear flow, with eigenvalue $`\langle\mu, \theta\rangle`:
+$`f(t +_{\mathrm{v}} x) = \exp(2\pi i\langle\mu, \theta\rangle t) f(x)` for every {lean}`x`. -/
 theorem mode_vadd (t : ℝ) (x : FlatTorusFlow Λ θ) :
     mode μ (t +ᵥ x) = exp (2 * π * ⟪(μ : ℂ), θ⟫ * t * I) * mode μ x := by
   obtain ⟨z, rfl⟩ := mk_surjective x
@@ -198,7 +212,7 @@ theorem mode_vadd (t : ℝ) (x : FlatTorusFlow Λ θ) :
   push_cast
   ring
 
-/-- **A mode with nonzero eigenvalue is not almost everywhere constant** for any nonzero measure
+/-- *A mode with nonzero eigenvalue is not almost everywhere constant* for any nonzero measure
 invariant under the flow. -/
 theorem not_exists_ae_eq_const_mode (hθ : ⟪(μ : ℂ), θ⟫ ≠ 0) {ν : Measure (FlatTorusFlow Λ θ)}
     [VAddInvariantMeasure ℝ (FlatTorusFlow Λ θ) ν] (hν : ν ≠ 0) :
@@ -211,10 +225,11 @@ theorem not_exists_ae_eq_const_mode (hθ : ⟪(μ : ℂ), θ⟫ ≠ 0) {ν : Mea
   intro hx
   simp [hx] at this
 
-/-- **Linear flows on flat tori are not weakly mixing.** For a discrete subgroup `Λ` of `ℂ`, such
-as a lattice, and a nonzero velocity `θ`, the linear flow `z ↦ z + tθ` on `ℂ / Λ` is not weakly
-mixing for any nonzero finite invariant measure, for instance any left-invariant probability
-measure (`TauCeti.FlatTorusFlow.instVAddInvariantMeasure`). -/
+/-- *Linear flows on flat tori are not weakly mixing.* For a discrete subgroup {lean}`Λ` of
+$`\mathbb{C}`, such as a lattice, and a nonzero velocity {lean}`θ`, the linear flow
+$`z \mapsto z + t\theta` on $`\mathbb{C} / \Lambda` is not weakly mixing for any nonzero finite
+invariant measure, for instance any left-invariant probability measure
+({name}`TauCeti.FlatTorusFlow.instVAddInvariantMeasure`). -/
 theorem not_isWeaklyMixing [DiscreteTopology Λ] (hθ : θ ≠ 0) (ν : Measure (FlatTorusFlow Λ θ))
     [IsFiniteMeasure ν] [NeZero ν] [VAddInvariantMeasure ℝ (FlatTorusFlow Λ θ) ν] :
     ¬ ν.IsWeaklyMixing := by

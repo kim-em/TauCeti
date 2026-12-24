@@ -10,70 +10,81 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.RingTheory.Polynomial.Resultant.BinaryForm
 
 import TauCeti.Algebra.Polynomial.Homogenize.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous lifts of self-maps of the projective line
 
-A rational self-map `f` of `ℙ¹` over a field `K` of degree `d` is given in homogeneous coordinates
-by a pair `F = (F₀, F₁)` of binary forms of degree `d` with no common zero in `ℙ¹` over an
-algebraic closure of `K`, so that `f([x₀ : x₁]) = [F₀(x₀, x₁) : F₁(x₀, x₁)]`. The condition on
-common zeros is expressed by the nonvanishing of the resultant `Res_{d,d}(F₀, F₁)`
-(`MvPolynomial.binaryResultant`). This file introduces the type `TauCeti.HomogeneousLift K d` of
-such pairs. In degree zero the resultant is `1` for every pair, so the forms are also required
-not to vanish simultaneously; in positive degree this follows from the nonvanishing of the
-resultant.
+A rational self-map $`f` of $`\mathbb{P}^1` over a field $`K` of degree $`d` is given in homogeneous
+coordinates by a pair $`F = (F_0, F_1)` of binary forms of degree $`d` with no common zero in
+$`\mathbb{P}^1` over an algebraic closure of $`K`, so that
+$`f([x_0 : x_1]) = [F_0(x_0, x_1) : F_1(x_0, x_1)]`. The condition on common zeros is expressed by
+the nonvanishing of the resultant $`\operatorname{Res}_{d,d}(F_0, F_1)`
+({name}`MvPolynomial.binaryResultant`). This file introduces the type
+{forward}`TauCeti.HomogeneousLift` applied to $`K` and $`d` of such pairs. In degree zero the
+resultant is $`1` for every pair, so the forms are also required not to vanish simultaneously; in
+positive degree this follows from the nonvanishing of the resultant.
 
-The resultant certificate (`MvPolynomial.IsHomogeneous.exists_mul_add_mul_eq_C_binaryResultant_mul`)
-divided by the resultant writes each `X_k ^ (2 d - 1)` as a combination `∑ⱼ qₖⱼ Fⱼ` of the forms,
-with `qₖⱼ` homogeneous of degree `d - 1`. This is the relative primality of the forms of a lift in
-the shape consumed by height lower bounds (`Height.logHeight_eval_ge`). It shows that the map
-`x ↦ F(x) = (F₀(x), F₁(x))` of `K²` sends nonzero vectors to nonzero vectors; together with
-`F(c x) = cᵈ F(x)` this is what lets a lift act on `ℙ¹(K)`.
+The resultant certificate
+({name}`MvPolynomial.IsHomogeneous.exists_mul_add_mul_eq_C_binaryResultant_mul`) divided by the
+resultant writes each $`X_k^{2 d - 1}` as a combination $`\sum_j q_{kj} F_j` of the forms, with
+$`q_{kj}` homogeneous of degree $`d - 1`. This is the relative primality of the forms of a lift in
+the shape consumed by height lower bounds
+({name (scope := "Mathlib.NumberTheory.Height.MvPolynomial")}`Height.logHeight_eval_ge`). It shows
+that the map $`x \mapsto F(x) = (F_0(x), F_1(x))` of $`K^2` sends nonzero vectors to nonzero
+vectors; together with $`F(c x) = c^d F(x)` this is what lets a lift act on $`\mathbb{P}^1(K)`.
 
-Substituting the forms of a lift `G` of degree `e` into those of a lift `F` of degree `d` gives a
-lift `F ∘ G` of degree `d * e` of the composite map, the lift of an iterate being the iterated
-composite. Its resultant is nonzero by the criterion
-`MvPolynomial.IsHomogeneous.binaryResultant_eq_zero_iff`: a common zero `x ≠ 0` of its forms over
-an algebraic closure of `K` would make `G(x) ≠ 0` a common zero of the forms of `F`.
+Substituting the forms of a lift $`G` of degree $`e` into those of a lift $`F` of degree $`d` gives
+a lift $`F \circ G` of degree $`d \cdot e` of the composite map, the lift of an iterate being the
+iterated composite. Its resultant is nonzero by the criterion
+{name}`MvPolynomial.IsHomogeneous.binaryResultant_eq_zero_iff`: a common zero $`x \ne 0` of its
+forms over an algebraic closure of $`K` would make $`G(x) \ne 0` a common zero of the forms of $`F`.
 
 ## Main definitions
 
-* `TauCeti.HomogeneousLift K d`: pairs of binary forms of degree `d` over `K`, not both zero,
-  with nonzero resultant.
-* `TauCeti.HomogeneousLift.eval`: the induced map `K² → K²`.
-* The action of `Kˣ` by scaling both forms, which does not change the map of `ℙ¹`.
-* `TauCeti.HomogeneousLift.id`: the identity lift `(X₀, X₁)`.
-* `TauCeti.HomogeneousLift.ofGL`: the linear lift of an invertible `2 × 2` matrix.
-* `TauCeti.HomogeneousLift.ofPolynomial`: the lift `Polynomial.toTupleMvPolynomial p` of a
-  polynomial map, of degree `p.natDegree`.
-* `TauCeti.HomogeneousLift.ofConst`: the constant lift of degree zero at a nonzero vector.
-* `TauCeti.HomogeneousLift.map`: base change along a ring homomorphism of fields.
-* `TauCeti.HomogeneousLift.comp`: the composite `F ∘ G = (F₀(G₀, G₁), F₁(G₀, G₁))` of lifts of
-  degrees `d` and `e`, a lift of degree `d * e`.
+* {forward}`TauCeti.HomogeneousLift` applied to $`K` and $`d`: pairs of binary forms of degree $`d`
+  over $`K`, not both zero, with nonzero resultant.
+* {forward}`TauCeti.HomogeneousLift.eval`: the induced map $`K^2 \to K^2`.
+* The action of $`K^x` by scaling both forms, which does not change the map of $`\mathbb{P}^1`.
+* {forward}`TauCeti.HomogeneousLift.id`: the identity lift $`(X_0, X_1)`.
+* {forward}`TauCeti.HomogeneousLift.ofGL`: the linear lift of an invertible $`2 \times 2` matrix.
+* {forward}`TauCeti.HomogeneousLift.ofPolynomial`: the lift
+  {name}`Polynomial.toTupleMvPolynomial` of a polynomial map $`p`, of degree
+  {name}`Polynomial.natDegree` of $`p`.
+* {forward}`TauCeti.HomogeneousLift.ofConst`: the constant lift of degree zero at a nonzero vector.
+* {forward}`TauCeti.HomogeneousLift.map`: base change along a ring homomorphism of fields.
+* {forward}`TauCeti.HomogeneousLift.comp`: the composite
+  $`F \circ G = (F_0(G_0, G_1), F_1(G_0, G_1))` of lifts of degrees $`d` and $`e`, a lift of degree
+  $`d \cdot e`.
 
 ## Main results
 
-* `TauCeti.HomogeneousLift.exists_sum_mul_forms_eq_X_pow`: the forms generate every
-  `X_k ^ (2 d - 1)` with coefficients homogeneous of degree `d - 1`.
-* `TauCeti.HomogeneousLift.eval_eq_zero_iff`, `TauCeti.HomogeneousLift.eval_ne_zero`:
-  `F(x) = 0` exactly when `x = 0` and `d ≠ 0`.
-* `TauCeti.HomogeneousLift.eval_smul`: `F(c x) = cᵈ F(x)`.
-* `TauCeti.HomogeneousLift.isCoprime_aeval_X_one_forms`,
-  `TauCeti.HomogeneousLift.max_natDegree_aeval_X_one_forms`: the dehomogenizations `F₀(X, 1)` and
-  `F₁(X, 1)` are coprime, and the larger of their degrees is `d`.
-* `TauCeti.HomogeneousLift.eq_ofConst`: every lift of degree zero is constant.
-* `TauCeti.HomogeneousLift.eval_comp`: `(F ∘ G)(x) = F(G(x))`.
-* `TauCeti.HomogeneousLift.forms_comp_assoc`, `TauCeti.HomogeneousLift.forms_id_comp`,
-  `TauCeti.HomogeneousLift.forms_comp_id`: composition is associative with unit the identity lift.
-* `TauCeti.HomogeneousLift.smul_comp`, `TauCeti.HomogeneousLift.comp_smul`: scaling the outer lift
-  by `c` scales the composite by `c`, and scaling the inner lift scales it by `cᵈ`.
+* {forward}`TauCeti.HomogeneousLift.exists_sum_mul_forms_eq_X_pow`: the forms generate every
+  $`X_k^{2 d - 1}` with coefficients homogeneous of degree $`d - 1`.
+* {forward}`TauCeti.HomogeneousLift.eval_eq_zero_iff`,
+  {forward}`TauCeti.HomogeneousLift.eval_ne_zero`: $`F(x) = 0` exactly when $`x = 0` and $`d \ne 0`.
+* {forward}`TauCeti.HomogeneousLift.eval_smul`: $`F(c x) = c^d F(x)`.
+* {forward}`TauCeti.HomogeneousLift.isCoprime_aeval_X_one_forms`,
+  {forward}`TauCeti.HomogeneousLift.max_natDegree_aeval_X_one_forms`: the dehomogenizations
+  $`F_0(X, 1)` and $`F_1(X, 1)` are coprime, and the larger of their degrees is $`d`.
+* {forward}`TauCeti.HomogeneousLift.eq_ofConst`: every lift of degree zero is constant.
+* {forward}`TauCeti.HomogeneousLift.eval_comp`: $`(F \circ G)(x) = F(G(x))`.
+* {forward}`TauCeti.HomogeneousLift.forms_comp_assoc`,
+  {forward}`TauCeti.HomogeneousLift.forms_id_comp`,
+  {forward}`TauCeti.HomogeneousLift.forms_comp_id`: composition is associative with unit the
+  identity lift.
+* {forward}`TauCeti.HomogeneousLift.smul_comp`, {forward}`TauCeti.HomogeneousLift.comp_smul`:
+  scaling the outer lift by $`c` scales the composite by $`c`, and scaling the inner lift scales it
+  by $`c^d`.
 
 ## References
 
-* J. H. Silverman, *Lecture Notes on Arithmetic Dynamics*, Arizona Winter School (2010), §4.1
+* J. H. Silverman, _Lecture Notes on Arithmetic Dynamics_, Arizona Winter School (2010), §4.1
   and §6.1.
-* R. Rumely, *The minimal resultant locus*, Acta Arith. 169 (2015), §0.
-* J. Milnor, *Geometry and dynamics of quadratic rational maps*, Experiment. Math. 2 (1993),
+* R. Rumely, _The minimal resultant locus_, Acta Arith. 169 (2015), §0.
+* J. Milnor, _Geometry and dynamics of quadratic rational maps_, Experiment. Math. 2 (1993),
   Appendix B.
 -/
 
@@ -84,20 +95,21 @@ open scoped Polynomial
 
 namespace TauCeti
 
-/-- A **homogeneous lift** of degree `d` over a field `K`: a pair `(F₀, F₁)` of binary forms in
-`K[X₀, X₁]`, homogeneous of degree `d` and not both zero, whose resultant `Res_{d,d}(F₀, F₁)` is
-nonzero. It defines the self-map `[x] ↦ [F₀(x) : F₁(x)]` of `ℙ¹(K)`; for `d ≥ 1` the nonvanishing
-of the resultant says that the two forms have no common zero in `ℙ¹` over an algebraic closure
-of `K`. -/
+/-- A *homogeneous lift* of degree {lean}`d` over a field {lean}`K`: a pair $`(F_0, F_1)` of binary
+forms in $`K[X_0, X_1]`, homogeneous of degree {lean}`d` and not both zero, whose resultant
+$`\operatorname{Res}_{d,d}(F_0, F_1)` is nonzero. It defines the self-map
+$`[x] \mapsto [F_0(x) : F_1(x)]` of $`\mathbb{P}^1(K)`; for $`d \ge 1` the nonvanishing of the
+resultant says that the two forms have no common zero in $`\mathbb{P}^1` over an algebraic closure
+of {lean}`K`. -/
 @[ext]
 structure HomogeneousLift (K : Type*) [Field K] (d : ℕ) where
-  /-- The two binary forms `(F₀, F₁)` of the lift. -/
+  /-- The two binary forms $`(F_0, F_1)` of the lift. -/
   forms : Fin 2 → MvPolynomial (Fin 2) K
-  /-- Both forms are homogeneous of degree `d`. -/
+  /-- Both forms are homogeneous of degree {lean}`d`. -/
   isHomogeneous_forms : ∀ i, (forms i).IsHomogeneous d
   /-- The forms are not both zero. -/
   forms_ne_zero : forms ≠ 0
-  /-- The resultant `Res_{d,d}(F₀, F₁)` of the forms is nonzero. -/
+  /-- The resultant $`\operatorname{Res}_{d,d}(F_0, F_1)` of the forms is nonzero. -/
   binaryResultant_forms_ne_zero : (forms 0).binaryResultant (forms 1) d d ≠ 0
 
 namespace HomogeneousLift
@@ -110,7 +122,7 @@ theorem forms_injective : Function.Injective (forms : HomogeneousLift K d → _)
 
 /-! ### Evaluation -/
 
-/-- The map `K² → K²`, `x ↦ (F₀(x), F₁(x))`, of a homogeneous lift. -/
+/-- The map $`K^2 \to K^2`, $`x \mapsto (F_0(x), F_1(x))`, of a homogeneous lift. -/
 def eval (F : HomogeneousLift K d) (x : Fin 2 → K) : Fin 2 → K :=
   fun i ↦ (F.forms i).eval x
 
@@ -119,8 +131,8 @@ theorem eval_apply (F : HomogeneousLift K d) (x : Fin 2 → K) (i : Fin 2) :
     F.eval x i = (F.forms i).eval x :=
   (rfl)
 
-/-- `F(c x) = cᵈ F(x)`: a homogeneous lift of degree `d` commutes with scaling up to the factor
-`cᵈ`, so it induces a map on `ℙ¹(K)`. -/
+/-- $`F(c x) = c^d F(x)`: a homogeneous lift of degree {lean}`d` commutes with scaling up to the
+factor $`c^d`, so it induces a map on $`\mathbb{P}^1(K)`. -/
 theorem eval_smul (F : HomogeneousLift K d) (c : K) (x : Fin 2 → K) :
     F.eval (c • x) = c ^ d • F.eval x := by
   ext i
@@ -131,10 +143,11 @@ theorem forms_eq_C (F : HomogeneousLift K 0) (i : Fin 2) : F.forms i = C (F.eval
   rw [eval_apply, MvPolynomial.eval_zero, constantCoeff_eq]
   exact totalDegree_eq_zero_iff_eq_C.mp (Nat.le_zero.mp (F.isHomogeneous_forms i).totalDegree_le)
 
-/-- **The forms of a lift generate a power of each variable.** For a homogeneous lift `F` of
-degree `d` and each variable `X_k` there are binary forms `qₖ₀, qₖ₁`, homogeneous of degree
-`d - 1`, with `qₖ₀ F₀ + qₖ₁ F₁ = X_k ^ (d - 1 + d)`. For `d ≥ 1` these are the resultant
-certificate divided by the resultant; in degree zero the forms are constants, not both zero. -/
+/-- *The forms of a lift generate a power of each variable.* For a homogeneous lift {lean}`F` of
+degree {lean}`d` and each variable $`X_k` there are binary forms $`q_{k0}, q_{k1}`, homogeneous of
+degree $`d - 1`, with $`q_{k0} F_0 + q_{k1} F_1 = X_k^{d - 1 + d}`. For $`d \ge 1` these are the
+resultant certificate divided by the resultant; in degree zero the forms are constants, not both
+zero. -/
 theorem exists_sum_mul_forms_eq_X_pow (F : HomogeneousLift K d) :
     ∃ q : Fin 2 × Fin 2 → MvPolynomial (Fin 2) K, (∀ a, (q a).IsHomogeneous (d - 1)) ∧
       ∀ k, ∑ j, q (k, j) * F.forms j = X k ^ (d - 1 + d) := by
@@ -188,7 +201,7 @@ theorem eval_ne_zero (F : HomogeneousLift K d) {x : Fin 2 → K} (hx : x ≠ 0) 
 
 /-! ### Dehomogenization -/
 
-/-- The dehomogenizations `F₀(X, 1)` and `F₁(X, 1)` of the forms of a lift are coprime. -/
+/-- The dehomogenizations $`F_0(X, 1)` and $`F_1(X, 1)` of the forms of a lift are coprime. -/
 theorem isCoprime_aeval_X_one_forms (F : HomogeneousLift K d) :
     IsCoprime (aeval ![Polynomial.X, 1] (F.forms 0) : K[X])
       (aeval ![Polynomial.X, 1] (F.forms 1)) := by
@@ -196,8 +209,8 @@ theorem isCoprime_aeval_X_one_forms (F : HomogeneousLift K d) :
   refine ⟨aeval ![Polynomial.X, 1] (q (1, 0)), aeval ![Polynomial.X, 1] (q (1, 1)), ?_⟩
   simpa [Fin.sum_univ_two] using congrArg (aeval ![Polynomial.X, (1 : K[X])]) (hq 1)
 
-/-- The degree of a lift is the larger of the degrees of the dehomogenizations `F₀(X, 1)` and
-`F₁(X, 1)` of its forms. -/
+/-- The degree of a lift is the larger of the degrees of the dehomogenizations $`F_0(X, 1)` and
+$`F_1(X, 1)` of its forms. -/
 theorem max_natDegree_aeval_X_one_forms (F : HomogeneousLift K d) :
     max (aeval ![Polynomial.X, 1] (F.forms 0) : K[X]).natDegree
       (aeval ![Polynomial.X, 1] (F.forms 1) : K[X]).natDegree = d := by
@@ -209,7 +222,7 @@ theorem max_natDegree_aeval_X_one_forms (F : HomogeneousLift K d) :
   · exact le_max_of_le_left (Polynomial.le_natDegree_of_ne_zero hi)
   · exact le_max_of_le_right (Polynomial.le_natDegree_of_ne_zero hi)
 
-/-- In positive degree, the dehomogenization `F₁(X, 1)` of the second form of a lift is
+/-- In positive degree, the dehomogenization $`F_1(X, 1)` of the second form of a lift is
 nonzero. -/
 theorem aeval_X_one_forms_one_ne_zero (F : HomogeneousLift K d) (hd : d ≠ 0) :
     (aeval ![Polynomial.X, 1] (F.forms 1) : K[X]) ≠ 0 := by
@@ -237,7 +250,8 @@ noncomputable instance : MulAction Kˣ (HomogeneousLift K d) where
   one_smul F := by ext1; simp
   mul_smul c c' F := by ext1; simp [mul_smul]
 
-/-- Scaling a lift by `c` scales its values by `c`, so the map of `ℙ¹` is unchanged. -/
+/-- Scaling a lift by {lean}`c` scales its values by {lean}`c`, so the map of $`\mathbb{P}^1` is
+unchanged. -/
 @[simp]
 theorem smul_eval (c : Kˣ) (F : HomogeneousLift K d) (x : Fin 2 → K) :
     (c • F).eval x = (c : K) • F.eval x := by
@@ -247,7 +261,7 @@ theorem smul_eval (c : Kˣ) (F : HomogeneousLift K d) (x : Fin 2 → K) :
 /-! ### Constructions -/
 
 variable (K) in
-/-- The identity lift `(X₀, X₁)`, of degree one. -/
+/-- The identity lift $`(X_0, X_1)`, of degree one. -/
 protected noncomputable def id : HomogeneousLift K 1 where
   forms := X
   isHomogeneous_forms := isHomogeneous_X K
@@ -266,8 +280,9 @@ theorem eval_id (x : Fin 2 → K) : (HomogeneousLift.id K).eval x = x := by
   ext i
   simp
 
-/-- The linear lift `(γ₀₀ X₀ + γ₀₁ X₁, γ₁₀ X₀ + γ₁₁ X₁)` of an invertible matrix `γ`, of degree
-one, given by Mathlib's `Matrix.toMvPolynomial`; its resultant is `det γ`. -/
+/-- The linear lift $`(\gamma_{00} X_0 + \gamma_{01} X_1, \gamma_{10} X_0 + \gamma_{11} X_1)` of an
+invertible matrix {lean}`γ`, of degree one, given by Mathlib's {name}`Matrix.toMvPolynomial`; its
+resultant is $`\det \gamma`. -/
 noncomputable def ofGL (γ : GL (Fin 2) K) : HomogeneousLift K 1 where
   forms := (γ : Matrix (Fin 2) (Fin 2) K).toMvPolynomial
   isHomogeneous_forms := (γ : Matrix (Fin 2) (Fin 2) K).toMvPolynomial_isHomogeneous
@@ -282,13 +297,13 @@ theorem forms_ofGL (γ : GL (Fin 2) K) :
     (ofGL γ).forms = (γ : Matrix (Fin 2) (Fin 2) K).toMvPolynomial :=
   (rfl)
 
-/-- The resultant of the linear lift of `γ` is `det γ`. -/
+/-- The resultant of the linear lift of {lean}`γ` is $`\det \gamma`. -/
 theorem binaryResultant_forms_ofGL (γ : GL (Fin 2) K) :
     ((ofGL γ).forms 0).binaryResultant ((ofGL γ).forms 1) 1 1 =
       (γ : Matrix (Fin 2) (Fin 2) K).det :=
   Matrix.binaryResultant_toMvPolynomial _
 
-/-- The linear lift of `γ` acts on `K²` by matrix multiplication. -/
+/-- The linear lift of {lean}`γ` acts on $`K^2` by matrix multiplication. -/
 @[simp]
 theorem eval_ofGL (γ : GL (Fin 2) K) (x : Fin 2 → K) :
     (ofGL γ).eval x = (γ : Matrix (Fin 2) (Fin 2) K).mulVec x := by
@@ -300,9 +315,10 @@ theorem ofGL_one : ofGL (1 : GL (Fin 2) K) = HomogeneousLift.id K := by
   ext1
   simp
 
-/-- The lift `(p.homogenize n, X₁ ^ n)` of the polynomial map `z ↦ p(z)`, where `n` is the
-degree of `p` (Mathlib's `Polynomial.toTupleMvPolynomial`). Its resultant is
-`p.leadingCoeff ^ n`; for `p = 0` it is the lift `(0, 1)` of the constant map `0`. -/
+/-- The lift $`(\operatorname{homogenize}(p, n), X_1^n)` of the polynomial map $`z \mapsto p(z)`,
+where $`n` is the degree of {lean}`p` (Mathlib's {name}`Polynomial.toTupleMvPolynomial`). Its
+resultant is {lean}`p.leadingCoeff` raised to the power $`n`; for $`p = 0` it is the lift $`(0, 1)`
+of the constant map $`0`. -/
 noncomputable def ofPolynomial (p : K[X]) : HomogeneousLift K p.natDegree where
   forms := p.toTupleMvPolynomial
   isHomogeneous_forms := p.isHomogeneous_toTupleMvPolynomial
@@ -317,7 +333,7 @@ noncomputable def ofPolynomial (p : K[X]) : HomogeneousLift K p.natDegree where
 theorem forms_ofPolynomial (p : K[X]) : (ofPolynomial p).forms = p.toTupleMvPolynomial :=
   (rfl)
 
-/-- On the affine line the polynomial lift is `(x, 1) ↦ (p(x), 1)`. -/
+/-- On the affine line the polynomial lift is $`(x, 1) \mapsto (p(x), 1)`. -/
 @[simp]
 theorem eval_ofPolynomial (p : K[X]) (x : K) :
     (ofPolynomial p).eval ![x, 1] = ![p.eval x, 1] := by
@@ -326,8 +342,9 @@ theorem eval_ofPolynomial (p : K[X]) (x : K) :
   · simp [Polynomial.toTupleMvPolynomial_zero_eq, Polynomial.eval_homogenize le_rfl]
   · simp [Polynomial.toTupleMvPolynomial_one_eq]
 
-/-- At `∞ = [1 : 0]` the polynomial lift takes the value `(p.leadingCoeff, 0 ^ p.natDegree)`;
-so a polynomial map of positive degree fixes `∞`. -/
+/-- At $`\infty = [1 : 0]` the polynomial lift takes the value
+{lean}`(p.leadingCoeff, 0 ^ p.natDegree)`; so a polynomial map of positive degree fixes $`\infty`.
+-/
 @[simp]
 theorem eval_ofPolynomial_one_zero (p : K[X]) :
     (ofPolynomial p).eval ![1, 0] = ![p.leadingCoeff, 0 ^ p.natDegree] := by
@@ -337,8 +354,8 @@ theorem eval_ofPolynomial_one_zero (p : K[X]) :
     simp
   · simp [Polynomial.toTupleMvPolynomial_one_eq]
 
-/-- The constant lift `(c₀, c₁)` of degree zero at a nonzero vector `c`, which defines the
-constant map with value `[c₀ : c₁]`. -/
+/-- The constant lift $`(c_0, c_1)` of degree zero at a nonzero vector {lean}`c`, which defines the
+constant map with value $`[c_0 : c_1]`. -/
 noncomputable def ofConst (c : Fin 2 → K) (hc : c ≠ 0) : HomogeneousLift K 0 where
   forms i := C (c i)
   isHomogeneous_forms i := isHomogeneous_C _ _
@@ -364,8 +381,8 @@ theorem eq_ofConst (F : HomogeneousLift K 0) :
 
 /-! ### Base change -/
 
-/-- The base change of a homogeneous lift along a ring homomorphism of fields `σ : K →+* L`,
-obtained by applying `σ` to the coefficients of both forms. -/
+/-- The base change of a homogeneous lift along a ring homomorphism of fields {lean}`σ : K →+* L`,
+obtained by applying {lean}`σ` to the coefficients of both forms. -/
 noncomputable def map (σ : K →+* L) (F : HomogeneousLift K d) : HomogeneousLift L d where
   forms i := MvPolynomial.map σ (F.forms i)
   isHomogeneous_forms i := (F.isHomogeneous_forms i).map σ
@@ -380,7 +397,7 @@ theorem forms_map (σ : K →+* L) (F : HomogeneousLift K d) (i : Fin 2) :
     (F.map σ).forms i = MvPolynomial.map σ (F.forms i) :=
   (rfl)
 
-/-- Base change commutes with evaluation: `(σ F)(σ x) = σ (F(x))`. -/
+/-- Base change commutes with evaluation: $`(\sigma F)(\sigma x) = \sigma (F(x))`. -/
 @[simp]
 theorem eval_map (σ : K →+* L) (F : HomogeneousLift K d) (x : Fin 2 → K) :
     (F.map σ).eval (σ ∘ x) = σ ∘ F.eval x := by
@@ -425,8 +442,8 @@ theorem map_ofGL (σ : K →+* L) (γ : GL (Fin 2) K) :
   ext i : 2
   simp [Matrix.toMvPolynomial_map]
 
-/-- Base change of the scalars along `algebraMap K L` turns evaluation of the forms into
-`MvPolynomial.aeval`. -/
+/-- Base change of the scalars along {lean}`algebraMap K L` turns evaluation of the forms into
+{name}`MvPolynomial.aeval`. -/
 theorem eval_map_algebraMap [Algebra K L] (F : HomogeneousLift K d) (x : Fin 2 → L) (i : Fin 2) :
     (F.map (algebraMap K L)).eval x i = aeval x (F.forms i) := by
   rw [eval_apply, forms_map, MvPolynomial.eval_map, aeval_def]
@@ -435,27 +452,28 @@ theorem eval_map_algebraMap [Algebra K L] (F : HomogeneousLift K d) (x : Fin 2 �
 
 variable {e f : ℕ}
 
-/-- If `G` has degree `e` and `F` has degree `d`, the forms `Fᵢ(G₀, G₁)` are homogeneous of
-degree `d * e`. -/
+/-- If {lean}`G` has degree {lean}`e` and {lean}`F` has degree {lean}`d`, the forms $`F_i(G_0, G_1)`
+are homogeneous of degree $`d \cdot e`. -/
 private theorem isHomogeneous_aeval_forms (F : HomogeneousLift K d) (G : HomogeneousLift K e)
     (i : Fin 2) : (aeval G.forms (F.forms i)).IsHomogeneous (d * e) :=
   mul_comm e d ▸ (F.isHomogeneous_forms i).aeval G.forms G.isHomogeneous_forms
 
-/-- Substituting the forms of `G` into a polynomial `P` and evaluating at `x ∈ L²` is evaluating
-`P` at the value `G(x)` of the base change of `G` to `L`. -/
+/-- Substituting the forms of {lean}`G` into a polynomial {lean}`P` and evaluating at $`x \in L^2`
+is evaluating {lean}`P` at the value $`G(x)` of the base change of {lean}`G` to {lean}`L`. -/
 theorem aeval_aeval_forms [Algebra K L] (G : HomogeneousLift K e) (P : MvPolynomial (Fin 2) K)
     (x : Fin 2 → L) : aeval x (aeval G.forms P) = aeval ((G.map (algebraMap K L)).eval x) P := by
   rw [comp_aeval_apply]
   exact congrArg (aeval · P) (funext fun j ↦ (eval_map_algebraMap G x j).symm)
 
-/-- Substituting the forms of `G` into a polynomial `P` and evaluating at `x ∈ K²` is evaluating
-`P` at `G(x)`. -/
+/-- Substituting the forms of {lean}`G` into a polynomial {lean}`P` and evaluating at $`x \in K^2`
+is evaluating {lean}`P` at $`G(x)`. -/
 theorem eval_aeval_forms (G : HomogeneousLift K e) (P : MvPolynomial (Fin 2) K) (x : Fin 2 → K) :
     MvPolynomial.eval x (aeval G.forms P) = MvPolynomial.eval (G.eval x) P := by
   simpa using aeval_aeval_forms G P x
 
-/-- The composite `F ∘ G = (F₀(G₀, G₁), F₁(G₀, G₁))` of homogeneous lifts of degrees `d` and `e`:
-a homogeneous lift of degree `d * e` of the composite self-map of `ℙ¹`. -/
+/-- The composite $`F \circ G = (F_0(G_0, G_1), F_1(G_0, G_1))` of homogeneous lifts of degrees
+{lean}`d` and {lean}`e`: a homogeneous lift of degree $`d \cdot e` of the composite self-map of
+$`\mathbb{P}^1`. -/
 noncomputable def comp (F : HomogeneousLift K d) (G : HomogeneousLift K e) :
     HomogeneousLift K (d * e) where
   forms i := aeval G.forms (F.forms i)
@@ -484,15 +502,15 @@ theorem forms_comp (F : HomogeneousLift K d) (G : HomogeneousLift K e) (i : Fin 
     (F.comp G).forms i = aeval G.forms (F.forms i) :=
   (rfl)
 
-/-- The composite of lifts evaluates as the composite map: `(F ∘ G)(x) = F(G(x))`. -/
+/-- The composite of lifts evaluates as the composite map: $`(F \circ G)(x) = F(G(x))`. -/
 @[simp]
 theorem eval_comp (F : HomogeneousLift K d) (G : HomogeneousLift K e) (x : Fin 2 → K) :
     (F.comp G).eval x = F.eval (G.eval x) := by
   ext i
   exact eval_aeval_forms G (F.forms i) x
 
-/-- Composition of lifts is associative. The two composites have the degrees `d * e * f` and
-`d * (e * f)`, so the statement compares their forms. -/
+/-- Composition of lifts is associative. The two composites have the degrees $`d \cdot e \cdot f`
+and $`d \cdot (e \cdot f)`, so the statement compares their forms. -/
 theorem forms_comp_assoc (F : HomogeneousLift K d) (G : HomogeneousLift K e)
     (H : HomogeneousLift K f) : ((F.comp G).comp H).forms = (F.comp (G.comp H)).forms := by
   ext1 i
@@ -513,15 +531,15 @@ theorem forms_comp_id (F : HomogeneousLift K d) :
   ext1 i
   simp [aeval_X_left_apply]
 
-/-- Scaling the outer lift by `c` scales the composite by `c`. -/
+/-- Scaling the outer lift by {lean}`c` scales the composite by {lean}`c`. -/
 @[simp]
 theorem smul_comp (c : Kˣ) (F : HomogeneousLift K d) (G : HomogeneousLift K e) :
     (c • F).comp G = c • F.comp G := by
   ext i : 2
   simp [smul_eq_C_mul]
 
-/-- Scaling the inner lift by `c` scales the composite by `cᵈ`, where `d` is the degree of the
-outer lift. -/
+/-- Scaling the inner lift by {lean}`c` scales the composite by $`c^d`, where {lean}`d` is the
+degree of the outer lift. -/
 @[simp]
 theorem comp_smul (c : Kˣ) (F : HomogeneousLift K d) (G : HomogeneousLift K e) :
     F.comp (c • G) = c ^ d • F.comp G := by

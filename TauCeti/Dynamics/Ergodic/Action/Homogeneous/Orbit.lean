@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Dynamics.Ergodic.Action.Homogeneous.Measure
 public import Mathlib.MeasureTheory.Integral.IntervalAverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equidistribution on a homogeneous orbit
 
-`TauCeti.Equidistributes` combines density in a closed orbit with convergence of
+{forward}`TauCeti.Equidistributes` combines density in a closed orbit with convergence of
 time averages to an invariant probability there. For a one-parameter group this
-implies `TauCeti.HasHomogeneousOrbitClosure` for its image subgroup.
+implies {forward}`TauCeti.HasHomogeneousOrbitClosure` for its image subgroup.
 
 ## References
 
-* Dave Witte Morris, *Introduction to Arithmetic Groups* (2015, version 6),
+* Dave Witte Morris, _Introduction to Arithmetic Groups_ (2015, version 6),
   Definition 20.3.2 and Theorem 20.3.3, pp. 412–413, on Ratner's
   equidistribution theorem.
 -/

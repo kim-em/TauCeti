@@ -8,23 +8,28 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import Mathlib.Dynamics.BirkhoffSum.Basic
 public import TauCeti.Dynamics.Cocycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds for cocycles in a seminormed ring
 
-For a cocycle `A_n(x) = A(T^{n-1} x) ⋯ A(x)` with values in a seminormed ring, submultiplicativity
-of the norm bounds `log⁺ ‖A_n(x)‖` by the Birkhoff sum of `log⁺ ‖A‖`, and, when the factors along
-the orbit are units, `log⁺ ‖A_n(x)⁻¹‖` by the Birkhoff sum of `log⁺ ‖A⁻¹‖`.
+For a cocycle $`A_n(x) = A(T^{n-1} x) \cdots A(x)` with values in a seminormed ring,
+submultiplicativity of the norm bounds $`\log^+ \|A_n(x)\|` by the Birkhoff sum of $`\log^+ \|A\|`,
+and, when the factors along the orbit are units, $`\log^+ \|A_n(x)^{-1}\|` by the Birkhoff sum of
+$`\log^+ \|A^{-1}\|`.
 
 ## Main results
 
-* `TauCeti.posLog_norm_cocycle_le_birkhoffSum`,
-  `TauCeti.posLog_norm_inverse_cocycle_le_birkhoffSum`: `log⁺ ‖A_n‖` and `log⁺ ‖A_n⁻¹‖` are at
-  most the Birkhoff sums of `log⁺ ‖A‖` and `log⁺ ‖A⁻¹‖`, for `n > 0`.
+* {forward}`TauCeti.posLog_norm_cocycle_le_birkhoffSum`,
+  {forward}`TauCeti.posLog_norm_inverse_cocycle_le_birkhoffSum`: $`\log^+ \|A_n\|` and
+  $`\log^+ \|A_n^{-1}\|` are at most the Birkhoff sums of $`\log^+ \|A\|` and $`\log^+ \|A^{-1}\|`,
+  for $`n > 0`.
 
 ## References
 
-* L. Barreira, *Lyapunov Exponents*, Birkhäuser, 2017, (10.6)–(10.9), pp. 207–208.
+* L. Barreira, _Lyapunov Exponents_, Birkhäuser, 2017, (10.6)–(10.9), pp. 207–208.
 -/
 
 public section
@@ -39,8 +44,8 @@ section NormedRing
 
 variable {R : Type*} [SeminormedRing R] {A : Ω → R}
 
-/-- For a cocycle in a seminormed ring, `log⁺ ‖A_n(x)‖` is at most the `n`-th Birkhoff sum of
-`log⁺ ‖A‖`, for `n > 0`. -/
+/-- For a cocycle in a seminormed ring, $`\log^+ \|A_n(x)\|` is at most the {lean}`n`-th Birkhoff
+sum of $`\log^+ \|A\|`, for $`n > 0`. -/
 theorem posLog_norm_cocycle_le_birkhoffSum (A : Ω → R) (T : Ω → Ω) {n : ℕ} (hn : 0 < n) (x : Ω) :
     Real.posLog ‖cocycle A T n x‖ ≤ birkhoffSum T (fun y ↦ Real.posLog ‖A y‖) n x := by
   induction n, hn using Nat.le_induction with
@@ -53,8 +58,9 @@ theorem posLog_norm_cocycle_le_birkhoffSum (A : Ω → R) (T : Ω → Ω) {n : �
             (norm_mul_le _ _)
       _ ≤ _ := Real.posLog_mul.trans (add_le_add_right ih _)
 
-/-- For a cocycle in a seminormed ring with invertible factors along the orbit of `x`,
-`log⁺ ‖A_n(x)⁻¹‖` is at most the `n`-th Birkhoff sum of `log⁺ ‖A⁻¹‖`, for `n > 0`. -/
+/-- For a cocycle in a seminormed ring with invertible factors along the orbit of {lean}`x`,
+$`\log^+ \|A_n(x)^{-1}\|` is at most the {lean}`n`-th Birkhoff sum of $`\log^+ \|A^{-1}\|`, for
+$`n > 0`. -/
 theorem posLog_norm_inverse_cocycle_le_birkhoffSum {n : ℕ} (hn : 0 < n) {x : Ω}
     (hx : ∀ j < n, IsUnit (A (T^[j] x))) :
     Real.posLog ‖(cocycle A T n x)⁻¹ʳ‖ ≤ birkhoffSum T (fun y ↦ Real.posLog ‖(A y)⁻¹ʳ‖) n x := by

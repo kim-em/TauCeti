@@ -18,67 +18,72 @@ import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import TauCeti.Analysis.Normed.Operator.NondegenerateIterate
 import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making the covers of a periodic orbit nondegenerate by a local perturbation
 
-Let `φ : E → E` be a map of a finite-dimensional real normed space and `p` a periodic point of
-period `k`, with linearized return map `L`, the derivative of `φ^[k]` at `p`. The `m`-fold cover
-of the orbit is nondegenerate when `L ^ m` does not have `1` as an eigenvalue. Kupka–Smale type
-genericity statements make all covers of bounded multiplicity nondegenerate by an arbitrarily
-small perturbation localized near one point of the orbit. This includes the resonant case, where
-the orbit is nondegenerate but some cover is not, as for `L = -1` and its double cover, so the
-perturbation must treat all the required iterates at once.
+Let $`\varphi : E \to E` be a map of a finite-dimensional real normed space and $`p` a periodic
+point of period $`k`, with linearized return map $`L`, the derivative of $`\varphi^k` at $`p`. The
+$`m`-fold cover of the orbit is nondegenerate when $`L^m` does not have $`1` as an eigenvalue.
+Kupka–Smale type genericity statements make all covers of bounded multiplicity nondegenerate by an
+arbitrarily small perturbation localized near one point of the orbit. This includes the resonant
+case, where the orbit is nondegenerate but some cover is not, as for $`L = -1` and its double cover,
+so the perturbation must treat all the required iterates at once.
 
-The perturbation used here is linear near `p`: for a cutoff function `χ` equal to `1` near `p`
-and an operator `B`, the **local linear perturbation**
-(`TauCeti.localLinearPerturbation`) is
+The perturbation used here is linear near $`p`: for a cutoff function $`\chi` equal to $`1` near
+$`p` and an operator $`B`, the *local linear perturbation*
+({forward}`TauCeti.localLinearPerturbation`) is
 
-`ψ_B(x) = x + χ(x) • B (x - p)`.
+$`\psi_B(x) = x + \chi(x) \cdot B (x - p)`.
 
-It fixes `p`, is the identity outside the support of `χ`, and has derivative `1 + B` at `p`. Its
-displacement `ψ_B(x) - x = χ(x) • B (x - p)` is linear in `B`
-(`TauCeti.localLinearPerturbation_sub_self`), with the pointwise bound
-`‖ψ_B(x) - x‖ ≤ ‖χ x‖ * (‖B‖ * ‖x - p‖)` (`TauCeti.norm_localLinearPerturbation_sub_self_le`).
-If the support of `χ` avoids the other points of the orbit, then `p` is still a periodic point of
-period `k` of `φ ∘ ψ_B`, and its linearized return map is `L * (1 + B)`
-(`HasFDerivAt.iterate_comp_of_eventuallyEq_id`). For a generic `B` no
-power `(L * (1 + B)) ^ m` with `m` in a prescribed set of positive integers has the
-eigenvalue `1` (`ContinuousLinearMap.dense_setOf_forall_det_one_sub_pow_mul_ne_zero`), so such
-`B` can be found of arbitrarily small norm. The prescribed set can be finite, as for the closed
-orbits of bounded period, or consist of all positive integers.
+It fixes $`p`, is the identity outside the support of $`\chi`, and has derivative $`1 + B` at $`p`.
+Its displacement $`\psi_B(x) - x = \chi(x) \cdot B (x - p)` is linear in $`B`
+({forward}`TauCeti.localLinearPerturbation_sub_self`), with the pointwise bound
+$`\|\psi_B(x) - x\| \le \|\chi(x)\| \cdot (\|B\| \cdot \|x - p\|)`
+({forward}`TauCeti.norm_localLinearPerturbation_sub_self_le`). If the support of $`\chi` avoids the
+other points of the orbit, then $`p` is still a periodic point of period $`k` of
+$`\varphi \circ \psi_B`, and its linearized return map is $`L \cdot (1 + B)`
+({name}`HasFDerivAt.iterate_comp_of_eventuallyEq_id`). For a generic $`B` no power
+$`(L \cdot (1 + B))^m` with $`m` in a prescribed set of positive integers has the eigenvalue $`1`
+({name}`ContinuousLinearMap.dense_setOf_forall_det_one_sub_pow_mul_ne_zero`), so such $`B` can be
+found of arbitrarily small norm. The prescribed set can be finite, as for the closed orbits of
+bounded period, or consist of all positive integers.
 
 For the closed orbits of a vector field this is the statement about return maps: the first-return
-map of a transverse section is a map `φ` of this kind, and the covers of the closed orbit are the
-iterates of its fixed point.
+map of a transverse section is a map $`\varphi` of this kind, and the covers of the closed orbit are
+the iterates of its fixed point.
 
 ## Main definitions
 
-* `TauCeti.localLinearPerturbation χ p B`: the map `x ↦ x + χ x • B (x - p)`.
+* {forward_lean}`TauCeti.localLinearPerturbation χ p B`: the map
+  $`x \mapsto x + \chi x \cdot B (x - p)`.
 
 ## Main results
 
-* `TauCeti.hasFDerivAt_localLinearPerturbation`: its derivative at `p` is `1 + B` when `χ = 1`
-  near `p`.
-* `TauCeti.contDiff_localLinearPerturbation`: it is as smooth as its cutoff.
-* `TauCeti.localLinearPerturbation_eventuallyEq_id`: it is the identity near every point outside
-  the support of `χ`.
-* `TauCeti.exists_norm_lt_isPeriodicPt_comp_localLinearPerturbation`: for a cutoff whose support
-  avoids the other orbit points, an arbitrarily small `B` keeps `p` periodic of period `k`, with
-  linearized return map `L * (1 + B)` whose powers `(L * (1 + B)) ^ m`, `m ∈ s`, do not have the
-  eigenvalue `1`.
-* `TauCeti.exists_cutoff_forall_exists_norm_lt_isPeriodicPt_comp_localLinearPerturbation`: for
-  the minimal period, a smooth compactly supported cutoff inside any prescribed neighbourhood of
-  `p` exists, so that the orbit can be made nondegenerate in the covers `m ∈ s` by local
-  linear perturbations `ψ_B` with `‖B‖` arbitrarily small.
+* {forward}`TauCeti.hasFDerivAt_localLinearPerturbation`: its derivative at $`p` is $`1 + B` when
+  $`\chi = 1` near $`p`.
+* {forward}`TauCeti.contDiff_localLinearPerturbation`: it is as smooth as its cutoff.
+* {forward}`TauCeti.localLinearPerturbation_eventuallyEq_id`: it is the identity near every point
+  outside the support of $`\chi`.
+* {forward}`TauCeti.exists_norm_lt_isPeriodicPt_comp_localLinearPerturbation`: for a cutoff whose
+  support avoids the other orbit points, an arbitrarily small $`B` keeps $`p` periodic of period
+  $`k`, with linearized return map $`L \cdot (1 + B)` whose powers $`(L \cdot (1 + B))^m`,
+  $`m \in s`, do not have the eigenvalue $`1`.
+* {forward}`TauCeti.exists_cutoff_forall_exists_norm_lt_isPeriodicPt_comp_localLinearPerturbation`:
+  for the minimal period, a smooth compactly supported cutoff inside any prescribed neighbourhood of
+  $`p` exists, so that the orbit can be made nondegenerate in the covers $`m \in s` by local linear
+  perturbations $`\psi_B` with $`\|B\|` arbitrarily small.
 
 ## References
 
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 3, §3
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 3, §3
   (the Kupka–Smale theorem, where the periodic orbits of bounded period are made hyperbolic by
   perturbations localized near one point of each orbit).
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations
-  **3** (1967), 214–227, §2.
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations
+  *3* (1967), 214–227, §2.
 -/
 
 public section
@@ -93,9 +98,10 @@ section General
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {χ : E → 𝕜} {p x : E} {B : E →L[𝕜] E}
 
-/-- The **local linear perturbation** `x ↦ x + χ x • B (x - p)` of the identity at `p`, with
-cutoff `χ` and linear part `B`. When `χ = 1` near `p` it agrees near `p` with the affine map
-`x ↦ x + B (x - p)`, and it is the identity wherever `χ` vanishes. -/
+/-- The *local linear perturbation* $`x \mapsto x + \chi x \cdot B (x - p)` of the identity at
+{lean}`p`, with cutoff {lean}`χ` and linear part {lean}`B`. When $`\chi = 1` near {lean}`p` it
+agrees near {lean}`p` with the affine map $`x \mapsto x + B (x - p)`, and it is the identity
+wherever {lean}`χ` vanishes. -/
 noncomputable def localLinearPerturbation (χ : E → 𝕜) (p : E) (B : E →L[𝕜] E) (x : E) : E :=
   x + χ x • B (x - p)
 
@@ -103,7 +109,7 @@ theorem localLinearPerturbation_apply (χ : E → 𝕜) (p : E) (B : E →L[𝕜
     localLinearPerturbation χ p B x = x + χ x • B (x - p) :=
   (rfl)
 
-/-- The displacement of a local linear perturbation, which is linear in `B`. -/
+/-- The displacement of a local linear perturbation, which is linear in {lean}`B`. -/
 theorem localLinearPerturbation_sub_self (χ : E → 𝕜) (p : E) (B : E →L[𝕜] E) (x : E) :
     localLinearPerturbation χ p B x - x = χ x • B (x - p) := by
   rw [localLinearPerturbation_apply, add_sub_cancel_left]
@@ -114,7 +120,7 @@ theorem localLinearPerturbation_self (χ : E → 𝕜) (p : E) (B : E →L[𝕜]
     localLinearPerturbation χ p B p = p := by
   simp [localLinearPerturbation_apply]
 
-/-- The local linear perturbation with linear part `0` is the identity. -/
+/-- The local linear perturbation with linear part $`0` is the identity. -/
 @[simp]
 theorem localLinearPerturbation_zero (χ : E → 𝕜) (p : E) :
     localLinearPerturbation χ p (0 : E →L[𝕜] E) = id := by
@@ -140,8 +146,8 @@ theorem contDiff_localLinearPerturbation {n : WithTop ℕ∞} (hχ : ContDiff �
   unfold TauCeti.localLinearPerturbation
   fun_prop
 
-/-- **The derivative of a local linear perturbation at its base point.** If the cutoff is `1`
-near `p`, the derivative at `p` is `1 + B`. -/
+/-- *The derivative of a local linear perturbation at its base point.* If the cutoff is $`1`
+near {lean}`p`, the derivative at {lean}`p` is $`1 + B`. -/
 theorem hasFDerivAt_localLinearPerturbation (hχ : χ =ᶠ[𝓝 p] 1) :
     HasFDerivAt (localLinearPerturbation χ p B) (1 + B) p := by
   have h : HasFDerivAt (fun x : E ↦ x + B (x - p)) (1 + B) p := by
@@ -156,13 +162,14 @@ end General
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {φ : E → E} {p : E} {k : ℕ} {L : E →L[ℝ] E} {s : Set ℕ}
 
-/-- **Making the covers of a periodic orbit nondegenerate by a small local perturbation.** Let `p`
-be a periodic point of period `k > 0` of `φ`, with linearized return map `L`, and let `χ` be a
-cutoff equal to `1` near `p` whose support avoids the other orbit points `φ^[j] p`, `0 < j < k`.
-For a set `s` of positive integers and every `δ > 0` there is an operator `B` with
-`‖B‖ < δ` such that `p` is a periodic point of period `k` of `φ ∘ ψ_B`, where `ψ_B` is the local
-linear perturbation `x ↦ x + χ x • B (x - p)`, its linearized return map is `L * (1 + B)`, and no
-power `(L * (1 + B)) ^ m` with `m ∈ s` has the eigenvalue `1`. -/
+/-- *Making the covers of a periodic orbit nondegenerate by a small local perturbation.* Let
+{lean}`p` be a periodic point of period $`k > 0` of {lean}`φ`, with linearized return map {lean}`L`,
+and let {lean}`χ` be a cutoff equal to $`1` near {lean}`p` whose support avoids the other orbit
+points $`\varphi^j p`, $`0 < j < k`. For a set {lean}`s` of positive integers and every
+$`\delta > 0` there is an operator $`B` with $`\|B\| < \delta` such that {lean}`p` is a periodic
+point of period {lean}`k` of $`\varphi \circ \psi_B`, where $`\psi_B` is the local linear
+perturbation $`x \mapsto x + \chi x \cdot B (x - p)`, its linearized return map is
+$`L \cdot (1 + B)`, and no power $`(L \cdot (1 + B))^m` with $`m \in s` has the eigenvalue $`1`. -/
 theorem exists_norm_lt_isPeriodicPt_comp_localLinearPerturbation {χ : E → ℝ} (hk : 0 < k)
     (hp : IsPeriodicPt φ k p) (hL : HasFDerivAt φ^[k] L p)
     (hφ : ∀ j < k, ContinuousAt φ (φ^[j] p)) (hχ : χ =ᶠ[𝓝 p] 1)
@@ -184,14 +191,15 @@ theorem exists_norm_lt_isPeriodicPt_comp_localLinearPerturbation {χ : E → ℝ
     exact hp
   · exact hL.iterate_comp_of_eventuallyEq_id hψ hk (localLinearPerturbation_self χ p B) hφ hid
 
-/-- **Making a periodic orbit nondegenerate in prescribed covers by arbitrarily small local
-perturbations.** Let `p` be a periodic point of `φ` of minimal period `k`, with linearized return
-map `L`, and let `U` be a neighbourhood of `p`. There is a smooth compactly supported cutoff `χ`,
-supported in `U`, such that for every `δ > 0` some local linear perturbation
-`ψ_B(x) = x + χ x • B (x - p)` with `‖B‖ < δ` keeps `p` periodic of period `k` for `φ ∘ ψ_B`, with
-linearized return map `L * (1 + B)`, none of whose powers `(L * (1 + B)) ^ m`, `m ∈ s`, has the
-eigenvalue `1`. The cutoff does not depend on `δ`, and the displacement `χ(x) • B (x - p)` of
-`ψ_B` is linear in `B`. -/
+/-- *Making a periodic orbit nondegenerate in prescribed covers by arbitrarily small local
+perturbations.* Let {lean}`p` be a periodic point of {lean}`φ` of minimal period $`k`, with
+linearized return map {lean}`L`, and let {lean}`U` be a neighbourhood of {lean}`p`. There is a
+smooth compactly supported cutoff $`\chi`, supported in {lean}`U`, such that for every $`\delta > 0`
+some local linear perturbation $`\psi_B(x) = x + \chi x \cdot B (x - p)` with $`\|B\| < \delta`
+keeps {lean}`p` periodic of period $`k` for $`\varphi \circ \psi_B`, with linearized return map
+$`L \cdot (1 + B)`, none of whose powers $`(L \cdot (1 + B))^m`, $`m \in s`, has the eigenvalue
+$`1`. The cutoff does not depend on $`\delta`, and the displacement $`\chi(x) \cdot B (x - p)` of
+$`\psi_B` is linear in $`B`. -/
 theorem exists_cutoff_forall_exists_norm_lt_isPeriodicPt_comp_localLinearPerturbation
     [FiniteDimensional ℝ E] (hp : p ∈ periodicPts φ) (hL : HasFDerivAt φ^[minimalPeriod φ p] L p)
     (hφ : ∀ j < minimalPeriod φ p, ContinuousAt φ (φ^[j] p)) {U : Set E} (hU : U ∈ 𝓝 p)
