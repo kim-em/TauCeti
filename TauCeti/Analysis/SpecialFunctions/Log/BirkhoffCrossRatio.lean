@@ -9,41 +9,50 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar estimates behind Birkhoff's contraction theorem
 
 This file collects the scalar inequalities behind Birkhoff's contraction theorem for Hilbert's
-projective metric (`Matrix.hilbertProjectiveDist_mulVec_le` in
-`TauCeti/Data/Matrix/BirkhoffContraction.lean`). They contain no matrices.
+projective metric
+({name (scope := "TauCeti.Data.Matrix.BirkhoffContraction")}`Matrix.hilbertProjectiveDist_mulVec_le`
+in {module -checked}`TauCeti.Data.Matrix.BirkhoffContraction`). They contain no matrices.
 
-For `l ≥ 1`, the function `σ ↦ log ((1 + l * exp σ) / (l + exp σ))` vanishes at `σ = 0` and has
-derivative `l * exp σ / (1 + l * exp σ) - exp σ / (l + exp σ)`, which is at most
-`(l - 1) / (l + 1)` (with equality at `σ = 0`). It is therefore bounded by `(l - 1) / (l + 1) * σ`
-for `σ ≥ 0`. Writing `l = exp (Δ / 2)`, the slope is `tanh (Δ / 4)`.
+For $`l \ge 1`, the function $`\sigma \mapsto \log ((1 + l \cdot \exp \sigma) / (l + \exp \sigma))`
+vanishes at $`\sigma = 0` and has derivative
+$`l \cdot \exp \sigma / (1 + l \cdot \exp \sigma) - \exp \sigma / (l + \exp \sigma)`, which is at
+most $`(l - 1) / (l + 1)` (with equality at $`\sigma = 0`). It is therefore bounded by
+$`(l - 1) / (l + 1) \cdot \sigma` for $`\sigma \ge 0`. Writing $`l = \exp (\Delta / 2)`, the slope
+is $`\operatorname{tanh}(\Delta / 4)`.
 
-Combined with a polynomial inequality, this gives the following for `R ≥ 1`, `l ≥ 1`,
-nonnegative `α, β, β'` and arbitrary `α'`. The logarithmic cross ratio of the pairs
-`(R * α + β, α + β)` and `(R * α' + β', α' + β')` is at most `(l - 1) / (l + 1) * log R`
-whenever `α * β' ≤ l ^ 2 * (β * α')`, that is, for positive `β, α'`, whenever the pairs `(α, β)`
-and `(α', β')` themselves have cross ratio `α * β' / (β * α')` at most `l ^ 2`. This is Birkhoff's
+Combined with a polynomial inequality, this gives the following for $`R \ge 1`, $`l \ge 1`,
+nonnegative $`\alpha, \beta, \beta'` and arbitrary $`\alpha'`. The logarithmic cross ratio of the
+pairs $`(R \cdot \alpha + \beta, \alpha + \beta)` and
+$`(R \cdot \alpha' + \beta', \alpha' + \beta')` is at most $`(l - 1) / (l + 1) \cdot \log R`
+whenever $`\alpha \cdot \beta' \le l^2 \cdot (\beta \cdot \alpha')`, that is, for positive
+$`\beta, \alpha'`, whenever the pairs $`(\alpha, \beta)` and $`(\alpha', \beta')` themselves have
+cross ratio $`\alpha \cdot \beta' / (\beta \cdot \alpha')` at most $`l^2`. This is Birkhoff's
 theorem in two dimensions.
 
 ## Main results
 
-* `TauCeti.log_one_add_mul_exp_div_add_exp_le`:
-  `log ((1 + l * exp σ) / (l + exp σ)) ≤ (l - 1) / (l + 1) * σ` for `1 ≤ l` and `0 ≤ σ`.
-* `TauCeti.birkhoff_cross_ratio_le`: the cross-ratio bound by
-  `((1 + l * s) / (l + s)) ^ 2` for `1 ≤ s` and `1 ≤ l`.
-* `TauCeti.log_birkhoff_cross_ratio_le`: the two-dimensional form of Birkhoff's theorem, for
-  `1 ≤ R` and `1 ≤ l`.
-* `TauCeti.log_sub_sub_le_of_bounds`: a one-sided estimate for the signed difference of two
+* {forward}`TauCeti.log_one_add_mul_exp_div_add_exp_le`:
+  $`\log ((1 + l \cdot \exp \sigma) / (l + \exp \sigma)) \le (l - 1) / (l + 1) \cdot \sigma` for
+  $`1 \le l` and $`0 \le \sigma`.
+* {forward}`TauCeti.birkhoff_cross_ratio_le`: the cross-ratio bound by
+  $`((1 + l \cdot s) / (l + s))^2` for $`1 \le s` and $`1 \le l`.
+* {forward}`TauCeti.log_birkhoff_cross_ratio_le`: the two-dimensional form of Birkhoff's theorem,
+  for $`1 \le R` and $`1 \le l`.
+* {forward}`TauCeti.log_sub_sub_le_of_bounds`: a one-sided estimate for the signed difference of two
   logarithmic ratios, used for the half-step contraction of the Schrödinger system.
 
 ## References
 
-* G. Birkhoff, *Extensions of Jentzsch's theorem*, Trans. Amer. Math. Soc. 85 (1957), 219--227.
-* E. Seneta, *Non-negative Matrices and Markov Chains*, Springer (2006), Chapter 3.
+* G. Birkhoff, _Extensions of Jentzsch's theorem_, Trans. Amer. Math. Soc. 85 (1957), 219--227.
+* E. Seneta, _Non-negative Matrices and Markov Chains_, Springer (2006), Chapter 3.
 -/
 
 public section
@@ -52,7 +61,8 @@ open Real
 
 namespace TauCeti
 
-/-- For `1 ≤ l` and `0 ≤ σ`, `log ((1 + l * exp σ) / (l + exp σ)) ≤ (l - 1) / (l + 1) * σ`. -/
+/-- For $`1 \le l` and $`0 \le \sigma`,
+{lean}`log ((1 + l * exp σ) / (l + exp σ)) ≤ (l - 1) / (l + 1) * σ`. -/
 theorem log_one_add_mul_exp_div_add_exp_le {l σ : ℝ} (hl : 1 ≤ l) (hσ : 0 ≤ σ) :
     log ((1 + l * exp σ) / (l + exp σ)) ≤ (l - 1) / (l + 1) * σ := by
   -- both sides vanish at `σ = 0`, and the derivative of the left side is at most
@@ -76,9 +86,11 @@ theorem log_one_add_mul_exp_div_add_exp_le {l σ : ℝ} (hl : 1 ≤ l) (hσ : 0 
   rw [log_div (hpos₁ σ).ne' (hpos₂ σ).ne']
   linarith
 
-/-- If `α' < 0`, then the inequality `α * β' ≤ l ^ 2 * (β * α')` with `α, β, β' ≥ 0` and `1 ≤ l`
-forces `β = 0` and `α * β' = 0`, so for every `c ≠ 0` the cross ratio of `(c * α + β, α + β)` and
-`(c * α' + β', α' + β')` is `0` or `1`. -/
+/-- If $`\alpha' < 0`, then the inequality
+$`\alpha \cdot \beta' \le l^2 \cdot (\beta \cdot \alpha')` with $`\alpha, \beta, \beta' \ge 0` and
+$`1 \le l` forces $`\beta = 0` and $`\alpha \cdot \beta' = 0`, so for every $`c \ne 0` the cross
+ratio of $`(c \cdot \alpha + \beta, \alpha + \beta)` and
+$`(c \cdot \alpha' + \beta', \alpha' + \beta')` is $`0` or $`1`. -/
 private theorem cross_ratio_eq_zero_or_one_of_birkhoff_of_neg {α β α' β' c l : ℝ} (hc : c ≠ 0)
     (hα : 0 ≤ α) (hβ : 0 ≤ β) (hβ' : 0 ≤ β') (hα' : α' < 0) (hl : 1 ≤ l)
     (h : α * β' ≤ l ^ 2 * (β * α')) :
@@ -102,10 +114,11 @@ private theorem cross_ratio_eq_zero_or_one_of_birkhoff_of_neg {α β α' β' c l
   field_simp
   ring
 
-/-- The two-dimensional cross-ratio inequality behind Birkhoff's theorem. Let `1 ≤ s` and
-`1 ≤ l`, let `α, β, β'` be nonnegative, and let `α'` be arbitrary with
-`α * β' ≤ l ^ 2 * (β * α')`. Then the cross ratio of `(s ^ 2 * α + β, α + β)` and
-`(s ^ 2 * α' + β', α' + β')` is at most `((1 + l * s) / (l + s)) ^ 2`. -/
+/-- The two-dimensional cross-ratio inequality behind Birkhoff's theorem. Let $`1 \le s` and
+$`1 \le l`, let $`\alpha, \beta, \beta'` be nonnegative, and let {lean}`α'` be arbitrary with
+$`\alpha \cdot \beta' \le l^2 \cdot (\beta \cdot \alpha')`. Then the cross ratio of
+$`(s^2 \cdot \alpha + \beta, \alpha + \beta)` and $`(s^2 \cdot \alpha' + \beta', \alpha' + \beta')`
+is at most $`((1 + l \cdot s) / (l + s))^2`. -/
 theorem birkhoff_cross_ratio_le {α β α' β' s l : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (hβ' : 0 ≤ β') (hs : 1 ≤ s) (hl : 1 ≤ l) (h : α * β' ≤ l ^ 2 * (β * α')) :
     (s ^ 2 * α + β) * (α' + β') / ((α + β) * (s ^ 2 * α' + β')) ≤
@@ -142,9 +155,11 @@ theorem birkhoff_cross_ratio_le {α β α' β' s l : ℝ} (hα : 0 ≤ α) (hβ 
   linear_combination mul_le_mul_of_nonneg_right h₁ (by positivity : 0 ≤ (α' + β') * (l + s) ^ 2) +
     mul_le_mul_of_nonneg_left h₂ (by positivity : 0 ≤ α + β)
 
-/-- The two-dimensional form of Birkhoff's theorem: for `R ≥ 1`, `l ≥ 1`, nonnegative `α, β, β'`
-and arbitrary `α'` with `α * β' ≤ l ^ 2 * (β * α')`, the logarithmic cross ratio of
-`(R * α + β, α + β)` and `(R * α' + β', α' + β')` is at most `(l - 1) / (l + 1) * log R`. -/
+/-- The two-dimensional form of Birkhoff's theorem: for $`R \ge 1`, $`l \ge 1`, nonnegative
+$`\alpha, \beta, \beta'` and arbitrary {lean}`α'` with
+$`\alpha \cdot \beta' \le l^2 \cdot (\beta \cdot \alpha')`, the logarithmic cross ratio of
+$`(R \cdot \alpha + \beta, \alpha + \beta)` and $`(R \cdot \alpha' + \beta', \alpha' + \beta')` is
+at most {lean}`(l - 1) / (l + 1) * log R`. -/
 theorem log_birkhoff_cross_ratio_le {α β α' β' R l : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (hβ' : 0 ≤ β') (hR : 1 ≤ R) (hl : 1 ≤ l) (h : α * β' ≤ l ^ 2 * (β * α')) :
     log ((R * α + β) * (α' + β') / ((α + β) * (R * α' + β'))) ≤
@@ -168,11 +183,12 @@ theorem log_birkhoff_cross_ratio_le {α β α' β' R l : ℝ} (hα : 0 ≤ α) (
   rw [log_pow, Nat.cast_ofNat]
   linarith [log_one_add_mul_exp_div_add_exp_le hl hσ]
 
-/-- **A one-sided scalar estimate for the half-step contraction of the Schrödinger system.** For
-a positive real `B₂` and `0 ≤ M` with `exp m * A₂ ≤ A₁ ≤ exp (m + ω) * A₂`,
-`exp (-2M) * B₂ ≤ A₂` and `exp (-2M) * (A₁ - exp m * A₂) ≤ B₁ - exp m * B₂`, the signed difference
-`(log A₁ - log A₂) - (log B₁ - log B₂)` is at most `(1 - exp (-4M)) * ω`. Only this one-sided bound
-is claimed. -/
+/-- *A one-sided scalar estimate for the half-step contraction of the Schrödinger system.* For a
+positive real {lean}`B₂` and $`0 \le M` with
+$`\exp m \cdot A_2 \le A_1 \le \exp (m + \omega) \cdot A_2`, $`\exp (-2M) \cdot B_2 \le A_2` and
+$`\exp (-2M) \cdot (A_1 - \exp m \cdot A_2) \le B_1 - \exp m \cdot B_2`, the signed difference
+{lean}`(log A₁ - log A₂) - (log B₁ - log B₂)` is at most $`(1 - \exp (-4M)) \cdot \omega`. Only this
+one-sided bound is claimed. -/
 theorem log_sub_sub_le_of_bounds {A₁ A₂ B₁ B₂ M m ω : ℝ} (hM0 : 0 ≤ M)
     (hB₂ : 0 < B₂) (hA₁lo : exp m * A₂ ≤ A₁)
     (hA₁hi : A₁ ≤ exp (m + ω) * A₂) (hB₂A₂ : exp (-(2 * M)) * B₂ ≤ A₂)

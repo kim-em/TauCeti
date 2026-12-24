@@ -10,30 +10,41 @@ public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ratios of sines and of hyperbolic sines at proportional arguments
 
-For a fixed `t ∈ [0, 1]` this file compares `sin (t * a)` with `sin a` and `sinh (t * b)` with
-`sinh b`. The sine is concave on `[0, π]` and the hyperbolic sine is convex on `[0, ∞)`, so
-`t * sin a ≤ sin (t * a)` for `a ∈ [0, π]` and `sinh (t * b) ≤ t * sinh b` for `b ≥ 0`.
-Moreover the ratio `sin (t * a) / sin a` increases with `a` on `(0, π)`, while
-`sinh (t * b) / sinh b` decreases with `b` on `(0, ∞)`.
+For a fixed $`t \in [0, 1]` this file compares $`\sin (t \cdot a)` with $`\sin a` and
+{forward_lean (ns := Real)}`sinh (t * b)` with {forward_lean (ns := Real)}`sinh b`. The sine is
+concave on $`[0, \pi]` and the hyperbolic sine is convex on $`[0, \infty)`, so
+$`t \cdot \sin a \le \sin (t \cdot a)` for $`a \in [0, \pi]` and
+{forward_lean (ns := Real)}`sinh (t * b) ≤ t * sinh b` for $`b \ge 0`. Moreover the ratio
+$`\sin (t \cdot a) / \sin a` increases with $`a` on $`(0, \pi)`, while
+{forward_lean (ns := Real)}`sinh (t * b) / sinh b` decreases with $`b` on $`(0, \infty)`.
 
 These ratios are the distortion coefficients of the model spaces of constant curvature: up to
-rescaling, `sin (t * a) / sin a` compares the Jacobi field along a geodesic of a sphere at time `t`
-with its value at time `1`, and `sinh (t * b) / sinh b` does the same in hyperbolic space. The
-monotonicity statements say that these comparisons grow with the curvature.
+rescaling, $`\sin (t \cdot a) / \sin a` compares the Jacobi field along a geodesic of a sphere at
+time $`t` with its value at time $`1`, and {forward_lean (ns := Real)}`sinh (t * b) / sinh b` does
+the same in hyperbolic space. The monotonicity statements say that these comparisons grow with the
+curvature.
 
 ## Main statements
 
-* `Real.strictConvexOn_sinh_Ici`: `sinh` is strictly convex on `[0, ∞)`.
-* `Real.mul_sin_le_sin_mul`: `t * sin a ≤ sin (t * a)` for `t ∈ [0, 1]` and `a ∈ [0, π]`.
-* `Real.sqrt_two_div_two_mul_abs_mul_abs_sin_le`: an absolute sine comparison for
-  `|a * x| ≤ π / 4`, using Mathlib's `Real.cos_le_sinc`.
-* `Real.sinh_mul_le_mul_sinh`: `sinh (t * b) ≤ t * sinh b` for `t ∈ [0, 1]` and `b ≥ 0`.
-* `Real.monotoneOn_sin_mul_div_sin`: `a ↦ sin (t * a) / sin a` is monotone on `(0, π)`.
-* `Real.antitoneOn_sinh_mul_div_sinh`: `b ↦ sinh (t * b) / sinh b` is antitone on `(0, ∞)`.
+* {forward}`Real.strictConvexOn_sinh_Ici`: {forward_lean (ns := Real)}`sinh` is strictly convex on
+  $`[0, \infty)`.
+* {forward}`Real.mul_sin_le_sin_mul`: $`t \cdot \sin a \le \sin (t \cdot a)` for $`t \in [0, 1]` and
+  $`a \in [0, \pi]`.
+* {forward}`Real.sqrt_two_div_two_mul_abs_mul_abs_sin_le`: an absolute sine comparison for
+  $`|a \cdot x| \le \pi / 4`, using Mathlib's {name}`Real.cos_le_sinc`.
+* {forward}`Real.sinh_mul_le_mul_sinh`: {forward_lean (ns := Real)}`sinh (t * b) ≤ t * sinh b` for
+  $`t \in [0, 1]` and $`b \ge 0`.
+* {forward}`Real.monotoneOn_sin_mul_div_sin`: $`a \mapsto \sin (t \cdot a) / \sin a` is monotone on
+  $`(0, \pi)`.
+* {forward}`Real.antitoneOn_sinh_mul_div_sinh`:
+  {forward_lean (ns := Real)}`fun b ↦ sinh (t * b) / sinh b` is antitone on $`(0, \infty)`.
 -/
 
 public section
@@ -42,19 +53,20 @@ open Set
 
 namespace Real
 
-/-- The hyperbolic sine is strictly convex on `[0, ∞)`. -/
+/-- The hyperbolic sine is strictly convex on $`[0, \infty)`. -/
 theorem strictConvexOn_sinh_Ici : StrictConvexOn ℝ (Ici 0) sinh := by
   refine StrictMonoOn.strictConvexOn_of_deriv (convex_Ici 0) continuous_sinh.continuousOn ?_
   rw [deriv_sinh]
   exact cosh_strictMonoOn.mono interior_subset
 
-/-- For `t ∈ [0, 1]` and `a ∈ [0, π]`, `t * sin a ≤ sin (t * a)`. -/
+/-- For $`t \in [0, 1]` and $`a \in [0, \pi]`, {lean}`t * sin a ≤ sin (t * a)`. -/
 theorem mul_sin_le_sin_mul {t a : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) (ha₀ : 0 ≤ a) (ha : a ≤ π) :
     t * sin a ≤ sin (t * a) := by
   simpa using strictConcaveOn_sin_Icc.concaveOn.2 ⟨ha₀, ha⟩ ⟨le_rfl, pi_pos.le⟩ ht₀
     (sub_nonneg.2 ht₁) (add_sub_cancel t 1)
 
-/-- If `|a * x| ≤ π / 4`, then `|sin (a * x)|` is at least `√2 / 2 * |a| * |sin x|`. -/
+/-- If $`|a \cdot x| \le \pi / 4`, then {lean}`|sin (a * x)|` is at least
+{lean}`√2 / 2 * |a| * |sin x|`. -/
 theorem sqrt_two_div_two_mul_abs_mul_abs_sin_le {a x : ℝ} (h : |a * x| ≤ π / 4) :
     √2 / 2 * |a| * |sin x| ≤ |sin (a * x)| := by
   rcases eq_or_ne (a * x) 0 with hz | hz
@@ -73,15 +85,15 @@ theorem sqrt_two_div_two_mul_abs_mul_abs_sin_le {a x : ℝ} (h : |a * x| ≤ π 
     _ ≤ |sin (a * x)| := by
       rwa [abs_sin_eq_sin_abs_of_abs_le_pi (by linarith [pi_pos])]
 
-/-- For `t ∈ [0, 1]` and `b ≥ 0`, `sinh (t * b) ≤ t * sinh b`. -/
+/-- For $`t \in [0, 1]` and $`b \ge 0`, {lean}`sinh (t * b) ≤ t * sinh b`. -/
 theorem sinh_mul_le_mul_sinh {t b : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) (hb : 0 ≤ b) :
     sinh (t * b) ≤ t * sinh b := by
   simpa using strictConvexOn_sinh_Ici.convexOn.2 (mem_Ici.2 hb) (mem_Ici.2 le_rfl) ht₀
     (sub_nonneg.2 ht₁) (add_sub_cancel t 1)
 
-/-- The numerator of the derivative of `a ↦ sin (t * a) / sin a` is nonnegative on `[0, π]`.
-The difference `t * cos (t * a) * sin a - sin (t * a) * cos a` vanishes at `0` and has derivative
-`(1 - t ^ 2) * sin (t * a) * sin a ≥ 0`. -/
+/-- The numerator of the derivative of $`a \mapsto \sin (t \cdot a) / \sin a` is nonnegative on
+$`[0, \pi]`. The difference {lean}`t * cos (t * a) * sin a - sin (t * a) * cos a` vanishes at $`0`
+and has derivative {lean}`(1 - t ^ 2) * sin (t * a) * sin a ≥ 0`. -/
 private theorem sin_mul_mul_cos_le {t a : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) (ha₀ : 0 ≤ a)
     (ha : a ≤ π) : sin (t * a) * cos a ≤ t * cos (t * a) * sin a := by
   have hd (x : ℝ) : HasDerivAt (fun x ↦ t * cos (t * x) * sin x - sin (t * x) * cos x)
@@ -101,9 +113,10 @@ private theorem sin_mul_mul_cos_le {t a : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 
       positivity
   simpa using hmono ⟨le_rfl, pi_pos.le⟩ ⟨ha₀, ha⟩ ha₀
 
-/-- The numerator of the derivative of `b ↦ sinh (t * b) / sinh b` is nonpositive on `[0, ∞)`.
-The difference `sinh (t * b) * cosh b - t * cosh (t * b) * sinh b` vanishes at `0` and has
-derivative `(1 - t ^ 2) * sinh (t * b) * sinh b ≥ 0`. -/
+/-- The numerator of the derivative of {forward_lean (ns := Real)}`fun b ↦ sinh (t * b) / sinh b` is
+nonpositive on $`[0, \infty)`. The difference
+{lean}`sinh (t * b) * cosh b - t * cosh (t * b) * sinh b` vanishes at $`0` and has derivative
+{lean}`(1 - t ^ 2) * sinh (t * b) * sinh b ≥ 0`. -/
 private theorem mul_cosh_mul_sinh_le {t b : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) (hb : 0 ≤ b) :
     t * cosh (t * b) * sinh b ≤ sinh (t * b) * cosh b := by
   have hd (x : ℝ) : HasDerivAt (fun x ↦ sinh (t * x) * cosh x - t * cosh (t * x) * sinh x)
@@ -120,7 +133,8 @@ private theorem mul_cosh_mul_sinh_le {t b : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t �
       positivity
   simpa using hmono (mem_Ici.2 le_rfl) (mem_Ici.2 hb) hb
 
-/-- For `t ∈ [0, 1]`, the ratio `sin (t * a) / sin a` is monotone in `a` on `(0, π)`. -/
+/-- For $`t \in [0, 1]`, the ratio {lean}`sin (t * a) / sin a` is monotone in {lean}`a` on
+$`(0, \pi)`. -/
 theorem monotoneOn_sin_mul_div_sin {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     MonotoneOn (fun a ↦ sin (t * a) / sin a) (Ioo 0 π) := by
   have hd : ∀ x ∈ Ioo 0 π, HasDerivAt (fun a ↦ sin (t * a) / sin a)
@@ -132,7 +146,8 @@ theorem monotoneOn_sin_mul_div_sin {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1)
   have hx := interior_subset hx
   linarith [sin_mul_mul_cos_le ht₀ ht₁ hx.1.le hx.2.le]
 
-/-- For `t ∈ [0, 1]`, the ratio `sinh (t * b) / sinh b` is antitone in `b` on `(0, ∞)`. -/
+/-- For $`t \in [0, 1]`, the ratio {lean}`sinh (t * b) / sinh b` is antitone in {lean}`b` on
+$`(0, \infty)`. -/
 theorem antitoneOn_sinh_mul_div_sinh {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     AntitoneOn (fun b ↦ sinh (t * b) / sinh b) (Ioi 0) := by
   have hd : ∀ x ∈ Ioi (0 : ℝ), HasDerivAt (fun b ↦ sinh (t * b) / sinh b)

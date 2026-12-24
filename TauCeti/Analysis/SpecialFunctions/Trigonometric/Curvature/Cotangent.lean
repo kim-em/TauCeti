@@ -8,21 +8,24 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic derivatives of constant-curvature model functions
 
-The ratio `curvatureCotangent κ = curvatureCosine κ / curvatureSine κ` of the constant-curvature
-model functions solves the scalar Riccati equation `f' = -f² - κ` on its regular domain. Its
-singular initial asymptotic is `t * curvatureCotangent κ t → 1`. It is positive before the
-spherical half-radius, and at all positive times in nonpositive curvature. These are the
-scalar-model inputs to local Hessian comparison. The interval integral of the normalized
-quadratic model is the terminal model cotangent, including when the normalizing model sine
-vanishes.
+The ratio {forward_lean (ns := TauCeti)}`curvatureCotangent κ = curvatureCosine κ / curvatureSine κ`
+of the constant-curvature model functions solves the scalar Riccati equation $`f' = -f^2 - \kappa`
+on its regular domain. Its singular initial asymptotic is
+$`t \cdot \operatorname{curvatureCotangent}(\kappa, t) \to 1`. It is positive before the spherical
+half-radius, and at all positive times in nonpositive curvature. These are the scalar-model inputs
+to local Hessian comparison. The interval integral of the normalized quadratic model is the terminal
+model cotangent, including when the normalizing model sine vanishes.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 10 and 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 10 and 11.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -32,7 +35,7 @@ namespace TauCeti
 open Filter Real Set MeasureTheory
 open scoped ContDiff Topology
 
-/-- The logarithmic derivative `s_κ' / s_κ` of the constant-curvature model sine. -/
+/-- The logarithmic derivative $`s_{\kappa}' / s_{\kappa}` of the constant-curvature model sine. -/
 def curvatureCotangent (κ t : ℝ) : ℝ := curvatureCosine κ t / curvatureSine κ t
 
 /-- Evaluation of the model logarithmic derivative. -/

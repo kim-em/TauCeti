@@ -15,51 +15,59 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric differentiation and holomorphy of slit-plane power integrals
 
-For a complex parameter `z` in `Complex.slitPlane` and any complex exponent `s`, the principal
-power `((t : ℂ) + w) ^ s` along the nonnegative real half-line `t ≥ 0` has norm bounded above by
-`C * (1 + t) ^ s.re` (with `C > 0`) locally uniformly for `w` near `z`
-(`TauCeti.exists_mem_nhds_norm_ofReal_add_cpow_le_mul_one_add_rpow`), and `‖((t : ℂ) + z) ^ s‖` is
-bounded below by `c * (1 + t) ^ s.re` (with `c > 0`) pointwise at each `z ∈ slitPlane`
-(`TauCeti.exists_pos_mul_one_add_rpow_le_norm_ofReal_add_cpow`).
+For a complex parameter $`z` in {name}`Complex.slitPlane` and any complex exponent $`s`, the
+principal power $`((t : \mathbb{C}) + w)^s` along the nonnegative real half-line $`t \ge 0` has norm
+bounded above by $`C (1 + t)^{\operatorname{Re} s}` (with $`C > 0`) locally uniformly for $`w` near
+$`z` ({name}`TauCeti.exists_mem_nhds_norm_ofReal_add_cpow_le_mul_one_add_rpow`), and
+$`\|((t : \mathbb{C}) + z)^s\|` is bounded below by $`c (1 + t)^{\operatorname{Re} s}` (with
+$`c > 0`) pointwise at each $`z` in {name}`Complex.slitPlane`
+({name}`TauCeti.exists_pos_mul_one_add_rpow_le_norm_ofReal_add_cpow`).
 
-Consequently, for any measure `μ` on `ℝ` and weight `g : ℝ → ℂ`, integrability of
-`t ↦ g t * ((t : ℂ) + z) ^ s` on `(0, ∞)` is independent of `z ∈ slitPlane`, is equivalent to
-almost-everywhere strong measurability of `g` with respect to `μ.restrict (Ioi 0)` together with
-integrability of `t ↦ ‖g t‖ * (1 + t) ^ s.re`, and is preserved when `s.re` decreases.
-In particular, with respect to Lebesgue measure, every measurable bounded weight `g` yields an
-integrable kernel for `s.re < -1` (`TauCeti.integrableOn_mul_ofReal_add_cpow_of_norm_le`).
-Differentiating under the integral sign then shows that
+Consequently, for any measure $`\mu` on $`\mathbb{R}` and weight $`g : \mathbb{R} \to \mathbb{C}`,
+integrability of $`t \mapsto g(t) ((t : \mathbb{C}) + z)^s` on $`(0, \infty)` is independent of $`z`
+in {name}`Complex.slitPlane`, is equivalent to almost-everywhere strong measurability of $`g` with
+respect to $`\mu|_{(0, \infty)}` together with integrability of
+$`t \mapsto \|g(t)\| (1 + t)^{\operatorname{Re} s}`, and is preserved when $`\operatorname{Re} s`
+decreases. In particular, with respect to Lebesgue measure, every measurable bounded weight $`g`
+yields an integrable kernel for $`\operatorname{Re} s < -1`
+({forward}`TauCeti.integrableOn_mul_ofReal_add_cpow_of_norm_le`). Differentiating under the integral
+sign then shows that
 
-`w ↦ ∫ t in Ioi (0 : ℝ), g t * ((t : ℂ) + w) ^ s ∂μ`
+$`w \mapsto \int_{t \in (0, \infty)} g(t) ((t : \mathbb{C}) + w)^s \, d\mu`
 
-is holomorphic on `slitPlane` with derivative
-`s * ∫ t in Ioi (0 : ℝ), g t * ((t : ℂ) + z) ^ (s - 1) ∂μ`. These theorems drive the slit-plane
-holomorphy and partial-derivative formulas for Carlson's symmetric elliptic integrals `R_C`, `R_J`,
-`R_D`, and `R_G`.
+is holomorphic on {name}`Complex.slitPlane` with derivative
+$`s \int_{t \in (0, \infty)} g(t) ((t : \mathbb{C}) + z)^{s - 1} \, d\mu`. These theorems drive the
+slit-plane holomorphy and partial-derivative formulas for Carlson's symmetric elliptic integrals
+$`R_C`, $`R_J`, $`R_D`, and $`R_G`.
 
 ## Main results
 
-* `TauCeti.integrableOn_norm_mul_one_add_rpow_of_le` — monotonicity of integrability of
-  `t ↦ ‖g t‖ * (1 + t) ^ r` on `(0, ∞)` in the real exponent `r`.
-* `TauCeti.integrableOn_mul_ofReal_add_cpow_iff_norm_mul_one_add_rpow` — exact characterization of
-  integrability of `t ↦ g t * ((t : ℂ) + z) ^ s` on `(0, ∞)` for `z ∈ slitPlane`.
-* `TauCeti.integrableOn_mul_ofReal_add_cpow_iff`,
-  `TauCeti.integrableOn_mul_ofReal_add_cpow_of_re_le` — independence of `z ∈ slitPlane` and
-  monotonicity in `s.re`.
-* `TauCeti.integrableOn_mul_ofReal_add_cpow_of_norm_le`,
-  `TauCeti.integrableOn_div_ofReal_add_pow_of_norm_le` — Lebesgue integrability for bounded
-  measurable weights when `s.re < -1` or for natural-power denominators `k ≥ 2`.
-* `TauCeti.hasDerivAt_integral_mul_ofReal_add_cpow`,
-  `TauCeti.hasDerivAt_integral_div_ofReal_add_pow` — differentiation under the integral sign for
-  `w ↦ ∫ t in Ioi (0 : ℝ), g t * ((t : ℂ) + w) ^ s ∂μ` and
-  `w ↦ ∫ t in Ioi (0 : ℝ), g t / ((t : ℂ) + w) ^ k ∂μ` on `slitPlane`.
-* `TauCeti.differentiableOn_integral_mul_ofReal_add_cpow`,
-  `TauCeti.analyticOnNhd_integral_mul_ofReal_add_cpow` — complex differentiability and holomorphy
-  on `slitPlane`.
+* {forward}`TauCeti.integrableOn_norm_mul_one_add_rpow_of_le` — monotonicity of integrability of
+  $`t \mapsto \|g(t)\| (1 + t)^r` on $`(0, \infty)` in the real exponent $`r`.
+* {forward}`TauCeti.integrableOn_mul_ofReal_add_cpow_iff_norm_mul_one_add_rpow` — exact
+  characterization of integrability of $`t \mapsto g(t) ((t : \mathbb{C}) + z)^s` on $`(0, \infty)`
+  for $`z` in {name}`Complex.slitPlane`.
+* {forward}`TauCeti.integrableOn_mul_ofReal_add_cpow_iff`,
+  {forward}`TauCeti.integrableOn_mul_ofReal_add_cpow_of_re_le` — independence of $`z` in
+  {name}`Complex.slitPlane` and monotonicity in $`\operatorname{Re} s`.
+* {forward}`TauCeti.integrableOn_mul_ofReal_add_cpow_of_norm_le`,
+  {forward}`TauCeti.integrableOn_div_ofReal_add_pow_of_norm_le` — Lebesgue integrability for bounded
+  measurable weights when $`\operatorname{Re} s < -1` or for natural-power denominators $`k \ge 2`.
+* {forward}`TauCeti.hasDerivAt_integral_mul_ofReal_add_cpow`,
+  {forward}`TauCeti.hasDerivAt_integral_div_ofReal_add_pow` — differentiation under the integral
+  sign for $`w \mapsto \int_{t \in (0, \infty)} g(t) ((t : \mathbb{C}) + w)^s \, d\mu` and
+  $`w \mapsto \int_{t \in (0, \infty)} g(t) / ((t : \mathbb{C}) + w)^k \, d\mu` on
+  {name}`Complex.slitPlane`.
+* {forward}`TauCeti.differentiableOn_integral_mul_ofReal_add_cpow`,
+  {forward}`TauCeti.analyticOnNhd_integral_mul_ofReal_add_cpow` — complex differentiability and
+  holomorphy on {name}`Complex.slitPlane`.
 -/
 
 public section
@@ -68,8 +76,8 @@ open MeasureTheory Set Filter Complex Topology
 
 namespace TauCeti
 
-/-- Decreasing the real exponent `r` preserves integrability of `t ↦ ‖g t‖ * (1 + t) ^ r` on
-`(0, ∞)`, since `1 ≤ 1 + t` there. -/
+/-- Decreasing the real exponent $`r` preserves integrability of $`t \mapsto \|g(t)\| (1 + t)^r` on
+$`(0, \infty)`, since $`1 \le 1 + t` there. -/
 theorem integrableOn_norm_mul_one_add_rpow_of_le {E : Type*} [SeminormedAddCommGroup E]
     {μ : Measure ℝ} {g : ℝ → E} {r₁ r₂ : ℝ} (hr : r₁ ≤ r₂)
     (hg : IntegrableOn (fun t : ℝ => ‖g t‖ * (1 + t) ^ r₂) (Ioi 0) μ) :
@@ -89,10 +97,11 @@ theorem integrableOn_norm_mul_one_add_rpow_of_le {E : Type*} [SeminormedAddCommG
   rw [Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (by positivity))]
   exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le h1t hr) (norm_nonneg _)
 
-/-- For `z ∈ slitPlane` and any `s : ℂ`, `t ↦ g t * ((t : ℂ) + z) ^ s` is integrable on `(0, ∞)`
-with respect to `μ` if and only if `g` is almost-everywhere strongly measurable with respect to
-`μ.restrict (Ioi 0)` and `t ↦ ‖g t‖ * (1 + t) ^ s.re` is integrable on `(0, ∞)` with respect to
-`μ`. -/
+/-- For {lean}`z ∈ slitPlane` and any $`s : \mathbb{C}`, $`t \mapsto g(t) ((t : \mathbb{C}) + z)^s`
+is integrable on $`(0, \infty)` with respect to {lean}`μ` if and only if {lean}`g` is
+almost-everywhere strongly measurable with respect to {lean}`μ.restrict (Ioi 0)` and
+$`t \mapsto \|g(t)\| (1 + t)^{\operatorname{Re} s}` is integrable on $`(0, \infty)` with respect to
+{lean}`μ`. -/
 theorem integrableOn_mul_ofReal_add_cpow_iff_norm_mul_one_add_rpow {μ : Measure ℝ}
     {g : ℝ → ℂ} {z : ℂ} (hz : z ∈ slitPlane) (s : ℂ) :
     IntegrableOn (fun t : ℝ => g t * ((t : ℂ) + z) ^ s) (Ioi 0) μ ↔
@@ -140,8 +149,8 @@ theorem integrableOn_mul_ofReal_add_cpow_iff_norm_mul_one_add_rpow {μ : Measure
           mul_le_mul_of_nonneg_left (hbound z hzU t (le_of_lt ht)) (norm_nonneg _)
       _ = C * (‖g t‖ * (1 + t) ^ s.re) := by ring
 
-/-- Integrability of `t ↦ g t * ((t : ℂ) + z) ^ s` on `(0, ∞)` is preserved when moving between
-points of `slitPlane` and nonincreasing `s.re`. -/
+/-- Integrability of $`t \mapsto g(t) ((t : \mathbb{C}) + z)^s` on $`(0, \infty)` is preserved when
+moving between points of {name}`slitPlane` and nonincreasing $`\operatorname{Re} s`. -/
 theorem integrableOn_mul_ofReal_add_cpow_of_re_le {μ : Measure ℝ} {g : ℝ → ℂ} {z₁ z₂ s₁ s₂ : ℂ}
     (hz₁ : z₁ ∈ slitPlane) (hz₂ : z₂ ∈ slitPlane) (hs : s₂.re ≤ s₁.re)
     (hg : IntegrableOn (fun t : ℝ => g t * ((t : ℂ) + z₁) ^ s₁) (Ioi 0) μ) :
@@ -150,8 +159,8 @@ theorem integrableOn_mul_ofReal_add_cpow_of_re_le {μ : Measure ℝ} {g : ℝ �
   rw [integrableOn_mul_ofReal_add_cpow_iff_norm_mul_one_add_rpow hz₂ s₂]
   exact ⟨hg.1, integrableOn_norm_mul_one_add_rpow_of_le hs hg.2⟩
 
-/-- Integrability of `t ↦ g t * ((t : ℂ) + z) ^ s` on `(0, ∞)` does not depend on the point
-`z ∈ slitPlane`. -/
+/-- Integrability of $`t \mapsto g(t) ((t : \mathbb{C}) + z)^s` on $`(0, \infty)` does not depend on
+the point {forward_lean}`z ∈ slitPlane`. -/
 theorem integrableOn_mul_ofReal_add_cpow_iff {μ : Measure ℝ} {g : ℝ → ℂ} {z₁ z₂ : ℂ}
     (hz₁ : z₁ ∈ slitPlane) (hz₂ : z₂ ∈ slitPlane) (s : ℂ) :
     IntegrableOn (fun t : ℝ => g t * ((t : ℂ) + z₁) ^ s) (Ioi 0) μ ↔
@@ -159,9 +168,10 @@ theorem integrableOn_mul_ofReal_add_cpow_iff {μ : Measure ℝ} {g : ℝ → ℂ
   ⟨integrableOn_mul_ofReal_add_cpow_of_re_le hz₁ hz₂ le_rfl,
     integrableOn_mul_ofReal_add_cpow_of_re_le hz₂ hz₁ le_rfl⟩
 
-/-- If `g : ℝ → ℂ` is almost-everywhere strongly measurable and bounded on `(0, ∞)` by `M`, then
-for every `z ∈ slitPlane` and `s : ℂ` with `s.re < -1`, `t ↦ g t * ((t : ℂ) + z) ^ s` is
-integrable on `(0, ∞)` with respect to Lebesgue measure. -/
+/-- If $`g : \mathbb{R} \to \mathbb{C}` is almost-everywhere strongly measurable and bounded on
+$`(0, \infty)` by {lean}`M`, then for every {lean}`z ∈ slitPlane` and $`s : \mathbb{C}` with
+{lean}`s.re < -1`, $`t \mapsto g(t) ((t : \mathbb{C}) + z)^s` is integrable on $`(0, \infty)` with
+respect to Lebesgue measure. -/
 theorem integrableOn_mul_ofReal_add_cpow_of_norm_le {g : ℝ → ℂ}
     (hg_meas : AEStronglyMeasurable g (volume.restrict (Ioi 0))) {M : ℝ}
     (hg_bdd : ∀ᵐ t ∂(volume.restrict (Ioi 0)), ‖g t‖ ≤ M) {z : ℂ} (hz : z ∈ slitPlane)
@@ -178,9 +188,10 @@ private theorem mul_cpow_neg_natCast (c w : ℂ) (k : ℕ) :
     c * w ^ (-((k : ℕ) : ℂ)) = c / w ^ k := by
   rw [Complex.cpow_neg, Complex.cpow_natCast, div_eq_mul_inv]
 
-/-- If `g : ℝ → ℂ` is almost-everywhere strongly measurable and bounded on `(0, ∞)` by `M`, then
-for every `z ∈ slitPlane` and `k ≥ 2`, `t ↦ g t / ((t : ℂ) + z) ^ k` is integrable on `(0, ∞)`
-with respect to Lebesgue measure. -/
+/-- If $`g : \mathbb{R} \to \mathbb{C}` is almost-everywhere strongly measurable and bounded on
+$`(0, \infty)` by {lean}`M`, then for every {lean}`z ∈ slitPlane` and $`k \ge 2`,
+$`t \mapsto g t / ((t : \mathbb{C}) + z)^k` is integrable on $`(0, \infty)` with respect to Lebesgue
+measure. -/
 theorem integrableOn_div_ofReal_add_pow_of_norm_le {g : ℝ → ℂ}
     (hg_meas : AEStronglyMeasurable g (volume.restrict (Ioi 0))) {M : ℝ}
     (hg_bdd : ∀ᵐ t ∂(volume.restrict (Ioi 0)), ‖g t‖ ≤ M) {z : ℂ} (hz : z ∈ slitPlane)
@@ -192,10 +203,10 @@ theorem integrableOn_div_ofReal_add_pow_of_norm_le {g : ℝ → ℂ}
   exact (integrableOn_mul_ofReal_add_cpow_of_norm_le hg_meas hg_bdd hz hs).congr_fun
     (fun t _ => mul_cpow_neg_natCast _ _ _) measurableSet_Ioi
 
-/-- **Differentiation under a slit-plane power integral.** If `z ∈ slitPlane` and
-`t ↦ g t * ((t : ℂ) + z) ^ s` is integrable on `(0, ∞)`, then
-`w ↦ ∫ t in Ioi (0 : ℝ), g t * ((t : ℂ) + w) ^ s ∂μ` has derivative
-`s * ∫ t in Ioi (0 : ℝ), g t * ((t : ℂ) + z) ^ (s - 1) ∂μ` at `z`. -/
+/-- *Differentiation under a slit-plane power integral.* If {lean}`z ∈ slitPlane` and
+$`t \mapsto g(t) ((t : \mathbb{C}) + z)^s` is integrable on $`(0, \infty)`, then
+$`w \mapsto \int_{t \in (0, \infty)} g(t) ((t : \mathbb{C}) + w)^s \, d\mu` has derivative
+{lean}`s * ∫ t in Ioi (0 : ℝ), g t * ((t : ℂ) + z) ^ (s - 1) ∂μ` at {lean}`z`. -/
 theorem hasDerivAt_integral_mul_ofReal_add_cpow {μ : Measure ℝ} {g : ℝ → ℂ} {z : ℂ}
     (hz : z ∈ slitPlane) {s : ℂ}
     (hg : IntegrableOn (fun t : ℝ => g t * ((t : ℂ) + z) ^ s) (Ioi 0) μ) :
@@ -240,10 +251,10 @@ theorem hasDerivAt_integral_mul_ofReal_add_cpow {μ : Measure ℝ} {g : ℝ → 
     have hd := (((hasDerivAt_id w).const_add (t : ℂ)).cpow_const (c := s) hw_mem).const_mul (g t)
     exact hd.congr_deriv (by simp only [id, mul_one])
 
-/-- **Differentiation under a slit-plane reciprocal-power integral.** If `z ∈ slitPlane` and
-`t ↦ g t / ((t : ℂ) + z) ^ k` is integrable on `(0, ∞)` with respect to `μ`, then
-`w ↦ ∫ t in Ioi (0 : ℝ), g t / ((t : ℂ) + w) ^ k ∂μ` has derivative
-`-(k : ℂ) * ∫ t in Ioi (0 : ℝ), g t / ((t : ℂ) + z) ^ (k + 1) ∂μ` at `z`. -/
+/-- *Differentiation under a slit-plane reciprocal-power integral.* If {lean}`z ∈ slitPlane` and
+$`t \mapsto g t / ((t : \mathbb{C}) + z)^k` is integrable on $`(0, \infty)` with respect to
+{lean}`μ`, then $`w \mapsto \int_{t \in (0, \infty)} g(t) / ((t : \mathbb{C}) + w)^k \, d\mu` has
+derivative {lean}`-(k : ℂ) * ∫ t in Ioi (0 : ℝ), g t / ((t : ℂ) + z) ^ (k + 1) ∂μ` at {lean}`z`. -/
 theorem hasDerivAt_integral_div_ofReal_add_pow {μ : Measure ℝ} {g : ℝ → ℂ} {z : ℂ}
     (hz : z ∈ slitPlane) {k : ℕ}
     (hg : IntegrableOn (fun t : ℝ => g t / ((t : ℂ) + z) ^ k) (Ioi 0) μ) :
@@ -265,8 +276,10 @@ theorem hasDerivAt_integral_div_ofReal_add_pow {μ : Measure ℝ} {g : ℝ → �
   congr 1
   exact setIntegral_congr_fun measurableSet_Ioi fun t _ => mul_cpow_neg_natCast _ _ _
 
-/-- If `t ↦ g t * ((t : ℂ) + z₀) ^ s` is integrable on `(0, ∞)` at some `z₀ ∈ slitPlane`, then
-`w ↦ ∫ t in Ioi (0 : ℝ), g t * ((t : ℂ) + w) ^ s ∂μ` is complex differentiable on `slitPlane`. -/
+/-- If {lean}`fun t : ℝ => g t * ((t : ℂ) + z₀) ^ s` is integrable on $`(0, \infty)` at some
+{lean}`z₀ ∈ slitPlane`, then
+$`w \mapsto \int_{t \in (0, \infty)} g(t) ((t : \mathbb{C}) + w)^s \, d\mu` is complex
+differentiable on {name}`slitPlane`. -/
 theorem differentiableOn_integral_mul_ofReal_add_cpow {μ : Measure ℝ} {g : ℝ → ℂ} {z₀ s : ℂ}
     (hz₀ : z₀ ∈ slitPlane)
     (hg : IntegrableOn (fun t : ℝ => g t * ((t : ℂ) + z₀) ^ s) (Ioi 0) μ) :
@@ -274,8 +287,10 @@ theorem differentiableOn_integral_mul_ofReal_add_cpow {μ : Measure ℝ} {g : �
   fun _ hz => (hasDerivAt_integral_mul_ofReal_add_cpow hz
     ((integrableOn_mul_ofReal_add_cpow_iff hz₀ hz s).mp hg)).differentiableAt.differentiableWithinAt
 
-/-- If `t ↦ g t * ((t : ℂ) + z₀) ^ s` is integrable on `(0, ∞)` at some `z₀ ∈ slitPlane`, then
-`w ↦ ∫ t in Ioi (0 : ℝ), g t * ((t : ℂ) + w) ^ s ∂μ` is holomorphic on `slitPlane`. -/
+/-- If {lean}`fun t : ℝ => g t * ((t : ℂ) + z₀) ^ s` is integrable on $`(0, \infty)` at some
+{lean}`z₀ ∈ slitPlane`, then
+$`w \mapsto \int_{t \in (0, \infty)} g(t) ((t : \mathbb{C}) + w)^s \, d\mu` is holomorphic on
+{name}`slitPlane`. -/
 theorem analyticOnNhd_integral_mul_ofReal_add_cpow {μ : Measure ℝ} {g : ℝ → ℂ} {z₀ s : ℂ}
     (hz₀ : z₀ ∈ slitPlane)
     (hg : IntegrableOn (fun t : ℝ => g t * ((t : ℂ) + z₀) ^ s) (Ioi 0) μ) :

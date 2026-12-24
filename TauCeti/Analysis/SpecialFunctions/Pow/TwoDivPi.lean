@@ -8,27 +8,32 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The principal square roots of `2 / (π z)` and `π / (2 z)`
+# The principal square roots of $`2 / (\pi z)` and $`\pi / (2 z)`
 
-The factor `(2/(πz))^{1/2}`, with the principal power, appears in the elementary forms of the
-Bessel and Struve functions of half-odd order (DLMF 10.16.1, 10.39.1, 11.4.5). This file
-rewrites it as `1 / (√π (z/2)^{1/2})` off the negative real axis, and as the real square root
-`√(2/(πx))` on the nonnegative real axis, and relates it to the factor `(π/(2z))^{1/2}` of
-DLMF 10.39.2. The factor `(π/(2z))^{1/2}` of the spherical Bessel functions (DLMF 10.47.3–10.47.9)
-absorbs a half-odd power of `z/2` on the slit plane:
-`(π/(2z))^{1/2} (z/2)^{μ + 1/2} = (√π/2) (z/2)^μ`.
+The factor $`(2/(\pi z))^{1/2}`, with the principal power, appears in the elementary forms of the
+Bessel and Struve functions of half-odd order (DLMF 10.16.1, 10.39.1, 11.4.5). This file rewrites it
+as $`1 / (\sqrt{\pi} (z/2)^{1/2})` off the negative real axis, and as the real square root
+$`\sqrt{2/(\pi x)}` on the nonnegative real axis, and relates it to the factor $`(\pi/(2z))^{1/2}`
+of DLMF 10.39.2. The factor $`(\pi/(2z))^{1/2}` of the spherical Bessel functions (DLMF
+10.47.3–10.47.9) absorbs a half-odd power of $`z/2` on the slit plane:
+$`(\pi/(2z))^{1/2} (z/2)^{\mu + 1/2} = (\sqrt{\pi}/2) (z/2)^{\mu}`.
 
 ## Main results
 
-* `Complex.two_div_pi_mul_cpow_one_half`: `(2/(πz))^{1/2} = 1 / (√π (z/2)^{1/2})` for
-  `arg z ≠ π`;
-* `Complex.two_div_pi_mul_ofReal_cpow_one_half`: `(2/(πx))^{1/2} = √(2/(πx))` for real `x ≥ 0`;
-* `Complex.pi_div_two_mul_cpow_one_half`: `(π/(2z))^{1/2} = (π/2) (2/(πz))^{1/2}` for every `z`,
-  relating it to the factor of the modified Bessel function `K_{1/2}` (DLMF 10.39.2);
-* `Complex.pi_div_two_mul_cpow_one_half_mul_cpow`:
-  `(π/(2z))^{1/2} (z/2)^{μ + 1/2} = (√π/2) (z/2)^μ` on the slit plane.
+* {forward}`Complex.two_div_pi_mul_cpow_one_half`:
+  $`(2/(\pi z))^{1/2} = 1 / (\sqrt{\pi} (z/2)^{1/2})` for $`\arg z \ne \pi`;
+* {forward}`Complex.two_div_pi_mul_ofReal_cpow_one_half`: $`(2/(\pi x))^{1/2} = \sqrt{2/(\pi x)}`
+  for real $`x \ge 0`;
+* {forward}`Complex.pi_div_two_mul_cpow_one_half`: $`(\pi/(2z))^{1/2} = (\pi/2) (2/(\pi z))^{1/2}`
+  for every $`z`, relating it to the factor of the modified Bessel function $`K_{1/2}` (DLMF
+  10.39.2);
+* {forward}`Complex.pi_div_two_mul_cpow_one_half_mul_cpow`:
+  $`(\pi/(2z))^{1/2} (z/2)^{\mu + 1/2} = (\sqrt{\pi}/2) (z/2)^{\mu}` on the slit plane.
 -/
 
 public section
@@ -37,8 +42,8 @@ open scoped Real
 
 namespace Complex
 
-/-- Off the negative real axis, `(2/(πz))^{1/2} = 1 / (√π (z / 2)^{1/2})`, with principal powers;
-at `z = 0` both sides are `0`. -/
+/-- Off the negative real axis, $`(2/(\pi z))^{1/2} = 1 / (\sqrt{\pi} (z / 2)^{1/2})`, with
+principal powers; at $`z = 0` both sides are $`0`. -/
 theorem two_div_pi_mul_cpow_one_half {z : ℂ} (hz : z.arg ≠ π) :
     (2 / (π * z)) ^ (1 / 2 : ℂ) = 1 / ((√π : ℝ) * (z / 2) ^ (1 / 2 : ℂ)) := by
   rcases eq_or_ne z 0 with rfl | hz₀
@@ -53,15 +58,15 @@ theorem two_div_pi_mul_cpow_one_half {z : ℂ} (hz : z.arg ≠ π) :
   rw [hbase, ← h]
   simp only [one_div, ← mul_inv, mul_comm]
 
-/-- On the nonnegative real axis, the principal power `(2/(πx))^{1/2}` is the real square root
-`√(2/(πx))`. -/
+/-- On the nonnegative real axis, the principal power $`(2/(\pi x))^{1/2}` is the real square root
+$`\sqrt{2/(\pi x)}`. -/
 theorem two_div_pi_mul_ofReal_cpow_one_half {x : ℝ} (hx : 0 ≤ x) :
     (2 / (π * (x : ℂ))) ^ (1 / 2 : ℂ) = (√(2 / (π * x)) : ℝ) := by
   rw [Real.sqrt_eq_rpow, ofReal_cpow (by positivity)]
   norm_num only [ofReal_div, ofReal_one, ofReal_ofNat, ofReal_mul]
 
-/-- `(π/(2z))^{1/2} = (π/2) (2/(πz))^{1/2}` with principal powers, for every `z`: the two bases
-differ by the positive factor `(2/π)²`. -/
+/-- $`(\pi/(2z))^{1/2} = (\pi/2) (2/(\pi z))^{1/2}` with principal powers, for every {lean}`z`: the
+two bases differ by the positive factor $`(2/\pi)^2`. -/
 theorem pi_div_two_mul_cpow_one_half (z : ℂ) :
     (π / (2 * z)) ^ (1 / 2 : ℂ) = π / 2 * (2 / (π * z)) ^ (1 / 2 : ℂ) := by
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
@@ -78,9 +83,9 @@ theorem pi_div_two_mul_cpow_one_half (z : ℂ) :
   rw [hbase, ofReal_mul_cpow ha, hsqrt]
   field_simp
 
-/-- On the slit plane, `(π/(2z))^{1/2} (z/2)^{μ + 1/2} = (√π/2) (z/2)^μ` with principal powers:
-this is how the factor `(π/(2z))^{1/2}` of DLMF 10.47.3–10.47.9 absorbs the half-odd part of a
-power of `z/2`. -/
+/-- On the slit plane, $`(\pi/(2z))^{1/2} (z/2)^{\mu + 1/2} = (\sqrt{\pi}/2) (z/2)^{\mu}` with
+principal powers: this is how the factor $`(\pi/(2z))^{1/2}` of DLMF 10.47.3–10.47.9 absorbs the
+half-odd part of a power of $`z/2`. -/
 theorem pi_div_two_mul_cpow_one_half_mul_cpow {z : ℂ} (hz : z ∈ slitPlane) (μ : ℂ) :
     (π / (2 * z)) ^ (1 / 2 : ℂ) * (z / 2) ^ (μ + 1 / 2) =
       (Real.sqrt Real.pi : ℂ) / 2 * (z / 2) ^ μ := by

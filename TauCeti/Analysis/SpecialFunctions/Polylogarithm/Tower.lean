@@ -15,24 +15,32 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import TauCeti.Analysis.Complex.BranchLogRoot
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polylogarithm tower and its differential analytic continuation
 
-Following Oesterlé (*Polylogarithmes*, Séminaire Bourbaki 762, §2), continuing `Liₙ(z)` around `1`
-mixes in lower-weight powers of `Log z`, so one bundles `Log z` and `Li₁(z), …, Li_N(z)` into
-`polylogTower N : ℂ → Fin (N + 1) → ℂ`.
+Following Oesterlé (_Polylogarithmes_, Séminaire Bourbaki 762, §2), continuing
+$`\operatorname{Li}_n(z)` around $`1` mixes in lower-weight powers of $`\operatorname{Log}(z)`, so
+one bundles $`\operatorname{Log}(z)` and $`\operatorname{Li}_1(z), \ldots, \operatorname{Li}_N(z)`
+into {forward_lean (ns := TauCeti.Polylog)}`(polylogTower N : ℂ → Fin (N + 1) → ℂ)`.
 
-* `TauCeti.Polylog.polylogTower`: `(Log z, Li₁ z, …, Li_N z)`, with projection, truncation,
-  basepoint (`1 / 2`), holomorphy, and real-cut (`x > 1`) non-analyticity lemmas.
-* `TauCeti.Polylog.IsPolylogTowerGerm`: a local holomorphic tuple `F : ℂ → Fin (N + 1) → ℂ` at `w`
-  satisfying `exp (F z 0) = z`, `(1 - z) · (F · 1)'(z) = 1` for `1 ≤ N`, and
-  `z · (F · (k + 1))'(z) = F z k` for `1 ≤ k < N`; uniquely determined by `F w`, preserved under
-  analytic continuation, and continuing inside `ℂ \ {0, 1}` to a universal-cover branch.
+* {forward}`TauCeti.Polylog.polylogTower`:
+  $`(\operatorname{Log}(z), \operatorname{Li}_1(z), \ldots, \operatorname{Li}_N(z))`, with
+  projection, truncation, basepoint ($`1 / 2`), holomorphy, and real-cut ($`x > 1`) non-analyticity
+  lemmas.
+* {forward}`TauCeti.Polylog.IsPolylogTowerGerm`: a local holomorphic tuple
+  {forward_lean (ns := TauCeti.Polylog)}`(F : ℂ → Fin (N + 1) → ℂ)` at $`w` satisfying
+  $`\exp(F(z, 0)) = z`, $`(1 - z) \cdot (F \cdot 1)'(z) = 1` for $`1 \le N`, and
+  $`z \cdot (F \cdot (k + 1))'(z) = F z k` for $`1 \le k < N`; uniquely determined by $`F(w)`,
+  preserved under analytic continuation, and continuing inside $`\mathbb{C} \setminus \{0, 1\}` to a
+  universal-cover branch.
 
 ## References
 
-* J. Oesterlé, *Polylogarithmes*, Astérisque 216 (1993), §2; D. Zagier, *The dilogarithm function*.
+* J. Oesterlé, _Polylogarithmes_, Astérisque 216 (1993), §2; D. Zagier, _The dilogarithm function_.
 -/
 
 public section
@@ -41,48 +49,52 @@ namespace TauCeti.Polylog
 
 open Filter Metric Set Topology unitInterval
 
-/-- Polylogarithm tower of height `N`: entry `0` is `Complex.log z` and `i ≥ 1` is `polylog i z`. -/
+/-- Polylogarithm tower of height {lean}`N`: entry $`0` is {lean}`Complex.log z` and $`i \ge 1` is
+{forward_lean}`polylog i z`. -/
 noncomputable def polylogTower (N : ℕ) (z : ℂ) : Fin (N + 1) → ℂ :=
   fun i => if (i : ℕ) = 0 then Complex.log z else polylog (i : ℕ) z
 
-/-- Coordinate formula for `polylogTower`. -/
+/-- Coordinate formula for {name}`polylogTower`. -/
 theorem polylogTower_apply (N : ℕ) (z : ℂ) (i : Fin (N + 1)) :
     polylogTower N z i = if (i : ℕ) = 0 then Complex.log z else polylog (i : ℕ) z := by rfl
 
-/-- Entry `0` of `polylogTower N z` is `Complex.log z`. -/
+/-- Entry $`0` of {lean}`polylogTower N z` is {lean}`Complex.log z`. -/
 @[simp] theorem polylogTower_zero (N : ℕ) (z : ℂ) : polylogTower N z 0 = Complex.log z := by rfl
 
-/-- Entry `i.succ` of `polylogTower N z` is `polylog (i + 1) z`. -/
+/-- Entry {lean}`i.succ` of {lean}`polylogTower N z` is {lean}`polylog (i + 1) z`. -/
 @[simp] theorem polylogTower_succ (N : ℕ) (z : ℂ) (i : Fin N) :
     polylogTower N z i.succ = polylog (i.succ : ℕ) z := by simp [polylogTower]
 
-/-- Entry `1` of `polylogTower N z` (`[NeZero N]`) is `polylog 1 z`. -/
+/-- Entry $`1` of {lean}`polylogTower N z` ({lean}`[NeZero N]`) is {lean}`polylog 1 z`. -/
 @[simp] theorem polylogTower_one {N : ℕ} [NeZero N] (z : ℂ) :
     polylogTower N z 1 = polylog 1 z := by
   simp [polylogTower_apply, Nat.mod_eq_of_lt (Nat.succ_lt_succ (Nat.pos_of_ne_zero (NeZero.ne N)))]
 
-/-- At any nonzero index `i`, `polylogTower N z i` is `polylog i z`. -/
+/-- At any nonzero index {lean}`i`, {lean}`polylogTower N z i` is {lean}`polylog i z`. -/
 theorem polylogTower_apply_of_ne_zero {N : ℕ} (z : ℂ) {i : Fin (N + 1)} (hi : (i : ℕ) ≠ 0) :
     polylogTower N z i = polylog (i : ℕ) z := by simp [polylogTower, hi]
 
-/-- At `z = 0`, every totalised coordinate of `polylogTower N 0` vanishes. -/
+/-- At $`z = 0`, every totalised coordinate of {lean}`polylogTower N 0` vanishes. -/
 @[simp] theorem polylogTower_zero_right (N : ℕ) : polylogTower N 0 = 0 := by
   ext i; by_cases hi : (i : ℕ) = 0 <;> simp [polylogTower, hi]
 
-/-- Restricting `polylogTower (N + 1)` along `Fin.castSucc` gives `polylogTower N`. -/
+/-- Restricting {lean}`polylogTower (N + 1)` along {name}`Fin.castSucc` gives
+{lean}`polylogTower N`. -/
 @[simp] theorem polylogTower_castSucc (N : ℕ) (z : ℂ) (i : Fin (N + 1)) :
     polylogTower (N + 1) z i.castSucc = polylogTower N z i := by simp [polylogTower]
 
-/-- Truncating `polylogTower N` to the first `M + 1` coordinates gives `polylogTower M`. -/
+/-- Truncating {lean}`polylogTower N` to the first $`M + 1` coordinates gives
+{lean}`polylogTower M`. -/
 @[simp] theorem polylogTower_castLE {M N : ℕ} (h : M + 1 ≤ N + 1) (z : ℂ) (i : Fin (M + 1)) :
     polylogTower N z (Fin.castLE h i) = polylogTower M z i := by simp [polylogTower]
 
-/-- At the basepoint `1 / 2`, entry `0` of `polylogTower` is `-Real.log 2`. -/
+/-- At the basepoint $`1 / 2`, entry $`0` of {name}`polylogTower` is {lean}`-Real.log 2`. -/
 theorem polylogTower_half_zero (N : ℕ) : polylogTower N (1 / 2) 0 = -(Real.log 2 : ℂ) := by
   have h : (1 / 2 : ℂ) = (((2 : ℝ)⁻¹ : ℝ) : ℂ) := by push_cast; ring
   rw [polylogTower_zero, h, ← Complex.ofReal_log (by positivity), Real.log_inv, Complex.ofReal_neg]
 
-/-- At the basepoint `1 / 2`, entry `1` of `polylogTower` (`1 ≤ N`) is `Real.log 2`. -/
+/-- At the basepoint $`1 / 2`, entry $`1` of {name}`polylogTower` ($`1 \le N`) is
+{lean}`Real.log 2`. -/
 theorem polylogTower_half_one {N : ℕ} (hN : 1 ≤ N) :
     polylogTower N (1 / 2) ⟨1, Nat.succ_lt_succ hN⟩ = (Real.log 2 : ℂ) := by
   have : NeZero N := ⟨Nat.ne_of_gt hN⟩
@@ -92,7 +104,7 @@ theorem polylogTower_half_one {N : ℕ} (hN : 1 ≤ N) :
   rw [hidx, polylogTower_one, polylog_one, h,
     ← Complex.ofReal_log (by positivity), Real.log_inv, Complex.ofReal_neg, neg_neg]
 
-/-- For `1 ≤ N`, `polylogTower N` is not complex analytic at any real point `x > 1`. -/
+/-- For $`1 \le N`, {lean}`polylogTower N` is not complex analytic at any real point $`x > 1`. -/
 theorem not_analyticAt_polylogTower_of_one_lt {N : ℕ} (hN : 1 ≤ N) {x : ℝ} (hx : 1 < x) :
     ¬ AnalyticAt ℂ (polylogTower N) x := fun h => by
   have : NeZero N := ⟨Nat.ne_of_gt hN⟩; have h1 := analyticAt_pi_iff.1 h 1
@@ -100,15 +112,17 @@ theorem not_analyticAt_polylogTower_of_one_lt {N : ℕ} (hN : 1 ≤ N) {x : ℝ}
   exact (Complex.mem_slitPlane_iff.mp (continuousAt_polylog_one_iff.mp h1.continuousAt)).elim
     (fun hlt => by simp at hlt; linarith) (fun him => by simp at him)
 
-/-- `IsPolylogTowerGerm N F w` states that `F : ℂ → Fin (N + 1) → ℂ` is complex analytic at `w`,
-`exp (F z 0) = z` near `w`, and its higher coordinates satisfy `(1 - z) · (F · 1)'(z) = 1` for
-`1 ≤ N` and `z · (F · (k + 1))'(z) = F z k` for `1 ≤ k < N` near `w`. -/
+/-- {lean}`IsPolylogTowerGerm N F w` states that {lean}`F : ℂ → Fin (N + 1) → ℂ` is complex analytic
+at {lean}`w`, $`\exp(F(z, 0)) = z` near {lean}`w`, and its higher coordinates satisfy
+$`(1 - z) \cdot (F \cdot 1)'(z) = 1` for $`1 \le N` and $`z \cdot (F \cdot (k + 1))'(z) = F z k` for
+$`1 \le k < N` near {lean}`w`. -/
 structure IsPolylogTowerGerm (N : ℕ) (F : ℂ → Fin (N + 1) → ℂ) (w : ℂ) : Prop where
-  /-- `F` is complex analytic at `w`. -/
+  /-- {lean}`F` is complex analytic at {lean}`w`. -/
   analyticAt : AnalyticAt ℂ F w
-  /-- Entry `0` is a local holomorphic branch of `log` near `w`. -/
+  /-- Entry $`0` is a local holomorphic branch of $`\log` near {lean}`w`. -/
   eventually_exp_zero : ∀ᶠ z in 𝓝 w, Complex.exp (F z 0) = z
-  /-- Entries `1, …, N` satisfy the iterated differential equations of `Li₁, …, Li_N`. -/
+  /-- Entries $`1, \ldots, N` satisfy the iterated differential equations of
+  $`\operatorname{Li}_1, \ldots, \operatorname{Li}_N`. -/
   eventually_deriv_succ : ∀ i : Fin N, ∀ᶠ z in 𝓝 w,
     (if (i : ℕ) = 0 then 1 - z else z) * deriv (fun u => F u i.succ) z =
       if (i : ℕ) = 0 then 1 else F z i.castSucc
@@ -117,19 +131,19 @@ namespace IsPolylogTowerGerm
 
 variable {N : ℕ} {F G : ℂ → Fin (N + 1) → ℂ} {w : ℂ}
 
-/-- Evaluating `eventually_exp_zero` at `w` gives `exp (F w 0) = w`. -/
+/-- Evaluating {name}`eventually_exp_zero` at {lean}`w` gives $`\exp(F(w, 0)) = w`. -/
 theorem exp_zero (hF : IsPolylogTowerGerm N F w) : Complex.exp (F w 0) = w :=
   hF.eventually_exp_zero.self_of_nhds
 
-/-- No polylogarithm tower germ exists at `0`. -/
+/-- No polylogarithm tower germ exists at $`0`. -/
 theorem ne_zero (hF : IsPolylogTowerGerm N F w) : w ≠ 0 :=
   hF.exp_zero ▸ Complex.exp_ne_zero (F w 0)
 
-/-- When `N ≠ 0`, no polylogarithm tower germ exists at `1`. -/
+/-- When $`N \ne 0`, no polylogarithm tower germ exists at $`1`. -/
 theorem ne_one (hF : IsPolylogTowerGerm N F w) (hN : N ≠ 0) : w ≠ 1 := fun hw => by
   have h := (hF.eventually_deriv_succ ⟨0, Nat.pos_of_ne_zero hN⟩).self_of_nhds; simp [hw] at h
 
-/-- `IsPolylogTowerGerm` depends only on the germ of `F` at `w`. -/
+/-- {name}`IsPolylogTowerGerm` depends only on the germ of {lean}`F` at {lean}`w`. -/
 theorem congr (hF : IsPolylogTowerGerm N F w) (hFG : F =ᶠ[𝓝 w] G) : IsPolylogTowerGerm N G w where
   analyticAt := hF.analyticAt.congr hFG
   eventually_exp_zero := hF.eventually_exp_zero.mp (hFG.mono fun _ heq hexp => heq ▸ hexp)
@@ -138,7 +152,8 @@ theorem congr (hF : IsPolylogTowerGerm N F w) (hFG : F =ᶠ[𝓝 w] G) : IsPolyl
     filter_upwards [hF.eventually_deriv_succ i, hi.deriv, hFG] with z hderiv hd heq
     simpa [hd, heq] using hderiv
 
-/-- Differentiating `exp (F z 0) = z` gives `z * deriv (F · 0) z = 1` near `w`. -/
+/-- Differentiating $`\exp(F(z, 0)) = z` gives $`z \cdot \operatorname{deriv}(F \cdot 0, z) = 1`
+near {lean}`w`. -/
 theorem eventually_deriv_zero (hF : IsPolylogTowerGerm N F w) :
     ∀ᶠ z in 𝓝 w, z * deriv (fun u => F u 0) z = 1 := by
   have han0 : AnalyticAt ℂ (fun u => F u 0) w := analyticAt_pi_iff.1 hF.analyticAt 0
@@ -146,17 +161,17 @@ theorem eventually_deriv_zero (hF : IsPolylogTowerGerm N F w) :
   filter_upwards [han0.eventually_analyticAt, hF.eventually_exp_zero, hcexp.deriv] with z hz hexp hd
   rwa [(hz.differentiableAt.hasDerivAt.cexp).deriv, hexp, deriv_id] at hd
 
-/-- Pointwise derivative of coordinate `0` of an `IsPolylogTowerGerm` at `w`. -/
+/-- Pointwise derivative of coordinate $`0` of an {name}`IsPolylogTowerGerm` at {lean}`w`. -/
 theorem hasDerivAt_zero (hF : IsPolylogTowerGerm N F w) : HasDerivAt (fun u => F u 0) w⁻¹ w := by
   have hd := (analyticAt_pi_iff.1 hF.analyticAt 0).differentiableAt.hasDerivAt
   rwa [mul_left_cancel₀ hF.ne_zero (hF.eventually_deriv_zero.self_of_nhds.trans
     (mul_inv_cancel₀ hF.ne_zero).symm)] at hd
 
-/-- Pointwise `deriv` formula for coordinate `0` at `w`. -/
+/-- Pointwise {name}`deriv` formula for coordinate $`0` at {lean}`w`. -/
 theorem deriv_zero (hF : IsPolylogTowerGerm N F w) : deriv (fun u => F u 0) w = w⁻¹ :=
   hF.hasDerivAt_zero.deriv
 
-/-- Pointwise derivative of coordinate `1` (`[NeZero N]`) at `w`. -/
+/-- Pointwise derivative of coordinate $`1` ({lean}`[NeZero N]`) at {lean}`w`. -/
 theorem hasDerivAt_one [NeZero N] (hF : IsPolylogTowerGerm N F w) :
     HasDerivAt (fun u => F u 1) (1 - w)⁻¹ w := by
   have hd := (analyticAt_pi_iff.1 hF.analyticAt 1).differentiableAt.hasDerivAt
@@ -165,31 +180,34 @@ theorem hasDerivAt_one [NeZero N] (hF : IsPolylogTowerGerm N F w) :
   simp only [Fin.val_zero, ↓reduceIte, Fin.succ_zero_eq_one'] at h0
   rwa [mul_left_cancel₀ hw1 (h0.trans (mul_inv_cancel₀ hw1).symm)] at hd
 
-/-- Pointwise `deriv` formula for coordinate `1` (`[NeZero N]`) at `w`. -/
+/-- Pointwise {name}`deriv` formula for coordinate $`1` ({lean}`[NeZero N]`) at {lean}`w`. -/
 theorem deriv_one [NeZero N] (hF : IsPolylogTowerGerm N F w) :
     deriv (fun u => F u 1) w = (1 - w)⁻¹ := hF.hasDerivAt_one.deriv
 
-/-- Pointwise derivative of coordinate `i.succ` (`(i : ℕ) ≠ 0`) at `w`. -/
+/-- Pointwise derivative of coordinate {lean}`i.succ` ($`(i : \mathbb{N}) \ne 0`) at {lean}`w`. -/
 theorem hasDerivAt_succ (hF : IsPolylogTowerGerm N F w) {i : Fin N} (hi : (i : ℕ) ≠ 0) :
     HasDerivAt (fun u => F u i.succ) (F w i.castSucc / w) w := by
   have hd := (analyticAt_pi_iff.1 hF.analyticAt i.succ).differentiableAt.hasDerivAt
   have h0 := (hF.eventually_deriv_succ i).self_of_nhds; simp only [hi, ↓reduceIte] at h0
   rwa [mul_left_cancel₀ hF.ne_zero (h0.trans (mul_div_cancel₀ _ hF.ne_zero).symm)] at hd
 
-/-- Pointwise `deriv` formula for coordinate `i.succ` (`(i : ℕ) ≠ 0`) at `w`. -/
+/-- Pointwise {name}`deriv` formula for coordinate {lean}`i.succ` ($`(i : \mathbb{N}) \ne 0`) at
+{lean}`w`. -/
 theorem deriv_succ (hF : IsPolylogTowerGerm N F w) {i : Fin N} (hi : (i : ℕ) ≠ 0) :
     deriv (fun u => F u i.succ) w = F w i.castSucc / w := (hF.hasDerivAt_succ hi).deriv
 
-/-- Truncating an `N`-tower germ to height `M` (`M + 1 ≤ N + 1`) gives an `M`-tower germ. -/
+/-- Truncating an {lean}`N`-tower germ to height {lean}`M` ($`M + 1 \le N + 1`) gives an
+{lean}`M`-tower germ. -/
 theorem castLE {M : ℕ} (h : M + 1 ≤ N + 1) (hF : IsPolylogTowerGerm N F w) :
     IsPolylogTowerGerm M (fun z i => F z (Fin.castLE h i)) w where
   analyticAt := AnalyticAt.pi fun _ => analyticAt_pi_iff.1 hF.analyticAt _
   eventually_exp_zero := hF.eventually_exp_zero
   eventually_deriv_succ i := hF.eventually_deriv_succ (Fin.castLE (Nat.le_of_succ_le_succ h) i)
 
-/-- **Persistence of the tower differential system along analytic continuation.** If `f` is an
-analytic continuation along `c` over a preconnected set `s` starting at an `IsPolylogTowerGerm` at
-`c t₀`, then `f t₁` is an `IsPolylogTowerGerm` at `c t₁`. -/
+/-- *Persistence of the tower differential system along analytic continuation.* If {lean}`f` is an
+analytic continuation along {lean}`c` over a preconnected set {lean}`s` starting at an
+{name}`IsPolylogTowerGerm` at {lean}`c t₀`, then {lean}`f t₁` is an {name}`IsPolylogTowerGerm` at
+{lean}`c t₁`. -/
 theorem of_isAnalyticContinuationAlong {X : Type*} [TopologicalSpace X] {s : Set X} {t₀ t₁ : X}
     (hs : IsPreconnected s) (ht₀ : t₀ ∈ s) (ht₁ : t₁ ∈ s) {c : X → ℂ}
     {f : X → ℂ → Fin (N + 1) → ℂ} (hf : IsAnalyticContinuationAlong f c s)
@@ -225,8 +243,9 @@ theorem of_isAnalyticContinuationAlong {X : Type*} [TopologicalSpace X] {s : Set
       (.const hf.continuousOn fun _ _ => analyticAt_const) hs ht₀ ht₁ h0).mono
       fun _ => sub_eq_zero.mp
 
-/-- **Initial-value uniqueness for `IsPolylogTowerGerm`.** Two `N`-tower germs at `w` agree on
-a neighborhood of `w` if and only if they have the same value at `w`. -/
+/-- *Initial-value uniqueness for {name}`IsPolylogTowerGerm`.* Two {lean}`N`-tower germs at
+{lean}`w` agree on a neighborhood of {lean}`w` if and only if they have the same value at {lean}`w`.
+-/
 theorem eventuallyEq_iff_eq (hF : IsPolylogTowerGerm N F w) (hG : IsPolylogTowerGerm N G w) :
     (F =ᶠ[𝓝 w] G) ↔ F w = G w := by
   refine ⟨EventuallyEq.eq_of_nhds, fun hFG => ?_⟩
@@ -265,8 +284,9 @@ theorem eventuallyEq_iff_eq (hF : IsPolylogTowerGerm N F w) (hG : IsPolylogTower
       (fun z hz => (hball (mem_ball.mp hz)).2.2) (mem_ball_self hδ) (congrFun hFG j.succ)
     exact hj_succ ▸ eventually_of_mem (Metric.ball_mem_nhds w hδ) heqOn
 
-/-- Appending a coordinate `g` satisfying the `(M + 1)`-th tower differential equation at `w` to
-an `M`-tower germ `G'` yields an `(M + 1)`-tower germ `fun z => Fin.lastCases (g z) (G' z)`. -/
+/-- Appending a coordinate {lean}`g` satisfying the $`(M + 1)`-th tower differential equation at
+{lean}`w` to an {lean}`M`-tower germ {lean}`G'` yields an $`(M + 1)`-tower germ
+{lean}`(fun z => Fin.lastCases (g z) (G' z) : ℂ → Fin (M + 1 + 1) → ℂ)`. -/
 theorem lastCases {M : ℕ} {G' : ℂ → Fin (M + 1) → ℂ} {g : ℂ → ℂ} {w : ℂ}
     (hG' : IsPolylogTowerGerm M G' w) (hg : AnalyticAt ℂ g w)
     (hode : ∀ᶠ z in 𝓝 w,
@@ -345,8 +365,9 @@ private theorem exists_analyticOnNhd_ball_succ {M : ℕ} {w : ℂ} {r : ℝ} (h0
   exact ⟨fun z => Fin.lastCases (g z) (G' z), fun z hz => (hGt z hz).analyticAt,
     by ext i; refine Fin.lastCases (by simp [hgw]) (fun _ => by simp) i, hGt⟩
 
-/-- Any `v : Fin (N + 1) → ℂ` with `exp (v 0) = w` extends to an analytic `IsPolylogTowerGerm N`
-function `G` on any disc `ball w r` avoiding `0` (and `1` when `N ≠ 0`), satisfying `G w = v`. -/
+/-- Any {lean}`v : Fin (N + 1) → ℂ` with $`\exp(v(0)) = w` extends to an analytic
+{lean}`IsPolylogTowerGerm N` function $`G` on any disc {lean}`ball w r` avoiding $`0` (and $`1` when
+$`N \ne 0`), satisfying $`G(w) = v`. -/
 theorem exists_analyticOnNhd_ball_of_exp_eq {N : ℕ} {w : ℂ} {r : ℝ}
     (v : Fin (N + 1) → ℂ) (hv0 : Complex.exp (v 0) = w)
     (h0 : 0 ∉ ball w r) (h1 : N ≠ 0 → 1 ∉ ball w r) :
@@ -371,8 +392,9 @@ namespace IsPolylogTowerGerm
 
 variable {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ} {w : ℂ}
 
-/-- Any `IsPolylogTowerGerm N F w` extends analytically as an `IsPolylogTowerGerm N` on any disc
-`ball w r` avoiding `0` (and `1` when `N ≠ 0`), agreeing with `F` near `w`. -/
+/-- Any {lean}`IsPolylogTowerGerm N F w` extends analytically as an {lean}`IsPolylogTowerGerm N` on
+any disc {lean}`ball w r` avoiding $`0` (and $`1` when $`N \ne 0`), agreeing with {lean}`F` near
+{lean}`w`. -/
 theorem exists_analyticOnNhd_ball (hF : IsPolylogTowerGerm N F w) {r : ℝ}
     (h0 : 0 ∉ ball w r) (h1 : N ≠ 0 → 1 ∉ ball w r) :
     ∃ G : ℂ → Fin (N + 1) → ℂ, AnalyticOnNhd ℂ G (ball w r) ∧ (G =ᶠ[𝓝 w] F) ∧
@@ -382,8 +404,8 @@ theorem exists_analyticOnNhd_ball (hF : IsPolylogTowerGerm N F w) {r : ℝ}
   obtain ⟨G, hGan, hGw, hGt⟩ := exists_analyticOnNhd_ball_of_exp_eq (F w) hF.exp_zero h0 h1
   exact ⟨G, hGan, ((hGt w (mem_ball_self hr)).eventuallyEq_iff_eq hF).mpr hGw, hGt⟩
 
-/-- Any `IsPolylogTowerGerm N F (c 0)` analytically continues along any continuous path
-`c : I → ℂ` avoiding `0` (and `1` when `N ≠ 0`). -/
+/-- Any {lean}`IsPolylogTowerGerm N F (c 0)` analytically continues along any continuous path
+$`c : I \to \mathbb{C}` avoiding $`0` (and $`1` when $`N \ne 0`). -/
 theorem continuesAlong {c : I → ℂ} (hF : IsPolylogTowerGerm N F (c 0)) (hc : Continuous c)
     (hc0 : ∀ t, c t ≠ 0) (hc1 : N ≠ 0 → ∀ t, c t ≠ 1) : ContinuesAlong F c := by
   let S : Set I := {b | ∃ f : I → ℂ → Fin (N + 1) → ℂ,
@@ -425,20 +447,21 @@ theorem continuesAlong {c : I → ℂ} (hF : IsPolylogTowerGerm N F (c 0)) (hc :
     ⟨_, hf_ext.mono fun t _ => ht₂_one ▸ mem_Iic.mpr (Subtype.coe_le_coe.mp t.property.right),
       hf_ext0⟩
 
-/-- Any `IsPolylogTowerGerm N F w` continues inside `{z : ℂ | z ≠ 0 ∧ z ≠ 1}`. -/
+/-- Any {lean}`IsPolylogTowerGerm N F w` continues inside {lean}`{z : ℂ | z ≠ 0 ∧ z ≠ 1}`. -/
 theorem continuesInside (hF : IsPolylogTowerGerm N F w) :
     ContinuesInside F {z : ℂ | z ≠ 0 ∧ z ≠ 1} w :=
   ContinuesInside.of_forall fun _ hc hcU hc0 =>
     (hc0 ▸ hF).continuesAlong hc (fun t => (hcU t).1) (fun _ t => (hcU t).2)
 
-/-- At height `0` (`Log z` alone), `F` continues inside `{z : ℂ | z ≠ 0}`. -/
+/-- At height $`0` ($`\operatorname{Log}(z)` alone), {lean}`F` continues inside
+{lean}`{z : ℂ | z ≠ 0}`. -/
 theorem continuesInside_zero {F : ℂ → Fin 1 → ℂ} (hF : IsPolylogTowerGerm 0 F w) :
     ContinuesInside F {z : ℂ | z ≠ 0} w :=
   ContinuesInside.of_forall fun _ hc hcU hc0 =>
     (hc0 ▸ hF).continuesAlong hc hcU (fun h => absurd rfl h)
 
-/-- Composing `H.universalCoverBranch` with any local continuous section `sec` near `u`
-satisfies `IsPolylogTowerGerm N (H.universalCoverBranch ∘ sec) u`. -/
+/-- Composing {lean}`H.universalCoverBranch` with any local continuous section {lean}`sec` near
+{lean}`u` satisfies {lean}`IsPolylogTowerGerm N (H.universalCoverBranch ∘ sec) u`. -/
 theorem universalCoverBranch_comp_of_continuousAt {U : Set ℂ} {z₀ : U}
     (hF : IsPolylogTowerGerm N F (z₀ : ℂ)) (H : ContinuesInside F U (z₀ : ℂ))
     {sec : ℂ → UniversalCover z₀} {u : ℂ} (hsec : ContinuousAt sec u)
@@ -453,8 +476,8 @@ theorem universalCoverBranch_comp_of_continuousAt {U : Set ℂ} {z₀ : U}
 
 end IsPolylogTowerGerm
 
-/-- Given `v : Fin (N + 1) → ℂ` with `exp (v 0) = w` (and `w ≠ 1` if `N ≠ 0`), there exists
-an `IsPolylogTowerGerm N F w` with initial value `F w = v`. -/
+/-- Given {lean}`v : Fin (N + 1) → ℂ` with $`\exp(v(0)) = w` (and $`w \ne 1` if $`N \ne 0`), there
+exists an {forward_lean}`IsPolylogTowerGerm N F w` with initial value $`F(w) = v`. -/
 theorem exists_isPolylogTowerGerm {N : ℕ} {w : ℂ} (v : Fin (N + 1) → ℂ)
     (hv0 : Complex.exp (v 0) = w) (hw1 : N ≠ 0 → w ≠ 1) :
     ∃ F : ℂ → Fin (N + 1) → ℂ, IsPolylogTowerGerm N F w ∧ F w = v := by
@@ -462,8 +485,9 @@ theorem exists_isPolylogTowerGerm {N : ℕ} {w : ℂ} (v : Fin (N + 1) → ℂ)
   obtain ⟨G, -, hGw, hGt⟩ := exists_analyticOnNhd_ball_of_exp_eq v hv0 h0 h1
   exact ⟨G, hGt w (mem_ball_self hr), hGw⟩
 
-/-- **The principal polylogarithm tower `polylogTower N` satisfies `IsPolylogTowerGerm N`** at
-every `w ∈ Complex.slitPlane` with `N ≠ 0 → 1 - w ∈ Complex.slitPlane`. -/
+/-- *The principal polylogarithm tower {lean}`polylogTower N` satisfies
+{lean}`IsPolylogTowerGerm N`* at every {lean}`w ∈ Complex.slitPlane` with
+{lean}`N ≠ 0 → 1 - w ∈ Complex.slitPlane`. -/
 theorem isPolylogTowerGerm_polylogTower (N : ℕ) {w : ℂ} (hw0 : w ∈ Complex.slitPlane)
     (hw1 : N ≠ 0 → 1 - w ∈ Complex.slitPlane) : IsPolylogTowerGerm N (polylogTower N) w where
   analyticAt := AnalyticAt.pi fun i => by
@@ -484,7 +508,8 @@ theorem isPolylogTowerGerm_polylogTower (N : ℕ) {w : ℂ} (hw0 : w ∈ Complex
         mul_deriv_polylog_add_one (i : ℕ) hz]
       exact (polylogTower_apply_of_ne_zero z (i := i.castSucc) (by simpa using hi)).symm
 
-/-- `polylogTower N` is complex analytic on `{z | z ∈ slitPlane ∧ (N ≠ 0 → 1 - z ∈ slitPlane)}`. -/
+/-- {lean}`polylogTower N` is complex analytic on
+{lean}`{z : ℂ | z ∈ Complex.slitPlane ∧ (N ≠ 0 → 1 - z ∈ Complex.slitPlane)}`. -/
 theorem analyticOnNhd_polylogTower (N : ℕ) : AnalyticOnNhd ℂ (polylogTower N)
     {z : ℂ | z ∈ Complex.slitPlane ∧ (N ≠ 0 → 1 - z ∈ Complex.slitPlane)} :=
   fun _ hz => (isPolylogTowerGerm_polylogTower N hz.1 hz.2).analyticAt

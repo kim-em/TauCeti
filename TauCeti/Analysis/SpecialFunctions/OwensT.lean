@@ -7,40 +7,45 @@ module
 
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Owen's T function
 
 This file defines Owen's T function
-`T(h, a) = (2π)⁻¹ * ∫ t in 0..a, exp (-h ^ 2 * (1 + t ^ 2) / 2) / (1 + t ^ 2)`
-and develops its real-variable theory: joint continuity and measurability, evenness in `h`,
-oddness in `a`, the value `T(0, a) = arctan a / (2π)`, the derivative in `a`, and the bound
-`|T(h, a)| ≤ |arctan a| * exp (-h ^ 2 / 2) / (2π)`, which gives the limits `T(h, a) → 0` as
-`h → ±∞`.
+$`T(h, a) = (2\pi)^{-1} \int_0^a \frac{\exp(-h^2 (1 + t^2) / 2)}{1 + t^2} \, dt` and develops its
+real-variable theory: joint continuity and measurability, evenness in $`h`, oddness in $`a`, the
+value $`T(0, a) = \operatorname{arctan}(a) / (2\pi)`, the derivative in $`a`, and the bound
+$`|T(h, a)| \le |\operatorname{arctan}(a)| \cdot \exp(-h^2 / 2) / (2\pi)`, which gives the limits
+$`T(h, a) \to 0` as $`h \to \pm\infty`.
 
 Owen's T function arises in bivariate Gaussian probabilities and expresses the cumulative
-distribution function of the standard skew-normal law with shape `α` as `Φ(x) - 2 * T(x, α)`,
-where `Φ` is the standard Gaussian cdf. The derivative in `h`, which involves the standard Gaussian
-density and cdf, and the skew-normal identities are in
-`TauCeti.Probability.Distributions.Gaussian.OwensT`.
+distribution function of the standard skew-normal law with shape $`\alpha` as
+$`\Phi(x) - 2 \cdot T(x, \alpha)`, where $`\Phi` is the standard Gaussian cdf. The derivative in
+$`h`, which involves the standard Gaussian density and cdf, and the skew-normal identities are in
+{module -checked}`TauCeti.Probability.Distributions.Gaussian.OwensT`.
 
 ## Main declarations
 
-* `Real.owensT` — Owen's T function.
-* `Real.continuous_owensT` and `Real.measurable_owensT` — joint continuity and measurability.
-* `Real.owensT_neg_left` and `Real.owensT_neg_right` — evenness in `h` and oddness in `a`.
-* `Real.owensT_zero_left` — `T(0, a) = arctan a / (2π)`.
-* `Real.hasDerivAt_intervalIntegral_owensT` — differentiation in the first argument under the
-  integral defining Owen's T function.
-* `Real.hasDerivAt_owensT_right` — the derivative in `a`.
-* `Real.abs_owensT_le`, `Real.tendsto_owensT_atTop` and `Real.tendsto_owensT_atBot` — the
-  Gaussian bound and the limits in `h`.
+* {forward}`Real.owensT` — Owen's T function.
+* {forward}`Real.continuous_owensT` and {forward}`Real.measurable_owensT` — joint continuity and
+  measurability.
+* {forward}`Real.owensT_neg_left` and {forward}`Real.owensT_neg_right` — evenness in $`h` and
+  oddness in $`a`.
+* {forward}`Real.owensT_zero_left` — $`T(0, a) = \operatorname{arctan}(a) / (2\pi)`.
+* {forward}`Real.hasDerivAt_intervalIntegral_owensT` — differentiation in the first argument under
+  the integral defining Owen's T function.
+* {forward}`Real.hasDerivAt_owensT_right` — the derivative in $`a`.
+* {forward}`Real.abs_owensT_le`, {forward}`Real.tendsto_owensT_atTop` and
+  {forward}`Real.tendsto_owensT_atBot` — the Gaussian bound and the limits in $`h`.
 
 ## References
 
-* D. B. Owen, *Tables for computing bivariate normal probabilities*, Annals of Mathematical
+* D. B. Owen, _Tables for computing bivariate normal probabilities_, Annals of Mathematical
   Statistics 27 (1956), 1075–1090.
-* A. Azzalini and A. Capitanio, *The Skew-Normal and Related Families*, Cambridge University
+* A. Azzalini and A. Capitanio, _The Skew-Normal and Related Families_, Cambridge University
   Press, 2014.
 -/
 
@@ -59,10 +64,10 @@ private theorem abs_owensT_integrand_le (h t : ℝ) :
   gcongr
   nlinarith [mul_nonneg (sq_nonneg h) (sq_nonneg t)]
 
-/-- **Owen's T function**,
-`T(h, a) = (2π)⁻¹ * ∫ t in 0..a, exp (-h ^ 2 * (1 + t ^ 2) / 2) / (1 + t ^ 2)`.
+/-- *Owen's T function*,
+$`T(h, a) = (2\pi)^{-1} \int_0^a \frac{\exp(-h^2 (1 + t^2) / 2)}{1 + t^2} \, dt`.
 
-The integral is oriented, so `T(h, a)` has the sign of `a`. -/
+The integral is oriented, so $`T(h, a)` has the sign of {lean}`a`. -/
 def owensT (h a : ℝ) : ℝ :=
   (2 * π)⁻¹ * ∫ t in (0 : ℝ)..a, rexp (-h ^ 2 * (1 + t ^ 2) / 2) / (1 + t ^ 2)
 
@@ -70,8 +75,8 @@ theorem owensT_def (h a : ℝ) :
     owensT h a = (2 * π)⁻¹ * ∫ t in (0 : ℝ)..a, rexp (-h ^ 2 * (1 + t ^ 2) / 2) / (1 + t ^ 2) :=
   (rfl)
 
-/-- The derivative in `h` of the integral defining Owen's T function is
-`∫ t in 0..a, -h * exp (-h ^ 2 * (1 + t ^ 2) / 2)`. -/
+/-- The derivative in {lean}`h` of the integral defining Owen's T function is
+{lean}`∫ t in 0..a, -h * exp (-h ^ 2 * (1 + t ^ 2) / 2)`. -/
 theorem hasDerivAt_intervalIntegral_owensT (h a : ℝ) :
     HasDerivAt (fun x => ∫ t in (0 : ℝ)..a, rexp (-x ^ 2 * (1 + t ^ 2) / 2) / (1 + t ^ 2))
       (∫ t in (0 : ℝ)..a, -h * rexp (-h ^ 2 * (1 + t ^ 2) / 2)) h := by
@@ -121,12 +126,12 @@ theorem _root_.Measurable.owensT {α : Type*} [MeasurableSpace α] {f g : α →
     (hf : Measurable f) (hg : Measurable g) : Measurable fun x => Real.owensT (f x) (g x) :=
   (measurable_owensT.comp (hf.prodMk hg) :)
 
-/-- Owen's T function is even in `h`. -/
+/-- Owen's T function is even in {lean}`h`. -/
 @[simp]
 theorem owensT_neg_left (h a : ℝ) : owensT (-h) a = owensT h a := by
   simp [owensT_def]
 
-/-- Owen's T function is odd in `a`. -/
+/-- Owen's T function is odd in {lean}`a`. -/
 @[simp]
 theorem owensT_neg_right (h a : ℝ) : owensT h (-a) = -owensT h a := by
   have hcomp := intervalIntegral.integral_comp_neg (a := 0) (b := a)
@@ -138,13 +143,13 @@ theorem owensT_neg_right (h a : ℝ) : owensT h (-a) = -owensT h a := by
 theorem owensT_zero_right (h : ℝ) : owensT h 0 = 0 := by
   simp [owensT_def]
 
-/-- At `h = 0` Owen's T function is `arctan a / (2π)`. -/
+/-- At $`h = 0` Owen's T function is $`\operatorname{arctan}(a) / (2\pi)`. -/
 @[simp]
 theorem owensT_zero_left (a : ℝ) : owensT 0 a = arctan a / (2 * π) := by
   simp [owensT_def, integral_inv_one_add_sq, div_eq_inv_mul]
 
 /-- The derivative of Owen's T function in its second argument is
-`exp (-h ^ 2 * (1 + a ^ 2) / 2) / (2π * (1 + a ^ 2))`. -/
+$`\exp (-h^2 \cdot (1 + a^2) / 2) / (2\pi \cdot (1 + a^2))`. -/
 theorem hasDerivAt_owensT_right (h a : ℝ) :
     HasDerivAt (owensT h) (rexp (-h ^ 2 * (1 + a ^ 2) / 2) / (2 * π * (1 + a ^ 2))) a := by
   have hcont : Continuous fun t : ℝ => rexp (-h ^ 2 * (1 + t ^ 2) / 2) / (1 + t ^ 2) :=
@@ -154,8 +159,8 @@ theorem hasDerivAt_owensT_right (h a : ℝ) :
     exact owensT_def h u
   · field_simp
 
-/-- Owen's T function is bounded by `|arctan a| * exp (-h ^ 2 / 2) / (2π)`, that is, by
-`|T(0, a)| * exp (-h ^ 2 / 2)`. -/
+/-- Owen's T function is bounded by {lean}`|arctan a| * exp (-h ^ 2 / 2) / (2 * π)`, that is, by
+$`|T(0, a)| \cdot \exp (-h^2 / 2)`. -/
 theorem abs_owensT_le (h a : ℝ) : |owensT h a| ≤ |arctan a| * rexp (-h ^ 2 / 2) / (2 * π) := by
   -- The integrand is dominated by `exp (-h ^ 2 / 2) * (1 + t ^ 2)⁻¹`, whose integral over
   -- `[0, a]` is `exp (-h ^ 2 / 2) * arctan a`.
@@ -173,7 +178,7 @@ theorem abs_owensT_le (h a : ℝ) : |owensT h a| ≤ |arctan a| * rexp (-h ^ 2 /
   have := pi_pos
   gcongr
 
-/-- Owen's T function tends to `0` as `h → ∞`. -/
+/-- Owen's T function tends to $`0` as $`h \to \infty`. -/
 theorem tendsto_owensT_atTop (a : ℝ) : Tendsto (fun h => owensT h a) atTop (𝓝 0) := by
   have hsq : Tendsto (fun h : ℝ => h ^ 2 / 2) atTop atTop :=
     (tendsto_pow_atTop two_ne_zero).atTop_div_const two_pos
@@ -183,7 +188,7 @@ theorem tendsto_owensT_atTop (a : ℝ) : Tendsto (fun h => owensT h a) atTop (�
     simpa using (hexp.const_mul |arctan a|).div_const (2 * π)
   exact squeeze_zero_norm (fun h => abs_owensT_le h a) hbound
 
-/-- Owen's T function tends to `0` as `h → -∞`. -/
+/-- Owen's T function tends to $`0` as $`h \to -\infty`. -/
 theorem tendsto_owensT_atBot (a : ℝ) : Tendsto (fun h => owensT h a) atBot (𝓝 0) :=
   ((tendsto_owensT_atTop a).comp tendsto_neg_atBot_atTop).congr fun h => owensT_neg_left h a
 

@@ -8,33 +8,36 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-point Stroock–Varopoulos inequality
 
-For `0 ≤ a, b` and `q ≥ 1`,
-`4 (q - 1) / q² · (b ^ (q / 2) - a ^ (q / 2))² ≤ (b ^ (q - 1) - a ^ (q - 1)) (b - a)`.
+For $`0 \le a, b` and $`q \ge 1`,
+$`4 (q - 1) / q^2 \cdot (b^{q / 2} - a^{q / 2})^2 \le (b^{q - 1} - a^{q - 1}) (b - a)`.
 
 This is the pointwise inequality behind the Stroock–Varopoulos inequality
-`E(g, g ^ (q - 1)) ≥ 4 (q - 1) / q² · E(g ^ (q / 2))` for the Dirichlet form `E` of a Markov
-chain and a nonnegative function `g`, which compares the energy that appears when an `L^q` norm is
-differentiated along a Markov semigroup with the energy of `g ^ (q / 2)`. It is the step of Gross's
+$`E(g, g^{q - 1}) \ge 4 (q - 1) / q^2 \cdot E(g^{q / 2})` for the Dirichlet form $`E` of a Markov
+chain and a nonnegative function $`g`, which compares the energy that appears when an $`L^q` norm is
+differentiated along a Markov semigroup with the energy of $`g^{q / 2}`. It is the step of Gross's
 theorem that passes from a logarithmic Sobolev inequality to hypercontractivity.
 
-The proof writes `b ^ (q / 2) - a ^ (q / 2)` as the integral of `(q / 2) s ^ (q / 2 - 1)` over
-`[a, b]` and applies the Cauchy–Schwarz inequality
-`TauCeti.sq_setIntegral_le_measureReal_mul_setIntegral_sq` to `s ↦ s ^ (q / 2 - 1)`, whose
-square `s ^ (q - 2)` integrates to `(b ^ (q - 1) - a ^ (q - 1)) / (q - 1)`.
+The proof writes $`b^{q / 2} - a^{q / 2}` as the integral of $`(q / 2) s^{q / 2 - 1}` over $`[a, b]`
+and applies the Cauchy–Schwarz inequality
+{name}`TauCeti.sq_setIntegral_le_measureReal_mul_setIntegral_sq` to $`s \mapsto s^{q / 2 - 1}`,
+whose square $`s^{q - 2}` integrates to $`(b^{q - 1} - a^{q - 1}) / (q - 1)`.
 
 ## Main declarations
 
-* `Real.mul_sq_rpow_div_two_sub_rpow_div_two_le`: the inequality above.
+* {forward}`Real.mul_sq_rpow_div_two_sub_rpow_div_two_le`: the inequality above.
 
 ## References
 
-* D. Aldous and J. A. Fill, *Reversible Markov chains and random walks on graphs*, Chapter 8,
+* D. Aldous and J. A. Fill, _Reversible Markov chains and random walks on graphs_, Chapter 8,
   Section 4.
-* N. Th. Varopoulos, *Hardy–Littlewood theory for semigroups*, Journal of Functional Analysis
+* N. Th. Varopoulos, _Hardy–Littlewood theory for semigroups_, Journal of Functional Analysis
   63 (1985), 240–260.
 -/
 
@@ -44,7 +47,7 @@ open MeasureTheory intervalIntegral
 
 namespace Real
 
-/-- The main case `1 < q`, `a < b` of `Real.mul_sq_rpow_div_two_sub_rpow_div_two_le`. -/
+/-- The main case $`1 < q`, $`a < b` of {forward}`Real.mul_sq_rpow_div_two_sub_rpow_div_two_le`. -/
 private theorem mul_sq_rpow_div_two_sub_rpow_div_two_le_of_lt {a b q : ℝ} (ha : 0 ≤ a)
     (hab : a < b) (hq : 1 < q) :
     4 * (q - 1) / q ^ 2 * (b ^ (q / 2) - a ^ (q / 2)) ^ 2 ≤
@@ -76,8 +79,8 @@ private theorem mul_sq_rpow_div_two_sub_rpow_div_two_le_of_lt {a b q : ℝ} (ha 
     _ ≤ (q - 1) * ((b - a) * (B / (q - 1))) := by gcongr
     _ = B * (b - a) := by field_simp
 
-/-- **The two-point Stroock–Varopoulos inequality.** For `0 ≤ a, b` and `1 ≤ q`,
-`4 (q - 1) / q² · (b ^ (q / 2) - a ^ (q / 2))² ≤ (b ^ (q - 1) - a ^ (q - 1)) (b - a)`. -/
+/-- *The two-point Stroock–Varopoulos inequality.* For $`0 \le a, b` and $`1 \le q`,
+$`4 (q - 1) / q^2 \cdot (b^{q / 2} - a^{q / 2})^2 \le (b^{q - 1} - a^{q - 1}) (b - a)`. -/
 theorem mul_sq_rpow_div_two_sub_rpow_div_two_le {a b q : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hq : 1 ≤ q) :
     4 * (q - 1) / q ^ 2 * (b ^ (q / 2) - a ^ (q / 2)) ^ 2 ≤

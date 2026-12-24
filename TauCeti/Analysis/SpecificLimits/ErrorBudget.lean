@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.Order.PositiveSequence
 
+set_option doc.verso true
+
 /-!
 # Summable error budgets with decreasing tolerances
 
@@ -15,7 +17,7 @@ to zero, choose decreasing tolerances below arbitrary positive control bounds. E
 pointwise reduction of those tolerances respects a prescribed weighted absolute-error budget.
 No monotonicity of the error functions, or boundedness of the weights, is required.
 
-The construction uses Mathlib's `posSumOfEncodable` to allocate the total budget.
+The construction uses Mathlib's {name}`posSumOfEncodable` to allocate the total budget.
 -/
 
 public section
@@ -26,7 +28,7 @@ open scoped Topology
 namespace TauCeti
 
 /-- Choose a strictly decreasing positive accuracy schedule below given controls so that all
-further positive reductions have summable weighted absolute errors with total at most `E`.
+further positive reductions have summable weighted absolute errors with total at most {lean}`E`.
 The weights are arbitrary real numbers, and the error functions need only tend to zero from
 the right; neither positivity nor monotonicity of those functions is required. -/
 theorem exists_strictAnti_errorBudget {f : ℕ → ℝ → ℝ} {b : ℕ → ℝ} {E : ℝ}

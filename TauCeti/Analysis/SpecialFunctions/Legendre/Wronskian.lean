@@ -12,45 +12,51 @@ import TauCeti.Analysis.ODE.Complex.Wronskian
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wronskians of solutions of the associated Legendre equation
 
-The associated Legendre equation (DLMF 14.2.2, 14.21.1) of degree `ν` and order `μ` is
-`(1 - z²) w'' - 2 z w' + (ν (ν + 1) - μ² / (1 - z²)) w = 0`,
-which is the Sturm–Liouville equation `((1 - z²) w')' + q w = 0` with
-`q = ν (ν + 1) - μ² / (1 - z²)`. A solution on an open set `V ⊆ ℂ` is a function complex
-differentiable on `V` that satisfies the equation at each point of `V`, with `deriv` and
-`deriv^[2]`; the equation is not packaged as a predicate. The Wronskian `𝒲{f, g}` is written out
-as `f z * deriv g z - deriv f z * g z`.
+The associated Legendre equation (DLMF 14.2.2, 14.21.1) of degree $`\nu` and order $`\mu` is
+$`(1 - z^2) w'' - 2 z w' + (\nu (\nu + 1) - \mu^2 / (1 - z^2)) w = 0`, which is the Sturm–Liouville
+equation $`((1 - z^2) w')' + q w = 0` with $`q = \nu (\nu + 1) - \mu^2 / (1 - z^2)`. A solution on
+an open set $`V \subseteq \mathbb{C}` is a function complex differentiable on $`V` that satisfies
+the equation at each point of $`V`, with {name}`deriv` and {lean}`(deriv^[2] : (ℂ → ℂ) → ℂ → ℂ)`;
+the equation is not packaged as a predicate. The Wronskian $`\mathcal{W}\{f, g\}` is written out as
+$`f(z) \cdot \operatorname{deriv}(g, z) - \operatorname{deriv}(f, z) \cdot g(z)`.
 
-This file proves the facts about Wronskians that replace the general theory of linear
-differential equations for the Legendre functions: Lagrange's identity, Abel's identity, and the
-span criterion. By Abel's identity the Wronskian of two solutions is `C / (1 - z²)` with a constant
-`C`, which can be read off from the behaviour of the solutions at a singular point; by the span
-criterion a solution is a combination of a fundamental pair with constant coefficients, which can
-be fixed from values or limits. Lagrange's and Abel's identities are the special cases of the
-corresponding identities for Sturm–Liouville equations in `TauCeti.Analysis.ODE.Wronskian`, and
-the span criterion is the case of `IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`
-whose leading coefficient `1 - z²` is nonzero off `{1, -1}`.
+This file proves the facts about Wronskians that replace the general theory of linear differential
+equations for the Legendre functions: Lagrange's identity, Abel's identity, and the span criterion.
+By Abel's identity the Wronskian of two solutions is $`C / (1 - z^2)` with a constant $`C`, which
+can be read off from the behaviour of the solutions at a singular point; by the span criterion a
+solution is a combination of a fundamental pair with constant coefficients, which can be fixed from
+values or limits. Lagrange's and Abel's identities are the special cases of the corresponding
+identities for Sturm–Liouville equations in {module}`TauCeti.Analysis.ODE.Wronskian`, and the span
+criterion is the case of {name}`IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation` whose
+leading coefficient $`1 - z^2` is nonzero off {lean}`({1, -1} : Set ℂ)`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_one_sub_sq_mul_wronskian_of_legendreEquation`: Lagrange's identity: if `f`
-  solves the equation with `(ν₁, μ₁)` and `g` with `(ν₂, μ₂)`, then `(1 - z²) 𝒲{f, g}` has
-  derivative `((ν₁ - ν₂) (ν₁ + ν₂ + 1) - (μ₁² - μ₂²) / (1 - z²)) f g`.
-* `TauCeti.one_sub_sq_mul_wronskian_eq_of_legendreEquation`: Abel's identity: for two solutions
-  with the same `(ν, μ)` on a preconnected open set, `(1 - z²) 𝒲{f, g}` is constant.
-* `TauCeti.wronskian_ne_zero_of_legendreEquation`: on a preconnected open set, the Wronskian of
-  two solutions is nowhere zero as soon as it is nonzero at one point `z₀` with `z₀ ≠ ±1`.
-* `TauCeti.exists_eq_mul_add_mul_of_legendreEquation`: the span criterion: on a preconnected
-  open set, two solutions whose Wronskian is nonzero at one point span all solutions.
+* {forward}`TauCeti.hasDerivAt_one_sub_sq_mul_wronskian_of_legendreEquation`: Lagrange's identity:
+  if $`f` solves the equation with $`(\nu_1, \mu_1)` and $`g` with $`(\nu_2, \mu_2)`, then
+  $`(1 - z^2) \mathcal{W}\{f, g\}` has derivative
+  $`((\nu_1 - \nu_2) (\nu_1 + \nu_2 + 1) - (\mu_1^2 - \mu_2^2) / (1 - z^2)) f g`.
+* {forward}`TauCeti.one_sub_sq_mul_wronskian_eq_of_legendreEquation`: Abel's identity: for two
+  solutions with the same $`(\nu, \mu)` on a preconnected open set, $`(1 - z^2) \mathcal{W}\{f, g\}`
+  is constant.
+* {forward}`TauCeti.wronskian_ne_zero_of_legendreEquation`: on a preconnected open set, the
+  Wronskian of two solutions is nowhere zero as soon as it is nonzero at one point $`z_0` with
+  $`z_0 \ne \pm1`.
+* {forward}`TauCeti.exists_eq_mul_add_mul_of_legendreEquation`: the span criterion: on a
+  preconnected open set, two solutions whose Wronskian is nonzero at one point span all solutions.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 5 §12.3.
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §14.2 and §14.21,
-  <https://dlmf.nist.gov/14.2>.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Ch. 5 §12.3.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §14.2 and §14.21,
+  {url}`https://dlmf.nist.gov/14.2`.
 -/
 
 public section
@@ -60,7 +66,8 @@ namespace TauCeti
 variable {f g w : ℂ → ℂ} {V : Set ℂ}
 
 /-- The associated Legendre equation in the expanded Sturm–Liouville form
-`(1 - z²) w'' + (-2z) w' + q w = 0` used by `TauCeti.hasDerivAt_mul_wronskian_of_sturmLiouville`. -/
+$`(1 - z^2) w'' + (-2z) w' + q w = 0` used by
+{name}`TauCeti.hasDerivAt_mul_wronskian_of_sturmLiouville`. -/
 private theorem legendreEquation_sturmLiouville {ν μ z : ℂ}
     (hw : (1 - z ^ 2) * deriv^[2] w z - 2 * z * deriv w z +
       (ν * (ν + 1) - μ ^ 2 / (1 - z ^ 2)) * w z = 0) :
@@ -69,15 +76,16 @@ private theorem legendreEquation_sturmLiouville {ν μ z : ℂ}
   rw [Function.iterate_succ_apply', Function.iterate_one] at hw
   linear_combination hw
 
-/-- The coefficient `1 - z²` of the associated Legendre equation has derivative `-2z`. -/
+/-- The coefficient $`1 - z^2` of the associated Legendre equation has derivative $`-2z`. -/
 private theorem hasDerivAt_one_sub_sq (z : ℂ) : HasDerivAt (fun x : ℂ ↦ 1 - x ^ 2) (-2 * z) z := by
   convert (hasDerivAt_pow 2 z).const_sub 1 using 1
   ring
 
-/-- **Lagrange's identity for the associated Legendre equation.** If `f` solves the associated
-Legendre equation with degree `ν₁` and order `μ₁` at `z`, and `g` with degree `ν₂` and order `μ₂`,
-both analytic at `z`, then `(1 - z²) 𝒲{f, g}` has derivative
-`((ν₁ - ν₂) (ν₁ + ν₂ + 1) - (μ₁² - μ₂²) / (1 - z²)) f g` at `z`. -/
+/-- *Lagrange's identity for the associated Legendre equation.* If {lean}`f` solves the associated
+Legendre equation with degree {lean}`ν₁` and order {lean}`μ₁` at {lean}`z`, and {lean}`g` with
+degree {lean}`ν₂` and order {lean}`μ₂`, both analytic at {lean}`z`, then
+$`(1 - z^2) \mathcal{W}\{f, g\}` has derivative
+$`((\nu_1 - \nu_2) (\nu_1 + \nu_2 + 1) - (\mu_1^2 - \mu_2^2) / (1 - z^2)) f g` at {lean}`z`. -/
 theorem hasDerivAt_one_sub_sq_mul_wronskian_of_legendreEquation {ν₁ μ₁ ν₂ μ₂ z : ℂ}
     (hf : AnalyticAt ℂ f z) (hg : AnalyticAt ℂ g z)
     (hfe : (1 - z ^ 2) * deriv^[2] f z - 2 * z * deriv f z +
@@ -91,9 +99,10 @@ theorem hasDerivAt_one_sub_sq_mul_wronskian_of_legendreEquation {ν₁ μ₁ ν�
     (legendreEquation_sturmLiouville hfe) (legendreEquation_sturmLiouville hge) using 1
   ring
 
-/-- **Abel's identity for the associated Legendre equation** (Olver, Ch. 5 §12.3): for two
-solutions `f`, `g` of the associated Legendre equation with the same degree `ν` and order `μ` on a
-preconnected open set `V`, the product `(1 - z²) 𝒲{f, g}(z)` is constant on `V`. -/
+/-- *Abel's identity for the associated Legendre equation* (Olver, Ch. 5 §12.3): for two solutions
+{lean}`f`, {lean}`g` of the associated Legendre equation with the same degree {lean}`ν` and order
+{lean}`μ` on a preconnected open set {lean}`V`, the product $`(1 - z^2) \mathcal{W}\{f, g\}(z)` is
+constant on {lean}`V`. -/
 theorem one_sub_sq_mul_wronskian_eq_of_legendreEquation {ν μ : ℂ} (hV : IsOpen V)
     (hVc : IsPreconnected V) (hf : DifferentiableOn ℂ f V) (hg : DifferentiableOn ℂ g V)
     (hfe : ∀ z ∈ V, (1 - z ^ 2) * deriv^[2] f z - 2 * z * deriv f z +
@@ -108,9 +117,9 @@ theorem one_sub_sq_mul_wronskian_eq_of_legendreEquation {ν μ : ℂ} (hV : IsOp
     (fun z hz ↦ legendreEquation_sturmLiouville (hfe z hz))
     (fun z hz ↦ legendreEquation_sturmLiouville (hge z hz)) hx hz
 
-/-- On a preconnected open set `V`, the Wronskian `𝒲{f, g}` of two solutions of the associated
-Legendre equation with the same degree `ν` and order `μ` vanishes nowhere on `V` as soon as it is
-nonzero at one point `z₀ ∈ V` with `1 - z₀² ≠ 0`. -/
+/-- On a preconnected open set {lean}`V`, the Wronskian $`\mathcal{W}\{f, g\}` of two solutions of
+the associated Legendre equation with the same degree {lean}`ν` and order {lean}`μ` vanishes nowhere
+on {lean}`V` as soon as it is nonzero at one point $`z_0 \in V` with $`1 - z_0^2 \ne 0`. -/
 theorem wronskian_ne_zero_of_legendreEquation {ν μ : ℂ} (hV : IsOpen V) (hVc : IsPreconnected V)
     (hf : DifferentiableOn ℂ f V) (hg : DifferentiableOn ℂ g V)
     (hfe : ∀ z ∈ V, (1 - z ^ 2) * deriv^[2] f z - 2 * z * deriv f z +
@@ -125,10 +134,11 @@ theorem wronskian_ne_zero_of_legendreEquation {ν μ : ℂ} (hV : IsOpen V) (hVc
   rw [h, mul_zero] at this
   exact mul_ne_zero hz₀' hW this.symm
 
-/-- **Span criterion for the associated Legendre equation.** On a preconnected open set `V`, if
-two solutions `f`, `g` of the associated Legendre equation with degree `ν` and order `μ` have
-nonzero Wronskian `𝒲{f, g}` at one point `z₀ ∈ V`, then every solution `w` on `V` with the same
-`ν` and `μ` is `α f + β g` on `V`, with constants `α`, `β`. -/
+/-- *Span criterion for the associated Legendre equation.* On a preconnected open set {lean}`V`, if
+two solutions {lean}`f`, {lean}`g` of the associated Legendre equation with degree {lean}`ν` and
+order {lean}`μ` have nonzero Wronskian $`\mathcal{W}\{f, g\}` at one point $`z_0 \in V`, then every
+solution {lean}`w` on {lean}`V` with the same {lean}`ν` and {lean}`μ` is $`\alpha f + \beta g` on
+{lean}`V`, with constants $`\alpha`, $`\beta`. -/
 theorem exists_eq_mul_add_mul_of_legendreEquation {ν μ : ℂ} (hV : IsOpen V)
     (hVc : IsPreconnected V)
     (hf : DifferentiableOn ℂ f V) (hg : DifferentiableOn ℂ g V) (hw : DifferentiableOn ℂ w V)

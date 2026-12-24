@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absorbing a fractional power of the left side
 
-After Hölder's inequality one often reaches `S ≤ C A ^ (1/p) S ^ (1 - 1/p)`, with the unknown `S`
-on both sides. For `0 < p`, `0 ≤ C` and `0 ≤ A`, the factor `S ^ (1 - 1/p)` can be absorbed:
-`S ≤ C ^ p A`. For `S > 0` divide by `S ^ (1 - 1/p)` to get `S ^ (1/p) ≤ C A ^ (1/p)` and raise
-both sides to the power `p`; for `S ≤ 0` the conclusion holds because its right side is
-nonnegative. This is the closing step of Hardy-type inequalities proved through Hölder's
-inequality, such as `TauCeti.sum_range_hardy_weighted_le`. It is the real-valued,
-raised-to-the-power form of `ENNReal.rpow_one_sub_le_of_le_mul_rpow`.
+After Hölder's inequality one often reaches $`S \le C A^{1/p} S^{1 - 1/p}`, with the unknown $`S` on
+both sides. For $`0 < p`, $`0 \le C` and $`0 \le A`, the factor $`S^{1 - 1/p}` can be absorbed:
+$`S \le C^p A`. For $`S > 0` divide by $`S^{1 - 1/p}` to get $`S^{1/p} \le C A^{1/p}` and raise both
+sides to the power $`p`; for $`S \le 0` the conclusion holds because its right side is nonnegative.
+This is the closing step of Hardy-type inequalities proved through Hölder's inequality, such as
+{name (scope := "TauCeti.Analysis.Inequalities.Hardy.WeightedSeries")}`TauCeti.sum_range_hardy_weighted_le`.
+It is the real-valued, raised-to-the-power form of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Pow.NNReal")}`ENNReal.rpow_one_sub_le_of_le_mul_rpow`.
 
-The same absorption holds strictly in `ℝ≥0∞`, with no sign conditions: if
-`S < C (A ^ (1/p) S ^ (1 - 1/p))`, then `S < C ^ p A`. This closes the duality proof of Copson's
-inequality, `TauCeti.tsum_copson_lt`.
+The same absorption holds strictly in $`\mathbb{R}\ge0\infty`, with no sign conditions: if
+$`S < C (A^{1/p} S^{1 - 1/p})`, then $`S < C^p A`. This closes the duality proof of Copson's
+inequality, {name (scope := "TauCeti.Analysis.Inequalities.Hardy.Copson")}`TauCeti.tsum_copson_lt`.
 
 ## Main results
 
-* `Real.le_rpow_mul_of_le_mul_rpow_mul_rpow`: if `S ≤ C (A ^ (1/p) S ^ (1 - 1/p))` with `0 < p`,
-  `0 ≤ C` and `0 ≤ A`, then `S ≤ C ^ p A`.
-* `ENNReal.lt_rpow_mul_of_lt_mul_rpow_mul_rpow`: in `ℝ≥0∞`, if `S < C (A ^ (1/p) S ^ (1 - 1/p))`
-  with `0 < p`, then `S < C ^ p A`.
+* {forward}`Real.le_rpow_mul_of_le_mul_rpow_mul_rpow`: if $`S \le C (A^{1/p} S^{1 - 1/p})` with
+  $`0 < p`, $`0 \le C` and $`0 \le A`, then $`S \le C^p A`.
+* {forward}`ENNReal.lt_rpow_mul_of_lt_mul_rpow_mul_rpow`: in $`\mathbb{R}\ge0\infty`, if
+  $`S < C (A^{1/p} S^{1 - 1/p})` with $`0 < p`, then $`S < C^p A`.
 -/
 
 public section
 
 namespace Real
 
-/-- **Absorbing `S ^ (1 - 1/p)`.** For `0 < p`, `0 ≤ C` and `0 ≤ A`, if
-`S ≤ C (A ^ (1/p) S ^ (1 - 1/p))`, then `S ≤ C ^ p A`. -/
+/-- *Absorbing $`S^{1 - 1/p}`.* For $`0 < p`, $`0 \le C` and $`0 \le A`, if
+$`S \le C (A^{1/p} S^{1 - 1/p})`, then $`S \le C^p A`. -/
 theorem le_rpow_mul_of_le_mul_rpow_mul_rpow {p C A S : ℝ} (hp : 0 < p) (hC : 0 ≤ C) (hA : 0 ≤ A)
     (h : S ≤ C * (A ^ p⁻¹ * S ^ (1 - p⁻¹))) : S ≤ C ^ p * A := by
   rcases le_or_gt S 0 with hS | hSpos
@@ -57,8 +61,8 @@ end Real
 
 namespace ENNReal
 
-/-- **Absorbing `S ^ (1 - 1/p)`, strict form in `ℝ≥0∞`.** For `0 < p`, if
-`S < C (A ^ (1/p) S ^ (1 - 1/p))`, then `S < C ^ p A`. -/
+/-- *Absorbing $`S^{1 - 1/p}`, strict form in $`\mathbb{R}\ge0\infty`.* For $`0 < p`, if
+$`S < C (A^{1/p} S^{1 - 1/p})`, then $`S < C^p A`. -/
 theorem lt_rpow_mul_of_lt_mul_rpow_mul_rpow {p : ℝ} (hp : 0 < p) {C A S : ℝ≥0∞}
     (h : S < C * (A ^ p⁻¹ * S ^ (1 - p⁻¹))) : S < C ^ p * A := by
   rcases eq_or_ne S 0 with rfl | hS0

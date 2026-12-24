@@ -10,21 +10,24 @@ public import TauCeti.MeasureTheory.Integral.TruncatedPower
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.Spline.BSpline.DividedDifference
 import TauCeti.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The B-spline as a Peano kernel
 
-`Monotone.dividedDifference_eq_integral_bSpline` expresses a divided difference on
-nondecreasing knots with distinct endpoints. For a function of class `C^(n + 1)` on
-an open set containing the knot span, it integrates the derivative of order `n + 1`
-against the degree-`n` B-spline and divides by `n!` times the span length.
-It combines `TauCeti.bSpline_eq_dividedDifference` with
-`Monotone.dividedDifference_eq_integral_dividedDifference_truncatedPower` to replace
+{forward}`Monotone.dividedDifference_eq_integral_bSpline` expresses a divided difference on
+nondecreasing knots with distinct endpoints. For a function of class $`C^{n + 1}` on
+an open set containing the knot span, it integrates the derivative of order $`n + 1`
+against the degree-$`n` B-spline and divides by $`n!` times the span length.
+It combines {name}`TauCeti.bSpline_eq_dividedDifference` with
+{name}`Monotone.dividedDifference_eq_integral_dividedDifference_truncatedPower` to replace
 point evaluations and derivatives at multiple knots by a single integral.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993,
   Chapter 4, (7.16), p. 123 and Chapter 5, (2.1) and (2.7).
 -/
 
@@ -34,9 +37,9 @@ open Set
 
 namespace TauCeti
 
-/-- **The B-spline as a Peano kernel.** For a function of class `C^(n + 1)` near the
-knot span, the divided difference of order `n + 1` is the integral of its derivative
-of order `n + 1` against the degree-`n` B-spline, divided by the product of `n!` and
+/-- *The B-spline as a Peano kernel.* For a function of class $`C^{n + 1}` near the
+knot span, the divided difference of order $`n + 1` is the integral of its derivative
+of order $`n + 1` against the degree-{lean}`n` B-spline, divided by the product of $`n!` and
 the span length. The knots must be nondecreasing and the span must have positive length. -/
 theorem _root_.Monotone.dividedDifference_eq_integral_bSpline {t : ℕ → ℝ}
     (ht : Monotone t) (n i : ℕ)

@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of sines over arithmetic progressions of step two
 
-This file records the product form of the sum of `sin ((d + 2 j + 1) x)` over `j < n`:
-`sin x * ∑ j < n, sin ((d + 2 j + 1) x) = sin (n x) * sin ((n + d) x)`.
-Dividing by `sin x ^ 2`, it is the Clebsch–Gordan product rule
-`U (n - 1) * U (n + d - 1) = ∑ j < n, U (d + 2 j)` for the functions
-`U m (x) = sin ((m + 1) x) / sin x`, the Chebyshev polynomials of the second kind at `cos x`.
+This file records the product form of the sum of $`\sin((d + 2j + 1)x)` over $`j < n`:
+$`\sin x \cdot \sum_{j < n} \sin((d + 2j + 1)x) = \sin(nx) \cdot \sin((n + d)x)`.
+Dividing by $`\sin x^2`, it is the Clebsch–Gordan product rule
+$`U(n - 1) \cdot U(n + d - 1) = \sum_{j < n} U(d + 2j)` for the functions
+$`U_m(x) = \sin((m + 1)x) / \sin x`, the Chebyshev polynomials of the second kind at $`\cos x`.
 
 ## Main statements
 
-* `Real.sin_mul_sum_sin_add_two_mul`: the identity above, a consequence of Mathlib's
-  `Real.sin_mul_sum_sin`.
+* {forward}`Real.sin_mul_sum_sin_add_two_mul`: the identity above, a consequence of Mathlib's
+  {name}`Real.sin_mul_sum_sin`.
 -/
 
 public section
 
 namespace Real
 
-/-- `sin x * ∑ j < n, sin ((d + 2 j + 1) x) = sin (n x) * sin ((n + d) x)`. -/
+/-- $`\sin x \cdot \sum_{j < n} \sin((d + 2j + 1)x) = \sin(nx) \cdot \sin((n + d)x)`. -/
 theorem sin_mul_sum_sin_add_two_mul (x : ℝ) (d n : ℕ) :
     sin x * ∑ j ∈ Finset.range n, sin ((((d + 2 * j : ℕ) : ℝ) + 1) * x) =
       sin ((n : ℝ) * x) * sin (((n + d : ℕ) : ℝ) * x) := by

@@ -12,48 +12,59 @@ import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.InvLog
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Principal-value and regularized integral representations of `li`
+# Principal-value and regularized integral representations of
+{forward_lean (ns := TauCeti.Real)}`li`
 
-This file recovers the classical Cauchy principal-value and exponential-integral (`Ei (log x)`)
-characterizations of `TauCeti.Real.li` from the globally convergent series definition in
-`TauCeti.Analysis.SpecialFunctions.LogIntegral.Unoffset`, and supplies pole-subtracted and
-symmetrically folded Lebesgue integrals that avoid principal-value limits when evaluating `li x`
-and `li 2`:
+This file recovers the classical Cauchy principal-value and exponential-integral
+($`\operatorname{Ei}(\log x)`) characterizations of {name}`TauCeti.Real.li` from the globally
+convergent series definition in {module}`TauCeti.Analysis.SpecialFunctions.LogIntegral.Unoffset`,
+and supplies pole-subtracted and symmetrically folded Lebesgue integrals that avoid principal-value
+limits when evaluating {forward_lean (ns := TauCeti.Real)}`li x` and
+{forward_lean (ns := TauCeti.Real)}`li 2`:
 
-* On `(0, 1)`, `li x = ∫ t in 0..x, (log t)⁻¹` as an ordinary Lebesgue interval integral.
-* On `(1, ∞)`, `li x` is the Cauchy principal value
-  `lim_{ε → 0⁺} (∫ t in 0..(1 - ε), (log t)⁻¹ + ∫ t in (1 + ε)..x, (log t)⁻¹)`.
-* In exponential-integral coordinates `t = e^u`, `∫ u in Iic y, exp u / u = li (exp y)` for
-  `y < 0`, `li (exp y) = γ + log |y| + ∫ u in 0..y, (exp u - 1) / u` for all `y : ℝ`, and
-  `∫ u in (-ε⁻¹)..(-ε), exp u / u + ∫ u in ε..y, exp u / u → li (exp y)` as `ε → 0⁺` for `y > 0`.
-* Subtracting `(t - 1)⁻¹` cancels the pole at `t = 1` and gives the absolutely convergent
-  representation `li x = log |x - 1| + ∫ t in 0..x, ((log t)⁻¹ - (t - 1)⁻¹)` for all `x > 0`,
-  `x ≠ 1`.
-* Folding around `t = 1` gives the symmetric integral
-  `li 2 = ∫ u in 0..1, ((log (1 + u))⁻¹ + (log (1 - u))⁻¹)`.
+* On $`(0, 1)`, {forward_lean (ns := TauCeti.Real)}`li x = ∫ t in 0..x, (Real.log t)⁻¹` as an
+  ordinary Lebesgue interval integral.
+* On $`(1, \infty)`, {forward_lean (ns := TauCeti.Real)}`li x` is the Cauchy principal value
+  $`\lim_{\varepsilon \to 0^+} \left(\int_0^{1 - \varepsilon} (\log t)^{-1}\,dt + \int_{1 + \varepsilon}^{x} (\log t)^{-1}\,dt\right)`.
+* In exponential-integral coordinates $`t = e^u`,
+  {forward_lean (ns := TauCeti.Real)}`∫ u in Set.Iic y, Real.exp u / u = li (Real.exp y)` for
+  $`y < 0`, $`\operatorname{li}(\exp(y)) = \gamma + \log|y| + \int_0^y \frac{\exp(u) - 1}{u}\,du`
+  for all $`y : \mathbb{R}`, and
+  $`\int_{-\varepsilon^{-1}}^{-\varepsilon} \frac{\exp(u)}{u}\,du + \int_{\varepsilon}^{y} \frac{\exp(u)}{u}\,du \to \operatorname{li}(\exp(y))`
+  as $`\varepsilon \to 0^+` for $`y > 0`.
+* Subtracting $`(t - 1)^{-1}` cancels the pole at $`t = 1` and gives the absolutely convergent
+  representation
+  {forward_lean (ns := TauCeti.Real)}`li x = Real.log |x - 1| + ∫ t in 0..x, ((Real.log t)⁻¹ - (t - 1)⁻¹)`
+  for all $`x > 0`, $`x \ne 1`.
+* Folding around $`t = 1` gives the symmetric integral
+  {forward_lean (ns := TauCeti.Real)}`li 2 = ∫ u in (0 : ℝ)..1, ((Real.log (1 + u))⁻¹ + (Real.log (1 - u))⁻¹)`.
 
 ## Main declarations
 
-* `TauCeti.Real.li_eq_integral_inv_log` — ordinary integral on `(0, 1)`.
-* `TauCeti.Real.tendsto_li_sub_of_tendsto_abs_log_div`,
-  `TauCeti.Real.tendsto_li_one_add_sub_one_sub`, and
-  `TauCeti.Real.tendsto_integral_inv_log_principalValue` — cancellation of logarithmic divergences
-  and Cauchy principal value on `(1, ∞)`.
-* `TauCeti.Real.hasDerivAt_li_exp`, `TauCeti.Real.tendsto_li_exp_atBot`,
-  `TauCeti.Real.integral_exp_div_eq_li_exp_sub`, `TauCeti.Real.integral_Iic_exp_div_eq_li_exp`,
-  `TauCeti.Real.li_exp`, and `TauCeti.Real.tendsto_integral_exp_div_principalValue` —
-  exponential-integral forms.
-* `TauCeti.Real.li_eq_log_abs_sub_one_add_integral` — absolutely convergent regularized integral.
-* `TauCeti.Real.li_two_eq_integral_inv_log_one_add_add_inv_log_one_sub` — symmetric integral for
-  `li 2`.
+* {forward}`TauCeti.Real.li_eq_integral_inv_log` — ordinary integral on $`(0, 1)`.
+* {forward}`TauCeti.Real.tendsto_li_sub_of_tendsto_abs_log_div`,
+  {forward}`TauCeti.Real.tendsto_li_one_add_sub_one_sub`, and
+  {forward}`TauCeti.Real.tendsto_integral_inv_log_principalValue` — cancellation of logarithmic
+  divergences and Cauchy principal value on $`(1, \infty)`.
+* {forward}`TauCeti.Real.hasDerivAt_li_exp`, {forward}`TauCeti.Real.tendsto_li_exp_atBot`,
+  {forward}`TauCeti.Real.integral_exp_div_eq_li_exp_sub`,
+  {forward}`TauCeti.Real.integral_Iic_exp_div_eq_li_exp`, {forward}`TauCeti.Real.li_exp`, and
+  {forward}`TauCeti.Real.tendsto_integral_exp_div_principalValue` — exponential-integral forms.
+* {forward}`TauCeti.Real.li_eq_log_abs_sub_one_add_integral` — absolutely convergent regularized
+  integral.
+* {forward}`TauCeti.Real.li_two_eq_integral_inv_log_one_add_add_inv_log_one_sub` — symmetric
+  integral for {forward_lean (ns := TauCeti.Real)}`li 2`.
 
 ## References
 
-* F. W. J. Olver et al., *NIST Digital Library of Mathematical Functions*, §6.2 (Exponential,
+* F. W. J. Olver et al., _NIST Digital Library of Mathematical Functions_, §6.2 (Exponential,
   Logarithmic, Sine, and Cosine Integrals).
-* H. Davenport, *Multiplicative Number Theory*, Chapters 7 and 18.
+* H. Davenport, _Multiplicative Number Theory_, Chapters 7 and 18.
 -/
 
 public section
@@ -65,8 +76,8 @@ namespace TauCeti.Real
 
 /-! ### Principal value and exponential-integral representations -/
 
-/-- On `(0, 1)`, the unoffset logarithmic integral is the ordinary integral
-`li x = ∫ t in 0..x, (log t)⁻¹`. -/
+/-- On $`(0, 1)`, the unoffset logarithmic integral is the ordinary integral
+{lean}`li x = ∫ t in 0..x, (log t)⁻¹`. -/
 theorem li_eq_integral_inv_log {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     li x = ∫ t in (0 : ℝ)..x, (log t)⁻¹ := by
   simpa using (intervalIntegral.integral_eq_sub_of_hasDerivAt_of_tendsto hx0
@@ -75,8 +86,9 @@ theorem li_eq_integral_inv_log {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     tendsto_li_nhdsGT_zero
     ((continuousAt_li hx0 hx1.ne).tendsto.mono_left nhdsWithin_le_nhds)).symm
 
-/-- If `f x → 1`, `g x → 1`, and `|log (f x)| / |log (g x)| → 1` along a filter `l`, then the
-logarithmic divergences and entire-part series cancel so `li (f x) - li (g x) → 0`. -/
+/-- If $`f x \to 1`, $`g x \to 1`, and $`|\log (f x)| / |\log (g x)| \to 1` along a filter
+{lean}`l`, then the logarithmic divergences and entire-part series cancel so
+$`\operatorname{li}(f(x)) - \operatorname{li}(g(x)) \to 0`. -/
 theorem tendsto_li_sub_of_tendsto_abs_log_div {α : Type*} {l : Filter α} {f g : α → ℝ}
     (hf : Tendsto f l (𝓝 1)) (hg : Tendsto g l (𝓝 1))
     (hr : Tendsto (fun x ↦ |log (f x)| / |log (g x)|) l (𝓝 1)) :
@@ -102,8 +114,9 @@ theorem tendsto_li_sub_of_tendsto_abs_log_div {α : Type*} {l : Filter α} {f g 
   rw [li_eq_add_log_abs, li_eq_add_log_abs]
   ring
 
-/-- Symmetric cancellation of the logarithmic divergences of `li (1 + ε)` and `li (1 - ε)` as
-`ε → 0⁺`: `li (1 + ε) - li (1 - ε) → 0`. -/
+/-- Symmetric cancellation of the logarithmic divergences of $`li (1 + \varepsilon)` and
+$`li (1 - \varepsilon)` as $`\varepsilon \to 0^+`:
+$`li (1 + \varepsilon) - li (1 - \varepsilon) \to 0`. -/
 theorem tendsto_li_one_add_sub_one_sub :
     Tendsto (fun ε : ℝ ↦ li (1 + ε) - li (1 - ε)) (𝓝[>] 0) (𝓝 0) := by
   have hp_lim : Tendsto (fun ε : ℝ ↦ 1 + ε) (𝓝[>] 0) (𝓝 1) := by
@@ -129,8 +142,9 @@ theorem tendsto_li_one_add_sub_one_sub :
     field_simp [hε0.ne']
   exact tendsto_li_sub_of_tendsto_abs_log_div hp_lim hm_lim hlog_ratio
 
-/-- **Cauchy principal value representation of `li` on `(1, ∞)`**:
-`∫ t in 0..(1 - ε), (log t)⁻¹ + ∫ t in (1 + ε)..x, (log t)⁻¹ → li x` as `ε → 0⁺`. -/
+/-- *Cauchy principal value representation of {name}`li` on $`(1, \infty)`*:
+$`\int_0^{1 - \varepsilon} (\log t)^{-1}\,dt + \int_{1 + \varepsilon}^{x} (\log t)^{-1}\,dt \to \operatorname{li}(x)`
+as $`\varepsilon \to 0^+`. -/
 theorem tendsto_integral_inv_log_principalValue {x : ℝ} (hx : 1 < x) :
     Tendsto
       (fun ε : ℝ ↦ (∫ t in (0 : ℝ)..(1 - ε), (log t)⁻¹) + ∫ t in (1 + ε)..x, (log t)⁻¹)
@@ -144,19 +158,21 @@ theorem tendsto_integral_inv_log_principalValue {x : ℝ} (hx : 1 < x) :
     integral_inv_log_eq_li_sub_li (by linarith) hx]
   ring
 
-/-- In exponential coordinates, `t ↦ li (exp t)` has derivative `exp u / u` at every `u ≠ 0`. -/
+/-- In exponential coordinates, {lean}`fun t : ℝ ↦ li (exp t)` has derivative {lean}`exp u / u` at
+every $`u \ne 0`. -/
 theorem hasDerivAt_li_exp {u : ℝ} (hu : u ≠ 0) :
     HasDerivAt (fun t : ℝ ↦ li (exp t)) (exp u / u) u := by
   have hne : exp u ≠ 1 := fun h ↦ hu (by simpa [log_exp] using congrArg log h)
   have h := (hasDerivAt_li (exp_pos u) hne).comp u (hasDerivAt_exp u)
   simpa only [Function.comp_def, log_exp, div_eq_mul_inv, mul_comm] using h
 
-/-- `li (exp t) → 0` as `t → -∞`. -/
+/-- $`li(\exp t) \to 0` as $`t \to -\infty`. -/
 theorem tendsto_li_exp_atBot : Tendsto (fun t : ℝ ↦ li (exp t)) atBot (𝓝 0) :=
   tendsto_li_nhdsGT_zero.comp (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
     tendsto_exp_atBot (Eventually.of_forall exp_pos))
 
-/-- On any closed interval avoiding `0`, `∫ u in a..b, exp u / u = li (exp b) - li (exp a)`. -/
+/-- On any closed interval avoiding $`0`, {lean}`∫ u in a..b, exp u / u = li (exp b) - li (exp a)`.
+-/
 theorem integral_exp_div_eq_li_exp_sub {a b : ℝ} (h0 : (0 : ℝ) ∉ uIcc a b) :
     (∫ u in a..b, exp u / u) = li (exp b) - li (exp a) := by
   refine intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t : ℝ ↦ li (exp t))
@@ -165,22 +181,24 @@ theorem integral_exp_div_eq_li_exp_sub {a b : ℝ} (h0 : (0 : ℝ) ∉ uIcc a b)
   have hu0 : u ≠ 0 := fun h ↦ h0 (h ▸ hu)
   fun_prop (disch := assumption)
 
-/-- Exponential-integral form of `li` on `(0, 1)`: for `y < 0`,
-`∫ u in Iic y, exp u / u = li (exp y)`. -/
+/-- Exponential-integral form of {name}`li` on $`(0, 1)`: for $`y < 0`,
+{lean}`∫ u in Iic y, exp u / u = li (exp y)`. -/
 theorem integral_Iic_exp_div_eq_li_exp {y : ℝ} (hy : y < 0) :
     (∫ u in Iic y, exp u / u) = li (exp y) := by
   simpa using integral_Iic_of_hasDerivAt_of_tendsto'
     (fun u hu ↦ hasDerivAt_li_exp (lt_of_le_of_lt hu hy).ne)
     (integrableOn_exp_div_Iic hy) tendsto_li_exp_atBot
 
-/-- **Exponential-integral representation via the regularized integrand** `(exp u - 1) / u`:
-for every `y : ℝ`, `li (exp y) = γ + log |y| + ∫ u in 0..y, (exp u - 1) / u`. -/
+/-- *Exponential-integral representation via the regularized integrand* $`(\exp u - 1) / u`: for
+every $`y : \mathbb{R}`, {forward_lean}`li (exp y) = γ + log |y| + ∫ u in 0..y, (exp u - 1) / u`. -/
 theorem li_exp (y : ℝ) :
     li (exp y) = eulerMascheroniConstant + log |y| + ∫ u in (0 : ℝ)..y, (exp u - 1) / u := by
   rw [li_eq_add_log_abs, log_exp, integral_exp_sub_one_div_eq_tsum]
 
-/-- **Exponential-integral principal value representation of `li` on `(1, ∞)`**: for `y > 0`,
-`∫ u in (-ε⁻¹)..(-ε), exp u / u + ∫ u in ε..y, exp u / u → li (exp y)` as `ε → 0⁺`. -/
+/-- *Exponential-integral principal value representation of {name}`li` on $`(1, \infty)`*: for
+$`y > 0`,
+$`\int_{-\varepsilon^{-1}}^{-\varepsilon} \frac{\exp(u)}{u}\,du + \int_{\varepsilon}^{y} \frac{\exp(u)}{u}\,du \to \operatorname{li}(\exp(y))`
+as $`\varepsilon \to 0^+`. -/
 theorem tendsto_integral_exp_div_principalValue {y : ℝ} (hy : 0 < y) :
     Tendsto
       (fun ε : ℝ ↦ (∫ u in (-ε⁻¹)..(-ε), exp u / u) + ∫ u in ε..y, exp u / u)
@@ -220,8 +238,8 @@ theorem tendsto_integral_exp_div_principalValue {y : ℝ} (hy : 0 < y) :
 
 /-! ### Absolutely convergent integral representations -/
 
-/-- **Absolutely convergent integral representation of `li`**: for every `x > 0`, `x ≠ 1`,
-`li x = log |x - 1| + ∫ t in 0..x, ((log t)⁻¹ - (t - 1)⁻¹)`. -/
+/-- *Absolutely convergent integral representation of {name}`li`*: for every $`x > 0`, $`x \ne 1`,
+{lean}`li x = log |x - 1| + ∫ t in 0..x, ((log t)⁻¹ - (t - 1)⁻¹)`. -/
 theorem li_eq_log_abs_sub_one_add_integral {x : ℝ} (hx0 : 0 < x) (hx1 : x ≠ 1) :
     li x = log |x - 1| + ∫ t in (0 : ℝ)..x, ((log t)⁻¹ - (t - 1)⁻¹) := by
   rcases lt_or_gt_of_ne hx1 with hx_lt | hx_gt
@@ -265,10 +283,10 @@ theorem li_eq_log_abs_sub_one_add_integral {x : ℝ} (hx0 : 0 < x) (hx1 : x ≠ 
       ring
     linarith [tendsto_nhds_unique h1 h2]
 
-/-! ### Symmetric integral representation for `li 2` -/
+/-! ### Symmetric integral representation for {lean}`li 2` -/
 
-/-- **Symmetric absolutely convergent integral for `li 2`**:
-`li 2 = ∫ u in 0..1, ((log (1 + u))⁻¹ + (log (1 - u))⁻¹)`. -/
+/-- *Symmetric absolutely convergent integral for {lean}`li 2`*:
+{lean}`li 2 = ∫ u in 0..1, ((log (1 + u))⁻¹ + (log (1 - u))⁻¹)`. -/
 theorem li_two_eq_integral_inv_log_one_add_add_inv_log_one_sub :
     li 2 = ∫ u in (0 : ℝ)..1, ((log (1 + u))⁻¹ + (log (1 - u))⁻¹) := by
   have hreg := li_eq_log_abs_sub_one_add_integral two_pos (by norm_num)

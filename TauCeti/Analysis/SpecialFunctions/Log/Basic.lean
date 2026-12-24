@@ -6,100 +6,109 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about the real logarithm
 
-* `Real.log_div_pos`: for `0 < r < c` the logarithm `log (c / r)` is positive.
-* `Real.coe_toNNReal_log_one_add`: for `0 ≤ r` the logarithm `log (1 + r)` is nonnegative, so
-  `((log (1 + r)).toNNReal : ℝ) = log (1 + r)`.
-* `Real.abs_log_sub_log_le_log`: two positive reals within a factor `c` of each other have
-  logarithms within `log c`.
-* `Real.log_natCast_floor_le_log`: `log ⌊x⌋₊ ≤ log x` for `x ≥ 1`.
-* `Real.log_natCast_le_log_natCast`: `log` is monotone on the natural numbers, including at `0`.
-* `Real.log_prod_natCast_le_card_mul_log`: `log (∏ i ∈ s, f i) ≤ #s * log N` for natural numbers
-  `f i ≤ N`.
-* `Real.log_one_add_mul_le` and `Real.log_one_add_mul_add_le`: `log (1 + a b)` and
-  `log (1 + a b' + c)` are bounded above by `log (1 + a) + log b` and
-  `log (1 + a) + log (b + c)`, for nonnegative `a`, `b'`, `c`, `b ≥ 1` and `b' + 1 ≤ b`.
-* `Real.mul_log_div`: `x log (x / y) = x log x - x log y` for `y ≠ 0`, including `x = 0`.
-* `NNReal.log_units_mul`: the logarithm of a product of units of `ℝ≥0` is the sum of the
-  logarithms.
-* `TauCeti.one_le_mul_abs_log_div_of_le_abs_sub`: a lower bound on `|log (x / y)|` when
-  positive `x` and `y` are separated by at least `d > 0`.
-* `Real.inv_natCast_add_one_le_abs_log_sub_log`: a lower bound on spacing between logarithms
-  of distinct positive integers.
-* `Real.log_sub_log_le_sub_div` and `Real.log_sub_log_lt_sub_div`: the tangent-line bound
-  `log y - log x ≤ (y - x) / x` for positive `x`, `y`, strict for `y ≠ x`.
-* `Real.mul_log_sub_log_nonneg`: if `0 < a`, `0 < b`, and `0 ≤ c * (b - a)`, then
-  `0 ≤ c * (log b - log a)`.
-* `Real.eq_of_sub_mul_log_sub_log_eq_zero`: for positive `a` and `b`, the product
-  `(a - b) * (log a - log b)` vanishes only for `a = b`.
+* {forward}`Real.log_div_pos`: for $`0 < r < c` the logarithm $`\log (c / r)` is positive.
+* {forward}`Real.coe_toNNReal_log_one_add`: for $`0 \le r` the logarithm $`\log (1 + r)` is
+  nonnegative, so {forward_lean (ns := Real)}`((log (1 + r)).toNNReal : ℝ) = log (1 + r)`.
+* {forward}`Real.abs_log_sub_log_le_log`: two positive reals within a factor $`c` of each other have
+  logarithms within $`\log c`.
+* {forward}`Real.log_natCast_floor_le_log`: $`\log \lfloor x\rfloor_+ \le \log x` for $`x \ge 1`.
+* {forward}`Real.log_natCast_le_log_natCast`: $`\log` is monotone on the natural numbers, including
+  at $`0`.
+* {forward}`Real.log_prod_natCast_le_card_mul_log`:
+  $`\log\left(\prod_{i \in s} f(i)\right) \le \#s \cdot \log N` for natural numbers $`f i \le N`.
+* {forward}`Real.log_one_add_mul_le` and {forward}`Real.log_one_add_mul_add_le`: $`\log(1 + a(b))`
+  and $`\log(1 + a(b') + c)` are bounded above by $`\log (1 + a) + \log b` and
+  $`\log (1 + a) + \log (b + c)`, for nonnegative $`a`, $`b'`, $`c`, $`b \ge 1` and $`b' + 1 \le b`.
+* {forward}`Real.mul_log_div`: $`x \log(x / y) = x \log x - x \log y` for $`y \ne 0`, including
+  $`x = 0`.
+* {forward}`NNReal.log_units_mul`: the logarithm of a product of units of $`\mathbb{R}\ge0` is the
+  sum of the logarithms.
+* {forward}`TauCeti.one_le_mul_abs_log_div_of_le_abs_sub`: a lower bound on $`|\log (x / y)|` when
+  positive $`x` and $`y` are separated by at least $`d > 0`.
+* {forward}`Real.inv_natCast_add_one_le_abs_log_sub_log`: a lower bound on spacing between
+  logarithms of distinct positive integers.
+* {forward}`Real.log_sub_log_le_sub_div` and {forward}`Real.log_sub_log_lt_sub_div`: the
+  tangent-line bound $`\log y - \log x \le (y - x) / x` for positive $`x`, $`y`, strict for
+  $`y \ne x`.
+* {forward}`Real.mul_log_sub_log_nonneg`: if $`0 < a`, $`0 < b`, and $`0 \le c \cdot (b - a)`, then
+  $`0 \le c \cdot (\log b - \log a)`.
+* {forward}`Real.eq_of_sub_mul_log_sub_log_eq_zero`: for positive $`a` and $`b`, the product
+  $`(a - b) \cdot (\log a - \log b)` vanishes only for $`a = b`.
 
-## Upper boundedness of `Real.log` on bounded and compact sets
+## Upper boundedness of {name}`Real.log` on bounded and compact sets
 
-Although `Real.log` is discontinuous at `0`, Lean's conventions `Real.log 0 = 0` and
-`Real.log (-x) = Real.log x` (`Real.log_abs`), combined with `Real.log_le_self`, ensure
-`Real.log y ≤ |y|` for every `y : ℝ`. Consequently, `Real.log '' s` is bounded above for every
-bounded subset `s : Set ℝ`, and `(fun x ↦ Real.log (f x)) '' s` is bounded above whenever `f` is a
-continuous real-valued function on a compact set `s` (even if `f` vanishes or changes sign on `s`).
+Although {name}`Real.log` is discontinuous at $`0`, Lean's conventions {lean}`Real.log 0 = 0` and
+{forward_lean}`Real.log (-x) = Real.log x` ({name}`Real.log_abs`), combined with
+{name}`Real.log_le_self`, ensure {forward_lean}`Real.log y ≤ |y|` for every $`y : \mathbb{R}`.
+Consequently, {forward_lean}`Real.log '' s` is bounded above for every bounded subset $`s` of type
+{lean}`Set ℝ`, and $`(x \mapsto \log(f(x)))(s)` is bounded above whenever $`f` is a continuous
+real-valued function on a compact set $`s` (even if $`f` vanishes or changes sign on $`s`).
 
-Two positive reals within a factor `c` of each other have logarithms within `log c`
-(`Real.abs_log_sub_log_le_log`).
+Two positive reals within a factor $`c` of each other have logarithms within $`\log c`
+({forward}`Real.abs_log_sub_log_le_log`).
 -/
 
 public section
 
 namespace Real
 
-/-- For `0 < r < c` the logarithm `log (c / r)` is positive. -/
+/-- For $`0 < r < c` the logarithm {lean}`log (c / r)` is positive. -/
 theorem log_div_pos {c r : ℝ} (h0 : 0 < r) (hr : r < c) : 0 < log (c / r) :=
   log_pos ((one_lt_div h0).2 hr)
 
-/-- `log ⌊x⌋₊ ≤ log x` for `x ≥ 1`. -/
+/-- {lean}`log ⌊x⌋₊ ≤ log x` for $`x \ge 1`. -/
 theorem log_natCast_floor_le_log {x : ℝ} (hx : 1 ≤ x) : log ⌊x⌋₊ ≤ log x :=
   log_le_log (Nat.cast_pos.mpr (Nat.floor_pos.mpr hx)) (Nat.floor_le (zero_le_one.trans hx))
 
-/-- `log m ≤ log n` for natural numbers `m ≤ n`, including `m = 0`, where `log 0 = 0`. -/
+/-- {lean}`log m ≤ log n` for natural numbers $`m \le n`, including $`m = 0`, where
+{lean}`log 0 = 0`. -/
 theorem log_natCast_le_log_natCast {m n : ℕ} (h : m ≤ n) : log m ≤ log n := by
   rcases m.eq_zero_or_pos with rfl | hm
   · simpa using log_natCast_nonneg n
   · exact log_le_log (Nat.cast_pos.2 hm) (Nat.cast_le.2 h)
 
-/-- For natural numbers `f i ≤ N` indexed by a finset `s`, the logarithm of their product is at
-most `#s * log N`, including when some factor is zero. -/
+/-- For natural numbers $`f i \le N` indexed by a finset {lean}`s`, the logarithm of their product
+is at most {lean}`(s.card : ℝ) * log N`, including when some factor is zero. -/
 theorem log_prod_natCast_le_card_mul_log {ι : Type*} {s : Finset ι} {f : ι → ℕ} {N : ℕ}
     (h : ∀ i ∈ s, f i ≤ N) : log (∏ i ∈ s, (f i : ℝ)) ≤ s.card * log N := by
   have h' := log_natCast_le_log_natCast (Finset.prod_le_pow_card s f N h)
   rwa [Nat.cast_prod, Nat.cast_pow, log_pow] at h'
 
-/-- `x log (x / y) = x log x - x log y` for `y ≠ 0`, including `x = 0` (where both sides vanish
-by `Real.log_zero`). -/
+/-- $`x \log(x / y) = x \log x - x \log y` for $`y \ne 0`, including $`x = 0` (where both sides
+vanish by {name}`Real.log_zero`). -/
 theorem mul_log_div (x : ℝ) {y : ℝ} (hy : y ≠ 0) : x * log (x / y) = x * log x - x * log y := by
   rcases eq_or_ne x 0 with rfl | hx
   · simp
   · rw [log_div hx hy, mul_sub]
 
-/-- `log (1 + a b) ≤ log (1 + a) + log b` for `a ≥ 0` and `b ≥ 1`. -/
+/-- $`\log(1 + a(b)) \le \log(1 + a) + \log b` for $`a \ge 0` and $`b \ge 1`. -/
 theorem log_one_add_mul_le {a b : ℝ} (ha : 0 ≤ a) (hb : 1 ≤ b) :
     log (1 + a * b) ≤ log (1 + a) + log b := by
   rw [← log_mul (by positivity) (by positivity)]
   exact log_le_log (by positivity) (by nlinarith)
 
-/-- `log (1 + a b' + c) ≤ log (1 + a) + log (b + c)` for `a, b', c ≥ 0` and `b' + 1 ≤ b`. -/
+/-- $`\log(1 + a(b') + c) \le \log(1 + a) + \log(b + c)` for $`a, b', c \ge 0` and $`b' + 1 \le b`.
+-/
 theorem log_one_add_mul_add_le {a b b' c : ℝ} (ha : 0 ≤ a) (hb' : 0 ≤ b') (hc : 0 ≤ c)
     (hb : b' + 1 ≤ b) : log (1 + a * b' + c) ≤ log (1 + a) + log (b + c) := by
   rw [← log_mul (by positivity) (by linarith)]
   exact log_le_log (by positivity) (by nlinarith)
 
-/-- The logarithmic time `log (1 + r)` of a nonnegative `r` is nonnegative, so it survives the
-round trip through `ℝ≥0`. -/
+/-- The logarithmic time {lean}`log (1 + r)` of a nonnegative {lean}`r` is nonnegative, so it
+survives the round trip through $`\mathbb{R}\ge0`. -/
 theorem coe_toNNReal_log_one_add {r : ℝ} (hr : 0 ≤ r) :
     ((log (1 + r)).toNNReal : ℝ) = log (1 + r) :=
   coe_toNNReal _ (log_nonneg (by linarith))
 
-/-- Sign transfer through `Real.log`: if `0 < a`, `0 < b`, and `0 ≤ c * (b - a)`, then
-`0 ≤ c * (log b - log a)`. -/
+/-- Sign transfer through {name}`Real.log`: if $`0 < a`, $`0 < b`, and $`0 \le c \cdot (b - a)`,
+then {lean}`0 ≤ c * (log b - log a)`. -/
 theorem mul_log_sub_log_nonneg {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 ≤ c * (b - a)) :
     0 ≤ c * (log b - log a) := by
   rw [mul_nonneg_iff] at hc ⊢
@@ -107,22 +116,23 @@ theorem mul_log_sub_log_nonneg {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 �
   · exact Or.inl ⟨h1, sub_nonneg.mpr ((log_le_log_iff ha hb).mpr (sub_nonneg.mp h2))⟩
   · exact Or.inr ⟨h1, sub_nonpos.mpr ((log_le_log_iff hb ha).mpr (sub_nonpos.mp h2))⟩
 
-/-- For positive `a` and `b`, the product `(a - b) * (log a - log b)` vanishes only for `a = b`. -/
+/-- For positive {lean}`a` and {lean}`b`, the product {lean}`(a - b) * (log a - log b)` vanishes
+only for $`a = b`. -/
 theorem eq_of_sub_mul_log_sub_log_eq_zero {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (h : (a - b) * (log a - log b) = 0) : a = b := by
   rcases mul_eq_zero.1 h with h | h
   · linarith
   · exact log_injOn_pos ha hb (by linarith)
 
-/-- The tangent-line bound for `log` at a positive `x`: `log y - log x ≤ (y - x) / x` for
-positive `y`. -/
+/-- The tangent-line bound for {name}`log` at a positive {lean}`x`:
+{lean}`log y - log x ≤ (y - x) / x` for positive {lean}`y`. -/
 theorem log_sub_log_le_sub_div {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     log y - log x ≤ (y - x) / x := by
   rw [← log_div hy.ne' hx.ne', sub_div, div_self hx.ne']
   exact log_le_sub_one_of_pos (div_pos hy hx)
 
-/-- The strict tangent-line bound for `log` at a positive `x`: `log y - log x < (y - x) / x` for
-positive `y ≠ x`. -/
+/-- The strict tangent-line bound for {name}`log` at a positive {lean}`x`:
+{lean}`log y - log x < (y - x) / x` for positive $`y \ne x`. -/
 theorem log_sub_log_lt_sub_div {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : y ≠ x) :
     log y - log x < (y - x) / x := by
   rw [← log_div hy.ne' hx.ne', sub_div, div_self hx.ne']
@@ -131,7 +141,7 @@ theorem log_sub_log_lt_sub_div {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : y �
 end Real
 
 open scoped NNReal in
-/-- The logarithm of a product of units of `ℝ≥0` is the sum of the logarithms. -/
+/-- The logarithm of a product of units of $`\mathbb{R}\ge0` is the sum of the logarithms. -/
 theorem NNReal.log_units_mul (u v : ℝ≥0ˣ) :
     Real.log ((u * v : ℝ≥0ˣ) : ℝ≥0) = Real.log (u : ℝ≥0) + Real.log (v : ℝ≥0) := by
   rw [Units.val_mul, NNReal.coe_mul, Real.log_mul (by simp) (by simp)]
@@ -140,8 +150,8 @@ namespace TauCeti
 
 open Real
 
-/-- If positive `x` and `y` differ by at least `d > 0`, then `|log (x / y)|` is at least
-`1 / (1 + y / d)`. -/
+/-- If positive {lean}`x` and {lean}`y` differ by at least $`d > 0`, then {lean}`|log (x / y)|` is
+at least $`1 / (1 + y / d)`. -/
 theorem one_le_mul_abs_log_div_of_le_abs_sub {x y d : ℝ} (hx : 0 < x) (hy : 0 < y) (hd : 0 < d)
     (hxy : d ≤ |x - y|) : 1 ≤ (1 + y / d) * |log (x / y)| := by
   have hratio := div_pos hx hy
@@ -171,8 +181,8 @@ end TauCeti
 
 namespace Real
 
-/-- The distance from `log n` to the logarithm of any other positive integer is at least
-`1 / (n + 1)`, independent of the other index. -/
+/-- The distance from {lean}`log n` to the logarithm of any other positive integer is at least
+$`1 / (n + 1)`, independent of the other index. -/
 theorem inv_natCast_add_one_le_abs_log_sub_log {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
     (hne : m ≠ n) : ((n : ℝ) + 1)⁻¹ ≤ |log m - log n| := by
   have hm₀ := Nat.cast_pos (α := ℝ).2 hm
@@ -190,8 +200,8 @@ theorem inv_natCast_add_one_le_abs_log_sub_log {m n : ℕ} (hm : 0 < m) (hn : 0 
 
 end Real
 
-/-- For any bounded subset `s : Set ℝ`, the image `Real.log '' s` is bounded above (using
-`Real.log y = Real.log |y| ≤ |y|` across nonpositive values). -/
+/-- For any bounded subset {lean}`s : Set ℝ`, the image {lean}`Real.log '' s` is bounded above
+(using $`\log y = \log |y| \le |y|` across nonpositive values). -/
 theorem Bornology.IsBounded.bddAbove_image_log {s : Set ℝ} (hs : Bornology.IsBounded s) :
     BddAbove (Real.log '' s) := by
   obtain ⟨C, hC⟩ := hs.exists_norm_le
@@ -200,8 +210,9 @@ theorem Bornology.IsBounded.bddAbove_image_log {s : Set ℝ} (hs : Bornology.IsB
   rw [← Real.log_abs]
   exact (Real.log_le_self (abs_nonneg y)).trans (Real.norm_eq_abs y ▸ hC y hy)
 
-/-- If `f : X → ℝ` is continuous on a compact set `s`, the image `(fun x ↦ Real.log (f x)) '' s` is
-bounded above, including across zeros and negative values of `f` on `s`. -/
+/-- If $`f : X \to \mathbb{R}` is continuous on a compact set {lean}`s`, the image
+{lean}`(fun x ↦ Real.log (f x)) '' s` is bounded above, including across zeros and negative values
+of {lean}`f` on {lean}`s`. -/
 theorem IsCompact.bddAbove_image_log {X : Type*} [TopologicalSpace X] {s : Set X} {f : X → ℝ}
     (hs : IsCompact s) (hf : ContinuousOn f s) :
     BddAbove ((fun x ↦ Real.log (f x)) '' s) :=
@@ -210,8 +221,8 @@ theorem IsCompact.bddAbove_image_log {X : Type*} [TopologicalSpace X] {s : Set X
 example : BddAbove ((fun x : ℝ ↦ Real.log x) '' Set.Icc (-1) 1) :=
   isCompact_Icc.bddAbove_image_log continuousOn_id
 
-/-- Two positive reals within a factor `c` of each other, `x ≤ c y` and `y ≤ c x`, have
-logarithms within `log c`: `|log x - log y| ≤ log c`. -/
+/-- Two positive reals within a factor {lean}`c` of each other, $`x \le c y` and $`y \le c x`, have
+logarithms within $`\log c`: $`|\log x - \log y| \le \log c`. -/
 theorem Real.abs_log_sub_log_le_log {x y c : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ c * y)
     (hyx : y ≤ c * x) : |Real.log x - Real.log y| ≤ Real.log c := by
   have hc : 0 < c := pos_of_mul_pos_left (hx.trans_le hxy) hy.le

@@ -8,42 +8,50 @@ module
 public import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Functions
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Recurrences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated derivatives of the parabolic cylinder functions
 
-Multiplying Weber's functions `U(a, z)` and `V(a, z)` by the Gaussian factors `e^{±z²/4}` turns
-the first-order recurrences DLMF 12.8.2, 12.8.3, 12.8.6 and 12.8.7 into pure shifts of the
-parameter, and iterating them gives DLMF 12.8.9–12.8.12: for `m : ℕ` and all complex `a`, `z`,
+Multiplying Weber's functions $`U(a, z)` and $`V(a, z)` by the Gaussian factors $`e^{\pm z^2/4}`
+turns the first-order recurrences DLMF 12.8.2, 12.8.3, 12.8.6 and 12.8.7 into pure shifts of the
+parameter, and iterating them gives DLMF 12.8.9–12.8.12: for $`m : \mathbb{N}` and all complex $`a`,
+$`z`,
 
-* `(d/dz)^m (e^{z²/4} U(a, z)) = (−1)^m (½ + a)_m e^{z²/4} U(a + m, z)`;
-* `(d/dz)^m (e^{−z²/4} U(a, z)) = (−1)^m e^{−z²/4} U(a − m, z)`;
-* `(d/dz)^m (e^{z²/4} V(a, z)) = e^{z²/4} V(a + m, z)`;
-* `(d/dz)^m (e^{−z²/4} V(a, z)) = (−1)^m (½ − a)_m e^{−z²/4} V(a − m, z)`,
+* $`\left(\frac{d}{dz}\right)^m \left(e^{z^2/4} U(a, z)\right) = (-1)^m \left(\tfrac{1}{2} + a\right)_m e^{z^2/4} U(a + m, z)`;
+* $`(d/dz)^m (e^{-z^2/4} U(a, z)) = (-1)^m e^{-z^2/4} U(a - m, z)`;
+* $`(d/dz)^m (e^{z^2/4} V(a, z)) = e^{z^2/4} V(a + m, z)`;
+* $`\left(\frac{d}{dz}\right)^m \left(e^{-z^2/4} V(a, z)\right) = (-1)^m \left(\tfrac{1}{2} - a\right)_m e^{-z^2/4} V(a - m, z)`,
 
-where `(x)_m` is the rising factorial `(ascPochhammer ℂ m).eval x` and the iterated derivative is
-Mathlib's `iteratedDeriv`.
+where $`(x)_m` is the rising factorial {forward_lean}`(ascPochhammer ℂ m).eval x` and the iterated
+derivative is Mathlib's {name}`iteratedDeriv`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_exp_mul_parabolicCylinderU`,
-  `TauCeti.hasDerivAt_exp_neg_mul_parabolicCylinderU`,
-  `TauCeti.hasDerivAt_exp_mul_parabolicCylinderV`,
-  `TauCeti.hasDerivAt_exp_neg_mul_parabolicCylinderV`: the case `m = 1`, as `HasDerivAt`;
-* `TauCeti.iteratedDeriv_exp_mul_parabolicCylinderU` (DLMF 12.8.9),
-  `TauCeti.iteratedDeriv_exp_neg_mul_parabolicCylinderU` (DLMF 12.8.10),
-  `TauCeti.iteratedDeriv_exp_mul_parabolicCylinderV` (DLMF 12.8.11),
-  `TauCeti.iteratedDeriv_exp_neg_mul_parabolicCylinderV` (DLMF 12.8.12).
+* {forward}`TauCeti.hasDerivAt_exp_mul_parabolicCylinderU`,
+  {forward}`TauCeti.hasDerivAt_exp_neg_mul_parabolicCylinderU`,
+  {forward}`TauCeti.hasDerivAt_exp_mul_parabolicCylinderV`,
+  {forward}`TauCeti.hasDerivAt_exp_neg_mul_parabolicCylinderV`: the case $`m = 1`, as
+  {name}`HasDerivAt`;
+* {forward}`TauCeti.iteratedDeriv_exp_mul_parabolicCylinderU` (DLMF 12.8.9),
+  {forward}`TauCeti.iteratedDeriv_exp_neg_mul_parabolicCylinderU` (DLMF 12.8.10),
+  {forward}`TauCeti.iteratedDeriv_exp_mul_parabolicCylinderV` (DLMF 12.8.11),
+  {forward}`TauCeti.iteratedDeriv_exp_neg_mul_parabolicCylinderV` (DLMF 12.8.12).
 
-The statements and their structure follow B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/ParabolicCylinder/ElementaryProperties.lean`
-(`iteratedDeriv_exp_mul_parabolicCylinderU`, `iteratedDeriv_exp_neg_mul_parabolicCylinderU`,
-`iteratedDeriv_exp_mul_parabolicCylinderV`, `iteratedDeriv_exp_neg_mul_parabolicCylinderV`);
-here the induction is the derivative tower `TauCeti.iteratedDeriv_eq_of_derivative_tower`.
+The statements and their structure follow B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`),
+file DLMF/ParabolicCylinder/ElementaryProperties.lean
+({forward (full := TauCeti.iteratedDeriv_exp_mul_parabolicCylinderU)}`iteratedDeriv_exp_mul_parabolicCylinderU`,
+{forward (full := TauCeti.iteratedDeriv_exp_neg_mul_parabolicCylinderU)}`iteratedDeriv_exp_neg_mul_parabolicCylinderU`,
+{forward (full := TauCeti.iteratedDeriv_exp_mul_parabolicCylinderV)}`iteratedDeriv_exp_mul_parabolicCylinderV`,
+{forward (full := TauCeti.iteratedDeriv_exp_neg_mul_parabolicCylinderV)}`iteratedDeriv_exp_neg_mul_parabolicCylinderV`);
+here the induction is the derivative tower {name}`TauCeti.iteratedDeriv_eq_of_derivative_tower`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §12.8(ii), <https://dlmf.nist.gov/12.8.ii>.
+* NIST Digital Library of Mathematical Functions, §12.8(ii), {url}`https://dlmf.nist.gov/12.8.ii`.
 * W. Magnus, F. Oberhettinger and R. P. Soni, *Formulas and Theorems for the Special Functions
   of Mathematical Physics*, 3rd ed., Springer, 1966, §8.1.3, pp. 326–327.
 -/
@@ -56,7 +64,8 @@ namespace TauCeti
 
 /-! ### First derivatives -/
 
-/-- DLMF 12.8.9 at `m = 1`: `(e^{z²/4} U(a, z))′ = −(a + ½) e^{z²/4} U(a + 1, z)`. -/
+/-- DLMF 12.8.9 at $`m = 1`:
+$`\left(e^{z^2/4} U(a, z)\right)' = -\left(a + \tfrac{1}{2}\right) e^{z^2/4} U(a + 1, z)`. -/
 theorem hasDerivAt_exp_mul_parabolicCylinderU (a z : ℂ) :
     HasDerivAt (fun w => exp (w ^ 2 / 4) * parabolicCylinderU a w)
       (-(a + 1 / 2) * (exp (z ^ 2 / 4) * parabolicCylinderU (a + 1) z)) z := by
@@ -66,7 +75,7 @@ theorem hasDerivAt_exp_mul_parabolicCylinderU (a z : ℂ) :
   simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
   ring
 
-/-- DLMF 12.8.10 at `m = 1`: `(e^{−z²/4} U(a, z))′ = −e^{−z²/4} U(a − 1, z)`. -/
+/-- DLMF 12.8.10 at $`m = 1`: $`(e^{-z^2/4} U(a, z))' = -e^{-z^2/4} U(a - 1, z)`. -/
 theorem hasDerivAt_exp_neg_mul_parabolicCylinderU (a z : ℂ) :
     HasDerivAt (fun w => exp (-w ^ 2 / 4) * parabolicCylinderU a w)
       (-(exp (-z ^ 2 / 4) * parabolicCylinderU (a - 1) z)) z := by
@@ -76,7 +85,7 @@ theorem hasDerivAt_exp_neg_mul_parabolicCylinderU (a z : ℂ) :
   simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
   ring
 
-/-- DLMF 12.8.11 at `m = 1`: `(e^{z²/4} V(a, z))′ = e^{z²/4} V(a + 1, z)`. -/
+/-- DLMF 12.8.11 at $`m = 1`: $`(e^{z^2/4} V(a, z))' = e^{z^2/4} V(a + 1, z)`. -/
 theorem hasDerivAt_exp_mul_parabolicCylinderV (a z : ℂ) :
     HasDerivAt (fun w => exp (w ^ 2 / 4) * parabolicCylinderV a w)
       (exp (z ^ 2 / 4) * parabolicCylinderV (a + 1) z) z := by
@@ -86,7 +95,8 @@ theorem hasDerivAt_exp_mul_parabolicCylinderV (a z : ℂ) :
   simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
   ring
 
-/-- DLMF 12.8.12 at `m = 1`: `(e^{−z²/4} V(a, z))′ = (a − ½) e^{−z²/4} V(a − 1, z)`. -/
+/-- DLMF 12.8.12 at $`m = 1`:
+$`\left(e^{-z^2/4} V(a, z)\right)' = \left(a - \tfrac{1}{2}\right) e^{-z^2/4} V(a - 1, z)`. -/
 theorem hasDerivAt_exp_neg_mul_parabolicCylinderV (a z : ℂ) :
     HasDerivAt (fun w => exp (-w ^ 2 / 4) * parabolicCylinderV a w)
       ((a - 1 / 2) * (exp (-z ^ 2 / 4) * parabolicCylinderV (a - 1) z)) z := by
@@ -98,8 +108,9 @@ theorem hasDerivAt_exp_neg_mul_parabolicCylinderV (a z : ℂ) :
 
 /-! ### Iterated derivatives -/
 
-/-- **DLMF 12.8.9**: `(d/dz)^m (e^{z²/4} U(a, z)) = (−1)^m (½ + a)_m e^{z²/4} U(a + m, z)` for
-`m : ℕ` and all complex `a`, `z`. -/
+/-- *DLMF 12.8.9*:
+$`\left(\frac{d}{dz}\right)^m \left(e^{z^2/4} U(a, z)\right) = (-1)^m \left(\tfrac{1}{2} + a\right)_m e^{z^2/4} U(a + m, z)`
+for $`m : \mathbb{N}` and all complex {lean}`a`, {lean}`z`. -/
 theorem iteratedDeriv_exp_mul_parabolicCylinderU (a z : ℂ) (m : ℕ) :
     iteratedDeriv m (fun w => exp (w ^ 2 / 4) * parabolicCylinderU a w) z =
       (-1) ^ m * (ascPochhammer ℂ m).eval (1 / 2 + a) * exp (z ^ 2 / 4) *
@@ -113,8 +124,8 @@ theorem iteratedDeriv_exp_mul_parabolicCylinderU (a z : ℂ) (m : ℕ) :
   simp only [pow_zero, ascPochhammer_zero, eval_one, one_mul, Nat.cast_zero, add_zero] at h
   rw [h, mul_assoc]
 
-/-- **DLMF 12.8.10**: `(d/dz)^m (e^{−z²/4} U(a, z)) = (−1)^m e^{−z²/4} U(a − m, z)` for `m : ℕ`
-and all complex `a`, `z`. -/
+/-- *DLMF 12.8.10*: $`(d/dz)^m (e^{-z^2/4} U(a, z)) = (-1)^m e^{-z^2/4} U(a - m, z)` for
+$`m : \mathbb{N}` and all complex {lean}`a`, {lean}`z`. -/
 theorem iteratedDeriv_exp_neg_mul_parabolicCylinderU (a z : ℂ) (m : ℕ) :
     iteratedDeriv m (fun w => exp (-w ^ 2 / 4) * parabolicCylinderU a w) z =
       (-1) ^ m * exp (-z ^ 2 / 4) * parabolicCylinderU (a - m) z := by
@@ -127,8 +138,8 @@ theorem iteratedDeriv_exp_neg_mul_parabolicCylinderU (a z : ℂ) (m : ℕ) :
   simp only [pow_zero, one_mul, Nat.cast_zero, sub_zero] at h
   rw [h, mul_assoc]
 
-/-- **DLMF 12.8.11**: `(d/dz)^m (e^{z²/4} V(a, z)) = e^{z²/4} V(a + m, z)` for `m : ℕ` and all
-complex `a`, `z`. -/
+/-- *DLMF 12.8.11*: $`(d/dz)^m (e^{z^2/4} V(a, z)) = e^{z^2/4} V(a + m, z)` for $`m : \mathbb{N}`
+and all complex {lean}`a`, {lean}`z`. -/
 theorem iteratedDeriv_exp_mul_parabolicCylinderV (a z : ℂ) (m : ℕ) :
     iteratedDeriv m (fun w => exp (w ^ 2 / 4) * parabolicCylinderV a w) z =
       exp (z ^ 2 / 4) * parabolicCylinderV (a + m) z := by
@@ -140,8 +151,9 @@ theorem iteratedDeriv_exp_mul_parabolicCylinderV (a z : ℂ) (m : ℕ) :
   simp only [Nat.cast_zero, add_zero] at h
   rw [h]
 
-/-- **DLMF 12.8.12**: `(d/dz)^m (e^{−z²/4} V(a, z)) = (−1)^m (½ − a)_m e^{−z²/4} V(a − m, z)` for
-`m : ℕ` and all complex `a`, `z`. -/
+/-- *DLMF 12.8.12*:
+$`\left(\frac{d}{dz}\right)^m \left(e^{-z^2/4} V(a, z)\right) = (-1)^m \left(\tfrac{1}{2} - a\right)_m e^{-z^2/4} V(a - m, z)`
+for $`m : \mathbb{N}` and all complex {lean}`a`, {lean}`z`. -/
 theorem iteratedDeriv_exp_neg_mul_parabolicCylinderV (a z : ℂ) (m : ℕ) :
     iteratedDeriv m (fun w => exp (-w ^ 2 / 4) * parabolicCylinderV a w) z =
       (-1) ^ m * (ascPochhammer ℂ m).eval (1 / 2 - a) * exp (-z ^ 2 / 4) *

@@ -8,31 +8,36 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic mean and the geometric mean
 
-For `0 < a < b`, the logarithmic mean `(b − a)/log (b/a)` is at least the geometric mean
-`√(ab)`. Written without dividing by the logarithm, the bound also holds when `a = b`:
+For $`0 < a < b`, the logarithmic mean $`(b - a)/\log (b/a)` is at least the geometric mean
+$`\sqrt{ab}`. Written without dividing by the logarithm, the bound also holds when $`a = b`:
 
-`log (b/a) ≤ (b − a)/√(ab)`.
+$`\log (b/a) \le (b - a)/\sqrt{ab}`.
 
-The bound is `t ≤ sinh t` at `t = log √(b/a)` and is used in estimates for Gamma ratios.
+The bound is {forward_lean (ns := Real)}`t ≤ sinh t` at $`t = \log \sqrt{b/a}` and is used in
+estimates for Gamma ratios.
 
 ## Main result
 
-* `Real.log_div_le_sub_div_sqrt_mul`: `log (b/a) ≤ (b − a)/√(ab)`.
+* {forward}`Real.log_div_le_sub_div_sqrt_mul`: $`\log (b/a) \le (b - a)/\sqrt{ab}`.
 
-Adapted from `log_div_le_sub_div_sqrt` in `DLMF/Gamma/Inequalities.lean` of B. Braams'
-lean-DLMF (<https://github.com/bjbraams/lean-DLMF>, Apache-2.0), with a new proof through `sinh`.
+Adapted from the source's lemma bounding $`\log(x/y)` by $`(x-y)/\sqrt{xy}` in the source's Gamma
+inequalities file of B. Braams' lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`,
+Apache-2.0), with a new proof through {forward_lean (ns := Real)}`sinh`.
 -/
 
 public section
 
 namespace Real
 
-/-- **The logarithmic mean is at least the geometric mean**: for `0 < a ≤ b`,
-`log (b/a) ≤ (b − a)/√(ab)`. -/
+/-- *The logarithmic mean is at least the geometric mean*: for $`0 < a \le b`,
+$`\log (b/a) \le (b - a)/\sqrt{ab}`. -/
 theorem log_div_le_sub_div_sqrt_mul {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     log (b / a) ≤ (b - a) / √(a * b) := by
   have hr : 1 ≤ b / a := (one_le_div ha).2 hab

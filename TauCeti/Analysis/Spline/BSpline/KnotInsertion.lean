@@ -10,40 +10,46 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Knot insertion for B-splines (Boehm's formula)
 
-Inserting a knot `u ∈ [t l, t (l + 1))` into a nondecreasing knot sequence `t` gives the knot
-sequence `insertKnot t l u`, which is `t 0, …, t l, u, t (l + 1), …`. Boehm's formula expresses
-every B-spline of degree `k` on the coarse knots as a combination of two consecutive B-splines on
-the refined knots, with weights `boehmWeight t k l u j` in `[0, 1]`:
-`N_{j,k} = ω_j N'_{j,k} + (1 - ω_{j+1}) N'_{j+1,k}`. Here `ω_j` is `1` for `j + k ≤ l`, `0` for
-`j > l`, and `(u - t j) / (t (j + k) - t j)` in between. Summing against coefficients gives the
-coefficients of a spline on the refined knots.
+Inserting a knot $`u \in [t l, t (l + 1))` into a nondecreasing knot sequence $`t` gives the knot
+sequence {forward_lean (ns := TauCeti)}`insertKnot t l u`, which is
+$`t 0, \ldots, t l, u, t (l + 1), \ldots`. Boehm's formula expresses every B-spline of degree $`k`
+on the coarse knots as a combination of two consecutive B-splines on the refined knots, with weights
+{forward_lean (ns := TauCeti)}`boehmWeight t k l u j` in $`[0, 1]`:
+$`N_{j,k} = \omega_j N'_{j,k} + (1 - \omega_{j+1}) N'_{j+1,k}`. Here $`\omega_j` is $`1` for
+$`j + k \le l`, $`0` for $`j > l`, and $`(u - t(j)) / (t(j + k) - t(j))` in between. Summing against
+coefficients gives the coefficients of a spline on the refined knots.
 
-The identity holds for every index `j` and every point `x`, also at repeated knots, where the
-B-splines are defined by the Cox–de Boor recurrence with the convention `x / 0 = 0`.
+The identity holds for every index $`j` and every point $`x`, also at repeated knots, where the
+B-splines are defined by the Cox–de Boor recurrence with the convention $`x / 0 = 0`.
 
 ## Main definitions
 
-* `TauCeti.insertKnot t l u`: the knot sequence `t` with `u` inserted after `t l`.
-* `TauCeti.boehmWeight t k l u j`: Boehm's weight of the coarse B-spline `j` of degree `k`.
+* {forward_lean}`TauCeti.insertKnot t l u`: the knot sequence $`t` with $`u` inserted after $`t(l)`.
+* {forward_lean}`TauCeti.boehmWeight t k l u j`: Boehm's weight of the coarse B-spline $`j` of
+  degree $`k`.
 
 ## Main results
 
-* `TauCeti.monotone_insertKnot`: inserting `u ∈ [t l, t (l + 1)]` keeps a knot sequence
+* {forward}`TauCeti.monotone_insertKnot`: inserting $`u \in [t l, t (l + 1)]` keeps a knot sequence
   nondecreasing.
-* `TauCeti.boehmWeight_mem_Icc`: for `u ∈ [t l, t (l + 1)]`, the weights lie in `[0, 1]`.
-* `TauCeti.bSpline_eq_boehm`: Boehm's knot insertion formula.
-* `TauCeti.sum_mul_bSpline_eq_sum_insertKnot`: the coefficients of a spline after knot
+* {forward}`TauCeti.boehmWeight_mem_Icc`: for $`u \in [t l, t (l + 1)]`, the weights lie in
+  $`[0, 1]`.
+* {forward}`TauCeti.bSpline_eq_boehm`: Boehm's knot insertion formula.
+* {forward}`TauCeti.sum_mul_bSpline_eq_sum_insertKnot`: the coefficients of a spline after knot
   insertion.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 5,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 5,
   (10.2)–(10.4), p. 163.
-* L. L. Schumaker, *Spline Functions: Basic Theory*, 3rd ed., Cambridge University Press, 2007,
+* L. L. Schumaker, _Spline Functions: Basic Theory_, 3rd ed., Cambridge University Press, 2007,
   Theorem S.2, p. 527.
 -/
 
@@ -53,34 +59,34 @@ open Finset Set
 
 namespace TauCeti
 
-/-- The knot sequence obtained from `t` by inserting `u` after `t l`:
-`t 0, …, t l, u, t (l + 1), …`. -/
+/-- The knot sequence obtained from {lean}`t` by inserting {lean}`u` after {lean}`t l`:
+$`t 0, \ldots, t l, u, t (l + 1), \ldots`. -/
 def insertKnot (t : ℕ → ℝ) (l : ℕ) (u : ℝ) : ℕ → ℝ :=
   fun i => if i ≤ l then t i else if i = l + 1 then u else t (i - 1)
 
-/-- Unfolding `insertKnot`: position `i` holds `t i` for `i ≤ l`, `u` for `i = l + 1`, and
-`t (i - 1)` after that. -/
+/-- Unfolding {name}`insertKnot`: position {lean}`i` holds {lean}`t i` for $`i \le l`, {lean}`u` for
+$`i = l + 1`, and {lean}`t (i - 1)` after that. -/
 theorem insertKnot_def (t : ℕ → ℝ) (l : ℕ) (u : ℝ) (i : ℕ) :
     insertKnot t l u i = if i ≤ l then t i else if i = l + 1 then u else t (i - 1) :=
   (rfl)
 
-/-- The knots up to `t l` are unchanged by inserting a knot after `t l`. -/
+/-- The knots up to {lean}`t l` are unchanged by inserting a knot after {lean}`t l`. -/
 theorem insertKnot_of_le (t : ℕ → ℝ) {l i : ℕ} (u : ℝ) (h : i ≤ l) :
     insertKnot t l u i = t i := by
   simp [insertKnot_def, h]
 
-/-- The inserted knot sits at position `l + 1`. -/
+/-- The inserted knot sits at position $`l + 1`. -/
 @[simp]
 theorem insertKnot_self_add_one (t : ℕ → ℝ) (l : ℕ) (u : ℝ) : insertKnot t l u (l + 1) = u := by
   simp [insertKnot_def]
 
-/-- The knots after `t l` move one place to the right. -/
+/-- The knots after {lean}`t l` move one place to the right. -/
 theorem insertKnot_add_one_of_lt (t : ℕ → ℝ) {l i : ℕ} (u : ℝ) (h : l < i) :
     insertKnot t l u (i + 1) = t i := by
   simp [insertKnot_def, show ¬i + 1 ≤ l by omega, show i ≠ l by omega]
 
-/-- Inserting `u ∈ [t l, t (l + 1)]` into a nondecreasing knot sequence after `t l` gives a
-nondecreasing knot sequence. -/
+/-- Inserting {lean}`u ∈ [t l, t (l + 1)]` into a nondecreasing knot sequence after {lean}`t l`
+gives a nondecreasing knot sequence. -/
 theorem monotone_insertKnot {t : ℕ → ℝ} (ht : Monotone t) {l : ℕ} {u : ℝ}
     (hu : u ∈ Icc (t l) (t (l + 1))) : Monotone (insertKnot t l u) := by
   refine monotone_nat_of_le_succ fun i ↦ ?_
@@ -97,23 +103,24 @@ theorem monotone_insertKnot {t : ℕ → ℝ} (ht : Monotone t) {l : ℕ} {u : �
     · rw [insertKnot_add_one_of_lt t u hm]
       exact ht (Nat.le_succ m)
 
-/-- Boehm's weight of the B-spline `j` of degree `k` for inserting `u ∈ [t l, t (l + 1))`:
-`1` for `j + k ≤ l`, `0` for `j > l`, and `(u - t j) / (t (j + k) - t j)` in between. -/
+/-- Boehm's weight of the B-spline {lean}`j` of degree {lean}`k` for inserting
+$`u \in [t l, t (l + 1))`: $`1` for $`j + k \le l`, $`0` for $`j > l`, and
+{lean}`(u - t j) / (t (j + k) - t j)` in between. -/
 noncomputable def boehmWeight (t : ℕ → ℝ) (k l : ℕ) (u : ℝ) (j : ℕ) : ℝ :=
   if j + k ≤ l then 1 else if l < j then 0 else (u - t j) / (t (j + k) - t j)
 
-/-- Unfolding `boehmWeight`. -/
+/-- Unfolding {name}`boehmWeight`. -/
 theorem boehmWeight_def (t : ℕ → ℝ) (k l : ℕ) (u : ℝ) (j : ℕ) :
     boehmWeight t k l u j =
       if j + k ≤ l then 1 else if l < j then 0 else (u - t j) / (t (j + k) - t j) :=
   (rfl)
 
-/-- Boehm's weight is `1` when the last knot index `j + k + 1` is at most `l + 1`. -/
+/-- Boehm's weight is $`1` when the last knot index $`j + k + 1` is at most $`l + 1`. -/
 theorem boehmWeight_of_add_le (t : ℕ → ℝ) {k l j : ℕ} (u : ℝ) (h : j + k ≤ l) :
     boehmWeight t k l u j = 1 := by
   simp [boehmWeight_def, h]
 
-/-- Boehm's weight is `0` for the B-splines whose first knot lies after `t l`. -/
+/-- Boehm's weight is $`0` for the B-splines whose first knot lies after {lean}`t l`. -/
 theorem boehmWeight_of_lt (t : ℕ → ℝ) {k l j : ℕ} (u : ℝ) (h : l < j) :
     boehmWeight t k l u j = 0 := by
   simp [boehmWeight_def, h, show ¬j + k ≤ l by omega]
@@ -123,7 +130,7 @@ theorem boehmWeight_of_le_of_lt (t : ℕ → ℝ) {k l j : ℕ} (u : ℝ) (h₁ 
     boehmWeight t k l u j = (u - t j) / (t (j + k) - t j) := by
   simp [boehmWeight_def, show ¬j + k ≤ l by omega, show ¬l < j by omega]
 
-/-- For `u ∈ [t l, t (l + 1)]` and nondecreasing knots, Boehm's weights lie in `[0, 1]`. -/
+/-- For {lean}`u ∈ [t l, t (l + 1)]` and nondecreasing knots, Boehm's weights lie in $`[0, 1]`. -/
 theorem boehmWeight_mem_Icc {t : ℕ → ℝ} (ht : Monotone t) (k l : ℕ) {u : ℝ}
     (hu : u ∈ Icc (t l) (t (l + 1))) (j : ℕ) : boehmWeight t k l u j ∈ Icc (0 : ℝ) 1 := by
   rcases le_or_gt (j + k) l with h | h
@@ -136,7 +143,7 @@ theorem boehmWeight_mem_Icc {t : ℕ → ℝ} (ht : Monotone t) (k l : ℕ) {u :
   have hd := sub_nonneg.2 (h₁.trans h₂)
   exact ⟨div_nonneg (sub_nonneg.2 h₁) hd, div_le_one_of_le₀ (sub_le_sub h₂ le_rfl) hd⟩
 
-/-- Boehm's identity at degree `0`: the indicator of `[t j, t (j + 1))` splits at the inserted
+/-- Boehm's identity at degree $`0`: the indicator of $`[t(j), t(j + 1))` splits at the inserted
 knot. -/
 private theorem bSpline_zero_eq_boehm {t : ℕ → ℝ} {l : ℕ} {u : ℝ}
     (hu : u ∈ Ico (t l) (t (l + 1))) (j : ℕ) (x : ℝ) :
@@ -156,7 +163,7 @@ private theorem bSpline_zero_eq_boehm {t : ℕ → ℝ} {l : ℕ} {u : ℝ}
       insertKnot_add_one_of_lt t u h, insertKnot_add_one_of_lt t u (by omega)]
     ring
 
-/-- The coefficient of `N'_{j,k}` in Boehm's identity at degree `k + 1`. -/
+/-- The coefficient of $`N'_{j,k}` in Boehm's identity at degree $`k + 1`. -/
 private theorem boehm_coeff_left {t : ℕ → ℝ} {k l : ℕ} {u x : ℝ} {j : ℕ}
     (hx : x ∈ Ico (insertKnot t l u j) (insertKnot t l u (j + k + 1))) :
     (x - t j) / (t (j + k + 1) - t j) * boehmWeight t k l u j =
@@ -178,7 +185,7 @@ private theorem boehm_coeff_left {t : ℕ → ℝ} {k l : ℕ} {u x : ℝ} {j : 
       ← add_assoc, insertKnot_add_one_of_lt t u h']
     ring
 
-/-- The coefficient of `N'_{j+2,k}` in Boehm's identity at degree `k + 1`. -/
+/-- The coefficient of $`N'_{j+2,k}` in Boehm's identity at degree $`k + 1`. -/
 private theorem boehm_coeff_right {t : ℕ → ℝ} (ht : Monotone t) {k l : ℕ} {u x : ℝ}
     (hu : u ∈ Ico (t l) (t (l + 1))) {j : ℕ}
     (hx : x ∈ Ico (insertKnot t l u (j + 1 + 1)) (insertKnot t l u (j + 1 + 1 + k + 1))) :
@@ -215,7 +222,7 @@ private theorem boehm_coeff_right {t : ℕ → ℝ} (ht : Monotone t) {k l : ℕ
       insertKnot_add_one_of_lt t u (by omega : l < j + 1)]
     ring
 
-/-- The coefficient of `N'_{j+1,k}` in Boehm's identity at degree `k + 1`. -/
+/-- The coefficient of $`N'_{j+1,k}` in Boehm's identity at degree $`k + 1`. -/
 private theorem boehm_coeff_mid {t : ℕ → ℝ} (ht : Monotone t) {k l : ℕ} {u x : ℝ}
     (hu : u ∈ Ico (t l) (t (l + 1))) {j : ℕ}
     (hx : x ∈ Ico (insertKnot t l u (j + 1)) (insertKnot t l u (j + 1 + k + 1))) :
@@ -292,10 +299,10 @@ private theorem bSpline_eq_boehm_aux {t : ℕ → ℝ} (ht : Monotone t) {l : �
     rw [bSpline_succ, ih j, ih (j + 1), bSpline_succ, bSpline_succ]
     linear_combination e₁ + e₂ + e₃
 
-/-- **Boehm's knot insertion.** Insert `u ∈ [t l, t (l + 1))` into a nondecreasing knot sequence
-`t` after `t l`. Then Boehm's weights `ω_j` lie in `[0, 1]`, and every B-spline of degree `k` on
-`t` is a combination of two consecutive B-splines `N'` on the refined knots:
-`N_{j,k} = ω_j N'_{j,k} + (1 - ω_{j+1}) N'_{j+1,k}` at every point. -/
+/-- *Boehm's knot insertion.* Insert $`u \in [t l, t (l + 1))` into a nondecreasing knot sequence
+{lean}`t` after {lean}`t l`. Then Boehm's weights $`\omega_j` lie in $`[0, 1]`, and every B-spline
+of degree {lean}`k` on {lean}`t` is a combination of two consecutive B-splines $`N'` on the refined
+knots: $`N_{j,k} = \omega_j N'_{j,k} + (1 - \omega_{j+1}) N'_{j+1,k}` at every point. -/
 theorem bSpline_eq_boehm {t : ℕ → ℝ} (ht : Monotone t) (k l : ℕ) {u : ℝ}
     (hu : u ∈ Ico (t l) (t (l + 1))) :
     (∀ j, boehmWeight t k l u j ∈ Icc (0 : ℝ) 1) ∧
@@ -304,9 +311,10 @@ theorem bSpline_eq_boehm {t : ℕ → ℝ} (ht : Monotone t) (k l : ℕ) {u : �
           (1 - boehmWeight t k l u (j + 1)) * bSpline (insertKnot t l u) k (j + 1) x :=
   ⟨boehmWeight_mem_Icc ht k l (Ico_subset_Icc_self hu), bSpline_eq_boehm_aux ht hu k⟩
 
-/-- **Refined coefficients.** Insert `u ∈ [t l, t (l + 1))` into a nondecreasing knot sequence
-`t` after `t l`. A spline `∑_{j<n} c_j N_{j,k}` on `t` is the spline `∑_{j ≤ n} d_j N'_{j,k}`
-on the refined knots, with `d_j = ω_j c_j + (1 - ω_j) c_{j-1}` and `c_{-1} = c_n = 0`. -/
+/-- *Refined coefficients.* Insert $`u \in [t l, t (l + 1))` into a nondecreasing knot sequence
+{lean}`t` after {lean}`t l`. A spline $`\sum_{j<n} c_j N_{j,k}` on {lean}`t` is the spline
+$`\sum_{j \le n} d_j N'_{j,k}` on the refined knots, with
+$`d_j = \omega_j c_j + (1 - \omega_j) c_{j-1}` and $`c_{-1} = c_n = 0`. -/
 theorem sum_mul_bSpline_eq_sum_insertKnot {t : ℕ → ℝ} (ht : Monotone t) (k l : ℕ) {u : ℝ}
     (hu : u ∈ Ico (t l) (t (l + 1))) (n : ℕ) (c : ℕ → ℝ) (x : ℝ) :
     ∑ j ∈ range n, c j * bSpline t k j x =

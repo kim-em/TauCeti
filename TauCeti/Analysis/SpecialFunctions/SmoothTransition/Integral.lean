@@ -8,35 +8,40 @@ module
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Convex.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive of the smooth transition function
 
-For the smooth transition function `ψ = Real.smoothTransition`, which vanishes on `(-∞, 0]` and is
-one on `[1, ∞)`, its primitive `G(t) = ∫₀ᵗ ψ` (`TauCeti.smoothTransitionIntegral`) is a smooth
-function that vanishes on `(-∞, 0]` and has slope one on `[1, ∞)`, where it is `t - 1 + G(1)`; it
-is nondecreasing, since `ψ ≥ 0`, and convex, since `ψ` is nondecreasing. It interpolates between
-the constant `0` and the identity up to a shift: `t - 1 ≤ G(t) ≤ max t 0`. Composed with a
-coordinate, it gives exponents whose derivative is a cutoff: an exponential weight `exp (λ G(s))`
-has logarithmic derivative `λ ψ(s)`, which is zero for `s ≤ 0` and `λ` for `s ≥ 1`. Such weights
-conjugate an operator `d/ds + λ ψ(s)` to `d/ds`.
+For the smooth transition function {forward_lean}`ψ = Real.smoothTransition`, which vanishes on
+$`(-\infty, 0]` and is one on $`[1, \infty)`, its primitive $`G(t) = \int_0^t \psi`
+({forward}`TauCeti.smoothTransitionIntegral`) is a smooth function that vanishes on $`(-\infty, 0]`
+and has slope one on $`[1, \infty)`, where it is $`t - 1 + G(1)`; it is nondecreasing, since
+$`\psi \ge 0`, and convex, since $`\psi` is nondecreasing. It interpolates between the constant $`0`
+and the identity up to a shift: $`t - 1 \le G(t) \le \max t 0`. Composed with a coordinate, it gives
+exponents whose derivative is a cutoff: an exponential weight $`\exp(\lambda G(s))` has logarithmic
+derivative $`\lambda \psi(s)`, which is zero for $`s \le 0` and $`\lambda` for $`s \ge 1`. Such
+weights conjugate an operator $`d/ds + \lambda \psi(s)` to $`d/ds`.
 
 ## Main declarations
 
-* `TauCeti.smoothTransitionIntegral`: the primitive `G(t) = ∫₀ᵗ ψ`.
-* `TauCeti.hasDerivAt_smoothTransitionIntegral` and `TauCeti.deriv_smoothTransitionIntegral`:
-  `G' = ψ`.
-* `TauCeti.contDiff_smoothTransitionIntegral`: `G` is smooth.
-* `TauCeti.smoothTransitionIntegral_of_nonpos`, `TauCeti.smoothTransitionIntegral_eq_zero_iff`:
-  `G` vanishes exactly on `(-∞, 0]`.
-* `TauCeti.smoothTransitionIntegral_of_one_le`: `G(t) = t - 1 + G(1)` on `[1, ∞)`.
-* `TauCeti.monotone_smoothTransitionIntegral` and `TauCeti.convexOn_smoothTransitionIntegral`:
-  `G` is nondecreasing and convex.
-* `TauCeti.smoothTransitionIntegral_nonneg`, `TauCeti.sub_one_le_smoothTransitionIntegral` and
-  `TauCeti.smoothTransitionIntegral_le_max`: `max (t - 1) 0 ≤ G(t) ≤ max t 0`.
-* `TauCeti.exists_contDiff_monotone_convexOn_concaveOn_step`: the difference `G(s) - G(s - 1)`,
-  rescaled, is a smooth step from `0` to `h` across `[a, b]`, convex on the first half and concave
-  on the second.
+* {forward}`TauCeti.smoothTransitionIntegral`: the primitive $`G(t) = \int_0^t \psi`.
+* {forward}`TauCeti.hasDerivAt_smoothTransitionIntegral` and
+  {forward}`TauCeti.deriv_smoothTransitionIntegral`: $`G' = \psi`.
+* {forward}`TauCeti.contDiff_smoothTransitionIntegral`: $`G` is smooth.
+* {forward}`TauCeti.smoothTransitionIntegral_of_nonpos`,
+  {forward}`TauCeti.smoothTransitionIntegral_eq_zero_iff`: $`G` vanishes exactly on $`(-\infty, 0]`.
+* {forward}`TauCeti.smoothTransitionIntegral_of_one_le`: $`G(t) = t - 1 + G(1)` on $`[1, \infty)`.
+* {forward}`TauCeti.monotone_smoothTransitionIntegral` and
+  {forward}`TauCeti.convexOn_smoothTransitionIntegral`: $`G` is nondecreasing and convex.
+* {forward}`TauCeti.smoothTransitionIntegral_nonneg`,
+  {forward}`TauCeti.sub_one_le_smoothTransitionIntegral` and
+  {forward}`TauCeti.smoothTransitionIntegral_le_max`: $`\max (t - 1) 0 \le G(t) \le \max t 0`.
+* {forward}`TauCeti.exists_contDiff_monotone_convexOn_concaveOn_step`: the difference
+  $`G(s) - G(s - 1)`, rescaled, is a smooth step from $`0` to $`h` across $`[a, b]`, convex on the
+  first half and concave on the second.
 -/
 
 public section
@@ -45,8 +50,8 @@ open Set
 
 namespace TauCeti
 
-/-- The primitive `G(t) = ∫₀ᵗ ψ` of the smooth transition function `ψ`. It vanishes on `(-∞, 0]`
-and has slope `1` on `[1, ∞)`. -/
+/-- The primitive $`G(t) = \int_0^t \psi` of the smooth transition function $`\psi`. It vanishes on
+$`(-\infty, 0]` and has slope $`1` on $`[1, \infty)`. -/
 noncomputable def smoothTransitionIntegral (t : ℝ) : ℝ :=
   ∫ s in (0 : ℝ)..t, Real.smoothTransition s
 
@@ -69,13 +74,13 @@ theorem continuous_smoothTransitionIntegral : Continuous smoothTransitionIntegra
 theorem deriv_smoothTransitionIntegral : deriv smoothTransitionIntegral = Real.smoothTransition :=
   funext fun t ↦ (hasDerivAt_smoothTransitionIntegral t).deriv
 
-/-- The primitive is smooth, since its derivative `ψ` is. -/
+/-- The primitive is smooth, since its derivative $`\psi` is. -/
 theorem contDiff_smoothTransitionIntegral {n : ℕ∞} : ContDiff ℝ n smoothTransitionIntegral :=
   (contDiff_infty_iff_deriv.2 ⟨differentiable_smoothTransitionIntegral, by
     rw [deriv_smoothTransitionIntegral]
     exact Real.smoothTransition.contDiff⟩).of_le (mod_cast le_top)
 
-/-- The primitive vanishes on `(-∞, 0]`, where the smooth transition does. -/
+/-- The primitive vanishes on $`(-\infty, 0]`, where the smooth transition does. -/
 theorem smoothTransitionIntegral_of_nonpos {t : ℝ} (ht : t ≤ 0) :
     smoothTransitionIntegral t = 0 := by
   have h : EqOn Real.smoothTransition (fun _ ↦ (0 : ℝ)) (uIcc 0 t) := fun s hs ↦ by
@@ -83,19 +88,19 @@ theorem smoothTransitionIntegral_of_nonpos {t : ℝ} (ht : t ≤ 0) :
     exact Real.smoothTransition.zero_of_nonpos hs.2
   rw [smoothTransitionIntegral, intervalIntegral.integral_congr h, intervalIntegral.integral_zero]
 
-/-- The primitive is positive on `(0, ∞)`, where the smooth transition is. -/
+/-- The primitive is positive on $`(0, \infty)`, where the smooth transition is. -/
 theorem smoothTransitionIntegral_pos {t : ℝ} (ht : 0 < t) : 0 < smoothTransitionIntegral t :=
   intervalIntegral.intervalIntegral_pos_of_pos_on
     (Real.smoothTransition.continuous.intervalIntegrable 0 t)
     (fun _ hs ↦ Real.smoothTransition.pos_of_pos hs.1) ht
 
-/-- The primitive vanishes exactly on `(-∞, 0]`. -/
+/-- The primitive vanishes exactly on $`(-\infty, 0]`. -/
 @[simp]
 theorem smoothTransitionIntegral_eq_zero_iff {t : ℝ} : smoothTransitionIntegral t = 0 ↔ t ≤ 0 :=
   ⟨fun h ↦ not_lt.1 fun ht ↦ (smoothTransitionIntegral_pos ht).ne' h,
     smoothTransitionIntegral_of_nonpos⟩
 
-/-- On `[1, ∞)`, where the smooth transition is `1`, the primitive is `t - 1 + G(1)`. -/
+/-- On $`[1, \infty)`, where the smooth transition is $`1`, the primitive is $`t - 1 + G(1)`. -/
 theorem smoothTransitionIntegral_of_one_le {t : ℝ} (ht : 1 ≤ t) :
     smoothTransitionIntegral t = t - 1 + smoothTransitionIntegral 1 := by
   have hint (a b : ℝ) : IntervalIntegrable Real.smoothTransition MeasureTheory.volume a b :=
@@ -109,13 +114,13 @@ theorem smoothTransitionIntegral_of_one_le {t : ℝ} (ht : 1 ≤ t) :
   simp only [intervalIntegral.integral_const, smul_eq_mul, mul_one]
   ring
 
-/-- The primitive is nondecreasing, since `ψ ≥ 0`. -/
+/-- The primitive is nondecreasing, since $`\psi \ge 0`. -/
 theorem monotone_smoothTransitionIntegral : Monotone smoothTransitionIntegral :=
   monotone_of_deriv_nonneg differentiable_smoothTransitionIntegral fun t ↦ by
     rw [deriv_smoothTransitionIntegral]
     exact Real.smoothTransition.nonneg t
 
-/-- The primitive is convex, since its derivative `ψ` is nondecreasing. -/
+/-- The primitive is convex, since its derivative $`\psi` is nondecreasing. -/
 theorem convexOn_smoothTransitionIntegral : ConvexOn ℝ univ smoothTransitionIntegral :=
   Monotone.convexOn_univ_of_deriv differentiable_smoothTransitionIntegral
     (deriv_smoothTransitionIntegral ▸ Real.smoothTransition.monotone)
@@ -125,14 +130,14 @@ theorem smoothTransitionIntegral_nonneg (t : ℝ) : 0 ≤ smoothTransitionIntegr
   · rw [smoothTransitionIntegral_of_nonpos ht]
   · exact intervalIntegral.integral_nonneg ht fun s _ ↦ Real.smoothTransition.nonneg s
 
-/-- Since `ψ = 1` on `[1, ∞)`, the primitive grows at unit speed there. -/
+/-- Since $`\psi = 1` on $`[1, \infty)`, the primitive grows at unit speed there. -/
 theorem sub_one_le_smoothTransitionIntegral (t : ℝ) : t - 1 ≤ smoothTransitionIntegral t := by
   rcases le_total t 1 with h | h
   · linarith [smoothTransitionIntegral_nonneg t]
   · rw [smoothTransitionIntegral_of_one_le h]
     linarith [smoothTransitionIntegral_nonneg 1]
 
-/-- Since `ψ ≤ 1`, the primitive is at most `max t 0`. -/
+/-- Since $`\psi \le 1`, the primitive is at most {lean}`max t 0`. -/
 theorem smoothTransitionIntegral_le_max (t : ℝ) : smoothTransitionIntegral t ≤ max t 0 := by
   rcases le_total t 0 with ht | ht
   · rw [smoothTransitionIntegral_of_nonpos ht]
@@ -144,7 +149,7 @@ theorem smoothTransitionIntegral_le_max (t : ℝ) : smoothTransitionIntegral t �
     _ = t := by simp
     _ ≤ max t 0 := le_max_left t 0
 
-/-- The derivative of the rescaled difference `h (G(s) - G(s - 1))`, `s = k (t - a)`. -/
+/-- The derivative of the rescaled difference $`h(G(s) - G(s - 1))`, $`s = k(t - a)`. -/
 private theorem hasDerivAt_smoothTransitionIntegral_sub (k a h t : ℝ) :
     HasDerivAt (fun t ↦ h * (smoothTransitionIntegral (k * (t - a)) -
         smoothTransitionIntegral (k * (t - a) - 1)))
@@ -156,12 +161,12 @@ private theorem hasDerivAt_smoothTransitionIntegral_sub (k a h t : ℝ) :
   have h2 := (hasDerivAt_smoothTransitionIntegral (k * (t - a) - 1)).comp t (hs.sub_const 1)
   exact ((h1.sub h2).const_mul h).congr_deriv (by ring)
 
-/-- **A smooth step with one convex and one concave bend.** For `a < b` and `h ≥ 0` there is a
-smooth nondecreasing function that is `0` on `(-∞, a]` and `h` on `[b, ∞)`, convex on the first
-half `[a, (a + b) / 2]` and concave on the second half `[(a + b) / 2, b]`. It is
-`h (G(s) - G(s - 1))` in the coordinate `s = 2 (t - a) / (b - a)`: its derivative is a multiple of
-`ψ(s) - ψ(s - 1)`, which is `ψ(s)`, nondecreasing, on the first half and `1 - ψ(s - 1)`,
-nonincreasing, on the second. -/
+/-- *A smooth step with one convex and one concave bend.* For $`a < b` and $`h \ge 0` there is a
+smooth nondecreasing function that is $`0` on $`(-\infty, a]` and {lean}`h` on $`[b, \infty)`,
+convex on the first half $`[a, (a + b) / 2]` and concave on the second half $`[(a + b) / 2, b]`. It
+is $`h(G(s) - G(s - 1))` in the coordinate $`s = 2 (t - a) / (b - a)`: its derivative is a multiple
+of $`\psi(s) - \psi(s - 1)`, which is $`\psi(s)`, nondecreasing, on the first half and
+$`1 - \psi(s - 1)`, nonincreasing, on the second. -/
 theorem exists_contDiff_monotone_convexOn_concaveOn_step {a b h : ℝ} (hab : a < b) (hh : 0 ≤ h) :
     ∃ φ : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ ∧ Monotone φ ∧ (∀ t ≤ a, φ t = 0) ∧
       (∀ t, b ≤ t → φ t = h) ∧ ConvexOn ℝ (Icc a ((a + b) / 2)) φ ∧

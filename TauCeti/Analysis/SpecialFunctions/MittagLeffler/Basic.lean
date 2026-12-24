@@ -17,43 +17,54 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-parameter Mittag-Leffler function
 
 This file defines the two-parameter Mittag-Leffler function
-`E_{α,β}(z) = ∑_{k ≥ 0} z ^ k / Γ(α k + β)` for real `α` and complex `β`, `z`, as a `tsum`. The
-`tsum` equals the sum of the series only when the series converges, and it is `0` otherwise.
-`TauCeti.hasSum_mittagLeffler` shows the convergence for all `z` when `0 < α`. For `0 < α` the
-series converges absolutely at every `z`, the function is entire, and it satisfies the two
-recurrences `E_{α,β}(z) = 1 / Γ(β) + z E_{α,α+β}(z)` and
-`E_{α,β}(z) = β E_{α,β+1}(z) + α z E'_{α,β+1}(z)`. The second recurrence gives the derivative
-`d/dt [t ^ (β - 1) E_{α,β}(c t ^ α)] = t ^ (β - 2) E_{α,β-1}(c t ^ α)` for `t > 0`.
+$`E_{\alpha,\beta}(z) = \sum_{k \ge 0} z^k / \Gamma(\alpha k + \beta)` for real $`\alpha` and
+complex $`\beta`, $`z`, as a {name}`tsum`. The {name}`tsum` equals the sum of the series only when
+the series converges, and it is $`0` otherwise. {forward}`TauCeti.hasSum_mittagLeffler` shows the
+convergence for all $`z` when $`0 < \alpha`. For $`0 < \alpha` the series converges absolutely at
+every $`z`, the function is entire, and it satisfies the two recurrences
+$`E_{\alpha,\beta}(z) = 1 / \Gamma(\beta) + z E_{\alpha,\alpha+\beta}(z)` and
+$`E_{\alpha,\beta}(z) = \beta E_{\alpha,\beta+1}(z) + \alpha z E'_{\alpha,\beta+1}(z)`. The second
+recurrence gives the derivative
+$`d/dt [t^{\beta - 1} E_{\alpha,\beta}(c t^{\alpha})] = t^{\beta - 2} E_{\alpha,\beta-1}(c t^{\alpha})`
+for $`t > 0`.
 
-The convergence comes from the decay of `1 / Γ(α k + β)`: with `n = ⌊α k⌋₊`, the factorial
-bound `Complex.norm_inv_Gamma_add_natCast_mul_factorial_le` gives
-`‖1 / Γ(α k + β)‖ n! ≤ B (A + n) ^ N` with constants `A`, `B` and `N` that depend only on `β`.
+The convergence comes from the decay of $`1 / \Gamma(\alpha k + \beta)`: with
+$`n = \lfloor\alpha k\rfloor_+`, the factorial bound
+{name}`Complex.norm_inv_Gamma_add_natCast_mul_factorial_le` gives
+$`\|1 / \Gamma(\alpha k + \beta)\| n! \le B (A + n)^N` with constants $`A`, $`B` and $`N` that
+depend only on $`\beta`.
 
 ## Main definitions
 
-* `TauCeti.mittagLeffler α β z`: the two-parameter Mittag-Leffler function `E_{α,β}(z)`.
+* {forward_lean}`TauCeti.mittagLeffler α β z`: the two-parameter Mittag-Leffler function
+  $`E_{\alpha,\beta}(z)`.
 
 ## Main statements
 
-* `Complex.summable_norm_pow_div_Gamma_mul_add`: for `0 < α` the series converges absolutely.
-* `TauCeti.hasSum_mittagLeffler`, `TauCeti.differentiable_mittagLeffler`: for `0 < α` the series
-  has the sum `E_{α,β}(z)` at every `z`, and `E_{α,β}` is entire.
-* `TauCeti.mittagLeffler_one_one`: `E_{1,1} = exp`.
-* `TauCeti.mittagLeffler_eq_inv_Gamma_add_mul`: for `0 < α`,
-  `E_{α,β}(z) = 1 / Γ(β) + z E_{α,α+β}(z)`.
-* `TauCeti.mittagLeffler_eq_mul_add_mul_deriv`: for `0 < α`,
-  `E_{α,β}(z) = β E_{α,β+1}(z) + α z E'_{α,β+1}(z)`.
-* `TauCeti.hasDerivAt_ofReal_cpow_mul_mittagLeffler`: for `0 < α` and `t > 0`,
-  `d/dt [t ^ (β - 1) E_{α,β}(c t ^ α)] = t ^ (β - 2) E_{α,β-1}(c t ^ α)`.
+* {forward}`Complex.summable_norm_pow_div_Gamma_mul_add`: for $`0 < \alpha` the series converges
+  absolutely.
+* {forward}`TauCeti.hasSum_mittagLeffler`, {forward}`TauCeti.differentiable_mittagLeffler`: for
+  $`0 < \alpha` the series has the sum $`E_{\alpha,\beta}(z)` at every $`z`, and $`E_{\alpha,\beta}`
+  is entire.
+* {forward}`TauCeti.mittagLeffler_one_one`: $`E_{1,1} = \exp`.
+* {forward}`TauCeti.mittagLeffler_eq_inv_Gamma_add_mul`: for $`0 < \alpha`,
+  $`E_{\alpha,\beta}(z) = 1 / \Gamma(\beta) + z E_{\alpha,\alpha+\beta}(z)`.
+* {forward}`TauCeti.mittagLeffler_eq_mul_add_mul_deriv`: for $`0 < \alpha`,
+  $`E_{\alpha,\beta}(z) = \beta E_{\alpha,\beta+1}(z) + \alpha z E'_{\alpha,\beta+1}(z)`.
+* {forward}`TauCeti.hasDerivAt_ofReal_cpow_mul_mittagLeffler`: for $`0 < \alpha` and $`t > 0`,
+  $`d/dt [t^{\beta - 1} E_{\alpha,\beta}(c t^{\alpha})] = t^{\beta - 2} E_{\alpha,\beta-1}(c t^{\alpha})`.
 
 ## References
 
-* K. Diethelm, *The Analysis of Fractional Differential Equations*, Lecture Notes in Mathematics
+* K. Diethelm, _The Analysis of Fractional Differential Equations_, Lecture Notes in Mathematics
   2004, Springer, Berlin, 2010. Definition 4.2, p. 67, and Theorem 4.1, p. 68.
 * R. Gorenflo, A. A. Kilbas, F. Mainardi and S. V. Rogosin, *Mittag-Leffler Functions, Related
   Topics and Applications*, Springer Monographs in Mathematics, Springer, Berlin, 2014. (4.1.1),
@@ -69,7 +80,8 @@ open scoped Nat
 
 namespace Complex
 
-/-- For `0 < α`, the sequence `s ^ k ‖1 / Γ(α k + β)‖` is bounded for every real `s`. -/
+/-- For $`0 < \alpha`, the sequence $`s^k \|1 / \Gamma(\alpha k + \beta)\|` is bounded for every
+real {lean}`s`. -/
 private theorem exists_pow_mul_norm_inv_Gamma_mul_add_le {α : ℝ} (hα : 0 < α) (β : ℂ) (s : ℝ) :
     ∃ C, ∀ k : ℕ, s ^ k * ‖(Complex.Gamma (α * k + β))⁻¹‖ ≤ C := by
   obtain ⟨C, D, hC, hD, hCD⟩ := exists_norm_inv_Gamma_ofReal_add_mul_factorial_floor_le β
@@ -110,7 +122,8 @@ private theorem exists_pow_mul_norm_inv_Gamma_mul_add_le {α : ℝ} (hα : 0 < �
         mul_le_mul_of_nonneg_left (Real.pow_div_factorial_le_exp _ (by positivity) n)
           (by positivity)
 
-/-- For `0 < α` the series `∑ z ^ k / Γ(α k + β)` converges absolutely at every `z`. -/
+/-- For $`0 < \alpha` the series $`\sum_k z^k / \Gamma(\alpha k + \beta)` converges absolutely at
+every {lean}`z`. -/
 theorem summable_norm_pow_div_Gamma_mul_add {α : ℝ} (hα : 0 < α) (β z : ℂ) :
     Summable fun k : ℕ ↦ ‖z ^ k / Complex.Gamma (α * k + β)‖ := by
   obtain ⟨C, hC⟩ := exists_pow_mul_norm_inv_Gamma_mul_add_le hα β (2 * ‖z‖)
@@ -127,38 +140,40 @@ end Complex
 
 namespace TauCeti
 
-/-- The two-parameter Mittag-Leffler function `E_{α,β}(z)`, the `tsum` of `z ^ k / Γ(α k + β)`.
-The `tsum` equals the sum of the series only when the series converges. `hasSum_mittagLeffler`
-shows this for all `z` when `0 < α`. When the series does not converge, the value is `0`. -/
+/-- The two-parameter Mittag-Leffler function $`E_{\alpha,\beta}(z)`, the {name}`tsum` of
+$`z^k / \Gamma(\alpha k + \beta)`. The {name}`tsum` equals the sum of the series only when the
+series converges. {forward}`hasSum_mittagLeffler` shows this for all {lean}`z` when $`0 < \alpha`.
+When the series does not converge, the value is $`0`. -/
 def mittagLeffler (α : ℝ) (β z : ℂ) : ℂ :=
   ∑' k : ℕ, z ^ k / Complex.Gamma (α * k + β)
 
-/-- `E_{α,β}(z)` is the `tsum` of `z ^ k / Γ(α k + β)`. This is the sum of the series only when
-the series converges. `hasSum_mittagLeffler` shows this for all `z` when `0 < α`. When the series
-does not converge, the value is `0`. -/
+/-- $`E_{\alpha,\beta}(z)` is the {name}`tsum` of $`z^k / \Gamma(\alpha k + \beta)`. This is the sum
+of the series only when the series converges. {forward}`hasSum_mittagLeffler` shows this for all
+{lean}`z` when $`0 < \alpha`. When the series does not converge, the value is $`0`. -/
 theorem mittagLeffler_def (α : ℝ) (β z : ℂ) :
     mittagLeffler α β z = ∑' k : ℕ, z ^ k / Complex.Gamma (α * k + β) := (rfl)
 
-/-- `E_{α,β}(0) = 1 / Γ(β)`. -/
+/-- $`E_{\alpha,\beta}(0) = 1 / \Gamma(\beta)`. -/
 @[simp]
 theorem mittagLeffler_zero (α : ℝ) (β : ℂ) : mittagLeffler α β 0 = (Complex.Gamma β)⁻¹ := by
   rw [mittagLeffler_def, tsum_eq_single 0 fun k hk ↦ by simp [hk]]
   simp
 
-/-- `E_{1,1}` is the exponential function. -/
+/-- $`E_{1,1}` is the exponential function. -/
 @[simp]
 theorem mittagLeffler_one_one (z : ℂ) : mittagLeffler 1 1 z = Complex.exp z := by
   rw [mittagLeffler_def, Complex.exp_eq_exp_ℂ, NormedSpace.exp_eq_tsum_div]
   refine tsum_congr fun k ↦ ?_
   rw [ofReal_one, one_mul, Gamma_nat_eq_factorial]
 
-/-- For `0 < α` the series `∑ z ^ k / Γ(α k + β)` has the sum `E_{α,β}(z)`. -/
+/-- For $`0 < \alpha` the series $`\sum_k z^k / \Gamma(\alpha k + \beta)` has the sum
+$`E_{\alpha,\beta}(z)`. -/
 theorem hasSum_mittagLeffler {α : ℝ} (hα : 0 < α) (β z : ℂ) :
     HasSum (fun k : ℕ ↦ z ^ k / Complex.Gamma (α * k + β)) (mittagLeffler α β z) :=
   (summable_norm_pow_div_Gamma_mul_add hα β z).of_norm.hasSum
 
-/-- On the ball of radius `‖z‖ + 1`, the terms of the series are bounded by the terms at the
-real point `‖z‖ + 1`. -/
+/-- On the ball of radius $`\|z\| + 1`, the terms of the series are bounded by the terms at the
+real point $`\|z\| + 1`. -/
 private lemma norm_pow_div_Gamma_le_of_mem_ball (α : ℝ) (β : ℂ) {z w : ℂ}
     (hw : w ∈ Metric.ball (0 : ℂ) (‖z‖ + 1)) (k : ℕ) :
     ‖w ^ k / Complex.Gamma (α * k + β)‖ ≤
@@ -167,7 +182,7 @@ private lemma norm_pow_div_Gamma_le_of_mem_ball (α : ℝ) (β : ℂ) {z w : ℂ
   gcongr
   exact (mem_ball_zero_iff.1 hw).le
 
-/-- For `0 < α`, `E_{α,β}` is entire. -/
+/-- For $`0 < \alpha`, $`E_{\alpha,\beta}` is entire. -/
 theorem differentiable_mittagLeffler {α : ℝ} (hα : 0 < α) (β : ℂ) :
     Differentiable ℂ (mittagLeffler α β) := fun z ↦
   (differentiableOn_tsum_of_summable_norm
@@ -177,7 +192,7 @@ theorem differentiable_mittagLeffler {α : ℝ} (hα : 0 < α) (β : ℂ) :
     fun k _ hw ↦ norm_pow_div_Gamma_le_of_mem_ball α β hw k).differentiableAt
     (Metric.isOpen_ball.mem_nhds (mem_ball_zero_iff.2 (lt_add_one _)))
 
-/-- For `0 < α` the termwise derivative of the series has the sum `E'_{α,β}(z)`. -/
+/-- For $`0 < \alpha` the termwise derivative of the series has the sum $`E'_{\alpha,\beta}(z)`. -/
 theorem hasSum_deriv_mittagLeffler {α : ℝ} (hα : 0 < α) (β z : ℂ) :
     HasSum (fun k : ℕ ↦ k * z ^ (k - 1) / Complex.Gamma (α * k + β))
       (deriv (mittagLeffler α β) z) :=
@@ -188,7 +203,8 @@ theorem hasSum_deriv_mittagLeffler {α : ℝ} (hα : 0 < α) (β z : ℂ) :
     (mem_ball_zero_iff.2 (lt_add_one _))).congr_fun fun k ↦
       ((hasDerivAt_pow k z).div_const _).deriv.symm
 
-/-- For `0 < α`, the first recurrence: `E_{α,β}(z) = 1 / Γ(β) + z E_{α,α+β}(z)`. -/
+/-- For $`0 < \alpha`, the first recurrence:
+$`E_{\alpha,\beta}(z) = 1 / \Gamma(\beta) + z E_{\alpha,\alpha+\beta}(z)`. -/
 theorem mittagLeffler_eq_inv_Gamma_add_mul {α : ℝ} (hα : 0 < α) (β z : ℂ) :
     mittagLeffler α β z = (Complex.Gamma β)⁻¹ + z * mittagLeffler α (α + β) z := by
   have h : HasSum (fun k : ℕ ↦ z ^ (k + 1) / Complex.Gamma (α * ((k + 1 : ℕ) : ℂ) + β))
@@ -199,7 +215,8 @@ theorem mittagLeffler_eq_inv_Gamma_add_mul {α : ℝ} (hα : 0 < α) (β z : ℂ
     (HasSum.zero_add (f := fun k : ℕ ↦ z ^ k / Complex.Gamma (α * k + β)) h)]
   simp only [pow_zero, Nat.cast_zero, mul_zero, zero_add, one_div]
 
-/-- For `0 < α`, the second recurrence: `E_{α,β}(z) = β E_{α,β+1}(z) + α z E'_{α,β+1}(z)`. -/
+/-- For $`0 < \alpha`, the second recurrence:
+$`E_{\alpha,\beta}(z) = \beta E_{\alpha,\beta+1}(z) + \alpha z E'_{\alpha,\beta+1}(z)`. -/
 theorem mittagLeffler_eq_mul_add_mul_deriv {α : ℝ} (hα : 0 < α) (β z : ℂ) :
     mittagLeffler α β z =
       β * mittagLeffler α (β + 1) z + α * z * deriv (mittagLeffler α (β + 1)) z := by
@@ -215,8 +232,9 @@ theorem mittagLeffler_eq_mul_add_mul_deriv {α : ℝ} (hα : 0 < α) (β z : ℂ
       ring
   linear_combination z ^ k * h₁ - α * (Complex.Gamma (α * k + (β + 1)))⁻¹ * h₂
 
-/-- The derivative of the scaled function: for `0 < α` and `t > 0`,
-`d/dt [t ^ (β - 1) E_{α,β}(c t ^ α)] = t ^ (β - 2) E_{α,β-1}(c t ^ α)`. -/
+/-- The derivative of the scaled function: for $`0 < \alpha` and $`t > 0`,
+$`d/dt [t^{\beta - 1} E_{\alpha,\beta}(c t^{\alpha})] = t^{\beta - 2} E_{\alpha,\beta-1}(c t^{\alpha})`.
+-/
 theorem hasDerivAt_ofReal_cpow_mul_mittagLeffler {α : ℝ} (hα : 0 < α) (β c : ℂ) {t : ℝ}
     (ht : 0 < t) :
     HasDerivAt (fun t : ℝ ↦ (t : ℂ) ^ (β - 1) * mittagLeffler α β (c * ((t ^ α : ℝ) : ℂ)))

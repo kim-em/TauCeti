@@ -12,65 +12,78 @@ import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 import Mathlib.LinearAlgebra.DFinsupp
 import TauCeti.Analysis.SpecialFunctions.Zonal.Harmonic
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Branching of harmonic polynomials from `ℝ^{m+1}` to `ℝᵐ`
+# Branching of harmonic polynomials from $`\mathbb{R}^{m+1}` to $`\mathbb{R}^m`
 
-Write `H_l(ℝⁿ)` for the harmonic homogeneous polynomials of degree `l` in `n` variables and
-`x = (x', x_{m+1})` for a point of `ℝ^{m+1}`. For `k ≤ l` the **branching factor**
-`branchFactor m l k` is the polynomial `|x|^{l-k} ω_{m+1+2k,l-k}(x_{m+1}/|x|)`, the
-homogenization of the zonal polynomial `ω_{m+1+2k,l-k}` in the last coordinate and `|x|²`, and
-the **branching map** `branchHarmonic m l k` sends a polynomial `h` on `ℝᵐ` to
-`|x|^{l-k} ω_{m+1+2k,l-k}(x_{m+1}/|x|) h(x')`. For `m ≥ 1`:
+Write $`H_l(\mathbb{R}^n)` for the harmonic homogeneous polynomials of degree $`l` in $`n` variables
+and $`x = (x', x_{m+1})` for a point of $`\mathbb{R}^{m+1}`. For $`k \le l` the *branching factor*
+{forward_lean (ns := TauCeti.Branching)}`branchFactor m l k` is the polynomial
+$`|x|^{l-k} \omega_{m+1+2k,l-k}(x_{m+1}/|x|)`, the homogenization of the zonal polynomial
+$`\omega_{m+1+2k,l-k}` in the last coordinate and $`|x|^2`, and the *branching map*
+{forward_lean (ns := TauCeti.Branching)}`branchHarmonic m l k` sends a polynomial $`h` on
+$`\mathbb{R}^m` to $`|x|^{l-k} \omega_{m+1+2k,l-k}(x_{m+1}/|x|) h(x')`. For $`m \ge 1`:
 
-* the branching map sends `H_k(ℝᵐ)` into `H_l(ℝ^{m+1})`;
-* `H_l(ℝ^{m+1})` is the direct sum over `k ≤ l` of the images of `H_k(ℝᵐ)`.
+* the branching map sends $`H_k(\mathbb{R}^m)` into $`H_l(\mathbb{R}^{m+1})`;
+* $`H_l(\mathbb{R}^{m+1})` is the direct sum over $`k \le l` of the images of $`H_k(\mathbb{R}^m)`.
 
-This is the decomposition of `H_l(ℝ^{m+1})` under the restriction from `SO(m + 1)` to `SO(m)`;
-iterating it down a chain of dimensions gives the Gel'fand–Tsetlin basis.
+This is the decomposition of $`H_l(\mathbb{R}^{m+1})` under the restriction from
+$`\operatorname{SO}(m + 1)` to $`\operatorname{SO}(m)`; iterating it down a chain of dimensions
+gives the Gel'fand–Tsetlin basis.
 
 ## Main definitions
 
-* `TauCeti.branchFactor m l k`: the polynomial `|x|^{l-k} ω_{m+1+2k,l-k}(x_{m+1}/|x|)`.
-* `TauCeti.branchHarmonic m l k`: the linear map `h ↦ branchFactor m l k · h(x')`.
+* {forward_lean}`TauCeti.branchFactor m l k`: the polynomial
+  $`|x|^{l-k} \omega_{m+1+2k,l-k}(x_{m+1}/|x|)`.
+* {forward_lean}`TauCeti.branchHarmonic m l k`: the linear map
+  $`h \mapsto \operatorname{branchFactor}(m, l, k) \cdot h(x')`.
 
 ## Main results
 
-* `TauCeti.isHomogeneous_branchFactor`: the branching factor is homogeneous of degree `l - k`.
-* `TauCeti.eval_branchFactor`: the branching factor evaluates to
-  `|x|^{l-k} ω_{m+1+2k,l-k}(x_{m+1}/|x|)`.
-* `TauCeti.branchHarmonic_mem_harmonicSubmodule`: for `m ≥ 1`, `k ≤ l` and `h ∈ H_k(ℝᵐ)`,
-  `branchHarmonic m l k h ∈ H_l(ℝ^{m+1})`.
-* `TauCeti.branchHarmonic_injective`: for `m ≥ 1` the branching map is injective.
-* `TauCeti.iSupIndep_map_branchHarmonic`: the images of the `H_k(ℝᵐ)`, `k ≤ l`, are
-  independent.
-* `TauCeti.harmonicSubmodule_eq_iSup_map_branchHarmonic`: for `m ≥ 1` they span
-  `H_l(ℝ^{m+1})`.
+* {forward}`TauCeti.isHomogeneous_branchFactor`: the branching factor is homogeneous of degree
+  $`l - k`.
+* {forward}`TauCeti.eval_branchFactor`: the branching factor evaluates to
+  $`|x|^{l-k} \omega_{m+1+2k,l-k}(x_{m+1}/|x|)`.
+* {forward}`TauCeti.branchHarmonic_mem_harmonicSubmodule`: for $`m \ge 1`, $`k \le l` and
+  $`h \in H_k(\mathbb{R}^m)`,
+  $`\operatorname{branchHarmonic}(m, l, k, h) \in H_l(\mathbb{R}^{m+1})`.
+* {forward}`TauCeti.branchHarmonic_injective`: for $`m \ge 1` the branching map is injective.
+* {forward}`TauCeti.iSupIndep_map_branchHarmonic`: the images of the $`H_k(\mathbb{R}^m)`,
+  $`k \le l`, are independent.
+* {forward}`TauCeti.harmonicSubmodule_eq_iSup_map_branchHarmonic`: for $`m \ge 1` they span
+  $`H_l(\mathbb{R}^{m+1})`.
 
-The dimension count `dim H_l(ℝ^{m+1}) = ∑_{k ≤ l} dim H_k(ℝᵐ)` that closes the decomposition is
-`MvPolynomial.finrank_harmonicSubmodule_succ`.
+The dimension count $`\dim H_l(\mathbb{R}^{m+1}) = \sum_{k \le l} \dim H_k(\mathbb{R}^m)` that
+closes the decomposition is {name}`MvPolynomial.finrank_harmonicSubmodule_succ`.
 
 ## Implementation notes
 
-Harmonicity is a computation: with `h` harmonic of degree `k`, the Laplacian of
-`|x|^{2s} x_{m+1}^j h(x')` has the same coefficients as that of `|y|^{2s} y_b^j` in `m + 1 + 2k`
-variables, transported to `ℝ^{m+1}` by `y_b ↦ x_{m+1}` and `|y|² ↦ |x|²`. Summing over the terms
-of the branching factor compares the Laplacian of `branchHarmonic m l k h` with the transported
-Laplacian of the zonal harmonic of `ω_{m+1+2k,l-k}`, which vanishes. As a polynomial in the last
-variable the branching factor is monic of degree `l - k`, so the leading coefficient of
-`branchHarmonic m l k h` is `h`; this gives injectivity and independence, and the dimension count
-gives spanning.
+Harmonicity is a computation: with $`h` harmonic of degree $`k`, the Laplacian of
+$`|x|^{2s} x_{m+1}^j h(x')` has the same coefficients as that of $`|y|^{2s} y_b^j` in $`m + 1 + 2k`
+variables, transported to $`\mathbb{R}^{m+1}` by $`y_b \mapsto x_{m+1}` and $`|y|^2 \mapsto |x|^2`.
+Summing over the terms of the branching factor compares the Laplacian of
+{forward_lean (ns := TauCeti.Branching)}`branchHarmonic m l k h` with the transported Laplacian of
+the zonal harmonic of $`\omega_{m+1+2k,l-k}`, which vanishes. As a polynomial in the last variable
+the branching factor is monic of degree $`l - k`, so the leading coefficient of
+{forward_lean (ns := TauCeti.Branching)}`branchHarmonic m l k h` is $`h`; this gives injectivity and
+independence, and the dimension count gives spanning.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer (1993), §9.3.1 (1)–(5), pp. 44–46.
-* A. U. Klimyk and N. Ja. Vilenkin, *Representation of Lie Groups and Special Functions*, Part II,
+* A. U. Klimyk and N. Ja. Vilenkin, _Representation of Lie Groups and Special Functions_, Part II,
   Chapter 2, §2.4, (27), p. 180.
 
-The definitions and proofs are adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), files `SFVK/Spheres/Basic/Zonal.lean` and
-`SFVK/Spheres/Branching.lean`.
+The definitions and proofs are adapted from B. Braams,
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK)
+({url}`https://github.com/bjbraams/lean-SFVK`), files
+[SFVK/Spheres/Basic/Zonal.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/Spheres/Basic/Zonal.lean)
+and
+[SFVK/Spheres/Branching.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/Spheres/Branching.lean).
 -/
 
 public section
@@ -79,9 +92,9 @@ open MvPolynomial
 
 namespace TauCeti
 
-/-- The **branching factor** `|x|^{l-k} ω_{m+1+2k,l-k}(x_{m+1}/|x|)` on `ℝ^{m+1}`: the
-parity-restricted homogenization `∑_j c_j x_{m+1}ʲ |x|^{l-k-j}` over `j ≤ l - k` with
-`l - k - j` even, where `c_j` are the coefficients of `ω_{m+1+2k,l-k}`. -/
+/-- The *branching factor* $`|x|^{l-k} \omega_{m+1+2k,l-k}(x_{m+1}/|x|)` on $`\mathbb{R}^{m+1}`: the
+parity-restricted homogenization $`\sum_j c_j x_{m+1}^j |x|^{l-k-j}` over $`j \le l - k` with
+$`l - k - j` even, where $`c_j` are the coefficients of $`\omega_{m+1+2k,l-k}`. -/
 noncomputable def branchFactor (m l k : ℕ) : MvPolynomial (Fin (m + 1)) ℝ :=
   ∑ j ∈ Finset.range (l - k + 1),
     if Even (l - k - j) then
@@ -89,8 +102,8 @@ noncomputable def branchFactor (m l k : ℕ) : MvPolynomial (Fin (m + 1)) ℝ :=
         X (Fin.last m) ^ j * normSq (Fin (m + 1)) ℝ ^ ((l - k - j) / 2)
     else 0
 
-/-- The branching factor is `∑_j c_j x_{m+1}ʲ |x|^{l-k-j}` over `j ≤ l - k` with `l - k - j`
-even. -/
+/-- The branching factor is $`\sum_j c_j x_{m+1}^j |x|^{l-k-j}` over $`j \le l - k` with
+$`l - k - j` even. -/
 theorem branchFactor_def (m l k : ℕ) :
     branchFactor m l k = ∑ j ∈ Finset.range (l - k + 1),
       if Even (l - k - j) then
@@ -99,20 +112,20 @@ theorem branchFactor_def (m l k : ℕ) :
       else 0 := by
   rw [branchFactor]
 
-/-- The **branching map** `h ↦ |x|^{l-k} ω_{m+1+2k,l-k}(x_{m+1}/|x|) h(x')` from polynomials on
-`ℝᵐ` to polynomials on `ℝ^{m+1}`. -/
+/-- The *branching map* $`h \mapsto |x|^{l-k} \omega_{m+1+2k,l-k}(x_{m+1}/|x|) h(x')` from
+polynomials on $`\mathbb{R}^m` to polynomials on $`\mathbb{R}^{m+1}`. -/
 noncomputable def branchHarmonic (m l k : ℕ) :
     MvPolynomial (Fin m) ℝ →ₗ[ℝ] MvPolynomial (Fin (m + 1)) ℝ :=
   LinearMap.mulLeft ℝ (branchFactor m l k) ∘ₗ (rename Fin.castSucc).toLinearMap
 
-/-- The branching map multiplies the polynomial, read in the first `m` coordinates, by the
+/-- The branching map multiplies the polynomial, read in the first {lean}`m` coordinates, by the
 branching factor. -/
 @[simp]
 theorem branchHarmonic_apply (m l k : ℕ) (h : MvPolynomial (Fin m) ℝ) :
     branchHarmonic m l k h = branchFactor m l k * rename Fin.castSucc h := by
   rw [branchHarmonic, LinearMap.comp_apply, AlgHom.toLinearMap_apply, LinearMap.mulLeft_apply]
 
-/-- The branching factor is homogeneous of degree `l - k`. -/
+/-- The branching factor is homogeneous of degree $`l - k`. -/
 theorem isHomogeneous_branchFactor (m l k : ℕ) :
     (branchFactor m l k).IsHomogeneous (l - k) := by
   rw [branchFactor_def]
@@ -129,8 +142,8 @@ theorem isHomogeneous_branchFactor (m l k : ℕ) :
     rwa [hdegree] at he
   · exact isHomogeneous_zero _ _ _
 
-/-- The branching factor evaluates to `|x|^{l-k} ω_{m+1+2k,l-k}(x_{m+1}/|x|)` for
-`m + 1 + 2k ≥ 2`; at `x = 0` the quotient takes the junk value `0`, and both sides are the
+/-- The branching factor evaluates to $`|x|^{l-k} \omega_{m+1+2k,l-k}(x_{m+1}/|x|)` for
+$`m + 1 + 2k \ge 2`; at $`x = 0` the quotient takes the junk value $`0`, and both sides are the
 constant term. -/
 theorem eval_branchFactor {m l k : ℕ} (hn : 2 ≤ m + 1 + 2 * k)
     (x : EuclideanSpace ℝ (Fin (m + 1))) :
@@ -161,25 +174,25 @@ theorem eval_branchFactor {m l k : ℕ} (hn : 2 ≤ m + 1 + 2 * k)
     ring
   · rw [ite_eq_right hpar, coeff_zonalPolynomial_eq_zero_of_not_even hn hpar, zero_mul, mul_zero]
 
-/-- The substitution `yᵢ ↦ xᵢ` for `i ≤ m + 1` and `yᵢ ↦ 0` for the last `2k` variables, from
-polynomials in `m + 1 + 2k` variables to polynomials in `m + 1` variables. -/
+/-- The substitution $`y_i \mapsto x_i` for $`i \le m + 1` and $`y_i \mapsto 0` for the last $`2k`
+variables, from polynomials in $`m + 1 + 2k` variables to polynomials in $`m + 1` variables. -/
 private noncomputable def zeroExtraVars (m k : ℕ) :
     MvPolynomial (Fin (m + 1 + 2 * k)) ℝ →ₐ[ℝ] MvPolynomial (Fin (m + 1)) ℝ :=
   aeval (Fin.addCases X fun _ ↦ 0)
 
-/-- The substitution keeps the first `m + 1` variables. -/
+/-- The substitution keeps the first $`m + 1` variables. -/
 private theorem zeroExtraVars_X_castAdd (m k : ℕ) (i : Fin (m + 1)) :
     zeroExtraVars m k (X (Fin.castAdd (2 * k) i)) = X i := by
   rw [zeroExtraVars, aeval_X, Fin.addCases_left]
 
-/-- The substitution sends `|y|²` to `|x|²`. -/
+/-- The substitution sends $`|y|^2` to $`|x|^2`. -/
 private theorem zeroExtraVars_normSq (m k : ℕ) :
     zeroExtraVars m k (normSq (Fin (m + 1 + 2 * k)) ℝ) = normSq (Fin (m + 1)) ℝ := by
   simp [zeroExtraVars, normSq_def, Fin.sum_univ_add]
 
-/-- One term of the Laplacian comparison: for `h` harmonic, homogeneous of degree `k` and
-independent of `x_{m+1}`, the Laplacian of `c x_{m+1}ʲ |x|^{2s} h` is the transport of the
-Laplacian of `c y_bʲ |y|^{2s}` in `m + 1 + 2k` variables, multiplied by `h`. -/
+/-- One term of the Laplacian comparison: for {lean}`h` harmonic, homogeneous of degree {lean}`k`
+and independent of $`x_{m+1}`, the Laplacian of $`c x_{m+1}^j |x|^{2s} h` is the transport of the
+Laplacian of $`c y_b^j |y|^{2s}` in $`m + 1 + 2k` variables, multiplied by {lean}`h`. -/
 private theorem laplacian_C_mul_X_pow_mul_normSq_pow_mul {m k : ℕ}
     {h : MvPolynomial (Fin (m + 1)) ℝ} (hh : h.IsHomogeneous k) (hΔ : laplacian h = 0)
     (hi : pderiv (Fin.last m) h = 0) (c : ℝ) (j s : ℕ) :
@@ -201,8 +214,8 @@ private theorem laplacian_C_mul_X_pow_mul_normSq_pow_mul {m k : ℕ}
   congr 3
   ring
 
-/-- **Branching harmonics are harmonic.** For `m ≥ 1`, `k ≤ l` and `h ∈ H_k(ℝᵐ)`,
-`branchHarmonic m l k h ∈ H_l(ℝ^{m+1})`. -/
+/-- *Branching harmonics are harmonic.* For $`m \ge 1`, $`k \le l` and $`h \in H_k(\mathbb{R}^m)`,
+$`\operatorname{branchHarmonic}(m, l, k, h) \in H_l(\mathbb{R}^{m+1})`. -/
 theorem branchHarmonic_mem_harmonicSubmodule {m l k : ℕ} (hm : 1 ≤ m) (hkl : k ≤ l)
     {h : MvPolynomial (Fin m) ℝ} (hh : h ∈ harmonicSubmodule (Fin m) ℝ k) :
     branchHarmonic m l k h ∈ harmonicSubmodule (Fin (m + 1)) ℝ l := by
@@ -235,8 +248,8 @@ namespace Branching
 
 open Polynomial
 
-/-- In the last variable `T`, each nonzero term `T^j (T² + |x'|²)^((d - j)/2)` of the branching
-factor of degree `d = l - k` is monic of degree `d`. -/
+/-- In the last variable $`T`, each nonzero term $`T^j (T^2 + |x'|^2)^{(d - j)/2}` of the branching
+factor of degree $`d = l - k` is monic of degree {lean}`d`. -/
 private theorem isMonicOfDegree_X_pow_mul_pow {m d j : ℕ} (hj : j ≤ d) (hpar : Even (d - j)) :
     IsMonicOfDegree ((Polynomial.X : (MvPolynomial (Fin m) ℝ)[X]) ^ j *
       (Polynomial.X ^ 2 + Polynomial.C (normSq (Fin m) ℝ)) ^ ((d - j) / 2)) d := by
@@ -246,8 +259,8 @@ private theorem isMonicOfDegree_X_pow_mul_pow {m d j : ℕ} (hj : j ≤ d) (hpar
   simpa only [he] using (isMonicOfDegree_X_pow _ j).mul
     (((isMonicOfDegree_X_pow _ 2).add_right (by simp)).pow ((d - j) / 2))
 
-/-- The branching factor in the last variable `T`: `∑_j c_j T^j (T² + |x'|²)^((l - k - j)/2)`
-over `j ≤ l - k` with `l - k - j` even. -/
+/-- The branching factor in the last variable $`T`: $`\sum_j c_j T^j (T^2 + |x'|^2)^{(l - k - j)/2}`
+over $`j \le l - k` with $`l - k - j` even. -/
 private theorem finSuccEquiv'_last_branchFactor (m l k : ℕ) :
     MvPolynomial.finSuccEquiv' ℝ (Fin.last m) (branchFactor m l k) = ∑ j ∈ Finset.range (l - k + 1),
       if Even (l - k - j) then
@@ -260,7 +273,7 @@ private theorem finSuccEquiv'_last_branchFactor (m l k : ℕ) :
     map_pow, finSuccEquiv'_normSq, mul_assoc, MvPolynomial.finSuccEquiv'_C,
     MvPolynomial.finSuccEquiv'_X_self]
 
-/-- In the last variable, the branching factor has degree at most `l - k`. -/
+/-- In the last variable, the branching factor has degree at most $`l - k`. -/
 private theorem natDegree_finSuccEquiv'_last_branchFactor_le (m l k : ℕ) :
     (MvPolynomial.finSuccEquiv' ℝ (Fin.last m) (branchFactor m l k)).natDegree ≤ l - k := by
   rw [finSuccEquiv'_last_branchFactor]
@@ -271,7 +284,7 @@ private theorem natDegree_finSuccEquiv'_last_branchFactor_le (m l k : ℕ) :
         ).natDegree_eq.le
   · simp
 
-/-- For `m ≥ 1`, in the last variable, the branching factor is monic of degree `l - k`. -/
+/-- For $`m \ge 1`, in the last variable, the branching factor is monic of degree $`l - k`. -/
 private theorem isMonicOfDegree_finSuccEquiv'_last_branchFactor {m : ℕ} (hm : 1 ≤ m)
     (l k : ℕ) :
     IsMonicOfDegree (MvPolynomial.finSuccEquiv' ℝ (Fin.last m) (branchFactor m l k)) (l - k) := by
@@ -290,7 +303,8 @@ private theorem isMonicOfDegree_finSuccEquiv'_last_branchFactor {m : ℕ} (hm : 
       (Nat.le_of_lt_succ (Finset.mem_range.mp hj)) hpar)).2, mul_one]
   · rw [coeff_zero, coeff_zonalPolynomial_eq_zero_of_not_even (by omega) hpar, map_zero]
 
-/-- The coefficient of degree `l - k` of `branchHarmonic m l k h` in the last variable is `h`. -/
+/-- The coefficient of degree $`l - k` of {lean}`branchHarmonic m l k h` in the last variable is
+{lean}`h`. -/
 private theorem coeff_finSuccEquiv'_last_branchHarmonic {m : ℕ} (hm : 1 ≤ m) (l k : ℕ)
     (h : MvPolynomial (Fin m) ℝ) :
     (MvPolynomial.finSuccEquiv' ℝ (Fin.last m) (branchHarmonic m l k h)).coeff (l - k) = h := by
@@ -299,7 +313,7 @@ private theorem coeff_finSuccEquiv'_last_branchHarmonic {m : ℕ} (hm : 1 ≤ m)
     ((isMonicOfDegree_iff _ _).mp (isMonicOfDegree_finSuccEquiv'_last_branchFactor hm l k)).2,
     one_mul]
 
-/-- The coefficients of degree above `l - k` of `branchHarmonic m l k h` in the last variable
+/-- The coefficients of degree above $`l - k` of {lean}`branchHarmonic m l k h` in the last variable
 vanish. -/
 private theorem coeff_finSuccEquiv'_last_branchHarmonic_eq_zero {m : ℕ} (l k : ℕ)
     (h : MvPolynomial (Fin m) ℝ) {j : ℕ} (hj : l - k < j) :
@@ -312,16 +326,16 @@ private theorem coeff_finSuccEquiv'_last_branchHarmonic_eq_zero {m : ℕ} (l k :
 end Branching
 
 open Branching in
-/-- For `m ≥ 1` the branching map is injective: the leading coefficient of
-`branchHarmonic m l k h` in the last variable is `h`. -/
+/-- For $`m \ge 1` the branching map is injective: the leading coefficient of
+{forward_lean}`branchHarmonic m l k h` in the last variable is $`h`. -/
 theorem branchHarmonic_injective {m : ℕ} (hm : 1 ≤ m) (l k : ℕ) :
     Function.Injective (branchHarmonic m l k) := fun h₁ h₂ he ↦ by
   simpa only [coeff_finSuccEquiv'_last_branchHarmonic hm l k] using
     congrArg (fun f ↦ (MvPolynomial.finSuccEquiv' ℝ (Fin.last m) f).coeff (l - k)) he
 
 open Branching in
-/-- **Branching decomposition, independence.** The images of the `H_k(ℝᵐ)`, `k ≤ l`, under the
-branching maps are independent. -/
+/-- *Branching decomposition, independence.* The images of the $`H_k(\mathbb{R}^m)`, $`k \le l`,
+under the branching maps are independent. -/
 theorem iSupIndep_map_branchHarmonic (m l : ℕ) :
     iSupIndep fun k : Fin (l + 1) ↦ (harmonicSubmodule (Fin m) ℝ k).map (branchHarmonic m l k) := by
   classical
@@ -360,8 +374,8 @@ theorem iSupIndep_map_branchHarmonic (m l : ℕ) :
     have := j.isLt
     rw [← he, coeff_finSuccEquiv'_last_branchHarmonic_eq_zero l j h (by omega)]
 
-/-- **Branching decomposition, spanning.** For `m ≥ 1`, `H_l(ℝ^{m+1})` is the sum over `k ≤ l`
-of the images of `H_k(ℝᵐ)` under the branching maps. -/
+/-- *Branching decomposition, spanning.* For $`m \ge 1`, $`H_l(\mathbb{R}^{m+1})` is the sum over
+$`k \le l` of the images of $`H_k(\mathbb{R}^m)` under the branching maps. -/
 theorem harmonicSubmodule_eq_iSup_map_branchHarmonic {m : ℕ} (hm : 1 ≤ m) (l : ℕ) :
     harmonicSubmodule (Fin (m + 1)) ℝ l =
       ⨆ k : Fin (l + 1), (harmonicSubmodule (Fin m) ℝ k).map (branchHarmonic m l k) := by

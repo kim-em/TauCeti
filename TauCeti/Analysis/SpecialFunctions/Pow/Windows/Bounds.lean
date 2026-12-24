@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Pow.Windows
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Upper power bounds on scale windows
 
@@ -60,8 +62,8 @@ theorem hasWindows_rpow_bound_of_eventually_le {f : ℝ → ℝ} {C a b : ℝ}
   have hwindow : HasWindows {y | f y ≤ C * y ^ a} L := (hasWindows_Ici Y L).mono hY
   exact hwindow.rpow_bound_of_lt hab
 
-/-- Normalized window bounds at every exponent above `σ` are equivalent to window bounds
-with arbitrary coefficients at all exponents in any fixed interval `(σ, σ + δ)`. On both
+/-- Normalized window bounds at every exponent above {lean}`σ` are equivalent to window bounds with
+arbitrary coefficients at all exponents in any fixed interval $`(\sigma, \sigma + \delta)`. On both
 sides the ratio may depend on the exponent. -/
 theorem forall_exists_hasWindows_rpow_iff {f : ℝ → ℝ} {σ δ : ℝ} (hδ : 0 < δ) :
     (∀ ε > 0, ∃ L > 1, HasWindows {y | f y ≤ y ^ (σ + ε)} L) ↔

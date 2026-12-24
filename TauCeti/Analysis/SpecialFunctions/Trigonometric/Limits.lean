@@ -11,20 +11,24 @@ import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of sine and cosine at shrinking angles
 
-Powers of `cos (x / l)` tend to `1` when their natural exponents grow at most linearly in `l`.
-The lower bound follows from Bernoulli's inequality and `1 - θ² / 2 ≤ cos θ`.
+Powers of $`\cos (x / l)` tend to $`1` when their natural exponents grow at most linearly in $`l`.
+The lower bound follows from Bernoulli's inequality and $`1 - \theta^2 / 2 \le \cos \theta`.
 
-On `ℂ`, `n sin (z / n) → z₀` as `n → ∞` and `z → z₀` jointly, since the divided difference of
-`sin` at `0` is continuous there with value `cos 0 = 1`.
+On $`\mathbb{C}`, $`n \sin (z / n) \to z_0` as $`n \to \infty` and $`z \to z_0` jointly, since the
+divided difference of $`\sin` at $`0` is continuous there with value $`\cos 0 = 1`.
 
 ## Main results
 
-* `Real.tendsto_cos_div_pow_of_le_mul`: `cos (x / l) ^ m l → 1` when `m l = O(l)`.
-* `Complex.tendsto_natCast_mul_sin_div_natCast`: `n sin (z / n) → z₀` as `n → ∞`, `z → z₀`.
+* {forward}`Real.tendsto_cos_div_pow_of_le_mul`: $`\cos (x / l)^m l \to 1` when $`m(l) = O(l)`.
+* {forward}`Complex.tendsto_natCast_mul_sin_div_natCast`: $`n \sin (z / n) \to z_0` as
+  $`n \to \infty`, $`z \to z_0`.
 -/
 
 public section
@@ -33,8 +37,8 @@ open Filter Topology
 
 namespace Real
 
-/-- Powers of `cos (x / l)` with exponents `m l = O(l)` tend to `1`, by Bernoulli's
-inequality and `1 - θ² / 2 ≤ cos θ`. -/
+/-- Powers of $`\cos (x / l)` with exponents $`m(l) = O(l)` tend to $`1`, by Bernoulli's
+inequality and $`1 - \theta^2 / 2 \le \cos \theta`. -/
 theorem tendsto_cos_div_pow_of_le_mul {m : ℕ → ℕ} {C : ℝ}
     (hm : ∀ᶠ l : ℕ in atTop, (m l : ℝ) ≤ C * l) (x : ℝ) :
     Tendsto (fun l : ℕ ↦ Real.cos (x / l) ^ m l) atTop (𝓝 1) := by
@@ -60,7 +64,7 @@ end Real
 
 namespace Complex
 
-/-- `n sin (z / n) → z₀` as `n → ∞` and `z → z₀`, jointly. -/
+/-- $`n \sin (z / n) \to z_0` as $`n \to \infty` and $`z \to z_0`, jointly. -/
 theorem tendsto_natCast_mul_sin_div_natCast (z₀ : ℂ) :
     Tendsto (fun p : ℕ × ℂ => (p.1 : ℂ) * sin (p.2 / p.1)) (atTop ×ˢ 𝓝 z₀) (𝓝 z₀) := by
   have hw : Tendsto (fun p : ℕ × ℂ => p.2 / p.1) (atTop ×ˢ 𝓝 z₀) (𝓝 0) := by

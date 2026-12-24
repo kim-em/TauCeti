@@ -13,38 +13,42 @@ public import TauCeti.Order.Fin.Basic
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cubic splines, the class `K²` and end conditions
+# Cubic splines, the class $`K^2` and end conditions
 
-A cubic spline on increasing breakpoints `x 0 < x 1 < ⋯ < x n` is a function of class `C²` on
-`[x 0, x n]` that is a cubic polynomial on each `[x i, x (i + 1)]` (Stoer–Bulirsch, (2.4.1.1)).
-The class `K²[a, b]` consists of the functions with absolutely continuous derivative and square
-integrable second derivative on `[a, b]`, and the bending energy of `f` is `∫_a^b f''²`
-(Stoer–Bulirsch, (2.4.1.3)). Derivatives on `[a, b]` are taken within `[a, b]`, so that the
-values of a function outside `[a, b]` do not matter. The three classical end conditions are the
-natural, the periodic and the complete one (Stoer–Bulirsch, (2.4.1.2)).
+A cubic spline on increasing breakpoints $`x 0 < x 1 < \cdots < x n` is a function of class $`C^2`
+on $`[x_0, x_n]` that is a cubic polynomial on each $`[x_i, x_{i+1}]` (Stoer–Bulirsch, (2.4.1.1)).
+The class $`K^2[a, b]` consists of the functions with absolutely continuous derivative and square
+integrable second derivative on $`[a, b]`, and the bending energy of $`f` is $`\int_a^b f''^2`
+(Stoer–Bulirsch, (2.4.1.3)). Derivatives on $`[a, b]` are taken within $`[a, b]`, so that the values
+of a function outside $`[a, b]` do not matter. The three classical end conditions are the natural,
+the periodic and the complete one (Stoer–Bulirsch, (2.4.1.2)).
 
-On each piece `[x i, x (i + 1)]` the first and second derivatives of a cubic spline within
-`[x 0, x n]`, including their values at the breakpoints, are those of the cubic polynomial of
+On each piece $`[x_i, x_{i+1}]` the first and second derivatives of a cubic spline within
+$`[x_0, x_n]`, including their values at the breakpoints, are those of the cubic polynomial of
 that piece.
 
 ## Main definitions
 
-* `TauCeti.IsCubicSpline x s`: `s` is a cubic spline on the breakpoints `x`.
-* `TauCeti.IsK2 a b f`: `f` lies in the class `K²[a, b]`.
-* `TauCeti.bendingEnergy a b f`: the bending energy `∫_a^b f''²`.
-* `TauCeti.EndCondition`, `TauCeti.EndCondition.Holds`: the natural, periodic and complete end
-  conditions.
+* {forward_lean}`TauCeti.IsCubicSpline x s`: $`s` is a cubic spline on the breakpoints $`x`.
+* {forward_lean}`TauCeti.IsK2 a b f`: $`f` lies in the class $`K^2[a, b]`.
+* {forward_lean}`TauCeti.bendingEnergy a b f`: the bending energy $`\int_a^b f''^2`.
+* {forward}`TauCeti.EndCondition`, {forward}`TauCeti.EndCondition.Holds`: the natural, periodic and
+  complete end conditions.
 
 ## Main statements
 
-* `TauCeti.IsCubicSpline.eqOn_derivWithin`, `TauCeti.IsCubicSpline.eqOn_iteratedDerivWithin_two`:
-  the derivatives of a cubic spline on a piece are those of its polynomial.
+* {forward}`TauCeti.IsCubicSpline.eqOn_derivWithin`,
+  {forward}`TauCeti.IsCubicSpline.eqOn_iteratedDerivWithin_two`: the derivatives of a cubic spline
+  on a piece are those of its polynomial.
 
 ## References
 
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   §2.4.1, pp. 97–100.
 -/
 
@@ -57,21 +61,21 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- A cubic spline on the breakpoints `x`: of class `C²` on `[x 0, x n]` and a cubic polynomial
-on each `[x i, x (i + 1)]`. -/
+/-- A cubic spline on the breakpoints {lean}`x`: of class $`C^2` on $`[x_0, x_n]` and a cubic
+polynomial on each $`[x_i, x_{i+1}]`. -/
 def IsCubicSpline (x : Fin (n + 1) → ℝ) (s : ℝ → ℝ) : Prop :=
   ContDiffOn ℝ 2 s (Icc (x 0) (x (Fin.last n))) ∧
     ∀ i : Fin n, ∃ p : ℝ[X], p.natDegree ≤ 3 ∧
       ∀ y ∈ Icc (x i.castSucc) (x i.succ), s y = p.eval y
 
-/-- The defining property of `IsCubicSpline`. -/
+/-- The defining property of {name}`IsCubicSpline`. -/
 theorem isCubicSpline_iff {x : Fin (n + 1) → ℝ} {s : ℝ → ℝ} :
     IsCubicSpline x s ↔ ContDiffOn ℝ 2 s (Icc (x 0) (x (Fin.last n))) ∧
       ∀ i : Fin n, ∃ p : ℝ[X], p.natDegree ≤ 3 ∧
         ∀ y ∈ Icc (x i.castSucc) (x i.succ), s y = p.eval y :=
   (Iff.rfl)
 
-/-- A cubic spline is of class `C²` on `[x 0, x n]`. -/
+/-- A cubic spline is of class $`C^2` on $`[x_0, x_n]`. -/
 theorem IsCubicSpline.contDiffOn {x : Fin (n + 1) → ℝ} {s : ℝ → ℝ} (hs : IsCubicSpline x s) :
     ContDiffOn ℝ 2 s (Icc (x 0) (x (Fin.last n))) :=
   hs.1
@@ -82,21 +86,21 @@ theorem IsCubicSpline.exists_eq_eval {x : Fin (n + 1) → ℝ} {s : ℝ → ℝ}
       ∀ y ∈ Icc (x i.castSucc) (x i.succ), s y = p.eval y :=
   hs.2 i
 
-/-- The class `K²[a, b]`: `f'` absolutely continuous and `f''` square integrable. -/
+/-- The class $`K^2[a, b]`: $`f'` absolutely continuous and $`f''` square integrable. -/
 structure IsK2 (a b : ℝ) (f : ℝ → ℝ) : Prop where
-  /-- `f` is continuously differentiable on `[a, b]`. -/
+  /-- {lean}`f` is continuously differentiable on $`[a, b]`. -/
   contDiffOn : ContDiffOn ℝ 1 f (Icc a b)
-  /-- The derivative of `f` within `[a, b]` is absolutely continuous on `[a, b]`. -/
+  /-- The derivative of {lean}`f` within $`[a, b]` is absolutely continuous on $`[a, b]`. -/
   absolutelyContinuous : AbsolutelyContinuousOnInterval (derivWithin f (Icc a b)) a b
-  /-- The second derivative of `f` is square integrable on `[a, b]`. -/
+  /-- The second derivative of {lean}`f` is square integrable on $`[a, b]`. -/
   intervalIntegrable_sq :
     IntervalIntegrable (fun y => deriv (derivWithin f (Icc a b)) y ^ 2) volume a b
 
-/-- The bending energy `∫_a^b f''²`. -/
+/-- The bending energy $`\int_a^b f''^2`. -/
 noncomputable def bendingEnergy (a b : ℝ) (f : ℝ → ℝ) : ℝ :=
   ∫ y in a..b, deriv (derivWithin f (Icc a b)) y ^ 2
 
-/-- The defining formula of `bendingEnergy`. -/
+/-- The defining formula of {name}`bendingEnergy`. -/
 theorem bendingEnergy_def (a b : ℝ) (f : ℝ → ℝ) :
     bendingEnergy a b f = ∫ y in a..b, deriv (derivWithin f (Icc a b)) y ^ 2 := (rfl)
 
@@ -106,8 +110,8 @@ theorem bendingEnergy_nonneg {a b : ℝ} (hab : a ≤ b) (f : ℝ → ℝ) :
   rw [bendingEnergy_def]
   exact intervalIntegral.integral_nonneg hab fun y _ => sq_nonneg _
 
-/-- The bending energy of a `C²` function is the integral of the square of its second derivative
-within `[a, b]`. -/
+/-- The bending energy of a $`C^2` function is the integral of the square of its second derivative
+within $`[a, b]`. -/
 theorem bendingEnergy_eq_integral {a b : ℝ} {s : ℝ → ℝ} (hab : a < b)
     (hs : ContDiffOn ℝ 2 s (Icc a b)) :
     bendingEnergy a b s = ∫ y in a..b, iteratedDerivWithin 2 s (Icc a b) y ^ 2 := by
@@ -120,7 +124,7 @@ theorem bendingEnergy_eq_integral {a b : ℝ} {s : ℝ → ℝ} (hab : a < b)
 end TauCeti
 
 /-- A twice continuously differentiable function on a nondegenerate compact interval belongs to
-`K²`: its first derivative is absolutely continuous and its second derivative is square
+$`K^2`: its first derivative is absolutely continuous and its second derivative is square
 integrable. -/
 theorem ContDiffOn.isK2 {a b : ℝ} {f : ℝ → ℝ} (hf : ContDiffOn ℝ 2 f (Icc a b))
     (hab : a < b) : TauCeti.IsK2 a b f := by
@@ -140,14 +144,14 @@ namespace TauCeti
 
 /-- The three end conditions of cubic spline interpolation. -/
 inductive EndCondition
-  /-- The natural end condition `s''(a) = s''(b) = 0`. -/
+  /-- The natural end condition $`s''(a) = s''(b) = 0`. -/
   | natural
-  /-- The periodic end condition `s'(a) = s'(b)`, `s''(a) = s''(b)`. -/
+  /-- The periodic end condition $`s'(a) = s'(b)`, $`s''(a) = s''(b)`. -/
   | periodic
-  /-- The complete end condition `s'(a) = α`, `s'(b) = β`. -/
+  /-- The complete end condition $`s'(a) = \alpha`, $`s'(b) = \beta`. -/
   | complete (α β : ℝ)
 
-/-- Satisfaction of an end condition by `s`, with derivatives taken within `[a, b]`. -/
+/-- Satisfaction of an end condition by {lean}`s`, with derivatives taken within $`[a, b]`. -/
 def EndCondition.Holds (a b : ℝ) (s : ℝ → ℝ) : EndCondition → Prop
   | .natural =>
     iteratedDerivWithin 2 s (Icc a b) a = 0 ∧ iteratedDerivWithin 2 s (Icc a b) b = 0
@@ -180,7 +184,7 @@ theorem EndCondition.holds_complete {a b α β : ℝ} {s : ℝ → ℝ} :
 
 variable {n : ℕ} {x : Fin (n + 1) → ℝ} {s : ℝ → ℝ}
 
-/-- On a piece, the derivative of a cubic spline within `[x 0, x n]` is the derivative of the
+/-- On a piece, the derivative of a cubic spline within $`[x_0, x_n]` is the derivative of the
 polynomial of the piece. -/
 theorem IsCubicSpline.eqOn_derivWithin (hx : StrictMono x) (hs : IsCubicSpline x s) (i : Fin n)
     {p : ℝ[X]} (hp : ∀ y ∈ Icc (x i.castSucc) (x i.succ), s y = p.eval y) :
@@ -190,7 +194,7 @@ theorem IsCubicSpline.eqOn_derivWithin (hx : StrictMono x) (hs : IsCubicSpline x
     (uniqueDiffOn_Icc (hx i.castSucc_lt_succ) y hy) hy
     ((hs.1.differentiableOn (by norm_num)) y (hx.monotone.Icc_castSucc_succ_subset i hy)) hp
 
-/-- On a piece, the second derivative of a cubic spline within `[x 0, x n]` is the second
+/-- On a piece, the second derivative of a cubic spline within $`[x_0, x_n]` is the second
 derivative of the polynomial of the piece. -/
 theorem IsCubicSpline.eqOn_iteratedDerivWithin_two (hx : StrictMono x) (hs : IsCubicSpline x s)
     (i : Fin n) {p : ℝ[X]} (hp : ∀ y ∈ Icc (x i.castSucc) (x i.succ), s y = p.eval y) :

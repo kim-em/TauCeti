@@ -9,59 +9,63 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Tactic.FieldSimp
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversal of terminating generalized hypergeometric series
 
-For lists `a = (a₁, …, a_p)` and `b = (b₁, …, b_q)` of parameters in a field of characteristic
-zero (for example `ℚ`, `ℝ` or `ℂ`), write
-`(a)ₖ = (a₁)ₖ ⋯ (a_p)ₖ` for the product of rising factorials. Reversing the order of summation,
-`k ↦ m − k`, in a terminating series gives (DLMF 16.2.3)
+For lists $`a = (a_1, \ldots, a_p)` and $`b = (b_1, \ldots, b_q)` of parameters in a field of
+characteristic zero (for example $`\mathbb{Q}`, $`\mathbb{R}` or $`\mathbb{C}`), write
+$`(a)_k = (a_1)_k \cdots (a_p)_k` for the product of rising factorials. Reversing the order of
+summation, $`k \mapsto m - k`, in a terminating series gives (DLMF 16.2.3)
 
-`∑_{k ≤ m} (−m)ₖ (a)ₖ/((b)ₖ k!) zᵏ
-  = ((a)ₘ (−z)ᵐ/(b)ₘ) ∑_{k ≤ m} (−m)ₖ (1 − m − b)ₖ/((1 − m − a)ₖ k!) ((−1)^{p+q}/z)ᵏ`,
+$`\sum_{k \le m} (-m)_k (a)_k/((b)_k k!) z^k = ((a)_m (-z)^m/(b)_m) \sum_{k \le m} (-m)_k (1 - m - b)_k/((1 - m - a)_k k!) ((-1)^{p+q}/z)^k`,
 
-for `z ≠ 0`, `(b)ₘ ≠ 0` and `(1 − m − a)ₘ ≠ 0`, and likewise every partial sum of a series
-(DLMF 16.2.4):
+for $`z \ne 0`, $`(b)_m \ne 0` and $`(1 - m - a)_m \ne 0`, and likewise every partial sum of a
+series (DLMF 16.2.4):
 
-`∑_{k ≤ m} (a)ₖ/((b)ₖ k!) zᵏ
-  = ((a)ₘ zᵐ/((b)ₘ m!)) ∑_{k ≤ m} (−m)ₖ (1)ₖ (1 − m − b)ₖ/((1 − m − a)ₖ k!) ((−1)^{p+q+1}/z)ᵏ`.
+$`\sum_{k \le m} (a)_k/((b)_k k!) z^k = ((a)_m z^m/((b)_m m!)) \sum_{k \le m} (-m)_k (1)_k (1 - m - b)_k/((1 - m - a)_k k!) ((-1)^{p+q+1}/z)^k`.
 
-The statements here are identities of finite sums. Over `ℂ`, when moreover no lower parameter
-`bᵢ` is a nonpositive integer, the left side of 16.2.3 is Mathlib's series
-`Complex.regularizedHGFun` with upper parameters `{−m} + a` and lower parameters `b`, multiplied
-by `Γ(b₁) ⋯ Γ(b_q)` (`Complex.prod_map_Gamma_mul_regularizedHGFun_neg_natCast_cons`); without
-that restriction a factor `Γ(bᵢ)` may be the junk value `0` while the finite sum is not (for
-`m = 1`, `a = []`, `b = [-2]` and `z = 1` the sum is `3/2`). The hypothesis on `1 − m − a` is
-equivalent to `(a)ₘ ≠ 0`, and with the one on `b` it makes every denominator nonzero.
+The statements here are identities of finite sums. Over $`\mathbb{C}`, when moreover no lower
+parameter $`b_i` is a nonpositive integer, the left side of 16.2.3 is Mathlib's series
+{name (scope := "Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric")}`Complex.regularizedHGFun`
+with upper parameters $`\{-m\} + a` and lower parameters $`b`, multiplied by
+$`\Gamma(b_1) \cdots \Gamma(b_q)`
+({name (scope := "TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic")}`Complex.prod_map_Gamma_mul_regularizedHGFun_neg_natCast_cons`);
+without that restriction a factor $`\Gamma(b_i)` may be the junk value $`0` while the finite sum is
+not (for $`m = 1`, $`a = []`, $`b = [-2]` and $`z = 1` the sum is $`3/2`). The hypothesis on
+$`1 - m - a` is equivalent to $`(a)_m \ne 0`, and with the one on $`b` it makes every denominator
+nonzero.
 
 ## Main definitions
 
-* `List.terminatingSum a b n`: the finite sum `∑_{k ≤ n} (a)ₖ/((b)ₖ k!)`. When `−n` is among
-  the upper parameters `a` and the lower Pochhammer factors are nonzero, it is the value at `1`
-  of the terminating series.
+* {forward}`List.terminatingSum` applied to $`a`, $`b` and $`n`: the finite sum
+  $`\sum_{k \le n} (a)_k/((b)_k k!)`. When $`-n` is among the upper parameters $`a` and the lower
+  Pochhammer factors are nonzero, it is the value at $`1` of the terminating series.
 
 ## Main results
 
-* `List.terminatingSum_reverse_16_2_3`: DLMF 16.2.3.
-* `List.partialSum_reverse_16_2_4`: DLMF 16.2.4.
-* `List.terminatingSum_neg_natCast_cons_mul_prod`: a terminating sum with upper parameter `−n`,
-  multiplied by `(b)ₙ`, as a sum without denominators.
+* {forward}`List.terminatingSum_reverse_16_2_3`: DLMF 16.2.3.
+* {forward}`List.partialSum_reverse_16_2_4`: DLMF 16.2.4.
+* {forward}`List.terminatingSum_neg_natCast_cons_mul_prod`: a terminating sum with upper parameter
+  $`-n`, multiplied by $`(b)_n`, as a sum without denominators.
 
 ## Implementation notes
 
-The term-by-term comparison uses the reflection `(x)ⱼ (1 − m − x)ₘ₋ⱼ = (−1)^{m−j} (x)ₘ`
-(`TauCeti.ascPochhammer_eval_mul_ascPochhammer_eval_one_sub_sub`) and
-`(−m)ⱼ = (−1)ʲ j! C(m, j)`. The proof is adapted from
-`generalizedHypergeometricTruncated_inversion` and
-`generalizedHypergeometricTruncated_partial_sum_inversion` in
-`DLMF/GeneralizedHypergeometric/Basic/SeriesProperties.lean` of B. Braams' lean-DLMF
+The term-by-term comparison uses the reflection $`(x)_j (1 - m - x)_{m-j} = (-1)^{m-j} (x)_m`
+({name}`TauCeti.ascPochhammer_eval_mul_ascPochhammer_eval_one_sub_sub`) and
+$`(-m)_j = (-1)^j j! C(m, j)`. The proof is adapted from
+the source's truncated-series inversion lemma and
+the source's partial-sum inversion lemma in
+the file DLMF/GeneralizedHypergeometric/Basic/SeriesProperties.lean of B. Braams' lean-DLMF
 (Apache-2.0).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 16.2.3–16.2.4,
-  <https://dlmf.nist.gov/16.2>.
+* NIST _Digital Library of Mathematical Functions_, 16.2.3–16.2.4,
+  {url}`https://dlmf.nist.gov/16.2`.
 -/
 
 public section
@@ -75,11 +79,11 @@ namespace List
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- **Reversal of a terminating series** (DLMF 16.2.3), for lists `a` and `b` of any lengths
-`p` and `q` over a field of characteristic zero: if `(b)ₘ ≠ 0`, `(1 − m − a)ₘ ≠ 0` and `z ≠ 0`,
-then
-`∑_{k ≤ m} (−m)ₖ (a)ₖ/((b)ₖ k!) zᵏ
-  = ((a)ₘ (−z)ᵐ/(b)ₘ) ∑_{k ≤ m} (−m)ₖ (1 − m − b)ₖ/((1 − m − a)ₖ k!) ((−1)^{p+q}/z)ᵏ`. -/
+/-- *Reversal of a terminating series* (DLMF 16.2.3), for lists {lean}`a` and {lean}`b` of any
+lengths $`p` and $`q` over a field of characteristic zero: if $`(b)_m \ne 0`, $`(1 - m - a)_m \ne 0`
+and $`z \ne 0`, then
+$`\sum_{k \le m} (-m)_k (a)_k/((b)_k k!) z^k = ((a)_m (-z)^m/(b)_m) \sum_{k \le m} (-m)_k (1 - m - b)_k/((1 - m - a)_k k!) ((-1)^{p+q}/z)^k`.
+-/
 theorem terminatingSum_reverse_16_2_3 (a b : List K) (m : ℕ)
     (hb : (b.map fun x => (ascPochhammer K m).eval x).prod ≠ 0)
     (ha : (a.map fun x => (ascPochhammer K m).eval (1 - (m : K) - x)).prod ≠ 0) {z : K}
@@ -136,12 +140,12 @@ theorem terminatingSum_reverse_16_2_3 (a b : List K) (m : ℕ)
   field_simp [hAj, hAn, hBj, hBn, hc]
   simp only [hσ, mul_one]
 
-/-- **Reversal of a partial sum** (DLMF 16.2.4), for lists `a` and `b` of any lengths `p` and
-`q` over a field of characteristic zero: if `(b)ₘ ≠ 0`, `(1 − m − a)ₘ ≠ 0` and `z ≠ 0`, then
-`∑_{k ≤ m} (a)ₖ/((b)ₖ k!) zᵏ = ((a)ₘ zᵐ/((b)ₘ m!)) S`, where
-`S = ∑_{k ≤ m} (−m)ₖ (1)ₖ (1 − m − b)ₖ/((1 − m − a)ₖ k!) ((−1)^{p+q+1}/z)ᵏ`. The right side is
-the displayed prefactor times the finite sum `S`, taken only over `0 ≤ k ≤ m`; `S` is the
-terminating hypergeometric sum `_{q+2}F_p(−m, 1, 1 − m − b; 1 − m − a; (−1)^{p+q+1}/z)`. -/
+/-- *Reversal of a partial sum* (DLMF 16.2.4), for lists {lean}`a` and {lean}`b` of any lengths $`p`
+and $`q` over a field of characteristic zero: if $`(b)_m \ne 0`, $`(1 - m - a)_m \ne 0` and
+$`z \ne 0`, then $`\sum_{k \le m} (a)_k/((b)_k k!) z^k = ((a)_m z^m/((b)_m m!)) S`, where
+$`S = \sum_{k \le m} (-m)_k (1)_k (1 - m - b)_k/((1 - m - a)_k k!) ((-1)^{p+q+1}/z)^k`. The right
+side is the displayed prefactor times the finite sum $`S`, taken only over $`0 \le k \le m`; $`S` is
+the terminating hypergeometric sum $`{}_{q+2}F_p(-m, 1, 1 - m - b; 1 - m - a; (-1)^{p+q+1}/z)`. -/
 theorem partialSum_reverse_16_2_4 (a b : List K) (m : ℕ)
     (hb : (b.map fun x => (ascPochhammer K m).eval x).prod ≠ 0)
     (ha : (a.map fun x => (ascPochhammer K m).eval (1 - (m : K) - x)).prod ≠ 0) {z : K}
@@ -179,37 +183,38 @@ namespace List
 
 variable {K : Type*} [DivisionRing K]
 
-/-- The terminating sum `∑_{k ≤ n} (a)ₖ/((b)ₖ k!)` for lists `a` and `b` of parameters, where
-`(a)ₖ` is the product of the rising factorials `(aᵢ)ₖ` over the list. When one upper parameter is
-`−n`, this is the value at `1` of the terminating generalized hypergeometric series; the sum is
-cut off at `n` in every case, and a term whose denominator vanishes has the value `0`. -/
+/-- The terminating sum $`\sum_{k \le n} (a)_k/((b)_k k!)` for lists {lean}`a` and {lean}`b` of
+parameters, where $`(a)_k` is the product of the rising factorials $`(a_i)_k` over the list. When
+one upper parameter is $`-n`, this is the value at $`1` of the terminating generalized
+hypergeometric series; the sum is cut off at {lean}`n` in every case, and a term whose denominator
+vanishes has the value $`0`. -/
 def terminatingSum (a b : List K) (n : ℕ) : K :=
   ∑ k ∈ Finset.range (n + 1),
     (a.map fun x => (ascPochhammer K k).eval x).prod /
       ((b.map fun x => (ascPochhammer K k).eval x).prod * (k ! : K))
 
-/-- The defining formula of `List.terminatingSum`. -/
+/-- The defining formula of {name}`List.terminatingSum`. -/
 theorem terminatingSum_def (a b : List K) (n : ℕ) :
     terminatingSum a b n = ∑ k ∈ Finset.range (n + 1),
       (a.map fun x => (ascPochhammer K k).eval x).prod /
         ((b.map fun x => (ascPochhammer K k).eval x).prod * (k ! : K)) := (rfl)
 
-/-- The terminating sum cut off at `0` is its constant term `1`. -/
+/-- The terminating sum cut off at $`0` is its constant term $`1`. -/
 @[simp]
 theorem terminatingSum_zero (a b : List K) : terminatingSum a b 0 = 1 := by
   simp [terminatingSum]
 
-/-- The terminating sum cut off at `n + 1` adds the term of index `n + 1`. -/
+/-- The terminating sum cut off at $`n + 1` adds the term of index $`n + 1`. -/
 theorem terminatingSum_succ (a b : List K) (n : ℕ) :
     terminatingSum a b (n + 1) = terminatingSum a b n +
       (a.map fun x => (ascPochhammer K (n + 1)).eval x).prod /
         ((b.map fun x => (ascPochhammer K (n + 1)).eval x).prod * ((n + 1)! : K)) :=
   Finset.sum_range_succ _ _
 
-/-- **Clearing the lower parameters** of a terminating sum with upper parameter `−n`: over a field
-of characteristic zero, if `(b)ₙ ≠ 0`, then
-`(∑_{j ≤ n} (−n)ⱼ (a)ⱼ/((b)ⱼ j!)) (b)ₙ = ∑_{j ≤ n} (−1)ʲ C(n, j) (a)ⱼ (b + j)ₙ₋ⱼ`, where
-`(b + j)ₙ₋ⱼ` is the product of the `(bᵢ + j)ₙ₋ⱼ` over the list `b`. -/
+/-- *Clearing the lower parameters* of a terminating sum with upper parameter $`-n`: over a field of
+characteristic zero, if $`(b)_n \ne 0`, then
+$`(\sum_{j \le n} (-n)_j (a)_j/((b)_j j!)) (b)_n = \sum_{j \le n} (-1)^j C(n, j) (a)_j (b + j)_{n-j}`,
+where $`(b + j)_{n-j}` is the product of the $`(b_i + j)_{n-j}` over the list {lean}`b`. -/
 theorem terminatingSum_neg_natCast_cons_mul_prod {K : Type*} [Field K] [CharZero K] (n : ℕ)
     (a b : List K) (hb : (b.map fun x => (ascPochhammer K n).eval x).prod ≠ 0) :
     terminatingSum (-(n : K) :: a) b n * (b.map fun x => (ascPochhammer K n).eval x).prod =

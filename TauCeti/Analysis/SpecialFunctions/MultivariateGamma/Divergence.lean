@@ -14,45 +14,50 @@ import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divergence of the Wishart cone integral off the positive-definite cone
 
-Consider the integral of `(det A) ^ (a - (p + 1) / 2) * exp (-trace (B * A))` over the cone of
-positive-definite symmetric `p × p` matrices. For the identity weight `B = 1` and
-`(p - 1) / 2 < a`, its value is the multivariate Gamma function
-(`TauCeti.integral_posDef_multivariateGamma`). This file treats the opposite situation: when the
-symmetric weight `B` is not positive definite, the integral is infinite, and the integrand is not
-integrable on the cone.
+Consider the integral of $`\det(A)^{a - (p + 1) / 2} \cdot \exp(-\operatorname{trace}(B A))` over
+the cone of positive-definite symmetric $`p \times p` matrices. For the identity weight $`B = 1` and
+$`(p - 1) / 2 < a`, its value is the multivariate Gamma function
+({name (scope := "TauCeti.Analysis.SpecialFunctions.MultivariateGamma.Integral")}`TauCeti.integral_posDef_multivariateGamma`).
+This file treats the opposite situation: when the symmetric weight $`B` is not positive definite,
+the integral is infinite, and the integrand is not integrable on the cone.
 
-This is the necessary direction for the domain on which a trace statistic of a Wishart density
-has finite exponential moments: tilting the density `exp (-trace (S⁻¹ * A) / 2)` by
-`exp (t * trace (Θ * A))` produces the weight `B = S⁻¹ / 2 - t • Θ`, and the moment is infinite
-whenever that weight is not positive definite. The sufficient direction, finiteness for an
-arbitrary positive-definite weight, is not proved here.
+This is the necessary direction for the domain on which a trace statistic of a Wishart density has
+finite exponential moments: tilting the density $`\exp(-\operatorname{trace}(S^{-1} \cdot A) / 2)`
+by $`\exp(t \cdot \operatorname{trace}(\Theta \cdot A))` produces the weight
+$`B = S^{-1} / 2 - t \cdot \Theta`, and the moment is infinite whenever that weight is not positive
+definite. The sufficient direction, finiteness for an arbitrary positive-definite weight, is not
+proved here.
 
-The proof uses a direction `v` with `v ⬝ᵥ B *ᵥ v ≤ 0`, along which the weight does not decay.
-Translating a small closed ball `K` inside the cone by the multiples `k • v vᵀ`, `k : ℕ`, gives
-pairwise disjoint subsets of the cone, since adding a positive-semidefinite matrix preserves
-positive definiteness. By translation invariance of `TauCeti.symmetricLebesgue`, the integral over
-the `k`-th translate is the integral over `K` of the translated integrand. On `K` the exponential
-factor stays bounded below, because
-`trace (B * (A + k • v vᵀ)) = trace (B * A) + k * (v ⬝ᵥ B *ᵥ v)`, and the determinant
-`det A * (1 + k * (v ⬝ᵥ A⁻¹ *ᵥ v))` grows at most linearly in `k`. Since the exponent
-`a - (p + 1) / 2` is at least `-1`, the translates contribute a multiple of the harmonic series.
+The proof uses a direction $`v` with $`v \cdot B v \le 0`, along which the weight does not decay.
+Translating a small closed ball $`K` inside the cone by the multiples $`k \cdot v v^T`,
+$`k : \mathbb{N}`, gives pairwise disjoint subsets of the cone, since adding a positive-semidefinite
+matrix preserves positive definiteness. By translation invariance of
+{name}`TauCeti.symmetricLebesgue`, the integral over the $`k`-th translate is the integral over $`K`
+of the translated integrand. On $`K` the exponential factor stays bounded below, because
+$`\operatorname{trace}(B (A + k \cdot v v^T)) = \operatorname{trace}(B A) + k (v \cdot B v)`, and
+the determinant $`\det(A) \cdot (1 + k (v \cdot A^{-1} v))` grows at most linearly in $`k`. Since
+the exponent $`a - (p + 1) / 2` is at least $`-1`, the translates contribute a multiple of the
+harmonic series.
 
 ## Main results
 
-* `TauCeti.lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top_of_dotProduct_mulVec_nonpos` —
-  the integral is infinite as soon as some nonzero `v` has `v ⬝ᵥ B *ᵥ v ≤ 0`;
-* `TauCeti.lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top` — the integral is infinite for
-  every symmetric weight that is not positive definite;
-* `TauCeti.not_integrableOn_posDef_det_rpow_mul_exp_neg_trace_mul` — the corresponding
+* {forward}`TauCeti.lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top_of_dotProduct_mulVec_nonpos`
+  — the integral is infinite as soon as some nonzero $`v` has $`v \cdot B v \le 0`;
+* {forward}`TauCeti.lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top` — the integral is
+  infinite for every symmetric weight that is not positive definite;
+* {forward}`TauCeti.not_integrableOn_posDef_det_rpow_mul_exp_neg_trace_mul` — the corresponding
   non-integrability statement.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Section 2.1 and
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Section 2.1 and
   Theorem 3.2.3.
 -/
 
@@ -68,10 +73,10 @@ namespace TauCeti
 
 variable {p : ℕ} {a : ℝ} {B : Matrix (Fin p) (Fin p) ℝ}
 
-/-- The disjoint-translates lower bound: if the closed ball `K` of radius `r` lies in the cone and
-`E` is a positive-semidefinite symmetric matrix of norm at least `3 * r`, then the translates
-`k • E + K` are pairwise disjoint subsets of the cone, and the integrals of `g` over them add up
-to at most the integral of `g` over the cone. -/
+/-- The disjoint-translates lower bound: if the closed ball $`K` of radius {lean}`r` lies in the
+cone and {lean}`E` is a positive-semidefinite symmetric matrix of norm at least $`3 \cdot r`, then
+the translates $`k \cdot E + K` are pairwise disjoint subsets of the cone, and the integrals of
+{lean}`g` over them add up to at most the integral of {lean}`g` over the cone. -/
 private theorem tsum_setLIntegral_add_smul_le {g : selfAdjoint.submodule ℝ
       (Matrix (Fin p) (Fin p) ℝ) → ENNReal} (hg : Measurable g)
     {E A₀ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -123,8 +128,9 @@ private theorem tsum_setLIntegral_add_smul_le {g : selfAdjoint.submodule ℝ
     _ = ∫⁻ A in ⋃ k, S k, g A ∂symmetricLebesgue p := (lintegral_iUnion hSm hSdisj g).symm
     _ ≤ _ := lintegral_mono_set hSP
 
-/-- The scalar estimate behind the divergence: if `d₁ ≤ d ≤ D`, `0 ≤ w ≤ c` and `-1 ≤ e`, then
-`(d * (1 + k * w)) ^ e` is at least a fixed positive multiple of `(k + 1)⁻¹`. -/
+/-- The scalar estimate behind the divergence: if $`d_1 \le d \le D`, $`0 \le w \le c` and
+$`-1 \le e`, then $`(d \cdot (1 + k \cdot w))^e` is at least a fixed positive multiple of
+$`(k + 1)^{-1}`. -/
 private theorem min_rpow_mul_inv_le_rpow {d₁ d D w c e : ℝ} (hd₁ : 0 < d₁) (hd₁d : d₁ ≤ d)
     (hdD : d ≤ D) (hw : 0 ≤ w) (hwc : w ≤ c) (he : -1 ≤ e) (k : ℕ) :
     min (d₁ ^ e) ((D * (1 + c)) ^ e) * ((k : ℝ) + 1)⁻¹ ≤ (d * (1 + k * w)) ^ e := by
@@ -149,10 +155,10 @@ private theorem min_rpow_mul_inv_le_rpow {d₁ d D w c e : ℝ} (hd₁ : 0 < d�
       _ = (D * (1 + c) * (k + 1)) ^ e := (Real.mul_rpow hD1 (by linarith)).symm
       _ ≤ (d * (1 + k * w)) ^ e := Real.rpow_le_rpow_of_nonpos (hd₁.trans_le hlo) hhi he0
 
-/-- The estimate on one translate: for a positive-definite `A` whose determinant, inverse
-quadratic form `v ⬝ᵥ A⁻¹ *ᵥ v` and trace pairing with `B` obey the given bounds, the integrand at
-`A + k • v vᵀ` is at least a fixed positive multiple of `(k + 1)⁻¹`, provided
-`v ⬝ᵥ B *ᵥ v ≤ 0`. -/
+/-- The estimate on one translate: for a positive-definite {lean}`A` whose determinant, inverse
+quadratic form {lean}`v ⬝ᵥ A⁻¹ *ᵥ v` and trace pairing with {lean}`B` obey the given bounds, the
+integrand at $`A + k \cdot v v^T` is at least a fixed positive multiple of $`(k + 1)^{-1}`, provided
+{lean}`v ⬝ᵥ B *ᵥ v ≤ 0`. -/
 private theorem mul_exp_neg_mul_inv_le_det_rpow_mul_exp_neg_trace
     {A : Matrix (Fin p) (Fin p) ℝ} (hA : A.PosDef) {v : Fin p → ℝ} (hvB : v ⬝ᵥ B *ᵥ v ≤ 0)
     {d₁ D c τ e : ℝ} (hd₁ : 0 < d₁) (hd₁A : d₁ ≤ A.det) (hAD : A.det ≤ D)
@@ -179,9 +185,9 @@ private theorem mul_exp_neg_mul_inv_le_det_rpow_mul_exp_neg_trace
     _ ≤ _ := mul_le_mul (min_rpow_mul_inv_le_rpow hd₁ hd₁A hAD hw0 hwc he k) hexp (exp_pos _).le
         (Real.rpow_nonneg (mul_nonneg hA.det_pos.le (by positivity)) _)
 
-/-- A closed ball inside the positive-definite cone, of radius `r` with `3 * r ≤ δ`, on which the
-determinant is pinched between two positive constants and the inverse quadratic form
-`v ⬝ᵥ A⁻¹ *ᵥ v` and the trace pairing with `B` are bounded above. -/
+/-- A closed ball inside the positive-definite cone, of radius $`r` with $`3 \cdot r \le \delta`, on
+which the determinant is pinched between two positive constants and the inverse quadratic form
+$`v \cdot A^{-1} v` and the trace pairing with {lean}`B` are bounded above. -/
 private theorem exists_closedBall_subset_posDef_bounds (B : Matrix (Fin p) (Fin p) ℝ)
     (v : Fin p → ℝ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (A₀ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) (r : ℝ), 0 < r ∧ 3 * r ≤ δ ∧
@@ -228,10 +234,10 @@ private theorem exists_closedBall_subset_posDef_bounds (B : Matrix (Fin p) (Fin 
       ⟨hA₁min hA, (le_abs_self _).trans (hD A hA), (le_abs_self _).trans (hc A hA),
         (le_abs_self _).trans (hτ A hA)⟩⟩
 
-/-- **The Wishart cone integral diverges along a non-decaying direction.** If a nonzero vector `v`
-satisfies `v ⬝ᵥ B *ᵥ v ≤ 0` and `(p - 1) / 2 ≤ a`, then the integral of
-`(det A) ^ (a - (p + 1) / 2) * exp (-trace (B * A))` over the positive-definite cone against
-`TauCeti.symmetricLebesgue p` is infinite. -/
+/-- *The Wishart cone integral diverges along a non-decaying direction.* If a nonzero vector
+{lean}`v` satisfies {lean}`v ⬝ᵥ B *ᵥ v ≤ 0` and $`(p - 1) / 2 \le a`, then the integral of
+$`\det(A)^{a - (p + 1) / 2} \cdot \exp(-\operatorname{trace}(B A))` over the positive-definite cone
+against {lean}`TauCeti.symmetricLebesgue p` is infinite. -/
 theorem lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top_of_dotProduct_mulVec_nonpos
     {v : Fin p → ℝ} (hv : v ≠ 0) (hvB : v ⬝ᵥ B *ᵥ v ≤ 0) (ha : ((p : ℝ) - 1) / 2 ≤ a) :
     ∫⁻ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
@@ -289,10 +295,10 @@ theorem lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top_of_dotProduct_mul
         rw [← setLIntegral_const]
         exact setLIntegral_mono' Metric.isClosed_closedBall.measurableSet (hbound k)
 
-/-- **The Wishart cone integral diverges off the positive-definite cone.** For a symmetric weight
-`B` that is not positive definite and `(p - 1) / 2 ≤ a`, the integral of
-`(det A) ^ (a - (p + 1) / 2) * exp (-trace (B * A))` over the positive-definite cone against
-`TauCeti.symmetricLebesgue p` is infinite. -/
+/-- *The Wishart cone integral diverges off the positive-definite cone.* For a symmetric weight
+{lean}`B` that is not positive definite and $`(p - 1) / 2 \le a`, the integral of
+$`\det(A)^{a - (p + 1) / 2} \cdot \exp(-\operatorname{trace}(B A))` over the positive-definite cone
+against {lean}`TauCeti.symmetricLebesgue p` is infinite. -/
 theorem lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top (hB : B.IsHermitian)
     (hBpd : ¬ B.PosDef) (ha : ((p : ℝ) - 1) / 2 ≤ a) :
     ∫⁻ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
@@ -304,9 +310,9 @@ theorem lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top (hB : B.IsHermiti
   exact lintegral_posDef_det_rpow_mul_exp_neg_trace_mul_eq_top_of_dotProduct_mulVec_nonpos hv
     (by simpa using hvB) ha
 
-/-- For a symmetric weight `B` that is not positive definite and `(p - 1) / 2 ≤ a`, the integrand
-`(det A) ^ (a - (p + 1) / 2) * exp (-trace (B * A))` is not integrable over the positive-definite
-cone against `TauCeti.symmetricLebesgue p`. -/
+/-- For a symmetric weight {lean}`B` that is not positive definite and $`(p - 1) / 2 \le a`, the
+integrand $`\det(A)^{a - (p + 1) / 2} \cdot \exp(-\operatorname{trace}(B A))` is not integrable over
+the positive-definite cone against {lean}`TauCeti.symmetricLebesgue p`. -/
 theorem not_integrableOn_posDef_det_rpow_mul_exp_neg_trace_mul (hB : B.IsHermitian)
     (hBpd : ¬ B.PosDef) (ha : ((p : ℝ) - 1) / 2 ≤ a) :
     ¬ IntegrableOn (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>

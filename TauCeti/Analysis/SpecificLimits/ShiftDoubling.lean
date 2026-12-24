@@ -12,36 +12,41 @@ public import Mathlib.Order.Bounds.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.SpecificLimits.DiscreteGronwall
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded functions which double under a shift
 
-A real function `g` which is bounded and at least doubles under the shift by `K` in both
-directions, `2 g(s) ≤ g(s + K)` and `g(s - K) ≤ 2 g(s)`, vanishes identically: a positive value
-would grow geometrically to the right, a negative one to the left
-(`TauCeti.eq_zero_of_two_mul_le_add_of_sub_le_two_mul`).
+A real function $`g` which is bounded and at least doubles under the shift by $`K` in both
+directions, $`2 g(s) \le g(s + K)` and $`g(s - K) \le 2 g(s)`, vanishes identically: a positive
+value would grow geometrically to the right, a negative one to the left
+({forward}`TauCeti.eq_zero_of_two_mul_le_add_of_sub_le_two_mul`).
 
-The doubling typically comes from an integral control. If a monotone bounded function `A` is
-controlled by a density `σ`, `|A(s) - a₀| ≤ K σ(s)`, whose integral over `[a, a + K]` is the
-increment `A(a + K) - A(a)`, then integrating the control over a step `[s, s + K]` shows that
-`A - a₀` doubles over it, `2 (A(s) - a₀) ≤ A(s + K) - a₀` and `A(s) - a₀ ≤ 2 (A(s + K) - a₀)`
-(`TauCeti.two_mul_sub_le_and_sub_le_two_mul_of_abs_sub_le_mul`). If this holds for every step, `A`
-is the constant `a₀` (`TauCeti.eq_of_monotone_of_abs_sub_le_mul`). This is the shape of the
-action–energy argument for Floer trajectories near a nondegenerate orbit, with `A` the action of
-the loops and `σ` the energy of the slices. The averaging step is
-`TauCeti.le_setIntegral_Icc_add_of_le_mul` from `TauCeti.MeasureTheory.Integral.Bochner.Set`: a
-pointwise bound `m ≤ K σ` on `[a, a + K]` gives `m ≤ ∫_a^{a+K} σ`.
+The doubling typically comes from an integral control. If a monotone bounded function $`A` is
+controlled by a density $`\sigma`, $`|A(s) - a_0| \le K \sigma(s)`, whose integral over
+$`[a, a + K]` is the increment $`A(a + K) - A(a)`, then integrating the control over a step
+$`[s, s + K]` shows that $`A - a_0` doubles over it, $`2 (A(s) - a_0) \le A(s + K) - a_0` and
+$`A(s) - a_0 \le 2 (A(s + K) - a_0)`
+({forward}`TauCeti.two_mul_sub_le_and_sub_le_two_mul_of_abs_sub_le_mul`). If this holds for every
+step, $`A` is the constant $`a_0` ({forward}`TauCeti.eq_of_monotone_of_abs_sub_le_mul`). This is the
+shape of the action–energy argument for Floer trajectories near a nondegenerate orbit, with $`A` the
+action of the loops and $`\sigma` the energy of the slices. The averaging step is
+{name}`TauCeti.le_setIntegral_Icc_add_of_le_mul` from
+{module}`TauCeti.MeasureTheory.Integral.Bochner.Set`: a pointwise bound $`m \le K \sigma` on
+$`[a, a + K]` gives $`m \le \int_a^{a+K} \sigma`.
 
-On an interval `[a, b]` a nondecreasing `g` which doubles in this sense over every step of length
-`T` inside `[a, b]` decays exponentially away from both ends: its positive part doubles forwards
-and its negative part doubles backwards, so its increase over `[s₁, s₂]` is at most
-`4 (g b - g a)` times `exp (-κ (b - s₂)) + exp (-κ (s₁ - a))`, `κ = log 2 / T`
-(`TauCeti.sub_le_mul_exp_add_exp_of_two_mul_le`). The decay of each part is the fixed-step
-contraction estimate `TauCeti.le_div_mul_exp_of_antitoneOn_Icc` from
-`TauCeti.Analysis.SpecificLimits.DiscreteGronwall`. On a half-line `[s₀, ∞)`, the forward doubling
-alone keeps a function bounded above at most `a₀`
-(`TauCeti.le_of_forall_two_mul_sub_le_sub`): this identifies the limit of the action along a
-half-strip without computing it in advance.
+On an interval $`[a, b]` a nondecreasing $`g` which doubles in this sense over every step of length
+$`T` inside $`[a, b]` decays exponentially away from both ends: its positive part doubles forwards
+and its negative part doubles backwards, so its increase over $`[s_1, s_2]` is at most
+$`4 (g(b) - g(a))` times $`\exp (-\kappa (b - s_2)) + \exp (-\kappa (s_1 - a))`,
+$`\kappa = \log 2 / T` ({forward}`TauCeti.sub_le_mul_exp_add_exp_of_two_mul_le`). The decay of each
+part is the fixed-step contraction estimate {name}`TauCeti.le_div_mul_exp_of_antitoneOn_Icc` from
+{module}`TauCeti.Analysis.SpecificLimits.DiscreteGronwall`. On a half-line $`[s_0, \infty)`, the
+forward doubling alone keeps a function bounded above at most $`a_0`
+({forward}`TauCeti.le_of_forall_two_mul_sub_le_sub`): this identifies the limit of the action along
+a half-strip without computing it in advance.
 -/
 
 public section
@@ -50,10 +55,10 @@ open Set MeasureTheory
 
 namespace TauCeti
 
-/-- **A bounded excess that doubles vanishes.** Let `A` be bounded above on `[s₀, ∞)` by `B`, and
-suppose that the excess `A - a₀` at least doubles over every step of length `T ≥ 0` beyond `s₀`:
-`2 (A s - a₀) ≤ A (s + T) - a₀`. Then `A s ≤ a₀` for every `s ≥ s₀`: a positive excess would grow
-like `2 ^ n` along `s + n T`. -/
+/-- *A bounded excess that doubles vanishes.* Let {lean}`A` be bounded above on $`[s_0, \infty)` by
+{lean}`B`, and suppose that the excess $`A - a_0` at least doubles over every step of length
+$`T \ge 0` beyond {lean}`s₀`: $`2 (A s - a_0) \le A (s + T) - a_0`. Then {lean}`A s ≤ a₀` for every
+$`s \ge s_0`: a positive excess would grow like $`2^n` along $`s + n T`. -/
 theorem le_of_forall_two_mul_sub_le_sub {A : ℝ → ℝ} {a₀ s₀ T B : ℝ} (hT : 0 ≤ T)
     (hB : ∀ s, s₀ ≤ s → A s ≤ B)
     (hstep : ∀ s, s₀ ≤ s → 2 * (A s - a₀) ≤ A (s + T) - a₀) {s : ℝ} (hs : s₀ ≤ s) :
@@ -75,9 +80,9 @@ theorem le_of_forall_two_mul_sub_le_sub {A : ℝ → ℝ} {a₀ s₀ T B : ℝ} 
   rw [div_lt_iff₀ hpos] at hn
   linarith [hiter n, hB _ (hmem n)]
 
-/-- A real function which is bounded and at least doubles under the shift by `K` in both
-directions, `2 g(s) ≤ g(s + K)` and `g(s - K) ≤ 2 g(s)`, vanishes identically: a positive value
-would grow geometrically to the right, a negative one to the left. -/
+/-- A real function which is bounded and at least doubles under the shift by {lean}`K` in both
+directions, $`2 g(s) \le g(s + K)` and $`g(s - K) \le 2 g(s)`, vanishes identically: a positive
+value would grow geometrically to the right, a negative one to the left. -/
 theorem eq_zero_of_two_mul_le_add_of_sub_le_two_mul {g : ℝ → ℝ} {K : ℝ}
     (hup : BddAbove (range g)) (hlow : BddBelow (range g)) (hfw : ∀ s, 2 * g s ≤ g (s + K))
     (hbw : ∀ s, g (s - K) ≤ 2 * g s) (s : ℝ) : g s = 0 := by
@@ -101,11 +106,12 @@ theorem eq_zero_of_two_mul_le_add_of_sub_le_two_mul {g : ℝ → ℝ} {K : ℝ}
   simp only [sub_self, zero_mul, add_zero, sub_zero] at hpos hneg
   linarith
 
-/-- **Doubling over one step from an integral control.** Let `A` be nondecreasing on `[s, s + K]`,
-with `K > 0`, and let its distance to `a₀` be controlled by a density `σ`, `|A(r) - a₀| ≤ K σ(r)`
-for `r ∈ [s, s + K]`, whose integral over `[s, s + K]` is the increment `A(s + K) - A(s)`. Then
-over this step the positive part of `A - a₀` at least doubles forwards and its negative part at
-least doubles backwards: `2 (A(s) - a₀) ≤ A(s + K) - a₀` and `A(s) - a₀ ≤ 2 (A(s + K) - a₀)`. -/
+/-- *Doubling over one step from an integral control.* Let {lean}`A` be nondecreasing on
+$`[s, s + K]`, with $`K > 0`, and let its distance to {lean}`a₀` be controlled by a density
+{lean}`σ`, $`|A(r) - a_0| \le K \sigma(r)` for $`r \in [s, s + K]`, whose integral over
+$`[s, s + K]` is the increment $`A(s + K) - A(s)`. Then over this step the positive part of
+$`A - a_0` at least doubles forwards and its negative part at least doubles backwards:
+$`2 (A(s) - a_0) \le A(s + K) - a_0` and $`A(s) - a_0 \le 2 (A(s + K) - a_0)`. -/
 theorem two_mul_sub_le_and_sub_le_two_mul_of_abs_sub_le_mul {A σ : ℝ → ℝ} {a₀ s K : ℝ}
     (hK : 0 < K) (hmono : MonotoneOn A (Icc s (s + K)))
     (hσ : ∀ r ∈ Icc s (s + K), |A r - a₀| ≤ K * σ r) (hint : IntegrableOn σ (Icc s (s + K)))
@@ -121,11 +127,11 @@ theorem two_mul_sub_le_and_sub_le_two_mul_of_abs_sub_le_mul {A σ : ℝ → ℝ}
       ((neg_le_abs _).trans (hσ r hr))).trans_eq heq
   constructor <;> linarith
 
-/-- A monotone bounded function `A` whose distance to `a₀` is controlled by a density `σ`,
-`|A(s) - a₀| ≤ K σ(s)` with `K > 0`, whose integral over `[a, a + K]` is the increment
-`A(a + K) - A(a)`, is the constant `a₀`. Integrating the control over `[s, s + K]` and `[s - K, s]`
-shows that `A - a₀` at least doubles under the shift by `K` in both directions
-(`TauCeti.eq_zero_of_two_mul_le_add_of_sub_le_two_mul`). -/
+/-- A monotone bounded function {lean}`A` whose distance to {lean}`a₀` is controlled by a density
+{lean}`σ`, $`|A(s) - a_0| \le K \sigma(s)` with $`K > 0`, whose integral over $`[a, a + K]` is the
+increment $`A(a + K) - A(a)`, is the constant {lean}`a₀`. Integrating the control over $`[s, s + K]`
+and $`[s - K, s]` shows that $`A - a_0` at least doubles under the shift by {lean}`K` in both
+directions ({name}`TauCeti.eq_zero_of_two_mul_le_add_of_sub_le_two_mul`). -/
 theorem eq_of_monotone_of_abs_sub_le_mul {A σ : ℝ → ℝ} {a₀ K : ℝ} (hK : 0 < K)
     (hmono : Monotone A) (hup : BddAbove (range A)) (hlow : BddBelow (range A))
     (hσ : ∀ s, |A s - a₀| ≤ K * σ s)
@@ -142,10 +148,10 @@ theorem eq_of_monotone_of_abs_sub_le_mul {A σ : ℝ → ℝ} {a₀ K : ℝ} (hK
   · exact (hdbl s).1
   · simpa only [sub_add_cancel] using (hdbl (s - K)).2
 
-/-- **Decay away from the right end from forward doubling.** Let `g` be nondecreasing on `[a, b]`,
-and suppose that `2 g s ≤ g (s + T)` whenever `a ≤ s` and `s + T ≤ b`. Then the positive part of `g`
-decays exponentially away from `b`: for `s ∈ [a, b]`,
-`max (g s) 0 ≤ 2 max (g b) 0 exp (-(log 2 / T) (b - s))`. -/
+/-- *Decay away from the right end from forward doubling.* Let {lean}`g` be nondecreasing on
+$`[a, b]`, and suppose that $`2 g s \le g (s + T)` whenever $`a \le s` and $`s + T \le b`. Then the
+positive part of {lean}`g` decays exponentially away from {lean}`b`: for $`s \in [a, b]`,
+{lean}`max (g s) 0 ≤ 2 * max (g b) 0 * Real.exp (-(Real.log 2 / T * (b - s)))`. -/
 theorem max_le_two_mul_max_mul_exp_of_two_mul_le {g : ℝ → ℝ} {a b T : ℝ}
     (hg : MonotoneOn g (Set.Icc a b)) (hstep : ∀ s, a ≤ s → s + T ≤ b → 2 * g s ≤ g (s + T))
     {s : ℝ} (hs : a ≤ s) (hsb : s ≤ b) :
@@ -168,9 +174,10 @@ theorem max_le_two_mul_max_mul_exp_of_two_mul_le {g : ℝ → ℝ} {a b T : ℝ}
     _ ≤ _ := h
     _ = _ := by rw [hlog, sub_zero, sub_zero]; ring_nf
 
-/-- On an interval `[a, b]` of length at least `T > 0`, if a nondecreasing `g` satisfies
-`2 g s ≤ g (s + T)` and `g s ≤ 2 g (s + T)` over every step of length `T`, then the positive part of
-`g` at `b` and its negative part at `a` together are at most twice the increase `g b - g a`. -/
+/-- On an interval $`[a, b]` of length at least $`T > 0`, if a nondecreasing {lean}`g` satisfies
+$`2 g s \le g (s + T)` and $`g s \le 2 g (s + T)` over every step of length {lean}`T`, then the
+positive part of {lean}`g` at {lean}`b` and its negative part at {lean}`a` together are at most
+twice the increase {lean}`g b - g a`. -/
 private theorem max_add_max_neg_le_two_mul_sub {g : ℝ → ℝ} {a b T : ℝ}
     (hg : MonotoneOn g (Set.Icc a b))
     (hstep : ∀ s, a ≤ s → s + T ≤ b → 2 * g s ≤ g (s + T) ∧ g s ≤ 2 * g (s + T)) (hT : 0 < T)
@@ -190,15 +197,16 @@ private theorem max_add_max_neg_le_two_mul_sub {g : ℝ → ℝ} {a b T : ℝ}
   · rw [max_eq_right hb, max_eq_left (by linarith)]
     linarith [hdbl'.2, hmono']
 
-/-- **Two-sided exponential decay on an interval from doubling.** Let `g` be nondecreasing on
-`[a, b]`, and suppose that over every step of length `T` inside `[a, b]` its positive part at
-least doubles forwards and its negative part at least doubles backwards: `2 g s ≤ g (s + T)` and
-`g s ≤ 2 g (s + T)` whenever `a ≤ s` and `s + T ≤ b`. Then the increase of `g` over
-`[s₁, s₂] ⊆ [a, b]` is exponentially small in the distances of `s₂` from `b` and of `s₁` from `a`,
-relative to its total increase over `[a, b]`:
-`g s₂ - g s₁ ≤ 4 (g b - g a) (exp (-κ (b - s₂)) + exp (-κ (s₁ - a)))` with `κ = log 2 / T`.
+/-- *Two-sided exponential decay on an interval from doubling.* Let {lean}`g` be nondecreasing on
+$`[a, b]`, and suppose that over every step of length {lean}`T` inside $`[a, b]` its positive part
+at least doubles forwards and its negative part at least doubles backwards: $`2 g s \le g (s + T)`
+and $`g s \le 2 g (s + T)` whenever $`a \le s` and $`s + T \le b`. Then the increase of {lean}`g`
+over $`[s_1, s_2] \subseteq [a, b]` is exponentially small in the distances of {lean}`s₂` from
+{lean}`b` and of {lean}`s₁` from {lean}`a`, relative to its total increase over $`[a, b]`:
+$`g s_2 - g s_1 \le 4 (g b - g a) (\exp (-\kappa (b - s_2)) + \exp (-\kappa (s_1 - a)))` with
+$`\kappa = \log 2 / T`.
 
-For a function with `|g| ≤ T g'` the doubling conditions hold, so this integrates the
+For a function with $`|g| \le T g'` the doubling conditions hold, so this integrates the
 differential inequality on an interval. It describes a quantity such as the action along a long
 neck near a nondegenerate critical point, which is positive only near the right end and negative
 only near the left end. -/

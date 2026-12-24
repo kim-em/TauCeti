@@ -8,39 +8,43 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights along a closed chain with monotone turning
 
 Consider a closed planar chain whose step directions turn monotonically through less than one
-full turn and whose last two steps point in direction `0`.  Measure the height of each point of
+full turn and whose last two steps point in direction $`0`.  Measure the height of each point of
 the chain after rotating the direction of one of its steps to the positive real axis.  Along the
 chain the height first rises and then falls, and since the chain closes up the height is
 nonnegative throughout: the line through that step supports the whole chain.
 
-The statement only records the heights: a step of length `d ≥ 0` and direction `ψ`, measured
-from a reference direction `θ`, raises the height by `d * sin (ψ - θ)`.
+The statement only records the heights: a step of length $`d \ge 0` and direction $`\psi`, measured
+from a reference direction $`\theta`, raises the height by $`d \cdot \sin (\psi - \theta)`.
 
 ## Main results
 
-* `TauCeti.height_lt_of_monotone_turning_of_le_neg_pi`,
-  `TauCeti.height_lt_of_monotone_turning_of_neg_pi_lt` -- telescoping estimates: for a sequence
-  whose steps are positive multiples of `sin (θ l)` with `θ` strictly increasing, the height at an
-  index `k` exceeds the initial height, when `θ k ≤ -π` (resp. when the chain closes up and
-  `-π < θ k`).
-* `TauCeti.heights_nonneg_of_monotone_turning` -- every height of such a chain, measured from
-  the line through one of its steps, is nonnegative.
+* {forward}`TauCeti.height_lt_of_monotone_turning_of_le_neg_pi`,
+  {forward}`TauCeti.height_lt_of_monotone_turning_of_neg_pi_lt` -- telescoping estimates: for a
+  sequence whose steps are positive multiples of $`\sin(\theta(l))` with $`\theta` strictly
+  increasing, the height at an index $`k` exceeds the initial height, when $`\theta k \le -\pi`
+  (resp. when the chain closes up and $`-\pi < \theta k`).
+* {forward}`TauCeti.heights_nonneg_of_monotone_turning` -- every height of such a chain, measured
+  from the line through one of its steps, is nonnegative.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **The height at vertex `k + 1` is nonnegative**, for `i ≤ k < n`, when the directions `φ` turn
-monotonically through `(-2π, 0]` with `φ n = 0`, every step `l < n` raises the height by
-`d * sin (φ l - φ i)` with `d ≥ 0`, and the height is normalized by `H i = 0`. The closing steps
-through `Hinf` are assumed, in case `φ i ≤ -π`, not to raise the height: `Hinf - H n ≤ 0` and
-`H 0 - Hinf ≤ 0`. -/
+/-- *The height at vertex $`k + 1` is nonnegative*, for $`i \le k < n`, when the directions
+{lean}`φ` turn monotonically through $`(-2\pi, 0]` with {lean}`φ n = 0`, every step $`l < n` raises
+the height by $`d \cdot \sin(\varphi(l) - \varphi(i))` with $`d \ge 0`, and the height is normalized
+by {lean}`H i = 0`. The closing steps through {lean}`Hinf` are assumed, in case
+$`\varphi i \le -\pi`, not to raise the height: {lean}`Hinf - H n ≤ 0` and {lean}`H 0 - Hinf ≤ 0`.
+-/
 private lemma height_succ_nonneg {n i k : ℕ} (hi : i < n) (hik : i ≤ k) (hkn : k < n)
     {H φ : ℕ → ℝ} {Hinf : ℝ} (hmono : ∀ l m, l ≤ m → m ≤ n → φ l ≤ φ m)
     (hlow : ∀ l ≤ n, -2 * Real.pi < φ l) (hlast : φ n = 0)
@@ -75,10 +79,11 @@ private lemma height_succ_nonneg {n i k : ℕ} (hi : i < n) (hik : i ≤ k) (hkn
     rw [Finset.sum_Ico_sub H (Nat.zero_le i), hHi] at h₂
     linarith [hclose hθπ.le]
 
-/-- **The height at vertex `k ≤ i` is nonnegative**, when the directions `φ` turn monotonically
-through `(-2π, 0]` with `φ n = 0`, every step `l < n` raises the height by `d * sin (φ l - φ i)`
-with `d ≥ 0`, and the height is normalized by `H i = 0`. The closing steps through `Hinf` are
-assumed, in case `-π ≤ φ i`, not to lower the height: `0 ≤ Hinf - H n` and `0 ≤ H 0 - Hinf`. -/
+/-- *The height at vertex $`k \le i` is nonnegative*, when the directions {lean}`φ` turn
+monotonically through $`(-2\pi, 0]` with {lean}`φ n = 0`, every step $`l < n` raises the height by
+$`d \cdot \sin(\varphi(l) - \varphi(i))` with $`d \ge 0`, and the height is normalized by
+{lean}`H i = 0`. The closing steps through {lean}`Hinf` are assumed, in case $`-\pi \le \varphi i`,
+not to lower the height: {lean}`0 ≤ Hinf - H n` and {lean}`0 ≤ H 0 - Hinf`. -/
 private lemma height_nonneg_of_le {n i k : ℕ} (hi : i < n) (hki : k ≤ i)
     {H φ : ℕ → ℝ} {Hinf : ℝ} (hmono : ∀ l m, l ≤ m → m ≤ n → φ l ≤ φ m)
     (hlow : ∀ l ≤ n, -2 * Real.pi < φ l) (hlast : φ n = 0)
@@ -114,12 +119,12 @@ private lemma height_nonneg_of_le {n i k : ℕ} (hi : i < n) (hki : k ≤ i)
     rw [Finset.sum_Ico_sub H (Nat.zero_le k)] at h₂
     linarith [hclose hθπ]
 
-/-- **Heights along a closed chain with monotone turning are nonnegative.**  A closed chain of
-`n + 2` steps starts and ends at height zero: `n` steps `H l ↦ H (l + 1)` whose directions `φ l`
-are monotone in `(-2π, 0]` with `φ n = 0`, followed by two steps through `Hinf` in direction `0`.
-All heights are measured after rotating the direction `φ i` of a step `i < n` to zero, so a step
-of length `d` and direction `ψ` raises the height by `d * sin (ψ - φ i)`.  Then every height is
-nonnegative. -/
+/-- *Heights along a closed chain with monotone turning are nonnegative.* A closed chain of $`n + 2`
+steps starts and ends at height zero: {lean}`n` steps $`H l \mapsto H (l + 1)` whose directions
+$`\varphi l` are monotone in $`(-2\pi, 0]` with {lean}`φ n = 0`, followed by two steps through
+{lean}`Hinf` in direction $`0`. All heights are measured after rotating the direction {lean}`φ i` of
+a step $`i < n` to zero, so a step of length $`d` and direction $`\psi` raises the height by
+$`d \cdot \sin(\psi - \varphi(i))`. Then every height is nonnegative. -/
 theorem heights_nonneg_of_monotone_turning {n i : ℕ} (hi : i < n) {H φ : ℕ → ℝ} {Hinf : ℝ}
     (hmono : ∀ l m, l ≤ m → m ≤ n → φ l ≤ φ m) (hlow : ∀ l ≤ n, -2 * Real.pi < φ l)
     (hlast : φ n = 0)
@@ -147,9 +152,9 @@ theorem heights_nonneg_of_monotone_turning {n i : ℕ} (hi : i < n) {H φ : ℕ 
   · linarith [hvertex n le_rfl, (hclose_nonneg hθπ).1]
   · linarith [hvertex 0 (Nat.zero_le n), (hclose_nonpos hθπ).2]
 
-/-- A telescoping step: if every side before `k` points upward, then `W k > W 0`.  Here the
-steps `W (l + 1) - W l` are positive multiples of `sin (θ l)` for a strictly increasing sequence
-`θ` bounded below by `-2π`, and `θ k ≤ -π`. -/
+/-- A telescoping step: if every side before {lean}`k` points upward, then {lean}`W k > W 0`. Here
+the steps $`W(l + 1) - W(l)` are positive multiples of $`\sin(\theta(l))` for a strictly increasing
+sequence {lean}`θ` bounded below by $`-2\pi`, and $`\theta k \le -\pi`. -/
 theorem height_lt_of_monotone_turning_of_le_neg_pi {n : ℕ} (W : ℕ → ℝ) (θ : Fin (n + 1) → ℝ)
     (hθmono : StrictMono θ) (hθlow : ∀ l, -2 * Real.pi < θ l) {k : Fin (n + 1)}
     (hkval : 0 < k.val) (hθk : θ k ≤ -Real.pi)
@@ -167,9 +172,10 @@ theorem height_lt_of_monotone_turning_of_le_neg_pi {n : ℕ} (W : ℕ → ℝ) (
   rw [← Real.sin_add_two_pi]
   exact Real.sin_pos_of_pos_of_lt_pi (by linarith [hθlow ⟨l, by omega⟩]) (by linarith)
 
-/-- A telescoping step: if every side from `k` on points downward and the total height change is
-zero (`W n = W 0`), then `W 0 < W k`.  Here the steps `W (l + 1) - W l` are positive multiples of
-`sin (θ l)` for a strictly increasing sequence `θ` with `θ n = 0`, and `-π < θ k`. -/
+/-- A telescoping step: if every side from {lean}`k` on points downward and the total height change
+is zero ({lean}`W n = W 0`), then {lean}`W 0 < W k`. Here the steps $`W(l + 1) - W(l)` are positive
+multiples of $`\sin(\theta(l))` for a strictly increasing sequence {lean}`θ` with $`\theta n = 0`,
+and $`-\pi < \theta k`. -/
 theorem height_lt_of_monotone_turning_of_neg_pi_lt {n : ℕ} (W : ℕ → ℝ) (θ : Fin (n + 1) → ℝ)
     (hθmono : StrictMono θ) (hθlast : θ (Fin.last n) = 0) {k : Fin (n + 1)}
     (hkn' : k.val < n) (hθk : -Real.pi < θ k)

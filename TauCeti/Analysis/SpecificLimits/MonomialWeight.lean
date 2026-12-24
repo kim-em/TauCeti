@@ -8,18 +8,23 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Finsupp.Weight
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomial weights tend to zero
 
-Over finitely many variables, there are only finitely many exponents `t : σ →₀ ℕ` of bounded
-degree. Hence, for polyradii `w` with `0 ≤ wᵢ < 1`, the monomial weight `∏ wᵢ ^ tᵢ`, which is at
-most `(maxᵢ wᵢ) ^ degree t`, tends to zero along the cofinite filter of exponents.
+Over finitely many variables, there are only finitely many exponents $`t`, finitely supported
+functions from $`\sigma` to $`\mathbb{N}`, of bounded degree. Hence, for polyradii $`w` with
+$`0 \le w_i < 1`, the monomial weight $`\prod_i w_i ^ {t_i}`, which is at most
+$`(\max_i w_i) ^ {\operatorname{degree}(t)}`, tends to zero along the cofinite filter of exponents.
 
 ## Main results
 
-* `Finsupp.tendsto_prod_pow_cofinite_nhds_zero`: over finitely many variables, the monomial
-  weights `∏ wᵢ ^ tᵢ` with `0 ≤ wᵢ < 1` tend to zero along the cofinite filter of exponents.
+* {forward}`Finsupp.tendsto_prod_pow_cofinite_nhds_zero`: over finitely many variables, the monomial
+  weights $`\prod_i w_i ^ {t_i}` with $`0 \le w_i < 1` tend to zero along the cofinite filter of
+  exponents.
 -/
 
 public section
@@ -28,8 +33,8 @@ open Filter Topology
 
 namespace Finsupp
 
-/-- Over finitely many variables, the monomial weights `∏ wᵢ ^ tᵢ` of polyradii `w` with
-`0 ≤ wᵢ < 1` tend to zero along the cofinite filter of exponents. -/
+/-- Over finitely many variables, the monomial weights $`\prod_i w_i ^ {t_i}` of polyradii {lean}`w`
+with $`0 \le w_i < 1` tend to zero along the cofinite filter of exponents. -/
 theorem tendsto_prod_pow_cofinite_nhds_zero {σ : Type*} [Finite σ] {w : σ → ℝ}
     (h0 : ∀ i, 0 ≤ w i) (h1 : ∀ i, w i < 1) :
     Tendsto (fun t : σ →₀ ℕ ↦ t.prod (w · ^ ·)) cofinite (𝓝 0) := by

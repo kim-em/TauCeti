@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Pow.Geometric
 import Mathlib.Data.Nat.Choose.Bounds
 
+set_option doc.verso true
+
 /-!
 # Real powers of factorial products
 
-The product of the powers `s` of `i!` and `(n - i)!` is bounded by the power `s` of `n!`, up to
-a geometric factor. The estimate holds for every real `s`, including negative exponents,
-because the intervening binomial coefficient lies between `1` and `2 ^ n`.
+The product of the powers $`s` of $`i!` and $`(n - i)!` is bounded by the power $`s` of $`n!`, up to
+a geometric factor. The estimate holds for every real $`s`, including negative exponents,
+because the intervening binomial coefficient lies between $`1` and $`2^n`.
 -/
 
 public section
@@ -22,8 +24,8 @@ open scoped Nat
 
 namespace Real
 
-/-- For `i ≤ n`, the product of the powers `s` of `i !` and `(n - i)!` is at most
-`(2 ^ |s|) ^ n` times the power `s` of `n !`. -/
+/-- For $`i \le n`, the product of the powers {lean}`s` of {lean}`i !` and $`(n - i)!` is at most
+{lean}`((2 : ℝ) ^ |s|) ^ n` times the power {lean}`s` of {lean}`n !`. -/
 theorem factorial_rpow_mul_factorial_rpow_le {i n : ℕ} (hi : i ≤ n) (s : ℝ) :
     (i ! : ℝ) ^ s * ((n - i)! : ℝ) ^ s ≤ ((2 : ℝ) ^ |s|) ^ n * (n ! : ℝ) ^ s := by
   have hc₁ : (1 : ℝ) ≤ n.choose i := by exact_mod_cast Nat.choose_pos hi

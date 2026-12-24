@@ -8,16 +8,19 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Log.Interval
 import TauCeti.Analysis.SumIntegralComparisons
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums of shifted logarithmic powers
 
-`TauCeti.sum_Ioc_log_div_add_pow_div_le` bounds the sum of
-`(log (x / d) + a)^k / d` over positive integers `d ≤ x` for `x ≥ 1` and `a ≥ 0`.
-Taking `a = k` supplies the logarithmic estimate in the Nicolas–Tenenbaum bound for summatory
-ordered divisor functions. The estimate uses `AntitoneOn.sum_Ioc_le_integral` and
-`TauCeti.integral_log_div_add_pow_div`, which follows from Mathlib's
-`intervalIntegral.integral_comp_mul_deriv` and `integral_pow`.
+{forward}`TauCeti.sum_Ioc_log_div_add_pow_div_le` bounds the sum of
+$`(\log (x / d) + a)^k / d` over positive integers $`d \le x` for $`x \ge 1` and $`a \ge 0`.
+Taking $`a = k` supplies the logarithmic estimate in the Nicolas–Tenenbaum bound for summatory
+ordered divisor functions. The estimate uses {name}`AntitoneOn.sum_Ioc_le_integral` and
+{name}`TauCeti.integral_log_div_add_pow_div`, which follows from Mathlib's
+{name}`intervalIntegral.integral_comp_mul_deriv` and {name}`integral_pow`.
 -/
 
 public section
@@ -25,8 +28,8 @@ public section
 namespace TauCeti
 open Finset
 
-/-- For `x ≥ 1` and `a ≥ 0`, the sum of `(log (x / d) + a)^k / d` over positive integers
-`d ≤ x` is at most `(log x + a + 1)^(k + 1) / (k + 1)`. The case `a = k` supplies the
+/-- For $`x \ge 1` and $`a \ge 0`, the sum of $`(\log (x / d) + a)^k / d` over positive integers
+$`d \le x` is at most $`(\log x + a + 1)^{k + 1} / (k + 1)`. The case $`a = k` supplies the
 logarithmic estimate for the Nicolas–Tenenbaum bound in Bordellès (2002), equation (1.2). -/
 theorem sum_Ioc_log_div_add_pow_div_le (k : ℕ) {x a : ℝ} (hx : 1 ≤ x) (ha : 0 ≤ a) :
     (∑ d ∈ Ioc 0 ⌊x⌋₊, (Real.log (x / d) + a) ^ k / d) ≤

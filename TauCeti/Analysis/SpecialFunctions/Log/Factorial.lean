@@ -9,42 +9,49 @@ public import Mathlib.Analysis.SpecialFunctions.Stirling
 public import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Analysis.SpecialFunctions.Log.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Two-sided bounds on `log ⌊x⌋!` with half-logarithmic error
+# Two-sided bounds on $`\log \lfloor x\rfloor!` with half-logarithmic error
 
-For every real `x ≥ 1`,
-`x log x - x - (1 / 2) log x + (1 / 2) log π ≤ log ⌊x⌋₊! ≤ x log x - x + (1 / 2) log x + 1`,
-so `|log ⌊x⌋₊! - (x log x - x)| ≤ (1 / 2) log x + 1`. These are the factorial estimates entering
-Chebyshev's elementary method and Mertens' first theorem, where `log ⌊x⌋₊!` is compared with
-`∑_{n ≤ x} Λ(n) ⌊x / n⌋`. Mathlib's `Real.sum_log_le` and `Real.le_sum_log` bound the same sum
-with a full `log x` error on each side; the bounds here halve it.
+For every real $`x \ge 1`,
+$`x \log x - x - (1 / 2) \log x + (1 / 2) \log \pi \le \log \lfloor x\rfloor_+! \le x \log x - x + (1 / 2) \log x + 1`,
+so $`|\log \lfloor x\rfloor_+! - (x \log x - x)| \le (1 / 2) \log x + 1`. These are the factorial
+estimates entering Chebyshev's elementary method and Mertens' first theorem, where
+$`\log \lfloor x\rfloor_+!` is compared with $`\sum_{n \le x} \Lambda(n) \lfloor x / n\rfloor`.
+Mathlib's {name}`Real.sum_log_le` and {name}`Real.le_sum_log` bound the same sum with a full
+$`\log x` error on each side; the bounds here halve it.
 
-Both bounds come from Stirling's sequence `stirlingSeq n = n! / (√(2n) (n / e) ^ n)`. It
-decreases from `stirlingSeq 1 = e / √2` (`Stirling.stirlingSeq'_antitone`), which gives the upper
-bound `log n! ≤ n log n - n + (1 / 2) log n + 1` at every natural number `n`, and is at
-least `√π` (`Stirling.le_log_factorial_stirling`), which gives the lower bound. Passing from
-`n = ⌊x⌋₊` to the real `x` uses that `t log t - t` is nondecreasing on `[1, ∞)`, with increment
-at most `log x` over `[n, x]`.
+Both bounds come from Stirling's sequence
+$`\operatorname{stirlingSeq}(n) = n! / (\sqrt{2n} (n / e)^n)`. It decreases from
+$`\operatorname{stirlingSeq}(1) = e / \sqrt{2}` ({name}`Stirling.stirlingSeq'_antitone`), which
+gives the upper bound $`\log n! \le n \log n - n + (1 / 2) \log n + 1` at every natural number $`n`,
+and is at least $`\sqrt{\pi}` ({name}`Stirling.le_log_factorial_stirling`), which gives the lower
+bound. Passing from $`n = \lfloor x\rfloor_+` to the real $`x` uses that $`t \log t - t` is
+nondecreasing on $`[1, \infty)`, with increment at most $`\log x` over $`[n, x]`.
 
-Separately, the elementary bound `x ^ n / n! ≤ e ^ x` for `n = ⌊x⌋₊` (a single term of the
-exponential series, `Real.pow_div_factorial_le_exp`) gives `∑_{1 ≤ k ≤ x} log (x / k) ≤ x` for
-every real `x ≥ 0`.
+Separately, the elementary bound $`x^n / n! \le e^x` for $`n = \lfloor x\rfloor_+` (a single term of
+the exponential series, {name}`Real.pow_div_factorial_le_exp`) gives
+$`\sum_{1 \le k \le x} \log (x / k) \le x` for every real $`x \ge 0`.
 
 ## Main results
 
-* `Real.log_factorial_le_add_sub_mul_log`: increasing the factorial argument from `m` to `n`
-  costs at most `(n - m : ℕ)` copies of `log n`.
-* `Real.log_factorial_le`: `log n! ≤ n log n - n + (1 / 2) log n + 1` for every `n`.
-* `Real.log_floor_factorial_le`: `log ⌊x⌋₊! ≤ x log x - x + (1 / 2) log x + 1` for `1 ≤ x`.
-* `Real.le_log_floor_factorial`: `x log x - x - (1 / 2) log x + (1 / 2) log π ≤ log ⌊x⌋₊!`
-  for `1 ≤ x`.
-* `Real.abs_log_floor_factorial_sub_le`: `|log ⌊x⌋₊! - (x log x - x)| ≤ (1 / 2) log x + 1`
-  for `1 ≤ x`.
-* `TauCeti.factorial_le_exp_one_mul_sqrt_mul_pow`: `n! ≤ e √n (n / e) ^ n` for `n ≠ 0`.
-* `TauCeti.eventually_factorial_succ_mul_pow_le`: for `0 < d < e`, eventually
-  `(n + 1)! d ^ (n + 1) ≤ (n + 1) ^ (n + 1)`.
-* `Real.sum_log_div_le`: `∑_{1 ≤ k ≤ x} log (x / k) ≤ x` for `0 ≤ x`.
+* {forward}`Real.log_factorial_le_add_sub_mul_log`: increasing the factorial argument from $`m` to
+  $`n` costs at most $`(n - m : \mathbb{N})` copies of $`\log n`.
+* {forward}`Real.log_factorial_le`: $`\log n! \le n \log n - n + (1 / 2) \log n + 1` for every $`n`.
+* {forward}`Real.log_floor_factorial_le`:
+  $`\log \lfloor x\rfloor_+! \le x \log x - x + (1 / 2) \log x + 1` for $`1 \le x`.
+* {forward}`Real.le_log_floor_factorial`:
+  $`x \log x - x - (1 / 2) \log x + (1 / 2) \log \pi \le \log \lfloor x\rfloor_+!` for $`1 \le x`.
+* {forward}`Real.abs_log_floor_factorial_sub_le`:
+  $`|\log \lfloor x\rfloor_+! - (x \log x - x)| \le (1 / 2) \log x + 1` for $`1 \le x`.
+* {forward}`TauCeti.factorial_le_exp_one_mul_sqrt_mul_pow`: $`n! \le e \sqrt{n} (n / e)^n` for
+  $`n \ne 0`.
+* {forward}`TauCeti.eventually_factorial_succ_mul_pow_le`: for $`0 < d < e`, eventually
+  $`(n + 1)! d^{n + 1} \le (n + 1)^{n + 1}`.
+* {forward}`Real.sum_log_div_le`: $`\sum_{1 \le k \le x} \log (x / k) \le x` for $`0 \le x`.
 -/
 
 public section
@@ -52,7 +59,7 @@ public section
 open Nat hiding log
 open Stirling Finset
 
-/-- The logarithms of the distances from `j` to the earlier indices sum to `log (j!)`. -/
+/-- The logarithms of the distances from {lean}`j` to the earlier indices sum to $`\log (j!)`. -/
 theorem Fin.sum_log_sub_eq_log_factorial {n : ℕ} (j : Fin n) :
     ∑ i ∈ Finset.Iio j, Real.log ((j : ℝ) - i) = Real.log (j.val.factorial : ℝ) := by
   have h : (∑ i ∈ Iio j, Real.log ((j : ℝ) - i)) =
@@ -70,8 +77,8 @@ namespace Real
 
 variable {x : ℝ}
 
-/-- Bound the increase of `log n!` by charging every new factor at most `log n`.
-For `n ≤ m` the natural subtraction vanishes, and this is monotonicity. -/
+/-- Bound the increase of $`\log n!` by charging every new factor at most {lean}`log n`.
+For $`n \le m` the natural subtraction vanishes, and this is monotonicity. -/
 theorem log_factorial_le_add_sub_mul_log (m n : ℕ) :
     log n ! ≤ log m ! + (n - m : ℕ) * log n := by
   rcases le_or_gt n m with h | h
@@ -88,8 +95,8 @@ theorem log_factorial_le_add_sub_mul_log (m n : ℕ) :
     have hn : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.zero_lt_of_lt h).ne'
     rwa [log_mul (by positivity) (pow_ne_zero _ hn), log_pow] at hlog
 
-/-- For the logarithmic cost `log(l!) + l C` with `C ≥ 0`, increasing the order by
-at most `e` costs at most `e (log B + C)` when the resulting order is at most `B`. -/
+/-- For the logarithmic cost $`\log(l!) + l C` with $`C \ge 0`, increasing the order by
+at most {lean}`e` costs at most $`e(\log B + C)` when the resulting order is at most {lean}`B`. -/
 theorem log_factorial_add_mul_le_of_le_add {l r e B : ℕ} {C : ℝ} (hC : 0 ≤ C)
     (hl : l ≤ r + e) (hB : l ≤ B) :
     log l ! + l * C ≤ log r ! + r * C + e * (log B + C) := by
@@ -104,8 +111,8 @@ theorem log_factorial_add_mul_le_of_le_add {l r e B : ℕ} {C : ℝ} (hC : 0 ≤
   have hlin := mul_le_mul_of_nonneg_right (by exact_mod_cast hl : (l : ℝ) ≤ (r : ℝ) + e) hC
   linarith only [hfac, hlin]
 
-/-- The upper Stirling bound `log n! ≤ n log n - n + (1 / 2) log n + 1` for every natural number
-`n`, with equality at `n = 1`. -/
+/-- The upper Stirling bound $`\log n! \le n \log n - n + (1 / 2) \log n + 1` for every natural
+number {lean}`n`, with equality at $`n = 1`. -/
 theorem log_factorial_le (n : ℕ) : log n ! ≤ n * log n - n + log n / 2 + 1 := by
   obtain _ | m := n
   · simp
@@ -114,8 +121,8 @@ theorem log_factorial_le (n : ℕ) : log n ! ≤ n * log n - n + log n / 2 + 1 :
     log_mul, log_div, log_exp, factorial_one, cast_one, log_one] at hlog
   linarith
 
-/-- The upper bound `log ⌊x⌋₊! ≤ x log x - x + (1 / 2) log x + 1` for real `x ≥ 1`; it is an
-equality at `x = 1`. -/
+/-- The upper bound $`\log \lfloor x\rfloor_+! \le x \log x - x + (1 / 2) \log x + 1` for real
+$`x \ge 1`; it is an equality at $`x = 1`. -/
 theorem log_floor_factorial_le (hx : 1 ≤ x) :
     log ⌊x⌋₊ ! ≤ x * log x - x + log x / 2 + 1 := by
   have hn : (1 : ℝ) ≤ ⌊x⌋₊ := by exact_mod_cast one_le_floor_iff x |>.mpr hx
@@ -129,7 +136,8 @@ theorem log_floor_factorial_le (hx : 1 ≤ x) :
   nlinarith [log_factorial_le ⌊x⌋₊, log_nonneg hn, log_le_log (by linarith) hnx,
     mul_le_mul_of_nonneg_left hlog (by linarith : 0 ≤ x)]
 
-/-- The lower bound `x log x - x - (1 / 2) log x + (1 / 2) log π ≤ log ⌊x⌋₊!` for real `x ≥ 1`. -/
+/-- The lower bound $`x \log x - x - (1 / 2) \log x + (1 / 2) \log \pi \le \log \lfloor x\rfloor_+!`
+for real $`x \ge 1`. -/
 theorem le_log_floor_factorial (hx : 1 ≤ x) :
     x * log x - x - log x / 2 + log π / 2 ≤ log ⌊x⌋₊ ! := by
   have hn₀ : ⌊x⌋₊ ≠ 0 := one_le_iff_ne_zero.mp <| one_le_floor_iff x |>.mpr hx
@@ -151,7 +159,8 @@ theorem le_log_floor_factorial (hx : 1 ≤ x) :
   rw [log_mul two_ne_zero pi_ne_zero] at hst
   nlinarith [log_nonneg hx, mul_le_mul_of_nonneg_left hlog (by linarith : 0 ≤ n)]
 
-/-- The two-sided estimate `|log ⌊x⌋₊! - (x log x - x)| ≤ (1 / 2) log x + 1` for real `x ≥ 1`. -/
+/-- The two-sided estimate $`|\log \lfloor x\rfloor_+! - (x \log x - x)| \le (1 / 2) \log x + 1` for
+real $`x \ge 1`. -/
 theorem abs_log_floor_factorial_sub_le (hx : 1 ≤ x) :
     |log ⌊x⌋₊ ! - (x * log x - x)| ≤ log x / 2 + 1 := by
   have := log_floor_factorial_le hx
@@ -160,8 +169,8 @@ theorem abs_log_floor_factorial_sub_le (hx : 1 ≤ x) :
   rw [abs_le]
   constructor <;> linarith
 
-/-- `∑_{1 ≤ k ≤ x} log (x / k) ≤ x` for real `x ≥ 0`: the sum is `log (x ^ n / n!)` with
-`n = ⌊x⌋₊`, and `x ^ n / n! ≤ e ^ x`. -/
+/-- $`\sum_{1 \le k \le x} \log (x / k) \le x` for real $`x \ge 0`: the sum is $`\log (x^n / n!)`
+with $`n = \lfloor x\rfloor_+`, and $`x^n / n! \le e^x`. -/
 theorem sum_log_div_le (hx : 0 ≤ x) : ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, log (x / k) ≤ x := by
   rcases Nat.eq_zero_or_pos ⌊x⌋₊ with h | h
   · simpa [h] using hx
@@ -180,14 +189,15 @@ namespace TauCeti
 open Filter
 
 open Real in
-/-- The upper Stirling bound `n! ≤ e √n (n / e) ^ n` for `n ≠ 0`, with equality at `n = 1`. -/
+/-- The upper Stirling bound $`n! \le e \sqrt{n} (n / e)^n` for $`n \ne 0`, with equality at
+$`n = 1`. -/
 theorem factorial_le_exp_one_mul_sqrt_mul_pow {n : ℕ} (hn : n ≠ 0) :
     (n ! : ℝ) ≤ exp 1 * √n * (n / exp 1) ^ n := by
   rw [← log_le_log_iff (by positivity) (by positivity)]
   simp (disch := positivity) only [log_mul, log_div, log_exp, Real.log_pow, log_sqrt]
   linarith [log_factorial_le n]
 
-/-- For `0 < d < e`, eventually `(n + 1)! d ^ (n + 1) ≤ (n + 1) ^ (n + 1)`. -/
+/-- For $`0 < d < e`, eventually $`(n + 1)! d^{n + 1} \le (n + 1)^{n + 1}`. -/
 theorem eventually_factorial_succ_mul_pow_le {d : ℝ} (hd : 0 < d) (hde : d < Real.exp 1) :
     ∀ᶠ n : ℕ in atTop, ((n + 1)! : ℝ) * d ^ (n + 1) ≤ ((n : ℝ) + 1) ^ (n + 1) := by
   have hlogd : Real.log d < 1 := (Real.log_lt_iff_lt_exp hd).2 hde

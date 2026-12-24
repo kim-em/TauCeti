@@ -11,32 +11,37 @@ public import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Functions
 import TauCeti.Analysis.Complex.IteratedDeriv
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.IteratedDerivatives
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.LaplaceForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complementary error function cases of `U`
+# Complementary error function cases of $`U`
 
-On the real line, Weber's function at the parameters `n + ½` is given by the complementary error
-function `erfc` (DLMF 12.7.5, 12.7.6):
+On the real line, Weber's function at the parameters $`n + \tfrac{1}{2}` is given by the
+complementary error function {name}`TauCeti.Real.erfc` (DLMF 12.7.5, 12.7.6):
 
-* `U(½, x) = √(π/2) e^{x²/4} erfc(x/√2)`;
-* `U(n + ½, x) = √(π/2) (−1)ⁿ/n! · e^{−x²/4} (d/dx)ⁿ (e^{x²/2} erfc(x/√2))` for `n : ℕ`.
+* $`U(\tfrac{1}{2}, x) = \sqrt{\pi/2}\, e^{x^2/4} \operatorname{erfc}(x/\sqrt{2})`;
+* $`U(n + \tfrac{1}{2}, x) = \sqrt{\pi/2}\, \frac{(-1)^n}{n!} \cdot e^{-x^2/4} \left(\frac{d}{dx}\right)^n \left(e^{x^2/2} \operatorname{erfc}(x/\sqrt{2})\right)`
+  for $`n : \mathbb{N}`.
 
-The first is the case `n = 0` of `U(n + ½, z) = e^{z²/4} Hh_n(z)` together with
-`Hh₀(x) = √(π/2) erfc(x/√2)`. The second follows from the first and the iterated derivative
-formula DLMF 12.8.9 at `a = ½`, where `(1)_n = n!`; the complex iterated derivative of the entire
-function `e^{z²/4} U(½, z)` at a real point is the real iterated derivative of its restriction.
+The first is the case $`n = 0` of $`U(n + \tfrac{1}{2}, z) = e^{z^2/4} \operatorname{Hh}_n(z)`
+together with $`\operatorname{Hh}_0(x) = \sqrt{\pi/2}\, \operatorname{erfc}(x/\sqrt{2})`. The second
+follows from the first and the iterated derivative formula DLMF 12.8.9 at $`a = \tfrac{1}{2}`, where
+$`(1)_n = n!`; the complex iterated derivative of the entire function
+$`e^{z^2/4} U(\tfrac{1}{2}, z)` at a real point is the real iterated derivative of its restriction.
 
 ## Main results
 
-* `TauCeti.parabolicCylinderU_one_half_ofReal`: DLMF 12.7.5;
-* `TauCeti.parabolicCylinderU_natCast_add_one_half_ofReal`: DLMF 12.7.6.
+* {forward}`TauCeti.parabolicCylinderU_one_half_ofReal`: DLMF 12.7.5;
+* {forward}`TauCeti.parabolicCylinderU_natCast_add_one_half_ofReal`: DLMF 12.7.6.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §12.7(ii), <https://dlmf.nist.gov/12.7.ii>.
+* NIST Digital Library of Mathematical Functions, §12.7(ii), {url}`https://dlmf.nist.gov/12.7.ii`.
 * W. Magnus, F. Oberhettinger and R. P. Soni, *Formulas and Theorems for the Special Functions
   of Mathematical Physics*, 3rd ed., Springer, 1966, §8.1.2, p. 326.
-* N. N. Lebedev, *Special Functions and Their Applications*, Prentice-Hall, 1965, §10.5,
+* N. N. Lebedev, _Special Functions and Their Applications_, Prentice-Hall, 1965, §10.5,
   equations (10.5.3) and (10.5.4), p. 290.
 -/
 
@@ -47,7 +52,8 @@ open scoped Nat Real
 
 namespace TauCeti
 
-/-- **DLMF 12.7.5**: `U(½, x) = √(π/2) e^{x²/4} erfc(x/√2)` for real `x`. -/
+/-- *DLMF 12.7.5*: $`U(\tfrac{1}{2}, x) = \sqrt{\pi/2}\, e^{x^2/4} \operatorname{erfc}(x/\sqrt{2})`
+for real {lean}`x`. -/
 theorem parabolicCylinderU_one_half_ofReal (x : ℝ) :
     parabolicCylinderU (1 / 2) x =
       ((√(π / 2) * Real.exp (x ^ 2 / 4) * TauCeti.Real.erfc (x / √2) : ℝ) : ℂ) := by
@@ -57,8 +63,9 @@ theorem parabolicCylinderU_one_half_ofReal (x : ℝ) :
   push_cast
   ring
 
-/-- **DLMF 12.7.6**: for `n : ℕ` and real `x`,
-`U(n + ½, x) = √(π/2) (−1)ⁿ/n! · e^{−x²/4} (d/dx)ⁿ (e^{x²/2} erfc(x/√2))`. -/
+/-- *DLMF 12.7.6*: for $`n : \mathbb{N}` and real {lean}`x`,
+$`U(n + \tfrac{1}{2}, x) = \sqrt{\pi/2}\, \frac{(-1)^n}{n!} \cdot e^{-x^2/4} \left(\frac{d}{dx}\right)^n \left(e^{x^2/2} \operatorname{erfc}(x/\sqrt{2})\right)`.
+-/
 theorem parabolicCylinderU_natCast_add_one_half_ofReal (n : ℕ) (x : ℝ) :
     parabolicCylinderU (n + 1 / 2) x =
       ((√(π / 2) * (-1) ^ n / n ! * Real.exp (-x ^ 2 / 4) *

@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import TauCeti.Analysis.Analytic.TaylorSeries
 public import TauCeti.Analysis.ODE.Complex.OrdinaryPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal Taylor coefficients of the Mathieu equation
 
-For the equation `w'' + (a − 2q cos(2z))w = 0` (DLMF 28.2.1),
-`TauCeti.mathieuTaylorCoeff` constructs the formal Taylor coefficients at an arbitrary
-complex center `z₀` using `ordinaryPointCoeff` and the coefficients of `taylorSeries`
-for the cosine term. The initial data and coefficient recurrence characterize the sequence;
-no convergence is asserted here.
+For the equation $`w'' + (a - 2q \cos(2z))w = 0` (DLMF 28.2.1),
+{forward}`TauCeti.mathieuTaylorCoeff` constructs the formal Taylor coefficients at an arbitrary
+complex center $`z_0` using {forward_lean (ns := TauCeti)}`ordinaryPointCoeff` and the coefficients
+of {forward}`TauCeti.taylorSeries` for the cosine term. The initial data and coefficient recurrence
+characterize the sequence; no convergence is asserted here.
 -/
 
 public section
@@ -25,15 +28,16 @@ open PowerSeries
 
 namespace TauCeti
 
-/-- The coefficient of `(z - z₀)^n` in the formal solution of the Mathieu equation with
-parameters `a, q` and initial values `w(z₀) = w₀`, `w′(z₀) = w₁`. -/
+/-- The coefficient of $`(z - z_0)^n` in the formal solution of the Mathieu equation with
+parameters $`a, q` and initial values $`w(z_0) = w_0`, $`w'(z_0) = w_1`. -/
 noncomputable def mathieuTaylorCoeff (a q z₀ w₀ w₁ : ℂ) : ℕ → ℂ :=
   ordinaryPointCoeff 0
     (fun k ↦ coeff k (C a - C (2 * q) * taylorSeries (fun z : ℂ ↦ Complex.cos (2 * z)) z₀))
     w₀ w₁
 
-/-- Unfolding `mathieuTaylorCoeff`: the solution of the recurrence `ordinaryPointCoeff` for the
-equation `w'' + g w = 0` whose coefficient `g` has the Taylor series `a - 2q cos 2z` at `z₀`. -/
+/-- Unfolding {name}`mathieuTaylorCoeff`: the solution of the recurrence {name}`ordinaryPointCoeff`
+for the equation $`w'' + g w = 0` whose coefficient $`g` has the Taylor series $`a - 2q \cos(2z)` at
+{lean}`z₀`. -/
 theorem mathieuTaylorCoeff_def (a q z₀ w₀ w₁ : ℂ) :
     mathieuTaylorCoeff a q z₀ w₀ w₁ = ordinaryPointCoeff 0
       (fun k ↦ coeff k (C a - C (2 * q) * taylorSeries (fun z : ℂ ↦ Complex.cos (2 * z)) z₀))
@@ -58,9 +62,9 @@ theorem coeff_mul_mathieu_potential (a q z₀ : ℂ) (c : ℕ → ℂ) (n : ℕ)
   simp only [mul_sub, map_sub, coeff_mul_C, coeff_mk, ← smul_eq_C_mul, mul_smul_comm,
     coeff_smul, smul_eq_mul]
 
-/-- In degree `n`, the formal Mathieu equation determines the coefficient of degree
-`n + 2` from the cosine convolution and the coefficient of degree `n`. The convolution
-is written as the degree-`n` coefficient of the product of two formal power series. -/
+/-- In degree {lean}`n`, the formal Mathieu equation determines the coefficient of degree
+$`n + 2` from the cosine convolution and the coefficient of degree {lean}`n`. The convolution
+is written as the degree-{lean}`n` coefficient of the product of two formal power series. -/
 theorem mathieuTaylorCoeff_recurrence (a q z₀ w₀ w₁ : ℂ) (n : ℕ) :
     ((n : ℂ) + 1) * ((n : ℂ) + 2) * mathieuTaylorCoeff a q z₀ w₀ w₁ (n + 2) =
       2 * q * coeff n (mk (mathieuTaylorCoeff a q z₀ w₀ w₁) *
@@ -72,7 +76,7 @@ theorem mathieuTaylorCoeff_recurrence (a q z₀ w₀ w₁ : ℂ) (n : ℕ) :
   linear_combination h
 
 /-- Any sequence with the given initial coefficients and satisfying the formal Mathieu
-recurrence is `mathieuTaylorCoeff`. -/
+recurrence is {name}`mathieuTaylorCoeff`. -/
 theorem mathieuTaylorCoeff_unique {a q z₀ w₀ w₁ : ℂ} {c : ℕ → ℂ}
     (h₀ : c 0 = w₀) (h₁ : c 1 = w₁)
     (hrec : ∀ n : ℕ, ((n : ℂ) + 1) * ((n : ℂ) + 2) * c (n + 2) =

@@ -12,50 +12,61 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Pochhammer
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relative bound for `𝐇_ν` and the Struve functions on other sheets
+# The relative bound for $`\mathbf{H}_{\nu}` and the Struve functions on other sheets
 
-Write `𝐅₁₂(b₁, b₂; x) = Complex.regularizedHGFun {1} {b₁, b₂} x`, so that
-`𝐇_ν(z) = (z/2)^{ν+1} 𝐅₁₂(3/2, ν + 3/2; −(z/2)²)`. Normalizing the entire factor by its value
-`(Γ(3/2) Γ(ν + 3/2))⁻¹` at `0`, its power series is `∑ₖ xᵏ / ((3/2)ₖ (ν + 3/2)ₖ)`. If every factor
-`ν + 3/2 + n` has modulus at least `d > 0`, the terms after the first are dominated by the terms
-of `(2/3)(exp(|x|/d) − 1)`, strictly at the second one. This gives DLMF 11.4.14 with the bound
-11.4.15 in the corrected form
+Write $`\mathbf{F}_{12}(b_1, b_2; x)` for {name}`Complex.regularizedHGFun` applied to $`\{1\}`,
+$`\{b_1, b_2\}` and $`x`, so that
+$`\mathbf{H}_{\nu}(z) = (z/2)^{\nu+1} \mathbf{F}_{12}(3/2, \nu + 3/2; -(z/2)^2)`. Normalizing the
+entire factor by its value $`(\Gamma(3/2) \Gamma(\nu + 3/2))^{-1}` at $`0`, its power series is
+$`\sum_k x^k / ((3/2)_k (\nu + 3/2)_k)`. If every factor $`\nu + 3/2 + n` has modulus at least
+$`d > 0`, the terms after the first are dominated by the terms of $`(2/3)(\exp(|x|/d) - 1)`,
+strictly at the second one. This gives DLMF 11.4.14 with the bound 11.4.15 in the corrected form
 
-`𝐇_ν(z) = 2 (z/2)^{ν+1} (√π Γ(ν + 3/2))⁻¹ (1 + ϑ)`, `|ϑ| < (2/3)(exp(|z|²/(4d)) − 1)`,
+$`\mathbf{H}_{\nu}(z) = 2 (z/2)^{\nu+1} (\sqrt{\pi} \Gamma(\nu + 3/2))^{-1} (1 + \vartheta)`,
+$`|\vartheta| < (2/3)(\exp(|z|^2/(4d)) - 1)`,
 
-for `z ≠ 0`. The printed DLMF bound `(2/3) exp(¼|z|²/|ν₀ + 3/2| − 1)` subtracts the `1` inside the
-exponential; it fails, for instance, at `ν = 1000`, `d = ν + 3/2`, `z = iy` with
-`y²/4 = ν + 3/2`, where the printed bound is `2/3` and `ϑ = 1.0294…` (the corrected bound is
-`(2/3)(e − 1) = 1.1455…`).
+for $`z \ne 0`. The printed DLMF bound $`(2/3) \exp(\tfrac{1}{4}|z|^2/|\nu_0 + 3/2| - 1)` subtracts
+the $`1` inside the exponential; it fails, for instance, at $`\nu = 1000`, $`d = \nu + 3/2`,
+$`z = iy` with $`y^2/4 = \nu + 3/2`, where the printed bound is $`2/3` and
+$`\vartheta = 1.0294\ldots` (the corrected bound is $`(2/3)(e - 1) = 1.1455\ldots`).
 
-For the principal-branch forms of DLMF 11.4.16–11.4.17, the entire factor is even in `z`, so
-`𝐇_ν(z e^{mπi}) = e^{(ν+1)mπi} 𝐇_ν(z)` and `𝐋_ν(z e^{mπi}) = e^{(ν+1)mπi} 𝐋_ν(z)` for `m ∈ ℤ`,
-whenever the principal phase of `z e^{mπi}` is `ph z + mπ`. This condition restricts `m` to
-`{−1, 0, 1}`.
+For the principal-branch forms of DLMF 11.4.16–11.4.17, the entire factor is even in $`z`, so
+$`\mathbf{H}_{\nu}(z e^{m\pi i}) = e^{(\nu+1)m\pi i} \mathbf{H}_{\nu}(z)` and
+$`\mathbf{L}_{\nu}(z e^{m\pi i}) = e^{(\nu+1)m\pi i} \mathbf{L}_{\nu}(z)` for $`m \in \mathbb{Z}`,
+whenever the principal phase of $`z e^{m\pi i}` is $`\operatorname{ph} z + m\pi`. This condition
+restricts $`m` to $`\{-1, 0, 1\}`.
 
 ## Main results
 
-* `Complex.norm_Gamma_mul_Gamma_mul_regularizedHGFun_sub_one_lt`: the relative bound for the
-  normalized entire factor `Γ(3/2) Γ(ν + 3/2) 𝐅₁₂(3/2, ν + 3/2; x)`.
-* `Complex.tendsto_Gamma_mul_Gamma_mul_regularizedHGFun`: the normalized entire factor
-  tends to `1` as the order tends to infinity in a closed sector avoiding the negative real axis.
-* `Complex.struveH_relative_bound`: DLMF 11.4.14 with the corrected bound 11.4.15.
-* `Complex.struveH_mul_exp_intCast_mul_pi_mul_I`,
-  `Complex.struveL_mul_exp_intCast_mul_pi_mul_I`: principal-branch forms of DLMF 11.4.16–11.4.17.
+* {forward}`Complex.norm_Gamma_mul_Gamma_mul_regularizedHGFun_sub_one_lt`: the relative bound for
+  the normalized entire factor $`\Gamma(3/2) \Gamma(\nu + 3/2) \mathbf{F}_{12}(3/2, \nu + 3/2; x)`.
+* {forward}`Complex.tendsto_Gamma_mul_Gamma_mul_regularizedHGFun`: the normalized entire factor
+  tends to $`1` as the order tends to infinity in a closed sector avoiding the negative real axis.
+* {forward}`Complex.struveH_relative_bound`: DLMF 11.4.14 with the corrected bound 11.4.15.
+* {forward}`Complex.struveH_mul_exp_intCast_mul_pi_mul_I`,
+  {forward}`Complex.struveL_mul_exp_intCast_mul_pi_mul_I`: principal-branch forms of DLMF
+  11.4.16–11.4.17.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §11.4(ii) and §11.4(iii),
-  <https://dlmf.nist.gov/11.4>.
+* _NIST Digital Library of Mathematical Functions_, §11.4(ii) and §11.4(iii),
+  {url}`https://dlmf.nist.gov/11.4`.
 * W. Magnus, F. Oberhettinger, R. P. Soni, *Formulas and Theorems for the Special Functions of
   Mathematical Physics*, Springer, 1966, §3.10.3, p. 115.
 
-The relative bound is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/Struve/RelativeBounds.lean` (`struveH_relative_bound` and its auxiliary lemmas), and
-the sheet relations from `DLMF/Struve/SeriesAndEquations.lean` (`struveHOnLog_shift`,
-`struveLOnLog_shift`), where they are stated in a logarithmic coordinate.
+The relative bound is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Struve/RelativeBounds.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/RelativeBounds.lean)
+({forward (full := Complex.struveH_relative_bound)}`struveH_relative_bound` and its auxiliary
+lemmas), and the sheet relations from
+[DLMF/Struve/SeriesAndEquations.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/SeriesAndEquations.lean)
+(the source's sheet-shift lemma for $`\mathbf{H}_{\nu}`, the source's sheet-shift lemma for
+$`\mathbf{L}_{\nu}`), where they are stated in a logarithmic coordinate.
 -/
 
 public section
@@ -65,8 +76,8 @@ open scoped Real Nat
 namespace Complex
 
 /-- Each term of the normalized Struve series after the first is at most the corresponding term
-`(2/3) (|x|/d)ⁿ⁺¹ / (n + 1)!` of the exponential majorant, if `0 < d ≤ |ν + 3/2 + k|` for all
-`k`. -/
+$`(2/3) (|x|/d)^{n+1} / (n + 1)!` of the exponential majorant, if $`0 < d \le |\nu + 3/2 + k|` for
+all $`k`. -/
 private theorem norm_struve_term_le {ν x : ℂ} {d : ℝ} (hd : 0 < d)
     (hdν : ∀ n : ℕ, d ≤ ‖ν + 3 / 2 + n‖) (n : ℕ) :
     ‖x ^ (n + 1) / ((ascPochhammer ℂ (n + 1)).eval (3 / 2) *
@@ -85,7 +96,7 @@ private theorem norm_struve_term_le {ν x : ℂ} {d : ℝ} (hd : 0 < d)
       field_simp
 
 /-- The second term of the normalized Struve series is strictly below the corresponding term of
-the exponential majorant, for `x ≠ 0` and `0 < d ≤ |ν + 3/2 + k|` for all `k`. -/
+the exponential majorant, for $`x \ne 0` and $`0 < d \le |\nu + 3/2 + k|` for all $`k`. -/
 private theorem norm_struve_term_two_lt {ν x : ℂ} (hx : x ≠ 0) {d : ℝ} (hd : 0 < d)
     (hdν : ∀ n : ℕ, d ≤ ‖ν + 3 / 2 + n‖) :
     ‖x ^ 2 / ((ascPochhammer ℂ 2).eval (3 / 2) * (ascPochhammer ℂ 2).eval (ν + 3 / 2))‖ <
@@ -111,9 +122,11 @@ private theorem ne_neg_natCast_of_le_norm {ν : ℂ} {d : ℝ} (hd : 0 < d)
   rw [h, neg_add_cancel, norm_zero] at h'
   linarith
 
-/-- **The relative bound for the Struve series.** If `d > 0` and `d ≤ |ν + 3/2 + n|` for every
-`n ∈ ℕ`, then for `x ≠ 0` the normalized entire factor of the Struve functions satisfies
-`|Γ(3/2) Γ(ν + 3/2) 𝐅₁₂(3/2, ν + 3/2; x) − 1| < (2/3)(exp(|x|/d) − 1)`. -/
+/-- *The relative bound for the Struve series.* If $`d > 0` and $`d \le |\nu + 3/2 + n|` for every
+$`n \in \mathbb{N}`, then for $`x \ne 0` the normalized entire factor of the Struve functions
+satisfies
+$`|\Gamma(3/2) \Gamma(\nu + 3/2) \mathbf{F}_{12}(3/2, \nu + 3/2; x) - 1| < (2/3)(\exp(|x|/d) - 1)`.
+-/
 theorem norm_Gamma_mul_Gamma_mul_regularizedHGFun_sub_one_lt {ν x : ℂ} (hx : x ≠ 0) {d : ℝ}
     (hd : 0 < d) (hdν : ∀ n : ℕ, d ≤ ‖ν + 3 / 2 + n‖) :
     ‖Gamma (3 / 2) * Gamma (ν + 3 / 2) * regularizedHGFun {1} {3 / 2, ν + 3 / 2} x - 1‖ <
@@ -147,8 +160,9 @@ theorem norm_Gamma_mul_Gamma_mul_regularizedHGFun_sub_one_lt {ν x : ℂ} (hx : 
       (norm_struve_term_two_lt hx hd hdν) hm.summable).trans_eq hm.tsum_eq
 
 open Filter Bornology Topology in
-/-- In the sector `|arg ν| ≤ π − δ` with `δ > 0`, the normalized entire factor
-`Γ(3/2) Γ(ν + 3/2) 𝐅₁₂(3/2, ν + 3/2; x)` tends to `1` for every fixed `x`. -/
+/-- In the sector $`|\arg \nu| \le \pi - \delta` with $`\delta > 0`, the normalized entire factor
+$`\Gamma(3/2) \Gamma(\nu + 3/2) \mathbf{F}_{12}(3/2, \nu + 3/2; x)` tends to $`1` for every fixed
+{lean}`x`. -/
 theorem tendsto_Gamma_mul_Gamma_mul_regularizedHGFun (x : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (fun ν => Gamma (3 / 2) * Gamma (ν + 3 / 2) * regularizedHGFun {1} {3 / 2, ν + 3 / 2} x)
       (cobounded ℂ ⊓ 𝓟 {ν | |arg ν| ≤ π - δ}) (𝓝 1) := by
@@ -184,9 +198,10 @@ theorem tendsto_Gamma_mul_Gamma_mul_regularizedHGFun (x : ℂ) {δ : ℝ} (hδ :
     rwa [mul_comm (Real.sin _), ← add_assoc] at h
   · simp [(setOf_abs_arg_le_pi_sub_eq_empty_iff).2 (lt_of_not_ge hδπ)]
 
-/-- **DLMF 11.4.14 with the corrected bound 11.4.15.** If `z ≠ 0`, `d > 0` and
-`d ≤ |ν + 3/2 + n|` for every `n ∈ ℕ`, then
-`𝐇_ν(z) = 2 (z/2)^{ν+1} (√π Γ(ν + 3/2))⁻¹ (1 + ϑ)` with `|ϑ| < (2/3)(exp(|z|²/(4d)) − 1)`. -/
+/-- *DLMF 11.4.14 with the corrected bound 11.4.15.* If $`z \ne 0`, $`d > 0` and
+$`d \le |\nu + 3/2 + n|` for every $`n \in \mathbb{N}`, then
+$`\mathbf{H}_{\nu}(z) = 2 (z/2)^{\nu+1} (\sqrt{\pi} \Gamma(\nu + 3/2))^{-1} (1 + \vartheta)` with
+$`|\vartheta| < (2/3)(\exp(|z|^2/(4d)) - 1)`. -/
 theorem struveH_relative_bound {ν z : ℂ} (hz : z ≠ 0) {d : ℝ} (hd : 0 < d)
     (hdν : ∀ n : ℕ, d ≤ ‖ν + 3 / 2 + n‖) :
     ∃ θ : ℂ, struveH ν z = 2 * (z / 2) ^ (ν + 1) * ((Real.sqrt π : ℂ) * Gamma (ν + 3 / 2))⁻¹ *
@@ -203,7 +218,8 @@ theorem struveH_relative_bound {ν z : ℂ} (hz : z ≠ 0) {d : ℝ} (hd : 0 < d
   field_simp
   ring
 
-/-- `(z e^{mπi}/2)^s = e^{s mπi} (z/2)^s` when the principal phase of `z e^{mπi}` is `ph z + mπ`. -/
+/-- $`(z e^{m\pi i}/2)^s = e^{s m\pi i} (z/2)^s` when the principal phase of $`z e^{m\pi i}` is
+$`\operatorname{ph} z + m\pi`. -/
 private theorem mul_exp_div_two_cpow {z : ℂ} {m : ℤ}
     (harg : arg (z * exp (m * π * I)) = arg z + m * π) (s : ℂ) :
     (z * exp (m * π * I) / 2) ^ s = exp (s * (m * π * I)) * (z / 2) ^ s := by
@@ -215,7 +231,7 @@ private theorem mul_exp_div_two_cpow {z : ℂ} {m : ℤ}
   rw [hrot, TauCeti.mul_exp_mul_I_cpow_of_arg_eq, ← he, mul_comm s]
   rw [← hrot, h2, harg, h2]
 
-/-- `(z e^{mπi}/2)² = (z/2)²` for every integer `m`. -/
+/-- $`(z e^{m\pi i}/2)^2 = (z/2)^2` for every integer {lean}`m`. -/
 private theorem mul_exp_intCast_mul_pi_mul_I_div_two_sq (z : ℂ) (m : ℤ) :
     (z * exp (m * π * I) / 2) ^ 2 = (z / 2) ^ 2 := by
   have he : exp (m * π * I) ^ 2 = 1 := by
@@ -223,16 +239,22 @@ private theorem mul_exp_intCast_mul_pi_mul_I_div_two_sq (z : ℂ) (m : ℤ) :
       exp_int_mul_two_pi_mul_I]
   rw [div_pow, mul_pow, he, mul_one, div_pow]
 
-/-- **Principal-branch form of DLMF 11.4.16:** `𝐇_ν(z e^{mπi}) = e^{(ν+1)mπi} 𝐇_ν(z)` when the
-principal phase of `z e^{mπi}` is `ph z + mπ`. This condition restricts `m` to `{−1, 0, 1}`. -/
+/-- *Principal-branch form of DLMF 11.4.16:*
+$`\mathbf{H}_{\nu}(z e^{m\pi i}) = e^{(\nu+1)m\pi i} \mathbf{H}_{\nu}(z)` when the principal phase
+of $`z e^{m\pi i}` is $`\operatorname{ph} z + m\pi`. This condition restricts {lean}`m` to
+$`\{-1, 0, 1\}`.
+-/
 theorem struveH_mul_exp_intCast_mul_pi_mul_I (ν z : ℂ) {m : ℤ}
     (harg : arg (z * exp (m * π * I)) = arg z + m * π) :
     struveH ν (z * exp (m * π * I)) = exp ((ν + 1) * (m * π * I)) * struveH ν z := by
   rw [struveH_def, struveH_def, mul_exp_intCast_mul_pi_mul_I_div_two_sq, mul_exp_div_two_cpow harg,
     mul_assoc]
 
-/-- **Principal-branch form of DLMF 11.4.17:** `𝐋_ν(z e^{mπi}) = e^{(ν+1)mπi} 𝐋_ν(z)` when the
-principal phase of `z e^{mπi}` is `ph z + mπ`. This condition restricts `m` to `{−1, 0, 1}`. -/
+/-- *Principal-branch form of DLMF 11.4.17:*
+$`\mathbf{L}_{\nu}(z e^{m\pi i}) = e^{(\nu+1)m\pi i} \mathbf{L}_{\nu}(z)` when the principal phase
+of $`z e^{m\pi i}` is $`\operatorname{ph} z + m\pi`. This condition restricts {lean}`m` to
+$`\{-1, 0, 1\}`.
+-/
 theorem struveL_mul_exp_intCast_mul_pi_mul_I (ν z : ℂ) {m : ℤ}
     (harg : arg (z * exp (m * π * I)) = arg z + m * π) :
     struveL ν (z * exp (m * π * I)) = exp ((ν + 1) * (m * π * I)) * struveL ν z := by

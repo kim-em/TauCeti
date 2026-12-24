@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing real numbers and natural numbers up to a subexponential factor
 
-If `mᴺ ≤ 2 ^ (f N) * nᴺ` for every `N`, where the exponents grow sublinearly, `f N / N → 0`,
-then `m ≤ n`: a subexponential factor cannot make up for a larger base. This is how the
-asymptotic preorder of a Strassen preorder is seen to order the natural numbers as `ℕ` does.
+If $`m^N \le 2^{f(N)} \cdot n^N` for every $`N`, where the exponents grow sublinearly,
+$`f N / N \to 0`, then $`m \le n`: a subexponential factor cannot make up for a larger base. This is
+how the asymptotic preorder of a Strassen preorder is seen to order the natural numbers as
+$`\mathbb{N}` does.
 
 ## Main results
 
-* `Real.le_of_forall_pow_le_two_pow_mul` and its natural number specialization
-  `Nat.le_of_forall_pow_le_two_pow_mul` compare the bases of the powers.
+* {forward}`Real.le_of_forall_pow_le_two_pow_mul` and its natural number specialization
+  {forward}`Nat.le_of_forall_pow_le_two_pow_mul` compare the bases of the powers.
 -/
 
 public section
 
 open Filter Topology
 
-/-- If `xᴺ ≤ 2 ^ (f N) * yᴺ` for every `N`, with `f` sublinear, then `x ≤ y`. -/
+/-- If $`x^N \le 2^{f(N)} \cdot y^N` for every $`N`, with {lean}`f` sublinear, then $`x \le y`. -/
 theorem Real.le_of_forall_pow_le_two_pow_mul {x y : ℝ} {f : ℕ → ℕ}
     (hf : Tendsto (fun n => (f n : ℝ) / n) atTop (𝓝 0)) (h : ∀ N, x ^ N ≤ 2 ^ f N * y ^ N) :
     x ≤ y := by
@@ -46,7 +50,7 @@ theorem Real.le_of_forall_pow_le_two_pow_mul {x y : ℝ} {f : ℕ → ℕ}
 
 namespace Nat
 
-/-- If `mᴺ ≤ 2 ^ (f N) * nᴺ` for every `N`, with `f` sublinear, then `m ≤ n`. -/
+/-- If $`m^N \le 2^{f(N)} \cdot n^N` for every $`N`, with {lean}`f` sublinear, then $`m \le n`. -/
 theorem le_of_forall_pow_le_two_pow_mul {m n : ℕ} {f : ℕ → ℕ}
     (hf : Tendsto (fun n => (f n : ℝ) / n) atTop (𝓝 0)) (h : ∀ N, m ^ N ≤ 2 ^ f N * n ^ N) :
     m ≤ n := by

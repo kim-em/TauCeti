@@ -9,18 +9,21 @@ public import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.SpecialFunctions.Integrals.InvLog
 
+set_option doc.verso true
+
 /-!
 # Logarithmic integral at power cutoffs
 
-Passing from a prime count to a count on an interval replaces `Li x` by an increment of `Li`.
-In the presence of an exceptional zero `β`, the corresponding increment at the power cutoffs
-has density `t^(β - 1) / log t`. This gives an upper bound on the exceptional increment; the
-resulting lower bounds on the corrected main term are in
-`TauCeti.NumberTheory.Chebyshev.ExceptionalMainTerm`. We also bound
-`Li (x^β)` and its increment from `(√x)^β` to `x^β` uniformly in `β ≥ 1/2` for large `x`.
+Passing from a prime count to a count on an interval replaces $`\operatorname{Li}(x)` by an
+increment of $`\operatorname{Li}`. In the presence of an exceptional zero $`\beta`, the
+corresponding increment at the power cutoffs has density $`t^{\beta - 1} / \log t`. This gives an
+upper bound on the exceptional increment; the resulting lower bounds on the corrected main term are
+in {module -checked}`TauCeti.NumberTheory.Chebyshev.ExceptionalMainTerm`. We also bound
+$`\operatorname{Li}(x^{\beta})` and its increment from $`(\sqrt{x})^{\beta}` to $`x^{\beta}`
+uniformly in $`\beta \ge 1/2` for large $`x`.
 
 For the exceptional main term in prime counts in progressions, see P. X. Gallagher,
-*A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970), 329–339.
+_A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970), 329–339.
 -/
 
 public section
@@ -32,7 +35,8 @@ namespace TauCeti.Real
 
 open _root_.Real
 
-/-- The density `t^(β - 1) / log t` of the power-cutoff increments is continuous on `(1, ∞)`. -/
+/-- The density $`t^{\beta - 1} / \log t` of the power-cutoff increments is continuous on
+$`(1, \infty)`. -/
 private theorem continuousOn_rpow_sub_one_div_log (β : ℝ) :
     ContinuousOn (fun t : ℝ ↦ t ^ (β - 1) / log t) (Ioi 1) := by
   simpa only [div_eq_mul_inv, id_eq] using
@@ -40,7 +44,8 @@ private theorem continuousOn_rpow_sub_one_div_log (β : ℝ) :
       ContinuousOn (fun t : ℝ ↦ t ^ (β - 1)) (Ioi 1)).fun_mul
       differentiableOn_inv_log.continuousOn
 
-/-- An increment of `Li` at power cutoffs is the integral of `t^(β - 1) / log t`. -/
+/-- An increment of $`\operatorname{Li}` at power cutoffs is the integral of
+$`t^{\beta - 1} / \log t`. -/
 theorem logIntegral_rpow_sub_logIntegral_rpow_eq_integral {a b β : ℝ}
     (ha : 1 < a) (hb : 1 < b) (hβ : 0 < β) :
     logIntegral (b ^ β) - logIntegral (a ^ β) = ∫ t in a..b, t ^ (β - 1) / log t := by
@@ -59,8 +64,8 @@ theorem logIntegral_rpow_sub_logIntegral_rpow_eq_integral {a b β : ℝ}
     field_simp [(log_pos ht₁).ne', hβ.ne']
   simpa only [Function.comp_def, he] using h
 
-/-- When `0 ≤ β ≤ 1`, the exceptional increment is at most the ordinary increment multiplied
-by `a^(β - 1)`, the largest density ratio on the interval for `β > 0`. -/
+/-- When $`0 \le \beta \le 1`, the exceptional increment is at most the ordinary increment
+multiplied by $`a^{\beta - 1}`, the largest density ratio on the interval for $`\beta > 0`. -/
 theorem logIntegral_rpow_sub_logIntegral_rpow_le {a b β : ℝ} (ha : 1 < a) (hab : a ≤ b)
     (hβ₀ : 0 ≤ β) (hβ₁ : β ≤ 1) :
     logIntegral (b ^ β) - logIntegral (a ^ β) ≤
@@ -83,8 +88,9 @@ theorem logIntegral_rpow_sub_logIntegral_rpow_le {a b β : ℝ} (ha : 1 < a) (ha
       (rpow_le_rpow_of_nonpos (zero_lt_one.trans ha) ht.1 (sub_nonpos.mpr hβ₁))
       (log_nonneg (ha.le.trans ht.1))
 
-/-- Uniformly for `β ≥ 1/2` and all sufficiently large `x`, `Li (x^β)` is bounded above by
-`3 x^(β - 1) Li x`. In particular the cutoff does not depend on the exceptional zero. -/
+/-- Uniformly for $`\beta \ge 1/2` and all sufficiently large $`x`, $`\operatorname{Li}(x^{\beta})`
+is bounded above by $`3 x^{\beta - 1} \operatorname{Li}(x)`. In particular the cutoff does not
+depend on the exceptional zero. -/
 theorem eventually_logIntegral_rpow_le_three_mul :
     ∀ᶠ x : ℝ in atTop, ∀ β : ℝ, 1 / 2 ≤ β →
       logIntegral (x ^ β) ≤ 3 * x ^ (β - 1) * logIntegral x := by
@@ -122,8 +128,10 @@ theorem eventually_logIntegral_rpow_le_three_mul :
       have h := mul_le_mul_of_nonneg_left h₃.le (rpow_nonneg hx₀.le (β - 1))
       nlinarith only [h, hr, rpow_nonneg hx₀.le β]
 
-/-- Uniformly for `β ≥ 1/2` and all sufficiently large `U`, the increment of `Li` between the
-power cutoffs `(√U)^β` and `U^β` is at most `6 U^(β - 1) U / log U`. -/
+/-- Uniformly for $`\beta \ge 1/2` and all sufficiently large $`U`, the increment of
+$`\operatorname{Li}` between the power cutoffs $`(\sqrt{U})^{\beta}` and $`U^{\beta}` is at most
+$`6 U^{\beta - 1} U / \log U`.
+-/
 theorem eventually_abs_logIntegral_rpow_sub_logIntegral_sqrt_rpow_le :
     ∀ᶠ U : ℝ in atTop, ∀ β ≥ (1 / 2 : ℝ),
       |logIntegral (U ^ β) - logIntegral ((√U) ^ β)| ≤ 6 * U ^ (β - 1) * (U / log U) := by

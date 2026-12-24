@@ -13,34 +13,40 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Roots
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Probability.Moments.WeakConvergence
 import TauCeti.RingTheory.Polynomial.Chebyshev.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zeros of the Chebyshev polynomials and the arcsine law
 
-The arcsine law on `[-1, 1]` is `π⁻¹ • Polynomial.Chebyshev.measureT`, the normalized Chebyshev
-weight `dx / (π √(1 - x²))`. This file relates it to the root-counting measures
-`Polynomial.rootMeasure` and proves that the zeros of `T ℝ n` are distributed by it in the limit.
+The arcsine law on $`[-1, 1]` is $`\pi^{-1} \cdot \operatorname{measureT}`, the normalized Chebyshev
+weight $`dx / (\pi \sqrt{1 - x^2})`. This file relates it to the root-counting measures
+{name}`Polynomial.rootMeasure` and proves that the zeros of $`T \mathbb{R} n` are distributed by it
+in the limit.
 
-* `Polynomial.Chebyshev.integral_eval_rootMeasure_T`: Chebyshev–Gauss quadrature, the content of
-  Mathlib's `Polynomial.Chebyshev.integral_eq_sumZeroes`, stated for the root-counting measure.
-  For `n ≠ 0` the average of a polynomial of degree `< 2 n` over the zeros of `T ℝ n` is its
-  integral against the arcsine law.
-* `Polynomial.Chebyshev.tendsto_integral_measureT_iff`: Weyl's criterion in Chebyshev form.
-  Probability measures carried by `[-1, 1]` converge to the arcsine law, tested against functions
-  continuous on `[-1, 1]`, exactly when their integrals of `T ℝ k` tend to zero for every `k ≠ 0`.
-  Under `x = cos θ` the functions `T ℝ k` become the characters `cos (k θ)`.
-* `Polynomial.Chebyshev.tendsto_integral_rootMeasure_T`: the root-counting measures of `T ℝ n`
-  converge to the arcsine law.
+* {forward}`Polynomial.Chebyshev.integral_eval_rootMeasure_T`: Chebyshev–Gauss quadrature, the
+  content of Mathlib's
+  {name (scope := "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss")}`Polynomial.Chebyshev.integral_eq_sumZeroes`,
+  stated for the root-counting measure. For $`n \ne 0` the average of a polynomial of degree
+  $`< 2 n` over the zeros of $`T \mathbb{R} n` is its integral against the arcsine law.
+* {forward}`Polynomial.Chebyshev.tendsto_integral_measureT_iff`: Weyl's criterion in Chebyshev form.
+  Probability measures carried by $`[-1, 1]` converge to the arcsine law, tested against functions
+  continuous on $`[-1, 1]`, exactly when their integrals of $`T \mathbb{R} k` tend to zero for every
+  $`k \ne 0`. Under $`x = \cos \theta` the functions $`T \mathbb{R} k` become the characters
+  $`\cos(k(\theta))`.
+* {forward}`Polynomial.Chebyshev.tendsto_integral_rootMeasure_T`: the root-counting measures of
+  $`T \mathbb{R} n` converge to the arcsine law.
 
-Since every measure involved is carried by `[-1, 1]`, convergence is stated on test functions
-continuous on `[-1, 1]`. The passage from polynomial test functions to continuous ones is the
+Since every measure involved is carried by $`[-1, 1]`, convergence is stated on test functions
+continuous on $`[-1, 1]`. The passage from polynomial test functions to continuous ones is the
 compactly supported method of moments,
-`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow`.
+{name}`MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow`.
 
 ## References
 
-* G. Szegő, *Orthogonal Polynomials*, Theorem 12.7.2, the case `α = β = -1/2`.
-* L. Kuipers and H. Niederreiter, *Uniform Distribution of Sequences*, Chapter 1, Theorem 2.1.
+* G. Szegő, _Orthogonal Polynomials_, Theorem 12.7.2, the case $`\alpha = \beta = -1/2`.
+* L. Kuipers and H. Niederreiter, _Uniform Distribution of Sequences_, Chapter 1, Theorem 2.1.
 -/
 
 public section
@@ -54,7 +60,7 @@ open TauCeti (chebyshevRoot chebyshevRoot_mem_Icc roots_T_real_eq_map_chebyshevR
   sum_range_eval_T_real_chebyshevRoot integrable_eval_measureT
   integrable_of_continuousOn_of_measure_compl_eq_zero)
 
-/-- The root-counting measure of `T ℝ n` is carried by `[-1, 1]`. -/
+/-- The root-counting measure of {lean}`T ℝ n` is carried by $`[-1, 1]`. -/
 theorem rootMeasure_T_compl_Icc_eq_zero (n : ℕ) :
     (T ℝ n).rootMeasure (Set.Icc (-1 : ℝ) 1)ᶜ = 0 := by
   simp only [rootMeasure_apply, ENNReal.div_eq_zero_iff, Nat.cast_eq_zero, Multiset.card_eq_zero,
@@ -64,9 +70,9 @@ theorem rootMeasure_T_compl_Icc_eq_zero (n : ℕ) :
   obtain ⟨i, -, rfl⟩ := hx
   exact fun h ↦ h (chebyshevRoot_mem_Icc n i)
 
-/-- Chebyshev–Gauss quadrature as a statement about the root-counting measure: for `n ≠ 0`, the
-average of a polynomial of degree `< 2 n` over the zeros of `T ℝ n` equals its integral against
-the arcsine law `π⁻¹ • measureT`. -/
+/-- Chebyshev–Gauss quadrature as a statement about the root-counting measure: for $`n \ne 0`, the
+average of a polynomial of degree $`< 2 n` over the zeros of {lean}`T ℝ n` equals its integral
+against the arcsine law $`\pi^{-1} \cdot \operatorname{measureT}`. -/
 theorem integral_eval_rootMeasure_T {n : ℕ} (hn : n ≠ 0) {P : ℝ[X]} (hP : P.degree < 2 * n) :
     ∫ x, P.eval x ∂(T ℝ n).rootMeasure = π⁻¹ * ∫ x, P.eval x ∂measureT := by
   have hmem : P ∈ degreeLT ℝ (2 * n) := mem_degreeLT.mpr hP
@@ -95,8 +101,9 @@ theorem integral_eval_rootMeasure_T {n : ℕ} (hn : n ≠ 0) {P : ℝ[X]} (hP : 
       integral_const_mul, hP]
     ring
 
-/-- If the integrals of `T ℝ k`, `k ≠ 0`, against probability measures carried by `[-1, 1]` tend
-to zero, then the integral of every polynomial tends to its integral against the arcsine law. -/
+/-- If the integrals of $`T \mathbb{R} k`, $`k \ne 0`, against probability measures carried by
+$`[-1, 1]` tend to zero, then the integral of every polynomial tends to its integral against the
+arcsine law. -/
 private lemma tendsto_integral_eval_of_tendsto_integral_eval_T {ι : Type*} {l : Filter ι}
     {μ : ι → Measure ℝ} [∀ i, IsProbabilityMeasure (μ i)]
     (hμ : ∀ i, μ i (Set.Icc (-1 : ℝ) 1)ᶜ = 0)
@@ -126,9 +133,10 @@ private lemma tendsto_integral_eval_of_tendsto_integral_eval_T {ι : Type*} {l :
     simp only [eval_smul, smul_eq_mul, integral_const_mul, mul_left_comm π⁻¹ c]
     exact hP.const_mul c
 
-/-- **Weyl's criterion in Chebyshev form.** Probability measures `μ i` carried by `[-1, 1]`
-converge to the arcsine law `π⁻¹ • measureT`, tested against every function continuous on
-`[-1, 1]`, if and only if `∫ T ℝ k ∂μ i → 0` for every `k ≠ 0`. -/
+/-- *Weyl's criterion in Chebyshev form.* Probability measures $`\mu i` carried by $`[-1, 1]`
+converge to the arcsine law $`\pi^{-1} \cdot \operatorname{measureT}`, tested against every function
+continuous on $`[-1, 1]`, if and only if $`\int T \mathbb{R} k \, d(\mu i) \to 0` for every
+$`k \ne 0`. -/
 theorem tendsto_integral_measureT_iff {ι : Type*} {l : Filter ι} {μ : ι → Measure ℝ}
     [∀ i, IsProbabilityMeasure (μ i)] (hμ : ∀ i, μ i (Set.Icc (-1 : ℝ) 1)ᶜ = 0) :
     (∀ f : ℝ → ℝ, ContinuousOn f (Set.Icc (-1) 1) →
@@ -165,9 +173,10 @@ theorem tendsto_integral_measureT_iff {ι : Type*} {l : Filter ι} {μ : ι → 
     hg TauCeti.ae_mem_Icc_measureT, hg (ae_iff.mpr (hμ _))] at this
   exact this
 
-/-- **The zeros of the Chebyshev polynomials are distributed by the arcsine law.** For every
-function `f` continuous on `[-1, 1]`, the average of `f` over the zeros of `T ℝ n` tends to the
-integral of `f` against the arcsine law `π⁻¹ • measureT`. -/
+/-- *The zeros of the Chebyshev polynomials are distributed by the arcsine law.* For every function
+{lean}`f` continuous on $`[-1, 1]`, the average of {lean}`f` over the zeros of $`T \mathbb{R} n`
+tends to the integral of {lean}`f` against the arcsine law
+$`\pi^{-1} \cdot \operatorname{measureT}`. -/
 theorem tendsto_integral_rootMeasure_T {f : ℝ → ℝ} (hf : ContinuousOn f (Set.Icc (-1) 1)) :
     Tendsto (fun n : ℕ ↦ ∫ x, f x ∂(T ℝ n).rootMeasure) atTop
       (𝓝 (π⁻¹ * ∫ x, f x ∂measureT)) := by

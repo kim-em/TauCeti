@@ -12,47 +12,51 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Convex.Piecewise
 import TauCeti.Analysis.Convex.Reciprocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Burkholder's function and the scalar Bellman estimates
 
-For a real exponent `p`, Burkholder's function is
-`Φ_p(x, y) = (x + y) ^ (p - 1) * ((p - 1) * x - y)`, evaluated at nonnegative arguments.
-For `2 ≤ p` it satisfies the two scalar Bellman estimates behind Burkholder's proof that martingale
-difference sequences, and in particular the Haar system, are unconditional in `Lᵖ`:
+For a real exponent $`p`, Burkholder's function is
+$`\Phi_p(x, y) = (x + y)^{p - 1} \cdot ((p - 1) \cdot x - y)`, evaluated at nonnegative arguments.
+For $`2 \le p` it satisfies the two scalar Bellman estimates behind Burkholder's proof that
+martingale difference sequences, and in particular the Haar system, are unconditional in $`L^p`:
 
-* a majorization: `((p - 1) ^ (p - 1) / p ^ (p - 2)) * Φ_p(x, y) ≤ (p - 1) ^ p * x ^ p - y ^ p`
-  for `x, y ≥ 0`;
-* a zigzag convexity: for real `x`, `y` and `ε = ±1`, the function
-  `t ↦ Φ_p(|x + t|, |y + ε t|)` is convex, so that
-  `Φ_p(|x + a|, |y + ε a|) + Φ_p(|x - a|, |y - ε a|) ≥ 2 Φ_p(|x|, |y|)`.
+* a majorization: $`((p - 1)^{p - 1} / p^{p - 2}) \cdot \Phi_p(x, y) \le (p - 1)^p \cdot x^p - y^p`
+  for $`x, y \ge 0`;
+* a zigzag convexity: for real $`x`, $`y` and $`\varepsilon = \pm1`, the function
+  $`t \mapsto \Phi_p(|x + t|, |y + \varepsilon t|)` is convex, so that
+  $`\Phi_p(|x + a|, |y + \varepsilon a|) + \Phi_p(|x - a|, |y - \varepsilon a|) \ge 2 \Phi_p(|x|, |y|)`.
 
-Up to the factor `-(p - 1) ^ (p - 1) / p ^ (p - 2)`, `Φ_p(|x|, |y|)` is the function `U` of
-Burkholder for the exponent `p ≥ 2`, and the two estimates are `V ≤ U` and the concavity of `U`
-along lines of slope `±1`, where `V(x, y) = |y| ^ p - (p - 1) ^ p |x| ^ p`. Integrated over
-dyadic intervals, the midpoint inequality is the scalar input to the bound `p - 1` for Haar sign
-transforms on `Lᵖ([0, 1])`.
+Up to the factor $`-(p - 1)^{p - 1} / p^{p - 2}`, $`\Phi_p(|x|, |y|)` is the function $`U` of
+Burkholder for the exponent $`p \ge 2`, and the two estimates are $`V \le U` and the concavity of
+$`U` along lines of slope $`\pm1`, where $`V(x, y) = |y|^p - (p - 1)^p |x|^p`. Integrated over
+dyadic intervals, the midpoint inequality is the scalar input to the bound $`p - 1` for Haar sign
+transforms on $`L^p([0, 1])`.
 
 ## Main definitions and statements
 
-* `TauCeti.burkholderPhi p x y`: the function `Φ_p(x, y)`.
-* `TauCeti.burkholderPhi_mul_mul`: positive homogeneity of degree `p`.
-* `TauCeti.mul_burkholderPhi_le`: the majorization estimate.
-* `TauCeti.convexOn_burkholderPhi_abs_add`: convexity of `t ↦ Φ_p(|x + t|, |y + ε t|)`.
-* `TauCeti.two_mul_burkholderPhi_abs_le`: the midpoint inequality.
-* `TauCeti.sub_one_le_of_concaveOn_reciprocal_majorant`: for `1 < p` and `0 ≤ b`,
-  a concave reciprocal majorant of `|(1 + t) / 2| ^ p - b ^ p * |(1 - t) / 2| ^ p`
-  forces `p - 1 ≤ b`. Domination is needed on `Icc (-1) 1`, and reciprocity only near
-  `1` from the left.
+* {forward_lean}`TauCeti.burkholderPhi p x y`: the function $`\Phi_p(x, y)`.
+* {forward}`TauCeti.burkholderPhi_mul_mul`: positive homogeneity of degree $`p`.
+* {forward}`TauCeti.mul_burkholderPhi_le`: the majorization estimate.
+* {forward}`TauCeti.convexOn_burkholderPhi_abs_add`: convexity of
+  $`t \mapsto \Phi_p(|x + t|, |y + \varepsilon t|)`.
+* {forward}`TauCeti.two_mul_burkholderPhi_abs_le`: the midpoint inequality.
+* {forward}`TauCeti.sub_one_le_of_concaveOn_reciprocal_majorant`: for $`1 < p` and $`0 \le b`, a
+  concave reciprocal majorant of $`|(1 + t) / 2|^p - b^p \cdot |(1 - t) / 2|^p` forces
+  $`p - 1 \le b`. Domination is needed on {lean}`Set.Icc (-1 : ℝ) 1`, and reciprocity only near $`1`
+  from the left.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 337–343.
 
-* D. L. Burkholder, *Boundary value problems and sharp inequalities for martingale transforms*,
-  Ann. Probab. **12** (1984), 647–702.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, 2nd ed., Graduate Texts in
+* D. L. Burkholder, _Boundary value problems and sharp inequalities for martingale transforms_,
+  Ann. Probab. *12* (1984), 647–702.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, 2nd ed., Graduate Texts in
   Mathematics 233, Springer, 2016, §6.1 (Lemmas 6.1.5 and 6.1.6).
 -/
 
@@ -63,24 +67,24 @@ namespace TauCeti
 open Set
 open scoped Topology
 
-/-- Burkholder's function `Φ_p(x, y) = (x + y) ^ (p - 1) * ((p - 1) * x - y)`. It is intended for
-nonnegative arguments, typically `x = |f|` and `y = |g|` for a function `f` and a transform `g`
-of it. -/
+/-- Burkholder's function $`\Phi_p(x, y) = (x + y)^{p - 1} \cdot ((p - 1) \cdot x - y)`. It is
+intended for nonnegative arguments, typically $`x = |f|` and $`y = |g|` for a function $`f` and a
+transform $`g` of it. -/
 noncomputable def burkholderPhi (p x y : ℝ) : ℝ := (x + y) ^ (p - 1) * ((p - 1) * x - y)
 
 /-- The defining formula for Burkholder's function. -/
 theorem burkholderPhi_def (p x y : ℝ) :
     burkholderPhi p x y = (x + y) ^ (p - 1) * ((p - 1) * x - y) := (rfl)
 
-/-- Burkholder's function vanishes at the origin, for every exponent `p`. -/
+/-- Burkholder's function vanishes at the origin, for every exponent {lean}`p`. -/
 @[simp]
 theorem burkholderPhi_zero_zero (p : ℝ) : burkholderPhi p 0 0 = 0 := by
   simp [burkholderPhi_def]
 
 variable {p : ℝ}
 
-/-- Burkholder's function is positively homogeneous of degree `p`:
-`Φ_p(c x, c y) = c ^ p Φ_p(x, y)` for `c ≥ 0` and `x + y ≥ 0`. -/
+/-- Burkholder's function is positively homogeneous of degree {lean}`p`:
+$`\Phi_p(c x, c y) = c^p \Phi_p(x, y)` for $`c \ge 0` and $`x + y \ge 0`. -/
 theorem burkholderPhi_mul_mul (hp : p ≠ 0) {c x y : ℝ} (hc : 0 ≤ c) (hxy : 0 ≤ x + y) :
     burkholderPhi p (c * x) (c * y) = c ^ p * burkholderPhi p x y := by
   have he : p - 1 + 1 = p := sub_add_cancel p 1
@@ -90,7 +94,7 @@ theorem burkholderPhi_mul_mul (hp : p ≠ 0) {c x y : ℝ} (hc : 0 ≤ c) (hxy :
 
 /-! ### The majorization estimate -/
 
-/-- For `2 ≤ p`, the constant `(p - 1) ^ (p - 1) / p ^ (p - 2)` is at least `1`. -/
+/-- For $`2 \le p`, the constant $`(p - 1)^{p - 1} / p^{p - 2}` is at least $`1`. -/
 private theorem one_le_burkholderConst (hp : 2 ≤ p) : 1 ≤ (p - 1) ^ (p - 1) / p ^ (p - 2) := by
   have hp₀ : 0 < p := by linarith
   have hp₁ : 0 < p - 1 := by linarith
@@ -107,9 +111,9 @@ private theorem one_le_burkholderConst (hp : 2 ≤ p) : 1 ≤ (p - 1) ^ (p - 1) 
   have h₄ : (p - 2) * (p - 1)⁻¹ = 1 - (p - 1)⁻¹ := by field_simp; ring
   linarith
 
-/-- The function `k(s) = (p - 1) ^ p s ^ (p - 1) + (1 - s) ^ (p - 1)` crosses the constant
-`c = (p - 1) ^ (p - 1) / p ^ (p - 2)` at `s = 1 / p`: on `[0, 1]` it is at most `c` before `1 / p`
-and at least `c` after, because it is convex with `k(0) = 1 ≤ c = k(1 / p)`. -/
+/-- The function $`k(s) = (p - 1)^p s^{p - 1} + (1 - s)^{p - 1}` crosses the constant
+$`c = (p - 1)^{p - 1} / p^{p - 2}` at $`s = 1 / p`: on $`[0, 1]` it is at most $`c` before $`1 / p`
+and at least $`c` after, because it is convex with $`k(0) = 1 \le c = k(1 / p)`. -/
 private theorem burkholderConst_sign (hp : 2 ≤ p) {s : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) :
     (s ≤ 1 / p →
       (p - 1) ^ p * s ^ (p - 1) + (1 - s) ^ (p - 1) ≤ (p - 1) ^ (p - 1) / p ^ (p - 2)) ∧
@@ -162,8 +166,8 @@ private theorem burkholderConst_sign (hp : 2 ≤ p) {s : ℝ} (hs₀ : 0 ≤ s) 
     rw [le_div_iff₀ (sub_pos.2 hsp), zero_mul, sub_nonneg] at this
     exact this
 
-/-- The majorization estimate on the segment `x + y = 1`, `x = s`: for `0 ≤ s ≤ 1`,
-`((p - 1) ^ (p - 1) / p ^ (p - 2)) (p s - 1) ≤ (p - 1) ^ p s ^ p - (1 - s) ^ p`. -/
+/-- The majorization estimate on the segment $`x + y = 1`, $`x = s`: for $`0 \le s \le 1`,
+$`((p - 1)^{p - 1} / p^{p - 2}) (p s - 1) \le (p - 1)^p s^p - (1 - s)^p`. -/
 private theorem burkholderConst_mul_le (hp : 2 ≤ p) {s : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) :
     (p - 1) ^ (p - 1) / p ^ (p - 2) * (p * s - 1) ≤ (p - 1) ^ p * s ^ p - (1 - s) ^ p := by
   set c := (p - 1) ^ (p - 1) / p ^ (p - 2)
@@ -207,8 +211,8 @@ private theorem burkholderConst_mul_le (hp : 2 ≤ p) {s : ℝ} (hs₀ : 0 ≤ s
     have := (burkholderConst_sign hp (ha₀.trans hx.1.le) hx.2.le).2 hx.1.le
     exact mul_nonneg hp₀.le (by linarith)
 
-/-- **The scalar Bellman majorization estimate.** For `2 ≤ p` and `x, y ≥ 0`,
-`((p - 1) ^ (p - 1) / p ^ (p - 2)) Φ_p(x, y) ≤ (p - 1) ^ p x ^ p - y ^ p`. -/
+/-- *The scalar Bellman majorization estimate.* For $`2 \le p` and $`x, y \ge 0`,
+$`((p - 1)^{p - 1} / p^{p - 2}) \Phi_p(x, y) \le (p - 1)^p x^p - y^p`. -/
 theorem mul_burkholderPhi_le (hp : 2 ≤ p) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     (p - 1) ^ (p - 1) / p ^ (p - 2) * burkholderPhi p x y ≤ (p - 1) ^ p * x ^ p - y ^ p := by
   have hp₀ : 0 < p := by linarith
@@ -235,7 +239,7 @@ theorem mul_burkholderPhi_le (hp : 2 ≤ p) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 �
 
 /-! ### Convexity along the diagonal -/
 
-/-- The derivative of `u ↦ Φ_p(u, u + e)` where the base `2u + e` is nonnegative. -/
+/-- The derivative of $`u \mapsto \Phi_p(u, u + e)` where the base $`2u + e` is nonnegative. -/
 private theorem hasDerivAt_burkholderPhi_self_add (hp : 2 ≤ p) {e u : ℝ} (hu : 0 ≤ 2 * u + e) :
     HasDerivAt (fun v => burkholderPhi p v (v + e))
       (p * (2 * u + e) ^ (p - 2) * (2 * (p - 2) * u - e)) u := by
@@ -255,8 +259,8 @@ private theorem hasDerivAt_burkholderPhi_self_add (hp : 2 ≤ p) {e u : ℝ} (hu
   · rw [show p - 1 - 1 = p - 2 by ring, hpow]
     ring
 
-/-- `u ↦ Φ_p(u, u + e)` is convex on `[a, ∞)` when `a ≥ 0` and `2a + e ≥ 0`: its second derivative
-is `4p(p - 1)(p - 2) u (2u + e) ^ (p - 3)`. -/
+/-- $`u \mapsto \Phi_p(u, u + e)` is convex on $`[a, \infty)` when $`a \ge 0` and $`2a + e \ge 0`:
+its second derivative is $`4p(p - 1)(p - 2) u (2u + e)^{p - 3}`. -/
 private theorem convexOn_burkholderPhi_self_add (hp : 2 ≤ p) {e a : ℝ} (ha : 0 ≤ a)
     (hae : 0 ≤ 2 * a + e) : ConvexOn ℝ (Ici a) (fun v => burkholderPhi p v (v + e)) := by
   have hpos : ∀ u ∈ Ioi a, 0 < 2 * u + e := fun u hu => by linarith [mem_Ioi.1 hu]
@@ -287,9 +291,10 @@ private theorem convexOn_burkholderPhi_self_add (hp : 2 ≤ p) {e a : ℝ} (ha :
     exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by linarith) (by linarith))
       (by linarith)) hu₀) (Real.rpow_nonneg (hpos u hu).le _)
 
-/-- For `d ≥ 0`, the function `u ↦ Φ_p(|u|, |u + d|)` is convex on `ℝ`. It is given by
-`u ↦ Φ_p(-u, -u - d)` on `(-∞, -d]`, is affine on `[-d, 0]` and is `u ↦ Φ_p(u, u + d)` on
-`[0, ∞)`; the derivative is continuous at `0` and jumps up at `-d`. -/
+/-- For $`d \ge 0`, the function $`u \mapsto \Phi_p(|u|, |u + d|)` is convex on $`\mathbb{R}`. It is
+given by $`u \mapsto \Phi_p(-u, -u - d)` on $`(-\infty, -d]`, is affine on $`[-d, 0]` and is
+$`u \mapsto \Phi_p(u, u + d)` on $`[0, \infty)`; the derivative is continuous at $`0` and jumps up
+at $`-d`. -/
 private theorem convexOn_burkholderPhi_abs_abs_add_of_nonneg (hp : 2 ≤ p) {d : ℝ} (hd : 0 ≤ d) :
     ConvexOn ℝ univ (fun u => burkholderPhi p |u| |u + d|) := by
   -- The piece on `(-∞, -d]` is the reflection of `v ↦ Φ_p(v, v - d)` on `[d, ∞)`.
@@ -360,8 +365,9 @@ private theorem convexOn_burkholderPhi_abs_abs_add_of_nonneg (hp : 2 ≤ p) {d :
   rw [hpow, show 2 * d + -d = d by ring]
   nlinarith [mul_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ p) hX) (by linarith : (0 : ℝ) ≤ p - 2)]
 
-/-- **Zigzag convexity of Burkholder's function.** For `2 ≤ p`, real `x`, `y` and `ε` with
-`|ε| = 1`, the function `t ↦ Φ_p(|x + t|, |y + ε t|)` is convex on `ℝ`. -/
+/-- *Zigzag convexity of Burkholder's function.* For $`2 \le p`, real {lean}`x`, {lean}`y` and
+{lean}`ε` with $`|\varepsilon| = 1`, the function $`t \mapsto \Phi_p(|x + t|, |y + \varepsilon t|)`
+is convex on $`\mathbb{R}`. -/
 theorem convexOn_burkholderPhi_abs_add (hp : 2 ≤ p) (x y : ℝ) {ε : ℝ} (hε : |ε| = 1) :
     ConvexOn ℝ univ fun t => burkholderPhi p |x + t| |y + ε * t| := by
   -- Reduce to `u ↦ Φ_p(|u|, |u + d|)` for real `d`, and then to `d ≥ 0` by the reflection `u ↦ -u`.
@@ -387,8 +393,10 @@ theorem convexOn_burkholderPhi_abs_add (hp : 2 ≤ p) (x y : ℝ) {ε : ℝ} (h�
       simp only [Function.comp_apply]
       rw [show x + t + (-y - x) = -(y + -1 * t) by ring, abs_neg]
 
-/-- **The scalar Bellman midpoint estimate.** For `2 ≤ p`, real `x`, `y`, `a` and `ε` with
-`|ε| = 1`, `2 Φ_p(|x|, |y|) ≤ Φ_p(|x + a|, |y + ε a|) + Φ_p(|x - a|, |y - ε a|)`. -/
+/-- *The scalar Bellman midpoint estimate.* For $`2 \le p`, real {lean}`x`, {lean}`y`, {lean}`a` and
+{lean}`ε` with $`|\varepsilon| = 1`,
+$`2 \Phi_p(|x|, |y|) \le \Phi_p(|x + a|, |y + \varepsilon a|) + \Phi_p(|x - a|, |y - \varepsilon a|)`.
+-/
 theorem two_mul_burkholderPhi_abs_le (hp : 2 ≤ p) (x y a : ℝ) {ε : ℝ} (hε : |ε| = 1) :
     2 * burkholderPhi p |x| |y| ≤
       burkholderPhi p |x + a| |y + ε * a| + burkholderPhi p |x - a| |y - ε * a| := by
@@ -397,10 +405,10 @@ theorem two_mul_burkholderPhi_abs_le (hp : 2 ≤ p) (x y a : ℝ) {ε : ℝ} (h�
   simp only [smul_eq_mul, mul_neg, ← sub_eq_add_neg, sub_self, mul_zero, add_zero] at h
   linarith
 
-/-- For `1 < p` and `0 ≤ b`, a concave reciprocal majorant of the scalar power difference
-forces the lower bound `p - 1 ≤ b`. Concavity is needed on a set containing `Icc (-1) 1`
-and a neighborhood of `1`, domination only on `Icc (-1) 1`, and reciprocity only eventually
-to the left of `1`. Differentiability and contact with the obstacle are not assumed. -/
+/-- For $`1 < p` and $`0 \le b`, a concave reciprocal majorant of the scalar power difference
+forces the lower bound $`p - 1 \le b`. Concavity is needed on a set containing {lean}`Icc (-1) 1`
+and a neighborhood of $`1`, domination only on {lean}`Icc (-1) 1`, and reciprocity only eventually
+to the left of $`1`. Differentiability and contact with the obstacle are not assumed. -/
 theorem sub_one_le_of_concaveOn_reciprocal_majorant {p b : ℝ} (hp : 1 < p) (hb : 0 ≤ b)
     {w : ℝ → ℝ} {s : Set ℝ} (hw : ConcaveOn ℝ s w)
     (hI : Icc (-1) 1 ⊆ s) (h1 : 1 ∈ interior s)

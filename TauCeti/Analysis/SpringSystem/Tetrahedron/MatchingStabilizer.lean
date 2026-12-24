@@ -7,68 +7,77 @@ module
 
 public import TauCeti.Analysis.SpringSystem.Tetrahedron.Restriction
 public import TauCeti.GroupTheory.Perm.FinFour.Matching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spring tetrahedron restricted to the stabilizer of a perfect matching
 
-The symmetric group `S₄` acts on the displacements `u ∈ ℝ¹²` of the spring tetrahedron, and its
-force matrix `H` has the eigenvalues `0`, `-2`, `-4` and `-8`
-(`TauCeti.Analysis.SpringSystem.Tetrahedron.Basic`). This file restricts the action to the
-stabilizer `D₄` of a perfect matching `m` of the four vertices, the centralizer of the double
-transposition `symmetricGroupFourMatching m`; for `M₂ = 02|13` it is the square subgroup
-`⟨(0123), (02)⟩` (`TauCeti.centralizer_symmetricGroupFourMatching_two_eq_closure`).
+The symmetric group $`S_4` acts on the displacements $`u \in \mathbb{R}^{12}` of the spring
+tetrahedron, and its force matrix $`H` has the eigenvalues $`0`, $`-2`, $`-4` and $`-8`
+({module}`TauCeti.Analysis.SpringSystem.Tetrahedron.Basic`). This file restricts the action to the
+stabilizer $`D_4` of a perfect matching $`m` of the four vertices, the centralizer of the double
+transposition {forward_lean (ns := TauCeti)}`symmetricGroupFourMatching m`; for $`M_2 = 02|13` it is
+the square subgroup $`\langle(0123), (02)\rangle`
+({name}`TauCeti.centralizer_symmetricGroupFourMatching_two_eq_closure`).
 
-The two opposite edges of `m` have a common perpendicular, a coordinate axis, spanned by the unit
-vector `wₘ = q₀ + q_{M(0)}`. The seed of `m` is the displacement `uⱼ = Aₘ qⱼ` with
-`Aₘ = 3 wₘ wₘᵀ - 1`, the diagonal matrix with entry `2` on the axis of `m` and `-1` on the other
-two; for `M₂` it is `diag(-1, 2, -1)`. A symmetry `σ` moves the seed of `m` to the seed of
-`q σ m`, where `q : S₄ →* S₃` is the action on matchings, so:
+The two opposite edges of $`m` have a common perpendicular, a coordinate axis, spanned by the unit
+vector $`w_m = q_0 + q_{M(0)}`. The seed of $`m` is the displacement $`u_j = A_m q_j` with
+$`A_m = 3 w_m w_m^T - 1`, the diagonal matrix with entry $`2` on the axis of $`m` and $`-1` on the
+other two; for $`M_2` it is $`\operatorname{diag}(-1, 2, -1)`. A symmetry $`\sigma` moves the seed
+of $`m` to the seed of $`q \sigma m`, where $`q`, a group homomorphism from $`S_4` to $`S_3`, is the
+action on matchings, so:
 
-* the `S₄`-orbit of a seed consists of the three matching seeds; they sum to zero, which is their
-  only linear relation, and they span the eigenspace of `H` for `-2`, the two-dimensional
-  irreducible summand `E`;
-* the stabilizer of the seed of `m` is the stabilizer `D₄` of `m`, so its `D₄`-orbit is a
+* the $`S_4`-orbit of a seed consists of the three matching seeds; they sum to zero, which is their
+  only linear relation, and they span the eigenspace of $`H` for $`-2`, the two-dimensional
+  irreducible summand $`E`;
+* the stabilizer of the seed of $`m` is the stabilizer $`D_4` of $`m`, so its $`D_4`-orbit is a
   singleton.
 
-The `D₄`-fixed displacements are spanned by the breathing mode and the seed of `m`, so they form a
-two-dimensional space. Its intersection with `E` is the line of the seed, which is orthogonal to the
-breathing mode: projecting a fixed displacement orthogonally away from the breathing mode lands on
-that line. As for the vertex stabilizer (`TauCeti.Analysis.SpringSystem.Tetrahedron.Restriction`),
-the seeds form a symmetric spanning set of `E`, not a basis.
+The $`D_4`-fixed displacements are spanned by the breathing mode and the seed of $`m`, so they form
+a two-dimensional space. Its intersection with $`E` is the line of the seed, which is orthogonal to
+the breathing mode: projecting a fixed displacement orthogonally away from the breathing mode lands
+on that line. As for the vertex stabilizer
+({module}`TauCeti.Analysis.SpringSystem.Tetrahedron.Restriction`), the seeds form a symmetric
+spanning set of $`E`, not a basis.
 
 ## Main definitions
 
-* `TauCeti.tetrahedronMatchingAxis`: the unit vector `wₘ = q₀ + q_{M(0)}` along the axis of `m`.
-* `TauCeti.tetrahedronMatchingSeedMatrix`: the matrix `Aₘ = 3 wₘ wₘᵀ - 1`.
-* `TauCeti.tetrahedronMatchingSeed`: the displacement `uⱼ = Aₘ qⱼ`.
+* {forward}`TauCeti.tetrahedronMatchingAxis`: the unit vector $`w_m = q_0 + q_{M(0)}` along the axis
+  of $`m`.
+* {forward}`TauCeti.tetrahedronMatchingSeedMatrix`: the matrix $`A_m = 3 w_m w_m^T - 1`.
+* {forward}`TauCeti.tetrahedronMatchingSeed`: the displacement $`u_j = A_m q_j`.
 
 ## Main results
 
-* `TauCeti.sum_smul_tetrahedronMatchingSeedMatrix_eq_zero_iff` and
-  `TauCeti.mem_span_range_tetrahedronMatchingSeedMatrix_iff`: the three seed matrices satisfy only
-  the relation `A₀ + A₁ + A₂ = 0`, and span the trace-zero diagonal matrices.
-* `TauCeti.tetrahedronDisplacementRep_matchingSeed`: `σ` sends the seed of `m` to that of `q σ m`.
-* `TauCeti.range_tetrahedronSymmetryMatrix_mul_matchingSeedMatrix_mul`: the conjugation orbit of a
-  seed matrix is the set of the three seed matrices.
-* `TauCeti.ncard_range_tetrahedronDisplacementRep_matchingSeed`: the `S₄`-orbit of a matching seed
-  has three elements, and `TauCeti.stabilizer_tetrahedronMatchingSeed`: its stabilizer is the
-  stabilizer of the matching, so
-  `TauCeti.range_tetrahedronDisplacementRep_centralizer_matchingSeed`: its `D₄`-orbit is a
-  singleton.
-* `TauCeti.dotProduct_tetrahedronMatchingSeed`: the Gram matrix of the matching seeds.
-* `TauCeti.span_range_tetrahedronMatchingSeed`: the matching seeds span the eigenspace of `H` for
-  `-2`.
-* `TauCeti.invariants_tetrahedronDisplacementRep_comp_centralizer` and
-  `TauCeti.finrank_invariants_tetrahedronDisplacementRep_comp_centralizer`: the `D₄`-fixed
-  displacements are spanned by the breathing mode and the seed, and form a space of dimension `2`.
-* `TauCeti.invariants_tetrahedronDisplacementRep_comp_centralizer_inf_eigenspace`: the fixed line
-  in the eigenspace for `-2` is the line of the seed, and
-  `TauCeti.sub_smul_tetrahedronBreathingMode_mem_span_matchingSeed`: it is the orthogonal
+* {forward}`TauCeti.sum_smul_tetrahedronMatchingSeedMatrix_eq_zero_iff` and
+  {forward}`TauCeti.mem_span_range_tetrahedronMatchingSeedMatrix_iff`: the three seed matrices
+  satisfy only the relation $`A_0 + A_1 + A_2 = 0`, and span the trace-zero diagonal matrices.
+* {forward}`TauCeti.tetrahedronDisplacementRep_matchingSeed`: $`\sigma` sends the seed of $`m` to
+  that of $`q \sigma m`.
+* {forward}`TauCeti.range_tetrahedronSymmetryMatrix_mul_matchingSeedMatrix_mul`: the conjugation
+  orbit of a seed matrix is the set of the three seed matrices.
+* {forward}`TauCeti.ncard_range_tetrahedronDisplacementRep_matchingSeed`: the $`S_4`-orbit of a
+  matching seed has three elements, and {forward}`TauCeti.stabilizer_tetrahedronMatchingSeed`: its
+  stabilizer is the stabilizer of the matching, so
+  {forward}`TauCeti.range_tetrahedronDisplacementRep_centralizer_matchingSeed`: its $`D_4`-orbit is
+  a singleton.
+* {forward}`TauCeti.dotProduct_tetrahedronMatchingSeed`: the Gram matrix of the matching seeds.
+* {forward}`TauCeti.span_range_tetrahedronMatchingSeed`: the matching seeds span the eigenspace of
+  $`H` for $`-2`.
+* {forward}`TauCeti.invariants_tetrahedronDisplacementRep_comp_centralizer` and
+  {forward}`TauCeti.finrank_invariants_tetrahedronDisplacementRep_comp_centralizer`: the
+  $`D_4`-fixed displacements are spanned by the breathing mode and the seed, and form a space of
+  dimension $`2`.
+* {forward}`TauCeti.invariants_tetrahedronDisplacementRep_comp_centralizer_inf_eigenspace`: the
+  fixed line in the eigenspace for $`-2` is the line of the seed, and
+  {forward}`TauCeti.sub_smul_tetrahedronBreathingMode_mem_span_matchingSeed`: it is the orthogonal
   projection of the fixed space away from the breathing mode.
 
 ## References
 
-* A. Knutson, *Group theory in physics: an example*, tetrahedron handout for Math 261 (Cornell,
+* A. Knutson, _Group theory in physics: an example_, tetrahedron handout for Math 261 (Cornell,
   2001), pp. 3–5.
 -/
 
@@ -80,19 +89,20 @@ open Matrix
 
 /-! ### The axes of the matchings -/
 
-/-- The axis `wₘ = q₀ + q_{M(0)}` of the matching `m`: the vector from the midpoint of the edge of
-`m` avoiding the vertex `0` to the midpoint of the edge through `0`. It is a unit vector along a
-coordinate axis (`tetrahedronMatchingAxis_eq`). -/
+/-- The axis $`w_m = q_0 + q_{M(0)}` of the matching {lean}`m`: the vector from the midpoint of the
+edge of {lean}`m` avoiding the vertex $`0` to the midpoint of the edge through $`0`. It is a unit
+vector along a coordinate axis ({forward}`tetrahedronMatchingAxis_eq`). -/
 noncomputable def tetrahedronMatchingAxis (m : Fin 3) : Fin 3 → ℝ :=
   tetrahedronCenteredVertex 0 + tetrahedronCenteredVertex (symmetricGroupFourMatching m 0)
 
-/-- The defining formula `wₘ = q₀ + q_{M(0)}`. -/
+/-- The defining formula $`w_m = q_0 + q_{M(0)}`. -/
 theorem tetrahedronMatchingAxis_def (m : Fin 3) :
     tetrahedronMatchingAxis m =
       tetrahedronCenteredVertex 0 + tetrahedronCenteredVertex (symmetricGroupFourMatching m 0) :=
   (rfl)
 
-/-- The axes of `M₀ = 01|23`, `M₁ = 03|12` and `M₂ = 02|13` are `-e₂`, `-e₀` and `-e₁`. -/
+/-- The axes of $`M_0 = 01|23`, $`M_1 = 03|12` and $`M_2 = 02|13` are $`-e_2`, $`-e_0` and $`-e_1`.
+-/
 theorem tetrahedronMatchingAxis_eq :
     tetrahedronMatchingAxis = ![![0, 0, -1], ![-1, 0, 0], ![0, -1, 0]] := by
   ext m k
@@ -100,8 +110,8 @@ theorem tetrahedronMatchingAxis_eq :
     simp [tetrahedronMatchingAxis_def, Equiv.swap_apply_def, tetrahedronCenteredVertex_eq] <;>
     norm_num
 
-/-- Each pair `{x, M(x)}` of the matching `m` gives `qₓ + q_{M(x)} = ± wₘ`, so its projection
-`(qₓ + q_{M(x)})(qₓ + q_{M(x)})ᵀ` is the same for every vertex `x`. -/
+/-- Each pair $`\{x, M(x)\}` of the matching {lean}`m` gives $`q_x + q_{M(x)} = \pm w_m`, so its
+projection $`(q_x + q_{M(x)})(q_x + q_{M(x)})^T` is the same for every vertex {lean}`x`. -/
 private theorem vecMulVec_tetrahedronCenteredVertex_add_matching (m : Fin 3) (x : Fin 4) :
     vecMulVec (tetrahedronCenteredVertex x +
         tetrahedronCenteredVertex (symmetricGroupFourMatching m x))
@@ -117,8 +127,8 @@ private theorem vecMulVec_tetrahedronCenteredVertex_add_matching (m : Fin 3) (x 
       norm_num
   rcases h with h | h <;> simp [h]
 
-/-- The symmetry `R_σ` carries the axis of `m` to `q_{σ 0} + q_{M'(σ 0)}`, where `M'` is the double
-transposition of the matching `q σ m`. -/
+/-- The symmetry $`R_{\sigma}` carries the axis of {lean}`m` to $`q_{\sigma 0} + q_{M'(\sigma 0)}`,
+where $`M'` is the double transposition of the matching $`q \sigma m`. -/
 private theorem tetrahedronSymmetryMatrix_mulVec_matchingAxis (σ : Equiv.Perm (Fin 4)) (m : Fin 3) :
     tetrahedronSymmetryMatrix σ *ᵥ tetrahedronMatchingAxis m =
       tetrahedronCenteredVertex (σ 0) + tetrahedronCenteredVertex
@@ -130,20 +140,21 @@ private theorem tetrahedronSymmetryMatrix_mulVec_matchingAxis (σ : Equiv.Perm (
 
 /-! ### The seed matrices of the matchings -/
 
-/-- The seed matrix `Aₘ = 3 wₘ wₘᵀ - 1` of the matching `m`: the diagonal matrix with entry `2` on
-the axis of `m` and `-1` elsewhere (`tetrahedronMatchingSeedMatrix_eq`). Conjugation by `R_σ` moves
-it to `A_{q σ m}` (`tetrahedronSymmetryMatrix_mul_matchingSeedMatrix_mul`). -/
+/-- The seed matrix $`A_m = 3 w_m w_m^T - 1` of the matching {lean}`m`: the diagonal matrix with
+entry $`2` on the axis of {lean}`m` and $`-1` elsewhere
+({forward}`tetrahedronMatchingSeedMatrix_eq`). Conjugation by $`R_{\sigma}` moves it to
+$`A_{q \sigma m}` ({forward}`tetrahedronSymmetryMatrix_mul_matchingSeedMatrix_mul`). -/
 noncomputable def tetrahedronMatchingSeedMatrix (m : Fin 3) : Matrix (Fin 3) (Fin 3) ℝ :=
   (3 : ℝ) • vecMulVec (tetrahedronMatchingAxis m) (tetrahedronMatchingAxis m) - 1
 
-/-- The defining formula `Aₘ = 3 wₘ wₘᵀ - 1`. -/
+/-- The defining formula $`A_m = 3 w_m w_m^T - 1`. -/
 theorem tetrahedronMatchingSeedMatrix_def (m : Fin 3) :
     tetrahedronMatchingSeedMatrix m =
       (3 : ℝ) • vecMulVec (tetrahedronMatchingAxis m) (tetrahedronMatchingAxis m) - 1 :=
   (rfl)
 
-/-- The seed matrices of `M₀`, `M₁` and `M₂` are `diag(-1, -1, 2)`, `diag(2, -1, -1)` and
-`diag(-1, 2, -1)`. -/
+/-- The seed matrices of $`M_0`, $`M_1` and $`M_2` are $`\operatorname{diag}(-1, -1, 2)`,
+$`\operatorname{diag}(2, -1, -1)` and $`\operatorname{diag}(-1, 2, -1)`. -/
 theorem tetrahedronMatchingSeedMatrix_eq :
     tetrahedronMatchingSeedMatrix =
       ![diagonal ![-1, -1, 2], diagonal ![2, -1, -1], diagonal ![-1, 2, -1]] := by
@@ -165,7 +176,7 @@ theorem trace_tetrahedronMatchingSeedMatrix (m : Fin 3) :
   rw [tetrahedronMatchingSeedMatrix_eq]
   fin_cases m <;> simp [trace, Fin.sum_univ_three] <;> norm_num
 
-/-- Conjugation by `R_σ` moves the seed matrix of `m` to that of `q σ m`. -/
+/-- Conjugation by $`R_{\sigma}` moves the seed matrix of {lean}`m` to that of $`q \sigma m`. -/
 @[simp]
 theorem tetrahedronSymmetryMatrix_mul_matchingSeedMatrix_mul (σ : Equiv.Perm (Fin 4))
     (m : Fin 3) :
@@ -197,7 +208,7 @@ theorem sum_tetrahedronMatchingSeedMatrix : ∑ m, tetrahedronMatchingSeedMatrix
   ext k l
   fin_cases k <;> fin_cases l <;> simp [Fin.sum_univ_three] <;> norm_num
 
-/-- **The only linear relation among the seed matrices is `A₀ + A₁ + A₂ = 0`**: a combination
+/-- *The only linear relation among the seed matrices is $`A_0 + A_1 + A_2 = 0`*: a combination
 vanishes exactly when its coefficients are equal. -/
 theorem sum_smul_tetrahedronMatchingSeedMatrix_eq_zero_iff (c : Fin 3 → ℝ) :
     ∑ m, c m • tetrahedronMatchingSeedMatrix m = 0 ↔ ∃ a, ∀ m, c m = a := by
@@ -245,18 +256,18 @@ theorem mem_span_range_tetrahedronMatchingSeedMatrix_iff (A : Matrix (Fin 3) (Fi
 
 /-! ### The matching seeds -/
 
-/-- The seed `uⱼ = Aₘ qⱼ` of the matching `m`, where `Aₘ = 3 wₘ wₘᵀ - 1` is
-`tetrahedronMatchingSeedMatrix m`. -/
+/-- The seed $`u_j = A_m q_j` of the matching {lean}`m`, where $`A_m = 3 w_m w_m^T - 1` is
+{lean}`tetrahedronMatchingSeedMatrix m`. -/
 noncomputable def tetrahedronMatchingSeed (m : Fin 3) : Fin 4 × Fin 3 → ℝ :=
   tetrahedronAffineFieldEquiv (0, tetrahedronMatchingSeedMatrix m)
 
-/-- The seed of `m` is the field `(t, A) = (0, Aₘ)`. -/
+/-- The seed of {lean}`m` is the field $`(t, A) = (0, A_m)`. -/
 theorem tetrahedronMatchingSeed_def (m : Fin 3) :
     tetrahedronMatchingSeed m = tetrahedronAffineFieldEquiv (0, tetrahedronMatchingSeedMatrix m) :=
   (rfl)
 
 /-- The symmetries permute the matching seeds as they permute the matchings:
-`σ • Sₘ = S_{q σ m}`. -/
+$`\sigma \cdot S_m = S_{q \sigma m}`. -/
 @[simp]
 theorem tetrahedronDisplacementRep_matchingSeed (σ : Equiv.Perm (Fin 4)) (m : Fin 3) :
     tetrahedronDisplacementRep σ (tetrahedronMatchingSeed m) =
@@ -269,7 +280,7 @@ theorem sum_tetrahedronMatchingSeed : ∑ m, tetrahedronMatchingSeed m = 0 := by
   rw [← map_sum, ← prod_mk_sum, sum_tetrahedronMatchingSeedMatrix, Finset.sum_const_zero,
     Prod.mk_zero_zero, map_zero]
 
-/-- **The only linear relation among the matching seeds is `S₀ + S₁ + S₂ = 0`.** -/
+/-- *The only linear relation among the matching seeds is $`S_0 + S_1 + S_2 = 0`.* -/
 theorem sum_smul_tetrahedronMatchingSeed_eq_zero_iff (c : Fin 3 → ℝ) :
     ∑ m, c m • tetrahedronMatchingSeed m = 0 ↔ ∃ a, ∀ m, c m = a := by
   simp only [tetrahedronMatchingSeed_def, ← map_smul, ← map_sum, Prod.smul_mk, smul_zero,
@@ -281,8 +292,8 @@ theorem tetrahedronMatchingSeed_injective : Function.Injective tetrahedronMatchi
   tetrahedronAffineFieldEquiv.injective.comp <|
     (Prod.mk_right_injective 0).comp tetrahedronMatchingSeedMatrix_injective
 
-/-- The stabilizer of the seed of `m` in `S₄` is the stabilizer of the matching `m`, the
-centralizer of its double transposition. -/
+/-- The stabilizer of the seed of {lean}`m` in $`S_4` is the stabilizer of the matching {lean}`m`,
+the centralizer of its double transposition. -/
 theorem stabilizer_tetrahedronMatchingSeed (m : Fin 3) :
     tetrahedronDisplacementRep.stabilizer (tetrahedronMatchingSeed m) =
       Subgroup.centralizer {symmetricGroupFourMatching m} := by
@@ -290,7 +301,7 @@ theorem stabilizer_tetrahedronMatchingSeed (m : Fin 3) :
   rw [Representation.mem_stabilizer, mem_centralizer_symmetricGroupFourMatching_iff,
     tetrahedronDisplacementRep_matchingSeed, tetrahedronMatchingSeed_injective.eq_iff]
 
-/-- The `S₄`-orbit of a matching seed is the set of the three matching seeds. -/
+/-- The $`S_4`-orbit of a matching seed is the set of the three matching seeds. -/
 theorem range_tetrahedronDisplacementRep_matchingSeed (m : Fin 3) :
     Set.range (fun σ ↦ tetrahedronDisplacementRep σ (tetrahedronMatchingSeed m)) =
       Set.range tetrahedronMatchingSeed := by
@@ -300,14 +311,14 @@ theorem range_tetrahedronDisplacementRep_matchingSeed (m : Fin 3) :
   obtain ⟨σ, hσ⟩ := symmetricGroupFourMatchingHom_surjective (Equiv.swap m n)
   exact ⟨σ, by rwa [hσ, Equiv.swap_apply_left]⟩
 
-/-- The `S₄`-orbit of a matching seed has exactly three elements. -/
+/-- The $`S_4`-orbit of a matching seed has exactly three elements. -/
 theorem ncard_range_tetrahedronDisplacementRep_matchingSeed (m : Fin 3) :
     (Set.range (fun σ ↦ tetrahedronDisplacementRep σ (tetrahedronMatchingSeed m))).ncard = 3 := by
   rw [range_tetrahedronDisplacementRep_matchingSeed,
     Set.ncard_range_of_injective tetrahedronMatchingSeed_injective, Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
-/-- The orbit of the seed of `m` under the stabilizer `D₄` of `m` is a singleton. -/
+/-- The orbit of the seed of {lean}`m` under the stabilizer $`D_4` of {lean}`m` is a singleton. -/
 theorem range_tetrahedronDisplacementRep_centralizer_matchingSeed (m : Fin 3) :
     Set.range (fun σ : Subgroup.centralizer {symmetricGroupFourMatching m} ↦
       tetrahedronDisplacementRep σ (tetrahedronMatchingSeed m)) = {tetrahedronMatchingSeed m} := by
@@ -316,15 +327,15 @@ theorem range_tetrahedronDisplacementRep_centralizer_matchingSeed (m : Fin 3) :
   rw [mem_centralizer_symmetricGroupFourMatching_iff] at hσ
   simp [hσ]
 
-/-! ### The matching seeds in the eigenspace for `-2` -/
+/-! ### The matching seeds in the eigenspace for $`-2` -/
 
-/-- The matching seeds lie in the eigenspace of the force matrix for `-2`. -/
+/-- The matching seeds lie in the eigenspace of the force matrix for $`-2`. -/
 theorem tetrahedronMatchingSeed_mem_eigenspace (m : Fin 3) :
     tetrahedronMatchingSeed m ∈ Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-2) := by
   rw [tetrahedronMatchingSeed_def, tetrahedronAffineFieldEquiv_mem_eigenspace_neg_two_iff]
   exact ⟨rfl, isDiag_tetrahedronMatchingSeedMatrix m, trace_tetrahedronMatchingSeedMatrix m⟩
 
-/-- The three matching seeds span the eigenspace of the force matrix for `-2`, the
+/-- The three matching seeds span the eigenspace of the force matrix for $`-2`, the
 two-dimensional irreducible summand. -/
 theorem span_range_tetrahedronMatchingSeed :
     Submodule.span ℝ (Set.range tetrahedronMatchingSeed) =
@@ -355,8 +366,8 @@ theorem dotProduct_tetrahedronBreathingMode_matchingSeed (m : Fin 3) :
     tetrahedronBreathingMode ⬝ᵥ tetrahedronMatchingSeed m = 0 := by
   rw [dotProduct_comm, dotProduct_tetrahedronMatchingSeed_breathingMode]
 
-/-- The Gram matrix of the matching seeds: each has squared norm `6`, and two distinct seeds have
-inner product `-3`. -/
+/-- The Gram matrix of the matching seeds: each has squared norm $`6`, and two distinct seeds have
+inner product $`-3`. -/
 theorem dotProduct_tetrahedronMatchingSeed (m n : Fin 3) :
     tetrahedronMatchingSeed m ⬝ᵥ tetrahedronMatchingSeed n = if m = n then 6 else -3 := by
   rw [tetrahedronMatchingSeed_def, tetrahedronMatchingSeed_def, tetrahedronMatchingSeedMatrix_eq]
@@ -364,7 +375,7 @@ theorem dotProduct_tetrahedronMatchingSeed (m n : Fin 3) :
     simp [dotProduct, Fintype.sum_prod_type, Fin.sum_univ_four, Fin.sum_univ_three, mulVec,
       tetrahedronCenteredVertex_eq] <;> norm_num
 
-/-- Each matching seed has squared norm `6`. -/
+/-- Each matching seed has squared norm $`6`. -/
 @[simp]
 theorem dotProduct_tetrahedronMatchingSeed_self (m : Fin 3) :
     tetrahedronMatchingSeed m ⬝ᵥ tetrahedronMatchingSeed m = 6 := by
@@ -372,8 +383,8 @@ theorem dotProduct_tetrahedronMatchingSeed_self (m : Fin 3) :
 
 /-! ### The stabilizer of a matching -/
 
-/-- The displacements fixed by the stabilizer `D₄` of the matching `m` are the combinations of
-the breathing mode and the seed of `m`. -/
+/-- The displacements fixed by the stabilizer $`D_4` of the matching {lean}`m` are the combinations
+of the breathing mode and the seed of {lean}`m`. -/
 theorem invariants_tetrahedronDisplacementRep_comp_centralizer (m : Fin 3) :
     Representation.invariants (tetrahedronDisplacementRep.comp
         (Subgroup.centralizer {symmetricGroupFourMatching m}).subtype) =
@@ -462,14 +473,14 @@ theorem linearIndependent_tetrahedronBreathingMode_matchingSeed (m : Fin 3) :
   rw [tetrahedronMatchingSeedMatrix_eq] at h0 h1 h2
   fin_cases m <;> norm_num at h0 h1 h2 <;> constructor <;> linarith
 
-/-- The space of displacements fixed by the stabilizer `D₄` of a matching is two-dimensional. -/
+/-- The space of displacements fixed by the stabilizer $`D_4` of a matching is two-dimensional. -/
 theorem finrank_invariants_tetrahedronDisplacementRep_comp_centralizer (m : Fin 3) :
     Module.finrank ℝ (Representation.invariants (tetrahedronDisplacementRep.comp
       (Subgroup.centralizer {symmetricGroupFourMatching m}).subtype)) = 2 := by
   rw [invariants_tetrahedronDisplacementRep_comp_centralizer, finrank_span_eq_card
     (linearIndependent_tetrahedronBreathingMode_matchingSeed m), Fintype.card_fin]
 
-/-- **The `D₄`-fixed line in the eigenspace for `-2`** is the line of the seed of the matching. -/
+/-- *The $`D_4`-fixed line in the eigenspace for $`-2`* is the line of the seed of the matching. -/
 theorem invariants_tetrahedronDisplacementRep_comp_centralizer_inf_eigenspace (m : Fin 3) :
     Representation.invariants (tetrahedronDisplacementRep.comp
         (Subgroup.centralizer {symmetricGroupFourMatching m}).subtype) ⊓
@@ -491,9 +502,9 @@ theorem invariants_tetrahedronDisplacementRep_comp_centralizer_inf_eigenspace (m
   · rw [Submodule.span_singleton_le_iff_mem]
     exact ⟨Submodule.subset_span ⟨1, rfl⟩, tetrahedronMatchingSeed_mem_eigenspace m⟩
 
-/-- **Orthogonal projection separates the `D₄`-fixed line of `E` from the breathing mode**:
-removing from a displacement fixed by the stabilizer of `m` its orthogonal component along the
-breathing mode leaves a multiple of the seed of `m`. -/
+/-- *Orthogonal projection separates the $`D_4`-fixed line of $`E` from the breathing mode*:
+removing from a displacement fixed by the stabilizer of {lean}`m` its orthogonal component along the
+breathing mode leaves a multiple of the seed of {lean}`m`. -/
 theorem sub_smul_tetrahedronBreathingMode_mem_span_matchingSeed (m : Fin 3)
     {u : Fin 4 × Fin 3 → ℝ} (hu : u ∈ Representation.invariants (tetrahedronDisplacementRep.comp
       (Subgroup.centralizer {symmetricGroupFourMatching m}).subtype)) :

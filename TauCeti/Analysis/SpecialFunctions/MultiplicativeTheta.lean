@@ -14,54 +14,60 @@ import TauCeti.Analysis.Meromorphic.LogDeriv
 import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.Analysis.Normed.Field.Basic
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative theta function, q-characters, and q-logarithm
 
-For `‖q‖ < 1` in a complete normed field `𝕜`, the **multiplicative theta function** is the
-bilateral Laurent series
-`Θ_q(z) = ∑_{m ∈ ℤ} q^{m(m - 1)/2} z^m`.
-The series converges absolutely and locally uniformly on `𝕜ˣ` and is holomorphic on `ℂˣ`.
-For `z ≠ 0`, Jacobi's triple product gives `Θ_q(z) = qTheta q (-z) ∏_{n ≥ 1} (1 - qⁿ)`,
-and the inversion law is `Θ_q(z⁻¹) = z⁻¹ Θ_q(z)`. If also `q ≠ 0`, the identification
-`Θ_q(z) = tateTheta q (-z)` gives the shift `Θ_q(q z) = z⁻¹ Θ_q(z)`. As `Θ_q(0) = 1`, the zeros
-of `Θ_q` lie in `𝕜ˣ`, where they are the points `-q^ℤ`; at `q = 0` that is the zero `-1` of
-`Θ_0(z) = 1 + z`. Over `ℂ` they are simple.
+For $`\|q\| < 1` in a complete normed field $`\mathbb{k}`, the *multiplicative theta function* is
+the bilateral Laurent series $`\Theta_q(z) = \sum_{m \in \mathbb{Z}} q^{m(m - 1)/2} z^m`. The series
+converges absolutely and locally uniformly on $`\mathbb{k}^x` and is holomorphic on $`\mathbb{C}^x`.
+For $`z \ne 0`, Jacobi's triple product gives
+$`\Theta_q(z) = \operatorname{qTheta}(q, -z) \prod_{n \ge 1} (1 - q^n)`, and the inversion law is
+$`\Theta_q(z^{-1}) = z^{-1} \Theta_q(z)`. If also $`q \ne 0`, the identification
+$`\Theta_q(z) = \operatorname{tateTheta}(q, -z)` gives the shift
+$`\Theta_q(q z) = z^{-1} \Theta_q(z)`. As $`\Theta_q(0) = 1`, the zeros of $`\Theta_q` lie in
+$`\mathbb{k}^x`, where they are the points $`-q^{\mathbb{Z}}`; at $`q = 0` that is the zero $`-1` of
+$`\Theta_0(z) = 1 + z`. Over $`\mathbb{C}` they are simple.
 
-From `Θ_q` one forms, for `c ∈ 𝕜ˣ`, the **q-character**
-`e_c(z) = Θ_q(z) / Θ_q(c z)` (`qChar`)
-and, over `ℂ`, the **q-logarithm**
-`ℓ_q(z) = -z Θ'_q(z) / Θ_q(z)` (`qLog`).
-For nonzero `q` and `z`, the shifts are `e_c(q z) = c e_c(z)` and `e_{q c}(z) = c z e_c(z)`,
-and the tensor ratios `e_c e_d / e_{c d}` are `q`-invariant for `c, d ∈ 𝕜ˣ`. Over `ℂ`, for
-`0 < ‖q‖ < 1`, `e_c` is not meromorphic at `0`.
-The pointwise logarithm shift `ℓ_q(q z) = ℓ_q(z) + 1` further requires `Θ_q(z) ≠ 0`.
-For `‖q‖ < 1`, `ℓ_q` has a simple pole at each zero of `Θ_q`.
+From $`\Theta_q` one forms, for $`c \in \mathbb{k}^x`, the *q-character*
+$`e_c(z) = \Theta_q(z) / \Theta_q(c z)` ({forward (full := TauCeti.qChar)}`qChar`) and, over
+$`\mathbb{C}`, the *q-logarithm* $`\mathcal{l}_q(z) = -z \Theta'_q(z) / \Theta_q(z)`
+({forward (full := TauCeti.qLog)}`qLog`). For nonzero $`q` and $`z`, the shifts are
+$`e_c(q z) = c e_c(z)` and $`e_{q c}(z) = c z e_c(z)`, and the tensor ratios $`e_c e_d / e_{c d}`
+are $`q`-invariant for $`c, d \in \mathbb{k}^x`. Over $`\mathbb{C}`, for $`0 < \|q\| < 1`, $`e_c` is
+not meromorphic at $`0`. The pointwise logarithm shift $`\mathcal{l}_q(q z) = \mathcal{l}_q(z) + 1`
+further requires $`\Theta_q(z) \ne 0`. For $`\|q\| < 1`, $`\mathcal{l}_q` has a simple pole at each
+zero of $`\Theta_q`.
 
 ## Main definitions
 
-* `TauCeti.multTheta`: the multiplicative theta series `Θ_q(z)`.
-* `TauCeti.qChar`: the `q`-character `e_c(z) = Θ_q(z) / Θ_q(c z)`.
-* `TauCeti.qCharEllipticFactor`: the elliptic factor `e_c(z) e_d(z) / e_{c d}(z)`.
-* `TauCeti.qLog`: the `q`-logarithm `ℓ_q(z) = -z Θ'_q(z) / Θ_q(z)`.
+* {forward}`TauCeti.multTheta`: the multiplicative theta series $`\Theta_q(z)`.
+* {forward}`TauCeti.qChar`: the $`q`-character $`e_c(z) = \Theta_q(z) / \Theta_q(c z)`.
+* {forward}`TauCeti.qCharEllipticFactor`: the elliptic factor $`e_c(z) e_d(z) / e_{c d}(z)`.
+* {forward}`TauCeti.qLog`: the $`q`-logarithm $`\mathcal{l}_q(z) = -z \Theta'_q(z) / \Theta_q(z)`.
 
 ## Main results
 
-* `TauCeti.hasSumLocallyUniformlyOn_multTheta`, `TauCeti.analyticOnNhd_multTheta`: locally uniform
-  convergence on `𝕜ˣ` and holomorphy of `Θ_q` on `ℂˣ`.
-* `TauCeti.multTheta_mul_left`, `TauCeti.multTheta_eq_zero_iff`,
-  `TauCeti.meromorphicOrderAt_multTheta`: the `q`-difference equation and simple zeros `-q^ℤ`.
-* `TauCeti.qChar_mul_left`, `TauCeti.qChar_mul_param_left`, `TauCeti.qCharEllipticFactor_mul_left`:
-  the shift, parameter-shift, and `q`-invariance tensor-factor laws for `e_c`.
-* `TauCeti.qLog_mul_left`, `TauCeti.qLog_zpow_mul`,
-  `TauCeti.meromorphicOrderAt_qLog_of_multTheta_eq_zero`:
-  the shift equations and simple poles of `ℓ_q` at `-q^ℤ`.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_multTheta`, {forward}`TauCeti.analyticOnNhd_multTheta`:
+  locally uniform convergence on $`\mathbb{k}^x` and holomorphy of $`\Theta_q` on $`\mathbb{C}^x`.
+* {forward}`TauCeti.multTheta_mul_left`, {forward}`TauCeti.multTheta_eq_zero_iff`,
+  {forward}`TauCeti.meromorphicOrderAt_multTheta`: the $`q`-difference equation and simple zeros
+  $`-q^{\mathbb{Z}}`.
+* {forward}`TauCeti.qChar_mul_left`, {forward}`TauCeti.qChar_mul_param_left`,
+  {forward}`TauCeti.qCharEllipticFactor_mul_left`: the shift, parameter-shift, and $`q`-invariance
+  tensor-factor laws for $`e_c`.
+* {forward}`TauCeti.qLog_mul_left`, {forward}`TauCeti.qLog_zpow_mul`,
+  {forward}`TauCeti.meromorphicOrderAt_qLog_of_multTheta_eq_zero`:
+  the shift equations and simple poles of $`\mathcal{l}_q` at $`-q^{\mathbb{Z}}`.
 
 ## References
 
 * J. Sauloy, *Systèmes aux q-différences singuliers réguliers : classification, matrice de
-  connexion et monodromie*, Ann. Inst. Fourier **50** (2000), §1.1.2.
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. ÉNS **36** (2003),
+  connexion et monodromie*, Ann. Inst. Fourier *50* (2000), §1.1.2.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. ÉNS *36* (2003),
   §1.2.2.
 -/
 
@@ -77,8 +83,9 @@ section NormedField
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 
-/-- The **multiplicative theta function** `Θ_q(z) = ∑_{m ∈ ℤ} q^{m(m - 1)/2} z^m`. For `‖q‖ < 1`
-in a complete normed field, the series converges on `𝕜ˣ` (`TauCeti.hasSum_multTheta`). -/
+/-- The *multiplicative theta function* $`\Theta_q(z) = \sum_{m \in \mathbb{Z}} q^{m(m - 1)/2} z^m`.
+For $`\|q\| < 1` in a complete normed field, the series converges on $`\mathbb{k}^x`
+({forward}`TauCeti.hasSum_multTheta`). -/
 def multTheta (q z : 𝕜) : 𝕜 :=
   ∑' m : ℤ, q ^ (m * (m - 1) / 2) * z ^ m
 
@@ -87,7 +94,7 @@ theorem multTheta_def (q z : 𝕜) :
     multTheta q z = ∑' m : ℤ, q ^ (m * (m - 1) / 2) * z ^ m :=
   (rfl)
 
-/-- At `q = 0`, the multiplicative theta series degenerates to `1 + z`. -/
+/-- At $`q = 0`, the multiplicative theta series degenerates to $`1 + z`. -/
 @[simp]
 theorem multTheta_zero_left (z : 𝕜) : multTheta (0 : 𝕜) z = 1 + z := by
   rw [multTheta_def, tsum_eq_sum (s := {0, 1}) fun m hm ↦ ?_]
@@ -95,19 +102,20 @@ theorem multTheta_zero_left (z : 𝕜) : multTheta (0 : 𝕜) z = 1 + z := by
   · simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hm
     simp [zero_zpow _ (Int.mul_sub_one_ediv_two_ne_zero hm.1 hm.2)]
 
-/-- At `z = 0` only the `m = 0` term of the series survives, so `Θ_q(0) = 1` for every `q`. -/
+/-- At $`z = 0` only the $`m = 0` term of the series survives, so $`\Theta_q(0) = 1` for every
+{lean}`q`. -/
 @[simp]
 theorem multTheta_zero_right (q : 𝕜) : multTheta q 0 = 1 := by
   rw [multTheta_def, tsum_eq_single 0 fun m hm ↦ by simp [zero_zpow _ hm]]
   simp
 
-/-- Every zero of `Θ_q` is nonzero, as `Θ_q(0) = 1`. -/
+/-- Every zero of $`\Theta_q` is nonzero, as $`\Theta_q(0) = 1`. -/
 theorem ne_zero_of_multTheta_eq_zero {q z : 𝕜} (h : multTheta q z = 0) : z ≠ 0 := by
   rintro rfl
   simp at h
 
-/-- For `1 ≤ ‖q‖` the series of `Θ_q(z)` diverges at every `z ≠ 0`, as infinitely many of its
-terms have norm at least `1`, so `Θ_q(z) = 0`. -/
+/-- For $`1 \le \|q\|` the series of $`\Theta_q(z)` diverges at every $`z \ne 0`, as infinitely many
+of its terms have norm at least $`1`, so $`\Theta_q(z) = 0`. -/
 theorem multTheta_eq_zero_of_one_le_norm {q z : 𝕜} (hq : 1 ≤ ‖q‖) (hz : z ≠ 0) :
     multTheta q z = 0 := by
   rw [multTheta_def]
@@ -127,14 +135,15 @@ private lemma multTheta_term_eq (q z : 𝕜) (m : ℤ) :
     (-1 : 𝕜) ^ m * q ^ (m * (m - 1) / 2) * (-z) ^ m = q ^ (m * (m - 1) / 2) * z ^ m := by
   rw [mul_right_comm, ← mul_zpow, neg_one_mul, neg_neg, mul_comm]
 
-/-- For nonzero `q` and `z`, `multTheta q z` agrees with the Tate theta series at `-z`. -/
+/-- For nonzero {lean}`q` and {lean}`z`, {lean}`multTheta q z` agrees with the Tate theta series at
+$`-z`. -/
 theorem multTheta_eq_tateTheta_neg {q z : 𝕜} (hq₀ : q ≠ 0) (hz : z ≠ 0) :
     multTheta q z = tateTheta (Units.mk0 q hq₀) (Units.mk0 (-z) (neg_ne_zero.mpr hz)) := by
   rw [multTheta_def, tateTheta_def]
   refine tsum_congr fun m ↦ ?_
   rw [Units.val_mk0, Units.val_mk0, multTheta_term_eq]
 
-/-- For `‖q‖ < 1` and `z ≠ 0`, the multiplicative theta series converges absolutely. -/
+/-- For $`\|q\| < 1` and $`z \ne 0`, the multiplicative theta series converges absolutely. -/
 theorem summable_norm_multTheta {q z : 𝕜} (hq : ‖q‖ < 1) (hz : z ≠ 0) :
     Summable fun m : ℤ ↦ ‖q ^ (m * (m - 1) / 2) * z ^ m‖ := by
   rcases eq_or_ne q 0 with rfl | hq₀
@@ -149,14 +158,14 @@ theorem summable_norm_multTheta {q z : 𝕜} (hq : ‖q‖ < 1) (hz : z ≠ 0) :
     simpa only [hnorm] using
       summable_norm_tateTheta (Units.mk0 q hq₀) (Units.mk0 (-z) (neg_ne_zero.mpr hz)) hq
 
-/-- For `‖q‖ < 1` and `z ≠ 0` in a complete normed field, the multiplicative theta series converges
-to `multTheta q z`. -/
+/-- For $`\|q\| < 1` and $`z \ne 0` in a complete normed field, the multiplicative theta series
+converges to {lean}`multTheta q z`. -/
 theorem hasSum_multTheta [CompleteSpace 𝕜] {q z : 𝕜} (hq : ‖q‖ < 1) (hz : z ≠ 0) :
     HasSum (fun m : ℤ ↦ q ^ (m * (m - 1) / 2) * z ^ m) (multTheta q z) :=
   (summable_norm_multTheta hq hz).of_norm.hasSum
 
-/-- **Jacobi's triple product identity for `multTheta`**: for `‖q‖ < 1` and `z ≠ 0` in a complete
-normed field, `Θ_q(z) = qTheta q (-z) ∏_{n ≥ 1} (1 - qⁿ)`. -/
+/-- *Jacobi's triple product identity for {name}`multTheta`*: for $`\|q\| < 1` and $`z \ne 0` in a
+complete normed field, $`\Theta_q(z) = \operatorname{qTheta}(q, -z) \prod_{n \ge 1} (1 - q^n)`. -/
 theorem multTheta_eq_qTheta_mul_tprod [CompleteSpace 𝕜] {q z : 𝕜} (hq : ‖q‖ < 1) (hz : z ≠ 0) :
     multTheta q z = qTheta q (-z) * ∏' n : ℕ, (1 - q ^ (n + 1)) := by
   have h := hasSum_qTheta_mul_tprod_one_sub_pow hq (neg_ne_zero.mpr hz)
@@ -166,8 +175,8 @@ theorem multTheta_eq_qTheta_mul_tprod [CompleteSpace 𝕜] {q z : 𝕜} (hq : �
   rw [h'] at h
   exact (hasSum_multTheta hq hz).unique h
 
-/-- Transformation law under `z ↦ q^k z`:
-`Θ_q(q^k z) = q^{-k(k - 1)/2} z^{-k} Θ_q(z)`. -/
+/-- Transformation law under $`z \mapsto q^k z`:
+$`\Theta_q(q^k z) = q^{-k(k - 1)/2} z^{-k} \Theta_q(z)`. -/
 theorem multTheta_zpow_mul {q z : 𝕜} (hq₀ : q ≠ 0) (hz : z ≠ 0) (k : ℤ) :
     multTheta q (q ^ k * z) = q ^ (-(k * (k - 1) / 2)) * z ^ (-k) * multTheta q z := by
   have hqk : q ^ k * z ≠ 0 := mul_ne_zero (zpow_ne_zero k hq₀) hz
@@ -182,7 +191,8 @@ theorem multTheta_zpow_mul {q z : 𝕜} (hq₀ : q ≠ 0) (hz : z ≠ 0) (k : �
   rw [hsign, mul_right_comm ((-1 : 𝕜) ^ (-k)), ← mul_zpow, neg_one_mul, neg_neg,
     mul_comm (z ^ (-k))]
 
-/-- The `q`-difference equation `Θ_q(q z) = z⁻¹ Θ_q(z)` for nonzero `q` and `z`. -/
+/-- The {lean}`q`-difference equation $`\Theta_q(q z) = z^{-1} \Theta_q(z)` for nonzero {lean}`q`
+and {lean}`z`. -/
 theorem multTheta_mul_left {q z : 𝕜} (hq₀ : q ≠ 0) (hz : z ≠ 0) :
     multTheta q (q * z) = z⁻¹ * multTheta q z := by
   simpa using multTheta_zpow_mul hq₀ hz 1
@@ -196,8 +206,8 @@ theorem multTheta_mul_left_div_zpow_neg {q c z : 𝕜} (hq : q ≠ 0) (hc : c �
     inv_div]
   simp only [div_eq_mul_inv, mul_zpow, _root_.inv_zpow, _root_.zpow_neg, mul_inv, inv_inv]
 
-/-- Transformation law of `z ↦ Θ_q(z / c)` under shifting the parameter `c ↦ q^k c`:
-`Θ_q(z / (q^k c)) = q^{-k(k + 1)/2} (z / c)^k Θ_q(z / c)`. -/
+/-- Transformation law of $`z \mapsto \Theta_q(z / c)` under shifting the parameter
+$`c \mapsto q^k c`: $`\Theta_q(z / (q^k c)) = q^{-k(k + 1)/2} (z / c)^k \Theta_q(z / c)`. -/
 theorem multTheta_div_zpow_mul {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (hz : z ≠ 0) (k : ℤ) :
     multTheta q (z / (q ^ k * c)) =
       q ^ (-(k * (k + 1) / 2)) * (z / c) ^ k * multTheta q (z / c) := by
@@ -207,7 +217,7 @@ theorem multTheta_div_zpow_mul {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (
   have hexp : (-k) * (-k - 1) = k * (k + 1) := by ring
   rw [hdiv, multTheta_zpow_mul hq₀ (div_ne_zero hz hc) (-k), neg_neg, hexp]
 
-/-- Inversion law: `Θ_q(z⁻¹) = z⁻¹ Θ_q(z)` for `z ≠ 0`. -/
+/-- Inversion law: $`\Theta_q(z^{-1}) = z^{-1} \Theta_q(z)` for $`z \ne 0`. -/
 theorem multTheta_inv {q z : 𝕜} (hz : z ≠ 0) :
     multTheta q z⁻¹ = z⁻¹ * multTheta q z := by
   rcases eq_or_ne q 0 with rfl | hq₀
@@ -221,7 +231,7 @@ theorem multTheta_inv {q z : 𝕜} (hz : z ≠ 0) :
       simp
     rw [hinv, tateTheta_inv, Units.val_mk0, inv_neg, neg_neg]
 
-/-- `Θ_q(-1) = 0`. -/
+/-- $`\Theta_q(-1) = 0`. -/
 @[simp]
 theorem multTheta_neg_one (q : 𝕜) : multTheta q (-1) = 0 := by
   rcases eq_or_ne q 0 with rfl | hq₀
@@ -232,9 +242,9 @@ theorem multTheta_neg_one (q : 𝕜) : multTheta q (-1) = 0 := by
       simp
     rw [h1, tateTheta_one]
 
-/-- For `‖q‖ < 1` and `z ≠ 0` in a complete normed field, `Θ_q(z) = 0` if and only if
-`z = -q^k` for some integer `k`. At `q = 0` this is the zero `-1 = -(0 ^ 0)` of
-`Θ_0(z) = 1 + z`. -/
+/-- For $`\|q\| < 1` and $`z \ne 0` in a complete normed field, $`\Theta_q(z) = 0` if and only if
+$`z = -q^k` for some integer $`k`. At $`q = 0` this is the zero $`-1 = -(0^0)` of
+$`\Theta_0(z) = 1 + z`. -/
 theorem multTheta_eq_zero_iff [CompleteSpace 𝕜] {q z : 𝕜} (hq : ‖q‖ < 1) (hz : z ≠ 0) :
     multTheta q z = 0 ↔ ∃ k : ℤ, z = -(q ^ k) := by
   rcases eq_or_ne q 0 with rfl | hq₀
@@ -247,14 +257,14 @@ theorem multTheta_eq_zero_iff [CompleteSpace 𝕜] {q z : 𝕜} (hq : ‖q‖ < 
     or_iff_left (tprod_one_sub_pow_ne_zero hq), qTheta_eq_zero_iff hq hq₀]
   exact exists_congr fun k ↦ neg_eq_iff_eq_neg
 
-/-- For `‖q‖ < 1` and `z ∉ -q^ℤ`, `Θ_q(z) ≠ 0`. -/
+/-- For $`\|q\| < 1` and $`z \notin -q^{\mathbb{Z}}`, $`\Theta_q(z) \ne 0`. -/
 theorem multTheta_ne_zero [CompleteSpace 𝕜] {q z : 𝕜} (hq : ‖q‖ < 1)
     (h : ∀ k : ℤ, z ≠ -(q ^ k)) : multTheta q z ≠ 0 := by
   rcases eq_or_ne z 0 with rfl | hz
   · simp
   exact fun h0 ↦ absurd ((multTheta_eq_zero_iff hq hz).mp h0) (not_exists.mpr h)
 
-/-- For `‖q‖ < 1` in a complete normed field of characteristic not `2`, `Θ_q(1) ≠ 0`. -/
+/-- For $`\|q\| < 1` in a complete normed field of characteristic not $`2`, $`\Theta_q(1) \ne 0`. -/
 theorem multTheta_one_ne_zero [CompleteSpace 𝕜] [NeZero (2 : 𝕜)] {q : 𝕜} (hq : ‖q‖ < 1) :
     multTheta q 1 ≠ 0 := by
   refine multTheta_ne_zero hq fun k hk ↦ ?_
@@ -286,7 +296,7 @@ theorem hasSumUniformlyOn_multTheta [CompleteSpace 𝕜] {q : 𝕜} (hq : ‖q�
     (hpow.trans (max_le_add_of_nonneg (zpow_nonneg hr.le _) (zpow_nonneg hR.le _)))
     (zpow_nonneg (norm_nonneg q) _)
 
-/-- The multiplicative theta series converges locally uniformly on `𝕜ˣ`. -/
+/-- The multiplicative theta series converges locally uniformly on $`\mathbb{k}^x`. -/
 theorem hasSumLocallyUniformlyOn_multTheta [CompleteSpace 𝕜] {q : 𝕜}
     (hq : ‖q‖ < 1) :
     HasSumLocallyUniformlyOn (fun (m : ℤ) (z : 𝕜) ↦ q ^ (m * (m - 1) / 2) * z ^ m)
@@ -300,7 +310,7 @@ theorem hasSumLocallyUniformlyOn_multTheta [CompleteSpace 𝕜] {q : 𝕜}
 
 end NormedField
 
-/-- The derivative of the transformation law for `Θ_q` under `z ↦ q^k z`. -/
+/-- The derivative of the transformation law for $`\Theta_q` under $`z \mapsto q^k z`. -/
 theorem deriv_multTheta_zpow_mul {𝕜 : Type*} [NontriviallyNormedField 𝕜] {q z : 𝕜}
     (hq₀ : q ≠ 0) (hz : z ≠ 0) (k : ℤ) :
     q ^ k * deriv (multTheta q) (q ^ k * z) =
@@ -311,11 +321,11 @@ theorem deriv_multTheta_zpow_mul {𝕜 : Type*} [NontriviallyNormedField 𝕜] {
     exact multTheta_zpow_mul hq₀ hw k
   simpa only [deriv_comp_mul_left, smul_eq_mul] using heq.deriv_eq
 
-/-! ### Holomorphy and simple zeros over `ℂ` -/
+/-! ### Holomorphy and simple zeros over $`\mathbb{C}` -/
 
 section ComplexTheta
 
-/-- For `‖q‖ < 1`, `Θ_q` is holomorphic on `ℂˣ`. -/
+/-- For $`\|q\| < 1`, $`\Theta_q` is holomorphic on $`\mathbb{C}^x`. -/
 theorem differentiableOn_multTheta {q : ℂ} (hq : ‖q‖ < 1) :
     DifferentiableOn ℂ (multTheta q) {0}ᶜ := by
   have hd : DifferentiableOn ℂ (fun z : ℂ ↦ qTheta q (-z) * ∏' n : ℕ, (1 - q ^ (n + 1))) {0}ᶜ :=
@@ -323,23 +333,25 @@ theorem differentiableOn_multTheta {q : ℂ} (hq : ‖q‖ < 1) :
       simpa using hz).mul_const _
   exact hd.congr fun z hz ↦ multTheta_eq_qTheta_mul_tprod hq hz
 
-/-- For `‖q‖ < 1`, `Θ_q` is complex analytic on `ℂˣ`. -/
+/-- For $`\|q\| < 1`, $`\Theta_q` is complex analytic on $`\mathbb{C}^x`. -/
 theorem analyticOnNhd_multTheta {q : ℂ} (hq : ‖q‖ < 1) :
     AnalyticOnNhd ℂ (multTheta q) {0}ᶜ :=
   (differentiableOn_multTheta hq).analyticOnNhd isOpen_compl_singleton
 
-/-- For `‖q‖ < 1` and nonzero `c` and `z`, `w ↦ Θ_q(c * w)` is complex analytic at `z`. -/
+/-- For $`\|q\| < 1` and nonzero {lean}`c` and {lean}`z`, $`w \mapsto \Theta_q(c \cdot w)` is
+complex analytic at {lean}`z`. -/
 theorem analyticAt_multTheta_const_mul {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0)
     (hz : z ≠ 0) : AnalyticAt ℂ (fun w : ℂ ↦ multTheta q (c * w)) z :=
   (analyticOnNhd_multTheta hq (c * z) (mul_ne_zero hc hz)).comp
     (analyticAt_const.mul analyticAt_id)
 
-/-- For `‖q‖ < 1` and nonzero `c` and `z`, `w ↦ Θ_q(w / c)` is complex analytic at `z`. -/
+/-- For $`\|q\| < 1` and nonzero {lean}`c` and {lean}`z`, $`w \mapsto \Theta_q(w / c)` is complex
+analytic at {lean}`z`. -/
 theorem analyticAt_multTheta_div {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) (hz : z ≠ 0) :
     AnalyticAt ℂ (fun w : ℂ ↦ multTheta q (w / c)) z := by
   simpa only [div_eq_inv_mul] using analyticAt_multTheta_const_mul hq (inv_ne_zero hc) hz
 
-/-- The derivative of `Θ_q` at `z = -1` is `(∏_{n ≥ 1} (1 - qⁿ))³`. -/
+/-- The derivative of $`\Theta_q` at $`z = -1` is $`(\prod_{n \ge 1} (1 - q^n))^3`. -/
 theorem hasDerivAt_multTheta_neg_one {q : ℂ} (hq : ‖q‖ < 1) :
     HasDerivAt (multTheta q) ((∏' n : ℕ, (1 - q ^ (n + 1))) ^ 3) (-1) := by
   have h1 := ((hasDerivAt_qTheta_one hq).comp_of_eq (-1 : ℂ) (hasDerivAt_neg (-1 : ℂ))
@@ -353,8 +365,8 @@ theorem hasDerivAt_multTheta_neg_one {q : ℂ} (hq : ‖q‖ < 1) :
     (mem_compl_singleton_iff.mpr (by norm_num : (-1 : ℂ) ≠ 0))] with z hz
   exact multTheta_eq_qTheta_mul_tprod hq hz
 
-/-- For `‖q‖ < 1`, every zero of `Θ_q` has nonzero derivative. At `q = 0` it is the zero `-1` of
-`Θ_0(z) = 1 + z`. -/
+/-- For $`\|q\| < 1`, every zero of $`\Theta_q` has nonzero derivative. At $`q = 0` it is the zero
+$`-1` of $`\Theta_0(z) = 1 + z`. -/
 theorem deriv_multTheta_ne_zero_of_eq_zero {q z : ℂ} (hq : ‖q‖ < 1)
     (hzero : multTheta q z = 0) : deriv (multTheta q) z ≠ 0 := by
   rcases eq_or_ne q 0 with rfl | hq₀
@@ -375,7 +387,7 @@ theorem deriv_multTheta_ne_zero_of_eq_zero {q z : ℂ} (hq : ‖q‖ < 1)
       (pow_ne_zero 3 (tprod_one_sub_pow_ne_zero hq))
   exact right_ne_zero_of_mul hprod
 
-/-- At every zero `z` of `Θ_q`, the meromorphic order of `Θ_q` is `1`. -/
+/-- At every zero {lean}`z` of $`\Theta_q`, the meromorphic order of $`\Theta_q` is $`1`. -/
 theorem meromorphicOrderAt_multTheta_of_eq_zero {q z : ℂ} (hq : ‖q‖ < 1)
     (hzero : multTheta q z = 0) : meromorphicOrderAt (multTheta q) z = (1 : ℤ) := by
   have ha : AnalyticAt ℂ (multTheta q) z :=
@@ -386,8 +398,9 @@ theorem meromorphicOrderAt_multTheta_of_eq_zero {q z : ℂ} (hq : ‖q‖ < 1)
   simp
 
 open Classical in
-/-- On `ℂˣ`, the meromorphic order of `Θ_q` at `z` is `1` when `z ∈ -q^ℤ` and `0` otherwise. At
-`q = 0` this is the simple zero `-1 = -(0 ^ 0)` of `Θ_0(z) = 1 + z`. -/
+/-- On $`\mathbb{C}^x`, the meromorphic order of $`\Theta_q` at {lean}`z` is $`1` when
+$`z \in -q^{\mathbb{Z}}` and $`0` otherwise. At $`q = 0` this is the simple zero $`-1 = -(0^0)` of
+$`\Theta_0(z) = 1 + z`. -/
 theorem meromorphicOrderAt_multTheta {q z : ℂ} (hq : ‖q‖ < 1) (hz : z ≠ 0) :
     meromorphicOrderAt (multTheta q) z = if ∃ k : ℤ, z = -(q ^ k) then (1 : ℤ) else 0 := by
   split_ifs with h
@@ -398,8 +411,8 @@ theorem meromorphicOrderAt_multTheta {q z : ℂ} (hq : ‖q‖ < 1) (hz : z ≠ 
   simp
 
 open Classical in
-/-- On `ℂˣ`, for `c ≠ 0`, the meromorphic order of `w ↦ Θ_q(c * w)` at `z` is `1` when
-`c * z ∈ -q^ℤ` and `0` otherwise. -/
+/-- On $`\mathbb{C}^x`, for $`c \ne 0`, the meromorphic order of $`w \mapsto \Theta_q(c \cdot w)` at
+{lean}`z` is $`1` when $`c \cdot z \in -q^{\mathbb{Z}}` and $`0` otherwise. -/
 theorem meromorphicOrderAt_multTheta_const_mul {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0)
     (hz : z ≠ 0) :
     meromorphicOrderAt (fun w : ℂ ↦ multTheta q (c * w)) z =
@@ -411,16 +424,17 @@ theorem meromorphicOrderAt_multTheta_const_mul {q c z : ℂ} (hq : ‖q‖ < 1) 
   rw [hcomp, meromorphicOrderAt_multTheta hq (mul_ne_zero hc hz)]
 
 open Classical in
-/-- On `ℂˣ`, for `c ≠ 0`, the meromorphic order of `w ↦ Θ_q(w / c)` at `z` is `1` when
-`z / c ∈ -q^ℤ` and `0` otherwise. -/
+/-- On $`\mathbb{C}^x`, for $`c \ne 0`, the meromorphic order of $`w \mapsto \Theta_q(w / c)` at
+{lean}`z` is $`1` when $`z / c \in -q^{\mathbb{Z}}` and $`0` otherwise. -/
 theorem meromorphicOrderAt_multTheta_div {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) (hz : z ≠ 0) :
     meromorphicOrderAt (fun w : ℂ ↦ multTheta q (w / c)) z =
       if ∃ k : ℤ, z / c = -(q ^ k) then (1 : ℤ) else 0 := by
   simpa only [div_eq_inv_mul] using meromorphicOrderAt_multTheta_const_mul hq (inv_ne_zero hc) hz
 
 open Classical in
-/-- On `ℂˣ`, for `c ≠ 0` and `n : ℕ`, the meromorphic order of `w ↦ Θ_q(w / c) ^ n` at `z` is
-`n` when `z / c ∈ -q^ℤ` and `0` otherwise. -/
+/-- On $`\mathbb{C}^x`, for $`c \ne 0` and $`n : \mathbb{N}`, the meromorphic order of
+$`w \mapsto \Theta_q(w / c)^n` at {lean}`z` is {lean}`n` when $`z / c \in -q^{\mathbb{Z}}` and $`0`
+otherwise. -/
 theorem meromorphicOrderAt_multTheta_div_pow {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0)
     (hz : z ≠ 0) (n : ℕ) :
     meromorphicOrderAt (fun w : ℂ ↦ multTheta q (w / c) ^ n) z =
@@ -433,7 +447,7 @@ theorem meromorphicOrderAt_multTheta_div_pow {q c z : ℂ} (hq : ‖q‖ < 1) (h
 
 end ComplexTheta
 
-/-! ### The q-character `e_c(z) = Θ_q(z) / Θ_q(c z)` -/
+/-! ### The q-character $`e_c(z) = \Theta_q(z) / \Theta_q(c z)` -/
 
 section QChar
 
@@ -441,17 +455,18 @@ section NormedField
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 
-/-- The **q-character** `e_c(z) = Θ_q(z) / Θ_q(c z)`, solving the rank-one constant system
-`e_c(q z) = c e_c(z)` for nonzero `q`, `c`, and `z`. -/
+/-- The *q-character* $`e_c(z) = \Theta_q(z) / \Theta_q(c z)`, solving the rank-one constant system
+$`e_c(q z) = c e_c(z)` for nonzero {lean}`q`, {lean}`c`, and {lean}`z`. -/
 def qChar (q c z : 𝕜) : 𝕜 :=
   multTheta q z / multTheta q (c * z)
 
-/-- The defining formula `e_c(z) = Θ_q(z) / Θ_q(c z)` for the `q`-character. -/
+/-- The defining formula $`e_c(z) = \Theta_q(z) / \Theta_q(c z)` for the {lean}`q`-character. -/
 theorem qChar_def (q c z : 𝕜) :
     qChar q c z = multTheta q z / multTheta q (c * z) :=
   (rfl)
 
-/-- Iterated shift equation: `e_c(q^k z) = c^k e_c(z)` for nonzero `q`, `c`, and `z`. -/
+/-- Iterated shift equation: $`e_c(q^k z) = c^k e_c(z)` for nonzero {lean}`q`, {lean}`c`, and
+{lean}`z`. -/
 theorem qChar_zpow_mul {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (hz : z ≠ 0) (k : ℤ) :
     qChar q c (q ^ k * z) = c ^ k * qChar q c z := by
   rw [qChar_def, qChar_def, multTheta_zpow_mul hq₀ hz k, mul_left_comm c (q ^ k) z,
@@ -459,12 +474,13 @@ theorem qChar_zpow_mul {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (hz : z �
   field_simp
   rw [mul_assoc (multTheta q z), ← zpow_add₀ hc, neg_add_cancel, zpow_zero, mul_one]
 
-/-- Shift equation: `e_c(q z) = c e_c(z)` for nonzero `q`, `c`, and `z`. -/
+/-- Shift equation: $`e_c(q z) = c e_c(z)` for nonzero {lean}`q`, {lean}`c`, and {lean}`z`. -/
 theorem qChar_mul_left {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (hz : z ≠ 0) :
     qChar q c (q * z) = c * qChar q c z := by
   simpa using qChar_zpow_mul hq₀ hc hz 1
 
-/-- Parameter-shift equation: `e_{q c}(z) = c z e_c(z)` for nonzero `q`, `c`, and `z`. -/
+/-- Parameter-shift equation: $`e_{q c}(z) = c z e_c(z)` for nonzero {lean}`q`, {lean}`c`, and
+{lean}`z`. -/
 theorem qChar_mul_param_left {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (hz : z ≠ 0) :
     qChar q (q * c) z = c * z * qChar q c z := by
   rw [qChar_def, qChar_def, mul_assoc q c z, multTheta_mul_left hq₀ (mul_ne_zero hc hz)]
@@ -472,28 +488,29 @@ theorem qChar_mul_param_left {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (hz
   · simp [h]
   · field_simp
 
-/-- At `c = 1`, `e_1(z) = 1` wherever `Θ_q(z) ≠ 0`. -/
+/-- At $`c = 1`, $`e_1(z) = 1` wherever $`\Theta_q(z) \ne 0`. -/
 @[simp]
 theorem qChar_one {q z : 𝕜} (hθ : multTheta q z ≠ 0) :
     qChar q 1 z = 1 := by
   rw [qChar_def, one_mul, div_self hθ]
 
-/-- If neither `z` nor `c z` lies in `-q^ℤ`, then the `q`-character `e_c(z)` is nonzero. -/
+/-- If neither {lean}`z` nor {lean}`c * z` lies in $`-q^{\mathbb{Z}}`, then the {lean}`q`-character
+$`e_c(z)` is nonzero. -/
 theorem qChar_ne_zero [CompleteSpace 𝕜] {q c z : 𝕜} (hq : ‖q‖ < 1)
     (h₁ : ∀ k : ℤ, z ≠ -(q ^ k)) (h₂ : ∀ k : ℤ, c * z ≠ -(q ^ k)) : qChar q c z ≠ 0 :=
   div_ne_zero (multTheta_ne_zero hq h₁) (multTheta_ne_zero hq h₂)
 
-/-- The elliptic factor `e_c(z) e_d(z) / e_{c d}(z)` comparing the tensor product of two
-`q`-characters with the `q`-character of the product parameter. -/
+/-- The elliptic factor $`e_c(z) e_d(z) / e_{c d}(z)` comparing the tensor product of two
+{lean}`q`-characters with the {lean}`q`-character of the product parameter. -/
 def qCharEllipticFactor (q c d z : 𝕜) : 𝕜 :=
   qChar q c z * qChar q d z / qChar q (c * d) z
 
-/-- The defining formula for the elliptic factor of two `q`-characters. -/
+/-- The defining formula for the elliptic factor of two {lean}`q`-characters. -/
 theorem qCharEllipticFactor_def (q c d z : 𝕜) :
     qCharEllipticFactor q c d z = qChar q c z * qChar q d z / qChar q (c * d) z :=
   (rfl)
 
-/-- The elliptic factor `e_c(z) e_d(z) / e_{c d}(z)` is invariant under `z ↦ q^k z`. -/
+/-- The elliptic factor $`e_c(z) e_d(z) / e_{c d}(z)` is invariant under $`z \mapsto q^k z`. -/
 theorem qCharEllipticFactor_zpow_mul {q c d z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0)
     (hz : z ≠ 0) (k : ℤ) :
     qCharEllipticFactor q c d (q ^ k * z) = qCharEllipticFactor q c d z := by
@@ -504,7 +521,7 @@ theorem qCharEllipticFactor_zpow_mul {q c d z : 𝕜} (hq₀ : q ≠ 0) (hc : c 
   · simp [hcd]
   · field_simp
 
-/-- The elliptic factor `e_c(z) e_d(z) / e_{c d}(z)` is invariant under `z ↦ q z`. -/
+/-- The elliptic factor $`e_c(z) e_d(z) / e_{c d}(z)` is invariant under $`z \mapsto q z`. -/
 theorem qCharEllipticFactor_mul_left {q c d z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0)
     (hz : z ≠ 0) :
     qCharEllipticFactor q c d (q * z) = qCharEllipticFactor q c d z := by
@@ -514,7 +531,7 @@ end NormedField
 
 section ComplexChar
 
-/-- For `‖q‖ < 1` and `c ≠ 0`, `z ↦ e_c(z)` is meromorphic on `ℂˣ`. -/
+/-- For $`\|q\| < 1` and $`c \ne 0`, $`z \mapsto e_c(z)` is meromorphic on $`\mathbb{C}^x`. -/
 theorem meromorphicOn_qChar {q c : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) :
     MeromorphicOn (qChar q c) {0}ᶜ := by
   intro z hz
@@ -523,14 +540,14 @@ theorem meromorphicOn_qChar {q c : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) :
     (analyticAt_multTheta_const_mul hq hc hz).meromorphicAt
   exact h1.div h2
 
-/-- Away from the zeros of `Θ_q(c z)`, `z ↦ e_c(z)` is analytic on `ℂˣ`. -/
+/-- Away from the zeros of $`\Theta_q(c z)`, $`z \mapsto e_c(z)` is analytic on $`\mathbb{C}^x`. -/
 theorem analyticAt_qChar {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) (hz : z ≠ 0)
     (hcz : multTheta q (c * z) ≠ 0) : AnalyticAt ℂ (qChar q c) z :=
   (analyticOnNhd_multTheta hq z hz).div (analyticAt_multTheta_const_mul hq hc hz) hcz
 
 open Classical in
-/-- The case `z ≠ 0` of `TauCeti.meromorphicOrderAt_qChar`: the order of `e_c` at `z` is that of
-`Θ_q` at `z` minus that of `Θ_q` at `c z`. -/
+/-- The case $`z \ne 0` of {forward}`TauCeti.meromorphicOrderAt_qChar`: the order of $`e_c` at
+{lean}`z` is that of $`\Theta_q` at {lean}`z` minus that of $`\Theta_q` at {lean}`c * z`. -/
 private theorem meromorphicOrderAt_qChar_of_ne_zero {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0)
     (hz : z ≠ 0) :
     meromorphicOrderAt (qChar q c) z =
@@ -543,9 +560,10 @@ private theorem meromorphicOrderAt_qChar_of_ne_zero {q c z : ℂ} (hq : ‖q‖ 
     meromorphicOrderAt_multTheta hq hz, meromorphicOrderAt_multTheta_const_mul hq hc hz]
   split_ifs <;> simp
 
-/-- For `0 < ‖q‖ < 1`, `e_c` is not meromorphic at `0`. It vanishes at the points `-q^n → 0`. But
-`e_c(q^n w)` vanishes exactly when `e_c(w)` does, and the order of `e_c` at `1` is finite, so it
-does not vanish on a punctured neighbourhood of `0`. At `c = 0` this is about `e_0 = Θ_q`. -/
+/-- For $`0 < \|q\| < 1`, $`e_c` is not meromorphic at $`0`. It vanishes at the points
+$`-q^n \to 0`. But $`e_c(q^n w)` vanishes exactly when $`e_c(w)` does, and the order of $`e_c` at
+$`1` is finite, so it does not vanish on a punctured neighbourhood of $`0`. At $`c = 0` this is
+about $`e_0 = \Theta_q`. -/
 theorem not_meromorphicAt_qChar_zero {q c : ℂ} (hq : ‖q‖ < 1) (hq₀ : q ≠ 0) :
     ¬MeromorphicAt (qChar q c) 0 := by
   have hΘ (n : ℕ) (z : ℂ) : multTheta q (q ^ n * z) = 0 ↔ multTheta q z = 0 := by
@@ -578,9 +596,10 @@ theorem not_meromorphicAt_qChar_zero {q c : ℂ} (hq : ‖q‖ < 1) (hq₀ : q �
   exact hn ((hshift n (-1)).mpr (by simp [qChar_def]))
 
 open Classical in
-/-- The meromorphic order of `e_c` at `z` is `1_{z ∈ -q^ℤ} - 1_{c z ∈ -q^ℤ}`. At `z = 0` the two
-indicators agree and the order is `0`: for `q = 0`, `e_c(w) = (1 + w) / (1 + c w)` is `1` there,
-and otherwise `e_c` is not meromorphic at `0` (`TauCeti.not_meromorphicAt_qChar_zero`). -/
+/-- The meromorphic order of $`e_c` at {lean}`z` is
+$`1_{z \in -q^{\mathbb{Z}}} - 1_{c z \in -q^{\mathbb{Z}}}`. At $`z = 0` the two indicators agree and
+the order is $`0`: for $`q = 0`, $`e_c(w) = (1 + w) / (1 + c w)` is $`1` there, and otherwise $`e_c`
+is not meromorphic at $`0` ({name}`TauCeti.not_meromorphicAt_qChar_zero`). -/
 theorem meromorphicOrderAt_qChar {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) :
     meromorphicOrderAt (qChar q c) z =
       (((if ∃ k : ℤ, z = -(q ^ k) then (1 : ℤ) else 0) -
@@ -597,8 +616,8 @@ theorem meromorphicOrderAt_qChar {q c z : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0)
   rw [ha.meromorphicOrderAt_eq, ha.analyticOrderAt_eq_zero.mpr (by simp [qChar_def])]
   simp
 
-/-- For `‖q‖ < 1` and nonzero `c, d`, the elliptic factor `e_c e_d / e_{c d}` is meromorphic on
-`ℂˣ`. -/
+/-- For $`\|q\| < 1` and nonzero $`c, d`, the elliptic factor $`e_c e_d / e_{c d}` is meromorphic on
+$`\mathbb{C}^x`. -/
 theorem meromorphicOn_qCharEllipticFactor {q c d : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) (hd : d ≠ 0) :
     MeromorphicOn (qCharEllipticFactor q c d) {0}ᶜ := by
   rw [funext (qCharEllipticFactor_def q c d)]
@@ -609,26 +628,28 @@ end ComplexChar
 
 end QChar
 
-/-! ### The q-logarithm `ℓ_q(z) = -z Θ'_q(z) / Θ_q(z)` -/
+/-! ### The q-logarithm $`\mathcal{l}_q(z) = -z \Theta'_q(z) / \Theta_q(z)` -/
 
 section QLog
 
-/-- The **q-logarithm** `ℓ_q(z) = -z Θ'_q(z) / Θ_q(z)`. For `0 < ‖q‖ < 1` and `z ≠ 0`,
-the pointwise shift `ℓ_q(q z) = ℓ_q(z) + 1` holds wherever `Θ_q(z) ≠ 0`. -/
+/-- The *q-logarithm* $`\mathcal{l}_q(z) = -z \Theta'_q(z) / \Theta_q(z)`. For $`0 < \|q\| < 1` and
+$`z \ne 0`, the pointwise shift $`\mathcal{l}_q(q z) = \mathcal{l}_q(z) + 1` holds wherever
+$`\Theta_q(z) \ne 0`. -/
 def qLog (q z : ℂ) : ℂ :=
   -z * deriv (multTheta q) z / multTheta q z
 
-/-- The defining logarithmic-derivative formula `ℓ_q(z) = -z Θ'_q(z) / Θ_q(z)`. -/
+/-- The defining logarithmic-derivative formula $`\mathcal{l}_q(z) = -z \Theta'_q(z) / \Theta_q(z)`.
+-/
 theorem qLog_def (q z : ℂ) :
     qLog q z = -z * deriv (multTheta q) z / multTheta q z :=
   (rfl)
 
-/-- Expression of `ℓ_q(z)` in terms of `logDeriv (multTheta q)`. -/
+/-- Expression of $`\mathcal{l}_q(z)` in terms of {lean}`logDeriv (multTheta q)`. -/
 theorem qLog_eq_neg_mul_logDeriv (q z : ℂ) :
     qLog q z = -z * logDeriv (multTheta q) z := by
   rw [qLog_def, logDeriv_apply, mul_div_assoc]
 
-/-- For `‖q‖ < 1`, `ℓ_q` is meromorphic on `ℂˣ`. -/
+/-- For $`\|q\| < 1`, $`\mathcal{l}_q` is meromorphic on $`\mathbb{C}^x`. -/
 theorem meromorphicOn_qLog {q : ℂ} (hq : ‖q‖ < 1) :
     MeromorphicOn (qLog q) {0}ᶜ := by
   intro z hz
@@ -636,13 +657,14 @@ theorem meromorphicOn_qLog {q : ℂ} (hq : ‖q‖ < 1) :
     (analyticAt_id.neg.mul (analyticOnNhd_multTheta hq z hz).deriv).meromorphicAt
   exact h1.div (analyticOnNhd_multTheta hq z hz).meromorphicAt
 
-/-- Away from the zeros of `Θ_q`, `ℓ_q` is analytic on `ℂˣ`. -/
+/-- Away from the zeros of $`\Theta_q`, $`\mathcal{l}_q` is analytic on $`\mathbb{C}^x`. -/
 theorem analyticAt_qLog {q z : ℂ} (hq : ‖q‖ < 1) (hz : z ≠ 0) (hθ : multTheta q z ≠ 0) :
     AnalyticAt ℂ (qLog q) z :=
   (analyticAt_id.neg.mul (analyticOnNhd_multTheta hq z hz).deriv).div
     (analyticOnNhd_multTheta hq z hz) hθ
 
-/-- The `q`-difference equation `ℓ_q(q z) = ℓ_q(z) + 1` away from the zeros of `Θ_q`. -/
+/-- The {lean}`q`-difference equation $`\mathcal{l}_q(q z) = \mathcal{l}_q(z) + 1` away from the
+zeros of $`\Theta_q`. -/
 theorem qLog_mul_left {q z : ℂ} (hq : ‖q‖ < 1) (hq₀ : q ≠ 0) (hz : z ≠ 0)
     (hθ : multTheta q z ≠ 0) :
     qLog q (q * z) = qLog q z + 1 := by
@@ -668,7 +690,8 @@ private theorem qLog_div_q_left {q z : ℂ} (hq : ‖q‖ < 1) (hq₀ : q ≠ 0)
   rw [← mul_assoc, mul_inv_cancel₀ hq₀, one_mul] at h
   exact eq_sub_of_add_eq h.symm
 
-/-- Iterated `q`-difference equation `ℓ_q(q^k z) = ℓ_q(z) + k` away from the zeros of `Θ_q`. -/
+/-- Iterated {lean}`q`-difference equation $`\mathcal{l}_q(q^k z) = \mathcal{l}_q(z) + k` away from
+the zeros of $`\Theta_q`. -/
 theorem qLog_zpow_mul {q z : ℂ} (hq : ‖q‖ < 1) (hq₀ : q ≠ 0) (hz : z ≠ 0)
     (hθ : multTheta q z ≠ 0) (k : ℤ) :
     qLog q (q ^ k * z) = qLog q z + k := by
@@ -691,8 +714,9 @@ theorem qLog_zpow_mul {q z : ℂ} (hq : ‖q‖ < 1) (hq₀ : q ≠ 0) (hz : z �
     push_cast
     ring
 
-/-- Near any zero `z₀` of `Θ_q`, `ℓ_q(z) + z₀ / (z - z₀)` extends analytically across `z₀`.
-Thus `ℓ_q` has a simple pole at `z₀` with residue `-z₀`. -/
+/-- Near any zero {lean}`z₀` of $`\Theta_q`, $`\mathcal{l}_q(z) + z_0 / (z - z_0)` extends
+analytically across {lean}`z₀`. Thus $`\mathcal{l}_q` has a simple pole at {lean}`z₀` with residue
+$`-z_0`. -/
 theorem exists_analyticAt_qLog_add_div {q z₀ : ℂ} (hq : ‖q‖ < 1) (hzero : multTheta q z₀ = 0) :
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g z₀ ∧ (fun z ↦ qLog q z + z₀ / (z - z₀)) =ᶠ[𝓝[≠] z₀] g := by
   have hm : MeromorphicAt (multTheta q) z₀ :=
@@ -710,7 +734,8 @@ theorem exists_analyticAt_qLog_add_div {q z₀ : ℂ} (hq : ‖q‖ < 1) (hzero 
   field_simp
   ring
 
-/-- Near any zero `z₀` of `Θ_q`, `(z - z₀) * ℓ_q(z) → -z₀` as `z → z₀`. -/
+/-- Near any zero {lean}`z₀` of $`\Theta_q`, $`(z - z_0) \cdot \mathcal{l}_q(z) \to -z_0` as
+$`z \to z_0`. -/
 theorem tendsto_sub_mul_qLog {q z₀ : ℂ} (hq : ‖q‖ < 1) (hzero : multTheta q z₀ = 0) :
     Tendsto (fun z ↦ (z - z₀) * qLog q z) (𝓝[≠] z₀) (𝓝 (-z₀)) := by
   have hm := (analyticOnNhd_multTheta hq z₀ (ne_zero_of_multTheta_eq_zero hzero)).meromorphicAt
@@ -722,7 +747,8 @@ theorem tendsto_sub_mul_qLog {q z₀ : ℂ} (hq : ‖q‖ < 1) (hzero : multThet
     (continuous_neg.tendsto z₀).mono_left nhdsWithin_le_nhds
   simpa only [qLog_eq_neg_mul_logDeriv, mul_left_comm, mul_one] using hneg.mul h
 
-/-- At every zero `z₀` of `Θ_q`, `ℓ_q` has meromorphic order `-1` (a simple pole). -/
+/-- At every zero {lean}`z₀` of $`\Theta_q`, $`\mathcal{l}_q` has meromorphic order $`-1` (a simple
+pole). -/
 theorem meromorphicOrderAt_qLog_of_multTheta_eq_zero {q z₀ : ℂ} (hq : ‖q‖ < 1)
     (hzero : multTheta q z₀ = 0) : meromorphicOrderAt (qLog q) z₀ = (-1 : ℤ) := by
   have hz₀ := ne_zero_of_multTheta_eq_zero hzero

@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # Imaginary zeros of an Euler factor
 
-For a positive real base `q ≠ 1`, the factor `1 - q^(-it)` vanishes at the integer multiples
-of `2π / log q`. For `q = 0` the same formula gives only `t = 0` by total division.
+For a positive real base $`q \ne 1`, the factor $`1 - q^{-it}` vanishes at the integer multiples
+of $`2\pi / \log q`. For $`q = 0` the same formula gives only $`t = 0` by total division.
 -/
 
 public section

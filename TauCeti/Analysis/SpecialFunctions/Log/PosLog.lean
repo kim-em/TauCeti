@@ -9,57 +9,64 @@ public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the positive part of the logarithm
 
-On `[0, ∞)` the positive part of the logarithm lies below the line `x ↦ exp (-1) * x`, which is
-tangent to `log` at `x = e`. Integrated against a probability measure, this linear bound is what
-controls the mean of `log⁺` by `log⁺` of the mean up to the additive constant `exp (-1)`.
+On $`[0, \infty)` the positive part of the logarithm lies below the line
+$`x \mapsto \exp (-1) \cdot x`, which is tangent to $`\log` at $`x = e`. Integrated against a
+probability measure, this linear bound is what controls the mean of $`\log^+` by $`\log^+` of the
+mean up to the additive constant $`\exp (-1)`.
 
-The positive part of the logarithm is `1`-Lipschitz on all of `ℝ`: it is `log (max 1 |x|)`, and
-`log` is `1`-Lipschitz on `[1, ∞)` (`Real.abs_log_sub_log_le`).
+The positive part of the logarithm is $`1`-Lipschitz on all of $`\mathbb{R}`: it is
+{forward_lean (ns := Real)}`log (max 1 |x|)`, and $`\log` is $`1`-Lipschitz on $`[1, \infty)`
+({name}`Real.abs_log_sub_log_le`).
 
-Off the unit circle, `-log ‖1 - w‖` for complex `w` is at most the logarithmic singularity
-`log⁺ (1 / |1 - ‖w‖|)` of the modulus. Summed over the zeros of a product, this is the
+Off the unit circle, $`-\log \|1 - w\|` for complex $`w` is at most the logarithmic singularity
+$`\log^+ (1 / |1 - \|w\||)` of the modulus. Summed over the zeros of a product, this is the
 singularity that a choice of good radius has to control.
 
-For a fixed `y ≥ 0` the function `x ↦ x * (1 + log⁺ (y / x))` is nondecreasing on `[0, ∞)`,
-although `log⁺ (y / x)` is nonincreasing. This is the right-hand side of logarithmic interpolation
-inequalities, where `x` is a weak norm and `y` a strong norm, so both norms may be replaced there
-by upper bounds.
+For a fixed $`y \ge 0` the function $`x \mapsto x \cdot (1 + \log^+ (y / x))` is nondecreasing on
+$`[0, \infty)`, although $`\log^+ (y / x)` is nonincreasing. This is the right-hand side of
+logarithmic interpolation inequalities, where $`x` is a weak norm and $`y` a strong norm, so both
+norms may be replaced there by upper bounds.
 
-Since `|log t| = log⁺ t + log⁺ t⁻¹`, the bound `log (1 + t) ≤ log⁺ t + log 2` gives
-`log (1 + t) ≤ |log t| + log 2`, which controls a logarithmic moment by a two-sided logarithm.
+Since $`|\log t| = \log^+ t + \log^+ t^{-1}`, the bound $`\log (1 + t) \le \log^+ t + \log 2` gives
+$`\log (1 + t) \le |\log t| + \log 2`, which controls a logarithmic moment by a two-sided logarithm.
 
 ## Main results
 
-* `Real.posLog_le_exp_neg_one_mul`: `log⁺ x ≤ exp (-1) * x` for `0 ≤ x`.
-* `Real.lipschitzWith_posLog`: `|log⁺ x - log⁺ y| ≤ |x - y|`.
-* `Real.mul_one_add_posLog_div_mono`: `x * (1 + log⁺ (y / x)) ≤ x' * (1 + log⁺ (y' / x'))` for
-  `0 ≤ x ≤ x'` and `0 ≤ y ≤ y'`.
-* `Real.mul_one_add_posLog_div_le_one_add`: `x * (1 + log⁺ (y / x)) ≤ 1 + x * (1 + log⁺ y)` for
-  `0 ≤ x`.
-* `Real.mul_one_add_posLog_inv_nonneg`, `Real.mul_one_add_posLog_inv_of_le_one`,
-  `Real.continuousOn_mul_one_add_posLog_inv`, `Real.monotoneOn_mul_one_add_posLog_inv` and
-  `Real.mul_one_add_posLog_inv_le`: the log-Lipschitz modulus `r * (1 + log⁺ r⁻¹)` is nonnegative
-  on `[0, ∞)`, it is `r * (1 - log r)` on `[0, 1]`, it is continuous and nondecreasing on
-  `[0, ∞)`, and it lies below the affine function `(1 - log ε) * (r + ε)` for every
-  `ε ∈ (0, 1]`. In particular it tends to `0` at `0⁺`
-  (`Real.tendsto_mul_one_add_posLog_inv_nhdsGE_zero`).
-* `Real.mul_one_add_posLog_inv_le_three_mul_sqrt`: on `[0, 1]` the log-Lipschitz modulus is at
-  most `3 √r`.
-* `Real.log_one_add_le_abs_log_add_log_two`: `log (1 + t) ≤ |log t| + log 2`.
-* `Complex.neg_log_norm_one_sub_le_posLog_one_div_abs_one_sub_norm`:
-  `-log ‖1 - w‖ ≤ log⁺ (1 / |1 - ‖w‖|)` for `‖w‖ ≠ 1`.
+* {forward}`Real.posLog_le_exp_neg_one_mul`: $`\log^+ x \le \exp (-1) \cdot x` for $`0 \le x`.
+* {forward}`Real.lipschitzWith_posLog`: $`|\log^+ x - \log^+ y| \le |x - y|`.
+* {forward}`Real.mul_one_add_posLog_div_mono`:
+  $`x \cdot (1 + \log^+ (y / x)) \le x' \cdot (1 + \log^+ (y' / x'))` for $`0 \le x \le x'` and
+  $`0 \le y \le y'`.
+* {forward}`Real.mul_one_add_posLog_div_le_one_add`:
+  $`x \cdot (1 + \log^+ (y / x)) \le 1 + x \cdot (1 + \log^+ y)` for $`0 \le x`.
+* {forward}`Real.mul_one_add_posLog_inv_nonneg`, {forward}`Real.mul_one_add_posLog_inv_of_le_one`,
+  {forward}`Real.continuousOn_mul_one_add_posLog_inv`,
+  {forward}`Real.monotoneOn_mul_one_add_posLog_inv` and {forward}`Real.mul_one_add_posLog_inv_le`:
+  the log-Lipschitz modulus $`r \cdot (1 + \log^+ r^{-1})` is nonnegative on $`[0, \infty)`, it is
+  $`r \cdot (1 - \log r)` on $`[0, 1]`, it is continuous and nondecreasing on $`[0, \infty)`, and it
+  lies below the affine function $`(1 - \log \varepsilon) \cdot (r + \varepsilon)` for every
+  $`\varepsilon \in (0, 1]`. In particular it tends to $`0` at $`0^+`
+  ({forward}`Real.tendsto_mul_one_add_posLog_inv_nhdsGE_zero`).
+* {forward}`Real.mul_one_add_posLog_inv_le_three_mul_sqrt`: on $`[0, 1]` the log-Lipschitz modulus
+  is at most $`3 \sqrt{r}`.
+* {forward}`Real.log_one_add_le_abs_log_add_log_two`: $`\log (1 + t) \le |\log t| + \log 2`.
+* {forward}`Complex.neg_log_norm_one_sub_le_posLog_one_div_abs_one_sub_norm`:
+  $`-\log \|1 - w\| \le \log^+ (1 / |1 - \|w\||)` for $`\|w\| \ne 1`.
 -/
 
 public section
 
 namespace Real
 
-/-- The positive part of the logarithm is at most `exp (-1)` times its argument on `[0, ∞)`:
-the line through the origin tangent to `log` touches it at `x = e`. -/
+/-- The positive part of the logarithm is at most {lean}`exp (-1)` times its argument on
+$`[0, \infty)`: the line through the origin tangent to {name}`log` touches it at $`x = e`. -/
 theorem posLog_le_exp_neg_one_mul {x : ℝ} (hx : 0 ≤ x) : log⁺ x ≤ exp (-1) * x := by
   rcases hx.eq_or_lt with rfl | hx
   · simp
@@ -67,7 +74,7 @@ theorem posLog_le_exp_neg_one_mul {x : ℝ} (hx : 0 ≤ x) : log⁺ x ≤ exp (-
   have h := mul_exp_neg_le_exp_neg_one (log x)
   rwa [exp_neg, exp_log hx, ← div_eq_mul_inv, div_le_iff₀ hx] at h
 
-/-- The positive part of the logarithm is `1`-Lipschitz on `ℝ`. -/
+/-- The positive part of the logarithm is $`1`-Lipschitz on $`\mathbb{R}`. -/
 theorem lipschitzWith_posLog : LipschitzWith 1 log⁺ := by
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
   rw [NNReal.coe_one, one_mul, dist_eq, dist_eq, ← posLog_abs x, ← posLog_abs y,
@@ -77,8 +84,8 @@ theorem lipschitzWith_posLog : LipschitzWith 1 log⁺ := by
     exact (abs_max_sub_max_le_abs _ _ _).trans (abs_abs_sub_abs_le _ _)
   exact (abs_log_sub_log_le (le_max_left _ _) (le_max_left _ _)).trans hmax
 
-/-- The function `(x, y) ↦ x * (1 + log⁺ (y / x))` is nondecreasing in both variables on
-`[0, ∞)`. At `x = 0` it is `0`. -/
+/-- The function $`(x, y) \mapsto x \cdot (1 + \log^+ (y / x))` is nondecreasing in both variables
+on $`[0, \infty)`. At $`x = 0` it is $`0`. -/
 theorem mul_one_add_posLog_div_mono {x x' y y' : ℝ} (hx : 0 ≤ x) (hxx' : x ≤ x') (hy : 0 ≤ y)
     (hyy' : y ≤ y') : x * (1 + log⁺ (y / x)) ≤ x' * (1 + log⁺ (y' / x')) := by
   rcases hx.eq_or_lt with rfl | hx
@@ -101,8 +108,8 @@ theorem mul_one_add_posLog_div_mono {x x' y y' : ℝ} (hx : 0 ≤ x) (hxx' : x �
     _ ≤ x' * log⁺ (y' / x') + x' := by gcongr; exact posLog_nonneg
     _ = x' * (1 + log⁺ (y' / x')) := by ring
 
-/-- Removing the denominator from the logarithm in `x * (1 + log⁺ (y / x))` costs at most `1`,
-since `x * log⁺ x⁻¹ ≤ 1`. -/
+/-- Removing the denominator from the logarithm in $`x \cdot (1 + \log^+ (y / x))` costs at most
+$`1`, since $`x \cdot \log^+ x^{-1} \le 1`. -/
 theorem mul_one_add_posLog_div_le_one_add {x : ℝ} (hx : 0 ≤ x) (y : ℝ) :
     x * (1 + log⁺ (y / x)) ≤ 1 + x * (1 + log⁺ y) := by
   have hinv : x * log⁺ x⁻¹ ≤ 1 := calc
@@ -115,11 +122,12 @@ theorem mul_one_add_posLog_div_le_one_add {x : ℝ} (hx : 0 ≤ x) (y : ℝ) :
     exact posLog_mul
   linarith
 
-/-- The log-Lipschitz modulus `r * (1 + log⁺ r⁻¹)` is nonnegative on `[0, ∞)`. -/
+/-- The log-Lipschitz modulus $`r \cdot (1 + \log^+ r^{-1})` is nonnegative on $`[0, \infty)`. -/
 theorem mul_one_add_posLog_inv_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ r * (1 + log⁺ r⁻¹) :=
   mul_nonneg hr (add_nonneg zero_le_one posLog_nonneg)
 
-/-- On `[0, 1]` the log-Lipschitz modulus `r * (1 + log⁺ r⁻¹)` is `r * (1 - log r)`. -/
+/-- On $`[0, 1]` the log-Lipschitz modulus $`r \cdot (1 + \log^+ r^{-1})` is
+{lean}`r * (1 - log r)`. -/
 theorem mul_one_add_posLog_inv_of_le_one {r : ℝ} (hr : 0 ≤ r) (hr₁ : r ≤ 1) :
     r * (1 + log⁺ r⁻¹) = r * (1 - log r) := by
   rcases hr.eq_or_lt with rfl | hr
@@ -127,7 +135,8 @@ theorem mul_one_add_posLog_inv_of_le_one {r : ℝ} (hr : 0 ≤ r) (hr₁ : r ≤
   rw [posLog_eq_log (by rw [abs_inv, abs_of_pos hr]; exact (one_le_inv₀ hr).2 hr₁), log_inv,
     sub_eq_add_neg]
 
-/-- On `[0, 1]` the log-Lipschitz modulus `r * (1 + log⁺ r⁻¹)` is at most `3 √r`. -/
+/-- On $`[0, 1]` the log-Lipschitz modulus $`r \cdot (1 + \log^+ r^{-1})` is at most $`3 \sqrt{r}`.
+-/
 theorem mul_one_add_posLog_inv_le_three_mul_sqrt {r : ℝ} (hr : 0 ≤ r) (hr₁ : r ≤ 1) :
     r * (1 + log⁺ r⁻¹) ≤ 3 * √r := by
   rcases hr.eq_or_lt with rfl | hpos
@@ -147,8 +156,8 @@ theorem mul_one_add_posLog_inv_le_three_mul_sqrt {r : ℝ} (hr : 0 ≤ r) (hr₁
         rw [mul_add, mul_one, show s * s * (2 * s⁻¹) = 2 * s by field_simp]
     _ ≤ 3 * s := by nlinarith
 
-/-- The log-Lipschitz modulus `r * (1 + log⁺ r⁻¹)` is continuous on `[0, ∞)`, where it equals
-`r + max 0 (negMulLog r)`. -/
+/-- The log-Lipschitz modulus $`r \cdot (1 + \log^+ r^{-1})` is continuous on $`[0, \infty)`, where
+it equals {forward_lean}`r + max 0 (negMulLog r)`. -/
 theorem continuousOn_mul_one_add_posLog_inv :
     ContinuousOn (fun r : ℝ ↦ r * (1 + log⁺ r⁻¹)) (Set.Ici 0) := by
   have h : Continuous fun r : ℝ ↦ r + max 0 (negMulLog r) := by fun_prop
@@ -156,21 +165,21 @@ theorem continuousOn_mul_one_add_posLog_inv :
   simp only [posLog_apply, log_inv, mul_add, mul_one, mul_max_of_nonneg _ _ hr, mul_zero,
     negMulLog_eq_neg, mul_neg]
 
-/-- The log-Lipschitz modulus `r * (1 + log⁺ r⁻¹)` tends to `0` as `r → 0⁺`. -/
+/-- The log-Lipschitz modulus $`r \cdot (1 + \log^+ r^{-1})` tends to $`0` as $`r \to 0^+`. -/
 theorem tendsto_mul_one_add_posLog_inv_nhdsGE_zero :
     Filter.Tendsto (fun r : ℝ ↦ r * (1 + log⁺ r⁻¹)) (nhdsWithin 0 (Set.Ici 0)) (nhds 0) := by
   simpa using (continuousOn_mul_one_add_posLog_inv 0 Set.self_mem_Ici).tendsto
 
-/-- The log-Lipschitz modulus `r * (1 + log⁺ r⁻¹)` is nondecreasing on `[0, ∞)`: it is the case
-`y = 1` of `Real.mul_one_add_posLog_div_mono`. -/
+/-- The log-Lipschitz modulus $`r \cdot (1 + \log^+ r^{-1})` is nondecreasing on $`[0, \infty)`: it
+is the case $`y = 1` of {name}`Real.mul_one_add_posLog_div_mono`. -/
 theorem monotoneOn_mul_one_add_posLog_inv :
     MonotoneOn (fun r : ℝ ↦ r * (1 + log⁺ r⁻¹)) (Set.Ici 0) := fun x hx _ _ hxy ↦ by
   simpa only [one_div] using mul_one_add_posLog_div_mono hx hxy zero_le_one le_rfl
 
-/-- The log-Lipschitz modulus `r * (1 + log⁺ r⁻¹)` lies below the affine function
-`(1 - log ε) * (r + ε)` for every `ε ∈ (0, 1]`. Choosing `ε = min D 1` for the weighted
-integral `D` of `r` gives a substitute for Jensen's inequality, although the modulus is not
-concave on `[0, ∞)`. -/
+/-- The log-Lipschitz modulus $`r \cdot (1 + \log^+ r^{-1})` lies below the affine function
+{lean}`(1 - log ε) * (r + ε)` for every $`\varepsilon \in (0, 1]`. Choosing
+$`\varepsilon = \min D 1` for the weighted integral $`D` of {lean}`r` gives a substitute for
+Jensen's inequality, although the modulus is not concave on $`[0, \infty)`. -/
 theorem mul_one_add_posLog_inv_le {r ε : ℝ} (hr : 0 ≤ r) (hε : 0 < ε) (hε₁ : ε ≤ 1) :
     r * (1 + log⁺ r⁻¹) ≤ (1 - log ε) * (r + ε) := by
   have hlε : 0 ≤ -log ε := neg_nonneg.2 (log_nonpos hε.le hε₁)
@@ -184,7 +193,7 @@ theorem mul_one_add_posLog_inv_le {r ε : ℝ} (hr : 0 ≤ r) (hε : 0 < ε) (h�
     simp only at hmono
     nlinarith
 
-/-- `log (1 + t)` exceeds `|log t|` by at most `log 2`. -/
+/-- {lean}`log (1 + t)` exceeds {lean}`|log t|` by at most {lean}`log 2`. -/
 theorem log_one_add_le_abs_log_add_log_two (t : ℝ) : log (1 + t) ≤ |log t| + log 2 := by
   have := posLog_nonneg (x := t⁻¹)
   rw [abs_log_eq_posLog_add_posLog_inv]
@@ -194,9 +203,10 @@ end Real
 
 namespace Complex
 
-/-- Off the unit circle, `-log ‖1 - w‖` is at most the logarithmic singularity
-`log⁺ (1 / |1 - ‖w‖|)` of the modulus. The hypothesis is needed: for `w = exp (θ * I)` with
-small `θ ≠ 0` the right side is the junk value `log⁺ (1 / 0) = 0`, while `‖1 - w‖ < 1`. -/
+/-- Off the unit circle, $`-\log \|1 - w\|` is at most the logarithmic singularity
+$`\log^+ (1 / |1 - \|w\||)` of the modulus. The hypothesis is needed: for
+$`w = \exp (\theta \cdot I)` with small $`\theta \ne 0` the right side is the junk value
+$`\log^+ (1 / 0) = 0`, while $`\|1 - w\| < 1`. -/
 theorem neg_log_norm_one_sub_le_posLog_one_div_abs_one_sub_norm {w : ℂ} (hw : ‖w‖ ≠ 1) :
     -Real.log ‖1 - w‖ ≤ Real.posLog (1 / |1 - ‖w‖|) := by
   have h0 : 0 < |1 - ‖w‖| := abs_pos.mpr (sub_ne_zero.mpr hw.symm)

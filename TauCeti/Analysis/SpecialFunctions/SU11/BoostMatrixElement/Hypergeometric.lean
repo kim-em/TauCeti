@@ -7,39 +7,46 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.SU11.BoostMatrixElement.Basic
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `tanh²` hypergeometric form of `𝔓^τ_{mn}(cosh t)` with a Pochhammer prefactor
+# The $`\tanh^2` hypergeometric form of $`\mathfrak{P}^{\tau}_{mn}(\operatorname{cosh}(t))` with a
+Pochhammer prefactor
 
-For `τ ∈ ℂ`, real `n`, `m = n + k` with `k ∈ ℕ`, and real `t`, the matrix element
-`𝔓^τ_{mn}(cosh t)` of the boosts of `SU(1,1)` (`TauCeti.SU11.boostMatrixElement`) is
-`(τ − m + 1)_k / k! · cosh^{2τ}(t/2) tanh^k(t/2) F(−τ − n, −τ + m; k + 1; tanh²(t/2))`
-(Vilenkin–Klimyk, §6.5.3 (1)–(3)), where `(x)_k` is the Pochhammer polynomial
-`(x)(x + 1) ⋯ (x + k − 1)` (`ascPochhammer`) and `F` is the Gauss series
-`ordinaryHypergeometric`, evaluated inside its disc of convergence since `tanh²(t/2) < 1`. The
-Pochhammer factor `(τ − m + 1)_k = (τ − m + 1) ⋯ (τ − n)` replaces the quotient
-`Γ(τ − n + 1) / Γ(τ − m + 1)` of the source, so the identity holds for every `τ`, including the
-poles of that quotient.
+For $`\tau \in \mathbb{C}`, real $`n`, $`m = n + k` with $`k \in \mathbb{N}`, and real $`t`, the
+matrix element $`\mathfrak{P}^{\tau}_{mn}(\operatorname{cosh}(t))` of the boosts of
+$`\operatorname{SU}(1,1)` ({name}`TauCeti.SU11.boostMatrixElement`) is
+$`\frac{(\tau - m + 1)_k}{k!} \cosh^{2\tau}(t/2) \tanh^k(t/2) F(-\tau - n, -\tau + m; k + 1; \tanh^2(t/2))`
+(Vilenkin–Klimyk, §6.5.3 (1)–(3)), where $`(x)_k` is the Pochhammer polynomial
+$`(x)(x + 1) \cdots (x + k - 1)` ({name}`ascPochhammer`) and $`F` is the Gauss series
+{name}`ordinaryHypergeometric`, evaluated inside its disc of convergence since $`\tanh^2(t/2) < 1`.
+The Pochhammer factor $`(\tau - m + 1)_k = (\tau - m + 1) \cdots (\tau - n)` replaces the quotient
+$`\Gamma(\tau - n + 1) / \Gamma(\tau - m + 1)` of the source, so the identity holds for every
+$`\tau`, including the poles of that quotient.
 
 ## Main results
 
-* `TauCeti.SU11.boostMatrixElement_eq_hypergeometric`: the `tanh²` form with the Pochhammer
-  prefactor.
+* {forward}`TauCeti.SU11.boostMatrixElement_eq_hypergeometric`: the $`\tanh^2` form with the
+  Pochhammer prefactor.
 
 ## Implementation notes
 
 The identity is a rearrangement of
-`TauCeti.SU11.boostMatrixElement_add_natCast_eq_ordinaryHypergeometric`, whose prefactor is
-`Ring.multichoose (−(τ − n)) k (−tanh(t/2))^k`: the rising factorial of `−(τ − n)` is `(−1)^k` times
-the falling factorial of `τ − n`, which is the rising factorial of `τ − n − k + 1`, and the Gauss
-series is symmetric in its upper parameters.
+{name}`TauCeti.SU11.boostMatrixElement_add_natCast_eq_ordinaryHypergeometric`, whose prefactor is
+$`\operatorname{multichoose}(-(\tau - n), k) \cdot (-\tanh(t/2))^k`: the rising factorial of
+$`-(\tau - n)` is $`(-1)^k` times the falling factorial of $`\tau - n`, which is the rising
+factorial of $`\tau - n - k + 1`, and the Gauss series is symmetric in its upper parameters.
 
-The statement follows `SFVK/SU11/MatrixElementSpecialFunctions.lean` of B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>).
+The statement follows
+[SFVK/SU11/MatrixElementSpecialFunctions.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/SU11/MatrixElementSpecialFunctions.lean)
+of B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK)
+({url}`https://github.com/bjbraams/lean-SFVK`).
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §6.5.3 (1)–(3), p. 313.
 -/
 
@@ -51,11 +58,11 @@ open Complex
 
 namespace TauCeti.SU11
 
-/-- **The `tanh²` form** (Vilenkin–Klimyk, §6.5.3 (1)–(3)). For `τ ∈ ℂ`, real `n`, `m = n + k`
-with `k ∈ ℕ`, and real `t`,
-`𝔓^τ_{mn}(cosh t) = (τ − m + 1)_k / k! · cosh^{2τ}(t/2) tanh^k(t/2)
-F(−τ − n, −τ + m; k + 1; tanh²(t/2))`, with the Pochhammer polynomial `(x)_k` and the Gauss
-series `F`, which converges since `tanh²(t/2) < 1`. -/
+/-- *The $`\tanh^2` form* (Vilenkin–Klimyk, §6.5.3 (1)–(3)). For $`\tau \in \mathbb{C}`, real
+{lean}`n`, $`m = n + k` with $`k \in \mathbb{N}`, and real {lean}`t`,
+$`\mathfrak{P}^{\tau}_{mn}(\cosh(t)) = \frac{(\tau - m + 1)_k}{k!} \cosh^{2\tau}(t/2) \tanh^k(t/2) F(-\tau - n, -\tau + m; k + 1; \tanh^2(t/2))`,
+with the Pochhammer polynomial $`(x)_k` and the Gauss series $`F`, which converges since
+$`\tanh^2(t/2) < 1`. -/
 theorem boostMatrixElement_eq_hypergeometric (τ : ℂ) (n : ℝ) (k : ℕ) (t : ℝ) :
     boostMatrixElement τ (n + k) n t =
       (ascPochhammer ℂ k).eval (τ - (n + k : ℝ) + 1) / (k.factorial : ℂ) *

@@ -11,32 +11,37 @@ import Mathlib.Analysis.Complex.IntegerCompl
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import Mathlib.Topology.Algebra.Module.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's product formula for the cosine
 
-For every complex `z`,
+For every complex $`z`,
 
-`cos (π z) = ∏_{n ≥ 0} (1 - 4 z² / (2 n + 1)²)`,
+$`\cos(\pi z) = \prod_{n \ge 0} \left(1 - \frac{4 z^2}{(2 n + 1)^2}\right)`,
 
-and the partial products converge locally uniformly on `ℂ` (DLMF, eq. 4.22.2, at the argument
-`π z`). The factors vanish exactly at the half-integers `± (2 n + 1) / 2`, the zeros of
-`cos (π z)`.
+and the partial products converge locally uniformly on $`\mathbb{C}` (DLMF, eq. 4.22.2, at the
+argument $`\pi z`). The factors vanish exactly at the half-integers $`\pm (2 n + 1) / 2`, the zeros
+of $`\cos(\pi(z))`.
 
-The formula is derived from Mathlib's sine product `Complex.tendsto_euler_sin_prod`,
-`sin (π z) = π z ∏_{n ≥ 1} (1 - z² / n²)`, by splitting the factors of the product for
-`sin (2 π z)` into odd and even indices: the even ones form the product for `sin (π z)`, so
-`sin (2 π z) = 2 sin (π z) cos (π z)` identifies the limit of the odd ones with `cos (π z)` at
-every non-integer `z`. The factor deviations `4 z² / (2 n + 1)²` are summable uniformly on compact
-sets, so the product converges locally uniformly to a continuous function, which therefore agrees
-with `cos (π z)` at the integers too.
+The formula is derived from Mathlib's sine product {name}`Complex.tendsto_euler_sin_prod`,
+$`\sin(\pi z) = \pi z \prod_{n \ge 1} \left(1 - \frac{z^2}{n^2}\right)`, by splitting the factors of
+the product for $`\sin(2 \pi z)` into odd and even indices: the even ones form the product for
+$`\sin(\pi(z))`, so $`\sin(2 \pi z) = 2 \sin(\pi z) \cos(\pi z)` identifies the limit of the odd
+ones with $`\cos(\pi(z))` at every non-integer $`z`. The factor deviations $`4 z^2 / (2 n + 1)^2`
+are summable uniformly on compact sets, so the product converges locally uniformly to a continuous
+function, which therefore agrees with $`\cos(\pi(z))` at the integers too.
 
 ## Main results
 
-* `Complex.tendsto_euler_cos_prod`: the partial products tend to `cos (π z)` for every `z`.
-* `Complex.hasProd_euler_cos_prod`: the same statement as an unconditional infinite product.
-* `Complex.hasProdLocallyUniformly_euler_cos_prod`: the product converges locally uniformly on
-  `ℂ`.
+* {forward}`Complex.tendsto_euler_cos_prod`: the partial products tend to $`\cos(\pi(z))` for every
+  $`z`.
+* {forward}`Complex.hasProd_euler_cos_prod`: the same statement as an unconditional infinite
+  product.
+* {forward}`Complex.hasProdLocallyUniformly_euler_cos_prod`: the product converges locally uniformly
+  on $`\mathbb{C}`.
 
 ## References
 
@@ -50,8 +55,8 @@ open scoped Real Topology
 
 namespace Complex
 
-/-- The factors of the sine product for `sin (2 π z)`, split into odd and even indices: the even
-ones form the sine product for `sin (π z)`. -/
+/-- The factors of the sine product for $`\sin(2 \pi z)`, split into odd and even indices: the even
+ones form the sine product for $`\sin(\pi(z))`. -/
 private theorem sin_prod_two_mul_eq (z : ℂ) (n : ℕ) :
     π * (2 * z) * ∏ j ∈ range (2 * n), (1 - (2 * z) ^ 2 / ((j : ℂ) + 1) ^ 2) =
       2 * (∏ j ∈ range n, (1 - 4 * z ^ 2 / (2 * (j : ℂ) + 1) ^ 2)) *
@@ -71,8 +76,8 @@ private theorem sin_prod_two_mul_eq (z : ℂ) (n : ℕ) :
     linear_combination
       (1 - 4 * z ^ 2 / (2 * (n : ℂ) + 1) ^ 2) * (1 - z ^ 2 / ((n : ℂ) + 1) ^ 2) * ih
 
-/-- The cosine product at a point where `sin (π z) ≠ 0`, from the sine products for `sin (2 π z)`
-and `sin (π z)`. -/
+/-- The cosine product at a point where $`\sin(\pi(z)) \ne 0`, from the sine products for
+$`\sin(2 \pi z)` and $`\sin(\pi(z))`. -/
 private theorem tendsto_euler_cos_prod_of_sin_ne_zero {z : ℂ} (hz : sin (π * z) ≠ 0) :
     Tendsto (fun n : ℕ ↦ ∏ j ∈ range n, (1 - 4 * z ^ 2 / (2 * (j : ℂ) + 1) ^ 2)) atTop
       (𝓝 (cos (π * z))) := by
@@ -91,8 +96,9 @@ private theorem tendsto_euler_cos_prod_of_sin_ne_zero {z : ℂ} (hz : sin (π * 
     div_eq_iff (mul_ne_zero two_ne_zero hn)]
   ring
 
-/-- **Euler's cosine product**, locally uniformly: the partial products of
-`∏_{n ≥ 0} (1 - 4 z² / (2 n + 1)²)` converge to `cos (π z)` locally uniformly on `ℂ`. -/
+/-- *Euler's cosine product*, locally uniformly: the partial products of
+$`\prod_{n \ge 0} (1 - 4 z^2 / (2 n + 1)^2)` converge to $`\cos(\pi(z))` locally uniformly on
+$`\mathbb{C}`. -/
 theorem hasProdLocallyUniformly_euler_cos_prod :
     HasProdLocallyUniformly (fun (n : ℕ) (z : ℂ) ↦ 1 - 4 * z ^ 2 / (2 * (n : ℂ) + 1) ^ 2)
       (fun z ↦ cos (π * z)) := by
@@ -127,15 +133,15 @@ theorem hasProdLocallyUniformly_euler_cos_prod :
       (tendsto_euler_cos_prod_of_sin_ne_zero (sin_pi_mul_ne_zero hz'))
   rwa [heq] at hloc
 
-/-- **Euler's cosine product**: for every `z`, the partial products of
-`∏_{n ≥ 0} (1 - 4 z² / (2 n + 1)²)` tend to `cos (π z)`. -/
+/-- *Euler's cosine product*: for every {lean}`z`, the partial products of
+$`\prod_{n \ge 0} (1 - 4 z^2 / (2 n + 1)^2)` tend to $`\cos(\pi(z))`. -/
 theorem tendsto_euler_cos_prod (z : ℂ) :
     Tendsto (fun n : ℕ ↦ ∏ j ∈ range n, (1 - 4 * z ^ 2 / (2 * (j : ℂ) + 1) ^ 2)) atTop
       (𝓝 (cos (π * z))) :=
   hasProdLocallyUniformly_euler_cos_prod.hasProd.tendsto_prod_nat
 
-/-- **Euler's cosine product** as an unconditional infinite product:
-`cos (π z) = ∏_{n ≥ 0} (1 - 4 z² / (2 n + 1)²)` for every `z`. -/
+/-- *Euler's cosine product* as an unconditional infinite product:
+$`\cos(\pi z) = \prod_{n \ge 0} \left(1 - \frac{4 z^2}{(2 n + 1)^2}\right)` for every {lean}`z`. -/
 theorem hasProd_euler_cos_prod (z : ℂ) :
     HasProd (fun n : ℕ ↦ 1 - 4 * z ^ 2 / (2 * (n : ℂ) + 1) ^ 2) (cos (π * z)) :=
   hasProdLocallyUniformly_euler_cos_prod.hasProd

@@ -7,17 +7,22 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Analysis.SpecialFunctions.Log.TwoAdd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparisons of powers and logarithms
 
-For a base `b ∈ (0, 1)`, a positive real `x` and natural numbers `m` and `n` with `0 < n`, the
-comparison of `x ^ n` with `b ^ m` is a comparison of `Real.logb b x` with the ratio `m / n`. The
-inequalities reverse because `Real.logb b` is antitone for such a base. In the same way, the
-integer floor `⌊logb b x⌋` is the largest integer `n` with `x ≤ b ^ n`.
+For a base $`b \in (0, 1)`, a positive real $`x` and natural numbers $`m` and $`n` with $`0 < n`,
+the comparison of $`x^n` with $`b^m` is a comparison of {forward_lean}`Real.logb b x` with the ratio
+$`m / n`. The inequalities reverse because {forward_lean}`Real.logb b` is antitone for such a base.
+In the same way, the integer floor {forward_lean (ns := Real)}`⌊logb b x⌋` is the largest integer
+$`n` with $`x \le b^n`.
 
-For a base `b > 0`, `b ≠ 1` and `0 < A`, raising `b` to a sum plus `logb b A` splits off the
-factor `A` and turns the sum into a product of powers of `b`.
+For a base $`b > 0`, $`b \ne 1` and $`0 < A`, raising $`b` to a sum plus
+{forward_lean (ns := Real)}`logb b A` splits off the factor $`A` and turns the sum into a product of
+powers of $`b`.
 
 For a base greater than one, the natural floor of the logarithm locates a real number at least
 one between two consecutive powers. These intervals support dyadic decompositions and
@@ -25,26 +30,39 @@ convergence estimates.
 
 ## Main results
 
-* `Real.pow_le_pow_iff_div_le_logb_of_base_lt_one`: `x ^ n ≤ b ^ m ↔ m / n ≤ logb b x`.
-* `Real.pow_le_pow_iff_logb_le_div_of_base_lt_one`: `b ^ m ≤ x ^ n ↔ logb b x ≤ m / n`.
-* `Real.le_floor_logb_iff_zpow_le_of_base_lt_one`: `n ≤ ⌊logb b x⌋ ↔ x ≤ b ^ n` for `n : ℤ`.
-* `Real.logb_zpow_self`: `logb b (b ^ n) = n` for `n : ℤ` and a base `b > 0`, `b ≠ 1`.
-* `Real.rpow_sum_add_logb`: `b ^ (∑ t ∈ s, a t + logb b A) = A * ∏ t ∈ s, b ^ a t`.
-* `Real.pow_natFloor_logb_le_self`: `b ^ ⌊logb b x⌋₊ ≤ x` for `1 < b` and `1 ≤ x`.
-* `Real.lt_pow_natFloor_logb_add_one`: `x < b ^ (⌊logb b x⌋₊ + 1)` for `1 < b` and `0 < x`.
-* `Real.le_natFloor_logb_iff_pow_le`, `Real.natFloor_logb_lt_iff_lt_pow`: threshold comparisons
-  between `⌊logb b x⌋₊` and `n ≠ 0` for `1 < b` and `0 ≤ x`.
-* `Real.natFloor_logb_eq_iff_mem_Ico`, `Real.natFloor_logb_eq_of_mem_Ico`,
-  `Real.mem_Ico_pow_natFloor_logb`: interval `[b ^ n, b ^ (n + 1))` characterizations of
-  `⌊logb b x⌋₊`.
-* `Real.natFloor_logb_pow_self`: `⌊logb b (b ^ n)⌋₊ = n` for `1 < b` and `n : ℕ`.
-* `Real.natFloor_logb_eq_natLog_natFloor`: `⌊logb b x⌋₊ = Nat.log b ⌊x⌋₊` for `b : ℕ` and
-  `0 ≤ x`.
-* `Real.one_add_logb_le_log_sq_div_two_of_le_pow`: a quadratic log bound for an argument
+* {forward}`Real.pow_le_pow_iff_div_le_logb_of_base_lt_one`:
+  $`x^n \le b^m \leftrightarrow m / n \le \operatorname{logb}(b, x)`.
+* {forward}`Real.pow_le_pow_iff_logb_le_div_of_base_lt_one`:
+  $`b^m \le x^n \leftrightarrow \operatorname{logb}(b, x) \le m / n`.
+* {forward}`Real.le_floor_logb_iff_zpow_le_of_base_lt_one`:
+  {forward_lean (ns := Real)}`n ≤ ⌊logb b x⌋ ↔ x ≤ b ^ n` for $`n : \mathbb{Z}`.
+* {forward}`Real.logb_zpow_self`: {forward_lean (ns := Real)}`logb b (b ^ n) = n` for
+  $`n : \mathbb{Z}` and a base $`b > 0`, $`b \ne 1`.
+* {forward}`Real.rpow_sum_add_logb`:
+  $`b^{\sum_{t \in s} a(t) + \operatorname{logb}(b, A)} = A \cdot \prod_{t \in s} b^{a(t)}`.
+* {forward}`Real.pow_natFloor_logb_le_self`: {forward_lean (ns := Real)}`b ^ ⌊logb b x⌋₊ ≤ x` for
+  $`1 < b` and $`1 \le x`.
+* {forward}`Real.lt_pow_natFloor_logb_add_one`:
+  {forward_lean (ns := Real)}`x < b ^ (⌊logb b x⌋₊ + 1)` for $`1 < b` and $`0 < x`.
+* {forward}`Real.le_natFloor_logb_iff_pow_le`, {forward}`Real.natFloor_logb_lt_iff_lt_pow`:
+  threshold comparisons between {forward_lean (ns := Real)}`⌊logb b x⌋₊` and $`n \ne 0` for $`1 < b`
+  and $`0 \le x`.
+* {forward}`Real.natFloor_logb_eq_iff_mem_Ico`, {forward}`Real.natFloor_logb_eq_of_mem_Ico`,
+  {forward}`Real.mem_Ico_pow_natFloor_logb`: interval $`[b^n, b^{n + 1})` characterizations of
+  {forward_lean (ns := Real)}`⌊logb b x⌋₊`.
+* {forward}`Real.natFloor_logb_pow_self`: {forward_lean (ns := Real)}`⌊logb b (b ^ n)⌋₊ = n` for
+  $`1 < b` and $`n : \mathbb{N}`.
+* {forward}`Real.natFloor_logb_eq_natLog_natFloor`:
+  {forward_lean (ns := Real)}`⌊logb (b : ℕ) x⌋₊ = Nat.log b ⌊x⌋₊` for $`b : \mathbb{N}` and
+  $`0 \le x`.
+* {forward}`Real.one_add_logb_le_log_sq_div_two_of_le_pow`: a quadratic log bound for an argument
   bounded by a power.
-* `Real.natLog_natFloor_exp`: `Nat.log b ⌊exp t⌋₊ = ⌊t / log b⌋₊` for `b : ℕ` and `t : ℝ`.
-* `Real.natLog_le_log_div_log`: `Nat.log b n ≤ log n / log c` for `1 < c ≤ b`.
-* `Real.sum_le_card_mul_ceil_logb_two_mul`: the dyadic profile-sum estimate for a family
+* {forward}`Real.natLog_natFloor_exp`:
+  {forward_lean (ns := Real)}`Nat.log b ⌊exp t⌋₊ = ⌊t / log b⌋₊` for $`b : \mathbb{N}` and
+  $`t : \mathbb{R}`.
+* {forward}`Real.natLog_le_log_div_log`: {forward_lean (ns := Real)}`Nat.log b n ≤ log n / log c`
+  for $`1 < c \le b`.
+* {forward}`Real.sum_le_card_mul_ceil_logb_two_mul`: the dyadic profile-sum estimate for a family
   of real lengths trapped dyadically from below.
 -/
 
@@ -54,46 +72,46 @@ namespace Real
 
 variable {b x : ℝ} {m n : ℕ}
 
-/-- A nontrivial positive base `b` has `logb b (b ^ n) = n` for an integer `n`. -/
+/-- A nontrivial positive base {lean}`b` has {lean}`logb b (b ^ n) = n` for an integer {lean}`n`. -/
 @[simp]
 theorem logb_zpow_self (b_pos : 0 < b) (b_ne_one : b ≠ 1) (n : ℤ) : logb b (b ^ n) = n := by
   rw [← rpow_intCast, logb_rpow b_pos b_ne_one]
 
-/-- For a base `b ∈ (0, 1)` and `0 < x`, the power comparison `x ^ n ≤ b ^ m` is the lower bound
-`m / n ≤ logb b x`. -/
+/-- For a base $`b \in (0, 1)` and $`0 < x`, the power comparison $`x^n \le b^m` is the lower bound
+{lean}`m / n ≤ logb b x`. -/
 theorem pow_le_pow_iff_div_le_logb_of_base_lt_one (b_pos : 0 < b) (b_lt_one : b < 1)
     (hx : 0 < x) (hn : 0 < n) : x ^ n ≤ b ^ m ↔ (m : ℝ) / n ≤ logb b x := by
   rw [div_le_iff₀ (Nat.cast_pos.mpr hn), mul_comm, ← logb_pow,
     le_logb_iff_rpow_le_of_base_lt_one b_pos b_lt_one (pow_pos hx n), rpow_natCast]
 
-/-- For a base `b ∈ (0, 1)` and `0 < x`, the power comparison `b ^ m ≤ x ^ n` is the upper bound
-`logb b x ≤ m / n`. -/
+/-- For a base $`b \in (0, 1)` and $`0 < x`, the power comparison $`b^m \le x^n` is the upper bound
+{lean}`logb b x ≤ m / n`. -/
 theorem pow_le_pow_iff_logb_le_div_of_base_lt_one (b_pos : 0 < b) (b_lt_one : b < 1)
     (hx : 0 < x) (hn : 0 < n) : b ^ m ≤ x ^ n ↔ logb b x ≤ (m : ℝ) / n := by
   rw [le_div_iff₀ (Nat.cast_pos.mpr hn), mul_comm, ← logb_pow,
     logb_le_iff_le_rpow_of_base_lt_one b_pos b_lt_one (pow_pos hx n), rpow_natCast]
 
-/-- For a base `b ∈ (0, 1)` and `0 < x`, the floor `⌊logb b x⌋` is the largest integer `n` with
-`x ≤ b ^ n`. -/
+/-- For a base $`b \in (0, 1)` and $`0 < x`, the floor {lean}`⌊logb b x⌋` is the largest integer
+{lean}`n` with $`x \le b^n`. -/
 theorem le_floor_logb_iff_zpow_le_of_base_lt_one (b_pos : 0 < b) (b_lt_one : b < 1)
     (hx : 0 < x) (n : ℤ) : n ≤ ⌊logb b x⌋ ↔ x ≤ b ^ n := by
   rw [Int.le_floor, le_logb_iff_rpow_le_of_base_lt_one b_pos b_lt_one hx, rpow_intCast]
 
-/-- For a base `b > 0`, `b ≠ 1` and `0 < A`, `b` raised to `∑ t ∈ s, a t + logb b A` is `A` times
-the product of the `b ^ a t` over `t ∈ s`. -/
+/-- For a base $`b > 0`, $`b \ne 1` and $`0 < A`, {lean}`b` raised to
+{lean}`∑ t ∈ s, a t + logb b A` is {lean}`A` times the product of the $`b^a t` over $`t \in s`. -/
 theorem rpow_sum_add_logb {α : Type*} {A : ℝ} (b_pos : 0 < b) (b_ne_one : b ≠ 1) (hA : 0 < A)
     (s : Finset α) (a : α → ℝ) :
     b ^ (∑ t ∈ s, a t + logb b A) = A * ∏ t ∈ s, b ^ a t := by
   rw [rpow_add b_pos, rpow_sum_of_pos b_pos, rpow_logb b_pos b_ne_one hA, mul_comm]
 
-/-- For `b > 1` and `x ≥ 1`, the power of `b` at the natural floor of `logb b x` is at most
-`x`. -/
+/-- For $`b > 1` and $`x \ge 1`, the power of {lean}`b` at the natural floor of {lean}`logb b x` is
+at most {lean}`x`. -/
 theorem pow_natFloor_logb_le_self (hb : 1 < b) (hx : 1 ≤ x) : b ^ ⌊logb b x⌋₊ ≤ x := by
   simpa only [rpow_natCast] using
     (le_logb_iff_rpow_le hb (zero_lt_one.trans_le hx)).mp (Nat.floor_le (logb_nonneg hb hx))
 
-/-- For `b > 1` and `0 < x`, `x` is less than the power of `b` one past the natural floor of
-`logb b x`. -/
+/-- For $`b > 1` and $`0 < x`, {lean}`x` is less than the power of {lean}`b` one past the natural
+floor of {lean}`logb b x`. -/
 theorem lt_pow_natFloor_logb_add_one (hb : 1 < b) (hx : 0 < x) :
     x < b ^ (⌊logb b x⌋₊ + 1) := by
   rw [← rpow_natCast]
@@ -101,19 +119,21 @@ theorem lt_pow_natFloor_logb_add_one (hb : 1 < b) (hx : 0 < x) :
   push_cast
   exact Nat.lt_floor_add_one (logb b x)
 
-/-- For `b > 1`, `x ≥ 0`, and `n ≠ 0`, `n ≤ ⌊logb b x⌋₊` if and only if `b ^ n ≤ x`. -/
+/-- For $`b > 1`, $`x \ge 0`, and $`n \ne 0`, {lean}`n ≤ ⌊logb b x⌋₊` if and only if $`b^n \le x`.
+-/
 theorem le_natFloor_logb_iff_pow_le (hb : 1 < b) (hx : 0 ≤ x) (hn : n ≠ 0) :
     n ≤ ⌊logb b x⌋₊ ↔ b ^ n ≤ x := by
   rcases hx.eq_or_lt with rfl | hx0
   · simp [hn, pow_pos (zero_lt_one.trans hb) n]
   · rw [Nat.le_floor_iff' hn, le_logb_iff_rpow_le hb hx0, rpow_natCast]
 
-/-- For `b > 1`, `x ≥ 0`, and `n ≠ 0`, `⌊logb b x⌋₊ < n` if and only if `x < b ^ n`. -/
+/-- For $`b > 1`, $`x \ge 0`, and $`n \ne 0`, {lean}`⌊logb b x⌋₊ < n` if and only if $`x < b^n`. -/
 theorem natFloor_logb_lt_iff_lt_pow (hb : 1 < b) (hx : 0 ≤ x) (hn : n ≠ 0) :
     ⌊logb b x⌋₊ < n ↔ x < b ^ n := by
   rw [← not_le, le_natFloor_logb_iff_pow_le hb hx hn, not_le]
 
-/-- For `b > 1` and `x ≥ 1`, `⌊logb b x⌋₊ = n` if and only if `x ∈ [b ^ n, b ^ (n + 1))`. -/
+/-- For $`b > 1` and $`x \ge 1`, {lean}`⌊logb b x⌋₊ = n` if and only if $`x \in [b^n, b^{n + 1})`.
+-/
 theorem natFloor_logb_eq_iff_mem_Ico (hb : 1 < b) (hx : 1 ≤ x) :
     ⌊logb b x⌋₊ = n ↔ x ∈ Set.Ico (b ^ n) (b ^ (n + 1)) := by
   rw [Nat.floor_eq_iff (logb_nonneg hb hx), Set.mem_Ico,
@@ -121,24 +141,27 @@ theorem natFloor_logb_eq_iff_mem_Ico (hb : 1 < b) (hx : 1 ≤ x) :
     logb_lt_iff_lt_rpow hb (zero_lt_one.trans_le hx), rpow_natCast, ← Nat.cast_add_one,
     rpow_natCast]
 
-/-- If `b > 1` and `x ∈ [b ^ n, b ^ (n + 1))`, then `⌊logb b x⌋₊ = n`. -/
+/-- If $`b > 1` and $`x \in [b^n, b^{n + 1})`, then {lean}`⌊logb b x⌋₊ = n`. -/
 theorem natFloor_logb_eq_of_mem_Ico (hb : 1 < b)
     (hx : x ∈ Set.Ico (b ^ n) (b ^ (n + 1))) :
     ⌊logb b x⌋₊ = n :=
   (natFloor_logb_eq_iff_mem_Ico hb ((one_le_pow₀ hb.le).trans hx.1)).2 hx
 
-/-- For `b > 1` and `x ≥ 1`, `x` lies in `[b ^ ⌊logb b x⌋₊, b ^ (⌊logb b x⌋₊ + 1))`. -/
+/-- For $`b > 1` and $`x \ge 1`, {lean}`x` lies in
+$`[b^{\lfloor \operatorname{logb}(b, x) \rfloor_{+}}, b^{\lfloor \operatorname{logb}(b, x) \rfloor_{+} + 1})`.
+-/
 theorem mem_Ico_pow_natFloor_logb (hb : 1 < b) (hx : 1 ≤ x) :
     x ∈ Set.Ico (b ^ ⌊logb b x⌋₊) (b ^ (⌊logb b x⌋₊ + 1)) :=
   (natFloor_logb_eq_iff_mem_Ico hb hx).mp rfl
 
-/-- For `b > 1` and `n : ℕ`, `⌊logb b (b ^ n)⌋₊ = n`. -/
+/-- For $`b > 1` and $`n : \mathbb{N}`, {lean}`⌊logb b (b ^ n)⌋₊ = n`. -/
 @[simp]
 theorem natFloor_logb_pow_self (hb : 1 < b) (n : ℕ) : ⌊logb b (b ^ n)⌋₊ = n := by
   rw [← rpow_natCast, logb_rpow (zero_lt_one.trans hb) hb.ne', Nat.floor_natCast]
 
-/-- For a natural base `b` and `0 ≤ x`, the natural floor of `logb b x` equals `Nat.log b ⌊x⌋₊`.
-This extends `Real.natFloor_logb_natCast` from natural numbers to nonnegative reals. -/
+/-- For a natural base {lean}`b` and $`0 \le x`, the natural floor of {lean}`logb b x` equals
+{lean}`Nat.log b ⌊x⌋₊`. This extends {name}`Real.natFloor_logb_natCast` from natural numbers to
+nonnegative reals. -/
 theorem natFloor_logb_eq_natLog_natFloor (b : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     ⌊logb b x⌋₊ = Nat.log b ⌊x⌋₊ := by
   rw [← Int.floor_toNat, floor_logb_natCast hx]
@@ -147,8 +170,8 @@ theorem natFloor_logb_eq_natLog_natFloor (b : ℕ) {x : ℝ} (hx : 0 ≤ x) :
   · rw [Int.log_of_right_le_one b hx1.le, Int.toNat_of_nonpos (by simp),
       Nat.floor_eq_zero.mpr hx1, Nat.log_zero_right]
 
-/-- If `0 < y ≤ b^k`, `p ≥ 2`, and `log b ≥ 4k + 2`, then `1 + logb p y` is bounded
-by half the square of `log b`. -/
+/-- If $`0 < y \le b^k`, $`p \ge 2`, and $`\log b \ge 4k + 2`, then {lean}`1 + logb p y` is bounded
+by half the square of {lean}`log b`. -/
 theorem one_add_logb_le_log_sq_div_two_of_le_pow {p b y : ℝ} {k : ℕ} (hp : 2 ≤ p)
     (hL : 4 * (k : ℝ) + 2 ≤ log b) (hy : 0 < y) (hcap : y ≤ b ^ k) :
     1 + logb p y ≤ log b ^ 2 / 2 := by
@@ -164,11 +187,13 @@ theorem one_add_logb_le_log_sq_div_two_of_le_pow {p b y : ℝ} {k : ℕ} (hp : 2
     nlinarith only [hlogy, hmul]
   nlinarith only [hlog, hL₁, mul_le_mul_of_nonneg_right hL hL₀]
 
-/-- For a natural base `b` and any real `t`, `Nat.log b ⌊exp t⌋₊ = ⌊t / log b⌋₊`. -/
+/-- For a natural base {lean}`b` and any real {lean}`t`, {lean}`Nat.log b ⌊exp t⌋₊ = ⌊t / log b⌋₊`.
+-/
 theorem natLog_natFloor_exp (b : ℕ) (t : ℝ) : Nat.log b ⌊exp t⌋₊ = ⌊t / log b⌋₊ := by
   rw [← natFloor_logb_eq_natLog_natFloor b (exp_nonneg t), logb, log_exp]
 
-/-- For a natural base `b` and a real `c` with `1 < c ≤ b`, `Nat.log b n ≤ log n / log c`. -/
+/-- For a natural base {lean}`b` and a real {lean}`c` with $`1 < c \le b`,
+{lean}`Nat.log b n ≤ log n / log c`. -/
 theorem natLog_le_log_div_log {b : ℕ} {c : ℝ} (hc : 1 < c) (hcb : c ≤ b) (n : ℕ) :
     (Nat.log b n : ℝ) ≤ log n / log c := by
   refine (natLog_le_logb n b).trans ?_
@@ -177,8 +202,8 @@ theorem natLog_le_log_div_log {b : ℕ} {c : ℝ} (hc : 1 < c) (hcb : c ≤ b) (
     (log_le_log (zero_lt_one.trans hc) hcb)
 
 /-- The dyadic profile-sum estimate for a family of real lengths: if every length
-`ℓ i` is trapped dyadically from below by the profile `x` and bounded above by
-`C`, then `∑ i, x i ≤ (card ι) * ⌈log₂ (2 * C)⌉`. -/
+$`\mathcal{l} i` is trapped dyadically from below by the profile {lean}`x` and bounded above by
+{lean}`C`, then $`\sum_i x(i) \le \operatorname{card}(\iota) \cdot \lceil \log_2(2 C) \rceil`. -/
 theorem sum_le_card_mul_ceil_logb_two_mul {ι : Type*} [Fintype ι] {ℓ : ι → ℝ} {C : ℝ} (x : ι → ℤ)
     (hx : ∀ i, (2 : ℝ) ^ (x i - 1) < ℓ i)
     (hv : ∀ i, ℓ i ≤ C) :

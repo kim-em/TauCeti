@@ -14,52 +14,63 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Nonpositive
 import TauCeti.RingTheory.RootsOfUnity.PartialFractions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distribution relations of polylogarithms
 
-For every integer weight `n` and every `m ≥ 1`, the principal polylogarithm satisfies the
+For every integer weight $`n` and every $`m \ge 1`, the principal polylogarithm satisfies the
 multiplicative distribution relation
-`polylog n (z ^ m) = m ^ (n - 1) * ∑ j ∈ Finset.range m, polylog n (ζ ^ j * z)`
-for any primitive `m`-th root of unity `ζ`, on the domain
-`Ω_m = {z : ℂ | 1 - z ^ m ∈ Complex.slitPlane}`. By
-`IsPrimitiveRoot.one_sub_pow_mem_slitPlane_iff`, `Ω_m` is exactly the set of `z` for which `z ^ m`
-and every rotate `ζ ^ j * z` avoid the branch cut `[1, ∞)`, so every term is a principal value at
-a point of analyticity. The prefactor `m ^ (n - 1)` is an integer power, `1 / m` in weight zero.
+{forward_lean (ns := TauCeti.Polylog)}`polylog n (z ^ m) = m ^ (n - 1) * ∑ j ∈ Finset.range m, polylog n (ζ ^ j * z)`
+for any primitive $`m`-th root of unity $`\zeta`, on the domain $`\Omega_m` =
+{forward_lean}`{z : ℂ | 1 - z ^ m ∈ Complex.slitPlane}`. By
+{name}`IsPrimitiveRoot.one_sub_pow_mem_slitPlane_iff`, $`\Omega_m` is exactly the set of $`z` for
+which $`z^m` and every rotate $`\zeta^j \cdot z` avoid the branch cut $`[1, \infty)`, so every term
+is a principal value at a point of analyticity. The prefactor $`m^{n - 1}` is an integer power,
+$`1 / m` in weight zero.
 
-In nonpositive weight `n ≤ 0`, `Li_n(z)` is a rational function with sole pole at `z = 1`, and the
-relation holds on the larger set `{z : ℂ | z ^ m ≠ 1}`. In weight zero it is the root-of-unity
-partial-fraction identity `IsPrimitiveRoot.sum_pow_mul_div_one_sub`; higher negative weights follow
-by induction on `r` on the open set `{w : ℂ | w ^ m ≠ 1}`: applying the Euler operator
-`z ↦ z * deriv · z` scales the left-hand side by `m` (`mul_deriv_polylog_neg_nat_comp_pow`) and
-commutes with each rotation `w ↦ ζ ^ j * w` on the right-hand side
-(`mul_deriv_polylog_neg_nat_comp_const_mul`).
+In nonpositive weight $`n \le 0`, $`\operatorname{Li}_n(z)` is a rational function with sole pole at
+$`z = 1`, and the relation holds on the larger set {forward_lean}`{z : ℂ | z ^ m ≠ 1}`. In weight
+zero it is the root-of-unity partial-fraction identity
+{name}`IsPrimitiveRoot.sum_pow_mul_div_one_sub`; higher negative weights follow by induction on $`r`
+on the open set {forward_lean}`{w : ℂ | w ^ m ≠ 1}`: applying the Euler operator
+$`z \mapsto z \cdot \operatorname{deriv}(\cdot)(z)` scales the left-hand side by $`m`
+({name (full := TauCeti.Polylog.mul_deriv_polylog_neg_nat_comp_pow)}`mul_deriv_polylog_neg_nat_comp_pow`)
+and commutes with each rotation $`w \mapsto \zeta^j \cdot w` on the right-hand side
+({name (full := TauCeti.Polylog.mul_deriv_polylog_neg_nat_comp_const_mul)}`mul_deriv_polylog_neg_nat_comp_const_mul`).
 
-Positive weights are obtained from weight zero by the inverse of the same mechanism. Both sides
-of the weight-`(n + 1)` relation are holomorphic on `Ω_m`, their Euler derivatives are `m` times
-the two sides of the weight-`n` relation (`mul_deriv_polylog_comp_const_mul_pow`), and both vanish
-at `0`; since `Ω_m` is star-shaped about `0`, hence connected, the two sides agree.
+Positive weights are obtained from weight zero by the inverse of the same mechanism. Both sides of
+the weight-$`(n + 1)` relation are holomorphic on $`\Omega_m`, their Euler derivatives are $`m`
+times the two sides of the weight-$`n` relation
+({name (full := TauCeti.Polylog.mul_deriv_polylog_comp_const_mul_pow)}`mul_deriv_polylog_comp_const_mul_pow`),
+and both vanish at $`0`; since $`\Omega_m` is star-shaped about $`0`, hence connected, the two sides
+agree.
 
 ## Main declarations
 
-* `TauCeti.Polylog.polylog_distribution_of_nonpos_of_isPrimitiveRoot`: distribution in weight
-  `n ≤ 0` over powers of any primitive `m`-th root of unity on `{z | z ^ m ≠ 1}`.
-* `TauCeti.Polylog.polylog_distribution_of_nonpos`: distribution in weight `n ≤ 0` with the
-  standard roots `exp (2 * π * I * j / m)` on `{z | z ^ m ≠ 1}`.
-* `TauCeti.Polylog.polylog_sq_of_nonpos`: duplication (`m = 2`) in weight `n ≤ 0` on
-  `{z | z ^ 2 ≠ 1}`.
-* `TauCeti.Polylog.polylog_distribution_of_isPrimitiveRoot`: distribution in every integer weight
-  over powers of any primitive `m`-th root of unity on `{z | 1 - z ^ m ∈ Complex.slitPlane}`.
-* `TauCeti.Polylog.polylog_distribution`: distribution in every integer weight with the standard
-  roots `exp (2 * π * I * j / m)`, wherever every `exp (2 * π * I * j / m) * z` avoids `[1, ∞)`.
-* `TauCeti.Polylog.polylog_sq`: duplication in every integer weight on
-  `{z | 1 - z ^ 2 ∈ Complex.slitPlane}`.
+* {forward}`TauCeti.Polylog.polylog_distribution_of_nonpos_of_isPrimitiveRoot`: distribution in
+  weight $`n \le 0` over powers of any primitive $`m`-th root of unity on
+  {forward_lean}`{z | z ^ m ≠ 1}`.
+* {forward}`TauCeti.Polylog.polylog_distribution_of_nonpos`: distribution in weight $`n \le 0` with
+  the standard roots $`\exp (2 \cdot \pi \cdot I \cdot j / m)` on {forward_lean}`{z | z ^ m ≠ 1}`.
+* {forward}`TauCeti.Polylog.polylog_sq_of_nonpos`: duplication ($`m = 2`) in weight $`n \le 0` on
+  {lean}`{z | z ^ 2 ≠ 1}`.
+* {forward}`TauCeti.Polylog.polylog_distribution_of_isPrimitiveRoot`: distribution in every integer
+  weight over powers of any primitive $`m`-th root of unity on
+  {forward_lean}`{z | 1 - z ^ m ∈ Complex.slitPlane}`.
+* {forward}`TauCeti.Polylog.polylog_distribution`: distribution in every integer weight with the
+  standard roots $`\exp (2 \cdot \pi \cdot I \cdot j / m)`, wherever every
+  $`\exp (2 \cdot \pi \cdot I \cdot j / m) \cdot z` avoids $`[1, \infty)`.
+* {forward}`TauCeti.Polylog.polylog_sq`: duplication in every integer weight on
+  {lean}`{z | 1 - z ^ 2 ∈ Complex.slitPlane}`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762,
-  Astérisque 216 (1993), §1.2, `(4_r)`, p. 50.
-* Don Zagier, *The dilogarithm function*, in Frontiers in Number Theory, Physics,
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762,
+  Astérisque 216 (1993), §1.2, $`(4_r)`, p. 50.
+* Don Zagier, _The dilogarithm function_, in Frontiers in Number Theory, Physics,
   and Geometry II (2007), Part I, §2, p. 9.
 -/
 
@@ -67,8 +78,8 @@ public section
 
 namespace TauCeti.Polylog
 
-/-- Distribution in weight zero over the translates of `z` by a primitive `m`-th root of unity,
-valid wherever `z ^ m ≠ 1`. The prefactor is `m⁻¹`, not `m`. -/
+/-- Distribution in weight zero over the translates of {lean}`z` by a primitive {lean}`m`-th root of
+unity, valid wherever $`z^m \ne 1`. The prefactor is $`m^{-1}`, not {lean}`m`. -/
 theorem polylog_zero_weight_pow_of_isPrimitiveRoot {m : ℕ} {ζ z : ℂ}
     (hζ : IsPrimitiveRoot ζ m) (hz : z ^ m ≠ 1) :
     polylog 0 (z ^ m) = (m : ℂ)⁻¹ * ∑ j ∈ Finset.range m, polylog 0 (ζ ^ j * z) := by
@@ -79,8 +90,8 @@ theorem polylog_zero_weight_pow_of_isPrimitiveRoot {m : ℕ} {ζ z : ℂ}
   simp only [polylog_zero_weight]
   rw [hζ.sum_pow_mul_div_one_sub hz, mul_div_assoc, inv_mul_cancel_left₀ hm_cast]
 
-/-- Distribution in weight `-r` (`r : ℕ`) over a primitive `m`-th root of unity on
-`{z : ℂ | z ^ m ≠ 1}`. -/
+/-- Distribution in weight $`-r` ($`r : \mathbb{N}`) over a primitive {lean}`m`-th root of unity on
+{lean}`{z : ℂ | z ^ m ≠ 1}`. -/
 private theorem polylog_neg_nat_pow_of_isPrimitiveRoot (r : ℕ) {m : ℕ} {ζ z : ℂ}
     (hζ : IsPrimitiveRoot ζ m) (hz : z ^ m ≠ 1) :
     polylog (-(r : ℤ)) (z ^ m) =
@@ -125,8 +136,8 @@ private theorem polylog_neg_nat_pow_of_isPrimitiveRoot (r : ℕ) {m : ℕ} {ζ z
             ∑ j ∈ Finset.range m, polylog (-((r + 1 : ℕ) : ℤ)) (ζ ^ j * z) := by
         rw [← mul_assoc, hexp]
 
-/-- Distribution in nonpositive integer weight `n ≤ 0` over the powers of any primitive `m`-th
-root of unity, valid for all `z` with `z ^ m ≠ 1`. -/
+/-- Distribution in nonpositive integer weight $`n \le 0` over the powers of any primitive
+{lean}`m`-th root of unity, valid for all {lean}`z` with $`z^m \ne 1`. -/
 theorem polylog_distribution_of_nonpos_of_isPrimitiveRoot {n : ℤ} (hn : n ≤ 0) {m : ℕ} {ζ z : ℂ}
     (hζ : IsPrimitiveRoot ζ m) (hz : z ^ m ≠ 1) :
     polylog n (z ^ m) = (m : ℂ) ^ (n - 1) * ∑ j ∈ Finset.range m, polylog n (ζ ^ j * z) := by
@@ -134,8 +145,9 @@ theorem polylog_distribution_of_nonpos_of_isPrimitiveRoot {n : ℤ} (hn : n ≤ 
   obtain rfl : n = -(r : ℤ) := neg_eq_iff_eq_neg.mp hr.symm
   exact polylog_neg_nat_pow_of_isPrimitiveRoot r hζ hz
 
-/-- The rotates by the standard `m`-th roots of unity `exp (2 * π * I * j / m)` are the rotates by
-the powers of the primitive root `exp (2 * π * I / m)`. -/
+/-- The rotates by the standard {lean}`m`-th roots of unity
+$`\exp (2 \cdot \pi \cdot I \cdot j / m)` are the rotates by the powers of the primitive root
+$`\exp (2 \cdot \pi \cdot I / m)`. -/
 private theorem sum_polylog_exp_mul (n : ℤ) (m : ℕ) (z : ℂ) :
     ∑ j ∈ Finset.range m, polylog n (Complex.exp (2 * Real.pi * Complex.I * j / m) * z) =
       ∑ j ∈ Finset.range m, polylog n (Complex.exp (2 * Real.pi * Complex.I / m) ^ j * z) := by
@@ -143,9 +155,9 @@ private theorem sum_polylog_exp_mul (n : ℤ) (m : ℕ) (z : ℂ) :
   rw [← Complex.exp_natCast_mul]
   ring_nf
 
-/-- Distribution in nonpositive integer weight `n ≤ 0` over the standard `m`-th roots of unity
-`exp (2 * π * I * j / m)`, valid wherever `z ^ m ≠ 1`. No `0 < m` hypothesis is needed because
-`z ^ 0 = 1` is already excluded by `z ^ m ≠ 1`. -/
+/-- Distribution in nonpositive integer weight $`n \le 0` over the standard {lean}`m`-th roots of
+unity $`\exp (2 \cdot \pi \cdot I \cdot j / m)`, valid wherever $`z^m \ne 1`. No $`0 < m` hypothesis
+is needed because $`z^0 = 1` is already excluded by $`z^m \ne 1`. -/
 theorem polylog_distribution_of_nonpos (n : ℤ) (hn : n ≤ 0) (m : ℕ) {z : ℂ} (hz : z ^ m ≠ 1) :
     polylog n (z ^ m) = (m : ℂ) ^ (n - 1) *
       ∑ j ∈ Finset.range m, polylog n (Complex.exp (2 * Real.pi * Complex.I * j / m) * z) := by
@@ -155,17 +167,17 @@ theorem polylog_distribution_of_nonpos (n : ℤ) (hn : n ≤ 0) (m : ℕ) {z : �
   rw [sum_polylog_exp_mul,
     polylog_distribution_of_nonpos_of_isPrimitiveRoot hn (Complex.isPrimitiveRoot_exp m hm) hz]
 
-/-- Duplication (`m = 2`) for nonpositive-weight polylogarithms away from `z = ±1`. -/
+/-- Duplication ($`m = 2`) for nonpositive-weight polylogarithms away from $`z = \pm1`. -/
 theorem polylog_sq_of_nonpos {n : ℤ} (hn : n ≤ 0) {z : ℂ} (hz : z ^ 2 ≠ 1) :
     polylog n (z ^ 2) = (2 : ℂ) ^ (n - 1) * (polylog n z + polylog n (-z)) := by
   have hζ : IsPrimitiveRoot (-1 : ℂ) 2 :=
     IsPrimitiveRoot.neg_one_iff.2 (by norm_num : (2 : ℂ) ≠ 0)
   simpa [Finset.sum_range_succ] using polylog_distribution_of_nonpos_of_isPrimitiveRoot hn hζ hz
 
-/-- One step of the induction on the weight: if the distribution relation holds in weight `n`
-throughout `{w | 1 - w ^ m ∈ Complex.slitPlane}`, it holds there in weight `n + 1`. Both sides are
-holomorphic on this connected domain, vanish at `0`, and have Euler derivatives equal to `m` times
-the two sides of the weight-`n` relation. -/
+/-- One step of the induction on the weight: if the distribution relation holds in weight {lean}`n`
+throughout {lean}`{w | 1 - w ^ m ∈ Complex.slitPlane}`, it holds there in weight $`n + 1`. Both
+sides are holomorphic on this connected domain, vanish at $`0`, and have Euler derivatives equal to
+{lean}`m` times the two sides of the weight-{lean}`n` relation. -/
 private theorem polylog_distribution_add_one {n : ℤ} {m : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ m)
     (hm : 0 < m)
     (ih : ∀ w : ℂ, 1 - w ^ m ∈ Complex.slitPlane →
@@ -222,10 +234,11 @@ private theorem polylog_distribution_add_one {n : ℤ} {m : ℕ} {ζ : ℂ} (hζ
   exact hUo.eqOn_of_deriv_eq (Complex.isConnected_setOf_one_sub_pow_mem_slitPlane hm).isPreconnected
     hf hg hderiv h0 (by simp [zero_pow hm.ne']) hz
 
-/-- **Distribution in every integer weight.** For every integer weight `n`, every primitive `m`-th
-root of unity `ζ`, and every `z` with `1 - z ^ m ∈ Complex.slitPlane` (equivalently, `z ^ m` and
-every rotate `ζ ^ j * z` lie off the branch cut `[1, ∞)`),
-`Liₙ(z ^ m) = m ^ (n - 1) * ∑ j < m, Liₙ(ζ ^ j * z)`. The hypothesis forces `m ≠ 0`. -/
+/-- *Distribution in every integer weight.* For every integer weight {lean}`n`, every primitive
+{lean}`m`-th root of unity {lean}`ζ`, and every {lean}`z` with {lean}`1 - z ^ m ∈ Complex.slitPlane`
+(equivalently, $`z^m` and every rotate $`\zeta^j \cdot z` lie off the branch cut $`[1, \infty)`),
+$`\operatorname{Li}_n(z^m) = m^{n - 1} \cdot \sum_{j < m} \operatorname{Li}_n(\zeta^j \cdot z)`. The
+hypothesis forces $`m \ne 0`. -/
 theorem polylog_distribution_of_isPrimitiveRoot (n : ℤ) {m : ℕ} {ζ z : ℂ}
     (hζ : IsPrimitiveRoot ζ m) (hz : 1 - z ^ m ∈ Complex.slitPlane) :
     polylog n (z ^ m) = (m : ℂ) ^ (n - 1) * ∑ j ∈ Finset.range m, polylog n (ζ ^ j * z) := by
@@ -244,9 +257,11 @@ theorem polylog_distribution_of_isPrimitiveRoot (n : ℤ) {m : ℕ} {ζ z : ℂ}
     rw [Nat.cast_succ]
     exact polylog_distribution_add_one hζ hm (fun w hw ↦ ih hw) hz
 
-/-- **Distribution in every integer weight**, over the standard `m`-th roots of unity: for
-`0 < m` and every `z` such that each rotate `exp (2 * π * I * j / m) * z` (`j < m`) lies off the
-branch cut `[1, ∞)`, `Liₙ(z ^ m) = m ^ (n - 1) * ∑ j < m, Liₙ(exp (2 * π * I * j / m) * z)`. -/
+/-- *Distribution in every integer weight*, over the standard {lean}`m`-th roots of unity: for
+$`0 < m` and every {lean}`z` such that each rotate $`\exp (2 \cdot \pi \cdot I \cdot j / m) \cdot z`
+($`j < m`) lies off the branch cut $`[1, \infty)`,
+$`\operatorname{Li}_n(z^m) = m^{n - 1} \cdot \sum_{j < m} \operatorname{Li}_n(\exp(2 \cdot \pi \cdot I \cdot j / m) \cdot z)`.
+-/
 theorem polylog_distribution (n : ℤ) (m : ℕ) (hm : 0 < m) {z : ℂ}
     (hz : ∀ j ∈ Finset.range m,
       1 - Complex.exp (2 * Real.pi * Complex.I * j / m) * z ∈ Complex.slitPlane) :
@@ -255,9 +270,10 @@ theorem polylog_distribution (n : ℤ) (m : ℕ) (hm : 0 < m) {z : ℂ}
   rw [sum_polylog_exp_mul, polylog_distribution_of_isPrimitiveRoot n
     (Complex.isPrimitiveRoot_exp m hm.ne') (Complex.one_sub_pow_mem_slitPlane_of_forall_exp hm hz)]
 
-/-- **Duplication in every integer weight.** For every `z` with `1 - z ^ 2 ∈ Complex.slitPlane`
-(that is, `z` off the two rays `(-∞, -1]` and `[1, ∞)`),
-`Liₙ(z ^ 2) = 2 ^ (n - 1) * (Liₙ(z) + Liₙ(-z))`. -/
+/-- *Duplication in every integer weight.* For every {lean}`z` with
+{lean}`1 - z ^ 2 ∈ Complex.slitPlane` (that is, {lean}`z` off the two rays $`(-\infty, -1]` and
+$`[1, \infty)`),
+$`\operatorname{Li}_n(z^2) = 2^{n - 1} \cdot (\operatorname{Li}_n(z) + \operatorname{Li}_n(-z))`. -/
 theorem polylog_sq (n : ℤ) {z : ℂ} (hz : 1 - z ^ 2 ∈ Complex.slitPlane) :
     polylog n (z ^ 2) = (2 : ℂ) ^ (n - 1) * (polylog n z + polylog n (-z)) := by
   have hζ : IsPrimitiveRoot (-1 : ℂ) 2 :=

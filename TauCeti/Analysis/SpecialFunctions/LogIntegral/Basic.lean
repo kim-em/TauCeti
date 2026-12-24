@@ -13,84 +13,97 @@ import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.SpecialFunctions.Integrals.InvLog
 import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic integral
 
-This file defines the offset logarithmic integral `Li x = ∫ t in 2..x, (log t)⁻¹` (used for
-endpoints `x > 1`) and proves the prime-number-theorem normalisation `Li x ~ x / log x` as
-`x → ∞`, together with its exact `n`-fold asymptotic expansion and elementary bounds for
-`Li x - x / log x`.
+This file defines the offset logarithmic integral
+$`\operatorname{Li}(x) = \int_2^x (\log t)^{-1}\, dt` (used for endpoints $`x > 1`) and proves the
+prime-number-theorem normalisation $`\operatorname{Li}(x) \sim x / \log x` as $`x \to \infty`,
+together with its exact $`n`-fold asymptotic expansion and elementary bounds for
+$`\operatorname{Li}(x) - x / \log x`.
 
-The lower endpoint is `2` rather than `0`: the integrand `(log t)⁻¹` has a nonintegrable
-singularity at `t = 1`. Whereas the unshifted `li x` is an ordinary Lebesgue integral for
-`0 < x < 1` and takes a Cauchy principal-value representation of `(log t)⁻¹` for `x > 1`, choosing
-`2` avoids the singularity on `(1, ∞)` and agrees with the endpoint used by the partial-summation
-identities for prime counts, so the two can be combined without a shift of origin.
+The lower endpoint is $`2` rather than $`0`: the integrand $`(\log t)^{-1}` has a nonintegrable
+singularity at $`t = 1`. Whereas the unshifted $`\operatorname{li}(x)` is an ordinary Lebesgue
+integral for $`0 < x < 1` and takes a Cauchy principal-value representation of $`(\log t)^{-1}` for
+$`x > 1`, choosing $`2` avoids the singularity on $`(1, \infty)` and agrees with the endpoint used
+by the partial-summation identities for prime counts, so the two can be combined without a shift of
+origin.
 
 The asymptotic is proved from the exact identity
-`Li x = x / log x - 2 / log 2 + ∫ t in 2..x, ((log t) ^ 2)⁻¹`,
-the fundamental theorem of calculus applied to `t ↦ t / log t`, together with the estimate
-`TauCeti.Real.tendsto_integral_inv_log_sq_mul_log_div_atTop` that the remaining integral is
-`o (x / log x)` (from the general reciprocal-logarithm power bounds in
-`TauCeti/Analysis/SpecialFunctions/Integrals/InvLog.lean`).
+$`\operatorname{Li}(x) = x / \log x - 2 / \log 2 + \int_2^x ((\log t)^2)^{-1}\, dt`,
+the fundamental theorem of calculus applied to $`t \mapsto t / \log t`, together with the estimate
+{forward}`TauCeti.Real.tendsto_integral_inv_log_sq_mul_log_div_atTop` that the remaining integral is
+$`o(x / \log x)` (from the general reciprocal-logarithm power bounds in
+{module}`TauCeti.Analysis.SpecialFunctions.Integrals.InvLog`).
 
 ## Main declarations
 
-* `TauCeti.Real.logIntegral` — the offset logarithmic integral.
-* `TauCeti.Real.logIntegral_sub_logIntegral_eq_integral_inv_log` —
-  `Li b - Li a = ∫ t in a..b, (log t)⁻¹` for `a, b > 1`.
-* `TauCeti.Real.hasDerivAt_logIntegral`, `TauCeti.Real.deriv_logIntegral` —
-  its derivative `(log x)⁻¹` for `x > 1`.
-* `TauCeti.Real.le_logIntegral` — the elementary lower bound `(x - 2) / log x ≤ Li x`.
-* `TauCeti.Real.logIntegral_le_sub_div_log_two` — the elementary upper bound
-  `Li x ≤ (x - 2) / log 2` for `x > 1`.
-* `TauCeti.Real.logIntegral_eq_div_log_sub_add`,
-  `TauCeti.Real.logIntegral_eq_mul_sum_sub_mul_sum_add_mul_integral`,
-  `TauCeti.Real.isBigO_logIntegral_sub_mul_sum` — the antiderivative identity, exact `n`-fold
-  integration-by-parts expansion, and `O(x / log x ^ (n + 1))` asymptotic remainder for `Li`.
-* `TauCeti.Real.logIntegral_isEquivalent_div_log` — `Li x ~ x / log x` at infinity, with the
-  quotient form `TauCeti.Real.tendsto_logIntegral_mul_log_div_atTop`.
-* `TauCeti.Real.tendsto_div_div_log_of_isLittleO_logIntegral` — an `o (x / log x)` error
-  relative to `δ Li x` gives `f x / (x / log x) → δ`.
-* `TauCeti.Real.isLittleO_integral_div_mul_log_sq` — for `f` of at most linear growth,
-  `∫ t in 2..x, f t / (t * log t ^ 2)` is `o (x / log x)`.
-* `TauCeti.Real.integral_inv_log_sq_eq_logIntegral_sub_div_log_sub` — `∫ t in a..b, (log t ^ 2)⁻¹`
-  is the increment of `x ↦ Li x - x / log x` from `a` to `b`.
-* `TauCeti.Real.integral_div_mul_log_sq_eq_sub_add` — subtracting `δ t` from the integrand of
-  `∫ t in a..b, F t / (t * log t ^ 2)` splits off `δ * ∫ t in a..b, (log t ^ 2)⁻¹`.
-* `TauCeti.Real.sub_eq_div_log_sub_add_integral` — integration by parts against `1 / log t`: if
-  `A′ = D` and `B′ = D / log`, then `B x - B u` is `A / log` between the endpoints plus
-  `∫ t in u..x, A t / (t * log t ^ 2)`.
-* `TauCeti.Real.integral_div_mul_log_sq_le_integral_div_log_sq`,
-  `TauCeti.Real.neg_integral_div_log_sq_le_integral_div_mul_log_sq` — one-sided comparisons of
-  `∫ t in a..b, f t / (t * log t ^ 2)` with `∫ t in a..b, g t / log t ^ 2` from `f t ≤ t g t` and
-  `-(t g t) ≤ f t`.
-* `TauCeti.Real.abs_integral_div_mul_log_sq_le_integral_div_log_sq`,
-  `TauCeti.Real.abs_integral_div_mul_log_sq_le_mul`,
-  `TauCeti.Real.abs_integral_div_mul_log_sq_le_sum` — explicit bounds: `|f t| ≤ t g t` on `[a, b]`
-  bounds `|∫ t in a..b, f t / (t * log t ^ 2)|` by `∫ t in a..b, g t / log t ^ 2`, and linear bounds
-  `|f t| ≤ c * t` or `|f t| ≤ c i * t` on the pieces of a partition bound it by increments of
-  `x ↦ Li x - x / log x`.
-* `TauCeti.Real.hasDerivAt_logIntegral_sub_div_log`,
-  `TauCeti.Real.strictMonoOn_logIntegral_sub_div_log`,
-  `TauCeti.Real.le_logIntegral_sub_div_log`, `TauCeti.Real.lt_logIntegral_sub_div_log`,
-  `TauCeti.Real.logIntegral_sub_div_log_lt` — derivative, strict monotonicity on `(1, ∞)`, and
-  elementary two-sided bounds for `Li x - x / log x` on `[2, ∞)`.
+* {forward}`TauCeti.Real.logIntegral` — the offset logarithmic integral.
+* {forward}`TauCeti.Real.logIntegral_sub_logIntegral_eq_integral_inv_log` —
+  $`\operatorname{Li}(b) - \operatorname{Li}(a) = \int_a^b (\log t)^{-1}\, dt` for $`a, b > 1`.
+* {forward}`TauCeti.Real.hasDerivAt_logIntegral`, {forward}`TauCeti.Real.deriv_logIntegral` —
+  its derivative $`(\log x)^{-1}` for $`x > 1`.
+* {forward}`TauCeti.Real.le_logIntegral` — the elementary lower bound
+  $`(x - 2) / \log x \le \operatorname{Li}(x)`.
+* {forward}`TauCeti.Real.logIntegral_le_sub_div_log_two` — the elementary upper bound
+  $`\operatorname{Li}(x) \le (x - 2) / \log 2` for $`x > 1`.
+* {forward}`TauCeti.Real.logIntegral_eq_div_log_sub_add`,
+  {forward}`TauCeti.Real.logIntegral_eq_mul_sum_sub_mul_sum_add_mul_integral`,
+  {forward}`TauCeti.Real.isBigO_logIntegral_sub_mul_sum` — the antiderivative identity, exact
+  $`n`-fold integration-by-parts expansion, and $`O(x / \log x^{n + 1})` asymptotic remainder for
+  $`\operatorname{Li}`.
+* {forward}`TauCeti.Real.logIntegral_isEquivalent_div_log` — $`\operatorname{Li}(x) \sim x / \log x`
+  at infinity, with the quotient form {forward}`TauCeti.Real.tendsto_logIntegral_mul_log_div_atTop`.
+* {forward}`TauCeti.Real.tendsto_div_div_log_of_isLittleO_logIntegral` — an $`o(x / \log x)` error
+  relative to $`\delta \operatorname{Li}(x)` gives $`f x / (x / \log x) \to \delta`.
+* {forward}`TauCeti.Real.isLittleO_integral_div_mul_log_sq` — for $`f` of at most linear growth,
+  $`\int_2^x f(t) / (t (\log t)^2)\, dt` is $`o(x / \log x)`.
+* {forward}`TauCeti.Real.integral_inv_log_sq_eq_logIntegral_sub_div_log_sub` —
+  $`\int_a^b ((\log t)^2)^{-1}\, dt` is the increment of
+  $`x \mapsto \operatorname{Li}(x) - x / \log x` from $`a` to $`b`.
+* {forward}`TauCeti.Real.integral_div_mul_log_sq_eq_sub_add` — subtracting $`\delta t` from the
+  integrand of $`\int_a^b F(t) / (t (\log t)^2)\, dt` splits off
+  $`\delta \int_a^b ((\log t)^2)^{-1}\, dt`.
+* {forward}`TauCeti.Real.sub_eq_div_log_sub_add_integral` — integration by parts against
+  $`1 / \log t`: if $`A' = D` and $`B' = D / \log`, then $`B(x) - B(u)` is $`A / \log` between the
+  endpoints plus $`\int_u^x A(t) / (t (\log t)^2)\, dt`.
+* {forward}`TauCeti.Real.integral_div_mul_log_sq_le_integral_div_log_sq`,
+  {forward}`TauCeti.Real.neg_integral_div_log_sq_le_integral_div_mul_log_sq` — one-sided comparisons
+  of $`\int_a^b f(t) / (t (\log t)^2)\, dt` with $`\int_a^b g(t) / (\log t)^2\, dt` from
+  $`f t \le t g t` and $`-(t g t) \le f t`.
+* {forward}`TauCeti.Real.abs_integral_div_mul_log_sq_le_integral_div_log_sq`,
+  {forward}`TauCeti.Real.abs_integral_div_mul_log_sq_le_mul`,
+  {forward}`TauCeti.Real.abs_integral_div_mul_log_sq_le_sum` — explicit bounds: $`|f t| \le t g t`
+  on $`[a, b]` bounds $`\left|\int_a^b f(t) / (t (\log t)^2)\, dt\right|` by
+  $`\int_a^b g(t) / (\log t)^2\, dt`, and linear bounds $`|f(t)| \le c t` or $`|f(t)| \le c(i) t` on
+  the pieces of a partition bound it by increments of
+  $`x \mapsto \operatorname{Li}(x) - x / \log x`.
+* {forward}`TauCeti.Real.hasDerivAt_logIntegral_sub_div_log`,
+  {forward}`TauCeti.Real.strictMonoOn_logIntegral_sub_div_log`,
+  {forward}`TauCeti.Real.le_logIntegral_sub_div_log`,
+  {forward}`TauCeti.Real.lt_logIntegral_sub_div_log`,
+  {forward}`TauCeti.Real.logIntegral_sub_div_log_lt` — derivative, strict monotonicity on
+  $`(1, \infty)`, and elementary two-sided bounds for $`\operatorname{Li}(x) - x / \log x` on
+  $`[2, \infty)`.
 
 ## Use in prime counting
 
-These are the analytic inputs to the transfer `ϑ(x) ∼ δx ⟹ π(x) ∼ δ Li(x)`,
-`TauCeti.primeCount_asymptotic_of_primeTheta` in
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/Transfer.lean` (where
-`TauCeti.Real.isLittleO_integral_div_mul_log_sq` absorbs the integral produced by Abel
-summation), and to the transfer of explicit bounds for `θ` to explicit bounds for `π - Li` in
-`TauCeti/NumberTheory/Chebyshev/ThetaTransfer.lean`.
+These are the analytic inputs to the transfer
+$`\vartheta(x) \sim \delta x \implies \pi(x) \sim \delta \operatorname{Li}(x)`,
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Transfer")}`TauCeti.primeCount_asymptotic_of_primeTheta`
+in {module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Transfer` (where
+{forward}`TauCeti.Real.isLittleO_integral_div_mul_log_sq` absorbs the integral produced by Abel
+summation), and to the transfer of explicit bounds for $`\theta` to explicit bounds for
+$`\pi - \operatorname{Li}` in {module -checked}`TauCeti.NumberTheory.Chebyshev.ThetaTransfer`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapters 7 and 18.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.
+* H. Davenport, _Multiplicative Number Theory_, Chapters 7 and 18.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.
 * A. Fiori, H. Kadiri, J. Swidinsky, *Sharper bounds for the error term in the prime number
   theorem*, Res. Number Theory 9 (2023), article 63, Lemma 19 (the bound on a partition).
 -/
@@ -102,16 +115,16 @@ open scoped Topology Nat
 
 namespace TauCeti.Real
 
-/-- The weight `t⁻¹ / log t ^ n` of integrals against powers of `1 / log` is continuous to the
-right of `t = 1`. -/
+/-- The weight $`t^{-1} / \log t^n` of integrals against powers of $`1 / \log` is continuous to the
+right of $`t = 1`. -/
 theorem continuousOn_inv_div_log_pow (n : ℕ) :
     ContinuousOn (fun t : ℝ ↦ t⁻¹ / Real.log t ^ n) (Ioi 1) := by
   simpa only [div_eq_mul_inv] using
     ContinuousOn.fun_mul (continuousOn_inv₀.mono fun t (ht : t ∈ Ioi 1) ↦
       mem_compl_singleton_iff.mpr (zero_lt_one.trans ht).ne') (continuousOn_inv_log_pow n)
 
-/-- The weight `(1 + log t) / (t log t)²`, the negated derivative of `1 / (t log t)`, is
-continuous to the right of `t = 1`. -/
+/-- The weight $`(1 + \log t) / (t \log t)^2`, the negated derivative of $`1 / (t \log t)`, is
+continuous to the right of $`t = 1`. -/
 theorem continuousOn_one_add_log_div_sq :
     ContinuousOn (fun t : ℝ ↦ (1 + Real.log t) / (t * Real.log t) ^ 2) (Ioi 1) := by
   intro t ht
@@ -121,7 +134,8 @@ theorem continuousOn_one_add_log_div_sq :
     ((continuousAt_id.mul (Real.continuousAt_log ht0)).pow 2)
     (pow_ne_zero _ (mul_ne_zero ht0 hl))).continuousWithinAt
 
-/-- The weight `(1 + log t) / (t log t)²` is interval integrable between endpoints `a, b > 1`. -/
+/-- The weight $`(1 + \log t) / (t \log t)^2` is interval integrable between endpoints $`a, b > 1`.
+-/
 theorem intervalIntegrable_one_add_log_div_sq {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     IntervalIntegrable (fun t : ℝ ↦ (1 + Real.log t) / (t * Real.log t) ^ 2) volume a b :=
   (continuousOn_one_add_log_div_sq.mono (t := uIcc a b) fun _ ht ↦
@@ -129,29 +143,30 @@ theorem intervalIntegrable_one_add_log_div_sq {a b : ℝ} (ha : 1 < a) (hb : 1 <
 
 /-! ### The logarithmic integral -/
 
-/-- The **offset logarithmic integral** `Li x = ∫ t in 2..x, (log t)⁻¹`.
+/-- The *offset logarithmic integral* $`\operatorname{Li}(x) = \int_2^x (\log t)^{-1}\, dt`.
 
-For endpoints `x > 1`, the lower endpoint `2` keeps the integration interval away from the
-singularity of the integrand at `t = 1`; this is the function appearing in the prime number theorem
-in the form `π x ~ Li x`. -/
+For endpoints $`x > 1`, the lower endpoint $`2` keeps the integration interval away from the
+singularity of the integrand at $`t = 1`; this is the function appearing in the prime number theorem
+in the form $`\pi(x) \sim \operatorname{Li}(x)`. -/
 noncomputable def logIntegral (x : ℝ) : ℝ := ∫ t in (2 : ℝ)..x, (Real.log t)⁻¹
 
-/-- Defining equation of `TauCeti.Real.logIntegral`. -/
+/-- Defining equation of {name}`TauCeti.Real.logIntegral`. -/
 theorem logIntegral_def (x : ℝ) : logIntegral x = ∫ t in (2 : ℝ)..x, (Real.log t)⁻¹ := (rfl)
 
 @[simp]
 theorem logIntegral_two : logIntegral 2 = 0 := by
   rw [logIntegral_def, intervalIntegral.integral_same]
 
-/-- An increment of the offset logarithmic integral equals the interval integral of `(log t)⁻¹`:
-`Li b - Li a = ∫ t in a..b, (log t)⁻¹` for `1 < a` and `1 < b`. -/
+/-- An increment of the offset logarithmic integral equals the interval integral of
+$`(\log t)^{-1}`: $`\operatorname{Li}(b) - \operatorname{Li}(a) = \int_a^b (\log t)^{-1}\, dt` for
+$`1 < a` and $`1 < b`. -/
 theorem logIntegral_sub_logIntegral_eq_integral_inv_log {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     logIntegral b - logIntegral a = ∫ t in a..b, (Real.log t)⁻¹ := by
   simpa only [logIntegral_def, pow_one] using
     intervalIntegral.integral_interval_sub_left (intervalIntegrable_inv_log_pow 1 one_lt_two hb)
       (intervalIntegrable_inv_log_pow 1 one_lt_two ha)
 
-/-- The offset logarithmic integral has derivative `(log x)⁻¹` to the right of `1`. -/
+/-- The offset logarithmic integral has derivative $`(\log x)^{-1}` to the right of $`1`. -/
 theorem hasDerivAt_logIntegral {x : ℝ} (hx : 1 < x) :
     HasDerivAt logIntegral (Real.log x)⁻¹ x := by
   have hint : IntervalIntegrable (fun t : ℝ ↦ (Real.log t)⁻¹) volume 2 x := by
@@ -160,12 +175,12 @@ theorem hasDerivAt_logIntegral {x : ℝ} (hx : 1 < x) :
     Real.measurable_log.inv.stronglyMeasurable.stronglyMeasurableAtFilter
     ((Real.continuousAt_log (zero_lt_one.trans hx).ne').inv₀ (Real.log_pos hx).ne')
 
-/-- The derivative of the offset logarithmic integral is `(log x)⁻¹` to the right of `1`. -/
+/-- The derivative of the offset logarithmic integral is $`(\log x)^{-1}` to the right of $`1`. -/
 @[simp]
 theorem deriv_logIntegral {x : ℝ} (hx : 1 < x) : deriv logIntegral x = (Real.log x)⁻¹ :=
   (hasDerivAt_logIntegral hx).deriv
 
-/-- The offset logarithmic integral is differentiable on `(1, ∞)`. -/
+/-- The offset logarithmic integral is differentiable on $`(1, \infty)`. -/
 theorem differentiableOn_logIntegral : DifferentiableOn ℝ logIntegral (Ioi 1) :=
   fun _ hx ↦ (hasDerivAt_logIntegral hx).differentiableAt.differentiableWithinAt
 
@@ -174,13 +189,14 @@ theorem logIntegral_nonneg {x : ℝ} (hx : 2 ≤ x) : 0 ≤ logIntegral x := by
   rw [logIntegral_def]
   simpa using integral_inv_log_pow_nonneg 1 one_lt_two hx
 
-/-- The elementary lower bound `(x - 2) / log x ≤ Li x`, by monotonicity of the logarithm. -/
+/-- The elementary lower bound $`(x - 2) / \log x \le \operatorname{Li}(x)`, by monotonicity of the
+logarithm. -/
 theorem le_logIntegral {x : ℝ} (hx : 2 ≤ x) : (x - 2) / Real.log x ≤ logIntegral x := by
   rw [logIntegral_def]
   simpa using le_integral_inv_log_pow 1 one_lt_two hx
 
-/-- The elementary upper bound `Li x ≤ (x - 2) / log 2` for `x > 1`, by monotonicity of the
-logarithm. For `1 < x < 2` both sides are negative. -/
+/-- The elementary upper bound $`\operatorname{Li}(x) \le (x - 2) / \log 2` for $`x > 1`, by
+monotonicity of the logarithm. For $`1 < x < 2` both sides are negative. -/
 theorem logIntegral_le_sub_div_log_two {x : ℝ} (hx : 1 < x) :
     logIntegral x ≤ (x - 2) / Real.log 2 := by
   rw [logIntegral_def]
@@ -189,19 +205,19 @@ theorem logIntegral_le_sub_div_log_two {x : ℝ} (hx : 1 < x) :
   · rw [intervalIntegral.integral_symm, neg_le, ← neg_div, neg_sub]
     simpa using le_integral_inv_log_pow 1 hx h
 
-/-! ### The asymptotic `Li x ~ x / log x` -/
+/-! ### The asymptotic $`\operatorname{Li}(x) \sim x / \log x` -/
 
-/-- **The antiderivative identity for the logarithmic integral.** Integrating the derivative of
-`t ↦ t / log t` from `2` to `x` writes `Li x` as `x / log x` plus a constant and a remainder
-integral, which the asymptotic below shows is `o (x / log x)`. -/
+/-- *The antiderivative identity for the logarithmic integral.* Integrating the derivative of
+$`t \mapsto t / \log t` from $`2` to {lean}`x` writes $`\operatorname{Li}(x)` as $`x / \log x` plus
+a constant and a remainder integral, which the asymptotic below shows is $`o(x / \log x)`. -/
 theorem logIntegral_eq_div_log_sub_add {x : ℝ} (hx : 2 ≤ x) :
     logIntegral x =
       x / Real.log x - 2 / Real.log 2 + ∫ t in (2 : ℝ)..x, (Real.log t ^ 2)⁻¹ := by
   simpa only [logIntegral, pow_one, Nat.cast_one, one_mul] using
     integral_inv_log_pow_eq_sub_add 1 one_lt_two (one_lt_two.trans_le hx)
 
-/-- `∫ t in 2..x, (log t ^ 2)⁻¹` is `o (x / log x)`, derived from
-`TauCeti.Real.isBigO_integral_inv_log_pow 2`. -/
+/-- $`\int_2^x ((\log t)^2)^{-1}\, dt` is $`o(x / \log x)`, derived from
+{lean}`TauCeti.Real.isBigO_integral_inv_log_pow 2`. -/
 theorem isLittleO_integral_inv_log_sq :
     (fun x : ℝ ↦ ∫ t in (2 : ℝ)..x, (Real.log t ^ 2)⁻¹) =o[atTop] fun x : ℝ ↦ x / Real.log x := by
   have hinv : (fun x : ℝ ↦ (Real.log x)⁻¹) =o[atTop] fun _ : ℝ ↦ (1 : ℝ) :=
@@ -213,14 +229,14 @@ theorem isLittleO_integral_inv_log_sq :
       hinv.mul_isBigO (isBigO_refl (fun x : ℝ ↦ x / Real.log x) atTop)
   exact (isBigO_integral_inv_log_pow 2).trans_isLittleO hmul
 
-/-- The remainder integral `∫ t in 2..x, (log t ^ 2)⁻¹` satisfies
-`(∫ t in 2..x, (log t ^ 2)⁻¹) * log x / x → 0` as `x → ∞`. -/
+/-- The remainder integral $`\int_2^x ((\log t)^2)^{-1}\, dt` satisfies
+$`\left(\int_2^x ((\log t)^2)^{-1}\, dt\right) \log x / x \to 0` as $`x \to \infty`. -/
 theorem tendsto_integral_inv_log_sq_mul_log_div_atTop :
     Tendsto (fun x : ℝ ↦ (∫ t in (2 : ℝ)..x, (Real.log t ^ 2)⁻¹) * Real.log x / x)
       atTop (𝓝 0) :=
   isLittleO_integral_inv_log_sq.tendsto_div_nhds_zero.congr fun _ ↦ div_div_eq_mul_div _ _ _
 
-/-- **The logarithmic integral is asymptotic to `x / log x`**, in quotient form. -/
+/-- *The logarithmic integral is asymptotic to $`x / \log x`*, in quotient form. -/
 theorem tendsto_logIntegral_mul_log_div_atTop :
     Tendsto (fun x : ℝ ↦ logIntegral x * Real.log x / x) atTop (𝓝 1) := by
   have hlog : Tendsto (fun x : ℝ ↦ Real.log x / x) atTop (𝓝 0) :=
@@ -237,7 +253,7 @@ theorem tendsto_logIntegral_mul_log_div_atTop :
   rw [logIntegral_eq_div_log_sub_add hx]
   field_simp
 
-/-- **`Li x` is asymptotically equivalent to `x / log x`.** -/
+/-- *$`\operatorname{Li}(x)` is asymptotically equivalent to $`x / \log x`.* -/
 theorem logIntegral_isEquivalent_div_log :
     logIntegral ~[atTop] fun x : ℝ ↦ x / Real.log x := by
   refine (isEquivalent_iff_tendsto_one ?_).mpr ?_
@@ -248,8 +264,8 @@ theorem logIntegral_isEquivalent_div_log :
     filter_upwards [eventually_gt_atTop (2 : ℝ)] with x _
     rw [Pi.div_apply, div_div_eq_mul_div]
 
-/-- An error of `o (x / log x)` relative to `δ Li x` gives the ratio limit `f x / (x / log x) → δ`,
-since `Li x ~ x / log x`. -/
+/-- An error of $`o(x / \log x)` relative to $`\delta \operatorname{Li}(x)` gives the ratio limit
+$`f x / (x / \log x) \to \delta`, since $`\operatorname{Li}(x) \sim x / \log x`. -/
 theorem tendsto_div_div_log_of_isLittleO_logIntegral {f : ℝ → ℝ} {δ : ℝ}
     (h : (fun x ↦ f x - δ * logIntegral x) =o[atTop] fun x : ℝ ↦ x / Real.log x) :
     Tendsto (fun x : ℝ ↦ f x / (x / Real.log x)) atTop (𝓝 δ) := by
@@ -260,12 +276,12 @@ theorem tendsto_div_div_log_of_isLittleO_logIntegral {f : ℝ → ℝ} {δ : ℝ
 
 /-! ### A weighted remainder integral
 
-The integral `∫ t in 2..x, f t / (t * log t ^ 2)` is what Abel summation leaves behind when a
+The integral $`\int_2^x f(t) / (t (\log t)^2)\, dt` is what Abel summation leaves behind when a
 logarithmically weighted counting function is converted into an unweighted one.  It is negligible
-on the scale `x / log x` as soon as `f` grows at most linearly. -/
+on the scale $`x / \log x` as soon as $`f` grows at most linearly. -/
 
-/-- The weight `(t * log t ^ 2)⁻¹` is continuous to the right of `1`, so it preserves interval
-integrability there. -/
+/-- The weight $`(t \cdot \log t^2)^{-1}` is continuous to the right of $`1`, so it preserves
+interval integrability there. -/
 theorem intervalIntegrable_div_mul_log_sq {f : ℝ → ℝ} {a b : ℝ} (ha : 1 < a) (hb : 1 < b)
     (hf : IntervalIntegrable f volume a b) :
     IntervalIntegrable (fun t ↦ f t / (t * Real.log t ^ 2)) volume a b := by
@@ -277,8 +293,8 @@ theorem intervalIntegrable_div_mul_log_sq {f : ℝ → ℝ} {a b : ℝ} (ha : 1 
     (mul_pos (by linarith) (pow_pos (Real.log_pos h1) 2)).ne'
   fun_prop
 
-/-- Dividing by `t * log t ^ 2` preserves and reflects interval integrability to the right
-of `1`. -/
+/-- Dividing by $`t \cdot \log t^2` preserves and reflects interval integrability to the right
+of $`1`. -/
 @[simp]
 theorem intervalIntegrable_div_mul_log_sq_iff {f : ℝ → ℝ} {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     IntervalIntegrable (fun t ↦ f t / (t * Real.log t ^ 2)) volume a b ↔
@@ -291,8 +307,9 @@ theorem intervalIntegrable_div_mul_log_sq_iff {f : ℝ → ℝ} {a b : ℝ} (ha 
   · have h1 : 1 < t := ordConnected_Ioi.uIcc_subset ha hb (Set.Ioo_subset_Icc_self ht)
     exact div_mul_cancel₀ _ (mul_pos (by linarith) (pow_pos (Real.log_pos h1) 2)).ne'
 
-/-- If `f` is not interval integrable on an interval to the right of `1`, its integral against
-`(t * log t ^ 2)⁻¹` on any containing interval is `0`, by the non-integrable integral convention. -/
+/-- If {lean}`f` is not interval integrable on an interval to the right of $`1`, its integral
+against $`(t \cdot \log t^2)^{-1}` on any containing interval is $`0`, by the non-integrable
+integral convention. -/
 theorem integral_div_mul_log_sq_eq_zero_of_not_intervalIntegrable {f : ℝ → ℝ} {a b a' b' : ℝ}
     (ha : 1 < a) (hb : 1 < b) (hf : ¬ IntervalIntegrable f volume a b)
     (hsub : uIcc a b ⊆ uIcc a' b') :
@@ -300,7 +317,7 @@ theorem integral_div_mul_log_sq_eq_zero_of_not_intervalIntegrable {f : ℝ → �
   exact intervalIntegral.integral_undef fun hg ↦
     hf ((intervalIntegrable_div_mul_log_sq_iff ha hb).mp (hg.mono_set hsub))
 
-/-- The weight `(log t ^ 2)⁻¹` is continuous to the right of `1`, so it preserves interval
+/-- The weight $`(\log t^2)^{-1}` is continuous to the right of $`1`, so it preserves interval
 integrability there. -/
 theorem intervalIntegrable_div_log_sq {g : ℝ → ℝ} {a b : ℝ} (ha : 1 < a) (hb : 1 < b)
     (hg : IntervalIntegrable g volume a b) :
@@ -308,8 +325,8 @@ theorem intervalIntegrable_div_log_sq {g : ℝ → ℝ} {a b : ℝ} (ha : 1 < a)
   simp_rw [div_eq_mul_inv]
   exact hg.mul_continuousOn ((continuousOn_inv_log_pow 2).mono (ordConnected_Ioi.uIcc_subset ha hb))
 
-/-- Subtracting `δ t` from the integrand splits off `δ` times the remainder integral
-`∫ t in a..b, (log t ^ 2)⁻¹` of the antiderivative identity. -/
+/-- Subtracting $`\delta t` from the integrand splits off {lean}`δ` times the remainder integral
+$`\int_a^b ((\log t)^2)^{-1}\, dt` of the antiderivative identity. -/
 theorem integral_div_mul_log_sq_eq_sub_add {F : ℝ → ℝ} (δ : ℝ) {a b : ℝ} (ha : 1 < a)
     (hb : 1 < b) (hF : IntervalIntegrable F volume a b) :
     ∫ t in a..b, F t / (t * Real.log t ^ 2) =
@@ -327,11 +344,12 @@ theorem integral_div_mul_log_sq_eq_sub_add {F : ℝ → ℝ} (δ : ℝ) {a b : �
   field_simp
   ring
 
-/-- **Integration by parts against `1 / log t`.** Let `A` and `B` be primitives of a density `D`
-and of `D / log` on the interior of the interval between `u > 1` and `x > 1`, continuous on the
-closed interval. Then the increment `B x - B u` is `A / log` evaluated between the endpoints, plus
-`∫ t in u..x, A t / (t * log t ^ 2)`. The hypotheses already make this last integrand interval
-integrable, so callers need not supply integrability of either `D` or `D / log`. -/
+/-- *Integration by parts against $`1 / \log t`.* Let {lean}`A` and {lean}`B` be primitives of a
+density {lean}`D` and of $`D / \log` on the interior of the interval between $`u > 1` and $`x > 1`,
+continuous on the closed interval. Then the increment {lean}`B x - B u` is $`A / \log` evaluated
+between the endpoints, plus $`\int_u^x A(t) / (t (\log t)^2)\, dt`. The hypotheses already make this
+last integrand interval integrable, so callers need not supply integrability of either {lean}`D` or
+$`D / \log`. -/
 theorem sub_eq_div_log_sub_add_integral {A B D : ℝ → ℝ} {u x : ℝ} (hu : 1 < u) (hx : 1 < x)
     (hAc : ContinuousOn A (uIcc u x)) (hBc : ContinuousOn B (uIcc u x))
     (hA : ∀ t ∈ Ioo (min u x) (max u x), HasDerivAt A (D t) t)
@@ -354,8 +372,8 @@ theorem sub_eq_div_log_sub_add_integral {A B D : ℝ → ℝ} {u x : ℝ} (hu : 
     simpa only [sub_sub_cancel] using ((hB t ht).fun_sub hmul).hasDerivWithinAt
   linarith [intervalIntegral.integral_eq_sub_of_hasDeriv_right hcont hder hint]
 
-/-- **Comparison of weighted integrals.**  If `f t ≤ t g t` on `[a, b]` with `1 < a ≤ b`, then
-`∫ t in a..b, f t / (t log² t) ≤ ∫ t in a..b, g t / log² t`. -/
+/-- *Comparison of weighted integrals.*  If $`f t \le t g t` on $`[a, b]` with $`1 < a \le b`, then
+$`\int_a^b f(t) / (t \log^2 t)\, dt \le \int_a^b g(t) / \log^2 t\, dt`. -/
 theorem integral_div_mul_log_sq_le_integral_div_log_sq {f g : ℝ → ℝ} {a b : ℝ} (ha : 1 < a)
     (hab : a ≤ b) (hf : IntervalIntegrable f volume a b) (hg : IntervalIntegrable g volume a b)
     (h : ∀ t ∈ Icc a b, f t ≤ t * g t) :
@@ -370,8 +388,8 @@ theorem integral_div_mul_log_sq_le_integral_div_log_sq {f g : ℝ → ℝ} {a b 
         div_le_div_of_nonneg_right (h t ht) (mul_pos ht0 hL).le
     _ = g t / Real.log t ^ 2 := mul_div_mul_left _ _ ht0.ne'
 
-/-- **Lower comparison of weighted integrals.**  If `-(t g t) ≤ f t` on `[a, b]` with
-`1 < a ≤ b`, then `-∫ t in a..b, g t / log² t ≤ ∫ t in a..b, f t / (t log² t)`. -/
+/-- *Lower comparison of weighted integrals.*  If $`-(t g t) \le f t` on $`[a, b]` with
+$`1 < a \le b`, then $`-\int_a^b g(t) / \log^2 t\, dt \le \int_a^b f(t) / (t \log^2 t)\, dt`. -/
 theorem neg_integral_div_log_sq_le_integral_div_mul_log_sq {f g : ℝ → ℝ} {a b : ℝ} (ha : 1 < a)
     (hab : a ≤ b) (hf : IntervalIntegrable f volume a b) (hg : IntervalIntegrable g volume a b)
     (h : ∀ t ∈ Icc a b, -(t * g t) ≤ f t) :
@@ -381,10 +399,10 @@ theorem neg_integral_div_log_sq_le_integral_div_mul_log_sq {f g : ℝ → ℝ} {
   simp only [Pi.neg_apply, neg_div, intervalIntegral.integral_neg] at hneg
   exact neg_le.mp hneg
 
-/-- **Two-sided comparison of weighted integrals.**  If `|f t| ≤ t g t` on `[a, b]` with
-`1 < a ≤ b` and `g` is interval integrable, then
-`|∫ t in a..b, f t / (t log² t)| ≤ ∫ t in a..b, g t / log² t`.
-No integrability of `f` is assumed: otherwise its weighted integral is `0`. -/
+/-- *Two-sided comparison of weighted integrals.*  If $`|f t| \le t g t` on $`[a, b]` with
+$`1 < a \le b` and {lean}`g` is interval integrable, then
+$`\left|\int_a^b f(t) / (t \log^2 t)\, dt\right| \le \int_a^b g(t) / \log^2 t\, dt`.
+No integrability of {lean}`f` is assumed: otherwise its weighted integral is $`0`. -/
 theorem abs_integral_div_mul_log_sq_le_integral_div_log_sq {f g : ℝ → ℝ} {a b : ℝ} (ha : 1 < a)
     (hab : a ≤ b) (hg : IntervalIntegrable g volume a b)
     (h : ∀ t ∈ Icc a b, |f t| ≤ t * g t) :
@@ -399,8 +417,9 @@ theorem abs_integral_div_mul_log_sq_le_integral_div_log_sq {f g : ℝ → ℝ} {
     exact (mul_nonneg_iff_of_pos_left (zero_lt_one.trans (ha.trans_le ht.1))).mp
       ((abs_nonneg (f t)).trans (h t ht))
 
-/-- Splitting at a cutoff `T` beyond which `|f t| ≤ c t`, the weighted integral of `f` is bounded
-by its own initial segment plus `c` times the integral of `(log t ^ 2)⁻¹`. -/
+/-- Splitting at a cutoff {lean}`T` beyond which $`|f t| \le c t`, the weighted integral of
+{lean}`f` is bounded by its own initial segment plus {lean}`c` times the integral of
+$`(\log t^2)^{-1}`. -/
 private theorem abs_integral_div_mul_log_sq_le {f : ℝ → ℝ} {c T x : ℝ} (hT2 : 2 ≤ T) (hTx : T ≤ x)
     (hc0 : 0 ≤ c) (hf_int : ∀ y, 2 ≤ y → IntervalIntegrable f volume 2 y)
     (hbound : ∀ t, T ≤ t → |f t| ≤ c * t) :
@@ -430,7 +449,8 @@ private theorem abs_integral_div_mul_log_sq_le {f : ℝ → ℝ} {c T x : ℝ} (
           |∫ t in T..x, f t / (t * Real.log t ^ 2)| := abs_add_le _ _
     _ ≤ _ := by gcongr; exact htail.trans (mul_le_mul_of_nonneg_left hJ hc0)
 
-/-- The case of `isLittleO_integral_div_mul_log_sq` where `f` is interval integrable above `2`. -/
+/-- The case of {forward}`isLittleO_integral_div_mul_log_sq` where {lean}`f` is interval integrable
+above $`2`. -/
 private theorem isLittleO_integral_div_mul_log_sq_of_intervalIntegrable {f : ℝ → ℝ}
     (hf_int : ∀ x, 2 ≤ x → IntervalIntegrable f volume 2 x) (hf : f =O[atTop] id) :
     (fun x : ℝ ↦ ∫ t in (2 : ℝ)..x, f t / (t * Real.log t ^ 2)) =o[atTop]
@@ -459,12 +479,15 @@ private theorem isLittleO_integral_div_mul_log_sq_of_intervalIntegrable {f : ℝ
     _ ≤ ε / 2 * ‖x / Real.log x‖ + ε / 2 * ‖x / Real.log x‖ := add_le_add h1 h2
     _ = ε * ‖x / Real.log x‖ := by ring
 
-/-- **A linearly bounded integrand leaves a negligible remainder.**  If `f = O(x)`, then
-`∫ t in 2..x, f t / (t * log t ^ 2)` is `o (x / log x)`. No integrability is assumed: if `f` is not
-interval integrable on some `[2, x₀]`, then neither is `f / (t * log t ^ 2)` on any `[2, x]` with
-`x₀ ≤ x`, so these integrals are `0` for large `x` by Mathlib's convention.
+/-- *A linearly bounded integrand leaves a negligible remainder.* If $`f = O(x)`, then
+$`\int_2^x f(t) / (t (\log t)^2)\, dt` is $`o(x / \log x)`. No integrability is assumed: if
+{lean}`f` is not interval integrable on some $`[2, x_0]`, then neither is $`f / (t \cdot \log t^2)`
+on any $`[2, x]` with $`x_0 \le x`, so these integrals are $`0` for large $`x` by Mathlib's
+convention.
 
-For the rational Chebyshev function this is `Chebyshev.integral_theta_div_log_sq_isLittleO`. -/
+For the rational Chebyshev function this is
+{name (scope := "Mathlib.NumberTheory.Chebyshev")}`Chebyshev.integral_theta_div_log_sq_isLittleO`.
+-/
 theorem isLittleO_integral_div_mul_log_sq {f : ℝ → ℝ} (hf : f =O[atTop] id) :
     (fun x : ℝ ↦ ∫ t in (2 : ℝ)..x, f t / (t * Real.log t ^ 2)) =o[atTop]
       fun x : ℝ ↦ x / Real.log x := by
@@ -479,10 +502,12 @@ theorem isLittleO_integral_div_mul_log_sq {f : ℝ → ℝ} (hf : f =O[atTop] id
     rw [uIcc_of_le hx₀, uIcc_of_le (hx₀.trans hx)]
     exact Icc_subset_Icc le_rfl hx
 
-/-! ### Explicit bounds for integrals against the weight `(t log² t)⁻¹` -/
+/-! ### Explicit bounds for integrals against the weight $`(t \log^2 t)^{-1}` -/
 
-/-- The remainder integral of the antiderivative identity between two points to the right of `1`:
-`∫ t in a..b, (log t ^ 2)⁻¹` is the increment of `x ↦ Li x - x / log x` from `a` to `b`. -/
+/-- The remainder integral of the antiderivative identity between two points to the right of $`1`:
+$`\int_a^b ((\log t)^2)^{-1}\, dt` is the increment of
+$`x \mapsto \operatorname{Li}(x) - x / \log x` from {lean}`a` to {lean}`b`.
+-/
 theorem integral_inv_log_sq_eq_logIntegral_sub_div_log_sub {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     ∫ t in a..b, (Real.log t ^ 2)⁻¹ =
       logIntegral b - b / Real.log b - (logIntegral a - a / Real.log a) := by
@@ -490,9 +515,10 @@ theorem integral_inv_log_sq_eq_logIntegral_sub_div_log_sub {a b : ℝ} (ha : 1 <
   norm_num only [pow_one, Nat.cast_one, one_mul] at hparts
   linarith [logIntegral_sub_logIntegral_eq_integral_inv_log ha hb]
 
-/-- **A linear bound on one interval.**  If `|f t| ≤ c t` on `[a, b]` with `1 < a ≤ b`, then
-`|∫ t in a..b, f t / (t log² t)|` is at most `c` times the increment of `x ↦ Li x - x / log x`
-from `a` to `b`. No integrability of `f` is assumed: otherwise the integral is `0`. -/
+/-- *A linear bound on one interval.* If $`|f t| \le c t` on $`[a, b]` with $`1 < a \le b`, then
+$`\left|\int_a^b f(t) / (t \log^2 t)\, dt\right|` is at most {lean}`c` times the increment of
+$`x \mapsto \operatorname{Li}(x) - x / \log x` from {lean}`a` to {lean}`b`. No integrability of
+{lean}`f` is assumed: otherwise the integral is $`0`. -/
 theorem abs_integral_div_mul_log_sq_le_mul {f : ℝ → ℝ} {a b c : ℝ} (ha : 1 < a) (hab : a ≤ b)
     (h : ∀ t ∈ Icc a b, |f t| ≤ c * t) :
     |∫ t in a..b, f t / (t * Real.log t ^ 2)| ≤
@@ -502,10 +528,11 @@ theorem abs_integral_div_mul_log_sq_le_mul {f : ℝ → ℝ} {a b c : ℝ} (ha :
   simp only [div_eq_mul_inv, intervalIntegral.integral_const_mul] at hbound
   rwa [integral_inv_log_sq_eq_logIntegral_sub_div_log_sub ha (ha.trans_le hab)] at hbound
 
-/-- **Linear bounds on a partition.**  Let `s 0 ≤ s 1 ≤ ⋯ ≤ s N` with `1 < s 0`, and suppose
-`|f t| ≤ c i * t` on each piece `[s i, s (i + 1)]`. Then `|∫ t in s 0..s N, f t / (t log² t)|` is
-at most the sum over the pieces of `c i` times the increment of `x ↦ Li x - x / log x` across the
-piece. No integrability of `f` is assumed: if it fails on a piece, the integral is `0`.
+/-- *Linear bounds on a partition.* Let $`s 0 \le s 1 \le \cdots \le s N` with {lean}`1 < s 0`, and
+suppose $`|f(t)| \le c(i) t` on each piece $`[s(i), s(i + 1)]`. Then
+$`\left|\int_{s(0)}^{s(N)} f(t) / (t \log^2 t)\, dt\right|` is at most the sum over the pieces of
+$`c(i)` times the increment of $`x \mapsto \operatorname{Li}(x) - x / \log x` across the piece. No
+integrability of {lean}`f` is assumed: if it fails on a piece, the integral is $`0`.
 
 This is Lemma 19 of Fiori, Kadiri and Swidinsky. -/
 theorem abs_integral_div_mul_log_sq_le_sum {f : ℝ → ℝ} {s c : ℕ → ℝ} {N : ℕ} (hs₀ : 1 < s 0)
@@ -537,9 +564,11 @@ theorem abs_integral_div_mul_log_sq_le_sum {f : ℝ → ℝ} {s c : ℕ → ℝ}
       exact (abs_nonneg _).trans
         (abs_integral_div_mul_log_sq_le_mul (hs₁ i hi.le) (hs i hi) (h i hi))
 
-/-! ### Offset asymptotic expansion and elementary bounds for `Li x - x / log x` -/
+/-! ### Offset asymptotic expansion and elementary bounds for $`\operatorname{Li}(x) - x / \log x`
+-/
 
-/-- Exact `n`-fold integration-by-parts expansion of `Li x` for every `n : ℕ` and `x > 1`. -/
+/-- Exact {lean}`n`-fold integration-by-parts expansion of $`\operatorname{Li}(x)` for every
+$`n : \mathbb{N}` and $`x > 1`. -/
 theorem logIntegral_eq_mul_sum_sub_mul_sum_add_mul_integral (n : ℕ) {x : ℝ} (hx : 1 < x) :
     logIntegral x =
       (x / Real.log x) * (∑ k ∈ Finset.range n, (k ! : ℝ) / Real.log x ^ k) -
@@ -559,8 +588,9 @@ theorem logIntegral_eq_mul_sum_sub_mul_sum_add_mul_integral (n : ℕ) {x : ℝ} 
       rw [hterm x, hterm 2]
       ring
 
-/-- **Asymptotic expansion of `Li`**: for every `n : ℕ`,
-`Li x - (x / log x) * ∑ k ∈ range n, k! / log x ^ k = O(x / log x ^ (n + 1))`. -/
+/-- *Asymptotic expansion of $`\operatorname{Li}`*: for every $`n : \mathbb{N}`,
+$`\operatorname{Li}(x) - (x / \log x) \sum_{k \in \operatorname{range}(n)} k! / (\log x)^k = O(x / (\log x)^{n + 1})`.
+-/
 theorem isBigO_logIntegral_sub_mul_sum (n : ℕ) :
     (fun x : ℝ ↦
       logIntegral x - (x / Real.log x) * ∑ k ∈ Finset.range n, (k ! : ℝ) / Real.log x ^ k)
@@ -573,14 +603,15 @@ theorem isBigO_logIntegral_sub_mul_sum (n : ℕ) :
   rw [logIntegral_eq_mul_sum_sub_mul_sum_add_mul_integral n hx]
   ring
 
-/-- The derivative of `x ↦ Li x - x / log x` on `(1, ∞)` is `(log x ^ 2)⁻¹`. -/
+/-- The derivative of $`x \mapsto \operatorname{Li}(x) - x / \log x` on $`(1, \infty)` is
+$`(\log x^2)^{-1}`. -/
 theorem hasDerivAt_logIntegral_sub_div_log {x : ℝ} (hx : 1 < x) :
     HasDerivAt (fun t : ℝ ↦ logIntegral t - t / Real.log t) (Real.log x ^ 2)⁻¹ x := by
   have hd := (hasDerivAt_logIntegral hx).fun_sub
     (Real.hasDerivAt_div_log_pow 1 (Real.log_pos hx).ne')
   simpa only [pow_one, Nat.cast_one, one_mul, sub_sub_cancel] using hd
 
-/-- `x ↦ Li x - x / log x` is strictly increasing on `(1, ∞)`. -/
+/-- $`x \mapsto \operatorname{Li}(x) - x / \log x` is strictly increasing on $`(1, \infty)`. -/
 theorem strictMonoOn_logIntegral_sub_div_log :
     StrictMonoOn (fun x : ℝ ↦ logIntegral x - x / Real.log x) (Ioi 1) := by
   refine strictMonoOn_of_deriv_pos (convex_Ioi 1)
@@ -590,7 +621,9 @@ theorem strictMonoOn_logIntegral_sub_div_log :
   rw [(hasDerivAt_logIntegral_sub_div_log hx).deriv]
   exact inv_pos.mpr (pow_pos (Real.log_pos hx) 2)
 
-/-- Lower bound `x / log x ^ 2 - 2 / log 2 - 2 / log 2 ^ 2 ≤ Li x - x / log x` for `x ≥ 2`. -/
+/-- Lower bound
+$`x / (\log x)^2 - 2 / \log 2 - 2 / (\log 2)^2 \le \operatorname{Li}(x) - x / \log x` for
+$`x \ge 2`. -/
 theorem le_logIntegral_sub_div_log {x : ℝ} (hx : 2 ≤ x) :
     x / Real.log x ^ 2 - 2 / Real.log 2 - 2 / Real.log 2 ^ 2 ≤
       logIntegral x - x / Real.log x := by
@@ -599,8 +632,8 @@ theorem le_logIntegral_sub_div_log {x : ℝ} (hx : 2 ≤ x) :
   norm_num
   linarith
 
-/-- Strict lower bound `x / log x ^ 2 - 2 / log 2 - 2 / log 2 ^ 2 < Li x - x / log x` for
-`x > 2`. -/
+/-- Strict lower bound
+$`x / (\log x)^2 - 2 / \log 2 - 2 / (\log 2)^2 < \operatorname{Li}(x) - x / \log x` for $`x > 2`. -/
 theorem lt_logIntegral_sub_div_log {x : ℝ} (hx : 2 < x) :
     x / Real.log x ^ 2 - 2 / Real.log 2 - 2 / Real.log 2 ^ 2 <
       logIntegral x - x / Real.log x := by
@@ -612,7 +645,7 @@ theorem lt_logIntegral_sub_div_log {x : ℝ} (hx : 2 < x) :
   norm_num
   linarith
 
-/-- Strict upper bound for `Li x - x / log x` on `[2, ∞)`. -/
+/-- Strict upper bound for $`\operatorname{Li}(x) - x / \log x` on $`[2, \infty)`. -/
 theorem logIntegral_sub_div_log_lt {x : ℝ} (hx : 2 ≤ x) :
     logIntegral x - x / Real.log x <
       x / Real.log x ^ 2 + 2 * Real.sqrt x / Real.log 2 ^ 3 + 16 * x / Real.log x ^ 3 -

@@ -12,35 +12,38 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Data.Nat.Choose.Cast
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central-binomial probabilities and series
 
-The normalized central binomial coefficient has square at most `1 / (n + 1)`;
+The normalized central binomial coefficient has square at most $`1 / (n + 1)`;
 in particular it tends to zero. This estimate gives vanishing individual return
 probabilities even when the return series diverges.
 
-For real `q`, the series with terms `Nat.centralBinom n * q ^ n` is summable
-exactly when `|q| < 1 / 4`. At the boundary, the elementary lower bound on central
+For real $`q`, the series with terms {forward_lean}`Nat.centralBinom n * q ^ n` is summable
+exactly when $`|q| < 1 / 4`. At the boundary, the elementary lower bound on central
 binomial coefficients compares this series with the harmonic series; no asymptotic
 formula is needed.
 
-Inside the radius the sum is `1 / √(1 - 4q)`: the central binomial coefficients divided by
-`4 ^ n` are the multiset coefficients of one half, so this is the binomial series of
-`(1 - 4q) ^ (-1/2)`.
+Inside the radius the sum is $`1 / \sqrt{1 - 4q}`: the central binomial coefficients divided by
+$`4^n` are the multiset coefficients of one half, so this is the binomial series of
+$`(1 - 4q)^{-1/2}`.
 
-The extended nonnegative sum detects the same boundary without the convention that
-an unsummable real series has sum zero. In particular, for a nearest-neighbor walk
-with right-step probability `p`, the sum of the even-time return probabilities
-`Nat.centralBinom n * (p * (1 - p)) ^ n` is infinite exactly at `p = 1 / 2`.
-This is the numerical input to the Green-function recurrence criterion. For every
-nonnegative `q` the extended sum equals `1 / √(1 - 4q)`, read as infinite from `q = 1 / 4` on;
-at `q = p (1 - p)` this is `1 / |2p - 1|`, which gives the return probability of the walk.
+The extended nonnegative sum detects the same boundary without the convention that an unsummable
+real series has sum zero. In particular, for a nearest-neighbor walk with right-step probability
+$`p`, the sum of the even-time return probabilities
+{forward_lean}`Nat.centralBinom n * (p * (1 - p)) ^ n` is infinite exactly at $`p = 1 / 2`. This is
+the numerical input to the Green-function recurrence criterion. For every nonnegative $`q` the
+extended sum equals $`1 / \sqrt{1 - 4q}`, read as infinite from $`q = 1 / 4` on; at $`q = p(1 - p)`
+this is $`1 / |2p - 1|`, which gives the return probability of the walk.
 
-The random-walk application follows J. R. Norris, *Markov Chains* (1997), §1.6.
-The estimates used here are Mathlib's `Nat.centralBinom_le_four_pow` and
-`Nat.four_pow_le_two_mul_self_mul_centralBinom`; the upper bound uses
-`Nat.cast_centralBinom_succ`.
+The random-walk application follows J. R. Norris, _Markov Chains_ (1997), §1.6.
+The estimates used here are Mathlib's {name}`Nat.centralBinom_le_four_pow` and
+{name}`Nat.four_pow_le_two_mul_self_mul_centralBinom`; the upper bound uses
+{name}`Nat.cast_centralBinom_succ`.
 -/
 
 public section
@@ -126,8 +129,8 @@ theorem summable_centralBinom_mul_pow_iff {q : ℝ} :
   rw [← summable_abs_iff]
   simpa only [abs_mul, abs_pow, Nat.abs_cast] using key |q| (abs_nonneg q)
 
-/-- **The central-binomial generating function.** Inside its radius of convergence,
-`∑ n, (2n choose n) q ^ n = 1 / √(1 - 4q)`. -/
+/-- *The central-binomial generating function.* Inside its radius of convergence,
+$`\sum_{n} \binom{2n}{n} q^n = \frac{1}{\sqrt{1 - 4q}}`. -/
 theorem hasSum_centralBinom_mul_pow {q : ℝ} (hq : |q| < 1 / 4) :
     HasSum (fun n : ℕ => (n.centralBinom : ℝ) * q ^ n) (√(1 - 4 * q))⁻¹ := by
   have h := hasSum_multichoose_mul_geometric_of_abs_lt_one (r := 2⁻¹) (x := 4 * q)
@@ -143,7 +146,7 @@ end TauCeti
 namespace NNReal
 
 /-- The extended central-binomial series is infinite exactly at and beyond the
-radius of convergence. This statement also includes `q = 0`. -/
+radius of convergence. This statement also includes $`q = 0`. -/
 theorem tsum_centralBinom_mul_pow_eq_top_iff (q : ℝ≥0) :
     (∑' n : ℕ, (n.centralBinom : ℝ≥0∞) * (q : ℝ≥0∞) ^ n) = ∞ ↔ 1 / 4 ≤ q := by
   rw [← NNReal.coe_le_coe]
@@ -155,7 +158,7 @@ theorem tsum_centralBinom_mul_pow_eq_top_iff (q : ℝ≥0) :
       (f := fun n : ℕ => (n.centralBinom : ℝ≥0) * q ^ n))
 
 /-- The even-time return series of a nearest-neighbor walk is infinite exactly
-for the symmetric step law. Deterministic steps (`p = 0` or `p = 1`) are included. -/
+for the symmetric step law. Deterministic steps ($`p = 0` or $`p = 1`) are included. -/
 theorem tsum_centralBinom_mul_mul_one_sub_pow_eq_top_iff (p : ℝ≥0) :
     (∑' n : ℕ, (n.centralBinom : ℝ≥0∞) * ((p * (1 - p) : ℝ≥0) : ℝ≥0∞) ^ n) = ∞ ↔
       p = 1 / 2 := by
@@ -173,9 +176,9 @@ theorem tsum_centralBinom_mul_mul_one_sub_pow_eq_top_iff (p : ℝ≥0) :
     rw [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_sub (by norm_num)]
     norm_num
 
-/-- The extended central-binomial generating function, for every nonnegative `q`:
-`∑ n, (2n choose n) q ^ n = 1 / √(1 - 4q)`. At and beyond the radius of convergence both sides
-are infinite, since the real square root of a nonpositive number is zero. -/
+/-- The extended central-binomial generating function, for every nonnegative {lean}`q`:
+$`\sum_{n} \binom{2n}{n} q^n = \frac{1}{\sqrt{1 - 4q}}`. At and beyond the radius of convergence
+both sides are infinite, since the real square root of a nonpositive number is zero. -/
 theorem tsum_centralBinom_mul_pow (q : ℝ≥0) :
     ∑' n : ℕ, (n.centralBinom : ℝ≥0∞) * (q : ℝ≥0∞) ^ n =
       (ENNReal.ofReal √(1 - 4 * (q : ℝ)))⁻¹ := by

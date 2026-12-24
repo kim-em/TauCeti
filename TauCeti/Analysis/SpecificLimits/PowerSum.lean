@@ -9,29 +9,35 @@ public import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power-sum lemma
 
-Let `ω_1, …, ω_k` be elements of a normed field of characteristic zero, and let `0 ≤ ρ`. If the
-power sums `∑ i, ω_i ^ n` are `O(ρ ^ n)`, that is `‖∑ i, ω_i ^ n‖ ≤ C ρ ^ n` for all `n ≥ n₀`, then
-every `‖ω_i‖ ≤ ρ`. This is how the Weil bound for a character sum follows from the root-power
-identity for its `L`-polynomial: a bound for the sums over all extension fields bounds each
+Let $`\omega_1, \ldots, \omega_k` be elements of a normed field of characteristic zero, and let
+$`0 \le \rho`. If the power sums $`\sum_i \omega_i^n` are $`O(\rho^n)`, that is
+$`\left\|\sum_i \omega_i^n\right\| \le C \rho^n` for all $`n \ge n_0`, then every
+$`\|\omega_i\| \le \rho`. This is how the Weil bound for a character sum follows from the root-power
+identity for its $`L`-polynomial: a bound for the sums over all extension fields bounds each
 reciprocal root.
 
-The proof groups equal values. For distinct `z_1, …, z_l` with coefficients `c_j`, the Vandermonde
-matrix `(z_j ^ h)` for `0 ≤ h < l` is invertible, and its inverse writes each `c_j z_j ^ n` as a
-fixed linear combination of the `l` consecutive sums `∑ j, c_j z_j ^ (n + h)`. So
-`‖c_j z_j ^ n‖ ≤ D ρ ^ n` with `D` independent of `n`, and if `c_j ≠ 0` this forces `‖z_j‖ ≤ ρ`.
+The proof groups equal values. For distinct $`z_1, \ldots, z_l` with coefficients $`c_j`, the
+Vandermonde matrix $`(z_j^h)` for $`0 \le h < l` is invertible, and its inverse writes each
+$`c_j z_j^n` as a fixed linear combination of the $`l` consecutive sums $`\sum_j c_j z_j^{n + h}`.
+So $`\|c_j z_j^n\| \le D \rho^n` with $`D` independent of $`n`, and if $`c_j \ne 0` this forces
+$`\|z_j\| \le \rho`.
 
 ## Main results
 
-* `TauCeti.norm_le_of_norm_sum_mul_pow_le`: for distinct bases `z_j` and `0 ≤ ρ`, if
-  `‖∑ j, c_j z_j ^ n‖ ≤ C ρ ^ n` for all `n ≥ n₀`, then `‖z_j‖ ≤ ρ` whenever `c_j ≠ 0`.
-* `TauCeti.norm_le_of_norm_sum_pow_le`: the power-sum lemma.
+* {forward}`TauCeti.norm_le_of_norm_sum_mul_pow_le`: for distinct bases $`z_j` and $`0 \le \rho`, if
+  $`\left\|\sum_j c_j z_j^n\right\| \le C \rho^n` for all $`n \ge n_0`, then $`\|z_j\| \le \rho`
+  whenever $`c_j \ne 0`.
+* {forward}`TauCeti.norm_le_of_norm_sum_pow_le`: the power-sum lemma.
 
-Characteristic zero is necessary in the power-sum lemma: in characteristic `p`, the family of `p`
-copies of `1` has every power sum `0`.
+Characteristic zero is necessary in the power-sum lemma: in characteristic $`p`, the family of $`p`
+copies of $`1` has every power sum $`0`.
 -/
 
 public section
@@ -42,9 +48,9 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 
-/-- If the bases `z j` for `j ∈ s` are distinct, `0 ≤ ρ`, and
-`‖∑ j ∈ s, c j * z j ^ n‖ ≤ C * ρ ^ n` for all `n ≥ n₀`, then `‖z j‖ ≤ ρ` for every `j ∈ s` with
-`c j ≠ 0`. -/
+/-- If the bases {lean}`z j` for $`j \in s` are distinct, $`0 \le \rho`, and
+$`\left\|\sum_{j \in s} c(j) z(j)^n\right\| \le C \rho^n` for all $`n \ge n_0`, then
+{lean}`‖z j‖ ≤ ρ` for every $`j \in s` with {lean}`c j ≠ 0`. -/
 theorem norm_le_of_norm_sum_mul_pow_le {ι : Type*} {s : Finset ι} {z c : ι → 𝕜}
     (hz : Set.InjOn z s) {ρ C : ℝ} (hρ : 0 ≤ ρ) {n₀ : ℕ}
     (hsum : ∀ n ≥ n₀, ‖∑ j ∈ s, c j * z j ^ n‖ ≤ C * ρ ^ n) {j : ι} (hj : j ∈ s) (hc : c j ≠ 0) :
@@ -89,8 +95,9 @@ theorem norm_le_of_norm_sum_mul_pow_le {ι : Type*} {s : Finset ι} {z c : ι �
     exact hD n hn
   exact hc (norm_le_zero_iff.1 (ge_of_tendsto hlim hle))
 
-/-- **The power-sum lemma.** In a normed field of characteristic zero, if `0 ≤ ρ` and
-`‖∑ i, ω i ^ n‖ ≤ C * ρ ^ n` for all `n ≥ n₀`, then `‖ω i‖ ≤ ρ` for every `i`. -/
+/-- *The power-sum lemma.* In a normed field of characteristic zero, if $`0 \le \rho` and
+$`\left\|\sum_i \omega(i)^n\right\| \le C \rho^n` for all $`n \ge n_0`, then {lean}`‖ω i‖ ≤ ρ` for
+every {lean}`i`. -/
 theorem norm_le_of_norm_sum_pow_le [CharZero 𝕜] {ι : Type*} [Fintype ι] {ω : ι → 𝕜}
     {ρ C : ℝ} (hρ : 0 ≤ ρ) {n₀ : ℕ} (hsum : ∀ n ≥ n₀, ‖∑ i, ω i ^ n‖ ≤ C * ρ ^ n) (i : ι) :
     ‖ω i‖ ≤ ρ := by

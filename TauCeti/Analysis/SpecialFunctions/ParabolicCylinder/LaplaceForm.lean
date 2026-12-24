@@ -16,45 +16,53 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.Analysis.SpecialFunctions.Gaussian.LaplaceIntegral
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Mellin
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace form of Weber's parabolic cylinder function
 
-For `Re a > −½` and every complex `z`, Weber's function is a Laplace integral (DLMF 12.5.1):
+For $`\operatorname{Re} a > -\tfrac{1}{2}` and every complex $`z`, Weber's function is a Laplace
+integral (DLMF 12.5.1):
 
-  `U(a, z) = e^{−z²/4} / Γ(½ + a) · ∫₀^∞ t^{a−½} e^{−t²/2 − z t} dt`,
+  $`U(a, z) = \frac{e^{-z^2/4}}{\Gamma(\tfrac{1}{2} + a)} \int_0^\infty t^{a-1/2} e^{-t^2/2 - z t} \, dt`,
 
-with the integral over `Set.Ioi 0`, where it converges absolutely. The right side is entire in
-`z`; `e^{−z²/4}` times the integral solves Weber's equation `w′′ = (z²/4 + a) w`, because the
-integral solves `w′′ − z w′ = (a + ½) w`
-(`TauCeti.deriv_deriv_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`). Its value and derivative
-at `z = 0` are Gamma integrals, which Legendre's duplication formula turns into the initial
-values DLMF 12.2.6–12.2.7 of `U`, so uniqueness for Weber's equation identifies the two sides.
+with the integral over {lean}`Set.Ioi 0`, where it converges absolutely. The right side is entire in
+$`z`; $`e^{-z^2/4}` times the integral solves Weber's equation $`w'' = (z^2/4 + a) w`, because the
+integral solves $`w'' - z w' = (a + \tfrac{1}{2}) w`
+({name}`TauCeti.deriv_deriv_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`). Its value and
+derivative at $`z = 0` are Gamma integrals, which Legendre's duplication formula turns into the
+initial values DLMF 12.2.6–12.2.7 of $`U`, so uniqueness for Weber's equation identifies the two
+sides.
 
-At `a = n + ½` the integral is, up to `e^{−z²/2}/n!`, the Laplace form of the repeated Gaussian
-integral `Hh_n`, which gives DLMF 12.7.7.
+At $`a = n + \tfrac{1}{2}` the integral is, up to $`e^{-z^2/2}/n!`, the Laplace form of the repeated
+Gaussian integral $`\operatorname{Hh}_n`, which gives DLMF 12.7.7.
 
 ## Main results
 
-* `TauCeti.parabolicCylinderU_eq_integral`: the Laplace form DLMF 12.5.1, for `−½ < Re a`.
-* `TauCeti.parabolicCylinderU_nat_add_one_half`: `U(n + ½, z) = e^{z²/4} Hh_n(z)` for `n : ℕ`
-  (DLMF 12.7.7).
+* {forward}`TauCeti.parabolicCylinderU_eq_integral`: the Laplace form DLMF 12.5.1, for
+  $`-\tfrac{1}{2} < \operatorname{Re} a`.
+* {forward}`TauCeti.parabolicCylinderU_nat_add_one_half`:
+  $`U(n + \tfrac{1}{2}, z) = e^{z^2/4} \operatorname{Hh}_n(z)` for $`n : \mathbb{N}` (DLMF 12.7.7).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§12.5(i)](https://dlmf.nist.gov/12.5.i),
+* _NIST Digital Library of Mathematical Functions_, [§12.5(i)](https://dlmf.nist.gov/12.5.i),
   equation 12.5.1, and [§12.7(ii)](https://dlmf.nist.gov/12.7.ii), equation 12.7.7.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 6,
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 6,
   Exercise 6.1, p. 208.
-* N. N. Lebedev, *Special Functions and Their Applications*, Prentice-Hall, 1965, §10.5,
+* N. N. Lebedev, _Special Functions and Their Applications_, Prentice-Hall, 1965, §10.5,
   equation (10.5.2), p. 290.
 
-The proof follows B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/ParabolicCylinder/EquationAndIntegrals.lean` (`parabolicCylinderMoment_zero` and
-`parabolicCylinderU_eq_integral`), with the differentiation, integrability and differential
-equation of the Laplace integral taken from
-`TauCeti.Analysis.SpecialFunctions.Gaussian.LaplaceIntegral` and its value at `z = 0` from
-`TauCeti.integral_cpow_mul_cexp_neg_mul_sq_Ioi`.
+The proof follows B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/ParabolicCylinder/EquationAndIntegrals.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/ParabolicCylinder/EquationAndIntegrals.lean)
+(the source's zeroth-moment lemma and
+{forward (full := TauCeti.parabolicCylinderU_eq_integral)}`parabolicCylinderU_eq_integral`), with
+the differentiation, integrability and differential equation of the Laplace integral taken from
+{module}`TauCeti.Analysis.SpecialFunctions.Gaussian.LaplaceIntegral` and its value at $`z = 0` from
+{name}`TauCeti.integral_cpow_mul_cexp_neg_mul_sq_Ioi`.
 -/
 
 public section
@@ -65,9 +73,9 @@ open scoped Real
 
 namespace TauCeti
 
-/-- If `L` is entire and solves `L′′ − w L′ = (a + ½) L`, then `w ↦ c e^{−w²/4} L(w)` solves
-Weber's equation `f′′ = (w²/4 + a) f` (DLMF 12.2.2), and its derivative is
-`c e^{−w²/4} (L′(w) − (w/2) L(w))`. -/
+/-- If {lean}`L` is entire and solves $`L'' - w L' = (a + \tfrac{1}{2}) L`, then
+$`w \mapsto c e^{-w^2/4} L(w)` solves Weber's equation $`f'' = (w^2/4 + a) f` (DLMF 12.2.2), and its
+derivative is $`c e^{-w^2/4} (L'(w) - (w/2) L(w))`. -/
 private theorem hasDerivAt_and_deriv_deriv_const_mul_cexp_mul {L : ℂ → ℂ} {a : ℂ} (c : ℂ)
     (hL : Differentiable ℂ L) (hode : ∀ w, deriv^[2] L w - w * deriv L w = (a + 1 / 2) * L w)
     (w : ℂ) :
@@ -93,8 +101,8 @@ private theorem hasDerivAt_and_deriv_deriv_const_mul_cexp_mul {L : ℂ → ℂ} 
   rw [Function.iterate_succ_apply, Function.iterate_one, funext fun w => (hF w).deriv, hF'.deriv]
   linear_combination c * cexp (-w ^ 2 / 4) * hode w
 
-/-- The initial values DLMF 12.2.6–12.2.7 of `U(2x − ½, ·)` through Legendre's duplication
-formula, in the form produced by the Laplace integral at `z = 0`. -/
+/-- The initial values DLMF 12.2.6–12.2.7 of $`U(2x - \tfrac{1}{2}, \cdot)` through Legendre's
+duplication formula, in the form produced by the Laplace integral at $`z = 0`. -/
 private theorem Gamma_two_mul_inv_mul_eq {x : ℂ} (hx : 0 < x.re) :
     (Gamma (2 * x))⁻¹ * (2 ^ x * Gamma x / 2) = √π / (2 ^ x * Gamma (x + 1 / 2)) ∧
       (Gamma (2 * x))⁻¹ * -(2 ^ (x + 1 / 2) * Gamma (x + 1 / 2) / 2) =
@@ -120,9 +128,10 @@ private theorem Gamma_two_mul_inv_mul_eq {x : ℂ} (hx : 0 < x.re) :
     linear_combination -((Gamma (2 * x))⁻¹ * (2 : ℂ) ^ (x + 1 / 2) * 2 ^ (x - 1 / 2) / 2) * hd -
       (Gamma (2 * x))⁻¹ * Gamma (2 * x) * √π / 2 * hp₁ - √π * hinv
 
-/-- **The Laplace form of `U`** (DLMF 12.5.1): for `−½ < Re a` and every complex `z`,
-`U(a, z) = e^{−z²/4} / Γ(½ + a) · ∫₀^∞ t^{a−½} e^{−t²/2 − z t} dt`, the integral being
-absolutely convergent. -/
+/-- *The Laplace form of $`U`* (DLMF 12.5.1): for $`-\tfrac{1}{2} < \operatorname{Re} a` and every
+complex {lean}`z`,
+$`U(a, z) = \frac{e^{-z^2/4}}{\Gamma(\tfrac{1}{2} + a)} \int_0^\infty t^{a-1/2} e^{-t^2/2 - z t} \, dt`,
+the integral being absolutely convergent. -/
 theorem parabolicCylinderU_eq_integral {a : ℂ} (ha : -1 / 2 < a.re) (z : ℂ) :
     parabolicCylinderU a z = exp (-z ^ 2 / 4) / Gamma (1 / 2 + a) *
       ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (a - 1 / 2) * exp (-(t : ℂ) ^ 2 / 2 - z * t) := by
@@ -172,9 +181,9 @@ theorem parabolicCylinderU_eq_integral {a : ℂ} (ha : -1 / 2 < a.re) (z : ℂ) 
         ring, show 1 / 4 + a / 2 = a / 2 + 1 / 4 by ring]
     exact h₁
 
-/-- **Hermite-type values of `U`** (DLMF 12.7.7): for every `n : ℕ` and complex `z`,
-`U(n + ½, z) = e^{z²/4} Hh_n(z)`, with the repeated Gaussian integral
-`Hh_n(z) = ∫₀^∞ tⁿ/n! e^{−(z+t)²/2} dt`. -/
+/-- *Hermite-type values of $`U`* (DLMF 12.7.7): for every $`n : \mathbb{N}` and complex {lean}`z`,
+$`U(n + \tfrac{1}{2}, z) = e^{z^2/4} \operatorname{Hh}_n(z)`, with the repeated Gaussian integral
+$`\operatorname{Hh}_n(z) = \int_0^\infty \frac{t^n}{n!} e^{-(z+t)^2/2} \, dt`. -/
 theorem parabolicCylinderU_nat_add_one_half (n : ℕ) (z : ℂ) :
     parabolicCylinderU (n + 1 / 2) z = exp (z ^ 2 / 4) * repeatedGaussianIntegral n z := by
   rw [parabolicCylinderU_eq_integral (by simp; linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]) z,

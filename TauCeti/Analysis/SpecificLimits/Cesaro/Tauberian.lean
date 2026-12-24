@@ -10,40 +10,47 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hardy–Landau Tauberian theorem for Cesàro means
 
 Convergence of a sequence implies convergence of its Cesàro means to the same limit
-(`Filter.Tendsto.cesaro`, `Filter.Tendsto.cesaro_smul`). This file proves the Tauberian converse
-of Hardy and Landau: if the partial sums `S_N = ∑_{n < N} a_n` of a series have Cesàro means
-`N⁻¹ ∑_{i < N} S_i` converging to `S`, and the terms satisfy `n a_n ≥ -K`, then `S_N → S`. For
-sequences in a real normed space the same holds under the two-sided condition `n ‖a_n‖ ≤ K`; no
-completeness is needed, since the limit `S` is given.
+({name (scope := "Mathlib.Analysis.Asymptotics.SpecificAsymptotics")}`Filter.Tendsto.cesaro`,
+{name (scope := "Mathlib.Analysis.Asymptotics.SpecificAsymptotics")}`Filter.Tendsto.cesaro_smul`).
+This file proves the Tauberian converse of Hardy and Landau: if the partial sums
+$`S_N = \sum_{n < N} a_n` of a series have Cesàro means $`N^{-1} \sum_{i < N} S_i` converging to
+$`S`, and the terms satisfy $`n a_n \ge -K`, then $`S_N \to S`. For sequences in a real normed space
+the same holds under the two-sided condition $`n \|a_n\| \le K`; no completeness is needed, since
+the limit $`S` is given.
 
-Both theorems follow from a statement about the partial sums alone. A real sequence `s` is
-*slowly decreasing* in Landau's sense if `s j - s k ≤ K (k - j) / j` whenever `0 < j ≤ k`; if its
-Cesàro means converge to `S`, then so does `s`. The proof is Landau's: Cesàro convergence makes
-the averages of `s` over a window `[N, N + m)` or `[N - m, N)` of length `m ≍ N / q` converge to
-`S` (`TauCeti.tendsto_inv_smul_sum_Ico_of_cesaro`), while on such a window the slow decrease keeps
-`s` within `K / q` (up to a bounded factor) of `s N` from one side. Letting `q → ∞` gives the
-limit. In a normed space the two-sided condition `‖s k - s j‖ ≤ K (k - j) / j` needs only the
-forward window.
+Both theorems follow from a statement about the partial sums alone. A real sequence $`s` is _slowly
+decreasing_ in Landau's sense if $`s j - s k \le K (k - j) / j` whenever $`0 < j \le k`; if its
+Cesàro means converge to $`S`, then so does $`s`. The proof is Landau's: Cesàro convergence makes
+the averages of $`s` over a window $`[N, N + m)` or $`[N - m, N)` of length $`m \asymp N / q`
+converge to $`S` ({forward}`TauCeti.tendsto_inv_smul_sum_Ico_of_cesaro`), while on such a window the
+slow decrease keeps $`s` within $`K / q` (up to a bounded factor) of $`s(N)` from one side. Letting
+$`q \to \infty` gives the limit. In a normed space the two-sided condition
+$`\|s k - s j\| \le K (k - j) / j` needs only the forward window.
 
 ## Main results
 
-* `TauCeti.tendsto_inv_smul_sum_Ico_of_cesaro`: Cesàro convergence implies convergence of the
-  averages over windows whose length is a fixed proportion of their right end.
-* `TauCeti.tendsto_of_cesaro_of_sub_le`: Landau's theorem for slowly decreasing real sequences.
-* `TauCeti.tendsto_of_cesaro_of_norm_sub_le`: its two-sided form in a real normed space.
-* `TauCeti.tendsto_of_cesaro_of_mul_ge`: the Hardy–Landau theorem, one-sided form `n a_n ≥ -K`.
-* `TauCeti.tendsto_of_cesaro_of_norm_mul_le`: the Hardy–Landau theorem in a real normed space,
-  under `n ‖a_n‖ ≤ K`.
+* {forward}`TauCeti.tendsto_inv_smul_sum_Ico_of_cesaro`: Cesàro convergence implies convergence of
+  the averages over windows whose length is a fixed proportion of their right end.
+* {forward}`TauCeti.tendsto_of_cesaro_of_sub_le`: Landau's theorem for slowly decreasing real
+  sequences.
+* {forward}`TauCeti.tendsto_of_cesaro_of_norm_sub_le`: its two-sided form in a real normed space.
+* {forward}`TauCeti.tendsto_of_cesaro_of_mul_ge`: the Hardy–Landau theorem, one-sided form
+  $`n a_n \ge -K`.
+* {forward}`TauCeti.tendsto_of_cesaro_of_norm_mul_le`: the Hardy–Landau theorem in a real normed
+  space, under $`n \|a_n\| \le K`.
 
 ## References
 
-* G. H. Hardy, *Divergent Series*, Oxford (1949), the Tauberian theorems for Cesàro means.
-* E. Landau, *Über die Bedeutung einiger neuer Grenzwertsätze der Herren Hardy und Axer*,
+* G. H. Hardy, _Divergent Series_, Oxford (1949), the Tauberian theorems for Cesàro means.
+* E. Landau, _Über die Bedeutung einiger neuer Grenzwertsätze der Herren Hardy und Axer_,
   Prace Mat.-Fiz. 21 (1910), 97–177.
 -/
 
@@ -55,9 +62,10 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Window averages of a Cesàro convergent sequence.** If the Cesàro means of `u` converge to
-`l`, then so do the averages of `u` over windows `[a, a + m)` whose left end `a` tends to infinity
-and whose length `m` is at least a fixed proportion `C⁻¹` of their right end `a + m`. -/
+/-- *Window averages of a Cesàro convergent sequence.* If the Cesàro means of {lean}`u` converge to
+{lean}`l`, then so do the averages of {lean}`u` over windows $`[a, a + m)` whose left end {lean}`a`
+tends to infinity and whose length {lean}`m` is at least a fixed proportion $`C^{-1}` of their right
+end $`a + m`. -/
 theorem tendsto_inv_smul_sum_Ico_of_cesaro {ι : Type*} {F : Filter ι} {u : ℕ → E} {l : E}
     (hc : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ • ∑ i ∈ range n, u i) atTop (𝓝 l))
     {a m : ι → ℕ} (ha : Tendsto a F atTop) {C : ℝ}
@@ -104,8 +112,8 @@ theorem tendsto_inv_smul_sum_Ico_of_cesaro {ι : Type*} {F : Filter ι} {u : ℕ
         gcongr
         rwa [inv_mul_le_iff₀ hm, mul_comm]
 
-/-- For `N ≥ p + 2`, the length `m = ⌊N / (p + 2)⌋` of the windows used below satisfies
-`N ≤ 2 (p + 2) m`. -/
+/-- For $`N \ge p + 2`, the length $`m = \lfloor N / (p + 2)\rfloor` of the windows used below
+satisfies $`N \le 2 (p + 2) m`. -/
 private lemma le_two_mul_mul_div {p N : ℕ} (hN : p + 2 ≤ N) :
     (N : ℝ) ≤ 2 * (p + 2) * (N / (p + 2) : ℕ) := by
   have h1 : 1 ≤ N / (p + 2) := (Nat.one_le_div_iff (by omega)).2 hN
@@ -115,7 +123,7 @@ private lemma le_two_mul_mul_div {p N : ℕ} (hN : p + 2 ≤ N) :
   exact_mod_cast this
 
 /-- Cesàro convergence gives convergence of the averages over the forward windows
-`[N, N + ⌊N / (p + 2)⌋)`. -/
+$`[N, N + \lfloor N / (p + 2)\rfloor)`. -/
 private lemma tendsto_forward_window {u : ℕ → E} {l : E}
     (hc : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ • ∑ i ∈ range n, u i) atTop (𝓝 l)) (p : ℕ) :
     Tendsto (fun N : ℕ ↦ ((N / (p + 2) : ℕ) : ℝ)⁻¹ • ∑ k ∈ Ico N (N + N / (p + 2)), u k)
@@ -126,7 +134,7 @@ private lemma tendsto_forward_window {u : ℕ → E} {l : E}
   linarith
 
 /-- Cesàro convergence gives convergence of the averages over the backward windows
-`[N - ⌊N / (p + 2)⌋, N)`. -/
+$`[N - \lfloor N / (p + 2)\rfloor, N)`. -/
 private lemma tendsto_backward_window {u : ℕ → E} {l : E}
     (hc : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ • ∑ i ∈ range n, u i) atTop (𝓝 l)) (p : ℕ) :
     Tendsto (fun N : ℕ ↦ ((N / (p + 2) : ℕ) : ℝ)⁻¹ • ∑ k ∈ Ico (N - N / (p + 2)) N, u k)
@@ -144,31 +152,31 @@ private lemma tendsto_backward_window {u : ℕ → E} {l : E}
   refine h.congr fun N ↦ ?_
   rw [Nat.sub_add_cancel (Nat.div_le_self _ _)]
 
-/-- On a window `[a, a + m)` of positive length, the average of `u` is at most any upper bound
-for its values. -/
+/-- On a window $`[a, a + m)` of positive length, the average of {lean}`u` is at most any upper
+bound for its values. -/
 private lemma inv_mul_sum_Ico_le {u : ℕ → ℝ} {c : ℝ} {a m : ℕ} (hm : 0 < m)
     (h : ∀ k ∈ Ico a (a + m), u k ≤ c) :
     (m : ℝ)⁻¹ • ∑ k ∈ Ico a (a + m), u k ≤ c := by
   simpa [expect_eq_sum_div_card, div_eq_inv_mul] using
     expect_le (nonempty_Ico.2 (Nat.lt_add_of_pos_right hm)) h
 
-/-- On a window `[a, a + m)` of positive length, the average of `u` is at least any lower bound
-for its values. -/
+/-- On a window $`[a, a + m)` of positive length, the average of {lean}`u` is at least any lower
+bound for its values. -/
 private lemma le_inv_mul_sum_Ico {u : ℕ → ℝ} {c : ℝ} {a m : ℕ} (hm : 0 < m)
     (h : ∀ k ∈ Ico a (a + m), c ≤ u k) :
     c ≤ (m : ℝ)⁻¹ • ∑ k ∈ Ico a (a + m), u k := by
   simpa [expect_eq_sum_div_card, div_eq_inv_mul] using
     le_expect (nonempty_Ico.2 (Nat.lt_add_of_pos_right hm)) h
 
-/-- Some `p` makes `K / (p + 1)` smaller than a given `ε > 0`. -/
+/-- Some $`p` makes $`K / (p + 1)` smaller than a given $`\varepsilon > 0`. -/
 private lemma exists_div_add_one_lt (K : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : ℕ, K / (p + 1) < ε := by
   have h := (tendsto_const_div_atTop_nhds_zero_nat K).comp (tendsto_add_atTop_nat 1)
   obtain ⟨p, hp⟩ := (h.eventually (gt_mem_nhds hε)).exists
   exact ⟨p, by simpa using hp⟩
 
-/-- On a window where `k - j` is at most `j / (p + 1)`, the slow-decrease bound
-`K (k - j) / j` is at most `max K 0 / (p + 1)`. -/
+/-- On a window where $`k - j` is at most $`j / (p + 1)`, the slow-decrease bound
+$`K(k - j) / j` is at most {lean}`max K 0 / (p + 1)`. -/
 private lemma mul_sub_div_le_max_div {K : ℝ} {p j k : ℕ} (hj : 0 < j) (hjk : j ≤ k)
     (hkj : ((k : ℝ) - j) * (p + 1) ≤ j) :
     K * (k - j) / j ≤ max K 0 / (p + 1) := by
@@ -179,8 +187,8 @@ private lemma mul_sub_div_le_max_div {K : ℝ} {p j k : ℕ} (hj : 0 < j) (hjk :
         rw [← mul_assoc]; gcongr; exact le_max_left _ _
     _ ≤ max K 0 * j := by gcongr
 
-/-- On the forward window `[N, N + ⌊N / (p + 2)⌋)`, the distance `k - N` is at most
-`N / (p + 1)`. -/
+/-- On the forward window $`[N, N + \lfloor N / (p + 2)\rfloor)`, the distance $`k - N` is at most
+$`N / (p + 1)`. -/
 private lemma sub_mul_le_of_mem_Ico_add {p N k : ℕ} (hk : k ∈ Ico N (N + N / (p + 2))) :
     ((k : ℝ) - N) * (p + 1) ≤ N := by
   rw [mem_Ico] at hk
@@ -189,8 +197,8 @@ private lemma sub_mul_le_of_mem_Ico_add {p N k : ℕ} (hk : k ∈ Ico N (N + N /
     exact_mod_cast Nat.div_mul_le_self N (p + 2)
   nlinarith
 
-/-- On the backward window `[N - ⌊N / (p + 2)⌋, N)`, the distance `N - k` is at most
-`k / (p + 1)`. -/
+/-- On the backward window $`[N - \lfloor N / (p + 2)\rfloor, N)`, the distance $`N - k` is at most
+$`k / (p + 1)`. -/
 private lemma sub_mul_le_of_mem_Ico_sub {p N k : ℕ} (hk : k ∈ Ico (N - N / (p + 2)) N) :
     ((N : ℝ) - k) * (p + 1) ≤ k := by
   rw [mem_Ico] at hk
@@ -200,8 +208,8 @@ private lemma sub_mul_le_of_mem_Ico_sub {p N k : ℕ} (hk : k ∈ Ico (N - N / (
     exact_mod_cast Nat.div_mul_le_self N (p + 2)
   nlinarith
 
-/-- The lower half of Landau's theorem: comparing `s N` with its averages over the backward
-windows `[N - m, N)`, a slowly decreasing sequence is eventually above every `b < S`. -/
+/-- The lower half of Landau's theorem: comparing $`s(N)` with its averages over the backward
+windows $`[N - m, N)`, a slowly decreasing sequence is eventually above every $`b < S`. -/
 private lemma eventually_lt_of_cesaro_of_sub_le {s : ℕ → ℝ} {S K b : ℝ}
     (hc : Tendsto (fun N : ℕ ↦ (N : ℝ)⁻¹ • ∑ i ∈ range N, s i) atTop (𝓝 S))
     (hs : ∀ j k : ℕ, 0 < j → j ≤ k → s j - s k ≤ K * (k - j) / j) (hb : b < S) :
@@ -226,8 +234,8 @@ private lemma eventually_lt_of_cesaro_of_sub_le {s : ℕ → ℝ} {S K b : ℝ}
   rw [hle] at havg
   linarith
 
-/-- The upper half of Landau's theorem: comparing `s N` with its averages over the forward
-windows `[N, N + m)`, a slowly decreasing sequence is eventually below every `b > S`. -/
+/-- The upper half of Landau's theorem: comparing $`s(N)` with its averages over the forward
+windows $`[N, N + m)`, a slowly decreasing sequence is eventually below every $`b > S`. -/
 private lemma eventually_gt_of_cesaro_of_sub_le {s : ℕ → ℝ} {S K b : ℝ}
     (hc : Tendsto (fun N : ℕ ↦ (N : ℝ)⁻¹ • ∑ i ∈ range N, s i) atTop (𝓝 S))
     (hs : ∀ j k : ℕ, 0 < j → j ≤ k → s j - s k ≤ K * (k - j) / j) (hb : S < b) :
@@ -245,9 +253,9 @@ private lemma eventually_gt_of_cesaro_of_sub_le {s : ℕ → ℝ} {S K b : ℝ}
       linarith
   linarith
 
-/-- **Landau's Tauberian theorem for slowly decreasing sequences.** If the Cesàro means of a real
-sequence `s` converge to `S` and `s j - s k ≤ K (k - j) / j` whenever `0 < j ≤ k`, then `s`
-converges to `S`. -/
+/-- *Landau's Tauberian theorem for slowly decreasing sequences.* If the Cesàro means of a real
+sequence {lean}`s` converge to {lean}`S` and $`s j - s k \le K (k - j) / j` whenever $`0 < j \le k`,
+then {lean}`s` converges to {lean}`S`. -/
 theorem tendsto_of_cesaro_of_sub_le {s : ℕ → ℝ} {S K : ℝ}
     (hc : Tendsto (fun N : ℕ ↦ (N : ℝ)⁻¹ * ∑ i ∈ range N, s i) atTop (𝓝 S))
     (hs : ∀ j k : ℕ, 0 < j → j ≤ k → s j - s k ≤ K * (k - j) / j) :
@@ -257,9 +265,9 @@ theorem tendsto_of_cesaro_of_sub_le {s : ℕ → ℝ} {S K : ℝ}
   exact tendsto_order.2 ⟨fun _ hb ↦ eventually_lt_of_cesaro_of_sub_le hc' hs hb,
     fun _ hb ↦ eventually_gt_of_cesaro_of_sub_le hc' hs hb⟩
 
-/-- **Landau's Tauberian theorem in a real normed space.** If the Cesàro means of `s : ℕ → E`
-converge to `S` and `‖s k - s j‖ ≤ K (k - j) / j` whenever `0 < j ≤ k`, then `s` converges
-to `S`. -/
+/-- *Landau's Tauberian theorem in a real normed space.* If the Cesàro means of
+$`s : \mathbb{N} \to E` converge to {lean}`S` and $`\|s k - s j\| \le K (k - j) / j` whenever
+$`0 < j \le k`, then {lean}`s` converges to {lean}`S`. -/
 theorem tendsto_of_cesaro_of_norm_sub_le {s : ℕ → E} {S : E} {K : ℝ}
     (hc : Tendsto (fun N : ℕ ↦ (N : ℝ)⁻¹ • ∑ i ∈ range N, s i) atTop (𝓝 S))
     (hs : ∀ j k : ℕ, 0 < j → j ≤ k → ‖s k - s j‖ ≤ K * (k - j) / j) :
@@ -291,8 +299,8 @@ theorem tendsto_of_cesaro_of_norm_sub_le {s : ℕ → E} {S : E} {K : ℝ}
     _ < ε / 2 + ε / 2 := add_lt_add_of_le_of_lt (hclose.trans hp.le) hW
     _ = ε := add_halves ε
 
-/-- A sum of terms `b n` with `n b n ≤ K` over `j ≤ n < k`, `0 < j`, is at most
-`K (k - j) / j`. -/
+/-- A sum of terms $`b(n)` with $`n b n \le K` over $`j \le n < k`, $`0 < j`, is at most
+$`K(k - j) / j`. -/
 private lemma sum_Ico_le_of_mul_le {b : ℕ → ℝ} {K : ℝ} (hb : ∀ n : ℕ, n * b n ≤ K) {j k : ℕ}
     (hj : 0 < j) (hjk : j ≤ k) :
     ∑ n ∈ Ico j k, b n ≤ K * (k - j) / j := by
@@ -307,9 +315,9 @@ private lemma sum_Ico_le_of_mul_le {b : ℕ → ℝ} {K : ℝ} (hb : ∀ n : ℕ
   rw [Nat.card_Ico, nsmul_eq_mul, Nat.cast_sub hjk]
   ring
 
-/-- **The Hardy–Landau Tauberian theorem.** If the Cesàro means `N⁻¹ ∑_{i < N} S_i` of the
-partial sums `S_N = ∑_{n < N} a_n` of a real sequence converge to `S`, and `n a_n ≥ -K` for every
-`n`, then the partial sums converge to `S`. -/
+/-- *The Hardy–Landau Tauberian theorem.* If the Cesàro means $`N^{-1} \sum_{i < N} S_i` of the
+partial sums $`S_N = \sum_{n < N} a_n` of a real sequence converge to {lean}`S`, and $`n a_n \ge -K`
+for every $`n`, then the partial sums converge to {lean}`S`. -/
 theorem tendsto_of_cesaro_of_mul_ge {a : ℕ → ℝ} {S K : ℝ}
     (hc : Tendsto (fun N : ℕ ↦ (N : ℝ)⁻¹ * ∑ i ∈ range N, ∑ n ∈ range i, a n)
       atTop (𝓝 S))
@@ -321,9 +329,9 @@ theorem tendsto_of_cesaro_of_mul_ge {a : ℕ → ℝ} {S K : ℝ}
   simp only [sum_Ico_eq_sub _ hjk, sum_neg_distrib] at h
   linarith
 
-/-- **The Hardy–Landau Tauberian theorem in a real normed space.** If the Cesàro means of the
-partial sums of `a : ℕ → E` converge to `S` and `n ‖a n‖ ≤ K` for every `n`, then the partial
-sums converge to `S`. -/
+/-- *The Hardy–Landau Tauberian theorem in a real normed space.* If the Cesàro means of the partial
+sums of $`a : \mathbb{N} \to E` converge to {lean}`S` and $`n \|a n\| \le K` for every $`n`, then
+the partial sums converge to {lean}`S`. -/
 theorem tendsto_of_cesaro_of_norm_mul_le {a : ℕ → E} {S : E} {K : ℝ}
     (hc : Tendsto (fun N : ℕ ↦ (N : ℝ)⁻¹ • ∑ i ∈ range N, ∑ n ∈ range i, a n)
       atTop (𝓝 S))

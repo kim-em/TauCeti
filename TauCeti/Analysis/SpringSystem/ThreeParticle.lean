@@ -15,68 +15,77 @@ public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.Algebra.MonoidAlgebra.CyclicTwo
 public import TauCeti.Data.ZMod.MonoidHomEquiv
 public import TauCeti.LinearAlgebra.Eigenspace.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Three particles on a line: the reflection symmetry and the normal modes
 
-Three particles of equal mass rest at the points `0`, `1`, `2` of a line, and each pair of
-neighbours is joined by a spring of the same stiffness `κ`. For longitudinal displacements
-`x = (x₁, x₂, x₃)` (the vector `![x₁, x₂, x₃]`) the linearized force is `κ H x`, where
+Three particles of equal mass rest at the points $`0`, $`1`, $`2` of a line, and each pair of
+neighbours is joined by a spring of the same stiffness $`\kappa`. For longitudinal displacements
+$`x = (x_1, x_2, x_3)` (the vector {forward_lean}`![x₁, x₂, x₃]`) the linearized force is
+$`\kappa H x`, where
 
-`H = [[-1, 1, 0], [1, -2, 1], [0, 1, -1]]`
+$`H = [[-1, 1, 0], [1, -2, 1], [0, 1, -1]]`
 
-(`TauCeti.threeParticleForceMatrix`): each spring pulls its two ends together in proportion to
-its stretch. Its eigenvectors are the outer particles pulling apart, `(1, 0, -1)`, of eigenvalue
-`-1`, the uniform translation `(1, 1, 1)`, of eigenvalue `0`, and the mode `(1, -2, 1)`, in which
-the middle particle moves against the outer two, of eigenvalue `-3`; each eigenspace is exactly
-the line through its eigenvector (`TauCeti.eigenspace_toLin'_threeParticleForceMatrix_neg_one`
-and its two companions).
+({forward}`TauCeti.threeParticleForceMatrix`): each spring pulls its two ends together in proportion
+to its stretch. Its eigenvectors are the outer particles pulling apart, $`(1, 0, -1)`, of eigenvalue
+$`-1`, the uniform translation $`(1, 1, 1)`, of eigenvalue $`0`, and the mode $`(1, -2, 1)`, in
+which the middle particle moves against the outer two, of eigenvalue $`-3`; each eigenspace is
+exactly the line through its eigenvector
+({forward}`TauCeti.eigenspace_toLin'_threeParticleForceMatrix_neg_one` and its two companions).
 
-**The symmetry.** The reflection of the line about the middle rest point exchanges the outer
-particles and reverses every displacement, `r (x₁, x₂, x₃) = (-x₃, -x₂, -x₁)`
-(`TauCeti.threeParticleReflection`). It is an involution, so the cyclic group of order two
-`C₂ = Multiplicative (ZMod 2)` acts on displacements with its generator acting by `r`
-(`TauCeti.threeParticleRep`). Its character takes the values `3` at `1` and `-1` at the generator,
-so it pairs to `(3 - 1) / 2 = 1` with the trivial character and to `(3 + 1) / 2 = 2` with the sign
-character: there is one trivial and there are two sign constituents. The trivial isotypic
-component is the line through `(1, 0, -1)` and the sign isotypic component, the joint eigenspace of
-`TauCeti.cyclicTwoSign`, is the plane spanned by `(1, 1, 1)` and `(1, -2, 1)`; they are
-complementary, of dimensions `1` and `2`. Note that the trivial line is the mode pulling the
-outer particles apart, not the uniform translation, which `r` reverses.
+*The symmetry.* The reflection of the line about the middle rest point exchanges the outer particles
+and reverses every displacement, $`r (x_1, x_2, x_3) = (-x_3, -x_2, -x_1)`
+({forward}`TauCeti.threeParticleReflection`). It is an involution, so the cyclic group of order two
+{forward_lean}`C₂ = Multiplicative (ZMod 2)` acts on displacements with its generator acting by $`r`
+({forward}`TauCeti.threeParticleRep`). Its character takes the values $`3` at $`1` and $`-1` at the
+generator, so it pairs to $`(3 - 1) / 2 = 1` with the trivial character and to $`(3 + 1) / 2 = 2`
+with the sign character: there is one trivial and there are two sign constituents. The trivial
+isotypic component is the line through $`(1, 0, -1)` and the sign isotypic component, the joint
+eigenspace of {name}`TauCeti.cyclicTwoSign`, is the plane spanned by $`(1, 1, 1)` and $`(1, -2, 1)`;
+they are complementary, of dimensions $`1` and $`2`. Note that the trivial line is the mode pulling
+the outer particles apart, not the uniform translation, which $`r` reverses.
 
-**Equivariance and its limits.** `H` commutes with the action
-(`TauCeti.threeParticleForceMatrix_mulVec_threeParticleRep`), so it preserves both isotypic
+*Equivariance and its limits.* $`H` commutes with the action
+({forward}`TauCeti.threeParticleForceMatrix_mulVec_threeParticleRep`), so it preserves both isotypic
 components. On the sign plane, however, it is not a scalar
-(`TauCeti.not_exists_forall_threeParticleForceMatrix_mulVec_eq_smul`): it has the two distinct
-eigenvalues `0` and `-3` there. An equivariant operator acts on the multiplicity space of an
-isotypic component, here two-dimensional, and need not preserve a chosen irreducible copy inside
+({forward}`TauCeti.not_exists_forall_threeParticleForceMatrix_mulVec_eq_smul`): it has the two
+distinct eigenvalues $`0` and $`-3` there. An equivariant operator acts on the multiplicity space of
+an isotypic component, here two-dimensional, and need not preserve a chosen irreducible copy inside
 it; only the isotypic decomposition is forced by the symmetry.
 
 ## Main definitions
 
-* `TauCeti.threeParticleForceMatrix`: the linearized force matrix `H`.
-* `TauCeti.threeParticleReflection`: the reflection `r`.
-* `TauCeti.threeParticleRep`: the representation of `C₂` on displacements generated by `r`.
+* {forward}`TauCeti.threeParticleForceMatrix`: the linearized force matrix $`H`.
+* {forward}`TauCeti.threeParticleReflection`: the reflection $`r`.
+* {forward}`TauCeti.threeParticleRep`: the representation of $`C_2` on displacements generated by
+  $`r`.
 
 ## Main results
 
-* `TauCeti.threeParticleForceMatrix_mulVec_threeParticleRep`: `H` is equivariant.
-* `TauCeti.eigenspace_toLin'_threeParticleForceMatrix_neg_one`,
-  `TauCeti.eigenspace_toLin'_threeParticleForceMatrix_zero`,
-  `TauCeti.eigenspace_toLin'_threeParticleForceMatrix_neg_three`: the three eigenspaces of `H`.
-* `TauCeti.trace_threeParticleRep_one`, `TauCeti.trace_threeParticleRep_ofAdd_one`: the character
-  `(3, -1)`.
-* `TauCeti.invariants_threeParticleRep`, `TauCeti.iInf_eigenspace_threeParticleRep_cyclicTwoSign`:
-  the trivial line and the sign plane.
-* `TauCeti.isCompl_invariants_threeParticleRep`: the two isotypic components are complementary.
-* `TauCeti.finrank_invariants_threeParticleRep`,
-  `TauCeti.finrank_iInf_eigenspace_threeParticleRep_cyclicTwoSign`: their dimensions `1` and `2`.
-* `TauCeti.not_exists_forall_threeParticleForceMatrix_mulVec_eq_smul`: `H` is not a scalar on the
-  sign plane.
+* {forward}`TauCeti.threeParticleForceMatrix_mulVec_threeParticleRep`: $`H` is equivariant.
+* {forward}`TauCeti.eigenspace_toLin'_threeParticleForceMatrix_neg_one`,
+  {forward}`TauCeti.eigenspace_toLin'_threeParticleForceMatrix_zero`,
+  {forward}`TauCeti.eigenspace_toLin'_threeParticleForceMatrix_neg_three`: the three eigenspaces of
+  $`H`.
+* {forward}`TauCeti.trace_threeParticleRep_one`,
+  {forward}`TauCeti.trace_threeParticleRep_ofAdd_one`: the character $`(3, -1)`.
+* {forward}`TauCeti.invariants_threeParticleRep`,
+  {forward}`TauCeti.iInf_eigenspace_threeParticleRep_cyclicTwoSign`: the trivial line and the sign
+  plane.
+* {forward}`TauCeti.isCompl_invariants_threeParticleRep`: the two isotypic components are
+  complementary.
+* {forward}`TauCeti.finrank_invariants_threeParticleRep`,
+  {forward}`TauCeti.finrank_iInf_eigenspace_threeParticleRep_cyclicTwoSign`: their dimensions $`1`
+  and $`2`.
+* {forward}`TauCeti.not_exists_forall_threeParticleForceMatrix_mulVec_eq_smul`: $`H` is not a scalar
+  on the sign plane.
 
 ## References
 
-* A. Knutson, *Group theory in physics: an example*, notes for Math 261 (Cornell, 2001), p. 3
+* A. Knutson, _Group theory in physics: an example_, notes for Math 261 (Cornell, 2001), p. 3
   (three particles on a line).
 -/
 
@@ -88,43 +97,43 @@ namespace TauCeti
 
 /-! ### The force matrix -/
 
-/-- The **linearized force matrix** `H = [[-1, 1, 0], [1, -2, 1], [0, 1, -1]]` of three particles
-on a line, neighbours joined by springs: for longitudinal displacements `x`, a spring of stiffness
-`κ` between each pair of neighbours exerts the force `κ H x`, to first order. -/
+/-- The *linearized force matrix* $`H = [[-1, 1, 0], [1, -2, 1], [0, 1, -1]]` of three particles
+on a line, neighbours joined by springs: for longitudinal displacements $`x`, a spring of stiffness
+$`\kappa` between each pair of neighbours exerts the force $`\kappa H x`, to first order. -/
 def threeParticleForceMatrix : Matrix (Fin 3) (Fin 3) ℝ :=
   !![-1, 1, 0; 1, -2, 1; 0, 1, -1]
 
-/-- The force `H x` in coordinates: each particle is pulled towards its neighbours. -/
+/-- The force $`H x` in coordinates: each particle is pulled towards its neighbours. -/
 theorem threeParticleForceMatrix_mulVec (x : Fin 3 → ℝ) :
     threeParticleForceMatrix *ᵥ x = ![x 1 - x 0, x 0 - 2 * x 1 + x 2, x 1 - x 2] := by
   ext i
   fin_cases i <;> simp [threeParticleForceMatrix, mulVec, dotProduct, Fin.sum_univ_three] <;> ring
 
-/-- Pulling the outer particles apart, `(1, 0, -1)`, is an eigenvector of `H` of eigenvalue
-`-1`. -/
+/-- Pulling the outer particles apart, $`(1, 0, -1)`, is an eigenvector of $`H` of eigenvalue
+$`-1`. -/
 theorem threeParticleForceMatrix_mulVec_stretch :
     threeParticleForceMatrix *ᵥ ![1, 0, -1] = (-1 : ℝ) • ![1, 0, -1] := by
   rw [threeParticleForceMatrix_mulVec]
   ext i
   fin_cases i <;> simp
 
-/-- The uniform translation `(1, 1, 1)` is a zero mode of `H`. -/
+/-- The uniform translation $`(1, 1, 1)` is a zero mode of $`H`. -/
 theorem threeParticleForceMatrix_mulVec_translation :
     threeParticleForceMatrix *ᵥ ![1, 1, 1] = 0 := by
   rw [threeParticleForceMatrix_mulVec]
   ext i
   fin_cases i <;> norm_num
 
-/-- The mode `(1, -2, 1)`, the middle particle moving against the outer two, is an eigenvector of
-`H` of eigenvalue `-3`. -/
+/-- The mode $`(1, -2, 1)`, the middle particle moving against the outer two, is an eigenvector of
+$`H` of eigenvalue $`-3`. -/
 theorem threeParticleForceMatrix_mulVec_middle :
     threeParticleForceMatrix *ᵥ ![1, -2, 1] = (-3 : ℝ) • ![1, -2, 1] := by
   rw [threeParticleForceMatrix_mulVec]
   ext i
   fin_cases i <;> simp <;> norm_num
 
-/-- An eigenvector `v` of `H` spans the eigenspace of its eigenvalue once every solution of the
-eigenvalue equation is the multiple `x 0 • v` of it. -/
+/-- An eigenvector {lean}`v` of $`H` spans the eigenspace of its eigenvalue once every solution of
+the eigenvalue equation is the multiple $`x 0 \cdot v` of it. -/
 private theorem eigenspace_toLin'_threeParticleForceMatrix_eq_span {μ : ℝ} {v : Fin 3 → ℝ}
     (hv : threeParticleForceMatrix *ᵥ v = μ • v)
     (hx : ∀ x, threeParticleForceMatrix *ᵥ x = μ • x → x 0 • v = x) :
@@ -135,7 +144,7 @@ private theorem eigenspace_toLin'_threeParticleForceMatrix_eq_span {μ : ℝ} {v
   rintro ⟨a, rfl⟩
   rw [mulVec_smul, hv, smul_comm]
 
-/-- The `-1`-eigenspace of `H` is the line through `(1, 0, -1)`. -/
+/-- The $`-1`-eigenspace of $`H` is the line through $`(1, 0, -1)`. -/
 theorem eigenspace_toLin'_threeParticleForceMatrix_neg_one :
     End.eigenspace (toLin' threeParticleForceMatrix) (-1) = ℝ ∙ (![1, 0, -1] : Fin 3 → ℝ) := by
   refine eigenspace_toLin'_threeParticleForceMatrix_eq_span threeParticleForceMatrix_mulVec_stretch
@@ -146,7 +155,7 @@ theorem eigenspace_toLin'_threeParticleForceMatrix_neg_one :
   ext i
   fin_cases i <;> simp <;> linarith
 
-/-- The `0`-eigenspace of `H`, its kernel, is the line of uniform translations. -/
+/-- The $`0`-eigenspace of $`H`, its kernel, is the line of uniform translations. -/
 theorem eigenspace_toLin'_threeParticleForceMatrix_zero :
     End.eigenspace (toLin' threeParticleForceMatrix) 0 = ℝ ∙ (![1, 1, 1] : Fin 3 → ℝ) := by
   refine eigenspace_toLin'_threeParticleForceMatrix_eq_span
@@ -157,7 +166,7 @@ theorem eigenspace_toLin'_threeParticleForceMatrix_zero :
   ext i
   fin_cases i <;> simp <;> linarith
 
-/-- The `-3`-eigenspace of `H` is the line through `(1, -2, 1)`. -/
+/-- The $`-3`-eigenspace of $`H` is the line through $`(1, -2, 1)`. -/
 theorem eigenspace_toLin'_threeParticleForceMatrix_neg_three :
     End.eigenspace (toLin' threeParticleForceMatrix) (-3) = ℝ ∙ (![1, -2, 1] : Fin 3 → ℝ) := by
   refine eigenspace_toLin'_threeParticleForceMatrix_eq_span threeParticleForceMatrix_mulVec_middle
@@ -168,16 +177,16 @@ theorem eigenspace_toLin'_threeParticleForceMatrix_neg_three :
   ext i
   fin_cases i <;> simp <;> linarith
 
-/-! ### The reflection and the representation of `C₂` -/
+/-! ### The reflection and the representation of $`C_2` -/
 
-/-- The **reflection** `r (x₁, x₂, x₃) = (-x₃, -x₂, -x₁)` of three particles on a line about the
-middle rest point: it exchanges the two outer particles and reverses every displacement. -/
+/-- The *reflection* $`r (x_1, x_2, x_3) = (-x_3, -x_2, -x_1)` of three particles on a line about
+the middle rest point: it exchanges the two outer particles and reverses every displacement. -/
 noncomputable def threeParticleReflection : (Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ) :=
   LinearEquiv.ofInvolutive (-LinearMap.funLeft ℝ ℝ Fin.rev) fun x ↦ by
     ext i
     simp [LinearMap.funLeft_apply]
 
-/-- The reflection in coordinates, `r (x₁, x₂, x₃) = (-x₃, -x₂, -x₁)`. -/
+/-- The reflection in coordinates, $`r (x_1, x_2, x_3) = (-x_3, -x_2, -x_1)`. -/
 @[simp]
 theorem threeParticleReflection_apply (x : Fin 3 → ℝ) :
     threeParticleReflection x = ![-x 2, -x 1, -x 0] := by
@@ -191,20 +200,20 @@ theorem threeParticleReflection_sq : threeParticleReflection ^ 2 = 1 := by
     threeParticleReflection_apply]
   fin_cases i <;> simp
 
-/-- The **representation of `C₂` on the displacements** of three particles on a line: the
-generator `Multiplicative.ofAdd 1` acts by the reflection `TauCeti.threeParticleReflection`. -/
+/-- The *representation of $`C_2` on the displacements* of three particles on a line: the generator
+{lean}`Multiplicative.ofAdd 1` acts by the reflection {name}`TauCeti.threeParticleReflection`. -/
 noncomputable def threeParticleRep : Representation ℝ (Multiplicative (ZMod 2)) (Fin 3 → ℝ) :=
   LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp
     ((zmodMonoidHomEquiv 2 ((Fin 3 → ℝ) ≃ₗ[ℝ] (Fin 3 → ℝ))).symm
       ⟨threeParticleReflection, threeParticleReflection_sq⟩)
 
-/-- The generator of `C₂` acts by the reflection. -/
+/-- The generator of $`C_2` acts by the reflection. -/
 @[simp]
 theorem threeParticleRep_ofAdd_one_apply (x : Fin 3 → ℝ) :
     threeParticleRep (.ofAdd 1) x = threeParticleReflection x := by
   simp [threeParticleRep, ZMod.val_one]
 
-/-- **`H` is equivariant**: the linearized force commutes with the reflection symmetry. -/
+/-- *$`H` is equivariant*: the linearized force commutes with the reflection symmetry. -/
 theorem threeParticleForceMatrix_mulVec_threeParticleRep (g : Multiplicative (ZMod 2))
     (x : Fin 3 → ℝ) :
     threeParticleForceMatrix *ᵥ threeParticleRep g x =
@@ -216,11 +225,11 @@ theorem threeParticleForceMatrix_mulVec_threeParticleRep (g : Multiplicative (ZM
 
 /-! ### The character -/
 
-/-- The character of the displacement representation at the identity is the dimension `3`. -/
+/-- The character of the displacement representation at the identity is the dimension $`3`. -/
 theorem trace_threeParticleRep_one : LinearMap.trace ℝ _ (threeParticleRep 1) = 3 := by
   simp
 
-/-- The character of the displacement representation at the generator is `-1`: the reflection
+/-- The character of the displacement representation at the generator is $`-1`: the reflection
 fixes no particle position but the middle one, whose displacement it reverses. -/
 theorem trace_threeParticleRep_ofAdd_one :
     LinearMap.trace ℝ _ (threeParticleRep (.ofAdd 1)) = -1 := by
@@ -230,8 +239,9 @@ theorem trace_threeParticleRep_ofAdd_one :
 
 /-! ### The isotypic components -/
 
-/-- A displacement lies in the `χ`-isotypic component of `C₂`, for a character `χ` with values in
-`ℝ`, exactly when the reflection multiplies it by `χ` of the generator. -/
+/-- A displacement lies in the {lean}`χ`-isotypic component of $`C_2`, for a character {lean}`χ`
+with values in $`\mathbb{R}`, exactly when the reflection multiplies it by {lean}`χ` of the
+generator. -/
 theorem mem_iInf_eigenspace_threeParticleRep_iff (χ : Multiplicative (ZMod 2) →* ℝ)
     (x : Fin 3 → ℝ) :
     x ∈ ⨅ g, End.eigenspace (threeParticleRep g) (χ g) ↔
@@ -244,7 +254,7 @@ theorem mem_iInf_eigenspace_threeParticleRep_iff (χ : Multiplicative (ZMod 2) �
     · simp
     · simpa using h
 
-/-- The **trivial isotypic component** is the line through `(1, 0, -1)`, the outer particles
+/-- The *trivial isotypic component* is the line through $`(1, 0, -1)`, the outer particles
 pulling apart; the uniform translation is not invariant, since the reflection reverses it. -/
 theorem invariants_threeParticleRep :
     threeParticleRep.invariants = ℝ ∙ (![1, 0, -1] : Fin 3 → ℝ) := by
@@ -263,8 +273,8 @@ theorem invariants_threeParticleRep :
     ext i
     fin_cases i <;> simp
 
-/-- The **sign isotypic component**, the joint eigenspace of the sign character, is the plane
-spanned by the uniform translation `(1, 1, 1)` and the mode `(1, -2, 1)`. -/
+/-- The *sign isotypic component*, the joint eigenspace of the sign character, is the plane
+spanned by the uniform translation $`(1, 1, 1)` and the mode $`(1, -2, 1)`. -/
 theorem iInf_eigenspace_threeParticleRep_cyclicTwoSign :
     ⨅ g, End.eigenspace (threeParticleRep g) (cyclicTwoSign ℝ g) =
       Submodule.span ℝ {![1, 1, 1], ![1, -2, 1]} := by
@@ -324,8 +334,8 @@ theorem threeParticleForceMatrix_mulVec_mem_iInf_eigenspace_threeParticleRep
   rw [← threeParticleRep_ofAdd_one_apply, ← threeParticleForceMatrix_mulVec_threeParticleRep,
     threeParticleRep_ofAdd_one_apply, hx, mulVec_smul]
 
-/-- **`H` is not a scalar on the sign isotypic component**: it kills the translation `(1, 1, 1)`
-but multiplies `(1, -2, 1)` by `-3`. The symmetry forces `H` to preserve the isotypic
+/-- *$`H` is not a scalar on the sign isotypic component*: it kills the translation $`(1, 1, 1)`
+but multiplies $`(1, -2, 1)` by $`-3`. The symmetry forces $`H` to preserve the isotypic
 decomposition, not to act by a scalar on an isotypic component of multiplicity two. -/
 theorem not_exists_forall_threeParticleForceMatrix_mulVec_eq_smul :
     ¬ ∃ c : ℝ, ∀ x ∈ ⨅ g, End.eigenspace (threeParticleRep g) (cyclicTwoSign ℝ g),

@@ -10,44 +10,51 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal complex powers on a sector
 
-This file records pointwise facts about symmetric angular sectors and principal complex powers.
-A closed symmetric sector can be described by a continuous inequality, and the principal
-`β`-th root maps the open sector of opening `βπ` to the right half-plane. Recovering a point
-from its principal root is `TauCeti.cpow_inv_cpow_of_arg_mem_Ioc`.
+This file records pointwise facts about symmetric angular sectors and principal complex powers. A
+closed symmetric sector can be described by a continuous inequality, and the principal $`\beta`-th
+root maps the open sector of opening $`\beta\pi` to the right half-plane. Recovering a point from
+its principal root is {name}`TauCeti.cpow_inv_cpow_of_arg_mem_Ioc`.
 
 ## Main results
 
-* `TauCeti.arg_mem_Icc_iff_norm_mul_cos_le_re` characterizes a closed symmetric sector without
-  referring to the discontinuous argument function on the target side.
-* `TauCeti.cpow_inv_re_pos_of_arg_mem_sector` maps an open sector into the right half-plane.
-* `TauCeti.arg_mem_Icc_of_arg_mem_sector` passes the closed-sector condition on the open upper
-  part of a set to its closed upper part by continuity.
-* `TauCeti.im_I_mul_cpow_inv_eq_zero` sends the boundary rays of a sector to the real axis under
-  the power coordinate `I * w ^ (1 / β)`.
-* `TauCeti.cos_mul_norm_rpow_le_re_exp_mul_cpow` is the cone inequality
-  `cos δ ‖z‖ ^ y ≤ Re (exp (-φ i) z ^ y)` when the phase `arg z * y` lies within `δ ≤ π` of `φ`;
-  `TauCeti.cos_mul_norm_le_re_exp_mul_cpow`, `TauCeti.cos_mul_norm_le_re_cpow` and
-  `TauCeti.cos_mul_norm_rpow_le_re_cpow` are its special cases.
-* `TauCeti.cos_mul_norm_le_re_exp_mul_cpow` bounds `z ^ β` on the closed upper half-plane below
-  by a cone inequality, for `0 ≤ β ≤ 2`.
-* `TauCeti.cos_mul_norm_le_re_cpow` is the same cone inequality on the closed right half-plane.
-* `TauCeti.cos_mul_pi_div_two_pos`: the cone constant `cos (β π / 2)` is positive for
-  `0 ≤ β < 1`.
-* `TauCeti.cos_mul_norm_rpow_le_re_cpow` bounds the real part of `z ^ y` below by
-  `cos (y π) ‖z‖ ^ y` on the whole plane, for `|y| ≤ 1`.
-* `TauCeti.mul_exp_mul_I_cpow_of_arg_eq`: `(z e^{iφ})^s = e^{iφs} z^s` when the principal phase
-  of `z e^{iφ}` is `arg z + φ`.
-* `TauCeti.neg_cpow_of_arg_nonpos`, `TauCeti.neg_cpow_of_arg_pos`: `(-z)^s = e^{±iπs} z^s`, with
-  the upper sign for `arg z ≤ 0` and the lower sign for `0 < arg z`.
-* `TauCeti.eq_zero_or_one_or_neg_one_of_arg_mul_exp_int_mul_pi_mul_I`: the principal phase of
-  `z e^{mπi}` is `arg z + mπ` only for `m = 0`, for `m = 1` with `z ≠ 0` and `arg z ≤ 0`, and for
-  `m = -1` with `0 < arg z`; in the last two cases `z e^{mπi} = -z`.
-* `Complex.norm_one_add_cpow_le_of_abs_arg_le`: on the sector `|arg u| ≤ π - δ` the power
-  `(1 + u) ^ c` grows at most like `(1 + ‖u‖) ^ max 0 c.re`.
+* {forward}`TauCeti.arg_mem_Icc_iff_norm_mul_cos_le_re` characterizes a closed symmetric sector
+  without referring to the discontinuous argument function on the target side.
+* {forward}`TauCeti.cpow_inv_re_pos_of_arg_mem_sector` maps an open sector into the right
+  half-plane.
+* {forward}`TauCeti.arg_mem_Icc_of_arg_mem_sector` passes the closed-sector condition on the open
+  upper part of a set to its closed upper part by continuity.
+* {forward}`TauCeti.im_I_mul_cpow_inv_eq_zero` sends the boundary rays of a sector to the real axis
+  under the power coordinate $`I \cdot w^{1 / \beta}`.
+* {forward}`TauCeti.cos_mul_norm_rpow_le_re_exp_mul_cpow` is the cone inequality
+  $`\cos \delta \|z\|^y \le \operatorname{Re} (\exp (-\varphi i) z^y)` when the phase
+  $`\arg z \cdot y` lies within $`\delta \le \pi` of $`\varphi`;
+  {forward}`TauCeti.cos_mul_norm_le_re_exp_mul_cpow`, {forward}`TauCeti.cos_mul_norm_le_re_cpow` and
+  {forward}`TauCeti.cos_mul_norm_rpow_le_re_cpow` are its special cases.
+* {forward}`TauCeti.cos_mul_norm_le_re_exp_mul_cpow` bounds $`z^{\beta}` on the closed upper
+  half-plane below by a cone inequality, for $`0 \le \beta \le 2`.
+* {forward}`TauCeti.cos_mul_norm_le_re_cpow` is the same cone inequality on the closed right
+  half-plane.
+* {forward}`TauCeti.cos_mul_pi_div_two_pos`: the cone constant $`\cos(\beta(\pi) / 2)` is positive
+  for $`0 \le \beta < 1`.
+* {forward}`TauCeti.cos_mul_norm_rpow_le_re_cpow` bounds the real part of $`z^y` below by
+  $`\cos (y \pi) \|z\|^y` on the whole plane, for $`|y| \le 1`.
+* {forward}`TauCeti.mul_exp_mul_I_cpow_of_arg_eq`: $`(z e^{i\varphi})^s = e^{i\varphi s} z^s` when
+  the principal phase of $`z e^{i\varphi}` is $`\arg z + \varphi`.
+* {forward}`TauCeti.neg_cpow_of_arg_nonpos`, {forward}`TauCeti.neg_cpow_of_arg_pos`:
+  $`(-z)^s = e^{\pm i\pi s} z^s`, with the upper sign for $`\arg z \le 0` and the lower sign for
+  $`0 < \arg z`.
+* {forward}`TauCeti.eq_zero_or_one_or_neg_one_of_arg_mul_exp_int_mul_pi_mul_I`: the principal phase
+  of $`z e^{m\pi i}` is $`\arg z + m\pi` only for $`m = 0`, for $`m = 1` with $`z \ne 0` and
+  $`\arg z \le 0`, and for $`m = -1` with $`0 < \arg z`; in the last two cases $`z e^{m\pi i} = -z`.
+* {forward}`Complex.norm_one_add_cpow_le_of_abs_arg_le`: on the sector $`|\arg u| \le \pi - \delta`
+  the power $`(1 + u)^c` grows at most like $`(1 + \|u\|)^{\max(0, \operatorname{Re} c)}`.
 -/
 
 public section
@@ -56,10 +63,10 @@ open Complex Set
 
 namespace TauCeti
 
-/-- A complex number lies in the closed sector of half-opening `a ≤ π` around the positive real
-axis exactly when `‖z‖ * cos a ≤ z.re`. The right-hand side is continuous in `z`, so this
-characterization passes to limits, unlike the argument itself. For `a = π / 2` this specializes
-to `Complex.abs_arg_le_pi_div_two_iff`. -/
+/-- A complex number lies in the closed sector of half-opening $`a \le \pi` around the positive real
+axis exactly when {lean}`‖z‖ * Real.cos a ≤ z.re`. The right-hand side is continuous in {lean}`z`,
+so this characterization passes to limits, unlike the argument itself. For $`a = \pi / 2` this
+specializes to {name}`Complex.abs_arg_le_pi_div_two_iff`. -/
 theorem arg_mem_Icc_iff_norm_mul_cos_le_re {z : ℂ} {a : ℝ} (ha : a ∈ Icc (0 : ℝ) Real.pi) :
     z.arg ∈ Icc (-a) a ↔ ‖z‖ * Real.cos a ≤ z.re := by
   rw [mem_Icc, ← abs_le]
@@ -68,7 +75,7 @@ theorem arg_mem_Icc_iff_norm_mul_cos_le_re {z : ℂ} {a : ℝ} (ha : a ∈ Icc (
   rw [← norm_mul_cos_arg z, ← Real.cos_abs z.arg, mul_le_mul_iff_right₀ (norm_pos_iff.mpr hz),
     Real.strictAntiOn_cos.le_iff_ge ha ⟨abs_nonneg _, abs_arg_le_pi z⟩]
 
-/-- The principal inverse power maps the sector of opening `βπ` into the open right
+/-- The principal inverse power maps the sector of opening $`\beta\pi` into the open right
 half-plane. -/
 theorem cpow_inv_re_pos_of_arg_mem_sector {z : ℂ} {β : ℝ} (hz : z ≠ 0)
     (harg : z.arg ∈ Ioo (-(Real.pi * β / 2)) (Real.pi * β / 2)) :
@@ -84,13 +91,13 @@ theorem cpow_inv_re_pos_of_arg_mem_sector {z : ℂ} {β : ℝ} (hz : z ≠ 0)
   · rw [div_lt_iff₀ hβ]
     linarith [harg.2]
 
-/-- A sector of opening `β * π` with `β < 2` has half-opening less than `π`. -/
+/-- A sector of opening $`\beta \cdot \pi` with $`\beta < 2` has half-opening less than $`\pi`. -/
 theorem pi_mul_div_two_lt_pi {β : ℝ} (hβ : β < 2) :
     β * Real.pi / 2 < Real.pi := by
   nlinarith [mul_pos Real.pi_pos (sub_pos.mpr hβ)]
 
-/-- The closed upper part stays in the closed sector of half-opening `a`: the closed-sector
-argument condition on the open upper part passes to its closure by continuity of `f`. -/
+/-- The closed upper part stays in the closed sector of half-opening {lean}`a`: the closed-sector
+argument condition on the open upper part passes to its closure by continuity of {lean}`f`. -/
 theorem arg_mem_Icc_of_arg_mem_sector {Ω : Set ℂ} {f : ℂ → ℂ} {a : ℝ}
     (hΩopen : IsOpen Ω) (ha : a ∈ Icc (0 : ℝ) Real.pi)
     (hfcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im}))
@@ -111,9 +118,9 @@ theorem arg_mem_Icc_of_arg_mem_sector {Ω : Set ℂ} {f : ℂ → ℂ} {a : ℝ}
     exact (arg_mem_Icc_iff_norm_mul_cos_le_re ha).1 (hsector_open y hy)
   simpa only [htarget.closure_eq, mem_ofPred_eq] using hmem
 
-/-- A point `w` that is zero or whose argument has absolute value `β * π / 2` goes to the real axis
-under the power coordinate `I * w ^ (1 / β)`: the boundary rays of the sector of opening `β * π`
-become the real axis. -/
+/-- A point {lean}`w` that is zero or whose argument has absolute value $`\beta \cdot \pi / 2` goes
+to the real axis under the power coordinate $`I \cdot w^{1 / \beta}`: the boundary rays of the
+sector of opening $`\beta \cdot \pi` become the real axis. -/
 theorem im_I_mul_cpow_inv_eq_zero {w : ℂ} {β : ℝ} (hβ : 0 < β)
     (hw : w ≠ 0 → |w.arg| = β * Real.pi / 2) :
     (Complex.I * w ^ ((β⁻¹ : ℝ) : ℂ)).im = 0 := by
@@ -125,14 +132,14 @@ theorem im_I_mul_cpow_inv_eq_zero {w : ℂ} {β : ℝ} (hβ : 0 < β)
     simp only [I_mul_im, cpow_ofReal_re]
     rw [← Real.cos_abs, heq, Real.cos_pi_div_two, mul_zero]
 
-/-- For `0 ≤ β < 1`, the cone constant `cos (β π / 2)` is positive. -/
+/-- For $`0 \le \beta < 1`, the cone constant $`\cos(\beta(\pi) / 2)` is positive. -/
 theorem cos_mul_pi_div_two_pos {β : ℝ} (hβ : 0 ≤ β) (hβ1 : β < 1) :
     0 < Real.cos (β * Real.pi / 2) :=
   Real.cos_pos_of_mem_Ioo ⟨by nlinarith [Real.pi_pos], by nlinarith [Real.pi_pos]⟩
 
-/-- **Cone bound for a rotated real power.** If the phase `arg z * y` of the cosine formula for
-the real part of `z ^ y` lies within `δ ≤ π` of `φ`, then `z ^ y`, rotated by `exp (-φ i)`, has
-real part at least `cos δ` times `‖z‖ ^ y`. -/
+/-- *Cone bound for a rotated real power.* If the phase {lean}`arg z * y` of the cosine formula for
+the real part of $`z^y` lies within $`\delta \le \pi` of {lean}`φ`, then $`z^y`, rotated by
+$`\exp(-\varphi(i))`, has real part at least {lean}`cos δ` times $`\|z\|^y`. -/
 theorem cos_mul_norm_rpow_le_re_exp_mul_cpow {z : ℂ} {y φ δ : ℝ} (h : |arg z * y - φ| ≤ δ)
     (hδ : δ ≤ Real.pi) :
     Real.cos δ * ‖z‖ ^ y ≤ (exp ((-φ : ℝ) * Complex.I) * z ^ (y : ℂ)).re := by
@@ -146,8 +153,8 @@ theorem cos_mul_norm_rpow_le_re_exp_mul_cpow {z : ℂ} {y φ δ : ℝ} (h : |arg
   rw [← Real.cos_abs (arg z * y - φ)]
   exact Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg _) hδ h
 
-/-- In the closed right half-plane with `0 ≤ β ≤ 2`, the power `z ^ β` lies in the cone of real
-part at least `cos (β π / 2)` times the norm. -/
+/-- In the closed right half-plane with $`0 \le \beta \le 2`, the power $`z^{\beta}` lies in the
+cone of real part at least $`\cos(\beta(\pi) / 2)` times the norm. -/
 theorem cos_mul_norm_le_re_cpow {z : ℂ} {β : ℝ} (hβ : 0 ≤ β) (hβ2 : β ≤ 2) (hz : 0 ≤ z.re) :
     Real.cos (β * Real.pi / 2) * ‖z ^ (β : ℂ)‖ ≤ (z ^ (β : ℂ)).re := by
   have harg : |z.arg| ≤ Real.pi / 2 := abs_arg_le_pi_div_two_iff.mpr hz
@@ -157,8 +164,9 @@ theorem cos_mul_norm_le_re_cpow {z : ℂ} {β : ℝ} (hβ : 0 ≤ β) (hβ2 : β
       nlinarith) (by nlinarith [Real.pi_pos])
   simpa [norm_cpow_real] using h
 
-/-- In the closed upper half-plane with `0 ≤ β ≤ 2`, the power `z ^ β`, rotated by
-`exp (-(β π / 2) i)`, lies in the cone of real part at least `cos (β π / 2)` times the norm. -/
+/-- In the closed upper half-plane with $`0 \le \beta \le 2`, the power $`z^{\beta}`, rotated by
+$`\exp (-(\beta \pi / 2) i)`, lies in the cone of real part at least $`\cos(\beta(\pi) / 2)` times
+the norm. -/
 theorem cos_mul_norm_le_re_exp_mul_cpow {z : ℂ} {β : ℝ} (hβ : 0 ≤ β) (hβ2 : β ≤ 2)
     (hz : 0 ≤ z.im) :
     Real.cos (β * Real.pi / 2) * ‖z ^ (β : ℂ)‖ ≤
@@ -168,8 +176,9 @@ theorem cos_mul_norm_le_re_exp_mul_cpow {z : ℂ} {β : ℝ} (hβ : 0 ≤ β) (h
   · nlinarith [arg_nonneg_iff.mpr hz]
   · nlinarith [arg_le_pi z]
 
-/-- For `|y| ≤ 1`, the principal power `z ^ y` has real part at least `cos (y π) ‖z‖ ^ y`: the
-phase `arg z * y` of the cosine formula for its real part has modulus at most `|y| π ≤ π`. -/
+/-- For $`|y| \le 1`, the principal power $`z^y` has real part at least $`\cos (y \pi) \|z\|^y`: the
+phase {lean}`arg z * y` of the cosine formula for its real part has modulus at most
+$`|y| \pi \le \pi`. -/
 theorem cos_mul_norm_rpow_le_re_cpow {z : ℂ} {y : ℝ} (hy : |y| ≤ 1) :
     Real.cos (y * Real.pi) * ‖z‖ ^ y ≤ (z ^ (y : ℂ)).re := by
   have h := cos_mul_norm_rpow_le_re_exp_mul_cpow (z := z) (φ := 0) (δ := |y| * Real.pi)
@@ -180,9 +189,9 @@ theorem cos_mul_norm_rpow_le_re_cpow {z : ℂ} {y : ℝ} (hy : |y| ≤ 1) :
   rw [← abs_of_pos Real.pi_pos, ← abs_mul, Real.cos_abs] at h
   simpa using h
 
-/-- Rotating `z` by the angle `φ` multiplies its principal powers by `e^{iφs}`:
-`(z e^{iφ})^s = e^{iφs} z^s`, provided the principal phase of `z e^{iφ}` is `arg z + φ` (for
-`z = 0` this forces `φ = 0`). -/
+/-- Rotating {lean}`z` by the angle {lean}`φ` multiplies its principal powers by $`e^{i\varphi s}`:
+$`(z e^{i\varphi})^s = e^{i\varphi s} z^s`, provided the principal phase of $`z e^{i\varphi}` is
+{lean}`arg z + φ` (for $`z = 0` this forces $`\varphi = 0`). -/
 theorem mul_exp_mul_I_cpow_of_arg_eq {z : ℂ} {φ : ℝ} (h : arg (z * exp (φ * I)) = arg z + φ)
     (s : ℂ) : (z * exp (φ * I)) ^ s = exp (φ * I * s) * z ^ s := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -197,8 +206,8 @@ theorem mul_exp_mul_I_cpow_of_arg_eq {z : ℂ} {φ : ℝ} (h : arg (z * exp (φ 
   congr 1
   ring
 
-/-- `(-z)^s = e^{iπs} z^s` for `arg z ≤ 0`. For `z ≠ 0`, `-z` has the principal argument
-`arg z + π`. The formula also holds at `z = 0`. -/
+/-- $`(-z)^s = e^{i\pi s} z^s` for {lean}`arg z ≤ 0`. For $`z \ne 0`, $`-z` has the principal
+argument $`\arg z + \pi`. The formula also holds at $`z = 0`. -/
 theorem neg_cpow_of_arg_nonpos {z : ℂ} (hz : arg z ≤ 0) (s : ℂ) :
     (-z) ^ s = exp (s * Real.pi * I) * z ^ s := by
   have harg : arg (-1) + arg z ∈ Ioc (-Real.pi) Real.pi := by
@@ -208,8 +217,8 @@ theorem neg_cpow_of_arg_nonpos {z : ℂ} (hz : arg z ≤ 0) (s : ℂ) :
   congr 2
   ring
 
-/-- `(-z)^s = e^{-iπs} z^s` for `0 < arg z`, so that `-z` has the principal argument
-`arg z - π`. -/
+/-- $`(-z)^s = e^{-i\pi s} z^s` for {lean}`0 < arg z`, so that $`-z` has the principal argument
+$`\arg z - \pi`. -/
 theorem neg_cpow_of_arg_pos {z : ℂ} (hz : 0 < arg z) (s : ℂ) :
     (-z) ^ s = exp (-(s * Real.pi * I)) * z ^ s := by
   have hneg : arg (-z) = arg z - Real.pi := arg_neg_eq_arg_sub_pi_iff.2 <| by
@@ -220,9 +229,9 @@ theorem neg_cpow_of_arg_pos {z : ℂ} (hz : 0 < arg z) (s : ℂ) :
   rw [neg_neg] at h
   rw [h, ← mul_assoc, ← exp_add, neg_add_cancel, exp_zero, one_mul]
 
-/-- The principal phase of `z e^{mπi}` is `arg z + mπ` only for the rotations that keep it in
-`(-π, π]`: `m = 0`; `m = 1`, for `z ≠ 0` with `arg z ≤ 0`; and `m = -1`, for `0 < arg z`. In the
-last two cases `z e^{mπi} = -z`. -/
+/-- The principal phase of $`z e^{m\pi i}` is $`\arg z + m\pi` only for the rotations that keep it
+in $`(-\pi, \pi]`: $`m = 0`; $`m = 1`, for $`z \ne 0` with {lean}`arg z ≤ 0`; and $`m = -1`, for
+{lean}`0 < arg z`. In the last two cases $`z e^{m\pi i} = -z`. -/
 theorem eq_zero_or_one_or_neg_one_of_arg_mul_exp_int_mul_pi_mul_I {z : ℂ} {m : ℤ}
     (h : arg (z * exp (m * Real.pi * I)) = arg z + m * Real.pi) :
     m = 0 ∨ m = 1 ∧ z ≠ 0 ∧ arg z ≤ 0 ∧ z * exp (m * Real.pi * I) = -z ∨
@@ -252,9 +261,9 @@ end TauCeti
 
 namespace Complex
 
-/-- On the sector `|arg u| ≤ π - δ`, `δ > 0`, the power `(1 + u) ^ c` grows at most like
-`(1 + ‖u‖) ^ max 0 c.re`. On the right half-plane `Complex.norm_one_add_cpow_le` gives the same
-growth without the factor depending on `δ`. -/
+/-- On the sector $`|\arg u| \le \pi - \delta`, $`\delta > 0`, the power $`(1 + u)^c` grows at most
+like {lean}`(1 + ‖u‖) ^ max 0 c.re`. On the right half-plane {name}`Complex.norm_one_add_cpow_le`
+gives the same growth without the factor depending on {lean}`δ`. -/
 theorem norm_one_add_cpow_le_of_abs_arg_le {u : ℂ} {δ : ℝ} (hδ : 0 < δ)
     (hu : |arg u| ≤ Real.pi - δ) (c : ℂ) :
     ‖(1 + u) ^ c‖ ≤ Real.exp (Real.pi * |c.im|) * Real.sin (δ / 2) ^ min 0 c.re *

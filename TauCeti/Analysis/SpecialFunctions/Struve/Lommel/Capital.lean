@@ -16,63 +16,71 @@ import TauCeti.Analysis.SpecialFunctions.Bessel.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.OnePair
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Lommel function `S_{μ,ν}`
+# The Lommel function $`S_{\mu,\nu}`
 
-The Lommel function `S_{μ,ν}` is the solution of the inhomogeneous Bessel equation with power
+The Lommel function $`S_{\mu,\nu}` is the solution of the inhomogeneous Bessel equation with power
 forcing,
 
-`w′′ + w′/z + (1 − ν²/z²) w = z^{μ−1}`
+$`w'' + w'/z + (1 - \nu^2/z^2) w = z^{\mu-1}`
 
-(DLMF 11.9.1), obtained from `s_{μ,ν}` (`Complex.lommelSmallS`) by adding a solution of Bessel's
-equation (DLMF 11.9.5):
+(DLMF 11.9.1), obtained from $`s_{\mu,\nu}` ({name}`Complex.lommelSmallS`) by adding a solution of
+Bessel's equation (DLMF 11.9.5):
 
-`S_{μ,ν}(z) = s_{μ,ν}(z) + 2^{μ−1} Γ(a) Γ(b) (sin(½(μ − ν)π) J_ν(z) − cos(½(μ − ν)π) Y_ν(z))`,
+$`S_{\mu,\nu}(z) = s_{\mu,\nu}(z) + 2^{\mu-1} \Gamma(a) \Gamma(b) \left(\sin(\tfrac{1}{2}(\mu - \nu)\pi) J_\nu(z) - \cos(\tfrac{1}{2}(\mu - \nu)\pi) Y_\nu(z)\right)`,
 
-with `a = ½(μ − ν + 1)` and `b = ½(μ + ν + 1)`. This formula is `Complex.lommelCapitalSFormula`.
-At the exceptional parameters `μ ± ν ∈ {−1, −3, −5, …}`, where `a` or `b` is a pole of `Γ`, the
-Lommel function `Complex.lommelCapitalS` is defined as the limit of the formula in `μ`. For
-`z ≠ 0` these singularities are removable; at `z = 0`, where the formula may diverge, the value at
-the exceptional parameters is unspecified.
+with $`a = \tfrac{1}{2}(\mu - \nu + 1)` and $`b = \tfrac{1}{2}(\mu + \nu + 1)`. This formula is
+{forward}`Complex.lommelCapitalSFormula`. At the exceptional parameters
+$`\mu \pm \nu \in \{-1, -3, -5, \ldots\}`, where $`a` or $`b` is a pole of $`\Gamma`, the Lommel
+function {forward}`Complex.lommelCapitalS` is defined as the limit of the formula in $`\mu`. For
+$`z \ne 0` these singularities are removable; at $`z = 0`, where the formula may diverge, the value
+at the exceptional parameters is unspecified.
 
 ## Main results
 
-* `Complex.analyticAt_uncurry_lommelCapitalS`: `S_{μ,ν}(z)` is jointly analytic in `μ` and in `z`
-  in the slit plane.
-* `Complex.differentiable_lommelCapitalS`, `Complex.tendsto_lommelCapitalSFormula`: for `z ≠ 0`,
-  `μ ↦ S_{μ,ν}(z)` is entire, and it is the limit of the formula at every `μ`.
-* `Complex.lommelCapitalS_neg`: the symmetry `S_{μ,−ν} = S_{μ,ν}` (DLMF 11.9.6).
-* `Complex.lommelCapitalS_ode`: Lommel's equation (DLMF 11.9.1), at all parameters, on the slit
-  plane.
-* `Complex.lommelCapitalS_add_two`: `S_{μ+2,ν}(z) = z^{μ+1} − ((μ + 1)² − ν²) S_{μ,ν}(z)`, at all
-  parameters, for `z ≠ 0` (Gradshteyn–Ryzhik 8.575).
+* {forward}`Complex.analyticAt_uncurry_lommelCapitalS`: $`S_{\mu,\nu}(z)` is jointly analytic in
+  $`\mu` and in $`z` in the slit plane.
+* {forward}`Complex.differentiable_lommelCapitalS`,
+  {forward}`Complex.tendsto_lommelCapitalSFormula`: for $`z \ne 0`, $`\mu \mapsto S_{\mu,\nu}(z)` is
+  entire, and it is the limit of the formula at every $`\mu`.
+* {forward}`Complex.lommelCapitalS_neg`: the symmetry $`S_{\mu,-\nu} = S_{\mu,\nu}` (DLMF 11.9.6).
+* {forward}`Complex.lommelCapitalS_ode`: Lommel's equation (DLMF 11.9.1), at all parameters, on the
+  slit plane.
+* {forward}`Complex.lommelCapitalS_add_two`:
+  $`S_{\mu+2,\nu}(z) = z^{\mu+1} - ((\mu + 1)^2 - \nu^2) S_{\mu,\nu}(z)`, at all parameters, for
+  $`z \ne 0` (Gradshteyn–Ryzhik 8.575).
 
 ## Proof outline
 
-With the Lommel kernel `L_{a,b}` (`Complex.lommelKernel` at `σ = −1`), the formula is
-`2^{μ−1} Γ(a) Γ(b) N(a, b, z)` with the numerator
-`N(a, b, z) = L_{a,b}(z) − cos(aπ) J_{b−a}(z) − sin(aπ) Y_{b−a}(z)`. Throughout, `z ≠ 0`. The
-numerator vanishes at `a = −n`, where the series of `L_{−n,b}` reduces to that of
-`(−1)ⁿ J_{b+n}`, and it is symmetric in `a` and `b`, by the connection formulas
-`Complex.besselJ_neg_left` and `Complex.besselY_neg_left`. So at every `μ₀` the numerator
-vanishes to at least the order of the pole of `Γ(a) Γ(b)`, and the formula is, near `μ₀`, an
-analytic function times an iterated divided difference in `μ` of the numerator, which is entire in
-`μ` and, for `z` in the slit plane, jointly analytic in `(μ, z)` by `AnalyticAt.dslope_fst`.
-Lommel's equation (on the slit plane) and the recurrence hold at the regular parameters by those of
-`s_{μ,ν}`, `J_ν` and `Y_ν`, and extend to the exceptional ones by continuity in `μ`.
+With the Lommel kernel $`L_{a,b}` ({name}`Complex.lommelKernel` at $`\sigma = -1`), the formula is
+$`2^{\mu-1} \Gamma(a) \Gamma(b) N(a, b, z)` with the numerator
+$`N(a, b, z) = L_{a,b}(z) - \cos(a\pi) J_{b-a}(z) - \sin(a\pi) Y_{b-a}(z)`. Throughout, $`z \ne 0`.
+The numerator vanishes at $`a = -n`, where the series of $`L_{-n,b}` reduces to that of
+$`(-1)^n J_{b+n}`, and it is symmetric in $`a` and $`b`, by the connection formulas
+{name}`Complex.besselJ_neg_left` and {name}`Complex.besselY_neg_left`. So at every $`\mu_0` the
+numerator vanishes to at least the order of the pole of $`\Gamma(a) \Gamma(b)`, and the formula is,
+near $`\mu_0`, an analytic function times an iterated divided difference in $`\mu` of the numerator,
+which is entire in $`\mu` and, for $`z` in the slit plane, jointly analytic in $`(\mu, z)` by
+{name}`AnalyticAt.dslope_fst`. Lommel's equation (on the slit plane) and the recurrence hold at the
+regular parameters by those of $`s_{\mu,\nu}`, $`J_{\nu}` and $`Y_{\nu}`, and extend to the
+exceptional ones by continuity in $`\mu`.
 
-The numerator and the extension by continuity are adapted from B. Braams, `lean-DLMF`,
-<https://github.com/bjbraams/lean-DLMF>, file `DLMF/Struve/Lommel.lean` (`lommelNumerator`,
-`lommelCapital_parameter_limit`, `lommelCapital_ode`, `lommelCapital_add_two`), with AI
-assistance (Claude); the joint analyticity replaces its locally uniform limits.
+The numerator and the extension by continuity are adapted from B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF),
+{url}`https://github.com/bjbraams/lean-DLMF`, file DLMF/Struve/Lommel.lean (the source's numerator
+definition, its parameter-limit lemma, its Lommel-equation lemma, its recurrence lemma for the shift
+by two), with AI assistance (Claude); the joint analyticity replaces its locally uniform limits.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §11.9, <https://dlmf.nist.gov/11.9>.
+* _NIST Digital Library of Mathematical Functions_, §11.9, {url}`https://dlmf.nist.gov/11.9`.
 * W. Magnus, F. Oberhettinger and R. P. Soni, *Formulas and Theorems for the Special Functions of
   Mathematical Physics*, 3rd ed., Springer, 1966, §3.10.1.
-* I. S. Gradshteyn and I. M. Ryzhik, *Table of Integrals, Series, and Products*, 7th ed.,
+* I. S. Gradshteyn and I. M. Ryzhik, _Table of Integrals, Series, and Products_, 7th ed.,
   8.570–8.577.
 -/
 
@@ -86,33 +94,33 @@ open scoped Real Topology
 namespace Complex
 
 /-- The right side of DLMF 11.9.5,
-`s_{μ,ν}(z) + 2^{μ−1} Γ(a) Γ(b) (sin(½(μ − ν)π) J_ν(z) − cos(½(μ − ν)π) Y_ν(z))` with
-`a = ½(μ − ν + 1)`, `b = ½(μ + ν + 1)`. It is the Lommel function `S_{μ,ν}` at the regular
-parameters `μ ± ν ∉ {−1, −3, −5, …}`. -/
+$`s_{\mu,\nu}(z) + 2^{\mu-1} \Gamma(a) \Gamma(b) \left(\sin(\tfrac{1}{2}(\mu - \nu)\pi) J_\nu(z) - \cos(\tfrac{1}{2}(\mu - \nu)\pi) Y_\nu(z)\right)`
+with $`a = \tfrac{1}{2}(\mu - \nu + 1)`, $`b = \tfrac{1}{2}(\mu + \nu + 1)`. It is the Lommel
+function $`S_{\mu,\nu}` at the regular parameters $`\mu \pm \nu \notin \{-1, -3, -5, \ldots\}`. -/
 def lommelCapitalSFormula (μ ν z : ℂ) : ℂ :=
   lommelSmallS μ ν z + 2 ^ (μ - 1) * Gamma ((μ - ν + 1) / 2) * Gamma ((μ + ν + 1) / 2) *
     (sin ((μ - ν) * π / 2) * besselJ ν z - cos ((μ - ν) * π / 2) * besselY ν z)
 
 open scoped Classical in
-/-- The Lommel function `S_{μ,ν}(z)` (DLMF 11.9.5): the formula
-`Complex.lommelCapitalSFormula` at the regular parameters, and `limUnder` of the formula in `μ`
-at the exceptional parameters `μ ± ν ∈ {−1, −3, −5, …}`. For `z ≠ 0` this limit exists
-(`Complex.tendsto_lommelCapitalSFormula`); for `z = 0` it may not, and then the value, e.g. of
-`lommelCapitalS (-1) 0 0`, is unspecified. -/
+/-- The Lommel function $`S_{\mu,\nu}(z)` (DLMF 11.9.5): the formula
+{name}`Complex.lommelCapitalSFormula` at the regular parameters, and {name}`limUnder` of the formula
+in {lean}`μ` at the exceptional parameters $`\mu \pm \nu \in \{-1, -3, -5, \ldots\}`. For $`z \ne 0`
+this limit exists ({forward}`Complex.tendsto_lommelCapitalSFormula`); for $`z = 0` it may not, and
+then the value, e.g. of {lean}`lommelCapitalS (-1) 0 0`, is unspecified. -/
 def lommelCapitalS (μ ν z : ℂ) : ℂ :=
   if ∃ n : ℕ, μ - ν = -(2 * n + 1) ∨ μ + ν = -(2 * n + 1) then
     limUnder (𝓝[≠] μ) (fun μ' => lommelCapitalSFormula μ' ν z)
   else lommelCapitalSFormula μ ν z
 
-/-- The defining formula `Complex.lommelCapitalSFormula`. -/
+/-- The defining formula {name}`Complex.lommelCapitalSFormula`. -/
 theorem lommelCapitalSFormula_def (μ ν z : ℂ) :
     lommelCapitalSFormula μ ν z =
       lommelSmallS μ ν z + 2 ^ (μ - 1) * Gamma ((μ - ν + 1) / 2) * Gamma ((μ + ν + 1) / 2) *
         (sin ((μ - ν) * π / 2) * besselJ ν z - cos ((μ - ν) * π / 2) * besselY ν z) :=
   (rfl)
 
-/-- At the regular parameters `μ ± ν ∉ {−1, −3, −5, …}`, the Lommel function `S_{μ,ν}` is given
-by the formula DLMF 11.9.5. -/
+/-- At the regular parameters $`\mu \pm \nu \notin \{-1, -3, -5, \ldots\}`, the Lommel function
+$`S_{\mu,\nu}` is given by the formula DLMF 11.9.5. -/
 theorem lommelCapitalS_eq_lommelCapitalSFormula {μ ν : ℂ}
     (h₁ : ∀ n : ℕ, μ - ν ≠ -(2 * n + 1)) (h₂ : ∀ n : ℕ, μ + ν ≠ -(2 * n + 1)) (z : ℂ) :
     lommelCapitalS μ ν z = lommelCapitalSFormula μ ν z := by
@@ -123,12 +131,12 @@ theorem lommelCapitalS_eq_lommelCapitalSFormula {μ ν : ℂ}
 
 /-! ### The numerator -/
 
-/-- The numerator `N(a, b, z) = L_{a,b}(z) − cos(aπ) J_{b−a}(z) − sin(aπ) Y_{b−a}(z)` of the
-formula, with the Lommel kernel `L_{a,b}` at `σ = −1`. -/
+/-- The numerator $`N(a, b, z) = L_{a,b}(z) - \cos(a\pi) J_{b-a}(z) - \sin(a\pi) Y_{b-a}(z)` of the
+formula, with the Lommel kernel $`L_{a,b}` at $`\sigma = -1`. -/
 private def lommelNumerator (a b z : ℂ) : ℂ :=
   lommelKernel (-1) a b z - (cos (a * π) * besselJ (b - a) z + sin (a * π) * besselY (b - a) z)
 
-/-- The formula as `2^{μ−1} Γ(a) Γ(b) N(a, b, z)`. -/
+/-- The formula as $`2^{\mu-1} \Gamma(a) \Gamma(b) N(a, b, z)`. -/
 private theorem lommelCapitalSFormula_eq (μ ν z : ℂ) :
     lommelCapitalSFormula μ ν z = 2 ^ (μ - 1) * Gamma ((μ - ν + 1) / 2) *
       Gamma ((μ + ν + 1) / 2) * lommelNumerator ((μ - ν + 1) / 2) ((μ + ν + 1) / 2) z := by
@@ -141,8 +149,8 @@ private theorem lommelCapitalSFormula_eq (μ ν z : ℂ) :
     lommelSmallS_def, lommelKernel_def, hab, ha, hb, neg_one_mul]
   ring
 
-/-- For `z ≠ 0`, the numerator vanishes at `a = −n`: the series of `L_{−n,b}` is that of
-`(−1)ⁿ J_{b+n}`. -/
+/-- For $`z \ne 0`, the numerator vanishes at $`a = -n`: the series of $`L_{-n,b}` is that of
+$`(-1)^n J_{b+n}`. -/
 private theorem lommelNumerator_neg_natCast (n : ℕ) (b : ℂ) {z : ℂ} (hz : z ≠ 0) :
     lommelNumerator (-n) b z = 0 := by
   have hz2 : z / 2 ≠ 0 := div_ne_zero hz two_ne_zero
@@ -163,8 +171,8 @@ private theorem lommelNumerator_neg_natCast (n : ℕ) (b : ℂ) {z : ℂ} (hz : 
   rw [hp, neg_one_mul, neg_pow, pow_mul]
   ring
 
-/-- The numerator is symmetric in its parameters, by the connection formulas for `J_{−ν}` and
-`Y_{−ν}`. -/
+/-- The numerator is symmetric in its parameters, by the connection formulas for $`J_{-\nu}` and
+$`Y_{-\nu}`. -/
 private theorem lommelNumerator_comm (a b z : ℂ) :
     lommelNumerator a b z = lommelNumerator b a z := by
   have hs : sin (b * π) = sin (a * π + (b - a) * π) := by congr 1; ring
@@ -174,7 +182,7 @@ private theorem lommelNumerator_comm (a b z : ℂ) :
   linear_combination (cos (a * π) * besselJ (b - a) z + sin (a * π) * besselY (b - a) z) *
     sin_sq_add_cos_sq ((b - a) * π)
 
-/-- The symmetry `S_{μ,−ν} = S_{μ,ν}` of the formula DLMF 11.9.5. -/
+/-- The symmetry $`S_{\mu,-\nu} = S_{\mu,\nu}` of the formula DLMF 11.9.5. -/
 @[simp]
 theorem lommelCapitalSFormula_neg (μ ν z : ℂ) :
     lommelCapitalSFormula μ (-ν) z = lommelCapitalSFormula μ ν z := by
@@ -182,7 +190,7 @@ theorem lommelCapitalSFormula_neg (μ ν z : ℂ) :
     lommelNumerator_comm]
   ring
 
-/-- The symmetry `S_{μ,−ν} = S_{μ,ν}` of the Lommel function (DLMF 11.9.6). -/
+/-- The symmetry $`S_{\mu,-\nu} = S_{\mu,\nu}` of the Lommel function (DLMF 11.9.6). -/
 @[simp]
 theorem lommelCapitalS_neg (μ ν z : ℂ) : lommelCapitalS μ (-ν) z = lommelCapitalS μ ν z := by
   unfold lommelCapitalS
@@ -197,12 +205,14 @@ theorem lommelCapitalS_neg (μ ν z : ℂ) : lommelCapitalS μ (-ν) z = lommelC
     exact hn.symm
   · rfl
 
-/-! ### The order of the poles of `Γ(a) Γ(b)` -/
+/-! ### The order of the poles of $`\Gamma(a) \Gamma(b)` -/
 
 open scoped Classical in
-/-- Near any `μ₀`, `1/Γ(½(μ + c))` is `(μ − μ₀)^m q(μ)` with `q` analytic and nonzero at `μ₀`,
-where `m = 1` if `½(μ₀ + c)` is a pole of `Γ` and `m = 0` otherwise: the simple zeros of `1/Γ`
-(`Complex.analyticOrderAt_inv_Gamma_neg_nat`) at `s = ½(μ + c)`. -/
+/-- Near any {lean}`μ₀`, $`1/\Gamma(\tfrac{1}{2}(\mu + c))` is $`(\mu - \mu_0)^m q(\mu)` with $`q`
+analytic and nonzero at {lean}`μ₀`, where $`m = 1` if $`\tfrac{1}{2}(\mu_0 + c)` is a pole of
+$`\Gamma` and $`m = 0` otherwise: the simple zeros of $`1/\Gamma`
+({name}`Complex.analyticOrderAt_inv_Gamma_neg_nat`) at $`s = \tfrac{1}{2}(\mu + c)`.
+-/
 private theorem exists_inv_Gamma_eq_pow_mul (c μ₀ : ℂ) : ∃ q : ℂ → ℂ, AnalyticAt ℂ q μ₀ ∧
     q μ₀ ≠ 0 ∧ ∀ᶠ μ in 𝓝 μ₀, (Gamma ((μ + c) / 2))⁻¹ =
       (μ - μ₀) ^ (if ∃ n : ℕ, (μ₀ + c) / 2 = -n then 1 else 0) * q μ := by
@@ -226,17 +236,20 @@ private theorem exists_inv_Gamma_eq_pow_mul (c μ₀ : ℂ) : ∃ q : ℂ → �
       hi.comp (f := fun μ : ℂ => (μ + c) / 2) ha, inv_ne_zero (Gamma_ne_zero h),
       Eventually.of_forall fun μ => by rw [pow_zero, one_mul]⟩
 
-/-- `μ − ν = −(2n + 1)` exactly when `a = ½(μ − ν + 1) = −n`, and `1/Γ(a)` vanishes there. -/
+/-- $`\mu - \nu = -(2n + 1)` exactly when $`a = \tfrac{1}{2}(\mu - \nu + 1) = -n`, and
+$`1/\Gamma(a)` vanishes there. -/
 private theorem inv_Gamma_eq_zero_of_sub {μ ν : ℂ} {n : ℕ} (h : μ - ν = -(2 * n + 1)) :
     (Gamma ((μ + (1 - ν)) / 2))⁻¹ = 0 := by
   rw [show (μ + (1 - ν)) / 2 = -n by linear_combination h / 2, Gamma_neg_nat_eq_zero, inv_zero]
 
-/-- `μ + ν = −(2n + 1)` exactly when `b = ½(μ + ν + 1) = −n`, and `1/Γ(b)` vanishes there. -/
+/-- $`\mu + \nu = -(2n + 1)` exactly when $`b = \tfrac{1}{2}(\mu + \nu + 1) = -n`, and
+$`1/\Gamma(b)` vanishes there. -/
 private theorem inv_Gamma_eq_zero_of_add {μ ν : ℂ} {n : ℕ} (h : μ + ν = -(2 * n + 1)) :
     (Gamma ((μ + (1 + ν)) / 2))⁻¹ = 0 := by
   rw [show (μ + (1 + ν)) / 2 = -n by linear_combination h / 2, Gamma_neg_nat_eq_zero, inv_zero]
 
-/-- The exceptional parameters are isolated: near any `μ₀`, every `μ ≠ μ₀` is regular. -/
+/-- The exceptional parameters are isolated: near any {lean}`μ₀`, every $`\mu \ne \mu_0` is regular.
+-/
 private theorem eventually_regular (ν μ₀ : ℂ) : ∀ᶠ μ in 𝓝[≠] μ₀,
     (∀ n : ℕ, μ - ν ≠ -(2 * n + 1)) ∧ ∀ n : ℕ, μ + ν ≠ -(2 * n + 1) := by
   obtain ⟨qA, hqA, hqA0, hA⟩ := exists_inv_Gamma_eq_pow_mul (1 - ν) μ₀
@@ -251,8 +264,8 @@ private theorem eventually_regular (ν μ₀ : ℂ) : ∀ᶠ μ in 𝓝[≠] μ�
 
 /-! ### Joint analyticity of the divided differences of the numerator -/
 
-/-- Along `a = ½(μ − ν + 1)`, `b = ½(μ + ν + 1)`, the numerator is jointly analytic in `μ` and in
-`z` in the slit plane. -/
+/-- Along $`a = \tfrac{1}{2}(\mu - \nu + 1)`, $`b = \tfrac{1}{2}(\mu + \nu + 1)`, the numerator is
+jointly analytic in $`\mu` and in $`z` in the slit plane. -/
 private theorem analyticAt_lommelNumerator_path (ν : ℂ) {p : ℂ × ℂ} (hp : p.2 ∈ slitPlane) :
     AnalyticAt ℂ
       (fun q : ℂ × ℂ => lommelNumerator ((q.1 - ν + 1) / 2) ((q.1 + ν + 1) / 2) q.2) p := by
@@ -273,7 +286,7 @@ private theorem analyticAt_lommelNumerator_path (ν : ℂ) {p : ℂ × ℂ} (hp 
   exact hL.sub ((hc.mul ((analyticAt_besselJ ν hp).comp analyticAt_snd)).add
     (hs.mul ((analyticOnNhd_besselY ν p.2 hp).comp analyticAt_snd)))
 
-/-- For fixed `z ≠ 0`, the numerator is differentiable in `(a, b)`. -/
+/-- For fixed $`z \ne 0`, the numerator is differentiable in $`(a, b)`. -/
 private theorem differentiable_lommelNumerator {z : ℂ} (hz : z ≠ 0) :
     Differentiable ℂ fun q : ℂ × ℂ => lommelNumerator q.1 q.2 z := by
   have hL : Differentiable ℂ fun q : ℂ × ℂ => lommelKernel (-1) q.1 q.2 z := by
@@ -287,7 +300,7 @@ private theorem differentiable_lommelNumerator {z : ℂ} (hz : z ≠ 0) :
     (differentiable_besselY_left hz).comp (by fun_prop)
   exact hL.sub ((Differentiable.mul (by fun_prop) hJ).add (Differentiable.mul (by fun_prop) hY))
 
-/-- For `z ≠ 0`, the numerator vanishes when `a` or `b` is a pole of `Γ`. -/
+/-- For $`z \ne 0`, the numerator vanishes when {lean}`a` or {lean}`b` is a pole of $`\Gamma`. -/
 private theorem lommelNumerator_eq_zero {a b z : ℂ} (hz : z ≠ 0)
     (h : (∃ n : ℕ, a = -n) ∨ ∃ n : ℕ, b = -n) : lommelNumerator a b z = 0 := by
   rcases h with ⟨n, rfl⟩ | ⟨n, rfl⟩
@@ -295,8 +308,10 @@ private theorem lommelNumerator_eq_zero {a b z : ℂ} (hz : z ≠ 0)
   · rw [lommelNumerator_comm]
     exact lommelNumerator_neg_natCast n a hz
 
-/-- If both `a = ½(μ₀ − ν + 1)` and `b = ½(μ₀ + ν + 1)` are poles of `Γ`, the numerator along the
-path `μ ↦ (½(μ − ν + 1), ½(μ + ν + 1))` has zero derivative at `μ₀`: its gradient vanishes. -/
+/-- If both $`a = \tfrac{1}{2}(\mu_0 - \nu + 1)` and $`b = \tfrac{1}{2}(\mu_0 + \nu + 1)` are poles
+of $`\Gamma`, the numerator along the path
+$`\mu \mapsto (\tfrac{1}{2}(\mu - \nu + 1), \tfrac{1}{2}(\mu + \nu + 1))` has zero derivative at
+{lean}`μ₀`: its gradient vanishes. -/
 private theorem deriv_lommelNumerator_path_eq_zero {ν μ₀ z : ℂ} (hz : z ≠ 0)
     (ha : ∃ n : ℕ, (μ₀ - ν + 1) / 2 = -n) (hb : ∃ n : ℕ, (μ₀ + ν + 1) / 2 = -n) :
     deriv (fun μ => lommelNumerator ((μ - ν + 1) / 2) ((μ + ν + 1) / 2) z) μ₀ = 0 := by
@@ -309,9 +324,10 @@ private theorem deriv_lommelNumerator_path_eq_zero {ν μ₀ z : ℂ} (hz : z �
       ((((hasDerivAt_id' μ₀).add_const ν).add_const 1).div_const 2))).deriv
 
 open scoped Classical in
-/-- Near `μ₀`, the numerator along `a = ½(μ − ν + 1)`, `b = ½(μ + ν + 1)` is `(μ − μ₀)^m D(μ, z)`
-for `z ≠ 0`, with `D` entire in `μ` and jointly analytic for `z` in the slit plane, where `m` counts
-the parameters `a`, `b` that are poles of `Γ` at `μ₀`: an iterated divided difference in `μ`. -/
+/-- Near {lean}`μ₀`, the numerator along $`a = \tfrac{1}{2}(\mu - \nu + 1)`,
+$`b = \tfrac{1}{2}(\mu + \nu + 1)` is $`(\mu - \mu_0)^m D(\mu, z)` for $`z \ne 0`, with $`D` entire
+in $`\mu` and jointly analytic for $`z` in the slit plane, where $`m` counts the parameters $`a`,
+$`b` that are poles of $`\Gamma` at {lean}`μ₀`: an iterated divided difference in $`\mu`. -/
 private theorem exists_lommelNumerator_eq_pow_mul (ν μ₀ : ℂ) : ∃ D : ℂ × ℂ → ℂ,
     (∀ q : ℂ × ℂ, q.2 ∈ slitPlane → AnalyticAt ℂ D q) ∧
     (∀ z ≠ 0, Differentiable ℂ fun μ => D (μ, z)) ∧ ∀ μ, ∀ z ≠ 0,
@@ -350,9 +366,9 @@ private theorem exists_lommelNumerator_eq_pow_mul (ν μ₀ : ℂ) : ∃ D : ℂ
   · exact ⟨F, hF, hFd, fun μ z _ => by rw [hFz, add_zero, pow_zero, one_mul]⟩
 
 open scoped Classical in
-/-- Near `μ₀`, the formula is `H(μ) D(μ, z)` for `z ≠ 0`, with `H` analytic at `μ₀` and `D` entire
-in `μ` and jointly analytic for `z` in the slit plane, at every `μ ≠ μ₀`, and also at `μ₀` itself
-when `μ₀` is regular. -/
+/-- Near {lean}`μ₀`, the formula is $`H(\mu) D(\mu, z)` for $`z \ne 0`, with $`H` analytic at
+{lean}`μ₀` and $`D` entire in $`\mu` and jointly analytic for $`z` in the slit plane, at every
+$`\mu \ne \mu_0`, and also at {lean}`μ₀` itself when {lean}`μ₀` is regular. -/
 private theorem exists_lommelCapitalSFormula_eq_mul (ν μ₀ : ℂ) :
     ∃ H : ℂ → ℂ, ∃ D : ℂ × ℂ → ℂ, AnalyticAt ℂ H μ₀ ∧
       (∀ q : ℂ × ℂ, q.2 ∈ slitPlane → AnalyticAt ℂ D q) ∧
@@ -388,8 +404,9 @@ private theorem exists_lommelCapitalSFormula_eq_mul (ν μ₀ : ℂ) :
 
 /-! ### Holomorphy -/
 
-/-- At every `μ` near `μ₀`, regular or exceptional, `S_{μ,ν}(z)` is `H(μ) D(μ, z)` for `z ≠ 0`,
-with `H` analytic at `μ₀` and `D` entire in `μ` and jointly analytic for `z` in the slit plane. -/
+/-- At every $`\mu` near {lean}`μ₀`, regular or exceptional, $`S_{\mu,\nu}(z)` is
+$`H(\mu) D(\mu, z)` for $`z \ne 0`, with $`H` analytic at {lean}`μ₀` and $`D` entire in $`\mu` and
+jointly analytic for $`z` in the slit plane. -/
 private theorem exists_lommelCapitalS_eq_mul (ν μ₀ : ℂ) :
     ∃ H : ℂ → ℂ, ∃ D : ℂ × ℂ → ℂ, AnalyticAt ℂ H μ₀ ∧
       (∀ q : ℂ × ℂ, q.2 ∈ slitPlane → AnalyticAt ℂ D q) ∧
@@ -414,7 +431,8 @@ private theorem exists_lommelCapitalS_eq_mul (ν μ₀ : ℂ) :
   filter_upwards [nhdsWithin_le_nhds hHD, self_mem_nhdsWithin] with μ' he' hμ'
   exact (he' (Or.inl hμ') z hz).symm
 
-/-- The Lommel function `S_{μ,ν}(z)` is jointly analytic in `μ` and in `z` in the slit plane. -/
+/-- The Lommel function $`S_{\mu,\nu}(z)` is jointly analytic in $`\mu` and in $`z` in the slit
+plane. -/
 theorem analyticAt_uncurry_lommelCapitalS (ν : ℂ) {p : ℂ × ℂ} (hp : p.2 ∈ slitPlane) :
     AnalyticAt ℂ (fun q : ℂ × ℂ => lommelCapitalS q.1 ν q.2) p := by
   obtain ⟨H, D, hH, hD, -, hS⟩ := exists_lommelCapitalS_eq_mul ν p.1
@@ -423,20 +441,20 @@ theorem analyticAt_uncurry_lommelCapitalS (ν : ℂ) {p : ℂ × ℂ} (hp : p.2 
     (continuous_fst.tendsto p).eventually hS] with q hq hq'
   exact (hq' q.2 (slitPlane_ne_zero hq)).symm
 
-/-- `μ ↦ S_{μ,ν}(z)` is entire, for `z ≠ 0`: the singularities of the formula at the exceptional
-parameters are removable. -/
+/-- $`\mu \mapsto S_{\mu,\nu}(z)` is entire, for $`z \ne 0`: the singularities of the formula at the
+exceptional parameters are removable. -/
 theorem differentiable_lommelCapitalS (ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
     Differentiable ℂ fun μ => lommelCapitalS μ ν z := fun μ => by
   obtain ⟨H, D, hH, -, hDd, hS⟩ := exists_lommelCapitalS_eq_mul ν μ
   exact (hH.differentiableAt.mul (hDd z hz μ)).congr_of_eventuallyEq (hS.mono fun _ h => h z hz)
 
-/-- The Lommel function `S_{μ,ν}` is analytic on the slit plane. -/
+/-- The Lommel function $`S_{\mu,\nu}` is analytic on the slit plane. -/
 theorem analyticAt_lommelCapitalS (μ ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     AnalyticAt ℂ (lommelCapitalS μ ν) z :=
   (analyticAt_uncurry_lommelCapitalS ν (p := (μ, z)) hz).curry_right
 
-/-- For `z ≠ 0` and every `μ`, regular or exceptional, `S_{μ,ν}(z)` is the limit of the formula
-DLMF 11.9.5 at the nearby parameters. -/
+/-- For $`z \ne 0` and every {lean}`μ`, regular or exceptional, $`S_{\mu,\nu}(z)` is the limit of
+the formula DLMF 11.9.5 at the nearby parameters. -/
 theorem tendsto_lommelCapitalSFormula (μ ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
     Tendsto (fun μ' => lommelCapitalSFormula μ' ν z) (𝓝[≠] μ) (𝓝 (lommelCapitalS μ ν z)) :=
   (((differentiable_lommelCapitalS ν hz).continuous.tendsto μ).mono_left
@@ -445,7 +463,8 @@ theorem tendsto_lommelCapitalSFormula (μ ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
 
 /-! ### Lommel's equation and the recurrence -/
 
-/-- A function continuous at `μ₀` that vanishes at the regular parameters vanishes at `μ₀`. -/
+/-- A function continuous at {lean}`μ₀` that vanishes at the regular parameters vanishes at
+{lean}`μ₀`. -/
 private theorem eq_zero_of_regular {ν μ₀ : ℂ} {g : ℂ → ℂ} (hg : ContinuousAt g μ₀)
     (h : ∀ μ, (∀ n : ℕ, μ - ν ≠ -(2 * n + 1)) → (∀ n : ℕ, μ + ν ≠ -(2 * n + 1)) → g μ = 0) :
     g μ₀ = 0 :=
@@ -477,8 +496,8 @@ private theorem lommelCapitalSFormula_ode {μ ν : ℂ} (h₁ : ∀ n : ℕ, μ 
     bessel_ode_div_sq hz0 (besselY_ode ν hz)]
   ring
 
-/-- Lommel's equation (DLMF 11.9.1) for `S_{μ,ν}`, at all parameters: on the slit plane,
-`S_{μ,ν}′′ + S_{μ,ν}′/z + (1 − ν²/z²) S_{μ,ν} = z^{μ−1}`. -/
+/-- Lommel's equation (DLMF 11.9.1) for $`S_{\mu,\nu}`, at all parameters: on the slit plane,
+$`S_{\mu,\nu}'' + S_{\mu,\nu}'/z + (1 - \nu^2/z^2) S_{\mu,\nu} = z^{\mu-1}`. -/
 theorem lommelCapitalS_ode (μ ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv^[2] (lommelCapitalS μ ν) z + deriv (lommelCapitalS μ ν) z / z +
       (1 - ν ^ 2 / z ^ 2) * lommelCapitalS μ ν z = z ^ (μ - 1) := by
@@ -530,8 +549,9 @@ private theorem lommelCapitalSFormula_add_two {μ ν : ℂ} (h₁ : ∀ n : ℕ,
     Gamma_add_one _ ha, Gamma_add_one _ hb, he, sin_add_pi, cos_add_pi, h2]
   ring
 
-/-- Lommel's recurrence in the first order (Gradshteyn–Ryzhik 8.575) for `S_{μ,ν}`, at all
-parameters: `S_{μ+2,ν}(z) = z^{μ+1} − ((μ + 1)² − ν²) S_{μ,ν}(z)` for `z ≠ 0`. -/
+/-- Lommel's recurrence in the first order (Gradshteyn–Ryzhik 8.575) for $`S_{\mu,\nu}`, at all
+parameters: $`S_{\mu+2,\nu}(z) = z^{\mu+1} - ((\mu + 1)^2 - \nu^2) S_{\mu,\nu}(z)` for $`z \ne 0`.
+-/
 theorem lommelCapitalS_add_two (μ ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
     lommelCapitalS (μ + 2) ν z =
       z ^ (μ + 1) - ((μ + 1) ^ 2 - ν ^ 2) * lommelCapitalS μ ν z := by

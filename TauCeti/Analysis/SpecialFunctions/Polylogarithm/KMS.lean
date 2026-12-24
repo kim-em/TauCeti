@@ -13,47 +13,54 @@ import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Abel
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.ClosedDisc
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Inversion
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Landen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dilogarithm identity on the Kashaev–Mangazeev–Stroganov hypersurface
 
-On the surface `(1 - Y) Z = 1 - X` in `ℂ³`, the principal dilogarithm satisfies the eight-term
-identity
+On the surface $`(1 - Y) Z = 1 - X` in $`\mathbb{C}^3`, the principal dilogarithm satisfies the
+eight-term identity
 
-`-Li₂(X / (YZ)) + Li₂(YZ) + Li₂(1 / (YZ)) + Li₂(X / Y) + Li₂(1) - Li₂(X) - Li₂(1 / Y) - Li₂(Z) = 0`
+$`-\operatorname{Li}_2(X / (YZ)) + \operatorname{Li}_2(YZ) + \operatorname{Li}_2(1 / (YZ)) + \operatorname{Li}_2(X / Y) + \operatorname{Li}_2(1) - \operatorname{Li}_2(X) - \operatorname{Li}_2(1 / Y) - \operatorname{Li}_2(Z) = 0`
 
-wherever the two Abel coordinates `x = Z / (Z - 1)` and `y = X / (1 - Z)` satisfy
-`‖x‖ + ‖y‖ < 1`. This is the identity that cancels the exponential factors `exp(Li₂(·) / ε)` in
-the radial asymptotics of the infinite Pochhammer products behind the cyclic quantum dilogarithm
-identity of Kashaev, Mangazeev and Stroganov, as in Garoufalidis and Zagier, Appendix A.
+wherever the two Abel coordinates $`x = Z / (Z - 1)` and $`y = X / (1 - Z)` satisfy
+$`\|x\| + \|y\| < 1`. This is the identity that cancels the exponential factors
+$`\exp(\operatorname{Li}_2(\cdot) / \varepsilon)` in the radial asymptotics of the infinite
+Pochhammer products behind the cyclic quantum dilogarithm identity of Kashaev, Mangazeev and
+Stroganov, as in Garoufalidis and Zagier, Appendix A.
 
-The point `X = 1/5`, `Y = 2`, `Z = -4/5` lies on the surface, with `x = 4/9` and `y = 1/9`, so the
-identity holds on a neighbourhood of it in the surface. The logarithmic terms of inversion and
+The point $`X = 1/5`, $`Y = 2`, $`Z = -4/5` lies on the surface, with $`x = 4/9` and $`y = 1/9`, so
+the identity holds on a neighbourhood of it in the surface. The logarithmic terms of inversion and
 Landen's identity do not cancel termwise: at that point
-`Li₂(1/10) - Li₂(-1/8) - Li₂(1/5) - Li₂(1/2) - Li₂(-4/5) = (log (8/5))² / 2`, which is not zero.
+$`\operatorname{Li}_2(1/10) - \operatorname{Li}_2(-1/8) - \operatorname{Li}_2(1/5) - \operatorname{Li}_2(1/2) - \operatorname{Li}_2(-4/5) = (\log(8/5))^2 / 2`,
+which is not zero.
 
 ## Main results
 
-* `TauCeti.Polylog.polylog_two_kms`: the eight-term identity on the hypersurface where
-  `‖Z / (Z - 1)‖ + ‖X / (1 - Z)‖ < 1`.
-* `TauCeti.Polylog.eventually_polylog_two_kms`: the identity holds at every point of the
-  hypersurface near `(1/5, 2, -4/5)`.
+* {forward}`TauCeti.Polylog.polylog_two_kms`: the eight-term identity on the hypersurface where
+  $`\|Z / (Z - 1)\| + \|X / (1 - Z)\| < 1`.
+* {forward}`TauCeti.Polylog.eventually_polylog_two_kms`: the identity holds at every point of the
+  hypersurface near $`(1/5, 2, -4/5)`.
 
 ## Implementation notes
 
-On the slice `Z = 1` the surface forces `X = Y`, and the eight terms cancel directly. Off it,
-the surface gives `X - YZ = 1 - Z`, so Abel's five-term identity at `(x, y)` has the remaining
-arguments `x / (1 - y) = 1 / Y`, `y / (1 - x) = X` and `x y / ((1 - x)(1 - y)) = X / Y`. Landen's
-identity at `w = Z` and at `w = X / (YZ)` rewrites `Li₂(x)` and `Li₂(y)`, since
-`x = Z / (Z - 1)` and `y = w / (w - 1)` for the second `w`. Inversion at `YZ` together with
-`Li₂(1) = π² / 6` accounts for the remaining three terms. Writing `Lx = Log(1 - x)` and
-`Ly = Log(1 - y)`, the logarithms produced are `Log(1 - Z) = -Lx`, `Log(1 - X / (YZ)) = -Ly` and
-`Log(-YZ) = Ly - Lx`, without multiples of `2πi`, because `1 - x` and `1 - y` have positive real
-part and `-YZ = (1 - y) / (1 - x)`. They then cancel.
+On the slice $`Z = 1` the surface forces $`X = Y`, and the eight terms cancel directly. Off it, the
+surface gives $`X - YZ = 1 - Z`, so Abel's five-term identity at $`(x, y)` has the remaining
+arguments $`x / (1 - y) = 1 / Y`, $`y / (1 - x) = X` and $`x y / ((1 - x)(1 - y)) = X / Y`. Landen's
+identity at $`w = Z` and at $`w = X / (YZ)` rewrites $`\operatorname{Li}_2(x)` and
+$`\operatorname{Li}_2(y)`, since $`x = Z / (Z - 1)` and $`y = w / (w - 1)` for the second $`w`.
+Inversion at $`YZ` together with $`\operatorname{Li}_2(1) = \pi^2 / 6` accounts for the remaining
+three terms. Writing $`L_x = \operatorname{Log}(1 - x)` and $`L_y = \operatorname{Log}(1 - y)`, the
+logarithms produced are $`\operatorname{Log}(1 - Z) = -L_x`,
+$`\operatorname{Log}(1 - X / (YZ)) = -L_y` and $`\operatorname{Log}(-YZ) = L_y - L_x`, without
+multiples of $`2\pi i`, because $`1 - x` and $`1 - y` have positive real part and
+$`-YZ = (1 - y) / (1 - x)`. They then cancel.
 
 ## References
 
-* Stavros Garoufalidis and Don Zagier, *Asymptotics of Nahm sums at roots of unity*, The
+* Stavros Garoufalidis and Don Zagier, _Asymptotics of Nahm sums at roots of unity_, The
   Ramanujan Journal 55 (2021), Appendix A, (57)–(60), pp. 235–237.
 * R. M. Kashaev, V. V. Mangazeev and Yu. G. Stroganov, *Star-square and tetrahedron equations in
   the Baxter–Bazhanov model*, International Journal of Modern Physics A 8 (1993), 1399–1409.
@@ -67,10 +74,10 @@ open scoped Topology
 
 namespace TauCeti.Polylog
 
-/-- The Abel coordinates `x = Z / (Z - 1)` and `y = X / (1 - Z)` of a point of the surface
-`(1 - Y) Z = 1 - X` with `Z ≠ 1` and `y ≠ 1`: the arguments of Abel's identity at `(x, y)` are
-`1 / Y`, `X` and `X / Y`, Landen's involution `w ↦ w / (w - 1)` sends `Z` to `x` and `X / (YZ)` to
-`y`, and `-YZ = (1 - y) / (1 - x)`. -/
+/-- The Abel coordinates $`x = Z / (Z - 1)` and $`y = X / (1 - Z)` of a point of the surface
+$`(1 - Y) Z = 1 - X` with $`Z \ne 1` and $`y \ne 1`: the arguments of Abel's identity at $`(x, y)`
+are $`1 / Y`, {lean}`X` and $`X / Y`, Landen's involution $`w \mapsto w / (w - 1)` sends {lean}`Z`
+to {lean}`x` and $`X / (YZ)` to {lean}`y`, and $`-YZ = (1 - y) / (1 - x)`. -/
 private lemma kms_abel_coordinates {X Y Z x y : ℂ} (hrel : (1 - Y) * Z = 1 - X) (hZ1 : Z ≠ 1)
     (hx_def : Z / (Z - 1) = x) (hy_def : X / (1 - Z) = y) (hy0 : 1 - y ≠ 0) :
     1 - Z = (1 - x)⁻¹ ∧ 1 - X / (Y * Z) = (1 - y)⁻¹ ∧ -(Y * Z) = (1 - y) / (1 - x) ∧
@@ -96,10 +103,10 @@ private lemma kms_abel_coordinates {X Y Z x y : ℂ} (hrel : (1 - Y) * Z = 1 - X
       show X - Y * Z = 1 - Z by linear_combination hrel, hy_def]
   · rw [mul_comm (1 - x), ← div_mul_div_comm, ha, hb]; ring
 
-/-- **The dilogarithm identity of the Kashaev–Mangazeev–Stroganov hypersurface.** If
-`(1 - Y) Z = 1 - X` and the Abel coordinates `x = Z / (Z - 1)` and `y = X / (1 - Z)` satisfy
-`‖x‖ + ‖y‖ < 1`, then
-`-Li₂(X / (YZ)) + Li₂(YZ) + Li₂(1 / (YZ)) + Li₂(X / Y) + Li₂(1) - Li₂(X) - Li₂(1 / Y) - Li₂(Z)`
+/-- *The dilogarithm identity of the Kashaev–Mangazeev–Stroganov hypersurface.* If
+$`(1 - Y) Z = 1 - X` and the Abel coordinates $`x = Z / (Z - 1)` and $`y = X / (1 - Z)` satisfy
+$`\|x\| + \|y\| < 1`, then
+$`-\operatorname{Li}_2(X / (YZ)) + \operatorname{Li}_2(YZ) + \operatorname{Li}_2(1 / (YZ)) + \operatorname{Li}_2(X / Y) + \operatorname{Li}_2(1) - \operatorname{Li}_2(X) - \operatorname{Li}_2(1 / Y) - \operatorname{Li}_2(Z)`
 vanishes, with principal branches throughout. -/
 theorem polylog_two_kms {X Y Z : ℂ} (hrel : (1 - Y) * Z = 1 - X)
     (habel : ‖Z / (Z - 1)‖ + ‖X / (1 - Z)‖ < 1) :
@@ -143,8 +150,8 @@ theorem polylog_two_kms {X Y Z : ℂ} (hrel : (1 - Y) * Z = 1 - X)
   rw [hYZ, Complex.log_div_of_re_pos hy hx] at hinv
   linear_combination hinv + habel' - hlandenZ - hlandenw + polylog_two_one
 
-/-- At the point `(X, Y, Z) = (1/5, 2, -4/5)` of the surface `(1 - Y) Z = 1 - X`, the norms of
-the Abel coordinates `Z / (Z - 1) = 4/9` and `X / (1 - Z) = 1/9` sum to `5/9`. -/
+/-- At the point $`(X, Y, Z) = (1/5, 2, -4/5)` of the surface $`(1 - Y) Z = 1 - X`, the norms of
+the Abel coordinates $`Z / (Z - 1) = 4/9` and $`X / (1 - Z) = 1/9` sum to $`5/9`. -/
 private lemma norm_abel_center :
     ‖(-4 / 5 : ℂ) / (-4 / 5 - 1)‖ + ‖(1 / 5 : ℂ) / (1 - -4 / 5)‖ = 5 / 9 := by
   have h1 : (-4 / 5 : ℂ) / (-4 / 5 - 1) = ((4 / 9 : ℝ) : ℂ) := by push_cast; norm_num
@@ -153,9 +160,9 @@ private lemma norm_abel_center :
     Real.norm_of_nonneg (by norm_num)]
   norm_num
 
-/-- **The dilogarithm identity near the analytic center.** Every point `(X, Y, Z)` of the surface
-`(1 - Y) Z = 1 - X` close enough to `(1/5, 2, -4/5)` satisfies
-`-Li₂(X / (YZ)) + Li₂(YZ) + Li₂(1 / (YZ)) + Li₂(X / Y) + Li₂(1) - Li₂(X) - Li₂(1 / Y) - Li₂(Z) = 0`
+/-- *The dilogarithm identity near the analytic center.* Every point $`(X, Y, Z)` of the surface
+$`(1 - Y) Z = 1 - X` close enough to $`(1/5, 2, -4/5)` satisfies
+$`-\operatorname{Li}_2(X / (YZ)) + \operatorname{Li}_2(YZ) + \operatorname{Li}_2(1 / (YZ)) + \operatorname{Li}_2(X / Y) + \operatorname{Li}_2(1) - \operatorname{Li}_2(X) - \operatorname{Li}_2(1 / Y) - \operatorname{Li}_2(Z) = 0`
 with principal branches. -/
 theorem eventually_polylog_two_kms :
     ∀ᶠ p : ℂ × ℂ × ℂ in 𝓝 (1 / 5, 2, -4 / 5), (1 - p.2.1) * p.2.2 = 1 - p.1 →

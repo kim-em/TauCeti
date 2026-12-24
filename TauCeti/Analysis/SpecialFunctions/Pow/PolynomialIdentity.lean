@@ -9,14 +9,16 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.LinearAlgebra.Lagrange
 
+set_option doc.verso true
+
 /-!
 # Polynomial identities along real powers
 
-A finite sum `∑ i, (μ i ^ t) • c i` with real bases is determined by its values at
+A finite sum $`\sum_i \mu(i)^t \cdot c(i)` with real bases is determined by its values at
 natural exponents: if all these values vanish, it vanishes at every real exponent. Repeated
 bases are allowed, and the same holds for a sum taking a constant value at all natural exponents.
-The proof uses `Polynomial.exists_eval_eq_iff` to interpolate the function
-`x ↦ x ^ t` on the finitely many bases, so each real-exponent value is a linear combination of
+The proof uses {name}`Polynomial.exists_eval_eq_iff` to interpolate the function
+$`x \mapsto x^t` on the finitely many bases, so each real-exponent value is a linear combination of
 natural-exponent values.
 
 The same principle applies to polynomial equations in powers of nonnegative real bases and in finite
@@ -49,8 +51,8 @@ theorem sum_rpow_smul_eq_zero_of_forall_pow {ι E : Type*}
       exact Finset.sum_comm
     _ = 0 := by simp [h]
 
-/-- A finite sum of real powers with coefficients in a real module takes a value `d` at every
-real exponent if it takes the value `d` at all natural exponents. The bases need not be
+/-- A finite sum of real powers with coefficients in a real module takes a value {lean}`d` at every
+real exponent if it takes the value {lean}`d` at all natural exponents. The bases need not be
 distinct. -/
 theorem sum_rpow_smul_eq_of_forall_pow {ι E : Type*} [AddCommGroup E] [Module ℝ E]
     (s : Finset ι) (μ : ι → ℝ) (c : ι → E) (d : E) (h : ∀ n : ℕ, ∑ i ∈ s, μ i ^ n • c i = d)

@@ -10,47 +10,53 @@ import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivatives, ladder relations and recurrences of `𝔓^τ_{mn}(cosh t)`
+# Derivatives, ladder relations and recurrences of
+$`\mathfrak{P}^{\tau}_{mn}(\operatorname{cosh}(t))`
 
-For `τ ∈ ℂ`, real `n` and `m = n + k` with `k ∈ ℤ`, the matrix elements
-`𝔓^τ_{mn}(cosh t) = TauCeti.SU11.boostMatrixElement τ m n t` of the boosts of `SU(1,1)` satisfy
-the differential and difference relations of Vilenkin and Klimyk [VK, §6.7.2 (5), (8)–(13),
-pp. 335–336].
+For $`\tau \in \mathbb{C}`, real $`n` and $`m = n + k` with $`k \in \mathbb{Z}`, the matrix elements
+$`\mathfrak{P}^\tau_{mn}(\cosh t)`, given by {name}`TauCeti.SU11.boostMatrixElement` applied to
+$`\tau`, $`m`, $`n`, $`t`, of the boosts of $`\operatorname{SU}(1,1)` satisfy the differential and
+difference relations of Vilenkin and Klimyk \[VK, §6.7.2 (5), (8)–(13), pp. 335–336\].
 
 ## Main results
 
-* `TauCeti.SU11.hasDerivAt_boostMatrixElement_right`: the derivative in the rapidity,
-  `d/dt 𝔓^τ_{mn} = ½(τ + n) 𝔓^τ_{m,n-1} + ½(τ - n) 𝔓^τ_{m,n+1}`.
-* `TauCeti.SU11.hasDerivAt_boostMatrixElement_left`: the same derivative through the first index,
-  `d/dt 𝔓^τ_{mn} = ½(τ - m + 1) 𝔓^τ_{m-1,n} + ½(τ + m + 1) 𝔓^τ_{m+1,n}`.
-* `TauCeti.SU11.boostMatrixElement_recurrence_right`,
-  `TauCeti.SU11.boostMatrixElement_recurrence_left`: the three-term recurrences in the second and
-  in the first index, for `t ≠ 0`.
-* `TauCeti.SU11.boostMatrixElement_ladder_lower`, `TauCeti.SU11.boostMatrixElement_ladder_raise`:
-  the lowering and raising relations
-  `d/dt 𝔓^τ_{mn} ± (n cosh t - m)/sinh t · 𝔓^τ_{mn} = (τ ± n) 𝔓^τ_{m,n∓1}`, for `t ≠ 0`.
+* {forward}`TauCeti.SU11.hasDerivAt_boostMatrixElement_right`: the derivative in the rapidity,
+  $`\frac{d}{dt} \mathfrak{P}^\tau_{mn} = \tfrac12(\tau + n) \mathfrak{P}^\tau_{m,n-1} + \tfrac12(\tau - n) \mathfrak{P}^\tau_{m,n+1}`.
+* {forward}`TauCeti.SU11.hasDerivAt_boostMatrixElement_left`: the same derivative through the first
+  index,
+  $`\frac{d}{dt} \mathfrak{P}^\tau_{mn} = \tfrac12(\tau - m + 1) \mathfrak{P}^\tau_{m-1,n} + \tfrac12(\tau + m + 1) \mathfrak{P}^\tau_{m+1,n}`.
+* {forward}`TauCeti.SU11.boostMatrixElement_recurrence_right`,
+  {forward}`TauCeti.SU11.boostMatrixElement_recurrence_left`: the three-term recurrences in the
+  second and in the first index, for $`t \ne 0`.
+* {forward}`TauCeti.SU11.boostMatrixElement_ladder_lower`,
+  {forward}`TauCeti.SU11.boostMatrixElement_ladder_raise`: the lowering and raising relations
+  $`\frac{d}{dt} \mathfrak{P}^\tau_{mn} \pm \frac{n \cosh t - m}{\sinh t} \cdot \mathfrak{P}^\tau_{mn} = (\tau \pm n) \mathfrak{P}^\tau_{m,n\mp1}`,
+  for $`t \ne 0`.
 
 ## Implementation notes
 
 The relations are proved from the circle integral directly. Differentiating the integrand
-`A_t(θ)^{τ+n} A_t(-θ)^{τ-n} e^{ikθ}` in `t` multiplies it by `A_t(-θ) e^{iθ}/A_t(θ)` and by
-`A_t(θ) e^{-iθ}/A_t(-θ)`, which are the integrands with `n` lowered and raised by one; this gives
-the derivative through the second index, by differentiation under the integral sign. The
-derivative of the integrand in the angle `θ` integrates to zero over a period, and expresses
-the angular weight of the integrand through the integrands with `k` shifted by `±1`; combining
-the two gives the derivative through the first index and the two recurrences. The ladder
-relations are the derivative through the second index combined with the recurrence in the second
-index.
+$`A_t(\theta)^{\tau+n} A_t(-\theta)^{\tau-n} e^{ik\theta}` in $`t` multiplies it by
+$`A_t(-\theta) e^{i\theta}/A_t(\theta)` and by $`A_t(\theta) e^{-i\theta}/A_t(-\theta)`, which are
+the integrands with $`n` lowered and raised by one; this gives the derivative through the second
+index, by differentiation under the integral sign. The derivative of the integrand in the angle
+$`\theta` integrates to zero over a period, and expresses the angular weight of the integrand
+through the integrands with $`k` shifted by $`\pm1`; combining the two gives the derivative through
+the first index and the two recurrences. The ladder relations are the derivative through the second
+index combined with the recurrence in the second index.
 
-The proofs are adapted from lean-SFVK (<https://github.com/bjbraams/lean-SFVK>,
-`SFVK/SU11/MatrixElementRecurrences.lean`), rewritten against
-`TauCeti.SU11.boostMatrixElement`.
+The proofs are adapted from lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`,
+[SFVK/SU11/MatrixElementRecurrences.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/SU11/MatrixElementRecurrences.lean)), rewritten against
+{name}`TauCeti.SU11.boostMatrixElement`.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §6.7.2.
 -/
 
@@ -64,7 +70,7 @@ namespace TauCeti.SU11
 /-- The integer character evaluated on an angle in radians. -/
 private noncomputable def phase (k : ℤ) (θ : ℝ) : ℂ := exp ((k : ℂ) * (θ : ℂ) * I)
 
-/-- The logarithmic derivative of the two power factors divided by `I`. -/
+/-- The logarithmic derivative of the two power factors divided by {name}`I`. -/
 private noncomputable def angularWeight (τ : ℂ) (n t θ : ℝ) : ℂ :=
   (τ + n) * (Real.sinh (t / 2) : ℂ) * phase 1 θ / boostFactor t θ -
     (τ - n) * (Real.sinh (t / 2) : ℂ) * phase (-1) θ / boostFactor t (-θ)
@@ -330,8 +336,9 @@ private theorem sub_one_add_cast_add_one (n : ℝ) (k : ℤ) :
 private theorem add_one_add_cast_sub_one (n : ℝ) (k : ℤ) :
     n + 1 + ((k - 1 : ℤ) : ℝ) = n + k := by push_cast; ring
 
-/-- **Derivative through the second index** (Vilenkin–Klimyk, Vol. 1, §6.7.2 (8)–(13), p. 336).
-`d/dt 𝔓^τ_{mn} = ½(τ + n) 𝔓^τ_{m,n-1} + ½(τ - n) 𝔓^τ_{m,n+1}`. -/
+/-- *Derivative through the second index* (Vilenkin–Klimyk, Vol. 1, §6.7.2 (8)–(13), p. 336).
+$`\frac{d}{dt} \mathfrak{P}^\tau_{mn} = \tfrac12(\tau + n) \mathfrak{P}^\tau_{m,n-1} + \tfrac12(\tau - n) \mathfrak{P}^\tau_{m,n+1}`.
+-/
 theorem hasDerivAt_boostMatrixElement_right (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) :
     HasDerivAt (fun s => boostMatrixElement τ (n + k) n s)
       ((τ + n) / 2 * boostMatrixElement τ (n + k) (n - 1) t +
@@ -339,8 +346,9 @@ theorem hasDerivAt_boostMatrixElement_right (τ : ℂ) (n : ℝ) (k : ℤ) (t : 
   simpa only [sub_one_add_cast_add_one, add_one_add_cast_sub_one] using
     hasDerivAt_normalizedIntegral τ n k t
 
-/-- **Derivative through the first index** (Vilenkin–Klimyk, Vol. 1, §6.7.2 (8)–(13), p. 336).
-`d/dt 𝔓^τ_{mn} = ½(τ - m + 1) 𝔓^τ_{m-1,n} + ½(τ + m + 1) 𝔓^τ_{m+1,n}`. -/
+/-- *Derivative through the first index* (Vilenkin–Klimyk, Vol. 1, §6.7.2 (8)–(13), p. 336).
+$`\frac{d}{dt} \mathfrak{P}^\tau_{mn} = \tfrac12(\tau - m + 1) \mathfrak{P}^\tau_{m-1,n} + \tfrac12(\tau + m + 1) \mathfrak{P}^\tau_{m+1,n}`.
+-/
 theorem hasDerivAt_boostMatrixElement_left (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) :
     HasDerivAt (fun s => boostMatrixElement τ (n + k) n s)
       ((τ - (n + k : ℝ) + 1) / 2 * boostMatrixElement τ (n + k - 1) n t +
@@ -396,8 +404,9 @@ private theorem boostMatrixElement_recurrences (τ : ℂ) (n : ℝ) (k : ℤ) (t
     rw [hcosh, hsinh]
     linear_combination -2 * h + 2 * (n : ℂ) * boostMatrixElement τ (n + k) n t * hunit
 
-/-- **Three-term recurrence in the second index.** For `t ≠ 0`, `m = n + k`,
-`2(n cosh t - m)/sinh t · 𝔓^τ_{mn} = (τ + n) 𝔓^τ_{m,n-1} - (τ - n) 𝔓^τ_{m,n+1}`. -/
+/-- *Three-term recurrence in the second index.* For $`t \ne 0`, $`m = n + k`,
+$`\frac{2(n \cosh t - m)}{\sinh t} \cdot \mathfrak{P}^\tau_{mn} = (\tau + n) \mathfrak{P}^\tau_{m,n-1} - (\tau - n) \mathfrak{P}^\tau_{m,n+1}`.
+-/
 theorem boostMatrixElement_recurrence_right (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) (ht : t ≠ 0) :
     ((2 * (n * Real.cosh t - (n + k)) / Real.sinh t : ℝ) : ℂ) *
         boostMatrixElement τ (n + k) n t =
@@ -405,8 +414,9 @@ theorem boostMatrixElement_recurrence_right (τ : ℂ) (n : ℝ) (k : ℤ) (t : 
         (τ - n) * boostMatrixElement τ (n + k) (n + 1) t :=
   (boostMatrixElement_recurrences τ n k t ht).1
 
-/-- **Three-term recurrence in the first index.** For `t ≠ 0`, `m = n + k`,
-`2(m cosh t - n)/sinh t · 𝔓^τ_{mn} = (τ - m + 1) 𝔓^τ_{m-1,n} - (τ + m + 1) 𝔓^τ_{m+1,n}`. -/
+/-- *Three-term recurrence in the first index.* For $`t \ne 0`, $`m = n + k`,
+$`\frac{2(m \cosh t - n)}{\sinh t} \cdot \mathfrak{P}^\tau_{mn} = (\tau - m + 1) \mathfrak{P}^\tau_{m-1,n} - (\tau + m + 1) \mathfrak{P}^\tau_{m+1,n}`.
+-/
 theorem boostMatrixElement_recurrence_left (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) (ht : t ≠ 0) :
     ((2 * ((n + k) * Real.cosh t - n) / Real.sinh t : ℝ) : ℂ) *
         boostMatrixElement τ (n + k) n t =
@@ -414,8 +424,9 @@ theorem boostMatrixElement_recurrence_left (τ : ℂ) (n : ℝ) (k : ℤ) (t : �
         (τ + (n + k : ℝ) + 1) * boostMatrixElement τ (n + k + 1) n t :=
   (boostMatrixElement_recurrences τ n k t ht).2
 
-/-- **Lowering relation.** For `t ≠ 0`, `m = n + k`,
-`d/dt 𝔓 + (n cosh t - m)/sinh t · 𝔓 = (τ + n) 𝔓^τ_{m,n-1}`. -/
+/-- *Lowering relation.* For $`t \ne 0`, $`m = n + k`,
+$`\frac{d}{dt} \mathfrak{P} + \frac{n \cosh t - m}{\sinh t} \cdot \mathfrak{P} = (\tau + n) \mathfrak{P}^\tau_{m,n-1}`.
+-/
 theorem boostMatrixElement_ladder_lower (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) (ht : t ≠ 0) :
     deriv (fun s => boostMatrixElement τ (n + k) n s) t +
         (((n * Real.cosh t - (n + k)) / Real.sinh t : ℝ) : ℂ) * boostMatrixElement τ (n + k) n t =
@@ -425,8 +436,9 @@ theorem boostMatrixElement_ladder_lower (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ)
   push_cast at h ⊢
   linear_combination h / 2
 
-/-- **Raising relation.** For `t ≠ 0`, `m = n + k`,
-`d/dt 𝔓 - (n cosh t - m)/sinh t · 𝔓 = (τ - n) 𝔓^τ_{m,n+1}`. -/
+/-- *Raising relation.* For $`t \ne 0`, $`m = n + k`,
+$`\frac{d}{dt} \mathfrak{P} - \frac{n \cosh t - m}{\sinh t} \cdot \mathfrak{P} = (\tau - n) \mathfrak{P}^\tau_{m,n+1}`.
+-/
 theorem boostMatrixElement_ladder_raise (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) (ht : t ≠ 0) :
     deriv (fun s => boostMatrixElement τ (n + k) n s) t -
         (((n * Real.cosh t - (n + k)) / Real.sinh t : ℝ) : ℂ) * boostMatrixElement τ (n + k) n t =

@@ -11,18 +11,20 @@ import all TauCeti.Analysis.SpecialFunctions.Legendre.SecondKind.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 
+set_option doc.verso true
+
 /-!
 # Argument derivative and boundary flux of the Legendre function of the second kind
 
-For complex degree `ν` with `-1 < re ν`, Heine's integral defines `Q_ν(t)` on the real
-interval `1 < t`. Its argument derivative is expressed in terms of `Q_ν` and `Q_{ν+1}`.
-We use this formula to prove that `(1 - t²) Q_ν'(t) → 1` as `t → 1⁺`. For the radial Green
-function `g_s(r) = -2 Q_{s-1}(cosh r)`, this gives the limiting outward flux
-`2π sinh(r) g_s'(r) → 4π` around the pole.
+For complex degree $`\nu` with $`-1 < re \nu`, Heine's integral defines $`Q_{\nu}(t)` on the real
+interval $`1 < t`. Its argument derivative is expressed in terms of $`Q_{\nu}` and $`Q_{\nu+1}`. We
+use this formula to prove that $`(1 - t^2) Q_{\nu}'(t) \to 1` as $`t \to 1^+`. For the radial Green
+function $`g_s(r) = -2 Q_{s-1}(\operatorname{cosh}(r))`, this gives the limiting outward flux
+$`2\pi \operatorname{sinh}(r) g_s'(r) \to 4\pi` around the pole.
 
 ## References
 
-* B. Gross and D. Zagier, *Heegner points and derivatives of L-series*, Chapter II, §2.
+* B. Gross and D. Zagier, _Heegner points and derivatives of L-series_, Chapter II, §2.
 * NIST Digital Library of Mathematical Functions, §§14.2, 14.10.
 -/
 
@@ -79,8 +81,8 @@ private lemma hasDerivAt_heineKernel (ν : ℂ) {t : ℝ} (ht : 1 < t) (u : ℝ)
   field_simp
   linear_combination (ν + 1) * P * (t : ℂ) * cosh u * hr2
 
-/-- The argument derivative of Heine's `Q_ν` on `(1, ∞)` for `-1 < ν.re`.
-This is DLMF 14.10.4 with `μ = 0`. The paragraph after 14.10.7 extends the identity to
+/-- The argument derivative of Heine's $`Q_{\nu}` on $`(1, \infty)` for {lean}`-1 < ν.re`.
+This is DLMF 14.10.4 with $`\mu = 0`. The paragraph after 14.10.7 extends the identity to
 the associated Legendre function of the second kind. -/
 theorem hasDerivAt_legendreQ_right {ν : ℂ} (hν : -1 < ν.re) {t : ℝ} (ht : 1 < t) :
     HasDerivAt (legendreQ ν)
@@ -121,7 +123,7 @@ theorem hasDerivAt_legendreQ_right {ν : ℂ} (hν : -1 < ν.re) {t : ℝ} (ht :
   simpa only [hQ, D, integral_const_mul, integral_sub (hInt hν' ht) ((hInt hν ht).const_mul _)]
     using h.2
 
-/-- The weighted argument derivative of `Q_ν` tends to one at its logarithmic singularity. -/
+/-- The weighted argument derivative of $`Q_{\nu}` tends to one at its logarithmic singularity. -/
 theorem tendsto_one_sub_sq_mul_deriv_legendreQ_nhdsGT_one {ν : ℂ} (hν : -1 < ν.re) :
     Tendsto (fun t : ℝ ↦ (1 - (t : ℂ) ^ 2) * deriv (legendreQ ν) t) (𝓝[>] 1) (𝓝 1) := by
   have hs : 0 < (ν + 1).re := by rw [add_re, one_re]; linarith

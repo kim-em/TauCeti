@@ -19,10 +19,10 @@ set_option doc.verso true
 
 The Legendre polynomial $`P_n(x)` is Mathlib's shifted Legendre polynomial
 {forward_lean}`Polynomial.shiftedLegendre n` evaluated at $`(1 - x)/2`. The Legendre polynomials are
-orthogonal on $`[-1, 1]` with the norms `∫₋₁¹ Pₙ(x)² dx = 2/(2n + 1)` (DLMF 14.17.6 at $`m = 0`,
-DLMF Table 18.3.1):
+orthogonal on $`[-1, 1]` with the norms $`\int_{-1}^{1} P_n(x)^2 \, dx = 2/(2n + 1)` (DLMF 14.17.6
+at $`m = 0`, DLMF Table 18.3.1):
 
-  `∫₋₁¹ Pₗ(x) Pₙ(x) dx = δₗₙ · 2/(2n + 1)`.
+  $`\int_{-1}^{1} P_l(x) P_n(x) \, dx = \delta_{ln} \cdot 2/(2n + 1)`.
 
 These results specialize Jacobi orthogonality at $`\alpha = \beta = 0`, using
 {name}`Polynomial.jacobi_zero_zero_eq_shiftedLegendre_comp`. At these parameters the Jacobi measure
@@ -30,19 +30,20 @@ is Lebesgue measure on $`(-1, 1)` and its squared norm is $`2/(2n + 1)`.
 
 ## Main results
 
-* {forward}`Polynomial.integral_eval_mul_legP_eq_zero`: `∫₋₁¹ q(x) Pₙ(x) dx = 0` for every real
-  polynomial $`q` of degree $`< n`.
+* {forward}`Polynomial.integral_eval_mul_legP_eq_zero`: $`\int_{-1}^{1} q(x) P_n(x) \, dx = 0` for
+  every real polynomial $`q` of degree $`< n`.
 * {forward}`TauCeti.Real.integral_legP_mul_legP_of_ne`,
   {forward}`TauCeti.Real.integral_legP_mul_self`: orthogonality and the norms
-  `∫₋₁¹ Pₙ(x)² dx = 2/(2n + 1)`, for real values.
+  $`\int_{-1}^{1} P_n(x)^2 \, dx = 2/(2n + 1)`, for real values.
 * {forward}`TauCeti.Real.integral_legP_mul_legP`: the orthogonality relation with the norms, for
   real values.
 * {forward}`TauCeti.Complex.integral_legP_mul_legP`: the orthogonality relation for complex values,
   used in the rest of the Legendre theory.
 
-In the theorem names, `legP` stands for $`P_n(x)`, that is, for the evaluation
-`((shiftedLegendre n).map (Int.castRingHom 𝕜)).eval ((1 - x) / 2)` with $`\mathbb{k} = \mathbb{R}`
-or $`\mathbb{C}` displayed in the statements; it is not a separate definition.
+In the theorem names, {lit}`legP` stands for $`P_n(x)`, that is, for the evaluation
+{forward_lean (ns := Polynomial)}`((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2)`
+displayed in the statements, with $`\mathbb{C}` in place of $`\mathbb{R}` for complex values; it is
+not a separate definition.
 
 ## References
 
@@ -72,7 +73,7 @@ end Polynomial
 namespace TauCeti.Real
 
 /-- *Orthogonality of the Legendre polynomials* (DLMF 14.17.6 at $`m = 0`, DLMF Table 18.3.1):
-`∫₋₁¹ Pₗ(x) Pₙ(x) dx` is $`2/(2n + 1)` for $`l = n` and $`0` otherwise. -/
+$`\int_{-1}^{1} P_l(x) P_n(x) \, dx` is $`2/(2n + 1)` for $`l = n` and $`0` otherwise. -/
 theorem integral_legP_mul_legP (l n : ℕ) :
     ∫ x in (-1 : ℝ)..1, ((shiftedLegendre l).map (Int.castRingHom ℝ)).eval ((1 - x) / 2) *
       ((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2) =
@@ -85,13 +86,14 @@ theorem integral_legP_mul_legP (l n : ℕ) :
     hnorm] using
     integral_jacobi_mul_jacobi_jacobiMeasure (α := 0) (β := 0) (by norm_num) (by norm_num) l n
 
-/-- *Orthogonality of the Legendre polynomials*: `∫₋₁¹ Pₗ(x) Pₙ(x) dx = 0` for $`l \ne n`. -/
+/-- *Orthogonality of the Legendre polynomials*: $`\int_{-1}^{1} P_l(x) P_n(x) \, dx = 0` for
+$`l \ne n`. -/
 theorem integral_legP_mul_legP_of_ne {l n : ℕ} (hln : l ≠ n) :
     ∫ x in (-1 : ℝ)..1, ((shiftedLegendre l).map (Int.castRingHom ℝ)).eval ((1 - x) / 2) *
       ((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2) = 0 := by
   simp [integral_legP_mul_legP, hln]
 
-/-- *The norms of the Legendre polynomials*: `∫₋₁¹ Pₙ(x)² dx = 2/(2n + 1)`. -/
+/-- *The norms of the Legendre polynomials*: $`\int_{-1}^{1} P_n(x)^2 \, dx = 2/(2n + 1)`. -/
 theorem integral_legP_mul_self (n : ℕ) :
     ∫ x in (-1 : ℝ)..1, ((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2) *
       ((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2) = 2 / (2 * (n : ℝ) + 1) := by
@@ -102,8 +104,8 @@ end TauCeti.Real
 namespace TauCeti.Complex
 
 /-- *Orthogonality of the Legendre polynomials* (DLMF 14.17.6 at $`m = 0`, DLMF Table 18.3.1):
-`∫₋₁¹ Pₗ(x) Pₙ(x) dx` is $`2/(2n + 1)` for $`l = n` and $`0` otherwise, for the complex values
-$`P_n(x)`. -/
+$`\int_{-1}^{1} P_l(x) P_n(x) \, dx` is $`2/(2n + 1)` for $`l = n` and $`0` otherwise, for the
+complex values $`P_n(x)`. -/
 theorem integral_legP_mul_legP (l n : ℕ) :
     ∫ x in (-1 : ℝ)..1, ((shiftedLegendre l).map (Int.castRingHom ℂ)).eval ((1 - (x : ℂ)) / 2) *
       ((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - (x : ℂ)) / 2) =

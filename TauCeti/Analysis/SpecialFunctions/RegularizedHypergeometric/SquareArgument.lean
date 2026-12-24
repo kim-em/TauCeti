@@ -7,19 +7,24 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `₀F₁` at the half-integer parameter `1/2` with argument `w²/4`
+# $`{}_0F_1` at the half-integer parameter $`1/2` with argument $`w^2/4`
 
-The regularized function `₀F₁(; 1/2; w²/4) = ∑ₖ (w²/4)ᵏ / (k! Γ(k + 1/2))` is the hyperbolic
-cosine up to the factor `Γ(1/2) = √π`: by `Γ(k + 1/2) = (2k)! √π / (4ᵏ k!)`, its `k`-th term is
-`w^{2k} / ((2k)! √π)`.
+The regularized function $`{}_0F_1(; 1/2; w^2/4) = \sum_k (w^2/4)^k / (k! \, \Gamma(k + 1/2))` is
+the hyperbolic cosine up to the factor $`\Gamma(1/2) = \sqrt{\pi}`: by
+$`\Gamma(k + 1/2) = (2k)! \sqrt{\pi} / (4^k k!)`, its $`k`-th term is
+$`w^{2k} / ((2k)! \sqrt{\pi})`.
 
 ## Main results
 
-* `Complex.Gamma_one_half_mul_regularizedHGFun_sq_div_four`: `Γ(1/2) ₀F₁(; 1/2; w²/4) = cosh w`.
-* `Complex.Gamma_one_half_mul_mul_regularizedHGFun_three_halves_sq_div_four`:
-  `Γ(1/2) (w/2) ₀F₁(; 3/2; w²/4) = sinh w`.
+* {forward}`Complex.Gamma_one_half_mul_regularizedHGFun_sq_div_four`:
+  $`\Gamma(1/2) \, {}_0F_1(; 1/2; w^2/4) = \cosh(w)`.
+* {forward}`Complex.Gamma_one_half_mul_mul_regularizedHGFun_three_halves_sq_div_four`:
+  $`\Gamma(1/2) \, (w/2) \, {}_0F_1(; 3/2; w^2/4) = \sinh(w)`.
 -/
 
 public section
@@ -28,8 +33,8 @@ open scoped Nat
 
 namespace Complex
 
-/-- `Γ(1/2) ₀F₁(; 1/2; w²/4) = cosh w`, for the regularized function `₀F₁(; b; z)` of
-`Complex.regularizedHGFun 0 {b}`. -/
+/-- $`\Gamma(1/2) \, {}_0F_1(; 1/2; w^2/4) = \cosh(w)`, for the regularized function
+$`{}_0F_1(; b; z)` of {forward_lean}`Complex.regularizedHGFun 0 {b}`. -/
 theorem Gamma_one_half_mul_regularizedHGFun_sq_div_four (w : ℂ) :
     Gamma (1 / 2) * regularizedHGFun 0 {1 / 2} (w ^ 2 / 4) = cosh w := by
   have hs := (hasSum_regularizedHGFun (a := 0) (b := {1 / 2}) (by simp) (w ^ 2 / 4)).mul_left
@@ -47,8 +52,8 @@ theorem Gamma_one_half_mul_regularizedHGFun_sq_div_four (w : ℂ) :
   rw [regularizedHGFunCoeff_zero_singleton, add_comm (1 / 2 : ℂ), hk, h0, div_pow, pow_mul]
   field_simp
 
-/-- `Γ(1/2) (w/2) ₀F₁(; 3/2; w²/4) = sinh w`, for the regularized function `₀F₁(; b; z)` of
-`Complex.regularizedHGFun 0 {b}`. -/
+/-- $`\Gamma(1/2) \, (w/2) \, {}_0F_1(; 3/2; w^2/4) = \sinh(w)`, for the regularized function
+$`{}_0F_1(; b; z)` of {forward_lean}`Complex.regularizedHGFun 0 {b}`. -/
 theorem Gamma_one_half_mul_mul_regularizedHGFun_three_halves_sq_div_four (w : ℂ) :
     Gamma (1 / 2) * (w / 2) * regularizedHGFun 0 {3 / 2} (w ^ 2 / 4) = sinh w := by
   have hs := (hasSum_regularizedHGFun (a := 0) (b := {3 / 2}) (by simp) (w ^ 2 / 4)).mul_left

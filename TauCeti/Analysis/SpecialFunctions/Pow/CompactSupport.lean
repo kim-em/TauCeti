@@ -8,11 +8,13 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Analysis.Normed.Group.Bounded
 
+set_option doc.verso true
+
 /-!
 # Polynomial decay of compactly supported functions
 
 Every positive power of the norm of a continuous compactly supported function is bounded
-by a constant times any real power of `1 + ‖x‖`. This supplies polynomial decay hypotheses
+by a constant times any real power of $`1 + \|x\|`. This supplies polynomial decay hypotheses
 for integral estimates and periodic averaging with compactly supported windows.
 -/
 
@@ -20,9 +22,9 @@ public section
 
 open scoped NNReal
 
-/-- Every positive norm power of a continuous compactly supported function satisfies a
-polynomial decay bound of arbitrary order. In particular, with `q = p.toReal` this supplies
-the window hypothesis for periodic `Lᵖ` averaging whenever `0 < p < ∞`. -/
+/-- Every positive norm power of a continuous compactly supported function satisfies a polynomial
+decay bound of arbitrary order. In particular, with $`q` equal to {name}`ENNReal.toReal` of $`p`
+this supplies the window hypothesis for periodic $`L^p` averaging whenever $`0 < p < \infty`. -/
 theorem HasCompactSupport.exists_norm_rpow_le_mul_one_add_norm_rpow
     {E F : Type*} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] {f : E → F}
     (hf : HasCompactSupport f) (hcont : Continuous f) {q : ℝ} (hq : 0 < q) (s : ℝ) :

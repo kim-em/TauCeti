@@ -11,37 +11,45 @@ import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse logarithm and the iterated logarithm near the origin
 
-This file complements Mathlib's `Mathlib.Analysis.SpecialFunctions.Log.InvLog`, which records the
-discontinuities of `x ↦ (log x)⁻¹` at `±1`, with its behaviour at the origin, the continuous
-extension of `(log t)⁻¹ - (t - 1)⁻¹` across `t = 1`, the symmetric folded profile
-`(log (1 + u))⁻¹ + (log (1 - u))⁻¹`, and bounds on the iterated logarithm `log log (1 / x)` near
-the origin:
+This file complements Mathlib's {module -checked}`Mathlib.Analysis.SpecialFunctions.Log.InvLog`,
+which records the discontinuities of $`x \mapsto (\log x)^{-1}` at $`\pm1`, with its behaviour at
+the origin, the continuous extension of $`(\log t)^{-1} - (t - 1)^{-1}` across $`t = 1`, the
+symmetric folded profile $`(\log (1 + u))^{-1} + (\log (1 - u))^{-1}`, and bounds on the iterated
+logarithm $`\log \log (1 / x)` near the origin:
 
-* `Real.continuousAt_inv_log_zero`: `(log x)⁻¹ → 0` as `x → 0`, so with Mathlib's conventions
-  `log 0 = 0` and `0⁻¹ = 0` the function `x ↦ (log x)⁻¹` is continuous at the origin;
-* `TauCeti.continuousAt_inv_log_sub_inv_sub_one_zero`,
-  `TauCeti.tendsto_inv_log_sub_inv_sub_one_nhdsNE_one`,
-  `TauCeti.continuousOn_update_inv_log_sub_inv_sub_one`,
-  `TauCeti.exists_abs_inv_log_sub_inv_sub_one_le`: `(log t)⁻¹ - (t - 1)⁻¹` is continuous at
-  `0` (with value `1`), tends to `1 / 2` as `t → 1`, `t ≠ 1`, extends continuously across
-  `t = 1` on `[0, ∞)`, and is bounded in absolute value on `[a, b]` for `a ≥ 0`;
-* `TauCeti.tendsto_inv_log_one_add_add_inv_log_one_sub_nhdsNE_zero`,
-  `TauCeti.continuousAt_inv_log_one_add_add_inv_log_one_sub_one`,
-  `TauCeti.abs_inv_log_one_add_add_inv_log_one_sub_le`: the symmetric profile
-  `(log (1 + u))⁻¹ + (log (1 - u))⁻¹` tends to `1` as `u → 0`, `u ≠ 0`, is continuous at `1`, and
-  satisfies `|(log (1 + u))⁻¹ + (log (1 - u))⁻¹| ≤ 16 * log (4 / 3) / 3` on `(0, 1 / 2]`;
-* `Real.abs_log_log_inv_le`: for `0 ≤ x < e⁻¹`, `|log log (1 / x)| ≤ log (1 / x)`.
+* {forward}`Real.continuousAt_inv_log_zero`: $`(\log x)^{-1} \to 0` as $`x \to 0`, so with Mathlib's
+  conventions $`\log 0 = 0` and $`0^{-1} = 0` the function $`x \mapsto (\log x)^{-1}` is continuous
+  at the origin;
+* {forward}`TauCeti.continuousAt_inv_log_sub_inv_sub_one_zero`,
+  {forward}`TauCeti.tendsto_inv_log_sub_inv_sub_one_nhdsNE_one`,
+  {forward}`TauCeti.continuousOn_update_inv_log_sub_inv_sub_one`,
+  {forward}`TauCeti.exists_abs_inv_log_sub_inv_sub_one_le`: $`(\log t)^{-1} - (t - 1)^{-1}` is
+  continuous at $`0` (with value $`1`), tends to $`1 / 2` as $`t \to 1`, $`t \ne 1`, extends
+  continuously across $`t = 1` on $`[0, \infty)`, and is bounded in absolute value on $`[a, b]` for
+  $`a \ge 0`;
+* {forward}`TauCeti.tendsto_inv_log_one_add_add_inv_log_one_sub_nhdsNE_zero`,
+  {forward}`TauCeti.continuousAt_inv_log_one_add_add_inv_log_one_sub_one`,
+  {forward}`TauCeti.abs_inv_log_one_add_add_inv_log_one_sub_le`: the symmetric profile
+  $`(\log (1 + u))^{-1} + (\log (1 - u))^{-1}` tends to $`1` as $`u \to 0`, $`u \ne 0`, is
+  continuous at $`1`, and satisfies
+  $`|(\log (1 + u))^{-1} + (\log (1 - u))^{-1}| \le 16 \cdot \log (4 / 3) / 3` on $`(0, 1 / 2]`;
+* {forward}`Real.abs_log_log_inv_le`: for $`0 \le x < e^{-1}`,
+  $`|\log \log (1 / x)| \le \log (1 / x)`.
 
-It also records the calculus of the radial profile `r ↦ log log (c / r)`, which for `c ≠ 0` has
-an iterated-logarithmic singularity at the origin:
+It also records the calculus of the radial profile $`r \mapsto \log \log (c / r)`, which for
+$`c \ne 0` has an iterated-logarithmic singularity at the origin:
 
-* `Real.hasDerivAt_log_log_const_div`: the derivative of `log log (c / r)` is `-(r log (c / r))⁻¹`
-  wherever `r ∉ {0, c, -c}`;
-* `Real.tendsto_log_log_const_div_nhdsNE_zero`: `log log (c / r) → ∞` as `r → 0`, for `c ≠ 0`.
+* {forward}`Real.hasDerivAt_log_log_const_div`: the derivative of $`\log \log (c / r)` is
+  $`-(r \log (c / r))^{-1}` wherever $`r \notin \{0, c, -c\}`;
+* {forward}`Real.tendsto_log_log_const_div_nhdsNE_zero`: $`\log \log (c / r) \to \infty` as
+  $`r \to 0`, for $`c \ne 0`.
 -/
 
 public section
@@ -50,12 +58,13 @@ open Filter Set Topology
 
 namespace Real
 
-/-- The function `x ↦ (log x)⁻¹` is continuous at the origin, where it takes the value `0`. -/
+/-- The function $`x \mapsto (\log x)^{-1}` is continuous at the origin, where it takes the value
+$`0`. -/
 theorem continuousAt_inv_log_zero : ContinuousAt (fun x ↦ (log x)⁻¹) 0 := by
   rw [← continuousWithinAt_compl_self, ContinuousWithinAt]
   simpa [Function.comp_def] using tendsto_inv_atBot_zero.comp tendsto_log_nhdsNE_zero
 
-/-- For `0 ≤ x < e⁻¹`, `|log log (1 / x)| ≤ log (1 / x)`. -/
+/-- For $`0 \le x < e^{-1}`, $`|\log \log (1 / x)| \le \log (1 / x)`. -/
 theorem abs_log_log_inv_le {x : ℝ} (hx : 0 ≤ x) (hx1 : x < exp (-1)) :
     |log (log x⁻¹)| ≤ -log x := by
   rcases hx.eq_or_lt with rfl | hx
@@ -67,8 +76,8 @@ theorem abs_log_log_inv_le {x : ℝ} (hx : 0 ≤ x) (hx1 : x < exp (-1)) :
   rw [log_inv] at this ⊢
   linarith
 
-/-- The derivative of the radial profile: `d/dr log log (c / r) = -(r log (c / r))⁻¹` wherever
-`r ∉ {0, c, -c}`. For `c = 0` both sides vanish. -/
+/-- The derivative of the radial profile: $`d/dr \log \log (c / r) = -(r \log (c / r))^{-1}`
+wherever $`r \notin \{0, c, -c\}`. For $`c = 0` both sides vanish. -/
 theorem hasDerivAt_log_log_const_div {c r : ℝ} (hr : r ≠ 0) (hrc : r ≠ c) (hrc' : r ≠ -c) :
     HasDerivAt (fun s : ℝ => log (log (c / s))) (-(r * log (c / r))⁻¹) r := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -79,7 +88,7 @@ theorem hasDerivAt_log_log_const_div {c r : ℝ} (hr : r ≠ 0) (hrc : r ≠ c) 
   refine ((hasDerivAt_log_const_div hc hr).log hL).congr_deriv ?_
   field_simp
 
-/-- The radial profile `log log (c / r)` tends to `∞` as `r → 0`, for `c ≠ 0`. -/
+/-- The radial profile $`\log \log (c / r)` tends to $`\infty` as $`r \to 0`, for $`c \ne 0`. -/
 theorem tendsto_log_log_const_div_nhdsNE_zero {c : ℝ} (hc : c ≠ 0) :
     Tendsto (fun r : ℝ => log (log (c / r))) (𝓝[≠] 0) atTop := by
   have h : Tendsto (fun r : ℝ => log c + -log r) (𝓝[≠] 0) atTop :=
@@ -94,12 +103,13 @@ namespace TauCeti
 
 open _root_.Real
 
-/-- `t ↦ (log t)⁻¹ - (t - 1)⁻¹` is continuous at `0`, where it takes the value `1`. -/
+/-- $`t \mapsto (\log t)^{-1} - (t - 1)^{-1}` is continuous at $`0`, where it takes the value $`1`.
+-/
 theorem continuousAt_inv_log_sub_inv_sub_one_zero :
     ContinuousAt (fun t : ℝ ↦ (log t)⁻¹ - (t - 1)⁻¹) 0 :=
   continuousAt_inv_log_zero.sub (by fun_prop (disch := norm_num))
 
-/-- `(log t)⁻¹ - (t - 1)⁻¹ → 1 / 2` as `t → 1`, `t ≠ 1`. -/
+/-- $`(\log t)^{-1} - (t - 1)^{-1} \to 1 / 2` as $`t \to 1`, $`t \ne 1`. -/
 theorem tendsto_inv_log_sub_inv_sub_one_nhdsNE_one :
     Tendsto (fun t : ℝ ↦ (log t)⁻¹ - (t - 1)⁻¹) (𝓝[≠] 1) (𝓝 (1 / 2)) := by
   have hnum : Tendsto (fun t : ℝ ↦ (t - 1 - log t) / (t - 1) ^ 2) (𝓝[≠] 1) (𝓝 (1 / 2)) := by
@@ -137,8 +147,8 @@ theorem tendsto_inv_log_sub_inv_sub_one_nhdsNE_one :
   have hsub : t - 1 ≠ 0 := sub_ne_zero.mpr ht1
   field_simp [hlt, hsub]
 
-/-- Updating `t ↦ (log t)⁻¹ - (t - 1)⁻¹` by `1 / 2` at `t = 1` gives a continuous function on
-`[0, ∞)`. -/
+/-- Updating $`t \mapsto (\log t)^{-1} - (t - 1)^{-1}` by $`1 / 2` at $`t = 1` gives a continuous
+function on $`[0, \infty)`. -/
 theorem continuousOn_update_inv_log_sub_inv_sub_one :
     ContinuousOn (Function.update (fun t : ℝ ↦ (log t)⁻¹ - (t - 1)⁻¹) 1 (1 / 2)) (Ici 0) := by
   rw [continuousOn_update_iff]
@@ -153,8 +163,8 @@ theorem continuousOn_update_inv_log_sub_inv_sub_one :
     exact (by fun_prop (disch := assumption) :
       ContinuousAt (fun u : ℝ ↦ (log u)⁻¹ - (u - 1)⁻¹) t).continuousWithinAt
 
-/-- The regularized integrand `(log t)⁻¹ - (t - 1)⁻¹` is bounded in absolute value on every
-compact interval `[a, b]` with `0 ≤ a`. -/
+/-- The regularized integrand $`(\log t)^{-1} - (t - 1)^{-1}` is bounded in absolute value on every
+compact interval $`[a, b]` with $`0 \le a`. -/
 theorem exists_abs_inv_log_sub_inv_sub_one_le {a b : ℝ} (ha : 0 ≤ a) :
     ∃ C : ℝ, ∀ t ∈ Icc a b, |(log t)⁻¹ - (t - 1)⁻¹| ≤ C := by
   obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn
@@ -168,8 +178,8 @@ theorem exists_abs_inv_log_sub_inv_sub_one_le {a b : ℝ} (ha : 0 ≤ a) :
       _ ≤ C := hC t ht
       _ ≤ max C 0 := le_max_left _ _
 
-/-- The symmetric integrand `(log (1 + u))⁻¹ + (log (1 - u))⁻¹` tends to `1` as `u → 0`,
-`u ≠ 0`. -/
+/-- The symmetric integrand $`(\log (1 + u))^{-1} + (\log (1 - u))^{-1}` tends to $`1` as
+$`u \to 0`, $`u \ne 0`. -/
 theorem tendsto_inv_log_one_add_add_inv_log_one_sub_nhdsNE_zero :
     Tendsto (fun u : ℝ ↦ (log (1 + u))⁻¹ + (log (1 - u))⁻¹) (𝓝[≠] 0) (𝓝 1) := by
   have hp : Tendsto (fun u : ℝ ↦ (log (1 + u))⁻¹ - u⁻¹) (𝓝[≠] 0) (𝓝 (1 / 2)) := by
@@ -196,8 +206,8 @@ theorem tendsto_inv_log_one_add_add_inv_log_one_sub_nhdsNE_zero :
     simpa only [add_halves] using hp.add hm
   exact hsum.congr fun u ↦ by ring
 
-/-- The symmetric integrand `u ↦ (log (1 + u))⁻¹ + (log (1 - u))⁻¹` is continuous at `1`, where it
-takes the value `(log 2)⁻¹`. -/
+/-- The symmetric integrand $`u \mapsto (\log (1 + u))^{-1} + (\log (1 - u))^{-1}` is continuous at
+$`1`, where it takes the value {lean}`(log 2)⁻¹`. -/
 theorem continuousAt_inv_log_one_add_add_inv_log_one_sub_one :
     ContinuousAt (fun u : ℝ ↦ (log (1 + u))⁻¹ + (log (1 - u))⁻¹) 1 := by
   have h1 : ContinuousAt (fun u : ℝ ↦ (log (1 + u))⁻¹) 1 :=
@@ -218,8 +228,9 @@ private theorem mul_log_le_log_one_sub_add_mul {s a : ℝ} (hs0 : 0 ≤ s) (hs1 
     (sub_nonneg.mpr hs1) hs0 (by ring)
   simpa [smul_eq_mul, log_one] using hconc
 
-/-- Explicit bound on `(0, 1 / 2]` for the symmetric integrand `(log (1 + u))⁻¹ + (log (1 - u))⁻¹`:
-`|(log (1 + u))⁻¹ + (log (1 - u))⁻¹| ≤ 16 * log (4 / 3) / 3`. -/
+/-- Explicit bound on $`(0, 1 / 2]` for the symmetric integrand
+{lean}`(log (1 + u))⁻¹ + (log (1 - u))⁻¹`:
+{lean}`|(log (1 + u))⁻¹ + (log (1 - u))⁻¹| ≤ 16 * log (4 / 3) / 3`. -/
 theorem abs_inv_log_one_add_add_inv_log_one_sub_le {u : ℝ} (hu0 : 0 < u) (hu : u ≤ 1 / 2) :
     |(log (1 + u))⁻¹ + (log (1 - u))⁻¹| ≤ 16 * log (4 / 3) / 3 := by
   have h1u : 0 < 1 + u := by linarith

@@ -8,42 +8,52 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth approximations of the indicator of `(-∞, 1)`
+# Smooth approximations of the indicator of $`(-\infty, 1)`
 
-For the smooth transition function `s = Real.smoothTransition`, the function
-`radialCutoffDeriv k t = s((k + 1)(1 - t))` is smooth, nonincreasing, with values in `[0, 1]`,
-vanishes on `[1, ∞)` and is nondecreasing in `k`, tending to the indicator of `(-∞, 1)`.
-Its primitive `radialCutoff k`, normalized to vanish on `[1, ∞)`, is smooth, nonpositive, and on
-`[0, ∞)` bounded below by `-radialCutoffDeriv k`.
+For the smooth transition function {forward_lean}`s = Real.smoothTransition`, the function
+$`\operatorname{radialCutoffDeriv}(k, t) = s((k + 1)(1 - t))` is smooth, nonincreasing, with values
+in $`[0, 1]`, vanishes on $`[1, \infty)` and is nondecreasing in $`k`, tending to the indicator of
+$`(-\infty, 1)`. Its primitive {forward_lean (ns := TauCeti)}`radialCutoff k`, normalized to vanish
+on $`[1, \infty)`, is smooth, nonpositive, and on $`[0, \infty)` bounded below by
+{forward_lean (ns := TauCeti)}`-radialCutoffDeriv k`.
 
-These are the radial cutoffs of the monotonicity formula for minimal submanifolds: testing the
-first variation of area with the vector field `φ(|x - p|² / r²) (x - p)`, where
-`φ = radialCutoff k` and `φ' = radialCutoffDeriv k`, yields identities involving the cutoff
-and its derivative. In the limit, integrals of `φ'(|x - p|² / r²)` recover the area of the
-submanifold inside the ball of radius `r` about `p`.
+These are the radial cutoffs of the monotonicity formula for minimal submanifolds: testing the first
+variation of area with the vector field $`\varphi(|x - p|^2 / r^2) (x - p)`, where
+{forward_lean (ns := TauCeti)}`φ = radialCutoff k` and
+{forward_lean (ns := TauCeti)}`φ' = radialCutoffDeriv k`, yields identities involving the cutoff and
+its derivative. In the limit, integrals of $`\varphi'(|x - p|^2 / r^2)` recover the area of the
+submanifold inside the ball of radius $`r` about $`p`.
 
 ## Main definitions
 
-* `TauCeti.radialCutoffDeriv`: the function `t ↦ s((k + 1)(1 - t))`.
-* `TauCeti.radialCutoff`: its primitive vanishing on `[1, ∞)`.
+* {forward}`TauCeti.radialCutoffDeriv`: the function $`t \mapsto s((k + 1)(1 - t))`.
+* {forward}`TauCeti.radialCutoff`: its primitive vanishing on $`[1, \infty)`.
 
 ## Main results
 
-* `TauCeti.tendsto_radialCutoffDeriv`: `radialCutoffDeriv k t` tends to the indicator of
-  `(-∞, 1)` at `t`.
-* `TauCeti.antitone_radialCutoffDeriv`: each `radialCutoffDeriv k` is nonincreasing.
-* `TauCeti.monotone_radialCutoffDeriv_apply`: `radialCutoffDeriv k t` is nondecreasing in `k`.
-* `TauCeti.contDiff_radialCutoffDeriv`: each `radialCutoffDeriv k` is smooth.
-* `TauCeti.hasDerivAt_radialCutoff` and `TauCeti.contDiff_radialCutoff`: `radialCutoff k` is a
-  smooth primitive of `radialCutoffDeriv k`.
-* `TauCeti.neg_radialCutoffDeriv_le_radialCutoff`: `-radialCutoffDeriv k τ ≤ radialCutoff k τ`
-  for `τ ≥ 0`.
+* {forward}`TauCeti.tendsto_radialCutoffDeriv`:
+  {forward_lean (ns := TauCeti)}`radialCutoffDeriv k t` tends to the indicator of $`(-\infty, 1)` at
+  $`t`.
+* {forward}`TauCeti.antitone_radialCutoffDeriv`: each
+  {forward_lean (ns := TauCeti)}`radialCutoffDeriv k` is nonincreasing.
+* {forward}`TauCeti.monotone_radialCutoffDeriv_apply`:
+  {forward_lean (ns := TauCeti)}`radialCutoffDeriv k t` is nondecreasing in $`k`.
+* {forward}`TauCeti.contDiff_radialCutoffDeriv`: each
+  {forward_lean (ns := TauCeti)}`radialCutoffDeriv k` is smooth.
+* {forward}`TauCeti.hasDerivAt_radialCutoff` and {forward}`TauCeti.contDiff_radialCutoff`:
+  {forward_lean (ns := TauCeti)}`radialCutoff k` is a smooth primitive of
+  {forward_lean (ns := TauCeti)}`radialCutoffDeriv k`.
+* {forward}`TauCeti.neg_radialCutoffDeriv_le_radialCutoff`:
+  {forward_lean (ns := TauCeti)}`-radialCutoffDeriv k τ ≤ radialCutoff k τ` for $`\tau \ge 0`.
 
 ## References
 
-* T. H. Colding and W. P. Minicozzi II, *A Course in Minimal Surfaces*, Graduate Studies in
+* T. H. Colding and W. P. Minicozzi II, _A Course in Minimal Surfaces_, Graduate Studies in
   Mathematics 121, American Mathematical Society (2011), Chapter 1, §3.
 -/
 
@@ -54,18 +64,19 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The derivative of the `k`-th radial cutoff: `t ↦ s((k + 1)(1 - t))` for the smooth
-transition function `s`. -/
+/-- The derivative of the {lean}`k`-th radial cutoff: $`t \mapsto s((k + 1)(1 - t))` for the smooth
+transition function $`s`. -/
 def radialCutoffDeriv (k : ℕ) (t : ℝ) : ℝ := Real.smoothTransition ((k + 1) * (1 - t))
 
-/-- The `k`-th radial cutoff, the primitive of `radialCutoffDeriv k` vanishing at `1`. -/
+/-- The {lean}`k`-th radial cutoff, the primitive of {lean}`radialCutoffDeriv k` vanishing at $`1`.
+-/
 def radialCutoff (k : ℕ) (τ : ℝ) : ℝ := ∫ t in (1 : ℝ)..τ, radialCutoffDeriv k t
 
 /-- The explicit smooth transition defining the cutoff derivative. -/
 theorem radialCutoffDeriv_def (k : ℕ) (t : ℝ) :
     radialCutoffDeriv k t = Real.smoothTransition ((k + 1) * (1 - t)) := (rfl)
 
-/-- The interval-integral formula for the cutoff normalized at `1`. -/
+/-- The interval-integral formula for the cutoff normalized at $`1`. -/
 theorem radialCutoff_def (k : ℕ) (τ : ℝ) :
     radialCutoff k τ = ∫ t in (1 : ℝ)..τ, radialCutoffDeriv k t := (rfl)
 
@@ -94,7 +105,7 @@ theorem radialCutoffDeriv_eq_one {k : ℕ} {t : ℝ} (ht : 1 ≤ (k + 1 : ℝ) *
 theorem radialCutoffDeriv_zero (k : ℕ) : radialCutoffDeriv k 0 = 1 :=
   radialCutoffDeriv_eq_one (by simp)
 
-/-- The cutoff derivative vanishes exactly on `[1, ∞)`. -/
+/-- The cutoff derivative vanishes exactly on $`[1, \infty)`. -/
 @[simp]
 theorem radialCutoffDeriv_eq_zero_iff (k : ℕ) (t : ℝ) :
     radialCutoffDeriv k t = 0 ↔ 1 ≤ t := by
@@ -103,7 +114,7 @@ theorem radialCutoffDeriv_eq_zero_iff (k : ℕ) (t : ℝ) :
   simpa only [mul_zero, sub_nonpos] using
     (mul_le_mul_iff_right₀ hk (b := 1 - t) (c := 0))
 
-/-- Each `radialCutoffDeriv k` is nonincreasing. -/
+/-- Each {lean}`radialCutoffDeriv k` is nonincreasing. -/
 theorem antitone_radialCutoffDeriv (k : ℕ) : Antitone (radialCutoffDeriv k) := fun _ _ hst ↦
   Real.smoothTransition.monotone (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
 
@@ -115,20 +126,20 @@ theorem monotone_radialCutoffDeriv_apply (t : ℝ) : Monotone (fun k ↦ radialC
       (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.add_le_add_right hkl 1) (sub_nonneg.2 ht))
   · simp [ht]
 
-/-- The derivative of `radialCutoffDeriv k`, the second derivative of the cutoff, is
+/-- The derivative of {lean}`radialCutoffDeriv k`, the second derivative of the cutoff, is
 nonpositive. -/
 theorem deriv_radialCutoffDeriv_nonpos (k : ℕ) (t : ℝ) : deriv (radialCutoffDeriv k) t ≤ 0 :=
   (antitone_radialCutoffDeriv k).deriv_nonpos
 
-/-- **Convergence to the indicator.** As `k → ∞`, `radialCutoffDeriv k t` tends to `1` for
-`t < 1` and to `0` for `t ≥ 1`. -/
+/-- *Convergence to the indicator.* As $`k \to \infty`, {forward_lean}`radialCutoffDeriv k t` tends
+to $`1` for $`t < 1` and to $`0` for $`t \ge 1`. -/
 theorem tendsto_radialCutoffDeriv (t : ℝ) :
     Tendsto (fun k ↦ radialCutoffDeriv k t) atTop (𝓝 (if t < 1 then 1 else 0)) := by
   simpa [radialCutoffDeriv, sub_nonpos, ← not_lt, ite_not] using
     (Real.smoothTransition.tendsto_add_mul_add_deriv_mul
       (t := 1 - t) (d := 0) (e := 1) (k := 0))
 
-/-- The normalized cutoff has derivative `radialCutoffDeriv k τ` at every point `τ`. -/
+/-- The normalized cutoff has derivative {lean}`radialCutoffDeriv k τ` at every point {lean}`τ`. -/
 theorem hasDerivAt_radialCutoff (k : ℕ) (τ : ℝ) :
     HasDerivAt (radialCutoff k) (radialCutoffDeriv k τ) τ :=
   ((contDiff_radialCutoffDeriv k (n := 0)).continuous.integral_hasStrictDerivAt 1 τ).hasDerivAt
@@ -151,7 +162,7 @@ theorem radialCutoff_of_one_le {k : ℕ} {τ : ℝ} (hτ : 1 ≤ τ) : radialCut
   · rw [uIcc_of_le hτ] at ht
     exact radialCutoffDeriv_of_one_le ht.1
 
-/-- The normalized cutoff vanishes exactly on `[1, ∞)`. -/
+/-- The normalized cutoff vanishes exactly on $`[1, \infty)`. -/
 @[simp]
 theorem radialCutoff_eq_zero_iff (k : ℕ) (τ : ℝ) : radialCutoff k τ = 0 ↔ 1 ≤ τ := by
   refine ⟨fun h ↦ ?_, radialCutoff_of_one_le⟩
@@ -176,7 +187,7 @@ theorem radialCutoff_nonpos (k : ℕ) (τ : ℝ) : radialCutoff k τ ≤ 0 := by
   · rw [radialCutoff, intervalIntegral.integral_symm, neg_nonpos]
     exact intervalIntegral.integral_nonneg hτ fun t _ ↦ radialCutoffDeriv_nonneg k t
 
-/-- On `[0, ∞)` the cutoff is bounded below by minus its derivative. -/
+/-- On $`[0, \infty)` the cutoff is bounded below by minus its derivative. -/
 theorem neg_radialCutoffDeriv_le_radialCutoff (k : ℕ) {τ : ℝ} (hτ : 0 ≤ τ) :
     -radialCutoffDeriv k τ ≤ radialCutoff k τ := by
   rcases le_total 1 τ with h1 | h1

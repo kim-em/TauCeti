@@ -12,31 +12,35 @@ import TauCeti.MeasureTheory.Function.BoundedSupportExponential
 import TauCeti.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite measure API for the Chebyshev `T` weight
+# Finite measure API for the Chebyshev $`T` weight
 
 This file records the finite-measure bookkeeping for Mathlib's Chebyshev
-orthogonality measure `Polynomial.Chebyshev.measureT`, together with the
+orthogonality measure {name}`Polynomial.Chebyshev.measureT`, together with the
 single normalization constant of the Chebyshev Hilbert basis.
 
-The main facts are that `measureT` has total mass `π`, hence is finite and
-nonzero, that it is Lebesgue measure on `(-1, 1]` weighted by the Chebyshev
-weight `w x = (1-x²)^{-1/2}`, and that the existing Mathlib orthogonality
-lemmas combine into one Kronecker-delta statement with squared norms `π` in
-degree zero and `π / 2` in positive degree.  The file also records `L²`
-membership of the normalized `T` modes and the finite exponential moments used
-by the later Chebyshev Hilbert-basis construction.
+The main facts are that {forward_lean (ns := Polynomial.Chebyshev)}`measureT` has total mass $`\pi`,
+hence is finite and nonzero, that it is Lebesgue measure on $`(-1, 1]` weighted by the Chebyshev
+weight $`w x = (1-x^2)^{-1/2}`, and that the existing Mathlib orthogonality lemmas combine into one
+Kronecker-delta statement with squared norms $`\pi` in degree zero and $`\pi / 2` in positive
+degree. The file also records $`L^2` membership of the normalized $`T` modes and the finite
+exponential moments used by the later Chebyshev Hilbert-basis construction.
 
-Dividing by the total mass gives the arcsine law `π⁻¹ • measureT`: the probability measure
-`Polynomial.Chebyshev.isProbabilityMeasure_inv_smul_measureT`, its integrals
-`Polynomial.Chebyshev.integral_inv_smul_measureT`, and its integrals of `T ℝ k`, `1` for `k = 0`
-and `0` otherwise, `Polynomial.Chebyshev.pi_inv_mul_integral_eval_T_real_measureT`.
+Dividing by the total mass gives the arcsine law $`\pi^{-1} \cdot \operatorname{measureT}`: the
+probability measure {forward}`Polynomial.Chebyshev.isProbabilityMeasure_inv_smul_measureT`, its
+integrals {forward}`Polynomial.Chebyshev.integral_inv_smul_measureT`, and its integrals of
+$`T \mathbb{R} k`, $`1` for $`k = 0` and $`0` otherwise,
+{forward}`Polynomial.Chebyshev.pi_inv_mul_integral_eval_T_real_measureT`.
 
-For finite-coordinate arguments, use `orthonormal_normalizedChebyshevTLp`
-together with Mathlib's generic `Orthonormal` coordinate and finite linear
-combination API.  This file intentionally keeps the Chebyshev-specific surface
-to the normalized modes and their orthonormality.
+For finite-coordinate arguments, use
+{forward (full := TauCeti.orthonormal_normalizedChebyshevTLp)}`orthonormal_normalizedChebyshevTLp`
+together with Mathlib's generic {name}`Orthonormal` coordinate and finite linear combination API.
+This file intentionally keeps the Chebyshev-specific surface to the normalized modes and their
+orthonormality.
 -/
 
 public section
@@ -47,7 +51,7 @@ namespace TauCeti
 
 open scoped ENNReal
 
-/-- The Chebyshev `T` orthogonality measure has total mass `π`. -/
+/-- The Chebyshev {name}`T` orthogonality measure has total mass $`\pi`. -/
 lemma chebyshevMeasureT_univ :
     Polynomial.Chebyshev.measureT Set.univ = ENNReal.ofReal Real.pi := by
   have h := integral_eval_T_real_measureT_zero
@@ -61,30 +65,30 @@ lemma chebyshevMeasureT_univ :
   rw [← MeasureTheory.ofReal_measureReal (μ := Polynomial.Chebyshev.measureT)
     (s := Set.univ) hfinite, hreal]
 
-/-- Mathlib's Chebyshev `T` orthogonality measure is finite. -/
+/-- Mathlib's Chebyshev {name}`T` orthogonality measure is finite. -/
 noncomputable instance chebyshevMeasureT.instIsFiniteMeasure :
     IsFiniteMeasure Polynomial.Chebyshev.measureT where
   measure_univ_lt_top := by
     rw [chebyshevMeasureT_univ]
     exact ENNReal.ofReal_lt_top
 
-/-- The Chebyshev `T` orthogonality measure has positive total mass. -/
+/-- The Chebyshev {name}`T` orthogonality measure has positive total mass. -/
 lemma chebyshevMeasureT_univ_pos : 0 < Polynomial.Chebyshev.measureT Set.univ := by
   rw [chebyshevMeasureT_univ]
   exact ENNReal.ofReal_pos.mpr Real.pi_pos
 
-/-- Mathlib's Chebyshev `T` orthogonality measure is nonzero. -/
+/-- Mathlib's Chebyshev {name}`T` orthogonality measure is nonzero. -/
 lemma chebyshevMeasureT_ne_zero : Polynomial.Chebyshev.measureT ≠ 0 :=
   Measure.measure_univ_pos.mp chebyshevMeasureT_univ_pos
 
-/-! ### The Chebyshev weight and the weighted Lebesgue measure -/
+/-! ## The Chebyshev weight and the weighted Lebesgue measure -/
 
-/-- The Chebyshev weight `(1-x²)^{-1/2}` is measurable. -/
+/-- The Chebyshev weight $`(1-x^2)^{-1/2}` is measurable. -/
 theorem measurable_chebyshevWeight : Measurable fun x : ℝ => √(1 - x ^ 2)⁻¹ := by
   fun_prop
 
-/-- The Chebyshev weight is almost everywhere positive on `(-1, 1]`: the endpoint `1`, where
-`1 - x²` vanishes, is a Lebesgue null set, so the interior bound `x² < 1` holds almost
+/-- The Chebyshev weight is almost everywhere positive on $`(-1, 1]`: the endpoint $`1`, where
+$`1 - x^2` vanishes, is a Lebesgue null set, so the interior bound $`x^2 < 1` holds almost
 everywhere. -/
 theorem ae_zero_lt_chebyshevWeight :
     ∀ᵐ x ∂(volume.restrict (Set.Ioc (-1 : ℝ) 1)), 0 < √(1 - x ^ 2)⁻¹ := by
@@ -93,9 +97,9 @@ theorem ae_zero_lt_chebyshevWeight :
   refine Real.sqrt_pos.mpr (inv_pos.mpr ?_)
   nlinarith [hx.1, hx.2]
 
-/-- The weighted Lebesgue measure `w · (volume|_{(-1,1]})` is finite: its total mass is the integral
-of the weight over a bounded interval, which Mathlib's
-`Polynomial.Chebyshev.intervalIntegrable_sqrt_one_sub_sq_inv` supplies. -/
+/-- The weighted Lebesgue measure $`w \cdot (\operatorname{volume}|_{(-1,1]})` is finite: its total
+mass is the integral of the weight over a bounded interval, which Mathlib's
+{name}`Polynomial.Chebyshev.intervalIntegrable_sqrt_one_sub_sq_inv` supplies. -/
 instance chebyshevWeightedVolume.instIsFiniteMeasure :
     IsFiniteMeasure ((volume.restrict (Set.Ioc (-1 : ℝ) 1)).withDensity
       fun x => ENNReal.ofReal (√(1 - x ^ 2)⁻¹)) where
@@ -105,16 +109,18 @@ instance chebyshevWeightedVolume.instIsFiniteMeasure :
         (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg _)]
     exact ENNReal.ofReal_lt_top
 
-/-- **The Chebyshev measure is Lebesgue measure on `(-1, 1]` weighted by `(1-x²)^{-1/2}`.**
+/-- *The Chebyshev measure is Lebesgue measure on $`(-1, 1]` weighted by $`(1-x^2)^{-1/2}`.*
 
-Mathlib defines `Polynomial.Chebyshev.measureT` this way but does not expose the definition, so the
-identity has to be recovered from the public integral formula
-`Polynomial.Chebyshev.integral_measureT`. Both measures are finite, and a finite Borel measure on
-`ℝ` is determined by the integrals of bounded continuous functions
-(`MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`).
+Mathlib defines {name}`Polynomial.Chebyshev.measureT` this way but does not expose the definition,
+so the identity has to be recovered from the public integral formula
+{name}`Polynomial.Chebyshev.integral_measureT`. Both measures are finite, and a finite Borel measure
+on $`\mathbb{R}` is determined by the integrals of bounded continuous functions
+({name}`MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`).
 
-This is what lets `TauCeti.weightL2Isometry` — whose domain is spelled `L²(μ.withDensity …)` — be
-applied to `L²(measureT)`. -/
+This is what lets
+{name (scope := "TauCeti.MeasureTheory.Function.WeightL2Isometry")}`TauCeti.weightL2Isometry` —
+whose domain is spelled $`L^2` of {name}`MeasureTheory.Measure.withDensity` applied to $`\mu` — be
+applied to $`L^2(\operatorname{measureT})`. -/
 theorem chebyshevMeasureT_eq_withDensity :
     (Polynomial.Chebyshev.measureT : Measure ℝ)
       = (volume.restrict (Set.Ioc (-1 : ℝ) 1)).withDensity
@@ -128,16 +134,17 @@ theorem chebyshevMeasureT_eq_withDensity :
   simp only [smul_eq_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg ((1 - x ^ 2)⁻¹))]
   exact mul_comm _ _
 
-/-- Lebesgue measure on `(-1, 1]` is absolutely continuous with respect to the Chebyshev measure:
+/-- Lebesgue measure on $`(-1, 1]` is absolutely continuous with respect to the Chebyshev measure:
 the weight is almost everywhere positive there, so weighting by it destroys no null sets. This is
-what moves an almost-everywhere identity between representatives from `measureT` to `dx`. -/
+what moves an almost-everywhere identity between representatives from {name}`measureT` to $`dx`. -/
 theorem volume_restrict_absolutelyContinuous_measureT :
     (volume.restrict (Set.Ioc (-1 : ℝ) 1)) ≪ (Polynomial.Chebyshev.measureT : Measure ℝ) := by
   rw [chebyshevMeasureT_eq_withDensity]
   exact absolutelyContinuous_withDensity_ofReal measurable_chebyshevWeight.aemeasurable
     ae_zero_lt_chebyshevWeight
 
-/-- The squared `L²(measureT)` norm of the `n`th Chebyshev `T` polynomial. -/
+/-- The squared $`L^2(\operatorname{measureT})` norm of the {lean}`n`th Chebyshev {name}`T`
+polynomial. -/
 noncomputable def chebyshevTNormSq (n : ℕ) : ℝ :=
   if n = 0 then Real.pi else Real.pi / 2
 
@@ -150,18 +157,18 @@ lemma chebyshevTNormSq_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     chebyshevTNormSq n = Real.pi / 2 := by
   simp [chebyshevTNormSq, hn]
 
-/-- The squared norm constant for Chebyshev `T` polynomials is positive. -/
+/-- The squared norm constant for Chebyshev {name}`T` polynomials is positive. -/
 lemma chebyshevTNormSq_pos (n : ℕ) : 0 < chebyshevTNormSq n := by
   by_cases hn : n = 0
   · simp [hn, Real.pi_pos]
   · rw [chebyshevTNormSq_of_ne_zero hn]
     positivity
 
-/-- The squared norm constant for Chebyshev `T` polynomials is nonzero. -/
+/-- The squared norm constant for Chebyshev {name}`T` polynomials is nonzero. -/
 lemma chebyshevTNormSq_ne_zero (n : ℕ) : chebyshevTNormSq n ≠ 0 :=
   ne_of_gt (chebyshevTNormSq_pos n)
 
-/-- The diagonal Chebyshev `T` orthogonality integral, with the degree-zero and
+/-- The diagonal Chebyshev {name}`T` orthogonality integral, with the degree-zero and
 positive-degree cases hidden behind one normalization constant. -/
 lemma integral_eval_T_real_mul_self_measureT (n : ℕ) :
     ∫ x, (T ℝ n).eval x * (T ℝ n).eval x ∂Polynomial.Chebyshev.measureT =
@@ -172,7 +179,7 @@ lemma integral_eval_T_real_mul_self_measureT (n : ℕ) :
   · rw [chebyshevTNormSq_of_ne_zero hn]
     exact integral_T_real_mul_self_measureT_of_ne_zero hn
 
-/-- Chebyshev `T` orthogonality in the Kronecker-delta form expected by the
+/-- Chebyshev {name}`T` orthogonality in the Kronecker-delta form expected by the
 general orthogonality-to-Hilbert-basis bridge. -/
 lemma integral_eval_T_real_mul_eval_T_real_measureT_eq_ite (m n : ℕ) :
     ∫ x, (T ℝ m).eval x * (T ℝ n).eval x ∂Polynomial.Chebyshev.measureT =
@@ -184,7 +191,7 @@ lemma integral_eval_T_real_mul_eval_T_real_measureT_eq_ite (m n : ℕ) :
 
 /-! ### Exponential-moment consumer forms -/
 
-/-- The Chebyshev `T` orthogonality measure is supported on `[-1, 1]`. -/
+/-- The Chebyshev {name}`T` orthogonality measure is supported on $`[-1, 1]`. -/
 lemma ae_mem_Icc_measureT :
     ∀ᵐ x ∂Polynomial.Chebyshev.measureT, x ∈ Set.Icc (-1 : ℝ) 1 := by
   -- Across the `module` boundary, `measureT`'s restricted-measure definition is not
@@ -217,7 +224,7 @@ lemma ae_mem_Icc_measureT :
   rw [Measure.real] at hreal
   exact ((ENNReal.toReal_eq_zero_iff _).1 hreal).resolve_right (by finiteness)
 
-/-- Multiplication by an exponential absolute moment preserves `L¹(measureT)`.
+/-- Multiplication by an exponential absolute moment preserves $`L^1(\operatorname{measureT})`.
 
 This is the compact-support consumer form used by the Chebyshev completeness
 argument. -/
@@ -230,31 +237,32 @@ lemma integrable_exp_mul_abs_smul_measureT {𝕜 β : Type*} [RCLike 𝕜] [Norm
     filter_upwards [ae_mem_Icc_measureT] with x hx
     exact abs_le.mpr hx)
 
-/-! ### `L²` consumer forms -/
+/-! ### $`L^2` consumer forms -/
 
-/-- The real normalized Chebyshev `T` mode, with squared norm one in `L²(measureT)`. -/
+/-- The real normalized Chebyshev {name}`T` mode, with squared norm one in
+$`L^2(\operatorname{measureT})`. -/
 noncomputable def normalizedChebyshevT (n : ℕ) (x : ℝ) : ℝ :=
   (T ℝ n).eval x / Real.sqrt (chebyshevTNormSq n)
 
-/-- The defining equation for the real normalized Chebyshev `T` mode. -/
+/-- The defining equation for the real normalized Chebyshev {name}`T` mode. -/
 @[simp]
 lemma normalizedChebyshevT_def (n : ℕ) (x : ℝ) :
     normalizedChebyshevT n x = (T ℝ n).eval x / Real.sqrt (chebyshevTNormSq n) :=
   normalizedChebyshevT.eq_1 n x
 
-/-- The real normalized Chebyshev `T` mode is continuous. -/
+/-- The real normalized Chebyshev {name}`T` mode is continuous. -/
 lemma continuous_normalizedChebyshevT (n : ℕ) :
     Continuous (normalizedChebyshevT n) :=
   ((T ℝ n).continuous.div_const _).congr fun x => (normalizedChebyshevT_def n x).symm
 
-/-- The real normalized Chebyshev `T` mode lies in `L²(measureT)`. -/
+/-- The real normalized Chebyshev {name}`T` mode lies in $`L^2(\operatorname{measureT})`. -/
 lemma memLp_normalizedChebyshevT_measureT (n : ℕ) :
     MemLp (normalizedChebyshevT n) 2 Polynomial.Chebyshev.measureT := by
   have hcont : Continuous (normalizedChebyshevT n) := continuous_normalizedChebyshevT n
   rw [memLp_two_iff_integrable_sq hcont.aestronglyMeasurable]
   exact integrable_measureT (hcont.pow 2).continuousOn
 
-/-- The scalar-cast normalized Chebyshev `T` mode lies in `L²(measureT)`, in
+/-- The scalar-cast normalized Chebyshev {name}`T` mode lies in $`L^2(\operatorname{measureT})`, in
 the form consumed by the family-generic orthogonality-to-Hilbert-basis bridge. -/
 lemma memLp_algebraMap_normalizedChebyshevT_measureT {𝕜 : Type*} [RCLike 𝕜] (n : ℕ) :
     MemLp (fun x : ℝ => (algebraMap ℝ 𝕜) (normalizedChebyshevT n x)) 2
@@ -262,19 +270,19 @@ lemma memLp_algebraMap_normalizedChebyshevT_measureT {𝕜 : Type*} [RCLike 𝕜
   simpa only [← RCLike.algebraMap_eq_ofReal] using
     (memLp_normalizedChebyshevT_measureT n).ofReal (K := 𝕜)
 
-/-- The normalized Chebyshev `T` mode as a vector of `L²(measureT)`. -/
+/-- The normalized Chebyshev {name}`T` mode as a vector of $`L^2(\operatorname{measureT})`. -/
 noncomputable def normalizedChebyshevTLp (𝕜 : Type*) [RCLike 𝕜] (n : ℕ) :
     Lp 𝕜 2 Polynomial.Chebyshev.measureT :=
   (memLp_algebraMap_normalizedChebyshevT_measureT (𝕜 := 𝕜) n).toLp _
 
-/-- The `Lp` representative of the normalized Chebyshev `T` mode is the expected scalar-cast
-function. -/
+/-- The {name}`Lp` representative of the normalized Chebyshev {name}`T` mode is the expected
+scalar-cast function. -/
 lemma coeFn_normalizedChebyshevTLp {𝕜 : Type*} [RCLike 𝕜] (n : ℕ) :
     ⇑(normalizedChebyshevTLp 𝕜 n) =ᵐ[Polynomial.Chebyshev.measureT]
       fun x : ℝ => (algebraMap ℝ 𝕜) (normalizedChebyshevT n x) :=
   MemLp.coeFn_toLp _
 
-/-- The real `measureT` integral of two normalized Chebyshev `T` modes is the Kronecker
+/-- The real {name}`measureT` integral of two normalized Chebyshev {name}`T` modes is the Kronecker
 delta. -/
 lemma integral_normalizedChebyshevT_mul_normalizedChebyshevT_measureT_eq_ite (m n : ℕ) :
     ∫ x, normalizedChebyshevT m x * normalizedChebyshevT n x
@@ -302,7 +310,9 @@ lemma integral_normalizedChebyshevT_mul_normalizedChebyshevT_measureT_eq_ite (m 
             rw [Real.sq_sqrt hnpos.le]
           · rw [ite_eq_right hmn, ite_eq_right hmn, mul_zero]
 
-/-- The normalized Chebyshev `T` modes have Kronecker-delta inner products in `L²(measureT)`. -/
+/-- The normalized Chebyshev {name}`T` modes have Kronecker-delta inner products in
+$`L^2(\operatorname{measureT})`.
+-/
 @[simp]
 lemma inner_normalizedChebyshevTLp {𝕜 : Type*} [RCLike 𝕜] (m n : ℕ) :
     inner 𝕜 (normalizedChebyshevTLp 𝕜 m) (normalizedChebyshevTLp 𝕜 n) =
@@ -328,20 +338,22 @@ lemma inner_normalizedChebyshevTLp {𝕜 : Type*} [RCLike 𝕜] (m n : ℕ) :
               integral_normalizedChebyshevT_mul_normalizedChebyshevT_measureT_eq_ite]
             by_cases hmn : m = n <;> simp [hmn]
 
-/-- The normalized Chebyshev `T` modes have Kronecker-delta inner products in real
-`L²(measureT)`. -/
+/-- The normalized Chebyshev {name}`T` modes have Kronecker-delta inner products in real
+$`L^2(\operatorname{measureT})`. -/
 lemma inner_normalizedChebyshevTLp_real (m n : ℕ) :
     inner ℝ (normalizedChebyshevTLp ℝ m) (normalizedChebyshevTLp ℝ n) =
       if m = n then 1 else 0 :=
   inner_normalizedChebyshevTLp (𝕜 := ℝ) m n
 
-/-- The normalized Chebyshev `T` modes form an orthonormal family in `L²(measureT)`. -/
+/-- The normalized Chebyshev {name}`T` modes form an orthonormal family in
+$`L^2(\operatorname{measureT})`. -/
 lemma orthonormal_normalizedChebyshevTLp {𝕜 : Type*} [RCLike 𝕜] :
     Orthonormal 𝕜 (normalizedChebyshevTLp 𝕜) := by
   rw [orthonormal_iff_ite]
   exact inner_normalizedChebyshevTLp
 
-/-- The normalized Chebyshev `T` modes form an orthonormal family in real `L²(measureT)`. -/
+/-- The normalized Chebyshev {name}`T` modes form an orthonormal family in real
+$`L^2(\operatorname{measureT})`. -/
 lemma orthonormal_normalizedChebyshevTLp_real :
     Orthonormal ℝ (normalizedChebyshevTLp ℝ) :=
   orthonormal_normalizedChebyshevTLp (𝕜 := ℝ)
@@ -354,21 +366,22 @@ namespace Polynomial.Chebyshev
 
 open Real
 
-/-- The arcsine law `π⁻¹ • measureT` on `[-1, 1]` is a probability measure. -/
+/-- The arcsine law $`\pi^{-1} \cdot \operatorname{measureT}` on $`[-1, 1]` is a probability
+measure. -/
 instance isProbabilityMeasure_inv_smul_measureT :
     IsProbabilityMeasure ((ENNReal.ofReal π)⁻¹ • measureT) := by
   constructor
   rw [smul_apply, TauCeti.chebyshevMeasureT_univ, smul_eq_mul,
     ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.mpr pi_pos).ne' ENNReal.ofReal_ne_top]
 
-/-- Integrals against the arcsine law `π⁻¹ • measureT` are `π⁻¹` times integrals against
-`measureT`. -/
+/-- Integrals against the arcsine law $`\pi^{-1} \cdot \operatorname{measureT}` are $`\pi^{-1}`
+times integrals against {name}`measureT`. -/
 theorem integral_inv_smul_measureT (f : ℝ → ℝ) :
     ∫ x, f x ∂((ENNReal.ofReal π)⁻¹ • measureT) = π⁻¹ * ∫ x, f x ∂measureT := by
   rw [integral_smul_measure, ENNReal.toReal_inv, ENNReal.toReal_ofReal pi_pos.le, smul_eq_mul]
 
-/-- The integral of `T ℝ k` against the arcsine law `π⁻¹ • measureT` is `1` for `k = 0` and `0`
-otherwise. -/
+/-- The integral of {lean}`T ℝ k` against the arcsine law $`\pi^{-1} \cdot \operatorname{measureT}`
+is $`1` for $`k = 0` and $`0` otherwise. -/
 theorem pi_inv_mul_integral_eval_T_real_measureT (k : ℕ) :
     π⁻¹ * ∫ x, (T ℝ k).eval x ∂measureT = if k = 0 then 1 else 0 := by
   split_ifs with hk

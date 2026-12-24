@@ -9,39 +9,44 @@ public import TauCeti.Analysis.SpecialFunctions.Struve.KM
 import TauCeti.Analysis.SpecialFunctions.Bessel.HalfOrder
 import TauCeti.Analysis.SpecialFunctions.Pow.TwoDivPi
 import TauCeti.Analysis.SpecialFunctions.Struve.HalfInteger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Struve functions `𝐊_{n+1/2}` and `𝐋_{n+1/2}` as finite sums
+# The Struve functions $`\mathbf{K}_{n+1/2}` and $`\mathbf{L}_{n+1/2}` as finite sums
 
 On the slit plane, at the positive half-odd orders, the Struve function of the second kind
-`𝐊_ν = 𝐇_ν − Y_ν` and the difference `I_{−ν} − 𝐋_ν` are elementary (DLMF 11.4.1–11.4.2): for
-`n : ℕ`,
+$`\mathbf{K}_{\nu} = \mathbf{H}_{\nu} - Y_{\nu}` and the difference $`I_{-\nu} - \mathbf{L}_{\nu}`
+are elementary (DLMF 11.4.1–11.4.2): for $`n : \mathbb{N}`,
 
-`𝐊_{n+1/2}(z) = (2/(πz))^{1/2} ∑_{m=0}^{n} (2m)! / (2^{2m} m! (n−m)!) (z/2)^{n−2m}`,
-`𝐋_{n+1/2}(z) = I_{−n−1/2}(z) −
-  (2/(πz))^{1/2} ∑_{m=0}^{n} (−1)ᵐ (2m)! / (2^{2m} m! (n−m)!) (z/2)^{n−2m}`.
+$`\mathbf{K}_{n+1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \sum_{m=0}^{n} \frac{(2m)!}{2^{2m}\, m!\, (n-m)!} \left(\frac{z}{2}\right)^{n-2m}`,
+$`\mathbf{L}_{n+1/2}(z) = I_{-n-1/2}(z) - \left(\frac{2}{\pi z}\right)^{1/2} \sum_{m=0}^{n} (-1)^m \frac{(2m)!}{2^{2m}\, m!\, (n-m)!} \left(\frac{z}{2}\right)^{n-2m}`.
 
-Both follow from the three-term recurrences in the order. As functions of the order `ν`, `𝐊_ν` and
-`I_{−ν} − 𝐋_ν` satisfy the same inhomogeneous recurrence up to a sign `σ = ±1`, and both vanish at
-`ν = −½`, where `𝐇_{−1/2} = Y_{−1/2}` and `𝐋_{−1/2} = I_{1/2}`. The finite sums satisfy the
+Both follow from the three-term recurrences in the order. As functions of the order $`\nu`,
+$`\mathbf{K}_{\nu}` and $`I_{-\nu} - \mathbf{L}_{\nu}` satisfy the same inhomogeneous recurrence up
+to a sign $`\sigma = \pm1`, and both vanish at $`\nu = -\frac{1}{2}`, where
+$`\mathbf{H}_{-1/2} = Y_{-1/2}` and $`\mathbf{L}_{-1/2} = I_{1/2}`. The finite sums satisfy the
 recurrence with the same initial values.
 
 ## Main results
 
-* `Complex.struveK_natCast_add_one_half`: DLMF 11.4.1.
-* `Complex.struveL_natCast_add_one_half`: DLMF 11.4.2.
+* {forward}`Complex.struveK_natCast_add_one_half`: DLMF 11.4.1.
+* {forward}`Complex.struveL_natCast_add_one_half`: DLMF 11.4.2.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§11.4(i)](https://dlmf.nist.gov/11.4.i),
+* _NIST Digital Library of Mathematical Functions_, [§11.4(i)](https://dlmf.nist.gov/11.4.i),
   equations 11.4.1 and 11.4.2.
 * W. Magnus, F. Oberhettinger and R. P. Soni, *Formulas and Theorems for the Special Functions
   of Mathematical Physics*, 3rd ed., Springer, 1966, §3.10.3, p. 115.
 
-The statements, and the use of one finite sum with a sign for the two functions, follow
-`DLMF/Struve/HalfIntegerOrders.lean` (`struveK_nat_add_half`, `struveL_nat_add_half`,
-`struveHalfCoeff_succ`) of B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>). The
-proofs here use the three-term recurrences in place of derivatives.
+The statements, and the use of one finite sum with a sign for the two functions, follow the
+source file DLMF/Struve/HalfIntegerOrders.lean (the source's lemma for $`\mathbf{K}` at
+half-integer orders, the source's lemma for $`\mathbf{L}` at half-integer orders, the source's
+recurrence for the half-integer coefficients) of B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`).
+The proofs here use the three-term recurrences in place of derivatives.
 -/
 
 public section
@@ -53,12 +58,12 @@ namespace Complex
 
 /-! ### The finite sums -/
 
-/-- The finite Laurent sum of DLMF 11.4.1 (`σ = 1`) and DLMF 11.4.2 (`σ = −1`). -/
+/-- The finite Laurent sum of DLMF 11.4.1 ($`\sigma = 1`) and DLMF 11.4.2 ($`\sigma = -1`). -/
 private noncomputable def halfOddSum (σ z : ℂ) (n : ℕ) : ℂ :=
   ∑ m ∈ range (n + 1), σ ^ m * ((2 * m)! / (2 ^ (2 * m) * m ! * (n - m)!)) *
     (z / 2) ^ ((n : ℤ) - 2 * m)
 
-/-- Shifting both indices of the coefficient multiplies it by `(2m + 1)/2`. -/
+/-- Shifting both indices of the coefficient multiplies it by $`(2m + 1)/2`. -/
 private theorem halfOddCoeff_succ (n m : ℕ) :
     ((2 * (m + 1))! / (2 ^ (2 * (m + 1)) * (m + 1)! * (n + 1 - (m + 1))!) : ℂ) =
       (2 * m + 1) / 2 * ((2 * m)! / (2 ^ (2 * m) * m ! * (n - m)!)) := by
@@ -69,7 +74,7 @@ private theorem halfOddCoeff_succ (n m : ℕ) :
   field_simp
   ring
 
-/-- The terms of index `m + 1` of the sum for `n + 1`, for `z ≠ 0`. -/
+/-- The terms of index $`m + 1` of the sum for $`n + 1`, for $`z \ne 0`. -/
 private theorem halfOddSum_succ (σ : ℂ) {z : ℂ} (hz : z ≠ 0) (n : ℕ) :
     halfOddSum σ z (n + 1) = (z / 2) ^ (n + 1) / (n + 1)! +
       σ / z * ∑ m ∈ range (n + 1), (2 * m + 1) *
@@ -83,7 +88,7 @@ private theorem halfOddSum_succ (σ : ℂ) {z : ℂ} (hz : z ≠ 0) (n : ℕ) :
       zpow_sub_one₀ (div_ne_zero hz two_ne_zero), inv_div]
     ring
 
-/-- The three-term recurrence in `n` of the finite sums. -/
+/-- The three-term recurrence in {lean}`n` of the finite sums. -/
 private theorem halfOddSum_recurrence (σ : ℂ) {z : ℂ} (hz : z ≠ 0) (n : ℕ) :
     halfOddSum σ z (n + 2) = σ * ((2 * n + 3) / z * halfOddSum σ z (n + 1) - halfOddSum σ z n) +
       (z / 2) ^ (n + 2) / (n + 2)! := by
@@ -111,8 +116,9 @@ private theorem halfOddSum_recurrence (σ : ℂ) {z : ℂ} (hz : z ≠ 0) (n : �
   push_cast
   ring
 
-/-- A sequence with the inhomogeneous recurrence of `𝐊_{n−1/2}` (`σ = 1`) or
-`I_{−n+1/2} − 𝐋_{n−1/2}` (`σ = −1`) and initial value `0` is a multiple of the finite sums. -/
+/-- A sequence with the inhomogeneous recurrence of $`\mathbf{K}_{n-1/2}` ($`\sigma = 1`) or
+$`I_{-n+1/2} - \mathbf{L}_{n-1/2}` ($`\sigma = -1`) and initial value $`0` is a multiple of the
+finite sums. -/
 private theorem eq_mul_halfOddSum_of_recurrence {σ A z : ℂ} (hz : z ≠ 0) {u : ℕ → ℂ}
     (h0 : u 0 = 0)
     (hu : ∀ n : ℕ, u (n + 2) = σ * ((2 * n + 1) / z * u (n + 1) - u n) +
@@ -131,7 +137,7 @@ private theorem eq_mul_halfOddSum_of_recurrence {σ A z : ℂ} (hz : z ≠ 0) {u
 
 /-! ### The recurrences in the order -/
 
-/-- The forcing term of the Struve recurrences at the order `n + ½`. -/
+/-- The forcing term of the Struve recurrences at the order $`n + \frac{1}{2}`. -/
 private theorem struve_forcing_natCast_add_one_half (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     (z / 2) ^ ((n : ℂ) + 1 / 2) / (√π * Gamma ((n : ℂ) + 1 / 2 + 3 / 2)) =
       (2 / (π * z)) ^ (1 / 2 : ℂ) * ((z / 2) ^ (n + 1) / (n + 1)!) := by
@@ -147,8 +153,9 @@ private theorem struve_forcing_natCast_add_one_half (n : ℕ) {z : ℂ} (hz : z 
     div_eq_div_iff (mul_ne_zero hπ hF) (mul_ne_zero (mul_ne_zero hπ hq) hF)]
   linear_combination (z / 2) ^ n * (√π : ℂ) * ((n + 1)! : ℂ) * hs
 
-/-- **DLMF 11.4.1**: for `n : ℕ` and `z` in the slit plane,
-`𝐊_{n+1/2}(z) = (2/(πz))^{1/2} ∑_{m=0}^{n} (2m)! / (2^{2m} m! (n−m)!) (z/2)^{n−2m}`. -/
+/-- *DLMF 11.4.1*: for $`n : \mathbb{N}` and {lean}`z` in the slit plane,
+$`\mathbf{K}_{n+1/2}(z) = \left(\frac{2}{\pi z}\right)^{1/2} \sum_{m=0}^{n} \frac{(2m)!}{2^{2m}\, m!\, (n-m)!} \left(\frac{z}{2}\right)^{n-2m}`.
+-/
 theorem struveK_natCast_add_one_half (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     struveK (n + 1 / 2) z = (2 / (π * z)) ^ (1 / 2 : ℂ) *
       ∑ m ∈ range (n + 1), ((2 * m)! / (2 ^ (2 * m) * m ! * (n - m)!) : ℂ) *
@@ -179,8 +186,9 @@ theorem struveK_natCast_add_one_half (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) 
       struveH_half hz]
     ring
 
-/-- **DLMF 11.4.2**: for `n : ℕ` and `z` in the slit plane, `𝐋_{n+1/2}(z) = I_{−n−1/2}(z) −
-(2/(πz))^{1/2} ∑_{m=0}^{n} (−1)ᵐ (2m)! / (2^{2m} m! (n−m)!) (z/2)^{n−2m}`. -/
+/-- *DLMF 11.4.2*: for $`n : \mathbb{N}` and {lean}`z` in the slit plane,
+$`\mathbf{L}_{n+1/2}(z) = I_{-n-1/2}(z) - \left(\frac{2}{\pi z}\right)^{1/2} \sum_{m=0}^{n} (-1)^m \frac{(2m)!}{2^{2m}\, m!\, (n-m)!} \left(\frac{z}{2}\right)^{n-2m}`.
+-/
 theorem struveL_natCast_add_one_half (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     struveL (n + 1 / 2) z = besselI (-n - 1 / 2) z - (2 / (π * z)) ^ (1 / 2 : ℂ) *
       ∑ m ∈ range (n + 1), (-1) ^ m * ((2 * m)! / (2 ^ (2 * m) * m ! * (n - m)!) : ℂ) *

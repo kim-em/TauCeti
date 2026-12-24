@@ -11,46 +11,58 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import TauCeti.Algebra.CharZero.IntCast
 import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Struve functions of half-odd order
 
-At the orders `ν = -n - ½` the Struve functions are Bessel functions (DLMF 11.4.3–11.4.4),
+At the orders $`\nu = -n - 1/2` the Struve functions are Bessel functions (DLMF 11.4.3–11.4.4),
 
-`𝐇_{-n-1/2}(z) = (-1)ⁿ J_{n+1/2}(z)`,  `𝐋_{-n-1/2}(z) = I_{n+1/2}(z)`,
+$`\mathbf{H}_{-n-1/2}(z) = (-1)^n J_{n+1/2}(z)`,  $`\mathbf{L}_{-n-1/2}(z) = I_{n+1/2}(z)`,
 
-for every complex `z`, since the reciprocal factor `1/Γ(k - n + 1)` kills the first `n` terms
-of the Struve series and the remaining terms are those of the Bessel series. At the orders `±½`
-and `±3/2` they are elementary (DLMF 11.4.5–11.4.12): with the principal power `(z/2)^{1/2}`,
+for every complex $`z`, since the reciprocal factor $`1/\Gamma(k - n + 1)` kills the first $`n`
+terms of the Struve series and the remaining terms are those of the Bessel series. At the orders
+$`\pm 1/2` and $`\pm3/2` they are elementary (DLMF 11.4.5–11.4.12): with the principal power
+$`(z/2)^{1/2}`,
 
-`𝐇_{1/2}(z) = (1 - cos z)/(√π (z/2)^{1/2})`,  `𝐇_{-1/2}(z) = sin z/(√π (z/2)^{1/2})`,
-`𝐋_{1/2}(z) = (cosh z - 1)/(√π (z/2)^{1/2})`,  `𝐋_{-1/2}(z) = sinh z/(√π (z/2)^{1/2})`
+$`\mathbf{H}_{1/2}(z) = (1 - \cos z)/(\sqrt{\pi} (z/2)^{1/2})`,
+$`\mathbf{H}_{-1/2}(z) = \sin z/(\sqrt{\pi} (z/2)^{1/2})`,
+$`\mathbf{L}_{1/2}(z) = (\cosh z - 1)/(\sqrt{\pi} (z/2)^{1/2})`,
+$`\mathbf{L}_{-1/2}(z) = \sinh z/(\sqrt{\pi} (z/2)^{1/2})`
 
-for every complex `z`, by comparing the Struve series with the series of `cos`, `sin` and `cosh`
-(and `I_{1/2}` for `𝐋_{-1/2}`), and the orders `±3/2` follow on the slit plane from the
-three-term recurrences. On the slit plane `1/(√π (z/2)^{1/2}) = (2/(πz))^{1/2}`, which gives
-DLMF's normalization, for example `𝐇_{1/2}(z) = (2/(πz))^{1/2} (1 - cos z)`; the forms at
-`±3/2` are stated in that normalization.
+for every complex $`z`, by comparing the Struve series with the series of $`\cos`, $`\sin` and
+{forward_lean (ns := Complex)}`cosh` (and $`I_{1/2}` for $`\mathbf{L}_{-1/2}`), and the orders
+$`\pm3/2` follow on the slit plane from the three-term recurrences. On the slit plane
+$`1/(\sqrt{\pi} (z/2)^{1/2}) = (2/(\pi z))^{1/2}`, which gives DLMF's normalization, for example
+$`\mathbf{H}_{1/2}(z) = (2/(\pi z))^{1/2} (1 - \cos z)`; the forms at $`\pm3/2` are stated in that
+normalization.
 
-The statements follow `DLMF/Struve/HalfIntegerOrders.lean` (`struveH_neg_nat_sub_half`,
-`struveL_neg_nat_sub_half`, `struveH_one_half`, …, `struveL_three_halves`) of the project
-[lean-DLMF](https://github.com/bjbraams/lean-DLMF); the proofs here compare power series instead
-of using the elementary Bessel functions of order `±½`.
+The statements follow
+[DLMF/Struve/HalfIntegerOrders.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/HalfIntegerOrders.lean)
+({forward}`Complex.struveH_neg_nat_sub_half`, {forward}`Complex.struveL_neg_nat_sub_half`,
+{forward}`Complex.struveH_one_half`, …,
+{forward (full := Complex.struveL_three_halves)}`struveL_three_halves`) of the project
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF); the proofs here compare power series instead of
+using the elementary Bessel functions of order $`\pm 1/2`.
 
 ## Main statements
 
-* `Complex.struveH_neg_natCast_sub_one_half`, `Complex.struveL_neg_natCast_sub_one_half`:
-  DLMF 11.4.3–11.4.4.
-* `Complex.struveH_one_half_eq_div`, `Complex.struveH_neg_one_half_eq_sin_div`,
-  `Complex.struveL_one_half_eq_div`, `Complex.struveL_neg_one_half_eq_sinh_div`: DLMF 11.4.5–11.4.8
-  on the whole plane, and `Complex.struveH_half`: DLMF 11.4.5 in DLMF's normalization.
-* `Complex.struveH_three_halves`, `Complex.struveH_neg_three_halves`,
-  `Complex.struveL_three_halves`, `Complex.struveL_neg_three_halves`: DLMF 11.4.9–11.4.12.
+* {forward}`Complex.struveH_neg_natCast_sub_one_half`,
+  {forward}`Complex.struveL_neg_natCast_sub_one_half`: DLMF 11.4.3–11.4.4.
+* {forward}`Complex.struveH_one_half_eq_div`, {forward}`Complex.struveH_neg_one_half_eq_sin_div`,
+  {forward}`Complex.struveL_one_half_eq_div`, {forward}`Complex.struveL_neg_one_half_eq_sinh_div`:
+  DLMF 11.4.5–11.4.8 on the whole plane, and {forward}`Complex.struveH_half`: DLMF 11.4.5 in DLMF's
+  normalization.
+* {forward}`Complex.struveH_three_halves`, {forward}`Complex.struveH_neg_three_halves`,
+  {forward}`Complex.struveL_three_halves`, {forward}`Complex.struveL_neg_three_halves`: DLMF
+  11.4.9–11.4.12.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§11.4(i)](https://dlmf.nist.gov/11.4.i).
-* I. S. Gradshteyn and I. M. Ryzhik, *Table of Integrals, Series, and Products*, 7th ed.,
+* _NIST Digital Library of Mathematical Functions_, [§11.4(i)](https://dlmf.nist.gov/11.4.i).
+* I. S. Gradshteyn and I. M. Ryzhik, _Table of Integrals, Series, and Products_, 7th ed.,
   8.552.3–8.552.7.
 -/
 
@@ -64,15 +76,16 @@ namespace Complex
 
 /-! ### Auxiliary facts about the coefficients -/
 
-/-- At the order `-n - ½`, the factor `Γ(k + ν + 3/2) = Γ(k - n + 1)` of the `k`-th Struve
-coefficient is `0` for `k < n`. -/
+/-- At the order $`-n - 1/2`, the factor $`\Gamma(k + \nu + 3/2) = \Gamma(k - n + 1)` of the
+{lean}`k`-th Struve coefficient is $`0` for $`k < n`. -/
 private theorem Gamma_add_neg_natCast_sub_one_half_add_three_halves {k n : ℕ} (hk : k < n) :
     Gamma ((k : ℂ) + (-n - 1 / 2) + 3 / 2) = 0 :=
   (Gamma_eq_zero_iff _).2 ⟨n - (k + 1), by rw [Nat.cast_sub hk]; push_cast; ring⟩
 
-/-- A term of the Struve series at the orders `±½`: for `N : ℕ` and `2a = N + 1`,
-`(z/2)^{N - 1/2} / (Γ(a) Γ(a + 1/2)) = z^N / (N! √π (z/2)^{1/2})`, by the Legendre duplication
-formula `Γ(a) Γ(a + 1/2) = Γ(2a) 2^{1-2a} √π`; at `z = 0` both sides are `0`. -/
+/-- A term of the Struve series at the orders $`\pm 1/2`: for $`N : \mathbb{N}` and $`2a = N + 1`,
+$`(z/2)^{N - 1/2} / (\Gamma(a) \Gamma(a + 1/2)) = z^N / (N! \sqrt{\pi} (z/2)^{1/2})`, by the
+Legendre duplication formula $`\Gamma(a) \Gamma(a + 1/2) = \Gamma(2a) 2^{1-2a} \sqrt{\pi}`; at
+$`z = 0` both sides are $`0`. -/
 private theorem cpow_div_Gamma_mul_Gamma_eq (z : ℂ) (N : ℕ) {e a b : ℂ}
     (he : e = N - 1 / 2) (ha : 2 * a = N + 1) (hb : b = a + 1 / 2) :
     (z / 2) ^ e / (Gamma a * Gamma b) = z ^ N / (N ! * (√π * (z / 2) ^ (1 / 2 : ℂ))) := by
@@ -87,9 +100,10 @@ private theorem cpow_div_Gamma_mul_Gamma_eq (z : ℂ) (N : ℕ) {e a b : ℂ}
     cpow_sub _ _ (div_ne_zero hz two_ne_zero), cpow_natCast, div_pow]
   field_simp
 
-/-! ### The orders `-n - ½` -/
+/-! ### The orders $`-n - 1/2` -/
 
-/-- **DLMF 11.4.3**: `𝐇_{-n-1/2}(z) = (-1)ⁿ J_{n+1/2}(z)` for `n : ℕ` and every complex `z`. -/
+/-- *DLMF 11.4.3*: $`\mathbf{H}_{-n-1/2}(z) = (-1)^n J_{n+1/2}(z)` for $`n : \mathbb{N}` and every
+complex {lean}`z`. -/
 theorem struveH_neg_natCast_sub_one_half (n : ℕ) (z : ℂ) :
     struveH (-n - 1 / 2) z = (-1) ^ n * besselJ (n + 1 / 2) z := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -109,7 +123,8 @@ theorem struveH_neg_natCast_sub_one_half (n : ℕ) (z : ℂ) :
     show (j : ℂ) + n + (-n - 1 / 2) + 3 / 2 = j + 1 by ring, Gamma_nat_eq_factorial, pow_add]
   ring
 
-/-- **DLMF 11.4.4**: `𝐋_{-n-1/2}(z) = I_{n+1/2}(z)` for `n : ℕ` and every complex `z`. -/
+/-- *DLMF 11.4.4*: $`\mathbf{L}_{-n-1/2}(z) = I_{n+1/2}(z)` for $`n : \mathbb{N}` and every complex
+{lean}`z`. -/
 theorem struveL_neg_natCast_sub_one_half (n : ℕ) (z : ℂ) :
     struveL (-n - 1 / 2) z = besselI (n + 1 / 2) z := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -130,10 +145,11 @@ theorem struveL_neg_natCast_sub_one_half (n : ℕ) (z : ℂ) :
     show (j : ℂ) + n + (-n - 1 / 2) + 3 / 2 = j + 1 by ring, Gamma_nat_eq_factorial]
   ring
 
-/-! ### The orders `±½` on the whole plane -/
+/-! ### The orders $`\pm 1/2` on the whole plane -/
 
-/-- **`𝐇_{-1/2}` on the whole plane**: `𝐇_{-1/2}(z) = sin z/(√π (z/2)^{1/2})` for every complex
-`z`, with the principal power; both sides are `0` at `z = 0`. -/
+/-- *$`\mathbf{H}_{-1/2}` on the whole plane*:
+$`\mathbf{H}_{-1/2}(z) = \sin z/(\sqrt{\pi} (z/2)^{1/2})` for every complex {lean}`z`, with the
+principal power; both sides are $`0` at $`z = 0`. -/
 theorem struveH_neg_one_half_eq_sin_div (z : ℂ) :
     struveH (-1 / 2) z = sin z / (√π * (z / 2) ^ (1 / 2 : ℂ)) := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -143,8 +159,9 @@ theorem struveH_neg_one_half_eq_sin_div (z : ℂ) :
     (by push_cast; ring) (by push_cast; ring) (by ring)]
   ring
 
-/-- **`𝐇_{1/2}` on the whole plane**: `𝐇_{1/2}(z) = (1 - cos z)/(√π (z/2)^{1/2})` for every
-complex `z`, with the principal power; both sides are `0` at `z = 0`. -/
+/-- *$`\mathbf{H}_{1/2}` on the whole plane*:
+$`\mathbf{H}_{1/2}(z) = (1 - \cos z)/(\sqrt{\pi} (z/2)^{1/2})` for every complex {lean}`z`, with the
+principal power; both sides are $`0` at $`z = 0`. -/
 theorem struveH_one_half_eq_div (z : ℂ) :
     struveH (1 / 2) z = (1 - cos z) / (√π * (z / 2) ^ (1 / 2 : ℂ)) := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -158,8 +175,9 @@ theorem struveH_one_half_eq_div (z : ℂ) :
     (by push_cast; ring) (by push_cast; ring) (by ring)]
   ring
 
-/-- **`𝐋_{1/2}` on the whole plane**: `𝐋_{1/2}(z) = (cosh z - 1)/(√π (z/2)^{1/2})` for every
-complex `z`, with the principal power; both sides are `0` at `z = 0`. -/
+/-- *$`\mathbf{L}_{1/2}` on the whole plane*:
+$`\mathbf{L}_{1/2}(z) = (\cosh z - 1)/(\sqrt{\pi} (z/2)^{1/2})` for every complex {lean}`z`, with
+the principal power; both sides are $`0` at $`z = 0`. -/
 theorem struveL_one_half_eq_div (z : ℂ) :
     struveL (1 / 2) z = (cosh z - 1) / (√π * (z / 2) ^ (1 / 2 : ℂ)) := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -173,8 +191,9 @@ theorem struveL_one_half_eq_div (z : ℂ) :
     (by push_cast; ring) (by push_cast; ring) (by ring)]
   ring
 
-/-- **`𝐋_{-1/2}` on the whole plane**: `𝐋_{-1/2}(z) = sinh z/(√π (z/2)^{1/2})` for every complex
-`z`, with the principal power; both sides are `0` at `z = 0`. -/
+/-- *$`\mathbf{L}_{-1/2}` on the whole plane*:
+$`\mathbf{L}_{-1/2}(z) = \sinh z/(\sqrt{\pi} (z/2)^{1/2})` for every complex {lean}`z`, with the
+principal power; both sides are $`0` at $`z = 0`. -/
 theorem struveL_neg_one_half_eq_sinh_div (z : ℂ) :
     struveL (-1 / 2) z = sinh z / (√π * (z / 2) ^ (1 / 2 : ℂ)) := by
   have h := struveL_neg_natCast_sub_one_half 0 z
@@ -194,14 +213,14 @@ private theorem cpow_two_div_pi_mul_one_half {z : ℂ} (hz : z ∈ slitPlane) :
   rw [← h]
   ring
 
-/-- **DLMF 11.4.5**: `𝐇_{1/2}(z) = (2/(πz))^{1/2} (1 - cos z)` on the slit plane. -/
+/-- *DLMF 11.4.5*: $`\mathbf{H}_{1/2}(z) = (2/(\pi z))^{1/2} (1 - \cos z)` on the slit plane. -/
 theorem struveH_half {z : ℂ} (hz : z ∈ slitPlane) :
     struveH (1 / 2) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * (1 - cos z) := by
   rw [struveH_one_half_eq_div, cpow_two_div_pi_mul_one_half hz, one_div_mul_eq_div]
 
-/-- **DLMF 11.4.9**: on the slit plane,
-`𝐇_{3/2}(z) = (2/(πz))^{1/2} (z/2 + 1/z - sin z - cos z/z)`, which is DLMF's
-`(z/(2π))^{1/2} (1 + 2/z²) - (2/(πz))^{1/2} (sin z + cos z/z)`. -/
+/-- *DLMF 11.4.9*: on the slit plane,
+$`\mathbf{H}_{3/2}(z) = (2/(\pi z))^{1/2} (z/2 + 1/z - \sin z - \cos z/z)`, which is DLMF's
+$`(z/(2\pi))^{1/2} (1 + 2/z^2) - (2/(\pi z))^{1/2} (\sin z + \cos z/z)`. -/
 theorem struveH_three_halves {z : ℂ} (hz : z ∈ slitPlane) :
     struveH (3 / 2) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * (z / 2 + 1 / z - sin z - cos z / z) := by
   have hr := struveH_sub_one_add_struveH_add_one (1 / 2) hz
@@ -217,7 +236,8 @@ theorem struveH_three_halves {z : ℂ} (hz : z ∈ slitPlane) :
   field_simp at hr ⊢
   linear_combination 2 * hr + 2 * z * hs
 
-/-- **DLMF 11.4.10**: `𝐇_{-3/2}(z) = (2/(πz))^{1/2} (cos z - sin z/z)` on the slit plane. -/
+/-- *DLMF 11.4.10*: $`\mathbf{H}_{-3/2}(z) = (2/(\pi z))^{1/2} (\cos z - \sin z/z)` on the slit
+plane. -/
 theorem struveH_neg_three_halves {z : ℂ} (hz : z ∈ slitPlane) :
     struveH (-3 / 2) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * (cos z - sin z / z) := by
   have hr := struveH_sub_one_add_struveH_add_one (-1 / 2) hz
@@ -233,9 +253,9 @@ theorem struveH_neg_three_halves {z : ℂ} (hz : z ∈ slitPlane) :
   field_simp at hr ⊢
   linear_combination hr + z * hn
 
-/-- **DLMF 11.4.11**: on the slit plane,
-`𝐋_{3/2}(z) = (2/(πz))^{1/2} (1/z - z/2 + sinh z - cosh z/z)`, which is DLMF's
-`-(z/(2π))^{1/2} (1 - 2/z²) + (2/(πz))^{1/2} (sinh z - cosh z/z)`. -/
+/-- *DLMF 11.4.11*: on the slit plane,
+$`\mathbf{L}_{3/2}(z) = (2/(\pi z))^{1/2} (1/z - z/2 + \sinh z - \cosh z/z)`, which is DLMF's
+$`-(z/(2\pi))^{1/2} (1 - 2/z^2) + (2/(\pi z))^{1/2} (\sinh z - \cosh z/z)`. -/
 theorem struveL_three_halves {z : ℂ} (hz : z ∈ slitPlane) :
     struveL (3 / 2) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * (1 / z - z / 2 + sinh z - cosh z / z) := by
   have hr := struveL_sub_one_sub_struveL_add_one (1 / 2) hz
@@ -251,7 +271,8 @@ theorem struveL_three_halves {z : ℂ} (hz : z ∈ slitPlane) :
   field_simp at hr ⊢
   linear_combination -2 * hr - 2 * z * hs
 
-/-- **DLMF 11.4.12**: `𝐋_{-3/2}(z) = (2/(πz))^{1/2} (cosh z - sinh z/z)` on the slit plane. -/
+/-- *DLMF 11.4.12*: $`\mathbf{L}_{-3/2}(z) = (2/(\pi z))^{1/2} (\cosh z - \sinh z/z)` on the slit
+plane. -/
 theorem struveL_neg_three_halves {z : ℂ} (hz : z ∈ slitPlane) :
     struveL (-3 / 2) z = (2 / (π * z)) ^ (1 / 2 : ℂ) * (cosh z - sinh z / z) := by
   have hr := struveL_sub_one_sub_struveL_add_one (-1 / 2) hz

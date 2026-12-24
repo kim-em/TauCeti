@@ -6,28 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The function `x ↦ x - ρ log x`
+# The function $`x \mapsto x - \rho \log x`
 
-For `ρ ≥ 0` the function `x ↦ x - ρ log x` is convex on `(0, ∞)`, with derivative `1 - ρ / x`;
-for `ρ > 0` it has its minimum at `x = ρ`. It is the building block of the first integrals of
-the SIR epidemic model and of the Lotka–Volterra equations. This file proves its tangent line
-inequality from `Real.log_le_sub_one_of_pos`, that it is strictly decreasing on `(0, ρ]` and
-strictly increasing on `[ρ, ∞)`, and that for `ρ > 0` its sublevel sets in `(0, ∞)` are compact,
-since it tends to `∞` both at `0` and at `∞`.
+For $`\rho \ge 0` the function $`x \mapsto x - \rho \log x` is convex on $`(0, \infty)`, with
+derivative $`1 - \rho / x`; for $`\rho > 0` it has its minimum at $`x = \rho`. It is the building
+block of the first integrals of the SIR epidemic model and of the Lotka–Volterra equations. This
+file proves its tangent line inequality from {name}`Real.log_le_sub_one_of_pos`, that it is strictly
+decreasing on $`(0, \rho]` and strictly increasing on $`[\rho, \infty)`, and that for $`\rho > 0`
+its sublevel sets in $`(0, \infty)` are compact, since it tends to $`\infty` both at $`0` and at
+$`\infty`.
 
 ## Main results
 
-* `Real.sub_mul_one_sub_div_le_sub_mul_log_sub_sub_mul_log`: the tangent line inequality at `a`.
-* `Real.sub_mul_one_sub_div_lt_sub_mul_log_sub_sub_mul_log`: its strict form for `b ≠ a`, `ρ > 0`.
-* `Real.strictAntiOn_sub_mul_log`: `x ↦ x - ρ log x` is strictly decreasing on `(0, ρ]`.
-* `Real.strictMonoOn_sub_mul_log`: for `ρ ≥ 0`, `x ↦ x - ρ log x` is strictly increasing on
-  `[ρ, ∞)`.
-* `Real.sub_mul_log_le_sub_mul_log`: for `ρ ≥ 0`, the value of `x ↦ x - ρ log x` at `ρ` is a lower
-  bound for it on `(0, ∞)`, and its minimum there when `ρ > 0`.
-* `Real.isCompact_setOf_sub_mul_log_le`: for `ρ > 0`, the sublevel sets of `x ↦ x - ρ log x` in
-  `(0, ∞)` are compact.
+* {forward}`Real.sub_mul_one_sub_div_le_sub_mul_log_sub_sub_mul_log`: the tangent line inequality at
+  $`a`.
+* {forward}`Real.sub_mul_one_sub_div_lt_sub_mul_log_sub_sub_mul_log`: its strict form for
+  $`b \ne a`, $`\rho > 0`.
+* {forward}`Real.strictAntiOn_sub_mul_log`: $`x \mapsto x - \rho \log x` is strictly decreasing on
+  $`(0, \rho]`.
+* {forward}`Real.strictMonoOn_sub_mul_log`: for $`\rho \ge 0`, $`x \mapsto x - \rho \log x` is
+  strictly increasing on $`[\rho, \infty)`.
+* {forward}`Real.sub_mul_log_le_sub_mul_log`: for $`\rho \ge 0`, the value of
+  $`x \mapsto x - \rho \log x` at $`\rho` is a lower bound for it on $`(0, \infty)`, and its minimum
+  there when $`\rho > 0`.
+* {forward}`Real.isCompact_setOf_sub_mul_log_le`: for $`\rho > 0`, the sublevel sets of
+  $`x \mapsto x - \rho \log x` in $`(0, \infty)` are compact.
 -/
 
 public section
@@ -36,7 +44,8 @@ open Set
 
 namespace Real
 
-/-- The tangent line inequality for the convex function `x ↦ x - ρ log x` at `a`. -/
+/-- The tangent line inequality for the convex function $`x \mapsto x - \rho \log x` at {lean}`a`.
+-/
 theorem sub_mul_one_sub_div_le_sub_mul_log_sub_sub_mul_log {ρ a b : ℝ} (hρ : 0 ≤ ρ) (ha : 0 < a)
     (hb : 0 < b) : (b - a) * (1 - ρ / a) ≤ (b - ρ * log b) - (a - ρ * log a) := by
   have hlog := log_le_sub_one_of_pos (div_pos hb ha)
@@ -47,7 +56,8 @@ theorem sub_mul_one_sub_div_le_sub_mul_log_sub_sub_mul_log {ρ a b : ℝ} (hρ :
   rw [hexp]
   linarith
 
-/-- The strict tangent line inequality for `x ↦ x - ρ log x` at `a`, for `ρ > 0` and `b ≠ a`. -/
+/-- The strict tangent line inequality for $`x \mapsto x - \rho \log x` at {lean}`a`, for
+$`\rho > 0` and $`b \ne a`. -/
 theorem sub_mul_one_sub_div_lt_sub_mul_log_sub_sub_mul_log {ρ a b : ℝ} (hρ : 0 < ρ) (ha : 0 < a)
     (hb : 0 < b) (hab : b ≠ a) : (b - a) * (1 - ρ / a) < (b - ρ * log b) - (a - ρ * log a) := by
   have hlog := log_lt_sub_one_of_pos (div_pos hb ha) (mt (div_eq_one_iff_eq ha.ne').1 hab)
@@ -58,7 +68,7 @@ theorem sub_mul_one_sub_div_lt_sub_mul_log_sub_sub_mul_log {ρ a b : ℝ} (hρ :
   rw [hexp]
   linarith
 
-/-- The function `x ↦ x - ρ log x` is strictly decreasing on `(0, ρ]`. -/
+/-- The function $`x \mapsto x - \rho \log x` is strictly decreasing on $`(0, \rho]`. -/
 theorem strictAntiOn_sub_mul_log (ρ : ℝ) : StrictAntiOn (fun x ↦ x - ρ * log x) (Ioc 0 ρ) := by
   intro x hx y hy hxy
   -- The tangent line at `y` puts the value at `x < y ≤ ρ` strictly above the value at `y`.
@@ -68,7 +78,8 @@ theorem strictAntiOn_sub_mul_log (ρ : ℝ) : StrictAntiOn (fun x ↦ x - ρ * l
   linarith [sub_mul_one_sub_div_lt_sub_mul_log_sub_sub_mul_log (hy.1.trans_le hy.2) hy.1 hx.1
     hxy.ne, mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 hxy.le) hnonpos]
 
-/-- For `ρ ≥ 0`, the function `x ↦ x - ρ log x` is strictly increasing on `[ρ, ∞)`. -/
+/-- For $`\rho \ge 0`, the function $`x \mapsto x - \rho \log x` is strictly increasing on
+$`[\rho, \infty)`. -/
 theorem strictMonoOn_sub_mul_log {ρ : ℝ} (hρ : 0 ≤ ρ) :
     StrictMonoOn (fun x ↦ x - ρ * log x) (Ici ρ) := by
   rcases hρ.eq_or_lt with rfl | hρ
@@ -83,9 +94,9 @@ theorem strictMonoOn_sub_mul_log {ρ : ℝ} (hρ : 0 ≤ ρ) :
   linarith [sub_mul_one_sub_div_lt_sub_mul_log_sub_sub_mul_log hρ hx₀ (hx₀.trans hxy) hxy.ne',
     mul_nonneg (sub_nonneg.2 hxy.le) hnonneg]
 
-/-- For `ρ ≥ 0`, the value of `x ↦ x - ρ log x` at `ρ` is a lower bound for it on `(0, ∞)`, and
-its minimum there when `ρ > 0`. (For `ρ = 0` the left side is `0` via `Real.log 0 = 0`, and this
-bound is not attained on `(0, ∞)`.) -/
+/-- For $`\rho \ge 0`, the value of $`x \mapsto x - \rho \log x` at {lean}`ρ` is a lower bound for
+it on $`(0, \infty)`, and its minimum there when $`\rho > 0`. (For $`\rho = 0` the left side is $`0`
+via {lean}`Real.log 0 = 0`, and this bound is not attained on $`(0, \infty)`.) -/
 theorem sub_mul_log_le_sub_mul_log {ρ x : ℝ} (hρ : 0 ≤ ρ) (hx : 0 < x) :
     ρ - ρ * log ρ ≤ x - ρ * log x := by
   rcases hρ.eq_or_lt with rfl | hρ
@@ -94,8 +105,8 @@ theorem sub_mul_log_le_sub_mul_log {ρ x : ℝ} (hρ : 0 ≤ ρ) (hx : 0 < x) :
   rw [div_self hρ.ne', sub_self, mul_zero] at h
   linarith
 
-/-- For `ρ > 0`, every sublevel set of `x ↦ x - ρ log x` in `(0, ∞)` is compact: it lies in the
-interval `[exp (-A / ρ), 2 A - (2 ρ - 2 ρ log (2 ρ))]`. -/
+/-- For $`\rho > 0`, every sublevel set of $`x \mapsto x - \rho \log x` in $`(0, \infty)` is
+compact: it lies in the interval $`[\exp (-A / \rho), 2 A - (2 \rho - 2 \rho \log (2 \rho))]`. -/
 theorem isCompact_setOf_sub_mul_log_le {ρ : ℝ} (hρ : 0 < ρ) (A : ℝ) :
     IsCompact {x : ℝ | 0 < x ∧ x - ρ * log x ≤ A} := by
   set I := Icc (exp (-A / ρ)) (2 * A - (2 * ρ - 2 * ρ * log (2 * ρ)))

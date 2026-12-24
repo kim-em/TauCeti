@@ -8,45 +8,52 @@ module
 public import TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Measure
 import TauCeti.MeasureTheory.Function.BoundedSupportExponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Chebyshev envelope functions as a Hilbert basis of `L²((-1, 1])`
+# The Chebyshev envelope functions as a Hilbert basis of $`L^2((-1, 1])`
 
-`TauCeti.chebyshevTHilbertBasis` carries the Chebyshev weight `(1-x²)^{-1/2}` in the *measure*: the
-bare normalized polynomials `Tₙ/√cₙ` are an orthonormal basis of `L²(measureT)`. This file supplies
-the other normalization, with the weight in the *function*: the envelope functions
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.HilbertBasis")}`TauCeti.chebyshevTHilbertBasis`
+carries the Chebyshev weight $`(1-x^2)^{-1/2}` in the _measure_: the bare normalized polynomials
+$`T_n/\sqrt{c}_n` are an orthonormal basis of $`L^2(\operatorname{measureT})`. This file supplies
+the other normalization, with the weight in the _function_: the envelope functions
 
-`τₙ(x) = Tₙ(x)·(1-x²)^{-1/4}/√cₙ`,  `c₀ = π`, `cₙ = π/2` for `n ≠ 0`,
+$`\tau_n(x) = T_n(x)\cdot(1-x^2)^{-1/4}/\sqrt{c}_n`,  $`c_0 = \pi`, $`c_n = \pi/2` for $`n \ne 0`,
 
-are an orthonormal basis of `L²((-1, 1]; dx)` for plain Lebesgue measure on the Chebyshev interval.
-That is the basis a Chebyshev expansion taken in an *unweighted* `L²` runs against.
+are an orthonormal basis of $`L^2((-1, 1]; dx)` for plain Lebesgue measure on the Chebyshev
+interval. That is the basis a Chebyshev expansion taken in an _unweighted_ $`L^2` runs against.
 
 Both normalizations come out of the same family-agnostic bridge. The basis here is
-`TauCeti.hilbertBasisOfOrthogonalSystem` at `μ = volume.restrict (Set.Ioc (-1) 1)`,
-`w x = (1-x²)^{-1/2}`, `f n = (T ℝ n).eval` and `c = TauCeti.chebyshevTNormSq`, so it exercises that
-bridge on a compact weighted measure rather than on the Gaussian. Its orthogonality input is
-Mathlib's, read off `measureT` through `Polynomial.Chebyshev.integral_measureT`; its completeness
-input is `TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`, whose one analytic hypothesis — a
-finite exponential moment — is free on a bounded interval.
+{name}`TauCeti.hilbertBasisOfOrthogonalSystem` at $`\mu = \operatorname{volume}|_{(-1, 1]}`,
+$`w x = (1-x^2)^{-1/2}`, $`f(n) = \operatorname{eval}(T_{\mathbb{R}}(n))` and
+{forward_lean}`c = TauCeti.chebyshevTNormSq`, so it exercises that bridge on a compact weighted
+measure rather than on the Gaussian. Its orthogonality input is Mathlib's, read off
+{name}`Polynomial.Chebyshev.measureT` through {name}`Polynomial.Chebyshev.integral_measureT`; its
+completeness input is {name}`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`, whose one
+analytic hypothesis — a finite exponential moment — is free on a bounded interval.
 
-The reference measure is `volume.restrict (Set.Ioc (-1) 1)` rather than Mathlib's `measureT`
-itself. The two are related by `TauCeti.chebyshevMeasureT_eq_withDensity`, which is what identifies
-this basis with `TauCeti.chebyshevTHilbertBasis` through the weight-change isometry; the
-orthogonality relation needed here is read off the public integral formula directly, which is all
-the bridge asks for.
+The reference measure is {lean}`MeasureTheory.volume.restrict (Set.Ioc (-1 : ℝ) 1)` rather than
+Mathlib's {name}`Polynomial.Chebyshev.measureT` itself. The two are related by
+{name}`TauCeti.chebyshevMeasureT_eq_withDensity`, which is what identifies this basis with
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.HilbertBasis")}`TauCeti.chebyshevTHilbertBasis`
+through the weight-change isometry; the orthogonality relation needed here is read off the public
+integral formula directly, which is all the bridge asks for.
 
 ## Main statements
 
-* `TauCeti.integral_eval_T_real_mul_eval_T_real_mul_chebyshevWeight` — the Chebyshev orthogonality
-  relation re-keyed to Lebesgue measure on `(-1, 1]`, with the weight in the integrand.
-* `TauCeti.integrable_exp_mul_abs_chebyshevWeight` — the weighted measure has every exponential
-  moment finite, the hypothesis the completeness theorem needs.
-* `TauCeti.integral_chebyshevTEnvelope_mul_chebyshevTEnvelope` — the envelope functions are
-  orthonormal for `dx` on `(-1, 1]`.
-* `TauCeti.chebyshevTEnvelopeHilbertBasis` — the basis itself.
-* `TauCeti.coeFn_chebyshevTEnvelopeHilbertBasis`, `TauCeti.coe_chebyshevTEnvelopeHilbertBasis` —
-  the anti-vacuity pins: the `n`-th basis vector really is `τₙ`, almost everywhere and as an `Lp`
-  vector.
+* {forward}`TauCeti.integral_eval_T_real_mul_eval_T_real_mul_chebyshevWeight` — the Chebyshev
+  orthogonality relation re-keyed to Lebesgue measure on $`(-1, 1]`, with the weight in the
+  integrand.
+* {forward}`TauCeti.integrable_exp_mul_abs_chebyshevWeight` — the weighted measure has every
+  exponential moment finite, the hypothesis the completeness theorem needs.
+* {forward}`TauCeti.integral_chebyshevTEnvelope_mul_chebyshevTEnvelope` — the envelope functions are
+  orthonormal for $`dx` on $`(-1, 1]`.
+* {forward}`TauCeti.chebyshevTEnvelopeHilbertBasis` — the basis itself.
+* {forward}`TauCeti.coeFn_chebyshevTEnvelopeHilbertBasis`,
+  {forward}`TauCeti.coe_chebyshevTEnvelopeHilbertBasis` — the anti-vacuity pins: the $`n`-th basis
+  vector really is $`\tau_n`, almost everywhere and as an {name}`MeasureTheory.Lp` vector.
 -/
 
 public section
@@ -57,13 +64,13 @@ open MeasureTheory Polynomial Polynomial.Chebyshev
 
 /-! ## The moments of the weight -/
 
-/-- **Finite exponential moments of the Chebyshev weight.** For every rate `a` the function
-`e^{a|x|}` is integrable against the weighted measure `w·(volume|_{(-1,1]})`. The measure lives on a
-bounded interval, so this is the bounded-support principle
-`MeasureTheory.Integrable.exp_abs_smul_of_ae_abs_le` applied to integrability of the weight
-itself, which is Mathlib's `Polynomial.Chebyshev.intervalIntegrable_sqrt_one_sub_sq_inv`.
+/-- *Finite exponential moments of the Chebyshev weight.* For every rate {lean}`a` the function
+$`e^{a|x|}` is integrable against the weighted measure $`w \cdot (\operatorname{volume}|_{(-1,1]})`.
+The measure lives on a bounded interval, so this is the bounded-support principle
+{name}`MeasureTheory.Integrable.exp_abs_smul_of_ae_abs_le` applied to integrability of the weight
+itself, which is Mathlib's {name}`Polynomial.Chebyshev.intervalIntegrable_sqrt_one_sub_sq_inv`.
 
-This is the single analytic hypothesis behind both the `L²` membership of the polynomials and the
+This is the single analytic hypothesis behind both the $`L^2` membership of the polynomials and the
 completeness of the family. -/
 theorem integrable_exp_mul_abs_chebyshevWeight (a : ℝ) :
     Integrable (fun x : ℝ => Real.exp (a * |x|))
@@ -78,10 +85,11 @@ theorem integrable_exp_mul_abs_chebyshevWeight (a : ℝ) :
     exact abs_le.mpr ⟨hx.1.le, hx.2⟩)
   simpa [ENNReal.toReal_ofReal (Real.sqrt_nonneg _), smul_eq_mul, mul_comm] using this
 
-/-- **The Chebyshev orthogonality relation on Lebesgue measure.** Mathlib's relation is stated
-against `measureT`; `Polynomial.Chebyshev.integral_measureT` rewrites it as an interval integral,
-which is exactly an integral against `volume.restrict (Set.Ioc (-1) 1)` with the weight moved into
-the integrand — the shape `TauCeti.hilbertBasisOfOrthogonalSystem` consumes. -/
+/-- *The Chebyshev orthogonality relation on Lebesgue measure.* Mathlib's relation is stated against
+{name}`measureT`; {name}`Polynomial.Chebyshev.integral_measureT` rewrites it as an interval
+integral, which is exactly an integral against
+{lean}`MeasureTheory.volume.restrict (Set.Ioc (-1 : ℝ) 1)` with the weight moved into the integrand
+— the shape {name}`TauCeti.hilbertBasisOfOrthogonalSystem` consumes. -/
 theorem integral_eval_T_real_mul_eval_T_real_mul_chebyshevWeight (m n : ℕ) :
     (∫ x, (T ℝ m).eval x * (T ℝ n).eval x * √(1 - x ^ 2)⁻¹
         ∂(volume.restrict (Set.Ioc (-1 : ℝ) 1)))
@@ -92,9 +100,10 @@ theorem integral_eval_T_real_mul_eval_T_real_mul_chebyshevWeight (m n : ℕ) :
 
 /-! ## The envelope functions -/
 
-/-- The `n`-th **Chebyshev envelope function** `τₙ(x) = Tₙ(x)·(1-x²)^{-1/4}/√cₙ`: the normalized
-Chebyshev mode `TauCeti.normalizedChebyshevT` multiplied by the square root of the Chebyshev
-weight, which is the weight-in-the-function counterpart of that mode. -/
+/-- The {lean}`n`-th *Chebyshev envelope function*
+$`\tau_n(x) = T_n(x)\cdot(1-x^2)^{-1/4}/\sqrt{c}_n`: the normalized Chebyshev mode
+{name}`TauCeti.normalizedChebyshevT` multiplied by the square root of the Chebyshev weight, which is
+the weight-in-the-function counterpart of that mode. -/
 noncomputable def chebyshevTEnvelope (n : ℕ) (x : ℝ) : ℝ :=
   normalizedChebyshevT n x * √(√(1 - x ^ 2)⁻¹)
 
@@ -104,16 +113,17 @@ theorem chebyshevTEnvelope_def (n : ℕ) (x : ℝ) :
     chebyshevTEnvelope n x = normalizedChebyshevT n x * √(√(1 - x ^ 2)⁻¹) :=
   chebyshevTEnvelope.eq_1 n x
 
-/-- The zeroth envelope function is the bare square root of the weight, normalized by `√π`. -/
+/-- The zeroth envelope function is the bare square root of the weight, normalized by $`\sqrt{\pi}`.
+-/
 theorem chebyshevTEnvelope_zero (x : ℝ) :
     chebyshevTEnvelope 0 x = √(√(1 - x ^ 2)⁻¹) / √Real.pi := by
   have h0 : (T ℝ (0 : ℕ)).eval x = 1 := by simp
   rw [chebyshevTEnvelope_def, normalizedChebyshevT_def, chebyshevTNormSq_zero, h0]
   ring
 
-/-- **The envelope functions are orthonormal for Lebesgue measure on `(-1, 1]`.** Multiplying two
-envelope functions restores the full weight, `√w·√w = w`, which returns the integral to the
-weighted orthogonality relation. -/
+/-- *The envelope functions are orthonormal for Lebesgue measure on $`(-1, 1]`.* Multiplying two
+envelope functions restores the full weight, $`\sqrt{w}\cdot\sqrt{w} = w`, which returns the
+integral to the weighted orthogonality relation. -/
 theorem integral_chebyshevTEnvelope_mul_chebyshevTEnvelope (m n : ℕ) :
     (∫ x, chebyshevTEnvelope m x * chebyshevTEnvelope n x
         ∂(volume.restrict (Set.Ioc (-1 : ℝ) 1)))
@@ -143,8 +153,9 @@ section Basis
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- The `MemLp` obligation for the Chebyshev family against its weight: the generic
-`TauCeti.memLp_two_bareNormalized` at `p n = Tₙ`, `c = TauCeti.chebyshevTNormSq`. -/
+/-- The {name (full := MeasureTheory.MemLp)}`MemLp` obligation for the Chebyshev family against its
+weight: the generic {name}`TauCeti.memLp_two_bareNormalized` at $`p n = T_n`,
+{forward_lean}`c = TauCeti.chebyshevTNormSq`. -/
 private theorem memLp_normalizedChebyshevT_weighted (n : ℕ) :
     MemLp (fun x : ℝ => (algebraMap ℝ 𝕜)
         ((T ℝ n).eval x / √(chebyshevTNormSq n))) 2
@@ -153,10 +164,12 @@ private theorem memLp_normalizedChebyshevT_weighted (n : ℕ) :
   memLp_two_bareNormalized (𝕜 := 𝕜) ⟨1, one_pos, integrable_exp_mul_abs_chebyshevWeight 1⟩
     (fun n => T ℝ n) chebyshevTNormSq n
 
-/-- **The Chebyshev envelope functions are a Hilbert basis of `L²((-1, 1]; dx)`.** It is the
+/-- *The Chebyshev envelope functions are a Hilbert basis of $`L^2((-1, 1]; dx)`.* It is the
 weight-in-the-function normalization, assembled from the same bridge as the weight-in-the-measure
-basis `TauCeti.chebyshevTHilbertBasis`: orthonormality from the Chebyshev orthogonality relation,
-completeness from moment determinacy applied to the exact-degree family `Tₙ`. -/
+basis
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.HilbertBasis")}`TauCeti.chebyshevTHilbertBasis`:
+orthonormality from the Chebyshev orthogonality relation, completeness from moment determinacy
+applied to the exact-degree family $`T_n`. -/
 noncomputable def chebyshevTEnvelopeHilbertBasis :
     HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (volume.restrict (Set.Ioc (-1 : ℝ) 1))) :=
   hilbertBasisOfOrthogonalSystem (𝕜 := 𝕜) (fun n x => (T ℝ n).eval x)
@@ -169,8 +182,8 @@ noncomputable def chebyshevTEnvelopeHilbertBasis :
       chebyshevTNormSq_pos ⟨1, one_pos, integrable_exp_mul_abs_chebyshevWeight 1⟩
       (memLp_normalizedChebyshevT_weighted 𝕜))
 
-/-- **The basis vectors are the envelope functions.** Without this the construction would only
-exhibit *some* Hilbert basis of `L²((-1, 1])`; here each vector is pinned to `τₙ`. -/
+/-- *The basis vectors are the envelope functions.* Without this the construction would only
+exhibit _some_ Hilbert basis of $`L^2((-1, 1])`; here each vector is pinned to $`\tau_n`. -/
 theorem coeFn_chebyshevTEnvelopeHilbertBasis (n : ℕ) :
     ⇑(chebyshevTEnvelopeHilbertBasis 𝕜 n)
       =ᵐ[volume.restrict (Set.Ioc (-1 : ℝ) 1)]
@@ -181,31 +194,31 @@ theorem coeFn_chebyshevTEnvelopeHilbertBasis (n : ℕ) :
   congr 1
   ring
 
-/-- Each envelope function lies in `L²((-1, 1]; dx)`. It is the representative of a basis vector,
-so this is read off the basis rather than re-proved: the `L²` membership is exactly what the
-weighted `MemLp` obligation of the bridge already established, transported by
-`TauCeti.coeFn_chebyshevTEnvelopeHilbertBasis`. -/
+/-- Each envelope function lies in $`L^2((-1, 1]; dx)`. It is the representative of a basis vector,
+so this is read off the basis rather than re-proved: the $`L^2` membership is exactly what the
+weighted {name (full := MeasureTheory.MemLp)}`MemLp` obligation of the bridge already established,
+transported by {name}`TauCeti.coeFn_chebyshevTEnvelopeHilbertBasis`. -/
 theorem memLp_two_algebraMap_chebyshevTEnvelope (n : ℕ) :
     MemLp (fun x : ℝ => (algebraMap ℝ 𝕜) (chebyshevTEnvelope n x)) 2
       (volume.restrict (Set.Ioc (-1 : ℝ) 1)) :=
   MemLp.ae_eq (coeFn_chebyshevTEnvelopeHilbertBasis 𝕜 n)
     (Lp.memLp (chebyshevTEnvelopeHilbertBasis 𝕜 n))
 
-/-- The `n`-th envelope function as a vector of `L²((-1, 1]; dx)`. -/
+/-- The {lean}`n`-th envelope function as a vector of $`L^2((-1, 1]; dx)`. -/
 noncomputable def chebyshevTEnvelopeLp (n : ℕ) :
     Lp 𝕜 2 (volume.restrict (Set.Ioc (-1 : ℝ) 1)) :=
   (memLp_two_algebraMap_chebyshevTEnvelope 𝕜 n).toLp _
 
-/-- The `Lp` representative of `TauCeti.chebyshevTEnvelopeLp` is the expected scalar-cast envelope
-function. -/
+/-- The {name}`MeasureTheory.Lp` representative of {name}`TauCeti.chebyshevTEnvelopeLp` is the
+expected scalar-cast envelope function. -/
 theorem coeFn_chebyshevTEnvelopeLp (n : ℕ) :
     ⇑(chebyshevTEnvelopeLp 𝕜 n) =ᵐ[volume.restrict (Set.Ioc (-1 : ℝ) 1)]
       fun x => (algebraMap ℝ 𝕜) (chebyshevTEnvelope n x) :=
   MemLp.coeFn_toLp _
 
-/-- **The basis is the envelope family, as an equality of `ℕ`-indexed families of `L²` vectors.** It
-upgrades the almost-everywhere `TauCeti.coeFn_chebyshevTEnvelopeHilbertBasis` to an identity of `Lp`
-vectors. -/
+/-- *The basis is the envelope family, as an equality of $`\mathbb{N}`-indexed families of $`L^2`
+vectors.* It upgrades the almost-everywhere {name}`TauCeti.coeFn_chebyshevTEnvelopeHilbertBasis` to
+an identity of {name}`MeasureTheory.Lp` vectors. -/
 @[simp]
 theorem coe_chebyshevTEnvelopeHilbertBasis :
     ⇑(chebyshevTEnvelopeHilbertBasis 𝕜) = chebyshevTEnvelopeLp 𝕜 := by
@@ -213,7 +226,7 @@ theorem coe_chebyshevTEnvelopeHilbertBasis :
   exact Lp.ext ((coeFn_chebyshevTEnvelopeHilbertBasis 𝕜 n).trans
     (coeFn_chebyshevTEnvelopeLp 𝕜 n).symm)
 
-/-- The envelope functions are orthonormal in `L²((-1, 1]; dx)`. -/
+/-- The envelope functions are orthonormal in $`L^2((-1, 1]; dx)`. -/
 theorem orthonormal_chebyshevTEnvelopeLp : Orthonormal 𝕜 (chebyshevTEnvelopeLp 𝕜) := by
   rw [← coe_chebyshevTEnvelopeHilbertBasis]
   exact (chebyshevTEnvelopeHilbertBasis 𝕜).orthonormal

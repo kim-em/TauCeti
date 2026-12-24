@@ -8,32 +8,38 @@ module
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 import Mathlib.Analysis.Convex.Jensen
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sums of `negMulLog`: the maximum and the mixing bound
+# Sums of {forward_lean (ns := Real)}`negMulLog`: the maximum and the mixing bound
 
-For nonnegative weights `x i`, the sum `∑ i, negMulLog (x i)` is the Shannon entropy of the
-weights when they sum to `1`, in nats. This file records bounds on such sums, stated for
-weights of arbitrary total mass where possible.
+For nonnegative weights $`x(i)`, the sum $`\sum_i \operatorname{negMulLog}(x(i))` is the Shannon
+entropy of the weights when they sum to $`1`, in nats. This file records bounds on such sums, stated
+for weights of arbitrary total mass where possible.
 
 ## Main results
 
-* `Real.sum_negMulLog_le`: for `x ≥ 0` on a finset `s`,
-  `∑ i ∈ s, negMulLog (x i) ≤ negMulLog (∑ i ∈ s, x i) + (∑ i ∈ s, x i) * log #s`. For weights
-  summing to `1` this is the bound `H(x) ≤ log #s` of the entropy by the logarithm of the number
-  of points.
-* `Real.sum_negMulLog_le_of_eq_zero`: for `x ≥ 0` on a finite type with `n` elements and
-  `x j = 0` for some `j`, `∑ i, negMulLog (x i) ≤ negMulLog (∑ x) + (∑ x) * log (n - 1)`.
-* `Real.sum_negMulLog_add_sum_negMulLog_le`: for `x, y ≥ 0` with `∑ x + ∑ y = 1`,
-  `∑ negMulLog (x i) + ∑ negMulLog (y i) ≤ ∑ negMulLog (x i + y i) + binEntropy (∑ x)`. With
-  `X = ∑ x` and `Y = 1 - X`, the left side is `X H(x / X) + Y H(y / Y) + binEntropy X`, so this is
-  the concavity of the entropy: the entropy of the mixture `X (x / X) + Y (y / Y)` is at least the
-  average `X H(x / X) + Y H(y / Y)` of the entropies.
+* {forward}`Real.sum_negMulLog_le`: for $`x \ge 0` on a finset $`s`,
+  $`\sum_{i \in s} \operatorname{negMulLog}(x(i)) \le \operatorname{negMulLog}\left(\sum_{i \in s} x(i)\right) + \left(\sum_{i \in s} x(i)\right) \cdot \log \#s`.
+  For weights summing to $`1` this is the bound $`H(x) \le \log \#s` of the entropy by the logarithm
+  of the number of points.
+* {forward}`Real.sum_negMulLog_le_of_eq_zero`: for $`x \ge 0` on a finite type with $`n` elements
+  and $`x(j) = 0` for some $`j`,
+  $`\sum_i \operatorname{negMulLog}(x(i)) \le \operatorname{negMulLog}\left(\sum x\right) + \left(\sum x\right) \cdot \log(n - 1)`.
+* {forward}`Real.sum_negMulLog_add_sum_negMulLog_le`: for $`x, y \ge 0` with $`\sum x + \sum y = 1`,
+  $`\sum \operatorname{negMulLog}(x(i)) + \sum \operatorname{negMulLog}(y(i)) \le \sum \operatorname{negMulLog}(x(i) + y(i)) + \operatorname{binEntropy}\left(\sum x\right)`.
+  With $`X = \sum x` and $`Y = 1 - X`, the left side is
+  $`X H(x / X) + Y H(y / Y) + \operatorname{binEntropy}(X)`, so this is the concavity of the
+  entropy: the entropy of the mixture $`X(x / X) + Y(y / Y)` is at least the average
+  $`X H(x / X) + Y H(y / Y)` of the entropies.
 
-The first bound is Jensen's inequality for the concave function `negMulLog` with equal weights,
-and the second is the first on the complement of a point; the third is the concavity inequality
-of `negMulLog` at each index, with the weights `X` and `Y` at the points `x i / X` and `y i / Y`,
-summed by `Real.mul_sum_negMulLog_div`.
+The first bound is Jensen's inequality for the concave function
+{forward_lean (ns := Real)}`negMulLog` with equal weights, and the second is the first on the
+complement of a point; the third is the concavity inequality of
+{forward_lean (ns := Real)}`negMulLog` at each index, with the weights $`X` and $`Y` at the points
+$`x(i) / X` and $`y(i) / Y`, summed by {name}`Real.mul_sum_negMulLog_div`.
 -/
 
 public section
@@ -42,16 +48,17 @@ open Finset
 
 namespace Real
 
-/-- On the nonnegative reals, `negMulLog` vanishes exactly at zero and one. -/
+/-- On the nonnegative reals, {name}`negMulLog` vanishes exactly at zero and one. -/
 theorem negMulLog_eq_zero_iff {x : ℝ} (hx : 0 ≤ x) : negMulLog x = 0 ↔ x = 0 ∨ x = 1 := by
   have h : x ≠ -1 := ne_of_gt (neg_one_lt_zero.trans_le hx)
   simp [negMulLog, log_eq_zero, h]
 
 variable {ι : Type*}
 
-/-- The sum of `negMulLog` over a finset `s` of nonnegative weights `x` is at most
-`negMulLog (∑ x) + (∑ x) * log #s`. For weights summing to `1` this is the bound of the Shannon
-entropy by the logarithm of the number of points. For the empty finset both sides are `0`. -/
+/-- The sum of {name}`negMulLog` over a finset {lean}`s` of nonnegative weights {lean}`x` is at most
+$`\operatorname{negMulLog}\left(\sum x\right) + \left(\sum x\right) \cdot \log \#s`. For weights
+summing to $`1` this is the bound of the Shannon entropy by the logarithm of the number of points.
+For the empty finset both sides are $`0`. -/
 theorem sum_negMulLog_le {s : Finset ι} {x : ι → ℝ} (hx : ∀ i ∈ s, 0 ≤ x i) :
     ∑ i ∈ s, negMulLog (x i) ≤ negMulLog (∑ i ∈ s, x i) + (∑ i ∈ s, x i) * log #s := by
   rcases s.eq_empty_or_nonempty with rfl | hs
@@ -73,9 +80,9 @@ theorem sum_negMulLog_le {s : Finset ι} {x : ι → ℝ} (hx : ∀ i ∈ s, 0 �
         field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left hJ hc.le
 
-/-- If nonnegative weights `x` on a finite type with `n` elements vanish at some point, then
-`∑ i, negMulLog (x i) ≤ negMulLog (∑ x) + (∑ x) * log (n - 1)`: for weights summing to `1`, the
-Shannon entropy is at most `log (n - 1)`. -/
+/-- If nonnegative weights {lean}`x` on a finite type with $`n` elements vanish at some point, then
+$`\sum_i \operatorname{negMulLog}(x(i)) \le \operatorname{negMulLog}\left(\sum x\right) + \left(\sum x\right) \cdot \log(n - 1)`:
+for weights summing to $`1`, the Shannon entropy is at most $`\log (n - 1)`. -/
 theorem sum_negMulLog_le_of_eq_zero [Fintype ι] {x : ι → ℝ} (hx : ∀ i, 0 ≤ x i) {j : ι}
     (hj : x j = 0) :
     ∑ i, negMulLog (x i) ≤
@@ -85,11 +92,11 @@ theorem sum_negMulLog_le_of_eq_zero [Fintype ι] {x : ι → ℝ} (hx : ∀ i, 0
   rwa [sum_erase _ (by rw [hj, negMulLog_zero]), sum_erase _ hj, card_erase_of_mem (mem_univ j),
     card_univ, Nat.cast_pred (Fintype.card_pos_iff.2 ⟨j⟩)] at h
 
-/-- The **mixing bound** for `negMulLog`: for nonnegative weights `x` and `y` on a finite type
-with `∑ x + ∑ y = 1`,
-`∑ negMulLog (x i) + ∑ negMulLog (y i) ≤ ∑ negMulLog (x i + y i) + binEntropy (∑ x)`.
-Equivalently, the Shannon entropy of a mixture of two probability vectors with weights `X` and
-`1 - X` is at least the average of their entropies. -/
+/-- The *mixing bound* for {name}`negMulLog`: for nonnegative weights {lean}`x` and {lean}`y` on a
+finite type with $`\sum x + \sum y = 1`,
+$`\sum \operatorname{negMulLog}(x(i)) + \sum \operatorname{negMulLog}(y(i)) \le \sum \operatorname{negMulLog}(x(i) + y(i)) + \operatorname{binEntropy}\left(\sum x\right)`.
+Equivalently, the Shannon entropy of a mixture of two probability vectors with weights $`X` and
+$`1 - X` is at least the average of their entropies. -/
 theorem sum_negMulLog_add_sum_negMulLog_le [Fintype ι] {x y : ι → ℝ} (hx : ∀ i, 0 ≤ x i)
     (hy : ∀ i, 0 ≤ y i) (hxy : ∑ i, x i + ∑ i, y i = 1) :
     ∑ i, negMulLog (x i) + ∑ i, negMulLog (y i) ≤

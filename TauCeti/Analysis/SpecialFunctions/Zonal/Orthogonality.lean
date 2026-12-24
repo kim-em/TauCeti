@@ -9,44 +9,51 @@ public import TauCeti.Analysis.SpecialFunctions.Jacobi.Orthogonality
 public import TauCeti.Analysis.SpecialFunctions.Zonal.Polynomial
 public import TauCeti.RingTheory.MvPolynomial.Harmonic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality of the zonal polynomials
 
-For `n ≥ 2` the normalized zonal polynomials `ω_{n,l}` of `SO(n)` (`TauCeti.zonalPolynomial`) are
-orthogonal on `(-1, 1)` for the weight `(1 - t²)^{(n-3)/2}`, the density of the coordinate
-`t = ⟪η, x⟫` of a point `x` of the unit sphere of `ℝⁿ`, and
+For $`n \ge 2` the normalized zonal polynomials $`\omega_{n,l}` of $`\operatorname{SO}(n)`
+({name}`TauCeti.zonalPolynomial`) are orthogonal on $`(-1, 1)` for the weight
+$`(1 - t^2)^{(n-3)/2}`, the density of the coordinate $`t = \langle \eta, x \rangle` of a point $`x`
+of the unit sphere of $`\mathbb{R}^n`, and
 
-`c_n ∫_{-1}^{1} ω_{n,l}(t) ω_{n,l'}(t) (1 - t²)^{(n-3)/2} dt = δ_{l,l'} / dim H_l`,
+$`c_n \int_{-1}^1 \omega_{n,l}(t) \omega_{n,l'}(t) (1 - t^2)^{(n-3)/2} dt = \delta_{l,l'} / \dim H_l`,
 
-with `c_n = Γ(n/2) / (√π Γ((n - 1)/2))` the constant that gives the weight total mass `1`, and
-`H_l` the space of harmonic homogeneous polynomials of degree `l` in `n` variables.
+with $`c_n = \Gamma(n/2) / (\sqrt{\pi} \Gamma((n - 1)/2))` the constant that gives the weight total
+mass $`1`, and $`H_l` the space of harmonic homogeneous polynomials of degree $`l` in $`n`
+variables.
 
-The zonal polynomial is the Jacobi polynomial with both parameters `(n - 3)/2`, divided by its
-value at `1`: the two sides have proportional derivatives, for the dimensions `n` and `n + 2`, and
-agree at `1`. The relation therefore follows from the orthogonality of the Jacobi polynomials,
-and the constant from Legendre's duplication formula and the factorial formula for `dim H_l`. The
-case `n = 2` (Chebyshev polynomials, parameters `-1/2`) is included. No measure on the sphere is
+The zonal polynomial is the Jacobi polynomial with both parameters $`(n - 3)/2`, divided by its
+value at $`1`: the two sides have proportional derivatives, for the dimensions $`n` and $`n + 2`,
+and agree at $`1`. The relation therefore follows from the orthogonality of the Jacobi polynomials,
+and the constant from Legendre's duplication formula and the factorial formula for $`\dim H_l`. The
+case $`n = 2` (Chebyshev polynomials, parameters $`-1/2`) is included. No measure on the sphere is
 used.
 
 ## Main result
 
-* `TauCeti.integral_zonalPolynomial_mul_zonalPolynomial`: the orthogonality relation.
+* {forward}`TauCeti.integral_zonalPolynomial_mul_zonalPolynomial`: the orthogonality relation.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §9.3.8 (1)–(3), pp. 62–63.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984,
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984,
   (9.4.10)–(9.4.11), p. 335.
-* A. U. Klimyk and N. Ja. Vilenkin, *Representations of Lie groups and special functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia of Mathematical
+* A. U. Klimyk and N. Ja. Vilenkin, _Representations of Lie groups and special functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia of Mathematical
   Sciences 59, Springer, 1995, Chapter 3, §1.10 (29), p. 192.
 
-The orthogonality relation is adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), `SFVK/Spheres/Addition.lean`
-(`integral_zonalPolynomial_mul_zonalPolynomial`), where it is deduced from the orthogonality of the
-Gegenbauer and Chebyshev polynomials and the total mass of the sphere; the proof here is different.
+The orthogonality relation is adapted from B. Braams,
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK)
+({url}`https://github.com/bjbraams/lean-SFVK`), the file SFVK/Spheres/Addition.lean
+({forward (full := TauCeti.integral_zonalPolynomial_mul_zonalPolynomial)}`integral_zonalPolynomial_mul_zonalPolynomial`),
+where it is deduced from the orthogonality of the Gegenbauer and Chebyshev polynomials and the total
+mass of the sphere; the proof here is different.
 -/
 
 public section
@@ -113,11 +120,11 @@ private theorem mul_sq_mul_jacobiNormSq {n : ℕ} (hn : 2 ≤ n) (l : ℕ) :
     linear_combination
       (Module.finrank ℝ (MvPolynomial.harmonicSubmodule (Fin n) ℝ l) : ℝ) * l ! * hdup + √π * hd
 
-/-- **Orthogonality of the zonal polynomials** (Vilenkin–Klimyk, Vol. 2, §9.3.8 (1), p. 63;
-Wawrzyńczyk (9.4.10), p. 335). For `n ≥ 2`,
-`c_n ∫_{-1}^{1} ω_{n,l} ω_{n,l'} (1 - t²)^{(n-3)/2} dt = δ_{l,l'} / dim H_l`, with
-`c_n = Γ(n/2) / (√π Γ((n - 1)/2))` and `H_l` the harmonic homogeneous polynomials of degree `l` in
-`n` variables. -/
+/-- *Orthogonality of the zonal polynomials* (Vilenkin–Klimyk, Vol. 2, §9.3.8 (1), p. 63;
+Wawrzyńczyk (9.4.10), p. 335). For $`n \ge 2`,
+$`c_n \int_{-1}^1 \omega_{n,l} \omega_{n,l'} (1 - t^2)^{(n-3)/2} dt = \delta_{l,l'} / \dim H_l`,
+with $`c_n = \Gamma(n/2) / (\sqrt{\pi} \Gamma((n - 1)/2))` and $`H_l` the harmonic homogeneous
+polynomials of degree {lean}`l` in {lean}`n` variables. -/
 theorem integral_zonalPolynomial_mul_zonalPolynomial {n : ℕ} (hn : 2 ≤ n) (l l' : ℕ) :
     Gamma ((n : ℝ) / 2) / (√π * Gamma (((n : ℝ) - 1) / 2)) * ∫ t in Ioo (-1 : ℝ) 1,
         (zonalPolynomial n l).eval t * (zonalPolynomial n l').eval t *

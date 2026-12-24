@@ -9,20 +9,23 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso true
+
 /-!
 # Endpoint variation of complex power kernels
 
-On `[1, ∞)`, the interval kernel `(b^s - a^s) / s` has norm at most the length of the
-interval if `Re s ≤ 1`. In an explicit formula this pays for rounding endpoints without
-introducing a reciprocal of the magnitude of a zero near the origin.
+On $`[1, \infty)`, the interval kernel $`(b^s - a^s) / s` has norm at most the length of the
+interval if $`\operatorname{Re} s \le 1`. In an explicit formula this pays for rounding endpoints
+without introducing a reciprocal of the magnitude of a zero near the origin.
 -/
 
 public section
 
 namespace Complex
 
-/-- On an interval above one and for `Re s ≤ 1`, the norm of the power difference divided by
-`s` is at most the interval length. The bound is uniform as `s` approaches zero. -/
+/-- On an interval above one and for $`\operatorname{Re} s \le 1`, the norm of the power difference
+divided by {lean}`s` is at most the interval length. The bound is uniform as {lean}`s` approaches
+zero. -/
 theorem norm_ofReal_cpow_sub_ofReal_cpow_div_le_sub {a b : ℝ} (ha : 1 ≤ a) (hab : a ≤ b)
     {s : ℂ} (hs : s.re ≤ 1) : ‖((b : ℂ) ^ s - (a : ℂ) ^ s) / s‖ ≤ b - a := by
   by_cases hs₀ : s = 0

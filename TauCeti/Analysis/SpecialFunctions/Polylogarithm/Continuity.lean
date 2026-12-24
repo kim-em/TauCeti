@@ -12,45 +12,58 @@ import TauCeti.Analysis.Complex.UpperLogContinuity
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.RadialIntegrand
 import TauCeti.MeasureTheory.Function.DeLaValleePoussin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of integer-weight polylogarithms
 
-In weights `n ≥ 2`, the logarithmic radial integral defining `TauCeti.Polylog.polylog n` is
-uniformly integrable on `(0, 1]` over bounded complex parameter families. Combining uniform
-integrability with almost-everywhere convergence of Mathlib's principal logarithm yields both
-unrestricted continuity away from the pole and branch cut (including at `z = 1` when `2 ≤ n` and
-hence on the entire closed unit disc) and continuity within the closed lower half-plane.
+In weights $`n \ge 2`, the logarithmic radial integral defining
+{forward_lean}`TauCeti.Polylog.polylog n` is uniformly integrable on $`(0, 1]` over bounded complex
+parameter families. Combining uniform integrability with almost-everywhere convergence of Mathlib's
+principal logarithm yields both unrestricted continuity away from the pole and branch cut (including
+at $`z = 1` when $`2 \le n` and hence on the entire closed unit disc) and continuity within the
+closed lower half-plane.
 
 Specifically:
-* Unrestricted continuity (`TauCeti.Polylog.continuousAt_polylog`): `polylog n` is continuous at
-  `z` whenever `z ≠ 1 ∨ 2 ≤ n` and `n ≤ 0 ∨ z.im ≠ 0 ∨ z.re ≤ 1`. In particular, continuity at
-  `z = 1` holds only for weights `2 ≤ n` (for `n ≤ 1`, `z = 1` is a pole or logarithmic
-  singularity): for `n ≤ 0` and `z ≠ 1`, continuity comes from rationality
-  (`analyticAt_polylog_neg_nat`); for `n ≥ 1` and `z ≠ 1` off `[1, ∞)` it comes from holomorphy on
-  the slit plane (`analyticAt_polylog`); and at `z = 1` in weights `n ≥ 2` every radial argument
-  `1 - t` with `t ∈ (0, 1)` lies in the open slit plane. In particular `polylog n` is continuous
-  on the closed unit disc (`TauCeti.Polylog.continuousOn_polylog_closedBall`) for `2 ≤ n`.
-* Closed lower half-plane continuity (`TauCeti.Polylog.continuousWithinAt_polylog_im_nonpos`):
-  within `{w | w.im ≤ 0}`, `polylog n` is continuous at every `z` satisfying `z ≠ 1 ∨ 2 ≤ n`
-  (again continuity at `z = 1` requires `2 ≤ n`), since `1 - t z` lies in the closed upper
-  half-plane where Mathlib's principal logarithm is continuous away from `0` and `1 - t z` vanishes
-  at most once on `(0, 1]`.
+* Unrestricted continuity ({forward}`TauCeti.Polylog.continuousAt_polylog`):
+  {forward_lean (ns := TauCeti.Polylog)}`polylog n` is continuous at $`z` whenever
+  $`z \ne 1 \lor 2 \le n` and
+  {forward_lean (ns := TauCeti.Polylog)}`(n : ℤ) ≤ 0 ∨ (z : ℂ).im ≠ 0 ∨ z.re ≤ 1`. In particular,
+  continuity at $`z = 1` holds only for weights $`2 \le n` (for $`n \le 1`, $`z = 1` is a pole or
+  logarithmic singularity): for $`n \le 0` and $`z \ne 1`, continuity comes from rationality
+  ({name (full := TauCeti.Polylog.analyticAt_polylog_neg_nat)}`analyticAt_polylog_neg_nat`); for
+  $`n \ge 1` and $`z \ne 1` off $`[1, \infty)` it comes from holomorphy on the slit plane
+  ({name (full := TauCeti.Polylog.analyticAt_polylog)}`analyticAt_polylog`); and at $`z = 1` in
+  weights $`n \ge 2` every radial argument $`1 - t` with $`t \in (0, 1)` lies in the open slit
+  plane. In particular {forward_lean (ns := TauCeti.Polylog)}`polylog n` is continuous on the closed
+  unit disc ({forward}`TauCeti.Polylog.continuousOn_polylog_closedBall`) for $`2 \le n`.
+* Closed lower half-plane continuity
+  ({forward}`TauCeti.Polylog.continuousWithinAt_polylog_im_nonpos`): within
+  {lean}`{w : ℂ | w.im ≤ 0}`, {forward_lean (ns := TauCeti.Polylog)}`polylog n` is continuous at
+  every $`z` satisfying $`z \ne 1 \lor 2 \le n` (again continuity at $`z = 1` requires $`2 \le n`),
+  since $`1 - t z` lies in the closed upper half-plane where Mathlib's principal logarithm is
+  continuous away from $`0` and $`1 - t z` vanishes at most once on $`(0, 1]`.
 
 ## Main declarations
 
-* `TauCeti.Polylog.continuousAt_polylog`: unrestricted continuity of `polylog n` for
-  `z ≠ 1 ∨ 2 ≤ n` and `n ≤ 0 ∨ z.im ≠ 0 ∨ z.re ≤ 1`.
-* `TauCeti.Polylog.continuousOn_polylog_closedBall`: `polylog n` is continuous on
-  `Metric.closedBall 0 1` for `2 ≤ n`.
-* `TauCeti.Polylog.continuousWithinAt_polylog_im_nonpos`: continuity of `polylog n` within the
-  closed lower half-plane `{w | w.im ≤ 0}` for `z ≠ 1 ∨ 2 ≤ n`.
-* `TauCeti.Polylog.continuous_polylog_ofReal`: for `2 ≤ n`, `x ↦ polylog n x` is continuous on the
-  whole real line, the cut `(1, ∞)` included.
+* {forward}`TauCeti.Polylog.continuousAt_polylog`: unrestricted continuity of
+  {forward_lean (ns := TauCeti.Polylog)}`polylog n` for $`z \ne 1 \lor 2 \le n` and
+  {forward_lean (ns := TauCeti.Polylog)}`(n : ℤ) ≤ 0 ∨ (z : ℂ).im ≠ 0 ∨ z.re ≤ 1`.
+* {forward}`TauCeti.Polylog.continuousOn_polylog_closedBall`:
+  {forward_lean (ns := TauCeti.Polylog)}`polylog n` is continuous on {lean}`Metric.closedBall 0 1`
+  for $`2 \le n`.
+* {forward}`TauCeti.Polylog.continuousWithinAt_polylog_im_nonpos`: continuity of
+  {forward_lean (ns := TauCeti.Polylog)}`polylog n` within the closed lower half-plane
+  {lean}`{w : ℂ | w.im ≤ 0}` for $`z \ne 1 \lor 2 \le n`.
+* {forward}`TauCeti.Polylog.continuous_polylog_ofReal`: for $`2 \le n`,
+  {forward_lean (ns := TauCeti.Polylog)}`fun x : ℝ ↦ polylog (n : ℤ) x` is continuous on the whole
+  real line, the cut $`(1, \infty)` included.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §1.4, p. 51.
 -/
 
@@ -61,8 +74,8 @@ open scoped Topology
 
 namespace TauCeti.Polylog
 
-/-- Vitali convergence for the radial integral of `polylog (k + 2)` along a countably generated
-filter when `Log (1 - t z)` converges almost everywhere on `(0, 1]`. -/
+/-- Vitali convergence for the radial integral of {lean}`polylog (k + 2)` along a countably
+generated filter when $`\operatorname{Log}(1 - t z)` converges almost everywhere on $`(0, 1]`. -/
 private lemma tendsto_polylog_nat_add_two_of_ae_tendsto {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] (k : ℕ) {z : ι → ℂ} {z₀ : ℂ} (hz : Tendsto z l (𝓝 z₀))
     (hlog : ∀ᵐ t : ℝ ∂volume.restrict (Ioc 0 1),
@@ -97,8 +110,9 @@ private lemma tendsto_polylog_nat_add_two_of_ae_tendsto {ι : Type*} {l : Filter
   simpa only [Function.comp_def, polylog_nat_add_two, intervalIntegral.integral_of_le zero_le_one,
     F, f, w] using hint
 
-/-- Every integer-weight polylogarithm `polylog n` is continuous at `z` whenever `z ≠ 1 ∨ 2 ≤ n`
-and `n ≤ 0 ∨ z.im ≠ 0 ∨ z.re ≤ 1`. Continuity at `z = 1` requires `2 ≤ n`. -/
+/-- Every integer-weight polylogarithm {lean}`polylog n` is continuous at {lean}`z` whenever
+$`z \ne 1 \lor 2 \le n` and {lean}`n ≤ 0 ∨ z.im ≠ 0 ∨ z.re ≤ 1`. Continuity at $`z = 1` requires
+$`2 \le n`. -/
 theorem continuousAt_polylog {n : ℤ} {z : ℂ} (hn : z ≠ 1 ∨ 2 ≤ n)
     (hz : n ≤ 0 ∨ z.im ≠ 0 ∨ z.re ≤ 1) : ContinuousAt (polylog n) z := by
   by_cases hz1 : z = 1
@@ -119,7 +133,7 @@ theorem continuousAt_polylog {n : ℤ} {z : ℂ} (hn : z ≠ 1 ∨ 2 ≤ n)
     · exact (analyticAt_polylog n (z.one_sub_mem_slitPlane_iff.mpr
         ⟨hz.resolve_left hn0.not_ge, hz1⟩)).continuousAt
 
-/-- For every integer weight `n ≥ 2`, `polylog n` is continuous on the closed unit disc. -/
+/-- For every integer weight $`n \ge 2`, {lean}`polylog n` is continuous on the closed unit disc. -/
 theorem continuousOn_polylog_closedBall {n : ℤ} (hn : 2 ≤ n) :
     ContinuousOn (polylog n) (closedBall 0 1) :=
   fun z hz ↦ (continuousAt_polylog (Or.inr hn)
@@ -127,8 +141,8 @@ theorem continuousOn_polylog_closedBall {n : ℤ} (hn : 2 ≤ n) :
       ((Complex.re_le_norm z).trans (mem_closedBall_zero_iff.mp hz))))).continuousWithinAt
 
 /-- Every integer-weight polylogarithm is continuous within the closed lower half-plane
-`{w | w.im ≤ 0}` at every point `z` with `z ≠ 1 ∨ 2 ≤ n`. Continuity at `z = 1` requires
-`2 ≤ n`. -/
+{lean}`{w : ℂ | w.im ≤ 0}` at every point {lean}`z` with $`z \ne 1 \lor 2 \le n`. Continuity at
+$`z = 1` requires $`2 \le n`. -/
 theorem continuousWithinAt_polylog_im_nonpos (n : ℤ) {z : ℂ} (hz : z ≠ 1 ∨ 2 ≤ n) :
     ContinuousWithinAt (polylog n) {w : ℂ | w.im ≤ 0} z := by
   rcases le_or_gt n 0 with hn | hn
@@ -146,9 +160,10 @@ theorem continuousWithinAt_polylog_im_nonpos (n : ℤ) {z : ℂ} (hz : z ≠ 1 �
         ae_restrict_of_ae (ae_one_sub_ofReal_mul_ne_zero z)] with t ht htz
       exact (continuousWithinAt_log_one_sub_ofReal_mul_im_nonpos ht.1.le htz).tendsto
 
-/-- For every integer weight `n ≥ 2`, `x ↦ polylog n x` is continuous on the whole real line: on
-the cut `(1, ∞)` its values are the boundary values from the lower half-plane, which contains the
-real line. -/
+/-- For every integer weight $`n \ge 2`,
+{forward_lean (ns := TauCeti.Polylog)}`fun x : ℝ ↦ polylog (n : ℤ) x` is continuous on the whole
+real line: on the cut $`(1, \infty)` its values are the boundary values from the lower half-plane,
+which contains the real line. -/
 theorem continuous_polylog_ofReal {n : ℤ} (hn : 2 ≤ n) : Continuous fun x : ℝ ↦ polylog n x :=
   ContinuousOn.comp_continuous (s := {w : ℂ | w.im ≤ 0})
     (fun _ _ ↦ continuousWithinAt_polylog_im_nonpos n (Or.inr hn)) Complex.continuous_ofReal

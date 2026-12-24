@@ -16,74 +16,84 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.LevelSet
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
 import TauCeti.LinearAlgebra.Matrix.ToLin
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nondegenerate iterates of real `2 × 2` matrices of determinant one
+# Nondegenerate iterates of real $`2 \times 2` matrices of determinant one
 
-A fixed point of an area-preserving map of a surface is *nondegenerate* when its linearized
-return map `A`, a real `2 × 2` matrix of determinant one, does not have `1` as an eigenvalue, that
-is, when `det (1 - A) ≠ 0`. The `k`-fold iterate of the map has linearization `A ^ k`, so all
-iterates are nondegenerate when `det (1 - A ^ k) ≠ 0` for every `k ≥ 1`.
+A fixed point of an area-preserving map of a surface is _nondegenerate_ when its linearized return
+map $`A`, a real $`2 \times 2` matrix of determinant one, does not have $`1` as an eigenvalue, that
+is, when $`\det (1 - A) \ne 0`. The $`k`-fold iterate of the map has linearization $`A^k`, so all
+iterates are nondegenerate when $`\det (1 - A^k) \ne 0` for every $`k \ge 1`.
 
-For determinant one, `det (1 - A ^ k) = 2 - trace (A ^ k)`, and if `trace A = 2 cos θ` then
-`trace (A ^ k) = 2 cos (k θ)` (`Matrix.trace_pow_eq_two_mul_cos_fin_two`). If instead
-`|trace A| > 2` no iterate has eigenvalue `1`. Hence `A ^ k` has eigenvalue `1` exactly when
-`trace A = 2 cos (2π j / k)` for some integer `j` (`Matrix.det_one_sub_pow_eq_zero_iff_fin_two`),
-and some positive iterate has eigenvalue `1` exactly when `trace A = 2 cos (2π q)` for some
-rational `q` (`Matrix.exists_det_one_sub_pow_eq_zero_iff_fin_two`): the eigenvalues of `A` are then
+For determinant one, $`\det(1 - A^k) = 2 - \operatorname{trace}(A^k)`, and if
+{tactic}`trace A = 2 cos θ` then {tactic}`trace (A ^ k) = 2 cos (k θ)`
+({name}`Matrix.trace_pow_eq_two_mul_cos_fin_two`). If instead $`|\operatorname{trace}(A)| > 2` no
+iterate has eigenvalue $`1`. Hence $`A^k` has eigenvalue $`1` exactly when
+$`\operatorname{trace}(A) = 2 \cos(2\pi j / k)` for some integer $`j`
+({forward}`Matrix.det_one_sub_pow_eq_zero_iff_fin_two`), and some positive iterate has eigenvalue
+$`1` exactly when $`\operatorname{trace}(A) = 2 \cos(2\pi q)` for some rational $`q`
+({forward}`Matrix.exists_det_one_sub_pow_eq_zero_iff_fin_two`): the eigenvalues of $`A` are then
 roots of unity.
 
-These degenerate traces form a countable set. The trace of `R(θ) A`, where
-`R(θ) = Matrix.SpecialLinearGroup.rotation θ`, is `trace A cos θ + (A₁₀ - A₀₁) sin θ`, and the two
-coefficients do not both vanish when `det A = 1`
-(`Matrix.trace_ne_zero_or_sub_ne_zero_of_det_eq_one_fin_two`). So for all but countably many `θ`,
-every positive iterate of `R(θ) A` is nondegenerate
-(`Matrix.SpecialLinearGroup.countable_setOf_exists_det_one_sub_pow_rotation_mul_eq_zero`), and
-such `θ` are dense in `ℝ`, in particular arbitrarily close to `0` on either side. The rotations
-`R(θ)` are the linear Hamiltonian flow of the quadratic Hamiltonian `(x² + y²) / 2`, run forwards
-or backwards according to the sign convention for Hamiltonian vector fields. So `R(θ) A` is the
-linearized return map of the surface map composed with the time-`θ` map of a Hamiltonian that has
-a critical point at the fixed point, with this quadratic form as its `2`-jet there. Consequently
-the matrices of `SL(2, ℝ)` with all positive powers nondegenerate form a dense `Gδ` subset
-(`Matrix.SpecialLinearGroup.dense_setOf_forall_det_one_sub_pow_ne_zero`,
-`Matrix.SpecialLinearGroup.isGδ_setOf_forall_det_one_sub_pow_ne_zero`).
+These degenerate traces form a countable set. The trace of $`R(\theta) A`, where $`R(\theta)`
+denotes {name}`Matrix.SpecialLinearGroup.rotation` at $`\theta`, is
+{tactic}`trace A cos θ + (A₁₀ - A₀₁) sin θ`, and the two coefficients do not both vanish when
+$`\det A = 1` ({name}`Matrix.trace_ne_zero_or_sub_ne_zero_of_det_eq_one_fin_two`). So for all but
+countably many $`\theta`, every positive iterate of $`R(\theta) A` is nondegenerate
+({forward}`Matrix.SpecialLinearGroup.countable_setOf_exists_det_one_sub_pow_rotation_mul_eq_zero`),
+and such $`\theta` are dense in $`\mathbb{R}`, in particular arbitrarily close to $`0` on either
+side. The rotations $`R(\theta)` are the linear Hamiltonian flow of the quadratic Hamiltonian
+$`(x^2 + y^2) / 2`, run forwards or backwards according to the sign convention for Hamiltonian
+vector fields. So $`R(\theta) A` is the linearized return map of the surface map composed with the
+time-$`\theta` map of a Hamiltonian that has a critical point at the fixed point, with this
+quadratic form as its $`2`-jet there. Consequently the matrices of
+$`\operatorname{SL}(2, \mathbb{R})` with all positive powers nondegenerate form a dense $`G_\delta`
+subset ({forward}`Matrix.SpecialLinearGroup.dense_setOf_forall_det_one_sub_pow_ne_zero`,
+{forward}`Matrix.SpecialLinearGroup.isGδ_setOf_forall_det_one_sub_pow_ne_zero`).
 
-Without coordinates, the plane is the complex line `ℂ` and the linearized return map an `ℝ`-linear
-endomorphism `A` of `ℂ`; in the basis `(1, i)` the rotation `R(θ)` is multiplication by
-`exp (-θ i)`. For all but countably many `θ`, every positive iterate of `A` composed with
-multiplication by `exp (θ i)` is again nondegenerate
-(`LinearMap.countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero`). This is the form in
-which the derivative of a radial Hamiltonian twist of the plane enters, since such a twist is a
+Without coordinates, the plane is the complex line $`\mathbb{C}` and the linearized return map an
+$`\mathbb{R}`-linear endomorphism $`A` of $`\mathbb{C}`; in the basis $`(1, i)` the rotation
+$`R(\theta)` is multiplication by $`\exp(-\theta(i))`. For all but countably many $`\theta`, every
+positive iterate of $`A` composed with multiplication by $`\exp(\theta(i))` is again nondegenerate
+({forward}`LinearMap.countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero`). This is the form
+in which the derivative of a radial Hamiltonian twist of the plane enters, since such a twist is a
 rotation near its centre.
 
 ## Main results
 
-* `Matrix.det_one_sub_pow_eq_two_sub_two_mul_cos_fin_two`: `det (1 - A ^ n) = 2 - 2 cos (n θ)`
-  when `det A = 1` and `trace A = 2 cos θ`.
-* `Matrix.det_one_sub_pow_eq_zero_iff_fin_two`: `det (1 - A ^ k) = 0` for `k ≠ 0` exactly when
-  `trace A = 2 cos (2π j / k)` for an integer `j`.
-* `Matrix.exists_det_one_sub_pow_eq_zero_iff_fin_two`: some positive power of `A` has eigenvalue
-  `1` exactly when `trace A = 2 cos (2π q)` for a rational `q`.
-* `Matrix.SpecialLinearGroup.det_one_sub_rotation_pow`,
-  `Matrix.SpecialLinearGroup.det_one_add_rotation`: `det (1 - R(θ) ^ k) = 2 - 2 cos (k θ)` and
-  `det (1 + R(θ)) = 2 + 2 cos θ` for the rotation `R(θ)`.
-* `Matrix.SpecialLinearGroup.det_one_sub_rotation_pow_pos`: for `θ ∉ 2πℚ`, every positive iterate
-  of `R(θ)` has `0 < det (1 - R(θ) ^ k)`.
-* `Matrix.SpecialLinearGroup.dense_setOf_forall_det_one_sub_pow_rotation_mul_ne_zero`: the
-  rotation angles making every positive iterate of `R(θ) A` nondegenerate are dense.
-* `Matrix.SpecialLinearGroup.dense_setOf_forall_det_one_sub_pow_ne_zero` and
-  `Matrix.SpecialLinearGroup.isGδ_setOf_forall_det_one_sub_pow_ne_zero`: the elements of
-  `SL(2, ℝ)` with all positive powers nondegenerate form a dense `Gδ` set.
-* `LinearMap.countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero`: for an `ℝ`-linear
-  endomorphism `A` of `ℂ` of determinant one, only countably many angles `θ` make some positive
-  power of `A ∘ (exp (θ i) ·)` have eigenvalue `1`.
+* {forward}`Matrix.det_one_sub_pow_eq_two_sub_two_mul_cos_fin_two`:
+  $`\det(1 - A^n) = 2 - 2 \cos(n \theta)` when $`\det A = 1` and {tactic}`trace A = 2 cos θ`.
+* {forward}`Matrix.det_one_sub_pow_eq_zero_iff_fin_two`: $`\det (1 - A^k) = 0` for $`k \ne 0`
+  exactly when $`\operatorname{trace}(A) = 2 \cos(2\pi j / k)` for an integer $`j`.
+* {forward}`Matrix.exists_det_one_sub_pow_eq_zero_iff_fin_two`: some positive power of $`A` has
+  eigenvalue $`1` exactly when $`\operatorname{trace}(A) = 2 \cos(2\pi q)` for a rational $`q`.
+* {forward}`Matrix.SpecialLinearGroup.det_one_sub_rotation_pow`,
+  {forward}`Matrix.SpecialLinearGroup.det_one_add_rotation`:
+  $`\det (1 - R(\theta)^k) = 2 - 2 \cos (k \theta)` and $`\det (1 + R(\theta)) = 2 + 2 \cos \theta`
+  for the rotation $`R(\theta)`.
+* {forward}`Matrix.SpecialLinearGroup.det_one_sub_rotation_pow_pos`: for
+  $`\theta \notin 2\pi\mathbb{Q}`, every positive iterate of $`R(\theta)` has
+  $`0 < \det (1 - R(\theta)^k)`.
+* {forward}`Matrix.SpecialLinearGroup.dense_setOf_forall_det_one_sub_pow_rotation_mul_ne_zero`: the
+  rotation angles making every positive iterate of $`R(\theta) A` nondegenerate are dense.
+* {forward}`Matrix.SpecialLinearGroup.dense_setOf_forall_det_one_sub_pow_ne_zero` and
+  {forward}`Matrix.SpecialLinearGroup.isGδ_setOf_forall_det_one_sub_pow_ne_zero`: the elements of
+  $`\operatorname{SL}(2, \mathbb{R})` with all positive powers nondegenerate form a dense
+  $`G_\delta` set.
+* {forward}`LinearMap.countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero`: for an
+  $`\mathbb{R}`-linear endomorphism $`A` of $`\mathbb{C}` of determinant one, only countably many
+  angles $`\theta` make some positive power of $`A \circ (\exp(\theta(i)) \cdot)` have eigenvalue
+  $`1`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893, for the nondegeneracy of all iterates of the return
   maps of the orbits of an area-preserving surface map.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford (2017),
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford (2017),
   Section 1.2, for linear symplectic maps of the plane and their traces.
 -/
 
@@ -98,16 +108,16 @@ namespace Matrix
 
 variable {A : Matrix (Fin 2) (Fin 2) ℝ}
 
-/-- For a real `2 × 2` matrix `A` of determinant one and trace `2 cos θ`,
-`det (1 - A ^ n) = 2 - 2 cos (n θ)`. -/
+/-- For a real $`2 \times 2` matrix {lean}`A` of determinant one and trace $`2 \cos \theta`,
+$`\det(1 - A^n) = 2 - 2 \cos(n \theta)`. -/
 theorem det_one_sub_pow_eq_two_sub_two_mul_cos_fin_two (hdet : A.det = 1) {θ : ℝ}
     (htr : A.trace = 2 * cos θ) (n : ℕ) : (1 - A ^ n).det = 2 - 2 * cos (n * θ) := by
   rw [det_one_sub_eq_two_sub_trace_of_det_eq_one (by rw [det_pow, hdet, one_pow]),
     trace_pow_eq_two_mul_cos_fin_two hdet htr]
 
-/-- **The `k`-th power of a real `2 × 2` matrix of determinant one has eigenvalue `1` exactly when
-its trace is `2 cos (2π j / k)`** for an integer `j`, that is, when its eigenvalues are `k`-th roots
-of unity. -/
+/-- *The {lean}`k`-th power of a real $`2 \times 2` matrix of determinant one has eigenvalue $`1`
+exactly when its trace is $`2 \cos(2\pi j / k)`* for an integer $`j`, that is, when its eigenvalues
+are {lean}`k`-th roots of unity. -/
 theorem det_one_sub_pow_eq_zero_iff_fin_two (hdet : A.det = 1) {k : ℕ} (hk : k ≠ 0) :
     (1 - A ^ k).det = 0 ↔ ∃ j : ℤ, A.trace = 2 * cos (2 * π * j / k) := by
   have hk' : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hk
@@ -133,9 +143,9 @@ theorem det_one_sub_pow_eq_zero_iff_fin_two (hdet : A.det = 1) {k : ℕ} (hk : k
       show (k : ℝ) * (2 * π * j / k) = j * (2 * π) by field_simp, cos_int_mul_two_pi]
     norm_num
 
-/-- **Some positive power of a real `2 × 2` matrix of determinant one has eigenvalue `1` exactly
-when its trace is `2 cos (2π q)`** for a rational `q`, that is, when its eigenvalues are roots of
-unity. -/
+/-- *Some positive power of a real $`2 \times 2` matrix of determinant one has eigenvalue $`1`
+exactly when its trace is $`2 \cos(2\pi q)`* for a rational $`q`, that is, when its eigenvalues are
+roots of unity. -/
 theorem exists_det_one_sub_pow_eq_zero_iff_fin_two (hdet : A.det = 1) :
     (∃ k ≠ 0, (1 - A ^ k).det = 0) ↔ ∃ q : ℚ, A.trace = 2 * cos (2 * π * q) := by
   constructor
@@ -149,21 +159,23 @@ theorem exists_det_one_sub_pow_eq_zero_iff_fin_two (hdet : A.det = 1) :
 
 namespace SpecialLinearGroup
 
-/-- `det (1 - R(θ) ^ k) = 2 - 2 cos (k θ)` for the rotation `R(θ) = rotation θ`. -/
+/-- $`\det (1 - R(\theta)^k) = 2 - 2 \cos (k \theta)` for the rotation
+$`R(\theta) = \operatorname{rotation}(\theta)`. -/
 theorem det_one_sub_rotation_pow (θ : ℝ) (k : ℕ) :
     (1 - (rotation θ : Matrix (Fin 2) (Fin 2) ℝ) ^ k).det = 2 - 2 * cos (k * θ) :=
   det_one_sub_pow_eq_two_sub_two_mul_cos_fin_two (rotation θ).det_coe
     (by rw [coe_rotation, trace_fin_two_of]; ring) k
 
-/-- `det (1 + R(θ)) = 2 + 2 cos θ` for the rotation `R(θ) = rotation θ`. -/
+/-- $`\det (1 + R(\theta)) = 2 + 2 \cos \theta` for the rotation
+$`R(\theta) = \operatorname{rotation}(\theta)`. -/
 theorem det_one_add_rotation (θ : ℝ) :
     (1 + (rotation θ : Matrix (Fin 2) (Fin 2) ℝ)).det = 2 + 2 * cos θ := by
   rw [det_one_add_eq_two_add_trace_of_det_eq_one (rotation θ).det_coe, coe_rotation,
     trace_fin_two_of]
   ring
 
-/-- For an angle `θ ∉ 2πℚ`, every positive iterate of the rotation `R(θ)` is nondegenerate, with
-`det (1 - R(θ) ^ k) = 2 - 2 cos (k θ) > 0`. -/
+/-- For an angle $`\theta \notin 2\pi\mathbb{Q}`, every positive iterate of the rotation
+$`R(\theta)` is nondegenerate, with $`\det (1 - R(\theta)^k) = 2 - 2 \cos (k \theta) > 0`. -/
 theorem det_one_sub_rotation_pow_pos {θ : ℝ} (hθ : ∀ q : ℚ, θ ≠ 2 * π * q) {k : ℕ}
     (hk : k ≠ 0) : 0 < (1 - (rotation θ : Matrix (Fin 2) (Fin 2) ℝ) ^ k).det := by
   rw [det_one_sub_rotation_pow]
@@ -177,8 +189,8 @@ theorem det_one_sub_rotation_pow_pos {θ : ℝ} (hθ : ∀ q : ℚ, θ ≠ 2 * �
     linarith
   linarith [(cos_le_one (k * θ)).lt_of_ne hcos]
 
-/-- For a real `2 × 2` matrix `A` of determinant one and a countable set `T` of reals, only
-countably many angles `θ` give `trace (R(θ) A) ∈ T`. -/
+/-- For a real $`2 \times 2` matrix {lean}`A` of determinant one and a countable set {lean}`T` of
+reals, only countably many angles $`\theta` give $`\operatorname{trace}(R(\theta) A) \in T`. -/
 theorem countable_setOf_trace_rotation_mul_mem (hdet : A.det = 1) {T : Set ℝ}
     (hT : T.Countable) :
     {θ : ℝ | ((rotation θ : Matrix (Fin 2) (Fin 2) ℝ) * A).trace ∈ T}.Countable := by
@@ -187,9 +199,9 @@ theorem countable_setOf_trace_rotation_mul_mem (hdet : A.det = 1) {T : Set ℝ}
   rw [mem_iUnion₂]
   exact ⟨_, hθ, by rw [mem_ofPred_eq, ← trace_rotation_mul]⟩
 
-/-- **Rotating a return map makes all its iterates nondegenerate, for all but countably many
-angles.** For a real `2 × 2` matrix `A` of determinant one, only countably many `θ` make some
-positive power of `R(θ) A` have eigenvalue `1`. -/
+/-- *Rotating a return map makes all its iterates nondegenerate, for all but countably many angles.*
+For a real $`2 \times 2` matrix {lean}`A` of determinant one, only countably many $`\theta` make
+some positive power of $`R(\theta) A` have eigenvalue $`1`. -/
 theorem countable_setOf_exists_det_one_sub_pow_rotation_mul_eq_zero (hdet : A.det = 1) :
     {θ : ℝ | ∃ k ≠ 0,
       (1 - ((rotation θ : Matrix (Fin 2) (Fin 2) ℝ) * A) ^ k).det = 0}.Countable := by
@@ -200,8 +212,8 @@ theorem countable_setOf_exists_det_one_sub_pow_rotation_mul_eq_zero (hdet : A.de
   obtain ⟨q, hq⟩ := (exists_det_one_sub_pow_eq_zero_iff_fin_two hdet').1 hθ
   exact ⟨q, hq.symm⟩
 
-/-- **The rotation angles making every positive iterate of `R(θ) A` nondegenerate are dense.** In
-particular there are such angles arbitrarily close to `0` (`Dense.exists_between`). -/
+/-- *The rotation angles making every positive iterate of $`R(\theta) A` nondegenerate are dense.*
+In particular there are such angles arbitrarily close to $`0` ({name}`Dense.exists_between`). -/
 theorem dense_setOf_forall_det_one_sub_pow_rotation_mul_ne_zero (hdet : A.det = 1) :
     Dense {θ : ℝ | ∀ k ≠ 0,
       (1 - ((rotation θ : Matrix (Fin 2) (Fin 2) ℝ) * A) ^ k).det ≠ 0} := by
@@ -210,8 +222,9 @@ theorem dense_setOf_forall_det_one_sub_pow_rotation_mul_ne_zero (hdet : A.det = 
   ext θ
   simp only [mem_ofPred_eq, mem_compl_iff, not_exists, not_and, ne_eq]
 
-/-- **The elements of `SL(2, ℝ)` none of whose positive powers has eigenvalue `1` are dense.** Each
-element is a limit of its rotations `R(θ) A` with `θ → 0`. -/
+/-- *The elements of $`\operatorname{SL}(2, \mathbb{R})` none of whose positive powers has
+eigenvalue $`1` are dense.* Each element is a limit of its rotations $`R(\theta) A` with
+$`\theta \to 0`. -/
 theorem dense_setOf_forall_det_one_sub_pow_ne_zero :
     Dense {A : SL(2, ℝ) | ∀ k ≠ 0, (1 - (A : Matrix (Fin 2) (Fin 2) ℝ) ^ k).det ≠ 0} := by
   intro A
@@ -225,8 +238,9 @@ theorem dense_setOf_forall_det_one_sub_pow_ne_zero :
   rintro _ ⟨θ, hθ, rfl⟩
   simpa only [mem_ofPred_eq, coe_mul] using hθ
 
-/-- **The elements of `SL(2, ℝ)` none of whose positive powers has eigenvalue `1` form a `Gδ`
-set**: for each `k`, the condition `det (1 - A ^ k) ≠ 0` is open. -/
+/-- *The elements of $`\operatorname{SL}(2, \mathbb{R})` none of whose positive powers has
+eigenvalue $`1` form a $`G_\delta` set*: for each $`k`, the condition $`\det (1 - A^k) \ne 0` is
+open. -/
 theorem isGδ_setOf_forall_det_one_sub_pow_ne_zero :
     IsGδ {A : SL(2, ℝ) | ∀ k ≠ 0, (1 - (A : Matrix (Fin 2) (Fin 2) ℝ) ^ k).det ≠ 0} := by
   have h : {A : SL(2, ℝ) | ∀ k ≠ 0, (1 - (A : Matrix (Fin 2) (Fin 2) ℝ) ^ k).det ≠ 0} =
@@ -250,12 +264,12 @@ namespace LinearMap
 
 open Complex
 
-/-- **Rotating a determinant-one map of the plane makes all its iterates nondegenerate, for all
-but countably many angles.** For an `ℝ`-linear endomorphism `A` of `ℂ` of determinant one, only
-countably many `θ` make some positive power of `A ∘ (exp (θ i) ·)` have eigenvalue `1`. This is
-the coordinate-free form of
-`Matrix.SpecialLinearGroup.countable_setOf_exists_det_one_sub_pow_rotation_mul_eq_zero`: in the
-basis `(1, i)`, multiplication by `exp (θ i)` is the rotation `R(-θ)`. -/
+/-- *Rotating a determinant-one map of the plane makes all its iterates nondegenerate, for all but
+countably many angles.* For an $`\mathbb{R}`-linear endomorphism {lean}`A` of $`\mathbb{C}` of
+determinant one, only countably many $`\theta` make some positive power of
+$`A \circ (\exp(\theta(i)) \cdot)` have eigenvalue $`1`. This is the coordinate-free form of
+{name}`Matrix.SpecialLinearGroup.countable_setOf_exists_det_one_sub_pow_rotation_mul_eq_zero`: in
+the basis $`(1, i)`, multiplication by $`\exp(\theta(i))` is the rotation $`R(-\theta)`. -/
 theorem countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero
     {A : Module.End ℝ ℂ} (hA : LinearMap.det A = 1) :
     {θ : ℝ | ∃ n ≠ 0,

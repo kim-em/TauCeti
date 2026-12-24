@@ -15,52 +15,58 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the Barnes kernels of the parabolic cylinder functions
 
-The Barnes integrals DLMF 12.5.8–12.5.9 of `U(a, z)` and `V(a, z)` integrate the kernel
-`Γ(t) Γ(A - 2t) 2^t z^(2t)`, with `A = a + 1/2` (respectively `A = 1/2 - a`, with an extra factor
-`cos (π t)`), over a vertical line `Re t = c` (`c > 0` in DLMF) that avoids the poles of `Γ(t)`
-and the poles `t = (A + n) / 2` of `Γ(A - 2t)`. On such a line the kernel is bounded by
-`C (1 + |y|)^K exp (-κ |y|)` at `t = c + iy`, with `κ = 3π/2 - 2|arg z|`: the two Gamma factors
-decay like `exp (-π|y|/2)` and `exp (-π|y|)` up to powers of `|y|`, and
-`|2^t z^(2t)| = 2^c |z|^(2c) exp (-2y arg z)`. The factor `cos (π t)` grows like `exp (π|y|)`
-and lowers the rate to `π/2 - 2|arg z|`. The same bounds hold for `|y| ≥ T₀` uniformly on every
-compact strip `c₁ ≤ Re t ≤ c₂`, poles or not. When the rate is positive, that is for
-`|arg z| < 3π/4` (respectively `|arg z| < π/4`), the kernels are integrable on admissible lines,
-and the horizontal connectors of every strip tend to zero; these are the integrability and
+The Barnes integrals DLMF 12.5.8–12.5.9 of $`U(a, z)` and $`V(a, z)` integrate the kernel
+$`\Gamma(t) \Gamma(A - 2t) 2^t z^{2t}`, with $`A = a + 1/2` (respectively $`A = 1/2 - a`, with an
+extra factor $`\cos(\pi(t))`), over a vertical line $`\operatorname{Re} t = c` ($`c > 0` in DLMF)
+that avoids the poles of $`\Gamma(t)` and the poles $`t = (A + n) / 2` of $`\Gamma(A - 2t)`. On such
+a line the kernel is bounded by $`C (1 + |y|)^K \exp (-\kappa |y|)` at $`t = c + iy`, with
+$`\kappa = 3\pi/2 - 2|\arg z|`: the two Gamma factors decay like $`\exp (-\pi|y|/2)` and
+$`\exp (-\pi|y|)` up to powers of $`|y|`, and $`|2^t z^{2t}| = 2^c |z|^{2c} \exp (-2y \arg z)`. The
+factor $`\cos(\pi(t))` grows like $`\exp (\pi|y|)` and lowers the rate to $`\pi/2 - 2|\arg z|`. The
+same bounds hold for $`|y| \ge T_0` uniformly on every compact strip
+$`c_1 \le \operatorname{Re} t \le c_2`, poles or not. When the rate is positive, that is for
+$`|\arg z| < 3\pi/4` (respectively $`|\arg z| < \pi/4`), the kernels are integrable on admissible
+lines, and the horizontal connectors of every strip tend to zero; these are the integrability and
 connector hypotheses of the vertical line shift
-`TauCeti.Contour.integral_vertical_sub_eq_two_pi_mul_sum_residue`. At a pole `t = (A + n) / 2`
-of `Γ(A - 2t)` that is not a pole of `Γ(t)`, that is when `(A + n) / 2` is not a nonpositive
-integer, the kernel has the residue of `Complex.tendsto_sub_mul_Gamma_sub_two_mul` times the
-regular factor `Γ(t) 2^t z^(2t)`; where the two poles collide the kernel can have a double pole.
+{name (scope := "TauCeti.Analysis.Contour.Residue.VerticalLineShift")}`TauCeti.Contour.integral_vertical_sub_eq_two_pi_mul_sum_residue`.
+At a pole $`t = (A + n) / 2` of $`\Gamma(A - 2t)` that is not a pole of $`\Gamma(t)`, that is when
+$`(A + n) / 2` is not a nonpositive integer, the kernel has the residue of
+{name}`Complex.tendsto_sub_mul_Gamma_sub_two_mul` times the regular factor $`\Gamma(t) 2^t z^{2t}`;
+where the two poles collide the kernel can have a double pole.
 
 ## Main results
 
-* `Complex.norm_two_cpow_mul_cpow_two_mul`: `‖2^t z^(2t)‖ = 2^c ‖z‖^(2c) exp (-2y arg z)` at
-  `t = c + iy`.
-* `TauCeti.exists_norm_barnes_kernel_le`: the bound with `κ = 3π/2 - 2|arg z|` on an admissible
-  line, and `TauCeti.exists_norm_barnes_kernel_mul_cos_le`: the bound with `κ = π/2 - 2|arg z|`
-  for the kernel times `cos (π t)`.
-* `Complex.exists_norm_barnes_kernel_le_of_mem_Icc`,
-  `Complex.exists_norm_barnes_kernel_mul_cos_le_of_mem_Icc`: the same tail bounds for `|y| ≥ T₀`,
-  uniformly for `Re t` in a compact interval `[c₁, c₂]`.
-* `Complex.integrable_barnes_kernel`, `Complex.integrable_barnes_kernel_mul_cos`: integrability on
-  admissible lines.
-* `Complex.tendsto_intervalIntegral_barnes_kernel`,
-  `Complex.tendsto_intervalIntegral_barnes_kernel_mul_cos`: the horizontal connectors vanish.
-* `Complex.tendsto_sub_mul_barnes_kernel`: the residue
-  `(-1)^(n+1) Γ((A + n)/2) 2^((A + n)/2) z^(A + n) / (2 n!)` of the kernel at `t = (A + n) / 2`,
-  when `(A + n) / 2` is not a nonpositive integer.
+* {forward}`Complex.norm_two_cpow_mul_cpow_two_mul`:
+  $`\|2^t z^{2t}\| = 2^c \|z\|^{2c} \exp (-2y \arg z)` at $`t = c + iy`.
+* {forward}`TauCeti.exists_norm_barnes_kernel_le`: the bound with $`\kappa = 3\pi/2 - 2|\arg z|` on
+  an admissible line, and {forward}`TauCeti.exists_norm_barnes_kernel_mul_cos_le`: the bound with
+  $`\kappa = \pi/2 - 2|\arg z|` for the kernel times $`\cos(\pi(t))`.
+* {forward}`Complex.exists_norm_barnes_kernel_le_of_mem_Icc`,
+  {forward}`Complex.exists_norm_barnes_kernel_mul_cos_le_of_mem_Icc`: the same tail bounds for
+  $`|y| \ge T_0`, uniformly for $`\operatorname{Re} t` in a compact interval $`[c_1, c_2]`.
+* {forward}`Complex.integrable_barnes_kernel`, {forward}`Complex.integrable_barnes_kernel_mul_cos`:
+  integrability on admissible lines.
+* {forward}`Complex.tendsto_intervalIntegral_barnes_kernel`,
+  {forward}`Complex.tendsto_intervalIntegral_barnes_kernel_mul_cos`: the horizontal connectors
+  vanish.
+* {forward}`Complex.tendsto_sub_mul_barnes_kernel`: the residue
+  $`(-1)^{n+1} \Gamma((A + n)/2) 2^{(A + n)/2} z^{A + n} / (2 n!)` of the kernel at
+  $`t = (A + n) / 2`, when $`(A + n) / 2` is not a nonpositive integer.
 
 ## References
 
-The bounds follow the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/ParabolicCylinder/BarnesContinuation.lean` (`CylinderBarnesContinuation.norm_integrand_le`,
-`integrand_integrable`, `integrand_horizontal`, `removableIntegrand_pole`), with its Gamma bounds
-replaced by Tau Ceti's Stirling bounds on vertical strips
-(`TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Vertical.lean`).
+The bounds follow the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/ParabolicCylinder/BarnesContinuation.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/ParabolicCylinder/BarnesContinuation.lean)
+(the source's kernel norm bound, its integrability lemma, its horizontal connector lemma, its
+removable pole lemma), with its Gamma bounds replaced by Tau Ceti's Stirling bounds on vertical
+strips ({module}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical`).
 -/
 
 public section
@@ -70,9 +76,9 @@ open scoped Real Topology Interval Nat
 
 namespace Complex
 
-/-- **The power factor of the Barnes kernel.** For `z ≠ 0` and `t = x + iy`,
-`‖2^t z^(2t)‖ = 2^x ‖z‖^(2x) exp (-2y arg z)`; this is the source of the term `2|arg z|` in the
-decay rates of the Barnes kernels. -/
+/-- *The power factor of the Barnes kernel.* For $`z \ne 0` and $`t = x + iy`,
+$`\|2^t z^{2t}\| = 2^x \|z\|^{2x} \exp (-2y \arg z)`; this is the source of the term $`2|\arg z|` in
+the decay rates of the Barnes kernels. -/
 theorem norm_two_cpow_mul_cpow_two_mul {z : ℂ} (hz : z ≠ 0) (x y : ℝ) :
     ‖(2 : ℂ) ^ ((x : ℂ) + y * I) * z ^ (2 * ((x : ℂ) + y * I))‖ =
       2 ^ x * ‖z‖ ^ (2 * x) * Real.exp (-(2 * y * arg z)) := by
@@ -81,7 +87,8 @@ theorem norm_two_cpow_mul_cpow_two_mul {z : ℂ} (hz : z ≠ 0) (x y : ℝ) :
   rw [norm_mul, h2, norm_cpow_of_ne_zero hz, Real.exp_neg]
   simp [div_eq_mul_inv, mul_comm (arg z), mul_assoc]
 
-/-- The bound `‖2^t z^(2t)‖ ≤ 2^x ‖z‖^(2x) exp (2|arg z| |y|)` at `t = x + iy`, for every `z`. -/
+/-- The bound $`\|2^t z^{2t}\| \le 2^x \|z\|^{2x} \exp (2|\arg z| |y|)` at $`t = x + iy`, for every
+{lean}`z`. -/
 theorem norm_two_cpow_mul_cpow_two_mul_le (z : ℂ) (x y : ℝ) :
     ‖(2 : ℂ) ^ ((x : ℂ) + y * I) * z ^ (2 * ((x : ℂ) + y * I))‖ ≤
       2 ^ x * ‖z‖ ^ (2 * x) * Real.exp (2 * |arg z| * |y|) := by
@@ -93,10 +100,11 @@ theorem norm_two_cpow_mul_cpow_two_mul_le (z : ℂ) (x y : ℝ) :
   gcongr
   rwa [abs_mul, abs_two, ← mul_assoc, mul_comm |arg z|] at h
 
-/-- **The Barnes kernel bound from bounds on its two Gamma factors.** If at `t = x + iy`,
-`‖Γ(t)‖ ≤ C₁ (1 + |y|)^K₁ exp (-π|y|/2)` and `‖Γ(A - 2t)‖ ≤ C₂ (1 + |y|)^K₂ exp (-π|y|)`, then
-`‖Γ(t) Γ(A - 2t) 2^t z^(2t)‖ ≤ C₁ C₂ 2^x ‖z‖^(2x) (1 + |y|)^(K₁ + K₂) exp (-κ|y|)` with
-`κ = 3π/2 - 2|arg z|`. -/
+/-- *The Barnes kernel bound from bounds on its two Gamma factors.* If at $`t = x + iy`,
+$`\|\Gamma(t)\| \le C_1 (1 + |y|)^K_1 \exp (-\pi|y|/2)` and
+$`\|\Gamma(A - 2t)\| \le C_2 (1 + |y|)^K_2 \exp (-\pi|y|)`, then
+$`\|\Gamma(t) \Gamma(A - 2t) 2^t z^{2t}\| \le C_1 C_2 2^x \|z\|^{2x} (1 + |y|)^{K_1 + K_2} \exp (-\kappa|y|)`
+with $`\kappa = 3\pi/2 - 2|\arg z|`. -/
 theorem norm_barnes_kernel_le_of_norm_Gamma_le (A z : ℂ) {x y C₁ C₂ : ℝ} {K₁ K₂ : ℕ}
     (h₁ : ‖Gamma (x + y * I)‖ ≤ C₁ * (1 + |y|) ^ K₁ * Real.exp (-(π * |y|) / 2))
     (h₂ : ‖Gamma (A - 2 * (x + y * I))‖ ≤ C₂ * (1 + |y|) ^ K₂ * Real.exp (-(π * |y|))) :
@@ -122,9 +130,10 @@ end Complex
 
 namespace TauCeti
 
-/-- **The Barnes kernel of `U` on a vertical line.** On a line `Re t = c` avoiding the poles
-of `Γ(t)` and the poles `t = (A + n) / 2` of `Γ(A - 2t)`,
-`‖Γ(t) Γ(A - 2t) 2^t z^(2t)‖ ≤ C (1 + |y|)^K exp (-(3π/2 - 2|arg z|) |y|)` at `t = c + iy`. -/
+/-- *The Barnes kernel of $`U` on a vertical line.* On a line $`\operatorname{Re} t = c` avoiding
+the poles of $`\Gamma(t)` and the poles $`t = (A + n) / 2` of $`\Gamma(A - 2t)`,
+$`\|\Gamma(t) \Gamma(A - 2t) 2^t z^{2t}\| \le C (1 + |y|)^K \exp (-(3\pi/2 - 2|\arg z|) |y|)` at
+$`t = c + iy`. -/
 theorem exists_norm_barnes_kernel_le {A z : ℂ} {c : ℝ} (hc : ∀ n : ℕ, c ≠ -n)
     (havoid : ∀ n : ℕ, 2 * c ≠ A.re + n) :
     ∃ C : ℝ, 0 < C ∧ ∃ K : ℕ, ∀ y : ℝ,
@@ -163,9 +172,10 @@ theorem exists_norm_barnes_kernel_le {A z : ℂ} {c : ℝ} (hc : ∀ n : ℕ, c 
   gcongr
   linarith
 
-/-- **The Barnes kernel of `V` on a vertical line.** The factor `cos (π t)` lowers the decay
-rate of `TauCeti.exists_norm_barnes_kernel_le` by `π`: at `t = c + iy`,
-`‖Γ(t) Γ(A - 2t) 2^t z^(2t) cos (π t)‖ ≤ C (1 + |y|)^K exp (-(π/2 - 2|arg z|) |y|)`. -/
+/-- *The Barnes kernel of $`V` on a vertical line.* The factor $`\cos(\pi(t))` lowers the decay rate
+of {name}`TauCeti.exists_norm_barnes_kernel_le` by $`\pi`: at $`t = c + iy`,
+$`\|\Gamma(t) \Gamma(A - 2t) 2^t z^{2t} \cos (\pi t)\| \le C (1 + |y|)^K \exp (-(\pi/2 - 2|\arg z|) |y|)`.
+-/
 theorem exists_norm_barnes_kernel_mul_cos_le {A z : ℂ} {c : ℝ} (hc : ∀ n : ℕ, c ≠ -n)
     (havoid : ∀ n : ℕ, 2 * c ≠ A.re + n) :
     ∃ C : ℝ, 0 < C ∧ ∃ K : ℕ, ∀ y : ℝ,
@@ -189,8 +199,9 @@ end TauCeti
 namespace Complex
 
 /-- Stirling's tail bound for the second Gamma factor of the Barnes kernel on a strip: there are
-`D`, `K` and `T₀` such that `‖Γ(A - 2(x + iy))‖ ≤ D (1 + |y|)^K exp (-π|y|)` for `x ∈ [c₁, c₂]`
-and `|y| ≥ T₀`. This is `TauCeti.exists_norm_Gamma_add_vertical_strip_le` at `-2x` and `-2y`. -/
+$`D`, $`K` and $`T_0` such that $`\|\Gamma(A - 2(x + iy))\| \le D (1 + |y|)^K \exp (-\pi|y|)` for
+$`x \in [c_1, c_2]` and $`|y| \ge T_0`. This is
+{name}`TauCeti.exists_norm_Gamma_add_vertical_strip_le` at $`-2x` and $`-2y`. -/
 private theorem exists_norm_Gamma_sub_two_mul_le_of_mem_Icc (A : ℂ) (c₁ c₂ : ℝ) :
     ∃ D : ℝ, 0 < D ∧ ∃ K : ℕ, ∃ T₀ : ℝ, ∀ x ∈ Icc c₁ c₂, ∀ y : ℝ, T₀ ≤ |y| →
       ‖Gamma (A - 2 * ((x : ℂ) + y * I))‖ ≤ D * (1 + |y|) ^ K * Real.exp (-(π * |y|)) := by
@@ -214,10 +225,10 @@ private theorem exists_norm_Gamma_sub_two_mul_le_of_mem_Icc (A : ℂ) (c₁ c₂
     _ ≤ (C + 1) * (2 ^ ⌈K⌉₊ * (1 + |y|) ^ ⌈K⌉₊) * Real.exp (-(π * |y|)) := by gcongr
     _ = _ := by ring
 
-/-- **Tail bound for the Barnes kernel of `U`, uniform on a strip.** There are `C`, `K` and
-`T₀` such that at `t = x + iy`,
-`‖Γ(t) Γ(A - 2t) 2^t z^(2t)‖ ≤ C (1 + |y|)^K exp (-(3π/2 - 2|arg z|) |y|)` for all `x ∈ [c₁, c₂]`
-and `|y| ≥ T₀`. -/
+/-- *Tail bound for the Barnes kernel of $`U`, uniform on a strip.* There are $`C`, $`K` and $`T_0`
+such that at $`t = x + iy`,
+$`\|\Gamma(t) \Gamma(A - 2t) 2^t z^{2t}\| \le C (1 + |y|)^K \exp (-(3\pi/2 - 2|\arg z|) |y|)` for
+all $`x \in [c_1, c_2]` and $`|y| \ge T_0`. -/
 theorem exists_norm_barnes_kernel_le_of_mem_Icc (A z : ℂ) (c₁ c₂ : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ K : ℕ, ∃ T₀ : ℝ, ∀ x ∈ Icc c₁ c₂, ∀ y : ℝ, T₀ ≤ |y| →
       ‖Gamma ((x : ℂ) + y * I) * Gamma (A - 2 * ((x : ℂ) + y * I)) * 2 ^ ((x : ℂ) + y * I) *
@@ -255,8 +266,8 @@ theorem exists_norm_barnes_kernel_le_of_mem_Icc (A z : ℂ) (c₁ c₂ : ℝ) :
   · exact hx.2
   · exact hz x hx
 
-/-- **Tail bound for the Barnes kernel of `V`, uniform on a strip.** The cosine factor
-lowers the rate of `Complex.exists_norm_barnes_kernel_le_of_mem_Icc` by `π`. -/
+/-- *Tail bound for the Barnes kernel of $`V`, uniform on a strip.* The cosine factor
+lowers the rate of {name}`Complex.exists_norm_barnes_kernel_le_of_mem_Icc` by $`\pi`. -/
 theorem exists_norm_barnes_kernel_mul_cos_le_of_mem_Icc (A z : ℂ) (c₁ c₂ : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∃ K : ℕ, ∃ T₀ : ℝ, ∀ x ∈ Icc c₁ c₂, ∀ y : ℝ, T₀ ≤ |y| →
       ‖Gamma ((x : ℂ) + y * I) * Gamma (A - 2 * ((x : ℂ) + y * I)) * 2 ^ ((x : ℂ) + y * I) *
@@ -274,8 +285,9 @@ theorem exists_norm_barnes_kernel_mul_cos_le_of_mem_Icc (A z : ℂ) (c₁ c₂ :
       rw [mul_assoc, ← Real.exp_add]
       ring_nf
 
-/-- The Barnes kernel `y ↦ Γ(t) Γ(A - 2t) 2^t z^(2t)`, `t = c + iy`, is continuous on every line
-`Re t = c` that avoids the poles of `Γ(t)` and the poles `t = (A + n) / 2` of `Γ(A - 2t)`. -/
+/-- The Barnes kernel $`y \mapsto \Gamma(t) \Gamma(A - 2t) 2^t z^{2t}`, $`t = c + iy`, is continuous
+on every line $`\operatorname{Re} t = c` that avoids the poles of $`\Gamma(t)` and the poles
+$`t = (A + n) / 2` of $`\Gamma(A - 2t)`. -/
 theorem continuous_barnes_kernel (A z : ℂ) {c : ℝ} (hc : ∀ n : ℕ, c ≠ -n)
     (havoid : ∀ n : ℕ, 2 * c ≠ A.re + n) :
     Continuous fun y : ℝ ↦ Gamma ((c : ℂ) + y * I) * Gamma (A - 2 * ((c : ℂ) + y * I)) *
@@ -293,8 +305,8 @@ theorem continuous_barnes_kernel (A z : ℂ) {c : ℝ} (hc : ∀ n : ℕ, c ≠ 
     (by fun_prop : Continuous fun y : ℝ ↦ 2 * ((c : ℂ) + y * I)).const_cpow (.inr hne)
   exact ((h₁.mul h₂).mul h₃).mul h₄
 
-/-- For `|arg z| < 3π/4` the Barnes kernel of `U` is integrable on every line
-`Re t = c` that avoids the poles of `Γ(t)` and of `Γ(A - 2t)`. -/
+/-- For $`|\arg z| < 3\pi/4` the Barnes kernel of $`U` is integrable on every line
+$`\operatorname{Re} t = c` that avoids the poles of $`\Gamma(t)` and of $`\Gamma(A - 2t)`. -/
 theorem integrable_barnes_kernel {A z : ℂ} (hz : |arg z| < 3 * π / 4) {c : ℝ}
     (hc : ∀ n : ℕ, c ≠ -n)
     (havoid : ∀ n : ℕ, 2 * c ≠ A.re + n) :
@@ -308,8 +320,9 @@ theorem integrable_barnes_kernel {A z : ℂ} (hz : |arg z| < 3 * π / 4) {c : �
   rw [Real.rpow_natCast, neg_mul]
   ring
 
-/-- For `|arg z| < π/4` the Barnes kernel of `V` (with the factor `cos (π t)`) is
-integrable on every line `Re t = c` that avoids the poles of `Γ(t)` and of `Γ(A - 2t)`. -/
+/-- For {lean}`|arg z| < π/4` the Barnes kernel of $`V` (with the factor $`\cos(\pi(t))`) is
+integrable on every line $`\operatorname{Re} t = c` that avoids the poles of $`\Gamma(t)` and of
+$`\Gamma(A - 2t)`. -/
 theorem integrable_barnes_kernel_mul_cos {A z : ℂ} (hz : |arg z| < π / 4) {c : ℝ}
     (hc : ∀ n : ℕ, c ≠ -n)
     (havoid : ∀ n : ℕ, 2 * c ≠ A.re + n) :
@@ -323,9 +336,9 @@ theorem integrable_barnes_kernel_mul_cos {A z : ℂ} (hz : |arg z| < π / 4) {c 
   rw [Real.rpow_natCast, neg_mul]
   ring
 
-/-- **Horizontal connectors for the Barnes kernel of `U`.** For `|arg z| < 3π/4`,
-`∫ x in c₁..c₂, Γ(t) Γ(A - 2t) 2^t z^(2t)` at `t = x + iT` tends to `0` as
-`|T| → ∞`, in particular along `atTop` and `atBot`. -/
+/-- *Horizontal connectors for the Barnes kernel of {lean}`U`.* For $`|\arg z| < 3\pi/4`,
+$`\int_{c_1}^{c_2} \Gamma(t) \Gamma(A - 2t) 2^t z^{2t} \, dx` at $`t = x + iT` tends to $`0` as
+$`|T| \to \infty`, in particular along {name}`atTop` and {name}`atBot`. -/
 theorem tendsto_intervalIntegral_barnes_kernel {A z : ℂ} (hz : |arg z| < 3 * π / 4) (c₁ c₂ : ℝ)
     {l : Filter ℝ} (hl : l ≤ cocompact ℝ) :
     Tendsto (fun T : ℝ ↦ ∫ x in c₁..c₂, Gamma ((x : ℂ) + T * I) *
@@ -341,9 +354,9 @@ theorem tendsto_intervalIntegral_barnes_kernel {A z : ℂ} (hz : |arg z| < 3 * �
   refine .of_forall fun x hx ↦ (h x (uIoc_subset_uIcc hx) T hT).trans_eq ?_
   rw [neg_mul, mul_assoc]
 
-/-- **Horizontal connectors for the Barnes kernel of `V`.** For `|arg z| < π/4`,
-`∫ x in c₁..c₂, Γ(t) Γ(A - 2t) 2^t z^(2t) cos (π t)` at `t = x + iT` tends to `0` as
-`|T| → ∞`, in particular along `atTop` and `atBot`. -/
+/-- *Horizontal connectors for the Barnes kernel of $`V`.* For {lean}`|arg z| < π/4`,
+$`\int_{c_1}^{c_2} \Gamma(t) \Gamma(A - 2t) 2^t z^{2t} \cos(\pi t) \, dx` at $`t = x + iT` tends to
+$`0` as $`|T| \to \infty`, in particular along {name}`atTop` and {name}`atBot`. -/
 theorem tendsto_intervalIntegral_barnes_kernel_mul_cos {A z : ℂ} (hz : |arg z| < π / 4)
     (c₁ c₂ : ℝ) {l : Filter ℝ} (hl : l ≤ cocompact ℝ) :
     Tendsto (fun T : ℝ ↦ ∫ x in c₁..c₂, Gamma ((x : ℂ) + T * I) *
@@ -359,9 +372,9 @@ theorem tendsto_intervalIntegral_barnes_kernel_mul_cos {A z : ℂ} (hz : |arg z|
   refine .of_forall fun x hx ↦ (h x (uIoc_subset_uIcc hx) T hT).trans_eq ?_
   rw [neg_mul, mul_assoc]
 
-/-- **The residues of the Barnes kernel.** At a pole `t = (A + n) / 2` of `Γ(A - 2t)` that
-is not a pole of `Γ(t)`, `(t - (A + n) / 2) Γ(t) Γ(A - 2t) 2^t z^(2t)` tends to
-`(-1)^(n+1) Γ((A + n) / 2) 2^((A + n) / 2) z^(A + n) / (2 n!)`. -/
+/-- *The residues of the Barnes kernel.* At a pole $`t = (A + n) / 2` of $`\Gamma(A - 2t)` that
+is not a pole of $`\Gamma(t)`, $`(t - (A + n) / 2) \Gamma(t) \Gamma(A - 2t) 2^t z^{2t}` tends to
+$`(-1)^{n+1} \Gamma((A + n) / 2) 2^{(A + n) / 2} z^{A + n} / (2 n!)`. -/
 theorem tendsto_sub_mul_barnes_kernel (A z : ℂ) (n : ℕ) (hA : ∀ m : ℕ, (A + n) / 2 ≠ -m) :
     Tendsto (fun t : ℂ ↦ (t - (A + n) / 2) * (Gamma t * Gamma (A - 2 * t) * 2 ^ t * z ^ (2 * t)))
       (𝓝[≠] ((A + n) / 2))

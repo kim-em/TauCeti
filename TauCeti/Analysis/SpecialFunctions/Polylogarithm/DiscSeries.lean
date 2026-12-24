@@ -13,45 +13,56 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 import TauCeti.Analysis.SpecialFunctions.Integrability.Log
 import TauCeti.Analysis.SpecialFunctions.Integrals.Log.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power series of integer-weight polylogarithms on the open unit disc
 
-On the open unit disc `‖z‖ < 1`, the principal polylogarithm `Liₙ(z)` of every integer weight
-`n : ℤ` expands as the Dirichlet-type power series `∑_{k ≥ 0} z ^ (k + 1) / (k + 1) ^ n`, with
-complex integer power `(k + 1 : ℂ) ^ n`. The convergence is absolute on the open disc, uniform on
-every closed subdisc `‖z‖ ≤ r` with `r < 1`, and locally uniform on `Metric.ball 0 1`.
+On the open unit disc $`\|z\| < 1`, the principal polylogarithm $`\operatorname{Li}_n(z)` of every
+integer weight $`n : \mathbb{Z}` expands as the Dirichlet-type power series
+$`\sum_{k \ge 0} z^{k + 1} / (k + 1)^n`, with complex integer power $`(k + 1 : \mathbb{C})^n`. The
+convergence is absolute on the open disc, uniform on every closed subdisc $`\|z\| \le r` with
+$`r < 1`, and locally uniform on {lean}`Metric.ball 0 1`.
 
-This germ identification provides the local analytic expansion of `polylog n` around `0`: its
-term-by-term derivative gives `deriv (polylog n) 0 = 1` in every integer weight and supplies the
-open-disc Euler differential relation that analytically continues across `{z | 1 - z ∈ slitPlane}`.
+This germ identification provides the local analytic expansion of
+{forward_lean (ns := TauCeti.Polylog)}`polylog n` around $`0`: its term-by-term derivative gives
+{forward_lean (ns := TauCeti.Polylog)}`deriv (polylog n) 0 = 1` in every integer weight and supplies
+the open-disc Euler differential relation that analytically continues across
+{forward_lean (ns := Complex)}`{z | 1 - z ∈ slitPlane}`.
 
 ## Main results
 
-* `TauCeti.Polylog.hasDerivAt_tsum_pow_add_one_div_natCast_add_one_zpow`: termwise derivative of
-  the raw polylogarithm power series `w ↦ ∑' k : ℕ, w ^ (k + 1) / (k + 1) ^ n` on `‖z‖ < 1`.
-* `TauCeti.Polylog.hasSum_polylog` and `TauCeti.Polylog.polylog_eq_tsum`:
-  `HasSum (fun k : ℕ ↦ z ^ (k + 1) / (k + 1 : ℂ) ^ n) (polylog n z)` for `‖z‖ < 1`.
-* `TauCeti.Polylog.hasSum_norm_polylog`: absolute convergence on the open unit disc, identifying
-  the sum of norms with `(polylog n ‖z‖).re`.
-* `TauCeti.Polylog.hasSumUniformlyOn_polylog` and
-  `TauCeti.Polylog.hasSumLocallyUniformlyOn_polylog`: unconditional uniform convergence on closed
-  subdiscs `r < 1` and locally uniform convergence on `Metric.ball 0 1`.
-* `TauCeti.Polylog.hasFPowerSeriesOnBall_polylog`: native formal power-series expansion of
-  `polylog n` on `Metric.eball 0 1`.
-* `TauCeti.Polylog.hasDerivAt_polylog_tsum_of_norm_lt_one`,
-  `TauCeti.Polylog.hasSum_deriv_polylog`,
-  `TauCeti.Polylog.hasDerivAt_polylog_zero`, and `TauCeti.Polylog.deriv_polylog_zero`:
-  termwise derivative and its convergent series on the open unit disc, and complex
-  derivative `1` at `0` for all `n : ℤ`.
-* `TauCeti.Polylog.norm_polylog_sub_partialSum_le`: for a natural weight `n` and `‖z‖ ≤ r < 1`,
-  `‖polylog n z - ∑_{k=1}^{N} z ^ k / k ^ n‖ ≤ r ^ (N + 1) / ((N + 1) ^ n * (1 - r))`.
+* {forward}`TauCeti.Polylog.hasDerivAt_tsum_pow_add_one_div_natCast_add_one_zpow`: termwise
+  derivative of the raw polylogarithm power series
+  {forward_lean (ns := TauCeti.Polylog)}`fun w : ℂ ↦ ∑' k : ℕ, w ^ (k + 1) / (k + 1 : ℂ) ^ (n : ℤ)`
+  on $`\|z\| < 1`.
+* {forward}`TauCeti.Polylog.hasSum_polylog` and {forward}`TauCeti.Polylog.polylog_eq_tsum`:
+  {forward_lean (ns := TauCeti.Polylog)}`HasSum (fun k : ℕ ↦ z ^ (k + 1) / (k + 1 : ℂ) ^ n) (polylog n z)`
+  for $`\|z\| < 1`.
+* {forward}`TauCeti.Polylog.hasSum_norm_polylog`: absolute convergence on the open unit disc,
+  identifying the sum of norms with
+  {forward_lean (ns := TauCeti.Polylog)}`(polylog n ‖(z : ℂ)‖).re`.
+* {forward}`TauCeti.Polylog.hasSumUniformlyOn_polylog` and
+  {forward}`TauCeti.Polylog.hasSumLocallyUniformlyOn_polylog`: unconditional uniform convergence on
+  closed subdiscs $`r < 1` and locally uniform convergence on {lean}`Metric.ball 0 1`.
+* {forward}`TauCeti.Polylog.hasFPowerSeriesOnBall_polylog`: native formal power-series expansion of
+  {forward_lean (ns := TauCeti.Polylog)}`polylog n` on {lean}`Metric.eball 0 1`.
+* {forward}`TauCeti.Polylog.hasDerivAt_polylog_tsum_of_norm_lt_one`,
+  {forward}`TauCeti.Polylog.hasSum_deriv_polylog`,
+  {forward}`TauCeti.Polylog.hasDerivAt_polylog_zero`, and
+  {forward}`TauCeti.Polylog.deriv_polylog_zero`: termwise derivative and its convergent series on
+  the open unit disc, and complex derivative $`1` at $`0` for all $`n : \mathbb{Z}`.
+* {forward}`TauCeti.Polylog.norm_polylog_sub_partialSum_le`: for a natural weight $`n` and
+  $`\|z\| \le r < 1`,
+  $`\left\|\operatorname{polylog}(n, z) - \sum_{k=1}^{N} z^k / k^n\right\| \le r^{N + 1} / ((N + 1)^n (1 - r))`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §1.1, (1), p. 50.
-* Don Zagier, *The dilogarithm function*, in Frontiers in Number Theory, Physics, and Geometry II
+* Don Zagier, _The dilogarithm function_, in Frontiers in Number Theory, Physics, and Geometry II
   (2007), Part I, introduction, p. 5.
 -/
 
@@ -171,9 +182,9 @@ private theorem hasDerivAt_tsum_div_zpow_and_summable (n : ℤ) {z : ℂ} (hz : 
       (fun k w _ ↦ hderiv_term k w) hbound_term (mem_ball_self hR0) hg0 (mem_ball_zero_iff.mpr hzR),
     Summable.of_norm_bounded hu fun k ↦ hbound_term k z (mem_ball_zero_iff.mpr hzR)⟩
 
-/-- On the open unit disc `‖z‖ < 1`, the raw polylogarithm power series
-`w ↦ ∑' k : ℕ, w ^ (k + 1) / (k + 1) ^ n` has complex derivative
-`∑' k : ℕ, z ^ k / (k + 1) ^ (n - 1)`. -/
+/-- On the open unit disc $`\|z\| < 1`, the raw polylogarithm power series
+{forward_lean (ns := TauCeti.Polylog)}`fun w : ℂ ↦ ∑' k : ℕ, w ^ (k + 1) / (k + 1 : ℂ) ^ (n : ℤ)`
+has complex derivative {lean}`∑' k : ℕ, z ^ k / (k + 1) ^ (n - 1)`. -/
 theorem hasDerivAt_tsum_pow_add_one_div_natCast_add_one_zpow (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt (fun w : ℂ ↦ ∑' k : ℕ, w ^ (k + 1) / (k + 1 : ℂ) ^ n)
       (∑' k : ℕ, z ^ k / (k + 1 : ℂ) ^ (n - 1)) z :=
@@ -201,9 +212,9 @@ private theorem hasSum_polylog_neg_nat (r : ℕ) {z : ℂ} (hz : ‖z‖ < 1) :
     push_cast
     rw [neg_add', ← mul_div_assoc, ← pow_succ']
 
-/-- **Disc-series expansion of integer-weight polylogarithms.** For every integer weight `n : ℤ`
-and every `z` in the open unit disc `‖z‖ < 1`, the series `∑_{k ≥ 0} z ^ (k + 1) / (k + 1) ^ n`
-converges to `polylog n z`. -/
+/-- *Disc-series expansion of integer-weight polylogarithms.* For every integer weight
+$`n : \mathbb{Z}` and every {lean}`z` in the open unit disc $`\|z\| < 1`, the series
+$`\sum_{k \ge 0} z^{k + 1} / (k + 1)^n` converges to {lean}`polylog n z`. -/
 theorem hasSum_polylog (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun k : ℕ ↦ z ^ (k + 1) / (k + 1 : ℂ) ^ n) (polylog n z) := by
   cases n with
@@ -216,13 +227,13 @@ theorem hasSum_polylog (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
     have h := hasSum_polylog_neg_nat (r + 1) hz
     rwa [Nat.cast_add_one, ← Int.negSucc_eq] at h
 
-/-- On the open unit disc `‖z‖ < 1`, `polylog n z` equals the sum of its power series. -/
+/-- On the open unit disc $`\|z\| < 1`, {lean}`polylog n z` equals the sum of its power series. -/
 theorem polylog_eq_tsum (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
     polylog n z = ∑' k : ℕ, z ^ (k + 1) / (k + 1 : ℂ) ^ n :=
   (hasSum_polylog n hz).tsum_eq.symm
 
-/-- The polylogarithm disc series converges absolutely for `‖z‖ < 1`, and the sum of the norms of
-its terms equals `(polylog n ‖z‖).re`. -/
+/-- The polylogarithm disc series converges absolutely for $`\|z\| < 1`, and the sum of the norms of
+its terms equals {lean}`(polylog n ‖z‖).re`. -/
 theorem hasSum_norm_polylog (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun k : ℕ ↦ ‖z ^ (k + 1) / (k + 1 : ℂ) ^ n‖) (polylog n ‖z‖).re := by
   have hz' : ‖(‖z‖ : ℂ)‖ < 1 := by
@@ -234,8 +245,8 @@ theorem hasSum_norm_polylog (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
   rw [Complex.reCLM_apply, ← hreal, Complex.ofReal_re]
   simp [norm_zpow, hnorm_k]
 
-/-- The power series of `polylog n` converges unconditionally and uniformly on every closed subdisc
-`Metric.closedBall 0 r` of radius `r < 1`. -/
+/-- The power series of {lean}`polylog n` converges unconditionally and uniformly on every closed
+subdisc {lean}`Metric.closedBall 0 r` of radius $`r < 1`. -/
 theorem hasSumUniformlyOn_polylog (n : ℤ) {r : ℝ} (hr : r < 1) :
     HasSumUniformlyOn (fun (k : ℕ) (z : ℂ) ↦ z ^ (k + 1) / (k + 1 : ℂ) ^ n) (polylog n)
       (closedBall 0 r) := by
@@ -251,8 +262,8 @@ theorem hasSumUniformlyOn_polylog (n : ℤ) {r : ℝ} (hr : r < 1) :
     exact hz.trans (le_max_left r 0)
   · exact (polylog_eq_tsum n ((mem_closedBall_zero_iff.mp hz).trans_lt hr)).symm
 
-/-- The power series of `polylog n` converges unconditionally and locally uniformly on the open
-unit disc `Metric.ball 0 1`. -/
+/-- The power series of {lean}`polylog n` converges unconditionally and locally uniformly on the
+open unit disc {lean}`Metric.ball 0 1`. -/
 theorem hasSumLocallyUniformlyOn_polylog (n : ℤ) :
     HasSumLocallyUniformlyOn (fun (k : ℕ) (z : ℂ) ↦ z ^ (k + 1) / (k + 1 : ℂ) ^ n) (polylog n)
       (ball 0 1) := by
@@ -262,8 +273,9 @@ theorem hasSumLocallyUniformlyOn_polylog (n : ℤ) :
     nhdsWithin_le_nhds (closedBall_mem_nhds_of_mem (mem_ball_zero_iff.mpr hzr)),
     hasSumUniformlyOn_polylog n hr1⟩
 
-/-- On the open unit disc `Metric.eball 0 1`, `polylog n` is represented by the scalar formal
-multilinear series with constant term `0` and `(k + 1)`-st coefficient `((k + 1 : ℂ) ^ n)⁻¹`. -/
+/-- On the open unit disc {lean}`Metric.eball 0 1`, {lean}`polylog n` is represented by the scalar
+formal multilinear series with constant term $`0` and $`(k + 1)`-st coefficient
+$`((k + 1 : \mathbb{C})^n)^{-1}`. -/
 theorem hasFPowerSeriesOnBall_polylog (n : ℤ) :
     HasFPowerSeriesOnBall (polylog n)
       (FormalMultilinearSeries.ofScalars ℂ
@@ -284,10 +296,11 @@ theorem hasFPowerSeriesOnBall_polylog (n : ℤ) :
       pow_zero, smul_eq_mul, zero_mul, sub_zero, inv_mul_eq_div]
     exact hasSum_polylog n hy
 
-/-- On the open unit disc `‖z‖ < 1` (including `z = 0`), `polylog n` has complex derivative given
-by the differentiated power series `∑_{k ≥ 0} z ^ k / (k + 1) ^ (n - 1)`. For weight `n + 1`,
-instantiate at `n + 1` and simplify `(n + 1) - 1 = n` (e.g., via
-`simpa only [add_sub_cancel_right] using hasDerivAt_polylog_tsum_of_norm_lt_one (n + 1) hz`). -/
+/-- On the open unit disc $`\|z\| < 1` (including $`z = 0`), {lean}`polylog n` has complex
+derivative given by the differentiated power series $`\sum_{k \ge 0} z^k / (k + 1)^{n - 1}`. For
+weight $`n + 1`, instantiate at $`n + 1` and simplify $`(n + 1) - 1 = n` (e.g., via
+{tactic}`simpa only [add_sub_cancel_right] using hasDerivAt_polylog_tsum_of_norm_lt_one (n + 1) hz`).
+-/
 theorem hasDerivAt_polylog_tsum_of_norm_lt_one (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt (polylog n) (∑' k : ℕ, z ^ k / (k + 1 : ℂ) ^ (n - 1)) z := by
   have hloc : (fun w : ℂ ↦ ∑' k : ℕ, w ^ (k + 1) / (k + 1 : ℂ) ^ n) =ᶠ[𝓝 z] polylog n := by
@@ -295,16 +308,16 @@ theorem hasDerivAt_polylog_tsum_of_norm_lt_one (n : ℤ) {z : ℂ} (hz : ‖z‖
     exact (polylog_eq_tsum n (mem_ball_zero_iff.mp hw)).symm
   exact (hasDerivAt_tsum_pow_add_one_div_natCast_add_one_zpow n hz).congr_of_eventuallyEq hloc.symm
 
-/-- On the open unit disc `‖z‖ < 1` (including `z = 0`), the differentiated power series
-`∑_{k ≥ 0} z ^ k / (k + 1) ^ (n - 1)` converges to `deriv (polylog n) z`. For weight `n + 1`,
-instantiate at `n + 1` and simplify `(n + 1) - 1 = n` (e.g., via
-`simpa only [add_sub_cancel_right] using hasSum_deriv_polylog (n + 1) hz`). -/
+/-- On the open unit disc $`\|z\| < 1` (including $`z = 0`), the differentiated power series
+$`\sum_{k \ge 0} z^k / (k + 1)^{n - 1}` converges to {lean}`deriv (polylog n) z`. For weight
+$`n + 1`, instantiate at $`n + 1` and simplify $`(n + 1) - 1 = n` (e.g., via
+{tactic}`simpa only [add_sub_cancel_right] using hasSum_deriv_polylog (n + 1) hz`). -/
 theorem hasSum_deriv_polylog (n : ℤ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun k : ℕ ↦ z ^ k / (k + 1 : ℂ) ^ (n - 1)) (deriv (polylog n) z) := by
   rw [(hasDerivAt_polylog_tsum_of_norm_lt_one n hz).deriv]
   exact (hasDerivAt_tsum_div_zpow_and_summable n hz).2.hasSum
 
-/-- Every integer-weight polylogarithm has complex derivative `1` at `0`. -/
+/-- Every integer-weight polylogarithm has complex derivative $`1` at $`0`. -/
 theorem hasDerivAt_polylog_zero (n : ℤ) : HasDerivAt (polylog n) 1 0 := by
   have h := hasDerivAt_polylog_tsum_of_norm_lt_one n (z := 0) (by simp)
   have hval : (∑' k : ℕ, (0 : ℂ) ^ k / (k + 1 : ℂ) ^ (n - 1)) = 1 := by
@@ -314,13 +327,13 @@ theorem hasDerivAt_polylog_zero (n : ℤ) : HasDerivAt (polylog n) 1 0 := by
       simp [zero_pow hk]
   rwa [hval] at h
 
-/-- Every integer-weight polylogarithm has `deriv (polylog n) 0 = 1`. -/
+/-- Every integer-weight polylogarithm has {lean}`deriv (polylog n) 0 = 1`. -/
 @[simp] theorem deriv_polylog_zero (n : ℤ) : deriv (polylog n) 0 = 1 :=
   (hasDerivAt_polylog_zero n).deriv
 
-/-- **Geometric truncation bound.** For a natural weight `n`, a natural `N`, `r < 1` and
-`‖z‖ ≤ r`, the partial sum `∑_{k=1}^{N} z ^ k / k ^ n` approximates `polylog n z` within
-`r ^ (N + 1) / ((N + 1) ^ n * (1 - r))`. -/
+/-- *Geometric truncation bound.* For a natural weight {lean}`n`, a natural {lean}`N`, $`r < 1` and
+$`\|z\| \le r`, the partial sum $`\sum_{k=1}^N z^k / k^n` approximates {lean}`polylog n z` within
+$`r^{N + 1} / ((N + 1)^n \cdot (1 - r))`. -/
 theorem norm_polylog_sub_partialSum_le (n N : ℕ) {r : ℝ} (hr : r < 1) {z : ℂ} (hz : ‖z‖ ≤ r) :
     ‖polylog n z - ∑ k ∈ Finset.Icc 1 N, z ^ k / (k : ℂ) ^ n‖ ≤
       r ^ (N + 1) / ((N + 1 : ℝ) ^ n * (1 - r)) := by

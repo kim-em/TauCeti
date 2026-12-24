@@ -23,90 +23,105 @@ import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Legendre function of the second kind
 
-For `t > 1` and `-1 < re ν`, the Legendre function of the second kind of degree `ν` is given by
-Heine's integral
-`Q_ν(t) = ∫₀^∞ (t + √(t² - 1) cosh u) ^ (-(ν + 1)) du`,
-where the base is a real number `> 1` and the power is the principal complex power. In the
+For $`t > 1` and $`-1 < re \nu`, the Legendre function of the second kind of degree $`\nu` is given
+by Heine's integral $`Q_{\nu}(t) = \int_0^\infty (t + \sqrt{t^2 - 1} \cosh u)^{-(\nu + 1)} \, du`,
+where the base is a real number $`> 1` and the power is the principal complex power. In the
 normalization of Gross–Zagier, the Green function of the hyperbolic Laplacian is
-`g_s(z, z') = -2 Q_{s-1}(1 + |z - z'|² / (2 y y'))`, so `Q_{s - 1}` with `1 < re s` is the case
-used for automorphic Green kernels.
+$`g_s(z, z') = -2 Q_{s-1}(1 + |z - z'|^2 / (2 y y'))`, so $`Q_{s - 1}` with
+{forward_lean (ns := Complex)}`1 < re s` is the case used for automorphic Green kernels.
 
 ## Main declarations
 
-* `Complex.legendreQ ν t` — Heine's integral `Q_ν(t)`, the Legendre function of the second kind,
-  with `Complex.legendreQ_def` unfolding it.
-* `Complex.integrableOn_legendreQ_integrand` — the defining integral converges for `-1 < re ν`
-  and `1 < t`.
-* `Complex.hasDerivAt_legendreQ`, `Complex.analyticOnNhd_legendreQ` — `ν ↦ Q_ν(t)` is
-  holomorphic on `-1 < re ν`, with derivative `-∫₀^∞ log(base) · base ^ (-(ν + 1)) du`.
-* `Complex.legendreQ_zero` — `Q₀(t) = ½ log((t + 1) / (t - 1))`.
-* `Complex.legendreQ_one` — `Q₁(t) = t Q₀(t) - 1`.
-* `Complex.add_one_mul_legendreQ_add_one` — the three-term recurrence
-  `(ν + 1) Q_{ν+1}(t) = (2ν + 1) t Q_ν(t) - ν Q_{ν-1}(t)` for `0 < re ν`.
-* `Complex.legendreQ_eq_regularizedGaussHGFun` — the hypergeometric form
-  `Q_ν(t) = Γ(ν + 1)² / (2 Γ(2ν + 2)) · z ^ (ν + 1) · ₂F₁(ν + 1, ν + 1; 2ν + 2; z)` with
-  `z = 2 / (1 + t)`, stated with the regularized Gauss function.
-* `Complex.norm_legendreQ_le` — the bound
-  `‖Q_ν(t)‖ ≤ (2 / √(t² - 1)) ^ (re ν + 1) / (re ν + 1)`, depending on `ν` only through `re ν`.
-* `Complex.isBigO_legendreQ_rpow_atTop`, `Complex.tendsto_cpow_mul_legendreQ_atTop` — the decay
-  `Q_ν(t) = O(t ^ (-(re ν + 1)))` at infinity, and its sharp form
-  `t ^ (ν + 1) Q_ν(t) → 2 ^ ν Γ(ν + 1)² / Γ(2ν + 2)`.
-* `Complex.tendsto_legendreQ_sub_half_log_div_nhdsGT_one`,
-  `Complex.tendsto_legendreQ_sub_legendreQ_zero_nhdsGT_one` — the expansion at `t = 1` with its
-  constant term, `Q_ν(t) = ½ log((t + 1) / (t - 1)) - (ψ(ν + 1) - ψ(1)) + o(1)` as `t → 1⁺`,
-  where `ψ` is the digamma function; equivalently `Q_ν(t) - Q₀(t) → -(ψ(ν + 1) - ψ(1))`.
-* `Complex.isBigO_legendreQ_add_half_log_nhdsGT_one` — its consequence, the logarithmic
-  singularity `Q_ν(t) = -½ log (t - 1) + O(1)` as `t → 1⁺`.
-* `Complex.contDiffAt_legendreQ`, `Complex.legendreQ_ode` — `t ↦ Q_ν(t)` is smooth on `(1, ∞)`
-  and satisfies Legendre's equation `(1 - t²) Q_ν'' - 2 t Q_ν' + ν (ν + 1) Q_ν = 0` there.
+* {forward_lean}`Complex.legendreQ ν t` — Heine's integral $`Q_{\nu}(t)`, the Legendre function of
+  the second kind, with {forward}`Complex.legendreQ_def` unfolding it.
+* {forward}`Complex.integrableOn_legendreQ_integrand` — the defining integral converges for
+  $`-1 < re \nu` and $`1 < t`.
+* {forward}`Complex.hasDerivAt_legendreQ`, {forward}`Complex.analyticOnNhd_legendreQ` —
+  $`\nu \mapsto Q_{\nu}(t)` is holomorphic on $`-1 < re \nu`, with derivative
+  $`-\int_0^\infty \log(\operatorname{base}) \cdot \operatorname{base}^{-(\nu + 1)} \, du`.
+* {forward}`Complex.legendreQ_zero` — $`Q_0(t) = \tfrac{1}{2} \log((t + 1) / (t - 1))`.
+* {forward}`Complex.legendreQ_one` — $`Q_1(t) = t Q_0(t) - 1`.
+* {forward}`Complex.add_one_mul_legendreQ_add_one` — the three-term recurrence
+  $`(\nu + 1) Q_{\nu+1}(t) = (2\nu + 1) t Q_{\nu}(t) - \nu Q_{\nu-1}(t)` for $`0 < re \nu`.
+* {forward}`Complex.legendreQ_eq_regularizedGaussHGFun` — the hypergeometric form
+  $`Q_{\nu}(t) = \Gamma(\nu + 1)^2 / (2 \Gamma(2\nu + 2)) \cdot z^{\nu + 1} \cdot {}_2F_1(\nu + 1, \nu + 1; 2\nu + 2; z)`
+  with $`z = 2 / (1 + t)`, stated with the regularized Gauss function.
+* {forward}`Complex.norm_legendreQ_le` — the bound
+  $`\|Q_{\nu}(t)\| \le (2 / \sqrt{t^2 - 1})^{re \nu + 1} / (re \nu + 1)`, depending on $`\nu` only
+  through $`re \nu`.
+* {forward}`Complex.isBigO_legendreQ_rpow_atTop`,
+  {forward}`Complex.tendsto_cpow_mul_legendreQ_atTop` — the decay
+  $`Q_{\nu}(t) = O(t^{-(re \nu + 1)})` at infinity, and its sharp form
+  $`t^{\nu + 1} Q_{\nu}(t) \to 2^{\nu} \Gamma(\nu + 1)^2 / \Gamma(2\nu + 2)`.
+* {forward}`Complex.tendsto_legendreQ_sub_half_log_div_nhdsGT_one`,
+  {forward}`Complex.tendsto_legendreQ_sub_legendreQ_zero_nhdsGT_one` — the expansion at $`t = 1`
+  with its constant term,
+  $`Q_{\nu}(t) = \tfrac{1}{2} \log((t + 1) / (t - 1)) - (\psi(\nu + 1) - \psi(1)) + o(1)` as
+  $`t \to 1^+`, where $`\psi` is the digamma function; equivalently
+  $`Q_{\nu}(t) - Q_0(t) \to -(\psi(\nu + 1) - \psi(1))`.
+* {forward}`Complex.isBigO_legendreQ_add_half_log_nhdsGT_one` — its consequence, the logarithmic
+  singularity $`Q_{\nu}(t) = -\tfrac{1}{2} \log(t - 1) + O(1)` as $`t \to 1^+`.
+* {forward}`Complex.contDiffAt_legendreQ`, {forward}`Complex.legendreQ_ode` —
+  $`t \mapsto Q_{\nu}(t)` is smooth on $`(1, \infty)` and satisfies Legendre's equation
+  $`(1 - t^2) Q_{\nu}'' - 2 t Q_{\nu}' + \nu (\nu + 1) Q_{\nu} = 0` there.
 
-Together, `legendreQ_zero`, `legendreQ_one` and the recurrence at natural `ν` determine `Q_n(t)`
-for every natural number `n` in terms of `Q₀(t) = ½ log((t + 1) / (t - 1))`.
+Together, {forward (full := Complex.legendreQ_zero)}`legendreQ_zero`,
+{forward (full := Complex.legendreQ_one)}`legendreQ_one` and the recurrence at natural $`\nu`
+determine $`Q_n(t)` for every natural number $`n` in terms of
+$`Q_0(t) = \tfrac{1}{2} \log((t + 1) / (t - 1))`.
 
 ## Implementation notes
 
-The definition is intended for `1 < t` and `-1 < re ν`, where the integral converges absolutely,
-and every theorem assumes these conditions (the degree is fixed in `legendreQ_zero` and
-`legendreQ_one`). Outside this range `legendreQ` is either the junk value `0` of a non-integrable
+The definition is intended for $`1 < t` and $`-1 < re \nu`, where the integral converges absolutely,
+and every theorem assumes these conditions (the degree is fixed in
+{forward (full := Complex.legendreQ_zero)}`legendreQ_zero` and
+{forward (full := Complex.legendreQ_one)}`legendreQ_one`). Outside this range
+{forward (full := Complex.legendreQ)}`legendreQ` is either the junk value $`0` of a non-integrable
 Bochner integral or an integral without the classical meaning.
 
-The hypergeometric form follows from Euler's integral `Complex.eulerIntegral` for
-`₂F₁(s, s; 2s; z)` under the substitution `x = eᵘ / (eᵘ + (t - 1) / √(t² - 1))`, which carries
-`ℝ` onto `(0, 1)` and turns Euler's integrand into `z ^ (-s)` times Heine's integrand; Heine's
-integrand is even, so the integral over `ℝ` is twice `Q_ν(t)`.
+The hypergeometric form follows from Euler's integral {name}`Complex.eulerIntegral` for
+$`{}_2F_1(s, s; 2s; z)` under the substitution $`x = e^u / (e^u + (t - 1) / \sqrt{t^2 - 1})`, which
+carries $`\mathbb{R}` onto $`(0, 1)` and turns Euler's integrand into $`z^{-s}` times Heine's
+integrand; Heine's integrand is even, so the integral over $`\mathbb{R}` is twice $`Q_{\nu}(t)`.
 
-The recurrence and the value `Q₁` come from integrating the derivative of
-`sinh u · (t + √(t² - 1) cosh u) ^ (-s)`; at `s = 1` the boundary term at infinity is
-`1 / √(t² - 1)` rather than `0`, which is why `Q₁` is not the case `ν = 0` of the recurrence.
+The recurrence and the value $`Q_1` come from integrating the derivative of
+$`\sinh u \cdot (t + \sqrt{t^2 - 1} \cosh u)^{-s}`; at $`s = 1` the boundary term at infinity is
+$`1 / \sqrt{t^2 - 1}` rather than $`0`, which is why $`Q_1` is not the case $`\nu = 0` of the
+recurrence.
 
-The bound `norm_legendreQ_le` compares the base with `√(t² - 1) eᵘ / 2`, which gives the decay
-`O(t ^ (-(re ν + 1)))` at infinity. Its sharp form follows from the hypergeometric form, since
-`t · 2 / (1 + t) → 2` and the regularized Gauss function is continuous at `0` with value
-`1 / Γ(2ν + 2)`.
+The bound {forward (full := Complex.norm_legendreQ_le)}`norm_legendreQ_le` compares the base with
+$`\sqrt{t^2 - 1} e^u / 2`, which gives the decay $`O(t^{-(re \nu + 1)})` at infinity. Its sharp form
+follows from the hypergeometric form, since $`t \cdot 2 / (1 + t) \to 2` and the regularized Gauss
+function is continuous at $`0` with value $`1 / \Gamma(2\nu + 2)`.
 
-Near `t = 1` the mass of Heine's integrand escapes to `u → ∞`, so the limit of
-`Q_ν(t) - Q₀(t)` is computed after the substitution `w = r (t + √(t² - 1) cosh u)` with
-`r = t - √(t² - 1)`. It carries `(0, ∞)` onto `(1, ∞)` for every `t`, and
-`Q_ν(t) - Q₀(t) = ∫_{w > 1} ((w / r) ^ (-(ν + 1)) - (w / r)⁻¹) / √((w - 1)(w - r²)) dw`.
-As `t → 1⁺`, `r → 1⁻`; the integrand is dominated uniformly in `r` by a multiple of
-`w ^ (-1 - m / 2) √(w / (w - 1))` with `m = min 1 (re ν + 1)`, and its limit
-`(w ^ (-(ν + 1)) - w⁻¹) / (w - 1)` integrates to `-(ψ(ν + 1) + γ)` by Gauss' integral
-`Complex.digamma_add_eulerMascheroniConstant_eq_integral`.
+Near $`t = 1` the mass of Heine's integrand escapes to $`u \to \infty`, so the limit of
+$`Q_{\nu}(t) - Q_0(t)` is computed after the substitution $`w = r (t + \sqrt{t^2 - 1} \cosh u)` with
+$`r = t - \sqrt{t^2 - 1}`. It carries $`(0, \infty)` onto $`(1, \infty)` for every $`t`, and
+$`Q_{\nu}(t) - Q_0(t) = \int_{w > 1} ((w / r)^{-(\nu + 1)} - (w / r)^{-1}) / \sqrt{(w - 1)(w - r^2)} \, dw`.
+As $`t \to 1^+`, $`r \to 1^-`; the integrand is dominated uniformly in $`r` by a multiple of
+$`w^{-1 - m / 2} \sqrt{w / (w - 1)}` with $`m = \min 1 (re \nu + 1)`, and its limit
+$`(w^{-(\nu + 1)} - w^{-1}) / (w - 1)` integrates to $`-(\psi(\nu + 1) + \gamma)` by Gauss' integral
+{name}`Complex.digamma_add_eulerMascheroniConstant_eq_integral`.
 
-Legendre's equation is proved for the hypergeometric form, which is holomorphic in `t`: with
-`m = 2 / (1 + t)`, Legendre's operator applied to `Γ(ν + 1)² / 2 · m ^ (ν + 1) · 𝐅(m)`, where
-`𝐅 = 𝐅(ν + 1, ν + 1; 2ν + 2; ·)`, is `-Γ(ν + 1)² / 2 · m ^ (ν + 2)` times Gauss's hypergeometric
-operator applied to `𝐅` (`Complex.regularizedGaussHGFun_ode`).
+Legendre's equation is proved for the hypergeometric form, which is holomorphic in $`t`: with
+$`m = 2 / (1 + t)`, Legendre's operator applied to
+$`\Gamma(\nu + 1)^2 / 2 \cdot m^{\nu + 1} \cdot \mathbf{F}(m)`, where
+$`\mathbf{F} = \mathbf{F}(\nu + 1, \nu + 1; 2\nu + 2; \cdot)`, is
+$`-\Gamma(\nu + 1)^2 / 2 \cdot m^{\nu + 2}` times Gauss's hypergeometric operator applied to
+$`\mathbf{F}` ({name}`Complex.regularizedGaussHGFun_ode`).
 
 ## References
 
-* B. Gross and D. Zagier, *Heegner points and derivatives of L-series*, Invent. Math. 84 (1986),
+* B. Gross and D. Zagier, _Heegner points and derivatives of L-series_, Invent. Math. 84 (1986),
   Chapter II, §2, (2.5)–(2.8), and §5, the display after (5.7).
-* *NIST Digital Library of Mathematical Functions*, §14.5 (special values), §14.8 (behavior at
+* _NIST Digital Library of Mathematical Functions_, §14.5 (special values), §14.8 (behavior at
   singularities), §14.10 (recurrence relations) and §14.12 (integral representations).
 -/
 
@@ -119,22 +134,22 @@ open scoped Topology
 
 namespace Complex
 
-/-- The Legendre function of the second kind `Q_ν(t)`, given by Heine's integral
-`∫₀^∞ (t + √(t² - 1) cosh u) ^ (-(ν + 1)) du` with the principal power of the positive base.
-It is meaningful for `1 < t` and `-1 < re ν`, where the integral converges absolutely; outside
-this range the value carries no meaning. The Gross–Zagier function `Q_{s-1}(t)` is
-`legendreQ (s - 1) t`. -/
+/-- The Legendre function of the second kind $`Q_{\nu}(t)`, given by Heine's integral
+$`\int_0^\infty (t + \sqrt{t^2 - 1} \cosh u)^{-(\nu + 1)} \, du` with the principal power of the
+positive base. It is meaningful for $`1 < t` and {lean}`-1 < re ν`, where the integral converges
+absolutely; outside this range the value carries no meaning. The Gross–Zagier function $`Q_{s-1}(t)`
+is {forward_lean}`legendreQ (s - 1) t`. -/
 def legendreQ (ν : ℂ) (t : ℝ) : ℂ :=
   ∫ u in Ioi (0 : ℝ), ((t + √(t ^ 2 - 1) * Real.cosh u : ℝ) : ℂ) ^ (-(ν + 1))
 
-/-- Unfolds `Complex.legendreQ` to Heine's integral. -/
+/-- Unfolds {name}`Complex.legendreQ` to Heine's integral. -/
 theorem legendreQ_def (ν : ℂ) (t : ℝ) :
     legendreQ ν t =
       ∫ u in Ioi (0 : ℝ), ((t + √(t ^ 2 - 1) * Real.cosh u : ℝ) : ℂ) ^ (-(ν + 1)) :=
   (rfl)
 
-/-- At `t = 1` Heine's integrand is the constant `1`, whose integral over `(0, ∞)` diverges, so
-`Q_ν(1)` is the junk value `0`. -/
+/-- At $`t = 1` Heine's integrand is the constant $`1`, whose integral over $`(0, \infty)` diverges,
+so $`Q_{\nu}(1)` is the junk value $`0`. -/
 @[simp]
 theorem legendreQ_one_right (ν : ℂ) : legendreQ ν 1 = 0 := by
   simp [legendreQ_def, MeasureTheory.measureReal_def]
@@ -154,7 +169,7 @@ private lemma one_lt_base (ht : 1 < t) (u : ℝ) : 1 < t + √(t ^ 2 - 1) * Real
 private lemma base_pos (ht : 1 < t) (u : ℝ) : 0 < t + √(t ^ 2 - 1) * Real.cosh u :=
   zero_lt_one.trans (one_lt_base ht u)
 
-/-- The base grows like `e ^ u`: it is at least `√(t² - 1) / 2 · e ^ u`. -/
+/-- The base grows like $`e^u`: it is at least $`\sqrt{t^2 - 1} / 2 \cdot e^u`. -/
 private lemma mul_exp_le_base (ht : 1 < t) (u : ℝ) :
     √(t ^ 2 - 1) / 2 * Real.exp u ≤ t + √(t ^ 2 - 1) * Real.cosh u := by
   have hb := Real.sqrt_nonneg (t ^ 2 - 1)
@@ -196,14 +211,14 @@ private lemma integrableOn_cpow_neg (ht : 1 < t) {s : ℂ} (hs : 0 < s.re) :
     (continuous_cpow_base ht _).aestronglyMeasurable (ae_of_all _ fun u => ?_)
   rw [norm_cpow_base ht, neg_re]
 
-/-- Heine's integral for `Q_ν(t)` converges absolutely when `-1 < re ν` and `1 < t`. -/
+/-- Heine's integral for $`Q_{\nu}(t)` converges absolutely when {lean}`-1 < re ν` and $`1 < t`. -/
 theorem integrableOn_legendreQ_integrand {ν : ℂ} (hν : -1 < ν.re) (ht : 1 < t) :
     IntegrableOn (fun u : ℝ => ((t + √(t ^ 2 - 1) * Real.cosh u : ℝ) : ℂ) ^ (-(ν + 1)))
       (Ioi 0) :=
   integrableOn_cpow_neg ht (by simp; linarith)
 
-/-- The log-weighted integrand `log b · b ^ (-m)` is at most `(2 / m) b ^ (-(m / 2))`, where
-`b = t + √(t² - 1) cosh u`. -/
+/-- The log-weighted integrand $`\log b \cdot b^{-m}` is at most $`(2 / m) b^{-(m / 2)}`, where
+$`b = t + \sqrt{t^2 - 1} \cosh u`. -/
 private lemma log_mul_base_rpow_neg_le (ht : 1 < t) {m : ℝ} (hm : 0 < m) (u : ℝ) :
     Real.log (t + √(t ^ 2 - 1) * Real.cosh u) * (t + √(t ^ 2 - 1) * Real.cosh u) ^ (-m) ≤
       2 / m * (t + √(t ^ 2 - 1) * Real.cosh u) ^ (-(m / 2)) := by
@@ -218,8 +233,9 @@ private lemma log_mul_base_rpow_neg_le (ht : 1 < t) {m : ℝ} (hm : 0 < m) (u : 
     _ = 2 / m * (t + √(t ^ 2 - 1) * Real.cosh u) ^ (-(m / 2)) := by
         rw [← Real.rpow_add (by linarith), show m / 2 + -m = -(m / 2) by ring]
 
-/-- The domination of the degree derivative of Heine's integrand used for `hasDerivAt_legendreQ`:
-`‖log c · c ^ (-(w + 1))‖ ≤ (2 / δ) c ^ (-(δ / 2))` for the base `c ≥ 1` and `δ ≤ re (w + 1)`. -/
+/-- The domination of the degree derivative of Heine's integrand used for
+{forward}`hasDerivAt_legendreQ`: $`\|\log c \cdot c^{-(w + 1)}\| \le (2 / \delta) c^{-(\delta / 2)}`
+for the base $`c \ge 1` and {lean}`δ ≤ re (w + 1)`. -/
 private lemma norm_log_mul_cpow_base_le (ht : 1 < t) {w : ℂ} {δ : ℝ} (hδ : 0 < δ)
     (hw : δ ≤ (w + 1).re) (u : ℝ) :
     ‖-((Real.log (t + √(t ^ 2 - 1) * Real.cosh u) : ℂ) *
@@ -232,8 +248,8 @@ private lemma norm_log_mul_cpow_base_le (ht : 1 < t) {w : ℂ} {δ : ℝ} (hδ :
     (Real.log_nonneg hc.le)).trans (log_mul_base_rpow_neg_le ht hδ u)
 
 /-- The degree derivative of Heine's integral:
-`∂_ν Q_ν(t) = -∫₀^∞ log(t + √(t² - 1) cosh u) (t + √(t² - 1) cosh u) ^ (-(ν + 1)) du`
-for `-1 < re ν` and `1 < t`. -/
+$`\partial_{\nu} Q_{\nu}(t) = -\int_0^\infty \log(t + \sqrt{t^2 - 1} \cosh u) (t + \sqrt{t^2 - 1} \cosh u)^{-(\nu + 1)} \, du`
+for {lean}`-1 < re ν` and $`1 < t`. -/
 theorem hasDerivAt_legendreQ {ν : ℂ} (hν : -1 < ν.re) (ht : 1 < t) :
     HasDerivAt (legendreQ · t)
       (-∫ u in Ioi (0 : ℝ), (Real.log (t + √(t ^ 2 - 1) * Real.cosh u) : ℂ) *
@@ -271,20 +287,21 @@ theorem hasDerivAt_legendreQ {ν : ℂ} (hν : -1 < ν.re) (ht : 1 < t) :
     rw [hlog]
     ring
 
-/-- For `1 < t`, the degree map `ν ↦ Q_ν(t)` is complex differentiable at every `ν` with
-`-1 < re ν`. -/
+/-- For $`1 < t`, the degree map $`\nu \mapsto Q_{\nu}(t)` is complex differentiable at every
+{lean}`ν` with {lean}`-1 < re ν`. -/
 theorem differentiableAt_legendreQ {ν : ℂ} (hν : -1 < ν.re) (ht : 1 < t) :
     DifferentiableAt ℂ (legendreQ · t) ν :=
   (hasDerivAt_legendreQ hν ht).differentiableAt
 
-/-- For `1 < t`, the degree map `ν ↦ Q_ν(t)` is holomorphic on the half-plane `-1 < re ν`. -/
+/-- For $`1 < t`, the degree map $`\nu \mapsto Q_{\nu}(t)` is holomorphic on the half-plane
+$`-1 < re \nu`. -/
 theorem analyticOnNhd_legendreQ (ht : 1 < t) :
     AnalyticOnNhd ℂ (legendreQ · t) {ν | -1 < ν.re} :=
   DifferentiableOn.analyticOnNhd
     (fun _ hν => (differentiableAt_legendreQ hν ht).differentiableWithinAt)
     (isOpen_lt continuous_const continuous_re)
 
-/-- An antiderivative of `1 / (t + √(t² - 1) cosh u)`. -/
+/-- An antiderivative of $`1 / (t + \sqrt{t^2 - 1} \cosh u)`. -/
 private lemma hasDerivAt_log_sub_log (ht : 1 < t) (u : ℝ) :
     HasDerivAt (fun u => Real.log (√(t ^ 2 - 1) * Real.exp u + (t - 1)) -
         Real.log (√(t ^ 2 - 1) * Real.exp u + (t + 1)))
@@ -302,7 +319,7 @@ private lemma hasDerivAt_log_sub_log (ht : 1 < t) (u : ℝ) :
   field_simp
   linear_combination 2 * hb2
 
-/-- `Q₀(t) = ½ log((t + 1) / (t - 1))` for `1 < t`. -/
+/-- $`Q_0(t) = \tfrac{1}{2} \log((t + 1) / (t - 1))` for $`1 < t`. -/
 theorem legendreQ_zero (ht : 1 < t) :
     legendreQ 0 t = (Real.log ((t + 1) / (t - 1)) / 2 : ℝ) := by
   have hb := sqrt_sq_sub_one_pos ht
@@ -340,8 +357,8 @@ theorem legendreQ_zero (ht : 1 < t) :
   push_cast
   ring
 
-/-- The derivative of `sinh u · (t + √(t² - 1) cosh u) ^ (-s)`, written in the three powers
-`-(s - 1)`, `-s` and `-(s + 1)` of the base. -/
+/-- The derivative of $`\sinh u \cdot (t + \sqrt{t^2 - 1} \cosh u)^{-s}`, written in the three
+powers $`-(s - 1)`, $`-s` and $`-(s + 1)` of the base. -/
 private lemma hasDerivAt_sinh_mul_cpow (ht : 1 < t) (s : ℂ) (u : ℝ) :
     HasDerivAt
       (fun u : ℝ => (Real.sinh u : ℂ) * ((t + √(t ^ 2 - 1) * Real.cosh u : ℝ) : ℂ) ^ (-s))
@@ -377,8 +394,8 @@ private lemma hasDerivAt_sinh_mul_cpow (ht : 1 < t) (s : ℂ) (u : ℝ) :
   simp only [hC, ofReal_add, ofReal_mul]
   linear_combination (P * s * (√(t ^ 2 - 1) : ℂ) ^ 2) * hcs + (P * s) * hb2
 
-/-- Integrating the derivative of `sinh u · (t + √(t² - 1) cosh u) ^ (-s)` over `(0, ∞)`, when
-the product tends to `L` at infinity. -/
+/-- Integrating the derivative of $`\sinh u \cdot (t + \sqrt{t^2 - 1} \cosh u)^{-s}` over
+$`(0, \infty)`, when the product tends to {lean}`L` at infinity. -/
 private lemma integral_sinh_mul_cpow_deriv (ht : 1 < t) {s L : ℂ} (hs : 0 < s.re)
     (h1 : IntegrableOn (fun u : ℝ =>
       (1 - s) * ((t + √(t ^ 2 - 1) * Real.cosh u : ℝ) : ℂ) ^ (-(s - 1))) (Ioi 0))
@@ -403,7 +420,7 @@ private lemma integral_sinh_mul_cpow_deriv (ht : 1 < t) {s L : ℂ} (hs : 0 < s.
   rw [← hval]
   field_simp
 
-/-- `Q₁(t) = t Q₀(t) - 1` for `1 < t`. -/
+/-- $`Q_1(t) = t Q_0(t) - 1` for $`1 < t`. -/
 theorem legendreQ_one (ht : 1 < t) : legendreQ 1 t = t * legendreQ 0 t - 1 := by
   have hb := sqrt_sq_sub_one_pos ht
   have hg : ContinuousAt
@@ -435,8 +452,8 @@ theorem legendreQ_one (ht : 1 < t) : legendreQ 1 t = t * legendreQ 0 t - 1 := by
   rw [legendreQ, legendreQ, zero_add]
   linear_combination -h - hb'
 
-/-- The three-term recurrence `(ν + 1) Q_{ν+1}(t) = (2ν + 1) t Q_ν(t) - ν Q_{ν-1}(t)` for
-`0 < re ν` and `1 < t`. -/
+/-- The three-term recurrence $`(\nu + 1) Q_{\nu+1}(t) = (2\nu + 1) t Q_{\nu}(t) - \nu Q_{\nu-1}(t)`
+for {lean}`0 < re ν` and $`1 < t`. -/
 theorem add_one_mul_legendreQ_add_one {ν : ℂ} (hν : 0 < ν.re) (ht : 1 < t) :
     (ν + 1) * legendreQ (ν + 1) t =
       (2 * ν + 1) * t * legendreQ ν t - ν * legendreQ (ν - 1) t := by
@@ -470,8 +487,9 @@ theorem add_one_mul_legendreQ_add_one {ν : ℂ} (hν : 0 < ν.re) (ht : 1 < t) 
 
 /-! ### The hypergeometric form -/
 
-/-- The substitution `x = eᵘ / (eᵘ + K)` with `K = (t - 1) / √(t² - 1)`, which carries `ℝ` onto
-`(0, 1)` and Heine's integrand to Euler's integrand for `₂F₁(s, s; 2s; 2 / (1 + t))`. -/
+/-- The substitution $`x = e^u / (e^u + K)` with $`K = (t - 1) / \sqrt{t^2 - 1}`, which carries
+$`\mathbb{R}` onto $`(0, 1)` and Heine's integrand to Euler's integrand for
+$`{}_2F_1(s, s; 2s; 2 / (1 + t))`. -/
 private def eulerSubst (t u : ℝ) : ℝ :=
   Real.exp u / (Real.exp u + (t - 1) / √(t ^ 2 - 1))
 
@@ -510,8 +528,8 @@ private lemma injective_eulerSubst (ht : 1 < t) : Function.Injective (eulerSubst
   rw [div_eq_div_iff (by positivity) (by positivity)] at h
   exact Real.exp_injective (mul_left_cancel₀ hK.ne' (by linarith))
 
-/-- The real identity behind the substitution: with `x = eulerSubst t u` and `z = 2 / (1 + t)`,
-`z x (1 - x) = (t + √(t² - 1) cosh u)⁻¹ (1 - z x)`. -/
+/-- The real identity behind the substitution: with $`x = \operatorname{eulerSubst}(t, u)` and
+$`z = 2 / (1 + t)`, $`z x (1 - x) = (t + \sqrt{t^2 - 1} \cosh u)^{-1} (1 - z x)`. -/
 private lemma eulerSubst_mul_one_sub_eulerSubst (ht : 1 < t) (u : ℝ) :
     2 / (1 + t) * eulerSubst t u * (1 - eulerSubst t u) =
       (t + √(t ^ 2 - 1) * Real.cosh u)⁻¹ * (1 - 2 / (1 + t) * eulerSubst t u) := by
@@ -523,8 +541,8 @@ private lemma eulerSubst_mul_one_sub_eulerSubst (ht : 1 < t) (u : ℝ) :
   field_simp
   linear_combination (t - 1) * hb2
 
-/-- Under `x = eulerSubst t u`, the Jacobian `x (1 - x)` times Euler's integrand for
-`₂F₁(s, s; 2s; z)`, `z = 2 / (1 + t)`, is `z ^ (-s)` times Heine's integrand. -/
+/-- Under $`x = \operatorname{eulerSubst}(t, u)`, the Jacobian $`x(1 - x)` times Euler's integrand
+for $`{}_2F_1(s, s; 2s; z)`, $`z = 2 / (1 + t)`, is $`z^{-s}` times Heine's integrand. -/
 private lemma eulerIntegrand_eulerSubst (ht : 1 < t) (s : ℂ) (u : ℝ) :
     ((eulerSubst t u * (1 - eulerSubst t u) : ℝ) : ℂ) *
       ((eulerSubst t u : ℂ) ^ (s - 1) * (1 - (eulerSubst t u : ℂ)) ^ (2 * s - s - 1) *
@@ -575,7 +593,8 @@ private lemma eulerIntegrand_eulerSubst (ht : 1 < t) (s : ℂ) (u : ℝ) :
   field_simp
   linear_combination keyD
 
-/-- Heine's integrand is even in `u`, so its integral over `ℝ` is twice that over `(0, ∞)`. -/
+/-- Heine's integrand is even in $`u`, so its integral over $`\mathbb{R}` is twice that over
+$`(0, \infty)`. -/
 private lemma integral_cpow_neg_eq_two_mul {s : ℂ}
     (hint : Integrable fun u : ℝ => ((t + √(t ^ 2 - 1) * Real.cosh u : ℝ) : ℂ) ^ (-s)) :
     ∫ u, ((t + √(t ^ 2 - 1) * Real.cosh u : ℝ) : ℂ) ^ (-s) =
@@ -585,12 +604,13 @@ private lemma integral_cpow_neg_eq_two_mul {s : ℂ}
   simp only [Real.cosh_neg, neg_zero] at h
   rw [← intervalIntegral.integral_Iic_add_Ioi hint.integrableOn hint.integrableOn, ← h, two_mul]
 
-/-- The hypergeometric form of Heine's integral: for `-1 < re ν` and `1 < t`, with
-`z = 2 / (1 + t)`,
-`Q_ν(t) = Γ(ν + 1)² / 2 · z ^ (ν + 1) · regularizedGaussHGFun (ν + 1) (ν + 1) (2ν + 2) z`,
-where `regularizedGaussHGFun a b c z = ₂F₁(a, b; c; z) / Γ(c)` is the regularized Gauss
-function. Equivalently,
-`Q_ν(t) = Γ(ν + 1)² / (2 Γ(2ν + 2)) · z ^ (ν + 1) · ₂F₁(ν + 1, ν + 1; 2ν + 2; z)`. -/
+/-- The hypergeometric form of Heine's integral: for {lean}`-1 < re ν` and $`1 < t`, with
+$`z = 2 / (1 + t)`,
+$`Q_{\nu}(t) = \Gamma(\nu + 1)^2 / 2 \cdot z^{\nu + 1} \cdot \operatorname{regularizedGaussHGFun}(\nu + 1, \nu + 1, 2\nu + 2, z)`,
+where $`\operatorname{regularizedGaussHGFun}(a, b, c, z) = {}_2F_1(a, b; c; z) / \Gamma(c)` is the
+regularized Gauss function. Equivalently,
+$`Q_{\nu}(t) = \Gamma(\nu + 1)^2 / (2 \Gamma(2\nu + 2)) \cdot z^{\nu + 1} \cdot {}_2F_1(\nu + 1, \nu + 1; 2\nu + 2; z)`.
+-/
 theorem legendreQ_eq_regularizedGaussHGFun {ν : ℂ} (hν : -1 < ν.re) (ht : 1 < t) :
     legendreQ ν t = Gamma (ν + 1) ^ 2 / 2 * ((2 / (1 + t) : ℝ) : ℂ) ^ (ν + 1) *
       regularizedGaussHGFun (ν + 1) (ν + 1) (2 * (ν + 1)) ((2 / (1 + t) : ℝ) : ℂ) := by
@@ -637,9 +657,9 @@ theorem legendreQ_eq_regularizedGaussHGFun {ν : ℂ} (hν : -1 < ν.re) (ht : 1
 
 /-! ### Asymptotics -/
 
-/-- An explicit bound for Heine's integral: for `-1 < re ν` and `1 < t`,
-`‖Q_ν(t)‖ ≤ (2 / √(t² - 1)) ^ (re ν + 1) / (re ν + 1)`. It depends on `ν` only through `re ν`, and
-gives the decay `Q_ν(t) = O(t ^ (-(re ν + 1)))` at infinity. -/
+/-- An explicit bound for Heine's integral: for {lean}`-1 < re ν` and $`1 < t`,
+$`\|Q_{\nu}(t)\| \le (2 / \sqrt{t^2 - 1})^{re \nu + 1} / (re \nu + 1)`. It depends on {lean}`ν` only
+through {lean}`re ν`, and gives the decay $`Q_{\nu}(t) = O(t^{-(re \nu + 1)})` at infinity. -/
 theorem norm_legendreQ_le {ν : ℂ} (hν : -1 < ν.re) (ht : 1 < t) :
     ‖legendreQ ν t‖ ≤ (2 / √(t ^ 2 - 1)) ^ (ν.re + 1) / (ν.re + 1) := by
   have hσ : 0 < ν.re + 1 := by linarith
@@ -652,7 +672,7 @@ theorem norm_legendreQ_le {ν : ℂ} (hν : -1 < ν.re) (ht : 1 < t) :
       Real.rpow_neg (by positivity), ← Real.inv_rpow (by positivity), inv_div]
     field_simp
 
-/-- `Q_ν(t) = O(t ^ (-(re ν + 1)))` as `t → ∞`, for `-1 < re ν`. -/
+/-- $`Q_{\nu}(t) = O(t^{-(re \nu + 1)})` as $`t \to \infty`, for {lean}`-1 < re ν`. -/
 theorem isBigO_legendreQ_rpow_atTop {ν : ℂ} (hν : -1 < ν.re) :
     (legendreQ ν ·) =O[atTop] fun t : ℝ => t ^ (-(ν.re + 1)) := by
   have hσ : 0 < ν.re + 1 := by linarith
@@ -672,9 +692,10 @@ theorem isBigO_legendreQ_rpow_atTop {ν : ℂ} (hν : -1 < ν.re) :
         rw [Real.norm_of_nonneg (by positivity)]
         ring
 
-/-- The exact decay of `Q_ν` at infinity: for `-1 < re ν`,
-`t ^ (ν + 1) Q_ν(t) → 2 ^ ν Γ(ν + 1)² / Γ(2ν + 2)` as `t → ∞`. The limit is nonzero, so the
-order `t ^ (-(re ν + 1))` of `isBigO_legendreQ_rpow_atTop` cannot be improved. -/
+/-- The exact decay of $`Q_{\nu}` at infinity: for {lean}`-1 < re ν`,
+$`t^{\nu + 1} Q_{\nu}(t) \to 2^{\nu} \Gamma(\nu + 1)^2 / \Gamma(2\nu + 2)` as $`t \to \infty`. The
+limit is nonzero, so the order $`t^{-(re \nu + 1)}` of {name}`isBigO_legendreQ_rpow_atTop` cannot be
+improved. -/
 theorem tendsto_cpow_mul_legendreQ_atTop {ν : ℂ} (hν : -1 < ν.re) :
     Tendsto (fun t : ℝ => (t : ℂ) ^ (ν + 1) * legendreQ ν t) atTop
       (𝓝 (2 ^ ν * Gamma (ν + 1) ^ 2 / Gamma (2 * (ν + 1)))) := by
@@ -709,26 +730,26 @@ theorem tendsto_cpow_mul_legendreQ_atTop {ν : ℂ} (hν : -1 < ν.re) :
     ofReal_mul_cpow (by linarith)]
   ring
 
-/-! ### The constant term at `t = 1` -/
+/-! ### The constant term at $`t = 1` -/
 
-/-- For `1 < t`, the point `t - √(t² - 1)` is positive. -/
+/-- For $`1 < t`, the point $`t - \sqrt{t^2 - 1}` is positive. -/
 private lemma sub_sqrt_sq_sub_one_pos (ht : 1 < t) : 0 < t - √(t ^ 2 - 1) := by
   have h := sq_sqrt_sq_sub_one ht
   nlinarith [sqrt_sq_sub_one_pos ht]
 
-/-- For `1 < t`, the point `t - √(t² - 1)` is less than `1`. -/
+/-- For $`1 < t`, the point $`t - \sqrt{t^2 - 1}` is less than $`1`. -/
 private lemma sub_sqrt_sq_sub_one_lt_one (ht : 1 < t) : t - √(t ^ 2 - 1) < 1 := by
   have h := sq_sqrt_sq_sub_one ht
   nlinarith [sqrt_sq_sub_one_pos ht]
 
-/-- The points `t ∓ √(t² - 1)` are reciprocal. -/
+/-- The points $`t \mp \sqrt{t^2 - 1}` are reciprocal. -/
 private lemma sub_sqrt_mul_add_sqrt (ht : 1 < t) :
     (t - √(t ^ 2 - 1)) * (t + √(t ^ 2 - 1)) = 1 := by
   linear_combination -sq_sqrt_sq_sub_one ht
 
-/-- Heine's substitution `w = r (t + √(t² - 1) cosh u)` with `r = t - √(t² - 1)`, which
-carries `u ∈ (0, ∞)` onto `w ∈ (1, ∞)` with `du = dw / √((w - 1)(w - r²))`. The lower endpoint
-of the new integral no longer depends on `t`. -/
+/-- Heine's substitution $`w = r (t + \sqrt{t^2 - 1} \cosh u)` with $`r = t - \sqrt{t^2 - 1}`, which
+carries $`u \in (0, \infty)` onto $`w \in (1, \infty)` with $`du = dw / \sqrt{(w - 1)(w - r^2)}`.
+The lower endpoint of the new integral no longer depends on {lean}`t`. -/
 private lemma integral_base_eq_integral_Ioi_one (ht : 1 < t) (φ : ℝ → ℂ) :
     ∫ u in Ioi (0 : ℝ), φ (t + √(t ^ 2 - 1) * Real.cosh u) =
       ∫ w in Ioi (1 : ℝ), φ (w / (t - √(t ^ 2 - 1))) /
@@ -773,8 +794,9 @@ private lemma integral_base_eq_integral_Ioi_one (ht : 1 < t) (φ : ℝ → ℂ) 
   rw [hfu, hsq, abs_of_pos (by positivity), real_smul,
     mul_div_cancel₀ _ (ofReal_ne_zero.2 (by positivity))]
 
-/-- The integrand of `Q_ν(t) - Q₀(t)` after Heine's substitution, with `r = t - √(t² - 1)`:
-`((w / r) ^ (-(ν + 1)) - (w / r)⁻¹) / √((w - 1)(w - r²))` on `1 < w`. -/
+/-- The integrand of $`Q_{\nu}(t) - Q_0(t)` after Heine's substitution, with
+$`r = t - \sqrt{t^2 - 1}`: $`((w / r)^{-(\nu + 1)} - (w / r)^{-1}) / \sqrt{(w - 1)(w - r^2)}` on
+$`1 < w`. -/
 private def nearOneKernel (ν : ℂ) (r w : ℝ) : ℂ :=
   (((w / r : ℝ) : ℂ) ^ (-(ν + 1)) - ((w / r : ℝ) : ℂ)⁻¹) / (√((w - 1) * (w - r ^ 2)) : ℂ)
 
@@ -786,8 +808,10 @@ private lemma legendreQ_sub_legendreQ_zero_eq_integral {ν : ℂ} (hν : -1 < ν
   simpa only [zero_add, cpow_neg_one, nearOneKernel] using
     integral_base_eq_integral_Ioi_one ht fun b ↦ (b : ℂ) ^ (-(ν + 1)) - (b : ℂ)⁻¹
 
-/-- For `1 / 2 ≤ r ≤ 1`, the kernel is bounded by `‖ν‖ (4 / m) w ^ (-1 - m / 2) √(w / (w - 1))`
-with `m = min 1 (re ν + 1)`: integrable near `w = 1` and at infinity, uniformly in `r`. -/
+/-- For $`1 / 2 \le r \le 1`, the kernel is bounded by
+$`\|\nu\| (4 / m) w^{-1 - m / 2} \sqrt{w / (w - 1)}` with $`m = \min 1 (re \nu + 1)`: integrable
+near $`w = 1` and at infinity, uniformly in {lean}`r`.
+-/
 private lemma norm_nearOneKernel_le {ν : ℂ} (hν : -1 < ν.re) {r w : ℝ} (hr : 1 / 2 ≤ r)
     (hr1 : r ≤ 1) (hw : 1 < w) :
     ‖nearOneKernel ν r w‖ ≤
@@ -850,7 +874,7 @@ private lemma tendsto_nearOneKernel {ν : ℂ} {w : ℝ} (hw : 1 < w) :
   rw [one_pow, ← sq, Real.sqrt_sq (by linarith), ofReal_ne_zero]
   linarith
 
-/-- The integral of the kernel tends to its value at `r = 1` as `r → 1⁻`, by dominated
+/-- The integral of the kernel tends to its value at $`r = 1` as $`r \to 1^-`, by dominated
 convergence. -/
 private lemma tendsto_integral_nearOneKernel {ν : ℂ} (hν : -1 < ν.re) :
     Tendsto (fun r ↦ ∫ w in Ioi (1 : ℝ), nearOneKernel ν r w) (𝓝[<] 1)
@@ -867,8 +891,9 @@ private lemma tendsto_integral_nearOneKernel {ν : ℂ} (hν : -1 < ν.re) :
   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with w hw
     exact tendsto_nearOneKernel hw
 
-/-- The constant term of `Q_ν(t)` relative to `Q₀(t)` at `t = 1`: for `-1 < re ν`,
-`Q_ν(t) - Q₀(t) → -(ψ(ν + 1) - ψ(1))` as `t → 1⁺`, where `ψ = Γ′ / Γ` is the digamma function.
+/-- The constant term of $`Q_{\nu}(t)` relative to $`Q_0(t)` at $`t = 1`: for {lean}`-1 < re ν`,
+$`Q_{\nu}(t) - Q_0(t) \to -(\psi(\nu + 1) - \psi(1))` as $`t \to 1^+`, where
+$`\psi = \Gamma' / \Gamma` is the digamma function.
 -/
 theorem tendsto_legendreQ_sub_legendreQ_zero_nhdsGT_one {ν : ℂ} (hν : -1 < ν.re) :
     Tendsto (fun t : ℝ ↦ legendreQ ν t - legendreQ 0 t) (𝓝[>] 1)
@@ -888,10 +913,13 @@ theorem tendsto_legendreQ_sub_legendreQ_zero_nhdsGT_one {ν : ℂ} (hν : -1 < �
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact (legendreQ_sub_legendreQ_zero_eq_integral hν ht).symm
 
-/-- The Legendre function `Q_ν(t)` near `t = 1`, with its constant term: for `-1 < re ν`,
-`Q_ν(t) = ½ log((t + 1) / (t - 1)) - (ψ(ν + 1) - ψ(1)) + o(1)` as `t → 1⁺`, where
-`ψ = Γ′ / Γ` is the digamma function. With `ν = s - 1` this is the expansion
-`Q_{s-1}(t) = ½ log((t + 1) / (t - 1)) - (Γ′/Γ(s) - Γ′/Γ(1)) + o(1)` of Gross–Zagier. -/
+/-- The Legendre function $`Q_{\nu}(t)` near $`t = 1`, with its constant term: for
+{lean}`-1 < re ν`,
+$`Q_{\nu}(t) = \tfrac{1}{2} \log((t + 1) / (t - 1)) - (\psi(\nu + 1) - \psi(1)) + o(1)` as
+$`t \to 1^+`, where $`\psi = \Gamma' / \Gamma` is the digamma function. With $`\nu = s - 1` this is
+the expansion
+$`Q_{s-1}(t) = \tfrac{1}{2} \log((t + 1) / (t - 1)) - (\Gamma'/\Gamma(s) - \Gamma'/\Gamma(1)) + o(1)`
+of Gross–Zagier. -/
 theorem tendsto_legendreQ_sub_half_log_div_nhdsGT_one {ν : ℂ} (hν : -1 < ν.re) :
     Tendsto (fun t : ℝ ↦ legendreQ ν t - (Real.log ((t + 1) / (t - 1)) / 2 : ℝ)) (𝓝[>] 1)
       (𝓝 (-(digamma (ν + 1) - digamma 1))) := by
@@ -899,8 +927,8 @@ theorem tendsto_legendreQ_sub_half_log_div_nhdsGT_one {ν : ℂ} (hν : -1 < ν.
   filter_upwards [self_mem_nhdsWithin] with t ht
   rw [legendreQ_zero ht]
 
-/-- The logarithmic singularity of `Q_ν` at `t = 1`: for `-1 < re ν`,
-`Q_ν(t) = -½ log (t - 1) + O(1)` as `t → 1⁺`. -/
+/-- The logarithmic singularity of $`Q_{\nu}` at $`t = 1`: for {lean}`-1 < re ν`,
+$`Q_{\nu}(t) = -\tfrac{1}{2} \log(t - 1) + O(1)` as $`t \to 1^+`. -/
 theorem isBigO_legendreQ_add_half_log_nhdsGT_one {ν : ℂ} (hν : -1 < ν.re) :
     (fun t : ℝ => legendreQ ν t + (Real.log (t - 1) / 2 : ℝ)) =O[𝓝[>] 1] fun _ => (1 : ℝ) := by
   have hlog : ContinuousAt (fun t : ℝ => ((Real.log (t + 1) / 2 : ℝ) : ℂ)) 1 :=
@@ -920,8 +948,10 @@ section LegendreEquation
 
 variable {ν : ℂ}
 
-/-- The hypergeometric form `Γ(ν + 1)² / 2 · m ^ (ν + 1) · 𝐅(ν + 1, ν + 1; 2ν + 2; m)`,
-`m = 2 / (1 + τ)`, of `Q_ν`, holomorphic in `τ` wherever `m` lies in the slit unit disk. -/
+/-- The hypergeometric form
+$`\Gamma(\nu + 1)^2 / 2 \cdot m^{\nu + 1} \cdot \mathbf{F}(\nu + 1, \nu + 1; 2\nu + 2; m)`,
+$`m = 2 / (1 + \tau)`, of $`Q_{\nu}`, holomorphic in {lean}`τ` wherever $`m` lies in the slit unit
+disk. -/
 private def legendreQHG (ν τ : ℂ) : ℂ :=
   Gamma (ν + 1) ^ 2 / 2 * (2 / (1 + τ)) ^ (ν + 1) *
     regularizedGaussHGFun (ν + 1) (ν + 1) (2 * (ν + 1)) (2 / (1 + τ))
@@ -943,8 +973,8 @@ private lemma hasDerivAt_two_div_one_add {τ : ℂ} (h : 1 + τ ≠ 0) :
     ?_
   ring
 
-/-- The hypergeometric form of `Q_ν` is holomorphic wherever `2 / (1 + τ)` lies in the slit unit
-disk. -/
+/-- The hypergeometric form of $`Q_{\nu}` is holomorphic wherever $`2 / (1 + \tau)` lies in the slit
+unit disk. -/
 private lemma analyticAt_legendreQHG (ν : ℂ) {τ : ℂ}
     (h : 1 + τ ≠ 0 ∧ 2 / (1 + τ) ∈ slitPlane ∧ ‖2 / (1 + τ)‖ < 1) :
     AnalyticAt ℂ (legendreQHG ν) τ := by
@@ -953,7 +983,7 @@ private lemma analyticAt_legendreQHG (ν : ℂ) {τ : ℂ}
   exact (analyticAt_const.mul (hφ.cpow analyticAt_const h.2.1)).mul
     ((analyticAt_regularizedGaussHGFun _ _ _ h.2.2).comp (f := fun τ : ℂ => 2 / (1 + τ)) hφ)
 
-/-- Legendre's equation for the hypergeometric form of `Q_ν`, from Gauss's equation. -/
+/-- Legendre's equation for the hypergeometric form of $`Q_{\nu}`, from Gauss's equation. -/
 private lemma legendreQHG_ode (ν : ℂ) {τ : ℂ}
     (h : 1 + τ ≠ 0 ∧ 2 / (1 + τ) ∈ slitPlane ∧ ‖2 / (1 + τ)‖ < 1) :
     (1 - τ ^ 2) * deriv^[2] (legendreQHG ν) τ - 2 * τ * deriv (legendreQHG ν) τ +
@@ -1006,7 +1036,7 @@ private lemma legendreQHG_ode (ν : ℂ) {τ : ℂ}
   field_simp [h.1]
   ring
 
-/-- At a real point `t > 1`, the point `2 / (1 + t)` lies in the slit unit disk. -/
+/-- At a real point $`t > 1`, the point $`2 / (1 + t)` lies in the slit unit disk. -/
 private lemma legendreQHG_domain_ofReal (ht : 1 < t) :
     1 + (t : ℂ) ≠ 0 ∧ 2 / (1 + (t : ℂ)) ∈ slitPlane ∧ ‖2 / (1 + (t : ℂ))‖ < 1 := by
   have h2 : 2 / (1 + (t : ℂ)) = ((2 / (1 + t) : ℝ) : ℂ) := by push_cast; ring
@@ -1029,16 +1059,16 @@ private lemma legendreQ_eventuallyEq_legendreQHG (hν : -1 < ν.re) (ht : 1 < t)
   push_cast
   ring
 
-/-- For `-1 < re ν`, the Legendre function `Q_ν` is smooth on `(1, ∞)`: it is the restriction of
-a holomorphic function, its hypergeometric form. -/
+/-- For {lean}`-1 < re ν`, the Legendre function $`Q_{\nu}` is smooth on $`(1, \infty)`: it is the
+restriction of a holomorphic function, its hypergeometric form. -/
 theorem contDiffAt_legendreQ (n : WithTop ℕ∞) (hν : -1 < ν.re) (ht : 1 < t) :
     ContDiffAt ℝ n (legendreQ ν) t :=
   (((analyticAt_legendreQHG_ofReal ν ht).contDiffAt.restrict_scalars ℝ).comp t
     ofRealCLM.contDiff.contDiffAt).congr_of_eventuallyEq
     (legendreQ_eventuallyEq_legendreQHG hν ht)
 
-/-- **Legendre's equation** for `Q_ν` (DLMF 14.2.2 with `μ = 0`): for `-1 < re ν` and `t > 1`,
-`(1 - t²) Q_ν''(t) - 2 t Q_ν'(t) + ν (ν + 1) Q_ν(t) = 0`. -/
+/-- *Legendre's equation* for $`Q_{\nu}` (DLMF 14.2.2 with $`\mu = 0`): for {lean}`-1 < re ν` and
+$`t > 1`, $`(1 - t^2) Q_{\nu}''(t) - 2 t Q_{\nu}'(t) + \nu (\nu + 1) Q_{\nu}(t) = 0`. -/
 theorem legendreQ_ode (hν : -1 < ν.re) (ht : 1 < t) :
     (1 - t ^ 2) * deriv^[2] (legendreQ ν) t - 2 * t * deriv (legendreQ ν) t +
       ν * (ν + 1) * legendreQ ν t = 0 := by

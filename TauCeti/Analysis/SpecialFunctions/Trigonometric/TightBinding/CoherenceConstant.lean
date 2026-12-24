@@ -6,35 +6,56 @@ Authors: Eduardo Nava-Hernández, The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The squared uncertainty ratio `C_N(d)²` of the open tight-binding chain exceeds one from `d = 4`
+# The squared uncertainty ratio $`C_N(d)^2` of the open tight-binding chain exceeds one from
+$`d = 4`
 
-Source and credit: the closed form of `C_N(d)²` is that of `uncertaintyRatio_sq_eq`, and the
-bound `1 < C_N(d)²` for `4 ≤ d` is that of `one_lt_uncertaintyRatio`, both formalised in
-`leanprover-community/physlib` at commit `7e0bd142f6` (`MaxCurrentState/Variances.lean` and
-`MaxCurrentState/UncertaintyRatio.lean`, author Eduardo Nava-Hernandez, GitHub naype888-cloud).
-The notion was introduced in physlib pull request #1723 (`ElementalUncertainty.lean`, as
-`C_Nava`). The physlib theorems are statements about the maximal-current state of the open chain;
-this file does not restate them. It defines the size-only closed form `coherenceConstantSq d`
-and proves its values at `d = 2, 3, 4, 5` and the lower bound `1 < C_N(d)²` for `4 ≤ d` by
-trigonometric estimates.
+Source and credit: the closed form of $`C_N(d)^2` is that of physlib's closed-form lemma for the
+squared uncertainty ratio, and the bound $`1 < C_N(d)^2` for $`4 \le d` is that of physlib's lower
+bound on the uncertainty ratio, both formalised in [leanprover-community/physlib][physlib] at
+commit [7e0bd142f6][physlib-commit] ([MaxCurrentState/Variances.lean][Variances] and
+[MaxCurrentState/UncertaintyRatio.lean][UncertaintyRatio], author Eduardo Nava-Hernandez, GitHub
+naype888-cloud). The notion was introduced in physlib pull request #1723
+([ElementalUncertainty.lean][physlib-1723], as the Nava constant). The
+physlib theorems are statements about the maximal-current state of the open chain; this file does
+not restate them. It defines the size-only closed form
+{forward_lean (ns := TauCeti.TightBinding)}`coherenceConstantSq d` and proves its values at
+$`d = 2, 3, 4, 5` and the lower bound $`1 < C_N(d)^2` for $`4 \le d` by trigonometric estimates.
 
-`C_N(d)²` is a closed form in `θ = π / (d + 1)` that depends on the size `d` only. For at least
-two sites and nonzero hopping it is the squared energy–position uncertainty ratio of the
-maximal-current state on the `d`-site open chain. It equals `1` at `d = 2, 3` and is
-strictly greater than `1` for every `d ≥ 4`: `d = 4, 5` in closed form, `d ≥ 6` by certified
-Taylor bounds on `sin` and `cos` and `Real.pi_gt_d2`.
+$`C_N(d)^2` is a closed form in $`\theta = \pi / (d + 1)` that depends on the size $`d` only. For at
+least two sites and nonzero hopping it is the squared energy–position uncertainty ratio of the
+maximal-current state on the $`d`-site open chain. It equals $`1` at $`d = 2, 3` and is strictly
+greater than $`1` for every $`d \ge 4`: $`d = 4, 5` in closed form, $`d \ge 6` by certified Taylor
+bounds on $`\sin` and $`\cos` and {name}`Real.pi_gt_d2`.
 
 ## Main results
 
-- `theta_def`, `theta_pos` : evaluation and positivity of the fundamental angle.
-- `cos_theta_pos` : positivity of `cos (theta d)` for `2 ≤ d`.
-- `coherenceConstantSq_def` : unfolding equation of `coherenceConstantSq d`.
-- `coherenceConstantSq_two`, `coherenceConstantSq_three` : `C_N(2)² = C_N(3)² = 1`.
-- `coherenceConstantSq_four_eq` : `C_N(4)² = (99 - 42 √5) / 5`.
-- `coherenceConstantSq_five` : `C_N(5)² = 28 / 27`.
-- `one_lt_coherenceConstantSq` : `1 < C_N(d)²` for `4 ≤ d`.
+- {forward (full := TauCeti.TightBinding.theta_def)}`theta_def`,
+  {forward (full := TauCeti.TightBinding.theta_pos)}`theta_pos` : evaluation and positivity of the
+  fundamental angle.
+- {forward (full := TauCeti.TightBinding.cos_theta_pos)}`cos_theta_pos` : positivity of
+  $`\cos(\operatorname{theta}(d))` for $`2 \le d`.
+- {forward (full := TauCeti.TightBinding.coherenceConstantSq_def)}`coherenceConstantSq_def` :
+  unfolding equation of {forward_lean (ns := TauCeti.TightBinding)}`coherenceConstantSq d`.
+- {forward (full := TauCeti.TightBinding.coherenceConstantSq_two)}`coherenceConstantSq_two`,
+  {forward (full := TauCeti.TightBinding.coherenceConstantSq_three)}`coherenceConstantSq_three` :
+  $`C_N(2)^2 = C_N(3)^2 = 1`.
+- {forward (full := TauCeti.TightBinding.coherenceConstantSq_four_eq)}`coherenceConstantSq_four_eq`
+  states $`C_N(4)^2 = (99 - 42 \sqrt{5}) / 5`.
+- {forward (full := TauCeti.TightBinding.coherenceConstantSq_five)}`coherenceConstantSq_five` :
+  $`C_N(5)^2 = 28 / 27`.
+- {forward (full := TauCeti.TightBinding.one_lt_coherenceConstantSq)}`one_lt_coherenceConstantSq` :
+  $`1 < C_N(d)^2` for $`4 \le d`.
+
+[physlib]: https://github.com/leanprover-community/physlib
+[physlib-commit]: https://github.com/leanprover-community/physlib/commit/7e0bd142f6
+[Variances]: https://github.com/leanprover-community/physlib/blob/7e0bd142f6/PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/Variances.lean
+[UncertaintyRatio]: https://github.com/leanprover-community/physlib/blob/7e0bd142f6/PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/UncertaintyRatio.lean
+[physlib-1723]: https://github.com/leanprover-community/physlib/pull/1723
 -/
 
 public noncomputable section
@@ -43,10 +64,10 @@ open Real
 
 namespace TauCeti.TightBinding
 
-/-- The fundamental angle `θ_d = π/(d+1)`. -/
+/-- The fundamental angle $`\theta_d = \pi/(d+1)`. -/
 noncomputable def theta (d : ℕ) : ℝ := π / ((d : ℝ) + 1)
 
-/-- Evaluation of `theta d`. -/
+/-- Evaluation of {lean}`theta d`. -/
 theorem theta_def (d : ℕ) : theta d = π / ((d : ℝ) + 1) := by
   rfl
 
@@ -55,22 +76,22 @@ theorem theta_pos (d : ℕ) : 0 < theta d := by
   rw [theta_def]
   positivity
 
-/-- `C_N(d)²` in closed form, a function of the size `d` only. For `2 ≤ d` and nonzero hopping
-it is the squared energy–position uncertainty ratio of the maximal-current state. -/
+/-- $`C_N(d)^2` in closed form, a function of the size {lean}`d` only. For $`2 \le d` and nonzero
+hopping it is the squared energy–position uncertainty ratio of the maximal-current state. -/
 noncomputable def coherenceConstantSq (d : ℕ) : ℝ :=
   2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) *
     (((((d : ℝ) + 1) ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1)
 
-/-- Evaluation of `coherenceConstantSq d`. -/
+/-- Evaluation of {lean}`coherenceConstantSq d`. -/
 theorem coherenceConstantSq_def (d : ℕ) : coherenceConstantSq d =
     2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (theta d) ^ 2) *
       (((((d : ℝ) + 1) ^ 2 + 2) / 6) * Real.sin (theta d) ^ 2 - 1) := by
   rfl
 
 
-/-! ## Values at `d = 2, 3, 4, 5` -/
+/-! # Values at $`d = 2, 3, 4, 5` -/
 
-/-- `C_N(2)² = 1`. -/
+/-- $`C_N(2)^2 = 1`. -/
 @[simp]
 theorem coherenceConstantSq_two : coherenceConstantSq 2 = 1 := by
   simp only [coherenceConstantSq, theta, Nat.cast_ofNat]
@@ -80,7 +101,7 @@ theorem coherenceConstantSq_two : coherenceConstantSq 2 = 1 := by
   rw [cos_pi_div_three, sq_sin_pi_div_three]
   norm_num
 
-/-- `C_N(3)² = 1`. -/
+/-- $`C_N(3)^2 = 1`. -/
 @[simp]
 theorem coherenceConstantSq_three : coherenceConstantSq 3 = 1 := by
   simp only [coherenceConstantSq, theta, Nat.cast_ofNat]
@@ -92,7 +113,7 @@ theorem coherenceConstantSq_three : coherenceConstantSq 3 = 1 := by
   have hs : (√2 / 2)^2 = (2 : ℝ)/4 := by rw [div_pow, h2]; norm_num
   simp [hs]; norm_num
 
-/-- `C_N(4)² = (99 - 42 √5) / 5`. -/
+/-- $`C_N(4)^2 = (99 - 42 \sqrt{5}) / 5`. -/
 @[simp]
 theorem coherenceConstantSq_four_eq : coherenceConstantSq 4 = (99 - 42 * √5) / 5 := by
   simp only [coherenceConstantSq, theta, Nat.cast_ofNat]
@@ -122,7 +143,7 @@ private theorem one_lt_coherenceConstantSq_four : 1 < coherenceConstantSq 4 := b
   have hs : (√5)^2 = (5 : ℝ) := sq_sqrt (by norm_num)
   nlinarith [hs, h, sqrt_nonneg 5]
 
-/-- `C_N(5)² = 28 / 27`. -/
+/-- $`C_N(5)^2 = 28 / 27`. -/
 @[simp]
 theorem coherenceConstantSq_five : coherenceConstantSq 5 = (28 : ℝ)/27 := by
   simp only [coherenceConstantSq, theta, Nat.cast_ofNat]
@@ -135,14 +156,15 @@ theorem coherenceConstantSq_five : coherenceConstantSq 5 = (28 : ℝ)/27 := by
 private theorem one_lt_coherenceConstantSq_five : 1 < coherenceConstantSq 5 := by
   rw [coherenceConstantSq_five]; norm_num
 
-/-- The threshold `(d - 1) ((d + 1)² - 4) / ((d - 1) ((d + 1)² + 2) + 3 (d + 1))` for
-`cos (π / (d + 1)) ^ 2`: below it, `1 < coherenceConstantSq d`
-(`one_lt_coherenceConstantSq_of_cos_lt_threshold`). Internal to the `d ≥ 6` argument. -/
+/-- The threshold $`(d - 1) ((d + 1)^2 - 4) / ((d - 1) ((d + 1)^2 + 2) + 3 (d + 1))` for
+{lean}`cos (π / (d + 1)) ^ 2`: below it, {lean}`1 < coherenceConstantSq d`
+({forward}`TauCeti.TightBinding.one_lt_coherenceConstantSq_of_cos_lt_threshold`). Internal to the
+$`d \ge 6` argument. -/
 private noncomputable def thresholdCoherenceConstant (d : ℕ) : ℝ :=
   ((d : ℝ) - 1) * (((d : ℝ) + 1) ^ 2 - 4) /
     (((d : ℝ) - 1) * (((d : ℝ) + 1) ^ 2 + 2) + 3 * ((d : ℝ) + 1))
 
-/-- For `2 ≤ d`, `cos (theta d)` is positive. -/
+/-- For $`2 \le d`, {lean}`cos (theta d)` is positive. -/
 theorem cos_theta_pos (d : ℕ) (hd : 2 ≤ d) : 0 < cos (theta d) := by
   rw [theta_def]
   have hNpos : (0 : ℝ) < (d : ℝ) + 1 := by positivity
@@ -264,18 +286,18 @@ private theorem sinLowerBound_poly_gt (n : ℕ) (hn : 7 ≤ n) :
     have hsqnn : (0 : ℝ) ≤ (n:ℝ)^2 := sq_nonneg _
     nlinarith [h314, hfac, hden, hden', hmain, hfacpos, hdenpos, hsqnn]
 
-/-- For `N ≥ 7`, the angle `π / N` is below `1`. -/
+/-- For $`N \ge 7`, the angle $`\pi / N` is below $`1`. -/
 private theorem pi_div_lt_one_of_seven_le {N : ℝ} (hN : (7 : ℝ) ≤ N) : π / N < 1 := by
   have hNpos : 0 < N := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 7) hN
   rw [div_lt_one hNpos]
   linarith [pi_lt_d2]
 
-/-- Taylor lower bound `(3.14/N) (1 - ((3.15/N)²) / 6)` for `sin (π / N)`. -/
+/-- Taylor lower bound $`(3.14/N) (1 - ((3.15/N)^2) / 6)` for {lean}`sin (π / N)`. -/
 private noncomputable def sinLowerBound (N : ℝ) : ℝ :=
   ((314 : ℝ)/100 / N) * (1 - ((315 : ℝ)/100 / N)^2 / 6)
 
-/-- For `N ≥ 7`, the rational lower bound
-`(3.14/N) (1 - (3.15/N)² / 6)` lies below `θ - θ³/6` with `θ = π / N`. -/
+/-- For $`N \ge 7`, the rational lower bound
+$`(3.14/N) (1 - (3.15/N)^2 / 6)` lies below $`\theta - \theta^3/6` with $`\theta = \pi / N`. -/
 private theorem sinLowerBound_le_sub_cube (N : ℝ) (hN : (7 : ℝ) ≤ N) :
     sinLowerBound N ≤ π / N - (π / N)^3/6 := by
   simp only [sinLowerBound]
@@ -356,7 +378,7 @@ private theorem one_sub_thresholdCoherenceConstant_eq (d : ℕ) (hd : 2 ≤ d) :
   congr 1
   ring
 
-/-- Weakened lower bound on the square of the Taylor lower bound for `sin (π / N)`. -/
+/-- Weakened lower bound on the square of the Taylor lower bound for {lean}`sin (π / N)`. -/
 private theorem sq_sinLowerBound_ge (N : ℝ) (hNpos : 0 < N) :
     (sinLowerBound N) ^ 2 ≥
       ((314 : ℝ)/100)^2 / N ^ 2 * (1 - ((315 : ℝ)/100)^2 / (3 * N ^ 2)) := by
@@ -374,8 +396,8 @@ private theorem sq_sinLowerBound_ge (N : ℝ) (hNpos : 0 < N) :
   have hnn : (0 : ℝ) ≤ ((314 : ℝ)/100)^2 / N^2 := by positivity
   nlinarith [hsq, hnn, h2u]
 
-/-- For `d ≥ 6`, the squared Taylor lower bound for `sin (π / (d + 1))` exceeds
-`1 - thresholdCoherenceConstant d`. -/
+/-- For $`d \ge 6`, the squared Taylor lower bound for {lean}`sin (π / (d + 1))` exceeds
+{lean}`1 - thresholdCoherenceConstant d`. -/
 private theorem sq_sinLowerBound_gt_one_sub_threshold (d : ℕ) (hd : 6 ≤ d) :
     (sinLowerBound ((d : ℝ) + 1)) ^ 2 > 1 - thresholdCoherenceConstant d := by
   have hd2 : 2 ≤ d := by omega
@@ -440,7 +462,7 @@ private theorem one_lt_coherenceConstantSq_of_six_le (d : ℕ) (hd : 6 ≤ d) :
   exact one_lt_coherenceConstantSq_of_cos_lt_threshold d hd2
     (by simpa [N] using hcos_thr)
 
-/-- `C_N(d)² > 1` for `d ≥ 4`: `d = 4, 5` exactly, `d ≥ 6` by Taylor bounds. -/
+/-- $`C_N(d)^2 > 1` for $`d \ge 4`: $`d = 4, 5` exactly, $`d \ge 6` by Taylor bounds. -/
 theorem one_lt_coherenceConstantSq (d : ℕ) (hd : 4 ≤ d) : 1 < coherenceConstantSq d := by
   match d with
   | 0 | 1 | 2 | 3 => omega

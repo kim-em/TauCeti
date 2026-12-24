@@ -8,48 +8,54 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Erf.Fresnel.Basic
 public import TauCeti.Analysis.SpecialFunctions.Struve.AngerWeber.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Anger and Weber functions of order `±½`
+# The Anger and Weber functions of order $`\pm\frac{1}{2}`
 
-At the orders `±½` the Anger and Weber functions are combinations of Fresnel integrals
-(DLMF 11.10.19–11.10.21): for every complex `z`,
+At the orders $`\pm\frac{1}{2}` the Anger and Weber functions are combinations of Fresnel integrals
+(DLMF 11.10.19–11.10.21): for every complex $`z`,
 
-`𝐉_{−1/2}(z) = 𝐄_{1/2}(z)`,  `𝐉_{1/2}(z) = −𝐄_{−1/2}(z)`,
+$`\mathbf{J}_{-1/2}(z) = \mathbf{E}_{1/2}(z)`,  $`\mathbf{J}_{1/2}(z) = -\mathbf{E}_{-1/2}(z)`,
 
-and for `z ≠ 0`, with `w = (2z/π)^{1/2}`, the Fresnel integrals `C = TauCeti.fresnelC` and
-`S = TauCeti.fresnelS`, and principal powers,
+and for $`z \ne 0`, with $`w = (2z/\pi)^{1/2}`, the Fresnel integrals
+{forward_lean}`C = TauCeti.fresnelC` and {forward_lean}`S = TauCeti.fresnelS`, and principal powers,
 
-`𝐉_{−1/2}(z) = (πz/2)^{−1/2} ((C(w) + S(w)) cos z − (C(w) − S(w)) sin z)`,
-`𝐉_{1/2}(z) = (πz/2)^{−1/2} ((C(w) + S(w)) sin z + (C(w) − S(w)) cos z)`.
+$`\mathbf{J}_{-1/2}(z) = (\pi z/2)^{-1/2} \left((C(w) + S(w)) \cos z - (C(w) - S(w)) \sin z\right)`,
+$`\mathbf{J}_{1/2}(z) = (\pi z/2)^{-1/2} \left((C(w) + S(w)) \sin z + (C(w) - S(w)) \cos z\right)`.
 
-The formulas hold on both sides of the branch cut and on the cut itself. At `z = 0` they fail:
-the right-hand sides are `0` by the convention `0^{−1/2} = 0`, and `𝐉_{±1/2}(0) = 2/π`.
+The formulas hold on both sides of the branch cut and on the cut itself. At $`z = 0` they fail: the
+right-hand sides are $`0` by the convention $`0^{-1/2} = 0`, and $`\mathbf{J}_{\pm1/2}(0) = 2/\pi`.
 
-With `z = πw²/2` both sides, multiplied by `πw/2`, are entire functions of `w`. The derivatives of
-`(πw/2) (𝐉_{1/2}(z) cos z − 𝐉_{−1/2}(z) sin z)` and of
-`(πw/2) (𝐉_{1/2}(z) sin z + 𝐉_{−1/2}(z) cos z)` are `cos z − sin z` and `cos z + sin z`, by the
-recurrences of the Anger function, so these functions are `C(w) − S(w)` and `C(w) + S(w)`.
+With $`z = \pi w^2/2` both sides, multiplied by $`\pi w/2`, are entire functions of $`w`. The
+derivatives of $`(\pi w/2) \left(\mathbf{J}_{1/2}(z) \cos z - \mathbf{J}_{-1/2}(z) \sin z\right)`
+and of $`(\pi w/2) \left(\mathbf{J}_{1/2}(z) \sin z + \mathbf{J}_{-1/2}(z) \cos z\right)` are
+$`\cos z - \sin z` and $`\cos z + \sin z`, by the recurrences of the Anger function, so these
+functions are $`C(w) - S(w)` and $`C(w) + S(w)`.
 
 ## Main results
 
-* `Complex.angerJ_neg_one_half_eq_weberE`, `Complex.angerJ_one_half_eq_neg_weberE`: the Anger and
-  Weber functions of order `±½` agree up to sign.
-* `Complex.angerJ_neg_half`: DLMF 11.10.19.
-* `Complex.angerJ_half`: DLMF 11.10.20.
+* {forward}`Complex.angerJ_neg_one_half_eq_weberE`,
+  {forward}`Complex.angerJ_one_half_eq_neg_weberE`: the Anger and Weber functions of order
+  $`\pm\frac{1}{2}` agree up to sign.
+* {forward}`Complex.angerJ_neg_half`: DLMF 11.10.19.
+* {forward}`Complex.angerJ_half`: DLMF 11.10.20.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§11.10(v)](https://dlmf.nist.gov/11.10.v),
+* _NIST Digital Library of Mathematical Functions_, [§11.10(v)](https://dlmf.nist.gov/11.10.v),
   equations 11.10.19–11.10.21.
 * W. Magnus, F. Oberhettinger and R. P. Soni, *Formulas and Theorems for the Special Functions
   of Mathematical Physics*, 3rd ed., Springer, 1966, §3.10.4, p. 119.
 
-The statements and the use of the weighted derivatives of `𝐉_{±1/2}` follow
-`DLMF/Struve/AngerWeber/LommelSpecialValues.lean` (`anger_weber_half`,
-`angerJ_neg_one_half_eq_fresnel`, `angerJ_one_half_eq_fresnel`) of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>). The proof here works with entire functions of `w` in
-place of analytic continuation from the positive axis.
+The statements and the use of the weighted derivatives of $`\mathbf{J}_{\pm1/2}` follow
+[DLMF/Struve/AngerWeber/LommelSpecialValues.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/AngerWeber/LommelSpecialValues.lean)
+(its theorems for the half-integer cases, DLMF 11.10.19–11.10.20) of B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`).
+The proof here works with entire functions of $`w` in place of analytic continuation from the
+positive axis.
 -/
 
 public section
@@ -67,18 +73,20 @@ private theorem cos_pi_mul_one_half : cos (π * (1 / 2)) = 0 := by
 private theorem sin_pi_mul_one_half : sin (π * (1 / 2)) = 1 := by
   rw [mul_one_div, sin_pi_div_two]
 
-/-- `𝐉_{−1/2}(z) = 𝐄_{1/2}(z)` for every complex `z` (DLMF 11.10.19, first equality). -/
+/-- $`\mathbf{J}_{-1/2}(z) = \mathbf{E}_{1/2}(z)` for every complex {lean}`z` (DLMF 11.10.19, first
+equality). -/
 theorem angerJ_neg_one_half_eq_weberE (z : ℂ) : angerJ (-1 / 2) z = weberE (1 / 2) z := by
   rw [neg_div, angerJ_neg, cos_pi_mul_one_half, sin_pi_mul_one_half, zero_mul, zero_add, one_mul]
 
-/-- `𝐉_{1/2}(z) = −𝐄_{−1/2}(z)` for every complex `z` (DLMF 11.10.20, first equality). -/
+/-- $`\mathbf{J}_{1/2}(z) = -\mathbf{E}_{-1/2}(z)` for every complex {lean}`z` (DLMF 11.10.20, first
+equality). -/
 theorem angerJ_one_half_eq_neg_weberE (z : ℂ) : angerJ (1 / 2) z = -weberE (-1 / 2) z := by
   rw [neg_div, weberE_neg, cos_pi_mul_one_half, sin_pi_mul_one_half, zero_mul, zero_sub, one_mul,
     neg_neg]
 
-/-! ### The Fresnel form in the variable `w` with `z = πw²/2` -/
+/-! ### The Fresnel form in the variable $`w` with $`z = \pi w^2/2` -/
 
-/-- `z 𝐉_{1/2}′(z) + 𝐉_{1/2}(z)/2 = z 𝐉_{−1/2}(z) + 1/π`. -/
+/-- $`z \mathbf{J}_{1/2}'(z) + \mathbf{J}_{1/2}(z)/2 = z \mathbf{J}_{-1/2}(z) + 1/\pi`. -/
 private theorem mul_deriv_angerJ_one_half (z : ℂ) :
     z * deriv (angerJ (1 / 2)) z + angerJ (1 / 2) z / 2 = z * angerJ (-1 / 2) z + 1 / π := by
   have h₁ := two_mul_deriv_angerJ (1 / 2) z
@@ -87,7 +95,7 @@ private theorem mul_deriv_angerJ_one_half (z : ℂ) :
   rw [show (1 / 2 : ℂ) - 1 = -1 / 2 by norm_num] at h₁ h₂
   linear_combination z / 2 * h₁ + h₂ / 2
 
-/-- `z 𝐉_{−1/2}′(z) + 𝐉_{−1/2}(z)/2 = −z 𝐉_{1/2}(z) + 1/π`. -/
+/-- $`z \mathbf{J}_{-1/2}'(z) + \mathbf{J}_{-1/2}(z)/2 = -z \mathbf{J}_{1/2}(z) + 1/\pi`. -/
 private theorem mul_deriv_angerJ_neg_one_half (z : ℂ) :
     z * deriv (angerJ (-1 / 2)) z + angerJ (-1 / 2) z / 2 = -(z * angerJ (1 / 2) z) + 1 / π := by
   have h₁ := two_mul_deriv_angerJ (-1 / 2) z
@@ -96,14 +104,15 @@ private theorem mul_deriv_angerJ_neg_one_half (z : ℂ) :
   rw [show (-1 / 2 : ℂ) + 1 = 1 / 2 by norm_num] at h₁ h₂
   linear_combination z / 2 * h₁ - h₂ / 2
 
-/-- The derivative of the Fresnel phase `z = πw²/2` is `πw`. -/
+/-- The derivative of the Fresnel phase $`z = \pi w^2/2` is $`\pi w`. -/
 private theorem hasDerivAt_phase (w : ℂ) : HasDerivAt (fun w : ℂ => π * w ^ 2 / 2) (π * w) w := by
   refine (((hasDerivAt_pow 2 w).const_mul (π : ℂ)).div_const 2).congr_deriv ?_
   simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
   ring
 
-/-- The derivative of `(πw/2) 𝐉_ν(πw²/2)` from the recurrence `h` for `z 𝐉_ν′(z) + 𝐉_ν(z)/2` at
-`z = πw²/2`. It is used for `ν = ±½`, with `c = ±1` and `J = 𝐉_{∓1/2}(z)`. -/
+/-- The derivative of $`(\pi w/2)\, \mathbf{J}_{\nu}(\pi w^2/2)` from the recurrence {lean}`h` for
+$`z \mathbf{J}_{\nu}'(z) + \mathbf{J}_{\nu}(z)/2` at $`z = \pi w^2/2`. It is used for
+$`\nu = \pm\frac{1}{2}`, with $`c = \pm1` and $`J = \mathbf{J}_{\mp1/2}(z)`. -/
 private theorem hasDerivAt_mul_angerJ_comp_sq {ν c J : ℂ} {w : ℂ}
     (h : π * w ^ 2 / 2 * deriv (angerJ ν) (π * w ^ 2 / 2) + angerJ ν (π * w ^ 2 / 2) / 2 =
       c * (π * w ^ 2 / 2 * J) + 1 / π) :
@@ -118,7 +127,8 @@ private theorem hasDerivAt_mul_angerJ_comp_sq {ν c J : ℂ} {w : ℂ}
   simp only [Function.comp_apply]
   linear_combination π * h + hπ
 
-/-- The two combinations of `(πw/2) 𝐉_{±1/2}(z)`, `z = πw²/2`, that are Fresnel integrals. -/
+/-- The two combinations of $`(\pi w/2)\, \mathbf{J}_{\pm1/2}(z)`, $`z = \pi w^2/2`, that are
+Fresnel integrals. -/
 private theorem angerJ_half_combinations (w : ℂ) :
     π * w / 2 * angerJ (1 / 2) (π * w ^ 2 / 2) * cos (π * w ^ 2 / 2) -
         π * w / 2 * angerJ (-1 / 2) (π * w ^ 2 / 2) * sin (π * w ^ 2 / 2) =
@@ -145,7 +155,8 @@ private theorem angerJ_half_combinations (w : ℂ) :
 
 /-! ### The principal branch -/
 
-/-- With `w = (2z/π)^{1/2}`, one has `πw²/2 = z` and `(πz/2)^{−1/2} = (πw/2)⁻¹`, for every `z`. -/
+/-- With $`w = (2z/\pi)^{1/2}`, one has $`\pi w^2/2 = z` and $`(\pi z/2)^{-1/2} = (\pi w/2)^{-1}`,
+for every {lean}`z`. -/
 private theorem pi_mul_div_two_cpow (z : ℂ) :
     π * ((2 * z / π) ^ (1 / 2 : ℂ)) ^ 2 / 2 = z ∧
       (π * z / 2) ^ (-1 / 2 : ℂ) = (π * (2 * z / π) ^ (1 / 2 : ℂ) / 2)⁻¹ := by
@@ -163,16 +174,17 @@ private theorem pi_mul_div_two_cpow (z : ℂ) :
       simpa only [ofReal_div, ofReal_one, ofReal_ofNat] using h
     rw [neg_div, cpow_neg, hbase, ofReal_mul_cpow ha, hsqrt, div_mul_eq_mul_div]
 
-/-- The factor `πw/2` with `w = (2z/π)^{1/2}` vanishes only at `z = 0`. -/
+/-- The factor $`\pi w/2` with $`w = (2z/\pi)^{1/2}` vanishes only at $`z = 0`. -/
 private theorem pi_mul_cpow_div_two_ne_zero {z : ℂ} (hz : z ≠ 0) :
     π * (2 * z / π) ^ (1 / 2 : ℂ) / 2 ≠ 0 := by
   have hπ : (π : ℂ) ≠ 0 := (ofReal_ne_zero.2 Real.pi_ne_zero)
   exact div_ne_zero (mul_ne_zero hπ (cpow_ne_zero_iff.2
     (Or.inl (div_ne_zero (mul_ne_zero two_ne_zero hz) hπ)))) two_ne_zero
 
-/-- **DLMF 11.10.19**: for `z ≠ 0` and `w = (2z/π)^{1/2}`,
-`𝐉_{−1/2}(z) = (πz/2)^{−1/2} ((C(w) + S(w)) cos z − (C(w) − S(w)) sin z)`, with principal powers.
-At `z = 0` the right-hand side is `0` and `𝐉_{−1/2}(0) = 2/π`. -/
+/-- *DLMF 11.10.19*: for $`z \ne 0` and $`w = (2z/\pi)^{1/2}`,
+$`\mathbf{J}_{-1/2}(z) = (\pi z/2)^{-1/2} \left((C(w) + S(w)) \cos z - (C(w) - S(w)) \sin z\right)`,
+with principal powers. At $`z = 0` the right-hand side is $`0` and $`\mathbf{J}_{-1/2}(0) = 2/\pi`.
+-/
 theorem angerJ_neg_half {z : ℂ} (hz : z ≠ 0) :
     angerJ (-1 / 2) z = (π * z / 2) ^ (-1 / 2 : ℂ) *
       ((fresnelC ((2 * z / π) ^ (1 / 2 : ℂ)) + fresnelS ((2 * z / π) ^ (1 / 2 : ℂ))) * cos z -
@@ -185,9 +197,10 @@ theorem angerJ_neg_half {z : ℂ} (hz : z ≠ 0) :
   linear_combination cos z * h₂ - sin z * h₁ -
     π * (2 * z / π) ^ (1 / 2 : ℂ) / 2 * angerJ (-1 / 2) z * sin_sq_add_cos_sq z
 
-/-- **DLMF 11.10.20**: for `z ≠ 0` and `w = (2z/π)^{1/2}`,
-`𝐉_{1/2}(z) = (πz/2)^{−1/2} ((C(w) + S(w)) sin z + (C(w) − S(w)) cos z)`, with principal powers.
-At `z = 0` the right-hand side is `0` and `𝐉_{1/2}(0) = 2/π`. -/
+/-- *DLMF 11.10.20*: for $`z \ne 0` and $`w = (2z/\pi)^{1/2}`,
+$`\mathbf{J}_{1/2}(z) = (\pi z/2)^{-1/2} \left((C(w) + S(w)) \sin z + (C(w) - S(w)) \cos z\right)`,
+with principal powers. At $`z = 0` the right-hand side is $`0` and $`\mathbf{J}_{1/2}(0) = 2/\pi`.
+-/
 theorem angerJ_half {z : ℂ} (hz : z ≠ 0) :
     angerJ (1 / 2) z = (π * z / 2) ^ (-1 / 2 : ℂ) *
       ((fresnelC ((2 * z / π) ^ (1 / 2 : ℂ)) + fresnelS ((2 * z / π) ^ (1 / 2 : ℂ))) * sin z +

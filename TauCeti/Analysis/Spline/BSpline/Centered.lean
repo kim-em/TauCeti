@@ -13,43 +13,50 @@ import Mathlib.Algebra.Order.Interval.Set.Group
 import TauCeti.Analysis.Fourier.Convolution
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.Fourier.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centred cardinal B-splines
 
-The centred cardinal B-spline `M₁` of order one is the indicator function of `[-1/2, 1/2)`, and
-`M_{n+2} = M_{n+1} ⋆ M₁`, so that `M_{n+2}(x)` is the integral of `M_{n+1}` over
-`[x - 1/2, x + 1/2]`. The function `TauCeti.centeredBSpline n` is `M_{n+1}`, of order `n + 1` and
-degree `n`. It is nonnegative, supported in `[-(n+1)/2, (n+1)/2]` and continuous for `n ≥ 1`, and
-its Fourier integral is a power of the sinc function,
+The centred cardinal B-spline $`M_1` of order one is the indicator function of $`[-1/2, 1/2)`, and
+$`M_{n+2} = M_{n+1} \star M_1`, so that $`M_{n+2}(x)` is the integral of $`M_{n+1}` over
+$`[x - 1/2, x + 1/2]`. The function {forward_lean}`TauCeti.centeredBSpline n` is $`M_{n+1}`, of
+order $`n + 1` and degree $`n`. It is nonnegative, supported in $`[-(n+1)/2, (n+1)/2]` and
+continuous for $`n \ge 1`, and its Fourier integral is a power of the sinc function,
 
-`∫ M_{n+1}(x) e^{-ixω} dx = sinc(ω/2)^{n+1}`.
+$`\int M_{n+1}(x) e^{-ix\omega} \, dx = \operatorname{sinc}(\omega/2)^{n+1}`.
 
 Compact support together with the decay of the Fourier integral makes these functions, after
 dilation and periodization, windows for nonequispaced fast Fourier transforms.
 
-The B-splines `TauCeti.bSpline` on a general knot sequence are defined by the Cox–de Boor
-recurrence in `TauCeti.Analysis.Spline.BSpline.Basic`.
+The B-splines {name (scope := "TauCeti.Analysis.Spline.BSpline.Basic")}`TauCeti.bSpline` on a
+general knot sequence are defined by the Cox–de Boor recurrence in
+{module -checked}`TauCeti.Analysis.Spline.BSpline.Basic`.
 
 ## Main definitions
 
-* `TauCeti.centeredBSpline n`: the centred cardinal B-spline `M_{n+1}` of order `n + 1`.
+* {forward_lean}`TauCeti.centeredBSpline n`: the centred cardinal B-spline $`M_{n+1}` of order
+  $`n + 1`.
 
 ## Main results
 
-* `TauCeti.centeredBSpline_succ_apply`: `M_{n+2}(x) = ∫ t in (x - 1/2)..(x + 1/2), M_{n+1}(t)`.
-* `TauCeti.centeredBSpline_one_apply`: `M₂` is the hat function `x ↦ max (1 - |x|) 0`.
-* `TauCeti.centeredBSpline_nonneg`, `TauCeti.centeredBSpline_eq_zero_of_lt_abs`,
-  `TauCeti.continuous_centeredBSpline`: nonnegativity, support and continuity.
-* `TauCeti.mem_Ico_of_centeredBSpline_ne_zero`: the half-open support interval
-  `[-(n+1)/2, (n+1)/2)`, which also covers the indicator `M₁`.
-* `TauCeti.fourier_centeredBSpline`, `TauCeti.integral_centeredBSpline_mul_exp`: the Fourier
-  transform, with Mathlib's normalization and as the integral against `e^{-ixω}`.
-* `TauCeti.integral_centeredBSpline`: the integral over `ℝ` is `1`.
+* {forward}`TauCeti.centeredBSpline_succ_apply`:
+  $`M_{n+2}(x) = \int_{x - 1/2}^{x + 1/2} M_{n+1}(t) \, dt`.
+* {forward}`TauCeti.centeredBSpline_one_apply`: $`M_2` is the hat function
+  $`x \mapsto \max (1 - |x|) 0`.
+* {forward}`TauCeti.centeredBSpline_nonneg`, {forward}`TauCeti.centeredBSpline_eq_zero_of_lt_abs`,
+  {forward}`TauCeti.continuous_centeredBSpline`: nonnegativity, support and continuity.
+* {forward}`TauCeti.mem_Ico_of_centeredBSpline_ne_zero`: the half-open support interval
+  $`[-(n+1)/2, (n+1)/2)`, which also covers the indicator $`M_1`.
+* {forward}`TauCeti.fourier_centeredBSpline`, {forward}`TauCeti.integral_centeredBSpline_mul_exp`:
+  the Fourier transform, with Mathlib's normalization and as the integral against $`e^{-ix\omega}`.
+* {forward}`TauCeti.integral_centeredBSpline`: the integral over $`\mathbb{R}` is $`1`.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl and M. Tasche, *Numerical Fourier Analysis*, Birkhäuser, 2018,
+* G. Plonka, D. Potts, G. Steidl and M. Tasche, _Numerical Fourier Analysis_, Birkhäuser, 2018,
   §7.2, (7.29), p. 388, and p. 389.
 -/
 
@@ -60,13 +67,13 @@ open scoped Convolution FourierTransform Pointwise
 
 namespace TauCeti
 
-/-- The centred cardinal B-spline `M_{n+1}` of order `n + 1`: `M₁` is the indicator function of
-`[-1/2, 1/2)`, and `M_{n+2}` is the convolution of `M_{n+1}` with `M₁`. -/
+/-- The centred cardinal B-spline $`M_{n+1}` of order $`n + 1`: $`M_1` is the indicator function of
+$`[-1/2, 1/2)`, and $`M_{n+2}` is the convolution of $`M_{n+1}` with $`M_1`. -/
 noncomputable def centeredBSpline : ℕ → ℝ → ℝ
   | 0 => (Ico (-(1 / 2 : ℝ)) (1 / 2)).indicator 1
   | n + 1 => centeredBSpline n ⋆ centeredBSpline 0
 
-/-- The centred B-spline of order one is the indicator function of `[-1/2, 1/2)`. -/
+/-- The centred B-spline of order one is the indicator function of $`[-1/2, 1/2)`. -/
 @[simp]
 theorem centeredBSpline_zero :
     centeredBSpline 0 = (Ico (-(1 / 2 : ℝ)) (1 / 2)).indicator 1 := by
@@ -77,8 +84,8 @@ theorem centeredBSpline_succ (n : ℕ) :
     centeredBSpline (n + 1) = centeredBSpline n ⋆ centeredBSpline 0 := by
   simp only [centeredBSpline]
 
-/-- The centred B-spline of order `n + 2` at `x` is the integral of the one of order `n + 1` over
-the interval of length one centred at `x`. -/
+/-- The centred B-spline of order $`n + 2` at {lean}`x` is the integral of the one of order $`n + 1`
+over the interval of length one centred at {lean}`x`. -/
 theorem centeredBSpline_succ_apply (n : ℕ) (x : ℝ) :
     centeredBSpline (n + 1) x = ∫ t in (x - 1 / 2)..(x + 1 / 2), centeredBSpline n t := by
   rw [centeredBSpline_succ, convolution_lsmul, intervalIntegral.integral_of_le (by linarith),
@@ -89,7 +96,7 @@ theorem centeredBSpline_succ_apply (n : ℕ) (x : ℝ) :
   simp only [centeredBSpline_zero, indicator_apply, hmem, Pi.one_apply, smul_eq_mul, mul_ite,
     mul_one, mul_zero]
 
-/-- The centred B-spline of order two is the hat function on `[-1, 1]`. -/
+/-- The centred B-spline of order two is the hat function on $`[-1, 1]`. -/
 theorem centeredBSpline_one_apply (x : ℝ) : centeredBSpline 1 x = max (1 - |x|) 0 := by
   rw [centeredBSpline_succ_apply, centeredBSpline_zero,
     intervalIntegral.integral_of_le (by linarith), ← integral_Ico_eq_integral_Ioc,
@@ -108,7 +115,7 @@ theorem centeredBSpline_nonneg (n : ℕ) (x : ℝ) : 0 ≤ centeredBSpline n x :
     rw [centeredBSpline_succ_apply]
     exact intervalIntegral.integral_nonneg (by linarith) fun t _ ↦ ih t
 
-/-- The centred B-spline of order `n + 1` is supported in `[-(n+1)/2, (n+1)/2]`. -/
+/-- The centred B-spline of order $`n + 1` is supported in $`[-(n+1)/2, (n+1)/2]`. -/
 theorem support_centeredBSpline_subset (n : ℕ) :
     Function.support (centeredBSpline n) ⊆ Icc (-((n + 1 : ℝ) / 2)) ((n + 1) / 2) := by
   have h₀ : Function.support (centeredBSpline 0) ⊆ Icc (-(1 / 2)) (1 / 2) := by
@@ -121,7 +128,7 @@ theorem support_centeredBSpline_subset (n : ℕ) :
     refine (support_convolution_subset _).trans ((add_subset_add ih h₀).trans
       ((Icc_add_Icc_subset _ _ _ _).trans (Icc_subset_Icc ?_ ?_))) <;> push_cast <;> linarith
 
-/-- The centred B-spline of order `n + 1` vanishes for `|x| > (n + 1) / 2`. -/
+/-- The centred B-spline of order $`n + 1` vanishes for $`|x| > (n + 1) / 2`. -/
 theorem centeredBSpline_eq_zero_of_lt_abs {n : ℕ} {x : ℝ} (hx : (n + 1 : ℝ) / 2 < |x|) :
     centeredBSpline n x = 0 := by
   by_contra h
@@ -157,9 +164,9 @@ theorem continuous_centeredBSpline {n : ℕ} (hn : n ≠ 0) : Continuous (center
   rw [Nat.succ_eq_add_one, h]
   exact (hF.comp (by fun_prop)).sub (hF.comp (by fun_prop))
 
-/-- Where the centred B-spline of order `n + 1` does not vanish, its argument lies in the half-open
-interval `[-(n+1)/2, (n+1)/2)`. The half-open form covers the indicator function `M₁` of
-`[-1/2, 1/2)` (`n = 0`); for `n ≥ 1` the spline also vanishes at the right endpoint. -/
+/-- Where the centred B-spline of order $`n + 1` does not vanish, its argument lies in the half-open
+interval $`[-(n+1)/2, (n+1)/2)`. The half-open form covers the indicator function $`M_1` of
+$`[-1/2, 1/2)` ($`n = 0`); for $`n \ge 1` the spline also vanishes at the right endpoint. -/
 theorem mem_Ico_of_centeredBSpline_ne_zero {n : ℕ} {y : ℝ} (hy : centeredBSpline n y ≠ 0) :
     y ∈ Ico (-((n + 1 : ℝ) / 2)) ((n + 1) / 2) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -176,7 +183,7 @@ theorem mem_Ico_of_centeredBSpline_ne_zero {n : ℕ} {y : ℝ} (hy : centeredBSp
   exact mem_Ici.2 le_rfl
 
 /-- Centred B-splines of order at least two are even. The one of order one is even only away from
-the points `±1/2`. -/
+the points $`\pm1/2`. -/
 @[simp]
 theorem centeredBSpline_neg {n : ℕ} (hn : n ≠ 0) (x : ℝ) :
     centeredBSpline n (-x) = centeredBSpline n x := by
@@ -194,8 +201,8 @@ theorem centeredBSpline_neg {n : ℕ} (hn : n ≠ 0) (x : ℝ) :
     rw [Nat.succ_eq_add_one, centeredBSpline_succ]
     exact convolution_neg_of_neg_eq _ (.of_forall fun x ↦ ih x n.succ_ne_zero) h₀
 
-/-- The Fourier transform of the centred B-spline of order `n + 1` is
-`w ↦ sinc (π w) ^ (n + 1)`. -/
+/-- The Fourier transform of the centred B-spline of order $`n + 1` is
+$`w \mapsto \operatorname{sinc}(\pi w)^{n + 1}`. -/
 theorem fourier_centeredBSpline (n : ℕ) (w : ℝ) :
     𝓕 (fun x ↦ (centeredBSpline n x : ℂ)) w = (Real.sinc (Real.pi * w) : ℂ) ^ (n + 1) := by
   have h₀ : 𝓕 (fun x ↦ (centeredBSpline 0 x : ℂ)) w = Real.sinc (Real.pi * w) := by
@@ -217,8 +224,8 @@ theorem fourier_centeredBSpline (n : ℕ) (w : ℝ) :
     rw [hconv, Real.fourier_convolution_eq (integrable_centeredBSpline n)
       (integrable_centeredBSpline 0).ofReal, ih, h₀, smul_eq_mul, pow_succ _ (n + 1)]
 
-/-- The Fourier integral of the centred B-spline of order `n + 1` is
-`∫ M_{n+1}(x) e^{-ixω} dx = sinc(ω/2)^{n+1}`. -/
+/-- The Fourier integral of the centred B-spline of order $`n + 1` is
+$`\int M_{n+1}(x) e^{-ix\omega} \, dx = \operatorname{sinc}(\omega/2)^{n+1}`. -/
 theorem integral_centeredBSpline_mul_exp (n : ℕ) (ω : ℝ) :
     ∫ x, (centeredBSpline n x : ℂ) * cexp (-(x * ω * I)) =
       (Real.sinc (ω / 2) : ℂ) ^ (n + 1) := by
@@ -227,7 +234,7 @@ theorem integral_centeredBSpline_mul_exp (n : ℕ) (ω : ℝ) :
   rw [smul_eq_mul, fourier_centeredBSpline, hw] at h
   simpa [mul_comm] using h
 
-/-- The integral of a centred B-spline over `ℝ` is `1`. -/
+/-- The integral of a centred B-spline over $`\mathbb{R}` is $`1`. -/
 @[simp]
 theorem integral_centeredBSpline (n : ℕ) : ∫ x, centeredBSpline n x = 1 := by
   have h := integral_centeredBSpline_mul_exp n 0

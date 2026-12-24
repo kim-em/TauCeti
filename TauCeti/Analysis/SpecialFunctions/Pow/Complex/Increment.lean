@@ -8,26 +8,32 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Increments of antiderivatives of complex powers near `0`
+# Increments of antiderivatives of complex powers near $`0`
 
-For `a : ℂ`, an antiderivative of `s ↦ s^{-(a+1)}` on `s > 0` is `s^{-a}/(-a)`, or `log s` when
-`a = 0`. Over a geometric interval `[q t, t]` its increment has norm `k t^{-Re a}` for a constant
-`k`, and for a suitable `q ∈ (0, 1)` this constant is positive. When `Re a ≥ 0` these increments do
-not tend to `0` as `t → 0+`, so a function whose derivative is `C s^{-(a+1)} (1 + o(1))` near `0`
-can have a limit at `0+` only if `C = 0`. This is the step that rules out the second solution of a
-differential equation with a regular singular point at `0` whose indicial exponents are `0` and
-`-a`, for instance the Jacobi equation, where `a = 2α`.
+For $`a : \mathbb{C}`, an antiderivative of $`s \mapsto s^{-(a+1)}` on $`s > 0` is $`s^{-a}/(-a)`,
+or $`\log s` when $`a = 0`. Over a geometric interval $`[q t, t]` its increment has norm
+$`k t^{-\operatorname{Re} a}` for a constant $`k`, and for a suitable $`q \in (0, 1)` this constant
+is positive. When $`\operatorname{Re} a \ge 0` these increments do not tend to $`0` as $`t \to 0+`,
+so a function whose derivative is $`C s^{-(a+1)} (1 + o(1))` near $`0` can have a limit at $`0+`
+only if $`C = 0`. This is the step that rules out the second solution of a differential equation
+with a regular singular point at $`0` whose indicial exponents are $`0` and $`-a`, for instance the
+Jacobi equation, where $`a = 2\alpha`.
 
 ## Main results
 
-* `Complex.exists_hasDerivAt_cpow_norm_sub`: an antiderivative `P` of `s^{-(a+1)}` on `s > 0` and
-  `q ∈ (0, 1)`, `k > 0` with `‖P t - P (q t)‖ = k t^{-Re a}` for all `t > 0`.
-* `Complex.norm_mul_le_norm_sub_of_hasDerivAt`: the corresponding lower bound on one interval
-  `[q t, t] ⊆ (0, 1]` for a function with derivative `C s^{-(a+1)} g(s)`, `g` close to `1`.
-* `Complex.eq_zero_of_hasDerivAt_cpow_mul`: if `H' = C s^{-(a+1)} g(s)` near `0+` with `g → 1`,
-  `Re a ≥ 0` and `H` has a limit at `0+`, then `C = 0`.
+* {forward}`Complex.exists_hasDerivAt_cpow_norm_sub`: an antiderivative $`P` of $`s^{-(a+1)}` on
+  $`s > 0` and $`q \in (0, 1)`, $`k > 0` with $`\|P t - P (q t)\| = k t^{-\operatorname{Re} a}` for
+  all $`t > 0`.
+* {forward}`Complex.norm_mul_le_norm_sub_of_hasDerivAt`: the corresponding lower bound on one
+  interval $`[q t, t] \subseteq (0, 1]` for a function with derivative $`C s^{-(a+1)} g(s)`, $`g`
+  close to $`1`.
+* {forward}`Complex.eq_zero_of_hasDerivAt_cpow_mul`: if $`H' = C s^{-(a+1)} g(s)` near $`0+` with
+  $`g \to 1`, $`\operatorname{Re} a \ge 0` and $`H` has a limit at $`0+`, then $`C = 0`.
 -/
 
 public section
@@ -36,8 +42,8 @@ open Filter Set Topology
 
 namespace Complex
 
-/-- An antiderivative `P` of `s^{-(a+1)}` on `s > 0` whose increment over `[q t, t]` has norm
-`k t^{-Re a}`, for some `q ∈ (0, 1)` and `k > 0`. -/
+/-- An antiderivative $`P` of $`s^{-(a+1)}` on $`s > 0` whose increment over $`[q t, t]` has norm
+$`k t^{-\operatorname{Re} a}`, for some $`q \in (0, 1)` and $`k > 0`. -/
 theorem exists_hasDerivAt_cpow_norm_sub (a : ℂ) :
     ∃ P : ℝ → ℂ, ∃ q k : ℝ, 0 < q ∧ q < 1 ∧ 0 < k ∧
       (∀ s : ℝ, 0 < s → HasDerivAt P ((s : ℂ) ^ (-(a + 1))) s) ∧
@@ -83,10 +89,11 @@ theorem exists_hasDerivAt_cpow_norm_sub (a : ℂ) :
       simp [norm_cpow_eq_rpow_re_of_pos ht, ← sub_div, ← one_sub_mul]
       ring
 
-/-- The increment estimate behind `Complex.eq_zero_of_hasDerivAt_cpow_mul`: if on
-`[q t, t] ⊆ (0, 1]` the derivative of `H` is `C s^{-(a+1)} g(s)` with
-`‖g(s) - 1‖ ≤ (k/2) q^{Re a + 1}`, and `P` is an antiderivative of `s^{-(a+1)}` with increment of
-norm `k t^{-Re a}` over `[q t, t]`, then `‖C‖ k / 2 ≤ ‖H t - H (q t)‖` when `Re a ≥ 0`. -/
+/-- The increment estimate behind {forward}`Complex.eq_zero_of_hasDerivAt_cpow_mul`: if on
+$`[q t, t] \subseteq (0, 1]` the derivative of {lean}`H` is $`C s^{-(a+1)} g(s)` with
+$`\|g(s) - 1\| \le (k/2) q^{\operatorname{Re} a + 1}`, and {lean}`P` is an antiderivative of
+$`s^{-(a+1)}` with increment of norm $`k t^{-\operatorname{Re} a}` over $`[q t, t]`, then
+$`\|C\| k / 2 \le \|H t - H (q t)\|` when $`\operatorname{Re} a \ge 0`. -/
 theorem norm_mul_le_norm_sub_of_hasDerivAt {a C : ℂ} (ha : 0 ≤ a.re) {H g P : ℝ → ℂ}
     {q k t : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (hk : 0 < k) (ht0 : 0 < t) (ht1 : t ≤ 1)
     (hP : ∀ s ∈ Icc (q * t) t, HasDerivAt P ((s : ℂ) ^ (-(a + 1))) s)
@@ -137,9 +144,10 @@ theorem norm_mul_le_norm_sub_of_hasDerivAt {a C : ℂ} (ha : 0 ≤ a.re) {H g P 
   nlinarith [mul_le_mul_of_nonneg_left hone (by positivity : 0 ≤ ‖C‖ * (k / 2)),
     mul_nonneg (mul_nonneg (norm_nonneg C) hk.le) (mul_nonneg hq0.le (zero_le_one.trans hone))]
 
-/-- If `H' = C s^{-(a+1)} g(s)` on `(0, δ)` with `g(s) → 1` as `s → 0+` and `Re a ≥ 0`, and `H`
-has a limit at `0+`, then `C = 0`. Otherwise the increments `H t - H (q t)` would stay of size
-about `|C| k t^{-Re a} ≥ |C| k` for a fixed `q ∈ (0, 1)` and some `k > 0`. -/
+/-- If $`H' = C s^{-(a+1)} g(s)` on $`(0, \delta)` with $`g(s) \to 1` as $`s \to 0+` and
+$`\operatorname{Re} a \ge 0`, and {lean}`H` has a limit at $`0+`, then $`C = 0`. Otherwise the
+increments $`H(t) - H(q t)` would stay of size about $`|C| k t^{-\operatorname{Re} a} \ge |C| k` for
+a fixed $`q \in (0, 1)` and some $`k > 0`. -/
 theorem eq_zero_of_hasDerivAt_cpow_mul {a C L : ℂ} (ha : 0 ≤ a.re) {H g : ℝ → ℂ} {δ : ℝ}
     (hδ : 0 < δ) (hH : ∀ s ∈ Ioo 0 δ, HasDerivAt H (C * (s : ℂ) ^ (-(a + 1)) * g s) s)
     (hg : Tendsto g (𝓝[>] 0) (𝓝 1)) (hHL : Tendsto H (𝓝[>] 0) (𝓝 L)) : C = 0 := by

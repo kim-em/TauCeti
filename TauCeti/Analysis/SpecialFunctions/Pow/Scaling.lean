@@ -6,56 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real powers of a ratio of radii
 
-Scaling arguments compare a quantity on a ball of radius `r` with the same quantity on a larger
-ball of radius `R`, and the comparison is expressed through real powers of the ratio `r / R`.
+Scaling arguments compare a quantity on a ball of radius $`r` with the same quantity on a larger
+ball of radius $`R`, and the comparison is expressed through real powers of the ratio $`r / R`.
 This file collects the rearrangements of such powers that these arguments need, together with
 comparisons of powers of two comparable quantities, such as a time and a time step.
 
-* A power of `r` is a power of `r / R` times a power of `R`. So a bound `c R^a ≤ M` on a
-  dimensionless constant gives `r^{2a} c² ≤ (r / R)^{2a} M²`, and a bound `c² R^{d+2a} ≤ V` gives
-  `r^{2a} c² r^d ≤ V (r / R)^{d+2a}`.
-* For `b ≤ a`, such a quantity also decays like `(r / R)^{d+2b}`, with the constant
-  `(R^{a-b} c)² R^{d+2b}`.
-* A power `(r / R)^γ` of the ratio splits as `R^{-γ} r^γ`, and shrinking the outer radius by a
-  factor `θ` multiplies it by `θ^{-γ}`.
-* The dilation `t ↦ (B / A) t` rescales the weighted truncation `t ^ (-θ) min A (t B)` to
-  `A ^ (1 - θ) B ^ θ` times `s ^ (-θ) min 1 s` at `s = t (B / A)`
-  (`Real.rpow_neg_mul_min_eq`).
-* Shrinking a radius `R` to `R / N`, `N ≥ 1`, costs at most a factor `N` in `R^{-α}` for `α ≤ 1`.
-* A bound `βR ≤ σλ` on a dimensionless ratio gives `(1 + (βR/λ)²)ⁿ ≤ (1 + σ²)ⁿ`.
-* A constant of the form `(R^{d/2+a} Q)²`, which is the natural scale of an `L²` quantity on a
-  ball of radius `R` in dimension `d`, equals `R^d (R^a Q)²` and bounds `c² R^{d+2a}` for
-  `0 ≤ c ≤ Q`. So for `b ≤ a` and `R^{a-b} c ≤ Q`, a quantity `r^{2a} c² r^d` of order
-  `r^{d+2a}` is at most `(R^{d/2+b} Q)² (r / R)^{d+2b}`.
-* For `0 ≤ p` and `0 ≤ h`, a nonnegative quantity `r ≤ A h` has `r ^ p ≤ A ^ p h ^ p`. This is
-  how, in a temporal Hölder estimate with exponent `p`, a time at most `A` times the time step `h`
-  is bounded by a multiple of `h ^ p`. Consequently, if two points `x` and `y` of a pseudometric
-  space lie within `c t ^ p` and `c t' ^ p` of a common point, with `0 ≤ c`, `0 ≤ p`,
-  `0 ≤ t ≤ A h` and `0 ≤ t' ≤ h`, then `dist x y ≤ (A ^ p + 1) c h ^ p`.
-* For every real exponent `s`, a quantity `x` with `a y ≤ x ≤ b y`, `0 < a` and `0 ≤ y` has
-  `x ^ s ≤ max (a ^ s) (b ^ s) y ^ s`. For `0 < y`, so that `a ≤ b`, the factor is `b ^ s` for
-  `s ≥ 0` and `a ^ s` for `s ≤ 0`; for `y = 0` the hypotheses force `x = 0`, and `b` is
-  unconstrained. At `y = 1` this bounds a power on an interval `[a, b]` by its larger endpoint
-  value; so for `t ∈ [a, b]` a nonnegative `y` is at most `max (a ^ c) (b ^ c) t ^ (-c) y`
-  (`Real.le_max_rpow_mul_rpow_neg_mul`). For `a = 1 / 2` and `b = 2` it gives
-  `TauCeti.rpow_le_two_rpow_abs_mul`: `y ^ p ≤ 2 ^ |p| x ^ p` for `x / 2 ≤ y ≤ 2 x` and every
-  real `p`. On a dyadic interval `[2 ^ (-(k + 1)), 2 ^ (-k)]` it compares the weight
-  `t ^ (-s)` with its values `2 ^ (k s)` and `2 ^ ((k + 1) s)` at the two ends, up to the factor
-  `2 ^ |s|` (`TauCeti.rpow_neg_le_two_rpow_abs_mul_two_rpow_mul`,
-  `TauCeti.two_rpow_add_one_mul_le_two_rpow_abs_mul_rpow_neg`).
-* If `δ ^ β` is bounded for `0 < δ ≤ 1`, then `0 ≤ β` (`Real.nonneg_of_forall_rpow_le`): a
-  scaling argument that only has small scales bounds an exponent from one side.
+* A power of $`r` is a power of $`r / R` times a power of $`R`. So a bound $`c R^a \le M` on a
+  dimensionless constant gives $`r^{2a} c^2 \le (r / R)^{2a} M^2`, and a bound $`c^2 R^{d+2a} \le V`
+  gives $`r^{2a} c^2 r^d \le V (r / R)^{d+2a}`.
+* For $`b \le a`, such a quantity also decays like $`(r / R)^{d+2b}`, with the constant
+  $`(R^{a-b} c)^2 R^{d+2b}`.
+* A power $`(r / R)^{\gamma}` of the ratio splits as $`R^{-\gamma} r^{\gamma}`, and shrinking the
+  outer radius by a factor $`\theta` multiplies it by $`\theta^{-\gamma}`.
+* The dilation $`t \mapsto (B / A) t` rescales the weighted truncation $`t^{-\theta} \min A (t B)`
+  to $`A^{1 - \theta} B^{\theta}` times $`s^{-\theta} \min 1 s` at $`s = t(B / A)`
+  ({forward}`Real.rpow_neg_mul_min_eq`).
+* Shrinking a radius $`R` to $`R / N`, $`N \ge 1`, costs at most a factor $`N` in $`R^{-\alpha}` for
+  $`\alpha \le 1`.
+* A bound $`\beta R \le \sigma \lambda` on a dimensionless ratio gives
+  $`(1 + (\beta R/\lambda)^2)^n \le (1 + \sigma^2)^n`.
+* A constant of the form $`(R^{d/2+a} Q)^2`, which is the natural scale of an $`L^2` quantity on a
+  ball of radius $`R` in dimension $`d`, equals $`R^d (R^a Q)^2` and bounds $`c^2 R^{d+2a}` for
+  $`0 \le c \le Q`. So for $`b \le a` and $`R^{a-b} c \le Q`, a quantity $`r^{2a} c^2 r^d` of order
+  $`r^{d+2a}` is at most $`(R^{d/2+b} Q)^2 (r / R)^{d+2b}`.
+* For $`0 \le p` and $`0 \le h`, a nonnegative quantity $`r \le A h` has $`r^p \le A^p h^p`. This is
+  how, in a temporal Hölder estimate with exponent $`p`, a time at most $`A` times the time step
+  $`h` is bounded by a multiple of $`h^p`. Consequently, if two points $`x` and $`y` of a
+  pseudometric space lie within $`c t^p` and $`c t'^p` of a common point, with $`0 \le c`,
+  $`0 \le p`, $`0 \le t \le A h` and $`0 \le t' \le h`, then
+  $`\operatorname{dist} x y \le (A^p + 1) c h^p`.
+* For every real exponent $`s`, a quantity $`x` with $`a y \le x \le b y`, $`0 < a` and $`0 \le y`
+  has $`x^s \le \max (a^s) (b^s) y^s`. For $`0 < y`, so that $`a \le b`, the factor is $`b^s` for
+  $`s \ge 0` and $`a^s` for $`s \le 0`; for $`y = 0` the hypotheses force $`x = 0`, and $`b` is
+  unconstrained. At $`y = 1` this bounds a power on an interval $`[a, b]` by its larger endpoint
+  value; so for $`t \in [a, b]` a nonnegative $`y` is at most $`\max (a^c) (b^c) t^{-c} y`
+  ({forward}`Real.le_max_rpow_mul_rpow_neg_mul`). For $`a = 1 / 2` and $`b = 2` it gives
+  {forward}`TauCeti.rpow_le_two_rpow_abs_mul`: $`y^p \le 2^{|p|} x^p` for $`x / 2 \le y \le 2 x`
+  and every real $`p`. On a dyadic interval $`[2^{-(k + 1)}, 2^{-k}]` it compares the weight
+  $`t^{-s}` with its values $`2^{k s}` and $`2^{(k + 1) s}` at the two ends, up to the factor
+  $`2^{|s|}` ({forward}`TauCeti.rpow_neg_le_two_rpow_abs_mul_two_rpow_mul`,
+  {forward}`TauCeti.two_rpow_add_one_mul_le_two_rpow_abs_mul_rpow_neg`).
+* If $`\delta^{\beta}` is bounded for $`0 < \delta \le 1`, then $`0 \le \beta`
+  ({forward}`Real.nonneg_of_forall_rpow_le`): a scaling argument that only has small scales bounds
+  an exponent from one side.
 -/
 
 public section
 
 namespace Real
 
-/-- `r^{2a} c² ≤ (r / R)^{2a} M²` when `c R^a ≤ M`. -/
+/-- $`r^{2a} c^2 \le (r / R)^{2a} M^2` when $`c R^a \le M`. -/
 theorem rpow_mul_sq_le {r R c M a : ℝ} (hr : 0 < r) (hR : 0 < R) (hc : 0 ≤ c)
     (hM : c * R ^ a ≤ M) : r ^ (2 * a) * c ^ 2 ≤ (r / R) ^ (2 * a) * M ^ 2 := by
   have h1 : r ^ (2 * a) = (r / R) ^ (2 * a) * (R ^ a) ^ 2 := by
@@ -64,7 +71,7 @@ theorem rpow_mul_sq_le {r R c M a : ℝ} (hr : 0 < r) (hR : 0 < R) (hc : 0 ≤ c
   rw [h1, mul_assoc, ← mul_pow, mul_comm (R ^ a)]
   gcongr
 
-/-- `r^{2a} c² r^d ≤ V (r / R)^{d+2a}` when `c² R^{d+2a} ≤ V`. -/
+/-- $`r^{2a} c^2 r^d \le V (r / R)^{d+2a}` when $`c^2 R^{d+2a} \le V`. -/
 theorem rpow_mul_mul_rpow_le {r R c V a d : ℝ} (hr : 0 < r) (hR : 0 < R)
     (hc : c ^ 2 * R ^ (d + 2 * a) ≤ V) :
     r ^ (2 * a) * (c ^ 2 * r ^ d) ≤ V * (r / R) ^ (d + 2 * a) := by
@@ -75,9 +82,9 @@ theorem rpow_mul_mul_rpow_le {r R c V a d : ℝ} (hr : 0 < r) (hR : 0 < R)
   rw [h1, mul_comm V]
   gcongr
 
-/-- `r^{2a} c² r^d ≤ (R^{a-b} c)² R^{d+2b} (r / R)^{d+2b}` for `0 < r ≤ R` and `b ≤ a`: a quantity
-of order `r^{d+2a}` decays at least with the smaller exponent `d + 2b`, at the cost of the
-dimensionless factor `R^{a-b}`. -/
+/-- $`r^{2a} c^2 r^d \le (R^{a-b} c)^2 R^{d+2b} (r / R)^{d+2b}` for $`0 < r \le R` and $`b \le a`: a
+quantity of order $`r^{d+2a}` decays at least with the smaller exponent $`d + 2b`, at the cost of
+the dimensionless factor $`R^{a-b}`. -/
 theorem rpow_mul_mul_rpow_le_mul_rpow_of_le {r R c a b d : ℝ} (hr : 0 < r) (hrR : r ≤ R)
     (hba : b ≤ a) :
     r ^ (2 * a) * (c ^ 2 * r ^ d) ≤
@@ -90,19 +97,20 @@ theorem rpow_mul_mul_rpow_le_mul_rpow_of_le {r R c a b d : ℝ} (hr : 0 < r) (hr
   refine (rpow_mul_mul_rpow_le hr hR le_rfl).trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
   exact rpow_le_rpow_of_exponent_ge (div_pos hr hR) (div_le_one_of_le₀ hrR hR.le) (by linarith)
 
-/-- `(r / R)^γ = R^{-γ} r^γ`. -/
+/-- $`(r / R)^{\gamma} = R^{-\gamma} r^{\gamma}`. -/
 theorem div_rpow_eq_rpow_neg_mul_rpow {r R γ : ℝ} (hr : 0 ≤ r) (hR : 0 < R) :
     (r / R) ^ γ = R ^ (-γ) * r ^ γ := by
   rw [div_rpow hr hR.le, rpow_neg hR.le, div_eq_inv_mul]
 
-/-- `(r / (θ R))^γ = θ^{-γ} (r / R)^γ`. -/
+/-- $`(r / (\theta R))^{\gamma} = \theta^{-\gamma} (r / R)^{\gamma}`. -/
 theorem div_mul_rpow_eq {r θ R γ : ℝ} (hr : 0 ≤ r) (hθ : 0 < θ) (hR : 0 < R) :
     (r / (θ * R)) ^ γ = θ ^ (-γ) * (r / R) ^ γ := by
   rw [div_mul_eq_div_div_swap, div_eq_inv_mul (r / R), mul_rpow (inv_nonneg.2 hθ.le)
     (div_nonneg hr hR.le), inv_rpow hθ.le, rpow_neg hθ.le]
 
-/-- The dilation identity `t ^ (-θ) min A (t B) = A ^ (1 - θ) B ^ θ (t ρ) ^ (-θ) min 1 (t ρ)`,
-`ρ = B / A`, for `A, B, t > 0`. -/
+/-- The dilation identity
+$`t^{-\theta} \min A (t B) = A^{1 - \theta} B^{\theta} (t \rho)^{-\theta} \min 1 (t \rho)`,
+$`\rho = B / A`, for $`A, B, t > 0`. -/
 theorem rpow_neg_mul_min_eq (θ : ℝ) {A B t : ℝ} (hA : 0 < A) (hB : 0 < B) (ht : 0 < t) :
     t ^ (-θ) * min A (t * B) =
       A ^ (1 - θ) * B ^ θ * ((t * (B / A)) ^ (-θ) * min 1 (t * (B / A))) := by
@@ -116,8 +124,8 @@ theorem rpow_neg_mul_min_eq (θ : ℝ) {A B t : ℝ} (hA : 0 < A) (hB : 0 < B) (
   simp only [rpow_neg hA.le, rpow_neg hB.le, rpow_neg ht.le]
   field_simp
 
-/-- Shrinking the radius from `R` to `R / N`, `N ≥ 1`, costs at most a factor `N` in `R^{-α}` for
-`α ≤ 1`: `(R / N)^{-α} ≤ N R^{-α}`. -/
+/-- Shrinking the radius from {lean}`R` to $`R / N`, $`N \ge 1`, costs at most a factor {lean}`N` in
+$`R^{-\alpha}` for $`\alpha \le 1`: $`(R / N)^{-\alpha} \le N R^{-\alpha}`. -/
 theorem div_rpow_neg_le_mul_rpow_neg {N R α : ℝ} (hα1 : α ≤ 1) (hN : 1 ≤ N) (hR : 0 ≤ R) :
     (R / N) ^ (-α) ≤ N * R ^ (-α) := by
   have hN0 : 0 ≤ N := zero_le_one.trans hN
@@ -125,20 +133,21 @@ theorem div_rpow_neg_le_mul_rpow_neg {N R α : ℝ} (hα1 : α ≤ 1) (hN : 1 �
   gcongr
   exact rpow_le_self_of_one_le hN hα1
 
-/-- `(1 + (x/λ)²)ⁿ ≤ (1 + σ²)ⁿ` for `0 ≤ x`, `0 < λ` and `x ≤ σλ`. -/
+/-- $`(1 + (x/\lambda)^2)^n \le (1 + \sigma^2)^n` for $`0 \le x`, $`0 < \lambda` and
+$`x \le \sigma \lambda`. -/
 theorem one_add_div_sq_pow_le {x lam σ : ℝ} (n : ℕ) (hx : 0 ≤ x) (hlam : 0 < lam)
     (hxσ : x ≤ σ * lam) : (1 + (x / lam) ^ 2) ^ n ≤ (1 + σ ^ 2) ^ n := by
   gcongr
   exact (div_le_iff₀ hlam).2 hxσ
 
-/-- `(R^{d/2+a} Q)² = R^d (R^a Q)²`. -/
+/-- $`(R^{d/2+a} Q)^2 = R^d (R^a Q)^2`. -/
 theorem rpow_div_two_add_mul_sq {R d a : ℝ} (Q : ℝ) (hR : 0 < R) :
     (R ^ (d / 2 + a) * Q) ^ 2 = R ^ d * (R ^ a * Q) ^ 2 := by
   rw [mul_pow, mul_pow, ← rpow_mul_natCast hR.le, ← rpow_mul_natCast hR.le, Nat.cast_two,
     add_mul, div_mul_cancel₀ _ two_ne_zero, rpow_add hR]
   ring
 
-/-- `c² R^{d+2a} ≤ (R^{d/2+a} Q)²` when `0 ≤ c ≤ Q`. -/
+/-- $`c^2 R^{d+2a} \le (R^{d/2+a} Q)^2` when $`0 \le c \le Q`. -/
 theorem sq_mul_rpow_add_two_mul_le {R c Q d a : ℝ} (hR : 0 < R) (hc : 0 ≤ c) (hcQ : c ≤ Q) :
     c ^ 2 * R ^ (d + 2 * a) ≤ (R ^ (d / 2 + a) * Q) ^ 2 := by
   have h : R ^ (d + 2 * a) = (R ^ (d / 2 + a)) ^ 2 := by
@@ -146,9 +155,10 @@ theorem sq_mul_rpow_add_two_mul_le {R c Q d a : ℝ} (hR : 0 < R) (hc : 0 ≤ c)
   rw [h, mul_pow, mul_comm]
   gcongr
 
-/-- `r^{2a} c² r^d ≤ (R^{d/2+b} Q)² (r / R)^{d+2b}` for `0 < r ≤ R`, `b ≤ a` and
-`0 ≤ R^{a-b} c ≤ Q`: a quantity of order `r^{d+2a}` decays with the smaller exponent `d + 2b`,
-measured at the `L²` scale `(R^{d/2+b} Q)²` of a ball of radius `R` in dimension `d`. -/
+/-- $`r^{2a} c^2 r^d \le (R^{d/2+b} Q)^2 (r / R)^{d+2b}` for $`0 < r \le R`, $`b \le a` and
+$`0 \le R^{a-b} c \le Q`: a quantity of order $`r^{d+2a}` decays with the smaller exponent
+$`d + 2b`, measured at the $`L^2` scale $`(R^{d/2+b} Q)^2` of a ball of radius {lean}`R` in
+dimension {lean}`d`. -/
 theorem rpow_mul_mul_rpow_le_rpow_div_two_add_mul_sq_mul_rpow {r R c Q a b d : ℝ} (hr : 0 < r)
     (hrR : r ≤ R) (hba : b ≤ a) (hc : 0 ≤ c) (hcQ : R ^ (a - b) * c ≤ Q) :
     r ^ (2 * a) * (c ^ 2 * r ^ d) ≤ (R ^ (d / 2 + b) * Q) ^ 2 * (r / R) ^ (d + 2 * b) := by
@@ -156,8 +166,8 @@ theorem rpow_mul_mul_rpow_le_rpow_div_two_add_mul_sq_mul_rpow {r R c Q a b d : �
   exact (rpow_mul_mul_rpow_le_mul_rpow_of_le hr hrR hba).trans (mul_le_mul_of_nonneg_right
     (sq_mul_rpow_add_two_mul_le hR (mul_nonneg (rpow_nonneg hR.le _) hc) hcQ) (by positivity))
 
-/-- For `0 ≤ p` and `0 ≤ h`, a nonnegative quantity at most `A h` has `p`-th power at most
-`A ^ p h ^ p`. -/
+/-- For $`0 \le p` and $`0 \le h`, a nonnegative quantity at most {lean}`A * h` has {lean}`p`-th
+power at most $`A^p h^p`. -/
 theorem rpow_le_rpow_mul_rpow_of_le_mul (r : ℝ) {A h p : ℝ} (hr : 0 ≤ r) (hh : 0 ≤ h)
     (hrh : r ≤ A * h) (hp : 0 ≤ p) : r ^ p ≤ A ^ p * h ^ p := by
   rcases le_or_gt 0 A with hA | hA
@@ -169,10 +179,10 @@ theorem rpow_le_rpow_mul_rpow_of_le_mul (r : ℝ) {A h p : ℝ} (hr : 0 ≤ r) (
   · simp
   · simp [zero_rpow hp.ne']
 
-/-- Powers of comparable quantities are comparable: if `a y ≤ x ≤ b y` with `0 < a` and
-`0 ≤ y`, then `x ^ s ≤ max (a ^ s) (b ^ s) * y ^ s` for every real exponent `s`. For `0 < y` the
-hypotheses give `a ≤ b`, so the maximum is `b ^ s` for `s ≥ 0` and `a ^ s` for `s ≤ 0`. For
-`y = 0` they force `x = 0` and leave `b` unconstrained. -/
+/-- Powers of comparable quantities are comparable: if $`a y \le x \le b y` with $`0 < a` and
+$`0 \le y`, then {lean}`x ^ s ≤ max (a ^ s) (b ^ s) * y ^ s` for every real exponent {lean}`s`. For
+$`0 < y` the hypotheses give $`a \le b`, so the maximum is $`b^s` for $`s \ge 0` and $`a^s` for
+$`s \le 0`. For $`y = 0` they force $`x = 0` and leave {lean}`b` unconstrained. -/
 theorem rpow_le_max_mul_rpow {a b x y : ℝ} (ha : 0 < a) (hy : 0 ≤ y) (hax : a * y ≤ x)
     (hxb : x ≤ b * y) (s : ℝ) : x ^ s ≤ max (a ^ s) (b ^ s) * y ^ s := by
   rcases hy.eq_or_lt with rfl | hy
@@ -196,9 +206,9 @@ theorem rpow_le_max_mul_rpow {a b x y : ℝ} (ha : 0 < a) (hy : 0 ≤ y) (hax : 
           gcongr
           exact le_max_left _ _
 
-/-- For `t ∈ [a, b]` with `0 < a`, a nonnegative `y` is at most
-`max (a ^ c) (b ^ c) * (t ^ (-c) * y)` for every real exponent `c`, by bounding the factor
-`t ^ c` of `y = t ^ c * (t ^ (-c) * y)` with `Real.rpow_le_max_mul_rpow`. -/
+/-- For $`t \in [a, b]` with $`0 < a`, a nonnegative {lean}`y` is at most
+{lean}`max (a ^ c) (b ^ c) * (t ^ (-c) * y)` for every real exponent {lean}`c`, by bounding the
+factor $`t^c` of $`y = t^c \cdot (t^{-c} \cdot y)` with {name}`Real.rpow_le_max_mul_rpow`. -/
 theorem le_max_rpow_mul_rpow_neg_mul {a b t : ℝ} (ha : 0 < a) (ht : t ∈ Set.Icc a b) (c : ℝ)
     {y : ℝ} (hy : 0 ≤ y) : y ≤ max (a ^ c) (b ^ c) * (t ^ (-c) * y) := by
   have htpos := ha.trans_le ht.1
@@ -209,8 +219,9 @@ theorem le_max_rpow_mul_rpow_neg_mul {a b t : ℝ} (ha : 0 < a) (ht : t ∈ Set.
         simpa using rpow_le_max_mul_rpow ha zero_le_one (by simpa using ht.1)
           (by simpa using ht.2) c
 
-/-- If `δ ^ β` is bounded for `0 < δ ≤ 1`, then `0 ≤ β`: otherwise `δ = (|M| + 1) ^ β⁻¹ ≤ 1` gives
-`δ ^ β = |M| + 1 > M`. This is how a scaling argument at small scales bounds an exponent. -/
+/-- If $`\delta^{\beta}` is bounded for $`0 < \delta \le 1`, then $`0 \le \beta`: otherwise
+$`\delta = (|M| + 1)^{\beta^{-1}} \le 1` gives $`\delta^{\beta} = |M| + 1 > M`. This is how a
+scaling argument at small scales bounds an exponent. -/
 theorem nonneg_of_forall_rpow_le {β M : ℝ} (h : ∀ δ : ℝ, 0 < δ → δ ≤ 1 → δ ^ β ≤ M) :
     0 ≤ β := by
   by_contra! hβ
@@ -225,8 +236,8 @@ end Real
 
 namespace TauCeti
 
-/-- If `x / 2 ≤ y ≤ 2 x`, then `y ^ p ≤ 2 ^ |p| x ^ p`, for positive and negative exponents
-alike: the case `a = 1 / 2`, `b = 2` of `Real.rpow_le_max_mul_rpow`. -/
+/-- If $`x / 2 \le y \le 2 x`, then $`y^p \le 2^{|p|} x^p`, for positive and negative exponents
+alike: the case $`a = 1 / 2`, $`b = 2` of {name}`Real.rpow_le_max_mul_rpow`. -/
 theorem rpow_le_two_rpow_abs_mul {x y p : ℝ} (hxy : x / 2 ≤ y) (hyx : y ≤ 2 * x) :
     y ^ p ≤ 2 ^ |p| * x ^ p := by
   rcases (by linarith : (0 : ℝ) ≤ x).eq_or_lt with rfl | hx
@@ -240,13 +251,13 @@ theorem rpow_le_two_rpow_abs_mul {x y p : ℝ} (hxy : x / 2 ≤ y) (hyx : y ≤ 
     exact Real.rpow_le_rpow_of_exponent_le (by norm_num) (neg_le_abs p)
   · exact Real.rpow_le_rpow_of_exponent_le (by norm_num) (le_abs_self p)
 
-/-- The weight `t ^ (-s)` at `t = 2 ^ (-m)` is `2 ^ (m s)`. -/
+/-- The weight $`t^{-s}` at $`t = 2^{-m}` is $`2^{m s}`. -/
 private theorem inv_two_pow_rpow_neg (m : ℕ) (s : ℝ) :
     (((2 : ℝ) ^ m)⁻¹) ^ (-s) = 2 ^ ((m : ℝ) * s) := by
   rw [← Real.rpow_natCast, ← Real.rpow_neg zero_le_two, ← Real.rpow_mul zero_le_two, neg_mul_neg]
 
-/-- On the dyadic interval `[2 ^ (-(k + 1)), 2 ^ (-k)]`, the weight `t ^ (-s)` is at most `2 ^ |s|`
-times its value `2 ^ (k s)` at the right end, for every real `s`. -/
+/-- On the dyadic interval $`[2^{-(k + 1)}, 2^{-k}]`, the weight $`t^{-s}` is at most $`2^{|s|}`
+times its value $`2^{k s}` at the right end, for every real {lean}`s`. -/
 theorem rpow_neg_le_two_rpow_abs_mul_two_rpow_mul {k : ℕ} {t : ℝ}
     (ht : ((2 : ℝ) ^ (k + 1))⁻¹ ≤ t) (ht' : t ≤ ((2 : ℝ) ^ k)⁻¹) (s : ℝ) :
     t ^ (-s) ≤ 2 ^ |s| * 2 ^ ((k : ℝ) * s) := by
@@ -255,8 +266,8 @@ theorem rpow_neg_le_two_rpow_abs_mul_two_rpow_mul {k : ℕ} {t : ℝ}
   rw [← abs_neg s, ← inv_two_pow_rpow_neg k]
   exact rpow_le_two_rpow_abs_mul (by linarith) (by linarith)
 
-/-- On the dyadic interval `[2 ^ (-(k + 1)), 2 ^ (-k)]`, the value `2 ^ ((k + 1) s)` of the weight
-`t ^ (-s)` at the left end is at most `2 ^ |s|` times `t ^ (-s)`, for every real `s`. -/
+/-- On the dyadic interval $`[2^{-(k + 1)}, 2^{-k}]`, the value $`2^{(k + 1) s}` of the weight
+$`t^{-s}` at the left end is at most $`2^{|s|}` times $`t^{-s}`, for every real {lean}`s`. -/
 theorem two_rpow_add_one_mul_le_two_rpow_abs_mul_rpow_neg {k : ℕ} {t : ℝ}
     (ht : ((2 : ℝ) ^ (k + 1))⁻¹ ≤ t) (ht' : t ≤ ((2 : ℝ) ^ k)⁻¹) (s : ℝ) :
     (2 : ℝ) ^ (((k : ℝ) + 1) * s) ≤ 2 ^ |s| * t ^ (-s) := by
@@ -265,8 +276,9 @@ theorem two_rpow_add_one_mul_le_two_rpow_abs_mul_rpow_neg {k : ℕ} {t : ℝ}
   rw [pow_succ, mul_inv] at ⊢ ht
   exact rpow_le_two_rpow_abs_mul (by linarith) (by linarith)
 
-/-- If `x` lies within `c t ^ β` and `y` within `c t' ^ β` of a point `z`, where `0 ≤ c`,
-`0 ≤ β`, `0 ≤ t ≤ A h` and `0 ≤ t' ≤ h`, then `dist x y ≤ (A ^ β + 1) c h ^ β`. -/
+/-- If {lean}`x` lies within $`c t^{\beta}` and {lean}`y` within $`c t'^{\beta}` of a point
+{lean}`z`, where $`0 \le c`, $`0 \le \beta`, $`0 \le t \le A h` and $`0 \le t' \le h`, then
+$`\operatorname{dist} x y \le (A^{\beta} + 1) c h^{\beta}`. -/
 theorem dist_le_rpow_add_one_mul_mul_rpow_of_le_mul {X : Type*} [PseudoMetricSpace X]
     {x y z : X} {c β A h t t' : ℝ} (hc : 0 ≤ c) (hβ : 0 ≤ β) (ht : 0 ≤ t) (hth : t ≤ A * h)
     (ht' : 0 ≤ t') (ht'h : t' ≤ h) (hx : dist x z ≤ c * t ^ β) (hy : dist y z ≤ c * t' ^ β) :

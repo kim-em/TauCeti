@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Fintype.Card
 
+set_option doc.verso true
+
 /-!
 # Sampling from logarithmic windows
 
@@ -22,9 +24,9 @@ open Set
 
 namespace TauCeti
 
-/-- If every window of positive width `W` contained in `[L, R]` contains the logarithm
-of a natural number satisfying `P`, then `[L, R]` contains the logarithms of `n` distinct
-natural numbers satisfying `P`, provided `L + 2 * n * W ≤ R`. -/
+/-- If every window of positive width {lean}`W` contained in $`[L, R]` contains the logarithm of a
+natural number satisfying {lean}`P`, then $`[L, R]` contains the logarithms of {lean}`n` distinct
+natural numbers satisfying {lean}`P`, provided $`L + 2 \cdot n \cdot W \le R`. -/
 theorem exists_finset_card_eq_and_log_mem_Icc {P : ℕ → Prop} {n : ℕ} {L R W : ℝ}
     (hW : 0 < W) (hsize : L + 2 * n * W ≤ R)
     (hwin : ∀ U : ℝ, L ≤ U → U + W ≤ R → ∃ p : ℕ, P p ∧ Real.log p ∈ Icc U (U + W)) :

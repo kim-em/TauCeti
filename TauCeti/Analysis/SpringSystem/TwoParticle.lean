@@ -17,125 +17,147 @@ public import TauCeti.Data.ZMod.MonoidHomEquiv
 public import TauCeti.RepresentationTheory.GroupAlgebra.CharIdempotent
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two particles on a spring: symmetry, normal modes, and the failure of the linearization
 
-Two particles rest at `p₁ = (0, 0)` and `p₂ = (1, 0)` in the plane, joined by a spring of
-stiffness `κ` and rest length `1`. Displacing them by `u₁` and `u₂` changes the relative vector to
-`(1, 0) + u₂ - u₁`, and the exact force on the first particle is
-`TauCeti.springForce κ 1 ((1, 0) + u₂ - u₁)`, the second particle feeling its opposite. The
-declarations specific to this example live in the namespace `TauCeti.TwoParticleSpring`.
+Two particles rest at $`p_1 = (0, 0)` and $`p_2 = (1, 0)` in the plane, joined by a spring of
+stiffness $`\kappa` and rest length $`1`. Displacing them by $`u_1` and $`u_2` changes the relative
+vector to $`(1, 0) + u_2 - u_1`, and the exact force on the first particle is
+$`\operatorname{springForce}(\kappa, 1, (1, 0) + u_2 - u_1)`, the second particle feeling its
+opposite. The declarations specific to this example live in the namespace TauCeti.TwoParticleSpring.
 
-**The linearization.** In the coordinate order `(x₁, y₁, x₂, y₂)` the exact force on the two
-particles (`TauCeti.TwoParticleSpring.exactForce`) has derivative `u ↦ κ H u` at the rest
-configuration, with `H = TauCeti.TwoParticleSpring.forceMatrix`
-(`TauCeti.TwoParticleSpring.hasFDerivAt_exactForce_zero`): only the stretching of the spring along
-the rest direction is felt to first order. Its eigenvectors are the stretching mode
-`(1, 0, -1, 0)`, of eigenvalue `-2`, the two translations `(1, 0, 1, 0)` and `(0, 1, 0, 1)` and
-the transverse mode `(0, 1, 0, -1)`, all three of eigenvalue `0`.
+*The linearization.* In the coordinate order $`(x_1, y_1, x_2, y_2)` the exact force on the two
+particles ({forward}`TauCeti.TwoParticleSpring.exactForce`) has derivative $`u \mapsto \kappa H u`
+at the rest configuration, with {forward_lean}`H = TauCeti.TwoParticleSpring.forceMatrix`
+({forward}`TauCeti.TwoParticleSpring.hasFDerivAt_exactForce_zero`): only the stretching of the
+spring along the rest direction is felt to first order. Its eigenvectors are the stretching mode
+$`(1, 0, -1, 0)`, of eigenvalue $`-2`, the two translations $`(1, 0, 1, 0)` and $`(0, 1, 0, 1)` and
+the transverse mode $`(0, 1, 0, -1)`, all three of eigenvalue $`0`.
 
-**The symmetry.** The reflection `r` in the axis `y = 0` of the spring
-(`TauCeti.TwoParticleSpring.axisReflection`, the matrix `diag(1, -1, 1, -1)`) and the reflection
-`s` in its perpendicular bisector `x = 1/2` (`TauCeti.TwoParticleSpring.bisectorReflection`, which
-exchanges the particles) are commuting involutions, so `C₂ × C₂` acts on displacements
-(`TauCeti.TwoParticleSpring.symmetryRep`) and `H` commutes with this action. The four eigenvectors
-above have the `(r, s)`-signs `(+, +)`, `(+, -)`, `(-, +)` and `(-, -)` respectively, so each of
-the four real characters of `C₂ × C₂` occurs exactly once: the displacement representation is the
-regular representation (`TauCeti.TwoParticleSpring.leftRegularEquiv`), and the joint eigenspace of
-each character is exactly the line through its eigenvector. Each symmetry preserves the dot
-product. The character idempotent `¼ ∑_g χ(g) g` of each character `χ` acts as the orthogonal
-projection onto the corresponding eigenvector line (`TauCeti.TwoParticleSpring.isotypicProjector`);
-the four projectors are idempotent, symmetric for the dot product, annihilate each other pairwise
-and sum to the identity, and `H` is `-2` times the projector of the trivial character.
+*The symmetry.* The reflection $`r` in the axis $`y = 0` of the spring
+({forward}`TauCeti.TwoParticleSpring.axisReflection`, the matrix
+$`\operatorname{diag}(1, -1, 1, -1)`) and the reflection $`s` in its perpendicular bisector
+$`x = 1/2` ({forward}`TauCeti.TwoParticleSpring.bisectorReflection`, which exchanges the particles)
+are commuting involutions, so $`C_2 \times C_2` acts on displacements
+({forward}`TauCeti.TwoParticleSpring.symmetryRep`) and $`H` commutes with this action. The four
+eigenvectors above have the $`(r, s)`-signs $`(+, +)`, $`(+, -)`, $`(-, +)` and $`(-, -)`
+respectively, so each of the four real characters of $`C_2 \times C_2` occurs exactly once: the
+displacement representation is the regular representation
+({forward}`TauCeti.TwoParticleSpring.leftRegularEquiv`), and the joint eigenspace of each character
+is exactly the line through its eigenvector. Each symmetry preserves the dot product. The character
+idempotent $`\frac{1}{4} \sum_g \chi(g) g` of each character $`\chi` acts as the orthogonal
+projection onto the corresponding eigenvector line
+({forward}`TauCeti.TwoParticleSpring.isotypicProjector`); the four projectors are idempotent,
+symmetric for the dot product, annihilate each other pairwise and sum to the identity, and $`H` is
+$`-2` times the projector of the trivial character.
 
-**The transverse zero mode, made exact.** Along the transverse displacement `u₁ = (0, ε)`,
-`u₂ = (0, -ε)` the relative vector is `(1, -2ε)`, of length
-`ℓ(ε) = √(1 + 4ε²)` (`TauCeti.TwoParticleSpring.transverseLength`), and the exact potential is
+*The transverse zero mode, made exact.* Along the transverse displacement $`u_1 = (0, \varepsilon)`,
+$`u_2 = (0, -\varepsilon)` the relative vector is $`(1, -2\varepsilon)`, of length
+$`\mathcal{l}(\varepsilon) = \sqrt{1 + 4\varepsilon^2}`
+({forward}`TauCeti.TwoParticleSpring.transverseLength`), and the exact potential is
 
-`E(ε) = (κ / 2) (ℓ(ε) - 1)² = 8 κ ε⁴ / (ℓ(ε) + 1)²`
+$`E(\varepsilon) = (\kappa / 2) (\mathcal{l}(\varepsilon) - 1)^2 = 8 \kappa \varepsilon^4 / (\mathcal{l}(\varepsilon) + 1)^2`
 
-(`TauCeti.TwoParticleSpring.transverseEnergy`, `TauCeti.TwoParticleSpring.transverseEnergy_eq_div`).
-It vanishes at `ε = 0` to fourth order: `E(0) = E'(0) = E''(0) = 0`, yet `E(ε) > 0` for `ε ≠ 0`,
-and `E(ε) / ε⁴ → 2κ` (`TauCeti.TwoParticleSpring.transverseEnergy_quartic`). The exact force on
-the first particle is `κ (1 - 1/ℓ(ε)) (1, -2ε)`. It vanishes to first order at `ε = 0`, as the
-linearization predicts, but its first coordinate is positive for `ε ≠ 0`. Hence the affine paths
-`u₁(t) = (0, a t)`, `u₂(t) = (0, -a t)` with `a ≠ 0`, which solve the linearized equation because
-`H` annihilates them, fail the exact Newton equation at every `t ≠ 0` and for every mass
-(`TauCeti.TwoParticleSpring.mass_smul_deriv_deriv_ne_springForce_transverse`): their acceleration
-is zero and the exact force is not.
+({forward}`TauCeti.TwoParticleSpring.transverseEnergy`,
+{forward}`TauCeti.TwoParticleSpring.transverseEnergy_eq_div`). It vanishes at $`\varepsilon = 0` to
+fourth order: $`E(0) = E'(0) = E''(0) = 0`, yet $`E(\varepsilon) > 0` for $`\varepsilon \ne 0`, and
+$`E(\varepsilon) / \varepsilon^4 \to 2\kappa`
+({forward}`TauCeti.TwoParticleSpring.transverseEnergy_quartic`). The exact force on the first
+particle is $`\kappa (1 - 1/\mathcal{l}(\varepsilon)) (1, -2\varepsilon)`. It vanishes to first
+order at $`\varepsilon = 0`, as the linearization predicts, but its first coordinate is positive for
+$`\varepsilon \ne 0`. Hence the affine paths $`u_1(t) = (0, a t)`, $`u_2(t) = (0, -a t)` with
+$`a \ne 0`, which solve the linearized equation because $`H` annihilates them, fail the exact Newton
+equation at every $`t \ne 0` and for every mass
+({forward}`TauCeti.TwoParticleSpring.mass_smul_deriv_deriv_ne_springForce_transverse`): their
+acceleration is zero and the exact force is not.
 
-The zero eigenvalue on the transverse mode is instead the tangent of a curve of rest
-configurations: the clockwise rotations by `2ε`, `p₁(ε) = (½ - ½ cos 2ε, ½ sin 2ε)` and
-`p₂(ε) = (½ + ½ cos 2ε, -½ sin 2ε)`, of the rest configuration about its midpoint keep the
-particles at distance `1`, so they store no energy, and their velocity at `ε = 0` is
-`(0, 1, 0, -1)` (`TauCeti.TwoParticleSpring.hasDerivAt_rotatedRestFirst_zero`,
-`TauCeti.TwoParticleSpring.hasDerivAt_rotatedRestSecond_zero`). These are configuration curves,
-not solutions of the spring equation.
+The zero eigenvalue on the transverse mode is instead the tangent of a curve of rest configurations:
+the clockwise rotations by $`2\varepsilon`,
+$`p_1(\varepsilon) = (\tfrac{1}{2} - \tfrac{1}{2} \cos 2\varepsilon, \tfrac{1}{2} \sin 2\varepsilon)`
+and
+$`p_2(\varepsilon) = (\tfrac{1}{2} + \tfrac{1}{2} \cos 2\varepsilon, -\tfrac{1}{2} \sin 2\varepsilon)`,
+of the rest configuration about its midpoint keep the particles at distance $`1`, so they store no
+energy, and their velocity at $`\varepsilon = 0` is $`(0, 1, 0, -1)`
+({forward}`TauCeti.TwoParticleSpring.hasDerivAt_rotatedRestFirst_zero`,
+{forward}`TauCeti.TwoParticleSpring.hasDerivAt_rotatedRestSecond_zero`). These are configuration
+curves, not solutions of the spring equation.
 
 ## Main definitions
 
-* `TauCeti.TwoParticleSpring.forceMatrix`: the linearized force matrix `H`.
-* `TauCeti.TwoParticleSpring.exactForce`: the exact force on the two particles, in coordinates.
-* `TauCeti.TwoParticleSpring.axisReflection`, `TauCeti.TwoParticleSpring.bisectorReflection`: the
-  two reflections `r` and `s`.
-* `TauCeti.TwoParticleSpring.symmetryRep`: the representation of `C₂ × C₂` on displacements.
-* `TauCeti.TwoParticleSpring.leftRegularEquiv`: its isomorphism with the regular representation.
-* `TauCeti.TwoParticleSpring.isotypicProjector`: the action of the character idempotent of a real
-  character of `C₂ × C₂`.
-* `TauCeti.TwoParticleSpring.transverseLength`, `TauCeti.TwoParticleSpring.transverseEnergy`: the
-  exact length and potential along the transverse displacement.
-* `TauCeti.TwoParticleSpring.rotatedRestFirst`, `TauCeti.TwoParticleSpring.rotatedRestSecond`: the
-  rotated rest configurations.
+* {forward}`TauCeti.TwoParticleSpring.forceMatrix`: the linearized force matrix $`H`.
+* {forward}`TauCeti.TwoParticleSpring.exactForce`: the exact force on the two particles, in
+  coordinates.
+* {forward}`TauCeti.TwoParticleSpring.axisReflection`,
+  {forward}`TauCeti.TwoParticleSpring.bisectorReflection`: the two reflections $`r` and $`s`.
+* {forward}`TauCeti.TwoParticleSpring.symmetryRep`: the representation of $`C_2 \times C_2` on
+  displacements.
+* {forward}`TauCeti.TwoParticleSpring.leftRegularEquiv`: its isomorphism with the regular
+  representation.
+* {forward}`TauCeti.TwoParticleSpring.isotypicProjector`: the action of the character idempotent of
+  a real character of $`C_2 \times C_2`.
+* {forward}`TauCeti.TwoParticleSpring.transverseLength`,
+  {forward}`TauCeti.TwoParticleSpring.transverseEnergy`: the exact length and potential along the
+  transverse displacement.
+* {forward}`TauCeti.TwoParticleSpring.rotatedRestFirst`,
+  {forward}`TauCeti.TwoParticleSpring.rotatedRestSecond`: the rotated rest configurations.
 
 ## Main results
 
-* `TauCeti.TwoParticleSpring.hasFDerivAt_exactForce_zero`,
-  `TauCeti.TwoParticleSpring.hasFDerivAt_inv_smul_exactForce_zero`: the exact force linearizes to
-  `κ H` at the rest configuration, and the acceleration of particles of mass `m` to `(κ / m) H`.
-* `TauCeti.TwoParticleSpring.forceMatrix_mulVec_symmetryRep`: `H` is equivariant, and
-  `TauCeti.TwoParticleSpring.dotProduct_symmetryRep`: the action is orthogonal, so
-  `TauCeti.TwoParticleSpring.symmetryRep_dotProduct`: each symmetry is symmetric for the dot
-  product.
-* `TauCeti.TwoParticleSpring.symmetryRep_stretch` and its three companions: the symmetry type of
-  each eigenvector of `H`.
-* `TauCeti.TwoParticleSpring.isotypicProjector_one_apply` and its three companions: the
-  projectors are the orthogonal projections onto the eigenvector lines, and
-  `TauCeti.TwoParticleSpring.isotypicProjector_add_add_add_eq_one`: they sum to the identity.
-* `TauCeti.TwoParticleSpring.isotypicProjector_dotProduct`: the projectors are symmetric for the
+* {forward}`TauCeti.TwoParticleSpring.hasFDerivAt_exactForce_zero`,
+  {forward}`TauCeti.TwoParticleSpring.hasFDerivAt_inv_smul_exactForce_zero`: the exact force
+  linearizes to $`\kappa H` at the rest configuration, and the acceleration of particles of mass
+  $`m` to $`(\kappa / m) H`.
+* {forward}`TauCeti.TwoParticleSpring.forceMatrix_mulVec_symmetryRep`: $`H` is equivariant, and
+  {forward}`TauCeti.TwoParticleSpring.dotProduct_symmetryRep`: the action is orthogonal, so
+  {forward}`TauCeti.TwoParticleSpring.symmetryRep_dotProduct`: each symmetry is symmetric for the
   dot product.
-* `TauCeti.TwoParticleSpring.isotypicProjector_mul_self`,
-  `TauCeti.TwoParticleSpring.isotypicProjector_mul_isotypicProjector_of_ne`: the projectors are
-  idempotent and those of distinct characters annihilate each other.
-* `TauCeti.TwoParticleSpring.mem_iInf_eigenspace_symmetryRep_iff`: a displacement lies in the
-  isotypic component of `χ` exactly when the two reflections act on it by the values of `χ`.
-* `TauCeti.TwoParticleSpring.range_isotypicProjector`: the image of each projector is its isotypic
-  component, and `TauCeti.TwoParticleSpring.iInf_eigenspace_symmetryRep_one` and its three
-  companions: the four isotypic components are exactly the eigenvector lines.
-* `TauCeti.TwoParticleSpring.toLin'_forceMatrix`: `H = -2 P`, with `P` the projector of the
-  trivial character.
-* `TauCeti.TwoParticleSpring.springPotential_transverse`,
-  `TauCeti.TwoParticleSpring.springForce_transverse`: the exact potential and force along the
-  transverse displacement.
-* `TauCeti.TwoParticleSpring.hasDerivAt_springForce_transverse_zero`: that force vanishes to first
-  order at `0`, as `H` predicts.
-* `TauCeti.TwoParticleSpring.transverseEnergy_eq_div`: the closed form
-  `E(ε) = 8 κ ε⁴ / (ℓ(ε) + 1)²`.
-* `TauCeti.TwoParticleSpring.deriv_transverseEnergy_zero`,
-  `TauCeti.TwoParticleSpring.deriv_deriv_transverseEnergy_zero`,
-  `TauCeti.TwoParticleSpring.transverseEnergy_pos`: the potential vanishes to second order at `0`
-  but is positive elsewhere.
-* `TauCeti.TwoParticleSpring.transverseEnergy_quartic`: `E(ε) / ε⁴ → 2κ` as `ε → 0`, `ε ≠ 0`, and
-  `TauCeti.TwoParticleSpring.transverseEnergy_div_pow_four_lt`: the quotient stays below `2κ`.
-* `TauCeti.TwoParticleSpring.mass_smul_deriv_deriv_ne_springForce_transverse`: the affine
+* {forward}`TauCeti.TwoParticleSpring.symmetryRep_stretch` and its three companions: the symmetry
+  type of each eigenvector of $`H`.
+* {forward}`TauCeti.TwoParticleSpring.isotypicProjector_one_apply` and its three companions: the
+  projectors are the orthogonal projections onto the eigenvector lines, and
+  {forward}`TauCeti.TwoParticleSpring.isotypicProjector_add_add_add_eq_one`: they sum to the
+  identity.
+* {forward}`TauCeti.TwoParticleSpring.isotypicProjector_dotProduct`: the projectors are symmetric
+  for the dot product.
+* {forward}`TauCeti.TwoParticleSpring.isotypicProjector_mul_self`,
+  {forward}`TauCeti.TwoParticleSpring.isotypicProjector_mul_isotypicProjector_of_ne`: the projectors
+  are idempotent and those of distinct characters annihilate each other.
+* {forward}`TauCeti.TwoParticleSpring.mem_iInf_eigenspace_symmetryRep_iff`: a displacement lies in
+  the isotypic component of $`\chi` exactly when the two reflections act on it by the values of
+  $`\chi`.
+* {forward}`TauCeti.TwoParticleSpring.range_isotypicProjector`: the image of each projector is its
+  isotypic component, and {forward}`TauCeti.TwoParticleSpring.iInf_eigenspace_symmetryRep_one` and
+  its three companions: the four isotypic components are exactly the eigenvector lines.
+* {forward}`TauCeti.TwoParticleSpring.toLin'_forceMatrix`: $`H = -2 P`, with $`P` the projector of
+  the trivial character.
+* {forward}`TauCeti.TwoParticleSpring.springPotential_transverse`,
+  {forward}`TauCeti.TwoParticleSpring.springForce_transverse`: the exact potential and force along
+  the transverse displacement.
+* {forward}`TauCeti.TwoParticleSpring.hasDerivAt_springForce_transverse_zero`: that force vanishes
+  to first order at $`0`, as $`H` predicts.
+* {forward}`TauCeti.TwoParticleSpring.transverseEnergy_eq_div`: the closed form
+  $`E(\varepsilon) = 8 \kappa \varepsilon^4 / (\mathcal{l}(\varepsilon) + 1)^2`.
+* {forward}`TauCeti.TwoParticleSpring.deriv_transverseEnergy_zero`,
+  {forward}`TauCeti.TwoParticleSpring.deriv_deriv_transverseEnergy_zero`,
+  {forward}`TauCeti.TwoParticleSpring.transverseEnergy_pos`: the potential vanishes to second order
+  at $`0` but is positive elsewhere.
+* {forward}`TauCeti.TwoParticleSpring.transverseEnergy_quartic`:
+  $`E(\varepsilon) / \varepsilon^4 \to 2\kappa` as $`\varepsilon \to 0`, $`\varepsilon \ne 0`, and
+  {forward}`TauCeti.TwoParticleSpring.transverseEnergy_div_pow_four_lt`: the quotient stays below
+  $`2\kappa`.
+* {forward}`TauCeti.TwoParticleSpring.mass_smul_deriv_deriv_ne_springForce_transverse`: the affine
   transverse paths are not solutions of the exact equation of motion.
 
 ## References
 
-* A. Knutson, *Group theory in physics: an example*, notes for Math 261 (Cornell, 2001),
-  pp. 1–3 (the two-particle spring, its `C₂ × C₂` symmetry, and the limitation of the linear
-  approximation). The handout prints the labels `r = 1`, `s = -1` for the vertical translation
-  `(0, 1, 0, 1)`; the axis reflection reverses it, so its signs are `r = -1`, `s = 1`.
+* A. Knutson, _Group theory in physics: an example_, notes for Math 261 (Cornell, 2001),
+  pp. 1–3 (the two-particle spring, its $`C_2 \times C_2` symmetry, and the limitation of the linear
+  approximation). The handout prints the labels $`r = 1`, $`s = -1` for the vertical translation
+  $`(0, 1, 0, 1)`; the axis reflection reverses it, so its signs are $`r = -1`, $`s = 1`.
 -/
 
 public section
@@ -146,13 +168,13 @@ open Real Filter Topology Matrix
 
 /-! ### The linearized force matrix -/
 
-/-- The **force matrix** `H` of the linearized system of two particles at `(0, 0)` and `(1, 0)`
-joined by a spring of stiffness `κ` and rest length `1`, in the coordinate order
-`(x₁, y₁, x₂, y₂)`: the linearized force is `κ H u`
-(`TauCeti.TwoParticleSpring.hasFDerivAt_exactForce_zero`), in which only the stretching `x₂ - x₁`
-along the rest direction is felt. Along the transverse mode `(0, 1, 0, -1)` this first-order
-vanishing of the exact force is
-`TauCeti.TwoParticleSpring.hasDerivAt_springForce_transverse_zero`. -/
+/-- The *force matrix* $`H` of the linearized system of two particles at $`(0, 0)` and $`(1, 0)`
+joined by a spring of stiffness $`\kappa` and rest length $`1`, in the coordinate order
+$`(x_1, y_1, x_2, y_2)`: the linearized force is $`\kappa H u`
+({forward}`TauCeti.TwoParticleSpring.hasFDerivAt_exactForce_zero`), in which only the stretching
+$`x_2 - x_1` along the rest direction is felt. Along the transverse mode $`(0, 1, 0, -1)` this
+first-order vanishing of the exact force is
+{forward}`TauCeti.TwoParticleSpring.hasDerivAt_springForce_transverse_zero`. -/
 def forceMatrix : Matrix (Fin 4) (Fin 4) ℝ :=
   !![-1, 0, 1, 0; 0, 0, 0, 0; 1, 0, -1, 0; 0, 0, 0, 0]
 
@@ -160,36 +182,36 @@ theorem forceMatrix_def :
     forceMatrix = !![-1, 0, 1, 0; 0, 0, 0, 0; 1, 0, -1, 0; 0, 0, 0, 0] :=
   (rfl)
 
-/-- The stretching mode `(1, 0, -1, 0)` is an eigenvector of `H` of eigenvalue `-2`. -/
+/-- The stretching mode $`(1, 0, -1, 0)` is an eigenvector of $`H` of eigenvalue $`-2`. -/
 theorem forceMatrix_mulVec_stretch :
     forceMatrix *ᵥ ![1, 0, -1, 0] = ![-2, 0, 2, 0] := by
   ext i
   fin_cases i <;> simp [forceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four] <;>
     norm_num
 
-/-- The horizontal translation `(1, 0, 1, 0)` is a zero mode of `H`. -/
+/-- The horizontal translation $`(1, 0, 1, 0)` is a zero mode of $`H`. -/
 theorem forceMatrix_mulVec_translation_x :
     forceMatrix *ᵥ ![1, 0, 1, 0] = 0 := by
   ext i
   fin_cases i <;> simp [forceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
-/-- The vertical translation `(0, 1, 0, 1)` is a zero mode of `H`. -/
+/-- The vertical translation $`(0, 1, 0, 1)` is a zero mode of $`H`. -/
 theorem forceMatrix_mulVec_translation_y :
     forceMatrix *ᵥ ![0, 1, 0, 1] = 0 := by
   ext i
   fin_cases i <;> simp [forceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
-/-- The transverse displacement `(0, ε, 0, -ε)` is a zero mode of `H`. -/
+/-- The transverse displacement $`(0, \varepsilon, 0, -\varepsilon)` is a zero mode of $`H`. -/
 theorem forceMatrix_mulVec_transverse (ε : ℝ) :
     forceMatrix *ᵥ ![0, ε, 0, -ε] = 0 := by
   ext i
   fin_cases i <;> simp [forceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
 
-/-! ### `H` is the linearization of the exact force -/
+/-! ### $`H` is the linearization of the exact force -/
 
-/-- The **exact force** on the two particles at the displacement `u = (x₁, y₁, x₂, y₂)`, in the same
-coordinate order: the force `F = springForce κ 1 ((1, 0) + u₂ - u₁)` on the first particle,
-followed by the opposite force `-F` on the second. -/
+/-- The *exact force* on the two particles at the displacement $`u = (x_1, y_1, x_2, y_2)`, in the
+same coordinate order: the force $`F = \operatorname{springForce}(\kappa, 1, (1, 0) + u_2 - u_1)` on
+the first particle, followed by the opposite force $`-F` on the second. -/
 noncomputable def exactForce (κ : ℝ) (u : Fin 4 → ℝ) : Fin 4 → ℝ :=
   let F := springForce κ 1 (!₂[1, 0] + !₂[u 2, u 3] - !₂[u 0, u 1] : EuclideanSpace ℝ (Fin 2))
   ![F 0, F 1, -F 0, -F 1]
@@ -200,7 +222,7 @@ theorem exactForce_def (κ : ℝ) (u : Fin 4 → ℝ) :
       ![F 0, F 1, -F 0, -F 1] :=
   (rfl)
 
-/-- The rest configuration is an equilibrium: the exact force vanishes at `u = 0`. -/
+/-- The rest configuration is an equilibrium: the exact force vanishes at $`u = 0`. -/
 @[simp]
 theorem exactForce_zero (κ : ℝ) : exactForce κ 0 = 0 := by
   have h : (!₂[1, 0] + !₂[0, 0] - !₂[0, 0] : EuclideanSpace ℝ (Fin 2)) = !₂[1, 0] := by
@@ -211,10 +233,10 @@ theorem exactForce_zero (κ : ℝ) : exactForce κ 0 = 0 := by
   ext i
   fin_cases i <;> simp [exactForce_def, h, springForce_def, hn]
 
-/-- **`H` is the linearization of the exact force**: the exact force on the two particles has
-derivative `u ↦ κ H u` at the rest configuration `u = 0`. This is the pair-force linearization
-`TauCeti.hasFDerivAt_springForce_add_sub` for the rest vector `(1, 0)`, whose projection keeps
-only the stretching `x₂ - x₁`. -/
+/-- *$`H` is the linearization of the exact force*: the exact force on the two particles has
+derivative $`u \mapsto \kappa H u` at the rest configuration $`u = 0`. This is the pair-force
+linearization {name}`TauCeti.hasFDerivAt_springForce_add_sub` for the rest vector $`(1, 0)`, whose
+projection keeps only the stretching $`x_2 - x_1`. -/
 theorem hasFDerivAt_exactForce_zero (κ : ℝ) :
     HasFDerivAt (exactForce κ) (κ • (Matrix.toLin' forceMatrix).toContinuousLinearMap)
       0 := by
@@ -244,8 +266,9 @@ theorem hasFDerivAt_exactForce_zero (κ : ℝ) :
       simp [L, forceMatrix, Submodule.starProjection_singleton, dotProduct, Fin.sum_univ_four,
         PiLp.inner_apply, Fin.sum_univ_two, hn, neg_add_eq_sub, ← sub_eq_add_neg, ← mul_neg]
 
-/-- **The linearized equation of motion.** For particles of equal mass `m`, the acceleration
-`m⁻¹ • exactForce κ u` has derivative `u ↦ (κ / m) H u` at the rest configuration. -/
+/-- *The linearized equation of motion.* For particles of equal mass {lean}`m`, the acceleration
+$`m^{-1} \cdot \operatorname{exactForce}(\kappa, u)` has derivative $`u \mapsto (\kappa / m) H u` at
+the rest configuration. -/
 theorem hasFDerivAt_inv_smul_exactForce_zero (κ m : ℝ) :
     HasFDerivAt (fun u ↦ m⁻¹ • exactForce κ u)
       ((κ / m) • (Matrix.toLin' forceMatrix).toContinuousLinearMap) 0 := by
@@ -253,13 +276,15 @@ theorem hasFDerivAt_inv_smul_exactForce_zero (κ m : ℝ) :
 
 /-! ### The exact length and potential along the transverse displacement -/
 
-/-- The exact length `ℓ(ε) = √(1 + 4ε²)` of the spring at the transverse displacement
-`u₁ = (0, ε)`, `u₂ = (0, -ε)`, with rest length `1`. -/
+/-- The exact length $`\mathcal{l}(\varepsilon) = \sqrt{1 + 4\varepsilon^2}` of the spring at the
+transverse displacement $`u_1 = (0, \varepsilon)`, $`u_2 = (0, -\varepsilon)`, with rest length
+$`1`. -/
 noncomputable def transverseLength (ε : ℝ) : ℝ :=
   √(1 + 4 * ε ^ 2)
 
-/-- The exact potential `E(ε) = (κ / 2) (ℓ(ε) - 1)²` of the transverse displacement
-`u₁ = (0, ε)`, `u₂ = (0, -ε)`, for a spring of stiffness `κ` and rest length `1`. -/
+/-- The exact potential $`E(\varepsilon) = (\kappa / 2) (\mathcal{l}(\varepsilon) - 1)^2` of the
+transverse displacement $`u_1 = (0, \varepsilon)`, $`u_2 = (0, -\varepsilon)`, for a spring of
+stiffness {lean}`κ` and rest length $`1`. -/
 noncomputable def transverseEnergy (κ ε : ℝ) : ℝ :=
   κ / 2 * (transverseLength ε - 1) ^ 2
 
@@ -300,12 +325,13 @@ theorem hasDerivAt_transverseLength (ε : ℝ) :
   field_simp [(transverseLength_pos ε).ne']
   ring
 
-/-- The factor `1 - 1/ℓ(ε)` of the exact force has derivative `0` at `ε = 0`. -/
+/-- The factor $`1 - 1/\mathcal{l}(\varepsilon)` of the exact force has derivative $`0` at
+$`\varepsilon = 0`. -/
 theorem hasDerivAt_one_sub_inv_transverseLength_zero :
     HasDerivAt (fun ε ↦ 1 - (transverseLength ε)⁻¹) 0 0 := by
   simpa using ((hasDerivAt_transverseLength 0).inv (transverseLength_pos 0).ne').const_sub 1
 
-/-- The relative vector of the transverse displacement is `(1, -2ε)`. -/
+/-- The relative vector of the transverse displacement is $`(1, -2\varepsilon)`. -/
 private theorem transverse_relative (ε : ℝ) :
     !₂[1, 0] + !₂[0, -ε] - !₂[0, ε] = (!₂[1, -2 * ε] : EuclideanSpace ℝ (Fin 2)) := by
   ext i
@@ -319,15 +345,15 @@ private theorem norm_transverse_relative (ε : ℝ) :
     cons_val_fin_one]
   ring
 
-/-- The exact potential of the transverse displacement `u₁ = (0, ε)`, `u₂ = (0, -ε)` is
-`TauCeti.TwoParticleSpring.transverseEnergy κ ε`. -/
+/-- The exact potential of the transverse displacement $`u_1 = (0, \varepsilon)`,
+$`u_2 = (0, -\varepsilon)` is {lean}`TauCeti.TwoParticleSpring.transverseEnergy κ ε`. -/
 theorem springPotential_transverse (κ ε : ℝ) :
     springPotential κ 1 (!₂[1, 0] + !₂[0, -ε] - !₂[0, ε] : EuclideanSpace ℝ (Fin 2)) =
       transverseEnergy κ ε := by
   rw [transverse_relative, springPotential_def, norm_transverse_relative, transverseEnergy_def]
 
-/-- The exact force on the first particle at the transverse displacement `u₁ = (0, ε)`,
-`u₂ = (0, -ε)` is `κ (1 - 1/ℓ(ε)) (1, -2ε)`. -/
+/-- The exact force on the first particle at the transverse displacement $`u_1 = (0, \varepsilon)`,
+$`u_2 = (0, -\varepsilon)` is $`\kappa (1 - 1/\mathcal{l}(\varepsilon)) (1, -2\varepsilon)`. -/
 theorem springForce_transverse (κ ε : ℝ) :
     springForce κ 1 (!₂[1, 0] + !₂[0, -ε] - !₂[0, ε] : EuclideanSpace ℝ (Fin 2)) =
       (κ * (1 - (transverseLength ε)⁻¹)) • !₂[1, -2 * ε] := by
@@ -335,17 +361,18 @@ theorem springForce_transverse (κ ε : ℝ) :
   congr 1
   field_simp [(transverseLength_pos ε).ne']
 
-/-- Away from `ε = 0` the first coordinate of the exact force on the first particle is positive:
-the stretched spring pulls it towards the second particle. -/
+/-- Away from $`\varepsilon = 0` the first coordinate of the exact force on the first particle is
+positive: the stretched spring pulls it towards the second particle. -/
 theorem springForce_transverse_apply_zero_pos {κ ε : ℝ} (hκ : 0 < κ) (hε : ε ≠ 0) :
     0 < springForce κ 1 (!₂[1, 0] + !₂[0, -ε] - !₂[0, ε] : EuclideanSpace ℝ (Fin 2)) 0 := by
   rw [springForce_transverse]
   simp only [PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, mul_one]
   exact mul_pos hκ (sub_pos.mpr (inv_transverseLength_lt_one hε))
 
-/-- **To first order the transverse displacement feels no force**: the exact force on the first
-particle along `u₁ = (0, ε)`, `u₂ = (0, -ε)` has derivative `0` at `ε = 0`, in accordance with
-`H (0, 1, 0, -1) = 0` (`TauCeti.TwoParticleSpring.forceMatrix_mulVec_transverse`). -/
+/-- *To first order the transverse displacement feels no force*: the exact force on the first
+particle along $`u_1 = (0, \varepsilon)`, $`u_2 = (0, -\varepsilon)` has derivative $`0` at
+$`\varepsilon = 0`, in accordance with $`H(0, 1, 0, -1) = 0`
+({name}`TauCeti.TwoParticleSpring.forceMatrix_mulVec_transverse`). -/
 theorem hasDerivAt_springForce_transverse_zero (κ : ℝ) :
     HasDerivAt (fun ε : ℝ ↦
       springForce κ 1 (!₂[1, 0] + !₂[0, -ε] - !₂[0, ε] : EuclideanSpace ℝ (Fin 2))) 0 0 := by
@@ -364,7 +391,8 @@ theorem hasDerivAt_springForce_transverse_zero (κ : ℝ) :
 
 /-! ### The potential vanishes to fourth order -/
 
-/-- The **closed form** `E(ε) = 8 κ ε⁴ / (ℓ(ε) + 1)²`, from `(ℓ - 1)(ℓ + 1) = ℓ² - 1 = 4ε²`. -/
+/-- The *closed form* $`E(\varepsilon) = 8 \kappa \varepsilon^4 / (\mathcal{l}(\varepsilon) + 1)^2`,
+from $`(\mathcal{l} - 1)(\mathcal{l} + 1) = \mathcal{l}^2 - 1 = 4\varepsilon^2`. -/
 theorem transverseEnergy_eq_div (κ ε : ℝ) :
     transverseEnergy κ ε = 8 * κ * ε ^ 4 / (transverseLength ε + 1) ^ 2 := by
   have h := sq_transverseLength ε
@@ -376,13 +404,13 @@ theorem transverseEnergy_eq_div (κ ε : ℝ) :
 theorem transverseEnergy_zero (κ : ℝ) : transverseEnergy κ 0 = 0 := by
   simp [transverseEnergy_def]
 
-/-- The transverse displacement costs positive energy away from `ε = 0`. -/
+/-- The transverse displacement costs positive energy away from $`\varepsilon = 0`. -/
 theorem transverseEnergy_pos {κ ε : ℝ} (hκ : 0 < κ) (hε : ε ≠ 0) : 0 < transverseEnergy κ ε := by
   rw [transverseEnergy_eq_div]
   have := transverseLength_pos ε
   positivity
 
-/-- The derivative `E'(ε) = 4 κ ε (1 - 1/ℓ(ε))`. -/
+/-- The derivative $`E'(\varepsilon) = 4 \kappa \varepsilon (1 - 1/\mathcal{l}(\varepsilon))`. -/
 theorem hasDerivAt_transverseEnergy (κ ε : ℝ) :
     HasDerivAt (transverseEnergy κ) (4 * κ * ε * (1 - (transverseLength ε)⁻¹)) ε := by
   rw [show transverseEnergy κ = fun x ↦ κ / 2 * (transverseLength x - 1) ^ 2 from
@@ -395,11 +423,11 @@ theorem deriv_transverseEnergy (κ : ℝ) :
     deriv (transverseEnergy κ) = fun ε ↦ 4 * κ * ε * (1 - (transverseLength ε)⁻¹) :=
   funext fun ε ↦ (hasDerivAt_transverseEnergy κ ε).deriv
 
-/-- `E'(0) = 0`. -/
+/-- $`E'(0) = 0`. -/
 theorem deriv_transverseEnergy_zero (κ : ℝ) : deriv (transverseEnergy κ) 0 = 0 := by
   simp [deriv_transverseEnergy]
 
-/-- `E''(0) = 0`: the transverse displacement is a zero mode of the linearization. -/
+/-- $`E''(0) = 0`: the transverse displacement is a zero mode of the linearization. -/
 theorem deriv_deriv_transverseEnergy_zero (κ : ℝ) :
     deriv (deriv (transverseEnergy κ)) 0 = 0 := by
   rw [deriv_transverseEnergy]
@@ -407,25 +435,28 @@ theorem deriv_deriv_transverseEnergy_zero (κ : ℝ) :
     hasDerivAt_one_sub_inv_transverseLength_zero
   simpa using h.deriv
 
-/-- Away from `ε = 0`, `E(ε) / ε⁴ = 8κ / (ℓ(ε) + 1)²`. -/
+/-- Away from $`\varepsilon = 0`,
+$`E(\varepsilon) / \varepsilon^4 = 8\kappa / (\mathcal{l}(\varepsilon) + 1)^2`. -/
 theorem transverseEnergy_div_pow_four (κ : ℝ) {ε : ℝ} (hε : ε ≠ 0) :
     transverseEnergy κ ε / ε ^ 4 = 8 * κ / (transverseLength ε + 1) ^ 2 := by
   have hpos : transverseLength ε + 1 ≠ 0 := by linarith [transverseLength_pos ε]
   rw [transverseEnergy_eq_div]
   field_simp
 
-/-- Away from `ε = 0` the quotient `E(ε) / ε⁴ = 8κ / (ℓ(ε) + 1)²` lies below its limit `2κ`,
-because `ℓ(ε) > 1`. At `ε = 1/2`, for instance, it is `8κ / (√2 + 1)²`. -/
+/-- Away from $`\varepsilon = 0` the quotient
+$`E(\varepsilon) / \varepsilon^4 = 8\kappa / (\mathcal{l}(\varepsilon) + 1)^2` lies below its limit
+$`2\kappa`, because $`\mathcal{l}(\varepsilon) > 1`. At $`\varepsilon = 1/2`, for instance, it is
+$`8\kappa / (\sqrt{2} + 1)^2`. -/
 theorem transverseEnergy_div_pow_four_lt {κ ε : ℝ} (hκ : 0 < κ) (hε : ε ≠ 0) :
     transverseEnergy κ ε / ε ^ 4 < 2 * κ := by
   have hl := one_lt_transverseLength hε
   rw [transverseEnergy_div_pow_four κ hε, div_lt_iff₀ (by positivity)]
   nlinarith [mul_pos hκ (by nlinarith : (0 : ℝ) < (transverseLength ε + 1) ^ 2 - 4)]
 
-/-- **The quartic leading term.** `E(ε) / ε⁴ → 2κ` as `ε → 0` through `ε ≠ 0`: the linearized
-force vanishes on the transverse mode while the exact potential is quartic, which is the
-limitation of the linear approximation. The puncture is necessary, since the quotient is `0` at
-`ε = 0`. -/
+/-- *The quartic leading term.* $`E(\varepsilon) / \varepsilon^4 \to 2\kappa` as
+$`\varepsilon \to 0` through $`\varepsilon \ne 0`: the linearized force vanishes on the transverse
+mode while the exact potential is quartic, which is the limitation of the linear approximation. The
+puncture is necessary, since the quotient is $`0` at $`\varepsilon = 0`. -/
 theorem transverseEnergy_quartic (κ : ℝ) :
     Tendsto (fun ε : ℝ ↦ transverseEnergy κ ε / ε ^ 4) (𝓝[≠] 0) (𝓝 (2 * κ)) := by
   have hl : Tendsto (fun ε ↦ (transverseLength ε + 1) ^ 2) (𝓝 0) (𝓝 4) := by
@@ -441,11 +472,11 @@ theorem transverseEnergy_quartic (κ : ℝ) :
 
 /-! ### The affine transverse paths are not solutions -/
 
-/-- **The linearization fails on the transverse zero mode.** For `κ ≠ 0` and `a ≠ 0`, the affine
-paths `u₁(t) = (0, a t)`, `u₂(t) = (0, -a t)` solve the linearized equation of motion, as `H`
-annihilates them (`TauCeti.TwoParticleSpring.forceMatrix_mulVec_transverse`), but at every
-`t ≠ 0` and for every mass `m` they violate the exact Newton equation `m u₁'' = F₁` of the first
-particle: their acceleration is zero, while the exact force is not. -/
+/-- *The linearization fails on the transverse zero mode.* For $`\kappa \ne 0` and $`a \ne 0`, the
+affine paths $`u_1(t) = (0, a t)`, $`u_2(t) = (0, -a t)` solve the linearized equation of motion, as
+$`H` annihilates them ({name}`TauCeti.TwoParticleSpring.forceMatrix_mulVec_transverse`), but at
+every $`t \ne 0` and for every mass {lean}`m` they violate the exact Newton equation
+$`m u_1'' = F_1` of the first particle: their acceleration is zero, while the exact force is not. -/
 theorem mass_smul_deriv_deriv_ne_springForce_transverse {κ a t : ℝ} (hκ : κ ≠ 0) (ha : a ≠ 0)
     (ht : t ≠ 0) (m : ℝ) :
     m • deriv (deriv fun s : ℝ ↦ (!₂[0, a * s] : EuclideanSpace ℝ (Fin 2))) t ≠
@@ -466,13 +497,17 @@ theorem mass_smul_deriv_deriv_ne_springForce_transverse {κ a t : ℝ} (hκ : κ
 
 /-! ### The rotated rest configurations -/
 
-/-- The first particle of the rest configuration rotated clockwise by `2ε` about its midpoint
-`(½, 0)`: `p₁(ε) = (½ - ½ cos 2ε, ½ sin 2ε)`. -/
+/-- The first particle of the rest configuration rotated clockwise by $`2\varepsilon` about its
+midpoint $`(\tfrac{1}{2}, 0)`:
+$`p_1(\varepsilon) = (\tfrac{1}{2} - \tfrac{1}{2} \cos 2\varepsilon, \tfrac{1}{2} \sin 2\varepsilon)`.
+-/
 noncomputable def rotatedRestFirst (ε : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   !₂[1 / 2 - cos (2 * ε) / 2, sin (2 * ε) / 2]
 
-/-- The second particle of the rest configuration rotated clockwise by `2ε` about its midpoint
-`(½, 0)`: `p₂(ε) = (½ + ½ cos 2ε, -½ sin 2ε)`. -/
+/-- The second particle of the rest configuration rotated clockwise by $`2\varepsilon` about its
+midpoint $`(\tfrac{1}{2}, 0)`:
+$`p_2(\varepsilon) = (\tfrac{1}{2} + \tfrac{1}{2} \cos 2\varepsilon, -\tfrac{1}{2} \sin 2\varepsilon)`.
+-/
 noncomputable def rotatedRestSecond (ε : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   !₂[1 / 2 + cos (2 * ε) / 2, -(sin (2 * ε) / 2)]
 
@@ -494,7 +529,7 @@ theorem rotatedRestSecond_zero : rotatedRestSecond 0 = !₂[1, 0] := by
   ext i
   fin_cases i <;> norm_num [rotatedRestSecond_def]
 
-/-- The rotated particles stay at distance `1`. -/
+/-- The rotated particles stay at distance $`1`. -/
 theorem norm_rotatedRestSecond_sub_rotatedRestFirst (ε : ℝ) :
     ‖rotatedRestSecond ε - rotatedRestFirst ε‖ = 1 := by
   rw [EuclideanSpace.norm_eq, sqrt_eq_one]
@@ -502,9 +537,9 @@ theorem norm_rotatedRestSecond_sub_rotatedRestFirst (ε : ℝ) :
     Fin.sum_univ_two, cons_val_zero, cons_val_one, cons_val_fin_one]
   nlinarith [sin_sq_add_cos_sq (2 * ε)]
 
-/-- The rotated rest configurations store no energy. Their displacements from the rest
-configuration are `uᵢ = pᵢ(ε) - pᵢ(0)`, so their relative vector `(1, 0) + u₂ - u₁` is
-`p₂(ε) - p₁(ε)`. -/
+/-- The rotated rest configurations store no energy. Their displacements from the rest configuration
+are $`u_i = p_i(\varepsilon) - p_i(0)`, so their relative vector $`(1, 0) + u_2 - u_1` is
+$`p_2(\varepsilon) - p_1(\varepsilon)`. -/
 theorem springPotential_rotatedRest (κ ε : ℝ) :
     springPotential κ 1 (rotatedRestSecond ε - rotatedRestFirst ε) = 0 := by
   simp [springPotential_def, norm_rotatedRestSecond_sub_rotatedRestFirst]
@@ -535,21 +570,21 @@ theorem hasDerivAt_rotatedRestSecond (ε : ℝ) :
   · ext i
     fin_cases i <;> simp [neg_div]
 
-/-- At `ε = 0` the first rotated particle moves with velocity `(0, 1)`, the velocity of the first
-particle along the transverse mode `(0, 1, 0, -1)`. -/
+/-- At $`\varepsilon = 0` the first rotated particle moves with velocity $`(0, 1)`, the velocity of
+the first particle along the transverse mode $`(0, 1, 0, -1)`. -/
 theorem hasDerivAt_rotatedRestFirst_zero : HasDerivAt rotatedRestFirst !₂[0, 1] 0 := by
   simpa using hasDerivAt_rotatedRestFirst 0
 
-/-- At `ε = 0` the second rotated particle moves with velocity `(0, -1)`, the velocity of the
-second particle along the transverse mode `(0, 1, 0, -1)`. -/
+/-- At $`\varepsilon = 0` the second rotated particle moves with velocity $`(0, -1)`, the velocity
+of the second particle along the transverse mode $`(0, 1, 0, -1)`. -/
 theorem hasDerivAt_rotatedRestSecond_zero : HasDerivAt rotatedRestSecond !₂[0, -1] 0 := by
   simpa using hasDerivAt_rotatedRestSecond 0
 
-/-! ### The symmetry group `C₂ × C₂` -/
+/-! ### The symmetry group $`C_2 \times C_2` -/
 
-/-- The **reflection in the axis** `y = 0` of the spring, through both rest positions: it fixes
-both particles and reverses their vertical displacements, acting on `(x₁, y₁, x₂, y₂)` by the
-matrix `diag(1, -1, 1, -1)`. -/
+/-- The *reflection in the axis* $`y = 0` of the spring, through both rest positions: it fixes
+both particles and reverses their vertical displacements, acting on $`(x_1, y_1, x_2, y_2)` by the
+matrix $`\operatorname{diag}(1, -1, 1, -1)`. -/
 noncomputable def axisReflection : (Fin 4 → ℝ) ≃ₗ[ℝ] (Fin 4 → ℝ) :=
   have h : toLin' (diagonal ![(1 : ℝ), -1, 1, -1]) ∘ₗ toLin' (diagonal ![1, -1, 1, -1]) = .id := by
     simp only [Matrix.toLin'_apply']
@@ -559,22 +594,22 @@ noncomputable def axisReflection : (Fin 4 → ℝ) ≃ₗ[ℝ] (Fin 4 → ℝ) :
     fin_cases i <;> simp
   .ofLinearMap _ _ h h
 
-/-- The axis reflection in coordinates, `r (x₁, y₁, x₂, y₂) = (x₁, -y₁, x₂, -y₂)`. -/
+/-- The axis reflection in coordinates, $`r (x_1, y_1, x_2, y_2) = (x_1, -y_1, x_2, -y_2)`. -/
 @[simp]
 theorem axisReflection_apply (u : Fin 4 → ℝ) :
     axisReflection u = ![u 0, -u 1, u 2, -u 3] := by
   ext i
   fin_cases i <;> simp [axisReflection, mulVec_diagonal]
 
-/-- The matrix of the axis reflection is `diag(1, -1, 1, -1)`. -/
+/-- The matrix of the axis reflection is $`\operatorname{diag}(1, -1, 1, -1)`. -/
 theorem toMatrix'_axisReflection :
     LinearMap.toMatrix' (axisReflection : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ) =
       diagonal ![1, -1, 1, -1] :=
   Matrix.toMatrix'_mulVecLin _
 
-/-- The **reflection in the perpendicular bisector** `x = 1/2` of the spring: it exchanges the two
-particles and reverses horizontal displacements, acting on `(x₁, y₁, x₂, y₂)` by the matrix
-`[[0, 0, -1, 0], [0, 0, 0, 1], [-1, 0, 0, 0], [0, 1, 0, 0]]`. -/
+/-- The *reflection in the perpendicular bisector* $`x = 1/2` of the spring: it exchanges the two
+particles and reverses horizontal displacements, acting on $`(x_1, y_1, x_2, y_2)` by the matrix
+$`[[0, 0, -1, 0], [0, 0, 0, 1], [-1, 0, 0, 0], [0, 1, 0, 0]]`. -/
 noncomputable def bisectorReflection : (Fin 4 → ℝ) ≃ₗ[ℝ] (Fin 4 → ℝ) :=
   have h : toLin' !![(0 : ℝ), 0, -1, 0; 0, 0, 0, 1; -1, 0, 0, 0; 0, 1, 0, 0] ∘ₗ
       toLin' !![0, 0, -1, 0; 0, 0, 0, 1; -1, 0, 0, 0; 0, 1, 0, 0] = .id := by
@@ -585,7 +620,7 @@ noncomputable def bisectorReflection : (Fin 4 → ℝ) ≃ₗ[ℝ] (Fin 4 → �
     fin_cases i <;> fin_cases j <;> simp
   .ofLinearMap _ _ h h
 
-/-- The bisector reflection in coordinates, `s (x₁, y₁, x₂, y₂) = (-x₂, y₂, -x₁, y₁)`. -/
+/-- The bisector reflection in coordinates, $`s (x_1, y_1, x_2, y_2) = (-x_2, y_2, -x_1, y_1)`. -/
 @[simp]
 theorem bisectorReflection_apply (u : Fin 4 → ℝ) :
     bisectorReflection u = ![-u 2, u 3, -u 0, u 1] := by
@@ -608,16 +643,16 @@ theorem bisectorReflection_sq : bisectorReflection ^ 2 = 1 := by
   ext u i
   fin_cases i <;> simp [pow_two]
 
-/-- The two reflections commute; their product is the half-turn about the midpoint `(1/2, 0)`. -/
+/-- The two reflections commute; their product is the half-turn about the midpoint $`(1/2, 0)`. -/
 theorem commute_axisReflection_bisectorReflection :
     Commute axisReflection bisectorReflection := by
   rw [commute_iff_eq]
   ext u i
   fin_cases i <;> simp
 
-/-- The **representation of `C₂ × C₂` on the displacements** of the two particles: the generator
-`(Multiplicative.ofAdd 1, 1)` acts by the axis reflection and `(1, Multiplicative.ofAdd 1)` by the
-bisector reflection. -/
+/-- The *representation of $`C_2 \times C_2` on the displacements* of the two particles: the
+generator {lean}`(Multiplicative.ofAdd 1, 1)` acts by the axis reflection and
+{lean}`(1, Multiplicative.ofAdd 1)` by the bisector reflection. -/
 noncomputable def symmetryRep :
     Representation ℝ (Multiplicative (ZMod 2) × Multiplicative (ZMod 2)) (Fin 4 → ℝ) :=
   LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp <|
@@ -629,13 +664,13 @@ noncomputable def symmetryRep :
           zmodMonoidHomEquiv_symm_apply]
         exact commute_axisReflection_bisectorReflection.pow_pow _ _
 
-/-- The first generator of `C₂ × C₂` acts by the axis reflection. -/
+/-- The first generator of $`C_2 \times C_2` acts by the axis reflection. -/
 @[simp]
 theorem symmetryRep_ofAdd_one_one_apply (u : Fin 4 → ℝ) :
     symmetryRep (.ofAdd 1, 1) u = axisReflection u := by
   simp [symmetryRep, MonoidHom.noncommCoprod_apply, ZMod.val_one]
 
-/-- The second generator of `C₂ × C₂` acts by the bisector reflection. -/
+/-- The second generator of $`C_2 \times C_2` acts by the bisector reflection. -/
 @[simp]
 theorem symmetryRep_one_ofAdd_one_apply (u : Fin 4 → ℝ) :
     symmetryRep (1, .ofAdd 1) u = bisectorReflection u := by
@@ -648,7 +683,7 @@ theorem symmetryRep_ofAdd_one_ofAdd_one_apply (u : Fin 4 → ℝ) :
     symmetryRep (.ofAdd 1, .ofAdd 1) u = axisReflection (bisectorReflection u) := by
   simp [symmetryRep, MonoidHom.noncommCoprod_apply, ZMod.val_one]
 
-/-- **`H` is equivariant**: the linearized force commutes with the symmetries of the spring. -/
+/-- *$`H` is equivariant*: the linearized force commutes with the symmetries of the spring. -/
 theorem forceMatrix_mulVec_symmetryRep (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2))
     (u : Fin 4 → ℝ) :
     forceMatrix *ᵥ symmetryRep g u = symmetryRep g (forceMatrix *ᵥ u) := by
@@ -659,7 +694,7 @@ theorem forceMatrix_mulVec_symmetryRep (g : Multiplicative (ZMod 2) × Multiplic
       fin_cases i <;>
         simp [forceMatrix, mulVec, dotProduct, Fin.sum_univ_four, Prod.mk_one_one]
 
-/-- **The action is orthogonal**: every symmetry preserves the standard dot product of
+/-- *The action is orthogonal*: every symmetry preserves the standard dot product of
 displacements. -/
 theorem dotProduct_symmetryRep (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2))
     (u v : Fin 4 → ℝ) :
@@ -669,7 +704,7 @@ theorem dotProduct_symmetryRep (g : Multiplicative (ZMod 2) × Multiplicative (Z
     rcases b.eq_one_or_eq_ofAdd_one with rfl | rfl <;>
     simp [dotProduct, Fin.sum_univ_four, Prod.mk_one_one] <;> ring
 
-/-- **Each symmetry is symmetric for the dot product**: an involution preserving the dot product,
+/-- *Each symmetry is symmetric for the dot product*: an involution preserving the dot product,
 it is its own adjoint. -/
 theorem symmetryRep_dotProduct (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2))
     (u w : Fin 4 → ℝ) : symmetryRep g u ⬝ᵥ w = u ⬝ᵥ symmetryRep g w := by
@@ -680,8 +715,8 @@ theorem symmetryRep_dotProduct (g : Multiplicative (ZMod 2) × Multiplicative (Z
 
 /-! ### The four symmetry types of displacement -/
 
-/-- The stretching mode `(1, 0, -1, 0)` is fixed by both reflections: it spans a copy of the
-trivial character of `C₂ × C₂`. -/
+/-- The stretching mode $`(1, 0, -1, 0)` is fixed by both reflections: it spans a copy of the
+trivial character of $`C_2 \times C_2`. -/
 theorem symmetryRep_stretch (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2)) :
     symmetryRep g ![1, 0, -1, 0] = ![1, 0, -1, 0] := by
   obtain ⟨a, b⟩ := g
@@ -690,8 +725,8 @@ theorem symmetryRep_stretch (g : Multiplicative (ZMod 2) × Multiplicative (ZMod
     · ext i
       fin_cases i <;> simp [Prod.mk_one_one]
 
-/-- The vertical translation `(0, 1, 0, 1)` is reversed by the axis reflection and fixed by the
-bisector reflection: `C₂ × C₂` acts on it by the sign of the first factor. -/
+/-- The vertical translation $`(0, 1, 0, 1)` is reversed by the axis reflection and fixed by the
+bisector reflection: $`C_2 \times C_2` acts on it by the sign of the first factor. -/
 theorem symmetryRep_translation_y (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2)) :
     symmetryRep g ![0, 1, 0, 1] = cyclicTwoSign ℝ g.1 • ![0, 1, 0, 1] := by
   obtain ⟨a, b⟩ := g
@@ -700,8 +735,8 @@ theorem symmetryRep_translation_y (g : Multiplicative (ZMod 2) × Multiplicative
     · ext i
       fin_cases i <;> simp [Prod.mk_one_one]
 
-/-- The horizontal translation `(1, 0, 1, 0)` is fixed by the axis reflection and reversed by the
-bisector reflection: `C₂ × C₂` acts on it by the sign of the second factor. -/
+/-- The horizontal translation $`(1, 0, 1, 0)` is fixed by the axis reflection and reversed by the
+bisector reflection: $`C_2 \times C_2` acts on it by the sign of the second factor. -/
 theorem symmetryRep_translation_x (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2)) :
     symmetryRep g ![1, 0, 1, 0] = cyclicTwoSign ℝ g.2 • ![1, 0, 1, 0] := by
   obtain ⟨a, b⟩ := g
@@ -710,8 +745,8 @@ theorem symmetryRep_translation_x (g : Multiplicative (ZMod 2) × Multiplicative
     · ext i
       fin_cases i <;> simp [Prod.mk_one_one]
 
-/-- The transverse mode `(0, 1, 0, -1)` is reversed by both reflections: `C₂ × C₂` acts on it by
-the product of the signs of the two factors. -/
+/-- The transverse mode $`(0, 1, 0, -1)` is reversed by both reflections: $`C_2 \times C_2` acts on
+it by the product of the signs of the two factors. -/
 theorem symmetryRep_transverse (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2)) :
     symmetryRep g ![0, 1, 0, -1] =
       (cyclicTwoSign ℝ g.1 * cyclicTwoSign ℝ g.2) • ![0, 1, 0, -1] := by
@@ -736,10 +771,10 @@ private theorem bijective_leftRegularMapEquiv_symm :
   exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     ((MonoidAlgebra.coeffLinearEquiv ℝ).finrank_eq.trans (by simp))).2 hsurj, hsurj⟩
 
-/-- **The displacements carry the regular representation of `C₂ × C₂`**: the four images
-`(1, 1, 0, 0)`, `(1, -1, 0, 0)`, `(0, 0, -1, 1)`, `(0, 0, -1, -1)` of the displacement
-`(1, 1, 0, 0)` form a basis, so the intertwining map `δ_g ↦ g • (1, 1, 0, 0)` from the left
-regular representation is an isomorphism. -/
+/-- *The displacements carry the regular representation of $`C_2 \times C_2`*: the four images
+$`(1, 1, 0, 0)`, $`(1, -1, 0, 0)`, $`(0, 0, -1, 1)`, $`(0, 0, -1, -1)` of the displacement
+$`(1, 1, 0, 0)` form a basis, so the intertwining map $`\delta_g \mapsto g \cdot (1, 1, 0, 0)` from
+the left regular representation is an isomorphism. -/
 noncomputable def leftRegularEquiv :
     (Representation.leftRegular ℝ (Multiplicative (ZMod 2) × Multiplicative (ZMod 2))).Equiv
       symmetryRep :=
@@ -747,7 +782,8 @@ noncomputable def leftRegularEquiv :
     ((Representation.leftRegularMapEquiv symmetryRep).symm ![1, 1, 0, 0])
     bijective_leftRegularMapEquiv_symm
 
-/-- The isomorphism from the regular representation sends `c δ_g` to `c (g • (1, 1, 0, 0))`. -/
+/-- The isomorphism from the regular representation sends $`c \delta_g` to
+$`c (g \cdot (1, 1, 0, 0))`. -/
 @[simp]
 theorem leftRegularEquiv_single (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2)) (c : ℝ) :
     leftRegularEquiv (.single g c) = c • symmetryRep g ![1, 1, 0, 0] := by
@@ -756,14 +792,15 @@ theorem leftRegularEquiv_single (g : Multiplicative (ZMod 2) × Multiplicative (
 
 /-! ### The isotypic projectors -/
 
-/-- The **isotypic projector** of a real character `χ` of `C₂ × C₂` on displacements: the action
-of the character idempotent `TauCeti.charIdempotent` of `χ`, which is `¼ ∑_g χ(g) g` because
-every element of `C₂ × C₂` is its own inverse, so `χ(g⁻¹) = χ(g)`. -/
+/-- The *isotypic projector* of a real character {lean}`χ` of $`C_2 \times C_2` on displacements:
+the action of the character idempotent {name}`TauCeti.charIdempotent` of {lean}`χ`, which is
+$`\frac{1}{4} \sum_g \chi(g) g` because every element of $`C_2 \times C_2` is its own inverse, so
+$`\chi(g^{-1}) = \chi(g)`. -/
 noncomputable def isotypicProjector
     (χ : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ) : Module.End ℝ (Fin 4 → ℝ) :=
   symmetryRep.asAlgebraHom (charIdempotent χ.toHomUnits)
 
-/-- The isotypic projector of `χ` written out with the two reflections and their product. -/
+/-- The isotypic projector of {lean}`χ` written out with the two reflections and their product. -/
 theorem isotypicProjector_apply (χ : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ)
     (u : Fin 4 → ℝ) :
     isotypicProjector χ u = (4 : ℝ)⁻¹ • (u + χ (.ofAdd 1, 1) • axisReflection u +
@@ -781,8 +818,8 @@ theorem isotypicProjector_apply (χ : Multiplicative (ZMod 2) × Multiplicative 
     symmetryRep_ofAdd_one_ofAdd_one_apply]
   abel_nf
 
-/-- **The isotypic projectors are symmetric for the dot product**, since each symmetry is
-(`TauCeti.TwoParticleSpring.symmetryRep_dotProduct`); being idempotent, they are orthogonal
+/-- *The isotypic projectors are symmetric for the dot product*, since each symmetry is
+({name}`TauCeti.TwoParticleSpring.symmetryRep_dotProduct`); being idempotent, they are orthogonal
 projectors. -/
 theorem isotypicProjector_dotProduct
     (χ : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ) (u w : Fin 4 → ℝ) :
@@ -793,8 +830,8 @@ theorem isotypicProjector_dotProduct
   simp only [smul_dotProduct, dotProduct_smul, add_dotProduct, dotProduct_add,
     ← symmetryRep_ofAdd_one_one_apply, ← symmetryRep_one_ofAdd_one_apply, symmetryRep_dotProduct]
 
-/-- A symmetry applied after the isotypic projector of `χ` acts by the scalar `χ g`: the image of
-the projector is contained in the `χ`-isotypic component. -/
+/-- A symmetry applied after the isotypic projector of {lean}`χ` acts by the scalar {lean}`χ g`: the
+image of the projector is contained in the {lean}`χ`-isotypic component. -/
 theorem symmetryRep_mul_isotypicProjector
     (χ : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ)
     (g : Multiplicative (ZMod 2) × Multiplicative (ZMod 2)) :
@@ -802,13 +839,13 @@ theorem symmetryRep_mul_isotypicProjector
   rw [isotypicProjector, ← Representation.asAlgebraHom_single_one, ← map_mul,
     single_mul_charIdempotent, MonoidHom.coe_toHomUnits, map_smul]
 
-/-- **The isotypic projectors are idempotent.** -/
+/-- *The isotypic projectors are idempotent.* -/
 @[simp]
 theorem isotypicProjector_mul_self (χ : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ) :
     isotypicProjector χ * isotypicProjector χ = isotypicProjector χ :=
   (isIdempotentElem_charIdempotent χ.toHomUnits).map symmetryRep.asAlgebraHom
 
-/-- **The isotypic projectors of distinct characters annihilate each other.** -/
+/-- *The isotypic projectors of distinct characters annihilate each other.* -/
 @[simp]
 theorem isotypicProjector_mul_isotypicProjector_of_ne
     {χ ψ : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ} (h : χ ≠ ψ) :
@@ -819,7 +856,8 @@ theorem isotypicProjector_mul_isotypicProjector_of_ne
     map_zero]
 
 /-- The projector of the trivial character is the orthogonal projection
-`u ↦ (v ⬝ᵥ u / v ⬝ᵥ v) v` onto the stretching mode `v = (1, 0, -1, 0)`, with `v ⬝ᵥ v = 2`. -/
+$`u \mapsto \frac{v \cdot u}{v \cdot v} v` onto the stretching mode $`v = (1, 0, -1, 0)`, with
+$`v \cdot v = 2`. -/
 theorem isotypicProjector_one_apply (u : Fin 4 → ℝ) :
     isotypicProjector 1 u = ((![1, 0, -1, 0] ⬝ᵥ u) / 2) • ![1, 0, -1, 0] := by
   rw [isotypicProjector_apply]
@@ -827,7 +865,7 @@ theorem isotypicProjector_one_apply (u : Fin 4 → ℝ) :
   fin_cases i <;> simp [dotProduct, Fin.sum_univ_four, vecHead, vecTail] <;> ring
 
 /-- The projector of the sign character of the first factor is the orthogonal projection onto the
-vertical translation `(0, 1, 0, 1)`. -/
+vertical translation $`(0, 1, 0, 1)`. -/
 theorem isotypicProjector_comp_fst_apply (u : Fin 4 → ℝ) :
     isotypicProjector ((cyclicTwoSign ℝ).comp (MonoidHom.fst _ _)) u =
       ((![0, 1, 0, 1] ⬝ᵥ u) / 2) • ![0, 1, 0, 1] := by
@@ -836,7 +874,7 @@ theorem isotypicProjector_comp_fst_apply (u : Fin 4 → ℝ) :
   fin_cases i <;> simp [dotProduct, Fin.sum_univ_four, vecHead, vecTail] <;> ring
 
 /-- The projector of the sign character of the second factor is the orthogonal projection onto
-the horizontal translation `(1, 0, 1, 0)`. -/
+the horizontal translation $`(1, 0, 1, 0)`. -/
 theorem isotypicProjector_comp_snd_apply (u : Fin 4 → ℝ) :
     isotypicProjector ((cyclicTwoSign ℝ).comp (MonoidHom.snd _ _)) u =
       ((![1, 0, 1, 0] ⬝ᵥ u) / 2) • ![1, 0, 1, 0] := by
@@ -845,7 +883,7 @@ theorem isotypicProjector_comp_snd_apply (u : Fin 4 → ℝ) :
   fin_cases i <;> simp [dotProduct, Fin.sum_univ_four, vecHead, vecTail] <;> ring
 
 /-- The projector of the product of the two sign characters is the orthogonal projection onto the
-transverse mode `(0, 1, 0, -1)`. -/
+transverse mode $`(0, 1, 0, -1)`. -/
 theorem isotypicProjector_mul_apply (u : Fin 4 → ℝ) :
     isotypicProjector ((cyclicTwoSign ℝ).comp (MonoidHom.fst _ _) *
         (cyclicTwoSign ℝ).comp (MonoidHom.snd _ _)) u =
@@ -868,8 +906,8 @@ theorem isotypicProjector_add_add_add_eq_one :
 
 /-! ### The isotypic components -/
 
-/-- A displacement lies in the joint eigenspace of a real character `χ` of `C₂ × C₂` exactly when
-the two reflections multiply it by the values of `χ` at the two generators. -/
+/-- A displacement lies in the joint eigenspace of a real character {lean}`χ` of $`C_2 \times C_2`
+exactly when the two reflections multiply it by the values of {lean}`χ` at the two generators. -/
 @[grind ←]
 theorem mem_iInf_eigenspace_symmetryRep_iff
     (χ : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ) (u : Fin 4 → ℝ) :
@@ -889,15 +927,15 @@ theorem mem_iInf_eigenspace_symmetryRep_iff
   · simpa using hr
   · rw [symmetryRep_ofAdd_one_ofAdd_one_apply, hs, map_smul, hr, smul_smul, hχ]
 
-/-- The image of the isotypic projector of `χ` is the `χ`-isotypic component, the joint eigenspace
-on which every symmetry `g` acts by the scalar `χ g`. -/
+/-- The image of the isotypic projector of {lean}`χ` is the {lean}`χ`-isotypic component, the joint
+eigenspace on which every symmetry $`g` acts by the scalar $`\chi g`. -/
 theorem range_isotypicProjector (χ : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ) :
     LinearMap.range (isotypicProjector χ) = ⨅ g, Module.End.eigenspace (symmetryRep g) (χ g) :=
   (symmetryRep.range_asAlgebraHom_charIdempotent (Nat.cast_ne_zero.2 Nat.card_pos.ne').isUnit
     χ.toHomUnits).trans (symmetryRep.charEigenspace_def _)
 
-/-- The **trivial isotypic component**, on which both reflections act trivially, is the stretching
-line through `(1, 0, -1, 0)`. -/
+/-- The *trivial isotypic component*, on which both reflections act trivially, is the stretching
+line through $`(1, 0, -1, 0)`. -/
 theorem iInf_eigenspace_symmetryRep_one :
     ⨅ g, Module.End.eigenspace (symmetryRep g)
         ((1 : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) →* ℝ) g) =
@@ -913,7 +951,7 @@ theorem iInf_eigenspace_symmetryRep_one :
   norm_num [dotProduct, Fin.sum_univ_four] at this
 
 /-- The isotypic component of the sign of the first factor, reversed by the axis reflection and
-fixed by the bisector reflection, is the line of vertical translations through `(0, 1, 0, 1)`. -/
+fixed by the bisector reflection, is the line of vertical translations through $`(0, 1, 0, 1)`. -/
 theorem iInf_eigenspace_symmetryRep_comp_fst :
     ⨅ g, Module.End.eigenspace (symmetryRep g)
         ((cyclicTwoSign ℝ).comp (MonoidHom.fst _ _) g) = ℝ ∙ ![0, 1, 0, 1] := by
@@ -929,7 +967,7 @@ theorem iInf_eigenspace_symmetryRep_comp_fst :
 
 /-- The isotypic component of the sign of the second factor, fixed by the axis reflection and
 reversed by the bisector reflection, is the line of horizontal translations through
-`(1, 0, 1, 0)`. -/
+$`(1, 0, 1, 0)`. -/
 theorem iInf_eigenspace_symmetryRep_comp_snd :
     ⨅ g, Module.End.eigenspace (symmetryRep g)
         ((cyclicTwoSign ℝ).comp (MonoidHom.snd _ _) g) = ℝ ∙ ![1, 0, 1, 0] := by
@@ -944,7 +982,7 @@ theorem iInf_eigenspace_symmetryRep_comp_snd :
   norm_num [dotProduct, Fin.sum_univ_four] at this
 
 /-- The isotypic component of the product of the two signs, reversed by both reflections, is the
-line of the transverse mode `(0, 1, 0, -1)`. -/
+line of the transverse mode $`(0, 1, 0, -1)`. -/
 theorem iInf_eigenspace_symmetryRep_mul :
     ⨅ g, Module.End.eigenspace (symmetryRep g)
         (((cyclicTwoSign ℝ).comp (MonoidHom.fst _ _) * (cyclicTwoSign ℝ).comp (MonoidHom.snd _ _) :
@@ -960,8 +998,8 @@ theorem iInf_eigenspace_symmetryRep_mul :
   have := LinearMap.congr_fun h ![0, 1, 0, -1]
   norm_num [dotProduct, Fin.sum_univ_four] at this
 
-/-- **The spectral decomposition of `H`**: the force matrix is `-2` times the projector of the
-trivial character, so its eigenvalue is `-2` on the stretching mode and `0` on the other three
+/-- *The spectral decomposition of $`H`*: the force matrix is $`-2` times the projector of the
+trivial character, so its eigenvalue is $`-2` on the stretching mode and $`0` on the other three
 isotypic lines. -/
 theorem toLin'_forceMatrix : toLin' forceMatrix = (-2 : ℝ) • isotypicProjector 1 := by
   refine LinearMap.ext fun u ↦ funext fun i ↦ ?_

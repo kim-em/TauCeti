@@ -9,56 +9,66 @@ public import TauCeti.Analysis.SpecialFunctions.Struve.AngerWeber.Series
 public import TauCeti.Analysis.SpecialFunctions.Struve.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Reflection
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weber function at integer orders
 
-At an integer order the Weber function `𝐄_ν` is the Struve function `𝐇_ν` up to sign and a
-finite sum of powers (DLMF 11.10.22–11.10.24): for `n ∈ ℕ`,
+At an integer order the Weber function $`\mathbf{E}_{\nu}` is the Struve function
+$`\mathbf{H}_{\nu}` up to sign and a finite sum of powers (DLMF 11.10.22–11.10.24): for
+$`n \in \mathbb{N}`,
 
-`𝐄_n(z) = -𝐇_n(z) + π⁻¹ ∑_{k=0}^{m₁} Γ(k + 1/2) / Γ(n + 1/2 - k) (z/2)^{n-2k-1}` for every `z`,
-and, for `z ≠ 0`,
-`𝐄_{-n}(z) = -𝐇_{-n}(z) + (-1)^{n+1} π⁻¹ ∑_{k=0}^{m₂} Γ(n - k - 1/2) / Γ(k + 3/2) (z/2)^{-n+2k+1}`,
+$`\mathbf{E}_n(z) = -\mathbf{H}_n(z) + \pi^{-1} \sum_{k=0}^{m_1} \Gamma(k + 1/2) / \Gamma(n + 1/2 - k) (z/2)^{n-2k-1}`
+for every $`z`, and, for $`z \ne 0`,
+$`\mathbf{E}_{-n}(z) = -\mathbf{H}_{-n}(z) + (-1)^{n+1} \pi^{-1} \sum_{k=0}^{m_2} \Gamma(n - k - 1/2) / \Gamma(k + 3/2) (z/2)^{-n+2k+1}`,
 
-with `m₁ + 1 = ⌊(n + 1)/2⌋` and `m₂ + 1 = ⌊n/2⌋` terms, both sums being empty at `n = 0` and
-the second at `n = 1`. The negative-order identity also holds at `z = 0` when `n` is even
-or `n = 1`. In particular `𝐄₀ = -𝐇₀` and `𝐄₁ = 2/π - 𝐇₁` (DLMF 11.10.26). The
-derivatives in the order at `ν = 0` are `∂𝐉_ν(z)/∂ν = (π/2) 𝐇₀(z)` and
-`∂𝐄_ν(z)/∂ν = (π/2) J₀(z)` (DLMF 11.10.27–11.10.28).
+with $`m_1 + 1 = \lfloor(n + 1)/2\rfloor` and $`m_2 + 1 = \lfloor n/2\rfloor` terms, both sums being
+empty at $`n = 0` and the second at $`n = 1`. The negative-order identity also holds at $`z = 0`
+when $`n` is even or $`n = 1`. In particular $`\mathbf{E}_0 = -\mathbf{H}_0` and
+$`\mathbf{E}_1 = 2/\pi - \mathbf{H}_1` (DLMF 11.10.26). The derivatives in the order at $`\nu = 0`
+are $`\partial\mathbf{J}_{\nu}(z)/\partial\nu = (\pi/2) \mathbf{H}_0(z)` and
+$`\partial\mathbf{E}_{\nu}(z)/\partial\nu = (\pi/2) J_0(z)` (DLMF 11.10.27–11.10.28).
 
 ## Main results
 
-* `Complex.weberE_natCast`: DLMF 11.10.22, for every `n ∈ ℕ` and every complex `z`.
-* `Complex.weberE_neg_natCast`: DLMF 11.10.23, for `z ≠ 0`, and also at `z = 0` when
-  `n` is even or `n = 1`.
-* `Complex.weberE_zero_left`, `Complex.weberE_one_left`: `𝐄₀ = -𝐇₀` and `𝐄₁ = 2/π - 𝐇₁`
-  (DLMF 11.10.26).
-* `Complex.hasDerivAt_angerJ_order_zero`: the derivative in the order at `ν = 0`
-  (DLMF 11.10.27). The Weber derivative `Complex.hasDerivAt_weberE_order_zero`
-  (DLMF 11.10.28) is in `TauCeti.Analysis.SpecialFunctions.Struve.AngerWeber.Series`.
+* {forward}`Complex.weberE_natCast`: DLMF 11.10.22, for every $`n \in \mathbb{N}` and every complex
+  $`z`.
+* {forward}`Complex.weberE_neg_natCast`: DLMF 11.10.23, for $`z \ne 0`, and also at $`z = 0` when
+  $`n` is even or $`n = 1`.
+* {forward}`Complex.weberE_zero_left`, {forward}`Complex.weberE_one_left`:
+  $`\mathbf{E}_0 = -\mathbf{H}_0` and $`\mathbf{E}_1 = 2/\pi - \mathbf{H}_1` (DLMF 11.10.26).
+* {forward}`Complex.hasDerivAt_angerJ_order_zero`: the derivative in the order at $`\nu = 0`
+  (DLMF 11.10.27). The Weber derivative {name}`Complex.hasDerivAt_weberE_order_zero`
+  (DLMF 11.10.28) is in {module}`TauCeti.Analysis.SpecialFunctions.Struve.AngerWeber.Series`.
 
 ## Implementation notes
 
-The two series of `Complex.weberE_eq_regularizedHGFun` combine into the single series
-`𝐄_ν(z) = ∑_j sin(π(ν - j)/2) (z/2)^j / (Γ(1 + (j + ν)/2) Γ(1 + (j - ν)/2))`. At an integer
-order the terms with `j ≡ ν (mod 2)` vanish. For nonnegative orders, the terms with `j > ν`
-are those of `-𝐇_ν`, and the terms with `j < ν` give the finite correction. At order `-n`,
-the surviving Weber terms match the Struve tail `k ≥ n / 2`; the omitted Struve terms
-`k < n / 2` give the correction. The Anger order derivative at zero follows by differentiating
-`Complex.angerJ_neg`.
+The two series of {name}`Complex.weberE_eq_regularizedHGFun` combine into the single series
+$`\mathbf{E}_{\nu}(z) = \sum_j \sin(\pi(\nu - j)/2) (z/2)^j / (\Gamma(1 + (j + \nu)/2) \Gamma(1 + (j - \nu)/2))`.
+At an integer order the terms with $`j \equiv \nu(\operatorname{mod}(2))` vanish. For nonnegative
+orders, the terms with $`j > \nu` are those of $`-\mathbf{H}_{\nu}`, and the terms with $`j < \nu`
+give the finite correction. At order $`-n`, the surviving Weber terms match the Struve tail
+$`k \ge n / 2`; the omitted Struve terms $`k < n / 2` give the correction. The Anger order
+derivative at zero follows by differentiating {name}`Complex.angerJ_neg`.
 
-The statements follow `weberE_nat`, `weberE_neg_nat`, `weberE_zero_order`, `weberE_one_order`,
-`angerJ_order_deriv_zero` and `weberE_order_deriv_zero` in
-`DLMF/Struve/AngerWeber/LommelConnections.lean` of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), whose case-by-case series comparisons are adapted
-here to the combined series. The even-order comparison and finite-sum bounds follow
-`weberE_nat_even`, `weberM1`, and `weberM2` in the companion
-`DLMF/Struve/AngerWeber/LommelSpecialValues.lean`.
+The statements follow the source's lemma on the Weber function at natural order, its lemma at
+negative integer order, its lemma at order zero, its lemma at order one, its lemma on the order
+derivative of the Anger function at zero and its lemma on the order derivative of the Weber function
+at zero in
+[DLMF/Struve/AngerWeber/LommelConnections.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/AngerWeber/LommelConnections.lean)
+of B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), whose case-by-case series comparisons are adapted
+here to the combined series. The even-order comparison and finite-sum bounds follow the source's
+even-order Weber lemma, its first auxiliary finite-sum bound, and its second auxiliary finite-sum
+bound in the companion
+[DLMF/Struve/AngerWeber/LommelSpecialValues.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/AngerWeber/LommelSpecialValues.lean).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §11.10, <https://dlmf.nist.gov/11.10>.
-* I. S. Gradshteyn and I. M. Ryzhik, *Table of Integrals, Series, and Products*, 7th ed.,
+* NIST _Digital Library of Mathematical Functions_, §11.10, {url}`https://dlmf.nist.gov/11.10`.
+* I. S. Gradshteyn and I. M. Ryzhik, _Table of Integrals, Series, and Products_, 7th ed.,
   8.552.1–8.552.2.
 -/
 
@@ -71,9 +81,10 @@ open scoped Real
 
 namespace Complex
 
-/-- The terms `j < n` of the combined series of `𝐄_n(z)`, at a natural order `n`: those with
-`n - j` even vanish, and those with `j = n - 1 - 2k` give
-`π⁻¹ ∑_{k < ⌊(n+1)/2⌋} Γ(k + 1/2) / Γ(n + 1/2 - k) (z/2)^{n-2k-1}`. -/
+/-- The terms $`j < n` of the combined series of $`\mathbf{E}_n(z)`, at a natural order {lean}`n`:
+those with $`n - j` even vanish, and those with $`j = n - 1 - 2k` give
+$`\pi^{-1} \sum_{k < \lfloor(n+1)/2\rfloor} \Gamma(k + 1/2) / \Gamma(n + 1/2 - k) (z/2)^{n-2k-1}`.
+-/
 private theorem sum_range_weberE_natCast (n : ℕ) (z : ℂ) :
     ∑ j ∈ range n, sin (π * (n - j) / 2) * (z / 2) ^ j /
       (Gamma (1 + (j + n) / 2) * Gamma (1 + (j - n) / 2)) = (π : ℂ)⁻¹ * ∑ k ∈ range ((n + 1) / 2),
@@ -118,10 +129,10 @@ private theorem sum_range_weberE_natCast (n : ℕ) (z : ℂ) :
     have harg : π * ((n : ℂ) - j) / 2 = k * π := by rw [hk]; push_cast; ring
     rw [harg, sin_nat_mul_pi, zero_mul, zero_div]
 
-/-- The Weber function at a natural order (DLMF 11.10.22, 11.10.24): for every `n ∈ ℕ` and every
-complex `z`,
-`𝐄_n(z) = -𝐇_n(z) + π⁻¹ ∑_{k < ⌊(n+1)/2⌋} Γ(k + 1/2) / Γ(n + 1/2 - k) (z/2)^{n-2k-1}`.
-All exponents `n - 2k - 1` are nonnegative, and the sum is empty for `n = 0`. -/
+/-- The Weber function at a natural order (DLMF 11.10.22, 11.10.24): for every $`n \in \mathbb{N}`
+and every complex {lean}`z`,
+$`\mathbf{E}_n(z) = -\mathbf{H}_n(z) + \pi^{-1} \sum_{k < \lfloor(n+1)/2\rfloor} \Gamma(k + 1/2) / \Gamma(n + 1/2 - k) (z/2)^{n-2k-1}`.
+All exponents $`n - 2k - 1` are nonnegative, and the sum is empty for $`n = 0`. -/
 theorem weberE_natCast (z : ℂ) (n : ℕ) :
     weberE n z = -struveH n z + (π : ℂ)⁻¹ * ∑ k ∈ range ((n + 1) / 2),
       Gamma (k + 1 / 2) / Gamma (n + 1 / 2 - k) * (z / 2) ^ ((n : ℤ) - 2 * k - 1) := by
@@ -156,12 +167,12 @@ theorem weberE_natCast (z : ℂ) (n : ℕ) :
   have hsum := htail.unique ((hasSum_nat_add_iff' n).2 (hasSum_weberE n z))
   linear_combination -hsum + sum_range_weberE_natCast n z
 
-/-- The Weber function at a negative integer order (DLMF 11.10.23–11.10.24): for every `n ∈ ℕ`
-and every complex `z ≠ 0`,
-`𝐄_{-n}(z) = -𝐇_{-n}(z) + (-1)^{n+1} π⁻¹ ∑_{k < ⌊n/2⌋} Γ(n - k - 1/2) / Γ(k + 3/2) (z/2)^{-n+2k+1}`.
-All exponents `-n + 2k + 1` are negative, and the sum is empty for `n ≤ 1`. The hypothesis
-`z ≠ 0` cannot be dropped: at `n = 3` and `z = 0` the right side is `0`, by the conventions
-`0 ^ s = 0` for `s ≠ 0`, while `𝐄_{-3}(0) = -2/(3π)`. -/
+/-- The Weber function at a negative integer order (DLMF 11.10.23–11.10.24): for every
+$`n \in \mathbb{N}` and every complex $`z \ne 0`,
+$`\mathbf{E}_{-n}(z) = -\mathbf{H}_{-n}(z) + (-1)^{n+1} \pi^{-1} \sum_{k < \lfloor n/2\rfloor} \Gamma(n - k - 1/2) / \Gamma(k + 3/2) (z/2)^{-n+2k+1}`.
+All exponents $`-n + 2k + 1` are negative, and the sum is empty for $`n \le 1`. The hypothesis
+$`z \ne 0` cannot be dropped: at $`n = 3` and $`z = 0` the right side is $`0`, by the conventions
+$`0^s = 0` for $`s \ne 0`, while $`\mathbf{E}_{-3}(0) = -2/(3\pi)`. -/
 private theorem weberE_neg_natCast_of_ne_zero (z : ℂ) (n : ℕ) (hz : z ≠ 0) :
     weberE (-n) z = -struveH (-n) z + (-1) ^ (n + 1) / π * ∑ k ∈ range (n / 2),
       Gamma (n - k - 1 / 2) / Gamma (k + 3 / 2) * (z / 2) ^ (-(n : ℤ) + 2 * k + 1) := by
@@ -216,9 +227,9 @@ private theorem weberE_neg_natCast_of_ne_zero (z : ℂ) (n : ℕ) (hz : z ≠ 0)
   linear_combination (hasSum_weberE (-n) z).unique hf
 
 /-- The Weber function at a negative integer order (DLMF 11.10.23–11.10.24), including
-its valid values at the origin: `z ≠ 0 ∨ Even n ∨ n = 1`.
-The correction is a sum of negative powers, empty for `n ≤ 1`. At odd `n ≥ 3` the formula
-fails at zero: the right side is zero whereas `𝐄_{-n}(0) = -2/(nπ)`. -/
+its valid values at the origin: {lean}`z ≠ 0 ∨ Even n ∨ n = 1`.
+The correction is a sum of negative powers, empty for $`n \le 1`. At odd $`n \ge 3` the formula
+fails at zero: the right side is zero whereas $`\mathbf{E}_{-n}(0) = -2/(n\pi)`. -/
 theorem weberE_neg_natCast (z : ℂ) (n : ℕ) (hz : z ≠ 0 ∨ Even n ∨ n = 1) :
     weberE (-n) z = -struveH (-n) z + (-1) ^ (n + 1) / π * ∑ k ∈ range (n / 2),
       Gamma (n - k - 1 / 2) / Gamma (k + 3 / 2) * (z / 2) ^ (-(n : ℤ) + 2 * k + 1) := by
@@ -263,13 +274,14 @@ theorem weberE_neg_natCast (z : ℂ) (n : ℕ) (hz : z ≠ 0 ∨ Even n ∨ n = 
       ring
   · exact weberE_neg_natCast_of_ne_zero z n h
 
-/-- The Weber function of order zero (DLMF 11.10.26): `𝐄₀(z) = -𝐇₀(z)` for every complex `z`. -/
+/-- The Weber function of order zero (DLMF 11.10.26): $`\mathbf{E}_0(z) = -\mathbf{H}_0(z)` for
+every complex {lean}`z`. -/
 @[simp]
 theorem weberE_zero_left (z : ℂ) : weberE 0 z = -struveH 0 z := by
   simpa using weberE_natCast z 0
 
-/-- The Weber function of order one (DLMF 11.10.26): `𝐄₁(z) = 2/π - 𝐇₁(z)` for every complex
-`z`. -/
+/-- The Weber function of order one (DLMF 11.10.26): $`\mathbf{E}_1(z) = 2/\pi - \mathbf{H}_1(z)`
+for every complex {lean}`z`. -/
 @[simp]
 theorem weberE_one_left (z : ℂ) : weberE 1 z = 2 / π - struveH 1 z := by
   have h := weberE_natCast z 1
@@ -282,8 +294,9 @@ theorem weberE_one_left (z : ℂ) : weberE 1 z = 2 / π - struveH 1 z := by
   field_simp
   ring
 
-/-- The derivative of the Anger function in the order at `ν = 0` (DLMF 11.10.27):
-`∂𝐉_ν(z)/∂ν = (π/2) 𝐇₀(z)` at `ν = 0`, for every complex `z`. -/
+/-- The derivative of the Anger function in the order at $`\nu = 0` (DLMF 11.10.27):
+$`\partial\mathbf{J}_{\nu}(z)/\partial\nu = (\pi/2) \mathbf{H}_0(z)` at $`\nu = 0`, for every
+complex {lean}`z`. -/
 theorem hasDerivAt_angerJ_order_zero (z : ℂ) :
     HasDerivAt (fun ν => angerJ ν z) (π / 2 * struveH 0 z) 0 := by
   have hJ := hasDerivAt_angerJ_order z 0

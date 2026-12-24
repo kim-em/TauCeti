@@ -10,46 +10,62 @@ public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Algebra.Star.SelfAdjoint
 import TauCeti.Analysis.SpecificLimits.SqLeMulDoubling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy–Schwarz inequalities for positive functionals on star algebras
 
-Let `A` be a (possibly non-unital) star algebra over `ℂ` and `φ : A →ₗ[ℂ] ℂ` a linear functional
-which is *positive* in the algebraic sense, `0 ≤ φ (star x * x)` for every `x`. No order on `A`,
-norm on `A` or completeness is assumed, so this covers functionals on algebras of noncommutative
-star polynomials, where Mathlib's `PositiveLinearMap` API for star-ordered rings does not apply.
-The sesquilinear form `(x, y) ↦ φ (star x * y)` is then positive semidefinite, so `φ` is hermitian
-on products, `star (φ (star x * y)) = φ (star y * x)`, and satisfies the Cauchy–Schwarz inequality
-`‖φ (star x * y)‖ ^ 2 ≤ ‖φ (star x * x)‖ * ‖φ (star y * y)‖`. The form `LinearMap.starMulCore`
-and the inequality `LinearMap.norm_map_star_mul_sq_le` adapt Mathlib's
-`PositiveLinearMap.preGNSpreInnerProdSpace` and `PositiveLinearMap.norm_map_star_mul_sq_le`
-(in `Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal`) from positive maps on star-ordered rings
-to algebraically positive functionals without a star order.
+Let $`A` be a (possibly non-unital) star algebra over $`\mathbb{C}` and
+$`\varphi : A \to \mathbb{C}` a $`\mathbb{C}`-linear functional which is _positive_ in the
+algebraic sense, $`0 \le \varphi(\operatorname{star}(x) \cdot x)` for every $`x`. No order on
+$`A`, norm on $`A` or completeness is assumed, so this covers functionals on algebras of
+noncommutative star polynomials, where Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.PositiveLinearMap")}`PositiveLinearMap` API for
+star-ordered rings does not apply. The sesquilinear form
+$`(x, y) \mapsto \varphi(\operatorname{star}(x) \cdot y)` is then positive semidefinite, so
+$`\varphi` is hermitian on products,
+$`\operatorname{star}(\varphi(\operatorname{star}(x) \cdot y)) = \varphi(\operatorname{star}(y) \cdot x)`,
+and satisfies the Cauchy–Schwarz inequality
+$`\|\varphi(\operatorname{star}(x) \cdot y)\|^2 \le \|\varphi(\operatorname{star}(x) \cdot x)\| \cdot \|\varphi(\operatorname{star}(y) \cdot y)\|`.
+The form {forward}`LinearMap.starMulCore` and the inequality
+{forward}`LinearMap.norm_map_star_mul_sq_le` adapt Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal")}`PositiveLinearMap.preGNSpreInnerProdSpace`
+and
+{name (scope := "Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal")}`PositiveLinearMap.norm_map_star_mul_sq_le`
+(in {module -checked}`Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal`) from positive maps on
+star-ordered rings to algebraically positive functionals without a star order.
 
-Iterating Cauchy–Schwarz turns growth bounds on moments into operator-type bounds. If `y` is
-selfadjoint and `‖φ (star p * y ^ m * p)‖ ≤ C * r ^ m` for all `m`, then
-`‖φ (star p * y * p)‖ ≤ r * ‖φ (star p * p)‖`: Cauchy–Schwarz gives
-`‖φ (star p * y ^ n * p)‖ ^ 2 ≤ ‖φ (star p * p)‖ * ‖φ (star p * y ^ (2 * n) * p)‖`, so the bounded
-sequence `‖φ (star p * y ^ n * p)‖ / r ^ n` satisfies the doubling inequality of
-`TauCeti.apply_one_le_apply_zero_of_sq_le_mul`. For `y = star x * x` this is the inequality
-`φ (star p * star x * x * p) ≤ r * φ (star p * p)`. When it holds for every `p`, left
-multiplication by `x` is bounded, of norm at most `√r`, on the GNS space of `φ`. Positivity of `φ`
-alone gives no such bound; the growth hypothesis is essential.
+Iterating Cauchy–Schwarz turns growth bounds on moments into operator-type bounds. If $`y` is
+selfadjoint and $`\|\varphi(\operatorname{star}(p) \cdot y^m \cdot p)\| \le C \cdot r^m` for all
+$`m`, then
+$`\|\varphi(\operatorname{star}(p) \cdot y \cdot p)\| \le r \cdot \|\varphi(\operatorname{star}(p) \cdot p)\|`:
+Cauchy–Schwarz gives
+$`\|\varphi(\operatorname{star}(p) \cdot y^n \cdot p)\|^2 \le \|\varphi(\operatorname{star}(p) \cdot p)\| \cdot \|\varphi(\operatorname{star}(p) \cdot y^{2n} \cdot p)\|`,
+so the bounded sequence $`\|\varphi(\operatorname{star}(p) \cdot y^n \cdot p)\| / r^n` satisfies the
+doubling inequality of {name}`TauCeti.apply_one_le_apply_zero_of_sq_le_mul`. For
+$`y = \operatorname{star}(x) \cdot x` this is the inequality
+$`\varphi(\operatorname{star}(p) \cdot \operatorname{star}(x) \cdot x \cdot p) \le r \cdot \varphi(\operatorname{star}(p) \cdot p)`.
+When it holds for every $`p`, left multiplication by $`x` is bounded, of norm at most $`\sqrt{r}`,
+on the GNS space of $`\varphi`. Positivity of $`\varphi` alone gives no such bound; the growth
+hypothesis is essential.
 
 ## Main results
 
-* `LinearMap.star_map_star_mul` — a positive functional is hermitian on products.
-* `LinearMap.starMulCore` — the positive semidefinite form `(x, y) ↦ φ (star x * y)` as a
-  `PreInnerProductSpace.Core`.
-* `LinearMap.norm_map_star_mul_sq_le` — the Cauchy–Schwarz inequality.
-* `LinearMap.norm_map_star_mul_mul_le_of_forall_pow` — exponential growth of the moments
-  `φ (star p * y ^ m * p)` of a selfadjoint `y` bounds `φ (star p * y * p)`.
-* `LinearMap.map_star_mul_star_mul_mul_le_of_forall_pow` — the special case `y = star x * x`,
-  as an inequality in `ℂ`.
+* {forward}`LinearMap.star_map_star_mul` — a positive functional is hermitian on products.
+* {forward}`LinearMap.starMulCore` — the positive semidefinite form
+  $`(x, y) \mapsto \varphi(\operatorname{star}(x) \cdot y)` as a {name}`PreInnerProductSpace.Core`.
+* {forward}`LinearMap.norm_map_star_mul_sq_le` — the Cauchy–Schwarz inequality.
+* {forward}`LinearMap.norm_map_star_mul_mul_le_of_forall_pow` — exponential growth of the moments
+  $`\varphi(\operatorname{star}(p) \cdot y^m \cdot p)` of a selfadjoint $`y` bounds
+  $`\varphi(\operatorname{star}(p) \cdot y \cdot p)`.
+* {forward}`LinearMap.map_star_mul_star_mul_mul_le_of_forall_pow` — the special case
+  $`y = \operatorname{star}(x) \cdot x`, as an inequality in $`\mathbb{C}`.
 
 ## References
 
-* K. Schmüdgen, *An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space*,
+* K. Schmüdgen, _An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space_,
   Graduate Texts in Mathematics 285, Springer, 2020, Chapter 4.
 -/
 
@@ -64,7 +80,8 @@ section NonUnital
 variable {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℂ A] [StarModule ℂ A]
   [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] (φ : A →ₗ[ℂ] ℂ)
 
-/-- A positive functional is hermitian on products: `star (φ (star x * y)) = φ (star y * x)`. -/
+/-- A positive functional is hermitian on products: {lean}`star (φ (star x * y)) = φ (star y * x)`.
+-/
 theorem star_map_star_mul (hφ : ∀ x, 0 ≤ φ (star x * x)) (x y : A) :
     star (φ (star x * y)) = φ (star y * x) := by
   -- The values on `star z * z` are real for `z = x + y` and `z = x + I • y`.
@@ -89,9 +106,10 @@ theorem star_map_star_mul (hφ : ∀ x, 0 ≤ φ (star x * x)) (x y : A) :
   simp only [Complex.add_im, Complex.sub_im, Complex.mul_im, Complex.I_re, Complex.I_im] at i₁ i₂
   apply Complex.ext <;> simp only [Complex.star_def, Complex.conj_re, Complex.conj_im] <;> linarith
 
-/-- The positive semidefinite sesquilinear form `(x, y) ↦ φ (star x * y)` of a positive
-functional, as a `PreInnerProductSpace.Core`. Its quotient by the null space is the pre-Hilbert
-space of the GNS construction of `φ`. -/
+/-- The positive semidefinite sesquilinear form
+$`(x, y) \mapsto \varphi(\operatorname{star}(x) \cdot y)` of a positive functional, as a
+{name}`PreInnerProductSpace.Core`. Its quotient by the null space is the pre-Hilbert space of the
+GNS construction of {lean}`φ`. -/
 @[instance_reducible]
 def starMulCore (hφ : ∀ x, 0 ≤ φ (star x * x)) : PreInnerProductSpace.Core ℂ A where
   inner x y := φ (star x * y)
@@ -101,13 +119,15 @@ def starMulCore (hφ : ∀ x, 0 ≤ φ (star x * x)) : PreInnerProductSpace.Core
   smul_left x y r := by
     simp only [star_smul, smul_mul_assoc, map_smul, smul_eq_mul, Complex.star_def]
 
-/-- The inner product of `φ.starMulCore hφ` is `(x, y) ↦ φ (star x * y)`. -/
+/-- The inner product of {lean}`φ.starMulCore hφ` is
+$`(x, y) \mapsto \varphi(\operatorname{star}(x) \cdot y)`. -/
 @[simp]
 theorem starMulCore_inner (hφ : ∀ x, 0 ≤ φ (star x * x)) (x y : A) :
     (φ.starMulCore hφ).inner x y = φ (star x * y) :=
   (rfl)
 
-/-- The **Cauchy–Schwarz inequality** for a positive functional on a star algebra over `ℂ`. -/
+/-- The *Cauchy–Schwarz inequality* for a positive functional on a star algebra over $`\mathbb{C}`.
+-/
 theorem norm_map_star_mul_sq_le (hφ : ∀ x, 0 ≤ φ (star x * x)) (x y : A) :
     ‖φ (star x * y)‖ ^ 2 ≤ ‖φ (star x * x)‖ * ‖φ (star y * y)‖ := by
   have h := @InnerProductSpace.Core.inner_mul_inner_self_le ℂ A _ _ _ (φ.starMulCore hφ) x y
@@ -122,8 +142,8 @@ section Unital
 variable {A : Type*} [Ring A] [StarRing A] [Module ℂ A] [StarModule ℂ A]
   [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] (φ : A →ₗ[ℂ] ℂ)
 
-/-- One step of the iterated Cauchy–Schwarz inequality: for selfadjoint `y`,
-`‖φ (star p * y ^ n * p)‖ ^ 2 ≤ ‖φ (star p * p)‖ * ‖φ (star p * y ^ (2 * n) * p)‖`. -/
+/-- One step of the iterated Cauchy–Schwarz inequality: for selfadjoint {lean}`y`,
+{lean}`‖φ (star p * y ^ n * p)‖ ^ 2 ≤ ‖φ (star p * p)‖ * ‖φ (star p * y ^ (2 * n) * p)‖`. -/
 private theorem norm_map_star_mul_pow_mul_sq_le (hφ : ∀ x, 0 ≤ φ (star x * x)) {y : A}
     (hy : IsSelfAdjoint y) (p : A) (n : ℕ) :
     ‖φ (star p * y ^ n * p)‖ ^ 2 ≤
@@ -132,8 +152,8 @@ private theorem norm_map_star_mul_pow_mul_sq_le (hφ : ∀ x, 0 ≤ φ (star x *
   rw [star_mul, (hy.pow n).star_eq] at h
   simpa only [two_mul, pow_add, mul_assoc] using h
 
-/-- If the moments `φ (star p * y ^ m * p)` of a selfadjoint `y` grow at most like `C * r ^ m`,
-then `‖φ (star p * y * p)‖ ≤ r * ‖φ (star p * p)‖`. -/
+/-- If the moments $`\varphi(\operatorname{star}(p) \cdot y^m \cdot p)` of a selfadjoint {lean}`y`
+grow at most like $`C \cdot r^m`, then {lean}`‖φ (star p * y * p)‖ ≤ r * ‖φ (star p * p)‖`. -/
 theorem norm_map_star_mul_mul_le_of_forall_pow (hφ : ∀ x, 0 ≤ φ (star x * x)) {y : A}
     (hy : IsSelfAdjoint y) (p : A) {C r : ℝ} (hr : 0 ≤ r)
     (hC : ∀ m, ‖φ (star p * y ^ m * p)‖ ≤ C * r ^ m) :
@@ -151,9 +171,11 @@ theorem norm_map_star_mul_mul_le_of_forall_pow (hφ : ∀ x, 0 ≤ φ (star x * 
     rw [hrn, ← two_mul, mul_div_assoc']
     exact div_le_div_of_nonneg_right (φ.norm_map_star_mul_pow_mul_sq_le hφ hy p n) (by positivity)
 
-/-- If the moments `φ (star p * (star x * x) ^ m * p)` grow at most like `C * r ^ m`, then
-`φ (star p * star x * x * p) ≤ r * φ (star p * p)`. On the GNS space of `φ`, this says that left
-multiplication by `x` multiplies the norm of the class of `p` by at most `√r`. -/
+/-- If the moments
+$`\varphi(\operatorname{star}(p) \cdot (\operatorname{star}(x) \cdot x)^m \cdot p)` grow at most
+like $`C \cdot r^m`, then {lean}`φ (star p * star x * x * p) ≤ r * φ (star p * p)`. On the GNS space
+of {lean}`φ`, this says that left multiplication by {lean}`x` multiplies the norm of the class of
+{lean}`p` by at most $`\sqrt{r}`. -/
 theorem map_star_mul_star_mul_mul_le_of_forall_pow (hφ : ∀ x, 0 ≤ φ (star x * x)) (x p : A)
     {C r : ℝ} (hr : 0 ≤ r) (hC : ∀ m, ‖φ (star p * (star x * x) ^ m * p)‖ ≤ C * r ^ m) :
     φ (star p * star x * x * p) ≤ r * φ (star p * p) := by

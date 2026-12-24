@@ -11,40 +11,49 @@ public import Mathlib.Analysis.Normed.Group.NullSubmodule
 public import TauCeti.Analysis.InnerProductSpace.Positive.VectorFunctional
 import Mathlib.Analysis.Complex.Order
 import TauCeti.Algebra.Star.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic GNS representations
 
-A complex-linear functional on a possibly non-unital star algebra is positive when it is
-nonnegative on all squares `star a * a`. Its null space is a left ideal, and the quotient is an
-inner product space with an action by left multiplication. In the unital case this action is
+A complex-linear functional on a possibly non-unital star algebra is positive when it is nonnegative
+on all squares $`\operatorname{star}(a) \cdot a`. Its null space is a left ideal, and the quotient
+is an inner product space with an action by left multiplication. In the unital case this action is
 cyclic. The adjoint identity holds on this space, but the operators need not be bounded and the
 space need not be complete.
 
-The construction applies in particular to positive noncommutative star-polynomial distributions.
-It needs no norm, order, faithfulness or traciality on the original algebra. Normalization is
-required only to make the cyclic vector a unit vector. `StarPositiveFunctional.comp` pulls positive
-functionals back along (possibly non-unital) `⋆`-algebra homomorphisms,
-`StarPositiveFunctional.smulOfNonneg` scales them by a nonnegative constant, which for a positive
-constant keeps the null space (`StarPositiveFunctional.nullSubmodule_smulOfNonneg`),
-`StarPositiveFunctional.ofPositiveLinearMap` views any order-positive functional on a
-`StarOrderedRing` as a `StarPositiveFunctional`, whose null space is then a left ideal
-(`TauCeti.map_star_mul_mul_self_eq_zero`), and
-`StarPositiveFunctional.algebraicPositiveLinearMap` realizes a unital positive functional as the
-positive vector functional at `cyclicVector` on `Module.End ℂ φ.GNS`.
-A positive functional on a unital star algebra vanishes if its value at `1` is zero
-(`StarPositiveFunctional.apply_eq_zero_of_apply_one_eq_zero`), in particular when `-1` is a
-star-square (`StarPositiveFunctional.apply_eq_zero_of_star_mul_self_eq_neg_one`).
+The construction applies in particular to positive noncommutative star-polynomial distributions. It
+needs no norm, order, faithfulness or traciality on the original algebra. Normalization is required
+only to make the cyclic vector a unit vector.
+{forward (full := TauCeti.StarPositiveFunctional.comp)}`StarPositiveFunctional.comp` pulls positive
+functionals back along (possibly non-unital) $`\star`-algebra homomorphisms,
+{forward (full := TauCeti.StarPositiveFunctional.smulOfNonneg)}`StarPositiveFunctional.smulOfNonneg`
+scales them by a nonnegative constant, which for a positive constant keeps the null space
+({forward (full := TauCeti.StarPositiveFunctional.nullSubmodule_smulOfNonneg)}`StarPositiveFunctional.nullSubmodule_smulOfNonneg`),
+{forward (full := TauCeti.StarPositiveFunctional.ofPositiveLinearMap)}`StarPositiveFunctional.ofPositiveLinearMap`
+views any order-positive functional on a {name}`StarOrderedRing` as a
+{forward (full := TauCeti.StarPositiveFunctional)}`StarPositiveFunctional`, whose null space is then
+a left ideal ({forward}`TauCeti.map_star_mul_mul_self_eq_zero`), and
+{forward (full := TauCeti.StarPositiveFunctional.algebraicPositiveLinearMap)}`StarPositiveFunctional.algebraicPositiveLinearMap`
+realizes a unital positive functional as the positive vector functional at
+{forward (full := TauCeti.StarPositiveFunctional.cyclicVector)}`cyclicVector` on
+$`\operatorname{End}_{\mathbb{C}}(\operatorname{GNS}(\varphi))`. A positive functional on a unital
+star algebra vanishes if its value at $`1` is zero
+({forward (full := TauCeti.StarPositiveFunctional.apply_eq_zero_of_apply_one_eq_zero)}`StarPositiveFunctional.apply_eq_zero_of_apply_one_eq_zero`),
+in particular when $`-1` is a star-square
+({forward (full := TauCeti.StarPositiveFunctional.apply_eq_zero_of_star_mul_self_eq_neg_one)}`StarPositiveFunctional.apply_eq_zero_of_star_mul_self_eq_neg_one`).
 
-The seminormed construction uses Mathlib's `PreInnerProductSpace.Core`, as in
-`PositiveLinearMap.PreGNS`, followed by `SeparationQuotient` and its inner-product instance.
-Positivity here is positivity on squares in an arbitrary star algebra rather than order
-preservation on a C⋆-algebra.
+The seminormed construction uses Mathlib's {name}`PreInnerProductSpace.Core`, as in
+{name (scope := "Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal")}`PositiveLinearMap.PreGNS`,
+followed by {name}`SeparationQuotient` and its inner-product instance. Positivity here is positivity
+on squares in an arbitrary star algebra rather than order preservation on a C⋆-algebra.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 4.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3 (the algebraic GNS argument).
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 4.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3 (the algebraic GNS argument).
 -/
 
 public section
@@ -59,7 +68,7 @@ section NonUnital
 
 variable (A : Type*) [NonUnitalRing A] [Module ℂ A] [StarRing A]
 
-/-- A complex-linear functional nonnegative on every square `star a * a`.
+/-- A complex-linear functional nonnegative on every square $`\operatorname{star}(a) \cdot a`.
 The algebra is not assumed to carry a norm or an order. -/
 structure StarPositiveFunctional extends A →ₗ[ℂ] ℂ where
   /-- Positivity on algebraic squares. -/
@@ -94,7 +103,7 @@ theorem toLinearMap_apply (φ : StarPositiveFunctional A) (a : A) : φ.toLinearM
 theorem mk_apply (f : A →ₗ[ℂ] ℂ) (h : ∀ a, 0 ≤ f (star a * a)) (a : A) :
     (StarPositiveFunctional.mk f h) a = f a := (rfl)
 
-/-- Pull a `StarPositiveFunctional` back along any (possibly non-unital) `⋆`-algebra
+/-- Pull a {name}`StarPositiveFunctional` back along any (possibly non-unital) $`\star`-algebra
 homomorphism. -/
 def comp {B : Type*} [NonUnitalRing B] [Module ℂ B] [StarRing B]
     (φ : StarPositiveFunctional B) {F : Type*} [FunLike F A B]
@@ -114,8 +123,8 @@ theorem comp_apply {B : Type*} [NonUnitalRing B] [Module ℂ B] [StarRing B]
     φ.comp f a = φ (f a) :=
   (rfl)
 
-/-- Every order-positive linear functional on a `StarOrderedRing` is nonnegative on squares
-`star a * a`. -/
+/-- Every order-positive linear functional on a {name}`StarOrderedRing` is nonnegative on squares
+$`\operatorname{star}(a) \cdot a`. -/
 def ofPositiveLinearMap {C : Type*} [NonUnitalRing C] [PartialOrder C] [StarRing C]
     [StarOrderedRing C] [Module ℂ C] (ω : C →ₚ[ℂ] ℂ) : StarPositiveFunctional C where
   toLinearMap := ω.toLinearMap
@@ -133,14 +142,15 @@ theorem toLinearMap_ofPositiveLinearMap {C : Type*} [NonUnitalRing C] [PartialOr
     (ofPositiveLinearMap ω).toLinearMap = ω.toLinearMap :=
   (rfl)
 
-/-- A positive functional scaled by a nonnegative complex number `c`, `a ↦ c * φ a`. -/
+/-- A positive functional scaled by a nonnegative complex number {lean}`c`, {lean}`fun a ↦ c * φ a`.
+-/
 def smulOfNonneg (φ : StarPositiveFunctional A) {c : ℂ} (hc : 0 ≤ c) :
     StarPositiveFunctional A where
   toLinearMap := c • φ.toLinearMap
   square_nonneg a := by
     simpa [LinearMap.smul_apply] using mul_nonneg hc (φ.square_nonneg a)
 
-/-- `smulOfNonneg` evaluates as `c * φ a`. -/
+/-- {name}`smulOfNonneg` evaluates as {lean}`c * φ a`. -/
 @[simp]
 theorem smulOfNonneg_apply (φ : StarPositiveFunctional A) {c : ℂ} (hc : 0 ≤ c) (a : A) :
     φ.smulOfNonneg hc a = c * φ a :=
@@ -148,7 +158,7 @@ theorem smulOfNonneg_apply (φ : StarPositiveFunctional A) {c : ℂ} (hc : 0 ≤
 
 variable (φ : StarPositiveFunctional A)
 
-/-- A positive functional takes real values on squares `star x * x`. -/
+/-- A positive functional takes real values on squares {lean}`star x * x`. -/
 theorem im_apply_star_mul_self (x : A) : (φ (star x * x)).im = 0 :=
   (Complex.nonneg_iff.mp (φ.square_nonneg x)).2.symm
 
@@ -402,9 +412,9 @@ theorem inner_leftMul (a : A) (x y : φ.GNS) :
 
 end StarPositiveFunctional
 
-/-- For an order-positive functional `ω` on a `StarOrderedRing`, `ω (star b * b) = 0` implies
-`ω (star (a * b) * (a * b)) = 0`: the null space of `ω` is a left ideal
-(`StarPositiveFunctional.mul_mem_nullSubmodule`). -/
+/-- For an order-positive functional {lean}`ω` on a {name}`StarOrderedRing`,
+{lean}`ω (star b * b) = 0` implies {lean}`ω (star (a * b) * (a * b)) = 0`: the null space of
+{lean}`ω` is a left ideal ({name}`StarPositiveFunctional.mul_mem_nullSubmodule`). -/
 theorem map_star_mul_mul_self_eq_zero {C F : Type*} [NonUnitalRing C] [PartialOrder C]
     [StarRing C] [StarOrderedRing C] [Module ℂ C] [StarModule ℂ C] [IsScalarTower ℂ C C]
     [FunLike F C ℂ] [LinearMapClass F ℂ C ℂ] [OrderHomClass F C ℂ] (ω : F) (a : C) {b : C}
@@ -421,7 +431,7 @@ variable {A : Type*} [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]
   (φ : StarPositiveFunctional A)
 
 /-- A positive functional on a unital star algebra vanishes at every element if it vanishes at
-`1`. -/
+$`1`. -/
 theorem apply_eq_zero_of_apply_one_eq_zero (hφ : φ 1 = 0) (x : A) : φ x = 0 := by
   have hsq : φ (star (1 : A) * 1) = 0 := by
     simpa only [star_one, mul_one] using hφ
@@ -429,7 +439,7 @@ theorem apply_eq_zero_of_apply_one_eq_zero (hφ : φ 1 = 0) (x : A) : φ x = 0 :
     (φ.apply_star_mul_self_eq_zero_iff 1).mp hsq (star x)
   simpa only [star_star, mul_one] using hx
 
-/-- A positive functional vanishes at every element if `-1` is a star-square. -/
+/-- A positive functional vanishes at every element if $`-1` is a star-square. -/
 theorem apply_eq_zero_of_star_mul_self_eq_neg_one {a : A} (ha : star a * a = -1) (x : A) :
     φ x = 0 := by
   have hnonneg : 0 ≤ φ 1 := by
@@ -532,8 +542,9 @@ theorem norm_cyclicVector (hφ : φ 1 = 1) : ‖φ.cyclicVector‖ = 1 := by
   rw [hφ, Complex.one_re] at h
   nlinarith [norm_nonneg φ.cyclicVector]
 
-/-- The positive vector functional `T ↦ ⟪φ.cyclicVector, T φ.cyclicVector⟫_ℂ` on algebraic linear
-endomorphisms of the pre-Hilbert GNS space `φ.GNS`. -/
+/-- The positive vector functional
+{lean}`fun T : Module.End ℂ φ.GNS ↦ ⟪φ.cyclicVector, T φ.cyclicVector⟫_ℂ` on algebraic linear
+endomorphisms of the pre-Hilbert GNS space {lean}`φ.GNS`. -/
 def algebraicPositiveLinearMap : Module.End ℂ φ.GNS →ₚ[ℂ] ℂ :=
   LinearMap.innerPositiveLinearMap ℂ φ.cyclicVector
 

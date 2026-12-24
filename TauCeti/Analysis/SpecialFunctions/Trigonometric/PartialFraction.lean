@@ -16,58 +16,67 @@ import TauCeti.Analysis.PSeries
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TanhSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally uniform trigonometric partial-fraction expansions
 
-The partial-fraction expansions of `π cot (π z)` and of `-π tan (π z)` pair each pole with its
-negative:
+The partial-fraction expansions of $`\pi \cot(\pi z)` and of $`-\pi \tan(\pi z)` pair each pole with
+its negative:
 
-`π cot (π z) = 1 / z + ∑_{n ≥ 1} (1 / (z - n) + 1 / (z + n))` for `z ∉ ℤ`,
+$`\pi \cot(\pi z) = 1 / z + \sum_{n \ge 1} (1 / (z - n) + 1 / (z + n))` for $`z \notin \mathbb{Z}`,
 
-`-π tan (π z) = ∑_{n ≥ 0} (1 / (z - (n + 1/2)) + 1 / (z + (n + 1/2)))` for `z ∉ ℤ + 1/2`
+$`-\pi \tan(\pi z) = \sum_{n \ge 0} (1 / (z - (n + 1/2)) + 1 / (z + (n + 1/2)))` for
+$`z \notin \mathbb{Z} + 1/2`
 
-(the first is DLMF, eq. 4.22.3, at the argument `π z`). Both pole families are nonzero and
-inverse-square summable, so both paired series converge locally uniformly on all of `ℂ`
-(`TauCeti.hasSumLocallyUniformly_one_div_sub_add_one_div_add`).
+(the first is DLMF, eq. 4.22.3, at the argument $`\pi z`). Both pole families are nonzero and
+inverse-square summable, so both paired series converge locally uniformly on all of $`\mathbb{C}`
+({name}`TauCeti.hasSumLocallyUniformly_one_div_sub_add_one_div_add`).
 
-For the cotangent, this upgrades Mathlib's pointwise expansion `cot_series_rep'` to locally
-uniform convergence on the integer complement (`TauCeti.hasSumLocallyUniformlyOn_cotTerm`). For
-the tangent, the pointwise expansion off the half-integer multiples `(1/2) ℤ` is the odd-pole part
-of the cotangent expansion at `2 z` (`TauCeti.hasSum_cotTerm_two_mul`), with
-`cot (2 w) = (cot w - tan w) / 2`. At the integers, where the cotangent expansions do not apply,
-both sides are continuous on the complement of `ℤ + 1/2` and agree on a dense subset, so the
-expansion holds there too (`TauCeti.hasSum_neg_pi_mul_tan`).
+For the cotangent, this upgrades Mathlib's pointwise expansion {name}`cot_series_rep'` to locally
+uniform convergence on the integer complement ({forward}`TauCeti.hasSumLocallyUniformlyOn_cotTerm`).
+For the tangent, the pointwise expansion off the half-integer multiples $`(1/2) \mathbb{Z}` is the
+odd-pole part of the cotangent expansion at $`2 z` ({name}`TauCeti.hasSum_cotTerm_two_mul`), with
+$`\cot(2 w) = (\cot(w) - \tan(w)) / 2`. At the integers, where the cotangent expansions do not
+apply, both sides are continuous on the complement of $`\mathbb{Z} + 1/2` and agree on a dense
+subset, so the expansion holds there too ({forward}`TauCeti.hasSum_neg_pi_mul_tan`).
 
-For the cosecant, the paired poles of `π / sin (π z)` alternate in sign:
+For the cosecant, the paired poles of $`\pi / \sin(\pi(z))` alternate in sign:
 
-`π / sin (π z) = 1 / z + ∑_{n ≥ 1} (-1)^n (1 / (z - n) + 1 / (z + n))` for `z ∉ ℤ`.
+$`\pi / \sin(\pi z) = 1 / z + \sum_{n \ge 1} (-1)^n (1 / (z - n) + 1 / (z + n))` for
+$`z \notin \mathbb{Z}`.
 
 The pole at zero is separate. The remaining pairs converge absolutely and locally uniformly on the
 integer complement. Differentiating the cotangent expansion gives the squared cosecant expansion
-`π² / sin² (π z) = ∑_{n ∈ ℤ} 1 / (z - n)²`, with the same convergence and domain.
+$`\pi^2 / \sin^2(\pi z) = \sum_{n \in \mathbb{Z}} 1 / (z - n)^2`, with the same convergence and
+domain.
 
 ## Main results
 
-* `TauCeti.hasSumLocallyUniformlyOn_cotTerm`: the cotangent expansion converges locally uniformly
-  on `ℂ \ ℤ`.
-* `TauCeti.hasSumLocallyUniformlyOn_neg_pi_mul_tan`, `TauCeti.hasSum_neg_pi_mul_tan`: the
-  half-integer expansion of `-π tan (π z)`, locally uniformly on `ℂ \ (ℤ + 1/2)` and pointwise.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_cotTerm`: the cotangent expansion converges locally
+  uniformly on $`\mathbb{C} \setminus \mathbb{Z}`.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_neg_pi_mul_tan`,
+  {forward}`TauCeti.hasSum_neg_pi_mul_tan`: the half-integer expansion of $`-\pi \tan(\pi z)`,
+  locally uniformly on $`\mathbb{C} \setminus (\mathbb{Z} + 1/2)` and pointwise.
 
-* `TauCeti.hasSumLocallyUniformlyOn_alternating_cotTerm`, `TauCeti.pi_div_sin_eq_one_div_add_tsum`:
-  the paired expansion of `π / sin (π z)`, locally uniformly on `ℂ \ ℤ` and pointwise.
-* `TauCeti.hasSumLocallyUniformlyOn_pi_sq_div_sin_sq`, `TauCeti.pi_sq_div_sin_sq_eq_tsum`:
-  the integer-indexed expansion of `π² / sin² (π z)`, locally uniformly on `ℂ \ ℤ` and pointwise.
-* `TauCeti.hasSum_one_div_sub_sq_add_one_div_add_sq`: the squared cosecant expansion with
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_alternating_cotTerm`,
+  {forward}`TauCeti.pi_div_sin_eq_one_div_add_tsum`: the paired expansion of $`\pi / \sin(\pi(z))`,
+  locally uniformly on $`\mathbb{C} \setminus \mathbb{Z}` and pointwise.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_pi_sq_div_sin_sq`,
+  {forward}`TauCeti.pi_sq_div_sin_sq_eq_tsum`: the integer-indexed expansion of
+  $`\pi^2 / \sin^2(\pi(z))`, locally uniformly on $`\mathbb{C} \setminus \mathbb{Z}` and pointwise.
+* {forward}`TauCeti.hasSum_one_div_sub_sq_add_one_div_add_sq`: the squared cosecant expansion with
   the zero pole removed and the remaining poles paired.
-* `TauCeti.hasSum_one_div_sub_sq_add_one_div_add_sq_real`: the paired expansion at real
+* {forward}`TauCeti.hasSum_one_div_sub_sq_add_one_div_add_sq_real`: the paired expansion at real
   arguments, including the removable value at zero.
 
 ## References
 
 * [NIST DLMF, §4.22](https://dlmf.nist.gov/4.22).
-* Alex Kontorovich, Terence Tao and contributors, *Prime Number Theorem and More*,
-  [`lemma_abadeuleulmit1` and `lemma_abadeulmit2`][PNT-cosecant], the cosecant expansions.
+* Alex Kontorovich, Terence Tao and contributors, _Prime Number Theorem and More_,
+  [the source's two cosecant expansion lemmas][PNT-cosecant].
 
 [PNT-cosecant]: https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/ZetaAppendix.lean#L3649-L4228
 -/
@@ -87,17 +96,17 @@ private theorem cotTerm_poles :
   simpa only [hnorm, Nat.cast_add, Nat.cast_one] using
     (summable_nat_add_iff 1).mpr (Real.summable_nat_pow_inv.mpr one_lt_two)
 
-/-- **The cotangent expansion converges locally uniformly.** The paired series
-`∑_{n ≥ 0} (1 / (z - (n + 1)) + 1 / (z + (n + 1)))` of Mathlib's `cot_series_rep'` converges to
-`π cot (π z) - 1 / z` locally uniformly on `ℂ \ ℤ`. -/
+/-- *The cotangent expansion converges locally uniformly.* The paired series
+$`\sum_{n \ge 0} (1 / (z - (n + 1)) + 1 / (z + (n + 1)))` of Mathlib's {name}`cot_series_rep'`
+converges to $`\pi \cot(\pi z) - 1 / z` locally uniformly on $`\mathbb{C} \setminus \mathbb{Z}`. -/
 theorem hasSumLocallyUniformlyOn_cotTerm :
     HasSumLocallyUniformlyOn (fun n z ↦ cotTerm z n) (fun z ↦ π * cot (π * z) - 1 / z)
       integerComplement := by
   have h := hasSumLocallyUniformly_one_div_sub_add_one_div_add cotTerm_poles.1 cotTerm_poles.2
   exact h.hasSumLocallyUniformlyOn.congr_right fun z hz ↦ (cot_series_rep' hz).symm
 
-/-- The half-integer expansion of `-π tan (π z)` at the points `z` with `2 z ∉ ℤ`: it is twice the
-odd-pole part of the cotangent expansion at `2 z`. -/
+/-- The half-integer expansion of $`-\pi \tan(\pi z)` at the points {lean}`z` with
+$`2 z \notin \mathbb{Z}`: it is twice the odd-pole part of the cotangent expansion at $`2 z`. -/
 private theorem hasSum_neg_pi_mul_tan_of_two_mul_mem {z : ℂ} (hz : 2 * z ∈ integerComplement) :
     HasSum (fun n : ℕ ↦ 1 / (z - (n + 1 / 2)) + 1 / (z + (n + 1 / 2))) (-(π * tan (π * z))) := by
   have hsin : sin (π * z) ≠ 0 ∧ cos (π * z) ≠ 0 := by
@@ -115,9 +124,9 @@ private theorem hasSum_neg_pi_mul_tan_of_two_mul_mem {z : ℂ} (hz : 2 * z ∈ i
     field_simp [hsin.1, hsin.2]
     linear_combination -sin_sq_add_cos_sq (π * z)
 
-/-- **The half-integer expansion of the tangent converges locally uniformly.** The paired series
-`∑_{n ≥ 0} (1 / (z - (n + 1/2)) + 1 / (z + (n + 1/2)))` converges to `-π tan (π z)` locally
-uniformly on `ℂ \ (ℤ + 1/2)`. -/
+/-- *The half-integer expansion of the tangent converges locally uniformly.* The paired series
+$`\sum_{n \ge 0} (1 / (z - (n + 1/2)) + 1 / (z + (n + 1/2)))` converges to $`-\pi \tan(\pi z)`
+locally uniformly on $`\mathbb{C} \setminus (\mathbb{Z} + 1/2)`. -/
 theorem hasSumLocallyUniformlyOn_neg_pi_mul_tan :
     HasSumLocallyUniformlyOn
       (fun (n : ℕ) (z : ℂ) ↦ 1 / (z - (n + 1 / 2)) + 1 / (z + (n + 1 / 2)))
@@ -163,9 +172,8 @@ theorem hasSumLocallyUniformlyOn_neg_pi_mul_tan :
   exact (hasSum_neg_pi_mul_tan_of_two_mul_mem
     (mem_integerComplement_iff.mpr fun ⟨k, hk⟩ ↦ hz ⟨k, by linear_combination hk / 2⟩)).tsum_eq
 
-/-- **The half-integer expansion of the tangent.** For every `z ∉ ℤ + 1/2`, including the
-integers,
-`-π tan (π z) = ∑_{n ≥ 0} (1 / (z - (n + 1/2)) + 1 / (z + (n + 1/2)))`. -/
+/-- *The half-integer expansion of the tangent.* For every $`z \notin \mathbb{Z} + 1/2`, including
+the integers, $`-\pi \tan(\pi z) = \sum_{n \ge 0} (1 / (z - (n + 1/2)) + 1 / (z + (n + 1/2)))`. -/
 theorem hasSum_neg_pi_mul_tan {z : ℂ} (hz : ∀ k : ℤ, z ≠ k + 1 / 2) :
     HasSum (fun n : ℕ ↦ 1 / (z - (n + 1 / 2)) + 1 / (z + (n + 1 / 2))) (-(π * tan (π * z))) :=
   hasSumLocallyUniformlyOn_neg_pi_mul_tan.hasSum hz
@@ -200,7 +208,8 @@ private theorem hasSum_alternating_cotTerm {z : ℂ} (hz : z ∈ integerCompleme
   rw [hdouble, div_eq_mul_one_div, one_div_sin_two_mul]
   linear_combination hpole
 
-/-- The nonzero poles of the cosecant pair with alternating signs, locally uniformly off `ℤ`. -/
+/-- The nonzero poles of the cosecant pair with alternating signs, locally uniformly off
+$`\mathbb{Z}`. -/
 theorem hasSumLocallyUniformlyOn_alternating_cotTerm :
     HasSumLocallyUniformlyOn (fun (n : ℕ) z ↦ (-1) ^ (n + 1) * cotTerm z n)
       (fun z ↦ π / sin (π * z) - 1 / z) integerComplement := by
@@ -209,7 +218,7 @@ theorem hasSumLocallyUniformlyOn_alternating_cotTerm :
   exact hLocal.hasSumLocallyUniformlyOn.congr_right fun z hz ↦
     (hasSum_alternating_cotTerm hz).tsum_eq
 
-/-- The paired partial-fraction expansion of `π / sin (π z)` at a noninteger `z`. -/
+/-- The paired partial-fraction expansion of $`\pi / \sin(\pi(z))` at a noninteger {lean}`z`. -/
 theorem pi_div_sin_eq_one_div_add_tsum {z : ℂ} (hz : z ∈ integerComplement) :
     π / sin (π * z) = 1 / z + ∑' n : ℕ, (-1) ^ (n + 1) * cotTerm z n := by
   rw [(hasSumLocallyUniformlyOn_alternating_cotTerm.hasSum hz).tsum_eq]
@@ -234,7 +243,7 @@ private theorem pi_mul_cot_sub_inv_hasDerivAt {z : ℂ} (hz : z ∈ integerCompl
   · ring
 
 /-- The series of squared reciprocals with poles at the integers converges locally uniformly
-on `ℂ`, using the totalized values at the poles. -/
+on $`\mathbb{C}`, using the totalized values at the poles. -/
 theorem hasSumLocallyUniformly_one_div_sub_intCast_sq :
     HasSumLocallyUniformly (fun (n : ℤ) (z : ℂ) ↦ 1 / (z - (n : ℂ)) ^ 2)
       (fun z ↦ ∑' n : ℤ, 1 / (z - (n : ℂ)) ^ 2) := by
@@ -283,7 +292,7 @@ theorem hasSum_one_div_sub_sq_add_one_div_add_sq {z : ℂ} (hz : z ∈ integerCo
   rw [(hTerm n hz).deriv, neg_neg]
 
 /-- The real squared cosecant expansion with the zero pole removed and opposite poles paired.
-At zero the paired reciprocal squares sum to `π² / 3`. -/
+At zero the paired reciprocal squares sum to $`\pi^2 / 3`. -/
 theorem hasSum_one_div_sub_sq_add_one_div_add_sq_real {t : ℝ}
     (ht : t = 0 ∨ (t : ℂ) ∈ integerComplement) :
     HasSum (fun n : ℕ ↦ 1 / ((n : ℝ) + 1 - t) ^ 2 + 1 / ((n : ℝ) + 1 + t) ^ 2)
@@ -315,7 +324,7 @@ theorem hasSumLocallyUniformlyOn_pi_sq_div_sin_sq :
     (hasSum_one_div_sub_sq_add_one_div_add_sq hz).tsum_eq]
   ring
 
-/-- The integer-indexed partial-fraction expansion of `π² / sin² (π z)`. -/
+/-- The integer-indexed partial-fraction expansion of $`\pi^2 / \sin^2(\pi(z))`. -/
 theorem pi_sq_div_sin_sq_eq_tsum {z : ℂ} (hz : z ∈ integerComplement) :
     π ^ 2 / sin (π * z) ^ 2 = ∑' n : ℤ, 1 / (z - (n : ℂ)) ^ 2 :=
   (hasSumLocallyUniformlyOn_pi_sq_div_sin_sq.hasSum hz).tsum_eq.symm

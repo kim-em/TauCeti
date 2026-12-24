@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # Exponential integrals with a linear weight
 
@@ -21,8 +23,8 @@ public section
 
 namespace Real
 
-/-- Integrating the real power `x ^ t` against `1 + c - t` to the left of `c` costs at
-most `x ^ c ((log x)⁻¹ + (log x)⁻²)`, independently of the left endpoint. -/
+/-- Integrating the real power $`x^t` against $`1 + c - t` to the left of {lean}`c` costs at
+most $`x^c ((\log x)^{-1} + (\log x)^{-2})`, independently of the left endpoint. -/
 theorem intervalIntegral_rpow_mul_one_add_sub_le {x a c : ℝ} (hx : 1 < x) (hac : a ≤ c) :
     (∫ t in a..c, x ^ t * (1 + c - t)) ≤ x ^ c * ((log x)⁻¹ + (log x)⁻¹ ^ 2) := by
   let l := log x

@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Cosine.HilbertBasis
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Parseval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parseval and expansions for the Chebyshev cosine Hilbert basis
 
-`TauCeti.chebyshevCosineHilbertBasis` exhibits the normalized cosines
-`cos (nθ) / √cₙ` (where `c₀ = π` and `cₙ = π / 2` for `n ≠ 0`) as a Hilbert basis of
-`L²((0, π]; dθ)` on the angular interval `TauCeti.chebyshevAngleMeasure`, obtained by transporting
-`TauCeti.chebyshevTHilbertBasis` along the cosine isometry `TauCeti.chebyshevCosineL2Equiv`.
+{name}`TauCeti.chebyshevCosineHilbertBasis` exhibits the normalized cosines
+$`\cos(n\theta) / \sqrt{c_n}` (where $`c_0 = \pi` and $`c_n = \pi / 2` for $`n \ne 0`) as a Hilbert
+basis of $`L^2((0, \pi]; d\theta)` on the angular interval {name}`TauCeti.chebyshevAngleMeasure`,
+obtained by transporting {name}`TauCeti.chebyshevTHilbertBasis` along the cosine isometry
+{name}`TauCeti.chebyshevCosineL2Equiv`.
 
 This file supplies the coefficient, Parseval, and Fourier cosine series reconstruction API for that
-basis. It identifies the abstract coordinates `HilbertBasis.repr` with both the measure and
+basis. It identifies the abstract coordinates {name}`HilbertBasis.repr` with both the measure and
 interval integrals against the normalized cosines, proves Parseval in polarized and norm-square
 forms, and gives the explicit integral consequence of coordinate transfer across the
 Chebyshev-to-cosine equivalence.
 
 ## Main declarations
 
-* `TauCeti.chebyshevCosineHilbertBasis_repr_apply` — identifies coordinates with measure integrals.
-* `TauCeti.chebyshevCosineHilbertBasis_repr_apply_interval` — identifies coordinates with interval
-  integrals `∫ θ in (0)..π, …`.
-* `TauCeti.tsum_norm_sq_integral_normalizedChebyshevCosine_mul` — Parseval's identity in norm-square
-  form.
-* `TauCeti.tsum_star_integral_normalizedChebyshevCosine_mul_mul_integral` — Parseval's identity in
-  polarized form.
-* `TauCeti.hasSum_chebyshevCosine_expansion` — reconstruction of every `L²` function from its
-  Fourier cosine series.
-* `TauCeti.integral_normalizedChebyshevCosine_mul_chebyshevCosineL2Equiv` — identifies the explicit
-  cosine and Chebyshev integral coefficients across the cosine equivalence.
+* {forward}`TauCeti.chebyshevCosineHilbertBasis_repr_apply` — identifies coordinates with measure
+  integrals.
+* {forward}`TauCeti.chebyshevCosineHilbertBasis_repr_apply_interval` — identifies coordinates with
+  interval integrals $`\int_{0}^{\pi} \ldots \, d\theta`.
+* {forward}`TauCeti.tsum_norm_sq_integral_normalizedChebyshevCosine_mul` — Parseval's identity in
+  norm-square form.
+* {forward}`TauCeti.tsum_star_integral_normalizedChebyshevCosine_mul_mul_integral` — Parseval's
+  identity in polarized form.
+* {forward}`TauCeti.hasSum_chebyshevCosine_expansion` — reconstruction of every $`L^2` function from
+  its Fourier cosine series.
+* {forward}`TauCeti.integral_normalizedChebyshevCosine_mul_chebyshevCosineL2Equiv` — identifies the
+  explicit cosine and Chebyshev integral coefficients across the cosine equivalence.
 
-All statements hold for an arbitrary `RCLike` scalar field `𝕜`, simultaneously covering real- and
-complex-valued functions.
+All statements hold for an arbitrary {name}`RCLike` scalar field $`\mathbb{k}`, simultaneously
+covering real- and complex-valued functions.
 -/
 
 public section
@@ -50,8 +55,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 
 /-! ## Coordinate representation -/
 
-/-- The `n`-th coordinate of `f` in the Chebyshev cosine Hilbert basis is the integral of `f`
-against the normalized cosine mode with respect to `chebyshevAngleMeasure`. -/
+/-- The {lean}`n`-th coordinate of {lean}`f` in the Chebyshev cosine Hilbert basis is the integral
+of {lean}`f` against the normalized cosine mode with respect to {name}`chebyshevAngleMeasure`. -/
 @[simp]
 theorem chebyshevCosineHilbertBasis_repr_apply
     (f : Lp 𝕜 2 chebyshevAngleMeasure) (n : ℕ) :
@@ -63,8 +68,8 @@ theorem chebyshevCosineHilbertBasis_repr_apply
   rw [hθ]
   simp only [RCLike.inner_apply, RCLike.algebraMap_eq_ofReal, RCLike.conj_ofReal, mul_comm]
 
-/-- The `n`-th coordinate of `f` in the Chebyshev cosine Hilbert basis as an interval integral
-over `(0, π]`. -/
+/-- The {lean}`n`-th coordinate of {lean}`f` in the Chebyshev cosine Hilbert basis as an interval
+integral over $`(0, \pi]`. -/
 theorem chebyshevCosineHilbertBasis_repr_apply_interval
     (f : Lp 𝕜 2 chebyshevAngleMeasure) (n : ℕ) :
     (chebyshevCosineHilbertBasis 𝕜).repr f n =
@@ -74,8 +79,8 @@ theorem chebyshevCosineHilbertBasis_repr_apply_interval
 
 /-! ## Parseval identities -/
 
-/-- **Parseval's identity for the Chebyshev cosine basis** (norm-square form): the squared norms
-of the explicit cosine integral coefficients of `f` sum to `‖f‖²`. -/
+/-- *Parseval's identity for the Chebyshev cosine basis* (norm-square form): the squared norms
+of the explicit cosine integral coefficients of {lean}`f` sum to $`\|f\|^2`. -/
 theorem tsum_norm_sq_integral_normalizedChebyshevCosine_mul
     (f : Lp 𝕜 2 chebyshevAngleMeasure) :
     ∑' n : ℕ, ‖∫ θ : ℝ, (algebraMap ℝ 𝕜) (normalizedChebyshevCosine n θ) * f θ
@@ -85,8 +90,8 @@ theorem tsum_norm_sq_integral_normalizedChebyshevCosine_mul
     chebyshevCosineHilbertBasis_repr_apply] at h
   exact h
 
-/-- **Parseval's identity for the Chebyshev cosine basis** (interval-integral form): the squared
-norms of the interval-integral cosine coefficients of `f` sum to `‖f‖²`. -/
+/-- *Parseval's identity for the Chebyshev cosine basis* (interval-integral form): the squared
+norms of the interval-integral cosine coefficients of {lean}`f` sum to $`\|f\|^2`. -/
 theorem tsum_norm_sq_intervalIntegral_normalizedChebyshevCosine_mul
     (f : Lp 𝕜 2 chebyshevAngleMeasure) :
     ∑' n : ℕ, ‖∫ θ in (0)..Real.pi, (algebraMap ℝ 𝕜) (normalizedChebyshevCosine n θ) * f θ‖ ^ 2 =
@@ -96,9 +101,9 @@ theorem tsum_norm_sq_intervalIntegral_normalizedChebyshevCosine_mul
     chebyshevCosineHilbertBasis_repr_apply_interval] at h
   exact h
 
-/-- **Parseval's identity for the Chebyshev cosine basis** (polarized form): the inner product of
-`f` and `g` is the sum of the conjugated measure-integral coefficients of `f` times the
-measure-integral coefficients of `g`. -/
+/-- *Parseval's identity for the Chebyshev cosine basis* (polarized form): the inner product of
+{lean}`f` and {lean}`g` is the sum of the conjugated measure-integral coefficients of {lean}`f`
+times the measure-integral coefficients of {lean}`g`. -/
 theorem tsum_star_integral_normalizedChebyshevCosine_mul_mul_integral
     (f g : Lp 𝕜 2 chebyshevAngleMeasure) :
     ∑' n : ℕ,
@@ -116,9 +121,9 @@ theorem tsum_star_integral_normalizedChebyshevCosine_mul_mul_integral
     chebyshevCosineHilbertBasis_repr_apply] using
     (chebyshevCosineHilbertBasis 𝕜).tsum_inner_mul_inner f g
 
-/-- **Parseval's identity for the Chebyshev cosine basis** (polarized interval-integral form): the
-inner product of `f` and `g` is the sum of the conjugated interval-integral coefficients of `f`
-times the interval-integral coefficients of `g`. -/
+/-- *Parseval's identity for the Chebyshev cosine basis* (polarized interval-integral form): the
+inner product of {lean}`f` and {lean}`g` is the sum of the conjugated interval-integral coefficients
+of {lean}`f` times the interval-integral coefficients of {lean}`g`. -/
 theorem tsum_star_intervalIntegral_normalizedChebyshevCosine_mul_mul_intervalIntegral
     (f g : Lp 𝕜 2 chebyshevAngleMeasure) :
     ∑' n : ℕ,
@@ -131,7 +136,7 @@ theorem tsum_star_intervalIntegral_normalizedChebyshevCosine_mul_mul_intervalInt
     tsum_star_integral_normalizedChebyshevCosine_mul_mul_integral f g
 
 
-/-- The squared norms of the cosine integral coefficients of an `L²` function are summable. -/
+/-- The squared norms of the cosine integral coefficients of an $`L^2` function are summable. -/
 theorem summable_norm_sq_integral_normalizedChebyshevCosine_mul
     (f : Lp 𝕜 2 chebyshevAngleMeasure) :
     Summable fun n : ℕ =>
@@ -142,7 +147,7 @@ theorem summable_norm_sq_integral_normalizedChebyshevCosine_mul
     chebyshevCosineHilbertBasis_repr_apply] at h
   exact h
 
-/-- The squared norms of the interval-integral cosine coefficients of an `L²` function are
+/-- The squared norms of the interval-integral cosine coefficients of an $`L^2` function are
 summable. -/
 theorem summable_norm_sq_intervalIntegral_normalizedChebyshevCosine_mul
     (f : Lp 𝕜 2 chebyshevAngleMeasure) :
@@ -155,8 +160,8 @@ theorem summable_norm_sq_intervalIntegral_normalizedChebyshevCosine_mul
 
 /-! ## Series expansion -/
 
-/-- **The Fourier cosine expansion.** Every `f ∈ L²((0, π]; dθ)` is the sum of its normalized
-cosine series with respect to `chebyshevAngleMeasure`. -/
+/-- *The Fourier cosine expansion.* Every $`f \in L^2((0, \pi]; d\theta)` is the sum of its
+normalized cosine series with respect to {name}`chebyshevAngleMeasure`. -/
 theorem hasSum_chebyshevCosine_expansion (f : Lp 𝕜 2 chebyshevAngleMeasure) :
     HasSum (fun n : ℕ =>
       (∫ θ : ℝ, (algebraMap ℝ 𝕜) (normalizedChebyshevCosine n θ) * f θ
@@ -164,8 +169,8 @@ theorem hasSum_chebyshevCosine_expansion (f : Lp 𝕜 2 chebyshevAngleMeasure) :
   simpa only [chebyshevCosineHilbertBasis_repr_apply, Function.comp_apply] using
     (chebyshevCosineHilbertBasis 𝕜).hasSum_repr f
 
-/-- **The Fourier cosine expansion** (interval-integral form). Every `f ∈ L²((0, π]; dθ)` is the
-sum of its normalized cosine series with explicit interval integrals over `(0, π]`. -/
+/-- *The Fourier cosine expansion* (interval-integral form). Every $`f \in L^2((0, \pi]; d\theta)`
+is the sum of its normalized cosine series with explicit interval integrals over $`(0, \pi]`. -/
 theorem hasSum_intervalIntegral_chebyshevCosine_expansion
     (f : Lp 𝕜 2 chebyshevAngleMeasure) :
     HasSum (fun n : ℕ =>
@@ -176,8 +181,8 @@ theorem hasSum_intervalIntegral_chebyshevCosine_expansion
 
 /-! ## Explicit transfer consequence -/
 
-/-- **Integral form of coordinate preservation.** The angular cosine integral of `f ∘ cos` over
-`(0, π]` equals the Chebyshev-weighted integral of `f` against `Tₙ / √cₙ`. -/
+/-- *Integral form of coordinate preservation.* The angular cosine integral of $`f \circ \cos` over
+$`(0, \pi]` equals the Chebyshev-weighted integral of $`f` against $`T_n / \sqrt{c}_n`. -/
 theorem integral_normalizedChebyshevCosine_mul_chebyshevCosineL2Equiv
     (n : ℕ) (g : Lp 𝕜 2 (measureT : Measure ℝ)) :
     (∫ θ in (0)..Real.pi, (algebraMap ℝ 𝕜) (normalizedChebyshevCosine n θ) *

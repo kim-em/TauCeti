@@ -10,54 +10,61 @@ public import Mathlib.Analysis.Complex.Trigonometric
 import TauCeti.Algebra.BigOperators.Field
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.NonnegCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fejér sums on the closed unit disc
 
-For `‖u‖ = 1`, **Fejér's identity**
-`‖∑_{k=0}^J u ^ k‖² = J + 1 + 2 ∑_{j=1}^J (J + 1 - j) re (u ^ j)` shows that the trigonometric
-combination `1 + 2 ∑_{j=1}^J (1 - j/(J+1)) re (w ^ j)` is nonnegative on the unit circle, and
-`TauCeti.trigonometricCombination_nonneg_of_boundary` extends this to the closed unit disc:
-`∑_{j=1}^J (1 - j/(J+1)) re (w ^ j) ≥ -1/2` there (**Fejér positivity**).
+For $`\|u\| = 1`, *Fejér's identity*
+$`\|\sum_{k=0}^J u^k\|^2 = J + 1 + 2 \sum_{j=1}^J (J + 1 - j) \operatorname{re}(u^j)` shows that the
+trigonometric combination $`1 + 2 \sum_{j=1}^J (1 - j/(J+1)) re (w^j)` is nonnegative on the unit
+circle, and {name}`TauCeti.trigonometricCombination_nonneg_of_boundary` extends this to the closed
+unit disc: $`\sum_{j=1}^J (1 - j/(J+1)) re (w^j) \ge -1/2` there (*Fejér positivity*).
 
-Writing `cos jθ re (w ^ j)` as the mean of `re ((w e^{± iθ}) ^ j)`, the sums with the weights
-`c_j = (1 - j/(J+1)) (1 + cos jθ)`, `1 ≤ j ≤ J`, satisfy `∑_j c_j re (w ^ j) ≥ -1` on the closed
-disc and `∑_j c_j cos jθ ≥ J/4 - 3/4`, the value at `w = e^{iθ}`. These two bounds, with
-`0 ≤ c_j ≤ 2`, are what the power-sum inequality with a dominant term in
-`TauCeti.Analysis.Complex.DominantPowerSum` takes from Fejér's kernel.
+Writing $`\cos(j\theta) \operatorname{re}(w^j)` as the mean of
+$`\operatorname{re}((w e^{\pm i\theta})^j)`, the sums with the weights
+$`c_j = (1 - j/(J+1)) (1 + \cos j\theta)`, $`1 \le j \le J`, satisfy $`\sum_j c_j re (w^j) \ge -1`
+on the closed disc and $`\sum_j c_j \cos j\theta \ge J/4 - 3/4`, the value at $`w = e^{i\theta}`.
+These two bounds, with $`0 \le c_j \le 2`, are what the power-sum inequality with a dominant term in
+{module -checked}`TauCeti.Analysis.Complex.DominantPowerSum` takes from Fejér's kernel.
 
 ## Main results
 
-* `Complex.sq_norm_sum_range_pow_of_norm_eq_one`: Fejér's identity on the unit circle.
-* `Real.fejer_cos_sum_nonneg`: positivity of the unnormalized Fejér kernel in cosine form.
-* `Complex.neg_one_div_two_le_sum_one_sub_div_mul_re_pow`: Fejér positivity on the closed disc.
-* `Complex.re_mul_exp_pow_add_re_mul_exp_neg_pow`: `re ((w e^{iθ}) ^ j) + re ((w e^{-iθ}) ^ j)`
-  is `2 cos (j θ) re (w ^ j)`.
-* `Real.one_sub_div_mul_one_add_cos_nonneg`, `Real.one_sub_div_mul_one_add_cos_le_two`: the
-  weights `c_j` lie in `[0, 2]`.
-* `Complex.neg_one_le_sum_one_sub_div_mul_one_add_cos_mul_re_pow`,
-  `Real.div_four_sub_le_sum_one_sub_div_mul_one_add_cos_mul_cos`: the two bounds for the
+* {forward}`Complex.sq_norm_sum_range_pow_of_norm_eq_one`: Fejér's identity on the unit circle.
+* {forward}`Real.fejer_cos_sum_nonneg`: positivity of the unnormalized Fejér kernel in cosine form.
+* {forward}`Complex.neg_one_div_two_le_sum_one_sub_div_mul_re_pow`: Fejér positivity on the closed
+  disc.
+* {forward}`Complex.re_mul_exp_pow_add_re_mul_exp_neg_pow`:
+  $`\operatorname{re}((w e^{i\theta})^j) + \operatorname{re}((w e^{-i\theta})^j)` is
+  $`2 \cos(j \theta) \operatorname{re}(w^j)`.
+* {forward}`Real.one_sub_div_mul_one_add_cos_nonneg`,
+  {forward}`Real.one_sub_div_mul_one_add_cos_le_two`: the weights $`c_j` lie in $`[0, 2]`.
+* {forward}`Complex.neg_one_le_sum_one_sub_div_mul_one_add_cos_mul_re_pow`,
+  {forward}`Real.div_four_sub_le_sum_one_sub_div_mul_one_add_cos_mul_cos`: the two bounds for the
   weighted sums.
 
-The Fejér kernel on the circle, `TauCeti.fejerKernel` in `TauCeti.Analysis.Fourier.Fejer`, is
-the normalized squared norm of a sum of Fourier monomials on `AddCircle T`, expanded there as a
-double sum. Fejér's identity is stated here for a complex number of modulus one, with the
-triangular weights and real parts that the nonnegativity criterion
-`TauCeti.IsNonnegativeTrigonometricCombination` takes.
+The Fejér kernel on the circle,
+{name (scope := "TauCeti.Analysis.Fourier.Fejer")}`TauCeti.fejerKernel` in
+{module -checked}`TauCeti.Analysis.Fourier.Fejer`, is the normalized squared norm of a sum of
+Fourier monomials on {name}`AddCircle` $`T`, expanded there as a double sum. Fejér's identity is
+stated here for a complex number of modulus one, with the triangular weights and real parts that the
+nonnegativity criterion {name}`TauCeti.IsNonnegativeTrigonometricCombination` takes.
 
 ## References
 
-* L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>, is the source of the two bounds
-  for the weights `c_j`.
-* L. Fejér, *Untersuchungen über Fouriersche Reihen*, Math. Ann. 58 (1904), 51–69.
+* L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`, is the source of the two bounds
+  for the weights $`c_j`.
+* L. Fejér, _Untersuchungen über Fouriersche Reihen_, Math. Ann. 58 (1904), 51–69.
 -/
 
 public section
 
 open Finset Complex
 
-/-- The Fejér weight `(1 - j/(J+1)) (1 + cos jθ)` is nonnegative for `j ≤ J + 1`. -/
+/-- The Fejér weight $`(1 - j/(J+1)) (1 + \cos j\theta)` is nonnegative for $`j \le J + 1`. -/
 theorem Real.one_sub_div_mul_one_add_cos_nonneg {j J : ℕ} (hj : j ≤ J + 1) (θ : ℝ) :
     0 ≤ (1 - j / (J + 1 : ℝ)) * (1 + Real.cos (j * θ)) := by
   have : (j : ℝ) / (J + 1) ≤ 1 := by
@@ -65,7 +72,7 @@ theorem Real.one_sub_div_mul_one_add_cos_nonneg {j J : ℕ} (hj : j ≤ J + 1) (
     exact_mod_cast hj
   exact mul_nonneg (by linarith) (by linarith [Real.neg_one_le_cos (j * θ)])
 
-/-- The Fejér weight `(1 - j/(J+1)) (1 + cos jθ)` is at most `2`. -/
+/-- The Fejér weight $`(1 - j/(J+1)) (1 + \cos j\theta)` is at most $`2`. -/
 theorem Real.one_sub_div_mul_one_add_cos_le_two (j J : ℕ) (θ : ℝ) :
     (1 - j / (J + 1 : ℝ)) * (1 + Real.cos (j * θ)) ≤ 2 := by
   have h₀ : 0 ≤ 1 + Real.cos (j * θ) := by linarith [Real.neg_one_le_cos (j * θ)]
@@ -77,15 +84,15 @@ theorem Real.one_sub_div_mul_one_add_cos_le_two (j J : ℕ) (θ : ℝ) :
 
 namespace Complex
 
-/-- The real part of `∑_{k<n} u ^ (k + 1)` is `∑_{j=1}^n re (u ^ j)`. -/
+/-- The real part of $`\sum_{k<n} u^{k + 1}` is $`\sum_{j=1}^n re (u^j)`. -/
 private theorem re_sum_range_pow_succ (u : ℂ) (n : ℕ) :
     (∑ k ∈ range n, u ^ (k + 1)).re = ∑ j ∈ Icc 1 n, (u ^ j).re := by
   induction n with
   | zero => simp
   | succ n ih => rw [sum_range_succ, add_re, ih, sum_Icc_succ_top (by omega)]
 
-/-- **Fejér's identity.** For `‖u‖ = 1`, the squared norm of `1 + u + ⋯ + u ^ J` is
-`J + 1 + 2 ∑_{j=1}^J (J + 1 - j) re (u ^ j)`. -/
+/-- *Fejér's identity.* For $`\|u\| = 1`, the squared norm of $`1 + u + \cdots + u^J` is
+$`J + 1 + 2 \sum_{j=1}^J (J + 1 - j) re (u^j)`. -/
 theorem sq_norm_sum_range_pow_of_norm_eq_one {u : ℂ} (hu : ‖u‖ = 1) (J : ℕ) :
     ‖∑ k ∈ range (J + 1), u ^ k‖ ^ 2 =
       J + 1 + 2 * ∑ j ∈ Icc 1 J, ((J : ℝ) + 1 - j) * (u ^ j).re := by
@@ -115,15 +122,16 @@ theorem sq_norm_sum_range_pow_of_norm_eq_one {u : ℂ} (hu : ‖u‖ = 1) (J : �
           push_cast
           ring
 
-/-- The unnormalized Fejér kernel `J + 1 + 2 ∑_{j=1}^J (J + 1 - j) cos (j θ)` is nonnegative. -/
+/-- The unnormalized Fejér kernel $`J + 1 + 2 \sum_{j=1}^J (J + 1 - j) \cos(j \theta)` is
+nonnegative. -/
 theorem _root_.Real.fejer_cos_sum_nonneg (J : ℕ) (θ : ℝ) :
     0 ≤ (J : ℝ) + 1 + 2 * ∑ j ∈ Icc 1 J, ((J : ℝ) + 1 - j) * Real.cos (j * θ) := by
   simp_rw [← re_exp_ofReal_mul_I_pow, ← sq_norm_sum_range_pow_of_norm_eq_one
     (norm_exp_ofReal_mul_I θ)]
   positivity
 
-/-- **Fejér positivity on the closed disc.** For `‖w‖ ≤ 1`,
-`∑_{j=1}^J (1 - j/(J+1)) re (w ^ j) ≥ -1/2`. -/
+/-- *Fejér positivity on the closed disc.* For $`\|w\| \le 1`,
+$`\sum_{j=1}^J (1 - j/(J+1)) re (w^j) \ge -1/2`. -/
 theorem neg_one_div_two_le_sum_one_sub_div_mul_re_pow (J : ℕ) {w : ℂ} (hw : ‖w‖ ≤ 1) :
     -1 / 2 ≤ ∑ j ∈ Icc 1 J, (1 - j / (J + 1 : ℝ)) * (w ^ j).re := by
   -- `1 + 2 ∑_j (1 - j/(J+1)) re (z ^ j)` is a trigonometric combination of frequencies `0, …, J`.
@@ -147,7 +155,8 @@ theorem neg_one_div_two_le_sum_one_sub_div_mul_re_pow (J : ℕ) {w : ℂ} (hw : 
     exact sum_congr rfl fun j _ ↦ by field_simp
   exact (mul_nonneg_iff_of_pos_left (by positivity : (0 : ℝ) < J + 1)).mp (by rw [hmul]; positivity)
 
-/-- The real parts of `(w e^{iθ}) ^ j` and `(w e^{-iθ}) ^ j` add up to `2 cos (j θ) re (w ^ j)`. -/
+/-- The real parts of $`(w e^{i\theta})^j` and $`(w e^{-i\theta})^j` add up to
+$`2 \cos(j \theta) \operatorname{re}(w^j)`. -/
 theorem re_mul_exp_pow_add_re_mul_exp_neg_pow (θ : ℝ) (w : ℂ) (j : ℕ) :
     ((w * exp (θ * I)) ^ j).re + ((w * exp (-θ * I)) ^ j).re =
       2 * Real.cos (j * θ) * (w ^ j).re := by
@@ -159,8 +168,8 @@ theorem re_mul_exp_pow_add_re_mul_exp_neg_pow (θ : ℝ) (w : ℂ) (j : ℕ) :
     ring_nf
   rw [← add_re, h, re_mul_ofReal, mul_comm]
 
-/-- The Fejér-weighted cosine sum is the Fejér sum at `w` plus half the Fejér sums at
-`w e^{± iθ}`. -/
+/-- The Fejér-weighted cosine sum is the Fejér sum at {lean}`w` plus half the Fejér sums at
+$`w e^{\pm i\theta}`. -/
 private theorem sum_fejer_cos_eq (J : ℕ) (θ : ℝ) (w : ℂ) :
     ∑ j ∈ Icc 1 J, (1 - j / (J + 1 : ℝ)) * (1 + Real.cos (j * θ)) * (w ^ j).re =
       ∑ j ∈ Icc 1 J, (1 - j / (J + 1 : ℝ)) * (w ^ j).re +
@@ -170,8 +179,8 @@ private theorem sum_fejer_cos_eq (J : ℕ) (θ : ℝ) (w : ℂ) :
   refine sum_congr rfl fun j _ ↦ ?_
   linear_combination -(1 - j / (J + 1 : ℝ)) / 2 * re_mul_exp_pow_add_re_mul_exp_neg_pow θ w j
 
-/-- **Fejér weights, the disc bound.** For `‖w‖ ≤ 1` and real `θ`,
-`∑_{j=1}^J (1 - j/(J+1)) (1 + cos jθ) re (w ^ j) ≥ -1`. -/
+/-- *Fejér weights, the disc bound.* For $`\|w\| \le 1` and real {lean}`θ`,
+$`\sum_{j=1}^J (1 - j/(J+1)) (1 + \cos j\theta) \operatorname{re}(w^j) \ge -1`. -/
 theorem neg_one_le_sum_one_sub_div_mul_one_add_cos_mul_re_pow (J : ℕ) (θ : ℝ) {w : ℂ}
     (hw : ‖w‖ ≤ 1) :
     -1 ≤ ∑ j ∈ Icc 1 J, (1 - j / (J + 1 : ℝ)) * (1 + Real.cos (j * θ)) * (w ^ j).re := by
@@ -183,7 +192,7 @@ theorem neg_one_le_sum_one_sub_div_mul_one_add_cos_mul_re_pow (J : ℕ) (θ : �
     neg_one_div_two_le_sum_one_sub_div_mul_re_pow J h₁,
     neg_one_div_two_le_sum_one_sub_div_mul_re_pow J h₂]
 
-/-- The Fejér weights `1 - j/(J+1)`, `1 ≤ j ≤ J`, sum to `J/2`. -/
+/-- The Fejér weights $`1 - j/(J+1)`, $`1 \le j \le J`, sum to $`J/2`. -/
 private theorem sum_Icc_one_sub_div (J : ℕ) :
     ∑ j ∈ Icc 1 J, (1 - j / (J + 1 : ℝ)) = J / 2 := by
   -- Gauss's sum `Finset.sum_range_natCast` over `range (J + 1) = Icc 0 J`, whose term at `0`
@@ -197,8 +206,8 @@ private theorem sum_Icc_one_sub_div (J : ℕ) :
   push_cast
   ring
 
-/-- **Fejér weights, the value at `e^{iθ}`.**
-`∑_{j=1}^J (1 - j/(J+1)) (1 + cos jθ) cos jθ ≥ J/4 - 3/4`. -/
+/-- *Fejér weights, the value at $`e^{i\theta}`.*
+$`\sum_{j=1}^J (1 - j/(J+1)) (1 + \cos j\theta) \cos j\theta \ge J/4 - 3/4`. -/
 theorem _root_.Real.div_four_sub_le_sum_one_sub_div_mul_one_add_cos_mul_cos (J : ℕ) (θ : ℝ) :
     (J : ℝ) / 4 - 3 / 4 ≤
       ∑ j ∈ Icc 1 J, (1 - j / (J + 1 : ℝ)) * (1 + Real.cos (j * θ)) * Real.cos (j * θ) := by

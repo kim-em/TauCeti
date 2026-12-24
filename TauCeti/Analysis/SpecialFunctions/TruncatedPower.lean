@@ -9,21 +9,24 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated powers
 
-The truncated power agrees locally with a polynomial away from its breakpoint.
-This gives the iterated derivatives in the argument, which all vanish at the breakpoint, and the
-derivative in the breakpoint
-(`TauCeti.iteratedDeriv_truncatedPower` and `TauCeti.hasDerivAt_iteratedDeriv_truncatedPower`).
-The degree-zero convention makes the function vanish at the breakpoint.
+The truncated power agrees locally with a polynomial away from its breakpoint. This gives the
+iterated derivatives in the argument, which all vanish at the breakpoint, and the derivative in the
+breakpoint ({forward}`TauCeti.iteratedDeriv_truncatedPower` and
+{forward}`TauCeti.hasDerivAt_iteratedDeriv_truncatedPower`). The degree-zero convention makes the
+function vanish at the breakpoint.
 
 ## References
 
-* L. L. Schumaker, *Spline Functions: Basic Theory*, 3rd ed., Cambridge University Press, 2007,
+* L. L. Schumaker, _Spline Functions: Basic Theory_, 3rd ed., Cambridge University Press, 2007,
   Definition 4.12.
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 5, (2.1).
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 5, (2.1).
 -/
 
 public section
@@ -34,17 +37,18 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- The truncated power `(y − x)₊ ^ k`: `(y − x) ^ k` for `y > x` and `0` for `y ≤ x`. In degree
-`0` it is the indicator function of `y > x`. -/
+/-- The truncated power $`(y - x)_+^k`: $`(y - x)^k` for $`y > x` and $`0` for $`y \le x`. In degree
+$`0` it is the indicator function of $`y > x`. -/
 def truncatedPower (x : ℝ) (k : ℕ) (y : ℝ) : ℝ :=
   if x < y then (y - x) ^ k else 0
 
-/-- The defining formula of `TauCeti.truncatedPower`. -/
+/-- The defining formula of {name}`TauCeti.truncatedPower`. -/
 theorem truncatedPower_def (x : ℝ) (k : ℕ) (y : ℝ) :
     truncatedPower x k y = if x < y then (y - x) ^ k else 0 :=
   (rfl)
 
-/-- The function `y ↦ if x < y then (y − x) ^ k else 0` is `TauCeti.truncatedPower x k`. -/
+/-- The function {lean}`fun y ↦ if x < y then (y - x) ^ k else 0` is
+{lean}`TauCeti.truncatedPower x k`. -/
 theorem fun_ite_eq_truncatedPower (x : ℝ) (k : ℕ) :
     (fun y => if x < y then (y - x) ^ k else 0) = truncatedPower x k :=
   funext fun y ↦ (truncatedPower_def x k y).symm
@@ -57,19 +61,21 @@ theorem fun_ite_eq_truncatedPower (x : ℝ) (k : ℕ) :
     truncatedPower x k y = 0 := by
   rw [truncatedPower_def, ite_eq_right h.not_gt]
 
-/-- The degree-zero truncated power is the indicator of the open ray above `x`. -/
+/-- The degree-zero truncated power is the indicator of the open ray above {lean}`x`. -/
 theorem truncatedPower_zero (x y : ℝ) :
     truncatedPower x 0 y = if x < y then 1 else 0 := by
   rcases lt_or_ge x y with h | h
   · simp [h]
   · simp [h, h.not_gt]
 
-/-- The truncated power of degree `k + 1` is the truncated power of degree `k` times `y − x`. -/
+/-- The truncated power of degree $`k + 1` is the truncated power of degree {lean}`k` times
+$`y - x`. -/
 theorem truncatedPower_succ (x : ℝ) (k : ℕ) (y : ℝ) :
     truncatedPower x (k + 1) y = (y - x) * truncatedPower x k y := by
   rcases lt_or_ge x y with h | h <;> simp [h, pow_succ']
 
-/-- Away from `x`, the truncated power agrees near `τ` with `(· − x) ^ k` or with `0`. -/
+/-- Away from {lean}`x`, the truncated power agrees near {lean}`τ` with $`(\cdot - x)^k` or with
+$`0`. -/
 theorem truncatedPower_eventuallyEq {x τ : ℝ} (hτ : τ ≠ x) (k : ℕ) :
     truncatedPower x k =ᶠ[𝓝 τ] if x < τ then fun y => (y - x) ^ k else 0 := by
   rcases hτ.lt_or_gt with h | h
@@ -78,8 +84,8 @@ theorem truncatedPower_eventuallyEq {x τ : ℝ} (hτ : τ ≠ x) (k : ℕ) :
   · filter_upwards [Ioi_mem_nhds h] with y hy
     simp [Set.mem_Ioi.mp hy, h]
 
-/-- All iterated derivatives of the truncated power vanish on `y ≤ x`, also at the breakpoint `x`,
-where the derivative is `0` whether or not the function is differentiable. -/
+/-- All iterated derivatives of the truncated power vanish on $`y \le x`, also at the breakpoint
+{lean}`x`, where the derivative is $`0` whether or not the function is differentiable. -/
 private theorem iteratedDeriv_truncatedPower_of_le {x : ℝ} (k n : ℕ) :
     ∀ τ ≤ x, iteratedDeriv n (truncatedPower x k) τ = 0 := by
   induction n with
@@ -93,8 +99,8 @@ private theorem iteratedDeriv_truncatedPower_of_le {x : ℝ} (k n : ℕ) :
         ((hasDerivWithinAt_const τ _ (0 : ℝ)).congr (fun y hy ↦ ih y (hy.trans hτ)) (ih τ hτ))
     · exact deriv_zero_of_not_differentiableAt hd
 
-/-- The iterated derivatives of the truncated power, also at the breakpoint `x`, where they are
-`0`. -/
+/-- The iterated derivatives of the truncated power, also at the breakpoint {lean}`x`, where they
+are $`0`. -/
 theorem iteratedDeriv_truncatedPower (x τ : ℝ) (k n : ℕ) :
     iteratedDeriv n (truncatedPower x k) τ =
       if x < τ then (k.descFactorial n : ℝ) * (τ - x) ^ (k - n) else 0 := by
@@ -105,7 +111,7 @@ theorem iteratedDeriv_truncatedPower (x τ : ℝ) (k n : ℕ) :
   · exact iteratedDeriv_truncatedPower_of_le k n τ (not_lt.mp h)
 
 /-- The Leibniz rule for the truncated power: the iterated derivatives of
-`(y − x)₊ ^ (k + 1) = (y − x) (y − x)₊ ^ k`. -/
+$`(y - x)_+^{k + 1} = (y - x) (y - x)_+^k`. -/
 theorem iteratedDeriv_truncatedPower_succ (x τ : ℝ) (k n : ℕ) :
     iteratedDeriv (n + 1) (truncatedPower x (k + 1)) τ =
       (τ - x) * iteratedDeriv (n + 1) (truncatedPower x k) τ +
@@ -124,8 +130,8 @@ theorem iteratedDeriv_truncatedPower_succ (x τ : ℝ) (k n : ℕ) :
       · simp
   · ring
 
-/-- Differentiating the truncated power `(y − x)₊ ^ (k + 1)` in `x` lowers its degree:
-away from `x`, `∂ₓ ∂ʸⁿ (y − x)₊ ^ (k + 1) = −(k + 1) ∂ʸⁿ (y − x)₊ ^ k`. -/
+/-- Differentiating the truncated power $`(y - x)_+^{k + 1}` in {lean}`x` lowers its degree: away
+from {lean}`x`, $`\partial_x \partial_y^n (y - x)_+^{k + 1} = -(k + 1) \partial_y^n (y - x)_+^k`. -/
 theorem hasDerivAt_iteratedDeriv_truncatedPower {x τ : ℝ} (hτ : τ ≠ x) (k n : ℕ) :
     HasDerivAt (fun x' => iteratedDeriv n (truncatedPower x' (k + 1)) τ)
       (-(k + 1) * iteratedDeriv n (truncatedPower x k) τ) x := by

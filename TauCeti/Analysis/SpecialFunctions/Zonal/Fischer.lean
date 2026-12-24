@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Analysis.MvPolynomial.Fischer
 public import TauCeti.Analysis.SpecialFunctions.Zonal.Harmonic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zonal harmonics and the Fischer pairing
 
 On harmonic homogeneous polynomials, a zonal harmonic represents evaluation at its
-axis up to a constant. For `n ≥ 2` the matrix of zonal polynomial values on the unit sphere
+axis up to a constant. For $`n \ge 2` the matrix of zonal polynomial values on the unit sphere
 is a positive multiple of a Gram matrix. In particular, summing its entries gives the
 positivity inequality used in the linear programming bound for spherical codes.
 When the sum is zero, the sum of the zonal harmonics is the zero polynomial,
 so the zonal sum vanishes at every unit vector
-(Cohn, *Packing, coding, and ground states*, Lecture 4, §5).
+(Cohn, _Packing, coding, and ground states_, Lecture 4, §5).
 
 For a zonal expansion with nonnegative coefficients in positive degrees,
-`mul_sum_sum_zonalPolynomial_nonneg` gives the nonnegativity of each such degree's
-contribution to the double sum over unit vectors.
+{forward (full := TauCeti.mul_sum_sum_zonalPolynomial_nonneg)}`mul_sum_sum_zonalPolynomial_nonneg`
+gives the nonnegativity of each such degree's contribution to the double sum over unit vectors.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace TauCeti
 
 variable {n k : ℕ}
 
-/-- The Fischer pairing with a zonal harmonic on the degree-`k` harmonic subspace
-is evaluation at its axis, scaled by `k!` times the degree-`k` coefficient of the zonal
+/-- The Fischer pairing with a zonal harmonic on the degree-{lean}`k` harmonic subspace
+is evaluation at its axis, scaled by $`k!` times the degree-{lean}`k` coefficient of the zonal
 polynomial. -/
 theorem fischerRe_zonalHarmonic {p : MvPolynomial (Fin n) ℝ}
     (hp : p ∈ harmonicSubmodule (Fin n) ℝ k) (x : EuclideanSpace ℝ (Fin n)) :
@@ -52,7 +55,7 @@ theorem fischerRe_zonalHarmonic {p : MvPolynomial (Fin n) ℝ}
       map_zero]
   · simp
 
-/-- The degree-`k` coefficient of the normalized zonal polynomial is strictly positive
+/-- The degree-{lean}`k` coefficient of the normalized zonal polynomial is strictly positive
 in dimension at least two. -/
 theorem coeff_zonalPolynomial_pos (hn : 2 ≤ n) (k : ℕ) :
     0 < (zonalPolynomial n k).coeff k := by
@@ -70,7 +73,7 @@ theorem coeff_zonalPolynomial_pos (hn : 2 ≤ n) (k : ℕ) :
 variable {C : Finset (EuclideanSpace ℝ (Fin n))}
 
 /-- The Fischer squared norm of the sum of zonal harmonics is the double zonal sum
-scaled by the degree-`k` coefficient times `k!`. -/
+scaled by the degree-{lean}`k` coefficient times $`k!`. -/
 theorem fischerRe_sum_zonalHarmonic_self (hn : 2 ≤ n) (k : ℕ) (hC : ∀ x ∈ C, ‖x‖ = 1) :
     fischerRe (∑ x ∈ C, zonalHarmonic n k x) (∑ x ∈ C, zonalHarmonic n k x) =
       (zonalPolynomial n k).coeff k * k.factorial *
@@ -81,7 +84,7 @@ theorem fischerRe_sum_zonalHarmonic_self (hn : 2 ≤ n) (k : ℕ) (hC : ∀ x �
     eval_zonalHarmonic hn k x (hC y hy)]
 
 /-- The sum of a normalized zonal polynomial over ordered pairs of unit vectors
-is nonnegative, in every degree. In dimension one the polynomial is constant `1`. -/
+is nonnegative, in every degree. In dimension one the polynomial is constant $`1`. -/
 theorem sum_sum_zonalPolynomial_nonneg (k : ℕ)
     {C : Finset (EuclideanSpace ℝ (Fin n))} (hC : ∀ x ∈ C, ‖x‖ = 1) :
     0 ≤ ∑ x ∈ C, ∑ y ∈ C, (zonalPolynomial n k).eval ⟪x, y⟫_ℝ := by
@@ -140,7 +143,7 @@ theorem sum_sum_eval_eq_of_zonalPolynomial {d : ℕ} {c : ℕ → ℝ} {h : Poly
   rw [sum_range_succ']
   simp [sq]
 
-/-- For unit vectors and coefficients nonnegative in degrees `1` through `d`, each
+/-- For unit vectors and coefficients nonnegative in degrees $`1` through {lean}`d`, each
 weighted double zonal sum in these degrees is nonnegative. -/
 theorem mul_sum_sum_zonalPolynomial_nonneg {d : ℕ} {c : ℕ → ℝ}
     {S : Finset (EuclideanSpace ℝ (Fin n))} (hS : ∀ x ∈ S, ‖x‖ = 1)

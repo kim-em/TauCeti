@@ -12,126 +12,146 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary bounds for the real logarithm
 
-From `log x ≤ x - 1` for `x > 0` (`Real.log_le_sub_one_of_pos`) applied at `x = 2`, `x / 2`, and
-`η * x`, one obtains `log 4 = 2 log 2 ≤ 2`, `log x / x ≤ 1 / 2` for every real `x ≥ 0` (holding at
-`x = 0` via `0 / 0 = 0`), and the scaled tangent-line bound `log x ≤ η * x - log η - 1` for every
-`x > 0` and slope `η > 0`. The first compares explicit prime-counting constants involving `log 4`
-with rational constants, the second bounds the contribution `log p / p` of a single prime at a
-real cutoff `x` when passing between inclusive and strict prime sums, and the third bounds
-logarithmic growth linearly with arbitrarily small slope `η`. Against a power instead,
-Mathlib's `log x ≤ x ^ ε / ε` gives `ε log x · x ^ (-ε) ≤ 1` for `x ≥ 0` and every real `ε`
-(`Real.mul_log_mul_rpow_neg_le_one`), which turns a bound `≫ 1 / log q` into the power form
-`≫ ε q ^ (-ε)` with a constant independent of `ε`. Conversely, `e < 3` yields
-`1 < log x` for every `x ≥ 3` (`Real.one_lt_log_of_three_le`). From `e² < (3 / 2) ^ 5`
-(Mathlib's `Real.exp_one_lt_d9`) one obtains `log (3 / 2) > 2 / 5`
-(`Real.two_fifths_lt_log_three_halves`), which locates the zero of the unoffset logarithmic
-integral below `3 / 2`.
+From $`\log x \le x - 1` for $`x > 0` ({name}`Real.log_le_sub_one_of_pos`) applied at $`x = 2`,
+$`x / 2`, and $`\eta \cdot x`, one obtains $`\log 4 = 2 \log 2 \le 2`, $`\log x / x \le 1 / 2` for
+every real $`x \ge 0` (holding at $`x = 0` via $`0 / 0 = 0`), and the scaled tangent-line bound
+$`\log x \le \eta \cdot x - \log \eta - 1` for every $`x > 0` and slope $`\eta > 0`. The first
+compares explicit prime-counting constants involving $`\log 4` with rational constants, the second
+bounds the contribution $`\log p / p` of a single prime at a real cutoff $`x` when passing between
+inclusive and strict prime sums, and the third bounds logarithmic growth linearly with arbitrarily
+small slope $`\eta`. Against a power instead, Mathlib's $`\log x \le x^{\varepsilon} / \varepsilon`
+gives $`\varepsilon \log x \cdot x^{-\varepsilon} \le 1` for $`x \ge 0` and every real
+$`\varepsilon` ({forward}`Real.mul_log_mul_rpow_neg_le_one`), which turns a bound $`\gg 1 / \log q`
+into the power form $`\gg \varepsilon q^{-\varepsilon}` with a constant independent of
+$`\varepsilon`. Conversely, $`e < 3` yields $`1 < \log x` for every $`x \ge 3`
+({forward}`Real.one_lt_log_of_three_le`). From $`e^2 < (3 / 2)^5` (Mathlib's
+{name}`Real.exp_one_lt_d9`) one obtains $`\log (3 / 2) > 2 / 5`
+({forward}`Real.two_fifths_lt_log_three_halves`), which locates the zero of the unoffset logarithmic
+integral below $`3 / 2`.
 
-This file also records the explicit decimal lower bounds `0.4054 < log (3 / 2)`,
-`1.9365 < log 7`, `2.302585 < log 10` and `5.3459 < log 210`, and the numerical enclosure
-`-0.366513 ≤ log (log 2) ≤ -0.366512` for the iterated logarithm at `2`, used in
+This file also records the explicit decimal lower bounds $`0.4054 < \log (3 / 2)`,
+$`1.9365 < \log 7`, $`2.302585 < \log 10` and $`5.3459 < \log 210`, and the numerical enclosure
+$`-0.366513 \le \log (\log 2) \le -0.366512` for the iterated logarithm at $`2`, used in
 logarithmic-integral estimates.
 
-Near `1` from below, `|log x| ≤ 2 (1 - x)` for `1 / 2 ≤ x ≤ 1`
-(`Real.abs_log_le_two_mul_one_sub`), which turns exponential decay of `1 - x` into exponential
-decay of `log x`, as for the modulus `|α|²` of a section tending to one. For every `x ≤ 1` the
-truncation `min (-log x) 1` obeys the same bound (`Real.min_neg_log_one_le_two_mul_one_sub`),
-which compares the truncated logarithm of `|α|²` with the defect `1 - |α|²`.
+Near $`1` from below, $`|\log x| \le 2 (1 - x)` for $`1 / 2 \le x \le 1`
+({forward}`Real.abs_log_le_two_mul_one_sub`), which turns exponential decay of $`1 - x` into
+exponential decay of $`\log x`, as for the modulus $`|\alpha|^2` of a section tending to one. For
+every $`x \le 1` the truncation {forward_lean (ns := Real)}`min (-log x) 1` obeys the same bound
+({forward}`Real.min_neg_log_one_le_two_mul_one_sub`), which compares the truncated logarithm of
+$`|\alpha|^2` with the defect $`1 - |\alpha|^2`.
 
-`Real.neg_log_le_sqrt_two_div` bounds `-log x` by `sqrt (2 / x)` for every `x ≥ 0`,
-including the totalized value at zero. `Real.posLog_le_sqrt_two_mul_abs` bounds
-`posLog x` by `sqrt (2 * |x|)` for every real `x`.
-Applied to reciprocal distances, these inequalities dominate logarithmic singularities by
-inverse-square-root kernels. Their integrals control dyadic averages and the choice of circles
-in Hadamard minimum-modulus estimates.
+{forward}`Real.neg_log_le_sqrt_two_div` bounds $`-\log x` by
+{forward_lean (ns := Real)}`sqrt (2 / x)` for every $`x \ge 0`, including the totalized value at
+zero. {forward}`Real.posLog_le_sqrt_two_mul_abs` bounds {forward_lean (ns := Real)}`posLog x` by
+{forward_lean (ns := Real)}`sqrt (2 * |x|)` for every real $`x`. Applied to reciprocal distances,
+these inequalities dominate logarithmic singularities by inverse-square-root kernels. Their
+integrals control dyadic averages and the choice of circles in Hadamard minimum-modulus estimates.
 
-`Real.sq_log_mul_exp_one_le_sixteen_mul_sqrt` squares `e y ≤ exp y` (`Real.exp_one_mul_le_exp`)
-at `y = log x / 4`: since `L² e^{−L/2}` peaks at `L = 4` with value `16 / e²`, the square of the
-logarithm is at most `16 √x / e²` for `x ≥ 1`. This bounds the prime powers that are not primes
-in explicit prime-counting estimates.
+{forward}`Real.sq_log_mul_exp_one_le_sixteen_mul_sqrt` squares $`e y \le \exp y`
+({name}`Real.exp_one_mul_le_exp`) at $`y = \log x / 4`: since $`L^2 e^{-L/2}` peaks at $`L = 4` with
+value $`16 / e^2`, the square of the logarithm is at most $`16 \sqrt{x} / e^2` for $`x \ge 1`. This
+bounds the prime powers that are not primes in explicit prime-counting estimates.
 
-In the other direction, a small logarithm bounds a power from above: if `log z ≤ L` and
-`n L ≤ ε` with `0 ≤ ε ≤ 1 / 2`, then `z^n ≤ 1 + 2 ε` for every real `z`
-(`TauCeti.pow_le_one_add_two_mul_of_log_le`), since `z^n ≤ |z^n| ≤ exp (n log z)`
-(`Real.abs_rpow_le_exp_log_mul`) and `exp ε ≤ 1 / (1 - ε) ≤ 1 + 2 ε`. This bounds the powers
-`ζ(s)^n` of a zeta function whose logarithm is bounded by an exponentially decaying function of
-`s`.
+In the other direction, a small logarithm bounds a power from above: if $`\log z \le L` and
+$`n L \le \varepsilon` with $`0 \le \varepsilon \le 1 / 2`, then $`z^n \le 1 + 2 \varepsilon` for
+every real $`z` ({forward}`TauCeti.pow_le_one_add_two_mul_of_log_le`), since
+$`z^n \le |z^n| \le \exp (n \log z)` ({name}`Real.abs_rpow_le_exp_log_mul`) and
+$`\exp \varepsilon \le 1 / (1 - \varepsilon) \le 1 + 2 \varepsilon`. This bounds the powers
+$`\zeta(s)^n` of a zeta function whose logarithm is bounded by an exponentially decaying function of
+$`s`.
 
-At the stretched-exponential scale `a = x · exp (x ^ ε)`, the logarithm `log (2 a)` is
-`log 2 + log x + x ^ ε`, and each term is at most `x ^ (1 + ε)` for `x ≥ 1` and `ε ≥ 0`, so
-`log (2 a) ≤ 3 x ^ (1 + ε)` (`Real.log_two_mul_mul_exp_rpow_le`).
+At the stretched-exponential scale $`a = x \cdot \exp (x^{\varepsilon})`, the logarithm
+$`\log (2 a)` is $`\log 2 + \log x + x^{\varepsilon}`, and each term is at most
+$`x^{1 + \varepsilon}` for $`x \ge 1` and $`\varepsilon \ge 0`, so
+$`\log (2 a) \le 3 x^{1 + \varepsilon}` ({forward}`Real.log_two_mul_mul_exp_rpow_le`).
 
-In base two, the concave function `t ↦ logb 2 (1 + t)` lies above its chord from `(0, 0)` to
-`(1, 1)` and is at least `1` for `t ≥ 1`, so `min 1 t ≤ logb 2 (1 + t)` for every `t ≥ 0`
-(`Real.min_one_le_logb_two_one_add`). Both sides agree at `t = 1`, so the bound fails for every
-base above `2`. It pays for the new edges when two fibres merge in the edge-isoperimetric
+In base two, the concave function {lean}`fun t : ℝ => Real.logb 2 (1 + t)` lies above its chord from
+$`(0, 0)` to $`(1, 1)` and is at least $`1` for $`t \ge 1`, so
+{forward_lean (ns := Real)}`min 1 t ≤ logb 2 (1 + t)` for every $`t \ge 0`
+({forward}`Real.min_one_le_logb_two_one_add`). Both sides agree at $`t = 1`, so the bound fails for
+every base above $`2`. It pays for the new edges when two fibres merge in the edge-isoperimetric
 inequality on the Boolean cube.
 
-For `x ≥ 0`, `log (1 + x)` lies below its cubic Taylor polynomial `x - x² / 2 + x³ / 3`
-(`Real.log_one_add_le_cubic`): the difference vanishes at `0` and has derivative
-`x³ / (1 + x) ≥ 0`. It turns the rate `x - log (1 + x)` of the upper chi-squared tail into the
-polynomial rate `x² / 2 - x³ / 3`.
+For $`x \ge 0`, $`\log (1 + x)` lies below its cubic Taylor polynomial $`x - x^2 / 2 + x^3 / 3`
+({forward}`Real.log_one_add_le_cubic`): the difference vanishes at $`0` and has derivative
+$`x^3 / (1 + x) \ge 0`. It turns the rate $`x - \log (1 + x)` of the upper chi-squared tail into the
+polynomial rate $`x^2 / 2 - x^3 / 3`.
 
 ## Main results
 
-* `Real.log_two_le_one`: `log 2 ≤ 1`.
-* `Real.one_lt_log_of_three_le`: `1 < log x` for `3 ≤ x`.
-* `Real.log_four_le_two`: `log 4 ≤ 2`.
-* `Real.two_fifths_lt_log_three_halves`: `2 / 5 < log (3 / 2)`.
-* `Real.log_div_self_le_half`: `log x / x ≤ 1 / 2` for every nonnegative real `x`.
-* `Real.log_le_mul_sub_log_sub_one`: `log x ≤ η * x - log η - 1` for `x > 0` and `η > 0`.
-* `Real.mul_log_mul_rpow_neg_le_one`: `ε log x · x ^ (-ε) ≤ 1` for `x ≥ 0` and every real `ε`.
-* `Real.log_one_add_le_cubic`: `log (1 + x) ≤ x - x² / 2 + x³ / 3` for `x ≥ 0`.
-* `TauCeti.lt_log_three_halves`: `0.4054 < log (3 / 2)`.
-* `TauCeti.lt_log_seven` and `TauCeti.lt_log_ten`: `1.9365 < log 7` and `2.302585 < log 10`.
-* `TauCeti.lt_log_two_hundred_ten`: `5.3459 < log 210`.
-* `TauCeti.le_log_log_two` and `TauCeti.log_log_two_le`: `-0.366513 ≤ log (log 2) ≤ -0.366512`.
-* `Real.abs_log_le_two_mul_one_sub`: `|log x| ≤ 2 (1 - x)` for `1 / 2 ≤ x ≤ 1`.
-* `Real.min_neg_log_one_le_two_mul_one_sub`: `min (-log x) 1 ≤ 2 (1 - x)` for `x ≤ 1`.
-* `Real.neg_log_le_sqrt_two_div`: `-log x ≤ sqrt (2 / x)` for every nonnegative real `x`.
-* `Real.posLog_le_sqrt_two_mul_abs`: `posLog x ≤ sqrt (2 * |x|)` for every real `x`.
-* `Real.sq_log_mul_exp_one_le_sixteen_mul_sqrt`: `(log x · e)² ≤ 16 √x` for `x ≥ 1`.
-* `Real.mul_log_natCast_div_le_log_of_pow_le_mul_pow`: a logarithmic bound from a
+* {forward}`Real.log_two_le_one`: $`\log 2 \le 1`.
+* {forward}`Real.one_lt_log_of_three_le`: $`1 < \log x` for $`3 \le x`.
+* {forward}`Real.log_four_le_two`: $`\log 4 \le 2`.
+* {forward}`Real.two_fifths_lt_log_three_halves`: $`2 / 5 < \log (3 / 2)`.
+* {forward}`Real.log_div_self_le_half`: $`\log x / x \le 1 / 2` for every nonnegative real $`x`.
+* {forward}`Real.log_le_mul_sub_log_sub_one`: $`\log x \le \eta \cdot x - \log \eta - 1` for
+  $`x > 0` and $`\eta > 0`.
+* {forward}`Real.mul_log_mul_rpow_neg_le_one`: $`\varepsilon \log x \cdot x^{-\varepsilon} \le 1`
+  for $`x \ge 0` and every real $`\varepsilon`.
+* {forward}`Real.log_one_add_le_cubic`: $`\log (1 + x) \le x - x^2 / 2 + x^3 / 3` for $`x \ge 0`.
+* {forward}`TauCeti.lt_log_three_halves`: $`0.4054 < \log (3 / 2)`.
+* {forward}`TauCeti.lt_log_seven` and {forward}`TauCeti.lt_log_ten`: $`1.9365 < \log 7` and
+  $`2.302585 < \log 10`.
+* {forward}`TauCeti.lt_log_two_hundred_ten`: $`5.3459 < \log 210`.
+* {forward}`TauCeti.le_log_log_two` and {forward}`TauCeti.log_log_two_le`:
+  $`-0.366513 \le \log (\log 2) \le -0.366512`.
+* {forward}`Real.abs_log_le_two_mul_one_sub`: $`|\log x| \le 2 (1 - x)` for $`1 / 2 \le x \le 1`.
+* {forward}`Real.min_neg_log_one_le_two_mul_one_sub`: $`\min(-\log x, 1) \le 2 (1 - x)` for
+  $`x \le 1`.
+* {forward}`Real.neg_log_le_sqrt_two_div`: {forward_lean (ns := Real)}`-log x ≤ sqrt (2 / x)` for
+  every nonnegative real $`x`.
+* {forward}`Real.posLog_le_sqrt_two_mul_abs`: {forward_lean (ns := Real)}`posLog x ≤ sqrt (2 * |x|)`
+  for every real $`x`.
+* {forward}`Real.sq_log_mul_exp_one_le_sixteen_mul_sqrt`: $`(\log x \cdot e)^2 \le 16 \sqrt{x}` for
+  $`x \ge 1`.
+* {forward}`Real.mul_log_natCast_div_le_log_of_pow_le_mul_pow`: a logarithmic bound from a
   cross-multiplied comparison of natural powers.
-* `TauCeti.pow_le_one_add_two_mul_of_log_le`: `z^n ≤ 1 + 2 ε` when `log z ≤ L`, `n L ≤ ε` and
-  `0 ≤ ε ≤ 1 / 2`.
-* `Real.log_sub_one_div_le_log`: `log a - 1 / m ≤ log m` for `0 ≤ m` and `0 ≤ a ≤ m + 1`.
-* `TauCeti.pow_le_of_mul_log_le_log`: a natural power bound from a logarithmic comparison.
-* `TauCeti.log_add_sub_log_le_log_one_add`: `log (T + r) - log T ≤ log (1 + r)` for `T ≥ 1` and
-  `r ≥ 0`.
-* `TauCeti.log_add_sub_log_le_two_mul_log`: `log (T + r) - log T ≤ 2 log r` for `T ≥ 1` and
-  `log r ≥ 1`.
-* `Real.log_two_mul_mul_exp_rpow_le`: `log (2 x exp (x ^ ε)) ≤ 3 x ^ (1 + ε)` for `x ≥ 1` and
-  `ε ≥ 0`.
-* `Real.min_one_le_logb_two_one_add`: `min 1 t ≤ logb 2 (1 + t)` for `t ≥ 0`.
-* `Real.neg_two_le_mul_log_one_add_div`: `-2 ≤ t * log (1 + (z - 1) / t)` for `0 ≤ z` and
-  `2 ≤ t`.
+* {forward}`TauCeti.pow_le_one_add_two_mul_of_log_le`: $`z^n \le 1 + 2 \varepsilon` when
+  $`\log z \le L`, $`n L \le \varepsilon` and $`0 \le \varepsilon \le 1 / 2`.
+* {forward}`Real.log_sub_one_div_le_log`: $`\log a - 1 / m \le \log m` for $`0 \le m` and
+  $`0 \le a \le m + 1`.
+* {forward}`TauCeti.pow_le_of_mul_log_le_log`: a natural power bound from a logarithmic comparison.
+* {forward}`TauCeti.log_add_sub_log_le_log_one_add`: $`\log (T + r) - \log T \le \log (1 + r)` for
+  $`T \ge 1` and $`r \ge 0`.
+* {forward}`TauCeti.log_add_sub_log_le_two_mul_log`: $`\log (T + r) - \log T \le 2 \log r` for
+  $`T \ge 1` and $`\log r \ge 1`.
+* {forward}`Real.log_two_mul_mul_exp_rpow_le`:
+  $`\log (2 x \exp (x^{\varepsilon})) \le 3 x^{1 + \varepsilon}` for $`x \ge 1` and
+  $`\varepsilon \ge 0`.
+* {forward}`Real.min_one_le_logb_two_one_add`: {forward_lean (ns := Real)}`min 1 t ≤ logb 2 (1 + t)`
+  for $`t \ge 0`.
+* {forward}`Real.neg_two_le_mul_log_one_add_div`: $`-2 \le t \cdot \log (1 + (z - 1) / t)` for
+  $`0 \le z` and $`2 \le t`.
 -/
 
 public section
 
 namespace Real
 
-/-- The natural logarithm of `2` is at most `1`. -/
+/-- The natural logarithm of $`2` is at most $`1`. -/
 theorem log_two_le_one : log 2 ≤ 1 :=
   (log_le_sub_one_of_pos zero_lt_two).trans (by norm_num)
 
-/-- For `x ≥ 3`, `1 < log x`. -/
+/-- For $`x \ge 3`, {lean}`1 < log x`. -/
 theorem one_lt_log_of_three_le {x : ℝ} (hx : 3 ≤ x) : 1 < log x :=
   (lt_log_iff_exp_lt (by linarith)).mpr (exp_one_lt_three.trans_le hx)
 
-/-- The natural logarithm of `4` is at most `2`. -/
+/-- The natural logarithm of $`4` is at most $`2`. -/
 theorem log_four_le_two : log 4 ≤ 2 := by
   have h4 : (4 : ℝ) = 2 ^ 2 := by norm_num
   rw [h4, log_pow]
   norm_num
   linarith [log_two_le_one]
 
-/-- `2 / 5 < log (3 / 2)`, from `e² < (3 / 2) ^ 5` and `e < 2.7182818286`. -/
+/-- {lean}`2 / 5 < log (3 / 2)`, from $`e^2 < (3 / 2)^5` and $`e < 2.7182818286`. -/
 theorem two_fifths_lt_log_three_halves : (2 / 5 : ℝ) < log (3 / 2) := by
   rw [lt_log_iff_exp_lt (by norm_num)]
   refine (pow_lt_pow_iff_left₀ (exp_pos _).le (by norm_num) (by norm_num : (5 : ℕ) ≠ 0)).1 ?_
@@ -140,7 +160,8 @@ theorem two_fifths_lt_log_three_halves : (2 / 5 : ℝ) < log (3 / 2) := by
   have h0 := (exp_pos 1).le
   nlinarith
 
-/-- For every nonnegative real `x`, `log x / x ≤ 1 / 2` (holding at `x = 0` via `0 / 0 = 0`). -/
+/-- For every nonnegative real {lean}`x`, {lean}`log x / x ≤ 1 / 2` (holding at $`x = 0` via
+$`0 / 0 = 0`). -/
 theorem log_div_self_le_half {x : ℝ} (hx : 0 ≤ x) : log x / x ≤ 1 / 2 := by
   rcases eq_or_lt_of_le hx with rfl | hx
   · norm_num
@@ -149,17 +170,18 @@ theorem log_div_self_le_half {x : ℝ} (hx : 0 ≤ x) : log x / x ≤ 1 / 2 := b
   rw [div_le_iff₀ hx]
   linarith [log_le_sub_one_of_pos zero_lt_two]
 
-/-- For `x > 0` and any positive slope `η > 0`, `log x ≤ η * x - log η - 1`. This is the
-tangent-line inequality `log (η * x) ≤ η * x - 1` rearranged for `log x`. -/
+/-- For $`x > 0` and any positive slope $`\eta > 0`, {lean}`log x ≤ η * x - log η - 1`. This is the
+tangent-line inequality {lean}`log (η * x) ≤ η * x - 1` rearranged for {lean}`log x`. -/
 theorem log_le_mul_sub_log_sub_one {x η : ℝ} (hx : 0 < x) (hη : 0 < η) :
     log x ≤ η * x - log η - 1 := by
   have h := log_le_sub_one_of_pos (mul_pos hη hx)
   rw [log_mul hη.ne' hx.ne'] at h
   linarith
 
-/-- For `x ≥ 0` and every real `ε`, `ε log x · x ^ (-ε) ≤ 1`. For `ε > 0` this is
-`log x ≤ x ^ ε / ε` (`Real.log_le_rpow_div`) multiplied by `ε x ^ (-ε)`; the case `ε < 0` is the
-case `-ε` at `x⁻¹`, and at `ε = 0` the left side vanishes. -/
+/-- For $`x \ge 0` and every real {lean}`ε`, $`\varepsilon \log x \cdot x^{-\varepsilon} \le 1`. For
+$`\varepsilon > 0` this is {lean}`log x ≤ x ^ ε / ε` ({name}`Real.log_le_rpow_div`) multiplied by
+$`\varepsilon x^{-\varepsilon}`; the case $`\varepsilon < 0` is the case $`-\varepsilon` at
+$`x^{-1}`, and at $`\varepsilon = 0` the left side vanishes. -/
 theorem mul_log_mul_rpow_neg_le_one (ε : ℝ) {x : ℝ} (hx : 0 ≤ x) :
     ε * log x * x ^ (-ε) ≤ 1 := by
   have key {y δ : ℝ} (hy : 0 ≤ y) (hδ : 0 < δ) : δ * log y * y ^ (-δ) ≤ 1 := by
@@ -174,7 +196,8 @@ theorem mul_log_mul_rpow_neg_le_one (ε : ℝ) {x : ℝ} (hx : 0 ≤ x) :
   · simp
   · exact key hx hε
 
-/-- For `x ≥ 0`, `log (1 + x)` is at most its cubic Taylor polynomial `x - x² / 2 + x³ / 3`. -/
+/-- For $`x \ge 0`, {lean}`log (1 + x)` is at most its cubic Taylor polynomial
+$`x - x^2 / 2 + x^3 / 3`. -/
 theorem log_one_add_le_cubic {x : ℝ} (hx : 0 ≤ x) :
     log (1 + x) ≤ x - x ^ 2 / 2 + x ^ 3 / 3 := by
   -- The difference vanishes at `0` and has derivative `t ^ 3 / (1 + t) ≥ 0` for `t ≥ 0`.
@@ -198,8 +221,8 @@ theorem log_one_add_le_cubic {x : ℝ} (hx : 0 ≤ x) :
   norm_num at this
   linarith
 
-/-- Near `1` from below the logarithm is controlled by the distance to `1`: for `1 / 2 ≤ x ≤ 1`,
-`|log x| ≤ 2 (1 - x)`. -/
+/-- Near $`1` from below the logarithm is controlled by the distance to $`1`: for
+$`1 / 2 \le x \le 1`, $`|\log x| \le 2 (1 - x)`. -/
 theorem abs_log_le_two_mul_one_sub {x : ℝ} (hx : 1 / 2 ≤ x) (hx₁ : x ≤ 1) :
     |log x| ≤ 2 * (1 - x) := by
   have hx₀ : 0 < x := by linarith
@@ -209,8 +232,8 @@ theorem abs_log_le_two_mul_one_sub {x : ℝ} (hx : 1 / 2 ≤ x) (hx₁ : x ≤ 1
   rw [abs_of_nonpos (log_nonpos hx₀.le hx₁)]
   nlinarith
 
-/-- For every `x ≤ 1`, the truncation of `-log x` at height one is controlled by the distance
-to `1`: `min (-log x) 1 ≤ 2 (1 - x)`. For `x ≤ 0` the right side is at least `2`. -/
+/-- For every $`x \le 1`, the truncation of $`-\log x` at height one is controlled by the distance
+to $`1`: $`\min(-\log x, 1) \le 2 (1 - x)`. For $`x \le 0` the right side is at least $`2`. -/
 theorem min_neg_log_one_le_two_mul_one_sub {x : ℝ} (hx₁ : x ≤ 1) :
     min (-log x) 1 ≤ 2 * (1 - x) := by
   rcases le_or_gt x 0 with hx | hx
@@ -254,7 +277,8 @@ theorem posLog_le_sqrt_two_mul_abs (x : ℝ) : Real.posLog x ≤ Real.sqrt (2 * 
   simpa only [Real.log_inv, neg_neg, div_inv_eq_mul, Real.log_abs] using
     (neg_log_le_sqrt_two_div (inv_nonneg.mpr (abs_nonneg x)))
 
-/-- For `x ≥ 1`, `(log x · e)² ≤ 16 √x`: the maximum of `L² e^{−L/2}` is `16/e²`, at `L = 4`. -/
+/-- For $`x \ge 1`, $`(\log x \cdot e)^2 \le 16 \sqrt{x}`: the maximum of $`L^2 e^{-L/2}` is
+$`16/e^2`, at $`L = 4`. -/
 theorem sq_log_mul_exp_one_le_sixteen_mul_sqrt {x : ℝ} (hx : 1 ≤ x) :
     (log x * exp 1) ^ 2 ≤ 16 * √x := by
   have hsqrt : √x = exp (log x / 4) ^ 2 := by
@@ -285,8 +309,8 @@ theorem mul_log_natCast_div_le_log_of_pow_le_mul_pow {p q m N : ℕ} {a : ℝ}
       (log_nonpos (div_nonneg (Nat.cast_nonneg p) (Nat.cast_nonneg q)) (le_of_not_ge h))).trans
       (log_natCast_nonneg N)
 
-/-- The logarithm grows by at most `1 / m` over a step of length one: for `0 ≤ m` and
-`0 ≤ a ≤ m + 1`, `log a - 1 / m ≤ log m`. At `m = 0` this reads `log a ≤ 0`. -/
+/-- The logarithm grows by at most $`1 / m` over a step of length one: for $`0 \le m` and
+$`0 \le a \le m + 1`, {lean}`log a - 1 / m ≤ log m`. At $`m = 0` this reads {lean}`log a ≤ 0`. -/
 theorem log_sub_one_div_le_log {a m : ℝ} (ha : 0 ≤ a) (hm : 0 ≤ m) (h : a ≤ m + 1) :
     log a - 1 / m ≤ log m := by
   rcases hm.eq_or_lt with rfl | hm
@@ -302,9 +326,9 @@ theorem log_sub_one_div_le_log {a m : ℝ} (ha : 0 ≤ a) (hm : 0 ≤ m) (h : a 
     linarith
   linarith
 
-/-- At the stretched-exponential scale `x * exp (x ^ ε)`, for `1 ≤ x` and `0 ≤ ε`, the logarithm of
-twice the scale is at most `3 * x ^ (1 + ε)`: each of `log 2`, `log x` and `x ^ ε` is at most
-`x ^ (1 + ε)`. -/
+/-- At the stretched-exponential scale {lean}`x * exp (x ^ ε)`, for $`1 \le x` and
+$`0 \le \varepsilon`, the logarithm of twice the scale is at most $`3 \cdot x^{1 + \varepsilon}`:
+each of {lean}`log 2`, {lean}`log x` and $`x^{\varepsilon}` is at most $`x^{1 + \varepsilon}`. -/
 theorem log_two_mul_mul_exp_rpow_le {ε x : ℝ} (hε : 0 ≤ ε) (hx : 1 ≤ x) :
     log (2 * (x * exp (x ^ ε))) ≤ 3 * x ^ (1 + ε) := by
   have hx₀ : 0 < x := zero_lt_one.trans_le hx
@@ -317,9 +341,9 @@ theorem log_two_mul_mul_exp_rpow_le {ε x : ℝ} (hε : 0 ≤ ε) (hx : 1 ≤ x)
     le_mul_of_one_le_left (zero_le_one.trans hy) hx,
     one_le_mul_of_one_le_of_one_le hx hy]
 
-/-- The chord bound `min 1 t ≤ logb 2 (1 + t)` for `0 ≤ t`: on `[0, 1]` the concave function
-`t ↦ logb 2 (1 + t)` lies above its chord from `(0, 0)` to `(1, 1)`, and it is at least `1` for
-`t ≥ 1`. -/
+/-- The chord bound {lean}`min 1 t ≤ logb 2 (1 + t)` for $`0 \le t`: on $`[0, 1]` the concave
+function {lean}`fun t : ℝ => Real.logb 2 (1 + t)` lies above its chord from $`(0, 0)` to $`(1, 1)`,
+and it is at least $`1` for $`t \ge 1`. -/
 theorem min_one_le_logb_two_one_add {t : ℝ} (ht : 0 ≤ t) : min 1 t ≤ logb 2 (1 + t) := by
   rcases le_total t 1 with h | h
   · rw [min_eq_right h, logb, le_div_iff₀ (log_pos one_lt_two)]
@@ -332,7 +356,8 @@ theorem min_one_le_logb_two_one_add {t : ℝ} (ht : 0 ≤ t) : min 1 t ≤ logb 
     exact (logb_self_eq_one one_lt_two).symm.le.trans
       (logb_le_logb_of_le one_lt_two two_pos (by linarith))
 
-/-- For `0 ≤ z` and `2 ≤ t`, the quantity `t * log (1 + (z - 1) / t)` is at least `-2`. -/
+/-- For $`0 \le z` and $`2 \le t`, the quantity {lean}`t * log (1 + (z - 1) / t)` is at least $`-2`.
+-/
 theorem neg_two_le_mul_log_one_add_div {z t : ℝ} (hz : 0 ≤ z) (ht : 2 ≤ t) :
     -2 ≤ t * log (1 + (z - 1) / t) := by
   have ht0 : 0 < t := by linarith
@@ -358,17 +383,18 @@ namespace TauCeti
 
 open _root_.Real
 
-/-- Shifting by `r ≥ 0` raises the logarithm of `T ≥ 1` by at most `log (1 + r)`:
-`log (T + r) - log T ≤ log (1 + r)`, since `T + r ≤ T (1 + r)`. -/
+/-- Shifting by $`r \ge 0` raises the logarithm of $`T \ge 1` by at most {lean}`log (1 + r)`:
+{lean}`log (T + r) - log T ≤ log (1 + r)`, since $`T + r \le T (1 + r)`. -/
 theorem log_add_sub_log_le_log_one_add {T r : ℝ} (hT : 1 ≤ T) (hr : 0 ≤ r) :
     log (T + r) - log T ≤ log (1 + r) := by
   have hT0 : 0 < T := one_pos.trans_le hT
   rw [sub_le_iff_le_add, ← log_mul (by positivity) hT0.ne']
   exact log_le_log (by positivity) (by nlinarith)
 
-/-- For `T ≥ 1` and `log r ≥ 1`,
-`log (T + r) - log T ≤ log (1 + |r|) ≤ log |r| + log 2 ≤ 2 log r`, as `log 2 < 1`. No sign condition
-on `r` is needed, since `log r = log |r|` and `|T + r| ≤ T + |r|`. -/
+/-- For $`T \ge 1` and {lean}`log r ≥ 1`,
+$`\log (T + r) - \log T \le \log (1 + |r|) \le \log |r| + \log 2 \le 2 \log r`, as
+{lean}`log 2 < 1`. No sign condition on {lean}`r` is needed, since {lean}`log r = log |r|` and
+$`|T + r| \le T + |r|`. -/
 theorem log_add_sub_log_le_two_mul_log {T r : ℝ} (hT : 1 ≤ T) (hlog : 1 ≤ log r) :
     log (T + r) - log T ≤ 2 * log r := by
   have h := log_one_add_le_posLog (x := |r|)
@@ -382,8 +408,9 @@ theorem log_add_sub_log_le_two_mul_log {T r : ℝ} (hT : 1 ≤ T) (hlog : 1 ≤ 
   linarith [log_add_sub_log_le_log_one_add hT (abs_nonneg r),
     log_lt_sub_one_of_pos two_pos (by norm_num)]
 
-/-- **A power with a small logarithm is at most `1 + 2 ε`.** For every real `z`, if `log z ≤ L`
-and `n L ≤ ε` with `0 ≤ ε ≤ 1 / 2`, then `z^n ≤ 1 + 2 ε`. -/
+/-- *A power with a small logarithm is at most $`1 + 2 \varepsilon`.* For every real {lean}`z`, if
+{lean}`log z ≤ L` and $`n L \le \varepsilon` with $`0 \le \varepsilon \le 1 / 2`, then
+$`z^n \le 1 + 2 \varepsilon`. -/
 theorem pow_le_one_add_two_mul_of_log_le {z L ε : ℝ} {n : ℕ} (hzL : log z ≤ L) (hL : n * L ≤ ε)
     (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 2) : z ^ n ≤ 1 + 2 * ε := by
   have h := abs_rpow_le_exp_log_mul z n
@@ -396,8 +423,8 @@ theorem pow_le_one_add_two_mul_of_log_le {z L ε : ℝ} {n : ℕ} (hzL : log z �
       rw [div_le_iff₀ (by linarith)]
       nlinarith [mul_nonneg hε0 (by linarith : (0 : ℝ) ≤ 1 - 2 * ε)]
 
-/-- If `1 < b` and `0 < m`, a lower bound `m * log b ≤ log N` implies `b ^ m ≤ N` over the
-naturals. The logarithmic bound itself forces `N` to be positive. -/
+/-- If $`1 < b` and $`0 < m`, a lower bound {lean}`m * log b ≤ log N` implies $`b^m \le N` over the
+naturals. The logarithmic bound itself forces {lean}`N` to be positive. -/
 theorem pow_le_of_mul_log_le_log {b N m : ℕ} (hb : 1 < b) (hm : 0 < m)
     (hN : m * log b ≤ log N) : b ^ m ≤ N := by
   have hb' : (1 : ℝ) < b := by exact_mod_cast hb
@@ -405,7 +432,7 @@ theorem pow_le_of_mul_log_le_log {b N m : ℕ} (hb : 1 < b) (hm : 0 < m)
   have hN' := (log_pos_iff (Nat.cast_nonneg N)).mp (hpos.trans_le hN)
   exact_mod_cast (pow_le_iff_le_log (zero_lt_one.trans hb') (zero_lt_one.trans hN')).mpr hN
 
-/-- Explicit decimal lower bound `0.4054 < log (3 / 2)`. -/
+/-- Explicit decimal lower bound {lean}`0.4054 < log (3 / 2)`. -/
 theorem lt_log_three_halves : (0.4054 : ℝ) < log (3 / 2) := by
   rw [lt_log_iff_exp_lt (by norm_num)]
   have hb := exp_bound' (x := (0.4054 : ℝ)) (by norm_num) (by norm_num) (n := 6) (by decide)
@@ -413,20 +440,20 @@ theorem lt_log_three_halves : (0.4054 : ℝ) < log (3 / 2) := by
   norm_num at hb ⊢
   linarith
 
-/-- Explicit decimal lower bound `1.9365 < log 7`, from `log (8 / 7) ≤ 8 / 7 - 1`. -/
+/-- Explicit decimal lower bound {lean}`1.9365 < log 7`, from {lean}`log (8 / 7) ≤ 8 / 7 - 1`. -/
 theorem lt_log_seven : (1.9365 : ℝ) < log 7 := by
   have h := log_le_sub_one_of_pos (show (0 : ℝ) < 8 / 7 by norm_num)
   rw [log_div (by norm_num) (by norm_num), show (8 : ℝ) = 2 ^ 3 by norm_num, log_pow] at h
   push_cast at h
   linarith [log_two_gt_d9]
 
-/-- Explicit decimal lower bound `2.302585 < log 10`, from `log 10 = log 2 + log 5`. -/
+/-- Explicit decimal lower bound {lean}`2.302585 < log 10`, from {lean}`log 10 = log 2 + log 5`. -/
 theorem lt_log_ten : (2.302585 : ℝ) < log 10 := by
   rw [log_ten_eq]
   linarith [log_two_gt_d9, log_five_gt_d9]
 
-/-- Explicit decimal lower bound `5.3459 < log 210`, from `210 = 2³ · 5² · (21 / 20)` and
-`log (21 / 20) ≥ 1 - 20 / 21`. -/
+/-- Explicit decimal lower bound {lean}`5.3459 < log 210`, from
+$`210 = 2^3 \cdot 5^2 \cdot (21 / 20)` and {lean}`log (21 / 20) ≥ 1 - 20 / 21`. -/
 theorem lt_log_two_hundred_ten : (5.3459 : ℝ) < log 210 := by
   have h := one_sub_inv_le_log_of_pos (show (0 : ℝ) < 21 / 20 by norm_num)
   rw [show (210 : ℝ) = 2 ^ 3 * 5 ^ 2 * (21 / 20) by norm_num, log_mul (by norm_num) (by norm_num),
@@ -434,7 +461,7 @@ theorem lt_log_two_hundred_ten : (5.3459 : ℝ) < log 210 := by
   norm_num at h ⊢
   linarith [log_two_gt_d9, log_five_gt_d9]
 
-/-- Lower bound `-0.366513 ≤ log (log 2)`. -/
+/-- Lower bound {lean}`-0.366513 ≤ log (log 2)`. -/
 theorem le_log_log_two : (-0.366513 : ℝ) ≤ log (log 2) := by
   rw [le_log_iff_exp_le (log_pos one_lt_two), exp_neg]
   refine (inv_le_of_inv_le₀ (by norm_num : (0 : ℝ) < 0.6931471803) ?_).trans log_two_gt_d9.le
@@ -442,7 +469,7 @@ theorem le_log_log_two : (-0.366513 : ℝ) ≤ log (log 2) := by
   simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, Nat.factorial]
   norm_num
 
-/-- Upper bound `log (log 2) ≤ -0.366512`. -/
+/-- Upper bound {lean}`log (log 2) ≤ -0.366512`. -/
 theorem log_log_two_le : log (log 2) ≤ -0.366512 := by
   rw [log_le_iff_le_exp (log_pos one_lt_two), exp_neg]
   refine log_two_lt_d9.le.trans (le_inv_of_le_inv₀ (exp_pos _) ?_)

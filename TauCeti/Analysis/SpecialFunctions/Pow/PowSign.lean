@@ -8,22 +8,29 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.Real.Sign
 import TauCeti.Basic.Real.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex powers of the modulus with the sign kept
 
-For a vector `c` in a complex normed space and `w ∈ ℂ`, `TauCeti.powSign w c = ‖c‖ ^ (w - 1) • c`
-is `sgn(c) |c| ^ w`: it keeps the direction of `c` and replaces its length by the complex power
-`‖c‖ ^ w`, with `powSign w 0 = 0`. It is entire in `w`, equals `c` at `w = 1`
-(`TauCeti.powSign_one`), and has norm `‖c‖ ^ re w` for `c ≠ 0` (`TauCeti.norm_powSign`) and at most
-`‖c‖ ^ re w` in general (`TauCeti.norm_powSign_le`). Applied pointwise to a function `f`, it gives
-Thorin's analytic family `sgn(f) |f| ^ w` through `f`, used to prove the Riesz–Thorin theorem.
+For a vector $`c` in a complex normed space and $`w \in \mathbb{C}`, {forward}`TauCeti.powSign`
+$`(w, c) = \|c\|^{w - 1} \cdot c` is $`\operatorname{sgn}(c) |c|^w`: it keeps the direction of $`c`
+and replaces its length by the complex power $`\|c\|^w`, with $`\operatorname{powSign}(w, 0) = 0`.
+It is entire in $`w`, equals $`c` at $`w = 1` ({forward}`TauCeti.powSign_one`), and has norm
+$`\|c\|^{\operatorname{re}(w)}` for $`c \ne 0` ({forward}`TauCeti.norm_powSign`) and at most
+$`\|c\|^{\operatorname{re}(w)}` in general ({forward}`TauCeti.norm_powSign_le`). Applied pointwise
+to a function $`f`, it gives Thorin's analytic family $`\operatorname{sgn}(f) |f|^w` through $`f`,
+used to prove the Riesz–Thorin theorem.
 
-On the real line the signed powers `|x|^r sgn(x)^j` are at most `|x|^r` in absolute value
-(`TauCeti.abs_abs_rpow_mul_sign_pow_le`). For all real `r` and `x`,
-`|x| ^ (r - 2) x = |x| ^ (r - 1) sgn(x)` (`Real.abs_rpow_sub_two_mul_eq_mul_sign`). For `p > 1`,
-where `|x| ^ p` is differentiable everywhere, this turns Mathlib's derivative `p |x| ^ (p - 2) x`
-of `|x| ^ p` (`hasDerivAt_abs_rpow`) into the signed power `p |x| ^ (p - 1) sgn(x)`.
+On the real line the signed powers $`|x|^r \operatorname{sgn}(x)^j` are at most $`|x|^r` in absolute
+value ({forward}`TauCeti.abs_abs_rpow_mul_sign_pow_le`). For all real $`r` and $`x`,
+$`|x|^{r - 2} x = |x|^{r - 1} \operatorname{sgn}(x)`
+({forward}`Real.abs_rpow_sub_two_mul_eq_mul_sign`). For $`p > 1`, where $`|x|^p` is differentiable
+everywhere, this turns Mathlib's derivative $`p |x|^{p - 2} x` of $`|x|^p`
+({name (scope := "Mathlib.Analysis.InnerProductSpace.NormPow")}`hasDerivAt_abs_rpow`) into the
+signed power $`p |x|^{p - 1} \operatorname{sgn}(x)`.
 -/
 
 public section
@@ -32,8 +39,9 @@ open Complex
 
 namespace Real
 
-/-- The identity `|x|^(r - 2) x = |x|^(r - 1) sgn(x)`, for all real `r` and `x`. For `r > 1` it
-rewrites Mathlib's derivative `|x|^(r - 2) x` of `|x|^r / r` (`hasDerivAt_abs_rpow`) as a signed
+/-- The identity $`|x|^{r - 2} x = |x|^{r - 1} \operatorname{sgn}(x)`, for all real {lean}`r` and
+{lean}`x`. For $`r > 1` it rewrites Mathlib's derivative $`|x|^{r - 2} x` of $`|x|^r / r`
+({name (scope := "Mathlib.Analysis.InnerProductSpace.NormPow")}`hasDerivAt_abs_rpow`) as a signed
 power. -/
 theorem abs_rpow_sub_two_mul_eq_mul_sign (r x : ℝ) :
     |x| ^ (r - 2) * x = |x| ^ (r - 1) * sign x := by
@@ -47,7 +55,7 @@ end Real
 
 namespace TauCeti
 
-/-- The signed power `|x|^r sgn(x)^j` is at most `|x|^r` in absolute value. -/
+/-- The signed power $`|x|^r \operatorname{sgn}(x)^j` is at most $`|x|^r` in absolute value. -/
 theorem abs_abs_rpow_mul_sign_pow_le {r : ℝ} (j : ℕ) (x : ℝ) :
     |(|x| ^ r * Real.sign x ^ j)| ≤ |x| ^ r := by
   rw [abs_mul, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg x) r)]
@@ -55,8 +63,9 @@ theorem abs_abs_rpow_mul_sign_pow_le {r : ℝ} (j : ℕ) (x : ℝ) :
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- `powSign w c = ‖c‖ ^ (w - 1) • c`, the value at `c` of the analytic family `sgn(f) |f| ^ w`.
-The convention `Real.log 0 = 0` gives `powSign w 0 = 0`. -/
+/-- $`\operatorname{powSign}(w, c) = \|c\|^{w - 1} \cdot c`, the value at {lean}`c` of the analytic
+family $`\operatorname{sgn}(f) |f|^w`. The convention {lean}`Real.log 0 = 0` gives
+$`\operatorname{powSign}(w, 0) = 0`. -/
 noncomputable def powSign (w : ℂ) (c : E) : E :=
   exp ((w - 1) * Real.log ‖c‖) • c
 

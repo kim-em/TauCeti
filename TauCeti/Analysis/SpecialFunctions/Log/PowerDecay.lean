@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Logarithmic decay at exponentially large arguments
 
@@ -23,8 +25,9 @@ open Filter Real
 
 namespace TauCeti
 
-/-- An inverse-logarithmic power bound with exponent `B` gives an upper bound `x^r` at all
-positive arguments `y` with `log y ≥ x^δ - 1`, provided `r ≥ -δ B / 2` and `δ > 0`. -/
+/-- An inverse-logarithmic power bound with exponent {lean}`B` gives an upper bound $`x^r` at all
+positive arguments $`y` with $`\log y \ge x^{\delta} - 1`, provided $`r \ge -\delta B / 2` and
+$`\delta > 0`. -/
 theorem eventually_abs_le_rpow_of_log_rpow_decay {f : ℝ → ℝ} {B : ℕ} {δ r : ℝ} (hδ : 0 < δ)
     (hBr : -(δ / 2) * (B : ℝ) ≤ r) (hf : ∀ᶠ y : ℝ in atTop, |f y| ≤ log y ^ (-(B : ℝ))) :
     ∀ᶠ x : ℝ in atTop, ∀ y > 0, x ^ δ - 1 ≤ log y → |f y| ≤ x ^ r := by
@@ -53,10 +56,10 @@ theorem eventually_abs_le_rpow_of_log_rpow_decay {f : ℝ → ℝ} {B : ℕ} {δ
       rw [← rpow_mul hx₀, mul_neg, ← neg_mul]
       exact rpow_le_rpow_of_exponent_le hx hBr
 
-/-- Suppose `f` and `g` both decay as `log y ^ (-B)` at infinity. If `δ > 0` and
-`r > -δ B / 2 + max α 0`, then for all sufficiently large `x` the weighted error
-`|f y| + L * |g y|` is at most `x ^ r`, uniformly over positive `y` with
-`log y ≥ x ^ δ - 1` and weights `L ≤ x ^ α + 1`. -/
+/-- Suppose {lean}`f` and {lean}`g` both decay as $`\log y^{-B}` at infinity. If $`\delta > 0` and
+$`r > -\delta B / 2 + \max \alpha 0`, then for all sufficiently large $`x` the weighted error
+$`|f(y)| + L \cdot |g(y)|` is at most $`x^r`, uniformly over positive $`y` with
+$`\log y \ge x^{\delta} - 1` and weights $`L \le x^{\alpha} + 1`. -/
 theorem eventually_abs_add_mul_abs_le_rpow_of_log_rpow_decay {f g : ℝ → ℝ} {B : ℕ}
     {δ α r : ℝ} (hδ : 0 < δ) (hBr : -(δ / 2) * (B : ℝ) + max α 0 < r)
     (hf : ∀ᶠ y : ℝ in atTop, |f y| ≤ log y ^ (-(B : ℝ)))

@@ -21,61 +21,73 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.RingTheory.Binomial
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schläfli–Laplace amplitude and Hankel's coefficients
 
-Because `cosh(p ξ)` is an even function of `ξ`, the square-root branch point of `arcosh z` at
-`z = 1` cancels in `cosh(p arcosh z)`, leaving only the branch cut along `(-∞, -1]`. Under the
-shift `z = 1 + w`, the amplitude `h_p(w) = cosh(p arcosh(1 + w)) / (w + 2)^{1/2}` arising in the
-Laplace transformation `τ = cosh u - 1` of Schläfli's integral is therefore holomorphic on the cut
-plane `{w : ℂ | w + 2 ∈ Complex.slitPlane}`, which contains both `Complex.slitPlane` and the open
-disc `Metric.ball 0 2`.
+Because $`\operatorname{cosh}(p(\xi))` is an even function of $`\xi`, the square-root branch point
+of $`\operatorname{arcosh}(z)` at $`z = 1` cancels in
+$`\operatorname{cosh}(p \operatorname{arcosh}(z))`, leaving only the branch cut along
+$`(-\infty, -1]`. Under the shift $`z = 1 + w`, the amplitude
+$`h_p(w) = \operatorname{cosh}(p \operatorname{arcosh}(1 + w)) / (w + 2)^{1/2}` arising in the
+Laplace transformation {forward_lean (ns := Complex)}`τ = cosh u - 1` of Schläfli's integral is
+therefore holomorphic on the cut plane {lean}`{w : ℂ | w + 2 ∈ Complex.slitPlane}`, which contains
+both {name}`Complex.slitPlane` and the open disc {lean}`Metric.ball 0 2`.
 
-This file defines the holomorphic continuation `coshMulArcosh p` on
-`{z : ℂ | z + 1 ∈ Complex.slitPlane}`, the Schläfli–Laplace amplitude `schlafliAmplitude p` on
-`{w : ℂ | w + 2 ∈ Complex.slitPlane}`, and Hankel's asymptotic coefficients `hankelCoeff p k`
-(DLMF 10.17.1). It establishes Chebyshev's differential equation for `coshMulArcosh p`, the
-two-term hypergeometric differential equation for `schlafliAmplitude p`, uniform polynomial growth
-bounds, and the Maclaurin series expansion of `schlafliAmplitude p` on `Metric.ball 0 2` in terms
-of `hankelCoeff p k`.
+This file defines the holomorphic continuation {forward_lean (ns := TauCeti)}`coshMulArcosh p` on
+{lean}`{z : ℂ | z + 1 ∈ Complex.slitPlane}`, the Schläfli–Laplace amplitude
+{forward_lean (ns := TauCeti)}`schlafliAmplitude p` on {lean}`{w : ℂ | w + 2 ∈ Complex.slitPlane}`,
+and Hankel's asymptotic coefficients {forward_lean (ns := TauCeti)}`hankelCoeff p k` (DLMF 10.17.1).
+It establishes Chebyshev's differential equation for
+{forward_lean (ns := TauCeti)}`coshMulArcosh p`, the two-term hypergeometric differential equation
+for {forward_lean (ns := TauCeti)}`schlafliAmplitude p`, uniform polynomial growth bounds, and the
+Maclaurin series expansion of {forward_lean (ns := TauCeti)}`schlafliAmplitude p` on
+{lean}`Metric.ball 0 2` in terms of {forward_lean (ns := TauCeti)}`hankelCoeff p k`.
 
 ## Main definitions
 
-* `TauCeti.coshMulArcosh`: the analytic continuation of `z ↦ cosh(p arcosh z)` to
-  `{z : ℂ | z + 1 ∈ Complex.slitPlane}`.
-* `TauCeti.schlafliAmplitude`: the Schläfli–Laplace amplitude
-  `h_p(w) = coshMulArcosh p (1 + w) / (w + 2) ^ (1 / 2 : ℂ)`.
-* `TauCeti.hankelCoeff`: Hankel's asymptotic coefficient
-  `a_k(p) = (∏_{j < k} (4 p² - (2 j + 1)²)) / (8 ^ k * k!)` (DLMF 10.17.1).
-* `TauCeti.schlafliAmplitudeCoeff` and `TauCeti.schlafliAmplitudeSeries`: the Maclaurin
-  coefficients `2 ^ (-1 / 2 : ℂ) * a_k(p) / (1 / 2)_k` and formal power series of
-  `schlafliAmplitude p` at `0`.
+* {forward}`TauCeti.coshMulArcosh`: the analytic continuation of
+  $`z \mapsto \operatorname{cosh}(p \operatorname{arcosh}(z))` to
+  {lean}`{z : ℂ | z + 1 ∈ Complex.slitPlane}`.
+* {forward}`TauCeti.schlafliAmplitude`: the Schläfli–Laplace amplitude
+  $`h_p(w) =` {forward_lean (ns := TauCeti)}`coshMulArcosh p (1 + w) / (w + 2) ^ (1 / 2 : ℂ)`.
+* {forward}`TauCeti.hankelCoeff`: Hankel's asymptotic coefficient
+  $`a_k(p) = \frac{\prod_{j < k} (4 p^2 - (2 j + 1)^2)}{8^k \cdot k!}` (DLMF 10.17.1).
+* {forward}`TauCeti.schlafliAmplitudeCoeff` and {forward}`TauCeti.schlafliAmplitudeSeries`: the
+  Maclaurin coefficients $`2^{-1 / 2 : \mathbb{C}} \cdot a_k(p) / (1 / 2)_k` and formal power series
+  of {forward_lean (ns := TauCeti)}`schlafliAmplitude p` at $`0`.
 
 ## Main statements
 
-* `TauCeti.differentiableOn_coshMulArcosh`, `TauCeti.analyticOnNhd_coshMulArcosh`,
-  `TauCeti.coshMulArcosh_ode`, and `TauCeti.norm_coshMulArcosh_le`: holomorphy,
-  Chebyshev's differential equation `(z² - 1) f''(z) + z f'(z) = p² f(z)` on
-  `{z : ℂ | z + 1 ∈ Complex.slitPlane}`, and global growth bound for `coshMulArcosh p`.
-* `TauCeti.differentiableOn_schlafliAmplitude`, `TauCeti.analyticOnNhd_schlafliAmplitude`, and
-  `TauCeti.schlafliAmplitude_ode`: holomorphy and the hypergeometric differential equation
-  `w (w + 2) h''(w) + (2 w + 1) h'(w) + (1 / 4 - p²) h(w) = 0` on
-  `{w : ℂ | w + 2 ∈ Complex.slitPlane}`.
-* `TauCeti.hasFPowerSeriesOnBall_schlafliAmplitude`, `TauCeti.hasSum_schlafliAmplitude`, and
-  `TauCeti.Gamma_add_half_mul_schlafliAmplitudeCoeff`: the Maclaurin expansion of
-  `schlafliAmplitude p` on `Metric.ball 0 2` and its Gamma–Pochhammer relation to `hankelCoeff`.
-* `Complex.hankelCoeff_eq_ascPochhammer`, `Complex.hankelCoeff_conj`, and
-  `TauCeti.ringChoose_sub_half_mul_Gamma_add_half_add`: Hankel's coefficients through Pochhammer
-  symbols, at the conjugate order, and through binomial coefficients and Gamma values.
+* {forward}`TauCeti.differentiableOn_coshMulArcosh`, {forward}`TauCeti.analyticOnNhd_coshMulArcosh`,
+  {forward}`TauCeti.coshMulArcosh_ode`, and {forward}`TauCeti.norm_coshMulArcosh_le`: holomorphy,
+  Chebyshev's differential equation $`(z^2 - 1) f''(z) + z f'(z) = p^2 f(z)` on
+  {lean}`{z : ℂ | z + 1 ∈ Complex.slitPlane}`, and global growth bound for
+  {forward_lean (ns := TauCeti)}`coshMulArcosh p`.
+* {forward}`TauCeti.differentiableOn_schlafliAmplitude`,
+  {forward}`TauCeti.analyticOnNhd_schlafliAmplitude`, and {forward}`TauCeti.schlafliAmplitude_ode`:
+  holomorphy and the hypergeometric differential equation
+  $`w (w + 2) h''(w) + (2 w + 1) h'(w) + (1 / 4 - p^2) h(w) = 0` on
+  {lean}`{w : ℂ | w + 2 ∈ Complex.slitPlane}`.
+* {forward}`TauCeti.hasFPowerSeriesOnBall_schlafliAmplitude`,
+  {forward}`TauCeti.hasSum_schlafliAmplitude`, and
+  {forward}`TauCeti.Gamma_add_half_mul_schlafliAmplitudeCoeff`: the Maclaurin expansion of
+  {forward_lean (ns := TauCeti)}`schlafliAmplitude p` on {lean}`Metric.ball 0 2` and its
+  Gamma–Pochhammer relation to {forward (full := TauCeti.hankelCoeff)}`hankelCoeff`.
+* {forward}`Complex.hankelCoeff_eq_ascPochhammer`, {forward}`Complex.hankelCoeff_conj`, and
+  {forward}`TauCeti.ringChoose_sub_half_mul_Gamma_add_half_add`: Hankel's coefficients through
+  Pochhammer symbols, at the conjugate order, and through binomial coefficients and Gamma values.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§9.13(i)–(ii), 10.17(i), 10.32(ii), 10.40(i),
-  <https://dlmf.nist.gov/9.13>, <https://dlmf.nist.gov/10.17>, <https://dlmf.nist.gov/10.32>,
-  <https://dlmf.nist.gov/10.40>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 4 and §7.4.
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+  {url}`https://dlmf.nist.gov/9.13`, {url}`https://dlmf.nist.gov/10.17`,
+  {url}`https://dlmf.nist.gov/10.32`, {url}`https://dlmf.nist.gov/10.40`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 4 and §7.4.
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §§6.22, 7.2.
 -/
 
@@ -90,14 +102,14 @@ namespace TauCeti
 
 /-! ### The holomorphic Chebyshev–arcosh function -/
 
-/-- The holomorphic continuation of `z ↦ cosh(p arcosh z)` to the cut plane
-`{z : ℂ | z + 1 ∈ Complex.slitPlane}`, expressed symmetrically in the two reciprocal roots
-`((z + 1) / 2) ^ (1 / 2) ± ((z - 1) / 2) ^ (1 / 2)`. -/
+/-- The holomorphic continuation of $`z \mapsto \operatorname{cosh}(p \operatorname{arcosh}(z))` to
+the cut plane {lean}`{z : ℂ | z + 1 ∈ Complex.slitPlane}`, expressed symmetrically in the two
+reciprocal roots $`((z + 1) / 2)^{1 / 2} \pm ((z - 1) / 2)^{1 / 2}`. -/
 def coshMulArcosh (p z : ℂ) : ℂ :=
   ((((z + 1) / 2) ^ (1 / 2 : ℂ) + ((z - 1) / 2) ^ (1 / 2 : ℂ)) ^ (2 * p) +
     (((z + 1) / 2) ^ (1 / 2 : ℂ) - ((z - 1) / 2) ^ (1 / 2 : ℂ)) ^ (2 * p)) / 2
 
-/-- The defining formula for `coshMulArcosh`. -/
+/-- The defining formula for {name}`coshMulArcosh`. -/
 theorem coshMulArcosh_def (p z : ℂ) :
     coshMulArcosh p z =
       ((((z + 1) / 2) ^ (1 / 2 : ℂ) + ((z - 1) / 2) ^ (1 / 2 : ℂ)) ^ (2 * p) +
@@ -153,8 +165,8 @@ private theorem arcoshConjRoot_mem_slitPlane (z : ℂ) :
   exact arcoshConjRoot_ne_zero z
     (Complex.ext (le_antisymm h.1 (arcoshConjRoot_re_nonneg z)) h.2)
 
-/-- Expresses `coshMulArcosh p z` as `Complex.cosh` of `2 * p` times the logarithm of the
-upper quadratic root, unconditionally for all `p z : ℂ`. -/
+/-- Expresses {lean}`coshMulArcosh p z` as {name}`Complex.cosh` of $`2 \cdot p` times the logarithm
+of the upper quadratic root, unconditionally for all $`p z : \mathbb{C}`. -/
 theorem coshMulArcosh_eq_cosh_two_mul_log (p z : ℂ) :
     coshMulArcosh p z =
       Complex.cosh (2 * p * Complex.log (((z + 1) / 2) ^ (1 / 2 : ℂ) +
@@ -165,29 +177,30 @@ theorem coshMulArcosh_eq_cosh_two_mul_log (p z : ℂ) :
     cpow_def_of_ne_zero (inv_ne_zero h0), log_inv _ hpi, Complex.cosh, arcoshRoot_def]
   congr 2 <;> ring_nf
 
-/-- At order `0`, `coshMulArcosh 0 z` is identically `1`. -/
+/-- At order $`0`, {lean}`coshMulArcosh 0 z` is identically $`1`. -/
 @[simp]
 theorem coshMulArcosh_zero_left (z : ℂ) : coshMulArcosh 0 z = 1 := by
   simp [coshMulArcosh_eq_cosh_two_mul_log]
 
-/-- At `z = 1`, `coshMulArcosh p 1 = 1` for every order `p`. -/
+/-- At $`z = 1`, {lean}`coshMulArcosh p 1 = 1` for every order {lean}`p`. -/
 @[simp]
 theorem coshMulArcosh_one_right (p : ℂ) : coshMulArcosh p 1 = 1 := by
   simp [coshMulArcosh_def]
 
-/-- `coshMulArcosh p z` is an even function of the order parameter `p`. -/
+/-- {lean}`coshMulArcosh p z` is an even function of the order parameter {lean}`p`. -/
 @[simp]
 theorem coshMulArcosh_neg_left (p z : ℂ) : coshMulArcosh (-p) z = coshMulArcosh p z := by
   rw [coshMulArcosh_eq_cosh_two_mul_log, coshMulArcosh_eq_cosh_two_mul_log]
   simp [neg_mul, mul_neg]
 
-/-- At order `2⁻¹`, `coshMulArcosh 2⁻¹ z = ((z + 1) / 2) ^ (1 / 2 : ℂ)` everywhere on `ℂ`. -/
+/-- At order $`2^{-1}`, {lean}`coshMulArcosh 2⁻¹ z = ((z + 1) / 2) ^ (1 / 2 : ℂ)` everywhere on
+$`\mathbb{C}`. -/
 theorem coshMulArcosh_inv_two_left (z : ℂ) :
     coshMulArcosh 2⁻¹ z = ((z + 1) / 2) ^ (1 / 2 : ℂ) := by
   rw [coshMulArcosh_def, mul_inv_cancel₀ two_ne_zero, cpow_one, cpow_one]
   ring
 
-/-- At order `1`, `coshMulArcosh 1 z = z` everywhere on `ℂ`. -/
+/-- At order $`1`, {lean}`coshMulArcosh 1 z = z` everywhere on $`\mathbb{C}`. -/
 @[simp]
 theorem coshMulArcosh_one_left (z : ℂ) : coshMulArcosh 1 z = z := by
   rw [coshMulArcosh_def, mul_one, cpow_two, cpow_two]
@@ -195,7 +208,7 @@ theorem coshMulArcosh_one_left (z : ℂ) : coshMulArcosh 1 z = z := by
   have h2 : (((z - 1) / 2) ^ (1 / 2 : ℂ)) ^ 2 = (z - 1) / 2 := by simp [one_div]
   linear_combination h1 + h2
 
-/-- The product-to-sum identity for `coshMulArcosh` in the order parameter. -/
+/-- The product-to-sum identity for {name}`coshMulArcosh` in the order parameter. -/
 theorem two_mul_coshMulArcosh_mul_coshMulArcosh (p q z : ℂ) :
     2 * coshMulArcosh p z * coshMulArcosh q z =
       coshMulArcosh (p + q) z + coshMulArcosh (p - q) z := by
@@ -206,14 +219,14 @@ theorem two_mul_coshMulArcosh_mul_coshMulArcosh (p q z : ℂ) :
   rw [h1, h2, Complex.cosh_add, Complex.cosh_sub]
   ring
 
-/-- The three-term Chebyshev recurrence for `coshMulArcosh`. -/
+/-- The three-term Chebyshev recurrence for {name}`coshMulArcosh`. -/
 theorem coshMulArcosh_add_one_add_sub_one (p z : ℂ) :
     coshMulArcosh (p + 1) z + coshMulArcosh (p - 1) z = 2 * z * coshMulArcosh p z := by
   simpa [coshMulArcosh_one_left, mul_assoc, mul_left_comm, mul_comm] using
     (two_mul_coshMulArcosh_mul_coshMulArcosh p 1 z).symm
 
-/-- At integer orders, `coshMulArcosh` agrees everywhere on `ℂ` with the Chebyshev polynomial of
-the first kind `Polynomial.Chebyshev.T`. -/
+/-- At integer orders, {name}`coshMulArcosh` agrees everywhere on $`\mathbb{C}` with the Chebyshev
+polynomial of the first kind {name}`Polynomial.Chebyshev.T`. -/
 theorem coshMulArcosh_intCast (n : ℤ) (z : ℂ) :
     coshMulArcosh n z = (Polynomial.Chebyshev.T ℂ n).eval z := by
   set L := 2 * Complex.log (((z + 1) / 2) ^ (1 / 2 : ℂ) + ((z - 1) / 2) ^ (1 / 2 : ℂ))
@@ -224,13 +237,14 @@ theorem coshMulArcosh_intCast (n : ℤ) (z : ℂ) :
   rw [coshMulArcosh_eq_cosh_two_mul_log]
   congr 1; dsimp [L]; ring
 
-/-- At natural-number orders, `coshMulArcosh` agrees everywhere on `ℂ` with the Chebyshev
-polynomial of the first kind `Polynomial.Chebyshev.T`. -/
+/-- At natural-number orders, {name}`coshMulArcosh` agrees everywhere on $`\mathbb{C}` with the
+Chebyshev polynomial of the first kind {name}`Polynomial.Chebyshev.T`. -/
 theorem coshMulArcosh_natCast (n : ℕ) (z : ℂ) :
     coshMulArcosh n z = (Polynomial.Chebyshev.T ℂ n).eval z := by
   simpa using coshMulArcosh_intCast (n : ℤ) z
 
-/-- On `[1, ∞)`, `coshMulArcosh p x` agrees with `Complex.cosh (p * Real.arcosh x)`. -/
+/-- On $`[1, \infty)`, {lean}`coshMulArcosh p x` agrees with
+{lean}`Complex.cosh (p * Real.arcosh x)`. -/
 theorem coshMulArcosh_ofReal_eq_cosh_mul_arcosh (p : ℂ) {x : ℝ} (hx : 1 ≤ x) :
     coshMulArcosh p x = Complex.cosh (p * Real.arcosh x) := by
   set u := Real.arcosh x
@@ -254,7 +268,7 @@ theorem coshMulArcosh_ofReal_eq_cosh_mul_arcosh (p : ℂ) {x : ℝ} (hx : 1 ≤ 
   rw [hexp, ← ofReal_log (Real.exp_pos _).le, Real.log_exp]
   congr 1; push_cast; ring
 
-/-- For every real `u`, `coshMulArcosh p (Complex.cosh u) = Complex.cosh (p * u)`. -/
+/-- For every real {lean}`u`, {lean}`coshMulArcosh p (Complex.cosh u) = Complex.cosh (p * u)`. -/
 @[simp]
 theorem coshMulArcosh_cosh_ofReal (p : ℂ) (u : ℝ) :
     coshMulArcosh p (Complex.cosh u) = Complex.cosh (p * u) := by
@@ -263,7 +277,7 @@ theorem coshMulArcosh_cosh_ofReal (p : ℂ) (u : ℝ) :
   · rw [Real.arcosh_cosh hu]
   · rw [← Real.cosh_neg u, Real.arcosh_cosh (by linarith), ofReal_neg, mul_neg, Complex.cosh_neg]
 
-/-- For fixed `z`, `p ↦ coshMulArcosh p z` is an entire function. -/
+/-- For fixed {lean}`z`, {lean}`fun p ↦ coshMulArcosh p z` is an entire function. -/
 @[fun_prop]
 theorem differentiable_coshMulArcosh_left (z : ℂ) :
     Differentiable ℂ (fun p : ℂ ↦ coshMulArcosh p z) := by
@@ -292,7 +306,7 @@ private theorem norm_arcoshRoot_le (z : ℂ) :
     linarith
   exact ⟨(norm_add_le _ _).trans hsum_le, (norm_sub_le _ _).trans hsum_le⟩
 
-/-- Uniform growth bound for `coshMulArcosh p z` across all `p z : ℂ`. -/
+/-- Uniform growth bound for {lean}`coshMulArcosh p z` across all $`p z : \mathbb{C}`. -/
 theorem norm_coshMulArcosh_le (p z : ℂ) :
     ‖coshMulArcosh p z‖ ≤
       (1 + Real.sqrt (2 * ‖z - 1‖)) ^ (2 * |p.re|) * Real.exp (Real.pi * |p.im|) := by
@@ -323,7 +337,7 @@ theorem norm_coshMulArcosh_le (p z : ℂ) :
   rw [coshMulArcosh_eq_roots, norm_div, norm_ofNat]
   linarith [norm_add_le (arcoshRoot z ^ (2 * q)) (arcoshConjRoot z ^ (2 * q))]
 
-/-! ### Holomorphy and Chebyshev differential equation of `coshMulArcosh` -/
+/-! ### Holomorphy and Chebyshev differential equation of {forward}`coshMulArcosh` -/
 
 private theorem coshMulArcosh_eq_alt (p z : ℂ) :
     coshMulArcosh p z =
@@ -402,7 +416,7 @@ private theorem continuousAt_coshMulArcosh_one (p : ℂ) :
   rw [ContinuousAt, coshMulArcosh_one_right, funext (coshMulArcosh_eq_roots p)]
   simpa using (hplus.add hminus).div_const (2 : ℂ)
 
-/-- `coshMulArcosh p` is holomorphic on `{z : ℂ | z + 1 ∈ Complex.slitPlane}`. -/
+/-- {lean}`coshMulArcosh p` is holomorphic on {lean}`{z : ℂ | z + 1 ∈ Complex.slitPlane}`. -/
 theorem differentiableOn_coshMulArcosh (p : ℂ) :
     DifferentiableOn ℂ (coshMulArcosh p) {z : ℂ | z + 1 ∈ Complex.slitPlane} := by
   -- The branch cut of `((z - 1) / 2) ^ (1 / 2)` along `(-1, 1]` cancels between the two summands,
@@ -420,7 +434,7 @@ theorem differentiableOn_coshMulArcosh (p : ℂ) :
     refine lt_of_le_of_ne (by simpa using hsub.1) fun heq ↦ hz_ne (Complex.ext heq ?_)
     simpa using hsub.2
 
-/-- `coshMulArcosh p` is complex analytic on `{z : ℂ | z + 1 ∈ Complex.slitPlane}`. -/
+/-- {lean}`coshMulArcosh p` is complex analytic on {lean}`{z : ℂ | z + 1 ∈ Complex.slitPlane}`. -/
 theorem analyticOnNhd_coshMulArcosh (p : ℂ) :
     AnalyticOnNhd ℂ (coshMulArcosh p) {z : ℂ | z + 1 ∈ Complex.slitPlane} :=
   (differentiableOn_coshMulArcosh p).analyticOnNhd
@@ -525,8 +539,8 @@ private theorem coshMulArcosh_ode_of_sub_one (p : ℂ) {z : ℂ} (hz : z - 1 ∈
   field_simp [arcoshDenom_ne_zero hz] at hkey
   linear_combination hkey
 
-/-- Chebyshev's differential equation `(z² - 1) f''(z) + z f'(z) = p² f(z)` holds for
-`coshMulArcosh p` throughout `{z : ℂ | z + 1 ∈ Complex.slitPlane}`. -/
+/-- Chebyshev's differential equation $`(z^2 - 1) f''(z) + z f'(z) = p^2 f(z)` holds for
+{lean}`coshMulArcosh p` throughout {lean}`{z : ℂ | z + 1 ∈ Complex.slitPlane}`. -/
 theorem coshMulArcosh_ode (p : ℂ) {z : ℂ} (hz : z + 1 ∈ Complex.slitPlane) :
     (z ^ 2 - 1) * deriv (deriv (coshMulArcosh p)) z + z * deriv (coshMulArcosh p) z =
       p ^ 2 * coshMulArcosh p z := by
@@ -552,7 +566,7 @@ theorem coshMulArcosh_ode (p : ℂ) {z : ℂ} (hz : z + 1 ∈ Complex.slitPlane)
   have h2U : (2 : ℂ) ∈ U := by simp [U, mem_slitPlane_iff]; norm_num
   exact hL.eqOn_of_preconnected_of_eventuallyEq hR hpre h2U hev hz
 
-/-- The derivative of `coshMulArcosh p` at `z = 1` is `p²`. -/
+/-- The derivative of {lean}`coshMulArcosh p` at $`z = 1` is $`p^2`. -/
 @[simp]
 theorem deriv_coshMulArcosh_one (p : ℂ) : deriv (coshMulArcosh p) 1 = p ^ 2 := by
   have h := coshMulArcosh_ode p (z := 1) (by simp [mem_slitPlane_iff])
@@ -560,35 +574,37 @@ theorem deriv_coshMulArcosh_one (p : ℂ) : deriv (coshMulArcosh p) 1 = p ^ 2 :=
 
 /-! ### The Schläfli–Laplace amplitude and its differential equation -/
 
-/-- The Schläfli–Laplace amplitude `h_p(w) = coshMulArcosh p (1 + w) / (w + 2) ^ (1 / 2 : ℂ)`,
-which transforms Schläfli's integral under `τ = cosh u - 1` into a Laplace integral on `(0, ∞)`. -/
+/-- The Schläfli–Laplace amplitude $`h_p(w) =`
+{forward_lean (ns := TauCeti)}`coshMulArcosh p (1 + w) / (w + 2) ^ (1 / 2 : ℂ)`, which transforms
+Schläfli's integral under {forward_lean}`τ = cosh u - 1` into a Laplace integral on $`(0, \infty)`.
+-/
 def schlafliAmplitude (p w : ℂ) : ℂ :=
   coshMulArcosh p (1 + w) / (w + 2) ^ (1 / 2 : ℂ)
 
-/-- The defining formula for `schlafliAmplitude`. -/
+/-- The defining formula for {name}`schlafliAmplitude`. -/
 theorem schlafliAmplitude_def (p w : ℂ) :
     schlafliAmplitude p w = coshMulArcosh p (1 + w) / (w + 2) ^ (1 / 2 : ℂ) := (rfl)
 
-/-- At `w = 0`, `schlafliAmplitude p 0 = 2 ^ (-1 / 2 : ℂ)`. -/
+/-- At $`w = 0`, {lean}`schlafliAmplitude p 0 = 2 ^ (-1 / 2 : ℂ)`. -/
 @[simp]
 theorem schlafliAmplitude_zero_right (p : ℂ) :
     schlafliAmplitude p 0 = (2 : ℂ) ^ (-(1 / 2 : ℂ)) := by
   rw [schlafliAmplitude_def, add_zero, zero_add, coshMulArcosh_one_right, one_div, cpow_neg]
 
-/-- `schlafliAmplitude p w` is an even function of the order parameter `p`. -/
+/-- {lean}`schlafliAmplitude p w` is an even function of the order parameter {lean}`p`. -/
 @[simp]
 theorem schlafliAmplitude_neg_left (p w : ℂ) :
     schlafliAmplitude (-p) w = schlafliAmplitude p w := by
   simp [schlafliAmplitude_def]
 
-/-- At order `0`, `schlafliAmplitude 0 w = (w + 2) ^ (-1 / 2 : ℂ)`. -/
+/-- At order $`0`, {lean}`schlafliAmplitude 0 w = (w + 2) ^ (-1 / 2 : ℂ)`. -/
 @[simp]
 theorem schlafliAmplitude_zero_left (w : ℂ) :
     schlafliAmplitude 0 w = (w + 2) ^ (-(1 / 2 : ℂ)) := by
   rw [schlafliAmplitude_def, coshMulArcosh_zero_left, one_div, cpow_neg]
 
-/-- At order `2⁻¹`, `schlafliAmplitude 2⁻¹ w` is the constant `2 ^ (-1 / 2 : ℂ)` away from
-`w = -2`. -/
+/-- At order $`2^{-1}`, {lean}`schlafliAmplitude 2⁻¹ w` is the constant $`2^{-1 / 2 : \mathbb{C}}`
+away from $`w = -2`. -/
 theorem schlafliAmplitude_inv_two_left {w : ℂ} (hw : w + 2 ≠ 0) :
     schlafliAmplitude 2⁻¹ w = (2 : ℂ) ^ (-(1 / 2 : ℂ)) := by
   have h1 : (1 + w + 1) / 2 = ((2⁻¹ : ℝ) : ℂ) * (w + 2) := by push_cast; ring
@@ -598,14 +614,15 @@ theorem schlafliAmplitude_inv_two_left {w : ℂ} (hw : w + 2 ≠ 0) :
     Complex.ofReal_mul_cpow (by positivity) (w + 2) (1 / 2 : ℂ), h2,
     mul_div_cancel_right₀ _ (by simp [hw])]
 
-/-- For fixed `w`, `p ↦ schlafliAmplitude p w` is an entire function. -/
+/-- For fixed {lean}`w`, {lean}`fun p ↦ schlafliAmplitude p w` is an entire function. -/
 @[fun_prop]
 theorem differentiable_schlafliAmplitude_left (w : ℂ) :
     Differentiable ℂ (fun p : ℂ ↦ schlafliAmplitude p w) := by
   simp_rw [schlafliAmplitude_def]
   fun_prop
 
-/-- On `[0, ∞)`, `schlafliAmplitude p τ` equals `cosh(p arcosh(1 + τ)) / √(τ + 2)`. -/
+/-- On $`[0, \infty)`, {lean}`schlafliAmplitude p τ` equals
+$`\operatorname{cosh}(p \operatorname{arcosh}(1 + \tau)) / \sqrt{\tau + 2}`. -/
 theorem schlafliAmplitude_ofReal (p : ℂ) {τ : ℝ} (hτ : 0 ≤ τ) :
     schlafliAmplitude p τ =
       Complex.cosh (p * Real.arcosh (1 + τ)) / (Real.sqrt (τ + 2) : ℂ) := by
@@ -615,8 +632,8 @@ theorem schlafliAmplitude_ofReal (p : ℂ) {τ : ℝ} (hτ : 0 ≤ τ) :
   rw [schlafliAmplitude_def, h1, coshMulArcosh_ofReal_eq_cosh_mul_arcosh p (by linarith),
     h2, hhalf, ← ofReal_cpow (by linarith), Real.sqrt_eq_rpow]
 
-/-- Under `τ = cosh u - 1`, `schlafliAmplitude p (cosh u - 1)` simplifies to
-`cosh(p u) / √(cosh u + 1)`. -/
+/-- Under {forward_lean}`τ = cosh u - 1`, {lean}`schlafliAmplitude p (cosh u - 1)` simplifies to
+$`\operatorname{cosh}(p(u)) / \sqrt{\operatorname{cosh}(u) + 1}`. -/
 theorem schlafliAmplitude_ofReal_cosh_sub_one (p : ℂ) (u : ℝ) :
     schlafliAmplitude p (Real.cosh u - 1 : ℝ) =
       Complex.cosh (p * u) / (Real.sqrt (Real.cosh u + 1) : ℂ) := by
@@ -626,7 +643,7 @@ theorem schlafliAmplitude_ofReal_cosh_sub_one (p : ℂ) (u : ℝ) :
     ← coshMulArcosh_ofReal_eq_cosh_mul_arcosh p (Real.one_le_cosh u), ofReal_cosh,
     coshMulArcosh_cosh_ofReal]
 
-/-- `schlafliAmplitude p` is holomorphic on `{w : ℂ | w + 2 ∈ Complex.slitPlane}`. -/
+/-- {lean}`schlafliAmplitude p` is holomorphic on {lean}`{w : ℂ | w + 2 ∈ Complex.slitPlane}`. -/
 theorem differentiableOn_schlafliAmplitude (p : ℂ) :
     DifferentiableOn ℂ (schlafliAmplitude p) {w : ℂ | w + 2 ∈ Complex.slitPlane} := by
   intro w hw
@@ -641,19 +658,20 @@ theorem differentiableOn_schlafliAmplitude (p : ℂ) :
     (differentiableAt_id.add_const 2).cpow_const hw2
   exact (hnum.div hden (by simp [slitPlane_ne_zero hw2])).differentiableWithinAt
 
-/-- `schlafliAmplitude p` is holomorphic on `Complex.slitPlane`. -/
+/-- {lean}`schlafliAmplitude p` is holomorphic on {name}`Complex.slitPlane`. -/
 theorem differentiableOn_schlafliAmplitude_slitPlane (p : ℂ) :
     DifferentiableOn ℂ (schlafliAmplitude p) Complex.slitPlane :=
   (differentiableOn_schlafliAmplitude p).mono fun _ hw ↦ by
     simpa [add_comm] using ofReal_add_mem_slitPlane hw zero_le_two
 
-/-- `schlafliAmplitude p` is complex analytic on `{w : ℂ | w + 2 ∈ Complex.slitPlane}`. -/
+/-- {lean}`schlafliAmplitude p` is complex analytic on {lean}`{w : ℂ | w + 2 ∈ Complex.slitPlane}`.
+-/
 theorem analyticOnNhd_schlafliAmplitude (p : ℂ) :
     AnalyticOnNhd ℂ (schlafliAmplitude p) {w : ℂ | w + 2 ∈ Complex.slitPlane} :=
   (differentiableOn_schlafliAmplitude p).analyticOnNhd
     (isOpen_slitPlane.preimage (continuous_add_const 2))
 
-/-- `schlafliAmplitude p` is complex analytic at the origin. -/
+/-- {lean}`schlafliAmplitude p` is complex analytic at the origin. -/
 theorem analyticAt_schlafliAmplitude_zero (p : ℂ) :
     AnalyticAt ℂ (schlafliAmplitude p) 0 :=
   analyticOnNhd_schlafliAmplitude p 0 (by simp [mem_slitPlane_iff])
@@ -699,9 +717,9 @@ private theorem deriv2_coshMulArcosh_one_add (p : ℂ) {w : ℂ}
     (hsum.congr_of_eventuallyEq hev).deriv]
   dsimp [r]; field_simp [hw0]; ring
 
-/-- `schlafliAmplitude p` satisfies the two-term hypergeometric differential equation
-`w (w + 2) h''(w) + (2 w + 1) h'(w) + (1 / 4 - p²) h(w) = 0` on
-`{w : ℂ | w + 2 ∈ Complex.slitPlane}`. -/
+/-- {lean}`schlafliAmplitude p` satisfies the two-term hypergeometric differential equation
+$`w (w + 2) h''(w) + (2 w + 1) h'(w) + (1 / 4 - p^2) h(w) = 0` on
+{lean}`{w : ℂ | w + 2 ∈ Complex.slitPlane}`. -/
 theorem schlafliAmplitude_ode (p : ℂ) {w : ℂ} (hw : w + 2 ∈ Complex.slitPlane) :
     w * (w + 2) * deriv (deriv (schlafliAmplitude p)) w +
       (2 * w + 1) * deriv (schlafliAmplitude p) w +
@@ -729,29 +747,29 @@ theorem schlafliAmplitude_ode (p : ℂ) {w : ℂ} (hw : w + 2 ∈ Complex.slitPl
       (2 * w + 1) * deriv h w + (1 / 4 - p ^ 2) * h w) = 0 := by linear_combination hode'
   exact (mul_eq_zero.mp hmul).resolve_left (mul_ne_zero (by norm_num) (pow_ne_zero 2 hw2))
 
-/-! ### Hankel's coefficients and the Maclaurin series of `schlafliAmplitude` -/
+/-! ### Hankel's coefficients and the Maclaurin series of {forward}`schlafliAmplitude` -/
 
-/-- Hankel's asymptotic coefficient `a_k(p) = (∏_{j < k} (4 p² - (2 j + 1)²)) / (8 ^ k * k!)`
-(DLMF 10.17.1). -/
+/-- Hankel's asymptotic coefficient
+$`a_k(p) = \frac{\prod_{j < k} (4 p^2 - (2 j + 1)^2)}{8^k \cdot k!}` (DLMF 10.17.1). -/
 def hankelCoeff (p : ℂ) (k : ℕ) : ℂ :=
   (∏ j ∈ Finset.range k, (4 * p ^ 2 - (2 * (j : ℂ) + 1) ^ 2)) / ((8 : ℂ) ^ k * (k ! : ℂ))
 
-/-- The defining formula for `hankelCoeff`. -/
+/-- The defining formula for {name}`hankelCoeff`. -/
 theorem hankelCoeff_def (p : ℂ) (k : ℕ) :
     hankelCoeff p k =
       (∏ j ∈ Finset.range k, (4 * p ^ 2 - (2 * (j : ℂ) + 1) ^ 2)) /
         ((8 : ℂ) ^ k * (k ! : ℂ)) := (rfl)
 
-/-- The `0`-th Hankel coefficient is `1`. -/
+/-- The $`0`-th Hankel coefficient is $`1`. -/
 @[simp]
 theorem hankelCoeff_zero (p : ℂ) : hankelCoeff p 0 = 1 := by
   simp [hankelCoeff_def]
 
-/-- The first Hankel coefficient is `(4 p² - 1) / 8`. -/
+/-- The first Hankel coefficient is $`(4 p^2 - 1) / 8`. -/
 theorem hankelCoeff_one (p : ℂ) : hankelCoeff p 1 = (4 * p ^ 2 - 1) / 8 := by
   simp [hankelCoeff_def]
 
-/-- First-order recurrence for Hankel's asymptotic coefficients `hankelCoeff p k`. -/
+/-- First-order recurrence for Hankel's asymptotic coefficients {lean}`hankelCoeff p k`. -/
 theorem hankelCoeff_succ (p : ℂ) (k : ℕ) :
     hankelCoeff p (k + 1) =
       hankelCoeff p k * (4 * p ^ 2 - (2 * (k : ℂ) + 1) ^ 2) / (8 * ((k : ℂ) + 1)) := by
@@ -759,7 +777,7 @@ theorem hankelCoeff_succ (p : ℂ) (k : ℕ) :
     Nat.cast_mul, Nat.cast_add, Nat.cast_one]
   field_simp
 
-/-- `hankelCoeff p k` is an even function of `p`. -/
+/-- {lean}`hankelCoeff p k` is an even function of {lean}`p`. -/
 @[simp]
 theorem hankelCoeff_neg (p : ℂ) (k : ℕ) : hankelCoeff (-p) k = hankelCoeff p k := by
   simp [hankelCoeff_def]
@@ -771,7 +789,7 @@ namespace Complex
 open TauCeti
 
 /-- Hankel's coefficients in terms of Pochhammer symbols:
-`a_k(p) = (1/2 - p)_k (1/2 + p)_k / ((-2)^k k!)` (DLMF 10.17.1). -/
+$`a_k(p) = (1/2 - p)_k (1/2 + p)_k / ((-2)^k k!)` (DLMF 10.17.1). -/
 theorem hankelCoeff_eq_ascPochhammer (p : ℂ) (k : ℕ) :
     hankelCoeff p k = (ascPochhammer ℂ k).eval (1 / 2 - p) * (ascPochhammer ℂ k).eval (1 / 2 + p) /
       ((-2) ^ k * k !) := by
@@ -795,8 +813,8 @@ end Complex
 
 namespace TauCeti
 
-/-- The Gamma–binomial form of Hankel's coefficients, for `ν + 1/2` off the poles of `Γ`:
-`(ν - 1/2 choose k) Γ(ν + 1/2 + k) = 2^k a_k(ν) Γ(ν + 1/2)`. -/
+/-- The Gamma–binomial form of Hankel's coefficients, for $`\nu + 1/2` off the poles of $`\Gamma`:
+$`\binom{\nu - 1/2}{k} \Gamma(\nu + 1/2 + k) = 2^k a_k(\nu) \Gamma(\nu + 1/2)`. -/
 theorem ringChoose_sub_half_mul_Gamma_add_half_add {ν : ℂ} (hν : ∀ m : ℕ, ν + 1 / 2 ≠ -m)
     (k : ℕ) :
     Ring.choose (ν - 1 / 2) k * Gamma (ν + 1 / 2 + k) =
@@ -809,54 +827,55 @@ theorem ringChoose_sub_half_mul_Gamma_add_half_add {ν : ℂ} (hν : ∀ m : ℕ
     show (-2 : ℂ) = -1 * 2 by norm_num, mul_pow]
   field_simp
 
-/-- At positive half-integer orders `m + 2⁻¹`, Hankel's coefficients `hankelCoeff (m + 2⁻¹) k`
-vanish for all `k > m`, reflecting the finite termination of Hankel's expansion for half-integer
-Bessel functions. -/
+/-- At positive half-integer orders $`m + 2^{-1}`, Hankel's coefficients
+{lean}`hankelCoeff (m + 2⁻¹) k` vanish for all $`k > m`, reflecting the finite termination of
+Hankel's expansion for half-integer Bessel functions. -/
 theorem hankelCoeff_natCast_add_inv_two_of_lt {m k : ℕ} (hmk : m < k) :
     hankelCoeff ((m : ℂ) + 2⁻¹) k = 0 := by
   rw [hankelCoeff_def, Finset.prod_eq_zero (Finset.mem_range.mpr hmk), zero_div]
   field_simp
   ring
 
-/-- At order `p = 2⁻¹`, all positive-index Hankel coefficients vanish, reflecting the exact
-exponential form of `K_{1/2}`. -/
+/-- At order $`p = 2^{-1}`, all positive-index Hankel coefficients vanish, reflecting the exact
+exponential form of $`K_{1/2}`. -/
 @[simp]
 theorem hankelCoeff_inv_two_succ (k : ℕ) : hankelCoeff 2⁻¹ (k + 1) = 0 := by
   simpa using hankelCoeff_natCast_add_inv_two_of_lt (Nat.zero_lt_succ k)
 
-/-- The `k`-th Maclaurin coefficient `2 ^ (-1 / 2 : ℂ) * hankelCoeff p k / (1 / 2)_k` of
-`schlafliAmplitude p` at `w = 0`. -/
+/-- The {lean}`k`-th Maclaurin coefficient {lean}`2 ^ (-1 / 2 : ℂ) * hankelCoeff p k` divided by the
+Pochhammer symbol $`(1 / 2)_k` of {lean}`schlafliAmplitude p` at $`w = 0`. -/
 def schlafliAmplitudeCoeff (p : ℂ) (k : ℕ) : ℂ :=
   (2 : ℂ) ^ (-(1 / 2 : ℂ)) * hankelCoeff p k / (ascPochhammer ℂ k).eval (1 / 2 : ℂ)
 
-/-- The defining formula for `schlafliAmplitudeCoeff`. -/
+/-- The defining formula for {name}`schlafliAmplitudeCoeff`. -/
 theorem schlafliAmplitudeCoeff_def (p : ℂ) (k : ℕ) :
     schlafliAmplitudeCoeff p k =
       (2 : ℂ) ^ (-(1 / 2 : ℂ)) * hankelCoeff p k / (ascPochhammer ℂ k).eval (1 / 2 : ℂ) := (rfl)
 
-/-- The formal power series of `schlafliAmplitude p` centered at `0`. -/
+/-- The formal power series of {lean}`schlafliAmplitude p` centered at $`0`. -/
 def schlafliAmplitudeSeries (p : ℂ) : FormalMultilinearSeries ℂ ℂ ℂ :=
   FormalMultilinearSeries.ofScalars ℂ (schlafliAmplitudeCoeff p)
 
-/-- The defining formula for `schlafliAmplitudeSeries`. -/
+/-- The defining formula for {name}`schlafliAmplitudeSeries`. -/
 theorem schlafliAmplitudeSeries_def (p : ℂ) :
     schlafliAmplitudeSeries p =
       FormalMultilinearSeries.ofScalars ℂ (schlafliAmplitudeCoeff p) := (rfl)
 
-/-- The constant Maclaurin coefficient of `schlafliAmplitude p` is `2 ^ (-1 / 2 : ℂ)`. -/
+/-- The constant Maclaurin coefficient of {lean}`schlafliAmplitude p` is $`2^{-1 / 2 : \mathbb{C}}`.
+-/
 @[simp]
 theorem schlafliAmplitudeCoeff_zero (p : ℂ) :
     schlafliAmplitudeCoeff p 0 = (2 : ℂ) ^ (-(1 / 2 : ℂ)) := by
   simp [schlafliAmplitudeCoeff_def]
 
-/-- The linear Maclaurin coefficient of `schlafliAmplitude p` is
-`2 ^ (-1 / 2 : ℂ) * (p² - 1 / 4)`. -/
+/-- The linear Maclaurin coefficient of {lean}`schlafliAmplitude p` is
+$`2^{-1 / 2 : \mathbb{C}} \cdot (p^2 - 1 / 4)`. -/
 theorem schlafliAmplitudeCoeff_one (p : ℂ) :
     schlafliAmplitudeCoeff p 1 = (2 : ℂ) ^ (-(1 / 2 : ℂ)) * (p ^ 2 - 1 / 4) := by
   rw [schlafliAmplitudeCoeff_def, hankelCoeff_one, ascPochhammer_one, Polynomial.eval_X]
   ring
 
-/-- First-order recurrence for the Maclaurin coefficients `schlafliAmplitudeCoeff p k`. -/
+/-- First-order recurrence for the Maclaurin coefficients {lean}`schlafliAmplitudeCoeff p k`. -/
 theorem schlafliAmplitudeCoeff_succ (p : ℂ) (k : ℕ) :
     schlafliAmplitudeCoeff p (k + 1) =
       schlafliAmplitudeCoeff p k * (4 * p ^ 2 - (2 * (k : ℂ) + 1) ^ 2) /
@@ -874,45 +893,47 @@ theorem schlafliAmplitudeCoeff_succ (p : ℂ) (k : ℕ) :
   field_simp [hk1, hk2, hp0]
   ring
 
-/-- `schlafliAmplitudeCoeff p k` is an even function of `p`. -/
+/-- {lean}`schlafliAmplitudeCoeff p k` is an even function of {lean}`p`. -/
 @[simp]
 theorem schlafliAmplitudeCoeff_neg (p : ℂ) (k : ℕ) :
     schlafliAmplitudeCoeff (-p) k = schlafliAmplitudeCoeff p k := by
   simp [schlafliAmplitudeCoeff_def]
 
-/-- At positive half-integer orders `m + 2⁻¹`, the Maclaurin coefficients
-`schlafliAmplitudeCoeff (m + 2⁻¹) k` vanish for all `k > m`. -/
+/-- At positive half-integer orders $`m + 2^{-1}`, the Maclaurin coefficients
+{lean}`schlafliAmplitudeCoeff (m + 2⁻¹) k` vanish for all $`k > m`. -/
 theorem schlafliAmplitudeCoeff_natCast_add_inv_two_of_lt {m k : ℕ} (hmk : m < k) :
     schlafliAmplitudeCoeff ((m : ℂ) + 2⁻¹) k = 0 := by
   simp [schlafliAmplitudeCoeff_def, hankelCoeff_natCast_add_inv_two_of_lt hmk]
 
-/-- At order `p = 2⁻¹`, all positive-index Maclaurin coefficients of `schlafliAmplitude` vanish. -/
+/-- At order $`p = 2^{-1}`, all positive-index Maclaurin coefficients of {name}`schlafliAmplitude`
+vanish. -/
 @[simp]
 theorem schlafliAmplitudeCoeff_inv_two_succ (k : ℕ) :
     schlafliAmplitudeCoeff 2⁻¹ (k + 1) = 0 := by
   simpa using schlafliAmplitudeCoeff_natCast_add_inv_two_of_lt (Nat.zero_lt_succ k)
 
-/-- The `k`-th scalar coefficient of `schlafliAmplitudeSeries p` is `schlafliAmplitudeCoeff p k`. -/
+/-- The {lean}`k`-th scalar coefficient of {lean}`schlafliAmplitudeSeries p` is
+{lean}`schlafliAmplitudeCoeff p k`. -/
 @[simp]
 theorem coeff_schlafliAmplitudeSeries (p : ℂ) (k : ℕ) :
     (schlafliAmplitudeSeries p).coeff k = schlafliAmplitudeCoeff p k := by
   simp [schlafliAmplitudeSeries_def]
 
-/-- The `N`-th partial sum of `schlafliAmplitudeSeries p` at `w` is
-`∑ k ∈ Finset.range N, schlafliAmplitudeCoeff p k * w ^ k`. -/
+/-- The {lean}`N`-th partial sum of {lean}`schlafliAmplitudeSeries p` at {lean}`w` is
+{lean}`∑ k ∈ Finset.range N, schlafliAmplitudeCoeff p k * w ^ k`. -/
 theorem partialSum_schlafliAmplitudeSeries (p : ℂ) (N : ℕ) (w : ℂ) :
     (schlafliAmplitudeSeries p).partialSum N w =
       ∑ k ∈ Finset.range N, schlafliAmplitudeCoeff p k * w ^ k := by
   simp [FormalMultilinearSeries.partialSum, schlafliAmplitudeSeries_def, mul_comm]
 
-/-- `schlafliAmplitudeSeries p` is an even function of `p`. -/
+/-- {lean}`schlafliAmplitudeSeries p` is an even function of {lean}`p`. -/
 @[simp]
 theorem schlafliAmplitudeSeries_neg (p : ℂ) :
     schlafliAmplitudeSeries (-p) = schlafliAmplitudeSeries p := by
   ext k; simp [schlafliAmplitudeSeries_def]
 
-/-- Multiplying the `k`-th Maclaurin coefficient `schlafliAmplitudeCoeff p k` by `Γ(k + 1 / 2)`
-recovers `(√(π / 2) : ℂ) * hankelCoeff p k`. -/
+/-- Multiplying the {lean}`k`-th Maclaurin coefficient {lean}`schlafliAmplitudeCoeff p k` by
+$`\Gamma(k + 1 / 2)` recovers {forward_lean}`(√(π / 2) : ℂ) * hankelCoeff p k`. -/
 theorem Gamma_add_half_mul_schlafliAmplitudeCoeff (p : ℂ) (k : ℕ) :
     Complex.Gamma ((k : ℂ) + 1 / 2) * schlafliAmplitudeCoeff p k =
       (Real.sqrt (Real.pi / 2) : ℂ) * hankelCoeff p k := by
@@ -983,8 +1004,8 @@ private theorem iteratedDeriv_schlafliAmplitude_recurrence (p : ℂ) (k : ℕ) :
   rw [h22, h12, h11, h1_iter] at hit0
   linear_combination hit0
 
-/-- The `k`-th derivative of `schlafliAmplitude p` at `0` equals
-`k! * schlafliAmplitudeCoeff p k`. -/
+/-- The {lean}`k`-th derivative of {lean}`schlafliAmplitude p` at $`0` equals
+$`k! \cdot \operatorname{schlafliAmplitudeCoeff}(p, k)`. -/
 theorem iteratedDeriv_schlafliAmplitude_zero (p : ℂ) (k : ℕ) :
     iteratedDeriv k (schlafliAmplitude p) 0 = (k ! : ℂ) * schlafliAmplitudeCoeff p k := by
   induction k with
@@ -1004,14 +1025,15 @@ theorem iteratedDeriv_schlafliAmplitude_zero (p : ℂ) (k : ℕ) :
     rw [hrhs]
     linear_combination 4 * hrec
 
-/-- The derivative of `schlafliAmplitude p` at `0` is `2 ^ (-1 / 2 : ℂ) * (p² - 1 / 4)`. -/
+/-- The derivative of {lean}`schlafliAmplitude p` at $`0` is
+$`2^{-1 / 2 : \mathbb{C}} \cdot (p^2 - 1 / 4)`. -/
 @[simp]
 theorem deriv_schlafliAmplitude_zero (p : ℂ) :
     deriv (schlafliAmplitude p) 0 = (2 : ℂ) ^ (-(1 / 2 : ℂ)) * (p ^ 2 - 1 / 4) := by
   simpa [schlafliAmplitudeCoeff_one] using iteratedDeriv_schlafliAmplitude_zero p 1
 
-/-- `schlafliAmplitude p` is represented by `schlafliAmplitudeSeries p` on the open disc
-`Metric.ball 0 2`. -/
+/-- {lean}`schlafliAmplitude p` is represented by {lean}`schlafliAmplitudeSeries p` on the open disc
+{lean}`Metric.ball 0 2`. -/
 theorem hasFPowerSeriesOnBall_schlafliAmplitude (p : ℂ) :
     HasFPowerSeriesOnBall (schlafliAmplitude p) (schlafliAmplitudeSeries p) 0 2 := by
   have heq_series : FormalMultilinearSeries.ofScalars ℂ
@@ -1039,13 +1061,13 @@ theorem hasFPowerSeriesOnBall_schlafliAmplitude (p : ℂ) :
       rw [Metric.eball_coe, Metric.mem_ball, dist_zero_right]; dsimp [r]; linarith
     simpa using (hr_ball r (by positivity) (by dsimp [r]; linarith)).hasSum hyr
 
-/-- The radius of convergence of `schlafliAmplitudeSeries p` is at least `2`. -/
+/-- The radius of convergence of {lean}`schlafliAmplitudeSeries p` is at least $`2`. -/
 theorem two_le_radius_schlafliAmplitudeSeries (p : ℂ) :
     2 ≤ (schlafliAmplitudeSeries p).radius :=
   (hasFPowerSeriesOnBall_schlafliAmplitude p).r_le
 
-/-- For every `w` with `‖w‖ < 2`, the Maclaurin series of `schlafliAmplitude p` converges to
-`schlafliAmplitude p w`. -/
+/-- For every {lean}`w` with $`\|w\| < 2`, the Maclaurin series of {lean}`schlafliAmplitude p`
+converges to {lean}`schlafliAmplitude p w`. -/
 theorem hasSum_schlafliAmplitude (p : ℂ) {w : ℂ} (hw : w ∈ Metric.ball (0 : ℂ) 2) :
     HasSum (fun k : ℕ ↦ schlafliAmplitudeCoeff p k * w ^ k) (schlafliAmplitude p w) := by
   have hmem : w ∈ Metric.eball (0 : ℂ) 2 := by

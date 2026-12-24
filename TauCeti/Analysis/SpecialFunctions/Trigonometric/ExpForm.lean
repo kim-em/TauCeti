@@ -7,55 +7,66 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential forms of `1 ± e^{iθ}`
+# Exponential forms of $`1 \pm e^{i\theta}`
 
-This file records the half-angle form `1 − e^{iθ} = −2i e^{iθ/2} sin(θ/2)`, the companion forms
-of `1 ± e^{2iθ}`, and the resulting expressions of `sin(a + z) sin(a − z) / sin² a` and
-`cos(a + z) cos(a − z) / cos² a` through `e^{2ia}` and `e^{2iz}`. It also factors
-`1 − 2x cos 2z + x²` as `(1 − x e^{2iz}) (1 − x e^{−2iz})`, bounds it from below and expands
-`4x sin 2z / (1 − 2x cos 2z + x²)` in its Fourier series in `sin 2mz`.
-It also gives a signed exponential form of the sine addition formula.
+This file records the half-angle form $`1 - e^{i\theta} = -2i e^{i\theta/2} \sin(\theta/2)`, the
+companion forms of $`1 \pm e^{2i\theta}`, and the resulting expressions of
+$`\sin(a + z) \sin(a - z) / \sin^2 a` and $`\cos(a + z) \cos(a - z) / \cos^2 a` through $`e^{2ia}`
+and $`e^{2iz}`. It also factors $`1 - 2x \cos 2z + x^2` as $`(1 - x e^{2iz}) (1 - x e^{-2iz})`,
+bounds it from below and expands $`4x \sin 2z / (1 - 2x \cos 2z + x^2)` in its Fourier series in
+$`\sin 2mz`. It also gives a signed exponential form of the sine addition formula.
 
 ## Main results
 
-* `Complex.exp_mul_sin_add_exp_mul_sin`:
-  `e^{-επia} sin(π(b − a)) + e^{επi(b−a)} sin(πa) = sin(πb)` for `ε = ±1`.
-* `Complex.one_sub_exp_mul_I`: `1 − e^{iθ} = −2i e^{iθ/2} sin(θ/2)`.
-* `Complex.one_sub_exp_two_mul_I_mul`, `Complex.one_add_exp_two_mul_I_mul`:
-  `1 − e^{2iθ} = −2i e^{iθ} sin θ` and `1 + e^{2iθ} = 2 e^{iθ} cos θ`.
-* `Complex.sin_add_mul_sin_sub_div_sin_sq`, `Complex.cos_add_mul_cos_sub_div_cos_sq`:
-  `sin(a + z) sin(a − z) / sin² a = (1 − u e^{2iz}) (1 − u e^{−2iz}) / (1 − u)²` with `u = e^{2ia}`,
-  and its cosine counterpart.
-* `Complex.one_sub_mul_exp_mul_one_sub_mul_exp_neg`:
-  `(1 − x e^{2iz}) (1 − x e^{−2iz}) = 1 − 2x cos 2z + x²`.
-* `Complex.norm_mul_exp_two_mul_I_mul_le`, `Complex.norm_mul_exp_neg_two_mul_I_mul_le`:
-  `‖x e^{±2iz}‖ ≤ ‖x‖ e^{2|Im z|}`.
-* `Complex.sq_one_sub_le_norm_one_sub_two_mul_cos_add_sq`: for `‖x‖ e^{2|Im z|} ≤ 1`,
-  `(1 − ‖x‖ e^{2|Im z|})² ≤ ‖1 − 2x cos 2z + x²‖`.
-* `Complex.hasSum_four_mul_pow_mul_sin`: for `‖x‖ e^{2|Im z|} < 1`, the Fourier series
-  `4x sin 2z / (1 − 2x cos 2z + x²) = 4 ∑_{m ≥ 1} xᵐ sin 2mz`, from the geometric series in
-  `x e^{±2iz}`.
+* {forward}`Complex.exp_mul_sin_add_exp_mul_sin`:
+  $`e^{-\varepsilon\pi i a} \sin(\pi(b - a)) + e^{\varepsilon\pi i(b-a)} \sin(\pi a) = \sin(\pi b)`
+  for $`\varepsilon = \pm1`.
+* {forward}`Complex.one_sub_exp_mul_I`: $`1 - e^{i\theta} = -2i e^{i\theta/2} \sin(\theta/2)`.
+* {forward}`Complex.one_sub_exp_two_mul_I_mul`, {forward}`Complex.one_add_exp_two_mul_I_mul`:
+  $`1 - e^{2i\theta} = -2i e^{i\theta} \sin \theta` and
+  $`1 + e^{2i\theta} = 2 e^{i\theta} \cos \theta`.
+* {forward}`Complex.sin_add_mul_sin_sub_div_sin_sq`,
+  {forward}`Complex.cos_add_mul_cos_sub_div_cos_sq`:
+  $`\sin(a + z) \sin(a - z) / \sin^2 a = (1 - u e^{2iz}) (1 - u e^{-2iz}) / (1 - u)^2` with
+  $`u = e^{2ia}`, and its cosine counterpart.
+* {forward}`Complex.one_sub_mul_exp_mul_one_sub_mul_exp_neg`:
+  $`(1 - x e^{2iz}) (1 - x e^{-2iz}) = 1 - 2x \cos 2z + x^2`.
+* {forward}`Complex.norm_mul_exp_two_mul_I_mul_le`,
+  {forward}`Complex.norm_mul_exp_neg_two_mul_I_mul_le`:
+  $`\|x e^{\pm2iz}\| \le \|x\| e^{2|\operatorname{Im} z|}`.
+* {forward}`Complex.sq_one_sub_le_norm_one_sub_two_mul_cos_add_sq`: for
+  $`\|x\| e^{2|\operatorname{Im} z|} \le 1`,
+  $`(1 - \|x\| e^{2|\operatorname{Im} z|})^2 \le \|1 - 2x \cos 2z + x^2\|`.
+* {forward}`Complex.hasSum_four_mul_pow_mul_sin`: for $`\|x\| e^{2|\operatorname{Im} z|} < 1`, the
+  Fourier series $`4x \sin 2z / (1 - 2x \cos 2z + x^2) = 4 \sum_{m \ge 1} x^m \sin 2mz`, from the
+  geometric series in $`x e^{\pm2iz}`.
 
 ## References
 
-The proof of `Complex.one_sub_exp_mul_I` is adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Gamma/Multiplication.lean`.
-`Complex.sq_one_sub_le_norm_one_sub_two_mul_cos_add_sq` and `Complex.hasSum_four_mul_pow_mul_sin`
-are adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Theta/Products/InfiniteProducts.lean` (`norm_div_one_sub_two_mul_cos_add_sq_le`,
-`hasSum_four_mul_pow_mul_sin`).
-`Complex.exp_mul_sin_add_exp_mul_sin` is adapted from `exp_sin_connection` in
-B. Braams, `lean-DLMF`, file `DLMF/Confluent/BasicProperties/Wronskians.lean`.
+The proof of {forward}`Complex.one_sub_exp_mul_I` is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Gamma/Multiplication.lean.
+{forward}`Complex.sq_one_sub_le_norm_one_sub_two_mul_cos_add_sq` and
+{forward}`Complex.hasSum_four_mul_pow_mul_sin` are adapted from B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Theta/Products/InfiniteProducts.lean (the
+source's norm bound lemma,
+{forward (full := Complex.hasSum_four_mul_pow_mul_sin)}`hasSum_four_mul_pow_mul_sin`).
+{forward}`Complex.exp_mul_sin_add_exp_mul_sin` is adapted from the source's exponential–sine
+connection lemma in B. Braams, lean-DLMF, file DLMF/Confluent/BasicProperties/Wronskians.lean.
 -/
 
 open scoped Real
 
 namespace Complex
 
-/-- The trigonometric identity behind the coefficient of `𝐌` in DLMF 13.2.41: for `ε = ±1`,
-`e^{-επia} sin(π(b - a)) + e^{επi(b-a)} sin(πa) = sin(πb)`. -/
+/-- The trigonometric identity behind the coefficient of $`\mathbf{M}` in DLMF 13.2.41: for
+$`\varepsilon = \pm1`,
+$`e^{-\varepsilon\pi i a} \sin(\pi(b - a)) + e^{\varepsilon\pi i(b-a)} \sin(\pi a) = \sin(\pi b)`.
+-/
 public theorem exp_mul_sin_add_exp_mul_sin (a b : ℂ) (s : ℤˣ) :
     exp (-((s : ℂ) * a * π * I)) * sin (π * (b - a)) +
       exp ((s : ℂ) * (b - a) * π * I) * sin (π * a) = sin (π * b) := by
@@ -85,7 +96,7 @@ open scoped Real
 
 namespace Complex
 
-/-- `1 − e^{iθ} = −2i e^{iθ/2} sin(θ/2)`. -/
+/-- $`1 - e^{i\theta} = -2i e^{i\theta/2} \sin(\theta/2)`. -/
 theorem one_sub_exp_mul_I (θ : ℂ) :
     1 - exp (I * θ) = -2 * I * exp (I * θ / 2) * sin (θ / 2) := by
   convert_to 1 - exp (2 * I * (θ / 2)) = -2 * I * exp (I * (θ / 2)) * sin (θ / 2)
@@ -111,14 +122,15 @@ theorem one_sub_exp_mul_I (θ : ℂ) :
   rw [hR, I_mul_I, h0, h1]
   ring
 
-/-- `1 − e^{2iθ} = −2i e^{iθ} sin θ`: `Complex.one_sub_exp_mul_I` at `2θ`. -/
+/-- $`1 - e^{2i\theta} = -2i e^{i\theta} \sin \theta`: {name}`Complex.one_sub_exp_mul_I` at
+$`2\theta`. -/
 theorem one_sub_exp_two_mul_I_mul (θ : ℂ) :
     1 - exp (2 * I * θ) = -2 * I * exp (I * θ) * sin θ := by
   rw [show 2 * I * θ = I * (2 * θ) by ring, one_sub_exp_mul_I,
     show I * (2 * θ) / 2 = I * θ by ring, show 2 * θ / 2 = θ by ring]
 
-/-- `1 + e^{2iθ} = 2 e^{iθ} cos θ`, the cosine counterpart of
-`Complex.one_sub_exp_two_mul_I_mul`. -/
+/-- $`1 + e^{2i\theta} = 2 e^{i\theta} \cos \theta`, the cosine counterpart of
+{name}`Complex.one_sub_exp_two_mul_I_mul`. -/
 theorem one_add_exp_two_mul_I_mul (θ : ℂ) :
     1 + exp (2 * I * θ) = 2 * exp (I * θ) * cos θ := by
   have h := one_sub_exp_two_mul_I_mul (θ + π / 2)
@@ -127,8 +139,8 @@ theorem one_add_exp_two_mul_I_mul (θ : ℂ) :
     exp_pi_div_two_mul_I, sin_add_pi_div_two] at h
   linear_combination h - 2 * exp (I * θ) * cos θ * I_sq
 
-/-- The sine factor `sin(a + z) sin(a − z) / sin² a` written through `u = e^{2ia}`:
-it is `(1 − u e^{2iz}) (1 − u e^{−2iz}) / (1 − u)²`. Both sides vanish where `sin a = 0`. -/
+/-- The sine factor $`\sin(a + z) \sin(a - z) / \sin^2 a` written through $`u = e^{2ia}`:
+it is $`(1 - u e^{2iz}) (1 - u e^{-2iz}) / (1 - u)^2`. Both sides vanish where {lean}`sin a = 0`. -/
 theorem sin_add_mul_sin_sub_div_sin_sq (a z : ℂ) :
     sin (a + z) * sin (a - z) / sin a ^ 2 =
       (1 - exp (2 * I * a) * exp (2 * I * z)) * (1 - exp (2 * I * a) * exp (-(2 * I * z))) /
@@ -148,8 +160,8 @@ theorem sin_add_mul_sin_sub_div_sin_sq (a z : ℂ) :
     ring
   rw [hnum, hden, mul_div_mul_left _ _ hc]
 
-/-- The cosine factor `cos(a + z) cos(a − z) / cos² a` written through `u = e^{2ia}`:
-it is `(1 + u e^{2iz}) (1 + u e^{−2iz}) / (1 + u)²`. Both sides vanish where `cos a = 0`. -/
+/-- The cosine factor $`\cos(a + z) \cos(a - z) / \cos^2 a` written through $`u = e^{2ia}`:
+it is $`(1 + u e^{2iz}) (1 + u e^{-2iz}) / (1 + u)^2`. Both sides vanish where {lean}`cos a = 0`. -/
 theorem cos_add_mul_cos_sub_div_cos_sq (a z : ℂ) :
     cos (a + z) * cos (a - z) / cos a ^ 2 =
       (1 + exp (2 * I * a) * exp (2 * I * z)) * (1 + exp (2 * I * a) * exp (-(2 * I * z))) /
@@ -161,15 +173,15 @@ theorem cos_add_mul_cos_sub_div_cos_sq (a z : ℂ) :
   rw [h]
   ring
 
-/-- `(1 − x e^{2iz}) (1 − x e^{−2iz}) = 1 − 2x cos 2z + x²`, since
-`e^{2iz} + e^{−2iz} = 2 cos 2z`. -/
+/-- $`(1 - x e^{2iz}) (1 - x e^{-2iz}) = 1 - 2x \cos 2z + x^2`, since
+$`e^{2iz} + e^{-2iz} = 2 \cos 2z`. -/
 theorem one_sub_mul_exp_mul_one_sub_mul_exp_neg (x z : ℂ) :
     (1 - x * exp (2 * I * z)) * (1 - x * exp (-(2 * I * z))) = 1 - 2 * x * cos (2 * z) + x ^ 2 := by
   have h : exp (2 * I * z) * exp (-(2 * I * z)) = 1 := by rw [← exp_add, add_neg_cancel, exp_zero]
   rw [cos, show 2 * z * I = 2 * I * z by ring, show -(2 * z) * I = -(2 * I * z) by ring]
   linear_combination x ^ 2 * h
 
-/-- `‖x e^{2iz}‖ ≤ ‖x‖ e^{2|Im z|}`. -/
+/-- $`\|x e^{2iz}\| \le \|x\| e^{2|\operatorname{Im} z|}`. -/
 theorem norm_mul_exp_two_mul_I_mul_le (x z : ℂ) :
     ‖x * exp (2 * I * z)‖ ≤ ‖x‖ * Real.exp (2 * |z.im|) := by
   have h : (2 * I * z).re = -(2 * z.im) := by simp
@@ -177,14 +189,15 @@ theorem norm_mul_exp_two_mul_I_mul_le (x z : ℂ) :
   gcongr
   linarith [neg_abs_le z.im]
 
-/-- `‖x e^{-2iz}‖ ≤ ‖x‖ e^{2|Im z|}`. -/
+/-- $`\|x e^{-2iz}\| \le \|x\| e^{2|\operatorname{Im} z|}`. -/
 theorem norm_mul_exp_neg_two_mul_I_mul_le (x z : ℂ) :
     ‖x * exp (-(2 * I * z))‖ ≤ ‖x‖ * Real.exp (2 * |z.im|) := by
   have h := norm_mul_exp_two_mul_I_mul_le x (-z)
   rwa [mul_neg, neg_im, abs_neg] at h
 
-/-- For `‖x‖ e^{2|Im z|} ≤ 1`, `(1 − ‖x‖ e^{2|Im z|})² ≤ ‖1 − 2x cos 2z + x²‖`; in particular
-`1 − 2x cos 2z + x²` does not vanish when `‖x‖ e^{2|Im z|} < 1`. -/
+/-- For $`\|x\| e^{2|\operatorname{Im} z|} \le 1`,
+$`(1 - \|x\| e^{2|\operatorname{Im} z|})^2 \le \|1 - 2x \cos 2z + x^2\|`; in particular
+$`1 - 2x \cos 2z + x^2` does not vanish when $`\|x\| e^{2|\operatorname{Im} z|} < 1`. -/
 theorem sq_one_sub_le_norm_one_sub_two_mul_cos_add_sq {x z : ℂ}
     (h : ‖x‖ * Real.exp (2 * |z.im|) ≤ 1) :
     (1 - ‖x‖ * Real.exp (2 * |z.im|)) ^ 2 ≤ ‖1 - 2 * x * cos (2 * z) + x ^ 2‖ := by
@@ -196,8 +209,9 @@ theorem sq_one_sub_le_norm_one_sub_two_mul_cos_add_sq {x z : ℂ}
   rw [← one_sub_mul_exp_mul_one_sub_mul_exp_neg, norm_mul, sq]
   exact mul_le_mul (by linarith) (by linarith) (by linarith) (norm_nonneg _)
 
-/-- **The Fourier series of `4x sin 2z / (1 − 2x cos 2z + x²)`**: for `‖x‖ e^{2|Im z|} < 1`,
-`4x sin 2z / (1 − 2x cos 2z + x²) = 4 ∑_{m ≥ 1} xᵐ sin 2mz`. -/
+/-- *The Fourier series of $`4x \sin 2z / (1 - 2x \cos 2z + x^2)`*: for
+$`\|x\| e^{2|\operatorname{Im} z|} < 1`,
+$`4x \sin 2z / (1 - 2x \cos 2z + x^2) = 4 \sum_{m \ge 1} x^m \sin 2mz`. -/
 theorem hasSum_four_mul_pow_mul_sin {x z : ℂ} (h : ‖x‖ * Real.exp (2 * |z.im|) < 1) :
     HasSum (fun m : ℕ ↦ 4 * x ^ (m + 1) * sin (2 * (m + 1) * z))
       (4 * x * sin (2 * z) / (1 - 2 * x * cos (2 * z) + x ^ 2)) := by

@@ -12,27 +12,36 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The iterated logarithm and the scale `√(k * log (log k))`
+# The iterated logarithm and the scale $`\sqrt{k \log(\log k)}`
 
-This file records elementary facts about the iterated logarithm `log ∘ log` and the scale
-`√(k * log (log k))` of the law of the iterated logarithm:
+This file records elementary facts about the iterated logarithm $`\log \circ \log` and the scale
+$`\sqrt{k \log(\log k)}` of the law of the iterated logarithm:
 
-* `TauCeti.log_log_add_one_sub_log_log_le`: for `x > 1`, the increment of `log ∘ log` over
-  `[x, x + 1]` is at most `1 / (x * log x)`, the discrete form of
-  `d/dx log (log x) = 1 / (x log x)`;
-* `TauCeti.strictMonoOn_mul_log_log`: `x ↦ x * log (log x)` is strictly increasing on `(1, ∞)`;
-* `TauCeti.monotone_sqrt_mul_log_log`: the scale `k ↦ √(k * log (log k))` is monotone on `ℕ`;
-* `TauCeti.tendsto_sqrt_mul_log_log`: the scale `k ↦ √(k * log (log k))` tends to infinity;
-* `TauCeti.monotoneOn_div_log_log` and `TauCeti.tendsto_div_log_log_atTop`: the function
-  `x ↦ x / log (log x)`, whose square root is the scale of the bounds on the summands in the law
-  of the iterated logarithm, is monotone on `[exp (exp 1), ∞)` and tends to infinity;
-* `TauCeti.eventually_forall_lt_div_log_log_le`: eventually, `k / log (log k) ≤ n / log (log n)`
-  for every `k < n`;
-* `TauCeti.eventually_inv_sqrt_mul_log_log_le`: eventually, `(√((k + 1) * log (log (k + 1))))⁻¹`
-  is at most four times the increment of the level `√(k / log (log k))` from `k` to `k + 1`.
-  These are the truncation levels of the Hartman–Wintner law.
+* {forward}`TauCeti.log_log_add_one_sub_log_log_le`: for $`x > 1`, the increment of
+  $`\log \circ \log` over $`[x, x + 1]` is at most $`1 / (x \cdot \log x)`, the discrete form of
+  $`\frac{d}{dx} \log(\log x) = \frac{1}{x \log x}`;
+* {forward}`TauCeti.strictMonoOn_mul_log_log`:
+  {forward_lean (ns := TauCeti)}`fun x : ℝ ↦ x * Real.log (Real.log x)` is strictly increasing on
+  $`(1, \infty)`;
+* {forward}`TauCeti.monotone_sqrt_mul_log_log`: the scale $`k \mapsto \sqrt{k \log(\log k)}` is
+  monotone on $`\mathbb{N}`;
+* {forward}`TauCeti.tendsto_sqrt_mul_log_log`: the scale $`k \mapsto \sqrt{k \log(\log k)}` tends to
+  infinity;
+* {forward}`TauCeti.monotoneOn_div_log_log` and {forward}`TauCeti.tendsto_div_log_log_atTop`: the
+  function {forward_lean (ns := TauCeti)}`fun x : ℝ ↦ x / Real.log (Real.log x)`, whose square root
+  is the scale of the bounds on the summands in the law of the iterated logarithm, is monotone on
+  $`[\exp (\exp 1), \infty)` and tends to infinity;
+* {forward}`TauCeti.eventually_forall_lt_div_log_log_le`: eventually,
+  $`k / \log(\log k) \le n / \log(\log n)` for every $`k < n`;
+* {forward}`TauCeti.eventually_inv_sqrt_mul_log_log_le`: eventually,
+  $`\left(\sqrt{(k + 1) \log(\log(k + 1))}\right)^{-1}` is at most four times the increment of the
+  level $`\sqrt{k / \log(\log k)}` from $`k` to $`k + 1`. These are the truncation levels of the
+  Hartman–Wintner law.
 -/
 
 public section
@@ -41,7 +50,7 @@ open Filter Real
 
 namespace TauCeti
 
-/-- The increment of `log ∘ log` over `[x, x + 1]` is at most `1 / (x * log x)`. -/
+/-- The increment of $`\log \circ \log` over $`[x, x + 1]` is at most {lean}`1 / (x * log x)`. -/
 theorem log_log_add_one_sub_log_log_le {x : ℝ} (hx : 1 < x) :
     log (log (x + 1)) - log (log x) ≤ 1 / (x * log x) := by
   have hx0 : 0 < x := by linarith
@@ -54,8 +63,9 @@ theorem log_log_add_one_sub_log_log_le {x : ℝ} (hx : 1 < x) :
   rw [div_sub_one hl.ne', ← div_div]
   exact div_le_div_of_nonneg_right h1 hl.le
 
-/-- The function `x ↦ x * log (log x)` is strictly increasing on `(1, ∞)`, where its derivative
-`log (log x) + 1 / log x` is positive. -/
+/-- The function {forward_lean (ns := TauCeti)}`fun x : ℝ ↦ x * Real.log (Real.log x)` is strictly
+increasing on $`(1, \infty)`, where its derivative {forward_lean}`log (log x) + 1 / log x` is
+positive. -/
 theorem strictMonoOn_mul_log_log : StrictMonoOn (fun x : ℝ ↦ x * log (log x)) (Set.Ioi 1) := by
   have hderiv {x : ℝ} (hx : 1 < x) :
       HasDerivAt (fun y : ℝ ↦ y * log (log y)) (log (log x) + 1 / log x) x := by
@@ -72,8 +82,8 @@ theorem strictMonoOn_mul_log_log : StrictMonoOn (fun x : ℝ ↦ x * log (log x)
   rw [one_div]
   linarith
 
-/-- The scale `√(k * log (log k))` is monotone on `ℕ`: it is `0` for `k ≤ 2`, where
-`k * log (log k) ≤ 0`, and increasing from there on. -/
+/-- The scale {forward_lean}`√(k * log (log k))` is monotone on $`\mathbb{N}`: it is $`0` for
+$`k \le 2`, where {forward_lean}`k * log (log k) ≤ 0`, and increasing from there on. -/
 theorem monotone_sqrt_mul_log_log : Monotone fun k : ℕ ↦ √(k * log (log k)) := by
   intro m n hmn
   dsimp only
@@ -95,7 +105,7 @@ theorem monotone_sqrt_mul_log_log : Monotone fun k : ℕ ↦ √(k * log (log k)
   refine sqrt_le_sqrt (mul_le_mul hmn' ?_ hLm.le (Nat.cast_nonneg n))
   exact log_le_log hlm (log_le_log (lt_of_le_of_ne (Nat.cast_nonneg m) (Ne.symm hm)) hmn')
 
-/-- The scale `√(k * log (log k))` tends to infinity. -/
+/-- The scale {forward_lean}`√(k * log (log k))` tends to infinity. -/
 theorem tendsto_sqrt_mul_log_log :
     Tendsto (fun k : ℕ ↦ √(k * log (log k))) atTop atTop := by
   have hlog : Tendsto (fun k : ℕ ↦ log (k : ℝ)) atTop atTop :=
@@ -103,9 +113,9 @@ theorem tendsto_sqrt_mul_log_log :
   exact tendsto_sqrt_atTop.comp
     (tendsto_natCast_atTop_atTop.atTop_mul_atTop₀ (tendsto_log_atTop.comp hlog))
 
-/-- The function `x ↦ x / log (log x)` is monotone on `[exp (exp 1), ∞)`, where
-`log x * log (log x) ≥ 1`, so that its derivative `(log (log x) - 1 / log x) / log (log x) ^ 2` is
-nonnegative. -/
+/-- The function {forward_lean (ns := TauCeti)}`fun x : ℝ ↦ x / Real.log (Real.log x)` is monotone
+on $`[\exp (\exp 1), \infty)`, where {forward_lean}`log x * log (log x) ≥ 1`, so that its derivative
+{forward_lean}`(log (log x) - 1 / log x) / log (log x) ^ 2` is nonnegative. -/
 theorem monotoneOn_div_log_log :
     MonotoneOn (fun x : ℝ ↦ x / log (log x)) (Set.Ici (exp (exp 1))) := by
   intro x hx y hy hxy
@@ -130,8 +140,8 @@ theorem monotoneOn_div_log_log :
   rw [div_le_div_iff₀ (by linarith) (by linarith)]
   linarith
 
-/-- The function `x ↦ x / log (log x)` tends to infinity: it is at least `x / log x` once
-`log (log x) > 0`. -/
+/-- The function {forward_lean (ns := TauCeti)}`fun x : ℝ ↦ x / Real.log (Real.log x)` tends to
+infinity: it is at least $`x / \log x` once {forward_lean}`log (log x) > 0`. -/
 theorem tendsto_div_log_log_atTop : Tendsto (fun x : ℝ ↦ x / log (log x)) atTop atTop := by
   refine tendsto_atTop_mono' atTop ?_ TauCeti.Real.tendsto_div_log_atTop
   filter_upwards [(tendsto_log_atTop.comp tendsto_log_atTop).eventually_gt_atTop 0,
@@ -139,9 +149,9 @@ theorem tendsto_div_log_log_atTop : Tendsto (fun x : ℝ ↦ x / log (log x)) at
   exact div_le_div_of_nonneg_left (by linarith) hL
     ((log_le_sub_one_of_pos (log_pos hx)).trans (by linarith))
 
-/-- Eventually in `n`, every `k < n` has `k / log (log k) ≤ n / log (log n)`: the running maximum
-of `k / log (log k)` is eventually attained at the current index, although the function is not
-monotone on small `k`. -/
+/-- Eventually in $`n`, every $`k < n` has {forward_lean}`k / log (log k) ≤ n / log (log n)`: the
+running maximum of {forward_lean}`k / log (log k)` is eventually attained at the current index,
+although the function is not monotone on small $`k`. -/
 theorem eventually_forall_lt_div_log_log_le :
     ∀ᶠ n : ℕ in atTop, ∀ k < n, (k : ℝ) / log (log k) ≤ n / log (log n) := by
   set K := ⌈exp (exp 1)⌉₊
@@ -156,8 +166,8 @@ theorem eventually_forall_lt_div_log_log_le :
   · have hcast {i : ℕ} (hi : K ≤ i) : exp (exp 1) ≤ (i : ℝ) := Nat.ceil_le.1 hi
     exact monotoneOn_div_log_log (hcast hkK) (hcast hK) (by exact_mod_cast hk.le)
 
-/-- The reciprocal of `√((x + 1) * L')` is at most four times the increment of
-`√(x / L)` to `√((x + 1) / L')`, provided `0 < L ≤ L'` and `2 * x * (L' - L) ≤ L`. -/
+/-- The reciprocal of {lean}`√((x + 1) * L')` is at most four times the increment of $`\sqrt{x / L}`
+to {lean}`√((x + 1) / L')`, provided $`0 < L \le L'` and $`2 \cdot x \cdot (L' - L) \le L`. -/
 private theorem inv_sqrt_mul_le_four_mul_sqrt_div_sub {x L L' : ℝ} (hx : 0 ≤ x) (hL : 0 < L)
     (hLL : L ≤ L') (h : 2 * x * (L' - L) ≤ L) :
     (√((x + 1) * L'))⁻¹ ≤ 4 * (√((x + 1) / L') - √(x / L)) := by
@@ -181,8 +191,8 @@ private theorem inv_sqrt_mul_le_four_mul_sqrt_div_sub {x L L' : ℝ} (hx : 0 ≤
   rw [hd, inv_eq_one_div, div_le_iff₀ (by positivity)]
   nlinarith [mul_le_mul_of_nonneg_left h3 (by positivity : (0 : ℝ) ≤ 2 * L')]
 
-/-- Eventually, `(√((k + 1) * log (log (k + 1))))⁻¹` is at most four times the increment of
-`√(k / log (log k))` from `k` to `k + 1`. -/
+/-- Eventually, {forward_lean}`(√((k + 1) * log (log (k + 1))))⁻¹` is at most four times the
+increment of {forward_lean}`√(k / log (log k))` from $`k` to $`k + 1`. -/
 theorem eventually_inv_sqrt_mul_log_log_le :
     ∀ᶠ k : ℕ in atTop, (√(((k : ℝ) + 1) * log (log ((k : ℝ) + 1))))⁻¹ ≤
       4 * (√(((k : ℝ) + 1) / log (log ((k : ℝ) + 1))) - √((k : ℝ) / log (log k))) := by

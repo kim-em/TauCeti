@@ -10,51 +10,55 @@ import Mathlib.Analysis.PSeries
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Order.SuccPred.IntervalSucc
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darboux sums and decreasing integrable functions
 
-For a nonnegative decreasing integrable function on the positive half-line, the upper and
-lower uniform-mesh Darboux sums bracket its integral. Their difference is exactly the mesh
-size times the value at zero. Consequently both sums converge to the integral as the mesh
-tends to zero through positive values, even on the unbounded interval and without continuity.
-These estimates allow step-function approximations in convolution limit theorems.
-Finite uniform-mesh sums also bracket the integral on `[0, δ * N]`, including zero mesh,
-and their gap vanishes under refinement of a fixed interval. For a decreasing or increasing
-function on `[x₀, x₀ + a]` with `a` a natural number, the sum of its values at the right
-endpoints of the unit cells differs from its integral by at most `|f x₀ - f (x₀ + a)|`.
-`AntitoneOn.sum_Ioc_le_integral` bounds the right-endpoint sum over `a < n ≤ b`
-by the integral over `[a, b]` for a decreasing function and natural endpoints.
-A nonnegative decreasing integrable function on the positive half-line vanishes at infinity.
-For an `ℝ≥0∞`-valued function decreasing on `(0, ∞)`, with no measurability or integrability
-hypothesis, every uniform-mesh right-endpoint sum is at most the Lebesgue integral over `(0, ∞)`
-(`AntitoneOn.tsum_ofReal_mul_le_setLIntegral_Ioi`).
+For a nonnegative decreasing integrable function on the positive half-line, the upper and lower
+uniform-mesh Darboux sums bracket its integral. Their difference is exactly the mesh size times the
+value at zero. Consequently both sums converge to the integral as the mesh tends to zero through
+positive values, even on the unbounded interval and without continuity. These estimates allow
+step-function approximations in convolution limit theorems. Finite uniform-mesh sums also bracket
+the integral on $`[0, \delta \cdot N]`, including zero mesh, and their gap vanishes under refinement
+of a fixed interval. For a decreasing or increasing function on $`[x_0, x_0 + a]` with $`a` a
+natural number, the sum of its values at the right endpoints of the unit cells differs from its
+integral by at most $`|f x_0 - f (x_0 + a)|`. {forward}`AntitoneOn.sum_Ioc_le_integral` bounds the
+right-endpoint sum over $`a < n \le b` by the integral over $`[a, b]` for a decreasing function and
+natural endpoints. A nonnegative decreasing integrable function on the positive half-line vanishes
+at infinity. For an $`\mathbb{R}\ge0\infty`-valued function decreasing on $`(0, \infty)`, with no
+measurability or integrability hypothesis, every uniform-mesh right-endpoint sum is at most the
+Lebesgue integral over $`(0, \infty)` ({forward}`AntitoneOn.tsum_ofReal_mul_le_setLIntegral_Ioi`).
 
-For `f` nonnegative and decreasing on `[a, ∞)`, with `a` a natural number, the differences
-`∑_{a < n ≤ N} f n - ∫_a^N f` decrease (`AntitoneOn.antitoneOn_sum_Ioc_sub_integral`), while
-subtracting `∫_N^{N+1} f` from them gives an increasing sequence
-(`AntitoneOn.monotoneOn_sum_Ioc_sub_integral_sub_integral`). They converge to a constant `C`,
-the constant of the Maclaurin–Cauchy integral test
-(`AntitoneOn.exists_tendsto_sum_Ioc_sub_integral`); for every real `x ≥ a`,
-`∑_{a < n ≤ x} f n - ∫_a^x f` lies within `f x` of `C`
-(`AntitoneOn.abs_sum_Ioc_natFloor_sub_integral_sub_le`). Decreasing functions on `[c, ∞)` are
-interval integrable between any two points of `[c, ∞)` (`AntitoneOn.intervalIntegrable_of_le`).
-Euler's constant `γ` and the first Stieltjes constant arise in this way from `f x = 1 / x` and
-`f x = log x / x`, once the terms with `n ≤ a` and the integral over `[1, a]` are added back.
+For $`f` nonnegative and decreasing on $`[a, \infty)`, with $`a` a natural number, the differences
+$`\sum_{a < n \le N} f n - \int_a^N f` decrease
+({forward}`AntitoneOn.antitoneOn_sum_Ioc_sub_integral`), while subtracting $`\int_N^{N+1} f` from
+them gives an increasing sequence
+({forward}`AntitoneOn.monotoneOn_sum_Ioc_sub_integral_sub_integral`). They converge to a constant
+$`C`, the constant of the Maclaurin–Cauchy integral test
+({forward}`AntitoneOn.exists_tendsto_sum_Ioc_sub_integral`); for every real $`x \ge a`,
+$`\sum_{a < n \le x} f n - \int_a^x f` lies within `f x` of $`C`
+({forward}`AntitoneOn.abs_sum_Ioc_natFloor_sub_integral_sub_le`). Decreasing functions on
+$`[c, \infty)` are interval integrable between any two points of $`[c, \infty)`
+({forward}`AntitoneOn.intervalIntegrable_of_le`). Euler's constant $`\gamma` and the first Stieltjes
+constant arise in this way from `f x = 1 / x` and `f x = log x / x`, once the terms with $`n \le a`
+and the integral over $`[1, a]` are added back.
 
-For `s > 1/2`, the integer samples of `((t + a)² + b²)^(-s)` are summable
-(`TauCeti.summable_int_add_sq_add_sq_rpow_neg`), and for `b > 0` their sum differs from the
-integral over the real line by at most `2 b^(-2s)`.
+For $`s > 1/2`, the integer samples of $`((t + a)^2 + b^2)^{-s}` are summable
+({forward}`TauCeti.summable_int_add_sq_add_sq_rpow_neg`), and for $`b > 0` their sum differs from
+the integral over the real line by at most $`2 b^{-2s}`.
 
-The proofs use Mathlib's integral test (`AntitoneOn.summable_of_integrableOn_Ioi_zero`,
-`AntitoneOn.tsum_add_one_le_integral`, and `AntitoneOn.integral_le_tsum`) after dilation,
-and the finite comparisons `AntitoneOn.sum_le_integral`, `AntitoneOn.integral_le_sum`,
-`AntitoneOn.sum_le_integral_Ico` and `AntitoneOn.integral_le_sum_Ico`.
-The `ℝ≥0∞`-valued comparison extends `sum_le_lintegral_Ioc_of_antitoneOn` in
-`CKMA/Analysis/Inequalities/Basic.lean` of B. Braams, `lean-CKMA`
-(<https://github.com/bjbraams/lean-CKMA>), from unit mesh and finite sums.
-The half-line approximation is used in Feller, *An Introduction to Probability Theory and
-Its Applications*, vol. II, second edition, Chapter XI, in the key renewal theorem.
+The proofs use Mathlib's integral test ({name}`AntitoneOn.summable_of_integrableOn_Ioi_zero`,
+{name}`AntitoneOn.tsum_add_one_le_integral`, and {name}`AntitoneOn.integral_le_tsum`) after
+dilation, and the finite comparisons {name}`AntitoneOn.sum_le_integral`,
+{name}`AntitoneOn.integral_le_sum`, {name}`AntitoneOn.sum_le_integral_Ico` and
+{name}`AntitoneOn.integral_le_sum_Ico`. The $`\mathbb{R}\ge0\infty`-valued comparison extends
+`sum_le_lintegral_Ioc_of_antitoneOn` in `CKMA/Analysis/Inequalities/Basic.lean` of B. Braams,
+`lean-CKMA` ({url}`https://github.com/bjbraams/lean-CKMA`), from unit mesh and finite sums. The
+half-line approximation is used in Feller, *An Introduction to Probability Theory and Its
+Applications*, vol. II, second edition, Chapter XI, in the key renewal theorem.
 -/
 
 public section
@@ -166,7 +170,7 @@ theorem mul_sum_le_integral_le_mul_sum {f : ℝ → ℝ} {δ : ℝ} (hδ : 0 ≤
   · have hu := mul_le_mul_of_nonneg_left (hg'.integral_le_sum (x₀ := 0) (a := N)) hδ
     simpa only [zero_add, heq] using hu
 
-/-- Uniform-mesh sums bracket a nonnegative multiple of the integral on `[0, A]`, and
+/-- Uniform-mesh sums bracket a nonnegative multiple of the integral on $`[0, A]`, and
 their gap tends to zero as the mesh is refined. The function can have either sign. -/
 theorem uniform_mesh_darboux_bounds {A : ℝ} (hf : AntitoneOn f (Icc 0 A))
     (hA : 0 ≤ A) {r : ℝ} (hr : 0 ≤ r) :
@@ -220,7 +224,7 @@ theorem tendsto_zero_of_integrableOn_Ioi (hf : AntitoneOn f (Ici 0))
     exact (hf (Nat.cast_nonneg n) ((Nat.cast_nonneg n).trans hx) hx).trans_lt hn'
 
 /-- The sum of a decreasing function at the right endpoints of the unit cells of
-`[x₀, x₀ + a]` differs from its integral by at most `f x₀ - f (x₀ + a)`. -/
+$`[x_0, x_0 + a]` differs from its integral by at most {lean}`f x₀ - f (x₀ + a)`. -/
 theorem abs_sum_range_sub_integral_le {x₀ : ℝ} {a : ℕ} (hf : AntitoneOn f (Icc x₀ (x₀ + a))) :
     |∑ i ∈ Finset.range a, f (x₀ + ↑(i + 1)) - ∫ x in x₀..x₀ + a, f x| ≤
       f x₀ - f (x₀ + a) := by
@@ -229,7 +233,7 @@ theorem abs_sum_range_sub_integral_le {x₀ : ℝ} {a : ℕ} (hf : AntitoneOn f 
   rw [abs_le]
   constructor <;> linarith [hf.integral_le_sum, hf.sum_le_integral]
 
-/-- For a decreasing function on `[a, b]` with natural endpoints `a ≤ b`, its sum at
+/-- For a decreasing function on $`[a, b]` with natural endpoints $`a \le b`, its sum at
 the right endpoints of the unit intervals is at most its integral. -/
 theorem sum_Ioc_le_integral {a b : ℕ} (hf : AntitoneOn f (Icc (a : ℝ) (b : ℝ)))
     (hab : a ≤ b) :
@@ -237,20 +241,20 @@ theorem sum_Ioc_le_integral {a b : ℕ} (hf : AntitoneOn f (Icc (a : ℝ) (b : �
   have h := hf.sum_le_integral_Ico hab
   rwa [Finset.sum_Ico_add' (fun n : ℕ => f n) a b 1, Finset.Ico_add_one_add_one_eq_Ioc] at h
 
-/-! ### The integral-test constant -/
+/-! ## The integral-test constant -/
 
 section IntegralTestConstant
 
 variable {a : ℕ}
 
-/-- A function decreasing on `[c, ∞)` is interval integrable between any two points of
-`[c, ∞)`. -/
+/-- A function decreasing on $`[c, \infty)` is interval integrable between any two points of
+$`[c, \infty)`. -/
 theorem intervalIntegrable_of_le {c u v : ℝ} (hf : AntitoneOn f (Ici c)) (hu : c ≤ u)
     (hv : c ≤ v) : IntervalIntegrable f volume u v :=
   (hf.mono fun _ (ht : _ ∈ uIcc u v) => (le_inf hu hv).trans ht.1).intervalIntegrable
 
-/-- For `f` decreasing on `[a, ∞)`, the differences `∑_{a < n ≤ N} f n - ∫_a^N f` decrease
-for natural `N ≥ a`. -/
+/-- For {lean}`f` decreasing on $`[a, \infty)`, the differences
+$`\sum_{a < n \le N} f n - \int_a^N f` decrease for natural $`N \ge a`. -/
 theorem antitoneOn_sum_Ioc_sub_integral (hf : AntitoneOn f (Ici (a : ℝ))) :
     AntitoneOn (fun N : ℕ => ∑ n ∈ Finset.Ioc a N, f n - ∫ t in (a : ℝ)..N, f t) (Ici a) := by
   intro N (hN : a ≤ N) M (hM : a ≤ M) hNM
@@ -263,9 +267,10 @@ theorem antitoneOn_sum_Ioc_sub_integral (hf : AntitoneOn f (Ici (a : ℝ))) :
     (hf.intervalIntegrable_of_le le_rfl hN') (hf.intervalIntegrable_of_le hN' hM')]
   linarith
 
-/-- For `f` decreasing on `[a, ∞)`, the differences `∑_{a < n ≤ N} f n - ∫_a^N f - ∫_N^{N+1} f`
-increase for natural `N ≥ a`: between `a ≤ N ≤ M`, the differences
-`∑_{a < n ≤ N} f n - ∫_a^N f` decrease by at most `∫_N^{N+1} f - ∫_M^{M+1} f`. -/
+/-- For {lean}`f` decreasing on $`[a, \infty)`, the differences
+$`\sum_{a < n \le N} f n - \int_a^N f - \int_N^{N+1} f` increase for natural $`N \ge a`: between
+$`a \le N \le M`, the differences $`\sum_{a < n \le N} f n - \int_a^N f` decrease by at most
+$`\int_N^{N+1} f - \int_M^{M+1} f`. -/
 theorem monotoneOn_sum_Ioc_sub_integral_sub_integral (hf : AntitoneOn f (Ici (a : ℝ))) :
     MonotoneOn (fun N : ℕ => ∑ n ∈ Finset.Ioc a N, f n - (∫ t in (a : ℝ)..N, f t) -
       ∫ t in (N : ℝ)..N + 1, f t) (Ici a) := by
@@ -290,8 +295,9 @@ theorem monotoneOn_sum_Ioc_sub_integral_sub_integral (hf : AntitoneOn f (Ici (a 
     (hf.intervalIntegrable_of_le (v := (M : ℝ) + 1) hM' (by linarith))
   linarith
 
-/-- **The integral-test constant.** For `f` nonnegative and decreasing on `[a, ∞)`, with `a` a
-natural number, the differences `∑_{a < n ≤ N} f n - ∫_a^N f` converge as `N → ∞`. -/
+/-- *The integral-test constant.* For {lean}`f` nonnegative and decreasing on $`[a, \infty)`, with
+{lean}`a` a natural number, the differences $`\sum_{a < n \le N} f n - \int_a^N f` converge as
+$`N \to \infty`. -/
 theorem exists_tendsto_sum_Ioc_sub_integral (hf : AntitoneOn f (Ici (a : ℝ)))
     (nonneg : ∀ x ∈ Ici (a : ℝ), 0 ≤ f x) :
     ∃ C, Tendsto (fun N : ℕ => ∑ n ∈ Finset.Ioc a N, f n - ∫ t in (a : ℝ)..N, f t) atTop
@@ -312,16 +318,18 @@ theorem exists_tendsto_sum_Ioc_sub_integral (hf : AntitoneOn f (Ici (a : ℝ)))
     linarith
   exact ⟨_, (tendsto_add_atTop_iff_nat a).1 (tendsto_atTop_ciInf hanti hbdd)⟩
 
-/-- For `f` decreasing on `[a, ∞)`, the differences `∑_{a < n ≤ N} f n - ∫_a^N f` decrease from
-`N = a` on, so they all lie above their limit. -/
+/-- For {lean}`f` decreasing on $`[a, \infty)`, the differences
+$`\sum_{a < n \le N} f n - \int_a^N f` decrease from $`N = a` on, so they all lie above their limit.
+-/
 theorem le_sum_Ioc_sub_integral (hf : AntitoneOn f (Ici (a : ℝ))) {C : ℝ}
     (hC : Tendsto (fun N : ℕ => ∑ n ∈ Finset.Ioc a N, f n - ∫ t in (a : ℝ)..N, f t) atTop (𝓝 C))
     {N : ℕ} (hN : a ≤ N) : C ≤ ∑ n ∈ Finset.Ioc a N, f n - ∫ t in (a : ℝ)..N, f t :=
   le_of_tendsto hC <| eventually_atTop.2 ⟨N, fun _ hM =>
     hf.antitoneOn_sum_Ioc_sub_integral hN (hN.trans hM) hM⟩
 
-/-- For `f` nonnegative and decreasing on `[a, ∞)`, each difference
-`∑_{a < n ≤ N} f n - ∫_a^N f` with `N ≥ a` exceeds the limit `C` by at most `∫_N^{N+1} f`. -/
+/-- For {lean}`f` nonnegative and decreasing on $`[a, \infty)`, each difference
+$`\sum_{a < n \le N} f n - \int_a^N f` with $`N \ge a` exceeds the limit {lean}`C` by at most
+$`\int_N^{N+1} f`. -/
 theorem sum_Ioc_sub_integral_le_add_integral (hf : AntitoneOn f (Ici (a : ℝ)))
     (nonneg : ∀ x ∈ Ici (a : ℝ), 0 ≤ f x) {C : ℝ}
     (hC : Tendsto (fun N : ℕ => ∑ n ∈ Finset.Ioc a N, f n - ∫ t in (a : ℝ)..N, f t) atTop (𝓝 C))
@@ -335,9 +343,9 @@ theorem sum_Ioc_sub_integral_le_add_integral (hf : AntitoneOn f (Ici (a : ℝ)))
     intervalIntegral.integral_nonneg (by linarith) fun t ht => nonneg t (hM'.trans ht.1)
   linarith
 
-/-- **Sum–integral comparison with the integral-test constant.** Let `f` be nonnegative and
-decreasing on `[a, ∞)`, with `a` a natural number, and let `C` be the limit of
-`∑_{a < n ≤ N} f n - ∫_a^N f`. Then for every real `x ≥ a`,
+/-- *Sum–integral comparison with the integral-test constant.* Let {lean}`f` be nonnegative and
+decreasing on $`[a, \infty)`, with {lean}`a` a natural number, and let {lean}`C` be the limit of
+$`\sum_{a < n \le N} f n - \int_a^N f`. Then for every real $`x \ge a`,
 `∑_{a < n ≤ x} f n = ∫_a^x f + C + O*(f x)`. -/
 theorem abs_sum_Ioc_natFloor_sub_integral_sub_le (hf : AntitoneOn f (Ici (a : ℝ)))
     (nonneg : ∀ x ∈ Ici (a : ℝ), 0 ≤ f x) {C : ℝ}
@@ -376,10 +384,10 @@ theorem abs_sum_Ioc_natFloor_sub_integral_sub_le (hf : AntitoneOn f (Ici (a : �
 end IntegralTestConstant
 
 open scoped ENNReal in
-/-- A right-endpoint sum with mesh `h` of an `ℝ≥0∞`-valued function that is decreasing on
-`(0, ∞)` is at most its integral over `(0, ∞)`:
+/-- A right-endpoint sum with mesh {lean}`h` of an $`\mathbb{R}\ge0\infty`-valued function that is
+decreasing on $`(0, \infty)` is at most its integral over $`(0, \infty)`:
 `∑' n, h * ψ (h * (n + 1)) ≤ ∫⁻ x in Ioi 0, ψ x`. No measurability is needed, both sides may be
-infinite, and for `h ≤ 0` the left-hand side is `0`. -/
+infinite, and for $`h \le 0` the left-hand side is $`0`. -/
 theorem tsum_ofReal_mul_le_setLIntegral_Ioi {ψ : ℝ → ℝ≥0∞} (hψ : AntitoneOn ψ (Ioi 0)) (h : ℝ) :
     ∑' n : ℕ, ENNReal.ofReal h * ψ (h * ((n : ℝ) + 1)) ≤ ∫⁻ x in Ioi 0, ψ x := by
   rcases le_or_gt h 0 with hh | hh
@@ -407,7 +415,7 @@ theorem tsum_ofReal_mul_le_setLIntegral_Ioi {ψ : ℝ → ℝ≥0∞} (hψ : Ant
 end AntitoneOn
 
 /-- The sum of an increasing function at the right endpoints of the unit cells of
-`[x₀, x₀ + a]` differs from its integral by at most `f (x₀ + a) - f x₀`. -/
+$`[x_0, x_0 + a]` differs from its integral by at most {lean}`f (x₀ + a) - f x₀`. -/
 theorem MonotoneOn.abs_sum_range_sub_integral_le {f : ℝ → ℝ} {x₀ : ℝ} {a : ℕ}
     (hf : MonotoneOn f (Icc x₀ (x₀ + a))) :
     |∑ i ∈ Finset.range a, f (x₀ + ↑(i + 1)) - ∫ x in x₀..x₀ + a, f x| ≤
@@ -416,9 +424,9 @@ theorem MonotoneOn.abs_sum_range_sub_integral_le {f : ℝ → ℝ} {x₀ : ℝ} 
   rwa [Finset.sum_neg_distrib, intervalIntegral.integral_neg, neg_sub_neg, abs_sub_comm,
     sub_neg_eq_add, neg_add_eq_sub] at h
 
-/-- For `s > 1/2`, the integer samples `((n + a)² + b²)^(-s)` of the `s`-th power of the
-translated Cauchy kernel are summable. At `b = 0` the summand at a zero `n = -a` is the junk value
-`0 ^ (-s) = 0`. -/
+/-- For $`s > 1/2`, the integer samples $`((n + a)^2 + b^2)^{-s}` of the {lean}`s`-th power of the
+translated Cauchy kernel are summable. At $`b = 0` the summand at a zero $`n = -a` is the junk value
+$`0^{-s} = 0`. -/
 theorem TauCeti.summable_int_add_sq_add_sq_rpow_neg (a b : ℝ) {s : ℝ} (hs : 1 / 2 < s) :
     Summable fun n : ℤ ↦ (((n : ℝ) + a) ^ 2 + b ^ 2) ^ (-s) := by
   refine ((Real.summable_one_div_int_add_rpow a (2 * s)).2 (by linarith)).of_norm_bounded_eventually
@@ -438,8 +446,8 @@ theorem TauCeti.summable_int_add_sq_add_sq_rpow_neg (a b : ℝ) {s : ℝ} (hs : 
         simp [Real.rpow_neg (abs_nonneg _)]
 
 open Real in
-/-- For `s > 1/2`, the integer sum of the `s`-th power of the translated Cauchy kernel
-`t ↦ ((t + a)² + b²)⁻¹` differs from its full-line integral by at most `2 b^(-2s)`. -/
+/-- For $`s > 1/2`, the integer sum of the {lean}`s`-th power of the translated Cauchy kernel
+$`t \mapsto ((t + a)^2 + b^2)^{-1}` differs from its full-line integral by at most $`2 b^{-2s}`. -/
 theorem TauCeti.abs_tsum_int_add_sq_add_sq_rpow_neg_sub_integral_le (a : ℝ) {b s : ℝ}
     (hb : 0 < b) (hs : 1 / 2 < s) :
     |(∑' n : ℤ, (((n : ℝ) + a) ^ 2 + b ^ 2) ^ (-s)) - ∫ t : ℝ, ((t + a) ^ 2 + b ^ 2) ^ (-s)| ≤

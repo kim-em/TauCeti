@@ -10,13 +10,15 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Geometric bounds for capped positive parts at powers
 
-A nonnegative cap can only decrease a positive part `max (a * r ^ k - w k) 0`. At positive powers
-of a base `p > 1`, the comparison series has ratio `p⁻¹`, or `p⁻²` when only odd exponents are
-retained. The bounds hold in any ordered field and do not depend on the exponent cutoff or on
-how the caps vary with the exponent. They bound the Riesz ramps of a prime power sum.
+A nonnegative cap can only decrease a positive part $`\max(a \cdot r^k - w(k), 0)`. At positive
+powers of a base $`p > 1`, the comparison series has ratio $`p^{-1}`, or $`p^{-2}` when only odd
+exponents are retained. The bounds hold in any ordered field and do not depend on the exponent
+cutoff or on how the caps vary with the exponent. They bound the Riesz ramps of a prime power sum.
 -/
 
 public section
@@ -44,8 +46,8 @@ theorem sum_max_mul_pow_sub_le (s : Finset ℕ) {a r : K} (ha : 0 ≤ a)
       exact mul_le_mul_of_nonneg_left (geom_sum_Ico_le_of_lt_one hr₀ hr₁) ha
     _ = _ := by rw [pow_zero, mul_one_div]
 
-/-- Capped positive parts at any finite set of exponents in `1, 1 + d, 1 + 2d, …` are bounded
-by the geometric series starting at `a / p` with ratio `p⁻ᵈ`. -/
+/-- Capped positive parts at any finite set of exponents in $`1, 1 + d, 1 + 2d, \ldots` are bounded
+by the geometric series starting at $`a / p` with ratio $`p^{-d}`. -/
 theorem sum_max_div_pow_sub_le_of_progression (s : Finset ℕ) {a p : K} (ha : 0 ≤ a)
     (hp : 1 < p) {d : ℕ} (hd : 0 < d) (hs : ∀ k ∈ s, ∃ j, k = d * j + 1)
     (w : ℕ → K) (hw : ∀ k ∈ s, 0 ≤ w k) :
@@ -74,7 +76,7 @@ theorem sum_max_div_pow_sub_le_of_progression (s : Finset ℕ) {a p : K} (ha : 0
         exact (hindex k hk).symm ▸ hw k hk
 
 /-- Capped positive parts at any finite set of positive exponents are bounded by
-`a / (p - 1)`. -/
+$`a / (p - 1)`. -/
 theorem sum_max_div_pow_sub_le (s : Finset ℕ) {a p : K} (ha : 0 ≤ a) (hp : 1 < p)
     (hs : ∀ k ∈ s, 0 < k) (w : ℕ → K) (hw : ∀ k ∈ s, 0 ≤ w k) :
     ∑ k ∈ s, max (a / p ^ k - w k) 0 ≤ a / (p - 1) := by
@@ -88,7 +90,7 @@ theorem sum_max_div_pow_sub_le (s : Finset ℕ) {a p : K} (ha : 0 ≤ a) (hp : 1
       field_simp
 
 /-- Capped positive parts at any finite set of odd exponents are bounded by
-`a * p / (p² - 1)`. -/
+$`a \cdot p / (p^2 - 1)`. -/
 theorem sum_max_div_odd_pow_sub_le (s : Finset ℕ) {a p : K} (ha : 0 ≤ a) (hp : 1 < p)
     (hs : ∀ k ∈ s, Odd k) (w : ℕ → K) (hw : ∀ k ∈ s, 0 ≤ w k) :
     ∑ k ∈ s, max (a / p ^ k - w k) 0 ≤ a * p / (p ^ 2 - 1) := by

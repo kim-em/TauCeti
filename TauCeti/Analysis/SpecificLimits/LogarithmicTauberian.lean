@@ -16,51 +16,57 @@ import TauCeti.Analysis.Polynomial.OneSidedApproximation
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Summable
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic Tauberian theorem for zeta residues
 
-Let `μ₀ ≥ μ₁ ≥ ⋯ ≥ 0` be a nonincreasing sequence, for instance the singular values of a compact
-operator, and write `ζ(s) = ∑ⱼ μⱼ ^ s` for its zeta function. This file proves that the residue
-of `ζ` at `s = 1` and the limit of the logarithmic means of `μ` determine each other:
+Let $`\mu_0 \ge \mu_1 \ge \cdots \ge 0` be a nonincreasing sequence, for instance the singular
+values of a compact operator, and write $`\zeta(s) = \sum_j \mu_j^s` for its zeta function. This
+file proves that the residue of $`\zeta` at $`s = 1` and the limit of the logarithmic means of
+$`\mu` determine each other:
 
-`lim_(s ↓ 1) (s - 1) ζ(s) = L  ↔  lim_(N → ∞) (log (N + 2))⁻¹ ∑_(j ≤ N) μⱼ = L`,
+$`\lim_{s \downarrow 1} (s - 1) \zeta(s) = L \iff \lim_{N \to \infty} (\log (N + 2))^{-1} \sum_{j \le N} \mu_j = L`,
 
-provided `ζ(s)` converges for every `s > 1`. This is the analytic input that identifies the
-Dixmier trace of a positive operator in the logarithmic ideal `L^(1,∞)` with the residue of its
-zeta function. Convergence of `ζ` holds in particular when the logarithmic means are bounded,
-which is the membership condition for `L^(1,∞)`.
+provided $`\zeta(s)` converges for every $`s > 1`. This is the analytic input that identifies the
+Dixmier trace of a positive operator in the logarithmic ideal $`L^{1,\infty}` with the residue of
+its zeta function. Convergence of $`\zeta` holds in particular when the logarithmic means are
+bounded, which is the membership condition for $`L^{1,\infty}`.
 
 ## Main declarations
 
-* `TauCeti.summable_rpow_of_sum_le_mul_log`: bounded logarithmic means make `∑ⱼ μⱼ ^ s` converge
-  for every `s > 1`.
-* `TauCeti.tendsto_sub_one_mul_tsum_rpow_of_tendsto_sum_div_log`: convergent logarithmic means
-  give the same residue of the zeta function (the Abelian direction).
-* `TauCeti.tendsto_sum_div_log_of_tendsto_sub_one_mul_tsum_rpow`: a residue of the zeta function
-  forces the logarithmic means to converge to it (the Tauberian direction).
-* `TauCeti.tendsto_sub_one_mul_tsum_rpow_iff_tendsto_sum_div_log`: the equivalence.
+* {forward}`TauCeti.summable_rpow_of_sum_le_mul_log`: bounded logarithmic means make
+  $`\sum_j \mu_j^s` converge for every $`s > 1`.
+* {forward}`TauCeti.tendsto_sub_one_mul_tsum_rpow_of_tendsto_sum_div_log`: convergent logarithmic
+  means give the same residue of the zeta function (the Abelian direction).
+* {forward}`TauCeti.tendsto_sum_div_log_of_tendsto_sub_one_mul_tsum_rpow`: a residue of the zeta
+  function forces the logarithmic means to converge to it (the Tauberian direction).
+* {forward}`TauCeti.tendsto_sub_one_mul_tsum_rpow_iff_tendsto_sum_div_log`: the equivalence.
 
 ## Implementation notes
 
-Both directions pass through the *level sums* `M(x) = ∑_(μⱼ ≥ exp (-x)) μⱼ`, which grow like
-`L x` exactly when the logarithmic means tend to `L`; monotonicity of `μ` is what makes the two
-normalizations comparable. In the level variable the zeta function is a Laplace–Stieltjes
-transform, `ζ(1 + ε) = ∑ⱼ μⱼ exp (-ε (-log μⱼ))`, so:
+Both directions pass through the _level sums_ $`M(x) = \sum_{\mu_j \ge \exp (-x)} \mu_j`, which grow
+like $`L x` exactly when the logarithmic means tend to $`L`; monotonicity of $`\mu` is what makes
+the two normalizations comparable. In the level variable the zeta function is a Laplace–Stieltjes
+transform, $`\zeta(1 + \varepsilon) = \sum_j \mu_j \exp (-\varepsilon (-\log \mu_j))`, so:
 
-* the *Abelian* direction (means to residue) sums `M` against the weights `(1 - q) q ^ k` with
-  `q = exp (-ε)`, after bracketing each `μⱼ ^ ε` between consecutive powers of `q`;
-* the *Tauberian* direction (residue to means) is Karamata's argument: the hypothesis evaluates
-  `ε ∑ⱼ μⱼ ^ (1 + ε) P(μⱼ ^ ε)` in the limit for every polynomial `P`, and the Weierstrass
-  approximation theorem squeezes the indicator of `[exp (-t), 1]` between polynomials of nearly
-  equal integral, which gives the asymptotics of `M`.
+* the _Abelian_ direction (means to residue) sums $`M` against the weights $`(1 - q) q^k` with
+  $`q = \exp (-\varepsilon)`, after bracketing each $`\mu_j^{\varepsilon}` between consecutive
+  powers of $`q`;
+* the _Tauberian_ direction (residue to means) is Karamata's argument: the hypothesis evaluates
+  $`\varepsilon \sum_j \mu_j^{1 + \varepsilon} P(\mu_j^{\varepsilon})` in the limit for every
+  polynomial $`P`, and the Weierstrass approximation theorem squeezes the indicator of
+  $`[\exp (-t), 1]` between polynomials of nearly equal integral, which gives the asymptotics of
+  $`M`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter IV, §2.β.
-* J. Karamata, *Über die Hardy–Littlewoodschen Umkehrungen des Abelschen Stetigkeitssatzes*,
-  Math. Z. **32** (1930), 319–320.
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Springer, 2004, Chapter I.
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter IV, §2.β.
+* J. Karamata, _Über die Hardy–Littlewoodschen Umkehrungen des Abelschen Stetigkeitssatzes_,
+  Math. Z. *32* (1930), 319–320.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Springer, 2004, Chapter I.
 -/
 
 public section
@@ -73,14 +79,15 @@ variable {μ : ℕ → ℝ}
 
 /-! ### Level sums -/
 
-/-- The sum of the entries of `μ` that are at least `exp (-x)`. -/
+/-- The sum of the entries of {lean}`μ` that are at least {lean}`exp (-x)`. -/
 private noncomputable def levelSum (μ : ℕ → ℝ) (x : ℝ) : ℝ :=
   ∑' j, if exp (-x) ≤ μ j then μ j else 0
 
 private lemma levelSum_nonneg (hμ0 : ∀ j, 0 ≤ μ j) (x : ℝ) : 0 ≤ levelSum μ x :=
   tsum_nonneg fun j ↦ ite_nonneg (hμ0 j) le_rfl
 
-/-- Beyond an index `n` with `μ n < exp (-x)`, an antitone `μ` has no entries at level `x`. -/
+/-- Beyond an index {lean}`n` with {lean}`μ n < exp (-x)`, an antitone {lean}`μ` has no entries at
+level {lean}`x`. -/
 private lemma levelTerm_eq_zero (hμ : Antitone μ) {n j : ℕ} {x : ℝ} (hn : μ n < exp (-x))
     (hj : j ∉ range n) : (if exp (-x) ≤ μ j then μ j else 0) = 0 :=
   ite_eq_right (not_le.2 ((hμ (not_lt.1 (mem_range.not.1 hj))).trans_lt hn))
@@ -114,7 +121,7 @@ private lemma sum_div_log_nonneg (hμ0 : ∀ j, 0 ≤ μ j) (N : ℕ) :
     0 ≤ (∑ j ∈ range (N + 1), μ j) / log ((N : ℝ) + 2) :=
   div_nonneg (sum_nonneg fun j _ ↦ hμ0 j) (log_nonneg (by linarith [N.cast_nonneg (α := ℝ)]))
 
-/-- If the logarithmic means converge, then `μ` tends to `0`. -/
+/-- If the logarithmic means converge, then {lean}`μ` tends to $`0`. -/
 private lemma tendsto_zero_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j) (hμ : Antitone μ) {L : ℝ}
     (h : Tendsto (fun N : ℕ ↦ (∑ j ∈ range (N + 1), μ j) / log ((N : ℝ) + 2)) atTop (𝓝 L)) :
     Tendsto μ atTop (𝓝 0) := by
@@ -142,7 +149,7 @@ private lemma tendsto_zero_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j) (h�
 
 /-! ### Level sums against logarithmic means -/
 
-/-- Lower half of `tendsto_sum_div_log_of_tendsto_levelSum`. -/
+/-- Lower half of {forward}`TauCeti.tendsto_sum_div_log_of_tendsto_levelSum`. -/
 private lemma lt_sum_div_log_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j) (hμ : Antitone μ) {L : ℝ}
     (h : Tendsto (fun x : ℝ ↦ levelSum μ x / x) atTop (𝓝 L))
     {a : ℝ} (ha : a < L) :
@@ -186,7 +193,7 @@ private lemma lt_sum_div_log_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j) (hμ
       rw [hsplit, hez]; nlinarith
     linarith
 
-/-- Upper half of `tendsto_sum_div_log_of_tendsto_levelSum`. -/
+/-- Upper half of {forward}`TauCeti.tendsto_sum_div_log_of_tendsto_levelSum`. -/
 private lemma sum_div_log_lt_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j) (hμ : Antitone μ)
     (hμt : Tendsto μ atTop (𝓝 0)) {L : ℝ}
     (h : Tendsto (fun x : ℝ ↦ levelSum μ x / x) atTop (𝓝 L))
@@ -223,7 +230,7 @@ private lemma sum_div_log_lt_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j) (hμ
       _ ≤ 1 := this
   nlinarith
 
-/-- If the level sums grow like `L x`, the logarithmic means tend to `L`. -/
+/-- If the level sums grow like $`L x`, the logarithmic means tend to {lean}`L`. -/
 private lemma tendsto_sum_div_log_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j) (hμ : Antitone μ)
     (hμt : Tendsto μ atTop (𝓝 0)) {L : ℝ}
     (h : Tendsto (fun x : ℝ ↦ levelSum μ x / x) atTop (𝓝 L)) :
@@ -231,7 +238,7 @@ private lemma tendsto_sum_div_log_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j)
   tendsto_order.2 ⟨fun _ ha ↦ lt_sum_div_log_of_tendsto_levelSum hμ0 hμ h ha,
     fun _ hb ↦ sum_div_log_lt_of_tendsto_levelSum hμ0 hμ hμt h hb⟩
 
-/-- Lower half of `tendsto_levelSum_of_tendsto_sum_div_log`. -/
+/-- Lower half of {forward}`TauCeti.tendsto_levelSum_of_tendsto_sum_div_log`. -/
 private lemma lt_levelSum_div_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j) (hμ : Antitone μ)
     (hμt : Tendsto μ atTop (𝓝 0)) {L : ℝ}
     (h : Tendsto (fun N : ℕ ↦ (∑ j ∈ range (N + 1), μ j) / log ((N : ℝ) + 2)) atTop (𝓝 L))
@@ -272,7 +279,7 @@ private lemma lt_levelSum_div_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j) 
     rw [le_log_iff_exp_le (by positivity)]; linarith
   nlinarith
 
-/-- Upper half of `tendsto_levelSum_of_tendsto_sum_div_log`. -/
+/-- Upper half of {forward}`TauCeti.tendsto_levelSum_of_tendsto_sum_div_log`. -/
 private lemma levelSum_div_lt_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j) (hμ : Antitone μ) {L : ℝ}
     (h : Tendsto (fun N : ℕ ↦ (∑ j ∈ range (N + 1), μ j) / log ((N : ℝ) + 2)) atTop (𝓝 L))
     {b : ℝ} (hb : L < b) :
@@ -319,7 +326,7 @@ private lemma levelSum_div_lt_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j) 
   have := levelSum_le_sum_range hμ0 hμ hμN
   nlinarith
 
-/-- If the logarithmic means tend to `L`, the level sums grow like `L x`. -/
+/-- If the logarithmic means tend to {lean}`L`, the level sums grow like $`L x`. -/
 private lemma tendsto_levelSum_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j) (hμ : Antitone μ)
     (hμt : Tendsto μ atTop (𝓝 0)) {L : ℝ}
     (h : Tendsto (fun N : ℕ ↦ (∑ j ∈ range (N + 1), μ j) / log ((N : ℝ) + 2)) atTop (𝓝 L)) :
@@ -329,8 +336,8 @@ private lemma tendsto_levelSum_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j)
 
 /-! ### The Abelian direction -/
 
-/-- Bracketing `u ^ ε` between consecutive powers of `q = exp (-ε)`, written as a geometric series
-over the levels `exp (-k)` that `u` reaches. -/
+/-- Bracketing $`u^{\varepsilon}` between consecutive powers of $`q = \exp (-\varepsilon)`, written
+as a geometric series over the levels $`\exp (-k)` that {lean}`u` reaches. -/
 private lemma tsum_geometric_level_le_rpow {ε u : ℝ} (hε : 0 < ε) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
     ∑' k : ℕ, (1 - exp (-ε)) * exp (-ε) ^ k * (if exp (-(k : ℝ)) ≤ u then u else 0) ≤
         u ^ (1 + ε) ∧
@@ -449,7 +456,7 @@ private lemma exists_le_levelSum (hμ0 : ∀ j, 0 ≤ μ j) {L c : ℝ} (hc : 0 
     rw [lt_div_iff₀ (by exact_mod_cast h2)] at h1
     nlinarith [K.cast_nonneg (α := ℝ)]
 
-/-- Lower half of `tendsto_mul_tsum_rpow_of_tendsto_levelSum`. -/
+/-- Lower half of {forward}`TauCeti.tendsto_mul_tsum_rpow_of_tendsto_levelSum`. -/
 private lemma lt_mul_tsum_rpow_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ1 : ∀ j, μ j ≤ 1) (hμ : Antitone μ) (hμt : Tendsto μ atTop (𝓝 0)) {L : ℝ}
     (h : Tendsto (fun k : ℕ ↦ levelSum μ k / k) atTop (𝓝 L))
@@ -488,7 +495,7 @@ private lemma lt_mul_tsum_rpow_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j)
     _ = ε * (c * exp (-ε) / (1 - exp (-ε)) - B) := by ring
     _ ≤ ε * ∑' j, μ j ^ (1 + ε) := by gcongr; exact hlow.trans hle
 
-/-- Upper half of `tendsto_mul_tsum_rpow_of_tendsto_levelSum`. -/
+/-- Upper half of {forward}`TauCeti.tendsto_mul_tsum_rpow_of_tendsto_levelSum`. -/
 private lemma mul_tsum_rpow_lt_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ1 : ∀ j, μ j ≤ 1) (hμ : Antitone μ) (hμt : Tendsto μ atTop (𝓝 0)) {L : ℝ}
     (h : Tendsto (fun k : ℕ ↦ levelSum μ k / k) atTop (𝓝 L))
@@ -525,7 +532,7 @@ private lemma mul_tsum_rpow_lt_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j)
     _ = exp ε * (c + ε * B) := by ring
     _ < b := h1
 
-/-- The Abelian direction for sequences bounded by `1`, in the level variable. -/
+/-- The Abelian direction for sequences bounded by $`1`, in the level variable. -/
 private lemma tendsto_mul_tsum_rpow_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ1 : ∀ j, μ j ≤ 1) (hμ : Antitone μ) (hμt : Tendsto μ atTop (𝓝 0)) {L : ℝ}
     (h : Tendsto (fun k : ℕ ↦ levelSum μ k / k) atTop (𝓝 L)) :
@@ -535,7 +542,7 @@ private lemma tendsto_mul_tsum_rpow_of_tendsto_levelSum (hμ0 : ∀ j, 0 ≤ μ 
 
 /-! ### The Tauberian direction -/
 
-/-- The residue hypothesis, evaluated at `s = 1 + (i + 1) ε`. -/
+/-- The residue hypothesis, evaluated at $`s = 1 + (i + 1) \varepsilon`. -/
 private lemma tendsto_mul_tsum_rpow_one_add_mul {L : ℝ}
     (hζ : Tendsto (fun s : ℝ ↦ (s - 1) * ∑' j, μ j ^ s) (𝓝[>] 1) (𝓝 L)) (i : ℕ) :
     Tendsto (fun ε : ℝ ↦ ε * ∑' j, μ j ^ (1 + (i + 1) * ε)) (𝓝[>] 0) (𝓝 (L / (i + 1))) := by
@@ -551,8 +558,9 @@ private lemma tendsto_mul_tsum_rpow_one_add_mul {L : ℝ}
   simp only [Function.comp_apply, add_sub_cancel_left]
   field_simp
 
-/-- The residue hypothesis evaluates `ε ∑ⱼ μⱼ ^ (1 + ε) Q(μⱼ ^ ε)` in the limit for every
-polynomial `Q`. -/
+/-- The residue hypothesis evaluates
+$`\varepsilon \sum_j \mu_j^{1 + \varepsilon} Q(\mu_j^{\varepsilon})` in the limit for every
+polynomial {lean}`Q`. -/
 private lemma tendsto_mul_tsum_rpow_mul_eval (hμ0 : ∀ j, 0 ≤ μ j)
     (hsum : ∀ s : ℝ, 1 < s → Summable fun j ↦ μ j ^ s) {L : ℝ}
     (hζ : Tendsto (fun s : ℝ ↦ (s - 1) * ∑' j, μ j ^ s) (𝓝[>] 1) (𝓝 L)) (Q : ℝ[X]) :
@@ -578,7 +586,7 @@ private lemma nonneg_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0 ≤ μ j)
     mul_nonneg (sub_nonneg.2 hs.le) (tsum_nonneg fun j ↦ rpow_nonneg (hμ0 j) _))
 
 /-- Karamata's step: the residue hypothesis evaluates the truncated sums
-`ε ∑_(μⱼ ^ ε ≥ a) μⱼ ^ (1 + ε)` in the limit. -/
+$`\varepsilon \sum_{\mu_j^{\varepsilon} \ge a} \mu_j^{1 + \varepsilon}` in the limit. -/
 private lemma tendsto_mul_tsum_rpow_mul_indicator (hμ0 : ∀ j, 0 ≤ μ j) (hμ1 : ∀ j, μ j ≤ 1)
     (hsum : ∀ s : ℝ, 1 < s → Summable fun j ↦ μ j ^ s) {L : ℝ}
     (hζ : Tendsto (fun s : ℝ ↦ (s - 1) * ∑' j, μ j ^ s) (𝓝[>] 1) (𝓝 L)) {a : ℝ} (ha0 : 0 < a)
@@ -656,7 +664,7 @@ private lemma levelSum_le_tsum_rpow_mul_indicator (hμ0 : ∀ j, 0 ≤ μ j) (h�
   exact ⟨((summable_levelTerm hμ hμt x).mul_left _).tsum_le_tsum (fun j ↦ (hterm j).1) hS1,
     hS1.tsum_le_tsum (fun j ↦ (hterm j).2) (summable_levelTerm hμ hμt x)⟩
 
-/-- Lower half of `tendsto_levelSum_of_tendsto_sub_one_mul_tsum_rpow`. -/
+/-- Lower half of {forward}`TauCeti.tendsto_levelSum_of_tendsto_sub_one_mul_tsum_rpow`. -/
 private lemma lt_levelSum_div_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ1 : ∀ j, μ j ≤ 1) (hμ : Antitone μ) (hsum : ∀ s : ℝ, 1 < s → Summable fun j ↦ μ j ^ s)
     {L : ℝ}
@@ -693,7 +701,7 @@ private lemma lt_levelSum_div_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0 
   rw [div_mul_eq_mul_div, lt_div_iff₀ hx] at this
   nlinarith
 
-/-- Upper half of `tendsto_levelSum_of_tendsto_sub_one_mul_tsum_rpow`. -/
+/-- Upper half of {forward}`TauCeti.tendsto_levelSum_of_tendsto_sub_one_mul_tsum_rpow`. -/
 private lemma levelSum_div_lt_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ1 : ∀ j, μ j ≤ 1) (hμ : Antitone μ) (hsum : ∀ s : ℝ, 1 < s → Summable fun j ↦ μ j ^ s)
     {L : ℝ}
@@ -731,7 +739,7 @@ private lemma levelSum_div_lt_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0 
   have : 0 < t * exp (-t) := by positivity
   nlinarith
 
-/-- The Tauberian direction for sequences bounded by `1`, in the level variable. -/
+/-- The Tauberian direction for sequences bounded by $`1`, in the level variable. -/
 private lemma tendsto_levelSum_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ1 : ∀ j, μ j ≤ 1) (hμ : Antitone μ) (hsum : ∀ s : ℝ, 1 < s → Summable fun j ↦ μ j ^ s)
     {L : ℝ}
@@ -743,8 +751,8 @@ private lemma tendsto_levelSum_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0
 
 /-! ### Bounded logarithmic means -/
 
-/-- If the logarithmic means `(log (N + 2))⁻¹ ∑_(j ≤ N) μⱼ` of an antitone nonnegative sequence are
-bounded, then `∑ⱼ μⱼ ^ s` converges for every `s > 1`. -/
+/-- If the logarithmic means $`(\log (N + 2))^{-1} \sum_{j \le N} \mu_j` of an antitone nonnegative
+sequence are bounded, then $`\sum_j \mu_j^s` converges for every $`s > 1`. -/
 theorem summable_rpow_of_sum_le_mul_log (hμ0 : ∀ j, 0 ≤ μ j) (hμ : Antitone μ) {C : ℝ}
     (hC : ∀ N : ℕ, ∑ j ∈ range (N + 1), μ j ≤ C * log ((N : ℝ) + 2)) {s : ℝ} (hs : 1 < s) :
     Summable fun j ↦ μ j ^ s := by
@@ -802,10 +810,10 @@ private lemma tendsto_rpow_nhdsGT_one {c : ℝ} (hc : 0 < c) :
     Tendsto (fun s : ℝ ↦ c ^ s) (𝓝[>] 1) (𝓝 c) := by
   simpa using (continuousAt_const_rpow hc.ne' (b := 1)).tendsto.mono_left nhdsWithin_le_nhds
 
-/-- **Abelian direction of the logarithmic Tauberian theorem.** If the logarithmic means
-`(log (N + 2))⁻¹ ∑_(j ≤ N) μⱼ` of an antitone nonnegative sequence tend to `L`, then so does
-`(s - 1) ∑ⱼ μⱼ ^ s` as `s ↓ 1`. The series converges for `s > 1` by
-`summable_rpow_of_sum_le_mul_log`. -/
+/-- *Abelian direction of the logarithmic Tauberian theorem.* If the logarithmic means
+$`(\log (N + 2))^{-1} \sum_{j \le N} \mu_j` of an antitone nonnegative sequence tend to {lean}`L`,
+then so does $`(s - 1) \sum_j \mu_j^s` as $`s \downarrow 1`. The series converges for $`s > 1` by
+{name}`summable_rpow_of_sum_le_mul_log`. -/
 theorem tendsto_sub_one_mul_tsum_rpow_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ : Antitone μ) {L : ℝ}
     (h : Tendsto (fun N : ℕ ↦ (∑ j ∈ range (N + 1), μ j) / log ((N : ℝ) + 2)) atTop (𝓝 L)) :
@@ -833,9 +841,10 @@ theorem tendsto_sub_one_mul_tsum_rpow_of_tendsto_sum_div_log (hμ0 : ∀ j, 0 �
   rw [tsum_congr fun j ↦ div_rpow (hμ0 j) hc.le s, tsum_div_const]
   field_simp [(rpow_pos_of_pos hc s).ne']
 
-/-- **Tauberian direction of the logarithmic Tauberian theorem.** If `∑ⱼ μⱼ ^ s` converges for
-every `s > 1` and `(s - 1) ∑ⱼ μⱼ ^ s` tends to `L` as `s ↓ 1`, then the logarithmic means
-`(log (N + 2))⁻¹ ∑_(j ≤ N) μⱼ` of the antitone nonnegative sequence `μ` tend to `L`. -/
+/-- *Tauberian direction of the logarithmic Tauberian theorem.* If $`\sum_j \mu_j^s` converges for
+every $`s > 1` and $`(s - 1) \sum_j \mu_j^s` tends to {lean}`L` as $`s \downarrow 1`, then the
+logarithmic means $`(\log (N + 2))^{-1} \sum_{j \le N} \mu_j` of the antitone nonnegative sequence
+{lean}`μ` tend to {lean}`L`. -/
 theorem tendsto_sum_div_log_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ : Antitone μ) (hsum : ∀ s : ℝ, 1 < s → Summable fun j ↦ μ j ^ s) {L : ℝ}
     (h : Tendsto (fun s : ℝ ↦ (s - 1) * ∑' j, μ j ^ s) (𝓝[>] 1) (𝓝 L)) :
@@ -861,9 +870,10 @@ theorem tendsto_sum_div_log_of_tendsto_sub_one_mul_tsum_rpow (hμ0 : ∀ j, 0 �
   rw [← sum_div]
   field_simp
 
-/-- **The logarithmic Tauberian theorem.** For an antitone nonnegative sequence `μ` whose zeta
-function `∑ⱼ μⱼ ^ s` converges for every `s > 1`, the residue `lim_(s ↓ 1) (s - 1) ∑ⱼ μⱼ ^ s`
-equals `L` exactly when the logarithmic means `(log (N + 2))⁻¹ ∑_(j ≤ N) μⱼ` tend to `L`. -/
+/-- *The logarithmic Tauberian theorem.* For an antitone nonnegative sequence {lean}`μ` whose zeta
+function $`\sum_j \mu_j^s` converges for every $`s > 1`, the residue
+$`\lim_{s \downarrow 1} (s - 1) \sum_j \mu_j^s` equals {lean}`L` exactly when the logarithmic means
+$`(\log (N + 2))^{-1} \sum_{j \le N} \mu_j` tend to {lean}`L`. -/
 theorem tendsto_sub_one_mul_tsum_rpow_iff_tendsto_sum_div_log (hμ0 : ∀ j, 0 ≤ μ j)
     (hμ : Antitone μ) (hsum : ∀ s : ℝ, 1 < s → Summable fun j ↦ μ j ^ s) {L : ℝ} :
     Tendsto (fun s : ℝ ↦ (s - 1) * ∑' j, μ j ^ s) (𝓝[>] 1) (𝓝 L) ↔

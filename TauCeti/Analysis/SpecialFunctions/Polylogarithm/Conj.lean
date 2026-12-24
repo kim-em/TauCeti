@@ -8,43 +8,51 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Star
 public import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex conjugation of principal polylogarithms
 
-The principal polylogarithm `Liₙ` has real Taylor coefficients, and it commutes with complex
-conjugation wherever the principal logarithm does. This file proves
-`Liₙ (conj z) = conj (Liₙ z)` directly from the defining formulas of
-`TauCeti.Polylog.polylog`:
+The principal polylogarithm $`\operatorname{Li}_n` has real Taylor coefficients, and it commutes
+with complex conjugation wherever the principal logarithm does. This file proves
+$`\operatorname{Li}_n(\operatorname{conj}(z)) = \operatorname{conj}(\operatorname{Li}_n(z))`
+directly from the defining formulas of {name}`TauCeti.Polylog.polylog`:
 
 * in nonpositive weight the functions are Euler derivatives of the rational function
-  `z / (1 - z)` with real coefficients, and the identity holds for **every** `z`, including the
-  totalised value at the pole `1`;
-* in positive weight the identity holds off the open cut `(1, ∞)`, that is whenever
-  `z.im ≠ 0 ∨ z.re ≤ 1` (equivalently `arg (1 - z) ≠ π`). In weight one this is Mathlib's
-  `Complex.log_conj`; in weight at least two the same holds for every `1 - t z` with
-  `t ∈ [0, 1]`, so conjugation passes through the logarithmic radial integral.
+  $`z / (1 - z)` with real coefficients, and the identity holds for *every* $`z`, including the
+  totalised value at the pole $`1`;
+* in positive weight the identity holds off the open cut $`(1, \infty)`, that is whenever
+  {forward_lean (ns := TauCeti.Polylog)}`(z : ℂ).im ≠ 0 ∨ z.re ≤ 1` (equivalently
+  $`\arg (1 - z) \ne \pi`). In weight one this is Mathlib's {name}`Complex.log_conj`; in weight at
+  least two the same holds for every $`1 - t z` with $`t \in [0, 1]`, so conjugation passes through
+  the logarithmic radial integral.
 
-The hypothesis `z.im ≠ 0 ∨ z.re ≤ 1` cannot be dropped in positive weight: on the cut `(1, ∞)` the
-total function takes its lower boundary value, while the conjugate is the upper boundary value.
-For instance `Li₁(3) = -log 2 - π i` is not equal to its conjugate.
+The hypothesis {forward_lean (ns := TauCeti.Polylog)}`(z : ℂ).im ≠ 0 ∨ z.re ≤ 1` cannot be dropped
+in positive weight: on the cut $`(1, \infty)` the total function takes its lower boundary value,
+while the conjugate is the upper boundary value. For instance
+$`\operatorname{Li}_1(3) = -\log 2 - \pi i` is not equal to its conjugate.
 
-Consequences are conjugation symmetry on the closed half-plane `re z ≤ 1`, and in particular on
-the closed unit disc, and real values of every `Liₙ` on the real half-line `(-∞, 1]`.
+Consequences are conjugation symmetry on the closed half-plane $`re z \le 1`, and in particular on
+the closed unit disc, and real values of every $`\operatorname{Li}_n` on the real half-line
+$`(-\infty, 1]`.
 
 ## Main declarations
 
-* `TauCeti.Polylog.polylog_neg_nat_conj`: conjugation symmetry of nonpositive weights on `ℂ`.
-* `TauCeti.Polylog.polylog_conj`: conjugation symmetry for `n ≤ 0` on all of `ℂ`, and in positive
-  weight off the cut `(1, ∞)` (in particular on `re z ≤ 1` and on the closed unit disc `‖z‖ ≤ 1`).
-* `TauCeti.Polylog.polylog_ofReal_im`, `TauCeti.Polylog.ofReal_polylog_ofReal_re`,
-  `TauCeti.Polylog.polylog_neg_nat_ofReal_im`, and
-  `TauCeti.Polylog.ofReal_polylog_neg_nat_ofReal_re`: `Liₙ x` is real for `n ≤ 0` on all of `ℝ`,
-  and for arbitrary `n : ℤ` on `(-∞, 1]`.
+* {forward}`TauCeti.Polylog.polylog_neg_nat_conj`: conjugation symmetry of nonpositive weights on
+  $`\mathbb{C}`.
+* {forward}`TauCeti.Polylog.polylog_conj`: conjugation symmetry for $`n \le 0` on all of
+  $`\mathbb{C}`, and in positive weight off the cut $`(1, \infty)` (in particular on $`re z \le 1`
+  and on the closed unit disc $`\|z\| \le 1`).
+* {forward}`TauCeti.Polylog.polylog_ofReal_im`, {forward}`TauCeti.Polylog.ofReal_polylog_ofReal_re`,
+  {forward}`TauCeti.Polylog.polylog_neg_nat_ofReal_im`, and
+  {forward}`TauCeti.Polylog.ofReal_polylog_neg_nat_ofReal_re`: $`\operatorname{Li}_n(x)` is real for
+  $`n \le 0` on all of $`\mathbb{R}`, and for arbitrary $`n : \mathbb{Z}` on $`(-\infty, 1]`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §§1.1–1.3, pp. 50–51.
 -/
 
@@ -55,7 +63,7 @@ open ComplexConjugate
 namespace TauCeti.Polylog
 
 /-- Nonpositive weights commute with complex conjugation at every point, including the
-totalised value at the pole `1`. -/
+totalised value at the pole $`1`. -/
 @[simp]
 theorem polylog_neg_nat_conj (r : ℕ) (z : ℂ) :
     polylog (-(r : ℤ)) (conj z) = conj (polylog (-(r : ℤ)) z) := by
@@ -75,8 +83,8 @@ theorem polylog_neg_nat_conj (r : ℕ) (z : ℂ) :
     rw [hd]
     simp
 
-/-- Every integer-weight polylogarithm commutes with complex conjugation when `n ≤ 0` or off the
-open cut `(1, ∞)` (`z.im ≠ 0 ∨ z.re ≤ 1`). -/
+/-- Every integer-weight polylogarithm commutes with complex conjugation when $`n \le 0` or off the
+open cut $`(1, \infty)` ({lean}`z.im ≠ 0 ∨ z.re ≤ 1`). -/
 theorem polylog_conj (n : ℤ) {z : ℂ} (hz : n ≤ 0 ∨ z.im ≠ 0 ∨ z.re ≤ 1) :
     polylog n (conj z) = conj (polylog n z) := by
   rcases le_or_gt n 0 with hn | hn
@@ -99,26 +107,27 @@ theorem polylog_conj (n : ℤ) {z : ℂ} (hz : n ≤ 0 ∨ z.im ≠ 0 ∨ z.re �
     simp only [map_sub, map_one, map_mul, Complex.conj_ofReal] at hlog
     simp [hlog]
 
-/-- Every integer-weight polylogarithm is real for `n ≤ 0` on all of `ℝ`, and for all `n : ℤ` on
-`(-∞, 1]`. -/
+/-- Every integer-weight polylogarithm is real for $`n \le 0` on all of $`\mathbb{R}`, and for all
+$`n : \mathbb{Z}` on $`(-\infty, 1]`. -/
 theorem polylog_ofReal_im (n : ℤ) {x : ℝ} (hx : n ≤ 0 ∨ x ≤ 1) : (polylog n x).im = 0 := by
   rw [← Complex.conj_eq_iff_im,
     ← polylog_conj n (hx.imp id fun hx' ↦ Or.inr (by simpa using hx')), Complex.conj_ofReal]
 
-/-- For `n ≤ 0` on all of `ℝ`, and for arbitrary `n : ℤ` on `(-∞, 1]`, `polylog n x` equals the
-coercion of its real part. -/
+/-- For $`n \le 0` on all of $`\mathbb{R}`, and for arbitrary $`n : \mathbb{Z}` on $`(-\infty, 1]`,
+{lean}`polylog n x` equals the coercion of its real part. -/
 theorem ofReal_polylog_ofReal_re (n : ℤ) {x : ℝ} (hx : n ≤ 0 ∨ x ≤ 1) :
     ((polylog n x).re : ℂ) = polylog n x := by
   rw [← Complex.conj_eq_iff_re, Complex.conj_eq_iff_im]
   exact polylog_ofReal_im n hx
 
-/-- Nonpositive-weight polylogarithms take real values at every real argument, including `1`. -/
+/-- Nonpositive-weight polylogarithms take real values at every real argument, including $`1`. -/
 @[simp]
 theorem polylog_neg_nat_ofReal_im (r : ℕ) (x : ℝ) :
     (polylog (-(r : ℤ)) x).im = 0 :=
   polylog_ofReal_im (-(r : ℤ)) (Or.inl (by omega))
 
-/-- On all of `ℝ` (including `1`), `polylog (-r) x` equals the coercion of its real part. -/
+/-- On all of $`\mathbb{R}` (including $`1`), {lean}`polylog (-r) x` equals the coercion of its real
+part. -/
 @[simp]
 theorem ofReal_polylog_neg_nat_ofReal_re (r : ℕ) (x : ℝ) :
     ((polylog (-(r : ℤ)) x).re : ℂ) = polylog (-(r : ℤ)) x :=

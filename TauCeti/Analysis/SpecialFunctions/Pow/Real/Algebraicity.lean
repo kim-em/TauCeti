@@ -8,26 +8,29 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 import Mathlib.NumberTheory.Niven
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraicity of rational real powers
 
-A rational power `t ^ q` of a real number `t` that is algebraic over `ℚ` is again algebraic
-(`Real.isIntegral_rpow_ratCast`). For `t ≥ 0` it is an integer power of the `n`-th root of `t`,
-where `n` is the denominator of `q`. For `t < 0` the real power is `(-t) ^ q * cos (q π)`, and
-`cos (q π)` is algebraic by Niven's theory.
+A rational power $`t^q` of a real number $`t` that is algebraic over $`\mathbb{Q}` is again
+algebraic ({forward}`Real.isIntegral_rpow_ratCast`). For $`t \ge 0` it is an integer power of the
+$`n`-th root of $`t`, where $`n` is the denominator of $`q`. For $`t < 0` the real power is
+$`(-t)^q \cdot \cos(q \pi)`, and $`\cos(q(\pi))` is algebraic by Niven's theory.
 
 ## Main results
 
-* `Real.isIntegral_rpow_ratCast`: rational powers of algebraic real numbers are algebraic.
+* {forward}`Real.isIntegral_rpow_ratCast`: rational powers of algebraic real numbers are algebraic.
 -/
 
 public section
 
 namespace Real
 
-/-- **Rational powers of algebraic numbers are algebraic.** If the real number `t` is algebraic
-over `ℚ`, so is the real power `t ^ q` for every `q : ℚ`. -/
+/-- *Rational powers of algebraic numbers are algebraic.* If the real number {lean}`t` is algebraic
+over $`\mathbb{Q}`, so is the real power $`t^q` for every $`q : \mathbb{Q}`. -/
 theorem isIntegral_rpow_ratCast {t : ℝ} (ht : IsIntegral ℚ t) (q : ℚ) :
     IsIntegral ℚ (t ^ (q : ℝ)) := by
   -- For `s ≥ 0`, `s ^ q = (s ^ (1 / q.den)) ^ q.num`, an integer power of an algebraic root.

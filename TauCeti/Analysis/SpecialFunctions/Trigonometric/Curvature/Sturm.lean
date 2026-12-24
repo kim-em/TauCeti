@@ -8,46 +8,52 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Cotangent
 import TauCeti.Analysis.Calculus.Deriv.Slope
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sturm comparison with the constant-curvature model sine
 
-Let `s_κ = curvatureSine κ` be the solution of `y'' + κ y = 0` with `y(0) = 0`, `y'(0) = 1`. A
-function `f` with `f(0) = 0`, right derivative `a` at `0` and `f'' + κ f ≥ 0` is bounded below by
-`a s_κ` before the first positive zero `π / √κ` of `s_κ`. This is the scalar form of the Rauch
-comparison under an upper curvature bound: along a unit-speed geodesic whose sectional curvatures
-are at most `κ`, the norm of a normal Jacobi field satisfies `|J|'' + κ |J| ≥ 0` wherever `J ≠ 0`.
-For this reason the comparison is also proved when the differential inequality, and the
-differentiability of `f`, are only assumed where `f` is positive, in two forms: for a positive
-initial slope `a > 0`, where it shows that `f` has no zero before the model zero, and for a
-nonnegative `f` with any initial slope.
+Let $`s_{\kappa} = \operatorname{curvatureSine}(\kappa)` be the solution of $`y'' + \kappa y = 0`
+with $`y(0) = 0`, $`y'(0) = 1`. A function $`f` with $`f(0) = 0`, right derivative $`a` at $`0` and
+$`f'' + \kappa f \ge 0` is bounded below by $`a s_{\kappa}` before the first positive zero
+$`\pi / \sqrt{\kappa}` of $`s_{\kappa}`. This is the scalar form of the Rauch comparison under an
+upper curvature bound: along a unit-speed geodesic whose sectional curvatures are at most $`\kappa`,
+the norm of a normal Jacobi field satisfies $`|J|'' + \kappa |J| \ge 0` wherever $`J \ne 0`. For
+this reason the comparison is also proved when the differential inequality, and the
+differentiability of $`f`, are only assumed where $`f` is positive, in two forms: for a positive
+initial slope $`a > 0`, where it shows that $`f` has no zero before the model zero, and for a
+nonnegative $`f` with any initial slope.
 
-The proof uses the Wronskian `w = f' s_κ - f s_κ'`, which satisfies `w' = (f'' + κ f) s_κ ≥ 0`, so
-that `f / s_κ` has derivative `w / s_κ²`. Only `f → 0` at `0⁺` is assumed for this step, so `w`
-need not tend to zero at the origin. A negative value `w(t₀) = -m` would instead make
-`f / s_κ - m s_κ' / s_κ` antitone on `(0, t₀]`, so that `f - m s_κ' ≥ c s_κ` there for a
-constant `c`; letting `t → 0⁺` gives `0 ≥ m`. Hence `w ≥ 0`, and `f / s_κ` is nondecreasing.
-When `f` has right derivative `a` at the origin, `f / s_κ` starts from the value `a`.
+The proof uses the Wronskian $`w = f' s_{\kappa} - f s_{\kappa}'`, which satisfies
+$`w' = (f'' + \kappa f) s_{\kappa} \ge 0`, so that $`f / s_{\kappa}` has derivative
+$`w / s_{\kappa}^2`. Only $`f \to 0` at $`0^+` is assumed for this step, so $`w` need not tend to
+zero at the origin. A negative value $`w(t_0) = -m` would instead make
+$`f / s_{\kappa} - m s_{\kappa}' / s_{\kappa}` antitone on $`(0, t_0]`, so that
+$`f - m s_{\kappa}' \ge c s_{\kappa}` there for a constant $`c`; letting $`t \to 0^+` gives
+$`0 \ge m`. Hence $`w \ge 0`, and $`f / s_{\kappa}` is nondecreasing. When $`f` has right derivative
+$`a` at the origin, $`f / s_{\kappa}` starts from the value $`a`.
 
 As a consequence, the model sine is antitone in the curvature parameter on the common positivity
-range: `s_κ ≤ s_μ` on `[0, π / √κ]` when `μ ≤ κ`.
+range: $`s_{\kappa} \le s_{\mu}` on $`[0, \pi / \sqrt{\kappa}]` when $`\mu \le \kappa`.
 
 ## Main results
 
-* `TauCeti.tendsto_div_curvatureSine_nhdsGT_zero`: `f / s_κ → a` at `0⁺`.
-* `TauCeti.monotoneOn_div_curvatureSine`: the quotient `f / s_κ` is monotone before the model
-  zero when `f → 0` at `0⁺`.
-* `TauCeti.mul_curvatureSine_le_of_hasDerivAt`: the Sturm comparison `a s_κ ≤ f`.
-* `TauCeti.mul_curvatureSine_le_of_pos`: the comparison for `a > 0` when the differential
-  inequality is assumed only where `f > 0`.
-* `TauCeti.mul_curvatureSine_le_of_nonneg`: the same for a nonnegative `f` and any `a`.
-* `TauCeti.curvatureSine_le_curvatureSine_of_ge`: the model sine is antitone in `κ`.
+* {forward}`TauCeti.tendsto_div_curvatureSine_nhdsGT_zero`: $`f / s_{\kappa} \to a` at $`0^+`.
+* {forward}`TauCeti.monotoneOn_div_curvatureSine`: the quotient $`f / s_{\kappa}` is monotone before
+  the model zero when $`f \to 0` at $`0^+`.
+* {forward}`TauCeti.mul_curvatureSine_le_of_hasDerivAt`: the Sturm comparison $`a s_{\kappa} \le f`.
+* {forward}`TauCeti.mul_curvatureSine_le_of_pos`: the comparison for $`a > 0` when the differential
+  inequality is assumed only where $`f > 0`.
+* {forward}`TauCeti.mul_curvatureSine_le_of_nonneg`: the same for a nonnegative $`f` and any $`a`.
+* {forward}`TauCeti.curvatureSine_le_curvatureSine_of_ge`: the model sine is antitone in $`\kappa`.
 
 ## References
 
-* J.-H. Eschenburg, *Comparison theorems in Riemannian geometry*, Lecture Notes, Trento (1994),
+* J.-H. Eschenburg, _Comparison theorems in Riemannian geometry_, Lecture Notes, Trento (1994),
   Section 3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 11.
 -/
 
 public section
@@ -59,7 +65,8 @@ open scoped Topology
 
 variable {κ a b t : ℝ} {f f' f'' : ℝ → ℝ}
 
-/-- A function vanishing at `0` with right derivative `a` there has `f / s_κ → a` at `0⁺`. -/
+/-- A function vanishing at $`0` with right derivative {lean}`a` there has $`f / s_{\kappa} \to a`
+at $`0^+`. -/
 theorem tendsto_div_curvatureSine_nhdsGT_zero (hf0 : f 0 = 0)
     (hfa : HasDerivWithinAt f a (Ici 0) 0) :
     Tendsto (fun t ↦ f t / curvatureSine κ t) (𝓝[>] 0) (𝓝 a) := by
@@ -71,10 +78,11 @@ theorem tendsto_div_curvatureSine_nhdsGT_zero (hf0 : f 0 = 0)
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact div_div_div_cancel_right₀ (ne_of_gt ht) _ _
 
-/-- The key step of the Sturm comparison: the Wronskian `w = f' s_κ - f s_κ'` is nonnegative on
-`(0, b)` when it is monotone there and `f → 0` at `0⁺`. A negative value `w(t₀) = -m` would make
-`f / s_κ - m s_κ' / s_κ` antitone on `(0, t₀]`, so `f - m s_κ' - c s_κ ≥ 0` there for a constant
-`c`, which is impossible since the left side tends to `-m < 0` at `0⁺`. -/
+/-- The key step of the Sturm comparison: the Wronskian $`w = f' s_{\kappa} - f s_{\kappa}'` is
+nonnegative on $`(0, b)` when it is monotone there and $`f \to 0` at $`0^+`. A negative value
+$`w(t_0) = -m` would make $`f / s_{\kappa} - m s_{\kappa}' / s_{\kappa}` antitone on $`(0, t_0]`, so
+$`f - m s_{\kappa}' - c s_{\kappa} \ge 0` there for a constant $`c`, which is impossible since the
+left side tends to $`-m < 0` at $`0^+`. -/
 private theorem wronskian_curvatureSine_nonneg
     (hs : ∀ r ∈ Ioo 0 b, 0 < curvatureSine κ r)
     (hg : ∀ r ∈ Ioo 0 b, HasDerivAt (fun r ↦ f r / curvatureSine κ r)
@@ -125,10 +133,10 @@ private theorem wronskian_curvatureSine_nonneg
   have := (le_div_iff₀ (hs r (hsub hr))).1 hc
   linarith
 
-/-- **Sturm comparison**, quotient form. Let `f → 0` at `0⁺`, and `f'' + κ f ≥ 0` on `(0, b)`,
-where `b ≤ π / √κ` if `κ > 0`. Then `f / s_κ` is monotone on `(0, b)`. If `f(0) = 0` and `f` has
-right derivative `a` at `0`, then by `tendsto_div_curvatureSine_nhdsGT_zero` it starts from the
-value `a`. -/
+/-- *Sturm comparison*, quotient form. Let $`f \to 0` at $`0^+`, and $`f'' + \kappa f \ge 0` on
+$`(0, b)`, where $`b \le \pi / \sqrt{\kappa}` if $`\kappa > 0`. Then $`f / s_{\kappa}` is monotone
+on $`(0, b)`. If $`f(0) = 0` and {lean}`f` has right derivative {lean}`a` at $`0`, then by
+{name}`tendsto_div_curvatureSine_nhdsGT_zero` it starts from the value {lean}`a`. -/
 theorem monotoneOn_div_curvatureSine (hb : 0 < κ → b ≤ π / √κ)
     (hf0 : Tendsto f (𝓝[>] 0) (𝓝 0))
     (hf' : ∀ t ∈ Ioo 0 b, HasDerivAt f (f' t) t)
@@ -176,9 +184,10 @@ private theorem mul_curvatureSine_le_of_mem_Ioo (hb : 0 < κ → b ≤ π / √�
     exact hgmono ⟨hr.1, hr.2.trans ht.2⟩ ht hr.2.le
   exact (le_div_iff₀ (curvatureSine_pos ht.1 fun hκ ↦ ht.2.trans_le (hb hκ))).1 hat
 
-/-- **Sturm comparison** with the model sine. Let `f` be continuous on `[0, b]`, with `f(0) = 0`,
-right derivative `a` at `0`, and `f'' + κ f ≥ 0` on `(0, b)`, where `b ≤ π / √κ` if `κ > 0`.
-Then `a s_κ(t) ≤ f(t)` for `t ∈ [0, b]`. No sign condition on `f` is required. -/
+/-- *Sturm comparison* with the model sine. Let {lean}`f` be continuous on $`[0, b]`, with
+$`f(0) = 0`, right derivative {lean}`a` at $`0`, and $`f'' + \kappa f \ge 0` on $`(0, b)`, where
+$`b \le \pi / \sqrt{\kappa}` if $`\kappa > 0`. Then $`a s_{\kappa}(t) \le f(t)` for $`t \in [0, b]`.
+No sign condition on {lean}`f` is required. -/
 theorem mul_curvatureSine_le_of_hasDerivAt (hb : 0 < κ → b ≤ π / √κ)
     (hf : ContinuousOn f (Icc 0 b)) (hf0 : f 0 = 0) (hfa : HasDerivWithinAt f a (Icc 0 b) 0)
     (hf' : ∀ t ∈ Ioo 0 b, HasDerivAt f (f' t) t)
@@ -193,11 +202,12 @@ theorem mul_curvatureSine_le_of_hasDerivAt (hb : 0 < κ → b ≤ π / √κ)
     ((hf t ht).mono Ioo_subset_Icc_self)
     fun r hr ↦ mul_curvatureSine_le_of_mem_Ioo hb hf0 hfa hf' hf'' hineq hr
 
-/-- **Sturm comparison** with the model sine, for a positive initial slope, assuming the
-differential inequality only where `f` is positive. Let `f` be continuous on `[0, b]`, with
-`f(0) = 0` and right derivative `a > 0` at `0`, and with `f'' + κ f ≥ 0` at the points of `(0, b)`
-where `f > 0`, where `b ≤ π / √κ` if `κ > 0`. Then `a s_κ(t) ≤ f(t)` for `t ∈ [0, b]`; in
-particular `f` has no zero in `(0, b)`. -/
+/-- *Sturm comparison* with the model sine, for a positive initial slope, assuming the differential
+inequality only where {lean}`f` is positive. Let {lean}`f` be continuous on $`[0, b]`, with
+$`f(0) = 0` and right derivative $`a > 0` at $`0`, and with $`f'' + \kappa f \ge 0` at the points of
+$`(0, b)` where $`f > 0`, where $`b \le \pi / \sqrt{\kappa}` if $`\kappa > 0`. Then
+$`a s_{\kappa}(t) \le f(t)` for $`t \in [0, b]`; in particular {lean}`f` has no zero in $`(0, b)`.
+-/
 theorem mul_curvatureSine_le_of_pos (ha : 0 < a) (hb : 0 < κ → b ≤ π / √κ)
     (hf : ContinuousOn f (Icc 0 b)) (hf0 : f 0 = 0) (hfa : HasDerivWithinAt f a (Icc 0 b) 0)
     (hf' : ∀ t ∈ Ioo 0 b, 0 < f t → HasDerivAt f (f' t) t)
@@ -224,10 +234,11 @@ theorem mul_curvatureSine_le_of_pos (ha : 0 < a) (hb : 0 < κ → b ≤ π / √
   have hs := curvatureSine_pos ht₁.1 fun hκ ↦ ht₁.2.trans_le (hb hκ)
   nlinarith [mul_pos ha hs]
 
-/-- **Sturm comparison** with the model sine for a nonnegative function, assuming the
-differential inequality only where `f` is positive. Let `f ≥ 0` be continuous on `[0, b]`, with
-`f(0) = 0` and right derivative `a` at `0`, and with `f'' + κ f ≥ 0` at the points of `(0, b)`
-where `f > 0`, where `b ≤ π / √κ` if `κ > 0`. Then `a s_κ(t) ≤ f(t)` for `t ∈ [0, b]`. -/
+/-- *Sturm comparison* with the model sine for a nonnegative function, assuming the differential
+inequality only where {lean}`f` is positive. Let $`f \ge 0` be continuous on $`[0, b]`, with
+$`f(0) = 0` and right derivative {lean}`a` at $`0`, and with $`f'' + \kappa f \ge 0` at the points
+of $`(0, b)` where $`f > 0`, where $`b \le \pi / \sqrt{\kappa}` if $`\kappa > 0`. Then
+$`a s_{\kappa}(t) \le f(t)` for $`t \in [0, b]`. -/
 theorem mul_curvatureSine_le_of_nonneg (hb : 0 < κ → b ≤ π / √κ)
     (hf : ContinuousOn f (Icc 0 b)) (hfnonneg : ∀ t ∈ Icc 0 b, 0 ≤ f t) (hf0 : f 0 = 0)
     (hfa : HasDerivWithinAt f a (Icc 0 b) 0)
@@ -241,7 +252,8 @@ theorem mul_curvatureSine_le_of_nonneg (hb : 0 < κ → b ≤ π / √κ)
   · exact mul_curvatureSine_le_of_pos ha hb hf hf0 hfa hf' hf'' hineq ht
 
 /-- The model sine is antitone in the curvature parameter on the positivity range of the larger
-parameter: if `μ ≤ κ`, `0 ≤ t`, and `t ≤ π / √κ` when `κ > 0`, then `s_κ(t) ≤ s_μ(t)`. -/
+parameter: if $`\mu \le \kappa`, $`0 \le t`, and $`t \le \pi / \sqrt{\kappa}` when $`\kappa > 0`,
+then $`s_{\kappa}(t) \le s_{\mu}(t)`. -/
 theorem curvatureSine_le_curvatureSine_of_ge {μ : ℝ} (hμκ : μ ≤ κ) (ht : 0 ≤ t)
     (hbound : 0 < κ → t ≤ π / √κ) : curvatureSine κ t ≤ curvatureSine μ t := by
   simpa using mul_curvatureSine_le_of_pos (f := curvatureSine μ) (f' := curvatureCosine μ)

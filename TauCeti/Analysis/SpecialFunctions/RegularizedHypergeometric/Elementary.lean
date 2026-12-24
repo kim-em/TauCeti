@@ -10,51 +10,58 @@ import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary closed forms of the regularized Gauss hypergeometric function
 
 On the open unit disc, the equal-parameter identity (DLMF 15.4.6) is
-`𝐅(a, b; b; z) = (1 - z) ^ (-a) / Γ(b)` for all complex parameters `a` and `b`, including
-nonpositive integers `b`, where both sides vanish. It follows directly from the binomial series.
+$`\mathbf{F}(a, b; b; z) = (1 - z)^{-a} / \Gamma(b)` for all complex parameters $`a` and $`b`,
+including nonpositive integers $`b`, where both sides vanish. It follows directly from the binomial
+series.
 
-The Gauss functions `F(a, a + 1/2; 1/2; z²)` and `F(a, a + 1/2; 3/2; z²)`
-are the even and odd parts of the binomial series of `(1 + z)^{-2a}` and `(1 + z)^{1 - 2a}`
+The Gauss functions $`F(a, a + 1/2; 1/2; z^2)` and $`F(a, a + 1/2; 3/2; z^2)`
+are the even and odd parts of the binomial series of $`(1 + z)^{-2a}` and $`(1 + z)^{1 - 2a}`
 (DLMF 15.4.7 and 15.4.9):
 
-* `F(a, a + 1/2; 1/2; z²) = ((1 + z)^{-2a} + (1 - z)^{-2a}) / 2`;
-* `2 (1 - 2a) z F(a, a + 1/2; 3/2; z²) = (1 + z)^{1 - 2a} - (1 - z)^{1 - 2a}`.
+* $`F(a, a + 1/2; 1/2; z^2) = ((1 + z)^{-2a} + (1 - z)^{-2a}) / 2`;
+* $`2 (1 - 2a) z F(a, a + 1/2; 3/2; z^2) = (1 + z)^{1 - 2a} - (1 - z)^{1 - 2a}`.
 
-They are stated for Mathlib's regularized function `𝐅 = F / Γ(c)`, with `Γ(1/2) = √π` and
-`Γ(3/2) = Γ(1/2)/2`, and hold for every complex `a` and every `z` with `‖z‖ < 1`. The second is
-stated multiplied out, so it also holds at `z = 0` and `a = 1/2`.
+They are stated for Mathlib's regularized function $`\mathbf{F} = F / \Gamma(c)`, with
+$`\Gamma(1/2) = \sqrt{\pi}` and $`\Gamma(3/2) = \Gamma(1/2)/2`, and hold for every complex $`a` and
+every $`z` with $`\|z\| < 1`. The second is stated multiplied out, so it also holds at $`z = 0` and
+$`a = 1/2`.
 
-Both are proved by comparing coefficients: the coefficients of `𝐅(a, a + 1/2; c; ·)` and the
-even-, respectively odd-indexed, binomial coefficients satisfy the same first-order recurrence.
-With Pfaff's transformation they evaluate the Jacobi functions `φ_λ^{(α,β)}` with
-`(α, β) = (-1/2, -1/2)`, `(1/2, -1/2)` and `(1/2, 1/2)` in elementary terms.
+Both are proved by comparing coefficients: the coefficients of $`\mathbf{F}(a, a + 1/2; c; \cdot)`
+and the even-, respectively odd-indexed, binomial coefficients satisfy the same first-order
+recurrence. With Pfaff's transformation they evaluate the Jacobi functions
+$`\varphi_\lambda^{(\alpha,\beta)}` with $`(\alpha, \beta) = (-1/2, -1/2)`, $`(1/2, -1/2)` and
+$`(1/2, 1/2)` in elementary terms.
 
 ## Main results
 
-* `Complex.regularizedGaussHGFun_eq_one_sub_cpow_neg_div_Gamma`:
-  `𝐅(a, b; b; z) = (1 - z) ^ (-a) / Γ(b)` (DLMF 15.4.6).
-* `Complex.Gamma_one_half_mul_regularizedGaussHGFun_add_one_half_one_half_sq`:
-  `Γ(1/2) 𝐅(a, a + 1/2; 1/2; z²) = ((1 + z)^{-2a} + (1 - z)^{-2a}) / 2`.
-* `Complex.Gamma_one_half_mul_mul_regularizedGaussHGFun_add_one_half_three_halves_sq`:
-  `Γ(1/2) ((1 - 2a) z) 𝐅(a, a + 1/2; 3/2; z²) = (1 + z)^{1 - 2a} - (1 - z)^{1 - 2a}`.
+* {forward}`Complex.regularizedGaussHGFun_eq_one_sub_cpow_neg_div_Gamma`:
+  $`\mathbf{F}(a, b; b; z) = (1 - z)^{-a} / \Gamma(b)` (DLMF 15.4.6).
+* {forward}`Complex.Gamma_one_half_mul_regularizedGaussHGFun_add_one_half_one_half_sq`:
+  $`\Gamma(1/2) \mathbf{F}(a, a + 1/2; 1/2; z^2) = ((1 + z)^{-2a} + (1 - z)^{-2a}) / 2`.
+* {forward}`Complex.Gamma_one_half_mul_mul_regularizedGaussHGFun_add_one_half_three_halves_sq`:
+  $`\Gamma(1/2) ((1 - 2a) z) \mathbf{F}(a, a + 1/2; 3/2; z^2) = (1 + z)^{1 - 2a} - (1 - z)^{1 - 2a}`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, 15.4.6, 15.4.7 and 15.4.9.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, §2.1, p. 64.
+* DLMF, _NIST Digital Library of Mathematical Functions_, 15.4.6, 15.4.7 and 15.4.9.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, §2.1, p. 64.
 -/
 
 public section
 
 namespace Complex
 
-/-- **DLMF 15.4.6** on the open unit disk, in regularized form, for all parameters:
-`𝐅(a, b; b; z) = (1 - z) ^ (-a) / Γ(b)`. At a nonpositive integer `b` both sides vanish. -/
+/-- *DLMF 15.4.6* on the open unit disk, in regularized form, for all parameters:
+$`\mathbf{F}(a, b; b; z) = (1 - z)^{-a} / \Gamma(b)`. At a nonpositive integer {lean}`b` both sides
+vanish. -/
 theorem regularizedGaussHGFun_eq_one_sub_cpow_neg_div_Gamma (a b : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     regularizedGaussHGFun a b b z = (1 - z) ^ (-a) / Gamma b := by
   refine (hasSum_regularizedGaussHGFun a b b hz).unique ?_
@@ -68,8 +75,8 @@ theorem regularizedGaussHGFun_eq_one_sub_cpow_neg_div_Gamma (a b : ℂ) {z : ℂ
     div_eq_mul_inv _ (Gamma b), inv_Gamma_eq_ascPochhammer_eval_mul_inv_Gamma_add_natCast b n]
   ring
 
-/-- The leading factor `(k + 1)(c + k)` of the Gauss coefficient recurrence is nonzero when
-`0 < re c`. -/
+/-- The leading factor $`(k + 1)(c + k)` of the Gauss coefficient recurrence is nonzero when
+{lean}`0 < re c`. -/
 private theorem add_one_mul_add_natCast_ne_zero {c : ℂ} (hc : 0 < c.re) (k : ℕ) :
     ((k : ℂ) + 1) * (c + k) ≠ 0 := by
   refine mul_ne_zero (by exact_mod_cast k.succ_ne_zero) fun h => ?_
@@ -77,8 +84,8 @@ private theorem add_one_mul_add_natCast_ne_zero {c : ℂ} (hc : 0 < c.re) (k : �
   simp only [add_re, natCast_re, zero_re] at this
   linarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]
 
-/-- The even-indexed binomial coefficients of `(1 + y)^{-2a}` are the coefficients of
-`Γ(1/2) 𝐅(a, a + 1/2; 1/2; ·)`. -/
+/-- The even-indexed binomial coefficients of $`(1 + y)^{-2a}` are the coefficients of
+$`\Gamma(1/2) \mathbf{F}(a, a + 1/2; 1/2; \cdot)`. -/
 private theorem choose_neg_two_mul_two_mul (a : ℂ) (k : ℕ) :
     Ring.choose (-2 * a) (2 * k) =
       Gamma (1 / 2) * (regularizedGaussHGFunSeries a (a + 1 / 2) (1 / 2)).coeff k := by
@@ -104,8 +111,8 @@ private theorem choose_neg_two_mul_two_mul (a : ℂ) (k : ℕ) :
     linear_combination (2 * (k : ℂ) + 1) * h₂ + (-2 * a - 2 * k - 1) * h₁ -
       4 * Gamma (1 / 2) * hrec + 4 * (a + k) * (a + 1 / 2 + k) * ih
 
-/-- **DLMF 15.4.7** on the open unit disc, in regularized form:
-`Γ(1/2) 𝐅(a, a + 1/2; 1/2; z²) = ((1 + z)^{-2a} + (1 - z)^{-2a}) / 2`. -/
+/-- *DLMF 15.4.7* on the open unit disc, in regularized form:
+$`\Gamma(1/2) \mathbf{F}(a, a + 1/2; 1/2; z^2) = ((1 + z)^{-2a} + (1 - z)^{-2a}) / 2`. -/
 theorem Gamma_one_half_mul_regularizedGaussHGFun_add_one_half_one_half_sq (a : ℂ) {z : ℂ}
     (hz : ‖z‖ < 1) :
     Gamma (1 / 2) * regularizedGaussHGFun a (a + 1 / 2) (1 / 2) (z ^ 2) =
@@ -130,8 +137,8 @@ theorem Gamma_one_half_mul_regularizedGaussHGFun_add_one_half_one_half_sq (a : �
     pow_mul]
   ring
 
-/-- The odd-indexed binomial coefficients of `(1 + y)^{1 - 2a}` are the coefficients of
-`Γ(1/2) (1 - 2a)/2 𝐅(a, a + 1/2; 3/2; ·)`. -/
+/-- The odd-indexed binomial coefficients of $`(1 + y)^{1 - 2a}` are the coefficients of
+$`\Gamma(1/2) (1 - 2a)/2 \, \mathbf{F}(a, a + 1/2; 3/2; \cdot)`. -/
 private theorem two_mul_choose_one_sub_two_mul_two_mul_add_one (a : ℂ) (k : ℕ) :
     2 * Ring.choose (1 - 2 * a) (2 * k + 1) =
       Gamma (1 / 2) * (1 - 2 * a) *
@@ -159,8 +166,9 @@ private theorem two_mul_choose_one_sub_two_mul_two_mul_add_one (a : ℂ) (k : �
     linear_combination 2 * ((2 * (k : ℂ) + 2) * h₂ + (1 - 2 * a - 2 * k - 2) * h₁) -
       4 * Gamma (1 / 2) * (1 - 2 * a) * hrec + 4 * (a + k) * (a + 1 / 2 + k) * ih
 
-/-- **DLMF 15.4.9** on the open unit disc, in regularized and multiplied-out form:
-`Γ(1/2) ((1 - 2a) z) 𝐅(a, a + 1/2; 3/2; z²) = (1 + z)^{1 - 2a} - (1 - z)^{1 - 2a}`. -/
+/-- *DLMF 15.4.9* on the open unit disc, in regularized and multiplied-out form:
+$`\Gamma(1/2) ((1 - 2a) z) \mathbf{F}(a, a + 1/2; 3/2; z^2) = (1 + z)^{1 - 2a} - (1 - z)^{1 - 2a}`.
+-/
 theorem Gamma_one_half_mul_mul_regularizedGaussHGFun_add_one_half_three_halves_sq (a : ℂ)
     {z : ℂ} (hz : ‖z‖ < 1) :
     Gamma (1 / 2) * ((1 - 2 * a) * z) * regularizedGaussHGFun a (a + 1 / 2) (3 / 2) (z ^ 2) =

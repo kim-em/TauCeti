@@ -11,33 +11,37 @@ public import Mathlib.Basic.Real.Sign
 public import Mathlib.Topology.MetricSpace.Holder
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.SpecialFunctions.Pow.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real cube root
 
-The real cube root `TauCeti.cubeRoot y = |y|^{1/3} sign(y)` is the inverse of the cube map
-`x ↦ x³` on `ℝ` (`TauCeti.pow_three_cubeRoot`, `TauCeti.cubeRoot_pow_three`,
-`TauCeti.cubeRoot_eq_iff`). It is odd, strictly monotone (so it preserves order and sign:
-`TauCeti.cubeRoot_le_cubeRoot`, `TauCeti.cubeRoot_pos_iff`, ...), agrees with `y ^ (1/3)` for
-`y ≥ 0`, and is `1/3`-Hölder with constant `2` (`TauCeti.holderWith_cubeRoot`): it is the
-signed power `|x|^β sign(x)` of `TauCeti.holderWith_abs_rpow_mul_sign_pow` with `β = 1/3`.
-Since `(∛y)³ = y`, the chain rule shows that it is not differentiable at `0`
-(`TauCeti.not_differentiableAt_cubeRoot_zero`).
+The real cube root {forward_lean}`TauCeti.cubeRoot y = |y| ^ (1 / 3 : ℝ) * Real.sign y` is the
+inverse of the cube map $`x \mapsto x^3` on $`\mathbb{R}` ({forward}`TauCeti.pow_three_cubeRoot`,
+{forward}`TauCeti.cubeRoot_pow_three`, {forward}`TauCeti.cubeRoot_eq_iff`). It is odd, strictly
+monotone (so it preserves order and sign: {forward}`TauCeti.cubeRoot_le_cubeRoot`,
+{forward}`TauCeti.cubeRoot_pos_iff`, ...), agrees with $`y^{1/3}` for $`y \ge 0`, and is
+$`1/3`-Hölder with constant $`2` ({forward}`TauCeti.holderWith_cubeRoot`): it is the signed power
+$`|x|^\beta \operatorname{sign}(x)` of {name}`TauCeti.holderWith_abs_rpow_mul_sign_pow` with
+$`\beta = 1/3`. Since $`(\sqrt[3]{y})^3 = y`, the chain rule shows that it is not differentiable at
+$`0` ({forward}`TauCeti.not_differentiableAt_cubeRoot_zero`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- `(x ^ (1/3)) ^ 3 = x` for `x ≥ 0`. -/
+/-- $`(x^{1/3})^3 = x` for $`x \ge 0`. -/
 private theorem rpow_one_div_three_pow {x : ℝ} (hx : 0 ≤ x) : (x ^ (1 / 3 : ℝ)) ^ 3 = x := by
   simpa using Real.rpow_inv_natCast_pow hx three_ne_zero
 
-/-- The real cube root, `y ↦ |y|^{1/3} sign(y)`. -/
+/-- The real cube root, $`y \mapsto |y|^{1/3} \operatorname{sign}(y)`. -/
 noncomputable def cubeRoot (y : ℝ) : ℝ :=
   |y| ^ (1 / 3 : ℝ) * Real.sign y
 
-/-- The defining formula of `cubeRoot`. -/
+/-- The defining formula of {name}`cubeRoot`. -/
 theorem cubeRoot_def (y : ℝ) : cubeRoot y = |y| ^ (1 / 3 : ℝ) * Real.sign y := by
   rw [cubeRoot]
 
@@ -57,7 +61,7 @@ theorem pow_three_cubeRoot (y : ℝ) : cubeRoot y ^ 3 = y := by
 theorem cubeRoot_pow_three (x : ℝ) : cubeRoot (x ^ 3) = x :=
   (Odd.strictMono_pow (R := ℝ) (by decide)).injective (pow_three_cubeRoot (x ^ 3))
 
-/-- The cube root of `y` is the unique `x` with `x ^ 3 = y`. -/
+/-- The cube root of {lean}`y` is the unique {lean}`x` with $`x^3 = y`. -/
 theorem cubeRoot_eq_iff {x y : ℝ} : cubeRoot y = x ↔ x ^ 3 = y := by
   constructor
   · rintro rfl
@@ -69,7 +73,7 @@ theorem cubeRoot_eq_iff {x y : ℝ} : cubeRoot y = x ↔ x ^ 3 = y := by
 theorem strictMono_cubeRoot : StrictMono cubeRoot := fun a b h ↦
   (Odd.strictMono_pow (R := ℝ) (n := 3) (by decide)).lt_iff_lt.1 (by simpa using h)
 
-/-- The cube root of `0` is `0`. -/
+/-- The cube root of $`0` is $`0`. -/
 @[simp]
 theorem cubeRoot_zero : cubeRoot 0 = 0 := by
   simp [cubeRoot_def]
@@ -83,37 +87,37 @@ theorem cubeRoot_injective : Function.Injective cubeRoot :=
 theorem cubeRoot_inj {a b : ℝ} : cubeRoot a = cubeRoot b ↔ a = b :=
   cubeRoot_injective.eq_iff
 
-/-- The cube root preserves `≤`. -/
+/-- The cube root preserves $`\le`. -/
 @[simp]
 theorem cubeRoot_le_cubeRoot {a b : ℝ} : cubeRoot a ≤ cubeRoot b ↔ a ≤ b :=
   strictMono_cubeRoot.le_iff_le
 
-/-- The cube root preserves `<`. -/
+/-- The cube root preserves $`<`. -/
 @[simp]
 theorem cubeRoot_lt_cubeRoot {a b : ℝ} : cubeRoot a < cubeRoot b ↔ a < b :=
   strictMono_cubeRoot.lt_iff_lt
 
-/-- The cube root of `y` vanishes exactly when `y = 0`. -/
+/-- The cube root of {lean}`y` vanishes exactly when $`y = 0`. -/
 @[simp]
 theorem cubeRoot_eq_zero {y : ℝ} : cubeRoot y = 0 ↔ y = 0 := by
   simpa only [cubeRoot_zero] using @cubeRoot_inj y 0
 
-/-- The cube root of `y` is positive exactly when `y` is. -/
+/-- The cube root of {lean}`y` is positive exactly when {lean}`y` is. -/
 @[simp]
 theorem cubeRoot_pos_iff {y : ℝ} : 0 < cubeRoot y ↔ 0 < y := by
   simpa only [cubeRoot_zero] using @cubeRoot_lt_cubeRoot 0 y
 
-/-- The cube root of `y` is nonnegative exactly when `y` is. -/
+/-- The cube root of {lean}`y` is nonnegative exactly when {lean}`y` is. -/
 @[simp]
 theorem cubeRoot_nonneg_iff {y : ℝ} : 0 ≤ cubeRoot y ↔ 0 ≤ y := by
   simpa only [cubeRoot_zero] using @cubeRoot_le_cubeRoot 0 y
 
-/-- The cube root of `y` is negative exactly when `y` is. -/
+/-- The cube root of {lean}`y` is negative exactly when {lean}`y` is. -/
 @[simp]
 theorem cubeRoot_neg_iff {y : ℝ} : cubeRoot y < 0 ↔ y < 0 := by
   simpa only [cubeRoot_zero] using @cubeRoot_lt_cubeRoot y 0
 
-/-- The cube root of `y` is nonpositive exactly when `y` is. -/
+/-- The cube root of {lean}`y` is nonpositive exactly when {lean}`y` is. -/
 @[simp]
 theorem cubeRoot_nonpos_iff {y : ℝ} : cubeRoot y ≤ 0 ↔ y ≤ 0 := by
   simpa only [cubeRoot_zero] using @cubeRoot_le_cubeRoot y 0
@@ -123,14 +127,15 @@ theorem cubeRoot_nonpos_iff {y : ℝ} : cubeRoot y ≤ 0 ↔ y ≤ 0 := by
 theorem cubeRoot_neg (y : ℝ) : cubeRoot (-y) = -cubeRoot y := by
   rw [← cubeRoot_pow_three (-cubeRoot y), Odd.neg_pow (by decide), pow_three_cubeRoot]
 
-/-- On nonnegative inputs the cube root is the real power `y ^ (1/3)`. -/
+/-- On nonnegative inputs the cube root is the real power $`y^{1/3}`. -/
 theorem cubeRoot_eq_rpow_of_nonneg {y : ℝ} (hy : 0 ≤ y) : cubeRoot y = y ^ (1 / 3 : ℝ) := by
   rcases hy.eq_or_lt with rfl | hy
   · simp
   · rw [cubeRoot_def, Real.sign_of_pos hy, abs_of_pos hy, mul_one]
 
 open scoped NNReal in
-/-- The cube root is `1/3`-Hölder with constant `2`: `|∛a - ∛b| ≤ 2 |a - b|^{1/3}`. -/
+/-- The cube root is $`1/3`-Hölder with constant $`2`:
+$`|\sqrt[3]{a} - \sqrt[3]{b}| \le 2 |a - b|^{1/3}`. -/
 theorem holderWith_cubeRoot : HolderWith 2 (1 / 3) cubeRoot := by
   have hexp : ((1 / 3 : ℝ≥0) : ℝ) = 1 / 3 := by norm_num
   simpa only [hexp, pow_one, ← cubeRoot_def] using
@@ -141,7 +146,7 @@ theorem holderWith_cubeRoot : HolderWith 2 (1 / 3) cubeRoot := by
 theorem continuous_cubeRoot : Continuous cubeRoot :=
   holderWith_cubeRoot.continuous (by norm_num)
 
-/-- **The cube root is not differentiable at `0`.** -/
+/-- *The cube root is not differentiable at $`0`.* -/
 theorem not_differentiableAt_cubeRoot_zero : ¬ DifferentiableAt ℝ cubeRoot 0 := by
   -- Otherwise the chain rule applied to `(∛y)³ = y` would give `1 = 3 (∛0)² · ∛'(0) = 0`.
   intro h

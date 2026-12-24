@@ -11,59 +11,68 @@ public import Mathlib.MeasureTheory.Function.JacobianOneDim
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic bounds and Laplace transformation of Schläfli's integral
 
-Under the substitution `τ = cosh u - 1`, Schläfli's modified-Bessel / generalized-Airy integral
-`∫₀^∞ e^{-ζ cosh u} cosh(p u) du` becomes the standard Laplace integral
-`e^{-ζ} ∫₀^∞ e^{-ζ τ} τ^{-1/2} h_p(τ) dτ` with amplitude `h_p = TauCeti.schlafliAmplitude p`
-defined in `TauCeti.Analysis.SpecialFunctions.SchlafliIntegral.Amplitude`.
+Under the substitution $`\tau = \operatorname{cosh}(u) - 1`, Schläfli's modified-Bessel /
+generalized-Airy integral
+$`\int_0^\infty e^{-\zeta \operatorname{cosh}(u)} \operatorname{cosh}(p u) \, du` becomes the
+standard Laplace integral $`e^{-\zeta} \int_0^\infty e^{-\zeta \tau} \tau^{-1/2} h_p(\tau) \, d\tau`
+with amplitude $`h_p` given by {name}`TauCeti.schlafliAmplitude` $`p` defined in
+{module}`TauCeti.Analysis.SpecialFunctions.SchlafliIntegral.Amplitude`.
 
 This file supplies the analytic estimates and Bochner change-of-variables identities that connect
 Schläfli's integral to Watson's lemma and its sectorial rotation:
 
-1. **Subsector growth bounds:** on every closed subsector `{w : ℂ | |w.arg| ≤ π - δ}` (`0 < δ`) of
-   `Complex.slitPlane`, `‖schlafliAmplitude p w‖` grows at most like `(1 + ‖w‖) ^ (|p.re| - 1/2)`.
-   Consequently `w ↦ w ^ (-1/2) * schlafliAmplitude p w` is `=O(‖w‖ ^ (|p.re| - 1))` at infinity on
-   the subsector, hence bounded whenever `|p.re| ≤ 1` (covering all generalized Airy orders
-   `p = 1 / (n + 2)` and `p = 1 / 2`) and `=O(exp (σ ‖w‖))` for every `σ > 0` and `p : ℂ`.
-2. **All-order Taylor remainder bounds at `0`:** subtracting the `N`-term Maclaurin partial sum from
-   `schlafliAmplitude p w` leaves a `=O[𝓝 0] (w ^ N)` remainder, so multiplying by `w ^ (-1/2)`
-   yields a `=O[𝓝 0] (‖w‖ ^ (N - 1/2))` remainder on `ℂ` and `=O[𝓝[>] 0] (τ ^ (N - 1/2))` on
-   `(0, ∞)`.
-3. **Laplace change of variables `τ = cosh u - 1`:** the Bochner substitution on `(0, ∞)` for
-   arbitrary `ℂ`-normed spaces, its specialization to `∫₀^∞ e^{-ζ cosh u} cosh(p u) du`, and
-   convergence and holomorphy in `ζ` on the right half-plane `{ζ : ℂ | 0 < ζ.re}`.
+1. *Subsector growth bounds:* on every closed subsector {forward_lean}`{w : ℂ | |w.arg| ≤ π - δ}`
+   ($`0 < \delta`) of {name}`Complex.slitPlane`,
+   {forward_lean (ns := TauCeti)}`‖schlafliAmplitude p w‖` grows at most like
+   {forward_lean (ns := TauCeti)}`(1 + ‖(w : ℂ)‖) ^ (|(p : ℂ).re| - 1/2)`. Consequently
+   {forward_lean (ns := TauCeti)}`fun w : ℂ ↦ w ^ (-1/2 : ℂ) * schlafliAmplitude p w` is
+   $`=O(\|w\|^{|\operatorname{Re}(p)| - 1})` at infinity on the subsector, hence bounded whenever
+   {forward_lean}`|(p : ℂ).re| ≤ 1` (covering all generalized Airy orders $`p = 1 / (n + 2)` and
+   $`p = 1 / 2`) and $`=O(\exp (\sigma \|w\|))` for every $`\sigma > 0` and $`p : \mathbb{C}`.
+2. *All-order Taylor remainder bounds at $`0`:* subtracting the $`N`-term Maclaurin partial sum from
+   {forward_lean (ns := TauCeti)}`schlafliAmplitude p w` leaves a $`=O[\mathcal{N} 0] (w^N)`
+   remainder, so multiplying by $`w^{-1/2}` yields a $`=O[\mathcal{N} 0] (\|w\|^{N - 1/2})`
+   remainder on $`\mathbb{C}` and $`=O[\mathcal{N}[>] 0] (\tau^{N - 1/2})` on $`(0, \infty)`.
+3. *Laplace change of variables $`\tau = \operatorname{cosh}(u) - 1`:* the Bochner substitution on
+   $`(0, \infty)` for arbitrary $`\mathbb{C}`-normed spaces, its specialization to
+   $`\int_0^\infty e^{-\zeta \operatorname{cosh}(u)} \operatorname{cosh}(p u) \, du`, and
+   convergence and holomorphy in $`\zeta` on the right half-plane {lean}`{ζ : ℂ | 0 < ζ.re}`.
 
 ## Main statements
 
-* `TauCeti.norm_schlafliAmplitude_le_of_abs_arg_le`: explicit polynomial growth bound on closed
-  subsectors `|w.arg| ≤ π - δ`.
-* `TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_rpow_sector`,
-  `TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_one_sector`, and
-  `TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_exp_sector`: polynomial, bounded (for
-  `|p.re| ≤ 1`), and exponential growth bounds at infinity on closed subsectors of
-  `Complex.slitPlane`.
-* `TauCeti.isBigO_schlafliAmplitude_sub_sum`,
-  `TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum`, and
-  `TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum_nhdsGT`: all-order Taylor remainder
-  estimates at `0`.
-* `TauCeti.integrableOn_cpow_neg_half_mul_schlafliAmplitude_smul_Ioi_iff` and
-  `TauCeti.integral_cpow_neg_half_mul_schlafliAmplitude_smul_Ioi`: Bochner substitution
-  `τ = cosh u - 1` on `(0, ∞)`.
-* `TauCeti.integral_cexp_neg_mul_cosh_mul_cosh_eq_cexp_mul_integral_schlafliAmplitude`,
-  `TauCeti.integrableOn_cexp_neg_mul_cpow_neg_half_mul_schlafliAmplitude_Ioi`, and
-  `TauCeti.differentiableOn_integral_cexp_neg_mul_cpow_neg_half_mul_schlafliAmplitude_Ioi`:
+* {forward}`TauCeti.norm_schlafliAmplitude_le_of_abs_arg_le`: explicit polynomial growth bound on
+  closed subsectors {forward_lean}`|(w : ℂ).arg| ≤ π - δ`.
+* {forward}`TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_rpow_sector`,
+  {forward}`TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_one_sector`, and
+  {forward}`TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_exp_sector`: polynomial, bounded (for
+  {forward_lean}`|(p : ℂ).re| ≤ 1`), and exponential growth bounds at infinity on closed subsectors
+  of {name}`Complex.slitPlane`.
+* {forward}`TauCeti.isBigO_schlafliAmplitude_sub_sum`,
+  {forward}`TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum`, and
+  {forward}`TauCeti.isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum_nhdsGT`: all-order Taylor
+  remainder estimates at $`0`.
+* {forward}`TauCeti.integrableOn_cpow_neg_half_mul_schlafliAmplitude_smul_Ioi_iff` and
+  {forward}`TauCeti.integral_cpow_neg_half_mul_schlafliAmplitude_smul_Ioi`: Bochner substitution
+  $`\tau = \operatorname{cosh}(u) - 1` on $`(0, \infty)`.
+* {forward}`TauCeti.integral_cexp_neg_mul_cosh_mul_cosh_eq_cexp_mul_integral_schlafliAmplitude`,
+  {forward}`TauCeti.integrableOn_cexp_neg_mul_cpow_neg_half_mul_schlafliAmplitude_Ioi`, and
+  {forward}`TauCeti.differentiableOn_integral_cexp_neg_mul_cpow_neg_half_mul_schlafliAmplitude_Ioi`:
   Laplace integral representation and right-half-plane holomorphy.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§9.13(i)–(ii), 10.17(i), 10.32(ii), 10.40(i),
-  <https://dlmf.nist.gov/9.13>, <https://dlmf.nist.gov/10.17>, <https://dlmf.nist.gov/10.32>,
-  <https://dlmf.nist.gov/10.40>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 4 and §7.4.
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+  {url}`https://dlmf.nist.gov/9.13`, {url}`https://dlmf.nist.gov/10.17`,
+  {url}`https://dlmf.nist.gov/10.32`, {url}`https://dlmf.nist.gov/10.40`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 4 and §7.4.
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §§6.22, 7.2.
 -/
 
@@ -76,10 +85,11 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-! ### Subsector growth bounds for `schlafliAmplitude` -/
+/-! ### Subsector growth bounds for {name}`schlafliAmplitude` -/
 
-/-- On every closed subsector `{w : ℂ | |w.arg| ≤ π - δ}` (`0 < δ`), `‖schlafliAmplitude p w‖`
-is bounded by an explicit constant times `(1 + ‖w‖) ^ (|p.re| - 1 / 2)`. -/
+/-- On every closed subsector {forward_lean}`{w : ℂ | |w.arg| ≤ π - δ}` ($`0 < \delta`),
+{lean}`‖schlafliAmplitude p w‖` is bounded by an explicit constant times
+{lean}`(1 + ‖w‖) ^ (|p.re| - 1 / 2)`. -/
 theorem norm_schlafliAmplitude_le_of_abs_arg_le (p : ℂ) {δ : ℝ} (hδ₀ : 0 < δ)
     {w : ℂ} (hw : |w.arg| ≤ Real.pi - δ) :
     ‖schlafliAmplitude p w‖ ≤
@@ -125,8 +135,9 @@ theorem norm_schlafliAmplitude_le_of_abs_arg_le (p : ℂ) {δ : ℝ} (hδ₀ : 0
     _ = 4 ^ |p.re| * Real.exp (Real.pi * |p.im|) / Real.sqrt (Real.sin (δ / 2)) *
           (1 + ‖w‖) ^ (|p.re| - 1 / 2) := by rw [← Real.rpow_sub (by positivity)]
 
-/-- For every `p : ℂ`, `w ↦ w ^ (-1 / 2) * schlafliAmplitude p w` is `=O(‖w‖ ^ (|p.re| - 1))`
-at infinity on every closed subsector `{w : ℂ | |w.arg| ≤ π - δ}` (`0 < δ`). -/
+/-- For every $`p : \mathbb{C}`, {lean}`fun w : ℂ ↦ w ^ (-1 / 2 : ℂ) * schlafliAmplitude p w` is
+$`=O(\|w\|^{|\operatorname{Re}(p)| - 1})` at infinity on every closed subsector
+{forward_lean}`{w : ℂ | |w.arg| ≤ π - δ}` ($`0 < \delta`). -/
 theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_rpow_sector (p : ℂ) {δ : ℝ} (hδ₀ : 0 < δ) :
     (fun w : ℂ ↦ w ^ (-(1 / 2 : ℂ)) * schlafliAmplitude p w)
       =O[Bornology.cobounded ℂ ⊓ 𝓟 {w : ℂ | |w.arg| ≤ Real.pi - δ}]
@@ -168,8 +179,9 @@ theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_rpow_sector (p : ℂ) {δ : �
           (‖w‖ ^ (-(1 / 2 : ℝ)) * ‖w‖ ^ (|p.re| - 1 / 2)) := by ring
     _ = max (2 ^ (|p.re| - 1 / 2)) 1 * C * ‖w‖ ^ (|p.re| - 1) := by rw [hcombine]
 
-/-- When `|p.re| ≤ 1`, `w ↦ w ^ (-1 / 2) * schlafliAmplitude p w` is bounded near infinity on
-every closed subsector `{w : ℂ | |w.arg| ≤ π - δ}` (`0 < δ`). -/
+/-- When {lean}`|p.re| ≤ 1`, {lean}`fun w : ℂ ↦ w ^ (-1 / 2 : ℂ) * schlafliAmplitude p w` is bounded
+near infinity on every closed subsector {forward_lean}`{w : ℂ | |w.arg| ≤ π - δ}` ($`0 < \delta`).
+-/
 theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_one_sector {p : ℂ} (hp : |p.re| ≤ 1)
     {δ : ℝ} (hδ₀ : 0 < δ) :
     (fun w : ℂ ↦ w ^ (-(1 / 2 : ℂ)) * schlafliAmplitude p w)
@@ -180,9 +192,9 @@ theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_one_sector {p : ℂ} (hp : |p
   rw [Real.norm_of_nonneg (by positivity), Real.norm_eq_abs, abs_one, one_mul]
   exact Real.rpow_le_one_of_one_le_of_nonpos hw1 (by linarith)
 
-/-- For every `p : ℂ` and `σ > 0`, `w ↦ w ^ (-1 / 2) * schlafliAmplitude p w` is
-`=O(exp (σ * ‖w‖))` at infinity on every closed subsector `{w : ℂ | |w.arg| ≤ π - δ}`
-(`0 < δ`). -/
+/-- For every $`p : \mathbb{C}` and $`\sigma > 0`,
+{lean}`fun w : ℂ ↦ w ^ (-1 / 2 : ℂ) * schlafliAmplitude p w` is $`=O(\exp (\sigma \cdot \|w\|))` at
+infinity on every closed subsector {forward_lean}`{w : ℂ | |w.arg| ≤ π - δ}` ($`0 < \delta`). -/
 theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_exp_sector (p : ℂ) {δ σ : ℝ}
     (hδ₀ : 0 < δ) (hσ : 0 < σ) :
     (fun w : ℂ ↦ w ^ (-(1 / 2 : ℂ)) * schlafliAmplitude p w)
@@ -192,10 +204,10 @@ theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_exp_sector (p : ℂ) {δ σ :
     (((isLittleO_rpow_exp_pos_mul_atTop (|p.re| - 1) hσ).isBigO.comp_tendsto
       tendsto_norm_cobounded_atTop).mono inf_le_left)
 
-/-! ### All-order Taylor remainder bounds at `0` -/
+/-! ### All-order Taylor remainder bounds at $`0` -/
 
-/-- Subtracting the `N`-term Maclaurin partial sum from `schlafliAmplitude p w` leaves a
-`=O[𝓝 0] (w ^ N)` remainder. -/
+/-- Subtracting the {lean}`N`-term Maclaurin partial sum from {forward_lean}`schlafliAmplitude p w`
+leaves a $`=O[\mathcal{N} 0] (w^N)` remainder. -/
 theorem isBigO_schlafliAmplitude_sub_sum (p : ℂ) (N : ℕ) :
     (fun w : ℂ ↦ schlafliAmplitude p w -
       ∑ k ∈ Finset.range N, schlafliAmplitudeCoeff p k * w ^ k) =O[𝓝 0]
@@ -203,8 +215,9 @@ theorem isBigO_schlafliAmplitude_sub_sum (p : ℂ) (N : ℕ) :
   simpa only [zero_add, partialSum_schlafliAmplitudeSeries, ← norm_pow, isBigO_norm_right] using
     (hasFPowerSeriesOnBall_schlafliAmplitude p).hasFPowerSeriesAt.isBigO_sub_partialSum_pow N
 
-/-- Multiplying the `N`-term Taylor remainder of `schlafliAmplitude p` by `w ^ (-1 / 2)` gives a
-`=O[𝓝 0] (‖w‖ ^ (N - 1 / 2))` remainder across a full neighborhood of `0` in `ℂ`. -/
+/-- Multiplying the {lean}`N`-term Taylor remainder of {lean}`schlafliAmplitude p` by $`w^{-1 / 2}`
+gives a $`=O[\mathcal{N} 0] (\|w\|^{N - 1 / 2})` remainder across a full neighborhood of $`0` in
+$`\mathbb{C}`. -/
 theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum (p : ℂ) (N : ℕ) :
     (fun w : ℂ ↦ w ^ (-(1 / 2 : ℂ)) * schlafliAmplitude p w -
       ∑ k ∈ Finset.range N, schlafliAmplitudeCoeff p k * w ^ ((k : ℂ) - 1 / 2))
@@ -245,8 +258,8 @@ theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum (p : ℂ) (N : ℕ) :
       _ ≤ C * |‖w‖ ^ ((N : ℝ) - 1 / 2)| :=
           mul_le_mul_of_nonneg_left (le_abs_self _) hC_pos.le
 
-/-- Real-line restriction of `isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum` on `𝓝[>] 0`,
-matching the hypothesis of Watson's lemma on `(0, ∞)`. -/
+/-- Real-line restriction of {name}`isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum` on
+$`\mathcal{N}[>] 0`, matching the hypothesis of Watson's lemma on $`(0, \infty)`. -/
 theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum_nhdsGT (p : ℂ) (N : ℕ) :
     (fun τ : ℝ ↦ (τ : ℂ) ^ (-(1 / 2 : ℂ)) * schlafliAmplitude p τ -
       ∑ k ∈ Finset.range N, schlafliAmplitudeCoeff p k * (τ : ℂ) ^ ((k : ℂ) - 1 / 2))
@@ -258,7 +271,8 @@ theorem isBigO_cpow_neg_half_mul_schlafliAmplitude_sub_sum_nhdsGT (p : ℂ) (N :
   filter_upwards [self_mem_nhdsWithin] with τ (hτ : 0 < τ)
   simp [Real.norm_of_nonneg hτ.le]
 
-/-! ### Bochner change of variables `τ = cosh u - 1` and Schläfli's Laplace integral -/
+/-! ### Bochner change of variables {forward_lean}`τ = cosh u - 1` and Schläfli's Laplace integral
+-/
 
 private theorem sinh_smul_schlafliAmplitude_cosh_sub_one
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (p : ℂ) (g : ℝ → E)
@@ -291,8 +305,8 @@ private theorem sinh_smul_schlafliAmplitude_cosh_sub_one
   rw [← hprod_c, ofReal_inv]
   field_simp [hs1, hs2]
 
-/-- Integrability equivalence under the substitution `τ = cosh u - 1` on `(0, ∞)` for a
-`ℂ`-normed-space-valued integrand `g`. -/
+/-- Integrability equivalence under the substitution {forward_lean}`τ = cosh u - 1` on
+$`(0, \infty)` for a $`\mathbb{C}`-normed-space-valued integrand {lean}`g`. -/
 theorem integrableOn_cpow_neg_half_mul_schlafliAmplitude_smul_Ioi_iff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (p : ℂ) (g : ℝ → E) :
     IntegrableOn (fun τ : ℝ ↦
@@ -305,7 +319,8 @@ theorem integrableOn_cpow_neg_half_mul_schlafliAmplitude_smul_Ioi_iff
   exact integrableOn_congr_fun (fun u hu ↦ sinh_smul_schlafliAmplitude_cosh_sub_one p g hu)
     measurableSet_Ioi
 
-/-- Bochner change-of-variables identity `τ = cosh u - 1` on `(0, ∞)` for `schlafliAmplitude`. -/
+/-- Bochner change-of-variables identity {forward_lean}`τ = cosh u - 1` on $`(0, \infty)` for
+{name}`schlafliAmplitude`. -/
 theorem integral_cpow_neg_half_mul_schlafliAmplitude_smul_Ioi
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (p : ℂ) (g : ℝ → E) :
     (∫ τ in Ioi (0 : ℝ), ((τ : ℂ) ^ (-(1 / 2 : ℂ)) * schlafliAmplitude p τ) • g τ) =
@@ -326,8 +341,8 @@ private theorem cexp_neg_mul_cosh_mul_cosh_eq (ζ p : ℂ) (u : ℝ) :
   rw [hexp, Complex.exp_add, smul_eq_mul]
   ring
 
-/-- Equivalence of integrability between Schläfli's `cosh`-integral and its Laplace form on
-`(0, ∞)`. -/
+/-- Equivalence of integrability between Schläfli's {name}`cosh`-integral and its Laplace form on
+$`(0, \infty)`. -/
 theorem integrableOn_cexp_neg_mul_cosh_mul_cosh_Ioi_iff (ζ p : ℂ) :
     IntegrableOn (fun u : ℝ ↦ Complex.exp (-ζ * Real.cosh u) * Complex.cosh (p * u)) (Ioi 0) ↔
     IntegrableOn (fun τ : ℝ ↦
@@ -347,8 +362,10 @@ theorem integrableOn_cexp_neg_mul_cosh_mul_cosh_Ioi_iff (ζ p : ℂ) :
   exact hmul.trans ((integrableOn_cpow_neg_half_mul_schlafliAmplitude_smul_Ioi_iff p
     (fun τ : ℝ ↦ Complex.exp (-ζ * τ))).symm.trans hτ)
 
-/-- The Laplace transformation `τ = cosh u - 1` of Schläfli's integral on `(0, ∞)`:
-`∫₀^∞ e^{-ζ cosh u} cosh(p u) du = e^{-ζ} ∫₀^∞ e^{-ζ τ} τ^{-1/2} schlafliAmplitude p τ dτ`. -/
+/-- The Laplace transformation {forward_lean}`τ = cosh u - 1` of Schläfli's integral on
+$`(0, \infty)`:
+$`\int_0^\infty e^{-\zeta \operatorname{cosh}(u)} \operatorname{cosh}(p u) \, du = e^{-\zeta} \int_0^\infty e^{-\zeta \tau} \tau^{-1/2} \operatorname{schlafliAmplitude}(p, \tau) \, d\tau`.
+-/
 theorem integral_cexp_neg_mul_cosh_mul_cosh_eq_cexp_mul_integral_schlafliAmplitude (ζ p : ℂ) :
     (∫ u in Ioi (0 : ℝ), Complex.exp (-ζ * Real.cosh u) * Complex.cosh (p * u)) =
       Complex.exp (-ζ) * ∫ τ in Ioi (0 : ℝ),
@@ -397,8 +414,9 @@ private theorem continuousOn_schlafliLaplaceIntegrand (ζ p : ℂ) :
   · exact (differentiableOn_schlafliAmplitude_slitPlane p).continuousOn.comp
       Complex.continuous_ofReal.continuousOn fun τ hτ ↦ ofReal_mem_slitPlane.mpr hτ
 
-/-- For `0 < ζ.re` and arbitrary `p : ℂ`, the transformed Schläfli–Laplace integrand
-`τ ↦ e^{-ζ τ} τ^{-1/2} schlafliAmplitude p τ` is Bochner integrable on `(0, ∞)`. -/
+/-- For {lean}`0 < ζ.re` and arbitrary $`p : \mathbb{C}`, the transformed Schläfli–Laplace integrand
+$`\tau \mapsto e^{-\zeta \tau} \tau^{-1/2} \operatorname{schlafliAmplitude}(p, \tau)` is Bochner
+integrable on $`(0, \infty)`. -/
 theorem integrableOn_cexp_neg_mul_cpow_neg_half_mul_schlafliAmplitude_Ioi
     {ζ : ℂ} (hζ : 0 < ζ.re) (p : ℂ) :
     IntegrableOn
@@ -424,8 +442,9 @@ theorem integrableOn_cexp_neg_mul_cpow_neg_half_mul_schlafliAmplitude_Ioi
     _ = B * (τ ^ (-(1 / 2 : ℝ)) * Real.exp (-(ζ.re / 2) * τ)) := by
         rw [← Real.exp_add]; congr 3; ring
 
-/-- The Schläfli–Laplace integral `ζ ↦ ∫₀^∞ e^{-ζ τ} τ^{-1/2} schlafliAmplitude p τ dτ` is
-holomorphic on the right half-plane `{ζ : ℂ | 0 < ζ.re}`. -/
+/-- The Schläfli–Laplace integral
+$`\zeta \mapsto \int_0^\infty e^{-\zeta \tau} \tau^{-1/2} \operatorname{schlafliAmplitude}(p, \tau) \, d\tau`
+is holomorphic on the right half-plane {lean}`{ζ : ℂ | 0 < ζ.re}`. -/
 theorem differentiableOn_integral_cexp_neg_mul_cpow_neg_half_mul_schlafliAmplitude_Ioi (p : ℂ) :
     DifferentiableOn ℂ
       (fun ζ : ℂ ↦ ∫ τ in Ioi (0 : ℝ),

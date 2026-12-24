@@ -10,46 +10,50 @@ import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Algebra.InfiniteSum.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summable real powers
 
-A nonnegative family `f` with a summable positive power `f ^ p` tends to `0` along the cofinite
-filter, since its terms are the `p`-th roots of a summable family.
+A nonnegative family $`f` with a summable positive power $`f^p` tends to $`0` along the cofinite
+filter, since its terms are the $`p`-th roots of a summable family.
 
-Dually, a family `a` with a summable negative power `a ^ r` tends to infinity along the cofinite
-filter once it is positive outside a finite set. So `c + a i ~ a i` for every constant `c`, and
-`(c + a i) ^ r` is summable as well (`Summable.const_add_rpow`).
+Dually, a family $`a` with a summable negative power $`a^r` tends to infinity along the cofinite
+filter once it is positive outside a finite set. So $`c + a(i) \sim a(i)` for every constant $`c`,
+and $`(c + a i)^r` is summable as well ({forward}`Summable.const_add_rpow`).
 
-For `e < -1`, every constant multiple of the shifted `p`-series `(n + 1) ^ e` over `ℕ` has a
-finite sum of nonnegative parts in `ℝ≥0∞`. This is the form of a summable majorant for tail
-probabilities decaying polynomially in a sequence index. A union bound over `N ^ (q + 1)` choices
-of `q` events, each with the Markov tail `C / (N ^ a) ^ m`, takes this form through the identity
-`N ^ (q + 1) * (C / (N ^ a) ^ m) ^ q = C ^ q * N ^ (q + 1 - a m q)` for `N > 0`.
+For $`e < -1`, every constant multiple of the shifted $`p`-series $`(n + 1)^e` over $`\mathbb{N}`
+has a finite sum of nonnegative parts in $`\mathbb{R}\ge0\infty`. This is the form of a summable
+majorant for tail probabilities decaying polynomially in a sequence index. A union bound over
+$`N^{q + 1}` choices of $`q` events, each with the Markov tail $`C / (N^a)^m`, takes this form
+through the identity $`N^{q + 1} \cdot (C / (N^a)^m)^q = C^q \cdot N^{q + 1 - a m q}` for $`N > 0`.
 
-A sequence with a uniform bound `f j ≤ a < 1` and polynomial decay `f j ≤ C (j + 1)^{-r}`,
-`r > 0`, has `∑ⱼ f j ^ τ ≤ 1` for a large enough exponent `τ`: by the `p`-series bound the sum is
-finite at `τ₀ = 2 / r`, and each further unit of exponent multiplies it by at most `a`.
+A sequence with a uniform bound $`f j \le a < 1` and polynomial decay $`f j \le C (j + 1)^{-r}`,
+$`r > 0`, has $`\sum_j f(j)^\tau \le 1` for a large enough exponent $`\tau`: by the $`p`-series
+bound the sum is finite at $`\tau_0 = 2 / r`, and each further unit of exponent multiplies it by at
+most $`a`.
 
 ## Main results
 
-* `TauCeti.tendsto_cofinite_zero_of_summable_rpow` — a nonnegative family with a summable positive
-  power tends to `0`.
-* `Summable.const_add_rpow` — if `∑ a i ^ r` converges for `r ≤ 0` and `a` is positive
-  outside a finite set, so does `∑ (c + a i) ^ r` for every real `c`.
-* `TauCeti.tsum_ofReal_mul_natCast_add_one_rpow_lt_top` —
-  `∑' n : ℕ, ENNReal.ofReal (C * (n + 1) ^ e) < ∞` for `e < -1`.
-* `TauCeti.exists_tsum_rpow_le_one` — a sequence with `f j ≤ a < 1` and polynomial decay
-  `f j ≤ C (j + 1)^{-r}` has `∑ⱼ f j ^ τ ≤ 1` for some `τ ≥ 0`.
-* `TauCeti.pow_add_one_mul_div_rpow_pow_pow` —
-  `N ^ (q + 1) * (C / (N ^ a) ^ m) ^ q = C ^ q * N ^ (q + 1 - a m q)` for `N > 0`.
+* {forward}`TauCeti.tendsto_cofinite_zero_of_summable_rpow` — a nonnegative family with a summable
+  positive power tends to $`0`.
+* {forward}`Summable.const_add_rpow` — if $`\sum_i a(i)^r` converges for $`r \le 0` and $`a` is
+  positive outside a finite set, so does $`\sum_i (c + a(i))^r` for every real $`c`.
+* {forward}`TauCeti.tsum_ofReal_mul_natCast_add_one_rpow_lt_top` —
+  $`\sum_{n \in \mathbb{N}} \operatorname{ENNReal.ofReal}(C (n + 1)^e) < \infty` for $`e < -1`.
+* {forward}`TauCeti.exists_tsum_rpow_le_one` — a sequence with $`f j \le a < 1` and polynomial decay
+  $`f j \le C (j + 1)^{-r}` has $`\sum_j f(j)^\tau \le 1` for some $`\tau \ge 0`.
+* {forward}`TauCeti.pow_add_one_mul_div_rpow_pow_pow` —
+  $`N^{q + 1} \cdot (C / (N^a)^m)^q = C^q \cdot N^{q + 1 - a m q}` for $`N > 0`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A nonnegative family `f` with `f ^ p` summable for some `0 < p` tends to `0` along the
+/-- A nonnegative family {lean}`f` with $`f^p` summable for some $`0 < p` tends to $`0` along the
 cofinite filter. -/
 theorem tendsto_cofinite_zero_of_summable_rpow {ι : Type*} {f : ι → ℝ} {p : ℝ} (hp : 0 < p)
     (hf : ∀ i, 0 ≤ f i) (h : Summable fun i ↦ f i ^ p) :
@@ -58,13 +62,14 @@ theorem tendsto_cofinite_zero_of_summable_rpow {ι : Type*} {f : ι → ℝ} {p 
   rw [Real.zero_rpow (inv_ne_zero hp.ne')] at h'
   exact h'.congr fun i ↦ Real.rpow_rpow_inv (hf i) hp.ne'
 
-/-- **Shifted bases keep nonpositive powers summable.** If `a i ^ r` is summable for some `r ≤ 0`
-and `a` is positive outside a finite set (eventually positive along the cofinite filter), then
-`(c + a i) ^ r` is summable for every real `c`.
+/-- *Shifted bases keep nonpositive powers summable.* If $`a i^r` is summable for some $`r \le 0`
+and {lean}`a` is positive outside a finite set (eventually positive along the cofinite filter), then
+$`(c + a i)^r` is summable for every real {lean}`c`.
 
-Mathlib's `Real.summable_one_div_nat_add_rpow` is the analogous shift for `|n + a| ^ (-s)` over
-`n : ℕ`, where the base `n` visibly tends to infinity. Here the index type is arbitrary, and the
-growth `a i → ∞` that makes `c + a i ~ a i` is derived from the summability of `a i ^ r`. -/
+Mathlib's {name}`Real.summable_one_div_nat_add_rpow` is the analogous shift for $`|n + a|^{-s}` over
+$`n : \mathbb{N}`, where the base $`n` visibly tends to infinity. Here the index type is arbitrary,
+and the growth $`a i \to \infty` that makes $`c + a(i) \sim a(i)` is derived from the summability of
+$`a i^r`. -/
 theorem _root_.Summable.const_add_rpow {ι : Type*} {a : ι → ℝ} {r : ℝ}
     (h : Summable fun i ↦ a i ^ r) (hr : r ≤ 0) (ha : ∀ᶠ i in Filter.cofinite, 0 < a i)
     (c : ℝ) : Summable fun i ↦ (c + a i) ^ r := by
@@ -87,8 +92,8 @@ theorem _root_.Summable.const_add_rpow {ι : Type*} {a : ι → ℝ} {r : ℝ}
   exact neg_le_iff_add_nonneg'.1 hi
 
 open scoped ENNReal in
-/-- For `e < -1`, a constant multiple of the shifted real `p`-series `(n + 1) ^ e` has a finite
-sum of nonnegative parts in `ℝ≥0∞`. The constant may be negative. -/
+/-- For $`e < -1`, a constant multiple of the shifted real $`p`-series $`(n + 1)^e` has a finite
+sum of nonnegative parts in $`\mathbb{R}\ge0\infty`. The constant may be negative. -/
 theorem tsum_ofReal_mul_natCast_add_one_rpow_lt_top (C : ℝ) {e : ℝ} (he : e < -1) :
     ∑' n : ℕ, ENNReal.ofReal (C * ((n : ℝ) + 1) ^ e) < ∞ := by
   have hsum := ((summable_nat_add_iff 1).2 (Real.summable_nat_rpow.2 he)).mul_left C
@@ -96,8 +101,9 @@ theorem tsum_ofReal_mul_natCast_add_one_rpow_lt_top (C : ℝ) {e : ℝ} (he : e 
 
 open Filter in
 open scoped ENNReal Topology in
-/-- A real sequence below some `a < 1` with polynomial decay `f j ≤ C (j + 1)^{-r}`, `r > 0`, has
-`∑ⱼ f j ^ τ ≤ 1` in `ℝ≥0∞` for some `τ ≥ 0`, counting negative terms as `0`. -/
+/-- A real sequence below some $`a < 1` with polynomial decay $`f j \le C (j + 1)^{-r}`, $`r > 0`,
+has $`\sum_j f(j)^\tau \le 1` in $`\mathbb{R}\ge0\infty` for some $`\tau \ge 0`, counting negative
+terms as $`0`. -/
 theorem exists_tsum_rpow_le_one {f : ℕ → ℝ} {a : ℝ} (ha : a < 1) (hle : ∀ j, f j ≤ a) {r C : ℝ}
     (hr : 0 < r) (hC : ∀ j : ℕ, f j ≤ C * ((j : ℝ) + 1) ^ (-r)) :
     ∃ τ : ℝ, 0 ≤ τ ∧ ∑' j, ENNReal.ofReal (f j) ^ τ ≤ 1 := by
@@ -134,9 +140,9 @@ theorem exists_tsum_rpow_le_one {f : ℕ → ℝ} {a : ℝ} (ha : a < 1) (hle : 
   gcongr
   exact hle j
 
-/-- For `N > 0`, `N ^ (q + 1) * (C / (N ^ a) ^ m) ^ q = C ^ q * N ^ (q + 1 - a m q)`. This writes a
-union bound over `N ^ (q + 1)` choices of `q` events, each with the Markov tail `C / (N ^ a) ^ m`,
-as a single real power of `N`. -/
+/-- For $`N > 0`, $`N^{q + 1} \cdot (C / (N^a)^m)^q = C^q \cdot N^{q + 1 - a m q}`. This writes a
+union bound over $`N^{q + 1}` choices of {lean}`q` events, each with the Markov tail $`C / (N^a)^m`,
+as a single real power of {lean}`N`. -/
 theorem pow_add_one_mul_div_rpow_pow_pow {N : ℝ} (hN : 0 < N) (C a : ℝ) (m q : ℕ) :
     N ^ (q + 1) * (C / (N ^ a) ^ m) ^ q = C ^ q * N ^ ((q : ℝ) + 1 - a * m * q) := by
   rw [div_pow, ← pow_mul, ← Real.rpow_natCast N (q + 1), ← Real.rpow_mul_natCast hN.le,

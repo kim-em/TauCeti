@@ -11,14 +11,17 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import TauCeti.Analysis.Calculus.Deriv.Second
 public import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth increasing exhaustion profile
 
-`Real.radialExhaustionProfile` is constant on `(-∞, 1/2]`, equals `1 + r` on `[1, ∞)`,
-and is smooth and nondecreasing. Both derivatives are bounded uniformly on the real line.
-The exponentially rescaled profile has the corresponding growth and derivative bounds.
-These are scalar ingredients for distance exhaustion barriers in noncompact maximum principles;
+{forward}`Real.radialExhaustionProfile` is constant on $`(-\infty, 1/2]`, equals $`1 + r` on
+$`[1, \infty)`, and is smooth and nondecreasing. Both derivatives are bounded uniformly on the real
+line. The exponentially rescaled profile has the corresponding growth and derivative bounds. These
+are scalar ingredients for distance exhaustion barriers in noncompact maximum principles;
 constructing smooth local distance supports remains a separate geometric step.
 
 ## References
@@ -153,8 +156,8 @@ theorem exists_radialExhaustionProfile_deriv_bounds :
     · rw [hsecond, abs_zero]
       exact zero_le_one.trans (le_max_left _ _)
 
-/-- The scalar part `S(exp(c*t)*r)` of an evolving-distance exhaustion barrier.
-For Ricci-flow applications one takes `c = n*K` and supplies the actual distance. -/
+/-- The scalar part $`S(\exp(c\cdot t)\cdot r)` of an evolving-distance exhaustion barrier.
+For Ricci-flow applications one takes $`c = n\cdot K` and supplies the actual distance. -/
 noncomputable def rescaledRadialExhaustionProfile (c t r : ℝ) : ℝ :=
   radialExhaustionProfile (Real.exp (c * t) * r)
 

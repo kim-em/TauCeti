@@ -8,48 +8,58 @@ module
 public import TauCeti.Analysis.SpringSystem.Tetrahedron.Basic
 public import TauCeti.RepresentationTheory.Symmetric.Four.Basic
 import TauCeti.RepresentationTheory.Induction.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetry module of the spring tetrahedron and its displacement character
 
-The symmetries `R_σ` of the regular tetrahedron with centred vertices `q₀, …, q₃`
-(`TauCeti.tetrahedronSymmetryMatrix`) make `ℝ³` a representation of `S₄ = Equiv.Perm (Fin 4)`.
-This file identifies it with the standard representation `V` of `S₄`, the sum-zero vectors of
-`ℝ[Fin 4]`: the frame map `f ↦ ∑ᵢ f(i) qᵢ` is an `S₄`-equivariant linear equivalence, with
-inverse `x ↦ ∑ᵢ (qᵢ ⬝ x) δᵢ`, and it is an isometry for the standard inner products, because
-the Gram matrix of the centred vertices is `I - ¼ J` and `J` vanishes on sum-zero vectors.
+The symmetries $`R_{\sigma}` of the regular tetrahedron with centred vertices $`q_0, \ldots, q_3`
+({name}`TauCeti.tetrahedronSymmetryMatrix`) make $`\mathbb{R}^3` a representation of
+{forward_lean}`S₄ = Equiv.Perm (Fin 4)`. This file identifies it with the standard representation
+$`V` of $`S_4`, the sum-zero vectors of {lean}`MonoidAlgebra ℝ (Fin 4)`: the frame map
+$`f \mapsto \sum_i f(i) q_i` is an $`S_4`-equivariant linear equivalence, with inverse
+$`x \mapsto \sum_i (q_i \cdot x) \delta_i`, and it is an isometry for the standard inner products,
+because the Gram matrix of the centred vertices is $`I - \frac{1}{4} J` and $`J` vanishes on
+sum-zero vectors.
 
-On the twelve-dimensional displacement representation `(σ • u)ᵢ = R_σ u_{σ⁻¹ i}`
-(`TauCeti.tetrahedronDisplacementRep`) only the blocks of the fixed vertices contribute to the
-trace, so its character is the product of the permutation character of the four vertices and
-the character of `ℝ³`. Writing `f(σ)` for the number of fixed points of `σ`, it is
-`f(σ) (f(σ) - 1)`: in the class order `1, (01), (01)(23), (012), (0123)` of
-`TauCeti.symmetricGroupFourClassData` it takes the values `(12, 2, 0, 0, 0)`. Comparing with the
-rows of `TauCeti.symmetricGroupFourCharacterTable` gives the character identity
-`χ = 1 + χ_E + 2 χ_V + χ_{sgn ⊗ V}`, the character form of the decomposition
-`1 ⊕ E ⊕ 2V ⊕ (sgn ⊗ V)` of the displacements; the summands themselves are not constructed here.
+On the twelve-dimensional displacement representation
+$`(\sigma \cdot u)_i = R_{\sigma} u_{\sigma^{-1} i}` ({name}`TauCeti.tetrahedronDisplacementRep`)
+only the blocks of the fixed vertices contribute to the trace, so its character is the product of
+the permutation character of the four vertices and the character of $`\mathbb{R}^3`. Writing
+$`f(\sigma)` for the number of fixed points of $`\sigma`, it is $`f(\sigma) (f(\sigma) - 1)`: in the
+class order $`1, (01), (01)(23), (012), (0123)` of {name}`TauCeti.symmetricGroupFourClassData` it
+takes the values $`(12, 2, 0, 0, 0)`. Comparing with the rows of
+{name}`TauCeti.symmetricGroupFourCharacterTable` gives the character identity
+$`\chi = 1 + \chi_E + 2 \chi_V + \chi_{\operatorname{sgn} \otimes V}`, the character form of the
+decomposition $`1 \oplus E \oplus 2V \oplus (\operatorname{sgn} \otimes V)` of the displacements;
+the summands themselves are not constructed here.
 
 ## Main definitions
 
-* `TauCeti.tetrahedronSymmetryRep`: the representation `σ ↦ R_σ` of `S₄` on `ℝ³`.
-* `TauCeti.tetrahedronStandardEquiv`: the frame map, an equivalence of representations from the
-  standard representation of `S₄` to `ℝ³`.
+* {forward}`TauCeti.tetrahedronSymmetryRep`: the representation $`\sigma \mapsto R_{\sigma}` of
+  $`S_4` on $`\mathbb{R}^3`.
+* {forward}`TauCeti.tetrahedronStandardEquiv`: the frame map, an equivalence of representations from
+  the standard representation of $`S_4` to $`\mathbb{R}^3`.
 
 ## Main results
 
-* `TauCeti.dotProduct_tetrahedronStandardEquiv`: the frame map is an isometry.
-* `TauCeti.trace_tetrahedronSymmetryMatrix`: `tr R_σ = f(σ) - 1`.
-* `TauCeti.char_tetrahedronDisplacementRep`: the displacement character is `f(σ) (f(σ) - 1)`.
-* `TauCeti.char_tetrahedronDisplacementRep_symmetricGroupFourClassData_rep`: its values
-  `(12, 2, 0, 0, 0)` on the classes of `S₄`.
-* `TauCeti.char_tetrahedronDisplacementRep_eq`: the identity `χ = 1 + χ_E + 2 χ_V + χ_{sgn ⊗ V}`.
+* {forward}`TauCeti.dotProduct_tetrahedronStandardEquiv`: the frame map is an isometry.
+* {forward}`TauCeti.trace_tetrahedronSymmetryMatrix`: $`tr R_{\sigma} = f(\sigma) - 1`.
+* {forward}`TauCeti.char_tetrahedronDisplacementRep`: the displacement character is
+  $`f(\sigma) (f(\sigma) - 1)`.
+* {forward}`TauCeti.char_tetrahedronDisplacementRep_symmetricGroupFourClassData_rep`: its values
+  $`(12, 2, 0, 0, 0)` on the classes of $`S_4`.
+* {forward}`TauCeti.char_tetrahedronDisplacementRep_eq`: the identity
+  $`\chi = 1 + \chi_E + 2 \chi_V + \chi_{\operatorname{sgn} \otimes V}`.
 
 ## References
 
-* A. Knutson, *Group theory in physics: an example*, tetrahedron handout for Math 261 (Cornell,
+* A. Knutson, _Group theory in physics: an example_, tetrahedron handout for Math 261 (Cornell,
   2001), pp. 3–5.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
-  §2.3, for the standard representation of `S₄` as the orthogonal symmetries of the
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
+  §2.3, for the standard representation of $`S_4` as the orthogonal symmetries of the
   tetrahedron.
 -/
 
@@ -59,20 +69,21 @@ namespace TauCeti
 
 open Matrix Equiv
 
-/-! ### The symmetry representation on `ℝ³` -/
+/-! ### The symmetry representation on $`\mathbb{R}^3` -/
 
-/-- The representation of `S₄` on `ℝ³` by the symmetries `R_σ` of the tetrahedron, which map the
-centred vertex `qᵢ` to `q_{σ i}` (`TauCeti.tetrahedronSymmetryMatrix_mulVec`). -/
+/-- The representation of $`S_4` on $`\mathbb{R}^3` by the symmetries $`R_{\sigma}` of the
+tetrahedron, which map the centred vertex $`q_i` to $`q_{\sigma i}`
+({name}`TauCeti.tetrahedronSymmetryMatrix_mulVec`). -/
 noncomputable def tetrahedronSymmetryRep : Representation ℝ (Perm (Fin 4)) (Fin 3 → ℝ) :=
   Matrix.toLinAlgEquiv'.toAlgHom.toMonoidHom.comp tetrahedronSymmetryMatrix
 
-/-- `σ` acts on `ℝ³` by multiplication with `R_σ`. -/
+/-- {lean}`σ` acts on $`\mathbb{R}^3` by multiplication with $`R_{\sigma}`. -/
 @[simp]
 theorem tetrahedronSymmetryRep_apply (σ : Perm (Fin 4)) (x : Fin 3 → ℝ) :
     tetrahedronSymmetryRep σ x = tetrahedronSymmetryMatrix σ *ᵥ x :=
   (rfl)
 
-/-- The character of the symmetry representation is the trace of `R_σ`. -/
+/-- The character of the symmetry representation is the trace of $`R_{\sigma}`. -/
 theorem char_tetrahedronSymmetryRep (σ : Perm (Fin 4)) :
     tetrahedronSymmetryRep.character σ = (tetrahedronSymmetryMatrix σ).trace :=
   Matrix.trace_mulVecLin_eq _
@@ -80,7 +91,7 @@ theorem char_tetrahedronSymmetryRep (σ : Perm (Fin 4)) :
 /-! ### The frame map from the standard representation -/
 
 /-- The centred vertices recover the coefficients of a sum-zero vector from its frame image:
-`qⱼ ⬝ ∑ᵢ f(i) qᵢ = f(j) - ¼ ∑ᵢ f(i) = f(j)`. -/
+$`q_j \cdot \sum_i f(i) q_i = f(j) - \frac{1}{4} \sum_i f(i) = f(j)`. -/
 private theorem dotProduct_sum_coeff_smul_tetrahedronCenteredVertex
     {v : MonoidAlgebra ℝ (Fin 4)} (hv : v ∈ augmentationSubrepresentation ℝ (Perm (Fin 4)) (Fin 4))
     (j : Fin 4) :
@@ -93,8 +104,9 @@ private theorem dotProduct_sum_coeff_smul_tetrahedronCenteredVertex
   rw [← h]
   exact Finset.sum_congr rfl fun i _ ↦ by rw [dotProduct_comm, mul_comm]
 
-/-- The frame map `f ↦ ∑ᵢ f(i) qᵢ` from the sum-zero vectors of `ℝ[Fin 4]` to `ℝ³`, as a linear
-equivalence with inverse `x ↦ ∑ᵢ (qᵢ ⬝ x) δᵢ`. -/
+/-- The frame map $`f \mapsto \sum_i f(i) q_i` from the sum-zero vectors of
+{lean}`MonoidAlgebra ℝ (Fin 4)` to $`\mathbb{R}^3`, as a linear equivalence with inverse
+$`x \mapsto \sum_i (q_i \cdot x) \delta_i`. -/
 private noncomputable def tetrahedronStandardLinearEquiv :
     (augmentationSubrepresentation ℝ (Perm (Fin 4)) (Fin 4)).toSubmodule ≃ₗ[ℝ] (Fin 3 → ℝ) where
   toFun v := ∑ i, (v : MonoidAlgebra ℝ (Fin 4)).coeff i • tetrahedronCenteredVertex i
@@ -118,10 +130,11 @@ private theorem tetrahedronStandardLinearEquiv_apply
       ∑ i, (v : MonoidAlgebra ℝ (Fin 4)).coeff i • tetrahedronCenteredVertex i :=
   (rfl)
 
-/-- **The tetrahedron realizes the standard representation of `S₄`.** The frame map
-`f ↦ ∑ᵢ f(i) qᵢ` is an equivalence of representations from the standard representation of `S₄`
-on the sum-zero vectors of `ℝ[Fin 4]` to the symmetry representation on `ℝ³`; its inverse is
-`x ↦ ∑ᵢ (qᵢ ⬝ x) δᵢ` (`TauCeti.coeff_tetrahedronStandardEquiv_symm_apply`). -/
+/-- *The tetrahedron realizes the standard representation of $`S_4`.* The frame map
+$`f \mapsto \sum_i f(i) q_i` is an equivalence of representations from the standard representation
+of $`S_4` on the sum-zero vectors of {lean}`MonoidAlgebra ℝ (Fin 4)` to the symmetry representation
+on $`\mathbb{R}^3`; its inverse is $`x \mapsto \sum_i (q_i \cdot x) \delta_i`
+({forward}`TauCeti.coeff_tetrahedronStandardEquiv_symm_apply`). -/
 noncomputable def tetrahedronStandardEquiv :
     (standardRepresentation ℝ (Fin 4)).Equiv tetrahedronSymmetryRep :=
   .mk tetrahedronStandardLinearEquiv fun σ ↦ LinearMap.ext fun v ↦ by
@@ -132,28 +145,28 @@ noncomputable def tetrahedronStandardEquiv :
     rw [← Equiv.sum_comp σ]
     simp [Perm.smul_def]
 
-/-- The frame map sends a sum-zero vector `f` to `∑ᵢ f(i) qᵢ`. -/
+/-- The frame map sends a sum-zero vector $`f` to $`\sum_i f(i) q_i`. -/
 theorem tetrahedronStandardEquiv_apply
     (v : (augmentationSubrepresentation ℝ (Perm (Fin 4)) (Fin 4)).toSubmodule) :
     tetrahedronStandardEquiv v =
       ∑ i, (v : MonoidAlgebra ℝ (Fin 4)).coeff i • tetrahedronCenteredVertex i :=
   (rfl)
 
-/-- The inverse of the frame map sends `x` to `∑ᵢ (qᵢ ⬝ x) δᵢ`. -/
+/-- The inverse of the frame map sends {lean}`x` to $`\sum_i (q_i \cdot x) \delta_i`. -/
 theorem coe_tetrahedronStandardEquiv_symm_apply (x : Fin 3 → ℝ) :
     (tetrahedronStandardEquiv.symm x : MonoidAlgebra ℝ (Fin 4)) =
       ∑ i, MonoidAlgebra.single i (tetrahedronCenteredVertex i ⬝ᵥ x) :=
   (rfl)
 
-/-- The `j`-th coefficient of the inverse frame image of `x` is `qⱼ ⬝ x`. -/
+/-- The {lean}`j`-th coefficient of the inverse frame image of {lean}`x` is $`q_j \cdot x`. -/
 @[simp]
 theorem coeff_tetrahedronStandardEquiv_symm_apply (x : Fin 3 → ℝ) (j : Fin 4) :
     (tetrahedronStandardEquiv.symm x : MonoidAlgebra ℝ (Fin 4)).coeff j =
       tetrahedronCenteredVertex j ⬝ᵥ x := by
   simp [coe_tetrahedronStandardEquiv_symm_apply, MonoidAlgebra.coeff_sum, Finsupp.single_apply]
 
-/-- The centred vertex `qⱼ` reads off the `j`-th coefficient of a sum-zero vector from its frame
-image. -/
+/-- The centred vertex $`q_j` reads off the {lean}`j`-th coefficient of a sum-zero vector from its
+frame image. -/
 @[simp]
 theorem dotProduct_tetrahedronStandardEquiv
     (v : (augmentationSubrepresentation ℝ (Perm (Fin 4)) (Fin 4)).toSubmodule) (j : Fin 4) :
@@ -161,8 +174,8 @@ theorem dotProduct_tetrahedronStandardEquiv
       (v : MonoidAlgebra ℝ (Fin 4)).coeff j :=
   dotProduct_sum_coeff_smul_tetrahedronCenteredVertex v.property j
 
-/-- **The frame map is an isometry**: the standard inner product of the frame images of two
-sum-zero vectors is the standard inner product `∑ᵢ f(i) g(i)` of their coefficients. -/
+/-- *The frame map is an isometry*: the standard inner product of the frame images of two
+sum-zero vectors is the standard inner product $`\sum_i f(i) g(i)` of their coefficients. -/
 theorem dotProduct_tetrahedronStandardEquiv_tetrahedronStandardEquiv
     (v w : (augmentationSubrepresentation ℝ (Perm (Fin 4)) (Fin 4)).toSubmodule) :
     tetrahedronStandardEquiv v ⬝ᵥ tetrahedronStandardEquiv w =
@@ -174,17 +187,17 @@ theorem dotProduct_tetrahedronStandardEquiv_tetrahedronStandardEquiv
 
 /-! ### Characters -/
 
-/-- **The trace of a tetrahedral symmetry** `R_σ` is one less than the number of fixed points of
-`σ`, the character of the standard representation of `S₄`. -/
+/-- *The trace of a tetrahedral symmetry* $`R_{\sigma}` is one less than the number of fixed points
+of {lean}`σ`, the character of the standard representation of $`S_4`. -/
 theorem trace_tetrahedronSymmetryMatrix (σ : Perm (Fin 4)) :
     (tetrahedronSymmetryMatrix σ).trace = Nat.card {i : Fin 4 // σ i = i} - 1 := by
   rw [← char_tetrahedronSymmetryRep, ← Representation.char_iso tetrahedronStandardEquiv,
     char_standardRepresentation, char_ofMulAction]
   simp only [Perm.smul_def]
 
-/-- **The displacement character of the spring tetrahedron** is `f(σ) (f(σ) - 1)`, where `f(σ)`
-is the number of fixed points of `σ`: only the blocks of the fixed vertices contribute to the
-trace, each with `tr R_σ = f(σ) - 1`. -/
+/-- *The displacement character of the spring tetrahedron* is $`f(\sigma) (f(\sigma) - 1)`, where
+$`f(\sigma)` is the number of fixed points of {lean}`σ`: only the blocks of the fixed vertices
+contribute to the trace, each with $`tr R_{\sigma} = f(\sigma) - 1`. -/
 theorem char_tetrahedronDisplacementRep (σ : Perm (Fin 4)) :
     tetrahedronDisplacementRep.character σ =
       Nat.card {i : Fin 4 // σ i = i} * (Nat.card {i : Fin 4 // σ i = i} - 1) := by
@@ -209,8 +222,9 @@ theorem char_tetrahedronDisplacementRep (σ : Perm (Fin 4)) :
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul,
     Nat.card_eq_fintype_card, Fintype.card_subtype]
 
-/-- **The displacement character on the classes of `S₄`**: `(12, 2, 0, 0, 0)` at the class
-representatives `1, (01), (01)(23), (012), (0123)` of `TauCeti.symmetricGroupFourClassData`. -/
+/-- *The displacement character on the classes of $`S_4`*: $`(12, 2, 0, 0, 0)` at the class
+representatives $`1, (01), (01)(23), (012), (0123)` of {name}`TauCeti.symmetricGroupFourClassData`.
+-/
 theorem char_tetrahedronDisplacementRep_symmetricGroupFourClassData_rep
     (j : SymmetricGroupFourClassIndex) :
     tetrahedronDisplacementRep.character (symmetricGroupFourClassData.rep j) =
@@ -222,10 +236,12 @@ theorem char_tetrahedronDisplacementRep_symmetricGroupFourClassData_rep
   rw [char_tetrahedronDisplacementRep, hc]
   fin_cases j <;> norm_num [Fin.cast, Matrix.cons_val]
 
-/-- **The displacement character decomposes as `1 + χ_E + 2 χ_V + χ_{sgn ⊗ V}`**, the characters
-of the trivial representation, of the two-dimensional representation `E`, of the standard
-representation `V` and of its sign twist: the character form of the decomposition
-`1 ⊕ E ⊕ 2V ⊕ (sgn ⊗ V)` of the displacements of the spring tetrahedron. -/
+/-- *The displacement character decomposes as
+$`1 + \chi_E + 2 \chi_V + \chi_{\operatorname{sgn} \otimes V}`*, the characters of the trivial
+representation, of the two-dimensional representation $`E`, of the standard representation $`V` and
+of its sign twist: the character form of the decomposition
+$`1 \oplus E \oplus 2V \oplus (\operatorname{sgn} \otimes V)` of the displacements of the spring
+tetrahedron. -/
 theorem char_tetrahedronDisplacementRep_eq (σ : Perm (Fin 4)) :
     tetrahedronDisplacementRep.character σ =
       (Representation.trivial ℝ (Perm (Fin 4)) ℝ).character σ +

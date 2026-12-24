@@ -10,14 +10,16 @@ public import TauCeti.Analysis.SpecialFunctions.QPochhammer
 public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 import TauCeti.Algebra.Ring.QPochhammer.Order
 
+set_option doc.verso true
+
 /-!
 # Normal convergence of the Rogers–Ramanujan series
 
-The series with terms `q^(n² + l*n) / (q;q)_n` converge absolutely for `‖q‖ < 1` and
-uniformly on every smaller closed disc. The cases `l = 0` and `l = 1` are the two
-Rogers–Ramanujan series. The same estimate applies to every natural shift `l`.
+The series with terms $`q^{n^2 + l n} / (q;q)_n` converge absolutely for $`\|q\| < 1` and
+uniformly on every smaller closed disc. The cases $`l = 0` and $`l = 1` are the two
+Rogers–Ramanujan series. The same estimate applies to every natural shift $`l`.
 
-On a disc of radius `r < 1`, a summable majorant is `r^n / (r;r)_n`: the quadratic
+On a disc of radius $`r < 1`, a summable majorant is $`r^n / (r;r)_n`: the quadratic
 numerator is at most the geometric numerator, and the reverse triangle inequality
 compares each denominator factor with its real counterpart. Thus no lower bound for
 the infinite Euler product is needed. Over the complex numbers the sums are holomorphic
@@ -26,7 +28,7 @@ identities; they do not identify the sums with their product expressions.
 
 ## References
 
-* George Gasper, *Lecture notes for an introductory minicourse on q-series* (1995),
+* George Gasper, _Lecture notes for an introductory minicourse on q-series_ (1995),
   equations (4.2.11)–(4.2.12), for the two Rogers–Ramanujan series.
 -/
 
@@ -40,7 +42,7 @@ namespace TauCeti
 variable {𝕜 : Type*} [NormedField 𝕜]
 
 /-- On a closed disc inside the unit disc, the shifted Rogers–Ramanujan terms are
-bounded by the summable real Euler majorant `r^n / (r;r)_n`. -/
+bounded by the summable real Euler majorant $`r^n / (r;r)_n`. -/
 theorem norm_pow_sq_add_mul_div_qPochhammer_le {q : 𝕜} {r : ℝ}
     (hq : ‖q‖ ≤ r) (hr : r < 1) (l n : ℕ) :
     ‖q ^ (n ^ 2 + l * n) / qPochhammer q q n‖ ≤ r ^ n / qPochhammer r r n := by
@@ -52,7 +54,7 @@ theorem norm_pow_sq_add_mul_div_qPochhammer_le {q : 𝕜} {r : ℝ}
   exact (pow_le_pow_left₀ (norm_nonneg q) hq _).trans
     (pow_le_pow_of_le_one hr₀ hr.le (by nlinarith : n ≤ n ^ 2 + l * n))
 
-/-- The two Rogers–Ramanujan series (`l = 0, 1`), and all natural shifts of their
+/-- The two Rogers–Ramanujan series ($`l = 0, 1`), and all natural shifts of their
 quadratic exponent, are absolutely convergent throughout the open unit disc. -/
 theorem summable_norm_pow_sq_add_mul_div_qPochhammer {q : 𝕜} (hq : ‖q‖ < 1) (l : ℕ) :
     Summable fun n : ℕ ↦ ‖q ^ (n ^ 2 + l * n) / qPochhammer q q n‖ := by
@@ -64,7 +66,7 @@ theorem summable_norm_pow_sq_add_mul_div_qPochhammer {q : 𝕜} (hq : ‖q‖ < 
 variable [CompleteSpace 𝕜]
 
 /-- The Rogers–Ramanujan series and their natural shifts converge uniformly on every
-closed disc of radius less than one, including discs containing `q = 0`. -/
+closed disc of radius less than one, including discs containing $`q = 0`. -/
 theorem hasSumUniformlyOn_pow_sq_add_mul_div_qPochhammer {r : ℝ}
     (hr₀ : 0 ≤ r) (hr : r < 1) (l : ℕ) :
     HasSumUniformlyOn (fun (n : ℕ) (q : 𝕜) ↦ q ^ (n ^ 2 + l * n) / qPochhammer q q n)

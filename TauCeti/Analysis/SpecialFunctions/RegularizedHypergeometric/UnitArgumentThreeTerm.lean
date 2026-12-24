@@ -8,39 +8,47 @@ module
 public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import TauCeti.Analysis.SpecialFunctions.Gamma.Recurrence
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.CircleOfConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Three-term relations for `₃F₂` at unit argument
+# Three-term relations for $`{}_3F_2` at unit argument
 
-Two linear relations between values at `z = 1` of the regularized function
-`𝐅({a, b, c}; {d, e}; z) = regularizedHGFun {a, b, c} {d, e} z` whose lower parameters differ by
-integers (DLMF 16.4.12, 16.4.13). They are not contiguous relations of the functions: they hold at
-`z = 1` only. In the regularized form they hold for all complex parameters with
-`Re(d + e - a - b - c) > 1`, respectively `> 0`, where every series converges absolutely. The
-classical forms for `₃F₂(…; 1) = Γ(d) Γ(e) 𝐅(…; 1)` follow from the recurrence of `Γ`.
+Two linear relations between values at $`z = 1` of the regularized function
+$`\mathbf{F}(\{a, b, c\}; \{d, e\}; z)`, that is {name}`Complex.regularizedHGFun` applied to
+$`\{a, b, c\}`, $`\{d, e\}` and $`z` whose lower parameters differ by integers (DLMF 16.4.12,
+16.4.13). They are not contiguous relations of the functions: they hold at $`z = 1` only. In the
+regularized form they hold for all complex parameters with
+$`\operatorname{Re}(d + e - a - b - c) > 1`, respectively $`> 0`, where every series converges
+absolutely. The classical forms for
+$`{}_3F_2(\ldots; 1) = \Gamma(d)\,\Gamma(e)\,\mathbf{F}(\ldots; 1)` follow from the recurrence of
+$`\Gamma`.
 
 In each relation the combination of the coefficients of the series telescopes, so its partial
-sum up to `N` is a single boundary term, which tends to `0` by the size of the coefficients
-(`Complex.tendsto_regularizedHGFunCoeff_atTop_nhds_zero`).
+sum up to $`N` is a single boundary term, which tends to $`0` by the size of the coefficients
+({name}`Complex.tendsto_regularizedHGFunCoeff_atTop_nhds_zero`).
 
 ## Main results
 
-* `Complex.regularizedHGFun_one_three_term_lower`: for `Re(d + e - a - b - c) > 1`,
-  `(a - d)(b - d)(c - d)(d 𝐅(d + 1) - 𝐅(d)) + a b c 𝐅(d) =
-  d (a + b + c - d - e + 1)((d - 1) 𝐅(d) - 𝐅(d - 1))`, with `𝐅(d') = 𝐅({a, b, c}; {d', e}; 1)`.
-* `Complex.regularizedHGFun_one_eq_three_term`: for `Re(d + e - a - b - c) > 0`,
-  `𝐅({a, b, c}; {d, e}; 1) = c (e - a) 𝐅({a, b + 1, c + 1}; {d + 1, e + 1}; 1) +
-  (d - c) 𝐅({a, b + 1, c}; {d + 1, e}; 1)`.
-* `Complex.regularizedHGFun_three_term_16_4_12`, `Complex.regularizedHGFun_three_term_16_4_13`:
-  DLMF 16.4.12 and 16.4.13 for `Γ(d) Γ(e) 𝐅(…; 1)`.
+* {forward}`Complex.regularizedHGFun_one_three_term_lower`: for
+  $`\operatorname{Re}(d + e - a - b - c) > 1`,
+  $`(a - d)(b - d)(c - d)(d\,\mathbf{F}(d + 1) - \mathbf{F}(d)) + a\,b\,c\,\mathbf{F}(d) = d\,(a + b + c - d - e + 1)((d - 1)\,\mathbf{F}(d) - \mathbf{F}(d - 1))`,
+  with $`\mathbf{F}(d') = \mathbf{F}(\{a, b, c\}; \{d', e\}; 1)`.
+* {forward}`Complex.regularizedHGFun_one_eq_three_term`: for
+  $`\operatorname{Re}(d + e - a - b - c) > 0`,
+  $`\mathbf{F}(\{a, b, c\}; \{d, e\}; 1) = c\,(e - a)\,\mathbf{F}(\{a, b + 1, c + 1\}; \{d + 1, e + 1\}; 1) + (d - c)\,\mathbf{F}(\{a, b + 1, c\}; \{d + 1, e\}; 1)`.
+* {forward}`Complex.regularizedHGFun_three_term_16_4_12`,
+  {forward}`Complex.regularizedHGFun_three_term_16_4_13`: DLMF 16.4.12 and 16.4.13 for
+  $`\Gamma(d)\,\Gamma(e)\,\mathbf{F}(\ldots; 1)`.
 
 ## References
 
 * [NIST DLMF, equations 16.4.12 and 16.4.13](https://dlmf.nist.gov/16.4).
 
-Adapted from `DLMF/GeneralizedHypergeometric/UnitArgument.lean`
-(`generalizedHypergeometric_3F2_unit_recurrence`,
-`generalizedHypergeometric_3F2_unit_recurrence_two`) in
+Adapted from the file DLMF/GeneralizedHypergeometric/UnitArgument.lean
+(the source's unit-argument recurrence lemma for the third-order function,
+the source's second unit-argument recurrence lemma) in
 [lean-DLMF](https://github.com/bjbraams/lean-DLMF).
 -/
 
@@ -51,9 +59,9 @@ open scoped Topology Nat
 
 namespace Complex
 
-/-- The coefficients of the three series of `regularizedHGFun_one_eq_three_term` telescope: past
-the constant term, their combination is `a c` times a difference of consecutive coefficients of
-`𝐅({a + 1, b + 1, c + 1}; {d + 1, e + 1})`. -/
+/-- The coefficients of the three series of {forward}`regularizedHGFun_one_eq_three_term` telescope:
+past the constant term, their combination is $`a\,c` times a difference of consecutive coefficients
+of $`\mathbf{F}(\{a + 1, b + 1, c + 1\}; \{d + 1, e + 1\})`. -/
 private theorem regularizedHGFunCoeff_three_term_succ (a b c d e : ℂ) (n : ℕ) :
     regularizedHGFunCoeff {a, b, c} {d, e} (n + 1) -
       c * (e - a) * regularizedHGFunCoeff {a, b + 1, c + 1} {d + 1, e + 1} (n + 1) -
@@ -77,7 +85,7 @@ private theorem regularizedHGFunCoeff_three_term_succ (a b c d e : ℂ) (n : ℕ
   field_simp
   ring
 
-/-- The constant terms of the three series of `regularizedHGFun_one_eq_three_term`. -/
+/-- The constant terms of the three series of {forward}`regularizedHGFun_one_eq_three_term`. -/
 private theorem regularizedHGFunCoeff_three_term_zero (a b c d e : ℂ) :
     regularizedHGFunCoeff {a, b, c} {d, e} 0 -
       c * (e - a) * regularizedHGFunCoeff {a, b + 1, c + 1} {d + 1, e + 1} 0 -
@@ -91,9 +99,9 @@ private theorem regularizedHGFunCoeff_three_term_zero (a b c d e : ℂ) :
     one_div_Gamma_eq_self_mul_one_div_Gamma_add_one e]
   ring
 
-/-- The coefficients of the three series of `regularizedHGFun_one_three_term_lower` telescope:
-their combination is `d (Tₙ₊₁ - Tₙ)` with `Tₙ = n (e + n - 1) Cₙ`, `Cₙ` the coefficients of
-`𝐅({a, b, c}; {d, e})`. -/
+/-- The coefficients of the three series of {forward}`regularizedHGFun_one_three_term_lower`
+telescope: their combination is $`d (T_{n+1} - T_n)` with $`T_n = n (e + n - 1) C_n`, $`C_n` the
+coefficients of $`\mathbf{F}(\{a, b, c\}; \{d, e\})`. -/
 private theorem regularizedHGFunCoeff_three_term_lower (a b c d e : ℂ) (n : ℕ) :
     (a - d) * (b - d) * (c - d) * (d * regularizedHGFunCoeff {a, b, c} {d + 1, e} n -
         regularizedHGFunCoeff {a, b, c} {d, e} n) +
@@ -116,8 +124,8 @@ private theorem regularizedHGFunCoeff_three_term_lower (a b c d e : ℂ) (n : �
   field_simp
   ring
 
-/-- The series of `𝐅({x, y, z}; {u, v}; 1)` converges to its value when
-`Re(u + v - x - y - z) > 0`. -/
+/-- The series of $`\mathbf{F}(\{x, y, z\}; \{u, v\}; 1)` converges to its value when
+$`\operatorname{Re}(u + v - x - y - z) > 0`. -/
 private theorem hasSum_regularizedHGFunCoeff_one {x y z u v : ℂ}
     (h : 0 < (u + v - x - y - z).re) :
     HasSum (regularizedHGFunCoeff {x, y, z} {u, v}) (regularizedHGFun {x, y, z} {u, v} 1) := by
@@ -127,9 +135,9 @@ private theorem hasSum_regularizedHGFunCoeff_one {x y z u v : ℂ}
     ring
   simpa using hasSum_regularizedHGFun_of_re_pos (by simp) hγ (z := 1) (by simp)
 
-/-- **DLMF 16.4.13 for the regularized function.** For `Re(d + e - a - b - c) > 0`,
-`𝐅({a, b, c}; {d, e}; 1) = c (e - a) 𝐅({a, b + 1, c + 1}; {d + 1, e + 1}; 1) +
-(d - c) 𝐅({a, b + 1, c}; {d + 1, e}; 1)`, for all complex parameters. -/
+/-- *DLMF 16.4.13 for the regularized function.* For $`\operatorname{Re}(d + e - a - b - c) > 0`,
+$`\mathbf{F}(\{a, b, c\}; \{d, e\}; 1) = c\,(e - a)\,\mathbf{F}(\{a, b + 1, c + 1\}; \{d + 1, e + 1\}; 1) + (d - c)\,\mathbf{F}(\{a, b + 1, c\}; \{d + 1, e\}; 1)`,
+for all complex parameters. -/
 theorem regularizedHGFun_one_eq_three_term {a b c d e : ℂ} (h : 0 < (d + e - a - b - c).re) :
     regularizedHGFun {a, b, c} {d, e} 1 =
       c * (e - a) * regularizedHGFun {a, b + 1, c + 1} {d + 1, e + 1} 1 +
@@ -160,9 +168,9 @@ theorem regularizedHGFun_one_eq_three_term {a b c d e : ℂ} (h : 0 < (d + e - a
       add_re, one_re] at h ⊢
     linarith
 
-/-- For `Re(d + e - a - b - c) > 1` the boundary terms `N (e + N - 1) C_N` of
-`regularizedHGFun_one_three_term_lower`, with `C_N` the coefficients of `𝐅({a, b, c}; {d, e})`,
-tend to `0`. -/
+/-- For $`\operatorname{Re}(d + e - a - b - c) > 1` the boundary terms $`N (e + N - 1) C_N` of
+{forward}`regularizedHGFun_one_three_term_lower`, with $`C_N` the coefficients of
+$`\mathbf{F}(\{a, b, c\}; \{d, e\})`, tend to $`0`. -/
 private theorem tendsto_boundary_regularizedHGFunCoeff {a b c d e : ℂ}
     (h : 1 < (d + e - a - b - c).re) :
     Tendsto (fun N : ℕ ↦ N * (e + N - 1) * regularizedHGFunCoeff {a, b, c} {d, e} N) atTop
@@ -189,10 +197,10 @@ private theorem tendsto_boundary_regularizedHGFunCoeff {a b c d e : ℂ}
       add_re, one_re] at h ⊢
     linarith
 
-/-- **DLMF 16.4.12 for the regularized function.** For `Re(d + e - a - b - c) > 1`, with
-`𝐅(d') = 𝐅({a, b, c}; {d', e}; 1)`,
-`(a - d)(b - d)(c - d)(d 𝐅(d + 1) - 𝐅(d)) + a b c 𝐅(d) =
-d (a + b + c - d - e + 1)((d - 1) 𝐅(d) - 𝐅(d - 1))`, for all complex parameters. -/
+/-- *DLMF 16.4.12 for the regularized function.* For $`\operatorname{Re}(d + e - a - b - c) > 1`,
+with $`\mathbf{F}(d') = \mathbf{F}(\{a, b, c\}; \{d', e\}; 1)`,
+$`(a - d)(b - d)(c - d)(d\,\mathbf{F}(d + 1) - \mathbf{F}(d)) + a\,b\,c\,\mathbf{F}(d) = d\,(a + b + c - d - e + 1)((d - 1)\,\mathbf{F}(d) - \mathbf{F}(d - 1))`,
+for all complex parameters. -/
 theorem regularizedHGFun_one_three_term_lower {a b c d e : ℂ}
     (h : 1 < (d + e - a - b - c).re) :
     (a - d) * (b - d) * (c - d) * (d * regularizedHGFun {a, b, c} {d + 1, e} 1 -
@@ -228,11 +236,11 @@ theorem regularizedHGFun_one_three_term_lower {a b c d e : ℂ}
   have := tendsto_nhds_unique (hD.tendsto_sum_nat.congr fun N ↦ hsum N) hT
   linear_combination this
 
-/-- **DLMF 16.4.12**, with `₃F₂(a, b, c; d', e; 1)` written as
-`F(d') = Γ(d') Γ(e) 𝐅({a, b, c}; {d', e}; 1)`: for `d ≠ 0, 1` and `Re(d + e - a - b - c) > 1`,
-`(a - d)(b - d)(c - d)(F(d + 1) - F(d)) + a b c F(d) =
-d (d - 1)(a + b + c - d - e + 1)(F(d) - F(d - 1))`. When `e` is a pole of `Γ` both sides are
-`0`. -/
+/-- *DLMF 16.4.12*, with $`{}_3F_2(a, b, c; d', e; 1)` written as
+$`F(d') = \Gamma(d')\,\Gamma(e)\,\mathbf{F}(\{a, b, c\}; \{d', e\}; 1)`: for $`d \ne 0, 1` and
+$`\operatorname{Re}(d + e - a - b - c) > 1`,
+$`(a - d)(b - d)(c - d)(F(d + 1) - F(d)) + a\,b\,c\,F(d) = d\,(d - 1)(a + b + c - d - e + 1)(F(d) - F(d - 1))`.
+When {lean}`e` is a pole of $`\Gamma` both sides are $`0`. -/
 theorem regularizedHGFun_three_term_16_4_12 {a b c d e : ℂ} (hd₀ : d ≠ 0) (hd₁ : d ≠ 1)
     (h : 1 < (d + e - a - b - c).re) :
     let F : ℂ → ℂ := fun d' => Gamma d' * Gamma e * regularizedHGFun {a, b, c} {d', e} 1
@@ -244,11 +252,11 @@ theorem regularizedHGFun_three_term_16_4_12 {a b c d e : ℂ} (hd₀ : d ≠ 0) 
   simp only [F, Gamma_add_one d hd₀, hd]
   linear_combination (d - 1) * Gamma (d - 1) * Gamma e * regularizedHGFun_one_three_term_lower h
 
-/-- **DLMF 16.4.13**, with `₃F₂(a, b, c; d, e; 1)` written as `Γ(d) Γ(e) 𝐅({a, b, c}; {d, e}; 1)`:
-for `Re(d + e - a - b - c) > 0`,
-`₃F₂(a, b, c; d, e; 1) = c (e - a) / (d e) ₃F₂(a, b + 1, c + 1; d + 1, e + 1; 1) +
-(d - c) / d ₃F₂(a, b + 1, c; d + 1, e; 1)`. When `d` or `e` is a pole of `Γ` both sides are
-`0`. -/
+/-- *DLMF 16.4.13*, with $`{}_3F_2(a, b, c; d, e; 1)` written as
+$`\Gamma(d)\,\Gamma(e)\,\mathbf{F}(\{a, b, c\}; \{d, e\}; 1)`: for
+$`\operatorname{Re}(d + e - a - b - c) > 0`,
+$`{}_3F_2(a, b, c; d, e; 1) = \frac{c\,(e - a)}{d\,e}\,{}_3F_2(a, b + 1, c + 1; d + 1, e + 1; 1) + \frac{d - c}{d}\,{}_3F_2(a, b + 1, c; d + 1, e; 1)`.
+When {lean}`d` or {lean}`e` is a pole of $`\Gamma` both sides are $`0`. -/
 theorem regularizedHGFun_three_term_16_4_13 {a b c d e : ℂ} (h : 0 < (d + e - a - b - c).re) :
     Gamma d * Gamma e * regularizedHGFun {a, b, c} {d, e} 1 =
       c * (e - a) / (d * e) *

@@ -21,78 +21,91 @@ import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Conj
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Continuity
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bloch–Wigner dilogarithm
 
-The Bloch–Wigner function is `D(z) = Im Li₂(z) + arg (1 - z) log |z|`, built from the principal
-dilogarithm `TauCeti.Polylog.polylog 2` and Mathlib's principal argument. Classically, unlike
-`Li₂` it is single-valued: it is continuous on `ℂ` (and on the Riemann sphere) and satisfies the
-five-term relation exactly, which makes it the regulator of weight two, and for `Im z > 0` it is
-the volume of the hyperbolic ideal tetrahedron with vertices `∞, 0, 1, z`. This file supplies the
-function, its elementary values, its real differential
-`dD = log |z| d arg (1 - z) - log |1 - z| d arg z` off `{0, 1}` (including the cut `(1, ∞)`)
-and its continuity on `ℂ`, and uses its derivatives along curves to prove Kummer's reduction of
-`D(z)` to values on the unit circle. The five-term relation, which rests on the differential,
-is in `TauCeti.Analysis.SpecialFunctions.Polylogarithm.FiveTerm`.
-Since `D(u / ū) = 2 Λ(arg u)` for Lobachevsky's function `Λ`, Kummer's reduction expresses `D(z)`
-through `Λ` at three arguments; for `Im z > 0` these are the angles of the triangle `0, 1, z`,
-which gives the formula `D(z) = Λ(α) + Λ(β) + Λ(γ)` underlying the volume computation.
+The Bloch–Wigner function is
+$`D(z) = \operatorname{Im} \operatorname{Li}_2(z) + \arg(1 - z) \log |z|`, built from the principal
+dilogarithm {lean}`TauCeti.Polylog.polylog 2` and Mathlib's principal argument. Classically, unlike
+$`\operatorname{Li}_2` it is single-valued: it is continuous on $`\mathbb{C}` (and on the Riemann
+sphere) and satisfies the five-term relation exactly, which makes it the regulator of weight two,
+and for $`\operatorname{Im} z > 0` it is the volume of the hyperbolic ideal tetrahedron with
+vertices $`\infty, 0, 1, z`. This file supplies the function, its elementary values, its real
+differential $`dD = \log |z| \, d \arg(1 - z) - \log |1 - z| \, d \arg z` off $`\{0, 1\}` (including
+the cut $`(1, \infty)`) and its continuity on $`\mathbb{C}`, and uses its derivatives along curves
+to prove Kummer's reduction of $`D(z)` to values on the unit circle. The five-term relation, which
+rests on the differential, is in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Polylogarithm.FiveTerm`. Since
+$`D(u / \bar{u}) = 2 \Lambda(\arg u)` for Lobachevsky's function $`\Lambda`, Kummer's reduction
+expresses $`D(z)` through $`\Lambda` at three arguments; for $`\operatorname{Im} z > 0` these are
+the angles of the triangle $`0, 1, z`, which gives the formula
+$`D(z) = \Lambda(\alpha) + \Lambda(\beta) + \Lambda(\gamma)` underlying the volume computation.
 
-The formula for `TauCeti.Polylog.blochWigner` needs no case distinction at `0` and `1`: there
-`Li₂(0) = 0`, `Li₂(1) = π² / 6` is real and `log |1| = 0`, so `D(0) = D(1) = 0`. Its correction
-term is the weight-one polylogarithm: `D(z) = Im (Li₂(z) - Li₁(z) log |z|)`, the Bernoulli
-form of the single-valued dilogarithm. On the unit circle the correction vanishes, so `D` is
-continuous there, equal to `Im Li₂`, with Fourier series `D(e^{it}) = ∑_{k ≥ 1} sin (k t) / k²`;
-it is the imaginary part of Mathlib's exponential zeta function `expZeta a 2` at `e^{2πia}`, and
-twice Lobachevsky's function at `e^{2iθ}`. At `i` the series is Catalan's constant
-`∑_{m ≥ 0} (-1)^m / (2m + 1)²`, which is positive. Off the cut `(1, ∞)` the function is odd under
-conjugation, `D(conj z) = -D(z)`, so `D(-i) = -D(i)`.
+The formula for {forward}`TauCeti.Polylog.blochWigner` needs no case distinction at $`0` and $`1`:
+there $`\operatorname{Li}_2(0) = 0`, $`\operatorname{Li}_2(1) = \pi^2 / 6` is real and
+$`\log |1| = 0`, so $`D(0) = D(1) = 0`. Its correction term is the weight-one polylogarithm:
+$`D(z) = \operatorname{Im} (\operatorname{Li}_2(z) - \operatorname{Li}_1(z) \log |z|)`, the
+Bernoulli form of the single-valued dilogarithm. On the unit circle the correction vanishes, so $`D`
+is continuous there, equal to $`\operatorname{Im} \operatorname{Li}_2`, with Fourier series
+$`D(e^{it}) = \sum_{k \ge 1} \sin(k t) / k^2`; it is the imaginary part of Mathlib's exponential
+zeta function $`\operatorname{expZeta}(a, 2)` at $`e^{2\pi i a}`, and twice Lobachevsky's function
+at $`e^{2i\theta}`. At $`i` the series is Catalan's constant $`\sum_{m \ge 0} (-1)^m / (2m + 1)^2`,
+which is positive. Off the cut $`(1, \infty)` the function is odd under conjugation,
+$`D(\operatorname{conj}(z)) = -D(z)`, so $`D(-i) = -D(i)`.
 
-Everywhere, `D` is odd under `z ↦ 1 - z` and `z ↦ 1 / z`: the first is the imaginary part of
-Euler's reflection formula, the second follows from the Lobachevsky form of Kummer's reduction.
-These two substitutions generate the six Möbius maps permuting `0, 1, ∞`, and `D` transforms under
-each by the sign of the permutation it induces (the sixfold symmetry).
+Everywhere, $`D` is odd under $`z \mapsto 1 - z` and $`z \mapsto 1 / z`: the first is the imaginary
+part of Euler's reflection formula, the second follows from the Lobachevsky form of Kummer's
+reduction. These two substitutions generate the six Möbius maps permuting $`0, 1, \infty`, and $`D`
+transforms under each by the sign of the permutation it induces (the sixfold symmetry).
 
 ## Main results
 
-* `TauCeti.Polylog.blochWigner`: the Bloch–Wigner dilogarithm.
-* `TauCeti.Polylog.blochWigner_eq_zero_of_im_eq_zero`: vanishing on the real axis.
-* `TauCeti.Polylog.blochWigner_eq_im_polylog_two_sub_polylog_one_mul_log`:
-  `D(z) = Im (Li₂(z) - Li₁(z) log |z|)`.
-* `TauCeti.Polylog.continuousOn_blochWigner_sphere`: continuity on the unit circle.
-* `TauCeti.Polylog.hasSum_blochWigner_exp_mul_I`: the Fourier series on the unit circle.
-* `TauCeti.Polylog.blochWigner_exp_two_pi_mul_I`: `D(e^{2πia}) = Im expZeta a 2`.
-* `TauCeti.Polylog.blochWigner_exp_two_mul_I`: `D(e^{2iθ}) = 2 Λ(θ)`.
-* `TauCeti.Polylog.hasSum_blochWigner_I`, `TauCeti.Polylog.blochWigner_I`,
-  `TauCeti.Polylog.blochWigner_I_pos`: `D(i)` is Catalan's constant `TauCeti.catalanConstant`,
-  hence positive.
-* `TauCeti.Polylog.blochWigner_conj`: `D(conj z) = -D(z)` everywhere; on the real axis
-  this uses `TauCeti.Polylog.blochWigner_eq_zero_of_im_eq_zero`.
-* `TauCeti.Polylog.blochWigner_kummer`: `D(z)` is half the sum of its values at
-  three conjugate quotients, which lie on the unit circle when `z ≠ 0, 1`.
-* `TauCeti.Polylog.blochWigner_div_conj`: `D(u / ū) = 2 Λ(arg u)`.
-* `TauCeti.Polylog.blochWigner_eq_lobachevsky_arg`: for every `z`,
-  `D(z) = Λ(arg z) + Λ(arg (1 / (1 - z))) + Λ(arg (1 - 1 / z))`.
-* `TauCeti.Polylog.blochWigner_lobachevsky`: for `Im z > 0`, `D(z) = Λ(α) + Λ(β) + Λ(γ)` with
-  `α, β, γ` the angles of the triangle `0, 1, z`.
-* `TauCeti.Polylog.blochWigner_exp_pi_div_three_mul_I`: `D(e^{iπ/3}) = 3 Λ(π/3)`.
-* `TauCeti.Polylog.blochWigner_one_sub`, `TauCeti.Polylog.blochWigner_inv`: `D(1 - z) = -D(z)`
-  and `D(1 / z) = -D(z)`.
-* `TauCeti.Polylog.blochWigner_one_sub_inv`, `TauCeti.Polylog.blochWigner_inv_one_sub`,
-  `TauCeti.Polylog.blochWigner_div_sub_one`: the rest of the sixfold symmetry.
-* `TauCeti.Polylog.hasFDerivAt_blochWigner`: the real differential of `D` at `z ≠ 0, 1`.
-* `HasFDerivAt.blochWigner`, `HasDerivAt.blochWigner`: the chain rule for `D` composed with a
-  real-differentiable map, and its form along a curve, at values `≠ 0, 1`.
-* `TauCeti.Polylog.continuous_blochWigner`: `D` is continuous on `ℂ`.
+* {forward}`TauCeti.Polylog.blochWigner`: the Bloch–Wigner dilogarithm.
+* {forward}`TauCeti.Polylog.blochWigner_eq_zero_of_im_eq_zero`: vanishing on the real axis.
+* {forward}`TauCeti.Polylog.blochWigner_eq_im_polylog_two_sub_polylog_one_mul_log`:
+  $`D(z) = \operatorname{Im} (\operatorname{Li}_2(z) - \operatorname{Li}_1(z) \log |z|)`.
+* {forward}`TauCeti.Polylog.continuousOn_blochWigner_sphere`: continuity on the unit circle.
+* {forward}`TauCeti.Polylog.hasSum_blochWigner_exp_mul_I`: the Fourier series on the unit circle.
+* {forward}`TauCeti.Polylog.blochWigner_exp_two_pi_mul_I`:
+  $`D(e^{2\pi i a}) = \operatorname{Im} \operatorname{expZeta}(a, 2)`.
+* {forward}`TauCeti.Polylog.blochWigner_exp_two_mul_I`: $`D(e^{2i\theta}) = 2 \Lambda(\theta)`.
+* {forward}`TauCeti.Polylog.hasSum_blochWigner_I`, {forward}`TauCeti.Polylog.blochWigner_I`,
+  {forward}`TauCeti.Polylog.blochWigner_I_pos`: $`D(i)` is Catalan's constant
+  {name}`TauCeti.catalanConstant`, hence positive.
+* {forward}`TauCeti.Polylog.blochWigner_conj`: $`D(\operatorname{conj}(z)) = -D(z)` everywhere; on
+  the real axis this uses {forward}`TauCeti.Polylog.blochWigner_eq_zero_of_im_eq_zero`.
+* {forward}`TauCeti.Polylog.blochWigner_kummer`: $`D(z)` is half the sum of its values at
+  three conjugate quotients, which lie on the unit circle when $`z \ne 0, 1`.
+* {forward}`TauCeti.Polylog.blochWigner_div_conj`: $`D(u / \bar{u}) = 2 \Lambda(\arg u)`.
+* {forward}`TauCeti.Polylog.blochWigner_eq_lobachevsky_arg`: for every $`z`,
+  $`D(z) = \Lambda(\arg z) + \Lambda(\arg (1 / (1 - z))) + \Lambda(\arg (1 - 1 / z))`.
+* {forward}`TauCeti.Polylog.blochWigner_lobachevsky`: for $`\operatorname{Im} z > 0`,
+  $`D(z) = \Lambda(\alpha) + \Lambda(\beta) + \Lambda(\gamma)` with $`\alpha, \beta, \gamma` the
+  angles of the triangle $`0, 1, z`.
+* {forward}`TauCeti.Polylog.blochWigner_exp_pi_div_three_mul_I`:
+  $`D(e^{i\pi/3}) = 3 \Lambda(\pi/3)`.
+* {forward}`TauCeti.Polylog.blochWigner_one_sub`, {forward}`TauCeti.Polylog.blochWigner_inv`:
+  $`D(1 - z) = -D(z)` and $`D(1 / z) = -D(z)`.
+* {forward}`TauCeti.Polylog.blochWigner_one_sub_inv`,
+  {forward}`TauCeti.Polylog.blochWigner_inv_one_sub`,
+  {forward}`TauCeti.Polylog.blochWigner_div_sub_one`: the rest of the sixfold symmetry.
+* {forward}`TauCeti.Polylog.hasFDerivAt_blochWigner`: the real differential of $`D` at
+  $`z \ne 0, 1`.
+* {forward}`HasFDerivAt.blochWigner`, {forward}`HasDerivAt.blochWigner`: the chain rule for $`D`
+  composed with a real-differentiable map, and its form along a curve, at values $`\ne 0, 1`.
+* {forward}`TauCeti.Polylog.continuous_blochWigner`: $`D` is continuous on $`\mathbb{C}`.
 
 ## References
 
-* Don Zagier, *The dilogarithm function*, in Frontiers in Number Theory, Physics, and
+* Don Zagier, _The dilogarithm function_, in Frontiers in Number Theory, Physics, and
   Geometry II (2007), Part I, §3, pp. 10–11, and §4, (8), p. 13.
-* John W. Milnor, *Computation of volume*, Chapter 7 of William P. Thurston, *The Geometry and
+* John W. Milnor, _Computation of volume_, Chapter 7 of William P. Thurston, *The Geometry and
   Topology of Three-Manifolds* (1980 notes), §7.1 and Theorem 7.2.1.
-* Alexander B. Goncharov, *Geometry of configurations, polylogarithms, and motivic cohomology*,
+* Alexander B. Goncharov, _Geometry of configurations, polylogarithms, and motivic cohomology_,
   Advances in Mathematics 114 (1995), §1.0, (1.2), p. 201.
 -/
 
@@ -103,8 +116,9 @@ open scoped ComplexConjugate Topology
 
 namespace TauCeti.Polylog
 
-/-- The **Bloch–Wigner dilogarithm** `D(z) = Im Li₂(z) + arg (1 - z) log |z|`, with Mathlib's
-principal argument. It vanishes on the real axis (`blochWigner_eq_zero_of_im_eq_zero`). -/
+/-- The *Bloch–Wigner dilogarithm*
+$`D(z) = \operatorname{Im} \operatorname{Li}_2(z) + \arg(1 - z) \log |z|`, with Mathlib's principal
+argument. It vanishes on the real axis ({forward}`blochWigner_eq_zero_of_im_eq_zero`). -/
 noncomputable def blochWigner (z : ℂ) : ℝ :=
   (polylog 2 z).im + Complex.arg (1 - z) * Real.log ‖z‖
 
@@ -112,7 +126,8 @@ theorem blochWigner_def (z : ℂ) :
     blochWigner z = (polylog 2 z).im + Complex.arg (1 - z) * Real.log ‖z‖ := (rfl)
 
 /-- The correction term of the Bloch–Wigner function is the weight-one polylogarithm:
-`D(z) = Im (Li₂(z) - Li₁(z) log |z|)`, the single-valued Bernoulli combination in weight two. -/
+$`D(z) = \operatorname{Im} (\operatorname{Li}_2(z) - \operatorname{Li}_1(z) \log |z|)`, the
+single-valued Bernoulli combination in weight two. -/
 theorem blochWigner_eq_im_polylog_two_sub_polylog_one_mul_log (z : ℂ) :
     blochWigner z = (polylog 2 z - polylog 1 z * Real.log ‖z‖).im := by
   simp [blochWigner_def, Complex.log_im]
@@ -127,14 +142,15 @@ theorem continuousOn_blochWigner_sphere : ContinuousOn blochWigner (Metric.spher
     Metric.sphere_subset_closedBall)).congr fun _ hz ↦
       blochWigner_of_norm_eq_one (mem_sphere_zero_iff_norm.mp hz)
 
-/-- **The Bloch–Wigner function and Lobachevsky's function**: `D(e^{2iθ}) = 2 Λ(θ)`. -/
+/-- *The Bloch–Wigner function and Lobachevsky's function*: $`D(e^{2i\theta}) = 2 \Lambda(\theta)`.
+-/
 theorem blochWigner_exp_two_mul_I (θ : ℝ) :
     blochWigner (Complex.exp (2 * θ * Complex.I)) = 2 * lobachevsky θ := by
   rw [blochWigner_of_norm_eq_one (by simp [Complex.norm_exp]), lobachevsky_eq_im_polylog_two]
   ring
 
-/-- **Fourier series of the Bloch–Wigner function** on the unit circle:
-`D(e^{it}) = ∑_{k ≥ 1} sin (k t) / k²`. -/
+/-- *Fourier series of the Bloch–Wigner function* on the unit circle:
+$`D(e^{it}) = \sum_{k \ge 1} \sin(k t) / k^2`. -/
 theorem hasSum_blochWigner_exp_mul_I (t : ℝ) :
     HasSum (fun k : ℕ ↦ sin ((k + 1) * t) / (k + 1) ^ 2)
       (blochWigner (Complex.exp (t * Complex.I))) := by
@@ -144,15 +160,16 @@ theorem hasSum_blochWigner_exp_mul_I (t : ℝ) :
   rw [show 2 * ((k : ℝ) + 1) * (t / 2) = (k + 1) * t by ring]
   field_simp
 
-/-- **The Bloch–Wigner function and exponential zeta**: `D(e^{2πia}) = Im expZeta a 2`. -/
+/-- *The Bloch–Wigner function and exponential zeta*:
+$`D(e^{2\pi i a}) = \operatorname{Im} \operatorname{expZeta}(a, 2)`. -/
 theorem blochWigner_exp_two_pi_mul_I (a : ℝ) :
     blochWigner (Complex.exp (2 * π * Complex.I * a)) = (HurwitzZeta.expZeta a 2).im := by
   have h := polylog_exp_eq_expZeta (n := 2) le_rfl a
   rw [Int.cast_ofNat] at h
   rw [blochWigner_of_norm_eq_one (by simp [Complex.norm_exp]), h]
 
-/-- **The Bloch–Wigner function at `i` is Catalan's constant**:
-`D(i) = ∑_{m ≥ 0} (-1)^m / (2m + 1)²`. -/
+/-- *The Bloch–Wigner function at $`i` is Catalan's constant*:
+$`D(i) = \sum_{m \ge 0} (-1)^m / (2m + 1)^2`. -/
 theorem hasSum_blochWigner_I :
     HasSum (fun m : ℕ ↦ (-1) ^ m / (2 * m + 1 : ℝ) ^ 2) (blochWigner Complex.I) := by
   have h := hasSum_blochWigner_exp_mul_I (π / 2)
@@ -168,11 +185,11 @@ theorem hasSum_blochWigner_I :
     rw [show ((2 * m + 1 : ℕ) + 1 : ℝ) * (π / 2) = (m + 1 : ℕ) * π by push_cast; ring,
       sin_nat_mul_pi, zero_div]
 
-/-- **The Bloch–Wigner function at `i` is Catalan's constant**: `D(i) = G`. -/
+/-- *The Bloch–Wigner function at $`i` is Catalan's constant*: $`D(i) = G`. -/
 theorem blochWigner_I : blochWigner Complex.I = catalanConstant :=
   hasSum_blochWigner_I.unique hasSum_catalanConstant
 
-/-- The Bloch–Wigner function is positive at `i`. -/
+/-- The Bloch–Wigner function is positive at $`i`. -/
 theorem blochWigner_I_pos : 0 < blochWigner Complex.I :=
   blochWigner_I ▸ catalanConstant_pos
 
@@ -191,7 +208,8 @@ theorem blochWigner_I_pos : 0 < blochWigner Complex.I :=
     have hn : ‖(z.re : ℂ)‖ = z.re := by rw [Complex.norm_real, Real.norm_of_nonneg (by linarith)]
     rw [h₁, h₂, hn, Complex.ofReal_re, sub_self]
 
-/-- The Bloch–Wigner function `D` satisfies `D(conj z) = -D(z)`, including on the cut. -/
+/-- The Bloch–Wigner function $`D` satisfies $`D(\operatorname{conj}(z)) = -D(z)`, including on the
+cut. -/
 @[simp] theorem blochWigner_conj (z : ℂ) : blochWigner (conj z) = -blochWigner z := by
   by_cases hi : z.im = 0
   · have hc : (conj z).im = 0 := by simp [hi]
@@ -204,13 +222,13 @@ theorem blochWigner_I_pos : 0 < blochWigner Complex.I :=
     hcut, ↓reduceIte, Complex.conj_im, Complex.norm_conj]
   ring
 
-/-- The Bloch–Wigner function takes opposite values at `-i` and `i`. -/
+/-- The Bloch–Wigner function takes opposite values at $`-i` and $`i`. -/
 theorem blochWigner_neg_I : blochWigner (-Complex.I) = -blochWigner Complex.I := by
   simpa using blochWigner_conj Complex.I
 
-/-- Off the cut `[1, ∞)` and away from `0`, the Bloch–Wigner function has real differential
-`v ↦ Im ((log |z| / (z - 1) - log |1 - z| / z) v)`; `TauCeti.Polylog.hasFDerivAt_blochWigner`
-extends this to the cut. -/
+/-- Off the cut $`[1, \infty)` and away from $`0`, the Bloch–Wigner function has real differential
+$`v \mapsto \operatorname{Im} ((\log |z| / (z - 1) - \log |1 - z| / z) v)`;
+{forward}`TauCeti.Polylog.hasFDerivAt_blochWigner` extends this to the cut. -/
 private lemma hasFDerivAt_blochWigner_of_one_sub_mem_slitPlane {z : ℂ} (h₀ : z ≠ 0)
     (ht : 1 - z ∈ Complex.slitPlane) :
     HasFDerivAt blochWigner (Complex.imCLM.comp
@@ -233,8 +251,9 @@ private lemma hasFDerivAt_blochWigner_of_one_sub_mem_slitPlane {z : ℂ} (h₀ :
   field_simp
   ring
 
-/-- Transfer a differential of `blochWigner` of the form `Im (c ·)` at `f x` to `D ∘ f` for a
-real-differentiable `f`: the differential becomes `Im (c f'(·))`. -/
+/-- Transfer a differential of {name}`blochWigner` of the form $`\operatorname{Im} (c \cdot)` at
+{lean}`f x` to $`D \circ f` for a real-differentiable {lean}`f`: the differential becomes
+$`\operatorname{Im} (c f'(\cdot))`. -/
 private lemma hasFDerivAt_comp_of_hasFDerivAt_blochWigner {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : E → ℂ} {f' : E →L[ℝ] ℂ} {c : ℂ} {x : E}
     (hD : HasFDerivAt blochWigner (Complex.imCLM.comp (c • ContinuousLinearMap.id ℝ ℂ)) (f x))
@@ -242,8 +261,8 @@ private lemma hasFDerivAt_comp_of_hasFDerivAt_blochWigner {E : Type*} [NormedAdd
     HasFDerivAt (fun w ↦ blochWigner (f w)) (Complex.imCLM.comp (c • f')) x :=
   (hD.comp x hf).congr_fderiv (ContinuousLinearMap.ext fun v ↦ by simp)
 
-/-- Turn the differential of `blochWigner` at `f a ∉ {0, 1}` into its derivative along the
-curve `f`. -/
+/-- Turn the differential of {name}`blochWigner` at {lean}`f a ∉ ({0, 1} : Set ℂ)` into its
+derivative along the curve {lean}`f`. -/
 private lemma hasDerivAt_comp_of_hasFDerivAt_blochWigner {f : ℝ → ℂ} {a : ℝ} {d : ℂ}
     (hD : HasFDerivAt blochWigner (Complex.imCLM.comp
       ((Real.log ‖f a‖ / (f a - 1) - Real.log ‖1 - f a‖ / f a : ℂ) •
@@ -259,7 +278,7 @@ private lemma hasDerivAt_comp_of_hasFDerivAt_blochWigner {f : ℝ → ℂ} {a : 
   field_simp
   ring
 
-/-- Differentiate `blochWigner` along the circle via the quotient of a nonreal curve
+/-- Differentiate {name}`blochWigner` along the circle via the quotient of a nonreal curve
 and its conjugate. -/
 theorem _root_.HasDerivAt.blochWigner_div_conj {f : ℝ → ℂ} {a : ℝ} {d : ℂ}
     (hf : HasDerivAt f d a) (h : (f a).im ≠ 0) :
@@ -332,8 +351,8 @@ private lemma hasDerivAt_kummer_difference {f : ℝ → ℂ} {a : ℝ} {d : ℂ}
     (ne_of_gt (Complex.normSq_pos.mpr hz)), ← Complex.sq_norm, Real.log_pow]
   ring
 
-/-- The composition `t ↦ blochWigner (u t / conj (u t))` is continuous at a point where
-`u` is continuous and nonzero. -/
+/-- The composition {lean}`fun t ↦ blochWigner (u t / conj (u t))` is continuous at a point where
+{lean}`u` is continuous and nonzero. -/
 theorem continuousAt_blochWigner_div_conj {X : Type*} [TopologicalSpace X] {u : X → ℂ} {a : X}
     (hu : ContinuousAt u a) (hu₀ : u a ≠ 0) :
     ContinuousAt (fun t ↦ blochWigner (u t / conj (u t))) a := by
@@ -385,9 +404,9 @@ private lemma kummer_difference_eq_zero {z : ℂ} (h : z.im ≠ 0) :
     norm_num [blochWigner_eq_zero_of_im_eq_zero]
   simpa only [G, (by simp [f] : f 0 = z)] using hG.symm.trans hbase
 
-/-- Kummer reduction of `blochWigner` to the three values at `u / conj u` for
-`u = z, 1 / (1 - z), 1 - 1 / z` (Zagier, *The dilogarithm function*, §3, (2)).
-The equality also holds at `0` and `1` with totalized division. -/
+/-- Kummer reduction of {name}`blochWigner` to the three values at $`u / \operatorname{conj}(u)` for
+$`u = z, 1 / (1 - z), 1 - 1 / z` (Zagier, _The dilogarithm function_, §3, (2)).
+The equality also holds at $`0` and $`1` with totalized division. -/
 theorem blochWigner_kummer (z : ℂ) :
     blochWigner z = (blochWigner (z / conj z) +
       blochWigner ((1 / (1 - z)) / conj (1 / (1 - z))) +
@@ -409,38 +428,41 @@ theorem blochWigner_kummer (z : ℂ) :
   rw [hmid, hlast, blochWigner_conj]
   linarith [kummer_difference_eq_zero hi]
 
-/-- The Bloch–Wigner function at the unit-circle point `u / conj u` is twice Lobachevsky's
-function at the argument of `u`: `D(u / ū) = 2 Λ(arg u)`. At `u = 0` both sides vanish. -/
+/-- The Bloch–Wigner function at the unit-circle point {lean}`u / conj u` is twice Lobachevsky's
+function at the argument of {lean}`u`: $`D(u / \bar{u}) = 2 \Lambda(\arg u)`. At $`u = 0` both sides
+vanish. -/
 theorem blochWigner_div_conj (u : ℂ) :
     blochWigner (u / conj u) = 2 * lobachevsky (Complex.arg u) := by
   rcases eq_or_ne u 0 with rfl | hu
   · simp
   rw [Complex.div_conj_eq_exp_two_mul_arg_mul_I hu, blochWigner_exp_two_mul_I]
 
-/-- **The Bloch–Wigner function through Lobachevsky's function**, for every `z`:
-`D(z) = Λ(arg z) + Λ(arg (1 / (1 - z))) + Λ(arg (1 - 1 / z))`. This is Kummer's reduction
-`TauCeti.Polylog.blochWigner_kummer` with each circle value written as `D(u / ū) = 2 Λ(arg u)`.
-In the upper half-plane the three arguments are the angles of the triangle `0, 1, z`
-(`TauCeti.Polylog.blochWigner_lobachevsky`). -/
+/-- *The Bloch–Wigner function through Lobachevsky's function*, for every {lean}`z`:
+$`D(z) = \Lambda(\arg z) + \Lambda(\arg (1 / (1 - z))) + \Lambda(\arg (1 - 1 / z))`. This is
+Kummer's reduction {name}`TauCeti.Polylog.blochWigner_kummer` with each circle value written as
+$`D(u / \bar{u}) = 2 \Lambda(\arg u)`. In the upper half-plane the three arguments are the angles of
+the triangle $`0, 1, z` ({forward}`TauCeti.Polylog.blochWigner_lobachevsky`). -/
 theorem blochWigner_eq_lobachevsky_arg (z : ℂ) :
     blochWigner z = lobachevsky (Complex.arg z) + lobachevsky (Complex.arg (1 / (1 - z))) +
       lobachevsky (Complex.arg (1 - 1 / z)) := by
   rw [blochWigner_kummer, blochWigner_div_conj, blochWigner_div_conj, blochWigner_div_conj]
   ring
 
-/-- **The Bloch–Wigner function as a sum over the angles of a triangle** (Zagier, §4, (8); compare
-Milnor, *Computation of volume*, Theorem 7.2.1). For `Im z > 0` let `α = arg z` and
-`β = arg (1 / (1 - z))` be the angles at `0` and `1` of the triangle `0, 1, z`, and `γ = π - α - β`
-its angle at `z`. Then `D(z) = Λ(α) + Λ(β) + Λ(γ)`. The three angles are positive
-(`Complex.arg_pos_of_im_pos`, `Complex.arg_one_div_one_sub_pos`,
-`Complex.arg_add_arg_one_div_one_sub_lt_pi`). -/
+/-- *The Bloch–Wigner function as a sum over the angles of a triangle* (Zagier, §4, (8); compare
+Milnor, _Computation of volume_, Theorem 7.2.1). For $`\operatorname{Im} z > 0` let
+$`\alpha = \arg z` and $`\beta = \arg (1 / (1 - z))` be the angles at $`0` and $`1` of the triangle
+$`0, 1, z`, and $`\gamma = \pi - \alpha - \beta` its angle at {lean}`z`. Then
+$`D(z) = \Lambda(\alpha) + \Lambda(\beta) + \Lambda(\gamma)`. The three angles are positive
+({name}`Complex.arg_pos_of_im_pos`, {name}`Complex.arg_one_div_one_sub_pos`,
+{name}`Complex.arg_add_arg_one_div_one_sub_lt_pi`). -/
 theorem blochWigner_lobachevsky {z : ℂ} (hz : 0 < z.im) :
     blochWigner z = lobachevsky (Complex.arg z) + lobachevsky (Complex.arg (1 / (1 - z))) +
       lobachevsky (π - Complex.arg z - Complex.arg (1 / (1 - z))) := by
   rw [blochWigner_eq_lobachevsky_arg, Complex.arg_one_sub_one_div_of_im_pos hz]
 
-/-- The Bloch–Wigner function at the vertex `e^{iπ/3}` of the regular ideal tetrahedron:
-`D(e^{iπ/3}) = 3 Λ(π/3)`. All three angles of the triangle `0, 1, e^{iπ/3}` are `π / 3`. -/
+/-- The Bloch–Wigner function at the vertex $`e^{i\pi/3}` of the regular ideal tetrahedron:
+$`D(e^{i\pi/3}) = 3 \Lambda(\pi/3)`. All three angles of the triangle $`0, 1, e^{i\pi/3}` are
+$`\pi / 3`. -/
 theorem blochWigner_exp_pi_div_three_mul_I :
     blochWigner (Complex.exp (π / 3 * Complex.I)) = 3 * lobachevsky (π / 3) := by
   set z := Complex.exp (π / 3 * Complex.I) with hz_def
@@ -464,8 +486,8 @@ theorem blochWigner_exp_pi_div_three_mul_I :
 
 /-! ### The sixfold symmetry -/
 
-/-- **Reflection symmetry** of the Bloch–Wigner function: `D(1 - z) = -D(z)` for every `z`,
-including the cut `(1, ∞)` and its image `(-∞, 0)`. -/
+/-- *Reflection symmetry* of the Bloch–Wigner function: $`D(1 - z) = -D(z)` for every {lean}`z`,
+including the cut $`(1, \infty)` and its image $`(-\infty, 0)`. -/
 @[simp] theorem blochWigner_one_sub (z : ℂ) : blochWigner (1 - z) = -blochWigner z := by
   have h := congrArg Complex.im (polylog_reflection z)
   simp only [Complex.add_im, Complex.sub_im, Complex.mul_im, Complex.log_re, Complex.log_im,
@@ -473,8 +495,8 @@ including the cut `(1, ∞)` and its image `(-∞, 0)`. -/
   rw [blochWigner_def, blochWigner_def, sub_sub_cancel]
   linarith
 
-/-- **Inversion symmetry** of the Bloch–Wigner function: `D(1 / z) = -D(z)` for every `z`; at
-`z = 0` both sides vanish. -/
+/-- *Inversion symmetry* of the Bloch–Wigner function: $`D(1 / z) = -D(z)` for every {lean}`z`; at
+$`z = 0` both sides vanish. -/
 @[simp] theorem blochWigner_inv (z : ℂ) : blochWigner z⁻¹ = -blochWigner z := by
   have h₁ : 1 / (1 - z⁻¹) = (1 - 1 / z)⁻¹ := by rw [one_div, one_div]
   have h₂ : 1 - 1 / z⁻¹ = (1 / (1 - z))⁻¹ := by simp
@@ -482,21 +504,22 @@ including the cut `(1, ∞)` and its image `(-∞, 0)`. -/
     lobachevsky_arg_inv, lobachevsky_arg_inv, lobachevsky_arg_inv]
   ring
 
-/-- The Bloch–Wigner function is invariant under the order-three substitution `z ↦ 1 - 1 / z`:
-`D(1 - 1 / z) = D(z)` for every `z`. -/
+/-- The Bloch–Wigner function is invariant under the order-three substitution
+$`z \mapsto 1 - 1 / z`: $`D(1 - 1 / z) = D(z)` for every {lean}`z`. -/
 theorem blochWigner_one_sub_inv (z : ℂ) : blochWigner (1 - z⁻¹) = blochWigner z := by
   rw [blochWigner_one_sub, blochWigner_inv, neg_neg]
 
-/-- The Bloch–Wigner function is invariant under the order-three substitution `z ↦ 1 / (1 - z)`:
-`D(1 / (1 - z)) = D(z)` for every `z`. -/
+/-- The Bloch–Wigner function is invariant under the order-three substitution
+$`z \mapsto 1 / (1 - z)`: $`D(1 / (1 - z)) = D(z)` for every {lean}`z`. -/
 theorem blochWigner_inv_one_sub (z : ℂ) : blochWigner (1 - z)⁻¹ = blochWigner z := by
   rw [blochWigner_inv, blochWigner_one_sub, neg_neg]
 
-/-- The Bloch–Wigner function changes sign under the involution `z ↦ z / (z - 1)`:
-`D(z / (z - 1)) = -D(z)` for every `z`. Together with `TauCeti.Polylog.blochWigner_one_sub`,
-`TauCeti.Polylog.blochWigner_inv`, `TauCeti.Polylog.blochWigner_one_sub_inv` and
-`TauCeti.Polylog.blochWigner_inv_one_sub` this is the sixfold symmetry of `D`: the six
-substitutions permute `0, 1, ∞`, and `D` picks up the sign of that permutation. -/
+/-- The Bloch–Wigner function changes sign under the involution $`z \mapsto z / (z - 1)`:
+$`D(z / (z - 1)) = -D(z)` for every {lean}`z`. Together with
+{name}`TauCeti.Polylog.blochWigner_one_sub`, {name}`TauCeti.Polylog.blochWigner_inv`,
+{name}`TauCeti.Polylog.blochWigner_one_sub_inv` and {name}`TauCeti.Polylog.blochWigner_inv_one_sub`
+this is the sixfold symmetry of $`D`: the six substitutions permute $`0, 1, \infty`, and $`D` picks
+up the sign of that permutation. -/
 theorem blochWigner_div_sub_one (z : ℂ) : blochWigner (z / (z - 1)) = -blochWigner z := by
   rcases eq_or_ne z 0 with rfl | hz
   · simp
@@ -505,10 +528,10 @@ theorem blochWigner_div_sub_one (z : ℂ) : blochWigner (z / (z - 1)) = -blochWi
 
 /-! ### The differential and continuity -/
 
-/-- **The differential of the Bloch–Wigner function.** For `z ≠ 0, 1`, including the cut
-`(1, ∞)`, `D` is real differentiable at `z` with
-`dD(z)[v] = Im ((log |z| / (z - 1) - log |1 - z| / z) v)`, that is
-`dD = log |z| d arg (1 - z) - log |1 - z| d arg z`. -/
+/-- *The differential of the Bloch–Wigner function.* For $`z \ne 0, 1`, including the cut
+$`(1, \infty)`, $`D` is real differentiable at {lean}`z` with
+$`dD(z)[v] = \operatorname{Im} ((\log |z| / (z - 1) - \log |1 - z| / z) v)`, that is
+$`dD = \log |z| \, d \arg(1 - z) - \log |1 - z| \, d \arg z`. -/
 theorem hasFDerivAt_blochWigner {z : ℂ} (h₀ : z ≠ 0) (h₁ : z ≠ 1) :
     HasFDerivAt blochWigner (Complex.imCLM.comp
       ((Real.log ‖z‖ / (z - 1) - Real.log ‖1 - z‖ / z : ℂ) • ContinuousLinearMap.id ℝ ℂ)) z := by
@@ -540,9 +563,10 @@ theorem hasFDerivAt_blochWigner {z : ℂ} (h₀ : z ≠ 0) (h₁ : z ≠ 1) :
   simp at hv ⊢
   linear_combination -hv
 
-/-- **The chain rule for the Bloch–Wigner function**: if `f : E → ℂ` has real differential `f'`
-at `x` and `f x ∉ {0, 1}`, the value possibly on the cut `(1, ∞)`, then `D ∘ f` has real
-differential `Im ((log |f x| / (f x - 1) - log |1 - f x| / f x) f'(·))` at `x`. -/
+/-- *The chain rule for the Bloch–Wigner function*: if $`f : E \to \mathbb{C}` has real differential
+{lean}`f'` at {lean}`x` and {lean}`f x ∉ ({0, 1} : Set ℂ)`, the value possibly on the cut
+$`(1, \infty)`, then $`D \circ f` has real differential
+$`\operatorname{Im} ((\log |f x| / (f x - 1) - \log |1 - f x| / f x) f'(\cdot))` at {lean}`x`. -/
 theorem _root_.HasFDerivAt.blochWigner {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : E → ℂ} {f' : E →L[ℝ] ℂ} {x : E} (hf : HasFDerivAt f f' x) (h₀ : f x ≠ 0)
     (h₁ : f x ≠ 1) :
@@ -550,9 +574,9 @@ theorem _root_.HasFDerivAt.blochWigner {E : Type*} [NormedAddCommGroup E] [Norme
       ((Real.log ‖f x‖ / (f x - 1) - Real.log ‖1 - f x‖ / f x : ℂ) • f')) x :=
   hasFDerivAt_comp_of_hasFDerivAt_blochWigner (TauCeti.Polylog.hasFDerivAt_blochWigner h₀ h₁) hf
 
-/-- Differentiate `blochWigner` along a complex curve at a value `f a ∉ {0, 1}`; the value
-may lie on the cut `(1, ∞)`. This is `HasFDerivAt.blochWigner` for maps from `ℝ`, with the
-derivative written out. -/
+/-- Differentiate {name}`blochWigner` along a complex curve at a value
+{lean}`f a ∉ ({0, 1} : Set ℂ)`; the value may lie on the cut $`(1, \infty)`. This is
+{name}`HasFDerivAt.blochWigner` for maps from $`\mathbb{R}`, with the derivative written out. -/
 theorem _root_.HasDerivAt.blochWigner {f : ℝ → ℂ} {a : ℝ} {d : ℂ}
     (hf : HasDerivAt f d a) (hs : f a ≠ 0) (h₁ : f a ≠ 1) :
     HasDerivAt (fun t ↦ blochWigner (f t))
@@ -561,7 +585,7 @@ theorem _root_.HasDerivAt.blochWigner {f : ℝ → ℂ} {a : ℝ} {d : ℂ}
   hasDerivAt_comp_of_hasFDerivAt_blochWigner (TauCeti.Polylog.hasFDerivAt_blochWigner hs h₁) hf
     hs h₁
 
-/-- The Bloch–Wigner function is continuous at `0`, where it vanishes. -/
+/-- The Bloch–Wigner function is continuous at $`0`, where it vanishes. -/
 private lemma continuousAt_blochWigner_zero : ContinuousAt blochWigner 0 := by
   have hp : Tendsto (fun z ↦ (polylog 2 z).im) (𝓝 0) (𝓝 0) := by
     have h := (Complex.continuous_im.continuousAt.comp
@@ -585,7 +609,7 @@ private lemma continuousAt_blochWigner_zero : ContinuousAt blochWigner 0 := by
   rw [ContinuousAt, h0, funext blochWigner_def]
   simpa using hp.add hc
 
-/-- The Bloch–Wigner function is continuous at `1`, where it vanishes. -/
+/-- The Bloch–Wigner function is continuous at $`1`, where it vanishes. -/
 private lemma continuousAt_blochWigner_one : ContinuousAt blochWigner 1 := by
   rw [show blochWigner = fun z ↦ -blochWigner (1 - z) from
     funext fun z ↦ by rw [blochWigner_one_sub, neg_neg]]
@@ -593,7 +617,7 @@ private lemma continuousAt_blochWigner_one : ContinuousAt blochWigner 1 := by
     simpa using continuousAt_blochWigner_zero
   exact (h.comp (continuous_sub_left (1 : ℂ)).continuousAt).neg
 
-/-- **The Bloch–Wigner function is continuous** on all of `ℂ`. -/
+/-- *The Bloch–Wigner function is continuous* on all of $`\mathbb{C}`. -/
 @[fun_prop]
 theorem continuous_blochWigner : Continuous blochWigner := by
   refine continuous_iff_continuousAt.mpr fun z ↦ ?_

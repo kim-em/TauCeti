@@ -7,16 +7,18 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
 # Windows of scales
 
-A set has windows of exponent `L` if it contains `[Y, Y ^ L]` for arbitrarily large `Y ≥ 1`.
-Under the exponential map these become the intervals `[U, L * U]` with `U ≥ 0`, the
+A set has windows of exponent $`L` if it contains $`[Y, Y^L]` for arbitrarily large $`Y \ge 1`.
+Under the exponential map these become the intervals $`[U, L \cdot U]` with $`U \ge 0`, the
 coordinates used to localize Laplace integrals.
 
 The scale-window predicate is from Levent Alpöge's Dirichlet L-function formalization,
-`Formalism.HC.HasWindows` in `TotientGaloisClasses/Window.lean`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+the source's predicate Formalism.HC.HasWindows in the source file TotientGaloisClasses/Window.lean
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -25,8 +27,8 @@ open Filter Set
 
 namespace TauCeti
 
-/-- The set `S` contains the windows `[Y, Y ^ L]` at arbitrarily large scales `Y ≥ 1`.
-In applications `1 < L`, so the windows grow with `Y`. -/
+/-- The set {lean}`S` contains the windows $`[Y, Y^L]` at arbitrarily large scales $`Y \ge 1`.
+In applications $`1 < L`, so the windows grow with $`Y`. -/
 def HasWindows (S : Set ℝ) (L : ℝ) : Prop :=
   ∃ᶠ Y in atTop, 1 ≤ Y ∧ Icc Y (Y ^ L) ⊆ S
 
@@ -61,7 +63,7 @@ theorem hasWindows_Ici (x₀ L : ℝ) : HasWindows (Ici x₀) L := by
   exact (((eventually_ge_atTop (1 : ℝ)).and (eventually_ge_atTop x₀)).mono
     fun _ ⟨hY, hx₀⟩ ↦ ⟨hY, fun _ hx ↦ hx₀.trans hx.1⟩).frequently
 
-/-- Exponentiation takes the logarithmic windows `[U, L * U]` to `[Y, Y ^ L]`. -/
+/-- Exponentiation takes the logarithmic windows $`[U, L \cdot U]` to $`[Y, Y^L]`. -/
 theorem hasWindows_iff_frequently_exp {S : Set ℝ} {L : ℝ} :
     HasWindows S L ↔ ∃ᶠ U in atTop, 0 ≤ U ∧ Icc U (L * U) ⊆ Real.exp ⁻¹' S := by
   rw [HasWindows]

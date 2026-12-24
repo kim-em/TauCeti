@@ -8,38 +8,42 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging iterations with step sizes of divergent sum
 
-Let `α t ∈ [0, 1]` be step sizes with `∑ α t = ∞`. The averaging iteration
+Let $`\alpha t \in [0, 1]` be step sizes with $`\sum \alpha t = \infty`. The averaging iteration
 
-`z (t + 1) = (1 - α t) • z t + α t • r t`
+$`z (t + 1) = (1 - \alpha t) \cdot z t + \alpha t \cdot r t`
 
-moves `z` by the fraction `α t` of the way towards the input `r t`. If the inputs tend to `0`,
-then so does `z`, whatever its initial value: the products `∏_{s < t} (1 - α s)` tend to `0`,
-so the initial value is forgotten, and the inputs of small norm can only keep `z` small. Only the
-eventual behaviour of the steps matters, so the convergence statements assume `0 ≤ α t ≤ 1` only
-from some time on.
+moves $`z` by the fraction $`\alpha t` of the way towards the input $`r t`. If the inputs tend to
+$`0`, then so does $`z`, whatever its initial value: the products $`\prod_{s < t} (1 - \alpha s)`
+tend to $`0`, so the initial value is forgotten, and the inputs of small norm can only keep $`z`
+small. Only the eventual behaviour of the steps matters, so the convergence statements assume
+$`0 \le \alpha t \le 1` only from some time on.
 
-Summation by parts turns this into a statement about noise. If `W` follows the iteration
-`W (t + 1) = (1 - α t) • W t + α t • w t` and the series `∑ α t • w t` converges, then
-`W t → 0`, although the terms `w t` themselves need not tend to `0`. For `α t = 1 / (t + 1)`,
-`W t` is the running average of `w 0, …, w (t - 1)` and this is Kronecker's lemma. In stochastic
-approximation the series is a martingale transform whose convergence comes from the martingale
-convergence theorem.
+Summation by parts turns this into a statement about noise. If $`W` follows the iteration
+$`W (t + 1) = (1 - \alpha t) \cdot W t + \alpha t \cdot w t` and the series
+$`\sum \alpha t \cdot w t` converges, then $`W t \to 0`, although the terms $`w t` themselves need
+not tend to $`0`. For $`\alpha t = 1 / (t + 1)`, $`W t` is the running average of
+$`w 0, \ldots, w (t - 1)` and this is Kronecker's lemma. In stochastic approximation the series is a
+martingale transform whose convergence comes from the martingale convergence theorem.
 
 ## Main results
 
-* `TauCeti.tendsto_prod_range_one_sub_of_not_summable`: `∏_{s < t} (1 - α s) → 0`.
-* `TauCeti.tendsto_zero_of_succ_eq_one_sub_smul_add_smul`: the averaging iteration with inputs
-  tending to `0` tends to `0`.
-* `TauCeti.tendsto_zero_of_tendsto_sum_range_smul`: the averaging iteration of a sequence `w` for
-  which `∑ α t • w t` converges tends to `0`.
+* {forward}`TauCeti.tendsto_prod_range_one_sub_of_not_summable`:
+  $`\prod_{s < t} (1 - \alpha s) \to 0`.
+* {forward}`TauCeti.tendsto_zero_of_succ_eq_one_sub_smul_add_smul`: the averaging iteration with
+  inputs tending to $`0` tends to $`0`.
+* {forward}`TauCeti.tendsto_zero_of_tendsto_sum_range_smul`: the averaging iteration of a sequence
+  $`w` for which $`\sum \alpha t \cdot w t` converges tends to $`0`.
 
 ## References
 
-* J. N. Tsitsiklis, *Asynchronous stochastic approximation and Q-learning*, Mach. Learn. **16**
+* J. N. Tsitsiklis, _Asynchronous stochastic approximation and Q-learning_, Mach. Learn. *16*
   (1994), 185–202, proof of Lemma 1.
 -/
 
@@ -49,8 +53,8 @@ open Filter Finset Topology
 
 namespace TauCeti
 
-/-- If eventually `0 ≤ α t ≤ 1`, and `∑ α t = ∞`, the products `∏_{s < t} (1 - α s)` tend
-to `0`. -/
+/-- If eventually $`0 \le \alpha t \le 1`, and $`\sum \alpha t = \infty`, the products
+$`\prod_{s < t} (1 - \alpha s)` tend to $`0`. -/
 theorem tendsto_prod_range_one_sub_of_not_summable {α : ℕ → ℝ} (h0 : ∀ᶠ t in atTop, 0 ≤ α t)
     (h1 : ∀ᶠ t in atTop, α t ≤ 1) (hα : ¬Summable α) :
     Tendsto (fun t ↦ ∏ s ∈ range t, (1 - α s)) atTop (𝓝 0) := by
@@ -74,9 +78,10 @@ theorem tendsto_prod_range_one_sub_of_not_summable {α : ℕ → ℝ} (h0 : ∀�
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Averaging with vanishing inputs.** If eventually `0 ≤ α t ≤ 1`, `∑ α t = ∞` and the inputs
-`r t` tend to `0`, then the iteration `z (t + 1) = (1 - α t) • z t + α t • r t` tends to `0`, from
-any initial value. -/
+/-- *Averaging with vanishing inputs.* If eventually $`0 \le \alpha t \le 1`,
+$`\sum \alpha t = \infty` and the inputs $`r t` tend to $`0`, then the iteration
+$`z (t + 1) = (1 - \alpha t) \cdot z t + \alpha t \cdot r t` tends to $`0`, from any initial value.
+-/
 theorem tendsto_zero_of_succ_eq_one_sub_smul_add_smul {α : ℕ → ℝ} {z r : ℕ → E}
     (h0 : ∀ᶠ t in atTop, 0 ≤ α t) (h1 : ∀ᶠ t in atTop, α t ≤ 1) (hα : ¬Summable α)
     (hr : Tendsto r atTop (𝓝 0)) (hz : ∀ t, z (t + 1) = (1 - α t) • z t + α t • r t) :
@@ -116,9 +121,10 @@ theorem tendsto_zero_of_succ_eq_one_sub_smul_add_smul {α : ℕ → ℝ} {z r : 
   rw [dist_zero_right]
   linarith [key n, le_abs_self ((∏ s ∈ range n, (1 - α (s + T))) * max (‖z T‖ - ε / 2) 0)]
 
-/-- **Averaging of a summable noise.** If eventually `0 ≤ α t ≤ 1`, `∑ α t = ∞` and the series
-`∑ α t • w t` converges, then the iteration `W (t + 1) = (1 - α t) • W t + α t • w t` tends to
-`0`, from any initial value. -/
+/-- *Averaging of a summable noise.* If eventually $`0 \le \alpha t \le 1`,
+$`\sum \alpha t = \infty` and the series $`\sum \alpha t \cdot w t` converges, then the iteration
+$`W (t + 1) = (1 - \alpha t) \cdot W t + \alpha t \cdot w t` tends to $`0`, from any initial value.
+-/
 theorem tendsto_zero_of_tendsto_sum_range_smul {α : ℕ → ℝ} {w W : ℕ → E} {L : E}
     (h0 : ∀ᶠ t in atTop, 0 ≤ α t) (h1 : ∀ᶠ t in atTop, α t ≤ 1) (hα : ¬Summable α)
     (hsum : Tendsto (fun t ↦ ∑ s ∈ range t, α s • w s) atTop (𝓝 L))

@@ -9,41 +9,51 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import TauCeti.Algebra.BigOperators.Field
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's sine product over symmetric ranges of integers
 
-Euler's product `sin (π w) = π w ∏ (1 - w ^ 2 / k ^ 2)` (`Complex.tendsto_euler_sin_prod`), taken
-at `w = β + ζ` and at `w = β` and divided, gives the limit of the products of the linear factors
-`1 + ζ / (m + β)` over the symmetric ranges `-M ≤ m ≤ M`:
-`∏ m ∈ Icc (-M) M, (1 + ζ / (m + β)) → sin (π (β + ζ)) / sin (π β)`. The product over all integers
-`m` does not converge absolutely; the symmetric range pairs the factors at `m` and `-m`. The
-limits are stated with `z = π ζ`, so that the factors are `1 + z / ((m + β) π)`.
+Euler's product $`\sin(\pi w) = \pi w \prod (1 - w^2 / k^2)`
+({name}`Complex.tendsto_euler_sin_prod`), taken at $`w = \beta + \zeta` and at $`w = \beta` and
+divided, gives the limit of the products of the linear factors $`1 + \zeta / (m + \beta)` over the
+symmetric ranges $`-M \le m \le M`:
+$`\prod_{m \in \operatorname{Icc}(-M, M)} (1 + \zeta / (m + \beta)) \to \sin(\pi (\beta + \zeta)) / \sin(\pi \beta)`.
+The product over all integers $`m` does not converge absolutely; the symmetric range pairs the
+factors at $`m` and $`-m`. The limits are stated with $`z = \pi \zeta`, so that the factors are
+$`1 + z / ((m + \beta) \pi)`.
 
 ## Main results
 
-* `Complex.sin_neg_add_div_mul_sin_add_div`, `Complex.cos_neg_add_div_mul_cos_add_div`: the
-  factors at `-a` and at `a` of a product of sine (cosine) quotients combine into
-  `sin (a + z) sin (a - z) / sin a ^ 2` (`cos (a + z) cos (a - z) / cos a ^ 2`).
-* `Complex.sin_ne_zero_of_im_ne_zero`, `Complex.cos_ne_zero_of_im_ne_zero`: the complex sine and
-  cosine do not vanish off the real axis.
-* `Complex.tendsto_prod_Icc_one_add_div_intCast_add_mul_pi`: the limit over `-M ≤ m ≤ M` is
-  `sin (π β + z) / sin (π β)`, when `sin (π β) ≠ 0`.
-* `Complex.tendsto_prod_Icc_one_sub_one_add_div_intCast_add_mul_pi`: the same limit over
-  `1 - M ≤ m ≤ M`.
-* `Complex.tendsto_prod_Icc_one_sub_one_add_div_intCast_sub_half_add_mul_pi`: with `m - 1 / 2` in
-  place of `m`, over `1 - M ≤ m ≤ M`, the limit is `cos (π β + z) / cos (π β)`.
-* `Complex.tendsto_prod_Icc_ite_one_add_div_intCast_mul_pi`: for `β = 0` and with the factor
-  `m = 0` omitted, the limit is `sin z / z`.
+* {forward}`Complex.sin_neg_add_div_mul_sin_add_div`,
+  {forward}`Complex.cos_neg_add_div_mul_cos_add_div`: the factors at $`-a` and at $`a` of a product
+  of sine (cosine) quotients combine into $`\sin (a + z) \sin (a - z) / \sin a^2`
+  ($`\cos (a + z) \cos (a - z) / \cos a^2`).
+* {forward}`Complex.sin_ne_zero_of_im_ne_zero`, {forward}`Complex.cos_ne_zero_of_im_ne_zero`: the
+  complex sine and cosine do not vanish off the real axis.
+* {forward}`Complex.tendsto_prod_Icc_one_add_div_intCast_add_mul_pi`: the limit over
+  $`-M \le m \le M` is $`\sin(\pi(\beta) + z) / \sin(\pi(\beta))`, when $`\sin(\pi(\beta)) \ne 0`.
+* {forward}`Complex.tendsto_prod_Icc_one_sub_one_add_div_intCast_add_mul_pi`: the same limit over
+  $`1 - M \le m \le M`.
+* {forward}`Complex.tendsto_prod_Icc_one_sub_one_add_div_intCast_sub_half_add_mul_pi`: with
+  $`m - 1 / 2` in place of $`m`, over $`1 - M \le m \le M`, the limit is
+  $`\cos(\pi(\beta) + z) / \cos(\pi(\beta))`.
+* {forward}`Complex.tendsto_prod_Icc_ite_one_add_div_intCast_mul_pi`: for $`\beta = 0` and with the
+  factor $`m = 0` omitted, the limit is $`\sin z / z`.
 
-The algebraic identities between the finite products, `Finset.prod_Icc_one_add_div_intCast_add_mul`
-and `Finset.prod_Icc_ite_one_add_div_intCast`, are in `TauCeti.Algebra.BigOperators.Field`.
+The algebraic identities between the finite products,
+{name}`Finset.prod_Icc_one_add_div_intCast_add_mul` and
+{name}`Finset.prod_Icc_ite_one_add_div_intCast`, are in
+{module}`TauCeti.Algebra.BigOperators.Field`.
 
 ## References
 
-* B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>,
-  `DLMF/Theta/Products/LogDerivativesAndDoubleProducts.lean`, from which the route to the limits
-  over symmetric ranges (Euler's sine product at `β + ζ` and at `β`, divided) is adapted.
+* B. Braams, lean-DLMF, {url}`https://github.com/bjbraams/lean-DLMF`,
+  [DLMF/Theta/Products/LogDerivativesAndDoubleProducts.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Theta/Products/LogDerivativesAndDoubleProducts.lean),
+  from which the route to the limits over symmetric ranges (Euler's sine product at $`\beta + \zeta`
+  and at $`\beta`, divided) is adapted.
 -/
 
 public section
@@ -53,15 +63,15 @@ open scoped Real
 
 namespace Complex
 
-/-- The factors at `-a` and at `a` of a product of sine quotients combine into
-`sin (a + z) sin (a - z) / sin a ^ 2`. -/
+/-- The factors at $`-a` and at {lean}`a` of a product of sine quotients combine into
+$`\sin (a + z) \sin (a - z) / \sin a^2`. -/
 theorem sin_neg_add_div_mul_sin_add_div (a z : ℂ) :
     sin (-a + z) / sin (-a) * (sin (a + z) / sin a) = sin (a + z) * sin (a - z) / sin a ^ 2 := by
   rw [neg_add_eq_sub, ← neg_sub a z, sin_neg, sin_neg]
   ring
 
-/-- The factors at `-a` and at `a` of a product of cosine quotients combine into
-`cos (a + z) cos (a - z) / cos a ^ 2`. -/
+/-- The factors at $`-a` and at {lean}`a` of a product of cosine quotients combine into
+$`\cos (a + z) \cos (a - z) / \cos a^2`. -/
 theorem cos_neg_add_div_mul_cos_add_div (a z : ℂ) :
     cos (-a + z) / cos (-a) * (cos (a + z) / cos a) = cos (a + z) * cos (a - z) / cos a ^ 2 := by
   rw [neg_add_eq_sub, ← neg_sub a z, cos_neg, cos_neg]
@@ -79,7 +89,8 @@ theorem cos_ne_zero_of_im_ne_zero {w : ℂ} (h : w.im ≠ 0) : cos w ≠ 0 := by
   refine sin_ne_zero_of_im_ne_zero ?_
   simpa using h
 
-/-- If `sin (π β) ≠ 0` then `β` is not an integer: `m + β ≠ 0` for every integer `m`. -/
+/-- If $`\sin(\pi(\beta)) \ne 0` then {lean}`β` is not an integer: $`m + \beta \ne 0` for every
+integer {lean}`m`. -/
 theorem intCast_add_ne_zero_of_sin_pi_mul_ne_zero {β : ℂ} (hβ : sin (π * β) ≠ 0) (m : ℤ) :
     (m : ℂ) + β ≠ 0 := by
   intro h
@@ -87,8 +98,9 @@ theorem intCast_add_ne_zero_of_sin_pi_mul_ne_zero {β : ℂ} (hβ : sin (π * β
   rw [eq_neg_of_add_eq_zero_right h, ← Int.cast_neg, mul_comm]
   exact sin_int_mul_pi _
 
-/-- **Euler's sine product over a symmetric range.** If `sin (π β) ≠ 0`, the products of
-`1 + z / ((m + β) π)` over `-M ≤ m ≤ M` tend to `sin (π β + z) / sin (π β)`. -/
+/-- *Euler's sine product over a symmetric range.* If $`\sin(\pi(\beta)) \ne 0`, the products of
+$`1 + z / ((m + \beta) \pi)` over $`-M \le m \le M` tend to
+$`\sin(\pi(\beta) + z) / \sin(\pi(\beta))`. -/
 theorem tendsto_prod_Icc_one_add_div_intCast_add_mul_pi {β : ℂ} (hβ : sin (π * β) ≠ 0) (z : ℂ) :
     Tendsto (fun M : ℕ ↦ ∏ m ∈ Icc (-(M : ℤ)) M, (1 + z / ((m + β) * π))) atTop
       (𝓝 (sin (π * β + z) / sin (π * β))) := by
@@ -104,8 +116,9 @@ theorem tendsto_prod_Icc_one_add_div_intCast_add_mul_pi {β : ℂ} (hβ : sin (�
   rw [Pi.div_apply, div_eq_iff hM, ← harg]
   linear_combination (-(π : ℂ)) * hkey
 
-/-- If `sin (π β) ≠ 0`, the products of `1 + z / ((m + β) π)` over `1 - M ≤ m ≤ M` tend to
-`sin (π β + z) / sin (π β)`: the factor at `m = -M` tends to `1`. -/
+/-- If $`\sin(\pi(\beta)) \ne 0`, the products of $`1 + z / ((m + \beta) \pi)` over
+$`1 - M \le m \le M` tend to $`\sin(\pi(\beta) + z) / \sin(\pi(\beta))`: the factor at $`m = -M`
+tends to $`1`. -/
 theorem tendsto_prod_Icc_one_sub_one_add_div_intCast_add_mul_pi {β : ℂ} (hβ : sin (π * β) ≠ 0)
     (z : ℂ) :
     Tendsto (fun M : ℕ ↦ ∏ m ∈ Icc (1 - (M : ℤ)) M, (1 + z / ((m + β) * π))) atTop
@@ -129,8 +142,8 @@ theorem tendsto_prod_Icc_one_sub_one_add_div_intCast_add_mul_pi {β : ℂ} (hβ 
   filter_upwards [hf.eventually_ne one_ne_zero] with M hM
   rw [Pi.div_apply, prod_Icc_neg_natCast_eq_mul_prod_Icc_one_sub, mul_div_cancel_left₀ _ hM]
 
-/-- If `cos (π β) ≠ 0`, the products of `1 + z / ((m - 1 / 2 + β) π)` over `1 - M ≤ m ≤ M` tend to
-`cos (π β + z) / cos (π β)`. -/
+/-- If $`\cos(\pi(\beta)) \ne 0`, the products of $`1 + z / ((m - 1 / 2 + \beta) \pi)` over
+$`1 - M \le m \le M` tend to $`\cos(\pi(\beta) + z) / \cos(\pi(\beta))`. -/
 theorem tendsto_prod_Icc_one_sub_one_add_div_intCast_sub_half_add_mul_pi {β : ℂ}
     (hβ : cos (π * β) ≠ 0) (z : ℂ) :
     Tendsto (fun M : ℕ ↦ ∏ m ∈ Icc (1 - (M : ℤ)) M, (1 + z / ((m - 1 / 2 + β) * π))) atTop
@@ -144,8 +157,8 @@ theorem tendsto_prod_Icc_one_sub_one_add_div_intCast_sub_half_add_mul_pi {β : �
   refine h.congr fun M ↦ prod_congr rfl fun m _ ↦ ?_
   rw [add_sub_assoc', sub_add_eq_add_sub]
 
-/-- For `z ≠ 0`, the products of `1 + z / (m π)` over the nonzero `m` with `-M ≤ m ≤ M` tend to
-`sin z / z`. -/
+/-- For $`z \ne 0`, the products of $`1 + z / (m \pi)` over the nonzero $`m` with $`-M \le m \le M`
+tend to {lean}`sin z / z`. -/
 theorem tendsto_prod_Icc_ite_one_add_div_intCast_mul_pi {z : ℂ} (hz : z ≠ 0) :
     Tendsto (fun M : ℕ ↦ ∏ m ∈ Icc (-(M : ℤ)) M, (if m = 0 then 1 else 1 + z / ((m : ℂ) * π)))
       atTop (𝓝 (sin z / z)) := by

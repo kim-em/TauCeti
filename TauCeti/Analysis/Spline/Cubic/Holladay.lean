@@ -12,39 +12,43 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holladay's identity and the minimum curvature of cubic splines
 
-Let `s` be a cubic spline on increasing breakpoints `a = x 0 < ⋯ < x n = b` and let `f` be a
-function of the class `K²[a, b]` that agrees with `s` at the breakpoints. Holladay's identity
+Let $`s` be a cubic spline on increasing breakpoints $`a = x 0 < \cdots < x n = b` and let $`f` be a
+function of the class $`K^2[a, b]` that agrees with $`s` at the breakpoints. Holladay's identity
 (Stoer–Bulirsch, (2.4.1.4)) is
-`∫ (f'' − s'')² = ∫ f''² − ∫ s''² − 2 [(f' − s') s'']_a^b`.
-On each piece `[x i, x (i + 1)]` one integration by parts gives
-`∫ (f'' − s'') s'' = [(f' − s') s''] − s''' ∫ (f' − s')`. By the fundamental theorem of
-calculus the last integral is `[f − s] = 0`, and the boundary terms telescope because `s''`
-is continuous. The integration by
-parts is Mathlib's for absolutely continuous functions, so `f''` need only exist almost
-everywhere.
+$`\int (f'' - s'')^2 = \int {f''}^2 - \int {s''}^2 - 2 \left[(f' - s') s''\right]_a^b`. On each
+piece $`[x(i), x(i + 1)]` one integration by parts gives
+$`\int (f'' - s'') s'' = \left[(f' - s') s''\right] - s''' \int (f' - s')`. By the fundamental
+theorem of calculus the last integral is $`[f - s] = 0`, and the boundary terms telescope because
+$`s''` is continuous. The integration by parts is Mathlib's for absolutely continuous functions, so
+$`f''` need only exist almost everywhere.
 
-Under the natural end condition, under the periodic one with `f'(a) = f'(b)`, and under the
-complete one with the slopes of `f`, the boundary term vanishes, so the interpolating spline has
-the least bending energy among all interpolants of class `K²`, with equality only for `f = s` on
-`[a, b]` (Stoer–Bulirsch, (2.4.1.5)).
+Under the natural end condition, under the periodic one with $`f'(a) = f'(b)`, and under the
+complete one with the slopes of $`f`, the boundary term vanishes, so the interpolating spline has
+the least bending energy among all interpolants of class $`K^2`, with equality only for $`f = s` on
+$`[a, b]` (Stoer–Bulirsch, (2.4.1.5)).
 
 ## Main statements
 
-* `TauCeti.bendingEnergy_sub_cubicSpline`: Holladay's identity.
-* `TauCeti.bendingEnergy_cubicSpline_le`: the minimum curvature property, with its equality case.
+* {forward}`TauCeti.bendingEnergy_sub_cubicSpline`: Holladay's identity.
+* {forward}`TauCeti.bendingEnergy_cubicSpline_le`: the minimum curvature property, with its equality
+  case.
 
 ## References
 
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   Theorem (2.4.1.5) and its proof, pp. 99–100.
-* C. de Boor, *A Practical Guide to Splines*, rev. ed., Springer, 2001, Chapter V.
+* C. de Boor, _A Practical Guide to Splines_, rev. ed., Springer, 2001, Chapter V.
 
-The natural-spline case for globally `C²` functions is adapted from B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), file `NASC/SplinesAndKernels/CubicSplines.lean`.
+The natural-spline case for globally $`C^2` functions is adapted from B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), file NASC/SplinesAndKernels/CubicSplines.lean.
 -/
 
 public section
@@ -54,14 +58,14 @@ open scoped Interval Topology
 
 namespace TauCeti
 
-/-- Almost every point of `Ι a b`, for `a < b`, lies in `Ioo a b`. -/
+/-- Almost every point of {lean}`Ι a b`, for $`a < b`, lies in {lean}`Ioo a b`. -/
 private theorem ae_mem_Ioo {a b : ℝ} (hab : a < b) :
     ∀ᵐ y ∂volume, y ∈ Ι a b → y ∈ Ioo a b := by
   rw [uIoc_of_le hab.le]
   filter_upwards [(Ioo_ae_eq_Ioc (μ := volume) (a := a) (b := b)).mem_iff] with y hy
   exact hy.mpr
 
-/-- Almost everywhere in the interior, `f' - s'` has derivative `f'' - s''`. -/
+/-- Almost everywhere in the interior, $`f' - s'` has derivative $`f'' - s''`. -/
 private theorem ae_hasDerivAt_derivWithin_sub {a b : ℝ} {f s : ℝ → ℝ} (hf : IsK2 a b f)
     (hs : ContDiffOn ℝ 2 s (Icc a b)) :
     ∀ᵐ y ∂volume, y ∈ Ioo a b →
@@ -74,7 +78,7 @@ private theorem ae_hasDerivAt_derivWithin_sub {a b : ℝ} {f s : ℝ → ℝ} (h
         hs.hasDerivAt_iteratedDerivWithin (k := 1) (by norm_num)
           (Icc_mem_nhds hy.1 hy.2)))
 
-/-- Almost everywhere in `[a, b]`, the second derivative of `f - s` is `f'' - s''`. -/
+/-- Almost everywhere in $`[a, b]`, the second derivative of $`f - s` is $`f'' - s''`. -/
 private theorem ae_deriv_derivWithin_sub {a b : ℝ} {f s : ℝ → ℝ} (hab : a < b) (hf : IsK2 a b f)
     (hs : ContDiffOn ℝ 2 s (Icc a b)) :
     ∀ᵐ y ∂volume, y ∈ Ι a b → y ∈ Ioo a b ∧ deriv (derivWithin (f - s) (Icc a b)) y =
@@ -90,14 +94,14 @@ private theorem ae_deriv_derivWithin_sub {a b : ℝ} {f s : ℝ → ℝ} (hab : 
   rw [hev.deriv_eq]
   exact (hd hy').deriv
 
-/-- The second derivative within `[a, b]` of a `C²` function is continuous on `[a, b]`. -/
+/-- The second derivative within $`[a, b]` of a $`C^2` function is continuous on $`[a, b]`. -/
 private theorem continuousOn_iteratedDerivWithin_two {a b : ℝ} {s : ℝ → ℝ} (hab : a < b)
     (hs : ContDiffOn ℝ 2 s (Icc a b)) :
     ContinuousOn (iteratedDerivWithin 2 s (Icc a b)) (uIcc a b) := by
   rw [uIcc_of_le hab.le]
   exact hs.continuousOn_iteratedDerivWithin le_rfl (uniqueDiffOn_Icc hab)
 
-/-- The integrand `(f'' - s'') s''` of Holladay's identity is integrable. -/
+/-- The integrand $`(f'' - s'') s''` of Holladay's identity is integrable. -/
 private theorem intervalIntegrable_sub_mul {a b : ℝ} {f s : ℝ → ℝ} (hab : a < b)
     (hf : IsK2 a b f) (hs : ContDiffOn ℝ 2 s (Icc a b)) :
     IntervalIntegrable (fun y => (deriv (derivWithin f (Icc a b)) y -
@@ -106,7 +110,7 @@ private theorem intervalIntegrable_sub_mul {a b : ℝ} {f s : ℝ → ℝ} (hab 
     (continuousOn_iteratedDerivWithin_two hab hs).intervalIntegrable).mul_continuousOn
     (continuousOn_iteratedDerivWithin_two hab hs)
 
-/-- The bending energy of `f - s` is `∫ (f'' - s'')²`. -/
+/-- The bending energy of $`f - s` is $`\int (f'' - s'')^2`. -/
 private theorem bendingEnergy_sub_eq_integral {a b : ℝ} {f s : ℝ → ℝ} (hab : a < b)
     (hf : IsK2 a b f) (hs : ContDiffOn ℝ 2 s (Icc a b)) :
     bendingEnergy a b (f - s) = ∫ y in a..b,
@@ -116,7 +120,7 @@ private theorem bendingEnergy_sub_eq_integral {a b : ℝ} {f s : ℝ → ℝ} (h
   filter_upwards [ae_deriv_derivWithin_sub hab hf hs] with y hy hyI
   rw [(hy hyI).2]
 
-/-- Expansion of `∫ (f'' - s'')²`, with the integrability of `(f'' - s'')²`. -/
+/-- Expansion of $`\int (f'' - s'')^2`, with the integrability of $`(f'' - s'')^2`. -/
 private theorem integral_sub_sq {a b : ℝ} {f s : ℝ → ℝ} (hab : a < b) (hf : IsK2 a b f)
     (hs : ContDiffOn ℝ 2 s (Icc a b)) :
     IntervalIntegrable (fun y => (deriv (derivWithin f (Icc a b)) y -
@@ -140,8 +144,8 @@ private theorem integral_sub_sq {a b : ℝ} {f s : ℝ → ℝ} (hab : a < b) (h
     intervalIntegral.integral_sub hf.intervalIntegrable_sq hS2sq,
     intervalIntegral.integral_const_mul, bendingEnergy_def]
 
-/-- One piece of Holladay's identity: on `[c, d] ⊆ [a, b]`, where `s` is a cubic polynomial and
-`f = s` at both ends, `∫ (f'' - s'') s'' = [(f' - s') s'']_c^d`. -/
+/-- One piece of Holladay's identity: on $`[c, d] \subseteq [a, b]`, where {lean}`s` is a cubic
+polynomial and $`f = s` at both ends, $`\int (f'' - s'') s'' = \left[(f' - s') s''\right]_c^d`. -/
 private theorem integral_piece {a b c d : ℝ} {f s : ℝ → ℝ} {p : ℝ[X]}
     (hcd : c < d) (hsub : Icc c d ⊆ Icc a b) (hp : p.natDegree ≤ 3) (hf : IsK2 a b f)
     (hs : ContDiffOn ℝ 2 s (Icc a b))
@@ -204,7 +208,7 @@ private theorem integral_piece {a b c d : ℝ} {f s : ℝ → ℝ} {p : ℝ[X]}
 variable {n : ℕ} {x : Fin (n + 1) → ℝ} {f s : ℝ → ℝ}
 
 /-- The sum of the pieces of Holladay's identity:
-`∫_a^b (f'' - s'') s'' = [(f' - s') s'']_a^b`. -/
+$`\int_a^b (f'' - s'') s'' = [(f' - s') s'']_a^b`. -/
 private theorem integral_sub_mul_eq (hx : StrictMono x) (hn : 0 < n)
     (hf : IsK2 (x 0) (x (Fin.last n)) f) (hs : IsCubicSpline x s)
     (hfs : ∀ i, f (x i) = s (x i)) :
@@ -258,9 +262,10 @@ private theorem integral_sub_mul_eq (hx : StrictMono x) (hn : 0 < n)
         Finset.sum_range_sub fun i => G (A i)]
     _ = _ := by rw [hA₀, hAₙ]
 
-/-- **Holladay's identity** (Stoer–Bulirsch, (2.4.1.4)). For `f` of class `K²[a, b]` and a cubic
-spline `s` on the breakpoints `a = x 0 < ⋯ < x n = b` that agrees with `f` at the breakpoints,
-`∫ (f'' - s'')² = ∫ f''² - ∫ s''² - 2 [(f' - s') s'']_a^b`. -/
+/-- *Holladay's identity* (Stoer–Bulirsch, (2.4.1.4)). For {lean}`f` of class $`K^2[a, b]` and a
+cubic spline {lean}`s` on the breakpoints $`a = x 0 < \cdots < x n = b` that agrees with {lean}`f`
+at the breakpoints,
+$`\int (f'' - s'')^2 = \int {f''}^2 - \int {s''}^2 - 2 \left[(f' - s') s''\right]_a^b`. -/
 theorem bendingEnergy_sub_cubicSpline (hx : StrictMono x) (hf : IsK2 (x 0) (x (Fin.last n)) f)
     (hs : IsCubicSpline x s) (hfs : ∀ i, f (x i) = s (x i)) :
     bendingEnergy (x 0) (x (Fin.last n)) (f - s) =
@@ -278,9 +283,9 @@ theorem bendingEnergy_sub_cubicSpline (hx : StrictMono x) (hf : IsK2 (x 0) (x (F
     (integral_sub_sq hab hf hs.contDiffOn).2, integral_sub_mul_eq hx hn hf hs hfs,
     bendingEnergy_eq_integral hab hs.contDiffOn]
 
-/-- If the bending energy of `f - s` vanishes, then `f = s` on `[a, b]`: `f' - s'` is absolutely
-continuous with derivative `0` almost everywhere, hence constant, and `f - s` vanishes at `a` and
-`b`. -/
+/-- If the bending energy of $`f - s` vanishes, then $`f = s` on $`[a, b]`: $`f' - s'` is absolutely
+continuous with derivative $`0` almost everywhere, hence constant, and $`f - s` vanishes at $`a` and
+$`b`. -/
 private theorem eqOn_of_bendingEnergy_sub_eq_zero (hx : StrictMono x)
     (hf : IsK2 (x 0) (x (Fin.last n)) f) (hs : IsCubicSpline x s) (hfs : ∀ i, f (x i) = s (x i))
     (h0 : bendingEnergy (x 0) (x (Fin.last n)) (f - s) = 0) :
@@ -331,11 +336,11 @@ private theorem eqOn_of_bendingEnergy_sub_eq_zero (hx : StrictMono x)
     (fun y hy => sub_eq_zero.mp ((hC y (Icc_subset_uIcc (Ico_subset_Icc_self hy))).trans hC0))
     (hfs 0)
 
-/-- **Minimum curvature of interpolating cubic splines** (Stoer–Bulirsch, (2.4.1.5)). Let `s` be
-a cubic spline on `a = x 0 < ⋯ < x n = b` that agrees with `f ∈ K²[a, b]` at the breakpoints and
-is natural, or periodic with `f'(a) = f'(b)`, or complete with the slopes of `f`. Then
-`∫ (f'' - s'')² = ∫ f''² - ∫ s''²`, so `∫ s''² ≤ ∫ f''²`, with equality only for `f = s` on
-`[a, b]`. -/
+/-- *Minimum curvature of interpolating cubic splines* (Stoer–Bulirsch, (2.4.1.5)). Let {lean}`s` be
+a cubic spline on $`a = x 0 < \cdots < x n = b` that agrees with $`f \in K^2[a, b]` at the
+breakpoints and is natural, or periodic with $`f'(a) = f'(b)`, or complete with the slopes of
+{lean}`f`. Then $`\int (f'' - s'')^2 = \int {f''}^2 - \int {s''}^2`, so
+$`\int {s''}^2 \le \int {f''}^2`, with equality only for $`f = s` on $`[a, b]`. -/
 theorem bendingEnergy_cubicSpline_le (hx : StrictMono x) (hf : IsK2 (x 0) (x (Fin.last n)) f)
     (hs : IsCubicSpline x s) (hfs : ∀ i, f (x i) = s (x i))
     (hend : EndCondition.natural.Holds (x 0) (x (Fin.last n)) s ∨

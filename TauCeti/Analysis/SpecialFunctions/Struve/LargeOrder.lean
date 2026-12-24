@@ -13,44 +13,52 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Remainder
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.Analysis.SpecialFunctions.Struve.RelativeBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of the Struve functions in the order
 
-For fixed `z` and `δ > 0`, as `ν → ∞` in the closed sector `|ph ν| ≤ π − δ`,
+For fixed $`z` and $`\delta > 0`, as $`\nu \to \infty` in the closed sector
+$`|ph \nu| \le \pi - \delta`,
 
-`𝐇_ν(z) ∼ 𝐋_ν(z) ∼ (z / (π ν √2)) exp(ν (1 + ln z − ln 2 − ln ν))`,
+$`\mathbf{H}_{\nu}(z) \sim \mathbf{L}_{\nu}(z) \sim (z / (\pi \nu \sqrt{2})) \exp(\nu (1 + \ln z - \ln 2 - \ln \nu))`,
 
-with principal logarithms (DLMF 11.6.5, where the exponential is written as `(e z / (2ν))^ν`).
-The split logarithms specify the branch. For `z ≠ 0` and `ν ≠ 0`, the principal power of the
-quotient agrees when `arg z - arg ν ∈ (-π, π]`; wrapping can change its value in general.
-The filter is `cobounded ℂ ⊓ 𝓟 {ν | |arg ν| ≤ π − δ}`. For `z = 0` both sides vanish for large
-`ν`; for `z ≠ 0` this is the leading behaviour of the series.
+with principal logarithms (DLMF 11.6.5, where the exponential is written as
+$`(e z / (2\nu))^{\nu}`). The split logarithms specify the branch. For $`z \ne 0` and $`\nu \ne 0`,
+the principal power of the quotient agrees when $`\arg z - \arg \nu \in (-\pi, \pi]`; wrapping can
+change its value in general. The filter is
+$`\operatorname{cobounded}(\mathbb{C}) \sqcap \mathcal{P}\{\nu \mid |\arg \nu| \le \pi - \delta\}`.
+For $`z = 0` both sides vanish for large $`\nu`; for $`z \ne 0` this is the leading behaviour of the
+series.
 
-The proof has two steps. Write `𝐅₁₂(b₁, b₂; x) = Complex.regularizedHGFun {1} {b₁, b₂} x`. The
-relative bound for the Struve series
-(`Complex.norm_Gamma_mul_Gamma_mul_regularizedHGFun_sub_one_lt`) shows that
-`Γ(3/2) Γ(ν + 3/2) 𝐅₁₂(3/2, ν + 3/2; x) → 1` in the sector, since every factor `ν + 3/2 + n` has
-modulus at least `|ν| sin (δ / 2)`. So both functions are asymptotic to the first
-term `(z/2)^{ν+1} / (Γ(3/2) Γ(ν + 3/2))` of their series. The shifted sector form of
-Stirling's formula (`Complex.isEquivalent_Gamma_add_cobounded_sector`) turns that term into the
-right-hand side.
+The proof has two steps. Write $`\mathbf{F}_{12}(b_1, b_2; x)` for {name}`Complex.regularizedHGFun`
+applied to $`\{1\}`, $`\{b_1, b_2\}` and $`x`. The relative bound for the Struve series
+({name}`Complex.norm_Gamma_mul_Gamma_mul_regularizedHGFun_sub_one_lt`) shows that
+$`\Gamma(3/2) \Gamma(\nu + 3/2) \mathbf{F}_{12}(3/2, \nu + 3/2; x) \to 1` in the sector, since every
+factor $`\nu + 3/2 + n` has modulus at least $`|\nu| \sin (\delta / 2)`. So both functions are
+asymptotic to the first term $`(z/2)^{\nu+1} / (\Gamma(3/2) \Gamma(\nu + 3/2))` of their series. The
+shifted sector form of Stirling's formula ({name}`Complex.isEquivalent_Gamma_add_cobounded_sector`)
+turns that term into the right-hand side.
 
 ## Main results
 
-* `Complex.isEquivalent_struveH_large_order`: DLMF 11.6.5 for `𝐇_ν`.
-* `Complex.isEquivalent_struveL_large_order`: DLMF 11.6.5 for `𝐋_ν`.
+* {forward}`Complex.isEquivalent_struveH_large_order`: DLMF 11.6.5 for $`\mathbf{H}_{\nu}`.
+* {forward}`Complex.isEquivalent_struveL_large_order`: DLMF 11.6.5 for $`\mathbf{L}_{\nu}`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §11.6(ii), Eq. 11.6.5,
-  <https://dlmf.nist.gov/11.6.E5>.
+* _NIST Digital Library of Mathematical Functions_, §11.6(ii), Eq. 11.6.5,
+  {url}`https://dlmf.nist.gov/11.6.E5`.
 
-The statement and the strategy (Stirling for the leading term of the series, the rest of the
-series being negligible) follow B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>,
-file `DLMF/Struve/Asymptotics/LargeOrder.lean` (`struveH_large_order`, `struveL_large_order`,
-`struve_lead_eq`, `struve_lead_isEquivalent`); the tail estimate is replaced by the relative bound
-and Binet's function by the Stirling remainder.
+The statement and the strategy (Stirling for the leading term of the series, the rest of the series
+being negligible) follow B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF),
+{url}`https://github.com/bjbraams/lean-DLMF`, file
+[DLMF/Struve/Asymptotics/LargeOrder.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/Asymptotics/LargeOrder.lean)
+(its large-order theorems for $`\mathbf{H}_{\nu}` and $`\mathbf{L}_{\nu}` and its two lemmas on
+the leading term of the series); the tail estimate is replaced by the relative bound and Binet's
+function by the Stirling remainder.
 -/
 
 public section
@@ -90,9 +98,10 @@ private theorem cpow_div_stirling_eq {z ν : ℂ} (hz : z ≠ 0) (hν : ν ≠ 0
   congr 2
   ring
 
-/-- The common form of DLMF 11.6.5 for `𝐇_ν` and `𝐋_ν`: for every `z`, `x` and `δ > 0`,
-`(z/2)^{ν+1} 𝐅₁₂(3/2, ν + 3/2; x)` is asymptotic to the right-hand side of DLMF 11.6.5 as
-`ν → ∞` in `|arg ν| ≤ π − δ`; for `z = 0` both sides vanish once `ν ≠ −1`. -/
+/-- The common form of DLMF 11.6.5 for $`\mathbf{H}_{\nu}` and $`\mathbf{L}_{\nu}`: for every
+{lean}`z`, {lean}`x` and $`\delta > 0`, $`(z/2)^{\nu+1} \mathbf{F}_{12}(3/2, \nu + 3/2; x)` is
+asymptotic to the right-hand side of DLMF 11.6.5 as $`\nu \to \infty` in
+$`|\arg \nu| \le \pi - \delta`; for $`z = 0` both sides vanish once $`\nu \ne -1`. -/
 private theorem isEquivalent_cpow_mul_regularizedHGFun (z x : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     (fun ν => (z / 2) ^ (ν + 1) * regularizedHGFun {1} {3 / 2, ν + 3 / 2} x)
       ~[cobounded ℂ ⊓ 𝓟 {ν | |arg ν| ≤ π - δ}]
@@ -121,20 +130,20 @@ private theorem isEquivalent_cpow_mul_regularizedHGFun (z x : ℂ) {δ : ℝ} (h
     (Gamma_ne_zero_of_re_pos (by norm_num : 0 < (3 / 2 : ℂ).re)) hΓ
   rw [Pi.mul_apply, ← mul_assoc, div_mul_cancel₀ _ hΓ]
 
-/-- **Growth of `𝐇_ν` in the order** (DLMF 11.6.5). For every `z` and `δ > 0`, as `ν → ∞` in the
-sector `|arg ν| ≤ π − δ`,
-`𝐇_ν(z) ∼ (z / (π ν √2)) exp(ν (1 + ln z − ln 2 − ln ν))`, with principal logarithms. For
-`z = 0` both sides vanish once `ν ≠ −1`. -/
+/-- *Growth of $`\mathbf{H}_{\nu}` in the order* (DLMF 11.6.5). For every {lean}`z` and
+$`\delta > 0`, as $`\nu \to \infty` in the sector $`|\arg \nu| \le \pi - \delta`,
+$`\mathbf{H}_{\nu}(z) \sim (z / (\pi \nu \sqrt{2})) \exp(\nu (1 + \ln z - \ln 2 - \ln \nu))`, with
+principal logarithms. For $`z = 0` both sides vanish once $`\nu \ne -1`. -/
 theorem isEquivalent_struveH_large_order (z : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     (fun ν => struveH ν z) ~[cobounded ℂ ⊓ 𝓟 {ν | |arg ν| ≤ π - δ}]
       fun ν => z / (π * ν * √2) * exp (ν * (1 + log z - log 2 - log ν)) :=
   (isEquivalent_cpow_mul_regularizedHGFun z _ hδ).congr_left
     (.of_forall fun ν => (struveH_def ν z).symm)
 
-/-- **Growth of `𝐋_ν` in the order** (DLMF 11.6.5). For every `z` and `δ > 0`, as `ν → ∞` in the
-sector `|arg ν| ≤ π − δ`,
-`𝐋_ν(z) ∼ (z / (π ν √2)) exp(ν (1 + ln z − ln 2 − ln ν))`, with principal logarithms. For
-`z = 0` both sides vanish once `ν ≠ −1`. -/
+/-- *Growth of $`\mathbf{L}_{\nu}` in the order* (DLMF 11.6.5). For every {lean}`z` and
+$`\delta > 0`, as $`\nu \to \infty` in the sector $`|\arg \nu| \le \pi - \delta`,
+$`\mathbf{L}_{\nu}(z) \sim (z / (\pi \nu \sqrt{2})) \exp(\nu (1 + \ln z - \ln 2 - \ln \nu))`, with
+principal logarithms. For $`z = 0` both sides vanish once $`\nu \ne -1`. -/
 theorem isEquivalent_struveL_large_order (z : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     (fun ν => struveL ν z) ~[cobounded ℂ ⊓ 𝓟 {ν | |arg ν| ≤ π - δ}]
       fun ν => z / (π * ν * √2) * exp (ν * (1 + log z - log 2 - log ν)) :=

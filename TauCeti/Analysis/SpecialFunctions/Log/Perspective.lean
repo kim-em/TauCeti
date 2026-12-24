@@ -8,29 +8,33 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import TauCeti.Analysis.Convex.Perspective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of a logarithmic perspective
 
-The logarithmic penalty `u log (1 + H/u)` increases with the scale `u` for a fixed
-nonnegative `H`. The statement includes `u = 0`, where the penalty is zero.
+The logarithmic penalty $`u \log (1 + H/u)` increases with the scale $`u` for a fixed
+nonnegative $`H`. The statement includes $`u = 0`, where the penalty is zero.
 
-Evaluating the penalty at `H = z * b` and comparing the scale `u ≤ U` with `U + b`, where
-`z * b / (U + b) ≤ z`, gives `u log (1 + z b / u) ≤ (U + b) log (1 + z)`. This is the
-form in which the penalty is bounded at a specified range `z`.
+Evaluating the penalty at $`H = z \cdot b` and comparing the scale $`u \le U` with $`U + b`, where
+$`z \cdot b / (U + b) \le z`, gives $`u \log (1 + z b / u) \le (U + b) \log (1 + z)`. This is the
+form in which the penalty is bounded at a specified range $`z`.
 
 ## Main results
 
-* `Real.monotoneOn_mul_log_one_add_div`: `u ↦ u log (1 + H / u)` is monotone on `[0, ∞)`.
-* `Real.mul_log_one_add_mul_div_le`: `u log (1 + z b / u) ≤ (U + b) log (1 + z)` for
-  `0 ≤ u ≤ U` and nonnegative `z`, `b`.
+* {forward}`Real.monotoneOn_mul_log_one_add_div`: $`u \mapsto u \log (1 + H / u)` is monotone on
+  $`[0, \infty)`.
+* {forward}`Real.mul_log_one_add_mul_div_le`: $`u \log (1 + z b / u) \le (U + b) \log (1 + z)` for
+  $`0 \le u \le U` and nonnegative $`z`, $`b`.
 -/
 
 public section
 
 namespace Real
 
-/-- The perspective of `log (1 + ·)` increases in its scale on the nonnegative half-line. -/
+/-- The perspective of $`\log (1 + \cdot)` increases in its scale on the nonnegative half-line. -/
 theorem monotoneOn_mul_log_one_add_div {H : ℝ} (hH : 0 ≤ H) :
     MonotoneOn (fun u : ℝ ↦ u * log (1 + H / u)) (Set.Ici 0) := by
   intro u hu v hv huv
@@ -48,8 +52,8 @@ theorem monotoneOn_mul_log_one_add_div {H : ℝ} (hH : 0 ≤ H) :
   have h := hconv.antitoneOn_mul_map_div (by simp) hH hu (hu.trans_le huv) huv
   simpa only [mul_neg, neg_le_neg_iff] using h
 
-/-- For `0 ≤ u ≤ U` and nonnegative `z` and `b`, the logarithmic penalty at scale `u` and range
-`z * b` is at most `(U + b) * log (1 + z)`. -/
+/-- For $`0 \le u \le U` and nonnegative {lean}`z` and {lean}`b`, the logarithmic penalty at scale
+{lean}`u` and range $`z \cdot b` is at most {lean}`(U + b) * log (1 + z)`. -/
 theorem mul_log_one_add_mul_div_le {u U z b : ℝ} (hu : 0 ≤ u) (huU : u ≤ U) (hz : 0 ≤ z)
     (hb : 0 ≤ b) : u * log (1 + z * b / u) ≤ (U + b) * log (1 + z) := by
   have hUb : 0 ≤ U + b := add_nonneg (hu.trans huU) hb

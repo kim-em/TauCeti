@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecificLimits.FastGeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stampacchia's lemma
 
-Let `φ` be nonnegative and nonincreasing on `[k₀, ∞)`, and suppose that
+Let $`\varphi` be nonnegative and nonincreasing on $`[k_0, \infty)`, and suppose that
 
-`φ h ≤ (M / (h - k)) ^ α * φ k ^ β` whenever `k₀ ≤ k < h`,
+$`\varphi(h) \le \left(\frac{M}{h - k}\right)^{\alpha} \varphi(k)^{\beta}` whenever
+$`k_0 \le k < h`,
 
-with `M > 0`, `α > 0` and `β > 1`. Then `φ` vanishes at the finite level
+with $`M > 0`, $`\alpha > 0` and $`\beta > 1`. Then $`\varphi` vanishes at the finite level
 
-`k₀ + d`, where `d = M * φ k₀ ^ ((β - 1) / α) * 2 ^ (β / (β - 1))`.
+$`k_0 + d`, where $`d = M \cdot \varphi(k_0)^{(\beta - 1) / \alpha} \cdot 2^{\beta / (\beta - 1)}`.
 
-This is the numerical lemma behind Stampacchia's proof of global boundedness for weak solutions
-of elliptic equations. There `φ h` is the measure of the superlevel set `{u > h}` of a weak
-subsolution `u`, and testing the equation against `(u - k)⁺`, combined with the Sobolev and
-Chebyshev inequalities, gives the recursive inequality. The conclusion `φ (k₀ + d) = 0` says that
-`u ≤ k₀ + d` almost everywhere.
+This is the numerical lemma behind Stampacchia's proof of global boundedness for weak solutions of
+elliptic equations. There $`\varphi h` is the measure of the superlevel set $`\{u > h\}` of a weak
+subsolution $`u`, and testing the equation against $`(u - k)^+`, combined with the Sobolev and
+Chebyshev inequalities, gives the recursive inequality. The conclusion $`\varphi (k_0 + d) = 0` says
+that $`u \le k_0 + d` almost everywhere.
 
-The proof evaluates `φ` along the levels `kⱼ = k₀ + d (1 - 2⁻ʲ)`, which increase to `k₀ + d`. The
-values `φ kⱼ` satisfy the superlinear recurrence of `TauCeti.le_geom_of_le_mul_pow_mul_rpow`, with
-the choice of `d` making the starting value exactly small enough, so they decay geometrically; since
-`φ (k₀ + d) ≤ φ kⱼ` for every `j`, it vanishes.
+The proof evaluates $`\varphi` along the levels $`k_j = k_0 + d (1 - 2^{-j})`, which increase to
+$`k_0 + d`. The values $`\varphi k_j` satisfy the superlinear recurrence of
+{name}`TauCeti.le_geom_of_le_mul_pow_mul_rpow`, with the choice of $`d` making the starting value
+exactly small enough, so they decay geometrically; since $`\varphi (k_0 + d) \le \varphi k_j` for
+every $`j`, it vanishes.
 
 ## Main declarations
 
-* `TauCeti.apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow`: Stampacchia's lemma.
+* {forward}`TauCeti.apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow`: Stampacchia's lemma.
 
 ## References
 
@@ -47,8 +52,8 @@ namespace TauCeti
 
 open Filter Set Topology
 
-/-- The one-step recursion of `apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow` along the levels
-`kⱼ = k₀ + d (1 - 2⁻ʲ)`, whose gaps are `d / 2 / 2 ^ j`. -/
+/-- The one-step recursion of {forward}`apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow` along the
+levels $`k_j = k_0 + d (1 - 2^{-j})`, whose gaps are $`d / 2 / 2^j`. -/
 private lemma apply_level_succ_le {φ : ℝ → ℝ} {k₀ M α β d : ℝ} (hM : 0 < M) (hd : 0 < d)
     (hrec : ∀ k h, k₀ ≤ k → k < h → φ h ≤ (M / (h - k)) ^ α * φ k ^ β) (j : ℕ)
     (hkj : k₀ ≤ k₀ + d * (1 - (2 ^ j : ℝ)⁻¹)) :
@@ -69,8 +74,9 @@ private lemma apply_level_succ_le {φ : ℝ → ℝ} {k₀ M α β d : ℝ} (hM 
     rw [hdiv, Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_pow_comm zero_le_two]
   simpa only [hsplit, add_sub_cancel] using h
 
-/-- The starting value is small enough for geometric decay: with `d = M * P ^ ((β - 1) / α) *
-2 ^ (β / (β - 1))`, one has `(2 M / d) ^ α * P ^ (β - 1) ≤ 2 ^ (-(α / (β - 1)))`. -/
+/-- The starting value is small enough for geometric decay: with
+$`d = ` {lean}`M * P ^ ((β - 1) / α) * 2 ^ (β / (β - 1))`, one has
+$`\left(\frac{2M}{d}\right)^{\alpha} P^{\beta - 1} \le 2^{-\alpha/(\beta - 1)}`. -/
 private lemma start_rpow_le_of_pos {M α β P : ℝ} (hM : 0 < M) (hα : 0 < α) (hβ : 1 < β)
     (hP : 0 < P) :
     (2 * M / (M * P ^ ((β - 1) / α) * 2 ^ (β / (β - 1)))) ^ α * P ^ (β - 1) ≤
@@ -90,12 +96,13 @@ private lemma start_rpow_le_of_pos {M α β P : ℝ} (hM : 0 < M) (hα : 0 < α)
   simp only [← hexp, Real.rpow_sub two_pos]
   field_simp
 
-/-- **Stampacchia's lemma.** Let `φ` be nonnegative and antitone on `[k₀, ∞)`, with
+/-- *Stampacchia's lemma.* Let {lean}`φ` be nonnegative and antitone on $`[k_0, \infty)`, with
 
-`φ h ≤ (M / (h - k)) ^ α * φ k ^ β` whenever `k₀ ≤ k < h`,
+$`\varphi(h) \le \left(\frac{M}{h - k}\right)^{\alpha} \varphi(k)^{\beta}` whenever
+$`k_0 \le k < h`,
 
-for constants `M > 0`, `α > 0` and `β > 1`. Then `φ (k₀ + d) = 0`, where
-`d = M * φ k₀ ^ ((β - 1) / α) * 2 ^ (β / (β - 1))`. -/
+for constants $`M > 0`, $`\alpha > 0` and $`\beta > 1`. Then $`\varphi (k_0 + d) = 0`, where
+$`d = M \cdot \varphi(k_0)^{(\beta - 1) / \alpha} \cdot 2^{\beta / (\beta - 1)}`. -/
 theorem apply_add_eq_zero_of_le_div_sub_rpow_mul_rpow {φ : ℝ → ℝ} {k₀ M α β : ℝ}
     (hM : 0 < M) (hα : 0 < α) (hβ : 1 < β) (hφ : ∀ h, k₀ ≤ h → 0 ≤ φ h)
     (hanti : AntitoneOn φ (Ici k₀))

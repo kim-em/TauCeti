@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Algebra.Order.Floor.Semifield
 
+set_option doc.verso true
+
 /-!
 # Vanishing increments on a lattice grid
 

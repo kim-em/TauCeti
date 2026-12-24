@@ -8,28 +8,33 @@ module
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Span
 public import TauCeti.Probability.Moments.VanishingMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Chebyshev `T` polynomials as a Hilbert basis of `L²(measureT)`
+# The Chebyshev $`T` polynomials as a Hilbert basis of $`L^2(\operatorname{measureT})`
 
-The normalized Chebyshev `T` modes `Tₙ/√‖Tₙ‖²` are a Hilbert basis of `L²([-1,1]; measureT)`, where
-`measureT` is Mathlib's Chebyshev orthogonality measure (weight `(1-x²)^{-1/2}`).
+The normalized Chebyshev $`T` modes $`T_n/\sqrt{\|T_n\|^2}` are a Hilbert basis of
+$`L^2([-1,1]; \operatorname{measureT})`, where {name}`Polynomial.Chebyshev.measureT` is Mathlib's
+Chebyshev orthogonality measure (weight $`(1-x^2)^{-1/2}`).
 
-Orthonormality is `TauCeti.orthonormal_normalizedChebyshevTLp`; completeness needs the
-**function-level** moment-determinacy theorem
-`TauCeti.ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp` (a vector of `L²(measureT)`
-orthogonal to every monomial is a.e. `0`). That theorem asks only for a *single* positive rate `a`
-with `e^{a|x|}` integrable, which is free here: the Chebyshev measure has compact support `[-1,1]`,
-so `e^{|x|}` is integrable against it and `a = 1` works.
+Orthonormality is {name}`TauCeti.orthonormal_normalizedChebyshevTLp`; completeness needs the
+*function-level* moment-determinacy theorem
+{name}`TauCeti.ae_eq_zero_of_forall_moment_eq_zero_of_exists_integrable_exp` (a vector of
+$`L^2(\operatorname{measureT})` orthogonal to every monomial is a.e. $`0`). That theorem asks only
+for a _single_ positive rate $`a` with $`e^{a|x|}` integrable, which is free here: the Chebyshev
+measure has compact support $`[-1,1]`, so $`e^{|x|}` is integrable against it and $`a = 1` works.
 
 The bridge from mode-orthogonality to monomial-orthogonality is
-`TauCeti.inner_polynomialEvalChebyshevLp_eq_zero`.
+{name}`TauCeti.inner_polynomialEvalChebyshevLp_eq_zero`.
 
 ## Main statements
 
-* `TauCeti.chebyshevTHilbertBasis` — the Chebyshev `T` Hilbert basis of `L²(measureT)`.
-* `TauCeti.coe_chebyshevTHilbertBasis` — the anti-vacuity pin: the `n`-th basis vector is the
-  normalized mode `Tₙ/√‖Tₙ‖²`.
+* {forward}`TauCeti.chebyshevTHilbertBasis` — the Chebyshev $`T` Hilbert basis of
+  $`L^2(\operatorname{measureT})`.
+* {forward}`TauCeti.coe_chebyshevTHilbertBasis` — the anti-vacuity pin: the $`n`-th basis vector is
+  the normalized mode $`T_n/\sqrt{\|T_n\|^2}`.
 -/
 
 public section
@@ -40,10 +45,11 @@ open MeasureTheory Polynomial Polynomial.Chebyshev
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- **Monomial-orthogonality from mode-orthogonality.** A vector of `L²(measureT)` orthogonal to
-every normalized Chebyshev mode has every scalar-cast monomial moment `∫ (x : 𝕜)ⁿ · g` vanishing.
-This threads `inner_polynomialEvalChebyshevLp_eq_zero` (orthogonality to every polynomial
-evaluation) through the `L²` inner product at `q = Xⁿ`. -/
+/-- *Monomial-orthogonality from mode-orthogonality.* A vector of $`L^2(\operatorname{measureT})`
+orthogonal to every normalized Chebyshev mode has every scalar-cast monomial moment
+$`\int x^n \cdot g` (with $`x` cast to $`𝕜`) vanishing. This threads
+{name}`inner_polynomialEvalChebyshevLp_eq_zero` (orthogonality to every polynomial evaluation)
+through the $`L^2` inner product at $`q = X^n`. -/
 theorem monomial_moment_measureT_eq_zero (g : Lp 𝕜 2 measureT)
     (hmode : ∀ n, inner 𝕜 g (normalizedChebyshevTLp 𝕜 n) = 0) (n : ℕ) :
     ∫ x, (algebraMap ℝ 𝕜 x) ^ n * g x ∂measureT = 0 := by
@@ -61,9 +67,9 @@ theorem monomial_moment_measureT_eq_zero (g : Lp 𝕜 2 measureT)
     RCLike.algebraMap_eq_ofReal, RCLike.conj_ofReal, RCLike.ofReal_pow]
   ring
 
-/-- **Completeness of the Chebyshev family.** The orthogonal complement of the span of the
+/-- *Completeness of the Chebyshev family.* The orthogonal complement of the span of the
 normalized modes is trivial: a vector orthogonal to all of them has vanishing monomial moments and
-is therefore a.e. `0` by moment determinacy. -/
+is therefore a.e. $`0` by moment determinacy. -/
 theorem orthogonal_span_normalizedChebyshevTLp_eq_bot :
     (Submodule.span 𝕜 (Set.range (normalizedChebyshevTLp 𝕜)))ᗮ = ⊥ := by
   rw [Submodule.eq_bot_iff]
@@ -82,15 +88,16 @@ theorem orthogonal_span_normalizedChebyshevTLp_eq_bot :
     (Lp.memLp g) (monomial_moment_measureT_eq_zero 𝕜 g hmode)
   exact (Lp.eq_zero_iff_ae_eq_zero).mpr hae
 
-/-- **The Chebyshev `T` polynomials are a Hilbert basis of `L²(measureT)`.** Orthonormality is
-`orthonormal_normalizedChebyshevTLp`; completeness is
-`orthogonal_span_normalizedChebyshevTLp_eq_bot`. -/
+/-- *The Chebyshev {name}`T` polynomials are a Hilbert basis of $`L^2(\operatorname{measureT})`.*
+Orthonormality is {name}`orthonormal_normalizedChebyshevTLp`; completeness is
+{name}`orthogonal_span_normalizedChebyshevTLp_eq_bot`. -/
 noncomputable def chebyshevTHilbertBasis : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 measureT) :=
   HilbertBasis.mkOfOrthogonalEqBot orthonormal_normalizedChebyshevTLp
     (orthogonal_span_normalizedChebyshevTLp_eq_bot 𝕜)
 
-/-- **The basis vectors are the normalized Chebyshev modes.** Without this the construction would
-only exhibit *some* Hilbert basis of `L²(measureT)`; here each vector is pinned to `Tₙ/√‖Tₙ‖²`. -/
+/-- *The basis vectors are the normalized Chebyshev modes.* Without this the construction would only
+exhibit _some_ Hilbert basis of $`L^2(\operatorname{measureT})`; here each vector is pinned to
+$`T_n/\sqrt{\|T_n\|^2}`. -/
 @[simp]
 theorem coe_chebyshevTHilbertBasis :
     ⇑(chebyshevTHilbertBasis 𝕜) = normalizedChebyshevTLp 𝕜 :=

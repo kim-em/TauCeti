@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of antitone sequences with geometric block decay
 
-If an antitone real sequence `u` satisfies `u (k * T) ≤ 2⁻ᵏ` for every `k`, then on each block
-`[k T, (k + 1) T)` it is at most `2⁻ᵏ`, so its partial sums are at most `T Σ_k 2⁻ᵏ ≤ 2 T`. This
-is the shape of the bound on the distance between starts of a Markov chain under a mixing-time
-bound.
+If an antitone real sequence $`u` satisfies $`u(k \cdot T) \le 2^{-k}` for every $`k`, then on each
+block $`[k T, (k + 1) T)` it is at most $`2^{-k}`, so its partial sums are at most
+$`T \Sigma_k 2^{-k} \le 2 T`. This is the shape of the bound on the distance between starts of a
+Markov chain under a mixing-time bound.
 
 ## Main results
 
-* `Antitone.sum_range_le_of_le_half_pow`: the partial sums are at most `2 T`.
-* `Antitone.summable_of_le_half_pow`: a nonnegative such sequence is summable.
-* `Antitone.tsum_le_of_le_half_pow`: its sum is at most `2 T`.
+* {forward}`Antitone.sum_range_le_of_le_half_pow`: the partial sums are at most $`2 T`.
+* {forward}`Antitone.summable_of_le_half_pow`: a nonnegative such sequence is summable.
+* {forward}`Antitone.tsum_le_of_le_half_pow`: its sum is at most $`2 T`.
 -/
 
 public section
 
 open Finset
 
-/-- **Block decay bounds the partial sums.** If `u` is antitone and `u (k * T) ≤ 2⁻ᵏ` for every
-`k`, then the partial sums of `u` are at most `2 T`. For `T = 0` the hypothesis forces `u ≤ 0`. -/
+/-- *Block decay bounds the partial sums.* If {lean}`u` is antitone and $`u(k \cdot T) \le 2^{-k}`
+for every $`k`, then the partial sums of {lean}`u` are at most $`2 T`. For $`T = 0` the hypothesis
+forces $`u \le 0`. -/
 theorem Antitone.sum_range_le_of_le_half_pow {u : ℕ → ℝ} (hu : Antitone u) {T : ℕ}
     (hT : ∀ k, u (k * T) ≤ (1 / 2) ^ k) (n : ℕ) :
     ∑ t ∈ range n, u t ≤ 2 * T := by
@@ -56,14 +60,14 @@ theorem Antitone.sum_range_le_of_le_half_pow {u : ℕ → ℝ} (hu : Antitone u)
     _ ≤ T * 2 := mul_le_mul_of_nonneg_left (sum_geometric_two_le n) (Nat.cast_nonneg T)
     _ = 2 * T := mul_comm _ _
 
-/-- **Block decay gives a summable sequence.** If `u` is antitone and nonnegative and
-`u (k * T) ≤ 2⁻ᵏ` for every `k`, then `u` is summable. -/
+/-- *Block decay gives a summable sequence.* If {lean}`u` is antitone and nonnegative and
+$`u(k \cdot T) \le 2^{-k}` for every $`k`, then {lean}`u` is summable. -/
 theorem Antitone.summable_of_le_half_pow {u : ℕ → ℝ} (hu : Antitone u) (h0 : ∀ t, 0 ≤ u t)
     {T : ℕ} (hT : ∀ k, u (k * T) ≤ (1 / 2) ^ k) : Summable u :=
   summable_of_sum_range_le h0 (hu.sum_range_le_of_le_half_pow hT)
 
-/-- **Block decay bounds the sum.** If `u` is antitone and `u (k * T) ≤ 2⁻ᵏ` for every `k`, then
-`Σ_t u t ≤ 2 T` (the sum is the junk value `0` if `u` is not summable). -/
+/-- *Block decay bounds the sum.* If {lean}`u` is antitone and $`u(k \cdot T) \le 2^{-k}` for every
+$`k`, then $`\Sigma_t u t \le 2 T` (the sum is the junk value $`0` if {lean}`u` is not summable). -/
 theorem Antitone.tsum_le_of_le_half_pow {u : ℕ → ℝ} (hu : Antitone u) {T : ℕ}
     (hT : ∀ k, u (k * T) ≤ (1 / 2) ^ k) : ∑' t, u t ≤ 2 * T := by
   by_cases hs : Summable u

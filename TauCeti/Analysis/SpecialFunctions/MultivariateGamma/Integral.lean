@@ -10,60 +10,66 @@ public import TauCeti.Analysis.SpecialFunctions.MultivariateGamma.Cholesky
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Cholesky
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Congruence
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multivariate Gamma function as a cone integral
 
-The multivariate Gamma function `TauCeti.multivariateGamma p a` is the value of the integral of
-`(det A) ^ (a - (p + 1) / 2) * exp (-trace A)` over the cone of positive-definite symmetric
-`p × p` matrices, taken against `TauCeti.symmetricLebesgue p`. This file proves that identity,
-for `(p - 1) / 2 < a` in every dimension and for every `a` in dimension zero, where the cone is a
-single point and both sides are `1`. It also computes how the integral depends on a scale matrix:
-weighting the exponential by an inverse positive-definite scale `T`, so that the integrand becomes
-`(det A) ^ (a - (p + 1) / 2) * exp (-trace (T⁻¹ * A))`, multiplies the integral by `(det T) ^ a`.
+The multivariate Gamma function {forward_lean}`TauCeti.multivariateGamma p a` is the value of the
+integral of $`(\det A)^{a - (p + 1) / 2} \exp(-\operatorname{trace}(A))` over the cone of
+positive-definite symmetric $`p \times p` matrices, taken against
+{forward_lean}`TauCeti.symmetricLebesgue p`. This file proves that identity, for $`(p - 1) / 2 < a`
+in every dimension and for every $`a` in dimension zero, where the cone is a single point and both
+sides are $`1`. It also computes how the integral depends on a scale matrix: weighting the
+exponential by an inverse positive-definite scale $`T`, so that the integrand becomes
+$`(\det A)^{a - (p + 1) / 2} \exp(-\operatorname{trace}(T^{-1} A))`, multiplies the integral by
+$`(\det T)^a`.
 
-The normalization of the reference measure is part of these identities, not a convention that can
-be changed afterwards, which is why this file, unlike the elementary theory of
-`multivariateGamma`, depends on the measure theory of the symmetric matrices: the same integral
-against a differently scaled reference measure has a different value, and it is this one that the
-Wishart normalizing constant uses.
+The normalization of the reference measure is part of these identities, not a convention that can be
+changed afterwards, which is why this file, unlike the elementary theory of
+{forward_lean (ns := TauCeti)}`multivariateGamma`, depends on the measure theory of the symmetric
+matrices: the same integral against a differently scaled reference measure has a different value,
+and it is this one that the Wishart normalizing constant uses.
 
 The unscaled integral is the Cholesky change of variables, which turns the cone integral into the
 integral over the positive-diagonal lower-triangular coordinates, where the integrand factorizes
 into one-dimensional Gamma and Gaussian integrals. Both the lower-integral and the Bochner form
 are recorded, together with the integrability of the integrand on the cone: a density defined by
-`MeasureTheory.Measure.withDensity` is normalized by the first and integrated against by the
+{name}`MeasureTheory.Measure.withDensity` is normalized by the first and integrated against by the
 others.
 
-The scale identity is a congruence change of variables: writing `T = C * Cᵀ`, the map
-`A ↦ C * A * Cᵀ` preserves the cone, carries the plain exponential weight to the weighted one,
-and contributes the Jacobian `|det C| ^ (p + 1)`; the two determinant powers combine to
-`(det T) ^ a`. It is proved for every real `a`, with no convergence hypothesis on either side.
+The scale identity is a congruence change of variables: writing $`T = C \cdot C^T`, the map
+$`A \mapsto C \cdot A \cdot C^T` preserves the cone, carries the plain exponential weight to the
+weighted one, and contributes the Jacobian $`|\det C|^{p + 1}`; the two determinant powers combine
+to $`(\det T)^a`. It is proved for every real $`a`, with no convergence hypothesis on either side.
 Together with the unscaled integral it fixes the normalizing constant of a Wishart density with
-scale matrix `S`, whose exponential weight is `exp (-trace (S⁻¹ * A) / 2)` and hence has scale
-`2 • S`.
+scale matrix $`S`, whose exponential weight is $`\exp(-\operatorname{trace}(S^{-1} \cdot A) / 2)`
+and hence has scale $`2 \cdot S`.
 
 ## Main results
 
-* `TauCeti.integral_posDef_multivariateGamma` — the cone integral;
-* `TauCeti.lintegral_posDef_multivariateGamma` — its lower-integral form;
-* `TauCeti.integrableOn_posDef_det_rpow_mul_exp_neg_trace` — integrability on the cone;
-* `TauCeti.integral_posDef_multivariateGamma_zero` — the cone integral in dimension zero, where
-  no hypothesis on the shape parameter is needed;
-* `Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul` and
-  `Matrix.PosDef.integral_det_rpow_mul_exp_neg_trace_inv_mul` — an inverse positive-definite
-  scale `T` in the exponential weight multiplies the cone integral by `(det T) ^ a`;
-* `Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul_div_two` and
-  `Matrix.PosDef.integral_det_rpow_mul_exp_neg_trace_inv_mul_div_two` — the same statement in
-  the halved form `exp (-trace (S⁻¹ * A) / 2)` used by the Wishart densities, where the factor
-  is `2 ^ (p * a) * (det S) ^ a`;
-* `Matrix.PosDef.integrableOn_posDef_det_rpow_mul_exp_neg_trace_mul` — integrability on the cone
-  of the integrand weighted by an arbitrary positive-definite `B`.
+* {forward}`TauCeti.integral_posDef_multivariateGamma` — the cone integral;
+* {forward}`TauCeti.lintegral_posDef_multivariateGamma` — its lower-integral form;
+* {forward}`TauCeti.integrableOn_posDef_det_rpow_mul_exp_neg_trace` — integrability on the cone;
+* {forward}`TauCeti.integral_posDef_multivariateGamma_zero` — the cone integral in dimension zero,
+  where no hypothesis on the shape parameter is needed;
+* {forward}`Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul` and
+  {forward}`Matrix.PosDef.integral_det_rpow_mul_exp_neg_trace_inv_mul` — an inverse
+  positive-definite scale $`T` in the exponential weight multiplies the cone integral by
+  $`(\det T)^a`;
+* {forward}`Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul_div_two` and
+  {forward}`Matrix.PosDef.integral_det_rpow_mul_exp_neg_trace_inv_mul_div_two` — the same statement
+  in the halved form $`\exp(-\operatorname{trace}(S^{-1} \cdot A) / 2)` used by the Wishart
+  densities, where the factor is $`2^{p \cdot a} \cdot (\det S)^a`;
+* {forward}`Matrix.PosDef.integrableOn_posDef_det_rpow_mul_exp_neg_trace_mul` — integrability on the
+  cone of the integrand weighted by an arbitrary positive-definite $`B`.
 
 ## References
 
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, Chapter 5.
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Section 2.1.
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, Chapter 5.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Section 2.1.
 -/
 
 public section
@@ -78,9 +84,9 @@ namespace TauCeti
 
 variable {p : ℕ} {a : ℝ}
 
-/-- The cone integral that characterizes `Γ_p`, in dimension zero: the symmetric `0 × 0` matrices
-form a single point, which is positive definite and has determinant `1` and trace `0`, and
-`symmetricLebesgue 0` is the Dirac measure there. Both sides are `1`, so unlike the
+/-- The cone integral that characterizes $`\Gamma_p`, in dimension zero: the symmetric $`0 \times 0`
+matrices form a single point, which is positive definite and has determinant $`1` and trace $`0`,
+and {lean}`symmetricLebesgue 0` is the Dirac measure there. Both sides are $`1`, so unlike the
 positive-dimensional identity this one needs no hypothesis on the shape parameter. -/
 theorem integral_posDef_multivariateGamma_zero (a : ℝ) :
     ∫ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin 0) (Fin 0) ℝ) |
@@ -104,10 +110,10 @@ private theorem det_rpow_mul_exp_neg_trace_nonneg (x : lowerTriangle p → ℝ) 
   rw [Matrix.det_mul, Matrix.det_transpose]
   exact mul_self_nonneg _
 
-/-- **The multivariate Gamma integral**, in lower-integral form: the integral of
-`(det A) ^ (a - (p + 1) / 2) * exp (-trace A)` over the positive-definite cone against
-`TauCeti.symmetricLebesgue p` is `Γ_p(a)`. This is the form that normalizes a density defined by
-`MeasureTheory.Measure.withDensity`. -/
+/-- *The multivariate Gamma integral*, in lower-integral form: the integral of
+$`(\det A)^{a - (p + 1) / 2} \exp(-\operatorname{trace}(A))` over the positive-definite cone against
+{lean}`TauCeti.symmetricLebesgue p` is $`\Gamma_p(a)`. This is the form that normalizes a density
+defined by {name}`MeasureTheory.Measure.withDensity`. -/
 theorem lintegral_posDef_multivariateGamma (ha : ((p : ℝ) - 1) / 2 < a) :
     ∫⁻ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef},
@@ -140,8 +146,9 @@ theorem lintegral_posDef_multivariateGamma (ha : ((p : ℝ) - 1) / 2 < a) :
       (integrableOn_lowerTriangle_det_rpow_mul_exp_neg_trace fun _ ↦ ha) hnonneg,
     integral_lowerTriangle_det_rpow_mul_exp_neg_trace fun _ ↦ ha]
 
-/-- For `((p : ℝ) - 1) / 2 < a` the integrand `(det A) ^ (a - (p + 1) / 2) * exp (-trace A)` is
-integrable over the positive-definite cone against `TauCeti.symmetricLebesgue p`. -/
+/-- For $`((p : \mathbb{R}) - 1) / 2 < a` the integrand
+$`(\det A)^{a - (p + 1) / 2} \exp(-\operatorname{trace}(A))` is integrable over the
+positive-definite cone against {lean}`TauCeti.symmetricLebesgue p`. -/
 theorem integrableOn_posDef_det_rpow_mul_exp_neg_trace (ha : ((p : ℝ) - 1) / 2 < a) :
     IntegrableOn (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
         (A : Matrix (Fin p) (Fin p) ℝ).det ^ (a - ((p : ℝ) + 1) / 2) *
@@ -162,9 +169,9 @@ theorem integrableOn_posDef_det_rpow_mul_exp_neg_trace (ha : ((p : ℝ) - 1) / 2
   rw [hasFiniteIntegral_iff_eNorm, henorm]
   exact ENNReal.ofReal_lt_top
 
-/-- **The multivariate Gamma integral.** For `((p : ℝ) - 1) / 2 < a`, the integral of
-`(det A) ^ (a - (p + 1) / 2) * exp (-trace A)` over the cone of positive-definite symmetric
-`p × p` matrices, against `TauCeti.symmetricLebesgue p`, is `Γ_p(a)`. -/
+/-- *The multivariate Gamma integral.* For $`((p : \mathbb{R}) - 1) / 2 < a`, the integral of
+$`(\det A)^{a - (p + 1) / 2} \exp(-\operatorname{trace}(A))` over the cone of positive-definite
+symmetric $`p \times p` matrices, against {lean}`TauCeti.symmetricLebesgue p`, is $`\Gamma_p(a)`. -/
 theorem integral_posDef_multivariateGamma (ha : ((p : ℝ) - 1) / 2 < a) :
     ∫ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef},
@@ -189,7 +196,8 @@ open TauCeti
 
 open scoped ENNReal Matrix
 
-/-- Congruence by `C` multiplies the determinant of a symmetric matrix by `det (C * Cᵀ)`. -/
+/-- Congruence by {lean}`C` multiplies the determinant of a symmetric matrix by
+$`\det (C \cdot C^T)`. -/
 private theorem det_coe_symmetricCongruence {C : Matrix.GeneralLinearGroup (Fin p) ℝ}
     (hC : (C : Matrix (Fin p) (Fin p) ℝ) * (C : Matrix (Fin p) (Fin p) ℝ)ᵀ = T)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -199,8 +207,8 @@ private theorem det_coe_symmetricCongruence {C : Matrix.GeneralLinearGroup (Fin 
   rw [Matrix.GeneralLinearGroup.det_symmetricCongruence_apply, ← hC, Matrix.det_mul,
     Matrix.det_transpose, sq]
 
-/-- The specialization of `Matrix.GeneralLinearGroup.trace_inv_mul_symmetricCongruence_apply` to
-a scale `T` presented as `C * Cᵀ`. -/
+/-- The specialization of {name}`Matrix.GeneralLinearGroup.trace_inv_mul_symmetricCongruence_apply`
+to a scale {lean}`T` presented as $`C \cdot C^T`. -/
 private theorem trace_inv_mul_coe_symmetricCongruence
     {C : Matrix.GeneralLinearGroup (Fin p) ℝ}
     (hC : (C : Matrix (Fin p) (Fin p) ℝ) * (C : Matrix (Fin p) (Fin p) ℝ)ᵀ = T)
@@ -210,8 +218,8 @@ private theorem trace_inv_mul_coe_symmetricCongruence
       Matrix (Fin p) (Fin p) ℝ)).trace = (A : Matrix (Fin p) (Fin p) ℝ).trace := by
   rw [← hC, Matrix.GeneralLinearGroup.trace_inv_mul_symmetricCongruence_apply]
 
-/-- The Jacobian `|det C| ^ (p + 1)` of the congruence combines with the determinant factor
-`(det T) ^ (a - (p + 1) / 2)` picked up by the integrand to give `(det T) ^ a`. -/
+/-- The Jacobian $`|\det C|^{p + 1}` of the congruence combines with the determinant factor
+{lean}`(det T) ^ (a - (p + 1) / 2)` picked up by the integrand to give {lean}`(det T) ^ a`. -/
 private theorem abs_det_pow_mul_det_rpow {C : Matrix.GeneralLinearGroup (Fin p) ℝ}
     (hC : (C : Matrix (Fin p) (Fin p) ℝ) * (C : Matrix (Fin p) (Fin p) ℝ)ᵀ = T)
     (hT : T.PosDef) (a : ℝ) :
@@ -227,7 +235,7 @@ private theorem abs_det_pow_mul_det_rpow {C : Matrix.GeneralLinearGroup (Fin p) 
   push_cast
   ring_nf
 
-/-- The integrand with scale `T` at a congruence image, on the positive-definite cone. -/
+/-- The integrand with scale {lean}`T` at a congruence image, on the positive-definite cone. -/
 private theorem integrand_symmetricCongruence {C : Matrix.GeneralLinearGroup (Fin p) ℝ}
     (hC : (C : Matrix (Fin p) (Fin p) ℝ) * (C : Matrix (Fin p) (Fin p) ℝ)ᵀ = T)
     (hT : T.PosDef) (a : ℝ) {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -244,8 +252,8 @@ private theorem integrand_symmetricCongruence {C : Matrix.GeneralLinearGroup (Fi
   rw [det_coe_symmetricCongruence hC, trace_inv_mul_coe_symmetricCongruence hC,
     Real.mul_rpow hT.det_pos.le hA.det_pos.le, mul_assoc]
 
-/-- The halved Wishart integrand with scale `S` is the plain integrand for the doubled scale
-`2 • S`: doubling the scale halves the trace against its inverse. -/
+/-- The halved Wishart integrand with scale {lean}`S` is the plain integrand for the doubled scale
+$`2 \cdot S`: doubling the scale halves the trace against its inverse. -/
 private theorem integrand_two_smul (hS : S.PosDef) (a : ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     (A : Matrix (Fin p) (Fin p) ℝ).det ^ (a - ((p : ℝ) + 1) / 2) *
@@ -259,10 +267,10 @@ private theorem integrand_two_smul (hS : S.PosDef) (a : ℝ)
     ring
   rw [htrace, neg_div]
 
-/-- **The scale matrix in the cone integral.** For a positive-definite `T`, weighting the
-exponential in the cone integral by the inverse scale `T⁻¹` multiplies the integral by
-`(det T) ^ a`. Lower integration is defined for every real `a`, so the identity carries no
-convergence hypothesis. -/
+/-- *The scale matrix in the cone integral.* For a positive-definite {lean}`T`, weighting the
+exponential in the cone integral by the inverse scale $`T^{-1}` multiplies the integral by
+{lean}`(det T) ^ a`. Lower integration is defined for every real {lean}`a`, so the identity carries
+no convergence hypothesis. -/
 theorem lintegral_det_rpow_mul_exp_neg_trace_inv_mul (hT : T.PosDef) (a : ℝ) :
     ∫⁻ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef},
@@ -293,9 +301,9 @@ theorem lintegral_det_rpow_mul_exp_neg_trace_inv_mul (hT : T.PosDef) (a : ℝ) :
   symm
   rw [← hJmul, mul_assoc, key, ← mul_assoc, ENNReal.mul_inv_cancel hJne hJtop, one_mul]
 
-/-- The Bochner form of `Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul`: an inverse
-positive-definite scale `T` in the exponential weight multiplies the cone integral by
-`(det T) ^ a`. -/
+/-- The Bochner form of {name}`Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul`: an
+inverse positive-definite scale {lean}`T` in the exponential weight multiplies the cone integral by
+{lean}`(det T) ^ a`. -/
 theorem integral_det_rpow_mul_exp_neg_trace_inv_mul (hT : T.PosDef) (a : ℝ) :
     ∫ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef},
@@ -319,9 +327,10 @@ theorem integral_det_rpow_mul_exp_neg_trace_inv_mul (hT : T.PosDef) (a : ℝ) :
   rw [← abs_det_pow_mul_det_rpow hC hT a, mul_assoc, key, ← mul_assoc,
     mul_inv_cancel₀ hJpos.ne', one_mul]
 
-/-- The halved form of `Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul` used by the
-Wishart densities, whose exponential weight is `exp (-trace (S⁻¹ * A) / 2)`: the scale is then
-`2 • S` and the factor is `2 ^ (p * a) * (det S) ^ a`. -/
+/-- The halved form of {name}`Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul` used by
+the Wishart densities, whose exponential weight is
+$`\exp(-\operatorname{trace}(S^{-1} \cdot A) / 2)`: the scale is then $`2 \cdot S` and the factor is
+{lean}`2 ^ (p * a) * (det S) ^ a`. -/
 theorem lintegral_det_rpow_mul_exp_neg_trace_inv_mul_div_two (hS : S.PosDef) (a : ℝ) :
     ∫⁻ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef},
@@ -341,7 +350,7 @@ theorem lintegral_det_rpow_mul_exp_neg_trace_inv_mul_div_two (hS : S.PosDef) (a 
     fun A _ => by rw [integrand_two_smul hS a A]
 
 /-- The Bochner form of
-`Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul_div_two`. -/
+{name}`Matrix.PosDef.lintegral_det_rpow_mul_exp_neg_trace_inv_mul_div_two`. -/
 theorem integral_det_rpow_mul_exp_neg_trace_inv_mul_div_two (hS : S.PosDef) (a : ℝ) :
     ∫ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef},
@@ -360,10 +369,11 @@ theorem integral_det_rpow_mul_exp_neg_trace_inv_mul_div_two (hS : S.PosDef) (a :
   exact setIntegral_congr_fun (measurableSet_posDefMatrix p)
     fun A _ => by rw [integrand_two_smul hS a A]
 
-/-- With a positive-definite weight `B` in the exponential term, the cone integrand is still
+/-- With a positive-definite weight {lean}`B` in the exponential term, the cone integrand is still
 integrable in the classical range of the shape parameter; this is the converse of
-`TauCeti.not_integrableOn_posDef_det_rpow_mul_exp_neg_trace_mul`. Weighting by `B` amounts to the
-scale `B⁻¹`, so the integral is finite for the same reason the unweighted one is. -/
+{name (scope := "TauCeti.Analysis.SpecialFunctions.MultivariateGamma.Divergence")}`TauCeti.not_integrableOn_posDef_det_rpow_mul_exp_neg_trace_mul`.
+Weighting by {lean}`B` amounts to the scale $`B^{-1}`, so the integral is finite for the same reason
+the unweighted one is. -/
 theorem integrableOn_posDef_det_rpow_mul_exp_neg_trace_mul (hB : B.PosDef)
     (ha : ((p : ℝ) - 1) / 2 < a) :
     IntegrableOn (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>

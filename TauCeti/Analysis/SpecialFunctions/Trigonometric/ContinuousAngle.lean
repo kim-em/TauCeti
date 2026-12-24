@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Set.Card
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 
+set_option doc.verso true
+
 /-!
 # Variation of a continuous real angle
 
@@ -18,7 +20,8 @@ argument by the zeros of the real part.
 
 ## References
 
-* Axiom Math, [`ZetaZerosV2`, `ArgumentVariation.lean`](https://github.com/AxiomMath/ZetaZerosV2/blob/1d7edeb4e67096f9da1b37cd4b763e8b73886655/ZetaZeros/ZeroCount/ArgumentVariation.lean#L148-L224)
+* Axiom Math, [ZetaZerosV2,
+  `ArgumentVariation.lean`](https://github.com/AxiomMath/ZetaZerosV2/blob/1d7edeb4e67096f9da1b37cd4b763e8b73886655/ZetaZeros/ZeroCount/ArgumentVariation.lean#L148-L224)
   (prior formalization of the sign-change count).
 -/
 

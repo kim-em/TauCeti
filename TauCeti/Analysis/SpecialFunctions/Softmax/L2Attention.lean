@@ -12,94 +12,109 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.Algebra.BigOperators.Module
 import TauCeti.Analysis.Calculus.FDeriv.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # L2 self-attention with tied query and key weights
 
-L2 self-attention replaces the dot-product scores of attention by negated squared distances. For
-a sequence of tokens, the rows `x_j` of `X : n → d → ℝ`, and a tied query-key matrix
-`W : Matrix d k ℝ` with `m = card k` columns, the weights of row `i` are
-`P_i· = softmax (j ↦ -‖(x_i - x_j)ᵀ W‖² / √m)`, with the Euclidean norm on `k → ℝ`, and the head
-sends `X` to `P X A` with `A = W Wᵀ / √m`. Several heads are combined by multiplying each head
-by a value matrix `W_V^h`, concatenating the results and multiplying by an output matrix `W_O`.
+L2 self-attention replaces the dot-product scores of attention by negated squared distances. For a
+sequence of tokens, the rows $`x_j` of $`X : n \to d \to \mathbb{R}`, and a tied query-key matrix
+$`W : \operatorname{Matrix}(d, k, \mathbb{R})` with $`m = \operatorname{card} k` columns, the
+weights of row $`i` are
+$`P_{i\cdot} = \operatorname{softmax}(j \mapsto -\|(x_i - x_j)^T W\|^2 / \sqrt{m})`, with the
+Euclidean norm on $`k \to \mathbb{R}`, and the head sends $`X` to $`P X A` with
+$`A = W W^T / \sqrt{m}`. Several heads are combined by multiplying each head by a value matrix
+$`W_V^h`, concatenating the results and multiplying by an output matrix $`W_O`.
 
 Unlike dot-product self-attention, this map is Lipschitz for the sup norm, with a constant that
-grows like `log N` in the number `N` of tokens (Kim–Papamakarios–Mnih, Theorem 3.2). This file
-sets up the maps and proves that bound. The derivative of the head is computed in covariance
-form. Its covariance and cross terms are `2 h_iᵀ A Cov_i A` and
-`2 Σ_j P_ij h_jᵀ A (x_i - x_j)(x_j - μ_i)ᵀ A` (notation below). The largest absolute row sum
-`‖·‖∞` (`Matrix.maxAbsRowSum`) of the matrix `A Cov_i A`, and the `P_ij`-weighted mean over `j`
-of that of `A (x_j - μ_i)(x_i - x_j)ᵀ A`, are each at most `‖W‖∞ ‖Wᵀ‖∞` times the weighted
-mean `Σ_j P_ij (x_i - x_j)ᵀ A (x_i - x_j)` of the scaled squared distances. These are the
-squared distances `‖y_i - y_j‖²` of the scaled projected tokens `y_j = x_jᵀ W / m^{1/4}`, and
-by the Gaussian-weight bound `TauCeti.sum_exp_neg_div_mul_le` their weighted mean is at most
-`c` whenever `N - 1 ≤ c e^{c + 1}`. So each of the two terms has sup norm at most
-`2c ‖W‖∞ ‖Wᵀ‖∞ ‖H‖`, and for `N ≥ 1` the head has derivative of sup-norm operator norm at most
-`(4c + 1/√m) ‖W‖∞ ‖Wᵀ‖∞`; assembling the heads costs
-`‖W_Oᵀ‖∞ max_h ‖(W_V^h)ᵀ‖∞`, and the mean value inequality turns the derivative bound into a
-Lipschitz constant. For `N = 0` the maps are constant; the bounds are stated for the nonnegative
-part (`Real.toNNReal`) of these constants, so that they hold for every `N`.
+grows like $`\log N` in the number $`N` of tokens (Kim–Papamakarios–Mnih, Theorem 3.2). This file
+sets up the maps and proves that bound. The derivative of the head is computed in covariance form.
+Its covariance and cross terms are $`2 h_i^T A \operatorname{Cov}_i A` and
+$`2 \Sigma_j P_{ij} h_j^T A (x_i - x_j)(x_j - \mu_i)^T A` (notation below). The largest absolute row
+sum $`\|\cdot\|\infty` ({name}`Matrix.maxAbsRowSum`) of the matrix $`A \operatorname{Cov}_i A`, and
+the $`P_{ij}`-weighted mean over $`j` of that of $`A (x_j - \mu_i)(x_i - x_j)^T A`, are each at most
+$`\|W\|\infty \|W^T\|\infty` times the weighted mean $`\Sigma_j P_{ij} (x_i - x_j)^T A (x_i - x_j)`
+of the scaled squared distances. These are the squared distances $`\|y_i - y_j\|^2` of the scaled
+projected tokens $`y_j = x_j^T W / m^{1/4}`, and by the Gaussian-weight bound
+{name}`TauCeti.sum_exp_neg_div_mul_le` their weighted mean is at most $`c` whenever
+$`N - 1 \le c e^{c + 1}`. So each of the two terms has sup norm at most
+$`2c \|W\|\infty \|W^T\|\infty \|H\|`, and for $`N \ge 1` the head has derivative of sup-norm
+operator norm at most $`(4c + 1/\sqrt{m}) \|W\|\infty \|W^T\|\infty`; assembling the heads costs
+$`\|W_O^T\|\infty \max_h \|(W_V^h)^T\|\infty`, and the mean value inequality turns the derivative
+bound into a Lipschitz constant. For $`N = 0` the maps are constant; the bounds are stated for the
+nonnegative part ({name}`Real.toNNReal`) of these constants, so that they hold for every $`N`.
 
-With `μ_i = Σ_j P_ij x_j` the mean of the tokens under the weights of row `i`, the derivative of
-the head in the direction `H` (rows `h_j`) is, in row `i`, the row vector
-`(Σ_j P_ij h_jᵀ + 2 h_iᵀ A Cov_i + 2 Σ_j P_ij (h_jᵀ A (x_i - x_j)) (x_j - μ_i)ᵀ) A`, where
-`h_iᵀ A Cov_i = Σ_j P_ij (h_iᵀ A (x_j - μ_i)) (x_j - μ_i)ᵀ` is the covariance of the tokens
-under the weights of row `i` applied to `h_iᵀ A`. As a Jacobian acting on column vectors, the
-block of row `i` with respect to `x_i` is `2 A Cov_i A + P_ii A`, and with respect to `x_j`,
-`j ≠ i`, it is `2 P_ij A (x_j - μ_i) (x_i - x_j)ᵀ A + P_ij A`.
+With $`\mu_i = \Sigma_j P_{ij} x_j` the mean of the tokens under the weights of row $`i`, the
+derivative of the head in the direction $`H` (rows $`h_j`) is, in row $`i`, the row vector
+$`(\Sigma_j P_{ij} h_j^T + 2 h_i^T A \operatorname{Cov}_i + 2 \Sigma_j P_{ij} (h_j^T A (x_i - x_j)) (x_j - \mu_i)^T) A`,
+where $`h_i^T A \operatorname{Cov}_i = \Sigma_j P_{ij} (h_i^T A (x_j - \mu_i)) (x_j - \mu_i)^T` is
+the covariance of the tokens under the weights of row $`i` applied to $`h_i^T A`. As a Jacobian
+acting on column vectors, the block of row $`i` with respect to $`x_i` is
+$`2 A \operatorname{Cov}_i A + P_{ii} A`, and with respect to $`x_j`, $`j \ne i`, it is
+$`2 P_{ij} A (x_j - \mu_i) (x_i - x_j)^T A + P_{ij} A`.
 
 ## Main definitions
 
-* `TauCeti.l2AttentionProbs`: the weights `P_i· = softmax (j ↦ -‖(x_i - x_j)ᵀ W‖² / √m)`.
-* `TauCeti.l2AttentionMatrix`: the matrix `A = W Wᵀ / √m`.
-* `TauCeti.l2AttentionMean`: the weighted mean `μ_i = Σ_j P_ij x_j` of the tokens.
-* `TauCeti.l2AttentionHead`: the head, row `i` being `μ_iᵀ A = Σ_j P_ij x_jᵀ A`.
-* `TauCeti.l2MultiHeadAttention`: the multi-head map
-  `X ↦ [f¹(X) W_V¹, …, f^H(X) W_V^H] W_O`, with `f^h` the head of `W_Q^h`.
-* `TauCeti.l2AttentionMeanDeriv`, `TauCeti.l2AttentionHeadDeriv`: the derivatives of the weighted
-  mean and of the head, as explicit continuous linear maps in covariance form.
-* `TauCeti.multiHeadCombine`: the continuous linear map assembling multi-head attention from the
-  outputs of its heads.
-* `TauCeti.l2MultiHeadAttentionBound`: the Lipschitz bound as a function of token count `N`,
-  with `c = gaussianWeightBound N`, the least admissible parameter for `N ≥ 1`. For points of
-  a nontrivial real normed space this is the sharp Gaussian second-moment bound by
-  `TauCeti.isGreatest_range_sum_exp_neg_norm_sub_sq_div_mul`.
+* {forward}`TauCeti.l2AttentionProbs`: the weights
+  $`P_{i\cdot} = \operatorname{softmax}(j \mapsto -\|(x_i - x_j)^T W\|^2 / \sqrt{m})`.
+* {forward}`TauCeti.l2AttentionMatrix`: the matrix $`A = W W^T / \sqrt{m}`.
+* {forward}`TauCeti.l2AttentionMean`: the weighted mean $`\mu_i = \Sigma_j P_{ij} x_j` of the
+  tokens.
+* {forward}`TauCeti.l2AttentionHead`: the head, row $`i` being
+  $`\mu_i^T A = \Sigma_j P_{ij} x_j^T A`.
+* {forward}`TauCeti.l2MultiHeadAttention`: the multi-head map
+  $`X \mapsto [f^1(X) W_V^1, \ldots, f^H(X) W_V^H] W_O`, with $`f^h` the head of $`W_Q^h`.
+* {forward}`TauCeti.l2AttentionMeanDeriv`, {forward}`TauCeti.l2AttentionHeadDeriv`: the derivatives
+  of the weighted mean and of the head, as explicit continuous linear maps in covariance form.
+* {forward}`TauCeti.multiHeadCombine`: the continuous linear map assembling multi-head attention
+  from the outputs of its heads.
+* {forward}`TauCeti.l2MultiHeadAttentionBound`: the Lipschitz bound as a function of token count
+  $`N`, with {forward_lean (ns := TauCeti)}`c = gaussianWeightBound N`, the least admissible
+  parameter for $`N \ge 1`. For points of a nontrivial real normed space this is the sharp Gaussian
+  second-moment bound by {name}`TauCeti.isGreatest_range_sum_exp_neg_norm_sub_sq_div_mul`.
 
 ## Main results
 
-* `TauCeti.l2AttentionProbs_eq_softmax`: the scores are the quadratic form of `A`,
-  `‖(x_i - x_j)ᵀ W‖² / √m = (x_i - x_j)ᵀ A (x_i - x_j)`.
-* `TauCeti.sum_l2AttentionProbs_mul_le`: the second moment
-  `Σ_j P_ij (x_i - x_j)ᵀ A (x_i - x_j)` is at most `c` whenever `N - 1 ≤ c e^{c + 1}`.
-* `TauCeti.hasFDerivAt_l2AttentionMean`, `TauCeti.hasFDerivAt_l2AttentionHead`,
-  `TauCeti.hasFDerivAt_l2MultiHeadAttention`: the derivatives of the weighted mean, of the head
-  and of the multi-head map.
-* `TauCeti.fderiv_l2AttentionMean_apply`, `TauCeti.fderiv_l2AttentionHead_apply`,
-  `TauCeti.fderiv_l2MultiHeadAttention_apply`: the same derivatives evaluated in a direction.
-* `TauCeti.maxAbsRowSum_l2AttentionMatrix_le`, `TauCeti.maxAbsRowSum_l2AttentionMatrix_mul_mul_le`:
-  `‖A‖∞ ≤ ‖W‖∞ ‖Wᵀ‖∞ / √m` and `‖A K A‖∞ ≤ ‖W‖∞ ‖Wᵀ K W‖∞ ‖Wᵀ‖∞ / m`.
-* `TauCeti.nnNorm_l2AttentionHeadDeriv_le`: whenever `N - 1 ≤ c e^{c + 1}`, the derivative of the
-  head has sup-norm operator norm at most the nonnegative part of `(4c + 1/√m) ‖W‖∞ ‖Wᵀ‖∞`, which
-  for `N ≥ 1` is that constant itself.
-* `TauCeti.nnNorm_multiHeadCombine_le`, `TauCeti.nnNorm_fderiv_l2MultiHeadAttention_le`: the
-  corresponding bounds for the assembly of the heads and for the multi-head map.
-* `TauCeti.lipschitzWith_l2MultiHeadAttention`: whenever `N - 1 ≤ c e^{c + 1}`, multi-head L2
-  self-attention is Lipschitz for the sup norm, with constant the nonnegative part of
-  `(4c + 1/√m) ‖W_Oᵀ‖∞ max_h ‖W_Q^h‖∞ ‖(W_Q^h)ᵀ‖∞ max_h ‖(W_V^h)ᵀ‖∞`.
-* `TauCeti.lipschitzWith_l2MultiHeadAttention_bound` takes `c = gaussianWeightBound N` without
-  a side condition, including for the empty token type.
-* `TauCeti.tendsto_gaussianWeightBound_sub_log_sub_log_log` gives the expansion
-  `c = log N - log (log N) - 1 + o(1)`.
-* `TauCeti.tendsto_l2MultiHeadAttentionBound_sub` gives the corresponding expansion for the
+* {forward}`TauCeti.l2AttentionProbs_eq_softmax`: the scores are the quadratic form of $`A`,
+  $`\|(x_i - x_j)^T W\|^2 / \sqrt{m} = (x_i - x_j)^T A (x_i - x_j)`.
+* {forward}`TauCeti.sum_l2AttentionProbs_mul_le`: the second moment
+  $`\Sigma_j P_{ij} (x_i - x_j)^T A (x_i - x_j)` is at most $`c` whenever $`N - 1 \le c e^{c + 1}`.
+* {forward}`TauCeti.hasFDerivAt_l2AttentionMean`, {forward}`TauCeti.hasFDerivAt_l2AttentionHead`,
+  {forward}`TauCeti.hasFDerivAt_l2MultiHeadAttention`: the derivatives of the weighted mean, of the
+  head and of the multi-head map.
+* {forward}`TauCeti.fderiv_l2AttentionMean_apply`, {forward}`TauCeti.fderiv_l2AttentionHead_apply`,
+  {forward}`TauCeti.fderiv_l2MultiHeadAttention_apply`: the same derivatives evaluated in a
+  direction.
+* {forward}`TauCeti.maxAbsRowSum_l2AttentionMatrix_le`,
+  {forward}`TauCeti.maxAbsRowSum_l2AttentionMatrix_mul_mul_le`:
+  $`\|A\|\infty \le \|W\|\infty \|W^T\|\infty / \sqrt{m}` and
+  $`\|A K A\|\infty \le \|W\|\infty \|W^T K W\|\infty \|W^T\|\infty / m`.
+* {forward}`TauCeti.nnNorm_l2AttentionHeadDeriv_le`: whenever $`N - 1 \le c e^{c + 1}`, the
+  derivative of the head has sup-norm operator norm at most the nonnegative part of
+  $`(4c + 1/\sqrt{m}) \|W\|\infty \|W^T\|\infty`, which for $`N \ge 1` is that constant itself.
+* {forward}`TauCeti.nnNorm_multiHeadCombine_le`,
+  {forward}`TauCeti.nnNorm_fderiv_l2MultiHeadAttention_le`: the corresponding bounds for the
+  assembly of the heads and for the multi-head map.
+* {forward}`TauCeti.lipschitzWith_l2MultiHeadAttention`: whenever $`N - 1 \le c e^{c + 1}`,
+  multi-head L2 self-attention is Lipschitz for the sup norm, with constant the nonnegative part of
+  $`(4c + 1/\sqrt{m}) \|W_O^T\|\infty \max_h \|W_Q^h\|\infty \|(W_Q^h)^T\|\infty \max_h \|(W_V^h)^T\|\infty`.
+* {forward}`TauCeti.lipschitzWith_l2MultiHeadAttention_bound` takes
+  {forward_lean (ns := TauCeti)}`c = gaussianWeightBound N` without a side condition, including for
+  the empty token type.
+* {name}`TauCeti.tendsto_gaussianWeightBound_sub_log_sub_log_log` gives the expansion
+  $`c = \log N - \log(\log N) - 1 + o(1)`.
+* {forward}`TauCeti.tendsto_l2MultiHeadAttentionBound_sub` gives the corresponding expansion for the
   whole bound at fixed weights. This concerns an upper bound, not the optimal Lipschitz
   constant of the attention map.
 
 ## References
 
-* H. Kim, G. Papamakarios and A. Mnih, *The Lipschitz constant of self-attention*, ICML 2021,
+* H. Kim, G. Papamakarios and A. Mnih, _The Lipschitz constant of self-attention_, ICML 2021,
   arXiv:2006.04710, Section 3.2 (the definition of L2 multi-head self-attention and Theorem 3.2)
   and Appendix F (equations (25) and (26) for the derivative of the head, Lemma F.2 for the second
-  moment of the weights and the inverse of `c ↦ c * exp (c + 1)`, Lemmas F.3 and F.4 and
+  moment of the weights and the inverse of $`c \mapsto c \cdot \exp (c + 1)`, Lemmas F.3 and F.4 and
   inequality (33) for the bound on the derivative of the head, and
   Appendix F.2.1 for the multi-head bound).
 -/
@@ -116,29 +131,32 @@ variable {n d k e η : Type*} [Fintype n] [Fintype d] [Fintype k]
 
 /-! ### Definitions -/
 
-/-- The weights of L2 self-attention with tied query-key matrix `W`: row `i` is the softmax of the
-negated scaled squared distances `j ↦ -‖(x_i - x_j)ᵀ W‖² / √(card k)`, the squared Euclidean norm
-being written as a dot product. -/
+/-- The weights of L2 self-attention with tied query-key matrix {lean}`W`: row {lean}`i` is the
+softmax of the negated scaled squared distances
+$`j \mapsto -\|(x_i - x_j)^T W\|^2 / \sqrt{\operatorname{card} k}`, the squared Euclidean norm being
+written as a dot product. -/
 def l2AttentionProbs (W : Matrix d k ℝ) (X : n → d → ℝ) (i : n) : n → ℝ :=
   softmax fun j ↦ -((X i - X j) ᵥ* W ⬝ᵥ (X i - X j) ᵥ* W) / √(Fintype.card k : ℝ)
 
-/-- The matrix `A = W Wᵀ / √(card k)` by which the head of L2 self-attention multiplies the
-weighted mean of the tokens. -/
+/-- The matrix $`A = W W^T / \sqrt{\operatorname{card} k}` by which the head of L2 self-attention
+multiplies the weighted mean of the tokens. -/
 def l2AttentionMatrix (W : Matrix d k ℝ) : Matrix d d ℝ :=
   (√(Fintype.card k : ℝ))⁻¹ • (W * Wᵀ)
 
-/-- The mean `μ_i = Σ_j P_ij x_j` of the rows of `X` under the L2 attention weights of row `i`. -/
+/-- The mean $`\mu_i = \Sigma_j P_{ij} x_j` of the rows of {lean}`X` under the L2 attention weights
+of row {lean}`i`. -/
 def l2AttentionMean (W : Matrix d k ℝ) (X : n → d → ℝ) (i : n) : d → ℝ :=
   ∑ j, l2AttentionProbs W X i j • X j
 
-/-- The head of L2 self-attention: row `i` is `μ_iᵀ A = Σ_j P_ij x_jᵀ A`, with
-`A = l2AttentionMatrix W`; as a matrix, the head is `P X A`. -/
+/-- The head of L2 self-attention: row {lean}`i` is $`\mu_i^T A = \Sigma_j P_{ij} x_j^T A`, with
+$`A = \operatorname{l2AttentionMatrix}(W)`; as a matrix, the head is $`P X A`. -/
 def l2AttentionHead (W : Matrix d k ℝ) (X : n → d → ℝ) (i : n) : d → ℝ :=
   l2AttentionMean W X i ᵥ* l2AttentionMatrix W
 
-/-- Multi-head L2 self-attention with heads indexed by `η`, tied query-key matrices `WQ h`, value
-matrices `WV h` and output matrix `WO`: row `i` is the concatenation over `h` of the rows
-`(f^h(X))_iᵀ WV h`, with `f^h = l2AttentionHead (WQ h)`, multiplied by `WO`. -/
+/-- Multi-head L2 self-attention with heads indexed by {lean}`η`, tied query-key matrices {lean}`WQ`
+$`h`, value matrices {lean}`WV` $`h` and output matrix {lean}`WO`: row {lean}`i` is the
+concatenation over $`h` of the rows $`(f^h(X))_i^T \operatorname{WV}(h)`, with
+$`f^h = \operatorname{l2AttentionHead}(\operatorname{WQ}(h))`, multiplied by {lean}`WO`. -/
 def l2MultiHeadAttention [Fintype η] (WQ WV : η → Matrix d k ℝ) (WO : Matrix (η × k) e ℝ)
     (X : n → d → ℝ) (i : n) : e → ℝ :=
   (fun p : η × k ↦ (l2AttentionHead (WQ p.1) X i ᵥ* WV p.1) p.2) ᵥ* WO
@@ -156,29 +174,30 @@ theorem l2AttentionProbs_def :
   rw [l2AttentionProbs.eq_def]
 
 omit [Fintype d] in
-/-- `A = W Wᵀ / √(card k)`. -/
+/-- $`A = W W^T / \sqrt{\operatorname{card} k}`. -/
 theorem l2AttentionMatrix_def : l2AttentionMatrix W = (√(Fintype.card k : ℝ))⁻¹ • (W * Wᵀ) := by
   rw [l2AttentionMatrix.eq_def]
 
 omit [Fintype d] in
-/-- The matrix `A = W Wᵀ / √(card k)` is symmetric. -/
+/-- The matrix $`A = W W^T / \sqrt{\operatorname{card} k}` is symmetric. -/
 theorem isSymm_l2AttentionMatrix : (l2AttentionMatrix W).IsSymm := by
   rw [IsSymm, l2AttentionMatrix_def, transpose_smul, transpose_mul, transpose_transpose]
 
 omit [Fintype d] in
-/-- The matrix `A = W Wᵀ / √(card k)` is its own transpose. -/
+/-- The matrix $`A = W W^T / \sqrt{\operatorname{card} k}` is its own transpose. -/
 @[simp]
 theorem transpose_l2AttentionMatrix : (l2AttentionMatrix W)ᵀ = l2AttentionMatrix W :=
   (isSymm_l2AttentionMatrix W).eq
 
-/-- The bilinear form of `A = W Wᵀ / √(card k)`: `uᵀ A v = (uᵀ W) ⬝ (vᵀ W) / √(card k)`. -/
+/-- The bilinear form of $`A = W W^T / \sqrt{\operatorname{card} k}`:
+$`u^T A v = (u^T W) \cdot (v^T W) / \sqrt{\operatorname{card} k}`. -/
 theorem dotProduct_l2AttentionMatrix_mulVec (u v : d → ℝ) :
     u ⬝ᵥ l2AttentionMatrix W *ᵥ v = (u ᵥ* W ⬝ᵥ v ᵥ* W) / √(Fintype.card k : ℝ) := by
   rw [l2AttentionMatrix_def, smul_mulVec, dotProduct_smul, dotProduct_mulVec, ← vecMul_vecMul,
     ← dotProduct_mulVec, mulVec_transpose, smul_eq_mul, inv_mul_eq_div]
 
-/-- The scores of L2 self-attention are the quadratic form of `A`: the weights of row `i` are the
-softmax of `j ↦ -(x_i - x_j)ᵀ A (x_i - x_j)`. -/
+/-- The scores of L2 self-attention are the quadratic form of $`A`: the weights of row {lean}`i` are
+the softmax of $`j \mapsto -(x_i - x_j)^T A (x_i - x_j)`. -/
 theorem l2AttentionProbs_eq_softmax :
     l2AttentionProbs W X i =
       softmax fun j ↦ -((X i - X j) ⬝ᵥ l2AttentionMatrix W *ᵥ (X i - X j)) := by
@@ -195,32 +214,34 @@ theorem sum_l2AttentionProbs : ∑ j, l2AttentionProbs W X i j = 1 := by
   have : Nonempty n := ⟨i⟩
   rw [l2AttentionProbs_def, sum_softmax]
 
-/-- The weighted mean of the tokens is `Σ_j P_ij x_j`. -/
+/-- The weighted mean of the tokens is $`\Sigma_j P_{ij} x_j`. -/
 theorem l2AttentionMean_def : l2AttentionMean W X i = ∑ j, l2AttentionProbs W X i j • X j := by
   rw [l2AttentionMean.eq_def]
 
-/-- Row `i` of the head is `μ_iᵀ A`. -/
+/-- Row {lean}`i` of the head is $`\mu_i^T A`. -/
 theorem l2AttentionHead_def :
     l2AttentionHead W X i = l2AttentionMean W X i ᵥ* l2AttentionMatrix W := by
   rw [l2AttentionHead.eq_def]
 
-/-- Row `i` of the head is `Σ_j P_ij x_jᵀ A`. -/
+/-- Row {lean}`i` of the head is $`\Sigma_j P_{ij} x_j^T A`. -/
 theorem l2AttentionHead_apply :
     l2AttentionHead W X i = ∑ j, l2AttentionProbs W X i j • (X j ᵥ* l2AttentionMatrix W) := by
   simp only [l2AttentionHead_def, l2AttentionMean_def, sum_vecMul, smul_vecMul]
 
-/-- Row `i` of multi-head L2 self-attention is the concatenation of the rows
-`(f^h(X))_iᵀ WV h` multiplied by `WO`. -/
+/-- Row {lean}`i` of multi-head L2 self-attention is the concatenation of the rows
+$`(f^h(X))_i^T \operatorname{WV}(h)` multiplied by {lean}`WO`. -/
 theorem l2MultiHeadAttention_def [Fintype η] (WQ WV : η → Matrix d k ℝ)
     (WO : Matrix (η × k) e ℝ) :
     l2MultiHeadAttention WQ WV WO X i =
       (fun p : η × k ↦ (l2AttentionHead (WQ p.1) X i ᵥ* WV p.1) p.2) ᵥ* WO := by
   rw [l2MultiHeadAttention.eq_def]
 
-/-- **The second moment of the L2 attention weights.** The mean under the weights of row `i` of
-the scaled squared distances `(x_i - x_j)ᵀ A (x_i - x_j) = ‖(x_i - x_j)ᵀ W‖² / √(card k)` is at
-most `c` whenever `card n - 1 ≤ c e^{c + 1}`. These distances are the squared distances of the
-points `y_j = x_jᵀ W / (card k)^{1/4}`, so this is the Gaussian-weight bound for those points. -/
+/-- *The second moment of the L2 attention weights.* The mean under the weights of row {lean}`i` of
+the scaled squared distances
+$`(x_i - x_j)^T A (x_i - x_j) = \|(x_i - x_j)^T W\|^2 / \sqrt{\operatorname{card} k}` is at most
+{lean}`c` whenever $`\operatorname{card} n - 1 \le c e^{c + 1}`. These distances are the squared
+distances of the points $`y_j = x_j^T W / (\operatorname{card} k)^{1/4}`, so this is the
+Gaussian-weight bound for those points. -/
 theorem sum_l2AttentionProbs_mul_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) :
     ∑ j, l2AttentionProbs W X i j * ((X i - X j) ⬝ᵥ l2AttentionMatrix W *ᵥ (X i - X j)) ≤ c := by
@@ -234,9 +255,10 @@ end Basic
 
 section Deriv
 
-/-- The derivative of the weighted mean `l2AttentionMean W` at `X`, in covariance form: in the
-direction `H` (rows `h_j`), row `i` is `Σ_j P_ij h_j + 2 Σ_j P_ij (h_iᵀ A (x_j - μ_i)) (x_j - μ_i)
-+ 2 Σ_j P_ij (h_jᵀ A (x_i - x_j)) (x_j - μ_i)` (`TauCeti.hasFDerivAt_l2AttentionMean`). -/
+/-- The derivative of the weighted mean {lean}`(l2AttentionMean W : (n → d → ℝ) → n → d → ℝ)` at
+{lean}`X`, in covariance form: in the direction $`H` (rows $`h_j`), row $`i` is
+$`\Sigma_j P_{ij} h_j + 2 \Sigma_j P_{ij} (h_i^T A (x_j - \mu_i)) (x_j - \mu_i) + 2 \Sigma_j P_{ij} (h_j^T A (x_i - x_j)) (x_j - \mu_i)`
+({forward}`TauCeti.hasFDerivAt_l2AttentionMean`). -/
 def l2AttentionMeanDeriv (W : Matrix d k ℝ) (X : n → d → ℝ) : (n → d → ℝ) →L[ℝ] n → d → ℝ :=
   LinearMap.toContinuousLinearMap
     { toFun := fun H i ↦ ∑ j, l2AttentionProbs W X i j • H j +
@@ -255,7 +277,8 @@ def l2AttentionMeanDeriv (W : Matrix d k ℝ) (X : n → d → ℝ) : (n → d �
         simp only [Pi.smul_apply, smul_dotProduct, smul_eq_mul, RingHom.id_apply, smul_add,
           Finset.smul_sum, smul_smul, mul_left_comm c, mul_comm c (l2AttentionProbs W X i _)] }
 
-/-- Row `i` of the derivative of the weighted mean in the direction `H`, in covariance form. -/
+/-- Row {lean}`i` of the derivative of the weighted mean in the direction {lean}`H`, in covariance
+form. -/
 @[simp]
 theorem l2AttentionMeanDeriv_apply (W : Matrix d k ℝ) (X H : n → d → ℝ) (i : n) :
     l2AttentionMeanDeriv W X H i = ∑ j, l2AttentionProbs W X i j • H j +
@@ -267,30 +290,33 @@ theorem l2AttentionMeanDeriv_apply (W : Matrix d k ℝ) (X H : n → d → ℝ) 
   simp only [l2AttentionMeanDeriv, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk]
 
-/-- The derivative of the head `l2AttentionHead W` at `X`: row `i` of its value at `H` is row `i`
-of `l2AttentionMeanDeriv W X H` multiplied by `A` (`TauCeti.hasFDerivAt_l2AttentionHead`). -/
+/-- The derivative of the head {lean}`(l2AttentionHead W : (n → d → ℝ) → n → d → ℝ)` at {lean}`X`:
+row $`i` of its value at $`H` is row $`i` of {lean}`l2AttentionMeanDeriv W X` applied to $`H`
+multiplied by $`A` ({forward}`TauCeti.hasFDerivAt_l2AttentionHead`). -/
 def l2AttentionHeadDeriv (W : Matrix d k ℝ) (X : n → d → ℝ) : (n → d → ℝ) →L[ℝ] n → d → ℝ :=
   ContinuousLinearMap.pi fun i ↦
     (LinearMap.toContinuousLinearMap (l2AttentionMatrix W).vecMulLinear).comp
       ((ContinuousLinearMap.proj i).comp (l2AttentionMeanDeriv W X))
 
-/-- Row `i` of the derivative of the head in the direction `H` is that of the weighted mean
-multiplied by `A`. -/
+/-- Row {lean}`i` of the derivative of the head in the direction {lean}`H` is that of the weighted
+mean multiplied by $`A`. -/
 @[simp]
 theorem l2AttentionHeadDeriv_apply (W : Matrix d k ℝ) (X H : n → d → ℝ) (i : n) :
     l2AttentionHeadDeriv W X H i = l2AttentionMeanDeriv W X H i ᵥ* l2AttentionMatrix W := by
   simp [l2AttentionHeadDeriv, -l2AttentionMeanDeriv_apply]
 
-/-- The continuous linear map assembling multi-head attention from the outputs `Y h` of its
-heads: row `i` of the result is the concatenation over `h` of the rows `(Y h)_iᵀ WV h`,
-multiplied by `WO`. -/
+/-- The continuous linear map assembling multi-head attention from the outputs $`Y(h)` of its heads:
+row $`i` of the result is the concatenation over $`h` of the rows
+$`(Y(h))_i^T \operatorname{WV}(h)`, multiplied by {lean}`WO`. -/
 def multiHeadCombine [Fintype η] (WV : η → Matrix d k ℝ) (WO : Matrix (η × k) e ℝ) :
     (η → n → d → ℝ) →L[ℝ] n → e → ℝ :=
   LinearMap.toContinuousLinearMap <| LinearMap.pi fun i ↦ WO.vecMulLinear ∘ₗ
     LinearMap.pi fun p : η × k ↦
       LinearMap.proj p.2 ∘ₗ (WV p.1).vecMulLinear ∘ₗ LinearMap.proj i ∘ₗ LinearMap.proj p.1
 
-/-- Row `i` of `multiHeadCombine WV WO Y` is `(fun (h, a) ↦ ((Y h)_iᵀ WV h)_a) ᵥ* WO`. -/
+/-- Row {lean}`i` of {lean}`multiHeadCombine WV WO Y` is
+$`\bigl((h, a) \mapsto ((Y(h))_i^T \operatorname{WV}(h))_a\bigr) \operatorname{WO}`.
+-/
 @[simp]
 theorem multiHeadCombine_apply [Fintype η] (WV : η → Matrix d k ℝ) (WO : Matrix (η × k) e ℝ)
     (Y : η → n → d → ℝ) (i : n) :
@@ -301,7 +327,7 @@ theorem multiHeadCombine_apply [Fintype η] (WV : η → Matrix d k ℝ) (WO : M
   simp only [LinearMap.pi_apply, LinearMap.comp_apply, LinearMap.proj_apply, vecMulLinear_apply]
 
 omit [Fintype n] in
-/-- The score `X ↦ -(x_i - x_j)ᵀ A (x_i - x_j)` is differentiable. -/
+/-- The score $`X \mapsto -(x_i - x_j)^T A (x_i - x_j)` is differentiable. -/
 private theorem differentiableAt_l2AttentionScore [Finite n] (W : Matrix d k ℝ)
     (X : n → d → ℝ) (i j : n) :
     DifferentiableAt ℝ
@@ -315,8 +341,8 @@ private theorem differentiableAt_l2AttentionScore [Finite n] (W : Matrix d k ℝ
   exact (differentiableAt_pi.1 hD a).mul (differentiableAt_pi.1 (differentiableAt_mulVec hA hD) a)
 
 omit [Fintype n] in
-/-- The derivative of the score `X ↦ -(x_i - x_j)ᵀ A (x_i - x_j)` in the direction `H` is
-`-2 (x_i - x_j)ᵀ A (h_i - h_j)`. -/
+/-- The derivative of the score $`X \mapsto -(x_i - x_j)^T A (x_i - x_j)` in the direction {lean}`H`
+is $`-2 (x_i - x_j)^T A (h_i - h_j)`. -/
 private theorem fderiv_l2AttentionScore_apply [Finite n] (W : Matrix d k ℝ) (X H : n → d → ℝ)
     (i j : n) :
     fderiv ℝ (fun X : n → d → ℝ ↦ -((X i - X j) ⬝ᵥ l2AttentionMatrix W *ᵥ (X i - X j))) X H =
@@ -338,8 +364,9 @@ private theorem fderiv_l2AttentionScore_apply [Finite n] (W : Matrix d k ℝ) (X
   have h0 : (of fun _ _ ↦ 0 : Matrix d d ℝ) = 0 := of_zero
   simp [hD, h0]
 
-/-- **The derivative of the weighted mean in covariance form.** The weighted mean
-`l2AttentionMean W` has derivative `l2AttentionMeanDeriv W X` at `X`. -/
+/-- *The derivative of the weighted mean in covariance form.* The weighted mean
+{lean}`(l2AttentionMean W : (n → d → ℝ) → n → d → ℝ)` has derivative
+{lean}`l2AttentionMeanDeriv W X` at {lean}`X`. -/
 theorem hasFDerivAt_l2AttentionMean (W : Matrix d k ℝ) (X : n → d → ℝ) :
     HasFDerivAt (l2AttentionMean W) (l2AttentionMeanDeriv W X) X := by
   classical
@@ -385,10 +412,11 @@ theorem differentiable_l2AttentionMean (W : Matrix d k ℝ) :
     Differentiable ℝ (l2AttentionMean (n := n) W) := fun X ↦
   (hasFDerivAt_l2AttentionMean W X).differentiableAt
 
-/-- **The derivative of the weighted mean in covariance form.** In the direction `H` (rows `h_j`),
-row `i` of the derivative of `l2AttentionMean W` is the row vector
-`Σ_j P_ij h_jᵀ + 2 h_iᵀ A Cov_i + 2 Σ_j P_ij (h_jᵀ A (x_i - x_j)) (x_j - μ_i)ᵀ`, where
-`h_iᵀ A Cov_i = Σ_j P_ij (h_iᵀ A (x_j - μ_i)) (x_j - μ_i)ᵀ`. -/
+/-- *The derivative of the weighted mean in covariance form.* In the direction {lean}`H` (rows
+$`h_j`), row {lean}`i` of the derivative of {lean}`(l2AttentionMean W : (n → d → ℝ) → n → d → ℝ)` is
+the row vector
+$`\Sigma_j P_{ij} h_j^T + 2 h_i^T A \operatorname{Cov}_i + 2 \Sigma_j P_{ij} (h_j^T A (x_i - x_j)) (x_j - \mu_i)^T`,
+where $`h_i^T A \operatorname{Cov}_i = \Sigma_j P_{ij} (h_i^T A (x_j - \mu_i)) (x_j - \mu_i)^T`. -/
 theorem fderiv_l2AttentionMean_apply (W : Matrix d k ℝ) (X H : n → d → ℝ) (i : n) :
     fderiv ℝ (l2AttentionMean W) X H i = ∑ j, l2AttentionProbs W X i j • H j +
       (2 : ℝ) • ∑ j, (l2AttentionProbs W X i j *
@@ -398,9 +426,9 @@ theorem fderiv_l2AttentionMean_apply (W : Matrix d k ℝ) (X H : n → d → ℝ
           (X j - l2AttentionMean W X i) := by
   rw [(hasFDerivAt_l2AttentionMean W X).fderiv, l2AttentionMeanDeriv_apply]
 
-/-- **The derivative of the head of L2 self-attention.** Each row of the head is the
-corresponding row of the weighted mean multiplied by `A`, so the head has derivative
-`l2AttentionHeadDeriv W X` at `X`. -/
+/-- *The derivative of the head of L2 self-attention.* Each row of the head is the
+corresponding row of the weighted mean multiplied by $`A`, so the head has derivative
+{lean}`l2AttentionHeadDeriv W X` at {lean}`X`. -/
 theorem hasFDerivAt_l2AttentionHead (W : Matrix d k ℝ) (X : n → d → ℝ) :
     HasFDerivAt (l2AttentionHead W) (l2AttentionHeadDeriv W X) X := by
   refine hasFDerivAt_pi'.2 fun i ↦ ?_
@@ -420,9 +448,11 @@ theorem differentiable_l2AttentionHead (W : Matrix d k ℝ) :
     Differentiable ℝ (l2AttentionHead (n := n) W) := fun X ↦
   (hasFDerivAt_l2AttentionHead W X).differentiableAt
 
-/-- **The derivative of the head of L2 self-attention.** In the direction `H` (rows `h_j`), row `i`
-of the derivative of `l2AttentionHead W` is the row vector
-`(Σ_j P_ij h_jᵀ + 2 h_iᵀ A Cov_i + 2 Σ_j P_ij (h_jᵀ A (x_i - x_j)) (x_j - μ_i)ᵀ) A`. -/
+/-- *The derivative of the head of L2 self-attention.* In the direction {lean}`H` (rows $`h_j`), row
+{lean}`i` of the derivative of {lean}`(l2AttentionHead W : (n → d → ℝ) → n → d → ℝ)` is the row
+vector
+$`(\Sigma_j P_{ij} h_j^T + 2 h_i^T A \operatorname{Cov}_i + 2 \Sigma_j P_{ij} (h_j^T A (x_i - x_j)) (x_j - \mu_i)^T) A`.
+-/
 theorem fderiv_l2AttentionHead_apply (W : Matrix d k ℝ) (X H : n → d → ℝ) (i : n) :
     fderiv ℝ (l2AttentionHead W) X H i = (∑ j, l2AttentionProbs W X i j • H j +
       (2 : ℝ) • ∑ j, (l2AttentionProbs W X i j *
@@ -433,9 +463,10 @@ theorem fderiv_l2AttentionHead_apply (W : Matrix d k ℝ) (X H : n → d → ℝ
   rw [(hasFDerivAt_l2AttentionHead W X).fderiv, l2AttentionHeadDeriv_apply,
     l2AttentionMeanDeriv_apply]
 
-/-- **The derivative of multi-head L2 self-attention.** Multi-head L2 self-attention is its heads
-followed by `multiHeadCombine WV WO`, so its derivative at `X` is the derivatives of the heads
-followed by `multiHeadCombine WV WO`. -/
+/-- *The derivative of multi-head L2 self-attention.* Multi-head L2 self-attention is its heads
+followed by {lean}`(multiHeadCombine WV WO : (η → n → d → ℝ) →L[ℝ] n → e → ℝ)`, so its derivative at
+{lean}`X` is the derivatives of the heads followed by
+{lean}`(multiHeadCombine WV WO : (η → n → d → ℝ) →L[ℝ] n → e → ℝ)`. -/
 theorem hasFDerivAt_l2MultiHeadAttention [Fintype η] (WQ WV : η → Matrix d k ℝ)
     (WO : Matrix (η × k) e ℝ) (X : n → d → ℝ) :
     HasFDerivAt (l2MultiHeadAttention WQ WV WO)
@@ -455,9 +486,11 @@ theorem differentiable_l2MultiHeadAttention [Fintype η] (WQ WV : η → Matrix 
     Differentiable ℝ (l2MultiHeadAttention (n := n) WQ WV WO) := fun X ↦
   (hasFDerivAt_l2MultiHeadAttention WQ WV WO X).differentiableAt
 
-/-- **The derivative of multi-head L2 self-attention.** Row `i` of its derivative in the direction
-`H` is assembled from the derivatives of the heads as the map itself is assembled from the heads:
-it is the concatenation of the rows `(Df^h(X) H)_iᵀ WV h` multiplied by `WO`. -/
+/-- *The derivative of multi-head L2 self-attention.* Row {lean}`i` of its derivative in the
+direction {lean}`H` is assembled from the derivatives of the heads as the map itself is assembled
+from the heads: it is the concatenation of the rows $`(Df^h(X)(H))_i^T \operatorname{WV}(h)`
+multiplied by {lean}`WO`.
+-/
 theorem fderiv_l2MultiHeadAttention_apply [Fintype η] (WQ WV : η → Matrix d k ℝ)
     (WO : Matrix (η × k) e ℝ) (X H : n → d → ℝ) (i : n) :
     fderiv ℝ (l2MultiHeadAttention WQ WV WO) X H i =
@@ -475,14 +508,15 @@ open scoped NNReal
 
 variable (W : Matrix d k ℝ)
 
-/-- `A K A = W (Wᵀ K W) Wᵀ / card k` for `A = l2AttentionMatrix W`. -/
+/-- $`A K A = W (W^T K W) W^T / \operatorname{card} k` for
+$`A = \operatorname{l2AttentionMatrix}(W)`. -/
 private theorem l2AttentionMatrix_mul_mul (K : Matrix d d ℝ) :
     l2AttentionMatrix W * K * l2AttentionMatrix W =
       ((√(Fintype.card k : ℝ))⁻¹ * (√(Fintype.card k : ℝ))⁻¹) • (W * (Wᵀ * K * W) * Wᵀ) := by
   simp only [l2AttentionMatrix_def, Matrix.smul_mul, Matrix.mul_smul, smul_smul, Matrix.mul_assoc]
 
-/-- The largest absolute row sum of `A K A` is at most
-`‖W‖∞ ‖Wᵀ K W‖∞ ‖Wᵀ‖∞ / card k`. -/
+/-- The largest absolute row sum of $`A K A` is at most
+$`\|W\|\infty \|W^T K W\|\infty \|W^T\|\infty / \operatorname{card} k`. -/
 theorem maxAbsRowSum_l2AttentionMatrix_mul_mul_le (K : Matrix d d ℝ) :
     (maxAbsRowSum (l2AttentionMatrix W * K * l2AttentionMatrix W) : ℝ) ≤
       (√(Fintype.card k : ℝ))⁻¹ * (√(Fintype.card k : ℝ))⁻¹ *
@@ -497,8 +531,9 @@ theorem maxAbsRowSum_l2AttentionMatrix_mul_mul_le (K : Matrix d d ℝ) :
 
 variable (X : n → d → ℝ) (i : n)
 
-/-- The second moment of the L2 attention weights of row `i`, written in the coordinates
-`y_j = x_jᵀ W`: `Σ_j P_ij ‖y_j - y_i‖² ≤ √(card k) c` whenever `card n - 1 ≤ c e^{c + 1}`. -/
+/-- The second moment of the L2 attention weights of row {lean}`i`, written in the coordinates
+$`y_j = x_j^T W`: $`\Sigma_j P_{ij} \|y_j - y_i\|^2 \le \sqrt{\operatorname{card} k}\, c` whenever
+$`\operatorname{card} n - 1 \le c e^{c + 1}`. -/
 private theorem sum_l2AttentionProbs_mul_dotProduct_vecMul_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) :
     ∑ j, l2AttentionProbs W X i j * ((X j ᵥ* W - X i ᵥ* W) ⬝ᵥ (X j ᵥ* W - X i ᵥ* W)) ≤
@@ -515,9 +550,10 @@ private theorem sum_l2AttentionProbs_mul_dotProduct_vecMul_le {c : ℝ}
     simp [dotProduct]
   · rwa [div_le_iff₀ h0, mul_comm] at h
 
-/-- Row `i` of the derivative of the head, in the form used for the sup-norm bound: with
-`C_i = Σ_j P_ij (x_j - μ_i)(x_j - μ_i)ᵀ`, it is
-`(Σ_j P_ij h_j)ᵀ A + 2 h_iᵀ A C_i A + 2 Σ_j P_ij h_jᵀ A (x_i - x_j)(x_j - μ_i)ᵀ A`. -/
+/-- Row {lean}`i` of the derivative of the head, in the form used for the sup-norm bound: with
+$`C_i = \Sigma_j P_{ij} (x_j - \mu_i)(x_j - \mu_i)^T`, it is
+$`(\Sigma_j P_{ij} h_j)^T A + 2 h_i^T A C_i A + 2 \Sigma_j P_{ij} h_j^T A (x_i - x_j)(x_j - \mu_i)^T A`.
+-/
 private theorem l2AttentionHeadDeriv_apply_eq (H : n → d → ℝ) :
     l2AttentionHeadDeriv W X H i =
       (∑ j, l2AttentionProbs W X i j • H j) ᵥ* l2AttentionMatrix W +
@@ -531,7 +567,7 @@ private theorem l2AttentionHeadDeriv_apply_eq (H : n → d → ℝ) :
     Matrix.sum_mul, Matrix.mul_smul, Matrix.smul_mul, vecMul_sum, vecMul_smul,
     mul_vecMulVec, vecMulVec_mul, vecMul_vecMulVec, add_vecMul, smul_vecMul, sum_vecMul, smul_smul]
 
-/-- `‖A‖∞ ≤ ‖W‖∞ ‖Wᵀ‖∞ / √(card k)`. -/
+/-- $`\|A\|\infty \le \|W\|\infty \|W^T\|\infty / \sqrt{\operatorname{card} k}`. -/
 theorem maxAbsRowSum_l2AttentionMatrix_le :
     (maxAbsRowSum (l2AttentionMatrix W) : ℝ) ≤
       (√(Fintype.card k : ℝ))⁻¹ * (maxAbsRowSum W * maxAbsRowSum Wᵀ) := by
@@ -540,8 +576,9 @@ theorem maxAbsRowSum_l2AttentionMatrix_le :
   gcongr
   exact_mod_cast maxAbsRowSum_mul_le W Wᵀ
 
-/-- The scalar step shared by the covariance and cross terms: if `B ≤ √m (√m c)` with
-`m = card k` and `c ≥ 0`, then `(√m)⁻² ‖W‖∞ B ‖Wᵀ‖∞ ≤ c ‖W‖∞ ‖Wᵀ‖∞`. -/
+/-- The scalar step shared by the covariance and cross terms: if $`B \le \sqrt{m} (\sqrt{m} c)` with
+$`m = \operatorname{card} k` and $`c \ge 0`, then
+$`(\sqrt{m})^{-2} \|W\|\infty B \|W^T\|\infty \le c \|W\|\infty \|W^T\|\infty`. -/
 private theorem inv_sqrt_mul_inv_sqrt_mul_le {B c : ℝ} (hc : 0 ≤ c)
     (hB : B ≤ √(Fintype.card k : ℝ) * (√(Fintype.card k : ℝ) * c)) :
     (√(Fintype.card k : ℝ))⁻¹ * (√(Fintype.card k : ℝ))⁻¹ *
@@ -553,15 +590,16 @@ private theorem inv_sqrt_mul_inv_sqrt_mul_le {B c : ℝ} (hc : 0 ≤ c)
       = (s * s)⁻¹ * B * (maxAbsRowSum W * maxAbsRowSum Wᵀ) := by rw [_root_.mul_inv_rev]; ring
     _ ≤ c * (maxAbsRowSum W * maxAbsRowSum Wᵀ) := by gcongr
 
-/-- `(x_j - μ_i)ᵀ W = y_j - Σ_l P_il y_l` for the points `y_l = x_lᵀ W`. -/
+/-- $`(x_j - \mu_i)^T W = y_j - \Sigma_l P_{il} y_l` for the points $`y_l = x_l^T W`. -/
 private theorem sub_l2AttentionMean_vecMul (j : n) :
     (X j - l2AttentionMean W X i) ᵥ* W =
       X j ᵥ* W - ∑ l, l2AttentionProbs W X i l • (X l ᵥ* W) := by
   simp only [sub_vecMul, l2AttentionMean_def, sum_vecMul, smul_vecMul]
 
-/-- **The covariance term.** With `C_i = Σ_j P_ij (x_j - μ_i)(x_j - μ_i)ᵀ` the covariance of the
-tokens under the weights of row `i`, `‖A C_i A‖∞ ≤ c ‖W‖∞ ‖Wᵀ‖∞` whenever
-`card n - 1 ≤ c e^{c + 1}` (Kim–Papamakarios–Mnih, Lemma F.3). -/
+/-- *The covariance term.* With $`C_i = \Sigma_j P_{ij} (x_j - \mu_i)(x_j - \mu_i)^T` the covariance
+of the tokens under the weights of row {lean}`i`,
+$`\|A C_i A\|\infty \le c \|W\|\infty \|W^T\|\infty` whenever
+$`\operatorname{card} n - 1 \le c e^{c + 1}` (Kim–Papamakarios–Mnih, Lemma F.3). -/
 private theorem maxAbsRowSum_l2AttentionMatrix_mul_covariance_mul_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) :
     (maxAbsRowSum (l2AttentionMatrix W *
@@ -584,8 +622,9 @@ private theorem maxAbsRowSum_l2AttentionMatrix_mul_covariance_mul_le {c : ℝ}
     (fun j ↦ (l2AttentionProbs_pos W X i j).le) (sum_l2AttentionProbs W X i) (X i ᵥ* W)).trans
     (by gcongr; exact sum_l2AttentionProbs_mul_dotProduct_vecMul_le W X i hc)
 
-/-- **The cross term.** `Σ_j P_ij ‖A (x_j - μ_i)(x_i - x_j)ᵀ A‖∞ ≤ c ‖W‖∞ ‖Wᵀ‖∞` whenever
-`card n - 1 ≤ c e^{c + 1}` (Kim–Papamakarios–Mnih, Lemma F.4). -/
+/-- *The cross term.*
+$`\Sigma_j P_{ij} \|A (x_j - \mu_i)(x_i - x_j)^T A\|\infty \le c \|W\|\infty \|W^T\|\infty` whenever
+$`\operatorname{card} n - 1 \le c e^{c + 1}` (Kim–Papamakarios–Mnih, Lemma F.4). -/
 private theorem sum_mul_maxAbsRowSum_l2AttentionMatrix_mul_vecMulVec_mul_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) :
     ∑ j, l2AttentionProbs W X i j * (maxAbsRowSum (l2AttentionMatrix W *
@@ -618,8 +657,9 @@ private theorem sum_mul_maxAbsRowSum_l2AttentionMatrix_mul_vecMulVec_mul_le {c :
             (X i ᵥ* W)).trans
           (by gcongr; exact sum_l2AttentionProbs_mul_dotProduct_vecMul_le W X i hc)
 
-/-- The first term of the derivative of the head: `‖(Σ_j P_ij h_j)ᵀ A‖ ≤ ‖A‖∞ ‖H‖`, with
-`‖A‖∞ ≤ ‖W‖∞ ‖Wᵀ‖∞ / √(card k)`. -/
+/-- The first term of the derivative of the head:
+$`\|(\Sigma_j P_{ij} h_j)^T A\| \le \|A\|\infty \|H\|`, with
+$`\|A\|\infty \le \|W\|\infty \|W^T\|\infty / \sqrt{\operatorname{card} k}`. -/
 private theorem norm_sum_l2AttentionProbs_smul_vecMul_le (H : n → d → ℝ) :
     ‖(∑ j, l2AttentionProbs W X i j • H j) ᵥ* l2AttentionMatrix W‖ ≤
       (√(Fintype.card k : ℝ))⁻¹ * (maxAbsRowSum W * maxAbsRowSum Wᵀ) * ‖H‖ := by
@@ -631,7 +671,8 @@ private theorem norm_sum_l2AttentionProbs_smul_vecMul_le (H : n → d → ℝ) :
       (sum_l2AttentionProbs W X i) fun j _ ↦ norm_le_pi_norm H j
 
 /-- The covariance term of the derivative of the head:
-`‖h_iᵀ A C_i A‖ ≤ c ‖W‖∞ ‖Wᵀ‖∞ ‖H‖` whenever `card n - 1 ≤ c e^{c + 1}`. -/
+$`\|h_i^T A C_i A\| \le c \|W\|\infty \|W^T\|\infty \|H\|` whenever
+$`\operatorname{card} n - 1 \le c e^{c + 1}`. -/
 private theorem norm_vecMul_l2AttentionMatrix_mul_covariance_mul_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) (H : n → d → ℝ) :
     ‖H i ᵥ* (l2AttentionMatrix W *
@@ -647,8 +688,8 @@ private theorem norm_vecMul_l2AttentionMatrix_mul_covariance_mul_le {c : ℝ}
     (mul_nonneg (nonneg_of_card_sub_one_le_mul_exp hc) (by positivity))
 
 /-- The cross term of the derivative of the head:
-`‖Σ_j P_ij h_jᵀ A (x_i - x_j)(x_j - μ_i)ᵀ A‖ ≤ c ‖W‖∞ ‖Wᵀ‖∞ ‖H‖` whenever
-`card n - 1 ≤ c e^{c + 1}`. -/
+$`\|\Sigma_j P_{ij} h_j^T A (x_i - x_j)(x_j - \mu_i)^T A\| \le c \|W\|\infty \|W^T\|\infty \|H\|`
+whenever $`\operatorname{card} n - 1 \le c e^{c + 1}`. -/
 private theorem norm_sum_l2AttentionProbs_smul_vecMul_vecMulVec_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) (H : n → d → ℝ) :
     ‖∑ j, l2AttentionProbs W X i j • (H j ᵥ* (l2AttentionMatrix W *
@@ -674,8 +715,9 @@ private theorem norm_sum_l2AttentionProbs_smul_vecMul_vecMulVec_le {c : ℝ}
         gcongr
         exact sum_mul_maxAbsRowSum_l2AttentionMatrix_mul_vecMulVec_mul_le W X i hc
 
-/-- Row `i` of the derivative of the head has sup norm at most
-`(4c + 1/√(card k)) ‖W‖∞ ‖Wᵀ‖∞ ‖H‖` whenever `card n - 1 ≤ c e^{c + 1}`. -/
+/-- Row {lean}`i` of the derivative of the head has sup norm at most
+$`(4c + 1/\sqrt{\operatorname{card} k}) \|W\|\infty \|W^T\|\infty \|H\|` whenever
+$`\operatorname{card} n - 1 \le c e^{c + 1}`. -/
 private theorem norm_l2AttentionHeadDeriv_apply_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) (H : n → d → ℝ) :
     ‖l2AttentionHeadDeriv W X H i‖ ≤
@@ -688,11 +730,14 @@ private theorem norm_l2AttentionHeadDeriv_apply_le {c : ℝ}
   rw [norm_smul, norm_smul, Real.norm_two]
   linarith
 
-/-- **The sup-norm bound on the derivative of the head** (Kim–Papamakarios–Mnih, inequality (33)).
-Whenever `card n - 1 ≤ c e^{c + 1}`, the derivative of the head of L2 self-attention has operator
-norm at most the nonnegative part of `(4c + 1/√(card k)) ‖W‖∞ ‖Wᵀ‖∞` for the sup norm, where
-`‖·‖∞` is the largest absolute row sum. For `card n ≥ 1` the hypothesis forces `c ≥ 0`, so this
-is the bound `(4c + 1/√(card k)) ‖W‖∞ ‖Wᵀ‖∞` itself; for `card n = 0` the derivative is zero. -/
+/-- *The sup-norm bound on the derivative of the head* (Kim–Papamakarios–Mnih, inequality (33)).
+Whenever $`\operatorname{card} n - 1 \le c e^{c + 1}`, the derivative of the head of L2
+self-attention has operator norm at most the nonnegative part of
+$`(4c + 1/\sqrt{\operatorname{card} k}) \|W\|\infty \|W^T\|\infty` for the sup norm, where
+$`\|\cdot\|\infty` is the largest absolute row sum. For $`\operatorname{card} n \ge 1` the
+hypothesis forces $`c \ge 0`, so this is the bound
+$`(4c + 1/\sqrt{\operatorname{card} k}) \|W\|\infty \|W^T\|\infty` itself; for
+$`\operatorname{card} n = 0` the derivative is zero. -/
 theorem nnNorm_l2AttentionHeadDeriv_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) :
     ‖l2AttentionHeadDeriv W X‖₊ ≤
@@ -712,7 +757,8 @@ open scoped NNReal
 
 variable [Fintype η] [Fintype e]
 
-/-- Assembling the heads costs at most `‖W_Oᵀ‖∞ max_h ‖(W_V^h)ᵀ‖∞` in the sup norm. -/
+/-- Assembling the heads costs at most $`\|W_O^T\|\infty \max_h \|(W_V^h)^T\|\infty` in the sup
+norm. -/
 theorem nnNorm_multiHeadCombine_le (WV : η → Matrix d k ℝ) (WO : Matrix (η × k) e ℝ) :
     ‖multiHeadCombine (n := n) WV WO‖₊ ≤
       maxAbsRowSum WOᵀ * Finset.univ.sup fun h ↦ maxAbsRowSum (WV h)ᵀ := by
@@ -727,12 +773,13 @@ theorem nnNorm_multiHeadCombine_le (WV : η → Matrix d k ℝ) (WO : Matrix (η
         · exact Finset.le_sup (f := fun h ↦ maxAbsRowSum (WV h)ᵀ) (Finset.mem_univ p.1)
         · exact (nnNorm_le_pi_nnNorm _ i).trans (nnNorm_le_pi_nnNorm Y p.1)
 
-/-- **The sup-norm bound on the derivative of multi-head L2 self-attention.** Whenever
-`card n - 1 ≤ c e^{c + 1}`, the derivative of multi-head L2 self-attention has operator norm at
-most the nonnegative part of
-`(4c + 1/√(card k)) ‖W_Oᵀ‖∞ max_h ‖W_Q^h‖∞ ‖(W_Q^h)ᵀ‖∞ max_h ‖(W_V^h)ᵀ‖∞` for the sup norm,
-where `‖·‖∞` is the largest absolute row sum. For `card n ≥ 1` the hypothesis forces `c ≥ 0`, so
-this is the displayed bound itself; for `card n = 0` the derivative is zero. -/
+/-- *The sup-norm bound on the derivative of multi-head L2 self-attention.* Whenever
+$`\operatorname{card} n - 1 \le c e^{c + 1}`, the derivative of multi-head L2 self-attention has
+operator norm at most the nonnegative part of
+$`(4c + 1/\sqrt{\operatorname{card} k}) \|W_O^T\|\infty \max_h \|W_Q^h\|\infty \|(W_Q^h)^T\|\infty \max_h \|(W_V^h)^T\|\infty`
+for the sup norm, where $`\|\cdot\|\infty` is the largest absolute row sum. For
+$`\operatorname{card} n \ge 1` the hypothesis forces $`c \ge 0`, so this is the displayed bound
+itself; for $`\operatorname{card} n = 0` the derivative is zero. -/
 theorem nnNorm_fderiv_l2MultiHeadAttention_le {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) (WQ WV : η → Matrix d k ℝ)
     (WO : Matrix (η × k) e ℝ) (X : n → d → ℝ) :
@@ -762,13 +809,15 @@ theorem nnNorm_fderiv_l2MultiHeadAttention_le {c : ℝ}
       mul_le_mul' (nnNorm_multiHeadCombine_le WV WO) (by exact_mod_cast hheads)
     _ = _ := by ring
 
-/-- **L2 multi-head self-attention is Lipschitz for the sup norm** (Kim–Papamakarios–Mnih,
-Theorem 3.2). Whenever `card n - 1 ≤ c e^{c + 1}`, multi-head L2 self-attention is Lipschitz with
-constant the nonnegative part (`Real.toNNReal`) of
-`(4c + 1/√(card k)) ‖W_Oᵀ‖∞ max_h ‖W_Q^h‖∞ ‖(W_Q^h)ᵀ‖∞ max_h ‖(W_V^h)ᵀ‖∞`, where
-`‖·‖∞` is the largest absolute row sum. For `card n ≥ 1` the hypothesis says that `c` is at least
-the solution of `c e^{c + 1} = card n - 1`, which is at most `log (card n)`; it forces `c ≥ 0`, so
-the constant is nonnegative and `Real.toNNReal` only matters when there are no tokens. -/
+/-- *L2 multi-head self-attention is Lipschitz for the sup norm* (Kim–Papamakarios–Mnih, Theorem
+3.2). Whenever $`\operatorname{card} n - 1 \le c e^{c + 1}`, multi-head L2 self-attention is
+Lipschitz with constant the nonnegative part ({name}`Real.toNNReal`) of
+$`(4c + 1/\sqrt{\operatorname{card} k}) \|W_O^T\|\infty \max_h \|W_Q^h\|\infty \|(W_Q^h)^T\|\infty \max_h \|(W_V^h)^T\|\infty`,
+where $`\|\cdot\|\infty` is the largest absolute row sum. For $`\operatorname{card} n \ge 1` the
+hypothesis says that {lean}`c` is at least the solution of
+$`c e^{c + 1} = \operatorname{card} n - 1`, which is at most $`\log(\operatorname{card} n)`; it
+forces $`c \ge 0`, so the constant is nonnegative and {name}`Real.toNNReal` only matters when there
+are no tokens. -/
 theorem lipschitzWith_l2MultiHeadAttention {c : ℝ}
     (hc : (Fintype.card n : ℝ) - 1 ≤ c * Real.exp (c + 1)) (WQ WV : η → Matrix d k ℝ)
     (WO : Matrix (η × k) e ℝ) :
@@ -817,8 +866,8 @@ theorem lipschitzWith_l2MultiHeadAttention_bound :
 open Filter Real
 open scoped Topology
 
-/-- For fixed weights with row-sum factor `A` and head width `m`, the Lipschitz bound is
-`4 A (log N - log (log N)) + (1/√m - 4) A + o(1)`, even if `A = 0`. -/
+/-- For fixed weights with row-sum factor $`A` and head width $`m`, the Lipschitz bound is
+$`4 A (\log N - \log(\log N)) + (1/\sqrt{m} - 4) A + o(1)`, even if $`A = 0`. -/
 theorem tendsto_l2MultiHeadAttentionBound_sub :
     let A : ℝ≥0 := maxAbsRowSum WOᵀ *
       (Finset.univ.sup fun h ↦ maxAbsRowSum (WQ h) * maxAbsRowSum (WQ h)ᵀ) *

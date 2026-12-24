@@ -19,34 +19,51 @@ import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.Analysis.Complex.Conformal.Continuation.Log
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.GroupTheory.GroupAction.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peripheral monodromy of the polylogarithm tower
 
-This file constructs the unipotent polynomial monodromy representation of `π₁(ℂ \ {0, 1}, 1/2)` on
-the polylogarithm tower and proves equivariance of its universal-cover branch in every height `N`.
-Here `periph0` and `periph1` are the classes of the counterclockwise loops `γ0` around `0` and `γ1`
-around `1` based at `1 / 2`; since `UniversalCover`'s left action prepends inverse loops
-(`UniversalCover.smul_mk`), `(periph0⁻¹ • ·)` and `(periph1⁻¹ • ·)` prepend `γ0` and `γ1`, so the
-counterclockwise continuation shifts are assigned to `periph0⁻¹` and `periph1⁻¹`.
+This file constructs the unipotent polynomial monodromy representation of
+$`\pi_1(\mathbb{C} \setminus \{0, 1\}, 1/2)` on the polylogarithm tower and proves equivariance of
+its universal-cover branch in every height $`N`. Here
+{name (full := TauCeti.ThricePuncturedSphere.periph0)}`periph0` and
+{name (full := TauCeti.ThricePuncturedSphere.periph1)}`periph1` are the classes of the
+counterclockwise loops {forward_lean}`γ0` around $`0` and {forward_lean}`γ1` around $`1` based at
+$`1 / 2`; since {name}`TauCeti.UniversalCover`'s left action prepends inverse loops
+({name (full := TauCeti.UniversalCover.smul_mk)}`UniversalCover.smul_mk`),
+{lean}`(TauCeti.ThricePuncturedSphere.periph0⁻¹ • · : TauCeti.UniversalCover TauCeti.ThricePuncturedSphere.basePt → TauCeti.UniversalCover TauCeti.ThricePuncturedSphere.basePt)`
+and
+{lean}`(TauCeti.ThricePuncturedSphere.periph1⁻¹ • · : TauCeti.UniversalCover TauCeti.ThricePuncturedSphere.basePt → TauCeti.UniversalCover TauCeti.ThricePuncturedSphere.basePt)`
+prepend {forward_lean}`γ0` and {forward_lean}`γ1`, so the counterclockwise continuation shifts are
+assigned to {lean}`TauCeti.ThricePuncturedSphere.periph0⁻¹` and
+{lean}`TauCeti.ThricePuncturedSphere.periph1⁻¹`.
 
-* `TauCeti.Polylog.polylogMonodromy`: representation of `π₁(ℂ \ {0, 1}, 1/2)` via
-  `peripheralBasis.lift`, with `MvPolynomial` witnesses, holomorphy, truncation, ODE invariance,
-  and weight-two noncommutativity `4π²` (`polylogMonodromy_periph1_inv_periph0_inv_sub_two`).
-* `TauCeti.Polylog.IsPolylogTowerGerm`: germ-level `γ0`/`γ1` monodromy and universal-cover
-  equivariance at `1 / 2` normalized by `F (1 / 2) 0 = Complex.log (1 / 2)`.
-* `TauCeti.Polylog.continuesInside_polylogTower`, `TauCeti.Polylog.polylogBranch`,
-  `TauCeti.Polylog.eq_polylogBranch_of_isAnalyticContinuationAlong`,
-  `TauCeti.Polylog.isPolylogTowerGerm_polylogBranch_comp`, `TauCeti.Polylog.polylogBranch_trans`,
-  `TauCeti.Polylog.eqOn_polylogBranch_comp_polylogTower`,
-  `TauCeti.Polylog.polylogBranch_eq_polylog_of_one_sub_mem_slitPlane`,
-  `TauCeti.Polylog.polylogBranch_smul`: all-height continuation, universal-cover branch,
+* {forward}`TauCeti.Polylog.polylogMonodromy`: representation of
+  $`\pi_1(\mathbb{C} \setminus \{0, 1\}, 1/2)` via {name}`FreeGroupBasis.lift` of
+  {name (full := TauCeti.ThricePuncturedSphere.peripheralBasis)}`peripheralBasis`, with
+  {name}`MvPolynomial` witnesses, holomorphy, truncation, ODE invariance, and weight-two
+  noncommutativity $`4\pi^2`
+  ({forward (full := TauCeti.Polylog.polylogMonodromy_periph1_inv_periph0_inv_sub_two)}`polylogMonodromy_periph1_inv_periph0_inv_sub_two`).
+* {name}`TauCeti.Polylog.IsPolylogTowerGerm`: germ-level {forward_lean}`γ0`/{forward_lean}`γ1`
+  monodromy and universal-cover equivariance at $`1 / 2` normalized by
+  $`F(1/2, 0) = \log(1/2)`.
+* {forward}`TauCeti.Polylog.continuesInside_polylogTower`, {forward}`TauCeti.Polylog.polylogBranch`,
+  {forward}`TauCeti.Polylog.eq_polylogBranch_of_isAnalyticContinuationAlong`,
+  {forward}`TauCeti.Polylog.isPolylogTowerGerm_polylogBranch_comp`,
+  {forward}`TauCeti.Polylog.polylogBranch_trans`,
+  {forward}`TauCeti.Polylog.eqOn_polylogBranch_comp_polylogTower`,
+  {forward}`TauCeti.Polylog.polylogBranch_eq_polylog_of_one_sub_mem_slitPlane`,
+  {forward}`TauCeti.Polylog.polylogBranch_smul`: all-height continuation, universal-cover branch,
   uniqueness, tower ODEs, concatenation, principal-section agreement, principal-domain comparison,
-  and polynomial `π₁`-equivariance of `polylogTower N`.
+  and polynomial $`\pi_1`-equivariance of
+  {forward_lean (ns := TauCeti.Polylog.IsPolylogTowerGerm)}`polylogTower N`.
 
 ## References
 
-* J. Oesterlé, *Polylogarithmes*, Astérisque 216 (1993), §2; D. Zagier, *The dilogarithm function*.
+* J. Oesterlé, _Polylogarithmes_, Astérisque 216 (1993), §2; D. Zagier, _The dilogarithm function_.
 -/
 
 public section
@@ -85,9 +102,12 @@ private noncomputable def shiftPolylogEquiv (N : ℕ) (c : ℂ) : Equiv.Perm (Fi
 @[simp] private theorem coe_shiftPolylogEquiv_symm (N : ℕ) (c : ℂ) :
     ⇑(shiftPolylogEquiv N c).symm = shiftPolylog N (-c) := rfl
 
-/-- **Peripheral monodromy of the polylogarithm tower.** Since `periph0`, `periph1` are the classes
-of `γ0`, `γ1` while `UniversalCover.smul_mk` prepends inverse loops, `(periph0⁻¹ • ·)` adds `2πi`
-to entry `0` and `(periph1⁻¹ • ·)` subtracts `2πi · w₀^(i-1) / (i-1)!` from entries `i ≥ 1`. -/
+/-- *Peripheral monodromy of the polylogarithm tower.* Since {name}`periph0`, {name}`periph1` are
+the classes of {name}`γ0`, {name}`γ1` while {name}`UniversalCover.smul_mk` prepends inverse loops,
+{lean}`(TauCeti.ThricePuncturedSphere.periph0⁻¹ • · : TauCeti.UniversalCover TauCeti.ThricePuncturedSphere.basePt → TauCeti.UniversalCover TauCeti.ThricePuncturedSphere.basePt)`
+adds $`2\pi i` to entry $`0` and
+{lean}`(TauCeti.ThricePuncturedSphere.periph1⁻¹ • · : TauCeti.UniversalCover TauCeti.ThricePuncturedSphere.basePt → TauCeti.UniversalCover TauCeti.ThricePuncturedSphere.basePt)`
+subtracts $`2\pi i \cdot w_0^{i-1} / (i-1)!` from entries $`i \ge 1`. -/
 noncomputable def polylogMonodromy (N : ℕ) :
     FundamentalGroup ThricePuncturedSphere basePt →* Equiv.Perm (Fin (N + 1) → ℂ) :=
   peripheralBasis.lift
@@ -109,35 +129,39 @@ private theorem polylogMonodromy_periph1_inv_eq (N : ℕ) :
     ⇑(polylogMonodromy N periph1⁻¹) = shiftPolylog N (-(2 * Real.pi * Complex.I)) := by
   simp [polylogMonodromy, ← peripheralBasis_one, Equiv.Perm.inv_def]
 
-/-- Action of `periph0⁻¹` (the deck element prepending `γ0` around `0`) under `polylogMonodromy`. -/
+/-- Action of {lean}`periph0⁻¹` (the deck element prepending {name}`γ0` around $`0`) under
+{name}`polylogMonodromy`. -/
 theorem polylogMonodromy_periph0_inv (N : ℕ) (w : Fin (N + 1) → ℂ) (i : Fin (N + 1)) :
     polylogMonodromy N periph0⁻¹ w i = w i + if (i : ℕ) = 0 then 2 * Real.pi * Complex.I else 0 :=
   congrFun (congrFun (polylogMonodromy_periph0_inv_eq N) w) i
 
-/-- Simp normal form (`map_inv` + `Equiv.Perm.coe_inv`) of `polylogMonodromy_periph0_inv`. -/
+/-- Simp normal form ({name}`map_inv` + {name}`Equiv.Perm.coe_inv`) of
+{name}`polylogMonodromy_periph0_inv`. -/
 @[simp] theorem polylogMonodromy_periph0_symm (N : ℕ) (w : Fin (N + 1) → ℂ) (i : Fin (N + 1)) :
     (polylogMonodromy N periph0).symm w i =
       w i + if (i : ℕ) = 0 then 2 * Real.pi * Complex.I else 0 := by
   rw [← Equiv.Perm.inv_def, ← map_inv, polylogMonodromy_periph0_inv]
 
-/-- Action of `periph0` under `polylogMonodromy N`. -/
+/-- Action of {name}`periph0` under {lean}`polylogMonodromy N`. -/
 @[simp] theorem polylogMonodromy_periph0 (N : ℕ) (w : Fin (N + 1) → ℂ) (i : Fin (N + 1)) :
     polylogMonodromy N periph0 w i = w i - if (i : ℕ) = 0 then 2 * Real.pi * Complex.I else 0 := by
   rw [polylogMonodromy_periph0_eq]; simp [shiftLog, sub_eq_add_neg]; split_ifs <;> ring
 
-/-- Action of `periph1⁻¹` (the deck element prepending `γ1` around `1`) under `polylogMonodromy`. -/
+/-- Action of {lean}`periph1⁻¹` (the deck element prepending {name}`γ1` around $`1`) under
+{name}`polylogMonodromy`. -/
 theorem polylogMonodromy_periph1_inv (N : ℕ) (w : Fin (N + 1) → ℂ) (i : Fin (N + 1)) :
     polylogMonodromy N periph1⁻¹ w i = w i - if (i : ℕ) = 0 then 0 else
       2 * Real.pi * Complex.I * w 0 ^ ((i : ℕ) - 1) / (((i : ℕ) - 1).factorial : ℂ) := by
   rw [polylogMonodromy_periph1_inv_eq]; by_cases hi : (i : ℕ) = 0 <;> simp [shiftPolylog, hi]; ring
 
-/-- Simp normal form (`map_inv` + `Equiv.Perm.coe_inv`) of `polylogMonodromy_periph1_inv`. -/
+/-- Simp normal form ({name}`map_inv` + {name}`Equiv.Perm.coe_inv`) of
+{name}`polylogMonodromy_periph1_inv`. -/
 @[simp] theorem polylogMonodromy_periph1_symm (N : ℕ) (w : Fin (N + 1) → ℂ) (i : Fin (N + 1)) :
     (polylogMonodromy N periph1).symm w i = w i - if (i : ℕ) = 0 then 0 else
       2 * Real.pi * Complex.I * w 0 ^ ((i : ℕ) - 1) / (((i : ℕ) - 1).factorial : ℂ) := by
   rw [← Equiv.Perm.inv_def, ← map_inv, polylogMonodromy_periph1_inv]
 
-/-- Action of `periph1` under `polylogMonodromy N`. -/
+/-- Action of {name}`periph1` under {lean}`polylogMonodromy N`. -/
 @[simp] theorem polylogMonodromy_periph1 (N : ℕ) (w : Fin (N + 1) → ℂ) (i : Fin (N + 1)) :
     polylogMonodromy N periph1 w i = w i + if (i : ℕ) = 0 then 0 else
       2 * Real.pi * Complex.I * w 0 ^ ((i : ℕ) - 1) / (((i : ℕ) - 1).factorial : ℂ) := by
@@ -153,8 +177,8 @@ private theorem exists_mvPolynomial_shiftPolylog (N : ℕ) (c : ℂ) (i : Fin (N
       MvPolynomial.C (c / (((i : ℕ) - 1).factorial : ℂ)) * MvPolynomial.X 0 ^ ((i : ℕ) - 1),
     fun _ => by by_cases hi : (i : ℕ) = 0 <;> simp [shiftPolylog, hi, div_mul_eq_mul_div]⟩
 
-/-- Every coordinate `polylogMonodromy N g · i` is given by evaluating a multivariate polynomial
-in `MvPolynomial (Fin (N + 1)) ℂ`. -/
+/-- Every coordinate {lean}`(polylogMonodromy N g · i)` is given by evaluating a multivariate
+polynomial in {lean}`MvPolynomial (Fin (N + 1)) ℂ`. -/
 theorem exists_mvPolynomial_polylogMonodromy (N : ℕ)
     (g : FundamentalGroup ThricePuncturedSphere basePt) (i : Fin (N + 1)) :
     ∃ P : MvPolynomial (Fin (N + 1)) ℂ, ∀ w, polylogMonodromy N g w i = MvPolynomial.eval w P := by
@@ -173,19 +197,20 @@ theorem exists_mvPolynomial_polylogMonodromy (N : ℕ)
         MvPolynomial.exists_eval_comp (ihx j) ihy)
     (closure_periph0_periph1 ▸ Subgroup.mem_top g) i
 
-/-- Pointwise complex analyticity of `polylogMonodromy N g` at `w`. -/
+/-- Pointwise complex analyticity of {lean}`polylogMonodromy N g` at {lean}`w`. -/
 theorem analyticAt_polylogMonodromy (N : ℕ) (g : FundamentalGroup ThricePuncturedSphere basePt)
     (w : Fin (N + 1) → ℂ) : AnalyticAt ℂ (polylogMonodromy N g) w :=
   AnalyticAt.pi fun i => by
     obtain ⟨P, hP⟩ := exists_mvPolynomial_polylogMonodromy N g i
     simpa [← funext hP] using AnalyticOnNhd.eval_mvPolynomial P w (mem_univ w)
 
-/-- Every monodromy operator `polylogMonodromy N g` is complex analytic on any set `s`. -/
+/-- Every monodromy operator {lean}`polylogMonodromy N g` is complex analytic on any set {lean}`s`.
+-/
 theorem analyticOnNhd_polylogMonodromy (N : ℕ) (g : FundamentalGroup ThricePuncturedSphere basePt)
     (s : Set (Fin (N + 1) → ℂ)) : AnalyticOnNhd ℂ (polylogMonodromy N g) s :=
   fun w _ => analyticAt_polylogMonodromy N g w
 
-/-- `polylogMonodromy` commutes with truncating the tower along `Fin.castLE h`. -/
+/-- {name}`polylogMonodromy` commutes with truncating the tower along {lean}`Fin.castLE h`. -/
 @[simp] theorem polylogMonodromy_castLE {M N : ℕ} (h : M + 1 ≤ N + 1)
     (g : FundamentalGroup ThricePuncturedSphere basePt) (w : Fin (N + 1) → ℂ) (i : Fin (M + 1)) :
     polylogMonodromy N g w (Fin.castLE h i) =
@@ -197,9 +222,10 @@ theorem analyticOnNhd_polylogMonodromy (N : ℕ) (g : FundamentalGroup ThricePun
     (fun x hx v => by rcases hx with rfl | rfl <;> ext j <;> simp [π, MulAction.compHom_smul_def])
     (closure_periph0_periph1 ▸ Subgroup.mem_top g) w) i
 
-/-- At weight two (`Li₂`), the monodromy actions of `periph1⁻¹` and `periph0⁻¹` do not commute:
-the difference `polylogMonodromy N periph1⁻¹ (polylogMonodromy N periph0⁻¹ w) 2 -`
-`polylogMonodromy N periph0⁻¹ (polylogMonodromy N periph1⁻¹ w) 2` equals `4 * π ^ 2`. -/
+/-- At weight two ($`\operatorname{Li}_2`), the monodromy actions of {lean}`periph1⁻¹` and
+{lean}`periph0⁻¹` do not commute: the difference
+{lean}`polylogMonodromy N periph1⁻¹ (polylogMonodromy N periph0⁻¹ w) 2` -
+{lean}`polylogMonodromy N periph0⁻¹ (polylogMonodromy N periph1⁻¹ w) 2` equals $`4 \cdot \pi^2`. -/
 theorem polylogMonodromy_periph1_inv_periph0_inv_sub_two {N : ℕ} (hN : 2 ≤ N)
     (w : Fin (N + 1) → ℂ) :
     polylogMonodromy N periph1⁻¹ (polylogMonodromy N periph0⁻¹ w) ⟨2, Nat.succ_lt_succ hN⟩ -
@@ -267,8 +293,8 @@ private theorem shiftPolylog_comp {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ} {w
         _ = c * (F z 0) ^ m / (m.factorial : ℂ) := by
               rw [hd0, mul_one]; field_simp [Nat.cast_ne_zero.mpr (Nat.succ_ne_zero m)]
 
-/-- Post-composing any `IsPolylogTowerGerm N F w` with `polylogMonodromy N g` yields another
-`IsPolylogTowerGerm N` at `w`. -/
+/-- Post-composing any {lean}`IsPolylogTowerGerm N F w` with {lean}`polylogMonodromy N g` yields
+another {lean}`IsPolylogTowerGerm N` at {lean}`w`. -/
 theorem polylogMonodromy_comp {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ} {w : ℂ}
     (hF : IsPolylogTowerGerm N F w) (g : FundamentalGroup ThricePuncturedSphere basePt) :
     IsPolylogTowerGerm N (polylogMonodromy N g ∘ F) w := by
@@ -286,7 +312,9 @@ theorem polylogMonodromy_comp {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ} {w : �
       rw [MonoidHom.map_mul, Equiv.Perm.coe_mul, Function.comp_assoc]; exact ihx _ (ihy G hG))
     (closure_periph0_periph1 ▸ Subgroup.mem_top g) F hF
 
-/-- If `hF : IsPolylogTowerGerm N F (1 / 2)` has `F (1 / 2) 0 = log (1 / 2)`, `F · 0 =ᶠ log`. -/
+/-- If {lean}`hF : IsPolylogTowerGerm N F (1 / 2)` has {lean}`F (1 / 2) 0 = Complex.log (1 / 2)`,
+{lean}`(F · 0) =ᶠ[𝓝 (1 / 2 : ℂ)] Complex.log`.
+-/
 theorem eventuallyEq_log_half {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ}
     (hF : IsPolylogTowerGerm N F (1 / 2)) (hF0 : F (1 / 2) 0 = Complex.log (1 / 2)) :
     (fun z => F z 0) =ᶠ[𝓝 (1 / 2 : ℂ)] Complex.log := by
@@ -429,9 +457,10 @@ private theorem exists_analyticOnNhd_ball_one_add_logSing1 :
 
 namespace IsPolylogTowerGerm
 
-/-- **Germ-level `γ0`-monodromy.** If an `IsPolylogTowerGerm` `F` at `1 / 2` satisfies
-`F (1 / 2) 0 = Complex.log (1 / 2)` and has positive weights extending analytically to `ball 0 1`,
-then continuing `F` along `γ0` gives terminal germ `polylogMonodromy N periph0⁻¹ ∘ F`. -/
+/-- *Germ-level {name}`γ0`-monodromy.* If an {name}`IsPolylogTowerGerm` {lean}`F` at $`1 / 2`
+satisfies {lean}`F (1 / 2) 0 = Complex.log (1 / 2)` and has positive weights extending analytically
+to {lean}`ball 0 1`, then continuing {lean}`F` along {name}`γ0` gives terminal germ
+{lean}`polylogMonodromy N periph0⁻¹ ∘ F`. -/
 theorem eventuallyEq_polylogMonodromy_periph0_inv_comp_of_γ0 {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ}
     (hF : IsPolylogTowerGerm N F (1 / 2)) (hF0 : F (1 / 2) 0 = Complex.log (1 / 2))
     {G : ℂ → Fin N → ℂ} (hGan : AnalyticOnNhd ℂ G (ball 0 1))
@@ -459,9 +488,10 @@ theorem eventuallyEq_polylogMonodromy_periph0_inv_comp_of_γ0 {N : ℕ} {F : ℂ
     hf.eventuallyEq hg isPreconnected_univ (mem_univ 0) (mem_univ 1)
       ((by rw [Path.source, coe_basePt] : (γ0 0 : ℂ) = 1 / 2).symm ▸ hf0.trans hg0.symm)).trans hg1
 
-/-- **Germ-level `γ1`-monodromy.** If an `IsPolylogTowerGerm` `F` at `1 / 2` satisfies
-`F (1 / 2) 0 = Complex.log (1 / 2)`, then continuing `F` along `γ1` gives terminal germ
-`polylogMonodromy N periph1⁻¹ ∘ F` (without assuming `ball 0 1` analyticity). -/
+/-- *Germ-level {name}`γ1`-monodromy.* If an {name}`IsPolylogTowerGerm` {lean}`F` at $`1 / 2`
+satisfies {lean}`F (1 / 2) 0 = Complex.log (1 / 2)`, then continuing {lean}`F` along {name}`γ1`
+gives terminal germ {lean}`polylogMonodromy N periph1⁻¹ ∘ F` (without assuming {lean}`ball 0 1`
+analyticity). -/
 theorem eventuallyEq_polylogMonodromy_periph1_inv_comp_of_γ1 {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ}
     (hF : IsPolylogTowerGerm N F (1 / 2)) (hF0 : F (1 / 2) 0 = Complex.log (1 / 2))
     {f : I → ℂ → Fin (N + 1) → ℂ} (hf : IsAnalyticContinuationAlong f (fun t => (γ1 t : ℂ)) univ)
@@ -489,8 +519,9 @@ theorem eventuallyEq_polylogMonodromy_periph1_inv_comp_of_γ1 {N : ℕ} {F : ℂ
     hf.eventuallyEq hg isPreconnected_univ (mem_univ 0) (mem_univ 1)
       ((by rw [Path.source, coe_basePt] : (γ1 0 : ℂ) = 1 / 2).symm ▸ hf0.trans hg0.symm)).trans hg1
 
-/-- **`periph0⁻¹`-monodromy on the universal cover** for `IsPolylogTowerGerm` at `basePt = 1 / 2`
-with `F (1 / 2) 0 = Complex.log (1 / 2)` whose positive weights are analytic on `ball 0 1`. -/
+/-- *{lean}`periph0⁻¹`-monodromy on the universal cover* for {name}`IsPolylogTowerGerm` at
+{lean}`(basePt : ℂ) = 1 / 2` with {lean}`F (1 / 2) 0 = Complex.log (1 / 2)` whose positive weights
+are analytic on {lean}`ball 0 1`. -/
 theorem universalCoverBranch_periph0_inv_smul_of_analyticOnNhd_ball {N : ℕ}
     {F : ℂ → Fin (N + 1) → ℂ} (hF : IsPolylogTowerGerm N F (basePt : ℂ))
     (hF0 : F (1 / 2) 0 = Complex.log (1 / 2)) {G : ℂ → Fin N → ℂ}
@@ -507,8 +538,9 @@ theorem universalCoverBranch_periph0_inv_smul_of_analyticOnNhd_ball {N : ℕ}
   exact periph0_def ▸ hF.continuesInside.universalCoverBranch_inv_smul_of_loop hf hf0
     (analyticOnNhd_polylogMonodromy N periph0⁻¹ univ) hf1 p
 
-/-- **`periph1⁻¹`-monodromy on the universal cover** for `IsPolylogTowerGerm` at `basePt = 1 / 2`
-normalized by `F (1 / 2) 0 = Complex.log (1 / 2)` (without assuming `ball 0 1` analyticity). -/
+/-- *{lean}`periph1⁻¹`-monodromy on the universal cover* for {name}`IsPolylogTowerGerm` at
+{lean}`(basePt : ℂ) = 1 / 2` normalized by {lean}`F (1 / 2) 0 = Complex.log (1 / 2)` (without
+assuming {lean}`ball 0 1` analyticity). -/
 theorem universalCoverBranch_periph1_inv_smul {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ}
     (hF : IsPolylogTowerGerm N F (basePt : ℂ)) (hF0 : F (1 / 2) 0 = Complex.log (1 / 2))
     (p : UniversalCover basePt) :
@@ -521,8 +553,9 @@ theorem universalCoverBranch_periph1_inv_smul {N : ℕ} {F : ℂ → Fin (N + 1)
   exact periph1_def ▸ hF.continuesInside.universalCoverBranch_inv_smul_of_loop hf hf0
     (analyticOnNhd_polylogMonodromy N periph1⁻¹ univ) hf1 p
 
-/-- **Full `π₁`-equivariance** for the universal-cover branch of an `IsPolylogTowerGerm` at
-`basePt = 1 / 2` with `F (1 / 2) 0 = Complex.log (1 / 2)` and `ball 0 1`-analytic weights. -/
+/-- *Full $`\pi_1`-equivariance* for the universal-cover branch of an {name}`IsPolylogTowerGerm` at
+{lean}`(basePt : ℂ) = 1 / 2` with {lean}`F (1 / 2) 0 = Complex.log (1 / 2)` and
+{lean}`ball 0 1`-analytic weights. -/
 theorem universalCoverBranch_smul_of_analyticOnNhd_ball {N : ℕ} {F : ℂ → Fin (N + 1) → ℂ}
     (hF : IsPolylogTowerGerm N F (basePt : ℂ)) (hF0 : F (1 / 2) 0 = Complex.log (1 / 2))
     {G : ℂ → Fin N → ℂ} (hGan : AnalyticOnNhd ℂ G (ball 0 1))
@@ -543,14 +576,15 @@ theorem universalCoverBranch_smul_of_analyticOnNhd_ball {N : ℕ} {F : ℂ → F
 
 end IsPolylogTowerGerm
 
-/-- `polylogTower N` satisfies `IsPolylogTowerGerm N` at `basePt = 1 / 2` in every height `N`. -/
+/-- {lean}`polylogTower N` satisfies {lean}`IsPolylogTowerGerm N` at {lean}`(basePt : ℂ) = 1 / 2` in
+every height {lean}`N`. -/
 theorem isPolylogTowerGerm_polylogTower_basePt (N : ℕ) :
     IsPolylogTowerGerm N (polylogTower N) (basePt : ℂ) :=
   isPolylogTowerGerm_polylogTower N (coe_basePt.symm ▸ half_mem_slitPlane)
     (fun _ => coe_basePt.symm ▸ sub_half_mem_slitPlane)
 
-/-- **Principal-tower `γ0`-monodromy.** Continuing `polylogTower N` along `γ0` shifts the
-terminal germ by `polylogMonodromy N periph0⁻¹`. -/
+/-- *Principal-tower {name}`γ0`-monodromy.* Continuing {lean}`polylogTower N` along {name}`γ0`
+shifts the terminal germ by {lean}`polylogMonodromy N periph0⁻¹`. -/
 theorem eventuallyEq_polylogMonodromy_periph0_inv_comp_polylogTower_of_γ0 (N : ℕ)
     {f : I → ℂ → Fin (N + 1) → ℂ} (hf : IsAnalyticContinuationAlong f (fun t => (γ0 t : ℂ)) univ)
     (hf0 : f 0 =ᶠ[𝓝 (1 / 2 : ℂ)] polylogTower N) :
@@ -561,8 +595,8 @@ theorem eventuallyEq_polylogMonodromy_periph0_inv_comp_polylogTower_of_γ0 (N : 
       (fun _ hz => AnalyticAt.pi fun i => analyticOnNhd_polylog_ball (i.succ : ℕ) _ hz)
       (fun i => Eventually.of_forall fun z => polylogTower_succ N z i) hf hf0
 
-/-- **Principal-tower `γ1`-monodromy.** Continuing `polylogTower N` along `γ1` shifts the
-terminal germ by `polylogMonodromy N periph1⁻¹`. -/
+/-- *Principal-tower {name}`γ1`-monodromy.* Continuing {lean}`polylogTower N` along {name}`γ1`
+shifts the terminal germ by {lean}`polylogMonodromy N periph1⁻¹`. -/
 theorem eventuallyEq_polylogMonodromy_periph1_inv_comp_polylogTower_of_γ1 (N : ℕ)
     {f : I → ℂ → Fin (N + 1) → ℂ} (hf : IsAnalyticContinuationAlong f (fun t => (γ1 t : ℂ)) univ)
     (hf0 : f 0 =ᶠ[𝓝 (1 / 2 : ℂ)] polylogTower N) :
@@ -571,25 +605,28 @@ theorem eventuallyEq_polylogMonodromy_periph1_inv_comp_polylogTower_of_γ1 (N : 
     (fun _ => sub_half_mem_slitPlane)).eventuallyEq_polylogMonodromy_periph1_inv_comp_of_γ1
       (polylogTower_zero N (1 / 2)) hf hf0
 
-/-- `polylogTower N` continues inside `{z : ℂ | z ≠ 0 ∧ z ≠ 1}` from `basePt` in every height. -/
+/-- {lean}`polylogTower N` continues inside {lean}`{z : ℂ | z ≠ 0 ∧ z ≠ 1}` from {name}`basePt` in
+every height. -/
 theorem continuesInside_polylogTower (N : ℕ) :
     ContinuesInside (polylogTower N) {z : ℂ | z ≠ 0 ∧ z ≠ 1} (basePt : ℂ) :=
   (isPolylogTowerGerm_polylogTower_basePt N).continuesInside
 
-/-- The coherent universal-cover branch of `polylogTower N` over `ThricePuncturedSphere`. -/
+/-- The coherent universal-cover branch of {lean}`polylogTower N` over
+{name}`ThricePuncturedSphere`. -/
 noncomputable def polylogBranch (N : ℕ) : UniversalCover basePt → Fin (N + 1) → ℂ :=
   (continuesInside_polylogTower N).universalCoverBranch
 
-/-- Unfolding characterization of `polylogBranch N`. -/
+/-- Unfolding characterization of {lean}`polylogBranch N`. -/
 theorem polylogBranch_def (N : ℕ) :
     polylogBranch N = (continuesInside_polylogTower N).universalCoverBranch := (rfl)
 
-/-- `polylogBranch N` is continuous on the universal cover. -/
+/-- {lean}`polylogBranch N` is continuous on the universal cover. -/
 @[fun_prop] theorem continuous_polylogBranch (N : ℕ) : Continuous (polylogBranch N) :=
   (continuesInside_polylogTower N).continuous_universalCoverBranch
 
-/-- **Terminal-value rule for `polylogBranch N`.** If `f` analytically continues `polylogTower N`
-along `γ : Path basePt z`, its value at the endpoint `z` equals `polylogBranch N ⟨z, ⟦γ⟧⟩`. -/
+/-- *Terminal-value rule for {lean}`polylogBranch N`.* If {lean}`f` analytically continues
+{lean}`polylogTower N` along {lean}`γ : Path basePt z`, its value at the endpoint {lean}`z` equals
+{lean}`polylogBranch N ⟨z, ⟦γ⟧⟩`. -/
 theorem polylogBranch_eq_of_isAnalyticContinuationAlong (N : ℕ) {z : ThricePuncturedSphere}
     {γ : Path basePt z} {f : I → ℂ → Fin (N + 1) → ℂ}
     (hf : IsAnalyticContinuationAlong f (fun t => (γ t : ℂ)) univ)
@@ -599,8 +636,8 @@ theorem polylogBranch_eq_of_isAnalyticContinuationAlong (N : ℕ) {z : ThricePun
     (continuesInside_polylogTower N).universalCoverBranch_eq_of_isAnalyticContinuationAlong hf
       (coe_basePt.symm ▸ hf0)
 
-/-- Every path `γ` from `basePt = 1 / 2` in `ThricePuncturedSphere` admits a continuation of
-`polylogTower N` whose endpoint value is `polylogBranch N ⟨z, ⟦γ⟧⟩`. -/
+/-- Every path {lean}`γ` from {lean}`(basePt : ℂ) = 1 / 2` in {name}`ThricePuncturedSphere` admits a
+continuation of {lean}`polylogTower N` whose endpoint value is {lean}`polylogBranch N ⟨z, ⟦γ⟧⟩`. -/
 theorem exists_isAnalyticContinuationAlong_polylogBranch (N : ℕ) {z : ThricePuncturedSphere}
     (γ : Path basePt z) : ∃ f : I → ℂ → Fin (N + 1) → ℂ,
       IsAnalyticContinuationAlong f (fun t => (γ t : ℂ)) univ ∧
@@ -609,9 +646,10 @@ theorem exists_isAnalyticContinuationAlong_polylogBranch (N : ℕ) {z : ThricePu
   simpa [coe_basePt, polylogBranch_def] using
     (continuesInside_polylogTower N).exists_isAnalyticContinuationAlong_universalCoverBranch γ
 
-/-- **Uniqueness rule for `polylogBranch N`.** Any function
-`B : UniversalCover basePt → Fin (N + 1) → ℂ` agreeing with the terminal value of a continuation
-of `polylogTower N` along each representative path from `basePt` equals `polylogBranch N`. -/
+/-- *Uniqueness rule for {lean}`polylogBranch N`.* Any function
+{lean}`B : UniversalCover basePt → Fin (N + 1) → ℂ` agreeing with the terminal value of a
+continuation of {lean}`polylogTower N` along each representative path from {name}`basePt` equals
+{lean}`polylogBranch N`. -/
 theorem eq_polylogBranch_of_isAnalyticContinuationAlong (N : ℕ)
     {B : UniversalCover basePt → Fin (N + 1) → ℂ}
     (hB : ∀ (z : ThricePuncturedSphere) (γ : Path basePt z),
@@ -625,7 +663,8 @@ theorem eq_polylogBranch_of_isAnalyticContinuationAlong (N : ℕ)
       obtain ⟨f, hf, hf0, hval⟩ := hB z γ
       exact ⟨f, hf, coe_basePt.symm ▸ hf0, hval⟩
 
-/-- Coordinate `0` of `polylogBranch N p` exponentiates to the base projection `(p.proj : ℂ)`. -/
+/-- Coordinate $`0` of {lean}`polylogBranch N p` exponentiates to the base projection
+{lean}`(p.proj : ℂ)`. -/
 @[simp] theorem exp_polylogBranch_zero (N : ℕ) (p : UniversalCover basePt) :
     Complex.exp (polylogBranch N p 0) = (p.proj : ℂ) := by
   rcases p with ⟨z, q⟩; induction q with | mk γ =>
@@ -636,8 +675,8 @@ theorem eq_polylogBranch_of_isAnalyticContinuationAlong (N : ℕ)
         (by simpa [γ.source] using isPolylogTowerGerm_polylogTower_basePt N)
     rw [hval]; exact h1.exp_zero
 
-/-- **Local tower ODEs for `polylogBranch N`.** Every local continuous section of
-`polylogBranch N` satisfies `IsPolylogTowerGerm N`. -/
+/-- *Local tower ODEs for {lean}`polylogBranch N`.* Every local continuous section of
+{lean}`polylogBranch N` satisfies {lean}`IsPolylogTowerGerm N`. -/
 theorem isPolylogTowerGerm_polylogBranch_comp_of_continuousAt (N : ℕ)
     {sec : ℂ → UniversalCover basePt} {u : ℂ} (hsec : ContinuousAt sec u)
     (hproj : (fun z => ((sec z).proj : ℂ)) =ᶠ[𝓝 u] id) :
@@ -646,9 +685,9 @@ theorem isPolylogTowerGerm_polylogBranch_comp_of_continuousAt (N : ℕ)
   exact (isPolylogTowerGerm_polylogTower_basePt N).universalCoverBranch_comp_of_continuousAt
     (continuesInside_polylogTower N) hsec hproj
 
-/-- **Open-set tower ODEs for `polylogBranch N`.** Composing `polylogBranch N` with any
-continuous section `sec` on an open set `V` satisfying `((sec z).proj : ℂ) = z` yields an
-`IsPolylogTowerGerm N` at every `z ∈ V`. -/
+/-- *Open-set tower ODEs for {lean}`polylogBranch N`.* Composing {lean}`polylogBranch N` with any
+continuous section {lean}`sec` on an open set {lean}`V` satisfying {lean}`((sec z).proj : ℂ) = z`
+yields an {lean}`IsPolylogTowerGerm N` at every $`z \in V`. -/
 theorem isPolylogTowerGerm_polylogBranch_comp (N : ℕ) {V : Set ℂ} (hVo : IsOpen V)
     {sec : ℂ → UniversalCover basePt} (hsec : ContinuousOn sec V)
     (hproj : ∀ z ∈ V, ((sec z).proj : ℂ) = z) :
@@ -656,8 +695,9 @@ theorem isPolylogTowerGerm_polylogBranch_comp (N : ℕ) {V : Set ℂ} (hVo : IsO
   isPolylogTowerGerm_polylogBranch_comp_of_continuousAt N (hsec.continuousAt (hVo.mem_nhds hz))
     (Filter.eventually_of_mem (hVo.mem_nhds hz) hproj)
 
-/-- **Concatenation rule for `polylogBranch N`.** Continuing `polylogTower N` along `γ` and then
-continuing from `f 1` along `δ` gives `polylogBranch N ⟨z₂, ⟦γ.trans δ⟧⟩ = g 1 (z₂ : ℂ)`. -/
+/-- *Concatenation rule for {lean}`polylogBranch N`.* Continuing {lean}`polylogTower N` along
+{lean}`γ` and then continuing from {lean}`f 1` along {lean}`δ` gives
+{lean}`polylogBranch N ⟨z₂, ⟦γ.trans δ⟧⟩ = g 1 (z₂ : ℂ)`. -/
 theorem polylogBranch_trans (N : ℕ) {z₁ z₂ : ThricePuncturedSphere}
     {γ : Path basePt z₁} {δ : Path z₁ z₂} {f g : I → ℂ → Fin (N + 1) → ℂ}
     (hf : IsAnalyticContinuationAlong f (fun t => (γ t : ℂ)) univ)
@@ -668,10 +708,11 @@ theorem polylogBranch_trans (N : ℕ) {z₁ z₂ : ThricePuncturedSphere}
   simpa [coe_basePt, polylogBranch_def] using
     (continuesInside_polylogTower N).universalCoverBranch_trans hf (coe_basePt.symm ▸ hf0) hg hg0
 
-/-- **Principal-section agreement for `polylogBranch N`.** On any preconnected open subset `V` of
-the principal tower domain containing `1 / 2`, composing `polylogBranch N` with a continuous
-section `sec : ℂ → UniversalCover basePt` normalized at `basepointLift basePt` recovers
-`polylogTower N` identically on `V`. -/
+/-- *Principal-section agreement for {lean}`polylogBranch N`.* On any preconnected open subset
+{lean}`V` of the principal tower domain containing $`1 / 2`, composing {lean}`polylogBranch N` with
+a continuous section {lean}`sec : ℂ → UniversalCover basePt` normalized at
+{lean}`UniversalCover.basepointLift basePt` recovers {lean}`polylogTower N` identically on
+{lean}`V`. -/
 theorem eqOn_polylogBranch_comp_polylogTower (N : ℕ) {V : Set ℂ} (hVo : IsOpen V)
     (hVc : IsPreconnected V)
     (hV : V ⊆ {z : ℂ | z ∈ Complex.slitPlane ∧ (N ≠ 0 → 1 - z ∈ Complex.slitPlane)})
@@ -684,10 +725,11 @@ theorem eqOn_polylogBranch_comp_polylogTower (N : ℕ) {V : Set ℂ} (hVo : IsOp
     (coe_basePt.symm ▸ h12) hsec hproj (coe_basePt.symm ▸ hsec0)
     ((analyticOnNhd_polylogTower N).mono hV) EventuallyEq.rfl
 
-/-- Along a path `γ` from `basePt = 1 / 2` in `ThricePuncturedSphere` staying in the principal
-polylogarithm domain `{z | 1 - z ∈ Complex.slitPlane}` (without needing `γ t ∈ Complex.slitPlane`
-for entry `0`), every positive-weight coordinate `i` (`(i : ℕ) ≠ 0`) of `polylogBranch N` agrees
-at the endpoint with the principal polylogarithm `polylog (i : ℕ) (z : ℂ)`. -/
+/-- Along a path {lean}`γ` from {lean}`(basePt : ℂ) = 1 / 2` in {name}`ThricePuncturedSphere`
+staying in the principal polylogarithm domain {lean}`{z | 1 - z ∈ Complex.slitPlane}` (without
+needing {lean}`∀ t, (γ t : ℂ) ∈ Complex.slitPlane` for entry $`0`), every positive-weight coordinate
+{lean}`i` ($`(i : \mathbb{N}) \ne 0`) of {lean}`polylogBranch N` agrees at the endpoint with the
+principal polylogarithm {lean}`polylog (i : ℕ) (z : ℂ)`. -/
 theorem polylogBranch_eq_polylog_of_one_sub_mem_slitPlane (N : ℕ) {z : ThricePuncturedSphere}
     (γ : Path basePt z) (hγ : ∀ t : I, 1 - (γ t : ℂ) ∈ Complex.slitPlane)
     {i : Fin (N + 1)} (hi : (i : ℕ) ≠ 0) :
@@ -703,7 +745,8 @@ theorem polylogBranch_eq_polylog_of_one_sub_mem_slitPlane (N : ℕ) {z : ThriceP
   rw [Path.target] at heq
   exact (congrFun hval i).trans heq.eq_of_nhds
 
-/-- Truncating `polylogBranch N` along `Fin.castLE h` agrees with `polylogBranch M`. -/
+/-- Truncating {lean}`polylogBranch N` along {lean}`Fin.castLE h` agrees with
+{lean}`polylogBranch M`. -/
 @[simp] theorem polylogBranch_castLE {M N : ℕ} (h : M + 1 ≤ N + 1) (p : UniversalCover basePt)
     (i : Fin (M + 1)) : polylogBranch N p (Fin.castLE h i) = polylogBranch M p i := by
   rw [polylogBranch_def, polylogBranch_def,
@@ -711,9 +754,10 @@ theorem polylogBranch_eq_polylog_of_one_sub_mem_slitPlane (N : ℕ) {z : ThriceP
     ContinuesInside.universalCoverBranch_congr _
       (.of_forall fun z => funext (polylogTower_castLE h z))]
 
-/-- `polylogBranch N` is equivariant with respect to `polylogMonodromy N`: for every deck element
-`g : FundamentalGroup ThricePuncturedSphere basePt` and `p : UniversalCover basePt`,
-`polylogBranch N (g • p) = polylogMonodromy N g (polylogBranch N p)`. -/
+/-- {lean}`polylogBranch N` is equivariant with respect to {lean}`polylogMonodromy N`: for every
+deck element {lean}`g : FundamentalGroup ThricePuncturedSphere basePt` and
+{lean}`p : UniversalCover basePt`,
+{lean}`polylogBranch N (g • p) = polylogMonodromy N g (polylogBranch N p)`. -/
 theorem polylogBranch_smul (N : ℕ) (g : FundamentalGroup ThricePuncturedSphere basePt)
     (p : UniversalCover basePt) :
     polylogBranch N (g • p) = polylogMonodromy N g (polylogBranch N p) :=
@@ -722,22 +766,26 @@ theorem polylogBranch_smul (N : ℕ) (g : FundamentalGroup ThricePuncturedSphere
     (fun _ hz => AnalyticAt.pi fun i => analyticOnNhd_polylog_ball (i.succ : ℕ) _ hz)
     (fun i => Eventually.of_forall fun z => polylogTower_succ N z i) g p
 
-/-- At the constant path class at `basePt`, `polylogBranch N` equals `polylogTower N (1 / 2)`. -/
+/-- At the constant path class at {name}`basePt`, {lean}`polylogBranch N` equals
+{lean}`polylogTower N (1 / 2)`. -/
 @[simp] theorem polylogBranch_refl (N : ℕ) :
     polylogBranch N ⟨basePt, Path.Homotopic.Quotient.refl basePt⟩ = polylogTower N (1 / 2) := by
   rw [polylogBranch_def, ContinuesInside.universalCoverBranch_mk_refl, coe_basePt]
 
-/-- At `basepointLift`, `polylogBranch N` evaluates to `polylogTower N (1 / 2)`. -/
+/-- At {name (full := TauCeti.UniversalCover.basepointLift)}`basepointLift`, {lean}`polylogBranch N`
+evaluates to {lean}`polylogTower N (1 / 2)`. -/
 theorem polylogBranch_basepointLift (N : ℕ) :
     polylogBranch N (UniversalCover.basepointLift basePt) = polylogTower N (1 / 2) := by simp
 
-/-- Prepending `γ0` (`periph0⁻¹ • basepointLift`) adds `2πi` to `Log` and fixes `Li₁, …, Li_N`. -/
+/-- Prepending {name}`γ0`
+({lean}`periph0⁻¹ • (UniversalCover.basepointLift basePt : UniversalCover basePt)`) adds $`2\pi i`
+to $`\operatorname{Log}` and fixes $`\operatorname{Li}_1, \ldots, \operatorname{Li}_N`. -/
 theorem polylogBranch_periph0_inv_smul_basepointLift (N : ℕ) (i : Fin (N + 1)) :
     polylogBranch N (periph0⁻¹ • (UniversalCover.basepointLift basePt : UniversalCover basePt)) i =
       polylogTower N (1 / 2) i + if (i : ℕ) = 0 then 2 * Real.pi * Complex.I else 0 := by
   rw [polylogBranch_smul, polylogBranch_basepointLift, polylogMonodromy_periph0_inv]
 
-/-- Prepending `γ1` shifts entries `i ≥ 1` by `-2πi · (-Real.log 2)^(i-1) / (i-1)!`. -/
+/-- Prepending {name}`γ1` shifts entries $`i \ge 1` by $`-2\pi i \cdot (-\log 2)^{i-1} / (i-1)!`. -/
 theorem polylogBranch_periph1_inv_smul_basepointLift (N : ℕ) (i : Fin (N + 1)) :
     polylogBranch N (periph1⁻¹ • (UniversalCover.basepointLift basePt : UniversalCover basePt)) i =
       polylogTower N (1 / 2) i - if (i : ℕ) = 0 then 0 else

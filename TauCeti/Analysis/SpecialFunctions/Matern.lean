@@ -8,54 +8,64 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import TauCeti.Analysis.SpecialFunctions.Bessel.PositiveAxisK
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Matérn correlation function
 
-For a smoothness `ν` and a scale `θ`, the Matérn correlation function is
-`φ_{ν,θ}(t) = 2^{1 - ν} / Γ(ν) (|t| / θ)^ν K_ν(|t| / θ)` for `t ≠ 0`, with `φ_{ν,θ}(0) = 1`, where
-`K_ν` is the modified Bessel function of the second kind, here
-`Complex.positiveAxisBesselK`. It is used for `ν, θ > 0`. For `θ ≤ 0` and `t ≠ 0` the value is
-`0`, because `Complex.positiveAxisBesselK` vanishes at nonpositive arguments.
+For a smoothness $`\nu` and a scale $`\theta`, the Matérn correlation function is
+$`\varphi_{\nu,\theta}(t) = 2^{1 - \nu} / \Gamma(\nu) (|t| / \theta)^{\nu} K_{\nu}(|t| / \theta)`
+for $`t \ne 0`, with $`\varphi_{\nu,\theta}(0) = 1`, where $`K_{\nu}` is the modified Bessel
+function of the second kind, here {name}`Complex.positiveAxisBesselK`. It is used for
+$`\nu, \theta > 0`. For $`\theta \le 0` and $`t \ne 0` the value is $`0`, because
+{name}`Complex.positiveAxisBesselK` vanishes at nonpositive arguments.
 
-For `θ > 0` and `t ≥ 0`, at half-integer orders the Matérn correlation is elementary:
-`φ_{1/2,θ}(t) = e^{-t/θ}`,
-`φ_{3/2,θ}(t) = (1 + t/θ) e^{-t/θ}`, and in general `φ_{m+1/2,θ}(t)` is `e^{-t/θ}` times a
-polynomial of degree `m` in `t/θ`. This follows from `K_{1/2}` and from the
-recurrence `φ_{ν+1,θ}(t) = φ_{ν,θ}(t) + (t/θ)² / (4 ν (ν - 1)) φ_{ν-1,θ}(t)`, a form of the
-three-term recurrence of `K_ν` in the order, for `ν ≠ 0, 1`.
+For $`\theta > 0` and $`t \ge 0`, at half-integer orders the Matérn correlation is elementary:
+$`\varphi_{1/2,\theta}(t) = e^{-t/\theta}`,
+$`\varphi_{3/2,\theta}(t) = (1 + t/\theta) e^{-t/\theta}`, and in general
+$`\varphi_{m+1/2,\theta}(t)` is $`e^{-t/\theta}` times a polynomial of degree $`m` in $`t/\theta`.
+This follows from $`K_{1/2}` and from the recurrence
+$`\varphi_{\nu+1,\theta}(t) = \varphi_{\nu,\theta}(t) + (t/\theta)^2 / (4 \nu (\nu - 1)) \varphi_{\nu-1,\theta}(t)`,
+a form of the three-term recurrence of $`K_{\nu}` in the order, for $`\nu \ne 0, 1`.
 
 ## Main definitions
 
-* `TauCeti.maternCorrelation`: the Matérn correlation function `φ_{ν,θ}`.
+* {forward}`TauCeti.maternCorrelation`: the Matérn correlation function $`\varphi_{\nu,\theta}`.
 
 ## Main results
 
-* `TauCeti.maternCorrelation_zero`, `TauCeti.maternCorrelation_of_ne_zero`,
-  `TauCeti.maternCorrelation_neg`, `TauCeti.maternCorrelation_abs`,
-  `TauCeti.maternCorrelation_of_nonpos`: the values at `0` and off `0`, evenness in `t`, and the
-  value `0` for `θ ≤ 0` and `t ≠ 0`.
-* `TauCeti.maternCorrelation_add_one`: the recurrence in the order, for `ν ≠ 0, 1`.
-* For `θ > 0` and `t ≥ 0`, `TauCeti.maternCorrelation_half` gives
-  `φ_{1/2,θ}(t) = e^{-t/θ}`.
-* For `θ > 0` and `t ≥ 0`, `TauCeti.maternCorrelation_threeHalves` gives
-  `φ_{3/2,θ}(t) = (1 + t/θ) e^{-t/θ}`.
-* `TauCeti.maternCorrelation_halfInteger_exists_polynomial` supplies a polynomial of degree `m`
-  working for every `θ > 0` and `t ≥ 0`; `TauCeti.maternCorrelation_halfInteger` specializes it
-  to a fixed positive scale: `φ_{m+1/2,θ}(t)` is `e^{-t/θ}` times that polynomial in `t/θ`.
+* {forward}`TauCeti.maternCorrelation_zero`, {forward}`TauCeti.maternCorrelation_of_ne_zero`,
+  {forward}`TauCeti.maternCorrelation_neg`, {forward}`TauCeti.maternCorrelation_abs`,
+  {forward}`TauCeti.maternCorrelation_of_nonpos`: the values at $`0` and off $`0`, evenness in $`t`,
+  and the value $`0` for $`\theta \le 0` and $`t \ne 0`.
+* {forward}`TauCeti.maternCorrelation_add_one`: the recurrence in the order, for $`\nu \ne 0, 1`.
+* For $`\theta > 0` and $`t \ge 0`, {forward}`TauCeti.maternCorrelation_half` gives
+  $`\varphi_{1/2,\theta}(t) = e^{-t/\theta}`.
+* For $`\theta > 0` and $`t \ge 0`, {forward}`TauCeti.maternCorrelation_threeHalves` gives
+  $`\varphi_{3/2,\theta}(t) = (1 + t/\theta) e^{-t/\theta}`.
+* {forward}`TauCeti.maternCorrelation_halfInteger_exists_polynomial` supplies a polynomial of degree
+  $`m` working for every $`\theta > 0` and $`t \ge 0`;
+  {forward}`TauCeti.maternCorrelation_halfInteger` specializes it to a fixed positive scale:
+  $`\varphi_{m+1/2,\theta}(t)` is $`e^{-t/\theta}` times that polynomial in $`t/\theta`.
 
 ## References
 
 * T. Gneiting and P. Guttorp, Continuous parameter stochastic process theory, in *Handbook of
   Spatial Statistics* (A. E. Gelfand, P. J. Diggle, M. Fuentes and P. Guttorp, eds.), CRC Press,
   2010, Table 2.2, p. 24.
-* T. Gneiting, Strictly and non-strictly positive definite functions on spheres, *Bernoulli* 19
+* T. Gneiting, Strictly and non-strictly positive definite functions on spheres, _Bernoulli_ 19
   (2013), 1327–1349, p. 1345.
 
 The definition, the recurrence in the order and the half-integer orders are adapted from
-`maternCorrelation`, `maternCorrelation_add_one`, `maternCorrelation_half`,
-`maternCorrelation_threeHalves` and `maternCorrelation_halfInteger` of B. Braams, `lean-MSSS`,
-file `MSSS/RandomFields/Matern/Basic.lean` (<https://github.com/bjbraams/lean-MSSS>).
+{forward (full := TauCeti.maternCorrelation)}`maternCorrelation`,
+{forward (full := TauCeti.maternCorrelation_add_one)}`maternCorrelation_add_one`,
+{forward (full := TauCeti.maternCorrelation_half)}`maternCorrelation_half`,
+{forward (full := TauCeti.maternCorrelation_threeHalves)}`maternCorrelation_threeHalves` and
+{forward (full := TauCeti.maternCorrelation_halfInteger)}`maternCorrelation_halfInteger` of B.
+Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS), file MSSS/RandomFields/Matern/Basic.lean
+({url}`https://github.com/bjbraams/lean-MSSS`).
 -/
 
 public section
@@ -64,8 +74,9 @@ open Complex (positiveAxisBesselK)
 
 namespace TauCeti
 
-/-- The **Matérn correlation** `φ_{ν,θ}(t) = 2^{1 - ν} / Γ(ν) (|t| / θ)^ν K_ν(|t| / θ)`, with the
-value `1` at `t = 0`. It is used for `ν, θ > 0`. -/
+/-- The *Matérn correlation*
+$`\varphi_{\nu,\theta}(t) = 2^{1 - \nu} / \Gamma(\nu) (|t| / \theta)^{\nu} K_{\nu}(|t| / \theta)`,
+with the value $`1` at $`t = 0`. It is used for $`\nu, \theta > 0`. -/
 noncomputable def maternCorrelation (ν θ t : ℝ) : ℝ :=
   if t = 0 then 1 else
     2 ^ (1 - ν) / Real.Gamma ν * (|t| / θ) ^ ν * (positiveAxisBesselK ν (|t| / θ)).re
@@ -76,24 +87,24 @@ theorem maternCorrelation_def (ν θ t : ℝ) :
       2 ^ (1 - ν) / Real.Gamma ν * (|t| / θ) ^ ν * (positiveAxisBesselK ν (|t| / θ)).re :=
   (rfl)
 
-/-- The Matérn correlation is `1` at `t = 0`, for all `ν` and `θ`. -/
+/-- The Matérn correlation is $`1` at $`t = 0`, for all {lean}`ν` and {lean}`θ`. -/
 @[simp]
 theorem maternCorrelation_zero (ν θ : ℝ) : maternCorrelation ν θ 0 = 1 := by
   rw [maternCorrelation_def, ite_eq_left rfl]
 
-/-- The Matérn correlation off `t = 0`. -/
+/-- The Matérn correlation off $`t = 0`. -/
 theorem maternCorrelation_of_ne_zero (ν θ : ℝ) {t : ℝ} (ht : t ≠ 0) :
     maternCorrelation ν θ t =
       2 ^ (1 - ν) / Real.Gamma ν * (|t| / θ) ^ ν * (positiveAxisBesselK ν (|t| / θ)).re := by
   rw [maternCorrelation_def, ite_eq_right ht]
 
-/-- The Matérn correlation is even in `t`. -/
+/-- The Matérn correlation is even in {lean}`t`. -/
 @[simp]
 theorem maternCorrelation_neg (ν θ t : ℝ) :
     maternCorrelation ν θ (-t) = maternCorrelation ν θ t := by
   simp only [maternCorrelation_def, neg_eq_zero, abs_neg]
 
-/-- The Matérn correlation depends on `t` through `|t|`. -/
+/-- The Matérn correlation depends on {lean}`t` through $`|t|`. -/
 @[simp]
 theorem maternCorrelation_abs (ν θ t : ℝ) :
     maternCorrelation ν θ |t| = maternCorrelation ν θ t := by
@@ -101,16 +112,17 @@ theorem maternCorrelation_abs (ν θ t : ℝ) :
   · rw [h]
   · rw [h, maternCorrelation_neg]
 
-/-- For `θ ≤ 0` the Matérn correlation is `0` off `t = 0`, because `K_ν` is extended by `0` to
-nonpositive arguments. -/
+/-- For $`\theta \le 0` the Matérn correlation is $`0` off $`t = 0`, because $`K_{\nu}` is extended
+by $`0` to nonpositive arguments. -/
 @[simp]
 theorem maternCorrelation_of_nonpos (ν : ℝ) {θ t : ℝ} (hθ : θ ≤ 0) (ht : t ≠ 0) :
     maternCorrelation ν θ t = 0 := by
   rw [maternCorrelation_of_ne_zero ν θ ht, Complex.positiveAxisBesselK_of_nonpos _
     (div_nonpos_of_nonneg_of_nonpos (abs_nonneg t) hθ), Complex.zero_re, mul_zero]
 
-/-- **The recurrence of the Matérn correlation in the order.** For `ν ≠ 0, 1`,
-`φ_{ν+1,θ}(t) = φ_{ν,θ}(t) + (t/θ)² / (4 ν (ν - 1)) φ_{ν-1,θ}(t)`, for all `θ` and `t`. -/
+/-- *The recurrence of the Matérn correlation in the order.* For $`\nu \ne 0, 1`,
+$`\varphi_{\nu+1,\theta}(t) = \varphi_{\nu,\theta}(t) + (t/\theta)^2 / (4 \nu (\nu - 1)) \varphi_{\nu-1,\theta}(t)`,
+for all {lean}`θ` and {lean}`t`. -/
 theorem maternCorrelation_add_one {ν : ℝ} (hν₀ : ν ≠ 0) (hν₁ : ν ≠ 1) (θ t : ℝ) :
     maternCorrelation (ν + 1) θ t = maternCorrelation ν θ t +
       (t / θ) ^ 2 / (4 * ν * (ν - 1)) * maternCorrelation (ν - 1) θ t := by
@@ -144,8 +156,8 @@ theorem maternCorrelation_add_one {ν : ℝ} (hν₀ : ν ≠ 0) (hν₁ : ν �
   field_simp
   ring
 
-/-- **The Matérn correlation of order `1/2`** is the exponential correlation: for `θ > 0` and
-`t ≥ 0`, `φ_{1/2,θ}(t) = e^{-t/θ}`. -/
+/-- *The Matérn correlation of order $`1/2`* is the exponential correlation: for $`\theta > 0` and
+$`t \ge 0`, $`\varphi_{1/2,\theta}(t) = e^{-t/\theta}`. -/
 theorem maternCorrelation_half {θ : ℝ} (hθ : 0 < θ) {t : ℝ} (ht : 0 ≤ t) :
     maternCorrelation (1 / 2) θ t = Real.exp (-t / θ) := by
   rcases ht.eq_or_lt with rfl | ht
@@ -162,8 +174,8 @@ theorem maternCorrelation_half {θ : ℝ} (hθ : 0 < θ) {t : ℝ} (ht : 0 ≤ t
     Real.sqrt_mul zero_le_two, neg_div]
   field_simp
 
-/-- **The Matérn correlation of order `3/2`**: for `θ > 0` and `t ≥ 0`,
-`φ_{3/2,θ}(t) = (1 + t/θ) e^{-t/θ}`. -/
+/-- *The Matérn correlation of order $`3/2`*: for $`\theta > 0` and $`t \ge 0`,
+$`\varphi_{3/2,\theta}(t) = (1 + t/\theta) e^{-t/\theta}`. -/
 theorem maternCorrelation_threeHalves {θ : ℝ} (hθ : 0 < θ) {t : ℝ} (ht : 0 ≤ t) :
     maternCorrelation (3 / 2) θ t = (1 + t / θ) * Real.exp (-t / θ) := by
   rcases ht.eq_or_lt with rfl | ht
@@ -183,8 +195,8 @@ theorem maternCorrelation_threeHalves {θ : ℝ} (hθ : 0 < θ) {t : ℝ} (ht : 
   field_simp
   ring
 
-/-- At each half-integer order, one polynomial of degree `m` gives the Matérn correlation
-at every positive scale: for `θ > 0` and `t ≥ 0` it is `e^{-t/θ} p(t/θ)`. -/
+/-- At each half-integer order, one polynomial of degree {lean}`m` gives the Matérn correlation
+at every positive scale: for $`\theta > 0` and $`t \ge 0` it is $`e^{-t/\theta} p(t/\theta)`. -/
 theorem maternCorrelation_halfInteger_exists_polynomial (m : ℕ) :
     ∃ p : Polynomial ℝ, p.natDegree = m ∧ ∀ θ, 0 < θ → ∀ t, 0 ≤ t →
       maternCorrelation (m + 1 / 2) θ t = Real.exp (-t / θ) * p.eval (t / θ) := by
@@ -229,8 +241,9 @@ theorem maternCorrelation_halfInteger_exists_polynomial (m : ℕ) :
     push_cast
     ring
 
-/-- **Half-integer orders.** For `θ > 0` and a natural number `m`, the Matérn correlation of
-order `m + 1/2` is, for `t ≥ 0`, `e^{-t/θ}` times a polynomial of degree `m` in `t/θ`. -/
+/-- *Half-integer orders.* For $`\theta > 0` and a natural number {lean}`m`, the Matérn correlation
+of order $`m + 1/2` is, for $`t \ge 0`, $`e^{-t/\theta}` times a polynomial of degree {lean}`m` in
+$`t/\theta`. -/
 theorem maternCorrelation_halfInteger {θ : ℝ} (hθ : 0 < θ) (m : ℕ) :
     ∃ p : Polynomial ℝ, p.natDegree = m ∧ ∀ t, 0 ≤ t →
       maternCorrelation (m + 1 / 2) θ t = Real.exp (-t / θ) * p.eval (t / θ) := by

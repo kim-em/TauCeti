@@ -9,22 +9,24 @@ public import TauCeti.Analysis.Convex.Zigzag
 public import TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 
+set_option doc.verso true
+
 /-!
 # Lower bounds from homogeneous zigzag majorants
 
 A positively homogeneous, separately sign-symmetric zigzag-concave majorant of
-`‖y‖ ^ p - C ^ p * ‖x‖ ^ p` on a nonzero normed space forces `p - 1 ≤ C`.
+$`\|y\|^p - C^p \cdot \|x\|^p` on a nonzero normed space forces $`p - 1 \le C`.
 The space need not be Hilbert or complete, and the scalar signs may be real or complex.
 Only symmetry in the first variable is needed.
 
-Restricting to a real unit line gives a concave function of `t` by evaluating the majorant
-at `((1 - t) / 2, (1 + t) / 2)` on that line. Homogeneity and sign symmetry give its
+Restricting to a real unit line gives a concave function of $`t` by evaluating the majorant
+at $`((1 - t) / 2, (1 + t) / 2)` on that line. Homogeneity and sign symmetry give its
 reciprocal identity. The scalar reciprocal-majorant inequality then supplies the lower
 bound, without differentiability of the majorant or contact with the obstacle.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 337–343.
 * D. L. Burkholder, *Boundary value problems and sharp inequalities for martingale
   transforms*, Ann. Probab. 12 (1984), §§14–15.
@@ -51,7 +53,7 @@ private theorem reciprocal_unit_line {p : ℝ}
   rw [hx, hy, neg_smul, hneg]
 
 /-- A positively homogeneous, first-variable sign-symmetric zigzag majorant on a nonzero
-normed space forces the lower bound `p - 1 ≤ C`. Only real positive homogeneity is required,
+normed space forces the lower bound $`p - 1 \le C`. Only real positive homogeneity is required,
 even when zigzag concavity is tested using complex phases. No normalization at the origin,
 completeness, regularity, or Hilbert-space structure is assumed. -/
 theorem ZigzagConcave.sub_one_le_of_homogeneous_majorant [Nontrivial E]

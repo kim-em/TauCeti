@@ -10,25 +10,29 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals of the Chebyshev polynomials over `[-1, 1]`
+# Integrals of the Chebyshev polynomials over $`[-1, 1]`
 
-The Lebesgue integral over `[-1, 1]` of the Chebyshev polynomial `T_k` is `2/(1 − k²)` for even
-`k` and `0` for odd `k`: an antiderivative of `T_k` is `T_{k+1}/(2(k+1)) − T_{k-1}/(2(k-1))`
-for `k ≥ 2`, and `T_j(±1) = (±1)^j`. Consequently `2 |∫_{-1}^{1} T_{k+1}|` telescopes as
-`f k − f (k + 1)` with `f k = 2/(2⌊k/2⌋ + 1)`, which bounds sums of these integrals, as in the
-proof of the positivity of the Clenshaw–Curtis weights.
+The Lebesgue integral over $`[-1, 1]` of the Chebyshev polynomial $`T_k` is $`2/(1 - k^2)` for even
+$`k` and $`0` for odd $`k`: an antiderivative of $`T_k` is $`T_{k+1}/(2(k+1)) - T_{k-1}/(2(k-1))`
+for $`k \ge 2`, and $`T_j(\pm1) = (\pm1)^j`. Consequently $`2 |\int_{-1}^1 T_{k+1}|` telescopes as
+$`f k - f (k + 1)` with $`f k = 2/(2\lfloor k/2\rfloor + 1)`, which bounds sums of these integrals,
+as in the proof of the positivity of the Clenshaw–Curtis weights.
 
 ## Main results
 
-* `TauCeti.integral_chebyshevT`: `∫_{-1}^{1} T_k = 2/(1 − k²)` for even `k` and `0` for odd `k`.
-* `TauCeti.two_mul_abs_integral_chebyshevT_succ`: `2 |∫_{-1}^{1} T_{k+1}| = f k − f (k + 1)`
-  with `f k = 2/(2⌊k/2⌋ + 1)`.
+* {forward}`TauCeti.integral_chebyshevT`: $`\int_{-1}^1 T_k = 2/(1 - k^2)` for even $`k` and $`0`
+  for odd $`k`.
+* {forward}`TauCeti.two_mul_abs_integral_chebyshevT_succ`:
+  $`2 |\int_{-1}^1 T_{k+1}| = f k - f (k + 1)` with $`f k = 2/(2\lfloor k/2\rfloor + 1)`.
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013, Chapter 19,
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013, Chapter 19,
   (19.6).
 -/
 
@@ -38,8 +42,8 @@ open Polynomial Real
 
 namespace TauCeti
 
-/-- **Integrals of the Chebyshev polynomials** (Trefethen, *ATAP*, (19.6)):
-`∫_{-1}^{1} T_k = 2/(1 − k²)` for even `k` and `0` for odd `k`. -/
+/-- *Integrals of the Chebyshev polynomials* (Trefethen, _ATAP_, (19.6)):
+$`\int_{-1}^1 T_k = 2/(1 - k^2)` for even {lean}`k` and $`0` for odd {lean}`k`. -/
 theorem integral_chebyshevT (k : ℕ) :
     ∫ x in (-1 : ℝ)..1, (Chebyshev.T ℝ k).eval x =
       if Even k then 2 / (1 - (k : ℝ) ^ 2) else 0 := by
@@ -80,8 +84,8 @@ theorem integral_chebyshevT (k : ℕ) :
         (hm.add_odd odd_one).neg_one_pow]
       ring
 
-/-- The integrals of the Chebyshev polynomials telescope: `2 |∫_{-1}^{1} T_{k+1}| = f k − f (k + 1)`
-with `f k = 2/(2⌊k/2⌋ + 1)`. -/
+/-- The integrals of the Chebyshev polynomials telescope:
+$`2 |\int_{-1}^1 T_{k+1}| = f k - f (k + 1)` with $`f k = 2/(2\lfloor k/2\rfloor + 1)`. -/
 theorem two_mul_abs_integral_chebyshevT_succ (k : ℕ) :
     2 * |∫ x in (-1 : ℝ)..1, (Chebyshev.T ℝ (k + 1 : ℕ)).eval x| =
       2 / (2 * (k / 2 : ℕ) + 1) - 2 / (2 * ((k + 1) / 2 : ℕ) + 1) := by

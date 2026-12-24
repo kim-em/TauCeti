@@ -8,13 +8,15 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Multiplicative functions on nonnegative time
 
 A function turning addition of nonnegative times into multiplication is determined by its
 first-order behavior at zero. This is useful for generating functions of convolution semigroups.
 The argument subdivides each time into equal pieces and uses Mathlib's exponential limit
-`Real.tendsto_one_add_pow_exp_of_tendsto`.
+{name}`Real.tendsto_one_add_pow_exp_of_tendsto`.
 -/
 
 public section
@@ -25,7 +27,8 @@ open scoped NNReal
 namespace TauCeti
 
 /-- A multiplicative function on nonnegative time with initial value one and right-hand slope
-`a` at zero is `t ↦ exp (a * t)`. No positivity or continuity away from zero is assumed. -/
+{lean}`a` at zero is $`t \mapsto \exp (a \cdot t)`. No positivity or continuity away from zero is
+assumed. -/
 theorem eq_exp_mul_of_add_eq_mul_of_tendsto_div {f : ℝ≥0 → ℝ} {a : ℝ}
     (h0 : f 0 = 1) (hadd : ∀ s t, f (s + t) = f s * f t)
     (ha : Tendsto (fun h : ℝ≥0 ↦ (f h - 1) / (h : ℝ)) (𝓝[>] 0) (𝓝 a))

@@ -9,32 +9,37 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.InformationTheory.KullbackLeibler.KLFun
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bennett's rate function
 
-Bennett's rate function `Real.bennettH u = (1 + u) * log (1 + u) - u` is the Legendre transform of
-`exp λ - λ - 1` on `[-1, ∞)`. This file defines `Real.bennettH` and establishes its values at `0`
-and `-1`, nonnegativity on `[-1, ∞)`, its Legendre-transform characterisation, and the Bernstein
-comparison `u ^ 2 / (2 * (1 + u / 3)) ≤ u.bennettH` for `u ≥ -1`.
+Bennett's rate function {forward_lean (ns := Real)}`Real.bennettH u = (1 + u) * log (1 + u) - u` is
+the Legendre transform of $`\exp \lambda - \lambda - 1` on $`[-1, \infty)`. This file defines
+{forward}`Real.bennettH` and establishes its values at $`0` and $`-1`, nonnegativity on
+$`[-1, \infty)`, its Legendre-transform characterisation, and the Bernstein comparison
+$`u^2 / (2 (1 + u / 3)) \le h(u)` for $`u \ge -1`.
 
 ## Main results
 
-* `Real.bennettH` and `Real.bennettH_def`: Bennett's rate function
-  `h (u) = (1 + u) * log (1 + u) - u`;
-* `Real.bennettH_zero`, `Real.bennettH_neg_one`, and `Real.bennettH_nonneg`: boundary values and
-  nonnegativity on `[-1, ∞)`;
-* `Real.bennettH_eq_klFun`: `h (u)` is the Kullback–Leibler integrand
-  `InformationTheory.klFun` at `1 + u`;
-* `Real.mul_sub_le_bennettH` and `Real.isGreatest_bennettH`: the Fenchel–Young inequality
-  `t u - (exp t - t - 1) ≤ h (u)` for `u ≥ -1`, and for `u > -1` the identification of `h (u)` as
-  the largest value of `t u - (exp t - t - 1)`, attained at `t = log (1 + u)`;
-* `Real.sq_div_le_bennettH`: Bernstein comparison `u² / (2 * (1 + u / 3)) ≤ u.bennettH` for
-  `u ≥ -1`.
+* {forward}`Real.bennettH` and {forward}`Real.bennettH_def`: Bennett's rate function
+  $`h(u) = (1 + u) \cdot \log(1 + u) - u`;
+* {forward}`Real.bennettH_zero`, {forward}`Real.bennettH_neg_one`, and
+  {forward}`Real.bennettH_nonneg`: boundary values and nonnegativity on $`[-1, \infty)`;
+* {forward}`Real.bennettH_eq_klFun`: $`h(u)` is the Kullback–Leibler integrand
+  {name}`InformationTheory.klFun` at $`1 + u`;
+* {forward}`Real.mul_sub_le_bennettH` and {forward}`Real.isGreatest_bennettH`: the Fenchel–Young
+  inequality $`t u - (\exp t - t - 1) \le h (u)` for $`u \ge -1`, and for $`u > -1` the
+  identification of $`h(u)` as the largest value of $`t u - (\exp t - t - 1)`, attained at
+  $`t = \log (1 + u)`;
+* {forward}`Real.sq_div_le_bennettH`: Bernstein comparison $`u^2 / (2 (1 + u / 3)) \le h(u)` for
+  $`u \ge -1`.
 
 ## References
 
-* G. Bennett, *Probability inequalities for the sum of independent random variables*,
+* G. Bennett, _Probability inequalities for the sum of independent random variables_,
   J. Amer. Statist. Assoc. 57 (1962), 33–45.
 * S. Boucheron, G. Lugosi and P. Massart, *Concentration Inequalities: A Nonasymptotic Theory of
   Independence*, Oxford University Press (2013), §2.7.
@@ -48,33 +53,33 @@ open Set
 
 namespace Real
 
-/-- Bennett's function `h (u) = (1 + u) * log (1 + u) - u`, the Legendre transform of
-`φ (λ) = exp λ - λ - 1` on `[-1, ∞)`. -/
+/-- Bennett's function $`h(u) = (1 + u) \cdot \log(1 + u) - u`, the Legendre transform of
+$`\varphi(\lambda) = \exp \lambda - \lambda - 1` on $`[-1, \infty)`. -/
 def bennettH (u : ℝ) : ℝ := (1 + u) * log (1 + u) - u
 
-/-- Characteristic formula for Bennett's rate function `Real.bennettH`. -/
+/-- Characteristic formula for Bennett's rate function {name}`Real.bennettH`. -/
 theorem bennettH_def (u : ℝ) : u.bennettH = (1 + u) * log (1 + u) - u := (rfl)
 
-/-- `bennettH` vanishes at `0`. -/
+/-- {name}`bennettH` vanishes at $`0`. -/
 @[simp]
 theorem bennettH_zero : (0 : ℝ).bennettH = 0 := by simp [bennettH_def]
 
-/-- `bennettH` takes the value `1` at `-1`. -/
+/-- {name}`bennettH` takes the value $`1` at $`-1`. -/
 @[simp]
 theorem bennettH_neg_one : (-1 : ℝ).bennettH = 1 := by simp [bennettH_def]
 
-/-- Bennett's function is nonnegative on `[-1, ∞)`. -/
+/-- Bennett's function is nonnegative on $`[-1, \infty)`. -/
 theorem bennettH_nonneg {u : ℝ} (hu : -1 ≤ u) : 0 ≤ u.bennettH := by
   rw [bennettH_def]
   linarith [self_sub_one_le_mul_log (by linarith : 0 ≤ 1 + u)]
 
-/-- Bennett's function is the Kullback–Leibler integrand `x log x + 1 - x` at `x = 1 + u`. -/
+/-- Bennett's function is the Kullback–Leibler integrand $`x \log x + 1 - x` at $`x = 1 + u`. -/
 theorem bennettH_eq_klFun (u : ℝ) : u.bennettH = InformationTheory.klFun (1 + u) := by
   rw [bennettH_def, InformationTheory.klFun_apply]
   ring
 
 /-- The Poisson Chernoff expression is the exponential of a scaled Bennett rate function.
-This includes the endpoint `t = 0`, where both sides equal `exp (-m)`. -/
+This includes the endpoint $`t = 0`, where both sides equal {lean}`exp (-m)`. -/
 theorem rpow_mul_exp_eq_exp_neg_mul_bennettH {m t : ℝ} (hm : 0 < m) (ht : 0 ≤ t) :
     (m / t) ^ t * exp (t - m) = exp (-(m * bennettH ((t - m) / m))) := by
   rcases ht.eq_or_lt with rfl | ht
@@ -86,8 +91,8 @@ theorem rpow_mul_exp_eq_exp_neg_mul_bennettH {m t : ℝ} (hm : 0 < m) (ht : 0 �
   field_simp
   ring
 
-/-- **Fenchel–Young inequality for Bennett's function.** For `u ≥ -1` and every real `t`,
-`t u - (exp t - t - 1) ≤ h (u)`. At `u = -1` the bound is not attained. -/
+/-- *Fenchel–Young inequality for Bennett's function.* For $`u \ge -1` and every real {lean}`t`,
+$`t u - (\exp t - t - 1) \le h (u)`. At $`u = -1` the bound is not attained. -/
 theorem mul_sub_le_bennettH {u : ℝ} (hu : -1 ≤ u) (t : ℝ) :
     t * u - (exp t - t - 1) ≤ u.bennettH := by
   rw [bennettH_def]
@@ -102,8 +107,8 @@ theorem mul_sub_le_bennettH {u : ℝ} (hu : -1 ≤ u) (t : ℝ) :
   rw [hexp]
   nlinarith [mul_le_mul_of_nonneg_left hs hy.le]
 
-/-- **Bennett's function is the Legendre transform of `exp t - t - 1`.** For `u > -1`, `h (u)` is
-the greatest value of `t u - (exp t - t - 1)` over real `t`, attained at `t = log (1 + u)`. -/
+/-- *Bennett's function is the Legendre transform of $`\exp t - t - 1`.* For $`u > -1`, $`h(u)` is
+the greatest value of $`t u - (\exp t - t - 1)` over real $`t`, attained at $`t = \log (1 + u)`. -/
 theorem isGreatest_bennettH {u : ℝ} (hu : -1 < u) :
     IsGreatest (range fun t ↦ t * u - (exp t - t - 1)) u.bennettH := by
   refine ⟨⟨log (1 + u), ?_⟩, ?_⟩
@@ -170,7 +175,7 @@ private theorem hasDerivAt_bennettGapDeriv {u : ℝ} (hu : -1 < u) :
   field_simp
   ring
 
-/-- The Bernstein comparison `u² / (2 * (1 + u / 3)) ≤ u.bennettH` for `-1 ≤ u`. -/
+/-- The Bernstein comparison $`u^2 / (2 (1 + u / 3)) \le h(u)` for $`-1 \le u`. -/
 theorem sq_div_le_bennettH {u : ℝ} (hu : -1 ≤ u) :
     u ^ 2 / (2 * (1 + u / 3)) ≤ u.bennettH := by
   rcases hu.eq_or_lt with rfl | hu

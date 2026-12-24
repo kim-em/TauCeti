@@ -11,38 +11,44 @@ public import TauCeti.Analysis.SpecialFunctions.Zonal.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.CosPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace integral of the zonal polynomials
 
-For `n ≥ 3` the normalized zonal polynomial `ω_{n,l}` of `SO(n)` (see
-`TauCeti.zonalPolynomial`) has the Laplace integral representation
-`ω_{n,l}(cos ϕ) = c'_n ∫₀^π (cos ϕ + i sin ϕ cos θ)ˡ sin^{n-3} θ dθ`, with
-`c'_n = Γ((n - 1)/2) / (√π Γ((n - 2)/2))`. As a consequence `|ω_{n,l}(t)| ≤ 1` on `[-1, 1]`
-for every `n ≥ 2`.
+For $`n \ge 3` the normalized zonal polynomial $`\omega_{n,l}` of $`\operatorname{SO}(n)` (see
+{name}`TauCeti.zonalPolynomial`) has the Laplace integral representation
+$`\omega_{n,l}(\cos \phi) = c'_n \int_0^\pi (\cos \phi + i \sin \phi \cos \theta)^l \sin^{n-3} \theta \, d\theta`,
+with $`c'_n = \Gamma((n - 1)/2) / (\sqrt{\pi} \Gamma((n - 2)/2))`. As a consequence
+$`|\omega_{n,l}(t)| \le 1` on $`[-1, 1]` for every $`n \ge 2`.
 
 The proof is elementary and does not use the measure on the sphere. Expanding the integrand
-binomially, the odd powers of `cos θ` integrate to zero and the even moments of `sin^{n-3}`
-are `(1/2)_j / ((n - 1)/2)_j` after normalization. This identifies the integral with the
-polynomial `Σ_j C(l, 2j) ((1/2)_j / ((n - 1)/2)_j) tˡ⁻²ʲ (t² - 1)ʲ`, which agrees with
-`ω_{n,l}` because both take the value `1` at `t = 1` and satisfy the same derivative relation
-`ω_{n,l+1}' = ((l + 1)(l + n - 1)/(n - 1)) ω_{n+2,l}`.
+binomially, the odd powers of $`\cos \theta` integrate to zero and the even moments of $`\sin^{n-3}`
+are $`(1/2)_j / ((n - 1)/2)_j` after normalization. This identifies the integral with the polynomial
+$`\Sigma_j C(l, 2j) ((1/2)_j / ((n - 1)/2)_j) t^{l-2j} (t^2 - 1)^j`, which agrees with
+$`\omega_{n,l}` because both take the value $`1` at $`t = 1` and satisfy the same derivative
+relation $`\omega_{n,l+1}' = ((l + 1)(l + n - 1)/(n - 1)) \omega_{n+2,l}`.
 
 ## Main results
 
-* `TauCeti.mul_integral_sin_pow_eq_one`: the normalization `c'_n ∫₀^π sin^{n-3} θ dθ = 1`, `n ≥ 3`.
-* `TauCeti.zonalPolynomial_eval_cos_eq_integral`: the Laplace integral of `ω_{n,l}`, `n ≥ 3`.
-* `TauCeti.abs_zonalPolynomial_eval_le_one`: `|ω_{n,l}(t)| ≤ 1` for `|t| ≤ 1` and `n ≥ 2`.
+* {forward}`TauCeti.mul_integral_sin_pow_eq_one`: the normalization
+  $`c'_n \int_0^\pi \sin^{n-3} \theta \, d\theta = 1`, $`n \ge 3`.
+* {forward}`TauCeti.zonalPolynomial_eval_cos_eq_integral`: the Laplace integral of $`\omega_{n,l}`,
+  $`n \ge 3`.
+* {forward}`TauCeti.abs_zonalPolynomial_eval_le_one`: $`|\omega_{n,l}(t)| \le 1` for $`|t| \le 1`
+  and $`n \ge 2`.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   §9.3.2 (2), p. 47.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, (9.4.5), p. 334; the printed
-  constant lacks the factor `1/√π`.
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, (9.4.5), p. 334; the printed
+  constant lacks the factor $`1/\sqrt{\pi}`.
 
-Both sources print the integrand with `- i` in place of `+ i`; the substitution `θ ↦ π - θ`
-gives the sign used here.
+Both sources print the integrand with $`- i` in place of $`+ i`; the substitution
+$`\theta \mapsto \pi - \theta` gives the sign used here.
 -/
 
 public section
@@ -56,7 +62,7 @@ namespace TauCeti
 
 /-! ### The even part of the binomial expansion -/
 
-/-- The ratio `(1/2)_j / ((n - 1)/2)_j` of Pochhammer symbols, as a product. -/
+/-- The ratio $`(1/2)_j / ((n - 1)/2)_j` of Pochhammer symbols, as a product. -/
 private def laplaceCoeff (n j : ℕ) : ℝ :=
   ∏ i ∈ range j, ((2 * i + 1 : ℝ) / (2 * i + n - 1))
 
@@ -81,7 +87,7 @@ private theorem laplaceCoeff_mul_sub_one {n : ℕ} (hn : 2 ≤ n) (j : ℕ) :
     push_cast
     ring
 
-/-- The polynomial `Σ_j C(l, 2j) ((1/2)_j / ((n - 1)/2)_j) X^{l - 2j} (X² - 1)^j`. -/
+/-- The polynomial $`\Sigma_j C(l, 2j) ((1/2)_j / ((n - 1)/2)_j) X^{l - 2j} (X^2 - 1)^j`. -/
 private def laplacePoly (n l : ℕ) : ℝ[X] :=
   ∑ j ∈ range (l + 1),
     C ((l.choose (2 * j) : ℝ) * laplaceCoeff n j) * (X ^ (l - 2 * j) * (X ^ 2 - 1) ^ j)
@@ -90,7 +96,7 @@ private theorem laplacePoly_eval_one (n l : ℕ) : (laplacePoly n l).eval 1 = 1 
   rw [laplacePoly, eval_finsetSum, sum_range_succ']
   simp [laplaceCoeff_zero]
 
-/-- The coefficient recursion behind `derivative_laplacePoly`. -/
+/-- The coefficient recursion behind {forward}`TauCeti.derivative_laplacePoly`. -/
 private theorem laplaceCoeff_choose_add (n : ℕ) (hn : 2 ≤ n) (l j : ℕ) :
     ((l + 1).choose (2 * j) : ℝ) * laplaceCoeff n j * ((l + 1 - 2 * j : ℕ) : ℝ) +
       ((l + 1).choose (2 * (j + 1)) : ℝ) * laplaceCoeff n (j + 1) * (2 * ((j + 1 : ℕ) : ℝ)) =
@@ -161,8 +167,8 @@ private theorem derivative_laplacePoly {n : ℕ} (hn : 2 ≤ n) (l : ℕ) :
   refine sum_congr rfl fun j _ ↦ ?_
   rw [← add_mul, ← C_add, hcoef]
 
-/-- The zonal polynomial is the even part of the binomial expansion of `(t + √(t² - 1))ˡ`,
-weighted by `(1/2)_j / ((n - 1)/2)_j`. -/
+/-- The zonal polynomial is the even part of the binomial expansion of $`(t + \sqrt{t^2 - 1})^l`,
+weighted by $`(1/2)_j / ((n - 1)/2)_j`. -/
 private theorem zonalPolynomial_eq_laplacePoly {n : ℕ} (hn : 2 ≤ n) (l : ℕ) :
     zonalPolynomial n l = laplacePoly n l := by
   induction l generalizing n with
@@ -178,8 +184,8 @@ private theorem zonalPolynomial_eq_laplacePoly {n : ℕ} (hn : 2 ≤ n) (l : ℕ
 
 /-! ### The normalized moments of the weight -/
 
-/-- The constant `c'_n = Γ((n - 1)/2) / (√π Γ((n - 2)/2))` normalizes the weight `sin^{n-3}` on
-`[0, π]`: `c'_n ∫₀^π sin^{n-3} θ dθ = 1` for `n ≥ 3`. -/
+/-- The constant $`c'_n = \Gamma((n - 1)/2) / (\sqrt{\pi} \Gamma((n - 2)/2))` normalizes the weight
+$`\sin^{n-3}` on $`[0, \pi]`: $`c'_n \int_0^\pi \sin^{n-3} \theta \, d\theta = 1` for $`n \ge 3`. -/
 theorem mul_integral_sin_pow_eq_one {n : ℕ} (hn : 3 ≤ n) :
     Gamma (((n : ℝ) - 1) / 2) / (√π * Gamma (((n : ℝ) - 2) / 2)) *
         ∫ θ in (0 : ℝ)..π, sin θ ^ (n - 3) = 1 := by
@@ -190,7 +196,8 @@ theorem mul_integral_sin_pow_eq_one {n : ℕ} (hn : 3 ≤ n) :
   have hG : 0 < Gamma (((n : ℝ) - 2) / 2) := Gamma_pos_of_pos (by linarith)
   rw [div_mul_eq_mul_div, mul_comm, h, div_self (by positivity)]
 
-/-- The normalized even cosine moments of `sin^{n-3}` on `[0, π]` are `(1/2)_j / ((n - 1)/2)_j`. -/
+/-- The normalized even cosine moments of $`\sin^{n-3}` on $`[0, \pi]` are
+$`(1/2)_j / ((n - 1)/2)_j`. -/
 private theorem mul_integral_cos_pow_even_mul_sin_pow {n : ℕ} (hn : 3 ≤ n) (j : ℕ) :
     Gamma (((n : ℝ) - 1) / 2) / (√π * Gamma (((n : ℝ) - 2) / 2)) *
         ∫ θ in (0 : ℝ)..π, cos θ ^ (2 * j) * sin θ ^ (n - 3) = laplaceCoeff n j := by
@@ -212,9 +219,9 @@ private theorem mul_integral_cos_pow_even_mul_sin_pow {n : ℕ} (hn : 3 ≤ n) (
 
 /-! ### The Laplace integral -/
 
-/-- **The Laplace integral of the zonal polynomial.** For `n ≥ 3`,
-`ω_{n,l}(cos ϕ) = c'_n ∫₀^π (cos ϕ + i sin ϕ cos θ)ˡ sin^{n-3} θ dθ` with
-`c'_n = Γ((n - 1)/2) / (√π Γ((n - 2)/2))`. -/
+/-- *The Laplace integral of the zonal polynomial.* For $`n \ge 3`,
+$`\omega_{n,l}(\cos \phi) = c'_n \int_0^\pi (\cos \phi + i \sin \phi \cos \theta)^l \sin^{n-3} \theta \, d\theta`
+with $`c'_n = \Gamma((n - 1)/2) / (\sqrt{\pi} \Gamma((n - 2)/2))`. -/
 theorem zonalPolynomial_eval_cos_eq_integral {n : ℕ} (hn : 3 ≤ n) (l : ℕ) (ϕ : ℝ) :
     (((zonalPolynomial n l).eval (cos ϕ) : ℝ) : ℂ) =
       ((Gamma (((n : ℝ) - 1) / 2) / (√π * Gamma (((n : ℝ) - 2) / 2)) : ℝ) : ℂ) *
@@ -250,8 +257,8 @@ theorem zonalPolynomial_eval_cos_eq_integral {n : ℕ} (hn : 3 ≤ n) (l : ℕ) 
   rw [← hW, pow_mul, hs]
   ring
 
-/-- **The zonal polynomials are bounded by one on `[-1, 1]`**, for `n ≥ 2`:
-`|ω_{n,l}(t)| ≤ 1` for `|t| ≤ 1`. -/
+/-- *The zonal polynomials are bounded by one on $`[-1, 1]`*, for $`n \ge 2`:
+$`|\omega_{n,l}(t)| \le 1` for $`|t| \le 1`. -/
 theorem abs_zonalPolynomial_eval_le_one {n : ℕ} (hn : 2 ≤ n) (l : ℕ) {t : ℝ} (ht : |t| ≤ 1) :
     |(zonalPolynomial n l).eval t| ≤ 1 := by
   obtain ⟨ϕ, rfl⟩ : ∃ ϕ, cos ϕ = t := ⟨arccos t, cos_arccos (abs_le.1 ht).1 (abs_le.1 ht).2⟩

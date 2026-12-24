@@ -17,48 +17,55 @@ import TauCeti.Analysis.InnerProductSpace.IsometricSMul
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Zonal
 import TauCeti.Analysis.MvPolynomial.Laplacian
 import TauCeti.Topology.MetricSpace.IsometricSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The zonal harmonics of `ℝⁿ`
+# The zonal harmonics of $`\mathbb{R}^n`
 
-For a vector `η` of `ℝⁿ` the zonal harmonic `Z_{l,η}` is the parity-restricted
-homogenization of the zonal polynomial `ω_{n,l}` (`TauCeti.zonalPolynomial`): the polynomial
-`∑_j c_j ⟪η, x⟫ʲ |x|^{l-j}` over `j ≤ l` with `j ≡ l (mod 2)`, where `c_j` are the
-coefficients of `ω_{n,l}`. For `n ≥ 2` and `x ≠ 0`, its value is
-`|x|ˡ ω_{n,l}(⟪η, x⟫ / |x|)`. For `n ≥ 2` and a unit vector `η` it is a harmonic homogeneous
-polynomial of degree `l`, its restriction to the unit sphere is `x ↦ ω_{n,l}(⟪η, x⟫)`, and it is
-invariant under the stabilizer of `η` in `SO(n)`
-(Vilenkin–Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2, §9.2.3 (3), p. 30
-and §10.2.1, p. 173; Wawrzyńczyk, *Group Representations and Special Functions*,
-(9.2.10)–(9.2.11), p. 330; Dieudonné, *Special Functions and Linear Representations of Lie
-Groups*, §7, p. 23).
+For a vector $`\eta` of $`\mathbb{R}^n` the zonal harmonic $`Z_{l,\eta}` is the parity-restricted
+homogenization of the zonal polynomial $`\omega_{n,l}` ({name}`TauCeti.zonalPolynomial`): the
+polynomial $`\sum_j c_j \langle \eta, x\rangle^j |x|^{l-j}` over $`j \le l` with
+$`j \equiv l(\operatorname{mod}(2))`, where $`c_j` are the coefficients of $`\omega_{n,l}`. For
+$`n \ge 2` and $`x \ne 0`, its value is $`|x|^l \omega_{n,l}(\langle \eta, x\rangle / |x|)`. For
+$`n \ge 2` and a unit vector $`\eta` it is a harmonic homogeneous polynomial of degree $`l`, its
+restriction to the unit sphere is $`x \mapsto \omega_{n,l}(\langle \eta, x\rangle)`, and it is
+invariant under the stabilizer of $`\eta` in $`\operatorname{SO}(n)` (Vilenkin–Klimyk,
+_Representation of Lie Groups and Special Functions_, Vol. 2, §9.2.3 (3), p. 30 and §10.2.1, p. 173;
+Wawrzyńczyk, _Group Representations and Special Functions_, (9.2.10)–(9.2.11), p. 330; Dieudonné,
+*Special Functions and Linear Representations of Lie Groups*, §7, p. 23).
 
 ## Main definitions and results
 
-* `TauCeti.linearForm η`: the linear form `x ↦ ⟪η, x⟫` as a polynomial.
-* `TauCeti.zonalHarmonic n l η`: the zonal harmonic `Z_{l,η}`.
-* `TauCeti.isHomogeneous_zonalHarmonic`: `Z_{l,η}` is homogeneous of degree `l`.
-* `TauCeti.eval_zonalHarmonic_of_ne_zero`: `Z_{l,η}(x) = |x|ˡ ω_{n,l}(⟪η, x⟫ / |x|)` for
-  `x ≠ 0` and `n ≥ 2`.
-* `TauCeti.zonalHarmonic_mem_harmonicSubmodule`: for `n ≥ 2` and a unit vector `η`, `Z_{l,η}`
-  is a harmonic homogeneous polynomial of degree `l`.
-* `TauCeti.eval_zonalHarmonic`: for `n ≥ 2` and `|x| = 1`, `Z_{l,η}(x) = ω_{n,l}(⟪η, x⟫)`.
-* `TauCeti.eval_smul_zonalHarmonic`: `Z_{l,η}(k x) = Z_{l,η}(x)` for every `k ∈ SO(n)` fixing
-  `η`.
+* {name}`TauCeti.linearForm` η: the linear form $`x \mapsto \langle \eta, x\rangle` as a polynomial.
+* {forward_lean}`TauCeti.zonalHarmonic n l η`: the zonal harmonic $`Z_{l,\eta}`.
+* {forward}`TauCeti.isHomogeneous_zonalHarmonic`: $`Z_{l,\eta}` is homogeneous of degree $`l`.
+* {forward}`TauCeti.eval_zonalHarmonic_of_ne_zero`:
+  $`Z_{l,\eta}(x) = |x|^l \omega_{n,l}(\langle \eta, x\rangle / |x|)` for $`x \ne 0` and $`n \ge 2`.
+* {forward}`TauCeti.zonalHarmonic_mem_harmonicSubmodule`: for $`n \ge 2` and a unit vector $`\eta`,
+  $`Z_{l,\eta}` is a harmonic homogeneous polynomial of degree $`l`.
+* {forward}`TauCeti.eval_zonalHarmonic`: for $`n \ge 2` and $`|x| = 1`,
+  $`Z_{l,\eta}(x) = \omega_{n,l}(\langle \eta, x\rangle)`.
+* {forward}`TauCeti.eval_smul_zonalHarmonic`: $`Z_{l,\eta}(k x) = Z_{l,\eta}(x)` for every
+  $`k \in \operatorname{SO}(n)` fixing $`\eta`.
 
 ## Implementation notes
 
-Harmonicity is proved analytically. Away from the origin `Z_{l,η}` is `|x|ˡ ω_{n,l}(t)` with
-`t = ⟪η, x⟫ / |x|`, and the Laplacian of such a product
-(`TauCeti.laplacian_norm_rpow_mul_comp_inner_div_norm`) is `|x|^{l-2}` times the differential
-operator of `TauCeti.zonalPolynomial_ode` applied to `ω_{n,l}` at `t`, which vanishes. The
-Laplacian of the polynomial is continuous, so it vanishes at the origin too, and the evaluation
-of the formal Laplacian is the analytic one (`MvPolynomial.laplacian_eval_euclidean`).
+Harmonicity is proved analytically. Away from the origin $`Z_{l,\eta}` is $`|x|^l \omega_{n,l}(t)`
+with $`t = \langle \eta, x\rangle / |x|`, and the Laplacian of such a product
+({name}`TauCeti.laplacian_norm_rpow_mul_comp_inner_div_norm`) is $`|x|^{l-2}` times the differential
+operator of {name}`TauCeti.zonalPolynomial_ode` applied to $`\omega_{n,l}` at $`t`, which vanishes.
+The Laplacian of the polynomial is continuous, so it vanishes at the origin too, and the evaluation
+of the formal Laplacian is the analytic one ({name}`MvPolynomial.laplacian_eval_euclidean`).
 
 The definitions and results are adapted from lean-SFVK
-(<https://github.com/bjbraams/lean-SFVK>), files `SFVK/Spheres/Basic/Zonal.lean` and
-`SFVK/Spheres/Zonal.lean`, with the rotation action of `SO(n)` replaced by Mathlib's action of
-`Matrix.specialOrthogonalGroup` on `EuclideanSpace`.
+({url}`https://github.com/bjbraams/lean-SFVK`), files
+[SFVK/Spheres/Basic/Zonal.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/Spheres/Basic/Zonal.lean)
+and
+[SFVK/Spheres/Zonal.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/Spheres/Zonal.lean),
+with the rotation action of $`\operatorname{SO}(n)` replaced by Mathlib's action of
+{name}`Matrix.specialOrthogonalGroup` on {name}`EuclideanSpace`.
 -/
 
 public section
@@ -69,10 +76,11 @@ open scoped InnerProductSpace Topology Matrix.UnitaryGroup
 
 namespace TauCeti
 
-/-- The **zonal harmonic** `Z_{l,η}` is the parity-restricted homogenization
-`∑_{j ≤ l, j ≡ l (mod 2)} c_j ⟪η, x⟫ʲ |x|^{l-j}` of `ω_{n,l}` in `⟪η, x⟫` and `|x|²`.
-For `n ≥ 2` and `x ≠ 0`, it equals `|x|ˡ ω_{n,l}(⟪η, x⟫ / |x|)`
-(`TauCeti.eval_zonalHarmonic_of_ne_zero`). -/
+/-- The *zonal harmonic* $`Z_{l,\eta}` is the parity-restricted homogenization
+$`\sum_{j \le l,\ j \equiv l \pmod 2} c_j \langle \eta, x\rangle^j |x|^{l-j}` of $`\omega_{n,l}` in
+$`\langle \eta, x\rangle` and $`|x|^2`. For $`n \ge 2` and $`x \ne 0`, it equals
+$`|x|^l \omega_{n,l}(\langle \eta, x\rangle / |x|)`
+({forward}`TauCeti.eval_zonalHarmonic_of_ne_zero`). -/
 noncomputable def zonalHarmonic (n l : ℕ) (η : EuclideanSpace ℝ (Fin n)) :
     MvPolynomial (Fin n) ℝ :=
   ∑ j ∈ Finset.range (l + 1),
@@ -81,7 +89,8 @@ noncomputable def zonalHarmonic (n l : ℕ) (η : EuclideanSpace ℝ (Fin n)) :
         MvPolynomial.normSq (Fin n) ℝ ^ ((l - j) / 2)
     else 0
 
-/-- The zonal harmonic is `∑_j c_j ⟪η, x⟫ʲ |x|^{l-j}` over `j ≤ l` with `l - j` even. -/
+/-- The zonal harmonic is $`\sum_j c_j \langle \eta, x\rangle^j |x|^{l-j}` over $`j \le l` with
+$`l - j` even. -/
 theorem zonalHarmonic_def (n l : ℕ) (η : EuclideanSpace ℝ (Fin n)) :
     zonalHarmonic n l η = ∑ j ∈ Finset.range (l + 1),
       if Even (l - j) then
@@ -90,7 +99,7 @@ theorem zonalHarmonic_def (n l : ℕ) (η : EuclideanSpace ℝ (Fin n)) :
       else 0 := by
   rw [zonalHarmonic]
 
-/-- The zonal harmonic is homogeneous of degree `l`. -/
+/-- The zonal harmonic is homogeneous of degree {lean}`l`. -/
 theorem isHomogeneous_zonalHarmonic (n l : ℕ) (η : EuclideanSpace ℝ (Fin n)) :
     (zonalHarmonic n l η).IsHomogeneous l := by
   rw [zonalHarmonic_def]
@@ -106,7 +115,8 @@ theorem isHomogeneous_zonalHarmonic (n l : ℕ) (η : EuclideanSpace ℝ (Fin n)
           ((MvPolynomial.isHomogeneous_normSq (Fin n) ℝ).pow ((l - j) / 2))
   · exact MvPolynomial.isHomogeneous_zero _ _ _
 
-/-- Away from the origin, `Z_{l,η}(x) = |x|ˡ ω_{n,l}(⟪η, x⟫ / |x|)`, for `n ≥ 2`. -/
+/-- Away from the origin, $`Z_{l,\eta}(x) = |x|^l \omega_{n,l}(\langle \eta, x\rangle / |x|)`, for
+$`n \ge 2`. -/
 theorem eval_zonalHarmonic_of_ne_zero {n : ℕ} (hn : 2 ≤ n) (l : ℕ)
     (η : EuclideanSpace ℝ (Fin n)) {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) :
     MvPolynomial.eval (fun i ↦ x i) (zonalHarmonic n l η) =
@@ -129,9 +139,10 @@ theorem eval_zonalHarmonic_of_ne_zero {n : ℕ} (hn : 2 ≤ n) (l : ℕ)
     field_simp [pow_ne_zero j (norm_ne_zero_iff.mpr hx)]
   · rw [ite_eq_right hpar, coeff_zonalPolynomial_eq_zero_of_not_even hn hpar, zero_mul, mul_zero]
 
-/-- Away from the origin the Laplacian of `x ↦ Z_{l,η}(x)` vanishes, for `n ≥ 2` and a unit
-vector `η`: there `Z_{l,η}` is `|x|ˡ ω_{n,l}(⟪η, x⟫ / |x|)`, whose Laplacian is `|x|^{l-2}` times
-the left side of the differential equation of `ω_{n,l}`, evaluated at `⟪η, x⟫ / |x|`. -/
+/-- Away from the origin the Laplacian of $`x \mapsto Z_{l,\eta}(x)` vanishes, for $`n \ge 2` and a
+unit vector {lean}`η`: there $`Z_{l,\eta}` is $`|x|^l \omega_{n,l}(\langle \eta, x\rangle / |x|)`,
+whose Laplacian is $`|x|^{l-2}` times the left side of the differential equation of $`\omega_{n,l}`,
+evaluated at $`\langle \eta, x\rangle / |x|`. -/
 private theorem laplacian_eval_zonalHarmonic_of_ne_zero {n : ℕ} (hn : 2 ≤ n) (l : ℕ)
     {η : EuclideanSpace ℝ (Fin n)} (hη : ‖η‖ = 1) {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) :
     Laplacian.laplacian (fun y : EuclideanSpace ℝ (Fin n) ↦
@@ -157,7 +168,7 @@ private theorem laplacian_eval_zonalHarmonic_of_ne_zero {n : ℕ} (hn : 2 ≤ n)
   refine mul_eq_zero_of_right _ ?_
   linear_combination he
 
-/-- **The zonal harmonic is harmonic of degree `l`**, for `n ≥ 2` and a unit vector `η`
+/-- *The zonal harmonic is harmonic of degree {lean}`l`*, for $`n \ge 2` and a unit vector {lean}`η`
 (Vilenkin–Klimyk, Vol. 2, §10.2.1, p. 173; Wawrzyńczyk (9.2.10)–(9.2.11), p. 330). -/
 theorem zonalHarmonic_mem_harmonicSubmodule {n : ℕ} (hn : 2 ≤ n) (l : ℕ)
     {η : EuclideanSpace ℝ (Fin n)} (hη : ‖η‖ = 1) :
@@ -174,7 +185,8 @@ theorem zonalHarmonic_mem_harmonicSubmodule {n : ℕ} (hn : 2 ≤ n) (l : ℕ)
       fun x hx ↦ (hlap x).symm.trans (laplacian_eval_zonalHarmonic_of_ne_zero hn l hη hx)
   exact MvPolynomial.funext fun y ↦ by simpa using congrFun hzero (WithLp.toLp 2 y)
 
-/-- **Values on the sphere.** For `n ≥ 2` and `|x| = 1`, `Z_{l,η}(x) = ω_{n,l}(⟪η, x⟫)`. -/
+/-- *Values on the sphere.* For $`n \ge 2` and $`|x| = 1`,
+$`Z_{l,\eta}(x) = \omega_{n,l}(\langle \eta, x\rangle)`. -/
 theorem eval_zonalHarmonic {n : ℕ} (hn : 2 ≤ n) (l : ℕ) (η : EuclideanSpace ℝ (Fin n))
     {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ = 1) :
     MvPolynomial.eval (fun i ↦ x i) (zonalHarmonic n l η) =
@@ -182,7 +194,7 @@ theorem eval_zonalHarmonic {n : ℕ} (hn : 2 ≤ n) (l : ℕ) (η : EuclideanSpa
   rw [eval_zonalHarmonic_of_ne_zero hn l η (norm_ne_zero_iff.mp (by rw [hx]; norm_num)), hx]
   simp
 
-/-- A zonal harmonic takes the value `1` at its unit axis, for `n ≥ 2`. -/
+/-- A zonal harmonic takes the value $`1` at its unit axis, for $`n \ge 2`. -/
 @[simp]
 theorem eval_zonalHarmonic_self {n : ℕ} (hn : 2 ≤ n) (l : ℕ)
     {η : EuclideanSpace ℝ (Fin n)} (hη : ‖η‖ = 1) :
@@ -201,8 +213,8 @@ theorem eval_zonalHarmonic_eq_of_inner_eq {n : ℕ} (l : ℕ)
     map_pow, MvPolynomial.eval_C, eval_linearForm, MvPolynomial.eval_normSq,
     ← EuclideanSpace.real_norm_sq_eq, hinner, hnorm]
 
-/-- **Invariance.** The zonal harmonic is invariant under every rotation `k ∈ SO(n)` fixing
-`η`: `Z_{l,η}(k x) = Z_{l,η}(x)`. -/
+/-- *Invariance.* The zonal harmonic is invariant under every rotation $`k \in \operatorname{SO}(n)`
+fixing {lean}`η`: $`Z_{l,\eta}(k x) = Z_{l,\eta}(x)`. -/
 theorem eval_smul_zonalHarmonic {n : ℕ} (l : ℕ) (η : EuclideanSpace ℝ (Fin n))
     {k : Matrix.specialOrthogonalGroup (Fin n) ℝ}
     (hk : k ∈ MulAction.stabilizer (Matrix.specialOrthogonalGroup (Fin n) ℝ) η)

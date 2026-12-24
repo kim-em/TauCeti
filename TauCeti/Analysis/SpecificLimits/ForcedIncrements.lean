@@ -7,25 +7,30 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Increments damped by a factor and forced by a summable sequence
 
-Let `x` be a sequence in a seminormed group whose increments `δ k = x (k + 1) - x k` obey
+Let $`x` be a sequence in a seminormed group whose increments $`\delta k = x (k + 1) - x k` obey
 
-  `‖δ (k + 1)‖ ≤ q ‖δ k‖ + B φ k ‖x (k + 1)‖`
+  $`\|\delta (k + 1)\| \le q \|\delta k\| + B \varphi k \|x (k + 1)\|`
 
-with `q, B ≥ 0` and a nonnegative summable forcing `φ`. The forcing term depends on `x` itself, so
-a bound on the increments needs a bound on `x` and conversely. This file closes the loop by strong
-induction: if `‖δ 0‖ ≤ D φ 0`, `‖x 0‖ + D ∑ φ ≤ M` and `(q D + B M) φ k ≤ D φ (k + 1)`, then every
-increment satisfies `‖δ k‖ ≤ D φ k`; the induction carries the bound `‖x (k + 1)‖ ≤ M` along.
+with $`q, B \ge 0` and a nonnegative summable forcing $`\varphi`. The forcing term depends on $`x`
+itself, so a bound on the increments needs a bound on $`x` and conversely. This file closes the loop
+by strong induction: if $`\|\delta 0\| \le D \varphi 0`, $`\|x 0\| + D \sum \varphi \le M` and
+$`(q D + B M) \varphi k \le D \varphi (k + 1)`, then every increment satisfies
+$`\|\delta k\| \le D \varphi k`; the induction carries the bound $`\|x (k + 1)\| \le M` along.
 
-Such recursions arise from the increments of the quotient `v / u` of an exact solution `v` and an
-approximate solution `u` of a second-order linear difference equation.
+Such recursions arise from the increments of the quotient $`v / u` of an exact solution $`v` and an
+approximate solution $`u` of a second-order linear difference equation.
 
 ## Main results
 
-* `TauCeti.norm_sub_le_mul_of_norm_sub_add_two_le`: the increment bound `‖δ k‖ ≤ D φ k`.
+* {forward}`TauCeti.norm_sub_le_mul_of_norm_sub_add_two_le`: the increment bound
+  $`\|\delta k\| \le D \varphi k`.
 -/
 
 public section
@@ -34,11 +39,12 @@ open Finset
 
 namespace TauCeti
 
-/-- **Increments forced by a summable sequence.** Let the increments of a sequence `x` in a
+/-- *Increments forced by a summable sequence.* Let the increments of a sequence {lean}`x` in a
 seminormed group satisfy
-`‖x (k + 2) - x (k + 1)‖ ≤ q ‖x (k + 1) - x k‖ + B φ k ‖x (k + 1)‖`, where `φ ≥ 0` is summable and
-`q, B ≥ 0`. If `‖x 1 - x 0‖ ≤ D φ 0` for some `D ≥ 0`, `‖x 0‖ + D ∑ φ ≤ M` and
-`(q D + B M) φ k ≤ D φ (k + 1)` for every `k`, then `‖x (k + 1) - x k‖ ≤ D φ k` for every `k`. -/
+$`\|x (k + 2) - x (k + 1)\| \le q \|x (k + 1) - x k\| + B \varphi k \|x (k + 1)\|`, where
+$`\varphi \ge 0` is summable and $`q, B \ge 0`. If $`\|x 1 - x 0\| \le D \varphi 0` for some
+$`D \ge 0`, $`\|x 0\| + D \sum \varphi \le M` and $`(q D + B M) \varphi k \le D \varphi (k + 1)` for
+every {lean}`k`, then $`\|x (k + 1) - x k\| \le D \varphi k` for every {lean}`k`. -/
 theorem norm_sub_le_mul_of_norm_sub_add_two_le {E : Type*} [SeminormedAddCommGroup E]
     {x : ℕ → E} {φ : ℕ → ℝ} {q B D M : ℝ}
     (hx : ∀ k, ‖x (k + 2) - x (k + 1)‖ ≤ q * ‖x (k + 1) - x k‖ + B * φ k * ‖x (k + 1)‖)

@@ -7,59 +7,66 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric bounds and convergence of superlinear recurrences
 
-Let `Y : ℕ → ℝ` be a nonnegative sequence satisfying the superlinear recurrence
+Let $`Y : \mathbb{N} \to \mathbb{R}` be a nonnegative sequence satisfying the superlinear recurrence
 
-`Y (n + 1) ≤ C * b ^ n * Y n ^ (1 + α)`
+$`Y(n + 1) \le C \cdot b^n \cdot Y(n)^{1 + \alpha}`
 
-with `α > 0`. If `b * q ^ α ≤ 1` and `C * Y 0 ^ α ≤ q`, then
-`Y n ≤ q ^ n * Y 0`; this bound holds more generally for every `α > -1`. When `q < 1`, it implies
-`Y n → 0`. In its classical form, for `b > 1`, `α > 0`,
+with $`\alpha > 0`. If $`b \cdot q^{\alpha} \le 1` and $`C \cdot Y(0)^{\alpha} \le q`, then
+$`Y(n) \le q^n \cdot Y(0)`; this bound holds more generally for every $`\alpha > -1`. When $`q < 1`,
+it implies $`Y n \to 0`. In its classical form, for $`b > 1`, $`\alpha > 0`,
 
-`Y 0 ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹)` implies `Y n ≤ (b ^ (-α⁻¹)) ^ n * Y 0`, so `Y n → 0`.
+$`Y(0) \le C^{-\alpha^{-1}} \cdot b^{-(\alpha^2)^{-1}}` implies
+$`Y(n) \le (b^{-\alpha^{-1}})^n \cdot Y(0)`, so $`Y n \to 0`.
 
 This is the numerical lemma behind De Giorgi's method. In the proof of local boundedness of weak
-subsolutions of a divergence-form elliptic equation, `Y n` is the `L²` mass of the truncation
-`(u - kₙ)⁺` on a ball `B_{rₙ}`, along increasing levels `kₙ` and shrinking radii `rₙ`. The
+subsolutions of a divergence-form elliptic equation, $`Y(n)` is the $`L^2` mass of the truncation
+$`(u - k_n)^+` on a ball $`B_{r_n}`, along increasing levels $`k_n` and shrinking radii $`r_n`. The
 Caccioppoli inequality for truncations, the Sobolev inequality and Chebyshev's inequality combine
-into a recurrence of the above shape, with `b` accounting for the geometric shrinking of the
-gaps `rₙ - rₙ₊₁` and `kₙ₊₁ - kₙ`. The vanishing of the limit then says that `u` is bounded
+into a recurrence of the above shape, with $`b` accounting for the geometric shrinking of the gaps
+$`r_n - r_{n+1}` and $`k_{n+1} - k_n`. The vanishing of the limit then says that $`u` is bounded
 above on the limiting ball by the limiting level.
 
-The general statement `TauCeti.le_geom_of_le_mul_pow_mul_rpow` only asks for a ratio `q` with
-`b * q ^ α ≤ 1` and `C * Y 0 ^ α ≤ q`; the classical threshold is the choice `q = b ^ (-α⁻¹)`.
+The general statement {forward}`TauCeti.le_geom_of_le_mul_pow_mul_rpow` only asks for a ratio $`q`
+with $`b \cdot q^{\alpha} \le 1` and $`C \cdot Y(0)^{\alpha} \le q`; the classical threshold is the
+choice $`q = b^{-\alpha^{-1}}`.
 
 ## Main declarations
 
-* `TauCeti.le_geom_of_le_mul_pow_mul_rpow`: geometric bound `Y n ≤ q ^ n * Y 0` for a
-  superlinear recurrence from a small start.
-* `TauCeti.eq_zero_of_le_mul_rpow_of_eq_zero`: a nonnegative sequence with
-  `Y (n + 1) ≤ c n * Y n ^ p`, `0 < p`, stays zero once it vanishes.
-* `TauCeti.mul_rpow_neg_inv_rpow_le_one`,
-  `TauCeti.mul_rpow_le_rpow_neg_inv_of_le_rpow_neg_inv_mul_rpow`: at the classical
-  threshold, the ratio `b ^ (-α⁻¹)` satisfies the two scalar conditions of the general bound.
-* `TauCeti.le_rpow_neg_inv_pow_mul_of_le_mul_pow_mul_rpow`: the same bound at the classical
-  threshold `Y 0 ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹)`, with ratio `b ^ (-α⁻¹)`.
-* `TauCeti.tendsto_atTop_zero_of_le_mul_pow_mul_rpow_of_ratio_lt_one`: for `q < 1`, the sequence
-  tends to zero.
-* `TauCeti.tendsto_atTop_zero_of_le_mul_pow_mul_rpow`: convergence at the classical threshold
-  when `b > 1`.
-* `TauCeti.strictAnti_of_eq_one_add_mul_sq_sub_one`: strict decrease for a quadratic recurrence
-  starting above one with a sufficiently small coefficient.
+* {forward}`TauCeti.le_geom_of_le_mul_pow_mul_rpow`: geometric bound $`Y(n) \le q^n \cdot Y(0)` for
+  a superlinear recurrence from a small start.
+* {forward}`TauCeti.eq_zero_of_le_mul_rpow_of_eq_zero`: a nonnegative sequence with
+  $`Y(n + 1) \le c(n) \cdot Y(n)^p`, $`0 < p`, stays zero once it vanishes.
+* {forward}`TauCeti.mul_rpow_neg_inv_rpow_le_one`,
+  {forward}`TauCeti.mul_rpow_le_rpow_neg_inv_of_le_rpow_neg_inv_mul_rpow`: at the classical
+  threshold, the ratio $`b^{-\alpha^{-1}}` satisfies the two scalar conditions of the general bound.
+* {forward}`TauCeti.le_rpow_neg_inv_pow_mul_of_le_mul_pow_mul_rpow`: the same bound at the classical
+  threshold $`Y(0) \le C^{-\alpha^{-1}} \cdot b^{-(\alpha^2)^{-1}}`, with ratio $`b^{-\alpha^{-1}}`.
+* {forward}`TauCeti.tendsto_atTop_zero_of_le_mul_pow_mul_rpow_of_ratio_lt_one`: for $`q < 1`, the
+  sequence tends to zero.
+* {forward}`TauCeti.tendsto_atTop_zero_of_le_mul_pow_mul_rpow`: convergence at the classical
+  threshold when $`b > 1`.
+* {forward}`TauCeti.strictAnti_of_eq_one_add_mul_sq_sub_one`: strict decrease for a quadratic
+  recurrence starting above one with a sufficiently small coefficient.
 
 ## References
 
-* E. DiBenedetto, *Degenerate Parabolic Equations*, Chapter I, Lemma 4.1 (fast geometric
+* E. DiBenedetto, _Degenerate Parabolic Equations_, Chapter I, Lemma 4.1 (fast geometric
   convergence).
-* O. A. Ladyzhenskaya, N. N. Ural'tseva, *Linear and Quasilinear Elliptic Equations*,
+* O. A. Ladyzhenskaya, N. N. Ural'tseva, _Linear and Quasilinear Elliptic Equations_,
   Chapter 2, Lemma 4.7.
 * The same recurrence is closed out in Scott Armstrong and Julia Kempe's Apache-2.0
-  `scottnarmstrong/DeGiorgi/DeGiorgi/DeGiorgiIteration/Recurrence.lean`, commit
-  `4c1b3077d3782b24065184df4ba59501b2e56fc7` (`DeGiorgi.deGiorgi_recurrence_closeout`), by a
-  rescaling argument; the proof here is the direct induction of DiBenedetto.
+  [scottnarmstrong/DeGiorgi](https://github.com/scottnarmstrong/DeGiorgi), file
+  [DeGiorgi/DeGiorgiIteration/Recurrence.lean](https://github.com/scottnarmstrong/DeGiorgi/blob/4c1b3077d3782b24065184df4ba59501b2e56fc7/DeGiorgi/DeGiorgiIteration/Recurrence.lean),
+  commit [4c1b307](https://github.com/scottnarmstrong/DeGiorgi/commit/4c1b3077d3782b24065184df4ba59501b2e56fc7) (the recurrence
+  close-out lemma of that project, in its namespace DeGiorgi), by a rescaling argument; the proof
+  here is the direct induction of DiBenedetto.
 -/
 
 public section
@@ -68,8 +75,8 @@ namespace TauCeti
 
 open Filter Topology
 
-/-- A nonnegative sequence with `Y (n + 1) ≤ c n * Y n ^ p` for some `0 < p` stays zero once it
-vanishes. -/
+/-- A nonnegative sequence with $`Y(n + 1) \le c(n) \cdot Y(n)^p` for some $`0 < p` stays zero once
+it vanishes. -/
 theorem eq_zero_of_le_mul_rpow_of_eq_zero {Y c : ℕ → ℝ} {p : ℝ} (hY : ∀ n, 0 ≤ Y n)
     (hp : 0 < p) (hrec : ∀ n, Y (n + 1) ≤ c n * Y n ^ p) (m : ℕ) (hm : Y m = 0) (k : ℕ) :
     Y (m + k) = 0 := by
@@ -79,9 +86,10 @@ theorem eq_zero_of_le_mul_rpow_of_eq_zero {Y c : ℕ → ℝ} {p : ℝ} (hY : �
     rw [← add_assoc]
     exact le_antisymm (by simpa [ih, Real.zero_rpow hp.ne'] using hrec (m + k)) (hY _)
 
-/-- The geometric bound of `le_geom_of_le_mul_pow_mul_rpow` when `b`, `C` and `q` are
-nonnegative, by induction: inserting `Y n ≤ q ^ n * Y 0` into the recurrence and using
-`b * q ^ α ≤ 1` and `C * Y 0 ^ α ≤ q` gives `Y (n + 1) ≤ q ^ (n + 1) * Y 0`. -/
+/-- The geometric bound of {forward}`le_geom_of_le_mul_pow_mul_rpow` when {lean}`b`, {lean}`C` and
+{lean}`q` are nonnegative, by induction: inserting {lean}`Y n ≤ q ^ n * Y 0` into the recurrence and
+using $`b \cdot q^{\alpha} \le 1` and {lean}`C * Y 0 ^ α ≤ q` gives
+{lean}`Y (n + 1) ≤ q ^ (n + 1) * Y 0`. -/
 private theorem le_geom_of_le_mul_pow_mul_rpow_of_nonneg {Y : ℕ → ℝ} {C b q α : ℝ}
     (hY : ∀ n, 0 ≤ Y n) (hα : 0 < 1 + α) (hbq : b * q ^ α ≤ 1) (h0 : C * Y 0 ^ α ≤ q)
     (hrec : ∀ n, Y (n + 1) ≤ C * b ^ n * Y n ^ (1 + α)) (hb : 0 ≤ b) (hC : 0 ≤ C) (hq : 0 ≤ q)
@@ -104,15 +112,16 @@ private theorem le_geom_of_le_mul_pow_mul_rpow_of_nonneg {Y : ℕ → ℝ} {C b 
           exact pow_le_one₀ (by positivity) hbq
       _ = q ^ (n + 1) * Y 0 := by ring
 
-/-- **Geometric bound.** Let `Y` be a nonnegative sequence with
+/-- *Geometric bound.* Let {lean}`Y` be a nonnegative sequence with
 
-`Y (n + 1) ≤ C * b ^ n * Y n ^ (1 + α)`
+{lean}`Y (n + 1) ≤ C * b ^ n * Y n ^ (1 + α)`
 
-for some `α > -1`. If `q` satisfies `b * q ^ α ≤ 1` and the starting value is small in the sense
-that `C * Y 0 ^ α ≤ q`, then `Y n ≤ q ^ n * Y 0` for every `n`.
+for some $`\alpha > -1`. If {lean}`q` satisfies $`b \cdot q^{\alpha} \le 1` and the starting value
+is small in the sense that {lean}`C * Y 0 ^ α ≤ q`, then {lean}`Y n ≤ q ^ n * Y 0` for every
+{lean}`n`.
 
-No sign condition on `C`, `b` or `q` is needed. The superlinear case `α > 0` is the one used by
-De Giorgi's method. -/
+No sign condition on {lean}`C`, {lean}`b` or {lean}`q` is needed. The superlinear case $`\alpha > 0`
+is the one used by De Giorgi's method. -/
 theorem le_geom_of_le_mul_pow_mul_rpow {Y : ℕ → ℝ} {C b q α : ℝ} (hY : ∀ n, 0 ≤ Y n)
     (hα : -1 < α) (hbq : b * q ^ α ≤ 1) (h0 : C * Y 0 ^ α ≤ q)
     (hrec : ∀ n, Y (n + 1) ≤ C * b ^ n * Y n ^ (1 + α)) (n : ℕ) :
@@ -156,8 +165,9 @@ theorem le_geom_of_le_mul_pow_mul_rpow {Y : ℕ → ℝ} {C b q α : ℝ} (hY : 
       rw [add_comm k 2, hzero 2 hY2 k]
       positivity
 
-/-- At the classical ratio `q = b ^ (-α⁻¹)` the condition `b * q ^ α ≤ 1` of
-`le_geom_of_le_mul_pow_mul_rpow` holds for `b ≥ 0` and `α ≠ 0` (with equality if `b > 0`). -/
+/-- At the classical ratio $`q = b^{-\alpha^{-1}}` the condition $`b \cdot q^{\alpha} \le 1` of
+{name}`le_geom_of_le_mul_pow_mul_rpow` holds for $`b \ge 0` and $`\alpha \ne 0` (with equality if
+$`b > 0`). -/
 theorem mul_rpow_neg_inv_rpow_le_one {b α : ℝ} (hb : 0 ≤ b) (hα : α ≠ 0) :
     b * (b ^ (-α⁻¹)) ^ α ≤ 1 := by
   rcases hb.eq_or_lt with rfl | hb
@@ -165,9 +175,10 @@ theorem mul_rpow_neg_inv_rpow_le_one {b α : ℝ} (hb : 0 ≤ b) (hα : α ≠ 0
   rw [← Real.rpow_mul hb.le, show -α⁻¹ * α = -1 by field_simp, Real.rpow_neg_one,
     mul_inv_cancel₀ hb.ne']
 
-/-- At the classical ratio `q = b ^ (-α⁻¹)`, a starting value `Y₀ ≥ 0` with
-`Y₀ ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹)` satisfies the condition `C * Y₀ ^ α ≤ q` of
-`le_geom_of_le_mul_pow_mul_rpow`, for `b ≥ 0` and `α > 0`. -/
+/-- At the classical ratio $`q = b^{-\alpha^{-1}}`, a starting value $`Y_0 \ge 0` with
+$`Y_0 \le C^{-\alpha^{-1}} \cdot b^{-(\alpha^2)^{-1}}` satisfies the condition
+$`C \cdot Y_0^{\alpha} \le q` of {name}`le_geom_of_le_mul_pow_mul_rpow`, for $`b \ge 0` and
+$`\alpha > 0`. -/
 theorem mul_rpow_le_rpow_neg_inv_of_le_rpow_neg_inv_mul_rpow {Y₀ C b α : ℝ}
     (hY₀ : 0 ≤ Y₀) (hb : 0 ≤ b) (hα : 0 < α)
     (h0 : Y₀ ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹)) :
@@ -182,12 +193,12 @@ theorem mul_rpow_le_rpow_neg_inv_of_le_rpow_neg_inv_mul_rpow {Y₀ C b α : ℝ}
           show -(α ^ 2)⁻¹ * α = -α⁻¹ by field_simp, Real.rpow_neg_one,
           mul_inv_cancel_left₀ hC.ne']
 
-/-- **Geometric bound, classical threshold.** Let `Y` be a nonnegative sequence with
+/-- *Geometric bound, classical threshold.* Let {lean}`Y` be a nonnegative sequence with
 
-`Y (n + 1) ≤ C * b ^ n * Y n ^ (1 + α)`
+{lean}`Y (n + 1) ≤ C * b ^ n * Y n ^ (1 + α)`
 
-for constants `b ≥ 0` and `α > 0`. If `Y 0 ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹)`, then
-`Y n ≤ (b ^ (-α⁻¹)) ^ n * Y 0` for every `n`. -/
+for constants $`b \ge 0` and $`\alpha > 0`. If {lean}`Y 0 ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹)`, then
+{lean}`Y n ≤ (b ^ (-α⁻¹)) ^ n * Y 0` for every {lean}`n`. -/
 theorem le_rpow_neg_inv_pow_mul_of_le_mul_pow_mul_rpow {Y : ℕ → ℝ} {C b α : ℝ}
     (hY : ∀ n, 0 ≤ Y n) (hb : 0 ≤ b) (hα : 0 < α)
     (h0 : Y 0 ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹))
@@ -196,8 +207,8 @@ theorem le_rpow_neg_inv_pow_mul_of_le_mul_pow_mul_rpow {Y : ℕ → ℝ} {C b α
   exact le_geom_of_le_mul_pow_mul_rpow hY (by linarith) (mul_rpow_neg_inv_rpow_le_one hb hα.ne')
     (mul_rpow_le_rpow_neg_inv_of_le_rpow_neg_inv_mul_rpow (hY 0) hb hα h0) hrec n
 
-/-- **Convergence to zero from a geometric bound.** If the ratio `q` in
-`le_geom_of_le_mul_pow_mul_rpow` is less than one, then `Y n → 0`. -/
+/-- *Convergence to zero from a geometric bound.* If the ratio {lean}`q` in
+{name}`le_geom_of_le_mul_pow_mul_rpow` is less than one, then $`Y n \to 0`. -/
 theorem tendsto_atTop_zero_of_le_mul_pow_mul_rpow_of_ratio_lt_one {Y : ℕ → ℝ}
     {C b q α : ℝ} (hY : ∀ n, 0 ≤ Y n) (hq1 : q < 1)
     (hα : -1 < α) (hbq : b * q ^ α ≤ 1) (h0 : C * Y 0 ^ α ≤ q)
@@ -213,13 +224,13 @@ theorem tendsto_atTop_zero_of_le_mul_pow_mul_rpow_of_ratio_lt_one {Y : ℕ → �
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hq hq1).mul_const (Y 0)
   exact squeeze_zero hY hle hlim
 
-/-- **Fast geometric convergence to zero, classical threshold.** Let `Y` be a nonnegative
+/-- *Fast geometric convergence to zero, classical threshold.* Let {lean}`Y` be a nonnegative
 sequence with
 
-`Y (n + 1) ≤ C * b ^ n * Y n ^ (1 + α)`
+$`Y(n + 1) \le C \cdot b^n \cdot Y(n)^{1 + \alpha}`
 
-for constants `b > 1` and `α > 0`. If `Y 0 ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹)`, then
-`Y n → 0`. This is the form in which De Giorgi's iteration concludes. -/
+for constants $`b > 1` and $`\alpha > 0`. If {lean}`Y 0 ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹)`, then
+$`Y n \to 0`. This is the form in which De Giorgi's iteration concludes. -/
 theorem tendsto_atTop_zero_of_le_mul_pow_mul_rpow {Y : ℕ → ℝ} {C b α : ℝ}
     (hY : ∀ n, 0 ≤ Y n) (hb : 1 < b) (hα : 0 < α)
     (h0 : Y 0 ≤ C ^ (-α⁻¹) * b ^ (-(α ^ 2)⁻¹))
@@ -231,9 +242,9 @@ theorem tendsto_atTop_zero_of_le_mul_pow_mul_rpow {Y : ℕ → ℝ} {C b α : �
     (mul_rpow_neg_inv_rpow_le_one hb₀.le hα.ne')
     (mul_rpow_le_rpow_neg_inv_of_le_rpow_neg_inv_mul_rpow (hY 0) hb₀.le hα h0) hrec
 
-/-- A real sequence with `cₙ₊₁ = 1 + κ (cₙ² - 1)`, where `κ > 0`, `c₀ > 1` and `κ (1 + c₀) < 1`,
-decreases strictly: while `1 < cₙ ≤ c₀`, the step `cₙ₊₁ - 1 = κ (cₙ + 1) (cₙ - 1)` multiplies
-`cₙ - 1 > 0` by `κ (cₙ + 1) < 1`. -/
+/-- A real sequence with $`c_{n+1} = 1 + \kappa (c_n^2 - 1)`, where $`\kappa > 0`, $`c_0 > 1` and
+$`\kappa (1 + c_0) < 1`, decreases strictly: while $`1 < c_n \le c_0`, the step
+$`c_{n+1} - 1 = \kappa (c_n + 1) (c_n - 1)` multiplies $`c_n - 1 > 0` by $`\kappa (c_n + 1) < 1`. -/
 theorem strictAnti_of_eq_one_add_mul_sq_sub_one {c : ℕ → ℝ} {κ : ℝ} (hκ : 0 < κ)
     (hc₀ : 1 < c 0) (hlt : κ * (1 + c 0) < 1) (hrec : ∀ n, c (n + 1) = 1 + κ * (c n ^ 2 - 1)) :
     StrictAnti c := by

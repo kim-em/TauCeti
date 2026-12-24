@@ -8,25 +8,29 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.Normed.Ring.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Increments of normalised sequences
 
-Let `S` and `a` be real sequences and `u n = S n / a n`. The increments of `u` split as
+Let $`S` and $`a` be real sequences and $`u(n) = S(n) / a(n)`. The increments of $`u` split as
 
-  `u (n + 1) - u n = (S (n + 1) - S n) / a (n + 1) + u n * (a n / a (n + 1) - 1)`
+  $`u(n + 1) - u(n) = (S(n + 1) - S(n)) / a(n + 1) + u(n) \cdot (a(n) / a(n + 1) - 1)`
 
-whenever `a n ≠ 0`. So `u` has increments tending to `0` as soon as the increments of `S` are small
-compared with `a`, the ratio `a n / a (n + 1)` tends to `1`, and `u` stays bounded.
+whenever $`a n \ne 0`. So $`u` has increments tending to $`0` as soon as the increments of $`S` are
+small compared with $`a`, the ratio $`a(n) / a(n + 1)` tends to $`1`, and $`u` stays bounded.
 
-This is the form in which the normalised partial sums `S n / a n` of the law of the iterated
+This is the form in which the normalised partial sums $`S(n) / a(n)` of the law of the iterated
 logarithm are shown to move by vanishing steps, which makes their set of cluster points an interval
-(`TauCeti.mapClusterPt_atTop_iff_of_tendsto_sub`).
+({name (scope := "TauCeti.Topology.Instances.Real.ClusterPt")}`TauCeti.mapClusterPt_atTop_iff_of_tendsto_sub`).
 
 ## Main results
 
-* `TauCeti.tendsto_div_add_one_sub_div`: the increments of a bounded quotient `S n / a n` tend to
-  `0` when `(S (n + 1) - S n) / a (n + 1) → 0` and `a n / a (n + 1) → 1`.
+* {forward}`TauCeti.tendsto_div_add_one_sub_div`: the increments of a bounded quotient
+  $`S(n) / a(n)` tend to $`0` when $`(S (n + 1) - S n) / a (n + 1) \to 0` and
+  $`a n / a (n + 1) \to 1`.
 -/
 
 public section
@@ -35,9 +39,10 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- **Increments of a bounded normalised sequence.** Let `S` and `a` be real sequences. If
-`(S (n + 1) - S n) / a (n + 1)` tends to `0`, `a n / a (n + 1)` tends to `1` and `S n / a n` stays
-bounded, then the increments `S (n + 1) / a (n + 1) - S n / a n` of the quotient tend to `0`. -/
+/-- *Increments of a bounded normalised sequence.* Let {lean}`S` and {lean}`a` be real sequences. If
+$`(S(n + 1) - S(n)) / a(n + 1)` tends to $`0`, $`a(n) / a(n + 1)` tends to $`1` and $`S(n) / a(n)`
+stays bounded, then the increments $`S(n + 1) / a(n + 1) - S(n) / a(n)` of the quotient tend to
+$`0`. -/
 theorem tendsto_div_add_one_sub_div {S a : ℕ → ℝ}
     (hS : Tendsto (fun n ↦ (S (n + 1) - S n) / a (n + 1)) atTop (𝓝 0))
     (ha : Tendsto (fun n ↦ a n / a (n + 1)) atTop (𝓝 1))

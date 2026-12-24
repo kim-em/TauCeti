@@ -8,43 +8,49 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial cutoffs built from the smooth transition function
 
-For the smooth transition function `ψ = Real.smoothTransition` and constants `a`, `b` and `c`,
-the **radial cutoff** `x ↦ ψ(a + b ‖x - c‖²)` on a real inner product space is a smooth function
-of the distance to `c`. Taking `b > 0` gives a cutoff that vanishes near `c` and is one far away,
-and `b < 0` one that is one near `c` and vanishes far away. This file records its smoothness, its
-derivative, its support, and the decay of its derivative like `‖x - c‖⁻¹` uniformly in `b`, which
-bounds the cutoffs of cylindrical ends uniformly in the height. The same facts are stated for
-the radial cutoff read through a continuous linear map, as for a radial cutoff on `ℂ` read in
-real coordinates through `Complex.equivRealProdCLM`.
+For the smooth transition function {forward_lean}`ψ = Real.smoothTransition` and constants $`a`,
+$`b` and $`c`, the *radial cutoff* $`x \mapsto \psi(a + b \|x - c\|^2)` on a real inner product
+space is a smooth function of the distance to $`c`. Taking $`b > 0` gives a cutoff that vanishes
+near $`c` and is one far away, and $`b < 0` one that is one near $`c` and vanishes far away. This
+file records its smoothness, its derivative, its support, and the decay of its derivative like
+$`\|x - c\|^{-1}` uniformly in $`b`, which bounds the cutoffs of cylindrical ends uniformly in the
+height. The same facts are stated for the radial cutoff read through a continuous linear map, as for
+a radial cutoff on $`\mathbb{C}` read in real coordinates through {name}`Complex.equivRealProdCLM`.
 
 ## Main declarations
 
-* `Real.smoothTransition.contDiff_add_mul_norm_sub_sq` and
-  `Real.smoothTransition.hasFDerivAt_add_mul_norm_sub_sq`: on a real inner product space the radial
-  cutoff `x ↦ ψ(a + b ‖x - c‖²)` is smooth, with derivative `ψ'(a + b ‖x - c‖²) b 2 ⟪x - c, ·⟫`.
-* `Real.smoothTransition.fderiv_add_mul_norm_sub_sq_eq_zero`: its derivative vanishes where its
-  argument lies outside `(0, 1)`.
-* `Real.smoothTransition.norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_le`:
-  `‖x - c‖ ‖d(ψ(a + b ‖x - c‖²))‖ ≤ 2 L (1 + |a|)` for a bound `L` of `ψ'`, uniformly in `b`.
-* `Real.smoothTransition.tsupport_add_mul_norm_sub_sq_subset`: it is supported where
-  `0 ≤ a + b ‖x - c‖²`.
-* `Real.smoothTransition.contDiff_add_mul_norm_sub_sq_comp`,
-  `Real.smoothTransition.fderiv_add_mul_norm_sub_sq_comp`,
-  `Real.smoothTransition.fderiv_add_mul_norm_sub_sq_comp_eq_zero` and
-  `Real.smoothTransition.norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_comp_le`: the same for the
-  radial cutoff read through a continuous linear map `A`, with the bound
-  `‖A y - c‖ ‖d(ψ(a + b ‖A y - c‖²))‖ ≤ 2 L (1 + |a|) ‖A‖`.
+* {forward}`Real.smoothTransition.contDiff_add_mul_norm_sub_sq` and
+  {forward}`Real.smoothTransition.hasFDerivAt_add_mul_norm_sub_sq`: on a real inner product space
+  the radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` is smooth, with derivative
+  $`\psi'(a + b \|x - c\|^2) \, b \, 2 \, \langle x - c, \cdot \rangle`.
+* {forward}`Real.smoothTransition.fderiv_add_mul_norm_sub_sq_eq_zero`: its derivative vanishes where
+  its argument lies outside $`(0, 1)`.
+* {forward}`Real.smoothTransition.norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_le`:
+  $`\|x - c\| \, \|d(\psi(a + b \|x - c\|^2))\| \le 2 L (1 + |a|)` for a bound $`L` of $`\psi'`,
+  uniformly in $`b`.
+* {forward}`Real.smoothTransition.tsupport_add_mul_norm_sub_sq_subset`: it is supported where
+  $`0 \le a + b \|x - c\|^2`.
+* {forward}`Real.smoothTransition.contDiff_add_mul_norm_sub_sq_comp`,
+  {forward}`Real.smoothTransition.fderiv_add_mul_norm_sub_sq_comp`,
+  {forward}`Real.smoothTransition.fderiv_add_mul_norm_sub_sq_comp_eq_zero` and
+  {forward}`Real.smoothTransition.norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_comp_le`: the same
+  for the radial cutoff read through a continuous linear map $`A`, with the bound
+  $`\|A(y) - c\| \, \|d(\psi(a + b \|A(y) - c\|^2))\| \le 2 L (1 + |a|) \|A\|`.
 -/
 
 public section
 
 namespace Real.smoothTransition
 
-/-- The radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` is supported where its argument is nonnegative. -/
+/-- The radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` is supported where its argument is
+nonnegative. -/
 theorem tsupport_add_mul_norm_sub_sq_subset {E : Type*} [SeminormedAddCommGroup E] (c : E)
     (a b : ℝ) :
     tsupport (fun x ↦ smoothTransition (a + b * ‖x - c‖ ^ 2)) ⊆
@@ -55,21 +61,21 @@ theorem tsupport_add_mul_norm_sub_sq_subset {E : Type*} [SeminormedAddCommGroup 
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` is smooth. -/
+/-- The radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` is smooth. -/
 theorem contDiff_add_mul_norm_sub_sq (c : E) (a b : ℝ) {n : ℕ∞} :
     ContDiff ℝ n fun x ↦ smoothTransition (a + b * ‖x - c‖ ^ 2) :=
   smoothTransition.contDiff.comp (contDiff_const.add (contDiff_const.mul
     ((contDiff_norm_sq ℝ).comp (contDiff_id.sub contDiff_const))))
 
-/-- The derivative of the radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` at `x` is
-`ψ'(a + b ‖x - c‖²) b 2 ⟪x - c, ·⟫`. -/
+/-- The derivative of the radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` at {lean}`x` is
+$`\psi'(a + b \|x - c\|^2) \, b \, 2 \, \langle x - c, \cdot \rangle`. -/
 theorem hasFDerivAt_add_mul_norm_sub_sq (c : E) (a b : ℝ) (x : E) :
     HasFDerivAt (fun y ↦ smoothTransition (a + b * ‖y - c‖ ^ 2))
       (deriv smoothTransition (a + b * ‖x - c‖ ^ 2) • b • 2 • innerSL ℝ (x - c)) x := by
   simpa using (((hasFDerivAt_id x).sub_const c).norm_sq.const_mul b |>.const_add a).smoothTransition
 
-/-- The radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` has derivative zero where its argument lies outside
-`(0, 1)`, since `ψ'` vanishes there. -/
+/-- The radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` has derivative zero where its argument
+lies outside $`(0, 1)`, since $`\psi'` vanishes there. -/
 theorem fderiv_add_mul_norm_sub_sq_eq_zero {c : E} {a b : ℝ} {x : E}
     (h : a + b * ‖x - c‖ ^ 2 ≤ 0 ∨ 1 ≤ a + b * ‖x - c‖ ^ 2) :
     fderiv ℝ (fun y ↦ smoothTransition (a + b * ‖y - c‖ ^ 2)) x = 0 := by
@@ -78,8 +84,10 @@ theorem fderiv_add_mul_norm_sub_sq_eq_zero {c : E} {a b : ℝ} {x : E}
   · rw [deriv_of_nonpos h, zero_smul]
   · rw [deriv_of_one_le h, zero_smul]
 
-/-- The derivative of the radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` decays like `‖x - c‖⁻¹`, with a
-constant depending only on `a` and a bound `L` for `ψ'`, uniformly in `b`. -/
+/-- The derivative of the radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` decays like
+{lean}`‖x - c‖⁻¹`, with a constant depending only on {lean}`a` and a bound {lean}`L` for $`\psi'`,
+uniformly in {lean}`b`.
+-/
 theorem norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_le {L : ℝ}
     (hL : ∀ t, ‖deriv smoothTransition t‖ ≤ L) (c : E) (a b : ℝ) (x : E) :
     ‖x - c‖ * ‖fderiv ℝ (fun y ↦ smoothTransition (a + b * ‖y - c‖ ^ 2)) x‖ ≤
@@ -111,30 +119,31 @@ theorem norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_le {L : ℝ}
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` read through a continuous linear map is smooth. -/
+/-- The radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` read through a continuous linear map is
+smooth. -/
 theorem contDiff_add_mul_norm_sub_sq_comp (A : F →L[ℝ] E) (c : E) (a b : ℝ) {n : ℕ∞} :
     ContDiff ℝ n ((fun x ↦ smoothTransition (a + b * ‖x - c‖ ^ 2)) ∘ A) :=
   (contDiff_add_mul_norm_sub_sq c a b).comp A.contDiff
 
-/-- The derivative of the radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` read through a continuous linear
-map `A` is that of the radial cutoff, composed with `A`. -/
+/-- The derivative of the radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` read through a
+continuous linear map {lean}`A` is that of the radial cutoff, composed with {lean}`A`. -/
 theorem fderiv_add_mul_norm_sub_sq_comp (A : F →L[ℝ] E) (c : E) (a b : ℝ) (y : F) :
     fderiv ℝ ((fun x ↦ smoothTransition (a + b * ‖x - c‖ ^ 2)) ∘ A) y =
       (fderiv ℝ (fun x ↦ smoothTransition (a + b * ‖x - c‖ ^ 2)) (A y)).comp A :=
   ((hasFDerivAt_add_mul_norm_sub_sq c a b (A y)).differentiableAt.hasFDerivAt.comp y
     A.hasFDerivAt).fderiv
 
-/-- The radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` read through a continuous linear map `A` has
-derivative zero where its argument lies outside `(0, 1)`. -/
+/-- The radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` read through a continuous linear map
+{lean}`A` has derivative zero where its argument lies outside $`(0, 1)`. -/
 theorem fderiv_add_mul_norm_sub_sq_comp_eq_zero (A : F →L[ℝ] E) {c : E} {a b : ℝ} {y : F}
     (h : a + b * ‖A y - c‖ ^ 2 ≤ 0 ∨ 1 ≤ a + b * ‖A y - c‖ ^ 2) :
     fderiv ℝ ((fun x ↦ smoothTransition (a + b * ‖x - c‖ ^ 2)) ∘ A) y = 0 := by
   rw [fderiv_add_mul_norm_sub_sq_comp, fderiv_add_mul_norm_sub_sq_eq_zero h,
     ContinuousLinearMap.zero_comp]
 
-/-- The derivative of the radial cutoff `x ↦ ψ(a + b ‖x - c‖²)` read through a continuous linear
-map `A` decays like `‖A y - c‖⁻¹`, with a constant depending only on `a`, `‖A‖` and a bound `L`
-for `ψ'`, uniformly in `b`. -/
+/-- The derivative of the radial cutoff $`x \mapsto \psi(a + b \|x - c\|^2)` read through a
+continuous linear map {lean}`A` decays like {lean}`‖A y - c‖⁻¹`, with a constant depending only on
+{lean}`a`, $`\|A\|` and a bound {lean}`L` for $`\psi'`, uniformly in {lean}`b`. -/
 theorem norm_sub_mul_norm_fderiv_add_mul_norm_sub_sq_comp_le {L : ℝ}
     (hL : ∀ t, ‖deriv smoothTransition t‖ ≤ L) (A : F →L[ℝ] E) (c : E) (a b : ℝ) (y : F) :
     ‖A y - c‖ * ‖fderiv ℝ ((fun x ↦ smoothTransition (a + b * ‖x - c‖ ^ 2)) ∘ A) y‖ ≤

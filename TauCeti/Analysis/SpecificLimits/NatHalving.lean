@@ -11,12 +11,14 @@ public import Mathlib.Data.Nat.Log
 import Mathlib.Algebra.Order.Floor.Semifield
 import TauCeti.Data.Nat.Log
 
+set_option doc.verso true
+
 /-!
 # Accumulating half-interval errors at integer cutoffs
 
-Successive integer halvings partition a summatory function into exact half-interval increments.
-A continuous comparison function is evaluated at the real half-endpoints instead. A Lipschitz
-bound pays for these endpoint mismatches, including the final change from `⌊X⌋` to `X`.
+Successive integer halvings partition a summatory function into exact half-interval increments. A
+continuous comparison function is evaluated at the real half-endpoints instead. A Lipschitz bound
+pays for these endpoint mismatches, including the final change from $`\lfloor X\rfloor` to $`X`.
 -/
 
 public section
@@ -25,11 +27,11 @@ open Finset
 
 namespace TauCeti
 
-/-- Accumulate half-interval estimates for a summatory function `S` with comparison `-F`.
-If the error at integer `k` is bounded by `A*k + B`, the linear costs sum to at most `2*A*X`,
-and there are `J` constant costs. If `F` has Lipschitz constant `M` on `[1, ∞)`, the real
-endpoints cost at most `M*(J/2 + 1)` in total. The lower endpoint is the first integer cutoff
-below `K`. -/
+/-- Accumulate half-interval estimates for a summatory function {lean}`S` with comparison $`-F`. If
+the error at integer $`k` is bounded by $`A\cdot k + B`, the linear costs sum to at most
+$`2\cdot A\cdot X`, and there are $`J` constant costs. If {lean}`F` has Lipschitz constant {lean}`M`
+on $`[1, \infty)`, the real endpoints cost at most $`M\cdot(J/2 + 1)` in total. The lower endpoint
+is the first integer cutoff below {lean}`K`. -/
 theorem exists_norm_halving_error_le {E : Type*} [SeminormedAddCommGroup E]
     (S : ℕ → E) (F : ℝ → E) {X A B M : ℝ} {K : ℕ}
     (hX : 1 ≤ X) (hK : 2 ≤ K) (hA : 0 ≤ A)

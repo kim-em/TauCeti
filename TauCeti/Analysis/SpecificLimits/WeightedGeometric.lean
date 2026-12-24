@@ -8,19 +8,23 @@ module
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted geometric majorants over an index and an exponent
 
-For a family `r : ι → E` in a seminormed additive group whose norms are less than one, and
-eventually at most `1 - ε`, wherever the weight `w` is nonzero, the double family
-`(i, e) ↦ w i * ‖r i‖ ^ (e + 1)` is summable over `ι × ℕ` as soon as `i ↦ w i * ‖r i‖` is
-summable. Such double families majorize the Taylor expansions of `-log (1 - r i)` summed over
-`i`, and their termwise derivatives.
+For a family $`r : \iota \to E` in a seminormed additive group whose norms are less than one, and
+eventually at most $`1 - \varepsilon`, wherever the weight $`w` is nonzero, the double family
+$`(i, e) \mapsto w(i) \|r(i)\|^{e + 1}` is summable over $`\iota \times \mathbb{N}` as soon as
+$`i \mapsto w(i) \|r(i)\|` is summable. Such double families majorize the Taylor expansions of
+$`-\log(1 - r(i))` summed over $`i`, and their termwise derivatives.
 
 ## Main results
 
-* `TauCeti.summable_mul_norm_pow_succ`: the weighted double family is summable over `ι × ℕ`.
+* {forward}`TauCeti.summable_mul_norm_pow_succ`: the weighted double family is summable over
+  $`\iota \times \mathbb{N}`.
 -/
 
 public section
@@ -29,18 +33,20 @@ open NNReal
 
 namespace TauCeti
 
-/-- **A weighted geometric family is summable over index and exponent together.**  Let `w : ι → ℝ`
-be weights with `i ↦ w i * ‖r i‖` summable, and let `r` be a family in a seminormed additive group
-which, *at every index where `w` is nonzero*, has norm less than one and eventually norm at most
-`1 - ε`.  Then the double family `(i, e) ↦ w i * ‖r i‖ ^ (e + 1)` is summable over `ι × ℕ`.
+/-- *A weighted geometric family is summable over index and exponent together.* Let
+$`w : \iota \to \mathbb{R}` be weights with $`i \mapsto w(i) \|r(i)\|` summable, and let {lean}`r`
+be a family in a seminormed additive group which, _at every index where {lean}`w` is nonzero_, has
+norm less than one and eventually norm at most $`1 - \varepsilon`. Then the double family
+$`(i, e) \mapsto w(i) \|r(i)\|^{e + 1}` is summable over $`\iota \times \mathbb{N}`.
 
-Both conditions on `r` are restricted to the support of `w`, and off that support nothing is asked
-of `r` at all: a fibre with `w i = 0` is identically zero whatever `r i` is.  The weights are
-unrestricted in sign.
+Both conditions on {lean}`r` are restricted to the support of {lean}`w`, and off that support
+nothing is asked of {lean}`r` at all: a fibre with $`w(i) = 0` is identically zero whatever $`r(i)`
+is. The weights are unrestricted in sign.
 
-The eventual bound cannot be dropped: the fibre at `i` sums to `w i * ‖r i‖ / (1 - ‖r i‖)`, which
-is comparable to `w i * ‖r i‖` only where `‖r i‖` stays away from `1`.  Summability of `r` would
-give it, but is far stronger: it rules out a family of constant norm with summable weights. -/
+The eventual bound cannot be dropped: the fibre at $`i` sums to $`w(i) \|r(i)\| / (1 - \|r(i)\|)`,
+which is comparable to $`w(i) \|r(i)\|` only where $`\|r i\|` stays away from $`1`. Summability of
+{lean}`r` would give it, but is far stronger: it rules out a family of constant norm with summable
+weights. -/
 theorem summable_mul_norm_pow_succ {ι E : Type*} [SeminormedAddGroup E] {r : ι → E} {w : ι → ℝ}
     (hbd : ∃ ε > 0, ∀ᶠ i in Filter.cofinite, w i ≠ 0 → ‖r i‖ ≤ 1 - ε)
     (hwr : Summable fun i ↦ w i * ‖r i‖) (h1 : ∀ i, w i ≠ 0 → ‖r i‖ < 1) :

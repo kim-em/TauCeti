@@ -10,34 +10,38 @@ public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A first-order decrease of `log (1 + t ∑ p u) - ∑ q log (1 + t u)`
+# A first-order decrease of $`\log(1 + t \sum p u) - \sum q \log(1 + t u)`
 
-For nonnegative vectors `p`, `q` and weights `u ≥ 0` on a finite type, the function
-`t ↦ log (1 + t * ∑ v, p v * u v) - ∑ v, q v * log (1 + t * u v)` vanishes at `t = 0` with
-derivative `∑ v, (p v - q v) * u v`. When that derivative is negative, the function is negative at
-some `t > 0`. The proof avoids derivatives: it uses `log (1 + x) ≤ x` on the first term and
-`log (1 + x) ≥ x / (1 + x) ≥ x - x ^ 2` for `x ≥ 0` on the second.
+For nonnegative vectors $`p`, $`q` and weights $`u \ge 0` on a finite type, the function
+$`t \mapsto \log(1 + t \sum_v p(v) u(v)) - \sum_v q(v) \log(1 + t u(v))` vanishes at $`t = 0` with
+derivative $`\sum_v (p(v) - q(v)) u(v)`. When that derivative is negative, the function is negative
+at some $`t > 0`. The proof avoids derivatives: it uses $`\log (1 + x) \le x` on the first term and
+$`\log (1 + x) \ge x / (1 + x) \ge x - x^2` for $`x \ge 0` on the second.
 
-When `p` and `q` are probability vectors and `q` vanishes wherever `p` does (so that the relative
-entropy of `q` to `p` is finite), this is the change in that relative entropy when `p` is
-reweighted by `1 + t * u` and renormalised, as for a restricted Boltzmann machine with an added
-hidden unit.
+When $`p` and $`q` are probability vectors and $`q` vanishes wherever $`p` does (so that the
+relative entropy of $`q` to $`p` is finite), this is the change in that relative entropy when $`p`
+is reweighted by $`1 + t \cdot u` and renormalised, as for a restricted Boltzmann machine with an
+added hidden unit.
 
 ## Main results
 
-* `Real.exists_log_one_add_mul_sum_lt`: if `∑ v, (p v - q v) * u v < 0`, then
-  `log (1 + t * ∑ v, p v * u v) < ∑ v, q v * log (1 + t * u v)` for some `t > 0`.
+* {forward}`Real.exists_log_one_add_mul_sum_lt`: if $`\sum_v (p(v) - q(v)) u(v) < 0`, then
+  $`\log(1 + t \sum_v p(v) u(v)) < \sum_v q(v) \log(1 + t u(v))` for some $`t > 0`.
 -/
 
 public section
 
 namespace Real
 
-/-- A first-order decrease: if the weights `u ≥ 0` have a smaller mean under `p` than under the
-nonnegative vector `q`, then `t ↦ log (1 + t ∑ v, p v * u v) - ∑ v, q v * log (1 + t * u v)`, which
-vanishes at `0` with derivative `∑ v, (p v - q v) * u v`, is negative at some `t > 0`. -/
+/-- A first-order decrease: if the weights $`u \ge 0` have a smaller mean under {lean}`p` than under
+the nonnegative vector {lean}`q`, then
+{lean}`fun t : ℝ => log (1 + t * ∑ v, p v * u v) - ∑ v, q v * log (1 + t * u v)`, which vanishes at
+$`0` with derivative {lean}`∑ v, (p v - q v) * u v`, is negative at some $`t > 0`. -/
 theorem exists_log_one_add_mul_sum_lt {V : Type*} [Fintype V] {p q u : V → ℝ}
     (hp : ∀ v, 0 ≤ p v) (hq : ∀ v, 0 ≤ q v) (hu : ∀ v, 0 ≤ u v)
     (hA : ∑ v, (p v - q v) * u v < 0) :

@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real and imaginary parts of sums of roots of unity
 
-For a positive natural number `n` and an integer `d`, the numbers `exp (2πi k d / n)`,
-`0 ≤ k < n`, run through the `d`-th powers of the `n`-th roots of unity. Their sum is `n` when
-`n ∣ d` and `0` otherwise. This file records the real and imaginary parts of this identity,
+For a positive natural number $`n` and an integer $`d`, the numbers $`\exp(2\pi i k d / n)`,
+$`0 \le k < n`, run through the $`d`-th powers of the $`n`-th roots of unity. Their sum is $`n` when
+$`n \mid d` and $`0` otherwise. This file records the real and imaginary parts of this identity,
 the discrete orthogonality relations
 
-`∑_{k < n} cos (2π k d / n) = n · [n ∣ d]` and `∑_{k < n} sin (2π k d / n) = 0`,
+$`\sum_{k < n} \cos(2\pi k d / n) = n \cdot [n \mid d]` and $`\sum_{k < n} \sin(2\pi k d / n) = 0`,
 
 which diagonalize real circulant matrices such as the adjacency matrix of a cycle graph. It
-also records the smallest real part of an `n`-th root of unity for odd `n`: every
-`cos (2π k / n)` is at least `-cos (π / n)`, the value at `k = (n ± 1) / 2`.
+also records the smallest real part of an $`n`-th root of unity for odd $`n`: every
+$`\cos(2\pi k / n)` is at least $`-\cos (\pi / n)`, the value at $`k = (n \pm 1) / 2`.
 
 ## Main results
 
-* `Real.sum_range_cos_two_pi_mul_mul_div`: `∑_{k < n} cos (2π k d / n)` is `n` if `n ∣ d` and
-  `0` otherwise.
-* `Real.sum_range_sin_two_pi_mul_mul_div`: `∑_{k < n} sin (2π k d / n) = 0`.
-* `Real.neg_cos_pi_div_le_cos_two_pi_mul_div`: for odd `n`, `-cos (π / n) ≤ cos (2π k / n)`.
-* `Real.sum_range_ite_mul_cos_mul_pi_div`: the weighted cosine sum over a half period,
-  `∑_{k=0}^{n} c_k cos (r k π / n) = 2n · [2n ∣ r]` with `c_0 = c_n = 1` and `c_k = 2` otherwise.
+* {forward}`Real.sum_range_cos_two_pi_mul_mul_div`: $`\sum_{k < n} \cos(2\pi k d / n)` is $`n` if
+  $`n \mid d` and $`0` otherwise.
+* {forward}`Real.sum_range_sin_two_pi_mul_mul_div`: $`\sum_{k < n} \sin(2\pi k d / n) = 0`.
+* {forward}`Real.neg_cos_pi_div_le_cos_two_pi_mul_div`: for odd $`n`,
+  $`-\cos(\pi / n) \le \cos(2\pi k / n)`.
+* {forward}`Real.sum_range_ite_mul_cos_mul_pi_div`: the weighted cosine sum over a half period,
+  $`\sum_{k=0}^{n} c_k \cos(r k \pi / n) = 2n \cdot [2n \mid r]` with $`c_0 = c_n = 1` and
+  $`c_k = 2` otherwise.
 -/
 
 public section
@@ -38,7 +43,8 @@ open Finset
 
 namespace Real
 
-/-- If `n` does not divide `d`, then `2π d / n` is not an integer multiple of `2π`. -/
+/-- If {lean}`n` does not divide {lean}`d`, then $`2\pi d / n` is not an integer multiple of
+$`2\pi`. -/
 private theorem two_pi_mul_div_ne_int_mul_two_pi {n : ℕ} (hn : 0 < n) {d : ℤ}
     (hd : ¬(n : ℤ) ∣ d) (q : ℤ) : 2 * π * d / n ≠ q * (2 * π) := by
   intro h
@@ -48,13 +54,14 @@ private theorem two_pi_mul_div_ne_int_mul_two_pi {n : ℕ} (hn : 0 < n) {d : ℤ
     linarith
   exact_mod_cast h'
 
-/-- The half-angle `n * (2π d / n) / 2` in `Real.sum_cos` and `Real.sum_sin` is `d π`. -/
+/-- The half-angle {lean}`n * (2 * π * d / n) / 2` in {name}`Real.sum_cos` and {name}`Real.sum_sin`
+is $`d \pi`. -/
 private theorem nat_mul_two_pi_mul_div_div_two {n : ℕ} (hn : 0 < n) (d : ℝ) :
     n * (2 * π * d / n) / 2 = d * π := by
   field_simp
 
-/-- **Discrete orthogonality of cosines.** For a natural number `n` and an integer `d`,
-`∑_{k < n} cos (2π k d / n)` is `n` when `n ∣ d` and `0` otherwise. -/
+/-- *Discrete orthogonality of cosines.* For a natural number {lean}`n` and an integer {lean}`d`,
+$`\sum_{k < n} \cos(2\pi k d / n)` is {lean}`n` when $`n \mid d` and $`0` otherwise. -/
 theorem sum_range_cos_two_pi_mul_mul_div (n : ℕ) (d : ℤ) :
     ∑ k ∈ range n, cos (2 * π * k * d / n) = if (n : ℤ) ∣ d then (n : ℝ) else 0 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -72,8 +79,8 @@ theorem sum_range_cos_two_pi_mul_mul_div (n : ℕ) (d : ℤ) :
     rw [← h]
     exact sum_congr rfl fun k _ ↦ by ring_nf
 
-/-- **Discrete orthogonality of sines.** For a natural number `n` and an integer `d`,
-`∑_{k < n} sin (2π k d / n) = 0`. -/
+/-- *Discrete orthogonality of sines.* For a natural number {lean}`n` and an integer {lean}`d`,
+$`\sum_{k < n} \sin(2\pi k d / n) = 0`. -/
 theorem sum_range_sin_two_pi_mul_mul_div (n : ℕ) (d : ℤ) :
     ∑ k ∈ range n, sin (2 * π * k * d / n) = 0 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -90,8 +97,8 @@ theorem sum_range_sin_two_pi_mul_mul_div (n : ℕ) (d : ℤ) :
     rw [← h]
     exact sum_congr rfl fun k _ ↦ by ring_nf
 
-/-- **The smallest real part of an odd root of unity.** For odd `n` and every integer `k`,
-`-cos (π / n) ≤ cos (2π k / n)`; equality holds at `k = (n ± 1) / 2`. -/
+/-- *The smallest real part of an odd root of unity.* For odd {lean}`n` and every integer {lean}`k`,
+$`-\cos(\pi / n) \le \cos(2\pi k / n)`; equality holds at $`k = (n \pm 1) / 2`. -/
 theorem neg_cos_pi_div_le_cos_two_pi_mul_div {n : ℕ} (hn : Odd n) (k : ℤ) :
     -cos (π / n) ≤ cos (2 * π * k / n) := by
   have hn0 : 0 < n := hn.pos
@@ -132,10 +139,10 @@ theorem neg_cos_pi_div_le_cos_two_pi_mul_div {n : ℕ} (hn : Odd n) (k : ℤ) :
     · rw [le_sub_iff_add_le, div_add' _ _ _ hnR.ne', div_le_div_iff_of_pos_right hnR]
       nlinarith [pi_pos]
 
-/-- **Discrete orthogonality of cosines over a half period.** For `n ≠ 0` and an integer `r`,
-`∑_{k=0}^{n} c_k cos (r k π / n)` is `2n` if `2n ∣ r` and `0` otherwise, where `c_k = 1` for
-`k = 0, n` and `c_k = 2` for `0 < k < n`: the even-symmetric form of
-`Real.sum_range_cos_two_pi_mul_mul_div` for `2n`. -/
+/-- *Discrete orthogonality of cosines over a half period.* For $`n \ne 0` and an integer {lean}`r`,
+$`\sum_{k=0}^{n} c_k \cos(r k \pi / n)` is $`2n` if $`2n \mid r` and $`0` otherwise, where
+$`c_k = 1` for $`k = 0, n` and $`c_k = 2` for $`0 < k < n`: the even-symmetric form of
+{name}`Real.sum_range_cos_two_pi_mul_mul_div` for $`2n`. -/
 theorem sum_range_ite_mul_cos_mul_pi_div {n : ℕ} (hn : n ≠ 0) (r : ℤ) :
     ∑ k ∈ range (n + 1), (if k = 0 ∨ k = n then (1 : ℝ) else 2) * cos (r * k * π / n) =
       if (2 * n : ℤ) ∣ r then 2 * (n : ℝ) else 0 := by

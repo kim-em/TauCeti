@@ -10,32 +10,37 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The entire function `cos √s`
+# The entire function $`\cos \sqrt{s}`
 
-The cosine is even, so `cos r` is a function of `r²`. This file defines that function,
-`TauCeti.cosSqrt s = ∑ (-1)ⁿ sⁿ / (2n)!`, as the sum of a power series of infinite radius of
-convergence. Thus `cosSqrt` is analytic on all of `ℝ`, `cosSqrt (r ^ 2) = cos r` for every real
-`r`, and `cosSqrt s = cos √s` for `s ≥ 0`.
+The cosine is even, so $`\cos r` is a function of $`r^2`. This file defines that function,
+$`\operatorname{cosSqrt}(s) = \sum_n \frac{(-1)^n s^n}{(2n)!}`, as the sum of a power series of
+infinite radius of convergence. Thus {forward (full := TauCeti.cosSqrt)}`cosSqrt` is analytic on all
+of $`\mathbb{R}`, $`\operatorname{cosSqrt}(r^2) = \cos r` for every real $`r`, and
+$`\operatorname{cosSqrt}(s) = \cos \sqrt{s}` for $`s \ge 0`.
 
-Composed with `x ↦ ‖x‖ ^ 2`, it is a way to see that radial functions built from `cos ‖x‖` are
-smooth also at the origin of an inner product space, where the norm itself is not differentiable.
-Its difference quotients `dslope cosSqrt 0` and `dslope (dslope cosSqrt 0) 0` are analytic too
-(`AnalyticOnNhd.dslope`), and at `s = r²` they are `(cos r - 1) / r²` and
-`((cos r - 1) / r² + 1 / 2) / r²` for `r ≠ 0`.
+Composed with $`x \mapsto \|x\|^2`, it is a way to see that radial functions built from
+$`\cos \|x\|` are smooth also at the origin of an inner product space, where the norm itself is not
+differentiable. Its difference quotients $`\operatorname{dslope}(\operatorname{cosSqrt}, 0)` and
+$`\operatorname{dslope}(\operatorname{dslope}(\operatorname{cosSqrt}, 0), 0)` are analytic too
+({name (scope := "Mathlib.Analysis.Calculus.DSlope")}`AnalyticOnNhd.dslope`), and at $`s = r^2` they
+are $`(\cos r - 1) / r^2` and $`((\cos r - 1) / r^2 + 1 / 2) / r^2` for $`r \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.cosSqrt`: the entire function `s ↦ ∑ (-1)ⁿ sⁿ / (2n)!`.
+* {forward}`TauCeti.cosSqrt`: the entire function $`s \mapsto \sum_n \frac{(-1)^n s^n}{(2n)!}`.
 
 ## Main results
 
-* `TauCeti.cosSqrt_sq`: `cosSqrt (r ^ 2) = cos r`.
-* `TauCeti.cosSqrt_of_nonneg`: `cosSqrt s = cos √s` for `s ≥ 0`.
-* `TauCeti.analyticOnNhd_cosSqrt`, `TauCeti.contDiff_cosSqrt`: `cosSqrt` is analytic, hence
-  smooth.
-* `TauCeti.deriv_cosSqrt_zero`: `cosSqrt' 0 = -1 / 2`.
+* {forward}`TauCeti.cosSqrt_sq`: $`\operatorname{cosSqrt}(r^2) = \cos r`.
+* {forward}`TauCeti.cosSqrt_of_nonneg`: $`\operatorname{cosSqrt}(s) = \cos \sqrt{s}` for $`s \ge 0`.
+* {forward}`TauCeti.analyticOnNhd_cosSqrt`, {forward}`TauCeti.contDiff_cosSqrt`:
+  {forward (full := TauCeti.cosSqrt)}`cosSqrt` is analytic, hence smooth.
+* {forward}`TauCeti.deriv_cosSqrt_zero`: $`\operatorname{cosSqrt}'(0) = -1 / 2`.
 -/
 
 public section
@@ -47,13 +52,14 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The entire function `cosSqrt s = ∑ (-1)ⁿ sⁿ / (2n)!`. It satisfies `cosSqrt (r ^ 2) = cos r`
-(`TauCeti.cosSqrt_sq`), so it is `cos √s` for `s ≥ 0`, and it is analytic on all of `ℝ`
-(`TauCeti.analyticOnNhd_cosSqrt`). -/
+/-- The entire function $`\operatorname{cosSqrt}(s) = \sum_n \frac{(-1)^n s^n}{(2n)!}`. It satisfies
+$`\operatorname{cosSqrt}(r^2) = \cos r` ({forward}`TauCeti.cosSqrt_sq`), so it is $`\cos \sqrt{s}`
+for $`s \ge 0`, and it is analytic on all of $`\mathbb{R}`
+({forward}`TauCeti.analyticOnNhd_cosSqrt`). -/
 def cosSqrt (s : ℝ) : ℝ :=
   ∑' n : ℕ, (-1) ^ n * s ^ n / (2 * n)!
 
-/-- `cosSqrt` is the sum of the power series with coefficients `(-1)ⁿ / (2n)!`. -/
+/-- {name}`cosSqrt` is the sum of the power series with coefficients $`(-1)^n / (2n)!`. -/
 theorem cosSqrt_eq_ofScalarsSum :
     cosSqrt = ofScalarsSum (E := ℝ) fun n ↦ (-1) ^ n / ((2 * n)! : ℝ) := by
   ext s
@@ -62,7 +68,7 @@ theorem cosSqrt_eq_ofScalarsSum :
   rw [smul_eq_mul]
   ring
 
-/-- The power series of `cosSqrt` has infinite radius of convergence, by the ratio test. -/
+/-- The power series of {name}`cosSqrt` has infinite radius of convergence, by the ratio test. -/
 theorem radius_ofScalars_cosSqrt :
     (ofScalars ℝ fun n ↦ (-1) ^ n / ((2 * n)! : ℝ)).radius = ⊤ := by
   refine ofScalars_radius_eq_top_of_tendsto _ _ (Eventually.of_forall fun n ↦ by positivity) ?_
@@ -80,7 +86,7 @@ theorem radius_ofScalars_cosSqrt :
   gcongr
   nlinarith
 
-/-- `cosSqrt` is the sum of its power series on the whole real line. -/
+/-- {name}`cosSqrt` is the sum of its power series on the whole real line. -/
 theorem hasFPowerSeriesOnBall_cosSqrt :
     HasFPowerSeriesOnBall cosSqrt (ofScalars ℝ fun n ↦ (-1) ^ n / ((2 * n)! : ℝ)) 0 ⊤ := by
   have h := (ofScalars ℝ fun n ↦ (-1) ^ n / ((2 * n)! : ℝ)).hasFPowerSeriesOnBall
@@ -88,31 +94,32 @@ theorem hasFPowerSeriesOnBall_cosSqrt :
   rw [radius_ofScalars_cosSqrt] at h
   rwa [cosSqrt_eq_ofScalarsSum]
 
-/-- `cosSqrt` is analytic on the whole real line. -/
+/-- {name}`cosSqrt` is analytic on the whole real line. -/
 theorem analyticOnNhd_cosSqrt : AnalyticOnNhd ℝ cosSqrt univ :=
   fun _ _ ↦ hasFPowerSeriesOnBall_cosSqrt.analyticAt_of_mem (by simp)
 
-/-- `cosSqrt` is smooth. -/
+/-- {name}`cosSqrt` is smooth. -/
 theorem contDiff_cosSqrt {n : WithTop ℕ∞} : ContDiff ℝ n cosSqrt :=
   analyticOnNhd_cosSqrt.contDiff
 
-/-- `cosSqrt (r ^ 2) = cos r` for every real `r`. -/
+/-- $`\operatorname{cosSqrt}(r^2) = \cos r` for every real {lean}`r`. -/
 @[simp]
 theorem cosSqrt_sq (r : ℝ) : cosSqrt (r ^ 2) = Real.cos r := by
   rw [← (Real.hasSum_cos r).tsum_eq, cosSqrt]
   congr 1 with n
   rw [pow_mul]
 
-/-- `cosSqrt s = cos √s` for `s ≥ 0`. -/
+/-- $`\operatorname{cosSqrt}(s) = \cos \sqrt{s}` for $`s \ge 0`. -/
 theorem cosSqrt_of_nonneg {s : ℝ} (hs : 0 ≤ s) : cosSqrt s = Real.cos √s := by
   rw [← cosSqrt_sq, Real.sq_sqrt hs]
 
-/-- `cosSqrt 0 = 1`. -/
+/-- {lean}`cosSqrt 0 = 1`. -/
 @[simp]
 theorem cosSqrt_zero : cosSqrt 0 = 1 := by
   simpa using cosSqrt_sq 0
 
-/-- The derivative of `cosSqrt` at `0` is `-1 / 2`, the coefficient of `r²` in `cos r`. -/
+/-- The derivative of {name}`cosSqrt` at $`0` is $`-1 / 2`, the coefficient of $`r^2` in $`\cos r`.
+-/
 theorem deriv_cosSqrt_zero : deriv cosSqrt 0 = -1 / 2 := by
   rw [hasFPowerSeriesOnBall_cosSqrt.hasFPowerSeriesAt.deriv, ofScalars_apply_eq]
   norm_num

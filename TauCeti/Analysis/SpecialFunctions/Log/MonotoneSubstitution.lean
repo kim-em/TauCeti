@@ -7,25 +7,30 @@ module
 
 public import Mathlib.Analysis.Calculus.Monotone
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic substitutions along a monotone function
 
-Let `F : ℝ → ℝ` be positive and monotone. For `a, δ ≥ 0` the map `L(u) = a u + δ log F(u)` is
-monotone (`Monotone.mul_add_mul_log`), and since `F` is differentiable almost everywhere, so is
-`L`, with `L' = a + δ F' / F` (`Monotone.ae_deriv_mul_add_mul_log`). If moreover `log F` grows at
-most linearly, `F(u') ≤ e ^ (u' - u) F(u)` for `u ≤ u'`, then `L` is Lipschitz with constant
-`a + δ` (`Monotone.lipschitzWith_mul_add_mul_log`), and for `a > 0` it maps `ℝ` onto `ℝ`
-(`Monotone.surjective_mul_add_mul_log`).
+Let $`F : \mathbb{R} \to \mathbb{R}` be positive and monotone. For $`a, \delta \ge 0` the map
+$`L(u) = a u + \delta \log F(u)` is monotone ({forward}`Monotone.mul_add_mul_log`), and since $`F`
+is differentiable almost everywhere, so is $`L`, with $`L' = a + \delta F' / F`
+({forward}`Monotone.ae_deriv_mul_add_mul_log`). If moreover $`\log F` grows at most linearly,
+$`F(u') \le e^{u' - u} F(u)` for $`u \le u'`, then $`L` is Lipschitz with constant $`a + \delta`
+({forward}`Monotone.lipschitzWith_mul_add_mul_log`), and for $`a > 0` it maps $`\mathbb{R}` onto
+$`\mathbb{R}` ({forward}`Monotone.surjective_mul_add_mul_log`).
 
 These are the hypotheses of the change of variables along a monotone Lipschitz surjection,
-`MeasureTheory.lintegral_eq_lintegral_deriv_mul_of_monotone`. Substitutions of this shape balance
-the two terms of a `K`-functional estimate in logarithmic variables `t = e ^ u`, where `F(u)` is an
-increasing functional `E(e ^ u)` with `E(t) / t` decreasing.
+{name (scope := "TauCeti.MeasureTheory.Function.Jacobian.OneDim")}`MeasureTheory.lintegral_eq_lintegral_deriv_mul_of_monotone`.
+Substitutions of this shape balance the two terms of a $`K`-functional estimate in logarithmic
+variables $`t = e^u`, where $`F(u)` is an increasing functional $`E(e^u)` with $`E(t) / t`
+decreasing.
 
-The results need `Monotone.ae_differentiableAt` from Lebesgue's differentiation theorem, so they
-live apart from the derivative computations of `TauCeti.Analysis.SpecialFunctions.Log.Deriv`,
-which do not import measure theory.
+The results need {name}`Monotone.ae_differentiableAt` from Lebesgue's differentiation theorem, so
+they live apart from the derivative computations of
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Log.Deriv`, which do not import measure theory.
 -/
 
 public section
@@ -36,15 +41,17 @@ namespace Monotone
 
 variable {F : ℝ → ℝ} {a δ : ℝ}
 
-/-- For a positive monotone `F` and `a, δ ≥ 0`, the map `u ↦ a u + δ log F(u)` is monotone. -/
+/-- For a positive monotone {lean}`F` and $`a, \delta \ge 0`, the map
+$`u \mapsto a u + \delta \log F(u)` is monotone. -/
 theorem mul_add_mul_log (hF : Monotone F) (hFpos : ∀ u, 0 < F u) (ha : 0 ≤ a) (hδ : 0 ≤ δ) :
     Monotone fun u ↦ a * u + δ * Real.log (F u) := fun u u' h ↦ by
   have := Real.log_le_log (hFpos u) (hF h)
   dsimp only
   gcongr
 
-/-- For a positive monotone `F` with `F(u') ≤ e ^ (u' - u) F(u)` for `u ≤ u'`, and `a, δ ≥ 0`, the
-map `u ↦ a u + δ log F(u)` is Lipschitz with constant `a + δ`. -/
+/-- For a positive monotone {lean}`F` with $`F(u') \le e^{u' - u} F(u)` for $`u \le u'`, and
+$`a, \delta \ge 0`, the map $`u \mapsto a u + \delta \log F(u)` is Lipschitz with constant
+$`a + \delta`. -/
 theorem lipschitzWith_mul_add_mul_log (hF : Monotone F) (hFpos : ∀ u, 0 < F u)
     (hFle : ∀ u u', u ≤ u' → F u' ≤ Real.exp (u' - u) * F u) (ha : 0 ≤ a) (hδ : 0 ≤ δ) :
     LipschitzWith (Real.toNNReal (a + δ)) fun u ↦ a * u + δ * Real.log (F u) := by
@@ -60,8 +67,8 @@ theorem lipschitzWith_mul_add_mul_log (hF : Monotone F) (hFpos : ∀ u, 0 < F u)
     (by rw [Real.exp_add, Real.exp_log (hFpos u'), mul_comm]; exact hFle u' u h)
   nlinarith [mul_le_mul_of_nonneg_left hlog hδ]
 
-/-- For a positive monotone `F` with `F(u') ≤ e ^ (u' - u) F(u)` for `u ≤ u'`, `a > 0` and
-`δ ≥ 0`, the map `u ↦ a u + δ log F(u)` is onto. -/
+/-- For a positive monotone {lean}`F` with $`F(u') \le e^{u' - u} F(u)` for $`u \le u'`, $`a > 0`
+and $`\delta \ge 0`, the map $`u \mapsto a u + \delta \log F(u)` is onto. -/
 theorem surjective_mul_add_mul_log (hF : Monotone F) (hFpos : ∀ u, 0 < F u)
     (hFle : ∀ u u', u ≤ u' → F u' ≤ Real.exp (u' - u) * F u) (ha : 0 < a) (hδ : 0 ≤ δ) :
     Function.Surjective fun u ↦ a * u + δ * Real.log (F u) := by
@@ -79,8 +86,8 @@ theorem surjective_mul_add_mul_log (hF : Monotone F) (hFpos : ∀ u, 0 < F u)
     simp only [id]
     gcongr
 
-/-- For a positive monotone `F`, the map `u ↦ a u + δ log F(u)` has derivative `a + δ F' / F`
-almost everywhere. -/
+/-- For a positive monotone {lean}`F`, the map $`u \mapsto a u + \delta \log F(u)` has derivative
+$`a + \delta F' / F` almost everywhere. -/
 theorem ae_deriv_mul_add_mul_log (hF : Monotone F) (hFpos : ∀ u, 0 < F u) (a δ : ℝ) :
     ∀ᵐ u, deriv (fun u ↦ a * u + δ * Real.log (F u)) u = a + δ * (deriv F u / F u) := by
   filter_upwards [hF.ae_differentiableAt] with u hu

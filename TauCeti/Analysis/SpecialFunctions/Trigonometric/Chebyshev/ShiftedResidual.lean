@@ -14,35 +14,42 @@ import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Order.Compact
 import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chebyshev residual polynomial of an interval and its min-max property
 
-For real `α < β` and `k : ℕ`, `TauCeti.chebyshevResidual α β k` is the polynomial
-`t ↦ T_k((β + α - 2t)/(β - α)) / T_k(μ)` with `μ = (β + α)/(β - α)`, where `T_k` is the
-Chebyshev polynomial of the first kind. For `0 ≤ α < β` the affine map
-`t ↦ (β + α - 2t)/(β - α)` sends `[α, β]` into `[-1, 1]` and `0` to `μ ≥ 1`.
+For real $`\alpha < \beta` and $`k : \mathbb{N}`, {forward_lean}`TauCeti.chebyshevResidual α β k` is
+the polynomial $`t \mapsto T_k((\beta + \alpha - 2t)/(\beta - \alpha)) / T_k(\mu)` with
+$`\mu = (\beta + \alpha)/(\beta - \alpha)`, where $`T_k` is the Chebyshev polynomial of the first
+kind. For $`0 \le \alpha < \beta` the affine map $`t \mapsto (\beta + \alpha - 2t)/(\beta - \alpha)`
+sends $`[\alpha, \beta]` into $`[-1, 1]` and $`0` to $`\mu \ge 1`.
 
 ## Main definitions
 
-* `TauCeti.chebyshevResidual`: the Chebyshev residual polynomial of degree at most `k` for
-  `[α, β]`.
+* {forward}`TauCeti.chebyshevResidual`: the Chebyshev residual polynomial of degree at most $`k` for
+  $`[\alpha, \beta]`.
 
 ## Main statements
 
-* `TauCeti.chebyshevResidual_spec`: for `0 ≤ α < β`, the residual polynomial has degree at most
-  `k`, value `1` at `0`, and absolute value at most `1/T_k(μ)` on `[α, β]`.
-* `TauCeti.eval_zero_le_eval_T_of_abs_le_one`: for `0 ≤ α < β`, a real polynomial of degree at
-  most `k` with absolute value at most `1` on `[α, β]` has value at most `T_k(μ)` at `0`.
-* `TauCeti.exists_inv_eval_T_le_abs_eval`: the min-max property. For `0 ≤ α < β`, every real
-  polynomial `p` of degree at most `k` with `p(0) = 1` has `1/T_k(μ) ≤ |p(t)|` at some
-  `t ∈ [α, β]`.
-* `TauCeti.inv_eval_T_le_two_mul_pow`: the closed-form bound
-  `1/T_k(μ) ≤ 2 ((√κ - 1)/(√κ + 1))^k` for `0 < α < β` and `κ = β/α`.
+* {forward}`TauCeti.chebyshevResidual_spec`: for $`0 \le \alpha < \beta`, the residual polynomial
+  has degree at most $`k`, value $`1` at $`0`, and absolute value at most $`1/T_k(\mu)` on
+  $`[\alpha, \beta]`.
+* {forward}`TauCeti.eval_zero_le_eval_T_of_abs_le_one`: for $`0 \le \alpha < \beta`, a real
+  polynomial of degree at most $`k` with absolute value at most $`1` on $`[\alpha, \beta]` has value
+  at most $`T_k(\mu)` at $`0`.
+* {forward}`TauCeti.exists_inv_eval_T_le_abs_eval`: the min-max property. For
+  $`0 \le \alpha < \beta`, every real polynomial $`p` of degree at most $`k` with $`p(0) = 1` has
+  $`1/T_k(\mu) \le |p(t)|` at some $`t \in [\alpha, \beta]`.
+* {forward}`TauCeti.inv_eval_T_le_two_mul_pow`: the closed-form bound
+  $`1/T_k(\mu) \le 2 ((\sqrt{\kappa} - 1)/(\sqrt{\kappa} + 1))^k` for $`0 < \alpha < \beta` and
+  $`\kappa = \beta/\alpha`.
 
 ## References
 
-* Yousef Saad, *Iterative Methods for Sparse Linear Systems*, second edition, SIAM, 2003:
+* Yousef Saad, _Iterative Methods for Sparse Linear Systems_, second edition, SIAM, 2003:
   Theorem 6.25, p. 209; the derivation of (6.128), pp. 214-215; §12.3.2, p. 397.
 -/
 
@@ -54,40 +61,44 @@ open Polynomial Real
 
 namespace TauCeti
 
-/-- The Chebyshev residual polynomial of degree at most `k` for the interval `[α, β]`:
-`T_k((β + α - 2t)/(β - α)) / T_k((β + α)/(β - α))`. For `α = β` the convention `x / 0 = 0`
-gives the constant polynomial `T_k(0)⁻¹ T_k(0)`: `1` for even `k` and `0` for odd `k`. -/
+/-- The Chebyshev residual polynomial of degree at most {lean}`k` for the interval
+$`[\alpha, \beta]`:
+$`T_k((\beta + \alpha - 2t)/(\beta - \alpha)) / T_k((\beta + \alpha)/(\beta - \alpha))`. For
+$`\alpha = \beta` the convention $`x / 0 = 0` gives the constant polynomial $`T_k(0)^{-1} T_k(0)`:
+$`1` for even {lean}`k` and $`0` for odd {lean}`k`. -/
 def chebyshevResidual (α β : ℝ) (k : ℕ) : ℝ[X] :=
   C ((Chebyshev.T ℝ k).eval ((β + α) / (β - α)))⁻¹ *
     (Chebyshev.T ℝ k).comp (C ((β + α) / (β - α)) - C (2 / (β - α)) * X)
 
-/-- The defining formula of `TauCeti.chebyshevResidual`. -/
+/-- The defining formula of {name}`TauCeti.chebyshevResidual`. -/
 theorem chebyshevResidual_def (α β : ℝ) (k : ℕ) :
     chebyshevResidual α β k = C ((Chebyshev.T ℝ k).eval ((β + α) / (β - α)))⁻¹ *
       (Chebyshev.T ℝ k).comp (C ((β + α) / (β - α)) - C (2 / (β - α)) * X) :=
   (rfl)
 
-/-- The value of the Chebyshev residual polynomial at `t`. -/
+/-- The value of the Chebyshev residual polynomial at {lean}`t`. -/
 @[simp]
 theorem eval_chebyshevResidual (α β : ℝ) (k : ℕ) (t : ℝ) :
     (chebyshevResidual α β k).eval t = ((Chebyshev.T ℝ k).eval ((β + α) / (β - α)))⁻¹ *
       (Chebyshev.T ℝ k).eval ((β + α) / (β - α) - 2 / (β - α) * t) := by
   simp [chebyshevResidual_def, eval_comp]
 
-/-- The Chebyshev residual polynomial `chebyshevResidual α β k` has degree at most `k`. -/
+/-- The Chebyshev residual polynomial {lean}`chebyshevResidual α β k` has degree at most {lean}`k`.
+-/
 theorem natDegree_chebyshevResidual_le (α β : ℝ) (k : ℕ) :
     (chebyshevResidual α β k).natDegree ≤ k := by
   rw [chebyshevResidual_def]
   refine (natDegree_C_mul_le _ _).trans ((natDegree_comp_C_sub_C_mul_X_le _ _ _).trans ?_)
   rw [Chebyshev.natDegree_T, Int.natAbs_natCast]
 
-/-- For `0 ≤ α < β`, the Chebyshev polynomial `T_k` is at least `1` at `(β + α)/(β - α)`. -/
+/-- For $`0 \le \alpha < \beta`, the Chebyshev polynomial $`T_k` is at least $`1` at
+$`(\beta + \alpha)/(\beta - \alpha)`. -/
 theorem one_le_eval_T_add_div_sub {α β : ℝ} (hα : 0 ≤ α) (hαβ : α < β) (k : ℕ) :
     1 ≤ (Chebyshev.T ℝ k).eval ((β + α) / (β - α)) :=
   Chebyshev.one_le_eval_T_real _ ((one_le_div (sub_pos.2 hαβ)).2 (by linarith))
 
-/-- The affine map `t ↦ (β + α - 2t)/(β - α)` sends `[α, β]` into `[-1, 1]`. For `α = β` the
-map is `0`, by the convention `x / 0 = 0`. -/
+/-- The affine map $`t \mapsto (\beta + \alpha - 2t)/(\beta - \alpha)` sends $`[\alpha, \beta]` into
+$`[-1, 1]`. For $`\alpha = \beta` the map is $`0`, by the convention $`x / 0 = 0`. -/
 theorem abs_add_div_sub_sub_div_mul_le_one {α β t : ℝ} (ht : t ∈ Set.Icc α β) :
     |(β + α) / (β - α) - 2 / (β - α) * t| ≤ 1 := by
   rcases (ht.1.trans ht.2).lt_or_eq with hαβ | rfl
@@ -96,15 +107,15 @@ theorem abs_add_div_sub_sub_div_mul_le_one {α β t : ℝ} (ht : t ∈ Set.Icc �
     constructor <;> linarith [ht.1, ht.2]
   · simp
 
-/-- For `0 ≤ α < β`, the Chebyshev residual polynomial has value `1` at `0`. -/
+/-- For $`0 \le \alpha < \beta`, the Chebyshev residual polynomial has value $`1` at $`0`. -/
 @[simp high]
 theorem eval_zero_chebyshevResidual {α β : ℝ} (hα : 0 ≤ α) (hαβ : α < β) (k : ℕ) :
     (chebyshevResidual α β k).eval 0 = 1 := by
   rw [eval_chebyshevResidual, mul_zero, sub_zero,
     inv_mul_cancel₀ (one_pos.trans_le (one_le_eval_T_add_div_sub hα hαβ k)).ne']
 
-/-- For `0 ≤ α < β`, the Chebyshev residual polynomial has absolute value at most
-`1/T_k((β + α)/(β - α))` on `[α, β]`. -/
+/-- For $`0 \le \alpha < \beta`, the Chebyshev residual polynomial has absolute value at most
+$`1/T_k((\beta + \alpha)/(\beta - \alpha))` on $`[\alpha, \beta]`. -/
 theorem abs_eval_chebyshevResidual_le {α β t : ℝ} (hα : 0 ≤ α) (hαβ : α < β) (k : ℕ)
     (ht : t ∈ Set.Icc α β) :
     |(chebyshevResidual α β k).eval t| ≤ ((Chebyshev.T ℝ k).eval ((β + α) / (β - α)))⁻¹ := by
@@ -113,8 +124,9 @@ theorem abs_eval_chebyshevResidual_le {α β t : ℝ} (hα : 0 ≤ α) (hαβ : 
   exact mul_le_of_le_one_right (inv_nonneg.2 hT.le)
     (Chebyshev.abs_eval_T_real_le_one _ (abs_add_div_sub_sub_div_mul_le_one ht))
 
-/-- For `0 ≤ α < β` the Chebyshev residual polynomial has degree at most `k`, value `1` at
-`0`, and absolute value at most `1 / T_k((β + α)/(β - α))` on `[α, β]`. -/
+/-- For $`0 \le \alpha < \beta` the Chebyshev residual polynomial has degree at most {lean}`k`,
+value $`1` at $`0`, and absolute value at most $`1 / T_k((\beta + \alpha)/(\beta - \alpha))` on
+$`[\alpha, \beta]`. -/
 theorem chebyshevResidual_spec {α β : ℝ} (hα : 0 ≤ α) (hαβ : α < β) (k : ℕ) :
     (chebyshevResidual α β k).natDegree ≤ k ∧ (chebyshevResidual α β k).eval 0 = 1 ∧
       ∀ t ∈ Set.Icc α β, |(chebyshevResidual α β k).eval t| ≤
@@ -122,8 +134,9 @@ theorem chebyshevResidual_spec {α β : ℝ} (hα : 0 ≤ α) (hαβ : α < β) 
   ⟨natDegree_chebyshevResidual_le α β k, eval_zero_chebyshevResidual hα hαβ k,
     fun _ ht => abs_eval_chebyshevResidual_le hα hαβ k ht⟩
 
-/-- For `0 ≤ α < β`, a real polynomial of degree at most `k` with absolute value at most `1` on
-`[α, β]` has value at most `T_k((β + α)/(β - α))` at `0`. -/
+/-- For $`0 \le \alpha < \beta`, a real polynomial of degree at most {lean}`k` with absolute value
+at most $`1` on $`[\alpha, \beta]` has value at most $`T_k((\beta + \alpha)/(\beta - \alpha))` at
+$`0`. -/
 theorem eval_zero_le_eval_T_of_abs_le_one {α β : ℝ} (hα : 0 ≤ α) (hαβ : α < β) {k : ℕ}
     {p : ℝ[X]} (hp : p.natDegree ≤ k) (hp1 : ∀ t ∈ Set.Icc α β, |p.eval t| ≤ 1) :
     p.eval 0 ≤ (Chebyshev.T ℝ k).eval ((β + α) / (β - α)) := by
@@ -146,8 +159,9 @@ theorem eval_zero_le_eval_T_of_abs_le_one {α β : ℝ} (hα : 0 ≤ α) (hαβ 
     ((one_le_div hβα).2 (by linarith : β - α ≤ β + α)) hdeg hbound
   simpa only [Function.iterate_zero, id_eq, hqeval, h0] using h
 
-/-- The min-max property: for `0 ≤ α < β`, every real polynomial of degree at most `k` with
-value `1` at `0` has absolute value at least `1 / T_k((β + α)/(β - α))` somewhere on `[α, β]`. -/
+/-- The min-max property: for $`0 \le \alpha < \beta`, every real polynomial of degree at most
+{lean}`k` with value $`1` at $`0` has absolute value at least
+$`1 / T_k((\beta + \alpha)/(\beta - \alpha))` somewhere on $`[\alpha, \beta]`. -/
 theorem exists_inv_eval_T_le_abs_eval {α β : ℝ} (hα : 0 ≤ α) (hαβ : α < β) {k : ℕ} {p : ℝ[X]}
     (hp : p.natDegree ≤ k) (hp0 : p.eval 0 = 1) :
     ∃ t ∈ Set.Icc α β, ((Chebyshev.T ℝ k).eval ((β + α) / (β - α)))⁻¹ ≤ |p.eval t| := by
@@ -170,8 +184,8 @@ theorem exists_inv_eval_T_le_abs_eval {α β : ℝ} (hα : 0 ≤ α) (hαβ : α
   rw [eval_mul, eval_C, hp0, mul_one] at h
   exact inv_le_of_inv_le₀ hc h
 
-/-- The closed-form bound: for `0 < α < β` and `κ = β/α`,
-`1 / T_k((β + α)/(β - α)) ≤ 2 ((√κ - 1)/(√κ + 1))^k`. -/
+/-- The closed-form bound: for $`0 < \alpha < \beta` and $`\kappa = \beta/\alpha`,
+$`1 / T_k((\beta + \alpha)/(\beta - \alpha)) \le 2 ((\sqrt{\kappa} - 1)/(\sqrt{\kappa} + 1))^k`. -/
 theorem inv_eval_T_le_two_mul_pow {α β : ℝ} (hα : 0 < α) (hαβ : α < β) (k : ℕ) :
     ((Chebyshev.T ℝ k).eval ((β + α) / (β - α)))⁻¹ ≤
       2 * ((√(β / α) - 1) / (√(β / α) + 1)) ^ k := by

@@ -12,54 +12,61 @@ import TauCeti.Analysis.ODE.Wronskian
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.EulerIntegral
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Transformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Whittaker function `M_{κ,μ}`
+# The Whittaker function $`M_{\kappa,\mu}`
 
 The Whittaker function of the first kind (DLMF 13.14.2) is
 
-`M_{κ,μ}(z) = Γ(1 + 2μ) e^{-z/2} z^{1/2 + μ} 𝐌(1/2 + μ - κ, 1 + 2μ, z)`,
+$`M_{\kappa,\mu}(z) = \Gamma(1 + 2\mu) e^{-z/2} z^{1/2 + \mu} \mathbf{M}(1/2 + \mu - \kappa, 1 + 2\mu, z)`,
 
-where `𝐌(a, b, z) = Complex.regularizedHGFun {a} {b} z` is Olver's regularized Kummer function
-and `z^{1/2 + μ}` is the principal complex power. When `1 + 2μ` is not a nonpositive integer,
-`Γ(1 + 2μ) 𝐌(a, 1 + 2μ, z)` is Kummer's function `M(a, 1 + 2μ, z)`, so this is DLMF's
-`M_{κ,μ}`. At the poles of `Γ(1 + 2μ)` Mathlib's convention `Γ(-n) = 0` makes the value zero; this
-totalization is not the analytic continuation in `μ`, which does not exist there in general.
+where $`\mathbf{M}(a, b, z)` = {name}`Complex.regularizedHGFun` applied to $`\{a\}`, $`\{b\}` and
+$`z` is Olver's regularized Kummer function and $`z^{1/2 + \mu}` is the principal complex power.
+When $`1 + 2\mu` is not a nonpositive integer, $`\Gamma(1 + 2\mu) \mathbf{M}(a, 1 + 2\mu, z)` is
+Kummer's function $`M(a, 1 + 2\mu, z)`, so this is DLMF's $`M_{\kappa,\mu}`. At the poles of
+$`\Gamma(1 + 2\mu)` Mathlib's convention $`\Gamma(-n) = 0` makes the value zero; this totalization
+is not the analytic continuation in $`\mu`, which does not exist there in general.
 
-The function `M_{κ,μ}` solves Whittaker's equation
-`w'' + (-1/4 + κ / z + (1/4 - μ²) / z²) w = 0` on the slit plane: writing
-`w = e^{-z/2} z^{1/2 + μ} f`, Whittaker's equation for `w` becomes Kummer's equation
-`z f'' + (1 + 2μ - z) f' - (1/2 + μ - κ) f = 0` for `f`. When `0 < re (1/2 + μ ± κ)`, Kummer's
-integral gives the Euler-type integral representation (DLMF 13.16.1, after `t ↦ (1 - t) / 2`)
+The function $`M_{\kappa,\mu}` solves Whittaker's equation
+$`w'' + (-1/4 + \kappa / z + (1/4 - \mu^2) / z^2) w = 0` on the slit plane: writing
+$`w = e^{-z/2} z^{1/2 + \mu} f`, Whittaker's equation for $`w` becomes Kummer's equation
+$`z f'' + (1 + 2\mu - z) f' - (1/2 + \mu - \kappa) f = 0` for $`f`. When
+$`0 < re (1/2 + \mu \pm \kappa)`, Kummer's integral gives the Euler-type integral representation
+(DLMF 13.16.1, after $`t \mapsto (1 - t) / 2`)
 
-`M_{κ,μ}(z) = Γ(1 + 2μ) / (Γ(1/2 + μ + κ) Γ(1/2 + μ - κ)) e^{z/2} z^{1/2 + μ}
-  ∫₀¹ t^{μ + κ - 1/2} (1 - t)^{μ - κ - 1/2} e^{-z t} dt`.
+$`M_{\kappa,\mu}(z) = \frac{\Gamma(1 + 2\mu)}{\Gamma(1/2 + \mu + \kappa) \Gamma(1/2 + \mu - \kappa)} e^{z/2} z^{1/2 + \mu} \int_0^1 t^{\mu + \kappa - 1/2} (1 - t)^{\mu - \kappa - 1/2} e^{-z t} \, dt`.
 
-Near the origin, `M_{κ,μ}(z) = z^{1/2 + μ} (1 + O(z))` when `Γ(1 + 2μ)` has no pole. Whittaker
-functions of real positive argument appear as the radial parts of Fourier coefficients of Maass
-forms and of non-holomorphic Poincaré series on the upper half-plane.
+Near the origin, $`M_{\kappa,\mu}(z) = z^{1/2 + \mu} (1 + O(z))` when $`\Gamma(1 + 2\mu)` has no
+pole. Whittaker functions of real positive argument appear as the radial parts of Fourier
+coefficients of Maass forms and of non-holomorphic Poincaré series on the upper half-plane.
 
 ## Main declarations
 
-* `Complex.whittakerM` — the Whittaker function `M_{κ,μ}(z)`.
-* `Complex.whittakerM_sub_half` — `M_{κ,s - 1/2}(z) = e^{-z/2} z^s Γ(2s) 𝐌(s - κ, 2s, z)`.
-* `Complex.isBigO_whittakerM_sub_half_sub_cpow` — `M_{κ,s - 1/2}(z) = z^s (1 + O(z))` near `0`.
-* `Complex.whittakerM_eq_integral` — the Euler-type integral representation (DLMF 13.16.1).
-* `Complex.hasDerivAt_exp_mul_cpow_mul` — the derivative of `e^{-w/2} w^p f(w)` on the slit
-  plane, the reduction step from Kummer's equation to Whittaker's equation.
-* `Complex.wronskian_exp_mul_cpow_mul` — the Wronskian of `e^{-w/2} w^p f(w)` and
-  `e^{-w/2} w^p g(w)` on the slit plane is `(e^{-z/2} z^p)²` times that of `f` and `g`.
-* `Complex.exp_mul_cpow_mul_whittaker_ode` — Whittaker's equation for `e^{-w/2} w^{1/2 + μ} f(w)`
-  whenever `f` solves Kummer's equation with `b = 1 + 2μ`, `a = 1/2 + μ - κ`.
-* `Complex.hasDerivAt_whittakerM` — the derivative of `M_{κ,μ}` on the slit plane.
-* `Complex.whittakerM_zero_half`, `Complex.whittakerM_one_half` — the elementary values
-  `M_{0,1/2}(z) = 2 sinh (z / 2)` and `M_{1,1/2}(z) = z e^{-z/2}`.
+* {forward}`Complex.whittakerM` — the Whittaker function $`M_{\kappa,\mu}(z)`.
+* {forward}`Complex.whittakerM_sub_half` —
+  $`M_{\kappa,s - 1/2}(z) = e^{-z/2} z^s \Gamma(2s) \mathbf{M}(s - \kappa, 2s, z)`.
+* {forward}`Complex.isBigO_whittakerM_sub_half_sub_cpow` — $`M_{\kappa,s - 1/2}(z) = z^s (1 + O(z))`
+  near $`0`.
+* {forward}`Complex.whittakerM_eq_integral` — the Euler-type integral representation (DLMF 13.16.1).
+* {forward}`Complex.hasDerivAt_exp_mul_cpow_mul` — the derivative of $`e^{-w/2} w^p f(w)` on the
+  slit plane, the reduction step from Kummer's equation to Whittaker's equation.
+* {forward}`Complex.wronskian_exp_mul_cpow_mul` — the Wronskian of $`e^{-w/2} w^p f(w)` and
+  $`e^{-w/2} w^p g(w)` on the slit plane is $`(e^{-z/2} z^p)^2` times that of $`f` and $`g`.
+* {forward}`Complex.exp_mul_cpow_mul_whittaker_ode` — Whittaker's equation for
+  $`e^{-w/2} w^{1/2 + \mu} f(w)` whenever $`f` solves Kummer's equation with $`b = 1 + 2\mu`,
+  $`a = 1/2 + \mu - \kappa`.
+* {forward}`Complex.hasDerivAt_whittakerM` — the derivative of $`M_{\kappa,\mu}` on the slit plane.
+* {forward}`Complex.whittakerM_zero_half`, {forward}`Complex.whittakerM_one_half` — the elementary
+  values $`M_{0,1/2}(z) = 2 \sinh(z / 2)` and $`M_{1,1/2}(z) = z e^{-z/2}`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§13.14](https://dlmf.nist.gov/13.14) and
+* _NIST Digital Library of Mathematical Functions_, [§13.14](https://dlmf.nist.gov/13.14) and
   [§13.16](https://dlmf.nist.gov/13.16).
-* W. Duke, Ö. Imamoglu and Á. Tóth, *Cycle integrals of the j-function and mock modular forms*,
+* W. Duke, Ö. Imamoglu and Á. Tóth, _Cycle integrals of the j-function and mock modular forms_,
   Ann. of Math. 173 (2011), Appendix A.
 -/
 
@@ -72,21 +79,21 @@ open scoped Topology
 
 namespace Complex
 
-/-- The **Whittaker function**
-`M_{κ,μ}(z) = Γ(1 + 2μ) e^{-z/2} z^{1/2 + μ} 𝐌(1/2 + μ - κ, 1 + 2μ, z)` (DLMF 13.14.2), with the
-principal complex power and Olver's regularized Kummer function `𝐌`.
-At the poles of `Γ(1 + 2μ)` the value is the totalized `0`. -/
+/-- The *Whittaker function*
+$`M_{\kappa,\mu}(z) = \Gamma(1 + 2\mu) e^{-z/2} z^{1/2 + \mu} \mathbf{M}(1/2 + \mu - \kappa, 1 + 2\mu, z)`
+(DLMF 13.14.2), with the principal complex power and Olver's regularized Kummer function
+$`\mathbf{M}`. At the poles of $`\Gamma(1 + 2\mu)` the value is the totalized $`0`. -/
 def whittakerM (κ μ z : ℂ) : ℂ :=
   Gamma (1 + 2 * μ) * exp (-(z / 2)) * z ^ (1 / 2 + μ) *
     regularizedHGFun {1 / 2 + μ - κ} {1 + 2 * μ} z
 
-/-- The defining formula of `whittakerM`. -/
+/-- The defining formula of {name}`whittakerM`. -/
 theorem whittakerM_def (κ μ z : ℂ) :
     whittakerM κ μ z = Gamma (1 + 2 * μ) * exp (-(z / 2)) * z ^ (1 / 2 + μ) *
       regularizedHGFun {1 / 2 + μ - κ} {1 + 2 * μ} z := (rfl)
 
-/-- In terms of the shifted order `s = μ + 1/2`,
-`M_{κ,s - 1/2}(z) = e^{-z/2} z^s Γ(2s) 𝐌(s - κ, 2s, z)`. -/
+/-- In terms of the shifted order $`s = \mu + 1/2`,
+$`M_{\kappa,s - 1/2}(z) = e^{-z/2} z^s \Gamma(2s) \mathbf{M}(s - \kappa, 2s, z)`. -/
 theorem whittakerM_sub_half (κ s z : ℂ) :
     whittakerM κ (s - 1 / 2) z =
       exp (-(z / 2)) * z ^ s * Gamma (2 * s) * regularizedHGFun {s - κ} {2 * s} z := by
@@ -96,8 +103,8 @@ theorem whittakerM_sub_half (κ s z : ℂ) :
   rw [whittakerM_def, hb, ha, hp]
   ring
 
-/-- Near the origin, `M_{κ,s - 1/2}(z) = z^s (1 + O(z))` whenever `Γ(2s)` has no pole, in
-particular for `0 < re s`. -/
+/-- Near the origin, $`M_{\kappa,s - 1/2}(z) = z^s (1 + O(z))` whenever $`\Gamma(2s)` has no pole,
+in particular for {lean}`0 < re s`. -/
 theorem isBigO_whittakerM_sub_half_sub_cpow (κ : ℂ) {s : ℂ} (hs : ∀ n : ℕ, 2 * s ≠ -n) :
     (fun z => whittakerM κ (s - 1 / 2) z - z ^ s) =O[𝓝 0] fun z => z ^ s * z := by
   let E : ℂ → ℂ := fun z => exp (-(z / 2)) * Gamma (2 * s) * regularizedHGFun {s - κ} {2 * s} z
@@ -114,10 +121,10 @@ theorem isBigO_whittakerM_sub_half_sub_cpow (κ : ℂ) {s : ℂ} (hs : ∀ n : �
   rw [whittakerM_sub_half]
   ring
 
-/-- The **Euler-type integral** for the Whittaker function (DLMF 13.16.1, after the substitution
-`t ↦ (1 - t) / 2`): when `0 < re (1/2 + μ + κ)` and `0 < re (1/2 + μ - κ)`,
-`M_{κ,μ}(z) = Γ(1 + 2μ) / (Γ(1/2 + μ + κ) Γ(1/2 + μ - κ)) e^{z/2} z^{1/2 + μ}
-  ∫₀¹ t^{μ + κ - 1/2} (1 - t)^{μ - κ - 1/2} e^{-z t} dt` for every `z : ℂ`. -/
+/-- The *Euler-type integral* for the Whittaker function (DLMF 13.16.1, after the substitution
+$`t \mapsto (1 - t) / 2`): when {lean}`0 < re (1/2 + μ + κ)` and {lean}`0 < re (1/2 + μ - κ)`,
+$`M_{\kappa,\mu}(z) = \frac{\Gamma(1 + 2\mu)}{\Gamma(1/2 + \mu + \kappa) \Gamma(1/2 + \mu - \kappa)} e^{z/2} z^{1/2 + \mu} \int_0^1 t^{\mu + \kappa - 1/2} (1 - t)^{\mu - \kappa - 1/2} e^{-z t} \, dt`
+for every $`z : \mathbb{C}`. -/
 theorem whittakerM_eq_integral {κ μ : ℂ} (h₁ : 0 < (1 / 2 + μ + κ).re)
     (h₂ : 0 < (1 / 2 + μ - κ).re) (z : ℂ) :
     whittakerM κ μ z =
@@ -137,9 +144,10 @@ theorem whittakerM_eq_integral {κ μ : ℂ} (h₁ : 0 < (1 / 2 + μ + κ).re)
   rw [whittakerM_def, regularizedHGFun_singleton_eq_exp_mul_integral h₂ hab, hba, h1, h2, ← hexp]
   ring
 
-/-- The derivative of `e^{-w/2} w^p f(w)` at a point `z` of the slit plane, for a function `f`
-with derivative `f'` at `z`: it is `e^{-z/2} z^p ((p / z - 1/2) f(z) + f')`. This is the step that
-turns Kummer-type equations for `f` into Whittaker's equation for `e^{-w/2} w^p f(w)`. -/
+/-- The derivative of $`e^{-w/2} w^p f(w)` at a point {lean}`z` of the slit plane, for a function
+{lean}`f` with derivative {lean}`f'` at {lean}`z`: it is $`e^{-z/2} z^p ((p / z - 1/2) f(z) + f')`.
+This is the step that turns Kummer-type equations for {lean}`f` into Whittaker's equation for
+$`e^{-w/2} w^p f(w)`. -/
 theorem hasDerivAt_exp_mul_cpow_mul {f : ℂ → ℂ} {f' p z : ℂ} (hf : HasDerivAt f f' z)
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => exp (-(w / 2)) * w ^ p * f w)
@@ -155,8 +163,9 @@ theorem hasDerivAt_exp_mul_cpow_mul {f : ℂ → ℂ} {f' p z : ℂ} (hf : HasDe
   field_simp
   ring
 
-/-- The Wronskian of `e^{-w/2} w^p f(w)` and `e^{-w/2} w^p g(w)` at a point `z` of the slit plane
-is the square of the prefactor `e^{-z/2} z^p` times the Wronskian `f g′ − f′ g` of `f` and `g`. -/
+/-- The Wronskian of $`e^{-w/2} w^p f(w)` and $`e^{-w/2} w^p g(w)` at a point {lean}`z` of the slit
+plane is the square of the prefactor $`e^{-z/2} z^p` times the Wronskian $`f g' - f' g` of {lean}`f`
+and {lean}`g`. -/
 theorem wronskian_exp_mul_cpow_mul {f g : ℂ → ℂ} {p z : ℂ} (hf : DifferentiableAt ℂ f z)
     (hg : DifferentiableAt ℂ g z) (hz : z ∈ slitPlane) :
     exp (-(z / 2)) * z ^ p * f z * deriv (fun w => exp (-(w / 2)) * w ^ p * g w) z -
@@ -166,10 +175,11 @@ theorem wronskian_exp_mul_cpow_mul {f g : ℂ → ℂ} {p z : ℂ} (hf : Differe
     ((differentiableAt_id.div_const 2).neg.cexp).mul (differentiableAt_id.cpow_const hz)
   exact hh.wronskian_mul_left hf hg
 
-/-- **Whittaker's equation from Kummer's equation.** If `f` is holomorphic at a point `z` of the
-slit plane and satisfies Kummer's equation `z f'' + (1 + 2μ - z) f' - (1/2 + μ - κ) f = 0` there,
-then `w ↦ e^{-w/2} w^{1/2 + μ} f(w)` satisfies Whittaker's equation
-`W'' + (-1/4 + κ / z + (1/4 - μ²) / z²) W = 0` at `z` (DLMF 13.14.1–13.14.3). -/
+/-- *Whittaker's equation from Kummer's equation.* If {lean}`f` is holomorphic at a point {lean}`z`
+of the slit plane and satisfies Kummer's equation
+$`z f'' + (1 + 2\mu - z) f' - (1/2 + \mu - \kappa) f = 0` there, then
+$`w \mapsto e^{-w/2} w^{1/2 + \mu} f(w)` satisfies Whittaker's equation
+$`W'' + (-1/4 + \kappa / z + (1/4 - \mu^2) / z^2) W = 0` at {lean}`z` (DLMF 13.14.1–13.14.3). -/
 theorem exp_mul_cpow_mul_whittaker_ode {f : ℂ → ℂ} {κ μ z : ℂ} (hz : z ∈ slitPlane)
     (hf : AnalyticAt ℂ f z)
     (hK : z * deriv^[2] f z + (1 + 2 * μ - z) * deriv f z - (1 / 2 + μ - κ) * f z = 0) :
@@ -199,8 +209,8 @@ theorem exp_mul_cpow_mul_whittaker_ode {f : ℂ → ℂ} {κ μ z : ℂ} (hz : z
     _ = 0 := by rw [hK, mul_zero]
 
 /-- The derivative of the Whittaker function on the slit plane:
-`M_{κ,μ}'(z) = ((1/2 + μ) / z - 1/2) M_{κ,μ}(z)
-  + Γ(1 + 2μ) e^{-z/2} z^{1/2 + μ} (1/2 + μ - κ) 𝐌(3/2 + μ - κ, 2 + 2μ, z)`. -/
+$`M_{\kappa,\mu}'(z) = \left(\frac{1/2 + \mu}{z} - \frac{1}{2}\right) M_{\kappa,\mu}(z) + \Gamma(1 + 2\mu) e^{-z/2} z^{1/2 + \mu} (1/2 + \mu - \kappa) \mathbf{M}(3/2 + \mu - \kappa, 2 + 2\mu, z)`.
+-/
 theorem hasDerivAt_whittakerM (κ μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (whittakerM κ μ)
       (((1 / 2 + μ) / z - 1 / 2) * whittakerM κ μ z +
@@ -221,7 +231,7 @@ theorem differentiableAt_whittakerM (κ μ : ℂ) {z : ℂ} (hz : z ∈ slitPlan
     DifferentiableAt ℂ (whittakerM κ μ) z :=
   (hasDerivAt_whittakerM κ μ hz).differentiableAt
 
-/-- `M_{0,1/2}(z) = 2 sinh (z / 2)` for every `z : ℂ`. -/
+/-- $`M_{0,1/2}(z) = 2 \sinh(z / 2)` for every $`z : \mathbb{C}`. -/
 theorem whittakerM_zero_half (z : ℂ) : whittakerM 0 (1 / 2) z = 2 * sinh (z / 2) := by
   have hb : (1 + 2 * (1 / 2) : ℂ) = 1 + 1 := by norm_num
   have ha : (1 / 2 + 1 / 2 - 0 : ℂ) = 1 := by norm_num
@@ -238,7 +248,7 @@ theorem whittakerM_zero_half (z : ℂ) : whittakerM 0 (1 / 2) z = 2 * sinh (z / 
     hexp]
   linear_combination (-exp (-(z / 2))) * h12
 
-/-- `M_{1,1/2}(z) = z e^{-z/2}` for every `z : ℂ`: the Kummer series terminates. -/
+/-- $`M_{1,1/2}(z) = z e^{-z/2}` for every $`z : \mathbb{C}`: the Kummer series terminates. -/
 theorem whittakerM_one_half (z : ℂ) : whittakerM 1 (1 / 2) z = z * exp (-(z / 2)) := by
   have hb : (1 + 2 * (1 / 2) : ℂ) = 1 + 1 := by norm_num
   have ha : (1 / 2 + 1 / 2 - 1 : ℂ) = 0 := by norm_num

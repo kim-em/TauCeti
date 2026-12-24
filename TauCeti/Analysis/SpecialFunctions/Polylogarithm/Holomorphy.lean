@@ -13,54 +13,68 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.DiscSeries
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.RadialIntegrand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphy and the Euler derivative recursion of polylogarithms
 
-Every integer-weight polylogarithm `Liₙ` is complex analytic on the principal cut plane
-`{z : ℂ | 1 - z ∈ Complex.slitPlane} = ℂ ∖ [1, ∞)` and satisfies Euler's differential recursion
-`z * deriv (polylog n) z = polylog (n - 1) z` throughout that domain (including at `z = 0`, where
-both sides vanish), together with the recursive radial-integral representation
-`polylog n z = ∫ t in 0..1, polylog (n - 1) (t * z) / t`.
+Every integer-weight polylogarithm $`\operatorname{Li}_n` is complex analytic on the principal cut
+plane {lean}`{z : ℂ | 1 - z ∈ Complex.slitPlane}` $`= \mathbb{C} \setminus [1, \infty)` and
+satisfies Euler's differential recursion
+{forward_lean (ns := TauCeti.Polylog)}`z * deriv (polylog n) z = polylog (n - 1) z` throughout that
+domain (including at $`z = 0`, where both sides vanish), together with the recursive radial-integral
+representation
+{forward_lean (ns := TauCeti.Polylog)}`polylog n z = ∫ t in 0..1, polylog (n - 1) (t * z) / t`.
 
-These results establish the principal holomorphic continuation of `polylog n` from the open unit
-disc to the cut plane `ℂ ∖ [1, ∞)` and provide the differential and integral recurrences used to
+These results establish the principal holomorphic continuation of
+{forward_lean (ns := TauCeti.Polylog)}`polylog n` from the open unit disc to the cut plane
+$`\mathbb{C} \setminus [1, \infty)` and provide the differential and integral recurrences used to
 study conjugation symmetry, closed-disc boundary values, monodromy, and single-valued
-polylogarithms. In weight one the domain `{z | 1 - z ∈ Complex.slitPlane}` is sharp for continuity
-(and hence analyticity): `continuousAt_polylog_one_iff` shows that `polylog 1` is continuous at
-`z : ℂ` if and only if `1 - z ∈ Complex.slitPlane`.
+polylogarithms. In weight one the domain {lean}`{z | 1 - z ∈ Complex.slitPlane}` is sharp for
+continuity (and hence analyticity):
+{forward (full := TauCeti.Polylog.continuousAt_polylog_one_iff)}`continuousAt_polylog_one_iff` shows
+that {forward_lean (ns := TauCeti.Polylog)}`polylog 1` is continuous at $`z : \mathbb{C}` if and
+only if {forward_lean}`1 - z ∈ Complex.slitPlane`.
 
 ## Main results
 
-* `TauCeti.Polylog.hasDerivAt_polylog_one` and `TauCeti.Polylog.hasDerivAt_polylog_nat_add_two`:
-  complex derivatives of weight one and weights `k + 2` on `{z | 1 - z ∈ Complex.slitPlane}`.
-* `TauCeti.Polylog.differentiableAt_polylog`, `TauCeti.Polylog.differentiableOn_polylog`,
-  `TauCeti.Polylog.analyticAt_polylog`, `TauCeti.Polylog.analyticOnNhd_polylog`, and
-  `TauCeti.Polylog.analyticOnNhd_polylog_ball`:
-  complex differentiability and analyticity of `polylog n` on `{z | 1 - z ∈ Complex.slitPlane}`
-  and on the open unit disc `Metric.ball 0 1` for all `n : ℤ`.
-* `TauCeti.Polylog.mul_deriv_polylog`, `TauCeti.Polylog.deriv_polylog`, and
-  `TauCeti.Polylog.hasDerivAt_polylog` (along with their shifted forms
-  `TauCeti.Polylog.mul_deriv_polylog_add_one`, `TauCeti.Polylog.deriv_polylog_add_one`, and
-  `TauCeti.Polylog.hasDerivAt_polylog_add_one`): the Euler differential recursion on the principal
-  domain (and its quotient form away from `0`).
-* `TauCeti.Polylog.hasDerivAt_polylog_ofReal_re` and
-  `TauCeti.Polylog.hasDerivAt_polylog_two_ofReal_re`: on the real line left of the cut and away
-  from `0`, `x ↦ Re Liₙ(x)` has derivative `Re Liₙ₋₁(x) / x`, which is `-log (1 - x) / x` in weight
-  two.
-* `TauCeti.Polylog.mul_deriv_polylog_comp_const_mul_pow`: the Euler recursion composed with a
-  monomial `w ↦ c * w ^ m`, which scales by `m`.
-* `TauCeti.Polylog.intervalIntegrable_polylog_div`, `TauCeti.Polylog.polylog_eq_integral`, and
-  `TauCeti.Polylog.polylog_add_one_eq_integral`: the recursive radial integral on the principal
-  domain for all `n : ℤ`.
-* `TauCeti.Polylog.continuousAt_polylog_one_iff`: `polylog 1` is continuous at `z : ℂ` if and only
-  if `1 - z ∈ Complex.slitPlane`.
+* {forward}`TauCeti.Polylog.hasDerivAt_polylog_one` and
+  {forward}`TauCeti.Polylog.hasDerivAt_polylog_nat_add_two`: complex derivatives of weight one and
+  weights $`k + 2` on {lean}`{z | 1 - z ∈ Complex.slitPlane}`.
+* {forward}`TauCeti.Polylog.differentiableAt_polylog`,
+  {forward}`TauCeti.Polylog.differentiableOn_polylog`,
+  {forward}`TauCeti.Polylog.analyticAt_polylog`, {forward}`TauCeti.Polylog.analyticOnNhd_polylog`,
+  and {forward}`TauCeti.Polylog.analyticOnNhd_polylog_ball`: complex differentiability and
+  analyticity of {forward_lean (ns := TauCeti.Polylog)}`polylog n` on
+  {lean}`{z | 1 - z ∈ Complex.slitPlane}` and on the open unit disc {lean}`Metric.ball 0 1` for all
+  $`n : \mathbb{Z}`.
+* {forward}`TauCeti.Polylog.mul_deriv_polylog`, {forward}`TauCeti.Polylog.deriv_polylog`, and
+  {forward}`TauCeti.Polylog.hasDerivAt_polylog` (along with their shifted forms
+  {forward}`TauCeti.Polylog.mul_deriv_polylog_add_one`,
+  {forward}`TauCeti.Polylog.deriv_polylog_add_one`, and
+  {forward}`TauCeti.Polylog.hasDerivAt_polylog_add_one`): the Euler differential recursion on the
+  principal domain (and its quotient form away from $`0`).
+* {forward}`TauCeti.Polylog.hasDerivAt_polylog_ofReal_re` and
+  {forward}`TauCeti.Polylog.hasDerivAt_polylog_two_ofReal_re`: on the real line left of the cut and
+  away from $`0`, $`x \mapsto \operatorname{Re} \operatorname{Li}_n(x)` has derivative
+  $`\operatorname{Re} \operatorname{Li}_{n-1}(x) / x`, which is $`-\log (1 - x) / x` in weight two.
+* {forward}`TauCeti.Polylog.mul_deriv_polylog_comp_const_mul_pow`: the Euler recursion composed with
+  a monomial $`w \mapsto c \cdot w^m`, which scales by $`m`.
+* {forward}`TauCeti.Polylog.intervalIntegrable_polylog_div`,
+  {forward}`TauCeti.Polylog.polylog_eq_integral`, and
+  {forward}`TauCeti.Polylog.polylog_add_one_eq_integral`: the recursive radial integral on the
+  principal domain for all $`n : \mathbb{Z}`.
+* {forward}`TauCeti.Polylog.continuousAt_polylog_one_iff`:
+  {forward_lean (ns := TauCeti.Polylog)}`polylog 1` is continuous at $`z : \mathbb{C}` if and only
+  if {forward_lean}`1 - z ∈ Complex.slitPlane`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §1.1, (2)–(3), p. 50.
-* Alexander B. Goncharov, *Geometry of configurations, polylogarithms, and motivic cohomology*,
+* Alexander B. Goncharov, _Geometry of configurations, polylogarithms, and motivic cohomology_,
   Advances in Mathematics 114 (1995), §1.0, (1.1), p. 201.
 -/
 
@@ -71,8 +85,8 @@ open scoped Topology
 
 namespace TauCeti.Polylog
 
-/-- On the principal domain `{z | 1 - z ∈ Complex.slitPlane}`, `polylog 1` has complex derivative
-`(1 - z)⁻¹`. -/
+/-- On the principal domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`, {lean}`polylog 1` has complex
+derivative $`(1 - z)^{-1}`. -/
 theorem hasDerivAt_polylog_one {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     HasDerivAt (polylog 1) (1 - z)⁻¹ z := by
   have h := ((Complex.hasDerivAt_log hz).comp z
@@ -82,8 +96,10 @@ theorem hasDerivAt_polylog_one {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     simp [polylog_one]
   · ring
 
-/-- On the principal domain `{z | 1 - z ∈ Complex.slitPlane}`, `polylog (k + 2)` has complex
-derivative `(k !)⁻¹ * ∫ t in 0..1, (-Real.log t) ^ k / (1 - t * z)`. -/
+/-- On the principal domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`, {lean}`polylog (k + 2)` has
+complex derivative
+{lean}`(Nat.factorial k : ℂ)⁻¹ * ∫ t : ℝ in 0..1, ((-Real.log t : ℝ) : ℂ) ^ k / (1 - (t : ℂ) * z)`.
+-/
 theorem hasDerivAt_polylog_nat_add_two (k : ℕ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     HasDerivAt (polylog (k + 2 : ℕ))
       ((Nat.factorial k : ℂ)⁻¹ *
@@ -92,7 +108,7 @@ theorem hasDerivAt_polylog_nat_add_two (k : ℕ) {z : ℂ} (hz : 1 - z ∈ Compl
   exact (hasDerivAt_integral_radialIntegrand k hz).const_mul (Nat.factorial k : ℂ)⁻¹
 
 /-- Every integer-weight polylogarithm is complex differentiable at each point of the principal
-domain `{z | 1 - z ∈ Complex.slitPlane}`. -/
+domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`. -/
 theorem differentiableAt_polylog (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     DifferentiableAt ℂ (polylog n) z := by
   have hz1 : z ≠ 1 := fun h ↦ by simp [h] at hz
@@ -107,33 +123,34 @@ theorem differentiableAt_polylog (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.sli
     rwa [Nat.cast_add_one, ← Int.negSucc_eq] at h
 
 /-- Every integer-weight polylogarithm is complex differentiable on the principal domain
-`{z | 1 - z ∈ Complex.slitPlane}`. -/
+{lean}`{z | 1 - z ∈ Complex.slitPlane}`. -/
 theorem differentiableOn_polylog (n : ℤ) :
     DifferentiableOn ℂ (polylog n) {z : ℂ | 1 - z ∈ Complex.slitPlane} :=
   fun _ hz ↦ (differentiableAt_polylog n hz).differentiableWithinAt
 
 /-- Every integer-weight polylogarithm is complex analytic at each point of the principal domain
-`{z | 1 - z ∈ Complex.slitPlane}`. -/
+{lean}`{z | 1 - z ∈ Complex.slitPlane}`. -/
 theorem analyticAt_polylog (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     AnalyticAt ℂ (polylog n) z :=
   (differentiableOn_polylog n).analyticAt (Complex.isOpen_setOf_one_sub_mem_slitPlane.mem_nhds hz)
 
-/-- **Holomorphy of integer-weight polylogarithms.** For every integer weight `n : ℤ`, `polylog n`
-is complex analytic on the principal domain `{z | 1 - z ∈ Complex.slitPlane}`. -/
+/-- *Holomorphy of integer-weight polylogarithms.* For every integer weight $`n : \mathbb{Z}`,
+{lean}`polylog n` is complex analytic on the principal domain
+{lean}`{z | 1 - z ∈ Complex.slitPlane}`. -/
 theorem analyticOnNhd_polylog (n : ℤ) :
     AnalyticOnNhd ℂ (polylog n) {z : ℂ | 1 - z ∈ Complex.slitPlane} :=
   fun _ hz ↦ analyticAt_polylog n hz
 
-/-- **Holomorphy of integer-weight polylogarithms on the open unit disc.** For every integer
-weight `n : ℤ`, `polylog n` is complex analytic on `Metric.ball 0 1`. -/
+/-- *Holomorphy of integer-weight polylogarithms on the open unit disc.* For every integer
+weight $`n : \mathbb{Z}`, {lean}`polylog n` is complex analytic on {lean}`Metric.ball 0 1`. -/
 theorem analyticOnNhd_polylog_ball (n : ℤ) :
     AnalyticOnNhd ℂ (polylog n) (ball 0 1) :=
   fun z hz ↦ analyticAt_polylog n
     (sub_eq_add_neg (1 : ℂ) z ▸ Complex.mem_slitPlane_of_norm_lt_one (by simpa using hz))
 
-/-- **Euler differential recursion for polylogarithms.** For every integer weight `n : ℤ` and every
-`z` in the principal domain `{z | 1 - z ∈ Complex.slitPlane}`, including `z = 0`,
-`z * deriv (polylog n) z = polylog (n - 1) z`. -/
+/-- *Euler differential recursion for polylogarithms.* For every integer weight $`n : \mathbb{Z}`
+and every {lean}`z` in the principal domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`, including
+$`z = 0`, {lean}`z * deriv (polylog n) z = polylog (n - 1) z`. -/
 theorem mul_deriv_polylog (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     z * deriv (polylog n) z = polylog (n - 1) z := by
   have hf : AnalyticOnNhd ℂ (fun w ↦ w * deriv (polylog n) w)
@@ -149,55 +166,59 @@ theorem mul_deriv_polylog (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane)
   exact hf.eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_polylog (n - 1))
     Complex.isPreconnected_setOf_one_sub_mem_slitPlane (by simp) hfg hz
 
-/-- Shifted form of Euler's differential recursion: for every integer weight `n : ℤ` and every
-`z` in `{z | 1 - z ∈ Complex.slitPlane}`, `z * deriv (polylog (n + 1)) z = polylog n z`. -/
+/-- Shifted form of Euler's differential recursion: for every integer weight $`n : \mathbb{Z}` and
+every {lean}`z` in {lean}`{z | 1 - z ∈ Complex.slitPlane}`,
+{lean}`z * deriv (polylog (n + 1)) z = polylog n z`. -/
 theorem mul_deriv_polylog_add_one (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     z * deriv (polylog (n + 1)) z = polylog n z := by
   simpa only [add_sub_cancel_right] using mul_deriv_polylog (n + 1) hz
 
-/-- Away from `0` in the principal domain `{z | 1 - z ∈ Complex.slitPlane}`,
-`deriv (polylog n) z = polylog (n - 1) z / z`. -/
+/-- Away from $`0` in the principal domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`,
+{lean}`deriv (polylog n) z = polylog (n - 1) z / z`. -/
 theorem deriv_polylog (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) (hz0 : z ≠ 0) :
     deriv (polylog n) z = polylog (n - 1) z / z :=
   (eq_div_iff hz0).mpr ((mul_comm _ _).trans (mul_deriv_polylog n hz))
 
-/-- Away from `0` in the principal domain `{z | 1 - z ∈ Complex.slitPlane}`,
-`deriv (polylog (n + 1)) z = polylog n z / z`. -/
+/-- Away from $`0` in the principal domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`,
+{lean}`deriv (polylog (n + 1)) z = polylog n z / z`. -/
 theorem deriv_polylog_add_one (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) (hz0 : z ≠ 0) :
     deriv (polylog (n + 1)) z = polylog n z / z := by
   simpa only [add_sub_cancel_right] using deriv_polylog (n + 1) hz hz0
 
-/-- Away from `0` in the principal domain `{z | 1 - z ∈ Complex.slitPlane}`, `polylog n` has
-complex derivative `polylog (n - 1) z / z`. -/
+/-- Away from $`0` in the principal domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`,
+{lean}`polylog n` has complex derivative {lean}`polylog (n - 1) z / z`. -/
 theorem hasDerivAt_polylog (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) (hz0 : z ≠ 0) :
     HasDerivAt (polylog n) (polylog (n - 1) z / z) z :=
   deriv_polylog n hz hz0 ▸ (differentiableAt_polylog n hz).hasDerivAt
 
-/-- Away from `0` in the principal domain `{z | 1 - z ∈ Complex.slitPlane}`, `polylog (n + 1)` has
-complex derivative `polylog n z / z`. -/
+/-- Away from $`0` in the principal domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`,
+{lean}`polylog (n + 1)` has complex derivative {lean}`polylog n z / z`. -/
 theorem hasDerivAt_polylog_add_one (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) (hz0 : z ≠ 0) :
     HasDerivAt (polylog (n + 1)) (polylog n z / z) z := by
   simpa only [add_sub_cancel_right] using hasDerivAt_polylog (n + 1) hz hz0
 
-/-- On the real line left of the cut `[1, ∞)` and away from `0`, the real part of `polylog n` has
-real derivative `Re (polylog (n - 1) x) / x`. -/
+/-- On the real line left of the cut $`[1, \infty)` and away from $`0`, the real part of
+{lean}`polylog n` has real derivative $`\operatorname{Re}(\operatorname{polylog}(n - 1, x)) / x`. -/
 theorem hasDerivAt_polylog_ofReal_re (n : ℤ) {x : ℝ} (hx : x < 1) (hx0 : x ≠ 0) :
     HasDerivAt (fun y : ℝ ↦ (polylog n y).re) ((polylog (n - 1) x).re / x) x := by
   have hslit : 1 - (x : ℂ) ∈ Complex.slitPlane :=
     (Complex.one_sub_mem_slitPlane_iff _).2 ⟨Or.inr (by simpa using hx.le), by exact_mod_cast hx.ne⟩
   simpa using (hasDerivAt_polylog n hslit (by exact_mod_cast hx0)).real_of_complex
 
-/-- **The derivative of the real dilogarithm.** On the real line left of the cut `[1, ∞)` and away
-from `0`, `x ↦ Re Li₂(x)` has derivative `-log (1 - x) / x`. -/
+/-- *The derivative of the real dilogarithm.* On the real line left of the cut $`[1, \infty)` and
+away from $`0`, $`x \mapsto \operatorname{Re} \operatorname{Li}_2(x)` has derivative
+$`-\log (1 - x) / x`. -/
 theorem hasDerivAt_polylog_two_ofReal_re {x : ℝ} (hx : x < 1) (hx0 : x ≠ 0) :
     HasDerivAt (fun y : ℝ ↦ (polylog 2 y).re) (-Real.log (1 - x) / x) x := by
   have hre : (polylog (2 - 1) (x : ℂ)).re = -Real.log (1 - x) := by
     simpa using congrArg (- ·) (Complex.log_ofReal_re (1 - x))
   simpa only [hre] using hasDerivAt_polylog_ofReal_re 2 hx hx0
 
-/-- Under composition with a monomial `w ↦ c * w ^ m` whose value at `z` lies in the principal
-domain, the Euler differential operator `z ↦ z * deriv · z` multiplies `polylog n` by `m` and
-lowers the weight by one. This holds at `z = 0` as well, where both sides vanish. -/
+/-- Under composition with a monomial $`w \mapsto c \cdot w^m` whose value at {lean}`z` lies in the
+principal domain, the Euler differential operator {lean}`fun (f : ℂ → ℂ) (z : ℂ) ↦ z * deriv f z`
+multiplies {lean}`polylog n` by {lean}`m` and lowers the weight by one. This holds at $`z = 0` as
+well, where both sides vanish.
+-/
 theorem mul_deriv_polylog_comp_const_mul_pow (n : ℤ) (m : ℕ) (c : ℂ) {z : ℂ}
     (hz : 1 - c * z ^ m ∈ Complex.slitPlane) :
     z * deriv (fun w ↦ polylog n (c * w ^ m)) z = (m : ℂ) * polylog (n - 1) (c * z ^ m) := by
@@ -218,9 +239,9 @@ private lemma polylog_sub_one_div_eq_mul_deriv_on_Ioc (n : ℤ) {z : ℂ}
     Complex.one_sub_ofReal_mul_mem_slitPlane hz (Ioc_subset_Icc_self ht)
   rw [← mul_deriv_polylog n htz, mul_assoc, mul_div_cancel_left₀ _ ht0]
 
-/-- For every integer weight `n : ℤ` and every `z` in the principal domain
-`{z | 1 - z ∈ Complex.slitPlane}`, the radial quotient `t ↦ polylog n (t * z) / t` is interval
-integrable on `[0, 1]`. -/
+/-- For every integer weight $`n : \mathbb{Z}` and every {lean}`z` in the principal domain
+{lean}`{z | 1 - z ∈ Complex.slitPlane}`, the radial quotient
+{lean}`fun t : ℝ ↦ polylog n ((t : ℂ) * z) / (t : ℂ)` is interval integrable on $`[0, 1]`. -/
 theorem intervalIntegrable_polylog_div (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     IntervalIntegrable (fun t : ℝ ↦ polylog n ((t : ℂ) * z) / (t : ℂ)) volume 0 1 := by
   have hcont : ContinuousOn (fun t : ℝ ↦ z * deriv (polylog (n + 1)) ((t : ℂ) * z))
@@ -235,9 +256,10 @@ theorem intervalIntegrable_polylog_div (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Compl
   simpa only [add_sub_cancel_right] using
     (polylog_sub_one_div_eq_mul_deriv_on_Ioc (n + 1) hz ht).symm
 
-/-- **Recursive radial-integral representation of polylogarithms.** For every integer weight `n : ℤ`
-and every `z` in the principal domain `{z | 1 - z ∈ Complex.slitPlane}`,
-`polylog n z = ∫ t in 0..1, polylog (n - 1) (t * z) / t`. -/
+/-- *Recursive radial-integral representation of polylogarithms.* For every integer weight
+$`n : \mathbb{Z}` and every {lean}`z` in the principal domain
+{lean}`{z | 1 - z ∈ Complex.slitPlane}`,
+{lean}`polylog n z = ∫ t in 0..1, polylog (n - 1) (t * z) / t`. -/
 theorem polylog_eq_integral (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     polylog n z = ∫ t : ℝ in 0..1, polylog (n - 1) ((t : ℂ) * z) / (t : ℂ) := by
   let g : ℝ → ℂ := fun t ↦ polylog n ((t : ℂ) * z)
@@ -265,16 +287,17 @@ theorem polylog_eq_integral (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlan
   rw [hcongr, intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint_g']
   simp [g]
 
-/-- Shifted form of the recursive radial-integral representation: for every integer weight `n : ℤ`
-and every `z` in `{z | 1 - z ∈ Complex.slitPlane}`,
-`polylog (n + 1) z = ∫ t in 0..1, polylog n (t * z) / t`. -/
+/-- Shifted form of the recursive radial-integral representation: for every integer weight
+$`n : \mathbb{Z}` and every {lean}`z` in {lean}`{z | 1 - z ∈ Complex.slitPlane}`,
+{lean}`polylog (n + 1) z = ∫ t in 0..1, polylog n (t * z) / t`. -/
 theorem polylog_add_one_eq_integral (n : ℤ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     polylog (n + 1) z = ∫ t : ℝ in 0..1, polylog n ((t : ℂ) * z) / (t : ℂ) := by
   simpa only [add_sub_cancel_right] using polylog_eq_integral (n + 1) hz
 
-/-- `polylog 1` is continuous at `z : ℂ` if and only if `1 - z ∈ Complex.slitPlane`, characterizing
-its maximal domain of continuity across `ℂ` (failing at the logarithmic pole `z = 1` and along the
-open branch cut `(1, ∞)`). -/
+/-- {lean}`polylog 1` is continuous at $`z : \mathbb{C}` if and only if
+{lean}`1 - z ∈ Complex.slitPlane`, characterizing its maximal domain of continuity across
+$`\mathbb{C}` (failing at the logarithmic pole $`z = 1` and along the open branch cut
+$`(1, \infty)`). -/
 theorem continuousAt_polylog_one_iff {z : ℂ} :
     ContinuousAt (polylog 1) z ↔ 1 - z ∈ Complex.slitPlane := by
   refine ⟨fun hc ↦ ?_, fun hz ↦ (hasDerivAt_polylog_one hz).continuousAt⟩

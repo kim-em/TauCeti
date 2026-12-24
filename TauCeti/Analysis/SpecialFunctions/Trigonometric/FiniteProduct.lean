@@ -9,24 +9,29 @@ public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.RingTheory.RootsOfUnity.Lemmas
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.ExpForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite product of `sin(πk/m)`
+# The finite product of $`\sin(\pi k/m)`
 
-This file proves `∏_{k=1}^{m-1} sin(π k / m) = m / 2^{m-1}`, from the product of `1 − μ` over
-the nontrivial `m`-th roots of unity `μ`.
+This file proves $`\prod_{k=1}^{m-1} \sin(\pi k / m) = m / 2^{m-1}`, from the product of $`1 - \mu`
+over the nontrivial $`m`-th roots of unity $`\mu`.
 
 ## Main results
 
-* `Complex.prod_one_sub_exp_two_pi_mul_I_div_pow`: `∏_{k=1}^{m-1} (1 − e^{2πik/m}) = m`.
-* `Real.prod_sin_pi_mul_div`: `∏_{k=1}^{m-1} sin(π k / m) = m / 2^{m-1}`.
+* {forward}`Complex.prod_one_sub_exp_two_pi_mul_I_div_pow`:
+  $`\prod_{k=1}^{m-1} (1 - e^{2\pi i k/m}) = m`.
+* {forward}`Real.prod_sin_pi_mul_div`: $`\prod_{k=1}^{m-1} \sin(\pi k / m) = m / 2^{m-1}`.
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, proof of Theorem 1.5.2.
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, proof of Theorem 1.5.2.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/Gamma/Multiplication.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/Gamma/Multiplication.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/Multiplication.lean).
 -/
 
 @[expose] public section
@@ -37,8 +42,8 @@ open scoped Real
 
 namespace Complex
 
-/-- The product of `1 − μ` over the nontrivial `m`-th roots of unity `μ = e^{2πik/m}`,
-`1 ≤ k ≤ m − 1`, is `m`. -/
+/-- The product of $`1 - \mu` over the nontrivial {lean}`m`-th roots of unity
+$`\mu = e^{2\pi i k/m}`, $`1 \le k \le m - 1`, is {lean}`m`. -/
 theorem prod_one_sub_exp_two_pi_mul_I_div_pow {m : ℕ} (hm : 0 < m) :
     ∏ k ∈ range (m - 1), (1 - exp (2 * π * I / m) ^ (k + 1)) = m := by
   have hμ : IsPrimitiveRoot (exp (2 * π * I / m)) (m - 1 + 1) := by
@@ -48,7 +53,7 @@ theorem prod_one_sub_exp_two_pi_mul_I_div_pow {m : ℕ} (hm : 0 < m) :
     rw [← Nat.cast_succ, Nat.succ_eq_add_one, Nat.sub_one_add_one_eq_of_pos hm]
   exact h.trans heq
 
-/-- `exp(∑_{k<m-1} iπ(k + 1)/m) = i^(m-1)` for `m > 0`. -/
+/-- $`\exp\left(\sum_{k<m-1} i\pi(k + 1)/m\right) = i^{m-1}` for $`m > 0`. -/
 private theorem exp_sum_pi_div {m : ℕ} (hm : 0 < m) :
     exp (∑ k ∈ range (m - 1), I * π * (k + 1) / m) = I ^ (m - 1) := by
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
@@ -66,7 +71,7 @@ private theorem exp_sum_pi_div {m : ℕ} (hm : 0 < m) :
     linear_combination (I * π / 2) * hgauss
   rw [Nat.add_sub_cancel, hsum, exp_natCast_mul, exp_pi_div_two_mul_I]
 
-/-- With `ω = e^(2πi/m)`: `1 - ω^(k+1) = -2i e^(iπ(k+1)/m) sin(π(k + 1)/m)`. -/
+/-- With $`\omega = e^{2\pi i/m}`: $`1 - \omega^{k+1} = -2i e^{i\pi(k+1)/m} \sin(\pi(k + 1)/m)`. -/
 private theorem one_sub_root_eq_sin {m k : ℕ} (hm : 0 < m) :
     (1 : ℂ) - exp (2 * π * I / m) ^ (k + 1) =
       -2 * I * exp (I * π * (k + 1) / m) * (Real.sin (π * (k + 1 : ℝ) / m) : ℂ) := by
@@ -85,7 +90,7 @@ private theorem one_sub_root_eq_sin {m k : ℕ} (hm : 0 < m) :
   congr 2
   ring_nf
 
-/-- `(-2i)ⁿ iⁿ = 2ⁿ`. -/
+/-- $`(-2i)^n i^n = 2^n`. -/
 private theorem pow_neg_two_I_mul_I (n : ℕ) : (-2 * I : ℂ) ^ n * I ^ n = (2 : ℂ) ^ n := by
   rw [mul_pow, mul_assoc, ← pow_add, ← two_mul, pow_mul, I_sq, ← mul_pow]
   norm_num
@@ -94,7 +99,7 @@ end Complex
 
 namespace Real
 
-/-- `∏_{k=1}^{m-1} sin(π k / m) = m / 2^{m-1}`. Empty product when `m = 1`. -/
+/-- $`\prod_{k=1}^{m-1} \sin(\pi k / m) = m / 2^{m-1}`. Empty product when $`m = 1`. -/
 theorem prod_sin_pi_mul_div {m : ℕ} (hm : 0 < m) :
     ∏ k ∈ Ico 1 m, sin (π * k / m) = m / (2 : ℝ) ^ (m - 1) := by
   have hrange :

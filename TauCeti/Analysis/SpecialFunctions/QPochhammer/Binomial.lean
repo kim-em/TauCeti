@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.QPochhammer
 import TauCeti.RingTheory.QCalculus.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic q-binomial theorem
 
-For `‖q‖ < 1` and `‖z‖ < 1` in a complete normed field, the absolutely convergent sum of
-`(a; q)_n z^n / (q; q)_n` equals `(a z; q)_∞ / (z; q)_∞`. The two Euler expansions
+For $`\|q\| < 1` and $`\|z\| < 1` in a complete normed field, the absolutely convergent sum of
+$`(a; q)_n z^n / (q; q)_n` equals $`(a z; q)_\infty / (z; q)_\infty`. The two Euler expansions
 give the product on the right, and their Cauchy product has coefficients given by the native
 formal q-binomial identity.
 
 ## Main results
 
-* `TauCeti.summable_norm_qPochhammer_mul_pow_div_qPochhammer`: absolute summability of the
+* {forward}`TauCeti.summable_norm_qPochhammer_mul_pow_div_qPochhammer`: absolute summability of the
   q-binomial terms.
-* `TauCeti.hasSum_qPochhammer_mul_pow_div_qPochhammer` and
-  `TauCeti.tsum_qPochhammer_mul_pow_div_qPochhammer`: the general small-base identity.
+* {forward}`TauCeti.hasSum_qPochhammer_mul_pow_div_qPochhammer` and
+  {forward}`TauCeti.tsum_qPochhammer_mul_pow_div_qPochhammer`: the general small-base identity.
 
 ## References
 
-* G. Gasper and M. Rahman, *Basic Hypergeometric Series*, §1.3.
-* Axiom Math, *QSeriesLib*, `qPochhammerInf_div_qPochhammerInf_eq_tsum` uses the Cauchy-product
+* G. Gasper and M. Rahman, _Basic Hypergeometric Series_, §1.3.
+* Axiom Math, _QSeriesLib_, an auxiliary lemma of that library uses the Cauchy-product
   argument for a strongly nonarchimedean coefficient ring.
 -/
 
@@ -62,7 +65,7 @@ private theorem sum_antidiagonal_eq_qPochhammer_mul_pow_div_qPochhammer (a : �
       rw [h, div_eq_mul_inv]
       ring
 
-/-- The q-binomial series is absolutely summable for `‖q‖ < 1` and `‖z‖ < 1`. -/
+/-- The q-binomial series is absolutely summable for $`\|q\| < 1` and $`\|z\| < 1`. -/
 theorem summable_norm_qPochhammer_mul_pow_div_qPochhammer (a : 𝕜) {q z : 𝕜}
     (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
     Summable fun n : ℕ => ‖qPochhammer a q n * z ^ n / qPochhammer q q n‖ := by
@@ -73,7 +76,7 @@ theorem summable_norm_qPochhammer_mul_pow_div_qPochhammer (a : 𝕜) {q z : 𝕜
 
 variable [CompleteSpace 𝕜]
 
-/-- The absolutely convergent q-binomial expansion of `(a z; q)_∞ / (z; q)_∞`. -/
+/-- The absolutely convergent q-binomial expansion of $`(a z; q)_\infty / (z; q)_\infty`. -/
 theorem hasSum_qPochhammer_mul_pow_div_qPochhammer (a : 𝕜) {q z : 𝕜}
     (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
     HasSum (fun n : ℕ => qPochhammer a q n * z ^ n / qPochhammer q q n)
@@ -87,7 +90,7 @@ theorem hasSum_qPochhammer_mul_pow_div_qPochhammer (a : 𝕜) {q z : 𝕜}
   rw [← sum_antidiagonal_eq_qPochhammer_mul_pow_div_qPochhammer a hq z n,
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
 
-/-- The analytic q-binomial theorem for `‖q‖ < 1` and `‖z‖ < 1`. -/
+/-- The analytic q-binomial theorem for $`\|q\| < 1` and $`\|z\| < 1`. -/
 theorem tsum_qPochhammer_mul_pow_div_qPochhammer (a : 𝕜) {q z : 𝕜}
     (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
     (∑' n : ℕ, qPochhammer a q n * z ^ n / qPochhammer q q n) =

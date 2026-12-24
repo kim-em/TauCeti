@@ -15,35 +15,39 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marsden's identity
 
-For a nondecreasing knot sequence `t` and `x ∈ [t k, t n)`, Marsden's identity expands the power
-`(y - x) ^ k` in the B-splines of degree `k`:
+For a nondecreasing knot sequence $`t` and $`x \in [t k, t n)`, Marsden's identity expands the power
+$`(y - x)^k` in the B-splines of degree $`k`:
 
-`(y - x) ^ k = ∑_{i < n} ψ_{i,k}(y) N_{i,k}(x)`,
-where `ψ_{i,k}(y) = (y - t (i + 1)) ⋯ (y - t (i + k))`.
+$`(y - x)^k = \sum_{i < n} \psi_{i,k}(y) N_{i,k}(x)`,
+where $`\psi_{i,k}(y) = (y - t (i + 1)) \cdots (y - t (i + k))`.
 
-Comparing coefficients of `y ^ k` recovers the partition of unity `TauCeti.sum_bSpline_eq_one`,
-and comparing the other coefficients shows that every polynomial of degree at most `k` is a
-combination of B-splines on `[t k, t n)`. The identity is the input to the de Boor–Fix dual
-functionals (`TauCeti.deBoorFix_bSpline`), and through them to the linear independence of
-B-splines.
+Comparing coefficients of $`y^k` recovers the partition of unity {name}`TauCeti.sum_bSpline_eq_one`,
+and comparing the other coefficients shows that every polynomial of degree at most $`k` is a
+combination of B-splines on $`[t_k, t_n)`. The identity is the input to the de Boor–Fix dual
+functionals
+({name (scope := "TauCeti.Analysis.Spline.BSpline.DeBoorFix")}`TauCeti.deBoorFix_bSpline`), and
+through them to the linear independence of B-splines.
 
 ## Main results
 
-* `TauCeti.marsden_identity`: Marsden's identity.
-* `TauCeti.marsden_identity_of_mem_Ico`: on a knot interval `[t l, t (l + 1))` with `k ≤ l`, only
-  the `k + 1` B-splines `N_{l-k,k}, …, N_{l,k}` contribute.
-* `TauCeti.marsden_identity_bSplinePoly`: the same identity between polynomials, for the
-  polynomial pieces of these B-splines on `[t l, t (l + 1))`.
+* {forward}`TauCeti.marsden_identity`: Marsden's identity.
+* {forward}`TauCeti.marsden_identity_of_mem_Ico`: on a knot interval $`[t(l), t(l + 1))` with
+  $`k \le l`, only the $`k + 1` B-splines $`N_{l-k,k}, \ldots, N_{l,k}` contribute.
+* {forward}`TauCeti.marsden_identity_bSplinePoly`: the same identity between polynomials, for the
+  polynomial pieces of these B-splines on $`[t(l), t(l + 1))`.
 
 ## References
 
-* L. L. Schumaker, *Spline Functions: Basic Theory*, 3rd ed., Cambridge University Press, 2007,
+* L. L. Schumaker, _Spline Functions: Basic Theory_, 3rd ed., Cambridge University Press, 2007,
   Theorem 4.21.
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 5, (3.6).
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 5, (3.6).
 -/
 
 public section
@@ -54,8 +58,9 @@ open Polynomial Set
 
 namespace TauCeti
 
-/-- The two Cox–de Boor contributions of `N_{i,k}` to the sum in Marsden's identity in degree
-`k + 1` combine to `(y - x) c N_{i,k}(x)`, where `c` is the common factor `ψ_{i,k}(y)`. -/
+/-- The two Cox–de Boor contributions of $`N_{i,k}` to the sum in Marsden's identity in degree
+$`k + 1` combine to $`(y - x) c N_{i,k}(x)`, where {lean}`c` is the common factor $`\psi_{i,k}(y)`.
+-/
 private theorem marsden_step {t : ℕ → ℝ} (ht : Monotone t) (k i : ℕ) (x y c : ℝ) :
     (c * (y - t (i + k + 1)) * (x - t i) + (y - t i) * c * (t (i + k + 1) - x)) /
         (t (i + k + 1) - t i) * bSpline t k i x =
@@ -67,9 +72,9 @@ private theorem marsden_step {t : ℕ → ℝ} (ht : Monotone t) (k i : ℕ) (x 
   · rw [bSpline_eq_zero_of_notMem ht k i hi]
     ring
 
-/-- **Marsden's identity**: for a nondecreasing knot sequence and `x ∈ [t k, t n)`, the power
-`(y - x) ^ k` is the combination of the B-splines `N_{i,k}`, `i < n`, with coefficients
-`ψ_{i,k}(y) = (y - t (i + 1)) ⋯ (y - t (i + k))`. -/
+/-- *Marsden's identity*: for a nondecreasing knot sequence and $`x \in [t k, t n)`, the power
+$`(y - x)^k` is the combination of the B-splines $`N_{i,k}`, $`i < n`, with coefficients
+$`\psi_{i,k}(y) = (y - t (i + 1)) \cdots (y - t (i + k))`. -/
 theorem marsden_identity {t : ℕ → ℝ} (ht : Monotone t) {k n : ℕ} {x : ℝ}
     (hx : x ∈ Ico (t k) (t n)) (y : ℝ) :
     (y - x) ^ k =
@@ -91,8 +96,8 @@ theorem marsden_identity {t : ℕ → ℝ} (ht : Monotone t) {k n : ℕ} {x : �
       simpa only [← Nat.add_assoc, Nat.add_right_comm i 1] using
         (marsden_step ht k (i + 1) x y (∏ j ∈ Finset.Icc 1 k, (y - t (i + 1 + j)))).symm
 
-/-- **Marsden's identity on a knot interval**: for `x ∈ [t l, t (l + 1))` with `k ≤ l`, only the
-`k + 1` B-splines with indices `l - k, …, l` contribute to Marsden's identity. -/
+/-- *Marsden's identity on a knot interval*: for $`x \in [t l, t (l + 1))` with $`k \le l`, only the
+$`k + 1` B-splines with indices $`l - k, \ldots, l` contribute to Marsden's identity. -/
 theorem marsden_identity_of_mem_Ico {t : ℕ → ℝ} (ht : Monotone t) {k l : ℕ} (hkl : k ≤ l)
     {x : ℝ} (hx : x ∈ Ico (t l) (t (l + 1))) (y : ℝ) :
     (y - x) ^ k = ∑ a : Fin (k + 1),
@@ -105,9 +110,10 @@ theorem marsden_identity_of_mem_Ico {t : ℕ → ℝ} (ht : Monotone t) {k l : �
   have hi' : i + k + 1 ≤ l := by have := Finset.mem_range.1 hi; omega
   rw [bSpline_eq_zero_of_le ht k i ((ht hi').trans hx.1), mul_zero]
 
-/-- **Marsden's identity for the polynomial pieces**: on a nonempty knot interval
-`[t l, t (l + 1))` with `k ≤ l`, `(y - X) ^ k = ∑_{a ≤ k} ψ_{l-k+a,k}(y) P_{l-k+a}`, where
-`P_i = bSplinePoly t k i l` is the polynomial piece of `N_{i,k}` on that interval. -/
+/-- *Marsden's identity for the polynomial pieces*: on a nonempty knot interval $`[t(l), t(l + 1))`
+with $`k \le l`, $`(y - X)^k = \sum_{a \le k} \psi_{l-k+a,k}(y) P_{l-k+a}`, where
+$`P_i = \operatorname{bSplinePoly}(t, k, i, l)` is the polynomial piece of $`N_{i,k}` on that
+interval. -/
 theorem marsden_identity_bSplinePoly {t : ℕ → ℝ} (ht : Monotone t) {k l : ℕ}
     (hkl : k ≤ l) (hl : t l < t (l + 1)) (y : ℝ) :
     (C y - X) ^ k = ∑ a : Fin (k + 1),

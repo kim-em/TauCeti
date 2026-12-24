@@ -14,21 +14,25 @@ import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The soft maximum on finite Euclidean spaces
 
-The log-sum-exp function `TauCeti.softMaximum` has a weighted first derivative and a
-covariance Hessian (`TauCeti.iteratedFDeriv_two_softMaximum_apply`). Its coordinate entries
+The log-sum-exp function {forward}`TauCeti.softMaximum` has a weighted first derivative and a
+covariance Hessian ({forward}`TauCeti.iteratedFDeriv_two_softMaximum_apply`). Its coordinate entries
 give a nonnegative contraction under the entry condition in
-`TauCeti.sum_sum_mul_iteratedFDeriv_two_softMaximum_single_nonneg`. The finite
-log-sum-exp shift identities bound its error as an approximation to the coordinate maximum.
-The normalized exponential weights `TauCeti.softWeight` are the softmax of the scaled coordinates
-(`TauCeti.softWeight_eq_softmax`).
+{forward}`TauCeti.sum_sum_mul_iteratedFDeriv_two_softMaximum_single_nonneg`. The finite log-sum-exp
+shift identities bound its error as an approximation to the coordinate maximum. The normalized
+exponential weights {forward}`TauCeti.softWeight` are the softmax of the scaled coordinates
+({forward}`TauCeti.softWeight_eq_softmax`).
 
-The file also gives the gradient of `z ↦ log (∑ j ∈ s, exp (z j))` on `ι → ℝ` for a finite set
-`s`, with no finiteness assumption on `ι` (`Finset.hasFDerivAt_log_sum_exp`); for `s = univ` its
-weights are `TauCeti.softmax z`.
+The file also gives the gradient of $`z \mapsto \log\left(\sum_{j \in s} \exp(z(j))\right)` on
+$`\iota \to \mathbb{R}` for a finite set $`s`, with no finiteness assumption on $`\iota`
+({forward}`Finset.hasFDerivAt_log_sum_exp`); for $`s = \operatorname{univ}` its weights are
+{name}`TauCeti.softmax` applied to $`z`.
 -/
 
 public section
@@ -41,7 +45,7 @@ variable {ι : Type*} [Fintype ι]
 noncomputable def expPartition (β : ℝ) (x : EuclideanSpace ℝ ι) : ℝ :=
   ∑ i, Real.exp (β * x i)
 
-/-- `expPartition` sums the exponentials of the scaled coordinates. -/
+/-- {name}`expPartition` sums the exponentials of the scaled coordinates. -/
 lemma expPartition_def (β : ℝ) (x : EuclideanSpace ℝ ι) :
     expPartition β x = ∑ i, Real.exp (β * x i) := by rw [expPartition.eq_def]
 
@@ -49,7 +53,7 @@ lemma expPartition_def (β : ℝ) (x : EuclideanSpace ℝ ι) :
 noncomputable def softWeight (β : ℝ) (x : EuclideanSpace ℝ ι) (i : ι) : ℝ :=
   Real.exp (β * x i) / expPartition β x
 
-/-- `softWeight` divides the coordinate exponential by the partition. -/
+/-- {name}`softWeight` divides the coordinate exponential by the partition. -/
 lemma softWeight_def (β : ℝ) (x : EuclideanSpace ℝ ι) (i : ι) :
     softWeight β x i = Real.exp (β * x i) / expPartition β x := by rw [softWeight.eq_def]
 
@@ -57,7 +61,7 @@ lemma softWeight_def (β : ℝ) (x : EuclideanSpace ℝ ι) (i : ι) :
 noncomputable def softMaximum (β : ℝ) (x : EuclideanSpace ℝ ι) : ℝ :=
   Real.log (expPartition β x) / β
 
-/-- `softMaximum` divides the log partition by the scale. -/
+/-- {name}`softMaximum` divides the log partition by the scale. -/
 lemma softMaximum_def (β : ℝ) (x : EuclideanSpace ℝ ι) :
     softMaximum β x = Real.log (expPartition β x) / β := by rw [softMaximum.eq_def]
 
@@ -114,7 +118,7 @@ private noncomputable def expSumDerivative (β : ℝ) (a : ι → ℝ) (x : Eucl
     EuclideanSpace ℝ ι →L[ℝ] ℝ :=
   ∑ i, (a i * Real.exp (β * x i) * β) • PiLp.proj (𝕜 := ℝ) (p := 2) (β := fun _ : ι ↦ ℝ) i
 
-/-- A weighted sum of scaled coordinate exponentials has derivative `expSumDerivative`. -/
+/-- A weighted sum of scaled coordinate exponentials has derivative {name}`expSumDerivative`. -/
 private lemma hasFDerivAt_expSum (β : ℝ) (a : ι → ℝ) (x : EuclideanSpace ℝ ι) :
     HasFDerivAt (fun z : EuclideanSpace ℝ ι ↦ ∑ i, a i * Real.exp (β * z i))
       (expSumDerivative β a x) x := by
@@ -169,8 +173,8 @@ lemma fderiv_softMaximum_apply {β : ℝ} (hβ : β ≠ 0) (x w : EuclideanSpace
   rw [(hasFDerivAt_softMaximum hβ x).fderiv]
   simp only [sum_apply, smul_apply, smul_eq_mul, PiLp.proj_apply]
 
-/-- The derivative of the directional derivative of `softMaximum` is the weighted
-covariance with the fixed direction, scaled by `β`. -/
+/-- The derivative of the directional derivative of {name}`softMaximum` is the weighted
+covariance with the fixed direction, scaled by {lean}`β`. -/
 lemma hasFDerivAt_fderiv_softMaximum_apply (β : ℝ) (x w : EuclideanSpace ℝ ι) :
     HasFDerivAt (fun y ↦ fderiv ℝ (softMaximum β) y w)
       (β • ((∑ i, (softWeight β x i * w i) • EuclideanSpace.proj (𝕜 := ℝ) i) -
@@ -244,7 +248,7 @@ lemma sup'_le_softMaximum [Nonempty ι] {β : ℝ} (hβ : 0 < β) (x : Euclidean
     _ ≤ Real.log (expPartition β x) := hlog
 
 /-- At nonzero scale the soft maximum is at most the largest coordinate plus
-`Real.log (Fintype.card ι) / β`. -/
+{lean}`Real.log (Fintype.card ι) / β`. -/
 lemma softMaximum_le_sup'_add_log_card_div [Nonempty ι] {β : ℝ} (hβ₀ : β ≠ 0)
     (x : EuclideanSpace ℝ ι) :
     softMaximum β x ≤ Finset.univ.sup' Finset.univ_nonempty x + Real.log (Fintype.card ι) / β := by
@@ -285,7 +289,8 @@ lemma softMaximum_le_sup'_add_log_card_div [Nonempty ι] {β : ℝ} (hβ₀ : β
           (by simpa only [Finset.card_univ] using hhi)) _
       _ = _ := hscale.symm
 
-/-- The operator norm of the soft-maximum Hessian is bounded by `2 * β` for `0 ≤ β`. -/
+/-- The operator norm of the soft-maximum Hessian is bounded by $`2 \cdot \beta` for $`0 \le \beta`.
+-/
 lemma norm_iteratedFDeriv_two_softMaximum_le {β : ℝ} (hβ : 0 ≤ β)
     (x : EuclideanSpace ℝ ι) : ‖iteratedFDeriv ℝ 2 (softMaximum β) x‖ ≤ 2 * β := by
   refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun v ↦ ?_
@@ -326,7 +331,7 @@ lemma iteratedFDeriv_two_softMaximum_apply_single
   rw [iteratedFDeriv_two_softMaximum_apply]
   by_cases hij : i = j <;> simp [PiLp.single_apply, mul_ite, hij, eq_comm]
 
-/-- Nonnegative symmetrized entry combinations `A i i + A j j - (A i j + A j i)` give a
+/-- Nonnegative symmetrized entry combinations $`A(i, i) + A(j, j) - (A(i, j) + A(j, i))` give a
 nonnegative Hessian contraction. -/
 lemma sum_sum_mul_iteratedFDeriv_two_softMaximum_single_nonneg {A : Matrix ι ι ℝ}
     (hA : ∀ i j, 0 ≤ A i i + A j j - (A i j + A j i))
@@ -358,7 +363,7 @@ lemma sum_sum_mul_iteratedFDeriv_two_softMaximum_single_nonneg {A : Matrix ι ι
   linarith only [hh]
 end TauCeti
 
-/-! ### Log-sum-exp on `ι → ℝ` -/
+/-! ## Log-sum-exp on $`\iota \to \mathbb{R}` -/
 
 namespace Finset
 
@@ -366,10 +371,12 @@ open TauCeti
 
 variable {ι : Type*}
 
-/-- **The gradient of log-sum-exp.** The derivative of `z ↦ log (∑ j ∈ s, exp (z j))` on
-`ι → ℝ` weights the coordinate projection of each `i ∈ s` by `exp (z i) / ∑ j ∈ s, exp (z j)`;
-for `s = univ` these weights are `TauCeti.softmax z`. For empty `s` the sum is `0`, so under
-Lean's convention `Real.log 0 = 0` the function is constantly zero and so is its derivative. -/
+/-- *The gradient of log-sum-exp.* The derivative of
+$`z \mapsto \log\left(\sum_{j \in s} \exp(z(j))\right)` on $`\iota \to \mathbb{R}` weights the
+coordinate projection of each $`i \in s` by $`\exp(z(i)) / \sum_{j \in s} \exp(z(j))`; for
+$`s = \operatorname{univ}` these weights are {name}`TauCeti.softmax` applied to $`z`. For empty
+{lean}`s` the sum is $`0`, so under Lean's convention {lean}`Real.log 0 = 0` the function is
+constantly zero and so is its derivative. -/
 theorem hasFDerivAt_log_sum_exp (s : Finset ι) (z : ι → ℝ) :
     HasFDerivAt (fun z : ι → ℝ ↦ Real.log (∑ j ∈ s, Real.exp (z j)))
       (∑ i ∈ s, (Real.exp (z i) / ∑ j ∈ s, Real.exp (z j)) •

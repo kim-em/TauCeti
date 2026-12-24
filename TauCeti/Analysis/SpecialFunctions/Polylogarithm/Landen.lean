@@ -11,42 +11,48 @@ import TauCeti.Algebra.Field.LinearFractional
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.DiscSeries
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landen's identity for the dilogarithm
 
-For every `w` off the cut `[1, ∞)`, that is with `1 - w` in the slit plane, the principal
+For every $`w` off the cut $`[1, \infty)`, that is with $`1 - w` in the slit plane, the principal
 dilogarithm satisfies Landen's identity
 
-`Li₂(w) + Li₂(w / (w - 1)) = -Log(1 - w)² / 2`.
+$`\operatorname{Li}_2(w) + \operatorname{Li}_2(w / (w - 1)) = -\operatorname{Log}(1 - w)^2 / 2`.
 
-The Möbius map `w ↦ w / (w - 1)` is an involution of `ℂ ∖ [1, ∞)`: it fixes `0`, and
-`1 - w / (w - 1) = (1 - w)⁻¹`, so both dilogarithms are evaluated on their principal domain. The
-identity rewrites dilogarithms of arguments of the form `w / (w - 1)`; for instance it turns the
-term `Li₂(x)` of Abel's five-term identity at `x = Z / (Z - 1)` back into `-Li₂(Z)`, up to the
-logarithmic correction `-Log(1 - Z)² / 2`.
+The Möbius map $`w \mapsto w / (w - 1)` is an involution of $`\mathbb{C} \setminus [1, \infty)`: it
+fixes $`0`, and $`1 - w / (w - 1) = (1 - w)^{-1}`, so both dilogarithms are evaluated on their
+principal domain. The identity rewrites dilogarithms of arguments of the form $`w / (w - 1)`; for
+instance it turns the term $`\operatorname{Li}_2(x)` of Abel's five-term identity at
+$`x = Z / (Z - 1)` back into $`-\operatorname{Li}_2(Z)`, up to the logarithmic correction
+$`-\operatorname{Log}(1 - Z)^2 / 2`.
 
-The hypothesis cannot be dropped. At `w = 1` the left side is `Li₂(1) + Li₂(0) = π² / 6`, since
-division by zero is zero, while the right side is `0`. For real `w > 1` both arguments lie on the
-cut, where `TauCeti.Polylog.polylog` takes its lower boundary values, and the imaginary parts of
-the two sides are `-π log (w² / (w - 1))` and `-π log (w - 1)`.
+The hypothesis cannot be dropped. At $`w = 1` the left side is
+$`\operatorname{Li}_2(1) + \operatorname{Li}_2(0) = \pi^2 / 6`, since division by zero is zero,
+while the right side is $`0`. For real $`w > 1` both arguments lie on the cut, where
+{name}`TauCeti.Polylog.polylog` takes its lower boundary values, and the imaginary parts of the two
+sides are $`-\pi \log (w^2 / (w - 1))` and $`-\pi \log (w - 1)`.
 
 ## Main results
 
-* `TauCeti.Polylog.polylog_two_add_polylog_two_div_sub_one`: Landen's identity on
-  `ℂ ∖ [1, ∞)`.
+* {forward}`TauCeti.Polylog.polylog_two_add_polylog_two_div_sub_one`: Landen's identity on
+  $`\mathbb{C} \setminus [1, \infty)`.
 
 ## Implementation notes
 
-On the open, star-convex domain `{w | 1 - w ∈ slitPlane}` the defect
-`Li₂(w) + Li₂(w / (w - 1)) + Log(1 - w)² / 2` has derivative zero, by Euler's recursion
-`w Li₂'(w) = -Log(1 - w)` and `Log((1 - w)⁻¹) = -Log(1 - w)`; at `w = 0` the derivative is read
-from `Li₂'(0) = 1`. The defect vanishes at `w = 0`.
+On the open, star-convex domain {lean}`{w : ℂ | 1 - w ∈ Complex.slitPlane}` the defect
+$`\operatorname{Li}_2(w) + \operatorname{Li}_2(w / (w - 1)) + \operatorname{Log}(1 - w)^2 / 2` has
+derivative zero, by Euler's recursion $`w \operatorname{Li}_2'(w) = -\operatorname{Log}(1 - w)` and
+$`\operatorname{Log}((1 - w)^{-1}) = -\operatorname{Log}(1 - w)`; at $`w = 0` the derivative is read
+from $`\operatorname{Li}_2'(0) = 1`. The defect vanishes at $`w = 0`.
 
 ## References
 
-* Leonard Lewin, *Polylogarithms and associated functions*, North-Holland (1981), Chapter 1.
-* Don Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and
+* Leonard Lewin, _Polylogarithms and associated functions_, North-Holland (1981), Chapter 1.
+* Don Zagier, _The dilogarithm function_, in *Frontiers in Number Theory, Physics, and
   Geometry II*, Springer (2007), Part I §1, pp. 6–7.
 -/
 
@@ -56,7 +62,7 @@ open Complex (slitPlane slitPlane_ne_zero)
 
 namespace TauCeti.Polylog
 
-/-- The defect of Landen's identity has derivative zero on `{w | 1 - w ∈ slitPlane}`. -/
+/-- The defect of Landen's identity has derivative zero on {lean}`{w | 1 - w ∈ slitPlane}`. -/
 private lemma hasDerivAt_landen_defect {w : ℂ} (hw : 1 - w ∈ slitPlane) :
     HasDerivAt (fun v : ℂ ↦ polylog 2 v + polylog 2 (v / (v - 1)) +
       Complex.log (1 - v) ^ 2 / 2) 0 w := by
@@ -89,8 +95,9 @@ private lemma hasDerivAt_landen_defect {w : ℂ} (hw : 1 - w ∈ slitPlane) :
   field_simp
   ring
 
-/-- **Landen's identity** for the dilogarithm. For every `w` off the cut `[1, ∞)`,
-`Li₂(w) + Li₂(w / (w - 1)) = -Log(1 - w)² / 2`, with Mathlib's principal logarithm. -/
+/-- *Landen's identity* for the dilogarithm. For every {lean}`w` off the cut $`[1, \infty)`,
+$`\operatorname{Li}_2(w) + \operatorname{Li}_2(w / (w - 1)) = -\operatorname{Log}(1 - w)^2 / 2`,
+with Mathlib's principal logarithm. -/
 theorem polylog_two_add_polylog_two_div_sub_one {w : ℂ} (hw : 1 - w ∈ slitPlane) :
     polylog 2 w + polylog 2 (w / (w - 1)) = -(Complex.log (1 - w) ^ 2 / 2) := by
   let F : ℂ → ℂ := fun v ↦ polylog 2 v + polylog 2 (v / (v - 1)) + Complex.log (1 - v) ^ 2 / 2

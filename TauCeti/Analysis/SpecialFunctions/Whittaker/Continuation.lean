@@ -15,52 +15,56 @@ import TauCeti.Analysis.Complex.IntegerCompl
 import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Reflection
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Tricomi.Connection
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Tricomi.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuation of Whittaker's `W_{κ,μ}` across the sheets of the logarithm
+# Continuation of Whittaker's $`W_{\kappa,\mu}` across the sheets of the logarithm
 
-Whittaker's function on the logarithmic plane, `Complex.whittakerWLog κ μ w = W_{κ,μ}(e^w)`, is
-entire in `w`, and DLMF's `W_{κ,μ}(z e^{2mπi})` is `whittakerWLog κ μ (log z + 2mπi)`. This file
-proves the two continuation formulas DLMF 13.14.12 and 13.14.13, which express it on the
-principal sheet: for every integer `m`,
+Whittaker's function on the logarithmic plane,
+$`\operatorname{whittakerWLog}(\kappa, \mu, w) = W_{\kappa,\mu}(e^w)`, is entire in $`w`, and DLMF's
+$`W_{\kappa,\mu}(z e^{2m\pi i})` is $`\operatorname{whittakerWLog}(\kappa, \mu, \log z + 2m\pi i)`.
+This file proves the two continuation formulas DLMF 13.14.12 and 13.14.13, which express it on the
+principal sheet: for every integer $`m`,
 
-`W_{κ,μ}(z e^{2mπi}) = -(-1)^m (2πi sin(2mπμ) / (sin(2πμ) Γ(½ - μ - κ))) 𝐌_{κ,μ}(z)
-  + (-1)^m e^{-2mμπi} W_{κ,μ}(z)`,
+$`W_{\kappa,\mu}(z e^{2m\pi i}) = -(-1)^m \left(\frac{2\pi i \sin(2m\pi\mu)}{\sin(2\pi\mu)\, \Gamma(\tfrac12 - \mu - \kappa)}\right) \mathbf{M}_{\kappa,\mu}(z) + (-1)^m e^{-2m\mu\pi i} W_{\kappa,\mu}(z)`,
 
-`(-1)^m W_{κ,μ}(z e^{2mπi}) = -((e^{2κπi} sin(2mπμ) + sin((2m - 2)πμ)) / sin(2πμ)) W_{κ,μ}(z)
-  - (2πi e^{κπi} sin(2mπμ) / (sin(2πμ) Γ(½ + μ - κ) Γ(½ - μ - κ))) W_{-κ,μ}(z e^{πi})`,
+$`(-1)^m W_{\kappa,\mu}(z e^{2m\pi i}) = -\left(\frac{e^{2\kappa\pi i} \sin(2m\pi\mu) + \sin((2m - 2)\pi\mu)}{\sin(2\pi\mu)}\right) W_{\kappa,\mu}(z) - \left(\frac{2\pi i e^{\kappa\pi i} \sin(2m\pi\mu)}{\sin(2\pi\mu)\, \Gamma(\tfrac12 + \mu - \kappa)\, \Gamma(\tfrac12 - \mu - \kappa)}\right) W_{-\kappa,\mu}(z e^{\pi i})`,
 
-where `𝐌_{κ,μ} = Complex.regularizedWhittakerMLog` is the regularized Whittaker function (so the
-first formula is DLMF's, whose `M_{κ,μ}(z)/Γ(1 + 2μ)` is `𝐌_{κ,μ}(z)`). Each `1 / Γ` is read as
-`0` at the poles of `Γ`.
+where $`\mathbf{M}_{\kappa,\mu} =` {name}`Complex.regularizedWhittakerMLog` is the regularized
+Whittaker function (so the first formula is DLMF's, whose $`M_{\kappa,\mu}(z)/\Gamma(1 + 2\mu)` is
+$`\mathbf{M}_{\kappa,\mu}(z)`). Each $`1 / \Gamma` is read as $`0` at the poles of $`\Gamma`.
 
-The ratios `sin(2mπμ) / sin(2πμ)` have removable singularities at the half-integers `μ`, where
-DLMF reads them as limits. Writing them as the Chebyshev polynomial values
-`U_{m-1}(cos 2πμ) = sin(2mπμ) / sin(2πμ)`, entire in `μ`, the two formulas hold for every
-`μ` (`Complex.whittakerWLog_add_int_mul_two_pi_mul_I`,
-`Complex.neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I`); the forms with sines are
-their specializations where `sin(2πμ) ≠ 0`.
+The ratios $`\sin(2m\pi\mu) / \sin(2\pi\mu)` have removable singularities at the half-integers
+$`\mu`, where DLMF reads them as limits. Writing them as the Chebyshev polynomial values
+$`U_{m-1}(\cos 2\pi\mu) = \sin(2m\pi\mu) / \sin(2\pi\mu)`, entire in $`\mu`, the two formulas hold
+for every $`\mu` ({forward}`Complex.whittakerWLog_add_int_mul_two_pi_mul_I`,
+{forward}`Complex.neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I`); the forms with sines
+are their specializations where $`\sin(2\pi\mu) \ne 0`.
 
-The first formula is Tricomi's continuation DLMF 13.2.12 (`Complex.kummerULog_add_two_pi_mul_I`)
-in Whittaker's normalization; it extends to the half-integers `μ` by continuity in `μ`. The
-second follows from the first by the connection formula DLMF 13.2.41
-(`Complex.regularizedHGFun_exp_eq_kummerULog_add`) in Whittaker's normalization,
-`𝐌_{κ,μ}(z) = e^{(κ-μ-½)πi} W_{κ,μ}(z) / Γ(½ + μ + κ) + e^{κπi} W_{-κ,μ}(z e^{πi}) / Γ(½ + μ - κ)`,
-the reflection formula for `Γ`, and the Chebyshev identity `T_m = X U_{m-1} - U_{m-2}`.
+The first formula is Tricomi's continuation DLMF 13.2.12
+({name}`Complex.kummerULog_add_two_pi_mul_I`) in Whittaker's normalization; it extends to the
+half-integers $`\mu` by continuity in $`\mu`. The second follows from the first by the connection
+formula DLMF 13.2.41 ({name}`Complex.regularizedHGFun_exp_eq_kummerULog_add`) in Whittaker's
+normalization,
+$`\mathbf{M}_{\kappa,\mu}(z) = e^{(\kappa-\mu-\frac12)\pi i} W_{\kappa,\mu}(z) / \Gamma(\tfrac12 + \mu + \kappa) + e^{\kappa\pi i} W_{-\kappa,\mu}(z e^{\pi i}) / \Gamma(\tfrac12 + \mu - \kappa)`,
+the reflection formula for $`\Gamma`, and the Chebyshev identity $`T_m = X U_{m-1} - U_{m-2}`.
 
 ## Main results
 
-* `Complex.whittakerWLog_add_int_mul_two_pi_mul_I`: DLMF 13.14.12 for all `κ`, `μ`, `w`;
-* `Complex.whittakerWLog_add_int_mul_two_pi_mul_I_of_sin_ne_zero`: its form with sines;
-* `Complex.neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I`: DLMF 13.14.13 for all `κ`,
-  `μ`, `w`;
-* `Complex.neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I_of_sin_ne_zero`: its form with
-  sines.
+* {forward}`Complex.whittakerWLog_add_int_mul_two_pi_mul_I`: DLMF 13.14.12 for all $`\kappa`,
+  $`\mu`, $`w`;
+* {forward}`Complex.whittakerWLog_add_int_mul_two_pi_mul_I_of_sin_ne_zero`: its form with sines;
+* {forward}`Complex.neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I`: DLMF 13.14.13 for all
+  $`\kappa`, $`\mu`, $`w`;
+* {forward}`Complex.neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I_of_sin_ne_zero`: its
+  form with sines.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, 13.14.12 and 13.14.13,
-  <https://dlmf.nist.gov/13.14.E12>, <https://dlmf.nist.gov/13.14.E13>.
+  {url}`https://dlmf.nist.gov/13.14.E12`, {url}`https://dlmf.nist.gov/13.14.E13`.
 -/
 
 public section
@@ -72,10 +76,10 @@ open scoped Real
 
 namespace Complex
 
-/-- DLMF 13.2.12 for Tricomi's function with the parameters `a = ½ + μ - κ`, `b = 1 + 2μ` of
-`W_{κ,μ}`, where `sin(2πμ) ≠ 0`:
-`U(a, b, e^{w+2mπi}) = -2πi e^{-2mμπi} (sin(2mπμ) / sin(2πμ)) Γ(½ - μ - κ)⁻¹ 𝐌(a, b, e^w)
-  + e^{-4mμπi} U(a, b, e^w)`. -/
+/-- DLMF 13.2.12 for Tricomi's function with the parameters $`a = \tfrac12 + \mu - \kappa`,
+$`b = 1 + 2\mu` of $`W_{\kappa,\mu}`, where $`\sin(2\pi\mu) \ne 0`:
+$`U(a, b, e^{w+2m\pi i}) = -2\pi i e^{-2m\mu\pi i} (\sin(2m\pi\mu) / \sin(2\pi\mu)) \Gamma(\tfrac12 - \mu - \kappa)^{-1} \mathbf{M}(a, b, e^w) + e^{-4m\mu\pi i} U(a, b, e^w)`.
+-/
 private theorem kummerULog_add_int_mul_two_pi_mul_I_of_sin_ne_zero (κ : ℂ) {μ : ℂ}
     (hμ : sin (2 * π * μ) ≠ 0) (w : ℂ) (m : ℤ) :
     kummerULog (1 / 2 + μ - κ) (1 + 2 * μ) (w + m * (2 * π * I)) =
@@ -113,8 +117,9 @@ private theorem kummerULog_add_int_mul_two_pi_mul_I_of_sin_ne_zero (κ : ℂ) {�
     (sin (2 * π * μ))⁻¹ * (Gamma (1 / 2 - μ - κ))⁻¹ *
       regularizedHGFun {1 / 2 + μ - κ} {1 + 2 * μ} (cexp w)) * hP
 
-/-- The Chebyshev value `U_{m-1}(cos 2πμ)` is the ratio of sines `sin(2mπμ) / sin(2πμ)`, in the
-form `U_{m-1}(cos 2πμ) sin(2πμ) = sin(2mπμ)`, valid for all `μ`. -/
+/-- The Chebyshev value $`U_{m-1}(\cos 2\pi\mu)` is the ratio of sines
+$`\sin(2m\pi\mu) / \sin(2\pi\mu)`, in the form
+$`U_{m-1}(\cos 2\pi\mu) \sin(2\pi\mu) = \sin(2m\pi\mu)`, valid for all {lean}`μ`. -/
 private theorem eval_U_sub_one_cos_mul_sin (μ : ℂ) (m : ℤ) :
     (Chebyshev.U ℂ (m - 1)).eval (cos (2 * π * μ)) * sin (2 * π * μ) = sin (2 * m * π * μ) := by
   rw [Chebyshev.U_complex_cos]
@@ -122,15 +127,15 @@ private theorem eval_U_sub_one_cos_mul_sin (μ : ℂ) (m : ℤ) :
   push_cast
   ring
 
-/-- Where `sin(2πμ) ≠ 0`, `U_{m-1}(cos 2πμ) = sin(2mπμ) / sin(2πμ)`. -/
+/-- Where $`\sin(2\pi\mu) \ne 0`, $`U_{m-1}(\cos 2\pi\mu) = \sin(2m\pi\mu) / \sin(2\pi\mu)`. -/
 private theorem eval_U_sub_one_cos {μ : ℂ} (hμ : sin (2 * π * μ) ≠ 0) (m : ℤ) :
     (Chebyshev.U ℂ (m - 1)).eval (cos (2 * π * μ)) = sin (2 * m * π * μ) / sin (2 * π * μ) :=
   eq_div_of_mul_eq hμ (eval_U_sub_one_cos_mul_sin μ m)
 
-/-- **DLMF 13.14.12** with sines, on the logarithmic plane: where `sin(2πμ) ≠ 0`, for all `κ`,
-`w` and every integer `m`,
-`W_{κ,μ}(e^{w+2mπi}) = -(-1)^m (2πi sin(2mπμ) / sin(2πμ)) Γ(½ - μ - κ)⁻¹ 𝐌_{κ,μ}(e^w)
-  + (-1)^m e^{-2mμπi} W_{κ,μ}(e^w)`. -/
+/-- *DLMF 13.14.12* with sines, on the logarithmic plane: where $`\sin(2\pi\mu) \ne 0`, for all
+{lean}`κ`, {lean}`w` and every integer {lean}`m`,
+$`W_{\kappa,\mu}(e^{w+2m\pi i}) = -(-1)^m (2\pi i \sin(2m\pi\mu) / \sin(2\pi\mu)) \Gamma(\tfrac12 - \mu - \kappa)^{-1} \mathbf{M}_{\kappa,\mu}(e^w) + (-1)^m e^{-2m\mu\pi i} W_{\kappa,\mu}(e^w)`.
+-/
 theorem whittakerWLog_add_int_mul_two_pi_mul_I_of_sin_ne_zero (κ : ℂ) {μ : ℂ}
     (hμ : sin (2 * π * μ) ≠ 0) (w : ℂ) (m : ℤ) :
     whittakerWLog κ μ (w + m * (2 * π * I)) =
@@ -155,11 +160,11 @@ theorem whittakerWLog_add_int_mul_two_pi_mul_I_of_sin_ne_zero (κ : ℂ) {μ : �
         regularizedHGFun {1 / 2 + μ - κ} {1 + 2 * μ} (cexp w) +
       cexp (-(2 * m * μ * π * I)) * kummerULog (1 / 2 + μ - κ) (1 + 2 * μ) w)) * hQ
 
-/-- **DLMF 13.14.12** on the logarithmic plane, for all `κ`, `μ`, `w` and every integer `m`:
-`W_{κ,μ}(e^{w+2mπi}) = -(-1)^m 2πi U_{m-1}(cos 2πμ) Γ(½ - μ - κ)⁻¹ 𝐌_{κ,μ}(e^w)
-  + (-1)^m e^{-2mμπi} W_{κ,μ}(e^w)`, where the Chebyshev value
-`U_{m-1}(cos 2πμ) = sin(2mπμ) / sin(2πμ)` is DLMF's ratio of sines, continued to the half-integers
-`μ`. -/
+/-- *DLMF 13.14.12* on the logarithmic plane, for all {lean}`κ`, {lean}`μ`, {lean}`w` and every
+integer {lean}`m`:
+$`W_{\kappa,\mu}(e^{w+2m\pi i}) = -(-1)^m 2\pi i U_{m-1}(\cos 2\pi\mu) \Gamma(\tfrac12 - \mu - \kappa)^{-1} \mathbf{M}_{\kappa,\mu}(e^w) + (-1)^m e^{-2m\mu\pi i} W_{\kappa,\mu}(e^w)`,
+where the Chebyshev value $`U_{m-1}(\cos 2\pi\mu) = \sin(2m\pi\mu) / \sin(2\pi\mu)` is DLMF's ratio
+of sines, continued to the half-integers {lean}`μ`. -/
 theorem whittakerWLog_add_int_mul_two_pi_mul_I (κ μ w : ℂ) (m : ℤ) :
     whittakerWLog κ μ (w + m * (2 * π * I)) =
       -((-1) ^ m * (2 * π * I) * (Chebyshev.U ℂ (m - 1)).eval (cos (2 * π * μ)) *
@@ -192,8 +197,8 @@ theorem whittakerWLog_add_int_mul_two_pi_mul_I (κ μ w : ℂ) (m : ℤ) :
   rw [whittakerWLog_add_int_mul_two_pi_mul_I_of_sin_ne_zero κ hs w m, eval_U_sub_one_cos hs m]
 
 /-- The connection formula DLMF 13.2.41, upper sign, in Whittaker's normalization:
-`𝐌_{κ,μ}(e^w) = e^{-(½+μ-κ)πi} Γ(½ + μ + κ)⁻¹ W_{κ,μ}(e^w)
-  + e^{κπi} Γ(½ + μ - κ)⁻¹ W_{-κ,μ}(e^{w+πi})`. -/
+$`\mathbf{M}_{\kappa,\mu}(e^w) = e^{-(\frac12+\mu-\kappa)\pi i} \Gamma(\tfrac12 + \mu + \kappa)^{-1} W_{\kappa,\mu}(e^w) + e^{\kappa\pi i} \Gamma(\tfrac12 + \mu - \kappa)^{-1} W_{-\kappa,\mu}(e^{w+\pi i})`.
+-/
 private theorem regularizedWhittakerMLog_eq_whittakerWLog_add (κ μ w : ℂ) :
     regularizedWhittakerMLog κ μ w =
       cexp (-((1 / 2 + μ - κ) * π * I)) * (Gamma (1 / 2 + μ + κ))⁻¹ * whittakerWLog κ μ w +
@@ -221,9 +226,9 @@ private theorem regularizedWhittakerMLog_eq_whittakerWLog_add (κ μ w : ℂ) :
     ((Gamma (1 / 2 + μ - κ))⁻¹ * kummerULog (1 / 2 + μ + κ) (1 + 2 * μ) (w + π * I) *
       cexp ((1 / 2 + μ) * w)) * (cexp ((1 / 2 + μ + κ) * π * I) * hx + cexp (-(-cexp w) / 2) * hy)
 
-/-- The coefficient of `W_{κ,μ}` in DLMF 13.14.13: with `c = cos 2πμ`,
-`2πi U_{m-1}(c) e^{-(½+μ-κ)πi} Γ(½ - μ - κ)⁻¹ Γ(½ + μ + κ)⁻¹
-  = e^{2κπi} U_{m-1}(c) + U_{m-2}(c) + e^{-2mμπi}`. -/
+/-- The coefficient of $`W_{\kappa,\mu}` in DLMF 13.14.13: with $`c = \cos 2\pi\mu`,
+$`2\pi i U_{m-1}(c) e^{-(\frac12+\mu-\kappa)\pi i} \Gamma(\tfrac12 - \mu - \kappa)^{-1} \Gamma(\tfrac12 + \mu + \kappa)^{-1} = e^{2\kappa\pi i} U_{m-1}(c) + U_{m-2}(c) + e^{-2m\mu\pi i}`.
+-/
 private theorem two_pi_mul_I_mul_eval_U_mul_cexp_mul_inv_Gamma (κ μ : ℂ) (m : ℤ) :
     2 * π * I * (Chebyshev.U ℂ (m - 1)).eval (cos (2 * π * μ)) *
         cexp (-((1 / 2 + μ - κ) * π * I)) *
@@ -271,12 +276,12 @@ private theorem two_pi_mul_I_mul_eval_U_mul_cexp_mul_inv_Gamma (κ μ : ℂ) (m 
     I * hS + (S₁ * cexp (-((1 / 2 + μ - κ) * π * I)) *
       (cexp (-(π * (1 / 2 + μ + κ)) * I) - cexp (π * (1 / 2 + μ + κ) * I))) * I_sq
 
-/-- **DLMF 13.14.13** on the logarithmic plane, for all `κ`, `μ`, `w` and every integer `m`:
-`(-1)^m W_{κ,μ}(e^{w+2mπi}) = -(e^{2κπi} U_{m-1}(cos 2πμ) + U_{m-2}(cos 2πμ)) W_{κ,μ}(e^w)
-  - 2πi e^{κπi} U_{m-1}(cos 2πμ) Γ(½ + μ - κ)⁻¹ Γ(½ - μ - κ)⁻¹ W_{-κ,μ}(e^{w+πi})`, where the
-Chebyshev values `U_{m-1}(cos 2πμ) = sin(2mπμ) / sin(2πμ)` and
-`U_{m-2}(cos 2πμ) = sin((2m - 2)πμ) / sin(2πμ)` are DLMF's ratios of sines, continued to the
-half-integers `μ`. -/
+/-- *DLMF 13.14.13* on the logarithmic plane, for all {lean}`κ`, {lean}`μ`, {lean}`w` and every
+integer {lean}`m`:
+$`(-1)^m W_{\kappa,\mu}(e^{w+2m\pi i}) = -(e^{2\kappa\pi i} U_{m-1}(\cos 2\pi\mu) + U_{m-2}(\cos 2\pi\mu)) W_{\kappa,\mu}(e^w) - 2\pi i e^{\kappa\pi i} U_{m-1}(\cos 2\pi\mu) \Gamma(\tfrac12 + \mu - \kappa)^{-1} \Gamma(\tfrac12 - \mu - \kappa)^{-1} W_{-\kappa,\mu}(e^{w+\pi i})`,
+where the Chebyshev values $`U_{m-1}(\cos 2\pi\mu) = \sin(2m\pi\mu) / \sin(2\pi\mu)` and
+$`U_{m-2}(\cos 2\pi\mu) = \sin((2m - 2)\pi\mu) / \sin(2\pi\mu)` are DLMF's ratios of sines,
+continued to the half-integers {lean}`μ`. -/
 theorem neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I (κ μ w : ℂ) (m : ℤ) :
     (-1) ^ m * whittakerWLog κ μ (w + m * (2 * π * I)) =
       -(cexp (2 * κ * π * I) * (Chebyshev.U ℂ (m - 1)).eval (cos (2 * π * μ)) +
@@ -296,11 +301,10 @@ theorem neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I (κ μ w : ℂ) 
       cexp (-(2 * m * μ * π * I)) * whittakerWLog κ μ w) * hP -
     whittakerWLog κ μ w * two_pi_mul_I_mul_eval_U_mul_cexp_mul_inv_Gamma κ μ m
 
-/-- **DLMF 13.14.13** with sines, on the logarithmic plane: where `sin(2πμ) ≠ 0`, for all `κ`,
-`w` and every integer `m`,
-`(-1)^m W_{κ,μ}(e^{w+2mπi}) =
-  -((e^{2κπi} sin(2mπμ) + sin((2m - 2)πμ)) / sin(2πμ)) W_{κ,μ}(e^w)
-  - 2πi e^{κπi} (sin(2mπμ) / sin(2πμ)) Γ(½ + μ - κ)⁻¹ Γ(½ - μ - κ)⁻¹ W_{-κ,μ}(e^{w+πi})`. -/
+/-- *DLMF 13.14.13* with sines, on the logarithmic plane: where $`\sin(2\pi\mu) \ne 0`, for all
+{lean}`κ`, {lean}`w` and every integer {lean}`m`,
+$`(-1)^m W_{\kappa,\mu}(e^{w+2m\pi i}) = -((e^{2\kappa\pi i} \sin(2m\pi\mu) + \sin((2m - 2)\pi\mu)) / \sin(2\pi\mu)) W_{\kappa,\mu}(e^w) - 2\pi i e^{\kappa\pi i} (\sin(2m\pi\mu) / \sin(2\pi\mu)) \Gamma(\tfrac12 + \mu - \kappa)^{-1} \Gamma(\tfrac12 - \mu - \kappa)^{-1} W_{-\kappa,\mu}(e^{w+\pi i})`.
+-/
 theorem neg_one_zpow_mul_whittakerWLog_add_int_mul_two_pi_mul_I_of_sin_ne_zero (κ : ℂ) {μ : ℂ}
     (hμ : sin (2 * π * μ) ≠ 0) (w : ℂ) (m : ℤ) :
     (-1) ^ m * whittakerWLog κ μ (w + m * (2 * π * I)) =

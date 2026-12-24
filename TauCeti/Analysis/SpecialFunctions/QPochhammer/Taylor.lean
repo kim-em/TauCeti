@@ -11,23 +11,27 @@ public import TauCeti.Analysis.Analytic.TaylorSeries
 public import TauCeti.RingTheory.QCalculus.FormalProgression
 import TauCeti.Analysis.Complex.Taylor.Basic
 import TauCeti.Analysis.SpecialFunctions.QPochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor series of q-Pochhammer products
 
-The finite q-Pochhammer product `(a; q)_n` of analytic functions is analytic, and its Taylor series
+The finite q-Pochhammer product $`(a; q)_n` of analytic functions is analytic, and its Taylor series
 is the finite q-Pochhammer product of their Taylor series. On the unit disc the infinite products
-`(z^r; z^d)_∞` are locally uniform limits of their finite products, so their Taylor series at `0`
-are the coefficientwise limits of those of `(z^r; z^d)_N`: the formal residue products.
+$`(z^r; z^d)_\infty` are locally uniform limits of their finite products, so their Taylor series at
+$`0` are the coefficientwise limits of those of $`(z^r; z^d)_N`: the formal residue products.
 
 ## Main results
 
-* `AnalyticAt.qPochhammer`: `(a; q)_n` is analytic where `a` and `q` are.
-* `TauCeti.taylorSeries_qPochhammer`: the Taylor series of `(a; q)_n` for analytic `a` and `q`.
-* `TauCeti.differentiableOn_prod_tprod_one_sub_pow_mul_pow`: `∏_{r ∈ s} (z^r; z^d)_∞` is
-  holomorphic on the unit disc.
-* `TauCeti.taylorSeries_prod_tprod_one_sub_pow_mul_pow`: the Taylor series at `0` of
-  `∏_{r ∈ s} (z^r; z^d)_∞` is the formal residue product.
+* {forward}`AnalyticAt.qPochhammer`: $`(a; q)_n` is analytic where $`a` and $`q` are.
+* {forward}`TauCeti.taylorSeries_qPochhammer`: the Taylor series of $`(a; q)_n` for analytic $`a`
+  and $`q`.
+* {forward}`TauCeti.differentiableOn_prod_tprod_one_sub_pow_mul_pow`:
+  $`\prod_{r \in s} (z^r; z^d)_\infty` is holomorphic on the unit disc.
+* {forward}`TauCeti.taylorSeries_prod_tprod_one_sub_pow_mul_pow`: the Taylor series at $`0` of
+  $`\prod_{r \in s} (z^r; z^d)_\infty` is the formal residue product.
 -/
 
 public section
@@ -51,7 +55,7 @@ theorem _root_.AnalyticAt.qPochhammer (ha : AnalyticAt 𝕜 a z₀) (hq : Analyt
     simp only [qPochhammer_succ]
     exact ih.mul (analyticAt_const.sub (ha.mul (hq.pow n)))
 
-/-- The Taylor series of the finite q-Pochhammer product `(a; q)_n` of analytic functions is the
+/-- The Taylor series of the finite q-Pochhammer product $`(a; q)_n` of analytic functions is the
 finite q-Pochhammer product of their Taylor series. -/
 @[simp]
 theorem taylorSeries_qPochhammer (ha : AnalyticAt 𝕜 a z₀) (hq : AnalyticAt 𝕜 q z₀) (n : ℕ) :
@@ -75,7 +79,7 @@ end Analytic
 
 section Disc
 
-/-- The single-progression product `(z^r; z^d)_∞` is holomorphic on the unit disc. -/
+/-- The single-progression product $`(z^r; z^d)_\infty` is holomorphic on the unit disc. -/
 private theorem differentiableOn_tprod_one_sub_pow_mul_pow (r : ℕ) (d : ℕ+) :
     DifferentiableOn ℂ (fun z : ℂ ↦ ∏' n : ℕ, (1 - z ^ r * (z ^ (d : ℕ)) ^ n)) (ball 0 1) :=
   differentiableOn_tprod_one_sub_mul_pow isOpen_ball (by fun_prop) (by fun_prop)
@@ -94,15 +98,15 @@ private theorem taylorSeries_tprod_one_sub_pow_mul_pow (r : ℕ) (d : ℕ+) :
     taylorSeries_pow_id, coeff_formalQPochhammerResidueProduct_eq_prod_qPochhammer {r} d
       (hN.trans_le (Nat.le_mul_of_pos_left N d.pos)), prod_singleton]
 
-/-- The product `∏_{r ∈ s} (z^r; z^d)_∞` is holomorphic on the unit disc. -/
+/-- The product $`\prod_{r \in s} (z^r; z^d)_\infty` is holomorphic on the unit disc. -/
 theorem differentiableOn_prod_tprod_one_sub_pow_mul_pow (s : Finset ℕ) (d : ℕ+) :
     DifferentiableOn ℂ (fun z : ℂ ↦ ∏ r ∈ s, ∏' n : ℕ, (1 - z ^ r * (z ^ (d : ℕ)) ^ n))
       (ball 0 1) :=
   DifferentiableOn.fun_finsetProd fun r _ ↦ differentiableOn_tprod_one_sub_pow_mul_pow r d
 
-/-- **Taylor series of a residue product.** The Taylor series at `0` of the holomorphic function
-`∏_{r ∈ s} (z^r; z^d)_∞ = ∏_{r ∈ s} ∏_{n ≥ 0} (1 - z^(r + d n))` on the unit disc is the formal
-residue product `∏_{r ∈ s} ∏_{n ≥ 0} (1 - X^(r + d n))`. -/
+/-- *Taylor series of a residue product.* The Taylor series at $`0` of the holomorphic function
+$`\prod_{r \in s} (z^r; z^d)_\infty = \prod_{r \in s} \prod_{n \ge 0} (1 - z^{r + d n})` on the unit
+disc is the formal residue product $`\prod_{r \in s} \prod_{n \ge 0} (1 - X^{r + d n})`. -/
 theorem taylorSeries_prod_tprod_one_sub_pow_mul_pow (s : Finset ℕ) (d : ℕ+) :
     taylorSeries (fun z : ℂ ↦ ∏ r ∈ s, ∏' n : ℕ, (1 - z ^ r * (z ^ (d : ℕ)) ^ n)) 0 =
       formalQPochhammerResidueProduct ℂ s d := by

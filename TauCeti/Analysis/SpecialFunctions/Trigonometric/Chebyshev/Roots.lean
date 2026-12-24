@@ -9,36 +9,45 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExt
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chebyshev points of the first kind
 
-The Chebyshev points of the first kind are `chebyshevRoot n i = cos ((2 i + 1) π / (2 n))`. For
-`i < n` they are the `n` zeros of the Chebyshev polynomial `T n`, they are distinct, and they lie
-in `[-1, 1]`.
+The Chebyshev points of the first kind are
+$`\operatorname{chebyshevRoot}(n, i) = \cos((2 i + 1) \pi / (2 n))`. For $`i < n` they are the $`n`
+zeros of the Chebyshev polynomial $`T_n`, they are distinct, and they lie in $`[-1, 1]`.
 
-These points are not Mathlib's `Polynomial.Chebyshev.node n i = cos (i π / n)`, which are the
-extreme points of `T n` on `[-1, 1]`.
+These points are not Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal")}`Polynomial.Chebyshev.node`
+points $`\operatorname{node}(n, i) = \cos(i \pi / n)`, which are the extreme points of $`T_n` on
+$`[-1, 1]`.
 
 ## Main declarations
 
-* `TauCeti.chebyshevRoot`: the Chebyshev points of the first kind.
-* `TauCeti.eval_T_real_chebyshevRoot`: for `n ≠ 0`, every `chebyshevRoot n i` is a zero of
-  `T n`.
-* `TauCeti.chebyshevRoot_injOn`: the points `chebyshevRoot n i`, `i < n`, are distinct.
-* `TauCeti.chebyshevRoot_mem_Icc`: every `chebyshevRoot n i` lies in `[-1, 1]`.
-* `TauCeti.two_mul_add_one_mul_pi_div_four_mul_mem_Ioo`: for `i < n`, the half angle
-  `(2 i + 1) π / (4 n)` lies in `(0, π / 2)`.
-* `TauCeti.roots_T_real_eq_map_chebyshevRoot`: the roots of `T n` over `ℝ` are the points
-  `chebyshevRoot n i`, `i < n`, each with multiplicity one.
-* `TauCeti.sum_range_eval_T_real_chebyshevRoot`: discrete orthogonality, `T k` sums to zero over
-  the points `chebyshevRoot n i`, `i < n`, for `0 < k < 2 n`.
+* {forward}`TauCeti.chebyshevRoot`: the Chebyshev points of the first kind.
+* {forward}`TauCeti.eval_T_real_chebyshevRoot`: for $`n \ne 0`, every
+  {forward_lean (ns := TauCeti)}`chebyshevRoot n i` is a zero of $`T_n`.
+* {forward}`TauCeti.chebyshevRoot_injOn`: the points
+  {forward_lean (ns := TauCeti)}`chebyshevRoot n i`, $`i < n`, are distinct.
+* {forward}`TauCeti.chebyshevRoot_mem_Icc`: every {forward_lean (ns := TauCeti)}`chebyshevRoot n i`
+  lies in $`[-1, 1]`.
+* {forward}`TauCeti.two_mul_add_one_mul_pi_div_four_mul_mem_Ioo`: for $`i < n`, the half angle
+  $`(2 i + 1) \pi / (4 n)` lies in $`(0, \pi / 2)`.
+* {forward}`TauCeti.roots_T_real_eq_map_chebyshevRoot`: the roots of $`T_n` over $`\mathbb{R}` are
+  the points {forward_lean (ns := TauCeti)}`chebyshevRoot n i`, $`i < n`, each with multiplicity
+  one.
+* {forward}`TauCeti.sum_range_eval_T_real_chebyshevRoot`: discrete orthogonality, $`T_k` sums to
+  zero over the points {forward_lean (ns := TauCeti)}`chebyshevRoot n i`, $`i < n`, for
+  $`0 < k < 2 n`.
 
 ## References
 
-The identification of the points with the roots of `T n` comes from Mathlib's
-`Polynomial.Chebyshev.roots_T_real` and `Polynomial.Chebyshev.roots_T_real_nodup` in
-`Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/RootsExtrema.lean` (Yuval Filmus).
+The identification of the points with the roots of $`T_n` comes from Mathlib's
+{name}`Polynomial.Chebyshev.roots_T_real` and {name}`Polynomial.Chebyshev.roots_T_real_nodup` in
+{module}`Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema` (Yuval Filmus).
 -/
 
 public section
@@ -49,24 +58,25 @@ namespace TauCeti
 
 open Polynomial Polynomial.Chebyshev Real
 
-/-- The Chebyshev points of the first kind: `chebyshevRoot n i = cos ((2 i + 1) π / (2 n))`.
-For `i < n` these are the `n` zeros of `T n`. -/
+/-- The Chebyshev points of the first kind:
+$`\operatorname{chebyshevRoot}(n, i) = \cos((2 i + 1) \pi / (2 n))`. For $`i < n` these are the
+{lean}`n` zeros of $`T_n`. -/
 def chebyshevRoot (n i : ℕ) : ℝ :=
   cos ((2 * i + 1) * π / (2 * n))
 
-/-- The defining formula of `chebyshevRoot`. -/
+/-- The defining formula of {name}`chebyshevRoot`. -/
 @[simp]
 theorem chebyshevRoot_def (n i : ℕ) :
     chebyshevRoot n i = cos ((2 * i + 1) * π / (2 * n)) :=
   (rfl)
 
-/-- Every Chebyshev point lies in `[-1, 1]`. -/
+/-- Every Chebyshev point lies in $`[-1, 1]`. -/
 theorem chebyshevRoot_mem_Icc (n i : ℕ) : chebyshevRoot n i ∈ Set.Icc (-1 : ℝ) 1 := by
   rw [chebyshevRoot_def]
   exact cos_mem_Icc _
 
-/-- For `i < n`, the angle `(2 i + 1) π / (4 n)`, half the angle of the Chebyshev point
-`chebyshevRoot n i`, lies in `(0, π / 2)`. -/
+/-- For $`i < n`, the angle $`(2 i + 1) \pi / (4 n)`, half the angle of the Chebyshev point
+{lean}`chebyshevRoot n i`, lies in $`(0, \pi / 2)`. -/
 theorem two_mul_add_one_mul_pi_div_four_mul_mem_Ioo {n i : ℕ} (hi : i < n) :
     (2 * i + 1) * π / (4 * n) ∈ Set.Ioo 0 (π / 2) := by
   have hn : (0 : ℝ) < n := Nat.cast_pos.mpr (by omega)
@@ -75,19 +85,19 @@ theorem two_mul_add_one_mul_pi_div_four_mul_mem_Ioo {n i : ℕ} (hi : i < n) :
   rw [div_lt_div_iff₀ (by linarith) two_pos]
   nlinarith [pi_pos]
 
-/-- The Chebyshev points `chebyshevRoot n i`, `i < n`, are distinct. -/
+/-- The Chebyshev points {forward_lean}`chebyshevRoot n i`, $`i < n`, are distinct. -/
 theorem chebyshevRoot_injOn (n : ℕ) : Set.InjOn (chebyshevRoot n) (Finset.range n) := by
   rw [funext (chebyshevRoot_def n)]
   exact (Finset.range n).nodup_map_iff_injOn.mp (roots_T_real_nodup n)
 
-/-- The roots of `T n` over `ℝ` are the Chebyshev points `chebyshevRoot n i`, `i < n`, each with
-multiplicity one. -/
+/-- The roots of $`T_n` over $`\mathbb{R}` are the Chebyshev points
+{forward_lean}`chebyshevRoot n i`, $`i < n`, each with multiplicity one. -/
 theorem roots_T_real_eq_map_chebyshevRoot (n : ℕ) :
     (T ℝ n).roots = (Multiset.range n).map (chebyshevRoot n) := by
   rw [roots_T_real, ← funext (chebyshevRoot_def n),
     Finset.image_val_of_injOn (chebyshevRoot_injOn n), Finset.range_val]
 
-/-- For `n ≠ 0`, every Chebyshev point `chebyshevRoot n i` is a zero of `T n`. -/
+/-- For $`n \ne 0`, every Chebyshev point {lean}`chebyshevRoot n i` is a zero of $`T_n`. -/
 theorem eval_T_real_chebyshevRoot {n : ℕ} (hn : n ≠ 0) (i : ℕ) :
     (T ℝ n).eval (chebyshevRoot n i) = 0 := by
   rw [chebyshevRoot_def, T_real_cos, cos_eq_zero_iff]
@@ -96,8 +106,8 @@ theorem eval_T_real_chebyshevRoot {n : ℕ} (hn : n ≠ 0) (i : ℕ) :
   push_cast
   ring
 
-/-- **Discrete orthogonality of the Chebyshev polynomials.** For `0 < k < 2 n`, the values of
-`T k` at the `n` Chebyshev points `chebyshevRoot n i`, `i < n`, sum to zero. -/
+/-- *Discrete orthogonality of the Chebyshev polynomials.* For $`0 < k < 2 n`, the values of $`T_k`
+at the {lean}`n` Chebyshev points {forward_lean}`chebyshevRoot n i`, $`i < n`, sum to zero. -/
 theorem sum_range_eval_T_real_chebyshevRoot {n k : ℕ} (hk₀ : k ≠ 0) (hk : k < 2 * n) :
     ∑ i ∈ Finset.range n, (T ℝ k).eval (chebyshevRoot n i) = 0 := by
   -- With `θ = k π / (2 n)`, `2 sin θ · T k (chebyshevRoot n i) = sin ((2 i + 2) θ) - sin (2 i θ)`

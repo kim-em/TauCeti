@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotated dilations and their commutators
 
 The off-diagonal entries of the rotated dilation specialize
-`Matrix.SpecialLinearGroup.trace_commutatorElement_dilation` to the
-formula `Matrix.SpecialLinearGroup.trace_commutatorElement_dilation_conj_rotation_dilation`.
+{name}`Matrix.SpecialLinearGroup.trace_commutatorElement_dilation` to the formula
+{forward}`Matrix.SpecialLinearGroup.trace_commutatorElement_dilation_conj_rotation_dilation`.
 
-This calculation is used in PaperLib's CollarInequality.lean under Apache 2.0.
-[Public adaptation](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Geometry/Hyperbolic/CollarInequality.lean#L485-L501),
-[original file](https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Geometry/Hyperbolic/CollarInequality.lean).
+This calculation is used in PaperLib's CollarInequality.lean under Apache 2.0. [Public
+adaptation](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/PaperLib/Geometry/Hyperbolic/CollarInequality.lean#L485-L501),
+[original
+file](https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Geometry/Hyperbolic/CollarInequality.lean).
 -/
 
 public section

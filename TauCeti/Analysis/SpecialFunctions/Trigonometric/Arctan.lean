@@ -13,43 +13,55 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.Order.Hom.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complementary arctangents at the corners of a rectangle, and bounds on `arctan`
+# Complementary arctangents at the corners of a rectangle, and bounds on
+{forward_lean (ns := Real)}`arctan`
 
-Mathlib's `Real.arctan_inv_of_pos` gives `arctan x⁻¹ = π / 2 - arctan x`; the quotient form
-`arctan (u / v) + arctan (v / u) = π / 2` that occurs when the two legs of a right angle are named
-separately is not stated there.
+Mathlib's {name}`Real.arctan_inv_of_pos` gives
+{forward_lean (ns := Real)}`arctan x⁻¹ = π / 2 - arctan x`; the quotient form
+{forward_lean (ns := Real)}`arctan (u / v) + arctan (v / u) = π / 2` that occurs when the two legs
+of a right angle are named separately is not stated there.
 
 ## Main results
 
-* `Real.tanPartialHomeomorph_source`, `Real.tanPartialHomeomorph_target`: the source
-  `Ioo (-(π / 2)) (π / 2)` and target `univ` of Mathlib's `Real.tanPartialHomeomorph`.
-* `Real.tanOrderIso_apply`, `Real.coe_tanOrderIso_symm`: Mathlib's `Real.tanOrderIso` evaluates
-  to `tan`, and its inverse to `arctan`.
-* `Real.abs_tan_lt_one`, `Real.abs_tan_le_one`: `|tan t| < 1` for `|t| < π / 4`, and `|tan t| ≤ 1`
-  for `|t| ≤ π / 4`.
-* `Real.abs_arctan_lt_pi_div_two`: `|arctan x| < π / 2`, the two bounds of `Real.arctan_mem_Ioo`
-  in absolute-value form, as used to dominate integrals of `arctan`.
-* `Real.isOpenEmbedding_arctan`: `arctan` is an open embedding.
-* `Real.abs_arctan_sub_self_le`: `|arctan x - x| ≤ |x| ^ 3`, the cubic remainder of the first-order
-  Taylor approximation `arctan x ≈ x`, with constant `1`.
-* `Real.self_sub_cube_div_three_le_arctan`: the lower Taylor bound `x - x³ / 3 ≤ arctan x`
-  for `0 ≤ x`.
-* `Real.norm_div_add_one_sub_arctan_le`, `Real.summable_div_add_one_sub_arctan`: a cubic bound
-  and summability for `η/(n + 1) − arctan(η/(n + 1))`.
-* `Real.arctan_div_add_arctan_div`: the quotient form of the complementary-angle law.
-* `Real.sin_two_mul_arctan`: `sin (2 arctan x) = 2 x / (1 + x²)`.
-* `Real.exists_int_eq_arctan_tan_add`: where `cos t ≠ 0`, `t = arctan (tan t) + k π` for an
-  integer `k`.
-* `Real.tendsto_arctan_div_nhdsGT_zero`: `arctan (c / η) → (π / 2) * sign c` as `η → 0⁺`.
-* `Real.tendsto_arctan_div_of_tendsto_nhdsGT_zero`: along any filter, `arctan (f / g) → (π / 2) *
-  sign c` when `f → c ≠ 0` and `g → 0⁺`.
-* `TauCeti.arctan_corner_sum_eq_two_mul_pi_mul_I`: the four corner angles of a rectangle straddling
-  the imaginary axis sum to a full turn.
-* `TauCeti.exists_contDiff_range_eq_ball_surjective_fderiv`: the coordinatewise rescaled arctangent
-  `s ↦ (2 ε / π) arctan (s i)` is an analytic map of `ι → ℝ` onto the ball `‖t‖ < ε` of the sup
-  norm whose derivative is onto at every point.
+* {forward}`Real.tanPartialHomeomorph_source`, {forward}`Real.tanPartialHomeomorph_target`: the
+  source $`(-\pi / 2, \pi / 2)` and target {lean}`(Set.univ : Set ℝ)` of Mathlib's
+  {name}`Real.tanPartialHomeomorph`.
+* {forward}`Real.tanOrderIso_apply`, {forward}`Real.coe_tanOrderIso_symm`: Mathlib's
+  {name}`Real.tanOrderIso` evaluates to $`\tan`, and its inverse to
+  {forward_lean (ns := Real)}`arctan`.
+* {forward}`Real.abs_tan_lt_one`, {forward}`Real.abs_tan_le_one`: $`|\tan t| < 1` for
+  $`|t| < \pi / 4`, and $`|\tan t| \le 1` for $`|t| \le \pi / 4`.
+* {forward}`Real.abs_arctan_lt_pi_div_two`: {forward_lean (ns := Real)}`|arctan x| < π / 2`, the two
+  bounds of {name}`Real.arctan_mem_Ioo` in absolute-value form, as used to dominate integrals of
+  {forward_lean (ns := Real)}`arctan`.
+* {forward}`Real.isOpenEmbedding_arctan`: {forward_lean (ns := Real)}`arctan` is an open embedding.
+* {forward}`Real.abs_arctan_sub_self_le`: {forward_lean (ns := Real)}`|arctan x - x| ≤ |x| ^ 3`, the
+  cubic remainder of the first-order Taylor approximation $`\operatorname{arctan}(x) \approx x`,
+  with constant $`1`.
+* {forward}`Real.self_sub_cube_div_three_le_arctan`: the lower Taylor bound
+  $`x - x^3 / 3 \le \operatorname{arctan}(x)` for $`0 \le x`.
+* {forward}`Real.norm_div_add_one_sub_arctan_le`, {forward}`Real.summable_div_add_one_sub_arctan`: a
+  cubic bound and summability for $`\eta/(n + 1) - \operatorname{arctan}(\eta/(n + 1))`.
+* {forward}`Real.arctan_div_add_arctan_div`: the quotient form of the complementary-angle law.
+* {forward}`Real.sin_two_mul_arctan`: $`\sin(2 \operatorname{arctan}(x)) = 2 x / (1 + x^2)`.
+* {forward}`Real.exists_int_eq_arctan_tan_add`: where $`\cos t \ne 0`,
+  $`t = \operatorname{arctan}(\tan t) + k(\pi)` for an integer $`k`.
+* {forward}`Real.tendsto_arctan_div_nhdsGT_zero`:
+  $`\operatorname{arctan}(c / \eta) \to (\pi / 2) \cdot \operatorname{sign}(c)` as $`\eta \to 0^+`.
+* {forward}`Real.tendsto_arctan_div_of_tendsto_nhdsGT_zero`: along any filter,
+  $`\operatorname{arctan}(f / g) \to (\pi / 2) \cdot \operatorname{sign}(c)` when $`f \to c \ne 0`
+  and $`g \to 0^+`.
+* {forward}`TauCeti.arctan_corner_sum_eq_two_mul_pi_mul_I`: the four corner angles of a rectangle
+  straddling the imaginary axis sum to a full turn.
+* {forward}`TauCeti.exists_contDiff_range_eq_ball_surjective_fderiv`: the coordinatewise rescaled
+  arctangent $`s \mapsto (2 \varepsilon / \pi) \operatorname{arctan}(s(i))` is an analytic map of
+  $`\iota \to \mathbb{R}` onto the ball $`\|t\| < \varepsilon` of the sup norm whose derivative is
+  onto at every point.
 -/
 
 public section
@@ -60,16 +72,16 @@ open scoped Real Topology
 
 namespace Real
 
-/-- The source of `Real.tanPartialHomeomorph` is `Ioo (-(π / 2)) (π / 2)`. -/
+/-- The source of {name}`Real.tanPartialHomeomorph` is {lean}`Set.Ioo (-(π / 2)) (π / 2)`. -/
 @[simp] theorem tanPartialHomeomorph_source :
     tanPartialHomeomorph.source = Set.Ioo (-(π / 2)) (π / 2) :=
   rfl
 
-/-- The target of `Real.tanPartialHomeomorph` is `univ`. -/
+/-- The target of {name}`Real.tanPartialHomeomorph` is {lean}`(Set.univ : Set ℝ)`. -/
 @[simp] theorem tanPartialHomeomorph_target : tanPartialHomeomorph.target = Set.univ :=
   rfl
 
-/-- `|tan t| < 1` for `|t| < π / 4`. -/
+/-- {lean}`|tan t| < 1` for $`|t| < \pi / 4`. -/
 theorem abs_tan_lt_one {t : ℝ} (ht : |t| < π / 4) : |tan t| < 1 := by
   obtain ⟨h₁, h₂⟩ := abs_lt.1 ht
   have := pi_pos
@@ -79,40 +91,42 @@ theorem abs_tan_lt_one {t : ℝ} (ht : |t| < π / 4) : |tan t| < 1 := by
   rw [tan_pi_div_four] at h₄
   exact abs_lt.2 ⟨h₃, h₄⟩
 
-/-- `|tan t| ≤ 1` for `|t| ≤ π / 4`. -/
+/-- {lean}`|tan t| ≤ 1` for $`|t| \le \pi / 4`. -/
 theorem abs_tan_le_one {t : ℝ} (ht : |t| ≤ π / 4) : |tan t| ≤ 1 := by
   rcases ht.lt_or_eq with h | h
   · exact (abs_tan_lt_one h).le
   · rcases eq_or_eq_neg_of_abs_eq h with rfl | rfl <;> simp
 
-/-- Evaluation of Mathlib's `Real.tanOrderIso`, which has no evaluation lemma there: it is `tan`.
+/-- Evaluation of Mathlib's {name}`Real.tanOrderIso`, which has no evaluation lemma there: it is
+{name}`tan`.
 -/
 @[simp] theorem tanOrderIso_apply (x : Set.Ioo (-(π / 2)) (π / 2)) :
     tanOrderIso x = tan x := by
   simp [tanOrderIso]
 
-/-- Evaluation of the inverse of `Real.tanOrderIso`: it is `arctan`, which Mathlib defines as
-this inverse. -/
+/-- Evaluation of the inverse of {name}`Real.tanOrderIso`: it is {name}`arctan`, which Mathlib
+defines as this inverse. -/
 @[simp] theorem coe_tanOrderIso_symm (x : ℝ) : (tanOrderIso.symm x : ℝ) = arctan x :=
   rfl
 
-/-- The arctangent is bounded in absolute value by `π / 2`. -/
+/-- The arctangent is bounded in absolute value by $`\pi / 2`. -/
 theorem abs_arctan_lt_pi_div_two (x : ℝ) : |arctan x| < π / 2 :=
   abs_lt.2 (arctan_mem_Ioo x)
 
-/-- The arctangent is an open embedding of `ℝ` onto `Ioo (-(π / 2)) (π / 2)`. -/
+/-- The arctangent is an open embedding of $`\mathbb{R}` onto {lean}`Set.Ioo (-(π / 2)) (π / 2)`. -/
 theorem isOpenEmbedding_arctan : Topology.IsOpenEmbedding arctan :=
   isOpen_Ioo.isOpenEmbedding_subtypeVal.comp tanOrderIso.symm.toHomeomorph.isOpenEmbedding
 
-/-- The sine of twice the arctangent: `sin (2 arctan x) = 2 x / (1 + x²)`. -/
+/-- The sine of twice the arctangent: $`\sin(2 \operatorname{arctan}(x)) = 2 x / (1 + x^2)`. -/
 theorem sin_two_mul_arctan (x : ℝ) : sin (2 * arctan x) = 2 * x / (1 + x ^ 2) := by
   rw [sin_two_mul, sin_arctan, cos_arctan]
   calc 2 * (x / √(1 + x ^ 2)) * (1 / √(1 + x ^ 2)) = 2 * x / (√(1 + x ^ 2) * √(1 + x ^ 2)) := by
         ring
     _ = 2 * x / (1 + x ^ 2) := by rw [mul_self_sqrt (by positivity)]
 
-/-- `arctan x = x + O(|x| ^ 3)` with constant `1`: `|arctan x - x| ≤ |x| ^ 3`. By the mean value
-theorem, since `|arctan' u - 1| = u ^ 2 / (1 + u ^ 2) ≤ x ^ 2` for `|u| ≤ |x|`. -/
+/-- $`\operatorname{arctan}(x) = x + O(|x|^3)` with constant $`1`: {lean}`|arctan x - x| ≤ |x| ^ 3`.
+By the mean value theorem, since $`|\operatorname{arctan}'(u) - 1| = u^2 / (1 + u^2) \le x^2` for
+$`|u| \le |x|`. -/
 theorem abs_arctan_sub_self_le (x : ℝ) : |arctan x - x| ≤ |x| ^ 3 := by
   have hderiv : ∀ u ∈ Metric.closedBall (0 : ℝ) |x|, HasDerivWithinAt
       (fun u ↦ arctan u - u) ((1 + u ^ 2)⁻¹ - 1) (Metric.closedBall 0 |x|) u :=
@@ -131,7 +145,7 @@ theorem abs_arctan_sub_self_le (x : ℝ) : |arctan x - x| ≤ |x| ^ 3 := by
     (x := 0) (y := x) hderiv hbound (Metric.mem_closedBall_self (abs_nonneg x)) (by simp)
   simpa [pow_succ] using h
 
-/-- The cubic Taylor polynomial is a lower bound for the arctangent on `[0, ∞)`. -/
+/-- The cubic Taylor polynomial is a lower bound for the arctangent on $`[0, \infty)`. -/
 theorem self_sub_cube_div_three_le_arctan {x : ℝ} (hx : 0 ≤ x) :
     x - x ^ 3 / 3 ≤ arctan x := by
   have hd (t : ℝ) : HasDerivAt (fun u ↦ arctan u - u + u ^ 3 / 3)
@@ -150,27 +164,30 @@ theorem self_sub_cube_div_three_le_arctan {x : ℝ} (hx : 0 ≤ x) :
   simp only [arctan_zero, sub_self, zero_pow (by decide : 3 ≠ 0), zero_div, add_zero] at h
   linarith
 
-/-- The terms `η/(n + 1) − arctan(η/(n + 1))` are bounded by `|η|³/(n + 1)³`. -/
+/-- The terms $`\eta/(n + 1) - \operatorname{arctan}(\eta/(n + 1))` are bounded by
+$`|\eta|^3/(n + 1)^3`.
+-/
 theorem norm_div_add_one_sub_arctan_le (η : ℝ) (n : ℕ) :
     ‖η / ((n : ℝ) + 1) - Real.arctan (η / ((n : ℝ) + 1))‖ ≤ |η| ^ 3 / ((n : ℝ) + 1) ^ 3 := by
   rw [Real.norm_eq_abs, abs_sub_comm]
   refine (Real.abs_arctan_sub_self_le _).trans_eq ?_
   rw [abs_div, abs_of_pos (by positivity : (0 : ℝ) < (n : ℝ) + 1), div_pow]
 
-/-- The series `∑_{n≥1} (η/n − arctan(η/n))` converges. -/
+/-- The series $`\sum_{n \ge 1} (\eta/n - \operatorname{arctan}(\eta/n))` converges. -/
 theorem summable_div_add_one_sub_arctan (η : ℝ) :
     Summable fun n : ℕ => η / ((n : ℝ) + 1) - Real.arctan (η / ((n : ℝ) + 1)) :=
   .of_norm_bounded (summable_div_natCast_add_one_pow_three _) (norm_div_add_one_sub_arctan_le η)
 
-/-- **Complementary angles, in quotient form.**  When `u / v` is positive (for instance when `u`
-and `v` are both positive) the angles `arctan (u / v)` and `arctan (v / u)` are complementary. -/
+/-- *Complementary angles, in quotient form.* When $`u / v` is positive (for instance when {lean}`u`
+and {lean}`v` are both positive) the angles {lean}`arctan (u / v)` and {lean}`arctan (v / u)` are
+complementary. -/
 theorem arctan_div_add_arctan_div {u v : ℝ} (h : 0 < u / v) :
     arctan (u / v) + arctan (v / u) = π / 2 := by
   rw [← inv_div u v, arctan_inv_of_pos h]
   ring
 
-/-- If `f → c ≠ 0` and `g → 0⁺` along a filter `l`, then `arctan (f / g)` tends to `π / 2` times
-the sign of `c` along `l`. -/
+/-- If $`f \to c \ne 0` and $`g \to 0^+` along a filter {lean}`l`, then
+{forward_lean}`arctan (f / g)` tends to $`\pi / 2` times the sign of {lean}`c` along {lean}`l`. -/
 theorem tendsto_arctan_div_of_tendsto_nhdsGT_zero {ι : Type*} {l : Filter ι} {f g : ι → ℝ}
     {c : ℝ} (hf : Tendsto f l (𝓝 c)) (hc : c ≠ 0) (hg : Tendsto g l (𝓝[>] 0)) :
     Tendsto (fun t => arctan (f t / g t)) l (𝓝 (π / 2 * Real.sign c)) := by
@@ -183,7 +200,8 @@ theorem tendsto_arctan_div_of_tendsto_nhdsGT_zero {ι : Type*} {l : Filter ι} {
     exact (tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp
       (hf.pos_mul_atTop hc (tendsto_inv_nhdsGT_zero.comp hg))
 
-/-- As `η → 0⁺`, `arctan (c / η)` tends to `π / 2` times the sign of `c`. -/
+/-- As $`\eta \to 0^+`, {forward_lean}`arctan (c / η)` tends to $`\pi / 2` times the sign of
+{lean}`c`. -/
 theorem tendsto_arctan_div_nhdsGT_zero (c : ℝ) :
     Tendsto (fun η : ℝ => arctan (c / η)) (𝓝[>] 0) (𝓝 (π / 2 * Real.sign c)) := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -191,7 +209,7 @@ theorem tendsto_arctan_div_nhdsGT_zero (c : ℝ) :
   · exact tendsto_arctan_div_of_tendsto_nhdsGT_zero tendsto_const_nhds hc tendsto_id
 
 /-- A real number whose cosine does not vanish differs from the arctangent of its tangent by an
-integer multiple of `π`. -/
+integer multiple of $`\pi`. -/
 theorem exists_int_eq_arctan_tan_add {t : ℝ} (h : cos t ≠ 0) :
     ∃ k : ℤ, t = arctan (tan t) + k * π := by
   obtain ⟨k, hk⟩ : ∃ k : ℤ, k = ⌊t / π + 1 / 2⌋ := ⟨_, rfl⟩
@@ -217,9 +235,9 @@ end Real
 
 namespace TauCeti
 
-/-- **The corner angles of a rectangle sum to a full turn.**  For a rectangle with vertical sides at
-`-B < 0 < c` and horizontal sides at heights `±T`, the four angles subtended at the origin combine
-to `2π i`. -/
+/-- *The corner angles of a rectangle sum to a full turn.* For a rectangle with vertical sides at
+$`-B < 0 < c` and horizontal sides at heights $`\pm T`, the four angles subtended at the origin
+combine to $`2\pi i`. -/
 theorem arctan_corner_sum_eq_two_mul_pi_mul_I {c B T : ℝ} (hc : 0 < c) (hB : 0 < B)
     (hT : 0 < T) :
     2 * I * ((Real.arctan (c / T) : ℂ) - (Real.arctan (-B / T) : ℂ))
@@ -234,10 +252,11 @@ theorem arctan_corner_sum_eq_two_mul_pi_mul_I {c B T : ℝ} (hc : 0 < c) (hB : 0
   linear_combination (2 * I) * hc' + (2 * I) * hB'
 
 open scoped ContDiff in
-/-- The coordinatewise rescaled arctangent `s ↦ (2 ε / π) arctan (s i)` is an analytic map of
-`ι → ℝ` onto the ball `‖t‖ < ε` of the sup norm whose derivative is onto at every point. It turns a
-family of maps that is submersive in the parameters on that ball into one that is submersive at
-every parameter. -/
+/-- The coordinatewise rescaled arctangent
+$`s \mapsto (2 \varepsilon / \pi) \operatorname{arctan}(s(i))` is an analytic map of
+$`\iota \to \mathbb{R}` onto the ball $`\|t\| < \varepsilon` of the sup norm whose derivative is
+onto at every point. It turns a family of maps that is submersive in the parameters on that ball
+into one that is submersive at every parameter. -/
 theorem exists_contDiff_range_eq_ball_surjective_fderiv {ι : Type*} [Fintype ι] {ε : ℝ}
     (hε : 0 < ε) :
     ∃ σ : (ι → ℝ) → ι → ℝ, ContDiff ℝ ω σ ∧ Set.range σ = Metric.ball 0 ε ∧

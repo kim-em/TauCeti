@@ -6,57 +6,66 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orthogonality of the sine system on `[0, π]`
+# Orthogonality of the sine system on $`[0, \pi]`
 
-The functions `θ ↦ sin (k θ)`, for `k` a positive natural number, are pairwise orthogonal on the
-interval `[0, π]`, each of square norm `π / 2`:
+The functions $`\theta \mapsto \sin(k \theta)`, for $`k` a positive natural number, are pairwise
+orthogonal on the interval $`[0, \pi]`, each of square norm $`\pi / 2`:
 
-`∫₀^π sin (m θ) · sin (n θ) dθ = (π / 2) · δ_{mn}`.
+$`\int_0^\pi \sin(m \theta) \cdot \sin(n \theta)\, d\theta = (\pi / 2) \cdot \delta_{mn}`.
 
-This file proves that identity for all integer frequencies, where the sign-reversed mode `-m`
+This file proves that identity for all integer frequencies, where the sign-reversed mode $`-m`
 contributes a second Kronecker delta, and its normalized form, in which the system
-`√(2/π) · sin (k ·)` is orthonormal. The key computation is the single-mode integral
-`∫₀^π cos (k θ) dθ = 0` for a nonzero integer `k`, combined with the product-to-sum identity
-`2 sin x sin y = cos (x - y) - cos (x + y)`. The affine substitution `θ = π (t - a) / (b - a)`
-carries the orthogonality to the Dirichlet sine modes `sin (k π (t - a) / (b - a))` of any interval
-`[a, b]`, whose products are the separated Dirichlet eigenfunctions of a box.
+$`\sqrt{2/\pi} \cdot \sin (k \cdot)` is orthonormal. The key computation is the single-mode integral
+$`\int_0^\pi \cos(k \theta)\, d\theta = 0` for a nonzero integer $`k`, combined with the
+product-to-sum identity $`2 \sin x \sin y = \cos(x - y) - \cos(x + y)`. The affine substitution
+$`\theta = \pi (t - a) / (b - a)` carries the orthogonality to the Dirichlet sine modes
+$`\sin (k \pi (t - a) / (b - a))` of any interval $`[a, b]`, whose products are the separated
+Dirichlet eigenfunctions of a box.
 
 The cosine counterpart is recorded in the Chebyshev vocabulary, as
-`TauCeti.integral_chebyshevCosine_mul_chebyshevCosine_eq_ite`
-(`TauCeti/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Cosine/Transfer.lean`), whose
-single-mode integrals are read off `TauCeti.integral_cos_int_mul` below. The two families are
-stated separately because the sine system has square norm `π / 2` in *every* degree, while the
-degree-`0` cosine mode has square norm `π`.
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Cosine.Transfer")}`TauCeti.integral_chebyshevCosine_mul_chebyshevCosine_eq_ite`
+({module -checked}`TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Cosine.Transfer`),
+whose single-mode integrals are read off {forward}`TauCeti.integral_cos_int_mul` below. The two
+families are stated separately because the sine system has square norm $`\pi / 2` in _every_ degree,
+while the degree-$`0` cosine mode has square norm $`\pi`.
 
 ## Main results
 
-* `TauCeti.integral_cos_int_mul`: `∫₀^π cos (k θ) dθ` is `π` when the integer `k` is zero and `0`
-  otherwise.
-* `TauCeti.integral_sin_int_mul_mul_sin_int_mul`: the orthogonality relation
-  `∫₀^π sin (m θ) sin (n θ) dθ = (π / 2) · (δ_{m,n} - δ_{m,-n})` for all integers `m` and `n`.
-* `TauCeti.integral_sin_int_mul_sq` and `TauCeti.integral_cos_int_mul_sq`: `∫₀^π sin (k θ)² dθ`
-  and `∫₀^π cos (k θ)² dθ` are both `π / 2` for a nonzero integer `k`.
-* `TauCeti.integral_sin_succ_mul_sin_succ`: the same relation indexed by the positive frequencies
-  `m + 1`, where the right-hand side is a plain Kronecker delta, and
-  `TauCeti.two_div_pi_mul_integral_sin_succ_mul_sin_succ`, its normalized restatement
-  `(2/π) ∫₀^π sin ((m+1) θ) sin ((n+1) θ) dθ = δ_{mn}`, to which the character orthonormality
-  of `SU(2)` reduces (`TauCeti/RepresentationTheory/SU2/Weyl/Orthogonality.lean`).
-* `TauCeti.integral_sin_mul_sin_eq_zero_of_ne`: the orthogonality transported to an arbitrary
-  interval `[a, b]`, for its Dirichlet modes `sin (k π (t - a) / (b - a))` with distinct `k`.
+* {forward}`TauCeti.integral_cos_int_mul`: $`\int_0^\pi \cos(k \theta)\, d\theta` is $`\pi` when the
+  integer $`k` is zero and $`0` otherwise.
+* {forward}`TauCeti.integral_sin_int_mul_mul_sin_int_mul`: the orthogonality relation
+  $`\int_0^\pi \sin(m \theta) \sin(n \theta)\, d\theta = (\pi / 2) \cdot (\delta_{m,n} - \delta_{m,-n})`
+  for all integers $`m` and $`n`.
+* {forward}`TauCeti.integral_sin_int_mul_sq` and {forward}`TauCeti.integral_cos_int_mul_sq`:
+  $`\int_0^\pi \sin(k \theta)^2\, d\theta` and $`\int_0^\pi \cos(k \theta)^2\, d\theta` are both
+  $`\pi / 2` for a nonzero integer $`k`.
+* {forward}`TauCeti.integral_sin_succ_mul_sin_succ`: the same relation indexed by the positive
+  frequencies $`m + 1`, where the right-hand side is a plain Kronecker delta, and
+  {forward}`TauCeti.two_div_pi_mul_integral_sin_succ_mul_sin_succ`, its normalized restatement
+  $`(2/\pi) \int_0^\pi \sin((m+1) \theta) \sin((n+1) \theta)\, d\theta = \delta_{mn}`, to which the
+  character orthonormality of $`\operatorname{SU}(2)` reduces
+  ({module -checked}`TauCeti.RepresentationTheory.SU2.Weyl.Orthogonality`).
+* {forward}`TauCeti.integral_sin_mul_sin_eq_zero_of_ne`: the orthogonality transported to an
+  arbitrary interval $`[a, b]`, for its Dirichlet modes $`\sin (k \pi (t - a) / (b - a))` with
+  distinct $`k`.
 
 ## References
 
-The sine system on `[0, π]` is the classical Fourier sine basis; see for instance
-E. M. Stein, R. Shakarchi, *Fourier Analysis: An Introduction*, Princeton (2003), Chapter 2.
+The sine system on $`[0, \pi]` is the classical Fourier sine basis; see for instance
+E. M. Stein, R. Shakarchi, _Fourier Analysis: An Introduction_, Princeton (2003), Chapter 2.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- `∫₀^π cos (k θ) dθ` for an integer `k`: it is `π` in degree `0`, and vanishes otherwise. -/
+/-- $`\int_0^\pi \cos(k \theta)\, d\theta` for an integer {lean}`k`: it is $`\pi` in degree $`0`,
+and vanishes otherwise. -/
 theorem integral_cos_int_mul (k : ℤ) :
     ∫ θ in (0 : ℝ)..Real.pi, Real.cos ((k : ℝ) * θ) = if k = 0 then Real.pi else 0 := by
   split_ifs with hk
@@ -64,11 +73,12 @@ theorem integral_cos_int_mul (k : ℤ) :
   · simp [intervalIntegral.integral_comp_mul_left _ (Int.cast_ne_zero.mpr hk : (k : ℝ) ≠ 0),
       Real.sin_int_mul_pi]
 
-/-- **Orthogonality of the sine system on `[0, π]`.** For integers `m` and `n`,
-`∫₀^π sin (m θ) sin (n θ) dθ = (π / 2) · (δ_{m,n} - δ_{m,-n})`.
+/-- *Orthogonality of the sine system on $`[0, \pi]`.* For integers {lean}`m` and {lean}`n`,
+$`\int_0^\pi \sin(m \theta) \sin(n \theta)\, d\theta = (\pi / 2) \cdot (\delta_{m,n} - \delta_{m,-n})`.
 
-Since `θ ↦ sin (k θ)` is odd in `k`, the frequencies `m` and `-m` give the same mode up to sign;
-for `m = n = 0` the two Kronecker deltas cancel, matching the identically vanishing integrand. -/
+Since $`\theta \mapsto \sin(k \theta)` is odd in $`k`, the frequencies {lean}`m` and $`-m` give the
+same mode up to sign; for $`m = n = 0` the two Kronecker deltas cancel, matching the identically
+vanishing integrand. -/
 theorem integral_sin_int_mul_mul_sin_int_mul (m n : ℤ) :
     ∫ θ in (0 : ℝ)..Real.pi, Real.sin ((m : ℝ) * θ) * Real.sin ((n : ℝ) * θ)
       = (if m = n then Real.pi / 2 else 0) - if m = -n then Real.pi / 2 else 0 := by
@@ -85,15 +95,17 @@ theorem integral_sin_int_mul_mul_sin_int_mul (m n : ℤ) :
   simp only [sub_eq_zero, add_eq_zero_iff_eq_neg]
   split_ifs <;> ring
 
-/-- `∫₀^π sin (k θ)² dθ = π / 2` for a nonzero integer `k`: the square norm of a nonzero sine
-mode on `[0, π]`, the diagonal case of `TauCeti.integral_sin_int_mul_mul_sin_int_mul`. -/
+/-- $`\int_0^\pi \sin(k \theta)^2\, d\theta = \pi / 2` for a nonzero integer {lean}`k`: the square
+norm of a nonzero sine mode on $`[0, \pi]`, the diagonal case of
+{name}`TauCeti.integral_sin_int_mul_mul_sin_int_mul`. -/
 theorem integral_sin_int_mul_sq {k : ℤ} (hk : k ≠ 0) :
     ∫ θ in (0 : ℝ)..Real.pi, Real.sin ((k : ℝ) * θ) ^ 2 = Real.pi / 2 := by
   simp_rw [sq]
   rw [integral_sin_int_mul_mul_sin_int_mul, ite_eq_left rfl, ite_eq_right (by omega), sub_zero]
 
-/-- `∫₀^π cos (k θ)² dθ = π / 2` for a nonzero integer `k`: the square norm of a nonzero cosine
-mode on `[0, π]`, obtained from `TauCeti.integral_sin_int_mul_sq` since `cos² = 1 - sin²`. -/
+/-- $`\int_0^\pi \cos(k \theta)^2\, d\theta = \pi / 2` for a nonzero integer {lean}`k`: the square
+norm of a nonzero cosine mode on $`[0, \pi]`, obtained from {name}`TauCeti.integral_sin_int_mul_sq`
+since $`\cos^2 = 1 - \sin^2`. -/
 theorem integral_cos_int_mul_sq {k : ℤ} (hk : k ≠ 0) :
     ∫ θ in (0 : ℝ)..Real.pi, Real.cos ((k : ℝ) * θ) ^ 2 = Real.pi / 2 := by
   simp_rw [Real.cos_sq']
@@ -102,9 +114,10 @@ theorem integral_cos_int_mul_sq {k : ℤ} (hk : k ≠ 0) :
   simp
   ring
 
-/-- The sine system indexed by its positive frequencies `m + 1`, where the sign-reversed mode of
-`TauCeti.integral_sin_int_mul_mul_sin_int_mul` is out of range and the right-hand side is a plain
-Kronecker delta: `∫₀^π sin ((m+1) θ) sin ((n+1) θ) dθ = (π / 2) · δ_{mn}`. -/
+/-- The sine system indexed by its positive frequencies $`m + 1`, where the sign-reversed mode of
+{name}`TauCeti.integral_sin_int_mul_mul_sin_int_mul` is out of range and the right-hand side is a
+plain Kronecker delta:
+$`\int_0^\pi \sin((m+1) \theta) \sin((n+1) \theta)\, d\theta = (\pi / 2) \cdot \delta_{mn}`. -/
 theorem integral_sin_succ_mul_sin_succ (m n : ℕ) :
     ∫ θ in (0 : ℝ)..Real.pi,
         Real.sin (((m : ℝ) + 1) * θ) * Real.sin (((n : ℝ) + 1) * θ)
@@ -114,13 +127,14 @@ theorem integral_sin_succ_mul_sin_succ (m n : ℕ) :
   rw [h, ite_eq_right (by omega : ¬((m : ℤ) + 1 = -((n : ℤ) + 1))), sub_zero]
   exact if_congr (by omega) rfl rfl
 
-/-- **The sine system, normalized.** With the `2/π` normalization the family
-`√(2/π) · sin ((m+1) ·)` is orthonormal on `[0, π]`:
-`(2/π) ∫₀^π sin ((m+1) θ) sin ((n+1) θ) dθ = δ_{mn}`.
+/-- *The sine system, normalized.* With the $`2/\pi` normalization the family
+$`\sqrt{2/\pi} \cdot \sin ((m+1) \cdot)` is orthonormal on $`[0, \pi]`:
+$`(2/\pi) \int_0^\pi \sin((m+1) \theta) \sin((n+1) \theta)\, d\theta = \delta_{mn}`.
 
-This is the form the character orthonormality of `SU(2)` reduces to, and
-`TauCeti.SU2.character_symPower_orthonormal_torusExp`
-(`TauCeti/RepresentationTheory/SU2/Weyl/Orthogonality.lean`) is proved by rewriting with it. -/
+This is the form the character orthonormality of $`\operatorname{SU}(2)` reduces to, and
+{name (scope := "TauCeti.RepresentationTheory.SU2.Weyl.Orthogonality")}`TauCeti.SU2.character_symPower_orthonormal_torusExp`
+({module -checked}`TauCeti.RepresentationTheory.SU2.Weyl.Orthogonality`) is proved by rewriting with
+it. -/
 theorem two_div_pi_mul_integral_sin_succ_mul_sin_succ (m n : ℕ) :
     2 / Real.pi * ∫ θ in (0 : ℝ)..Real.pi,
         Real.sin (((m : ℝ) + 1) * θ) * Real.sin (((n : ℝ) + 1) * θ)
@@ -128,10 +142,11 @@ theorem two_div_pi_mul_integral_sin_succ_mul_sin_succ (m n : ℕ) :
   rw [integral_sin_succ_mul_sin_succ]
   split_ifs <;> simp [field]
 
-/-- **Orthogonality of the Dirichlet sine modes of an interval.** For distinct natural numbers `k`
-and `l`, the modes `sin (k π (t - a) / (b - a))` and `sin (l π (t - a) / (b - a))`, which vanish at
-both ends of `[a, b]`, are orthogonal on it. The substitution `θ = π (t - a) / (b - a)` reduces
-this to `TauCeti.integral_sin_int_mul_mul_sin_int_mul` on `[0, π]`. -/
+/-- *Orthogonality of the Dirichlet sine modes of an interval.* For distinct natural numbers
+{lean}`k` and {lean}`l`, the modes $`\sin (k \pi (t - a) / (b - a))` and
+$`\sin (l \pi (t - a) / (b - a))`, which vanish at both ends of $`[a, b]`, are orthogonal on it. The
+substitution $`\theta = \pi (t - a) / (b - a)` reduces this to
+{name}`TauCeti.integral_sin_int_mul_mul_sin_int_mul` on $`[0, \pi]`. -/
 theorem integral_sin_mul_sin_eq_zero_of_ne (a b : ℝ) {k l : ℕ} (hkl : k ≠ l) :
     ∫ t in a..b, Real.sin ((k * Real.pi / (b - a)) * (t - a)) *
       Real.sin ((l * Real.pi / (b - a)) * (t - a)) = 0 := by

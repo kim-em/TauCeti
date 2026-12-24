@@ -12,36 +12,42 @@ public import TauCeti.Analysis.SpecialFunctions.Zonal.Disk.Polynomial
 import TauCeti.Analysis.SpecialFunctions.Jacobi.Orthogonality
 import TauCeti.MeasureTheory.Integral.PolarCoord
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality of the disk polynomials
 
-For `-1 < α` the disk polynomials `R^α_{p,q}` are orthogonal on the unit disc of `ℂ` for the
-probability weight `(α + 1)/π (1 - |w|²)^α`:
-`(α + 1)/π ∫_{|w|<1} R^α_{p,q}(w) conj (R^α_{p',q'}(w)) (1 - |w|²)^α dA = δ h`, with
-`h = (α + 1)/(p + q + α + 1) · p! q!/((α + 1)_p (α + 1)_q)`.
+For $`-1 < \alpha` the disk polynomials $`R^{\alpha}_{p,q}` are orthogonal on the unit disc of
+$`\mathbb{C}` for the probability weight $`(\alpha + 1)/\pi \, (1 - |w|^2)^{\alpha}`:
+$`(\alpha + 1)/\pi \int_{|w|<1} R^{\alpha}_{p,q}(w) \overline{R^{\alpha}_{p',q'}(w)} (1 - |w|^2)^{\alpha} \, dA = \delta h`,
+with $`h = (\alpha + 1)/(p + q + \alpha + 1) \cdot p! q!/((\alpha + 1)_p (\alpha + 1)_q)`.
 
 In polar coordinates the Jacobi form
-`R^α_{p,q}(w) = (n!/(α + 1)_n) P_n^{(α, |p-q|)}(2|w|² - 1) w^{p-q} (conj w)^{q-p}`, `n = min p q`,
-separates the angle from the radius: the angular integral vanishes unless `p - q = p' - q'`, and
-the radial integral is the orthogonality relation of the Jacobi polynomials `P_n^{(α, |p-q|)}` in
-the variable `t = |w|²`.
+$`R^{\alpha}_{p,q}(w) = (n!/(\alpha + 1)_n) P_n^{(\alpha, |p-q|)}(2|w|^2 - 1) w^{p-q} \overline{w}^{q-p}`,
+$`n = \min(p, q)`, separates the angle from the radius: the angular integral vanishes unless
+$`p - q = p' - q'`, and the radial integral is the orthogonality relation of the Jacobi polynomials
+$`P_n^{(\alpha, |p-q|)}` in the variable $`t = |w|^2`.
 
 ## Main results
 
-* `TauCeti.integral_diskPolynomial_mul_conj`: the orthogonality relation, with the squared norms.
+* {forward}`TauCeti.integral_diskPolynomial_mul_conj`: the orthogonality relation, with the squared
+  norms.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 2, Kluwer, 1993, §11.3.2 (4)–(6), p. 309, and §11.4.5, p. 345.
 * A. U. Klimyk and N. Ja. Vilenkin, *Representation of Lie Groups and Special Functions: Recent
   Advances*, Kluwer, 1995, Part II, Chapter 2, §2.8, (34), p. 182.
 
-The statement and the reduction to a radial integral follow B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), file `SFVK/Spheres/DiskPolynomials.lean`
-(`integral_diskPolynomial_mul_conj`, `integral_norm_sq_ball`), rewritten for `Polynomial.jacobi`
-and its orthogonality relation.
+The statement and the reduction to a radial integral follow B. Braams,
+[lean-SFVK](https://github.com/bjbraams/lean-SFVK) ({url}`https://github.com/bjbraams/lean-SFVK`),
+file SFVK/Spheres/DiskPolynomials.lean
+({forward (full := TauCeti.integral_diskPolynomial_mul_conj)}`integral_diskPolynomial_mul_conj`, the
+source's lemma on the integral of the squared norm over the ball), rewritten for
+{name}`Polynomial.jacobi` and its orthogonality relation.
 -/
 
 public section
@@ -53,9 +59,9 @@ open scoped Nat ComplexConjugate Real
 
 namespace TauCeti
 
-/-- The radial integral of the product of two disk polynomials with the same `|p - q| = d`: the
-orthogonality relation of the Jacobi polynomials `P_n^{(α, d)}` on `(0, 1)`, with real
-normalizing constants `c`, `c'`. -/
+/-- The radial integral of the product of two disk polynomials with the same $`|p - q| = d`: the
+orthogonality relation of the Jacobi polynomials $`P_n^{(\alpha, d)}` on $`(0, 1)`, with real
+normalizing constants {lean}`c`, {lean}`c'`. -/
 private theorem integral_radial_jacobi_mul_jacobi {α : ℝ} (hα : -1 < α) (d n n' : ℕ)
     (c c' : ℝ) :
     ∫ t in Ioo (0 : ℝ) 1, (((α + 1) / π * (1 - t) ^ α *
@@ -76,8 +82,8 @@ private theorem integral_radial_jacobi_mul_jacobi {α : ℝ} (hα : -1 < α) (d 
   rw [setIntegral_congr_fun measurableSet_Ioo h, integral_complex_ofReal, integral_const_mul,
     integral_jacobi_mul_jacobi_two_mul_sub_one hα (by linarith [d.cast_nonneg (α := ℝ)])]
 
-/-- The squared norm of the disk polynomial `R^α_{n+d,n}`, in terms of the Jacobi norm
-`h_n^{(α, d)}`, for `α + 1` not a nonpositive integer. -/
+/-- The squared norm of the disk polynomial $`R^{\alpha}_{n+d,n}`, in terms of the Jacobi norm
+$`h_n^{(\alpha, d)}`, for $`\alpha + 1` not a nonpositive integer. -/
 private theorem diskPolynomial_normSq_aux {α : ℝ} (hα : ∀ m : ℕ, α + 1 ≠ -m) (d n : ℕ) :
     (α + 1) / π * ((n ! : ℝ) / (ascPochhammer ℝ n).eval (α + 1)) *
         ((n ! : ℝ) / (ascPochhammer ℝ n).eval (α + 1)) *
@@ -93,9 +99,10 @@ private theorem diskPolynomial_normSq_aux {α : ℝ} (hα : ∀ m : ℕ, α + 1 
     show 2 * (n : ℝ) + α + d + 1 = 2 * n + d + α + 1 by ring]
   field_simp
 
-/-- **Orthogonality of the disk polynomials on the disc.** For `-1 < α`,
-`(α + 1)/π ∫_{|w|<1} R^α_{p,q}(w) conj (R^α_{p',q'}(w)) (1 - |w|²)^α dA` is
-`(α + 1)/(p + q + α + 1) · p! q!/((α + 1)_p (α + 1)_q)` if `(p, q) = (p', q')` and `0` otherwise. -/
+/-- *Orthogonality of the disk polynomials on the disc.* For $`-1 < \alpha`,
+$`(\alpha + 1)/\pi \int_{|w|<1} R^{\alpha}_{p,q}(w) \overline{R^{\alpha}_{p',q'}(w)} (1 - |w|^2)^{\alpha} \, dA`
+is $`(\alpha + 1)/(p + q + \alpha + 1) \cdot p! q!/((\alpha + 1)_p (\alpha + 1)_q)` if
+$`(p, q) = (p', q')` and $`0` otherwise. -/
 theorem integral_diskPolynomial_mul_conj {α : ℝ} (hα : -1 < α) (p q p' q' : ℕ) :
     ∫ w in Metric.ball (0 : ℂ) 1, (((α + 1) / π * (1 - ‖w‖ ^ 2) ^ α : ℝ) : ℂ) *
         diskPolynomial α p q w * conj (diskPolynomial α p' q' w) =

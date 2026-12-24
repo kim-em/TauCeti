@@ -10,24 +10,28 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arcsine: double-angle identities and a sine substitution
 
-For every real `s`, the double-angle sine `sin (2 * arcsin s)` equals
-`2 * s * √(1 - s²)`. Outside `[-1, 1]` both sides vanish. For `-1 ≤ s ≤ 1`,
-squaring gives the polynomial `4 * s² * (1 - s²)`.
+For every real $`s`, the double-angle sine {forward_lean (ns := Real)}`sin (2 * arcsin s)` equals
+$`2 \cdot s \cdot \sqrt{1 - s^2}`. Outside $`[-1, 1]` both sides vanish. For $`-1 \le s \le 1`,
+squaring gives the polynomial $`4 \cdot s^2 \cdot (1 - s^2)`.
 
-The arcsine also converts a bound on an angle into a bound on its sine: `|s| < arcsin c` gives
-`|sin s| < c`.
+The arcsine also converts a bound on an angle into a bound on its sine: $`|s| < \arcsin c` gives
+$`|\sin s| < c`.
 
-Inverting the sine also shows that for `0 < φ ≤ π / 2` the map `θ ↦ sin² φ / sin² θ - 1`
-sends `(0, φ)` bijectively onto `(0, ∞)`; this substitution turns Legendre's elliptic integrals into
-Carlson's symmetric integrals.
+Inverting the sine also shows that for $`0 < \varphi \le \pi / 2` the map
+$`\theta \mapsto \sin^2 \varphi / \sin^2 \theta - 1` sends $`(0, \varphi)` bijectively onto
+$`(0, \infty)`; this substitution turns Legendre's elliptic integrals into Carlson's symmetric
+integrals.
 
 ## Provenance
 
-Adapted from `ForTauCeti/Analysis/InnerProductSpace/DoubleAngle/Gram.lean` in the
+Adapted from the file ForTauCeti/Analysis/InnerProductSpace/DoubleAngle/Gram.lean in the
 [DKPS formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization),
 released under the Apache 2.0 license.
 -/
@@ -36,8 +40,9 @@ public section
 
 namespace Real
 
-/-- The double-angle identity `sin (2 * arcsin s) = 2 * s * √(1 - s²)` for all
-real `s`. When `|s| ≥ 1`, the square-root factor and both sides are zero. -/
+/-- The double-angle identity
+$`\sin(2 \cdot \operatorname{arcsin}(s)) = 2 \cdot s \cdot \sqrt{1 - s^2}` for all real {lean}`s`.
+When $`|s| \ge 1`, the square-root factor and both sides are zero. -/
 theorem sin_two_mul_arcsin {s : ℝ} :
     sin (2 * arcsin s) = 2 * s * √(1 - s ^ 2) := by
   rw [sin_two_mul, cos_arcsin]
@@ -45,15 +50,15 @@ theorem sin_two_mul_arcsin {s : ℝ} :
   · simp [sqrt_eq_zero'.2 h]
   · rw [sin_arcsin (by nlinarith) (by nlinarith)]
 
-/-- The squared double-angle sine of an angle with sine `s`, as a polynomial:
-`sin (2 arcsin s) ^ 2 = 4 s² (1 - s²)`. -/
+/-- The squared double-angle sine of an angle with sine {lean}`s`, as a polynomial:
+$`\sin(2 \arcsin s)^2 = 4 s^2 (1 - s^2)`. -/
 theorem sin_two_mul_arcsin_sq {s : ℝ} (h₀ : -1 ≤ s) (h₁ : s ≤ 1) :
     sin (2 * arcsin s) ^ 2 = 4 * s ^ 2 * (1 - s ^ 2) := by
   have hnn : (0 : ℝ) ≤ 1 - s ^ 2 := by nlinarith
   rw [sin_two_mul_arcsin, mul_pow, mul_pow, sq_sqrt hnn]
   ring
 
-/-- An angle with `|s| < arcsin c` has `|sin s| < c`. -/
+/-- An angle with {lean}`|s| < arcsin c` has {lean}`|sin s| < c`. -/
 theorem abs_sin_lt_of_abs_lt_arcsin {c s : ℝ} (hs : |s| < arcsin c) : |sin s| < c := by
   have hπ : arcsin c ≤ π / 2 := arcsin_le_pi_div_two c
   rw [abs_lt] at hs ⊢
@@ -68,8 +73,9 @@ namespace TauCeti
 
 open Real Set
 
-/-- For `0 < φ ≤ π / 2`, the substitution `θ ↦ sin² φ / sin² θ - 1` maps `(0, φ)` bijectively
-onto `(0, ∞)`. -/
+/-- For $`0 < \varphi \le \pi / 2`, the substitution
+$`\theta \mapsto \sin^2 \varphi / \sin^2 \theta - 1` maps $`(0, \varphi)` bijectively onto
+$`(0, \infty)`. -/
 theorem bijOn_sin_sq_div_sin_sq_sub_one_Ioo {φ : ℝ} (hφ0 : 0 < φ) (hφ : φ ≤ π / 2) :
     BijOn (fun θ ↦ sin φ ^ 2 / sin θ ^ 2 - 1) (Ioo 0 φ) (Ioi 0) := by
   have hs : 0 < sin φ := sin_pos_of_pos_of_lt_pi hφ0 (by linarith [pi_pos])

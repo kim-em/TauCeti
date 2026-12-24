@@ -14,27 +14,32 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.PowSign
 import TauCeti.Basic.Real.Sign
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuity of real powers
 
-For `0 ≤ p ≤ 1` the power `t ↦ t ^ p` is `p`-Hölder on `[0, ∞)` with constant one:
-`|a ^ p - b ^ p| ≤ |a - b| ^ p` for `a, b ≥ 0`. This is the subadditivity
-`(a + b) ^ p ≤ a ^ p + b ^ p` of Mathlib's `Real.rpow_add_le_add_rpow`, applied to `b` and
-`a - b`. It is the estimate showing that cone-point functions such as `‖z‖ ^ p` are `p`-Hölder.
+For $`0 \le p \le 1` the power $`t \mapsto t^p` is $`p`-Hölder on $`[0, \infty)` with constant one:
+$`|a^p - b^p| \le |a - b|^p` for $`a, b \ge 0`. This is the subadditivity
+$`(a + b)^p \le a^p + b^p` of Mathlib's {name}`Real.rpow_add_le_add_rpow`, applied to $`b` and
+$`a - b`. It is the estimate showing that cone-point functions such as $`\|z\|^p` are $`p`-Hölder.
 
-The signed powers `|x|^β sgn(x)^j` are `β`-Hölder on all of `ℝ` with constant `2`, for `β ≤ 1`
-(`TauCeti.holderWith_abs_rpow_mul_sign_pow`): on one side of the origin this is the Hölder bound
-of the cusp `|x| ^ β` (`TauCeti.holderWith_norm_rpow`), and across it both values are at most
-`|x - y|^β` in absolute value (`TauCeti.abs_abs_rpow_mul_sign_pow_le`, in
-`TauCeti.Analysis.SpecialFunctions.Pow.PowSign`). For `j = 1` this is the odd power
-`sign(x) |x| ^ β`. When `0 < β ≤ 1` it is the derivative of `|x| ^ (β + 1) / (β + 1)`, which is
-therefore `C^{1,β}`; at `β = 0` that primitive is `|x|`, which is not differentiable at `0`.
+The signed powers $`|x|^{\beta} \operatorname{sgn}(x)^j` are $`\beta`-Hölder on all of $`\mathbb{R}`
+with constant $`2`, for $`\beta \le 1` ({forward}`TauCeti.holderWith_abs_rpow_mul_sign_pow`): on one
+side of the origin this is the Hölder bound of the cusp $`|x|^{\beta}`
+({name}`TauCeti.holderWith_norm_rpow`), and across it both values are at most $`|x - y|^{\beta}` in
+absolute value ({name}`TauCeti.abs_abs_rpow_mul_sign_pow_le`, in
+{module}`TauCeti.Analysis.SpecialFunctions.Pow.PowSign`). For $`j = 1` this is the odd power
+$`\operatorname{sign}(x) |x|^{\beta}`. When $`0 < \beta \le 1` it is the derivative of
+$`|x|^{\beta + 1} / (\beta + 1)`, which is therefore $`C^{1,\beta}`; at $`\beta = 0` that primitive
+is $`|x|`, which is not differentiable at $`0`.
 
-Conversely, on a nontrivial real normed space no exponent `β > s` works for `‖x‖ ^ s`, `s ≠ 0`,
-near the origin: a function equal to `k + c ‖x‖ ^ s` with `c ≠ 0` on a neighbourhood of the
-origin is `β`-Hölder there for no `β > s` and no constant
-(`TauCeti.not_holderOnWith_of_eqOn_add_mul_norm_rpow`).
+Conversely, on a nontrivial real normed space no exponent $`\beta > s` works for $`\|x\|^s`,
+$`s \ne 0`, near the origin: a function equal to $`k + c \|x\|^s` with $`c \ne 0` on a neighbourhood
+of the origin is $`\beta`-Hölder there for no $`\beta > s` and no constant
+({forward}`TauCeti.not_holderOnWith_of_eqOn_add_mul_norm_rpow`).
 -/
 
 public section
@@ -43,7 +48,8 @@ open scoped NNReal Topology
 
 namespace Real
 
-/-- On `[0, ∞)` the power `t ↦ t ^ p` is `p`-Hölder with constant one, for `0 ≤ p ≤ 1`. -/
+/-- On $`[0, \infty)` the power $`t \mapsto t^p` is {lean}`p`-Hölder with constant one, for
+$`0 \le p \le 1`. -/
 theorem abs_rpow_sub_rpow_le {a b p : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : 0 ≤ p)
     (hp1 : p ≤ 1) : |a ^ p - b ^ p| ≤ |a - b| ^ p := by
   wlog hab : b ≤ a generalizing a b
@@ -59,7 +65,8 @@ end Real
 
 namespace TauCeti
 
-/-- For `β ≤ 1`, the signed power `|x|^β sgn(x)^j` is `β`-Hölder with constant `2`. -/
+/-- For $`\beta \le 1`, the signed power $`|x|^{\beta} \operatorname{sgn}(x)^j` is {lean}`β`-Hölder
+with constant $`2`. -/
 theorem holderWith_abs_rpow_mul_sign_pow {β : ℝ≥0} (hβ1 : β ≤ 1) (j : ℕ) :
     HolderWith 2 β (fun x : ℝ ↦ |x| ^ (β : ℝ) * Real.sign x ^ j) := by
   refine holderOnWith_univ.mp (HolderOnWith.of_dist_le fun x _ y _ ↦ ?_)
@@ -93,9 +100,10 @@ theorem holderWith_abs_rpow_mul_sign_pow {β : ℝ≥0} (hβ1 : β ≤ 1) (j : �
             (Real.rpow_le_rpow (abs_nonneg _) hy β.coe_nonneg)
       _ = 2 * |x - y| ^ (β : ℝ) := by ring
 
-/-- For `s < β` with `s ≠ 0`, and `c ≠ 0`, a function equal to `k + c ‖x‖ ^ s` on a neighbourhood
-`S` of the origin of a nontrivial real normed space is not `β`-Hölder on `S`, whatever the
-constant: it differs from its value at the origin by `|c| t ^ s` at distance `t`. -/
+/-- For $`s < \beta` with $`s \ne 0`, and $`c \ne 0`, a function equal to $`k + c \|x\|^s` on a
+neighbourhood {lean}`S` of the origin of a nontrivial real normed space is not {lean}`β`-Hölder on
+{lean}`S`, whatever the constant: it differs from its value at the origin by $`|c| t^s` at distance
+$`t`. -/
 theorem not_holderOnWith_of_eqOn_add_mul_norm_rpow {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [Nontrivial E] {s : ℝ} (hs : s ≠ 0) {β : ℝ≥0} (hβ : s < β) {S : Set E}
     (hS : S ∈ 𝓝 0) (k c : ℝ) (hc : c ≠ 0) {g : E → ℝ}

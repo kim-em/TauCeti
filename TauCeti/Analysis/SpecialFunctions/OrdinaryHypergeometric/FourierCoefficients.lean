@@ -11,22 +11,25 @@ import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Fourier.Uniqueness
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Fourier coefficient formula for the Gauss hypergeometric function
 
-`AddCircle.fourierCoeff_one_add_mul_cpow_mul_fourier_neg_cpow_eq_ordinaryHypergeometric`
+{forward}`AddCircle.fourierCoeff_one_add_mul_cpow_mul_fourier_neg_cpow_eq_ordinaryHypergeometric`
 uses the binomial Fourier coefficients and Fourier convolution to express the nonnegative
-modes of a product with opposite frequencies in terms of `₂F₁`.
+modes of a product with opposite frequencies in terms of $`{}_2F_1`.
 -/
 
 public section
 
 open Complex MeasureTheory TauCeti
 
-/-- For `‖z‖, ‖w‖ < 1`, the Fourier coefficient at `k ≥ 0` of
-`(1 + z e^{iθ})^a (1 + w e^{-iθ})^b` is
-`Ring.multichoose (-a) k * (-z)^k * ₂F₁(-a + k, -b; k + 1; z * w)`.
+/-- For $`\|z\|, \|w\| < 1`, the Fourier coefficient at $`k \ge 0` of
+$`(1 + z e^{i\theta})^a (1 + w e^{-i\theta})^b` is
+{lean}`Ring.multichoose (-a) k * (-z) ^ k * ₂F₁ (-a + k) (-b) (k + 1 : ℂ) (z * w)`.
 The powers are principal complex powers. -/
 theorem AddCircle.fourierCoeff_one_add_mul_cpow_mul_fourier_neg_cpow_eq_ordinaryHypergeometric
     {T : ℝ} [Fact (0 < T)] (a b : ℂ) (k : ℕ) {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :

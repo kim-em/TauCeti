@@ -8,68 +8,78 @@ module
 public import TauCeti.Analysis.SpringSystem.Tetrahedron.Character
 public import TauCeti.Analysis.SpringSystem.Tetrahedron.MatchingStabilizer
 import TauCeti.Algebra.Lie.Orthogonal.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decomposition of the displacements of the spring tetrahedron into irreducibles
 
-The symmetric group `S₄` acts on the displacements `u ∈ ℝ¹²` of the spring tetrahedron by
-`(σ • u)ᵢ = R_σ u_{σ⁻¹ i}` (`TauCeti.tetrahedronDisplacementRep`), and its character is
-`1 + χ_E + 2 χ_V + χ_{sgn ⊗ V}` (`TauCeti.char_tetrahedronDisplacementRep_eq`), where `V` is the
-standard representation of `S₄` and `E` its two-dimensional irreducible representation. This file
-constructs the decomposition itself, as an equivalence of representations
+The symmetric group $`S_4` acts on the displacements $`u \in \mathbb{R}^{12}` of the spring
+tetrahedron by $`(\sigma \cdot u)_i = R_{\sigma} u_{\sigma^{-1} i}`
+({name}`TauCeti.tetrahedronDisplacementRep`), and its character is
+$`1 + \chi_E + 2 \chi_V + \chi_{\operatorname{sgn} \otimes V}`
+({name}`TauCeti.char_tetrahedronDisplacementRep_eq`), where $`V` is the standard representation of
+$`S_4` and $`E` its two-dimensional irreducible representation. This file constructs the
+decomposition itself, as an equivalence of representations
 
-`1 ⊕ E ⊕ V ⊕ V ⊕ (sgn ⊗ V) ≃ ℝ¹²`
+$`1 \oplus E \oplus V \oplus V \oplus (\operatorname{sgn} \otimes V) \simeq \mathbb{R}^{12}`
 
-whose summands are the normal modes of the force matrix `H`, written in the coordinates
-`uᵢ = t + A qᵢ` of `TauCeti.tetrahedronAffineFieldEquiv`:
+whose summands are the normal modes of the force matrix $`H`, written in the coordinates
+$`u_i = t + A q_i` of {name}`TauCeti.tetrahedronAffineFieldEquiv`:
 
-* the trivial summand is the breathing line `uᵢ = a qᵢ`, the eigenspace of `H` for `-8`;
-* `E` is the eigenspace for `-2`, the span of the matching seeds `uᵢ = Aₘ qᵢ`, and the summand
-  sends a sum-zero vector `c` on the three perfect matchings to `∑ₘ cₘ Sₘ`;
-* the vibrational copy of `V` is the eigenspace for `-4`, the span of the vertex seeds
-  `uᵢ = Aⱼ qᵢ`, and the summand sends a sum-zero vector `c` on the four vertices to `∑ⱼ cⱼ Vⱼ`;
-* the translational copy of `V` is the space of translations `uᵢ = t`, through the frame map
-  `c ↦ ∑ⱼ cⱼ qⱼ` (`TauCeti.tetrahedronStandardEquiv`);
-* `sgn ⊗ V` is the space of infinitesimal rotations `uᵢ = ω ⨯₃ qᵢ`, again through the frame map.
+* the trivial summand is the breathing line $`u_i = a q_i`, the eigenspace of $`H` for $`-8`;
+* $`E` is the eigenspace for $`-2`, the span of the matching seeds $`u_i = A_m q_i`, and the summand
+  sends a sum-zero vector $`c` on the three perfect matchings to $`\sum_m c_m S_m`;
+* the vibrational copy of $`V` is the eigenspace for $`-4`, the span of the vertex seeds
+  $`u_i = A_j q_i`, and the summand sends a sum-zero vector $`c` on the four vertices to
+  $`\sum_j c_j V_j`;
+* the translational copy of $`V` is the space of translations $`u_i = t`, through the frame map
+  $`c \mapsto \sum_j c_j q_j` ({name}`TauCeti.tetrahedronStandardEquiv`);
+* $`\operatorname{sgn} \otimes V` is the space of infinitesimal rotations
+  $`u_i = \omega \times q_i`, again through the frame map.
 
-The translations and the rotations together form the kernel of `H`. The two copies of `V` are told
-apart by `H`, which vanishes on translations and is `-4` on vibrations, and not by Schur's lemma on
-their sum, which has no preferred decomposition. The rotations carry the sign twist because a
-tetrahedral symmetry `R_σ` has determinant `sgn σ` (`TauCeti.det_tetrahedronSymmetryMatrix`), so it
-preserves the cross product only up to that sign: `(R_σ x) ⨯₃ (R_σ y) = sgn σ • R_σ (x ⨯₃ y)`.
+The translations and the rotations together form the kernel of $`H`. The two copies of $`V` are told
+apart by $`H`, which vanishes on translations and is $`-4` on vibrations, and not by Schur's lemma
+on their sum, which has no preferred decomposition. The rotations carry the sign twist because a
+tetrahedral symmetry $`R_{\sigma}` has determinant $`\operatorname{sgn} \sigma`
+({name}`TauCeti.det_tetrahedronSymmetryMatrix`), so it preserves the cross product only up to that
+sign:
+$`(R_{\sigma} x) \times (R_{\sigma} y) = \operatorname{sgn} \sigma \cdot R_{\sigma} (x \times y)`.
 
-The decomposition is orthogonal for the standard inner product on `ℝ¹²`: distinct eigenspaces of
-the symmetric matrix `H` are orthogonal, and translations are orthogonal to rotations because the
-centred vertices sum to zero.
+The decomposition is orthogonal for the standard inner product on $`\mathbb{R}^{12}`: distinct
+eigenspaces of the symmetric matrix $`H` are orthogonal, and translations are orthogonal to
+rotations because the centred vertices sum to zero.
 
 ## Main definitions
 
-* `TauCeti.tetrahedronBreathingMap`, `TauCeti.tetrahedronMatchingMap`,
-  `TauCeti.tetrahedronVibrationMap`: the intertwining maps from the trivial representation, from `E`
-  and from `V` onto the eigenspaces of `H` for `-8`, `-2` and `-4`.
-* `TauCeti.tetrahedronTranslationMap`, `TauCeti.tetrahedronRotationMap`: the intertwining maps from
-  `ℝ³` and from its sign twist onto the translations and the infinitesimal rotations.
-* `TauCeti.tetrahedronModeEquiv`: the equivalence of representations
-  `1 ⊕ E ⊕ V ⊕ V ⊕ (sgn ⊗ V) ≃ ℝ¹²`.
+* {forward}`TauCeti.tetrahedronBreathingMap`, {forward}`TauCeti.tetrahedronMatchingMap`,
+  {forward}`TauCeti.tetrahedronVibrationMap`: the intertwining maps from the trivial representation,
+  from $`E` and from $`V` onto the eigenspaces of $`H` for $`-8`, $`-2` and $`-4`.
+* {forward}`TauCeti.tetrahedronTranslationMap`, {forward}`TauCeti.tetrahedronRotationMap`: the
+  intertwining maps from $`\mathbb{R}^3` and from its sign twist onto the translations and the
+  infinitesimal rotations.
+* {forward}`TauCeti.tetrahedronModeEquiv`: the equivalence of representations
+  $`1 \oplus E \oplus V \oplus V \oplus (\operatorname{sgn} \otimes V) \simeq \mathbb{R}^{12}`.
 
 ## Main results
 
-* `TauCeti.range_tetrahedronBreathingMap`, `TauCeti.range_tetrahedronMatchingMap`,
-  `TauCeti.range_tetrahedronVibrationMap`: the three summands are the eigenspaces of `H` for `-8`,
-  `-2` and `-4`.
-* `TauCeti.range_tetrahedronTranslationMap_sup_range_tetrahedronRotationMap`: the translations and
-  the rotations span the kernel of `H`.
-* `TauCeti.tetrahedronSpringMatrix_mulVec_tetrahedronModeEquiv`: `H` acts on the five summands by
-  `-8`, `-2`, `-4`, `0` and `0`.
-* `TauCeti.dotProduct_tetrahedronTranslationMap_tetrahedronRotationMap`: translations are
-  orthogonal to rotations; the other summands are orthogonal as distinct eigenspaces of `H`
-  (`TauCeti.dotProduct_eq_zero_of_mem_eigenspace_tetrahedronSpringMatrix`).
+* {forward}`TauCeti.range_tetrahedronBreathingMap`, {forward}`TauCeti.range_tetrahedronMatchingMap`,
+  {forward}`TauCeti.range_tetrahedronVibrationMap`: the three summands are the eigenspaces of $`H`
+  for $`-8`, $`-2` and $`-4`.
+* {forward}`TauCeti.range_tetrahedronTranslationMap_sup_range_tetrahedronRotationMap`: the
+  translations and the rotations span the kernel of $`H`.
+* {forward}`TauCeti.tetrahedronSpringMatrix_mulVec_tetrahedronModeEquiv`: $`H` acts on the five
+  summands by $`-8`, $`-2`, $`-4`, $`0` and $`0`.
+* {forward}`TauCeti.dotProduct_tetrahedronTranslationMap_tetrahedronRotationMap`: translations are
+  orthogonal to rotations; the other summands are orthogonal as distinct eigenspaces of $`H`
+  ({name}`TauCeti.dotProduct_eq_zero_of_mem_eigenspace_tetrahedronSpringMatrix`).
 
 ## References
 
-* A. Knutson, *Group theory in physics: an example*, tetrahedron handout for Math 261 (Cornell,
+* A. Knutson, _Group theory in physics: an example_, tetrahedron handout for Math 261 (Cornell,
   2001), pp. 3–5.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991), §2.3.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991), §2.3.
 -/
 
 public section
@@ -80,22 +90,24 @@ namespace TauCeti
 
 /-! ### Translations and infinitesimal rotations -/
 
-/-- **The translations** `t ↦ (uᵢ = t)ᵢ`, the field `(t, 0)` in the coordinates `uᵢ = t + A qᵢ`,
-as an intertwining map from the symmetry representation on `ℝ³`. -/
+/-- *The translations* $`t \mapsto (u_i = t)_i`, the field $`(t, 0)` in the coordinates
+$`u_i = t + A q_i`, as an intertwining map from the symmetry representation on $`\mathbb{R}^3`. -/
 noncomputable def tetrahedronTranslationMap :
     IntertwiningMap tetrahedronSymmetryRep tetrahedronDisplacementRep :=
   LinearMap.intertwiningMap_of_isIntertwiningMap _ _
     (tetrahedronAffineFieldEquiv.toLinearMap ∘ₗ LinearMap.inl ℝ _ _) fun σ t ↦ by
       simp [tetrahedronSymmetryRep_apply, tetrahedronDisplacementRep_affineFieldEquiv]
 
-/-- The translation by `t` is the field `(t, 0)`. -/
+/-- The translation by {lean}`t` is the field $`(t, 0)`. -/
 theorem tetrahedronTranslationMap_apply (t : Fin 3 → ℝ) :
     tetrahedronTranslationMap t = tetrahedronAffineFieldEquiv (t, 0) :=
   (rfl)
 
-/-- **The infinitesimal rotations** `ω ↦ (uᵢ = ω ⨯₃ qᵢ)ᵢ`, the field `(0, ω̂)`, as an intertwining
-map from the sign twist of the symmetry representation on `ℝ³`: the sign appears because `R_σ`
-preserves the cross product only up to `sgn σ`. -/
+/-- *The infinitesimal rotations* $`\omega \mapsto (u_i = \omega \times q_i)_i`, the field
+$`(0, \hat{\omega})`, as an intertwining map from the sign twist of the symmetry representation on
+$`\mathbb{R}^3`: the sign appears because $`R_{\sigma}` preserves the cross product only up to
+$`\operatorname{sgn} \sigma`.
+-/
 noncomputable def tetrahedronRotationMap :
     IntertwiningMap (charTwist (signLinearCharacter ℝ (Fin 4)) tetrahedronSymmetryRep)
       tetrahedronDisplacementRep :=
@@ -107,18 +119,20 @@ noncomputable def tetrahedronRotationMap :
       mulVec_zero, tetrahedronSymmetryMatrix_mul_crossProductMatrix_mul]
     rw [← map_smul, Prod.smul_mk, smul_zero]
 
-/-- The rotation with angular velocity `ω` is the field `(0, ω̂)`. -/
+/-- The rotation with angular velocity {lean}`ω` is the field $`(0, \hat{\omega})`. -/
 theorem tetrahedronRotationMap_apply (ω : Fin 3 → ℝ) :
     tetrahedronRotationMap ω = tetrahedronAffineFieldEquiv (0, crossProductMatrix ℝ ω) :=
   (rfl)
 
-/-- The rotation with angular velocity `ω` moves the vertex `i` by `ω ⨯₃ qᵢ`. -/
+/-- The rotation with angular velocity {lean}`ω` moves the vertex {lean}`i` by $`\omega \times q_i`.
+-/
 theorem curry_tetrahedronRotationMap (ω : Fin 3 → ℝ) (i : Fin 4) :
     Function.curry (tetrahedronRotationMap ω) i = ω ⨯₃ tetrahedronCenteredVertex i := by
   ext k
   simp [tetrahedronRotationMap_apply, tetrahedronAffineFieldEquiv_apply, crossProductMatrix_mulVec]
 
-/-- **Translations are orthogonal to rotations**: `∑ᵢ t ⬝ (ω ⨯₃ qᵢ) = t ⬝ (ω ⨯₃ ∑ᵢ qᵢ) = 0`. -/
+/-- *Translations are orthogonal to rotations*:
+$`\sum_i t \cdot (\omega \times q_i) = t \cdot (\omega \times \sum_i q_i) = 0`. -/
 theorem dotProduct_tetrahedronTranslationMap_tetrahedronRotationMap (t ω : Fin 3 → ℝ) :
     tetrahedronTranslationMap t ⬝ᵥ tetrahedronRotationMap ω = 0 := by
   have h : ∑ i, t ⬝ᵥ (ω ⨯₃ tetrahedronCenteredVertex i) = 0 := by
@@ -140,8 +154,8 @@ theorem tetrahedronRotationMap_mem_eigenspace (ω : Fin 3 → ℝ) :
   rw [tetrahedronRotationMap_apply, tetrahedronAffineFieldEquiv_mem_eigenspace_zero_iff,
     transpose_crossProductMatrix]
 
-/-- **The translations and the rotations span the kernel of the force matrix**: a field
-`(t, A)` lies in the kernel exactly when `A` is skew-symmetric, that is `A = ω̂`. -/
+/-- *The translations and the rotations span the kernel of the force matrix*: a field
+$`(t, A)` lies in the kernel exactly when $`A` is skew-symmetric, that is $`A = \hat{\omega}`. -/
 theorem range_tetrahedronTranslationMap_sup_range_tetrahedronRotationMap :
     LinearMap.range tetrahedronTranslationMap.toLinearMap ⊔
         LinearMap.range tetrahedronRotationMap.toLinearMap =
@@ -162,24 +176,24 @@ theorem range_tetrahedronTranslationMap_sup_range_tetrahedronRotationMap :
 
 /-! ### The breathing mode -/
 
-/-- **The breathing line** `a ↦ (uᵢ = a qᵢ)ᵢ`, as an intertwining map from the trivial
+/-- *The breathing line* $`a \mapsto (u_i = a q_i)_i`, as an intertwining map from the trivial
 representation. -/
 noncomputable def tetrahedronBreathingMap :
     IntertwiningMap (trivial ℝ (Perm (Fin 4)) ℝ) tetrahedronDisplacementRep :=
   (LinearMap.toSpanSingleton ℝ _ tetrahedronBreathingMode).intertwiningMap_of_isIntertwiningMap
     _ _ fun σ a ↦ by simp [tetrahedronDisplacementRep_breathingMode]
 
-/-- The breathing map sends `a` to `a` times the breathing mode. -/
+/-- The breathing map sends {lean}`a` to {lean}`a` times the breathing mode. -/
 theorem tetrahedronBreathingMap_apply (a : ℝ) :
     tetrahedronBreathingMap a = a • tetrahedronBreathingMode :=
   (rfl)
 
-/-- The breathing line lies in the eigenspace of the force matrix for `-8`. -/
+/-- The breathing line lies in the eigenspace of the force matrix for $`-8`. -/
 theorem tetrahedronBreathingMap_mem_eigenspace (a : ℝ) :
     tetrahedronBreathingMap a ∈ Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-8) :=
   Submodule.smul_mem _ a tetrahedronBreathingMode_mem_eigenspace
 
-/-- **The breathing line is the eigenspace of the force matrix for `-8`.** -/
+/-- *The breathing line is the eigenspace of the force matrix for $`-8`.* -/
 theorem range_tetrahedronBreathingMap :
     LinearMap.range tetrahedronBreathingMap.toLinearMap =
       Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-8) := by
@@ -194,9 +208,9 @@ theorem range_tetrahedronBreathingMap :
 
 /-! ### The vibrational copy of the standard representation -/
 
-/-- **The vibrational copy of `V`**: a sum-zero vector `c` on the four vertices goes to the
-combination `∑ⱼ cⱼ Vⱼ` of the vibration seeds `(Vⱼ)ᵢ = Aⱼ qᵢ`, which the symmetries permute as
-they permute the vertices. -/
+/-- *The vibrational copy of $`V`*: a sum-zero vector $`c` on the four vertices goes to the
+combination $`\sum_j c_j V_j` of the vibration seeds $`(V_j)_i = A_j q_i`, which the symmetries
+permute as they permute the vertices. -/
 noncomputable def tetrahedronVibrationMap :
     IntertwiningMap (standardRepresentation ℝ (Fin 4)) tetrahedronDisplacementRep :=
   (augmentationLinearCombination ℝ (Perm (Fin 4))
@@ -206,21 +220,21 @@ noncomputable def tetrahedronVibrationMap :
     rw [← Equiv.sum_comp σ]
     simp [Perm.smul_def]
 
-/-- The vibrational copy of `V` sends `c` to `∑ⱼ cⱼ Vⱼ`. -/
+/-- The vibrational copy of $`V` sends $`c` to $`\sum_j c_j V_j`. -/
 theorem tetrahedronVibrationMap_apply
     (v : (augmentationSubrepresentation ℝ (Perm (Fin 4)) (Fin 4)).toSubmodule) :
     tetrahedronVibrationMap v =
       ∑ j, (v : MonoidAlgebra ℝ (Fin 4)).coeff j • tetrahedronVibrationSeed j :=
   augmentationLinearCombination_apply _ v
 
-/-- **The vibrational copy of `V` is the eigenspace of the force matrix for `-4`.** -/
+/-- *The vibrational copy of $`V` is the eigenspace of the force matrix for $`-4`.* -/
 theorem range_tetrahedronVibrationMap :
     LinearMap.range tetrahedronVibrationMap.toLinearMap =
       Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-4) := by
   rw [← span_range_tetrahedronVibrationSeed]
   exact range_augmentationLinearCombination (by norm_num) sum_tetrahedronVibrationSeed
 
-/-- The vibrational copy of `V` lies in the eigenspace of the force matrix for `-4`. -/
+/-- The vibrational copy of $`V` lies in the eigenspace of the force matrix for $`-4`. -/
 theorem tetrahedronVibrationMap_mem_eigenspace
     (v : (augmentationSubrepresentation ℝ (Perm (Fin 4)) (Fin 4)).toSubmodule) :
     tetrahedronVibrationMap v ∈ Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-4) :=
@@ -228,9 +242,9 @@ theorem tetrahedronVibrationMap_mem_eigenspace
 
 /-! ### The two-dimensional summand -/
 
-/-- **The summand `E`**: a sum-zero vector `c` on the three perfect matchings goes to the
-combination `∑ₘ cₘ Sₘ` of the matching seeds `(Sₘ)ᵢ = Aₘ qᵢ`, which the symmetries permute as they
-permute the matchings. -/
+/-- *The summand $`E`*: a sum-zero vector $`c` on the three perfect matchings goes to the
+combination $`\sum_m c_m S_m` of the matching seeds $`(S_m)_i = A_m q_i`, which the symmetries
+permute as they permute the matchings. -/
 noncomputable def tetrahedronMatchingMap :
     IntertwiningMap (symmetricGroupFourTwoDimensionalRepresentation ℝ)
       tetrahedronDisplacementRep :=
@@ -242,21 +256,21 @@ noncomputable def tetrahedronMatchingMap :
     rw [← Equiv.sum_comp (symmetricGroupFourMatchingHom σ)]
     simp [Perm.smul_def]
 
-/-- The summand `E` sends `c` to `∑ₘ cₘ Sₘ`. -/
+/-- The summand $`E` sends $`c` to $`\sum_m c_m S_m`. -/
 theorem tetrahedronMatchingMap_apply
     (v : (augmentationSubrepresentation ℝ (Perm (Fin 3)) (Fin 3)).toSubmodule) :
     tetrahedronMatchingMap v =
       ∑ m, (v : MonoidAlgebra ℝ (Fin 3)).coeff m • tetrahedronMatchingSeed m :=
   augmentationLinearCombination_apply _ v
 
-/-- **The summand `E` is the eigenspace of the force matrix for `-2`.** -/
+/-- *The summand $`E` is the eigenspace of the force matrix for $`-2`.* -/
 theorem range_tetrahedronMatchingMap :
     LinearMap.range tetrahedronMatchingMap.toLinearMap =
       Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-2) := by
   rw [← span_range_tetrahedronMatchingSeed]
   exact range_augmentationLinearCombination (by norm_num) sum_tetrahedronMatchingSeed
 
-/-- The summand `E` lies in the eigenspace of the force matrix for `-2`. -/
+/-- The summand $`E` lies in the eigenspace of the force matrix for $`-2`. -/
 theorem tetrahedronMatchingMap_mem_eigenspace
     (v : (augmentationSubrepresentation ℝ (Perm (Fin 3)) (Fin 3)).toSubmodule) :
     tetrahedronMatchingMap v ∈ Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-2) :=
@@ -264,12 +278,12 @@ theorem tetrahedronMatchingMap_mem_eigenspace
 
 /-! ### The decomposition -/
 
-/-- The translational copy of `V`, through the frame map `c ↦ ∑ⱼ cⱼ qⱼ`. -/
+/-- The translational copy of $`V`, through the frame map $`c \mapsto \sum_j c_j q_j`. -/
 private noncomputable abbrev tetrahedronStandardTranslationMap :
     IntertwiningMap (standardRepresentation ℝ (Fin 4)) tetrahedronDisplacementRep :=
   tetrahedronTranslationMap.comp tetrahedronStandardEquiv.toIntertwiningMap
 
-/-- The rotations as the sign twist of `V`, through the frame map `c ↦ ∑ⱼ cⱼ qⱼ`. -/
+/-- The rotations as the sign twist of $`V`, through the frame map $`c \mapsto \sum_j c_j q_j`. -/
 private noncomputable abbrev tetrahedronStandardRotationMap :
     IntertwiningMap (charTwist (signLinearCharacter ℝ (Fin 4)) (standardRepresentation ℝ (Fin 4)))
       tetrahedronDisplacementRep :=
@@ -310,11 +324,12 @@ private theorem tetrahedronModeMap_bijective : Function.Bijective tetrahedronMod
     tetrahedronModeMap_surjective, tetrahedronModeMap_surjective⟩
   simp [Module.finrank_prod]
 
-/-- **The decomposition of the displacements of the spring tetrahedron into irreducibles**, the
-equivalence of representations `1 ⊕ E ⊕ V ⊕ V ⊕ (sgn ⊗ V) ≃ ℝ¹²` sending `(a, c, c', c'', c''')`
-to the sum of the breathing mode `a qᵢ`, the combination `∑ₘ cₘ Sₘ` of matching seeds, the
-combination `∑ⱼ c'ⱼ Vⱼ` of vibration seeds, the translation by `∑ⱼ c''ⱼ qⱼ` and the rotation with
-angular velocity `∑ⱼ c'''ⱼ qⱼ`. -/
+/-- *The decomposition of the displacements of the spring tetrahedron into irreducibles*, the
+equivalence of representations
+$`1 \oplus E \oplus V \oplus V \oplus (\operatorname{sgn} \otimes V) \simeq \mathbb{R}^{12}` sending
+$`(a, c, c', c'', c''')` to the sum of the breathing mode $`a q_i`, the combination
+$`\sum_m c_m S_m` of matching seeds, the combination $`\sum_j c'_j V_j` of vibration seeds, the
+translation by $`\sum_j c''_j q_j` and the rotation with angular velocity $`\sum_j c'''_j q_j`. -/
 noncomputable def tetrahedronModeEquiv :
     ((trivial ℝ (Perm (Fin 4)) ℝ).prod <| (symmetricGroupFourTwoDimensionalRepresentation ℝ).prod <|
       (standardRepresentation ℝ (Fin 4)).prod <| (standardRepresentation ℝ (Fin 4)).prod <|
@@ -326,7 +341,7 @@ noncomputable def tetrahedronModeEquiv :
         LinearEquiv.ofBijective_apply, LinearMap.coprod_apply, prod_apply_apply,
         IntertwiningMap.toLinearMap_apply, IntertwiningMap.isIntertwining, map_add]
 
-/-- The decomposition sends `(a, c, c', c'', c''')` to the sum of the images of its five
+/-- The decomposition sends $`(a, c, c', c'', c''')` to the sum of the images of its five
 components. -/
 theorem tetrahedronModeEquiv_apply (a : ℝ)
     (c : (augmentationSubrepresentation ℝ (Perm (Fin 3)) (Fin 3)).toSubmodule)
@@ -337,8 +352,8 @@ theorem tetrahedronModeEquiv_apply (a : ℝ)
           tetrahedronRotationMap (tetrahedronStandardEquiv c''') := by
   simp [tetrahedronModeEquiv, add_assoc]
 
-/-- **The force matrix is diagonal in the decomposition**: it acts on the breathing line by `-8`,
-on `E` by `-2`, on the vibrational copy of `V` by `-4`, and kills the translations and the
+/-- *The force matrix is diagonal in the decomposition*: it acts on the breathing line by $`-8`,
+on $`E` by $`-2`, on the vibrational copy of $`V` by $`-4`, and kills the translations and the
 rotations. -/
 theorem tetrahedronSpringMatrix_mulVec_tetrahedronModeEquiv (a : ℝ)
     (c : (augmentationSubrepresentation ℝ (Perm (Fin 3)) (Fin 3)).toSubmodule)

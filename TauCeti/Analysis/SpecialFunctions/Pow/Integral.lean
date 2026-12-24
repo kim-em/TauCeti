@@ -24,112 +24,124 @@ import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
 -- `exists_measurable_le_lintegral_rpow_eq`, used only inside the proof of
 -- `MeasureTheory.Measure.lintegral_rpow_le_lintegral_meas_ofReal_lt_mul`.
 import TauCeti.MeasureTheory.Integral.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lower integrals of a real power, and the layer cake formula in `ℝ≥0∞`
+# Lower integrals of a real power, and the layer cake formula in $`\mathbb{R}\ge0\infty`
 
-This file collects the two lower integrals of `t ↦ t ^ s` on a half-line that the real
+This file collects the two lower integrals of $`t \mapsto t^s` on a half-line that the real
 interpolation method needs, and uses them to transport Mathlib's layer cake formula from
-real-valued to `ℝ≥0∞`-valued functions.
+real-valued to $`\mathbb{R}\ge0\infty`-valued functions.
 
-For `-1 < s` the function `t ↦ t ^ s` is integrable near `0` and not integrable near `∞`, and the
-two computations below are the two halves of that dichotomy:
-`TauCeti.lintegral_ofReal_rpow_Ioo` evaluates `∫⁻ t in (0, a), t ^ s` to the expected
-antiderivative for such an `s`, while `TauCeti.lintegral_ofReal_rpow_Ioi` records that
-`∫⁻ t in (0, ∞), t ^ s` diverges — the latter for *every* exponent `s`, since a power that is
-integrable at the origin is not integrable at infinity and conversely.
+For $`-1 < s` the function $`t \mapsto t^s` is integrable near $`0` and not integrable near
+$`\infty`, and the two computations below are the two halves of that dichotomy:
+{forward}`TauCeti.lintegral_ofReal_rpow_Ioo` evaluates $`\int^-_{t \in (0, a)} t^s` to the expected
+antiderivative for such an $`s`, while {forward}`TauCeti.lintegral_ofReal_rpow_Ioi` records that
+$`\int^-_{t \in (0, \infty)} t^s` diverges — the latter for _every_ exponent $`s`, since a power
+that is integrable at the origin is not integrable at infinity and conversely.
 
-`TauCeti.lintegral_indicator_ofReal_rpow_Ioi` packages the two together as the single formula the
-real interpolation method uses: the integral over `(0, ∞)` of `t ^ s` cut off at the height where
-`c * t` reaches a threshold `a : ℝ≥0∞`, which is the finite antiderivative when `a` is finite and
-`∞` when it is not.
+{forward}`TauCeti.lintegral_indicator_ofReal_rpow_Ioi` packages the two together as the single
+formula the real interpolation method uses: the integral over $`(0, \infty)` of $`t^s` cut off at
+the height where $`c \cdot t` reaches a threshold $`a : \mathbb{R}\ge0\infty`, which is the finite
+antiderivative when $`a` is finite and $`\infty` when it is not.
 
-`TauCeti.lintegral_indicator_le_ofReal_rpow_Ioi` is the companion over the complementary region,
-where `c * t` has already passed the threshold. There the roles of the two endpoints are
-exchanged: the integral converges at infinity and diverges at the origin, so the exponent range is
-`s < -1` and the value is `∞` exactly when the threshold is `0`. The two together are what the
-real interpolation method between two finite exponents integrates against, the first for the part
-of a function above a height and the second for the part below it.
-`TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le` and
-`TauCeti.lintegral_indicator_le_ofReal_mul_rpow_le` bound the same two integrals when the linear
-threshold `c * t` is replaced by a power `c * t ^ γ` of either sign; this is the height at which
-off-diagonal interpolation splits a function.
+{forward}`TauCeti.lintegral_indicator_le_ofReal_rpow_Ioi` is the companion over the complementary
+region, where $`c \cdot t` has already passed the threshold. There the roles of the two endpoints
+are exchanged: the integral converges at infinity and diverges at the origin, so the exponent range
+is $`s < -1` and the value is $`\infty` exactly when the threshold is $`0`. The two together are
+what the real interpolation method between two finite exponents integrates against, the first for
+the part of a function above a height and the second for the part below it.
+{forward}`TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le` and
+{forward}`TauCeti.lintegral_indicator_le_ofReal_mul_rpow_le` bound the same two integrals when the
+linear threshold $`c \cdot t` is replaced by a power $`c \cdot t^{\gamma}` of either sign; this is
+the height at which off-diagonal interpolation splits a function.
 
-The layer cake formula `∫⁻ u ^ p = p * ∫⁻ t in (0, ∞), ν {u > t} * t ^ (p - 1)` is in Mathlib as
-`MeasureTheory.lintegral_rpow_eq_lintegral_meas_lt_mul`, but only for a nonnegative *real-valued*
-`u`. Analysis in `ℝ≥0∞` — where the operators of interpolation theory naturally land, since a
-supremum of averages such as the Hardy–Littlewood maximal function is defined without any
-finiteness hypothesis — needs the version for `u : β → ℝ≥0∞`, which is
-`TauCeti.lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul` below. The superlevel sets there are cut
-at the `ℝ≥0∞`-valued threshold `ENNReal.ofReal t`, which is what distinguishes the statement from
-Mathlib's.
+The layer cake formula $`\int^- u^p = p \int^-_{t \in (0, \infty)} \nu\{u > t\} \, t^{p - 1}` is in
+Mathlib as {name}`MeasureTheory.lintegral_rpow_eq_lintegral_meas_lt_mul`, but only for a nonnegative
+_real-valued_ $`u`. Analysis in $`\mathbb{R}\ge0\infty` — where the operators of interpolation
+theory naturally land, since a supremum of averages such as the Hardy–Littlewood maximal function is
+defined without any finiteness hypothesis — needs the version for
+$`u : \beta \to \mathbb{R}\ge0\infty`, which is
+{forward}`TauCeti.lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul` below. The superlevel sets there
+are cut at the $`\mathbb{R}\ge0\infty`-valued threshold {forward_lean}`ENNReal.ofReal t`, which is
+what distinguishes the statement from Mathlib's.
 
-The passage between the two is by `ENNReal.toReal`, which is faithful exactly where `u` is finite.
-Where `u = ∞` on a set of positive measure both sides are `∞`: the left because `u ^ p = ∞`
-there, and the right because every superlevel set then has measure at least that of `{u = ∞}`,
-and `∫⁻ t in (0, ∞), t ^ (p - 1)` diverges. That is where `TauCeti.lintegral_ofReal_rpow_Ioi` is
-used, and it is why the statement needs no finiteness hypothesis on `u`.
+The passage between the two is by {name}`ENNReal.toReal`, which is faithful exactly where $`u` is
+finite. Where $`u = \infty` on a set of positive measure both sides are $`\infty`: the left because
+$`u^p = \infty` there, and the right because every superlevel set then has measure at least that of
+$`\{u = \infty\}`, and $`\int^-_{t \in (0, \infty)} t^{p - 1}` diverges. That is where
+{forward}`TauCeti.lintegral_ofReal_rpow_Ioi` is used, and it is why the statement needs no
+finiteness hypothesis on $`u`.
 
-Finally, for `γ > 1` and a height `K > 0`, the primitive of `γ (min (t⁺, K)) ^ (γ - 1)` is a `C¹`
-function with bounded derivative that agrees with `t ^ γ` on `[0, K]`. Composing a Sobolev
-function with it is the standard way to raise a truncated positive part to the power `γ` without
-leaving the Sobolev space.
+Finally, for $`\gamma > 1` and a height $`K > 0`, the primitive of
+$`\gamma (\min (t^+, K))^{\gamma - 1}` is a $`C^1` function with bounded derivative that agrees with
+$`t^{\gamma}` on $`[0, K]`. Composing a Sobolev function with it is the standard way to raise a
+truncated positive part to the power $`\gamma` without leaving the Sobolev space.
 
 ## Main declarations
 
-* `TauCeti.lintegral_ofReal_rpow_Ioo`: `∫⁻ t in (0, a), t ^ s = a ^ (s + 1) / (s + 1)` for
-  `-1 < s` and `0 ≤ a`.
-* `TauCeti.lintegral_ofReal_rpow_Ioo_eq_top`: `∫⁻ t in (0, a), t ^ s = ∞` for `s ≤ -1` and
-  `0 < a`.
-* `TauCeti.lintegral_ofReal_pow_Ioo`: `∫⁻ t in (0, a), t ^ k = a ^ (k + 1) / (k + 1)` for a natural
-  number `k` and `0 ≤ a`.
-* `TauCeti.lintegral_ofReal_rpow_Ioi`: `∫⁻ t in (0, ∞), t ^ s = ∞`, for every `s`.
-* `TauCeti.lintegral_ofReal_rpow_Ioi_of_lt`: `∫⁻ t in (c, ∞), t ^ s = -c ^ (s + 1) / (s + 1)` for
-  `s < -1` and `0 < c`.
-* `TauCeti.eLpNorm_indicator_rpow`: the `L^r` norm of `t ^ a` on `(0, ∞)` restricted to a measurable
-  set `S` is `(∫_{S ∩ (0, ∞)} t ^ (a r)) ^ (1 / r)`.
-* `TauCeti.lintegral_indicator_ofReal_rpow_Ioi`: the same integral truncated at the height where
-  `c * t` reaches `a : ℝ≥0∞`, evaluated to `c ^ (-(s + 1)) / (s + 1) * a ^ (s + 1)`.
-* `TauCeti.lintegral_indicator_le_ofReal_rpow_Ioi`: the integral over the complementary region,
-  where `c * t` is at least `a`, evaluated to `c ^ (-(s + 1)) / (-(s + 1)) * a ^ (s + 1)` for
-  `s < -1`.
-* `TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le` and
-  `TauCeti.lintegral_indicator_le_ofReal_mul_rpow_le`: the same two integrals cut off by the power
-  threshold `c * t ^ γ` instead of `c * t`, for either sign of `γ`.
-* `TauCeti.setLIntegral_Ioi_rpow_mul_ite_le`: an upper bound for the kernel `t ^ (-s - 1)`
+* {forward}`TauCeti.lintegral_ofReal_rpow_Ioo`: $`\int^-_{t \in (0, a)} t^s = a^{s + 1} / (s + 1)`
+  for $`-1 < s` and $`0 \le a`.
+* {forward}`TauCeti.lintegral_ofReal_rpow_Ioo_eq_top`: $`\int^-_{t \in (0, a)} t^s = \infty` for
+  $`s \le -1` and $`0 < a`.
+* {forward}`TauCeti.lintegral_ofReal_pow_Ioo`: $`\int^-_{t \in (0, a)} t^k = a^{k + 1} / (k + 1)`
+  for a natural number $`k` and $`0 \le a`.
+* {forward}`TauCeti.lintegral_ofReal_rpow_Ioi`: $`\int^-_{t \in (0, \infty)} t^s = \infty`, for
+  every $`s`.
+* {forward}`TauCeti.lintegral_ofReal_rpow_Ioi_of_lt`:
+  $`\int^-_{t \in (c, \infty)} t^s = -c^{s + 1} / (s + 1)` for $`s < -1` and $`0 < c`.
+* {forward}`TauCeti.eLpNorm_indicator_rpow`: the $`L^r` norm of $`t^a` on $`(0, \infty)` restricted
+  to a measurable set $`S` is $`(\int_{S \cap (0, \infty)} t^{a r})^{1 / r}`.
+* {forward}`TauCeti.lintegral_indicator_ofReal_rpow_Ioi`: the same integral truncated at the height
+  where $`c \cdot t` reaches $`a : \mathbb{R}\ge0\infty`, evaluated to
+  $`c^{-(s + 1)} / (s + 1) \cdot a^{s + 1}`.
+* {forward}`TauCeti.lintegral_indicator_le_ofReal_rpow_Ioi`: the integral over the complementary
+  region, where $`c \cdot t` is at least $`a`, evaluated to
+  $`c^{-(s + 1)} / (-(s + 1)) \cdot a^{s + 1}` for $`s < -1`.
+* {forward}`TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le` and
+  {forward}`TauCeti.lintegral_indicator_le_ofReal_mul_rpow_le`: the same two integrals cut off by
+  the power threshold $`c \cdot t^{\gamma}` instead of $`c \cdot t`, for either sign of $`\gamma`.
+* {forward}`TauCeti.setLIntegral_Ioi_rpow_mul_ite_le`: an upper bound for the kernel $`t^{-s - 1}`
   restricted by a linear threshold, with constant and linear weights.
 
-* `TauCeti.setLIntegral_Ioo_mul_rpow_le_inv_two_mul_add`: the rescaling step of a good-`λ`
-  estimate, bounding `∫₀ᴺ m(t) t^(p-1) dt` by half of itself plus a layer cake integral.
-* `TauCeti.setLIntegral_Ioc_ite_rpow_le`: an upper-tail bound for a negative power restricted by
-  a linear threshold.
-* `TauCeti.setLIntegral_Ioc_rpow_mul_ite_le`: the same bound with constant and linear weights.
-* `TauCeti.setLIntegral_comp_mul_left_mul_rpow`: the substitution `t = c s` in a lower integral
-  against the weight `t ^ q`.
-* `TauCeti.sigmaFinite_restrict_pos_of_measure_lt_ne_top`: if every superlevel set
-  `{f > 1 / (n + 1)}` has finite measure, then `μ` restricted to `{f > 0}` is σ-finite.
-* `TauCeti.lintegral_lintegral_comp_eq_mul_lintegral_rpow`: integrating a monotone kernel
-  `K t (f x)` with `∫₀^∞ K t y dt = C y ^ p` in the height `t` gives `C ∫ f ^ p dμ`, on an arbitrary
-  measure space.
-* `TauCeti.lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul`: the layer cake formula for an
-  `ℝ≥0∞`-valued function.
-* `MeasureTheory.Measure.lintegral_rpow_le_lintegral_meas_ofReal_lt_mul`:
-  the upper layer-cake inequality for an `ℝ≥0∞`-valued function without a measurability assumption.
-* `TauCeti.lintegral_ofReal_rpow_le_lintegral_meas_lt_mul`: the upper layer-cake inequality
+* {forward}`TauCeti.setLIntegral_Ioo_mul_rpow_le_inv_two_mul_add`: the rescaling step of a
+  good-$`\lambda` estimate, bounding $`\int_0^N m(t) t^{p-1} \, dt` by half of itself plus a layer
+  cake integral.
+* {forward}`TauCeti.setLIntegral_Ioc_ite_rpow_le`: an upper-tail bound for a negative power
+  restricted by a linear threshold.
+* {forward}`TauCeti.setLIntegral_Ioc_rpow_mul_ite_le`: the same bound with constant and linear
+  weights.
+* {forward}`TauCeti.setLIntegral_comp_mul_left_mul_rpow`: the substitution $`t = c s` in a lower
+  integral against the weight $`t^q`.
+* {forward}`TauCeti.sigmaFinite_restrict_pos_of_measure_lt_ne_top`: if every superlevel set
+  $`\{f > 1 / (n + 1)\}` has finite measure, then $`\mu` restricted to $`\{f > 0\}` is σ-finite.
+* {forward}`TauCeti.lintegral_lintegral_comp_eq_mul_lintegral_rpow`: integrating a monotone kernel
+  $`K(t, f(x))` with $`\int_0^\infty K(t, y) \, dt = C y^p` in the height $`t` gives
+  $`C \int f^p \, d\mu`, on an arbitrary measure space.
+* {forward}`TauCeti.lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul`: the layer cake formula for an
+  $`\mathbb{R}\ge0\infty`-valued function.
+* {forward}`MeasureTheory.Measure.lintegral_rpow_le_lintegral_meas_ofReal_lt_mul`: the upper
+  layer-cake inequality for an $`\mathbb{R}\ge0\infty`-valued function without a measurability
+  assumption.
+* {forward}`TauCeti.lintegral_ofReal_rpow_le_lintegral_meas_lt_mul`: the upper layer-cake inequality
   specialized to an almost everywhere nonnegative real function without a measurability assumption.
-* `TauCeti.lintegral_rpow_le_of_measure_lt_le_rpow_mul`: a power tail bound
-  `ν {u > t} ≤ t ^ (-ε) W` above a level `m` bounds `∫⁻ u ^ p` for `p < ε`.
-* `TauCeti.lintegral_rpow_le_mul_rpow_mul_measure_univ_rpow`: **Kolmogorov's inequality**
-  `∫⁻ u ^ p ∂ν ≤ ε / (ε - p) W ^ (p / ε) ν(univ) ^ (1 - p / ε)` under the tail bound at every
-  height.
-* `TauCeti.exists_contDiff_deriv_eq_rpow`: a `C¹` primitive of `γ (min (t⁺, K)) ^ (γ - 1)` with
-  bounded derivative, vanishing on `(-∞, 0]` and dominating `(min (t⁺, K)) ^ γ`.
-* `TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top`: a function with finite positive
-  power integral is carried by a σ-finite part of the measure.
+* {forward}`TauCeti.lintegral_rpow_le_of_measure_lt_le_rpow_mul`: a power tail bound
+  $`\nu\{u > t\} \le t^{-\varepsilon} W` above a level $`m` bounds $`\int^- u^p` for
+  $`p < \varepsilon`.
+* {forward}`TauCeti.lintegral_rpow_le_mul_rpow_mul_measure_univ_rpow`: *Kolmogorov's inequality*
+  $`\int^- u^p \, d\nu \le \varepsilon / (\varepsilon - p) \, W^{p / \varepsilon} \nu(\operatorname{univ})^{1 - p / \varepsilon}`
+  under the tail bound at every height.
+* {forward}`TauCeti.exists_contDiff_deriv_eq_rpow`: a $`C^1` primitive of
+  $`\gamma (\min (t^+, K))^{\gamma - 1}` with bounded derivative, vanishing on $`(-\infty, 0]` and
+  dominating $`(\min (t^+, K))^{\gamma}`.
+* {forward}`TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top`: a function with finite
+  positive power integral is carried by a σ-finite part of the measure.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, Proposition 1.1.4.
+* L. Grafakos, _Classical Fourier Analysis_, Proposition 1.1.4.
 -/
 
 public section
@@ -141,11 +153,11 @@ open scoped ENNReal
 
 variable {s : ℝ}
 
-/-- The lower integral of `t ^ s` over a bounded interval `(0, a)`, for `-1 < s` and `0 ≤ a`: the
-power is integrable at the origin and the value is the expected antiderivative.
+/-- The lower integral of $`t^s` over a bounded interval $`(0, a)`, for $`-1 < s` and $`0 \le a`:
+the power is integrable at the origin and the value is the expected antiderivative.
 
-Nonnegativity of `a` is needed: for `a < 0` the interval is empty while `a ^ (s + 1)`, a real power
-at a negative base, need not vanish. -/
+Nonnegativity of {lean}`a` is needed: for $`a < 0` the interval is empty while $`a^{s + 1}`, a real
+power at a negative base, need not vanish. -/
 theorem lintegral_ofReal_rpow_Ioo (hs : -1 < s) {a : ℝ} (ha : 0 ≤ a) :
     ∫⁻ t in Ioo (0 : ℝ) a, ENNReal.ofReal (t ^ s) = ENNReal.ofReal (a ^ (s + 1) / (s + 1)) := by
   have hs1 : (0 : ℝ) < s + 1 := by linarith
@@ -160,8 +172,9 @@ theorem lintegral_ofReal_rpow_Ioo (hs : -1 < s) {a : ℝ} (ha : 0 ≤ a) :
     ← intervalIntegral.integral_of_le ha, integral_rpow (Or.inl hs), Real.zero_rpow hs1.ne',
     sub_zero]
 
-/-- The lower integral over `(0, a)` of `ENNReal.ofReal (t ^ b) ^ p`, for real exponents
-`b` and `p`, is `a ^ (b * p + 1) / (b * p + 1)` when `-1 < b * p` and `0 ≤ a`. -/
+/-- The lower integral over $`(0, a)` of {forward_lean}`ENNReal.ofReal (t ^ b) ^ p`, for real
+exponents {lean}`b` and {lean}`p`, is $`a^{b \cdot p + 1} / (b \cdot p + 1)` when $`-1 < b \cdot p`
+and $`0 \le a`. -/
 theorem lintegral_ofReal_rpow_rpow_Ioo {b p a : ℝ} (h : -1 < b * p) (ha : 0 ≤ a) :
     ∫⁻ t in Ioo (0 : ℝ) a, ENNReal.ofReal (t ^ b) ^ p =
       ENNReal.ofReal (a ^ (b * p + 1) / (b * p + 1)) := by
@@ -172,9 +185,10 @@ theorem lintegral_ofReal_rpow_rpow_Ioo {b p a : ℝ} (h : -1 < b * p) (ha : 0 �
         rw [ENNReal.ofReal_rpow_of_pos (Real.rpow_pos_of_pos ht.1 _), ← Real.rpow_mul ht.1.le]
     _ = _ := lintegral_ofReal_rpow_Ioo h ha
 
-/-- The lower integral of `t ^ s` over a bounded interval `(0, a)` diverges for `s ≤ -1` and
-`0 < a`: the power is not integrable at the origin. Together with
-`TauCeti.lintegral_ofReal_rpow_Ioo` this says that the integral is finite exactly when `-1 < s`. -/
+/-- The lower integral of $`t^s` over a bounded interval $`(0, a)` diverges for $`s \le -1` and
+$`0 < a`: the power is not integrable at the origin. Together with
+{name}`TauCeti.lintegral_ofReal_rpow_Ioo` this says that the integral is finite exactly when
+$`-1 < s`. -/
 theorem lintegral_ofReal_rpow_Ioo_eq_top (hs : s ≤ -1) {a : ℝ} (ha : 0 < a) :
     ∫⁻ t in Ioo (0 : ℝ) a, ENNReal.ofReal (t ^ s) = ∞ := by
   by_contra hne
@@ -185,8 +199,8 @@ theorem lintegral_ofReal_rpow_Ioo_eq_top (hs : s ≤ -1) {a : ℝ} (ha : 0 < a) 
     (lintegral_ofReal_ne_top_iff_integrable (by fun_prop) hnn).1 hne
   exact (intervalIntegral.integrableOn_Ioo_rpow_iff ha).1 hint |>.not_ge hs
 
-/-- The lower integral of `t ^ k` over `(0, a)` for a natural exponent `k` is
-`a ^ (k + 1) / (k + 1)`: the natural-exponent case of `TauCeti.lintegral_ofReal_rpow_Ioo`. -/
+/-- The lower integral of $`t^k` over $`(0, a)` for a natural exponent {lean}`k` is
+$`a^{k + 1} / (k + 1)`: the natural-exponent case of {name}`TauCeti.lintegral_ofReal_rpow_Ioo`. -/
 theorem lintegral_ofReal_pow_Ioo (k : ℕ) {a : ℝ} (ha : 0 ≤ a) :
     ∫⁻ t in Ioo (0 : ℝ) a, ENNReal.ofReal (t ^ k) =
       ENNReal.ofReal (a ^ (k + 1) / (k + 1)) := by
@@ -195,8 +209,8 @@ theorem lintegral_ofReal_pow_Ioo (k : ℕ) {a : ℝ} (ha : 0 ≤ a) :
   simp_rw [Real.rpow_natCast] at h
   rw [h, ha']
 
-/-- The lower integral of `t ^ s` over `(0, ∞)` diverges, for every exponent `s`: the power fails
-to be integrable at the origin or at infinity, according as `s ≤ -1` or `-1 < s`. -/
+/-- The lower integral of $`t^s` over $`(0, \infty)` diverges, for every exponent {lean}`s`: the
+power fails to be integrable at the origin or at infinity, according as $`s \le -1` or $`-1 < s`. -/
 theorem lintegral_ofReal_rpow_Ioi (s : ℝ) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (t ^ s) = ∞ := by
   by_contra hne
@@ -206,9 +220,9 @@ theorem lintegral_ofReal_rpow_Ioi (s : ℝ) :
   exact not_integrableOn_Ioi_rpow s
     ((lintegral_ofReal_ne_top_iff_integrable (by fun_prop) hnn).1 hne)
 
-/-- The lower integral of `t ^ s` over a half-line `(c, ∞)`, for `s < -1` and `0 < c`: the power
-is integrable at infinity and the value is `-c ^ (s + 1) / (s + 1)`, as for the Bochner integral
-`integral_Ioi_rpow_of_lt`. -/
+/-- The lower integral of $`t^s` over a half-line $`(c, \infty)`, for $`s < -1` and $`0 < c`: the
+power is integrable at infinity and the value is $`-c^{s + 1} / (s + 1)`, as for the Bochner
+integral {name}`integral_Ioi_rpow_of_lt`. -/
 theorem lintegral_ofReal_rpow_Ioi_of_lt (hs : s < -1) {c : ℝ} (hc : 0 < c) :
     ∫⁻ t in Ioi c, ENNReal.ofReal (t ^ s) = ENNReal.ofReal (-c ^ (s + 1) / (s + 1)) := by
   have hnn : 0 ≤ᵐ[volume.restrict (Ioi c)] fun t : ℝ => t ^ s := by
@@ -217,8 +231,8 @@ theorem lintegral_ofReal_rpow_Ioi_of_lt (hs : s < -1) {c : ℝ} (hc : 0 < c) :
   rw [← ofReal_integral_eq_lintegral_ofReal (integrableOn_Ioi_rpow_of_lt hs hc) hnn,
     integral_Ioi_rpow_of_lt hs hc]
 
-/-- The `L^r` norm, for `0 < r`, of the power `t ^ a` on `(0, ∞)` restricted to a measurable set
-`S` is `(∫_{S ∩ (0, ∞)} t ^ (a r) dt) ^ (1 / r)`. -/
+/-- The $`L^r` norm, for $`0 < r`, of the power $`t^a` on $`(0, \infty)` restricted to a measurable
+set {lean}`S` is $`(\int_{S \cap (0, \infty)} t^{a r} dt)^{1 / r}`. -/
 theorem eLpNorm_indicator_rpow {r : ℝ} (hr : 0 < r) {S : Set ℝ} (hS : MeasurableSet S) (a : ℝ) :
     eLpNorm (S.indicator ((Ioi 0).indicator fun t ↦ ENNReal.ofReal (t ^ a))) (ENNReal.ofReal r) =
       (∫⁻ t in S ∩ Ioi 0, ENNReal.ofReal (t ^ (a * r))) ^ r⁻¹ := by
@@ -238,9 +252,9 @@ theorem eLpNorm_indicator_rpow {r : ℝ} (hr : 0 < r) {S : Set ℝ} (hS : Measur
   simp only [eNorm_eq_self, hpt]
   rw [lintegral_indicator (hS.inter measurableSet_Ioi)]
 
-/-- **A finite threshold on `c * t` cuts `(0, ∞)` down to a bounded interval.** For `0 < c` and
-`a ≠ ∞`, the indicator of `{t | ENNReal.ofReal (c * t) < a}` agrees at every positive `t` with the
-indicator of `(0, a.toReal / c)`, whatever the integrand. -/
+/-- *A finite threshold on $`c \cdot t` cuts $`(0, \infty)` down to a bounded interval.* For
+$`0 < c` and $`a \ne \infty`, the indicator of {lean}`{t | ENNReal.ofReal (c * t) < a}` agrees at
+every positive {lean}`t` with the indicator of {lean}`(0, a.toReal / c)`, whatever the integrand. -/
 private theorem indicator_ofReal_mul_lt_eq_indicator_Ioo {a : ℝ≥0∞} (ha : a ≠ ∞) {c : ℝ}
     (hc : 0 < c) (f : ℝ → ℝ≥0∞) {t : ℝ} (ht : t ∈ Ioi (0 : ℝ)) :
     {t : ℝ | ENNReal.ofReal (c * t) < a}.indicator f t =
@@ -252,15 +266,15 @@ private theorem indicator_ofReal_mul_lt_eq_indicator_Ioo {a : ℝ≥0∞} (ha : 
     exact ⟨fun h => ⟨ht', h⟩, fun h => h.2⟩
   simp only [Set.indicator_apply, hiff]
 
-/-- The lower integral of `t ^ s` over `(0, ∞)`, truncated at the height where `c * t` reaches a
-threshold `a : ℝ≥0∞`: for `-1 < s` and `0 < c`,
+/-- The lower integral of $`t^s` over $`(0, \infty)`, truncated at the height where $`c \cdot t`
+reaches a threshold $`a : \mathbb{R}\ge0\infty`: for $`-1 < s` and $`0 < c`,
 
-`∫⁻ t in (0, ∞), [c * t < a] * t ^ s = c ^ (-(s + 1)) / (s + 1) * a ^ (s + 1)`.
+$`\int^-_{t \in (0, \infty)} [c t < a] \, t^s = c^{-(s + 1)} / (s + 1) \cdot a^{s + 1}`.
 
-For a finite `a` the cut-off makes this the integral over `(0, a / c)` evaluated by
-`TauCeti.lintegral_ofReal_rpow_Ioo`; for `a = ∞` the cut-off is vacuous and both sides are `∞`, by
-`TauCeti.lintegral_ofReal_rpow_Ioi`. This is the inner integral of the real interpolation method,
-where `a` is the value of the function being interpolated at a point. -/
+For a finite {lean}`a` the cut-off makes this the integral over $`(0, a / c)` evaluated by
+{name}`TauCeti.lintegral_ofReal_rpow_Ioo`; for $`a = \infty` the cut-off is vacuous and both sides
+are $`\infty`, by {name}`TauCeti.lintegral_ofReal_rpow_Ioi`. This is the inner integral of the real
+interpolation method, where {lean}`a` is the value of the function being interpolated at a point. -/
 theorem lintegral_indicator_ofReal_rpow_Ioi (hs : -1 < s) {c : ℝ} (hc : 0 < c) (a : ℝ≥0∞) :
     ∫⁻ t in Ioi (0 : ℝ),
         {t : ℝ | ENNReal.ofReal (c * t) < a}.indicator (fun t => ENNReal.ofReal (t ^ s)) t =
@@ -295,9 +309,10 @@ theorem lintegral_indicator_ofReal_rpow_Ioi (hs : -1 < s) {c : ℝ} (hc : 0 < c)
     lintegral_ofReal_rpow_Ioo hs (by positivity), hab,
     ENNReal.ofReal_rpow_of_nonneg hb0.le hs1.le, ← ENNReal.ofReal_mul hconst.le, hreal]
 
-/-- **A threshold already passed by `c * t` cuts `(0, ∞)` down to a half-line.** For `0 < c` and
-`a ≠ ∞`, the indicator of `{t | a ≤ ENNReal.ofReal (c * t)}` agrees at every positive `t` with the
-indicator of `[a.toReal / c, ∞)`, whatever the integrand. -/
+/-- *A threshold already passed by $`c \cdot t` cuts $`(0, \infty)` down to a half-line.* For
+$`0 < c` and $`a \ne \infty`, the indicator of {lean}`{t | a ≤ ENNReal.ofReal (c * t)}` agrees at
+every positive {lean}`t` with the indicator of {lean}`Set.Ici (a.toReal / c)`, whatever the
+integrand. -/
 private theorem indicator_le_ofReal_mul_eq_indicator_Ici {a : ℝ≥0∞} (ha : a ≠ ∞) {c : ℝ}
     (hc : 0 < c) (f : ℝ → ℝ≥0∞) {t : ℝ} (ht : t ∈ Ioi (0 : ℝ)) :
     {t : ℝ | a ≤ ENNReal.ofReal (c * t)}.indicator f t =
@@ -308,17 +323,19 @@ private theorem indicator_le_ofReal_mul_eq_indicator_Ici {a : ℝ≥0∞} (ha : 
       ENNReal.le_ofReal_iff_toReal_le ha (by positivity), div_le_iff₀ hc, mul_comm c t]
   simp only [Set.indicator_apply, hiff]
 
-/-- The lower integral of `t ^ s` over `(0, ∞)`, restricted to the heights at which `c * t` has
-already reached a threshold `a : ℝ≥0∞`: for `s < -1` and `0 < c`,
+/-- The lower integral of $`t^s` over $`(0, \infty)`, restricted to the heights at which
+$`c \cdot t` has already reached a threshold $`a : \mathbb{R}\ge0\infty`: for $`s < -1` and
+$`0 < c`,
 
-`∫⁻ t in (0, ∞), [a ≤ c * t] * t ^ s = c ^ (-(s + 1)) / (-(s + 1)) * a ^ (s + 1)`.
+$`\int^-_{t \in (0, \infty)} [a \le c t] \, t^s = c^{-(s + 1)} / (-(s + 1)) \cdot a^{s + 1}`.
 
-For a nonzero `a` this is the convergent tail integral over `[a / c, ∞)`; for `a = 0` the
-restriction is vacuous and both sides are `∞`, by `TauCeti.lintegral_ofReal_rpow_Ioi`, while for
-`a = ∞` the region is empty and both sides vanish. This is the inner integral that the real
-interpolation method pairs with the part of a function *below* the height `c * t`, the exponent
-range `s < -1` being the one in which the power is integrable at infinity; the complementary
-region is `TauCeti.lintegral_indicator_ofReal_rpow_Ioi`. -/
+For a nonzero {lean}`a` this is the convergent tail integral over $`[a / c, \infty)`; for $`a = 0`
+the restriction is vacuous and both sides are $`\infty`, by
+{name}`TauCeti.lintegral_ofReal_rpow_Ioi`, while for $`a = \infty` the region is empty and both
+sides vanish. This is the inner integral that the real interpolation method pairs with the part of a
+function _below_ the height $`c \cdot t`, the exponent range $`s < -1` being the one in which the
+power is integrable at infinity; the complementary region is
+{name}`TauCeti.lintegral_indicator_ofReal_rpow_Ioi`. -/
 theorem lintegral_indicator_le_ofReal_rpow_Ioi (hs : s < -1) {c : ℝ} (hc : 0 < c) (a : ℝ≥0∞) :
     ∫⁻ t in Ioi (0 : ℝ),
         {t : ℝ | a ≤ ENNReal.ofReal (c * t)}.indicator (fun t => ENNReal.ofReal (t ^ s)) t =
@@ -357,14 +374,14 @@ theorem lintegral_indicator_le_ofReal_rpow_Ioi (hs : s < -1) {c : ℝ} (hc : 0 <
     ← setLIntegral_congr Ioi_ae_eq_Ici, lintegral_ofReal_rpow_Ioi_of_lt hs hbc, hreal, hab,
     ENNReal.ofReal_rpow_of_pos hb0, ← ENNReal.ofReal_mul hconst.le]
 
-/-- At a positive `t`, the power threshold `c * t ^ γ` is the `γ`-th power of the linear threshold
-`c ^ γ⁻¹ * t`. -/
+/-- At a positive {lean}`t`, the power threshold $`c \cdot t^{\gamma}` is the {lean}`γ`-th power of
+the linear threshold {lean}`c ^ γ⁻¹ * t`. -/
 private theorem ofReal_mul_rpow_eq_ofReal_mul_rpow {c γ t : ℝ} (hc : 0 < c) (hγ : γ ≠ 0)
     (ht : 0 < t) : ENNReal.ofReal (c * t ^ γ) = ENNReal.ofReal (c ^ γ⁻¹ * t) ^ γ := by
   rw [ENNReal.ofReal_rpow_of_pos (by positivity), Real.mul_rpow (by positivity) ht.le,
     Real.rpow_inv_rpow hc.le hγ]
 
-/-- Two cut-offs that agree at every positive `t` give the same integral over `(0, ∞)`. -/
+/-- Two cut-offs that agree at every positive $`t` give the same integral over $`(0, \infty)`. -/
 private theorem setLIntegral_Ioi_indicator_congr {S S' : Set ℝ}
     (h : ∀ t : ℝ, 0 < t → (t ∈ S ↔ t ∈ S')) (g : ℝ → ℝ≥0∞) :
     ∫⁻ t in Ioi (0 : ℝ), S.indicator g t = ∫⁻ t in Ioi (0 : ℝ), S'.indicator g t :=
@@ -373,8 +390,8 @@ private theorem setLIntegral_Ioi_indicator_congr {S S' : Set ℝ}
     · rw [indicator_of_mem hS, indicator_of_mem ((h t ht).1 hS)]
     · rw [indicator_of_notMem hS, indicator_of_notMem (mt (h t ht).2 hS)]
 
-/-- The constant and the power of the level produced by the linear threshold `c ^ γ⁻¹ * t` and the
-level `a ^ γ⁻¹`, rewritten in terms of `c` and `a`. -/
+/-- The constant and the power of the level produced by the linear threshold $`c^{\gamma^{-1}} t`
+and the level {lean}`a ^ γ⁻¹`, rewritten in terms of {lean}`c` and {lean}`a`. -/
 private theorem ofReal_rpow_inv_mul_rpow_inv_rpow {c γ : ℝ} (hc : 0 < c) (k : ℝ) (a : ℝ≥0∞) :
     ENNReal.ofReal ((c ^ γ⁻¹) ^ (-(s + 1)) / k) * (a ^ γ⁻¹) ^ (s + 1) =
       ENNReal.ofReal (c ^ (-((s + 1) / γ)) / k) * a ^ ((s + 1) / γ) := by
@@ -382,14 +399,15 @@ private theorem ofReal_rpow_inv_mul_rpow_inv_rpow {c γ : ℝ} (hc : 0 < c) (k :
   have h₂ : γ⁻¹ * (s + 1) = (s + 1) / γ := by ring
   rw [← Real.rpow_mul hc.le, ← ENNReal.rpow_mul, h₁, h₂]
 
-/-- The lower integral of `t ^ s` over `(0, ∞)`, cut off where the power threshold `c * t ^ γ`
-stays below a level `a : ℝ≥0∞`. For `0 < c` and `(s + 1) / γ > 0`,
+/-- The lower integral of $`t^s` over $`(0, \infty)`, cut off where the power threshold
+$`c \cdot t^{\gamma}` stays below a level $`a : \mathbb{R}\ge0\infty`. For $`0 < c` and
+$`(s + 1) / \gamma > 0`,
 
-`∫⁻ t in (0, ∞), [c * t ^ γ < a] * t ^ s ≤ c ^ (-(s + 1) / γ) / |s + 1| * a ^ ((s + 1) / γ)`.
+$`\int^-_{t \in (0, \infty)} [c t^{\gamma} < a] \, t^s \le c^{-(s + 1) / \gamma} / |s + 1| \cdot a^{(s + 1) / \gamma}`.
 
-For `γ > 0` the cut-off is the interval `(0, (a / c) ^ (1 / γ))` and `s > -1`; for `γ < 0` it is
-the half-line beyond that point and `s < -1`. The case `γ = 1` is
-`TauCeti.lintegral_indicator_ofReal_rpow_Ioi`. -/
+For $`\gamma > 0` the cut-off is the interval $`(0, (a / c)^{1 / \gamma})` and $`s > -1`; for
+$`\gamma < 0` it is the half-line beyond that point and $`s < -1`. The case $`\gamma = 1` is
+{name}`TauCeti.lintegral_indicator_ofReal_rpow_Ioi`. -/
 theorem lintegral_indicator_ofReal_mul_rpow_lt_le {c γ : ℝ} (hc : 0 < c)
     (hsγ : 0 < (s + 1) / γ) (a : ℝ≥0∞) :
     ∫⁻ t in Ioi (0 : ℝ),
@@ -419,13 +437,14 @@ theorem lintegral_indicator_ofReal_mul_rpow_lt_le {c γ : ℝ} (hc : 0 < c)
         ENNReal.lt_rpow_inv_iff hγ]), abs_of_pos hs,
       lintegral_indicator_ofReal_rpow_Ioi (by linarith) hc']
 
-/-- The lower integral of `t ^ s` over `(0, ∞)`, cut off where the power threshold `c * t ^ γ`
-has reached a level `a : ℝ≥0∞`. For `0 < c` and `(s + 1) / γ < 0`,
+/-- The lower integral of $`t^s` over $`(0, \infty)`, cut off where the power threshold
+$`c \cdot t^{\gamma}` has reached a level $`a : \mathbb{R}\ge0\infty`. For $`0 < c` and
+$`(s + 1) / \gamma < 0`,
 
-`∫⁻ t in (0, ∞), [a ≤ c * t ^ γ] * t ^ s ≤ c ^ (-(s + 1) / γ) / |s + 1| * a ^ ((s + 1) / γ)`.
+$`\int^-_{t \in (0, \infty)} [a \le c t^{\gamma}] \, t^s \le c^{-(s + 1) / \gamma} / |s + 1| \cdot a^{(s + 1) / \gamma}`.
 
-This is the region complementary to `TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le`; the case
-`γ = 1` is `TauCeti.lintegral_indicator_le_ofReal_rpow_Ioi`. -/
+This is the region complementary to {name}`TauCeti.lintegral_indicator_ofReal_mul_rpow_lt_le`; the
+case $`\gamma = 1` is {name}`TauCeti.lintegral_indicator_le_ofReal_rpow_Ioi`. -/
 theorem lintegral_indicator_le_ofReal_mul_rpow_le {c γ : ℝ} (hc : 0 < c)
     (hsγ : (s + 1) / γ < 0) (a : ℝ≥0∞) :
     ∫⁻ t in Ioi (0 : ℝ),
@@ -465,11 +484,12 @@ theorem lintegral_indicator_le_ofReal_mul_rpow_le {c γ : ℝ} (hc : 0 < c)
         ENNReal.rpow_inv_le_iff hγ]), abs_of_neg hs,
       lintegral_indicator_le_ofReal_rpow_Ioi (by linarith) hc']
 
-/-- The kernel `t ^ (-s - 1)`, integrated against the weight `a * r` over those `t ∈ (0, ∞)` with
-`r ≤ t * D`, is at most `D ^ s / s * a * r ^ (1 - s)`, for `0 < s` and `0 ≤ r`. For `0 < D` and
-`0 < r` the region is the half-line `[r / D, ∞)` and the bound is attained, the tail integral
-`∫_{r / D}^∞ t ^ (-s - 1) dt` being `D ^ s r ^ (-s) / s`; for `D ≤ 0` and `0 < r` the region is
-empty. For `r = 0` the weight `a * r` vanishes, so the integral is `0`. -/
+/-- The kernel $`t^{-s - 1}`, integrated against the weight $`a \cdot r` over those
+$`t \in (0, \infty)` with $`r \le t \cdot D`, is at most $`D^s / s \cdot a \cdot r^{1 - s}`, for
+$`0 < s` and $`0 \le r`. For $`0 < D` and $`0 < r` the region is the half-line $`[r / D, \infty)`
+and the bound is attained, the tail integral $`\int_{r / D}^{\infty} t^{-s - 1} dt` being
+$`D^s r^{-s} / s`; for $`D \le 0` and $`0 < r` the region is empty. For $`r = 0` the weight
+$`a \cdot r` vanishes, so the integral is $`0`. -/
 theorem setLIntegral_Ioi_rpow_mul_ite_le (hs : 0 < s) (a : ℝ≥0∞) {r : ℝ} (hr : 0 ≤ r) (D : ℝ) :
     ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (t ^ (-s - 1)) *
         (a * if r ≤ t * D then ENNReal.ofReal r else 0) ≤
@@ -502,9 +522,9 @@ theorem setLIntegral_Ioi_rpow_mul_ite_le (hs : 0 < s) (a : ℝ≥0∞) {r : ℝ}
   simp only [sub_add_cancel, neg_neg, hsplit]
   exact le_of_eq (by ring)
 
-/-- Substituting `t = c s`, for `c > 0`, in a lower integral against the weight `t ^ q` over a set
-of nonnegative reals: the weight is homogeneous of degree `q`, so the substitution costs the factor
-`c ^ (-(q + 1))`. Here `T` is the preimage of `S` under `s ↦ c s`. -/
+/-- Substituting $`t = c s`, for $`c > 0`, in a lower integral against the weight $`t^q` over a set
+of nonnegative reals: the weight is homogeneous of degree {lean}`q`, so the substitution costs the
+factor $`c^{-(q + 1)}`. Here {lean}`T` is the preimage of {lean}`S` under $`s \mapsto c s`. -/
 theorem setLIntegral_comp_mul_left_mul_rpow (g : ℝ → ℝ≥0∞) {c : ℝ} (hc : 0 < c)
     {S T : Set ℝ} (hT : MeasurableSet T) (hST : ∀ s, s ∈ T ↔ c * s ∈ S) (hT0 : T ⊆ Ici 0)
     (q : ℝ) :
@@ -541,10 +561,10 @@ theorem setLIntegral_comp_mul_left_mul_rpow (g : ℝ → ℝ≥0∞) {c : ℝ} (
         rw [← ENNReal.ofReal_mul (by positivity), ← Real.rpow_neg_one, ← Real.rpow_add hc,
           neg_add]
 
-/-- The rescaling step of the truncated Fefferman–Stein estimate. If `m (2 s)` is bounded by the
-good-`λ` inequality `K γ m s + σ (γ s)`, with `2^p K γ = 1 / 2` and `σ` measurable, then
-substituting `t = 2 s` bounds `∫₀ᴺ m(t) t^(p-1) dt` by half of itself plus `2^p γ^(-p) J`,
-where `J` is the layer cake integral of `σ`. -/
+/-- The rescaling step of the truncated Fefferman–Stein estimate. If $`m(2 s)` is bounded by the
+good-$`\lambda` inequality $`K \gamma m(s) + \sigma(\gamma s)`, with $`2^p K \gamma = 1 / 2` and
+{lean}`σ` measurable, then substituting $`t = 2 s` bounds $`\int_0^N m(t) t^{p-1} \, dt` by half of
+itself plus $`2^p \gamma^{-p} J`, where {lean}`J` is the layer cake integral of {lean}`σ`. -/
 theorem setLIntegral_Ioo_mul_rpow_le_inv_two_mul_add
     {m σ : ℝ → ℝ≥0∞} {p γ N : ℝ} (hγ : 0 < γ)
     (hN : 0 ≤ N) {K J : ℝ≥0∞} (hσ : Measurable σ)
@@ -599,8 +619,8 @@ theorem setLIntegral_Ioo_mul_rpow_le_inv_two_mul_add
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ≥0∞} {p : ℝ}
 
-/-- If no superlevel set `{f > 1 / (n + 1)}` has infinite measure, then `μ` restricted to
-`{f > 0}` is σ-finite: these superlevel sets exhaust `{f > 0}`. -/
+/-- If no superlevel set $`\{f > 1 / (n + 1)\}` has infinite measure, then {lean}`μ` restricted to
+$`\{f > 0\}` is σ-finite: these superlevel sets exhaust $`\{f > 0\}`. -/
 theorem sigmaFinite_restrict_pos_of_measure_lt_ne_top (hf : AEMeasurable f μ)
     (h : ∀ n : ℕ, μ {x | ((n : ℝ≥0∞) + 1)⁻¹ < f x} ≠ ∞) :
     SigmaFinite (μ.restrict {x | 0 < f x}) := by
@@ -618,9 +638,9 @@ theorem sigmaFinite_restrict_pos_of_measure_lt_ne_top (hf : AEMeasurable f μ)
       exact Set.mem_iUnion.2
         ⟨n, Set.mem_union_left _ ((ENNReal.inv_le_inv' le_self_add).trans_lt hn)⟩
 
-/-- A function with a finite `L^p` norm is carried by a σ-finite part of the measure: the
-superlevel sets `{f > 1 / (n + 1)}` have finite measure by Chebyshev's inequality applied to
-`f ^ p`, and they exhaust `{f > 0}`. -/
+/-- A function with a finite $`L^p` norm is carried by a σ-finite part of the measure: the
+superlevel sets $`\{f > 1 / (n + 1)\}` have finite measure by Chebyshev's inequality applied to
+$`f^p`, and they exhaust $`\{f > 0\}`. -/
 theorem sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top (hf : AEMeasurable f μ)
     (hp : 0 < p) (htop : ∫⁻ x, f x ^ p ∂μ ≠ ∞) : SigmaFinite (μ.restrict {x | 0 < f x}) := by
   refine sigmaFinite_restrict_pos_of_measure_lt_ne_top hf fun n => ?_
@@ -631,9 +651,10 @@ theorem sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top (hf : AEMeasurable f �
   exact ((measure_mono hset).trans (meas_ge_le_lintegral_div (hf.pow_const p) hε
     (ENNReal.rpow_ne_top_of_nonneg hp.le hne))).trans_lt (ENNReal.div_lt_top htop hε) |>.ne
 
-/-- A positive power of `f` vanishes off `{f > 0}`, so restricting `μ` to `{f > 0}` changes none
-of its set integrals. With `TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top` this
-reduces estimates for `f` in `Lᵖ` to a σ-finite measure. -/
+/-- A positive power of {lean}`f` vanishes off $`\{f > 0\}`, so restricting {lean}`μ` to
+$`\{f > 0\}` changes none of its set integrals. With
+{name}`TauCeti.sigmaFinite_restrict_pos_of_lintegral_rpow_ne_top` this reduces estimates for
+{lean}`f` in $`L^p` to a σ-finite measure. -/
 theorem setLIntegral_rpow_restrict_pos (hf : Measurable f) {r : ℝ} (hr : 0 < r) (S : Set α) :
     ∫⁻ x in S, f x ^ r ∂(μ.restrict {x | 0 < f x}) = ∫⁻ x in S, f x ^ r ∂μ := by
   have hpos : MeasurableSet {x | 0 < f x} := measurableSet_lt measurable_const hf
@@ -644,17 +665,18 @@ theorem setLIntegral_rpow_restrict_pos (hf : Measurable f) {r : ℝ} (hr : 0 < r
   rw [Measure.restrict_restrict' hpos, Set.inter_comm, ← Measure.restrict_restrict hpos]
   exact setLIntegral_eq_of_support_subset hsupp
 
-/-- The whole-space case of `TauCeti.setLIntegral_rpow_restrict_pos`: restricting `μ` to
-`{f > 0}` does not change the integral of a positive power of `f`. -/
+/-- The whole-space case of {name}`TauCeti.setLIntegral_rpow_restrict_pos`: restricting {lean}`μ` to
+$`\{f > 0\}` does not change the integral of a positive power of {lean}`f`. -/
 theorem lintegral_rpow_restrict_pos (hf : Measurable f) {r : ℝ} (hr : 0 < r) :
     ∫⁻ x, f x ^ r ∂(μ.restrict {x | 0 < f x}) = ∫⁻ x, f x ^ r ∂μ := by
   simpa using setLIntegral_rpow_restrict_pos hf hr univ
 
-/-- Integrating a monotone kernel `K t` of `f` in the height `t`: if
-`∫₀^∞ K t y dt = C y ^ p` for every `y` and `K t 0 = 0`, then
-`∫₀^∞ ∫ K t (f x) dμ dt = C ∫ f ^ p dμ` for every measure `μ`. Only the part of `μ` carried by
-`{f > 0}` enters; when it is σ-finite this is Tonelli's theorem, and otherwise some superlevel set
-`{f > c}` with `c > 0` has infinite measure, which makes both sides infinite. -/
+/-- Integrating a monotone kernel $`K(t, \cdot)` of {lean}`f` in the height $`t`: if
+$`\int_0^\infty K(t, y) \, dt = C y^p` for every $`y` and {lean}`∀ t, K t 0 = 0`, then
+$`\int_0^\infty \int K(t, f(x)) \, d\mu \, dt = C \int f^p \, d\mu` for every measure {lean}`μ`.
+Only the part of {lean}`μ` carried by $`\{f > 0\}` enters; when it is σ-finite this is Tonelli's
+theorem, and otherwise some superlevel set $`\{f > c\}` with $`c > 0` has infinite measure, which
+makes both sides infinite. -/
 theorem lintegral_lintegral_comp_eq_mul_lintegral_rpow {K : ℝ → ℝ≥0∞ → ℝ≥0∞}
     (hK : Measurable (Function.uncurry K)) (hmono : ∀ t, Monotone (K t)) (hK0 : ∀ t, K t 0 = 0)
     {C : ℝ≥0∞} (hC : C ≠ 0) (hp : 0 < p) (hKy : ∀ y, ∫⁻ t in Ioi (0 : ℝ), K t y = C * y ^ p)
@@ -705,15 +727,15 @@ theorem lintegral_lintegral_comp_eq_mul_lintegral_rpow {K : ℝ → ℝ≥0∞ �
 
 variable {β : Type*} [MeasurableSpace β]
 
-/-- **The layer cake formula** for an `ℝ≥0∞`-valued function: for `0 < p`,
+/-- *The layer cake formula* for an $`\mathbb{R}\ge0\infty`-valued function: for $`0 < p`,
 
-`∫⁻ u ^ p ∂ν = p * ∫⁻ t in (0, ∞), ν {u > t} * t ^ (p - 1)`,
+$`\int^- u^p \, d\nu = p \int^-_{t \in (0, \infty)} \nu\{u > t\} \, t^{p - 1}`,
 
-where the superlevel set is cut at the threshold `ENNReal.ofReal t`.
+where the superlevel set is cut at the threshold {forward_lean}`ENNReal.ofReal t`.
 
-This is `MeasureTheory.lintegral_rpow_eq_lintegral_meas_lt_mul` for a function that is allowed to
-take the value `∞`; no finiteness hypothesis is needed, because both sides are `∞` as soon as
-`{u = ∞}` has positive measure. -/
+This is {name}`MeasureTheory.lintegral_rpow_eq_lintegral_meas_lt_mul` for a function that is allowed
+to take the value $`\infty`; no finiteness hypothesis is needed, because both sides are $`\infty` as
+soon as $`\{u = \infty\}` has positive measure. -/
 theorem lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul (ν : Measure β) {u : β → ℝ≥0∞}
     (hu : AEMeasurable u ν) {p : ℝ} (hp : 0 < p) :
     ∫⁻ y, u y ^ p ∂ν = ENNReal.ofReal p *
@@ -753,9 +775,10 @@ theorem lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul (ν : Measure β) {u : β
         _ ≤ _ := lintegral_mono fun t => mul_le_mul_left (measure_mono hsub) _
     rw [hL, hR, ENNReal.mul_top (ENNReal.ofReal_pos.2 hp).ne']
 
-/-- For any `u : β → ℝ≥0∞` and `0 < p`, the lower integral of `u ^ p` is at most
-`p` times the integral over `t > 0` of the measure of `{x | ENNReal.ofReal t < u x}`
-weighted by `t ^ (p - 1)`. The function may take the value `∞` and need not be measurable. -/
+/-- For any $`u : \beta \to \mathbb{R}\ge0\infty` and $`0 < p`, the lower integral of $`u^p` is at
+most {lean}`p` times the integral over $`t > 0` of the measure of
+$`\{x \mid \operatorname{ofReal}(t) < u(x)\}` weighted by $`t^{p - 1}`. The function may take the
+value $`\infty` and need not be measurable. -/
 theorem _root_.MeasureTheory.Measure.lintegral_rpow_le_lintegral_meas_ofReal_lt_mul
     (ν : Measure β) {u : β → ℝ≥0∞} {p : ℝ} (hp : 0 < p) :
     ∫⁻ x, u x ^ p ∂ν ≤ ENNReal.ofReal p *
@@ -771,9 +794,10 @@ theorem _root_.MeasureTheory.Measure.lintegral_rpow_le_lintegral_meas_ofReal_lt_
         fun x hx ↦ hx.trans_le (hle x)
       exact mul_le_mul_left (measure_mono hsub) _
 
-/-- For `f : β → ℝ` almost everywhere nonnegative and `0 < p`, the lower integral of
-`ENNReal.ofReal (f x ^ p)` is at most `p` times the integral over `t > 0` of the measure of
-`{x | t < f x}` weighted by `t ^ (p - 1)`. The function `f` need not be measurable. -/
+/-- For $`f : \beta \to \mathbb{R}` almost everywhere nonnegative and $`0 < p`, the lower integral
+of {lean}`fun x => ENNReal.ofReal (f x ^ p)` is at most {lean}`p` times the integral over $`t > 0`
+of the measure of $`\{x \mid t < f(x)\}` weighted by $`t^{p - 1}`. The function {lean}`f` need not
+be measurable. -/
 theorem lintegral_ofReal_rpow_le_lintegral_meas_lt_mul {ν : Measure β} {f : β → ℝ}
     (hf : 0 ≤ᵐ[ν] f)
     {p : ℝ} (hp : 0 < p) :
@@ -789,15 +813,15 @@ theorem lintegral_ofReal_rpow_le_lintegral_meas_lt_mul {ν : Measure β} {f : β
       apply congrArg ν
       exact Set.ext fun _ ↦ ENNReal.ofReal_lt_ofReal_iff_of_nonneg (Set.mem_Ioi.mp ht).le
 
-/-- **A power tail bound gives integrability below its exponent.** Let `0 ≤ p < ε` and `m > 0`,
-and suppose that the superlevel sets of `u` above `m` decay like a power,
-`ν {u > t} ≤ t ^ (-ε) W` for every `t > m`. Then
+/-- *A power tail bound gives integrability below its exponent.* Let $`0 \le p < \varepsilon` and
+$`m > 0`, and suppose that the superlevel sets of {lean}`u` above {lean}`m` decay like a power,
+$`\nu\{u > t\} \le t^{-\varepsilon} W` for every $`t > m`. Then
 
-`∫⁻ u ^ p ∂ν ≤ m ^ p ν univ + p / (ε - p) m ^ (p - ε) W`.
+$`\int^- u^p \, d\nu \le m^p \nu(\operatorname{univ}) + p / (\varepsilon - p) \, m^{p - \varepsilon} W`.
 
-On a finite measure space this is the quantitative inclusion of weak `L^ε` into `Lᵖ`: below the
-level `m` the superlevel sets are bounded by the whole space, above it by the tail bound. No
-measurability of `u` is needed. -/
+On a finite measure space this is the quantitative inclusion of weak $`L^{\varepsilon}` into $`L^p`:
+below the level {lean}`m` the superlevel sets are bounded by the whole space, above it by the tail
+bound. No measurability of {lean}`u` is needed. -/
 theorem lintegral_rpow_le_of_measure_lt_le_rpow_mul (ν : Measure β) {u : β → ℝ≥0∞}
     {p ε m : ℝ} (hp : 0 ≤ p) (hpε : p < ε) (hm : 0 < m) {W : ℝ≥0∞}
     (h : ∀ t, m < t → ν {y | ENNReal.ofReal t < u y} ≤ ENNReal.ofReal (t ^ (-ε)) * W) :
@@ -838,9 +862,9 @@ theorem lintegral_rpow_le_of_measure_lt_le_rpow_mul (ν : Measure β) {u : β �
       ring
     _ = _ := by rw [mul_div_cancel₀ _ hp.ne', mul_div_assoc', div_mul_eq_mul_div]
 
-/-- The two terms of `TauCeti.lintegral_rpow_le_of_measure_lt_le_rpow_mul` at the level
-`m = (w / M) ^ (1 / ε)`, where `m ^ p M = m ^ (p - ε) w`, add up to
-`ε / (ε - p) w ^ (p / ε) M ^ (1 - p / ε)`. -/
+/-- The two terms of {name}`TauCeti.lintegral_rpow_le_of_measure_lt_le_rpow_mul` at the level
+$`m = (w / M)^{1 / \varepsilon}`, where $`m^p M = m^{p - \varepsilon} w`, add up to
+$`\varepsilon / (\varepsilon - p) w^{p / \varepsilon} M^{1 - p / \varepsilon}`. -/
 private theorem balance_level_rpow {p ε w M : ℝ} (hp : 0 < p) (hpε : p < ε) (hw : 0 < w)
     (hM : 0 < M) :
     ENNReal.ofReal (((w / M) ^ (1 / ε)) ^ p) * ENNReal.ofReal M +
@@ -875,15 +899,17 @@ private theorem balance_level_rpow {p ε w M : ℝ} (hp : 0 < p) (hpε : p < ε)
         simp only [ENNReal.ofReal_mul h₄, ENNReal.ofReal_mul h₃, ENNReal.ofReal_rpow_of_pos hw,
           ENNReal.ofReal_rpow_of_pos hM]
 
-/-- **Kolmogorov's inequality.** Let `0 ≤ p < ε`, and suppose that the superlevel sets of `u`
-decay like `ν {u > t} ≤ t ^ (-ε) W` at every height `t > 0`. Then
+/-- *Kolmogorov's inequality.* Let $`0 \le p < \varepsilon`, and suppose that the superlevel sets of
+{lean}`u` decay like $`\nu\{u > t\} \le t^{-\varepsilon} W` at every height $`t > 0`. Then
 
-`∫⁻ u ^ p ∂ν ≤ ε / (ε - p) W ^ (p / ε) ν(univ) ^ (1 - p / ε)`.
+$`\int^- u^p \, d\nu \le \varepsilon / (\varepsilon - p) \, W^{p / \varepsilon} \nu(\operatorname{univ})^{1 - p / \varepsilon}`.
 
-This is `TauCeti.lintegral_rpow_le_of_measure_lt_le_rpow_mul` at the level `m` that balances its
-two terms, `m ^ ε = W / ν(univ)`. For `u = ‖f‖` and `ν` the restriction of a measure to a set
-`A`, it bounds the `Lᵖ` norm of a weak `L^ε` function on `A` by
-`(ε / (ε - p)) ^ (1 / p) |A| ^ (1 / p - 1 / ε) ‖f‖_{ε, ∞}`. No measurability of `u` is needed. -/
+This is {name}`TauCeti.lintegral_rpow_le_of_measure_lt_le_rpow_mul` at the level $`m` that balances
+its two terms, $`m^{\varepsilon} = W / \nu(\operatorname{univ})`. For $`u = \|f\|` and {lean}`ν` the
+restriction of a measure to a set $`A`, it bounds the $`L^p` norm of a weak $`L^{\varepsilon}`
+function on $`A` by
+$`(\varepsilon / (\varepsilon - p))^{1 / p} |A|^{1 / p - 1 / \varepsilon} \|f\|_{\varepsilon, \infty}`.
+No measurability of {lean}`u` is needed. -/
 theorem lintegral_rpow_le_mul_rpow_mul_measure_univ_rpow (ν : Measure β) {u : β → ℝ≥0∞}
     {p ε : ℝ} (hp : 0 ≤ p) (hpε : p < ε) {W : ℝ≥0∞}
     (h : ∀ t, 0 < t → ν {y | ENNReal.ofReal t < u y} ≤ ENNReal.ofReal (t ^ (-ε)) * W) :
@@ -925,11 +951,12 @@ theorem lintegral_rpow_le_mul_rpow_mul_measure_univ_rpow (ν : Measure β) {u : 
   rw [hMM]
   exact balance_level_rpow hp hpε hw hM0
 
-/-! ### A `C¹` primitive of a truncated power -/
+/-! ### A $`C^1` primitive of a truncated power -/
 
-/-- For `γ > 1` and `K > 0`, the primitive `F` of `γ (min (t⁺, K))^{γ - 1}` vanishing at `0` is a
-`C¹` function with bounded derivative, vanishes on `(-∞, 0]` and dominates `(min (t⁺, K))^γ`. It
-agrees with `t^γ` on `[0, K]` and continues linearly beyond `K`. -/
+/-- For $`\gamma > 1` and $`K > 0`, the primitive $`F` of $`\gamma (\min (t^+, K))^{\gamma - 1}`
+vanishing at $`0` is a $`C^1` function with bounded derivative, vanishes on $`(-\infty, 0]` and
+dominates $`(\min (t^+, K))^{\gamma}`. It agrees with $`t^{\gamma}` on $`[0, K]` and continues
+linearly beyond {lean}`K`. -/
 theorem exists_contDiff_deriv_eq_rpow (γ : ℝ) (hγ : 1 < γ) {K : ℝ} (hK : 0 < K) :
     ∃ F : ℝ → ℝ, ContDiff ℝ 1 F ∧ (∀ t, HasDerivAt F (γ * min (max t 0) K ^ (γ - 1)) t) ∧
       (∀ t ≤ 0, F t = 0) ∧ ∀ t, min (max t 0) K ^ γ ≤ F t := by

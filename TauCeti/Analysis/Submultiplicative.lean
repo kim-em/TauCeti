@@ -7,15 +7,20 @@ module
 
 public import Mathlib.Analysis.Subadditive
 
+set_option doc.verso true
+
 /-!
 # Lower bounds for submultiplicative sequences
 
-A lower bound of exponential rate `r` at arbitrarily large indices gives the same rate,
+A lower bound of exponential rate $`r` at arbitrarily large indices gives the same rate,
 with no prefactor, at every index. This is a consequence of the limit and infimum
 properties of the roots in Fekete's lemma.
 
-This bound generalizes `New.pow_le_of_submultiplicative` in
-[lsernau/grh-lean, `OneCurve.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/OneCurve.lean#L80-L86).
+This bound generalizes [New.pow\_le\_of\_submultiplicative][OneCurve-83] in
+[lsernau/grh-lean,
+`OneCurve.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/OneCurve.lean#L80-L86).
+
+[OneCurve-83]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/OneCurve.lean#L83
 -/
 
 public section
@@ -25,8 +30,8 @@ open scoped Topology
 
 namespace Submultiplicative
 
-/-- If a submultiplicative sequence with `0 ≤ u 1` is at least `C * r ^ n` at arbitrarily
-large indices, then it is at least `r ^ n` at every index, including zero. -/
+/-- If a submultiplicative sequence with {lean}`0 ≤ u 1` is at least $`C \cdot r^n` at arbitrarily
+large indices, then it is at least $`r^n` at every index, including zero. -/
 theorem pow_le_of_frequently_ge_mul_pow {u : ℕ → ℝ} (hu : Submultiplicative u)
     (hu₁ : 0 ≤ u 1) {C r : ℝ} (hC : 0 < C) (hr : 0 < r)
     (h : ∃ᶠ n in atTop, C * r ^ n ≤ u n) (n : ℕ) : r ^ n ≤ u n := by

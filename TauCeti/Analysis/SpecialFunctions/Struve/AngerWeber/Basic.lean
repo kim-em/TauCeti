@@ -12,58 +12,79 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Anger and Weber functions
 
-The Anger function `𝐉_ν(z)` and the Weber function `𝐄_ν(z)` are the integrals
+The Anger function $`\mathbf{J}_{\nu}(z)` and the Weber function $`\mathbf{E}_{\nu}(z)` are the
+integrals
 
-`𝐉_ν(z) = π⁻¹ ∫₀^π cos(νθ − z sin θ) dθ`,  `𝐄_ν(z) = π⁻¹ ∫₀^π sin(νθ − z sin θ) dθ`
+$`\mathbf{J}_{\nu}(z) = \pi^{-1} \int_0^{\pi} \cos(\nu\theta - z \sin\theta) \, d\theta`,
+$`\mathbf{E}_{\nu}(z) = \pi^{-1} \int_0^{\pi} \sin(\nu\theta - z \sin\theta) \, d\theta`
 
-(DLMF 11.10.1–11.10.2), for complex order `ν` and complex argument `z`. At an integer order `n`,
-Bessel's integral shows `𝐉_n = J_n`; at other orders `𝐉_ν` and `𝐄_ν` are particular solutions of
-Bessel's equation with an elementary forcing term. With the Struve and Lommel functions they are
-the classical particular solutions of the inhomogeneous Bessel equation.
+(DLMF 11.10.1–11.10.2), for complex order $`\nu` and complex argument $`z`. At an integer order
+$`n`, Bessel's integral shows $`\mathbf{J}_n = J_n`; at other orders $`\mathbf{J}_{\nu}` and
+$`\mathbf{E}_{\nu}` are particular solutions of Bessel's equation with an elementary forcing term.
+With the Struve and Lommel functions they are the classical particular solutions of the
+inhomogeneous Bessel equation.
 
-This file defines `Complex.angerJ` and `Complex.weberE` and proves:
+This file defines {forward}`Complex.angerJ` and {forward}`Complex.weberE` and proves:
 
-* both are entire functions of the pair `(ν, z)` (`Complex.analyticOnNhd_angerJ`,
-  `Complex.analyticOnNhd_weberE`);
-* the derivative formulas `2 𝐉_ν′(z) = 𝐉_{ν−1}(z) − 𝐉_{ν+1}(z)` and
-  `2 𝐄_ν′(z) = 𝐄_{ν−1}(z) − 𝐄_{ν+1}(z)` (DLMF 11.10.33 and 11.10.36), by differentiating under the
-  integral sign (`Complex.hasDerivAt_angerJ`, `Complex.hasDerivAt_weberE`);
-* the three-term recurrences, in the form multiplied by `z`, which holds for every `z`:
-  `2ν 𝐉_ν(z) = z 𝐉_{ν−1}(z) + z 𝐉_{ν+1}(z) + (2/π) sin(πν)` and
-  `2ν 𝐄_ν(z) = z 𝐄_{ν−1}(z) + z 𝐄_{ν+1}(z) + (2/π)(1 − cos(πν))` (DLMF 11.10.32 and 11.10.35;
-  `Complex.two_mul_self_mul_angerJ`, `Complex.two_mul_self_mul_weberE`), by integrating the
-  derivative of `θ ↦ sin(νθ − z sin θ)` or `θ ↦ cos(νθ − z sin θ)` over `[0, π]`;
+* both are entire functions of the pair $`(\nu, z)` ({forward}`Complex.analyticOnNhd_angerJ`,
+  {forward}`Complex.analyticOnNhd_weberE`);
+* the derivative formulas $`2 \mathbf{J}_{\nu}'(z) = \mathbf{J}_{\nu-1}(z) - \mathbf{J}_{\nu+1}(z)`
+  and $`2 \mathbf{E}_{\nu}'(z) = \mathbf{E}_{\nu-1}(z) - \mathbf{E}_{\nu+1}(z)` (DLMF 11.10.33 and
+  11.10.36), by differentiating under the integral sign ({forward}`Complex.hasDerivAt_angerJ`,
+  {forward}`Complex.hasDerivAt_weberE`);
+* the three-term recurrences, in the form multiplied by $`z`, which holds for every $`z`:
+  $`2\nu \mathbf{J}_{\nu}(z) = z \mathbf{J}_{\nu-1}(z) + z \mathbf{J}_{\nu+1}(z) + (2/\pi) \sin(\pi\nu)`
+  and
+  $`2\nu \mathbf{E}_{\nu}(z) = z \mathbf{E}_{\nu-1}(z) + z \mathbf{E}_{\nu+1}(z) + (2/\pi)(1 - \cos(\pi\nu))`
+  (DLMF 11.10.32 and 11.10.35; {forward}`Complex.two_mul_self_mul_angerJ`,
+  {forward}`Complex.two_mul_self_mul_weberE`), by integrating the derivative of
+  $`\theta \mapsto \sin(\nu\theta - z \sin\theta)` or
+  $`\theta \mapsto \cos(\nu\theta - z \sin\theta)` over $`[0, \pi]`;
 * the integral over a full period,
-  `∫₀^{2π} cos(νθ − z sin θ) dθ = π ((1 + cos 2πν) 𝐉_ν(z) + sin(2πν) 𝐄_ν(z))` (DLMF 11.10.3;
-  `Complex.integral_zero_two_pi_cos_mul_sub_mul_sin`);
-* the values at `z = 0`, `𝐉_ν(0) = sin(πν)/(πν)` and `𝐄_ν(0) = (1 − cos(πν))/(πν)` for `ν ≠ 0`,
-  and `𝐉_0(0) = 1`, `𝐄_0(0) = 0` (DLMF 11.10.25);
-* the inhomogeneous Bessel equations (DLMF 11.10.5–11.10.7), in the form multiplied by `z²`,
-  which holds for every `z`:
-  `z² 𝐉_ν′′ + z 𝐉_ν′ + (z² − ν²) 𝐉_ν = (z − ν) sin(πν)/π` and
-  `z² 𝐄_ν′′ + z 𝐄_ν′ + (z² − ν²) 𝐄_ν = −(z + ν + (z − ν) cos(πν))/π`
-  (`Complex.angerJ_ode`, `Complex.weberE_ode`). They follow algebraically from the derivative
-  formulas and the recurrences, as Bessel's equation for `J_ν` follows from DLMF 10.6.1;
-* the symmetries `𝐉_{−ν}(z) = 𝐉_ν(−z)` and `𝐄_{−ν}(z) = −𝐄_ν(−z)` (DLMF 11.10.12;
-  `Complex.angerJ_neg_comm`, `Complex.weberE_neg_comm`), the values at the opposite order
-  `𝐉_{−ν} = cos(πν) 𝐉_ν + sin(πν) 𝐄_ν` and `𝐄_{−ν} = cos(πν) 𝐄_ν − sin(πν) 𝐉_ν`
-  (`Complex.angerJ_neg`, `Complex.weberE_neg`), by the substitution `θ ↦ π − θ`, and their
-  consequences `sin(πν) 𝐉_ν = cos(πν) 𝐄_ν − 𝐄_{−ν}` and `sin(πν) 𝐄_ν = 𝐉_{−ν} − cos(πν) 𝐉_ν`
-  (DLMF 11.10.13–11.10.14; `Complex.sin_pi_mul_mul_angerJ`, `Complex.sin_pi_mul_mul_weberE`).
+  $`\int_0^{2\pi} \cos(\nu\theta - z \sin\theta) \, d\theta = \pi ((1 + \cos 2\pi\nu) \mathbf{J}_{\nu}(z) + \sin(2\pi\nu) \mathbf{E}_{\nu}(z))`
+  (DLMF 11.10.3; {forward}`Complex.integral_zero_two_pi_cos_mul_sub_mul_sin`);
+* the values at $`z = 0`, $`\mathbf{J}_{\nu}(0) = \sin(\pi\nu)/(\pi\nu)` and
+  $`\mathbf{E}_{\nu}(0) = (1 - \cos(\pi\nu))/(\pi\nu)` for $`\nu \ne 0`, and $`\mathbf{J}_0(0) = 1`,
+  $`\mathbf{E}_0(0) = 0` (DLMF 11.10.25);
+* the inhomogeneous Bessel equations (DLMF 11.10.5–11.10.7), in the form multiplied by $`z^2`, which
+  holds for every $`z`:
+  $`z^2 \mathbf{J}_{\nu}'' + z \mathbf{J}_{\nu}' + (z^2 - \nu^2) \mathbf{J}_{\nu} = (z - \nu) \sin(\pi\nu)/\pi`
+  and
+  $`z^2 \mathbf{E}_{\nu}'' + z \mathbf{E}_{\nu}' + (z^2 - \nu^2) \mathbf{E}_{\nu} = -(z + \nu + (z - \nu) \cos(\pi\nu))/\pi`
+  ({forward}`Complex.angerJ_ode`, {forward}`Complex.weberE_ode`). They follow algebraically from the
+  derivative formulas and the recurrences, as Bessel's equation for $`J_{\nu}` follows from DLMF
+  10.6.1;
+* the symmetries $`\mathbf{J}_{-\nu}(z) = \mathbf{J}_{\nu}(-z)` and
+  $`\mathbf{E}_{-\nu}(z) = -\mathbf{E}_{\nu}(-z)` (DLMF 11.10.12;
+  {forward}`Complex.angerJ_neg_comm`, {forward}`Complex.weberE_neg_comm`), the values at the
+  opposite order
+  $`\mathbf{J}_{-\nu} = \cos(\pi\nu) \mathbf{J}_{\nu} + \sin(\pi\nu) \mathbf{E}_{\nu}` and
+  $`\mathbf{E}_{-\nu} = \cos(\pi\nu) \mathbf{E}_{\nu} - \sin(\pi\nu) \mathbf{J}_{\nu}`
+  ({forward}`Complex.angerJ_neg`, {forward}`Complex.weberE_neg`), by the substitution
+  $`\theta \mapsto \pi - \theta`, and their consequences
+  $`\sin(\pi\nu) \mathbf{J}_{\nu} = \cos(\pi\nu) \mathbf{E}_{\nu} - \mathbf{E}_{-\nu}` and
+  $`\sin(\pi\nu) \mathbf{E}_{\nu} = \mathbf{J}_{-\nu} - \cos(\pi\nu) \mathbf{J}_{\nu}` (DLMF
+  11.10.13–11.10.14; {forward}`Complex.sin_pi_mul_mul_angerJ`,
+  {forward}`Complex.sin_pi_mul_mul_weberE`).
 
-The symmetries are adapted from `angerJ_neg`, `weberE_neg`, `anger_weber` and `weber_anger` in
-`DLMF/Struve/Basic/AngerWeber.lean` of B. Braams' lean-DLMF (Apache-2.0).
+The symmetries are adapted from {forward (full := Complex.angerJ_neg)}`angerJ_neg`,
+{forward (full := Complex.weberE_neg)}`weberE_neg`, the source's Anger–Weber relation lemma and the
+source's Weber–Anger relation lemma in the file DLMF/Struve/Basic/AngerWeber.lean of B. Braams'
+lean-DLMF (Apache-2.0).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §11.10, <https://dlmf.nist.gov/11.10>.
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+* NIST _Digital Library of Mathematical Functions_, §11.10, {url}`https://dlmf.nist.gov/11.10`.
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §10.1.
-* I. S. Gradshteyn and I. M. Ryzhik, *Table of Integrals, Series, and Products*, 7th ed.,
+* I. S. Gradshteyn and I. M. Ryzhik, _Table of Integrals, Series, and Products_, 7th ed.,
   §§8.580–8.584.
 -/
 
@@ -76,11 +97,15 @@ open scoped Real
 
 namespace Complex
 
-/-- The Anger function `𝐉_ν(z) = π⁻¹ ∫₀^π cos(νθ − z sin θ) dθ` (DLMF 11.10.1). -/
+/-- The Anger function
+$`\mathbf{J}_{\nu}(z) = \pi^{-1} \int_0^{\pi} \cos(\nu\theta - z \sin\theta) \, d\theta` (DLMF
+11.10.1). -/
 def angerJ (ν z : ℂ) : ℂ :=
   (π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..π, cos (ν * θ - z * Real.sin θ)
 
-/-- The Weber function `𝐄_ν(z) = π⁻¹ ∫₀^π sin(νθ − z sin θ) dθ` (DLMF 11.10.2). -/
+/-- The Weber function
+$`\mathbf{E}_{\nu}(z) = \pi^{-1} \int_0^{\pi} \sin(\nu\theta - z \sin\theta) \, d\theta` (DLMF
+11.10.2). -/
 def weberE (ν z : ℂ) : ℂ :=
   (π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..π, sin (ν * θ - z * Real.sin θ)
 
@@ -92,10 +117,10 @@ theorem angerJ_def (ν z : ℂ) :
 theorem weberE_def (ν z : ℂ) :
     weberE ν z = (π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..π, sin (ν * θ - z * Real.sin θ) := (rfl)
 
-/-! ### Integrals of `G (νθ − z sin θ)` over `[0, π]` -/
+/-! ### Integrals of $`G(\nu\theta - z \sin\theta)` over $`[0, \pi]` -/
 
-/-- The integrands of the Anger and Weber integrals are bounded on `(0, π]`, uniformly for the
-parameters `(ν, z)` in a compact set. -/
+/-- The integrands of the Anger and Weber integrals are bounded on $`(0, \pi]`, uniformly for the
+parameters $`(\nu, z)` in a compact set. -/
 private theorem exists_bound_integrand {G : ℂ → ℂ} (hG : Continuous G) {K : Set (ℂ × ℂ)}
     (hK : IsCompact K) :
     ∃ C, ∀ θ ∈ Ioc (0 : ℝ) π, ∀ p ∈ K, ‖G (p.1 * θ - p.2 * Real.sin θ)‖ ≤ C := by
@@ -104,8 +129,8 @@ private theorem exists_bound_integrand {G : ℂ → ℂ} (hG : Continuous G) {K 
     (by fun_prop : Continuous _).continuousOn
   exact ⟨C, fun θ hθ p hp => hC (θ, p) ⟨Ioc_subset_Icc_self hθ, hp⟩⟩
 
-/-- For an entire `G`, the integral `∫₀^π G(νθ − z sin θ) dθ` is an entire function of
-`(ν, z)`. -/
+/-- For an entire {lean}`G`, the integral $`\int_0^{\pi} G(\nu\theta - z \sin\theta) \, d\theta` is
+an entire function of $`(\nu, z)`. -/
 private theorem analyticOnNhd_integral {G : ℂ → ℂ} (hG : Differentiable ℂ G) :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ => ∫ θ in (0 : ℝ)..π, G (p.1 * θ - p.2 * Real.sin θ))
       univ := by
@@ -120,8 +145,10 @@ private theorem analyticOnNhd_integral {G : ℂ → ℂ} (hG : Differentiable �
   exact ⟨closedBall p 1, closedBall_mem_nhds p one_pos, fun _ => C, integrable_const C,
     (ae_restrict_iff' measurableSet_Ioc).2 (ae_of_all _ fun θ hθ q hq => hC θ hθ q hq)⟩
 
-/-- Differentiation in `z` under the integral sign: if `G` is entire with derivative `G'`, then
-`z ↦ ∫₀^π G(νθ − z sin θ) dθ` has derivative `−∫₀^π sin θ · G'(νθ − z sin θ) dθ`. -/
+/-- Differentiation in {lean}`z` under the integral sign: if {lean}`G` is entire with derivative
+{lean}`G'`, then $`z \mapsto \int_0^{\pi} G(\nu\theta - z \sin\theta) \, d\theta` has derivative
+$`-\int_0^{\pi} \sin\theta \cdot G'(\nu\theta - z \sin\theta) \, d\theta`.
+-/
 private theorem hasDerivAt_integral {G G' : ℂ → ℂ} (hG : ∀ w, HasDerivAt G (G' w) w)
     (ν z : ℂ) :
     HasDerivAt (fun w => ∫ θ in (0 : ℝ)..π, G (ν * θ - w * Real.sin θ))
@@ -152,7 +179,7 @@ private theorem intervalIntegrable_integrand {G : ℂ → ℂ} (hG : Continuous 
     IntervalIntegrable (fun θ : ℝ => G (ν * θ - z * Real.sin θ)) volume 0 π :=
   (by fun_prop : Continuous fun θ : ℝ => G (ν * θ - z * Real.sin θ)).intervalIntegrable 0 π
 
-/-- The phase `θ ↦ νθ − z sin θ` has derivative `ν − z cos θ`. -/
+/-- The phase $`\theta \mapsto \nu\theta - z \sin\theta` has derivative $`\nu - z \cos \theta`. -/
 private theorem hasDerivAt_phase (ν z : ℂ) (θ : ℝ) :
     HasDerivAt (fun θ : ℝ => ν * θ - z * Real.sin θ) (ν - z * Real.cos θ) θ := by
   have h1 : HasDerivAt (fun θ : ℝ => (θ : ℂ)) 1 θ := by
@@ -160,20 +187,21 @@ private theorem hasDerivAt_phase (ν z : ℂ) (θ : ℝ) :
   convert (h1.const_mul ν).sub ((Real.hasDerivAt_sin θ).ofReal_comp.const_mul z) using 1
   ring
 
-/-- Lowering the order by `1` lowers the phase by `θ`. -/
+/-- Lowering the order by $`1` lowers the phase by {lean}`θ`. -/
 private theorem phase_sub_one (ν z : ℂ) (θ : ℝ) :
     (ν - 1) * θ - z * Real.sin θ = (ν * θ - z * Real.sin θ) - θ := by ring
 
-/-- Raising the order by `1` raises the phase by `θ`. -/
+/-- Raising the order by $`1` raises the phase by {lean}`θ`. -/
 private theorem phase_add_one (ν z : ℂ) (θ : ℝ) :
     (ν + 1) * θ - z * Real.sin θ = (ν * θ - z * Real.sin θ) + θ := by ring
 
-/-- `π` is nonzero as a complex number. -/
+/-- $`\pi` is nonzero as a complex number. -/
 private theorem ofReal_pi_ne_zero : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
 
 /-- The derivative formula shared by the Anger and Weber functions: if
-`f μ w = π⁻¹ ∫₀^π G(μθ − w sin θ) dθ` for an entire `G` with derivative `G'` satisfying
-`−sin b · G'(a) = (G(a − b) − G(a + b))/2`, then `f_ν′(z) = (f_{ν−1}(z) − f_{ν+1}(z))/2`. -/
+$`f(\mu, w) = \pi^{-1} \int_0^{\pi} G(\mu\theta - w \sin\theta) \, d\theta` for an entire {lean}`G`
+with derivative {lean}`G'` satisfying $`-\sin b \cdot G'(a) = (G(a - b) - G(a + b))/2`, then
+$`f_{\nu}'(z) = (f_{\nu-1}(z) - f_{\nu+1}(z))/2`. -/
 private theorem hasDerivAt_of_eq_integral {f : ℂ → ℂ → ℂ} {G G' : ℂ → ℂ}
     (hf : ∀ μ w, f μ w = (π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..π, G (μ * θ - w * Real.sin θ))
     (hG : ∀ w, HasDerivAt G (G' w) w) (hG' : ∀ a b, -(sin b * G' a) = (G (a - b) - G (a + b)) / 2)
@@ -192,10 +220,11 @@ private theorem hasDerivAt_of_eq_integral {f : ℂ → ℂ → ℂ} {G G' : ℂ 
     ring
 
 /-- The three-term recurrence shared by the Anger and Weber functions: if
-`f μ w = π⁻¹ ∫₀^π G(μθ − w sin θ) dθ` for a continuous `G` with antiderivative `F` satisfying
-`G(a) cos b = (G(a − b) + G(a + b))/2`, then
-`2ν f_ν(z) = z f_{ν−1}(z) + z f_{ν+1}(z) + (2/π)(F(πν) − F(0))`. It comes from integrating the
-derivative `G(νθ − z sin θ)(ν − z cos θ)` of `θ ↦ F(νθ − z sin θ)` over `[0, π]`. -/
+$`f(\mu, w) = \pi^{-1} \int_0^{\pi} G(\mu\theta - w \sin\theta) \, d\theta` for a continuous
+{lean}`G` with antiderivative {lean}`F` satisfying $`G(a) \cos b = (G(a - b) + G(a + b))/2`, then
+$`2\nu f_{\nu}(z) = z f_{\nu-1}(z) + z f_{\nu+1}(z) + (2/\pi)(F(\pi\nu) - F(0))`. It comes from
+integrating the derivative $`G(\nu\theta - z \sin\theta)(\nu - z \cos\theta)` of
+$`\theta \mapsto F(\nu\theta - z \sin\theta)` over $`[0, \pi]`. -/
 private theorem two_mul_self_mul_of_eq_integral {f : ℂ → ℂ → ℂ} {F G : ℂ → ℂ}
     (hf : ∀ μ w, f μ w = (π : ℂ)⁻¹ * ∫ θ in (0 : ℝ)..π, G (μ * θ - w * Real.sin θ))
     (hF : ∀ w, HasDerivAt F (G w) w) (hGc : Continuous G)
@@ -226,9 +255,10 @@ private theorem two_mul_self_mul_of_eq_integral {f : ℂ → ℂ → ℂ} {F G :
   ring
 
 /-- The inhomogeneous Bessel equation shared by the Anger and Weber functions: if
-`f_μ′(w) = (f_{μ−1}(w) − f_{μ+1}(w))/2` for all `μ` and `w`, and
-`2μ f_μ(z) = z f_{μ−1}(z) + z f_{μ+1}(z) + c(μ)` for all `μ`, then
-`z² f_ν′′(z) + z f_ν′(z) + (z² − ν²) f_ν(z) = −(z (c(ν−1) + c(ν+1))/4 + ν c(ν)/2)`. -/
+$`f_{\mu}'(w) = (f_{\mu-1}(w) - f_{\mu+1}(w))/2` for all $`\mu` and $`w`, and
+$`2\mu f_{\mu}(z) = z f_{\mu-1}(z) + z f_{\mu+1}(z) + c(\mu)` for all $`\mu`, then
+$`z^2 f_{\nu}''(z) + z f_{\nu}'(z) + (z^2 - \nu^2) f_{\nu}(z) = -(z (c(\nu-1) + c(\nu+1))/4 + \nu c(\nu)/2)`.
+-/
 private theorem ode_of_hasDerivAt_of_recurrence {f : ℂ → ℂ → ℂ} {c : ℂ → ℂ} {z : ℂ}
     (hd : ∀ μ w, HasDerivAt (f μ) ((f (μ - 1) w - f (μ + 1) w) / 2) w)
     (hr : ∀ μ, 2 * μ * f μ z = z * f (μ - 1) z + z * f (μ + 1) z + c μ) (ν : ℂ) :
@@ -249,21 +279,21 @@ private theorem ode_of_hasDerivAt_of_recurrence {f : ℂ → ℂ → ℂ} {c : �
 
 /-! ### Holomorphy -/
 
-/-- The Anger function `𝐉_ν(z)` is an entire function of the pair `(ν, z)`. -/
+/-- The Anger function $`\mathbf{J}_{\nu}(z)` is an entire function of the pair $`(\nu, z)`. -/
 theorem analyticOnNhd_angerJ : AnalyticOnNhd ℂ (fun p : ℂ × ℂ => angerJ p.1 p.2) univ := by
   simp only [angerJ_def]
   exact analyticOnNhd_const.mul (analyticOnNhd_integral differentiable_cos)
 
-/-- The Weber function `𝐄_ν(z)` is an entire function of the pair `(ν, z)`. -/
+/-- The Weber function $`\mathbf{E}_{\nu}(z)` is an entire function of the pair $`(\nu, z)`. -/
 theorem analyticOnNhd_weberE : AnalyticOnNhd ℂ (fun p : ℂ × ℂ => weberE p.1 p.2) univ := by
   simp only [weberE_def]
   exact analyticOnNhd_const.mul (analyticOnNhd_integral differentiable_sin)
 
-/-- The Anger function `𝐉_ν(z)` is complex differentiable in the pair `(ν, z)`. -/
+/-- The Anger function $`\mathbf{J}_{\nu}(z)` is complex differentiable in the pair $`(\nu, z)`. -/
 theorem differentiable_angerJ : Differentiable ℂ fun p : ℂ × ℂ => angerJ p.1 p.2 :=
   fun p => (analyticOnNhd_angerJ p trivial).differentiableAt
 
-/-- The Weber function `𝐄_ν(z)` is complex differentiable in the pair `(ν, z)`. -/
+/-- The Weber function $`\mathbf{E}_{\nu}(z)` is complex differentiable in the pair $`(\nu, z)`. -/
 theorem differentiable_weberE : Differentiable ℂ fun p : ℂ × ℂ => weberE p.1 p.2 :=
   fun p => (analyticOnNhd_weberE p trivial).differentiableAt
 
@@ -281,27 +311,31 @@ theorem hasDerivAt_weberE_order (z ν : ℂ) :
 
 /-! ### Derivatives -/
 
-/-- The derivative of the Anger function (DLMF 11.10.33): `𝐉_ν′(z) = (𝐉_{ν−1}(z) − 𝐉_{ν+1}(z))/2`,
-for every order `ν` and argument `z`. -/
+/-- The derivative of the Anger function (DLMF 11.10.33):
+$`\mathbf{J}_{\nu}'(z) = (\mathbf{J}_{\nu-1}(z) - \mathbf{J}_{\nu+1}(z))/2`, for every order
+{lean}`ν` and argument {lean}`z`. -/
 theorem hasDerivAt_angerJ (ν z : ℂ) :
     HasDerivAt (angerJ ν) ((angerJ (ν - 1) z - angerJ (ν + 1) z) / 2) z :=
   hasDerivAt_of_eq_integral angerJ_def (fun w => hasDerivAt_cos w)
     (fun a b => by rw [cos_sub, cos_add]; ring) ν z
 
-/-- The derivative of the Weber function (DLMF 11.10.36): `𝐄_ν′(z) = (𝐄_{ν−1}(z) − 𝐄_{ν+1}(z))/2`,
-for every order `ν` and argument `z`. -/
+/-- The derivative of the Weber function (DLMF 11.10.36):
+$`\mathbf{E}_{\nu}'(z) = (\mathbf{E}_{\nu-1}(z) - \mathbf{E}_{\nu+1}(z))/2`, for every order
+{lean}`ν` and argument {lean}`z`. -/
 theorem hasDerivAt_weberE (ν z : ℂ) :
     HasDerivAt (weberE ν) ((weberE (ν - 1) z - weberE (ν + 1) z) / 2) z :=
   hasDerivAt_of_eq_integral weberE_def (fun w => hasDerivAt_sin w)
     (fun a b => by rw [sin_sub, sin_add]; ring) ν z
 
-/-- `2 𝐉_ν′(z) = 𝐉_{ν−1}(z) − 𝐉_{ν+1}(z)` (DLMF 11.10.33), as a value of `deriv`. -/
+/-- $`2 \mathbf{J}_{\nu}'(z) = \mathbf{J}_{\nu-1}(z) - \mathbf{J}_{\nu+1}(z)` (DLMF 11.10.33), as a
+value of {name}`deriv`. -/
 theorem two_mul_deriv_angerJ (ν z : ℂ) :
     2 * deriv (angerJ ν) z = angerJ (ν - 1) z - angerJ (ν + 1) z := by
   rw [(hasDerivAt_angerJ ν z).deriv]
   ring
 
-/-- `2 𝐄_ν′(z) = 𝐄_{ν−1}(z) − 𝐄_{ν+1}(z)` (DLMF 11.10.36), as a value of `deriv`. -/
+/-- $`2 \mathbf{E}_{\nu}'(z) = \mathbf{E}_{\nu-1}(z) - \mathbf{E}_{\nu+1}(z)` (DLMF 11.10.36), as a
+value of {name}`deriv`. -/
 theorem two_mul_deriv_weberE (ν z : ℂ) :
     2 * deriv (weberE ν) z = weberE (ν - 1) z - weberE (ν + 1) z := by
   rw [(hasDerivAt_weberE ν z).deriv]
@@ -309,17 +343,17 @@ theorem two_mul_deriv_weberE (ν z : ℂ) :
 
 /-! ### Recurrences -/
 
-/-- The three-term recurrence of the Anger function (DLMF 11.10.32), multiplied by `z`:
-`2ν 𝐉_ν(z) = z 𝐉_{ν−1}(z) + z 𝐉_{ν+1}(z) + (2/π) sin(πν)` for every order `ν` and argument
-`z`. -/
+/-- The three-term recurrence of the Anger function (DLMF 11.10.32), multiplied by {lean}`z`:
+$`2\nu \mathbf{J}_{\nu}(z) = z \mathbf{J}_{\nu-1}(z) + z \mathbf{J}_{\nu+1}(z) + (2/\pi) \sin(\pi\nu)`
+for every order {lean}`ν` and argument {lean}`z`. -/
 theorem two_mul_self_mul_angerJ (ν z : ℂ) :
     2 * ν * angerJ ν z = z * angerJ (ν - 1) z + z * angerJ (ν + 1) z + 2 / π * sin (π * ν) := by
   rw [two_mul_self_mul_of_eq_integral angerJ_def (fun w => hasDerivAt_sin w) continuous_cos
     (fun a b => by rw [cos_sub, cos_add]; ring), sin_zero, sub_zero]
 
-/-- The three-term recurrence of the Weber function (DLMF 11.10.35), multiplied by `z`:
-`2ν 𝐄_ν(z) = z 𝐄_{ν−1}(z) + z 𝐄_{ν+1}(z) + (2/π)(1 − cos(πν))` for every order `ν` and argument
-`z`. -/
+/-- The three-term recurrence of the Weber function (DLMF 11.10.35), multiplied by {lean}`z`:
+$`2\nu \mathbf{E}_{\nu}(z) = z \mathbf{E}_{\nu-1}(z) + z \mathbf{E}_{\nu+1}(z) + (2/\pi)(1 - \cos(\pi\nu))`
+for every order {lean}`ν` and argument {lean}`z`. -/
 theorem two_mul_self_mul_weberE (ν z : ℂ) :
     2 * ν * weberE ν z =
       z * weberE (ν - 1) z + z * weberE (ν + 1) z + 2 / π * (1 - cos (π * ν)) := by
@@ -330,8 +364,9 @@ theorem two_mul_self_mul_weberE (ν z : ℂ) :
 
 /-! ### The integral over a full period -/
 
-/-- The integral of `cos(νθ − z sin θ)` over a full period (DLMF 11.10.3):
-`∫₀^{2π} cos(νθ − z sin θ) dθ = π ((1 + cos 2πν) 𝐉_ν(z) + sin(2πν) 𝐄_ν(z))`. -/
+/-- The integral of $`\cos(\nu\theta - z \sin\theta)` over a full period (DLMF 11.10.3):
+$`\int_0^{2\pi} \cos(\nu\theta - z \sin\theta) \, d\theta = \pi ((1 + \cos 2\pi\nu) \mathbf{J}_{\nu}(z) + \sin(2\pi\nu) \mathbf{E}_{\nu}(z))`.
+-/
 theorem integral_zero_two_pi_cos_mul_sub_mul_sin (ν z : ℂ) :
     ∫ θ in (0 : ℝ)..2 * π, cos (ν * θ - z * Real.sin θ) =
       π * ((1 + cos (2 * π * ν)) * angerJ ν z + sin (2 * π * ν) * weberE ν z) := by
@@ -359,9 +394,10 @@ theorem integral_zero_two_pi_cos_mul_sub_mul_sin (ν z : ℂ) :
   field_simp
   ring
 
-/-! ### Values at `z = 0` -/
+/-! ### Values at $`z = 0` -/
 
-/-- The Anger function at `z = 0` (DLMF 11.10.25): `𝐉_ν(0) = sin(πν)/(πν)` for `ν ≠ 0`. -/
+/-- The Anger function at $`z = 0` (DLMF 11.10.25): $`\mathbf{J}_{\nu}(0) = \sin(\pi\nu)/(\pi\nu)`
+for $`\nu \ne 0`. -/
 theorem angerJ_zero {ν : ℂ} (hν : ν ≠ 0) : angerJ ν 0 = sin (π * ν) / (π * ν) := by
   have h := two_mul_self_mul_angerJ ν 0
   have hπ := ofReal_pi_ne_zero
@@ -369,7 +405,9 @@ theorem angerJ_zero {ν : ℂ} (hν : ν ≠ 0) : angerJ ν 0 = sin (π * ν) / 
   rw [eq_div_iff (mul_ne_zero hπ hν)]
   linear_combination (norm := (field_simp; ring)) π / 2 * h
 
-/-- The Weber function at `z = 0` (DLMF 11.10.25): `𝐄_ν(0) = (1 − cos(πν))/(πν)` for `ν ≠ 0`. -/
+/-- The Weber function at $`z = 0` (DLMF 11.10.25):
+$`\mathbf{E}_{\nu}(0) = (1 - \cos(\pi\nu))/(\pi\nu)` for $`\nu \ne 0`.
+-/
 theorem weberE_zero {ν : ℂ} (hν : ν ≠ 0) : weberE ν 0 = (1 - cos (π * ν)) / (π * ν) := by
   have h := two_mul_self_mul_weberE ν 0
   have hπ := ofReal_pi_ne_zero
@@ -377,21 +415,25 @@ theorem weberE_zero {ν : ℂ} (hν : ν ≠ 0) : weberE ν 0 = (1 - cos (π * �
   rw [eq_div_iff (mul_ne_zero hπ hν)]
   linear_combination (norm := (field_simp; ring)) π / 2 * h
 
-/-- `𝐉_0(0) = π⁻¹ ∫₀^π dθ = 1`. Not a simp lemma: `simp` rewrites `𝐉_0` to `J_0` by
-`Complex.angerJ_zero_left`. -/
+/-- $`\mathbf{J}_0(0) = \pi^{-1} \int_0^{\pi} d\theta = 1`. Not a simp lemma: {tactic}`simp`
+rewrites $`\mathbf{J}_0` to $`J_0` by
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Struve.AngerWeber.Series")}`Complex.angerJ_zero_left`.
+-/
 theorem angerJ_zero_zero : angerJ 0 0 = 1 := by
   simp [angerJ_def]
 
-/-- `𝐄_0(0) = π⁻¹ ∫₀^π sin 0 dθ = 0`. Not a simp lemma: the integer-order API
-rewrites `𝐄_0` to `-𝐇_0` by `Complex.weberE_zero_left`. -/
+/-- $`\mathbf{E}_0(0) = \pi^{-1} \int_0^{\pi} \sin 0 \, d\theta = 0`. Not a simp lemma: the
+integer-order API rewrites $`\mathbf{E}_0` to $`-\mathbf{H}_0` by
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Struve.AngerWeber.IntegerOrder")}`Complex.weberE_zero_left`.
+-/
 theorem weberE_zero_zero : weberE 0 0 = 0 := by
   simp [weberE_def]
 
 /-! ### The inhomogeneous Bessel equations -/
 
-/-- The equation of the Anger function (DLMF 11.10.5–11.10.6), multiplied by `z²`:
-`z² 𝐉_ν′′(z) + z 𝐉_ν′(z) + (z² − ν²) 𝐉_ν(z) = (z − ν) sin(πν)/π` for every order `ν` and
-argument `z`. -/
+/-- The equation of the Anger function (DLMF 11.10.5–11.10.6), multiplied by $`z^2`:
+$`z^2 \mathbf{J}_{\nu}''(z) + z \mathbf{J}_{\nu}'(z) + (z^2 - \nu^2) \mathbf{J}_{\nu}(z) = (z - \nu) \sin(\pi\nu)/\pi`
+for every order {lean}`ν` and argument {lean}`z`. -/
 theorem angerJ_ode (ν z : ℂ) :
     z ^ 2 * deriv^[2] (angerJ ν) z + z * deriv (angerJ ν) z + (z ^ 2 - ν ^ 2) * angerJ ν z =
       (z - ν) * sin (π * ν) / π := by
@@ -402,9 +444,9 @@ theorem angerJ_ode (ν z : ℂ) :
   field_simp
   ring
 
-/-- The equation of the Weber function (DLMF 11.10.5 and 11.10.7), multiplied by `z²`:
-`z² 𝐄_ν′′(z) + z 𝐄_ν′(z) + (z² − ν²) 𝐄_ν(z) = −(z + ν + (z − ν) cos(πν))/π` for every order `ν`
-and argument `z`. -/
+/-- The equation of the Weber function (DLMF 11.10.5 and 11.10.7), multiplied by $`z^2`:
+$`z^2 \mathbf{E}_{\nu}''(z) + z \mathbf{E}_{\nu}'(z) + (z^2 - \nu^2) \mathbf{E}_{\nu}(z) = -(z + \nu + (z - \nu) \cos(\pi\nu))/\pi`
+for every order {lean}`ν` and argument {lean}`z`. -/
 theorem weberE_ode (ν z : ℂ) :
     z ^ 2 * deriv^[2] (weberE ν) z + z * deriv (weberE ν) z + (z ^ 2 - ν ^ 2) * weberE ν z =
       -(z + ν + (z - ν) * cos (π * ν)) / π := by
@@ -418,7 +460,7 @@ theorem weberE_ode (ν z : ℂ) :
 /-! ### Symmetries in the order and the argument -/
 
 /-- Changing the signs of the order and the argument together (DLMF 11.10.12):
-`𝐉_{−ν}(z) = 𝐉_ν(−z)`. -/
+$`\mathbf{J}_{-\nu}(z) = \mathbf{J}_{\nu}(-z)`. -/
 theorem angerJ_neg_comm (ν z : ℂ) : angerJ (-ν) z = angerJ ν (-z) := by
   simp only [angerJ_def]
   congr 1
@@ -428,7 +470,7 @@ theorem angerJ_neg_comm (ν z : ℂ) : angerJ (-ν) z = angerJ ν (-z) := by
   ring
 
 /-- Changing the signs of the order and the argument together (DLMF 11.10.12):
-`𝐄_{−ν}(z) = −𝐄_ν(−z)`. -/
+$`\mathbf{E}_{-\nu}(z) = -\mathbf{E}_{\nu}(-z)`. -/
 theorem weberE_neg_comm (ν z : ℂ) : weberE (-ν) z = -weberE ν (-z) := by
   simp only [weberE_def, ← mul_neg, ← intervalIntegral.integral_neg]
   congr 1
@@ -437,7 +479,8 @@ theorem weberE_neg_comm (ν z : ℂ) : weberE (-ν) z = -weberE ν (-z) := by
   congr 1
   ring
 
-/-- The substitution `θ ↦ π − θ` in an integral of `G(−νθ − z sin θ)` over `[0, π]`. -/
+/-- The substitution $`\theta \mapsto \pi - \theta` in an integral of
+$`G(-\nu\theta - z \sin\theta)` over $`[0, \pi]`. -/
 private theorem integral_neg_mul_sub_mul_sin (G : ℂ → ℂ) (ν z : ℂ) :
     ∫ θ in (0 : ℝ)..π, G (-ν * θ - z * Real.sin θ) =
       ∫ θ in (0 : ℝ)..π, G ((ν * θ - z * Real.sin θ) - π * ν) := by
@@ -452,7 +495,8 @@ private theorem integral_neg_mul_sub_mul_sin (G : ℂ → ℂ) (ν z : ℂ) :
   ring
 
 /-- The Anger function at the opposite order:
-`𝐉_{−ν}(z) = cos(πν) 𝐉_ν(z) + sin(πν) 𝐄_ν(z)`, for every order `ν` and argument `z`. -/
+$`\mathbf{J}_{-\nu}(z) = \cos(\pi\nu) \mathbf{J}_{\nu}(z) + \sin(\pi\nu) \mathbf{E}_{\nu}(z)`, for
+every order {lean}`ν` and argument {lean}`z`. -/
 theorem angerJ_neg (ν z : ℂ) :
     angerJ (-ν) z = cos (π * ν) * angerJ ν z + sin (π * ν) * weberE ν z := by
   have h : ∫ θ in (0 : ℝ)..π, cos (-ν * θ - z * Real.sin θ) =
@@ -469,7 +513,8 @@ theorem angerJ_neg (ν z : ℂ) :
   ring
 
 /-- The Weber function at the opposite order:
-`𝐄_{−ν}(z) = cos(πν) 𝐄_ν(z) − sin(πν) 𝐉_ν(z)`, for every order `ν` and argument `z`. -/
+$`\mathbf{E}_{-\nu}(z) = \cos(\pi\nu) \mathbf{E}_{\nu}(z) - \sin(\pi\nu) \mathbf{J}_{\nu}(z)`, for
+every order {lean}`ν` and argument {lean}`z`. -/
 theorem weberE_neg (ν z : ℂ) :
     weberE (-ν) z = cos (π * ν) * weberE ν z - sin (π * ν) * angerJ ν z := by
   have h : ∫ θ in (0 : ℝ)..π, sin (-ν * θ - z * Real.sin θ) =
@@ -486,14 +531,16 @@ theorem weberE_neg (ν z : ℂ) :
   ring
 
 /-- The Anger function through Weber functions (DLMF 11.10.13):
-`sin(πν) 𝐉_ν(z) = cos(πν) 𝐄_ν(z) − 𝐄_{−ν}(z)`, for every order `ν` and argument `z`. -/
+$`\sin(\pi\nu) \mathbf{J}_{\nu}(z) = \cos(\pi\nu) \mathbf{E}_{\nu}(z) - \mathbf{E}_{-\nu}(z)`, for
+every order {lean}`ν` and argument {lean}`z`. -/
 theorem sin_pi_mul_mul_angerJ (ν z : ℂ) :
     sin (π * ν) * angerJ ν z = cos (π * ν) * weberE ν z - weberE (-ν) z := by
   rw [weberE_neg]
   ring
 
 /-- The Weber function through Anger functions (DLMF 11.10.14):
-`sin(πν) 𝐄_ν(z) = 𝐉_{−ν}(z) − cos(πν) 𝐉_ν(z)`, for every order `ν` and argument `z`. -/
+$`\sin(\pi\nu) \mathbf{E}_{\nu}(z) = \mathbf{J}_{-\nu}(z) - \cos(\pi\nu) \mathbf{J}_{\nu}(z)`, for
+every order {lean}`ν` and argument {lean}`z`. -/
 theorem sin_pi_mul_mul_weberE (ν z : ℂ) :
     sin (π * ν) * weberE ν z = angerJ (-ν) z - cos (π * ν) * angerJ ν z := by
   rw [angerJ_neg]

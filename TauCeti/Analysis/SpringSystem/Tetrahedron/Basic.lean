@@ -19,75 +19,94 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Eigenspace.Smul
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spring tetrahedron: its symmetry, its force matrix and its normal modes
 
-Four unit point masses sit at the vertices `p₀ = (0,0,0)`, `p₁ = (1,1,0)`, `p₂ = (1,0,1)` and
-`p₃ = (0,1,1)` of a regular tetrahedron, and each pair is joined by a spring. A displacement of
-the system is a vector `u ∈ ℝ¹² = ℝ^(Fin 4 × Fin 3)`, whose block `uᵢ = (u (i, k))ₖ` displaces the
-vertex `pᵢ`. The linearized spring forces are encoded by the force matrix
-`H = -∑_{i<j} z_{ij} z_{ij}ᵀ`, where `z_{ij}` has block `pᵢ - pⱼ` at `i`, block `pⱼ - pᵢ` at `j`
-and zeros elsewhere.
+Four unit point masses sit at the vertices $`p_0 = (0,0,0)`, $`p_1 = (1,1,0)`, $`p_2 = (1,0,1)` and
+$`p_3 = (0,1,1)` of a regular tetrahedron, and each pair is joined by a spring. A displacement of
+the system is a vector
+$`u \in \mathbb{R}^{12} = \mathbb{R}^{\operatorname{Fin} 4 \times \operatorname{Fin} 3}`, whose
+block $`u_i = (u (i, k))_k` displaces the vertex $`p_i`. The linearized spring forces are encoded by
+the force matrix $`H = -\sum_{i<j} z_{ij} z_{ij}^T`, where $`z_{ij}` has block $`p_i - p_j` at $`i`,
+block $`p_j - p_i` at $`j` and zeros elsewhere.
 
-The symmetric group `S₄ = Equiv.Perm (Fin 4)` acts on the centred vertices `qᵢ = pᵢ - c`,
-`c = (½,½,½)`, by orthogonal matrices `R_σ` with `R_σ qᵢ = q_{σ i}`, and hence on displacements by
-`(σ • u)ᵢ = R_σ u_{σ⁻¹ i}`, which moves the displacement of vertex `i` to vertex `σ i`. This file
-constructs these actions, proves that `H` is symmetric, negative semidefinite and `S₄`-equivariant,
-and computes its spectrum exactly. The computation goes through the coordinates
-`uᵢ = t + A qᵢ`, `t ∈ ℝ³`, `A ∈ M₃(ℝ)`: every displacement is uniquely of this form, and `H` maps
-`(t, A)` to `(0, -2(A + Aᵀ) + 2 diag(A) - 2 tr(A) I)`. Hence
+The symmetric group {forward_lean}`S₄ = Equiv.Perm (Fin 4)` acts on the centred vertices
+$`q_i = p_i - c`, $`c = (\tfrac{1}{2},\tfrac{1}{2},\tfrac{1}{2})`, by orthogonal matrices
+$`R_{\sigma}` with $`R_{\sigma} q_i = q_{\sigma i}`, and hence on displacements by
+$`(\sigma \cdot u)_i = R_{\sigma} u_{\sigma^{-1} i}`, which moves the displacement of vertex $`i` to
+vertex $`\sigma i`. This file constructs these actions, proves that $`H` is symmetric, negative
+semidefinite and $`S_4`-equivariant, and computes its spectrum exactly. The computation goes through
+the coordinates $`u_i = t + A q_i`, $`t \in \mathbb{R}^3`, $`A \in M_3(\mathbb{R})`: every
+displacement is uniquely of this form, and $`H` maps $`(t, A)` to
+$`(0, -2(A + A^T) + 2 \operatorname{diag}(A) - 2 \operatorname{tr}(A) I)`. Hence
 
-* translations and infinitesimal rotations (`Aᵀ = -A`) form the kernel, of dimension `6`;
-* diagonal trace-zero `A` give the eigenvalue `-2`, with multiplicity `2`;
-* symmetric `A` with zero diagonal give the eigenvalue `-4`, with multiplicity `3`;
-* scalar `A` (the breathing mode) give the eigenvalue `-8`, with multiplicity `1`;
+* translations and infinitesimal rotations ($`A^T = -A`) form the kernel, of dimension $`6`;
+* diagonal trace-zero $`A` give the eigenvalue $`-2`, with multiplicity $`2`;
+* symmetric $`A` with zero diagonal give the eigenvalue $`-4`, with multiplicity $`3`;
+* scalar $`A` (the breathing mode) give the eigenvalue $`-8`, with multiplicity $`1`;
 
-and the characteristic polynomial of `H` is `X⁶ (X + 2)² (X + 4)³ (X + 8)`.
+and the characteristic polynomial of $`H` is $`X^6 (X + 2)^2 (X + 4)^3 (X + 8)`.
 
-These eigenspaces span `ℝ¹²`. Springs of stiffness `κ` between particles of mass `m` give the
-linearized equation of motion `u'' = (κ / (2m)) H u`, so the vibrational angular frequencies are
-`√(κ/m)` twice, `√(2κ/m)` three times and `2√(κ/m)` once, and every motion is the uniform motion
-of the zero modes plus the normal-mode oscillations `TauCeti.normalModeMotion` at these
-frequencies.
+These eigenspaces span $`\mathbb{R}^{12}`. Springs of stiffness $`\kappa` between particles of mass
+$`m` give the linearized equation of motion $`u'' = (\kappa / (2m)) H u`, so the vibrational angular
+frequencies are $`\sqrt{\kappa/m}` twice, $`\sqrt{2\kappa/m}` three times and $`2\sqrt{\kappa/m}`
+once, and every motion is the uniform motion of the zero modes plus the normal-mode oscillations
+{name}`TauCeti.normalModeMotion` at these frequencies.
 
-The vertices are indexed by `Fin 4`, so `pᵢ` here is the vertex `p_{i+1}` of the handout cited
-below.
+The vertices are indexed by {lean}`Fin 4`, so $`p_i` here is the vertex $`p_{i+1}` of the handout
+cited below.
 
 ## Main definitions
 
-* `TauCeti.tetrahedronVertex`, `TauCeti.tetrahedronCenteredVertex`: the vertices `pᵢ`, `qᵢ`.
-* `TauCeti.tetrahedronSymmetryMatrix`: the orthogonal representation `σ ↦ R_σ` of `S₄` on `ℝ³`.
-* `TauCeti.tetrahedronDisplacementRep`: the representation of `S₄` on displacements.
-* `TauCeti.tetrahedronSpringMatrix`: the force matrix `H`.
-* `TauCeti.tetrahedronAffineFieldEquiv`: the linear equivalence `(t, A) ↦ (t + A qᵢ)ᵢ`.
+* {forward}`TauCeti.tetrahedronVertex`, {forward}`TauCeti.tetrahedronCenteredVertex`: the vertices
+  $`p_i`, $`q_i`.
+* {forward}`TauCeti.tetrahedronSymmetryMatrix`: the orthogonal representation
+  $`\sigma \mapsto R_{\sigma}` of $`S_4` on $`\mathbb{R}^3`.
+* {forward}`TauCeti.tetrahedronDisplacementRep`: the representation of $`S_4` on displacements.
+* {forward}`TauCeti.tetrahedronSpringMatrix`: the force matrix $`H`.
+* {forward}`TauCeti.tetrahedronAffineFieldEquiv`: the linear equivalence
+  $`(t, A) \mapsto (t + A q_i)_i`.
 
 ## Main results
 
-* `TauCeti.tetrahedronSymmetryMatrix_swap`: transpositions act by reflections.
-* `TauCeti.det_tetrahedronSymmetryMatrix`: `det R_σ = sgn σ`.
-* `TauCeti.tetrahedronSymmetryMatrix_mul_crossProductMatrix_mul`:
-  `R_σ ω̂ R_σ⁻¹ = sgn σ • (R_σ ω)^`, where `ω̂` is the matrix of `x ↦ ω ⨯₃ x`.
-* `TauCeti.isSymm_tetrahedronSpringMatrix`, `TauCeti.posSemidef_neg_tetrahedronSpringMatrix`:
-  `H` is symmetric and `-H` is positive semidefinite.
-* `TauCeti.tetrahedronSpringMatrix_mulVec_displacementRep`: `H` commutes with the `S₄`-action.
-* `TauCeti.tetrahedronDisplacementRep_affineFieldEquiv`: the action in the coordinates `(t, A)`.
-* `TauCeti.tetrahedronSpringMatrix_mulVec_affineFieldEquiv`: `H` in the coordinates `(t, A)`.
-* `TauCeti.charpoly_tetrahedronSpringMatrix`: `charpoly H = X⁶ (X + 2)² (X + 4)³ (X + 8)`.
-* `TauCeti.finrank_eigenspace_tetrahedronSpringMatrix`: the eigenspace dimensions.
-* `TauCeti.tetrahedronAffineFieldEquiv_mem_eigenspace_zero_iff` and its `neg_two`, `neg_four`,
-  `neg_eight` companions: the four eigenspaces in the coordinates `(t, A)`.
-* `TauCeti.sup_eigenspace_tetrahedronSpringMatrix_eq_top`: the four eigenspaces span `ℝ¹²`.
-* `TauCeti.dotProduct_eq_zero_of_mem_eigenspace_tetrahedronSpringMatrix`: distinct eigenspaces are
-  orthogonal.
-* `TauCeti.finrank_eigenspace_smul_tetrahedronSpringMatrix`: the frequencies of
-  `u'' = (κ / (2m)) H u` and their multiplicities.
-* `TauCeti.eq_normalModeMotion_tetrahedronSpringMatrix`: every solution of
-  `u'' = (κ / (2m)) H u` is a superposition of normal-mode motions.
+* {forward}`TauCeti.tetrahedronSymmetryMatrix_swap`: transpositions act by reflections.
+* {forward}`TauCeti.det_tetrahedronSymmetryMatrix`: $`\det R_{\sigma} = \operatorname{sgn} \sigma`.
+* {forward}`TauCeti.tetrahedronSymmetryMatrix_mul_crossProductMatrix_mul`:
+  $`R_{\sigma} \hat{\omega} R_{\sigma}^{-1} = \operatorname{sgn} \sigma \cdot \widehat{(R_{\sigma} \omega)}`,
+  where $`\hat{\omega}` is the matrix of $`x \mapsto \omega \times_3 x`.
+* {forward}`TauCeti.isSymm_tetrahedronSpringMatrix`,
+  {forward}`TauCeti.posSemidef_neg_tetrahedronSpringMatrix`: $`H` is symmetric and $`-H` is positive
+  semidefinite.
+* {forward}`TauCeti.tetrahedronSpringMatrix_mulVec_displacementRep`: $`H` commutes with the
+  $`S_4`-action.
+* {forward}`TauCeti.tetrahedronDisplacementRep_affineFieldEquiv`: the action in the coordinates
+  $`(t, A)`.
+* {forward}`TauCeti.tetrahedronSpringMatrix_mulVec_affineFieldEquiv`: $`H` in the coordinates
+  $`(t, A)`.
+* {forward}`TauCeti.charpoly_tetrahedronSpringMatrix`:
+  $`\operatorname{charpoly}(H) = X^6 (X + 2)^2 (X + 4)^3 (X + 8)`.
+* {forward}`TauCeti.finrank_eigenspace_tetrahedronSpringMatrix`: the eigenspace dimensions.
+* {forward}`TauCeti.tetrahedronAffineFieldEquiv_mem_eigenspace_zero_iff` and its companions
+  {forward}`TauCeti.tetrahedronAffineFieldEquiv_mem_eigenspace_neg_two_iff`,
+  {forward}`TauCeti.tetrahedronAffineFieldEquiv_mem_eigenspace_neg_four_iff` and
+  {forward}`TauCeti.tetrahedronAffineFieldEquiv_mem_eigenspace_neg_eight_iff`: the four
+  eigenspaces in the coordinates $`(t, A)`.
+* {forward}`TauCeti.sup_eigenspace_tetrahedronSpringMatrix_eq_top`: the four eigenspaces span
+  $`\mathbb{R}^{12}`.
+* {forward}`TauCeti.dotProduct_eq_zero_of_mem_eigenspace_tetrahedronSpringMatrix`: distinct
+  eigenspaces are orthogonal.
+* {forward}`TauCeti.finrank_eigenspace_smul_tetrahedronSpringMatrix`: the frequencies of
+  $`u'' = (\kappa / (2m)) H u` and their multiplicities.
+* {forward}`TauCeti.eq_normalModeMotion_tetrahedronSpringMatrix`: every solution of
+  $`u'' = (\kappa / (2m)) H u` is a superposition of normal-mode motions.
 
 ## References
 
-* A. Knutson, *Group theory in physics: an example*, tetrahedron handout for Math 261 (Cornell,
+* A. Knutson, _Group theory in physics: an example_, tetrahedron handout for Math 261 (Cornell,
   2001), pp. 3–5.
 -/
 
@@ -99,18 +118,18 @@ open Matrix
 
 /-! ### The vertices -/
 
-/-- The vertices `(0,0,0)`, `(1,1,0)`, `(1,0,1)`, `(0,1,1)` of a regular tetrahedron with edge
-length `√2`. -/
+/-- The vertices $`(0,0,0)`, $`(1,1,0)`, $`(1,0,1)`, $`(0,1,1)` of a regular tetrahedron with edge
+length $`\sqrt{2}`. -/
 def tetrahedronVertex : Fin 4 → Fin 3 → ℝ := ![![0, 0, 0], ![1, 1, 0], ![1, 0, 1], ![0, 1, 1]]
 
-/-- Distinct vertices are at squared distance `2`. -/
+/-- Distinct vertices are at squared distance $`2`. -/
 theorem dotProduct_self_tetrahedronVertex_sub {i j : Fin 4} (h : i ≠ j) :
     (tetrahedronVertex i - tetrahedronVertex j) ⬝ᵥ (tetrahedronVertex i - tetrahedronVertex j) =
       2 := by
   fin_cases i <;> fin_cases j <;> simp_all [tetrahedronVertex, dotProduct, Fin.sum_univ_three] <;>
     norm_num
 
-/-- The centroid `(½, ½, ½)` of the tetrahedron. -/
+/-- The centroid $`(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})` of the tetrahedron. -/
 noncomputable def tetrahedronCentroid : Fin 3 → ℝ := ![1 / 2, 1 / 2, 1 / 2]
 
 /-- The centroid is the average of the four vertices. -/
@@ -118,11 +137,13 @@ theorem tetrahedronCentroid_eq : tetrahedronCentroid = (4 : ℝ)⁻¹ • ∑ i,
   ext k
   fin_cases k <;> simp [tetrahedronCentroid, tetrahedronVertex, Fin.sum_univ_four] <;> norm_num
 
-/-- The vertices `qᵢ = pᵢ - c` of the tetrahedron centred at its centroid. -/
+/-- The vertices $`q_i = p_i - c` of the tetrahedron centred at its centroid. -/
 noncomputable def tetrahedronCenteredVertex (i : Fin 4) : Fin 3 → ℝ :=
   tetrahedronVertex i - tetrahedronCentroid
 
-/-- The centred vertices are `(-½,-½,-½)`, `(½,½,-½)`, `(½,-½,½)` and `(-½,½,½)`. -/
+/-- The centred vertices are $`(-\tfrac{1}{2},-\tfrac{1}{2},-\tfrac{1}{2})`,
+$`(\tfrac{1}{2},\tfrac{1}{2},-\tfrac{1}{2})`, $`(\tfrac{1}{2},-\tfrac{1}{2},\tfrac{1}{2})` and
+$`(-\tfrac{1}{2},\tfrac{1}{2},\tfrac{1}{2})`. -/
 theorem tetrahedronCenteredVertex_eq : tetrahedronCenteredVertex =
     ![![-1 / 2, -1 / 2, -1 / 2], ![1 / 2, 1 / 2, -1 / 2], ![1 / 2, -1 / 2, 1 / 2],
       ![-1 / 2, 1 / 2, 1 / 2]] := by
@@ -135,36 +156,37 @@ theorem sum_tetrahedronCenteredVertex : ∑ i, tetrahedronCenteredVertex i = 0 :
   ext k
   fin_cases k <;> simp [tetrahedronCenteredVertex_eq, Fin.sum_univ_four] <;> norm_num
 
-/-- The Gram matrix of the centred vertices: `qᵢ ⬝ qᵢ = ¾` and `qᵢ ⬝ qⱼ = -¼` for `i ≠ j`. -/
+/-- The Gram matrix of the centred vertices: $`q_i \cdot q_i = \tfrac{3}{4}` and
+$`q_i \cdot q_j = -\tfrac{1}{4}` for $`i \ne j`. -/
 theorem dotProduct_tetrahedronCenteredVertex (i j : Fin 4) :
     tetrahedronCenteredVertex i ⬝ᵥ tetrahedronCenteredVertex j =
       if i = j then 3 / 4 else -1 / 4 := by
   fin_cases i <;> fin_cases j <;>
     simp [tetrahedronCenteredVertex_eq, dotProduct, Fin.sum_univ_three] <;> norm_num
 
-/-- The centred vertices form a tight frame: `∑ᵢ qᵢ qᵢᵀ = 1`. -/
+/-- The centred vertices form a tight frame: $`\sum_i q_i q_i^T = 1`. -/
 theorem sum_vecMulVec_tetrahedronCenteredVertex :
     ∑ i, vecMulVec (tetrahedronCenteredVertex i) (tetrahedronCenteredVertex i) = 1 := by
   ext k l
   fin_cases k <;> fin_cases l <;>
     simp [tetrahedronCenteredVertex_eq, Fin.sum_univ_four] <;> norm_num
 
-/-- Every `3 × 3` matrix is recovered from its values on the centred vertices:
-`A = ∑ᵢ (A qᵢ) qᵢᵀ`. -/
+/-- Every $`3 \times 3` matrix is recovered from its values on the centred vertices:
+$`A = \sum_i (A q_i) q_i^T`. -/
 theorem eq_sum_vecMulVec_mulVec_tetrahedronCenteredVertex (A : Matrix (Fin 3) (Fin 3) ℝ) :
     A = ∑ i, vecMulVec (A *ᵥ tetrahedronCenteredVertex i) (tetrahedronCenteredVertex i) := by
   conv_lhs => rw [← A.mul_one, ← sum_vecMulVec_tetrahedronCenteredVertex]
   simp [Matrix.mul_sum, mul_vecMulVec]
 
-/-- Two `3 × 3` matrices agreeing on the centred vertices are equal. -/
+/-- Two $`3 \times 3` matrices agreeing on the centred vertices are equal. -/
 theorem ext_of_mulVec_tetrahedronCenteredVertex {A B : Matrix (Fin 3) (Fin 3) ℝ}
     (h : ∀ i, A *ᵥ tetrahedronCenteredVertex i = B *ᵥ tetrahedronCenteredVertex i) : A = B := by
   rw [eq_sum_vecMulVec_mulVec_tetrahedronCenteredVertex A,
     eq_sum_vecMulVec_mulVec_tetrahedronCenteredVertex B]
   simp [h]
 
-/-- The frame identity `∑ᵢ (qᵢ ⬝ qⱼ) fᵢ = fⱼ - ¼ ∑ᵢ fᵢ`, for any family `f` in a real vector
-space. -/
+/-- The frame identity $`\sum_i (q_i \cdot q_j) f_i = f_j - \tfrac{1}{4} \sum_i f_i`, for any family
+{lean}`f` in a real vector space. -/
 theorem sum_dotProduct_tetrahedronCenteredVertex_smul {M : Type*} [AddCommGroup M]
     [Module ℝ M] (f : Fin 4 → M) (j : Fin 4) :
     ∑ i, (tetrahedronCenteredVertex i ⬝ᵥ tetrahedronCenteredVertex j) • f i =
@@ -184,13 +206,13 @@ private theorem sum_vecMulVec_perm_mulVec_tetrahedronCenteredVertex (σ : Equiv.
   rw [sum_dotProduct_tetrahedronCenteredVertex_smul (fun i ↦ tetrahedronCenteredVertex (σ i)),
     Equiv.sum_comp, sum_tetrahedronCenteredVertex, smul_zero, sub_zero]
 
-/-- The symmetries of the tetrahedron: `σ ∈ S₄` acts on `ℝ³` by the matrix
-`R_σ = ∑ᵢ q_{σ i} qᵢᵀ`, the unique linear map with `R_σ qᵢ = q_{σ i}`
-(`tetrahedronSymmetryMatrix_mulVec`). These matrices are orthogonal
-(`tetrahedronSymmetryMatrix_mem_orthogonalGroup`). Even permutations preserve orientation (the
-identity, rotations by `2π/3` about vertex axes and by `π` about edge-midpoint axes); odd ones
-reverse it (transpositions act by plane reflections, four-cycles by rotoreflections of order
-four). -/
+/-- The symmetries of the tetrahedron: $`\sigma \in S_4` acts on $`\mathbb{R}^3` by the matrix
+$`R_{\sigma} = \sum_i q_{\sigma i} q_i^T`, the unique linear map with
+$`R_{\sigma} q_i = q_{\sigma i}` ({forward}`tetrahedronSymmetryMatrix_mulVec`). These matrices are
+orthogonal ({forward}`tetrahedronSymmetryMatrix_mem_orthogonalGroup`). Even permutations preserve
+orientation (the identity, rotations by $`2\pi/3` about vertex axes and by $`\pi` about
+edge-midpoint axes); odd ones reverse it (transpositions act by plane reflections, four-cycles by
+rotoreflections of order four). -/
 noncomputable def tetrahedronSymmetryMatrix :
     Equiv.Perm (Fin 4) →* Matrix (Fin 3) (Fin 3) ℝ where
   toFun σ := ∑ i, vecMulVec (tetrahedronCenteredVertex (σ i)) (tetrahedronCenteredVertex i)
@@ -201,20 +223,20 @@ noncomputable def tetrahedronSymmetryMatrix :
       sum_vecMulVec_perm_mulVec_tetrahedronCenteredVertex,
       sum_vecMulVec_perm_mulVec_tetrahedronCenteredVertex, Equiv.Perm.mul_apply]
 
-/-- The defining formula `R_σ = ∑ᵢ q_{σ i} qᵢᵀ`. -/
+/-- The defining formula $`R_{\sigma} = \sum_i q_{\sigma i} q_i^T`. -/
 theorem tetrahedronSymmetryMatrix_apply (σ : Equiv.Perm (Fin 4)) :
     tetrahedronSymmetryMatrix σ =
       ∑ i, vecMulVec (tetrahedronCenteredVertex (σ i)) (tetrahedronCenteredVertex i) :=
   (rfl)
 
-/-- `R_σ` maps the centred vertex `qⱼ` to `q_{σ j}`. -/
+/-- $`R_{\sigma}` maps the centred vertex $`q_j` to $`q_{\sigma j}`. -/
 @[simp]
 theorem tetrahedronSymmetryMatrix_mulVec (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
     tetrahedronSymmetryMatrix σ *ᵥ tetrahedronCenteredVertex j =
       tetrahedronCenteredVertex (σ j) :=
   sum_vecMulVec_perm_mulVec_tetrahedronCenteredVertex σ j
 
-/-- `R_σ` maps the edge vector `pᵢ - pⱼ` to `p_{σ i} - p_{σ j}`. -/
+/-- $`R_{\sigma}` maps the edge vector $`p_i - p_j` to $`p_{\sigma i} - p_{\sigma j}`. -/
 theorem tetrahedronSymmetryMatrix_mulVec_sub (σ : Equiv.Perm (Fin 4)) (i j : Fin 4) :
     tetrahedronSymmetryMatrix σ *ᵥ (tetrahedronVertex i - tetrahedronVertex j) =
       tetrahedronVertex (σ i) - tetrahedronVertex (σ j) := by
@@ -223,22 +245,22 @@ theorem tetrahedronSymmetryMatrix_mulVec_sub (σ : Equiv.Perm (Fin 4)) (i j : Fi
     simp [tetrahedronCenteredVertex]
   rw [this, this, mulVec_sub, tetrahedronSymmetryMatrix_mulVec, tetrahedronSymmetryMatrix_mulVec]
 
-/-- `R_σᵀ = R_{σ⁻¹}`. -/
+/-- $`R_{\sigma}^T = R_{\sigma^{-1}}`. -/
 @[simp]
 theorem transpose_tetrahedronSymmetryMatrix (σ : Equiv.Perm (Fin 4)) :
     (tetrahedronSymmetryMatrix σ)ᵀ = tetrahedronSymmetryMatrix σ⁻¹ := by
   simp only [tetrahedronSymmetryMatrix_apply, transpose_sum, transpose_vecMulVec]
   exact (Equiv.sum_comp σ⁻¹ _).symm.trans (by simp)
 
-/-- Each `R_σ` is an orthogonal matrix. -/
+/-- Each $`R_{\sigma}` is an orthogonal matrix. -/
 theorem tetrahedronSymmetryMatrix_mem_orthogonalGroup (σ : Equiv.Perm (Fin 4)) :
     tetrahedronSymmetryMatrix σ ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
   rw [Matrix.mem_orthogonalGroup_iff', transpose_tetrahedronSymmetryMatrix, ← map_mul,
     inv_mul_cancel, map_one]
 
-/-- A transposition acts on `ℝ³` by the reflection in the plane orthogonal to its edge,
-`R_{(j k)} = 1 - (qⱼ - qₖ)(qⱼ - qₖ)ᵀ`, the edge `qⱼ - qₖ` having squared length `2` for `j ≠ k`.
-For `j = k` both sides are the identity. -/
+/-- A transposition acts on $`\mathbb{R}^3` by the reflection in the plane orthogonal to its edge,
+$`R_{(j k)} = 1 - (q_j - q_k)(q_j - q_k)^T`, the edge $`q_j - q_k` having squared length $`2` for
+$`j \ne k`. For $`j = k` both sides are the identity. -/
 theorem tetrahedronSymmetryMatrix_swap (j k : Fin 4) :
     tetrahedronSymmetryMatrix (Equiv.swap j k) =
       1 - vecMulVec (tetrahedronCenteredVertex j - tetrahedronCenteredVertex k)
@@ -259,8 +281,8 @@ theorem tetrahedronSymmetryMatrix_swap (j k : Fin 4) :
     module
   · simp [Equiv.swap_apply_of_ne_of_ne hj hk, Ne.symm hj, Ne.symm hk]
 
-/-- **A tetrahedral symmetry has determinant `sgn σ`**: transpositions act by reflections, of
-determinant `-1`. -/
+/-- *A tetrahedral symmetry has determinant $`\operatorname{sgn} \sigma`*: transpositions act by
+reflections, of determinant $`-1`. -/
 theorem det_tetrahedronSymmetryMatrix (σ : Equiv.Perm (Fin 4)) :
     (tetrahedronSymmetryMatrix σ).det = ((Equiv.Perm.sign σ : ℤ) : ℝ) := by
   refine Equiv.Perm.swap_induction_on σ (by simp) fun f x y hxy ih ↦ ?_
@@ -269,9 +291,10 @@ theorem det_tetrahedronSymmetryMatrix (σ : Equiv.Perm (Fin 4)) :
   simp [sub_dotProduct, dotProduct_sub, dotProduct_tetrahedronCenteredVertex, hxy, Ne.symm hxy]
   norm_num
 
-/-- Conjugating the hat matrix `ω̂` of `x ↦ ω ⨯₃ x` by a tetrahedral symmetry gives the hat matrix
-of `R_σ ω`, twisted by the sign: `R_σ ω̂ R_σ⁻¹ = sgn σ • (R_σ ω)^`. So `R_σ` preserves the cross
-product only up to `sgn σ`. -/
+/-- Conjugating the hat matrix $`\hat{\omega}` of $`x \mapsto \omega \times_3 x` by a tetrahedral
+symmetry gives the hat matrix of $`R_{\sigma} \omega`, twisted by the sign:
+$`R_{\sigma} \hat{\omega} R_{\sigma}^{-1} = \operatorname{sgn} \sigma \cdot \widehat{(R_{\sigma} \omega)}`.
+So $`R_{\sigma}` preserves the cross product only up to $`\operatorname{sgn} \sigma`. -/
 theorem tetrahedronSymmetryMatrix_mul_crossProductMatrix_mul (σ : Equiv.Perm (Fin 4))
     (ω : Fin 3 → ℝ) :
     tetrahedronSymmetryMatrix σ * crossProductMatrix ℝ ω * tetrahedronSymmetryMatrix σ⁻¹ =
@@ -282,9 +305,11 @@ theorem tetrahedronSymmetryMatrix_mul_crossProductMatrix_mul (σ : Equiv.Perm (F
 
 /-! ### Displacements -/
 
-/-- The representation of `S₄` on displacements `u ∈ ℝ^(Fin 4 × Fin 3)`:
-`(σ • u)ᵢ = R_σ u_{σ⁻¹ i}`, moving the displacement of vertex `i` to vertex `σ i` and
-transforming it by `R_σ` (`curry_tetrahedronDisplacementRep`). -/
+/-- The representation of $`S_4` on displacements
+$`u \in \mathbb{R}^{\operatorname{Fin} 4 \times \operatorname{Fin} 3}`:
+$`(\sigma \cdot u)_i = R_{\sigma} u_{\sigma^{-1} i}`, moving the displacement of vertex $`i` to
+vertex $`\sigma i` and transforming it by $`R_{\sigma}`
+({forward}`curry_tetrahedronDisplacementRep`). -/
 noncomputable def tetrahedronDisplacementRep :
     Representation ℝ (Equiv.Perm (Fin 4)) (Fin 4 × Fin 3 → ℝ) where
   toFun σ :=
@@ -299,7 +324,7 @@ noncomputable def tetrahedronDisplacementRep :
     rw [Finset.sum_comm]
     simp [mul_assoc]
 
-/-- The block of `σ • u` at vertex `i` is `R_σ u_{σ⁻¹ i}`. -/
+/-- The block of $`\sigma \cdot u` at vertex {lean}`i` is $`R_{\sigma} u_{\sigma^{-1} i}`. -/
 @[simp]
 theorem curry_tetrahedronDisplacementRep (σ : Equiv.Perm (Fin 4)) (u : Fin 4 × Fin 3 → ℝ)
     (i : Fin 4) :
@@ -307,7 +332,8 @@ theorem curry_tetrahedronDisplacementRep (σ : Equiv.Perm (Fin 4)) (u : Fin 4 ×
       tetrahedronSymmetryMatrix σ *ᵥ Function.curry u (σ⁻¹ i) := by
   ext k; rfl
 
-/-- The displacement representation is orthogonal for the standard inner product on `ℝ¹²`. -/
+/-- The displacement representation is orthogonal for the standard inner product on
+$`\mathbb{R}^{12}`. -/
 @[simp]
 theorem dotProduct_tetrahedronDisplacementRep (σ : Equiv.Perm (Fin 4))
     (u v : Fin 4 × Fin 3 → ℝ) :
@@ -326,21 +352,21 @@ theorem dotProduct_tetrahedronDisplacementRep (σ : Equiv.Perm (Fin 4))
 
 /-! ### The force matrix -/
 
-/-- The edge vector `z_{ij} ∈ ℝ¹²`, with block `pᵢ - pⱼ` at vertex `i`, block `pⱼ - pᵢ` at
-vertex `j` and zeros elsewhere: the gradient of the stretching `(pᵢ - pⱼ) ⬝ (uᵢ - uⱼ)` of the
-edge `ij`. -/
+/-- The edge vector $`z_{ij} \in \mathbb{R}^{12}`, with block $`p_i - p_j` at vertex {lean}`i`,
+block $`p_j - p_i` at vertex {lean}`j` and zeros elsewhere: the gradient of the stretching
+$`(p_i - p_j) \cdot (u_i - u_j)` of the edge $`ij`. -/
 noncomputable def tetrahedronEdgeVector (i j : Fin 4) : Fin 4 × Fin 3 → ℝ :=
   Function.uncurry (Pi.single i (tetrahedronVertex i - tetrahedronVertex j) -
     Pi.single j (tetrahedronVertex i - tetrahedronVertex j))
 
-/-- The blocks of `z_{ij}`: `pᵢ - pⱼ` at `i`, minus the same vector at `j`. -/
+/-- The blocks of $`z_{ij}`: $`p_i - p_j` at {lean}`i`, minus the same vector at {lean}`j`. -/
 theorem curry_tetrahedronEdgeVector (i j : Fin 4) :
     Function.curry (tetrahedronEdgeVector i j) =
       Pi.single i (tetrahedronVertex i - tetrahedronVertex j) -
         Pi.single j (tetrahedronVertex i - tetrahedronVertex j) :=
   Function.curry_uncurry _
 
-/-- `z_{ji} = z_{ij}`: the edge vector depends only on the edge. -/
+/-- $`z_{ji} = z_{ij}`: the edge vector depends only on the edge. -/
 theorem tetrahedronEdgeVector_comm (i j : Fin 4) :
     tetrahedronEdgeVector j i = tetrahedronEdgeVector i j := by
   ext p
@@ -348,31 +374,31 @@ theorem tetrahedronEdgeVector_comm (i j : Fin 4) :
     ← neg_sub (tetrahedronVertex i), Pi.single_neg]
   simp; abel
 
-/-- `z_{ii} = 0`. -/
+/-- $`z_{ii} = 0`. -/
 @[simp]
 theorem tetrahedronEdgeVector_self (i : Fin 4) : tetrahedronEdgeVector i i = 0 := by
   ext p; simp [tetrahedronEdgeVector, Function.uncurry]
 
-/-- The block of `z_{ij}` at `i` is `pᵢ - pⱼ`. -/
+/-- The block of $`z_{ij}` at {lean}`i` is $`p_i - p_j`. -/
 @[simp]
 theorem curry_tetrahedronEdgeVector_left (i j : Fin 4) :
     Function.curry (tetrahedronEdgeVector i j) i = tetrahedronVertex i - tetrahedronVertex j := by
   rw [curry_tetrahedronEdgeVector]
   by_cases h : i = j <;> simp [h]
 
-/-- The block of `z_{ij}` at `j` is `pⱼ - pᵢ`. -/
+/-- The block of $`z_{ij}` at {lean}`j` is $`p_j - p_i`. -/
 @[simp]
 theorem curry_tetrahedronEdgeVector_right (i j : Fin 4) :
     Function.curry (tetrahedronEdgeVector i j) j = tetrahedronVertex j - tetrahedronVertex i := by
   rw [tetrahedronEdgeVector_comm, curry_tetrahedronEdgeVector_left]
 
-/-- The blocks of `z_{ij}` away from `i` and `j` vanish. -/
+/-- The blocks of $`z_{ij}` away from {lean}`i` and {lean}`j` vanish. -/
 @[simp]
 theorem curry_tetrahedronEdgeVector_of_ne (i j : Fin 4) {m : Fin 4} (hi : m ≠ i) (hj : m ≠ j) :
     Function.curry (tetrahedronEdgeVector i j) m = 0 := by
   simp [curry_tetrahedronEdgeVector, hi, hj]
 
-/-- The symmetries permute the edge vectors: `σ • z_{ij} = z_{σ i, σ j}`. -/
+/-- The symmetries permute the edge vectors: $`\sigma \cdot z_{ij} = z_{\sigma i, \sigma j}`. -/
 @[simp]
 theorem tetrahedronDisplacementRep_edgeVector (σ : Equiv.Perm (Fin 4)) (i j : Fin 4) :
     tetrahedronDisplacementRep σ (tetrahedronEdgeVector i j) =
@@ -385,16 +411,16 @@ theorem tetrahedronDisplacementRep_edgeVector (σ : Equiv.Perm (Fin 4)) (i j : F
     Equiv.Perm.inv_eq_iff_eq, Function.uncurry_apply_pair]
   split_ifs <;> simp [tetrahedronSymmetryMatrix_mulVec_sub]
 
-/-- The force matrix `H = -∑_{i<j} z_{ij} z_{ij}ᵀ` of the spring tetrahedron: `(H u)ᵢ` is minus
-the sum, over the edges `ij` at `i`, of the stretching `(pᵢ - pⱼ) ⬝ (uᵢ - uⱼ)` times `pᵢ - pⱼ`.
-For springs of stiffness `κ` along the unit edge directions and masses `m`, this is the operator
-of the linearized equation of motion `u'' = (κ / (2m)) H u` of the cited handout, the `2` being
-the squared edge length (`dotProduct_self_tetrahedronVertex_sub`); that equation itself is not
-derived here. -/
+/-- The force matrix $`H = -\sum_{i<j} z_{ij} z_{ij}^T` of the spring tetrahedron: $`(H u)_i` is
+minus the sum, over the edges $`ij` at $`i`, of the stretching $`(p_i - p_j) \cdot (u_i - u_j)`
+times $`p_i - p_j`. For springs of stiffness $`\kappa` along the unit edge directions and masses
+$`m`, this is the operator of the linearized equation of motion $`u'' = (\kappa / (2m)) H u` of the
+cited handout, the $`2` being the squared edge length
+({name}`dotProduct_self_tetrahedronVertex_sub`); that equation itself is not derived here. -/
 noncomputable def tetrahedronSpringMatrix : Matrix (Fin 4 × Fin 3) (Fin 4 × Fin 3) ℝ :=
   -∑ i, ∑ j ∈ Finset.Ioi i, vecMulVec (tetrahedronEdgeVector i j) (tetrahedronEdgeVector i j)
 
-/-- Summing over ordered pairs counts each edge twice: `2 H = -∑_{i,j} z_{ij} z_{ij}ᵀ`. -/
+/-- Summing over ordered pairs counts each edge twice: $`2 H = -\sum_{i,j} z_{ij} z_{ij}^T`. -/
 theorem two_smul_tetrahedronSpringMatrix :
     (2 : ℝ) • tetrahedronSpringMatrix =
       -∑ i, ∑ j, vecMulVec (tetrahedronEdgeVector i j) (tetrahedronEdgeVector i j) := by
@@ -422,7 +448,7 @@ private theorem two_smul_tetrahedronSpringMatrix_mulVec (u : Fin 4 × Fin 3 → 
   rw [← smul_mulVec, two_smul_tetrahedronSpringMatrix]
   simp [neg_mulVec, sum_mulVec, vecMulVec_mulVec]
 
-/-- The force matrix is `S₄`-equivariant: `H (σ • u) = σ • (H u)`. -/
+/-- The force matrix is $`S_4`-equivariant: $`H (\sigma \cdot u) = \sigma \cdot (H u)`. -/
 theorem tetrahedronSpringMatrix_mulVec_displacementRep (σ : Equiv.Perm (Fin 4))
     (u : Fin 4 × Fin 3 → ℝ) :
     tetrahedronSpringMatrix *ᵥ tetrahedronDisplacementRep σ u =
@@ -440,8 +466,9 @@ theorem tetrahedronSpringMatrix_mulVec_displacementRep (σ : Equiv.Perm (Fin 4))
 /-! ### Translation and linear coordinates -/
 
 /-- Every displacement is uniquely a translation plus a linear field on the centred vertices:
-`(t, A) ↦ (t + A qᵢ)ᵢ` is a linear equivalence `ℝ³ × M₃(ℝ) ≃ ℝ¹²`, with inverse
-`u ↦ (¼ ∑ᵢ uᵢ, ∑ᵢ uᵢ qᵢᵀ)`. -/
+$`(t, A) \mapsto (t + A q_i)_i` is a linear equivalence
+$`\mathbb{R}^3 \times M_3(\mathbb{R}) \simeq \mathbb{R}^{12}`, with inverse
+$`u \mapsto (\tfrac{1}{4} \sum_i u_i, \sum_i u_i q_i^T)`. -/
 noncomputable def tetrahedronAffineFieldEquiv :
     ((Fin 3 → ℝ) × Matrix (Fin 3) (Fin 3) ℝ) ≃ₗ[ℝ] (Fin 4 × Fin 3 → ℝ) where
   toFun x p := x.1 p.2 + (x.2 *ᵥ tetrahedronCenteredVertex p.1) p.2
@@ -468,22 +495,23 @@ noncomputable def tetrahedronAffineFieldEquiv :
       sum_dotProduct_tetrahedronCenteredVertex_smul]
     simp [Function.curry]
 
-/-- The field `(t + A qᵢ)ᵢ`, read off at vertex `i` and coordinate `k`. -/
+/-- The field $`(t + A q_i)_i`, read off at vertex $`i` and coordinate $`k`. -/
 @[simp]
 theorem tetrahedronAffineFieldEquiv_apply (t : Fin 3 → ℝ) (A : Matrix (Fin 3) (Fin 3) ℝ)
     (p : Fin 4 × Fin 3) :
     tetrahedronAffineFieldEquiv (t, A) p = t p.2 + (A *ᵥ tetrahedronCenteredVertex p.1) p.2 :=
   (rfl)
 
-/-- The translation part of `u` is the mean `¼ ∑ᵢ uᵢ` and its linear part is `∑ᵢ uᵢ qᵢᵀ`. -/
+/-- The translation part of {lean}`u` is the mean $`\tfrac{1}{4} \sum_i u_i` and its linear part is
+$`\sum_i u_i q_i^T`. -/
 @[simp]
 theorem tetrahedronAffineFieldEquiv_symm_apply (u : Fin 4 × Fin 3 → ℝ) :
     tetrahedronAffineFieldEquiv.symm u = ((4 : ℝ)⁻¹ • ∑ i, Function.curry u i,
       ∑ i, vecMulVec (Function.curry u i) (tetrahedronCenteredVertex i)) :=
   (rfl)
 
-/-- In the coordinates `uᵢ = t + A qᵢ`, the symmetry `σ` acts by
-`(t, A) ↦ (R_σ t, R_σ A R_σ⁻¹)`. -/
+/-- In the coordinates $`u_i = t + A q_i`, the symmetry {lean}`σ` acts by
+$`(t, A) \mapsto (R_{\sigma} t, R_{\sigma} A R_{\sigma}^{-1})`. -/
 @[simp]
 theorem tetrahedronDisplacementRep_affineFieldEquiv (σ : Equiv.Perm (Fin 4)) (t : Fin 3 → ℝ)
     (A : Matrix (Fin 3) (Fin 3) ℝ) :
@@ -500,8 +528,8 @@ theorem tetrahedronDisplacementRep_affineFieldEquiv (σ : Equiv.Perm (Fin 4)) (t
   rw [h, hc]
   simp [mulVec_add, ← mulVec_mulVec]
 
-/-- The force matrix in the coordinates `uᵢ = t + A qᵢ`: it kills the translation `t` and maps
-`A` to `-2 (A + Aᵀ) + 2 diag(A) - 2 tr(A) I`. -/
+/-- The force matrix in the coordinates $`u_i = t + A q_i`: it kills the translation {lean}`t` and
+maps {lean}`A` to $`-2 (A + A^T) + 2 \operatorname{diag}(A) - 2 \operatorname{tr}(A) I`. -/
 theorem tetrahedronSpringMatrix_mulVec_affineFieldEquiv (t : Fin 3 → ℝ)
     (A : Matrix (Fin 3) (Fin 3) ℝ) :
     tetrahedronSpringMatrix *ᵥ tetrahedronAffineFieldEquiv (t, A) =
@@ -519,7 +547,7 @@ theorem tetrahedronSpringMatrix_mulVec_affineFieldEquiv (t : Fin 3 → ℝ)
 
 /-! ### The spectrum -/
 
-/-- An eigenbasis of the force matrix in the coordinates `(t, A)`: three translations, three
+/-- An eigenbasis of the force matrix in the coordinates $`(t, A)`: three translations, three
 infinitesimal rotations, two diagonal trace-zero matrices, three symmetric matrices with zero
 diagonal and the identity. -/
 private noncomputable def tetrahedronModeCoord :
@@ -531,7 +559,7 @@ private noncomputable def tetrahedronModeCoord :
     (0, !![0, 1, 0; 1, 0, 0; 0, 0, 0]), (0, !![0, 0, 1; 0, 0, 0; 1, 0, 0]),
     (0, !![0, 0, 0; 0, 0, 1; 0, 1, 0]), (0, 1)]
 
-/-- The eigenvalues of the modes `tetrahedronModeCoord`. -/
+/-- The eigenvalues of the modes {name}`tetrahedronModeCoord`. -/
 private noncomputable def tetrahedronModeEigenvalue : Fin 12 → ℝ :=
   ![0, 0, 0, 0, 0, 0, -2, -2, -4, -4, -4, -8]
 
@@ -548,7 +576,7 @@ private theorem linearIndependent_tetrahedronModeCoord :
   simp [Fin.sum_univ_succ, tetrahedronModeCoord] at e0 e1 e2 e00 e01 e02 e10 e11 e12 e20 e21 e22
   fin_cases i <;> simp <;> linarith
 
-/-- The normal modes of the spring tetrahedron, as a basis of `ℝ¹²`. -/
+/-- The normal modes of the spring tetrahedron, as a basis of $`\mathbb{R}^{12}`. -/
 private noncomputable def tetrahedronModeBasis : Module.Basis (Fin 12) ℝ (Fin 4 × Fin 3 → ℝ) :=
   (basisOfLinearIndependentOfCardEqFinrank linearIndependent_tetrahedronModeCoord
     (by simp [Module.finrank_matrix])).map tetrahedronAffineFieldEquiv
@@ -580,7 +608,7 @@ private theorem toMatrix_tetrahedronModeBasis :
     Module.Basis.repr_self]
   by_cases h : i = j <;> simp [h]
 
-/-- The characteristic polynomial of the force matrix is `X⁶ (X + 2)² (X + 4)³ (X + 8)`. -/
+/-- The characteristic polynomial of the force matrix is $`X^6 (X + 2)^2 (X + 4)^3 (X + 8)`. -/
 theorem charpoly_tetrahedronSpringMatrix :
     tetrahedronSpringMatrix.charpoly =
       Polynomial.X ^ 6 * (Polynomial.X + 2) ^ 2 * (Polynomial.X + 4) ^ 3 *
@@ -590,8 +618,8 @@ theorem charpoly_tetrahedronSpringMatrix :
   simp [Fin.prod_univ_succ, tetrahedronModeEigenvalue, map_ofNat Polynomial.C]
   ring
 
-/-- The eigenspaces of the force matrix have dimensions `6`, `2`, `3` and `1` for the eigenvalues
-`0`, `-2`, `-4` and `-8`, and every other eigenspace is zero. -/
+/-- The eigenspaces of the force matrix have dimensions $`6`, $`2`, $`3` and $`1` for the
+eigenvalues $`0`, $`-2`, $`-4` and $`-8`, and every other eigenspace is zero. -/
 theorem finrank_eigenspace_tetrahedronSpringMatrix (μ : ℝ) :
     Module.finrank ℝ (Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin μ) =
       (if μ = 0 then 6 else 0) + (if μ = -2 then 2 else 0) + (if μ = -4 then 3 else 0) +
@@ -628,7 +656,7 @@ private theorem mem_eigenspace_iff_affineFieldEquiv (μ : ℝ) (t : Fin 3 → �
     tetrahedronAffineFieldEquiv.injective.eq_iff, Prod.smul_mk, Prod.mk.injEq, eq_comm (a := 0)]
 
 /-- The kernel of the force matrix consists of the translations plus the infinitesimal
-rotations `uᵢ = t + A qᵢ`, `Aᵀ = -A`. -/
+rotations $`u_i = t + A q_i`, $`A^T = -A`. -/
 theorem tetrahedronAffineFieldEquiv_mem_eigenspace_zero_iff (t : Fin 3 → ℝ)
     (A : Matrix (Fin 3) (Fin 3) ℝ) :
     tetrahedronAffineFieldEquiv (t, A) ∈
@@ -638,8 +666,8 @@ theorem tetrahedronAffineFieldEquiv_mem_eigenspace_zero_iff (t : Fin 3 → ℝ)
   constructor <;> intro h <;>
     simp [Fin.forall_fin_succ, Matrix.trace, Fin.sum_univ_three] at h ⊢ <;> grind
 
-/-- The eigenspace of the force matrix for `-2` consists of the fields `uᵢ = A qᵢ` with `A`
-diagonal of trace zero. -/
+/-- The eigenspace of the force matrix for $`-2` consists of the fields $`u_i = A q_i` with
+{lean}`A` diagonal of trace zero. -/
 theorem tetrahedronAffineFieldEquiv_mem_eigenspace_neg_two_iff (t : Fin 3 → ℝ)
     (A : Matrix (Fin 3) (Fin 3) ℝ) :
     tetrahedronAffineFieldEquiv (t, A) ∈
@@ -651,8 +679,8 @@ theorem tetrahedronAffineFieldEquiv_mem_eigenspace_neg_two_iff (t : Fin 3 → �
   constructor <;> intro h <;>
     simp [Fin.forall_fin_succ, Matrix.trace, Fin.sum_univ_three] at h ⊢ <;> grind
 
-/-- The eigenspace of the force matrix for `-4` consists of the fields `uᵢ = A qᵢ` with `A`
-symmetric with zero diagonal. -/
+/-- The eigenspace of the force matrix for $`-4` consists of the fields $`u_i = A q_i` with
+{lean}`A` symmetric with zero diagonal. -/
 theorem tetrahedronAffineFieldEquiv_mem_eigenspace_neg_four_iff (t : Fin 3 → ℝ)
     (A : Matrix (Fin 3) (Fin 3) ℝ) :
     tetrahedronAffineFieldEquiv (t, A) ∈
@@ -664,7 +692,7 @@ theorem tetrahedronAffineFieldEquiv_mem_eigenspace_neg_four_iff (t : Fin 3 → �
   constructor <;> intro h <;>
     simp [Fin.forall_fin_succ, Matrix.trace, Fin.sum_univ_three, funext_iff] at h ⊢ <;> grind
 
-/-- The eigenspace of the force matrix for `-8` is the breathing line `uᵢ = a qᵢ`. -/
+/-- The eigenspace of the force matrix for $`-8` is the breathing line $`u_i = a q_i`. -/
 theorem tetrahedronAffineFieldEquiv_mem_eigenspace_neg_eight_iff (t : Fin 3 → ℝ)
     (A : Matrix (Fin 3) (Fin 3) ℝ) :
     tetrahedronAffineFieldEquiv (t, A) ∈
@@ -679,8 +707,8 @@ theorem tetrahedronAffineFieldEquiv_mem_eigenspace_neg_eight_iff (t : Fin 3 → 
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.trace] <;> ring
 
-/-- The eigenspaces of the force matrix for `0`, `-2`, `-4` and `-8` span `ℝ¹²`: every
-displacement is a sum of eigenvectors for these eigenvalues. -/
+/-- The eigenspaces of the force matrix for $`0`, $`-2`, $`-4` and $`-8` span $`\mathbb{R}^{12}`:
+every displacement is a sum of eigenvectors for these eigenvalues. -/
 theorem sup_eigenspace_tetrahedronSpringMatrix_eq_top :
     Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin 0 ⊔
         Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-2) ⊔
@@ -701,8 +729,8 @@ theorem sup_eigenspace_tetrahedronSpringMatrix_eq_top :
   · exact Submodule.mem_sup_left (Submodule.mem_sup_right hm)
   · exact Submodule.mem_sup_right hm
 
-/-- **Distinct eigenspaces of the force matrix are orthogonal**, since `H` is symmetric
-(`Matrix.IsSymm.dotProduct_eq_zero_of_mem_eigenspace`). -/
+/-- *Distinct eigenspaces of the force matrix are orthogonal*, since $`H` is symmetric
+({name}`Matrix.IsSymm.dotProduct_eq_zero_of_mem_eigenspace`). -/
 theorem dotProduct_eq_zero_of_mem_eigenspace_tetrahedronSpringMatrix {μ ν : ℝ} (h : μ ≠ ν)
     {u v : Fin 4 × Fin 3 → ℝ} (hu : u ∈ Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin μ)
     (hv : v ∈ Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin ν) : u ⬝ᵥ v = 0 :=
@@ -710,11 +738,12 @@ theorem dotProduct_eq_zero_of_mem_eigenspace_tetrahedronSpringMatrix {μ ν : �
 
 /-! ### Frequencies and normal-mode motions
 
-A spring of stiffness `κ` along an edge of squared length `2` between particles of mass `m`
-gives the equation of motion `u'' = (κ / (2m)) H u`. -/
+A spring of stiffness $`\kappa` along an edge of squared length $`2` between particles of mass $`m`
+gives the equation of motion $`u'' = (\kappa / (2m)) H u`. -/
 
-/-- The squared vibrational angular frequencies `√(κ/m)`, `√(2κ/m)` and `2√(κ/m)` are
-`-(κ / (2m)) μ` for the eigenvalues `μ = -2`, `-4` and `-8` of the force matrix. -/
+/-- The squared vibrational angular frequencies $`\sqrt{\kappa/m}`, $`\sqrt{2\kappa/m}` and
+$`2\sqrt{\kappa/m}` are $`-(\kappa / (2m)) \mu` for the eigenvalues $`\mu = -2`, $`-4` and $`-8` of
+the force matrix. -/
 private theorem sq_frequencies_tetrahedron {κ m : ℝ} (hκm : 0 ≤ κ / m) :
     √(κ / m) ^ 2 = -(κ / (2 * m) * -2) ∧ √(2 * κ / m) ^ 2 = -(κ / (2 * m) * -4) ∧
       (2 * √(κ / m)) ^ 2 = -(κ / (2 * m) * -8) := by
@@ -723,10 +752,11 @@ private theorem sq_frequencies_tetrahedron {κ m : ℝ} (hκm : 0 ≤ κ / m) :
   · rw [Real.sq_sqrt (by rw [mul_div_assoc]; positivity)]; field_simp; ring
   · rw [mul_pow, Real.sq_sqrt hκm]; field_simp; ring
 
-/-- For stiffness `κ` and mass `m` with `κ / m > 0`, the acceleration operator `(κ / (2m)) H`
-has the eigenvalue `-ω²`, `ω ≥ 0`, exactly for the zero modes `ω = 0`, with multiplicity `6`, and
-for the vibrational angular frequencies `√(κ/m)`, `√(2κ/m)` and `2√(κ/m)`, with multiplicities
-`2`, `3` and `1`. -/
+/-- For stiffness {lean}`κ` and mass {lean}`m` with $`\kappa / m > 0`, the acceleration operator
+$`(\kappa / (2m)) H` has the eigenvalue $`-\omega^2`, $`\omega \ge 0`, exactly for the zero modes
+$`\omega = 0`, with multiplicity $`6`, and for the vibrational angular frequencies
+$`\sqrt{\kappa/m}`, $`\sqrt{2\kappa/m}` and $`2\sqrt{\kappa/m}`, with multiplicities $`2`, $`3` and
+$`1`. -/
 theorem finrank_eigenspace_smul_tetrahedronSpringMatrix {κ m ω : ℝ} (hκm : 0 < κ / m)
     (hω : 0 ≤ ω) :
     Module.finrank ℝ (Module.End.eigenspace
@@ -746,12 +776,13 @@ theorem finrank_eigenspace_smul_tetrahedronSpringMatrix {κ m ω : ℝ} (hκm : 
   simp only [hev (μ := 0) le_rfl (by simp), hev (Real.sqrt_nonneg _) h₂,
     hev (Real.sqrt_nonneg _) h₄, hev (by positivity) h₈]
 
-/-- **The motions of the spring tetrahedron.** Let `u` solve the linearized equation of motion
-`u'' = (κ / (2m)) H u`, `κ / m ≥ 0`, with initial position `x₀ + x₂ + x₄ + x₈` and initial
-velocity `y₀ + y₂ + y₄ + y₈`, where `x_k` and `y_k` are eigenvectors of `H` for `-k`
-(such decompositions exist by `TauCeti.sup_eigenspace_tetrahedronSpringMatrix_eq_top`). Then `u`
-is the uniform motion `x₀ + t y₀` of the zero modes plus the normal-mode oscillations of angular
-frequencies `√(κ/m)`, `√(2κ/m)` and `2√(κ/m)`. -/
+/-- *The motions of the spring tetrahedron.* Let {lean}`u` solve the linearized equation of motion
+$`u'' = (\kappa / (2m)) H u`, $`\kappa / m \ge 0`, with initial position $`x_0 + x_2 + x_4 + x_8`
+and initial velocity $`y_0 + y_2 + y_4 + y_8`, where $`x_k` and $`y_k` are eigenvectors of $`H` for
+$`-k` (such decompositions exist by {name}`TauCeti.sup_eigenspace_tetrahedronSpringMatrix_eq_top`).
+Then {lean}`u` is the uniform motion $`x_0 + t y_0` of the zero modes plus the normal-mode
+oscillations of angular frequencies $`\sqrt{\kappa/m}`, $`\sqrt{2\kappa/m}` and $`2\sqrt{\kappa/m}`.
+-/
 theorem eq_normalModeMotion_tetrahedronSpringMatrix {κ m : ℝ} (hκm : 0 ≤ κ / m)
     {u u' : ℝ → Fin 4 × Fin 3 → ℝ} (hu : ∀ t, HasDerivAt u (u' t) t)
     (hu' : ∀ t, HasDerivAt u' ((κ / (2 * m)) • (tetrahedronSpringMatrix *ᵥ u t)) t)

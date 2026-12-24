@@ -8,22 +8,26 @@ module
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Map
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Cosine.Transfer
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.HilbertBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chebyshev basis as a cosine basis
 
-Transporting `TauCeti.chebyshevTHilbertBasis` across `TauCeti.chebyshevCosineL2Equiv` gives a
-Hilbert basis on the angular interval. Its `n`th vector is the normalized cosine `cos (nθ) / √cₙ`,
-where `c₀ = π` and `cₙ = π / 2` for `n > 0`.
+Transporting {name}`TauCeti.chebyshevTHilbertBasis` across {name}`TauCeti.chebyshevCosineL2Equiv`
+gives a Hilbert basis on the angular interval. Its $`n`th vector is the normalized cosine
+$`\cos(n\theta) / \sqrt{c_n}`, where $`c_0 = \pi` and $`c_n = \pi / 2` for $`n > 0`.
 
 ## Main declarations
 
-* `TauCeti.chebyshevCosineHilbertBasis` is the transported Chebyshev basis.
-* `TauCeti.coeFn_chebyshevCosineHilbertBasis` identifies its vectors with the normalized cosines.
-* `TauCeti.chebyshevCosineL2Equiv_normalizedChebyshevTLp` identifies the transported normalized
-  Chebyshev modes.
-* `TauCeti.chebyshevCosineHilbertBasis_repr_chebyshevCosineL2Equiv` identifies coordinates across
-  the cosine equivalence.
+* {forward}`TauCeti.chebyshevCosineHilbertBasis` is the transported Chebyshev basis.
+* {forward}`TauCeti.coeFn_chebyshevCosineHilbertBasis` identifies its vectors with the normalized
+  cosines.
+* {forward}`TauCeti.chebyshevCosineL2Equiv_normalizedChebyshevTLp` identifies the transported
+  normalized Chebyshev modes.
+* {forward}`TauCeti.chebyshevCosineHilbertBasis_repr_chebyshevCosineL2Equiv` identifies coordinates
+  across the cosine equivalence.
 -/
 
 public section
@@ -36,14 +40,14 @@ section L2
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- The normalized cosine Hilbert basis of `L²((0, π])`, obtained by transporting the normalized
-Chebyshev `T` basis under `x = cos θ`. -/
+/-- The normalized cosine Hilbert basis of $`L^2((0, \pi])`, obtained by transporting the normalized
+Chebyshev {name}`T` basis under $`x = \cos \theta`. -/
 noncomputable def chebyshevCosineHilbertBasis :
     HilbertBasis ℕ 𝕜 (Lp 𝕜 2 chebyshevAngleMeasure) :=
   (chebyshevTHilbertBasis 𝕜).mapₗᵢ (chebyshevCosineL2Equiv 𝕜)
 
-/-- **Chebyshev-cosine basis correspondence.** The `n`th vector of the transported Chebyshev basis
-is almost everywhere the scalar-cast normalized cosine `cos (nθ) / √cₙ`. -/
+/-- *Chebyshev-cosine basis correspondence.* The {lean}`n`th vector of the transported Chebyshev
+basis is almost everywhere the scalar-cast normalized cosine $`\cos(n\theta) / \sqrt{c_n}`. -/
 theorem coeFn_chebyshevCosineHilbertBasis (n : ℕ) :
     ⇑(chebyshevCosineHilbertBasis 𝕜 n) =ᵐ[chebyshevAngleMeasure]
       fun θ => (algebraMap ℝ 𝕜) (normalizedChebyshevCosine n θ) := by
@@ -58,9 +62,10 @@ theorem coeFn_chebyshevCosineHilbertBasis (n : ℕ) :
 
 /-! ## Transfer across the cosine change of variables -/
 
-/-- **The cosine change of variables carries Chebyshev polynomial modes to cosine modes.**
-`chebyshevCosineL2Equiv` maps the normalized Chebyshev mode `Tₙ / √cₙ` in `L²(measureT)` to the
-normalized angular cosine mode `cos (nθ) / √cₙ` in `L²(chebyshevAngleMeasure)`. -/
+/-- *The cosine change of variables carries Chebyshev polynomial modes to cosine modes.*
+{name}`chebyshevCosineL2Equiv` maps the normalized Chebyshev mode $`T_n / \sqrt{c}_n` in
+$`L^2(\operatorname{measureT})` to the normalized angular cosine mode $`\cos(n\theta) / \sqrt{c_n}`
+in $`L^2(\operatorname{chebyshevAngleMeasure})`. -/
 @[simp]
 theorem chebyshevCosineL2Equiv_normalizedChebyshevTLp (n : ℕ) :
     chebyshevCosineL2Equiv 𝕜 (normalizedChebyshevTLp 𝕜 n) =
@@ -75,9 +80,9 @@ theorem chebyshevCosineL2Equiv_symm_chebyshevCosineHilbertBasis (n : ℕ) :
       normalizedChebyshevTLp 𝕜 n := by
   rw [← chebyshevCosineL2Equiv_normalizedChebyshevTLp, LinearIsometryEquiv.symm_apply_apply]
 
-/-- **Coordinates are preserved under the cosine change of variables.** The `n`-th coordinate of
-`f ∘ cos` in the Chebyshev cosine basis equals the `n`-th coordinate of `f` in the Chebyshev
-polynomial basis. -/
+/-- *Coordinates are preserved under the cosine change of variables.* The {lean}`n`-th coordinate of
+$`f \circ \cos` in the Chebyshev cosine basis equals the {lean}`n`-th coordinate of $`f` in the
+Chebyshev polynomial basis. -/
 theorem chebyshevCosineHilbertBasis_repr_chebyshevCosineL2Equiv
     (g : Lp 𝕜 2 (measureT : Measure ℝ)) (n : ℕ) :
     (chebyshevCosineHilbertBasis 𝕜).repr (chebyshevCosineL2Equiv 𝕜 g) n =
@@ -87,8 +92,8 @@ theorem chebyshevCosineHilbertBasis_repr_chebyshevCosineL2Equiv
     ← chebyshevCosineL2Equiv_normalizedChebyshevTLp, coe_chebyshevTHilbertBasis,
     LinearIsometryEquiv.inner_map_map]
 
-/-- The inverse coordinate identification: the Chebyshev polynomial coordinate of `f ∘ arccos`
-equals the cosine coordinate of `f`. -/
+/-- The inverse coordinate identification: the Chebyshev polynomial coordinate of
+{lean}`⇑f ∘ Real.arccos` equals the cosine coordinate of {lean}`f`. -/
 theorem chebyshevTHilbertBasis_repr_chebyshevCosineL2Equiv_symm
     (f : Lp 𝕜 2 chebyshevAngleMeasure) (n : ℕ) :
     (chebyshevTHilbertBasis 𝕜).repr ((chebyshevCosineL2Equiv 𝕜).symm f) n =
@@ -96,8 +101,8 @@ theorem chebyshevTHilbertBasis_repr_chebyshevCosineL2Equiv_symm
   rw [← chebyshevCosineHilbertBasis_repr_chebyshevCosineL2Equiv,
     LinearIsometryEquiv.apply_symm_apply]
 
-/-- Pairing against the normalized cosine mode in `L²(chebyshevAngleMeasure)` is pairing against
-the normalized Chebyshev polynomial mode in `L²(measureT)`. -/
+/-- Pairing against the normalized cosine mode in $`L^2(\operatorname{chebyshevAngleMeasure})` is
+pairing against the normalized Chebyshev polynomial mode in $`L^2(\operatorname{measureT})`. -/
 @[simp]
 theorem inner_chebyshevCosineHilbertBasis_chebyshevCosineL2Equiv
     (n : ℕ) (g : Lp 𝕜 2 (measureT : Measure ℝ)) :

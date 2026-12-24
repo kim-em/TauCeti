@@ -11,47 +11,53 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogon
 import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.SpecialFunctions.Integrals.AbsSin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebyshev coefficients and projections
 
-For a function `f : ℝ → E` with values in a real normed space, we define Chebyshev coefficients by
+For a function $`f : \mathbb{R} \to E` with values in a real normed space, we define Chebyshev
+coefficients by
 
-`a_k = (c_k/π) ∫₀^π cos(kθ) f(cos θ) dθ`, with `c₀ = 1` and `c_k = 2` for `k ≥ 1`.
+$`a_k = \frac{c_k}{\pi} \int_0^\pi \cos(k\theta) f(\cos\theta)\, d\theta`, with $`c_0 = 1` and
+$`c_k = 2` for $`k \ge 1`.
 
-When `E` is complete and the weighted integrands are interval integrable, these are the cosine
-coefficients of `f ∘ cos`, so that formally `f = ∑ a_k T_k` on `[-1, 1]`.
-For real `f` this is `(c_k/π) ∫ f T_k` against
-Mathlib's Chebyshev measure `dx/√(1 - x²)` (`chebyshevCoeff_eq_integral_measureT`). The Chebyshev
-projection of degree `n` is the truncation `f_n = ∑_{k ≤ n} a_k T_k`.
+When $`E` is complete and the weighted integrands are interval integrable, these are the cosine
+coefficients of $`f \circ \cos`, so that formally $`f = \sum a_k T_k` on $`[-1, 1]`. For real $`f`
+this is $`\frac{c_k}{\pi} \int f T_k` against Mathlib's Chebyshev measure $`dx/\sqrt{1 - x^2}`
+({forward (full := TauCeti.chebyshevCoeff_eq_integral_measureT)}`chebyshevCoeff_eq_integral_measureT`).
+The Chebyshev projection of degree $`n` is the truncation $`f_n = \sum_{k \le n} a_k T_k`.
 
 The coefficients use Mathlib's Bochner integral: a coefficient is defined to be zero when its
-weighted integrand is not interval integrable. If `E` is incomplete, all coefficients and the
+weighted integrand is not interval integrable. If $`E` is incomplete, all coefficients and the
 projection are defined to be zero, even for nonzero constant functions.
 
 ## Main definitions
 
-* `TauCeti.chebyshevCoeff f k`: the Chebyshev coefficient `a_k` of `f`.
-* `TauCeti.chebyshevProj f n`: the Chebyshev projection `∑_{k ≤ n} a_k T_k`.
+* {forward}`TauCeti.chebyshevCoeff` of $`f` and $`k`: the Chebyshev coefficient $`a_k` of $`f`.
+* {forward}`TauCeti.chebyshevProj` of $`f` and $`n`: the Chebyshev projection
+  $`\sum_{k \le n} a_k T_k`.
 
 ## Main results
 
-* `TauCeti.chebyshevCoeff_eq_integral_measureT`: the weighted form of the coefficients.
-* `TauCeti.chebyshevCoeff_T`: coefficients of a Chebyshev polynomial are Kronecker deltas.
-* `TauCeti.norm_chebyshevCoeff_le`: a bound `M` on `[-1, 1]` gives `‖a_k‖ ≤ c_k M`.
-* `TauCeti.norm_chebyshevCoeff_le_four_div_pi_mul`: the same bound gives `‖a_k‖ ≤ (4/π) M` for
-  every `k`, which is sharper for `k ≠ 0`.
-* `TauCeti.chebyshevProj_eval_of_degree_le`: the projection reproduces polynomials of degree
-  at most `n`.
-* `TauCeti.chebyshevCoeff_eval_eq_zero_of_degree_lt`: the coefficient `a_k` of a polynomial of
-  degree less than `k` vanishes.
+* {forward}`TauCeti.chebyshevCoeff_eq_integral_measureT`: the weighted form of the coefficients.
+* {forward}`TauCeti.chebyshevCoeff_T`: coefficients of a Chebyshev polynomial are Kronecker deltas.
+* {forward}`TauCeti.norm_chebyshevCoeff_le`: a bound $`M` on $`[-1, 1]` gives $`\|a_k\| \le c_k M`.
+* {forward}`TauCeti.norm_chebyshevCoeff_le_four_div_pi_mul`: the same bound gives
+  $`\|a_k\| \le (4/\pi) M` for every $`k`, which is sharper for $`k \ne 0`.
+* {forward}`TauCeti.chebyshevProj_eval_of_degree_le`: the projection reproduces polynomials of
+  degree at most $`n`.
+* {forward}`TauCeti.chebyshevCoeff_eval_eq_zero_of_degree_lt`: the coefficient $`a_k` of a
+  polynomial of degree less than $`k` vanishes.
 
 The integration-free interpolation and aliasing API lives in
-`TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ExtremaInterpolation`.
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ExtremaInterpolation`.
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013, (3.12).
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013, (3.12).
 -/
 
 public section
@@ -64,16 +70,17 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The Chebyshev coefficient `a_k = (c_k/π) ∫₀^π cos(kθ) f(cos θ) dθ` of `f`, with `c₀ = 1` and
-`c_k = 2` for `k ≥ 1`. This is a cosine coefficient when `E` is complete and the weighted
-integrand `θ ↦ cos (k * θ) • f (cos θ)` is interval integrable on `[0, π]`. If `E` is
-incomplete or that integrand is not interval integrable, Mathlib's Bochner integral, and so
-the coefficient, is defined to be `0`, even for nonzero constant functions in an incomplete
-space. -/
+/-- The Chebyshev coefficient
+$`a_k = \frac{c_k}{\pi} \int_0^\pi \cos(k\theta) f(\cos\theta)\, d\theta` of {lean}`f`, with
+$`c_0 = 1` and $`c_k = 2` for $`k \ge 1`. This is a cosine coefficient when {lean}`E` is complete
+and the weighted integrand {lean}`fun θ : ℝ ↦ cos (k * θ) • f (cos θ)` is interval integrable on
+$`[0, \pi]`. If {lean}`E` is incomplete or that integrand is not interval integrable, Mathlib's
+Bochner integral, and so the coefficient, is defined to be $`0`, even for nonzero constant functions
+in an incomplete space. -/
 def chebyshevCoeff (f : ℝ → E) (k : ℕ) : E :=
   ((if k = 0 then 1 else 2) / π) • ∫ θ in (0 : ℝ)..π, Real.cos (k * θ) • f (Real.cos θ)
 
-/-- The defining formula of `TauCeti.chebyshevCoeff`. -/
+/-- The defining formula of {name}`TauCeti.chebyshevCoeff`. -/
 theorem chebyshevCoeff_def (f : ℝ → E) (k : ℕ) :
     chebyshevCoeff f k =
       ((if k = 0 then 1 else 2) / π) • ∫ θ in (0 : ℝ)..π, Real.cos (k * θ) • f (Real.cos θ) :=
@@ -84,21 +91,23 @@ theorem chebyshevCoeff_def (f : ℝ → E) (k : ℕ) :
 theorem chebyshevCoeff_zero_fun (k : ℕ) : chebyshevCoeff (0 : ℝ → E) k = 0 := by
   simp [chebyshevCoeff_def]
 
-/-- The coefficient `a₀ = π⁻¹ ∫₀^π f(cos θ) dθ`. When `E` is complete and `f ∘ cos` is
-interval integrable, this is its mean over `[0, π]`; otherwise it is defined to be `0`. -/
+/-- The coefficient $`a_0 = \pi^{-1} \int_0^\pi f(\cos\theta)\, d\theta`. When {lean}`E` is complete
+and $`f \circ \cos` is interval integrable, this is its mean over $`[0, \pi]`; otherwise it is
+defined to be $`0`. -/
 theorem chebyshevCoeff_zero (f : ℝ → E) :
     chebyshevCoeff f 0 = π⁻¹ • ∫ θ in (0 : ℝ)..π, f (Real.cos θ) := by
   simp [chebyshevCoeff_def]
 
-/-- For `k ≠ 0`, the coefficient is `a_k = (2/π) ∫₀^π cos(kθ) f(cos θ) dθ`. -/
+/-- For $`k \ne 0`, the coefficient is
+$`a_k = \frac{2}{\pi} \int_0^\pi \cos(k\theta) f(\cos\theta)\, d\theta`. -/
 theorem chebyshevCoeff_of_ne_zero (f : ℝ → E) {k : ℕ} (hk : k ≠ 0) :
     chebyshevCoeff f k = (2 / π) • ∫ θ in (0 : ℝ)..π, Real.cos (k * θ) • f (Real.cos θ) := by
   simp [chebyshevCoeff_def, hk]
 
-/-- **The weighted form of the coefficients.** For real `f`, the Chebyshev coefficient is the
-integral of `f T_k` against Mathlib's Chebyshev measure `dx/√(1 - x²)` on `(-1, 1]`, times
-`c_k/π`. See also `Polynomial.Chebyshev.integral_measureT_eq_integral_cos` and
-`Polynomial.Chebyshev.T_real_cos`. -/
+/-- *The weighted form of the coefficients.* For real {lean}`f`, the Chebyshev coefficient is the
+integral of $`f T_k` against Mathlib's Chebyshev measure $`dx/\sqrt{1 - x^2}` on $`(-1, 1]`, times
+$`c_k/\pi`. See also {name}`Polynomial.Chebyshev.integral_measureT_eq_integral_cos` and
+{name}`Polynomial.Chebyshev.T_real_cos`. -/
 theorem chebyshevCoeff_eq_integral_measureT (f : ℝ → ℝ) (k : ℕ) :
     chebyshevCoeff f k =
       (if k = 0 then 1 else 2) / π * ∫ x, f x * (Chebyshev.T ℝ k).eval x ∂Chebyshev.measureT := by
@@ -107,8 +116,8 @@ theorem chebyshevCoeff_eq_integral_measureT (f : ℝ → ℝ) (k : ℕ) :
   refine intervalIntegral.integral_congr fun θ _ => ?_
   simp [Chebyshev.T_real_cos, mul_comm]
 
-/-- If `‖f x‖ ≤ M` on `[-1, 1]`, then `‖a_k‖ ≤ c_k M`, with `c₀ = 1` and `c_k = 2` for
-`k ≥ 1`. -/
+/-- If $`\|f x\| \le M` on $`[-1, 1]`, then $`\|a_k\| \le c_k M`, with $`c_0 = 1` and $`c_k = 2` for
+$`k \ge 1`. -/
 theorem norm_chebyshevCoeff_le {f : ℝ → E} {M : ℝ} (hM : ∀ x ∈ Set.Icc (-1) 1, ‖f x‖ ≤ M)
     (k : ℕ) : ‖chebyshevCoeff f k‖ ≤ (if k = 0 then 1 else 2) * M := by
   have hc : 0 ≤ (if k = 0 then 1 else 2 : ℝ) := by split_ifs <;> norm_num
@@ -123,9 +132,9 @@ theorem norm_chebyshevCoeff_le {f : ℝ → E} {M : ℝ} (hM : ∀ x ∈ Set.Icc
     _ ≤ (if k = 0 then 1 else 2) / π * (M * π) := by gcongr
     _ = (if k = 0 then 1 else 2) * M := by field_simp
 
-/-- If `‖f x‖ ≤ M` on `[-1, 1]`, then `‖a_k‖ ≤ (4/π) M` for every `k`. For `k ≠ 0` this sharpens
-the factor `2` of `TauCeti.norm_chebyshevCoeff_le`, using `∫₀^π |cos(kθ)| dθ = 2`; for `k = 0` the
-factor `1` there is better. -/
+/-- If $`\|f x\| \le M` on $`[-1, 1]`, then $`\|a_k\| \le (4/\pi) M` for every {lean}`k`. For
+$`k \ne 0` this sharpens the factor $`2` of {name}`TauCeti.norm_chebyshevCoeff_le`, using
+$`\int_0^\pi |\cos(k\theta)|\, d\theta = 2`; for $`k = 0` the factor $`1` there is better. -/
 theorem norm_chebyshevCoeff_le_four_div_pi_mul {f : ℝ → E} {M : ℝ}
     (hM : ∀ x ∈ Set.Icc (-1) 1, ‖f x‖ ≤ M) (k : ℕ) :
     ‖chebyshevCoeff f k‖ ≤ 4 / π * M := by
@@ -149,7 +158,7 @@ theorem norm_chebyshevCoeff_le_four_div_pi_mul {f : ℝ → E} {M : ℝ}
     _ ≤ 2 / π * (2 * M) := by gcongr
     _ = 4 / π * M := by ring
 
-/-- Chebyshev coefficients depend only on the function on `[-1, 1]`. -/
+/-- Chebyshev coefficients depend only on the function on $`[-1, 1]`. -/
 theorem chebyshevCoeff_congr {f g : ℝ → E} (h : Set.EqOn f g (Set.Icc (-1) 1)) (k : ℕ) :
     chebyshevCoeff f k = chebyshevCoeff g k := by
   simp only [chebyshevCoeff_def]
@@ -157,7 +166,7 @@ theorem chebyshevCoeff_congr {f g : ℝ → E} (h : Set.EqOn f g (Set.Icc (-1) 1
   exact intervalIntegral.integral_congr fun θ _ ↦
     congrArg (Real.cos (k * θ) • ·) (h ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩)
 
-/-- The coefficient of `T_m` at mode `k` is the Kronecker delta. -/
+/-- The coefficient of $`T_m` at mode {lean}`k` is the Kronecker delta. -/
 @[simp]
 theorem chebyshevCoeff_T (m k : ℕ) :
     chebyshevCoeff (fun x ↦ (Chebyshev.T ℝ m).eval x) k = if k = m then 1 else 0 := by
@@ -202,13 +211,13 @@ theorem chebyshevCoeff_neg (f : ℝ → E) (k : ℕ) :
     chebyshevCoeff (-f) k = -chebyshevCoeff f k := by
   simp only [chebyshevCoeff_def, Pi.neg_apply, smul_neg, intervalIntegral.integral_neg]
 
-/-- The Chebyshev projection of degree `n`, the truncated Chebyshev series
-`f_n = ∑_{k ≤ n} a_k T_k`, with coefficients as defined by `chebyshevCoeff`.
-For incomplete `E` this is defined to be the zero function. -/
+/-- The Chebyshev projection of degree {lean}`n`, the truncated Chebyshev series
+$`f_n = \sum_{k \le n} a_k T_k`, with coefficients as defined by {name}`chebyshevCoeff`.
+For incomplete {lean}`E` this is defined to be the zero function. -/
 def chebyshevProj (f : ℝ → E) (n : ℕ) (x : ℝ) : E :=
   ∑ k ∈ Finset.range (n + 1), (Chebyshev.T ℝ k).eval x • chebyshevCoeff f k
 
-/-- The defining formula of `TauCeti.chebyshevProj`. -/
+/-- The defining formula of {name}`TauCeti.chebyshevProj`. -/
 theorem chebyshevProj_def (f : ℝ → E) (n : ℕ) (x : ℝ) :
     chebyshevProj f n x =
       ∑ k ∈ Finset.range (n + 1), (Chebyshev.T ℝ k).eval x • chebyshevCoeff f k :=
@@ -220,19 +229,19 @@ theorem chebyshevProj_zero_fun (n : ℕ) : chebyshevProj (0 : ℝ → E) n = 0 :
   funext x
   simp [chebyshevProj_def]
 
-/-- The Chebyshev projection of degree `0` is the constant `a₀`. -/
+/-- The Chebyshev projection of degree $`0` is the constant $`a_0`. -/
 @[simp]
 theorem chebyshevProj_zero (f : ℝ → E) (x : ℝ) : chebyshevProj f 0 x = chebyshevCoeff f 0 := by
   simp [chebyshevProj_def]
 
-/-- The Chebyshev projection of degree `n + 1` adds the term `a_{n+1} T_{n+1}`. -/
+/-- The Chebyshev projection of degree $`n + 1` adds the term $`a_{n+1} T_{n+1}`. -/
 theorem chebyshevProj_succ (f : ℝ → E) (n : ℕ) (x : ℝ) :
     chebyshevProj f (n + 1) x =
       chebyshevProj f n x + (Chebyshev.T ℝ (n + 1 : ℕ)).eval x • chebyshevCoeff f (n + 1) := by
   rw [chebyshevProj_def, chebyshevProj_def, Finset.sum_range_succ]
 
 open Finset in
-/-- The first `n` projections sum to the Chebyshev series with triangular weights `n - j`. -/
+/-- The first {lean}`n` projections sum to the Chebyshev series with triangular weights $`n - j`. -/
 theorem sum_chebyshevProj_eq_sum (f : ℝ → E) (n : ℕ) (x : ℝ) :
     ∑ k ∈ range n, chebyshevProj f k x =
       ∑ j ∈ range n, ((n : ℝ) - j) • ((Chebyshev.T ℝ j).eval x • chebyshevCoeff f j) := by
@@ -286,7 +295,7 @@ theorem continuous_chebyshevProj (f : ℝ → E) (n : ℕ) : Continuous (chebysh
   unfold chebyshevProj
   fun_prop
 
-/-- Real Chebyshev projection is represented by a polynomial of degree at most `n`. -/
+/-- Real Chebyshev projection is represented by a polynomial of degree at most {lean}`n`. -/
 theorem exists_polynomial_chebyshevProj (f : ℝ → ℝ) (n : ℕ) :
     ∃ p : ℝ[X], p.degree ≤ n ∧ chebyshevProj f n = fun x ↦ p.eval x := by
   refine ⟨∑ k ∈ Finset.range (n + 1), chebyshevCoeff f k • Chebyshev.T ℝ k, ?_, ?_⟩
@@ -297,13 +306,13 @@ theorem exists_polynomial_chebyshevProj (f : ℝ → ℝ) (n : ℕ) :
   · funext x
     simp [chebyshevProj_def, eval_finsetSum, mul_comm]
 
-/-- Chebyshev projection depends only on the function on `[-1, 1]`. -/
+/-- Chebyshev projection depends only on the function on $`[-1, 1]`. -/
 theorem chebyshevProj_congr {f g : ℝ → E} (h : Set.EqOn f g (Set.Icc (-1) 1)) (n : ℕ) :
     chebyshevProj f n = chebyshevProj g n := by
   funext x
   simp only [chebyshevProj_def, chebyshevCoeff_congr h]
 
-/-- A Chebyshev polynomial of degree at most `n` is fixed by the projection. -/
+/-- A Chebyshev polynomial of degree at most {lean}`n` is fixed by the projection. -/
 @[simp]
 theorem chebyshevProj_T {m n : ℕ} (hm : m ≤ n) :
     chebyshevProj (fun x ↦ (Chebyshev.T ℝ m).eval x) n =
@@ -311,7 +320,7 @@ theorem chebyshevProj_T {m n : ℕ} (hm : m ≤ n) :
   funext x
   simp [chebyshevProj_def, chebyshevCoeff_T, Finset.mem_range.mpr (Nat.lt_succ_of_le hm)]
 
-/-- Chebyshev projection reproduces every real polynomial of degree at most `n`. -/
+/-- Chebyshev projection reproduces every real polynomial of degree at most {lean}`n`. -/
 theorem chebyshevProj_eval_of_degree_le {p : ℝ[X]} (n : ℕ) (hp : p.degree ≤ n) :
     chebyshevProj (fun x ↦ p.eval x) n = fun x ↦ p.eval x := by
   have hmem : p ∈ Submodule.span ℝ (Chebyshev.chebyshevTSequence ℝ '' Set.Iic n) := by
@@ -338,7 +347,7 @@ theorem chebyshevProj_eval_of_degree_le {p : ℝ[X]} (n : ℕ) (hp : p.degree �
       simp
     rw [heval, chebyshevProj_smul, hq]
 
-/-- The Chebyshev coefficient `a_k` of a polynomial of degree less than `k` vanishes. -/
+/-- The Chebyshev coefficient $`a_k` of a polynomial of degree less than {lean}`k` vanishes. -/
 theorem chebyshevCoeff_eval_eq_zero_of_degree_lt {p : ℝ[X]} {k : ℕ} (hp : p.degree < k) :
     chebyshevCoeff (fun x ↦ p.eval x) k = 0 := by
   obtain _ | n := k

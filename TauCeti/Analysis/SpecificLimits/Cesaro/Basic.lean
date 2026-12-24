@@ -7,32 +7,39 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cesàro means
 
-For a convergent sequence `a : ℕ → E` in a real normed space, the discrete Cesàro theorem
-(`Filter.Tendsto.cesaro_smul`) extends immediately to the real-cutoff average
-`x⁻¹ • ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n` (`TauCeti.tendsto_inv_smul_sum_Icc_floor`) by asymptotic
-equivalence `⌊x⌋₊ ~ x`.
+For a convergent sequence $`a : \mathbb{N} \to E` in a real normed space, the discrete Cesàro
+theorem ({name}`Filter.Tendsto.cesaro_smul`) extends immediately to the real-cutoff average
+$`x^{-1} \cdot \sum_{n = 1}^{\lfloor x \rfloor} a(n)`
+({forward}`TauCeti.tendsto_inv_smul_sum_Icc_floor`) by asymptotic equivalence
+$`\lfloor x \rfloor \sim x`.
 
-Conversely, if the Cesàro means `n⁻¹ • ∑_{i < n} u i` of a sequence converge, the terms grow
-sublinearly: `n⁻¹ • u n → 0` (`TauCeti.tendsto_inv_smul_of_cesaro`), since `u n` is the difference
-of consecutive partial sums. With `Filter.Tendsto.partialSups_div` this shows that the largest of
-the first `n` terms is `o(n)`, which is how the maxima of a stationary sequence are controlled by
-the ergodic theorem.
+Conversely, if the Cesàro means $`n^{-1} \cdot \sum_{i < n} u i` of a sequence converge, the terms
+grow sublinearly: $`n^{-1} \cdot u n \to 0` ({forward}`TauCeti.tendsto_inv_smul_of_cesaro`), since
+$`u(n)` is the difference of consecutive partial sums. With
+{name (scope := "TauCeti.Topology.Order.PartialSups")}`Filter.Tendsto.partialSups_div` this shows
+that the largest of the first $`n` terms is $`o(n)`, which is how the maxima of a stationary
+sequence are controlled by the ergodic theorem.
 
-More generally, averages weighted by the increments of a monotone scale `b` tending to infinity,
-`(b n)⁻¹ • ∑_{i < n} (b (i + 1) - b i) • u i`, converge to the limit of `u`
-(`TauCeti.tendsto_inv_smul_sum_range_sub_smul`); for `b n = n` these are the Cesàro means. This is
-the averaging step in the proof of Kronecker's lemma.
+More generally, averages weighted by the increments of a monotone scale $`b` tending to infinity,
+$`(b n)^{-1} \cdot \sum_{i < n} (b (i + 1) - b i) \cdot u i`, converge to the limit of $`u`
+({forward}`TauCeti.tendsto_inv_smul_sum_range_sub_smul`); for $`b(n) = n` these are the Cesàro
+means. This is the averaging step in the proof of Kronecker's lemma.
 
 ## Main results
 
-* `TauCeti.tendsto_inv_smul_sum_Icc_floor`: real-cutoff Cesàro mean for convergent sequences.
-* `TauCeti.tendsto_inv_smul_of_cesaro`: the terms of a Cesàro convergent sequence are `o(n)`.
-* `TauCeti.tendsto_inv_smul_sum_range_sub_smul`: averages weighted by the increments of a monotone
-  scale tending to infinity converge to the limit.
+* {forward}`TauCeti.tendsto_inv_smul_sum_Icc_floor`: real-cutoff Cesàro mean for convergent
+  sequences.
+* {forward}`TauCeti.tendsto_inv_smul_of_cesaro`: the terms of a Cesàro convergent sequence are
+  $`o(n)`.
+* {forward}`TauCeti.tendsto_inv_smul_sum_range_sub_smul`: averages weighted by the increments of a
+  monotone scale tending to infinity converge to the limit.
 -/
 
 public section
@@ -41,8 +48,8 @@ open Asymptotics Filter Finset Topology
 
 namespace TauCeti
 
-/-- A sequence in a normed space converging to `l` has real-cutoff Cesàro mean
-`x⁻¹ • ∑ n ∈ Icc 1 ⌊x⌋₊, a n → l`. -/
+/-- A sequence in a normed space converging to {lean}`l` has real-cutoff Cesàro mean
+{lean}`Tendsto (fun x : ℝ ↦ x⁻¹ • ∑ n ∈ Icc 1 ⌊x⌋₊, a n) atTop (𝓝 l)`. -/
 theorem tendsto_inv_smul_sum_Icc_floor {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {a : ℕ → E} {l : E} (ha : Tendsto a atTop (𝓝 l)) :
     Tendsto (fun x : ℝ ↦ x⁻¹ • ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n) atTop (𝓝 l) := by
@@ -56,8 +63,8 @@ theorem tendsto_inv_smul_sum_Icc_floor {E : Type*} [NormedAddCommGroup E] [Norme
   exact ((Asymptotics.isEquivalent_nat_floor (R := ℝ)).inv.smul
     Asymptotics.IsEquivalent.refl).tendsto_nhds hces
 
-/-- **The terms of a Cesàro convergent sequence are sublinear.** If the Cesàro means
-`n⁻¹ • ∑_{i < n} u i` converge, then `n⁻¹ • u n → 0`. -/
+/-- *The terms of a Cesàro convergent sequence are sublinear.* If the Cesàro means
+$`n^{-1} \cdot \sum_{i < n} u i` converge, then $`n^{-1} \cdot u n \to 0`. -/
 theorem tendsto_inv_smul_of_cesaro {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : ℕ → E} {l : E}
     (hc : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ • ∑ i ∈ range n, u i) atTop (𝓝 l)) :
@@ -74,10 +81,10 @@ theorem tendsto_inv_smul_of_cesaro {E : Type*} [NormedAddCommGroup E] [NormedSpa
   simp only [Function.comp_apply, smul_smul, hinv, sum_range_succ, smul_add,
     add_sub_cancel_left]
 
-/-- Weighted Cesàro means: if a scale `b` is monotone and tends to infinity and `u` tends to `l`,
-then so do the averages of `u` weighted by the increments of `b`:
-`(b n)⁻¹ • ∑ i < n, (b (i + 1) - b i) • u i → l`. For `b n = n` these are the Cesàro means of
-`Filter.Tendsto.cesaro_smul`. -/
+/-- Weighted Cesàro means: if a scale {lean}`b` is monotone and tends to infinity and {lean}`u`
+tends to {lean}`l`, then so do the averages of {lean}`u` weighted by the increments of {lean}`b`:
+{lean}`Tendsto (fun n ↦ (b n)⁻¹ • ∑ i ∈ range n, (b (i + 1) - b i) • u i) atTop (𝓝 l)`. For
+$`b(n) = n` these are the Cesàro means of {name}`Filter.Tendsto.cesaro_smul`. -/
 theorem tendsto_inv_smul_sum_range_sub_smul {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {u : ℕ → E} {b : ℕ → ℝ} {l : E} (hb : Monotone b)
     (hb_top : Tendsto b atTop atTop) (hu : Tendsto u atTop (𝓝 l)) :

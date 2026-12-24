@@ -16,49 +16,63 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Bessel.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitives of Struve functions
 
-Indefinite integrals of the Struve functions `𝐇_ν` and `𝐋_ν` of `Complex.struveH` and
-`Complex.struveL`, and the integral of `t^ν 𝐇_ν(t)` along the segment from the origin, with its
-recurrence in the order. For `Re ν > −1` that segment integral converges for every `z` and is a
-complex primitive of `z^ν 𝐇_ν(z)` on the slit plane. The derivative formulas use the slit plane
-except for the products `z^{−ν} 𝐇_ν(z)` and `z^{−ν} 𝐋_ν(z)`, whose branch powers cancel on the
-whole complex plane.
+Indefinite integrals of the Struve functions $`\mathbf{H}_{\nu}` and $`\mathbf{L}_{\nu}` of
+{name}`Complex.struveH` and {name}`Complex.struveL`, and the integral of
+$`t^{\nu} \mathbf{H}_{\nu}(t)` along the segment from the origin, with its recurrence in the order.
+For $`\operatorname{Re} \nu > -1` that segment integral converges for every $`z` and is a complex
+primitive of $`z^{\nu} \mathbf{H}_{\nu}(z)` on the slit plane. The derivative formulas use the slit
+plane except for the products $`z^{-\nu} \mathbf{H}_{\nu}(z)` and $`z^{-\nu} \mathbf{L}_{\nu}(z)`,
+whose branch powers cancel on the whole complex plane.
 
 ## Main definitions
 
-* `Complex.struveHPrimitive`: the segment integral `f_ν(z) = ∫₀^z t^ν 𝐇_ν(t) dt` along
-  `[0, z]`, with the principal power (DLMF 11.7.5).
+* {forward}`Complex.struveHPrimitive`: the segment integral
+  $`f_{\nu}(z) = \int_0^z t^{\nu} \mathbf{H}_{\nu}(t) \, dt` along $`[0, z]`, with the principal
+  power (DLMF 11.7.5).
 
 ## Main results
 
-* `Complex.hasDerivAt_cpow_mul_struveH`, `Complex.hasDerivAt_cpow_mul_struveL`:
-  `(z^ν 𝐇_ν)′ = z^ν 𝐇_{ν−1}` and `(z^ν 𝐋_ν)′ = z^ν 𝐋_{ν−1}` (DLMF 11.7.1, 11.7.3).
-* `Complex.hasDerivAt_cpow_neg_mul_struveH`, `Complex.hasDerivAt_cpow_neg_mul_struveL`:
-  `(z^{−ν} 𝐇_ν)′ = 2^{−ν}/(√π Γ(ν + 3/2)) − z^{−ν} 𝐇_{ν+1}` and
-  `(z^{−ν} 𝐋_ν)′ = 2^{−ν}/(√π Γ(ν + 3/2)) + z^{−ν} 𝐋_{ν+1}` (DLMF 11.7.2, 11.7.4). With
-  `C = 2^{−ν}/(√π Γ(ν + 3/2))`, the functions `C z − z^{−ν} 𝐇_ν(z)` and `z^{−ν} 𝐋_ν(z) − C z` are
-  therefore primitives of `z^{−ν} 𝐇_{ν+1}` and `z^{−ν} 𝐋_{ν+1}`.
-* `Complex.hasDerivAt_struveHPrimitive`: the derivative is `z^ν 𝐇_ν(z)` on the slit plane for
-  `Re ν > −1`; `Complex.struveHPrimitive_zero` gives the normalization at the origin.
-* `Complex.struveHPrimitive_add_one`: the recurrence
-  `f_{ν+1}(z) = (2ν + 1) f_ν(z) − z^{ν+1} 𝐇_ν(z) + z^{2ν+2}/(2^{ν+1} (ν + 1) √π Γ(ν + 3/2))` for
-  `Re ν > −1` and every complex `z` (DLMF 11.7.6).
-* `Complex.hasDerivAt_mul_struveH_sub_mul_struveH`: for `ν + ½ ∉ {0, −1, −2, …}` and every pair
-  `f`, `g` with the derivatives of a cylinder function of orders `ν` and `ν − 1`, the function
-  `√π 2^{ν−1} Γ(ν + ½) z (f 𝐇_{ν−1} − g 𝐇_ν)` is a primitive of `z^ν f` (DLMF 10.22.2);
-  `Complex.hasDerivAt_besselJ_struveH` is the case of the Bessel function `J_ν`.
-* `Complex.hasDerivAt_mul_struveL_sub_mul_struveL` and `Complex.hasDerivAt_besselI_struveL`: the
-  same for modified cylinder functions, `𝐋_ν` and `I_ν` (DLMF 10.43.2).
+* {forward}`Complex.hasDerivAt_cpow_mul_struveH`, {forward}`Complex.hasDerivAt_cpow_mul_struveL`:
+  $`(z^{\nu} \mathbf{H}_{\nu})' = z^{\nu} \mathbf{H}_{\nu-1}` and
+  $`(z^{\nu} \mathbf{L}_{\nu})' = z^{\nu} \mathbf{L}_{\nu-1}` (DLMF 11.7.1, 11.7.3).
+* {forward}`Complex.hasDerivAt_cpow_neg_mul_struveH`,
+  {forward}`Complex.hasDerivAt_cpow_neg_mul_struveL`:
+  $`(z^{-\nu} \mathbf{H}_{\nu})' = 2^{-\nu}/(\sqrt{\pi} \Gamma(\nu + 3/2)) - z^{-\nu} \mathbf{H}_{\nu+1}`
+  and
+  $`(z^{-\nu} \mathbf{L}_{\nu})' = 2^{-\nu}/(\sqrt{\pi} \Gamma(\nu + 3/2)) + z^{-\nu} \mathbf{L}_{\nu+1}`
+  (DLMF 11.7.2, 11.7.4). With $`C = 2^{-\nu}/(\sqrt{\pi} \Gamma(\nu + 3/2))`, the functions
+  $`C z - z^{-\nu} \mathbf{H}_{\nu}(z)` and $`z^{-\nu} \mathbf{L}_{\nu}(z) - C z` are therefore
+  primitives of $`z^{-\nu} \mathbf{H}_{\nu+1}` and $`z^{-\nu} \mathbf{L}_{\nu+1}`.
+* {forward}`Complex.hasDerivAt_struveHPrimitive`: the derivative is $`z^{\nu} \mathbf{H}_{\nu}(z)`
+  on the slit plane for $`\operatorname{Re} \nu > -1`; {forward}`Complex.struveHPrimitive_zero`
+  gives the normalization at the origin.
+* {forward}`Complex.struveHPrimitive_add_one`: the recurrence
+  $`f_{\nu+1}(z) = (2\nu + 1) f_{\nu}(z) - z^{\nu+1} \mathbf{H}_{\nu}(z) + z^{2\nu+2}/(2^{\nu+1} (\nu + 1) \sqrt{\pi} \Gamma(\nu + 3/2))`
+  for $`\operatorname{Re} \nu > -1` and every complex $`z` (DLMF 11.7.6).
+* {forward}`Complex.hasDerivAt_mul_struveH_sub_mul_struveH`: for
+  $`\nu + \tfrac{1}{2} \notin \{0, -1, -2, \ldots\}` and every pair $`f`, $`g` with the derivatives
+  of a cylinder function of orders $`\nu` and $`\nu - 1`, the function
+  $`\sqrt{\pi} \, 2^{\nu-1} \Gamma(\nu + \tfrac{1}{2}) z (f \mathbf{H}_{\nu-1} - g \mathbf{H}_{\nu})`
+  is a primitive of $`z^{\nu} f` (DLMF 10.22.2); {forward}`Complex.hasDerivAt_besselJ_struveH` is
+  the case of the Bessel function $`J_{\nu}`.
+* {forward}`Complex.hasDerivAt_mul_struveL_sub_mul_struveL` and
+  {forward}`Complex.hasDerivAt_besselI_struveL`: the same for modified cylinder functions,
+  $`\mathbf{L}_{\nu}` and $`I_{\nu}` (DLMF 10.43.2).
 
 ## Implementation notes
 
-DLMF 11.7.6 prints the last numerator as `(z²/2)^{ν+1}`. With principal powers that agrees with
-`z^{2ν+2}/2^{ν+1}` for every order `ν` when `z ≠ 0` and `−π/2 < ph z ≤ π/2`; outside that sector
-the two can still agree for particular orders (for instance integer `ν`), but not in general. The
-recurrence holds for every complex `z` in the second form, which is the one used here.
+DLMF 11.7.6 prints the last numerator as $`(z^2/2)^{\nu+1}`. With principal powers that agrees with
+$`z^{2\nu+2}/2^{\nu+1}` for every order $`\nu` when $`z \ne 0` and $`-\pi/2 < ph z \le \pi/2`;
+outside that sector the two can still agree for particular orders (for instance integer $`\nu`), but
+not in general. The recurrence holds for every complex $`z` in the second form, which is the one
+used here.
 
 The cylinder functions of DLMF 10.22.2 and 10.43.2 enter only through their two first-order
 derivative formulas, so those are the hypotheses of the general statements.
@@ -66,12 +80,15 @@ derivative formulas, so those are the hypotheses of the general statements.
 ## References
 
 * Prior formalization: [lean-DLMF](https://github.com/bjbraams/lean-DLMF), by B. Braams,
-  `lean-DLMF`, `DLMF/Struve/Properties.lean` and
-  `DLMF/Struve/Representations/BarnesAndSonine.lean`. The recurrence for the segment integral
-  follows the argument formalized there, with AI assistance (Claude).
-* *NIST Digital Library of Mathematical Functions*, §11.7(i), <https://dlmf.nist.gov/11.7>,
+  [lean-DLMF](https://github.com/bjbraams/lean-DLMF),
+  [DLMF/Struve/Properties.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/Properties.lean)
+  and
+  [DLMF/Struve/Representations/BarnesAndSonine.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/Representations/BarnesAndSonine.lean).
+  The recurrence for the segment integral follows the argument formalized there, with AI assistance
+  (Claude).
+* _NIST Digital Library of Mathematical Functions_, §11.7(i), {url}`https://dlmf.nist.gov/11.7`,
   and 10.22.2, 10.43.2.
-* I. S. Gradshteyn and I. M. Ryzhik, *Table of Integrals, Series, and Products*, 7th ed.,
+* I. S. Gradshteyn and I. M. Ryzhik, _Table of Integrals, Series, and Products_, 7th ed.,
   8.553.2–8.553.3.
 -/
 
@@ -84,9 +101,10 @@ open MeasureTheory Set
 
 namespace Complex
 
-/-! ### Derivatives of `z^{±ν} 𝐇_ν` and `z^{±ν} 𝐋_ν` -/
+/-! ### Derivatives of $`z^{\pm\nu} \mathbf{H}_{\nu}` and $`z^{\pm\nu} \mathbf{L}_{\nu}` -/
 
-/-- If `S′(z) = a − (ν/z) S(z)` at `z` in the slit plane, then `(w^ν S(w))′ = z^ν a` at `z`. -/
+/-- If $`S'(z) = a - (\nu/z) S(z)` at {lean}`z` in the slit plane, then
+$`(w^{\nu} S(w))' = z^{\nu} a` at {lean}`z`. -/
 private theorem hasDerivAt_cpow_mul_of_hasDerivAt {ν a z : ℂ} {S : ℂ → ℂ} (hz : z ∈ slitPlane)
     (hS : HasDerivAt S (a - ν / z * S z) z) : HasDerivAt (fun w => w ^ ν * S w) (z ^ ν * a) z := by
   have hz0 := slitPlane_ne_zero hz
@@ -95,20 +113,23 @@ private theorem hasDerivAt_cpow_mul_of_hasDerivAt {ν a z : ℂ} {S : ℂ → �
   field_simp
   ring
 
-/-- **DLMF 11.7.1**: the derivative of `z^ν 𝐇_ν(z)` on the slit plane is `z^ν 𝐇_{ν−1}(z)`. -/
+/-- *DLMF 11.7.1*: the derivative of $`z^{\nu} \mathbf{H}_{\nu}(z)` on the slit plane is
+$`z^{\nu} \mathbf{H}_{\nu-1}(z)`. -/
 theorem hasDerivAt_cpow_mul_struveH (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => w ^ ν * struveH ν w) (z ^ ν * struveH (ν - 1) z) z :=
   hasDerivAt_cpow_mul_of_hasDerivAt hz (hasDerivAt_struveH' ν hz)
 
-/-- **DLMF 11.7.3**: the derivative of `z^ν 𝐋_ν(z)` on the slit plane is `z^ν 𝐋_{ν−1}(z)`. -/
+/-- *DLMF 11.7.3*: the derivative of $`z^{\nu} \mathbf{L}_{\nu}(z)` on the slit plane is
+$`z^{\nu} \mathbf{L}_{\nu-1}(z)`. -/
 theorem hasDerivAt_cpow_mul_struveL (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => w ^ ν * struveL ν w) (z ^ ν * struveL (ν - 1) z) z :=
   hasDerivAt_cpow_mul_of_hasDerivAt hz (hasDerivAt_struveL' ν hz)
 
-/-- The common form of DLMF 11.7.2 and 11.7.4. Let `w^{−ν} S(w)` and `w^{−ν} T(w)` be the entire
-functions `w 2^{−ν−1} 𝐅₁₂(3/2, ν + 3/2; σ (w/2)²)` and `w² 2^{−ν−2} 𝐅₁₂(3/2, ν + 5/2; σ (w/2)²)`,
-and let `S′(w) = (ν/w) S(w) + σ T(w) + (w/2)^ν c` on the slit plane. Then
-`(w^{−ν} S(w))′ = 2^{−ν} c + σ z^{−ν} T(z)` at every `z`. -/
+/-- The common form of DLMF 11.7.2 and 11.7.4. Let $`w^{-\nu} S(w)` and $`w^{-\nu} T(w)` be the
+entire functions $`w \, 2^{-\nu-1} \mathbf{F}_{12}(3/2, \nu + 3/2; \sigma (w/2)^2)` and
+$`w^2 \, 2^{-\nu-2} \mathbf{F}_{12}(3/2, \nu + 5/2; \sigma (w/2)^2)`, and let
+$`S'(w) = (\nu/w) S(w) + \sigma T(w) + (w/2)^{\nu} c` on the slit plane. Then
+$`(w^{-\nu} S(w))' = 2^{-\nu} c + \sigma z^{-\nu} T(z)` at every {lean}`z`. -/
 private theorem hasDerivAt_cpow_neg_mul_of_hasDerivAt {ν σ c : ℂ} {S T : ℂ → ℂ}
     (hS0 : ∀ w, w ^ (-ν) * S w =
       w / 2 ^ (ν + 1) * regularizedHGFun {1} {3 / 2, ν + 3 / 2} (σ * (w / 2) ^ 2))
@@ -143,8 +164,9 @@ private theorem hasDerivAt_cpow_neg_mul_of_hasDerivAt {ν σ c : ℂ} {S T : ℂ
     ring
   rwa [heq, hT0] at key
 
-/-- **DLMF 11.7.2**: the derivative of `z^{−ν} 𝐇_ν(z)` is
-`2^{−ν}/(√π Γ(ν + 3/2)) - z^{−ν} 𝐇_{ν+1}(z)`, including on the cut and at zero. -/
+/-- *DLMF 11.7.2*: the derivative of $`z^{-\nu} \mathbf{H}_{\nu}(z)` is
+$`2^{-\nu}/(\sqrt{\pi} \Gamma(\nu + 3/2)) - z^{-\nu} \mathbf{H}_{\nu+1}(z)`, including on the cut
+and at zero. -/
 theorem hasDerivAt_cpow_neg_mul_struveH (ν z : ℂ) :
     HasDerivAt (fun w => w ^ (-ν) * struveH ν w)
       (2 ^ (-ν) / (√π * Gamma (ν + 3 / 2)) - z ^ (-ν) * struveH (ν + 1) z) z :=
@@ -153,8 +175,9 @@ theorem hasDerivAt_cpow_neg_mul_struveH (ν z : ℂ) :
     (fun w => by rw [cpow_neg_mul_struveH_add_one, neg_one_mul])
     (fun w hw => (hasDerivAt_struveH ν hw).congr_deriv (by ring)) z).congr_deriv (by ring)
 
-/-- **DLMF 11.7.4**: the derivative of `z^{−ν} 𝐋_ν(z)` is
-`2^{−ν}/(√π Γ(ν + 3/2)) + z^{−ν} 𝐋_{ν+1}(z)`, including on the cut and at zero. -/
+/-- *DLMF 11.7.4*: the derivative of $`z^{-\nu} \mathbf{L}_{\nu}(z)` is
+$`2^{-\nu}/(\sqrt{\pi} \Gamma(\nu + 3/2)) + z^{-\nu} \mathbf{L}_{\nu+1}(z)`, including on the cut
+and at zero. -/
 theorem hasDerivAt_cpow_neg_mul_struveL (ν z : ℂ) :
     HasDerivAt (fun w => w ^ (-ν) * struveL ν w)
       (2 ^ (-ν) / (√π * Gamma (ν + 3 / 2)) + z ^ (-ν) * struveL (ν + 1) z) z :=
@@ -163,8 +186,9 @@ theorem hasDerivAt_cpow_neg_mul_struveL (ν z : ℂ) :
     (fun w => by rw [cpow_neg_mul_struveL_add_one, one_mul])
     (fun w hw => (hasDerivAt_struveL ν hw).congr_deriv (by ring)) z).congr_deriv (by ring)
 
-/-- The derivative of `z^{ν+1} 𝐇_ν(z)` on the slit plane is
-`(2ν + 1) z^ν 𝐇_ν(z) − z^{ν+1} 𝐇_{ν+1}(z) + z^{2ν+1}/(2^ν √π Γ(ν + 3/2))`. -/
+/-- The derivative of $`z^{\nu+1} \mathbf{H}_{\nu}(z)` on the slit plane is
+$`(2\nu + 1) z^{\nu} \mathbf{H}_{\nu}(z) - z^{\nu+1} \mathbf{H}_{\nu+1}(z) + z^{2\nu+1}/(2^{\nu} \sqrt{\pi} \Gamma(\nu + 3/2))`.
+-/
 theorem hasDerivAt_cpow_add_one_mul_struveH (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => w ^ (ν + 1) * struveH ν w)
       ((2 * ν + 1) * (z ^ ν * struveH ν z) - z ^ (ν + 1) * struveH (ν + 1) z +
@@ -183,11 +207,12 @@ theorem hasDerivAt_cpow_add_one_mul_struveH (ν : ℂ) {z : ℂ} (hz : z ∈ sli
 
 /-! ### The integral along a segment from the origin -/
 
-/-- The segment integral `f_ν(z) = ∫₀^z t^ν 𝐇_ν(t) dt` along `[0, z]`, parametrized as `t = s z`
-with `0 ≤ s ≤ 1` and with the principal power (DLMF 11.7.5). For `Re ν > −1` the integral
-converges for every `z` (`Complex.intervalIntegrable_cpow_mul_struveH_ofReal_mul`) and is a
-complex primitive of `z^ν 𝐇_ν(z)` on the slit plane (`Complex.hasDerivAt_struveHPrimitive`);
-otherwise it may diverge, and then takes the value `0`. -/
+/-- The segment integral $`f_{\nu}(z) = \int_0^z t^{\nu} \mathbf{H}_{\nu}(t) \, dt` along $`[0, z]`,
+parametrized as $`t = s z` with $`0 \le s \le 1` and with the principal power (DLMF 11.7.5). For
+$`\operatorname{Re} \nu > -1` the integral converges for every {lean}`z`
+({forward}`Complex.intervalIntegrable_cpow_mul_struveH_ofReal_mul`) and is a complex primitive of
+$`z^{\nu} \mathbf{H}_{\nu}(z)` on the slit plane ({forward}`Complex.hasDerivAt_struveHPrimitive`);
+otherwise it may diverge, and then takes the value $`0`. -/
 def struveHPrimitive (ν z : ℂ) : ℂ :=
   z * ∫ s : ℝ in 0..1, (s * z) ^ ν * struveH ν (s * z)
 
@@ -196,12 +221,12 @@ def struveHPrimitive (ν z : ℂ) : ℂ :=
 theorem struveHPrimitive_zero (ν : ℂ) : struveHPrimitive ν 0 = 0 := by
   simp [struveHPrimitive]
 
-/-- The defining formula of `Complex.struveHPrimitive`. -/
+/-- The defining formula of {name}`Complex.struveHPrimitive`. -/
 theorem struveHPrimitive_def (ν z : ℂ) :
     struveHPrimitive ν z = z * ∫ s : ℝ in 0..1, (s * z) ^ ν * struveH ν (s * z) := (rfl)
 
-/-- Along a ray from the origin, `(s z)^κ 𝐇_μ(s z)` is the power `s^{κ+μ+1}` times a function
-that is continuous in `s`. -/
+/-- Along a ray from the origin, $`(s z)^{\kappa} \mathbf{H}_{\mu}(s z)` is the power
+$`s^{\kappa+\mu+1}` times a function that is continuous in {lean}`s`. -/
 private theorem cpow_mul_struveH_ofReal_mul (κ μ z : ℂ) {s : ℝ} (hs : 0 < s) :
     (s * z) ^ κ * struveH μ (s * z) = (s : ℂ) ^ (κ + μ + 1) *
       (z ^ κ * (z / 2) ^ (μ + 1) * regularizedHGFun {1} {3 / 2, μ + 3 / 2} (-(s * z / 2) ^ 2)) := by
@@ -218,8 +243,9 @@ private theorem continuous_struveSeries_ofReal_mul (μ z : ℂ) :
     Continuous fun s : ℝ => regularizedHGFun {1} {3 / 2, μ + 3 / 2} (-(s * z / 2) ^ 2) :=
   (differentiable_regularizedHGFun_of_card_le (by simp)).continuous.comp (by fun_prop)
 
-/-- The function `s ↦ (s z)^κ 𝐇_μ(s z)` is integrable on `[0, 1]` when `Re (κ + μ + 1) > −1`. In
-particular the integral defining `Complex.struveHPrimitive` converges for `Re ν > −1`. -/
+/-- The function $`s \mapsto (s z)^{\kappa} \mathbf{H}_{\mu}(s z)` is integrable on $`[0, 1]` when
+$`\operatorname{Re} (\kappa + \mu + 1) > -1`. In particular the integral defining
+{name}`Complex.struveHPrimitive` converges for $`\operatorname{Re} \nu > -1`. -/
 theorem intervalIntegrable_cpow_mul_struveH_ofReal_mul {κ μ : ℂ} (h : -1 < (κ + μ + 1).re)
     (z : ℂ) :
     IntervalIntegrable (fun s : ℝ => ((s : ℂ) * z) ^ κ * struveH μ (s * z)) volume 0 1 := by
@@ -232,9 +258,10 @@ theorem intervalIntegrable_cpow_mul_struveH_ofReal_mul {κ μ : ℂ} (h : -1 < (
   rw [uIoc_of_le zero_le_one] at hs
   exact (cpow_mul_struveH_ofReal_mul κ μ z hs.1).symm
 
-/-- Factoring out the powers writes the segment integral as an explicit power of `z` times the
-integral of the scalar weight `s^{2ν+1}` against an entire function of `s z`. The factorization
-holds for every `ν`; the weight is integrable on `[0, 1]` when `Re ν > −1`. -/
+/-- Factoring out the powers writes the segment integral as an explicit power of {lean}`z` times the
+integral of the scalar weight $`s^{2\nu+1}` against an entire function of $`s z`. The factorization
+holds for every {lean}`ν`; the weight is integrable on $`[0, 1]` when $`\operatorname{Re} \nu > -1`.
+-/
 private theorem struveHPrimitive_eq_mul_integral (ν z : ℂ) :
     struveHPrimitive ν z = z * (z ^ ν * (z / 2) ^ (ν + 1)) *
       ∫ s : ℝ in 0..1, (s : ℂ) ^ (ν + ν + 1) *
@@ -248,7 +275,8 @@ private theorem struveHPrimitive_eq_mul_integral (ν z : ℂ) :
   rw [cpow_mul_struveH_ofReal_mul ν ν z hs.1]
   ring
 
-/-- For `Re ν > −1`, the integral factor of `Complex.struveHPrimitive` is an entire function. -/
+/-- For $`\operatorname{Re} \nu > -1`, the integral factor of {name}`Complex.struveHPrimitive` is an
+entire function. -/
 private theorem differentiable_integral_struveSeries {ν : ℂ} (hν : -1 < ν.re) :
     Differentiable ℂ fun w : ℂ => ∫ s : ℝ in 0..1, (s : ℂ) ^ (ν + ν + 1) *
       regularizedHGFun {1} {3 / 2, ν + 3 / 2} (-(s * w / 2) ^ 2) := by
@@ -279,7 +307,8 @@ private theorem differentiable_integral_struveSeries {ν : ℂ} (hν : -1 < ν.r
   · exact Filter.Eventually.of_forall fun s w _ =>
       (differentiableAt_const _).mul ((hG (s * w)).comp w (by fun_prop)) |>.differentiableWithinAt
 
-/-- For `Re ν > −1`, the segment integral is complex differentiable on the slit plane. -/
+/-- For $`\operatorname{Re} \nu > -1`, the segment integral is complex differentiable on the slit
+plane. -/
 private theorem differentiableAt_struveHPrimitive {ν z : ℂ} (hν : -1 < ν.re)
     (hz : z ∈ slitPlane) : DifferentiableAt ℂ (struveHPrimitive ν) z := by
   have heq : struveHPrimitive ν = fun w => _ := funext (struveHPrimitive_eq_mul_integral ν)
@@ -289,8 +318,8 @@ private theorem differentiableAt_struveHPrimitive {ν z : ℂ} (hν : -1 < ν.re
       (TauCeti.div_ofReal_mem_slitPlane hz two_pos)).differentiableAt)).mul
     (differentiable_integral_struveSeries hν z)
 
-/-- **DLMF 11.7.5**: for `Re ν > −1`, the segment integral has derivative `z^ν 𝐇_ν(z)`
-on the slit plane. -/
+/-- *DLMF 11.7.5*: for $`\operatorname{Re} \nu > -1`, the segment integral has derivative
+$`z^{\nu} \mathbf{H}_{\nu}(z)` on the slit plane. -/
 theorem hasDerivAt_struveHPrimitive {ν z : ℂ} (hν : -1 < ν.re) (hz : z ∈ slitPlane) :
     HasDerivAt (struveHPrimitive ν) (z ^ ν * struveH ν z) z := by
   let f : ℝ → ℂ := fun s => (s * z) ^ ν * struveH ν (s * z)
@@ -325,9 +354,9 @@ theorem hasDerivAt_struveHPrimitive {ν z : ℂ} (hν : -1 < ν.re) (hz : z ∈ 
   simp only [ofReal_one, one_mul, smul_eq_mul, f] at heq
   exact hd.congr_deriv (mul_left_cancel₀ (slitPlane_ne_zero hz) heq)
 
-/-- On the slit plane and for `ν ≠ −1`, the function
-`−z^{ν+1} 𝐇_ν(z) + z^{2ν+2}/(2^{ν+1} (ν + 1) √π Γ(ν + 3/2))` has the derivative
-`z^{ν+1} 𝐇_{ν+1}(z) − (2ν + 1) z^ν 𝐇_ν(z)`. -/
+/-- On the slit plane and for $`\nu \ne -1`, the function
+$`-z^{\nu+1} \mathbf{H}_{\nu}(z) + z^{2\nu+2}/(2^{\nu+1} (\nu + 1) \sqrt{\pi} \Gamma(\nu + 3/2))`
+has the derivative $`z^{\nu+1} \mathbf{H}_{\nu+1}(z) - (2\nu + 1) z^{\nu} \mathbf{H}_{\nu}(z)`. -/
 theorem hasDerivAt_neg_cpow_add_one_mul_struveH_add {ν : ℂ} (hν : ν + 1 ≠ 0) {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => -(w ^ (ν + 1) * struveH ν w) +
@@ -348,7 +377,7 @@ theorem hasDerivAt_neg_cpow_add_one_mul_struveH_add {ν : ℂ} (hν : ν + 1 ≠
   rw [e]
   ring
 
-/-- The recurrence `Complex.struveHPrimitive_add_one` on the slit plane, where the segment
+/-- The recurrence {forward}`Complex.struveHPrimitive_add_one` on the slit plane, where the segment
 integrals are differentiable along the ray from the origin. -/
 private theorem struveHPrimitive_add_one_of_mem_slitPlane {ν : ℂ} (hν : -1 < ν.re) {z : ℂ}
     (hz : z ∈ slitPlane) :
@@ -402,9 +431,10 @@ private theorem struveHPrimitive_add_one_of_mem_slitPlane {ν : ℂ} (hν : -1 <
   simp only [hG] at hFTC
   linear_combination hFTC
 
-/-- **DLMF 11.7.6**: for `Re ν > −1` and every complex `z`, the segment integrals
-`f_ν(z) = ∫₀^z t^ν 𝐇_ν(t) dt` satisfy
-`f_{ν+1}(z) = (2ν + 1) f_ν(z) − z^{ν+1} 𝐇_ν(z) + z^{2ν+2}/(2^{ν+1} (ν + 1) √π Γ(ν + 3/2))`. -/
+/-- *DLMF 11.7.6*: for $`\operatorname{Re} \nu > -1` and every complex {lean}`z`, the segment
+integrals $`f_{\nu}(z) = \int_0^z t^{\nu} \mathbf{H}_{\nu}(t) \, dt` satisfy
+$`f_{\nu+1}(z) = (2\nu + 1) f_{\nu}(z) - z^{\nu+1} \mathbf{H}_{\nu}(z) + z^{2\nu+2}/(2^{\nu+1} (\nu + 1) \sqrt{\pi} \Gamma(\nu + 3/2))`.
+-/
 theorem struveHPrimitive_add_one {ν : ℂ} (hν : -1 < ν.re) (z : ℂ) :
     struveHPrimitive (ν + 1) z = (2 * ν + 1) * struveHPrimitive ν z - z ^ (ν + 1) * struveH ν z +
       z ^ (2 * ν + 2) / (2 ^ (ν + 1) * (ν + 1) * (√π * Gamma (ν + 3 / 2))) := by
@@ -449,10 +479,12 @@ theorem struveHPrimitive_add_one {ν : ℂ} (hν : -1 < ν.re) (z : ℂ) :
 
 /-! ### Products with cylinder functions -/
 
-/-- The common form of DLMF 10.22.2 and 10.43.2. Let `S₀`, `S₁` have at `z` in the slit plane
-the derivatives `S₀′ = ((ν − 1)/z) S₀ + σ S₁ + (z/2)^{ν−1}/(√π Γ(ν + ½))` and
-`S₁′ = S₀ − (ν/z) S₁`, and let `f′ = g − (ν/z) f` and `g′ = ((ν − 1)/z) g + σ f`. Then
-`√π 2^{ν−1} Γ(ν + ½) z (f S₀ − g S₁)` has the derivative `z^ν f(z)` at `z`. -/
+/-- The common form of DLMF 10.22.2 and 10.43.2. Let {lean}`S₀`, {lean}`S₁` have at {lean}`z` in the
+slit plane the derivatives
+$`S_0' = ((\nu - 1)/z) S_0 + \sigma S_1 + (z/2)^{\nu-1}/(\sqrt{\pi} \Gamma(\nu + \tfrac{1}{2}))` and
+$`S_1' = S_0 - (\nu/z) S_1`, and let $`f' = g - (\nu/z) f` and $`g' = ((\nu - 1)/z) g + \sigma f`.
+Then $`\sqrt{\pi} \, 2^{\nu-1} \Gamma(\nu + \tfrac{1}{2}) z (f S_0 - g S_1)` has the derivative
+$`z^{\nu} f(z)` at {lean}`z`. -/
 private theorem hasDerivAt_mul_sub_mul_of_hasDerivAt {ν σ : ℂ} (hν : ∀ n : ℕ, ν + 1 / 2 ≠ -n)
     {f g S₀ S₁ : ℂ → ℂ} {z : ℂ} (hz : z ∈ slitPlane) (hf : HasDerivAt f (g z - ν / z * f z) z)
     (hg : HasDerivAt g ((ν - 1) / z * g z + σ * f z) z)
@@ -477,10 +509,11 @@ private theorem hasDerivAt_mul_sub_mul_of_hasDerivAt {ν σ : ℂ} (hν : ∀ n 
   field_simp
   ring
 
-/-- **DLMF 10.22.2**: let `ν + ½ ∉ {0, −1, −2, …}` and let `f`, `g` have at `z` in the slit plane
-the derivatives `f′ = g − (ν/z) f` and `g′ = ((ν − 1)/z) g − f` of a cylinder function of order
-`ν` and of order `ν − 1`. Then `√π 2^{ν−1} Γ(ν + ½) z (f 𝐇_{ν−1} − g 𝐇_ν)` has the derivative
-`z^ν f(z)` at `z`. -/
+/-- *DLMF 10.22.2*: let $`\nu + \tfrac{1}{2} \notin \{0, -1, -2, \ldots\}` and let {lean}`f`,
+{lean}`g` have at {lean}`z` in the slit plane the derivatives $`f' = g - (\nu/z) f` and
+$`g' = ((\nu - 1)/z) g - f` of a cylinder function of order {lean}`ν` and of order $`\nu - 1`. Then
+$`\sqrt{\pi} \, 2^{\nu-1} \Gamma(\nu + \tfrac{1}{2}) z (f \mathbf{H}_{\nu-1} - g \mathbf{H}_{\nu})`
+has the derivative $`z^{\nu} f(z)` at {lean}`z`. -/
 theorem hasDerivAt_mul_struveH_sub_mul_struveH {ν : ℂ} (hν : ∀ n : ℕ, ν + 1 / 2 ≠ -n)
     {f g : ℂ → ℂ} {z : ℂ} (hz : z ∈ slitPlane) (hf : HasDerivAt f (g z - ν / z * f z) z)
     (hg : HasDerivAt g ((ν - 1) / z * g z - f z) z) :
@@ -491,9 +524,10 @@ theorem hasDerivAt_mul_struveH_sub_mul_struveH {ν : ℂ} (hν : ∀ n : ℕ, ν
       (by rw [sub_add_cancel, (by ring : ν - 1 + 3 / 2 = ν + 1 / 2)]; ring))
     (hasDerivAt_struveH' ν hz)
 
-/-- **DLMF 10.22.2** for the Bessel function of the first kind: for `ν + ½ ∉ {0, −1, −2, …}`,
-`√π 2^{ν−1} Γ(ν + ½) z (J_ν(z) 𝐇_{ν−1}(z) − J_{ν−1}(z) 𝐇_ν(z))` is a primitive of `z^ν J_ν(z)`
-on the slit plane. -/
+/-- *DLMF 10.22.2* for the Bessel function of the first kind: for
+$`\nu + \tfrac{1}{2} \notin \{0, -1, -2, \ldots\}`,
+$`\sqrt{\pi} \, 2^{\nu-1} \Gamma(\nu + \tfrac{1}{2}) z (J_{\nu}(z) \mathbf{H}_{\nu-1}(z) - J_{\nu-1}(z) \mathbf{H}_{\nu}(z))`
+is a primitive of $`z^{\nu} J_{\nu}(z)` on the slit plane. -/
 theorem hasDerivAt_besselJ_struveH {ν : ℂ} (hν : ∀ n : ℕ, ν + 1 / 2 ≠ -n) {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun z => (Real.sqrt π : ℂ) * 2 ^ (ν - 1) * Gamma (ν + 1 / 2) * z *
@@ -502,10 +536,12 @@ theorem hasDerivAt_besselJ_struveH {ν : ℂ} (hν : ∀ n : ℕ, ν + 1 / 2 ≠
   hasDerivAt_mul_struveH_sub_mul_struveH hν hz (hasDerivAt_besselJ' ν hz)
     (by simpa using hasDerivAt_besselJ (ν - 1) hz)
 
-/-- **DLMF 10.43.2**: let `ν + ½ ∉ {0, −1, −2, …}` and let `f`, `g` have at `z` in the slit plane
-the derivatives `f′ = g − (ν/z) f` and `g′ = ((ν − 1)/z) g + f` of a modified cylinder function
-of order `ν` and of order `ν − 1`. Then `√π 2^{ν−1} Γ(ν + ½) z (f 𝐋_{ν−1} − g 𝐋_ν)` has the
-derivative `z^ν f(z)` at `z`. -/
+/-- *DLMF 10.43.2*: let $`\nu + \tfrac{1}{2} \notin \{0, -1, -2, \ldots\}` and let {lean}`f`,
+{lean}`g` have at {lean}`z` in the slit plane the derivatives $`f' = g - (\nu/z) f` and
+$`g' = ((\nu - 1)/z) g + f` of a modified cylinder function of order {lean}`ν` and of order
+$`\nu - 1`. Then
+$`\sqrt{\pi} \, 2^{\nu-1} \Gamma(\nu + \tfrac{1}{2}) z (f \mathbf{L}_{\nu-1} - g \mathbf{L}_{\nu})`
+has the derivative $`z^{\nu} f(z)` at {lean}`z`. -/
 theorem hasDerivAt_mul_struveL_sub_mul_struveL {ν : ℂ} (hν : ∀ n : ℕ, ν + 1 / 2 ≠ -n)
     {f g : ℂ → ℂ} {z : ℂ} (hz : z ∈ slitPlane) (hf : HasDerivAt f (g z - ν / z * f z) z)
     (hg : HasDerivAt g ((ν - 1) / z * g z + f z) z) :
@@ -516,9 +552,10 @@ theorem hasDerivAt_mul_struveL_sub_mul_struveL {ν : ℂ} (hν : ∀ n : ℕ, ν
       (by rw [sub_add_cancel, (by ring : ν - 1 + 3 / 2 = ν + 1 / 2)]; ring))
     (hasDerivAt_struveL' ν hz)
 
-/-- **DLMF 10.43.2** for the modified Bessel function of the first kind: for
-`ν + ½ ∉ {0, −1, −2, …}`, `√π 2^{ν−1} Γ(ν + ½) z (I_ν(z) 𝐋_{ν−1}(z) − I_{ν−1}(z) 𝐋_ν(z))` is a
-primitive of `z^ν I_ν(z)` on the slit plane. -/
+/-- *DLMF 10.43.2* for the modified Bessel function of the first kind: for
+$`\nu + \tfrac{1}{2} \notin \{0, -1, -2, \ldots\}`,
+$`\sqrt{\pi} \, 2^{\nu-1} \Gamma(\nu + \tfrac{1}{2}) z (I_{\nu}(z) \mathbf{L}_{\nu-1}(z) - I_{\nu-1}(z) \mathbf{L}_{\nu}(z))`
+is a primitive of $`z^{\nu} I_{\nu}(z)` on the slit plane. -/
 theorem hasDerivAt_besselI_struveL {ν : ℂ} (hν : ∀ n : ℕ, ν + 1 / 2 ≠ -n) {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun z => (√π : ℂ) * 2 ^ (ν - 1) * Gamma (ν + 1 / 2) * z *

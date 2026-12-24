@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real powers of norms and of extended norms
 
-A weighted geometric-mean bound `‖x‖ ≤ c ‖x₀‖ ^ (1 - θ) ‖x₁‖ ^ θ`, for `c ≥ 0` and `0 ≤ θ ≤ 1`,
-holds for the norms exactly when it holds for the extended norms
-(`TauCeti.enorm_le_ofReal_mul_rpow_mul_rpow_iff`). Interpolation inequalities on the intersection
-of a compatible couple have this form, and Hölder's inequality takes them for extended norms.
+A weighted geometric-mean bound $`\|x\| \le c \|x_0\|^{1 - \theta} \|x_1\|^{\theta}`, for $`c \ge 0`
+and $`0 \le \theta \le 1`, holds for the norms exactly when it holds for the extended norms
+({forward}`TauCeti.enorm_le_ofReal_mul_rpow_mul_rpow_iff`). Interpolation inequalities on the
+intersection of a compatible couple have this form, and Hölder's inequality takes them for extended
+norms.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A weighted geometric-mean bound `‖x‖ ≤ c ‖x₀‖ ^ (1 - θ) ‖x₁‖ ^ θ`, for `c ≥ 0` and
-`0 ≤ θ ≤ 1`, holds for the extended norms exactly when it holds for the norms. -/
+/-- A weighted geometric-mean bound $`\|x\| \le c \|x_0\|^{1 - \theta} \|x_1\|^{\theta}`, for
+$`c \ge 0` and $`0 \le \theta \le 1`, holds for the extended norms exactly when it holds for the
+norms. -/
 theorem enorm_le_ofReal_mul_rpow_mul_rpow_iff {E E₀ E₁ : Type*} [SeminormedAddGroup E]
     [SeminormedAddGroup E₀] [SeminormedAddGroup E₁] {c θ : ℝ} (hc : 0 ≤ c)
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1) {x : E} {x₀ : E₀} {x₁ : E₁} :

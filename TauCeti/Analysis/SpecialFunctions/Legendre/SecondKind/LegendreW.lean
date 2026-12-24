@@ -12,31 +12,35 @@ import TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre
 import TauCeti.Analysis.SpecialFunctions.Legendre.GeneratingFunction
 import TauCeti.Analysis.SpecialFunctions.Legendre.SecondKind.Nat
 import TauCeti.RingTheory.Polynomial.ShiftedLegendre.Rodrigues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Legendre function `Q_{n+1}` in terms of the polynomial `Wₙ`
+# The Legendre function $`Q_{n+1}` in terms of the polynomial $`W_n`
 
-For `n : ℕ` the Legendre function of the second kind `Qₙ` on `(1, ∞)` (`Complex.legendreQ`,
-Heine's integral) satisfies `Q_{n+1}(x) = P_{n+1}(x) Q₀(x) - Wₙ(x)`, where
-`Q₀(x) = ½ log((x + 1)/(x - 1))` and `Wₙ` is the polynomial of degree `n` of DLMF 14.7.3
-(`TauCeti.legendreW`, defined over any field in
-`TauCeti.RingTheory.Polynomial.ShiftedLegendre.SecondKindW`).
-This is the analogue on `(1, ∞)` of DLMF 14.7.2 for the Ferrers function.
+For $`n : \mathbb{N}` the Legendre function of the second kind $`Q_n` on $`(1, \infty)`
+({name}`Complex.legendreQ`, Heine's integral) satisfies $`Q_{n+1}(x) = P_{n+1}(x) Q_0(x) - W_n(x)`,
+where $`Q_0(x) = \frac{1}{2} \log\left(\frac{x + 1}{x - 1}\right)` and $`W_n` is the polynomial of
+degree $`n` of DLMF 14.7.3 ({name}`TauCeti.legendreW`, defined over any field in
+{module}`TauCeti.RingTheory.Polynomial.ShiftedLegendre.SecondKindW`). This is the analogue on
+$`(1, \infty)` of DLMF 14.7.2 for the Ferrers function.
 
-The proof: `Wₙ` satisfies Bonnet's recurrence `(n + 3) W_{n+2} = (2n + 5) x W_{n+1} - (n + 2) Wₙ`
-with `W₀ = 1`, `W₁ = 3x/2` (`TauCeti.legendreW_succ_succ`); so does `P_{n+1} Q₀ - Q_{n+1}`, by
-the recurrences of `Pₙ` and `Qₙ` and the value `Q₁ = x Q₀ - 1`.
+The proof: $`W_n` satisfies Bonnet's recurrence
+$`(n + 3) W_{n+2} = (2n + 5) x W_{n+1} - (n + 2) W_n` with $`W_0 = 1`, $`W_1 = 3x/2`
+({name}`TauCeti.legendreW_succ_succ`); so does $`P_{n+1} Q_0 - Q_{n+1}`, by the recurrences of
+$`P_n` and $`Q_n` and the value $`Q_1 = x Q_0 - 1`.
 
 ## Main results
 
-* `Complex.legendreQ_nat_add_one_eq_legP_mul_legendreQ_zero_sub_legendreW`:
-  `Q_{n+1}(x) = P_{n+1}(x) Q₀(x) - Wₙ(x)` for `x > 1`.
+* {forward}`Complex.legendreQ_nat_add_one_eq_legP_mul_legendreQ_zero_sub_legendreW`:
+  $`Q_{n+1}(x) = P_{n+1}(x) Q_0(x) - W_n(x)` for $`x > 1`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 14.7.2–14.7.3, <https://dlmf.nist.gov/14.7>.
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., 1927, §15·31, p. 317.
-* N. N. Lebedev, *Special Functions and Their Applications*, Dover, 1972, (7.9.1)–(7.9.3), p. 185.
+* NIST Digital Library of Mathematical Functions, 14.7.2–14.7.3, {url}`https://dlmf.nist.gov/14.7`.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., 1927, §15·31, p. 317.
+* N. N. Lebedev, _Special Functions and Their Applications_, Dover, 1972, (7.9.1)–(7.9.3), p. 185.
 -/
 
 public section
@@ -45,9 +49,9 @@ open Polynomial
 
 namespace Complex
 
-/-- **The second kind of integer degree** (the analogue on `(1, ∞)` of DLMF 14.7.2).
-For `x > 1`,
-`Q_{n+1}(x) = P_{n+1}(x) Q₀(x) - Wₙ(x)`. -/
+/-- *The second kind of integer degree* (the analogue on $`(1, \infty)` of DLMF 14.7.2).
+For $`x > 1`,
+$`Q_{n+1}(x) = P_{n+1}(x) Q_0(x) - W_n(x)`. -/
 theorem legendreQ_nat_add_one_eq_legP_mul_legendreQ_zero_sub_legendreW (n : ℕ) {x : ℝ}
     (hx : 1 < x) :
     legendreQ ((n + 1 : ℕ) : ℂ) x =

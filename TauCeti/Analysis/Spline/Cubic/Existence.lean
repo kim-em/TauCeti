@@ -12,36 +12,40 @@ import TauCeti.Analysis.Calculus.Deriv.PositivePart
 import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 import TauCeti.Analysis.Spline.Cubic.Holladay
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence and uniqueness of interpolating cubic splines
 
-On breakpoints `x 0 < ⋯ < x n` with `n ≥ 1` there is, for prescribed values at the breakpoints and
-each of the natural, periodic and complete end conditions, exactly one cubic spline on `[x 0, x n]`.
+On breakpoints $`x 0 < \cdots < x n` with $`n \ge 1` there is, for prescribed values at the
+breakpoints and each of the natural, periodic and complete end conditions, exactly one cubic spline
+on $`[x(0), x(n)]`.
 
 Uniqueness follows from the minimum curvature property
-(`TauCeti.bendingEnergy_cubicSpline_le`): each of two such splines has at most the bending energy of
-the other, and equality of the energies forces them to agree. Existence follows from uniqueness by
-a dimension count. The functions `p(y) + ∑ i, c i * max (y - k i) 0 ^ 3`, with `p` a cubic
-polynomial and `k i` the `n - 1` interior breakpoints, are cubic splines and form a space of
-dimension `n + 3`. The map that sends such a function to its `n + 1` values at the breakpoints and
-its two end data is injective, hence surjective.
+({name}`TauCeti.bendingEnergy_cubicSpline_le`): each of two such splines has at most the bending
+energy of the other, and equality of the energies forces them to agree. Existence follows from
+uniqueness by a dimension count. The functions $`p(y) + \sum_i c(i) \max(y - k(i), 0)^3`, with $`p`
+a cubic polynomial and $`k(i)` the $`n - 1` interior breakpoints, are cubic splines and form a space
+of dimension $`n + 3`. The map that sends such a function to its $`n + 1` values at the breakpoints
+and its two end data is injective, hence surjective.
 
 The periodic end condition used here compares only the first two derivatives at the end points. The
-interpolant is the restriction of a periodic `C²` function if in addition the first and the last
+interpolant is the restriction of a periodic $`C^2` function if in addition the first and the last
 prescribed value are equal.
 
 ## Main statements
 
-* `TauCeti.IsCubicSpline.eqOn_of_holds`: uniqueness.
-* `TauCeti.exists_isCubicSpline`: existence.
-* `TauCeti.existsUnique_cubicSpline`: both together.
-* `TauCeti.isCubicSpline_eval_add_sum_max_zero_pow`: a cubic polynomial plus truncated cubes at the
-  interior breakpoints is a cubic spline.
+* {forward}`TauCeti.IsCubicSpline.eqOn_of_holds`: uniqueness.
+* {forward}`TauCeti.exists_isCubicSpline`: existence.
+* {forward}`TauCeti.existsUnique_cubicSpline`: both together.
+* {forward}`TauCeti.isCubicSpline_eval_add_sum_max_zero_pow`: a cubic polynomial plus truncated
+  cubes at the interior breakpoints is a cubic spline.
 
 ## References
 
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   §2.4.1–2.4.2, (2.4.1.5), p. 100, and (2.4.2.13), p. 105.
 -/
 
@@ -57,8 +61,8 @@ section Uniqueness
 
 variable {n : ℕ} {x : Fin (n + 1) → ℝ} {s₁ s₂ : ℝ → ℝ}
 
-/-- **Uniqueness of interpolating cubic splines.** Two cubic splines that agree at the breakpoints
-and satisfy the same end condition agree on `[x 0, x n]`. -/
+/-- *Uniqueness of interpolating cubic splines.* Two cubic splines that agree at the breakpoints
+and satisfy the same end condition agree on $`[x(0), x(n)]`. -/
 theorem IsCubicSpline.eqOn_of_holds (hx : StrictMono x) (h₁ : IsCubicSpline x s₁)
     (h₂ : IsCubicSpline x s₂) (hs : ∀ i, s₁ (x i) = s₂ (x i)) (e : EndCondition)
     (he₁ : e.Holds (x 0) (x (Fin.last n)) s₁) (he₂ : e.Holds (x 0) (x (Fin.last n)) s₂) :
@@ -94,8 +98,8 @@ private theorem mul_max_zero_pow_three_eq_zero (c : ℝ) {y k : ℝ} (h : y ≤ 
     c * max (y - k) 0 ^ 3 = 0 := by
   rw [max_eq_right (sub_nonpos.2 h), zero_pow three_ne_zero, mul_zero]
 
-/-- A polynomial of degree at most `3` plus a linear combination of the truncated cubes
-`max (y - k) 0 ^ 3` at the interior breakpoints `k` is a cubic spline. -/
+/-- A polynomial of degree at most $`3` plus a linear combination of the truncated cubes
+$`\max (y - k) 0^3` at the interior breakpoints $`k` is a cubic spline. -/
 theorem isCubicSpline_eval_add_sum_max_zero_pow (hx : Monotone x) {p : ℝ[X]}
     (hp : p.natDegree ≤ 3) (c : Fin K → ℝ) :
     IsCubicSpline x fun y ↦ p.eval y + ∑ i, c i * max (y - x i.succ.castSucc) 0 ^ 3 := by
@@ -122,7 +126,7 @@ theorem isCubicSpline_eval_add_sum_max_zero_pow (hx : Monotone x) {p : ℝ[X]}
       rw [mul_max_zero_pow_three_eq_zero _ hle, eval_zero]
 
 /-- The representation of a cubic spline by a cubic polynomial and truncated cubes at the interior
-breakpoints is unique: if it vanishes on `[x 0, x (K + 1)]`, all its coefficients vanish. -/
+breakpoints is unique: if it vanishes on $`[x(0), x(K + 1)]`, all its coefficients vanish. -/
 private theorem eq_zero_of_eval_add_sum_max_zero_pow_eq_zero (hx : StrictMono x) {p : ℝ[X]}
     {c : Fin K → ℝ} (h : ∀ y ∈ Icc (x 0) (x (Fin.last (K + 1))),
       p.eval y + ∑ i, c i * max (y - x i.succ.castSucc) 0 ^ 3 = 0) : p = 0 ∧ c = 0 := by
@@ -154,9 +158,10 @@ end TruncatedPower
 
 /-! ### Existence -/
 
-/-- The dimension count. Let `ℓ` be a pair of linear functionals such that a cubic spline vanishing
-at the breakpoints and under `ℓ` is `0`. Then the values at the `n + 1` breakpoints and the two
-values of `ℓ` can be prescribed, because the cubic splines form a space of dimension `n + 3`. -/
+/-- The dimension count. Let {lean}`ℓ` be a pair of linear functionals such that a cubic spline
+vanishing at the breakpoints and under {lean}`ℓ` is $`0`. Then the values at the $`n + 1`
+breakpoints and the two values of {lean}`ℓ` can be prescribed, because the cubic splines form a
+space of dimension $`n + 3`. -/
 private theorem exists_isCubicSpline_of_linearMap {n : ℕ} {x : Fin (n + 1) → ℝ} (hx : StrictMono x)
     (hn : 0 < n) (ℓ : contDiffOnSubmodule ℝ ℝ 2 (Icc (x 0) (x (Fin.last n))) →ₗ[ℝ] ℝ × ℝ)
     (hℓ : ∀ s : contDiffOnSubmodule ℝ ℝ 2 (Icc (x 0) (x (Fin.last n))), IsCubicSpline x s →
@@ -195,8 +200,8 @@ private theorem exists_isCubicSpline_of_linearMap {n : ℕ} {x : Fin (n + 1) →
 
 variable {n : ℕ} {x : Fin (n + 1) → ℝ}
 
-/-- **Existence of interpolating cubic splines.** On `n + 1` increasing breakpoints, `n ≥ 1`, there
-is a cubic spline with prescribed values at the breakpoints and a given natural, periodic or
+/-- *Existence of interpolating cubic splines.* On $`n + 1` increasing breakpoints, $`n \ge 1`,
+there is a cubic spline with prescribed values at the breakpoints and a given natural, periodic or
 complete end condition. The periodic condition concerns only the first two derivatives, so it does
 not ask that the first and the last value are equal. -/
 theorem exists_isCubicSpline (hx : StrictMono x) (hn : 0 < n) (y : Fin (n + 1) → ℝ)
@@ -240,10 +245,10 @@ theorem exists_isCubicSpline (hx : StrictMono x) (hn : 0 < n) (y : Fin (n + 1) �
       (fun s hs hsx hsd ↦ hker (.complete 0 0) (by simp) hs hsx ((hiff s 0).1 hsd)) y (α, β)
     exact ⟨s, hs, hsy, (hiff s _).1 hsd⟩
 
-/-- **Existence and uniqueness of interpolating cubic splines** (Stoer–Bulirsch, (2.4.2.13) and
-(2.4.1.5)). On `n + 1` increasing breakpoints, `n ≥ 1`, for prescribed values at the breakpoints
+/-- *Existence and uniqueness of interpolating cubic splines* (Stoer–Bulirsch, (2.4.2.13) and
+(2.4.1.5)). On $`n + 1` increasing breakpoints, $`n \ge 1`, for prescribed values at the breakpoints
 and each of the natural, periodic and complete end conditions, there is an interpolating cubic
-spline, and any two agree on `[x 0, x n]`. -/
+spline, and any two agree on $`[x(0), x(n)]`. -/
 theorem existsUnique_cubicSpline (hx : StrictMono x) (hn : 0 < n) (y : Fin (n + 1) → ℝ)
     (e : EndCondition) :
     (∃ s, IsCubicSpline x s ∧ (∀ i, s (x i) = y i) ∧ e.Holds (x 0) (x (Fin.last n)) s) ∧

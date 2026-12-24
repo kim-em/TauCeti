@@ -11,28 +11,32 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.Deriv.CompMul
 import Mathlib.Analysis.Calculus.Deriv.ZPow
 import TauCeti.Analysis.Calculus.Deriv.InvPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal polylogarithms of integer weight
 
-`TauCeti.Polylog.polylog` is the principal integer-weight polylogarithm. Weight zero is
-`z / (1 - z)`, weight one is `-Complex.log (1 - z)`, and higher weights are defined by
-logarithmic radial integrals. Negative weights are iterated Euler derivatives of weight zero.
-The logarithm in the integral uses Mathlib's principal argument, so values on the real cut
-select the lower boundary convention.
+{forward}`TauCeti.Polylog.polylog` is the principal integer-weight polylogarithm. Weight zero is
+$`z / (1 - z)`, weight one is {forward_lean}`-Complex.log (1 - z)`, and higher weights are defined
+by logarithmic radial integrals. Negative weights are iterated Euler derivatives of weight zero. The
+logarithm in the integral uses Mathlib's principal argument, so values on the real cut select the
+lower boundary convention.
 
-This file gives the defining identities, vanishing at zero, the nonpositive-weight Euler
-recursion, the action of the Euler differential operator `z ↦ z * deriv · z` on nonpositive
-weights composed with monomials `w ↦ c * w ^ k` and on finite sums of linear rescalings
-`w ↦ c * w`, and analyticity of nonpositive weights away from their pole. The value of weight one
-at 3 checks the logarithm convention. The inversion identity `mul_deriv_polylog_neg_nat_comp_inv`
-holds at the totalised pole `z = 1` too.
+This file gives the defining identities, vanishing at zero, the nonpositive-weight Euler recursion,
+the action of the Euler differential operator {lean}`fun (f : ℂ → ℂ) (z : ℂ) => z * deriv f z` on
+nonpositive weights composed with monomials $`w \mapsto c \cdot w^k` and on finite sums of linear
+rescalings $`w \mapsto c \cdot w`, and analyticity of nonpositive weights away from their pole. The
+value of weight one at 3 checks the logarithm convention. The inversion identity
+{forward (full := TauCeti.Polylog.mul_deriv_polylog_neg_nat_comp_inv)}`mul_deriv_polylog_neg_nat_comp_inv`
+holds at the totalised pole $`z = 1` too.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762,
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762,
   Astérisque 216 (1993), §1.1, (1)–(3), pp. 50–51.
-* Don Zagier, *The dilogarithm function*, in Frontiers in Number Theory, Physics,
+* Don Zagier, _The dilogarithm function_, in Frontiers in Number Theory, Physics,
   and Geometry II (2007), Part I, introduction, p. 5.
 -/
 
@@ -42,7 +46,7 @@ namespace TauCeti.Polylog
 
 /-- The principal polylogarithm in integer weight. For weights at least two, the
 logarithmic radial integral collapses the iterated radial integrals. Nonpositive
-weights are Euler derivatives of the rational function `z / (1 - z)`.
+weights are Euler derivatives of the rational function $`z / (1 - z)`.
 Values at poles are totalised and carry no regularity assertion. -/
 noncomputable def polylog : ℤ → ℂ → ℂ
   | .ofNat 0, z => z / (1 - z)
@@ -121,10 +125,10 @@ theorem analyticOnNhd_polylog_neg_nat (r : ℕ) :
   intro z hz
   exact analyticAt_polylog_neg_nat r hz
 
-/-- Under composition with an integer-exponent monomial `w ↦ c * w ^ k` away from the pole
-`c * z ^ k = 1`, the Euler differential operator `z ↦ z * deriv · z` multiplies nonpositive-weight
-polylogarithms by `k` and shifts the weight from `-r` to `-(r + 1)`. This holds at `z = 0` as well,
-where both sides vanish. -/
+/-- Under composition with an integer-exponent monomial $`w \mapsto c \cdot w^k` away from the pole
+$`c \cdot z^k = 1`, the Euler differential operator {lean}`fun (f : ℂ → ℂ) (z : ℂ) => z * deriv f z`
+multiplies nonpositive-weight polylogarithms by {lean}`k` and shifts the weight from $`-r` to
+$`-(r + 1)`. This holds at $`z = 0` as well, where both sides vanish. -/
 theorem mul_deriv_polylog_neg_nat_comp_const_mul_zpow (r : ℕ) (k : ℤ) (c : ℂ) {z : ℂ}
     (hcz : c * z ^ k ≠ 1) :
     z * deriv (fun w => polylog (-(r : ℤ)) (c * w ^ k)) z =
@@ -151,28 +155,31 @@ theorem mul_deriv_polylog_neg_nat_comp_const_mul_zpow (r : ℕ) (k : ℤ) (c : �
       _ = (k : ℂ) * (c * z ^ k * deriv (polylog (-(r : ℤ))) (c * z ^ k)) := by
         rw [hzpow]
 
-/-- Natural-exponent specialization of `mul_deriv_polylog_neg_nat_comp_const_mul_zpow`. -/
+/-- Natural-exponent specialization of {name}`mul_deriv_polylog_neg_nat_comp_const_mul_zpow`. -/
 theorem mul_deriv_polylog_neg_nat_comp_const_mul_pow (r m : ℕ) (c : ℂ) {z : ℂ}
     (hcz : c * z ^ m ≠ 1) :
     z * deriv (fun w => polylog (-(r : ℤ)) (c * w ^ m)) z =
       (m : ℂ) * polylog (-((r + 1 : ℕ) : ℤ)) (c * z ^ m) := by
   simpa using mul_deriv_polylog_neg_nat_comp_const_mul_zpow r m c (by simpa using hcz)
 
-/-- The Euler differential operator commutes with linear rescaling `w ↦ c * w`. This holds even at
-the totalised pole because `deriv` commutes unconditionally with scalar multiplication. -/
+/-- The Euler differential operator commutes with linear rescaling $`w \mapsto c \cdot w`. This
+holds even at the totalised pole because {name}`deriv` commutes unconditionally with scalar
+multiplication. -/
 theorem mul_deriv_polylog_neg_nat_comp_const_mul (r : ℕ) (c z : ℂ) :
     z * deriv (fun w => polylog (-(r : ℤ)) (c * w)) z =
       polylog (-((r + 1 : ℕ) : ℤ)) (c * z) := by
   rw [deriv_comp_mul_left, smul_eq_mul, ← mul_assoc, mul_comm z c, ← polylog_neg_nat_succ]
 
-/-- The Euler differential operator scales by `m` under `w ↦ w ^ m` away from `z ^ m = 1`. -/
+/-- The Euler differential operator scales by {lean}`m` under $`w \mapsto w^m` away from $`z^m = 1`.
+-/
 theorem mul_deriv_polylog_neg_nat_comp_pow (r m : ℕ) {z : ℂ} (hz : z ^ m ≠ 1) :
     z * deriv (fun w => polylog (-(r : ℤ)) (w ^ m)) z =
       (m : ℂ) * polylog (-((r + 1 : ℕ) : ℤ)) (z ^ m) := by
   simpa using mul_deriv_polylog_neg_nat_comp_const_mul_pow r m 1 (by simpa using hz)
 
 /-- The Euler differential operator lowers the weight of a finite sum of linearly rescaled
-polylogarithms `∑ⱼ Li_{-r}(cⱼ w)` by one, wherever no `cⱼ z` is the pole `1`. -/
+polylogarithms $`\sum_j \operatorname{Li}_{-r}(c_j w)` by one, wherever no $`c_j z` is the pole
+$`1`. -/
 theorem mul_deriv_sum_polylog_neg_nat_comp_const_mul {ι : Type*} (r : ℕ) (s : Finset ι)
     (c : ι → ℂ) {z : ℂ} (hcz : ∀ j ∈ s, c j * z ≠ 1) :
     z * deriv (fun w => ∑ j ∈ s, polylog (-(r : ℤ)) (c j * w)) z =
@@ -185,9 +192,9 @@ theorem mul_deriv_sum_polylog_neg_nat_comp_const_mul {ι : Type*} (r : ℕ) (s :
   rw [deriv_fun_sum hdiff, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ mul_deriv_polylog_neg_nat_comp_const_mul r (c j) z
 
-/-- On nonpositive weights, inversion `w ↦ w⁻¹` turns the Euler derivative of weight `-r` into
-minus weight `-(r + 1)` at the inverse point, with no exclusion at `z = 0` or at the totalised pole
-`z = 1`. -/
+/-- On nonpositive weights, inversion $`w \mapsto w^{-1}` turns the Euler derivative of weight $`-r`
+into minus weight $`-(r + 1)` at the inverse point, with no exclusion at $`z = 0` or at the
+totalised pole $`z = 1`. -/
 theorem mul_deriv_polylog_neg_nat_comp_inv (r : ℕ) (z : ℂ) :
     z * deriv (fun w => polylog (-(r : ℤ)) w⁻¹) z =
       -polylog (-((r + 1 : ℕ) : ℤ)) z⁻¹ := by
@@ -217,7 +224,7 @@ theorem polylog_zero_weight_half : polylog 0 (1 / 2) = 1 := by
   norm_num
 
 /-- On the cut, weight one uses the lower boundary value: its imaginary part
-at 3 is `-π`, not `π`. -/
+at 3 is $`-\pi`, not $`\pi`. -/
 theorem polylog_one_three :
     polylog 1 3 = -(Real.log 2 : ℂ) - Real.pi * Complex.I := by
   rw [polylog_one]

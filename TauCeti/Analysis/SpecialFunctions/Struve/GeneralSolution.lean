@@ -13,43 +13,55 @@ import TauCeti.Analysis.SpecialFunctions.Bessel.Inhomogeneous
 import TauCeti.Analysis.SpecialFunctions.Bessel.K.Equation
 import TauCeti.Analysis.SpecialFunctions.Bessel.K.SolutionSpace
 import TauCeti.Analysis.SpecialFunctions.Bessel.SolutionSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # General solutions of Struve's equations (DLMF 11.2.11–11.2.17)
 
-Struve's equation `w′′ + w′/z + (1 − ν²/z²) w = (z/2)^{ν−1}/(√π Γ(ν + ½))` (DLMF 11.2.7) has the
-particular solutions `𝐇_ν` and `𝐊_ν`, and the homogeneous Bessel equation is spanned by `J_ν`,
-`Y_ν` on the slit plane, so the holomorphic solutions on the slit plane are exactly
-`𝐇_ν + A J_ν + B Y_ν` (DLMF 11.2.11), equivalently `𝐊_ν + A J_ν + B Y_ν`,
-`𝐇_ν + A J_ν + B H⁽¹⁾_ν`, `𝐇_ν + A J_ν + B H⁽²⁾_ν` or `𝐊_ν + A H⁽¹⁾_ν + B H⁽²⁾_ν`
-(DLMF 11.2.12–11.2.15). Likewise the modified Struve equation
-`w′′ + w′/z − (1 + ν²/z²) w = (z/2)^{ν−1}/(√π Γ(ν + ½))` (DLMF 11.2.9) has the holomorphic
-solutions `𝐋_ν + A K_ν + B I_ν`, equivalently `𝐌_ν + A K_ν + B I_ν` (DLMF 11.2.16–11.2.17),
-since `K_ν`, `I_ν` span the modified Bessel equation. At `ν ∈ {−½, −3/2, …}` the right side is `0`
-and the statements describe the solutions of the homogeneous equations.
+Struve's equation
+$`w'' + w'/z + (1 - \nu^2/z^2)\, w = (z/2)^{\nu-1}/(\sqrt{\pi}\, \Gamma(\nu + \tfrac{1}{2}))` (DLMF
+11.2.7) has the particular solutions $`\mathbf{H}_{\nu}` and $`\mathbf{K}_{\nu}`, and the
+homogeneous Bessel equation is spanned by $`J_{\nu}`, $`Y_{\nu}` on the slit plane, so the
+holomorphic solutions on the slit plane are exactly $`\mathbf{H}_{\nu} + A J_{\nu} + B Y_{\nu}`
+(DLMF 11.2.11), equivalently $`\mathbf{K}_{\nu} + A J_{\nu} + B Y_{\nu}`,
+$`\mathbf{H}_{\nu} + A J_{\nu} + B H^{(1)}_{\nu}`, $`\mathbf{H}_{\nu} + A J_{\nu} + B H^{(2)}_{\nu}`
+or $`\mathbf{K}_{\nu} + A H^{(1)}_{\nu} + B H^{(2)}_{\nu}` (DLMF 11.2.12–11.2.15). Likewise the
+modified Struve equation
+$`w'' + w'/z - (1 + \nu^2/z^2)\, w = (z/2)^{\nu-1}/(\sqrt{\pi}\, \Gamma(\nu + \tfrac{1}{2}))` (DLMF
+11.2.9) has the holomorphic solutions $`\mathbf{L}_{\nu} + A K_{\nu} + B I_{\nu}`, equivalently
+$`\mathbf{M}_{\nu} + A K_{\nu} + B I_{\nu}` (DLMF 11.2.16–11.2.17), since $`K_{\nu}`, $`I_{\nu}`
+span the modified Bessel equation. At $`\nu \in \{-\tfrac{1}{2}, -\tfrac{3}{2}, \ldots\}` the right
+side is $`0` and the statements describe the solutions of the homogeneous equations.
 
 ## Main results
 
-* `Complex.struve_general_solution`: the general solution `𝐇_ν + A J_ν + B Y_ν` (DLMF 11.2.11).
-* `Complex.struve_general_solution_struveK`, `Complex.struve_general_solution_hankelH1`,
-  `Complex.struve_general_solution_hankelH2`, `Complex.struve_general_solution_struveK_hankel`:
-  the equivalent forms DLMF 11.2.12–11.2.15.
-* `Complex.modifiedStruve_general_solution`,
-  `Complex.modifiedStruve_general_solution_struveM`: the general solutions
-  `𝐋_ν + A K_ν + B I_ν` and `𝐌_ν + A K_ν + B I_ν` (DLMF 11.2.16–11.2.17).
+* {forward}`Complex.struve_general_solution`: the general solution
+  $`\mathbf{H}_{\nu} + A J_{\nu} + B Y_{\nu}` (DLMF 11.2.11).
+* {forward}`Complex.struve_general_solution_struveK`,
+  {forward}`Complex.struve_general_solution_hankelH1`,
+  {forward}`Complex.struve_general_solution_hankelH2`,
+  {forward}`Complex.struve_general_solution_struveK_hankel`: the equivalent forms DLMF
+  11.2.12–11.2.15.
+* {forward}`Complex.modifiedStruve_general_solution`,
+  {forward}`Complex.modifiedStruve_general_solution_struveM`: the general solutions
+  $`\mathbf{L}_{\nu} + A K_{\nu} + B I_{\nu}` and $`\mathbf{M}_{\nu} + A K_{\nu} + B I_{\nu}` (DLMF
+  11.2.16–11.2.17).
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Chapter 7, §15.3,
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Chapter 7, §15.3,
   pp. 276–277.
-* R. B. Dingle, *Asymptotic Expansions: Their Derivation and Interpretation*, Academic Press,
+* R. B. Dingle, _Asymptotic Expansions: Their Derivation and Interpretation_, Academic Press,
   1973, Chapter XVIII, §1, p. 371.
-* NIST *Digital Library of Mathematical Functions*, §11.2(ii), <https://dlmf.nist.gov/11.2.ii>.
+* NIST _Digital Library of Mathematical Functions_, §11.2(ii), {url}`https://dlmf.nist.gov/11.2.ii`.
 
-Adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Struve/SeriesAndEquations.lean` (`bessel_inhomogeneous_general_solution`,
-`modified_bessel_inhomogeneous_general_solution` and the `isStruveSolutionOn_iff_*` forms of
-11.2.11–11.2.17), stated with Tau Ceti's Struve, Bessel and Hankel functions.
+Adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/Struve/SeriesAndEquations.lean (the source's lemma on the general solution of the inhomogeneous
+Bessel equation, the source's lemma on the general solution of the inhomogeneous modified Bessel
+equation and the source's Struve-solution characterisation forms of 11.2.11–11.2.17), stated with
+Tau Ceti's Struve, Bessel and Hankel functions.
 -/
 
 public section
@@ -58,9 +70,10 @@ open scoped Real
 
 namespace Complex
 
-/-- **The general solution of Struve's equation** (DLMF 11.2.11): a function holomorphic on the
-slit plane solves `w′′ + w′/z + (1 − ν²/z²) w = (z/2)^{ν−1}/(√π Γ(ν + ½))` there if and only if
-it is `𝐇_ν + A J_ν + B Y_ν` for some constants `A`, `B`. -/
+/-- *The general solution of Struve's equation* (DLMF 11.2.11): a function holomorphic on the slit
+plane solves
+$`w'' + w'/z + (1 - \nu^2/z^2)\, w = (z/2)^{\nu-1}/(\sqrt{\pi}\, \Gamma(\nu + \tfrac{1}{2}))` there
+if and only if it is $`\mathbf{H}_{\nu} + A J_{\nu} + B Y_{\nu}` for some constants $`A`, $`B`. -/
 theorem struve_general_solution (ν : ℂ) (w : ℂ → ℂ) (hw : DifferentiableOn ℂ w slitPlane) :
     (∀ z ∈ slitPlane, deriv^[2] w z + deriv w z / z + (1 - ν ^ 2 / z ^ 2) * w z =
       (z / 2) ^ (ν - 1) * ((Real.sqrt π : ℂ) * Gamma (ν + 1 / 2))⁻¹) ↔
@@ -77,9 +90,9 @@ theorem struve_general_solution (ν : ℂ) (w : ℂ → ℂ) (hw : Differentiabl
       (starConvex_one_slitPlane.isPathConnected one_mem_slitPlane).isConnected.isPreconnected
       Set.Subset.rfl ν) hw
 
-/-- **The general solution of Struve's equation through `𝐊_ν`** (DLMF 11.2.12): a function
-holomorphic on the slit plane solves Struve's equation there if and only if it is
-`𝐊_ν + A J_ν + B Y_ν` for some constants `A`, `B`. -/
+/-- *The general solution of Struve's equation through $`\mathbf{K}_{\nu}`* (DLMF 11.2.12): a
+function holomorphic on the slit plane solves Struve's equation there if and only if it is
+$`\mathbf{K}_{\nu} + A J_{\nu} + B Y_{\nu}` for some constants $`A`, $`B`. -/
 theorem struve_general_solution_struveK (ν : ℂ) (w : ℂ → ℂ)
     (hw : DifferentiableOn ℂ w slitPlane) :
     (∀ z ∈ slitPlane, deriv^[2] w z + deriv w z / z + (1 - ν ^ 2 / z ^ 2) * w z =
@@ -90,9 +103,9 @@ theorem struve_general_solution_struveK (ν : ℂ) (w : ℂ → ℂ)
   · rw [h z hz, struveK_def]
     ring
 
-/-- **The general solution of Struve's equation through `H⁽¹⁾_ν`** (DLMF 11.2.13): a function
+/-- *The general solution of Struve's equation through $`H^{(1)}_{\nu}`* (DLMF 11.2.13): a function
 holomorphic on the slit plane solves Struve's equation there if and only if it is
-`𝐇_ν + A J_ν + B H⁽¹⁾_ν` for some constants `A`, `B`. -/
+$`\mathbf{H}_{\nu} + A J_{\nu} + B H^{(1)}_{\nu}` for some constants $`A`, $`B`. -/
 theorem struve_general_solution_hankelH1 (ν : ℂ) (w : ℂ → ℂ)
     (hw : DifferentiableOn ℂ w slitPlane) :
     (∀ z ∈ slitPlane, deriv^[2] w z + deriv w z / z + (1 - ν ^ 2 / z ^ 2) * w z =
@@ -106,9 +119,9 @@ theorem struve_general_solution_hankelH1 (ν : ℂ) (w : ℂ → ℂ)
   · rw [h z hz, hankelH1_def]
     ring
 
-/-- **The general solution of Struve's equation through `H⁽²⁾_ν`** (DLMF 11.2.14): a function
+/-- *The general solution of Struve's equation through $`H^{(2)}_{\nu}`* (DLMF 11.2.14): a function
 holomorphic on the slit plane solves Struve's equation there if and only if it is
-`𝐇_ν + A J_ν + B H⁽²⁾_ν` for some constants `A`, `B`. -/
+$`\mathbf{H}_{\nu} + A J_{\nu} + B H^{(2)}_{\nu}` for some constants $`A`, $`B`. -/
 theorem struve_general_solution_hankelH2 (ν : ℂ) (w : ℂ → ℂ)
     (hw : DifferentiableOn ℂ w slitPlane) :
     (∀ z ∈ slitPlane, deriv^[2] w z + deriv w z / z + (1 - ν ^ 2 / z ^ 2) * w z =
@@ -122,9 +135,9 @@ theorem struve_general_solution_hankelH2 (ν : ℂ) (w : ℂ → ℂ)
   · rw [h z hz, hankelH2_def]
     ring
 
-/-- **The general solution of Struve's equation through `𝐊_ν` and the Hankel functions**
-(DLMF 11.2.15): a function holomorphic on the slit plane solves Struve's equation there if and
-only if it is `𝐊_ν + A H⁽¹⁾_ν + B H⁽²⁾_ν` for some constants `A`, `B`. -/
+/-- *The general solution of Struve's equation through $`\mathbf{K}_{\nu}` and the Hankel functions*
+(DLMF 11.2.15): a function holomorphic on the slit plane solves Struve's equation there if and only
+if it is $`\mathbf{K}_{\nu} + A H^{(1)}_{\nu} + B H^{(2)}_{\nu}` for some constants $`A`, $`B`. -/
 theorem struve_general_solution_struveK_hankel (ν : ℂ) (w : ℂ → ℂ)
     (hw : DifferentiableOn ℂ w slitPlane) :
     (∀ z ∈ slitPlane, deriv^[2] w z + deriv w z / z + (1 - ν ^ 2 / z ^ 2) * w z =
@@ -138,9 +151,10 @@ theorem struve_general_solution_struveK_hankel (ν : ℂ) (w : ℂ → ℂ)
   · rw [h z hz, struveK_def, hankelH1_def, hankelH2_def]
     ring
 
-/-- **The general solution of the modified Struve equation** (DLMF 11.2.16): a function
-holomorphic on the slit plane solves `w′′ + w′/z − (1 + ν²/z²) w = (z/2)^{ν−1}/(√π Γ(ν + ½))`
-there if and only if it is `𝐋_ν + A K_ν + B I_ν` for some constants `A`, `B`. -/
+/-- *The general solution of the modified Struve equation* (DLMF 11.2.16): a function holomorphic on
+the slit plane solves
+$`w'' + w'/z - (1 + \nu^2/z^2)\, w = (z/2)^{\nu-1}/(\sqrt{\pi}\, \Gamma(\nu + \tfrac{1}{2}))` there
+if and only if it is $`\mathbf{L}_{\nu} + A K_{\nu} + B I_{\nu}` for some constants $`A`, $`B`. -/
 theorem modifiedStruve_general_solution (ν : ℂ) (w : ℂ → ℂ)
     (hw : DifferentiableOn ℂ w slitPlane) :
     (∀ z ∈ slitPlane, deriv^[2] w z + deriv w z / z - (1 + ν ^ 2 / z ^ 2) * w z =
@@ -162,9 +176,9 @@ theorem modifiedStruve_general_solution (ν : ℂ) (w : ℂ → ℂ)
       (starConvex_one_slitPlane.isPathConnected one_mem_slitPlane).isConnected.isPreconnected
       Set.Subset.rfl ν) hw
 
-/-- **The general solution of the modified Struve equation through `𝐌_ν`** (DLMF 11.2.17): a
-function holomorphic on the slit plane solves the modified Struve equation there if and only if
-it is `𝐌_ν + A K_ν + B I_ν` for some constants `A`, `B`. -/
+/-- *The general solution of the modified Struve equation through $`\mathbf{M}_{\nu}`* (DLMF
+11.2.17): a function holomorphic on the slit plane solves the modified Struve equation there if and
+only if it is $`\mathbf{M}_{\nu} + A K_{\nu} + B I_{\nu}` for some constants $`A`, $`B`. -/
 theorem modifiedStruve_general_solution_struveM (ν : ℂ) (w : ℂ → ℂ)
     (hw : DifferentiableOn ℂ w slitPlane) :
     (∀ z ∈ slitPlane, deriv^[2] w z + deriv w z / z - (1 + ν ^ 2 / z ^ 2) * w z =

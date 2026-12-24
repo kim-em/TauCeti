@@ -8,37 +8,41 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.SpecialFunctions.Log.TwoAdd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic growth scales
 
-Growth bounds for entire functions of order one, such as `1/Γ`, are naturally obtained in the
-shape `A r log (1 + r) + B r` with `r = ‖s‖`. The single scale `(1 + r) log (2 + r)` absorbs both
-terms for `r ≥ 0`, since `log (2 + r) ≥ log 2 ≥ 1/2`.
+Growth bounds for entire functions of order one, such as $`1/\Gamma`, are naturally obtained in the
+shape $`A r \log (1 + r) + B r` with $`r = \|s\|`. The single scale $`(1 + r) \log (2 + r)` absorbs
+both terms for $`r \ge 0`, since $`\log (2 + r) \ge \log 2 \ge 1/2`.
 
 ## Main results
 
-* `Real.mul_mul_log_one_add_add_mul_le`: for `A, B, r ≥ 0`,
-  `A r log (1 + r) + B r ≤ (A + 2 B) (1 + r) log (2 + r)`.
-* `Real.log_mul_two_mul_add_le`: for `q ≥ 1`, `r ≥ 0` and `c ≥ 1`,
-  `log (q (2 r + c)) ≤ 2 log (q (r + c))`.
-* `Real.mul_log_le_mul_log_one_add`: for `1 ≤ t` and any `p : ℝ`,
-  `p log t ≤ p log (1 + t) + |p| log 2`.
-* `Real.mul_add_two_mul_log_le`: for `c ≥ 0` and `r ≥ 1`,
-  `(c r + 2) log (c r + 2) ≤ (c + 2) (2 log (c + 2) + 1) r log (1 + r)`.
-* `Real.one_le_log_mul_add_three`: for `q ≥ 1` and `r ≥ 0`, the analytic-conductor scale
-  `log (q (r + 3))` is at least `1`.
-* `Real.log_mul_add_three_le_three_div_two_mul`: for `0 ≤ u ≤ r + 2`,
-  `log (q (u + 3)) ≤ 3 / 2 log (q (r + 3))`.
-* `Real.log_mul_add_three_le_two_mul_add_two`: for `q, r ≤ e^l` with `l ≥ 0`,
-  `log (q (r + 3)) ≤ 2 l + 2`.
+* {forward}`Real.mul_mul_log_one_add_add_mul_le`: for $`A, B, r \ge 0`,
+  $`A r \log (1 + r) + B r \le (A + 2 B) (1 + r) \log (2 + r)`.
+* {forward}`Real.log_mul_two_mul_add_le`: for $`q \ge 1`, $`r \ge 0` and $`c \ge 1`,
+  $`\log (q (2 r + c)) \le 2 \log (q (r + c))`.
+* {forward}`Real.mul_log_le_mul_log_one_add`: for $`1 \le t` and any $`p : \mathbb{R}`,
+  $`p \log t \le p \log (1 + t) + |p| \log 2`.
+* {forward}`Real.mul_add_two_mul_log_le`: for $`c \ge 0` and $`r \ge 1`,
+  $`(c r + 2) \log (c r + 2) \le (c + 2) (2 \log (c + 2) + 1) r \log (1 + r)`.
+* {forward}`Real.one_le_log_mul_add_three`: for $`q \ge 1` and $`r \ge 0`, the analytic-conductor
+  scale $`\log(q(r + 3))` is at least $`1`.
+* {forward}`Real.log_mul_add_three_le_three_div_two_mul`: for $`0 \le u \le r + 2`,
+  $`\log (q (u + 3)) \le 3 / 2 \log (q (r + 3))`.
+* {forward}`Real.log_mul_add_three_le_two_mul_add_two`: for $`q, r \le e^l` with $`l \ge 0`,
+  $`\log (q (r + 3)) \le 2 l + 2`.
 -/
 
 public section
 
 namespace Real
 
-/-- The growth scale `(1 + r) log (2 + r)` absorbs both `r log (1 + r)` and `r`. -/
+/-- The growth scale $`(1 + r) \log (2 + r)` absorbs both {lean}`r * Real.log (1 + r)` and
+{lean}`r`. -/
 theorem mul_mul_log_one_add_add_mul_le {A B r : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hr : 0 ≤ r) :
     A * r * log (1 + r) + B * r ≤ (A + 2 * B) * (1 + r) * log (2 + r) := by
   have hlog : log (1 + r) ≤ log (2 + r) := log_le_log (by linarith) (by linarith)
@@ -60,8 +64,8 @@ theorem mul_mul_log_one_add_add_mul_le {A B r : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ 
       exact add_le_add (mul_le_mul_of_nonneg_left h₁ hA) (mul_le_mul_of_nonneg_left h₂ hB)
     _ = (A + 2 * B) * (1 + r) * log (2 + r) := by ring
 
-/-- Doubling the variable inside a shifted logarithmic scale `log (q (r + c))` at most doubles the
-logarithm when `1 ≤ q`, `0 ≤ r`, and `1 ≤ c`. -/
+/-- Doubling the variable inside a shifted logarithmic scale $`\log(q(r + c))` at most doubles the
+logarithm when $`1 \le q`, $`0 \le r`, and $`1 \le c`. -/
 theorem log_mul_two_mul_add_le {q r c : ℝ} (hq : 1 ≤ q) (hr : 0 ≤ r) (hc : 1 ≤ c) :
     log (q * (2 * r + c)) ≤ 2 * log (q * (r + c)) := by
   have hsq : q * (2 * r + c) ≤ (q * (r + c)) ^ 2 := by
@@ -71,8 +75,8 @@ theorem log_mul_two_mul_add_le {q r c : ℝ} (hq : 1 ≤ q) (hr : 0 ≤ r) (hc :
       _ = (q * (r + c)) ^ 2 := (mul_pow _ _ _).symm
   exact (log_le_log (by positivity) hsq).trans_eq (by rw [log_pow, Nat.cast_ofNat])
 
-/-- For `t ≥ 1` and any real exponent `p`, replacing `log t` by `log (1 + t)` changes `p * log t`
-by at most `|p| * log 2`. -/
+/-- For $`t \ge 1` and any real exponent {lean}`p`, replacing {lean}`log t` by {lean}`log (1 + t)`
+changes {lean}`p * log t` by at most {lean}`|p| * log 2`. -/
 theorem mul_log_le_mul_log_one_add (p : ℝ) {t : ℝ} (ht : 1 ≤ t) :
     p * log t ≤ p * log (1 + t) + |p| * log 2 := by
   have ht0 : 0 < t := zero_lt_one.trans_le ht
@@ -90,8 +94,8 @@ theorem mul_log_le_mul_log_one_add (p : ℝ) {t : ℝ} (ht : 1 ≤ t) :
       exact mul_le_mul_of_nonneg_left habs (abs_nonneg p)
   linarith
 
-/-- For a nonnegative scale `c` and radius `r ≥ 1`, an affine logarithmic growth term is
-bounded by a constant depending on `c` times `r * log (1 + r)`. -/
+/-- For a nonnegative scale {lean}`c` and radius $`r \ge 1`, an affine logarithmic growth term is
+bounded by a constant depending on {lean}`c` times {lean}`r * log (1 + r)`. -/
 theorem mul_add_two_mul_log_le {c r : ℝ} (hc : 0 ≤ c) (hr : 1 ≤ r) :
     (c * r + 2) * log (c * r + 2) ≤
       (c + 2) * (2 * log (c + 2) + 1) * r * log (1 + r) := by
@@ -120,19 +124,19 @@ theorem mul_add_two_mul_log_le {c r : ℝ} (hc : 0 ≤ c) (hr : 1 ≤ r) :
     nlinarith [h]
   exact hprod
 
-/-- The scale `log (q (r + 3))` is at least `log 3` when `1 ≤ q` and `0 ≤ r`. -/
+/-- The scale $`\log(q(r + 3))` is at least {lean}`log 3` when $`1 \le q` and $`0 \le r`. -/
 theorem log_three_le_log_mul_add_three {q r : ℝ} (hq : 1 ≤ q) (hr : 0 ≤ r) :
     log 3 ≤ log (q * (r + 3)) :=
   log_le_log (by norm_num) (by nlinarith)
 
-/-- The scale `log (q (r + 3))` is at least `1` when `1 ≤ q` and `0 ≤ r`. -/
+/-- The scale $`\log(q(r + 3))` is at least $`1` when $`1 \le q` and $`0 \le r`. -/
 theorem one_le_log_mul_add_three {q r : ℝ} (hq : 1 ≤ q) (hr : 0 ≤ r) :
     1 ≤ log (q * (r + 3)) :=
   ((le_log_iff_exp_le (by norm_num)).2 exp_one_lt_three.le).trans
     (log_three_le_log_mul_add_three hq hr)
 
-/-- Moving the variable of the scale `log (q (r + 3))` by at most `2` multiplies it by at most
-`3 / 2`. -/
+/-- Moving the variable of the scale $`\log(q(r + 3))` by at most $`2` multiplies it by at most
+$`3 / 2`. -/
 theorem log_mul_add_three_le_three_div_two_mul {q r u : ℝ} (hq : 1 ≤ q) (hr : 0 ≤ r)
     (hu₀ : 0 ≤ u) (hu : u ≤ r + 2) :
     log (q * (u + 3)) ≤ 3 / 2 * log (q * (r + 3)) := by
@@ -145,8 +149,8 @@ theorem log_mul_add_three_le_three_div_two_mul {q r u : ℝ} (hq : 1 ≤ q) (hr 
     _ = log (5 / 3) + log (q * (r + 3)) := log_mul (by norm_num) (by nlinarith)
     _ ≤ 3 / 2 * log (q * (r + 3)) := by linarith
 
-/-- If `0 < q ≤ e^l` and `0 ≤ r ≤ e^l` with `0 ≤ l`, then the scale `log (q (r + 3))` is at most
-`2 l + 2`. -/
+/-- If $`0 < q \le e^l` and $`0 \le r \le e^l` with $`0 \le l`, then the scale $`\log(q(r + 3))` is
+at most {lean}`2 * l + 2`. -/
 theorem log_mul_add_three_le_two_mul_add_two {q r l : ℝ} (hl : 0 ≤ l) (hq₀ : 0 < q)
     (hq : q ≤ exp l) (hr₀ : 0 ≤ r) (hr : r ≤ exp l) :
     log (q * (r + 3)) ≤ 2 * l + 2 := by

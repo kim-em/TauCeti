@@ -13,28 +13,31 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import TauCeti.Analysis.MeanInequalities.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial Burkholder majorization
 
 The radial Burkholder function dominates the difference of powers
-`y ^ p - (max p p' - 1) ^ p * x ^ p` for nonnegative radii and `1 < p`, where
-`p' = p / (p - 1)`. This is the scalar majorization used in sharp differential
+{forward_lean}`y ^ p - (max p p' - 1) ^ p * x ^ p` for nonnegative radii and $`1 < p`, where
+$`p' = p / (p - 1)`. This is the scalar majorization used in sharp differential
 subordination inequalities for Hilbert-space martingales.
 
-Below exponent two, normalization to `x + y = 1` reduces the estimate to a
-one-variable function with its minimum at `x = (p - 1) / p`. Above two, the
-estimate is the scalar Bellman inequality for `burkholderPhi`.
+Below exponent two, normalization to $`x + y = 1` reduces the estimate to a
+one-variable function with its minimum at $`x = (p - 1) / p`. Above two, the
+estimate is the scalar Bellman inequality for {forward_lean (ns := TauCeti)}`burkholderPhi`.
 
-Continuity and an absolute bound by a constant times `x ^ p + y ^ p` also hold
-for `p ≥ 1`; they give integrability at the norms of two `Lᵖ` functions.
+Continuity and an absolute bound by a constant times $`x^p + y^p` also hold
+for $`p \ge 1`; they give integrability at the norms of two $`L^p` functions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.5, especially (4.5.18).
 * D. L. Burkholder, *Boundary value problems and sharp inequalities for martingale
-  transforms*, Ann. Probab. **12** (1984), 647–702.
+  transforms*, Ann. Probab. *12* (1984), 647–702.
 -/
 
 public section
@@ -169,8 +172,8 @@ private theorem burkholder_low_segment {p s : ℝ} (hp : 1 < p) (h₂ : p ≤ 2)
     have hc := (burkholder_low_crossing hp h₂ (ha₀.trans ht.1.le) ht.2.le).2 ht.1.le
     exact mul_nonneg hp₀.le (sub_nonneg.mpr hc)
 
-/-- The radial Burkholder function. For `p > 1` its coefficient uses the larger of
-`p` and its Hölder conjugate; its arguments are intended to be nonnegative radii. -/
+/-- The radial Burkholder function. For $`p > 1` its coefficient uses the larger of
+{lean}`p` and its Hölder conjugate; its arguments are intended to be nonnegative radii. -/
 noncomputable def burkholderU (p x y : ℝ) : ℝ :=
   p * (1 - 1 / max p (Real.conjExponent p)) ^ (p - 1) *
     (y - (max p (Real.conjExponent p) - 1) * x) * (x + y) ^ (p - 1)
@@ -220,7 +223,7 @@ theorem burkholderU_two (x y : ℝ) : burkholderU 2 x y = y ^ 2 - x ^ 2 := by
   norm_num
   ring
 
-/-- The radial Burkholder function is positively homogeneous of degree `p`. -/
+/-- The radial Burkholder function is positively homogeneous of degree {lean}`p`. -/
 theorem burkholderU_mul_mul {p c x y : ℝ} (hc : 0 ≤ c)
     (hxy : 0 ≤ x + y) :
     burkholderU p (c * x) (c * y) = c ^ p * burkholderU p x y := by
@@ -286,8 +289,8 @@ theorem rpow_sub_mul_rpow_le_burkholderU_of_le_two {p x y : ℝ} (hp : 1 < p) (h
   rw [hΦ, hxp, hyp]
   linarith
 
-/-- For `1 < p` and nonnegative radii `x`, `y`, the radial Burkholder function
-bounds the weighted power difference `y ^ p - (max p (Real.conjExponent p) - 1) ^ p * x ^ p`
+/-- For $`1 < p` and nonnegative radii {lean}`x`, {lean}`y`, the radial Burkholder function
+bounds the weighted power difference {lean}`y ^ p - (max p (Real.conjExponent p) - 1) ^ p * x ^ p`
 from above. -/
 theorem rpow_sub_mul_rpow_le_burkholderU {p x y : ℝ} (hp : 1 < p) (hx : 0 ≤ x) (hy : 0 ≤ y) :
     y ^ p - (max p (Real.conjExponent p) - 1) ^ p * x ^ p ≤ burkholderU p x y := by
@@ -297,7 +300,7 @@ theorem rpow_sub_mul_rpow_le_burkholderU {p x y : ℝ} (hp : 1 < p) (hx : 0 ≤ 
   · rw [Real.max_conjExponent_of_two_le h₂, burkholderU_of_two_le h₂]
     linarith only [mul_burkholderPhi_le h₂ hx hy]
 
-/-- For `p ≥ 1`, the radial Burkholder function is continuous, including at the origin.
+/-- For $`p \ge 1`, the radial Burkholder function is continuous, including at the origin.
 The real arguments need not be nonnegative. -/
 @[fun_prop]
 theorem continuous_burkholderU {p : ℝ} (hp : 1 ≤ p) :
@@ -305,8 +308,8 @@ theorem continuous_burkholderU {p : ℝ} (hp : 1 ≤ p) :
   simp only [burkholderU_def]
   fun_prop (disch := linarith)
 
-/-- The absolute radial Burkholder function has degree-`p` growth on nonnegative radii.
-The constant depends only on `p`; the endpoint `p = 1` is allowed. -/
+/-- The absolute radial Burkholder function has degree-{lean}`p` growth on nonnegative radii.
+The constant depends only on {lean}`p`; the endpoint $`p = 1` is allowed. -/
 theorem exists_abs_burkholderU_le {p : ℝ} (hp : 1 ≤ p) :
     ∃ C : ℝ≥0, ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
       |burkholderU p x y| ≤ C * (x ^ p + y ^ p) := by

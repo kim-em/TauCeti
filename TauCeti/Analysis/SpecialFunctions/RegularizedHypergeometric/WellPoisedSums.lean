@@ -12,60 +12,65 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.Data.Nat.Choose.Central
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The terminating Dixon, Watson and Dzrbasjan sums
 
-For `n : ℕ` and parameters in a field of characteristic zero, three terminating `₃F₂(1)` sums
-(written with `List.terminatingSum`) have closed forms:
+For $`n : \mathbb{N}` and parameters in a field of characteristic zero, three terminating
+$`{}_3F_2(1)` sums (written with {name}`List.terminatingSum`) have closed forms:
 
-* the terminating Dixon sum (DLMF 16.4.5): the sum with upper parameters `−n, b, c` and lower
-  parameters `1 − b − n, 1 − c − n` is `0` for odd `n`, and for `n = 2k` it is
-  `(2k)! (b + c + k)ₖ/(k! (b + k)ₖ (c + k)ₖ)`, provided `(b)ₙ (c)ₙ ≠ 0`;
-* the terminating Watson sum (DLMF 16.4.6 at `a = −n`): the sum with upper parameters `−n, b, c`
-  and lower parameters `(b − n + 1)/2, 2c` is `0` for odd `n`, and for `n = 2k` it is
-  `(1/2)ₖ (c + (1 − b)/2)ₖ/(((1 − b)/2)ₖ (c + 1/2)ₖ)`, provided the lower Pochhammer symbols
-  `((b − n + 1)/2)ₙ (2c)ₙ` do not vanish;
-* Dzrbasjan's sum (DLMF 16.4.8): the sum with upper parameters `−n, a, 1 − a` and lower
-  parameters `d, 1 − d − 2n` is `((a + d)/2)ₙ ((d − a + 1)/2)ₙ/((d/2)ₙ ((d + 1)/2)ₙ)`, provided
-  `(d)₂ₙ ≠ 0`.
+* the terminating Dixon sum (DLMF 16.4.5): the sum with upper parameters $`-n, b, c` and lower
+  parameters $`1 - b - n, 1 - c - n` is $`0` for odd $`n`, and for $`n = 2k` it is
+  $`(2k)! (b + c + k)_k/(k! (b + k)_k (c + k)_k)`, provided $`(b)_n (c)_n \ne 0`;
+* the terminating Watson sum (DLMF 16.4.6 at $`a = -n`): the sum with upper parameters $`-n, b, c`
+  and lower parameters $`(b - n + 1)/2, 2c` is $`0` for odd $`n`, and for $`n = 2k` it is
+  $`(1/2)_k (c + (1 - b)/2)_k/(((1 - b)/2)_k (c + 1/2)_k)`, provided the lower Pochhammer symbols
+  $`((b - n + 1)/2)_n (2c)_n` do not vanish;
+* Dzrbasjan's sum (DLMF 16.4.8): the sum with upper parameters $`-n, a, 1 - a` and lower parameters
+  $`d, 1 - d - 2n` is $`((a + d)/2)_n ((d - a + 1)/2)_n/((d/2)_n ((d + 1)/2)_n)`, provided
+  $`(d)_{2n} \ne 0`.
 
 Each follows from an identity without denominators, valid in every commutative ring, obtained by
-multiplying the sum by its lower Pochhammer symbols of length `n`.
+multiplying the sum by its lower Pochhammer symbols of length $`n`.
 
 ## Main results
 
-* `TauCeti.sum_dixon_even`, `TauCeti.sum_dixon_odd`: the polynomial form of the Dixon sum,
-  `∑_{j ≤ n} (−1)ʲ C(n, j) (b)ⱼ (b)ₙ₋ⱼ (c)ⱼ (c)ₙ₋ⱼ`.
-* `TauCeti.sum_watson_even`, `TauCeti.sum_watson_odd`: the polynomial form of the Watson sum,
-  `∑_{j ≤ n} (−1)ʲ C(n, j) (2l + n − 1)ⱼ (c)ⱼ (l + j)ₙ₋ⱼ (2c + j)ₙ₋ⱼ`.
-* `TauCeti.sum_dzrbasjan`: the polynomial form of Dzrbasjan's sum,
-  `∑_{k ≤ n} C(n, k) (a)ₖ (1 − a)ₖ (d + k)₂₍ₙ₋ₖ₎ = ∏_{i < n} (a + d + 2i) (d + 1 − a + 2i)`.
-* `List.terminatingSum_dixon_even`, `List.terminatingSum_dixon_odd`: DLMF 16.4.5.
-* `List.terminatingSum_watson_even`, `List.terminatingSum_watson_odd`: DLMF 16.4.6 at `a = −n`.
-* `List.terminatingSum_dzrbasjan`: DLMF 16.4.8.
+* {forward}`TauCeti.sum_dixon_even`, {forward}`TauCeti.sum_dixon_odd`: the polynomial form of the
+  Dixon sum, $`\sum_{j \le n} (-1)^j C(n, j) (b)_j (b)_{n-j} (c)_j (c)_{n-j}`.
+* {forward}`TauCeti.sum_watson_even`, {forward}`TauCeti.sum_watson_odd`: the polynomial form of the
+  Watson sum, $`\sum_{j \le n} (-1)^j C(n, j) (2l + n - 1)_j (c)_j (l + j)_{n-j} (2c + j)_{n-j}`.
+* {forward}`TauCeti.sum_dzrbasjan`: the polynomial form of Dzrbasjan's sum,
+  $`\sum_{k \le n} C(n, k) (a)_k (1 - a)_k (d + k)_{2(n-k)} = \prod_{i < n} (a + d + 2i) (d + 1 - a + 2i)`.
+* {forward}`List.terminatingSum_dixon_even`, {forward}`List.terminatingSum_dixon_odd`: DLMF 16.4.5.
+* {forward}`List.terminatingSum_watson_even`, {forward}`List.terminatingSum_watson_odd`: DLMF 16.4.6
+  at $`a = -n`.
+* {forward}`List.terminatingSum_dzrbasjan`: DLMF 16.4.8.
 
 ## Implementation notes
 
 The polynomial forms are proved by Wilf–Zeilberger pairs (Koepf, Ch. 6): each summand, minus a
-multiple of the summand of the shorter sum, is a difference `G(j + 1) − G(j)` of an explicit
+multiple of the summand of the shorter sum, is a difference $`G(j + 1) - G(j)` of an explicit
 certificate, so the sums satisfy a recursion in the length. The Dixon sums satisfy
-`Lₙ₊₂(b, c) = (n + 1) b c (2b + 2c + n + 2) Lₙ(b + 1, c + 1)` and the Watson sums
-`Lₙ₊₂(l, c) = −(n + 1) c (2c − 2l − n) (l + n + 1) Lₙ(l + 1, c + 1)`; the Watson sum vanishes
-for `n = 1`, which gives its odd case. (The odd Dixon sum vanishes in every ring, because the
-summands at `j` and `n − j` cancel.) The Dzrbasjan sums satisfy
-`Pₙ₊₁ = (a + d + 2n) (d + 1 − a + 2n) Pₙ`, with the certificate `whippleWZ` of
-`DLMF/GeneralizedHypergeometric/WhippleTerminating.lean` in B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0), multiplied by `(d)₂ₙ`.
-The terminating sums are related to the polynomial forms by
-`List.terminatingSum_neg_natCast_cons_mul_prod` and the reflection `(1 − x − n)ₙ = (−1)ⁿ (x)ₙ`.
+$`L_{n+2}(b, c) = (n + 1) b c (2b + 2c + n + 2) L_n(b + 1, c + 1)` and the Watson sums
+$`L_{n+2}(l, c) = -(n + 1) c (2c - 2l - n) (l + n + 1) L_n(l + 1, c + 1)`; the Watson sum vanishes
+for $`n = 1`, which gives its odd case. (The odd Dixon sum vanishes in every ring, because the
+summands at $`j` and $`n - j` cancel.) The Dzrbasjan sums satisfy
+$`P_{n+1} = (a + d + 2n) (d + 1 - a + 2n) P_n`, with the Wilf–Zeilberger certificate of the file for
+terminating Whipple sums in B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0), multiplied by $`(d)_{2n}`. The
+terminating sums are related to the polynomial forms by
+{name}`List.terminatingSum_neg_natCast_cons_mul_prod` and the reflection
+$`(1 - x - n)_n = (-1)^n (x)_n`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 16.4.5, 16.4.6 and 16.4.8,
-  <https://dlmf.nist.gov/16.4>.
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, proof of Theorem 3.4.1.
-* W. Koepf, *Hypergeometric Summation*, Example 2.6 and Table 6.2.
+* NIST _Digital Library of Mathematical Functions_, 16.4.5, 16.4.6 and 16.4.8,
+  {url}`https://dlmf.nist.gov/16.4`.
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, proof of Theorem 3.4.1.
+* W. Koepf, _Hypergeometric Summation_, Example 2.6 and Table 6.2.
 -/
 
 public section
@@ -81,9 +86,9 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- **The polynomial Dixon sum, odd length**: in every ring,
-`∑_{j ≤ 2k+1} (−1)ʲ C(2k + 1, j) (b)ⱼ (b)₂ₖ₊₁₋ⱼ (c)ⱼ (c)₂ₖ₊₁₋ⱼ = 0`, since the summands at `j` and
-`2k + 1 − j` cancel. -/
+/-- *The polynomial Dixon sum, odd length*: in every ring,
+$`\sum_{j \le 2k+1} (-1)^j C(2k + 1, j) (b)_j (b)_{2k+1-j} (c)_j (c)_{2k+1-j} = 0`, since the
+summands at $`j` and $`2k + 1 - j` cancel. -/
 theorem sum_dixon_odd (k : ℕ) (b c : R) :
     ∑ j ∈ range (2 * k + 1 + 1), (-1) ^ j * ((2 * k + 1).choose j : R) *
         (ascPochhammer R j).eval b * (ascPochhammer R (2 * k + 1 - j)).eval b *
@@ -111,7 +116,7 @@ end Ring
 
 variable {R : Type*} [CommRing R]
 
-/-- The binomial relations used by the telescoping steps at `n = m + 1 + r`. -/
+/-- The binomial relations used by the telescoping steps at $`n = m + 1 + r`. -/
 private lemma choose_wz_relations (m r : ℕ) :
     (((m + 1 + r + 1 + 1).choose (m + 1) : ℕ) : R) =
         (((m + 1 + r + 1).choose m + (m + 1 + r + 1).choose (m + 1) : ℕ) : R) ∧
@@ -139,7 +144,8 @@ private def dixonCert (n : ℕ) (b c : R) : ℕ → R
       ((ascPochhammer R (m + 1)).eval c * (ascPochhammer R (n - m)).eval (c + 1)) *
       (b * c - ((n - m : ℕ) + 1) * (b + c + m + 1))
 
-/-- One step of the recursion `n ↦ n + 2`, as a telescoping difference of `dixonCert`. -/
+/-- One step of the recursion $`n \mapsto n + 2`, as a telescoping difference of {name}`dixonCert`.
+-/
 private lemma dixon_step (n : ℕ) (b c : R) {j : ℕ} (hj : j ≤ n) :
     dixonTerm (n + 2) b c j -
         (n + 1) * b * c * (2 * b + 2 * c + n + 2) * dixonTerm n (b + 1) (c + 1) j =
@@ -172,8 +178,8 @@ private lemma dixon_step (n : ℕ) (b c : R) {j : ℕ} (hj : j ≤ n) :
       b * c * (b + r + 1) * (c + r + 1) * (b + c + m + 1) * hV +
       b * c * (b + m + 1) * (c + m + 1) * (2 * b + 2 * c + m + r + 3) * hW)
 
-/-- The last two summands of the polynomial Dixon sum of length `n + 2` cancel the boundary
-value of `dixonCert`. -/
+/-- The last two summands of the polynomial Dixon sum of length $`n + 2` cancel the boundary
+value of {name}`dixonCert`. -/
 private lemma dixonCert_add_dixonTerm (n : ℕ) (b c : R) :
     dixonCert n b c (n + 1) + dixonTerm (n + 2) b c (n + 1) + dixonTerm (n + 2) b c (n + 2) =
       0 := by
@@ -185,7 +191,7 @@ private lemma dixonCert_add_dixonTerm (n : ℕ) (b c : R) :
   ring
 
 /-- The polynomial Dixon sums satisfy
-`Lₙ₊₂(b, c) = (n + 1) b c (2b + 2c + n + 2) Lₙ(b + 1, c + 1)`. -/
+$`L_{n+2}(b, c) = (n + 1) b c (2b + 2c + n + 2) L_n(b + 1, c + 1)`. -/
 private lemma sum_dixonTerm_add_two (n : ℕ) (b c : R) :
     ∑ j ∈ range (n + 2 + 1), dixonTerm (n + 2) b c j =
       (n + 1) * b * c * (2 * b + 2 * c + n + 2) *
@@ -199,9 +205,9 @@ private lemma sum_dixonTerm_add_two (n : ℕ) (b c : R) :
   rw [sum_range_succ, sum_range_succ]
   linear_combination htel + dixonCert_add_dixonTerm n b c
 
-/-- **The polynomial Dixon sum, even length**: in every commutative ring,
-`∑_{j ≤ 2k} (−1)ʲ C(2k, j) (b)ⱼ (b)₂ₖ₋ⱼ (c)ⱼ (c)₂ₖ₋ⱼ = C(2k, k) k! (b)ₖ (c)ₖ (b + c + k)ₖ`, where
-`C(2k, k) k! = (2k)!/k!`. -/
+/-- *The polynomial Dixon sum, even length*: in every commutative ring,
+$`\sum_{j \le 2k} (-1)^j C(2k, j) (b)_j (b)_{2k-j} (c)_j (c)_{2k-j} = C(2k, k) k! (b)_k (c)_k (b + c + k)_k`,
+where $`C(2k, k)\, k! = (2k)!/k!`. -/
 theorem sum_dixon_even (k : ℕ) (b c : R) :
     ∑ j ∈ range (2 * k + 1), (-1) ^ j * ((2 * k).choose j : R) *
         (ascPochhammer R j).eval b * (ascPochhammer R (2 * k - j)).eval b *
@@ -240,7 +246,8 @@ private def watsonCert (n : ℕ) (l c : R) : ℕ → R
         (ascPochhammer R (n - m)).eval (2 * c + m + 2)) *
       ((l + 1 + n) * (2 * c - n + 2 * m))
 
-/-- One step of the recursion `n ↦ n + 2`, as a telescoping difference of `watsonCert`. -/
+/-- One step of the recursion $`n \mapsto n + 2`, as a telescoping difference of {name}`watsonCert`.
+-/
 private lemma watson_step (n : ℕ) (l c : R) {j : ℕ} (hj : j ≤ n) :
     watsonTerm (n + 2) l c j +
         (n + 1) * c * (2 * c - 2 * l - n) * (l + 1 + n) * watsonTerm n (l + 1) (c + 1) j =
@@ -285,8 +292,8 @@ private lemma watson_step (n : ℕ) (l c : R) {j : ℕ} (hj : j ≤ n) :
       c * (c + m + 1) * (l + m + r + 2) * (2 * l + 2 * m + r + 2) * (-2 * c + 2 * l + m + r + 1) *
         hW)
 
-/-- The last two summands of the polynomial Watson sum of length `n + 2` cancel the boundary
-value of `watsonCert`. -/
+/-- The last two summands of the polynomial Watson sum of length $`n + 2` cancel the boundary
+value of {name}`watsonCert`. -/
 private lemma watsonCert_add_watsonTerm (n : ℕ) (l c : R) :
     watsonCert n l c (n + 1) + watsonTerm (n + 2) l c (n + 1) + watsonTerm (n + 2) l c (n + 2) =
       0 := by
@@ -299,7 +306,7 @@ private lemma watsonCert_add_watsonTerm (n : ℕ) (l c : R) :
   ring
 
 /-- The polynomial Watson sums satisfy
-`Lₙ₊₂(l, c) = −(n + 1) c (2c − 2l − n) (l + n + 1) Lₙ(l + 1, c + 1)`. -/
+$`L_{n+2}(l, c) = -(n + 1) c (2c - 2l - n) (l + n + 1) L_n(l + 1, c + 1)`. -/
 private lemma sum_watsonTerm_add_two (n : ℕ) (l c : R) :
     ∑ j ∈ range (n + 2 + 1), watsonTerm (n + 2) l c j =
       -((n + 1) * c * (2 * c - 2 * l - n) * (l + 1 + n)) *
@@ -313,8 +320,9 @@ private lemma sum_watsonTerm_add_two (n : ℕ) (l c : R) :
   rw [sum_range_succ, sum_range_succ]
   linear_combination htel + watsonCert_add_watsonTerm n l c
 
-/-- **The polynomial Watson sum, odd length**: in every commutative ring,
-`∑_{j ≤ 2k+1} (−1)ʲ C(2k + 1, j) (2l + 2k)ⱼ (c)ⱼ (l + j)₂ₖ₊₁₋ⱼ (2c + j)₂ₖ₊₁₋ⱼ = 0`. -/
+/-- *The polynomial Watson sum, odd length*: in every commutative ring,
+$`\sum_{j \le 2k+1} (-1)^j C(2k + 1, j) (2l + 2k)_j (c)_j (l + j)_{2k+1-j} (2c + j)_{2k+1-j} = 0`.
+-/
 theorem sum_watson_odd (k : ℕ) (l c : R) :
     ∑ j ∈ range (2 * k + 1 + 1), (-1) ^ j * ((2 * k + 1).choose j : R) *
         (ascPochhammer R j).eval (2 * l + 2 * k) * (ascPochhammer R j).eval c *
@@ -336,9 +344,9 @@ theorem sum_watson_odd (k : ℕ) (l c : R) :
     simp only [watsonTerm, hu, hu'] at h
     rw [show 2 * (k + 1) + 1 = 2 * k + 1 + 2 by ring, h, ih, mul_zero]
 
-/-- **The polynomial Watson sum, even length**: in every commutative ring,
-`∑_{j ≤ 2k} (−1)ʲ C(2k, j) (2l + 2k − 1)ⱼ (c)ⱼ (l + j)₂ₖ₋ⱼ (2c + j)₂ₖ₋ⱼ
-  = C(2k, k) k! (c)ₖ (c + 1 − l − k)ₖ (1 − l − 2k)ₖ`, where `C(2k, k) k! = (2k)!/k!`. -/
+/-- *The polynomial Watson sum, even length*: in every commutative ring,
+$`\sum_{j \le 2k} (-1)^j C(2k, j) (2l + 2k - 1)_j (c)_j (l + j)_{2k-j} (2c + j)_{2k-j} = C(2k, k) k! (c)_k (c + 1 - l - k)_k (1 - l - 2k)_k`,
+where $`C(2k, k)\, k! = (2k)!/k!`. -/
 theorem sum_watson_even (k : ℕ) (l c : R) :
     ∑ j ∈ range (2 * k + 1), (-1) ^ j * ((2 * k).choose j : R) *
         (ascPochhammer R j).eval (2 * l + 2 * k - 1) * (ascPochhammer R j).eval c *
@@ -374,7 +382,8 @@ private def dzrbasjanCert (n : ℕ) (a d : R) : ℕ → R
   | 0 => 0
   | k + 1 => -((a + k) * (1 - a + k)) * dzrbasjanTerm n a d k
 
-/-- One step of the recursion `n ↦ n + 1`, as a telescoping difference of `dzrbasjanCert`. -/
+/-- One step of the recursion $`n \mapsto n + 1`, as a telescoping difference of
+{name}`dzrbasjanCert`. -/
 private lemma dzrbasjan_step (n : ℕ) (a d : R) (k : ℕ) :
     dzrbasjanTerm (n + 1) a d k - (a + d + 2 * n) * (d + 1 - a + 2 * n) * dzrbasjanTerm n a d k =
       dzrbasjanCert n a d (k + 1) - dzrbasjanCert n a d k := by
@@ -420,7 +429,7 @@ private lemma dzrbasjan_step (n : ℕ) (a d : R) (k : ℕ) :
     ((a + i) * (1 - a + i) * (d + i + 1 + 2 * r) * (d + i + 2 + 2 * r) * hP +
       2 * (a + i) * (a - i - 1) * (d + i + 2 * r + 1) * hR)
 
-/-- The polynomial Dzrbasjan sums satisfy `Pₙ₊₁ = (a + d + 2n) (d + 1 − a + 2n) Pₙ`. -/
+/-- The polynomial Dzrbasjan sums satisfy $`P_{n+1} = (a + d + 2n) (d + 1 - a + 2n) P_n`. -/
 private lemma sum_dzrbasjanTerm_succ (n : ℕ) (a d : R) :
     ∑ k ∈ range (n + 1 + 1), dzrbasjanTerm (n + 1) a d k =
       (a + d + 2 * n) * (d + 1 - a + 2 * n) * ∑ k ∈ range (n + 1), dzrbasjanTerm n a d k := by
@@ -433,8 +442,9 @@ private lemma sum_dzrbasjanTerm_succ (n : ℕ) (a d : R) :
     add_zero] at htel
   linear_combination htel
 
-/-- **The polynomial Dzrbasjan sum**: in every commutative ring,
-`∑_{k ≤ n} C(n, k) (a)ₖ (1 − a)ₖ (d + k)₂₍ₙ₋ₖ₎ = ∏_{i < n} (a + d + 2i) (d + 1 − a + 2i)`. -/
+/-- *The polynomial Dzrbasjan sum*: in every commutative ring,
+$`\sum_{k \le n} C(n, k) (a)_k (1 - a)_k (d + k)_{2(n-k)} = \prod_{i < n} (a + d + 2i) (d + 1 - a + 2i)`.
+-/
 theorem sum_dzrbasjan (n : ℕ) (a d : R) :
     ∑ k ∈ range (n + 1), (n.choose k : R) * (ascPochhammer R k).eval a *
         (ascPochhammer R k).eval (1 - a) * (ascPochhammer R (2 * (n - k))).eval (d + k) =
@@ -452,7 +462,7 @@ namespace List
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- The terminating Dixon sum, multiplied by `(b)ₙ (c)ₙ`, is the polynomial Dixon sum. -/
+/-- The terminating Dixon sum, multiplied by $`(b)_n (c)_n`, is the polynomial Dixon sum. -/
 private lemma terminatingSum_dixon_mul (n : ℕ) (b c : K) (hb : (ascPochhammer K n).eval b ≠ 0)
     (hc : (ascPochhammer K n).eval c ≠ 0) :
     terminatingSum [-(n : K), b, c] [1 - b - n, 1 - c - n] n *
@@ -475,11 +485,11 @@ private lemma terminatingSum_dixon_mul (n : ℕ) (b c : K) (hb : (ascPochhammer 
     (ascPochhammer K j).eval c * (ascPochhammer K (n - j)).eval b *
     (ascPochhammer K (n - j)).eval c) * TauCeti.neg_one_pow_mul_neg_one_pow (α := K) (n - j)
 
-/-- **The terminating Dixon sum, even length** (DLMF 16.4.5): over a field of characteristic
-zero, if `(b)₂ₖ (c)₂ₖ (1 − b − 2k)₂ₖ (1 − c − 2k)₂ₖ ≠ 0`, then
-`∑_{j ≤ 2k} (−2k)ⱼ (b)ⱼ (c)ⱼ/((1 − b − 2k)ⱼ (1 − c − 2k)ⱼ j!)
-  = (2k)! (b + c + k)ₖ/(k! (b + k)ₖ (c + k)ₖ)`.
-The hypothesis is equivalent to `(b)₂ₖ (c)₂ₖ ≠ 0`, since `(1 − x − 2k)₂ₖ = (x)₂ₖ`. -/
+/-- *The terminating Dixon sum, even length* (DLMF 16.4.5): over a field of characteristic zero, if
+$`(b)_{2k} (c)_{2k} (1 - b - 2k)_{2k} (1 - c - 2k)_{2k} \ne 0`, then
+$`\sum_{j \le 2k} (-2k)_j (b)_j (c)_j/((1 - b - 2k)_j (1 - c - 2k)_j j!) = (2k)! (b + c + k)_k/(k! (b + k)_k (c + k)_k)`.
+The hypothesis is equivalent to $`(b)_{2k} (c)_{2k} \ne 0`, since $`(1 - x - 2k)_{2k} = (x)_{2k}`.
+-/
 theorem terminatingSum_dixon_even (k : ℕ) (b c : K)
     (h : (ascPochhammer K (2 * k)).eval b * (ascPochhammer K (2 * k)).eval c *
       (ascPochhammer K (2 * k)).eval (1 - b - 2 * k) *
@@ -507,9 +517,10 @@ theorem terminatingSum_dixon_even (k : ℕ) (b c : K)
   rw [← hfac]
   linear_combination (k ! : K) * hD
 
-/-- **The terminating Dixon sum, odd length** (DLMF 16.4.5): over a field of characteristic
-zero, if `(b)₂ₖ₊₁ (c)₂ₖ₊₁ ≠ 0`, then
-`∑_{j ≤ 2k+1} (−(2k + 1))ⱼ (b)ⱼ (c)ⱼ/((1 − b − (2k + 1))ⱼ (1 − c − (2k + 1))ⱼ j!) = 0`. -/
+/-- *The terminating Dixon sum, odd length* (DLMF 16.4.5): over a field of characteristic zero, if
+$`(b)_{2k+1} (c)_{2k+1} \ne 0`, then
+$`\sum_{j \le 2k+1} (-(2k + 1))_j (b)_j (c)_j/((1 - b - (2k + 1))_j (1 - c - (2k + 1))_j j!) = 0`.
+-/
 theorem terminatingSum_dixon_odd (k : ℕ) (b c : K)
     (h : (ascPochhammer K (2 * k + 1)).eval b * (ascPochhammer K (2 * k + 1)).eval c ≠ 0) :
     terminatingSum [-(2 * k + 1 : K), b, c] [1 - b - (2 * k + 1), 1 - c - (2 * k + 1)]
@@ -520,8 +531,8 @@ theorem terminatingSum_dixon_odd (k : ℕ) (b c : K)
   push_cast at hD
   exact (mul_eq_zero.1 hD).resolve_right h
 
-/-- The terminating Watson sum with lower parameters `l, 2c`, multiplied by `(l)ₙ (2c)ₙ`, is the
-polynomial Watson sum, for `n = 2k` or `n = 2k + 1` and the upper parameter `b = 2l + n − 1`. -/
+/-- The terminating Watson sum with lower parameters $`l, 2c`, multiplied by $`(l)_n (2c)_n`, is the
+polynomial Watson sum, for $`n = 2k` or $`n = 2k + 1` and the upper parameter $`b = 2l + n - 1`. -/
 private lemma terminatingSum_watson_mul (n : ℕ) (l c : K)
     (h : (ascPochhammer K n).eval l * (ascPochhammer K n).eval (2 * c) ≠ 0) :
     terminatingSum [-(n : K), 2 * l + n - 1, c] [l, 2 * c] n *
@@ -535,11 +546,10 @@ private lemma terminatingSum_watson_mul (n : ℕ) (l c : K)
   rw [h']
   exact sum_congr rfl fun j _ => by ring
 
-/-- **The terminating Watson sum, even length** (DLMF 16.4.6 at `a = −2k`): over a field of
-characteristic zero, if `((b − 2k + 1)/2)₂ₖ (2c)₂ₖ ≠ 0`, then
-`∑_{j ≤ 2k} (−2k)ⱼ (b)ⱼ (c)ⱼ/(((b − 2k + 1)/2)ⱼ (2c)ⱼ j!)
-  = (1/2)ₖ (c + (1 − b)/2)ₖ/(((1 − b)/2)ₖ (c + 1/2)ₖ)`.
-No condition on `2c + 2k − b` is needed. -/
+/-- *The terminating Watson sum, even length* (DLMF 16.4.6 at $`a = -2k`): over a field of
+characteristic zero, if $`((b - 2k + 1)/2)_{2k} (2c)_{2k} \ne 0`, then
+$`\sum_{j \le 2k} (-2k)_j (b)_j (c)_j/(((b - 2k + 1)/2)_j (2c)_j j!) = (1/2)_k (c + (1 - b)/2)_k/(((1 - b)/2)_k (c + 1/2)_k)`.
+No condition on $`2c + 2k - b` is needed. -/
 theorem terminatingSum_watson_even (k : ℕ) (b c : K)
     (h : (ascPochhammer K (2 * k)).eval ((b - 2 * k + 1) / 2) *
       (ascPochhammer K (2 * k)).eval (2 * c) ≠ 0) :
@@ -578,9 +588,9 @@ theorem terminatingSum_watson_even (k : ℕ) (b c : K)
     (ascPochhammer K k).eval (1 - l - 2 * k) * (ascPochhammer K k).eval c *
       (hH.symm.trans hfac.symm)
 
-/-- **The terminating Watson sum, odd length** (DLMF 16.4.6 at `a = −(2k + 1)`): over a field
-of characteristic zero, if `((b − (2k + 1) + 1)/2)₂ₖ₊₁ (2c)₂ₖ₊₁ ≠ 0`, then
-`∑_{j ≤ 2k+1} (−(2k + 1))ⱼ (b)ⱼ (c)ⱼ/(((b − (2k + 1) + 1)/2)ⱼ (2c)ⱼ j!) = 0`. -/
+/-- *The terminating Watson sum, odd length* (DLMF 16.4.6 at $`a = -(2k + 1)`): over a field
+of characteristic zero, if $`((b - (2k + 1) + 1)/2)_{2k+1} (2c)_{2k+1} \ne 0`, then
+$`\sum_{j \le 2k+1} (-(2k + 1))_j (b)_j (c)_j/(((b - (2k + 1) + 1)/2)_j (2c)_j j!) = 0`. -/
 theorem terminatingSum_watson_odd (k : ℕ) (b c : K)
     (h : (ascPochhammer K (2 * k + 1)).eval ((b - (2 * k + 1) + 1) / 2) *
       (ascPochhammer K (2 * k + 1)).eval (2 * c) ≠ 0) :
@@ -594,11 +604,10 @@ theorem terminatingSum_watson_odd (k : ℕ) (b c : K)
     ← hb] at hW
   exact (mul_eq_zero.1 hW).resolve_right h
 
-/-- **Dzrbasjan's sum** (DLMF 16.4.8): over a field of characteristic zero, if `(d)₂ₙ ≠ 0`, then
-`∑_{k ≤ n} (−n)ₖ (a)ₖ (1 − a)ₖ/((d)ₖ (1 − d − 2n)ₖ k!)
-  = ((a + d)/2)ₙ ((d − a + 1)/2)ₙ/((d/2)ₙ ((d + 1)/2)ₙ)`.
-The single hypothesis suffices, since `(1 − d − 2n)ₙ = (−1)ⁿ (d + n)ₙ` and
-`(d/2)ₙ ((d + 1)/2)ₙ = (d)₂ₙ/4ⁿ`. -/
+/-- *Dzrbasjan's sum* (DLMF 16.4.8): over a field of characteristic zero, if $`(d)_{2n} \ne 0`, then
+$`\sum_{k \le n} (-n)_k (a)_k (1 - a)_k/((d)_k (1 - d - 2n)_k k!) = ((a + d)/2)_n ((d - a + 1)/2)_n/((d/2)_n ((d + 1)/2)_n)`.
+The single hypothesis suffices, since $`(1 - d - 2n)_n = (-1)^n (d + n)_n` and
+$`(d/2)_n ((d + 1)/2)_n = (d)_{2n}/4^n`. -/
 theorem terminatingSum_dzrbasjan (n : ℕ) (a d : K)
     (hd : (ascPochhammer K (2 * n)).eval d ≠ 0) :
     terminatingSum [-(n : K), a, 1 - a] [d, 1 - d - 2 * n] n =

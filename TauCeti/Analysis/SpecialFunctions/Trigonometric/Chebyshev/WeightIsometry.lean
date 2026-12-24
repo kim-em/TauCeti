@@ -10,39 +10,46 @@ public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Envelope
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.HilbertBasis
 public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 public import TauCeti.MeasureTheory.Function.WeightL2Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two Chebyshev normalizations are images of one another
 
 The Chebyshev polynomials come in two normalizations: the bare polynomials as a basis of the
-*weighted measure*, and their `√w`-envelopes as a basis of the *reference measure*. These are
-`TauCeti.chebyshevTHilbertBasis` on `Polynomial.Chebyshev.measureT` and
-`TauCeti.chebyshevTEnvelopeHilbertBasis` on `volume.restrict (Set.Ioc (-1) 1)`. Both are assembled
-from the same bridge.
+_weighted measure_, and their $`\sqrt{w}`-envelopes as a basis of the _reference measure_. These are
+{name}`TauCeti.chebyshevTHilbertBasis` on {name}`Polynomial.Chebyshev.measureT` and
+{name}`TauCeti.chebyshevTEnvelopeHilbertBasis` on
+{lean}`MeasureTheory.volume.restrict (Set.Ioc (-1 : ℝ) 1)`. Both are assembled from the same bridge.
 
-This file proves that they are the *same* basis seen through the weight-change isometry. The
+This file proves that they are the _same_ basis seen through the weight-change isometry. The
 Gaussian instance of the same statement
-(`TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis`) has to carry the dilation `u = x√2`,
-because the Hermite functions are built on a rescaled argument; the Chebyshev `Tₙ` are not, so here
-the identification is exact and can be stated at the level of bases rather than of individual
-vectors.
+({name (scope := "TauCeti.Probability.Distributions.Gaussian.Hermite.Basis")}`TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis`)
+has to carry the dilation $`u = x\sqrt{2}`, because the Hermite functions are built on a rescaled
+argument; the Chebyshev $`T_n` are not, so here the identification is exact and can be stated at the
+level of bases rather than of individual vectors.
 
-The isometry rests on the measure identity `measureT = w · (volume|_{(-1,1]})`, recorded as
-`TauCeti.chebyshevMeasureT_eq_withDensity` with the rest of the Chebyshev measure API in
-`TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Measure`: transporting `L²(measureT)`
-along it and then applying `TauCeti.weightL2Isometry` gives `TauCeti.chebyshevWeightL2Isometry`.
+The isometry rests on the measure identity
+$`\operatorname{measureT} = w \cdot (\operatorname{volume}|_{(-1,1]})`, recorded as
+{name}`TauCeti.chebyshevMeasureT_eq_withDensity` with the rest of the Chebyshev measure API in
+{module}`TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Measure`: transporting
+$`L^2(\operatorname{measureT})` along it and then applying {name}`TauCeti.weightL2Isometry` gives
+{forward}`TauCeti.chebyshevWeightL2Isometry`.
 
 ## Main statements
 
-* `TauCeti.chebyshevWeightL2Isometry` — the resulting isometry
-  `L²(measureT) ≃ₗᵢ[𝕜] L²((-1, 1]; dx)`, multiplication by `√w`.
-* `TauCeti.chebyshevWeightL2Isometry_normalizedChebyshevTLp` — it carries the normalized mode
-  `Tₙ/√cₙ` to the envelope function `τₙ`, with no dilation and no change of normalization.
-* `TauCeti.chebyshevTHilbertBasis_mapₗᵢ` and
-  `TauCeti.chebyshevTEnvelopeHilbertBasis_mapₗᵢ_symm` — the two named Chebyshev Hilbert bases are
-  `HilbertBasis.mapₗᵢ`-images of one another under that isometry.
-* `TauCeti.repr_chebyshevWeightL2Isometry` — hence a function and its `√w`-envelope have
-  the *same* Chebyshev coefficients, so a Chebyshev expansion may be computed in whichever
+* {forward}`TauCeti.chebyshevWeightL2Isometry` — the resulting isometry (a $`\Bbbk`-linear isometric
+  equivalence from $`L^2(\operatorname{measureT})` to $`L^2((-1, 1]; dx)`), multiplication by
+  $`\sqrt{w}`.
+* {forward}`TauCeti.chebyshevWeightL2Isometry_normalizedChebyshevTLp` — it carries the normalized
+  mode $`T_n/\sqrt{c}_n` to the envelope function $`\tau_n`, with no dilation and no change of
+  normalization.
+* {forward}`TauCeti.chebyshevTHilbertBasis_mapₗᵢ` and
+  {forward}`TauCeti.chebyshevTEnvelopeHilbertBasis_mapₗᵢ_symm` — the two named Chebyshev Hilbert
+  bases are {name}`HilbertBasis.mapₗᵢ`-images of one another under that isometry.
+* {forward}`TauCeti.repr_chebyshevWeightL2Isometry` — hence a function and its $`\sqrt{w}`-envelope
+  have the _same_ Chebyshev coefficients, so a Chebyshev expansion may be computed in whichever
   normalization is convenient.
 -/
 
@@ -58,21 +65,23 @@ section Isometry
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- **The Chebyshev weight-change isometry** `L²(measureT) ≃ₗᵢ[𝕜] L²((-1, 1]; dx)`: multiplication
-by `√w = (1-x²)^{-1/4}`.
+/-- *The Chebyshev weight-change isometry* (a $`\Bbbk`-linear isometric equivalence from
+$`L^2(\operatorname{measureT})` to $`L^2((-1, 1]; dx)`): multiplication by
+$`\sqrt{w} = (1-x^2)^{-1/4}`.
 
-This is `TauCeti.weightL2Isometry` at `μ = volume.restrict (Set.Ioc (-1) 1)` and
-`w x = (1-x²)^{-1/2}`, precomposed with the transport of `L²(measureT)` along
-`TauCeti.chebyshevMeasureT_eq_withDensity`. It is an equivalence, rather than merely an isometric
-embedding, because the weight is almost everywhere positive on `(-1, 1]`. -/
+This is {name}`TauCeti.weightL2Isometry` at $`\mu` =
+{lean}`MeasureTheory.volume.restrict (Set.Ioc (-1 : ℝ) 1)` and $`w x = (1-x^2)^{-1/2}`, precomposed
+with the transport of $`L^2(\operatorname{measureT})` along
+{name}`TauCeti.chebyshevMeasureT_eq_withDensity`. It is an equivalence, rather than merely an
+isometric embedding, because the weight is almost everywhere positive on $`(-1, 1]`. -/
 noncomputable def chebyshevWeightL2Isometry :
     Lp 𝕜 2 (measureT : Measure ℝ) ≃ₗᵢ[𝕜] Lp 𝕜 2 (volume.restrict (Set.Ioc (-1 : ℝ) 1)) :=
   (castLpₗᵢ (𝕜 := 𝕜) chebyshevMeasureT_eq_withDensity).trans
     (weightL2Isometry 𝕜 (volume.restrict (Set.Ioc (-1 : ℝ) 1)) (fun x => √(1 - x ^ 2)⁻¹)
       ae_zero_lt_chebyshevWeight measurable_chebyshevWeight.aemeasurable)
 
-/-- The forward isometry multiplies a representative by `√w = (1-x²)^{-1/4}`. Without this pin the
-definition would only assert that the two `L²` spaces are abstractly isometric. -/
+/-- The forward isometry multiplies a representative by $`\sqrt{w} = (1-x^2)^{-1/4}`. Without this
+pin the definition would only assert that the two $`L^2` spaces are abstractly isometric. -/
 theorem coeFn_chebyshevWeightL2Isometry (f : Lp 𝕜 2 (measureT : Measure ℝ)) :
     ⇑(chebyshevWeightL2Isometry 𝕜 f) =ᵐ[volume.restrict (Set.Ioc (-1 : ℝ) 1)]
       fun x => √(√(1 - x ^ 2)⁻¹) • (f : ℝ → 𝕜) x := by
@@ -84,7 +93,7 @@ theorem coeFn_chebyshevWeightL2Isometry (f : Lp 𝕜 2 (measureT : Measure ℝ))
   refine (coeFn_weightL2Isometry 𝕜 _ _ _ _ _).trans (Filter.Eventually.of_forall fun x => ?_)
   simp only [coeFn_castLpₗᵢ]
 
-/-- The inverse isometry divides a representative by `√w`. -/
+/-- The inverse isometry divides a representative by $`\sqrt{w}`. -/
 theorem coeFn_chebyshevWeightL2Isometry_symm (g : Lp 𝕜 2 (volume.restrict (Set.Ioc (-1 : ℝ) 1))) :
     ⇑((chebyshevWeightL2Isometry 𝕜).symm g) =ᵐ[volume.restrict (Set.Ioc (-1 : ℝ) 1)]
       fun x => (√(√(1 - x ^ 2)⁻¹))⁻¹ • (g : ℝ → 𝕜) x := by
@@ -100,9 +109,9 @@ theorem coeFn_chebyshevWeightL2Isometry_symm (g : Lp 𝕜 2 (volume.restrict (Se
 
 /-! ## The two bases -/
 
-/-- **The isometry carries the normalized Chebyshev mode to the envelope function.**
-`√w · (Tₙ/√cₙ) = τₙ`: the weight moves from the measure into the function, and nothing else
-changes — no dilation of the argument and no change of normalizing constant. -/
+/-- *The isometry carries the normalized Chebyshev mode to the envelope function.*
+$`\sqrt{w} \cdot (T_n/\sqrt{c}_n) = \tau_n`: the weight moves from the measure into the function,
+and nothing else changes — no dilation of the argument and no change of normalizing constant. -/
 @[simp]
 theorem chebyshevWeightL2Isometry_normalizedChebyshevTLp (n : ℕ) :
     chebyshevWeightL2Isometry 𝕜 (normalizedChebyshevTLp 𝕜 n) = chebyshevTEnvelopeLp 𝕜 n := by
@@ -113,13 +122,14 @@ theorem chebyshevWeightL2Isometry_normalizedChebyshevTLp (n : ℕ) :
     coeFn_chebyshevTEnvelopeLp 𝕜 n] with x hiso hmode henv
   rw [hiso, hmode, henv, Algebra.smul_def, ← map_mul, chebyshevTEnvelope_def, mul_comm]
 
-/-- **The two Chebyshev bases are the same basis in two normalizations.** Transporting the
-bare-polynomial basis of `L²(measureT)` across the weight-change isometry gives exactly the envelope
-basis of `L²((-1, 1]; dx)`.
+/-- *The two Chebyshev bases are the same basis in two normalizations.* Transporting the
+bare-polynomial basis of $`L^2(\operatorname{measureT})` across the weight-change isometry gives
+exactly the envelope basis of $`L^2((-1, 1]; dx)`.
 
-Unlike the Gaussian instance `TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis`, this
-needs no dilation, so it is an equality of bases rather than of individual vectors up to a change of
-variables. -/
+Unlike the Gaussian instance
+{name (scope := "TauCeti.Probability.Distributions.Gaussian.Hermite.Basis")}`TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis`,
+this needs no dilation, so it is an equality of bases rather than of individual vectors up to a
+change of variables. -/
 @[simp]
 theorem chebyshevTHilbertBasis_mapₗᵢ :
     (chebyshevTHilbertBasis 𝕜).mapₗᵢ (chebyshevWeightL2Isometry 𝕜)
@@ -128,8 +138,8 @@ theorem chebyshevTHilbertBasis_mapₗᵢ :
   rw [HilbertBasis.coe_mapₗᵢ, coe_chebyshevTHilbertBasis, coe_chebyshevTEnvelopeHilbertBasis]
   exact funext fun n => chebyshevWeightL2Isometry_normalizedChebyshevTLp 𝕜 n
 
-/-- The reverse transport: dividing the envelope basis by `√w` returns the bare-polynomial basis of
-`L²(measureT)`. -/
+/-- The reverse transport: dividing the envelope basis by $`\sqrt{w}` returns the bare-polynomial
+basis of $`L^2(\operatorname{measureT})`. -/
 @[simp]
 theorem chebyshevTEnvelopeHilbertBasis_mapₗᵢ_symm :
     (chebyshevTEnvelopeHilbertBasis 𝕜).mapₗᵢ (chebyshevWeightL2Isometry 𝕜).symm
@@ -138,19 +148,19 @@ theorem chebyshevTEnvelopeHilbertBasis_mapₗᵢ_symm :
 
 /-! ## Consequences for coefficients -/
 
-/-- **A function and its `√w`-envelope have the same Chebyshev coefficients.** The coordinates of
-`√w · f` in the envelope basis of `L²((-1, 1]; dx)` are the coordinates of `f` in the
-bare-polynomial basis of `L²(measureT)`, so a Chebyshev expansion may be computed in whichever
-normalization is convenient. -/
+/-- *A function and its $`\sqrt{w}`-envelope have the same Chebyshev coefficients.* The coordinates
+of $`\sqrt{w} \cdot f` in the envelope basis of $`L^2((-1, 1]; dx)` are the coordinates of {lean}`f`
+in the bare-polynomial basis of $`L^2(\operatorname{measureT})`, so a Chebyshev expansion may be
+computed in whichever normalization is convenient. -/
 theorem repr_chebyshevWeightL2Isometry (f : Lp 𝕜 2 (measureT : Measure ℝ)) :
     (chebyshevTEnvelopeHilbertBasis 𝕜).repr (chebyshevWeightL2Isometry 𝕜 f)
       = (chebyshevTHilbertBasis 𝕜).repr f := by
   rw [← chebyshevTHilbertBasis_mapₗᵢ, HilbertBasis.repr_mapₗᵢ,
     LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.symm_apply_apply]
 
-/-- The individual coefficient form of `TauCeti.repr_chebyshevWeightL2Isometry`: pairing
-the envelope function `τₙ` against `√w · f` in `L²(dx)` is pairing the normalized mode `Tₙ/√cₙ`
-against `f` in `L²(measureT)`. -/
+/-- The individual coefficient form of {name}`TauCeti.repr_chebyshevWeightL2Isometry`: pairing the
+envelope function $`\tau_n` against $`\sqrt{w} \cdot f` in $`L^2(dx)` is pairing the normalized mode
+$`T_n/\sqrt{c}_n` against {lean}`f` in $`L^2(\operatorname{measureT})`. -/
 theorem inner_chebyshevTEnvelopeLp_chebyshevWeightL2Isometry (n : ℕ)
     (f : Lp 𝕜 2 (measureT : Measure ℝ)) :
     inner 𝕜 (chebyshevTEnvelopeLp 𝕜 n) (chebyshevWeightL2Isometry 𝕜 f)

@@ -12,32 +12,38 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth approximation of the absolute value
 
-For a real parameter `η`, the function `TauCeti.smoothAbs η : t ↦ √(t ^ 2 + η ^ 2) - η` is the
-absolute value for `η = 0` and is smooth for `η ≠ 0`, with derivative `t / √(t ^ 2 + η ^ 2)`
-wherever `t ^ 2 + η ^ 2 ≠ 0` (and absolute value at most `1` everywhere). For `η ≥ 0` it vanishes
-at `0`, lies between `0` and `|t|`, and is within `η` of `|t|`.
+For a real parameter $`\eta`, the function {forward_lean}`TauCeti.smoothAbs η`, that is
+$`t \mapsto \sqrt{t^2 + \eta^2} - \eta`, is the absolute value for $`\eta = 0` and is smooth
+for $`\eta \ne 0`, with derivative
+$`t / \sqrt{t^2 + \eta^2}` wherever $`t^2 + \eta^2 \ne 0` (and absolute value at most $`1`
+everywhere). For $`\eta \ge 0` it vanishes at $`0`, lies between $`0` and $`|t|`, and is within
+$`\eta` of $`|t|`.
 
-Composing a smooth function `u` with `smoothAbs η` for `η > 0` gives smooth functions converging
-uniformly to `|u|` as `η → 0⁺`, with pointwise gradients
-`|∇(smoothAbs η ∘ u)| ≤ |∇u|`. This shows that `|u|` lies in a Sobolev space defined as a
-completion of smooth functions, with no larger energy than `u`.
+Composing a smooth function $`u` with {forward_lean (ns := TauCeti)}`smoothAbs η` for $`\eta > 0`
+gives smooth functions converging uniformly to $`|u|` as $`\eta \to 0^+`, with pointwise gradients
+$`|\nabla(\operatorname{smoothAbs}(\eta) \circ u)| \le |\nabla u|`. This shows that $`|u|` lies in a
+Sobolev space defined as a completion of smooth functions, with no larger energy than $`u`.
 
 ## Main declarations
 
-* `TauCeti.smoothAbs`: the function `t ↦ √(t ^ 2 + η ^ 2) - η`.
-* `TauCeti.contDiff_smoothAbs`: its smoothness for `η ≠ 0`.
-* `TauCeti.hasDerivAt_smoothAbs`, `TauCeti.deriv_smoothAbs`: its derivative wherever
-  `t ^ 2 + η ^ 2 ≠ 0`, and the unconditional `deriv` formula.
-* `TauCeti.deriv_deriv_smoothAbs_nonneg`: its second derivative is nonnegative.
-* `TauCeti.abs_deriv_smoothAbs_le_one`, `TauCeti.lipschitzWith_smoothAbs`: derivative and
-  Lipschitz bounds by `1`.
-* `TauCeti.abs_smoothAbs_sub_abs_le`: `smoothAbs η` is within `η` of the absolute value for `η ≥ 0`.
-* `TauCeti.smoothPosPart`: the corresponding approximation of the positive part, positive and
-  smooth for nonzero parameters, with absolute derivative bounded by one.
+* {forward}`TauCeti.smoothAbs`: the function $`t \mapsto \sqrt{t^2 + \eta^2} - \eta`.
+* {forward}`TauCeti.contDiff_smoothAbs`: its smoothness for $`\eta \ne 0`.
+* {forward}`TauCeti.hasDerivAt_smoothAbs`, {forward}`TauCeti.deriv_smoothAbs`: its derivative
+  wherever $`t^2 + \eta^2 \ne 0`, and the unconditional {name}`deriv` formula.
+* {forward}`TauCeti.deriv_deriv_smoothAbs_nonneg`: its second derivative is nonnegative.
+* {forward}`TauCeti.abs_deriv_smoothAbs_le_one`, {forward}`TauCeti.lipschitzWith_smoothAbs`:
+  derivative and Lipschitz bounds by $`1`.
+* {forward}`TauCeti.abs_smoothAbs_sub_abs_le`: {forward_lean (ns := TauCeti)}`smoothAbs η` is within
+  $`\eta` of the absolute value for $`\eta \ge 0`.
+* {forward}`TauCeti.smoothPosPart`: the corresponding approximation of the positive part, positive
+  and smooth for nonzero parameters, with absolute derivative bounded by one.
 -/
 
 public section
@@ -46,7 +52,8 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The function `t ↦ √(t ^ 2 + η ^ 2) - η`, a smooth approximation of `|t|` for small `η ≠ 0`. -/
+/-- The function $`t \mapsto \sqrt{t^2 + \eta^2} - \eta`, a smooth approximation of $`|t|` for small
+$`\eta \ne 0`. -/
 def smoothAbs (η t : ℝ) : ℝ := √(t ^ 2 + η ^ 2) - η
 
 theorem smoothAbs_def (η t : ℝ) : smoothAbs η t = √(t ^ 2 + η ^ 2) - η := by
@@ -62,12 +69,14 @@ theorem smoothAbs_zero_left (t : ℝ) : smoothAbs 0 t = |t| := by
 theorem smoothAbs_zero_right {η : ℝ} (hη : 0 ≤ η) : smoothAbs η 0 = 0 := by
   simp [smoothAbs, Real.sqrt_sq hη]
 
-/-- For `η ≠ 0`, `smoothAbs η` is `C^n` for every order, including `∞` and `ω`. -/
+/-- For $`\eta \ne 0`, {lean}`smoothAbs η` is $`C^n` for every order, including $`\infty` and
+$`\omega`. -/
 @[fun_prop]
 theorem contDiff_smoothAbs {η : ℝ} (hη : η ≠ 0) {n : WithTop ℕ∞} : ContDiff ℝ n (smoothAbs η) :=
   ((contDiff_id.pow 2).add contDiff_const).sqrt (fun t ↦ by positivity) |>.sub contDiff_const
 
-/-- Wherever `t² + η² ≠ 0`, the derivative of `smoothAbs η` at `t` is `t / √(t² + η²)`. -/
+/-- Wherever $`t^2 + \eta^2 \ne 0`, the derivative of {lean}`smoothAbs η` at {lean}`t` is
+$`t / \sqrt{t^2 + \eta^2}`. -/
 theorem hasDerivAt_smoothAbs (η t : ℝ) (h : t ^ 2 + η ^ 2 ≠ 0) :
     HasDerivAt (smoothAbs η) (t / √(t ^ 2 + η ^ 2)) t := by
   have h' := (Real.hasDerivAt_sqrt_sq_add (p := η ^ 2) t h).sub_const η
@@ -75,8 +84,9 @@ theorem hasDerivAt_smoothAbs (η t : ℝ) (h : t ^ 2 + η ^ 2 ≠ 0) :
   ext x
   rw [smoothAbs]
 
-/-- The derivative of `smoothAbs η` at `t` is `t / √(t² + η²)` for all `η` and `t`, including at
-`η = t = 0` where both sides vanish (`smoothAbs 0 = abs` is not differentiable at `0`). -/
+/-- The derivative of {lean}`smoothAbs η` at {lean}`t` is $`t / \sqrt{t^2 + \eta^2}` for all
+{lean}`η` and {lean}`t`, including at $`\eta = t = 0` where both sides vanish
+({lean}`smoothAbs 0 = abs` is not differentiable at $`0`). -/
 @[simp]
 theorem deriv_smoothAbs (η t : ℝ) :
     deriv (smoothAbs η) t = t / √(t ^ 2 + η ^ 2) := by
@@ -88,9 +98,9 @@ theorem deriv_smoothAbs (η t : ℝ) :
     exact deriv_abs_zero
   · exact (hasDerivAt_smoothAbs η t h).deriv
 
-/-- The second derivative of `smoothAbs η` is nonnegative for every `η`. At `t = η = 0`, where
-`deriv (smoothAbs 0)` is the sign function, this is the nonnegative derivative of a monotone
-function. -/
+/-- The second derivative of {lean}`smoothAbs η` is nonnegative for every {lean}`η`. At
+$`t = \eta = 0`, where {lean}`deriv (smoothAbs 0)` is the sign function, this is the nonnegative
+derivative of a monotone function. -/
 theorem deriv_deriv_smoothAbs_nonneg (η t : ℝ) : 0 ≤ deriv (deriv (smoothAbs η)) t := by
   rcases eq_or_ne (t ^ 2 + η ^ 2) 0 with h | h
   · obtain rfl : η = 0 := pow_eq_zero_iff two_ne_zero |>.1 <| le_antisymm
@@ -116,12 +126,12 @@ theorem deriv_deriv_smoothAbs_nonneg (η t : ℝ) : 0 ≤ deriv (deriv (smoothAb
     rw [mul_comm t (t / _), div_mul_eq_mul_div, div_le_iff₀ hpos]
     nlinarith [Real.sq_sqrt (by positivity : 0 ≤ t ^ 2 + η ^ 2)]
 
-/-- For every parameter, `smoothAbs η` is continuous, including at parameter zero. -/
+/-- For every parameter, {lean}`smoothAbs η` is continuous, including at parameter zero. -/
 @[fun_prop]
 theorem continuous_smoothAbs (η : ℝ) : Continuous (smoothAbs η) :=
   ((continuous_id.pow 2).add continuous_const).sqrt.sub continuous_const
 
-/-- The approximation is `1`-Lipschitz for every parameter. -/
+/-- The approximation is $`1`-Lipschitz for every parameter. -/
 theorem lipschitzWith_smoothAbs (η : ℝ) : LipschitzWith 1 (smoothAbs η) := by
   by_cases hη : η = 0
   · subst η
@@ -174,21 +184,22 @@ theorem smoothAbs_eq_zero_iff {η : ℝ} (hη : 0 ≤ η) (t : ℝ) :
   · rintro rfl
     simp [Real.sqrt_sq hη]
 
-/-- For `η ≥ 0`, the approximation is bounded above by the absolute value. -/
+/-- For $`\eta \ge 0`, the approximation is bounded above by the absolute value. -/
 theorem smoothAbs_le_abs {η : ℝ} (hη : 0 ≤ η) (t : ℝ) : smoothAbs η t ≤ |t| := by
   rw [smoothAbs, sub_le_iff_le_add]
   have h := Real.sqrt_add_le_add_sqrt (t ^ 2) (η ^ 2)
   rw [Real.sqrt_sq_eq_abs, Real.sqrt_sq hη] at h
   exact h
 
-/-- For `η ≥ 0`, the approximation is within `η` of the absolute value, uniformly in `t`. -/
+/-- For $`\eta \ge 0`, the approximation is within {lean}`η` of the absolute value, uniformly in
+{lean}`t`. -/
 theorem abs_smoothAbs_sub_abs_le {η : ℝ} (hη : 0 ≤ η) (t : ℝ) : |smoothAbs η t - abs t| ≤ η := by
   rw [abs_le]
   exact ⟨by linarith [smoothAbs_def η t,
     Real.abs_le_sqrt (x := t) (le_add_of_nonneg_right (sq_nonneg η))],
     by linarith [smoothAbs_le_abs hη t]⟩
 
-/-- The square-root smoothing of the positive part `max x 0`. -/
+/-- The square-root smoothing of the positive part {lean}`max x 0`. -/
 def smoothPosPart (ε x : ℝ) : ℝ := (x + smoothAbs ε x + ε) / 2
 
 /-- The explicit value of the smoothed positive part. -/
@@ -202,7 +213,7 @@ theorem smoothPosPart_pos {ε : ℝ} (hε : ε ≠ 0) (x : ℝ) : 0 < smoothPosP
   exact div_pos (Real.add_sqrt_sq_add_pos (sq_pos_of_ne_zero hε) x) two_pos
 
 open scoped ContDiff in
-/-- The smoothed positive part is `C^n` in its argument for a nonzero parameter. -/
+/-- The smoothed positive part is $`C^n` in its argument for a nonzero parameter. -/
 @[fun_prop]
 theorem contDiff_smoothPosPart {ε : ℝ} (hε : ε ≠ 0) {n : WithTop ℕ∞} :
     ContDiff ℝ n (smoothPosPart ε) :=
@@ -225,7 +236,7 @@ theorem smoothPosPart_zero_left (x : ℝ) : smoothPosPart 0 x = max x 0 := by
     add_abs_eq_two_nsmul_posPart, two_nsmul, add_self_div_two, posPart_def]
 
 /-- The derivative of the smoothed positive part has absolute value at most one.
-At the corner `ε = x = 0`, `deriv` takes its default value of zero. -/
+At the corner $`\varepsilon = x = 0`, {name}`deriv` takes its default value of zero. -/
 theorem abs_deriv_smoothPosPart_le_one (ε x : ℝ) : |deriv (smoothPosPart ε) x| ≤ 1 := by
   by_cases hε : ε = 0
   · subst ε

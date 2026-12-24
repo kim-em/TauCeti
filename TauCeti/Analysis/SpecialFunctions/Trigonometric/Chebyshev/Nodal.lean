@@ -7,34 +7,37 @@ module
 
 public import Mathlib.LinearAlgebra.Lagrange
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The node polynomial of the Chebyshev points
 
 This file computes the node polynomial of the Chebyshev points of the first kind
-`chebyshevRoot n i = cos ((2 i + 1) π / (2 n))`: the node polynomial
-`∏ i < n, (X - chebyshevRoot n i)` of the `n` points is `T n / 2 ^ (n - 1)`, so its absolute
-value is at most `(2 ^ (n - 1))⁻¹` on `[-1, 1]`. For `n + 1` points this is
-`T (n + 1) / 2 ^ n` and the bound `2⁻ⁿ`. With the interpolation error formula, this bounds
-the error of polynomial interpolation at the Chebyshev points.
+$`\operatorname{chebyshevRoot}(n, i) = \cos((2 i + 1)(\pi) / (2 n))`: the node polynomial
+$`\prod_{i < n} (X - \operatorname{chebyshevRoot}(n, i))` of the $`n` points is $`T n / 2^{n - 1}`,
+so its absolute value is at most $`(2^{n - 1})^{-1}` on $`[-1, 1]`. For $`n + 1` points this is
+$`T (n + 1) / 2^n` and the bound $`2^{-n}`. With the interpolation error formula, this bounds the
+error of polynomial interpolation at the Chebyshev points.
 
 ## Main declarations
 
-* `TauCeti.nodal_range_chebyshevRoot`: the node polynomial of the `n` points
-  `chebyshevRoot n i`, `i < n`, is `T n / 2 ^ (n - 1)`.
-* `TauCeti.nodal_chebyshevRoot`: the node polynomial of the `n + 1` points
-  `chebyshevRoot (n + 1) i`, `i ≤ n`, is `T (n + 1) / 2 ^ n`.
-* `TauCeti.abs_eval_nodal_range_chebyshevRoot_le`,
-  `TauCeti.abs_eval_nodal_chebyshevRoot_le`: on `[-1, 1]` these node polynomials have absolute
-  value at most `(2 ^ (n - 1))⁻¹` and `2⁻ⁿ`.
+* {forward}`TauCeti.nodal_range_chebyshevRoot`: the node polynomial of the $`n` points
+  {forward_lean (ns := TauCeti)}`chebyshevRoot n i`, $`i < n`, is $`T n / 2^{n - 1}`.
+* {forward}`TauCeti.nodal_chebyshevRoot`: the node polynomial of the $`n + 1` points
+  {forward_lean (ns := TauCeti)}`chebyshevRoot (n + 1) i`, $`i \le n`, is $`T (n + 1) / 2^n`.
+* {forward}`TauCeti.abs_eval_nodal_range_chebyshevRoot_le`,
+  {forward}`TauCeti.abs_eval_nodal_chebyshevRoot_le`: on $`[-1, 1]` these node polynomials have
+  absolute value at most $`(2^{n - 1})^{-1}` and $`2^{-n}`.
 
 ## References
 
-The node polynomial follows from Mathlib's `Polynomial.Chebyshev.roots_T_real` in
-`Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/RootsExtrema.lean` (Yuval Filmus),
-through `TauCeti.roots_T_real_eq_map_chebyshevRoot`, with the factorization
-`Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C` of a polynomial with as many roots as its
-degree.
+The node polynomial follows from Mathlib's {name}`Polynomial.Chebyshev.roots_T_real` in
+{module}`Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema` (Yuval Filmus),
+through {name}`TauCeti.roots_T_real_eq_map_chebyshevRoot`, with the factorization
+{name}`Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C` of a polynomial with as many roots as
+its degree.
 -/
 
 public section
@@ -45,8 +48,8 @@ namespace TauCeti
 
 open Polynomial Polynomial.Chebyshev
 
-/-- The node polynomial of the `n` Chebyshev points `chebyshevRoot n i`, `i < n`, is
-`T n / 2 ^ (n - 1)`. For `n = 0` both sides are `1`. -/
+/-- The node polynomial of the {lean}`n` Chebyshev points {forward_lean}`chebyshevRoot n i`,
+$`i < n`, is $`T n / 2^{n - 1}`. For $`n = 0` both sides are $`1`. -/
 theorem nodal_range_chebyshevRoot (n : ℕ) :
     Lagrange.nodal (Finset.range n) (chebyshevRoot n) = C ((2 : ℝ) ^ (n - 1))⁻¹ * T ℝ n := by
   have hcard : Multiset.card (T ℝ n).roots = (T ℝ n).natDegree := by
@@ -61,22 +64,22 @@ theorem nodal_range_chebyshevRoot (n : ℕ) :
     _ = C ((2 : ℝ) ^ (n - 1))⁻¹ * T ℝ n := by
         rw [C_leadingCoeff_mul_prod_multiset_X_sub_C hcard]
 
-/-- The node polynomial of the `n + 1` Chebyshev points `chebyshevRoot (n + 1) i`, `i ≤ n`, is
-`T (n + 1) / 2 ^ n`. -/
+/-- The node polynomial of the $`n + 1` Chebyshev points {forward_lean}`chebyshevRoot (n + 1) i`,
+$`i \le n`, is $`T (n + 1) / 2^n`. -/
 theorem nodal_chebyshevRoot (n : ℕ) :
     Lagrange.nodal (Finset.range (n + 1)) (chebyshevRoot (n + 1)) =
       C ((2 : ℝ) ^ n)⁻¹ * T ℝ ((n : ℤ) + 1) := by
   rw [nodal_range_chebyshevRoot, Nat.add_sub_cancel, Nat.cast_succ]
 
-/-- On `[-1, 1]` the node polynomial of the `n` Chebyshev points `chebyshevRoot n i`, `i < n`,
-has absolute value at most `(2 ^ (n - 1))⁻¹`. -/
+/-- On $`[-1, 1]` the node polynomial of the {lean}`n` Chebyshev points
+{forward_lean}`chebyshevRoot n i`, $`i < n`, has absolute value at most $`(2^{n - 1})^{-1}`. -/
 theorem abs_eval_nodal_range_chebyshevRoot_le (n : ℕ) {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
     |(Lagrange.nodal (Finset.range n) (chebyshevRoot n)).eval x| ≤ ((2 : ℝ) ^ (n - 1))⁻¹ := by
   rw [nodal_range_chebyshevRoot, eval_mul, eval_C, abs_mul, abs_of_pos (by positivity)]
   exact mul_le_of_le_one_right (by positivity) (abs_eval_T_real_le_one _ (abs_le.mpr hx))
 
-/-- On `[-1, 1]` the node polynomial of the `n + 1` Chebyshev points `chebyshevRoot (n + 1) i`,
-`i ≤ n`, has absolute value at most `2⁻ⁿ`. -/
+/-- On $`[-1, 1]` the node polynomial of the $`n + 1` Chebyshev points
+{forward_lean}`chebyshevRoot (n + 1) i`, $`i \le n`, has absolute value at most $`2^{-n}`. -/
 theorem abs_eval_nodal_chebyshevRoot_le (n : ℕ) {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
     |(Lagrange.nodal (Finset.range (n + 1)) (chebyshevRoot (n + 1))).eval x| ≤
       ((2 : ℝ) ^ n)⁻¹ := by

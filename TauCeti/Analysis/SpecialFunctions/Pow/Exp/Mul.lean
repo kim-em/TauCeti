@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+
 /-!
 # Continuity of exponential weights times real powers
 

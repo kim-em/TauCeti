@@ -13,43 +13,52 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.NumberTheory.Harmonic.Bounds
 import TauCeti.Analysis.SpecialFunctions.Integrals.AbsSin.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lebesgue constant of the Chebyshev projection
 
-The Lebesgue constant of the Chebyshev projection of degree `n` is
-`Λ_n = (1/2π) ∫_{-π}^{π} |D_n(t)| dt`, the `L¹` norm of the Dirichlet kernel
-`D_n(t) = 1 + 2 (cos t + ⋯ + cos nt)` (`TauCeti.chebyshevProjLebesgue`). Through `x = cos φ`, the
-Chebyshev projection `f_n = ∑_{k ≤ n} a_k T_k` is the convolution of `θ ↦ f(cos θ)` with the
-Dirichlet kernel (`TauCeti.chebyshevProj_cos_eq_integral`). Hence `‖f_n(x)‖ ≤ Λ_n M` on
-`[-1, 1]` whenever `‖f‖ ≤ M` there and `θ ↦ f(cos θ)` is integrable on `[0, π]`, and continuous
-`f` bounded by `1` bring `|f_n(1)|` arbitrarily close to `Λ_n`. The constant grows logarithmically:
-`(4/π²) log(n + 1) ≤ Λ_n ≤ (4/π²) log(n + 1) + 3`.
+The Lebesgue constant of the Chebyshev projection of degree $`n` is
+$`\Lambda_n = (1/2\pi) \int_{-\pi}^{\pi} |D_n(t)| dt`, the $`L^1` norm of the Dirichlet kernel
+$`D_n(t) = 1 + 2 (\cos t + \cdots + \cos nt)` ({forward}`TauCeti.chebyshevProjLebesgue`). Through
+$`x = \cos \varphi`, the Chebyshev projection $`f_n = \sum_{k \le n} a_k T_k` is the convolution of
+$`\theta \mapsto f(\cos \theta)` with the Dirichlet kernel
+({forward}`TauCeti.chebyshevProj_cos_eq_integral`). Hence $`\|f_n(x)\| \le \Lambda_n M` on
+$`[-1, 1]` whenever $`\|f\| \le M` there and $`\theta \mapsto f(\cos \theta)` is integrable on
+$`[0, \pi]`, and continuous $`f` bounded by $`1` bring $`|f_n(1)|` arbitrarily close to
+$`\Lambda_n`. The constant grows logarithmically:
+$`(4/\pi^2) \log(n + 1) \le \Lambda_n \le (4/\pi^2) \log(n + 1) + 3`.
 
 ## Main definitions
 
-* `TauCeti.chebyshevProjLebesgue n`: the Lebesgue constant `Λ_n` of the Chebyshev projection.
+* {forward_lean}`TauCeti.chebyshevProjLebesgue n`: the Lebesgue constant $`\Lambda_n` of the
+  Chebyshev projection.
 
 ## Main results
 
-* `TauCeti.chebyshevProj_cos_eq_integral`: the integral form
-  `f_n(cos φ) = (1/π) ∫₀^π ((D_n(θ - φ) + D_n(θ + φ))/2) f(cos θ) dθ`.
-* `TauCeti.norm_chebyshevProj_le_chebyshevProjLebesgue_mul`: `‖f_n(x)‖ ≤ Λ_n M` on `[-1, 1]`
-  when `‖f‖ ≤ M` there.
-* `TauCeti.exists_continuous_lt_abs_chebyshevProj_one`: the bound is approached at `x = 1`.
-* `TauCeti.four_div_pi_sq_mul_harmonic_le_chebyshevProjLebesgue`,
-  `TauCeti.four_div_pi_sq_mul_log_le_chebyshevProjLebesgue`: `(4/π²) log(n + 1) ≤ (4/π²) H_n ≤ Λ_n`.
-* `TauCeti.chebyshevProjLebesgue_le`: `Λ_n ≤ (4/π²) log(n + 1) + 3`.
+* {forward}`TauCeti.chebyshevProj_cos_eq_integral`: the integral form
+  $`f_n(\cos \varphi) = \frac{1}{\pi} \int_0^\pi \frac{D_n(\theta - \varphi) + D_n(\theta + \varphi)}{2} f(\cos \theta) \, d\theta`.
+* {forward}`TauCeti.norm_chebyshevProj_le_chebyshevProjLebesgue_mul`: $`\|f_n(x)\| \le \Lambda_n M`
+  on $`[-1, 1]` when $`\|f\| \le M` there.
+* {forward}`TauCeti.exists_continuous_lt_abs_chebyshevProj_one`: the bound is approached at
+  $`x = 1`.
+* {forward}`TauCeti.four_div_pi_sq_mul_harmonic_le_chebyshevProjLebesgue`,
+  {forward}`TauCeti.four_div_pi_sq_mul_log_le_chebyshevProjLebesgue`:
+  $`(4/\pi^2) \log(n + 1) \le (4/\pi^2) H_n \le \Lambda_n`.
+* {forward}`TauCeti.chebyshevProjLebesgue_le`: $`\Lambda_n \le (4/\pi^2) \log(n + 1) + 3`.
 
-The two bounds compare `|D_n(t)|` on `[0, π]` with `(2n + 1) |sinc((n + 1/2) t)|`, whose
-integral over `[0, π]` is `2 ∫₀^{(n + 1/2)π} |sinc|`, and estimate the latter period by period.
+The two bounds compare $`|D_n(t)|` on $`[0, \pi]` with
+$`(2n + 1) |\operatorname{sinc}((n + 1/2) t)|`, whose integral over $`[0, \pi]` is
+$`2 \int_0^{(n + 1/2)\pi} |\operatorname{sinc}|`, and estimate the latter period by period.
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013, Theorem 15.3,
-  (15.10)–(15.11), which cites T. J. Rivlin, *An Introduction to the Approximation of Functions*,
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013, Theorem 15.3,
+  (15.10)–(15.11), which cites T. J. Rivlin, _An Introduction to the Approximation of Functions_,
   for the upper bound.
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 9, §5.
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 9, §5.
 -/
 
 public section
@@ -62,17 +71,18 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The Lebesgue constant of the Chebyshev projection of degree `n`,
-`Λ_n = (1/2π) ∫_{-π}^{π} |1 + 2 ∑_{k=1}^{n} cos kt| dt`, the `L¹` norm of the Dirichlet kernel. -/
+/-- The Lebesgue constant of the Chebyshev projection of degree {lean}`n`,
+$`\Lambda_n = (1/2\pi) \int_{-\pi}^{\pi} |1 + 2 \sum_{k=1}^n \cos kt| dt`, the $`L^1` norm of the
+Dirichlet kernel. -/
 def chebyshevProjLebesgue (n : ℕ) : ℝ :=
   (2 * π)⁻¹ * ∫ t in (-π)..π, |dirichletKernel n t|
 
-/-- The defining formula of `TauCeti.chebyshevProjLebesgue`. -/
+/-- The defining formula of {name}`TauCeti.chebyshevProjLebesgue`. -/
 theorem chebyshevProjLebesgue_def (n : ℕ) :
     chebyshevProjLebesgue n = (2 * π)⁻¹ * ∫ t in (-π)..π, |dirichletKernel n t| :=
   (rfl)
 
-/-- Since the Dirichlet kernel is even, `Λ_n = (1/π) ∫₀^π |D_n(t)| dt`. -/
+/-- Since the Dirichlet kernel is even, $`\Lambda_n = \frac{1}{\pi} \int_0^\pi |D_n(t)| \, dt`. -/
 theorem chebyshevProjLebesgue_eq_integral_zero_pi (n : ℕ) :
     chebyshevProjLebesgue n = π⁻¹ * ∫ t in 0..π, |dirichletKernel n t| := by
   have hint (a b : ℝ) : IntervalIntegrable (fun t ↦ |dirichletKernel n t|) volume a b :=
@@ -86,7 +96,7 @@ theorem chebyshevProjLebesgue_eq_integral_zero_pi (n : ℕ) :
   field_simp
   ring
 
-/-- `Λ₀ = 1`. -/
+/-- $`\Lambda_0 = 1`. -/
 @[simp]
 theorem chebyshevProjLebesgue_zero : chebyshevProjLebesgue 0 = 1 := by
   simp only [chebyshevProjLebesgue_def, dirichletKernel_zero, abs_one,
@@ -100,8 +110,9 @@ theorem chebyshevProjLebesgue_nonneg (n : ℕ) : 0 ≤ chebyshevProjLebesgue n :
   exact mul_nonneg (by positivity)
     (intervalIntegral.integral_nonneg (by linarith [pi_pos]) fun _ _ ↦ abs_nonneg _)
 
-/-- The integrals of `|D_n(θ - φ)|` and `|D_n(θ + φ)|` over `θ ∈ [0, π]` add up to
-`∫_{-π}^{π} |D_n| = 2π Λ_n`, by evenness and periodicity. -/
+/-- The integrals of $`|D_n(\theta - \varphi)|` and $`|D_n(\theta + \varphi)|` over
+$`\theta \in [0, \pi]` add up to $`\int_{-\pi}^{\pi} |D_n| = 2\pi \Lambda_n`, by evenness and
+periodicity. -/
 private theorem integral_abs_dirichletKernel_sub_add (n : ℕ) (φ : ℝ) :
     (∫ θ in 0..π, |dirichletKernel n (θ - φ)|) + ∫ θ in 0..π, |dirichletKernel n (θ + φ)| =
       2 * π * chebyshevProjLebesgue n := by
@@ -123,9 +134,10 @@ private theorem integral_abs_dirichletKernel_sub_add (n : ℕ) (φ : ℝ) :
     show -π + 2 * π = π by ring, chebyshevProjLebesgue_def]
   field_simp
 
-/-- **The integral form of the Chebyshev projection.** If `θ ↦ f(cos θ)` is interval integrable
-on `[0, π]`, then `f_n(cos φ) = (1/π) ∫₀^π ((D_n(θ - φ) + D_n(θ + φ))/2) f(cos θ) dθ`, with
-`D_n` the Dirichlet kernel. -/
+/-- *The integral form of the Chebyshev projection.* If $`\theta \mapsto f(\cos \theta)` is interval
+integrable on $`[0, \pi]`, then
+$`f_n(\cos \varphi) = \frac{1}{\pi} \int_0^\pi \frac{D_n(\theta - \varphi) + D_n(\theta + \varphi)}{2} f(\cos \theta) \, d\theta`,
+with $`D_n` the Dirichlet kernel. -/
 theorem chebyshevProj_cos_eq_integral {f : ℝ → E}
     (hf : IntervalIntegrable (fun θ ↦ f (cos θ)) volume 0 π) (n : ℕ) (φ : ℝ) :
     chebyshevProj f n (cos φ) = π⁻¹ • ∫ θ in 0..π,
@@ -156,8 +168,9 @@ theorem chebyshevProj_cos_eq_integral {f : ℝ → E}
   push_cast
   ring
 
-/-- **The Chebyshev projection is bounded by its Lebesgue constant.** If `‖f‖ ≤ M` on `[-1, 1]`
-and `θ ↦ f(cos θ)` is interval integrable on `[0, π]`, then `‖f_n(x)‖ ≤ Λ_n M` on `[-1, 1]`. -/
+/-- *The Chebyshev projection is bounded by its Lebesgue constant.* If $`\|f\| \le M` on $`[-1, 1]`
+and $`\theta \mapsto f(\cos \theta)` is interval integrable on $`[0, \pi]`, then
+$`\|f_n(x)\| \le \Lambda_n M` on $`[-1, 1]`. -/
 theorem norm_chebyshevProj_le_chebyshevProjLebesgue_mul {f : ℝ → E}
     (hf : IntervalIntegrable (fun θ ↦ f (cos θ)) volume 0 π) {M : ℝ}
     (hM : ∀ y ∈ Set.Icc (-1 : ℝ) 1, ‖f y‖ ≤ M) (n : ℕ) {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
@@ -186,11 +199,12 @@ theorem norm_chebyshevProj_le_chebyshevProjLebesgue_mul {f : ℝ → E}
           integral_abs_dirichletKernel_sub_add]
         field_simp
 
-/-- **The Lebesgue constant is attained in the limit at `x = 1`.** For every `ε > 0` some
-continuous `f` with `|f| ≤ 1` has `Λ_n - ε < |f_n(1)|`. Together with
-`TauCeti.norm_chebyshevProj_le_chebyshevProjLebesgue_mul`, this says that `Λ_n` is the norm of the
-Chebyshev projection on the continuous functions on `[-1, 1]`. Such an `f` is
-`D_n(θ) / (|D_n(θ)| + ε/2)` at `x = cos θ`, a continuous approximation of the sign of the kernel. -/
+/-- *The Lebesgue constant is attained in the limit at $`x = 1`.* For every $`\varepsilon > 0` some
+continuous $`f` with $`|f| \le 1` has $`\Lambda_n - \varepsilon < |f_n(1)|`. Together with
+{name}`TauCeti.norm_chebyshevProj_le_chebyshevProjLebesgue_mul`, this says that $`\Lambda_n` is the
+norm of the Chebyshev projection on the continuous functions on $`[-1, 1]`. Such an $`f` is
+$`D_n(\theta) / (|D_n(\theta)| + \varepsilon/2)` at $`x = \cos \theta`, a continuous approximation
+of the sign of the kernel. -/
 theorem exists_continuous_lt_abs_chebyshevProj_one (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ f : ℝ → ℝ, Continuous f ∧ (∀ y, |f y| ≤ 1) ∧
       chebyshevProjLebesgue n - ε < |chebyshevProj f n 1| := by
@@ -237,7 +251,8 @@ theorem exists_continuous_lt_abs_chebyshevProj_one (n : ℕ) {ε : ℝ} (hε : 0
         rw [← hsub]
         exact mul_le_mul_of_nonneg_left hint (by positivity)
 
-/-- The scaled sinc function integrates over `[0, π]` to `2 ∫₀^{(n + 1/2)π} |sinc|`. -/
+/-- The scaled sinc function integrates over $`[0, \pi]` to
+$`2 \int_0^{(n + 1/2)\pi} |\operatorname{sinc}|`. -/
 private theorem integral_mul_abs_sinc (n : ℕ) :
     ∫ t in 0..π, (2 * n + 1) * |sinc ((n + 1 / 2) * t)| =
       2 * ∫ u in 0..(n + 1 / 2) * π, |sinc u| := by
@@ -248,8 +263,8 @@ private theorem integral_mul_abs_sinc (n : ℕ) :
   congr 1
   field_simp
 
-/-- **Harmonic lower bound for the Lebesgue constant**: `(4/π²) H_n ≤ Λ_n`, with `H_n` the `n`-th
-harmonic number. -/
+/-- *Harmonic lower bound for the Lebesgue constant*: $`(4/\pi^2) H_n \le \Lambda_n`, with $`H_n`
+the {lean}`n`-th harmonic number. -/
 theorem four_div_pi_sq_mul_harmonic_le_chebyshevProjLebesgue (n : ℕ) :
     4 / π ^ 2 * harmonic n ≤ chebyshevProjLebesgue n := by
   have hπ := pi_pos
@@ -270,14 +285,15 @@ theorem four_div_pi_sq_mul_harmonic_le_chebyshevProjLebesgue (n : ℕ) :
         gcongr
         linarith
 
-/-- **Logarithmic lower bound for the Lebesgue constant**: `(4/π²) log(n + 1) ≤ Λ_n`. -/
+/-- *Logarithmic lower bound for the Lebesgue constant*: $`(4/\pi^2) \log(n + 1) \le \Lambda_n`. -/
 theorem four_div_pi_sq_mul_log_le_chebyshevProjLebesgue (n : ℕ) :
     4 / π ^ 2 * Real.log (n + 1) ≤ chebyshevProjLebesgue n := by
   refine le_trans ?_ (four_div_pi_sq_mul_harmonic_le_chebyshevProjLebesgue n)
   gcongr
   exact_mod_cast log_add_one_le_harmonic n
 
-/-- **Logarithmic upper bound for the Lebesgue constant**: `Λ_n ≤ (4/π²) log(n + 1) + 3`. -/
+/-- *Logarithmic upper bound for the Lebesgue constant*: $`\Lambda_n \le (4/\pi^2) \log(n + 1) + 3`.
+-/
 theorem chebyshevProjLebesgue_le (n : ℕ) :
     chebyshevProjLebesgue n ≤ 4 / π ^ 2 * Real.log (n + 1) + 3 := by
   have hπ := pi_pos

@@ -8,31 +8,36 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partial-fraction expansion of the hyperbolic tangent
 
-The hyperbolic tangent has simple poles at the odd multiples of `i π / 2`, and its Mittag-Leffler
-expansion runs over the odd integers: for every real `y`,
+The hyperbolic tangent has simple poles at the odd multiples of $`i \pi / 2`, and its Mittag-Leffler
+expansion runs over the odd integers: for every real $`y`,
 
-`(π / 2) tanh (π y / 2) = ∑_{n ≥ 0} 2 y / (y² + (2 n + 1)²)`.
+$`\frac{\pi}{2} \tanh\left(\frac{\pi y}{2}\right) = \sum_{n \ge 0} \frac{2 y}{y^2 + (2 n + 1)^2}`.
 
 This file derives it from Mathlib's partial-fraction expansion of the cotangent
-(`cot_series_rep'`), whose terms `cotTerm z n = 1 / (z - (n + 1)) + 1 / (z + (n + 1))` collect the
-poles at `± (n + 1)`. Halving the argument keeps exactly the poles at even integers
-(`TauCeti.cotTerm_div_two`), so subtracting the two expansions isolates the odd poles
-(`TauCeti.hasSum_cotTerm_two_mul`):
+({name}`cot_series_rep'`), whose terms
+{forward_lean}`cotTerm z n = 1 / (z - (n + 1)) + 1 / (z + (n + 1))` collect the poles at
+$`\pm (n + 1)`. Halving the argument keeps exactly the poles at even integers
+({forward}`TauCeti.cotTerm_div_two`), so subtracting the two expansions isolates the odd poles
+({forward}`TauCeti.hasSum_cotTerm_two_mul`):
 
-`π cot (π z) - (π / 2) cot (π z / 2) = ∑_{n ≥ 0} (1 / (z - (2 n + 1)) + 1 / (z + (2 n + 1)))`
+$`\pi \cot(\pi z) - \frac{\pi}{2} \cot\left(\frac{\pi z}{2}\right) = \sum_{n \ge 0} \left(\frac{1}{z - (2 n + 1)} + \frac{1}{z + (2 n + 1)}\right)`
 
-for every non-integer `z`. Evaluating at `z = i y` turns cotangents into hyperbolic cotangents
-(`Complex.cot_mul_I`), and `coth (2 u) - coth u / 2 = tanh u / 2` gives the expansion of the
-hyperbolic tangent (`TauCeti.hasSum_pi_div_two_mul_tanh`).
+for every non-integer $`z`. Evaluating at $`z = i y` turns cotangents into hyperbolic cotangents
+({name}`Complex.cot_mul_I`), and $`\coth(2 u) - \frac{\coth(u)}{2} = \frac{\tanh(u)}{2}` gives the
+expansion of the hyperbolic tangent ({forward}`TauCeti.hasSum_pi_div_two_mul_tanh`).
 
 ## Main results
 
-* `TauCeti.hasSum_cotTerm_two_mul`: the odd-pole part of the cotangent expansion;
-* `TauCeti.hasSum_pi_div_two_mul_tanh`: the partial-fraction expansion of `tanh (π y / 2)`.
+* {forward}`TauCeti.hasSum_cotTerm_two_mul`: the odd-pole part of the cotangent expansion;
+* {forward}`TauCeti.hasSum_pi_div_two_mul_tanh`: the partial-fraction expansion of
+  $`\operatorname{tanh}(\pi(y) / 2)`.
 -/
 
 public section
@@ -43,17 +48,18 @@ open scoped Real
 namespace TauCeti
 
 /-- Halving the argument of the cotangent term doubles the pole index:
-`cotTerm (z / 2) n = 2 cotTerm z (2 n + 1)`, both sides collecting the poles at `± (2 n + 2)`. -/
+{lean}`cotTerm (z / 2) n = 2 * cotTerm z (2 * n + 1)`, both sides collecting the poles at
+$`\pm (2 n + 2)`. -/
 theorem cotTerm_div_two (z : ℂ) (n : ℕ) : cotTerm (z / 2) n = 2 * cotTerm z (2 * n + 1) := by
   have h₁ : z / 2 - (n + 1) = (z - ((2 * n + 1 : ℕ) + 1)) / 2 := by push_cast; ring
   have h₂ : z / 2 + (n + 1) = (z + ((2 * n + 1 : ℕ) + 1)) / 2 := by push_cast; ring
   rw [cotTerm, cotTerm, h₁, h₂, one_div_div, one_div_div]
   ring
 
-/-- **The odd-pole part of the cotangent expansion.** For `z ∉ ℤ`,
-`π cot (π z) - (π / 2) cot (π z / 2) = ∑_{n ≥ 0} (1 / (z - (2 n + 1)) + 1 / (z + (2 n + 1)))`.
-The full expansion of `π cot (π z)` collects all integer poles, and that of `π cot (π z / 2)`
-exactly the even ones (`cotTerm_div_two`). -/
+/-- *The odd-pole part of the cotangent expansion.* For $`z \notin \mathbb{Z}`,
+$`\pi \cot(\pi z) - \frac{\pi}{2} \cot\left(\frac{\pi z}{2}\right) = \sum_{n \ge 0} \left(\frac{1}{z - (2 n + 1)} + \frac{1}{z + (2 n + 1)}\right)`.
+The full expansion of {lean}`π * cot (π * z)` collects all integer poles, and that of
+{lean}`π * cot (π * z / 2)` exactly the even ones ({name}`cotTerm_div_two`). -/
 theorem hasSum_cotTerm_two_mul {z : ℂ} (hz : z ∈ integerComplement) :
     HasSum (fun n : ℕ ↦ cotTerm z (2 * n)) (π * cot (π * z) - π / 2 * cot (π * (z / 2))) := by
   have hz₂ : z / 2 ∈ integerComplement := by
@@ -73,8 +79,9 @@ theorem hasSum_cotTerm_two_mul {z : ℂ} (hz : z ∈ integerComplement) :
   have h := hall.unique (heven.even_add_odd hodd)
   linear_combination h
 
-/-- **The partial-fraction expansion of the hyperbolic tangent.** For every real `y`,
-`(π / 2) tanh (π y / 2) = ∑_{n ≥ 0} 2 y / (y² + (2 n + 1)²)`. -/
+/-- *The partial-fraction expansion of the hyperbolic tangent.* For every real {lean}`y`,
+$`\frac{\pi}{2} \tanh\left(\frac{\pi y}{2}\right) = \sum_{n \ge 0} \frac{2 y}{y^2 + (2 n + 1)^2}`.
+-/
 theorem hasSum_pi_div_two_mul_tanh (y : ℝ) :
     HasSum (fun n : ℕ ↦ 2 * y / (y ^ 2 + (2 * n + 1) ^ 2)) (π / 2 * Real.tanh (π * y / 2)) := by
   rcases eq_or_ne y 0 with rfl | hy

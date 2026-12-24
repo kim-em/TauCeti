@@ -10,32 +10,40 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of the logarithm
 
-The logarithmic scale of a fixed nonzero numerator divided by a variable approaching zero
-tends to infinity. This supplies the diverging scale in logarithmic cutoff estimates. In the other
-direction, `log (y + 1)` grows sublinearly. At `0`, the product `log x · log (1 - x)` tends to `0`;
-this fixes the constant in Euler's reflection formula for the dilogarithm. Also as `t → 0+`,
-the derivative `log (1 - exp (-t))` of `t ↦ Li₂(exp (-t))` tends to `-∞`.
-Near `0`, a positive power `x ^ σ` beats every power of `1 + |log x|`, uniformly on `(0, 1]` up to
-a constant of size `σ⁻ᵏ`.
+The logarithmic scale of a fixed nonzero numerator divided by a variable approaching zero tends to
+infinity. This supplies the diverging scale in logarithmic cutoff estimates. In the other direction,
+$`\log (y + 1)` grows sublinearly. At $`0`, the product $`\log x \cdot \log (1 - x)` tends to $`0`;
+this fixes the constant in Euler's reflection formula for the dilogarithm. Also as $`t \to 0+`, the
+derivative $`\log (1 - \exp (-t))` of $`t \mapsto \operatorname{Li}_2(\exp(-t))` tends to
+$`-\infty`. Near $`0`, a positive power $`x^{\sigma}` beats every power of $`1 + |\log x|`,
+uniformly on $`(0, 1]` up to a constant of size $`\sigma^{-k}`.
 
 ## Main results
 
-* `Real.tendsto_log_div_nhdsNE_zero`: for `δ ≠ 0`, `log (δ / ε) → ∞` as `ε → 0`, `ε ≠ 0`.
-* `Real.tendsto_log_add_one_div_atTop`: `log (y + 1) / y → 0` as `y → ∞`.
-* `Real.tendsto_rpow_mul_one_add_abs_log_pow_nhdsGT_zero`: `x ^ σ (1 + |log x|) ^ k → 0` as
-  `x → 0+`, for `σ > 0`.
-* `Real.rpow_mul_one_add_abs_log_pow_le`: the bound `x ^ σ (1 + |log x|) ^ k ≤ exp σ k! / σ ^ k`
-  for `0 < x ≤ 1`.
-* `Real.tendsto_log_mul_log_one_sub_nhdsGT_zero`: `log x · log (1 - x) → 0` as `x → 0+`.
-* `Real.tendsto_log_one_sub_exp_neg_nhdsGT_zero`: `log (1 - exp (-t)) → -∞` as `t → 0+`.
+* {forward}`Real.tendsto_log_div_nhdsNE_zero`: for $`\delta \ne 0`,
+  $`\log (\delta / \varepsilon) \to \infty` as $`\varepsilon \to 0`, $`\varepsilon \ne 0`.
+* {forward}`Real.tendsto_log_add_one_div_atTop`: $`\log (y + 1) / y \to 0` as $`y \to \infty`.
+* {forward}`Real.tendsto_rpow_mul_one_add_abs_log_pow_nhdsGT_zero`:
+  $`x^{\sigma} (1 + |\log x|)^k \to 0` as $`x \to 0+`, for $`\sigma > 0`.
+* {forward}`Real.rpow_mul_one_add_abs_log_pow_le`: the bound
+  $`x^{\sigma} (1 + |\log x|)^k \le \exp \sigma k! / \sigma^k` for $`0 < x \le 1`.
+* {forward}`Real.tendsto_log_mul_log_one_sub_nhdsGT_zero`: $`\log x \cdot \log (1 - x) \to 0` as
+  $`x \to 0+`.
+* {forward}`Real.tendsto_log_one_sub_exp_neg_nhdsGT_zero`: $`\log (1 - \exp (-t)) \to -\infty` as
+  $`t \to 0+`.
 
 Adapted from Giada Franz’s formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory),
-`ForTauCeti/Geometry/Manifold/Riemannian/Surface/LogCutoff/Tendsto.lean`.
+[ForTauCeti/Geometry/Manifold/Riemannian/Surface/LogCutoff/Tendsto.lean][source].
+
+[source]: https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/HEAD/ForTauCeti/Geometry/Manifold/Riemannian/Surface/LogCutoff/Tendsto.lean
 -/
 
 public section
@@ -44,8 +52,8 @@ open Filter Set Topology
 
 namespace Real
 
-/-- For fixed `δ ≠ 0`, the scale `log (δ / ε)` tends to infinity as `ε → 0`
-through nonzero values. -/
+/-- For fixed $`\delta \ne 0`, the scale $`\log (\delta / \varepsilon)` tends to infinity as
+$`\varepsilon \to 0` through nonzero values. -/
 theorem tendsto_log_div_nhdsNE_zero {δ : ℝ} (hδ : δ ≠ 0) :
     Tendsto (fun ε ↦ Real.log (δ / ε)) (𝓝[≠] 0) atTop := by
   have h := tendsto_atTop_add_const_left _ (Real.log δ)
@@ -55,7 +63,7 @@ theorem tendsto_log_div_nhdsNE_zero {δ : ℝ} (hδ : δ ≠ 0) :
   simp only [Function.comp_apply, Real.log_div hδ hε]
   ring
 
-/-- `log (y + 1) / y → 0` as `y → ∞`. -/
+/-- $`\log (y + 1) / y \to 0` as $`y \to \infty`. -/
 theorem tendsto_log_add_one_div_atTop :
     Tendsto (fun y : ℝ ↦ Real.log (y + 1) / y) atTop (𝓝 0) := by
   have h := (Real.tendsto_pow_log_div_mul_add_atTop 1 (-1) 1 one_ne_zero).comp
@@ -63,8 +71,8 @@ theorem tendsto_log_add_one_div_atTop :
   refine h.congr fun y ↦ ?_
   simp
 
-/-- For `σ > 0` and `k : ℕ`, `x ^ σ * (1 + |log x|) ^ k → 0` as `x → 0+`: a positive power of
-`x` beats every power of the logarithm. -/
+/-- For $`\sigma > 0` and $`k : \mathbb{N}`, $`x^{\sigma} \cdot (1 + |\log x|)^k \to 0` as
+$`x \to 0+`: a positive power of $`x` beats every power of the logarithm. -/
 theorem tendsto_rpow_mul_one_add_abs_log_pow_nhdsGT_zero {σ : ℝ} (hσ : 0 < σ) (k : ℕ) :
     Tendsto (fun x ↦ x ^ σ * (1 + |Real.log x|) ^ k) (𝓝[>] 0) (𝓝 0) := by
   set a := σ / (k + 1)
@@ -86,9 +94,10 @@ theorem tendsto_rpow_mul_one_add_abs_log_pow_nhdsGT_zero {σ : ℝ} (hσ : 0 < �
   rw [hfac, mul_pow, hσ', Real.rpow_add' hx (by positivity), Real.rpow_mul_natCast hx]
   ring
 
-/-- For `0 < x ≤ 1`, `σ > 0` and `k : ℕ`, `x ^ σ * (1 + |log x|) ^ k ≤ exp σ * k! / σ ^ k`: the
-convergence of `Real.tendsto_rpow_mul_one_add_abs_log_pow_nhdsGT_zero` is dominated uniformly in
-`x`, by a constant that grows like `σ⁻ᵏ` as `σ → 0+`. -/
+/-- For $`0 < x \le 1`, $`\sigma > 0` and $`k : \mathbb{N}`,
+$`x^{\sigma} \cdot (1 + |\log x|)^k \le \exp \sigma \cdot k! / \sigma^k`: the convergence of
+{name}`Real.tendsto_rpow_mul_one_add_abs_log_pow_nhdsGT_zero` is dominated uniformly in {lean}`x`,
+by a constant that grows like $`\sigma^{-k}` as $`\sigma \to 0+`. -/
 theorem rpow_mul_one_add_abs_log_pow_le {x σ : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) (hσ : 0 < σ)
     (k : ℕ) : x ^ σ * (1 + |log x|) ^ k ≤ exp σ * k.factorial / σ ^ k := by
   -- Apply `y ^ k / k! ≤ exp y` at `y = σ (1 + |log x|)`, where `x ^ σ = exp (-σ |log x|)`.
@@ -103,8 +112,8 @@ theorem rpow_mul_one_add_abs_log_pow_le {x σ : ℝ} (hx : 0 < x) (hx1 : x ≤ 1
     _ = exp σ * k.factorial := by
       rw [show log x * σ + σ * -log x = 0 by ring, exp_zero, mul_one]
 
-/-- `log x · log (1 - x) → 0` as `x → 0+`. This fixes the constant in Euler's reflection formula
-for the dilogarithm. -/
+/-- $`\log x \cdot \log (1 - x) \to 0` as $`x \to 0+`. This fixes the constant in Euler's reflection
+formula for the dilogarithm. -/
 theorem tendsto_log_mul_log_one_sub_nhdsGT_zero :
     Tendsto (fun x : ℝ ↦ log x * log (1 - x)) (𝓝[>] 0) (𝓝 0) := by
   have h := ((tendsto_log_mul_rpow_nhdsGT_zero zero_lt_one).const_mul 2).abs
@@ -119,8 +128,8 @@ theorem tendsto_log_mul_log_one_sub_nhdsGT_zero :
         mul_le_mul_of_nonneg_left h1 (abs_nonneg _)
     _ = 2 * (|log x| * x) := by ring
 
-/-- As `t → 0+`, `log (1 - exp (-t))` tends to `-∞`. This is the derivative of
-`t ↦ Li₂(exp (-t))`, whose slope is therefore unbounded below at `t = 0`. -/
+/-- As $`t \to 0+`, $`\log (1 - \exp (-t))` tends to $`-\infty`. This is the derivative of
+$`t \mapsto \operatorname{Li}_2(\exp(-t))`, whose slope is therefore unbounded below at $`t = 0`. -/
 theorem tendsto_log_one_sub_exp_neg_nhdsGT_zero :
     Tendsto (fun t ↦ log (1 - exp (-t))) (𝓝[>] 0) atBot := by
   refine tendsto_log_nhdsGT_zero.comp
@@ -134,8 +143,8 @@ end Real
 
 namespace TauCeti
 
-/-- If `|x|` tends to infinity along `l`, an eventual lower bound on `V x / log |x|`
-implies the corresponding lower bound on `V x`. -/
+/-- If $`|x|` tends to infinity along {lean}`l`, an eventual lower bound on
+{lean}`fun x ↦ V x / Real.log |x|` implies the corresponding lower bound on $`V(x)`. -/
 theorem eventually_mul_log_abs_le_of_eventually_le_div_log {l : Filter ℝ} {V : ℝ → ℝ} {c : ℝ}
     (habs : Tendsto (fun x : ℝ ↦ |x|) l atTop)
     (hV : ∀ᶠ x in l, c ≤ V x / Real.log |x|) :

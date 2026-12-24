@@ -9,60 +9,59 @@ public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Saalsc
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whipple's and Sheppard's transformations of terminating series
 
-For `n : ℕ` and parameters in a field of characteristic zero, write `(x)ₖ` for the rising
-factorial. Whipple's transformation of a balanced terminating `₄F₃(1)` (DLMF 16.4.14) states that
-if `a + b + c − n + 1 = d + e + f`, then
+For $`n : \mathbb{N}` and parameters in a field of characteristic zero, write $`(x)_k` for the
+rising factorial. Whipple's transformation of a balanced terminating $`{}_4F_3(1)` (DLMF 16.4.14)
+states that if $`a + b + c - n + 1 = d + e + f`, then
 
-`∑_{k ≤ n} (−n)ₖ (a)ₖ (b)ₖ (c)ₖ/((d)ₖ (e)ₖ (f)ₖ k!)
-  = ((e − a)ₙ (f − a)ₙ/((e)ₙ (f)ₙ)) ∑_{k ≤ n} (−n)ₖ (a)ₖ (d − b)ₖ (d − c)ₖ
-      /((d)ₖ (a − e − n + 1)ₖ (a − f − n + 1)ₖ k!)`,
+$`\sum_{k \le n} (-n)_k (a)_k (b)_k (c)_k/((d)_k (e)_k (f)_k k!) = ((e - a)_n (f - a)_n/((e)_n (f)_n)) \sum_{k \le n} (-n)_k (a)_k (d - b)_k (d - c)_k/((d)_k (a - e - n + 1)_k (a - f - n + 1)_k k!)`,
 
-provided `(d)ₙ (e)ₙ (f)ₙ (a − e − n + 1)ₙ (a − f − n + 1)ₙ ≠ 0`. Sheppard's transformation of a
-terminating `₃F₂(1)` states that
+provided $`(d)_n (e)_n (f)_n (a - e - n + 1)_n (a - f - n + 1)_n \ne 0`. Sheppard's transformation
+of a terminating $`{}_3F_2(1)` states that
 
-`∑_{k ≤ n} (−n)ₖ (a)ₖ (b)ₖ/((d)ₖ (e)ₖ k!)
-  = ((d − a)ₙ (e − a)ₙ/((d)ₙ (e)ₙ)) ∑_{k ≤ n} (−n)ₖ (a)ₖ (a + b − n − d − e + 1)ₖ
-      /((a − n − d + 1)ₖ (a − n − e + 1)ₖ k!)`,
+$`\sum_{k \le n} (-n)_k (a)_k (b)_k/((d)_k (e)_k k!) = ((d - a)_n (e - a)_n/((d)_n (e)_n)) \sum_{k \le n} (-n)_k (a)_k (a + b - n - d - e + 1)_k/((a - n - d + 1)_k (a - n - e + 1)_k k!)`,
 
-provided `(d)ₙ (e)ₙ (a − n − d + 1)ₙ (a − n − e + 1)ₙ ≠ 0`; no balance condition is needed. Both
-sums are written with `List.terminatingSum`.
+provided $`(d)_n (e)_n (a - n - d + 1)_n (a - n - e + 1)_n \ne 0`; no balance condition is needed.
+Both sums are written with {name}`List.terminatingSum`.
 
 Each follows from an identity without denominators, valid for all parameters in every
 commutative ring, obtained by multiplying the sums by their lower Pochhammer symbols of length
-`n`.
+$`n`.
 
 ## Main results
 
-* `TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer_whipple`: Whipple's transformation with
+* {forward}`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer_whipple`: Whipple's transformation with
   cleared denominators.
-* `TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer_sheppard`: Sheppard's transformation with
-  cleared denominators.
-* `List.terminatingSum_whipple_4F3`: Whipple's transformation, DLMF 16.4.14.
-* `List.terminatingSum_sheppard`: Sheppard's transformation.
+* {forward}`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer_sheppard`: Sheppard's transformation
+  with cleared denominators.
+* {forward}`List.terminatingSum_whipple_4F3`: Whipple's transformation, DLMF 16.4.14.
+* {forward}`List.terminatingSum_sheppard`: Sheppard's transformation.
 
 ## Implementation notes
 
 In the cleared form, the right side is expanded by the Pfaff–Saalschütz sum in polynomial form
-(Whipple) or by the Chu–Vandermonde identity (Sheppard), the two finite sums are interchanged,
-and the inner sum is a balanced terminating `₃F₂(1)` with cleared denominators, evaluated by the
-Pfaff–Saalschütz sum. This is the proof of Andrews–Askey–Roy, read backwards. The statements
-follow the cleared forms `generalizedClearedFiniteHG_whipple` and
-`generalizedClearedFiniteHG_sheppard` and their consequences
-`balanced_fourFThree_of_finite_regular` and `sheppard_of_finite_regular` in
-`DLMF/GeneralizedHypergeometric/ClearedTerminating.lean` and
-`DLMF/GeneralizedHypergeometric/FiniteBalancedTransformations.lean` of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0); the proofs here are direct and work over
+(Whipple) or by the Chu–Vandermonde identity (Sheppard), the two finite sums are interchanged, and
+the inner sum is a balanced terminating $`{}_3F_2(1)` with cleared denominators, evaluated by the
+Pfaff–Saalschütz sum. This is the proof of Andrews–Askey–Roy, read backwards. The statements follow
+the cleared forms the source's cleared Whipple theorem and the source's cleared Sheppard theorem and
+their consequences the source's balanced four-F-three theorem for regular parameters and the
+source's Sheppard theorem for regular parameters in the source files ClearedTerminating.lean and
+FiniteBalancedTransformations.lean (both in DLMF/GeneralizedHypergeometric) of B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0); the proofs here are direct and work over
 every commutative ring.
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Encyclopedia of Mathematics and its
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Encyclopedia of Mathematics and its
   Applications 71, Cambridge University Press, 1999, Thm. 3.3.3, p. 140, and Cor. 3.3.4, p. 141.
-* NIST *Digital Library of Mathematical Functions*, 16.4.14, <https://dlmf.nist.gov/16.4>.
+* NIST _Digital Library of Mathematical Functions_, 16.4.14, {url}`https://dlmf.nist.gov/16.4`.
 -/
 
 public section
@@ -76,9 +75,9 @@ namespace TauCeti
 variable {R : Type*} [CommRing R]
 
 /-- The double sum in the cleared forms of Whipple's and Sheppard's transformations: for weights
-`w`, `∑_{j ≤ n} (−1)ʲ C(n, j) (a)ⱼ (a − n − e + 1 + j)ₙ₋ⱼ (a − n − f + 1 + j)ₙ₋ⱼ
-∑_{k ≤ j} C(j, k) wₖ (a − n − e − f + 1)ⱼ₋ₖ` is
-`∑_{k ≤ n} (−1)ᵏ C(n, k) (a)ₖ wₖ (e + k)ₙ₋ₖ (f + k)ₙ₋ₖ`. -/
+{lean}`w`,
+$`\sum_{j \le n} (-1)^j C(n, j) (a)_j (a - n - e + 1 + j)_{n-j} (a - n - f + 1 + j)_{n-j} \sum_{k \le j} C(j, k) w_k (a - n - e - f + 1)_{j-k}`
+is $`\sum_{k \le n} (-1)^k C(n, k) (a)_k w_k (e + k)_{n-k} (f + k)_{n-k}`. -/
 private theorem sum_neg_one_pow_mul_choose_sum_choose (n : ℕ) (a e f : R) (w : ℕ → R) :
     ∑ j ∈ range (n + 1), (-1) ^ j * (n.choose j : R) * (ascPochhammer R j).eval a *
         (ascPochhammer R (n - j)).eval (a - n - e + 1 + j) *
@@ -128,12 +127,12 @@ private theorem sum_neg_one_pow_mul_choose_sum_choose (n : ℕ) (a e f : R) (w :
     (ascPochhammer R (n - k)).eval (e + k) * (ascPochhammer R (n - k)).eval (f + k)) *
     neg_one_pow_mul_neg_one_pow (α := R) (n - k)
 
-/-- **Whipple's transformation with cleared denominators**: in every commutative ring, if
-`a + b + c − n + 1 = d + e + f`, then
-`∑_{k ≤ n} (−1)ᵏ C(n, k) (a)ₖ (b)ₖ (c)ₖ (d + k)ₙ₋ₖ (e + k)ₙ₋ₖ (f + k)ₙ₋ₖ` equals
-`∑_{j ≤ n} (−1)ʲ C(n, j) (a)ⱼ (d − b)ⱼ (d − c)ⱼ (d + j)ₙ₋ⱼ (a − e − n + 1 + j)ₙ₋ⱼ
-(a − f − n + 1 + j)ₙ₋ⱼ`. Over a field where the lower Pochhammer symbols do not vanish, this is
-DLMF 16.4.14 multiplied by `(d)ₙ (e)ₙ (f)ₙ`; here no parameter is excluded. -/
+/-- *Whipple's transformation with cleared denominators*: in every commutative ring, if
+$`a + b + c - n + 1 = d + e + f`, then
+$`\sum_{k \le n} (-1)^k C(n, k) (a)_k (b)_k (c)_k (d + k)_{n-k} (e + k)_{n-k} (f + k)_{n-k}` equals
+$`\sum_{j \le n} (-1)^j C(n, j) (a)_j (d - b)_j (d - c)_j (d + j)_{n-j} (a - e - n + 1 + j)_{n-j} (a - f - n + 1 + j)_{n-j}`.
+Over a field where the lower Pochhammer symbols do not vanish, this is DLMF 16.4.14 multiplied by
+$`(d)_n (e)_n (f)_n`; here no parameter is excluded. -/
 theorem sum_neg_one_pow_mul_choose_ascPochhammer_whipple (n : ℕ) {a b c d e f : R}
     (h : a + b + c - n + 1 = d + e + f) :
     ∑ k ∈ range (n + 1), (-1) ^ k * (n.choose k : R) * (ascPochhammer R k).eval a *
@@ -173,10 +172,10 @@ theorem sum_neg_one_pow_mul_choose_ascPochhammer_whipple (n : ℕ) {a b c d e f 
     sub_right_comm a (n : R) f]
   ring
 
-/-- **Sheppard's transformation with cleared denominators**: in every commutative ring,
-`∑_{k ≤ n} (−1)ᵏ C(n, k) (a)ₖ (b)ₖ (d + k)ₙ₋ₖ (e + k)ₙ₋ₖ` equals
-`∑_{j ≤ n} (−1)ʲ C(n, j) (a)ⱼ (a + b − n − d − e + 1)ⱼ (a − n − d + 1 + j)ₙ₋ⱼ
-(a − n − e + 1 + j)ₙ₋ⱼ`, for all parameters. -/
+/-- *Sheppard's transformation with cleared denominators*: in every commutative ring,
+$`\sum_{k \le n} (-1)^k C(n, k) (a)_k (b)_k (d + k)_{n-k} (e + k)_{n-k}` equals
+$`\sum_{j \le n} (-1)^j C(n, j) (a)_j (a + b - n - d - e + 1)_j (a - n - d + 1 + j)_{n-j} (a - n - e + 1 + j)_{n-j}`,
+for all parameters. -/
 theorem sum_neg_one_pow_mul_choose_ascPochhammer_sheppard (n : ℕ) (a b d e : R) :
     ∑ k ∈ range (n + 1), (-1) ^ k * (n.choose k : R) * (ascPochhammer R k).eval a *
         (ascPochhammer R k).eval b * (ascPochhammer R (n - k)).eval (d + k) *
@@ -215,12 +214,12 @@ namespace List
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- **Whipple's transformation of a balanced terminating `₄F₃(1)`** (DLMF 16.4.14): for `n : ℕ`
-and parameters in a field of characteristic zero with `a + b + c − n + 1 = d + e + f` and
-`(d)ₙ (e)ₙ (f)ₙ (a − e − n + 1)ₙ (a − f − n + 1)ₙ ≠ 0`, the terminating sum with upper
-parameters `−n, a, b, c` and lower parameters `d, e, f` is `(e − a)ₙ (f − a)ₙ/((e)ₙ (f)ₙ)` times
-the one with upper parameters `−n, a, d − b, d − c` and lower parameters
-`d, a − e − n + 1, a − f − n + 1`. -/
+/-- *Whipple's transformation of a balanced terminating $`{}_4F_3(1)`* (DLMF 16.4.14): for
+$`n : \mathbb{N}` and parameters in a field of characteristic zero with
+$`a + b + c - n + 1 = d + e + f` and $`(d)_n (e)_n (f)_n (a - e - n + 1)_n (a - f - n + 1)_n \ne 0`,
+the terminating sum with upper parameters $`-n, a, b, c` and lower parameters $`d, e, f` is
+$`(e - a)_n (f - a)_n/((e)_n (f)_n)` times the one with upper parameters $`-n, a, d - b, d - c` and
+lower parameters $`d, a - e - n + 1, a - f - n + 1`. -/
 theorem terminatingSum_whipple_4F3 (n : ℕ) (a b c d e f : K)
     (hbal : a + b + c - n + 1 = d + e + f)
     (h : (ascPochhammer K n).eval d * (ascPochhammer K n).eval e * (ascPochhammer K n).eval f *
@@ -257,11 +256,11 @@ theorem terminatingSum_whipple_4F3 (n : ℕ) (a b c d e f : K)
     terminatingSum [-(n : K), a, d - b, d - c] [d, a - e - n + 1, a - f - n + 1] n) *
     TauCeti.neg_one_pow_mul_neg_one_pow (α := K) n
 
-/-- **Sheppard's transformation of a terminating `₃F₂(1)`**: for `n : ℕ` and parameters in a
-field of characteristic zero with `(d)ₙ (e)ₙ (a − n − d + 1)ₙ (a − n − e + 1)ₙ ≠ 0`, the
-terminating sum with upper parameters `−n, a, b` and lower parameters `d, e` is
-`(d − a)ₙ (e − a)ₙ/((d)ₙ (e)ₙ)` times the one with upper parameters
-`−n, a, a + b − n − d − e + 1` and lower parameters `a − n − d + 1, a − n − e + 1`. -/
+/-- *Sheppard's transformation of a terminating $`{}_3F_2(1)`*: for $`n : \mathbb{N}` and parameters
+in a field of characteristic zero with $`(d)_n (e)_n (a - n - d + 1)_n (a - n - e + 1)_n \ne 0`, the
+terminating sum with upper parameters $`-n, a, b` and lower parameters $`d, e` is
+$`(d - a)_n (e - a)_n/((d)_n (e)_n)` times the one with upper parameters
+$`-n, a, a + b - n - d - e + 1` and lower parameters $`a - n - d + 1, a - n - e + 1`. -/
 theorem terminatingSum_sheppard (n : ℕ) (a b d e : K)
     (h : (ascPochhammer K n).eval d * (ascPochhammer K n).eval e *
       (ascPochhammer K n).eval (a - n - d + 1) * (ascPochhammer K n).eval (a - n - e + 1) ≠ 0) :

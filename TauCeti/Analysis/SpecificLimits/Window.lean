@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Exponential
 import TauCeti.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Geometric bounds along large windows
 
@@ -23,9 +25,9 @@ open Filter
 
 namespace TauCeti
 
-/-- Suppose `a / d^(k+1)` eventually bounds `v k` below, with `a, d > 0`. If at arbitrarily large
-scales `U` one can choose an index `k ≥ U` with `v k ≤ C exp(η U) / R^k`, for every `η > 0`
-(with `C` allowed to depend on `η`), then `R ≤ d`. -/
+/-- Suppose $`a / d^{k+1}` eventually bounds $`v(k)` below, with $`a, d > 0`. If at arbitrarily
+large scales $`U` one can choose an index $`k \ge U` with $`v k \le C \exp(\eta U) / R^k`, for every
+$`\eta > 0` (with $`C` allowed to depend on $`\eta`), then $`R \le d`. -/
 theorem le_of_window_exp_div_pow_bound {v : ℕ → ℝ} {a d R : ℝ} (ha : 0 < a) (hd : 0 < d)
     (hlower : ∀ᶠ k in atTop, a / d ^ (k + 1) ≤ v k)
     (hupper : ∀ η : ℝ, 0 < η → ∃ C : ℝ, ∀ U₀ : ℝ, ∃ U ≥ U₀, ∃ k : ℕ,

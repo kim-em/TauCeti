@@ -14,42 +14,49 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prolate and oblate spheroidal coordinates
 
-The prolate spheroidal coordinates (DLMF 30.13.1) with parameter `c` are the map
-`(ξ, η, φ) ↦ (c √((ξ² - 1)(1 - η²)) cos φ, c √((ξ² - 1)(1 - η²)) sin φ, c ξ η)`, and the oblate
-spheroidal coordinates (DLMF 30.14.1) are the same map with `ξ² + 1` in place of `ξ² - 1`.
+The prolate spheroidal coordinates (DLMF 30.13.1) with parameter $`c` are the map
+$`(\xi, \eta, \varphi) \mapsto (c \sqrt{(\xi^2 - 1)(1 - \eta^2)} \cos \varphi, c \sqrt{(\xi^2 - 1)(1 - \eta^2)} \sin \varphi, c \xi \eta)`,
+and the oblate spheroidal coordinates (DLMF 30.14.1) are the same map with $`\xi^2 + 1` in place of
+$`\xi^2 - 1`.
 
-For `c ≠ 0`, the prolate map sends `(1, ∞) × (-1, 1) × [0, 2π)` bijectively onto space without
-the `z`-axis (DLMF 30.13.2). The oblate map sends `(0, ∞) × (-1, 1) × [0, 2π)` bijectively onto
-space without the `z`-axis and the focal disk `z = 0`, `x² + y² ≤ c²` (DLMF 30.14.2).
+For $`c \ne 0`, the prolate map sends $`(1, \infty) \times (-1, 1) \times [0, 2\pi)` bijectively
+onto space without the $`z`-axis (DLMF 30.13.2). The oblate map sends
+$`(0, \infty) \times (-1, 1) \times [0, 2\pi)` bijectively onto space without the $`z`-axis and the
+focal disk $`z = 0`, $`x^2 + y^2 \le c^2` (DLMF 30.14.2).
 
-For `c > 0` and `ρ² = x² + y²`, the value `A = c² ξ²` is the larger root of
-`A² - (ρ² + z² + c²) A + c² z² = 0` in the prolate case and the positive root of
-`A² - (ρ² + z² - c²) A - c² z² = 0` in the oblate case. Then `ξ = √A / c`, `η = z / √A`, and
-`φ` is the polar angle of `(x, y)` in `[0, 2π)`. The case `c < 0` follows by the reflection
-`x ↦ -x` (`TauCeti.prolateMap_neg`, `TauCeti.oblateMap_neg`).
+For $`c > 0` and $`\rho^2 = x^2 + y^2`, the value $`A = c^2 \xi^2` is the larger root of
+$`A^2 - (\rho^2 + z^2 + c^2) A + c^2 z^2 = 0` in the prolate case and the positive root of
+$`A^2 - (\rho^2 + z^2 - c^2) A - c^2 z^2 = 0` in the oblate case. Then $`\xi = \sqrt{A} / c`,
+$`\eta = z / \sqrt{A}`, and $`\varphi` is the polar angle of $`(x, y)` in $`[0, 2\pi)`. The case
+$`c < 0` follows by the reflection $`x \mapsto -x` ({forward}`TauCeti.prolateMap_neg`,
+{forward}`TauCeti.oblateMap_neg`).
 
 ## Main definitions
 
-* `TauCeti.prolateMap`: prolate spheroidal coordinates.
-* `TauCeti.oblateMap`: oblate spheroidal coordinates.
+* {forward}`TauCeti.prolateMap`: prolate spheroidal coordinates.
+* {forward}`TauCeti.oblateMap`: oblate spheroidal coordinates.
 
 ## Main statements
 
-* `TauCeti.prolateMap_neg`, `TauCeti.oblateMap_neg`: the parameter `-c` gives the reflected map.
-* `TauCeti.prolateMap_bijOn`: the prolate coordinates are a bijection onto space without the
-  `z`-axis.
-* `TauCeti.oblateMap_bijOn`: the oblate coordinates are a bijection onto space without the
-  `z`-axis and the focal disk.
+* {forward}`TauCeti.prolateMap_neg`, {forward}`TauCeti.oblateMap_neg`: the parameter $`-c` gives the
+  reflected map.
+* {forward}`TauCeti.prolateMap_bijOn`: the prolate coordinates are a bijection onto space without
+  the $`z`-axis.
+* {forward}`TauCeti.oblateMap_bijOn`: the oblate coordinates are a bijection onto space without the
+  $`z`-axis and the focal disk.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, Release 1.2.8 (2026-09-15), Chapter 30
-  (H. Volkmer), <https://dlmf.nist.gov/30>: 30.13.1, 30.13.2, 30.14.1, 30.14.2.
-* N. N. Lebedev, *Special Functions and Their Applications*, revised English edition, translated
+* NIST _Digital Library of Mathematical Functions_, Release 1.2.8 (2026-09-15), Chapter 30
+  (H. Volkmer), {url}`https://dlmf.nist.gov/30`: 30.13.1, 30.13.2, 30.14.1, 30.14.2.
+* N. N. Lebedev, _Special Functions and Their Applications_, revised English edition, translated
   and edited by R. A. Silverman, Prentice-Hall, 1965, §8.6, pp. 213-215: (8.6.1), (8.6.2),
   (8.6.8), (8.6.9).
 -/
@@ -62,62 +69,71 @@ open Set Real
 
 namespace TauCeti
 
-/-- Prolate spheroidal coordinates (DLMF 30.13.1): `(ξ, η, φ) ↦ (x, y, z)` with
-`x + iy = c ((ξ² − 1)(1 − η²))^{1/2} e^{iφ}` and `z = cξη`. -/
+/-- Prolate spheroidal coordinates (DLMF 30.13.1): $`(\xi, \eta, \varphi) \mapsto (x, y, z)` with
+$`x + iy = c ((\xi^2 - 1)(1 - \eta^2))^{1/2} e^{i\varphi}` and $`z = c\xi\eta`. -/
 def prolateMap (c : ℝ) (p : ℝ × ℝ × ℝ) : EuclideanSpace ℝ (Fin 3) :=
   !₂[c * √((p.1 ^ 2 - 1) * (1 - p.2.1 ^ 2)) * Real.cos p.2.2,
     c * √((p.1 ^ 2 - 1) * (1 - p.2.1 ^ 2)) * Real.sin p.2.2, c * p.1 * p.2.1]
 
-/-- Oblate spheroidal coordinates (DLMF 30.14.1): `(ξ, η, φ) ↦ (x, y, z)` with
-`x + iy = c ((ξ² + 1)(1 − η²))^{1/2} e^{iφ}` and `z = cξη`. -/
+/-- Oblate spheroidal coordinates (DLMF 30.14.1): $`(\xi, \eta, \varphi) \mapsto (x, y, z)` with
+$`x + iy = c ((\xi^2 + 1)(1 - \eta^2))^{1/2} e^{i\varphi}` and $`z = c\xi\eta`. -/
 def oblateMap (c : ℝ) (p : ℝ × ℝ × ℝ) : EuclideanSpace ℝ (Fin 3) :=
   !₂[c * √((p.1 ^ 2 + 1) * (1 - p.2.1 ^ 2)) * Real.cos p.2.2,
     c * √((p.1 ^ 2 + 1) * (1 - p.2.1 ^ 2)) * Real.sin p.2.2, c * p.1 * p.2.1]
 
-/-- The coordinate `x` of `prolateMap c (ξ, η, φ)` is `c √((ξ² − 1)(1 − η²)) cos φ`. -/
+/-- The coordinate $`x` of {forward_lean}`prolateMap c (ξ, η, φ)` is
+$`c \sqrt{(\xi^2 - 1)(1 - \eta^2)} \cos \varphi`.
+-/
 @[simp]
 theorem prolateMap_apply_zero (c : ℝ) (p : ℝ × ℝ × ℝ) :
     prolateMap c p 0 = c * √((p.1 ^ 2 - 1) * (1 - p.2.1 ^ 2)) * Real.cos p.2.2 := (rfl)
 
-/-- The coordinate `y` of `prolateMap c (ξ, η, φ)` is `c √((ξ² − 1)(1 − η²)) sin φ`. -/
+/-- The coordinate $`y` of {forward_lean}`prolateMap c (ξ, η, φ)` is
+$`c \sqrt{(\xi^2 - 1)(1 - \eta^2)} \sin \varphi`.
+-/
 @[simp]
 theorem prolateMap_apply_one (c : ℝ) (p : ℝ × ℝ × ℝ) :
     prolateMap c p 1 = c * √((p.1 ^ 2 - 1) * (1 - p.2.1 ^ 2)) * Real.sin p.2.2 := (rfl)
 
-/-- The coordinate `z` of `prolateMap c (ξ, η, φ)` is `c ξ η`. -/
+/-- The coordinate $`z` of {forward_lean}`prolateMap c (ξ, η, φ)` is $`c \xi \eta`. -/
 @[simp]
 theorem prolateMap_apply_two (c : ℝ) (p : ℝ × ℝ × ℝ) :
     prolateMap c p 2 = c * p.1 * p.2.1 := (rfl)
 
-/-- The coordinate `x` of `oblateMap c (ξ, η, φ)` is `c √((ξ² + 1)(1 − η²)) cos φ`. -/
+/-- The coordinate $`x` of {forward_lean}`oblateMap c (ξ, η, φ)` is
+$`c \sqrt{(\xi^2 + 1)(1 - \eta^2)} \cos \varphi`.
+-/
 @[simp]
 theorem oblateMap_apply_zero (c : ℝ) (p : ℝ × ℝ × ℝ) :
     oblateMap c p 0 = c * √((p.1 ^ 2 + 1) * (1 - p.2.1 ^ 2)) * Real.cos p.2.2 := (rfl)
 
-/-- The coordinate `y` of `oblateMap c (ξ, η, φ)` is `c √((ξ² + 1)(1 − η²)) sin φ`. -/
+/-- The coordinate $`y` of {forward_lean}`oblateMap c (ξ, η, φ)` is
+$`c \sqrt{(\xi^2 + 1)(1 - \eta^2)} \sin \varphi`.
+-/
 @[simp]
 theorem oblateMap_apply_one (c : ℝ) (p : ℝ × ℝ × ℝ) :
     oblateMap c p 1 = c * √((p.1 ^ 2 + 1) * (1 - p.2.1 ^ 2)) * Real.sin p.2.2 := (rfl)
 
-/-- The coordinate `z` of `oblateMap c (ξ, η, φ)` is `c ξ η`. -/
+/-- The coordinate $`z` of {forward_lean}`oblateMap c (ξ, η, φ)` is $`c \xi \eta`. -/
 @[simp]
 theorem oblateMap_apply_two (c : ℝ) (p : ℝ × ℝ × ℝ) :
     oblateMap c p 2 = c * p.1 * p.2.1 := (rfl)
 
-/-- `prolateMap (-c)` is the reflection `x ↦ -x` of `prolateMap c`. -/
+/-- {lean}`prolateMap (-c)` is the reflection $`x \mapsto -x` of {lean}`prolateMap c`. -/
 theorem prolateMap_neg (c : ℝ) (p : ℝ × ℝ × ℝ) : prolateMap (-c) p = -prolateMap c p := by
   ext i; fin_cases i <;> simp [prolateMap]
 
-/-- `oblateMap (-c)` is the reflection `x ↦ -x` of `oblateMap c`. -/
+/-- {lean}`oblateMap (-c)` is the reflection $`x \mapsto -x` of {lean}`oblateMap c`. -/
 theorem oblateMap_neg (c : ℝ) (p : ℝ × ℝ × ℝ) : oblateMap (-c) p = -oblateMap c p := by
   ext i; fin_cases i <;> simp [oblateMap]
 
 /-! ### Steps shared by the prolate and the oblate case -/
 
-/-- Let `c > 0`, `ξ, ξ' > 0`, `φ, φ' ∈ [0, 2π)`, `(ξ'² + a)(1 - η'²) > 0` and
-`ξ'² + a η² ≠ 0`. If `c √((ξ² + a)(1 - η²)) (cos φ, sin φ)` and
-`c ξ η` agree with the same values at `(ξ', η', φ')`, then `(ξ, η, φ) = (ξ', η', φ')`. The
-prolate case is `a = -1` and the oblate case is `a = 1`. -/
+/-- Let $`c > 0`, $`\xi, \xi' > 0`, $`\varphi, \varphi' \in [0, 2\pi)`,
+$`(\xi'^2 + a)(1 - \eta'^2) > 0` and $`\xi'^2 + a \eta^2 \ne 0`. If
+$`c \sqrt{(\xi^2 + a)(1 - \eta^2)} (\cos \varphi, \sin \varphi)` and $`c \xi \eta` agree with the
+same values at $`(\xi', \eta', \varphi')`, then $`(\xi, \eta, \varphi) = (\xi', \eta', \varphi')`.
+The prolate case is $`a = -1` and the oblate case is $`a = 1`. -/
 private theorem eq_of_mul_sqrt_mul_cos_eq {a c ξ η φ ξ' η' φ' : ℝ} (hc : 0 < c) (hξ : 0 < ξ)
     (hξ' : 0 < ξ') (hφ : φ ∈ Ico 0 (2 * π)) (hφ' : φ' ∈ Ico 0 (2 * π))
     (hq₀' : 0 < (ξ' ^ 2 + a) * (1 - η' ^ 2)) (hne : ξ' ^ 2 + a * η ^ 2 ≠ 0)
@@ -146,9 +162,9 @@ private theorem eq_of_mul_sqrt_mul_cos_eq {a c ξ η φ ξ' η' φ' : ℝ} (hc :
   obtain rfl : η = η' := mul_left_cancel₀ hξ.ne' hz
   rfl
 
-/-- If `c > 0`, `A > 0` and `(A + a c²)(A - z²) = q A`, then
-`c √(((√A / c)² + a)(1 - (z / √A)²)) = √q`. The prolate case is `a = -1` and the oblate case
-is `a = 1`. -/
+/-- If $`c > 0`, $`A > 0` and $`(A + a c^2)(A - z^2) = q A`, then
+$`c \sqrt{((\sqrt{A} / c)^2 + a)(1 - (z / \sqrt{A})^2)} = \sqrt{q}`. The prolate case is $`a = -1`
+and the oblate case is $`a = 1`. -/
 private theorem mul_sqrt_eq_sqrt_of_mul_eq {a c q z A : ℝ} (hc : 0 < c) (hA : 0 < A)
     (hkey : (A + a * c ^ 2) * (A - z ^ 2) = q * A) :
     c * √(((√A / c) ^ 2 + a) * (1 - (z / √A) ^ 2)) = √q := by
@@ -160,8 +176,8 @@ private theorem mul_sqrt_eq_sqrt_of_mul_eq {a c q z A : ℝ} (hc : 0 < c) (hA : 
 
 /-! ### Prolate coordinates -/
 
-/-- The prolate coordinates map `(1, ∞) × (-1, 1) × [0, 2π)` into space without the
-`z`-axis. -/
+/-- The prolate coordinates map $`(1, \infty) \times (-1, 1) \times [0, 2\pi)` into space without
+the $`z`-axis. -/
 private theorem prolateMap_mapsTo {c : ℝ} (hc : 0 < c) :
     MapsTo (prolateMap c) (Ioi 1 ×ˢ Ioo (-1) 1 ×ˢ Ico 0 (2 * π)) {x | x 0 ≠ 0 ∨ x 1 ≠ 0} := by
   rintro ⟨ξ, η, φ⟩ ⟨hξ, ⟨hη₁, hη₂⟩, -⟩
@@ -171,7 +187,7 @@ private theorem prolateMap_mapsTo {c : ℝ} (hc : 0 < c) :
   simpa only [mem_ofPred_eq, prolateMap_apply_zero, prolateMap_apply_one] using
     Real.mul_cos_ne_zero_or_mul_sin_ne_zero hr.ne' φ
 
-/-- The prolate coordinates are injective on `(1, ∞) × (-1, 1) × [0, 2π)`. -/
+/-- The prolate coordinates are injective on $`(1, \infty) \times (-1, 1) \times [0, 2\pi)`. -/
 private theorem prolateMap_injOn {c : ℝ} (hc : 0 < c) :
     InjOn (prolateMap c) (Ioi 1 ×ˢ Ioo (-1) 1 ×ˢ Ico 0 (2 * π)) := by
   rintro ⟨ξ, η, φ⟩ ⟨hξ, ⟨hη₁, hη₂⟩, hφ⟩ ⟨ξ', η', φ'⟩ ⟨hξ', ⟨hη₁', hη₂'⟩, hφ'⟩ h
@@ -185,8 +201,8 @@ private theorem prolateMap_injOn {c : ℝ} (hc : 0 < c) :
     (mul_pos (by nlinarith) (by nlinarith))
     (by nlinarith : 0 < ξ' ^ 2 + -1 * η ^ 2).ne' h0 h1 h2
 
-/-- The prolate coordinates map `(1, ∞) × (-1, 1) × [0, 2π)` onto space without the
-`z`-axis. -/
+/-- The prolate coordinates map $`(1, \infty) \times (-1, 1) \times [0, 2\pi)` onto space without
+the $`z`-axis. -/
 private theorem prolateMap_surjOn {c : ℝ} (hc : 0 < c) :
     SurjOn (prolateMap c) (Ioi 1 ×ˢ Ioo (-1) 1 ×ˢ Ico 0 (2 * π)) {x | x 0 ≠ 0 ∨ x 1 ≠ 0} := by
   intro x hx
@@ -227,8 +243,8 @@ private theorem prolateMap_surjOn {c : ℝ} (hc : 0 < c) :
   ext i; fin_cases i
   exacts [e0, e1, e2]
 
-/-- **Prolate spheroidal coordinates** (DLMF 30.13.2): for `c ≠ 0`, `prolateMap c` maps
-`(1, ∞) × (-1, 1) × [0, 2π)` bijectively onto space without the `z`-axis. -/
+/-- *Prolate spheroidal coordinates* (DLMF 30.13.2): for $`c \ne 0`, {lean}`prolateMap c` maps
+$`(1, \infty) \times (-1, 1) \times [0, 2\pi)` bijectively onto space without the $`z`-axis. -/
 theorem prolateMap_bijOn {c : ℝ} (hc : c ≠ 0) :
     BijOn (prolateMap c) (Ioi 1 ×ˢ Ioo (-1) 1 ×ˢ Ico 0 (2 * π))
       {x | x 0 ≠ 0 ∨ x 1 ≠ 0} := by
@@ -252,8 +268,8 @@ example :
 
 /-! ### Oblate coordinates -/
 
-/-- The oblate coordinates map `(0, ∞) × (-1, 1) × [0, 2π)` into space without the `z`-axis
-and the focal disk `z = 0`, `x² + y² ≤ c²`. -/
+/-- The oblate coordinates map $`(0, \infty) \times (-1, 1) \times [0, 2\pi)` into space without the
+$`z`-axis and the focal disk $`z = 0`, $`x^2 + y^2 \le c^2`. -/
 private theorem oblateMap_mapsTo {c : ℝ} (hc : 0 < c) :
     MapsTo (oblateMap c) (Ioi 0 ×ˢ Ioo (-1) 1 ×ˢ Ico 0 (2 * π))
       {x | (x 0 ≠ 0 ∨ x 1 ≠ 0) ∧ (x 2 ≠ 0 ∨ c ^ 2 < x 0 ^ 2 + x 1 ^ 2)} := by
@@ -272,7 +288,7 @@ private theorem oblateMap_mapsTo {c : ℝ} (hc : 0 < c) :
     nlinarith [mul_pos (pow_pos hc 2) (pow_pos hξ 2)]
   · exact Or.inl (mul_ne_zero (mul_ne_zero hc.ne' hξ.ne') hη)
 
-/-- The oblate coordinates are injective on `(0, ∞) × (-1, 1) × [0, 2π)`. -/
+/-- The oblate coordinates are injective on $`(0, \infty) \times (-1, 1) \times [0, 2\pi)`. -/
 private theorem oblateMap_injOn {c : ℝ} (hc : 0 < c) :
     InjOn (oblateMap c) (Ioi 0 ×ˢ Ioo (-1) 1 ×ˢ Ico 0 (2 * π)) := by
   rintro ⟨ξ, η, φ⟩ ⟨hξ, ⟨hη₁, hη₂⟩, hφ⟩ ⟨ξ', η', φ'⟩ ⟨hξ', ⟨hη₁', hη₂'⟩, hφ'⟩ h
@@ -284,8 +300,8 @@ private theorem oblateMap_injOn {c : ℝ} (hc : 0 < c) :
   exact eq_of_mul_sqrt_mul_cos_eq hc hξ hξ' hφ hφ' (mul_pos (by positivity) (by nlinarith))
     (by positivity) h0 h1 h2
 
-/-- The oblate coordinates map `(0, ∞) × (-1, 1) × [0, 2π)` onto space without the `z`-axis
-and the focal disk `z = 0`, `x² + y² ≤ c²`. -/
+/-- The oblate coordinates map $`(0, \infty) \times (-1, 1) \times [0, 2\pi)` onto space without the
+$`z`-axis and the focal disk $`z = 0`, $`x^2 + y^2 \le c^2`. -/
 private theorem oblateMap_surjOn {c : ℝ} (hc : 0 < c) :
     SurjOn (oblateMap c) (Ioi 0 ×ˢ Ioo (-1) 1 ×ˢ Ico 0 (2 * π))
       {x | (x 0 ≠ 0 ∨ x 1 ≠ 0) ∧ (x 2 ≠ 0 ∨ c ^ 2 < x 0 ^ 2 + x 1 ^ 2)} := by
@@ -330,9 +346,9 @@ private theorem oblateMap_surjOn {c : ℝ} (hc : 0 < c) :
   ext i; fin_cases i
   exacts [e0, e1, e2]
 
-/-- **Oblate spheroidal coordinates** (DLMF 30.14.2): for `c ≠ 0`, `oblateMap c` maps
-`(0, ∞) × (-1, 1) × [0, 2π)` bijectively onto space without the `z`-axis and the focal disk
-`z = 0`, `x² + y² ≤ c²`. -/
+/-- *Oblate spheroidal coordinates* (DLMF 30.14.2): for $`c \ne 0`, {lean}`oblateMap c` maps
+$`(0, \infty) \times (-1, 1) \times [0, 2\pi)` bijectively onto space without the $`z`-axis and the
+focal disk $`z = 0`, $`x^2 + y^2 \le c^2`. -/
 theorem oblateMap_bijOn {c : ℝ} (hc : c ≠ 0) :
     BijOn (oblateMap c) (Ioi 0 ×ˢ Ioo (-1) 1 ×ˢ Ico 0 (2 * π))
       {x | (x 0 ≠ 0 ∨ x 1 ≠ 0) ∧ (x 2 ≠ 0 ∨ c ^ 2 < x 0 ^ 2 + x 1 ^ 2)} := by

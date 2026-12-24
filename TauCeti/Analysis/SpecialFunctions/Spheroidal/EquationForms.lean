@@ -11,44 +11,52 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.Deriv.CompMul
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Other forms of the spheroidal equation
 
 The spheroidal differential equation (DLMF 30.2.1) is
-`(1 - z²) w'' - 2z w' + (λ + γ²(1 - z²) - μ²/(1 - z²)) w = 0`. This file proves, as identities
-between differential expressions, that the standard substitutions turn it into its other forms:
+$`(1 - z^2) w'' - 2z w' + (\lambda + \gamma^2(1 - z^2) - \mu^2/(1 - z^2)) w = 0`. This file proves,
+as identities between differential expressions, that the standard substitutions turn it into its
+other forms:
 
-* **the Liouville form** (DLMF 30.2.2–30.2.3): with `z = cos t` and `w = (sin t)^{-1/2} g`,
-  `g'' + (λ + 1/4 + γ² sin² t + (1/4 - μ²)/sin² t) g` is `(sin t)^{1/2}` times the left side of
-  30.2.1 at `cos t`;
-* **the form in `ζ = γz`** (DLMF 30.2.4): for `γ ≠ 0` and `v(ζ) = w(ζ/γ)`,
-  `(ζ² - γ²) v'' + 2ζ v' + (ζ² - λ - γ² - γ²μ²/(ζ² - γ²)) v` at `ζ = γz` is minus the left side of
-  30.2.1 at `z`;
-* **Mathieu's equation** (DLMF §30.2(iii)): for `μ² = 1/4` the Liouville form is Mathieu's
-  equation `g'' + (a - 2q cos 2t) g = 0` with `a = λ + 1/4 + γ²/2` and `q = γ²/4`;
-* **Legendre's equation** (DLMF §30.2(iii)): for `γ = 0` and `λ = ν(ν + 1)`, 30.2.1 is the
-  associated Legendre equation, in the form of `TauCeti/Analysis/SpecialFunctions/Legendre/`.
+* *the Liouville form* (DLMF 30.2.2–30.2.3): with $`z = \cos t` and $`w = (\sin t)^{-1/2} g`,
+  $`g'' + (\lambda + 1/4 + \gamma^2 \sin^2 t + (1/4 - \mu^2)/\sin^2 t) g` is $`(\sin t)^{1/2}` times
+  the left side of 30.2.1 at $`\cos t`;
+* *the form in $`\zeta = \gamma z`* (DLMF 30.2.4): for $`\gamma \ne 0` and
+  $`v(\zeta) = w(\zeta/\gamma)`,
+  $`(\zeta^2 - \gamma^2) v'' + 2\zeta v' + (\zeta^2 - \lambda - \gamma^2 - \gamma^2\mu^2/(\zeta^2 - \gamma^2)) v`
+  at $`\zeta = \gamma z` is minus the left side of 30.2.1 at $`z`;
+* *Mathieu's equation* (DLMF §30.2(iii)): for $`\mu^2 = 1/4` the Liouville form is Mathieu's
+  equation $`g'' + (a - 2q \cos 2t) g = 0` with $`a = \lambda + 1/4 + \gamma^2/2` and
+  $`q = \gamma^2/4`;
+* *Legendre's equation* (DLMF §30.2(iii)): for $`\gamma = 0` and $`\lambda = \nu(\nu + 1)`, 30.2.1
+  is the associated Legendre equation, in the form used by the Legendre modules (for example
+  {module -checked}`TauCeti.Analysis.SpecialFunctions.Legendre.Wronskian`).
 
-The equations are written out explicitly with Mathlib's `deriv`; no predicate is introduced.
+The equations are written out explicitly with Mathlib's {name}`deriv`; no predicate is introduced.
 
 ## Main statements
 
-* `TauCeti.spheroidal_liouville_form`: the Liouville form 30.2.2 under 30.2.3.
-* `TauCeti.spheroidal_zeta_form`: the form 30.2.4 in `ζ = γz`.
-* `TauCeti.spheroidal_mathieu_form`: Mathieu's equation at `μ² = 1/4`.
-* `TauCeti.spheroidal_legendre_form`: Legendre's equation at `γ = 0`.
+* {forward}`TauCeti.spheroidal_liouville_form`: the Liouville form 30.2.2 under 30.2.3.
+* {forward}`TauCeti.spheroidal_zeta_form`: the form 30.2.4 in $`\zeta = \gamma z`.
+* {forward}`TauCeti.spheroidal_mathieu_form`: Mathieu's equation at $`\mu^2 = 1/4`.
+* {forward}`TauCeti.spheroidal_legendre_form`: Legendre's equation at $`\gamma = 0`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, equations 30.2.1–30.2.4 and §30.2(iii).
-* G. Kristensson, *Second Order Differential Equations*, Springer, 2010, §8.6.3, p. 161.
+* _NIST Digital Library of Mathematical Functions_, equations 30.2.1–30.2.4 and §30.2(iii).
+* G. Kristensson, _Second Order Differential Equations_, Springer, 2010, §8.6.3, p. 161.
 
 The computation is adapted from the prior formalization lean-DLMF of B. Braams
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Spheroidal/Basic/Equation.lean`
-(`isSpheroidalLiouvilleSolution_of_isSpheroidalSolutionOn`,
-`isSpheroidalZetaSolution_of_isSpheroidalSolutionOn`, `spheroidalLiouville_coeff_mathieu`),
-restated here as pointwise identities without the source's solution predicates.
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Spheroidal/Basic/Equation.lean (the
+source's lemma that a spheroidal solution gives a Liouville-form solution, the source's lemma that a
+spheroidal solution gives a solution of the form in the variable zeta, the source's lemma on the
+Mathieu coefficients of the Liouville form), restated here as pointwise identities without the
+source's solution predicates.
 -/
 
 public section
@@ -57,14 +65,14 @@ open Complex Filter Topology
 
 namespace TauCeti
 
-/-- The derivative of `(sin t)^{1/2}` where `sin t` lies in the slit plane. -/
+/-- The derivative of $`(\sin t)^{1/2}` where {lean}`sin t` lies in the slit plane. -/
 private theorem hasDerivAt_sin_cpow_half {t : ℂ} (ht : sin t ∈ slitPlane) :
     HasDerivAt (fun s ↦ sin s ^ (1 / 2 : ℂ)) (sin t ^ (1 / 2 : ℂ) * (cos t / (2 * sin t))) t := by
   refine ((hasDerivAt_sin t).cpow_const ht).congr_deriv ?_
   rw [Complex.cpow_sub _ _ (slitPlane_ne_zero ht), Complex.cpow_one]
   field_simp
 
-/-- The first derivative of `g(s) = (sin s)^{1/2} w(cos s)` near `t`. -/
+/-- The first derivative of $`g(s) = (\sin s)^{1/2} w(\cos s)` near {lean}`t`. -/
 private theorem deriv_sin_cpow_half_mul_comp_cos {w : ℂ → ℂ} {t : ℂ} (hw : AnalyticAt ℂ w (cos t))
     (ht : sin t ∈ slitPlane) :
     deriv (fun s ↦ sin s ^ (1 / 2 : ℂ) * w (cos s)) =ᶠ[𝓝 t] fun s ↦ sin s ^ (1 / 2 : ℂ) *
@@ -75,11 +83,11 @@ private theorem deriv_sin_cpow_half_mul_comp_cos {w : ℂ → ℂ} {t : ℂ} (hw
     (hws.differentiableAt.hasDerivAt.comp s (hasDerivAt_cos s))).deriv).trans
     (by simp only [Function.comp_apply]; ring)
 
-/-- **The Liouville form** (DLMF 30.2.2, 30.2.3): for `w` analytic at `cos t` and `sin t` in the
-slit plane, `g(s) = (sin s)^{1/2} w(cos s)` satisfies
-`g''(t) + (λ + 1/4 + γ² sin² t + (1/4 - μ²)/sin² t) g(t) = (sin t)^{1/2} E(cos t)`, where `E` is
-the left side of the spheroidal equation 30.2.1. In particular `w` solves 30.2.1 at `cos t`
-exactly when `g` solves 30.2.2 at `t`. -/
+/-- *The Liouville form* (DLMF 30.2.2, 30.2.3): for {lean}`w` analytic at {lean}`cos t` and
+{lean}`sin t` in the slit plane, $`g(s) = (\sin s)^{1/2} w(\cos s)` satisfies
+$`g''(t) + (\lambda + 1/4 + \gamma^2 \sin^2 t + (1/4 - \mu^2)/\sin^2 t) g(t) = (\sin t)^{1/2} E(\cos t)`,
+where $`E` is the left side of the spheroidal equation 30.2.1. In particular {lean}`w` solves 30.2.1
+at {lean}`cos t` exactly when $`g` solves 30.2.2 at {lean}`t`. -/
 theorem spheroidal_liouville_form (lam γ2 μ : ℂ) {w : ℂ → ℂ} {t : ℂ}
     (hw : AnalyticAt ℂ w (cos t)) (ht : sin t ∈ slitPlane) :
     deriv (deriv fun s ↦ sin s ^ (1 / 2 : ℂ) * w (cos s)) t +
@@ -101,10 +109,10 @@ theorem spheroidal_liouville_form (lam γ2 μ : ℂ) {w : ℂ → ℂ} {t : ℂ}
   field_simp
   linear_combination (-4 * sin t ^ (1 / 2 : ℂ) * w (cos t)) * sin_sq_add_cos_sq t
 
-/-- **Mathieu's equation** (DLMF §30.2(iii); Kristensson §8.6.3, p. 161): for `μ² = 1/4`, the
-Liouville form of 30.2.1 is Mathieu's equation `g'' + (a - 2q cos 2t) g = 0` with
-`a = λ + 1/4 + γ²/2` and `q = γ²/4`: for `g(s) = (sin s)^{1/2} w(cos s)`,
-`g''(t) + (a - 2q cos 2t) g(t) = (sin t)^{1/2} E(cos t)`, where `E` is the left side of the
+/-- *Mathieu's equation* (DLMF §30.2(iii); Kristensson §8.6.3, p. 161): for $`\mu^2 = 1/4`, the
+Liouville form of 30.2.1 is Mathieu's equation $`g'' + (a - 2q \cos 2t) g = 0` with
+$`a = \lambda + 1/4 + \gamma^2/2` and $`q = \gamma^2/4`: for $`g(s) = (\sin s)^{1/2} w(\cos s)`,
+$`g''(t) + (a - 2q \cos 2t) g(t) = (\sin t)^{1/2} E(\cos t)`, where $`E` is the left side of the
 spheroidal equation 30.2.1. -/
 theorem spheroidal_mathieu_form (lam γ2 : ℂ) {μ : ℂ} (hμ : μ ^ 2 = 1 / 4) {w : ℂ → ℂ} {t : ℂ}
     (hw : AnalyticAt ℂ w (cos t)) (ht : sin t ∈ slitPlane) :
@@ -117,9 +125,11 @@ theorem spheroidal_mathieu_form (lam γ2 : ℂ) {μ : ℂ} (hμ : μ ^ 2 = 1 / 4
   rw [← spheroidal_liouville_form lam γ2 μ hw ht, hμ, sub_self, zero_div, add_zero, cos_two_mul]
   linear_combination -γ2 * (sin t ^ (1 / 2 : ℂ) * w (cos t)) * sin_sq_add_cos_sq t
 
-/-- **The form in `ζ = γz`** (DLMF 30.2.4): for `γ ≠ 0` and `v(ζ) = w(ζ/γ)`, the left side
-`(ζ² - γ²) v'' + 2ζ v' + (ζ² - λ - γ² - γ²μ²/(ζ² - γ²)) v` of 30.2.4 at `ζ = γz` is minus the
-left side of the spheroidal equation 30.2.1 at `z`, with `γ²` in place of `γ2`. -/
+/-- *The form in $`\zeta = \gamma z`* (DLMF 30.2.4): for $`\gamma \ne 0` and
+$`v(\zeta) = w(\zeta/\gamma)`, the left side
+$`(\zeta^2 - \gamma^2) v'' + 2\zeta v' + (\zeta^2 - \lambda - \gamma^2 - \gamma^2\mu^2/(\zeta^2 - \gamma^2)) v`
+of 30.2.4 at $`\zeta = \gamma z` is minus the left side of the spheroidal equation 30.2.1 at
+{lean}`z`, with $`\gamma^2` in place of {forward_lean}`γ2`. -/
 theorem spheroidal_zeta_form (lam μ : ℂ) {γ : ℂ} (hγ : γ ≠ 0) (w : ℂ → ℂ) (z : ℂ) :
     ((γ * z) ^ 2 - γ ^ 2) * deriv (deriv fun ζ ↦ w (ζ / γ)) (γ * z) +
         2 * (γ * z) * deriv (fun ζ ↦ w (ζ / γ)) (γ * z) +
@@ -138,10 +148,11 @@ theorem spheroidal_zeta_form (lam μ : ℂ) {γ : ℂ} (hγ : γ ≠ 0) (w : ℂ
   field_simp
   ring
 
-/-- **Legendre's equation** (DLMF §30.2(iii)): for `γ = 0` and `λ = ν(ν + 1)`, the spheroidal
-equation 30.2.1 is the associated Legendre equation
-`(1 - z²) w'' - 2z w' + (ν(ν + 1) - μ²/(1 - z²)) w = 0`, in the form of
-`TauCeti.hasDerivAt_one_sub_sq_mul_wronskian_of_legendreEquation`. -/
+/-- *Legendre's equation* (DLMF §30.2(iii)): for $`\gamma = 0` and $`\lambda = \nu(\nu + 1)`, the
+spheroidal equation 30.2.1 is the associated Legendre equation
+$`(1 - z^2) w'' - 2z w' + (\nu(\nu + 1) - \mu^2/(1 - z^2)) w = 0`, in the form of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Legendre.Wronskian")}`TauCeti.hasDerivAt_one_sub_sq_mul_wronskian_of_legendreEquation`.
+-/
 theorem spheroidal_legendre_form (ν μ : ℂ) (w : ℂ → ℂ) (z : ℂ) :
     (1 - z ^ 2) * deriv (deriv w) z - 2 * z * deriv w z +
         (ν * (ν + 1) + 0 * (1 - z ^ 2) - μ ^ 2 / (1 - z ^ 2)) * w z =

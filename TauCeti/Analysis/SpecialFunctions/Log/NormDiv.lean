@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Quotient bounds under logarithmic growth
 
@@ -19,8 +21,8 @@ public section
 namespace TauCeti
 
 /-- For a denominator of norm at least one, the logarithmic bound with argument
-`q * (‖z‖ + 2)` bounds the quotient by `3 * |C| * |q|`, provided the argument has
-absolute value at least one or `q = 0`. -/
+$`q \cdot (\|z\| + 2)` bounds the quotient by $`3 \cdot |C| \cdot |q|`, provided the argument has
+absolute value at least one or $`q = 0`. -/
 theorem norm_div_le_of_norm_le_log_mul_add_two {𝕜 : Type*} [NormedDivisionRing 𝕜]
     {w z : 𝕜} {C q : ℝ} (h : ‖w‖ ≤ C * Real.log (q * (‖z‖ + 2)))
     (hz : 1 ≤ ‖z‖) (hqz : |q|⁻¹ ≤ ‖z‖ + 2) : ‖w / z‖ ≤ 3 * |C| * |q| := by

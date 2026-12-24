@@ -16,42 +16,54 @@ public import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Basic
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.ClosedDisc
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Continuity
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lobachevsky's function
 
-Lobachevsky's function is `Λ(θ) = -∫₀^θ log |2 sin t| dt`. Classically it computes hyperbolic
-volumes: an ideal tetrahedron with dihedral angles `α, β, γ` has volume `Λ(α) + Λ(β) + Λ(γ)`, and
-for a shape `z` in the upper half-plane this sum is the Bloch–Wigner dilogarithm `D(z)`. Neither
-fact is proved here; this file supplies the function and its analytic properties.
+Lobachevsky's function is $`\Lambda(\theta) = -\int_0^\theta \log |2 \sin t| \, dt`. Classically it
+computes hyperbolic volumes: an ideal tetrahedron with dihedral angles $`\alpha, \beta, \gamma` has
+volume $`\Lambda(\alpha) + \Lambda(\beta) + \Lambda(\gamma)`, and for a shape $`z` in the upper
+half-plane this sum is the Bloch–Wigner dilogarithm $`D(z)`. Neither fact is proved here; this file
+supplies the function and its analytic properties.
 
-This file defines `TauCeti.Polylog.lobachevsky` for every real argument, using that the
-logarithmic integrand is locally integrable through its singularities at the multiples of `π`,
-and proves its basic functional equations: it is odd, `π`-periodic, satisfies the reflection
-`Λ(π - θ) = -Λ(θ)` and the duplication formula `Λ(2θ) = 2Λ(θ) + 2Λ(θ + π/2)`. Away from the
-multiples of `π` it is differentiable with derivative `-log |2 sin θ|`. Its Fourier series
-`Λ(θ) = 1/2 ∑_{m ≥ 1} sin (2mθ) / m²` converges absolutely and uniformly on the real line;
-equivalently `Λ(θ) = Im Li₂(e^{2iθ}) / 2`, which is how the series is proved.
+This file defines {forward}`TauCeti.Polylog.lobachevsky` for every real argument, using that the
+logarithmic integrand is locally integrable through its singularities at the multiples of $`\pi`,
+and proves its basic functional equations: it is odd, $`\pi`-periodic, satisfies the reflection
+$`\Lambda(\pi - \theta) = -\Lambda(\theta)` and the duplication formula
+$`\Lambda(2\theta) = 2\Lambda(\theta) + 2\Lambda(\theta + \pi/2)`. Away from the multiples of $`\pi`
+it is differentiable with derivative $`-\log |2 \sin \theta|`. Its Fourier series
+$`\Lambda(\theta) = \frac{1}{2} \sum_{m \ge 1} \sin(2m\theta) / m^2` converges absolutely and
+uniformly on the real line; equivalently
+$`\Lambda(\theta) = \operatorname{Im} \operatorname{Li}_2(e^{2i\theta}) / 2`, which is how the
+series is proved.
 
 ## Main results
 
-* `TauCeti.Polylog.lobachevsky`: Lobachevsky's function.
-* `TauCeti.Polylog.lobachevsky_neg`, `TauCeti.Polylog.lobachevsky_periodic`,
-  `TauCeti.Polylog.lobachevsky_pi_sub` and `TauCeti.Polylog.lobachevsky_two_mul`: oddness,
-  `π`-periodicity, reflection and duplication.
-* `TauCeti.Polylog.lobachevsky_arg_inv`: `Λ(arg w⁻¹) = -Λ(arg w)` for every complex `w`.
-* `TauCeti.Polylog.integral_log_two_mul_cos`: `∫₀^a log |2 cos t| dt = Λ(π/2 - a)`.
-* `TauCeti.Polylog.hasDerivAt_lobachevsky`: the derivative away from the multiples of `π`.
-* `TauCeti.Polylog.lobachevsky_eq_im_polylog_two`: `Λ(θ) = Im Li₂(e^{2iθ}) / 2`.
-* `TauCeti.Polylog.hasSum_lobachevsky` and `TauCeti.Polylog.tendstoUniformly_lobachevsky`:
-  the Fourier sine series and its uniform convergence.
+* {forward}`TauCeti.Polylog.lobachevsky`: Lobachevsky's function.
+* {forward}`TauCeti.Polylog.lobachevsky_neg`, {forward}`TauCeti.Polylog.lobachevsky_periodic`,
+  {forward}`TauCeti.Polylog.lobachevsky_pi_sub` and {forward}`TauCeti.Polylog.lobachevsky_two_mul`:
+  oddness, $`\pi`-periodicity, reflection and duplication.
+* {forward}`TauCeti.Polylog.lobachevsky_arg_inv`: $`\Lambda(\arg w^{-1}) = -\Lambda(\arg w)` for
+  every complex $`w`.
+* {forward}`TauCeti.Polylog.integral_log_two_mul_cos`:
+  $`\int_0^a \log |2 \cos t| \, dt = \Lambda(\pi/2 - a)`.
+* {forward}`TauCeti.Polylog.hasDerivAt_lobachevsky`: the derivative away from the multiples of
+  $`\pi`.
+* {forward}`TauCeti.Polylog.lobachevsky_eq_im_polylog_two`:
+  $`\Lambda(\theta) = \operatorname{Im} \operatorname{Li}_2(e^{2i\theta}) / 2`.
+* {forward}`TauCeti.Polylog.hasSum_lobachevsky` and
+  {forward}`TauCeti.Polylog.tendstoUniformly_lobachevsky`: the Fourier sine series and its uniform
+  convergence.
 
 ## References
 
-* John W. Milnor, *Computation of volume*, Chapter 7 of W. P. Thurston, *The Geometry and
+* John W. Milnor, _Computation of volume_, Chapter 7 of W. P. Thurston, *The Geometry and
   Topology of Three-Manifolds* (1980 notes, electronic edition 2002), §7.1, Lemmas 7.1.2–7.1.4,
   pp. 157–159.
-* Don Zagier, *The dilogarithm function*, in Frontiers in Number Theory, Physics, and
+* Don Zagier, _The dilogarithm function_, in Frontiers in Number Theory, Physics, and
   Geometry II (2007), Part I, §3.
 -/
 
@@ -62,14 +74,16 @@ open scoped Interval Topology
 
 namespace TauCeti.Polylog
 
-/-- The integrand `t ↦ log (2 sin t)` of Lobachevsky's function is interval integrable on every
-interval, including those containing multiples of `π`, where it has logarithmic singularities. -/
+/-- The integrand {lean}`fun t : ℝ ↦ log (2 * sin t)` of Lobachevsky's function is interval
+integrable on every interval, including those containing multiples of $`\pi`, where it has
+logarithmic singularities. -/
 theorem intervalIntegrable_log_two_mul_sin (a b : ℝ) :
     IntervalIntegrable (fun t ↦ log (2 * sin t)) volume a b :=
   (analyticOnNhd_const.mul analyticOnNhd_sin).meromorphicOn.intervalIntegrable_log
 
-/-- **Lobachevsky's function** `Λ(θ) = -∫₀^θ log |2 sin t| dt`. Since Mathlib's `Real.log`
-satisfies `log x = log |x|` (`Real.log_abs`), the integrand is written without the absolute value.
+/-- *Lobachevsky's function* $`\Lambda(\theta) = -\int_0^\theta \log |2 \sin t| \, dt`. Since
+Mathlib's {name}`Real.log` satisfies $`\log x = \log |x|` ({name}`Real.log_abs`), the integrand is
+written without the absolute value.
 -/
 noncomputable def lobachevsky (θ : ℝ) : ℝ :=
   -∫ t in 0..θ, log (2 * sin t)
@@ -77,7 +91,7 @@ noncomputable def lobachevsky (θ : ℝ) : ℝ :=
 /-- The defining integral of Lobachevsky's function. -/
 theorem lobachevsky_def (θ : ℝ) : lobachevsky θ = -∫ t in 0..θ, log (2 * sin t) := (rfl)
 
-/-- `Λ(0) = 0`. -/
+/-- $`\Lambda(0) = 0`. -/
 @[simp] theorem lobachevsky_zero : lobachevsky 0 = 0 := by
   simp [lobachevsky_def]
 
@@ -85,14 +99,14 @@ theorem lobachevsky_def (θ : ℝ) : lobachevsky θ = -∫ t in 0..θ, log (2 * 
 private lemma sin_preimage_compl_zero_mem_codiscrete : sin ⁻¹' {0}ᶜ ∈ codiscrete ℝ :=
   analyticOnNhd_sin.preimage_zero_mem_codiscrete (x := π / 2) (by simp)
 
-/-- Away from the zeros of `sin`, `log (2 sin t) = log 2 + log (sin t)`; this holds off a discrete
-set, which is enough to integrate it. -/
+/-- Away from the zeros of {name}`sin`, $`\log(2 \sin t) = \log 2 + \log(\sin t)`; this holds off a
+discrete set, which is enough to integrate it. -/
 private lemma log_two_mul_sin_eventuallyEq :
     (fun t ↦ log (2 * sin t)) =ᶠ[codiscrete ℝ] fun t ↦ log 2 + log (sin t) := by
   filter_upwards [sin_preimage_compl_zero_mem_codiscrete] with t ht
   exact log_mul two_ne_zero ht
 
-/-- Integrals of `log (2 sin t)` split as `(b - a) log 2 + ∫ₐᵇ log (sin t)`. -/
+/-- Integrals of $`\log(2 \sin t)` split as $`(b - a) \log 2 + \int_a^b \log(\sin t)`. -/
 theorem integral_log_two_mul_sin (a b : ℝ) :
     ∫ t in a..b, log (2 * sin t) = (b - a) * log 2 + ∫ t in a..b, log (sin t) := by
   rw [intervalIntegral.integral_congr_codiscreteWithin
@@ -101,21 +115,21 @@ theorem integral_log_two_mul_sin (a b : ℝ) :
       intervalIntegrable_log_sin,
     intervalIntegral.integral_const, smul_eq_mul]
 
-/-- `∫₀^π log |2 sin t| dt = 0`. -/
+/-- $`\int_0^\pi \log |2 \sin t| \, dt = 0`. -/
 theorem integral_log_two_mul_sin_zero_pi : ∫ t in 0..π, log (2 * sin t) = 0 := by
   rw [integral_log_two_mul_sin, integral_log_sin_zero_pi]
   ring
 
-/-- `∫₀^{π/2} log |2 sin t| dt = 0`. -/
+/-- $`\int_0^{\pi/2} \log |2 \sin t| \, dt = 0`. -/
 theorem integral_log_two_mul_sin_zero_pi_div_two : ∫ t in 0..π / 2, log (2 * sin t) = 0 := by
   rw [integral_log_two_mul_sin, integral_log_sin_zero_pi_div_two]
   ring
 
-/-- `Λ(π) = 0`. -/
+/-- $`\Lambda(\pi) = 0`. -/
 @[simp] theorem lobachevsky_pi : lobachevsky π = 0 := by
   rw [lobachevsky_def, integral_log_two_mul_sin_zero_pi, neg_zero]
 
-/-- `Λ(π/2) = 0`. -/
+/-- $`\Lambda(\pi/2) = 0`. -/
 @[simp] theorem lobachevsky_pi_div_two : lobachevsky (π / 2) = 0 := by
   rw [lobachevsky_def, integral_log_two_mul_sin_zero_pi_div_two, neg_zero]
 
@@ -125,7 +139,7 @@ theorem integral_log_two_mul_sin_zero_pi_div_two : ∫ t in 0..π / 2, log (2 * 
   simp only [sin_neg, mul_neg, log_neg_eq_log, neg_zero] at h
   rw [lobachevsky_def, lobachevsky_def, h, intervalIntegral.integral_symm]
 
-/-- Lobachevsky's function has period `π`. -/
+/-- Lobachevsky's function has period $`\pi`. -/
 theorem lobachevsky_periodic : Function.Periodic lobachevsky π := by
   intro θ
   have hper : Function.Periodic (fun t ↦ log (2 * sin t)) π := fun t ↦ by
@@ -134,19 +148,21 @@ theorem lobachevsky_periodic : Function.Periodic lobachevsky π := by
       (intervalIntegrable_log_two_mul_sin 0 θ) (intervalIntegrable_log_two_mul_sin θ (θ + π)),
     hper.intervalIntegral_add_eq θ 0, zero_add, integral_log_two_mul_sin_zero_pi, add_zero]
 
-/-- The reflection formula `Λ(π - θ) = -Λ(θ)`. -/
+/-- The reflection formula $`\Lambda(\pi - \theta) = -\Lambda(\theta)`. -/
 theorem lobachevsky_pi_sub (θ : ℝ) : lobachevsky (π - θ) = -lobachevsky θ := by
   rw [sub_eq_neg_add, lobachevsky_periodic, lobachevsky_neg]
 
-/-- Lobachevsky's function at the argument of an inverse: `Λ(arg w⁻¹) = -Λ(arg w)`. On the
-negative real axis `arg w⁻¹ = arg w = π`, where `Λ` vanishes. -/
+/-- Lobachevsky's function at the argument of an inverse:
+$`\Lambda(\arg w^{-1}) = -\Lambda(\arg w)`. On the negative real axis $`\arg w^{-1} = \arg w = \pi`,
+where $`\Lambda` vanishes. -/
 @[simp] theorem lobachevsky_arg_inv (w : ℂ) :
     lobachevsky (Complex.arg w⁻¹) = -lobachevsky (Complex.arg w) := by
   rw [Complex.arg_inv]
   split_ifs with h <;> simp [h]
 
-/-- Away from the zeros of `sin (2t)`, `log (2 sin 2t) = log (2 sin t) + log (2 sin (t + π/2))`;
-this holds off a discrete set, which is enough to integrate it. -/
+/-- Away from the zeros of $`\sin (2t)`,
+$`\log(2 \sin 2t) = \log(2 \sin t) + \log(2 \sin (t + \pi/2))`; this holds off a discrete set, which
+is enough to integrate it. -/
 private lemma log_two_mul_sin_two_mul_eventuallyEq :
     (fun t ↦ log (2 * sin (2 * t))) =ᶠ[codiscrete ℝ]
       fun t ↦ log (2 * sin t) + log (2 * sin (t + π / 2)) := by
@@ -157,7 +173,7 @@ private lemma log_two_mul_sin_two_mul_eventuallyEq :
   rw [sin_add_pi_div_two, ← log_mul (by positivity) (by positivity), sin_two_mul]
   ring_nf
 
-/-- The **duplication formula** `Λ(2θ) = 2Λ(θ) + 2Λ(θ + π/2)`. -/
+/-- The *duplication formula* $`\Lambda(2\theta) = 2\Lambda(\theta) + 2\Lambda(\theta + \pi/2)`. -/
 theorem lobachevsky_two_mul (θ : ℝ) :
     lobachevsky (2 * θ) = 2 * lobachevsky θ + 2 * lobachevsky (θ + π / 2) := by
   have hdil : ∫ t in 0..2 * θ, log (2 * sin t) = 2 * ∫ t in 0..θ, log (2 * sin (2 * t)) := by
@@ -177,8 +193,8 @@ theorem lobachevsky_two_mul (θ : ℝ) :
     hshift, integral_log_two_mul_sin_zero_pi_div_two]
   ring
 
-/-- The log-cosine integral in terms of Lobachevsky's function: `∫₀^a log |2 cos t| dt = Λ(π/2 - a)`
-for every real `a`. -/
+/-- The log-cosine integral in terms of Lobachevsky's function:
+$`\int_0^a \log |2 \cos t| \, dt = \Lambda(\pi/2 - a)` for every real {lean}`a`. -/
 theorem integral_log_two_mul_cos (a : ℝ) :
     ∫ t in 0..a, log (2 * cos t) = lobachevsky (π / 2 - a) := by
   have h := intervalIntegral.integral_comp_sub_left (a := 0) (b := a)
@@ -192,7 +208,8 @@ theorem integral_log_two_mul_cos (a : ℝ) :
 theorem continuous_lobachevsky : Continuous lobachevsky :=
   (intervalIntegral.continuous_primitive intervalIntegrable_log_two_mul_sin 0).neg
 
-/-- Away from the multiples of `π`, Lobachevsky's function has derivative `-log |2 sin θ|`. -/
+/-- Away from the multiples of $`\pi`, Lobachevsky's function has derivative
+$`-\log |2 \sin \theta|`. -/
 theorem hasDerivAt_lobachevsky {θ : ℝ} (hθ : sin θ ≠ 0) :
     HasDerivAt lobachevsky (-log (2 * sin θ)) θ := by
   have hcont : ContinuousAt (fun t ↦ log (2 * sin t)) θ :=
@@ -203,18 +220,18 @@ theorem hasDerivAt_lobachevsky {θ : ℝ} (hθ : sin θ ≠ 0) :
 
 /-! ### The Fourier series -/
 
-/-- `2θi` is the real multiple `(2θ) i` of `i`. -/
+/-- $`2\theta i` is the real multiple $`(2\theta) i` of $`i`. -/
 private lemma two_mul_ofReal_mul_I (θ : ℝ) :
     (2 : ℂ) * θ * Complex.I = ((2 * θ : ℝ) : ℂ) * Complex.I := by
   push_cast
   ring
 
-/-- The point `e^{2iθ}` lies on the unit circle. -/
+/-- The point $`e^{2i\theta}` lies on the unit circle. -/
 private lemma norm_exp_two_mul_I (θ : ℝ) : ‖Complex.exp (2 * θ * Complex.I)‖ = 1 := by
   rw [two_mul_ofReal_mul_I, Complex.norm_exp_ofReal_mul_I]
 
-/-- Away from the multiples of `π`, the chord `1 - e^{2iθ}` has positive real part
-`1 - cos 2θ = 2 sin² θ`. -/
+/-- Away from the multiples of $`\pi`, the chord $`1 - e^{2i\theta}` has positive real part
+$`1 - \cos 2\theta = 2 \sin^2 \theta`. -/
 private lemma one_sub_exp_two_mul_I_mem_slitPlane {θ : ℝ} (hθ : sin θ ≠ 0) :
     1 - Complex.exp (2 * θ * Complex.I) ∈ Complex.slitPlane := by
   refine Complex.mem_slitPlane_iff.mpr (Or.inl ?_)
@@ -222,8 +239,9 @@ private lemma one_sub_exp_two_mul_I_mem_slitPlane {θ : ℝ} (hθ : sin θ ≠ 0
     cos_two_mul, cos_sq']
   linarith [sq_pos_of_ne_zero hθ]
 
-/-- The function `θ ↦ Im Li₂(e^{2iθ}) / 2` has derivative `-log |2 sin θ|` away from the multiples
-of `π`, like Lobachevsky's function. -/
+/-- The function $`\theta \mapsto \operatorname{Im} \operatorname{Li}_2(e^{2i\theta}) / 2` has
+derivative $`-\log |2 \sin \theta|` away from the multiples of $`\pi`, like Lobachevsky's function.
+-/
 private lemma hasDerivAt_im_polylog_two_exp {θ : ℝ} (hθ : sin θ ≠ 0) :
     HasDerivAt (fun x : ℝ ↦ (polylog 2 (Complex.exp (2 * x * Complex.I))).im / 2)
       (-log (2 * sin θ)) θ := by
@@ -246,7 +264,8 @@ private lemma hasDerivAt_im_polylog_two_exp {θ : ℝ} (hθ : sin θ ≠ 0) :
     mul_div_cancel_left₀ _ two_ne_zero]
   ring
 
-/-- **Lobachevsky's function as a dilogarithm value**: `Λ(θ) = Im Li₂(e^{2iθ}) / 2`. -/
+/-- *Lobachevsky's function as a dilogarithm value*:
+$`\Lambda(\theta) = \operatorname{Im} \operatorname{Li}_2(e^{2i\theta}) / 2`. -/
 theorem lobachevsky_eq_im_polylog_two (θ : ℝ) :
     lobachevsky θ = (polylog 2 (Complex.exp (2 * θ * Complex.I))).im / 2 := by
   set G : ℝ → ℝ := fun x ↦ (polylog 2 (Complex.exp (2 * x * Complex.I))).im / 2
@@ -279,7 +298,9 @@ theorem lobachevsky_eq_im_polylog_two (θ : ℝ) :
   · exact hH0
   · exact hIoo y ⟨hy0, hy.2⟩
 
-/-- The `k`-th term of the series of `Im Li₂(e^{2iθ}) / 2` is `sin (2(k+1)θ) / (2(k+1)²)`. -/
+/-- The {lean}`k`-th term of the series of
+$`\operatorname{Im} \operatorname{Li}_2(e^{2i\theta}) / 2` is $`\sin (2(k+1)\theta) / (2(k+1)^2)`.
+-/
 private lemma im_exp_two_mul_I_pow_div_sq (θ : ℝ) (k : ℕ) :
     (Complex.exp (2 * θ * Complex.I) ^ (k + 1) / ((k : ℂ) + 1) ^ (2 : ℤ)).im / 2 =
       sin (2 * (k + 1) * θ) / (2 * (k + 1) ^ 2) := by
@@ -295,11 +316,12 @@ private lemma im_exp_two_mul_I_pow_div_sq (θ : ℝ) (k : ℕ) :
   rw [hpow, hden, Complex.div_ofReal_im, Complex.exp_ofReal_mul_I_im]
   field_simp
 
-/-- `∑ 1 / (k + 1)²` converges. -/
+/-- $`\sum 1 / (k + 1)^2` converges. -/
 private lemma summable_one_div_succ_sq : Summable fun k : ℕ ↦ 1 / ((k + 1 : ℕ) : ℝ) ^ 2 :=
   (summable_nat_add_iff 1).mpr (summable_one_div_nat_pow.mpr one_lt_two)
 
-/-- **Fourier series of Lobachevsky's function**: `Λ(θ) = 1/2 ∑_{m ≥ 1} sin (2mθ) / m²`. -/
+/-- *Fourier series of Lobachevsky's function*:
+$`\Lambda(\theta) = \frac{1}{2} \sum_{m \ge 1} \sin(2m\theta) / m^2`. -/
 theorem hasSum_lobachevsky (θ : ℝ) :
     HasSum (fun k : ℕ ↦ sin (2 * (k + 1) * θ) / (2 * (k + 1) ^ 2)) (lobachevsky θ) := by
   rw [lobachevsky_eq_im_polylog_two]
@@ -307,7 +329,7 @@ theorem hasSum_lobachevsky (θ : ℝ) :
     (z := Complex.exp (2 * θ * Complex.I)) (norm_exp_two_mul_I θ).le)).div_const 2).congr_fun
     fun k ↦ (im_exp_two_mul_I_pow_div_sq θ k).symm
 
-/-- The terms of the Fourier series of Lobachevsky's function are bounded by `1 / (k + 1) ^ 2`. -/
+/-- The terms of the Fourier series of Lobachevsky's function are bounded by $`1 / (k + 1)^2`. -/
 private lemma abs_sin_div_le (θ : ℝ) (k : ℕ) :
     |sin (2 * (k + 1) * θ) / (2 * (k + 1) ^ 2)| ≤ 1 / ((k + 1 : ℕ) : ℝ) ^ 2 := by
   rw [abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 * (k + 1) ^ 2), div_le_div_iff₀

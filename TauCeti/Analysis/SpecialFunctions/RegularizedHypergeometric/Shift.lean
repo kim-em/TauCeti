@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 
+set_option doc.verso true
+
 /-!
 # Shift relations of the regularized hypergeometric series
 
 For multisets of parameters `a`, `b` and complex `a₀`, `a₁`, `b₀`, the regularized series
 `𝐅(a; b; z) = Complex.regularizedHGFun a b z` satisfies the two shift relations
 
-```text
+```
 𝐅(a₁, 𝐚; b₀, 𝐛; z) = (b₀ − a₁) 𝐅(a₁, 𝐚; b₀ + 1, 𝐛; z) + a₁ 𝐅(a₁ + 1, 𝐚; b₀ + 1, 𝐛; z)
 𝐅(a₀, 𝐚; b₀, 𝐛; z) = 𝐅(a₀ + 1, 𝐚; b₀, 𝐛; z) − z (𝐚)₁ 𝐅(a₀ + 1, 𝐚 + 1; b₀ + 1, 𝐛 + 1; z)
 ```
@@ -26,7 +28,7 @@ right converge: on the unit disk when there is at most one more upper than lower
 pole-avoidance hypothesis on the lower parameters is needed, since `1/Γ` vanishes at the poles.
 
 These are the relations by which Euler's integral, valid only for `Re b₀ > Re a₀ > 0`, is
-continued to all parameters; for the Gauss function `₂F₁` they are DLMF 15.5.15 and 15.5.16_5,
+continued to all parameters; for the Gauss function `₂F₁` they are DLMF 15.5.15 and 15.5.16\_5,
 `Complex.regularizedGaussHGFun_eq_sub_mul_add_mul` and
 `Complex.regularizedGaussHGFun_eq_regularizedGaussHGFun_sub_mul_mul`.
 
@@ -40,7 +42,7 @@ from them. This file states them for `regularizedHGFun` on the unit disk.
 For the upper parameter `1` and at most as many upper as lower parameters, raising every lower
 parameter by one is a shift of the series itself, valid on the whole plane:
 
-```text
+```
 𝐅(1; 𝐛; z) = (∏ⱼ Γ(bⱼ))⁻¹ + z 𝐅(1; 𝐛 + 1; z)
 ```
 
@@ -56,8 +58,8 @@ which is the second relation at `a₀ = 0` with no further upper parameters, sin
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999, §2.5.
-* NIST Digital Library of Mathematical Functions, §16.3, and equations 15.5.15 and 15.5.16_5.
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999, §2.5.
+* NIST Digital Library of Mathematical Functions, §16.3, and equations 15.5.15 and 15.5.16\_5.
 -/
 
 public section
@@ -68,10 +70,10 @@ open scoped Nat
 
 namespace Complex
 
-/-- The shift relation raising a lower parameter, for the regularized hypergeometric function on
-the unit disk (the analogue of DLMF 15.5.15 for `ₚF_q`):
-`𝐅(a₁, 𝐚; b₀, 𝐛; z) = (b₀ − a₁) 𝐅(a₁, 𝐚; b₀ + 1, 𝐛; z) + a₁ 𝐅(a₁ + 1, 𝐚; b₀ + 1, 𝐛; z)`, for all
-parameters with at most one more upper than lower parameter. -/
+/-- The shift relation raising a lower parameter, for the regularized hypergeometric function on the
+unit disk (the analogue of DLMF 15.5.15 for $`{}_pF_q`):
+$`\mathbf{F}(a_1, \mathbf{a}; b_0, \mathbf{b}; z) = (b_0 - a_1) \mathbf{F}(a_1, \mathbf{a}; b_0 + 1, \mathbf{b}; z) + a_1 \mathbf{F}(a_1 + 1, \mathbf{a}; b_0 + 1, \mathbf{b}; z)`,
+for all parameters with at most one more upper than lower parameter. -/
 theorem regularizedHGFun_shift_bottom {a₁ b₀ : ℂ} {a b : Multiset ℂ} (h : a.card ≤ b.card + 1)
     {z : ℂ} (hz : ‖z‖ < 1) :
     regularizedHGFun (a₁ ::ₘ a) (b₀ ::ₘ b) z =
@@ -84,7 +86,7 @@ theorem regularizedHGFun_shift_bottom {a₁ b₀ : ℂ} {a b : Multiset ℂ} (h 
       (hasSum_regularizedHGFun_of_card_le_add_one (hc _ _) hz)
 
 /-- The shift relation raising an upper parameter, for the regularized hypergeometric function on
-the unit disk (the analogue of DLMF 15.5.16_5 for `ₚF_q`):
+the unit disk (the analogue of DLMF 15.5.16\_5 for `ₚF_q`):
 `𝐅(a₀, 𝐚; b₀, 𝐛; z) = 𝐅(a₀ + 1, 𝐚; b₀, 𝐛; z) − z (𝐚)₁ 𝐅(a₀ + 1, 𝐚 + 1; b₀ + 1, 𝐛 + 1; z)`, where
 `(𝐚)₁ = a.prod`, for all parameters with at most one more upper than lower parameter. -/
 theorem regularizedHGFun_shift_top {a₀ b₀ : ℂ} {a b : Multiset ℂ} (h : a.card ≤ b.card + 1)
@@ -101,9 +103,9 @@ theorem regularizedHGFun_shift_top {a₀ b₀ : ℂ} {a b : Multiset ℂ} (h : a
       (hasSum_regularizedHGFun_of_card_le_add_one (hc _ _) hz)
       (hasSum_regularizedHGFun_of_card_le_add_one hc' hz)
 
-/-- The shift of the lower parameters of the entire series with upper parameter `1`:
-`𝐅(1; 𝐛; z) = (∏ⱼ Γ(bⱼ))⁻¹ + z 𝐅(1; 𝐛 + 1; z)`, for all lower parameters (at least one) and every
-`z`. -/
+/-- The shift of the lower parameters of the entire series with upper parameter $`1`:
+$`\mathbf{F}(1; \mathbf{b}; z) = \left(\prod_j \Gamma(b_j)\right)^{-1} + z \mathbf{F}(1; \mathbf{b} + 1; z)`,
+for all lower parameters (at least one) and every {lean}`z`. -/
 theorem regularizedHGFun_one_left_eq_inv_prod_add_mul {b : Multiset ℂ} (hb : 1 ≤ b.card) (z : ℂ) :
     regularizedHGFun {1} b z =
       ((b.map Gamma).prod)⁻¹ + z * regularizedHGFun {1} (b.map (· + 1)) z := by

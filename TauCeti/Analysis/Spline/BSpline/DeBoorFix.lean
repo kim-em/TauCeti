@@ -19,52 +19,57 @@ import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Spline.BSpline.Marsden
 import TauCeti.Order.Monotone.Basic
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de Boor–Fix dual functionals
 
-For B-splines of degree `k` on a nondecreasing knot sequence `t`, the de Boor–Fix functional of
-index `i` at a point `ξ` is
+For B-splines of degree $`k` on a nondecreasing knot sequence $`t`, the de Boor–Fix functional of
+index $`i` at a point $`\xi` is
 
-`λᵢ f = (1/k!) ∑_{ν ≤ k} (-1)^ν ψ_{i,k}^{(k-ν)}(ξ) f^{(ν)}(ξ)`,
-where `ψ_{i,k} = (X - t (i + 1)) ⋯ (X - t (i + k))`.
+$`\lambda_i f = \frac{1}{k!} \sum_{\nu \le k} (-1)^\nu \psi_{i,k}^{(k-\nu)}(\xi) f^{(\nu)}(\xi)`,
+where $`\psi_{i,k} = (X - t (i + 1)) \cdots (X - t (i + k))`.
 
-If `ξ ∈ (t i, t (i + k + 1))` is not a knot, then `λᵢ N_{j,k} = δᵢⱼ` for every `j`: the
-functionals `λᵢ` are dual to the B-splines. This duality is the standard route to the linear
-independence of the B-splines and to the coefficients of a spline in the B-spline basis.
+If $`\xi \in (t i, t (i + k + 1))` is not a knot, then $`\lambda_i N_{j,k} = \delta_{ij}` for every
+$`j`: the functionals $`\lambda_i` are dual to the B-splines. This duality is the standard route to
+the linear independence of the B-splines and to the coefficients of a spline in the B-spline basis.
 
 ## Main definitions
 
-* `TauCeti.deBoorFix t k i ξ f`: the de Boor–Fix functional `λᵢ f` at `ξ`.
-* `TauCeti.deBoorFixPoly t k i ξ`: the same functional on polynomials, as a linear map
-  `ℝ[X] →ₗ[ℝ] ℝ`, with `TauCeti.deBoorFix_eval`.
+* {forward_lean}`TauCeti.deBoorFix t k i ξ f`: the de Boor–Fix functional $`\lambda_i f` at $`\xi`.
+* {forward_lean}`TauCeti.deBoorFixPoly t k i ξ`: the same functional on polynomials, as a linear map
+  from $`\mathbb{R}[X]` to $`\mathbb{R}`, with {forward}`TauCeti.deBoorFix_eval`.
 
 ## Main results
 
-* `Filter.EventuallyEq.deBoorFix_eq`, `TauCeti.deBoorFix_sum_mul`: the functional is local, and
-  linear on functions that are `C^k` at `ξ`.
-* `TauCeti.deBoorFix_shift_knots`: shifting the knots shifts the index of the functional.
-* `TauCeti.deBoorFix_sub_pow`: the functional maps the power `x ↦ (y - x) ^ k` to `ψ_{i,k}(y)`.
-* `TauCeti.deBoorFix_bSpline`: the duality `λᵢ N_{j,k} = δᵢⱼ`.
-* `TauCeti.deBoorFix_sum_mul_bSpline`: `λᵢ` extracts the coefficient of `N_{i,k}` from a
-  combination of B-splines.
+* {forward}`Filter.EventuallyEq.deBoorFix_eq`, {forward}`TauCeti.deBoorFix_sum_mul`: the functional
+  is local, and linear on functions that are $`C^k` at $`\xi`.
+* {forward}`TauCeti.deBoorFix_shift_knots`: shifting the knots shifts the index of the functional.
+* {forward}`TauCeti.deBoorFix_sub_pow`: the functional maps the power $`x \mapsto (y - x)^k` to
+  $`\psi_{i,k}(y)`.
+* {forward}`TauCeti.deBoorFix_bSpline`: the duality $`\lambda_i N_{j,k} = \delta_{ij}`.
+* {forward}`TauCeti.deBoorFix_sum_mul_bSpline`: $`\lambda_i` extracts the coefficient of $`N_{i,k}`
+  from a combination of B-splines.
 
 ## Implementation notes
 
-On a polynomial `q`, the functional is a pairing `⟨ψ_{i,k}, q⟩` of polynomials of degree at most
-`k`, and `⟨φ, (y - X) ^ k⟩ = φ(y)` by Taylor's formula at `ξ`. Near `ξ` the B-splines agree with
-their polynomial pieces on the knot interval `(t l, t (l + 1))` containing `ξ`, and Marsden's
-identity on that interval reads `(y - X) ^ k = ∑ₐ ψ_{l-k+a,k}(y) N_{l-k+a,k}`, `a ≤ k`. Pairing
-it with a polynomial `φ` of degree at most `k` expresses `φ` in the `k + 1` polynomials
-`ψ_{l-k+a,k}`, which therefore span the polynomials of degree at most `k` and are linearly
-independent; comparing coefficients gives the duality. When `l < k`, the knot sequence is first
-extended to the left by `k` copies of `t 0`.
+On a polynomial $`q`, the functional is a pairing $`\langle\psi_{i,k}, q\rangle` of polynomials of
+degree at most $`k`, and $`\langle\varphi, (y - X)^k\rangle = \varphi(y)` by Taylor's formula at
+$`\xi`. Near $`\xi` the B-splines agree with their polynomial pieces on the knot interval
+$`(t(l), t(l + 1))` containing $`\xi`, and Marsden's identity on that interval reads
+$`(y - X)^k = \sum_a \psi_{l-k+a,k}(y) N_{l-k+a,k}`, $`a \le k`. Pairing it with a polynomial
+$`\varphi` of degree at most $`k` expresses $`\varphi` in the $`k + 1` polynomials
+$`\psi_{l-k+a,k}`, which therefore span the polynomials of degree at most $`k` and are linearly
+independent; comparing coefficients gives the duality. When $`l < k`, the knot sequence is first
+extended to the left by $`k` copies of $`t(0)`.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 5,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 5,
   (3.9), Theorem 3.2 and (3.10).
-* C. de Boor and G. J. Fix, *Spline approximation by quasiinterpolants*, J. Approx. Theory 8
+* C. de Boor and G. J. Fix, _Spline approximation by quasiinterpolants_, J. Approx. Theory 8
   (1973), 19–45.
 -/
 
@@ -76,9 +81,10 @@ open Polynomial Set Filter Topology
 
 namespace TauCeti
 
-/-- The de Boor–Fix functional of index `i` for the B-splines of degree `k` on the knots `t`, at
-the point `ξ`: `λᵢ f = (1/k!) ∑_{ν ≤ k} (-1)^ν ψ_{i,k}^{(k-ν)}(ξ) f^{(ν)}(ξ)`, where
-`ψ_{i,k} = (X - t (i + 1)) ⋯ (X - t (i + k))`. -/
+/-- The de Boor–Fix functional of index {lean}`i` for the B-splines of degree {lean}`k` on the knots
+{lean}`t`, at the point {lean}`ξ`:
+$`\lambda_i f = \frac{1}{k!} \sum_{\nu \le k} (-1)^\nu \psi_{i,k}^{(k-\nu)}(\xi) f^{(\nu)}(\xi)`,
+where $`\psi_{i,k} = (X - t (i + 1)) \cdots (X - t (i + k))`. -/
 def deBoorFix (t : ℕ → ℝ) (k i : ℕ) (ξ : ℝ) (f : ℝ → ℝ) : ℝ :=
   ∑ ν ∈ Finset.range (k + 1),
     (-1) ^ ν * (derivative^[k - ν] (∏ j ∈ Finset.Icc 1 k, (X - C (t (i + j))))).eval ξ *
@@ -91,12 +97,13 @@ theorem deBoorFix_def (t : ℕ → ℝ) (k i : ℕ) (ξ : ℝ) (f : ℝ → ℝ)
         iteratedDeriv ν f ξ / k.factorial :=
   (rfl)
 
-/-- In degree `0` the de Boor–Fix functional is evaluation at `ξ`. -/
+/-- In degree $`0` the de Boor–Fix functional is evaluation at {lean}`ξ`. -/
 @[simp] theorem deBoorFix_zero (t : ℕ → ℝ) (i : ℕ) (ξ : ℝ) (f : ℝ → ℝ) :
     deBoorFix t 0 i ξ f = f ξ := by
   simp [deBoorFix]
 
-/-- Shifting the knot sequence by `s` shifts the index of the de Boor–Fix functional by `s`. -/
+/-- Shifting the knot sequence by {lean}`s` shifts the index of the de Boor–Fix functional by
+{lean}`s`. -/
 theorem deBoorFix_shift_knots (t : ℕ → ℝ) (s k i : ℕ) (ξ : ℝ) (f : ℝ → ℝ) :
     deBoorFix (fun m => t (m + s)) k i ξ f = deBoorFix t k (i + s) ξ f := by
   simp only [deBoorFix_def, Nat.add_right_comm i _ s]
@@ -107,33 +114,35 @@ def deBoorFixPoly (t : ℕ → ℝ) (k i : ℕ) (ξ : ℝ) : ℝ[X] →ₗ[ℝ] 
     ((-1) ^ ν * (derivative^[k - ν] (∏ j ∈ Finset.Icc 1 k, (X - C (t (i + j))))).eval ξ /
       k.factorial) • (leval ξ ∘ₗ derivative ^ ν)
 
-/-- On a polynomial function the de Boor–Fix functional is the linear map `deBoorFixPoly`. -/
+/-- On a polynomial function the de Boor–Fix functional is the linear map {name}`deBoorFixPoly`. -/
 theorem deBoorFix_eval (t : ℕ → ℝ) (k i : ℕ) (ξ : ℝ) (p : ℝ[X]) :
     deBoorFix t k i ξ (fun x => p.eval x) = deBoorFixPoly t k i ξ p := by
   simp only [deBoorFix_def, deBoorFixPoly, Polynomial.iteratedDeriv, LinearMap.sum_apply,
     LinearMap.smul_apply, LinearMap.comp_apply, pow_apply_eq_iterate, leval_apply, smul_eq_mul]
   exact Finset.sum_congr rfl fun ν _ => by ring
 
-/-- The bilinear pairing of polynomials of degree at most `k` behind the de Boor–Fix functionals:
-`⟨φ, q⟩ = (1/k!) ∑_{ν ≤ k} (-1)^ν φ^{(k-ν)}(ξ) q^{(ν)}(ξ)`. -/
+/-- The bilinear pairing of polynomials of degree at most {lean}`k` behind the de Boor–Fix
+functionals:
+$`\langle\varphi, q\rangle = (1/k!) \sum_{\nu \le k} (-1)^{\nu} \varphi^{(k-\nu)}(\xi) q^{(\nu)}(\xi)`.
+-/
 private def pairing (k : ℕ) (ξ : ℝ) (φ q : ℝ[X]) : ℝ :=
   ∑ ν ∈ Finset.range (k + 1),
     (-1) ^ ν * (derivative^[k - ν] φ).eval ξ * (derivative^[ν] q).eval ξ / k.factorial
 
-/-- The de Boor–Fix functional of a function that agrees with a polynomial `q` near `ξ` is the
-pairing of `ψ_{i,k}` with `q`. -/
+/-- The de Boor–Fix functional of a function that agrees with a polynomial {lean}`q` near {lean}`ξ`
+is the pairing of $`\psi_{i,k}` with {lean}`q`. -/
 private theorem deBoorFix_eq_pairing {t : ℕ → ℝ} {k i : ℕ} {ξ : ℝ} {f : ℝ → ℝ} {q : ℝ[X]}
     (hf : f =ᶠ[𝓝 ξ] fun x => q.eval x) :
     deBoorFix t k i ξ f = pairing k ξ (∏ j ∈ Finset.Icc 1 k, (X - C (t (i + j)))) q := by
   refine Finset.sum_congr rfl fun ν _ => ?_
   rw [hf.iteratedDeriv_eq ν, Polynomial.iteratedDeriv]
 
-/-- The de Boor–Fix functional is local: it only depends on the germ of `f` at `ξ`. -/
+/-- The de Boor–Fix functional is local: it only depends on the germ of {lean}`f` at {lean}`ξ`. -/
 theorem _root_.Filter.EventuallyEq.deBoorFix_eq {f g : ℝ → ℝ} {ξ : ℝ} (hfg : f =ᶠ[𝓝 ξ] g)
     (t : ℕ → ℝ) (k i : ℕ) : deBoorFix t k i ξ f = deBoorFix t k i ξ g :=
   Finset.sum_congr rfl fun ν _ => by rw [hfg.iteratedDeriv_eq ν]
 
-/-- The de Boor–Fix functional is linear on functions that are `C^k` at `ξ`. -/
+/-- The de Boor–Fix functional is linear on functions that are $`C^k` at {lean}`ξ`. -/
 theorem deBoorFix_sum_mul {ι : Type*} (t : ℕ → ℝ) (k i : ℕ) {ξ : ℝ} (s : Finset ι) (c : ι → ℝ)
     {f : ι → ℝ → ℝ} (hf : ∀ j ∈ s, ContDiffAt ℝ k (f j) ξ) :
     deBoorFix t k i ξ (fun x => ∑ j ∈ s, c j * f j x) =
@@ -159,8 +168,8 @@ private theorem pairing_sum {ι : Type*} (s : Finset ι) (k : ℕ) (ξ : ℝ) (�
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun ν _ => ?_
   ring
 
-/-- The pairing with the power `(y - X) ^ k` evaluates a polynomial of degree at most `k` at `y`:
-this is Taylor's formula at `ξ`. -/
+/-- The pairing with the power $`(y - X)^k` evaluates a polynomial of degree at most {lean}`k` at
+{lean}`y`: this is Taylor's formula at {lean}`ξ`. -/
 private theorem pairing_C_sub_X_pow {k : ℕ} (ξ y : ℝ) {φ : ℝ[X]} (hφ : φ.natDegree ≤ k) :
     pairing k ξ φ ((C y - X) ^ k) = φ.eval y := by
   have hterm (ν : ℕ) (hν : ν ∈ Finset.range (k + 1)) :
@@ -189,17 +198,17 @@ private theorem pairing_C_sub_X_pow {k : ℕ} (ξ y : ℝ) {φ : ℝ[X]} (hφ : 
   rw [pairing, Finset.sum_congr rfl hterm, hreflect,
     ← eval_eq_sum_range' (by rw [natDegree_taylor]; omega), taylor_eval, sub_add_cancel]
 
-/-- The de Boor–Fix functional `λᵢ` maps the power `x ↦ (y - x) ^ k` to
-`ψ_{i,k}(y) = (y - t (i + 1)) ⋯ (y - t (i + k))`, for every point `ξ`. -/
+/-- The de Boor–Fix functional $`\lambda_i` maps the power $`x \mapsto (y - x)^k` to
+$`\psi_{i,k}(y) = (y - t (i + 1)) \cdots (y - t (i + k))`, for every point {lean}`ξ`. -/
 theorem deBoorFix_sub_pow (t : ℕ → ℝ) (k i : ℕ) (ξ y : ℝ) :
     deBoorFix t k i ξ (fun x => (y - x) ^ k) = ∏ j ∈ Finset.Icc 1 k, (y - t (i + j)) := by
   rw [deBoorFix_eq_pairing (q := (C y - X) ^ k) (Eventually.of_forall fun x => by simp),
     pairing_C_sub_X_pow ξ y ((natDegree_prod_le _ _).trans (by simp))]
   simp [eval_prod]
 
-/-- On a nonempty knot interval `[t l, t (l + 1))` with `k ≤ l`, every polynomial of degree at
-most `k` is a combination of the `ψ_{l - k + a, k}`, with coefficients given by the pairing with
-the polynomial pieces of the B-splines. -/
+/-- On a nonempty knot interval $`[t(l), t(l + 1))` with $`k \le l`, every polynomial of degree at
+most {lean}`k` is a combination of the $`\psi_{l - k + a, k}`, with coefficients given by the
+pairing with the polynomial pieces of the B-splines. -/
 private theorem eq_sum_pairing_smul {t : ℕ → ℝ} (ht : Monotone t) {k l : ℕ} (hkl : k ≤ l)
     (hl : t l < t (l + 1)) (ξ : ℝ) {φ : ℝ[X]} (hφ : φ.natDegree ≤ k) :
     φ = ∑ a : Fin (k + 1), pairing k ξ φ (bSplinePoly t k (l - k + a) l) •
@@ -208,8 +217,8 @@ private theorem eq_sum_pairing_smul {t : ℕ → ℝ} (ht : Monotone t) {k l : �
   rw [← pairing_C_sub_X_pow ξ y hφ, marsden_identity_bSplinePoly ht hkl hl y, pairing_sum]
   simp only [eval_finsetSum, eval_smul, smul_eq_mul, eval_prod, eval_sub, eval_X, eval_C, mul_comm]
 
-/-- On a nonempty knot interval `[t l, t (l + 1))` with `k ≤ l`, the polynomials
-`ψ_{l - k + a, k}`, `a ≤ k`, are linearly independent. -/
+/-- On a nonempty knot interval $`[t(l), t(l + 1))` with $`k \le l`, the polynomials
+$`\psi_{l - k + a, k}`, $`a \le k`, are linearly independent. -/
 private theorem linearIndependent_window {t : ℕ → ℝ} (ht : Monotone t) {k l : ℕ} (hkl : k ≤ l)
     (hl : t l < t (l + 1)) :
     LinearIndependent ℝ fun a : Fin (k + 1) =>
@@ -225,7 +234,8 @@ private theorem linearIndependent_window {t : ℕ → ℝ} (ht : Monotone t) {k 
       exact Submodule.sum_mem _ fun a _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨a, rfl⟩)
   rw [Set.finrank, hspan, ← degreeLT_succ_eq_degreeLE, finrank_degreeLT]
 
-/-- The de Boor–Fix duality when `ξ` lies in a knot interval `(t l, t (l + 1))` with `k ≤ l`. -/
+/-- The de Boor–Fix duality when {lean}`ξ` lies in a knot interval {lean}`(t l, t (l + 1))` with
+$`k \le l`. -/
 private theorem deBoorFix_bSpline_of_le {t : ℕ → ℝ} (ht : Monotone t) {k l i : ℕ} (j : ℕ)
     (hkl : k ≤ l) {ξ : ℝ} (hξ : ξ ∈ Ioo (t l) (t (l + 1))) (hil : i ≤ l) (hli : l ≤ i + k) :
     deBoorFix t k i ξ (bSpline t k j) = if i = j then 1 else 0 := by
@@ -254,9 +264,9 @@ private theorem deBoorFix_bSpline_of_le {t : ℕ → ℝ} (ht : Monotone t) {k l
   · rw [bSplinePoly_eq_zero t (by omega)]
     simp [pairing, show i ≠ j by omega]
 
-/-- **de Boor–Fix duality**: at a point `ξ ∈ (t i, t (i + k + 1))` that is not a knot, the
-de Boor–Fix functional `λᵢ` is dual to the B-splines of degree `k`:
-`λᵢ N_{j,k} = δᵢⱼ` for every `j`. -/
+/-- *de Boor–Fix duality*: at a point $`\xi \in (t i, t (i + k + 1))` that is not a knot, the
+de Boor–Fix functional $`\lambda_i` is dual to the B-splines of degree {lean}`k`:
+$`\lambda_i N_{j,k} = \delta_{ij}` for every {lean}`j`. -/
 theorem deBoorFix_bSpline {t : ℕ → ℝ} (ht : Monotone t) (k i j : ℕ) {ξ : ℝ}
     (hξ : ξ ∈ Ioo (t i) (t (i + k + 1))) (hξt : ∀ m, t m ≠ ξ) :
     deBoorFix t k i ξ (bSpline t k j) = if i = j then 1 else 0 := by
@@ -278,9 +288,9 @@ theorem deBoorFix_bSpline {t : ℕ → ℝ} (ht : Monotone t) (k i j : ℕ) {ξ 
   rw [hN, ← hfun, deBoorFix_bSpline_of_le ht' (j + k) (by omega) hξ' (by omega) (by omega)]
   simp only [Nat.add_right_cancel_iff]
 
-/-- The de Boor–Fix functional `λᵢ` extracts the coefficient of `N_{i,k}` from a combination of
-B-splines: at a point `ξ ∈ (t i, t (i + k + 1))` that is not a knot,
-`λᵢ (∑_{j ∈ s} cⱼ N_{j,k}) = cᵢ` if `i ∈ s`, and `0` otherwise. -/
+/-- The de Boor–Fix functional $`\lambda_i` extracts the coefficient of $`N_{i,k}` from a
+combination of B-splines: at a point $`\xi \in (t i, t (i + k + 1))` that is not a knot,
+$`\lambda_i \left(\sum_{j \in s} c_j N_{j,k}\right) = c_i` if $`i \in s`, and $`0` otherwise. -/
 theorem deBoorFix_sum_mul_bSpline {t : ℕ → ℝ} (ht : Monotone t) (k i : ℕ) {ξ : ℝ}
     (hξ : ξ ∈ Ioo (t i) (t (i + k + 1))) (hξt : ∀ m, t m ≠ ξ) (s : Finset ℕ) (c : ℕ → ℝ) :
     deBoorFix t k i ξ (fun x => ∑ j ∈ s, c j * bSpline t k j x) = if i ∈ s then c i else 0 := by

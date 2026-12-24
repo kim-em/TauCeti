@@ -11,41 +11,47 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.DiscSeries
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abel's five-term identity for the dilogarithm
 
-For `x y : ℂ` with `‖x‖ + ‖y‖ < 1`, put `a = x / (1 - y)`, `b = y / (1 - x)` and
-`c = x y / ((1 - x)(1 - y))`. Abel's five-term identity for the principal dilogarithm reads
+For $`x y : \mathbb{C}` with $`\|x\| + \|y\| < 1`, put $`a = x / (1 - y)`, $`b = y / (1 - x)` and
+$`c = x y / ((1 - x)(1 - y))`. Abel's five-term identity for the principal dilogarithm reads
 
-`Li₂(c) = Li₂(a) + Li₂(b) - Li₂(x) - Li₂(y) - Log(1 - x) Log(1 - y)`.
+$`\operatorname{Li}_2(c) = \operatorname{Li}_2(a) + \operatorname{Li}_2(b) - \operatorname{Li}_2(x) - \operatorname{Li}_2(y) - \operatorname{Log}(1 - x) \operatorname{Log}(1 - y)`.
 
 The norm condition places all five arguments in the open unit disc, since
-`‖c‖ ≤ ‖x‖ ‖y‖ / ((1 - ‖x‖)(1 - ‖y‖))` and the right side is less than `1` exactly when
-`‖x‖ + ‖y‖ < 1`. On this domain every point `1 - w` that occurs has positive real part, so the
-principal logarithms satisfy `Log(1 - a) = Log(1 - x - y) - Log(1 - y)`,
-`Log(1 - b) = Log(1 - x - y) - Log(1 - x)` and `Log(1 - c) = Log(1 - a) - Log(1 - x)` with no
-multiple of `2πi`. This principal-branch identity is the starting point for Abel's identity on
+$`\|c\| \le \|x\| \|y\| / ((1 - \|x\|)(1 - \|y\|))` and the right side is less than $`1` exactly
+when $`\|x\| + \|y\| < 1`. On this domain every point $`1 - w` that occurs has positive real part,
+so the principal logarithms satisfy
+$`\operatorname{Log}(1 - a) = \operatorname{Log}(1 - x - y) - \operatorname{Log}(1 - y)`,
+$`\operatorname{Log}(1 - b) = \operatorname{Log}(1 - x - y) - \operatorname{Log}(1 - x)` and
+$`\operatorname{Log}(1 - c) = \operatorname{Log}(1 - a) - \operatorname{Log}(1 - x)` with no
+multiple of $`2\pi i`. This principal-branch identity is the starting point for Abel's identity on
 analytically continued branches and for the pentagon relation of the Rogers dilogarithm.
 
 ## Main results
 
-* `Complex.norm_mul_div_one_sub_mul_one_sub_lt_one`: on `‖x‖ + ‖y‖ < 1`, the argument
-  `x y / ((1 - x)(1 - y))` of the left side lies in the open unit disc.
-* `TauCeti.Polylog.polylog_abel`: Abel's five-term identity for `polylog 2` on
-  `‖x‖ + ‖y‖ < 1`.
+* {forward}`Complex.norm_mul_div_one_sub_mul_one_sub_lt_one`: on $`\|x\| + \|y\| < 1`, the argument
+  $`x y / ((1 - x)(1 - y))` of the left side lies in the open unit disc.
+* {forward}`TauCeti.Polylog.polylog_abel`: Abel's five-term identity for
+  {forward_lean (ns := TauCeti.Polylog)}`polylog 2` on $`\|x\| + \|y\| < 1`.
 
 ## Implementation notes
 
-Fix `y`. On the disc `‖x‖ < 1 - ‖y‖` the defect of the identity is differentiable in `x`, with
-derivative computed from Euler's recursion `z Li₂'(z) = Li₁(z) = -Log(1 - z)` and the three
-logarithmic identities above; this derivative vanishes, and the defect vanishes at `x = 0`.
+Fix $`y`. On the disc $`\|x\| < 1 - \|y\|` the defect of the identity is differentiable in $`x`,
+with derivative computed from Euler's recursion
+$`z \operatorname{Li}_2'(z) = \operatorname{Li}_1(z) = -\operatorname{Log}(1 - z)` and the three
+logarithmic identities above; this derivative vanishes, and the defect vanishes at $`x = 0`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §4.1, (30), p. 59.
-* Don Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and
+* Don Zagier, _The dilogarithm function_, in *Frontiers in Number Theory, Physics, and
   Geometry II*, Springer (2007), Part I §2, p. 9.
 -/
 
@@ -55,7 +61,7 @@ open Metric Set
 
 namespace Complex
 
-/-- If `‖x‖ + ‖y‖ < 1`, then `x y / ((1 - x)(1 - y))` lies in the open unit disc. -/
+/-- If $`\|x\| + \|y\| < 1`, then $`x y / ((1 - x)(1 - y))` lies in the open unit disc. -/
 theorem norm_mul_div_one_sub_mul_one_sub_lt_one {x y : ℂ} (hxy : ‖x‖ + ‖y‖ < 1) :
     ‖x * y / ((1 - x) * (1 - y))‖ < 1 := by
   rw [mul_comm (1 - x), ← div_mul_div_comm, norm_mul]
@@ -70,8 +76,8 @@ open Complex (norm_div_one_sub_lt_one norm_mul_div_one_sub_mul_one_sub_lt_one
 
 namespace TauCeti.Polylog
 
-/-- The three logarithmic product identities behind Abel's identity: on `‖x‖ + ‖y‖ < 1` the
-principal logarithms of `1 - a`, `1 - b` and `1 - c` split with no multiple of `2πi`. -/
+/-- The three logarithmic product identities behind Abel's identity: on $`\|x\| + \|y\| < 1` the
+principal logarithms of $`1 - a`, $`1 - b` and $`1 - c` split with no multiple of $`2\pi i`. -/
 private lemma log_one_sub_abel {x y : ℂ} (hxy : ‖x‖ + ‖y‖ < 1) :
     Complex.log (1 - x / (1 - y)) = Complex.log (1 - x - y) - Complex.log (1 - y) ∧
     Complex.log (1 - y / (1 - x)) = Complex.log (1 - x - y) - Complex.log (1 - x) ∧
@@ -95,8 +101,8 @@ private lemma log_one_sub_abel {x y : ℂ} (hxy : ‖x‖ + ‖y‖ < 1) :
   refine ⟨hloga, by rw [hb, Complex.log_div_of_re_pos hxy' (hre x hx)], ?_⟩
   rw [hc, Complex.log_div_of_re_pos (hre _ (norm_div_one_sub_lt_one hxy)) (hre x hx), hloga]
 
-/-- The defect of Abel's identity, as a function of `x` for fixed `y`, has derivative zero on
-`‖x‖ + ‖y‖ < 1`. -/
+/-- The defect of Abel's identity, as a function of {lean}`x` for fixed {lean}`y`, has derivative
+zero on $`\|x\| + \|y\| < 1`. -/
 private lemma hasDerivAt_abel_defect {x y : ℂ} (hxy : ‖x‖ + ‖y‖ < 1) :
     HasDerivAt (fun w : ℂ ↦ polylog 2 (w * y / ((1 - w) * (1 - y))) - polylog 2 (w / (1 - y)) -
         polylog 2 (y / (1 - w)) + polylog 2 w + polylog 2 y +
@@ -137,10 +143,9 @@ private lemma hasDerivAt_abel_defect {x y : ℂ} (hxy : ‖x‖ + ‖y‖ < 1) :
   field_simp
   ring
 
-/-- **Abel's five-term identity.** For `x y : ℂ` with `‖x‖ + ‖y‖ < 1`, the principal dilogarithm
-satisfies
-`Li₂(x y / ((1 - x)(1 - y))) = Li₂(x / (1 - y)) + Li₂(y / (1 - x)) - Li₂(x) - Li₂(y)
-  - Log(1 - x) Log(1 - y)`.
+/-- *Abel's five-term identity.* For $`x y : \mathbb{C}` with $`\|x\| + \|y\| < 1`, the principal
+dilogarithm satisfies
+$`\operatorname{Li}_2(x y / ((1 - x)(1 - y))) = \operatorname{Li}_2(x / (1 - y)) + \operatorname{Li}_2(y / (1 - x)) - \operatorname{Li}_2(x) - \operatorname{Li}_2(y) - \operatorname{Log}(1 - x) \operatorname{Log}(1 - y)`.
 All five arguments lie in the open unit disc. -/
 theorem polylog_abel {x y : ℂ} (hxy : ‖x‖ + ‖y‖ < 1) :
     polylog 2 (x * y / ((1 - x) * (1 - y))) =

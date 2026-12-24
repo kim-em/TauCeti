@@ -9,45 +9,52 @@ public import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Functions
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Wronskian
 import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Reflection
 import TauCeti.Analysis.Complex.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wronskians of the standard parabolic cylinder functions
 
-The Wronskian `𝒲{f, g} = f g' − f' g` of two entire solutions of Weber's equation
-`w′′ = (z²/4 + a) w` (DLMF 12.2.2) is constant, so it can be read off from the initial values at
-`0`. For Weber's functions `U(a, z)`, `V(a, z)` and the rotated solutions `U(a, −z)`,
-`U(−a, ± i z)`, the initial values DLMF 12.2.6–12.2.9 and the reflection and duplication
-formulas of the Gamma function give DLMF 12.2.10–12.2.12, for all complex `a` and `z`, and in the
-same way the Wronskians of `V(a, z)` with `U(a, −z)`, `V(a, −z)` and `U(−a, ± i z)`.
+The Wronskian $`\mathcal{W}\{f, g\} = f g' - f' g` of two entire solutions of Weber's equation
+$`w'' = (z^2/4 + a) w` (DLMF 12.2.2) is constant, so it can be read off from the initial values at
+$`0`. For Weber's functions $`U(a, z)`, $`V(a, z)` and the rotated solutions $`U(a, -z)`,
+$`U(-a, \pm i z)`, the initial values DLMF 12.2.6–12.2.9 and the reflection and duplication
+formulas of the Gamma function give DLMF 12.2.10–12.2.12, for all complex $`a` and $`z`, and in the
+same way the Wronskians of $`V(a, z)` with $`U(a, -z)`, $`V(a, -z)` and $`U(-a, \pm i z)`.
 
 ## Main results
 
-* `TauCeti.parabolicCylinderU_mul_deriv_parabolicCylinderV_sub`:
-  `𝒲{U(a, z), V(a, z)} = √(2/π)` (DLMF 12.2.10); in particular `U(a, ·)` and `V(a, ·)` are
-  linearly independent for every `a`.
-* `TauCeti.parabolicCylinderU_mul_deriv_parabolicCylinderU_neg_sub`:
-  `𝒲{U(a, z), U(a, −z)} = √(2π)/Γ(½ + a)` (DLMF 12.2.11); at the poles of `Γ(½ + a)` both sides
-  are `0`.
-* `TauCeti.parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_I_sub`,
-  `TauCeti.parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_neg_I_sub`:
-  `𝒲{U(a, z), U(−a, ± i z)} = ∓ i e^{± i π (a/2 + ¼)}` (DLMF 12.2.12).
-* `TauCeti.parabolicCylinderV_mul_deriv_parabolicCylinderU_neg_sub`,
-  `TauCeti.parabolicCylinderV_mul_deriv_parabolicCylinderV_neg_sub`:
-  `𝒲{V(a, z), U(a, −z)} = √(2/π) sin(πa)` and `𝒲{V(a, z), V(a, −z)} = −√(2/π) cos(πa)/Γ(½ − a)`.
-* `TauCeti.parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_I_sub`,
-  `TauCeti.parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_neg_I_sub`:
-  `𝒲{V(a, z), U(−a, ± i z)} = −e^{± i π (a/2 + ¼)}/Γ(½ − a)`.
+* {forward}`TauCeti.parabolicCylinderU_mul_deriv_parabolicCylinderV_sub`:
+  $`\mathcal{W}\{U(a, z), V(a, z)\} = \sqrt{2/\pi}` (DLMF 12.2.10); in particular $`U(a, \cdot)` and
+  $`V(a, \cdot)` are linearly independent for every $`a`.
+* {forward}`TauCeti.parabolicCylinderU_mul_deriv_parabolicCylinderU_neg_sub`:
+  $`\mathcal{W}\{U(a, z), U(a, -z)\} = \sqrt{2\pi}/\Gamma(\tfrac{1}{2} + a)` (DLMF 12.2.11); at the
+  poles of $`\Gamma(\tfrac{1}{2} + a)` both sides are $`0`.
+* {forward}`TauCeti.parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_I_sub`,
+  {forward}`TauCeti.parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_neg_I_sub`:
+  $`\mathcal{W}\{U(a, z), U(-a, \pm i z)\} = \mp i e^{\pm i \pi (a/2 + \frac{1}{4})}` (DLMF
+  12.2.12).
+* {forward}`TauCeti.parabolicCylinderV_mul_deriv_parabolicCylinderU_neg_sub`,
+  {forward}`TauCeti.parabolicCylinderV_mul_deriv_parabolicCylinderV_neg_sub`:
+  $`\mathcal{W}\{V(a, z), U(a, -z)\} = \sqrt{2/\pi} \sin(\pi a)` and
+  $`\mathcal{W}\{V(a, z), V(a, -z)\} = -\sqrt{2/\pi} \cos(\pi a)/\Gamma(\tfrac{1}{2} - a)`.
+* {forward}`TauCeti.parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_I_sub`,
+  {forward}`TauCeti.parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_neg_I_sub`:
+  $`\mathcal{W}\{V(a, z), U(-a, \pm i z)\} = -e^{\pm i \pi (a/2 + \frac{1}{4})}/\Gamma(\tfrac{1}{2} - a)`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§12.2](https://dlmf.nist.gov/12.2),
+* _NIST Digital Library of Mathematical Functions_, [§12.2](https://dlmf.nist.gov/12.2),
   equations 12.2.10–12.2.12.
-* N. M. Temme, *Special Functions*, Wiley, 1996, §7.3.3, p. 179.
+* N. M. Temme, _Special Functions_, Wiley, 1996, §7.3.3, p. 179.
 
-The proofs are adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/ParabolicCylinder/Basic/Wronskians.lean` (`parabolicCylinderV_wronskian`,
-`parabolicCylinderU_wronskian_neg`, `parabolicCylinderU_wronskian_mul_I`,
-`parabolicCylinderU_wronskian_mul_neg_I`).
+The proofs are adapted from B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/ParabolicCylinder/Basic/Wronskians.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/ParabolicCylinder/Basic/Wronskians.lean)
+(its lemma on $`\mathcal{W}\{U(a, z), V(a, z)\}`, its lemma on $`\mathcal{W}\{U(a, z), U(a, -z)\}`,
+its lemma on $`\mathcal{W}\{U(a, z), U(-a, i z)\}`, its lemma on
+$`\mathcal{W}\{U(a, z), U(-a, -i z)\}`).
 -/
 
 public section
@@ -96,8 +103,8 @@ private theorem parabolicCylinder_sqrt_two_div_pi_mul_sqrt_pi :
   rw [ofNat_cpow_one_half, ← ofReal_mul, ← Real.sqrt_mul (by positivity),
     div_mul_cancel₀ _ Real.pi_ne_zero]
 
-/-- **DLMF 12.2.10**: the Wronskian of Weber's functions is
-`U(a, z) V′(a, z) − U′(a, z) V(a, z) = √(2/π)`, for all complex `a` and `z`. -/
+/-- *DLMF 12.2.10*: the Wronskian of Weber's functions is
+$`U(a, z) V'(a, z) - U'(a, z) V(a, z) = \sqrt{2/\pi}`, for all complex {lean}`a` and {lean}`z`. -/
 theorem parabolicCylinderU_mul_deriv_parabolicCylinderV_sub (a z : ℂ) :
     parabolicCylinderU a z * deriv (parabolicCylinderV a) z -
       deriv (parabolicCylinderU a) z * parabolicCylinderV a z = Real.sqrt (2 / π) := by
@@ -124,9 +131,9 @@ theorem parabolicCylinderU_mul_deriv_parabolicCylinderV_sub (a z : ℂ) :
     (B⁻¹ * A⁻¹ * π + cos (π * (a / 2 + 1 / 4))) * q₁ +
     (C⁻¹ * D⁻¹ * π + sin (π * (a / 2 + 1 / 4))) * q₂ + sin_sq_add_cos_sq (π * (a / 2 + 1 / 4))
 
-/-- **DLMF 12.2.11**: the Wronskian of `U(a, z)` and `U(a, −z)` is
-`𝒲{U(a, z), U(a, −z)} = √(2π)/Γ(½ + a)`, for all complex `a` and `z`; at the poles of
-`Γ(½ + a)` both sides are `0`. -/
+/-- *DLMF 12.2.11*: the Wronskian of $`U(a, z)` and $`U(a, -z)` is
+$`\mathcal{W}\{U(a, z), U(a, -z)\} = \sqrt{2\pi}/\Gamma(\tfrac{1}{2} + a)`, for all complex
+{lean}`a` and {lean}`z`; at the poles of $`\Gamma(\tfrac{1}{2} + a)` both sides are $`0`. -/
 theorem parabolicCylinderU_mul_deriv_parabolicCylinderU_neg_sub (a z : ℂ) :
     parabolicCylinderU a z * deriv (fun w => parabolicCylinderU a (-w)) z -
       deriv (parabolicCylinderU a) z * parabolicCylinderU a (-z) =
@@ -168,8 +175,8 @@ theorem parabolicCylinderU_mul_deriv_parabolicCylinderU_neg_sub (a z : ℂ) :
   -- Twice reciprocal duplication gives 2√π/(CA) = 2P²/G; hQ replaces 2 by Q².
   linear_combination 2 * hinv - P ^ 2 * G⁻¹ * hQ
 
-/-- The Wronskian `𝒲{U(a, z), U(−a, c z)}` for a square root `c` of `−1`, from the initial values
-at `0` and the reflection formula. -/
+/-- The Wronskian $`\mathcal{W}\{U(a, z), U(-a, c z)\}` for a square root {lean}`c` of $`-1`, from
+the initial values at $`0` and the reflection formula. -/
 private theorem parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_sub {c : ℂ} (hc : c ^ 2 = -1)
     (a z : ℂ) :
     parabolicCylinderU a z * deriv (fun w => parabolicCylinderU (-a) (c * w)) z -
@@ -210,8 +217,9 @@ private theorem parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_sub {c : ℂ
   -- The initial products reduce to π(C⁻¹D⁻¹ − cB⁻¹A⁻¹); reflection gives S − cK.
   linear_combination (-c * (B⁻¹ * A⁻¹) + C⁻¹ * D⁻¹) * hπ - c * q₁ + q₂
 
-/-- **DLMF 12.2.12, upper signs**: `𝒲{U(a, z), U(−a, i z)} = −i e^{i π (a/2 + ¼)}`, for all
-complex `a` and `z`. -/
+/-- *DLMF 12.2.12, upper signs*:
+$`\mathcal{W}\{U(a, z), U(-a, i z)\} = -i e^{i \pi (a/2 + \frac{1}{4})}`, for all complex {lean}`a`
+and {lean}`z`. -/
 theorem parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_I_sub (a z : ℂ) :
     parabolicCylinderU a z * deriv (fun w => parabolicCylinderU (-a) (I * w)) z -
       deriv (parabolicCylinderU a) z * parabolicCylinderU (-a) (I * z) =
@@ -220,8 +228,9 @@ theorem parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_I_sub (a z : ℂ) :
     show I * π * (a / 2 + 1 / 4) = π * (a / 2 + 1 / 4) * I by ring, exp_mul_I]
   linear_combination sin (π * (a / 2 + 1 / 4)) * I_sq
 
-/-- **DLMF 12.2.12, lower signs**: `𝒲{U(a, z), U(−a, −i z)} = i e^{−i π (a/2 + ¼)}`, for all
-complex `a` and `z`. -/
+/-- *DLMF 12.2.12, lower signs*:
+$`\mathcal{W}\{U(a, z), U(-a, -i z)\} = i e^{-i \pi (a/2 + \frac{1}{4})}`, for all complex {lean}`a`
+and {lean}`z`. -/
 theorem parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_neg_I_sub (a z : ℂ) :
     parabolicCylinderU a z * deriv (fun w => parabolicCylinderU (-a) (-I * w)) z -
       deriv (parabolicCylinderU a) z * parabolicCylinderU (-a) (-I * z) =
@@ -231,7 +240,7 @@ theorem parabolicCylinderU_mul_deriv_parabolicCylinderU_mul_neg_I_sub (a z : ℂ
     sin_neg]
   linear_combination sin (π * (a / 2 + 1 / 4)) * I_sq
 
-/-! ### Wronskians with `V` -/
+/-! ### Wronskians with $`V` -/
 
 -- Reciprocal duplication at the two Gamma arguments `¼ − a/2`, `¾ − a/2` of the initial values.
 private theorem parabolicCylinder_inv_Gamma_mul_inv_Gamma (a : ℂ) :
@@ -257,8 +266,9 @@ private theorem parabolicCylinder_cos_pi_mul (a : ℂ) :
     cos (π * a) = 2 * sin (π * (a / 2 + 1 / 4)) * cos (π * (a / 2 + 1 / 4)) := by
   rw [show π * a = 2 * (π * (a / 2 + 1 / 4)) - π / 2 by ring, cos_sub_pi_div_two, sin_two_mul]
 
-/-- The Wronskian of `V(a, z)` and `U(a, −z)` is `𝒲{V(a, z), U(a, −z)} = √(2/π) sin(πa)`, for
-all complex `a` and `z`. -/
+/-- The Wronskian of $`V(a, z)` and $`U(a, -z)` is
+$`\mathcal{W}\{V(a, z), U(a, -z)\} = \sqrt{2/\pi} \sin(\pi a)`, for all complex {lean}`a` and
+{lean}`z`. -/
 theorem parabolicCylinderV_mul_deriv_parabolicCylinderU_neg_sub (a z : ℂ) :
     parabolicCylinderV a z * deriv (fun w => parabolicCylinderU a (-w)) z -
       deriv (parabolicCylinderV a) z * parabolicCylinderU a (-z) =
@@ -289,9 +299,9 @@ theorem parabolicCylinderV_mul_deriv_parabolicCylinderU_neg_sub (a z : ℂ) :
   linear_combination (π * ((C⁻¹ * D⁻¹) ^ 2 - (B⁻¹ * A⁻¹) ^ 2)) * hπ +
     (C⁻¹ * D⁻¹ * π + S) * q₂ - (B⁻¹ * A⁻¹ * π + K) * q₁
 
-/-- The Wronskian of `V(a, z)` and `V(a, −z)` is
-`𝒲{V(a, z), V(a, −z)} = −√(2/π) cos(πa)/Γ(½ − a)`, for all complex `a` and `z`; at the poles of
-`Γ(½ − a)` both sides are `0`. -/
+/-- The Wronskian of $`V(a, z)` and $`V(a, -z)` is
+$`\mathcal{W}\{V(a, z), V(a, -z)\} = -\sqrt{2/\pi} \cos(\pi a)/\Gamma(\tfrac{1}{2} - a)`, for all
+complex {lean}`a` and {lean}`z`; at the poles of $`\Gamma(\tfrac{1}{2} - a)` both sides are $`0`. -/
 theorem parabolicCylinderV_mul_deriv_parabolicCylinderV_neg_sub (a z : ℂ) :
     parabolicCylinderV a z * deriv (fun w => parabolicCylinderV a (-w)) z -
       deriv (parabolicCylinderV a) z * parabolicCylinderV a (-z) =
@@ -326,8 +336,8 @@ theorem parabolicCylinderV_mul_deriv_parabolicCylinderV_neg_sub (a z : ℂ) :
     (-2 * π ^ 2 * P ^ 2 * Real.sqrt π * (C⁻¹ * D⁻¹ ^ 2 * B⁻¹ ^ 2 * A⁻¹)) * hQ - 2 * S * K * hdup -
       2 * (B⁻¹ * D⁻¹ * P ^ 2 * 2 * Real.sqrt π) * (K * q₂ + C⁻¹ * D⁻¹ * π * q₁)
 
-/-- The Wronskian `𝒲{V(a, z), U(−a, c z)}` for a square root `c` of `−1`, from the initial values
-at `0` and the reflection and duplication formulas. -/
+/-- The Wronskian $`\mathcal{W}\{V(a, z), U(-a, c z)\}` for a square root {lean}`c` of $`-1`, from
+the initial values at $`0` and the reflection and duplication formulas. -/
 private theorem parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_sub {c : ℂ} (hc : c ^ 2 = -1)
     (a z : ℂ) :
     parabolicCylinderV a z * deriv (fun w => parabolicCylinderU (-a) (c * w)) z -
@@ -373,8 +383,9 @@ private theorem parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_sub {c : ℂ
     (-(π * Real.sqrt π * P ^ 2 * B⁻¹ * D⁻¹ * (c * (C⁻¹ * D⁻¹) + B⁻¹ * A⁻¹))) * hQ -
       (K + c * S) * hdup - (B⁻¹ * D⁻¹ * P ^ 2 * 2 * Real.sqrt π) * (q₁ + c * q₂)
 
-/-- The Wronskian of `V(a, z)` and `U(−a, i z)` is
-`𝒲{V(a, z), U(−a, i z)} = −e^{i π (a/2 + ¼)}/Γ(½ − a)`, for all complex `a` and `z`. -/
+/-- The Wronskian of $`V(a, z)` and $`U(-a, i z)` is
+$`\mathcal{W}\{V(a, z), U(-a, i z)\} = -e^{i \pi (a/2 + \frac{1}{4})}/\Gamma(\tfrac{1}{2} - a)`, for
+all complex {lean}`a` and {lean}`z`. -/
 theorem parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_I_sub (a z : ℂ) :
     parabolicCylinderV a z * deriv (fun w => parabolicCylinderU (-a) (I * w)) z -
       deriv (parabolicCylinderV a) z * parabolicCylinderU (-a) (I * z) =
@@ -383,8 +394,10 @@ theorem parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_I_sub (a z : ℂ) :
     show I * π * (a / 2 + 1 / 4) = π * (a / 2 + 1 / 4) * I by ring, exp_mul_I]
   ring
 
-/-- The Wronskian of `V(a, z)` and `U(−a, −i z)` is
-`𝒲{V(a, z), U(−a, −i z)} = −e^{−i π (a/2 + ¼)}/Γ(½ − a)`, for all complex `a` and `z`. -/
+/-- The Wronskian of $`V(a, z)` and $`U(-a, -i z)` is
+$`\mathcal{W}\{V(a, z), U(-a, -i z)\} = -e^{-i \pi (a/2 + \frac{1}{4})}/\Gamma(\tfrac{1}{2} - a)`,
+for all complex {lean}`a` and {lean}`z`.
+-/
 theorem parabolicCylinderV_mul_deriv_parabolicCylinderU_mul_neg_I_sub (a z : ℂ) :
     parabolicCylinderV a z * deriv (fun w => parabolicCylinderU (-a) (-I * w)) z -
       deriv (parabolicCylinderV a) z * parabolicCylinderU (-a) (-I * z) =

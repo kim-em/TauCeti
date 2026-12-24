@@ -8,13 +8,15 @@ module
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import TauCeti.Topology.Algebra.InfiniteSum.Real
 
+set_option doc.verso true
+
 /-!
 # Capped odd geometric series
 
 Splitting each odd reciprocal power into a positive part and a minimum expresses a capped
 prime-power sum as an uncut geometric contribution minus the total removed by the caps.
 For this identity in the local gain argument for theta lifts, see Levent Alpöge's
-`Formalism.MainNotions.AuxBlock8.Pf.tsum_pos_add_min`.
+an auxiliary lemma of the external Formalism project.
 -/
 
 public section
@@ -23,7 +25,8 @@ namespace TauCeti
 
 open Filter
 
-/-- The odd reciprocal powers of `p > 1`, scaled by `a`, have sum `a * p / (p² - 1)`. -/
+/-- The odd reciprocal powers of $`p > 1`, scaled by {lean}`a`, have sum $`a \cdot p / (p^2 - 1)`.
+-/
 theorem hasSum_div_pow_two_mul_add_one (a : ℝ) {p : ℝ} (hp : 1 < p) :
     HasSum (fun j : ℕ ↦ a / p ^ (2 * j + 1)) (a * p / (p ^ 2 - 1)) := by
   have hp₂ : 1 < p ^ 2 := one_lt_pow₀ hp (by decide)
@@ -42,7 +45,7 @@ theorem summable_min_div_pow_two_mul_add_one (a : ℝ) {p : ℝ} (hp : 1 < p)
   (hasSum_div_pow_two_mul_add_one a hp).summable.min_of_eventually_nonneg
     (Nat.cofinite_eq_atTop ▸ hc)
 
-/-- An odd reciprocal geometric sum capped by subtracting `c j` and taking the positive part
+/-- An odd reciprocal geometric sum capped by subtracting $`c(j)` and taking the positive part
 is its uncut sum minus the series of minima, provided the caps are eventually nonnegative. -/
 theorem tsum_max_div_pow_two_mul_add_one_sub_zero (a : ℝ) {p : ℝ} (hp : 1 < p)
     (c : ℕ → ℝ) (hc : ∀ᶠ j in atTop, 0 ≤ c j) :

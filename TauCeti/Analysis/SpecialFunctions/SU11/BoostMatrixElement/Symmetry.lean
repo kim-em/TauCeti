@@ -11,51 +11,58 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.EulerTransformation
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transposition and reflection of the degree for `𝔓^τ_{mn}(cosh t)`
+# Transposition and reflection of the degree for $`\mathfrak{P}^{\tau}_{mn}(\operatorname{cosh}(t))`
 
-For `τ ∈ ℂ`, real `n` and `m = n + k` with `k ∈ ℤ`, the matrix elements `𝔓^τ_{mn}(cosh t)` of
-the boosts of `SU(1,1)` (`TauCeti.SU11.boostMatrixElement`) satisfy two symmetries, stated with
-reciprocal Gamma functions so that they hold at the poles too (Vilenkin–Klimyk, §6.5.5):
+For $`\tau \in \mathbb{C}`, real $`n` and $`m = n + k` with $`k \in \mathbb{Z}`, the matrix elements
+$`\mathfrak{P}^{\tau}_{mn}(\operatorname{cosh}(t))` of the boosts of $`\operatorname{SU}(1,1)`
+({name}`TauCeti.SU11.boostMatrixElement`) satisfy two symmetries, stated with reciprocal Gamma
+functions so that they hold at the poles too (Vilenkin–Klimyk, §6.5.5):
 
-* **transposition**,
-  `𝔓^τ_{mn} / (Γ(τ + n + 1) Γ(τ − n + 1)) = 𝔓^τ_{nm} / (Γ(τ + m + 1) Γ(τ − m + 1))`;
-* **reflection of the degree**,
-  `𝔓^{−τ−1}_{mn} / (Γ(τ − m + 1) Γ(τ + m + 1)) = (−1)^k 𝔓^τ_{mn} / (Γ(τ − n + 1) Γ(τ + n + 1))`.
+* *transposition*,
+  $`\mathfrak{P}^{\tau}_{mn} / (\Gamma(\tau + n + 1) \Gamma(\tau - n + 1)) = \mathfrak{P}^{\tau}_{nm} / (\Gamma(\tau + m + 1) \Gamma(\tau - m + 1))`;
+* *reflection of the degree*,
+  $`\mathfrak{P}^{-\tau-1}_{mn} / (\Gamma(\tau - m + 1) \Gamma(\tau + m + 1)) = (-1)^k \mathfrak{P}^{\tau}_{mn} / (\Gamma(\tau - n + 1) \Gamma(\tau + n + 1))`.
 
 ## Main results
 
-* `TauCeti.SU11.boostMatrixElement_swap`: transposition of the weights.
-* `TauCeti.SU11.boostMatrixElement_reflect_swap`: reflection with exchanged weights.
-* `TauCeti.SU11.boostMatrixElement_reflect`: reflection `τ ↦ −τ − 1` of the degree.
-* `TauCeti.SU11.boostMatrixElement_diagonal_im_eq_zero_of_degree_re_eq_neg_half`:
-  on the principal line `Re τ = −1/2`, the diagonal matrix elements `𝔓^τ_{mm}` are real.
+* {forward}`TauCeti.SU11.boostMatrixElement_swap`: transposition of the weights.
+* {forward}`TauCeti.SU11.boostMatrixElement_reflect_swap`: reflection with exchanged weights.
+* {forward}`TauCeti.SU11.boostMatrixElement_reflect`: reflection $`\tau \mapsto -\tau - 1` of the
+  degree.
+* {forward}`TauCeti.SU11.boostMatrixElement_diagonal_im_eq_zero_of_degree_re_eq_neg_half`: on the
+  principal line $`\operatorname{Re} \tau = -1/2`, the diagonal matrix elements
+  $`\mathfrak{P}^{\tau}_{mm}` are real.
 
 ## Implementation notes
 
-For a natural shift `k`, both sides are read off the `tanh²` form
-`𝔓^τ_{n+k,n} = (τ − n − k + 1)_k / k! · cosh(t/2)^{2τ} tanh(t/2)^k ₂F₁(−τ − n, −τ + n + k; k + 1;
-tanh²(t/2))` (`TauCeti.SU11.boostMatrixElement_eq_hypergeometric`), where the
-Pochhammer factor combines with the reciprocal Gamma functions. Transposition then follows from the
-symmetry of `₂F₁` in its upper parameters, after sign reversal `𝔓^τ_{n,n+k} = 𝔓^τ_{−n,−n−k}`;
-reflection follows from Euler's transformation
-`₂F₁(a, b; c; x) = (1 − x)^{c−a−b} ₂F₁(c − a, c − b; c; x)` for `|x| < 1` and `c ∉ −ℕ`
-(here `c = k + 1`), with
-`1 − tanh²(t/2) = cosh⁻²(t/2)`.
-Euler's transformation is obtained from Pfaff's transformation
-(`Complex.regularizedGaussHGFun_pfaff`) applied twice on a real segment, and continued to the unit
-disc by the identity theorem. Negative shifts reduce to natural ones by sign reversal.
+For a natural shift $`k`, both sides are read off the $`\tanh^2` form
+$`\mathfrak{P}^{\tau}_{n+k,n} = \frac{(\tau - n - k + 1)_k}{k!} \cdot \cosh(t/2)^{2\tau} \tanh(t/2)^k \, {}_2F_1(-\tau - n, -\tau + n + k; k + 1; \tanh^2(t/2))`
+({name}`TauCeti.SU11.boostMatrixElement_eq_hypergeometric`), where the Pochhammer factor combines
+with the reciprocal Gamma functions. Transposition then follows from the symmetry of $`{}_2F_1` in
+its upper parameters, after sign reversal
+$`\mathfrak{P}^{\tau}_{n,n+k} = \mathfrak{P}^{\tau}_{-n,-n-k}`; reflection follows from Euler's
+transformation $`{}_2F_1(a, b; c; x) = (1 - x)^{c-a-b} \, {}_2F_1(c - a, c - b; c; x)` for
+$`|x| < 1` and $`c \notin -\mathbb{N}` (here $`c = k + 1`), with
+$`1 - \tanh^2(t/2) = \cosh^{-2}(t/2)`. Euler's transformation is obtained from Pfaff's
+transformation ({name}`Complex.regularizedGaussHGFun_pfaff`) applied twice on a real segment, and
+continued to the unit disc by the identity theorem. Negative shifts reduce to natural ones by sign
+reversal.
 
 The statements and the route through the hypergeometric form follow
-`SFVK/SU11/MatrixElementSpecialFunctions.lean` of B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), adapted to the Tau Ceti API.
+[SFVK/SU11/MatrixElementSpecialFunctions.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/SU11/MatrixElementSpecialFunctions.lean)
+of B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK)
+({url}`https://github.com/bjbraams/lean-SFVK`), adapted to the Tau Ceti API.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §6.5.5.
-* NIST Digital Library of Mathematical Functions, 15.8.1, <https://dlmf.nist.gov/15.8>.
+* NIST Digital Library of Mathematical Functions, 15.8.1, {url}`https://dlmf.nist.gov/15.8`.
 -/
 
 public section
@@ -67,10 +74,11 @@ open scoped ComplexConjugate Nat Real Topology
 
 namespace TauCeti.SU11
 
-/-! ### The `tanh²` form with reciprocal Gamma factors -/
+/-! ### The $`\tanh^2` form with reciprocal Gamma factors -/
 
-/-- The `tanh²` form, with the Pochhammer factor absorbed into `1 / Γ(τ − n + 1)`:
-`𝔓^τ_{n+k,n} / Γ(τ − n + 1) = cosh(t/2)^{2τ} tanh(t/2)^k / (k! Γ(τ − n − k + 1)) ₂F₁(…)`. -/
+/-- The $`\tanh^2` form, with the Pochhammer factor absorbed into $`1 / \Gamma(\tau - n + 1)`:
+$`\mathfrak{P}^{\tau}_{n+k,n} / \Gamma(\tau - n + 1) = \cosh(t/2)^{2\tau} \tanh(t/2)^k / (k! \, \Gamma(\tau - n - k + 1)) \, {}_2F_1(\ldots)`.
+-/
 private theorem boostMatrixElement_mul_inv_Gamma_sub (τ : ℂ) (n t : ℝ) (k : ℕ) :
     boostMatrixElement τ (n + k) n t * (Gamma (τ - n + 1))⁻¹ =
       (Real.cosh (t / 2) : ℂ) ^ (2 * τ) * ((Real.tanh (t / 2) : ℂ) ^ k * (k ! : ℂ)⁻¹ *
@@ -99,15 +107,15 @@ private theorem boostMatrixElement_swap_eq_neg_shift (τ : ℂ) (n : ℝ) (k : �
   rw [hshift] at h
   rw [← h, hneg]
 
-/-- The `₂F₁` of the `tanh²` form at weight `−(n + k)` equals the one at weight `n`, by the
-symmetry of `₂F₁` in its upper parameters. -/
+/-- The $`{}_2F_1` of the $`\tanh^2` form at weight $`-(n + k)` equals the one at weight {lean}`n`,
+by the symmetry of $`{}_2F_1` in its upper parameters. -/
 private theorem ordinaryHypergeometric_neg_shift_eq (τ : ℂ) (n : ℝ) (k : ℕ) (x : ℂ) :
     ₂F₁ (-(τ - ((-(n + k) : ℝ) : ℂ)) + k) (-(τ + ((-(n + k) : ℝ) : ℂ))) (k + 1 : ℂ) x =
       ₂F₁ (-(τ - n) + k) (-(τ + n)) (k + 1 : ℂ) x := by
   rw [TauCeti.ordinaryHypergeometric_symm]
   congr 1 <;> push_cast <;> ring
 
-/-- Transposition for a natural shift `k`. -/
+/-- Transposition for a natural shift {lean}`k`. -/
 private theorem boostMatrixElement_swap_natCast (τ : ℂ) (n : ℝ) (k : ℕ) (t : ℝ) :
     boostMatrixElement τ (n + k) n t * ((Gamma (τ + n + 1))⁻¹ * (Gamma (τ - n + 1))⁻¹) =
       boostMatrixElement τ n (n + k) t *
@@ -124,10 +132,10 @@ private theorem boostMatrixElement_swap_natCast (τ : ℂ) (n : ℝ) (k : ℕ) (
   rw [e₁, e₂] at h₂
   linear_combination (Gamma (τ + n + 1))⁻¹ * h₁ - (Gamma (τ - ((n + k : ℝ) : ℂ) + 1))⁻¹ * h₂
 
-/-- **Transposition** (Vilenkin–Klimyk, §6.5.5): for `τ ∈ ℂ`, real `n`, `m = n + k` with
-`k ∈ ℤ`, and real `t`,
-`𝔓^τ_{mn} / (Γ(τ + n + 1) Γ(τ − n + 1)) = 𝔓^τ_{nm} / (Γ(τ + m + 1) Γ(τ − m + 1))`, with
-reciprocal Gamma functions, so that both sides vanish at the poles. -/
+/-- *Transposition* (Vilenkin–Klimyk, §6.5.5): for $`\tau \in \mathbb{C}`, real {lean}`n`,
+$`m = n + k` with $`k \in \mathbb{Z}`, and real {lean}`t`,
+$`\mathfrak{P}^{\tau}_{mn} / (\Gamma(\tau + n + 1) \Gamma(\tau - n + 1)) = \mathfrak{P}^{\tau}_{nm} / (\Gamma(\tau + m + 1) \Gamma(\tau - m + 1))`,
+with reciprocal Gamma functions, so that both sides vanish at the poles. -/
 theorem boostMatrixElement_swap (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) :
     boostMatrixElement τ (n + k) n t * ((Gamma (τ + n + 1))⁻¹ * (Gamma (τ - n + 1))⁻¹) =
       boostMatrixElement τ n (n + k) t *
@@ -142,9 +150,10 @@ theorem boostMatrixElement_swap (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) :
 
 /-! ### Reflection of the degree -/
 
-/-- For `cosh(t/2)`, `cosh(t/2)^{−2τ−2} ₂F₁(τ + 1 + n + k, τ + 1 − n; k + 1; tanh²(t/2))` equals
-`cosh(t/2)^{2τ} ₂F₁(−τ + n + k, −τ − n; k + 1; tanh²(t/2))`, by Euler's transformation and
-`1 − tanh²(t/2) = cosh⁻²(t/2)`. -/
+/-- For $`\operatorname{cosh}(t/2)`,
+$`\cosh(t/2)^{-2\tau-2} \, {}_2F_1(\tau + 1 + n + k, \tau + 1 - n; k + 1; \tanh^2(t/2))` equals
+$`\cosh(t/2)^{2\tau} \, {}_2F_1(-\tau + n + k, -\tau - n; k + 1; \tanh^2(t/2))`, by Euler's
+transformation and $`1 - \tanh^2(t/2) = \cosh^{-2}(t/2)`. -/
 private theorem cosh_cpow_mul_ordinaryHypergeometric_reflect (τ : ℂ) (n t : ℝ) (k : ℕ) :
     (Real.cosh (t / 2) : ℂ) ^ (2 * (-τ - 1)) *
         ₂F₁ (-(-τ - 1 - n) + k) (-(-τ - 1 + n)) (k + 1 : ℂ) ((Real.tanh (t / 2) : ℂ) ^ 2) =
@@ -213,9 +222,9 @@ theorem boostMatrixElement_reflect_swap (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ)
     simpa only [Int.cast_natCast, Int.cast_neg, neg_add_cancel_right, ← zpow_natCast,
       ← Int.cast_negOnePow, Int.negOnePow_neg] using h
 
-/-- **Reflection of the degree** (Vilenkin–Klimyk, §6.5.5): for `τ ∈ ℂ`, real `n`, `m = n + k`
-with `k ∈ ℤ`, and real `t`,
-`𝔓^{−τ−1}_{mn} / (Γ(τ − m + 1) Γ(τ + m + 1)) = (−1)^k 𝔓^τ_{mn} / (Γ(τ − n + 1) Γ(τ + n + 1))`,
+/-- *Reflection of the degree* (Vilenkin–Klimyk, §6.5.5): for $`\tau \in \mathbb{C}`, real
+{lean}`n`, $`m = n + k` with $`k \in \mathbb{Z}`, and real {lean}`t`,
+$`\mathfrak{P}^{-\tau-1}_{mn} / (\Gamma(\tau - m + 1) \Gamma(\tau + m + 1)) = (-1)^k \mathfrak{P}^{\tau}_{mn} / (\Gamma(\tau - n + 1) \Gamma(\tau + n + 1))`,
 with reciprocal Gamma functions, so that both sides vanish at the poles. -/
 theorem boostMatrixElement_reflect (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) :
     boostMatrixElement (-τ - 1) (n + k) n t *
@@ -226,8 +235,8 @@ theorem boostMatrixElement_reflect (τ : ℂ) (n : ℝ) (k : ℤ) (t : ℝ) :
   have h := boostMatrixElement_swap τ n k t
   linear_combination -(-1 : ℂ) ^ k * h
 
-/-- On the principal line `Re τ = −1/2`, the diagonal matrix elements `𝔓^τ_{nn}(cosh t)`
-are real. -/
+/-- On the principal line $`\operatorname{Re} \tau = -1/2`, the diagonal matrix elements
+$`\mathfrak{P}^{\tau}_{nn}(\operatorname{cosh}(t))` are real. -/
 @[simp]
 theorem boostMatrixElement_diagonal_im_eq_zero_of_degree_re_eq_neg_half {τ : ℂ}
     (hτ : τ.re = -1 / 2) (n t : ℝ) : (boostMatrixElement τ n n t).im = 0 := by

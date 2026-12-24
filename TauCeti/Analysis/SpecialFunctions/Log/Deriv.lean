@@ -11,47 +11,54 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiation involving the logarithm
 
-For `x ≠ 0`, a function `v ∘ log` is differentiable at `x` exactly when `v` is differentiable at
-`log x`, by evenness of `v ∘ log` for `x < 0`.
-Where `0 < f ≤ 1`, the gradient of `f = exp (log f)` is at most that of `log f`, and at a zero of
-a continuous `f` the derivative of `log f` is `0`, so that `d log f = f⁻¹ df` at every point of
-continuity of `f`. Where `g` is differentiable and nonzero,
-the chain rule for `log (g ^ 2)` gives `dg = (g / 2) d log (g ^ 2)`.
-The derivative of `x / log x ^ n` is also computed wherever `log x ≠ 0`, together with its
-real-exponent analogue `x / log x ^ k` wherever `log x > 0`, that of `log x ^ n / x` wherever
-`x ≠ 0`, that of `1 / (x log x)` wherever `log x ≠ 0`, that of `r ↦ log (c / r)` wherever
-`c ≠ 0` and `r ≠ 0`, and the higher derivatives `iteratedDeriv k Real.log` for `k ≥ 1`, together
-with those of `-log t` and of `-log (1 - t)`.
+For $`x \ne 0`, a function $`v \circ \log` is differentiable at $`x` exactly when $`v` is
+differentiable at $`\log x`, by evenness of $`v \circ \log` for $`x < 0`. Where $`0 < f \le 1`, the
+gradient of {forward_lean (ns := Real)}`f = exp (log f)` is at most that of $`\log f`, and at a zero
+of a continuous $`f` the derivative of $`\log f` is $`0`, so that $`d \log f = f^{-1} df` at every
+point of continuity of $`f`. Where $`g` is differentiable and nonzero, the chain rule for
+$`\log (g^2)` gives $`dg = (g / 2) d \log (g^2)`. The derivative of $`x / \log x^n` is also computed
+wherever $`\log x \ne 0`, together with its real-exponent analogue $`x / \log x^k` wherever
+$`\log x > 0`, that of $`\log x^n / x` wherever $`x \ne 0`, that of $`1 / (x \log x)` wherever
+$`\log x \ne 0`, that of $`r \mapsto \log (c / r)` wherever $`c \ne 0` and $`r \ne 0`, and the
+higher derivatives {forward_lean}`iteratedDeriv k Real.log` for $`k \ge 1`, together with those of
+$`-\log t` and of $`-\log (1 - t)`.
 
 ## Main results
 
-* `TauCeti.differentiableAt_comp_log_iff`: differentiability of `v ∘ log` at `x ≠ 0` is
-  differentiability of `v` at `log x`.
-* `TauCeti.mul_deriv_comp_log`: under `x = e^y` the operator `x d/dx` is `d/dy`.
-* `TauCeti.norm_fderiv_le_norm_fderiv_log`: where `f z ≠ 0` and `|f z| ≤ 1`, `‖∇ f‖ ≤ ‖∇ log f‖`.
-* `TauCeti.fderiv_log_comp_eq_zero_of_continuousAt`: where `f` is continuous with `f z = 0`,
-  `∇ log f (z) = 0`.
-* `TauCeti.fderiv_log_comp_of_continuousAt`: where `f` is continuous, `d log f = f⁻¹ df`.
-* `TauCeti.fderiv_eq_half_smul_fderiv_log_sq`: where `g` is differentiable and nonzero,
-  `dg = (g / 2) d log (g ^ 2)`.
-* `TauCeti.Real.hasDerivAt_div_log_pow`: the derivative of `x / log x ^ n` for every natural
-  exponent, assuming `log x ≠ 0`.
-* `TauCeti.Real.hasDerivAt_div_log_rpow`: the derivative of `x / log x ^ k` for every real
-  exponent, assuming `log x > 0`.
-* `TauCeti.Real.hasDerivAt_log_pow_div`: the derivative of `log x ^ n / x` for every natural
-  exponent, assuming `x ≠ 0`.
-* `TauCeti.Real.hasDerivAt_inv_div_log`: the derivative `-(1 + log x) / (x log x)²` of
-  `1 / (x log x)`, assuming `log x ≠ 0`.
-* `Real.hasDerivAt_log_const_div`: the derivative of `log (c / r)` is `-r⁻¹`.
-* `Real.iteratedDeriv_log`: for `k ≥ 1`, `iteratedDeriv k log x = (-1)^(k-1) (k-1)! / x^k`.
-* `Real.iteratedDeriv_neg_log`, `Real.iteratedDeriv_neg_log_one_sub`: for `k ≥ 1`, the `k`-th
-  derivatives of `-log t` and of `-log (1 - t)` are `(-1)^k (k-1)! / t^k` and `(k-1)! / (1 - t)^k`.
-* `Real.contDiffAt_neg_log_one_sub`, `Real.deriv_neg_log_one_sub`: `-log (1 - t)` is smooth away
-  from `t = 1`, with derivative `(1 - t)⁻¹`.
+* {forward}`TauCeti.differentiableAt_comp_log_iff`: differentiability of $`v \circ \log` at
+  $`x \ne 0` is differentiability of $`v` at $`\log x`.
+* {forward}`TauCeti.mul_deriv_comp_log`: under $`x = e^y` the operator $`x \, d/dx` is $`d/dy`.
+* {forward}`TauCeti.norm_fderiv_le_norm_fderiv_log`: where $`f z \ne 0` and $`|f z| \le 1`,
+  $`\|\nabla f\| \le \|\nabla \log f\|`.
+* {forward}`TauCeti.fderiv_log_comp_eq_zero_of_continuousAt`: where $`f` is continuous with
+  $`f(z) = 0`, $`\nabla \log f (z) = 0`.
+* {forward}`TauCeti.fderiv_log_comp_of_continuousAt`: where $`f` is continuous,
+  $`d \log f = f^{-1} df`.
+* {forward}`TauCeti.fderiv_eq_half_smul_fderiv_log_sq`: where $`g` is differentiable and nonzero,
+  $`dg = (g / 2) d \log (g^2)`.
+* {forward}`TauCeti.Real.hasDerivAt_div_log_pow`: the derivative of $`x / \log x^n` for every
+  natural exponent, assuming $`\log x \ne 0`.
+* {forward}`TauCeti.Real.hasDerivAt_div_log_rpow`: the derivative of $`x / \log x^k` for every real
+  exponent, assuming $`\log x > 0`.
+* {forward}`TauCeti.Real.hasDerivAt_log_pow_div`: the derivative of $`\log x^n / x` for every
+  natural exponent, assuming $`x \ne 0`.
+* {forward}`TauCeti.Real.hasDerivAt_inv_div_log`: the derivative $`-(1 + \log x) / (x \log x)^2` of
+  $`1 / (x \log x)`, assuming $`\log x \ne 0`.
+* {forward}`Real.hasDerivAt_log_const_div`: the derivative of $`\log (c / r)` is $`-r^{-1}`.
+* {forward}`Real.iteratedDeriv_log`: for $`k \ge 1`,
+  $`\operatorname{iteratedDeriv}(k, \log)(x) = (-1)^{k-1} (k-1)! / x^k`.
+* {forward}`Real.iteratedDeriv_neg_log`, {forward}`Real.iteratedDeriv_neg_log_one_sub`: for
+  $`k \ge 1`, the $`k`-th derivatives of $`-\log t` and of $`-\log (1 - t)` are
+  $`(-1)^k (k-1)! / t^k` and $`(k-1)! / (1 - t)^k`.
+* {forward}`Real.contDiffAt_neg_log_one_sub`, {forward}`Real.deriv_neg_log_one_sub`:
+  $`-\log (1 - t)` is smooth away from $`t = 1`, with derivative $`(1 - t)^{-1}`.
 
 The reciprocal-log-power derivative is adapted from the Ramanujan estimates in the
 [PrimeNumberTheoremAnd project][PNTLogPower].
@@ -68,8 +75,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {v : ℝ → E} {x : ℝ}
 
-/-- For `x ≠ 0`, `v ∘ log` is differentiable at `x` exactly when `v` is differentiable at `log x`.
-For `x < 0` this uses that `v ∘ log` is even. -/
+/-- For $`x \ne 0`, $`v \circ \log` is differentiable at {lean}`x` exactly when {lean}`v` is
+differentiable at {lean}`log x`. For $`x < 0` this uses that $`v \circ \log` is even. -/
 @[simp]
 theorem differentiableAt_comp_log_iff (hx : x ≠ 0) :
     DifferentiableAt ℝ (fun x ↦ v (log x)) x ↔ DifferentiableAt ℝ v (log x) := by
@@ -89,9 +96,10 @@ section
 
 variable {v : ℝ → ℝ} {x : ℝ}
 
-/-- Under the change of variables `x = e^y` the operator `x d/dx` is `d/dy`:
-`x (v ∘ log)'(x) = v'(log x)` for `x ≠ 0`. If `v` is not differentiable at `log x`, then `v ∘ log`
-is not differentiable at `x` either, and both sides are `0`. -/
+/-- Under the change of variables $`x = e^y` the operator $`x \, d/dx` is $`d/dy`:
+$`x (v \circ \log)'(x) = v'(\log x)` for $`x \ne 0`. If {lean}`v` is not differentiable at
+{lean}`log x`, then $`v \circ \log` is not differentiable at {lean}`x` either, and both sides are
+$`0`. -/
 theorem mul_deriv_comp_log (hx : x ≠ 0) :
     x * deriv (fun x ↦ v (log x)) x = deriv v (log x) := by
   by_cases hv : DifferentiableAt ℝ v (log x)
@@ -104,8 +112,9 @@ theorem mul_deriv_comp_log (hx : x ≠ 0) :
 
 end
 
-/-- Where `f z ≠ 0` and `|f z| ≤ 1`, the gradient of `f` is at most the gradient of `log f`, since
-`∇ f = f ∇ log f`. If `f` is not differentiable at `z`, then `fderiv ℝ f z = 0`. -/
+/-- Where {lean}`f z ≠ 0` and {lean}`|f z| ≤ 1`, the gradient of {lean}`f` is at most the gradient
+of $`\log f`, since $`\nabla f = f \nabla \log f`. If {lean}`f` is not differentiable at {lean}`z`,
+then {lean}`fderiv ℝ f z = 0`. -/
 theorem norm_fderiv_le_norm_fderiv_log (f : E → ℝ) (z : E) (h₀ : f z ≠ 0) (h₁ : |f z| ≤ 1) :
     ‖fderiv ℝ f z‖ ≤ ‖fderiv ℝ (fun w ↦ log (f w)) z‖ := by
   by_cases hf : DifferentiableAt ℝ f z
@@ -115,9 +124,10 @@ theorem norm_fderiv_le_norm_fderiv_log (f : E → ℝ) (z : E) (h₀ : f z ≠ 0
   · rw [fderiv_zero_of_not_differentiableAt hf, norm_zero]
     exact norm_nonneg _
 
-/-- If `f` is continuous at `z` with `f z = 0`, then `log ∘ f` has derivative `0` at `z`: either it
-is not differentiable there, or it is continuous at `z` with value `log 0 = 0`, which forces
-`f = 0` near `z` since `log |f|` tends to `-∞` along the points where `f ≠ 0`. -/
+/-- If {lean}`f` is continuous at {lean}`z` with {lean}`f z = 0`, then $`\log \circ f` has
+derivative $`0` at {lean}`z`: either it is not differentiable there, or it is continuous at
+{lean}`z` with value {lean}`log 0 = 0`, which forces $`f = 0` near {lean}`z` since $`\log |f|` tends
+to $`-\infty` along the points where $`f \ne 0`. -/
 theorem fderiv_log_comp_eq_zero_of_continuousAt {f : E → ℝ} {z : E} (hf : ContinuousAt f z)
     (hz : f z = 0) : fderiv ℝ (fun y ↦ log (f y)) z = 0 := by
   by_cases hd : DifferentiableAt ℝ (fun y ↦ log (f y)) z
@@ -139,10 +149,11 @@ theorem fderiv_log_comp_eq_zero_of_continuousAt {f : E → ℝ} {z : E} (hf : Co
     exact lt_irrefl _ (this.trans hy.1)
   exact h0.fderiv_eq.trans (fderiv_const_apply 0)
 
-/-- **The chain rule for `log f` at a point of continuity of `f`**: `d log f = f⁻¹ df`, with no
-differentiability assumption. Where `f` vanishes, both sides are `0`
-(`TauCeti.fderiv_log_comp_eq_zero_of_continuousAt`); where `f` is nonzero but not differentiable,
-`log f` is not differentiable either, since `f = ± exp (log f)` near the point. -/
+/-- *The chain rule for $`\log f` at a point of continuity of {lean}`f`*: $`d \log f = f^{-1} df`,
+with no differentiability assumption. Where {lean}`f` vanishes, both sides are $`0`
+({name}`TauCeti.fderiv_log_comp_eq_zero_of_continuousAt`); where {lean}`f` is nonzero but not
+differentiable, $`\log f` is not differentiable either, since $`f = \pm \exp(\log f)` near the
+point. -/
 theorem fderiv_log_comp_of_continuousAt {f : E → ℝ} {z : E} (hf : ContinuousAt f z) :
     fderiv ℝ (fun y ↦ log (f y)) z = (f z)⁻¹ • fderiv ℝ f z := by
   rcases eq_or_ne (f z) 0 with hz | hz
@@ -159,8 +170,8 @@ theorem fderiv_log_comp_of_continuousAt {f : E → ℝ} {z : E} (hf : Continuous
       rw [exp_log hy]
   rw [fderiv_zero_of_not_differentiableAt hl, fderiv_zero_of_not_differentiableAt hd, smul_zero]
 
-/-- `dg = (g / 2) d log (g ^ 2)` where `g` is differentiable and nonzero, by the chain rule for
-`log (g ^ 2)`. -/
+/-- $`dg = (g / 2) d \log (g^2)` where {lean}`g` is differentiable and nonzero, by the chain rule
+for $`\log (g^2)`. -/
 theorem fderiv_eq_half_smul_fderiv_log_sq {g : E → ℝ} {w : E} (hd : DifferentiableAt ℝ g w)
     (hw : g w ≠ 0) : fderiv ℝ g w = (g w / 2) • fderiv ℝ (fun w ↦ log (g w ^ 2)) w := by
   rw [((hd.hasFDerivAt.pow 2).log (pow_ne_zero 2 hw)).fderiv]
@@ -173,7 +184,8 @@ end TauCeti
 
 namespace TauCeti.Real
 
-/-- The derivative of `t ↦ t / log t ^ n` wherever `log t ≠ 0`, for every natural exponent. -/
+/-- The derivative of $`t \mapsto t / \log t^n` wherever {lean}`log t ≠ 0`, for every natural
+exponent. -/
 theorem hasDerivAt_div_log_pow (n : ℕ) {t : ℝ} (ht : Real.log t ≠ 0) :
     HasDerivAt (fun u : ℝ ↦ u / Real.log u ^ n)
       ((Real.log t ^ n)⁻¹ - (n : ℝ) * (Real.log t ^ (n + 1))⁻¹) t := by
@@ -192,7 +204,8 @@ theorem hasDerivAt_div_log_pow (n : ℕ) {t : ℝ} (ht : Real.log t ≠ 0) :
       field_simp [pow_succ, ht, ht₀]
       ring
 
-/-- The derivative of `t ↦ t / log t ^ k` wherever `log t > 0`, for every real exponent `k`. -/
+/-- The derivative of $`t \mapsto t / \log t^k` wherever {lean}`log t > 0`, for every real exponent
+{lean}`k`. -/
 theorem hasDerivAt_div_log_rpow (k : ℝ) {t : ℝ} (ht : 0 < log t) :
     HasDerivAt (fun u : ℝ ↦ u / log u ^ k)
       ((log t ^ k)⁻¹ - k * (log t ^ (k + 1))⁻¹) t := by
@@ -215,7 +228,7 @@ theorem hasDerivAt_div_log_rpow (k : ℝ) {t : ℝ} (ht : 0 < log t) :
   field_simp [ht₀, hrpow_pos.ne', hlne]
   linear_combination -k * hsub
 
-/-- The derivative of `t ↦ log t ^ j / t` wherever `t ≠ 0`, for every natural exponent. -/
+/-- The derivative of $`t \mapsto \log t^j / t` wherever $`t \ne 0`, for every natural exponent. -/
 theorem hasDerivAt_log_pow_div (j : ℕ) {t : ℝ} (ht : t ≠ 0) :
     HasDerivAt (fun u : ℝ ↦ Real.log u ^ j / u)
       ((j * Real.log t ^ (j - 1) - Real.log t ^ j) / t ^ 2) t := by
@@ -223,8 +236,8 @@ theorem hasDerivAt_log_pow_div (j : ℕ) {t : ℝ} (ht : t ≠ 0) :
   simp only [id, Pi.pow_apply]
   field_simp
 
-/-- The derivative of `t ↦ 1 / (t log t)` is `-(1 + log t) / (t log t)²` wherever
-`log t ≠ 0`. -/
+/-- The derivative of $`t \mapsto 1 / (t \log t)` is $`-(1 + \log t) / (t \log t)^2` wherever
+{lean}`log t ≠ 0`. -/
 theorem hasDerivAt_inv_div_log {t : ℝ} (ht : Real.log t ≠ 0) :
     HasDerivAt (fun u ↦ u⁻¹ / Real.log u) (-((1 + Real.log t) / (t * Real.log t) ^ 2)) t := by
   have ht₀ : t ≠ 0 := by
@@ -238,7 +251,7 @@ end TauCeti.Real
 
 namespace Real
 
-/-- The derivative of `r ↦ log (c / r)` is `-r⁻¹`, for `c ≠ 0` and `r ≠ 0`. -/
+/-- The derivative of $`r \mapsto \log (c / r)` is $`-r^{-1}`, for $`c \ne 0` and $`r \ne 0`. -/
 theorem hasDerivAt_log_const_div {c r : ℝ} (hc : c ≠ 0) (hr : r ≠ 0) :
     HasDerivAt (fun s : ℝ => log (c / s)) (-r⁻¹) r := by
   have hdiv : HasDerivAt (fun s : ℝ => c / s) (-(c / r ^ 2)) r := by
@@ -247,8 +260,8 @@ theorem hasDerivAt_log_const_div {c r : ℝ} (hc : c ≠ 0) (hr : r ≠ 0) :
   refine (hdiv.log (div_ne_zero hc hr)).congr_deriv ?_
   field_simp
 
-/-- For `k ≥ 1`, the `k`-th derivative of `Real.log` at `x` is
-`(-1) ^ (k - 1) * (k - 1)! / x ^ k` (at `x = 0` both sides vanish). -/
+/-- For $`k \ge 1`, the {lean}`k`-th derivative of {name}`Real.log` at {lean}`x` is
+$`(-1)^{k - 1} \cdot (k - 1)! / x^k` (at $`x = 0` both sides vanish). -/
 theorem iteratedDeriv_log {k : ℕ} (hk : 1 ≤ k) (x : ℝ) :
     iteratedDeriv k log x = (-1 : ℝ) ^ (k - 1) * ((k - 1)! : ℝ) / x ^ k := by
   have hk_eq : k = (k - 1) + 1 := (Nat.sub_add_cancel hk).symm
@@ -256,8 +269,8 @@ theorem iteratedDeriv_log {k : ℕ} (hk : 1 ≤ k) (x : ℝ) :
   simpa [one_div, Nat.sub_add_cancel hk] using
     TauCeti.iteratedDeriv_const_div (k - 1) (1 : ℝ) x
 
-/-- For `k ≥ 1`, the `k`-th derivative of `t ↦ -log t` at `x` is `(-1) ^ k * (k - 1)! / x ^ k` (at
-`x = 0` both sides vanish). -/
+/-- For $`k \ge 1`, the {lean}`k`-th derivative of $`t \mapsto -\log t` at {lean}`x` is
+$`(-1)^k \cdot (k - 1)! / x^k` (at $`x = 0` both sides vanish). -/
 theorem iteratedDeriv_neg_log {k : ℕ} (hk : 1 ≤ k) (x : ℝ) :
     iteratedDeriv k (fun t ↦ -log t) x = (-1 : ℝ) ^ k * ((k - 1)! : ℝ) / x ^ k := by
   rw [iteratedDeriv_fun_neg, iteratedDeriv_log hk]
@@ -265,19 +278,20 @@ theorem iteratedDeriv_neg_log {k : ℕ} (hk : 1 ≤ k) (x : ℝ) :
   rw [Nat.add_sub_cancel, pow_succ]
   ring
 
-/-- For `k ≥ 1`, the `k`-th derivative of `t ↦ -log (1 - t)` at `t` is `(k - 1)! / (1 - t) ^ k`
-(at `t = 1` both sides vanish). -/
+/-- For $`k \ge 1`, the {lean}`k`-th derivative of $`t \mapsto -\log (1 - t)` at {lean}`t` is
+$`(k - 1)! / (1 - t)^k` (at $`t = 1` both sides vanish). -/
 theorem iteratedDeriv_neg_log_one_sub {k : ℕ} (hk : 1 ≤ k) (t : ℝ) :
     iteratedDeriv k (fun t ↦ -log (1 - t)) t = ((k - 1)! : ℝ) / (1 - t) ^ k := by
   simp only [iteratedDeriv_comp_const_sub k (fun t ↦ -log t), smul_eq_mul,
     iteratedDeriv_neg_log hk, ← mul_div_assoc, ← mul_assoc, ← mul_pow]
   norm_num
 
-/-- The derivative of `t ↦ -log (1 - t)` at `t` is `(1 - t)⁻¹` (at `t = 1` both sides vanish). -/
+/-- The derivative of $`t \mapsto -\log (1 - t)` at {lean}`t` is $`(1 - t)^{-1}` (at $`t = 1` both
+sides vanish). -/
 theorem deriv_neg_log_one_sub (t : ℝ) : deriv (fun t ↦ -log (1 - t)) t = (1 - t)⁻¹ := by
   simpa using iteratedDeriv_neg_log_one_sub le_rfl t
 
-/-- `t ↦ -log (1 - t)` is smooth away from `t = 1`. -/
+/-- $`t \mapsto -\log (1 - t)` is smooth away from $`t = 1`. -/
 theorem contDiffAt_neg_log_one_sub {n : WithTop ℕ∞} {t : ℝ} (ht : t ≠ 1) :
     ContDiffAt ℝ n (fun t ↦ -log (1 - t)) t :=
   ((contDiffAt_const.sub contDiffAt_id).log (sub_ne_zero.2 ht.symm)).neg

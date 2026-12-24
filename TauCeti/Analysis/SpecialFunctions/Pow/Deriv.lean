@@ -8,44 +8,51 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of power-logarithm products
 
 Away from zero, differentiating the product of a real or complex power with the real natural
-logarithm yields `(r * log x + 1) * x ^ (r - 1)`. Because both `Real.hasDerivAt_log` and
-`Real.hasDerivAt_rpow_const` / `hasDerivAt_ofReal_cpow_const` hold at every nonzero real point,
-no sign restriction on `x` is needed; the case `r = 0` also holds without extra hypothesis since
-`(x : ℂ) ^ 0 = 1` and `(x : ℂ) ^ (-1) = x⁻¹`.
+logarithm yields $`(r \cdot \log x + 1) \cdot x^{r - 1}`. Because both {name}`Real.hasDerivAt_log`
+and {name}`Real.hasDerivAt_rpow_const` / {name}`hasDerivAt_ofReal_cpow_const` hold at every nonzero
+real point, no sign restriction on $`x` is needed; the case $`r = 0` also holds without extra
+hypothesis since $`(x : \mathbb{C})^0 = 1` and $`(x : \mathbb{C})^{-1} = x^{-1}`.
 
 These identities arise directly as antiderivatives when integrating by parts against logarithmic
 weights, for instance in Abel summation of Dirichlet-series derivatives and in evaluating
-improper integrals of `t ^ a * log t`.
+improper integrals of $`t^a \cdot \log t`.
 
-We also differentiate a complex power `(a - x) ^ s` along the real line, for complex `a`, and the
-product `x ^ γ (b - x) ^ δ (c - x) ^ ε` of three such powers, a weight of Jacobi type.
+We also differentiate a complex power $`(a - x)^s` along the real line, for complex $`a`, and the
+product $`x^{\gamma} (b - x)^{\delta} (c - x)^{\varepsilon}` of three such powers, a weight of
+Jacobi type.
 
 ## Main results
 
-* `Real.hasDerivAt_rpow_mul_log`: derivative of `y ↦ y ^ r * Real.log y` for any `r : ℝ` and
-  `x ≠ 0`.
-* `Complex.hasDerivAt_ofReal_cpow_mul_log`: derivative of `y ↦ (y : ℂ) ^ r * Real.log y` for any
-  `r : ℂ` and `x ≠ 0`.
-* `Complex.hasDerivAt_const_sub_ofReal_cpow_const`: derivative of `x ↦ (a - x) ^ s` in the real
-  variable `x`, for `a s : ℂ`, at every real `t ≠ a`, also where `a - t` is on the branch cut;
-  `Complex.continuousAt_const_sub_ofReal_cpow_const`: its continuity there.
-* `Complex.hasDerivAt_ofReal_cpow_mul_const_sub_cpow_mul_const_sub_cpow`: derivative of
-  `x ↦ x ^ γ (b - x) ^ δ (c - x) ^ ε` at a real `t ∉ {0, b, c}`.
-* `Complex.continuousOn_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow`: for `Re γ > 0`,
-  `Re δ > 0` and `c ∉ [0, 1]`, `x ↦ x ^ γ (1 - x) ^ δ (c - x) ^ ε` is continuous on `[0, 1]`.
+* {forward}`Real.hasDerivAt_rpow_mul_log`: derivative of
+  {forward_lean}`fun y : ℝ ↦ y ^ (r : ℝ) * Real.log y` for any $`r : \mathbb{R}` and $`x \ne 0`.
+* {forward}`Complex.hasDerivAt_ofReal_cpow_mul_log`: derivative of
+  {forward_lean}`fun y : ℝ ↦ (y : ℂ) ^ (r : ℂ) * Real.log y` for any $`r : \mathbb{C}` and
+  $`x \ne 0`.
+* {forward}`Complex.hasDerivAt_const_sub_ofReal_cpow_const`: derivative of $`x \mapsto (a - x)^s` in
+  the real variable $`x`, for $`a s : \mathbb{C}`, at every real $`t \ne a`, also where $`a - t` is
+  on the branch cut; {forward}`Complex.continuousAt_const_sub_ofReal_cpow_const`: its continuity
+  there.
+* {forward}`Complex.hasDerivAt_ofReal_cpow_mul_const_sub_cpow_mul_const_sub_cpow`: derivative of
+  $`x \mapsto x^{\gamma} (b - x)^{\delta} (c - x)^{\varepsilon}` at a real $`t \notin \{0, b, c\}`.
+* {forward}`Complex.continuousOn_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow`: for
+  $`\operatorname{Re} \gamma > 0`, $`\operatorname{Re} \delta > 0` and $`c \notin [0, 1]`,
+  $`x \mapsto x^{\gamma} (1 - x)^{\delta} (c - x)^{\varepsilon}` is continuous on $`[0, 1]`.
 -/
 
 public section
 
 namespace Real
 
-/-- For any real exponent `r` and nonzero `x : ℝ`, the derivative of `y ↦ y ^ r * log y` at `x`
-is `(r * log x + 1) * x ^ (r - 1)`. -/
+/-- For any real exponent {lean}`r` and nonzero $`x : \mathbb{R}`, the derivative of
+$`y \mapsto y^r \cdot \log y` at {lean}`x` is {lean}`(r * log x + 1) * x ^ (r - 1)`. -/
 theorem hasDerivAt_rpow_mul_log (r : ℝ) {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (fun y : ℝ ↦ y ^ r * Real.log y) ((r * Real.log x + 1) * x ^ (r - 1)) x := by
   have hpow := Real.hasDerivAt_rpow_const (x := x) (p := r) (Or.inl hx)
@@ -60,8 +67,9 @@ end Real
 
 namespace Complex
 
-/-- For any complex exponent `r` and nonzero `x : ℝ`, the derivative of
-`y ↦ (y : ℂ) ^ r * log y` at `x` is `(r * log x + 1) * (x : ℂ) ^ (r - 1)`. -/
+/-- For any complex exponent {lean}`r` and nonzero $`x : \mathbb{R}`, the derivative of
+$`y \mapsto (y : \mathbb{C})^r \cdot \log y` at {lean}`x` is
+{lean}`(r * log x + 1) * (x : ℂ) ^ (r - 1)`. -/
 theorem hasDerivAt_ofReal_cpow_mul_log (r : ℂ) {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (fun y : ℝ ↦ (y : ℂ) ^ r * Real.log y)
       ((r * Real.log x + 1) * (x : ℂ) ^ (r - 1)) x := by
@@ -78,9 +86,9 @@ theorem hasDerivAt_ofReal_cpow_mul_log (r : ℂ) {x : ℝ} (hx : x ≠ 0) :
     rw [hinv]
     ring
 
-/-- For a complex `a` and a real `t ≠ a`, the function `x ↦ (a - x) ^ s` of the real variable `x`
-has derivative `-s (a - t) ^ (s - 1)` at `t`. This includes the case that `a - t` is a negative
-real number, on the branch cut of the power. -/
+/-- For a complex {lean}`a` and a real $`t \ne a`, the function $`x \mapsto (a - x)^s` of the real
+variable $`x` has derivative $`-s (a - t)^{s - 1}` at {lean}`t`. This includes the case that
+$`a - t` is a negative real number, on the branch cut of the power. -/
 theorem hasDerivAt_const_sub_ofReal_cpow_const {a : ℂ} {t : ℝ} (h : a ≠ t) (s : ℂ) :
     HasDerivAt (fun x : ℝ ↦ (a - x) ^ s) (-(s * (a - t) ^ (s - 1))) t := by
   by_cases hs : a - t ∈ slitPlane
@@ -96,15 +104,16 @@ theorem hasDerivAt_const_sub_ofReal_cpow_const {a : ℂ} {t : ℝ} (h : a ≠ t)
   simpa [Function.comp_def] using
     (hasDerivAt_ofReal_cpow_const hbt hs0).scomp t ((hasDerivAt_id t).const_sub b)
 
-/-- For a complex `a` and a real `t ≠ a`, the function `x ↦ (a - x) ^ s` of the real variable `x`
-is continuous at `t`, also where `a - t` is on the branch cut of the power. -/
+/-- For a complex {lean}`a` and a real $`t \ne a`, the function $`x \mapsto (a - x)^s` of the real
+variable $`x` is continuous at {lean}`t`, also where $`a - t` is on the branch cut of the power. -/
 theorem continuousAt_const_sub_ofReal_cpow_const {a : ℂ} {t : ℝ} (h : a ≠ t) (s : ℂ) :
     ContinuousAt (fun x : ℝ ↦ (a - x) ^ s) t :=
   (hasDerivAt_const_sub_ofReal_cpow_const h s).continuousAt
 
-/-- The derivative of the weight `x ↦ x ^ γ (b - x) ^ δ (c - x) ^ ε` of the real variable `x`, for
-complex `b`, `c`, `γ`, `δ`, `ε`, at a real `t` different from `0`, `b` and `c`, is
-`t ^ (γ - 1) (b - t) ^ (δ - 1) (c - t) ^ (ε - 1) (γ (t - b) (t - c) + δ t (t - c) + ε t (t - b))`.
+/-- The derivative of the weight $`x \mapsto x^{\gamma} (b - x)^{\delta} (c - x)^{\varepsilon}` of
+the real variable $`x`, for complex {lean}`b`, {lean}`c`, {lean}`γ`, {lean}`δ`, {lean}`ε`, at a real
+{lean}`t` different from $`0`, {lean}`b` and {lean}`c`, is
+$`t^{\gamma - 1} (b - t)^{\delta - 1} (c - t)^{\varepsilon - 1} (\gamma (t - b) (t - c) + \delta t (t - c) + \varepsilon t (t - b))`.
 -/
 theorem hasDerivAt_ofReal_cpow_mul_const_sub_cpow_mul_const_sub_cpow {b c : ℂ} {t : ℝ}
     (h0 : t ≠ 0) (hb : b ≠ t) (hc : c ≠ t) (γ δ ε : ℂ) :
@@ -121,8 +130,9 @@ theorem hasDerivAt_ofReal_cpow_mul_const_sub_cpow_mul_const_sub_cpow {b c : ℂ}
     ← mul_cpow_sub_one (sub_ne_zero.mpr hb) δ, ← mul_cpow_sub_one (sub_ne_zero.mpr hc) ε]
   ring
 
-/-- For `Re γ > 0`, `Re δ > 0` and a complex `c` off `[0, 1]`, the weight
-`x ↦ x ^ γ (1 - x) ^ δ (c - x) ^ ε` of the real variable `x` is continuous on `[0, 1]`. -/
+/-- For $`\operatorname{Re} \gamma > 0`, $`\operatorname{Re} \delta > 0` and a complex {lean}`c` off
+$`[0, 1]`, the weight $`x \mapsto x^{\gamma} (1 - x)^{\delta} (c - x)^{\varepsilon}` of the real
+variable {lean}`x` is continuous on $`[0, 1]`. -/
 theorem continuousOn_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow {γ δ c : ℂ}
     (hγ : 0 < γ.re) (hδ : 0 < δ.re) (hc : ∀ t ∈ Set.Icc (0 : ℝ) 1, c ≠ t) (ε : ℂ) :
     ContinuousOn (fun x : ℝ ↦ (x : ℂ) ^ γ * (1 - x) ^ δ * (c - x) ^ ε) (Set.Icc 0 1) := by

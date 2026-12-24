@@ -13,43 +13,52 @@ import TauCeti.Analysis.SpecialFunctions.Log.Limits
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.ClosedDisc
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Continuity
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's reflection formula for the dilogarithm
 
-For every complex `z`, the principal dilogarithm satisfies Euler's reflection formula
+For every complex $`z`, the principal dilogarithm satisfies Euler's reflection formula
 
-`Li₂(z) + Li₂(1 - z) = π² / 6 - Log z · Log(1 - z)`,
+$`\operatorname{Li}_2(z) + \operatorname{Li}_2(1 - z) = \pi^2 / 6 - \operatorname{Log} z \cdot \operatorname{Log}(1 - z)`,
 
-with Mathlib's principal logarithm and the total values of `TauCeti.Polylog.polylog` on the cut
-`[1, ∞)`. No hypothesis on `z` is needed:
+with Mathlib's principal logarithm and the total values of {name}`TauCeti.Polylog.polylog` on the
+cut $`[1, \infty)`. No hypothesis on $`z` is needed:
 
-* on the doubly cut plane `ℂ ∖ ((-∞, 0] ∪ [1, ∞))` all four functions are principal and analytic,
-  the defect has derivative zero, and its constant value is read off as `z → 0` through `(0, 1)`
-  from `Li₂(1) = ζ(2) = π² / 6` and `Log x · Log(1 - x) → 0`;
-* on the ray `(-∞, 0)` every term is the limit of its values from the upper half-plane: Mathlib's
-  `Log z` is the upper boundary value there, and `Li₂(1 - z)` with `1 - z > 1` is the lower
-  boundary value of `Li₂`, approached as `z` comes from above;
-* the ray `(1, ∞)` is the image of `(-∞, 0)` under the symmetry `z ↦ 1 - z` of the identity;
-* at `z = 0` and `z = 1` both sides equal `π² / 6`, since the totalised `Log 0 = 0` multiplies
-  `Log 1 = 0`.
+* on the doubly cut plane $`\mathbb{C} \setminus ((-\infty, 0] \cup [1, \infty))` all four functions
+  are principal and analytic, the defect has derivative zero, and its constant value is read off as
+  $`z \to 0` through $`(0, 1)` from $`\operatorname{Li}_2(1) = \zeta(2) = \pi^2 / 6` and
+  $`\operatorname{Log} x \cdot \operatorname{Log}(1 - x) \to 0`;
+* on the ray $`(-\infty, 0)` every term is the limit of its values from the upper half-plane:
+  Mathlib's $`\operatorname{Log} z` is the upper boundary value there, and
+  $`\operatorname{Li}_2(1 - z)` with $`1 - z > 1` is the lower boundary value of
+  $`\operatorname{Li}_2`, approached as $`z` comes from above;
+* the ray $`(1, \infty)` is the image of $`(-\infty, 0)` under the symmetry $`z \mapsto 1 - z` of
+  the identity;
+* at $`z = 0` and $`z = 1` both sides equal $`\pi^2 / 6`, since the totalised
+  $`\operatorname{Log} 0 = 0` multiplies $`\operatorname{Log} 1 = 0`.
 
-At `z = 1/2` the formula gives `Li₂(1/2) = π² / 12 - (log 2)² / 2`, and at `z = -1`, together with
-`Li₂(-1) = -π² / 12`, it gives the lower boundary value `Li₂(2) = π² / 4 - π i log 2`. Reflection
-feeds the Rogers dilogarithm, whose reflection `R(x) + R(1 - x) = π² / 6` it is on `(0, 1)`, and
-the continuation of the identity along paths in `ℂ ∖ {0, 1}`.
+At $`z = 1/2` the formula gives $`\operatorname{Li}_2(1/2) = \pi^2 / 12 - (\log 2)^2 / 2`, and at
+$`z = -1`, together with $`\operatorname{Li}_2(-1) = -\pi^2 / 12`, it gives the lower boundary value
+$`\operatorname{Li}_2(2) = \pi^2 / 4 - \pi i \log 2`. Reflection feeds the Rogers dilogarithm, whose
+reflection $`R(x) + R(1 - x) = \pi^2 / 6` it is on $`(0, 1)`, and the continuation of the identity
+along paths in $`\mathbb{C} \setminus \{0, 1\}`.
 
 ## Main results
 
-* `TauCeti.Polylog.polylog_reflection`: Euler's reflection formula for every `z : ℂ`.
-* `TauCeti.Polylog.polylog_two_half`: `Li₂(1/2) = π² / 12 - (log 2)² / 2`.
-* `TauCeti.Polylog.polylog_two_two`: `Li₂(2) = π² / 4 - π i log 2`.
+* {forward}`TauCeti.Polylog.polylog_reflection`: Euler's reflection formula for every
+  $`z : \mathbb{C}`.
+* {forward}`TauCeti.Polylog.polylog_two_half`:
+  $`\operatorname{Li}_2(1/2) = \pi^2 / 12 - (\log 2)^2 / 2`.
+* {forward}`TauCeti.Polylog.polylog_two_two`: $`\operatorname{Li}_2(2) = \pi^2 / 4 - \pi i \log 2`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §4.1, (29), p. 59.
-* Don Zagier, *The dilogarithm function*, in *Frontiers in Number Theory, Physics, and
+* Don Zagier, _The dilogarithm function_, in *Frontiers in Number Theory, Physics, and
   Geometry II*, Springer (2007), Part I §1, pp. 6–7, and §2, p. 8.
 -/
 
@@ -60,13 +69,15 @@ open scoped Topology
 
 namespace TauCeti.Polylog
 
-/-- The defect `Li₂(w) + Li₂(1 - w) + Log w · Log(1 - w)` of Euler's reflection formula. -/
+/-- The defect
+$`\operatorname{Li}_2(w) + \operatorname{Li}_2(1 - w) + \operatorname{Log} w \cdot \operatorname{Log}(1 - w)`
+of Euler's reflection formula. -/
 private noncomputable def reflectionDefect (w : ℂ) : ℂ :=
   polylog 2 w + polylog 2 (1 - w) + Complex.log w * Complex.log (1 - w)
 
-/-- Where `w` and `1 - w` both lie in the slit plane, the reflection defect has derivative zero:
-the derivatives `-Log(1 - w) / w` and `Log w / (1 - w)` of the two dilogarithms cancel against the
-derivative of the logarithmic product. -/
+/-- Where $`w` and $`1 - w` both lie in the slit plane, the reflection defect has derivative zero:
+the derivatives $`-\operatorname{Log}(1 - w) / w` and $`\operatorname{Log} w / (1 - w)` of the two
+dilogarithms cancel against the derivative of the logarithmic product. -/
 private lemma hasDerivAt_reflectionDefect {z : ℂ} (hz : z ∈ Complex.slitPlane)
     (hz1 : 1 - z ∈ Complex.slitPlane) : HasDerivAt reflectionDefect 0 z := by
   have hz0 : z ≠ 0 := Complex.slitPlane_ne_zero hz
@@ -84,8 +95,9 @@ private lemma hasDerivAt_reflectionDefect {z : ℂ} (hz : z ∈ Complex.slitPlan
   field_simp
   ring
 
-/-- Euler's reflection formula on the doubly cut plane `ℂ ∖ ((-∞, 0] ∪ [1, ∞))`, where all four
-functions are principal and analytic. -/
+/-- Euler's reflection formula on the doubly cut plane
+$`\mathbb{C} \setminus ((-\infty, 0] \cup [1, \infty))`, where all four functions are principal and
+analytic. -/
 private lemma polylog_reflection_of_mem {z : ℂ} (hz : z.im ≠ 0 ∨ z.re ∈ Ioo (0 : ℝ) 1) :
     polylog 2 z + polylog 2 (1 - z) =
       (Real.pi : ℂ) ^ 2 / 6 - Complex.log z * Complex.log (1 - z) := by
@@ -134,8 +146,8 @@ private lemma polylog_reflection_of_mem {z : ℂ} (hz : z.im ≠ 0 ∨ z.re ∈ 
   simp only [reflectionDefect] at h
   linear_combination h
 
-/-- Euler's reflection formula on the ray `(-∞, 0)`: every term is the limit of its values from the
-upper half-plane, where the formula holds by `polylog_reflection_of_mem`. -/
+/-- Euler's reflection formula on the ray $`(-\infty, 0)`: every term is the limit of its values
+from the upper half-plane, where the formula holds by {name}`polylog_reflection_of_mem`. -/
 private lemma polylog_reflection_of_neg {x : ℝ} (hx : x < 0) :
     polylog 2 x + polylog 2 (1 - x) =
       (Real.pi : ℂ) ^ 2 / 6 - Complex.log x * Complex.log (1 - x) := by
@@ -167,10 +179,11 @@ private lemma polylog_reflection_of_neg {x : ℝ} (hx : x < 0) :
   dsimp only [Function.comp_apply]
   rw [polylog_reflection_of_mem (Or.inl him), sub_self]
 
-/-- **Euler's reflection formula.** For every `z : ℂ`, the principal dilogarithm satisfies
-`Li₂(z) + Li₂(1 - z) = π² / 6 - Log z · Log(1 - z)`. Off `(-∞, 0] ∪ [1, ∞)` all values are
-principal; on the ray `(-∞, 0)` every term is its limit from the upper half-plane, on `(1, ∞)` from
-the lower half-plane; at `0` and `1` both sides equal `π² / 6`. -/
+/-- *Euler's reflection formula.* For every $`z : \mathbb{C}`, the principal dilogarithm satisfies
+$`\operatorname{Li}_2(z) + \operatorname{Li}_2(1 - z) = \pi^2 / 6 - \operatorname{Log} z \cdot \operatorname{Log}(1 - z)`.
+Off $`(-\infty, 0] \cup [1, \infty)` all values are principal; on the ray $`(-\infty, 0)` every term
+is its limit from the upper half-plane, on $`(1, \infty)` from the lower half-plane; at $`0` and
+$`1` both sides equal $`\pi^2 / 6`. -/
 theorem polylog_reflection (z : ℂ) :
     polylog 2 z + polylog 2 (1 - z) =
       (Real.pi : ℂ) ^ 2 / 6 - Complex.log z * Complex.log (1 - z) := by
@@ -193,7 +206,7 @@ theorem polylog_reflection (z : ℂ) :
   rw [Complex.ofReal_sub, Complex.ofReal_one, sub_sub_cancel, ← hz] at h'
   linear_combination h'
 
-/-- **The dilogarithm at `1/2`.** `Li₂(1/2) = π² / 12 - (log 2)² / 2`. -/
+/-- *The dilogarithm at $`1/2`.* $`\operatorname{Li}_2(1/2) = \pi^2 / 12 - (\log 2)^2 / 2`. -/
 theorem polylog_two_half :
     polylog 2 (1 / 2) = (Real.pi : ℂ) ^ 2 / 12 - (Real.log 2 : ℂ) ^ 2 / 2 := by
   have h := polylog_reflection (1 / 2)
@@ -202,8 +215,8 @@ theorem polylog_two_half :
   rw [show (1 : ℂ) - 1 / 2 = 1 / 2 by norm_num, hlog] at h
   linear_combination h / 2
 
-/-- **The dilogarithm at `2`.** The total value `Li₂(2)`, the limit from the lower half-plane, is
-`π² / 4 - π i log 2`. -/
+/-- *The dilogarithm at $`2`.* The total value $`\operatorname{Li}_2(2)`, the limit from the lower
+half-plane, is $`\pi^2 / 4 - \pi i \log 2`. -/
 theorem polylog_two_two :
     polylog 2 2 = (Real.pi : ℂ) ^ 2 / 4 - Real.pi * Complex.I * (Real.log 2 : ℂ) := by
   have h := polylog_reflection (-1)

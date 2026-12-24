@@ -11,44 +11,56 @@ public import TauCeti.Analysis.SpecialFunctions.Struve.Poisson
 import TauCeti.Analysis.SpecialFunctions.Bessel.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.OneSubSq
 import TauCeti.Analysis.SpecialFunctions.Bessel.PoissonI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Struve functions `𝐊_ν` and `𝐌_ν`
+# The Struve functions $`\mathbf{K}_{\nu}` and $`\mathbf{M}_{\nu}`
 
 The Struve functions of the second kind are the differences
 
-`𝐊_ν(z) = 𝐇_ν(z) − Y_ν(z)`,  `𝐌_ν(z) = 𝐋_ν(z) − I_ν(z)`
+$`\mathbf{K}_{\nu}(z) = \mathbf{H}_{\nu}(z) - Y_{\nu}(z)`,
+$`\mathbf{M}_{\nu}(z) = \mathbf{L}_{\nu}(z) - I_{\nu}(z)`
 
-(DLMF 11.2.5–11.2.6). Since `Y_ν` and `I_ν` solve the homogeneous Bessel and modified Bessel
-equations, `𝐊_ν` solves Struve's equation and `𝐌_ν` the modified Struve equation, with the same
-right side `(z/2)^{ν−1}/(√π Γ(ν + ½))` as `𝐇_ν` and `𝐋_ν` (DLMF 11.2.7, 11.2.9). For
-`Re ν > −1/2`, Poisson's integrals of `𝐋_ν` and `I_ν` combine to
+(DLMF 11.2.5–11.2.6). Since $`Y_{\nu}` and $`I_{\nu}` solve the homogeneous Bessel and modified
+Bessel equations, $`\mathbf{K}_{\nu}` solves Struve's equation and $`\mathbf{M}_{\nu}` the modified
+Struve equation, with the same right side $`(z/2)^{\nu-1}/(\sqrt{\pi}\,\Gamma(\nu + \tfrac{1}{2}))`
+as $`\mathbf{H}_{\nu}` and $`\mathbf{L}_{\nu}` (DLMF 11.2.7, 11.2.9). For
+$`\operatorname{Re} \nu > -1/2`, Poisson's integrals of $`\mathbf{L}_{\nu}` and $`I_{\nu}` combine
+to
 
-`𝐌_ν(z) = −2(z/2)^ν/(√π Γ(ν + ½)) ∫₀¹ e^{−zt} (1 − t²)^{ν−1/2} dt`
+$`\mathbf{M}_{\nu}(z) = -2(z/2)^{\nu}/(\sqrt{\pi}\,\Gamma(\nu + \tfrac{1}{2})) \int_0^1 e^{-zt} (1 - t^2)^{\nu-1/2}\, dt`
 
-for every `z`, with the principal power (DLMF 11.5.4), and at `ν = 0`, in the trigonometric
-form, `𝐌₀(z) = −(2/π) ∫₀^{π/2} e^{−z cos θ} dθ` (DLMF 11.5.5).
+for every $`z`, with the principal power (DLMF 11.5.4), and at $`\nu = 0`, in the trigonometric
+form, $`\mathbf{M}_0(z) = -(2/\pi) \int_0^{\pi/2} e^{-z \cos \theta}\, d\theta` (DLMF 11.5.5).
 
 ## Main definitions and results
 
-* `Complex.struveK`, `Complex.struveM`: the functions `𝐊_ν` and `𝐌_ν`.
-* `Complex.analyticOnNhd_struveK`, `Complex.analyticOnNhd_struveM`: holomorphy on the slit plane.
-* `Complex.struveK_ode`, `Complex.struveM_ode`: Struve's equation and the modified Struve
-  equation on the slit plane.
-* `Complex.struveM_eq_integral`, `Complex.struveM_zero_eq_integral`: the integrals DLMF 11.5.4
-  and 11.5.5.
+* {forward}`Complex.struveK`, {forward}`Complex.struveM`: the functions $`\mathbf{K}_{\nu}` and
+  $`\mathbf{M}_{\nu}`.
+* {forward}`Complex.analyticOnNhd_struveK`, {forward}`Complex.analyticOnNhd_struveM`: holomorphy on
+  the slit plane.
+* {forward}`Complex.struveK_ode`, {forward}`Complex.struveM_ode`: Struve's equation and the modified
+  Struve equation on the slit plane.
+* {forward}`Complex.struveM_eq_integral`, {forward}`Complex.struveM_zero_eq_integral`: the integrals
+  DLMF 11.5.4 and 11.5.5.
 
-The definitions follow `struveK` and `struveM` in `DLMF/Struve/Basic/Functions.lean`, and the
-integrals `struveM_integral` and `struveM_zero_integral` in
-`DLMF/Struve/Representations/Poisson.lean`, of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>); the proofs are written for the Tau Ceti API, from
-Poisson's integrals of `𝐋_ν` and `I_ν`, with AI assistance (Claude).
+The definitions follow {forward (full := Complex.struveK)}`struveK` and
+{forward (full := Complex.struveM)}`struveM` in
+[DLMF/Struve/Basic/Functions.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/Basic/Functions.lean),
+and the integrals the source's integral of $`\mathbf{M}_{\nu}` and the source's integral of
+$`\mathbf{M}_0` in
+[DLMF/Struve/Representations/Poisson.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/Representations/Poisson.lean),
+of B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`); the proofs are written for
+the Tau Ceti API, from Poisson's integrals of $`\mathbf{L}_{\nu}` and $`I_{\nu}`, with AI assistance
+(Claude).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §§11.2 and 11.5, <https://dlmf.nist.gov/11.2>,
-  <https://dlmf.nist.gov/11.5>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Ch. 7 §§15.1–15.3.
+* _NIST Digital Library of Mathematical Functions_, §§11.2 and 11.5,
+  {url}`https://dlmf.nist.gov/11.2`, {url}`https://dlmf.nist.gov/11.5`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Ch. 7 §§15.1–15.3.
 -/
 
 public section
@@ -60,44 +72,46 @@ open scoped Real
 
 namespace Complex
 
-/-- The Struve function of the second kind `𝐊_ν(z) = 𝐇_ν(z) − Y_ν(z)` (DLMF 11.2.5). -/
+/-- The Struve function of the second kind $`\mathbf{K}_{\nu}(z) = \mathbf{H}_{\nu}(z) - Y_{\nu}(z)`
+(DLMF 11.2.5). -/
 def struveK (ν z : ℂ) : ℂ := struveH ν z - besselY ν z
 
-/-- The modified Struve function of the second kind `𝐌_ν(z) = 𝐋_ν(z) − I_ν(z)`
-(DLMF 11.2.6). -/
+/-- The modified Struve function of the second kind
+$`\mathbf{M}_{\nu}(z) = \mathbf{L}_{\nu}(z) - I_{\nu}(z)` (DLMF 11.2.6). -/
 def struveM (ν z : ℂ) : ℂ := struveL ν z - besselI ν z
 
-/-- The defining formula of `struveK`. -/
+/-- The defining formula of {name}`struveK`. -/
 theorem struveK_def (ν z : ℂ) : struveK ν z = struveH ν z - besselY ν z :=
   (rfl)
 
-/-- The defining formula of `struveM`. -/
+/-- The defining formula of {name}`struveM`. -/
 theorem struveM_def (ν z : ℂ) : struveM ν z = struveL ν z - besselI ν z :=
   (rfl)
 
-/-- `𝐊_ν` is holomorphic at every point of the slit plane. -/
+/-- $`\mathbf{K}_{\nu}` is holomorphic at every point of the slit plane. -/
 theorem analyticAt_struveK (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     AnalyticAt ℂ (struveK ν) z := by
   rw [show struveK ν = struveH ν - besselY ν from funext (struveK_def ν)]
   exact (analyticAt_struveH ν hz).sub (analyticOnNhd_besselY ν z hz)
 
-/-- `𝐌_ν` is holomorphic at every point of the slit plane. -/
+/-- $`\mathbf{M}_{\nu}` is holomorphic at every point of the slit plane. -/
 theorem analyticAt_struveM (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     AnalyticAt ℂ (struveM ν) z := by
   rw [show struveM ν = struveL ν - besselI ν from funext (struveM_def ν)]
   exact (analyticAt_struveL ν hz).sub (analyticAt_besselI ν hz)
 
-/-- `𝐊_ν` is holomorphic on the slit plane. -/
+/-- $`\mathbf{K}_{\nu}` is holomorphic on the slit plane. -/
 theorem analyticOnNhd_struveK (ν : ℂ) : AnalyticOnNhd ℂ (struveK ν) slitPlane :=
   fun _ hz => analyticAt_struveK ν hz
 
-/-- `𝐌_ν` is holomorphic on the slit plane. -/
+/-- $`\mathbf{M}_{\nu}` is holomorphic on the slit plane. -/
 theorem analyticOnNhd_struveM (ν : ℂ) : AnalyticOnNhd ℂ (struveM ν) slitPlane :=
   fun _ hz => analyticAt_struveM ν hz
 
-/-- **Struve's equation for `𝐊_ν`** (DLMF 11.2.7): on the slit plane, for every order `ν`,
-`w′′ + w′/z + (1 − ν²/z²) w = (z/2)^{ν−1} / (√π Γ(ν + ½))` for `w = 𝐊_ν`, since `Y_ν` solves the
-homogeneous equation. -/
+/-- *Struve's equation for $`\mathbf{K}_{\nu}`* (DLMF 11.2.7): on the slit plane, for every order
+{lean}`ν`,
+$`w'' + w'/z + (1 - \nu^2/z^2) w = (z/2)^{\nu-1} / (\sqrt{\pi}\,\Gamma(\nu + \tfrac{1}{2}))` for
+$`w = \mathbf{K}_{\nu}`, since $`Y_{\nu}` solves the homogeneous equation. -/
 theorem struveK_ode (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv^[2] (struveK ν) z + deriv (struveK ν) z / z + (1 - ν ^ 2 / z ^ 2) * struveK ν z =
       (z / 2) ^ (ν - 1) / (√π * Gamma (ν + 1 / 2)) := by
@@ -110,9 +124,10 @@ theorem struveK_ode (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
   have hY0 := bessel_ode_div_sq (slitPlane_ne_zero hz) (besselY_ode ν hz)
   linear_combination struveH_ode ν hz - hY0
 
-/-- **The modified Struve equation for `𝐌_ν`** (DLMF 11.2.9): on the slit plane, for every
-order `ν`, `w′′ + w′/z − (1 + ν²/z²) w = (z/2)^{ν−1} / (√π Γ(ν + ½))` for `w = 𝐌_ν`, since
-`I_ν` solves the homogeneous equation. -/
+/-- *The modified Struve equation for $`\mathbf{M}_{\nu}`* (DLMF 11.2.9): on the slit plane, for
+every order {lean}`ν`,
+$`w'' + w'/z - (1 + \nu^2/z^2) w = (z/2)^{\nu-1} / (\sqrt{\pi}\,\Gamma(\nu + \tfrac{1}{2}))` for
+$`w = \mathbf{M}_{\nu}`, since $`I_{\nu}` solves the homogeneous equation. -/
 theorem struveM_ode (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv^[2] (struveM ν) z + deriv (struveM ν) z / z - (1 + ν ^ 2 / z ^ 2) * struveM ν z =
       (z / 2) ^ (ν - 1) / (√π * Gamma (ν + 1 / 2)) := by
@@ -129,8 +144,10 @@ theorem struveM_ode (ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     linear_combination besselI_ode ν hz
   linear_combination struveL_ode ν hz - hI0
 
-/-- **The integral of `𝐌_ν`** (DLMF 11.5.4): for `Re ν > −1/2` and every `z`, with the
-principal power, `𝐌_ν(z) = −2(z/2)^ν/(√π Γ(ν + ½)) ∫₀¹ e^{−zt} (1 − t²)^{ν−1/2} dt`. -/
+/-- *The integral of $`\mathbf{M}_{\nu}`* (DLMF 11.5.4): for $`\operatorname{Re} \nu > -1/2` and
+every {lean}`z`, with the principal power,
+$`\mathbf{M}_{\nu}(z) = -2(z/2)^{\nu}/(\sqrt{\pi}\,\Gamma(\nu + \tfrac{1}{2})) \int_0^1 e^{-zt} (1 - t^2)^{\nu-1/2}\, dt`.
+-/
 theorem struveM_eq_integral {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
     struveM ν z = -2 * (z / 2) ^ ν * ((√π : ℂ) * Gamma (ν + 1 / 2))⁻¹ *
       ∫ t in (0 : ℝ)..1, exp (-(z * t)) * (1 - (t : ℂ) ^ 2) ^ (ν - 1 / 2) := by
@@ -152,8 +169,8 @@ theorem struveM_eq_integral {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
   simp_rw [he, intervalIntegral.integral_neg]
   ring
 
-/-- **The integral of `𝐌₀`** (DLMF 11.5.5): for every `z`,
-`𝐌₀(z) = −(2/π) ∫₀^{π/2} e^{−z cos θ} dθ`. -/
+/-- *The integral of $`\mathbf{M}_0`* (DLMF 11.5.5): for every {lean}`z`,
+$`\mathbf{M}_0(z) = -(2/\pi) \int_0^{\pi/2} e^{-z \cos \theta}\, d\theta`. -/
 theorem struveM_zero_eq_integral (z : ℂ) :
     struveM 0 z = -(2 / π) * ∫ θ in (0 : ℝ)..π / 2, exp (-(z * Real.cos θ)) := by
   have h := integral_one_sub_sq_cpow_mul_eq_integral_sin (0 - 1 / 2) fun t => exp (-(z * t))

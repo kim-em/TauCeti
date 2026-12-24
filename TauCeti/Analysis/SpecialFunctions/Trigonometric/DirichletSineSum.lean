@@ -9,39 +9,49 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Algebra.Order.BigOperators.Sum.ByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform bounds on Dirichlet sine sums
 
 This file proves the classical uniform bound on the partial sums of the sawtooth sine series
-`∑ j ∈ Finset.Icc 1 m, sin (j * θ) / j` (the Gibbs–Fejér–Jackson bound).
+$`\sum_{j=1}^{m} \sin(j \cdot \theta) / j` (the Gibbs–Fejér–Jackson bound).
 
 The argument proceeds in three elementary steps:
 
-* By the telescoping identity `Real.sin_mul_sum_sin`, the unweighted sine sums satisfy
-  `|∑ j ∈ Finset.Icc 1 n, sin (j * θ)| ≤ (sin (θ / 2))⁻¹` for `0 < θ < 2 * π`, and hence
-  `|∑ j ∈ Finset.Icc 1 n, sin (j * θ)| ≤ π / θ` on `(0, π]` via Jordan's inequality
-  (`Real.mul_le_sin`).
-* Abel's tail estimate (`TauCeti.abs_sum_Ioc_mul_le`) bounds every tail over `Finset.Ioc K m` by
-  `2 * (π / θ) / (K + 1)`.
-* For `θ ∈ (0, π]`, splitting `Finset.Icc 1 m` at `K = min m ⌊1 / θ⌋₊` bounds the initial block
-  using `|sin (j * θ)| ≤ j * θ` by `1` and the tail by `2 * π`. Reducing an arbitrary real `θ`
-  modulo `2 * π` to `[-π, π]` and using oddness gives the global uniform bound `1 + 2 * π`.
+* By the telescoping identity {name}`Real.sin_mul_sum_sin`, the unweighted sine sums satisfy
+  $`\left|\sum_{j=1}^{n} \sin(j \cdot \theta)\right| \le (\sin(\theta / 2))^{-1}` for
+  $`0 < \theta < 2 \cdot \pi`, and hence
+  $`\left|\sum_{j=1}^{n} \sin(j \cdot \theta)\right| \le \pi / \theta` on $`(0, \pi]` via Jordan's
+  inequality ({name}`Real.mul_le_sin`).
+* Abel's tail estimate ({name}`TauCeti.abs_sum_Ioc_mul_le`) bounds every tail over $`(K, m]`
+  by $`2 \cdot (\pi / \theta) / (K + 1)`.
+* For $`\theta \in (0, \pi]`, splitting {forward_lean}`Finset.Icc 1 m` at
+  $`K = \min m \lfloor1 / \theta\rfloor_+` bounds the initial block using
+  $`|\sin (j \cdot \theta)| \le j \cdot \theta` by $`1` and the tail by $`2 \cdot \pi`. Reducing an
+  arbitrary real $`\theta` modulo $`2 \cdot \pi` to $`[-\pi, \pi]` and using oddness gives the
+  global uniform bound $`1 + 2 \cdot \pi`.
 
 ## Main results
 
-* `TauCeti.abs_sum_Icc_sin_le_inv_sin_half`: `|∑ j ∈ Icc 1 n, sin (j * θ)| ≤ (sin (θ / 2))⁻¹` for
-  `0 < θ < 2 * π`.
-* `TauCeti.abs_sum_Icc_sin_le_pi_div`: `|∑ j ∈ Icc 1 n, sin (j * θ)| ≤ π / θ` for `0 < θ ≤ π`.
-* `TauCeti.abs_sum_Ioc_sin_div_le`: `|∑ j ∈ Ioc K m, sin (j * θ) / j| ≤ 2 * (π / θ) / (K + 1)`
-  for `0 < θ ≤ π`.
-* `TauCeti.abs_sum_Icc_sin_div_le`: `|∑ j ∈ Icc 1 m, sin (j * θ) / j| ≤ 1 + 2 * π` for all
-  `m : ℕ` and `θ : ℝ`.
+* {forward}`TauCeti.abs_sum_Icc_sin_le_inv_sin_half`:
+  $`\left|\sum_{j=1}^{n} \sin(j \cdot \theta)\right| \le (\sin(\theta / 2))^{-1}` for
+  $`0 < \theta < 2 \cdot \pi`.
+* {forward}`TauCeti.abs_sum_Icc_sin_le_pi_div`:
+  $`\left|\sum_{j=1}^{n} \sin(j \cdot \theta)\right| \le \pi / \theta` for $`0 < \theta \le \pi`.
+* {forward}`TauCeti.abs_sum_Ioc_sin_div_le`:
+  $`\left|\sum_{j=K+1}^{m} \sin(j \cdot \theta) / j\right| \le 2 \cdot (\pi / \theta) / (K + 1)` for
+  $`0 < \theta \le \pi`.
+* {forward}`TauCeti.abs_sum_Icc_sin_div_le`:
+  $`\left|\sum_{j=1}^{m} \sin(j \cdot \theta) / j\right| \le 1 + 2 \cdot \pi` for all
+  $`m : \mathbb{N}` and $`\theta : \mathbb{R}`.
 
 ## References
 
-* A. Zygmund, *Trigonometric Series*, 3rd ed., Vol. I, Ch. II, §9.
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Ch. II, §2.
+* A. Zygmund, _Trigonometric Series_, 3rd ed., Vol. I, Ch. II, §9.
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, 3rd ed., Ch. II, §2.
 -/
 
 public section
@@ -55,8 +65,8 @@ private theorem sum_range_succ_sin_eq_sum_Icc (θ : ℝ) (n : ℕ) :
   rw [sum_range_eq_add_Ico _ n.succ_pos]
   simp [Ico_add_one_right_eq_Icc]
 
-/-- For `0 < θ < 2 * π`, the unweighted sine sum `∑ j ∈ Icc 1 n, sin (j * θ)` is bounded in
-absolute value by `(sin (θ / 2))⁻¹`. -/
+/-- For $`0 < \theta < 2 \cdot \pi`, the unweighted sine sum {lean}`∑ j ∈ Icc 1 n, sin (j * θ)` is
+bounded in absolute value by {lean}`(sin (θ / 2))⁻¹`. -/
 theorem abs_sum_Icc_sin_le_inv_sin_half {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ < 2 * π) (n : ℕ) :
     |∑ j ∈ Icc 1 n, sin (j * θ)| ≤ (sin (θ / 2))⁻¹ := by
   have hsin_pos : 0 < sin (θ / 2) := sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
@@ -76,8 +86,9 @@ theorem abs_sum_Icc_sin_le_inv_sin_half {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ < 2
     _ ≤ (sin (θ / 2))⁻¹ * 1 := by gcongr
     _ = (sin (θ / 2))⁻¹ := mul_one _
 
-/-- For `0 < θ ≤ π`, the unweighted sine sum `∑ j ∈ Icc 1 n, sin (j * θ)` is bounded in absolute
-value by `π / θ`, combining `abs_sum_Icc_sin_le_inv_sin_half` with Jordan's inequality. -/
+/-- For $`0 < \theta \le \pi`, the unweighted sine sum {lean}`∑ j ∈ Icc 1 n, sin (j * θ)` is bounded
+in absolute value by $`\pi / \theta`, combining {name}`abs_sum_Icc_sin_le_inv_sin_half` with
+Jordan's inequality. -/
 theorem abs_sum_Icc_sin_le_pi_div {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ π) (n : ℕ) :
     |∑ j ∈ Icc 1 n, sin (j * θ)| ≤ π / θ := by
   have hsin_ge : θ / π ≤ sin (θ / 2) :=
@@ -88,8 +99,9 @@ theorem abs_sum_Icc_sin_le_pi_div {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ π) (
     _ ≤ (θ / π)⁻¹ := inv_anti₀ (by positivity) hsin_ge
     _ = π / θ := inv_div θ π
 
-/-- **Summation-by-parts tail bound.** For `0 < θ ≤ π` and any `K, m : ℕ`, the tail of the
-sawtooth sine series over `Ioc K m` has absolute value at most `2 * (π / θ) / (K + 1)`. -/
+/-- *Summation-by-parts tail bound.* For $`0 < \theta \le \pi` and any $`K, m : \mathbb{N}`, the
+tail of the sawtooth sine series over {lean}`Ioc K m` has absolute value at most
+$`2 \cdot (\pi / \theta) / (K + 1)`. -/
 theorem abs_sum_Ioc_sin_div_le {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ π) (K m : ℕ) :
     |∑ j ∈ Ioc K m, sin (j * θ) / j| ≤ 2 * (π / θ) / (K + 1 : ℝ) := by
   have hG (n : ℕ) : |∑ i ∈ range n, sin (i * θ)| ≤ π / θ := by
@@ -109,7 +121,7 @@ theorem abs_sum_Ioc_sin_div_le {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ π) (K m
     _ ≤ 2 * (π / θ) * ((K + 1 : ℕ) : ℝ)⁻¹ := habel
     _ = 2 * (π / θ) / (K + 1 : ℝ) := by push_cast; ring
 
-/-- **Uniform Gibbs–Fejér bound on `(0, π]`.** -/
+/-- *Uniform Gibbs–Fejér bound on $`(0, \pi]`.* -/
 private theorem abs_sum_Icc_sin_div_le_of_pos_of_le_pi (m : ℕ) {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ π) :
     |∑ j ∈ Icc 1 m, sin (j * θ) / j| ≤ 1 + 2 * π := by
   set K := min m ⌊1 / θ⌋₊
@@ -153,8 +165,8 @@ private theorem abs_sum_Icc_sin_div_le_of_pos_of_le_pi (m : ℕ) {θ : ℝ} (hθ
       positivity
   exact (abs_add_le _ _).trans (add_le_add hhead htail)
 
-/-- **Uniform bound on the Dirichlet sine sums.** For every `m : ℕ` and every real `θ`,
-`|∑ j ∈ Finset.Icc 1 m, sin (j * θ) / j| ≤ 1 + 2 * π`. -/
+/-- *Uniform bound on the Dirichlet sine sums.* For every $`m : \mathbb{N}` and every real
+{lean}`θ`, {lean}`|∑ j ∈ Finset.Icc 1 m, sin (j * θ) / j| ≤ 1 + 2 * π`. -/
 theorem abs_sum_Icc_sin_div_le (m : ℕ) (θ : ℝ) :
     |∑ j ∈ Icc 1 m, sin (j * θ) / j| ≤ 1 + 2 * π := by
   -- Shift `θ` by periodicity into `[-π, π)`.

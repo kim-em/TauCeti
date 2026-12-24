@@ -10,33 +10,40 @@ public import TauCeti.Analysis.SpecialFunctions.Struve.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import TauCeti.Analysis.SpecialFunctions.Beta.OneSubSq
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Poisson's integrals for the Struve functions `𝐇_ν` and `𝐋_ν`
+# Poisson's integrals for the Struve functions $`\mathbf{H}_{\nu}` and $`\mathbf{L}_{\nu}`
 
-For `Re ν > −1/2` and every complex `z`, with the principal power `(z/2)^ν`,
+For $`\operatorname{Re} \nu > -1/2` and every complex $`z`, with the principal power $`(z/2)^{\nu}`,
 
-`𝐇_ν(z) = 2(z/2)^ν/(√π Γ(ν + ½)) ∫₀¹ (1 − t²)^{ν−1/2} sin(zt) dt`
-`      = 2(z/2)^ν/(√π Γ(ν + ½)) ∫₀^{π/2} sin(z cos θ) (sin θ)^{2ν} dθ`,
+$`\mathbf{H}_\nu(z) = 2(z/2)^\nu/(\sqrt{\pi}\,\Gamma(\nu + \tfrac12)) \int_0^1 (1 - t^2)^{\nu-1/2} \sin(zt)\,dt`
+$`= 2(z/2)^\nu/(\sqrt{\pi}\,\Gamma(\nu + \tfrac12)) \int_0^{\pi/2} \sin(z \cos\theta) (\sin\theta)^{2\nu}\,d\theta`,
 
-and the same with `sinh` for `𝐋_ν` (DLMF 11.5.1, 11.5.6). They follow from the power series of
-`sin` and `sinh` by term-by-term integration against the weight `(1 − t²)^{ν−1/2}`, whose odd
-moments are Beta integrals, compared with the power series of `𝐇_ν` and `𝐋_ν`.
+and the same with {forward_lean (ns := Complex)}`sinh` for $`\mathbf{L}_{\nu}` (DLMF 11.5.1,
+11.5.6). They follow from the power series of $`\sin` and {forward_lean (ns := Complex)}`sinh` by
+term-by-term integration against the weight $`(1 - t^2)^{\nu-1/2}`, whose odd moments are Beta
+integrals, compared with the power series of $`\mathbf{H}_{\nu}` and $`\mathbf{L}_{\nu}`.
 
 ## Main results
 
-* `Complex.struveH_eq_integral`, `Complex.struveL_eq_integral`: Poisson's integrals over `[0, 1]`.
-* `Complex.struveH_eq_integral_sin`, `Complex.struveL_eq_integral_sin`: their trigonometric forms
-  over `[0, π/2]`.
+* {forward}`Complex.struveH_eq_integral`, {forward}`Complex.struveL_eq_integral`: Poisson's
+  integrals over $`[0, 1]`.
+* {forward}`Complex.struveH_eq_integral_sin`, {forward}`Complex.struveL_eq_integral_sin`: their
+  trigonometric forms over $`[0, \pi/2]`.
 
-The proofs are adapted from `DLMF/Struve/Poisson.lean` (`struveH_eq_poisson`,
-`struveL_eq_poisson`) and `DLMF/Struve/Representations/Poisson.lean` (`struveH_trig_integral`,
-`struveL_trig_integral`) in lean-DLMF (<https://github.com/bjbraams/lean-DLMF>).
+The proofs are adapted from the file DLMF/Struve/Poisson.lean (its Poisson integral for
+$`\mathbf{H}_\nu`, its Poisson integral for $`\mathbf{L}_\nu`) and the file
+DLMF/Struve/Representations/Poisson.lean (its trigonometric integral for $`\mathbf{H}_\nu`, its
+trigonometric integral for $`\mathbf{L}_\nu`) in lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §11.5, <https://dlmf.nist.gov/11.5>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Ch. 7 §15.2.
+* _NIST Digital Library of Mathematical Functions_, §11.5, {url}`https://dlmf.nist.gov/11.5`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Ch. 7 §15.2.
 -/
 
 public section
@@ -48,9 +55,9 @@ open scoped Nat Real
 
 namespace Complex
 
-/-- Term-by-term integration of `f(t) = ∑ₖ σᵏ (zt)^{2k+1}/(2k+1)!` against
-`(1 − t²)^{ν−1/2}`, times Poisson's prefactor, produces the Struve-type series
-`∑ₖ σᵏ (z/2)^{2k+ν+1}/(Γ(k + 3/2) Γ(k + ν + 3/2))`. -/
+/-- Term-by-term integration of $`f(t) = \sum_k \sigma^k (zt)^{2k+1}/(2k+1)!` against
+$`(1 - t^2)^{\nu-1/2}`, times Poisson's prefactor, produces the Struve-type series
+$`\sum_k \sigma^k (z/2)^{2k+\nu+1}/(\Gamma(k + 3/2)\,\Gamma(k + \nu + 3/2))`. -/
 private theorem hasSum_struve_series_integral {ν : ℂ} (hν : -1 / 2 < ν.re) {z σ : ℂ}
     {f : ℝ → ℂ}
     (hf : ∀ t : ℝ, HasSum (fun k : ℕ => σ ^ k * (z * t) ^ (2 * k + 1) / (2 * k + 1)!) (f t)) :
@@ -99,8 +106,10 @@ private theorem hasSum_struve_series_integral {ν : ℂ} (hν : -1 / 2 < ν.re) 
   field_simp
   ring
 
-/-- **Poisson's integral for the Struve function** (DLMF 11.5.1): for `Re ν > −1/2` and every `z`,
-`𝐇_ν(z) = 2(z/2)^ν/(√π Γ(ν + ½)) ∫₀¹ (1 − t²)^{ν−1/2} sin(zt) dt`. -/
+/-- *Poisson's integral for the Struve function* (DLMF 11.5.1): for $`\operatorname{Re} \nu > -1/2`
+and every {lean}`z`,
+$`\mathbf{H}_\nu(z) = 2(z/2)^\nu/(\sqrt{\pi}\,\Gamma(\nu + \tfrac12)) \int_0^1 (1 - t^2)^{\nu-1/2} \sin(zt)\,dt`.
+-/
 theorem struveH_eq_integral {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
     struveH ν z = 2 * (z / 2) ^ ν * ((Real.sqrt π : ℂ) * Gamma (ν + 1 / 2))⁻¹ *
       ∫ t in (0 : ℝ)..1, (1 - (t : ℂ) ^ 2) ^ (ν - 1 / 2) * Complex.sin (z * t) := by
@@ -109,8 +118,10 @@ theorem struveH_eq_integral {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
   exact (hasSum_struveH ν hz).unique
     (hasSum_struve_series_integral hν fun t => hasSum_sin (z * t))
 
-/-- **Poisson's integral for the modified Struve function** (DLMF 11.5.6): for `Re ν > −1/2` and
-every `z`, `𝐋_ν(z) = 2(z/2)^ν/(√π Γ(ν + ½)) ∫₀¹ (1 − t²)^{ν−1/2} sinh(zt) dt`. -/
+/-- *Poisson's integral for the modified Struve function* (DLMF 11.5.6): for
+$`\operatorname{Re} \nu > -1/2` and every {lean}`z`,
+$`\mathbf{L}_\nu(z) = 2(z/2)^\nu/(\sqrt{\pi}\,\Gamma(\nu + \tfrac12)) \int_0^1 (1 - t^2)^{\nu-1/2} \sinh(zt)\,dt`.
+-/
 theorem struveL_eq_integral {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
     struveL ν z = 2 * (z / 2) ^ ν * ((Real.sqrt π : ℂ) * Gamma (ν + 1 / 2))⁻¹ *
       ∫ t in (0 : ℝ)..1, (1 - (t : ℂ) ^ 2) ^ (ν - 1 / 2) * Complex.sinh (z * t) := by
@@ -122,8 +133,9 @@ theorem struveL_eq_integral {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
   rw [one_pow, one_mul]
 
 /-- The trigonometric form of Poisson's integral for the Struve function (DLMF 11.5.1): for
-`Re ν > −1/2` and every `z`,
-`𝐇_ν(z) = 2(z/2)^ν/(√π Γ(ν + ½)) ∫₀^{π/2} sin(z cos θ) (sin θ)^{2ν} dθ`. -/
+$`\operatorname{Re} \nu > -1/2` and every {lean}`z`,
+$`\mathbf{H}_\nu(z) = 2(z/2)^\nu/(\sqrt{\pi}\,\Gamma(\nu + \tfrac12)) \int_0^{\pi/2} \sin(z \cos\theta) (\sin\theta)^{2\nu}\,d\theta`.
+-/
 theorem struveH_eq_integral_sin {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
     struveH ν z = 2 * (z / 2) ^ ν * ((Real.sqrt π : ℂ) * Gamma (ν + 1 / 2))⁻¹ *
       ∫ θ in (0 : ℝ)..π / 2, Complex.sin (z * Real.cos θ) * (Real.sin θ : ℂ) ^ (2 * ν) := by
@@ -131,9 +143,10 @@ theorem struveH_eq_integral_sin {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
     integral_one_sub_sq_cpow_mul_eq_integral_sin _ fun t => Complex.sin (z * t),
     show 2 * (ν - 1 / 2) + 1 = 2 * ν by ring]
 
-/-- The trigonometric form of Poisson's integral for the modified Struve function (DLMF 11.5.6):
-for `Re ν > −1/2` and every `z`,
-`𝐋_ν(z) = 2(z/2)^ν/(√π Γ(ν + ½)) ∫₀^{π/2} sinh(z cos θ) (sin θ)^{2ν} dθ`. -/
+/-- The trigonometric form of Poisson's integral for the modified Struve function (DLMF 11.5.6): for
+$`\operatorname{Re} \nu > -1/2` and every {lean}`z`,
+$`\mathbf{L}_\nu(z) = 2(z/2)^\nu/(\sqrt{\pi}\,\Gamma(\nu + \tfrac12)) \int_0^{\pi/2} \sinh(z \cos\theta) (\sin\theta)^{2\nu}\,d\theta`.
+-/
 theorem struveL_eq_integral_sin {ν : ℂ} (hν : -1 / 2 < ν.re) (z : ℂ) :
     struveL ν z = 2 * (z / 2) ^ ν * ((Real.sqrt π : ℂ) * Gamma (ν + 1 / 2))⁻¹ *
       ∫ θ in (0 : ℝ)..π / 2, Complex.sinh (z * Real.cos θ) * (Real.sin θ : ℂ) ^ (2 * ν) := by

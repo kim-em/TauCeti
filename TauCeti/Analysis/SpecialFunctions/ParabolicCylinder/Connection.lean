@@ -8,61 +8,70 @@ module
 public import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Functions
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.StandardWronskians
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connection formulas for the reflected and rotated parabolic cylinder functions
 
-Weber's equation `w′′ = (z²/4 + a) w` (DLMF 12.2.2) is invariant under `z ↦ −z`, and
-`(a, z) ↦ (−a, ± i z)` maps it to itself. So `U(a, −z)`, `V(a, −z)` and `U(−a, ± i z)` are
-solutions together with `U(a, z)` and `V(a, z)`, and any three solutions are linearly dependent:
-for solutions `f`, `g`, `h`,
-`𝒲{g, h} f + 𝒲{h, f} g + 𝒲{f, g} h = 0`, a determinant with two equal rows. With the constant
-Wronskians DLMF 12.2.10–12.2.12 and their analogues for `V` this gives the connection formulas
-DLMF 12.2.15–12.2.20, for all complex `a` and `z`.
+Weber's equation $`w'' = (z^2/4 + a) w` (DLMF 12.2.2) is invariant under $`z \mapsto -z`, and
+$`(a, z) \mapsto (-a, \pm i z)` maps it to itself. So $`U(a, -z)`, $`V(a, -z)` and $`U(-a, \pm i z)`
+are solutions together with $`U(a, z)` and $`V(a, z)`, and any three solutions are linearly
+dependent: for solutions $`f`, $`g`, $`h`,
+$`\mathcal{W}\{g, h\} f + \mathcal{W}\{h, f\} g + \mathcal{W}\{f, g\} h = 0`, a determinant with two
+equal rows. With the constant Wronskians DLMF 12.2.10–12.2.12 and their analogues for $`V` this
+gives the connection formulas DLMF 12.2.15–12.2.20, for all complex $`a` and $`z`.
 
-In the formulas with rotated arguments `ε = 1` selects every upper sign and `ε = −1` every lower
-sign.
+In the formulas with rotated arguments $`\varepsilon = 1` selects every upper sign and
+$`\varepsilon = -1` every lower sign.
 
 ## Main results
 
-* `TauCeti.parabolicCylinderU_neg`: `U(a, −z) = −sin(πa) U(a, z) + π/Γ(½ + a) V(a, z)`
-  (DLMF 12.2.15).
-* `TauCeti.parabolicCylinderV_neg`: `V(a, −z) = cos(πa)/Γ(½ − a) U(a, z) + sin(πa) V(a, z)`
-  (DLMF 12.2.16).
-* `TauCeti.parabolicCylinderV_eq_Gamma_div_pi_mul`:
-  `V(a, z) = Γ(½ + a)/π (sin(πa) U(a, z) + U(a, −z))` away from the poles of `Γ(½ + a)`.
-* `TauCeti.parabolicCylinderU_connection_mul_I_reciprocal`,
-  `TauCeti.parabolicCylinderU_connection_mul_I`:
-  `√(2π)/Γ(½ + a) U(−a, ± i z) = e^{∓ i π (a/2 − ¼)} U(a, z) + e^{± i π (a/2 − ¼)} U(a, −z)`
+* {forward}`TauCeti.parabolicCylinderU_neg`:
+  $`U(a, -z) = -\sin(\pi a) U(a, z) + \pi/\Gamma(\tfrac12 + a) V(a, z)` (DLMF 12.2.15).
+* {forward}`TauCeti.parabolicCylinderV_neg`:
+  $`V(a, -z) = \cos(\pi a)/\Gamma(\tfrac12 - a) U(a, z) + \sin(\pi a) V(a, z)` (DLMF 12.2.16).
+* {forward}`TauCeti.parabolicCylinderV_eq_Gamma_div_pi_mul`:
+  $`V(a, z) = \Gamma(\tfrac12 + a)/\pi \, (\sin(\pi a) U(a, z) + U(a, -z))` away from the poles of
+  $`\Gamma(\tfrac12 + a)`.
+* {forward}`TauCeti.parabolicCylinderU_connection_mul_I_reciprocal`,
+  {forward}`TauCeti.parabolicCylinderU_connection_mul_I`:
+  $`\sqrt{2\pi}/\Gamma(\tfrac12 + a) \, U(-a, \pm i z) = e^{\mp i \pi (a/2 - \frac14)} U(a, z) + e^{\pm i \pi (a/2 - \frac14)} U(a, -z)`
   (DLMF 12.2.17).
-* `TauCeti.parabolicCylinderU_connection_rotations_reciprocal`,
-  `TauCeti.parabolicCylinderU_connection_rotations`:
-  `√(2π)/Γ(½ − a) U(a, z) = e^{∓ i π (a/2 + ¼)} U(−a, ± i z) + e^{± i π (a/2 + ¼)} U(−a, ∓ i z)`
+* {forward}`TauCeti.parabolicCylinderU_connection_rotations_reciprocal`,
+  {forward}`TauCeti.parabolicCylinderU_connection_rotations`:
+  $`\sqrt{2\pi}/\Gamma(\tfrac12 - a) \, U(a, z) = e^{\mp i \pi (a/2 + \frac14)} U(-a, \pm i z) + e^{\pm i \pi (a/2 + \frac14)} U(-a, \mp i z)`
   (DLMF 12.2.18).
-* `TauCeti.parabolicCylinderU_eq_neg_add_rotation`:
-  `U(a, z) = ± i e^{± i π a} U(a, −z) + √(2π)/Γ(½ + a) e^{± i π (a/2 − ¼)} U(−a, ± i z)`
+* {forward}`TauCeti.parabolicCylinderU_eq_neg_add_rotation`:
+  $`U(a, z) = \pm i e^{\pm i \pi a} U(a, -z) + \sqrt{2\pi}/\Gamma(\tfrac12 + a) \, e^{\pm i \pi (a/2 - \frac14)} U(-a, \pm i z)`
   (DLMF 12.2.19).
-* `TauCeti.parabolicCylinderV_eq_add_rotation`:
-  `V(a, z) = ∓ i/Γ(½ − a) U(a, z) + √(2/π) e^{∓ i π (a/2 − ¼)} U(−a, ± i z)` (DLMF 12.2.20).
-* `TauCeti.deriv_deriv_parabolicCylinderU_comp_exp_neg_pi_mul_I_div_four`,
-  `TauCeti.deriv_deriv_parabolicCylinderU_comp_exp_pi_mul_I_div_four`: `U(i a, e^{−iπ/4} z)` and
-  `U(−i a, e^{iπ/4} z)` solve the oscillatory equation `w′′ + (z²/4 − a) w = 0` (DLMF 12.2.3).
+* {forward}`TauCeti.parabolicCylinderV_eq_add_rotation`:
+  $`V(a, z) = \mp i/\Gamma(\tfrac12 - a) \, U(a, z) + \sqrt{2/\pi} \, e^{\mp i \pi (a/2 - \frac14)} U(-a, \pm i z)`
+  (DLMF 12.2.20).
+* {forward}`TauCeti.deriv_deriv_parabolicCylinderU_comp_exp_neg_pi_mul_I_div_four`,
+  {forward}`TauCeti.deriv_deriv_parabolicCylinderU_comp_exp_pi_mul_I_div_four`:
+  $`U(i a, e^{-i\pi/4} z)` and $`U(-i a, e^{i\pi/4} z)` solve the oscillatory equation
+  $`w'' + (z^2/4 - a) w = 0` (DLMF 12.2.3).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§12.2](https://dlmf.nist.gov/12.2),
+* _NIST Digital Library of Mathematical Functions_, [§12.2](https://dlmf.nist.gov/12.2),
   equations 12.2.3 and 12.2.15–12.2.20.
-* N. M. Temme, *Special Functions*, Wiley, 1996, §7.3.3, p. 179.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge, 1927,
+* N. M. Temme, _Special Functions_, Wiley, 1996, §7.3.3, p. 179.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge, 1927,
   §§16.511–16.52, pp. 348–349.
 
-The statements follow B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/ParabolicCylinder/WronskiansAndConnections.lean` (`parabolicCylinderU_neg_eq`,
-`parabolicCylinderV_neg_eq`, `parabolicCylinderV_eq`, `parabolicCylinderV_eq_mul_I`),
-`DLMF/ParabolicCylinder/Basic/Wronskians.lean` (`parabolicCylinderU_connection_mul_I`) and
-`DLMF/ParabolicCylinder/ElementaryProperties.lean` (`parabolicCylinderU_rotated_connection_pos`,
-`parabolicCylinderU_rotated_connection_entire_pos`); the proofs here go through the Wronskians
-instead of the initial values.
+The statements follow B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/ParabolicCylinder/WronskiansAndConnections.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/ParabolicCylinder/WronskiansAndConnections.lean)
+(the reflection formula for $`U`, the reflection formula for $`V`, the expression of $`V` through
+$`U`, its rotated form),
+[DLMF/ParabolicCylinder/Basic/Wronskians.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/ParabolicCylinder/Basic/Wronskians.lean)
+({forward (full := TauCeti.parabolicCylinderU_connection_mul_I)}`parabolicCylinderU_connection_mul_I`)
+and
+[DLMF/ParabolicCylinder/ElementaryProperties.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/ParabolicCylinder/ElementaryProperties.lean)
+(the rotated connection formula 12.2.18, its version for all complex $`a`); the proofs here go
+through the Wronskians instead of the initial values.
 -/
 
 public section
@@ -86,8 +95,9 @@ private theorem parabolicCylinder_sqrt_two_mul_pi :
 private theorem parabolicCylinder_sqrt_two_div_pi_ne_zero : (Real.sqrt (2 / π) : ℂ) ≠ 0 :=
   ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 (by positivity))
 
-/-- **DLMF 12.2.15**: `U(a, −z) = −sin(πa) U(a, z) + π/Γ(½ + a) V(a, z)`, for all complex `a` and
-`z`; at the poles of `Γ(½ + a)` the coefficient of `V` is `0`. -/
+/-- *DLMF 12.2.15*: $`U(a, -z) = -\sin(\pi a) U(a, z) + \pi/\Gamma(\tfrac12 + a) V(a, z)`, for all
+complex {lean}`a` and {lean}`z`; at the poles of $`\Gamma(\tfrac12 + a)` the coefficient of $`V` is
+$`0`. -/
 theorem parabolicCylinderU_neg (a z : ℂ) :
     parabolicCylinderU a (-z) =
       -Complex.sin (π * a) * parabolicCylinderU a z +
@@ -102,8 +112,9 @@ theorem parabolicCylinderU_neg (a z : ℂ) :
   linear_combination parabolicCylinderV a z * h₂ - parabolicCylinderU a (-z) * h₁ -
     parabolicCylinderU a z * h₃
 
-/-- **DLMF 12.2.16**: `V(a, −z) = cos(πa)/Γ(½ − a) U(a, z) + sin(πa) V(a, z)`, for all complex
-`a` and `z`; at the poles of `Γ(½ − a)` the coefficient of `U` is `0`. -/
+/-- *DLMF 12.2.16*: $`V(a, -z) = \cos(\pi a)/\Gamma(\tfrac12 - a) U(a, z) + \sin(\pi a) V(a, z)`,
+for all complex {lean}`a` and {lean}`z`; at the poles of $`\Gamma(\tfrac12 - a)` the coefficient of
+$`U` is $`0`. -/
 theorem parabolicCylinderV_neg (a z : ℂ) :
     parabolicCylinderV a (-z) =
       Complex.cos (π * a) / Gamma (1 / 2 - a) * parabolicCylinderU a z +
@@ -118,9 +129,9 @@ theorem parabolicCylinderV_neg (a z : ℂ) :
   linear_combination parabolicCylinderV a z * h₂ - parabolicCylinderV a (-z) * h₁ -
     parabolicCylinderU a z * h₃
 
-/-- Away from the poles of `Γ(½ + a)`, Weber's `V` is the combination
-`V(a, z) = Γ(½ + a)/π (sin(πa) U(a, z) + U(a, −z))` of `U(a, z)` and its reflection, a
-rearrangement of DLMF 12.2.15. -/
+/-- Away from the poles of $`\Gamma(\tfrac12 + a)`, Weber's $`V` is the combination
+$`V(a, z) = \Gamma(\tfrac12 + a)/\pi \, (\sin(\pi a) U(a, z) + U(a, -z))` of $`U(a, z)` and its
+reflection, a rearrangement of DLMF 12.2.15. -/
 theorem parabolicCylinderV_eq_Gamma_div_pi_mul {a : ℂ} (ha : ∀ n : ℕ, 1 / 2 + a ≠ -(n : ℂ))
     (z : ℂ) :
     parabolicCylinderV a z = Gamma (1 / 2 + a) / π *
@@ -173,10 +184,11 @@ private theorem parabolicCylinder_exp_sub_quarter {ε : ℂ} (hε : ε = 1 ∨ �
 private theorem parabolicCylinder_neg_sign {ε : ℂ} (hε : ε = 1 ∨ ε = -1) : -ε = 1 ∨ -ε = -1 := by
   rcases hε with rfl | rfl <;> simp
 
-/-- **DLMF 12.2.17, reciprocal form**:
-`√(2π)/Γ(½ + a) U(−a, ± i z) = e^{∓ i π (a/2 − ¼)} U(a, z) + e^{± i π (a/2 − ¼)} U(a, −z)`, for
-all complex `a` and `z`, where `ε = 1` selects the upper signs and `ε = −1` the lower signs. At
-the poles of `Γ(½ + a)` the left-hand side is `0`. -/
+/-- *DLMF 12.2.17, reciprocal form*:
+$`\sqrt{2\pi}/\Gamma(\tfrac12 + a) \, U(-a, \pm i z) = e^{\mp i \pi (a/2 - \frac14)} U(a, z) + e^{\pm i \pi (a/2 - \frac14)} U(a, -z)`,
+for all complex {lean}`a` and {lean}`z`, where $`\varepsilon = 1` selects the upper signs and
+$`\varepsilon = -1` the lower signs. At the poles of $`\Gamma(\tfrac12 + a)` the left-hand side is
+$`0`. -/
 theorem parabolicCylinderU_connection_mul_I_reciprocal
     (a z ε : ℂ) (hε : ε = 1 ∨ ε = -1) :
     Real.sqrt (2 * π) / Gamma (1 / 2 + a) * parabolicCylinderU (-a) (ε * I * z) =
@@ -193,9 +205,9 @@ theorem parabolicCylinderU_connection_mul_I_reciprocal
   linear_combination parabolicCylinderU a (-z) * h₂ + parabolicCylinderU a z * h₃ -
     parabolicCylinderU (-a) (ε * I * z) * h₁
 
-/-- **DLMF 12.2.17**: away from the poles of `Γ(½ + a)`,
-`√(2π) U(−a, ± i z) = Γ(½ + a) (e^{∓ i π (a/2 − ¼)} U(a, z) + e^{± i π (a/2 − ¼)} U(a, −z))`,
-where `ε = 1` selects the upper signs and `ε = −1` the lower signs. -/
+/-- *DLMF 12.2.17*: away from the poles of $`\Gamma(\tfrac12 + a)`,
+$`\sqrt{2\pi} \, U(-a, \pm i z) = \Gamma(\tfrac12 + a) (e^{\mp i \pi (a/2 - \frac14)} U(a, z) + e^{\pm i \pi (a/2 - \frac14)} U(a, -z))`,
+where $`\varepsilon = 1` selects the upper signs and $`\varepsilon = -1` the lower signs. -/
 theorem parabolicCylinderU_connection_mul_I {a : ℂ}
     (ha : ∀ n : ℕ, 1 / 2 + a ≠ -(n : ℂ)) (z ε : ℂ) (hε : ε = 1 ∨ ε = -1) :
     Real.sqrt (2 * π) * parabolicCylinderU (-a) (ε * I * z) = Gamma (1 / 2 + a) *
@@ -205,10 +217,11 @@ theorem parabolicCylinderU_connection_mul_I {a : ℂ}
   rw [← parabolicCylinderU_connection_mul_I_reciprocal a z ε hε, ← mul_assoc, mul_div_assoc',
     mul_div_cancel_left₀ _ hΓ]
 
-/-- **DLMF 12.2.18, reciprocal form**:
-`√(2π)/Γ(½ − a) U(a, z) = e^{∓ i π (a/2 + ¼)} U(−a, ± i z) + e^{± i π (a/2 + ¼)} U(−a, ∓ i z)`,
-for all complex `a` and `z`, where `ε = 1` selects the upper signs and `ε = −1` the lower signs.
-At the poles of `Γ(½ − a)` the left-hand side is `0`. -/
+/-- *DLMF 12.2.18, reciprocal form*:
+$`\sqrt{2\pi}/\Gamma(\tfrac12 - a) \, U(a, z) = e^{\mp i \pi (a/2 + \frac14)} U(-a, \pm i z) + e^{\pm i \pi (a/2 + \frac14)} U(-a, \mp i z)`,
+for all complex {lean}`a` and {lean}`z`, where $`\varepsilon = 1` selects the upper signs and
+$`\varepsilon = -1` the lower signs. At the poles of $`\Gamma(\tfrac12 - a)` the left-hand side is
+$`0`. -/
 theorem parabolicCylinderU_connection_rotations_reciprocal
     (a z ε : ℂ) (hε : ε = 1 ∨ ε = -1) :
     Real.sqrt (2 * π) / Gamma (1 / 2 - a) * parabolicCylinderU a z =
@@ -225,9 +238,9 @@ theorem parabolicCylinderU_connection_rotations_reciprocal
     show -ε * I * π * (-a / 2 - 1 / 4) = ε * I * π * (a / 2 + 1 / 4) by ring,
     show -(ε * I * z) = -ε * I * z by ring] at h
 
-/-- **DLMF 12.2.18**: away from the poles of `Γ(½ − a)`,
-`√(2π) U(a, z) = Γ(½ − a) (e^{∓ i π (a/2 + ¼)} U(−a, ± i z) + e^{± i π (a/2 + ¼)} U(−a, ∓ i z))`,
-where `ε = 1` selects the upper signs and `ε = −1` the lower signs. -/
+/-- *DLMF 12.2.18*: away from the poles of $`\Gamma(\tfrac12 - a)`,
+$`\sqrt{2\pi} \, U(a, z) = \Gamma(\tfrac12 - a) (e^{\mp i \pi (a/2 + \frac14)} U(-a, \pm i z) + e^{\pm i \pi (a/2 + \frac14)} U(-a, \mp i z))`,
+where $`\varepsilon = 1` selects the upper signs and $`\varepsilon = -1` the lower signs. -/
 theorem parabolicCylinderU_connection_rotations {a : ℂ}
     (ha : ∀ n : ℕ, 1 / 2 - a ≠ -(n : ℂ)) (z ε : ℂ) (hε : ε = 1 ∨ ε = -1) :
     Real.sqrt (2 * π) * parabolicCylinderU a z = Gamma (1 / 2 - a) *
@@ -237,10 +250,11 @@ theorem parabolicCylinderU_connection_rotations {a : ℂ}
   rw [← parabolicCylinderU_connection_rotations_reciprocal a z ε hε, ← mul_assoc, mul_div_assoc',
     mul_div_cancel_left₀ _ hΓ]
 
-/-- **DLMF 12.2.19**:
-`U(a, z) = ± i e^{± i π a} U(a, −z) + √(2π)/Γ(½ + a) e^{± i π (a/2 − ¼)} U(−a, ± i z)`, for all
-complex `a` and `z`, where `ε = 1` selects the upper signs and `ε = −1` the lower signs. At the
-poles of `Γ(½ + a)` the last term is `0`. -/
+/-- *DLMF 12.2.19*:
+$`U(a, z) = \pm i e^{\pm i \pi a} U(a, -z) + \sqrt{2\pi}/\Gamma(\tfrac12 + a) \, e^{\pm i \pi (a/2 - \frac14)} U(-a, \pm i z)`,
+for all complex {lean}`a` and {lean}`z`, where $`\varepsilon = 1` selects the upper signs and
+$`\varepsilon = -1` the lower signs. At the poles of $`\Gamma(\tfrac12 + a)` the last term is $`0`.
+-/
 theorem parabolicCylinderU_eq_neg_add_rotation (a z ε : ℂ) (hε : ε = 1 ∨ ε = -1) :
     parabolicCylinderU a z = ε * I * exp (ε * I * π * a) * parabolicCylinderU a (-z) +
       Real.sqrt (2 * π) / Gamma (1 / 2 + a) * exp (ε * I * π * (a / 2 - 1 / 4)) *
@@ -256,10 +270,11 @@ theorem parabolicCylinderU_eq_neg_add_rotation (a z ε : ℂ) (hε : ε = 1 ∨ 
   linear_combination (-exp (ε * I * π * (a / 2 - 1 / 4))) * h - parabolicCylinderU a z * hm -
     exp (ε * I * π * (a / 2 - 1 / 4)) * parabolicCylinderU a (-z) * hq
 
-/-- **DLMF 12.2.20**:
-`V(a, z) = ∓ i/Γ(½ − a) U(a, z) + √(2/π) e^{∓ i π (a/2 − ¼)} U(−a, ± i z)`, for all complex `a`
-and `z`, where `ε = 1` selects the upper signs and `ε = −1` the lower signs. At the poles of
-`Γ(½ − a)` the coefficient of `U(a, z)` is `0`. -/
+/-- *DLMF 12.2.20*:
+$`V(a, z) = \mp i/\Gamma(\tfrac12 - a) \, U(a, z) + \sqrt{2/\pi} \, e^{\mp i \pi (a/2 - \frac14)} U(-a, \pm i z)`,
+for all complex {lean}`a` and {lean}`z`, where $`\varepsilon = 1` selects the upper signs and
+$`\varepsilon = -1` the lower signs. At the poles of $`\Gamma(\tfrac12 - a)` the coefficient of
+$`U(a, z)` is $`0`. -/
 theorem parabolicCylinderV_eq_add_rotation (a z ε : ℂ) (hε : ε = 1 ∨ ε = -1) :
     parabolicCylinderV a z = -ε * I / Gamma (1 / 2 - a) * parabolicCylinderU a z +
       Real.sqrt (2 / π) * exp (-ε * I * π * (a / 2 - 1 / 4)) *
@@ -283,15 +298,15 @@ theorem parabolicCylinderV_eq_add_rotation (a z ε : ℂ) (hε : ε = 1 ∨ ε =
 
 /-! ### The oscillatory equation -/
 
-/-- **DLMF 12.2.3**: `z ↦ U(i a, e^{−iπ/4} z)` solves the oscillatory equation
-`w′′ + (z²/4 − a) w = 0`, written `w′′ = (a − z²/4) w`. -/
+/-- *DLMF 12.2.3*: $`z \mapsto U(i a, e^{-i\pi/4} z)` solves the oscillatory equation
+$`w'' + (z^2/4 - a) w = 0`, written $`w'' = (a - z^2/4) w`. -/
 theorem deriv_deriv_parabolicCylinderU_comp_exp_neg_pi_mul_I_div_four (a z : ℂ) :
     deriv^[2] (fun u => parabolicCylinderU (I * a) (exp (-(π * I / 4)) * u)) z =
       (a - z ^ 2 / 4) * parabolicCylinderU (I * a) (exp (-(π * I / 4)) * z) :=
   weber_ode_comp_exp_neg_pi_mul_I_div_four (deriv_deriv_parabolicCylinderU (I * a)) z
 
-/-- **DLMF 12.2.3**: `z ↦ U(−i a, e^{iπ/4} z)` solves the oscillatory equation
-`w′′ + (z²/4 − a) w = 0`, written `w′′ = (a − z²/4) w`. -/
+/-- *DLMF 12.2.3*: $`z \mapsto U(-i a, e^{i\pi/4} z)` solves the oscillatory equation
+$`w'' + (z^2/4 - a) w = 0`, written $`w'' = (a - z^2/4) w`. -/
 theorem deriv_deriv_parabolicCylinderU_comp_exp_pi_mul_I_div_four (a z : ℂ) :
     deriv^[2] (fun u => parabolicCylinderU (-(I * a)) (exp (π * I / 4) * u)) z =
       (a - z ^ 2 / 4) * parabolicCylinderU (-(I * a)) (exp (π * I / 4) * z) :=

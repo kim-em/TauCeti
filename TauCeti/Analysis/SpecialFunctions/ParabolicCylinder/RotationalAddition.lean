@@ -11,44 +11,50 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.Laplace.Continuation
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Hermite
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.LaplaceForm
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rotational addition theorem for Weber's function `U`
+# The rotational addition theorem for Weber's function $`U`
 
-For complex `a` and `x`, real `y` and a real angle `t` with `|t| < π/4`,
+For complex $`a` and $`x`, real $`y` and a real angle $`t` with $`|t| < \pi/4`,
 
-`U(a, x cos t + y sin t) = (cos t)^{−a−½} e^{(x sin t − y cos t)²/4}
-  ∑_{m≥0} (−1)ᵐ (a+½)_m/m! (tan t)ᵐ U(a+m, x) U(−m−½, y)`,
+$`U(a, x \cos t + y \sin t) = (\cos t)^{-a-\frac{1}{2}} e^{(x \sin t - y \cos t)^2/4} \sum_{m \ge 0} (-1)^m \frac{(a+\frac{1}{2})_m}{m!} (\tan t)^m U(a+m, x) U(-m-\tfrac{1}{2}, y)`,
 
-which is DLMF 12.13.5 with the factor `(cos t)^{−a−½}`, absent from the displayed DLMF formula and
-required by it: at `a = −3/2` and `y = 0` the identity reads
-`U(−3/2, x cos t) = cos t · e^{(x sin t)²/4} U(−3/2, x)`, with `U(−3/2, z) = z e^{−z²/4}`.
+which is DLMF 12.13.5 with the factor $`(\cos t)^{-a-\frac{1}{2}}`, absent from the displayed DLMF
+formula and required by it: at $`a = -3/2` and $`y = 0` the identity reads
+$`U(-3/2, x \cos t) = \cos t \cdot e^{(x \sin t)^2/4} U(-3/2, x)`, with
+$`U(-3/2, z) = z e^{-z^2/4}`.
 
-At the endpoints `t = ± π/4` the identity holds (as a `HasSum`) when `0 < Re x`, when `0 ≤ Re x`
-and `Re a < −½`, and when `a = −n − ½` with `n : ℕ`, where the series is a finite sum. For all
-complex `a` and `x` the endpoint identity holds in the sense of Abel: the series damped by `rᵐ`
-tends to the same value as `r → 1⁻`. No convergence of the undamped endpoint series is claimed
-outside the three cases.
+At the endpoints $`t = \pm \pi/4` the identity holds (as a {name}`HasSum`) when
+$`0 < \operatorname{Re} x`, when $`0 \le \operatorname{Re} x` and
+$`\operatorname{Re} a < -\tfrac{1}{2}`, and when $`a = -n - \tfrac{1}{2}` with $`n : \mathbb{N}`,
+where the series is a finite sum. For all complex $`a` and $`x` the endpoint identity holds in the
+sense of Abel: the series damped by $`r^m` tends to the same value as $`r \to 1^-`. No convergence
+of the undamped endpoint series is claimed outside the three cases.
 
-The function `e^{z²/4} U(s − ½, z)` is entire in `s` and is, for `0 < Re s`, the normalized
-Gaussian–Laplace integral of DLMF 12.5.1. The theorem is the rotational identity
-`TauCeti.hasSum_ascPochhammer_mul_hermite_of_abs_le_one` for this function, at the ratio
-`−tan t`, with the Hermite polynomials written as `U(−m−½, ·)`.
+The function $`e^{z^2/4} U(s - \tfrac{1}{2}, z)` is entire in $`s` and is, for
+$`0 < \operatorname{Re} s`, the normalized Gaussian–Laplace integral of DLMF 12.5.1. The theorem is
+the rotational identity {name}`TauCeti.hasSum_ascPochhammer_mul_hermite_of_abs_le_one` for this
+function, at the ratio $`-\tan t`, with the Hermite polynomials written as
+$`U(-m-\tfrac{1}{2}, \cdot)`.
 
 ## Main results
 
-* `TauCeti.hasSum_parabolicCylinderU_rotational_addition`: the identity for `|t| < π/4`.
-* `TauCeti.hasSum_parabolicCylinderU_rotational_addition_of_abs_le`: the identity for
-  `|t| ≤ π/4`, with the convergence conditions at the endpoints.
-* `TauCeti.tendsto_tsum_parabolicCylinderU_rotational_addition`: the Abel limit for `|t| ≤ π/4`.
+* {forward}`TauCeti.hasSum_parabolicCylinderU_rotational_addition`: the identity for $`|t| < \pi/4`.
+* {forward}`TauCeti.hasSum_parabolicCylinderU_rotational_addition_of_abs_le`: the identity for
+  $`|t| \le \pi/4`, with the convergence conditions at the endpoints.
+* {forward}`TauCeti.tendsto_tsum_parabolicCylinderU_rotational_addition`: the Abel limit for
+  $`|t| \le \pi/4`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§12.13](https://dlmf.nist.gov/12.13),
+* _NIST Digital Library of Mathematical Functions_, [§12.13](https://dlmf.nist.gov/12.13),
   equation 12.13.5.
 * W. Magnus, F. Oberhettinger and R. P. Soni, *Formulas and Theorems for the Special Functions
   of Mathematical Physics*, 3rd ed., Springer, 1966, §8.1.7, p. 333, which has the factor
-  `(cos t)^{−a−½}`.
+  $`(\cos t)^{-a-\frac{1}{2}}`.
 -/
 
 public section
@@ -60,8 +66,8 @@ namespace TauCeti
 
 /-! ### The normalized Laplace integral -/
 
-/-- The entire continuation `e^{z²/4} U(s − ½, z)` in `s` of the normalized Gaussian–Laplace
-integral. -/
+/-- The entire continuation $`e^{z^2/4} U(s - \tfrac{1}{2}, z)` in {lean}`s` of the normalized
+Gaussian–Laplace integral. -/
 private noncomputable def normalizedU (s z : ℂ) : ℂ :=
   cexp (z ^ 2 / 4) * parabolicCylinderU (s - 1 / 2) z
 
@@ -145,12 +151,13 @@ private theorem rotationFactor_mul_value (a x : ℂ) (y : ℝ) {t : ℝ} (ht : 0
 
 /-! ### The addition theorem -/
 
-/-- **The rotational addition theorem on the closed angle range** (DLMF 12.13.5, with the factor
-`(cos t)^{−a−½}`): for complex `a` and `x`, real `y` and `|t| ≤ π/4`,
-`U(a, x cos t + y sin t) = (cos t)^{−a−½} e^{(x sin t − y cos t)²/4}
-  ∑_m (−1)ᵐ (a+½)_m/m! (tan t)ᵐ U(a+m, x) U(−m−½, y)`.
-The identity holds for `|t| < π/4`, and at `t = ± π/4` when `0 < Re x`, when `0 ≤ Re x` and
-`Re a < −½`, or when `a = −n − ½`, where the series is a finite sum. -/
+/-- *The rotational addition theorem on the closed angle range* (DLMF 12.13.5, with the factor
+$`(\cos t)^{-a-\frac{1}{2}}`): for complex {lean}`a` and {lean}`x`, real {lean}`y` and
+$`|t| \le \pi/4`,
+$`U(a, x \cos t + y \sin t) = (\cos t)^{-a-\frac{1}{2}} e^{(x \sin t - y \cos t)^2/4} \sum_m (-1)^m \frac{(a+\frac{1}{2})_m}{m!} (\tan t)^m U(a+m, x) U(-m-\tfrac{1}{2}, y)`.
+The identity holds for $`|t| < \pi/4`, and at $`t = \pm \pi/4` when $`0 < \operatorname{Re} x`, when
+$`0 \le \operatorname{Re} x` and $`\operatorname{Re} a < -\tfrac{1}{2}`, or when
+$`a = -n - \tfrac{1}{2}`, where the series is a finite sum. -/
 theorem hasSum_parabolicCylinderU_rotational_addition_of_abs_le (a x : ℂ) (y : ℝ) {t : ℝ}
     (ht : |t| ≤ π / 4)
     (hconv : |t| < π / 4 ∨ (0 < x.re ∨ (0 ≤ x.re ∧ a.re < -1 / 2)) ∨
@@ -174,10 +181,10 @@ theorem hasSum_parabolicCylinderU_rotational_addition_of_abs_le (a x : ℂ) (y :
       fun ⟨n, hn⟩ => ⟨n, by rw [hn, sub_add_cancel]⟩))).mul_left (rotationFactor a x y t)
   simpa only [rotationFactor_mul_term, rotationFactor_mul_value a x y hcos] using h
 
-/-- **The rotational addition theorem** (DLMF 12.13.5, with the factor `(cos t)^{−a−½}`): for
-complex `a` and `x`, real `y` and `|t| < π/4`,
-`U(a, x cos t + y sin t) = (cos t)^{−a−½} e^{(x sin t − y cos t)²/4}
-  ∑_m (−1)ᵐ (a+½)_m/m! (tan t)ᵐ U(a+m, x) U(−m−½, y)`, as a `HasSum`. -/
+/-- *The rotational addition theorem* (DLMF 12.13.5, with the factor $`(\cos t)^{-a-\frac{1}{2}}`):
+for complex {lean}`a` and {lean}`x`, real {lean}`y` and $`|t| < \pi/4`,
+$`U(a, x \cos t + y \sin t) = (\cos t)^{-a-\frac{1}{2}} e^{(x \sin t - y \cos t)^2/4} \sum_m (-1)^m \frac{(a+\frac{1}{2})_m}{m!} (\tan t)^m U(a+m, x) U(-m-\tfrac{1}{2}, y)`,
+as a {name}`HasSum`. -/
 theorem hasSum_parabolicCylinderU_rotational_addition (a x : ℂ) (y : ℝ) {t : ℝ}
     (ht : |t| < π / 4) :
     HasSum (fun m : ℕ => (Real.cos t : ℂ) ^ (-a - 1 / 2) *
@@ -188,9 +195,10 @@ theorem hasSum_parabolicCylinderU_rotational_addition (a x : ℂ) (y : ℝ) {t :
       (parabolicCylinderU a (x * Real.cos t + y * Real.sin t)) :=
   hasSum_parabolicCylinderU_rotational_addition_of_abs_le a x y ht.le (Or.inl ht)
 
-/-- **The Abel form of the rotational addition theorem**: for all complex `a` and `x`, real `y`
-and `|t| ≤ π/4`, the series of DLMF 12.13.5 with its `m`-th term multiplied by `rᵐ` tends to
-`U(a, x cos t + y sin t)` as `r → 1⁻`. At `t = ± π/4` the undamped series may diverge. -/
+/-- *The Abel form of the rotational addition theorem*: for all complex {lean}`a` and {lean}`x`,
+real {lean}`y` and $`|t| \le \pi/4`, the series of DLMF 12.13.5 with its $`m`-th term multiplied by
+$`r^m` tends to $`U(a, x \cos t + y \sin t)` as $`r \to 1^-`. At $`t = \pm \pi/4` the undamped
+series may diverge. -/
 theorem tendsto_tsum_parabolicCylinderU_rotational_addition (a x : ℂ) (y : ℝ) {t : ℝ}
     (ht : |t| ≤ π / 4) :
     Tendsto (fun r : ℝ => ∑' m : ℕ, (Real.cos t : ℂ) ^ (-a - 1 / 2) *

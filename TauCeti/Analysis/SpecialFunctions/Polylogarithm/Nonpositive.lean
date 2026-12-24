@@ -10,22 +10,25 @@ public import TauCeti.RingTheory.Polynomial.Eulerian
 import Mathlib.Analysis.Calculus.Deriv.Add
 import TauCeti.Analysis.SpecialFunctions.Eulerian
 import TauCeti.Topology.Algebra.GroupWithZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational formulas for nonpositive polylogarithms
 
-The Eulerian polynomial `Aᵣ = TauCeti.eulerianPolynomial r` is the reduced polynomial
-factor after factoring out `z` in `Li₋ᵣ(z) = z Aᵣ(z) / (1 - z)^(r+1)`.
-This identity holds even at the totalised value at 1. Its differential recurrence
-comes from the Euler operator `z d/dz`. The identity `Aᵣ(1) = r!` gives the exact
-leading coefficient at the pole and shows that no nonpositive weight is continuous at 1.
-These formulas describe the functions on the whole punctured plane, not just on a slit domain.
-The first negative weight gives `polylog_neg_one` (`Li₋₁(z) = z / (1 - z)²`, which checks the Euler
-operator convention).
+The Eulerian polynomial {forward_lean}`Aᵣ = TauCeti.eulerianPolynomial r` is the reduced polynomial
+factor after factoring out $`z` in $`\operatorname{Li}_{-r}(z) = \frac{z A_r(z)}{(1 - z)^{r+1}}`.
+This identity holds even at the totalised value at 1. Its differential recurrence comes from the
+Euler operator $`z \frac{d}{dz}`. The identity $`A_r(1) = r!` gives the exact leading coefficient at
+the pole and shows that no nonpositive weight is continuous at 1. These formulas describe the
+functions on the whole punctured plane, not just on a slit domain. The first negative weight gives
+{forward (full := TauCeti.Polylog.polylog_neg_one)}`polylog_neg_one`
+($`\operatorname{Li}_{-1}(z) = \frac{z}{(1 - z)^2}`, which checks the Euler operator convention).
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762,
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762,
   Astérisque 216 (1993), §1.1, (2)–(3), p. 50, for the Euler differential recursion.
   The polynomial recurrence and pole statements are elementary consequences.
 -/
@@ -61,8 +64,8 @@ private theorem polylog_neg_nat_eq_mul_iterate_of_ne_one (r : ℕ) {z : ℂ} (hz
     dsimp only [id_eq, F]
     ring
 
-/-- Removing the pole of order `r + 1` gives the nonzero leading coefficient `r!`.
-The limit is punctured, so it does not use any assigned value of `Li₋ᵣ` at 1. -/
+/-- Removing the pole of order $`r + 1` gives the nonzero leading coefficient $`r!`.
+The limit is punctured, so it does not use any assigned value of $`\operatorname{Li}_{-r}` at 1. -/
 theorem tendsto_one_sub_pow_mul_polylog_neg_nat_nhdsNE_one (r : ℕ) :
     Tendsto (fun z : ℂ => (1 - z) ^ (r + 1) * polylog (-(r : ℤ)) z)
       (𝓝[≠] 1) (𝓝 (r.factorial : ℂ)) := by
@@ -103,14 +106,14 @@ theorem polylog_neg_nat_eq_div (r : ℕ) (z : ℂ) :
       iterate_shiftedEulerOp_inv_one_sub r z 1, shiftedEulerianPolynomial_one_left_eval_eq_aeval,
       mul_div_assoc]
 
-/-- In weight minus two the rational numerator is `z(1 + z)`.
+/-- In weight minus two the rational numerator is $`z(1 + z)`.
 The identity includes the totalised value at 1. -/
 theorem polylog_neg_two (z : ℂ) :
     polylog (-2) z = z * (1 + z) / (1 - z) ^ 3 := by
   simpa using polylog_neg_nat_eq_div 2 z
 
-/-- The first Euler derivative has numerator `z`, not `1`. At the totalised pole `z = 1` both sides
-vanish. -/
+/-- The first Euler derivative has numerator {lean}`z`, not $`1`. At the totalised pole $`z = 1`
+both sides vanish. -/
 @[simp] theorem polylog_neg_one (z : ℂ) :
     polylog (-1) z = z / (1 - z) ^ 2 := by
   simpa using polylog_neg_nat_eq_div 1 z

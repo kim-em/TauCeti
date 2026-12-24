@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Two-sided bounds for `log (1 + 1 / a)`
+# Two-sided bounds for $`\log (1 + 1 / a)`
 
-For `a > 0` write `y = 1 / (2 a + 1)`. Mathlib's series
-`log (1 + a⁻¹) = Σ_{k ≥ 0} 2 y^{2k+1} / (2k + 1)` (`Real.hasSum_log_one_add_inv`) has nonnegative
-terms, which gives two elementary bounds:
+For $`a > 0` write $`y = 1 / (2 a + 1)`. Mathlib's series
+$`\log (1 + a^{-1}) = \Sigma_{k \ge 0} 2 y^{2k+1} / (2k + 1)` ({name}`Real.hasSum_log_one_add_inv`)
+has nonnegative terms, which gives two elementary bounds:
 
-* keeping its first two terms, `2 y + 2 y³ / 3 ≤ log (1 + a⁻¹)`;
-* dropping the factors `1 / (2k + 1)`, `log (1 + a⁻¹) ≤ 2 y / (1 - y²) = (2a + 1) / (2a (a + 1))`.
+* keeping its first two terms, $`2 y + 2 y^3 / 3 \le \log (1 + a^{-1})`;
+* dropping the factors $`1 / (2k + 1)`,
+  $`\log (1 + a^{-1}) \le 2 y / (1 - y^2) = (2a + 1) / (2a (a + 1))`.
 
-At `a = n` the upper bound is the trapezoidal rule for `∫_n^{n+1} dt / t`, and the lower bound
-agrees with `log (1 + 1 / n)` up to `O(n⁻⁵)`. Summed over `n`, they give two-sided bounds of the
-right order `1 / (2n)` for `harmonic n - log n - γ`.
+At $`a = n` the upper bound is the trapezoidal rule for $`\int_n^{n+1} dt / t`, and the lower bound
+agrees with $`\log (1 + 1 / n)` up to $`O(n^{-5})`. Summed over $`n`, they give two-sided bounds of
+the right order $`1 / (2n)` for $`\operatorname{harmonic}(n) - \log n - \gamma`.
 
 ## Main results
 
-* `Real.log_one_add_inv_le`: `log (1 + a⁻¹) ≤ (2a + 1) / (2a (a + 1))` for `a > 0`.
-* `Real.two_div_add_two_div_le_log_one_add_inv`:
-  `2 / (2a + 1) + 2 / (3 (2a + 1)³) ≤ log (1 + a⁻¹)` for `a > 0`.
-* `Real.two_mul_sub_one_div_add_one_le_log`: `2 (x - 1) / (x + 1) ≤ log x` for `x ≥ 1`, the
-  leading term of the same series written in `x = 1 + a⁻¹`.
+* {forward}`Real.log_one_add_inv_le`: $`\log (1 + a^{-1}) \le (2a + 1) / (2a (a + 1))` for $`a > 0`.
+* {forward}`Real.two_div_add_two_div_le_log_one_add_inv`:
+  $`2 / (2a + 1) + 2 / (3 (2a + 1)^3) \le \log (1 + a^{-1})` for $`a > 0`.
+* {forward}`Real.two_mul_sub_one_div_add_one_le_log`: $`2 (x - 1) / (x + 1) \le \log x` for
+  $`x \ge 1`, the leading term of the same series written in $`x = 1 + a^{-1}`.
 -/
 
 public section
 
 namespace Real
 
-/-- The trapezoidal upper bound: for `a > 0`, `log (1 + 1 / a) ≤ (2a + 1) / (2a (a + 1))`. -/
+/-- The trapezoidal upper bound: for $`a > 0`, $`\log (1 + 1 / a) \le (2a + 1) / (2a (a + 1))`. -/
 theorem log_one_add_inv_le {a : ℝ} (ha : 0 < a) :
     log (1 + a⁻¹) ≤ (2 * a + 1) / (2 * a * (a + 1)) := by
   set y : ℝ := 1 / (2 * a + 1) with hy
@@ -60,8 +64,8 @@ theorem log_one_add_inv_le {a : ℝ} (ha : 0 < a) :
     have : 0 ≤ (y ^ 2) ^ k * y := by positivity
     nlinarith
 
-/-- The first two terms of the series for `log (1 + 1 / a)`: for `a > 0`,
-`2 / (2a + 1) + 2 / (3 (2a + 1)³) ≤ log (1 + 1 / a)`. -/
+/-- The first two terms of the series for {lean}`log (1 + 1 / a)`: for $`a > 0`,
+$`2 / (2a + 1) + 2 / (3 (2a + 1)^3) \le \log (1 + 1 / a)`. -/
 theorem two_div_add_two_div_le_log_one_add_inv {a : ℝ} (ha : 0 < a) :
     2 / (2 * a + 1) + 2 / (3 * (2 * a + 1) ^ 3) ≤ log (1 + a⁻¹) := by
   have h := sum_le_hasSum (Finset.range 2) (fun k _ ↦ by positivity) (hasSum_log_one_add_inv ha)
@@ -70,7 +74,7 @@ theorem two_div_add_two_div_le_log_one_add_inv {a : ℝ} (ha : 0 < a) :
   norm_num [Finset.sum_range_succ]
   field_simp
 
-/-- The first term of the logarithmic series: for `x ≥ 1`, `2 (x - 1) / (x + 1) ≤ log x`. -/
+/-- The first term of the logarithmic series: for $`x \ge 1`, $`2 (x - 1) / (x + 1) \le \log x`. -/
 theorem two_mul_sub_one_div_add_one_le_log {x : ℝ} (hx : 1 ≤ x) :
     2 * (x - 1) / (x + 1) ≤ log x := by
   have h := sum_range_le_log_div (x := (x - 1) / (x + 1)) (div_nonneg (by linarith) (by linarith))

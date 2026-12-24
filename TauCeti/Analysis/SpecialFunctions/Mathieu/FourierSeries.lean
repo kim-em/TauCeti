@@ -9,70 +9,81 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import TauCeti.Analysis.Complex.ExpSeries
 public import TauCeti.Analysis.SpecialFunctions.Mathieu.Basic
 import TauCeti.Analysis.Complex.QuasiPeriodic.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier series of Floquet solutions of Mathieu's equation
 
-A Floquet solution of Mathieu's equation `w'' + (a - 2q cos 2z) w = 0` with characteristic
-exponent `ν` is a solution with `w(z + π) = e^{iπν} w(z)`. Then `e^{-iνz} w(z)` is `π`-periodic,
-and `w` is the sum of its Fourier series
+A Floquet solution of Mathieu's equation $`w'' + (a - 2q \cos 2z) w = 0` with characteristic
+exponent $`\nu` is a solution with $`w(z + \pi) = e^{i\pi\nu} w(z)`. Then $`e^{-i\nu z} w(z)` is
+$`\pi`-periodic, and $`w` is the sum of its Fourier series
 
-`w(z) = ∑_{n ∈ ℤ} c_n e^{i(ν+2n)z}`,
+$`w(z) = \sum_{n \in \mathbb{Z}} c_n e^{i(\nu+2n)z}`,
 
 whose coefficients satisfy the three-term recurrence
-`(a - (ν + 2n)²) c_n - q (c_{n-1} + c_{n+1}) = 0` (DLMF 28.2.19, where `c_n` is written `c_{2n}`).
-Conversely, a nontrivial absolutely summable solution of the recurrence (DLMF 28.2.20) is the
-coefficient sequence of a nontrivial Floquet solution. This is the Fourier-analytic description of
-Floquet solutions on which Ince's theorem on the coexistence of periodic solutions and the
-Fourier coefficients of the Mathieu functions rest.
+$`(a - (\nu + 2n)^2) c_n - q (c_{n-1} + c_{n+1}) = 0` (DLMF 28.2.19, where $`c_n` is written
+$`c_{2n}`). Conversely, a nontrivial absolutely summable solution of the recurrence (DLMF 28.2.20)
+is the coefficient sequence of a nontrivial Floquet solution. This is the Fourier-analytic
+description of Floquet solutions on which Ince's theorem on the coexistence of periodic solutions
+and the Fourier coefficients of the Mathieu functions rest.
 
 ## Main definitions
 
-* `TauCeti.IsMathieuRecurrence a q ν c`: `c : ℤ → ℂ` solves the recurrence DLMF 28.2.19.
+* {forward_lean}`TauCeti.IsMathieuRecurrence a q ν c`: $`c : \mathbb{Z} \to \mathbb{C}` solves the
+  recurrence DLMF 28.2.19.
 
 ## Main results
 
-* `TauCeti.IsMathieuRecurrence.superGeometricDecay`: a bounded solution of the recurrence
-  decays faster than every geometric sequence, `‖c_n‖ ≤ C r^{|n|}` for every `r > 0`.
-* `TauCeti.IsMathieuRecurrence.isMathieuSolution_tsum`: for a bounded solution `c` of the
-  recurrence, `∑ c_n e^{i(ν+2n)z}` is an entire solution of Mathieu's equation.
-* `TauCeti.tsum_mul_cexp_I_mul_add_pi`, `TauCeti.fourierCoeffOn_tsum_mul_cexp_I_mul`: the series
-  `∑ c_n e^{i(ν+2n)z}` picks up the factor `e^{iπν}` under `z ↦ z + π`, and for `∑ ‖c_n‖ < ∞`
-  its `c_n` are the Fourier coefficients on `[0, π]` of `e^{-iνx} ∑ c_n e^{i(ν+2n)x}`.
-* `TauCeti.IsMathieuSolution.isMathieuRecurrence_fourierCoeffOn`: the Fourier coefficients on
-  `[0, π]` of `e^{-iνx} w(x)`, for a Floquet solution `w`, solve the recurrence;
-  `TauCeti.IsMathieuSolution.superGeometricDecay_fourierCoeffOn` and
-  `TauCeti.IsMathieuSolution.summable_norm_fourierCoeffOn` give their decay and summability.
-* `TauCeti.IsMathieuSolution.hasSum_fourierCoeffOn_mul_cexp`,
-  `TauCeti.IsMathieuSolution.summable_norm_fourierCoeffOn_mul_cexp`,
-  `TauCeti.IsMathieuSolution.tendstoLocallyUniformly_fourierCoeffOn_mul_cexp`: a Floquet solution is
-  the sum of its Fourier series, which converges absolutely, and locally uniformly on `ℂ`.
-* `TauCeti.exists_mathieuFloquet_iff_exists_isMathieuRecurrence`: a nontrivial Floquet solution
-  with exponent `ν` exists iff the recurrence has a nontrivial absolutely summable solution.
+* {forward}`TauCeti.IsMathieuRecurrence.superGeometricDecay`: a bounded solution of the recurrence
+  decays faster than every geometric sequence, $`\|c_n\| \le C r^{|n|}` for every $`r > 0`.
+* {forward}`TauCeti.IsMathieuRecurrence.isMathieuSolution_tsum`: for a bounded solution $`c` of the
+  recurrence, $`\sum c_n e^{i(\nu+2n)z}` is an entire solution of Mathieu's equation.
+* {forward}`TauCeti.tsum_mul_cexp_I_mul_add_pi`,
+  {forward}`TauCeti.fourierCoeffOn_tsum_mul_cexp_I_mul`: the series $`\sum c_n e^{i(\nu+2n)z}` picks
+  up the factor $`e^{i\pi\nu}` under $`z \mapsto z + \pi`, and for $`\sum \|c_n\| < \infty` its
+  $`c_n` are the Fourier coefficients on $`[0, \pi]` of $`e^{-i\nu x} \sum c_n e^{i(\nu+2n)x}`.
+* {forward}`TauCeti.IsMathieuSolution.isMathieuRecurrence_fourierCoeffOn`: the Fourier coefficients
+  on $`[0, \pi]` of $`e^{-i\nu x} w(x)`, for a Floquet solution $`w`, solve the recurrence;
+  {forward}`TauCeti.IsMathieuSolution.superGeometricDecay_fourierCoeffOn` and
+  {forward}`TauCeti.IsMathieuSolution.summable_norm_fourierCoeffOn` give their decay and
+  summability.
+* {forward}`TauCeti.IsMathieuSolution.hasSum_fourierCoeffOn_mul_cexp`,
+  {forward}`TauCeti.IsMathieuSolution.summable_norm_fourierCoeffOn_mul_cexp`,
+  {forward}`TauCeti.IsMathieuSolution.tendstoLocallyUniformly_fourierCoeffOn_mul_cexp`: a Floquet
+  solution is the sum of its Fourier series, which converges absolutely, and locally uniformly on
+  $`\mathbb{C}`.
+* {forward}`TauCeti.exists_mathieuFloquet_iff_exists_isMathieuRecurrence`: a nontrivial Floquet
+  solution with exponent $`\nu` exists iff the recurrence has a nontrivial absolutely summable
+  solution.
 
 ## Implementation notes
 
-The recurrence for the coefficients of a Floquet solution `w` comes from Green's identity: with
-`E(x) = e^{-i(ν+2n)x}`, the function `w' E - w E'` has derivative `w'' E - w E''`, and it takes the
-same value at `0` and `π` because `w` and `E` pick up inverse factors over a period. For the
-converse, the recurrence gives `‖c_n‖ ≤ (r/2)(‖c_{n-1}‖ + ‖c_{n+1}‖)` for `|n|` large, so a bounded
-solution decays faster than every geometric sequence, by induction; the series then converges
-locally uniformly on `ℂ` and can be differentiated termwise (`TauCeti.SuperGeometricDecay`). That a
-Floquet solution is the sum of its Fourier series, and the decay of its coefficients, hold for every
-entire `w` with `w(z + π) = e^{iπν} w(z)` (`TauCeti.hasSum_fourierCoeffOn_mul_cexp`,
-`TauCeti.superGeometricDecay_fourierCoeffOn`), through the Laurent expansion of the `π`-periodic
-function `e^{-iνz} w(z)` in `e^{2iz}`. Likewise, that `∑ c_n e^{i(ν+2n)z}` picks up the factor
-`e^{iπν}` under `z ↦ z + π`, and that for `∑ ‖c_n‖ < ∞` the `c_n` are the Fourier coefficients on
-`[0, π]` of `e^{-iνx} ∑ c_n e^{i(ν+2n)x}`, hold for every `c`: the Mathieu-form statements
-`TauCeti.tsum_mul_cexp_I_mul_add_pi` and `TauCeti.fourierCoeffOn_tsum_mul_cexp_I_mul` specialise
-`TauCeti.tsum_mul_cexp_add_ofReal` and `TauCeti.fourierCoeffOn_tsum_mul_cexp` to `T = π` and
-`μ = iν`.
+The recurrence for the coefficients of a Floquet solution $`w` comes from Green's identity: with
+$`E(x) = e^{-i(\nu+2n)x}`, the function $`w' E - w E'` has derivative $`w'' E - w E''`, and it takes
+the same value at $`0` and $`\pi` because $`w` and $`E` pick up inverse factors over a period. For
+the converse, the recurrence gives $`\|c_n\| \le (r/2)(\|c_{n-1}\| + \|c_{n+1}\|)` for $`|n|` large,
+so a bounded solution decays faster than every geometric sequence, by induction; the series then
+converges locally uniformly on $`\mathbb{C}` and can be differentiated termwise
+({name}`TauCeti.SuperGeometricDecay`). That a Floquet solution is the sum of its Fourier series, and
+the decay of its coefficients, hold for every entire $`w` with $`w(z + \pi) = e^{i\pi\nu} w(z)`
+({name}`TauCeti.hasSum_fourierCoeffOn_mul_cexp`,
+{name}`TauCeti.superGeometricDecay_fourierCoeffOn`), through the Laurent expansion of the
+$`\pi`-periodic function $`e^{-i\nu z} w(z)` in $`e^{2iz}`. Likewise, that
+$`\sum c_n e^{i(\nu+2n)z}` picks up the factor $`e^{i\pi\nu}` under $`z \mapsto z + \pi`, and that
+for $`\sum \|c_n\| < \infty` the $`c_n` are the Fourier coefficients on $`[0, \pi]` of
+$`e^{-i\nu x} \sum c_n e^{i(\nu+2n)x}`, hold for every $`c`: the Mathieu-form statements
+{forward}`TauCeti.tsum_mul_cexp_I_mul_add_pi` and
+{forward}`TauCeti.fourierCoeffOn_tsum_mul_cexp_I_mul` specialise
+{name}`TauCeti.tsum_mul_cexp_add_ofReal` and {name}`TauCeti.fourierCoeffOn_tsum_mul_cexp` to
+$`T = \pi` and $`\mu = i\nu`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §§19.4, 19.41, pp. 412–414.
-* *NIST Digital Library of Mathematical Functions*, §28.2(iv), equations 28.2.14 and
+* _NIST Digital Library of Mathematical Functions_, §28.2(iv), equations 28.2.14 and
   28.2.18–28.2.20.
 -/
 
@@ -85,13 +96,14 @@ namespace TauCeti
 
 variable {a q ν : ℂ} {c : ℤ → ℂ} {w : ℂ → ℂ}
 
-/-- `c : ℤ → ℂ` solves the three-term recurrence `(a - (ν + 2n)²) c_n - q (c_{n-1} + c_{n+1}) = 0`
-of DLMF 28.2.19 (where `c_n` is written `c_{2n}`): the recurrence of the Fourier coefficients of a
-Floquet solution `∑ c_n e^{i(ν+2n)z}` of Mathieu's equation. -/
+/-- $`c : \mathbb{Z} \to \mathbb{C}` solves the three-term recurrence
+$`(a - (\nu + 2n)^2) c_n - q (c_{n-1} + c_{n+1}) = 0` of DLMF 28.2.19 (where $`c_n` is written
+$`c_{2n}`): the recurrence of the Fourier coefficients of a Floquet solution
+$`\sum c_n e^{i(\nu+2n)z}` of Mathieu's equation. -/
 def IsMathieuRecurrence (a q ν : ℂ) (c : ℤ → ℂ) : Prop :=
   ∀ n : ℤ, (a - (ν + 2 * n) ^ 2) * c n - q * (c (n - 1) + c (n + 1)) = 0
 
-/-- Unfolding `IsMathieuRecurrence`. -/
+/-- Unfolding {name}`IsMathieuRecurrence`. -/
 theorem isMathieuRecurrence_def : IsMathieuRecurrence a q ν c ↔
     ∀ n : ℤ, (a - (ν + 2 * n) ^ 2) * c n - q * (c (n - 1) + c (n + 1)) = 0 :=
   Iff.rfl
@@ -106,7 +118,8 @@ private lemma two_mul_natAbs_le_norm_add (ν : ℂ) (n : ℤ) :
   have h := norm_sub_le (ν + 2 * n) ν
   rwa [add_sub_cancel_left, norm_two_mul_intCast] at h
 
-/-- For `|n|` large, the coefficient `a - (ν + 2n)²` of the recurrence dominates `2‖q‖ / r`. -/
+/-- For $`|n|` large, the coefficient $`a - (\nu + 2n)^2` of the recurrence dominates $`2\|q\| / r`.
+-/
 private lemma two_mul_norm_le_mul_norm_sub_sq {r : ℝ} (hr : 0 < r) {n : ℤ}
     (hn : ⌈‖ν‖ + ‖a‖ + 2 * ‖q‖ / r⌉₊ + 1 ≤ n.natAbs) :
     2 * ‖q‖ ≤ r * ‖a - (ν + 2 * n) ^ 2‖ ∧ 0 < ‖a - (ν + 2 * n) ^ 2‖ := by
@@ -128,9 +141,9 @@ private lemma two_mul_norm_le_mul_norm_sub_sq {r : ℝ} (hr : 0 < r) {n : ℤ}
   refine ⟨?_, by linarith [h6]⟩
   nlinarith [h6, h7]
 
-/-- **Decay of bounded solutions of the recurrence.** A bounded solution `c` of the recurrence
-DLMF 28.2.19 decays faster than every geometric sequence: for every `r > 0` there is `C` with
-`‖c_n‖ ≤ C r^{|n|}` for all `n`. -/
+/-- *Decay of bounded solutions of the recurrence.* A bounded solution {lean}`c` of the recurrence
+DLMF 28.2.19 decays faster than every geometric sequence: for every $`r > 0` there is $`C` with
+$`\|c_n\| \le C r^{|n|}` for all $`n`. -/
 theorem IsMathieuRecurrence.superGeometricDecay (h : IsMathieuRecurrence a q ν c) {M : ℝ}
     (hM : ∀ n, ‖c n‖ ≤ M) : SuperGeometricDecay c := by
   refine superGeometricDecay_def.2 fun r hr ↦ ?_
@@ -175,20 +188,20 @@ end Decay
 
 section Series
 
-/-- The frequency `i(ν + 2n)` of the Mathieu series in the form `α + nβ` used by the
-`TauCeti.SuperGeometricDecay` series lemmas. -/
+/-- The frequency $`i(\nu + 2n)` of the Mathieu series in the form $`\alpha + n\beta` used by the
+{name}`TauCeti.SuperGeometricDecay` series lemmas. -/
 private lemma I_mul_add_intCast_mul (ν : ℂ) (n : ℤ) : I * ν + n * (2 * I) = I * (ν + 2 * n) := by
   ring
 
-/-- The frequency `i(ν + 2n)` of the Mathieu series in the form `μ + n(2πi/T)` used by the
-quasi-periodic Fourier lemmas, for `μ = iν` and `T = π`. -/
+/-- The frequency $`i(\nu + 2n)` of the Mathieu series in the form $`\mu + n(2\pi i/T)` used by the
+quasi-periodic Fourier lemmas, for $`\mu = i\nu` and $`T = \pi`. -/
 private lemma I_mul_add_intCast_mul_div_pi (ν : ℂ) (n : ℤ) :
     I * ν + n * (2 * π * I / π) = I * (ν + 2 * n) := by
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
   field_simp
 
-/-- The terms of the series with exponent `ν + 2(n + 1)` are those with exponent `ν + 2n`
-multiplied by `e^{2iz}`. -/
+/-- The terms of the series with exponent $`\nu + 2(n + 1)` are those with exponent $`\nu + 2n`
+multiplied by $`e^{2iz}`. -/
 private lemma cexp_add_one (ν z : ℂ) (n : ℤ) :
     cexp (I * (ν + 2 * ↑(n + 1)) * z) = cexp (2 * z * I) * cexp (I * (ν + 2 * n) * z) := by
   rw [← exp_add]
@@ -201,8 +214,9 @@ private lemma cexp_sub_one (ν z : ℂ) (n : ℤ) :
   push_cast
   ring_nf
 
-/-- **Floquet solutions from the recurrence.** If `c` is a bounded solution of the recurrence
-DLMF 28.2.19, then `z ↦ ∑ c_n e^{i(ν+2n)z}` is an entire solution of Mathieu's equation. -/
+/-- *Floquet solutions from the recurrence.* If {lean}`c` is a bounded solution of the recurrence
+DLMF 28.2.19, then $`z \mapsto \sum c_n e^{i(\nu+2n)z}` is an entire solution of Mathieu's equation.
+-/
 theorem IsMathieuRecurrence.isMathieuSolution_tsum (h : IsMathieuRecurrence a q ν c) {M : ℝ}
     (hM : ∀ n, ‖c n‖ ≤ M) :
     IsMathieuSolution a q fun z ↦ ∑' n, c n * cexp (I * (ν + 2 * n) * z) := by
@@ -246,10 +260,10 @@ theorem IsMathieuRecurrence.isMathieuSolution_tsum (h : IsMathieuRecurrence a q 
   have hcos := two_cos (2 * z)
   linear_combination h0 - q * (∑' n, c n * cexp (I * (ν + 2 * n) * z)) * hcos
 
-/-- **Quasi-periodicity of the series.** Shifting `z` by `π` multiplies
-`∑' n, c n * e^{i(ν+2n)z}` by `e^{iπν}`, for every `c : ℤ → ℂ`. Together with
-`TauCeti.IsMathieuRecurrence.isMathieuSolution_tsum`, this makes the series built from a bounded
-solution of the recurrence a Floquet solution with exponent `ν`. -/
+/-- *Quasi-periodicity of the series.* Shifting {lean}`z` by $`\pi` multiplies
+$`\sum'_n c(n) e^{i(\nu+2n)z}` by $`e^{i\pi\nu}`, for every $`c : \mathbb{Z} \to \mathbb{C}`.
+Together with {name}`TauCeti.IsMathieuRecurrence.isMathieuSolution_tsum`, this makes the series
+built from a bounded solution of the recurrence a Floquet solution with exponent {lean}`ν`. -/
 theorem tsum_mul_cexp_I_mul_add_pi (c : ℤ → ℂ) (ν z : ℂ) :
     ∑' n, c n * cexp (I * (ν + 2 * n) * (z + π)) =
       cexp (π * I * ν) * ∑' n, c n * cexp (I * (ν + 2 * n) * z) := by
@@ -263,8 +277,8 @@ end Series
 
 section Coefficients
 
-/-- The Fourier coefficients on `[0, π]` of `x ↦ e^{-iνx} f(x)` as integrals:
-the `n`-th one is `π⁻¹ ∫₀^π e^{-i(ν+2n)x} f(x) dx`. -/
+/-- The Fourier coefficients on $`[0, \pi]` of $`x \mapsto e^{-i\nu x} f(x)` as integrals:
+the {lean}`n`-th one is $`\pi^{-1} \int_0^\pi e^{-i(\nu+2n)x} f(x)\, dx`. -/
 private lemma fourierCoeffOn_eq (f : ℝ → ℂ) (ν : ℂ) (n : ℤ) :
     AddCircle.fourierCoeffOn Real.pi_pos (fun x : ℝ ↦ cexp (-(I * ν * x)) * f x) n =
       (π : ℂ)⁻¹ * ∫ x in (0 : ℝ)..π, cexp (-(I * (ν + 2 * n) * x)) * f x := by
@@ -280,8 +294,8 @@ private lemma fourierCoeffOn_eq (f : ℝ → ℂ) (ν : ℂ) (n : ℤ) :
   push_cast
   ring
 
-/-- **The coefficients of the series.** If `∑ ‖c_n‖ < ∞`, the `c_n` are the Fourier coefficients
-on `[0, π]` of `x ↦ e^{-iνx} ∑ c_n e^{i(ν+2n)x}`. -/
+/-- *The coefficients of the series.* If $`\sum \|c_n\| < \infty`, the $`c_n` are the Fourier
+coefficients on $`[0, \pi]` of $`x \mapsto e^{-i\nu x} \sum c_n e^{i(\nu+2n)x}`. -/
 theorem fourierCoeffOn_tsum_mul_cexp_I_mul (hc : Summable fun n ↦ ‖c n‖) (ν : ℂ) (m : ℤ) :
     AddCircle.fourierCoeffOn Real.pi_pos
       (fun x : ℝ ↦ cexp (-(I * ν * x)) * ∑' n, c n * cexp (I * (ν + 2 * n) * x)) m = c m := by
@@ -297,8 +311,8 @@ private lemma add_pi_eq (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) (z
   rw [hper]
   ring_nf
 
-/-- **Green's identity on a period.** For a Floquet solution `w` with exponent `ν` and
-`E(x) = e^{-i(ν+2n)x}`, `∫₀^π ((ν + 2n)² - a + 2q cos 2x) E(x) w(x) dx = 0`. -/
+/-- *Green's identity on a period.* For a Floquet solution {lean}`w` with exponent {lean}`ν` and
+$`E(x) = e^{-i(\nu+2n)x}`, $`\int_0^\pi ((\nu + 2n)^2 - a + 2q \cos 2x) E(x) w(x)\, dx = 0`. -/
 private lemma integral_mul_cexp_mul_eq_zero (hw : IsMathieuSolution a q w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) (n : ℤ) :
     ∫ x in (0 : ℝ)..π, ((ν + 2 * n) ^ 2 - a + 2 * q * cos (2 * x)) *
@@ -325,8 +339,9 @@ private lemma integral_mul_cexp_mul_eq_zero (hw : IsMathieuSolution a q w)
   simp only [ofReal_zero, mul_zero, neg_zero, exp_zero, mul_one, hw0, hdw]
   linear_combination (deriv w 0 + I * (ν + 2 * n) * w 0) * hμ
 
-/-- **The recurrence for the Fourier coefficients.** For a Floquet solution `w` with exponent `ν`,
-the Fourier coefficients on `[0, π]` of `x ↦ e^{-iνx} w(x)` solve the recurrence DLMF 28.2.19. -/
+/-- *The recurrence for the Fourier coefficients.* For a Floquet solution {lean}`w` with exponent
+{lean}`ν`, the Fourier coefficients on $`[0, \pi]` of $`x \mapsto e^{-i\nu x} w(x)` solve the
+recurrence DLMF 28.2.19. -/
 theorem IsMathieuSolution.isMathieuRecurrence_fourierCoeffOn (hw : IsMathieuSolution a q w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) :
     IsMathieuRecurrence a q ν
@@ -355,27 +370,27 @@ theorem IsMathieuSolution.isMathieuRecurrence_fourierCoeffOn (hw : IsMathieuSolu
   push_cast
   linear_combination (-(π : ℂ)⁻¹) * hG
 
-/-- **Decay of the Fourier coefficients of a Floquet solution.** For a Floquet solution `w` with
-exponent `ν`, the Fourier coefficients on `[0, π]` of `x ↦ e^{-iνx} w(x)` decay faster than every
-geometric sequence. -/
+/-- *Decay of the Fourier coefficients of a Floquet solution.* For a Floquet solution {lean}`w` with
+exponent {lean}`ν`, the Fourier coefficients on $`[0, \pi]` of $`x \mapsto e^{-i\nu x} w(x)` decay
+faster than every geometric sequence. -/
 theorem IsMathieuSolution.superGeometricDecay_fourierCoeffOn (hw : IsMathieuSolution a q w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) :
     SuperGeometricDecay
       (AddCircle.fourierCoeffOn Real.pi_pos fun x : ℝ ↦ cexp (-(I * ν * x)) * w x) :=
   TauCeti.superGeometricDecay_fourierCoeffOn Real.pi_pos hw.differentiable (add_pi_eq hper)
 
-/-- **Summability of the Fourier coefficients** (DLMF 28.2.20). For a Floquet solution `w` with
-exponent `ν`, the Fourier coefficients on `[0, π]` of `x ↦ e^{-iνx} w(x)` are absolutely
-summable. -/
+/-- *Summability of the Fourier coefficients* (DLMF 28.2.20). For a Floquet solution {lean}`w` with
+exponent {lean}`ν`, the Fourier coefficients on $`[0, \pi]` of $`x \mapsto e^{-i\nu x} w(x)` are
+absolutely summable. -/
 theorem IsMathieuSolution.summable_norm_fourierCoeffOn (hw : IsMathieuSolution a q w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) :
     Summable fun n : ℤ ↦ ‖AddCircle.fourierCoeffOn Real.pi_pos
       (fun x : ℝ ↦ cexp (-(I * ν * x)) * w x) n‖ :=
   (hw.superGeometricDecay_fourierCoeffOn hper).summable_norm
 
-/-- **Fourier series of a Floquet solution** (DLMF 28.2.18–28.2.19). A Floquet solution `w` with
-exponent `ν` is the sum `w(z) = ∑ c_n e^{i(ν+2n)z}` for every `z ∈ ℂ`, where the `c_n` are the
-Fourier coefficients on `[0, π]` of `x ↦ e^{-iνx} w(x)`. -/
+/-- *Fourier series of a Floquet solution* (DLMF 28.2.18–28.2.19). A Floquet solution {lean}`w` with
+exponent {lean}`ν` is the sum $`w(z) = \sum c_n e^{i(\nu+2n)z}` for every $`z \in \mathbb{C}`, where
+the $`c_n` are the Fourier coefficients on $`[0, \pi]` of $`x \mapsto e^{-i\nu x} w(x)`. -/
 theorem IsMathieuSolution.hasSum_fourierCoeffOn_mul_cexp (hw : IsMathieuSolution a q w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) (z : ℂ) :
     HasSum (fun n : ℤ ↦ AddCircle.fourierCoeffOn Real.pi_pos
@@ -383,7 +398,7 @@ theorem IsMathieuSolution.hasSum_fourierCoeffOn_mul_cexp (hw : IsMathieuSolution
   simpa only [I_mul_add_intCast_mul_div_pi] using
     TauCeti.hasSum_fourierCoeffOn_mul_cexp Real.pi_pos hw.differentiable (add_pi_eq hper) z
 
-/-- The Fourier series of a Floquet solution converges absolutely at every `z ∈ ℂ`. -/
+/-- The Fourier series of a Floquet solution converges absolutely at every $`z \in \mathbb{C}`. -/
 theorem IsMathieuSolution.summable_norm_fourierCoeffOn_mul_cexp (hw : IsMathieuSolution a q w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) (z : ℂ) :
     Summable fun n : ℤ ↦ ‖AddCircle.fourierCoeffOn Real.pi_pos
@@ -391,7 +406,7 @@ theorem IsMathieuSolution.summable_norm_fourierCoeffOn_mul_cexp (hw : IsMathieuS
   simpa only [I_mul_add_intCast_mul] using
     (hw.superGeometricDecay_fourierCoeffOn hper).summable_norm_mul_cexp (I * ν) (2 * I) z
 
-/-- The Fourier series of a Floquet solution converges to it locally uniformly on `ℂ`. -/
+/-- The Fourier series of a Floquet solution converges to it locally uniformly on $`\mathbb{C}`. -/
 theorem IsMathieuSolution.tendstoLocallyUniformly_fourierCoeffOn_mul_cexp
     (hw : IsMathieuSolution a q w) (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) :
     TendstoLocallyUniformly (fun (s : Finset ℤ) (z : ℂ) ↦ ∑ n ∈ s,
@@ -402,10 +417,10 @@ theorem IsMathieuSolution.tendstoLocallyUniformly_fourierCoeffOn_mul_cexp
   simp only [I_mul_add_intCast_mul] at h
   rwa [funext fun z ↦ (hw.hasSum_fourierCoeffOn_mul_cexp hper z).tsum_eq] at h
 
-/-- **Floquet solutions and the recurrence** (DLMF 28.2.19–28.2.20). Mathieu's equation has a
-nontrivial solution with `w(z + π) = e^{iπν} w(z)` if and only if the recurrence
-`(a - (ν + 2n)²) c_n - q (c_{n-1} + c_{n+1}) = 0` has a nontrivial solution with
-`∑ ‖c_n‖ < ∞`. -/
+/-- *Floquet solutions and the recurrence* (DLMF 28.2.19–28.2.20). Mathieu's equation has a
+nontrivial solution with $`w(z + \pi) = e^{i\pi\nu} w(z)` if and only if the recurrence
+$`(a - (\nu + 2n)^2) c_n - q (c_{n-1} + c_{n+1}) = 0` has a nontrivial solution with
+$`\sum \|c_n\| < \infty`. -/
 theorem exists_mathieuFloquet_iff_exists_isMathieuRecurrence (a q ν : ℂ) :
     (∃ w, IsMathieuSolution a q w ∧ w ≠ 0 ∧ ∀ z, w (z + π) = cexp (π * I * ν) * w z) ↔
       ∃ c : ℤ → ℂ, IsMathieuRecurrence a q ν c ∧ c ≠ 0 ∧ Summable fun n ↦ ‖c n‖ := by

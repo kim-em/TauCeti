@@ -8,34 +8,41 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Moments.Basic
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Measure
 import TauCeti.RingTheory.Polynomial.Chebyshev.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial span of the Chebyshev modes
 
-This file connects the algebraic Chebyshev basis of `ℝ[X]` with the normalized Chebyshev
-functions in `L²(Polynomial.Chebyshev.measureT)`.  Evaluation followed by the canonical map into
-`L²` is bundled as a linear map.  Since every Chebyshev polynomial is a nonzero scalar multiple
-of its normalized mode, every polynomial evaluation belongs to the linear span of those modes.
+This file connects the algebraic Chebyshev basis of $`\mathbb{R}[X]` with the normalized Chebyshev
+functions in $`L^2` of {name}`Polynomial.Chebyshev.measureT`. Evaluation followed by the canonical
+map into $`L^2` is bundled as a linear map. Since every Chebyshev polynomial is a nonzero scalar
+multiple of its normalized mode, every polynomial evaluation belongs to the linear span of those
+modes.
 
 In the completeness argument for the Chebyshev Hilbert basis, it upgrades orthogonality against
 every Chebyshev mode to orthogonality against every polynomial.
 
 ## Main declarations
 
-* `TauCeti.polynomialEvalChebyshevLp`: polynomial evaluation, cast into any `[RCLike 𝕜]` scalar
-  field, as a linear map into `L²(Polynomial.Chebyshev.measureT)`.
-* `TauCeti.polynomialEvalChebyshevLp_mem_span`: every polynomial evaluation lies in the span of
-  the normalized Chebyshev modes.
-* `TauCeti.inner_polynomialEvalChebyshevLp_eq_zero`: orthogonality to all normalized modes implies
-  orthogonality to every polynomial evaluation.
-* `TauCeti.inner_polynomialEvalChebyshevLp`: the inner product against a polynomial evaluation is
-  the corresponding polynomial moment `∫ x, g x * q.eval x ∂measureT`.
-* `TauCeti.integral_polynomialEval_measureT_eq_zero`: orthogonality to all normalized modes makes
-  every polynomial moment vanish.
+* {name}`TauCeti.polynomialEvalChebyshevLp`: polynomial evaluation, cast into any
+  {forward_lean}`[RCLike 𝕜]` scalar field, as a linear map into $`L^2` of
+  {name}`Polynomial.Chebyshev.measureT`.
+* {forward}`TauCeti.polynomialEvalChebyshevLp_mem_span`: every polynomial evaluation lies in the
+  span of the normalized Chebyshev modes.
+* {forward}`TauCeti.inner_polynomialEvalChebyshevLp_eq_zero`: orthogonality to all normalized modes
+  implies orthogonality to every polynomial evaluation.
+* {forward}`TauCeti.inner_polynomialEvalChebyshevLp`: the inner product against a polynomial
+  evaluation is the corresponding polynomial moment
+  $`\int g(x)\, q(x)\, d\operatorname{measureT}(x)`.
+* {forward}`TauCeti.integral_polynomialEval_measureT_eq_zero`: orthogonality to all normalized modes
+  makes every polynomial moment vanish.
 
 The measure- and scalar-generic bundling of polynomial evaluation lives in
-`TauCeti.MeasureTheory.Function.PolynomialMemLp` as `polynomialEvalLp`; `polynomialEvalChebyshevLp`
-is its Chebyshev specialization.
+{module}`TauCeti.MeasureTheory.Function.PolynomialMemLp` as
+{forward_lean (ns := TauCeti)}`polynomialEvalLp`;
+{forward_lean (ns := TauCeti)}`polynomialEvalChebyshevLp` is its Chebyshev specialization.
 -/
 
 public section
@@ -44,8 +51,8 @@ namespace TauCeti
 
 open MeasureTheory Polynomial.Chebyshev
 
-/-- Under the polynomial-evaluation map, the `n`th Chebyshev polynomial is the square root of its
-squared norm times the normalized `n`th Chebyshev mode. -/
+/-- Under the polynomial-evaluation map, the {lean}`n`th Chebyshev polynomial is the square root of
+its squared norm times the normalized {lean}`n`th Chebyshev mode. -/
 lemma polynomialEvalChebyshevLp_T (𝕜 : Type*) [RCLike 𝕜] (n : ℕ) :
     polynomialEvalChebyshevLp 𝕜 (T ℝ n) =
       Real.sqrt (chebyshevTNormSq n) • normalizedChebyshevTLp 𝕜 n := by
@@ -60,7 +67,7 @@ lemma polynomialEvalChebyshevLp_T (𝕜 : Type*) [RCLike 𝕜] (n : ℕ) :
   congr 1
   field_simp [Real.sqrt_ne_zero'.mpr (chebyshevTNormSq_pos n)]
 
-/-- Every real polynomial evaluation in `L²(measureT)` belongs to the linear span of the
+/-- Every real polynomial evaluation in $`L^2` of {name}`measureT` belongs to the linear span of the
 normalized Chebyshev modes. -/
 theorem polynomialEvalChebyshevLp_mem_span (𝕜 : Type*) [RCLike 𝕜] (q : Polynomial ℝ) :
     polynomialEvalChebyshevLp 𝕜 q ∈
@@ -79,7 +86,7 @@ theorem polynomialEvalChebyshevLp_mem_span (𝕜 : Type*) [RCLike 𝕜] (q : Pol
   rw [chebyshevTBasis_apply, polynomialEvalChebyshevLp_T, algebra_compatible_smul 𝕜]
   exact S.smul_mem _ (Submodule.subset_span (Set.mem_range_self n))
 
-/-- A vector orthogonal to every normalized Chebyshev mode is orthogonal to the `L²` evaluation
+/-- A vector orthogonal to every normalized Chebyshev mode is orthogonal to the $`L^2` evaluation
 of every real polynomial.
 
 This is the abstract form used in the Chebyshev completeness argument: the algebraic Chebyshev
@@ -108,7 +115,7 @@ lemma inner_polynomialEvalChebyshevLp (g : Lp ℝ 2 Polynomial.Chebyshev.measure
   simp [RCLike.inner_apply, mul_comm]
 
 /-- A vector orthogonal to every normalized Chebyshev mode has vanishing polynomial moments: this
-is the concrete integral form of `inner_polynomialEvalChebyshevLp_eq_zero`. -/
+is the concrete integral form of {name}`inner_polynomialEvalChebyshevLp_eq_zero`. -/
 theorem integral_polynomialEval_measureT_eq_zero (g : Lp ℝ 2 Polynomial.Chebyshev.measureT)
     (hmode : ∀ n, inner ℝ g (normalizedChebyshevTLp ℝ n) = 0) (q : Polynomial ℝ) :
     ∫ x, g x * q.eval x ∂Polynomial.Chebyshev.measureT = 0 := by

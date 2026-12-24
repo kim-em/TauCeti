@@ -10,34 +10,38 @@ public import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dyadic samples and `Lᵠ(dt / t)` norms on `(0, 1]`
+# Dyadic samples and $`L^q(dt / t)` norms on $`(0, 1]`
 
-For a monotone `ω : ℝ → ℝ≥0∞`, every `s : ℝ` and every exponent `q`, the `Lᵠ(dt / t)` norm of
-`t ↦ t ^ (-s) ω(t)` on `(0, 1]` is comparable with the `ℓ^q` norm of the dyadic samples
-`(2 ^ (k s) ω(2 ^ (-k)))_k`, up to the factors `2 ^ |s|` and `(log 2) ^ (1 / q)` and the sample at
-`1`, which the integral does not see. This identifies the dyadic and the continuous forms of
-Besov-type quasi-norms built from a monotone modulus, in the whole range `0 < q ≤ ∞`.
+For a monotone $`\omega : \mathbb{R} \to \mathbb{R}\ge0\infty`, every $`s : \mathbb{R}` and every
+exponent $`q`, the $`L^q(dt / t)` norm of $`t \mapsto t^{-s} \omega(t)` on $`(0, 1]` is comparable
+with the $`\mathcal{l}^q` norm of the dyadic samples $`(2^{k s} \omega(2^{-k}))_k`, up to the
+factors $`2^{|s|}` and $`(\log 2)^{1 / q}` and the sample at $`1`, which the integral does not see.
+This identifies the dyadic and the continuous forms of Besov-type quasi-norms built from a monotone
+modulus, in the whole range $`0 < q \le \infty`.
 
-Up to the `dt / t`-null point `1`, the interval `(0, 1]` is the disjoint union of the dyadic
-intervals `[2 ^ (-(k + 1)), 2 ^ (-k))` (`TauCeti.iUnion_Ico_pow_succ_pow`). On the `k`-th of them
-`ω` lies between its samples at the two ends, and the weight `t ^ (-s)` is compared with its
-values at the two ends up to the factor `2 ^ |s|`
-(`TauCeti.rpow_neg_le_two_rpow_abs_mul_two_rpow_mul`,
-`TauCeti.two_rpow_add_one_mul_le_two_rpow_abs_mul_rpow_neg`). The two comparisons are then the
+Up to the $`dt / t`-null point $`1`, the interval $`(0, 1]` is the disjoint union of the dyadic
+intervals $`[2^{-(k + 1)}, 2^{-k})` ({name}`TauCeti.iUnion_Ico_pow_succ_pow`). On the $`k`-th of
+them $`\omega` lies between its samples at the two ends, and the weight $`t^{-s}` is compared with
+its values at the two ends up to the factor $`2^{|s|}`
+({name}`TauCeti.rpow_neg_le_two_rpow_abs_mul_two_rpow_mul`,
+{name}`TauCeti.two_rpow_add_one_mul_le_two_rpow_abs_mul_rpow_neg`). The two comparisons are then the
 geometric-interval estimates
-`TauCeti.eLpNorm_multHaar_restrict_iUnion_le_ofReal_rpow_mul_eLpNorm_count` and
-`TauCeti.ofReal_rpow_mul_eLpNorm_count_le_eLpNorm_multHaar` for the intervals
-`[c b ^ (μ j), c b ^ (μ j + |μ|))` with `b = 2`, `c = 1 / 2` and `μ = -1`.
+{name}`TauCeti.eLpNorm_multHaar_restrict_iUnion_le_ofReal_rpow_mul_eLpNorm_count` and
+{name}`TauCeti.ofReal_rpow_mul_eLpNorm_count_le_eLpNorm_multHaar` for the intervals
+$`[c b^{\mu j}, c b^{\mu j + |\mu|})` with $`b = 2`, $`c = 1 / 2` and $`\mu = -1`.
 
 ## Main declarations
 
-* `Monotone.eLpNorm_rpow_neg_mul_multHaar_le`: the `Lᵠ(dt / t)` norm on `(0, 1]` is bounded by
-  the `ℓ^q` norm of the dyadic samples.
-* `Monotone.ofReal_rpow_mul_eLpNorm_count_succ_le_eLpNorm_rpow_neg_mul_multHaar`: the `ℓ^q` norm
-  of the dyadic samples at `2 ^ (-(k + 1))`, `k ≥ 0`, is bounded by the `Lᵠ(dt / t)` norm on
-  `(0, 1]`.
+* {forward}`Monotone.eLpNorm_rpow_neg_mul_multHaar_le`: the $`L^q(dt / t)` norm on $`(0, 1]` is
+  bounded by the $`\mathcal{l}^q` norm of the dyadic samples.
+* {forward}`Monotone.ofReal_rpow_mul_eLpNorm_count_succ_le_eLpNorm_rpow_neg_mul_multHaar`: the
+  $`\mathcal{l}^q` norm of the dyadic samples at $`2^{-(k + 1)}`, $`k \ge 0`, is bounded by the
+  $`L^q(dt / t)` norm on $`(0, 1]`.
 -/
 
 public section
@@ -45,8 +49,8 @@ public section
 open MeasureTheory TauCeti Measure
 open scoped ENNReal
 
-/-- The comparisons of the weight `t ^ (-s)` on the dyadic interval `[2 ^ (-(k + 1)), 2 ^ (-k)]`
-with its values at the two ends, in `ℝ≥0∞`. -/
+/-- The comparisons of the weight $`t^{-s}` on the dyadic interval $`[2^{-(k + 1)}, 2^{-k}]`
+with its values at the two ends, in $`\mathbb{R}\ge0\infty`. -/
 private theorem ofReal_rpow_neg_le_two_rpow_abs_mul_and_le {k : ℕ} {t : ℝ}
     (ht : ((2 : ℝ) ^ (k + 1))⁻¹ ≤ t) (ht' : t ≤ ((2 : ℝ) ^ k)⁻¹) (s : ℝ) :
     ENNReal.ofReal (t ^ (-s)) ≤ 2 ^ |s| * 2 ^ ((k : ℝ) * s) ∧
@@ -57,8 +61,8 @@ private theorem ofReal_rpow_neg_le_two_rpow_abs_mul_and_le {k : ℕ} {t : ℝ}
   simp only [← ENNReal.ofReal_rpow_of_pos (two_pos : (0 : ℝ) < 2), ENNReal.ofReal_ofNat] at h₁ h₂
   exact ⟨h₁, h₂⟩
 
-/-- The intervals `[c b ^ (μ j), c b ^ (μ j + |μ|))` with `b = 2`, `c = 1 / 2` and `μ = -1` are the
-dyadic intervals `[2 ^ (-(j + 1)), 2 ^ (-j))`. -/
+/-- The intervals $`[c b^{\mu j}, c b^{\mu j + |\mu|})` with $`b = 2`, $`c = 1 / 2` and $`\mu = -1`
+are the dyadic intervals $`[2^{-(j + 1)}, 2^{-j})`. -/
 private theorem Ico_inv_two_mul_two_rpow (j : ℕ) :
     Set.Ico ((2 : ℝ)⁻¹ * 2 ^ (-1 * (j : ℝ))) (2⁻¹ * 2 ^ (-1 * (j : ℝ) + |(-1 : ℝ)|)) =
       Set.Ico ((2 ^ (j + 1))⁻¹) ((2 ^ j)⁻¹) := by
@@ -68,8 +72,9 @@ private theorem Ico_inv_two_mul_two_rpow (j : ℕ) :
   · ring
   · field_simp
 
-/-- Up to the null point `1`, the interval `(0, 1]` is the union of the dyadic intervals, written
-as the intervals `[c b ^ (μ j), c b ^ (μ j + |μ|))` with `b = 2`, `c = 1 / 2` and `μ = -1`. -/
+/-- Up to the null point $`1`, the interval $`(0, 1]` is the union of the dyadic intervals, written
+as the intervals $`[c b^{\mu j}, c b^{\mu j + |\mu|})` with $`b = 2`, $`c = 1 / 2` and $`\mu = -1`.
+-/
 private theorem multHaar_restrict_Ioc_zero_one_eq :
     multHaar.restrict (Set.Ioc (0 : ℝ) 1) = multHaar.restrict (⋃ j : ℕ,
       Set.Ico ((2 : ℝ)⁻¹ * 2 ^ (-1 * (j : ℝ))) (2⁻¹ * 2 ^ (-1 * (j : ℝ) + |(-1 : ℝ)|))) := by
@@ -77,10 +82,11 @@ private theorem multHaar_restrict_Ioc_zero_one_eq :
     iUnion_Ico_pow_succ_pow (by norm_num : (0 : ℝ) < 2⁻¹) (by norm_num)]
   exact Measure.restrict_congr_set Ioo_ae_eq_Ioc.symm
 
-/-- **Dyadic samples bound `Lᵠ(dt / t)` norms**: for a monotone `ω : ℝ → ℝ≥0∞`, `s : ℝ` and every
-exponent `q`, the `Lᵠ(dt / t)` norm of `t ↦ t ^ (-s) ω(t)` on `(0, 1]` is at most
-`2 ^ |s| (log 2) ^ (1 / q)` times the `ℓ^q` norm of the dyadic samples `(2 ^ (k s) ω(2 ^ (-k)))_k`,
-written as an `Lᵠ` seminorm for the counting measure. -/
+/-- *Dyadic samples bound $`L^q(dt / t)` norms*: for a monotone
+$`\omega : \mathbb{R} \to \mathbb{R}\ge0\infty`, $`s : \mathbb{R}` and every exponent {lean}`q`, the
+$`L^q(dt / t)` norm of $`t \mapsto t^{-s} \omega(t)` on $`(0, 1]` is at most
+$`2^{|s|} (\log 2)^{1 / q}` times the $`\mathcal{l}^q` norm of the dyadic samples
+$`(2^{k s} \omega(2^{-k}))_k`, written as an $`L^q` seminorm for the counting measure. -/
 theorem Monotone.eLpNorm_rpow_neg_mul_multHaar_le {ω : ℝ → ℝ≥0∞} (hω : Monotone ω) (s : ℝ)
     (q : ℝ≥0∞) :
     eLpNorm (fun t ↦ ENNReal.ofReal (t ^ (-s)) * ω t) q (multHaar.restrict (Set.Ioc 0 1)) ≤
@@ -101,11 +107,12 @@ theorem Monotone.eLpNorm_rpow_neg_mul_multHaar_le {ω : ℝ → ℝ≥0∞} (hω
         rw [eLpNorm_const_mul_ennreal .of_discrete, abs_neg, abs_one, one_mul]
         ring
 
-/-- **`Lᵠ(dt / t)` norms bound dyadic samples**: for a monotone `ω : ℝ → ℝ≥0∞`, `s : ℝ` and every
-exponent `q`, the `ℓ^q` norm of the dyadic samples `(2 ^ ((k + 1) s) ω(2 ^ (-(k + 1))))_k`, written
-as an `Lᵠ` seminorm for the counting measure, is at most `2 ^ |s| (log 2) ^ (-1 / q)` times the
-`Lᵠ(dt / t)` norm of `t ↦ t ^ (-s) ω(t)` on `(0, 1]`. The sample at `1` is not controlled by the
-integral. -/
+/-- *$`L^q(dt / t)` norms bound dyadic samples*: for a monotone
+$`\omega : \mathbb{R} \to \mathbb{R}\ge0\infty`, $`s : \mathbb{R}` and every exponent {lean}`q`, the
+$`\mathcal{l}^q` norm of the dyadic samples $`(2^{(k + 1) s} \omega(2^{-(k + 1)}))_k`, written as an
+$`L^q` seminorm for the counting measure, is at most $`2^{|s|} (\log 2)^{-1 / q}` times the
+$`L^q(dt / t)` norm of $`t \mapsto t^{-s} \omega(t)` on $`(0, 1]`. The sample at $`1` is not
+controlled by the integral. -/
 theorem Monotone.ofReal_rpow_mul_eLpNorm_count_succ_le_eLpNorm_rpow_neg_mul_multHaar
     {ω : ℝ → ℝ≥0∞} (hω : Monotone ω) (s : ℝ) (q : ℝ≥0∞) :
     ENNReal.ofReal (Real.log 2) ^ q.toReal⁻¹ *

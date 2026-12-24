@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.HopfAlgebra.Integral
 public import TauCeti.Analysis.StarAlgebra.GNS.Basic
 
+set_option doc.verso true
+
 /-!
 # Faithfulness of positive invariant Hopf integrals
 
@@ -16,18 +18,20 @@ Either left or right invariance suffices: positivity turns a null vector into a 
 vector for the multiplication pairing, and algebraic faithfulness of invariant integrals
 then makes it zero. Consequently the functional is strictly positive on every nonzero
 square, and its algebraic GNS class map and representation are injective. These consequences
-follow from the general results in `GNS.Basic`: compose either null-space theorem below with
-`apply_star_mul_self_pos_of_nullSubmodule_eq_bot`, `classMap_injective_iff`, and
-`representation_injective_of_classMap_injective`.
+follow from the general results in {module}`TauCeti.Analysis.StarAlgebra.GNS.Basic`: compose
+either null-space theorem below with
+{name (full := TauCeti.StarPositiveFunctional.apply_star_mul_self_pos_of_nullSubmodule_eq_bot)}`apply_star_mul_self_pos_of_nullSubmodule_eq_bot`,
+{name (full := TauCeti.StarPositiveFunctional.classMap_injective_iff)}`classMap_injective_iff`, and
+{name (full := TauCeti.StarPositiveFunctional.representation_injective_of_classMap_injective)}`representation_injective_of_classMap_injective`.
 
 No norm, finite dimension, normalization, or compatibility between star and coproduct is
 needed. In particular, the representation here is by algebraic endomorphisms, not asserted
 to be bounded. These results supply the faithful inner product needed before algebraic
-unitarization and construction of C*-completions.
+unitarization and construction of C\*-completions.
 
 ## References
 
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, Proposition 2.2.4 and
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, Proposition 2.2.4 and
   Remark 2.2.2(iv)(c), for algebraic faithfulness and its positive-integral consequence.
 -/
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear asymptotics of monotone functions
@@ -20,15 +23,16 @@ coordinates, without imposing continuity of their paths. For a monotone natural-
 sequence, the average of its successive differences has the same limit as its ratio
 to the index, regardless of its initial value.
 
-A sequence of monotone functions whose increase over intervals `[σ k, σ' k]` is bounded has, once
-the lengths of these intervals tend to infinity, subintervals whose lengths also tend to infinity
-and over which the increase tends to zero
-(`TauCeti.exists_tendsto_sub_nhds_zero_of_monotone_of_tendsto_sub_atTop`). Cut `[σ k, σ' k]` into
-`N k` intervals of equal length: their increases add up to at most the bound, so one of them
-increases by at most the bound divided by `N k`. Taking `N k` of the order of the square root of the
-length makes both the number and the length of the pieces tend to infinity. In Floer theory the
-functions are the actions of the loops of a sequence of Floer trajectories, whose increase over an
-interval is the energy there, and the subintervals are necks of vanishing energy.
+A sequence of monotone functions whose increase over intervals $`[\sigma k, \sigma' k]` is bounded
+has, once the lengths of these intervals tend to infinity, subintervals whose lengths also tend to
+infinity and over which the increase tends to zero
+({forward}`TauCeti.exists_tendsto_sub_nhds_zero_of_monotone_of_tendsto_sub_atTop`). Cut
+$`[\sigma k, \sigma' k]` into $`N k` intervals of equal length: their increases add up to at most
+the bound, so one of them increases by at most the bound divided by $`N k`. Taking $`N k` of the
+order of the square root of the length makes both the number and the length of the pieces tend to
+infinity. In Floer theory the functions are the actions of the loops of a sequence of Floer
+trajectories, whose increase over an interval is the energy there, and the subintervals are necks of
+vanishing energy.
 -/
 
 public section
@@ -94,11 +98,11 @@ end Monotone
 
 namespace TauCeti
 
-/-- **Long windows of small increase.** Let `f k` be monotone functions whose increase over the
-interval `[σ k, σ' k]` is at most `C`. If the lengths `σ' k - σ k` tend to infinity, there are
-subintervals `[τ k - ℓ k, τ k + ℓ k]` of `[σ k, σ' k]`, eventually, whose half-lengths `ℓ k` tend to
-infinity while the increase `f k (τ k + ℓ k) - f k (τ k - ℓ k)` of `f k` over them tends to
-zero. -/
+/-- *Long windows of small increase.* Let $`f k` be monotone functions whose increase over the
+interval $`[\sigma k, \sigma' k]` is at most {lean}`C`. If the lengths $`\sigma' k - \sigma k` tend
+to infinity, there are subintervals $`[\tau k - \mathcal{l} k, \tau k + \mathcal{l} k]` of
+$`[\sigma k, \sigma' k]`, eventually, whose half-lengths $`\mathcal{l} k` tend to infinity while the
+increase $`f k (\tau k + \ell k) - f k (\tau k - \ell k)` of $`f k` over them tends to zero. -/
 theorem exists_tendsto_sub_nhds_zero_of_monotone_of_tendsto_sub_atTop {f : ℕ → ℝ → ℝ}
     (hf : ∀ k, Monotone (f k)) {C : ℝ} {σ σ' : ℕ → ℝ} (hC : ∀ k, f k (σ' k) - f k (σ k) ≤ C)
     (hσ : Tendsto (fun k ↦ σ' k - σ k) atTop atTop) :

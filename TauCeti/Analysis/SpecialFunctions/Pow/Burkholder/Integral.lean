@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Integrals.Osekowski
 public import TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.Majorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin representations of the radial Burkholder function
 
-For `1 < p < 2` and `2 < p`, the radial function `burkholderU` is a positive multiple
-of the Mellin integral of Osękowski's rescaled kernel. The exact normalization factors
-connect scalar kernel integrals to the concavity and supporting bounds used in
-Hilbert-space differential subordination. Both formulas hold for real `x`, `y` with
-`0 ≤ x + y`; absolute convergence is supplied by
-`integrableOn_rpow_mul_osekKernel_div`.
+For $`1 < p < 2` and $`2 < p`, the radial function {forward_lean (ns := TauCeti)}`burkholderU` is a
+positive multiple of the Mellin integral of Osękowski's rescaled kernel. The exact normalization
+factors connect scalar kernel integrals to the concavity and supporting bounds used in Hilbert-space
+differential subordination. Both formulas hold for real $`x`, $`y` with $`0 \le x + y`; absolute
+convergence is supplied by
+{name (full := TauCeti.integrableOn_rpow_mul_osekKernel_div)}`integrableOn_rpow_mul_osekKernel_div`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, Propositions 4.5.19–4.5.22.
-* A. Osękowski, *Sharp Martingale and Semimartingale Inequalities*, Birkhäuser, 2012.
+* A. Osękowski, _Sharp Martingale and Semimartingale Inequalities_, Birkhäuser, 2012.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace TauCeti
 
 open Set MeasureTheory
 
-/-- For `1 < p < 2` and real `x`, `y` with `0 ≤ x + y`, the radial Burkholder
+/-- For $`1 < p < 2` and real {lean}`x`, {lean}`y` with $`0 \le x + y`, the radial Burkholder
 function is a positive multiple of the Mellin integral of the lower kernel. -/
 theorem burkholderU_eq_mul_integral_of_lt_two {p x y : ℝ} (hp : 1 < p) (h₂ : p < 2)
     (hxy : 0 ≤ x + y) :
@@ -47,7 +50,7 @@ theorem burkholderU_eq_mul_integral_of_lt_two {p x y : ℝ} (hp : 1 < p) (h₂ :
   rw [hshift, Real.rpow_add_one hp₀.ne']
   field_simp [hp₀.ne', hp₁.ne', hp₂.ne']
 
-/-- For `2 < p` and real `x`, `y` with `0 ≤ x + y`, the radial Burkholder function
+/-- For $`2 < p` and real {lean}`x`, {lean}`y` with $`0 \le x + y`, the radial Burkholder function
 is a positive multiple of the Mellin integral of the upper kernel. -/
 theorem burkholderU_eq_mul_integral_of_gt_two {p x y : ℝ} (hp : 2 < p) (hxy : 0 ≤ x + y) :
     burkholderU p x y = p ^ (3 - p) * (p - 1) ^ p * (p - 2) / 2 *

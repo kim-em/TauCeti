@@ -11,13 +11,15 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # Taylor coefficients of finite products of principal powers
 
-For `q(w) = ∏ i, (1 - a i * w) ^ e i`, each base is one at zero, so the principal
-powers are holomorphic there. If `A = ∑ i, e i * a i` and `B = ∑ i, e i * a i ^ 2`,
-then `q'(0) = -A` and `q''(0) = A ^ 2 - B`. The quadratic remainder after subtracting
-`1 - A * w`, divided by `w ^ 2`, therefore tends to `(A ^ 2 - B) / 2`.
+For $`q(w) = \prod_i (1 - a(i) \cdot w)^{e(i)}`, each base is one at zero, so the principal
+powers are holomorphic there. If $`A = \sum_i e(i) \cdot a(i)` and $`B = \sum_i e(i) \cdot a(i)^2`,
+then $`q'(0) = -A` and $`q''(0) = A^2 - B`. The quadratic remainder after subtracting
+$`1 - A \cdot w`, divided by $`w^2`, therefore tends to $`(A^2 - B) / 2`.
 These coefficients occur in the reciprocal-coordinate expansion of Schwarz–Christoffel integrands.
 -/
 

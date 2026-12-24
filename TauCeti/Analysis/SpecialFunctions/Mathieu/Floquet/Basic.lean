@@ -14,61 +14,72 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import TauCeti.Analysis.SpecialFunctions.Mathieu.Translations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Floquet's theorem and the characteristic exponents of Mathieu's equation
 
-The coefficient `a - 2q cos 2z` of Mathieu's equation has period `π`, so the translate by `π` of a
-solution is a solution. A solution `w` with `w(z + π) = e^{iπν} w(z)` for some `ν ∈ ℂ` is a
-*Floquet solution* with respect to `ν` (DLMF 28.2.14). The translation by `π` acts on the Cauchy
-data `(w(0), w'(0))` of the solutions through the matrix
+The coefficient $`a - 2q \cos 2z` of Mathieu's equation has period $`\pi`, so the translate by
+$`\pi` of a solution is a solution. A solution $`w` with $`w(z + \pi) = e^{i\pi\nu} w(z)` for some
+$`\nu \in \mathbb{C}` is a _Floquet solution_ with respect to $`\nu` (DLMF 28.2.14). The translation
+by $`\pi` acts on the Cauchy data $`(w(0), w'(0))` of the solutions through the matrix
 
-  `M = [[w_I(π), w_II(π)], [w_I'(π), w_II'(π)]]`
+  $`M = \begin{pmatrix} w_I(\pi) & w_{II}(\pi) \\ w_I'(\pi) & w_{II}'(\pi) \end{pmatrix}`
 
-of DLMF 28.2.15 (`TauCeti.mathieuMonodromy`), whose determinant is the Wronskian `1` of the basic
-solutions and whose trace is `w_I(π) + w_II'(π) = 2 w_I(π)` (DLMF 28.2.9). So the Floquet solutions
-with respect to `ν` are governed by the characteristic equation `cos πν = w_I(π; a, q)`
-(DLMF 28.2.16), whose solutions `ν` are the *characteristic exponents*.
+of DLMF 28.2.15 ({forward}`TauCeti.mathieuMonodromy`), whose determinant is the Wronskian $`1` of
+the basic solutions and whose trace is $`w_I(\pi) + w_{II}'(\pi) = 2 w_I(\pi)` (DLMF 28.2.9). So the
+Floquet solutions with respect to $`\nu` are governed by the characteristic equation
+$`\cos \pi\nu = w_I(\pi; a, q)` (DLMF 28.2.16), whose solutions $`\nu` are the _characteristic
+exponents_.
 
 ## Main results
 
-* `TauCeti.det_mathieuMonodromy`, `TauCeti.trace_mathieuMonodromy`,
-  `TauCeti.charpoly_mathieuMonodromy`, `TauCeti.mem_spectrum_mathieuMonodromy_iff`: `det M = 1` and
-  `tr M = 2 w_I(π)`, so the eigenvalues of `M` are the roots of `ρ² - 2 w_I(π) ρ + 1`.
-* `TauCeti.IsMathieuSolution.mathieuMonodromy_mulVec`: `M` maps the Cauchy data of a solution at
-  `0` to those at `π`; `TauCeti.IsMathieuSolution.forall_add_pi_eq_mul_iff_mulVec`: a solution
-  has `w(z + π) = ρ w(z)` iff its Cauchy data at `0` satisfy the eigenvector equation of `M` for
-  `ρ`; `TauCeti.IsMathieuSolution.eq_zero_iff`: a solution vanishes iff its Cauchy data at `0` do.
-* `TauCeti.exists_mathieuSolution_forall_add_pi_eq_mul_iff`: a nontrivial solution with
-  `w(z + π) = ρ w(z)` exists iff `ρ² - 2 w_I(π) ρ + 1 = 0`.
-* `TauCeti.exists_mathieuFloquet_iff` (DLMF 28.2.14–28.2.16): a nontrivial solution with
-  `w(z + π) = e^{iπν} w(z)` exists iff `cos πν = w_I(π; a, q)`, and
-  `TauCeti.exists_mathieuFloquet_iff_mem_spectrum`: iff `e^{iπν}` is an eigenvalue of `M`.
-* `TauCeti.exists_re_mem_Icc_forall_cos_pi_mul_eq_mathieuWI_pi_iff`: the characteristic exponents
-  are the numbers `±ν₀ + 2n`, `n ∈ ℤ`, for some `ν₀` with `0 ≤ Re ν₀ ≤ 1`, and
-  `TauCeti.analyticOrderAt_cos_pi_mul_sub_mathieuWI_pi_eq_two_iff`: a characteristic exponent `ν`
-  is a double root of the characteristic equation iff `ν ∈ ℤ` (otherwise it is a simple root, by
-  `Complex.analyticOrderAt_cos_pi_mul_sub_of_forall_ne`).
-* `TauCeti.IsMathieuSolution.add_pi_add_sub_pi` (DLMF 28.2.17): every solution satisfies
-  `w(z + π) + w(z - π) = 2 w_I(π) w(z)`, that is `2 cos(πν) w(z)` for a characteristic exponent
-  `ν`; `TauCeti.IsMathieuSolution.floquet_or`: for a characteristic exponent `ν`, every solution
-  `w` is a Floquet solution with respect to `ν`, or `w(z + π) - e^{iπν} w(z)` is a nontrivial
-  Floquet solution with respect to `-ν`.
+* {forward}`TauCeti.det_mathieuMonodromy`, {forward}`TauCeti.trace_mathieuMonodromy`,
+  {forward}`TauCeti.charpoly_mathieuMonodromy`,
+  {forward}`TauCeti.mem_spectrum_mathieuMonodromy_iff`: $`\det M = 1` and $`tr M = 2 w_I(\pi)`, so
+  the eigenvalues of $`M` are the roots of $`\rho^2 - 2 w_I(\pi) \rho + 1`.
+* {forward}`TauCeti.IsMathieuSolution.mathieuMonodromy_mulVec`: $`M` maps the Cauchy data of a
+  solution at $`0` to those at $`\pi`;
+  {forward}`TauCeti.IsMathieuSolution.forall_add_pi_eq_mul_iff_mulVec`: a solution has
+  $`w(z + \pi) = \rho w(z)` iff its Cauchy data at $`0` satisfy the eigenvector equation of $`M` for
+  $`\rho`; {forward}`TauCeti.IsMathieuSolution.eq_zero_iff`: a solution vanishes iff its Cauchy data
+  at $`0` do.
+* {forward}`TauCeti.exists_mathieuSolution_forall_add_pi_eq_mul_iff`: a nontrivial solution with
+  $`w(z + \pi) = \rho w(z)` exists iff $`\rho^2 - 2 w_I(\pi) \rho + 1 = 0`.
+* {forward}`TauCeti.exists_mathieuFloquet_iff` (DLMF 28.2.14–28.2.16): a nontrivial solution with
+  $`w(z + \pi) = e^{i\pi\nu} w(z)` exists iff $`\cos \pi\nu = w_I(\pi; a, q)`, and
+  {forward}`TauCeti.exists_mathieuFloquet_iff_mem_spectrum`: iff $`e^{i\pi\nu}` is an eigenvalue of
+  $`M`.
+* {forward}`TauCeti.exists_re_mem_Icc_forall_cos_pi_mul_eq_mathieuWI_pi_iff`: the characteristic
+  exponents are the numbers $`\pm\nu_0 + 2n`, $`n \in \mathbb{Z}`, for some $`\nu_0` with
+  $`0 \le \operatorname{Re} \nu_0 \le 1`, and
+  {forward}`TauCeti.analyticOrderAt_cos_pi_mul_sub_mathieuWI_pi_eq_two_iff`: a characteristic
+  exponent $`\nu` is a double root of the characteristic equation iff $`\nu \in \mathbb{Z}`
+  (otherwise it is a simple root, by {name}`Complex.analyticOrderAt_cos_pi_mul_sub_of_forall_ne`).
+* {forward}`TauCeti.IsMathieuSolution.add_pi_add_sub_pi` (DLMF 28.2.17): every solution satisfies
+  $`w(z + \pi) + w(z - \pi) = 2 w_I(\pi) w(z)`, that is $`2 \cos(\pi\nu) w(z)` for a characteristic
+  exponent $`\nu`; {forward}`TauCeti.IsMathieuSolution.floquet_or`: for a characteristic exponent
+  $`\nu`, every solution $`w` is a Floquet solution with respect to $`\nu`, or
+  $`w(z + \pi) - e^{i\pi\nu} w(z)` is a nontrivial Floquet solution with respect to $`-\nu`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §§19.4, 19.41, pp. 412–414.
-* *NIST Digital Library of Mathematical Functions*, equations 28.2.14–28.2.17,
-  <https://dlmf.nist.gov/28.2>.
+* _NIST Digital Library of Mathematical Functions_, equations 28.2.14–28.2.17,
+  {url}`https://dlmf.nist.gov/28.2`.
 
 The Floquet theorem, the characteristic equation, the connection formula and the dichotomy are
-adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-`DLMF/Mathieu/Basic/Floquet.lean` (`DLMF.Mathieu.exists_isFloquetSolution_iff`,
-`exists_isFloquetSolution_iff_charExp`, `IsMathieuSolution.add_pi_add_sub_pi`,
-`IsMathieuSolution.isFloquet_or`), and the description of the characteristic exponents from
-`DLMF/Mathieu/Properties/FloquetExponents.lean` (`DLMF.Mathieu.isMathieuCharExp_iff`,
-`re_arccosPrincipal_mathieuWI_div_pi_mem`, `isMathieuCharExp_double_iff`) of the same project.
+adapted from B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), the file DLMF/Mathieu/Basic/Floquet.lean (the
+source's Floquet theorem, its characteristic-exponent form,
+{forward (full := TauCeti.IsMathieuSolution.add_pi_add_sub_pi)}`IsMathieuSolution.add_pi_add_sub_pi`,
+the source's Floquet dichotomy), and the description of the characteristic exponents from the file
+DLMF/Mathieu/Properties/FloquetExponents.lean (its description of the characteristic exponents
+through the principal exponent, its bound on the real part of the principal exponent, its criterion
+for double exponents) of the same project.
 -/
 
 public section
@@ -80,31 +91,32 @@ namespace TauCeti
 
 variable {a q : ℂ} {w : ℂ → ℂ}
 
-/-! ### The matrix of the translation by `π` -/
+/-! ### The matrix of the translation by $`\pi` -/
 
 section Monodromy
 
-/-- The matrix `M = [[w_I(π), w_II(π)], [w_I'(π), w_II'(π)]]` of Mathieu's equation
-(DLMF 28.2.15). It maps the Cauchy data at `0` of a solution to its Cauchy data at `π`
-(`TauCeti.IsMathieuSolution.mathieuMonodromy_mulVec`). -/
+/-- The matrix
+$`M = \begin{pmatrix} w_I(\pi) & w_{II}(\pi) \\ w_I'(\pi) & w_{II}'(\pi) \end{pmatrix}` of Mathieu's
+equation (DLMF 28.2.15). It maps the Cauchy data at $`0` of a solution to its Cauchy data at $`\pi`
+({forward}`TauCeti.IsMathieuSolution.mathieuMonodromy_mulVec`). -/
 noncomputable def mathieuMonodromy (a q : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![mathieuWI a q π, mathieuWII a q π; deriv (mathieuWI a q) π, deriv (mathieuWII a q) π]
 
 variable (a q) in
-/-- Definition of `TauCeti.mathieuMonodromy`. -/
+/-- Definition of {name}`TauCeti.mathieuMonodromy`. -/
 theorem mathieuMonodromy_def :
     mathieuMonodromy a q =
       !![mathieuWI a q π, mathieuWII a q π; deriv (mathieuWI a q) π, deriv (mathieuWII a q) π] :=
   (rfl)
 
 variable (a q) in
-/-- The trace of the matrix 28.2.15 is `w_I(π) + w_II'(π) = 2 w_I(π)`. -/
+/-- The trace of the matrix 28.2.15 is $`w_I(\pi) + w_{II}'(\pi) = 2 w_I(\pi)`. -/
 @[simp]
 theorem trace_mathieuMonodromy : (mathieuMonodromy a q).trace = 2 * mathieuWI a q π := by
   rw [mathieuMonodromy_def, trace_fin_two_of, ← mathieuWI_pi_eq_deriv_mathieuWII_pi, two_mul]
 
 variable (a q) in
-/-- `det (M - μ I) = μ² - 2 w_I(π) μ + 1` for the matrix 28.2.15. -/
+/-- $`\det(M - \mu(I)) = \mu^2 - 2 w_I(\pi) \mu + 1` for the matrix 28.2.15. -/
 theorem det_mathieuMonodromy_sub_smul (μ : ℂ) :
     (mathieuMonodromy a q - μ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det =
       μ ^ 2 - 2 * mathieuWI a q π * μ + 1 := by
@@ -119,26 +131,26 @@ theorem det_mathieuMonodromy_sub_smul (μ : ℂ) :
     μ * mathieuWI_pi_eq_deriv_mathieuWII_pi a q
 
 variable (a q) in
-/-- The determinant of the matrix 28.2.15 is the Wronskian `1` of the basic solutions. -/
+/-- The determinant of the matrix 28.2.15 is the Wronskian $`1` of the basic solutions. -/
 @[simp]
 theorem det_mathieuMonodromy : (mathieuMonodromy a q).det = 1 := by
   simpa using det_mathieuMonodromy_sub_smul a q 0
 
 variable (a q) in
-/-- The characteristic polynomial of the matrix 28.2.15 is `X² - 2 w_I(π) X + 1`. -/
+/-- The characteristic polynomial of the matrix 28.2.15 is $`X^2 - 2 w_I(\pi) X + 1`. -/
 theorem charpoly_mathieuMonodromy :
     (mathieuMonodromy a q).charpoly = X ^ 2 - C (2 * mathieuWI a q π) * X + 1 := by
   rw [charpoly_fin_two, trace_mathieuMonodromy, det_mathieuMonodromy, map_one]
 
 variable (a q) in
-/-- The eigenvalues of the matrix 28.2.15 are the roots of `ρ² - 2 w_I(π) ρ + 1`. -/
+/-- The eigenvalues of the matrix 28.2.15 are the roots of $`\rho^2 - 2 w_I(\pi) \rho + 1`. -/
 theorem mem_spectrum_mathieuMonodromy_iff {ρ : ℂ} :
     ρ ∈ spectrum ℂ (mathieuMonodromy a q) ↔ ρ ^ 2 - 2 * mathieuWI a q π * ρ + 1 = 0 := by
   rw [mem_spectrum_iff_isRoot_charpoly, charpoly_mathieuMonodromy, IsRoot.def]
   simp
 
-/-- The matrix 28.2.15 maps the Cauchy data `(w(0), w'(0))` of a solution of Mathieu's equation
-to its Cauchy data `(w(π), w'(π))`. -/
+/-- The matrix 28.2.15 maps the Cauchy data $`(w(0), w'(0))` of a solution of Mathieu's equation
+to its Cauchy data $`(w(\pi), w'(\pi))`. -/
 theorem IsMathieuSolution.mathieuMonodromy_mulVec (hw : IsMathieuSolution a q w) :
     mathieuMonodromy a q *ᵥ ![w 0, deriv w 0] = ![w π, deriv w π] := by
   ext i
@@ -152,7 +164,7 @@ end Monodromy
 
 section Floquet
 
-/-- A solution of Mathieu's equation is zero iff its Cauchy data at `0` vanish. -/
+/-- A solution of Mathieu's equation is zero iff its Cauchy data at $`0` vanish. -/
 theorem IsMathieuSolution.eq_zero_iff (hw : IsMathieuSolution a q w) :
     w = 0 ↔ ![w 0, deriv w 0] = 0 := by
   refine ⟨fun h ↦ by simp [h], fun h ↦ funext fun z ↦ ?_⟩
@@ -160,8 +172,8 @@ theorem IsMathieuSolution.eq_zero_iff (hw : IsMathieuSolution a q w) :
   have h1 : deriv w 0 = 0 := by simpa using congrFun h 1
   simp [hw.eq_add z, h0, h1]
 
-/-- A solution of Mathieu's equation satisfies `w(z + π) = ρ w(z)` for all `z` iff its Cauchy data
-at `0` satisfy the eigenvector equation of the matrix 28.2.15 for `ρ`. -/
+/-- A solution of Mathieu's equation satisfies $`w(z + \pi) = \rho w(z)` for all $`z` iff its Cauchy
+data at $`0` satisfy the eigenvector equation of the matrix 28.2.15 for {lean}`ρ`. -/
 theorem IsMathieuSolution.forall_add_pi_eq_mul_iff_mulVec (hw : IsMathieuSolution a q w)
     (ρ : ℂ) :
     (∀ z, w (z + π) = ρ * w z) ↔
@@ -184,8 +196,8 @@ theorem IsMathieuSolution.forall_add_pi_eq_mul_iff_mulVec (hw : IsMathieuSolutio
           simpa using h1)
     simpa using congrFun key z
 
-/-- **Multipliers of Mathieu's equation.** There is a nontrivial solution with
-`w(z + π) = ρ w(z)` iff `ρ² - 2 w_I(π) ρ + 1 = 0`. -/
+/-- *Multipliers of Mathieu's equation.* There is a nontrivial solution with
+$`w(z + \pi) = \rho w(z)` iff $`\rho^2 - 2 w_I(\pi) \rho + 1 = 0`. -/
 theorem exists_mathieuSolution_forall_add_pi_eq_mul_iff (a q ρ : ℂ) :
     (∃ w, IsMathieuSolution a q w ∧ w ≠ 0 ∧ ∀ z, w (z + π) = ρ * w z) ↔
       ρ ^ 2 - 2 * mathieuWI a q π * ρ + 1 = 0 := by
@@ -206,8 +218,9 @@ theorem exists_mathieuSolution_forall_add_pi_eq_mul_iff (a q ρ : ℂ) :
     · rw [sub_mulVec, smul_mulVec, one_mulVec, sub_eq_zero] at hd
       rwa [hdata]
 
-/-- **Floquet's theorem for Mathieu's equation** (DLMF 28.2.14–28.2.16). For `ν ∈ ℂ` there is a
-nontrivial solution with `w(z + π) = e^{iπν} w(z)` iff `cos πν = w_I(π; a, q)`. -/
+/-- *Floquet's theorem for Mathieu's equation* (DLMF 28.2.14–28.2.16). For $`\nu \in \mathbb{C}`
+there is a nontrivial solution with $`w(z + \pi) = e^{i\pi\nu} w(z)` iff
+$`\cos \pi\nu = w_I(\pi; a, q)`. -/
 theorem exists_mathieuFloquet_iff (a q ν : ℂ) :
     (∃ w, IsMathieuSolution a q w ∧ w ≠ 0 ∧ ∀ z, w (z + π) = cexp (π * I * ν) * w z) ↔
       Complex.cos (π * ν) = mathieuWI a q π := by
@@ -215,8 +228,9 @@ theorem exists_mathieuFloquet_iff (a q ν : ℂ) :
   simpa only [mul_right_comm _ I] using
     (Complex.cos_eq_iff_quadratic (z := π * ν) (w := mathieuWI a q π)).symm
 
-/-- **Floquet's theorem, matrix form** (DLMF 28.2.14–28.2.15). For `ν ∈ ℂ` there is a nontrivial
-solution with `w(z + π) = e^{iπν} w(z)` iff `e^{iπν}` is an eigenvalue of the matrix 28.2.15. -/
+/-- *Floquet's theorem, matrix form* (DLMF 28.2.14–28.2.15). For $`\nu \in \mathbb{C}` there is a
+nontrivial solution with $`w(z + \pi) = e^{i\pi\nu} w(z)` iff $`e^{i\pi\nu}` is an eigenvalue of the
+matrix 28.2.15. -/
 theorem exists_mathieuFloquet_iff_mem_spectrum (a q ν : ℂ) :
     (∃ w, IsMathieuSolution a q w ∧ w ≠ 0 ∧ ∀ z, w (z + π) = cexp (π * I * ν) * w z) ↔
       cexp (π * I * ν) ∈ spectrum ℂ (mathieuMonodromy a q) := by
@@ -229,18 +243,19 @@ end Floquet
 section Exponents
 
 variable (a q) in
-/-- **The characteristic exponents** (DLMF §28.2(iii)). There is `ν₀` with `0 ≤ Re ν₀ ≤ 1` such
-that the solutions of the characteristic equation `cos πν = w_I(π; a, q)` are exactly the numbers
-`ν₀ + 2n` and `-ν₀ + 2n` with `n ∈ ℤ`. -/
+/-- *The characteristic exponents* (DLMF §28.2(iii)). There is $`\nu_0` with
+$`0 \le \operatorname{Re} \nu_0 \le 1` such that the solutions of the characteristic equation
+$`\cos \pi\nu = w_I(\pi; a, q)` are exactly the numbers $`\nu_0 + 2n` and $`-\nu_0 + 2n` with
+$`n \in \mathbb{Z}`. -/
 theorem exists_re_mem_Icc_forall_cos_pi_mul_eq_mathieuWI_pi_iff :
     ∃ ν₀ : ℂ, ν₀.re ∈ Set.Icc 0 1 ∧ ∀ ν : ℂ,
       Complex.cos (π * ν) = mathieuWI a q π ↔ ∃ n : ℤ, ν = ν₀ + 2 * n ∨ ν = -ν₀ + 2 * n :=
   Complex.exists_re_mem_Icc_forall_cos_pi_mul_eq_iff _
 
-/-- **Double characteristic exponents** (DLMF §28.2(iii)). A solution `ν` of the characteristic
-equation `cos πν = w_I(π; a, q)` is a double root, a zero of order `2` of
-`ν ↦ cos πν - w_I(π; a, q)`, iff `ν` is an integer; otherwise it is a simple root
-(`Complex.analyticOrderAt_cos_pi_mul_sub_of_forall_ne`). -/
+/-- *Double characteristic exponents* (DLMF §28.2(iii)). A solution {lean}`ν` of the characteristic
+equation $`\cos \pi\nu = w_I(\pi; a, q)` is a double root, a zero of order $`2` of
+$`\nu \mapsto \cos \pi\nu - w_I(\pi; a, q)`, iff {lean}`ν` is an integer; otherwise it is a simple
+root ({name}`Complex.analyticOrderAt_cos_pi_mul_sub_of_forall_ne`). -/
 theorem analyticOrderAt_cos_pi_mul_sub_mathieuWI_pi_eq_two_iff {ν : ℂ}
     (hν : Complex.cos (π * ν) = mathieuWI a q π) :
     analyticOrderAt (fun z : ℂ ↦ Complex.cos (π * z) - mathieuWI a q π) ν = 2 ↔
@@ -253,19 +268,19 @@ end Exponents
 
 section Connection
 
-/-- **The connection formula** (DLMF 28.2.17). Every solution of Mathieu's equation satisfies
-`w(z + π) + w(z - π) = 2 w_I(π) w(z)`; for a characteristic exponent `ν` the factor `2 w_I(π)` is
-`2 cos πν`. -/
+/-- *The connection formula* (DLMF 28.2.17). Every solution of Mathieu's equation satisfies
+$`w(z + \pi) + w(z - \pi) = 2 w_I(\pi) w(z)`; for a characteristic exponent $`\nu` the factor
+$`2 w_I(\pi)` is $`2 \cos \pi\nu`. -/
 theorem IsMathieuSolution.add_pi_add_sub_pi (hw : IsMathieuSolution a q w) (z : ℂ) :
     w (z + π) + w (z - π) = 2 * mathieuWI a q π * w z := by
   rw [hw.eq_add (z + π), hw.eq_add (z - π), hw.eq_add z, mathieuWI_add_pi, mathieuWI_sub_pi,
     mathieuWII_add_pi, mathieuWII_sub_pi, ← mathieuWI_pi_eq_deriv_mathieuWII_pi]
   ring
 
-/-- **The Floquet dichotomy** (DLMF §28.2(iv), after 28.2.17). If `ν` is a characteristic
-exponent, `cos πν = w_I(π; a, q)`, then every solution `w` of Mathieu's equation either satisfies
-`w(z + π) = e^{iπν} w(z)`, or `v(z) = w(z + π) - e^{iπν} w(z)` is a nontrivial solution with
-`v(z + π) = e^{-iπν} v(z)`. -/
+/-- *The Floquet dichotomy* (DLMF §28.2(iv), after 28.2.17). If {lean}`ν` is a characteristic
+exponent, $`\cos \pi\nu = w_I(\pi; a, q)`, then every solution {lean}`w` of Mathieu's equation
+either satisfies $`w(z + \pi) = e^{i\pi\nu} w(z)`, or $`v(z) = w(z + \pi) - e^{i\pi\nu} w(z)` is a
+nontrivial solution with $`v(z + \pi) = e^{-i\pi\nu} v(z)`. -/
 theorem IsMathieuSolution.floquet_or {ν : ℂ} (hc : Complex.cos (π * ν) = mathieuWI a q π)
     (hw : IsMathieuSolution a q w) :
     (∀ z, w (z + π) = cexp (π * I * ν) * w z) ∨

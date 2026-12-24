@@ -7,48 +7,53 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Functions
 import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recurrences of the parabolic cylinder functions
 
-Weber's functions `U(a, z)` and `V(a, z)` satisfy recurrences that shift the parameter `a` by
-`±1` (DLMF §12.8(i)). They come from the ladder operators of Weber's equation
-`w′′ = (z²/4 + a) w` (DLMF 12.2.2): if `f` solves it with parameter `a`, then
-`f′ + (z/2) f` solves it with parameter `a + 1` and `f′ − (z/2) f` with parameter `a − 1`. The
-image of `U(a, ·)` or `V(a, ·)` is identified with a multiple of the shifted function by
-uniqueness for given value and derivative at `0`, through the initial values DLMF 12.2.6–12.2.9
-and the recurrence `(Γ s)⁻¹ = s (Γ(s + 1))⁻¹` of the reciprocal Gamma function. The
-identities hold for all complex `a` and `z`.
+Weber's functions $`U(a, z)` and $`V(a, z)` satisfy recurrences that shift the parameter $`a` by
+$`\pm1` (DLMF §12.8(i)). They come from the ladder operators of Weber's equation
+$`w'' = (z^2/4 + a) w` (DLMF 12.2.2): if $`f` solves it with parameter $`a`, then
+$`f' + (z/2) f` solves it with parameter $`a + 1` and $`f' - (z/2) f` with parameter $`a - 1`. The
+image of $`U(a, \cdot)` or $`V(a, \cdot)` is identified with a multiple of the shifted function by
+uniqueness for given value and derivative at $`0`, through the initial values DLMF 12.2.6–12.2.9
+and the recurrence $`(\Gamma s)^{-1} = s (\Gamma(s + 1))^{-1}` of the reciprocal Gamma function. The
+identities hold for all complex $`a` and $`z`.
 
 ## Main results
 
-* `TauCeti.weber_ode_deriv_add_mul`: the ladder operators `f ↦ f′ ± (z/2) f` of Weber's
-  equation, and `TauCeti.deriv_add_mul_eq_of_weber_ode`: the image of a solution equals a
-  multiple of a solution with the shifted parameter once they agree to first order at `0`;
-* `TauCeti.parabolicCylinderU_recurrence`, `TauCeti.deriv_parabolicCylinderU`,
-  `TauCeti.deriv_parabolicCylinderU_eq_mul_sub`, `TauCeti.two_mul_deriv_parabolicCylinderU`:
-  the recurrences DLMF 12.8.1–12.8.4 of `U`;
-* `TauCeti.parabolicCylinderV_recurrence`, `TauCeti.deriv_parabolicCylinderV_eq_mul_add`,
-  `TauCeti.deriv_parabolicCylinderV`, `TauCeti.two_mul_deriv_parabolicCylinderV`: the
-  recurrences DLMF 12.8.5–12.8.8 of `V`;
-* `TauCeti.parabolicCylinderD_recurrence`, `TauCeti.deriv_parabolicCylinderD`: the recurrences
-  in Whittaker's notation `D_ν(z) = U(−ν − ½, z)`.
+* {forward}`TauCeti.weber_ode_deriv_add_mul`: the ladder operators $`f \mapsto f' \pm (z/2) f` of
+  Weber's equation, and {forward}`TauCeti.deriv_add_mul_eq_of_weber_ode`: the image of a solution
+  equals a multiple of a solution with the shifted parameter once they agree to first order at $`0`;
+* {forward}`TauCeti.parabolicCylinderU_recurrence`, {forward}`TauCeti.deriv_parabolicCylinderU`,
+  {forward}`TauCeti.deriv_parabolicCylinderU_eq_mul_sub`,
+  {forward}`TauCeti.two_mul_deriv_parabolicCylinderU`: the recurrences DLMF 12.8.1–12.8.4 of $`U`;
+* {forward}`TauCeti.parabolicCylinderV_recurrence`,
+  {forward}`TauCeti.deriv_parabolicCylinderV_eq_mul_add`,
+  {forward}`TauCeti.deriv_parabolicCylinderV`, {forward}`TauCeti.two_mul_deriv_parabolicCylinderV`:
+  the recurrences DLMF 12.8.5–12.8.8 of $`V`;
+* {forward}`TauCeti.parabolicCylinderD_recurrence`, {forward}`TauCeti.deriv_parabolicCylinderD`: the
+  recurrences in Whittaker's notation $`D_\nu(z) = U(-\nu - \tfrac{1}{2}, z)`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §12.8(i), <https://dlmf.nist.gov/12.8.i>.
+* NIST Digital Library of Mathematical Functions, §12.8(i), {url}`https://dlmf.nist.gov/12.8.i`.
 * W. Magnus, F. Oberhettinger and R. P. Soni, *Formulas and Theorems for the Special Functions
   of Mathematical Physics*, 3rd ed., Springer, 1966, §8.1.3, p. 327.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §16.61, p. 350 (Whittaker's notation).
 
-The proofs are adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-files `DLMF/ParabolicCylinder/Basic/WeberEquation.lean` (`parabolicCylinderU_recurrence_sub`,
-`parabolicCylinderU_recurrence_add`, `parabolicCylinderU_three_term`,
-`parabolicCylinderU_deriv_recurrence`) and `DLMF/ParabolicCylinder/WronskiansAndConnections.lean`
-(`parabolicCylinderV_recurrence_add`, `parabolicCylinderV_recurrence_sub`,
-`parabolicCylinderV_three_term`, `parabolicCylinderV_deriv_recurrence`), where solutions carry an
-explicit derivative function; here the shared ladder step is factored out.
+The proofs are adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+files DLMF/ParabolicCylinder/Basic/WeberEquation.lean (the source's recurrence lemma for $`U` with
+the subtracted parameter, the source's recurrence lemma for $`U` with the added parameter, the
+source's three-term recurrence lemma for $`U`, the source's derivative recurrence lemma for $`U`)
+and DLMF/ParabolicCylinder/WronskiansAndConnections.lean (the source's recurrence lemma for $`V`
+with the added parameter, the source's recurrence lemma for $`V` with the subtracted parameter, the
+source's three-term recurrence lemma for $`V`, the source's derivative recurrence lemma for $`V`),
+where solutions carry an explicit derivative function; here the shared ladder step is factored out.
 -/
 
 public section
@@ -62,17 +67,18 @@ variable {a : ℂ} {f : ℂ → ℂ}
 
 /-! ### Ladder operators of Weber's equation -/
 
-/-- If `f′` is differentiable at `z` and Weber's equation `f′′(z) = (z²/4 + a) f(z)`
-(DLMF 12.2.2) holds at `z`, then `f′` has derivative `(z²/4 + a) f(z)` at `z`. -/
+/-- If $`f'` is differentiable at {lean}`z` and Weber's equation $`f''(z) = (z^2/4 + a) f(z)`
+(DLMF 12.2.2) holds at {lean}`z`, then $`f'` has derivative $`(z^2/4 + a) f(z)` at {lean}`z`. -/
 theorem hasDerivAt_deriv_of_weber_ode {z : ℂ} (hf' : DifferentiableAt ℂ (deriv f) z)
     (hode : deriv^[2] f z = (z ^ 2 / 4 + a) * f z) :
     HasDerivAt (deriv f) ((z ^ 2 / 4 + a) * f z) z := by
   simp only [Function.iterate_succ_apply', Function.iterate_zero_apply] at hode
   exact hode ▸ hf'.hasDerivAt
 
-/-- The derivative of the image `f′(w) + σ (w/2) f(w)` of a solution `f` of Weber's equation
-(DLMF 12.2.2) under a ladder operator: if `f` and `f′` are differentiable at `z` and the
-equation holds at `z`, it is `(z²/4 + a + σ/2) f(z) + σ (z/2) f′(z)`. -/
+/-- The derivative of the image $`f'(w) + \sigma (w/2) f(w)` of a solution {lean}`f` of Weber's
+equation (DLMF 12.2.2) under a ladder operator: if {lean}`f` and $`f'` are differentiable at
+{lean}`z` and the equation holds at {lean}`z`, it is
+$`(z^2/4 + a + \sigma/2) f(z) + \sigma (z/2) f'(z)`. -/
 theorem hasDerivAt_deriv_add_mul_of_weber_ode {z : ℂ} (hf : DifferentiableAt ℂ f z)
     (hf' : DifferentiableAt ℂ (deriv f) z) (hode : deriv^[2] f z = (z ^ 2 / 4 + a) * f z)
     (σ : ℂ) :
@@ -82,8 +88,9 @@ theorem hasDerivAt_deriv_add_mul_of_weber_ode {z : ℂ} (hf : DifferentiableAt �
     ((((hasDerivAt_id' z).div_const 2).const_mul σ).mul hf.hasDerivAt)).congr_deriv ?_
   ring
 
-/-- **Ladder operators** of Weber's equation (DLMF 12.2.2): if `f` is an entire solution with
-parameter `a` and `σ = ±1`, then `f′(z) + σ (z/2) f(z)` solves it with parameter `a + σ`. -/
+/-- *Ladder operators* of Weber's equation (DLMF 12.2.2): if {lean}`f` is an entire solution with
+parameter {lean}`a` and $`\sigma = \pm1`, then $`f'(z) + \sigma (z/2) f(z)` solves it with parameter
+$`a + \sigma`. -/
 theorem weber_ode_deriv_add_mul {σ : ℂ} (hσ : σ ^ 2 = 1) (hf : Differentiable ℂ f)
     (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) (z : ℂ) :
     deriv^[2] (fun w => deriv f w + σ * (w / 2) * f w) z =
@@ -103,10 +110,10 @@ theorem weber_ode_deriv_add_mul {σ : ℂ} (hσ : σ ^ 2 = 1) (hf : Differentiab
   rw [hG, h.deriv]
   linear_combination (-(z / 2) * f z) * hσ
 
-/-- **Ladder identities** for Weber's equation (DLMF 12.2.2): let `f` be an entire solution with
-parameter `a`, let `σ = ±1`, and let `g` be an entire solution with parameter `a + σ`. If
-`f′(0) = c g(0)` and `(a + σ/2) f(0) = c g′(0)`, then `f′(z) + σ (z/2) f(z) = c g(z)` for all
-`z`. -/
+/-- *Ladder identities* for Weber's equation (DLMF 12.2.2): let {lean}`f` be an entire solution with
+parameter {lean}`a`, let $`\sigma = \pm1`, and let {lean}`g` be an entire solution with parameter
+$`a + \sigma`. If $`f'(0) = c g(0)` and $`(a + \sigma/2) f(0) = c g'(0)`, then
+$`f'(z) + \sigma (z/2) f(z) = c g(z)` for all {lean}`z`. -/
 theorem deriv_add_mul_eq_of_weber_ode {σ : ℂ} (hσ : σ ^ 2 = 1) (hf : Differentiable ℂ f)
     (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) {g : ℂ → ℂ} (hg : Differentiable ℂ g)
     (hgode : ∀ z, deriv^[2] g z = (z ^ 2 / 4 + (a + σ)) * g z) {c : ℂ}
@@ -122,10 +129,10 @@ theorem deriv_add_mul_eq_of_weber_ode {σ : ℂ} (hσ : σ ^ 2 = 1) (hf : Differ
       deriv_const_mul_field']
     simpa using h₁
 
-/-! ### Recurrences of `U` -/
+/-! ### Recurrences of $`U` -/
 
-/-- **DLMF 12.8.2**: `U′(a, z) = −(z/2) U(a, z) − (a + ½) U(a + 1, z)`, for all complex `a`
-and `z`. -/
+/-- *DLMF 12.8.2*: $`U'(a, z) = -(z/2) U(a, z) - (a + \tfrac{1}{2}) U(a + 1, z)`, for all complex
+{lean}`a` and {lean}`z`. -/
 theorem deriv_parabolicCylinderU (a z : ℂ) :
     deriv (parabolicCylinderU a) z =
       -(z / 2) * parabolicCylinderU a z - (a + 1 / 2) * parabolicCylinderU (a + 1) z := by
@@ -143,7 +150,8 @@ theorem deriv_parabolicCylinderU (a z : ℂ) :
       show 1 / 4 + (a + 1) / 2 = 3 / 4 + a / 2 by ring]
     ring
 
-/-- **DLMF 12.8.3**: `U′(a, z) = (z/2) U(a, z) − U(a − 1, z)`, for all complex `a` and `z`. -/
+/-- *DLMF 12.8.3*: $`U'(a, z) = (z/2) U(a, z) - U(a - 1, z)`, for all complex {lean}`a` and
+{lean}`z`. -/
 theorem deriv_parabolicCylinderU_eq_mul_sub (a z : ℂ) :
     deriv (parabolicCylinderU a) z =
       z / 2 * parabolicCylinderU a z - parabolicCylinderU (a - 1) z := by
@@ -163,23 +171,25 @@ theorem deriv_parabolicCylinderU_eq_mul_sub (a z : ℂ) :
       show 3 / 4 + a / 2 = a / 2 - 1 / 4 + 1 by ring]
     linear_combination (-2 * Real.sqrt π / (2 : ℂ) ^ (a / 2 + 1 / 4) : ℂ) * hΓ
 
-/-- **DLMF 12.8.1**, the three-term recurrence of `U` in the parameter:
-`z U(a, z) − U(a − 1, z) + (a + ½) U(a + 1, z) = 0`, for all complex `a` and `z`. -/
+/-- *DLMF 12.8.1*, the three-term recurrence of $`U` in the parameter:
+$`z U(a, z) - U(a - 1, z) + (a + \tfrac{1}{2}) U(a + 1, z) = 0`, for all complex {lean}`a` and
+{lean}`z`. -/
 theorem parabolicCylinderU_recurrence (a z : ℂ) :
     z * parabolicCylinderU a z - parabolicCylinderU (a - 1) z +
       (a + 1 / 2) * parabolicCylinderU (a + 1) z = 0 := by
   linear_combination deriv_parabolicCylinderU a z - deriv_parabolicCylinderU_eq_mul_sub a z
 
-/-- **DLMF 12.8.4**: `2 U′(a, z) = −U(a − 1, z) − (a + ½) U(a + 1, z)`, for all complex `a`
-and `z`. -/
+/-- *DLMF 12.8.4*: $`2 U'(a, z) = -U(a - 1, z) - (a + \tfrac{1}{2}) U(a + 1, z)`, for all complex
+{lean}`a` and {lean}`z`. -/
 theorem two_mul_deriv_parabolicCylinderU (a z : ℂ) :
     2 * deriv (parabolicCylinderU a) z =
       -parabolicCylinderU (a - 1) z - (a + 1 / 2) * parabolicCylinderU (a + 1) z := by
   linear_combination deriv_parabolicCylinderU_eq_mul_sub a z + deriv_parabolicCylinderU a z
 
-/-! ### Recurrences of `V` -/
+/-! ### Recurrences of $`V` -/
 
-/-- **DLMF 12.8.7**: `V′(a, z) = −(z/2) V(a, z) + V(a + 1, z)`, for all complex `a` and `z`. -/
+/-- *DLMF 12.8.7*: $`V'(a, z) = -(z/2) V(a, z) + V(a + 1, z)`, for all complex {lean}`a` and
+{lean}`z`. -/
 theorem deriv_parabolicCylinderV (a z : ℂ) :
     deriv (parabolicCylinderV a) z =
       -(z / 2) * parabolicCylinderV a z + parabolicCylinderV (a + 1) z := by
@@ -205,8 +215,8 @@ theorem deriv_parabolicCylinderV (a z : ℂ) :
       (2 * π * (2 : ℂ) ^ (a / 2 + 1 / 4) * (Gamma (1 / 4 + a / 2 + 1))⁻¹ *
         ((Gamma (-1 / 4 - a / 2))⁻¹ + (-1 / 4 - a / 2) * (Gamma (-1 / 4 - a / 2 + 1))⁻¹)) * hp
 
-/-- **DLMF 12.8.6**: `V′(a, z) = (z/2) V(a, z) + (a − ½) V(a − 1, z)`, for all complex `a`
-and `z`. -/
+/-- *DLMF 12.8.6*: $`V'(a, z) = (z/2) V(a, z) + (a - \tfrac{1}{2}) V(a - 1, z)`, for all complex
+{lean}`a` and {lean}`z`. -/
 theorem deriv_parabolicCylinderV_eq_mul_add (a z : ℂ) :
     deriv (parabolicCylinderV a) z =
       z / 2 * parabolicCylinderV a z + (a - 1 / 2) * parabolicCylinderV (a - 1) z := by
@@ -233,15 +243,16 @@ theorem deriv_parabolicCylinderV_eq_mul_add (a z : ℂ) :
       show 3 / 4 + (a - 1) / 2 = 1 / 4 + a / 2 by ring]
     ring
 
-/-- **DLMF 12.8.5**, the three-term recurrence of `V` in the parameter:
-`z V(a, z) − V(a + 1, z) + (a − ½) V(a − 1, z) = 0`, for all complex `a` and `z`. -/
+/-- *DLMF 12.8.5*, the three-term recurrence of $`V` in the parameter:
+$`z V(a, z) - V(a + 1, z) + (a - \tfrac{1}{2}) V(a - 1, z) = 0`, for all complex {lean}`a` and
+{lean}`z`. -/
 theorem parabolicCylinderV_recurrence (a z : ℂ) :
     z * parabolicCylinderV a z - parabolicCylinderV (a + 1) z +
       (a - 1 / 2) * parabolicCylinderV (a - 1) z = 0 := by
   linear_combination deriv_parabolicCylinderV a z - deriv_parabolicCylinderV_eq_mul_add a z
 
-/-- **DLMF 12.8.8**: `2 V′(a, z) = V(a + 1, z) + (a − ½) V(a − 1, z)`, for all complex `a`
-and `z`. -/
+/-- *DLMF 12.8.8*: $`2 V'(a, z) = V(a + 1, z) + (a - \tfrac{1}{2}) V(a - 1, z)`, for all complex
+{lean}`a` and {lean}`z`. -/
 theorem two_mul_deriv_parabolicCylinderV (a z : ℂ) :
     2 * deriv (parabolicCylinderV a) z =
       parabolicCylinderV (a + 1) z + (a - 1 / 2) * parabolicCylinderV (a - 1) z := by
@@ -249,8 +260,8 @@ theorem two_mul_deriv_parabolicCylinderV (a z : ℂ) :
 
 /-! ### Whittaker's notation -/
 
-/-- The three-term recurrence of Whittaker's `D_ν` (Whittaker–Watson §16.61):
-`D_{ν+1}(z) − z D_ν(z) + ν D_{ν−1}(z) = 0`, for all complex `ν` and `z`. -/
+/-- The three-term recurrence of Whittaker's $`D_{\nu}` (Whittaker–Watson §16.61):
+$`D_{\nu+1}(z) - z D_{\nu}(z) + \nu D_{\nu-1}(z) = 0`, for all complex {lean}`ν` and {lean}`z`. -/
 theorem parabolicCylinderD_recurrence (ν z : ℂ) :
     parabolicCylinderD (ν + 1) z - z * parabolicCylinderD ν z +
       ν * parabolicCylinderD (ν - 1) z = 0 := by
@@ -259,8 +270,8 @@ theorem parabolicCylinderD_recurrence (ν z : ℂ) :
     show -(ν - 1) - 1 / 2 = (-ν - 1 / 2) + 1 by ring]
   linear_combination -parabolicCylinderU_recurrence (-ν - 1 / 2) z
 
-/-- The derivative of Whittaker's `D_ν` (Whittaker–Watson §16.61):
-`D_ν′(z) = −(z/2) D_ν(z) + ν D_{ν−1}(z)`, for all complex `ν` and `z`. -/
+/-- The derivative of Whittaker's $`D_{\nu}` (Whittaker–Watson §16.61):
+$`D_{\nu}'(z) = -(z/2) D_{\nu}(z) + \nu D_{\nu-1}(z)`, for all complex {lean}`ν` and {lean}`z`. -/
 theorem deriv_parabolicCylinderD (ν z : ℂ) :
     deriv (parabolicCylinderD ν) z =
       -(z / 2) * parabolicCylinderD ν z + ν * parabolicCylinderD (ν - 1) z := by

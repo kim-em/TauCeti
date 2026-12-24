@@ -7,50 +7,62 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounding positive real powers by `(1 + y) ^ M` and `(1 + log² y)⁻¹`
+# Bounding positive real powers by $`(1 + y)^M` and $`(1 + \log^2 y)^{-1}`
 
-For every positive exponent `z > 0` and every `y ≥ 0`, the product `y ^ z * (1 + log² y)` is
-bounded above on `[0, ∞)` by an explicit multiple of a polynomial in `1 + y`:
-`y ^ z * (1 + log² y) ≤ (1 + 4 / z²) * (1 + y) ^ (⌈z⌉₊ + 2)`. Near `y = 0`, the logarithmic
-singularity is absorbed by `y ^ z` via Mathlib's `Real.abs_log_mul_self_rpow_lt`; for `y ≥ 1`,
-`0 ≤ log y ≤ y` controls the growth polynomially.
+For every positive exponent $`z > 0` and every $`y \ge 0`, the product $`y^z \cdot (1 + \log^2 y)`
+is bounded above on $`[0, \infty)` by an explicit multiple of a polynomial in $`1 + y`:
+$`y^z \cdot (1 + \log^2 y) \le (1 + 4 / z^2) \cdot (1 + y)^{\lceil z\rceil_+ + 2}`. Near $`y = 0`,
+the logarithmic singularity is absorbed by $`y^z` via Mathlib's
+{name}`Real.abs_log_mul_self_rpow_lt`; for $`y \ge 1`, $`0 \le \log y \le y` controls the growth
+polynomially.
 
-Dividing by `1 + log² y` expresses `y ^ z` as a polynomial factor in `1 + y` times the
-log-Cauchy weight `(1 + log² y)⁻¹`, which is integrable against multiplicative Haar measure on
-`ℂˣ` (see `TauCeti.integrable_prod_inv_one_add_log_sq`). Taking finite products over a `Finset`
-yields explicit bounds for `(∏ i ∈ s, a i) ^ z`, `(∏ i, ‖a i‖) ^ z`, and `(∏ i, ‖a i‖ ^ 2) ^ z`,
-used to dominate archimedean cone integrands by rapidly decaying Schwartz factors times the
-log-Cauchy product majorant.
+Dividing by $`1 + \log^2 y` expresses $`y^z` as a polynomial factor in $`1 + y` times the log-Cauchy
+weight $`(1 + \log^2 y)^{-1}`, which is integrable against multiplicative Haar measure on
+$`\mathbb{C}^x` (see
+{name (scope := "TauCeti.MeasureTheory.Measure.Haar.ArchimedeanMultHaar.Radial")}`TauCeti.integrable_prod_inv_one_add_log_sq`).
+Taking finite products over a {name}`Finset` yields explicit bounds for
+{forward_lean}`(∏ i ∈ (s : Finset ℕ), (a : ℕ → ℝ) i) ^ (z : ℝ)`, $`\left(\prod_i \|a(i)\|\right)^z`,
+and $`\left(\prod_i \|a(i)\|^2\right)^z`, used to dominate archimedean cone integrands by rapidly
+decaying Schwartz factors times the log-Cauchy product majorant.
 
 ## Main results
 
-* `Real.rpow_mul_one_add_log_sq_le`: for `0 < z` and `0 ≤ y`,
-  `y ^ z * (1 + Real.log y ^ 2) ≤ (1 + 4 / z ^ 2) * (1 + y) ^ (⌈z⌉₊ + 2)`.
-* `Real.rpow_le_one_add_pow_mul_inv_one_add_log_sq`: equivalent form isolating
-  `(1 + Real.log y ^ 2)⁻¹`.
-* `Real.prod_rpow_le_one_add_pow_mul_prod_inv_one_add_log_sq`: finite-product version over a
-  `Finset` for nonnegative families bounded above by `B`.
-* `TauCeti.prod_norm_rpow_le_one_add_norm_pow_mul_prod_inv_one_add_log_sq` and
-  `TauCeti.prod_norm_sq_rpow_le_one_add_norm_pow_mul_prod_inv_one_add_log_sq`: product-norm
-  bounds for `a : ∀ i, E i` with each `E i` a `SeminormedAddGroup`.
+* {forward}`Real.rpow_mul_one_add_log_sq_le`: for $`0 < z` and $`0 \le y`,
+  {forward_lean}`y ^ z * (1 + Real.log y ^ 2) ≤ (1 + 4 / z ^ 2) * (1 + y) ^ (⌈z⌉₊ + 2)`.
+* {forward}`Real.rpow_le_one_add_pow_mul_inv_one_add_log_sq`: equivalent form isolating
+  {forward_lean}`(1 + Real.log y ^ 2)⁻¹`.
+* {forward}`Real.prod_rpow_le_one_add_pow_mul_prod_inv_one_add_log_sq`: finite-product version over
+  a {name}`Finset` for nonnegative families bounded above by $`B`.
+* {forward}`TauCeti.prod_norm_rpow_le_one_add_norm_pow_mul_prod_inv_one_add_log_sq` and
+  {forward}`TauCeti.prod_norm_sq_rpow_le_one_add_norm_pow_mul_prod_inv_one_add_log_sq`: product-norm
+  bounds for $`a : \forall i,\ E(i)` with each $`E(i)` a {name}`SeminormedAddGroup`.
 
 ## Provenance
 
-Adapted and generalized (with explicit constants, nonnegativity `0 ≤ y` in place of `0 < y`,
-`Finset` products, and arbitrary `SeminormedAddGroup`s) from
-`New.Exchange.exists_sq_rpow_mul_one_add_log_sq_le` and
-`New.Exchange.exists_prod_norm_sq_rpow_le` in `grh/src/Lib/SiegelWeil/Tower/RealConeIntegral.lean`
-of `lsernau/grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized (with explicit constants, nonnegativity $`0 \le y` in place of $`0 < y`,
+{name}`Finset` products, and arbitrary {name}`SeminormedAddGroup`s) from the source's auxiliary
+lemma bounding the square of a real power times $`1 + \log^2 y` and the source's auxiliary lemma
+bounding powers of products of squared norms in
+[grh/src/Lib/SiegelWeil/Tower/RealConeIntegral.lean][RealConeIntegral] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[RealConeIntegral]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Tower/RealConeIntegral.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace Real
 
-/-- For `z > 0` and `y ≥ 0`, `y ^ z * (1 + log² y) ≤ (1 + 4 / z²) * (1 + y) ^ (⌈z⌉₊ + 2)`. -/
+/-- For $`z > 0` and $`y \ge 0`,
+$`y^z \cdot (1 + \log^2 y) \le (1 + 4 / z^2) \cdot (1 + y)^{\lceil z\rceil_+ + 2}`. -/
 theorem rpow_mul_one_add_log_sq_le {z y : ℝ} (hz : 0 < z) (hy : 0 ≤ y) :
     y ^ z * (1 + log y ^ 2) ≤ (1 + 4 / z ^ 2) * (1 + y) ^ (⌈z⌉₊ + 2) := by
   rcases hy.eq_or_lt with rfl | hy'
@@ -83,15 +95,16 @@ theorem rpow_mul_one_add_log_sq_le {z y : ℝ} (hz : 0 < z) (hy : 0 ≤ y) :
         · nlinarith
     _ = (1 + 4 / z ^ 2) * (1 + y) ^ (k + 2) := by ring
 
-/-- For `z > 0` and `y ≥ 0`, `y ^ z` is bounded by `(1 + 4 / z²) * (1 + y) ^ (⌈z⌉₊ + 2)` times
-the log-Cauchy weight `(1 + log² y)⁻¹`. -/
+/-- For $`z > 0` and $`y \ge 0`, $`y^z` is bounded by
+$`(1 + 4 / z^2) \cdot (1 + y)^{\lceil z\rceil_+ + 2}` times the log-Cauchy weight
+$`(1 + \log^2 y)^{-1}`. -/
 theorem rpow_le_one_add_pow_mul_inv_one_add_log_sq {z y : ℝ} (hz : 0 < z) (hy : 0 ≤ y) :
     y ^ z ≤ (1 + 4 / z ^ 2) * (1 + y) ^ (⌈z⌉₊ + 2) * (1 + log y ^ 2)⁻¹ :=
   (le_mul_inv_iff₀ (by positivity)).2 (rpow_mul_one_add_log_sq_le hz hy)
 
-/-- For `z > 0` and a family `a : ι → ℝ` that is nonnegative and bounded above by `B` on `s`, the
-power `(∏ i ∈ s, a i) ^ z` is bounded by an explicit constant times a power of `1 + B` times
-`∏ i ∈ s, (1 + log² (a i))⁻¹`. -/
+/-- For $`z > 0` and a family $`a : \iota \to \mathbb{R}` that is nonnegative and bounded above by
+{lean}`B` on {lean}`s`, the power {lean}`(∏ i ∈ s, a i) ^ z` is bounded by an explicit constant
+times a power of $`1 + B` times $`\prod_{i \in s} (1 + \log^2(a(i)))^{-1}`. -/
 theorem prod_rpow_le_one_add_pow_mul_prod_inv_one_add_log_sq {ι : Type*} (s : Finset ι) {z B : ℝ}
     (hz : 0 < z) {a : ι → ℝ} (ha₀ : ∀ i ∈ s, 0 ≤ a i) (haB : ∀ i ∈ s, a i ≤ B) :
     (∏ i ∈ s, a i) ^ z ≤
@@ -117,9 +130,9 @@ end Real
 
 namespace TauCeti
 
-/-- For `z > 0` and a finite family `a : ∀ i, E i` of elements of seminormed additive groups,
-`(∏ i, ‖a i‖) ^ z` is bounded by an explicit constant times a power of `1 + ‖a‖` times
-`∏ i, (1 + log² ‖a i‖)⁻¹`. -/
+/-- For $`z > 0` and a finite family {lean}`a : ∀ i, E i` of elements of seminormed additive groups,
+{lean}`(∏ i, ‖a i‖) ^ z` is bounded by an explicit constant times a power of $`1 + \|a\|` times
+$`\prod_i (1 + \log^2 \|a(i)\|)^{-1}`. -/
 theorem prod_norm_rpow_le_one_add_norm_pow_mul_prod_inv_one_add_log_sq {ι : Type*} [Fintype ι]
     {E : ι → Type*} [∀ i, SeminormedAddGroup (E i)] {z : ℝ} (hz : 0 < z) (a : ∀ i, E i) :
     (∏ i : ι, ‖a i‖) ^ z ≤
@@ -128,9 +141,10 @@ theorem prod_norm_rpow_le_one_add_norm_pow_mul_prod_inv_one_add_log_sq {ι : Typ
   Real.prod_rpow_le_one_add_pow_mul_prod_inv_one_add_log_sq Finset.univ hz
     (fun i _ ↦ norm_nonneg (a i)) (fun i _ ↦ norm_le_pi_norm a i)
 
-/-- For `z > 0` and a finite family `a : ∀ i, E i` of elements of seminormed additive groups,
-`(∏ i, ‖a i‖ ^ 2) ^ z` is bounded by `(1 + z⁻¹ ^ 2) ^ #ι * (1 + ‖a‖) ^ ((⌈2 * z⌉₊ + 2) * #ι)`
-times `∏ i, (1 + log² ‖a i‖)⁻¹`. -/
+/-- For $`z > 0` and a finite family {lean}`a : ∀ i, E i` of elements of seminormed additive groups,
+{lean}`(∏ i, ‖a i‖ ^ 2) ^ z` is bounded by
+{lean}`(1 + z⁻¹ ^ 2) ^ Fintype.card ι * (1 + ‖a‖) ^ ((⌈2 * z⌉₊ + 2) * Fintype.card ι)` times
+$`\prod_i (1 + \log^2 \|a(i)\|)^{-1}`. -/
 theorem prod_norm_sq_rpow_le_one_add_norm_pow_mul_prod_inv_one_add_log_sq {ι : Type*} [Fintype ι]
     {E : ι → Type*} [∀ i, SeminormedAddGroup (E i)] {z : ℝ} (hz : 0 < z) (a : ∀ i, E i) :
     (∏ i : ι, ‖a i‖ ^ 2) ^ z ≤

@@ -8,26 +8,29 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal
 public import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebyshev interpolation at extrema and aliasing
 
-`TauCeti.chebyshevInterp` uses Mathlib’s `Lagrange.basis` at the extrema nodes
-`Polynomial.Chebyshev.node`. It accepts data in any real module. For real data,
-`TauCeti.chebyshevInterp_eq_eval_interpolate` identifies it with Mathlib’s
-`Lagrange.interpolate`. Interpolation reproduces every real polynomial of degree at most
-`n`; see also Mathlib’s `Lagrange.eq_interpolate`.
+{forward}`TauCeti.chebyshevInterp` uses Mathlib’s {name}`Lagrange.basis` at the extrema nodes
+{name}`Polynomial.Chebyshev.node`. It accepts data in any real module. For real data,
+{forward}`TauCeti.chebyshevInterp_eq_eval_interpolate` identifies it with Mathlib’s
+{name}`Lagrange.interpolate`. Interpolation reproduces every real polynomial of degree at most
+$`n`; see also Mathlib’s {name}`Lagrange.eq_interpolate`.
 
-For positive degree `n`, `TauCeti.chebyshevAlias n k` lies in `[0, n]`, and
-`TauCeti.eval_T_node_eq_eval_T_chebyshevAlias_node` states that `T_k` and the aliased
-polynomial agree at all extrema nodes. `TauCeti.node_chebyshevAlias` reduces node indices,
-and `TauCeti.chebyshevInterp_node` proves agreement with the data there. At degree zero,
+For positive degree $`n`, {forward_lean}`TauCeti.chebyshevAlias n k` lies in $`[0, n]`, and
+{forward}`TauCeti.eval_T_node_eq_eval_T_chebyshevAlias_node` states that $`T_k` and the aliased
+polynomial agree at all extrema nodes. {forward}`TauCeti.node_chebyshevAlias` reduces node indices,
+and {forward}`TauCeti.chebyshevInterp_node` proves agreement with the data there. At degree zero,
 the alias leaves indices unchanged, while all node values equal the sole interpolation
-point `1`, represented by index `0`.
+point $`1`, represented by index $`0`.
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013,
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013,
   Theorem 4.1 and (4.4).
 -/
 
@@ -39,15 +42,16 @@ open Polynomial Real
 
 namespace TauCeti
 
-/-- The Chebyshev interpolant of degree `n`: the interpolant of `f` in the Chebyshev points
-`cos(jπ/n)`, `j ≤ n`, written with Mathlib’s `Lagrange.basis` so that `f` may take values in any
-real module. For `n = 0` the only point is `cos 0 = 1` and the interpolant is the constant `f 1`. -/
+/-- The Chebyshev interpolant of degree {lean}`n`: the interpolant of {lean}`f` in the Chebyshev
+points $`\cos(j\pi/n)`, $`j \le n`, written with Mathlib’s {name}`Lagrange.basis` so that {lean}`f`
+may take values in any real module. For $`n = 0` the only point is {lean}`cos 0 = 1` and the
+interpolant is the constant {lean}`f 1`. -/
 def chebyshevInterp {M : Type*} [AddCommMonoid M] [Module ℝ M] (f : ℝ → M) (n : ℕ) (x : ℝ) :
     M :=
   ∑ j ∈ Finset.range (n + 1),
     (Lagrange.basis (Finset.range (n + 1)) (Chebyshev.node n) j).eval x • f (Chebyshev.node n j)
 
-/-- The defining formula of `TauCeti.chebyshevInterp`. -/
+/-- The defining formula of {name}`TauCeti.chebyshevInterp`. -/
 theorem chebyshevInterp_def {M : Type*} [AddCommMonoid M] [Module ℝ M] (f : ℝ → M) (n : ℕ)
     (x : ℝ) :
     chebyshevInterp f n x = ∑ j ∈ Finset.range (n + 1),
@@ -62,7 +66,7 @@ theorem chebyshevInterp_zero_fun {M : Type*} [AddCommMonoid M] [Module ℝ M] (n
   funext x
   simp [chebyshevInterp_def]
 
-/-- The degree-zero Chebyshev interpolant is the constant value at `1`. -/
+/-- The degree-zero Chebyshev interpolant is the constant value at $`1`. -/
 @[simp]
 theorem chebyshevInterp_zero {M : Type*} [AddCommMonoid M] [Module ℝ M] (f : ℝ → M)
     (x : ℝ) : chebyshevInterp f 0 x = f 1 := by
@@ -105,7 +109,7 @@ theorem continuous_chebyshevInterp {M : Type*} [AddCommMonoid M] [Module ℝ M]
   unfold chebyshevInterp
   fun_prop
 
-/-- For real data the module-valued interpolant evaluates Mathlib’s `Lagrange.interpolate`. -/
+/-- For real data the module-valued interpolant evaluates Mathlib’s {name}`Lagrange.interpolate`. -/
 theorem chebyshevInterp_eq_eval_interpolate (f : ℝ → ℝ) (n : ℕ) (x : ℝ) :
     chebyshevInterp f n x =
       (Lagrange.interpolate (Finset.range (n + 1)) (Chebyshev.node n)
@@ -114,7 +118,7 @@ theorem chebyshevInterp_eq_eval_interpolate (f : ℝ → ℝ) (n : ℕ) (x : ℝ
     eval_mul, eval_C, smul_eq_mul]
   exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- Interpolation depends only on the values at the `n + 1` interpolation nodes. -/
+/-- Interpolation depends only on the values at the $`n + 1` interpolation nodes. -/
 theorem chebyshevInterp_congr {M : Type*} [AddCommMonoid M] [Module ℝ M]
     {f g : ℝ → M} (n : ℕ) (h : ∀ j ≤ n, f (Chebyshev.node n j) = g (Chebyshev.node n j)) :
     chebyshevInterp f n = chebyshevInterp g n := by
@@ -122,7 +126,7 @@ theorem chebyshevInterp_congr {M : Type*} [AddCommMonoid M] [Module ℝ M]
   simp only [chebyshevInterp_def]
   exact Finset.sum_congr rfl fun j hj ↦ by rw [h j (by simpa using hj)]
 
-/-- Real Chebyshev interpolation is represented by a polynomial of degree at most `n`. -/
+/-- Real Chebyshev interpolation is represented by a polynomial of degree at most {lean}`n`. -/
 theorem exists_polynomial_chebyshevInterp (f : ℝ → ℝ) (n : ℕ) :
     ∃ p : ℝ[X], p.degree ≤ n ∧ chebyshevInterp f n = fun x ↦ p.eval x := by
   refine ⟨Lagrange.interpolate (Finset.range (n + 1)) (Chebyshev.node n)
@@ -130,8 +134,8 @@ theorem exists_polynomial_chebyshevInterp (f : ℝ → ℝ) (n : ℕ) :
   simpa using Lagrange.degree_interpolate_le (fun j ↦ f (Chebyshev.node n j))
     (Chebyshev.strictAntiOn_node n).injOn
 
-/-- A real polynomial of degree at most `n` matching the nodes evaluates to the interpolant.
-This specializes Mathlib’s `Lagrange.eq_interpolate_of_eval_eq`. -/
+/-- A real polynomial of degree at most {lean}`n` matching the nodes evaluates to the interpolant.
+This specializes Mathlib’s {name}`Lagrange.eq_interpolate_of_eval_eq`. -/
 theorem chebyshevInterp_eq_eval_of_degree_le {f : ℝ → ℝ} {p : ℝ[X]} (n : ℕ)
     (hp : p.degree ≤ n) (h : ∀ j ≤ n, p.eval (Chebyshev.node n j) = f (Chebyshev.node n j)) :
     chebyshevInterp f n = fun x ↦ p.eval x := by
@@ -143,18 +147,18 @@ theorem chebyshevInterp_eq_eval_of_degree_le {f : ℝ → ℝ} {p : ℝ[X]} (n :
     ← Lagrange.eq_interpolate_of_eval_eq _ (Chebyshev.strictAntiOn_node n).injOn hdeg
       (fun j hj ↦ h j (by simpa using hj))]
 
-/-- Chebyshev interpolation of degree `n` reproduces every real polynomial of degree at most
-`n`. -/
+/-- Chebyshev interpolation of degree {lean}`n` reproduces every real polynomial of degree at most
+{lean}`n`. -/
 theorem chebyshevInterp_eval_of_degree_le {p : ℝ[X]} (n : ℕ) (hp : p.degree ≤ n) :
     chebyshevInterp (fun x ↦ p.eval x) n = fun x ↦ p.eval x :=
   chebyshevInterp_eq_eval_of_degree_le n hp fun _ _ ↦ rfl
 
-/-- The aliased index `m = |(k + n − 1) mod 2n − (n − 1)|` (Trefethen (4.4)): on the `n + 1`
-Chebyshev points, `T_k` agrees with `T_m`. For `n = 0` it is `k`. -/
+/-- The aliased index $`m = |(k + n - 1) \bmod 2n - (n - 1)|` (Trefethen (4.4)): on the $`n + 1`
+Chebyshev points, $`T_k` agrees with $`T_m`. For $`n = 0` it is {lean}`k`. -/
 def chebyshevAlias (n k : ℕ) : ℕ :=
   Int.natAbs (((k : ℤ) + n - 1) % (2 * n) - (n - 1))
 
-/-- The defining formula of `TauCeti.chebyshevAlias`. -/
+/-- The defining formula of {name}`TauCeti.chebyshevAlias`. -/
 theorem chebyshevAlias_def (n k : ℕ) :
     chebyshevAlias n k = Int.natAbs (((k : ℤ) + n - 1) % (2 * n) - (n - 1)) :=
   (rfl)
@@ -164,7 +168,7 @@ theorem chebyshevAlias_def (n k : ℕ) :
 theorem chebyshevAlias_zero_left (k : ℕ) : chebyshevAlias 0 k = k := by
   simp [chebyshevAlias_def]
 
-/-- For `n ≠ 0` the aliased index lies in `[0, n]`. -/
+/-- For $`n \ne 0` the aliased index lies in $`[0, n]`. -/
 theorem chebyshevAlias_le {n : ℕ} (hn : n ≠ 0) (k : ℕ) : chebyshevAlias n k ≤ n := by
   have h2n : (0 : ℤ) < 2 * n := by omega
   have h0 := Int.emod_nonneg ((k : ℤ) + n - 1) h2n.ne'
@@ -172,9 +176,9 @@ theorem chebyshevAlias_le {n : ℕ} (hn : n ≠ 0) (k : ℕ) : chebyshevAlias n 
   rw [chebyshevAlias_def]
   omega
 
-/-- **Aliasing of Chebyshev polynomials** (Trefethen, Theorem 4.1): at the Chebyshev points
-`cos(jπ/n)`, the polynomial `T_k` takes the same values as `T_m`, `m = chebyshevAlias n k`. For
-`n = 0` the only point is `1` and `m = k`. -/
+/-- *Aliasing of Chebyshev polynomials* (Trefethen, Theorem 4.1): at the Chebyshev points
+$`\cos(j\pi/n)`, the polynomial $`T_k` takes the same values as $`T_m`,
+{forward_lean}`m = chebyshevAlias n k`. For $`n = 0` the only point is $`1` and $`m = k`. -/
 theorem eval_T_node_eq_eval_T_chebyshevAlias_node (n k j : ℕ) :
     (Chebyshev.T ℝ k).eval (Chebyshev.node n j) =
       (Chebyshev.T ℝ (chebyshevAlias n k)).eval (Chebyshev.node n j) := by
@@ -199,7 +203,7 @@ theorem eval_T_node_eq_eval_T_chebyshevAlias_node (n k j : ℕ) :
     ring
   rw [hkt, Real.cos_add_int_mul_two_pi]
 
-/-- The aliased index of `k ≤ n` is `k` itself. -/
+/-- The aliased index of $`k \le n` is {lean}`k` itself. -/
 @[simp]
 theorem chebyshevAlias_of_le {n k : ℕ} (h : k ≤ n) : chebyshevAlias n k = k := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -207,8 +211,8 @@ theorem chebyshevAlias_of_le {n k : ℕ} (h : k ≤ n) : chebyshevAlias n k = k 
   · rw [chebyshevAlias_def, Int.emod_eq_of_lt (by omega) (by omega)]
     omega
 
-/-- Every point `cos(jπ/n)`, `j : ℕ`, is the Chebyshev point of index `chebyshevAlias n j`, which
-is at most `n` for `n ≠ 0`. -/
+/-- Every point $`\cos(j\pi/n)`, $`j : \mathbb{N}`, is the Chebyshev point of index
+{lean}`chebyshevAlias n j`, which is at most {lean}`n` for $`n \ne 0`. -/
 @[simp]
 theorem node_chebyshevAlias (n j : ℕ) :
     Chebyshev.node n (chebyshevAlias n j) = Chebyshev.node n j := by
@@ -218,8 +222,8 @@ theorem node_chebyshevAlias (n j : ℕ) :
   rw [h, h j]
   exact (eval_T_node_eq_eval_T_chebyshevAlias_node n j 1).symm
 
-/-- The Chebyshev interpolant agrees with `f` at the Chebyshev points `cos(jπ/n)`; every `j : ℕ`
-is allowed. -/
+/-- The Chebyshev interpolant agrees with {lean}`f` at the Chebyshev points $`\cos(j\pi/n)`; every
+$`j : \mathbb{N}` is allowed. -/
 @[simp]
 theorem chebyshevInterp_node {M : Type*} [AddCommMonoid M] [Module ℝ M] (f : ℝ → M) (n j : ℕ) :
     chebyshevInterp f n (Chebyshev.node n j) = f (Chebyshev.node n j) := by

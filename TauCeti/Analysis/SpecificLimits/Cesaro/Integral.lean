@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous-time Cesàro means
 
-Facts about the limits of the Cesàro means `T⁻¹ ∫₀ᵀ φ t dt` of real functions `φ` as `T → ∞`.
+Facts about the limits of the Cesàro means $`T^{-1} \int_0^T \varphi(t)\,dt` of real functions
+$`\varphi` as $`T \to \infty`.
 
 ## Main results
 
-* `TauCeti.tendsto_average_of_forall_le`: if a nonnegative function is bounded, up to an
-  arbitrarily small additive constant, by functions whose Cesàro means tend to `0`, its Cesàro
-  means tend to `0`;
-* `TauCeti.tendsto_average_add`: Cesàro means of a sum converge to the sum of the limits;
-* `TauCeti.tendsto_average_const_mul`: Cesàro means of `c * ψ` converge to `c` times the limit;
-* `TauCeti.tendsto_average_comp_mul`: rescaling time by `c > 0` preserves Cesàro limits;
-* `TauCeti.tendsto_average_mul_of_tendsto_average_abs_sub`: the Cesàro limit of a product `c₁ c₂`
-  when `c₁` is Cesàro close to a constant and `c₂` is bounded;
-* `TauCeti.tendsto_average_abs_iff_tendsto_average_sq`: a bounded function tends to `0` in
+* {forward}`TauCeti.tendsto_average_of_forall_le`: if a nonnegative function is bounded, up to an
+  arbitrarily small additive constant, by functions whose Cesàro means tend to $`0`, its Cesàro
+  means tend to $`0`;
+* {forward}`TauCeti.tendsto_average_add`: Cesàro means of a sum converge to the sum of the limits;
+* {forward}`TauCeti.tendsto_average_const_mul`: Cesàro means of $`c \cdot \psi` converge to $`c`
+  times the limit;
+* {forward}`TauCeti.tendsto_average_comp_mul`: rescaling time by $`c > 0` preserves Cesàro limits;
+* {forward}`TauCeti.tendsto_average_mul_of_tendsto_average_abs_sub`: the Cesàro limit of a product
+  $`c_1 c_2` when $`c_1` is Cesàro close to a constant and $`c_2` is bounded;
+* {forward}`TauCeti.tendsto_average_abs_iff_tendsto_average_sq`: a bounded function tends to $`0` in
   Cesàro mean in absolute value exactly when its square does;
-* `TauCeti.tendsto_average_norm_apply_add`, `TauCeti.isClosed_setOf_tendsto_average_norm`: for a
-  continuous family `φ x` additive in `x`, the `x` for which the Cesàro means of `‖φ x t‖` tend
-  to `0` are closed under addition, and form a closed set when `‖φ x t‖ ≤ C ‖x‖`.
+* {forward}`TauCeti.tendsto_average_norm_apply_add`,
+  {forward}`TauCeti.isClosed_setOf_tendsto_average_norm`: for a continuous family $`\varphi x`
+  additive in $`x`, the $`x` for which the Cesàro means of $`\|\varphi x t\|` tend to $`0` are
+  closed under addition, and form a closed set when $`\|\varphi x t\| \le C \|x\|`.
 -/
 
 public section
@@ -36,8 +42,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- If a nonnegative function `φ` is bounded, up to an arbitrarily small additive constant, by
-functions whose Cesàro means tend to `0`, its Cesàro means tend to `0`. -/
+/-- If a nonnegative function {lean}`φ` is bounded, up to an arbitrarily small additive constant, by
+functions whose Cesàro means tend to $`0`, its Cesàro means tend to $`0`. -/
 theorem tendsto_average_of_forall_le {φ : ℝ → ℝ} (hφ : ∀ T, IntervalIntegrable φ volume 0 T)
     (h0 : ∀ t, 0 ≤ φ t)
     (h : ∀ ε > 0, ∃ ψ : ℝ → ℝ, (∀ T, IntervalIntegrable ψ volume 0 T) ∧
@@ -67,8 +73,8 @@ theorem tendsto_average_of_forall_le {φ : ℝ → ℝ} (hφ : ∀ T, IntervalIn
           rw [mul_add, ← mul_assoc, inv_mul_cancel₀ hT.ne', one_mul]
   linarith [le_abs_self (T⁻¹ * ∫ t in (0 : ℝ)..T, ψ t)]
 
-/-- If the Cesàro means of `ψ₁` and `ψ₂` tend to `a₁` and `a₂`, those of `ψ₁ + ψ₂` tend to
-`a₁ + a₂`. -/
+/-- If the Cesàro means of {lean}`ψ₁` and {lean}`ψ₂` tend to {lean}`a₁` and {lean}`a₂`, those of
+$`\psi_1 + \psi_2` tend to $`a_1 + a_2`. -/
 theorem tendsto_average_add {ψ₁ ψ₂ : ℝ → ℝ} {a₁ a₂ : ℝ}
     (h₁i : ∀ T, IntervalIntegrable ψ₁ volume 0 T) (h₂i : ∀ T, IntervalIntegrable ψ₂ volume 0 T)
     (h₁ : Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, ψ₁ t) atTop (𝓝 a₁))
@@ -76,14 +82,15 @@ theorem tendsto_average_add {ψ₁ ψ₂ : ℝ → ℝ} {a₁ a₂ : ℝ}
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, (ψ₁ t + ψ₂ t)) atTop (𝓝 (a₁ + a₂)) := by
   simpa [intervalIntegral.integral_add (h₁i _) (h₂i _), mul_add] using h₁.add h₂
 
-/-- If the Cesàro means of `ψ` tend to `a`, those of `c * ψ` tend to `c * a`. -/
+/-- If the Cesàro means of {lean}`ψ` tend to {lean}`a`, those of $`c \cdot \psi` tend to
+$`c \cdot a`. -/
 theorem tendsto_average_const_mul {ψ : ℝ → ℝ} {a : ℝ} (c : ℝ)
     (h : Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, ψ t) atTop (𝓝 a)) :
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, c * ψ t) atTop (𝓝 (c * a)) :=
   (h.const_mul c).congr fun T => by rw [intervalIntegral.integral_const_mul, mul_left_comm]
 
-/-- Rescaling time by `c > 0` preserves Cesàro limits: if the Cesàro means of `h` tend to `a`,
-so do those of `t ↦ h (c * t)`. -/
+/-- Rescaling time by $`c > 0` preserves Cesàro limits: if the Cesàro means of {lean}`h` tend to
+{lean}`a`, so do those of {lean}`fun t => h (c * t)`. -/
 theorem tendsto_average_comp_mul {h : ℝ → ℝ} {c a : ℝ} (hc : 0 < c)
     (H : Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, h t) atTop (𝓝 a)) :
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, h (c * t)) atTop (𝓝 a) := by
@@ -92,8 +99,9 @@ theorem tendsto_average_comp_mul {h : ℝ → ℝ} {c a : ℝ} (hc : 0 < c)
     mul_zero, smul_eq_mul, mul_inv]
   ring
 
-/-- If `c₁` is Cesàro close to `α` in absolute value, `T⁻¹ ∫₀ᵀ |c₁ t - α| dt → 0`, and `c₂` is
-bounded by `C` in absolute value with Cesàro limit `β`, then `c₁ c₂` has Cesàro limit `α β`. -/
+/-- If {lean}`c₁` is Cesàro close to {lean}`α` in absolute value,
+$`T^{-1} \int_0^T |c_1(t) - \alpha|\,dt \to 0`, and {lean}`c₂` is bounded by {lean}`C` in absolute
+value with Cesàro limit {lean}`β`, then $`c_1 c_2` has Cesàro limit $`\alpha \beta`. -/
 theorem tendsto_average_mul_of_tendsto_average_abs_sub {c₁ c₂ : ℝ → ℝ}
     (h₁ : ∀ T, IntervalIntegrable c₁ volume 0 T) (h₂ : ∀ T, IntervalIntegrable c₂ volume 0 T)
     {C : ℝ} (hc₂ : ∀ t, |c₂ t| ≤ C) {α β : ℝ}
@@ -129,8 +137,9 @@ theorem tendsto_average_mul_of_tendsto_average_abs_sub {c₁ c₂ : ℝ → ℝ}
   rw [abs_mul, mul_comm C]
   exact mul_le_mul_of_nonneg_left (hc₂ t) (abs_nonneg _)
 
-/-- A bounded function `r` tends to `0` in Cesàro mean in absolute value,
-`T⁻¹ ∫₀ᵀ |r t| dt → 0`, exactly when its square does, `T⁻¹ ∫₀ᵀ r t ^ 2 dt → 0`. -/
+/-- A bounded function {lean}`r` tends to $`0` in Cesàro mean in absolute value,
+$`T^{-1} \int_0^T |r(t)|\,dt \to 0`, exactly when its square does,
+$`T^{-1} \int_0^T r(t)^2\,dt \to 0`. -/
 theorem tendsto_average_abs_iff_tendsto_average_sq {r : ℝ → ℝ}
     (hr : ∀ T, IntervalIntegrable r volume 0 T) {C : ℝ} (hC : ∀ t, |r t| ≤ C) :
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, |r t|) atTop (𝓝 0) ↔
@@ -157,8 +166,8 @@ section Family
 
 variable {H E : Type*} [NormedAddCommGroup H] [NormedAddCommGroup E] {φ : H → ℝ → E}
 
-/-- For a continuous family `φ` additive in `x`, the `x` for which the Cesàro means of `‖φ x t‖`
-tend to `0` are closed under addition. -/
+/-- For a continuous family {lean}`φ` additive in {lean}`x`, the {lean}`x` for which the Cesàro
+means of $`\|\varphi x t\|` tend to $`0` are closed under addition. -/
 theorem tendsto_average_norm_apply_add (hc : ∀ x, Continuous (φ x))
     (hadd : ∀ x y t, φ (x + y) t = φ x t + φ y t) {x y : H}
     (hx : Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, ‖φ x t‖) atTop (𝓝 0))
@@ -174,8 +183,8 @@ theorem tendsto_average_norm_apply_add (hc : ∀ x, Continuous (φ x))
   rw [hadd]
   linarith [norm_add_le (φ x t) (φ y t)]
 
-/-- For a continuous family `φ` additive in `x` with `‖φ x t‖ ≤ C ‖x‖`, the `x` for which the
-Cesàro means of `‖φ x t‖` tend to `0` form a closed set. -/
+/-- For a continuous family {lean}`φ` additive in $`x` with $`\|\varphi x t\| \le C \|x\|`, the $`x`
+for which the Cesàro means of $`\|\varphi x t\|` tend to $`0` form a closed set. -/
 theorem isClosed_setOf_tendsto_average_norm (hc : ∀ x, Continuous (φ x))
     (hadd : ∀ x y t, φ (x + y) t = φ x t + φ y t) {C : ℝ} (hC : ∀ x t, ‖φ x t‖ ≤ C * ‖x‖) :
     IsClosed {x | Tendsto (fun T : ℝ => T⁻¹ * ∫ t in (0 : ℝ)..T, ‖φ x t‖) atTop (𝓝 0)} := by

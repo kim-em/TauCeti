@@ -9,52 +9,55 @@ public import TauCeti.Analysis.SpecialFunctions.ParabolicCylinder.WeberEquation
 import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.ODE.Wronskian
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wronskian, uniqueness and rotations for Weber's equation
 
-An entire solution of Weber's equation `w'' = (z²/4 + a) w` (DLMF 12.2.2) is written with the
-explicit hypotheses `Differentiable ℂ f` and `∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z`.
-The Wronskian `f g' − f' g` of two such solutions is constant (Abel's identity, DLMF 1.13.5,
-without a first-derivative term). For the even and odd solutions `u₁(a, ·)`, `u₂(a, ·)` it is
-`1`, by their initial values at `0`. Hence every solution is
-`f(0) u₁(a, ·) + f'(0) u₂(a, ·)`, and two solutions with the same value and derivative at one
-point agree (DLMF §1.13(i)).
+An entire solution of Weber's equation $`w'' = (z^2/4 + a) w` (DLMF 12.2.2) is written with the
+explicit hypotheses $`f` differentiable on $`\mathbb{C}` and
+$`\forall z,\ f''(z) = (z^2/4 + a) f(z)`. The Wronskian $`f g' - f' g` of two such solutions is
+constant (Abel's identity, DLMF 1.13.5, without a first-derivative term). For the even and odd
+solutions $`u_1(a, \cdot)`, $`u_2(a, \cdot)` it is $`1`, by their initial values at $`0`. Hence
+every solution is $`f(0) u_1(a, \cdot) + f'(0) u_2(a, \cdot)`, and two solutions with the same value
+and derivative at one point agree (DLMF §1.13(i)).
 
-The equation is invariant under rotations of the variable: if `f` solves it with parameter `a`,
-then `z ↦ f(c z)` solves `w'' = (c⁴ z²/4 + c² a) w`. For `c⁴ = 1` this is Weber's equation with
-parameter `c² a`: `f(−z)` solves it with `a` and `f(± i z)` with `−a`. For `c = e^{± i π/4}` it
-is the oscillatory equation `w'' = (a − z²/4) w` (DLMF 12.2.3), when `f` solves DLMF 12.2.2 with
-parameter `∓ i a` (Whittaker–Watson §16.51, p. 347).
+The equation is invariant under rotations of the variable: if $`f` solves it with parameter $`a`,
+then $`z \mapsto f(c z)` solves $`w'' = (c^4 z^2/4 + c^2 a) w`. For $`c^4 = 1` this is Weber's
+equation with parameter $`c^2 a`: $`f(-z)` solves it with $`a` and $`f(\pm i z)` with $`-a`. For
+$`c = e^{\pm i \pi/4}` it is the oscillatory equation $`w'' = (a - z^2/4) w` (DLMF 12.2.3), when
+$`f` solves DLMF 12.2.2 with parameter $`\mp i a` (Whittaker–Watson §16.51, p. 347).
 
 ## Main results
 
-* `TauCeti.wronskian_eq_of_weber_ode`: the Wronskian of two entire solutions is constant.
-* `TauCeti.parabolicCylinderEven_mul_deriv_sub`: `u₁ u₂' − u₁' u₂ = 1`.
-* `TauCeti.eq_parabolicCylinderEven_add_parabolicCylinderOdd_of_wronskian`: a solution in terms
-  of its Wronskians with `u₂` and `u₁` at any point.
-* `TauCeti.eq_parabolicCylinderEven_add_parabolicCylinderOdd`: every entire solution is
-  `f(0) u₁(a, ·) + f'(0) u₂(a, ·)`.
-* `TauCeti.eq_of_weber_ode`, `TauCeti.eq_zero_of_weber_ode`: uniqueness for given value and
-  derivative at one point.
-* `TauCeti.weber_ode_const_mul`: a constant multiple of a solution is a solution.
-* `TauCeti.weber_ode_comp_mul_left`: the rotated equation for `z ↦ f(c z)`, and its cases
-  `TauCeti.weber_ode_comp_neg`, `TauCeti.weber_ode_comp_mul_I`, `TauCeti.weber_ode_comp_neg_I`,
-  `TauCeti.weber_ode_comp_exp_pi_mul_I_div_four` and
-  `TauCeti.weber_ode_comp_exp_neg_pi_mul_I_div_four`.
+* {forward}`TauCeti.wronskian_eq_of_weber_ode`: the Wronskian of two entire solutions is constant.
+* {forward}`TauCeti.parabolicCylinderEven_mul_deriv_sub`: $`u_1 u_2' - u_1' u_2 = 1`.
+* {forward}`TauCeti.eq_parabolicCylinderEven_add_parabolicCylinderOdd_of_wronskian`: a solution in
+  terms of its Wronskians with $`u_2` and $`u_1` at any point.
+* {forward}`TauCeti.eq_parabolicCylinderEven_add_parabolicCylinderOdd`: every entire solution is
+  $`f(0) u_1(a, \cdot) + f'(0) u_2(a, \cdot)`.
+* {forward}`TauCeti.eq_of_weber_ode`, {forward}`TauCeti.eq_zero_of_weber_ode`: uniqueness for given
+  value and derivative at one point.
+* {forward}`TauCeti.weber_ode_const_mul`: a constant multiple of a solution is a solution.
+* {forward}`TauCeti.weber_ode_comp_mul_left`: the rotated equation for $`z \mapsto f(c z)`, and its
+  cases {forward}`TauCeti.weber_ode_comp_neg`, {forward}`TauCeti.weber_ode_comp_mul_I`,
+  {forward}`TauCeti.weber_ode_comp_neg_I`, {forward}`TauCeti.weber_ode_comp_exp_pi_mul_I_div_four`
+  and {forward}`TauCeti.weber_ode_comp_exp_neg_pi_mul_I_div_four`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§1.13(i)](https://dlmf.nist.gov/1.13.i) and
+* _NIST Digital Library of Mathematical Functions_, [§1.13(i)](https://dlmf.nist.gov/1.13.i) and
   [§12.2](https://dlmf.nist.gov/12.2).
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge, 1927,
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge, 1927,
   §16.51, p. 347.
-* N. M. Temme, *Special Functions*, Wiley, 1996, §7.3.3, p. 179.
+* N. M. Temme, _Special Functions_, Wiley, 1996, §7.3.3, p. 179.
 
-The uniqueness argument follows the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/ParabolicCylinder/Basic/WeberEquation.lean` (`IsWeberSolution.wronskian_eq`,
-`IsWeberSolution.eq_zero`, `IsWeberSolution.eq_of_initial`), where solutions carry an explicit
-derivative function.
+The uniqueness argument follows the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/ParabolicCylinder/Basic/WeberEquation.lean
+(the source's Wronskian lemma, its vanishing lemma for solutions with zero initial data, its
+uniqueness lemma for equal initial data), where solutions carry an explicit derivative function.
 -/
 
 public section
@@ -67,8 +70,8 @@ namespace TauCeti
 
 variable {a : ℂ} {f g : ℂ → ℂ}
 
-/-- **Abel's identity** for Weber's equation (DLMF 12.2.2): the Wronskian `f g' − f' g` of two
-entire solutions with the same parameter `a` takes the same value at any two points. -/
+/-- *Abel's identity* for Weber's equation (DLMF 12.2.2): the Wronskian $`f g' - f' g` of two
+entire solutions with the same parameter {lean}`a` takes the same value at any two points. -/
 theorem wronskian_eq_of_weber_ode (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
     (hf' : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z)
     (hg' : ∀ z, deriv^[2] g z = (z ^ 2 / 4 + a) * g z) (z w : ℂ) :
@@ -78,8 +81,8 @@ theorem wronskian_eq_of_weber_ode (hf : Differentiable ℂ f) (hg : Differentiab
     hg.contDiff.contDiffOn (fun x _ => by rw [iteratedDeriv_eq_iterate, hg']) (Set.mem_univ z)
     (Set.mem_univ w)
 
-/-- **The Wronskian of the even and odd solutions** (Temme §7.3.3):
-`u₁(a, z) u₂'(a, z) − u₁'(a, z) u₂(a, z) = 1` for all complex `a` and `z`. -/
+/-- *The Wronskian of the even and odd solutions* (Temme §7.3.3):
+$`u_1(a, z) u_2'(a, z) - u_1'(a, z) u_2(a, z) = 1` for all complex {lean}`a` and {lean}`z`. -/
 theorem parabolicCylinderEven_mul_deriv_sub (a z : ℂ) :
     parabolicCylinderEven a z * deriv (parabolicCylinderOdd a) z -
       deriv (parabolicCylinderEven a) z * parabolicCylinderOdd a z = 1 := by
@@ -88,9 +91,9 @@ theorem parabolicCylinderEven_mul_deriv_sub (a z : ℂ) :
     (deriv_deriv_parabolicCylinderOdd a) z 0]
   simp
 
-/-- An entire solution `f` of Weber's equation (DLMF 12.2.2) with parameter `a` is
-`W(f, u₂)(w) u₁(a, ·) + W(u₁, f)(w) u₂(a, ·)`, with the Wronskians `W(f, g) = f g' − f' g` taken
-at any one point `w`. -/
+/-- An entire solution {lean}`f` of Weber's equation (DLMF 12.2.2) with parameter {lean}`a` is
+$`W(f, u_2)(w) u_1(a, \cdot) + W(u_1, f)(w) u_2(a, \cdot)`, with the Wronskians
+$`W(f, g) = f g' - f' g` taken at any one point {lean}`w`. -/
 theorem eq_parabolicCylinderEven_add_parabolicCylinderOdd_of_wronskian (hf : Differentiable ℂ f)
     (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) (w z : ℂ) :
     f z = (f w * deriv (parabolicCylinderOdd a) w - deriv f w * parabolicCylinderOdd a w) *
@@ -104,8 +107,8 @@ theorem eq_parabolicCylinderEven_add_parabolicCylinderOdd_of_wronskian (hf : Dif
   linear_combination parabolicCylinderEven a z * h₁ + parabolicCylinderOdd a z * h₂ -
     f z * parabolicCylinderEven_mul_deriv_sub a z
 
-/-- **Uniqueness** for Weber's equation (DLMF 12.2.2): every entire solution `f` with parameter
-`a` is `f(0) u₁(a, ·) + f'(0) u₂(a, ·)`. -/
+/-- *Uniqueness* for Weber's equation (DLMF 12.2.2): every entire solution {lean}`f` with parameter
+{lean}`a` is $`f(0) u_1(a, \cdot) + f'(0) u_2(a, \cdot)`. -/
 theorem eq_parabolicCylinderEven_add_parabolicCylinderOdd (hf : Differentiable ℂ f)
     (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) :
     f = fun z => f 0 * parabolicCylinderEven a z + deriv f 0 * parabolicCylinderOdd a z :=
@@ -113,7 +116,7 @@ theorem eq_parabolicCylinderEven_add_parabolicCylinderOdd (hf : Differentiable �
     simpa using eq_parabolicCylinderEven_add_parabolicCylinderOdd_of_wronskian hf hode 0 z
 
 /-- Two entire solutions of Weber's equation (DLMF 12.2.2) with the same parameter, the same
-value and the same derivative at one point `w` are equal. -/
+value and the same derivative at one point {lean}`w` are equal. -/
 theorem eq_of_weber_ode (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
     (hf' : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z)
     (hg' : ∀ z, deriv^[2] g z = (z ^ 2 / 4 + a) * g z) {w : ℂ} (h₀ : f w = g w)
@@ -123,14 +126,14 @@ theorem eq_of_weber_ode (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
       eq_parabolicCylinderEven_add_parabolicCylinderOdd_of_wronskian hg hg' w z, h₀, h₁]
 
 /-- An entire solution of Weber's equation (DLMF 12.2.2) that vanishes together with its
-derivative at one point `w` is identically zero. -/
+derivative at one point {lean}`w` is identically zero. -/
 theorem eq_zero_of_weber_ode (hf : Differentiable ℂ f)
     (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) {w : ℂ} (h₀ : f w = 0)
     (h₁ : deriv f w = 0) : f = 0 :=
   eq_of_weber_ode hf (differentiable_const 0) hode (fun z => by simp) h₀ (by simpa using h₁)
 
 /-- A constant multiple of a solution of Weber's equation (DLMF 12.2.2) solves it too. No
-differentiability of `f` is needed. -/
+differentiability of {lean}`f` is needed. -/
 theorem weber_ode_const_mul (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) (c z : ℂ) :
     deriv^[2] (fun w => c * f w) z = (z ^ 2 / 4 + a) * (c * f z) := by
   have h := hode z
@@ -138,38 +141,38 @@ theorem weber_ode_const_mul (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z
   simp only [deriv_const_mul_field', h]
   ring
 
-/-- **Rotation of Weber's equation**: if `f` solves `w'' = (z²/4 + a) w` (DLMF 12.2.2), then
-`z ↦ f(c z)` solves `w'' = (c⁴ z²/4 + c² a) w`, for every complex `c`. No differentiability of
-`f` is needed. -/
+/-- *Rotation of Weber's equation*: if {lean}`f` solves $`w'' = (z^2/4 + a) w` (DLMF 12.2.2), then
+$`z \mapsto f(c z)` solves $`w'' = (c^4 z^2/4 + c^2 a) w`, for every complex {lean}`c`. No
+differentiability of {lean}`f` is needed. -/
 theorem weber_ode_comp_mul_left (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) (c z : ℂ) :
     deriv^[2] (fun u => f (c * u)) z = (c ^ 4 * z ^ 2 / 4 + c ^ 2 * a) * f (c * z) := by
   simp only [← iteratedDeriv_eq_iterate, iteratedDeriv_comp_mul_left, smul_eq_mul]
   rw [iteratedDeriv_eq_iterate, hode]
   ring
 
-/-- **Reflection**: if `f` solves Weber's equation (DLMF 12.2.2) with parameter `a`, so does
-`z ↦ f(−z)`. -/
+/-- *Reflection*: if {lean}`f` solves Weber's equation (DLMF 12.2.2) with parameter {lean}`a`, so
+does $`z \mapsto f(-z)`. -/
 theorem weber_ode_comp_neg (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) (z : ℂ) :
     deriv^[2] (fun u => f (-u)) z = (z ^ 2 / 4 + a) * f (-z) := by
   simpa [show (-1 : ℂ) ^ 4 = 1 by norm_num] using weber_ode_comp_mul_left hode (-1) z
 
-/-- **Rotation by `i`**: if `f` solves Weber's equation (DLMF 12.2.2) with parameter `a`, then
-`z ↦ f(i z)` solves it with parameter `−a`. -/
+/-- *Rotation by $`i`*: if {lean}`f` solves Weber's equation (DLMF 12.2.2) with parameter {lean}`a`,
+then $`z \mapsto f(i z)` solves it with parameter $`-a`. -/
 theorem weber_ode_comp_mul_I (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) (z : ℂ) :
     deriv^[2] (fun u => f (I * u)) z = (z ^ 2 / 4 + -a) * f (I * z) := by
   rw [weber_ode_comp_mul_left hode I z, I_sq, I_pow_four]
   ring
 
-/-- **Rotation by `−i`**: if `f` solves Weber's equation (DLMF 12.2.2) with parameter `a`, then
-`z ↦ f(−i z)` solves it with parameter `−a`. -/
+/-- *Rotation by $`-i`*: if {lean}`f` solves Weber's equation (DLMF 12.2.2) with parameter
+{lean}`a`, then $`z \mapsto f(-i z)` solves it with parameter $`-a`. -/
 theorem weber_ode_comp_neg_I (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + a) * f z) (z : ℂ) :
     deriv^[2] (fun u => f (-I * u)) z = (z ^ 2 / 4 + -a) * f (-I * z) := by
   rw [weber_ode_comp_mul_left hode (-I) z, neg_sq, neg_pow, I_sq, I_pow_four]
   ring
 
-/-- **Weber's equation and its oscillatory form**: if `f` solves Weber's equation (DLMF 12.2.2)
-with parameter `−i a`, then `z ↦ f(e^{i π/4} z)` solves `w'' = (a − z²/4) w`, the equation
-`w'' + (z²/4 − a) w = 0` (DLMF 12.2.3). -/
+/-- *Weber's equation and its oscillatory form*: if {lean}`f` solves Weber's equation (DLMF 12.2.2)
+with parameter $`-i a`, then $`z \mapsto f(e^{i \pi/4} z)` solves $`w'' = (a - z^2/4) w`, the
+equation $`w'' + (z^2/4 - a) w = 0` (DLMF 12.2.3). -/
 theorem weber_ode_comp_exp_pi_mul_I_div_four
     (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + -(I * a)) * f z) (z : ℂ) :
     deriv^[2] (fun u => f (exp (π * I / 4) * u)) z =
@@ -178,9 +181,9 @@ theorem weber_ode_comp_exp_pi_mul_I_div_four
     exp_pi_mul_I_div_four_sq]
   linear_combination -a * f (exp (π * I / 4) * z) * I_sq
 
-/-- **Weber's equation and its oscillatory form**: if `f` solves Weber's equation (DLMF 12.2.2)
-with parameter `i a`, then `z ↦ f(e^{−i π/4} z)` solves `w'' = (a − z²/4) w`, the equation
-`w'' + (z²/4 − a) w = 0` (DLMF 12.2.3). -/
+/-- *Weber's equation and its oscillatory form*: if {lean}`f` solves Weber's equation (DLMF 12.2.2)
+with parameter $`i a`, then $`z \mapsto f(e^{-i \pi/4} z)` solves $`w'' = (a - z^2/4) w`, the
+equation $`w'' + (z^2/4 - a) w = 0` (DLMF 12.2.3). -/
 theorem weber_ode_comp_exp_neg_pi_mul_I_div_four
     (hode : ∀ z, deriv^[2] f z = (z ^ 2 / 4 + I * a) * f z) (z : ℂ) :
     deriv^[2] (fun u => f (exp (-(π * I / 4)) * u)) z =

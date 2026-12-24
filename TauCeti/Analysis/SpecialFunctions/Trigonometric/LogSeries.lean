@@ -14,43 +14,46 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Log.UnitCircle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cosecant.Basic
 import TauCeti.Analysis.SpecificLimits.ReciprocalSeries
 import TauCeti.NumberTheory.Harmonic.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite bounds for the logarithmic trigonometric series
 
-The series `∑ cos (j x) / j` and `∑ sin (j x) / j` are the real and imaginary parts of
-`-log (1 - exp (x i))`. This file proves sharpened forms of Pomerance's estimates for these series
+The series $`\sum \cos(j x) / j` and $`\sum \sin(j x) / j` are the real and imaginary parts of
+$`-\log(1 - \exp(x(i)))`. This file proves sharpened forms of Pomerance's estimates for these series
 and for the harmonic sum of absolute sines. They enter Fourier-analytic proofs of explicit
 Pólya–Vinogradov inequalities.
 
-* `Real.neg_log_two_sub_one_div_two_mul_lt_sum_Icc_cos_mul_div`: for every real `x` and `n`,
-  `∑_{j=1}^n cos (j x) / j > -log 2 - 1 / (2 * n)` (cf. Lemma 2). The constant `-log 2`
-  cannot be raised: it is the value of the series at `x = π`.
-* `Real.sum_Icc_abs_sin_mul_div_lt`: for every real `x` and natural `n`,
-  `∑_{j=1}^n |sin (j x)| / j < (2 / π) (log n + γ + log 2 + 1 / n)`. This improves
-  Lemma 3 and extends it to `n = 0`, using `log 0 = 0` and `1 / 0 = 0`.
-* `Real.sum_Icc_abs_cos_sub_cos_div_lt`: the harmonic sum of absolute cosine differences at
-  two angles is less than `log n + γ + log 2 + 1 / n`.
-* `Real.sum_abs_sub_sum_Icc_sin_mul_div_lt`: the tails
-  `R_n(x) = (π - x) / 2 - ∑_{j=1}^n sin (j x) / j` of the sawtooth series at the points
-  `x = 2π a / q`, `1 ≤ a < q`, have absolute values summing
-  to less than `(2q / π) log (4q / π) / (2 * n + 1)` (cf. Lemma 4).
+* {forward}`Real.neg_log_two_sub_one_div_two_mul_lt_sum_Icc_cos_mul_div`: for every real $`x` and
+  $`n`, $`\sum_{j=1}^n \cos(j x) / j > -\log 2 - 1 / (2 \cdot n)` (cf. Lemma 2). The constant
+  $`-\log 2` cannot be raised: it is the value of the series at $`x = \pi`.
+* {forward}`Real.sum_Icc_abs_sin_mul_div_lt`: for every real $`x` and natural $`n`,
+  $`\sum_{j=1}^n |\sin(j x)| / j < (2 / \pi) (\log n + \gamma + \log 2 + 1 / n)`. This improves
+  Lemma 3 and extends it to $`n = 0`, using $`\log 0 = 0` and $`1 / 0 = 0`.
+* {forward}`Real.sum_Icc_abs_cos_sub_cos_div_lt`: the harmonic sum of absolute cosine differences at
+  two angles is less than $`\log n + \gamma + \log 2 + 1 / n`.
+* {forward}`Real.sum_abs_sub_sum_Icc_sin_mul_div_lt`: the tails
+  $`R_n(x) = (\pi - x) / 2 - \sum_{j=1}^n \sin(j x) / j` of the sawtooth series at the points
+  $`x = 2\pi a / q`, $`1 \le a < q`, have absolute values summing
+  to less than $`(2q / \pi) \log(4q / \pi) / (2 \cdot n + 1)` (cf. Lemma 4).
 
 ## Implementation notes
 
-Pomerance obtains Lemma 2 from Young's location of the minimum of the cosine sum. Here it comes
-from the closed form `-log (2 sin (x / 2))` of the series and the truncation bound
-`Real.abs_sub_sum_Icc_cos_mul_div_le`. By periodicity and evenness it suffices to take
-`0 ≤ x ≤ π`. For `n x ≤ π / 2` every term is nonnegative. Otherwise `t = 1 / sin (x / 2)` lies
-in `[1, 2n]` by Jordan's inequality, the sum is at least `-log 2 + log t - t / (2 * n + 1)`, and
-`log t ≥ 1 - 1/t ≥ (t-1)/(2n)`. Lemma 4 sums the pointwise
-truncation bound `Real.abs_sub_sum_Icc_sin_mul_div_le` against the cosecant-sum bound
-`Real.sum_inv_sin_pi_mul_div_lt`.
+Pomerance obtains Lemma 2 from Young's location of the minimum of the cosine sum. Here it comes from
+the closed form $`-\log(2 \sin(x / 2))` of the series and the truncation bound
+{name}`Real.abs_sub_sum_Icc_cos_mul_div_le`. By periodicity and evenness it suffices to take
+$`0 \le x \le \pi`. For $`n x \le \pi / 2` every term is nonnegative. Otherwise
+$`t = 1 / \sin (x / 2)` lies in $`[1, 2n]` by Jordan's inequality, the sum is at least
+$`-\log 2 + \log t - t / (2 \cdot n + 1)`, and $`\log t \ge 1 - 1/t \ge (t-1)/(2n)`. Lemma 4 sums
+the pointwise truncation bound {name}`Real.abs_sub_sum_Icc_sin_mul_div_le` against the cosecant-sum
+bound {name}`Real.sum_inv_sin_pi_mul_div_lt`.
 
 ## References
 
-* C. Pomerance, *Remarks on the Pólya–Vinogradov inequality*, Integers 11A (2011), Lemmas 2–4.
-* G. Pólya and G. Szegő, *Problems and Theorems in Analysis II*, Part VI, Problems 34 and 38,
+* C. Pomerance, _Remarks on the Pólya–Vinogradov inequality_, Integers 11A (2011), Lemmas 2–4.
+* G. Pólya and G. Szegő, _Problems and Theorems in Analysis II_, Part VI, Problems 34 and 38,
   for the proof outline of Lemma 3.
 -/
 
@@ -61,8 +64,8 @@ open scoped Real
 
 namespace Real
 
-/-- The cosine sum `∑_{j=1}^n cos (j x) / j` is nonnegative when `0 ≤ x` and `n x ≤ π / 2`,
-since then every term is. -/
+/-- The cosine sum $`\sum_{j=1}^n \cos(j x) / j` is nonnegative when $`0 \le x` and
+$`n x \le \pi / 2`, since then every term is. -/
 theorem sum_Icc_cos_mul_div_nonneg {x : ℝ} (hx : 0 ≤ x) {n : ℕ} (hn : n * x ≤ π / 2) :
     0 ≤ ∑ j ∈ Icc 1 n, cos (j * x) / j := by
   refine sum_nonneg fun j hj ↦ div_nonneg (cos_nonneg_of_mem_Icc ⟨?_, ?_⟩) j.cast_nonneg
@@ -70,8 +73,8 @@ theorem sum_Icc_cos_mul_div_nonneg {x : ℝ} (hx : 0 ≤ x) {n : ℕ} (hn : n * 
   · have hj : (j : ℝ) ≤ n := by exact_mod_cast (mem_Icc.mp hj).2
     exact (mul_le_mul_of_nonneg_right hj hx).trans hn
 
-/-- For `n ≥ 1` and `π / (2n) ≤ x ≤ π`, the cosine sum `∑_{j=1}^n cos (j x) / j` exceeds
-`-log 2 - 1 / (2 * n)`. -/
+/-- For $`n \ge 1` and $`\pi / (2n) \le x \le \pi`, the cosine sum $`\sum_{j=1}^n \cos(j x) / j`
+exceeds $`-\log 2 - 1 / (2 \cdot n)`. -/
 private theorem cos_sum_lower_bound_of_mem_Icc {n : ℕ} (hn : n ≠ 0)
     {x : ℝ} (hx : x ∈ Set.Icc (π / (2 * n)) π) :
     -log 2 - 1 / (2 * n) < ∑ j ∈ Icc 1 n, cos (j * x) / j := by
@@ -116,9 +119,9 @@ private theorem cos_sum_lower_bound_of_mem_Icc {n : ℕ} (hn : n ≠ 0)
     _ < -log 2 + (-log (sin (x / 2)) - (sin (x / 2))⁻¹ / (2 * n + 1)) := by gcongr
     _ ≤ _ := by linarith
 
-/-- **Sharpened Pomerance Lemma 2.** For every real `x` and every `n`,
-`∑_{j=1}^n cos (j x) / j > -log 2 - 1 / (2 * n)`.
-For `n = 0` both the sum and `1 / (2 * n)` vanish. -/
+/-- *Sharpened Pomerance Lemma 2.* For every real {lean}`x` and every {lean}`n`,
+$`\sum_{j=1}^n \cos(j x) / j > -\log 2 - 1 / (2 \cdot n)`.
+For $`n = 0` both the sum and $`1 / (2 \cdot n)` vanish. -/
 theorem neg_log_two_sub_one_div_two_mul_lt_sum_Icc_cos_mul_div (x : ℝ) (n : ℕ) :
     -log 2 - 1 / (2 * n) < ∑ j ∈ Icc 1 n, cos (j * x) / j := by
   have hper : Function.Periodic (fun x : ℝ ↦ ∑ j ∈ Icc 1 n, cos (j * x) / j) (2 * π) := by
@@ -145,9 +148,10 @@ theorem neg_log_two_sub_one_div_two_mul_lt_sum_Icc_cos_mul_div (x : ℝ) (n : �
     rw [div_le_iff₀ (by positivity)]
     linarith
 
-/-- For every real angle `x` and natural `n`, the harmonic sum of absolute sines up to `n` is
-strictly less than `(2 / π) (log n + γ + log 2 + 1 / n)`. This sharpens the error `3 / n` in
-Pomerance's Lemma 3. At `n = 0` the empty sum, `log 0` and `1 / 0` vanish. -/
+/-- For every real angle {lean}`x` and natural {lean}`n`, the harmonic sum of absolute sines up to
+{lean}`n` is strictly less than $`(2 / \pi) (\log n + \gamma + \log 2 + 1 / n)`. This sharpens the
+error $`3 / n` in Pomerance's Lemma 3. At $`n = 0` the empty sum, {lean}`log 0` and $`1 / 0` vanish.
+-/
 theorem sum_Icc_abs_sin_mul_div_lt (x : ℝ) (n : ℕ) :
     ∑ j ∈ Icc 1 n, |sin (j * x)| / j <
       2 / π * (log n + eulerMascheroniConstant + log 2 + 1 / n) := by
@@ -184,8 +188,8 @@ theorem sum_Icc_abs_sin_mul_div_lt (x : ℝ) (n : ℕ) :
   simp only [div_eq_mul_inv, mul_inv, one_mul] at hlt hharmonic
   linear_combination hlt + hharmonic / 2
 
-/-- For all real angles `x, y` and natural `n`,
-`∑_{j=1}^n |cos (j x) - cos (j y)| / j < log n + γ + log 2 + 1 / n`.
+/-- For all real angles $`x, y` and natural {lean}`n`,
+$`\sum_{j=1}^n |\cos(j x) - \cos(j y)| / j < \log n + \gamma + \log 2 + 1 / n`.
 This controls general intervals in the odd case of Pomerance's Pólya–Vinogradov inequality. -/
 theorem sum_Icc_abs_cos_sub_cos_div_lt (x y : ℝ) (n : ℕ) :
     ∑ j ∈ Icc 1 n, |cos (j * x) - cos (j * y)| / j <
@@ -213,9 +217,10 @@ theorem sum_Icc_abs_cos_sub_cos_div_lt (x y : ℝ) (n : ℕ) :
       simp only [div_eq_mul_inv, mul_inv, one_mul] at h h₁ h₂ ⊢
       linear_combination h + h₁ / 2 + h₂ / 2
 
-/-- **Sharpened Pomerance Lemma 4.** For `q ≥ 1` and every `n`, the tails of the sawtooth series
-`(π - x) / 2 - ∑_{j=1}^n sin (j x) / j` at the points `x = 2π a / q`, `1 ≤ a < q`, have absolute
-values summing to less than `(2q / π) log (4q / π) / (2 * n + 1)`. -/
+/-- *Sharpened Pomerance Lemma 4.* For $`q \ge 1` and every {lean}`n`, the tails of the sawtooth
+series $`(\pi - x) / 2 - \sum_{j=1}^n \sin(j x) / j` at the points $`x = 2\pi a / q`,
+$`1 \le a < q`, have absolute values summing to less than
+$`(2q / \pi) \log(4q / \pi) / (2 \cdot n + 1)`. -/
 theorem sum_abs_sub_sum_Icc_sin_mul_div_lt {q : ℕ} (hq : 0 < q) (n : ℕ) :
     ∑ a ∈ Ico 1 q,
         |(π - 2 * π * a / q) / 2 - ∑ j ∈ Icc 1 n, sin (j * (2 * π * a / q)) / j| <

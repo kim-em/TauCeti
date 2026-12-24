@@ -12,18 +12,23 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Analysis.SpecialFunctions.PolynomialExp
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials times a decaying exponential
 
-For a real polynomial `P` and `c > 0`, the function `P(x) e^{-cx}` tends to `0` at `+∞` and is
-integrable on every half-line `(a, ∞)`. These are the versions with `e^{cx}` of Mathlib's
-`Polynomial.tendsto_div_exp_atTop`.
+For a real polynomial $`P` and $`c > 0`, the function $`P(x) e^{-cx}` tends to $`0` at $`+\infty`
+and is integrable on every half-line $`(a, \infty)`. These are the versions with $`e^{cx}` of
+Mathlib's {name}`Polynomial.tendsto_div_exp_atTop`.
 
 ## Main statements
 
-* `Polynomial.tendsto_eval_mul_exp_neg_mul_atTop`: `P(x) e^{-cx} → 0` as `x → ∞`.
-* `Polynomial.integrableOn_eval_mul_exp_neg_mul_Ioi`: `P(x) e^{-cx}` is integrable on `(a, ∞)`.
+* {forward}`Polynomial.tendsto_eval_mul_exp_neg_mul_atTop`: $`P(x) e^{-cx} \to 0` as
+  $`x \to \infty`.
+* {forward}`Polynomial.integrableOn_eval_mul_exp_neg_mul_Ioi`: $`P(x) e^{-cx}` is integrable on
+  $`(a, \infty)`.
 -/
 
 public section
@@ -34,15 +39,15 @@ open scoped Topology
 
 namespace Polynomial
 
-/-- For a real polynomial `P` and `c > 0`, `P(x) e^{-cx}` tends to `0` as `x → ∞`. -/
+/-- For a real polynomial $`P` and $`c > 0`, $`P(x) e^{-cx}` tends to $`0` as $`x \to \infty`. -/
 theorem tendsto_eval_mul_exp_neg_mul_atTop (p : ℝ[X]) {c : ℝ} (hc : 0 < c) :
     Tendsto (fun x ↦ p.eval x * exp (-c * x)) atTop (𝓝 0) := by
   refine ((p.comp (C c⁻¹ * X)).tendsto_div_exp_atTop.comp
     (tendsto_id.const_mul_atTop hc)).congr fun x ↦ ?_
   simp [inv_mul_cancel_left₀ hc.ne', div_eq_mul_inv, ← exp_neg]
 
-/-- For a real polynomial `P` and `c > 0`, `P(x) e^{-cx}` is integrable on every half-line
-`(a, ∞)`. -/
+/-- For a real polynomial $`P` and $`c > 0`, $`P(x) e^{-cx}` is integrable on every half-line
+$`(a, \infty)`. -/
 theorem integrableOn_eval_mul_exp_neg_mul_Ioi (p : ℝ[X]) (a : ℝ) {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun x ↦ p.eval x * exp (-c * x)) (Ioi a) := by
   refine integrable_of_isBigO_exp_neg (half_pos hc)

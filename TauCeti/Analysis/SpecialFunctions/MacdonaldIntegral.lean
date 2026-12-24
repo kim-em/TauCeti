@@ -25,105 +25,118 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Macdonald integral and its Mellin transform
 
-For `c > 0` and every complex `a`, the integral
+For $`c > 0` and every complex $`a`, the integral
 
-`Q_a(c) = ∫₀^∞ s^{a - 1} e^{-s - c/s} ds`
+$`Q_a(c) = \int_0^\infty s^{a - 1} e^{-s - c/s} \, ds`
 
-converges absolutely, since `e^{-c/s}` vanishes to infinite order at `s = 0`. Classically
-`Q_a(c) = 2 c^{a/2} K_a(2 √c)` with the modified Bessel function `K_a` of the second kind
-(Macdonald's function; DLMF 10.32.10). This file works with the integral itself; `K_a` on the
-positive axis is `Complex.positiveAxisBesselK`, built on this file in
-`TauCeti/Analysis/SpecialFunctions/Bessel/PositiveAxisK.lean`. As the multiplicative
-convolution of `s ↦ s^a e^{-s}` with `s ↦ e^{-s}`, its Mellin transform in `c` is a product of
-two Gamma functions (the integral form of DLMF 10.43.19):
+converges absolutely, since $`e^{-c/s}` vanishes to infinite order at $`s = 0`. Classically
+$`Q_a(c) = 2 c^{a/2} K_a(2 \sqrt{c})` with the modified Bessel function $`K_a` of the second kind
+(Macdonald's function; DLMF 10.32.10). This file works with the integral itself; $`K_a` on the
+positive axis is
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Bessel.PositiveAxisK")}`Complex.positiveAxisBesselK`,
+built on this file in {module -checked}`TauCeti.Analysis.SpecialFunctions.Bessel.PositiveAxisK`. As
+the multiplicative convolution of $`s \mapsto s^a e^{-s}` with $`s \mapsto e^{-s}`, its Mellin
+transform in $`c` is a product of two Gamma functions (the integral form of DLMF 10.43.19):
 
-`∫₀^∞ c^{t - 1} Q_a(c) dc = Γ(t) Γ(t + a)`   for `Re t > 0`, `Re (t + a) > 0`.
+$`\int_0^\infty c^{t - 1} Q_a(c) \, dc = \Gamma(t) \Gamma(t + a)` for $`\operatorname{Re} t > 0`,
+$`\operatorname{Re} (t + a) > 0`.
 
-The product `Γ(t) Γ(t + a)` is integrable on every vertical line avoiding the poles of both
-factors (`Complex.verticalIntegrable_Gamma_mul_Gamma_add`), and `Q_a` is continuous, so Mellin
-inversion recovers `Q_a` as the Mellin–Barnes integral
+The product $`\Gamma(t) \Gamma(t + a)` is integrable on every vertical line avoiding the poles of
+both factors ({name}`Complex.verticalIntegrable_Gamma_mul_Gamma_add`), and $`Q_a` is continuous, so
+Mellin inversion recovers $`Q_a` as the Mellin–Barnes integral
 
-`Q_a(c) = (1 / 2π) ∫ c^{-(σ + i y)} Γ(σ + i y) Γ(σ + a + i y) dy`   for `σ > 0`, `σ + Re a > 0`.
+$`Q_a(c) = \frac{1}{2\pi} \int c^{-(\sigma + i y)} \Gamma(\sigma + i y) \Gamma(\sigma + a + i y) \, dy`
+for $`\sigma > 0`, $`\sigma + \operatorname{Re} a > 0`.
 
-This is the starting point of the residue expansion of `Q_a(c)`, obtained by shifting the line
-to the left across the poles of `Γ(t) Γ(t + a)` at `t = -k` and `t = -a - k`. For `a` not an
-integer these poles are simple and the expansion is in the powers `c^k` and `c^{a + k}`; for
-integer `a` the two families overlap in double poles, which contribute terms `c^m log c`. That
+This is the starting point of the residue expansion of $`Q_a(c)`, obtained by shifting the line to
+the left across the poles of $`\Gamma(t) \Gamma(t + a)` at $`t = -k` and $`t = -a - k`. For $`a` not
+an integer these poles are simple and the expansion is in the powers $`c^k` and $`c^{a + k}`; for
+integer $`a` the two families overlap in double poles, which contribute terms $`c^m \log c`. That
 expansion is not proved here.
 
-The substitution `s = (ζ / 2) e^u` turns Schläfli's integral for `K_p` (DLMF 10.32.9) into the
-Macdonald integral: for real `ζ > 0` and complex `p`,
+The substitution $`s = (\zeta / 2) e^u` turns Schläfli's integral for $`K_p` (DLMF 10.32.9) into the
+Macdonald integral: for real $`\zeta > 0` and complex $`p`,
 
-`∫₀^∞ e^{-ζ cosh u} cosh (p u) du = ½ (ζ / 2)^{-p} Q_p(ζ² / 4)`.
+$`\int_0^\infty e^{-\zeta \cosh u} \cosh(p u) \, du = \frac{1}{2} (\zeta / 2)^{-p} Q_p(\zeta^2 / 4)`.
 
-The left side converges absolutely for `Re ζ > 0` and is holomorphic in `ζ` there, so identities
-proved on the positive axis extend to the right half-plane by the identity theorem. By
-DLMF 9.13.4 and 10.32.9, for `n ≥ 1` and `z ≠ 0` with `|arg z| < p π`, the generalized Airy
-function `A_n` of Swanson and Headley is `(2p / π) sin (p π) z^{1/2}` times Schläfli's integral
-at `p = 1 / (n + 2)` and `ζ = 2p z^{(n + 2)/2}`. That representation is not proved here.
+The left side converges absolutely for $`\operatorname{Re} \zeta > 0` and is holomorphic in $`\zeta`
+there, so identities proved on the positive axis extend to the right half-plane by the identity
+theorem. By DLMF 9.13.4 and 10.32.9, for $`n \ge 1` and $`z \ne 0` with $`|\arg z| < p \pi`, the
+generalized Airy function $`A_n` of Swanson and Headley is $`(2p / \pi) \sin(p \pi) z^{1/2}` times
+Schläfli's integral at $`p = 1 / (n + 2)` and $`\zeta = 2p z^{(n + 2)/2}`. That representation is
+not proved here.
 
-For `Re a > -1/2` the Macdonald integral also has a Laplace form, the integral form of
-DLMF 10.32.8: for real `ζ > 0`,
+For $`\operatorname{Re} a > -1/2` the Macdonald integral also has a Laplace form, the integral form
+of DLMF 10.32.8: for real $`\zeta > 0`,
 
-`Q_a(ζ²/4) = (2 √π / Γ(a + 1/2)) (ζ²/4)^a ∫₁^∞ e^{-ζ r} (r² - 1)^{a - 1/2} dr`.
+$`Q_a(\zeta^2/4) = (2 \sqrt{\pi} / \Gamma(a + 1/2)) (\zeta^2/4)^a \int_1^\infty e^{-\zeta r} (r^2 - 1)^{a - 1/2} \, dr`.
 
-Both sides are continuous in `c = ζ²/4`, so it suffices to compare Mellin transforms. Writing
-`(r² - 1)^{a - 1/2}` on `(1, ∞)` as the Beta weight `y^{1/2 - a} (1 - y)^{a - 1/2}` at `y = r^{-2}`,
-the Mellin transform of the right side is a Beta function times a Gamma function at `2(t + a)`,
-and the duplication formula turns it into `Γ(t) Γ(t + a)`. The substitution `r = 1 + t/ζ` gives
-the form
+Both sides are continuous in $`c = \zeta^2/4`, so it suffices to compare Mellin transforms. Writing
+$`(r^2 - 1)^{a - 1/2}` on $`(1, \infty)` as the Beta weight $`y^{1/2 - a} (1 - y)^{a - 1/2}` at
+$`y = r^{-2}`, the Mellin transform of the right side is a Beta function times a Gamma function at
+$`2(t + a)`, and the duplication formula turns it into $`\Gamma(t) \Gamma(t + a)`. The substitution
+$`r = 1 + t/\zeta` gives the form
 
-`Q_a(ζ²/4) = (2^{1 - 2a} √π / Γ(a + 1/2)) ζ^{a - 1/2} e^{-ζ} ∫₀^∞ e^{-t} (t (2 + t/ζ))^{a - 1/2} dt`
+$`Q_a(\zeta^2/4) = (2^{1 - 2a} \sqrt{\pi} / \Gamma(a + 1/2)) \zeta^{a - 1/2} e^{-\zeta} \int_0^\infty e^{-t} (t (2 + t/\zeta))^{a - 1/2} \, dt`
 
 which is the shape of the Laplace integral for Airy's function (DLMF 9.5.8).
 
-The Laplace integral on the right is holomorphic in `ζ` on the slit plane: there
-`|arg (t/ζ)| = |arg ζ|`, which keeps `2 + t/ζ` away from zero locally uniformly in `ζ`.
+The Laplace integral on the right is holomorphic in $`\zeta` on the slit plane: there
+$`|\arg (t/\zeta)| = |\arg \zeta|`, which keeps $`2 + t/\zeta` away from zero locally uniformly in
+$`\zeta`.
 
 ## Main results
 
-* `Complex.integrableOn_cpow_mul_exp_neg_add_div_Ioi` and
-  `Complex.continuousOn_integral_cpow_mul_exp_neg_add_div_Ioi`: `Q_a(c)` converges for `c > 0`
-  and is continuous there.
-* `Complex.tendsto_integral_cpow_mul_exp_neg_add_div_Ioi`: for `Re a > 0`, `Q_a(c) → Γ(a)` as
-  `c → 0⁺`.
-* `Complex.hasMellin_integral_cpow_mul_exp_neg_add_div_Ioi`: the Mellin transform of `Q_a` is
-  `Γ(t) Γ(t + a)`.
-* `Complex.mellinInv_Gamma_mul_Gamma_add`: the Mellin–Barnes integral of `Q_a`.
-* `Complex.integral_exp_neg_mul_cosh_mul_cosh_Ioi`: Schläfli's integral as a Macdonald integral.
-* `Complex.mellinConvergent_exp_neg_mul_add_inv` and `Complex.mellin_exp_neg_mul_add_inv`: the
-  Mellin transform of `x ↦ e^{-(ζ / 2)(x + x⁻¹)}` converges everywhere for `ζ > 0`, and is
-  `∫_ℝ e^{-p u} e^{-ζ cosh u} du` in logarithmic coordinates.
-* `Complex.integrable_exp_mul_mul_exp_neg_mul_cosh` and
-  `Real.integrable_exp_mul_mul_exp_neg_mul_cosh`: `e^{p u} e^{-ζ cosh u}` is integrable on the
-  line for `Re ζ > 0`, and `Complex.integral_exp_mul_mul_exp_neg_mul_cosh` folds its integral
-  onto the half-line as `2 ∫₀^∞ e^{-ζ cosh u} cosh (p u) du`.
-* `Complex.integrable_exp_neg_mul_cosh_mul_cosh` and
-  `Complex.differentiableOn_integral_exp_neg_mul_cosh_mul_cosh_Ioi`: Schläfli's integrand is
-  integrable on the line, and Schläfli's integral is holomorphic in `ζ` on the right half-plane.
-  `Real.integrable_cosh_mul_mul_exp_neg_mul_cosh` is the integrability of the real integrand.
-* `Complex.integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_Ioi_one` and
-  `Complex.integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_two_add`: the Laplace form of `Q_a`
-  over `(1, ∞)`, and after the substitution `r = 1 + t/ζ`.
-* `Complex.analyticOnNhd_integral_exp_neg_mul_cpow_mul_two_add_div_cpow_Ioi`: the Laplace integral
-  `ζ ↦ ∫₀^∞ e^{-t} t^{a - 1/2} (2 + t/ζ)^{a - 1/2} dt` is holomorphic on the slit plane.
+* {forward}`Complex.integrableOn_cpow_mul_exp_neg_add_div_Ioi` and
+  {forward}`Complex.continuousOn_integral_cpow_mul_exp_neg_add_div_Ioi`: $`Q_a(c)` converges for
+  $`c > 0` and is continuous there.
+* {forward}`Complex.tendsto_integral_cpow_mul_exp_neg_add_div_Ioi`: for $`\operatorname{Re} a > 0`,
+  $`Q_a(c) \to \Gamma(a)` as $`c \to 0^+`.
+* {forward}`Complex.hasMellin_integral_cpow_mul_exp_neg_add_div_Ioi`: the Mellin transform of $`Q_a`
+  is $`\Gamma(t) \Gamma(t + a)`.
+* {forward}`Complex.mellinInv_Gamma_mul_Gamma_add`: the Mellin–Barnes integral of $`Q_a`.
+* {forward}`Complex.integral_exp_neg_mul_cosh_mul_cosh_Ioi`: Schläfli's integral as a Macdonald
+  integral.
+* {forward}`Complex.mellinConvergent_exp_neg_mul_add_inv` and
+  {forward}`Complex.mellin_exp_neg_mul_add_inv`: the Mellin transform of
+  $`x \mapsto e^{-(\zeta / 2)(x + x^{-1})}` converges everywhere for $`\zeta > 0`, and is
+  $`\int_{\mathbb{R}} e^{-p u} e^{-\zeta \cosh u} \, du` in logarithmic coordinates.
+* {forward}`Complex.integrable_exp_mul_mul_exp_neg_mul_cosh` and
+  {forward}`Real.integrable_exp_mul_mul_exp_neg_mul_cosh`: $`e^{p u} e^{-\zeta \cosh u}` is
+  integrable on the line for $`\operatorname{Re} \zeta > 0`, and
+  {forward}`Complex.integral_exp_mul_mul_exp_neg_mul_cosh` folds its integral onto the half-line as
+  $`2 \int_0^\infty e^{-\zeta \cosh u} \cosh(p u) \, du`.
+* {forward}`Complex.integrable_exp_neg_mul_cosh_mul_cosh` and
+  {forward}`Complex.differentiableOn_integral_exp_neg_mul_cosh_mul_cosh_Ioi`: Schläfli's integrand
+  is integrable on the line, and Schläfli's integral is holomorphic in $`\zeta` on the right
+  half-plane. {forward}`Real.integrable_cosh_mul_mul_exp_neg_mul_cosh` is the integrability of the
+  real integrand.
+* {forward}`Complex.integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_Ioi_one` and
+  {forward}`Complex.integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_two_add`: the Laplace form of
+  $`Q_a` over $`(1, \infty)`, and after the substitution $`r = 1 + t/\zeta`.
+* {forward}`Complex.analyticOnNhd_integral_exp_neg_mul_cpow_mul_two_add_div_cpow_Ioi`: the Laplace
+  integral $`\zeta \mapsto \int_0^\infty e^{-t} t^{a - 1/2} (2 + t/\zeta)^{a - 1/2} \, dt` is
+  holomorphic on the slit plane.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, equations 9.5.8, 9.13.4, 10.32.8, 10.32.9,
   10.32.10 and 10.43.19.
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., §6.22.
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., §6.22.
 
-The Mellin-inversion proof of `Complex.mellinInv_Gamma_mul_Gamma_add` follows that of
-`Complex.mellinInv_Gamma_mul_Gamma_sub` in
-`TauCeti/Analysis/SpecialFunctions/Gamma/MellinBarnes/Basic.lean`, and the holomorphy proof of
-`Complex.differentiableOn_integral_exp_neg_mul_cosh_mul_cosh_Ioi` follows that of
-`Complex.differentiableOn_integral_cpow_mul_exp_neg_mul_Ioi` in
-`TauCeti/Analysis/SpecialFunctions/Gamma/IntegralComplexRate.lean`.
+The Mellin-inversion proof of {forward}`Complex.mellinInv_Gamma_mul_Gamma_add` follows that of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.Basic")}`Complex.mellinInv_Gamma_mul_Gamma_sub`
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.Basic`, and the holomorphy
+proof of {forward}`Complex.differentiableOn_integral_exp_neg_mul_cosh_mul_cosh_Ioi` follows that of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate")}`Complex.differentiableOn_integral_cpow_mul_exp_neg_mul_Ioi`
+in {module}`TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate`.
 -/
 
 public section
@@ -133,8 +146,8 @@ open Complex hiding exp continuous_exp
 
 namespace Complex
 
-/-- For `c > 0` and every complex `a`, the Macdonald integrand `s^{a - 1} e^{-s - c/s}` is
-integrable on `(0, ∞)`. -/
+/-- For $`c > 0` and every complex {lean}`a`, the Macdonald integrand $`s^{a - 1} e^{-s - c/s}` is
+integrable on $`(0, \infty)`. -/
 theorem integrableOn_cpow_mul_exp_neg_add_div_Ioi (a : ℂ) {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun s : ℝ ↦ (s : ℂ) ^ (a - 1) * Real.exp (-(s + c / s))) (Ioi 0) := by
   obtain ⟨n, hn⟩ : ∃ n : ℕ, 0 < a.re + n :=
@@ -152,7 +165,8 @@ theorem integrableOn_cpow_mul_exp_neg_add_div_Ioi (a : ℂ) {c : ℝ} (hc : 0 < 
         rw [add_sub_right_comm, Real.rpow_add hs, Real.rpow_natCast]
         ring
 
-/-- The Macdonald integral `c ↦ ∫₀^∞ s^{a - 1} e^{-s - c/s} ds` is continuous on `(0, ∞)`. -/
+/-- The Macdonald integral $`c \mapsto \int_0^\infty s^{a - 1} e^{-s - c/s} \, ds` is continuous on
+$`(0, \infty)`. -/
 theorem continuousOn_integral_cpow_mul_exp_neg_add_div_Ioi (a : ℂ) :
     ContinuousOn (fun c : ℝ ↦ ∫ s in Ioi (0 : ℝ), (s : ℂ) ^ (a - 1) * Real.exp (-(s + c / s)))
       (Ioi 0) := by
@@ -172,8 +186,9 @@ theorem continuousOn_integral_cpow_mul_exp_neg_add_div_Ioi (a : ℂ) :
     gcongr
   · exact Eventually.of_forall fun s ↦ by fun_prop
 
-/-- **The Macdonald integral at `c = 0`.** For `Re a > 0`, `∫₀^∞ s^{a - 1} e^{-s - c/s} ds` tends
-to Euler's integral `Γ(a)` as `c → 0` through `c ≥ 0`. -/
+/-- *The Macdonald integral at $`c = 0`.* For $`\operatorname{Re} a > 0`,
+$`\int_0^\infty s^{a - 1} e^{-s - c/s} \, ds` tends to Euler's integral $`\Gamma(a)` as $`c \to 0`
+through $`c \ge 0`. -/
 theorem tendsto_integral_cpow_mul_exp_neg_add_div_Ioi {a : ℂ} (ha : 0 < a.re) :
     Tendsto (fun c : ℝ ↦ ∫ s in Ioi (0 : ℝ), (s : ℂ) ^ (a - 1) * Real.exp (-(s + c / s)))
       (𝓝[≥] 0) (𝓝 (Gamma a)) := by
@@ -195,9 +210,11 @@ theorem tendsto_integral_cpow_mul_exp_neg_add_div_Ioi {a : ℂ} (ha : 0 < a.re) 
       fun_prop
     simpa [mul_comm] using hcont.tendsto 0
 
-/-- **The Mellin transform of the Macdonald integral** (the integral form of DLMF 10.43.19). For
-`Re t > 0` and `Re (t + a) > 0`, the Mellin transform of `c ↦ ∫₀^∞ s^{a - 1} e^{-s - c/s} ds`
-converges at `t` and equals `Γ(t) Γ(t + a)`. -/
+/-- *The Mellin transform of the Macdonald integral* (the integral form of DLMF 10.43.19). For
+$`\operatorname{Re} t > 0` and $`\operatorname{Re} (t + a) > 0`, the Mellin transform of
+$`c \mapsto \int_0^\infty s^{a - 1} e^{-s - c/s} \, ds` converges at {lean}`t` and equals
+$`\Gamma(t) \Gamma(t + a)`.
+-/
 theorem hasMellin_integral_cpow_mul_exp_neg_add_div_Ioi {a t : ℂ} (ht : 0 < t.re)
     (hta : 0 < (t + a).re) :
     HasMellin (fun c : ℝ ↦ ∫ s in Ioi (0 : ℝ), (s : ℂ) ^ (a - 1) * Real.exp (-(s + c / s))) t
@@ -215,9 +232,10 @@ theorem hasMellin_integral_cpow_mul_exp_neg_add_div_Ioi {a t : ℂ} (ht : 0 < t.
   push_cast
   ring
 
-/-- **The Mellin–Barnes integral of the Macdonald integral.** On every vertical line
-`Re t = σ` with `σ > 0` and `σ + Re a > 0`, Mellin inversion of `Γ(t) Γ(t + a)` gives
-`∫₀^∞ s^{a - 1} e^{-s - c/s} ds` for `c > 0`. -/
+/-- *The Mellin–Barnes integral of the Macdonald integral.* On every vertical line
+$`\operatorname{Re} t = \sigma` with $`\sigma > 0` and $`\sigma + \operatorname{Re} a > 0`, Mellin
+inversion of $`\Gamma(t) \Gamma(t + a)` gives $`\int_0^\infty s^{a - 1} e^{-s - c/s} \, ds` for
+$`c > 0`. -/
 theorem mellinInv_Gamma_mul_Gamma_add {a : ℂ} {σ : ℝ} (hσ : 0 < σ) (hσa : 0 < σ + a.re) {c : ℝ}
     (hc : 0 < c) :
     mellinInv σ (fun t ↦ Gamma t * Gamma (t + a)) c =
@@ -237,7 +255,8 @@ theorem mellinInv_Gamma_mul_Gamma_add {a : ℂ} {σ : ℝ} (hσ : 0 < σ) (hσa 
   rw [← mellinInv, mellinInv_mellin_eq σ f hc hconv hint
     ((continuousOn_integral_cpow_mul_exp_neg_add_div_Ioi a).continuousAt (Ioi_mem_nhds hc))]
 
-/-- For `ζ > 0` and `s > 0`, `s + (ζ² / 4) / s = (ζ / 2) (x + x⁻¹)` at `x = (2 / ζ) s`. -/
+/-- For $`\zeta > 0` and $`s > 0`, $`s + (\zeta^2 / 4) / s = (\zeta / 2) (x + x^{-1})` at
+$`x = (2 / \zeta) s`. -/
 private lemma integrand_eq_comp_mul_left {ζ : ℝ} (hζ : 0 < ζ) (p : ℂ) :
     EqOn (fun s : ℝ ↦ (s : ℂ) ^ (p - 1) * Real.exp (-(s + ζ ^ 2 / 4 / s)))
       (fun s : ℝ ↦ (s : ℂ) ^ (p - 1) •
@@ -248,14 +267,15 @@ private lemma integrand_eq_comp_mul_left {ζ : ℝ} (hζ : 0 < ζ) (p : ℂ) :
   field_simp
   ring
 
-/-- The Mellin transform of `x ↦ e^{-(ζ / 2)(x + x⁻¹)}` converges at every `p` for `ζ > 0`. -/
+/-- The Mellin transform of $`x \mapsto e^{-(\zeta / 2)(x + x^{-1})}` converges at every {lean}`p`
+for $`\zeta > 0`. -/
 theorem mellinConvergent_exp_neg_mul_add_inv {ζ : ℝ} (hζ : 0 < ζ) (p : ℂ) :
     MellinConvergent (fun x : ℝ ↦ ((Real.exp (-(ζ / 2 * (x + x⁻¹))) : ℝ) : ℂ)) p :=
   (MellinConvergent.comp_mul_left (div_pos two_pos hζ)).mp
     ((integrableOn_cpow_mul_exp_neg_add_div_Ioi p (c := ζ ^ 2 / 4) (by positivity)).congr_fun
       (integrand_eq_comp_mul_left hζ p) measurableSet_Ioi)
 
-/-- In logarithmic coordinates `x = e^{-u}`, `(ζ / 2) (x + x⁻¹) = ζ cosh u`. -/
+/-- In logarithmic coordinates $`x = e^{-u}`, $`(\zeta / 2) (x + x^{-1}) = \zeta \cosh u`. -/
 private lemma exp_neg_mul_add_inv_exp_neg (ζ u : ℝ) :
     ((Real.exp (-(ζ / 2 * (Real.exp (-u) + (Real.exp (-u))⁻¹))) : ℝ) : ℂ) =
       cexp (-((ζ : ℂ) * Real.cosh u)) := by
@@ -263,38 +283,42 @@ private lemma exp_neg_mul_add_inv_exp_neg (ζ u : ℝ) :
   push_cast
   ring_nf
 
-/-- In logarithmic coordinates, the Mellin transform of `x ↦ e^{-(ζ / 2)(x + x⁻¹)}` at `p` is
-`∫_ℝ e^{-p u} e^{-ζ cosh u} du`, for every real `ζ` and complex `p`. -/
+/-- In logarithmic coordinates, the Mellin transform of $`x \mapsto e^{-(\zeta / 2)(x + x^{-1})}` at
+{lean}`p` is $`\int_{\mathbb{R}} e^{-p u} e^{-\zeta \cosh u} \, du`, for every real {lean}`ζ` and
+complex {lean}`p`. -/
 theorem mellin_exp_neg_mul_add_inv (ζ : ℝ) (p : ℂ) :
     mellin (fun x : ℝ ↦ ((Real.exp (-(ζ / 2 * (x + x⁻¹))) : ℝ) : ℂ)) p =
       ∫ u : ℝ, cexp (-p * u) * cexp (-((ζ : ℂ) * Real.cosh u)) := by
   simp only [TauCeti.mellin_eq_integral_exp_smul, exp_neg_mul_add_inv_exp_neg, smul_eq_mul]
 
-/-- The real-`ζ` case of `integrable_exp_mul_mul_exp_neg_mul_cosh`, from the convergence of the
-Mellin transform of `x ↦ e^{-(ζ / 2)(x + x⁻¹)}` in logarithmic coordinates. -/
+/-- The real-{lean}`ζ` case of {forward}`integrable_exp_mul_mul_exp_neg_mul_cosh`, from the
+convergence of the Mellin transform of $`x \mapsto e^{-(\zeta / 2)(x + x^{-1})}` in logarithmic
+coordinates. -/
 private lemma integrable_exp_mul_mul_exp_neg_mul_cosh_of_real {ζ : ℝ} (hζ : 0 < ζ) (p : ℂ) :
     Integrable (fun u : ℝ ↦ cexp (p * u) * cexp (-((ζ : ℂ) * Real.cosh u))) := by
   have h := (TauCeti.mellinConvergent_iff_integrable_exp_smul _ (-p)).mp
     (mellinConvergent_exp_neg_mul_add_inv hζ (-p))
   simpa only [neg_neg, exp_neg_mul_add_inv_exp_neg, smul_eq_mul] using h
 
-/-- For `Re ζ > 0` and every complex `p`, `u ↦ e^{p u} e^{-ζ cosh u}` is integrable on the real
-line. -/
+/-- For $`\operatorname{Re} \zeta > 0` and every complex {lean}`p`,
+$`u \mapsto e^{p u} e^{-\zeta \cosh u}` is integrable on the real line. -/
 theorem integrable_exp_mul_mul_exp_neg_mul_cosh {ζ : ℂ} (hζ : 0 < ζ.re) (p : ℂ) :
     Integrable (fun u : ℝ ↦ cexp (p * u) * cexp (-(ζ * Real.cosh u))) := by
   refine (integrable_exp_mul_mul_exp_neg_mul_cosh_of_real hζ p).norm.mono'
     (Measurable.aestronglyMeasurable (by fun_prop)) (Eventually.of_forall fun u ↦ le_of_eq ?_)
   simp only [norm_mul, norm_exp_neg_mul_ofReal, ofReal_re]
 
-/-- For `ζ > 0` and every real `σ`, `u ↦ e^{σ u} e^{-ζ cosh u}` is integrable on the real line. -/
+/-- For $`\zeta > 0` and every real {lean}`σ`, $`u \mapsto e^{\sigma u} e^{-\zeta \cosh u}` is
+integrable on the real line. -/
 theorem _root_.Real.integrable_exp_mul_mul_exp_neg_mul_cosh (σ : ℝ) {ζ : ℝ} (hζ : 0 < ζ) :
     Integrable (fun u : ℝ ↦ Real.exp (σ * u) * Real.exp (-(ζ * Real.cosh u))) := by
   refine (Complex.integrable_exp_mul_mul_exp_neg_mul_cosh (ζ := ζ) (by simpa using hζ) σ).norm.congr
     (Eventually.of_forall fun u ↦ ?_)
   simp [Complex.norm_exp]
 
-/-- For `Re ζ > 0` and every complex `p`, the integral of `e^{p u} e^{-ζ cosh u}` over the real
-line is `2 ∫₀^∞ e^{-ζ cosh u} cosh (p u) du`: pair `u` with `-u`. -/
+/-- For $`\operatorname{Re} \zeta > 0` and every complex {lean}`p`, the integral of
+$`e^{p u} e^{-\zeta \cosh u}` over the real line is
+$`2 \int_0^\infty e^{-\zeta \cosh u} \cosh(p u) \, du`: pair $`u` with $`-u`. -/
 theorem integral_exp_mul_mul_exp_neg_mul_cosh {ζ : ℂ} (hζ : 0 < ζ.re) (p : ℂ) :
     ∫ u : ℝ, cexp (p * u) * cexp (-(ζ * Real.cosh u)) =
       2 * ∫ u in Ioi (0 : ℝ), cexp (-(ζ * Real.cosh u)) * Complex.cosh (p * u) := by
@@ -307,10 +331,10 @@ theorem integral_exp_mul_mul_exp_neg_mul_cosh {ζ : ℂ} (hζ : 0 < ζ.re) (p : 
   rw [mul_left_comm, two_cosh]
   ring
 
-/-- **Schläfli's integral as a Macdonald integral.** For `ζ > 0` and every complex `p`, the
-substitution `s = (ζ / 2) e^u` gives
-`∫₀^∞ e^{-ζ cosh u} cosh (p u) du = ½ (ζ / 2)^{-p} ∫₀^∞ s^{p - 1} e^{-s - (ζ² / 4) / s} ds`.
-Both sides are classically `K_p(ζ)` (DLMF 10.32.9–10.32.10). -/
+/-- *Schläfli's integral as a Macdonald integral.* For $`\zeta > 0` and every complex {lean}`p`, the
+substitution $`s = (\zeta / 2) e^u` gives
+$`\int_0^\infty e^{-\zeta \cosh u} \cosh(p u) \, du = \frac{1}{2} (\zeta / 2)^{-p} \int_0^\infty s^{p - 1} e^{-s - (\zeta^2 / 4) / s} \, ds`.
+Both sides are classically $`K_p(\zeta)` (DLMF 10.32.9–10.32.10). -/
 theorem integral_exp_neg_mul_cosh_mul_cosh_Ioi {ζ : ℝ} (hζ : 0 < ζ) (p : ℂ) :
     ∫ u in Ioi (0 : ℝ), cexp (-((ζ : ℂ) * Real.cosh u)) * Complex.cosh (p * u) =
       (ζ / 2 : ℂ) ^ (-p) / 2 *
@@ -337,8 +361,8 @@ theorem integral_exp_neg_mul_cosh_mul_cosh_Ioi {ζ : ℝ} (hζ : 0 < ζ) (p : �
   linear_combination
     -(∫ u in Ioi (0 : ℝ), cexp (-((ζ : ℂ) * Real.cosh u)) * Complex.cosh (p * u)) * hunit
 
-/-- For `Re ζ > 0` and every complex `p`, Schläfli's integrand `e^{-ζ cosh u} cosh (p u)` is
-integrable on the real line. -/
+/-- For $`\operatorname{Re} \zeta > 0` and every complex {lean}`p`, Schläfli's integrand
+$`e^{-\zeta \cosh u} \cosh(p u)` is integrable on the real line. -/
 theorem integrable_exp_neg_mul_cosh_mul_cosh {ζ : ℂ} (hζ : 0 < ζ.re) (p : ℂ) :
     Integrable (fun u : ℝ ↦ cexp (-(ζ * Real.cosh u)) * Complex.cosh (p * u)) := by
   refine (((integrable_exp_mul_mul_exp_neg_mul_cosh hζ p).norm.add
@@ -347,8 +371,8 @@ theorem integrable_exp_neg_mul_cosh_mul_cosh {ζ : ℂ} (hζ : 0 < ζ.re) (p : �
   rw [Pi.add_apply, mul_comm, neg_mul]
   exact norm_cosh_mul_le _ _
 
-/-- For `ζ > 0` and every real `ρ`, the real Schläfli integrand `u ↦ cosh(ρ u) e^{-ζ cosh u}` is
-integrable on the real line. -/
+/-- For $`\zeta > 0` and every real {lean}`ρ`, the real Schläfli integrand
+$`u \mapsto \cosh(\rho u) e^{-\zeta \cosh u}` is integrable on the real line. -/
 theorem _root_.Real.integrable_cosh_mul_mul_exp_neg_mul_cosh (ρ : ℝ) {ζ : ℝ} (hζ : 0 < ζ) :
     Integrable (fun u : ℝ ↦ Real.cosh (ρ * u) * Real.exp (-(ζ * Real.cosh u))) := by
   refine (integrable_exp_neg_mul_cosh_mul_cosh (ζ := ζ) (by simpa using hζ) ρ).norm.congr
@@ -357,8 +381,9 @@ theorem _root_.Real.integrable_cosh_mul_mul_exp_neg_mul_cosh (ρ : ℝ) {ζ : �
   rw [norm_mul, norm_exp_neg_mul_ofReal, ofReal_re, ← ofReal_mul, ← ofReal_cosh, norm_real,
     Real.norm_of_nonneg (Real.cosh_pos _).le, mul_comm]
 
-/-- **Schläfli's integral is holomorphic** in `ζ` on the right half-plane: for every complex `p`,
-`ζ ↦ ∫₀^∞ e^{-ζ cosh u} cosh (p u) du` is complex differentiable on `Re ζ > 0`. -/
+/-- *Schläfli's integral is holomorphic* in $`\zeta` on the right half-plane: for every complex
+{lean}`p`, $`\zeta \mapsto \int_0^\infty e^{-\zeta \cosh u} \cosh(p u) \, du` is complex
+differentiable on $`\operatorname{Re} \zeta > 0`. -/
 theorem differentiableOn_integral_exp_neg_mul_cosh_mul_cosh_Ioi (p : ℂ) :
     DifferentiableOn ℂ
       (fun ζ : ℂ ↦ ∫ u in Ioi (0 : ℝ), cexp (-(ζ * Real.cosh u)) * Complex.cosh (p * u))
@@ -411,16 +436,16 @@ theorem differentiableOn_integral_exp_neg_mul_cosh_mul_cosh_Ioi (p : ℂ) :
 
 /-! ### The Laplace form -/
 
-/-- `2^{1 - w} = 2 · 2^{-w}`. -/
+/-- $`2^{1 - w} = 2 \cdot 2^{-w}`. -/
 private theorem two_cpow_one_sub (w : ℂ) : (2 : ℂ) ^ (1 - w) = 2 * 2 ^ (-w) := by
   rw [sub_eq_add_neg, cpow_add _ _ two_ne_zero, cpow_one]
 
-/-- `√π ≠ 0` in `ℂ`. -/
+/-- $`\sqrt{\pi} \ne 0` in $`\mathbb{C}`. -/
 private theorem ofReal_sqrt_pi_ne_zero : (√π : ℂ) ≠ 0 :=
   ofReal_ne_zero.mpr (Real.sqrt_pos.mpr Real.pi_pos).ne'
 
-/-- The Poisson weight `r ↦ (r² - 1)^{a - 1/2}` on `(1, ∞)`, extended by zero, written as the
-Beta weight `y^{1/2 - a} (1 - y)^{a - 1/2}` on `(0, 1]` at `y = r^{-2}`. -/
+/-- The Poisson weight $`r \mapsto (r^2 - 1)^{a - 1/2}` on $`(1, \infty)`, extended by zero, written
+as the Beta weight $`y^{1/2 - a} (1 - y)^{a - 1/2}` on $`(0, 1]` at $`y = r^{-2}`. -/
 private noncomputable def poissonWeight (a : ℂ) (r : ℝ) : ℂ :=
   (Ioc 0 1).indicator (fun y : ℝ ↦ (y : ℂ) ^ (-(a - 1 / 2)) * (1 - (y : ℂ)) ^ (a - 1 / 2))
     (r ^ (-2 : ℝ))
@@ -428,8 +453,9 @@ private noncomputable def poissonWeight (a : ℂ) (r : ℝ) : ℂ :=
 private theorem measurable_poissonWeight (a : ℂ) : Measurable (poissonWeight a) :=
   (Measurable.indicator (by fun_prop) measurableSet_Ioc).comp (by fun_prop)
 
-/-- For `Re a > -1/2` and `Re (s/(-2) - (a - 1/2)) > 0`, the Mellin transform of the Poisson weight
-at `s` is `(1/2) B(s/(-2) - (a - 1/2), a + 1/2)`. -/
+/-- For $`\operatorname{Re} a > -1/2` and $`\operatorname{Re} (s/(-2) - (a - 1/2)) > 0`, the Mellin
+transform of the Poisson weight at {lean}`s` is
+$`(1/2) \operatorname{B}(s/(-2) - (a - 1/2), a + 1/2)`. -/
 private theorem hasMellin_poissonWeight {a s : ℂ} (ha : -(1 / 2) < a.re)
     (hs : 0 < (s / ((-2 : ℝ) : ℂ) - (a - 1 / 2)).re) :
     HasMellin (poissonWeight a) s
@@ -458,8 +484,8 @@ private theorem hasMellin_laplace_poissonWeight {a z : ℂ} (ha : -(1 / 2) < a.r
   have h := TauCeti.hasMellin_integral_mul_comp_mul hw.1 he.1
   rwa [hw.2, he.2] at h
 
-/-- The Mellin transform of `c ↦ c^a P(2 √c)`, where `P` is the Laplace transform of the
-Poisson weight, is `Γ(a + 1/2) / (2 √π) · Γ(t) Γ(t + a)`. -/
+/-- The Mellin transform of $`c \mapsto c^a P(2 \sqrt{c})`, where $`P` is the Laplace transform of
+the Poisson weight, is $`\Gamma(a + 1/2) / (2 \sqrt{\pi}) \cdot \Gamma(t) \Gamma(t + a)`. -/
 private theorem hasMellin_cpow_smul_laplace_poissonWeight {a t : ℂ} (ha : -(1 / 2) < a.re)
     (ht : 0 < t.re) (hta : 0 < (t + a).re) :
     HasMellin (fun c : ℝ ↦ (c : ℂ) ^ a • ∫ r in Ioi (0 : ℝ), poissonWeight a r *
@@ -487,7 +513,7 @@ private theorem hasMellin_cpow_smul_laplace_poissonWeight {a t : ℂ} (ha : -(1 
     betaIntegral t (a + 1 / 2) * Gamma (2 * (t + a)) * √π * two_cpow_one_sub (2 * (t + a))
 
 
-/-- Against `e^{-b r}` with `b > 0`, the Poisson weight is integrable. -/
+/-- Against $`e^{-b r}` with $`b > 0`, the Poisson weight is integrable. -/
 private theorem integrableOn_poissonWeight_mul_exp {a : ℂ} (ha : -(1 / 2) < a.re) {b : ℝ}
     (hb : 0 < b) :
     IntegrableOn (fun r : ℝ ↦ poissonWeight a r * (Real.exp (-(b * r)) : ℂ)) (Ioi 0) := by
@@ -511,8 +537,8 @@ private theorem integrableOn_poissonWeight_mul_exp {a : ℂ} (ha : -(1 / 2) < a.
       ≤ ‖poissonWeight a r‖ * (n.factorial / b ^ n * r ^ (-(n : ℝ))) := by gcongr
     _ = _ := by ring
 
-/-- The Laplace transform `x ↦ ∫₀^∞ w(r) e^{-x r} dr` of the Poisson weight is continuous on
-`(0, ∞)`. -/
+/-- The Laplace transform $`x \mapsto \int_0^\infty w(r) e^{-x r} \, dr` of the Poisson weight is
+continuous on $`(0, \infty)`. -/
 private theorem continuousOn_laplace_poissonWeight {a : ℂ} (ha : -(1 / 2) < a.re) :
     ContinuousOn (fun x : ℝ ↦ ∫ r in Ioi (0 : ℝ), poissonWeight a r * (Real.exp (-(x * r)) : ℂ))
       (Ioi 0) := by
@@ -531,8 +557,8 @@ private theorem continuousOn_laplace_poissonWeight {a : ℂ} (ha : -(1 / 2) < a.
   · exact Eventually.of_forall fun r ↦ by fun_prop
 
 
-/-- The Macdonald integral `∫₀^∞ s^{a-1} e^{-s-c/s} ds` as `c^a` times the Laplace transform of
-the Poisson weight at `2 √c`, by Mellin uniqueness. -/
+/-- The Macdonald integral $`\int_0^\infty s^{a-1} e^{-s-c/s} \, ds` as $`c^a` times the Laplace
+transform of the Poisson weight at $`2 \sqrt{c}`, by Mellin uniqueness. -/
 private theorem integral_cpow_mul_exp_neg_add_div_Ioi_eq_poissonWeight {a : ℂ}
     (ha : -(1 / 2) < a.re) {c : ℝ} (hc : 0 < c) :
     ∫ s in Ioi (0 : ℝ), (s : ℂ) ^ (a - 1) * Real.exp (-(s + c / s)) =
@@ -568,7 +594,8 @@ private theorem integral_cpow_mul_exp_neg_add_div_Ioi_eq_poissonWeight {a : ℂ}
     (continuousOn_integral_cpow_mul_exp_neg_add_div_Ioi a) hcont hc
 
 
-/-- Off `r = 1`, the Poisson weight is `(r² - 1)^{a - 1/2}` on `(1, ∞)` and zero on `(0, 1)`. -/
+/-- Off $`r = 1`, the Poisson weight is $`(r^2 - 1)^{a - 1/2}` on $`(1, \infty)` and zero on
+$`(0, 1)`. -/
 private theorem poissonWeight_eq_indicator (a : ℂ) {r : ℝ} (hr : 0 < r) (hr1 : r ≠ 1) :
     poissonWeight a r = (Ioi 1).indicator (fun r : ℝ ↦ ((r ^ 2 - 1 : ℝ) : ℂ) ^ (a - 1 / 2)) r := by
   have hr2 : r ^ (-2 : ℝ) = (r ^ 2)⁻¹ := by
@@ -586,10 +613,10 @@ private theorem poissonWeight_eq_indicator (a : ℂ) {r : ℝ} (hr : 0 < r) (hr1
     push_cast
     field_simp
 
-/-- **The Macdonald integral as a Laplace integral over `(1, ∞)`** (the integral form of
-DLMF 10.32.8 for real argument). For `Re a > -1/2` and `ζ > 0`,
-`∫₀^∞ s^{a - 1} e^{-s - ζ²/(4s)} ds
-  = (2 √π / Γ(a + 1/2)) (ζ²/4)^a ∫₁^∞ e^{-ζ r} (r² - 1)^{a - 1/2} dr`. -/
+/-- *The Macdonald integral as a Laplace integral over $`(1, \infty)`* (the integral form of DLMF
+10.32.8 for real argument). For $`\operatorname{Re} a > -1/2` and $`\zeta > 0`,
+$`\int_0^\infty s^{a - 1} e^{-s - \zeta^2/(4s)} \, ds = (2 \sqrt{\pi} / \Gamma(a + 1/2)) (\zeta^2/4)^a \int_1^\infty e^{-\zeta r} (r^2 - 1)^{a - 1/2} \, dr`.
+-/
 theorem integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_Ioi_one {a : ℂ} (ha : -(1 / 2) < a.re)
     {ζ : ℝ} (hζ : 0 < ζ) :
     ∫ s in Ioi (0 : ℝ), (s : ℂ) ^ (a - 1) * Real.exp (-(s + ζ ^ 2 / 4 / s)) =
@@ -609,8 +636,9 @@ theorem integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_Ioi_one {a : ℂ} (ha 
   by_cases h : r ∈ Ioi (1 : ℝ) <;> simp [h, mul_comm]
 
 
-/-- The substitution `r = 1 + t/ζ`: for `ζ > 0`,
-`∫₁^∞ e^{-ζ r} (r² - 1)^α dr = ζ^{-α} ζ⁻¹ e^{-ζ} ∫₀^∞ e^{-t} t^α (2 + t/ζ)^α dt`. -/
+/-- The substitution $`r = 1 + t/\zeta`: for $`\zeta > 0`,
+$`\int_1^\infty e^{-\zeta r} (r^2 - 1)^\alpha \, dr = \zeta^{-\alpha} \zeta^{-1} e^{-\zeta} \int_0^\infty e^{-t} t^\alpha (2 + t/\zeta)^\alpha \, dt`.
+-/
 private theorem integral_Ioi_one_eq_integral_two_add {α : ℂ} {ζ : ℝ} (hζ : 0 < ζ) :
     ∫ r in Ioi (1 : ℝ), (Real.exp (-(ζ * r)) : ℂ) * ((r ^ 2 - 1 : ℝ) : ℂ) ^ α =
       (ζ : ℂ) ^ (-α) * (ζ : ℂ)⁻¹ * Real.exp (-ζ) * ∫ t in Ioi (0 : ℝ),
@@ -635,7 +663,7 @@ private theorem integral_Ioi_one_eq_integral_two_add {α : ℂ} {ζ : ℝ} (hζ 
   ring
 
 
-/-- `(ζ²/4)^a ζ^{-(a - 1/2)} ζ⁻¹ = 2^{-2a} ζ^{a - 1/2}` for `ζ > 0`. -/
+/-- $`(\zeta^2/4)^a \zeta^{-(a - 1/2)} \zeta^{-1} = 2^{-2a} \zeta^{a - 1/2}` for $`\zeta > 0`. -/
 private theorem cpow_mul_cpow_mul_inv {a : ℂ} {ζ : ℝ} (hζ : 0 < ζ) :
     ((ζ ^ 2 / 4 : ℝ) : ℂ) ^ a * ((ζ : ℂ) ^ (-(a - 1 / 2)) * (ζ : ℂ)⁻¹) =
       (2 : ℂ) ^ (-(2 * a)) * (ζ : ℂ) ^ (a - 1 / 2) := by
@@ -656,10 +684,10 @@ private theorem cpow_mul_cpow_mul_inv {a : ℂ} {ζ : ℝ} (hζ : 0 < ζ) :
   push_cast
   ring
 
-/-- **The Macdonald integral in Laplace form** (DLMF 10.32.8 for real argument, after the
-substitution `r = 1 + t/ζ`). For `Re a > -1/2` and `ζ > 0`,
-`∫₀^∞ s^{a - 1} e^{-s - ζ²/(4s)} ds = (2^{1 - 2a} √π / Γ(a + 1/2)) ζ^{a - 1/2} e^{-ζ}
-  · ∫₀^∞ e^{-t} t^{a - 1/2} (2 + t/ζ)^{a - 1/2} dt`. -/
+/-- *The Macdonald integral in Laplace form* (DLMF 10.32.8 for real argument, after the substitution
+$`r = 1 + t/\zeta`). For $`\operatorname{Re} a > -1/2` and $`\zeta > 0`,
+$`\int_0^\infty s^{a - 1} e^{-s - \zeta^2/(4s)} \, ds = (2^{1 - 2a} \sqrt{\pi} / \Gamma(a + 1/2)) \zeta^{a - 1/2} e^{-\zeta} \cdot \int_0^\infty e^{-t} t^{a - 1/2} (2 + t/\zeta)^{a - 1/2} \, dt`.
+-/
 theorem integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_two_add {a : ℂ}
     (ha : -(1 / 2) < a.re) {ζ : ℝ} (hζ : 0 < ζ) :
     ∫ s in Ioi (0 : ℝ), (s : ℂ) ^ (a - 1) * Real.exp (-(s + ζ ^ 2 / 4 / s)) =
@@ -673,9 +701,9 @@ theorem integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_two_add {a : ℂ}
     (Real.exp (-t) : ℂ) * (t : ℂ) ^ (a - 1 / 2) * (2 + (t : ℂ) / ζ) ^ (a - 1 / 2)) * h
 
 
-/-- On `[m, 2 + t/r]` with `m > 0`, `x^p` is at most `m^p + (2 + r⁻¹)^{p⁺} (1 + t^{p⁺})`, where
-`p⁺ = max p 0`: for `p ≤ 0` use the lower end, for `p ≥ 0` the upper end and
-`2 + t/r ≤ (2 + r⁻¹) max 1 t`. -/
+/-- On $`[m, 2 + t/r]` with $`m > 0`, $`x^p` is at most $`m^p + (2 + r^{-1})^{p^+} (1 + t^{p^+})`,
+where {lean}`p⁺ = max p 0`: for $`p \le 0` use the lower end, for $`p \ge 0` the upper end and
+$`2 + t/r \le (2 + r^{-1}) \max 1 t`. -/
 private theorem rpow_le_of_le_two_add_div {m r t x : ℝ} (p : ℝ) (hm : 0 < m) (hr : 0 < r)
     (ht : 0 ≤ t) (hlo : m ≤ x) (hhi : x ≤ 2 + t / r) :
     x ^ p ≤ m ^ p + (2 + r⁻¹) ^ max p 0 * (1 + t ^ max p 0) := by
@@ -699,7 +727,8 @@ private theorem rpow_le_of_le_two_add_div {m r t x : ℝ} (p : ℝ) (hm : 0 < m)
       nlinarith [inv_pos.2 hr]
     nlinarith
 
-/-- If `|arg w| ≤ π - δ` with `δ ≥ 0` and `t > 0`, then `2 sin (δ/2) ≤ ‖2 + t/w‖`. -/
+/-- If {lean}`|arg w| ≤ π - δ` with $`\delta \ge 0` and $`t > 0`, then
+$`2 \sin (\delta/2) \le \|2 + t/w\|`. -/
 private theorem two_mul_sin_le_norm_two_add_div {w : ℂ} {δ t : ℝ} (hδ : 0 ≤ δ)
     (hw : |arg w| ≤ π - δ) (ht : 0 < t) : 2 * Real.sin (δ / 2) ≤ ‖2 + (t : ℂ) / w‖ := by
   have h := sin_half_mul_norm_add_le_norm_add_ofReal_of_abs_arg_le hδ
@@ -710,12 +739,13 @@ private theorem two_mul_sin_le_norm_two_add_div {w : ℂ} {δ t : ℝ} (hδ : 0 
     (by linarith [abs_nonneg (arg w), Real.pi_pos])
   nlinarith [norm_nonneg ((t : ℂ) / w)]
 
-/-- **Holomorphy of the Laplace integral.** For `Re a > -1/2`, the Laplace integral
-`w ↦ ∫₀^∞ e^{-t} t^{a - 1/2} (2 + t/w)^{a - 1/2} dt` of
-`Complex.integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_two_add` is holomorphic on the slit
-plane. Near a point `w₀` of the slit plane, `|arg (t/w)| = |arg w|` stays below some `π - δ` and
-`‖w‖` stays above `‖w₀‖/2`, so `2 sin (δ/2) ≤ ‖2 + t/w‖ ≤ 2 + 2t/‖w₀‖` and the integrand is
-dominated by Gamma integrands. -/
+/-- *Holomorphy of the Laplace integral.* For $`\operatorname{Re} a > -1/2`, the Laplace integral
+$`w \mapsto \int_0^\infty e^{-t} t^{a - 1/2} (2 + t/w)^{a - 1/2} \, dt` of
+{name}`Complex.integral_cpow_mul_exp_neg_add_div_Ioi_eq_integral_two_add` is holomorphic on the slit
+plane. Near a point $`w_0` of the slit plane, $`|\arg (t/w)| = |\arg w|` stays below some
+$`\pi - \delta` and $`\|w\|` stays above $`\|w_0\|/2`, so
+$`2 \sin (\delta/2) \le \|2 + t/w\| \le 2 + 2t/\|w_0\|` and the integrand is dominated by Gamma
+integrands. -/
 theorem analyticOnNhd_integral_exp_neg_mul_cpow_mul_two_add_div_cpow_Ioi {a : ℂ}
     (ha : -(1 / 2) < a.re) :
     AnalyticOnNhd ℂ (fun w : ℂ ↦ ∫ t in Ioi (0 : ℝ),

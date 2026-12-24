@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mehler–Heine coefficients
 
 In the Jacobi and Laguerre Mehler–Heine expansions, the coefficient
-`TauCeti.mehlerHeineCoeff α n i` tends to the reciprocal gamma function at `α + i + 1`.
-The recurrence in `i` gives a uniform bound even when `α` is a negative integer.
+{forward_lean}`TauCeti.mehlerHeineCoeff α n i` tends to the reciprocal gamma function at
+$`\alpha + i + 1`. The recurrence in $`i` gives a uniform bound even when $`\alpha` is a negative
+integer.
 
 ## Main results
 
-* `TauCeti.tendsto_mehlerHeineCoeff` gives the limit for fixed `i`.
-* `TauCeti.add_mul_mehlerHeineCoeff_succ` relates successive coefficients without division by
-  `α + i + 1`.
-* `TauCeti.exists_eventually_norm_mehlerHeineCoeff_le` bounds all indices `i ≤ n` for large `n`.
+* {forward}`TauCeti.tendsto_mehlerHeineCoeff` gives the limit for fixed $`i`.
+* {forward}`TauCeti.add_mul_mehlerHeineCoeff_succ` relates successive coefficients without division
+  by $`\alpha + i + 1`.
+* {forward}`TauCeti.exists_eventually_norm_mehlerHeineCoeff_le` bounds all indices $`i \le n` for
+  large $`n`.
 -/
 
 public section
@@ -40,7 +45,7 @@ theorem mehlerHeineCoeff_def (α : ℂ) (n i : ℕ) :
     mehlerHeineCoeff α n i = (n : ℂ) ^ (-α) *
       (ascPochhammer ℂ (n - i)).eval (α + i + 1) / ((n - i)! * (n : ℂ) ^ i) := (rfl)
 
-/-- For each `i`, the Mehler–Heine coefficient tends to `1 / Γ(α + i + 1)`. -/
+/-- For each {lean}`i`, the Mehler–Heine coefficient tends to $`1 / \Gamma(\alpha + i + 1)`. -/
 theorem tendsto_mehlerHeineCoeff (α : ℂ) (i : ℕ) :
     Tendsto (fun n => mehlerHeineCoeff α n i) atTop (𝓝 (Complex.Gamma (α + i + 1))⁻¹) := by
   have h := ((Complex.tendsto_ascPochhammer_eval_div_natCast_cpow_mul_factorial
@@ -71,7 +76,7 @@ theorem add_mul_mehlerHeineCoeff_succ (α : ℂ) {n i : ℕ} (hi : i < n) :
     ← add_assoc]
   field_simp
 
-/-- The Mehler–Heine coefficient is bounded uniformly in `i ≤ n`, for all large `n`. -/
+/-- The Mehler–Heine coefficient is bounded uniformly in $`i \le n`, for all large $`n`. -/
 theorem exists_eventually_norm_mehlerHeineCoeff_le (α : ℂ) :
     ∃ B, ∀ᶠ n in atTop, ∀ i ≤ n, ‖mehlerHeineCoeff α n i‖ ≤ B := by
   set i₀ := ⌈‖α‖⌉₊

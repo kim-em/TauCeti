@@ -6,34 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass cannot split under a concave power
 
-For `0 < t ≤ 1` and `0 ≤ α ≤ 1`, the power `u ↦ u ^ t` lies above the diagonal on `[0, 1]`, so
-`α ^ t + (1 - α) ^ t ≥ α + (1 - α) = 1`. Hence, if `c (1 - α) ^ t + Y α ^ t ≤ Y` for constants
-`0 < c` and `Y < c`, the mass `α` must be `1`: for `Y ≤ 0` because `Y α ^ t ≥ Y` forces
-`c (1 - α) ^ t ≤ 0`, and for `Y > 0` because rearranging gives
-`(c - Y) (1 - α) ^ t ≤ Y (1 - α ^ t - (1 - α) ^ t) ≤ 0`. Either way `(1 - α) ^ t = 0`.
+For $`0 < t \le 1` and $`0 \le \alpha \le 1`, the power $`u \mapsto u^t` lies above the diagonal on
+$`[0, 1]`, so $`\alpha^t + (1 - \alpha)^t \ge \alpha + (1 - \alpha) = 1`. Hence, if
+$`c (1 - \alpha)^t + Y \alpha^t \le Y` for constants $`0 < c` and $`Y < c`, the mass $`\alpha` must
+be $`1`: for $`Y \le 0` because $`Y \alpha^t \ge Y` forces $`c (1 - \alpha)^t \le 0`, and for
+$`Y > 0` because rearranging gives
+$`(c - Y) (1 - \alpha)^t \le Y (1 - \alpha^t - (1 - \alpha)^t) \le 0`. Either way
+$`(1 - \alpha)^t = 0`.
 
 This is the arithmetic of the dichotomy step of concentration-compactness arguments: when a
-minimization problem with constant `Y` splits a unit mass into a part `α` that stays and a part
-`1 - α` that concentrates at a strictly higher cost `c > Y`, no mass can be lost. It closes the
-compactness argument for Yamabe minimizing sequences below the sphere threshold
-(`TauCeti.Analysis.PDE.Yamabe.Compactness`).
+minimization problem with constant $`Y` splits a unit mass into a part $`\alpha` that stays and a
+part $`1 - \alpha` that concentrates at a strictly higher cost $`c > Y`, no mass can be lost. It
+closes the compactness argument for Yamabe minimizing sequences below the sphere threshold
+({module -checked}`TauCeti.Analysis.PDE.Yamabe.Compactness`).
 
 ## Main results
 
-* `Real.eq_one_of_mul_rpow_add_mul_rpow_le`: if `c (1 - α) ^ t + Y α ^ t ≤ Y` with `0 ≤ α ≤ 1`,
-  `0 < t ≤ 1`, `0 < c` and `Y < c`, then `α = 1`.
+* {forward}`Real.eq_one_of_mul_rpow_add_mul_rpow_le`: if $`c (1 - \alpha)^t + Y \alpha^t \le Y` with
+  $`0 \le \alpha \le 1`, $`0 < t \le 1`, $`0 < c` and $`Y < c`, then $`\alpha = 1`.
 -/
 
 public section
 
 namespace Real
 
-/-- **No splitting of mass under a concave power.** If `c (1 - α) ^ t + Y α ^ t ≤ Y` with
-`0 ≤ α ≤ 1`, `0 < t ≤ 1`, `0 < c` and `Y < c`, then `α = 1`. -/
+/-- *No splitting of mass under a concave power.* If $`c (1 - \alpha)^t + Y \alpha^t \le Y` with
+$`0 \le \alpha \le 1`, $`0 < t \le 1`, $`0 < c` and $`Y < c`, then $`\alpha = 1`. -/
 theorem eq_one_of_mul_rpow_add_mul_rpow_le {Y c t α : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1)
     (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (hc : 0 < c) (hYc : Y < c)
     (h : c * (1 - α) ^ t + Y * α ^ t ≤ Y) : α = 1 := by

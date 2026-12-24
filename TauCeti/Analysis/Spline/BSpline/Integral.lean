@@ -12,25 +12,28 @@ import TauCeti.Analysis.Calculus.DividedDifference.Leibniz
 import TauCeti.Analysis.Spline.BSpline.DividedDifference
 import TauCeti.MeasureTheory.Integral.TruncatedPower
 import TauCeti.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral of a B-spline
 
-For nondecreasing knots, `Monotone.integral_bSpline` gives the integral of a normalized
+For nondecreasing knots, {forward}`Monotone.integral_bSpline` gives the integral of a normalized
 B-spline as the length of its knot span divided by its order.
 These masses give the weights for comparing spline norms with coefficient norms.
 
-For arbitrary knots, `TauCeti.integrable_bSpline` gives integrability for any measure
+For arbitrary knots, {forward}`TauCeti.integrable_bSpline` gives integrability for any measure
 finite on compact sets.
 
-We use `TauCeti.bSpline_eq_dividedDifference` to write the spline as a difference of two
+We use {name}`TauCeti.bSpline_eq_dividedDifference` to write the spline as a difference of two
 divided differences of truncated powers. Integrating in the breakpoint gives divided differences
 of a shifted monomial. The final divided difference is one by
-`Monotone.dividedDifference_sub_pow_eq_one`.
+{name}`Monotone.dividedDifference_sub_pow_eq_one`.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 5, p. 146.
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 5, p. 146.
 -/
 
 public section

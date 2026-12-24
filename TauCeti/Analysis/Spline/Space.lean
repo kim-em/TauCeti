@@ -8,49 +8,56 @@ module
 public import Mathlib.RingTheory.Polynomial.DegreeLT
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spline spaces with prescribed multiplicities
 
-A spline of degree `n` on the breakpoints `x 0, x 1, …, x (K + 1)` is a function that is a
-polynomial of degree at most `n` on each of the `K + 1` intervals `[x j, x (j + 1)]`, with
+A spline of degree $`n` on the breakpoints $`x 0, x 1, \ldots, x (K + 1)` is a function that is a
+polynomial of degree at most $`n` on each of the $`K + 1` intervals $`[x(j), x(j + 1)]`, with
 prescribed smoothness at the interior breakpoints. We record a spline by its tuple of polynomial
-pieces, so that no right end-point convention enters and the dimension of the space of splines is
-a `Module.finrank`. A multiplicity `mult i` at the interior breakpoint `x (i + 1)` asks the two
-adjacent pieces to agree there to order `n - mult i`: their difference is divisible by
-`(X - x (i + 1)) ^ (n + 1 - mult i)`. Multiplicity `1` gives the classical splines of class
-`C^(n - 1)`, multiplicity `n + 1` imposes no condition, and multiplicity `0` asks the two pieces to
-coincide.
+pieces, so that no right end-point convention enters and the dimension of the space of splines is a
+{name}`Module.finrank`. A multiplicity $`\operatorname{mult}(i)` at the interior breakpoint
+$`x(i + 1)` asks the two adjacent pieces to agree there to order $`n - \operatorname{mult}(i)`:
+their difference is divisible by $`(X - x (i + 1))^{n + 1 - \operatorname{mult}(i)}`. Multiplicity
+$`1` gives the classical splines of class $`C^{n - 1}`, multiplicity $`n + 1` imposes no condition,
+and multiplicity $`0` asks the two pieces to coincide.
 
-The main result is the dimension count `n + 1 + ∑ i, mult i` of Schumaker, for multiplicities
-`mult i ≤ n + 1`. It comes from an explicit parametrization: a spline is determined by its first
-piece `p`, of degree at most `n`, and by the quotients `q i` of its jumps `s (i + 1) - s i` by
-`(X - x (i + 1)) ^ (n + 1 - mult i)`, which have degree less than `mult i`; conversely every such
-`p` and `q` give the spline whose `j`-th piece is
-`p + ∑_{i < j} (X - x (i + 1)) ^ (n + 1 - mult i) * q i`. For real increasing breakpoints this is
-the representation of a spline by truncated powers. The breakpoints need not be distinct or
-increasing for the count, and the coefficients may lie in any nontrivial commutative ring.
+The main result is the dimension count $`n + 1 + \sum_i \operatorname{mult}(i)` of Schumaker, for
+multiplicities $`\operatorname{mult}(i) \le n + 1`. It comes from an explicit parametrization: a
+spline is determined by its first piece $`p`, of degree at most $`n`, and by the quotients $`q(i)`
+of its jumps $`s(i + 1) - s(i)` by $`(X - x (i + 1))^{n + 1 - \operatorname{mult}(i)}`, which have
+degree less than $`\operatorname{mult}(i)`; conversely every such $`p` and $`q` give the spline
+whose $`j`-th piece is
+$`p + \sum_{i < j} (X - x(i + 1))^{n + 1 - \operatorname{mult}(i)} \cdot q(i)`. For real increasing
+breakpoints this is the representation of a spline by truncated powers. The breakpoints need not be
+distinct or increasing for the count, and the coefficients may lie in any nontrivial commutative
+ring.
 
 The B-splines of a knot sequence with these multiplicities form another basis of the spline space
 (the Curry–Schoenberg theorem); its proof compares their number with the dimension computed here.
 
 ## Main definitions
 
-* `TauCeti.splineSpace n K x mult`: the splines of degree `n` on the breakpoints `x` with interior
-  multiplicities `mult`, as a submodule of the tuples of `K + 1` polynomials.
-* `TauCeti.splineSpaceEquiv`: for `mult i ≤ n + 1`, the linear equivalence of the spline space
-  with the polynomials of degree less than `n + 1` times the product of the polynomials of degree
-  less than `mult i`, sending a spline to its first piece and the quotients of its jumps.
+* {forward}`TauCeti.splineSpace` of $`n`, $`K`, $`x` and $`\operatorname{mult}`: the splines of
+  degree $`n` on the breakpoints $`x` with interior multiplicities $`\operatorname{mult}`, as a
+  submodule of the tuples of $`K + 1` polynomials.
+* {forward}`TauCeti.splineSpaceEquiv`: for $`\operatorname{mult}(i) \le n + 1`, the linear
+  equivalence of the spline space with the polynomials of degree less than $`n + 1` times the
+  product of the polynomials of degree less than $`\operatorname{mult}(i)`, sending a spline to its
+  first piece and the quotients of its jumps.
 
 ## Main statements
 
-* `TauCeti.mem_splineSpace`: the membership criterion.
-* `TauCeti.finrank_splineSpace`: for `mult i ≤ n + 1`, the spline space has dimension
-  `n + 1 + ∑ i, mult i`.
+* {forward}`TauCeti.mem_splineSpace`: the membership criterion.
+* {forward}`TauCeti.finrank_splineSpace`: for $`\operatorname{mult}(i) \le n + 1`, the spline space
+  has dimension $`n + 1 + \sum_i \operatorname{mult}(i)`.
 
 ## References
 
-* L. L. Schumaker, *Spline Functions: Basic Theory*, 3rd ed., Cambridge University Press, 2007,
+* L. L. Schumaker, _Spline Functions: Basic Theory_, 3rd ed., Cambridge University Press, 2007,
   Definition 4.1 and Theorem 4.4.
 -/
 
@@ -62,12 +69,12 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The splines of degree `n` on the breakpoints `x 0, …, x (K + 1)` with multiplicities `mult` at
-the interior breakpoints, as tuples of polynomial pieces: each of the `K + 1` pieces has degree at
-most `n`, and at the interior breakpoint `x (i + 1)` the difference of the two adjacent pieces is
-divisible by `(X - x (i + 1)) ^ (n + 1 - mult i)`, that is, the pieces agree there to order
-`n - mult i`. The end breakpoints `x 0` and `x (K + 1)` delimit the interval carrying the spline
-and impose no condition on the pieces. -/
+/-- The splines of degree {lean}`n` on the breakpoints $`x 0, \ldots, x (K + 1)` with multiplicities
+{lean}`mult` at the interior breakpoints, as tuples of polynomial pieces: each of the $`K + 1`
+pieces has degree at most {lean}`n`, and at the interior breakpoint $`x(i + 1)` the difference of
+the two adjacent pieces is divisible by $`(X - x (i + 1))^{n + 1 - \operatorname{mult}(i)}`, that
+is, the pieces agree there to order $`n - \operatorname{mult}(i)`. The end breakpoints {lean}`x 0`
+and $`x(K + 1)` delimit the interval carrying the spline and impose no condition on the pieces. -/
 noncomputable def splineSpace (n K : ℕ) (x : Fin (K + 2) → R) (mult : Fin K → ℕ) :
     Submodule R (Fin (K + 1) → R[X]) :=
   (⨅ j : Fin (K + 1),
@@ -78,8 +85,9 @@ noncomputable def splineSpace (n K : ℕ) (x : Fin (K + 2) → R) (mult : Fin K 
 
 variable {n K : ℕ} {x : Fin (K + 2) → R} {mult : Fin K → ℕ}
 
-/-- A tuple of polynomials is a spline when its pieces have degree at most `n` and the jump at
-each interior breakpoint `x (i + 1)` is divisible by `(X - x (i + 1)) ^ (n + 1 - mult i)`. -/
+/-- A tuple of polynomials is a spline when its pieces have degree at most {lean}`n` and the jump at
+each interior breakpoint $`x(i + 1)` is divisible by
+$`(X - x (i + 1))^{n + 1 - \operatorname{mult}(i)}`. -/
 theorem mem_splineSpace {s : Fin (K + 1) → R[X]} :
     s ∈ splineSpace n K x mult ↔ (∀ j, (s j).degree ≤ n) ∧
       ∀ i : Fin K,
@@ -88,8 +96,8 @@ theorem mem_splineSpace {s : Fin (K + 1) → R[X]} :
 
 /-! ### The parametrization by the first piece and the jumps -/
 
-/-- The tuple with first piece `p` whose jump at the interior breakpoint `x (i + 1)` is
-`(X - x (i + 1)) ^ (n + 1 - mult i) * q i`. -/
+/-- The tuple with first piece $`p` whose jump at the interior breakpoint $`x(i + 1)` is
+$`(X - x(i + 1))^{n + 1 - \operatorname{mult}(i)} \cdot q(i)`. -/
 private noncomputable def jumpSum (n K : ℕ) (x : Fin (K + 2) → R) (mult : Fin K → ℕ) :
     (degreeLT R (n + 1) × Π i : Fin K, degreeLT R (mult i)) →ₗ[R] Fin (K + 1) → R[X] :=
   LinearMap.pi fun j => (degreeLT R (n + 1)).subtype ∘ₗ LinearMap.fst _ _ _ +
@@ -144,8 +152,8 @@ private theorem jumpSum_mem (hmult : ∀ i, mult i ≤ n + 1)
   · rw [jumpSum_succ_sub_castSucc]
     exact dvd_mul_right _ _
 
-/-- The jump of a spline at the interior breakpoint `x (i + 1)`, divided by
-`(X - x (i + 1)) ^ (n + 1 - mult i)`, has degree less than `mult i`. -/
+/-- The jump of a spline at the interior breakpoint $`x(i + 1)`, divided by
+$`(X - x (i + 1))^{n + 1 - \operatorname{mult}(i)}`, has degree less than {lean}`mult i`. -/
 private theorem jump_divByMonic_mem_degreeLT (hmult : ∀ i, mult i ≤ n + 1)
     {s : Fin (K + 1) → R[X]} (hs : s ∈ splineSpace n K x mult) (i : Fin K) :
     (s i.succ - s i.castSucc) /ₘ (X - C (x i.succ.castSucc)) ^ (n + 1 - mult i) ∈
@@ -176,10 +184,11 @@ private theorem bijective_codRestrict_jumpSum (hmult : ∀ i, mult i ≤ n + 1) 
     obtain ⟨pq, hpq⟩ := jumpSum_surjective hmult s.property
     exact ⟨pq, Subtype.ext hpq⟩⟩
 
-/-- For multiplicities `mult i ≤ n + 1`, the spline space is linearly equivalent to the
-polynomials of degree less than `n + 1` times the product of the polynomials of degree less than
-`mult i`: a spline `s` corresponds to its first piece `s 0` and to the quotients `q i` of its jumps,
-`s (i + 1) - s i = (X - x (i + 1)) ^ (n + 1 - mult i) * q i`. -/
+/-- For multiplicities $`\operatorname{mult}(i) \le n + 1`, the spline space is linearly equivalent
+to the polynomials of degree less than $`n + 1` times the product of the polynomials of degree less
+than $`\operatorname{mult}(i)`: a spline $`s` corresponds to its first piece $`s(0)` and to the
+quotients $`q(i)` of its jumps,
+$`s(i + 1) - s(i) = (X - x(i + 1))^{n + 1 - \operatorname{mult}(i)} \cdot q(i)`. -/
 noncomputable def splineSpaceEquiv (hmult : ∀ i, mult i ≤ n + 1) :
     splineSpace n K x mult ≃ₗ[R] degreeLT R (n + 1) × Π i : Fin K, degreeLT R (mult i) :=
   (LinearEquiv.ofBijective _ (bijective_codRestrict_jumpSum hmult)).symm
@@ -190,8 +199,9 @@ private theorem coe_splineSpaceEquiv_symm (hmult : ∀ i, mult i ≤ n + 1)
   rw [splineSpaceEquiv, LinearEquiv.symm_symm, LinearEquiv.ofBijective_apply,
     LinearMap.codRestrict_apply]
 
-/-- The inverse of `splineSpaceEquiv` sends a first piece `p` and jump quotients `q` to the spline
-whose `j`-th piece is `p + ∑_{i < j} (X - x (i + 1)) ^ (n + 1 - mult i) * q i`. -/
+/-- The inverse of {name}`splineSpaceEquiv` sends a first piece $`p` and jump quotients $`q` to the
+spline whose {lean}`j`-th piece is
+$`p + \sum_{i < j} (X - x(i + 1))^{n + 1 - \operatorname{mult}(i)} \cdot q(i)`. -/
 @[simp]
 theorem splineSpaceEquiv_symm_apply (hmult : ∀ i, mult i ≤ n + 1)
     (pq : degreeLT R (n + 1) × Π i : Fin K, degreeLT R (mult i)) (j : Fin (K + 1)) :
@@ -200,16 +210,16 @@ theorem splineSpaceEquiv_symm_apply (hmult : ∀ i, mult i ≤ n + 1)
         (X - C (x i.succ.castSucc)) ^ (n + 1 - mult i) * (pq.2 i : R[X]) := by
   rw [coe_splineSpaceEquiv_symm, jumpSum_apply]
 
-/-- The first component of `splineSpaceEquiv` is the first piece of the spline. -/
+/-- The first component of {name}`splineSpaceEquiv` is the first piece of the spline. -/
 @[simp]
 theorem coe_splineSpaceEquiv_fst (hmult : ∀ i, mult i ≤ n + 1) (s : splineSpace n K x mult) :
     ((splineSpaceEquiv hmult s).1 : R[X]) = (s : Fin (K + 1) → R[X]) 0 := by
   conv_rhs => rw [← (splineSpaceEquiv hmult).symm_apply_apply s, coe_splineSpaceEquiv_symm,
     jumpSum_zero]
 
-/-- The second component of `splineSpaceEquiv` gives the jumps of the spline: the difference of
-its pieces at the interior breakpoint `x (i + 1)` is `(X - x (i + 1)) ^ (n + 1 - mult i)` times
-the `i`-th jump quotient. -/
+/-- The second component of {name}`splineSpaceEquiv` gives the jumps of the spline: the difference
+of its pieces at the interior breakpoint $`x(i + 1)` is
+$`(X - x (i + 1))^{n + 1 - \operatorname{mult}(i)}` times the {lean}`i`-th jump quotient. -/
 theorem sub_eq_mul_splineSpaceEquiv_snd (hmult : ∀ i, mult i ≤ n + 1)
     (s : splineSpace n K x mult) (i : Fin K) :
     (s : Fin (K + 1) → R[X]) i.succ - (s : Fin (K + 1) → R[X]) i.castSucc =
@@ -217,8 +227,9 @@ theorem sub_eq_mul_splineSpaceEquiv_snd (hmult : ∀ i, mult i ≤ n + 1)
   conv_lhs => rw [← (splineSpaceEquiv hmult).symm_apply_apply s, coe_splineSpaceEquiv_symm,
     jumpSum_succ_sub_castSucc]
 
-/-- The `i`-th entry of the second component of `splineSpaceEquiv` is the jump of the spline at
-the interior breakpoint `x (i + 1)` divided by `(X - x (i + 1)) ^ (n + 1 - mult i)`. -/
+/-- The {lean}`i`-th entry of the second component of {name}`splineSpaceEquiv` is the jump of the
+spline at the interior breakpoint $`x(i + 1)` divided by
+$`(X - x (i + 1))^{n + 1 - \operatorname{mult}(i)}`. -/
 @[simp]
 theorem coe_splineSpaceEquiv_snd (hmult : ∀ i, mult i ≤ n + 1) (s : splineSpace n K x mult)
     (i : Fin K) :
@@ -228,11 +239,11 @@ theorem coe_splineSpaceEquiv_snd (hmult : ∀ i, mult i ≤ n + 1) (s : splineSp
   rw [sub_eq_mul_splineSpaceEquiv_snd hmult s i,
     mul_divByMonic_cancel_left _ ((monic_X_sub_C _).pow _)]
 
-/-- **Dimension of a spline space.** The splines of degree `n` with multiplicities
-`mult i ≤ n + 1` at the `K` interior breakpoints form a space of dimension
-`n + 1 + ∑ i, mult i`: the first piece contributes `n + 1` coefficients and each interior
-breakpoint the `mult i` coefficients of the quotient of the jump there. The breakpoints need not be
-distinct. -/
+/-- *Dimension of a spline space.* The splines of degree {lean}`n` with multiplicities
+$`\operatorname{mult}(i) \le n + 1` at the {lean}`K` interior breakpoints form a space of dimension
+{lean}`n + 1 + ∑ i, mult i`: the first piece contributes $`n + 1` coefficients and each interior
+breakpoint the $`\operatorname{mult}(i)` coefficients of the quotient of the jump there. The
+breakpoints need not be distinct. -/
 theorem finrank_splineSpace [Nontrivial R] (n K : ℕ) (x : Fin (K + 2) → R)
     (mult : Fin K → ℕ) (hmult : ∀ i, mult i ≤ n + 1) :
     Module.finrank R (splineSpace n K x mult) = n + 1 + ∑ i, mult i := by

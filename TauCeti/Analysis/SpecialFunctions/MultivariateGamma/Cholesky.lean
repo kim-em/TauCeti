@@ -11,41 +11,45 @@ import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.Gamma
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multivariate Gamma function in Cholesky coordinates
 
-Every positive-definite symmetric `p × p` matrix is `L * Lᵀ` for a unique lower-triangular `L`
-with positive diagonal, and reading off the on-or-below-diagonal entries of `L` turns the
-positive-definite cone into the region `TauCeti.posDiagLowerRegion p` of
-`TauCeti.lowerTriangle p → ℝ` whose diagonal coordinates are positive.  This file evaluates, in
-those coordinates, the integral whose value is `TauCeti.multivariateGamma p a` when
-`(p - 1) / 2 < a` (a condition only in positive dimension):
+Every positive-definite symmetric $`p \times p` matrix is $`L \cdot L^T` for a unique
+lower-triangular $`L` with positive diagonal, and reading off the on-or-below-diagonal entries of
+$`L` turns the positive-definite cone into the region {forward_lean}`TauCeti.posDiagLowerRegion p`
+of {forward_lean}`TauCeti.lowerTriangle p → ℝ` whose diagonal coordinates are positive. This file
+evaluates, in those coordinates, the integral whose value is
+{forward_lean}`TauCeti.multivariateGamma p a` when $`(p - 1) / 2 < a` (a condition only in positive
+dimension):
 
-`∫ (det (L * Lᵀ)) ^ (a - (p + 1) / 2) * exp (-trace (L * Lᵀ)) * (2 ^ p * ∏ i, (L i i) ^ (p - i))`
+$`\int \det(L \cdot L^T)^{a - (p + 1) / 2} \cdot \exp(-\operatorname{trace}(L \cdot L^T)) \cdot \left(2^p \cdot \prod_i L(i, i)^{p - i}\right)`
 
-over that region, the last factor being the Jacobian of `L ↦ L * Lᵀ` computed in
-`TauCeti/LinearAlgebra/Matrix/Cholesky/Jacobian.lean`.  The point of the coordinates is that the
-integrand factorizes: the determinant and the trace of `L * Lᵀ` are a product and a sum over the
-entries of `L`, so Fubini reduces the integral to one-dimensional Gamma and Gaussian integrals,
-one for each entry.  The `p` diagonal entries produce the Gamma factors `Γ(a - i / 2)` and the
-`p (p - 1) / 2` strictly lower entries produce the powers of `√π`.
+over that region, the last factor being the Jacobian of $`L \mapsto L \cdot L^T` computed in
+{module}`TauCeti.LinearAlgebra.Matrix.Cholesky.Jacobian`. The point of the coordinates is that the
+integrand factorizes: the determinant and the trace of $`L \cdot L^T` are a product and a sum over
+the entries of $`L`, so Fubini reduces the integral to one-dimensional Gamma and Gaussian integrals,
+one for each entry. The $`p` diagonal entries produce the Gamma factors $`\Gamma(a - i / 2)` and the
+$`p(p - 1) / 2` strictly lower entries produce the powers of $`\sqrt{\pi}`.
 
 Transported by the Cholesky change of variables, this integral is the integral of
-`(det A) ^ (a - (p + 1) / 2) * exp (-trace A)` over the cone of positive-definite symmetric
-matrices against `TauCeti.symmetricLebesgue p`, which is the normalizing constant of the Wishart
-density.
+$`\det(A)^{a - (p + 1) / 2} \cdot \exp(-\operatorname{trace}(A))` over the cone of positive-definite
+symmetric matrices against {forward_lean}`TauCeti.symmetricLebesgue p`, which is the normalizing
+constant of the Wishart density.
 
 ## Main results
 
-* `TauCeti.integral_lowerTriangle_det_rpow_mul_exp_neg_trace` — the value of the integral;
-* `TauCeti.integrableOn_lowerTriangle_det_rpow_mul_exp_neg_trace` — its integrand is
+* {forward}`TauCeti.integral_lowerTriangle_det_rpow_mul_exp_neg_trace` — the value of the integral;
+* {forward}`TauCeti.integrableOn_lowerTriangle_det_rpow_mul_exp_neg_trace` — its integrand is
   integrable on the region.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Theorem 2.1.14.
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, Chapter 5.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Theorem 2.1.14.
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, Chapter 5.
 -/
 
 public section
@@ -60,7 +64,7 @@ namespace TauCeti
 
 variable {p : ℕ} {a : ℝ}
 
-/-- The one-dimensional factor of the integrand attached to the coordinate `ij`.  A diagonal
+/-- The one-dimensional factor of the integrand attached to the coordinate {lean}`ij`.  A diagonal
 coordinate contributes a Gamma integrand, restricted to the positive half-line because the
 region constrains it; a strictly lower coordinate contributes a Gaussian integrand. -/
 private def choleskyFactor (a : ℝ) (ij : lowerTriangle p) (t : ℝ) : ℝ :=
@@ -69,7 +73,8 @@ private def choleskyFactor (a : ℝ) (ij : lowerTriangle p) (t : ℝ) : ℝ :=
       (fun s ↦ 2 * s ^ (2 * a - ((ij.val.1 : ℕ) : ℝ) - 1) * exp (-s ^ 2)) t
   else exp (-t ^ 2)
 
-/-- Each one-dimensional factor integrates to a Gamma value on the diagonal and to `√π` off it. -/
+/-- Each one-dimensional factor integrates to a Gamma value on the diagonal and to $`\sqrt{\pi}` off
+it. -/
 private theorem integral_choleskyFactor (ha : ((p : ℝ) - 1) / 2 < a) (ij : lowerTriangle p) :
     ∫ t, choleskyFactor a ij t =
       if ij.val.1 = ij.val.2 then Real.Gamma (a - ((ij.val.1 : ℕ) : ℝ) / 2) else √π := by
@@ -130,12 +135,13 @@ private theorem indicator_eq_prod_choleskyFactor (a : ℝ) (x : lowerTriangle p 
     have hmem : x (⟨(i, i), le_rfl⟩ : lowerTriangle p) ∉ Ioi (0 : ℝ) := by simpa using hi
     simp [choleskyFactor, Set.indicator_of_notMem hmem]
 
-/-- **The multivariate Gamma integral in Cholesky coordinates.**  Over the region of
-lower-triangular coordinates with positive diagonal, the Wishart integrand `(det A) ^
-(a - (p + 1) / 2) * exp (-trace A)` pulled back along `L ↦ L * Lᵀ` and weighted by the Jacobian
-`2 ^ p * ∏ i, (L i i) ^ (p - i)` integrates to `Γ_p(a)` when `(p - 1) / 2 < a`. The bound is
-needed only in positive dimension: for `p = 0` the coordinate space is a point, where the integrand
-is `1 = Γ₀(a)` for every `a`. -/
+/-- *The multivariate Gamma integral in Cholesky coordinates.* Over the region of lower-triangular
+coordinates with positive diagonal, the Wishart integrand
+$`\det(A)^{a - (p + 1) / 2} \cdot \exp(-\operatorname{trace}(A))` pulled back along
+$`L \mapsto L \cdot L^T` and weighted by the Jacobian $`2^p \cdot \prod_i L(i, i)^{p - i}`
+integrates to $`\Gamma_p(a)` when $`(p - 1) / 2 < a`. The bound is needed only in positive
+dimension: for $`p = 0` the coordinate space is a point, where the integrand is $`1 = \Gamma_0(a)`
+for every {lean}`a`. -/
 theorem integral_lowerTriangle_det_rpow_mul_exp_neg_trace
     (ha : 0 < p → ((p : ℝ) - 1) / 2 < a) :
     ∫ x in posDiagLowerRegion p,
@@ -167,10 +173,10 @@ theorem integral_lowerTriangle_det_rpow_mul_exp_neg_trace
         refine Finset.prod_congr rfl fun i _ ↦ ?_
         rw [Real.pow_sqrt_eq_rpow pi_pos.le, mul_comm]
 
-/-- For `((p : ℝ) - 1) / 2 < a` (a condition only in positive dimension), the Jacobian-weighted
-Wishart integrand `(det (L * Lᵀ)) ^ (a - (p + 1) / 2) * exp (-trace (L * Lᵀ)) *
-(2 ^ p * ∏ i, (L i i) ^ (p - i))` is integrable over the region of lower-triangular coordinates
-with positive diagonal. -/
+/-- For $`((p : \mathbb{R}) - 1) / 2 < a` (a condition only in positive dimension), the
+Jacobian-weighted Wishart integrand
+$`\det(L \cdot L^T)^{a - (p + 1) / 2} \cdot \exp(-\operatorname{trace}(L \cdot L^T)) \cdot \left(2^p \cdot \prod_i L(i, i)^{p - i}\right)`
+is integrable over the region of lower-triangular coordinates with positive diagonal. -/
 theorem integrableOn_lowerTriangle_det_rpow_mul_exp_neg_trace
     (ha : 0 < p → ((p : ℝ) - 1) / 2 < a) :
     IntegrableOn (fun x : lowerTriangle p → ℝ ↦

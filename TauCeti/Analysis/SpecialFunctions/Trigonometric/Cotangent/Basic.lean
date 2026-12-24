@@ -13,59 +13,72 @@ import TauCeti.NumberTheory.TsumDivisorsAntidiagonal
 import TauCeti.RingTheory.RootsOfUnity.Sawtooth
 import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent identities and expansions
 
-The real cotangent is odd and negated by reflection about `π / 2`. Its square plus one
+The real cotangent is odd and negated by reflection about $`\pi / 2`. Its square plus one
 is the squared cosecant away from the poles, and its subtraction formula relates the
 product and difference of two cotangents.
 
-Mathlib's partial-fraction expansion of the cotangent (`cot_series_rep`) pairs the poles at `± n`.
-Pairing each pole `n` instead with the constant `1 / n` gives an absolutely convergent series over
-`ℤ` (`TauCeti.hasSum_one_div_sub_intCast_add_one_div_intCast`):
+Mathlib's partial-fraction expansion of the cotangent ({name}`cot_series_rep`) pairs the poles at
+$`\pm n`. Pairing each pole $`n` instead with the constant $`1 / n` gives an absolutely convergent
+series over $`\mathbb{Z}` ({forward}`TauCeti.hasSum_one_div_sub_intCast_add_one_div_intCast`):
 
-`π cot (π w) = ∑_{n ∈ ℤ} (1 / (w - n) + 1 / n)` for `w ∉ ℤ`,
+$`\pi \cot(\pi w) = \sum_{n \in \mathbb{Z}} \left(\frac{1}{w - n} + \frac{1}{n}\right)` for
+$`w \notin \mathbb{Z}`,
 
-the term at `n = 0` being `1 / w`. This is the form in which the cotangent appears as a row of the
-lattice series of the Weierstrass `ζ` function.
+the term at $`n = 0` being $`1 / w`. This is the form in which the cotangent appears as a row of the
+lattice series of the Weierstrass $`\zeta` function.
 
-Away from the real axis, `π cot (π u)` tends to `-π i` as `Im u → ∞`, and to `π i` as
-`Im u → -∞`, exponentially fast: with `q = e^(2π i u)`, `π cot (π u) + π i = 2π q / (i (1 - q))`
-(`TauCeti.norm_pi_mul_cot_pi_mul_add_pi_mul_I_le`,
-`TauCeti.norm_pi_mul_cot_pi_mul_sub_pi_mul_I_le`). Correcting by these limits, the cotangents
-`π cot (π m w) + sign(m) π i` are odd in `m ∈ ℤ` and sum to `0`; at the division points
-`(c z + b) / M` the `q`-expansion is a series in `e(z / M) = e^(2π i z / M)` with coefficients
-`e(k b / M)`.
+Away from the real axis, $`\pi \cot(\pi u)` tends to $`-\pi i` as $`\operatorname{Im} u \to \infty`,
+and to $`\pi i` as $`\operatorname{Im} u \to -\infty`, exponentially fast: with $`q = e^{2\pi i u}`,
+$`\pi \cot(\pi u) + \pi i = 2\pi q / (i (1 - q))`
+({forward}`TauCeti.norm_pi_mul_cot_pi_mul_add_pi_mul_I_le`,
+{forward}`TauCeti.norm_pi_mul_cot_pi_mul_sub_pi_mul_I_le`). Correcting by these limits, the
+cotangents $`\pi \cot(\pi m w) + \operatorname{sign}(m) \pi i` are odd in $`m \in \mathbb{Z}` and
+sum to $`0`; at the division points $`(c z + b) / M` the $`q`-expansion is a series in
+$`e(z / M) = e^{2\pi i z / M}` with coefficients $`e(k b / M)`.
 
 ## Main results
 
-* `Complex.cot_neg`, `Complex.cot_zero`: the cotangent is odd, with junk value `0` at `0`.
-* `Complex.cot_pi_sub`: reflection about `π/2` negates the cotangent.
-* `Complex.cot_pi_div_two`: the cotangent vanishes at `π/2`.
-* `Complex.cot_periodic`, `Complex.cot_add_pi`: the cotangent is `π`-periodic.
-* `Complex.one_div_sin_two_mul`: the cosecant of twice an angle is a difference of cotangents.
-* `Complex.exp_add_exp_eq_neg_I_mul_cot_mul_sub`: with `e(t) = exp (2π i t)`,
-  `e(w) + e(z) = -i cot (π (w - z)) (e(w) - e(z))` where `sin (π (w - z)) ≠ 0`.
-* `Real.norm_one_sub_I_mul_cot`, `Real.norm_one_add_I_mul_cot`: `‖1 ∓ i cot x‖ = |sin x|⁻¹`.
-* `TauCeti.hasSum_one_div_sub_intCast_add_one_div_intCast`: the expansion over `ℤ`.
-* `TauCeti.hasSum_pi_mul_cot_pi_mul_add_pi_mul_I`: the `q`-expansion in the upper half-plane.
-* `TauCeti.hasSum_pi_mul_cot_pi_mul_div_add_pi_mul_I`,
-  `TauCeti.hasSum_ite_pi_mul_cot_pi_mul_div_add_pi_mul_I`: the `q`-expansion at the division
-  points `(c z + b) / M`, for one `c ≥ 1` and summed over a residue class of `c` modulo `M`.
-* `TauCeti.hasSum_pi_mul_cot_pi_mul_intCast_mul_add_sign`: the corrected cotangents
-  `π cot (π m w) + sign(m) π i` sum to `0` over `m ∈ ℤ`.
-* `TauCeti.hasSum_ite_pi_mul_cot_pi_mul_intCast_div_add_sign`: the corrected cotangents
-  `π cot (π (n z + b) / M) + sign(n) π i` summed over a residue class of `n ∈ ℤ` modulo `M`.
-* `TauCeti.hasSum_pi_mul_cot_pi_mul_div_sub_intCast_mul_add_pi_mul_cot`: the cotangent rows
-  `π cot (π (x - m z)) + π cot (π m z)` at a division point `x = (b₀ z + b) / M`, summed over
-  `m ∈ ℤ`, as a `q`-expansion in `e(z / M)`.
-* `TauCeti.pi_mul_cot_pi_mul_val_div_eq_sum`: the finite Fourier expansion of `π cot (π j / M)`
-  at the nonzero residues `j` modulo `M`.
-* `TauCeti.sum_pi_mul_cot_pi_mul_val_div_mul_stdAddChar`: the finite Fourier transform of
-  `j ↦ π cot (π j / M)`, the sawtooth `x ↦ π i (M - 2 x)` vanishing at `x = 0`.
-* `TauCeti.norm_pi_mul_cot_pi_mul_add_pi_mul_I_le`,
-  `TauCeti.norm_pi_mul_cot_pi_mul_sub_pi_mul_I_le`: the exponential approach to `∓ π i`.
+* {forward}`Complex.cot_neg`, {forward}`Complex.cot_zero`: the cotangent is odd, with junk value
+  $`0` at $`0`.
+* {forward}`Complex.cot_pi_sub`: reflection about $`\pi/2` negates the cotangent.
+* {forward}`Complex.cot_pi_div_two`: the cotangent vanishes at $`\pi/2`.
+* {forward}`Complex.cot_periodic`, {forward}`Complex.cot_add_pi`: the cotangent is $`\pi`-periodic.
+* {forward}`Complex.one_div_sin_two_mul`: the cosecant of twice an angle is a difference of
+  cotangents.
+* {forward}`Complex.exp_add_exp_eq_neg_I_mul_cot_mul_sub`: with $`e(t) = \exp(2\pi i t)`,
+  $`e(w) + e(z) = -i \cot(\pi (w - z)) (e(w) - e(z))` where $`\sin (\pi (w - z)) \ne 0`.
+* {forward}`Real.norm_one_sub_I_mul_cot`, {forward}`Real.norm_one_add_I_mul_cot`:
+  $`\|1 \mp i \cot x\| = |\sin x|^{-1}`.
+* {forward}`TauCeti.hasSum_one_div_sub_intCast_add_one_div_intCast`: the expansion over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.hasSum_pi_mul_cot_pi_mul_add_pi_mul_I`: the $`q`-expansion in the upper
+  half-plane.
+* {forward}`TauCeti.hasSum_pi_mul_cot_pi_mul_div_add_pi_mul_I`,
+  {forward}`TauCeti.hasSum_ite_pi_mul_cot_pi_mul_div_add_pi_mul_I`: the $`q`-expansion at the
+  division points $`(c z + b) / M`, for one $`c \ge 1` and summed over a residue class of $`c`
+  modulo $`M`.
+* {forward}`TauCeti.hasSum_pi_mul_cot_pi_mul_intCast_mul_add_sign`: the corrected cotangents
+  $`\pi \cot(\pi m w) + \operatorname{sign}(m) \pi i` sum to $`0` over $`m \in \mathbb{Z}`.
+* {forward}`TauCeti.hasSum_ite_pi_mul_cot_pi_mul_intCast_div_add_sign`: the corrected cotangents
+  $`\pi \cot(\pi (n z + b) / M) + \operatorname{sign}(n) \pi i` summed over a residue class of
+  $`n \in \mathbb{Z}` modulo $`M`.
+* {forward}`TauCeti.hasSum_pi_mul_cot_pi_mul_div_sub_intCast_mul_add_pi_mul_cot`: the cotangent rows
+  $`\pi \cot(\pi (x - m z)) + \pi \cot(\pi m z)` at a division point $`x = (b_0 z + b) / M`, summed
+  over $`m \in \mathbb{Z}`, as a $`q`-expansion in $`e(z / M)`.
+* {forward}`TauCeti.pi_mul_cot_pi_mul_val_div_eq_sum`: the finite Fourier expansion of
+  $`\pi \cot(\pi j / M)` at the nonzero residues $`j` modulo $`M`.
+* {forward}`TauCeti.sum_pi_mul_cot_pi_mul_val_div_mul_stdAddChar`: the finite Fourier transform of
+  $`j \mapsto \pi \cot(\pi j / M)`, the sawtooth $`x \mapsto \pi i (M - 2 x)` vanishing at $`x = 0`.
+* {forward}`TauCeti.norm_pi_mul_cot_pi_mul_add_pi_mul_I_le`,
+  {forward}`TauCeti.norm_pi_mul_cot_pi_mul_sub_pi_mul_I_le`: the exponential approach to
+  $`\mp \pi i`.
 -/
 
 public section
@@ -75,7 +88,7 @@ open scoped Real
 
 namespace Complex
 
-/-- Reflection about `π/2` negates the complex cotangent, including its values at poles. -/
+/-- Reflection about $`\pi/2` negates the complex cotangent, including its values at poles. -/
 @[simp]
 theorem cot_pi_sub (z : ℂ) : cot (π - z) = -cot z := by
   rw [cot_eq_cos_div_sin, cos_pi_sub, sin_pi_sub, neg_div, ← cot_eq_cos_div_sin]
@@ -85,26 +98,26 @@ theorem cot_pi_sub (z : ℂ) : cot (π - z) = -cot z := by
 theorem cot_neg (z : ℂ) : cot (-z) = -cot z := by
   simp [cot_eq_cos_div_sin, div_neg]
 
-/-- The junk value of the cotangent at its pole `0` is `0`. -/
+/-- The junk value of the cotangent at its pole $`0` is $`0`. -/
 @[simp]
 theorem cot_zero : cot 0 = 0 := by
   simp [cot_eq_cos_div_sin]
 
-/-- The cotangent vanishes at `π / 2`. -/
+/-- The cotangent vanishes at $`\pi / 2`. -/
 @[simp]
 theorem cot_pi_div_two : cot ((π : ℂ) / 2) = 0 := by
   rw [cot_eq_cos_div_sin, cos_pi_div_two, zero_div]
 
-/-- The cotangent is `π`-periodic, including its values at poles. -/
+/-- The cotangent is $`\pi`-periodic, including its values at poles. -/
 theorem cot_periodic : Function.Periodic cot π := fun z ↦ by
   simpa only [cot_eq_cos_div_sin, Pi.div_apply] using cos_antiperiodic.div sin_antiperiodic z
 
-/-- The cotangent is unchanged by a shift by `π`, including its values at poles. -/
+/-- The cotangent is unchanged by a shift by $`\pi`, including its values at poles. -/
 @[simp]
 theorem cot_add_pi (z : ℂ) : cot (z + π) = cot z :=
   cot_periodic z
 
-/-- The cosecant at `2 * z` is the difference of the cotangents at `z` and `2 * z`,
+/-- The cosecant at $`2 \cdot z` is the difference of the cotangents at {lean}`z` and $`2 \cdot z`,
 including the totalized values at the poles. -/
 theorem one_div_sin_two_mul (z : ℂ) : 1 / sin (2 * z) = cot z - cot (2 * z) := by
   rw [cot_eq_cos_div_sin, cot_eq_cos_div_sin, sin_two_mul, cos_two_mul]
@@ -115,8 +128,8 @@ theorem one_div_sin_two_mul (z : ℂ) : 1 / sin (2 * z) = cot z - cot (2 * z) :=
   field_simp [hs, hc]
   ring
 
-/-- For `z w : ℂ` with `sin (π (w - z)) ≠ 0`, `e(t) = exp (2π i t)` satisfies
-`e(w) + e(z) = -i cot (π (w - z)) (e(w) - e(z))`. -/
+/-- For $`z w : \mathbb{C}` with $`\sin (\pi (w - z)) \ne 0`, $`e(t) = \exp(2\pi i t)` satisfies
+$`e(w) + e(z) = -i \cot(\pi (w - z)) (e(w) - e(z))`. -/
 theorem exp_add_exp_eq_neg_I_mul_cot_mul_sub {z w : ℂ} (h : sin (π * (w - z)) ≠ 0) :
     exp (2 * π * I * w) + exp (2 * π * I * z) =
       -I * cot (π * (w - z)) * (exp (2 * π * I * w) - exp (2 * π * I * z)) := by
@@ -137,7 +150,7 @@ end Complex
 
 namespace Real
 
-/-- Reflection about `π / 2` negates the real cotangent, including its values at poles. -/
+/-- Reflection about $`\pi / 2` negates the real cotangent, including its values at poles. -/
 @[simp]
 theorem cot_pi_sub (x : ℝ) : cot (π - x) = -cot x := by
   exact_mod_cast Complex.cot_pi_sub (x : ℂ)
@@ -154,13 +167,13 @@ theorem inv_sin_sq_eq_one_add_cot_sq {x : ℝ} (hx : sin x ≠ 0) :
   simpa only [cos_pi_div_two_sub, tan_pi_div_two_sub, tan_inv_eq_cot, inv_inv] using
     (congrArg (·⁻¹) (inv_one_add_tan_sq hcos)).symm
 
-/-- For `x : ℝ` with `sin x ≠ 0`, `‖1 - I * cot x‖ = |sin x|⁻¹`. -/
+/-- For $`x : \mathbb{R}` with {lean}`sin x ≠ 0`, {lean}`‖1 - I * cot x‖ = |sin x|⁻¹`. -/
 theorem norm_one_sub_I_mul_cot {x : ℝ} (hx : sin x ≠ 0) :
     ‖(1 : ℂ) - Complex.I * (Real.cot x : ℂ)‖ = |sin x|⁻¹ := by
   rw [Complex.norm_def, Complex.normSq_apply]
   simp [-Complex.ofReal_cot, ← sq, ← inv_sin_sq_eq_one_add_cot_sq hx, Real.sqrt_sq_eq_abs]
 
-/-- For `x : ℝ` with `sin x ≠ 0`, `‖1 + I * cot x‖ = |sin x|⁻¹`. -/
+/-- For $`x : \mathbb{R}` with {lean}`sin x ≠ 0`, {lean}`‖1 + I * cot x‖ = |sin x|⁻¹`. -/
 theorem norm_one_add_I_mul_cot {x : ℝ} (hx : sin x ≠ 0) :
     ‖(1 : ℂ) + Complex.I * (Real.cot x : ℂ)‖ = |sin x|⁻¹ := by
   simpa [cot_neg, sin_neg] using norm_one_sub_I_mul_cot (x := -x) (by simpa using hx)
@@ -178,14 +191,15 @@ end Real
 
 namespace TauCeti
 
-/-- The reciprocal terms at the poles `±(n + 1)` cancel at zero. -/
+/-- The reciprocal terms at the poles $`\pm(n + 1)` cancel at zero. -/
 @[simp] theorem cotTerm_zero (n : ℕ) : cotTerm (0 : ℂ) n = 0 := by
   simp only [cotTerm, zero_sub, zero_add]
   rw [one_div_neg_eq_neg_one_div, neg_add_cancel]
 
-/-- **The partial-fraction expansion of the cotangent over `ℤ`.** For `w ∉ ℤ`,
-`π cot (π w) = ∑_{n ∈ ℤ} (1 / (w - n) + 1 / n)`, the series converging absolutely; its term at
-`n = 0` is `1 / w`. -/
+/-- *The partial-fraction expansion of the cotangent over $`\mathbb{Z}`.* For
+$`w \notin \mathbb{Z}`,
+$`\pi \cot(\pi w) = \sum_{n \in \mathbb{Z}} \left(\frac{1}{w - n} + \frac{1}{n}\right)`, the series
+converging absolutely; its term at $`n = 0` is $`1 / w`. -/
 theorem hasSum_one_div_sub_intCast_add_one_div_intCast {w : ℂ} (hw : w ∈ integerComplement) :
     HasSum (fun n : ℤ ↦ 1 / (w - n) + 1 / n) (π * cot (π * w)) := by
   set f : ℤ → ℂ := fun n ↦ 1 / (w - n) + 1 / n
@@ -215,9 +229,9 @@ theorem hasSum_one_div_sub_intCast_add_one_div_intCast {w : ℂ} (hw : w ∈ int
     simp only [f, Int.cast_neg, Int.cast_natCast, sub_neg_eq_add]
     ring
 
-/-- **The `q`-expansion of the cotangent in the upper half-plane**: if `0 < Im w`, then
-`π cot (π w) + π i = -2π i ∑_{k ≥ 1} e^(2π i k w)`. This is Mathlib's `pi_mul_cot_pi_q_exp` with
-the constant term separated from the series. -/
+/-- *The $`q`-expansion of the cotangent in the upper half-plane*: if $`0 < \operatorname{Im} w`,
+then $`\pi \cot(\pi w) + \pi i = -2\pi i \sum_{k \ge 1} e^{2\pi i k w}`. This is Mathlib's
+{name}`pi_mul_cot_pi_q_exp` with the constant term separated from the series. -/
 theorem hasSum_pi_mul_cot_pi_mul_add_pi_mul_I {w : ℂ} (hw : 0 < w.im) :
     HasSum (fun k : ℕ+ ↦ -2 * π * I * cexp (2 * π * I * w) ^ (k : ℕ))
       (π * cot (π * w) + π * I) := by
@@ -230,8 +244,8 @@ theorem hasSum_pi_mul_cot_pi_mul_add_pi_mul_I {w : ℂ} (hw : 0 < w.im) :
   field_simp
   linear_combination (1 + q) * I_sq
 
-/-- **The cotangent tends to `-i` in the upper half-plane**: if `0 < t ≤ Im u`, then
-`‖π cot (π u) + π i‖ ≤ 2π e^(-2π Im u) / (1 - e^(-2π t))`. -/
+/-- *The cotangent tends to $`-i` in the upper half-plane*: if $`0 < t \le \operatorname{Im} u`,
+then $`\|\pi \cot(\pi u) + \pi i\| \le 2\pi e^{-2\pi \operatorname{Im} u} / (1 - e^{-2\pi t})`. -/
 theorem norm_pi_mul_cot_pi_mul_add_pi_mul_I_le {u : ℂ} {t : ℝ} (ht : 0 < t) (hu : t ≤ u.im) :
     ‖π * cot (π * u) + π * I‖ ≤
       2 * π / (1 - Real.exp (-2 * π * t)) * Real.exp (-2 * π * u.im) := by
@@ -261,8 +275,8 @@ theorem norm_pi_mul_cot_pi_mul_add_pi_mul_I_le {u : ℂ} {t : ℝ} (ht : 0 < t) 
         gcongr
     _ = _ := by ring
 
-/-- **The cotangent tends to `i` in the lower half-plane**: if `0 < t ≤ -Im u`, then
-`‖π cot (π u) - π i‖ ≤ 2π e^(2π Im u) / (1 - e^(-2π t))`. -/
+/-- *The cotangent tends to $`i` in the lower half-plane*: if $`0 < t \le -\operatorname{Im} u`,
+then $`\|\pi \cot(\pi u) - \pi i\| \le 2\pi e^{2\pi \operatorname{Im} u} / (1 - e^{-2\pi t})`. -/
 theorem norm_pi_mul_cot_pi_mul_sub_pi_mul_I_le {u : ℂ} {t : ℝ} (ht : 0 < t) (hu : t ≤ -u.im) :
     ‖π * cot (π * u) - π * I‖ ≤
       2 * π / (1 - Real.exp (-2 * π * t)) * Real.exp (2 * π * u.im) := by
@@ -271,7 +285,8 @@ theorem norm_pi_mul_cot_pi_mul_sub_pi_mul_I_le {u : ℂ} {t : ℝ} (ht : 0 < t) 
   convert h using 3
   ring
 
-/-- `π cot (π u)` is bounded by `2π / (1 - e^(-2π t)) + π` when `t ≤ Im u` for some `t > 0`. -/
+/-- $`\pi \cot(\pi u)` is bounded by $`2\pi / (1 - e^{-2\pi t}) + \pi` when
+$`t \le \operatorname{Im} u` for some $`t > 0`. -/
 theorem norm_pi_mul_cot_pi_mul_le {u : ℂ} {t : ℝ} (ht : 0 < t) (hu : t ≤ u.im) :
     ‖π * cot (π * u)‖ ≤ 2 * π / (1 - Real.exp (-2 * π * t)) + π := by
   have h := norm_pi_mul_cot_pi_mul_add_pi_mul_I_le ht hu
@@ -288,8 +303,8 @@ theorem norm_pi_mul_cot_pi_mul_le {u : ℂ} {t : ℝ} (ht : 0 < t) (hu : t ≤ u
           Complex.norm_I, mul_one] at h ⊢
         linarith
 
-/-- For each fixed `δ > 0`, the normalized complex cotangent is bounded uniformly over
-all points at distance at least `δ` from every integer. The bound may depend on `δ`. -/
+/-- For each fixed $`\delta > 0`, the normalized complex cotangent is bounded uniformly over
+all points at distance at least {lean}`δ` from every integer. The bound may depend on {lean}`δ`. -/
 theorem exists_norm_pi_mul_cot_pi_mul_le_of_forall_le_norm_sub_intCast {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, 0 < C ∧ ∀ u : ℂ, (∀ n : ℤ, δ ≤ ‖u - n‖) → ‖π * cot (π * u)‖ ≤ C := by
   let K : Set ℂ := Metric.closedBall 0 2 ∩ ⋂ n : ℤ, {u | δ ≤ ‖u - n‖}
@@ -332,9 +347,10 @@ theorem exists_norm_pi_mul_cot_pi_mul_le_of_forall_le_norm_sub_intCast {δ : ℝ
   rw [he, cot_periodic.sub_zsmul_eq] at h
   exact h.trans ((le_max_left M B).trans (le_max_left ..))
 
-/-- The sum of `π cot (π u)` and `π cot (π v)`, for `u` in the upper and `v` in the lower
-half-plane, at imaginary distance at least `t > 0` from the real axis and `r` from it, is at most
-`2 (2π / (1 - e^(-2π t))) e^(-2π r)`: the two cotangents approach `-π i` and `π i`. -/
+/-- The sum of $`\pi \cot(\pi u)` and $`\pi \cot(\pi v)`, for {lean}`u` in the upper and {lean}`v`
+in the lower half-plane, at imaginary distance at least $`t > 0` from the real axis and {lean}`r`
+from it, is at most $`2 (2\pi / (1 - e^{-2\pi t})) e^{-2\pi r}`: the two cotangents approach
+$`-\pi i` and $`\pi i`. -/
 theorem norm_pi_mul_cot_pi_mul_add_pi_mul_cot_pi_mul_le {u v : ℂ} {t r : ℝ} (ht : 0 < t)
     (hu : t ≤ u.im) (hur : r ≤ u.im) (hv : t ≤ -v.im) (hvr : r ≤ -v.im) :
     ‖π * cot (π * u) + π * cot (π * v)‖ ≤
@@ -354,9 +370,10 @@ theorem norm_pi_mul_cot_pi_mul_add_pi_mul_cot_pi_mul_le {u v : ℂ} {t r : ℝ} 
   rw [add_add_sub_cancel] at h
   linarith
 
-/-- **The `q`-expansion of the cotangent at a division point**: if `0 < Im z`, `c ≥ 1` and
-`b ∈ ℤ`, then `π cot (π (c z + b) / M) + π i = -2π i ∑_{k ≥ 1} e(k b / M) e(z / M)^(c k)`, where
-`e(k b / M) = ZMod.stdAddChar (k b)` and `e(z / M) = e^(2π i z / M)`. -/
+/-- *The $`q`-expansion of the cotangent at a division point*: if $`0 < \operatorname{Im} z`,
+$`c \ge 1` and $`b \in \mathbb{Z}`, then
+$`\pi \cot(\pi (c z + b) / M) + \pi i = -2\pi i \sum_{k \ge 1} e(k b / M) e(z / M)^{c k}`, where
+$`e(k b / M)` = {name}`ZMod.stdAddChar` applied to $`k b` and $`e(z / M) = e^{2\pi i z / M}`. -/
 theorem hasSum_pi_mul_cot_pi_mul_div_add_pi_mul_I (M : ℕ) [NeZero M] (c : ℕ+) (b : ℤ) {z : ℂ}
     (hz : 0 < z.im) :
     HasSum (fun k : ℕ+ ↦ -2 * π * I * (ZMod.stdAddChar ((k : ZMod M) * (b : ZMod M)) *
@@ -376,9 +393,10 @@ theorem hasSum_pi_mul_cot_pi_mul_div_add_pi_mul_I (M : ℕ) [NeZero M] (c : ℕ+
   convert hasSum_pi_mul_cot_pi_mul_add_pi_mul_I hw using 3 with k
   rw [hpow]
 
-/-- **The `q`-expansion of the cotangents at the division points of a residue class**: if
-`0 < Im z`, the cotangents `π cot (π (c z + b) / M) + π i` with `c ≥ 1` and `c ≡ d` modulo `M` sum
-to the absolutely convergent double series `-2π i ∑_{c ≡ d, k ≥ 1} e(k b / M) e(z / M)^(c k)`. -/
+/-- *The $`q`-expansion of the cotangents at the division points of a residue class*: if
+$`0 < \operatorname{Im} z`, the cotangents $`\pi \cot(\pi (c z + b) / M) + \pi i` with $`c \ge 1`
+and $`c \equiv d` modulo {lean}`M` sum to the absolutely convergent double series
+$`-2\pi i \sum_{c \equiv d, k \ge 1} e(k b / M) e(z / M)^{c k}`. -/
 theorem hasSum_ite_pi_mul_cot_pi_mul_div_add_pi_mul_I (M : ℕ) [NeZero M] (d : ZMod M) (b : ℤ)
     {z : ℂ} (hz : 0 < z.im) :
     HasSum (fun c : ℕ+ ↦ if (c : ZMod M) = d then
@@ -399,8 +417,9 @@ theorem hasSum_ite_pi_mul_cot_pi_mul_div_add_pi_mul_I (M : ℕ) [NeZero M] (d : 
   · simpa [hc] using hasSum_pi_mul_cot_pi_mul_div_add_pi_mul_I M c b hz
   · simp
 
-/-- **The corrected cotangents over `ℤ` sum to zero**: if `0 < Im w`, the terms
-`π cot (π m w) + sign(m) π i` are odd in `m ∈ ℤ`, decay geometrically, and sum to `0`. -/
+/-- *The corrected cotangents over $`\mathbb{Z}` sum to zero*: if $`0 < \operatorname{Im} w`, the
+terms $`\pi \cot(\pi m w) + \operatorname{sign}(m) \pi i` are odd in $`m \in \mathbb{Z}`, decay
+geometrically, and sum to $`0`. -/
 theorem hasSum_pi_mul_cot_pi_mul_intCast_mul_add_sign {w : ℂ} (hw : 0 < w.im) :
     HasSum (fun m : ℤ ↦ π * cot (π * (m * w)) + m.sign * (π * I)) 0 := by
   set β : ℤ → ℂ := fun m ↦ π * cot (π * (m * w)) + m.sign * (π * I) with hβ
@@ -442,11 +461,13 @@ theorem hasSum_pi_mul_cot_pi_mul_intCast_mul_add_sign {w : ℂ} (hw : 0 < w.im) 
     · simp [hβ]
   simpa using h₁.of_nat_of_neg_add_one h₂
 
-/-- **The corrected cotangents along a residue class of `ℤ`**: if `0 < Im z`, the cotangents
-`π cot (π (n z + b) / M) + sign(n) π i` over `n ≡ d` modulo `M` sum to the absolutely convergent
-double series `-2π i ∑_{c, k ≥ 1} D(c, k) e(z / M)^(c k)`, plus the term `π cot (π b / M)` at
-`n = 0` if `d = 0`. Here `D(c, k)` is `e(k b / M)` if `c ≡ d` minus `e(-k b / M)` if `c ≡ -d`:
-the classes `n = c ≥ 1` and `n = -c ≤ -1` give its two parts. -/
+/-- *The corrected cotangents along a residue class of $`\mathbb{Z}`*: if
+$`0 < \operatorname{Im} z`, the cotangents
+$`\pi \cot(\pi (n z + b) / M) + \operatorname{sign}(n) \pi i` over $`n \equiv d` modulo {lean}`M`
+sum to the absolutely convergent double series $`-2\pi i \sum_{c, k \ge 1} D(c, k) e(z / M)^{c k}`,
+plus the term $`\pi \cot(\pi b / M)` at $`n = 0` if $`d = 0`. Here $`D(c, k)` is $`e(k b / M)` if
+$`c \equiv d` minus $`e(-k b / M)` if $`c \equiv -d`: the classes $`n = c \ge 1` and
+$`n = -c \le -1` give its two parts. -/
 theorem hasSum_ite_pi_mul_cot_pi_mul_intCast_div_add_sign (M : ℕ) [NeZero M] (d : ZMod M)
     (b : ℤ) {z : ℂ} (hz : 0 < z.im) :
     HasSum (fun n : ℤ ↦ if (n : ZMod M) = d then
@@ -509,13 +530,14 @@ theorem hasSum_ite_pi_mul_cot_pi_mul_intCast_div_add_sign (M : ℕ) [NeZero M] (
     eq_comm (a := (0 : ZMod M))]
   ring
 
-/-- **The cotangent rows at a division point, as a `q`-expansion.** If `0 < Im z` and
-`0 ≤ b₀ < M`, the rows `π cot (π (x - m z)) + π cot (π m z)` at `x = (b₀ z + b) / M` sum over
-`m ∈ ℤ` to `-2π i ∑_{c, k ≥ 1} D(c, k) e(z / M)^(c k)`, plus the constant `π cot (π b / M)` if
-`b₀ = 0` and `-π i` otherwise, with `D` as in
-`TauCeti.hasSum_ite_pi_mul_cot_pi_mul_intCast_div_add_sign`. Write `x - m z = (n z + b) / M` with
-`n = b₀ - m M`, which runs over the residue class of `b₀`; the signs of `n` and `m` cancel except
-at `m = 0`, and the remaining cotangents `π cot (π m z) + sign(m) π i` cancel in pairs. -/
+/-- *The cotangent rows at a division point, as a $`q`-expansion.* If $`0 < \operatorname{Im} z` and
+$`0 \le b_0 < M`, the rows $`\pi \cot(\pi (x - m z)) + \pi \cot(\pi m z)` at $`x = (b_0 z + b) / M`
+sum over $`m \in \mathbb{Z}` to $`-2\pi i \sum_{c, k \ge 1} D(c, k) e(z / M)^{c k}`, plus the
+constant $`\pi \cot(\pi b / M)` if $`b_0 = 0` and $`-\pi i` otherwise, with $`D` as in
+{name}`TauCeti.hasSum_ite_pi_mul_cot_pi_mul_intCast_div_add_sign`. Write $`x - m z = (n z + b) / M`
+with $`n = b_0 - m M`, which runs over the residue class of {lean}`b₀`; the signs of $`n` and $`m`
+cancel except at $`m = 0`, and the remaining cotangents
+$`\pi \cot(\pi m z) + \operatorname{sign}(m) \pi i` cancel in pairs. -/
 theorem hasSum_pi_mul_cot_pi_mul_div_sub_intCast_mul_add_pi_mul_cot {M b₀ : ℕ} [NeZero M]
     (hb : b₀ < M) (b : ℤ) {z : ℂ} (hz : 0 < z.im) :
     HasSum (fun m : ℤ ↦ π * cot (π * ((b₀ * z + b) / M - m * z)) + π * cot (π * (m * z)))
@@ -564,10 +586,11 @@ theorem hasSum_pi_mul_cot_pi_mul_div_sub_intCast_mul_add_pi_mul_cot {M b₀ : �
     split_ifs <;> ring
 
 
-/-- **The finite Fourier expansion of the cotangent at the division points.** For a nonzero
-residue `j` modulo `M`, `π cot (π j / M) = π i + (2π i / M) ∑_{m mod M} m e(m j / M)`, with
-`0 ≤ m < M` the representative of `m` and `e(x) = e^(2π i x)`. With `ζ = e(j / M) ≠ 1`, the sum
-`∑_{m < M} m ζ^m` is `M / (ζ - 1)`. -/
+/-- *The finite Fourier expansion of the cotangent at the division points.* For a nonzero residue
+{lean}`j` modulo {lean}`M`,
+$`\pi \cot(\pi j / M) = \pi i + (2\pi i / M) \sum_{m \bmod M} m\, e(m j / M)`, with $`0 \le m < M`
+the representative of $`m` and $`e(x) = e^{2\pi i x}`. With $`\zeta = e(j / M) \ne 1`, the sum
+$`\sum_{m < M} m \zeta^m` is $`M / (\zeta - 1)`. -/
 theorem pi_mul_cot_pi_mul_val_div_eq_sum (M : ℕ) [NeZero M] {j : ZMod M} (hj : j ≠ 0) :
     π * cot (π * (j.val / M)) =
       π * I + 2 * π * I / M * ∑ m : ZMod M, (m.val : ℂ) * ZMod.stdAddChar (m * j) := by
@@ -598,9 +621,10 @@ theorem pi_mul_cot_pi_mul_val_div_eq_sum (M : ℕ) [NeZero M] {j : ZMod M} (hj :
   rw [I_sq]
   ring
 
-/-- **The finite Fourier transform of the cotangent at the division points.** For a residue `x`
-modulo `M`, `∑_{j mod M} π cot (π j / M) e(x j / M)` is `π i (M - 2 x)` if `x ≠ 0`, with
-`0 ≤ x < M` the representative of `x`, and `0` if `x = 0`. The term at `j = 0` is `cot 0 = 0`. -/
+/-- *The finite Fourier transform of the cotangent at the division points.* For a residue {lean}`x`
+modulo {lean}`M`, $`\sum_{j \bmod M} \pi \cot(\pi j / M)\, e(x j / M)` is $`\pi i (M - 2 x)` if
+$`x \ne 0`, with $`0 \le x < M` the representative of {lean}`x`, and $`0` if $`x = 0`. The term at
+$`j = 0` is {lean}`cot 0 = 0`. -/
 theorem sum_pi_mul_cot_pi_mul_val_div_mul_stdAddChar (M : ℕ) [NeZero M] (x : ZMod M) :
     ∑ j : ZMod M, π * cot (π * (j.val / M)) * ZMod.stdAddChar (x * j) =
       if x = 0 then 0 else π * I * (M - 2 * x.val) := by

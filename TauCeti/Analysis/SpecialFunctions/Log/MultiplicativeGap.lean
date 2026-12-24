@@ -10,36 +10,44 @@ public import Mathlib.Data.Set.Card
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting points with a multiplicative gap in a window
 
-Let `X > 0` and `ρ > 1`. If `x₀ < x₁ < ⋯ < x_{k - 1}` are real numbers in the window `(X, A X]`
-and each is at least `ρ` times the previous one, then `ρ ^ (k - 1) X < x_{k - 1} ≤ A X`, so that
-`k ≤ ⌈log A / log ρ⌉`. The number of points does not depend on `X`, only on the width `A` of the
-window measured on the logarithmic scale.
+Let $`X > 0` and $`\rho > 1`. If $`x_0 < x_1 < \cdots < x_{k - 1}` are real numbers in the window
+$`(X, A X]` and each is at least $`\rho` times the previous one, then
+$`\rho^{k - 1} X < x_{k - 1} \le A X`, so that $`k \le \lceil\log A / \log \rho\rceil`. The number
+of points does not depend on $`X`, only on the width $`A` of the window measured on the logarithmic
+scale.
 
-This is how a gap principle becomes a count. In Diophantine approximation the points are the
-heights of the solutions of an inequality, which are sorted into finitely many classes, and a gap
-principle says that two distinct solutions in one class have heights at least a factor `ρ` apart.
-The solutions in a window are then at most `⌈log A / log ρ⌉` times the number of classes.
+This is how a gap principle becomes a count. In Diophantine approximation the points are the heights
+of the solutions of an inequality, which are sorted into finitely many classes, and a gap principle
+says that two distinct solutions in one class have heights at least a factor $`\rho` apart. The
+solutions in a window are then at most $`\lceil\log A / \log \rho\rceil` times the number of
+classes.
 
 ## Main results
 
-* `Finset.exists_pow_card_sub_one_mul_lt_of_gap`: the largest of `k` points above `X` with
-  pairwise multiplicative gaps `ρ > 0` exceeds `ρ ^ (k - 1) X`.
-* `Finset.card_le_ceil_of_gap`: at most `⌈log A / log ρ⌉` reals in `(X, A X]` with pairwise
-  multiplicative gaps `ρ`.
-* `Set.ncard_le_ceil_mul_ncard_of_gap`: the same count for points of any type, measured by a
-  real function `h` and sorted by a labelling `c`, with gaps between points of one label only.
+* {forward}`Finset.exists_pow_card_sub_one_mul_lt_of_gap`: the largest of $`k` points above $`X`
+  with pairwise multiplicative gaps $`\rho > 0` exceeds $`\rho^{k - 1} X`.
+* {forward}`Finset.card_le_ceil_of_gap`: at most $`\lceil\log A / \log \rho\rceil` reals in
+  $`(X, A X]` with pairwise multiplicative gaps $`\rho`.
+* {forward}`Set.ncard_le_ceil_mul_ncard_of_gap`: the same count for points of any type, measured by
+  a real function $`h` and sorted by a labelling $`c`, with gaps between points of one label only.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press
   (2006), Lemma 6.5.6.
-* `Set.ncard_le_ceil_mul_ncard_of_gap` follows the lemma of the same name in Ralf Stephan's
-  formalization `DiophantineApproximation/CountingApproximations.lean` in `rwst/Subspace-Theorems`
-  at `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0).
+* {forward}`Set.ncard_le_ceil_mul_ncard_of_gap` follows the lemma of the same name in Ralf Stephan's
+  formalization
+  [DiophantineApproximation/CountingApproximations.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/CountingApproximations.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at commit
+  [09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/commit/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+  (Apache 2.0).
 -/
 
 public section
@@ -48,8 +56,8 @@ open Real
 
 namespace Finset
 
-/-- The largest of `k` points above `X` with pairwise multiplicative gaps `ρ > 0` exceeds
-`ρ ^ (k - 1) X`. -/
+/-- The largest of $`k` points above {lean}`X` with pairwise multiplicative gaps $`\rho > 0` exceeds
+$`\rho^{k - 1} X`. -/
 theorem exists_pow_card_sub_one_mul_lt_of_gap {t : Finset ℝ} {X ρ : ℝ} (hρ : 0 < ρ)
     (ht : ∀ x ∈ t, X < x) (hgap : ∀ x ∈ t, ∀ y ∈ t, x < y → ρ * x ≤ y) (hne : t.Nonempty) :
     ∃ y ∈ t, ρ ^ (#t - 1) * X < y := by
@@ -68,8 +76,8 @@ theorem exists_pow_card_sub_one_mul_lt_of_gap {t : Finset ℝ} {X ρ : ℝ} (hρ
       ← Nat.sub_add_cancel (one_le_card.mpr hs), pow_succ', mul_assoc]
     exact (mul_lt_mul_of_pos_left hXy hρ).trans_le hya
 
-/-- **Points with a multiplicative gap in a window.** Real numbers in `(X, A X]`, with `X > 0`,
-any two of which differ by a factor at least `ρ > 1`, number at most `⌈log A / log ρ⌉`. -/
+/-- *Points with a multiplicative gap in a window.* Real numbers in $`(X, A X]`, with $`X > 0`,
+any two of which differ by a factor at least $`\rho > 1`, number at most {lean}`⌈log A / log ρ⌉`. -/
 theorem card_le_ceil_of_gap {t : Finset ℝ} {X A ρ : ℝ} (hX : 0 < X) (hρ : 1 < ρ)
     (ht : ∀ x ∈ t, x ∈ Set.Ioc X (A * X)) (hgap : ∀ x ∈ t, ∀ y ∈ t, x < y → ρ * x ≤ y) :
     #t ≤ ⌈log A / log ρ⌉₊ := by
@@ -88,11 +96,12 @@ end Finset
 
 namespace Set
 
-/-- **Counting by classes with a multiplicative gap.** Let `h` measure the points of `s` in the
-window `(X, A X]`, with `X > 0`, and let `c` sort them into classes. If two distinct points of one
-class always have values at least a factor `ρ > 1` apart, then the number of points of `s` is at
-most `⌈log A / log ρ⌉` times the number `(c '' s).ncard` of classes. The bound is stated with
-`Set.ncard`, which is `0` on infinite sets, so it says nothing when `s` or `c '' s` is infinite. -/
+/-- *Counting by classes with a multiplicative gap.* Let {lean}`h` measure the points of {lean}`s`
+in the window $`(X, A X]`, with $`X > 0`, and let {lean}`c` sort them into classes. If two distinct
+points of one class always have values at least a factor $`\rho > 1` apart, then the number of
+points of {lean}`s` is at most {lean}`⌈log A / log ρ⌉` times the number {lean}`(c '' s).ncard` of
+classes. The bound is stated with {name}`Set.ncard`, which is $`0` on infinite sets, so it says
+nothing when {lean}`s` or $`c '' s` is infinite. -/
 theorem ncard_le_ceil_mul_ncard_of_gap {ι γ : Type*} {s : Set ι} (h : ι → ℝ) (c : ι → γ)
     {X A ρ : ℝ} (hX : 0 < X) (hρ : 1 < ρ) (hs : ∀ x ∈ s, h x ∈ Ioc X (A * X))
     (hgap : ∀ x ∈ s, ∀ y ∈ s, x ≠ y → c x = c y → h x ≤ h y → ρ * h x ≤ h y) :

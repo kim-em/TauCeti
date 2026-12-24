@@ -13,39 +13,42 @@ import TauCeti.Analysis.Complex.Conformal.Laplacian
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Complex
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mathieu's equation from the Helmholtz equation in elliptic coordinates
 
-The elliptic coordinates `(ξ, η)` of the plane are given by `x + iy = c cosh (ξ + iη)` with
-`c > 0`, so that `x = c cosh ξ cos η` and `y = c sinh ξ sin η`. Separating variables in the
-Helmholtz equation `Δf + k² f = 0` in these coordinates gives the modified Mathieu equation in `ξ`
-and Mathieu's equation in `η`, with `q = c²k²/4`.
+The elliptic coordinates $`(\xi, \eta)` of the plane are given by $`x + iy = c \cosh(\xi + i\eta)`
+with $`c > 0`, so that $`x = c \cosh \xi \cos \eta` and $`y = c \sinh \xi \sin \eta`. Separating
+variables in the Helmholtz equation $`\Delta f + k^2 f = 0` in these coordinates gives the modified
+Mathieu equation in $`\xi` and Mathieu's equation in $`\eta`, with $`q = c^2k^2/4`.
 
 ## Main results
 
-* `TauCeti.laplacian_mul_mathieu`: **separation of variables**. If `X` solves the modified Mathieu
-  equation and `Θ` solves Mathieu's equation, with the same `a` and `q`, then
-  `F (ξ + iη) = X (ξ) Θ (η)` satisfies `ΔF + 4q |sinh (ξ + iη)|² F = 0`.
-* `TauCeti.laplacian_add_sq_mul_of_mathieu`: **the Helmholtz equation**. With `q = c²k²/4`, a
-  function `f` of class `C²` near `c cosh w₀` with `f (c cosh w) = F (w)` for `w` near `w₀`
-  satisfies `Δf + k² f = 0` at `c cosh w₀`.
+* {forward}`TauCeti.laplacian_mul_mathieu`: *separation of variables*. If $`X` solves the modified
+  Mathieu equation and $`\Theta` solves Mathieu's equation, with the same $`a` and $`q`, then
+  $`F(\xi + i\eta) = X(\xi) \Theta(\eta)` satisfies $`\Delta F + 4q |\sinh(\xi + i\eta)|^2 F = 0`.
+* {forward}`TauCeti.laplacian_add_sq_mul_of_mathieu`: *the Helmholtz equation*. With
+  $`q = c^2k^2/4`, a function $`f` of class $`C^2` near $`c \cosh w_0` with $`f(c \cosh w) = F(w)`
+  for $`w` near $`w_0` satisfies $`\Delta f + k^2 f = 0` at $`c \cosh w_0`.
 
-The separation rests on the identity `cosh 2ξ - cos 2η = 2 |sinh (ξ + iη)|²`
-(`Complex.norm_sq_sinh_eq`), and the Helmholtz equation on the Laplacian under a holomorphic
-change of variables, `TauCeti.laplacian_comp_eq_norm_deriv_sq_smul`, with
-`|d (c cosh w)/dw|² = c² |sinh w|²`. Over the foci `±c`, where `sinh w₀ = 0` and the coordinates
-are singular, the factor `|sinh w|²` vanishes; there the Helmholtz equation follows from the
-nearby points, since `f` is of class `C²` and the zeros of `sinh` are isolated
-(`Complex.eventually_sinh_ne_zero`).
+The separation rests on the identity $`\cosh 2\xi - \cos 2\eta = 2 |\sinh(\xi + i\eta)|^2`
+({name}`Complex.norm_sq_sinh_eq`), and the Helmholtz equation on the Laplacian under a holomorphic
+change of variables, {name}`TauCeti.laplacian_comp_eq_norm_deriv_sq_smul`, with
+$`|d(c \cosh w)/dw|^2 = c^2 |\sinh w|^2`. Over the foci $`\pm c`, where
+$`\operatorname{sinh}(w_0) = 0` and the coordinates are singular, the factor $`|\sinh w|^2`
+vanishes; there the Helmholtz equation follows from the nearby points, since $`f` is of class $`C^2`
+and the zeros of {name}`Complex.sinh` are isolated ({name}`Complex.eventually_sinh_ne_zero`).
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §19.1, pp. 404–406.
-* R. Courant and D. Hilbert, *Methods of Mathematical Physics*, Vol. I, Interscience, 1953,
+* R. Courant and D. Hilbert, _Methods of Mathematical Physics_, Vol. I, Interscience, 1953,
   Ch. V, §16.3, pp. 391–392.
-* N. M. Temme, *Special Functions*, Wiley, 1996, §10.2.3, pp. 263–264.
+* N. M. Temme, _Special Functions_, Wiley, 1996, §10.2.3, pp. 263–264.
 -/
 
 public section
@@ -54,9 +57,9 @@ open Complex Filter InnerProductSpace Laplacian Topology
 
 namespace TauCeti
 
-/-- **Separation of variables in elliptic coordinates.** If `X` solves the modified Mathieu
-equation and `Θ` solves Mathieu's equation, then `F (ξ + iη) = X (ξ) Θ (η)` satisfies
-`ΔF + 4q |sinh (ξ + iη)|² F = 0`. -/
+/-- *Separation of variables in elliptic coordinates.* If {lean}`X` solves the modified Mathieu
+equation and {lean}`Θ` solves Mathieu's equation, then $`F(\xi + i\eta) = X(\xi) \Theta(\eta)`
+satisfies $`\Delta F + 4q |\sinh(\xi + i\eta)|^2 F = 0`. -/
 theorem laplacian_mul_mathieu {a q : ℂ} {X Θ : ℂ → ℂ} (hX : IsModifiedMathieuSolution a q X)
     (hΘ : IsMathieuSolution a q Θ) (w : ℂ) :
     Δ (fun w : ℂ ↦ X w.re * Θ w.im) w +
@@ -65,11 +68,12 @@ theorem laplacian_mul_mathieu {a q : ℂ} {X Θ : ℂ → ℂ} (hX : IsModifiedM
   push_cast
   linear_combination Θ w.im * hX.deriv_deriv_sub w.re + X w.re * hΘ.deriv_deriv_add w.im
 
-/-- **The Helmholtz equation in elliptic coordinates.** Let `c ≠ 0` and `k` be real and
-`q = c²k²/4`, let `X` solve the modified Mathieu equation and `Θ` Mathieu's equation. If `f` is of
-class `C²` near `c cosh w₀` and `f (c cosh w) = X (Re w) Θ (Im w)` for `w` near `w₀`, then
-`Δf + k² f = 0` at `c cosh w₀`. Over the foci `±c`, where `sinh w₀ = 0`, this follows from the
-other points by continuity. -/
+/-- *The Helmholtz equation in elliptic coordinates.* Let $`c \ne 0` and {lean}`k` be real and
+$`q = c^2k^2/4`, let {lean}`X` solve the modified Mathieu equation and {lean}`Θ` Mathieu's equation.
+If {lean}`f` is of class $`C^2` near $`c \cosh w_0` and
+$`f(c \cosh w) = X(\operatorname{Re} w) \Theta(\operatorname{Im} w)` for $`w` near {lean}`w₀`, then
+$`\Delta f + k^2 f = 0` at $`c \cosh w_0`. Over the foci $`\pm c`, where {lean}`sinh w₀ = 0`, this
+follows from the other points by continuity. -/
 theorem laplacian_add_sq_mul_of_mathieu {a : ℂ} {c k : ℝ} (hc : c ≠ 0) {X Θ : ℂ → ℂ}
     (hX : IsModifiedMathieuSolution a ((c ^ 2 * k ^ 2 / 4 : ℝ) : ℂ) X)
     (hΘ : IsMathieuSolution a ((c ^ 2 * k ^ 2 / 4 : ℝ) : ℂ) Θ) {f : ℂ → ℂ} {w₀ : ℂ}

@@ -22,9 +22,9 @@ $`\sum_{k \le n} (2k + 1) P_k(x)^2 = (n + 1)(P_{n+1}'(x) P_n(x) - P_n'(x) P_{n+1
 
 As in {module -checked}`TauCeti.Analysis.SpecialFunctions.Legendre.GeneratingFunction`, $`P_n(z)` is
 Mathlib's shifted Legendre polynomial $`P^*_n = \operatorname{shiftedLegendre}(n)` at $`(1 - z)/2`,
-written out in the statements; the theorem names use `legP` for it. Both identities are first proved
-for $`P^*_n`, the first one evaluated in an arbitrary commutative ring and the confluent one in
-$`\mathbb{Z}[X]`. For integer degree the Legendre function $`P_n` on
+written out in the statements; the theorem names use {lit}`legP` for it. Both identities are first
+proved for $`P^*_n`, the first one evaluated in an arbitrary commutative ring and the confluent one
+in $`\mathbb{Z}[X]`. For integer degree the Legendre function $`P_n` on
 $`\mathbb{C} \setminus (-\infty, 1]` and the Ferrers function on $`(-1, 1)` are both this
 polynomial, so the complex form covers both.
 

@@ -7,33 +7,39 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor expansion of the logarithmic kernel
 
-The kernel `log |y - x|` of the one-dimensional logarithmic potential, written `Real.log (y - x)`
-here since Mathlib's real logarithm satisfies `log (-t) = log t`, has in the variable `x` the Taylor
-expansion about `x₀`
+The kernel $`\log |y - x|` of the one-dimensional logarithmic potential, written
+{forward_lean}`Real.log (y - x)` here since Mathlib's real logarithm satisfies
+$`\log (-t) = \log t`, has in the variable $`x` the Taylor expansion about $`x_0`
 
-`log |y - x₀| - ∑_{l ≥ 1} (x - x₀) ^ l / (l (y - x₀) ^ l)`, valid for `|x - x₀| < |y - x₀|`.
+$`\log |y - x_0| - \sum_{l \ge 1} (x - x_0)^l / (l (y - x_0)^l)`, valid for
+$`|x - x_0| < |y - x_0|`.
 
-Each term is a product of a function of `x` and a function of `y`, so truncating the series
-approximates the kernel by a separable one. This file bounds the error of the truncation.
-If `x` ranges over an interval `[a, b]` with midpoint `x₀` and `y` stays at distance `c - b > 0`
-to the right of it, the error decays geometrically in the number `r` of terms, at the rate
-`η / (2 + η)` with `η = (b - a) / (c - b)`. This is the estimate behind low-rank
+Each term is a product of a function of $`x` and a function of $`y`, so truncating the series
+approximates the kernel by a separable one. This file bounds the error of the truncation. If $`x`
+ranges over an interval $`[a, b]` with midpoint $`x_0` and $`y` stays at distance $`c - b > 0` to
+the right of it, the error decays geometrically in the number $`r` of terms, at the rate
+$`\eta / (2 + \eta)` with $`\eta = (b - a) / (c - b)`. This is the estimate behind low-rank
 approximation of the off-diagonal blocks of the matrices of such kernels.
 
 ## Main results
 
-* `Real.abs_log_sub_sub_taylor_le`: if `|x - x₀| ≤ ρ |y - x₀|` with `0 ≤ ρ < 1` and
-  `r ≥ 1`, the error after the terms `l < r` is at most `ρ ^ r / (r (1 - ρ))`.
-* `Real.abs_log_sub_taylor_le`: for `x ∈ [a, b]`, `b < c ≤ y` and `x₀ = (a + b) / 2`, the error is
-  at most `(2 + η) / (2 r) · (η / (2 + η)) ^ r`, where `η = (b - a) / (c - b)`.
+* {forward}`Real.abs_log_sub_sub_taylor_le`: if $`|x - x_0| \le \rho |y - x_0|` with
+  $`0 \le \rho < 1` and $`r \ge 1`, the error after the terms $`l < r` is at most
+  $`\rho^r / (r (1 - \rho))`.
+* {forward}`Real.abs_log_sub_taylor_le`: for $`x \in [a, b]`, $`b < c \le y` and
+  $`x_0 = (a + b) / 2`, the error is at most $`(2 + \eta) / (2 r) \cdot (\eta / (2 + \eta))^r`,
+  where $`\eta = (b - a) / (c - b)`.
 
 ## References
 
-* W. Hackbusch, *Hierarchical Matrices: Algorithms and Analysis*, Springer, 2015, Remark 4.13,
+* W. Hackbusch, _Hierarchical Matrices: Algorithms and Analysis_, Springer, 2015, Remark 4.13,
   (4.16a,b), pp. 63–64.
 -/
 
@@ -41,10 +47,11 @@ public section
 
 namespace Real
 
-/-- **Taylor error of the logarithmic kernel.** If `|x - x₀| ≤ ρ |y - x₀|` with `0 ≤ ρ < 1`, then
-for `r ≥ 1` the expansion of `log (y - x)` in `x` about `x₀`, truncated to the terms of degree
-less than `r`, has error at most `ρ ^ r / (r (1 - ρ))`. Here `log` is the logarithm of the absolute
-value, so `y` may lie on either side of `x₀`. -/
+/-- *Taylor error of the logarithmic kernel.* If $`|x - x_0| \le \rho |y - x_0|` with
+$`0 \le \rho < 1`, then for $`r \ge 1` the expansion of {lean}`log (y - x)` in {lean}`x` about
+{lean}`x₀`, truncated to the terms of degree less than {lean}`r`, has error at most
+$`\rho^r / (r (1 - \rho))`. Here {name}`log` is the logarithm of the absolute value, so {lean}`y`
+may lie on either side of {lean}`x₀`. -/
 theorem abs_log_sub_sub_taylor_le {x x₀ y ρ : ℝ} (hρ₀ : 0 ≤ ρ) (hρ : ρ < 1)
     (h : |x - x₀| ≤ ρ * |y - x₀|) {r : ℕ} (hr : 1 ≤ r) :
     |log (y - x) - (log (y - x₀) -
@@ -80,10 +87,10 @@ theorem abs_log_sub_sub_taylor_le {x x₀ y ρ : ℝ} (hρ₀ : 0 ≤ ρ) (hρ :
     _ ≤ ρ ^ (n + 1) / ((n + 1) * (1 - ρ)) := by gcongr
     _ = ρ ^ (n + 1) / ((n + 1 : ℕ) * (1 - ρ)) := by rw [Nat.cast_add_one]
 
-/-- **The logarithmic kernel on separated intervals.** For `x ∈ [a, b]` and `y ≥ c > b`, with
-`x₀ = (a + b) / 2`, `η = (b - a) / (c - b)` and `r ≥ 1`, the Taylor expansion of `log (y - x)` in
-`x` about `x₀`, truncated to the terms of degree less than `r`, has error at most
-`(2 + η) / (2 r) · (η / (2 + η)) ^ r`. -/
+/-- *The logarithmic kernel on separated intervals.* For $`x \in [a, b]` and $`y \ge c > b`, with
+$`x_0 = (a + b) / 2`, $`\eta = (b - a) / (c - b)` and $`r \ge 1`, the Taylor expansion of
+{lean}`log (y - x)` in {lean}`x` about $`x_0`, truncated to the terms of degree less than {lean}`r`,
+has error at most $`(2 + \eta) / (2 r) \cdot (\eta / (2 + \eta))^r`. -/
 theorem abs_log_sub_taylor_le {a b c : ℝ} (hbc : b < c) {r : ℕ} (hr : 1 ≤ r) {x y : ℝ}
     (hx : x ∈ Set.Icc a b) (hy : c ≤ y) :
     |log (y - x) - (log (y - (a + b) / 2) -

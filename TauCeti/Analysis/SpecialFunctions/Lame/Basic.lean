@@ -73,7 +73,7 @@ the signed range of the smallest ellipsoidal coordinate used in this change of v
 on $`sn^2 + cn^2 = 1` and $`dn^2 + k^2 sn^2 = 1`.
 
 The trigonometric form follows lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
-`DLMF/Lame/DifferentialEquations.lean`, lemma on composing Lamé solutions with the amplitude
+file DLMF/Lame/DifferentialEquations.lean, lemma on composing Lamé solutions with the amplitude
 substitution (Real.isLameSolution_comp_lamePhi there), by Bastiaan J. Braams.
 
 ## References

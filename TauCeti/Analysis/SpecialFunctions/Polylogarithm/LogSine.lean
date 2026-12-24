@@ -8,55 +8,64 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Lobachevsky
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.CatalanConstant
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.BlochWigner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Log-sine integrals at `π/6`, `π/4` and `π/3`
+# Log-sine integrals at $`\pi/6`, $`\pi/4` and $`\pi/3`
 
-This file evaluates Lobachevsky's function `Λ(θ) = -∫₀^θ log |2 sin u| du` at three angles in
-terms of Catalan's constant `G = TauCeti.catalanConstant` and `L(2, χ₋₃) = TauCeti.lchi3`:
+This file evaluates Lobachevsky's function $`\Lambda(\theta) = -\int_0^\theta \log |2 \sin u| \, du`
+at three angles in terms of Catalan's constant {forward_lean}`G = TauCeti.catalanConstant` and
+$`L(2, \chi_{-3})` = {name}`TauCeti.lchi3`:
 
-* `Λ(π/4) = G / 2`,
-* `Λ(π/3) = √3 L(2, χ₋₃) / 4`,
-* `Λ(π/6) = 3 √3 L(2, χ₋₃) / 8`,
+* $`\Lambda(\pi/4) = G / 2`,
+* $`\Lambda(\pi/3) = \sqrt{3} L(2, \chi_{-3}) / 4`,
+* $`\Lambda(\pi/6) = 3 \sqrt{3} L(2, \chi_{-3}) / 8`,
 
-and the integral `∫₀^a log (1 - 1 / (4 cos² θ)) dθ` for every `a` as a combination of values of
-`Λ`. At `a = π/4` and `a = π/6` it equals `-G / 3` and `-√3 L(2, χ₋₃) / 8`.
+and the integral $`\int_0^a \log (1 - 1 / (4 \cos^2 \theta)) \, d\theta` for every $`a` as a
+combination of values of $`\Lambda`. At $`a = \pi/4` and $`a = \pi/6` it equals $`-G / 3` and
+$`-\sqrt{3} L(2, \chi_{-3}) / 8`.
 
 These are the one-variable integrals behind the hyperbolic volumes of the Bianchi orbifolds of
-`ℤ[i]` and `ℤ[ω]`. Above the unit hemisphere, the volume of hyperbolic 3-space over a planar
-region `P` in the unit disc is `∫_P dA / (2 (1 - |w|²))`. Over the right triangle with a vertex
-at `0`, angle `a` there and adjacent side `1/2`, that is `0 ≤ θ ≤ a` and `r ≤ 1 / (2 cos θ)` in
-polar coordinates, integrating out the radius leaves `-(1/4) ∫₀^a log (1 - 1 / (4 cos² θ)) dθ`.
-The floors of the Bianchi domains of `ℤ[i]` and `ℤ[ω]` are made of four such triangles, with
-`a = π/4` and `a = π/6`, which gives the volumes `G / 3` and `√3 L(2, χ₋₃) / 8`; this file proves
-only the one-variable integrals.
+$`\mathbb{Z}[i]` and $`\mathbb{Z}[\omega]`. Above the unit hemisphere, the volume of hyperbolic
+3-space over a planar region $`P` in the unit disc is $`\int_P dA / (2 (1 - |w|^2))`. Over the right
+triangle with a vertex at $`0`, angle $`a` there and adjacent side $`1/2`, that is
+$`0 \le \theta \le a` and $`r \le 1 / (2 \cos \theta)` in polar coordinates, integrating out the
+radius leaves $`-(1/4) \int_0^a \log (1 - 1 / (4 \cos^2 \theta)) \, d\theta`. The floors of the
+Bianchi domains of $`\mathbb{Z}[i]` and $`\mathbb{Z}[\omega]` are made of four such triangles, with
+$`a = \pi/4` and $`a = \pi/6`, which gives the volumes $`G / 3` and $`\sqrt{3} L(2, \chi_{-3}) / 8`;
+this file proves only the one-variable integrals.
 
-The value at `π/4` comes from the Bloch–Wigner dilogarithm, `D(i) = G = 2 Λ(π/4)`. The value at
-`π/3` reads the Fourier series `Λ(θ) = 1/2 ∑_{m ≥ 1} sin (2mθ) / m²` against the Dirichlet series
-of the Legendre symbol `(· / 3)`, using `sin (2πm / 3) = (√3 / 2) (m / 3)`, and the value at `π/6`
-follows by the duplication formula. The integral of `log (1 - 1 / (4 cos² θ))` splits through
-`4 cos² θ - 1 = sin 3θ / sin θ` into three log-sine integrals.
+The value at $`\pi/4` comes from the Bloch–Wigner dilogarithm, $`D(i) = G = 2 \Lambda(\pi/4)`. The
+value at $`\pi/3` reads the Fourier series
+$`\Lambda(\theta) = \frac{1}{2} \sum_{m \ge 1} \sin (2m\theta) / m^2` against the Dirichlet series
+of the Legendre symbol $`(\cdot / 3)`, using $`\sin (2\pi m / 3) = (\sqrt{3} / 2) (m / 3)`, and the
+value at $`\pi/6` follows by the duplication formula. The integral of
+$`\log (1 - 1 / (4 \cos^2 \theta))` splits through
+$`4 \cos^2 \theta - 1 = \sin 3\theta / \sin \theta` into three log-sine integrals.
 
 ## Main results
 
-* `TauCeti.Polylog.lobachevsky_pi_div_four`, `TauCeti.Polylog.lobachevsky_pi_div_three`,
-  `TauCeti.Polylog.lobachevsky_pi_div_six`: the three values of `Λ`.
-* `TauCeti.Polylog.integral_log_two_mul_sin_zero_pi_div_four`,
-  `TauCeti.Polylog.integral_log_two_mul_sin_zero_pi_div_three`,
-  `TauCeti.Polylog.integral_log_two_mul_sin_zero_pi_div_six`: the same values as integrals.
-* `TauCeti.Polylog.integral_log_one_sub_inv_four_mul_cos_sq`:
-  `∫₀^a log (1 - 1 / (4 cos² θ)) dθ = Λ(2a) - Λ(a) - Λ(3a) / 3`.
-* `TauCeti.Polylog.integral_log_one_sub_inv_four_mul_cos_sq_zero_pi_div_four`,
-  `TauCeti.Polylog.integral_log_one_sub_inv_four_mul_cos_sq_zero_pi_div_six`: its values
-  `-G / 3` and `-√3 L(2, χ₋₃) / 8`.
+* {forward}`TauCeti.Polylog.lobachevsky_pi_div_four`,
+  {forward}`TauCeti.Polylog.lobachevsky_pi_div_three`,
+  {forward}`TauCeti.Polylog.lobachevsky_pi_div_six`: the three values of $`\Lambda`.
+* {forward}`TauCeti.Polylog.integral_log_two_mul_sin_zero_pi_div_four`,
+  {forward}`TauCeti.Polylog.integral_log_two_mul_sin_zero_pi_div_three`,
+  {forward}`TauCeti.Polylog.integral_log_two_mul_sin_zero_pi_div_six`: the same values as integrals.
+* {forward}`TauCeti.Polylog.integral_log_one_sub_inv_four_mul_cos_sq`:
+  $`\int_0^a \log (1 - 1 / (4 \cos^2 \theta)) \, d\theta = \Lambda(2a) - \Lambda(a) - \Lambda(3a) / 3`.
+* {forward}`TauCeti.Polylog.integral_log_one_sub_inv_four_mul_cos_sq_zero_pi_div_four`,
+  {forward}`TauCeti.Polylog.integral_log_one_sub_inv_four_mul_cos_sq_zero_pi_div_six`: its values
+  $`-G / 3` and $`-\sqrt{3} L(2, \chi_{-3}) / 8`.
 
 ## References
 
-* John W. Milnor, *Hyperbolic geometry: the first 150 years*, Bull. Amer. Math. Soc. 6 (1982),
+* John W. Milnor, _Hyperbolic geometry: the first 150 years_, Bull. Amer. Math. Soc. 6 (1982),
   9–24.
-* John W. Milnor, *Computation of volume*, Chapter 7 of W. P. Thurston, *The Geometry and
+* John W. Milnor, _Computation of volume_, Chapter 7 of W. P. Thurston, *The Geometry and
   Topology of Three-Manifolds* (1980 notes), §7.1.
-* J. Elstrodt, F. Grunewald, J. Mennicke, *Groups Acting on Hyperbolic Space*, Springer 1998,
+* J. Elstrodt, F. Grunewald, J. Mennicke, _Groups Acting on Hyperbolic Space_, Springer 1998,
   Chapter 7.
 -/
 
@@ -68,14 +77,14 @@ namespace TauCeti.Polylog
 
 /-! ### Three values of Lobachevsky's function -/
 
-/-- `Λ(π/4) = G / 2`, half of Catalan's constant. -/
+/-- $`\Lambda(\pi/4) = G / 2`, half of Catalan's constant. -/
 @[simp] theorem lobachevsky_pi_div_four : lobachevsky (π / 4) = catalanConstant / 2 := by
   have h := blochWigner_exp_two_mul_I (π / 4)
   rw [show (2 : ℂ) * ((π / 4 : ℝ) : ℂ) * Complex.I = π / 2 * Complex.I by push_cast; ring,
     Complex.exp_pi_div_two_mul_I, blochWigner_I] at h
   linarith
 
-/-- `Λ(π/3) = √3 L(2, χ₋₃) / 4`. -/
+/-- $`\Lambda(\pi/3) = \sqrt{3} L(2, \chi_{-3}) / 4`. -/
 @[simp] theorem lobachevsky_pi_div_three : lobachevsky (π / 3) = √3 * lchi3 / 4 := by
   have h := (hasSum_nat_add_iff' 1).mpr hasSum_quadraticChar_zmod_three_div_sq
   simp only [Finset.range_one, Finset.sum_singleton, Nat.cast_zero, ne_eq, OfNat.ofNat_ne_zero,
@@ -88,38 +97,38 @@ namespace TauCeti.Polylog
   field_simp
   ring
 
-/-- `Λ(π/6) = 3 √3 L(2, χ₋₃) / 8`, which is `3/2` times `Λ(π/3)`. -/
+/-- $`\Lambda(\pi/6) = 3 \sqrt{3} L(2, \chi_{-3}) / 8`, which is $`3/2` times $`\Lambda(\pi/3)`. -/
 @[simp] theorem lobachevsky_pi_div_six : lobachevsky (π / 6) = 3 * √3 * lchi3 / 8 := by
   have h := lobachevsky_two_mul (π / 6)
   rw [show 2 * (π / 6) = π / 3 by ring, show π / 6 + π / 2 = π - π / 3 by ring,
     lobachevsky_pi_sub, lobachevsky_pi_div_three] at h
   linarith
 
-/-- `∫₀^{π/4} log |2 sin u| du = -G / 2`. -/
+/-- $`\int_0^{\pi/4} \log |2 \sin u| \, du = -G / 2`. -/
 theorem integral_log_two_mul_sin_zero_pi_div_four :
     ∫ u in 0..π / 4, log (2 * sin u) = -(catalanConstant / 2) := by
   rw [← lobachevsky_pi_div_four, lobachevsky_def, neg_neg]
 
-/-- `∫₀^{π/3} log |2 sin u| du = -√3 L(2, χ₋₃) / 4`. -/
+/-- $`\int_0^{\pi/3} \log |2 \sin u| \, du = -\sqrt{3} L(2, \chi_{-3}) / 4`. -/
 theorem integral_log_two_mul_sin_zero_pi_div_three :
     ∫ u in 0..π / 3, log (2 * sin u) = -(√3 * lchi3 / 4) := by
   rw [← lobachevsky_pi_div_three, lobachevsky_def, neg_neg]
 
-/-- `∫₀^{π/6} log |2 sin u| du = -3 √3 L(2, χ₋₃) / 8`. -/
+/-- $`\int_0^{\pi/6} \log |2 \sin u| \, du = -3 \sqrt{3} L(2, \chi_{-3}) / 8`. -/
 theorem integral_log_two_mul_sin_zero_pi_div_six :
     ∫ u in 0..π / 6, log (2 * sin u) = -(3 * √3 * lchi3 / 8) := by
   rw [← lobachevsky_pi_div_six, lobachevsky_def, neg_neg]
 
-/-! ### The integral of `log (1 - 1 / (4 cos² θ))` -/
+/-! ### The integral of $`\log (1 - 1 / (4 \cos^2 \theta))` -/
 
-/-- The function `θ ↦ sin 3θ` is analytic on `ℝ`. -/
+/-- The function $`\theta \mapsto \sin 3\theta` is analytic on $`\mathbb{R}`. -/
 private lemma analyticOnNhd_sin_three_mul {s : Set ℝ} :
     AnalyticOnNhd ℝ (fun θ : ℝ ↦ sin (3 * θ)) s :=
   analyticOnNhd_sin.comp (analyticOnNhd_const.mul analyticOnNhd_id) (mapsTo_univ _ _)
 
 /-- Off a discrete set,
-`log (1 - 1 / (4 cos² θ)) = log |2 sin 3θ| - log |2 sin θ| - 2 log |2 cos θ|`, from
-`4 cos² θ - 1 = sin 3θ / sin θ`. -/
+$`\log (1 - 1 / (4 \cos^2 \theta)) = \log |2 \sin 3\theta| - \log |2 \sin \theta| - 2 \log |2 \cos \theta|`,
+from $`4 \cos^2 \theta - 1 = \sin 3\theta / \sin \theta`. -/
 private lemma log_one_sub_inv_four_mul_cos_sq_eventuallyEq :
     (fun θ ↦ log (1 - (4 * cos θ ^ 2)⁻¹)) =ᶠ[codiscrete ℝ]
       fun θ ↦ log (2 * sin (3 * θ)) - log (2 * sin θ) - 2 * log (2 * cos θ) := by
@@ -141,8 +150,9 @@ private lemma log_one_sub_inv_four_mul_cos_sq_eventuallyEq :
   push_cast
   ring
 
-/-- The integral `∫₀^a log (1 - 1 / (4 cos² θ)) dθ = Λ(2a) - Λ(a) - Λ(3a) / 3`, for every real
-`a`. -/
+/-- The integral
+$`\int_0^a \log (1 - 1 / (4 \cos^2 \theta)) \, d\theta = \Lambda(2a) - \Lambda(a) - \Lambda(3a) / 3`,
+for every real {lean}`a`. -/
 theorem integral_log_one_sub_inv_four_mul_cos_sq (a : ℝ) :
     ∫ θ in 0..a, log (1 - (4 * cos θ ^ 2)⁻¹) =
       lobachevsky (2 * a) - lobachevsky a - lobachevsky (3 * a) / 3 := by
@@ -167,7 +177,7 @@ theorem integral_log_one_sub_inv_four_mul_cos_sq (a : ℝ) :
   have hΛ := lobachevsky_def a
   linarith
 
-/-- `∫₀^{π/4} log (1 - 1 / (4 cos² θ)) dθ = -G / 3`. -/
+/-- $`\int_0^{\pi/4} \log (1 - 1 / (4 \cos^2 \theta)) \, d\theta = -G / 3`. -/
 theorem integral_log_one_sub_inv_four_mul_cos_sq_zero_pi_div_four :
     ∫ θ in 0..π / 4, log (1 - (4 * cos θ ^ 2)⁻¹) = -(catalanConstant / 3) := by
   rw [integral_log_one_sub_inv_four_mul_cos_sq, show 2 * (π / 4) = π / 2 by ring,
@@ -175,7 +185,8 @@ theorem integral_log_one_sub_inv_four_mul_cos_sq_zero_pi_div_four :
     lobachevsky_pi_div_four]
   ring
 
-/-- `∫₀^{π/6} log (1 - 1 / (4 cos² θ)) dθ = -√3 L(2, χ₋₃) / 8`. -/
+/-- $`\int_0^{\pi/6} \log (1 - 1 / (4 \cos^2 \theta)) \, d\theta = -\sqrt{3} L(2, \chi_{-3}) / 8`.
+-/
 theorem integral_log_one_sub_inv_four_mul_cos_sq_zero_pi_div_six :
     ∫ θ in 0..π / 6, log (1 - (4 * cos θ ^ 2)⁻¹) = -(√3 * lchi3 / 8) := by
   rw [integral_log_one_sub_inv_four_mul_cos_sq, show 2 * (π / 6) = π / 3 by ring,

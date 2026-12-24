@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Spline.BSpline.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper stability bound for B-splines
 
-For nondecreasing knots, `TauCeti.coeffMeasure` gives each index the integral of its
+For nondecreasing knots, {forward}`TauCeti.coeffMeasure` gives each index the integral of its
 B-spline. A collapsed span has zero mass and its B-spline vanishes identically.
 
-The two bounds below apply to the weighted sum `∑ j, bSpline t k j x • c j` in a
-seminormed additive commutative group with bounded real scalar multiplication satisfying
-`r • 0 = 0`. For real coefficients with ordinary multiplication, this sum is the spline
-`∑ j, c j * bSpline t k j x`.
+The two bounds below apply to the weighted sum
+$`\sum_j \operatorname{bSpline}(t, k, j, x) \bullet c(j)` in a seminormed additive commutative group
+with bounded real scalar multiplication satisfying $`r \cdot 0 = 0`. For real coefficients with
+ordinary multiplication, this sum is the spline
+$`\sum_j c(j) \cdot \operatorname{bSpline}(t, k, j, x)`.
 
-* `Monotone.lintegral_sum_bSpline_mul` integrates a nonnegative combination over the real line.
-* `Monotone.eNorm_sum_bSpline_smul_le_eLpNormEssSup` bounds the seminorm of the sum
+* {forward}`Monotone.lintegral_sum_bSpline_mul` integrates a nonnegative combination over the real
+  line.
+* {forward}`Monotone.eNorm_sum_bSpline_smul_le_eLpNormEssSup` bounds the seminorm of the sum
   everywhere on the real line by the weighted essential supremum of the coefficient seminorms.
-* `Monotone.eLpNorm_sum_bSpline_smul_le` bounds the `Lᵖ` seminorm of the sum on `[t k, t n]`
-  by the weighted coefficient seminorm for `1 ≤ p ≤ ∞`. For real coefficients this gives
-  the upper bound in de Boor's stability theorem.
-* `TauCeti.IsClamped.eLpNorm_sum_mul_bSpline_one` gives equality for clamped knots and
-  nonnegative real coefficients at `p = 1`.
+* {forward}`Monotone.eLpNorm_sum_bSpline_smul_le` bounds the $`L^p` seminorm of the sum on
+  $`[t(k), t(n)]` by the weighted coefficient seminorm for $`1 \le p \le \infty`. For real
+  coefficients this gives the upper bound in de Boor's stability theorem.
+* {forward}`TauCeti.IsClamped.eLpNorm_sum_mul_bSpline_one` gives equality for clamped knots and
+  nonnegative real coefficients at $`p = 1`.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993,
   Chapter 5, (4.8) and the upper bound of Theorem 4.2, pp. 145–146.
 -/
 
@@ -40,7 +45,7 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The coefficient measure for the first `n` B-splines of degree `k`. For nondecreasing
+/-- The coefficient measure for the first {lean}`n` B-splines of degree {lean}`k`. For nondecreasing
 knots each mass is the corresponding knot span divided by the order. For arbitrary knots
 negative differences are truncated to zero. -/
 noncomputable def coeffMeasure (t : ℕ → ℝ) (k n : ℕ) : Measure (Fin n) :=
@@ -102,9 +107,10 @@ private theorem eNorm_sum_bSpline_smul_le (ht : Monotone t) (k : ℕ) (c : Fin n
   rw [← Real.eNorm_of_nonneg (bSpline_nonneg ht k j x)]
   exact eNorm_smul_le
 
-/-- For nondecreasing knots, the seminorm of `∑ j, bSpline t k j x • c j` is bounded at every
-`x` by the weighted essential supremum of the coefficient seminorms. Terms at indices of
-zero mass have seminorm zero and do not affect the bound. -/
+/-- For nondecreasing knots, the seminorm of
+$`\sum_j \operatorname{bSpline}(t, k, j, x) \bullet c(j)` is bounded at every {lean}`x` by the
+weighted essential supremum of the coefficient seminorms. Terms at indices of zero mass have
+seminorm zero and do not affect the bound. -/
 theorem eNorm_sum_bSpline_smul_le_eLpNormEssSup (ht : Monotone t) (k : ℕ) (c : Fin n → E)
     (x : ℝ) :
     ‖∑ j : Fin n, bSpline t k j x • c j‖ₑ ≤ eLpNormEssSup c (coeffMeasure t k n) := by
@@ -121,9 +127,10 @@ theorem eNorm_sum_bSpline_smul_le_eLpNormEssSup (ht : Monotone t) (k : ℕ) (c :
       exact mul_le_of_le_one_left (by positivity) (ENNReal.ofReal_le_one.mpr
         (ht.sum_bSpline_le_one k n x))
 
-/-- For nondecreasing knots and `1 ≤ p ≤ ∞`, the `Lᵖ` seminorm of
-`x ↦ ∑ j, bSpline t k j x • c j` on `[t k, t n]` is at most the weighted `Lᵖ` seminorm of
-`c`. For real coefficients with ordinary multiplication this bounds the spline norm. -/
+/-- For nondecreasing knots and $`1 \le p \le \infty`, the $`L^p` seminorm of
+$`x \mapsto \sum_j \operatorname{bSpline}(t, k, j, x) \bullet c(j)` on {lean}`[t k, t n]` is at most
+the weighted $`L^p` seminorm of {lean}`c`. For real coefficients with ordinary multiplication this
+bounds the spline norm. -/
 theorem eLpNorm_sum_bSpline_smul_le (ht : Monotone t) (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     (c : Fin n → E) :
     eLpNorm (fun x => ∑ j : Fin n, bSpline t k j x • c j) p
@@ -155,7 +162,7 @@ end Monotone
 namespace TauCeti
 
 /-- For nonnegative coefficients and clamped knots, the spline and its coefficients have
-equal `L¹` norms with respect to volume on the basic interval and the coefficient measure. -/
+equal $`L^1` norms with respect to volume on the basic interval and the coefficient measure. -/
 theorem IsClamped.eLpNorm_sum_mul_bSpline_one (ht : IsClamped t k n) {c : Fin n → ℝ}
     (hc : ∀ j, 0 ≤ c j) :
     eLpNorm (fun x => ∑ j : Fin n, c j * bSpline t k j x) 1

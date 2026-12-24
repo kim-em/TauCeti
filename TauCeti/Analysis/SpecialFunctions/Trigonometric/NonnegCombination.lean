@@ -7,39 +7,45 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.Complex.AbsMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative trigonometric combinations
 
 This file packages finite trigonometric combinations that are nonnegative on the complex unit
 circle. It also transfers their pointwise nonnegativity to the closed unit disk and the Taylor
-series of `-log (1 - z)`, giving a reusable logarithmic inequality.
+series of $`-\log (1 - z)`, giving a reusable logarithmic inequality.
 
 ## Main declarations
 
-* `TauCeti.trigonometricCombination` is the real part of a finite weighted sum of powers.
-* `TauCeti.trigonometricCombination_eq_re_sum` rewrites it as the real part of one sum.
-* `TauCeti.IsNonnegativeTrigonometricCombination` asserts nonnegativity on the unit circle.
-* `TauCeti.isNonnegativeTrigonometricCombination_ofReal_iff`: for real weights, this is
-  nonnegativity of the cosine sum `θ ↦ Σ_i a_i cos (m_i θ)` at every real `θ`.
-* `TauCeti.cosinePolynomial n a θ` is the cosine polynomial `Σ_{k ≤ n} a_k cos (k θ)`, with
-  recursion in `n`, its values at `0` and `π`, its behaviour under scaling and zero padding, and
-  `TauCeti.isNonnegativeTrigonometricCombination_range_iff`.
-* `TauCeti.alternating_sum_nonneg_of_cosinePolynomial_nonneg`,
-  `TauCeti.re_sum_nonneg_of_cosinePolynomial_nonneg` and
-  `TauCeti.sum_re_neg_log_one_sub_nonneg_of_cosinePolynomial_nonneg` transfer nonnegativity of a
-  cosine polynomial to its alternating coefficient sum, the closed unit disk, and logarithms.
-* `TauCeti.trigonometricCombination_nonneg_of_boundary` extends this nonnegativity to the closed
-  unit disk.
-* `TauCeti.sum_re_neg_log_one_sub_nonneg` transfers boundary nonnegativity to logarithms in the
-  open unit disk.
+* {forward}`TauCeti.trigonometricCombination` is the real part of a finite weighted sum of powers.
+* {forward}`TauCeti.trigonometricCombination_eq_re_sum` rewrites it as the real part of one sum.
+* {forward}`TauCeti.IsNonnegativeTrigonometricCombination` asserts nonnegativity on the unit circle.
+* {forward}`TauCeti.isNonnegativeTrigonometricCombination_ofReal_iff`: for real weights, this is
+  nonnegativity of the cosine sum $`\theta \mapsto \sum_i a_i \cos(m_i \theta)` at every real
+  $`\theta`.
+* {forward_lean}`TauCeti.cosinePolynomial n a θ` is the cosine polynomial
+  $`\sum_{k \le n} a_k \cos(k \theta)`, with recursion in $`n`, its values at $`0` and $`\pi`, its
+  behaviour under scaling and zero padding, and
+  {forward}`TauCeti.isNonnegativeTrigonometricCombination_range_iff`.
+* {forward}`TauCeti.alternating_sum_nonneg_of_cosinePolynomial_nonneg`,
+  {forward}`TauCeti.re_sum_nonneg_of_cosinePolynomial_nonneg` and
+  {forward}`TauCeti.sum_re_neg_log_one_sub_nonneg_of_cosinePolynomial_nonneg` transfer nonnegativity
+  of a cosine polynomial to its alternating coefficient sum, the closed unit disk, and logarithms.
+* {forward}`TauCeti.trigonometricCombination_nonneg_of_boundary` extends this nonnegativity to the
+  closed unit disk.
+* {forward}`TauCeti.sum_re_neg_log_one_sub_nonneg` transfers boundary nonnegativity to logarithms in
+  the open unit disk.
 
 ## Provenance
 
-The logarithmic transfer generalizes the private lemma `re_log_comb_nonneg'` in the
-`DirichletCharacter` namespace of Mathlib's
-`Mathlib/NumberTheory/LSeries/Nonvanishing.lean`, due to Michael Stoll and David Loeffler, from
-the fixed `3-4-1` weights to an arbitrary finite nonnegative combination.
+The logarithmic transfer generalizes the private lemma
+{name (scope := "Mathlib.NumberTheory.LSeries.Nonvanishing")}`DirichletCharacter.re_log_comb_nonneg'`
+in the {name (scope := "Mathlib.NumberTheory.LSeries.Nonvanishing")}`DirichletCharacter` namespace
+of Mathlib's {module -checked}`Mathlib.NumberTheory.LSeries.Nonvanishing`, due to Michael Stoll and
+David Loeffler, from the fixed $`3-4-1` weights to an arbitrary finite nonnegative combination.
 -/
 
 public section
@@ -52,14 +58,15 @@ noncomputable section
 
 variable {ι : Type*}
 
-/-- The real trigonometric combination with complex weights `c` and frequencies `m`, evaluated at
-a complex phase `z`. On the unit circle `z = exp (θ * I)`, each term `(c i * z ^ m i).re` is a
-linear combination of `cos (m i * θ)` and `sin (m i * θ)`. -/
+/-- The real trigonometric combination with complex weights {lean}`c` and frequencies {lean}`m`,
+evaluated at a complex phase {lean}`z`. On the unit circle $`z = \exp (\theta \cdot I)`, each term
+$`\operatorname{Re}(c(i) \cdot z^{m(i)})` is a linear combination of $`\cos(m(i) \cdot \theta)` and
+$`\sin(m(i) \cdot \theta)`. -/
 def trigonometricCombination
     (s : Finset ι) (c : ι → ℂ) (m : ι → ℕ) (z : ℂ) : ℝ :=
   ∑ i ∈ s, (c i * z ^ m i).re
 
-/-- The defining finite-sum formula for `trigonometricCombination`. -/
+/-- The defining finite-sum formula for {name}`trigonometricCombination`. -/
 theorem trigonometricCombination_def (s : Finset ι) (c : ι → ℂ) (m : ι → ℕ) (z : ℂ) :
     trigonometricCombination s c m z = ∑ i ∈ s, (c i * z ^ m i).re := (rfl)
 
@@ -68,8 +75,8 @@ theorem trigonometricCombination_eq_re_sum (s : Finset ι) (c : ι → ℂ) (m :
     trigonometricCombination s c m z = (∑ i ∈ s, c i * z ^ m i).re := by
   rw [trigonometricCombination_def, re_sum]
 
-/-- At `z = exp (θ * I)`, a trigonometric combination with real weights `a` is the cosine sum
-`Σ_i a i * cos (m i * θ)`. -/
+/-- At $`z = \exp (\theta \cdot I)`, a trigonometric combination with real weights {lean}`a` is the
+cosine sum $`\Sigma_i(a, i) \cdot \cos(m(i) \cdot \theta)`. -/
 theorem trigonometricCombination_ofReal_exp_mul_I
     (s : Finset ι) (a : ι → ℝ) (m : ι → ℕ) (θ : ℝ) :
     trigonometricCombination s (fun i ↦ (a i : ℂ)) m (exp (θ * I)) =
@@ -86,8 +93,9 @@ abbrev IsNonnegativeTrigonometricCombination
     (s : Finset ι) (c : ι → ℂ) (m : ι → ℕ) : Prop :=
   ∀ z : ℂ, ‖z‖ = 1 → 0 ≤ trigonometricCombination s c m z
 
-/-- A trigonometric combination with real weights is nonnegative on the unit circle if and only
-if the cosine sum `Σ_i a i * cos (m i * θ)` is nonnegative at every real `θ`. -/
+/-- A trigonometric combination with real weights is nonnegative on the unit circle if and only if
+the cosine sum $`\Sigma_i(a, i) \cdot \cos(m(i) \cdot \theta)` is nonnegative at every real
+$`\theta`. -/
 theorem isNonnegativeTrigonometricCombination_ofReal_iff
     {s : Finset ι} {a : ι → ℝ} {m : ι → ℕ} :
     IsNonnegativeTrigonometricCombination s (fun i ↦ (a i : ℂ)) m ↔
@@ -118,8 +126,8 @@ theorem trigonometricCombination_nonneg_of_boundary
   · rwa [closure_ball (0 : ℂ) one_ne_zero, mem_closedBall_zero_iff]
 
 /-- Unit-circle nonnegativity of a trigonometric combination transfers to the Taylor series of
-`-log (1 - w)` at the points `w = a * z ^ m i`, for `0 ≤ a < 1` and `z` in the closed unit
-disk. -/
+$`-\log (1 - w)` at the points $`w = a \cdot z^{m(i)}`, for $`0 \le a < 1` and {lean}`z` in the
+closed unit disk. -/
 theorem sum_re_neg_log_one_sub_nonneg
     (h : IsNonnegativeTrigonometricCombination s c m)
     {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a < 1) {z : ℂ} (hz : ‖z‖ ≤ 1) :
@@ -147,23 +155,23 @@ theorem sum_re_neg_log_one_sub_nonneg
 
 /-! ### Cosine polynomials -/
 
-/-- The cosine polynomial `Σ_{k ≤ n} a k * cos (k * θ)`. -/
+/-- The cosine polynomial $`\Sigma_{k \le n}(a, k) \cdot \cos(k \cdot \theta)`. -/
 def cosinePolynomial (n : ℕ) (a : ℕ → ℝ) (θ : ℝ) : ℝ :=
   ∑ k ∈ Finset.range (n + 1), a k * Real.cos (k * θ)
 
-/-- The defining formula for `cosinePolynomial`. -/
+/-- The defining formula for {name}`cosinePolynomial`. -/
 theorem cosinePolynomial_def (n : ℕ) (a : ℕ → ℝ) (θ : ℝ) :
     cosinePolynomial n a θ = ∑ k ∈ Finset.range (n + 1), a k * Real.cos (k * θ) := (rfl)
 
-/-- The trigonometric combination with weights `a k` and frequencies `k` is nonnegative on the
-unit circle if and only if the cosine polynomial is nonnegative at every real `θ`. -/
+/-- The trigonometric combination with weights $`a(k)` and frequencies $`k` is nonnegative on the
+unit circle if and only if the cosine polynomial is nonnegative at every real $`\theta`. -/
 theorem isNonnegativeTrigonometricCombination_range_iff {n : ℕ} {a : ℕ → ℝ} :
     IsNonnegativeTrigonometricCombination (Finset.range (n + 1)) (fun k ↦ (a k : ℂ)) id ↔
       ∀ θ : ℝ, 0 ≤ cosinePolynomial n a θ := by
   simp only [cosinePolynomial_def]
   exact isNonnegativeTrigonometricCombination_ofReal_iff
 
-/-- The cosine polynomial with index bound `0` is its constant coefficient. -/
+/-- The cosine polynomial with index bound $`0` is its constant coefficient. -/
 @[simp]
 theorem cosinePolynomial_zero (a : ℕ → ℝ) (θ : ℝ) : cosinePolynomial 0 a θ = a 0 := by
   simp [cosinePolynomial_def]
@@ -175,13 +183,13 @@ theorem cosinePolynomial_succ (n : ℕ) (a : ℕ → ℝ) (θ : ℝ) :
   rw [cosinePolynomial_def, cosinePolynomial_def]
   exact Finset.sum_range_succ _ _
 
-/-- The value of a cosine polynomial at `0` is the sum of its coefficients. -/
+/-- The value of a cosine polynomial at $`0` is the sum of its coefficients. -/
 @[simp]
 theorem cosinePolynomial_apply_zero (n : ℕ) (a : ℕ → ℝ) :
     cosinePolynomial n a 0 = ∑ k ∈ Finset.range (n + 1), a k := by
   simp [cosinePolynomial_def]
 
-/-- The value of a cosine polynomial at `π` is the alternating sum of its coefficients. -/
+/-- The value of a cosine polynomial at $`\pi` is the alternating sum of its coefficients. -/
 @[simp]
 theorem cosinePolynomial_apply_pi (n : ℕ) (a : ℕ → ℝ) :
     cosinePolynomial n a Real.pi = ∑ k ∈ Finset.range (n + 1), (-1) ^ k * a k := by
@@ -194,8 +202,8 @@ theorem cosinePolynomial_smul (n : ℕ) (c : ℝ) (a : ℕ → ℝ) (θ : ℝ) :
     cosinePolynomial n (c • a) θ = c * cosinePolynomial n a θ := by
   simp only [cosinePolynomial_def, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]
 
-/-- Raising the index bound from `n` to `m` does not change the cosine polynomial when the added
-coefficients vanish. -/
+/-- Raising the index bound from {lean}`n` to {lean}`m` does not change the cosine polynomial when
+the added coefficients vanish. -/
 theorem cosinePolynomial_eq_of_le {n m : ℕ} {a : ℕ → ℝ} (hnm : n ≤ m)
     (ha : ∀ k, n < k → k ≤ m → a k = 0) (θ : ℝ) :
     cosinePolynomial m a θ = cosinePolynomial n a θ := by
@@ -205,22 +213,22 @@ theorem cosinePolynomial_eq_of_le {n m : ℕ} {a : ℕ → ℝ} (hnm : n ≤ m)
   rw [ha k (by omega) (by omega), zero_mul]
 
 /-- A cosine polynomial that is nonnegative at every real angle has a nonnegative alternating
-coefficient sum, its value at `π`. -/
+coefficient sum, its value at $`\pi`. -/
 theorem alternating_sum_nonneg_of_cosinePolynomial_nonneg {n : ℕ} {a : ℕ → ℝ}
     (h : ∀ θ : ℝ, 0 ≤ cosinePolynomial n a θ) :
     0 ≤ ∑ k ∈ Finset.range (n + 1), (-1) ^ k * a k := by
   simpa only [cosinePolynomial_apply_pi] using h Real.pi
 
-/-- If the cosine polynomial is nonnegative, the polynomial `Σ_{k ≤ n} a k z^k` has nonnegative
-real part on the closed unit disk. -/
+/-- If the cosine polynomial is nonnegative, the polynomial $`\Sigma_{k \le n} a k z^k` has
+nonnegative real part on the closed unit disk. -/
 theorem re_sum_nonneg_of_cosinePolynomial_nonneg {n : ℕ} {a : ℕ → ℝ}
     (h : ∀ θ : ℝ, 0 ≤ cosinePolynomial n a θ) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     0 ≤ (∑ k ∈ Finset.range (n + 1), (a k : ℂ) * z ^ k).re :=
   trigonometricCombination_eq_re_sum _ _ _ z ▸ trigonometricCombination_nonneg_of_boundary
     (isNonnegativeTrigonometricCombination_range_iff.2 h) hz
 
-/-- The Euler-product form of cosine-polynomial nonnegativity: for `0 ≤ r < 1` and `‖z‖ ≤ 1`,
-`Σ_{k ≤ n} a k Re (-log (1 - r z^k)) ≥ 0`. -/
+/-- The Euler-product form of cosine-polynomial nonnegativity: for $`0 \le r < 1` and
+$`\|z\| \le 1`, $`\sum_{k \le n} a(k) \operatorname{Re}(-\log(1 - r z^k)) \ge 0`. -/
 theorem sum_re_neg_log_one_sub_nonneg_of_cosinePolynomial_nonneg {n : ℕ} {a : ℕ → ℝ}
     (h : ∀ θ : ℝ, 0 ≤ cosinePolynomial n a θ) {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r < 1) {z : ℂ}
     (hz : ‖z‖ ≤ 1) :

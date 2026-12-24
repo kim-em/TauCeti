@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.ERealExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended-real exponential of a finite sum
 
-`TauCeti.EReal.exp_sum` expresses the exponential of a finite sum of extended reals
+{forward}`TauCeti.EReal.exp_sum` expresses the exponential of a finite sum of extended reals
 as the product of their exponentials, including infinite summands.
 -/
 

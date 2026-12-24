@@ -9,21 +9,24 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
-# Summability of `rⁿ / √n!` and `nᵏ (√n a)ⁿ / n!`
+# Summability of $`r^n / \sqrt{n}!` and $`n^k (\sqrt{n} a)^n / n!`
 
-For every real `r` the series `∑ rⁿ / √n!` converges absolutely. This is the coefficient
-sequence of an exponential family `∑ (tⁿ / √n!) eₙ` with square-summable coefficients over an
-orthonormal system `(eₙ)`, such as the generating function of the Hermite functions, and its
-summability bounds the integrals of such families termwise.
+For every real $`r` the series $`\sum_n r^n / \sqrt{n!}` converges absolutely. This is the
+coefficient sequence of an exponential family $`\sum_n (t^n / \sqrt{n!}) e_n` with square-summable
+coefficients over an orthonormal system $`(e_n)`, such as the generating function of the Hermite
+functions, and its summability bounds the integrals of such families termwise.
 
-The proof compares with two convergent series: by `2ab ≤ a² + b²` with `a = 2ⁿ |r|ⁿ / √n!` and
-`b = 1`, each term is at most `((2r²)ⁿ / n! + 2⁻ⁿ) / 2`.
+The proof compares with two convergent series: by $`2ab \le a^2 + b^2` with
+$`a = 2^n |r|^n / \sqrt{n!}` and $`b = 1`, each term is at most $`((2r^2)^n / n! + 2^{-n}) / 2`.
 
-Similarly, for every `k` and every real `a`, the series `∑ nᵏ (√n a)ⁿ / n!` converges. Its terms
-bound the Fredholm series of a bounded kernel through Hadamard's inequality
-`|det A| ≤ (√n c)ⁿ` for an `n × n` matrix with entries bounded by `c`. Since `nⁿ / n! ≤ eⁿ`, the
-`n`-th term is at most `nᵏ (e |a| / √n)ⁿ`, eventually at most `nᵏ 2⁻ⁿ`.
+Similarly, for every $`k` and every real $`a`, the series $`\sum_n n^k (\sqrt{n} a)^n / n!`
+converges. Its terms bound the Fredholm series of a bounded kernel through Hadamard's inequality
+$`|\det A| \le (\sqrt{n} c)^n` for an $`n \times n` matrix with entries bounded by $`c`. Since
+$`n^n / n! \le e^n`, the $`n`-th term is at most $`n^k (e |a| / \sqrt{n})^n`, eventually at most
+$`n^k 2^{-n}`.
 -/
 
 public section
@@ -32,7 +35,7 @@ open scoped Nat
 
 namespace Real
 
-/-- For every real `r`, the series `∑ rⁿ / √n!` is summable. -/
+/-- For every real {lean}`r`, the series $`\sum_n r^n / \sqrt{n!}` is summable. -/
 theorem summable_pow_div_sqrt_factorial (r : ℝ) :
     Summable fun n : ℕ ↦ r ^ n / Real.sqrt (n ! : ℝ) := by
   refine Summable.of_norm_bounded
@@ -54,9 +57,9 @@ theorem summable_pow_div_sqrt_factorial (r : ℝ) :
   rw [h2, h3, ← mul_add] at key
   nlinarith
 
-/-- For every `k` and every real `a`, the series `∑ nᵏ (√n * a) ^ n / n!` is summable. Since
-`nⁿ / n! ≤ eⁿ`, the `n`-th term has absolute value at most `nᵏ (e * |a| / √n) ^ n`, eventually at
-most `nᵏ 2⁻ⁿ`. -/
+/-- For every {lean}`k` and every real {lean}`a`, the series $`\sum_n n^k (\sqrt{n} \cdot a)^n / n!`
+is summable. Since $`n^n / n! \le e^n`, the $`n`-th term has absolute value at most
+$`n^k (e \cdot |a| / \sqrt{n})^n`, eventually at most $`n^k 2^{-n}`. -/
 theorem summable_pow_mul_sqrt_mul_pow_div_factorial (k : ℕ) (a : ℝ) :
     Summable fun n : ℕ ↦ (n : ℝ) ^ k * (√(n : ℝ) * a) ^ n / n.factorial := by
   refine Summable.of_norm_bounded_eventually_nat (g := fun n : ℕ ↦ (n : ℝ) ^ k * (1 / 2 : ℝ) ^ n)

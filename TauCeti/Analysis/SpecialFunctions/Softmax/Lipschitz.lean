@@ -21,97 +21,108 @@ import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.Analysis.SpecialFunctions.Artanh
 import TauCeti.Combinatorics.WeightedGraph.Laplacian.Spectrum
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz bounds for softmax
 
 This file proves Lipschitz-type bounds for normalized exponential weights: the softmax map is
-`1/2`-Lipschitz both for the sup norm on `ι → ℝ` and for the Euclidean norm, where it is the map
-`TauCeti.softmaxL2` on `EuclideanSpace ℝ ι`, and finite Boltzmann event probabilities depend
-Lipschitz-continuously on the log weights. With at least two coordinates no smaller constant
-works for either norm.
+$`1/2`-Lipschitz both for the sup norm on $`\iota \to \mathbb{R}` and for the Euclidean norm, where
+it is the map {forward}`TauCeti.softmaxL2` on {forward_lean}`EuclideanSpace ℝ ι`, and finite
+Boltzmann event probabilities depend Lipschitz-continuously on the log weights. With at least two
+coordinates no smaller constant works for either norm.
 
-## The softmax map is `1/2`-Lipschitz for the sup norm
+## The softmax map is $`1/2`-Lipschitz for the sup norm
 
-On `ι → ℝ` with Mathlib's sup norm, the operator norm of a linear map `v ↦ A v` is the sup norm
-of the vector of absolute row sums of `A`. Row `i` of the softmax Jacobian
-`diagonal p - vecMulVec p p` has absolute sum `2 p_i (1 - p_i)` when `p` is a probability vector
-(`TauCeti.sum_abs_softmaxJacobian_apply`), so the Jacobian has operator norm the sup norm of
-`i ↦ 2 p_i (1 - p_i)`; for nonempty `ι` this is `max_i 2 p_i (1 - p_i)`. Since
-`4 t (1 - t) ≤ 1` for every real `t`, this is at most `1/2`. Taking `p = softmax z` gives the
-same statements for the derivative of the softmax map at `z`; for empty `ι` that derivative has
-norm `0`.
+On $`\iota \to \mathbb{R}` with Mathlib's sup norm, the operator norm of a linear map
+$`v \mapsto A v` is the sup norm of the vector of absolute row sums of $`A`. Row $`i` of the softmax
+Jacobian $`\operatorname{diagonal}(p) - \operatorname{vecMulVec}(p, p)` has absolute sum
+$`2 p_i (1 - p_i)` when $`p` is a probability vector
+({name}`TauCeti.sum_abs_softmaxJacobian_apply`), so the Jacobian has operator norm the sup norm of
+$`i \mapsto 2 p_i (1 - p_i)`; for nonempty $`\iota` this is $`\max_i 2 p_i (1 - p_i)`. Since
+$`4 t (1 - t) \le 1` for every real $`t`, this is at most $`1/2`. Taking
+$`p = \operatorname{softmax}(z)` gives the same statements for the derivative of the softmax map at
+$`z`; for empty $`\iota` that derivative has norm $`0`.
 
-By the mean value inequality the softmax map is therefore `1/2`-Lipschitz for the sup norm. The
-constant is sharp as soon as there are at least two coordinates: at the point whose `i`-th score
-is `log (card ι - 1)` and whose other scores are `0`, the `i`-th softmax coordinate is `1/2`, so
-the derivative has norm `1/2` there, and a `K`-Lipschitz map has derivatives of norm at most `K`.
+By the mean value inequality the softmax map is therefore $`1/2`-Lipschitz for the sup norm. The
+constant is sharp as soon as there are at least two coordinates: at the point whose $`i`-th score is
+$`\log(\operatorname{card} \iota - 1)` and whose other scores are $`0`, the $`i`-th softmax
+coordinate is $`1/2`, so the derivative has norm $`1/2` there, and a $`K`-Lipschitz map has
+derivatives of norm at most $`K`.
 
-## The softmax map is `1/2`-Lipschitz for the Euclidean norm
+## The softmax map is $`1/2`-Lipschitz for the Euclidean norm
 
-The Jacobian is symmetric, so the same absolute row sums bound its Euclidean operator norm by
-`1/2` (`Matrix.IsHermitian.l2_opNorm_le_of_row_sum_le`). Here the two norms behave differently at
-the extremes: for the Euclidean norm the derivative has norm `1/2` only in dimension two, at the
+The Jacobian is symmetric, so the same absolute row sums bound its Euclidean operator norm by $`1/2`
+({name}`Matrix.IsHermitian.l2_opNorm_le_of_row_sum_le`). Here the two norms behave differently at
+the extremes: for the Euclidean norm the derivative has norm $`1/2` only in dimension two, at the
 points with equal coordinates. The Jacobian is positive semidefinite, its quadratic form being the
-variance `∑ i, p_i v_i ^ 2 - (∑ i, p_i v_i) ^ 2`, so its Euclidean operator norm is its largest
-eigenvalue. For the equality case, the identity
-`2 ∑ i, p_i (1 - p_i) v_i ^ 2 - Var_p v = (1/2) ∑_{i ≠ j} p_i p_j (v_i + v_j) ^ 2`, the quadratic
-form `vᵀ (D + W) v` of the weighted graph `W` of the off-diagonal products `p_i p_j`
-(`TauCeti.WeightedGraph.dotProduct_diagonal_degree_add_mulVec_self`), shows that an
-eigenvector for the eigenvalue `1/2` forces two coordinates and `p = (1/2, 1/2)`. In dimension at
-least three the bound `1/2` is approached but never attained: at the points with two equal large
-coordinates `a`, `b`, the vector `Pi.single a 1 - Pi.single b 1` is an eigenvector with eigenvalue
-tending to `1/2`, which shows that `1/2` is still the best Lipschitz constant.
+variance $`\sum_i p_i v_i^2 - \left(\sum_i p_i v_i\right)^2`, so its Euclidean operator norm is its
+largest eigenvalue. For the equality case, the identity
+$`2 \sum_i p_i (1 - p_i) v_i^2 - \operatorname{Var}_p(v) = \frac{1}{2} \sum_{i \ne j} p_i p_j (v_i + v_j)^2`,
+the quadratic form $`v^T (D + W) v` of the weighted graph $`W` of the off-diagonal products
+$`p_i p_j` ({name}`TauCeti.WeightedGraph.dotProduct_diagonal_degree_add_mulVec_self`), shows that an
+eigenvector for the eigenvalue $`1/2` forces two coordinates and $`p = (1/2, 1/2)`. In dimension at
+least three the bound $`1/2` is approached but never attained: at the points with two equal large
+coordinates $`a`, $`b`, the vector
+$`\operatorname{Pi.single}(a, 1) - \operatorname{Pi.single}(b, 1)` is an eigenvector with eigenvalue
+tending to $`1/2`, which shows that $`1/2` is still the best Lipschitz constant.
 
 ## Main definitions
 
-* `TauCeti.softmaxL2`: the softmax map on `EuclideanSpace ℝ ι`.
+* {forward}`TauCeti.softmaxL2`: the softmax map on {forward_lean}`EuclideanSpace ℝ ι`.
 
 ## Main results
 
-* `TauCeti.abs_sum_exp_div_sub_sum_exp_div_le` — finite Boltzmann event probabilities change
-  by at most one quarter of the width of the changes in their log weights.
-* `TauCeti.abs_sum_exp_div_sub_sum_exp_div_le_tanh` — the sharp form: the Boltzmann event
+* {forward}`TauCeti.abs_sum_exp_div_sub_sum_exp_div_le` — finite Boltzmann event probabilities
+  change by at most one quarter of the width of the changes in their log weights.
+* {forward}`TauCeti.abs_sum_exp_div_sub_sum_exp_div_le_tanh` — the sharp form: the Boltzmann event
   probabilities change by at most the hyperbolic tangent of that quarter width.
-* `TauCeti.norm_toContinuousLinearMap_toLin'_softmaxJacobian`: for a probability vector `p`, the
-  sup-norm operator norm of `softmaxJacobian p` is the sup norm of `i ↦ 2 p_i (1 - p_i)`.
-* `TauCeti.norm_toContinuousLinearMap_toLin'_softmaxJacobian_le`: that operator norm is at most
-  `1/2`.
-* `TauCeti.norm_fderiv_softmax`, `TauCeti.norm_fderiv_softmax_le`: the same statements for the
-  derivative of `softmax` at `z`, with `p = softmax z`.
-* `TauCeti.norm_fderiv_softmax_single_log`: with at least two coordinates, the bound is attained
-  at `Pi.single i (log (card ι - 1))`.
-* `TauCeti.lipschitzWith_softmax`: `softmax` is `1/2`-Lipschitz for the sup norm.
-* `TauCeti.inv_two_le_of_lipschitzWith_softmax`: with at least two coordinates, no smaller
+* {forward}`TauCeti.norm_toContinuousLinearMap_toLin'_softmaxJacobian`: for a probability vector
+  $`p`, the sup-norm operator norm of $`\operatorname{softmaxJacobian}(p)` is the sup norm of
+  $`i \mapsto 2 p_i (1 - p_i)`.
+* {forward}`TauCeti.norm_toContinuousLinearMap_toLin'_softmaxJacobian_le`: that operator norm is at
+  most $`1/2`.
+* {forward}`TauCeti.norm_fderiv_softmax`, {forward}`TauCeti.norm_fderiv_softmax_le`: the same
+  statements for the derivative of {name (full := TauCeti.softmax)}`softmax` at $`z`, with
+  $`p = \operatorname{softmax}(z)`.
+* {forward}`TauCeti.norm_fderiv_softmax_single_log`: with at least two coordinates, the bound is
+  attained at $`\operatorname{Pi.single}(i, \log(\operatorname{card} \iota - 1))`.
+* {forward}`TauCeti.lipschitzWith_softmax`: {name (full := TauCeti.softmax)}`softmax` is
+  $`1/2`-Lipschitz for the sup norm.
+* {forward}`TauCeti.inv_two_le_of_lipschitzWith_softmax`: with at least two coordinates, no smaller
   Lipschitz constant works.
-* `TauCeti.norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_le`,
-  `TauCeti.norm_fderiv_softmaxL2_le`: for the Euclidean norm the softmax Jacobian and the
-  derivative of `softmaxL2` have operator norm at most `1/2`.
-* `TauCeti.norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_eq_inv_two_iff`,
-  `TauCeti.norm_fderiv_softmaxL2_eq_inv_two_iff`: for the Euclidean norm the value `1/2` is
-  attained exactly when `card ι = 2` and the two coordinates of the point are equal.
-* `TauCeti.lipschitzWith_softmaxL2`: `softmaxL2` is `1/2`-Lipschitz for the Euclidean norm.
-* `TauCeti.inv_two_le_of_lipschitzWith_softmaxL2`: with at least two coordinates, no smaller
-  Lipschitz constant works for the Euclidean norm.
+* {forward}`TauCeti.norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_le`,
+  {forward}`TauCeti.norm_fderiv_softmaxL2_le`: for the Euclidean norm the softmax Jacobian and the
+  derivative of {forward (full := TauCeti.softmaxL2)}`softmaxL2` have operator norm at most $`1/2`.
+* {forward}`TauCeti.norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_eq_inv_two_iff`,
+  {forward}`TauCeti.norm_fderiv_softmaxL2_eq_inv_two_iff`: for the Euclidean norm the value $`1/2`
+  is attained exactly when $`\operatorname{card} \iota = 2` and the two coordinates of the point are
+  equal.
+* {forward}`TauCeti.lipschitzWith_softmaxL2`: {forward (full := TauCeti.softmaxL2)}`softmaxL2` is
+  $`1/2`-Lipschitz for the Euclidean norm.
+* {forward}`TauCeti.inv_two_le_of_lipschitzWith_softmaxL2`: with at least two coordinates, no
+  smaller Lipschitz constant works for the Euclidean norm.
 
 ## Implementation notes
 
-The Boltzmann probability of an event is the proportion of its weight in the total weight of
-the event and its complement, and changing the log weights by amounts in `[l, u]` changes both
-weights by factors in `[exp l, exp u]`. The bound
-`TauCeti.abs_div_add_sub_div_add_le_tanh` on such proportions, which rests on the modulus of
-continuity `tanh (|x - y| / 4)` of the sigmoid (`Real.abs_sigmoid_sub_sigmoid_le_tanh`), therefore
-controls changes of these probabilities; the linear bound follows from `tanh t ≤ t`.
+The Boltzmann probability of an event is the proportion of its weight in the total weight of the
+event and its complement, and changing the log weights by amounts in $`[l, u]` changes both weights
+by factors in $`[\exp l, \exp u]`. The bound {name}`TauCeti.abs_div_add_sub_div_add_le_tanh` on such
+proportions, which rests on the modulus of continuity $`\tanh(|x - y| / 4)` of the sigmoid
+({name}`Real.abs_sigmoid_sub_sigmoid_le_tanh`), therefore controls changes of these probabilities;
+the linear bound follows from $`\operatorname{tanh}(t) \le t`.
 
 ## References
 
-* P. Nair, *Softmax is 1/2-Lipschitz: a tight bound across all ℓp norms*, arXiv:2510.23012,
-  2025, Theorem 1 and Proposition 2 (the constant `1/2`, attained for the sup norm at
-  `(log (n - 1), 0, …, 0)`). The proof of the Euclidean bound and of its equality case given
+* P. Nair, _Softmax is 1/2-Lipschitz: a tight bound across all ℓp norms_, arXiv:2510.23012,
+  2025, Theorem 1 and Proposition 2 (the constant $`1/2`, attained for the sup norm at
+  $`(\log (n - 1), 0, \ldots, 0)`). The proof of the Euclidean bound and of its equality case given
   here is different.
 * B. Gao and L. Pavel, *On the properties of the softmax function with application in game
   theory and reinforcement learning*, arXiv:1704.00805v4, 2018, Proposition 4 (the weaker
-  Lipschitz constant `1` for the Euclidean norm, at unit inverse temperature).
+  Lipschitz constant $`1` for the Euclidean norm, at unit inverse temperature).
 -/
 
 public section
@@ -120,11 +131,11 @@ noncomputable section
 
 namespace TauCeti
 
-/-- **Boltzmann probabilities under a change of energies, sharp form.** If the changes
-`f s - g s` of log weights lie in `[l, u]`, the normalized exponential probabilities of every
-event differ by at most `tanh ((u - l) / 4)`. In particular a symmetric bound `δ` gives
-`tanh (δ / 2)`. Since `tanh t ≤ t` for `t ≥ 0`, this sharpens
-`TauCeti.abs_sum_exp_div_sub_sum_exp_div_le`. -/
+/-- *Boltzmann probabilities under a change of energies, sharp form.* If the changes $`f(s) - g(s)`
+of log weights lie in $`[l, u]`, the normalized exponential probabilities of every event differ by
+at most $`\operatorname{tanh}((u - l) / 4)`. In particular a symmetric bound $`\delta` gives
+$`\operatorname{tanh}(\delta / 2)`. Since $`\operatorname{tanh}(t) \le t` for $`t \ge 0`, this
+sharpens {forward}`TauCeti.abs_sum_exp_div_sub_sum_exp_div_le`. -/
 theorem abs_sum_exp_div_sub_sum_exp_div_le_tanh {ι : Type*} [Fintype ι] [Nonempty ι]
     {f g : ι → ℝ} {l u : ℝ} (h : ∀ s, l ≤ f s - g s ∧ f s - g s ≤ u) (A : Finset ι) :
     |(∑ s ∈ A, Real.exp (f s)) / ∑ s, Real.exp (f s) -
@@ -142,10 +153,10 @@ theorem abs_sum_exp_div_sub_sum_exp_div_le_tanh {ι : Type*} [Fintype ι] [Nonem
   rw [Finset.sum_add_sum_compl]
   exact Finset.sum_pos (fun s _ ↦ Real.exp_pos _) Finset.univ_nonempty
 
-/-- **Boltzmann probabilities under a change of energies.** If the changes `f s - g s` of
-log weights lie in `[l, u]`, the normalized exponential probabilities of every event differ
-by at most `(u - l) / 4`. In particular a symmetric bound `δ` gives `δ / 2`, while a common
-shift has no effect on the probabilities. -/
+/-- *Boltzmann probabilities under a change of energies.* If the changes $`f(s) - g(s)` of log
+weights lie in $`[l, u]`, the normalized exponential probabilities of every event differ by at most
+$`(u - l) / 4`. In particular a symmetric bound $`\delta` gives $`\delta / 2`, while a common shift
+has no effect on the probabilities. -/
 theorem abs_sum_exp_div_sub_sum_exp_div_le {ι : Type*} [Fintype ι] [Nonempty ι] {f g : ι → ℝ}
     {l u : ℝ} (h : ∀ s, l ≤ f s - g s ∧ f s - g s ≤ u) (A : Finset ι) :
     |(∑ s ∈ A, Real.exp (f s)) / ∑ s, Real.exp (f s) -
@@ -157,9 +168,9 @@ open Matrix
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The norm of the softmax Jacobian.** For a probability vector `p` and the sup norm on
-`ι → ℝ`, the operator norm of `softmaxJacobian p` is the sup norm of `i ↦ 2 p_i (1 - p_i)`, that
-is the largest of the numbers `2 p_i (1 - p_i)`. -/
+/-- *The norm of the softmax Jacobian.* For a probability vector {lean}`p` and the sup norm on
+$`\iota \to \mathbb{R}`, the operator norm of {lean}`softmaxJacobian p` is the sup norm of
+$`i \mapsto 2 p_i (1 - p_i)`, that is the largest of the numbers $`2 p_i (1 - p_i)`. -/
 theorem norm_toContinuousLinearMap_toLin'_softmaxJacobian [DecidableEq ι] {p : ι → ℝ}
     (hp : ∀ i, 0 ≤ p i) (hp1 : ∑ i, p i = 1) :
     ‖LinearMap.toContinuousLinearMap (toLin' (softmaxJacobian p))‖ =
@@ -173,8 +184,8 @@ theorem norm_toContinuousLinearMap_toLin'_softmaxJacobian [DecidableEq ι] {p : 
   simp only [mulVec_apply, dotProduct_one, row_apply, map_apply]
   exact sum_abs_softmaxJacobian_apply hp hp1 i
 
-/-- For a probability vector `p` and the sup norm on `ι → ℝ`, the operator norm of
-`softmaxJacobian p` is at most `1/2`. -/
+/-- For a probability vector {lean}`p` and the sup norm on $`\iota \to \mathbb{R}`, the operator
+norm of {lean}`softmaxJacobian p` is at most $`1/2`. -/
 theorem norm_toContinuousLinearMap_toLin'_softmaxJacobian_le [DecidableEq ι] {p : ι → ℝ}
     (hp : ∀ i, 0 ≤ p i) (hp1 : ∑ i, p i = 1) :
     ‖LinearMap.toContinuousLinearMap (toLin' (softmaxJacobian p))‖ ≤ 2⁻¹ := by
@@ -188,9 +199,10 @@ theorem norm_toContinuousLinearMap_toLin'_softmaxJacobian_le [DecidableEq ι] {p
   rw [add_sub_cancel, one_pow] at h
   linarith
 
-/-- **The norm of the softmax derivative.** For the sup norm on `ι → ℝ`, the derivative of the
-softmax map at `z` has operator norm equal to the sup norm of `i ↦ 2 p_i (1 - p_i)`, where
-`p = softmax z`: the largest of these numbers when `ι` is nonempty, and `0` when `ι` is empty. -/
+/-- *The norm of the softmax derivative.* For the sup norm on $`\iota \to \mathbb{R}`, the
+derivative of the softmax map at {lean}`z` has operator norm equal to the sup norm of
+$`i \mapsto 2 p_i (1 - p_i)`, where $`p = \operatorname{softmax}(z)`: the largest of these numbers
+when {lean}`ι` is nonempty, and $`0` when {lean}`ι` is empty. -/
 theorem norm_fderiv_softmax (z : ι → ℝ) :
     ‖fderiv ℝ (softmax : (ι → ℝ) → ι → ℝ) z‖ =
       ‖fun i ↦ 2 * softmax z i * (1 - softmax z i)‖ := by
@@ -201,8 +213,8 @@ theorem norm_fderiv_softmax (z : ι → ℝ) :
   exact norm_toContinuousLinearMap_toLin'_softmaxJacobian (fun j ↦ (softmax_pos z j).le)
     (sum_softmax z)
 
-/-- For the sup norm on `ι → ℝ`, the derivative of the softmax map has operator norm at most
-`1/2` everywhere. -/
+/-- For the sup norm on $`\iota \to \mathbb{R}`, the derivative of the softmax map has operator norm
+at most $`1/2` everywhere. -/
 theorem norm_fderiv_softmax_le (z : ι → ℝ) :
     ‖fderiv ℝ (softmax : (ι → ℝ) → ι → ℝ) z‖ ≤ 2⁻¹ := by
   classical
@@ -213,8 +225,9 @@ theorem norm_fderiv_softmax_le (z : ι → ℝ) :
   exact norm_toContinuousLinearMap_toLin'_softmaxJacobian_le (fun j ↦ (softmax_pos z j).le)
     (sum_softmax z)
 
-/-- With at least two coordinates, the `i`-th softmax coordinate at the point whose `i`-th score
-is `log (card ι - 1)` and whose other scores are `0` is `1/2`. -/
+/-- With at least two coordinates, the {lean}`i`-th softmax coordinate at the point whose
+{lean}`i`-th score is $`\log(\operatorname{card} \iota - 1)` and whose other scores are $`0` is
+$`1/2`. -/
 private theorem softmax_single_log_self (hι : 2 ≤ Fintype.card ι) [DecidableEq ι] (i : ι) :
     softmax (Pi.single i (Real.log (Fintype.card ι - 1))) i = 2⁻¹ := by
   have hn : (0 : ℝ) < Fintype.card ι - 1 := by
@@ -227,9 +240,9 @@ private theorem softmax_single_log_self (hι : 2 ≤ Fintype.card ι) [Decidable
     show (Fintype.card ι : ℝ) + (Fintype.card ι - 1 - 1) = 2 * (Fintype.card ι - 1) by ring]
   field_simp
 
-/-- **The constant `1/2` is attained.** With at least two coordinates, the derivative of the
-softmax map has sup-norm operator norm exactly `1/2` at the point whose `i`-th score is
-`log (card ι - 1)` and whose other scores are `0`. -/
+/-- *The constant $`1/2` is attained.* With at least two coordinates, the derivative of the
+softmax map has sup-norm operator norm exactly $`1/2` at the point whose {lean}`i`-th score is
+$`\log(\operatorname{card} \iota - 1)` and whose other scores are $`0`. -/
 @[simp]
 theorem norm_fderiv_softmax_single_log (hι : 2 ≤ Fintype.card ι) [DecidableEq ι] (i : ι) :
     ‖fderiv ℝ (softmax : (ι → ℝ) → ι → ℝ) (Pi.single i (Real.log (Fintype.card ι - 1)))‖ =
@@ -240,13 +253,13 @@ theorem norm_fderiv_softmax_single_log (hι : 2 ≤ Fintype.card ι) [DecidableE
   rw [softmax_single_log_self hι i]
   norm_num
 
-/-- **Softmax is `1/2`-Lipschitz** for the sup norm on `ι → ℝ`. -/
+/-- *Softmax is $`1/2`-Lipschitz* for the sup norm on $`\iota \to \mathbb{R}`. -/
 theorem lipschitzWith_softmax : LipschitzWith 2⁻¹ (softmax : (ι → ℝ) → ι → ℝ) :=
   lipschitzWith_of_nnNorm_fderiv_le differentiable_softmax fun z ↦
     NNReal.coe_le_coe.mp (by exact_mod_cast norm_fderiv_softmax_le z)
 
-/-- **The constant `1/2` is sharp.** With at least two coordinates, every Lipschitz constant of
-the softmax map for the sup norm on `ι → ℝ` is at least `1/2`. -/
+/-- *The constant $`1/2` is sharp.* With at least two coordinates, every Lipschitz constant of
+the softmax map for the sup norm on $`\iota \to \mathbb{R}` is at least $`1/2`. -/
 theorem inv_two_le_of_lipschitzWith_softmax (hι : 2 ≤ Fintype.card ι) {K : NNReal}
     (hK : LipschitzWith K (softmax : (ι → ℝ) → ι → ℝ)) : 2⁻¹ ≤ K := by
   classical
@@ -257,12 +270,13 @@ theorem inv_two_le_of_lipschitzWith_softmax (hι : 2 ≤ Fintype.card ι) {K : N
 
 /-! ### The Euclidean norm -/
 
-/-- The softmax map on `EuclideanSpace ℝ ι`: the map `TauCeti.softmax` transported along
-`WithLp.toLp 2` and `WithLp.ofLp`. -/
+/-- The softmax map on {lean}`EuclideanSpace ℝ ι`: the map {name}`TauCeti.softmax` transported along
+{lean}`WithLp.toLp 2` and {name}`WithLp.ofLp`. -/
 def softmaxL2 (x : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   WithLp.toLp 2 (softmax (WithLp.ofLp x))
 
-/-- The coordinates of `softmaxL2 x` are those of the softmax of the coordinates of `x`. -/
+/-- The coordinates of {lean}`softmaxL2 x` are those of the softmax of the coordinates of {lean}`x`.
+-/
 @[simp]
 theorem ofLp_softmaxL2 (x : EuclideanSpace ℝ ι) :
     WithLp.ofLp (softmaxL2 x) = softmax (WithLp.ofLp x) := by
@@ -274,8 +288,8 @@ variable [DecidableEq ι]
 
 open scoped Matrix.Norms.L2Operator
 
-/-- For a probability vector `p` the matrix `softmaxJacobian p` is positive semidefinite: by the
-Cauchy–Schwarz inequality its quadratic form, the variance, is nonnegative. -/
+/-- For a probability vector {lean}`p` the matrix {lean}`softmaxJacobian p` is positive
+semidefinite: by the Cauchy–Schwarz inequality its quadratic form, the variance, is nonnegative. -/
 private theorem posSemidef_softmaxJacobian {p : ι → ℝ} (hp : ∀ i, 0 ≤ p i)
     (hp1 : ∑ i, p i = 1) : (softmaxJacobian p).PosSemidef := by
   refine posSemidef_iff_dotProduct_mulVec.2 ⟨isHermitian_softmaxJacobian p, fun v ↦ ?_⟩
@@ -285,10 +299,10 @@ private theorem posSemidef_softmaxJacobian {p : ι → ℝ} (hp : ∀ i, 0 ≤ p
     (fun i _ ↦ mul_nonneg (hp i) (sq_nonneg _)) (fun i _ ↦ le_of_eq (by ring))
   rwa [hp1, one_mul] at h
 
-/-- For a probability vector `p`, the gap between `2 ∑ i, p_i (1 - p_i) v_i ^ 2` and the quadratic
-form of `softmaxJacobian p` is the quadratic form of `D + W`, where
-`W = WeightedGraph.offDiagVecMulVec p` is the weighted graph of the off-diagonal products
-`p_i p_j` and `D` is the diagonal matrix of its degrees `p_i (1 - p_i)`. -/
+/-- For a probability vector {lean}`p`, the gap between $`2 \sum_i p_i (1 - p_i) v_i^2` and the
+quadratic form of {lean}`softmaxJacobian p` is the quadratic form of $`D + W`, where $`W` =
+{lean}`WeightedGraph.offDiagVecMulVec p` is the weighted graph of the off-diagonal products
+$`p_i p_j` and $`D` is the diagonal matrix of its degrees $`p_i (1 - p_i)`. -/
 private theorem two_mul_sum_sub_softmaxJacobian_mulVec_dotProduct {p : ι → ℝ}
     (hp1 : ∑ i, p i = 1) (v : ι → ℝ) :
     2 * ∑ i, p i * (1 - p i) * v i ^ 2 - softmaxJacobian p *ᵥ v ⬝ᵥ v =
@@ -310,11 +324,11 @@ private theorem two_mul_sum_sub_softmaxJacobian_mulVec_dotProduct {p : ι → �
   simp only [dotProduct, mulVec_diagonal, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- If the quadratic form of `softmaxJacobian p` equals `‖v‖ ^ 2 / 2` for a probability vector
-`p` with positive coordinates, then `v_i + v_j = 0` whenever `i ≠ j`, and `p_i = 1/2` wherever
-`v_i ≠ 0`: both nonnegative parts of the gap
-`‖v‖ ^ 2 / 2 - 2 ∑ i, p_i (1 - p_i) v_i ^ 2 + vᵀ (D + W) v` vanish, where `D + W` is the
-positive semidefinite matrix of `two_mul_sum_sub_softmaxJacobian_mulVec_dotProduct`. -/
+/-- If the quadratic form of {lean}`softmaxJacobian p` equals $`\|v\|^2 / 2` for a probability
+vector {lean}`p` with positive coordinates, then $`v_i + v_j = 0` whenever $`i \ne j`, and
+$`p_i = 1/2` wherever $`v_i \ne 0`: both nonnegative parts of the gap
+$`\|v\|^2 / 2 - 2 \sum_i p_i (1 - p_i) v_i^2 + v^T (D + W) v` vanish, where $`D + W` is the positive
+semidefinite matrix of {name}`two_mul_sum_sub_softmaxJacobian_mulVec_dotProduct`. -/
 private theorem add_eq_zero_and_eq_half_of_softmaxJacobian_mulVec_dotProduct_eq {p : ι → ℝ}
     (hp : ∀ i, 0 < p i) (hp1 : ∑ i, p i = 1) {v : ι → ℝ}
     (h : softmaxJacobian p *ᵥ v ⬝ᵥ v = (∑ i, v i ^ 2) / 2) :
@@ -346,9 +360,9 @@ private theorem add_eq_zero_and_eq_half_of_softmaxJacobian_mulVec_dotProduct_eq 
     have := (mul_eq_zero.1 h0').resolve_right (pow_ne_zero 2 hi)
     linarith [pow_eq_zero_iff two_ne_zero |>.1 this]
 
-/-- If the quadratic form of `softmaxJacobian p` reaches `‖v‖ ^ 2 / 2` at some `v ≠ 0` for a
-probability vector `p` with positive coordinates, then there are exactly two coordinates and
-`p = (1/2, 1/2)`. -/
+/-- If the quadratic form of {lean}`softmaxJacobian p` reaches $`\|v\|^2 / 2` at some $`v \ne 0` for
+a probability vector {lean}`p` with positive coordinates, then there are exactly two coordinates and
+$`p = (1/2, 1/2)`. -/
 private theorem card_eq_two_of_softmaxJacobian_mulVec_dotProduct_eq {p : ι → ℝ}
     (hp : ∀ i, 0 < p i) (hp1 : ∑ i, p i = 1) {v : ι → ℝ} (hv : v ≠ 0)
     (h : softmaxJacobian p *ᵥ v ⬝ᵥ v = (∑ i, v i ^ 2) / 2) :
@@ -380,8 +394,8 @@ private theorem card_eq_two_of_softmaxJacobian_mulVec_dotProduct_eq {p : ι → 
     Finset.ext fun c ↦ by simp [hall c]
   rw [← Finset.card_univ, huniv, Finset.card_pair hba.symm]
 
-/-- If `p a = p b` with `a ≠ b`, then `Pi.single a 1 - Pi.single b 1` is an eigenvector of
-`softmaxJacobian p` with eigenvalue `p a`. -/
+/-- If {lean}`p a = p b` with $`a \ne b`, then {lean}`(Pi.single a 1 - Pi.single b 1 : ι → ℝ)` is an
+eigenvector of {lean}`softmaxJacobian p` with eigenvalue {lean}`p a`. -/
 private theorem softmaxJacobian_mulVec_single_sub_single {p : ι → ℝ} {a b : ι} (hab : a ≠ b)
     (h : p a = p b) :
     softmaxJacobian p *ᵥ (Pi.single a 1 - Pi.single b 1) =
@@ -398,8 +412,9 @@ private theorem softmaxJacobian_mulVec_single_sub_single {p : ι → ℝ} {a b :
       simp [hia, h]
     · simp [hia, hib]
 
-/-- For a probability vector `p`, the matrix `softmaxJacobian p` has operator norm at most `1/2`
-for the Euclidean norm: it is symmetric, with absolute row sums `2 p_i (1 - p_i) ≤ 1/2`. -/
+/-- For a probability vector {lean}`p`, the matrix {lean}`softmaxJacobian p` has operator norm at
+most $`1/2` for the Euclidean norm: it is symmetric, with absolute row sums
+$`2 p_i (1 - p_i) \le 1/2`. -/
 theorem norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_le {p : ι → ℝ}
     (hp : ∀ i, 0 ≤ p i) (hp1 : ∑ i, p i = 1) :
     ‖LinearMap.toContinuousLinearMap (toEuclideanLin (softmaxJacobian p))‖ ≤ 2⁻¹ := by
@@ -410,8 +425,8 @@ theorem norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_le {p : ι →
       nlinarith [sq_nonneg (2 * p i - 1)]
   rwa [l2_opNorm_def] at h
 
-/-- If `p a = p b` with `a ≠ b` and `p a ≥ 0`, then `softmaxJacobian p` has Euclidean operator
-norm at least `p a`: the eigenvalue `p a` lies in its spectrum. -/
+/-- If {lean}`p a = p b` with $`a \ne b` and {lean}`p a ≥ 0`, then {lean}`softmaxJacobian p` has
+Euclidean operator norm at least {lean}`p a`: the eigenvalue {lean}`p a` lies in its spectrum. -/
 private theorem le_norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian {p : ι → ℝ}
     {a b : ι} (hab : a ≠ b) (h : p a = p b) (hpa : 0 ≤ p a) :
     p a ≤ ‖LinearMap.toContinuousLinearMap (toEuclideanLin (softmaxJacobian p))‖ := by
@@ -421,8 +436,9 @@ private theorem le_norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian {p 
   have hle := spectrum.norm_le_norm_of_mem hmem
   rwa [Real.norm_of_nonneg hpa, l2_opNorm_def] at hle
 
-/-- For a probability vector `p` with positive coordinates, the matrix `softmaxJacobian p` has
-Euclidean operator norm `1/2` exactly when there are two coordinates and `p = (1/2, 1/2)`. -/
+/-- For a probability vector {lean}`p` with positive coordinates, the matrix
+{lean}`softmaxJacobian p` has Euclidean operator norm $`1/2` exactly when there are two coordinates
+and $`p = (1/2, 1/2)`. -/
 theorem norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_eq_inv_two_iff {p : ι → ℝ}
     (hp : ∀ i, 0 < p i) (hp1 : ∑ i, p i = 1) :
     ‖LinearMap.toContinuousLinearMap (toEuclideanLin (softmaxJacobian p))‖ = 2⁻¹ ↔
@@ -453,8 +469,8 @@ theorem norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_eq_inv_two_iff
     exact le_norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian hab
       ((hhalf a).trans (hhalf b).symm) (hp a).le
 
-/-- The derivative of the Euclidean softmax at `x` is the matrix `softmaxJacobian (softmax x)`
-acting on `EuclideanSpace ℝ ι`. -/
+/-- The derivative of the Euclidean softmax at {lean}`x` is the matrix
+{lean}`softmaxJacobian (softmax x)` acting on {lean}`EuclideanSpace ℝ ι`. -/
 theorem hasFDerivAt_softmaxL2 (x : EuclideanSpace ℝ ι) :
     HasFDerivAt softmaxL2 (LinearMap.toContinuousLinearMap
       (toEuclideanLin (softmaxJacobian (softmax (WithLp.ofLp x))))) x := by
@@ -466,8 +482,8 @@ theorem hasFDerivAt_softmaxL2 (x : EuclideanSpace ℝ ι) :
   · ext v i
     simp [PiLp.coe_continuousLinearEquiv]
 
-/-- The derivative of the Euclidean softmax at `x` is the matrix `softmaxJacobian (softmax x)`
-acting on `EuclideanSpace ℝ ι`. -/
+/-- The derivative of the Euclidean softmax at {lean}`x` is the matrix
+{lean}`softmaxJacobian (softmax x)` acting on {lean}`EuclideanSpace ℝ ι`. -/
 theorem fderiv_softmaxL2 (x : EuclideanSpace ℝ ι) :
     fderiv ℝ softmaxL2 x = LinearMap.toContinuousLinearMap
       (toEuclideanLin (softmaxJacobian (softmax (WithLp.ofLp x)))) :=
@@ -480,7 +496,7 @@ theorem differentiable_softmaxL2 : Differentiable ℝ (softmaxL2 (ι := ι)) := 
   classical
   exact fun x ↦ (hasFDerivAt_softmaxL2 x).differentiableAt
 
-/-- **The softmax Jacobian has Euclidean operator norm at most `1/2`.** -/
+/-- *The softmax Jacobian has Euclidean operator norm at most $`1/2`.* -/
 theorem norm_fderiv_softmaxL2_le (x : EuclideanSpace ℝ ι) :
     ‖fderiv ℝ softmaxL2 x‖ ≤ 2⁻¹ := by
   classical
@@ -491,8 +507,8 @@ theorem norm_fderiv_softmaxL2_le (x : EuclideanSpace ℝ ι) :
   exact norm_toContinuousLinearMap_toEuclideanLin_softmaxJacobian_le
     (fun i ↦ (softmax_pos _ i).le) (sum_softmax _)
 
-/-- **Equality in the Euclidean bound.** The softmax Jacobian at `x` has Euclidean operator norm
-`1/2` exactly when there are two coordinates and the two coordinates of `x` are equal. -/
+/-- *Equality in the Euclidean bound.* The softmax Jacobian at {lean}`x` has Euclidean operator norm
+$`1/2` exactly when there are two coordinates and the two coordinates of {lean}`x` are equal. -/
 theorem norm_fderiv_softmaxL2_eq_inv_two_iff (x : EuclideanSpace ℝ ι) :
     ‖fderiv ℝ softmaxL2 x‖ = 2⁻¹ ↔ Fintype.card ι = 2 ∧ ∃ i j, i ≠ j ∧ x i = x j := by
   classical
@@ -522,13 +538,13 @@ theorem norm_fderiv_softmaxL2_eq_inv_two_iff (x : EuclideanSpace ℝ ι) :
     · rw [Finset.mem_singleton.1 hi]
       linarith
 
-/-- **Softmax is `1/2`-Lipschitz for the Euclidean norm.** -/
+/-- *Softmax is $`1/2`-Lipschitz for the Euclidean norm.* -/
 theorem lipschitzWith_softmaxL2 : LipschitzWith 2⁻¹ (softmaxL2 (ι := ι)) :=
   lipschitzWith_of_nnNorm_fderiv_le differentiable_softmaxL2 fun x ↦
     NNReal.coe_le_coe.mp (by exact_mod_cast norm_fderiv_softmaxL2_le x)
 
-/-- The softmax of the point equal to `T` at two coordinates `a ≠ b` and to `0` elsewhere has
-`a`-th coordinate `(2 + (card ι - 2) e^{-T})⁻¹`. -/
+/-- The softmax of the point equal to {lean}`T` at two coordinates $`a \ne b` and to $`0` elsewhere
+has {lean}`a`-th coordinate $`(2 + (\operatorname{card} \iota - 2) e^{-T})^{-1}`. -/
 private theorem softmax_single_add_single [DecidableEq ι] {a b : ι} (hab : a ≠ b) (T : ℝ) :
     softmax (Pi.single a T + Pi.single b T) a =
       (2 + ((Fintype.card ι : ℝ) - 2) * Real.exp (-T))⁻¹ := by
@@ -542,9 +558,9 @@ private theorem softmax_single_add_single [DecidableEq ι] {a b : ι} (hab : a �
   field_simp
   ring
 
-/-- **The constant `1/2` is sharp for the Euclidean norm.** With at least two coordinates, every
-Lipschitz constant of the softmax map for the Euclidean norm on `EuclideanSpace ℝ ι` is at least
-`1/2`. -/
+/-- *The constant $`1/2` is sharp for the Euclidean norm.* With at least two coordinates, every
+Lipschitz constant of the softmax map for the Euclidean norm on {lean}`EuclideanSpace ℝ ι` is at
+least $`1/2`. -/
 theorem inv_two_le_of_lipschitzWith_softmaxL2 (hι : 2 ≤ Fintype.card ι) {K : NNReal}
     (hK : LipschitzWith K (softmaxL2 (ι := ι))) : 2⁻¹ ≤ K := by
   classical

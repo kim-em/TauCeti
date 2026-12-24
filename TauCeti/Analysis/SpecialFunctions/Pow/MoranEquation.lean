@@ -10,29 +10,32 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The equation `∑ i, r i ^ s = 1`
+# The equation $`\sum_i r_i^s = 1`
 
-For a finite family `r` of numbers in `[0, 1)`, this file studies the real solutions `s` of
-*Moran's equation* `∑ i, r i ^ s = 1`. When the `r i` are the ratios of finitely many similarities,
-its solution is the similarity dimension of the system, which is the Hausdorff dimension of the
-attractor under the open set condition (theorem of Moran and Hutchinson).
+For a finite family $`r` of numbers in $`[0, 1)`, this file studies the real solutions $`s` of
+_Moran's equation_ $`\sum_i r_i^s = 1`. When the $`r_i` are the ratios of finitely many
+similarities, its solution is the similarity dimension of the system, which is the Hausdorff
+dimension of the attractor under the open set condition (theorem of Moran and Hutchinson).
 
-* `NNReal.strictAnti_sum_rpow`: for a nonempty family of numbers in `(0, 1)`, the function
-  `s ↦ ∑ i, r i ^ s` is strictly decreasing.
-* `NNReal.existsUnique_sum_rpow_eq_one`: for such a family the equation has exactly one real
-  solution. The function is continuous, takes the value `Fintype.card ι ≥ 1` at `s = 0` and tends
-  to `0` at `+∞`.
-* `NNReal.nonneg_of_sum_rpow_eq_one`: every solution is nonnegative, since for `s < 0` each
-  positive term exceeds `1`; and `NNReal.eq_zero_iff_card_eq_one_of_sum_rpow_eq_one`: a solution
-  is `0` exactly when the family has one member.
-* `NNReal.sum_rpow_eq_one_iff_of_forall_eq`: when all `N` numbers equal `c ∈ (0, 1)`, the solution
-  is `log N / log (1 / c)`.
+* {forward}`NNReal.strictAnti_sum_rpow`: for a nonempty family of numbers in $`(0, 1)`, the function
+  $`s \mapsto \sum_i r_i^s` is strictly decreasing.
+* {forward}`NNReal.existsUnique_sum_rpow_eq_one`: for such a family the equation has exactly one
+  real solution. The function is continuous, takes the value
+  $`\operatorname{card}(\iota) \ge 1` at $`s = 0` and tends to $`0` at $`+\infty`.
+* {forward}`NNReal.nonneg_of_sum_rpow_eq_one`: every solution is nonnegative, since for $`s < 0`
+  each positive term exceeds $`1`; and {forward}`NNReal.eq_zero_iff_card_eq_one_of_sum_rpow_eq_one`:
+  a solution is $`0` exactly when the family has one member.
+* {forward}`NNReal.sum_rpow_eq_one_iff_of_forall_eq`: when all $`N` numbers equal $`c \in (0, 1)`,
+  the solution is $`\log N / \log (1 / c)`.
 
 ## References
 
-* J. E. Hutchinson, *Fractals and self similarity*, Indiana Univ. Math. J. 30 (1981), 713–747,
+* J. E. Hutchinson, _Fractals and self similarity_, Indiana Univ. Math. J. 30 (1981), 713–747,
   section 5.1(2) and (3).
 -/
 
@@ -44,14 +47,14 @@ namespace NNReal
 
 variable {ι : Type*} [Fintype ι] {r : ι → ℝ≥0} {s : ℝ}
 
-/-- For a nonempty finite family of numbers in `(0, 1)`, the sum `∑ i, r i ^ s` is strictly
-decreasing in the exponent `s`. -/
+/-- For a nonempty finite family of numbers in $`(0, 1)`, the sum $`\sum_i r_i^s` is strictly
+decreasing in the exponent $`s`. -/
 theorem strictAnti_sum_rpow [Nonempty ι] (hr₀ : ∀ i, 0 < r i) (hr₁ : ∀ i, r i < 1) :
     StrictAnti fun s : ℝ ↦ ∑ i, r i ^ s := fun _ _ hst ↦
   sum_lt_sum_of_nonempty univ_nonempty fun i _ ↦ rpow_lt_rpow_of_exponent_gt (hr₀ i) (hr₁ i) hst
 
-/-- For a nonempty finite family of numbers in `(0, 1)`, there is exactly one real `s` with
-`∑ i, r i ^ s = 1` (Hutchinson 1981, 5.1(2) and (3)). -/
+/-- For a nonempty finite family of numbers in $`(0, 1)`, there is exactly one real $`s` with
+$`\sum_i r_i^s = 1` (Hutchinson 1981, 5.1(2) and (3)). -/
 theorem existsUnique_sum_rpow_eq_one [Nonempty ι] (hr₀ : ∀ i, 0 < r i) (hr₁ : ∀ i, r i < 1) :
     ∃! s : ℝ, ∑ i, r i ^ s = 1 := by
   set f : ℝ → ℝ≥0 := fun s ↦ ∑ i, r i ^ s
@@ -72,8 +75,8 @@ theorem existsUnique_sum_rpow_eq_one [Nonempty ι] (hr₀ : ∀ i, 0 < r i) (hr�
   obtain ⟨s, -, hs⟩ := intermediate_value_Icc' hT₀ hf.continuousOn ⟨hT.le, h₀⟩
   exact ⟨s, hs, fun t ht ↦ (strictAnti_sum_rpow hr₀ hr₁).injective (ht.trans hs.symm)⟩
 
-/-- A real solution `s` of `∑ i, r i ^ s = 1` for numbers `r i < 1` is nonnegative. No positivity
-of the `r i` is needed. -/
+/-- A real solution {lean}`s` of {lean}`∑ i, r i ^ s = 1` for numbers {lean}`∀ i, r i < 1` is
+nonnegative. No positivity of the $`r_i` is needed. -/
 theorem nonneg_of_sum_rpow_eq_one (hr₁ : ∀ i, r i < 1) (h : ∑ i, r i ^ s = 1) : 0 ≤ s := by
   by_contra! hs
   by_cases hr : ∃ i, r i ≠ 0
@@ -85,8 +88,8 @@ theorem nonneg_of_sum_rpow_eq_one (hr₁ : ∀ i, r i < 1) (h : ∑ i, r i ^ s =
   · simp only [not_exists, not_not] at hr
     simp [hr, zero_rpow hs.ne] at h
 
-/-- A real solution `s` of `∑ i, r i ^ s = 1` for numbers `r i < 1` is `0` exactly when the family
-has one member. -/
+/-- A real solution {lean}`s` of {lean}`∑ i, r i ^ s = 1` for numbers {lean}`∀ i, r i < 1` is $`0`
+exactly when the family has one member. -/
 theorem eq_zero_iff_card_eq_one_of_sum_rpow_eq_one (hr₁ : ∀ i, r i < 1)
     (h : ∑ i, r i ^ s = 1) : s = 0 ↔ Fintype.card ι = 1 := by
   refine ⟨fun hs ↦ by simpa [hs] using h, fun hι ↦ ?_⟩
@@ -97,8 +100,8 @@ theorem eq_zero_iff_card_eq_one_of_sum_rpow_eq_one (hr₁ : ∀ i, r i < 1)
   by_contra hs
   exact (rpow_lt_one (hr₁ _) (hs₀.lt_of_ne' hs)).ne h
 
-/-- When all `N` members of a nonempty finite family equal `c ∈ (0, 1)`, the solution of
-`∑ i, r i ^ s = 1` is `s = log N / log (1 / c)`. -/
+/-- When all $`N` members of a nonempty finite family equal $`c \in (0, 1)`, the solution of
+{lean}`∑ i, r i ^ s = 1` is $`s = \log N / \log (1 / c)`. -/
 theorem sum_rpow_eq_one_iff_of_forall_eq [Nonempty ι] {c : ℝ≥0} (hc₀ : 0 < c) (hc₁ : c < 1)
     (hr : ∀ i, r i = c) :
     ∑ i, r i ^ s = 1 ↔ s = Real.log (Fintype.card ι) / Real.log (c : ℝ)⁻¹ := by

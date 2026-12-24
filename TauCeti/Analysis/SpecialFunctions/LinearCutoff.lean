@@ -6,26 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth cutoffs along a linear functional
 
-For a real continuous linear functional `L` on a normed space, a slope `c` and a level `s`, the
-cutoff `TauCeti.linearCutoff L c s` is `x ↦ ψ (c (L x - s))`, where `ψ` is
-`Real.smoothTransition`. For `0 < c` it vanishes on the half-space `{L x ≤ s}` and is one on
-`{L x ≥ s + c⁻¹}`. It is smooth, takes values in `[0, 1]`, and its derivative is bounded, so it
-can multiply Sobolev functions. Cutoffs in a single coordinate of a product, such as the normal or
-a tangential coordinate of a half-space, are the special cases where `L` is a coordinate
-projection, possibly composed with a functional on that factor.
+For a real continuous linear functional $`L` on a normed space, a slope $`c` and a level $`s`, the
+cutoff {forward}`TauCeti.linearCutoff` applied to $`L`, $`c` and $`s` is
+$`x \mapsto \psi(c(L(x) - s))`, where $`\psi` is {name}`Real.smoothTransition`. For $`0 < c` it
+vanishes on the half-space $`\{L(x) \le s\}` and is one on $`\{L(x) \ge s + c^{-1}\}`. It is smooth,
+takes values in $`[0, 1]`, and its derivative is bounded, so it can multiply Sobolev functions.
+Cutoffs in a single coordinate of a product, such as the normal or a tangential coordinate of a
+half-space, are the special cases where $`L` is a coordinate projection, possibly composed with a
+functional on that factor.
 
 ## Main declarations
 
-* `TauCeti.linearCutoff`: the cutoff `x ↦ ψ (c (L x - s))`.
-* `TauCeti.linearCutoff_eq_zero` and `TauCeti.linearCutoff_eq_one`: where it is zero and one.
-* `TauCeti.contDiff_linearCutoff` and `TauCeti.hasFDerivAt_linearCutoff`: it is smooth, with
-  derivative `ψ'(c (L x - s)) c L`.
-* `TauCeti.tsupport_linearCutoff_subset`: for `0 ≤ c` its support lies in `{s ≤ L x}`.
-* `TauCeti.exists_linearCutoff_bound`: it and its derivative are bounded by a common constant.
+* {forward}`TauCeti.linearCutoff`: the cutoff $`x \mapsto \psi(c(L(x) - s))`.
+* {forward}`TauCeti.linearCutoff_eq_zero` and {forward}`TauCeti.linearCutoff_eq_one`: where it is
+  zero and one.
+* {forward}`TauCeti.contDiff_linearCutoff` and {forward}`TauCeti.hasFDerivAt_linearCutoff`: it is
+  smooth, with derivative $`\psi'(c(L(x) - s))\, c\, L`.
+* {forward}`TauCeti.tsupport_linearCutoff_subset`: for $`0 \le c` its support lies in
+  $`\{s \le L(x)\}`.
+* {forward}`TauCeti.exists_linearCutoff_bound`: it and its derivative are bounded by a common
+  constant.
 -/
 
 public section
@@ -39,9 +46,9 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The cutoff `x ↦ ψ (c (L x - s))` along the linear functional `L`, where `ψ` is
-`Real.smoothTransition`. For `0 < c` it vanishes where `L x ≤ s` and is one where
-`L x ≥ s + c⁻¹`. -/
+/-- The cutoff $`x \mapsto \psi(c(L(x) - s))` along the linear functional {lean}`L`, where $`\psi`
+is {name}`Real.smoothTransition`. For $`0 < c` it vanishes where {lean}`L x ≤ s` and is one where
+{lean}`L x ≥ s + c⁻¹`. -/
 def linearCutoff (L : F →L[ℝ] ℝ) (c s : ℝ) (x : F) : ℝ :=
   Real.smoothTransition (c * (L x - s))
 
@@ -58,13 +65,13 @@ theorem linearCutoff_nonneg (L : F →L[ℝ] ℝ) (c s : ℝ) (x : F) : 0 ≤ li
 theorem linearCutoff_le_one (L : F →L[ℝ] ℝ) (c s : ℝ) (x : F) : linearCutoff L c s x ≤ 1 :=
   Real.smoothTransition.le_one _
 
-/-- The cutoff along a linear functional is zero where `c (L x - s) ≤ 0`. -/
+/-- The cutoff along a linear functional is zero where {lean}`c * (L x - s) ≤ 0`. -/
 @[simp]
 theorem linearCutoff_eq_zero {L : F →L[ℝ] ℝ} {c s : ℝ} {x : F} (hx : c * (L x - s) ≤ 0) :
     linearCutoff L c s x = 0 :=
   Real.smoothTransition.zero_of_nonpos hx
 
-/-- The cutoff along a linear functional is one where `c (L x - s) ≥ 1`. -/
+/-- The cutoff along a linear functional is one where {lean}`c * (L x - s) ≥ 1`. -/
 @[simp]
 theorem linearCutoff_eq_one {L : F →L[ℝ] ℝ} {c s : ℝ} {x : F} (hx : 1 ≤ c * (L x - s)) :
     linearCutoff L c s x = 1 :=
@@ -74,13 +81,14 @@ theorem linearCutoff_eq_one {L : F →L[ℝ] ℝ} {c s : ℝ} {x : F} (hx : 1 �
 theorem contDiff_linearCutoff (L : F →L[ℝ] ℝ) (c s : ℝ) : ContDiff ℝ ∞ (linearCutoff L c s) :=
   Real.smoothTransition.contDiff.comp (contDiff_const.mul (L.contDiff.sub contDiff_const))
 
-/-- The derivative of the cutoff along `L` is `ψ'(c (L x - s)) c` times `L`. -/
+/-- The derivative of the cutoff along {lean}`L` is $`\psi'(c(L(x) - s))\, c` times {lean}`L`. -/
 theorem hasFDerivAt_linearCutoff (L : F →L[ℝ] ℝ) (c s : ℝ) (x : F) :
     HasFDerivAt (linearCutoff L c s)
       ((deriv Real.smoothTransition (c * (L x - s)) * c) • L) x :=
   ((L.hasFDerivAt.sub_const s).const_mul c).smoothTransition.congr_fderiv (by rw [smul_smul])
 
-/-- For a nonnegative slope `c`, the cutoff along `L` has topological support in `{s ≤ L x}`. -/
+/-- For a nonnegative slope {lean}`c`, the cutoff along {lean}`L` has topological support in
+$`\{s \le L(x)\}`. -/
 theorem tsupport_linearCutoff_subset (L : F →L[ℝ] ℝ) {c : ℝ} (hc : 0 ≤ c) (s : ℝ) :
     tsupport (linearCutoff L c s) ⊆ {x | s ≤ L x} := by
   refine closure_minimal (fun x hx => ?_) (isClosed_le continuous_const L.continuous)

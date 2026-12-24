@@ -7,41 +7,47 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flatness of `exp (-1 / x)` at zero
+# Flatness of $`\exp (-1 / x)` at zero
 
-The function `e = expNegInvGlue`, equal to `exp (-1 / x)` for `x > 0` and to `0` for `x ≤ 0`,
-vanishes at `0` together with all its derivatives, faster than every power of `x`. Precisely:
+The function {forward_lean}`e = expNegInvGlue`, equal to $`\exp (-1 / x)` for $`x > 0` and to $`0`
+for $`x \le 0`, vanishes at $`0` together with all its derivatives, faster than every power of $`x`.
+Precisely:
 
-* every derivative of `x ↦ p(x⁻¹) e(x)`, for a polynomial `p`, is of the same form
-  (`expNegInvGlue.exists_iteratedDeriv_polynomial_eval_inv_mul`); in particular every derivative
-  of `e` is a polynomial in `x⁻¹` times `e`
-  (`expNegInvGlue.exists_iteratedDeriv_eq_polynomial_eval_inv_mul`), so it vanishes on `(-∞, 0]`
-  (`expNegInvGlue.iteratedDeriv_eq_zero_of_nonpos`);
-* `x⁻ᵐ e⁽ʲ⁾(x) → 0` as `x → 0`, for every `m` and `j`
-  (`expNegInvGlue.tendsto_inv_pow_mul_iteratedDeriv`), and `x ↦ x⁻ᵐ e⁽ʲ⁾(x)` is continuous
-  (`expNegInvGlue.continuous_inv_pow_mul_iteratedDeriv`);
-* on every bounded interval, `|e⁽ʲ⁾(x)| ≤ C |x|ᵐ`
-  (`expNegInvGlue.exists_abs_iteratedDeriv_le_mul_pow`);
-* so for a weight `G` of polynomial growth `G(x) ≤ c x⁻ᵏ` on a collar `(0, x₀]` of the face
-  `x = 0`, every weighted supremum `sup_{0 < x ≤ x₀} G(x) x⁻ᵐ |e⁽ʲ⁾(x)|` is finite
-  (`expNegInvGlue.biSup_mul_inv_pow_mul_eNorm_iteratedDeriv_ne_top`).
+* every derivative of $`x \mapsto p(x^{-1}) e(x)`, for a polynomial $`p`, is of the same form
+  ({forward}`expNegInvGlue.exists_iteratedDeriv_polynomial_eval_inv_mul`); in particular every
+  derivative of $`e` is a polynomial in $`x^{-1}` times $`e`
+  ({forward}`expNegInvGlue.exists_iteratedDeriv_eq_polynomial_eval_inv_mul`), so it vanishes on
+  $`(-\infty, 0]` ({forward}`expNegInvGlue.iteratedDeriv_eq_zero_of_nonpos`);
+* $`x^{-m} e^{(j)}(x) \to 0` as $`x \to 0`, for every $`m` and $`j`
+  ({forward}`expNegInvGlue.tendsto_inv_pow_mul_iteratedDeriv`), and $`x \mapsto x^{-m} e^{(j)}(x)`
+  is continuous ({forward}`expNegInvGlue.continuous_inv_pow_mul_iteratedDeriv`);
+* on every bounded interval, $`|e^{(j)}(x)| \le C |x|^m`
+  ({forward}`expNegInvGlue.exists_abs_iteratedDeriv_le_mul_pow`);
+* so for a weight $`G` of polynomial growth $`G(x) \le c x^{-k}` on a collar $`(0, x_0]` of the face
+  $`x = 0`, every weighted supremum $`\sup_{0 < x \le x_0} G(x) x^{-m} |e^{(j)}(x)|` is finite
+  ({forward}`expNegInvGlue.biSup_mul_inv_pow_mul_eNorm_iteratedDeriv_ne_top`).
 
 This is the model of a perturbation that is flat on a true face in the sense of Floer's spaces
-`C_ε`: every weighted collar supremum `sup_{0 < x ≤ x₀} G(x) x⁻ᵐ |e⁽ʲ⁾(x)|` is finite, the kind of
-bound that the weights of the face-flat carrier `TauCeti.FaceFlatCarrier` impose on its elements.
-Vanishing on the face is not enough for this. The identity `x ↦ x` vanishes at `0`, but
-`x⁻ᵐ · x = x¹⁻ᵐ` is unbounded on `(0, x₀]` for `m ≥ 2`.
+$`C_{\varepsilon}`: every weighted collar supremum $`\sup_{0 < x \le x_0} G(x) x^{-m} |e^{(j)}(x)|`
+is finite, the kind of bound that the weights of the face-flat carrier
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.FaceFlat")}`TauCeti.FaceFlatCarrier`
+impose on its elements. Vanishing on the face is not enough for this. The identity $`x \mapsto x`
+vanishes at $`0`, but $`x^{-m} \cdot x = x^{1-m}` is unbounded on $`(0, x_0]` for $`m \ge 2`.
 
-Mathlib proves the smoothness of `expNegInvGlue` by showing that `x ↦ p(x⁻¹) e(x)` has derivative
-`x ↦ q(x⁻¹) e(x)` for the polynomial `q = X² (p - p')`
-(`expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul`), and that these functions tend to `0` at `0`
-(`expNegInvGlue.tendsto_polynomial_inv_mul_zero`). The results here iterate these two facts.
+Mathlib proves the smoothness of {name}`expNegInvGlue` by showing that $`x \mapsto p(x^{-1}) e(x)`
+has derivative $`x \mapsto q(x^{-1}) e(x)` for the polynomial $`q = X^2 (p - p')`
+({name}`expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul`), and that these functions tend to $`0` at
+$`0` ({name}`expNegInvGlue.tendsto_polynomial_inv_mul_zero`). The results here iterate these two
+facts.
 
 ## References
 
-* A. Floer, *The unregularized gradient flow of the symplectic action*, Comm. Pure Appl. Math. 41
+* A. Floer, _The unregularized gradient flow of the symplectic action_, Comm. Pure Appl. Math. 41
   (1988), 775–813, Section 5.
 -/
 
@@ -52,7 +58,7 @@ open scoped ENNReal Topology
 
 namespace expNegInvGlue
 
-/-- The derivatives of `x ↦ p(x⁻¹) expNegInvGlue x` are of the same form. -/
+/-- The derivatives of {lean}`fun x ↦ p.eval x⁻¹ * expNegInvGlue x` are of the same form. -/
 theorem exists_iteratedDeriv_polynomial_eval_inv_mul (j : ℕ) (p : ℝ[X]) :
     ∃ q : ℝ[X], iteratedDeriv j (fun x ↦ p.eval x⁻¹ * expNegInvGlue x) =
       fun x ↦ q.eval x⁻¹ * expNegInvGlue x := by
@@ -65,35 +71,39 @@ theorem exists_iteratedDeriv_polynomial_eval_inv_mul (j : ℕ) (p : ℝ[X]) :
     congr 1
     exact funext fun x ↦ (hasDerivAt_polynomial_eval_inv_mul p x).deriv
 
-/-- Every derivative of `expNegInvGlue` is a polynomial in `x⁻¹` times `expNegInvGlue`. -/
+/-- Every derivative of {name}`expNegInvGlue` is a polynomial in $`x^{-1}` times
+{name}`expNegInvGlue`. -/
 theorem exists_iteratedDeriv_eq_polynomial_eval_inv_mul (j : ℕ) :
     ∃ q : ℝ[X], iteratedDeriv j expNegInvGlue = fun x ↦ q.eval x⁻¹ * expNegInvGlue x := by
   simpa using exists_iteratedDeriv_polynomial_eval_inv_mul j 1
 
-/-- Every derivative of `expNegInvGlue` vanishes on `(-∞, 0]`, the point `0` included. -/
+/-- Every derivative of {name}`expNegInvGlue` vanishes on $`(-\infty, 0]`, the point $`0` included.
+-/
 @[simp]
 theorem iteratedDeriv_eq_zero_of_nonpos {x : ℝ} (hx : x ≤ 0) (j : ℕ) :
     iteratedDeriv j expNegInvGlue x = 0 := by
   obtain ⟨q, hq⟩ := exists_iteratedDeriv_eq_polynomial_eval_inv_mul j
   simp [hq, zero_of_nonpos hx]
 
-/-- **Flatness at zero.** Every derivative of `expNegInvGlue` tends to `0` at `0` faster than
-every power of `x`: `x⁻ᵐ e⁽ʲ⁾(x) → 0`. -/
+/-- *Flatness at zero.* Every derivative of {name}`expNegInvGlue` tends to $`0` at $`0` faster than
+every power of $`x`: $`x^{-m} e^{(j)}(x) \to 0`. -/
 theorem tendsto_inv_pow_mul_iteratedDeriv (m j : ℕ) :
     Tendsto (fun x ↦ x⁻¹ ^ m * iteratedDeriv j expNegInvGlue x) (𝓝 0) (𝓝 0) := by
   obtain ⟨q, hq⟩ := exists_iteratedDeriv_eq_polynomial_eval_inv_mul j
   refine (tendsto_polynomial_inv_mul_zero (X ^ m * q)).congr fun x ↦ ?_
   simp [hq, mul_assoc]
 
-/-- The function `x ↦ x⁻ᵐ e⁽ʲ⁾(x)`, extended by its limit `0` at `0`, is continuous. -/
+/-- The function $`x \mapsto x^{-m} e^{(j)}(x)`, extended by its limit $`0` at $`0`, is continuous.
+-/
 theorem continuous_inv_pow_mul_iteratedDeriv (m j : ℕ) :
     Continuous fun x ↦ x⁻¹ ^ m * iteratedDeriv j expNegInvGlue x := by
   obtain ⟨q, hq⟩ := exists_iteratedDeriv_eq_polynomial_eval_inv_mul j
   convert continuous_polynomial_eval_inv_mul (X ^ m * q) using 2 with x
   simp [hq, mul_assoc]
 
-/-- **Flatness at zero, uniformly on bounded intervals.** For every order `j`, power `m` and radius
-`r`, the `j`-th derivative of `expNegInvGlue` is bounded by a constant times `|x|ᵐ` on `[-r, r]`. -/
+/-- *Flatness at zero, uniformly on bounded intervals.* For every order {lean}`j`, power {lean}`m`
+and radius {lean}`r`, the {lean}`j`-th derivative of {name}`expNegInvGlue` is bounded by a constant
+times $`|x|^m` on $`[-r, r]`. -/
 theorem exists_abs_iteratedDeriv_le_mul_pow (m j : ℕ) (r : ℝ) :
     ∃ C, ∀ x, |x| ≤ r → |iteratedDeriv j expNegInvGlue x| ≤ C * |x| ^ m := by
   obtain ⟨C, hC⟩ := (isCompact_Icc (a := -r) (b := r)).exists_bound_of_continuousOn
@@ -112,10 +122,11 @@ theorem exists_abs_iteratedDeriv_le_mul_pow (m j : ℕ) (r : ℝ) :
     _ ≤ |x| ^ m * C := mul_le_mul_of_nonneg_left h hpos.le
     _ = C * |x| ^ m := mul_comm _ _
 
-/-- **Weighted suprema of `exp (-1 / x)` on a collar are finite.** For a weight `G` of polynomial
-growth `G(x) ≤ c x⁻ᵏ` on the collar `(0, x₀]` of the face `x = 0`, the weighted supremum
-`sup_{0 < x ≤ x₀} G(x) x⁻ᵐ |e⁽ʲ⁾(x)|` of every derivative of `e = expNegInvGlue` is finite, for
-every power `m`. A weight bounded up to the face is the case `k = 0`. -/
+/-- *Weighted suprema of $`\exp (-1 / x)` on a collar are finite.* For a weight {lean}`G` of
+polynomial growth $`G(x) \le c x^{-k}` on the collar $`(0, x_0]` of the face $`x = 0`, the weighted
+supremum $`\sup_{0 < x \le x_0} G(x) x^{-m} |e^{(j)}(x)|` of every derivative of
+{forward_lean}`e = expNegInvGlue` is finite, for every power {lean}`m`. A weight bounded up to the
+face is the case $`k = 0`. -/
 theorem biSup_mul_inv_pow_mul_eNorm_iteratedDeriv_ne_top {G : ℝ → ℝ≥0∞} {x₀ : ℝ} {c : ℝ≥0∞} {k : ℕ}
     (hc : c ≠ ∞) (hG : ∀ x ∈ Ioc 0 x₀, G x ≤ c * (ENNReal.ofReal x)⁻¹ ^ k) (m j : ℕ) :
     ⨆ x ∈ Ioc 0 x₀, G x * (ENNReal.ofReal x)⁻¹ ^ m * ‖iteratedDeriv j expNegInvGlue x‖ₑ ≠ ∞ := by

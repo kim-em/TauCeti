@@ -9,25 +9,29 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The change of height `δ ↦ −cos δ`
+# The change of height $`\delta \mapsto -\cos \delta`
 
-Mathlib's `Real.cosPartialHomeomorph` is the cosine as an open partial homeomorphism from `(0, π)`
-onto `(−1, 1)`. Its negative `δ ↦ −cos δ` is the strictly increasing counterpart, an open partial
-homeomorphism from `(0, π)` onto `(−1, 1)` with inverse `y ↦ arccos(−y)`
-(`TauCeti.negCosPartialHomeomorph`). Composing `Real.cosPartialHomeomorph` with negation would give
-the target `{y | −y ∈ (−1, 1)}`, equal to `(−1, 1)` only propositionally, so the map is defined
-directly.
+Mathlib's {name}`Real.cosPartialHomeomorph` is the cosine as an open partial homeomorphism from
+$`(0, \pi)` onto $`(-1, 1)`. Its negative $`\delta \mapsto -\cos \delta` is the strictly increasing
+counterpart, an open partial homeomorphism from $`(0, \pi)` onto $`(-1, 1)` with inverse
+{lean}`fun y : ℝ => Real.arccos (-y)` ({forward}`TauCeti.negCosPartialHomeomorph`). Composing
+{name}`Real.cosPartialHomeomorph` with negation would give the target
+{lean}`{y : ℝ | -y ∈ Set.Ioo (-1 : ℝ) 1}`, equal to $`(-1, 1)` only propositionally, so the map is
+defined directly.
 
 ## Main results
 
-* `TauCeti.negCosPartialHomeomorph` — `δ ↦ −cos δ` from `(0, π)` onto `(−1, 1)`, with its
-  coercion, inverse, source and target lemmas.
-* `TauCeti.contDiff_negCosPartialHomeomorph` — it is smooth.
-* `TauCeti.hasDerivAt_negCosPartialHomeomorph`, `TauCeti.deriv_negCosPartialHomeomorph` — its
-  derivative at `δ` is `sin δ`.
-* `TauCeti.deriv_negCosPartialHomeomorph_pos` — the derivative is positive on `(0, π)`.
+* {forward}`TauCeti.negCosPartialHomeomorph` — $`\delta \mapsto -\cos \delta` from $`(0, \pi)` onto
+  $`(-1, 1)`, with its coercion, inverse, source and target lemmas.
+* {forward}`TauCeti.contDiff_negCosPartialHomeomorph` — it is smooth.
+* {forward}`TauCeti.hasDerivAt_negCosPartialHomeomorph`,
+  {forward}`TauCeti.deriv_negCosPartialHomeomorph` — its derivative at $`\delta` is $`\sin \delta`.
+* {forward}`TauCeti.deriv_negCosPartialHomeomorph_pos` — the derivative is positive on $`(0, \pi)`.
 -/
 
 public section
@@ -38,8 +42,8 @@ open Set
 
 namespace TauCeti
 
-/-- The change of height `δ ↦ −cos δ`, as an open partial homeomorphism from `(0, π)` onto
-`(−1, 1)`, with inverse `y ↦ arccos(−y)`. -/
+/-- The change of height $`\delta \mapsto -\cos \delta`, as an open partial homeomorphism from
+$`(0, \pi)` onto $`(-1, 1)`, with inverse {lean}`fun y : ℝ => Real.arccos (-y)`. -/
 def negCosPartialHomeomorph : OpenPartialHomeomorph ℝ ℝ where
   toFun δ := -Real.cos δ
   invFun y := Real.arccos (-y)
@@ -78,25 +82,25 @@ theorem negCosPartialHomeomorph_source : negCosPartialHomeomorph.source = Ioo 0 
 theorem negCosPartialHomeomorph_target : negCosPartialHomeomorph.target = Ioo (-1) 1 :=
   (rfl)
 
-/-- The change of height `δ ↦ −cos δ` is smooth. -/
+/-- The change of height $`\delta \mapsto -\cos \delta` is smooth. -/
 theorem contDiff_negCosPartialHomeomorph {n : WithTop ℕ∞} :
     ContDiff ℝ n negCosPartialHomeomorph := by
   rw [coe_negCosPartialHomeomorph]
   exact Real.contDiff_cos.neg
 
-/-- The change of height `δ ↦ −cos δ` has derivative `sin δ`. -/
+/-- The change of height $`\delta \mapsto -\cos \delta` has derivative $`\sin \delta`. -/
 theorem hasDerivAt_negCosPartialHomeomorph (δ : ℝ) :
     HasDerivAt negCosPartialHomeomorph (Real.sin δ) δ := by
   rw [coe_negCosPartialHomeomorph, ← neg_neg (Real.sin δ)]
   exact (Real.hasDerivAt_cos δ).fun_neg
 
-/-- The change of height `δ ↦ −cos δ` has derivative `sin δ`. -/
+/-- The change of height $`\delta \mapsto -\cos \delta` has derivative $`\sin \delta`. -/
 @[simp]
 theorem deriv_negCosPartialHomeomorph (δ : ℝ) :
     deriv negCosPartialHomeomorph δ = Real.sin δ :=
   (hasDerivAt_negCosPartialHomeomorph δ).deriv
 
-/-- The change of height `δ ↦ −cos δ` has positive derivative on `(0, π)`. -/
+/-- The change of height $`\delta \mapsto -\cos \delta` has positive derivative on $`(0, \pi)`. -/
 theorem deriv_negCosPartialHomeomorph_pos {δ : ℝ} (hδ : δ ∈ Ioo 0 Real.pi) :
     0 < deriv negCosPartialHomeomorph δ := by
   rw [deriv_negCosPartialHomeomorph]

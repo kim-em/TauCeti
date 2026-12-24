@@ -13,40 +13,46 @@ import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Analysis.SpecificLimits.Basic
 import TauCeti.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principle of the largest term
 
-At an inverse speed `ε i` tending to `0`, a finite nonzero constant factor `c` does not change
-exponential rates: `ε log (c * u)` and `ε log u` have the same limsup and the same liminf, since
-`c ^ ε → 1`. Hence the exponential rate of a sum of two nonnegative quantities is the larger of the
-two rates, since the sum lies between the larger term and twice it:
-`limsup ε log (a + b) = max (limsup ε log a) (limsup ε log b)`.
+At an inverse speed $`\varepsilon i` tending to $`0`, a finite nonzero constant factor $`c` does not
+change exponential rates: $`\varepsilon \log (c u)` and $`\varepsilon \log u` have the same limsup
+and the same liminf, since $`c^{\varepsilon} \to 1`. Hence the exponential rate of a sum of two
+nonnegative quantities is the larger of the two rates, since the sum lies between the larger term
+and twice it:
+$`\limsup \varepsilon \log (a + b) = \max(\limsup \varepsilon \log a, \limsup \varepsilon \log b)`.
 For a nonempty finite sum the rate of the sum is the largest of the rates. The empty sum has rate
-`⊥` once the inverse speed is eventually positive. The liminf companion bounds
-`liminf ε log (a + b)` by the liminf rate of `a` and the limsup rate of `b`. It lets an
-exponentially negligible error be absorbed in a lower bound. At an inverse speed that is only
-eventually bounded, a sum of two sequences of rate `⊥` still has rate `⊥`.
+{lean}`(⊥ : EReal)` once the inverse speed is eventually positive. The liminf companion bounds
+$`\liminf \varepsilon \log (a + b)` by the liminf rate of $`a` and the limsup rate of $`b`. It lets
+an exponentially negligible error be absorbed in a lower bound. At an inverse speed that is only
+eventually bounded, a sum of two sequences of rate {lean}`(⊥ : EReal)` still has rate
+{lean}`(⊥ : EReal)`.
 
 These estimates split events into a main part and an error part in the proofs of large deviation
 principles, as in the passage from weak to full principles and in exponential equivalence.
 
 ## Main results
 
-* `TauCeti.ENNReal.limsup_coe_mul_log_const_mul`, `TauCeti.ENNReal.liminf_coe_mul_log_const_mul`:
-  a finite nonzero constant factor does not change the limsup or liminf rate.
-* `TauCeti.ENNReal.limsup_coe_mul_log_add`: the principle of the largest term for two
+* {forward}`TauCeti.ENNReal.limsup_coe_mul_log_const_mul`,
+  {forward}`TauCeti.ENNReal.liminf_coe_mul_log_const_mul`: a finite nonzero constant factor does not
+  change the limsup or liminf rate.
+* {forward}`TauCeti.ENNReal.limsup_coe_mul_log_add`: the principle of the largest term for two
   summands.
-* `TauCeti.ENNReal.liminf_coe_mul_log_add_le`: its liminf companion.
-* `TauCeti.ENNReal.limsup_coe_mul_log_add_eq_bot`: at an eventually bounded inverse speed, a sum of
-  two sequences of rate `⊥` has rate `⊥`.
-* `TauCeti.ENNReal.limsup_coe_mul_log_sum`: the principle for a finite sum.
-* `TauCeti.ENNReal.limsup_coe_inv_sq_mul_log_le_of_le_exp_mul_pow`: at the inverse speed
-  `(n + 1)⁻²`, a geometric factor `Cⁿ⁺¹` does not change the rate of an exponential bound.
+* {forward}`TauCeti.ENNReal.liminf_coe_mul_log_add_le`: its liminf companion.
+* {forward}`TauCeti.ENNReal.limsup_coe_mul_log_add_eq_bot`: at an eventually bounded inverse speed,
+  a sum of two sequences of rate {lean}`(⊥ : EReal)` has rate {lean}`(⊥ : EReal)`.
+* {forward}`TauCeti.ENNReal.limsup_coe_mul_log_sum`: the principle for a finite sum.
+* {forward}`TauCeti.ENNReal.limsup_coe_inv_sq_mul_log_le_of_le_exp_mul_pow`: at the inverse speed
+  $`(n + 1)^{-2}`, a geometric factor $`C^{n+1}` does not change the rate of an exponential bound.
 
 ## References
 
-* A. Dembo, O. Zeitouni, *Large Deviations Techniques and Applications*, 2nd ed., Springer
+* A. Dembo, O. Zeitouni, _Large Deviations Techniques and Applications_, 2nd ed., Springer
   (1998), Lemma 1.2.15.
 -/
 
@@ -59,15 +65,15 @@ namespace TauCeti.ENNReal
 
 variable {ι : Type*} {l : Filter ι} {ε : ι → ℝ≥0}
 
-/-- At an inverse speed tending to `0`, the powers `c ^ ε i` of a finite nonzero `c` tend
-to `1`. -/
+/-- At an inverse speed tending to $`0`, the powers $`c^{\varepsilon} i` of a finite nonzero
+{lean}`c` tend to $`1`. -/
 private theorem tendsto_rpow_coe_nhds_one (hε : Tendsto ε l (𝓝 0)) {c : ℝ≥0∞} (h0 : c ≠ 0)
     (htop : c ≠ ∞) : Tendsto (fun i => c ^ (ε i : ℝ)) l (𝓝 1) := by
   simpa only [Function.comp_def, NNReal.coe_zero, ENNReal.rpow_zero] using
     ((ENNReal.continuous_const_rpow c h0 htop).tendsto 0).comp (NNReal.tendsto_coe.2 hε)
 
-/-- At an inverse speed tending to `0`, a finite nonzero constant factor `c` does not change the
-limsup rate: `limsup ε log (c * u) = limsup ε log u`. -/
+/-- At an inverse speed tending to $`0`, a finite nonzero constant factor {lean}`c` does not change
+the limsup rate: $`\limsup \varepsilon \log (c u) = \limsup \varepsilon \log u`. -/
 theorem limsup_coe_mul_log_const_mul (hε : Tendsto ε l (𝓝 0)) {c : ℝ≥0∞} (h0 : c ≠ 0)
     (htop : c ≠ ∞) (u : ι → ℝ≥0∞) :
     limsup (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (c * u i)) l =
@@ -89,8 +95,8 @@ theorem limsup_coe_mul_log_const_mul (hε : Tendsto ε l (𝓝 0)) {c : ℝ≥0�
       _ ≤ limsup (fun i => u i ^ (ε i : ℝ) * c ^ (ε i : ℝ)) l := ENNReal.le_limsup_mul
       _ = _ := by simp only [mul_comm]
 
-/-- At an inverse speed tending to `0`, a finite nonzero constant factor `c` does not change the
-liminf rate: `liminf ε log (c * u) = liminf ε log u`. -/
+/-- At an inverse speed tending to $`0`, a finite nonzero constant factor {lean}`c` does not change
+the liminf rate: $`\liminf \varepsilon \log (c u) = \liminf \varepsilon \log u`. -/
 theorem liminf_coe_mul_log_const_mul (hε : Tendsto ε l (𝓝 0)) {c : ℝ≥0∞} (h0 : c ≠ 0)
     (htop : c ≠ ∞) (u : ι → ℝ≥0∞) :
     liminf (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (c * u i)) l =
@@ -111,7 +117,7 @@ theorem liminf_coe_mul_log_const_mul (hε : Tendsto ε l (𝓝 0)) {c : ℝ≥0�
           rw [h1.liminf_eq, one_mul]
       _ ≤ _ := ENNReal.le_liminf_mul
 
-/-- **The principle of the largest term.** At an inverse speed tending to `0`, the limsup rate of a
+/-- *The principle of the largest term.* At an inverse speed tending to $`0`, the limsup rate of a
 sum of two nonnegative sequences is the larger of their limsup rates. -/
 theorem limsup_coe_mul_log_add (u v : ι → ℝ≥0∞) (hε : Tendsto ε l (𝓝 0)) :
     limsup (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (u i + v i)) l =
@@ -130,7 +136,7 @@ theorem limsup_coe_mul_log_add (u v : ι → ℝ≥0∞) (hε : Tendsto ε l (�
         (limsup_congr (.of_forall fun i => (coe_mul_log_monotone (ε i)).map_max)).trans
           limsup_max
 
-/-- At an inverse speed tending to `0`, the liminf rate of a sum of two nonnegative sequences is at
+/-- At an inverse speed tending to $`0`, the liminf rate of a sum of two nonnegative sequences is at
 most the larger of the liminf rate of the first and the limsup rate of the second. If the second
 rate is below the first, the second summand does not change the liminf rate. -/
 theorem liminf_coe_mul_log_add_le (u v : ι → ℝ≥0∞) (hε : Tendsto ε l (𝓝 0)) :
@@ -148,8 +154,10 @@ theorem liminf_coe_mul_log_add_le (u v : ι → ℝ≥0∞) (hε : Tendsto ε l 
         liminf_congr (.of_forall fun i => (coe_mul_log_monotone (ε i)).map_max)
     _ ≤ _ := liminf_max_le_max_liminf_limsup _ _
 
-/-- At an eventually bounded inverse speed, the sum of two nonnegative sequences of limsup rate `⊥`
-has limsup rate `⊥`. Unlike `limsup_coe_mul_log_add`, this needs no vanishing inverse speed. -/
+/-- At an eventually bounded inverse speed, the sum of two nonnegative sequences of limsup rate
+{lean}`(⊥ : EReal)` has limsup rate {lean}`(⊥ : EReal)`. Unlike {name}`limsup_coe_mul_log_add`, this
+needs no vanishing inverse speed.
+-/
 theorem limsup_coe_mul_log_add_eq_bot {u v : ι → ℝ≥0∞} (hε : IsBoundedUnder (· ≤ ·) l ε)
     (hu : limsup (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (u i)) l = ⊥)
     (hv : limsup (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (v i)) l = ⊥) :
@@ -176,10 +184,10 @@ theorem limsup_coe_mul_log_add_eq_bot {u v : ι → ℝ≥0∞} (hε : IsBounded
       rw [ENNReal.limsup_const_mul_of_ne_top (ENNReal.rpow_ne_top_of_nonneg B.coe_nonneg
         ENNReal.ofNat_ne_top), hsum.limsup_eq, mul_zero]
 
-/-- **The principle of the largest term** for a finite sum. At an inverse speed tending to `0`,
-the limsup rate of a nonempty finite sum of nonnegative sequences is the largest of their limsup
-rates. The empty sum has rate `⊥` once the inverse speed is eventually positive, which is
-assumed only when `s` is empty. -/
+/-- *The principle of the largest term* for a finite sum. At an inverse speed tending to $`0`, the
+limsup rate of a nonempty finite sum of nonnegative sequences is the largest of their limsup rates.
+The empty sum has rate {lean}`(⊥ : EReal)` once the inverse speed is eventually positive, which is
+assumed only when {lean}`s` is empty. -/
 theorem limsup_coe_mul_log_sum {κ : Type*} (u : κ → ι → ℝ≥0∞) (s : Finset κ)
     (hε : Tendsto ε l (𝓝 0)) (hpos : s = ∅ → ∀ᶠ i in l, 0 < ε i) :
     limsup (fun i => ((ε i : ℝ) : EReal) * ENNReal.log (∑ j ∈ s, u j i)) l =
@@ -200,9 +208,10 @@ theorem limsup_coe_mul_log_sum {κ : Type*} (u : κ → ι → ℝ≥0∞) (s : 
     exact (limsup_coe_mul_log_add _ _ hε).le.trans (sup_le_sup le_rfl ih)
 
 
-/-- **Geometric factors are negligible at quadratic speed.** At the inverse speed `(n + 1)⁻²`,
-a bound `a n ≤ exp ((n + 1)² rₙ) Cⁿ⁺¹` with `rₙ → t` and a real constant `C` gives the limsup
-rate `t`: the factor `Cⁿ⁺¹` only contributes at most `(n + 1)⁻¹ log (|C| + 1)`. -/
+/-- *Geometric factors are negligible at quadratic speed.* At the inverse speed $`(n + 1)^{-2}`, a
+bound $`a n \le \exp ((n + 1)^2 r_n) C^{n+1}` with $`r_n \to t` and a real constant {lean}`C` gives
+the limsup rate {lean}`t`: the factor $`C^{n+1}` only contributes at most
+$`(n + 1)^{-1} \log (|C| + 1)`. -/
 theorem limsup_coe_inv_sq_mul_log_le_of_le_exp_mul_pow {a : ℕ → ℝ≥0∞} {r : ℕ → ℝ} {t C : ℝ}
     (ha : ∀ n, a n ≤ ENNReal.ofReal (Real.exp (((n + 1 : ℕ) : ℝ) ^ 2 * r n) * C ^ (n + 1)))
     (hr : Tendsto r atTop (𝓝 t)) :

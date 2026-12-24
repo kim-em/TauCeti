@@ -11,12 +11,14 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # Mixed derivatives of complex powers of the norm
 
-The homogeneous symbol `x ↦ ‖x‖ ^ z` is smooth away from zero. On pairwise orthogonal
+The homogeneous symbol $`x \mapsto \|x\|^z` is smooth away from zero. On pairwise orthogonal
 directions its iterated derivative has a single term: the coefficient is
-`∏ j < k, (z - 2j)`, the radial factor is `‖x‖ ^ (z - 2k)`, and the remaining factor is the
+$`\prod_{j < k} (z - 2j)`, the radial factor is $`\|x\|^{z - 2k}`, and the remaining factor is the
 product of the inner products with the directions. In particular this computes mixed
 coordinate derivatives with no repeated coordinate.
 
@@ -25,7 +27,7 @@ powers in Fourier multiplier theorems. All derivatives are taken over the real s
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5, Corollary 5.5.11.
 -/
 
@@ -120,7 +122,7 @@ theorem contDiffAt_normCpow (z : ℂ) {x : E} (hx : x ≠ 0) {n : WithTop ℕ∞
       (ofRealCLM.contDiff.comp (contDiff_norm_sq ℝ)).contDiffAt
 
 /-- The derivative of the complex norm power is
-`‖x‖ ^ (z - 2) z ⟪x, ·⟫`, away from zero. -/
+$`\|x\|^{z - 2} z \langle x, \cdot \rangle`, away from zero. -/
 theorem hasFDerivAt_normCpow (z : ℂ) {x : E} (hx : x ≠ 0) :
     HasFDerivAt (normCpow z)
       (normCpow (z - 2) x • z • ofRealCLM.comp (innerSL ℝ x)) x := by
@@ -265,9 +267,9 @@ theorem prod_norm_sub_two_mul_natCast_le (z : ℂ) (k : ℕ) :
     _ ≤ ‖z‖ + ‖(2 : ℂ) * (j : ℕ)‖ := norm_sub_le _ _
     _ = _ := by simp
 
-/-- The coefficient bound `TauCeti.prod_norm_sub_two_mul_natCast_le` with the order replaced
-by any upper bound `d`; this is the form used when the order is the size of a subset of a
-`d`-element set. -/
+/-- The coefficient bound {name}`TauCeti.prod_norm_sub_two_mul_natCast_le` with the order replaced
+by any upper bound {lean}`d`; this is the form used when the order is the size of a subset of a
+{lean}`d`-element set. -/
 theorem prod_norm_sub_two_mul_natCast_le_of_le (z : ℂ) {k d : ℕ} (hkd : k ≤ d) :
     (∏ j : Fin k, ‖z - 2 * (j : ℕ)‖) ≤ (‖z‖ + d - 1) ^ k := by
   refine (prod_norm_sub_two_mul_natCast_le z k).trans ?_
@@ -278,8 +280,8 @@ theorem prod_norm_sub_two_mul_natCast_le_of_le (z : ℂ) {k d : ℕ} (hkd : k �
   gcongr
   linarith [norm_nonneg z]
 
-/-- The coefficient bounds `TauCeti.prod_norm_sub_two_mul_natCast_le`, summed over all subsets
-of a finite type of size `d`, are at most `(‖z‖ + d) ^ d`. -/
+/-- The coefficient bounds {name}`TauCeti.prod_norm_sub_two_mul_natCast_le`, summed over all subsets
+of a finite type of size $`d`, are at most $`(\|z\| + d)^d`. -/
 theorem sum_prod_range_norm_sub_two_mul_le {ι : Type*} [Fintype ι] (z : ℂ) :
     ∑ A : Finset ι, ∏ k ∈ Finset.range A.card, ‖z - 2 * k‖ ≤
       (‖z‖ + Fintype.card ι) ^ Fintype.card ι := by
@@ -294,7 +296,7 @@ theorem sum_prod_range_norm_sub_two_mul_le {ι : Type*} [Fintype ι] (z : ℂ) :
           (Finset.univ : Finset ι)
 
 /-- A polynomial bound for each orthogonal mixed derivative of a homogeneous imaginary
-power, for any order `k ≤ d`. Summing this bound over coordinate subsets gives the
+power, for any order $`k \le d`. Summing this bound over coordinate subsets gives the
 dimension-dependent Mihlin constant. -/
 theorem norm_pow_mul_norm_iteratedFDeriv_normCpow_mul_I_apply_le_pow (s : ℝ) {k d : ℕ}
     (hkd : k ≤ d) (v : Fin k → E) (hv : Pairwise fun i j ↦ ⟪v i, v j⟫ = 0)
@@ -321,8 +323,8 @@ theorem norm_pow_mul_norm_iteratedFDeriv_normCpow_mul_I_apply_comp_le
   simpa only [Function.comp_apply, he.norm_eq_one, Finset.prod_const_one, mul_one] using h
 
 /-- The sum of the homogeneous mixed-derivative bounds over a finite orthonormal family
-is at most `(|s| + d)^d`, where `d` is the size of that family. Each subset is enumerated
-by `Finset.equivFin`. The empty subset contributes the modulus of the symbol itself. -/
+is at most $`(|s| + d)^d`, where $`d` is the size of that family. Each subset is enumerated
+by {name}`Finset.equivFin`. The empty subset contributes the modulus of the symbol itself. -/
 theorem sum_norm_pow_mul_norm_iteratedFDeriv_normCpow_mul_I_apply_le
     {ι : Type*} [Fintype ι]
     (s : ℝ) (e : ι → E) (he : Orthonormal ℝ e) {x : E} (hx : x ≠ 0) :
@@ -362,7 +364,7 @@ theorem mul_deriv_normCpow (z : ℂ) {x : ℝ} (hx : x ≠ 0) :
   simpa only [fderiv_eq_smul_deriv, real_smul] using fderiv_normCpow_apply_self z hx
 
 /-- On the line, the homogeneous imaginary power has the exact Mihlin derivative size
-`|x m'(x)| = |s|` at every nonzero frequency. -/
+$`|x m'(x)| = |s|` at every nonzero frequency. -/
 theorem norm_mul_deriv_normCpow_mul_I (s : ℝ) {x : ℝ} (hx : x ≠ 0) :
     ‖(x : ℂ) * deriv (normCpow (s * I) : ℝ → ℂ) x‖ = |s| := by
   rw [mul_deriv_normCpow _ hx, norm_mul, norm_normCpow _ hx]

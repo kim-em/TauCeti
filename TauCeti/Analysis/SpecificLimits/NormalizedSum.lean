@@ -8,20 +8,23 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial sums against a growing scale
 
-Two elementary estimates for sums weighted by a scale `d`.
+Two elementary estimates for sums weighted by a scale $`d`.
 
-* `TauCeti.tendsto_inv_smul_sum_range_of_summable_norm_div`: if `d` is monotone and tends to
-  infinity and `∑ ‖z k‖ / d k` converges, then `(d n)⁻¹ • ∑ k < n, z k` tends to zero. This is
-  the absolutely convergent case of Kronecker's lemma; it needs no summation by parts, since
-  `‖z k‖ ≤ d n * (‖z k‖ / d k)` for `k ≤ n` once `d k > 0`.
-* `TauCeti.sum_range_indicator_lt_le`: if from the index `N` on each weight `s (k + 1)` is at
-  most `A` times the increment `c (k + 1) - c k` of a sequence of levels `c`, then the sum of
-  the weights whose level lies below `t` is at most a constant plus `A * t`. This is a discrete
-  form of `∫_{c < t} c' = t - c₀`.
+* {forward}`TauCeti.tendsto_inv_smul_sum_range_of_summable_norm_div`: if $`d` is monotone and tends
+  to infinity and $`\sum_k \|z(k)\| / d(k)` converges, then $`d(n)^{-1} \cdot \sum_{k < n} z(k)`
+  tends to zero. This is the absolutely convergent case of Kronecker's lemma; it needs no summation
+  by parts, since $`\|z(k)\| \le d(n) \cdot (\|z(k)\| / d(k))` for $`k \le n` once $`d(k) > 0`.
+* {forward}`TauCeti.sum_range_indicator_lt_le`: if from the index $`N` on each weight $`s(k + 1)` is
+  at most $`A` times the increment $`c(k + 1) - c(k)` of a sequence of levels $`c`, then the sum of
+  the weights whose level lies below $`t` is at most a constant plus $`A \cdot t`. This is a
+  discrete form of $`\int_{c < t} c' = t - c_0`.
 
 These are the two deterministic steps in passing from a bound on the expected sizes of
 discarded tails of truncated random variables to an almost sure bound on their normalized
@@ -30,7 +33,7 @@ logarithm.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th ed. (2019), §2.5 (Kronecker's lemma).
+* R. Durrett, _Probability: Theory and Examples_, 5th ed. (2019), §2.5 (Kronecker's lemma).
 -/
 
 public section
@@ -41,8 +44,9 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If a scale `d` is monotone and tends to infinity, and `∑ ‖z k‖ / d k` converges, then the
-partial sums of `z` are negligible against `d`: `(d n)⁻¹ • ∑ k < n, z k → 0`. -/
+/-- If a scale {lean}`d` is monotone and tends to infinity, and $`\sum_k \|z(k)\| / d(k)` converges,
+then the partial sums of {lean}`z` are negligible against {lean}`d`:
+$`d(n)^{-1} \cdot \sum_{k < n} z(k) \to 0`. -/
 theorem tendsto_inv_smul_sum_range_of_summable_norm_div {z : ℕ → E} {d : ℕ → ℝ}
     (hd : Monotone d) (hd_top : Tendsto d atTop atTop) (hz : Summable fun k ↦ ‖z k‖ / d k) :
     Tendsto (fun n ↦ (d n)⁻¹ • ∑ k ∈ range n, z k) atTop (𝓝 0) := by
@@ -76,10 +80,10 @@ theorem tendsto_inv_smul_sum_range_of_summable_norm_div {z : ℕ → E} {d : ℕ
         hsum.sum_le_tsum _ fun k _ ↦ div_nonneg (norm_nonneg _) (hpos _ (Nat.le_add_left N k)).le
     _ ≤ ε / 2 := htail.le
 
-/-- If from the index `N` on each weight `s (k + 1)` is at most `A` times the increment
-`c (k + 1) - c k` of the levels `c`, with `A ≥ 0` and `c N ≥ 0`, then for `t ≥ 0` the weights
-whose level lies below `t` sum to at most `∑ k ≤ N, |s k| + A * t`, whatever the number of
-terms. -/
+/-- If from the index {lean}`N` on each weight $`s(k + 1)` is at most {lean}`A` times the increment
+$`c(k + 1) - c(k)` of the levels {lean}`c`, with $`A \ge 0` and {lean}`c N ≥ 0`, then for $`t \ge 0`
+the weights whose level lies below {lean}`t` sum to at most {lean}`∑ k ≤ N, |s k| + A * t`, whatever
+the number of terms. -/
 theorem sum_range_indicator_lt_le {s c : ℕ → ℝ} {A t : ℝ} {N : ℕ} (hA : 0 ≤ A)
     (hs : ∀ k ≥ N, s (k + 1) ≤ A * (c (k + 1) - c k)) (hc : 0 ≤ c N) (ht : 0 ≤ t) (n : ℕ) :
     ∑ k ∈ range n, {k | c k < t}.indicator s k ≤ ∑ k ∈ range (N + 1), |s k| + A * t := by

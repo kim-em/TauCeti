@@ -10,24 +10,28 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Calculus.LogDeriv
 import TauCeti.Analysis.Normed.Field.ProdOneSubMul
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros and logarithmic derivatives of weighted Euler factors
 
-For a base `q > 1` and `‖a‖ = 1`, every zero of the factor `1 - a q^(-s)` has real part zero.
-For `q ≥ 2` and `Re s ≥ 1` its logarithmic derivative has norm at most `log q`, and for a natural
-base `N ≠ 1` the reciprocal `(1 - N ^ (-s))⁻¹` differs from `1` by at most `2 * N ^ (-Re s)`;
-this applies the normed-field bound `norm_inv_one_sub_sub_one_le`.
-These estimates control finite Euler corrections uniformly in the character. The unweighted
-factor also has the exact logarithmic derivative `log q / (q ^ s - 1)`; at a real argument
-and a nonnegative real base, its real part is `Real.log q / (q ^ σ - 1)`.
-Multiplying a function by finitely many factors `1 - a p * p ^ (-z)` adds their logarithmic
-derivatives (`Complex.logDeriv_prod_one_sub_mul_cpow_neg_mul`). For `q ≥ 2` and `‖w‖ ≤ 1`, the
-tail `y ∑_{k ≥ n} (w / q) ^ k` of the geometric series that expands the logarithmic derivative
-at `1` of `1 - w q ^ (-s)`, divided by `log q`, is at most `2` in norm when `0 ≤ y ≤ q ^ n`
-(`Complex.norm_mul_pow_div_one_sub_le`).
-Finite products over nonzero natural bases of linear factors `1 - c p * p ^ e(z)` and of
-quadratic factors `1 - a p * p ^ e₁(z) + c p * p ^ e₂(z)` are differentiable when the exponents are.
+For a base $`q > 1` and $`\|a\| = 1`, every zero of the factor $`1 - a q^{-s}` has real part zero.
+For $`q \ge 2` and $`\operatorname{Re} s \ge 1` its logarithmic derivative has norm at most
+$`\log q`, and for a natural base $`N \ne 1` the reciprocal $`(1 - N^{-s})^{-1}` differs from $`1`
+by at most $`2 \cdot N^{-\operatorname{Re} s}`; this applies the normed-field bound
+{name (full := TauCeti.norm_inv_one_sub_sub_one_le)}`norm_inv_one_sub_sub_one_le`. These estimates
+control finite Euler corrections uniformly in the character. The unweighted factor also has the
+exact logarithmic derivative $`\log q / (q^s - 1)`; at a real argument and a nonnegative real base,
+its real part is {forward_lean}`Real.log q / (q ^ σ - 1)`. Multiplying a function by finitely many
+factors $`1 - a(p) \cdot p^{-z}` adds their logarithmic derivatives
+({forward}`Complex.logDeriv_prod_one_sub_mul_cpow_neg_mul`). For $`q \ge 2` and $`\|w\| \le 1`, the
+tail $`y \sum_{k \ge n} (w / q)^k` of the geometric series that expands the logarithmic derivative
+at $`1` of $`1 - w q^{-s}`, divided by $`\log q`, is at most $`2` in norm when $`0 \le y \le q^n`
+({forward}`Complex.norm_mul_pow_div_one_sub_le`). Finite products over nonzero natural bases of
+linear factors $`1 - c(p) \cdot p^e(z)` and of quadratic factors
+$`1 - a(p) \cdot p^e_1(z) + c(p) \cdot p^e_2(z)` are differentiable when the exponents are.
 -/
 
 public section
@@ -36,7 +40,8 @@ open Complex Real
 
 namespace Complex
 
-/-- A weighted exponential Euler factor `z ↦ 1 - a * q ^ (-z)` with `q ≠ 0` is entire. -/
+/-- A weighted exponential Euler factor $`z \mapsto 1 - a \cdot q^{-z}` with $`q \ne 0` is entire.
+-/
 @[fun_prop]
 theorem differentiable_one_sub_mul_cpow_neg {q : ℂ} (hq : q ≠ 0) (a : ℂ) :
     Differentiable ℂ fun z : ℂ ↦ 1 - a * q ^ (-z) := by
@@ -55,7 +60,7 @@ example (a s : ℂ) : logDeriv (fun z : ℂ ↦ 1 - a * (0 : ℂ) ^ (-z)) s = 0 
   simpa only [log_zero, mul_zero, zero_div] using
     logDeriv_one_sub_mul_cpow_neg (q := 0) a s
 
-/-- An unweighted Euler factor has logarithmic derivative `log q / (q ^ s - 1)`,
+/-- An unweighted Euler factor has logarithmic derivative {lean}`log q / (q ^ s - 1)`,
 with total division even when the factor vanishes. -/
 theorem logDeriv_one_sub_cpow_neg (q s : ℂ) :
     logDeriv (fun z : ℂ ↦ 1 - q ^ (-z)) s = log q / (q ^ s - 1) := by
@@ -68,9 +73,9 @@ theorem logDeriv_one_sub_cpow_neg (q s : ℂ) :
   · simp only [hpow, inv_one, sub_self, div_zero]
   · field_simp [cpow_ne_zero_iff.mpr (.inl hq), sub_ne_zero.mpr hpow]
 
-/-- Multiplying a function `f`, differentiable and nonzero at `s`, by finitely many Euler factors
-`1 - a p * p ^ (-z)` over nonzero natural bases `p`, none of which vanishes at `s`, adds their
-logarithmic derivatives at `s` to that of `f`. -/
+/-- Multiplying a function {lean}`f`, differentiable and nonzero at {lean}`s`, by finitely many
+Euler factors $`1 - a(p) \cdot p^{-z}` over nonzero natural bases $`p`, none of which vanishes at
+{lean}`s`, adds their logarithmic derivatives at {lean}`s` to that of {lean}`f`. -/
 theorem logDeriv_prod_one_sub_mul_cpow_neg_mul {S : Finset ℕ} (hS : ∀ p ∈ S, p ≠ 0)
     (a : ℕ → ℂ) {f : ℂ → ℂ} {s : ℂ} (hP : ∏ p ∈ S, (1 - a p * (p : ℂ) ^ (-s)) ≠ 0)
     (hf : f s ≠ 0) (hdf : DifferentiableAt ℂ f s) :
@@ -84,7 +89,7 @@ theorem logDeriv_prod_one_sub_mul_cpow_neg_mul {S : Finset ℕ} (hS : ∀ p ∈ 
     logDeriv_prod (fun p hp ↦ Finset.prod_ne_zero_iff.mp hP p hp) fun p hp ↦ hdg p hp s]
 
 /-- At a real argument, an unweighted Euler factor with nonnegative real base has the real
-logarithmic derivative `log q / (q ^ σ - 1)`, with total division. -/
+logarithmic derivative $`\log q / (q^{\sigma} - 1)`, with total division. -/
 theorem re_logDeriv_one_sub_ofReal_cpow_neg {q : ℝ} (hq : 0 ≤ q) (σ : ℝ) :
     (logDeriv (fun z : ℂ ↦ 1 - (q : ℂ) ^ (-z)) (σ : ℂ)).re =
       Real.log q / (q ^ σ - 1) := by
@@ -133,8 +138,8 @@ theorem norm_logDeriv_one_sub_mul_ofReal_cpow_neg_le {q : ℝ} (hq : 2 ≤ q)
   nlinarith [mul_le_mul_of_nonneg_right hterm hlog0,
     mul_le_mul_of_nonneg_left hden hlog0]
 
-/-- For a real `q ≥ 2`, `‖w‖ ≤ 1` and `0 ≤ y ≤ q ^ n`, the tail
-`y (w / q) ^ n / (1 - w / q)` of `y` times the geometric series of `w / q` is at most `2`
+/-- For a real $`q \ge 2`, $`\|w\| \le 1` and $`0 \le y \le q^n`, the tail
+$`y (w / q)^n / (1 - w / q)` of {lean}`y` times the geometric series of $`w / q` is at most $`2`
 in norm. -/
 theorem norm_mul_pow_div_one_sub_le {q : ℝ} (hq : 2 ≤ q) {w : ℂ} (hw : ‖w‖ ≤ 1) {y : ℝ}
     (hy : 0 ≤ y) {n : ℕ} (hyn : y ≤ q ^ n) :
@@ -155,9 +160,9 @@ theorem norm_mul_pow_div_one_sub_le {q : ℝ} (hq : 2 ≤ q) {w : ℂ} (hw : ‖
     _ = 1 := by rw [← mul_pow, mul_one_div_cancel hq0.ne', one_pow]
     _ ≤ 2 * ‖1 - w / (q : ℂ)‖ := by linarith
 
-/-- For a natural base `N ≠ 1` and real part at least one, the reciprocal Euler factor
-`(1 - N ^ (-s))⁻¹` differs from `1` by at most `2 * N ^ (-Re s)`. The base `N = 0` is allowed:
-then `0 ^ (-s) = 0` and both sides vanish. -/
+/-- For a natural base $`N \ne 1` and real part at least one, the reciprocal Euler factor
+$`(1 - N^{-s})^{-1}` differs from $`1` by at most $`2 \cdot N^{-\operatorname{Re} s}`. The base
+$`N = 0` is allowed: then $`0^{-s} = 0` and both sides vanish. -/
 theorem norm_inv_one_sub_natCast_cpow_neg_sub_one_le {N : ℕ} (hN : N ≠ 1) {s : ℂ}
     (hs : 1 ≤ s.re) : ‖(1 - (N : ℂ) ^ (-s))⁻¹ - 1‖ ≤ 2 * (N : ℝ) ^ (-s.re) := by
   have hnorm : ‖(N : ℂ) ^ (-s)‖ = (N : ℝ) ^ (-s.re) :=
@@ -170,8 +175,9 @@ theorem norm_inv_one_sub_natCast_cpow_neg_sub_one_le {N : ℕ} (hN : N ≠ 1) {s
     norm_num
   exact Real.rpow_neg_le_half (by norm_cast; omega) hs
 
-/-- A finite product, over nonzero natural bases in `S`, of linear Euler factors
-`1 - c p * p ^ e(z)` is differentiable at `s` when the exponent `e` is differentiable there. -/
+/-- A finite product, over nonzero natural bases in {lean}`S`, of linear Euler factors
+$`1 - c(p) \cdot p^e(z)` is differentiable at {lean}`s` when the exponent {lean}`e` is
+differentiable there. -/
 theorem differentiableAt_prod_one_sub_mul_cpow (S : Finset ℕ) (hS : ∀ p ∈ S, p ≠ 0)
     (c : ℕ → ℂ) {e : ℂ → ℂ} {s : ℂ} (he : DifferentiableAt ℂ e s) :
     DifferentiableAt ℂ (fun z ↦ ∏ p ∈ S, (1 - c p * (p : ℂ) ^ e z)) s :=
@@ -179,9 +185,9 @@ theorem differentiableAt_prod_one_sub_mul_cpow (S : Finset ℕ) (hS : ∀ p ∈ 
     have : NeZero (p : ℂ) := ⟨Nat.cast_ne_zero.mpr (hS p hp)⟩
     fun_prop
 
-/-- A finite product, over nonzero natural bases in `S`, of quadratic Euler factors
-`1 - a p * p ^ e₁(z) + c p * p ^ e₂(z)` is differentiable at `s`
-when the exponents `e₁`, `e₂` are differentiable there. -/
+/-- A finite product, over nonzero natural bases in {lean}`S`, of quadratic Euler factors
+$`1 - a(p) \cdot p^e_1(z) + c(p) \cdot p^e_2(z)` is differentiable at {lean}`s`
+when the exponents {lean}`e₁`, {lean}`e₂` are differentiable there. -/
 theorem differentiableAt_prod_one_sub_mul_cpow_add_mul_cpow (S : Finset ℕ)
     (hS : ∀ p ∈ S, p ≠ 0) (a c : ℕ → ℂ) {e₁ e₂ : ℂ → ℂ} {s : ℂ}
     (he₁ : DifferentiableAt ℂ e₁ s) (he₂ : DifferentiableAt ℂ e₂ s) :

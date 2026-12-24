@@ -12,55 +12,75 @@ public import TauCeti.Analysis.InnerProductSpace.Positive.VectorFunctional
 public import TauCeti.Analysis.StarAlgebra.GNS.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.Normed.Operator.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded GNS operators and Hilbert-space completions
 
-Given a positive linear functional `φ : StarPositiveFunctional A` on a complex star algebra `A`,
-the algebraic GNS quotient `φ.GNS` is an inner product space carrying left multiplication
-`φ.leftMul a : Module.End ℂ φ.GNS`, which need not be bounded. Completing `φ.GNS` produces the
-Hilbert space `φ.HilbertGNS := UniformSpace.Completion φ.GNS` together with the dense class map
-`φ.hilbertClassMap : A →ₗ[ℂ] φ.HilbertGNS`.
+Given a positive linear functional `φ : StarPositiveFunctional A` on a complex star algebra $`A`,
+the algebraic GNS quotient {name}`TauCeti.StarPositiveFunctional.GNS` φ is an inner product space
+carrying left multiplication {name}`TauCeti.StarPositiveFunctional.leftMul` φ $`a`, an element of
+{name}`Module.End` over ℂ of {name}`TauCeti.StarPositiveFunctional.GNS` φ, which need not be
+bounded. Completing {name}`TauCeti.StarPositiveFunctional.GNS` φ produces the Hilbert space
+{forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ, defined as the
+{name}`UniformSpace.Completion` of {name}`TauCeti.StarPositiveFunctional.GNS` φ together with the
+dense class map `φ.hilbertClassMap : A →ₗ[ℂ] φ.HilbertGNS`.
 
-For `a : A` and `R ≥ 0`, left multiplication `φ.leftMul a` is bounded by `R` on `φ.GNS` if and only
-if the quadratic-form inequality
-`φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b)`
-holds for every `b : A`. Because `φ.leftMul (star a)` is the formal adjoint of `φ.leftMul a` on
-`φ.GNS`, Cauchy–Schwarz shows that this bound is equivalent to the symmetric inequality for
-`star a`: boundedness of `φ.leftMul a` implies boundedness of `φ.leftMul (star a)` with the same
-norm bound. Extending `φ.leftMulCLM ha` to the completion produces `φ.hilbertLeftMul ha`, an
-operator on `φ.HilbertGNS` of the same norm whose Hilbert-space adjoint is `φ.hilbertLeftMul` for
-`star a`.
+For $`a : A` and $`R \ge 0`, left multiplication {name}`TauCeti.StarPositiveFunctional.leftMul` φ
+$`a` is bounded by $`R` on {name}`TauCeti.StarPositiveFunctional.GNS` φ if and only if the
+quadratic-form inequality
+$`\varphi(\operatorname{star}(b) \cdot \operatorname{star}(a) \cdot a \cdot b) \le R^2 \cdot \varphi(\operatorname{star}(b) \cdot b)`
+holds for every $`b : A`. Because {name}`TauCeti.StarPositiveFunctional.leftMul` φ
+$`\operatorname{star}(a)` is the formal adjoint of {name}`TauCeti.StarPositiveFunctional.leftMul` φ
+$`a` on {name}`TauCeti.StarPositiveFunctional.GNS` φ, Cauchy–Schwarz shows that this bound is
+equivalent to the symmetric inequality for $`\operatorname{star}(a)`: boundedness of
+{name}`TauCeti.StarPositiveFunctional.leftMul` φ $`a` implies boundedness of
+{name}`TauCeti.StarPositiveFunctional.leftMul` φ $`\operatorname{star}(a)` with the same norm bound.
+Extending {forward}`TauCeti.StarPositiveFunctional.leftMulCLM` φ ha to the completion produces
+{forward}`TauCeti.StarPositiveFunctional.hilbertLeftMul` φ ha, an operator on
+{forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ of the same norm whose Hilbert-space adjoint
+is {forward}`TauCeti.StarPositiveFunctional.hilbertLeftMul` φ for $`\operatorname{star}(a)`.
 
-When `A` is unital, the elements `a : A` with `Continuous (φ.leftMul a)` form a unital star
-subalgebra `φ.boundedSubalgebra : StarSubalgebra ℂ A` with a canonical `⋆`-representation in the
-C⋆-algebra `φ.HilbertGNS →L[ℂ] φ.HilbertGNS`. Whenever a star-generating set of `A` acts boundedly,
-`φ.boundedSubalgebra = ⊤` and `φ` is realized as the vector functional
-`φ.hilbertPositiveLinearMap` at `φ.hilbertCyclicVector` (a unit vector when `φ 1 = 1`). The space
-`φ.HilbertGNS` is zero exactly when `φ 1 = 0` (`subsingleton_hilbertGNS_iff`). Conversely,
-any realization of `φ` through a `⋆`-homomorphism into a C⋆-algebra satisfies the quadratic-form
-bound with `R = ‖f a‖`.
+When $`A` is unital, the elements $`a : A` with {name}`Continuous` left multiplication
+{name}`TauCeti.StarPositiveFunctional.leftMul` φ $`a` form a unital star subalgebra
+{forward}`TauCeti.StarPositiveFunctional.boundedSubalgebra` φ, a {name}`StarSubalgebra` over ℂ of
+$`A` with a canonical $`\star`-representation in the C⋆-algebra `φ.HilbertGNS →L[ℂ] φ.HilbertGNS`.
+Whenever a star-generating set of $`A` acts boundedly,
+{forward}`TauCeti.StarPositiveFunctional.boundedSubalgebra` φ $`= \top` and $`\varphi` is realized
+as the vector functional {forward}`TauCeti.StarPositiveFunctional.hilbertPositiveLinearMap` φ at
+{forward}`TauCeti.StarPositiveFunctional.hilbertCyclicVector` φ (a unit vector when
+$`\varphi 1 = 1`). The space {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ is zero exactly
+when $`\varphi 1 = 0`
+({forward (full := TauCeti.StarPositiveFunctional.subsingleton_hilbertGNS_iff)}`subsingleton_hilbertGNS_iff`).
+Conversely, any realization of $`\varphi` through a $`\star`-homomorphism into a C⋆-algebra
+satisfies the quadratic-form bound with $`R = \|f a\|`.
 
 ## Main definitions
 
-* `TauCeti.StarPositiveFunctional.HilbertGNS`: the Hilbert-space completion of `φ.GNS`.
-* `TauCeti.StarPositiveFunctional.hilbertClassMap`: the dense linear class map
-  `A →ₗ[ℂ] φ.HilbertGNS`.
-* `TauCeti.StarPositiveFunctional.leftMulCLM`, `TauCeti.StarPositiveFunctional.hilbertLeftMul`:
-  bounded left multiplication on `φ.GNS` and on `φ.HilbertGNS`.
-* `TauCeti.StarPositiveFunctional.hilbertCyclicVector`,
-  `TauCeti.StarPositiveFunctional.hilbertPositiveLinearMap`: the cyclic vector in `φ.HilbertGNS`
-  and its positive vector functional on `φ.HilbertGNS →L[ℂ] φ.HilbertGNS`.
-* `TauCeti.StarPositiveFunctional.boundedSubalgebra`,
-  `TauCeti.StarPositiveFunctional.boundedSubalgebraRepresentation`,
-  `TauCeti.StarPositiveFunctional.boundedRepresentation`: the `⋆`-subalgebra of boundedly acting
-  elements and its Hilbert-space `⋆`-representation.
+* {forward}`TauCeti.StarPositiveFunctional.HilbertGNS`: the Hilbert-space completion of
+  {name}`TauCeti.StarPositiveFunctional.GNS` φ.
+* {forward}`TauCeti.StarPositiveFunctional.hilbertClassMap`: the dense linear class map
+  from $`A` to {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ, linear over ℂ.
+* {forward}`TauCeti.StarPositiveFunctional.leftMulCLM`,
+  {forward}`TauCeti.StarPositiveFunctional.hilbertLeftMul`: bounded left multiplication on
+  {name}`TauCeti.StarPositiveFunctional.GNS` φ and on
+  {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ.
+* {forward}`TauCeti.StarPositiveFunctional.hilbertCyclicVector`,
+  {forward}`TauCeti.StarPositiveFunctional.hilbertPositiveLinearMap`: the cyclic vector in
+  {forward}`TauCeti.StarPositiveFunctional.HilbertGNS` φ and its positive vector functional on
+  `φ.HilbertGNS →L[ℂ] φ.HilbertGNS`.
+* {forward}`TauCeti.StarPositiveFunctional.boundedSubalgebra`,
+  {forward}`TauCeti.StarPositiveFunctional.boundedSubalgebraRepresentation`,
+  {forward}`TauCeti.StarPositiveFunctional.boundedRepresentation`: the $`\star`-subalgebra of
+  boundedly acting elements and its Hilbert-space $`\star`-representation.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 4.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
-* K. Schmüdgen, *Unbounded Operator Algebras and Representation Theory*, §8.6.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 4.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
+* K. Schmüdgen, _Unbounded Operator Algebras and Representation Theory_, §8.6.
 -/
 
 public section
@@ -79,7 +99,7 @@ section NonUnital
 variable {A : Type*} [NonUnitalRing A] [Module ℂ A] [StarRing A] [StarModule ℂ A]
   [IsScalarTower ℂ A A] (φ : StarPositiveFunctional A)
 
-/-- The Hilbert-space completion of the algebraic GNS inner product space `φ.GNS`. -/
+/-- The Hilbert-space completion of the algebraic GNS inner product space {lean}`φ.GNS`. -/
 abbrev HilbertGNS : Type _ := Completion φ.GNS
 
 /-- The canonical linear map sending an algebra element to its class in the completed GNS Hilbert
@@ -100,8 +120,8 @@ theorem denseRange_hilbertClassMap : DenseRange φ.hilbertClassMap := by
   exact Completion.denseRange_coe.comp φ.classMap_surjective.denseRange
     (Completion.continuous_coe φ.GNS)
 
-/-- Continuous linear maps out of `φ.HilbertGNS` into a Hausdorff space are determined by their
-values on algebra classes. -/
+/-- Continuous linear maps out of {lean}`φ.HilbertGNS` into a Hausdorff space are determined by
+their values on algebra classes. -/
 theorem hilbertClassMap_clm_ext {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
     [T2Space E] {f g : φ.HilbertGNS →L[ℂ] E}
     (h : ∀ a, f (φ.hilbertClassMap a) = g (φ.hilbertClassMap a)) : f = g :=
@@ -129,7 +149,7 @@ theorem hilbertClassMap_eq_zero_iff (a : A) :
     φ.classMap_eq_zero_iff]
 
 omit [StarModule ℂ A] [IsScalarTower ℂ A A] in
-/-- Both sides of `φ (star b * star a * a * b) ≤ (r : ℂ) * φ (star b * b)` are real, so the
+/-- Both sides of {lean}`φ (star b * star a * a * b) ≤ (r : ℂ) * φ (star b * b)` are real, so the
 inequality is the one between their real parts. -/
 theorem apply_star_mul_star_mul_mul_le_iff_re (a b : A) (r : ℝ) :
     φ (star b * star a * a * b) ≤ (r : ℂ) * φ (star b * b) ↔
@@ -138,8 +158,8 @@ theorem apply_star_mul_star_mul_mul_le_iff_re (a b : A) (r : ℝ) :
     simpa [mul_assoc] using φ.im_apply_star_mul_self (a * b)
   simp [Complex.le_def, him, φ.im_apply_star_mul_self]
 
-/-- The quadratic-form inequality `φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b)` is
-the squared GNS norm bound for `φ.leftMul a` at `φ.classMap b`. -/
+/-- The quadratic-form inequality {lean}`φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b)`
+is the squared GNS norm bound for {lean}`φ.leftMul a` at {lean}`φ.classMap b`. -/
 theorem apply_star_mul_self_le_iff_norm_leftMul_sq_le (a b : A) (R : ℝ) :
     φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b) ↔
       ‖φ.leftMul a (φ.classMap b)‖ ^ 2 ≤ R ^ 2 * ‖φ.classMap b‖ ^ 2 := by
@@ -147,8 +167,10 @@ theorem apply_star_mul_self_le_iff_norm_leftMul_sq_le (a b : A) (R : ℝ) :
     simpa [mul_assoc] using φ.norm_classMap_sq (a * b)
   rw [← Complex.ofReal_pow, φ.apply_star_mul_star_mul_mul_le_iff_re, hre₁, φ.norm_classMap_sq b]
 
-/-- For `R ≥ 0`, left multiplication by `a` on `φ.GNS` is bounded by `R` if and only if
-`φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b)` for all `b : A`. -/
+/-- For $`R \ge 0`, left multiplication by {lean}`a` on {lean}`φ.GNS` is bounded by {lean}`R` if and
+only if
+$`\varphi(\operatorname{star}(b) \cdot \operatorname{star}(a) \cdot a \cdot b) \le R^2 \cdot \varphi(\operatorname{star}(b) \cdot b)`
+for all $`b : A`. -/
 theorem forall_norm_leftMul_le_iff {a : A} {R : ℝ} (hR : 0 ≤ R) :
     (∀ x : φ.GNS, ‖φ.leftMul a x‖ ≤ R * ‖x‖) ↔
       ∀ b : A, φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b) := by
@@ -157,8 +179,9 @@ theorem forall_norm_leftMul_le_iff {a : A} {R : ℝ} (hR : 0 ≤ R) :
   rw [φ.apply_star_mul_self_le_iff_norm_leftMul_sq_le, ← mul_pow,
     sq_le_sq₀ (norm_nonneg _) (mul_nonneg hR (norm_nonneg _))]
 
-/-- Boundedness of `φ.leftMul a` by `R` on `φ.GNS` is symmetric under passing to `star a`, because
-`φ.leftMul (star a)` is the formal adjoint of `φ.leftMul a` on `φ.GNS`. -/
+/-- Boundedness of {lean}`φ.leftMul a` by {lean}`R` on {lean}`φ.GNS` is symmetric under passing to
+{lean}`star a`, because {lean}`φ.leftMul (star a)` is the formal adjoint of {lean}`φ.leftMul a` on
+{lean}`φ.GNS`. -/
 theorem forall_norm_leftMul_star_le_iff (a : A) (R : ℝ) :
     (∀ x : φ.GNS, ‖φ.leftMul (star a) x‖ ≤ R * ‖x‖) ↔
       ∀ x : φ.GNS, ‖φ.leftMul a x‖ ≤ R * ‖x‖ := by
@@ -179,7 +202,7 @@ theorem forall_norm_leftMul_star_le_iff (a : A) (R : ℝ) :
         _ = R * ‖y‖ * ‖z‖ := by ring
     nlinarith
 
-/-- The quadratic-form bound for `star a` is equivalent to the same bound for `a`. -/
+/-- The quadratic-form bound for {lean}`star a` is equivalent to the same bound for {lean}`a`. -/
 theorem forall_apply_star_mul_self_star_le_iff (a : A) (R : ℝ) :
     (∀ b : A, φ (star b * a * star a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b)) ↔
       ∀ b : A, φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b) := by
@@ -191,8 +214,10 @@ theorem forall_apply_star_mul_self_star_le_iff (a : A) (R : ℝ) :
   rw [hRsq] at h2
   exact h1.symm.trans ((φ.forall_norm_leftMul_star_le_iff a |R|).trans h2)
 
-/-- Left multiplication by `a` on `φ.GNS` is continuous if and only if some `R ≥ 0` bounds all
-quadratic pairings `φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b)`. -/
+/-- Left multiplication by {lean}`a` on {lean}`φ.GNS` is continuous if and only if some $`R \ge 0`
+bounds all quadratic pairings
+$`\varphi(\operatorname{star}(b) \cdot \operatorname{star}(a) \cdot a \cdot b) \le R^2 \cdot \varphi(\operatorname{star}(b) \cdot b)`.
+-/
 theorem continuous_leftMul_iff (a : A) :
     Continuous (φ.leftMul a) ↔
       ∃ R : ℝ, 0 ≤ R ∧ ∀ b : A, φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b) := by
@@ -204,13 +229,14 @@ theorem continuous_leftMul_iff (a : A) :
     exact ((φ.leftMul a).mkContinuousOfExistsBound
       ⟨R, (φ.forall_norm_leftMul_le_iff hR).mpr hbound⟩).continuous
 
-/-- Continuity of `φ.leftMul (star a)` is equivalent to continuity of `φ.leftMul a`. -/
+/-- Continuity of {lean}`φ.leftMul (star a)` is equivalent to continuity of {lean}`φ.leftMul a`. -/
 @[simp]
 theorem continuous_leftMul_star_iff (a : A) :
     Continuous (φ.leftMul (star a)) ↔ Continuous (φ.leftMul a) := by
   simp_rw [φ.continuous_leftMul_iff, star_star, φ.forall_apply_star_mul_self_star_le_iff]
 
-/-- Bounded left multiplication on the algebraic GNS space `φ.GNS` as a continuous linear map. -/
+/-- Bounded left multiplication on the algebraic GNS space {lean}`φ.GNS` as a continuous linear map.
+-/
 def leftMulCLM {a : A} (ha : Continuous (φ.leftMul a)) : φ.GNS →L[ℂ] φ.GNS :=
   ⟨φ.leftMul a, ha⟩
 
@@ -230,7 +256,7 @@ theorem norm_leftMulCLM_le_iff {a : A} (ha : Continuous (φ.leftMul a)) {R : ℝ
   ((φ.leftMulCLM ha).opNorm_le_iff hR).trans (φ.forall_norm_leftMul_le_iff hR)
 
 /-- Bounded left multiplication extended by continuity to the completed GNS Hilbert space
-`φ.HilbertGNS`. -/
+{lean}`φ.HilbertGNS`. -/
 def hilbertLeftMul {a : A} (ha : Continuous (φ.leftMul a)) : φ.HilbertGNS →L[ℂ] φ.HilbertGNS :=
   (φ.leftMulCLM ha).completion
 
@@ -249,14 +275,16 @@ theorem norm_hilbertLeftMul {a : A} (ha : Continuous (φ.leftMul a)) :
     ‖φ.hilbertLeftMul ha‖ = ‖φ.leftMulCLM ha‖ := by
   rw [hilbertLeftMul, ContinuousLinearMap.norm_completion]
 
-/-- For `R ≥ 0`, the operator norm of `φ.hilbertLeftMul ha` is at most `R` if and only if
-`φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b)` for all `b : A`. -/
+/-- For $`R \ge 0`, the operator norm of {lean}`φ.hilbertLeftMul ha` is at most {lean}`R` if and
+only if
+$`\varphi(\operatorname{star}(b) \cdot \operatorname{star}(a) \cdot a \cdot b) \le R^2 \cdot \varphi(\operatorname{star}(b) \cdot b)`
+for all $`b : A`. -/
 theorem norm_hilbertLeftMul_le_iff {a : A} (ha : Continuous (φ.leftMul a)) {R : ℝ} (hR : 0 ≤ R) :
     ‖φ.hilbertLeftMul ha‖ ≤ R ↔
       ∀ b : A, φ (star b * star a * a * b) ≤ (R : ℂ) ^ 2 * φ (star b * b) := by
   rw [φ.norm_hilbertLeftMul, φ.norm_leftMulCLM_le_iff ha hR]
 
-/-- Left multiplication on `φ.HilbertGNS` respects inner products with `star a`. -/
+/-- Left multiplication on {lean}`φ.HilbertGNS` respects inner products with {lean}`star a`. -/
 theorem inner_hilbertLeftMul {a : A} (ha : Continuous (φ.leftMul a)) (x y : φ.HilbertGNS) :
     ⟪φ.hilbertLeftMul ha x, y⟫_ℂ =
       ⟪x, φ.hilbertLeftMul ((φ.continuous_leftMul_star_iff a).mpr ha) y⟫_ℂ := by
@@ -264,15 +292,16 @@ theorem inner_hilbertLeftMul {a : A} (ha : Continuous (φ.leftMul a)) (x y : φ.
   | hp => exact isClosed_eq (by fun_prop) (by fun_prop)
   | ih x y => simp [φ.inner_leftMul]
 
-/-- The Hilbert-space adjoint of `φ.hilbertLeftMul ha` is `φ.hilbertLeftMul` for `star a`. -/
+/-- The Hilbert-space adjoint of {lean}`φ.hilbertLeftMul ha` is {lean}`φ.hilbertLeftMul` for
+{lean}`star a`. -/
 @[simp]
 theorem adjoint_hilbertLeftMul {a : A} (ha : Continuous (φ.leftMul a)) :
     (φ.hilbertLeftMul ha)† = φ.hilbertLeftMul ((φ.continuous_leftMul_star_iff a).mpr ha) :=
   ((ContinuousLinearMap.eq_adjoint_iff _ _).mpr fun x y => by
     rw [← inner_conj_symm, ← inner_conj_symm x, φ.inner_hilbertLeftMul ha y x]).symm
 
-/-- The C⋆-involution on `φ.HilbertGNS →L[ℂ] φ.HilbertGNS` sends `φ.hilbertLeftMul ha` to
-`φ.hilbertLeftMul` for `star a`. -/
+/-- The C⋆-involution on {lean}`φ.HilbertGNS →L[ℂ] φ.HilbertGNS` sends {lean}`φ.hilbertLeftMul ha`
+to {lean}`φ.hilbertLeftMul` for {lean}`star a`. -/
 @[simp]
 theorem star_hilbertLeftMul {a : A} (ha : Continuous (φ.leftMul a)) :
     star (φ.hilbertLeftMul ha) = φ.hilbertLeftMul ((φ.continuous_leftMul_star_iff a).mpr ha) := by
@@ -329,8 +358,9 @@ theorem hilbertLeftMul_mul {a b : A} (ha : Continuous (φ.leftMul a))
 
 end NonUnital
 
-/-- Any realization of `φ` through a `⋆`-homomorphism `f` into a C⋆-algebra `C` with a positive
-functional `ω` forces the quadratic-form bound with constant `R` whenever `‖f a‖ ≤ R`. -/
+/-- Any realization of {lean}`φ` through a $`\star`-homomorphism {lean}`f` into a C⋆-algebra
+{lean}`C` with a positive functional {lean}`ω` forces the quadratic-form bound with constant
+{lean}`R` whenever {lean}`‖f a‖ ≤ R`. -/
 theorem apply_star_mul_self_le_of_cstar {A C : Type*} [NonUnitalRing A] [Module ℂ A] [StarRing A]
     [NonUnitalCStarAlgebra C] [PartialOrder C] [StarOrderedRing C] (φ : StarPositiveFunctional A)
     (ω : C →ₚ[ℂ] ℂ) {F : Type*} [FunLike F A C] [NonUnitalAlgHomClass F ℂ A C]
@@ -406,7 +436,7 @@ theorem hilbertLeftMul_algebraMap (r : ℂ) :
       algebraMap ℂ (φ.HilbertGNS →L[ℂ] φ.HilbertGNS) r :=
   φ.hilbertClassMap_clm_ext fun b => by simp [Algebra.algebraMap_eq_smul_one]
 
-/-- The canonical cyclic vector in the completed GNS Hilbert space: the class of `1`. -/
+/-- The canonical cyclic vector in the completed GNS Hilbert space: the class of $`1`. -/
 def hilbertCyclicVector : φ.HilbertGNS :=
   (φ.cyclicVector : φ.HilbertGNS)
 
@@ -447,7 +477,7 @@ theorem norm_hilbertCyclicVector (hφ : φ 1 = 1) : ‖φ.hilbertCyclicVector‖
   rw [φ.norm_hilbertCyclicVector_eq, φ.norm_cyclicVector hφ]
 
 /-- The completed GNS space of a positive functional on a unital star algebra is zero exactly when
-the functional vanishes at `1`, that is, when it is the zero functional. -/
+the functional vanishes at $`1`, that is, when it is the zero functional. -/
 theorem subsingleton_hilbertGNS_iff : Subsingleton φ.HilbertGNS ↔ φ 1 = 0 := by
   constructor
   · intro h
@@ -462,9 +492,10 @@ theorem subsingleton_hilbertGNS_iff : Subsingleton φ.HilbertGNS ↔ φ 1 = 0 :=
       fun a => ?_
     rw [φ.hilbertClassMap_eq_zero_iff, φ.apply_eq_zero_of_apply_one_eq_zero hφ]
 
-/-- The vector functional `T ↦ ⟪φ.hilbertCyclicVector, T φ.hilbertCyclicVector⟫_ℂ` on bounded
-operators of the completed GNS Hilbert space, as a `PositiveLinearMap`. When `φ 1 = 1`, it is a
-state on the C⋆-algebra `φ.HilbertGNS →L[ℂ] φ.HilbertGNS`. -/
+/-- The vector functional
+{lean}`fun T : φ.HilbertGNS →L[ℂ] φ.HilbertGNS => ⟪φ.hilbertCyclicVector, T φ.hilbertCyclicVector⟫_ℂ`
+on bounded operators of the completed GNS Hilbert space, as a {name}`PositiveLinearMap`. When
+{lean}`φ 1 = 1`, it is a state on the C⋆-algebra {lean}`φ.HilbertGNS →L[ℂ] φ.HilbertGNS`. -/
 def hilbertPositiveLinearMap : (φ.HilbertGNS →L[ℂ] φ.HilbertGNS) →ₚ[ℂ] ℂ :=
   ContinuousLinearMap.innerPositiveLinearMap ℂ φ.hilbertCyclicVector
 
@@ -485,7 +516,7 @@ theorem hilbertPositiveLinearMap_hilbertLeftMul {a : A} (ha : Continuous (φ.lef
     φ.hilbertPositiveLinearMap (φ.hilbertLeftMul ha) = φ a := by
   simp
 
-/-- The unital star subalgebra of elements `a : A` whose GNS left multiplication is continuous. -/
+/-- The unital star subalgebra of elements $`a : A` whose GNS left multiplication is continuous. -/
 def boundedSubalgebra : StarSubalgebra ℂ A where
   carrier := {a : A | Continuous (φ.leftMul a)}
   mul_mem' := φ.continuous_leftMul_mul
@@ -500,8 +531,8 @@ theorem mem_boundedSubalgebra {a : A} :
     a ∈ φ.boundedSubalgebra ↔ Continuous (φ.leftMul a) := by
   rfl
 
-/-- The canonical `⋆`-representation of `φ.boundedSubalgebra` by bounded operators on the completed
-GNS Hilbert space `φ.HilbertGNS`. -/
+/-- The canonical $`\star`-representation of {lean}`φ.boundedSubalgebra` by bounded operators on the
+completed GNS Hilbert space {lean}`φ.HilbertGNS`. -/
 def boundedSubalgebraRepresentation :
     φ.boundedSubalgebra →⋆ₐ[ℂ] (φ.HilbertGNS →L[ℂ] φ.HilbertGNS) where
   toFun x := φ.hilbertLeftMul (φ.mem_boundedSubalgebra.mp x.property)
@@ -520,8 +551,8 @@ theorem boundedSubalgebraRepresentation_apply (x : φ.boundedSubalgebra) :
         :=
   (rfl)
 
-/-- If every element of a star-generating set acts boundedly on `φ.GNS`, then every element of `A`
-acts boundedly. -/
+/-- If every element of a star-generating set acts boundedly on {lean}`φ.GNS`, then every element of
+{lean}`A` acts boundedly. -/
 theorem boundedSubalgebra_eq_top_of_adjoin_eq_top {s : Set A}
     (hs : StarAlgebra.adjoin ℂ s = ⊤) (hb : ∀ a ∈ s, Continuous (φ.leftMul a)) :
     φ.boundedSubalgebra = ⊤ :=
@@ -531,8 +562,9 @@ theorem continuous_leftMul_of_adjoin_eq_top {s : Set A} (hs : StarAlgebra.adjoin
     (hb : ∀ a ∈ s, Continuous (φ.leftMul a)) (a : A) : Continuous (φ.leftMul a) :=
   φ.mem_boundedSubalgebra.mp <| (φ.boundedSubalgebra_eq_top_of_adjoin_eq_top hs hb).symm ▸ trivial
 
-/-- When every element of `A` acts continuously on `φ.GNS`, left multiplication extends to a global
-unital `⋆`-representation of `A` in the C⋆-algebra `φ.HilbertGNS →L[ℂ] φ.HilbertGNS`. -/
+/-- When every element of {lean}`A` acts continuously on {lean}`φ.GNS`, left multiplication extends
+to a global unital $`\star`-representation of {lean}`A` in the C⋆-algebra
+{lean}`φ.HilbertGNS →L[ℂ] φ.HilbertGNS`. -/
 def boundedRepresentation (hA : ∀ a : A, Continuous (φ.leftMul a)) :
     A →⋆ₐ[ℂ] (φ.HilbertGNS →L[ℂ] φ.HilbertGNS) where
   toFun a := φ.hilbertLeftMul (hA a)
@@ -569,7 +601,7 @@ theorem boundedRepresentation_injective_of_nullSubmodule_eq_bot
   have hsq : φ (star a * a) = 0 := (φ.hilbertClassMap_eq_zero_iff a).mp (by simpa using hz)
   exact (φ.apply_star_mul_self_eq_zero_iff_of_nullSubmodule_eq_bot hφ a).mp hsq
 
-/-- The canonical cyclic vector has dense orbit under `φ.boundedRepresentation hA`. -/
+/-- The canonical cyclic vector has dense orbit under {lean}`φ.boundedRepresentation hA`. -/
 theorem denseRange_boundedRepresentation_hilbertCyclicVector
     (hA : ∀ a : A, Continuous (φ.leftMul a)) :
     DenseRange (fun a => φ.boundedRepresentation hA a φ.hilbertCyclicVector) := by
@@ -580,8 +612,8 @@ theorem hilbertPositiveLinearMap_boundedRepresentation
     φ.hilbertPositiveLinearMap (φ.boundedRepresentation hA a) = φ a :=
   φ.hilbertPositiveLinearMap_hilbertLeftMul (hA a)
 
-/-- `φ.boundedRepresentation hA` is the unique `⋆`-representation of `A` on `φ.HilbertGNS` sending
-each `(a, [b])` to `[a * b]`. -/
+/-- {lean}`φ.boundedRepresentation hA` is the unique $`\star`-representation of {lean}`A` on
+{lean}`φ.HilbertGNS` sending each $`(a, [b])` to $`[a \cdot b]`. -/
 theorem eq_boundedRepresentation {hA : ∀ a : A, Continuous (φ.leftMul a)}
     {π : A →⋆ₐ[ℂ] (φ.HilbertGNS →L[ℂ] φ.HilbertGNS)}
     (hπ : ∀ a b, π a (φ.hilbertClassMap b) = φ.hilbertClassMap (a * b)) :

@@ -14,51 +14,59 @@ import TauCeti.Analysis.Complex.Taylor.Basic
 import TauCeti.Analysis.ODE.Complex.OrdinaryPoint
 import TauCeti.Analysis.ODE.Complex.ParameterAnalytic
 import TauCeti.Analysis.ODE.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basic solutions of Mathieu's equation
 
-Mathieu's equation `w'' + (a - 2q cos 2z) w = 0` (DLMF 28.2.1) has entire coefficients, so every
-initial-value problem has a unique entire solution. The **basic solutions** `w_I(z; a, q)` and
-`w_II(z; a, q)` are those with `w_I(0) = 1`, `w_I'(0) = 0` and `w_II(0) = 0`, `w_II'(0) = 1`
-(DLMF 28.2.5). Every solution is a combination of them, and the Floquet theory, the characteristic
-values and the Mathieu functions are all built from them.
+Mathieu's equation $`w'' + (a - 2q \cos 2z) w = 0` (DLMF 28.2.1) has entire coefficients, so every
+initial-value problem has a unique entire solution. The *basic solutions* $`w_I(z; a, q)` and
+$`w_{II}(z; a, q)` are those with $`w_I(0) = 1`, $`w_I'(0) = 0` and $`w_{II}(0) = 0`,
+$`w_{II}'(0) = 1` (DLMF 28.2.5). Every solution is a combination of them, and the Floquet theory,
+the characteristic values and the Mathieu functions are all built from them.
 
 ## Main definitions
 
-* `TauCeti.mathieuWI a q`, `TauCeti.mathieuWII a q`: the basic solutions `w_I(·; a, q)`,
-  `w_II(·; a, q)`.
+* {forward_lean}`TauCeti.mathieuWI a q`, {forward_lean}`TauCeti.mathieuWII a q`: the basic solutions
+  $`w_I(\cdot; a, q)`, $`w_{II}(\cdot; a, q)`.
 
 ## Main results
 
-* `TauCeti.existsUnique_isMathieuSolution`: for all `z₀, w₀, w₁ ∈ ℂ` there is a unique entire
-  solution with `w(z₀) = w₀`, `w'(z₀) = w₁`.
-* `TauCeti.IsMathieuSolution.eq_add`: every solution is `w(0) w_I + w'(0) w_II`, and
-  `TauCeti.IsMathieuSolution.deriv_eq_add` is the same for its derivative.
-* `TauCeti.mathieuWI_neg`, `TauCeti.mathieuWII_neg`: `w_I` is even and `w_II` is odd.
-* `TauCeti.wronskian_mathieuWI_mathieuWII`: their Wronskian is `1` (DLMF 28.2.6).
-* `TauCeti.IsMathieuSolution.hasFPowerSeriesOnBall`: every solution is the sum on all of `ℂ` of
-  its Taylor series at any point `z₀`, whose coefficients are the formal solution
-  `TauCeti.mathieuTaylorCoeff` of the recurrence; in particular `w_I`, `w_II` are the sums of the
-  series with coefficients `mathieuTaylorCoeff a q 0 1 0`, `mathieuTaylorCoeff a q 0 0 1`.
-* `TauCeti.analyticOnNhd_mathieuWI`, `TauCeti.analyticOnNhd_mathieuWII`, and the same for their
-  `z`-derivatives: `w_I`, `w_II`, `w_I'`, `w_II'` are entire functions of `(z, a, q) ∈ ℂ³`.
-* `TauCeti.exists_analyticOnNhd_isMathieuSolution`: the solution with any fixed Cauchy data at
-  any fixed point `z₀` is an entire function of `(z, a, q)`.
+* {forward}`TauCeti.existsUnique_isMathieuSolution`: for all $`z_0, w_0, w_1 \in \mathbb{C}` there
+  is a unique entire solution with $`w(z_0) = w_0`, $`w'(z_0) = w_1`.
+* {forward}`TauCeti.IsMathieuSolution.eq_add`: every solution is $`w(0) w_I + w'(0) w_{II}`, and
+  {forward}`TauCeti.IsMathieuSolution.deriv_eq_add` is the same for its derivative.
+* {forward}`TauCeti.mathieuWI_neg`, {forward}`TauCeti.mathieuWII_neg`: $`w_I` is even and $`w_{II}`
+  is odd.
+* {forward}`TauCeti.wronskian_mathieuWI_mathieuWII`: their Wronskian is $`1` (DLMF 28.2.6).
+* {forward}`TauCeti.IsMathieuSolution.hasFPowerSeriesOnBall`: every solution is the sum on all of
+  $`\mathbb{C}` of its Taylor series at any point $`z_0`, whose coefficients are the formal solution
+  {name}`TauCeti.mathieuTaylorCoeff` of the recurrence; in particular $`w_I`, $`w_{II}` are the sums
+  of the series with coefficients
+  {forward_lean (ns := TauCeti.IsMathieuSolution)}`mathieuTaylorCoeff a q 0 1 0`,
+  {forward_lean (ns := TauCeti.IsMathieuSolution)}`mathieuTaylorCoeff a q 0 0 1`.
+* {forward}`TauCeti.analyticOnNhd_mathieuWI`, {forward}`TauCeti.analyticOnNhd_mathieuWII`, and the
+  same for their $`z`-derivatives: $`w_I`, $`w_{II}`, $`w_I'`, $`w_{II}'` are entire functions of
+  $`(z, a, q) \in \mathbb{C}^3`.
+* {forward}`TauCeti.exists_analyticOnNhd_isMathieuSolution`: the solution with any fixed Cauchy data
+  at any fixed point $`z_0` is an entire function of $`(z, a, q)`.
 
 ## Implementation notes
 
 The basic solutions are chosen by the existence and uniqueness theorem for linear equations with
-entire coefficients, `TauCeti.existsUnique_differentiable_deriv_deriv_add_mul_deriv_add_mul_eq`.
-Joint analyticity in `(z, a, q)` is the case of Mathieu's coefficient of the analytic dependence
-on parameters of the solutions of second-order linear equations with fixed Cauchy data,
-`TauCeti.analyticOnNhd_prodMk_deriv_of_deriv_deriv_add_mul_deriv_add_mul_eq_zero`.
+entire coefficients,
+{name}`TauCeti.existsUnique_differentiable_deriv_deriv_add_mul_deriv_add_mul_eq`. Joint analyticity
+in $`(z, a, q)` is the case of Mathieu's coefficient of the analytic dependence on parameters of the
+solutions of second-order linear equations with fixed Cauchy data,
+{name}`TauCeti.analyticOnNhd_prodMk_deriv_of_deriv_deriv_add_mul_deriv_add_mul_eq_zero`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §19.1, p. 406.
-* *NIST Digital Library of Mathematical Functions*, equations 28.2.1, 28.2.4–28.2.6.
+* _NIST Digital Library of Mathematical Functions_, equations 28.2.1, 28.2.4–28.2.6.
 -/
 
 public section
@@ -71,9 +79,9 @@ variable {a q : ℂ} {u w : ℂ → ℂ}
 
 section Existence
 
-/-- **Existence and uniqueness for Mathieu's equation.** For all `a, q, z₀, w₀, w₁ ∈ ℂ` there is a
-unique entire solution `w` of `w'' + (a - 2q cos 2z) w = 0` with `w(z₀) = w₀` and
-`w'(z₀) = w₁`. -/
+/-- *Existence and uniqueness for Mathieu's equation.* For all $`a, q, z_0, w_0, w_1 \in \mathbb{C}`
+there is a unique entire solution $`w` of $`w'' + (a - 2q \cos 2z) w = 0` with $`w(z_0) = w_0` and
+$`w'(z_0) = w_1`. -/
 theorem existsUnique_isMathieuSolution (a q z₀ w₀ w₁ : ℂ) :
     ∃! w, IsMathieuSolution a q w ∧ w z₀ = w₀ ∧ deriv w z₀ = w₁ := by
   obtain ⟨w, ⟨hw, hode, h₀, h₁⟩, huniq⟩ :=
@@ -92,57 +100,58 @@ end Existence
 
 section BasicSolutions
 
-/-- The basic solution `w_I(z; a, q)` of Mathieu's equation: the entire solution with
-`w(0) = 1`, `w'(0) = 0` (DLMF 28.2.5). -/
+/-- The basic solution $`w_I(z; a, q)` of Mathieu's equation: the entire solution with
+$`w(0) = 1`, $`w'(0) = 0` (DLMF 28.2.5). -/
 noncomputable def mathieuWI (a q : ℂ) : ℂ → ℂ :=
   (existsUnique_isMathieuSolution a q 0 1 0).exists.choose
 
-/-- The basic solution `w_II(z; a, q)` of Mathieu's equation: the entire solution with
-`w(0) = 0`, `w'(0) = 1` (DLMF 28.2.5). -/
+/-- The basic solution $`w_{II}(z; a, q)` of Mathieu's equation: the entire solution with
+$`w(0) = 0`, $`w'(0) = 1` (DLMF 28.2.5). -/
 noncomputable def mathieuWII (a q : ℂ) : ℂ → ℂ :=
   (existsUnique_isMathieuSolution a q 0 0 1).exists.choose
 
-/-- `w_I` solves Mathieu's equation. -/
+/-- $`w_I` solves Mathieu's equation. -/
 theorem isMathieuSolution_mathieuWI (a q : ℂ) : IsMathieuSolution a q (mathieuWI a q) :=
   (existsUnique_isMathieuSolution a q 0 1 0).exists.choose_spec.1
 
-/-- `w_II` solves Mathieu's equation. -/
+/-- $`w_{II}` solves Mathieu's equation. -/
 theorem isMathieuSolution_mathieuWII (a q : ℂ) : IsMathieuSolution a q (mathieuWII a q) :=
   (existsUnique_isMathieuSolution a q 0 0 1).exists.choose_spec.1
 
-/-- `w_I(0) = 1`. -/
+/-- $`w_I(0) = 1`. -/
 @[simp]
 theorem mathieuWI_zero (a q : ℂ) : mathieuWI a q 0 = 1 :=
   (existsUnique_isMathieuSolution a q 0 1 0).exists.choose_spec.2.1
 
-/-- `w_I'(0) = 0`. -/
+/-- $`w_I'(0) = 0`. -/
 @[simp]
 theorem deriv_mathieuWI_zero (a q : ℂ) : deriv (mathieuWI a q) 0 = 0 :=
   (existsUnique_isMathieuSolution a q 0 1 0).exists.choose_spec.2.2
 
-/-- `w_II(0) = 0`. -/
+/-- $`w_{II}(0) = 0`. -/
 @[simp]
 theorem mathieuWII_zero (a q : ℂ) : mathieuWII a q 0 = 0 :=
   (existsUnique_isMathieuSolution a q 0 0 1).exists.choose_spec.2.1
 
-/-- `w_II'(0) = 1`. -/
+/-- $`w_{II}'(0) = 1`. -/
 @[simp]
 theorem deriv_mathieuWII_zero (a q : ℂ) : deriv (mathieuWII a q) 0 = 1 :=
   (existsUnique_isMathieuSolution a q 0 0 1).exists.choose_spec.2.2
 
-/-- Uniqueness characterization of `w_I`: a solution with `w(0) = 1`, `w'(0) = 0` is `w_I`. -/
+/-- Uniqueness characterization of $`w_I`: a solution with $`w(0) = 1`, $`w'(0) = 0` is $`w_I`. -/
 theorem eq_mathieuWI (hw : IsMathieuSolution a q w) (h₀ : w 0 = 1) (h₁ : deriv w 0 = 0) :
     w = mathieuWI a q :=
   hw.eq_of_eq_of_deriv_eq (z₀ := 0) (isMathieuSolution_mathieuWI a q) (by simp [h₀])
     (by simp [h₁])
 
-/-- Uniqueness characterization of `w_II`: a solution with `w(0) = 0`, `w'(0) = 1` is `w_II`. -/
+/-- Uniqueness characterization of $`w_{II}`: a solution with $`w(0) = 0`, $`w'(0) = 1` is
+$`w_{II}`. -/
 theorem eq_mathieuWII (hw : IsMathieuSolution a q w) (h₀ : w 0 = 0) (h₁ : deriv w 0 = 1) :
     w = mathieuWII a q :=
   hw.eq_of_eq_of_deriv_eq (z₀ := 0) (isMathieuSolution_mathieuWII a q) (by simp [h₀])
     (by simp [h₁])
 
-/-- **Basis expansion.** Every solution of Mathieu's equation is `w(0) w_I + w'(0) w_II`. -/
+/-- *Basis expansion.* Every solution of Mathieu's equation is $`w(0) w_I + w'(0) w_{II}`. -/
 theorem IsMathieuSolution.eq_add (hw : IsMathieuSolution a q w) (z : ℂ) :
     w z = w 0 * mathieuWI a q z + deriv w 0 * mathieuWII a q z := by
   have hs := ((isMathieuSolution_mathieuWI a q).smul (w 0)).add
@@ -154,7 +163,7 @@ theorem IsMathieuSolution.eq_add (hw : IsMathieuSolution a q w) (z : ℂ) :
   simp
 
 /-- The derivative of a solution in terms of the basic solutions:
-`w'(z) = w(0) w_I'(z) + w'(0) w_II'(z)`. -/
+$`w'(z) = w(0) w_I'(z) + w'(0) w_{II}'(z)`. -/
 theorem IsMathieuSolution.deriv_eq_add (hw : IsMathieuSolution a q w) (z : ℂ) :
     deriv w z = w 0 * deriv (mathieuWI a q) z + deriv w 0 * deriv (mathieuWII a q) z := by
   conv_lhs => rw [funext hw.eq_add]
@@ -162,14 +171,14 @@ theorem IsMathieuSolution.deriv_eq_add (hw : IsMathieuSolution a q w) (z : ℂ) 
     (((isMathieuSolution_mathieuWII a q).differentiable z).const_mul _), deriv_const_mul_field,
     deriv_const_mul_field]
 
-/-- `w_I` is even: `w_I(-z) = w_I(z)`. -/
+/-- $`w_I` is even: $`w_I(-z) = w_I(z)`. -/
 @[simp]
 theorem mathieuWI_neg (a q z : ℂ) : mathieuWI a q (-z) = mathieuWI a q z := by
   have h₁ : deriv (fun t ↦ mathieuWI a q (-t)) 0 = 0 := by
     rw [deriv_comp_neg, neg_zero, deriv_mathieuWI_zero, neg_zero]
   exact congrFun (eq_mathieuWI (isMathieuSolution_mathieuWI a q).comp_neg (by simp) h₁) z
 
-/-- `w_II` is odd: `w_II(-z) = -w_II(z)`. -/
+/-- $`w_{II}` is odd: $`w_{II}(-z) = -w_{II}(z)`. -/
 @[simp]
 theorem mathieuWII_neg (a q z : ℂ) : mathieuWII a q (-z) = -mathieuWII a q z := by
   have hs := (isMathieuSolution_mathieuWII a q).comp_neg.smul (-1)
@@ -181,19 +190,19 @@ theorem mathieuWII_neg (a q z : ℂ) : mathieuWII a q (-z) = -mathieuWII a q z :
   simp only [Pi.smul_apply, smul_eq_mul, neg_one_mul] at h
   exact neg_eq_iff_eq_neg.mp h
 
-/-- `w_I'` is odd: `w_I'(-z) = -w_I'(z)`. -/
+/-- $`w_I'` is odd: $`w_I'(-z) = -w_I'(z)`. -/
 @[simp]
 theorem deriv_mathieuWI_neg (a q z : ℂ) :
     deriv (mathieuWI a q) (-z) = -deriv (mathieuWI a q) z :=
   deriv_neg_eq_neg_of_eventually_even (.of_forall (mathieuWI_neg a q))
 
-/-- `w_II'` is even: `w_II'(-z) = w_II'(z)`. -/
+/-- $`w_{II}'` is even: $`w_{II}'(-z) = w_{II}'(z)`. -/
 @[simp]
 theorem deriv_mathieuWII_neg (a q z : ℂ) :
     deriv (mathieuWII a q) (-z) = deriv (mathieuWII a q) z :=
   deriv_neg_eq_of_eventually_odd (.of_forall (mathieuWII_neg a q))
 
-/-- **Unit Wronskian of the basic solutions** (DLMF 28.2.6): `w_I w_II' - w_I' w_II = 1`. -/
+/-- *Unit Wronskian of the basic solutions* (DLMF 28.2.6): $`w_I w_{II}' - w_I' w_{II} = 1`. -/
 theorem wronskian_mathieuWI_mathieuWII (a q z : ℂ) :
     mathieuWI a q z * deriv (mathieuWII a q) z - deriv (mathieuWI a q) z * mathieuWII a q z =
       1 := by
@@ -209,9 +218,10 @@ end BasicSolutions
 
 section TaylorSeries
 
-/-- **The Taylor series of a solution.** A solution `w` of Mathieu's equation is the sum on all of
-`ℂ` of its Taylor series at any point `z₀`, and the coefficients of that series are the formal
-solution `TauCeti.mathieuTaylorCoeff a q z₀ (w z₀) (w' z₀)` of the coefficient recurrence. -/
+/-- *The Taylor series of a solution.* A solution {lean}`w` of Mathieu's equation is the sum on all
+of $`\mathbb{C}` of its Taylor series at any point {lean}`z₀`, and the coefficients of that series
+are the formal solution $`\operatorname{mathieuTaylorCoeff}(a, q, z_0, w(z_0), w'(z_0))` of the
+coefficient recurrence. -/
 theorem IsMathieuSolution.hasFPowerSeriesOnBall (hw : IsMathieuSolution a q w) (z₀ : ℂ) :
     HasFPowerSeriesOnBall w (FormalMultilinearSeries.ofScalars ℂ
       (mathieuTaylorCoeff a q z₀ (w z₀) (deriv w z₀))) z₀ ⊤ := by
@@ -242,15 +252,15 @@ theorem IsMathieuSolution.hasFPowerSeriesOnBall (hw : IsMathieuSolution a q w) (
     hgs.hasFPowerSeriesAt hw.differentiable.differentiableOn (Eventually.of_forall fun z ↦ ?_)
   simpa using hw.deriv_deriv_add z
 
-/-- `w_I` is the sum on all of `ℂ` of the series `∑ c_n zⁿ` with coefficients
-`c = mathieuTaylorCoeff a q 0 1 0`. -/
+/-- $`w_I` is the sum on all of $`\mathbb{C}` of the series $`\sum c_n z^n` with coefficients
+{forward_lean}`c = mathieuTaylorCoeff a q 0 1 0`. -/
 theorem hasFPowerSeriesOnBall_mathieuWI (a q : ℂ) :
     HasFPowerSeriesOnBall (mathieuWI a q)
       (FormalMultilinearSeries.ofScalars ℂ (mathieuTaylorCoeff a q 0 1 0)) 0 ⊤ := by
   simpa using (isMathieuSolution_mathieuWI a q).hasFPowerSeriesOnBall 0
 
-/-- `w_II` is the sum on all of `ℂ` of the series `∑ c_n zⁿ` with coefficients
-`c = mathieuTaylorCoeff a q 0 0 1`. -/
+/-- $`w_{II}` is the sum on all of $`\mathbb{C}` of the series $`\sum c_n z^n` with coefficients
+{forward_lean}`c = mathieuTaylorCoeff a q 0 0 1`. -/
 theorem hasFPowerSeriesOnBall_mathieuWII (a q : ℂ) :
     HasFPowerSeriesOnBall (mathieuWII a q)
       (FormalMultilinearSeries.ofScalars ℂ (mathieuTaylorCoeff a q 0 0 1)) 0 ⊤ := by
@@ -260,8 +270,8 @@ end TaylorSeries
 
 section Analytic
 
-/-- For a family `W a q` of solutions with Cauchy data `(w₀, w₁)` at `z₀` independent of
-`(a, q)`, `(W a q z, (W a q)' z)` is an entire function of `(z, a, q)`. -/
+/-- For a family $`W(a, q)` of solutions with Cauchy data $`(w_0, w_1)` at {lean}`z₀` independent of
+$`(a, q)`, $`(W(a, q, z), W(a, q)'(z))` is an entire function of $`(z, a, q)`. -/
 private lemma analyticOnNhd_pair_of_isMathieuSolution {W : ℂ → ℂ → ℂ → ℂ} {z₀ w₀ w₁ : ℂ}
     (hW : ∀ a q, IsMathieuSolution a q (W a q)) (h₀ : ∀ a q, W a q z₀ = w₀)
     (h₁ : ∀ a q, deriv (W a q) z₀ = w₁) :
@@ -272,33 +282,37 @@ private lemma analyticOnNhd_pair_of_isMathieuSolution {W : ℂ → ℂ → ℂ �
     (fun p z ↦ by simpa using (hW p.1 p.2).deriv_deriv_add z) (fun p ↦ h₀ p.1 p.2)
     (fun p ↦ h₁ p.1 p.2)
 
-/-- **Joint analyticity of `w_I`.** `(z, a, q) ↦ w_I(z; a, q)` is entire on `ℂ³`. -/
+/-- *Joint analyticity of $`w_I`.* $`(z, a, q) \mapsto w_I(z; a, q)` is entire on $`\mathbb{C}^3`.
+-/
 theorem analyticOnNhd_mathieuWI :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ ↦ mathieuWI p.2.1 p.2.2 p.1) univ := fun p hp ↦
   analyticAt_fst.comp (analyticOnNhd_pair_of_isMathieuSolution isMathieuSolution_mathieuWI
     mathieuWI_zero deriv_mathieuWI_zero p hp)
 
-/-- **Joint analyticity of `w_I'`.** `(z, a, q) ↦ w_I'(z; a, q)` is entire on `ℂ³`. -/
+/-- *Joint analyticity of $`w_I'`.* $`(z, a, q) \mapsto w_I'(z; a, q)` is entire on $`\mathbb{C}^3`.
+-/
 theorem analyticOnNhd_deriv_mathieuWI :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ ↦ deriv (mathieuWI p.2.1 p.2.2) p.1) univ := fun p hp ↦
   analyticAt_snd.comp (analyticOnNhd_pair_of_isMathieuSolution isMathieuSolution_mathieuWI
     mathieuWI_zero deriv_mathieuWI_zero p hp)
 
-/-- **Joint analyticity of `w_II`.** `(z, a, q) ↦ w_II(z; a, q)` is entire on `ℂ³`. -/
+/-- *Joint analyticity of $`w_{II}`.* $`(z, a, q) \mapsto w_{II}(z; a, q)` is entire on
+$`\mathbb{C}^3`. -/
 theorem analyticOnNhd_mathieuWII :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ ↦ mathieuWII p.2.1 p.2.2 p.1) univ := fun p hp ↦
   analyticAt_fst.comp (analyticOnNhd_pair_of_isMathieuSolution isMathieuSolution_mathieuWII
     mathieuWII_zero deriv_mathieuWII_zero p hp)
 
-/-- **Joint analyticity of `w_II'`.** `(z, a, q) ↦ w_II'(z; a, q)` is entire on `ℂ³`. -/
+/-- *Joint analyticity of $`w_{II}'`.* $`(z, a, q) \mapsto w_{II}'(z; a, q)` is entire on
+$`\mathbb{C}^3`. -/
 theorem analyticOnNhd_deriv_mathieuWII :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ ↦ deriv (mathieuWII p.2.1 p.2.2) p.1) univ := fun p hp ↦
   analyticAt_snd.comp (analyticOnNhd_pair_of_isMathieuSolution isMathieuSolution_mathieuWII
     mathieuWII_zero deriv_mathieuWII_zero p hp)
 
-/-- **Entire dependence of the general solution on `(z, a, q)`.** For fixed `z₀, w₀, w₁ ∈ ℂ`,
-the solution of Mathieu's equation with `w(z₀) = w₀`, `w'(z₀) = w₁` is an entire function of
-`(z, a, q) ∈ ℂ³`. -/
+/-- *Entire dependence of the general solution on $`(z, a, q)`.* For fixed
+$`z_0, w_0, w_1 \in \mathbb{C}`, the solution of Mathieu's equation with $`w(z_0) = w_0`,
+$`w'(z_0) = w_1` is an entire function of $`(z, a, q) \in \mathbb{C}^3`. -/
 theorem exists_analyticOnNhd_isMathieuSolution (z₀ w₀ w₁ : ℂ) :
     ∃ W : ℂ × ℂ × ℂ → ℂ, AnalyticOnNhd ℂ W univ ∧ ∀ a q,
       IsMathieuSolution a q (fun z ↦ W (z, a, q)) ∧ W (z₀, a, q) = w₀ ∧

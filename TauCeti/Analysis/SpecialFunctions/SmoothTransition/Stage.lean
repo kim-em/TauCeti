@@ -8,30 +8,37 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Running smooth families one after another
 
-To run `N` smooth families of maps one after another as a single smooth family parametrized by
-`[0, 1]`, the time `t` is split into `N` stages: the `i`-th stage time
-`TauCeti.stageTime N i t = smoothTransition (N t - i)` runs from `0` to `1` while `N t` runs from
-`i` to `i + 1`, and is constant outside that interval. Because `Real.smoothTransition` is smooth,
-the stage times are smooth in `t`, so a family evaluated at a stage time stays jointly smooth.
+To run $`N` smooth families of maps one after another as a single smooth family parametrized by
+$`[0, 1]`, the time $`t` is split into $`N` stages: the $`i`-th stage time
+{forward_lean (ns := TauCeti)}`TauCeti.stageTime N i t = Real.smoothTransition (N * t - i)` runs
+from $`0` to $`1` while $`N t` runs from $`i` to $`i + 1`, and is constant outside that interval.
+Because {name}`Real.smoothTransition` is smooth, the stage times are smooth in $`t`, so a family
+evaluated at a stage time stays jointly smooth.
 
-At every time at most one stage time lies strictly between `0` and `1`: once a stage has started,
-every earlier stage has finished (`TauCeti.stageTime_eq_one_of_ne_zero`). Joining three jointly
-`C^n` families `A`, `B`, `C` of maps into a vector space, each ending where the next begins, as
-`A(σ₀(t)) + (B(σ₁(t)) - B(0)) + (C(σ₂(t)) - C(0))` for the stage times `σᵢ = stageTime 3 i`
-therefore gives a jointly `C^n` family from `A 0` to `C 1` whose every map is one of the maps
-`A s`, `B s` or `C s` with `s ∈ [0, 1]` (`TauCeti.exists_contDiff_join_three`).
+At every time at most one stage time lies strictly between $`0` and $`1`: once a stage has started,
+every earlier stage has finished ({forward}`TauCeti.stageTime_eq_one_of_ne_zero`). Joining three
+jointly $`C^n` families $`A`, $`B`, $`C` of maps into a vector space, each ending where the next
+begins, as $`A(\sigma_0(t)) + (B(\sigma_1(t)) - B(0)) + (C(\sigma_2(t)) - C(0))` for the stage times
+{forward_lean (ns := TauCeti)}`σᵢ = stageTime 3 i` therefore gives a jointly $`C^n` family from
+$`A(0)` to $`C(1)` whose every map is one of the maps $`A(s)`, $`B(s)` or $`C(s)` with
+$`s \in [0, 1]` ({forward}`TauCeti.exists_contDiff_join_three`).
 
 ## Main declarations
 
-* `TauCeti.stageTime`: the time of the `i`-th of `N` consecutive stages.
-* `TauCeti.stageTime_eq_one_of_ne_zero`: a stage has finished once the next one has started.
-* `TauCeti.stageTime_three_cases`: the three cases for the times of three consecutive stages.
-* `TauCeti.exists_contDiff_join_three`: three jointly `C^n` families, each ending where the next
-  begins, join into one jointly `C^n` family through maps of the three families.
+* {forward}`TauCeti.stageTime`: the time of the $`i`-th of $`N` consecutive stages.
+* {forward}`TauCeti.stageTime_eq_one_of_ne_zero`: a stage has finished once the next one has
+  started.
+* {forward}`TauCeti.stageTime_three_cases`: the three cases for the times of three consecutive
+  stages.
+* {forward}`TauCeti.exists_contDiff_join_three`: three jointly $`C^n` families, each ending where
+  the next begins, join into one jointly $`C^n` family through maps of the three families.
 -/
 
 public section
@@ -42,12 +49,12 @@ open Set
 
 namespace TauCeti
 
-/-- The time of the `i`-th of `N` consecutive stages: it runs smoothly from `0` to `1` while
-`N t` runs from `i` to `i + 1`, and is `0` before and `1` after. -/
+/-- The time of the {lean}`i`-th of {lean}`N` consecutive stages: it runs smoothly from $`0` to $`1`
+while $`N t` runs from {lean}`i` to $`i + 1`, and is $`0` before and $`1` after. -/
 def stageTime (N i : ℕ) (t : ℝ) : ℝ :=
   Real.smoothTransition (N * t - i)
 
-/-- Every stage time lies in `[0, 1]`. -/
+/-- Every stage time lies in $`[0, 1]`. -/
 theorem stageTime_mem_Icc (N i : ℕ) (t : ℝ) : stageTime N i t ∈ Icc (0 : ℝ) 1 :=
   ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
@@ -59,20 +66,20 @@ theorem contDiff_stageTime {n : ℕ∞} (N i : ℕ) : ContDiff ℝ n (stageTime 
 theorem stageTime_def (N i : ℕ) (t : ℝ) : stageTime N i t = Real.smoothTransition (N * t - i) :=
   (rfl)
 
-/-- A stage time is `0` before its stage starts. -/
+/-- A stage time is $`0` before its stage starts. -/
 theorem stageTime_eq_zero_of_le {N i : ℕ} {t : ℝ} (h : N * t ≤ i) : stageTime N i t = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
-/-- A stage time is `1` after its stage ends. -/
+/-- A stage time is $`1` after its stage ends. -/
 theorem stageTime_eq_one_of_le {N i : ℕ} {t : ℝ} (h : i + 1 ≤ N * t) : stageTime N i t = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
 
-/-- Every stage time is `0` at the time `0`. -/
+/-- Every stage time is $`0` at the time $`0`. -/
 @[simp]
 theorem stageTime_zero (N i : ℕ) : stageTime N i 0 = 0 :=
   stageTime_eq_zero_of_le (by simp)
 
-/-- Each of the `N` stage times is `1` at the time `1`. -/
+/-- Each of the {lean}`N` stage times is $`1` at the time $`1`. -/
 theorem stageTime_one {N i : ℕ} (hi : i < N) : stageTime N i 1 = 1 :=
   stageTime_eq_one_of_le (by
     have : (i : ℝ) + 1 ≤ N := by exact_mod_cast hi
@@ -101,11 +108,12 @@ theorem stageTime_three_cases (t : ℝ) :
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **Joining three smooth families.** Three jointly `C^n` families `A`, `B`, `C` of maps
-`E → F`, each ending where the next begins, through maps with a property `Q` on the times
-`[0, 1]`, join into one jointly `C^n` family from `A 0` to `C 1` through maps with the property
-`Q`: the family `t ↦ A(σ₀(t)) + (B(σ₁(t)) - B(0)) + (C(σ₂(t)) - C(0))` for the stage times
-`σᵢ = TauCeti.stageTime 3 i`. -/
+/-- *Joining three smooth families.* Three jointly $`C^n` families {lean}`A`, {lean}`B`, {lean}`C`
+of maps $`E \to F`, each ending where the next begins, through maps with a property {lean}`Q` on the
+times $`[0, 1]`, join into one jointly $`C^n` family from {lean}`A 0` to {lean}`C 1` through maps
+with the property {lean}`Q`: the family
+$`t \mapsto A(\sigma_0(t)) + (B(\sigma_1(t)) - B(0)) + (C(\sigma_2(t)) - C(0))` for the stage times
+{forward_lean}`σᵢ = TauCeti.stageTime 3 i`. -/
 theorem exists_contDiff_join_three {n : ℕ∞} {A B C : ℝ → E → F}
     (hA : ContDiff ℝ n fun q : ℝ × E ↦ A q.1 q.2) (hB : ContDiff ℝ n fun q : ℝ × E ↦ B q.1 q.2)
     (hC : ContDiff ℝ n fun q : ℝ × E ↦ C q.1 q.2) (hAB : A 1 = B 0) (hBC : B 1 = C 0)

@@ -8,28 +8,34 @@ module
 public import TauCeti.Analysis.StarAlgebra.GNS.Basic
 import TauCeti.Analysis.Normed.Algebra.SquareRoot
 import TauCeti.Topology.Algebra.Star.RealModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic continuity of positive functionals
 
-On a unital complex Banach star algebra, `sqrtNearOne` supplies self-adjoint square roots near
-the identity. This gives a real-part bound on self-adjoint elements; GNS Cauchy–Schwarz then
-gives norm bounds and continuity. This is the square-root argument in Rieffel's notes below.
+On a unital complex Banach star algebra,
+{forward_lean (ns := TauCeti.StarPositiveFunctional)}`sqrtNearOne` supplies self-adjoint square
+roots near the identity. This gives a real-part bound on self-adjoint elements; GNS Cauchy–Schwarz
+then gives norm bounds and continuity. This is the square-root argument in Rieffel's notes below.
 
 ## Main statements
 
-* `TauCeti.StarPositiveFunctional.re_apply_le_of_isSelfAdjoint`: for a continuous involution,
-  bounds the real part on self-adjoint elements by `‖a‖ * (φ 1).re`.
-* `TauCeti.StarPositiveFunctional.norm_apply_le_mul_sqrt_norm_star_mul_self`: for a continuous
-  involution, bounds `‖φ a‖` by `(φ 1).re * Real.sqrt ‖star a * a‖`.
-* `TauCeti.StarPositiveFunctional.norm_apply_le_mul_norm`: for an isometric involution,
-  sharpens the bound to `(φ 1).re * ‖a‖`.
-* `TauCeti.StarPositiveFunctional.continuous`: a positive functional on a unital complex
+* {forward}`TauCeti.StarPositiveFunctional.re_apply_le_of_isSelfAdjoint`: for a continuous
+  involution, bounds the real part on self-adjoint elements by
+  $`\|a\| \cdot \operatorname{Re}(\varphi(1))`.
+* {forward}`TauCeti.StarPositiveFunctional.norm_apply_le_mul_sqrt_norm_star_mul_self`: for a
+  continuous involution, bounds $`\|\varphi a\|` by
+  $`\operatorname{Re}(\varphi(1)) \cdot \sqrt{\|\operatorname{star}(a) \cdot a\|}`.
+* {forward}`TauCeti.StarPositiveFunctional.norm_apply_le_mul_norm`: for an isometric involution,
+  sharpens the bound to $`\operatorname{Re}(\varphi(1)) \cdot \|a\|`.
+* {forward}`TauCeti.StarPositiveFunctional.continuous`: a positive functional on a unital complex
   Banach star algebra with continuous involution is continuous.
 
 ## References
 
-* M. A. Rieffel, *C⋆-algebras*, Math 208 lectures, UC Berkeley, Spring 2008, notes by
+* M. A. Rieffel, _C⋆-algebras_, Math 208 lectures, UC Berkeley, Spring 2008, notes by
   T. Johnson-Freyd, pp. 10–14.
 -/
 
@@ -43,7 +49,7 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [StarRing A] [Complete
   (φ : StarPositiveFunctional A)
 
 /-- A positive functional on a unital Banach star algebra with continuous involution satisfies
-`(φ a).re ≤ ‖a‖ * (φ 1).re` for self-adjoint `a`. -/
+{lean}`(φ a).re ≤ ‖a‖ * (φ 1).re` for self-adjoint {lean}`a`. -/
 theorem re_apply_le_of_isSelfAdjoint [ContinuousStar A] {a : A} (ha : IsSelfAdjoint a) :
     (φ a).re ≤ ‖a‖ * (φ 1).re := by
   let : StarModule ℝ A := ContinuousStar.starModule_real
@@ -70,7 +76,7 @@ theorem re_apply_le_of_isSelfAdjoint [ContinuousStar A] {a : A} (ha : IsSelfAdjo
   exact hstrict r hr
 
 /-- The GNS Cauchy–Schwarz bound for a positive functional on a unital complex Banach star
-algebra with continuous involution, in terms of `‖star a * a‖`. -/
+algebra with continuous involution, in terms of {lean}`‖star a * a‖`. -/
 theorem norm_apply_le_mul_sqrt_norm_star_mul_self [ContinuousStar A] [StarModule ℂ A] (a : A) :
     ‖φ a‖ ≤ (φ 1).re * Real.sqrt ‖star a * a‖ := by
   have hsq : ‖φ.classMap a‖ ^ 2 ≤ ‖star a * a‖ * ‖φ.cyclicVector‖ ^ 2 := by
@@ -88,7 +94,7 @@ theorem norm_apply_le_mul_sqrt_norm_star_mul_self [ContinuousStar A] [StarModule
     _ = (φ 1).re * Real.sqrt ‖star a * a‖ := by rw [← φ.norm_cyclicVector_sq]; ring
 
 /-- For an isometric involution, the bound for a positive functional sharpens to
-`‖φ a‖ ≤ (φ 1).re * ‖a‖`. -/
+{lean}`‖φ a‖ ≤ (φ 1).re * ‖a‖`. -/
 theorem norm_apply_le_mul_norm [NormedStarGroup A] [StarModule ℂ A] (a : A) :
     ‖φ a‖ ≤ (φ 1).re * ‖a‖ := by
   have h₁ : 0 ≤ (φ 1).re := by simpa using (φ.square_nonneg 1).1

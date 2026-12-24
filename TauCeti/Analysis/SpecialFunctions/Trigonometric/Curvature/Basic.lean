@@ -10,25 +10,29 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.ODE.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sine and cosine of a constant-curvature model
 
-`TauCeti.curvatureSine κ` and `TauCeti.curvatureCosine κ` are the fundamental solutions of
-`y'' + κ y = 0`, with initial data `(0, 1)` and `(1, 0)`, respectively. They give the radial
-Jacobi coefficients in the constant-curvature models, including the flat model. The sine is
-positive at positive times before the first spherical zero `π / √κ`, and at every positive time
-in nonpositive curvature, where it vanishes only at the origin; the cosine is positive before the
-spherical half-radius. Near the origin the sine has unit first-order scale,
-`curvatureSine κ t / t → 1`. Rescaling time by `c` rescales the curvature parameter by `c⁻²`:
-`curvatureSine (κ / c ^ 2) (c * t) = c * curvatureSine κ t`.
+{forward_lean}`TauCeti.curvatureSine κ` and {forward_lean}`TauCeti.curvatureCosine κ` are the
+fundamental solutions of $`y'' + \kappa y = 0`, with initial data $`(0, 1)` and $`(1, 0)`,
+respectively. They give the radial Jacobi coefficients in the constant-curvature models, including
+the flat model. The sine is positive at positive times before the first spherical zero
+$`\pi / \sqrt{\kappa}`, and at every positive time in nonpositive curvature, where it vanishes only
+at the origin; the cosine is positive before the spherical half-radius. Near the origin the sine has
+unit first-order scale, $`\operatorname{curvatureSine}(\kappa, t) / t \to 1`. Rescaling time by $`c`
+rescales the curvature parameter by $`c^{-2}`:
+{forward_lean (ns := TauCeti)}`curvatureSine (κ / c ^ 2) (c * t) = c * curvatureSine κ t`.
 
-The parameter is the coefficient in the scalar ODE; for a geodesic of speed `c` in curvature
-`κ`, use the parameter `κ * c ^ 2`.
+The parameter is the coefficient in the scalar ODE; for a geodesic of speed $`c` in curvature
+$`\kappa`, use the parameter $`\kappa \cdot c^2`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 10.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 10.
 -/
 
 public section
@@ -40,12 +44,12 @@ namespace TauCeti
 open Filter Real
 open scoped ContDiff Topology
 
-/-- The solution of `y'' + κ y = 0` with `y(0) = 0` and `y'(0) = 1`. -/
+/-- The solution of $`y'' + \kappa y = 0` with $`y(0) = 0` and $`y'(0) = 1`. -/
 def curvatureSine (κ t : ℝ) : ℝ :=
   if 0 < κ then sin (√κ * t) / √κ
   else if κ = 0 then t else sinh (√(-κ) * t) / √(-κ)
 
-/-- The solution of `y'' + κ y = 0` with `y(0) = 1` and `y'(0) = 0`. -/
+/-- The solution of $`y'' + \kappa y = 0` with $`y(0) = 1` and $`y'(0) = 0`. -/
 def curvatureCosine (κ t : ℝ) : ℝ :=
   if 0 < κ then cos (√κ * t)
   else if κ = 0 then 1 else cosh (√(-κ) * t)
@@ -104,7 +108,7 @@ theorem hasDerivAt_curvatureSine (κ t : ℝ) :
     convert (((hasDerivAt_id' t).const_mul (√(-κ))).sinh.div_const (√(-κ))) using 1
     simp [(sqrt_pos.2 (neg_pos.2 hκ)).ne']
 
-/-- The derivative of the model cosine is `-κ` times the model sine. -/
+/-- The derivative of the model cosine is $`-\kappa` times the model sine. -/
 theorem hasDerivAt_curvatureCosine (κ t : ℝ) :
     HasDerivAt (curvatureCosine κ) (-κ * curvatureSine κ t) t := by
   rcases lt_trichotomy 0 κ with hκ | rfl | hκ
@@ -164,7 +168,7 @@ theorem contDiff_curvatureCosine (κ : ℝ) : ContDiff ℝ ∞ (curvatureCosine 
     exact
       contDiff_cosh.comp (contDiff_const.mul contDiff_id (E := ℝ))
 
-/-- The fundamental-solution identity `cκ² + κ sκ² = 1`. -/
+/-- The fundamental-solution identity $`c_\kappa^2 + \kappa s_\kappa^2 = 1`. -/
 theorem curvatureCosine_sq_add_mul_curvatureSine_sq (κ t : ℝ) :
     curvatureCosine κ t ^ 2 + κ * curvatureSine κ t ^ 2 = 1 := by
   have h := wronskian_eq_one_of_hasDerivAt (hasDerivAt_curvatureSine κ)
@@ -206,8 +210,8 @@ theorem curvatureSine_eq_zero_iff_of_nonpos {κ t : ℝ} (hκ : κ ≤ 0) :
       or_iff_right hs]
   · simp
 
-/-- The zeros of the model sine are the integer multiples of `π / √κ`. In nonpositive curvature
-`√κ = 0`, so these all collapse to the origin. -/
+/-- The zeros of the model sine are the integer multiples of $`\pi / \sqrt{\kappa}`. In nonpositive
+curvature $`\sqrt{\kappa} = 0`, so these all collapse to the origin. -/
 theorem curvatureSine_eq_zero_iff {κ t : ℝ} :
     curvatureSine κ t = 0 ↔ ∃ n : ℤ, n * π / √κ = t := by
   rcases lt_or_ge 0 κ with hκ | hκ
@@ -216,8 +220,8 @@ theorem curvatureSine_eq_zero_iff {κ t : ℝ} :
     exact exists_congr fun n ↦ by rw [div_eq_iff hs, mul_comm t]
   · simp [curvatureSine_eq_zero_iff_of_nonpos hκ, sqrt_eq_zero_of_nonpos hκ, eq_comm]
 
-/-- The model sine vanishes at `π / √κ`, its first positive zero in positive curvature and the
-origin otherwise. -/
+/-- The model sine vanishes at $`\pi / \sqrt{\kappa}`, its first positive zero in positive curvature
+and the origin otherwise. -/
 @[simp]
 theorem curvatureSine_pi_div_sqrt (κ : ℝ) : curvatureSine κ (π / √κ) = 0 :=
   curvatureSine_eq_zero_iff.2 ⟨1, by simp⟩
@@ -242,8 +246,8 @@ private theorem curvatureSine_div_sq_mul_and_curvatureCosine_div_sq_mul_of_pos {
       curvatureCosine_of_neg hκ, h₂, h₃]
     exact ⟨by field_simp, rfl⟩
 
-/-- **Scaling law** of the model sine: `s_(κ/c²)(c t) = c s_κ(t)`. At `c = 0` both sides
-vanish. -/
+/-- *Scaling law* of the model sine: $`s_{\kappa/c^2}(c t) = c s_{\kappa}(t)`. At $`c = 0` both
+sides vanish. -/
 theorem curvatureSine_div_sq_mul (κ c t : ℝ) :
     curvatureSine (κ / c ^ 2) (c * t) = c * curvatureSine κ t := by
   rcases lt_trichotomy 0 c with hc | rfl | hc
@@ -253,8 +257,8 @@ theorem curvatureSine_div_sq_mul (κ c t : ℝ) :
       (neg_pos.2 hc) (-t)).1
     rwa [neg_sq, neg_mul_neg, curvatureSine_neg, neg_mul_neg] at h
 
-/-- **Scaling law** of the model sine with speed factor `c`: `c s_(κ c²)(t) = s_κ(c t)`. At
-`c = 0` both sides vanish. -/
+/-- *Scaling law* of the model sine with speed factor {lean}`c`:
+$`c s_{\kappa c^2}(t) = s_{\kappa}(c t)`. At $`c = 0` both sides vanish. -/
 theorem mul_curvatureSine_mul_sq (κ c t : ℝ) :
     c * curvatureSine (κ * c ^ 2) t = curvatureSine κ (c * t) := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -262,19 +266,20 @@ theorem mul_curvatureSine_mul_sq (κ c t : ℝ) :
   · have h := (curvatureSine_div_sq_mul (κ * c ^ 2) c t).symm
     rwa [mul_div_cancel_right₀ κ (pow_ne_zero 2 hc)] at h
 
-/-- **Scaling law** of the model sine with nonzero speed factor `c`:
-`s_(κ c²)(t) = s_κ(c t) / c`. -/
+/-- *Scaling law* of the model sine with nonzero speed factor {lean}`c`:
+$`s_{\kappa c^2}(t) = s_{\kappa}(c t) / c`. -/
 theorem curvatureSine_mul_sq (κ : ℝ) {c : ℝ} (hc : c ≠ 0) (t : ℝ) :
     curvatureSine (κ * c ^ 2) t = curvatureSine κ (c * t) / c :=
   eq_div_of_mul_eq hc (by rw [mul_comm, mul_curvatureSine_mul_sq])
 
-/-- **Unit-time rescaling** of the model sine: `s_(κ c²)(1) = s_κ(c) / c` for `c ≠ 0`. -/
+/-- *Unit-time rescaling* of the model sine: $`s_{\kappa c^2}(1) = s_{\kappa}(c) / c` for
+$`c \ne 0`. -/
 theorem curvatureSine_mul_sq_one (κ : ℝ) {c : ℝ} (hc : c ≠ 0) :
     curvatureSine (κ * c ^ 2) 1 = curvatureSine κ c / c := by
   simpa using curvatureSine_mul_sq κ hc 1
 
-/-- The speed-rescaled model sine `s_(κ c²)(t)` is positive for `c ≥ 0`, `t > 0`, and
-`c * t < π / √κ` (when `κ > 0`). -/
+/-- The speed-rescaled model sine $`s_{\kappa c^2}(t)` is positive for $`c \ge 0`, $`t > 0`, and
+$`c \cdot t < \pi / \sqrt{\kappa}` (when $`\kappa > 0`). -/
 theorem curvatureSine_mul_sq_pos {κ c t : ℝ} (hc : 0 ≤ c) (ht : 0 < t)
     (hbound : 0 < κ → c * t < π / √κ) : 0 < curvatureSine (κ * c ^ 2) t := by
   rcases hc.eq_or_lt with rfl | hcpos
@@ -282,8 +287,8 @@ theorem curvatureSine_mul_sq_pos {κ c t : ℝ} (hc : 0 ≤ c) (ht : 0 < t)
   · rw [curvatureSine_mul_sq κ hcpos.ne']
     exact div_pos (curvatureSine_pos (mul_pos hcpos ht) hbound) hcpos
 
-/-- The speed-rescaled model sine `s_(κ c²)(t)` is nonnegative for `c ≥ 0`, `t ≥ 0`, and
-`c * t ≤ π / √κ` (when `κ > 0`). -/
+/-- The speed-rescaled model sine $`s_{\kappa c^2}(t)` is nonnegative for $`c \ge 0`, $`t \ge 0`,
+and $`c \cdot t \le \pi / \sqrt{\kappa}` (when $`\kappa > 0`). -/
 theorem curvatureSine_mul_sq_nonneg {κ c t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t)
     (hbound : 0 < κ → c * t ≤ π / √κ) : 0 ≤ curvatureSine (κ * c ^ 2) t := by
   rcases hc.eq_or_lt with rfl | hcpos
@@ -291,19 +296,19 @@ theorem curvatureSine_mul_sq_nonneg {κ c t : ℝ} (hc : 0 ≤ c) (ht : 0 ≤ t)
   · rw [curvatureSine_mul_sq κ hcpos.ne']
     exact div_nonneg (curvatureSine_nonneg (mul_nonneg hcpos.le ht) hbound) hcpos.le
 
-/-- At unit time, the speed-rescaled model sine `s_(κ c²)(1)` is positive for `c ≥ 0` with
-`c < π / √κ` (when `κ > 0`). -/
+/-- At unit time, the speed-rescaled model sine $`s_{\kappa c^2}(1)` is positive for $`c \ge 0` with
+$`c < \pi / \sqrt{\kappa}` (when $`\kappa > 0`). -/
 theorem curvatureSine_mul_sq_one_pos {κ c : ℝ} (hc : 0 ≤ c)
     (hbound : 0 < κ → c < π / √κ) : 0 < curvatureSine (κ * c ^ 2) 1 :=
   curvatureSine_mul_sq_pos hc zero_lt_one (by simpa using hbound)
 
-/-- At unit time, the speed-rescaled model sine `s_(κ c²)(1)` is nonnegative for `c ≥ 0` with
-`c ≤ π / √κ` (when `κ > 0`). -/
+/-- At unit time, the speed-rescaled model sine $`s_{\kappa c^2}(1)` is nonnegative for $`c \ge 0`
+with $`c \le \pi / \sqrt{\kappa}` (when $`\kappa > 0`). -/
 theorem curvatureSine_mul_sq_one_nonneg {κ c : ℝ} (hc : 0 ≤ c)
     (hbound : 0 < κ → c ≤ π / √κ) : 0 ≤ curvatureSine (κ * c ^ 2) 1 :=
   curvatureSine_mul_sq_nonneg hc zero_le_one (by simpa using hbound)
 
-/-- **Scaling law** of the model cosine: `c_(κ/c²)(c t) = c_κ(t)` for `c ≠ 0`. -/
+/-- *Scaling law* of the model cosine: $`c_{\kappa/c^2}(c t) = c_{\kappa}(t)` for $`c \ne 0`. -/
 theorem curvatureCosine_div_sq_mul (κ : ℝ) {c : ℝ} (hc : c ≠ 0) (t : ℝ) :
     curvatureCosine (κ / c ^ 2) (c * t) = curvatureCosine κ t := by
   rcases hc.lt_or_gt with hc | hc

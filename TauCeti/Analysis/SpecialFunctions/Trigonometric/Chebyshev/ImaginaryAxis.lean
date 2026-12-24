@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebyshev polynomials on the imaginary axis
 
-The point `sinh y * i` of the imaginary axis is `cos (π / 2 - y i)`, so
-`T n (sinh y * i) = cos (n (π / 2 - y i))`, and the modulus of a complex cosine is at least the
-absolute value of the hyperbolic sine of its imaginary part. Hence
-`|sinh (n y)| ≤ |T n (sinh y * i)|`: on the imaginary axis the Chebyshev polynomials grow
-exponentially in `|n|`. This lower bound controls the node polynomial of the Chebyshev points at a
-point `i b`, and so the error of interpolating a function with poles at `± i b` at those points.
+The point $`\operatorname{sinh}(y) \cdot i` of the imaginary axis is $`\cos(\pi / 2 - y(i))`, so
+$`T(n, \operatorname{sinh}(y) \cdot i) = \cos(n(\pi / 2 - y(i)))`, and the modulus of a complex
+cosine is at least the absolute value of the hyperbolic sine of its imaginary part. Hence
+$`|\sinh(n y)| \le |T(n, \sinh(y) \cdot i)|`: on the imaginary axis the Chebyshev polynomials grow
+exponentially in $`|n|`. This lower bound controls the node polynomial of the Chebyshev points at a
+point $`i b`, and so the error of interpolating a function with poles at $`\pm i b` at those points.
 
 ## Main declarations
 
-* `Polynomial.Chebyshev.abs_sinh_mul_le_norm_T_complex_sinh_mul_I`: for every integer `n` and real
-  `y`, `|sinh (n y)| ≤ ‖T n (sinh y * i)‖`.
+* {forward}`Polynomial.Chebyshev.abs_sinh_mul_le_norm_T_complex_sinh_mul_I`: for every integer $`n`
+  and real $`y`, $`|\sinh(n y)| \le \|T(n, \sinh(y) \cdot i)\|`.
 -/
 
 public section
@@ -30,8 +33,8 @@ namespace Polynomial.Chebyshev
 
 open Complex
 
-/-- On the imaginary axis the Chebyshev polynomial `T n` grows exponentially:
-`|sinh (n y)| ≤ ‖T n (sinh y * i)‖` for every integer `n` and real `y`. -/
+/-- On the imaginary axis the Chebyshev polynomial {lean}`T ℂ n` grows exponentially:
+$`|\sinh(n y)| \le \|T(n, \sinh(y) \cdot i)\|` for every integer {lean}`n` and real {lean}`y`. -/
 theorem abs_sinh_mul_le_norm_T_complex_sinh_mul_I (n : ℤ) (y : ℝ) :
     |Real.sinh (n * y)| ≤ ‖(T ℂ n).eval (Real.sinh y * I)‖ := by
   have h : (Real.sinh y * I : ℂ) = cos (Real.pi / 2 - y * I) := by

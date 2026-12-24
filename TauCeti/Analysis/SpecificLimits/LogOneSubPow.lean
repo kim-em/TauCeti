@@ -8,23 +8,29 @@ module
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exponential growth rate of `1 - z ^ n`
+# The exponential growth rate of $`1 - z^n`
 
-For an element `z` of a seminormed ring with a multiplicative norm, the sequence `‖1 - z ^ n‖`
-grows like `max 1 ‖z‖ ^ n`: if `‖z‖ ≠ 1`, then `log ‖1 - z ^ n‖ / n` tends to `log⁺ ‖z‖` as
-`n → ∞`. When `‖1‖ = 1`, the norms tend to `1` for `‖z‖ < 1`, and for `‖z‖ > 1` they are
-`‖z‖ ^ n` up to a factor that tends to `1`. On the unit circle the limit can fail: for a suitable
-complex `z` of norm `1`, `‖1 - z ^ n‖` is at most `7 n 2 ^ (-n)` for infinitely many `n`.
+For an element $`z` of a seminormed ring with a multiplicative norm, the sequence $`\|1 - z^n\|`
+grows like $`\max 1 \|z\|^n`: if $`\|z\| \ne 1`, then $`\log \|1 - z^n\| / n` tends to
+$`\log^+ \|z\|` as $`n \to \infty`. When $`\|1\| = 1`, the norms tend to $`1` for $`\|z\| < 1`, and
+for $`\|z\| > 1` they are $`\|z\|^n` up to a factor that tends to $`1`. On the unit circle the limit
+can fail: for a suitable complex $`z` of norm $`1`, $`\|1 - z^n\|` is at most $`7 n 2^{-n}` for
+infinitely many $`n`.
 
-For real numbers the limit holds with no hypothesis, since at `r = ±1` the values
-`log |1 - r ^ n|` are `log 0 = 0` or `log 2`.
+For real numbers the limit holds with no hypothesis, since at $`r = \pm1` the values
+$`\log |1 - r^n|` are $`\log 0 = 0` or $`\log 2`.
 
 ## Main statements
 
-* `Real.tendsto_log_abs_one_sub_pow_div_atTop`: `log |1 - r ^ n| / n → log⁺ r` for every real `r`.
-* `TauCeti.tendsto_log_norm_one_sub_pow_div_atTop`: `log ‖1 - z ^ n‖ / n → log⁺ ‖z‖` for `‖z‖ ≠ 1`.
+* {forward}`Real.tendsto_log_abs_one_sub_pow_div_atTop`: $`\log |1 - r^n| / n \to \log^+ r` for
+  every real $`r`.
+* {forward}`TauCeti.tendsto_log_norm_one_sub_pow_div_atTop`:
+  $`\log \|1 - z^n\| / n \to \log^+ \|z\|` for $`\|z\| \ne 1`.
 -/
 
 public section
@@ -34,8 +40,9 @@ open scoped Real
 
 namespace Real
 
-/-- For every real `r`, `log |1 - r ^ n| / n` tends to `log⁺ r` as `n → ∞`. At `r = ±1` the
-values `log |1 - r ^ n|` are `0` or `log 2`, so no hypothesis on `r` is needed. -/
+/-- For every real {lean}`r`, $`\log |1 - r^n| / n` tends to $`\log^+ r` as $`n \to \infty`. At
+$`r = \pm1` the values $`\log |1 - r^n|` are $`0` or {lean}`log 2`, so no hypothesis on {lean}`r` is
+needed. -/
 theorem tendsto_log_abs_one_sub_pow_div_atTop (r : ℝ) :
     Tendsto (fun n : ℕ ↦ log |1 - r ^ n| / n) atTop (𝓝 (log⁺ r)) := by
   -- Inside the unit interval, `|1 - s ^ n| → 1`, so the logarithm is bounded.
@@ -86,8 +93,8 @@ end Real
 
 namespace TauCeti
 
-/-- **The growth rate of `1 - z ^ n`.** In a seminormed ring with a multiplicative norm, if
-`‖z‖ ≠ 1`, then `log ‖1 - z ^ n‖ / n` tends to `log⁺ ‖z‖` as `n → ∞`. -/
+/-- *The growth rate of $`1 - z^n`.* In a seminormed ring with a multiplicative norm, if
+$`\|z\| \ne 1`, then $`\log \|1 - z^n\| / n` tends to $`\log^+ \|z\|` as $`n \to \infty`. -/
 theorem tendsto_log_norm_one_sub_pow_div_atTop {R : Type*} [SeminormedRing R] [NormMulClass R]
     {z : R} (hz : ‖z‖ ≠ 1) :
     Tendsto (fun n : ℕ ↦ Real.log ‖1 - z ^ n‖ / n) atTop (𝓝 (log⁺ ‖z‖)) := by

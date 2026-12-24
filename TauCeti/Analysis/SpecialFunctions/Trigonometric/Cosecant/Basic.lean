@@ -19,17 +19,19 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Convex.HermiteHadamard
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+set_option doc.verso true
+
 /-!
 # Cosecant sums and integrals
 
-The sum of `1 / sin (π k / q)` over the nonzero frequencies `1 ≤ k < q` is bounded
-by `(2q / π) log (4q / π)`. The leading constant `2 / π` is used in explicit
+The sum of $`1 / \sin(\pi(k) / q)` over the nonzero frequencies $`1 \le k < q` is bounded
+by $`(2q / \pi) \log (4q / \pi)`. The leading constant $`2 / \pi` is used in explicit
 Pólya–Vinogradov bounds for character interval sums. For squared cosecant we give convexity
 and an integral formula.
 
 The midpoint integral comparison is from C. Pomerance, *Remarks on the Pólya–Vinogradov
 inequality*, Integers 11 (2011), 531–542, proof of Lemma 4. Here the symmetric integral is
-bounded directly by `x < tan x`, so no positive inverse-square correction is needed.
+bounded directly by $`x < \tan x`, so no positive inverse-square correction is needed.
 -/
 
 public section
@@ -37,7 +39,7 @@ public section
 open Set MeasureTheory intervalIntegral
 namespace Real
 
-/-- Cosecant is convex on `(0, π)`: it is the decreasing convex reciprocal composed with
+/-- Cosecant is convex on $`(0, \pi)`: it is the decreasing convex reciprocal composed with
 positive concave sine. -/
 theorem convexOn_inv_sin_Ioo : ConvexOn ℝ (Ioo 0 π) (fun x ↦ (sin x)⁻¹) := by
   have hsin := strictConcaveOn_sin_Icc.concaveOn.subset Ioo_subset_Icc_self (convex_Ioo 0 π)
@@ -50,7 +52,7 @@ theorem convexOn_inv_sin_Ioo : ConvexOn ℝ (Ioo 0 π) (fun x ↦ (sin x)⁻¹) 
     (isPreconnected_Ioo.image sin continuous_sin.continuousOn).convex
   exact (hinv.subset himg hconv).comp_concaveOn hsin (inv_antitoneOn_Ioi.mono himg)
 
-/-- The derivative of `log (tan (x / 2))` is cosecant wherever `sin x` is nonzero. -/
+/-- The derivative of {lean}`log (tan (x / 2))` is cosecant wherever {lean}`sin x` is nonzero. -/
 theorem hasDerivAt_log_tan_half {x : ℝ} (hx : sin x ≠ 0) :
     HasDerivAt (fun t ↦ log (tan (t / 2))) (sin x)⁻¹ x := by
   have hs : sin x = 2 * sin (x / 2) * cos (x / 2) := by
@@ -71,7 +73,7 @@ theorem integral_inv_sin {a b : ℝ} (hne : ∀ x ∈ uIcc a b, sin x ≠ 0) :
   integral_eq_sub_of_hasDerivAt (fun x hx ↦ hasDerivAt_log_tan_half (hne x hx))
     ((continuous_sin.continuousOn.inv₀ hne).intervalIntegrable)
 
-/-- Cosecant is continuous between its consecutive poles at `0` and `π`. -/
+/-- Cosecant is continuous between its consecutive poles at $`0` and $`\pi`. -/
 theorem continuousOn_inv_sin_Ioo : ContinuousOn (fun x ↦ (sin x)⁻¹) (Ioo 0 π) :=
   continuous_sin.continuousOn.inv₀ fun _ hx ↦ (sin_pos_of_pos_of_lt_pi hx.1 hx.2).ne'
 
@@ -80,7 +82,7 @@ private theorem intervalIntegrable_inv_sin_of_mem_Ioo {a b : ℝ}
     IntervalIntegrable (fun x ↦ (sin x)⁻¹) volume a b :=
   (continuousOn_inv_sin_Ioo.mono (ordConnected_Ioo.uIcc_subset ha hb)).intervalIntegrable
 
-/-- The squared cosecant is convex between `0` and `π`. -/
+/-- The squared cosecant is convex between $`0` and $`\pi`. -/
 theorem convexOn_inv_sin_sq_Ioo : ConvexOn ℝ (Ioo 0 π) (fun x ↦ (sin x ^ 2)⁻¹) := by
   convert convexOn_inv_sin_Ioo.pow
     (fun x hx ↦ inv_nonneg.mpr (sin_pos_of_pos_of_lt_pi hx.1 hx.2).le) 2 using 1
@@ -137,8 +139,8 @@ private theorem mul_sum_inv_sin_le_integral (q : ℕ) :
     obtain ⟨ha, hb⟩ := hends k (Finset.mem_Ico.mpr hk)
     exact intervalIntegrable_inv_sin_of_mem_Ioo ha hb
 
-/-- The sum of cosecants at the nonzero frequencies of level `q` is strictly less than
-`(2q / π) log (4q / π)`. This includes the empty sum at `q = 1`. -/
+/-- The sum of cosecants at the nonzero frequencies of level {lean}`q` is strictly less than
+$`(2q / \pi) \log (4q / \pi)`. This includes the empty sum at $`q = 1`. -/
 theorem sum_inv_sin_pi_mul_div_lt {q : ℕ} (hq : 0 < q) :
     ∑ k ∈ Finset.Ico 1 q, (sin (π * k / q))⁻¹ <
       (2 * q / π) * log (4 * q / π) := by

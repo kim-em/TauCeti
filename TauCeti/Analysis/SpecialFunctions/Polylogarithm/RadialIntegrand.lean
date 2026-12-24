@@ -15,50 +15,58 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Integrability
 import TauCeti.Basic.Complex.Basic
 import TauCeti.MeasureTheory.Function.DeLaValleePoussin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of the polylogarithm's radial integrand
 
-For `k : ℕ` and `z : ℂ`, the polylogarithm of weight `k + 2` is the logarithmic radial integral
-`Li_{k+2}(z) = (1 / k!) ∫₀¹ (-log t) ^ k * (-Log (1 - t z)) / t dt`, where `Log` is Mathlib's
-principal complex logarithm. This file proves that the integrand is interval integrable on
-`[0, 1]` for **every** complex `z`, that modifying it at the endpoints or at the possible zero of
-`1 - t z` does not change the integral, that on a compact subset of the principal domain
-`ℂ ∖ [1, ∞) = {z | 1 - z ∈ slitPlane}` it has a single integrable majorant `C * |log t| ^ k`, and
-that over any bounded family of parameters `z` the integrands are uniformly integrable on `(0, 1]`.
+For $`k : \mathbb{N}` and $`z : \mathbb{C}`, the polylogarithm of weight $`k + 2` is the logarithmic
+radial integral
+$`\operatorname{Li}_{k+2}(z) = \frac{1}{k!} \int_0^1 (-\log t)^k \cdot (-\operatorname{Log}(1 - t z)) / t \, dt`,
+where {name}`Complex.log` (written $`\operatorname{Log}`) is Mathlib's principal complex logarithm.
+This file proves that the integrand is interval integrable on $`[0, 1]` for *every* complex $`z`,
+that modifying it at the endpoints or at the possible zero of $`1 - t z` does not change the
+integral, that on a compact subset of the principal domain
+$`\mathbb{C} \setminus [1, \infty) = \{z \mid 1 - z \in \operatorname{slitPlane}\}` (see
+{name}`Complex.slitPlane`) it has a single integrable majorant $`C \cdot |\log t|^k`, and that over
+any bounded family of parameters $`z` the integrands are uniformly integrable on $`(0, 1]`.
 
-Near `t = 0` the factor `-Log (1 - t z)` is `O(t z)`, so the integrand is dominated by a multiple
-of `|log t| ^ k`. Away from `t = 0` the factor `(-log t) ^ k / t` is continuous, and
-`Log (1 - t z)` is integrable even when `1 - t z` vanishes on `[0, 1]` (for real `z ≥ 1`): its
-real part has a logarithmic singularity and its imaginary part is bounded by `π`. On a compact
-subset of the principal domain, `1 - t z` stays uniformly away from zero for `t ∈ [0, 1]`; this
-gives the uniform majorant of the integrand, and the same lower bound controls its derivative
-`(-log t) ^ k / (1 - t z)` in `z`. On a general bounded parameter family `‖z‖ ≤ R`, a common
-integrable majorant need not exist (for example, on the full ball with `R > 1`, the logarithmic
-singularity at `t = 1 / z` moves through `(1 / R, 1)`); instead, translating
-`|log |t - Re(1 / z)|| ^ p` gives a uniform `L^p` bound on `(0, 1]`, and the `p = 2` bound yields
-`MeasureTheory.UniformIntegrable` in `L¹` over the finite-measure interval `(0, 1]`.
+Near $`t = 0` the factor $`-\operatorname{Log}(1 - t z)` is $`O(t z)`, so the integrand is dominated
+by a multiple of $`|\log t|^k`. Away from $`t = 0` the factor $`(-\log t)^k / t` is continuous, and
+$`\operatorname{Log}(1 - t z)` is integrable even when $`1 - t z` vanishes on $`[0, 1]` (for real
+$`z \ge 1`): its real part has a logarithmic singularity and its imaginary part is bounded by
+$`\pi`. On a compact subset of the principal domain, $`1 - t z` stays uniformly away from zero for
+$`t \in [0, 1]`; this gives the uniform majorant of the integrand, and the same lower bound controls
+its derivative $`(-\log t)^k / (1 - t z)` in $`z`. On a general bounded parameter family
+$`\|z\| \le R`, a common integrable majorant need not exist (for example, on the full ball with
+$`R > 1`, the logarithmic singularity at $`t = 1 / z` moves through $`(1 / R, 1)`); instead,
+translating $`|\log |t - \operatorname{Re}(1 / z)||^p` gives a uniform $`L^p` bound on $`(0, 1]`,
+and the $`p = 2` bound yields {name}`MeasureTheory.UniformIntegrable` in $`L^1` over the
+finite-measure interval $`(0, 1]`.
 
 ## Main declarations
 
-* `TauCeti.Polylog.intervalIntegrable_radialIntegrand`: interval integrability on `[0, 1]` for
-  every `z`.
-* `TauCeti.Polylog.ae_one_sub_ofReal_mul_ne_zero` and
-  `TauCeti.Polylog.integral_eq_integral_radialIntegrand_of_eqOn`: modifying the radial integrand
-  at `0`, `1`, and the possible zero of `1 - t z` leaves the integral unchanged.
-* `TauCeti.Polylog.exists_norm_radialIntegrand_le`: the uniform majorant `C * |log t| ^ k` on a
-  compact subset of the principal domain.
-* `TauCeti.Polylog.exists_setLIntegral_norm_radialIntegrand_pow_le` and
-  `TauCeti.Polylog.uniformIntegrable_radialIntegrand`: uniform `L^p` bound and uniform
-  integrability on `(0, 1]` over bounded parameter families.
-* `TauCeti.Polylog.intervalIntegrable_neg_log_pow_div_one_sub_mul`: interval integrability of the
-  differentiated kernel `(-log t) ^ k / (1 - t z)` on `[0, 1]` for `z` in the principal domain.
-* `TauCeti.Polylog.hasDerivAt_integral_radialIntegrand`: parametric complex derivative of the
-  weight-`(k + 2)` radial integral (omitting the factor `(k!)⁻¹`) on the principal domain.
+* {forward}`TauCeti.Polylog.intervalIntegrable_radialIntegrand`: interval integrability on $`[0, 1]`
+  for every $`z`.
+* {forward}`TauCeti.Polylog.ae_one_sub_ofReal_mul_ne_zero` and
+  {forward}`TauCeti.Polylog.integral_eq_integral_radialIntegrand_of_eqOn`: modifying the radial
+  integrand at $`0`, $`1`, and the possible zero of $`1 - t z` leaves the integral unchanged.
+* {forward}`TauCeti.Polylog.exists_norm_radialIntegrand_le`: the uniform majorant
+  $`C \cdot |\log t|^k` on a compact subset of the principal domain.
+* {forward}`TauCeti.Polylog.exists_setLIntegral_norm_radialIntegrand_pow_le` and
+  {forward}`TauCeti.Polylog.uniformIntegrable_radialIntegrand`: uniform $`L^p` bound and uniform
+  integrability on $`(0, 1]` over bounded parameter families.
+* {forward}`TauCeti.Polylog.intervalIntegrable_neg_log_pow_div_one_sub_mul`: interval integrability
+  of the differentiated kernel $`(-\log t)^k / (1 - t z)` on $`[0, 1]` for $`z` in the principal
+  domain.
+* {forward}`TauCeti.Polylog.hasDerivAt_integral_radialIntegrand`: parametric complex derivative of
+  the weight-$`(k + 2)` radial integral (omitting the factor $`(k!)^{-1}`) on the principal domain.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §1.1, (3), p. 50, and §1.4, p. 51.
 -/
 
@@ -76,7 +84,7 @@ private lemma norm_radialIntegrand {t : ℝ} (ht : 0 < t) (k : ℕ) (z : ℂ) :
   rw [norm_div, norm_mul, norm_pow, norm_neg, Complex.norm_real, Real.norm_eq_abs, abs_neg,
     Complex.norm_real, Real.norm_of_nonneg ht.le]
 
-/-- Near `t = 0` the radial integrand is dominated by `(3 / 2) ‖z‖ |log t| ^ k`. -/
+/-- Near $`t = 0` the radial integrand is dominated by $`(3 / 2) \|z\| |\log t|^k`. -/
 private lemma norm_radialIntegrand_le_of_mul_le {t : ℝ} (ht : 0 < t) (k : ℕ) {z : ℂ}
     (htz : t * ‖z‖ ≤ 1 / 2) :
     ‖((-Real.log t : ℝ) : ℂ) ^ k * (-Complex.log (1 - t * z)) / t‖ ≤
@@ -91,9 +99,9 @@ private lemma norm_radialIntegrand_le_of_mul_le {t : ℝ} (ht : 0 < t) (k : ℕ)
       ≤ |Real.log t| ^ k * (3 / 2 * (t * ‖z‖)) := by gcongr
     _ = 3 / 2 * ‖z‖ * |Real.log t| ^ k * t := by ring
 
-/-- The radial integrand `t ↦ (-log t) ^ k * (-Log (1 - t z)) / t` of the polylogarithm of
-weight `k + 2` is interval integrable on `[0, 1]` for every `z : ℂ`, including real `z ≥ 1`,
-where `1 - t z` vanishes at `t = 1 / z`. -/
+/-- The radial integrand $`t \mapsto (-\log t)^k \cdot (-\operatorname{Log}(1 - t z)) / t` of the
+polylogarithm of weight $`k + 2` is interval integrable on $`[0, 1]` for every $`z : \mathbb{C}`,
+including real $`z \ge 1`, where $`1 - t z` vanishes at $`t = 1 / z`. -/
 theorem intervalIntegrable_radialIntegrand (k : ℕ) (z : ℂ) :
     IntervalIntegrable
       (fun t : ℝ ↦ ((-Real.log t : ℝ) : ℂ) ^ k * (-Complex.log (1 - t * z)) / t) volume 0 1 := by
@@ -129,9 +137,9 @@ theorem intervalIntegrable_radialIntegrand (k : ℕ) (z : ℂ) :
     convert hlog.continuousOn_mul hcont using 2 with t
     ring
 
-/-- On a compact subset `K` of the principal domain `ℂ ∖ [1, ∞)`, the radial integrand of the
-polylogarithm of weight `k + 2` has the single integrable majorant `C * |log t| ^ k` on `(0, 1]`,
-uniformly in `z ∈ K`. -/
+/-- On a compact subset {lean}`K` of the principal domain $`\mathbb{C} \setminus [1, \infty)`, the
+radial integrand of the polylogarithm of weight $`k + 2` has the single integrable majorant
+$`C \cdot |\log t|^k` on $`(0, 1]`, uniformly in $`z \in K`. -/
 theorem exists_norm_radialIntegrand_le (k : ℕ) {K : Set ℂ} (hK : IsCompact K)
     (hKΩ : K ⊆ {z : ℂ | 1 - z ∈ Complex.slitPlane}) :
     ∃ C, ∀ z ∈ K, ∀ t ∈ Ioc (0 : ℝ) 1,
@@ -182,15 +190,16 @@ theorem exists_norm_radialIntegrand_le (k : ℕ) {K : Set ℂ} (hK : IsCompact K
           gcongr
           · linarith [le_max_right R 0]
 
-/-- For any `z : ℂ` and measure `μ` on `ℝ` with null singletons (such as Lebesgue measure or any
-atomless Borel measure), `1 - (t : ℂ) * z` is nonzero `μ`-almost everywhere. -/
+/-- For any $`z : \mathbb{C}` and measure {lean}`μ` on $`\mathbb{R}` with null singletons (such as
+Lebesgue measure or any atomless Borel measure), $`1 - (t : \mathbb{C}) \cdot z` is nonzero
+{lean}`μ`-almost everywhere. -/
 theorem ae_one_sub_ofReal_mul_ne_zero (z : ℂ) {μ : Measure ℝ} [NullSingletonClass μ] :
     ∀ᵐ t : ℝ ∂μ, 1 - (t : ℂ) * z ≠ 0 := by
   rw [ae_iff]
   simpa [not_not] using (Complex.subsingleton_one_sub_ofReal_mul_eq_zero z).measure_zero μ
 
-/-- Any function agreeing with the polylogarithm's radial integrand on `(0, 1)` away from the
-possible zero of `1 - t z` has the same interval integral on `[0, 1]`. -/
+/-- Any function agreeing with the polylogarithm's radial integrand on $`(0, 1)` away from the
+possible zero of $`1 - t z` has the same interval integral on $`[0, 1]`. -/
 theorem integral_eq_integral_radialIntegrand_of_eqOn (k : ℕ) (z : ℂ) {g : ℝ → ℂ}
     (hg : EqOn g (fun t : ℝ ↦ ((-Real.log t : ℝ) : ℂ) ^ k * (-Complex.log (1 - t * z)) / t)
       {t ∈ Ioo (0 : ℝ) 1 | 1 - (t : ℂ) * z ≠ 0}) :
@@ -204,9 +213,9 @@ theorem integral_eq_integral_radialIntegrand_of_eqOn (k : ℕ) (z : ℂ) {g : �
   filter_upwards [hIoo, ae_one_sub_ofReal_mul_ne_zero z] with t ht₁ ht₂ htIoc
   exact hg ⟨ht₁ htIoc, ht₂⟩
 
-/-- Away from `t = 0` (`0 < a ≤ 1`), the Lebesgue integral of the `p`-th power of the norm of the
-polylogarithm radial integrand on `(a, 1]` is bounded by `(|log a| ^ k / a) ^ p` times that of
-`t ↦ Log (1 - t * z)` on `(a, 1]`. -/
+/-- Away from $`t = 0` ($`0 < a \le 1`), the Lebesgue integral of the {lean}`p`-th power of the norm
+of the polylogarithm radial integrand on $`(a, 1]` is bounded by $`(|\log a|^k / a)^p` times that of
+$`t \mapsto \operatorname{Log}(1 - t z)` on $`(a, 1]`. -/
 private lemma setLIntegral_norm_radialIntegrand_pow_Ioc_le (p k : ℕ) {a : ℝ} (ha0 : 0 < a)
     (ha1 : a ≤ 1) (z : ℂ) :
     ∫⁻ t in Ioc a 1,
@@ -227,8 +236,8 @@ private lemma setLIntegral_norm_radialIntegrand_pow_Ioc_le (p k : ℕ) {a : ℝ}
   exact ENNReal.ofReal_le_ofReal
     ((pow_le_pow_left₀ (norm_nonneg _) h1 p).trans_eq (mul_pow _ _ p))
 
-/-- Over any bounded ball `‖z‖ ≤ R`, the radial integrand of weight `k + 2` has a uniform `L^p`
-bound on `(0, 1]`. -/
+/-- Over any bounded ball $`\|z\| \le R`, the radial integrand of weight $`k + 2` has a uniform
+$`L^p` bound on $`(0, 1]`. -/
 theorem exists_setLIntegral_norm_radialIntegrand_pow_le (p k : ℕ) (R : ℝ) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ z : ℂ, ‖z‖ ≤ R →
       ∫⁻ t in Ioc (0 : ℝ) 1,
@@ -272,9 +281,10 @@ theorem exists_setLIntegral_norm_radialIntegrand_pow_le (p k : ℕ) (R : ℝ) :
         simp_rw [ENNReal.ofReal_mul hRp]
         exact lintegral_const_mul _ (by fun_prop)
 
-/-- Over any bounded family of complex parameters `z i`, the radial integrands of the polylogarithm
-of weight `k + 2` are uniformly integrable (`MeasureTheory.UniformIntegrable`, and hence
-`MeasureTheory.UnifIntegrable` via `.unifIntegrable`) on `(0, 1]`. -/
+/-- Over any bounded family of complex parameters $`z(i)`, the radial integrands of the
+polylogarithm of weight $`k + 2` are uniformly integrable ({name}`MeasureTheory.UniformIntegrable`,
+and hence {name}`MeasureTheory.UnifIntegrable` via
+{name}`MeasureTheory.UniformIntegrable.unifIntegrable`) on $`(0, 1]`. -/
 theorem uniformIntegrable_radialIntegrand {ι : Type*} (k : ℕ) {z : ι → ℂ}
     (hz : Bornology.IsBounded (Set.range z)) :
     UniformIntegrable
@@ -290,8 +300,8 @@ theorem uniformIntegrable_radialIntegrand {ι : Type*} (k : ℕ) {z : ι → ℂ
     (fun i ↦ (intervalIntegrable_radialIntegrand k (z i)).1.aestronglyMeasurable)
     hC fun i ↦ hCz (z i) (hR (z i) (mem_range_self i))
 
-/-- Pointwise complex derivative of the radial polylogarithm integrand in `w` away from `t = 0`
-whenever `1 - t * w ∈ Complex.slitPlane`. -/
+/-- Pointwise complex derivative of the radial polylogarithm integrand in {lean}`w` away from
+$`t = 0` whenever {lean}`1 - t * w ∈ Complex.slitPlane`. -/
 private lemma hasDerivAt_radialIntegrand (k : ℕ) {t : ℝ} (ht : t ≠ 0) {w : ℂ}
     (htw : 1 - (t : ℂ) * w ∈ Complex.slitPlane) :
     HasDerivAt
@@ -307,9 +317,9 @@ private lemma hasDerivAt_radialIntegrand (k : ℕ) {t : ℝ} (ht : t ≠ 0) {w :
   field_simp [ht0, htw0]
   ring
 
-/-- Parametric differentiation of the weight-`(k + 2)` radial integral (omitting the factor
-`(k!)⁻¹`) on the principal domain, yielding both interval integrability of the differentiated kernel
-and `HasDerivAt` of the integral. -/
+/-- Parametric differentiation of the weight-$`(k + 2)` radial integral (omitting the factor
+$`(k!)^{-1}`) on the principal domain, yielding both interval integrability of the differentiated
+kernel and {name}`HasDerivAt` of the integral. -/
 private lemma intervalIntegrable_and_hasDerivAt_radialIntegrand (k : ℕ) {z : ℂ}
     (hz : 1 - z ∈ Complex.slitPlane) :
     IntervalIntegrable
@@ -349,17 +359,18 @@ private lemma intervalIntegrable_and_hasDerivAt_radialIntegrand (k : ℕ) {z : �
     (by fun_prop : Measurable (F' z)).aestronglyMeasurable
     hbound hbound_int hdiff
 
-/-- For every `k : ℕ` and `z` in `{z | 1 - z ∈ Complex.slitPlane}`, the differentiated radial
-kernel `t ↦ (-Real.log t) ^ k / (1 - t * z)` is interval integrable on `[0, 1]`. -/
+/-- For every $`k : \mathbb{N}` and {lean}`z` in {lean}`{z | 1 - z ∈ Complex.slitPlane}`, the
+differentiated radial kernel {lean}`fun t : ℝ ↦ ((-Real.log t : ℝ) : ℂ) ^ k / (1 - (t : ℂ) * z)` is
+interval integrable on $`[0, 1]`. -/
 theorem intervalIntegrable_neg_log_pow_div_one_sub_mul (k : ℕ) {z : ℂ}
     (hz : 1 - z ∈ Complex.slitPlane) :
     IntervalIntegrable
       (fun t : ℝ ↦ ((-Real.log t : ℝ) : ℂ) ^ k / (1 - (t : ℂ) * z)) volume 0 1 :=
   (intervalIntegrable_and_hasDerivAt_radialIntegrand k hz).1
 
-/-- On the principal domain `{z | 1 - z ∈ Complex.slitPlane}`, the weight-`(k + 2)` radial
-integral (omitting the factor `(k!)⁻¹`) has complex derivative
-`∫ t in 0..1, (-Real.log t) ^ k / (1 - t * z)`. -/
+/-- On the principal domain {lean}`{z | 1 - z ∈ Complex.slitPlane}`, the weight-$`(k + 2)` radial
+integral (omitting the factor $`(k!)^{-1}`) has complex derivative
+{lean}`∫ t in 0..1, (-Real.log t) ^ k / (1 - t * z)`. -/
 theorem hasDerivAt_integral_radialIntegrand (k : ℕ) {z : ℂ} (hz : 1 - z ∈ Complex.slitPlane) :
     HasDerivAt
       (fun w : ℂ ↦ ∫ t : ℝ in 0..1,

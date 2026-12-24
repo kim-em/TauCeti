@@ -11,13 +11,16 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.RingTheory.Binomial
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced and well-poised parameter lists, and Lerch's sum
 
 A generalized hypergeometric series `_{q+1}F_q` with upper parameters `[a₁, …, a_{q+1}]` and lower
-parameters `[b₁, …, b_q]` is *well-poised* if `a₁ + b₁ = ⋯ = a_q + b_q = a_{q+1} + 1`, *very
-well-poised* if moreover `a₁ = b₁ + 1`, and *`k`-balanced* if some `aⱼ` is a nonpositive integer
+parameters `[b₁, …, b_q]` is _well-poised_ if `a₁ + b₁ = ⋯ = a_q + b_q = a_{q+1} + 1`, *very
+well-poised* if moreover `a₁ = b₁ + 1`, and _`k`-balanced_ if some `aⱼ` is a nonpositive integer
 (so that the numerator vanishes past a finite cutoff) and
 `a₁ + ⋯ + a_{q+1} + k = b₁ + ⋯ + b_q` (DLMF 16.4.1–16.4.2; Andrews–Askey–Roy,
 Defs. 3.3.1–3.3.2). Both predicates on lists include the shape of `_{q+1}F_q`: one more upper
@@ -28,7 +31,7 @@ entry moved to the end before applying `List.IsWellPoised`. Over a commutative p
 balance does not depend on the order (`List.Perm.isBalanced_iff`). Balance alone does not ensure
 that the retained terms of the ordinary series are defined when lower parameters are singular.
 
-Lerch's sum (DLMF 16.4.2_5) is the telescoping evaluation
+Lerch's sum (DLMF 16.4.2\_5) is the telescoping evaluation
 
 `∑_{k ≤ n} (a)ₖ/(c)ₖ = (c − 1)/(c − a − 1) · (1 − (a)_{n+1}/(c − 1)_{n+1})`
 
@@ -59,7 +62,7 @@ is `a (ψ(a + n + 1) − ψ(a))` when `a ∉ {0, −1, −2, …}`.
   and `List.IsBalanced.eq_sub`: the lists determine `k = ∑ b − ∑ a`.
 * `TauCeti.sub_sub_one_mul_sum_range_ascPochhammer_eval_div`: the identity
   `(c − a − 1) ∑_{k ≤ n} (a)ₖ/(c)ₖ = c − 1 − (a)_{n+1}/(c)ₙ` for `(c)ₙ ≠ 0`.
-* `TauCeti.sum_range_ascPochhammer_eval_div_eq`: Lerch's sum, DLMF 16.4.2_5.
+* `TauCeti.sum_range_ascPochhammer_eval_div_eq`: Lerch's sum, DLMF 16.4.2\_5.
 * `TauCeti.sum_range_ascPochhammer_eval_div_add_one`: the limiting form
   `∑_{k ≤ n} (a)ₖ/(a + 1)ₖ = a ∑_{k ≤ n} 1/(a + k)` for `(a)_{n+1} ≠ 0`.
 * `Complex.sum_range_ascPochhammer_eval_div_add_one_eq_mul_digamma_sub`: its digamma form
@@ -69,21 +72,22 @@ is `a (ψ(a + n + 1) − ψ(a))` when `a ∉ {0, −1, −2, …}`.
 
 The parameters live in any type with the operations the definitions use; the sums live in a field
 (`ℚ`, `ℝ`, `ℂ`, or a field of positive characteristic); the limiting form holds in any division
-ring. The Pochhammer symbol `(x)ₖ` is
-`(ascPochhammer K k).eval x`. The proofs of Lerch's sum are adapted from
-`generalizedHypergeometric_finite_ratio_sum`, `generalizedHypergeometric_finite_ratio_sum_closed`
-and `generalizedHypergeometric_finite_ratio_sum_limit` in
+ring. The Pochhammer symbol `(x)ₖ` is `(ascPochhammer K k).eval x`. The proofs of Lerch's sum are
+adapted from `generalizedHypergeometric_finite_ratio_sum`,
+`generalizedHypergeometric_finite_ratio_sum_closed` and
+`generalizedHypergeometric_finite_ratio_sum_limit` in
 `DLMF/GeneralizedHypergeometric/TerminatingUnitArgument.lean`, and the definitions from
 `IsWellPoised`, `IsVeryWellPoised` and `IsKBalanced` in
 `DLMF/GeneralizedHypergeometric/Basic/ParametersAndSeries.lean`, of B. Braams, `lean-DLMF`
-<https://github.com/bjbraams/lean-DLMF> (Apache-2.0); there the parameters are indexed by `Fin`.
+{url}`https://github.com/bjbraams/lean-DLMF` (Apache-2.0); there the parameters are indexed by
+`Fin`.
 
 ## References
 
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Encyclopedia of Mathematics and its
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Encyclopedia of Mathematics and its
   Applications 71, Cambridge University Press, 1999, Defs. 3.3.1–3.3.2, p. 140.
-* NIST *Digital Library of Mathematical Functions*, 16.4.1, 16.4.2 and 16.4.2_5,
-  <https://dlmf.nist.gov/16.4>.
+* NIST _Digital Library of Mathematical Functions_, 16.4.1, 16.4.2 and 16.4.2\_5,
+  {url}`https://dlmf.nist.gov/16.4`.
 -/
 
 public section
@@ -98,29 +102,29 @@ section WellPoised
 
 variable {K : Type*} [Add K] [One K]
 
-/-- The upper parameters `a = [a₁, …, a_{q+1}]` and the lower parameters `b = [b₁, …, b_q]` are
-*well-poised* (DLMF 16.4.1) if `a` is nonempty with last entry `u = a_{q+1}`, the remaining entries
-of `a` and those of `b` have the same number `q`, and `aᵢ + bᵢ = u + 1` for every `i ≤ q`. The
-last upper parameter is the unpaired one, as in DLMF 16.4.1, so the property depends on the order
-of the lists. If the unpaired upper parameter is written first, move it to the end before
-applying this predicate. -/
+/-- The upper parameters $`a = [a_1, \ldots, a_{q+1}]` and the lower parameters
+$`b = [b_1, \ldots, b_q]` are _well-poised_ (DLMF 16.4.1) if {lean}`a` is nonempty with last entry
+$`u = a_{q+1}`, the remaining entries of {lean}`a` and those of {lean}`b` have the same number $`q`,
+and $`a_i + b_i = u + 1` for every $`i \le q`. The last upper parameter is the unpaired one, as in
+DLMF 16.4.1, so the property depends on the order of the lists. If the unpaired upper parameter is
+written first, move it to the end before applying this predicate. -/
 def IsWellPoised (a b : List K) : Prop :=
   ∃ u, a.getLast? = some u ∧ Forall₂ (fun x y => x + y = u + 1) a.dropLast b
 
-/-- The defining formula of `List.IsWellPoised`. -/
+/-- The defining formula of {name}`List.IsWellPoised`. -/
 theorem isWellPoised_def (a b : List K) :
     IsWellPoised a b ↔
       ∃ u, a.getLast? = some u ∧ Forall₂ (fun x y => x + y = u + 1) a.dropLast b := Iff.rfl
 
-/-- The lists `a ++ [u]` and `b` are well-poised exactly when the entries of `a` and `b`, paired in
-order, all sum to `u + 1`. -/
+/-- The lists $`a ++ [u]` and {lean}`b` are well-poised exactly when the entries of {lean}`a` and
+{lean}`b`, paired in order, all sum to $`u + 1`. -/
 @[simp]
 theorem isWellPoised_append_singleton_iff (a b : List K) (u : K) :
     IsWellPoised (a ++ [u]) b ↔ Forall₂ (fun x y => x + y = u + 1) a b := by
   simp [isWellPoised_def]
 
-/-- The lists `a` and `b` are well-poised exactly when `a = a' ++ [u]`, where the entries of `a'`
-and `b`, paired in order, all sum to `u + 1`. -/
+/-- The lists {lean}`a` and {lean}`b` are well-poised exactly when $`a = a' ++ [u]`, where the
+entries of $`a'` and {lean}`b`, paired in order, all sum to $`u + 1`. -/
 theorem isWellPoised_iff_exists_append (a b : List K) :
     IsWellPoised a b ↔ ∃ a' u, a = a' ++ [u] ∧ Forall₂ (fun x y => x + y = u + 1) a' b := by
   constructor
@@ -144,9 +148,9 @@ theorem isWellPoised_singleton_iff (u : K) (b : List K) : IsWellPoised [u] b ↔
 theorem isWellPoised_nil_right_iff (a : List K) : IsWellPoised a [] ↔ ∃ u, a = [u] := by
   simp [isWellPoised_iff_exists_append]
 
-/-- Peeling off the first pair: for a nonempty `a`, the lists `x :: a` and `y :: b` are
-well-poised exactly when `x + y = u + 1` for the last entry `u` of `a`, and `a` and `b` are
-well-poised. -/
+/-- Peeling off the first pair: for a nonempty {lean}`a`, the lists $`x :: a` and $`y :: b` are
+well-poised exactly when $`x + y = u + 1` for the last entry $`u` of {lean}`a`, and {lean}`a` and
+{lean}`b` are well-poised. -/
 @[simp]
 theorem isWellPoised_cons_cons_iff (x y : K) {a : List K} (ha : a ≠ []) (b : List K) :
     IsWellPoised (x :: a) (y :: b) ↔ x + y = a.getLast ha + 1 ∧ IsWellPoised a b := by
@@ -160,20 +164,20 @@ theorem IsWellPoised.length_eq {a b : List K} (h : IsWellPoised a b) :
   obtain ⟨a', u, rfl, hf⟩ := (isWellPoised_iff_exists_append a b).1 h
   simp [Forall₂.length_eq hf]
 
-/-- The upper parameters `a` and the lower parameters `b` are *very well-poised* if they are
-well-poised and the first upper parameter exceeds the first lower parameter by `1`,
-`a₁ = b₁ + 1`. This needs `b` nonempty. In first-unpaired notation `[u, v, …]`, move `u` to the
-end: the extra condition becomes `v = b₁ + 1`. Over `ℂ`, well-poisedness gives `v + b₁ = u + 1`,
-so this is equivalent to `v = u/2 + 1` (and `b₁ = u/2`). -/
+/-- The upper parameters {lean}`a` and the lower parameters {lean}`b` are _very well-poised_ if they
+are well-poised and the first upper parameter exceeds the first lower parameter by $`1`,
+$`a_1 = b_1 + 1`. This needs {lean}`b` nonempty. In first-unpaired notation $`[u, v, \ldots]`, move
+$`u` to the end: the extra condition becomes $`v = b_1 + 1`. Over $`\mathbb{C}`, well-poisedness
+gives $`v + b_1 = u + 1`, so this is equivalent to $`v = u/2 + 1` (and $`b_1 = u/2`). -/
 def IsVeryWellPoised (a b : List K) : Prop :=
   IsWellPoised a b ∧ a.head? = b.head?.map (· + 1)
 
-/-- The defining formula of `List.IsVeryWellPoised`. -/
+/-- The defining formula of {name}`List.IsVeryWellPoised`. -/
 theorem isVeryWellPoised_def (a b : List K) :
     IsVeryWellPoised a b ↔ IsWellPoised a b ∧ a.head? = b.head?.map (· + 1) := Iff.rfl
 
-/-- The lists `x :: a` and `y :: b` are very well-poised exactly when they are well-poised and
-`x = y + 1`. -/
+/-- The lists $`x :: a` and $`y :: b` are very well-poised exactly when they are well-poised and
+$`x = y + 1`. -/
 @[simp]
 theorem isVeryWellPoised_cons_cons_iff (x y : K) (a b : List K) :
     IsVeryWellPoised (x :: a) (y :: b) ↔ IsWellPoised (x :: a) (y :: b) ∧ x = y + 1 := by
@@ -204,11 +208,11 @@ section WellPoisedSum
 
 variable {K : Type*} [AddCommMonoidWithOne K]
 
-/-- The upper and lower parameters `a ++ [u]` and `b` of a well-poised pair satisfy
-`a₁ + ⋯ + a_q + b₁ + ⋯ + b_q = q (u + 1)`. The left side is invariant under reordering with the
-unpaired entry `u` fixed. The full upper sum `(a ++ [u]).sum` is invariant under any reordering;
-the paired upper sum omits the chosen `u`. This gives a necessary condition for a reordering to
-be well-poised. -/
+/-- The upper and lower parameters $`a ++ [u]` and {lean}`b` of a well-poised pair satisfy
+$`a_1 + \cdots + a_q + b_1 + \cdots + b_q = q (u + 1)`. The left side is invariant under reordering
+with the unpaired entry {lean}`u` fixed. The full upper sum {lean}`(a ++ [u]).sum` is invariant
+under any reordering; the paired upper sum omits the chosen {lean}`u`. This gives a necessary
+condition for a reordering to be well-poised. -/
 theorem IsWellPoised.sum_add_sum {a b : List K} {u : K}
     (h : IsWellPoised (a ++ [u]) b) : a.sum + b.sum = b.length • (u + 1) := by
   rw [isWellPoised_append_singleton_iff] at h
@@ -224,14 +228,14 @@ section Balanced
 
 variable {K : Type*} [AddGroupWithOne K]
 
-/-- The upper parameters `a` and the lower parameters `b` are *`k`-balanced* (DLMF 16.4.2) if
-`a` has one more entry than `b` (the shape of a `_{q+1}F_q`), some upper parameter is a
-nonpositive integer `−n`, and `∑ a + k = ∑ b`. When `K` is commutative, the property does not
-depend on the order of the lists (`List.Perm.isBalanced_iff`). -/
+/-- The upper parameters {lean}`a` and the lower parameters {lean}`b` are _{lean}`k`-balanced_ (DLMF
+16.4.2) if {lean}`a` has one more entry than {lean}`b` (the shape of a $`{}_{q+1}F_q`), some upper
+parameter is a nonpositive integer $`-n`, and $`\sum a + k = \sum b`. When {lean}`K` is commutative,
+the property does not depend on the order of the lists ({forward}`List.Perm.isBalanced_iff`). -/
 def IsBalanced (k : K) (a b : List K) : Prop :=
   a.length = b.length + 1 ∧ (∃ n : ℕ, -(n : K) ∈ a) ∧ a.sum + k = b.sum
 
-/-- The defining formula of `List.IsBalanced`. -/
+/-- The defining formula of {name}`List.IsBalanced`. -/
 theorem isBalanced_def (k : K) (a b : List K) :
     IsBalanced k a b ↔
       a.length = b.length + 1 ∧ (∃ n : ℕ, -(n : K) ∈ a) ∧ a.sum + k = b.sum := Iff.rfl
@@ -256,8 +260,10 @@ theorem IsBalanced.exists_neg_natCast_mem {k : K} {a b : List K} (h : IsBalanced
 theorem not_isBalanced_nil_left (k : K) (b : List K) : ¬IsBalanced k [] b := by
   simp [isBalanced_def]
 
-/-- Upper parameters headed by a nonpositive integer `−n` are `k`-balanced with `b` exactly when
-the remaining upper parameters are as many as the lower ones and `−n + ∑ a + k = ∑ b`. -/
+/-- Upper parameters headed by a nonpositive integer $`-n` are {lean}`k`-balanced with {lean}`b`
+exactly when the remaining upper parameters are as many as the lower ones and
+$`-n + \sum a + k = \sum b`.
+-/
 @[simp]
 theorem isBalanced_neg_natCast_cons_iff (k : K) (n : ℕ) (a b : List K) :
     IsBalanced k (-(n : K) :: a) b ↔ a.length = b.length ∧ -(n : K) + a.sum + k = b.sum := by
@@ -270,12 +276,13 @@ section BalancedComm
 
 variable {K : Type*} [AddCommGroupWithOne K]
 
-/-- `k`-balancedness is invariant under permutations of the upper and of the lower parameters. -/
+/-- {lean}`k`-balancedness is invariant under permutations of the upper and of the lower parameters.
+-/
 theorem Perm.isBalanced_iff {k : K} {a a' b b' : List K}
     (ha : a.Perm a') (hb : b.Perm b') : IsBalanced k a b ↔ IsBalanced k a' b' := by
   simp only [isBalanced_def, ha.length_eq, hb.length_eq, ha.mem_iff, ha.sum_eq, hb.sum_eq]
 
-/-- The defect `k` of a balanced pair is determined by the lists: `k = ∑ b − ∑ a`. -/
+/-- The defect {lean}`k` of a balanced pair is determined by the lists: $`k = \sum b - \sum a`. -/
 theorem IsBalanced.eq_sub {k : K} {a b : List K} (h : IsBalanced k a b) : k = b.sum - a.sum :=
   (sub_eq_of_eq_add' h.2.2.symm).symm
 
@@ -289,8 +296,8 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- The telescoped form of Lerch's sum: if `(c)ₙ ≠ 0`, then
-`(c − a − 1) ∑_{k ≤ n} (a)ₖ/(c)ₖ = c − 1 − (a)_{n+1}/(c)ₙ`. -/
+/-- The telescoped form of Lerch's sum: if $`(c)_n \ne 0`, then
+$`(c - a - 1) \sum_{k \le n} (a)_k/(c)_k = c - 1 - (a)_{n+1}/(c)_n`. -/
 theorem sub_sub_one_mul_sum_range_ascPochhammer_eval_div (a c : K) (n : ℕ)
     (hc : (ascPochhammer K n).eval c ≠ 0) :
     (c - a - 1) * ∑ k ∈ range (n + 1), (ascPochhammer K k).eval a / (ascPochhammer K k).eval c =
@@ -313,7 +320,7 @@ theorem sub_sub_one_mul_sum_range_ascPochhammer_eval_div (a c : K) (n : ℕ)
   simp only [ascPochhammer_zero, ascPochhammer_one, eval_one, eval_X, zero_add, div_one]
   ring
 
-/-- **Lerch's sum** (DLMF 16.4.2_5): if `c − a − 1 ≠ 0` and `(c − 1)_{n+1} ≠ 0`, then
+/-- *Lerch's sum* (DLMF 16.4.2\_5): if `c − a − 1 ≠ 0` and `(c − 1)_{n+1} ≠ 0`, then
 `∑_{k ≤ n} (a)ₖ/(c)ₖ = (c − 1)/(c − a − 1) · (1 − (a)_{n+1}/(c − 1)_{n+1})`. -/
 theorem sum_range_ascPochhammer_eval_div_eq {a c : K} (n : ℕ) (hca : c - a - 1 ≠ 0)
     (hc : (ascPochhammer K (n + 1)).eval (c - 1) ≠ 0) :
@@ -336,7 +343,7 @@ section DivisionRing
 
 variable {K : Type*} [DivisionRing K]
 
-/-- The limiting form of Lerch's sum (DLMF 16.4.2_5 at `c = a + 1`), in a division ring: if
+/-- The limiting form of Lerch's sum (DLMF 16.4.2\_5 at `c = a + 1`), in a division ring: if
 `(a)_{n+1} ≠ 0`, that is, `a + k ≠ 0` for `k ≤ n`, then
 `∑_{k ≤ n} (a)ₖ/(a + 1)ₖ = a ∑_{k ≤ n} 1/(a + k)`. -/
 theorem sum_range_ascPochhammer_eval_div_add_one {a : K} {n : ℕ}
@@ -374,7 +381,7 @@ end TauCeti
 
 namespace Complex
 
-/-- The digamma form of the limiting Lerch sum (DLMF 16.4.2_5): for `a ∉ {0, −1, −2, …}`,
+/-- The digamma form of the limiting Lerch sum (DLMF 16.4.2\_5): for `a ∉ {0, −1, −2, …}`,
 `∑_{k ≤ n} (a)ₖ/(a + 1)ₖ = a (ψ(a + n + 1) − ψ(a))`. Off the poles of `ψ` is needed: at
 `a = −m` with `m > n` the left side is a finite nonzero sum, while `Complex.digamma` has the junk
 value `0` at both arguments. -/

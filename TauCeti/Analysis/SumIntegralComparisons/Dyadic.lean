@@ -8,22 +8,26 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Order.SuccPred.IntervalSucc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic sums and integrals
 
-For a monotone `ω : ℝ → ℝ≥0∞`, `ρ ≥ 0` and `t > 0`, the weighted dyadic sum
-`∑_{m < N} 2 ^ (-m k ρ) ω(2^m t) ^ ρ` is controlled by
-`2 · 2 ^ (k ρ) t ^ (k ρ) ∫_t^{2^N t} (u ^ (-k) ω(u)) ^ ρ du / u`: on each dyadic interval
-`(2^m t, 2^(m+1) t]` the integrand is at least its value with `ω` at the left end and the power of
-`u` at the right end, and the dyadic intervals are disjoint. This turns discrete bounds over
-dyadic radii, such as the discrete form of Marchaud's inequality for moduli of smoothness, into
-integral ones.
+For a monotone $`\omega : \mathbb{R} \to \mathbb{R}\ge0\infty`, $`\rho \ge 0` and $`t > 0`, the
+weighted dyadic sum $`\sum_{m < N} 2^{-m k \rho} \omega(2^m t)^{\rho}` is controlled by
+$`2 \cdot 2^{k \rho} t^{k \rho} \int_t^{2^N t} (u^{-k} \omega(u))^{\rho} du / u`: on each dyadic
+interval $`(2^m t, 2^{m+1} t]` the integrand is at least its value with $`\omega` at the left end
+and the power of $`u` at the right end, and the dyadic intervals are disjoint. This turns discrete
+bounds over dyadic radii, such as the discrete form of Marchaud's inequality for moduli of
+smoothness, into integral ones.
 
 ## Main declarations
 
-* `ENNReal.inv_two_rpow_pow_mul`: the dyadic weights `2 ^ (-m k ρ)` as powers of `2 ^ (-m)`.
-* `Monotone.sum_rpow_le_lintegral_Ioc`: the comparison of the dyadic sum with the integral.
+* {forward}`ENNReal.inv_two_rpow_pow_mul`: the dyadic weights $`2^{-m k \rho}` as powers of
+  $`2^{-m}`.
+* {forward}`Monotone.sum_rpow_le_lintegral_Ioc`: the comparison of the dyadic sum with the integral.
 -/
 
 public section
@@ -33,15 +37,15 @@ open scoped ENNReal
 
 open MeasureTheory
 
-/-- The dyadic weights `2 ^ (-m k ρ)` as powers of `2 ^ (-m)`:
-`(2 ^ (-ρ)) ^ (m k) = ((2 ^ m)⁻¹ ^ k) ^ ρ`. -/
+/-- The dyadic weights $`2^{-m k \rho}` as powers of $`2^{-m}`:
+$`(2^{-\rho})^{m k} = ((2^m{)^{-1}}^k)^{\rho}`. -/
 theorem ENNReal.inv_two_rpow_pow_mul (ρ : ℝ) (m k : ℕ) :
     ((2⁻¹ : ℝ≥0∞) ^ ρ) ^ (m * k) = ((2 ^ m)⁻¹ ^ k) ^ ρ := by
   rw [ENNReal.inv_pow (a := 2) (n := m), ← pow_mul, ← ENNReal.rpow_mul_natCast,
     ← ENNReal.rpow_natCast_mul, mul_comm]
 
-/-- On a dyadic interval `(b, 2 b]`, `b > 0`, a monotone `ω ≥ 0` and `ρ ≥ 0` give
-`(b ^ (-k) ω(b)) ^ ρ ≤ 2 · 2 ^ (k ρ) ∫_b^{2b} (u ^ (-k) ω(u)) ^ ρ du / u`. -/
+/-- On a dyadic interval $`(b, 2b]`, $`b > 0`, a monotone $`\omega \ge 0` and $`\rho \ge 0` give
+$`(b^{-k} \omega(b))^{\rho} \le 2 \cdot 2^{k \rho} \int_b^{2b} (u^{-k} \omega(u))^{\rho} du / u`. -/
 private theorem rpow_le_lintegral_Ioc_two_mul {ω : ℝ → ℝ≥0∞} (hω : Monotone ω) (k : ℕ) {ρ : ℝ}
     (hρ : 0 ≤ ρ) {b : ℝ} (hb : 0 < b) :
     ((ENNReal.ofReal b)⁻¹ ^ k * ω b) ^ ρ ≤
@@ -78,9 +82,10 @@ private theorem rpow_le_lintegral_Ioc_two_mul {ω : ℝ → ℝ≥0∞} (hω : M
         ring
     _ ≤ _ := by gcongr
 
-/-- **Dyadic sums and integrals**: for a monotone `ω : ℝ → ℝ≥0∞`, `ρ ≥ 0` and `t > 0`,
-`∑_{m < N} 2 ^ (-m k ρ) ω(2^m t) ^ ρ ≤ C t ^ (k ρ) ∫_t^{2^N t} (u ^ (-k) ω(u)) ^ ρ du / u` with
-`C = 2 · 2 ^ (k ρ)`. -/
+/-- *Dyadic sums and integrals*: for a monotone $`\omega : \mathbb{R} \to \mathbb{R}\ge0\infty`,
+$`\rho \ge 0` and $`t > 0`,
+$`\sum_{m < N} 2^{-m k \rho} \omega(2^m t)^{\rho} \le C t^{k \rho} \int_t^{2^N t} (u^{-k} \omega(u))^{\rho} du / u`
+with $`C = 2 \cdot 2^{k \rho}`. -/
 theorem Monotone.sum_rpow_le_lintegral_Ioc {ω : ℝ → ℝ≥0∞} (hω : Monotone ω) (k : ℕ)
     {ρ : ℝ} (hρ : 0 ≤ ρ) {t : ℝ} (ht : 0 < t) (N : ℕ) :
     ∑ m ∈ range N, ((2⁻¹ : ℝ≥0∞) ^ ρ) ^ (m * k) * ω (2 ^ m * t) ^ ρ ≤

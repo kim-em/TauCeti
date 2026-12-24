@@ -17,54 +17,58 @@ import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Order.OrderClosed
 import TauCeti.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power-sum map and continuous symmetric functions of real tuples
 
-The *power-sum map* `TauCeti.powerSum M` sends a tuple `x : Fin M → R` to its first `M` power
-sums, `(∑ i, x i, ∑ i, x i ^ 2, …, ∑ i, x i ^ M)`. Its algebra is in
-`TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Tuple`: it is invariant under permuting the
-coordinates of `x`, and in characteristic zero it separates the orbits
-(`TauCeti.powerSum_eq_powerSum_iff`), so it is injective on nondecreasing tuples
-(`TauCeti.injOn_powerSum_monotone`). This file adds its topology.
+The _power-sum map_ `TauCeti.powerSum M` sends a tuple `x : Fin M → R` to its first $`M` power sums,
+`(∑ i, x i, ∑ i, x i ^ 2, …, ∑ i, x i ^ M)`. Its algebra is in
+{module}`TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Tuple`: it is invariant under permuting
+the coordinates of $`x`, and in characteristic zero it separates the orbits
+({name}`TauCeti.powerSum_eq_powerSum_iff`), so it is injective on nondecreasing tuples
+({name}`TauCeti.injOn_powerSum_monotone`). This file adds its topology.
 
-Over `ℝ` the power-sum map is moreover proper, since its second coordinate `∑ i, x i ^ 2` (its
-only coordinate `x 0` when `M = 1`) bounds every `|x i|`. Restricted to the closed cone of
+Over $`\mathbb{R}` the power-sum map is moreover proper, since its second coordinate `∑ i, x i ^ 2`
+(its only coordinate `x 0` when $`M = 1`) bounds every `|x i|`. Restricted to the closed cone of
 nondecreasing tuples, which meets every orbit exactly once, it is therefore a closed embedding of
-the cone into `ℝ^M`. The cone is a retract of `ℝ^M` (by the running maximum), so Tietze's
-extension theorem extends the inverse of this embedding, as a map into the cone, to a continuous
-map `s : ℝ^M → ℝ^M` with `s (powerSum M x) = x ∘ Tuple.sort x` for every `x`: the nondecreasing
-rearrangement of a tuple depends continuously on its power sums.
+the cone into $`\mathbb{R}^M`. The cone is a retract of $`\mathbb{R}^M` (by the running maximum), so
+Tietze's extension theorem extends the inverse of this embedding, as a map into the cone, to a
+continuous map $`s : \mathbb{R}^M \to \mathbb{R}^M` with `s (powerSum M x) = x ∘ Tuple.sort x` for
+every $`x`: the nondecreasing rearrangement of a tuple depends continuously on its power sums.
 
-This is what lets continuous permutation-invariant functions be written through the power sums:
-a continuous invariant `f : ℝ^M → Y`, with values in any topological space, is `(f ∘ s) ∘
-powerSum M`, that is, `ρ (∑ i, φ (x i))` with `φ t = (t, t ^ 2, …, t ^ M)` and `ρ = f ∘ s`
-continuous. So `M` latent dimensions suffice for the sum decomposition of every continuous
-function of a set of `M` reals. In the same way, a continuous permutation-equivariant
-`F : ℝ^n → Y^n` has `F x i = ρ (x i, ∑ j ≠ i, (x j, x j ^ 2, …, x j ^ (n - 1)))`, with `ρ (t, p)`
-the `0`-th output of `F` at the tuple with `0`-th coordinate `t` followed by `s p`: equivariance
-recovers every output from the `0`-th one, which does not depend on the order of the other
-coordinates.
+This is what lets continuous permutation-invariant functions be written through the power sums: a
+continuous invariant $`f : \mathbb{R}^M \to Y`, with values in any topological space, is
+`(f ∘ s) ∘ powerSum M`, that is, `ρ (∑ i, φ (x i))` with $`\varphi t = (t, t^2, \ldots, t^M)` and
+$`\rho = f \circ s` continuous. So $`M` latent dimensions suffice for the sum decomposition of every
+continuous function of a set of $`M` reals. In the same way, a continuous permutation-equivariant
+$`F : \mathbb{R}^n \to Y^n` has `F x i = ρ (x i, ∑ j ≠ i, (x j, x j ^ 2, …, x j ^ (n - 1)))`, with
+$`\rho (t, p)` the $`0`-th output of $`F` at the tuple with $`0`-th coordinate $`t` followed by
+`s p`: equivariance recovers every output from the $`0`-th one, which does not depend on the order
+of the other coordinates.
 
 ## Main results
 
-* `TauCeti.continuous_powerSum`: the power-sum map is continuous.
-* `TauCeti.isProperMap_powerSum`: the real power-sum map is proper.
-* `TauCeti.isClosedEmbedding_powerSum_monotone`: on the cone of nondecreasing real tuples it is a
-  closed embedding into `ℝ^M`.
-* `TauCeti.exists_continuous_apply_powerSum_eq_comp_sort`: a continuous map recovering the
+* {forward}`TauCeti.continuous_powerSum`: the power-sum map is continuous.
+* {forward}`TauCeti.isProperMap_powerSum`: the real power-sum map is proper.
+* {forward}`TauCeti.isClosedEmbedding_powerSum_monotone`: on the cone of nondecreasing real tuples
+  it is a closed embedding into $`\mathbb{R}^M`.
+* {forward}`TauCeti.exists_continuous_apply_powerSum_eq_comp_sort`: a continuous map recovering the
   nondecreasing rearrangement of a real tuple from its power sums.
-* `TauCeti.invariant_iff_exists_continuous_comp_powerSum`: a continuous `f` on `ℝ^M` is
-  permutation-invariant if and only if `f = ρ ∘ powerSum M` for a continuous `ρ`.
-* `TauCeti.equivariant_iff_exists_continuous`: a continuous `F : ℝ^n → Y^n` is
+* {forward}`TauCeti.invariant_iff_exists_continuous_comp_powerSum`: a continuous $`f` on
+  $`\mathbb{R}^M` is permutation-invariant if and only if
+  $`f = \rho \circ \operatorname{powerSum}(M)` for a continuous $`\rho`.
+* {forward}`TauCeti.equivariant_iff_exists_continuous`: a continuous $`F : \mathbb{R}^n \to Y^n` is
   permutation-equivariant if and only if `F x i = ρ (x i, ∑ j ≠ i, (x j, …, x j ^ (n - 1)))` for
-  a continuous `ρ`.
+  a continuous $`\rho`.
 
 ## References
 
-* M. Zaheer, S. Kottur, S. Ravanbakhsh, B. Póczos, R. Salakhutdinov, A. Smola, *Deep sets*,
+* M. Zaheer, S. Kottur, S. Ravanbakhsh, B. Póczos, R. Salakhutdinov, A. Smola, _Deep sets_,
   NIPS 2017, [arXiv:1703.06114v3](https://arxiv.org/abs/1703.06114v3), Lemmas 4 and 6 and
-  Theorem 7 (there on the cube `[0, 1]^M`, with the extra coordinate `∑ i, x i ^ 0`).
+  Theorem 7 (there on the cube $`[0, 1]^M`, with the extra coordinate `∑ i, x i ^ 0`).
 * E. Wagstaff, F. B. Fuchs, M. Engelcke, I. Posner, M. A. Osborne, *On the limitations of
   representing functions on sets*, ICML 2019,
   [arXiv:1901.09006v2](https://arxiv.org/abs/1901.09006v2), Theorem 4.3.
@@ -99,7 +103,7 @@ section Real
 variable {M : ℕ}
 
 /-- Every coordinate of a real tuple is bounded through its power sums: by the first power sum
-when `M = 1`, and through the second, `∑ i, x i ^ 2`, when `M ≥ 2`. -/
+when $`M = 1`, and through the second, {lean}`∑ i, x i ^ 2`, when $`M \ge 2`. -/
 private theorem abs_le_norm_powerSum_add_one (x : Fin M → ℝ) (i : Fin M) :
     |x i| ≤ ‖powerSum M x‖ + 1 := by
   match M, x, i with
@@ -132,8 +136,9 @@ theorem tendsto_powerSum_cocompact :
 theorem isProperMap_powerSum : IsProperMap (powerSum (R := ℝ) M) :=
   isProperMap_iff_tendsto_cocompact.2 ⟨continuous_powerSum, tendsto_powerSum_cocompact⟩
 
-/-- **The power-sum embedding.** On the closed cone of nondecreasing tuples
-`x 0 ≤ x 1 ≤ ⋯ ≤ x (M - 1)`, the real power-sum map is a closed embedding into `ℝ^M`. -/
+/-- *The power-sum embedding.* On the closed cone of nondecreasing tuples
+$`x 0 \le x 1 \le \cdots \le x (M - 1)`, the real power-sum map is a closed embedding into
+$`\mathbb{R}^M`. -/
 theorem isClosedEmbedding_powerSum_monotone (M : ℕ) :
     IsClosedEmbedding fun x : {x : Fin M → ℝ // Monotone x} => powerSum M x.val := by
   have hp := isProperMap_powerSum.restrict (isClosed_monotone (β := Fin M) (α := ℝ))
@@ -141,7 +146,8 @@ theorem isClosedEmbedding_powerSum_monotone (M : ℕ) :
     (fun x y h => Subtype.ext (injOn_powerSum_monotone x.property y.property h)) hp.isClosedMap
 
 /-- The cone of nondecreasing real tuples has the Tietze extension property: it is a retract of
-`ℝ^M`, by the running maximum `x ↦ (x 0, x 0 ⊔ x 1, …)` (`partialSups`). -/
+$`\mathbb{R}^M`, by the running maximum $`x \mapsto (x 0, x 0 \sqcup x 1, \ldots)`
+({name}`partialSups`). -/
 instance instTietzeExtensionMonotone : TietzeExtension.{u} {x : Fin M → ℝ // Monotone x} :=
   .of_retract ⟨Subtype.val, continuous_subtypeVal⟩
     ⟨fun x => ⟨partialSups x, (partialSups x).monotone⟩, by
@@ -150,9 +156,9 @@ instance instTietzeExtensionMonotone : TietzeExtension.{u} {x : Fin M → ℝ //
       exact Continuous.finset_sup'_apply _ fun j _ => continuous_apply j⟩
     (ContinuousMap.ext fun x => Subtype.ext x.property.partialSups_eq)
 
-/-- **A continuous inverse of the power sums.** There is a continuous map `s : ℝ^M → ℝ^M` that
-recovers from the power sums of any tuple `x` its nondecreasing rearrangement
-`x ∘ Tuple.sort x`. -/
+/-- *A continuous inverse of the power sums.* There is a continuous map
+$`s : \mathbb{R}^M \to \mathbb{R}^M` that recovers from the power sums of any tuple $`x` its
+nondecreasing rearrangement `x ∘ Tuple.sort x`. -/
 theorem exists_continuous_apply_powerSum_eq_comp_sort (M : ℕ) :
     ∃ s : (Fin M → ℝ) → Fin M → ℝ, Continuous s ∧
       ∀ x, s (powerSum M x) = x ∘ Tuple.sort x := by
@@ -163,9 +169,10 @@ theorem exists_continuous_apply_powerSum_eq_comp_sort (M : ℕ) :
   have hx := congrArg Subtype.val (congrFun hg ⟨x ∘ Tuple.sort x, Tuple.monotone_sort x⟩)
   simpa only [Function.comp_apply, ContinuousMap.coe_id, id, powerSum_comp_perm] using hx
 
-/-- **Sum decomposition of continuous invariant functions.** A continuous function `f` on `ℝ^M`
-is invariant under permutations of the coordinates if and only if `f = ρ ∘ powerSum M` for a
-continuous `ρ`, that is, `f x = ρ (∑ i, φ (x i))` with `φ t = (t, t ^ 2, …, t ^ M)`. -/
+/-- *Sum decomposition of continuous invariant functions.* A continuous function {lean}`f` on
+$`\mathbb{R}^M` is invariant under permutations of the coordinates if and only if
+$`f = \rho \circ \operatorname{powerSum}(M)` for a continuous $`\rho`, that is,
+`f x = ρ (∑ i, φ (x i))` with $`\varphi t = (t, t^2, \ldots, t^M)`. -/
 theorem invariant_iff_exists_continuous_comp_powerSum {Y : Type*} [TopologicalSpace Y]
     {f : (Fin M → ℝ) → Y} (hf : Continuous f) :
     (∀ (σ : Equiv.Perm (Fin M)) (x : Fin M → ℝ), f (x ∘ σ) = f x) ↔
@@ -177,8 +184,8 @@ theorem invariant_iff_exists_continuous_comp_powerSum {Y : Type*} [TopologicalSp
   · rintro ⟨ρ, -, rfl⟩ σ x
     simp
 
-/-- The power sums of the coordinates of `x` other than the `i`-th: those of the tail of `x`
-after the transposition of `0` and `i`. -/
+/-- The power sums of the coordinates of {lean}`x` other than the {lean}`i`-th: those of the tail of
+{lean}`x` after the transposition of $`0` and {lean}`i`. -/
 private theorem powerSum_tail_comp_swap {m : ℕ} (x : Fin (m + 1) → ℝ) (i : Fin (m + 1)) :
     powerSum m (Fin.tail (x ∘ Equiv.swap 0 i)) =
       ∑ j ∈ Finset.univ.erase i, fun q : Fin m => x j ^ ((q : ℕ) + 1) := by
@@ -189,10 +196,10 @@ private theorem powerSum_tail_comp_swap {m : ℕ} (x : Fin (m + 1) → ℝ) (i :
   simp only [powerSum_apply, Finset.sum_apply, Fin.tail, Function.comp_apply]
   linarith
 
-/-- **Continuous permutation-equivariant maps.** A continuous `F : ℝ^n → Y^n` commutes with
-permutations of the coordinates if and only if there is one continuous
-`ρ : ℝ × ℝ^(n - 1) → Y` with `F x i = ρ (x i, ∑ j ≠ i, (x j, x j ^ 2, …, x j ^ (n - 1)))` for all
-`x` and `i`. -/
+/-- *Continuous permutation-equivariant maps.* A continuous $`F : \mathbb{R}^n \to Y^n` commutes
+with permutations of the coordinates if and only if there is one continuous
+$`\rho : \mathbb{R} \times \mathbb{R}^{n - 1} \to Y` with
+`F x i = ρ (x i, ∑ j ≠ i, (x j, x j ^ 2, …, x j ^ (n - 1)))` for all $`x` and $`i`. -/
 theorem equivariant_iff_exists_continuous {Y : Type*} [TopologicalSpace Y] [Nonempty Y] {n : ℕ}
     {F : (Fin n → ℝ) → Fin n → Y} (hF : Continuous F) :
     (∀ (σ : Equiv.Perm (Fin n)) (x : Fin n → ℝ), F (x ∘ σ) = F x ∘ σ) ↔

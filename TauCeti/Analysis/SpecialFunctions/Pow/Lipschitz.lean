@@ -10,22 +10,24 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso true
+
 /-!
 # Weighted differences of products
 
-This file gives a pointwise weighted bound on differences of products `χ • f` for bounded
-Lipschitz `χ`, used to estimate fractional Sobolev energies.
+This file gives a pointwise weighted bound on differences of products $`\chi \cdot f` for bounded
+Lipschitz $`\chi`, used to estimate fractional Sobolev energies.
 -/
 
 public section
 
 open scoped ENNReal NNReal
 
-/-- For `q ≥ 0`, a `K`-Lipschitz factor `χ` bounded by `M` satisfies, with `r = ‖x - y‖`,
-`‖χ x • f x - χ y • f y‖ ^ q / r ^ c ≤ max 1 (2 ^ (q - 1)) *
-(min (K r) (2 M) ^ q / r ^ c * ‖f x‖ ^ q + M ^ q * (‖f x - f y‖ ^ q / r ^ c))`
-in the extended nonnegative reals. The constant is `1` for `q ≤ 1` and `2 ^ (q - 1)` for
-`q ≥ 1`. -/
+/-- For $`q \ge 0`, a {lean}`K`-Lipschitz factor {lean}`χ` bounded by {lean}`M` satisfies, with
+$`r = \|x - y\|`,
+$`\frac{\|\chi(x) \cdot f(x) - \chi(y) \cdot f(y)\|^q}{r^c} \le \max(1, 2^{q - 1}) \left( \frac{\min(K r, 2 M)^q}{r^c} \|f(x)\|^q + M^q \frac{\|f(x) - f(y)\|^q}{r^c} \right)`
+in the extended nonnegative reals. The constant is $`1` for $`q \le 1` and $`2^{q - 1}` for
+$`q \ge 1`. -/
 theorem LipschitzWith.eNorm_smul_sub_smul_rpow_div_le {G 𝕜 X : Type*}
     [SeminormedAddCommGroup G] [SeminormedRing 𝕜] [SeminormedAddCommGroup X] [Module 𝕜 X]
     [IsBoundedSMul 𝕜 X] {K M : ℝ≥0} {χ : G → 𝕜} {f : G → X}

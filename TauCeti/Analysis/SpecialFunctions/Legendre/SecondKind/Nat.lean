@@ -12,45 +12,49 @@ import TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre
 import TauCeti.Analysis.SpecialFunctions.Legendre.Orthogonality
 import TauCeti.Analysis.SpecialFunctions.Legendre.GeneratingFunction
 import TauCeti.RingTheory.Polynomial.ShiftedLegendre.Rodrigues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Legendre functions of the second kind at integer degree
 
-For `t > 1` and `n : ℕ`, the Legendre function of the second kind `Qₙ(t)` (`Complex.legendreQ`,
-Heine's integral) satisfies Bonnet's recurrence, Neumann's integral
-`Qₙ(t) = ½ ∫₋₁¹ Pₙ(s) / (t − s) ds` (DLMF 14.12.13) and Christoffel's second formula
-(DLMF 14.18.7)
-`(z − t) Σ_{k ≤ n} (2k + 1) Pₖ(z) Qₖ(t) = (n + 1) (Pₙ₊₁(z) Qₙ(t) − Pₙ(z) Qₙ₊₁(t)) − 1`
-for every complex `z`. Here `Pₙ(z)` is the Legendre polynomial, Mathlib's shifted Legendre
-polynomial evaluated at `(1 − z)/2`. Only real `t > 1` is covered, the domain of
-`Complex.legendreQ`.
+For $`t > 1` and $`n : \mathbb{N}`, the Legendre function of the second kind $`Q_n(t)`
+({name}`Complex.legendreQ`, Heine's integral) satisfies Bonnet's recurrence, Neumann's integral
+$`Q_n(t) = \frac{1}{2} \int_{-1}^{1} \frac{P_n(s)}{t - s} \, ds` (DLMF 14.12.13) and Christoffel's
+second formula (DLMF 14.18.7)
+$`(z - t) \Sigma_{k \le n} (2k + 1) P_k(z) Q_k(t) = (n + 1) (P_{n+1}(z) Q_n(t) - P_n(z) Q_{n+1}(t)) - 1`
+for every complex $`z`. Here $`P_n(z)` is the Legendre polynomial, Mathlib's shifted Legendre
+polynomial evaluated at $`(1 - z)/2`. Only real $`t > 1` is covered, the domain of
+{name}`Complex.legendreQ`.
 
 ## Main results
 
-* `Complex.add_two_mul_legendreQ_nat_add_two`:
-  `(n + 2) Qₙ₊₂(t) = (2n + 3) t Qₙ₊₁(t) − (n + 1) Qₙ(t)`.
-* `Complex.legendreQ_nat_eq_integral`: **Neumann's integral** (DLMF 14.12.13) for `t > 1`.
-* `Complex.sub_mul_sum_legP_mul_legendreQ`: **Christoffel's second formula** (DLMF 14.18.7) for
-  complex `z` and `t > 1`.
+* {forward}`Complex.add_two_mul_legendreQ_nat_add_two`:
+  $`(n + 2) Q_{n+2}(t) = (2n + 3) t Q_{n+1}(t) - (n + 1) Q_n(t)`.
+* {forward}`Complex.legendreQ_nat_eq_integral`: *Neumann's integral* (DLMF 14.12.13) for $`t > 1`.
+* {forward}`Complex.sub_mul_sum_legP_mul_legendreQ`: *Christoffel's second formula* (DLMF 14.18.7)
+  for complex $`z` and $`t > 1`.
 
-Neumann's integral and Christoffel's second formula are proved by induction on `n` from the
-three-term recurrences of `Pₙ` and `Qₙ`, with `Q₀(t) = ½ log((t + 1)/(t − 1))` and
-`Q₁(t) = t Q₀(t) − 1`. For Neumann's integral the recurrence of the integrals uses
-`s/(t − s) = t/(t − s) − 1` and `∫₋₁¹ Pₙ₊₁ = 0`.
+Neumann's integral and Christoffel's second formula are proved by induction on $`n` from the
+three-term recurrences of $`P_n` and $`Q_n`, with
+$`Q_0(t) = \frac{1}{2} \log\left(\frac{t + 1}{t - 1}\right)` and $`Q_1(t) = t Q_0(t) - 1`. For
+Neumann's integral the recurrence of the integrals uses $`s/(t - s) = t/(t - s) - 1` and
+$`\int_{-1}^{1} P_{n+1} = 0`.
 
-Christoffel's second formula is adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Legendre/Sums.lean`
-(`legendre_christoffel_7`).
+Christoffel's second formula is adapted from B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`),
+file DLMF/Legendre/Sums.lean (the source's Christoffel lemma).
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997, Chapter 5, §14.3, p. 183 (Neumann's integral).
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge
   University Press, 1927, §15·34, p. 320 (Neumann's integral).
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, (8.34), p. 202 (Neumann's integral).
-* *NIST Digital Library of Mathematical Functions*, 14.12.13 and 14.18.7.
+* _NIST Digital Library of Mathematical Functions_, 14.12.13 and 14.18.7.
 -/
 
 public section
@@ -61,8 +65,8 @@ namespace Complex
 
 variable {t : ℝ}
 
-/-- Bonnet's recurrence for `Qₙ` at integer degree:
-`(n + 2) Qₙ₊₂(t) = (2n + 3) t Qₙ₊₁(t) − (n + 1) Qₙ(t)` for `t > 1`. -/
+/-- Bonnet's recurrence for $`Q_n` at integer degree:
+$`(n + 2) Q_{n+2}(t) = (2n + 3) t Q_{n+1}(t) - (n + 1) Q_n(t)` for $`t > 1`. -/
 theorem add_two_mul_legendreQ_nat_add_two (n : ℕ) (ht : 1 < t) :
     ((n : ℂ) + 2) * legendreQ ((n + 2 : ℕ) : ℂ) t =
       (2 * n + 3) * t * legendreQ ((n + 1 : ℕ) : ℂ) t - (n + 1) * legendreQ n t := by
@@ -73,23 +77,24 @@ theorem add_two_mul_legendreQ_nat_add_two (n : ℕ) (ht : 1 < t) :
   simp only [add_assoc, one_add_one_eq_two] at h
   linear_combination h
 
-/-- The real Legendre polynomial `Pₙ(s)`, Mathlib's shifted Legendre polynomial at `(1 − s)/2`. -/
+/-- The real Legendre polynomial $`P_n(s)`, Mathlib's shifted Legendre polynomial at $`(1 - s)/2`.
+-/
 private noncomputable def legPReal (n : ℕ) (s : ℝ) : ℝ :=
   ((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - s) / 2)
 
-/-- Neumann's integral `½ ∫₋₁¹ Pₙ(s) / (t − s) ds` as a real number. -/
+/-- Neumann's integral $`\frac{1}{2} \int_{-1}^{1} \frac{P_n(s)}{t - s} \, ds` as a real number. -/
 private noncomputable def neumannIntegral (n : ℕ) (t : ℝ) : ℝ :=
   (∫ s in (-1 : ℝ)..1, legPReal n s / (t - s)) / 2
 
-/-- The integrand `Pₙ(s) / (t − s)` of Neumann's integral is integrable on `[−1, 1]`. -/
+/-- The integrand $`P_n(s) / (t - s)` of Neumann's integral is integrable on $`[-1, 1]`. -/
 private theorem intervalIntegrable_legPReal_div (n : ℕ) (ht : 1 < t) :
     IntervalIntegrable (fun s => legPReal n s / (t - s)) MeasureTheory.volume (-1) 1 :=
   (ContinuousOn.div ((Polynomial.continuous _).comp (by fun_prop)).continuousOn (by fun_prop)
     fun _ hs => sub_ne_zero.mpr (ne_of_mem_of_not_mem hs
       (Set.notMem_uIcc_of_gt (by linarith) ht)).symm).intervalIntegrable
 
-/-- Neumann's integrals satisfy Bonnet's recurrence: Bonnet's recurrence for `Pₙ(s)` with
-`s = t − (t − s)` and `∫₋₁¹ Pₙ₊₁ = 0`. -/
+/-- Neumann's integrals satisfy Bonnet's recurrence: Bonnet's recurrence for $`P_n(s)` with
+$`s = t - (t - s)` and $`\int_{-1}^{1} P_{n+1} = 0`. -/
 private theorem neumannIntegral_add_two (n : ℕ) (ht : 1 < t) :
     ((n : ℝ) + 2) * neumannIntegral (n + 2) t =
       (2 * n + 3) * t * neumannIntegral (n + 1) t - (n + 1) * neumannIntegral n t := by
@@ -113,7 +118,7 @@ private theorem neumannIntegral_add_two (n : ℕ) (ht : 1 < t) :
   simp only [neumannIntegral, legPReal]
   linear_combination h / 2
 
-/-- Neumann's integral at `n = 0` is `½ log((t + 1)/(t − 1))`. -/
+/-- Neumann's integral at $`n = 0` is $`\frac{1}{2} \log\left(\frac{t + 1}{t - 1}\right)`. -/
 private theorem neumannIntegral_zero (ht : 1 < t) :
     neumannIntegral 0 t = Real.log ((t + 1) / (t - 1)) / 2 := by
   simp only [neumannIntegral, legPReal, shiftedLegendre_zero, Polynomial.map_one, eval_one,
@@ -121,7 +126,7 @@ private theorem neumannIntegral_zero (ht : 1 < t) :
   rw [integral_comp_sub_left (fun u => u⁻¹) t, sub_neg_eq_add,
     integral_inv_of_pos (by linarith) (by linarith)]
 
-/-- Neumann's integral at `n = 1` is `t` times its value at `n = 0`, minus `1`. -/
+/-- Neumann's integral at $`n = 1` is {lean}`t` times its value at $`n = 0`, minus $`1`. -/
 private theorem neumannIntegral_one (ht : 1 < t) :
     neumannIntegral 1 t = t * neumannIntegral 0 t - 1 := by
   have hpt : ∀ s ∈ Set.uIcc (-1 : ℝ) 1, legPReal 1 s / (t - s) = t * (t - s)⁻¹ - 1 :=
@@ -139,8 +144,8 @@ private theorem neumannIntegral_one (ht : 1 < t) :
     one_div]
   ring
 
-/-- **Neumann's integral** (DLMF 14.12.13): for `n : ℕ` and `t > 1`,
-`Qₙ(t) = ½ ∫₋₁¹ Pₙ(s) / (t − s) ds`. -/
+/-- *Neumann's integral* (DLMF 14.12.13): for $`n : \mathbb{N}` and $`t > 1`,
+$`Q_n(t) = \frac{1}{2} \int_{-1}^{1} \frac{P_n(s)}{t - s} \, ds`. -/
 theorem legendreQ_nat_eq_integral (n : ℕ) (ht : 1 < t) :
     legendreQ n t = ((∫ s in (-1 : ℝ)..1,
       ((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - s) / 2) / (t - s)) / 2 : ℝ) := by
@@ -162,8 +167,10 @@ theorem legendreQ_nat_eq_integral (n : ℕ) (ht : 1 < t) :
       rw [add_two_mul_legendreQ_nat_add_two n ht, ih.1, ih.2, hN]
   simp only [(key n).1, neumannIntegral, legPReal]
 
-/-- **Christoffel's second formula** (DLMF 14.18.7): for `n : ℕ`, complex `z` and `t > 1`,
-`(z − t) Σ_{k ≤ n} (2k + 1) Pₖ(z) Qₖ(t) = (n + 1) (Pₙ₊₁(z) Qₙ(t) − Pₙ(z) Qₙ₊₁(t)) − 1`. -/
+/-- *Christoffel's second formula* (DLMF 14.18.7): for $`n : \mathbb{N}`, complex {lean}`z` and
+$`t > 1`,
+$`(z - t) \Sigma_{k \le n} (2k + 1) P_k(z) Q_k(t) = (n + 1) (P_{n+1}(z) Q_n(t) - P_n(z) Q_{n+1}(t)) - 1`.
+-/
 theorem sub_mul_sum_legP_mul_legendreQ (n : ℕ) (z : ℂ) (ht : 1 < t) :
     (z - t) * ∑ k ∈ Finset.range (n + 1), (2 * k + 1) *
         ((shiftedLegendre k).map (Int.castRingHom ℂ)).eval ((1 - z) / 2) * legendreQ k t =

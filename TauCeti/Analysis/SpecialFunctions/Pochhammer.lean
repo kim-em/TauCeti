@@ -15,52 +15,60 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds for Pochhammer polynomials
 
-This file complements `Mathlib.Analysis.SpecialFunctions.Pochhammer` with norm bounds for the
-evaluated ascending Pochhammer polynomial `(ascPochhammer R n).eval x = x (x + 1) ⋯ (x + n - 1)`
-in a seminormed ring satisfying `‖(1 : R)‖ = 1`. It also bounds the two endpoint factors on a
-complex vertical line by the evaluated ascending Pochhammer polynomial, and shows that the rising
-factorial `(x + n)ₖ` is asymptotic to `nᵏ` as `n → ∞`, and records that evaluating the complex
+This file complements {module -checked}`Mathlib.Analysis.SpecialFunctions.Pochhammer` with norm
+bounds for the evaluated ascending Pochhammer polynomial
+$`\operatorname{eval}(x, \operatorname{ascPochhammer}(R, n)) = x (x + 1) \cdots (x + n - 1)` in a
+seminormed ring satisfying $`\|(1 : R)\| = 1`. It also bounds the two endpoint factors on a complex
+vertical line by the evaluated ascending Pochhammer polynomial, and shows that the rising factorial
+$`(x + n)_k` is asymptotic to $`n^k` as $`n \to \infty`, and records that evaluating the complex
 polynomial at a real point gives the cast of the real one.
 
 ## Main results
 
-* `TauCeti.norm_ascPochhammer_eval_le_of_norm_le`: if `‖x‖ ≤ r`, then
-  `‖(ascPochhammer R n).eval x‖ ≤ (ascPochhammer ℝ n).eval r`.
-* `TauCeti.norm_ascPochhammer_eval_le`:
-  `‖(ascPochhammer R n).eval x‖ ≤ (ascPochhammer ℝ n).eval ‖x‖`.
-* `TauCeti.norm_ascPochhammer_eval_le_ascFactorial`: if `‖x‖ ≤ M` for `M : ℕ`, then
-  `‖(ascPochhammer R n).eval x‖ ≤ M.ascFactorial n`.
-* `TauCeti.norm_ascPochhammer_eval_succ_sub_le`: if `‖a‖ ≤ r` and `‖b‖ ≤ r`, then
-  `‖(a)ₙ₊₁ - (b)ₙ₊₁‖ ≤ (n + 1) (r + 1)ₙ ‖a - b‖`.
-* `TauCeti.norm_ascPochhammer_eval_le_factorial_mul_pow`: if `‖x‖ ≤ M` for `M : ℕ`, then
-  `‖(ascPochhammer R n).eval x‖ ≤ n! (M + n) ^ M`.
-* `TauCeti.norm_ascPochhammer_eval_le_pow`: if `‖x + j‖ ≤ M` for all `j < k`, then
-  `‖(ascPochhammer R k).eval x‖ ≤ Mᵏ`.
-* `TauCeti.norm_ascPochhammer_eval_add_natCast_div_pow_le`: over `ℝ` or `ℂ`, if `m + k ≤ n + 1`,
-  then `‖(x + m)ₖ / nᵏ‖ ≤ (‖x‖ + 1)ᵏ`.
-* `TauCeti.norm_endpoints_le_norm_ascPochhammer_eval`: the first and last factor norms are
+* {forward}`TauCeti.norm_ascPochhammer_eval_le_of_norm_le`: if $`\|x\| \le r`, then
+  {lean}`∀ {R : Type} [SeminormedRing R] [NormOneClass R] (n : ℕ) (x : R) (r : ℝ), ‖(ascPochhammer R n).eval x‖ ≤ (ascPochhammer ℝ n).eval r`.
+* {forward}`TauCeti.norm_ascPochhammer_eval_le`:
+  {lean}`∀ {R : Type} [SeminormedRing R] [NormOneClass R] (n : ℕ) (x : R), ‖(ascPochhammer R n).eval x‖ ≤ (ascPochhammer ℝ n).eval ‖x‖`.
+* {forward}`TauCeti.norm_ascPochhammer_eval_le_ascFactorial`: if $`\|x\| \le M` for
+  $`M : \mathbb{N}`, then
+  {lean}`∀ {R : Type} [SeminormedRing R] [NormOneClass R] (n M : ℕ) (x : R), ‖(ascPochhammer R n).eval x‖ ≤ (M.ascFactorial n : ℝ)`.
+* {forward}`TauCeti.norm_ascPochhammer_eval_succ_sub_le`: if $`\|a\| \le r` and $`\|b\| \le r`, then
+  $`\|(a)_{n+1} - (b)_{n+1}\| \le (n + 1) (r + 1)_n \|a - b\|`.
+* {forward}`TauCeti.norm_ascPochhammer_eval_le_factorial_mul_pow`: if $`\|x\| \le M` for
+  $`M : \mathbb{N}`, then
+  {lean}`∀ {R : Type} [SeminormedRing R] [NormOneClass R] (n M : ℕ) (x : R), ‖(ascPochhammer R n).eval x‖ ≤ (Nat.factorial n : ℝ) * ((M + n : ℝ)) ^ M`.
+* {forward}`TauCeti.norm_ascPochhammer_eval_le_pow`: if $`\|x + j\| \le M` for all $`j < k`, then
+  $`\|(x)_k\| \le M^k`.
+* {forward}`TauCeti.norm_ascPochhammer_eval_add_natCast_div_pow_le`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, if $`m + k \le n + 1`, then $`\|(x + m)_k / n^k\| \le (\|x\| + 1)^k`.
+* {forward}`TauCeti.norm_endpoints_le_norm_ascPochhammer_eval`: the first and last factor norms are
   bounded by the polynomial norm when every intermediate real factor has absolute value at
   least one.
-* `TauCeti.pow_le_norm_ascPochhammer_eval`: in a ring with multiplicative norm, if every factor
-  `x + k` of `(x)ₙ` has norm at least `d ≥ 0`, then `dⁿ ≤ ‖(ascPochhammer R n).eval x‖`.
-* `TauCeti.mul_factorial_le_ascPochhammer_eval`: for real `a ≥ 1`,
-  `a (n + 1)! ≤ (ascPochhammer ℝ (n + 1)).eval a`.
-* `TauCeti.mul_factorial_le_norm_ascPochhammer_eval`: the same lower bound for the norm after
-  mapping to a normed real algebra with `‖1‖ = 1`.
-* `TauCeti.tendsto_ascPochhammer_eval_add_natCast_div_pow`: over `ℝ`, `ℂ` or any topological
-  field of characteristic zero with continuous `ℚ≥0`-action, `(x + n)ₖ / nᵏ → 1` as `n → ∞`.
-* `TauCeti.tendsto_ascPochhammer_eval_add_natCast_sub_div_pow`: the same limit for the shifted
-  argument `x + (n - j)`, for every fixed `j : ℕ`.
-* `Complex.ascPochhammer_eval_ofReal`: for real `x`,
-  `((ascPochhammer ℝ n).eval x : ℂ) = (ascPochhammer ℂ n).eval (x : ℂ)`.
+* {forward}`TauCeti.pow_le_norm_ascPochhammer_eval`: in a ring with multiplicative norm, if every
+  factor $`x + k` of $`(x)_n` has norm at least $`d \ge 0`, then
+  $`d^n \le \|(x)_n\|`.
+* {forward}`TauCeti.mul_factorial_le_ascPochhammer_eval`: for real $`a \ge 1`,
+  {lean}`∀ (n : ℕ) (a : ℝ), a * (Nat.factorial (n + 1) : ℝ) ≤ (ascPochhammer ℝ (n + 1)).eval a`.
+* {forward}`TauCeti.mul_factorial_le_norm_ascPochhammer_eval`: the same lower bound for the norm
+  after mapping to a normed real algebra with $`\|1\| = 1`.
+* {forward}`TauCeti.tendsto_ascPochhammer_eval_add_natCast_div_pow`: over $`\mathbb{R}`,
+  $`\mathbb{C}` or any topological field of characteristic zero with continuous
+  $`\mathbb{Q}\ge0`-action, $`(x + n)_k / n^k \to 1` as $`n \to \infty`.
+* {forward}`TauCeti.tendsto_ascPochhammer_eval_add_natCast_sub_div_pow`: the same limit for the
+  shifted argument $`x + (n - j)`, for every fixed $`j : \mathbb{N}`.
+* {forward}`Complex.ascPochhammer_eval_ofReal`: for real $`x`,
+  $`(x)_n^{\mathbb{R}} = (x)_n^{\mathbb{C}}`.
 
-The two norm lower bounds and their real-valued prerequisite are adapted from the Pochhammer
-bounds in the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Struve/RelativeBounds.lean`.
+The two norm lower bounds and their real-valued prerequisite are adapted from the Pochhammer bounds
+in the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Struve/RelativeBounds.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Struve/RelativeBounds.lean).
 -/
 
 public section
@@ -69,8 +77,8 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- If `‖x‖ ≤ r` in a seminormed ring with `‖1‖ = 1`, then the evaluated ascending Pochhammer
-polynomial `(x)ₙ = x (x + 1) ⋯ (x + n - 1)` has norm at most `(r)ₙ`. -/
+/-- If $`\|x\| \le r` in a seminormed ring with $`\|1\| = 1`, then the evaluated ascending
+Pochhammer polynomial $`(x)_n = x (x + 1) \cdots (x + n - 1)` has norm at most $`(r)_n`. -/
 theorem norm_ascPochhammer_eval_le_of_norm_le {R : Type*} [SeminormedRing R] [NormOneClass R]
     (n : ℕ) {x : R} {r : ℝ} (hx : ‖x‖ ≤ r) :
     ‖(ascPochhammer R n).eval x‖ ≤ (ascPochhammer ℝ n).eval r := by
@@ -84,24 +92,26 @@ theorem norm_ascPochhammer_eval_le_of_norm_le {R : Type*} [SeminormedRing R] [No
           (add_le_add hx (by simpa using Nat.norm_cast_le (α := R) n)))
         (norm_nonneg _) ((norm_nonneg _).trans ih)
 
-/-- In a seminormed ring with `‖1‖ = 1`, the norm of the evaluated ascending Pochhammer
-polynomial `(x)ₙ = x (x + 1) ⋯ (x + n - 1)` is bounded by `(‖x‖)ₙ`. -/
+/-- In a seminormed ring with $`\|1\| = 1`, the norm of the evaluated ascending Pochhammer
+polynomial $`(x)_n = x (x + 1) \cdots (x + n - 1)` is bounded by $`(\|x\|)_n`. -/
 theorem norm_ascPochhammer_eval_le {R : Type*} [SeminormedRing R] [NormOneClass R]
     (n : ℕ) (x : R) :
     ‖(ascPochhammer R n).eval x‖ ≤ (ascPochhammer ℝ n).eval ‖x‖ :=
   norm_ascPochhammer_eval_le_of_norm_le n le_rfl
 
-/-- If `‖x‖ ≤ M` for a natural number `M` in a seminormed ring with `‖1‖ = 1`, then the evaluated
-ascending Pochhammer polynomial `(x)ₙ` has norm at most the rising factorial `M.ascFactorial n`. -/
+/-- If $`\|x\| \le M` for a natural number {lean}`M` in a seminormed ring with $`\|1\| = 1`, then
+the evaluated ascending Pochhammer polynomial $`(x)_n` has norm at most the rising factorial
+{lean}`M.ascFactorial n`. -/
 theorem norm_ascPochhammer_eval_le_ascFactorial {R : Type*} [SeminormedRing R] [NormOneClass R]
     (n : ℕ) {x : R} {M : ℕ} (hx : ‖x‖ ≤ M) :
     ‖(ascPochhammer R n).eval x‖ ≤ M.ascFactorial n :=
   (norm_ascPochhammer_eval_le_of_norm_le n hx).trans_eq
     (ascPochhammer_nat_eq_natCast_ascFactorial ℝ M n)
 
-/-- If `‖a‖ ≤ r` and `‖b‖ ≤ r` in a seminormed ring with `‖1‖ = 1`, then the evaluated ascending
-Pochhammer polynomials satisfy `‖(a)ₙ₊₁ - (b)ₙ₊₁‖ ≤ (n + 1) (r + 1)ₙ ‖a - b‖`: on the closed ball
-of radius `r`, `x ↦ (x)ₙ₊₁` is Lipschitz with constant `(n + 1) (r + 1)ₙ`. -/
+/-- If $`\|a\| \le r` and $`\|b\| \le r` in a seminormed ring with $`\|1\| = 1`, then the evaluated
+ascending Pochhammer polynomials satisfy
+$`\|(a)_{n+1} - (b)_{n+1}\| \le (n + 1) (r + 1)_n \|a - b\|`: on the closed ball of radius
+{lean}`r`, $`x \mapsto (x)_{n+1}` is Lipschitz with constant $`(n + 1) (r + 1)_n`. -/
 theorem norm_ascPochhammer_eval_succ_sub_le {R : Type*} [SeminormedRing R] [NormOneClass R]
     (n : ℕ) {a b : R} {r : ℝ} (ha : ‖a‖ ≤ r) (hb : ‖b‖ ≤ r) :
     ‖(ascPochhammer R (n + 1)).eval a - (ascPochhammer R (n + 1)).eval b‖ ≤
@@ -135,9 +145,9 @@ theorem norm_ascPochhammer_eval_succ_sub_le {R : Type*} [SeminormedRing R] [Norm
           push_cast
           ring
 
-/-- If `‖x‖ ≤ M` for a natural number `M` in a seminormed ring with `‖1‖ = 1`, then the evaluated
-ascending Pochhammer polynomial `(x)ₙ` has norm at most `n! (M + n) ^ M`: it grows like `n!` up to
-a polynomial factor. -/
+/-- If $`\|x\| \le M` for a natural number {lean}`M` in a seminormed ring with $`\|1\| = 1`, then
+the evaluated ascending Pochhammer polynomial $`(x)_n` has norm at most $`n! (M + n)^M`: it grows
+like $`n!` up to a polynomial factor. -/
 theorem norm_ascPochhammer_eval_le_factorial_mul_pow {R : Type*} [SeminormedRing R]
     [NormOneClass R] (n : ℕ) {x : R} {M : ℕ} (hx : ‖x‖ ≤ M) :
     ‖(ascPochhammer R n).eval x‖ ≤ n ! * ((M : ℝ) + n) ^ M := by
@@ -151,8 +161,8 @@ theorem norm_ascPochhammer_eval_le_factorial_mul_pow {R : Type*} [SeminormedRing
     _ ≤ ((n ! * (M + n) ^ M : ℕ) : ℝ) := by exact_mod_cast Nat.mul_le_mul_left _ hc
     _ = n ! * ((M : ℝ) + n) ^ M := by push_cast; ring
 
-/-- A rising factorial is bounded by the `k`th power of a bound for its factors: if
-`‖x + j‖ ≤ M` for all `j < k`, then `‖(x)ₖ‖ ≤ Mᵏ`. -/
+/-- A rising factorial is bounded by the {lean}`k`th power of a bound for its factors: if
+$`\|x + j\| \le M` for all $`j < k`, then $`\|(x)_k\| \le M^k`. -/
 theorem norm_ascPochhammer_eval_le_pow {R : Type*} [SeminormedRing R] [NormOneClass R]
     {x : R} {M : ℝ} {k : ℕ} (h : ∀ j < k, ‖x + j‖ ≤ M) :
     ‖(ascPochhammer R k).eval x‖ ≤ M ^ k := by
@@ -164,8 +174,9 @@ theorem norm_ascPochhammer_eval_le_pow {R : Type*} [SeminormedRing R] [NormOneCl
     exact (norm_mul_le _ _).trans (mul_le_mul (ih fun j hj => h j (hj.trans k.lt_succ_self)) hk
       (norm_nonneg _) (pow_nonneg ((norm_nonneg _).trans hk) _))
 
-/-- Over `ℝ` or `ℂ`, if `m + k ≤ n + 1`, then every factor of the rising factorial `(x + m)ₖ` has
-norm at most `‖x‖ + n`, so `‖(x + m)ₖ / nᵏ‖ ≤ (‖x‖ + 1)ᵏ`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, if $`m + k \le n + 1`, then every factor of the rising
+factorial $`(x + m)_k` has norm at most $`\|x\| + n`, so $`\|(x + m)_k / n^k\| \le (\|x\| + 1)^k`.
+-/
 theorem norm_ascPochhammer_eval_add_natCast_div_pow_le {𝕜 : Type*} [RCLike 𝕜] (x : 𝕜)
     {m n k : ℕ} (h : m + k ≤ n + 1) :
     ‖(ascPochhammer 𝕜 k).eval (x + m) / (n : 𝕜) ^ k‖ ≤ (‖x‖ + 1) ^ k := by
@@ -187,7 +198,7 @@ theorem norm_ascPochhammer_eval_add_natCast_div_pow_le {𝕜 : Type*} [RCLike �
 
 /-- If the intermediate real factors have absolute value at least one, the norm of the
 ascending Pochhammer polynomial bounds the product of its first and last factor norms on a
-vertical line. For `j = 1` the intermediate condition is empty; the endpoint factors may vanish. -/
+vertical line. For $`j = 1` the intermediate condition is empty; the endpoint factors may vanish. -/
 theorem norm_endpoints_le_norm_ascPochhammer_eval (j : ℕ) (hj : 1 ≤ j) (c t : ℝ)
     (hmid : ∀ k : ℕ, 0 < k → k < j → 1 ≤ |c + k|) :
     ‖(c : ℂ) + t * Complex.I‖ * ‖((c + j : ℝ) : ℂ) + t * Complex.I‖ ≤
@@ -216,9 +227,9 @@ theorem norm_endpoints_le_norm_ascPochhammer_eval (j : ℕ) (hj : 1 ≤ j) (c t 
   rw [heq]
   exact mul_le_mul_of_nonneg_right (hprefix j hj le_rfl) (norm_nonneg _)
 
-/-- In a seminormed ring with multiplicative norm and `‖1‖ = 1`, if every factor `x + k`, `k < n`,
-of the evaluated ascending Pochhammer polynomial `(x)ₙ = x (x + 1) ⋯ (x + n - 1)` has norm at
-least `d ≥ 0`, then `dⁿ ≤ ‖(x)ₙ‖`. -/
+/-- In a seminormed ring with multiplicative norm and $`\|1\| = 1`, if every factor $`x + k`,
+$`k < n`, of the evaluated ascending Pochhammer polynomial $`(x)_n = x (x + 1) \cdots (x + n - 1)`
+has norm at least $`d \ge 0`, then $`d^n \le \|(x)_n\|`. -/
 theorem pow_le_norm_ascPochhammer_eval {R : Type*} [SeminormedRing R] [NormOneClass R]
     [NormMulClass R] {x : R} {d : ℝ} (hd : 0 ≤ d) {n : ℕ} (hx : ∀ k < n, d ≤ ‖x + k‖) :
     d ^ n ≤ ‖(ascPochhammer R n).eval x‖ := by
@@ -229,8 +240,8 @@ theorem pow_le_norm_ascPochhammer_eval {R : Type*} [SeminormedRing R] [NormOneCl
     exact mul_le_mul (ih fun k hk => hx k (Nat.lt_succ_of_lt hk)) (hx n n.lt_succ_self) hd
       (norm_nonneg _)
 
-/-- For real `a ≥ 1`, the evaluated ascending Pochhammer polynomial
-`(a)ₙ₊₁ = a (a + 1) ⋯ (a + n)` satisfies `a (n + 1)! ≤ (a)ₙ₊₁`. -/
+/-- For real $`a \ge 1`, the evaluated ascending Pochhammer polynomial
+$`(a)_{n+1} = a (a + 1) \cdots (a + n)` satisfies $`a (n + 1)! \le (a)_{n+1}`. -/
 theorem mul_factorial_le_ascPochhammer_eval {a : ℝ} (ha : 1 ≤ a) (n : ℕ) :
     a * ((n + 1)! : ℝ) ≤ (ascPochhammer ℝ (n + 1)).eval a := by
   have ha₀ : 0 ≤ a := zero_le_one.trans ha
@@ -247,8 +258,8 @@ theorem mul_factorial_le_ascPochhammer_eval {a : ℝ} (ha : 1 ≤ a) (n : ℕ) :
         simpa only [Nat.cast_add, Nat.cast_one] using
           mul_le_mul_of_nonneg_right ih (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
 
-/-- For real `a ≥ 1`, the norm of the ascending Pochhammer polynomial evaluated at the image of
-`a` in a normed real algebra with `‖1‖ = 1` is at least `a (n + 1)!`. -/
+/-- For real $`a \ge 1`, the norm of the ascending Pochhammer polynomial evaluated at the image of
+{lean}`a` in a normed real algebra with $`\|1\| = 1` is at least {lean}`a * ((n + 1)! : ℝ)`. -/
 theorem mul_factorial_le_norm_ascPochhammer_eval {R : Type*} [SeminormedRing R]
     [NormedAlgebra ℝ R] [NormOneClass R] {a : ℝ} (ha : 1 ≤ a) (n : ℕ) :
     a * ((n + 1)! : ℝ) ≤ ‖(ascPochhammer R (n + 1)).eval (algebraMap ℝ R a)‖ := by
@@ -257,9 +268,10 @@ theorem mul_factorial_le_norm_ascPochhammer_eval {R : Type*} [SeminormedRing R]
   exact mul_factorial_le_ascPochhammer_eval ha n
 
 open Filter Topology in
-/-- In a topological field of characteristic zero in which `1 / n → 0` (such as `ℝ` or `ℂ`), the
-rising factorial `(x + n)ₖ = (x + n) (x + n + 1) ⋯ (x + n + k - 1)` is asymptotic to `nᵏ`:
-`(x + n)ₖ / nᵏ → 1` as `n → ∞`, for every fixed `x` and `k`. -/
+/-- In a topological field of characteristic zero in which $`1 / n \to 0` (such as $`\mathbb{R}` or
+$`\mathbb{C}`), the rising factorial $`(x + n)_k = (x + n) (x + n + 1) \cdots (x + n + k - 1)` is
+asymptotic to $`n^k`: $`(x + n)_k / n^k \to 1` as $`n \to \infty`, for every fixed {lean}`x` and
+{lean}`k`. -/
 theorem tendsto_ascPochhammer_eval_add_natCast_div_pow {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜]
     [TopologicalSpace 𝕜] [IsTopologicalSemiring 𝕜] [ContinuousSMul ℚ≥0 𝕜] (x : 𝕜) (k : ℕ) :
     Tendsto (fun n : ℕ ↦ (ascPochhammer 𝕜 k).eval (x + n) / (n : 𝕜) ^ k) atTop (𝓝 1) := by
@@ -277,8 +289,8 @@ theorem tendsto_ascPochhammer_eval_add_natCast_div_pow {𝕜 : Type*} [Field �
     ring
 
 open Filter Topology in
-/-- For fixed `x`, `j` and `k`, `(x + (n - j))ₖ / nᵏ → 1` as `n → ∞`, where `n - j` is truncated
-subtraction in `ℕ`. -/
+/-- For fixed {lean}`x`, {lean}`j` and {lean}`k`, $`(x + (n - j))_k / n^k \to 1` as $`n \to \infty`,
+where $`n - j` is truncated subtraction in $`\mathbb{N}`. -/
 theorem tendsto_ascPochhammer_eval_add_natCast_sub_div_pow {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜]
     [TopologicalSpace 𝕜] [IsTopologicalSemiring 𝕜] [ContinuousSMul ℚ≥0 𝕜] (x : 𝕜) (j k : ℕ) :
     Tendsto (fun n : ℕ ↦ (ascPochhammer 𝕜 k).eval (x + (n - j : ℕ)) / (n : 𝕜) ^ k) atTop
@@ -292,8 +304,9 @@ end TauCeti
 
 namespace Complex
 
-/-- The cast to `ℂ` of the real ascending Pochhammer polynomial evaluated at `x` is the complex
-one evaluated at `(x : ℂ)`: `((x)ₙ : ℝ)` is `(x)ₙ` computed in `ℂ`. -/
+/-- The cast to $`\mathbb{C}` of the real ascending Pochhammer polynomial evaluated at {lean}`x` is
+the complex one evaluated at $`(x : \mathbb{C})`: $`((x)_n : \mathbb{R})` is $`(x)_n` computed in
+$`\mathbb{C}`. -/
 @[norm_cast]
 theorem ascPochhammer_eval_ofReal (n : ℕ) (x : ℝ) :
     (((ascPochhammer ℝ n).eval x : ℝ) : ℂ) = (ascPochhammer ℂ n).eval (x : ℂ) :=

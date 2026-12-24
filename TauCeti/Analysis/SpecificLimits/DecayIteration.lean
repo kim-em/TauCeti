@@ -7,46 +7,57 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The iteration lemma for decay estimates on concentric balls
 
-Let `φ` be nonnegative and nondecreasing on `(0, R]`, and suppose that
+Let $`\varphi` be nonnegative and nondecreasing on $`(0, R]`, and suppose that
 
-`φ ρ ≤ A ((ρ / r)^α + ε) φ r + B r^β` whenever `0 < ρ ≤ r ≤ R`,
+$`\varphi \rho \le A ((\rho / r)^{\alpha} + \varepsilon) \varphi r + B r^{\beta}` whenever
+$`0 < \rho \le r \le R`,
 
-with `A, B ≥ 0` and `β < α`. Fix `γ < α`. If `ε ≤ ε₀`, then
+with $`A, B \ge 0` and $`\beta < \alpha`. Fix $`\gamma < \alpha`. If
+$`\varepsilon \le \varepsilon_0`, then
 
-`φ ρ ≤ C ((ρ / r)^γ φ r + B ρ^β)` whenever `0 < ρ ≤ r ≤ R`,
+$`\varphi \rho \le C ((\rho / r)^{\gamma} \varphi r + B \rho^{\beta})` whenever
+$`0 < \rho \le r \le R`,
 
-where `ε₀ > 0` and `C` depend only on `A`, `α`, `β` and `γ`. Taking `γ = β` gives the usual
-form `φ ρ ≤ C ((ρ / r)^β φ r + B ρ^β)`. So a small perturbation `ε` costs only an arbitrarily
-small part of the decay rate `α` of the unperturbed inequality, and the inhomogeneous term keeps
-its rate `β`.
+where $`\varepsilon_0 > 0` and $`C` depend only on $`A`, $`\alpha`, $`\beta` and $`\gamma`. Taking
+$`\gamma = \beta` gives the usual form
+$`\varphi \rho \le C ((\rho / r)^{\beta} \varphi r + B \rho^{\beta})`. So a small perturbation
+$`\varepsilon` costs only an arbitrarily small part of the decay rate $`\alpha` of the unperturbed
+inequality, and the inhomogeneous term keeps its rate $`\beta`.
 
 This is the device that turns a comparison argument into a Morrey or Campanato estimate. In the
-Campanato approach to the Schauder estimates, `φ ρ` is an integral such as `∫_{B_ρ} ‖∇u‖²` or
-`∫_{B_ρ} ‖∇u - (∇u)_ρ‖²` for a solution `u` of an equation with variable coefficients. Comparing
-`u` on `B_r` with the solution of the equation with coefficients frozen at the centre gives the
-hypothesis: `α` is the decay exponent of the frozen problem, `ε` measures the oscillation of the
-coefficients on `B_r`, and `B r^β` comes from the data. With `γ = β` and `r = R`, the conclusion
-is a power bound `φ ρ ≤ C' ρ^β`, the kind of growth condition that Morrey's Dirichlet growth
-theorem and Campanato's characterization of Hölder continuity turn into Hölder estimates.
+Campanato approach to the Schauder estimates, $`\varphi \rho` is an integral such as
+$`\int_{B_\rho} \|\nabla u\|^2` or $`\int_{B_\rho} \|\nabla u - (\nabla u)_\rho\|^2` for a solution
+$`u` of an equation with variable coefficients. Comparing $`u` on $`B_r` with the solution of the
+equation with coefficients frozen at the centre gives the hypothesis: $`\alpha` is the decay
+exponent of the frozen problem, $`\varepsilon` measures the oscillation of the coefficients on
+$`B_r`, and $`B r^{\beta}` comes from the data. With $`\gamma = \beta` and $`r = R`, the conclusion
+is a power bound $`\varphi \rho \le C' \rho^{\beta}`, the kind of growth condition that Morrey's
+Dirichlet growth theorem and Campanato's characterization of Hölder continuity turn into Hölder
+estimates.
 
 ## Main declarations
 
-* `TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add`: the iteration lemma.
-* `TauCeti.exists_le_mul_rpow_of_essOsc_step`: the iteration lemma for an oscillation function with
-  an additive inhomogeneity, turned into a bound `φ s ≤ C (s / R)^β (Q + R^γ F)` for every
-  `β < α₀` with `β ≤ γ`.
-* `TauCeti.one_sub_mul_pow_mul_add_le_pow_succ_mul`,
-  `TauCeti.div_pow_rpow_le_rpow_mul_pow` and `TauCeti.pow_le_div_rpow_logb`: the bookkeeping of
-  a geometric iteration along the radii `R / bʲ`, in which the bound shrinks by `1 - δ` and an
-  additive datum term `(R / bʲ)^γ` by `b^(-γ)` at each step, so that the bound decays like `qʲ` for
-  every `q > max (1 - δ) b^(-γ)`, and the passage from the radii `R / bʲ` to a power `(ρ / R)^α` of
-  an arbitrary radius.
-* `TauCeti.max_one_sub_inv_rpow_lt_inv_rpow`: every exponent `α` below `log_b (1 / (1 - δ))` and
-  `γ` gives a ratio `q = b^(-α) > max (1 - δ) b^(-γ)`.
+* {forward}`TauCeti.exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add`: the iteration lemma.
+* {forward}`TauCeti.exists_le_mul_rpow_of_essOsc_step`: the iteration lemma for an oscillation
+  function with an additive inhomogeneity, turned into a bound
+  $`\varphi s \le C (s / R)^{\beta} (Q + R^{\gamma} F)` for every $`\beta < \alpha_0` with
+  $`\beta \le \gamma`.
+* {forward}`TauCeti.one_sub_mul_pow_mul_add_le_pow_succ_mul`,
+  {forward}`TauCeti.div_pow_rpow_le_rpow_mul_pow` and {forward}`TauCeti.pow_le_div_rpow_logb`: the
+  bookkeeping of a geometric iteration along the radii $`R / b^j`, in which the bound shrinks by
+  $`1 - \delta` and an additive datum term $`(R / b^j)^{\gamma}` by $`b^{-\gamma}` at each step, so
+  that the bound decays like $`q^j` for every $`q > \max (1 - \delta) b^{-\gamma}`, and the passage
+  from the radii $`R / b^j` to a power $`(\rho / R)^{\alpha}` of an arbitrary radius.
+* {forward}`TauCeti.max_one_sub_inv_rpow_lt_inv_rpow`: every exponent $`\alpha` below
+  $`\log_b (1 / (1 - \delta))` and $`\gamma` gives a ratio
+  $`q = b^{-\alpha} > \max (1 - \delta) b^{-\gamma}`.
 
 ## References
 
@@ -54,7 +65,7 @@ theorem and Campanato's characterization of Hölder continuity turn into Hölder
   Systems*, Chapter III, Lemma 2.1.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, Lemma 5.13.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Lemma 3.4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Lemma 3.4.
 -/
 
 public section
@@ -63,13 +74,15 @@ namespace TauCeti
 
 open Set
 
-/-- One step of the iteration, repeated `k` times. If `φ (τ s) ≤ τ^γ φ s + B s^β` for every
-`s ∈ (0, R]`, with `0 < τ < 1`, `β < γ` and `B ≥ 0`, then for `r ∈ (0, R]`
+/-- One step of the iteration, repeated {lean}`k` times. If
+$`\varphi(\tau s) \le \tau^{\gamma} \varphi(s) + B s^{\beta}` for every $`s \in (0, R]`, with
+$`0 < \tau < 1`, $`\beta < \gamma` and $`B \ge 0`, then for $`r \in (0, R]`
 
-`φ (τᵏ r) ≤ (τᵏ)^γ φ r + M B (τᵏ r)^β`, where `M = τ^{-β} / (1 - τ^{γ - β})`.
+$`\varphi (\tau^k r) \le (\tau^k)^{\gamma} \varphi r + M B (\tau^k r)^{\beta}`, where
+$`M = \tau^{-\beta} / (1 - \tau^{\gamma - \beta})`.
 
-The constant `M` is the one for which the inductive step closes exactly:
-`τ^γ M + 1 = τ^β M`. -/
+The constant $`M` is the one for which the inductive step closes exactly:
+$`\tau^{\gamma} M + 1 = \tau^{\beta} M`. -/
 private theorem le_rpow_mul_add_mul_rpow_of_forall_le {φ : ℝ → ℝ} {τ β γ R B r : ℝ}
     (hτ0 : 0 < τ) (hτ1 : τ < 1) (hβγ : β < γ) (hB : 0 ≤ B)
     (hstep : ∀ s ∈ Ioc 0 R, φ (τ * s) ≤ τ ^ γ * φ s + B * s ^ β) (hr : r ∈ Ioc 0 R)
@@ -104,18 +117,21 @@ private theorem le_rpow_mul_add_mul_rpow_of_forall_le {φ : ℝ → ℝ} {τ β 
         field_simp
         linear_combination (B * (τ ^ k * r) ^ β) * (hγβ - hββ)
 
-/-- **The iteration lemma.** Let `A ≥ 0` and `β < α`, and let `γ < α`.
-There are `ε₀ > 0` and `C > 0`, depending only on `A`, `α`, `β` and `γ`, such that the following
-holds. Let `φ` be nonnegative and nondecreasing on `(0, R]`, let `B ≥ 0` and `ε ≤ ε₀`, and
-suppose that
+/-- *The iteration lemma.* Let $`A \ge 0` and $`\beta < \alpha`, and let $`\gamma < \alpha`. There
+are $`\varepsilon_0 > 0` and $`C > 0`, depending only on {lean}`A`, {lean}`α`, {lean}`β` and
+{lean}`γ`, such that the following holds. Let $`\varphi` be nonnegative and nondecreasing on
+$`(0, R]`, let $`B \ge 0` and $`\varepsilon \le \varepsilon_0`, and suppose that
 
-`φ ρ ≤ A ((ρ / r)^α + ε) φ r + B r^β` whenever `0 < ρ ≤ r ≤ R`.
+$`\varphi \rho \le A ((\rho / r)^{\alpha} + \varepsilon) \varphi r + B r^{\beta}` whenever
+$`0 < \rho \le r \le R`.
 
 Then
 
-`φ ρ ≤ C ((ρ / r)^γ φ r + B ρ^β)` whenever `0 < ρ ≤ r ≤ R`.
+$`\varphi \rho \le C ((\rho / r)^{\gamma} \varphi r + B \rho^{\beta})` whenever
+$`0 < \rho \le r \le R`.
 
-With `γ = β` this is the form `φ ρ ≤ C ((ρ / r)^β φ r + B ρ^β)` of the references. -/
+With $`\gamma = \beta` this is the form
+$`\varphi \rho \le C ((\rho / r)^{\beta} \varphi r + B \rho^{\beta})` of the references. -/
 theorem exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add {A α β γ : ℝ} (hA : 0 ≤ A)
     (hβ : β < α) (hγ : γ < α) :
     ∃ ε₀ C : ℝ, 0 < ε₀ ∧ 0 < C ∧ ∀ {φ : ℝ → ℝ} {R B ε : ℝ}, 0 ≤ B → ε ≤ ε₀ →
@@ -197,9 +213,10 @@ theorem exists_le_mul_div_rpow_mul_add_mul_rpow_of_le_mul_add {A α β γ : ℝ}
     _ = _ := by ring
 
 /-- The real-number bookkeeping at the end of the proof of the interior oscillation estimate: from
-the iterated bound `φ s ≤ C₁ ((s / R₁)^β φ R₁ + B s^β)` and `φ R₁ ≤ 2 M₀`, with `R₁ = R / 2`,
-`M₀ = D (Q + R^γ F)` and `B = K F R₁^(γ - β)`, one gets
-`φ s ≤ C₁ 2^β (2 D + K) (s / R)^β (Q + R^γ F)`. -/
+the iterated bound $`\varphi s \le C_1 ((s / R_1)^{\beta} \varphi R_1 + B s^{\beta})` and
+$`\varphi R_1 \le 2 M_0`, with $`R_1 = R / 2`, $`M_0 = D (Q + R^{\gamma} F)` and
+$`B = K F R_1^{\gamma - \beta}`, one gets
+$`\varphi s \le C_1 2^{\beta} (2 D + K) (s / R)^{\beta} (Q + R^{\gamma} F)`. -/
 private theorem oscillation_decay_bound_aux {C₁ K D β γ s R R₁ F Q M₀ B φs φR₁ : ℝ} (hs : 0 < s)
     (hR : 0 < R) (hR₁def : R₁ = R / 2) (hγ : 0 < γ) (hK : 0 ≤ K) (hD : 0 ≤ D) (hF : 0 ≤ F)
     (hQ : 0 ≤ Q) (hC₁ : 0 ≤ C₁) (hfin : φs ≤ C₁ * ((s / R₁) ^ β * φR₁ + B * s ^ β))
@@ -228,11 +245,14 @@ private theorem oscillation_decay_bound_aux {C₁ K D β γ s R R₁ F Q M₀ B 
     _ = _ := by ring
 
 /-- The iteration step of the interior oscillation estimate, as a statement about the essential
-oscillation `φ` alone. Let `0 < β < α₀` with `β ≤ γ`. If `φ s ≤ C₀ (s/ρ)^α₀ φ ρ + K ρ^γ F` for
-`s ≤ ρ ≤ R / 2`, with `φ` nonnegative and monotone on `(0, R/2]` and
-`φ (R / 2) ≤ 2 D (Q + R^γ F)`, then `φ s ≤ C (s / R)^β (Q + R^γ F)` for `s ≤ R / 2`, where `C > 0`
-depends only on `α₀`, `C₀`, `K`, `D`, `γ` and `β`. So the decay rate `α₀` of the comparison step
-is lost only by an arbitrarily small amount, and not at all below the datum exponent `γ`. -/
+oscillation $`\varphi` alone. Let $`0 < \beta < \alpha_0` with $`\beta \le \gamma`. If
+$`\varphi s \le C_0 (s/\rho)^{\alpha}_0 \varphi \rho + K \rho^{\gamma} F` for
+$`s \le \rho \le R / 2`, with $`\varphi` nonnegative and monotone on $`(0, R/2]` and
+$`\varphi(R / 2) \le 2 D (Q + R^{\gamma} F)`, then
+$`\varphi s \le C (s / R)^{\beta} (Q + R^{\gamma} F)` for $`s \le R / 2`, where $`C > 0` depends
+only on {lean}`α₀`, {lean}`C₀`, {lean}`K`, {lean}`D`, {lean}`γ` and {lean}`β`. So the decay rate
+{lean}`α₀` of the comparison step is lost only by an arbitrarily small amount, and not at all below
+the datum exponent {lean}`γ`. -/
 theorem exists_le_mul_rpow_of_essOsc_step {α₀ C₀ K D γ β : ℝ} (hC₀ : 0 ≤ C₀) (hK : 0 ≤ K)
     (hD : 0 ≤ D) (hβ : 0 < β) (hβα : β < α₀) (hβγ : β ≤ γ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {φ : ℝ → ℝ} {R s Q F : ℝ}, 0 < s → s ≤ R / 2 →
@@ -257,8 +277,8 @@ theorem exists_le_mul_rpow_of_essOsc_step {α₀ C₀ K D γ β : ℝ} (hC₀ : 
   exact le_max_right _ _
 
 /-- One step of a geometric iteration with an additive datum term multiplies the bound by any
-`q > q₁`: if `1 - δ ≤ q₁` with `0 ≤ q₁ < q` and the datum term `A` is at most `q₁ʲ E`, then with
-`X = M + E / (q - q₁)`, `(1 - δ) qʲ X + A ≤ qʲ⁺¹ X`. -/
+$`q > q_1`: if $`1 - \delta \le q_1` with $`0 \le q_1 < q` and the datum term {lean}`A` is at most
+$`q_1^j E`, then with $`X = M + E / (q - q_1)`, $`(1 - \delta) q^j X + A \le q^{j+1} X`. -/
 theorem one_sub_mul_pow_mul_add_le_pow_succ_mul {δ q₁ q M E A : ℝ} (j : ℕ)
     (hq₁δ : 1 - δ ≤ q₁) (hq₁0 : 0 ≤ q₁) (hq₁q : q₁ < q) (hM : 0 ≤ M) (hE : 0 ≤ E)
     (hA : A ≤ q₁ ^ j * E) :
@@ -281,8 +301,8 @@ theorem one_sub_mul_pow_mul_add_le_pow_succ_mul {δ q₁ q M E A : ℝ} (j : ℕ
     _ ≤ q ^ j * (q * X) := mul_le_mul_of_nonneg_left hkey hq
     _ = q ^ (j + 1) * X := by ring
 
-/-- A datum term along the radii `R / bʲ` decays geometrically: if `b^(-γ) ≤ q`, then
-`(R / bʲ)^γ ≤ R^γ qʲ`. -/
+/-- A datum term along the radii $`R / b^j` decays geometrically: if $`b^{-\gamma} \le q`, then
+$`(R / b^j)^{\gamma} \le R^{\gamma} q^j`. -/
 theorem div_pow_rpow_le_rpow_mul_pow {R b γ q : ℝ} (hR : 0 ≤ R) (hb : 0 < b) (hq : (b ^ γ)⁻¹ ≤ q)
     (j : ℕ) :
     (R / b ^ j) ^ γ ≤ R ^ γ * q ^ j := by
@@ -291,8 +311,8 @@ theorem div_pow_rpow_le_rpow_mul_pow {R b γ q : ℝ} (hR : 0 ≤ R) (hb : 0 < b
           div_eq_mul_inv]
     _ ≤ R ^ γ * q ^ j := by gcongr
 
-/-- Passing from the radii `R / bᵏ` to arbitrary radii: if `R / ρ ≤ bᵏ` with `b > 1` and
-`0 < q ≤ 1`, then `qᵏ ≤ (ρ / R)^α` for `α = log_b (1 / q) ≥ 0`. -/
+/-- Passing from the radii $`R / b^k` to arbitrary radii: if $`R / \rho \le b^k` with $`b > 1` and
+$`0 < q \le 1`, then $`q^k \le (\rho / R)^{\alpha}` for $`\alpha = \log_b (1 / q) \ge 0`. -/
 theorem pow_le_div_rpow_logb {b q ρ R : ℝ} {k : ℕ} (hb : 1 < b) (hq0 : 0 < q) (hq1 : q ≤ 1)
     (hρ : 0 < ρ) (hR : 0 < R) (hk : R / ρ ≤ b ^ k) :
     q ^ k ≤ (ρ / R) ^ Real.logb b q⁻¹ := by
@@ -308,9 +328,9 @@ theorem pow_le_div_rpow_logb {b q ρ R : ℝ} {k : ℕ} (hb : 1 < b) (hq0 : 0 < 
     _ = ((b ^ k)⁻¹) ^ α := (Real.inv_rpow (by positivity) _).symm
     _ ≤ (ρ / R) ^ α := Real.rpow_le_rpow (by positivity) hle hα
 
-/-- The ratio of a geometric decay with exponent `α`: if `b > 1`, `1 - δ > 0`, `α` lies below
-`log_b (1 / (1 - δ))` and `α < γ`, then `b^(-α)` lies strictly above both the factor `1 - δ` and
-`b^(-γ)`. -/
+/-- The ratio of a geometric decay with exponent {lean}`α`: if $`b > 1`, $`1 - \delta > 0`,
+{lean}`α` lies below $`\log_b (1 / (1 - \delta))` and $`\alpha < \gamma`, then $`b^{-\alpha}` lies
+strictly above both the factor $`1 - \delta` and $`b^{-\gamma}`. -/
 theorem max_one_sub_inv_rpow_lt_inv_rpow {b δ α γ : ℝ} (hb : 1 < b) (hδ : 0 < 1 - δ)
     (hαδ : α < Real.logb b (1 - δ)⁻¹) (hαγ : α < γ) :
     max (1 - δ) (b ^ γ)⁻¹ < (b ^ α)⁻¹ :=

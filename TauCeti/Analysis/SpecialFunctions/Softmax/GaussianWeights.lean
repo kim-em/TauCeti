@@ -9,46 +9,55 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second moment of Gaussian attention weights
 
-Fix finitely many points `y j` of a real normed space and one of them, `y i`. The weights
-`P j = exp (-‖y j - y i‖ ^ 2) / ∑ k, exp (-‖y k - y i‖ ^ 2)` are the softmax of the negated
-squared distances to `y i`; they are the attention weights of L2 self-attention. This file bounds
-their second moment about `y i`:
+Fix finitely many points $`y(j)` of a real normed space and one of them, $`y(i)`. The weights
+$`P(j) = \exp(-\|y(j) - y(i)\|^2) / \sum_k \exp(-\|y(k) - y(i)\|^2)` are the softmax of the negated
+squared distances to $`y(i)`; they are the attention weights of L2 self-attention. This file bounds
+their second moment about $`y(i)`:
 
-  `∑ j, P j * ‖y j - y i‖ ^ 2 ≤ c` whenever `card ι - 1 ≤ c * exp (c + 1)`,
+  $`\sum_j P(j) \cdot \|y(j) - y(i)\|^2 \le c` whenever
+  $`\operatorname{card} \iota - 1 \le c \cdot \exp (c + 1)`,
 
-and shows that the bound is sharp: when `c * exp (c + 1) = card ι - 1` and the space is
-nontrivial, `c` is the largest value of the left side over all choices of the points. So the best
-bound is `φ⁻¹ (card ι - 1)` with `φ c = c * exp (c + 1)`, and it is at most `log (card ι)`.
-It is the estimate behind the sup-norm Lipschitz bound for L2 self-attention with tied query and
-key weights, whose constant grows like `log (card ι)`.
+and shows that the bound is sharp: when $`c \cdot \exp (c + 1) = \operatorname{card} \iota - 1` and
+the space is nontrivial, $`c` is the largest value of the left side over all choices of the points.
+So the best bound is $`\varphi^{-1}(\operatorname{card} \iota - 1)` with
+$`\varphi(c) = c \cdot \exp(c + 1)`, and it is at most $`\log(\operatorname{card} \iota)`. It is the
+estimate behind the sup-norm Lipschitz bound for L2 self-attention with tied query and key weights,
+whose constant grows like $`\log(\operatorname{card} \iota)`.
 
-The inequality is a statement about real vectors: for `z : ι → ℝ` with `z i = 0`, the average of
-`z` under the weights `exp (-z j) / ∑ k, exp (-z k)` is at most `c`. It follows from the bound
-`(t - c) * exp (-t) ≤ exp (-(c + 1))`, a shifted form of `Real.mul_exp_neg_le_exp_neg_one`.
+The inequality is a statement about real vectors: for $`z : \iota \to \mathbb{R}` with $`z(i) = 0`,
+the average of $`z` under the weights $`\exp(-z(j)) / \sum_k \exp(-z(k))` is at most $`c`. It
+follows from the bound $`(t - c) \cdot \exp (-t) \le \exp (-(c + 1))`, a shifted form of
+{name}`Real.mul_exp_neg_le_exp_neg_one`.
 
 ## Main results
 
-* `TauCeti.gaussianWeightBound N`: the root `φ⁻¹ (N - 1)` for `N ≥ 1`, and zero for `N = 0`.
-* `TauCeti.tendsto_gaussianWeightBound_sub_log_sub_log_log`: the expansion of this root as
-  `log N - log (log N) - 1 + o(1)`.
-* `TauCeti.sum_mul_exp_neg_le_mul_sum_exp_neg`: the unnormalized inequality
-  `∑ j, z j * exp (-z j) ≤ c * ∑ j, exp (-z j)` for `z i = 0`.
-* `TauCeti.sum_exp_neg_div_mul_le`: the average of `z` under the weights `exp (-z j) / ∑ k, …`.
-* `TauCeti.sum_exp_neg_norm_sub_sq_div_mul_le`: the second-moment bound for points.
-* `TauCeti.isGreatest_range_sum_exp_neg_norm_sub_sq_div_mul`: its sharpness.
-* `TauCeti.sum_exp_neg_norm_sub_sq_div_mul_le_log_card`: the bound `log (card ι)`.
-* `TauCeti.nonneg_of_card_sub_one_le_mul_exp`: for nonempty `ι` the hypothesis
-  `card ι - 1 ≤ c * exp (c + 1)` forces `0 ≤ c`.
+* {forward_lean}`TauCeti.gaussianWeightBound N`: the root $`\varphi^{-1} (N - 1)` for $`N \ge 1`,
+  and zero for $`N = 0`.
+* {forward}`TauCeti.tendsto_gaussianWeightBound_sub_log_sub_log_log`: the expansion of this root as
+  $`\log N - \log(\log N) - 1 + o(1)`.
+* {forward}`TauCeti.sum_mul_exp_neg_le_mul_sum_exp_neg`: the unnormalized inequality
+  $`\sum_j z(j) \cdot \exp(-z(j)) \le c \cdot \sum_j \exp(-z(j))` for $`z(i) = 0`.
+* {forward}`TauCeti.sum_exp_neg_div_mul_le`: the average of $`z` under the weights
+  $`\exp(-z(j)) / \sum_k \ldots`.
+* {forward}`TauCeti.sum_exp_neg_norm_sub_sq_div_mul_le`: the second-moment bound for points.
+* {forward}`TauCeti.isGreatest_range_sum_exp_neg_norm_sub_sq_div_mul`: its sharpness.
+* {forward}`TauCeti.sum_exp_neg_norm_sub_sq_div_mul_le_log_card`: the bound
+  $`\log(\operatorname{card} \iota)`.
+* {forward}`TauCeti.nonneg_of_card_sub_one_le_mul_exp`: for nonempty $`\iota` the hypothesis
+  $`\operatorname{card} \iota - 1 \le c \cdot \exp (c + 1)` forces $`0 \le c`.
 
 ## References
 
-* H. Kim, G. Papamakarios and A. Mnih, *The Lipschitz constant of self-attention*, ICML 2021,
+* H. Kim, G. Papamakarios and A. Mnih, _The Lipschitz constant of self-attention_, ICML 2021,
   arXiv:2006.04710, Lemma F.2. The proof here is different: it bounds each term of the sum by
-  the maximum of `t ↦ (t - c) * exp (-t)`.
+  the maximum of $`t \mapsto (t - c) \cdot \exp (-t)`.
 -/
 
 public section
@@ -58,12 +67,12 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The parameter in the Gaussian second-moment bound for `N` tokens. Natural subtraction
-makes it zero for `N = 0` as well as `N = 1`. -/
+/-- The parameter in the Gaussian second-moment bound for {lean}`N` tokens. Natural subtraction
+makes it zero for $`N = 0` as well as $`N = 1`. -/
 noncomputable def gaussianWeightBound (N : ℕ) : ℝ :=
   Function.invFun (fun c : ℝ ↦ c * exp (c + 1)) ↑(N - 1)
 
-/-- The Gaussian bound solves the extremal equation, with `N - 1` taken in `ℕ`. -/
+/-- The Gaussian bound solves the extremal equation, with $`N - 1` taken in $`\mathbb{N}`. -/
 @[simp]
 theorem gaussianWeightBound_mul_exp (N : ℕ) :
     gaussianWeightBound N * exp (gaussianWeightBound N + 1) = ↑(N - 1) := by
@@ -76,8 +85,8 @@ theorem gaussianWeightBound_mul_exp (N : ℕ) :
   obtain ⟨c, -, hc⟩ := intermediate_value_Icc ht h.continuousOn ⟨by simpa using ht, hle⟩
   exact ⟨c, hc⟩
 
-/-- For a positive token count the extremal equation holds with subtraction in `ℝ`.
-Use `Fintype.card_pos` for a nonempty token type in the sharpness theorem. -/
+/-- For a positive token count the extremal equation holds with subtraction in $`\mathbb{R}`.
+Use {name}`Fintype.card_pos` for a nonempty token type in the sharpness theorem. -/
 theorem gaussianWeightBound_mul_exp_of_pos {N : ℕ} (hN : 0 < N) :
     gaussianWeightBound N * exp (gaussianWeightBound N + 1) = (N : ℝ) - 1 := by
   rw [gaussianWeightBound_mul_exp, Nat.cast_pred hN]
@@ -97,7 +106,7 @@ theorem gaussianWeightBound_nonneg (N : ℕ) : 0 ≤ gaussianWeightBound N := by
   positivity
 
 /-- Admissibility in the Gaussian bound is equivalent to being at least the root.
-For `N > 0`, `Nat.cast_pred` converts the right side to the real inequality. -/
+For $`N > 0`, {name}`Nat.cast_pred` converts the right side to the real inequality. -/
 theorem gaussianWeightBound_le_iff {N : ℕ} {c : ℝ} :
     gaussianWeightBound N ≤ c ↔ (↑(N - 1) : ℝ) ≤ c * exp (c + 1) := by
   have h := gaussianWeightBound_nonneg N
@@ -143,7 +152,7 @@ theorem tendsto_gaussianWeightBound_atTop : Tendsto gaussianWeightBound atTop at
   exact le_of_not_gt fun hlt ↦ hN.not_ge (gaussianWeightBound_le_iff.1 hlt.le)
 
 /-- The second-order expansion of the sharp Gaussian bound:
-`gaussianWeightBound N = log N - log (log N) - 1 + o(1)`. -/
+{name}`gaussianWeightBound`$`(N) = \log N - \log(\log N) - 1 + o(1)`. -/
 theorem tendsto_gaussianWeightBound_sub_log_sub_log_log :
     Tendsto (fun N : ℕ ↦ gaussianWeightBound N - (log N - log (log N))) atTop (𝓝 (-1)) := by
   have hc := tendsto_gaussianWeightBound_atTop
@@ -176,15 +185,17 @@ theorem tendsto_gaussianWeightBound_sub_log_sub_log_log :
 
 variable {ι : Type*} [Fintype ι]
 
-/-- For a nonempty index type, the hypothesis `card ι - 1 ≤ c * exp (c + 1)` of the second-moment
-bounds forces `0 ≤ c`. -/
+/-- For a nonempty index type, the hypothesis
+$`\operatorname{card} \iota - 1 \le c \cdot \exp (c + 1)` of the second-moment bounds forces
+$`0 \le c`. -/
 theorem nonneg_of_card_sub_one_le_mul_exp [Nonempty ι] {c : ℝ}
     (hc : (Fintype.card ι : ℝ) - 1 ≤ c * exp (c + 1)) : 0 ≤ c := by
   have h1 : (1 : ℝ) ≤ Fintype.card ι := by exact_mod_cast Fintype.card_pos
   exact (mul_nonneg_iff_of_pos_right (exp_pos _)).1 (by linarith)
 
-/-- For a real vector `z` vanishing at some index `i`, the sum `∑ j, z j * exp (-z j)` is at most
-`c` times the partition function `∑ j, exp (-z j)` whenever `card ι - 1 ≤ c * exp (c + 1)`. -/
+/-- For a real vector {lean}`z` vanishing at some index {lean}`i`, the sum
+{lean}`∑ j, z j * exp (-z j)` is at most {lean}`c` times the partition function
+{lean}`∑ j, exp (-z j)` whenever $`\operatorname{card} \iota - 1 \le c \cdot \exp (c + 1)`. -/
 theorem sum_mul_exp_neg_le_mul_sum_exp_neg {z : ι → ℝ} {i : ι} (hi : z i = 0) {c : ℝ}
     (hc : (Fintype.card ι : ℝ) - 1 ≤ c * exp (c + 1)) :
     ∑ j, z j * exp (-z j) ≤ c * ∑ j, exp (-z j) := by
@@ -211,8 +222,9 @@ theorem sum_mul_exp_neg_le_mul_sum_exp_neg {z : ι → ℝ} {i : ι} (hi : z i =
     simp only [mul_sum, ← sum_sub_distrib, sub_mul]
   linarith
 
-/-- For a real vector `z` vanishing at some index `i`, the average of `z` under the weights
-`exp (-z j) / ∑ k, exp (-z k)` is at most `c` whenever `card ι - 1 ≤ c * exp (c + 1)`. -/
+/-- For a real vector {lean}`z` vanishing at some index {lean}`i`, the average of {lean}`z` under
+the weights $`\exp(-z(j)) / \sum_k \exp(-z(k))` is at most {lean}`c` whenever
+$`\operatorname{card} \iota - 1 \le c \cdot \exp (c + 1)`. -/
 theorem sum_exp_neg_div_mul_le {z : ι → ℝ} {i : ι} (hi : z i = 0) {c : ℝ}
     (hc : (Fintype.card ι : ℝ) - 1 ≤ c * exp (c + 1)) :
     ∑ j, exp (-z j) / (∑ k, exp (-z k)) * z j ≤ c := by
@@ -223,19 +235,20 @@ theorem sum_exp_neg_div_mul_le {z : ι → ℝ} {i : ι} (hi : z i = 0) {c : ℝ
 
 variable {E : Type*}
 
-/-- For points `y j` of a seminormed group and an index `i`, the second moment about `y i` of the
-weights `exp (-‖y j - y i‖ ^ 2) / ∑ k, exp (-‖y k - y i‖ ^ 2)` is at most `c` whenever
-`card ι - 1 ≤ c * exp (c + 1)`. -/
+/-- For points $`y(j)` of a seminormed group and an index {lean}`i`, the second moment about
+{lean}`y i` of the weights {lean}`fun j => exp (-‖y j - y i‖ ^ 2) / ∑ k, exp (-‖y k - y i‖ ^ 2)` is
+at most {lean}`c` whenever $`\operatorname{card} \iota - 1 \le c \cdot \exp (c + 1)`. -/
 theorem sum_exp_neg_norm_sub_sq_div_mul_le [SeminormedAddGroup E] (y : ι → E) (i : ι) {c : ℝ}
     (hc : (Fintype.card ι : ℝ) - 1 ≤ c * exp (c + 1)) :
     ∑ j, exp (-‖y j - y i‖ ^ 2) / (∑ k, exp (-‖y k - y i‖ ^ 2)) * ‖y j - y i‖ ^ 2 ≤ c :=
   sum_exp_neg_div_mul_le (z := fun j ↦ ‖y j - y i‖ ^ 2) (i := i) (by simp) hc
 
-/-- The second-moment bound `sum_exp_neg_norm_sub_sq_div_mul_le` is sharp: if
-`c * exp (c + 1) = card ι - 1` and the real normed space `E` is nontrivial, then `c` is the largest
-value of `∑ j, exp (-‖y j - y i‖ ^ 2) / ∑ k, exp (-‖y k - y i‖ ^ 2) * ‖y j - y i‖ ^ 2` over all
-families of points `y`. It is attained by placing `y i` at `0` and every other point at distance
-`√(c + 1)` from it. -/
+/-- The second-moment bound {name}`sum_exp_neg_norm_sub_sq_div_mul_le` is sharp: if
+$`c \cdot \exp (c + 1) = \operatorname{card} \iota - 1` and the real normed space {lean}`E` is
+nontrivial, then {lean}`c` is the largest value of
+{lean}`fun y : ι → E => ∑ j, exp (-‖y j - y i‖ ^ 2) / (∑ k, exp (-‖y k - y i‖ ^ 2)) * ‖y j - y i‖ ^ 2`
+over all families of points $`y`. It is attained by placing $`y(i)` at $`0` and every other point at
+distance $`\sqrt{c + 1}` from it. -/
 theorem isGreatest_range_sum_exp_neg_norm_sub_sq_div_mul [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] [NontrivialTopology E] (i : ι) {c : ℝ}
     (hc : c * exp (c + 1) = Fintype.card ι - 1) :
@@ -268,8 +281,9 @@ theorem isGreatest_range_sum_exp_neg_norm_sub_sq_div_mul [SeminormedAddCommGroup
     zero_add, ← mul_assoc, mul_div_assoc', hw]
   field_simp
 
-/-- The second moment about `y i` of the weights
-`exp (-‖y j - y i‖ ^ 2) / ∑ k, exp (-‖y k - y i‖ ^ 2)` is at most `log (card ι)`. -/
+/-- The second moment about {lean}`y i` of the weights
+{lean}`fun j => exp (-‖y j - y i‖ ^ 2) / ∑ k, exp (-‖y k - y i‖ ^ 2)` is at most
+{forward_lean}`log (card ι)`. -/
 theorem sum_exp_neg_norm_sub_sq_div_mul_le_log_card [SeminormedAddGroup E] (y : ι → E) (i : ι) :
     ∑ j, exp (-‖y j - y i‖ ^ 2) / (∑ k, exp (-‖y k - y i‖ ^ 2)) * ‖y j - y i‖ ^ 2 ≤
       log (Fintype.card ι) := by

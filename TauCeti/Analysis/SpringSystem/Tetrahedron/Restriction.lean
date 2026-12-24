@@ -8,55 +8,62 @@ module
 public import Mathlib.RepresentationTheory.Invariants
 public import Mathlib.RepresentationTheory.Stabilizer
 public import TauCeti.Analysis.SpringSystem.Tetrahedron.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spring tetrahedron restricted to a vertex stabilizer
 
-The symmetric group `S₄` acts on the displacements `u ∈ ℝ¹²` of the spring tetrahedron, and its
-force matrix `H` has the eigenvalues `0`, `-2`, `-4` and `-8`
-(`TauCeti.Analysis.SpringSystem.Tetrahedron.Basic`).
-This file restricts the action to the stabilizer `S₃` of a vertex `i` and describes the fixed
-displacements by explicit seeds, in the coordinates `uⱼ = t + A qⱼ`:
+The symmetric group $`S_4` acts on the displacements $`u \in \mathbb{R}^{12}` of the spring
+tetrahedron, and its force matrix $`H` has the eigenvalues $`0`, $`-2`, $`-4` and $`-8`
+({module}`TauCeti.Analysis.SpringSystem.Tetrahedron.Basic`). This file restricts the action to the
+stabilizer $`S_3` of a vertex $`i` and describes the fixed displacements by explicit seeds, in the
+coordinates $`u_j = t + A q_j`:
 
-* the breathing mode `uⱼ = qⱼ`, in the eigenspace for `-8`;
-* the translation seed `uⱼ = qᵢ`, in the kernel of `H`;
-* the vibration seed `uⱼ = Aᵢ qⱼ`, with `Aᵢ = qᵢ qᵢᵀ - ¼ 1`, in the eigenspace for `-4`.
+* the breathing mode $`u_j = q_j`, in the eigenspace for $`-8`;
+* the translation seed $`u_j = q_i`, in the kernel of $`H`;
+* the vibration seed $`u_j = A_i q_j`, with $`A_i = q_i q_i^T - \frac{1}{4} 1`, in the eigenspace
+  for $`-4`.
 
-These three are mutually orthogonal and span the `S₃`-fixed displacements, which therefore form
-a three-dimensional space. The symmetries permute the seeds of the four vertices,
-`σ • Vᵢ = V_{σ i}`, so the `S₄`-orbit of a vibration seed consists of the four distinct vibration
-seeds; they sum to zero and span the eigenspace for `-4`, because the four matrices `Aᵢ` span
-the symmetric matrices with zero diagonal. These are symmetric spanning sets of the irreducible
-summands, not bases.
+These three are mutually orthogonal and span the $`S_3`-fixed displacements, which therefore form a
+three-dimensional space. The symmetries permute the seeds of the four vertices,
+$`\sigma \cdot V_i = V_{\sigma i}`, so the $`S_4`-orbit of a vibration seed consists of the four
+distinct vibration seeds; they sum to zero and span the eigenspace for $`-4`, because the four
+matrices $`A_i` span the symmetric matrices with zero diagonal. These are symmetric spanning sets of
+the irreducible summands, not bases.
 
-The computations use that a transposition acts on `ℝ³` by the reflection in the plane orthogonal
-to its edge, and that `σ` acts in the coordinates `(t, A)` by `(R_σ t, R_σ A R_σ⁻¹)`.
+The computations use that a transposition acts on $`\mathbb{R}^3` by the reflection in the plane
+orthogonal to its edge, and that $`\sigma` acts in the coordinates $`(t, A)` by
+$`(R_{\sigma} t, R_{\sigma} A R_{\sigma}^{-1})`.
 
 ## Main definitions
 
-* `TauCeti.tetrahedronVertexSeedMatrix`: the matrix `Aᵢ = qᵢ qᵢᵀ - ¼ 1`.
-* `TauCeti.tetrahedronBreathingMode`, `TauCeti.tetrahedronTranslationSeed`,
-  `TauCeti.tetrahedronVibrationSeed`: the displacements `uⱼ = qⱼ`, `uⱼ = qᵢ` and `uⱼ = Aᵢ qⱼ`.
+* {forward}`TauCeti.tetrahedronVertexSeedMatrix`: the matrix $`A_i = q_i q_i^T - \frac{1}{4} 1`.
+* {forward}`TauCeti.tetrahedronBreathingMode`, {forward}`TauCeti.tetrahedronTranslationSeed`,
+  {forward}`TauCeti.tetrahedronVibrationSeed`: the displacements $`u_j = q_j`, $`u_j = q_i` and
+  $`u_j = A_i q_j`.
 
 ## Main results
 
-* `TauCeti.mem_span_range_tetrahedronVertexSeedMatrix_iff`: the `Aᵢ` span the symmetric
+* {forward}`TauCeti.mem_span_range_tetrahedronVertexSeedMatrix_iff`: the $`A_i` span the symmetric
   matrices with zero diagonal.
-* `TauCeti.ncard_range_tetrahedronDisplacementRep_vibrationSeed`: the `S₄`-orbit of a vibration
-  seed has four elements, and `TauCeti.stabilizer_tetrahedronVibrationSeed`: its stabilizer is the
-  vertex stabilizer.
-* `TauCeti.span_range_tetrahedronVibrationSeed`: the vibration seeds span the eigenspace of `H`
-  for `-4`.
-* `TauCeti.dotProduct_tetrahedronTranslationSeed` and `TauCeti.dotProduct_tetrahedronVibrationSeed`:
-  the Gram matrices of the translation and vibration seeds; the three kinds of seed are mutually
-  orthogonal (`TauCeti.dotProduct_tetrahedronVibrationSeed_translationSeed` and its companions).
-* `TauCeti.invariants_tetrahedronDisplacementRep_comp_stabilizer` and
-  `TauCeti.finrank_invariants_tetrahedronDisplacementRep_comp_stabilizer`: the `S₃`-fixed
-  displacements are spanned by the three seeds and form a space of dimension `3`.
+* {forward}`TauCeti.ncard_range_tetrahedronDisplacementRep_vibrationSeed`: the $`S_4`-orbit of a
+  vibration seed has four elements, and {forward}`TauCeti.stabilizer_tetrahedronVibrationSeed`: its
+  stabilizer is the vertex stabilizer.
+* {forward}`TauCeti.span_range_tetrahedronVibrationSeed`: the vibration seeds span the eigenspace of
+  $`H` for $`-4`.
+* {forward}`TauCeti.dotProduct_tetrahedronTranslationSeed` and
+  {forward}`TauCeti.dotProduct_tetrahedronVibrationSeed`: the Gram matrices of the translation and
+  vibration seeds; the three kinds of seed are mutually orthogonal
+  ({forward}`TauCeti.dotProduct_tetrahedronVibrationSeed_translationSeed` and its companions).
+* {forward}`TauCeti.invariants_tetrahedronDisplacementRep_comp_stabilizer` and
+  {forward}`TauCeti.finrank_invariants_tetrahedronDisplacementRep_comp_stabilizer`: the $`S_3`-fixed
+  displacements are spanned by the three seeds and form a space of dimension $`3`.
 
 ## References
 
-* A. Knutson, *Group theory in physics: an example*, tetrahedron handout for Math 261 (Cornell,
+* A. Knutson, _Group theory in physics: an example_, tetrahedron handout for Math 261 (Cornell,
   2001), pp. 3–5.
 -/
 
@@ -68,20 +75,21 @@ open Matrix
 
 /-! ### The vertex seed matrices -/
 
-/-- The seed matrix `Aᵢ = qᵢ qᵢᵀ - ¼ 1` of the vertex `i`: the trace-free part of `qᵢ qᵢᵀ`
-(recall `qᵢ ⬝ qᵢ = ¾`). It is symmetric with zero diagonal, and conjugation by `R_σ` moves it to
-`A_{σ i}` (`tetrahedronSymmetryMatrix_mul_vertexSeedMatrix_mul`), so it is fixed by the
-symmetries fixing `i`. -/
+/-- The seed matrix $`A_i = q_i q_i^T - \frac{1}{4} 1` of the vertex {lean}`i`: the trace-free part
+of $`q_i q_i^T` (recall $`q_i \cdot q_i = \frac{3}{4}`). It is symmetric with zero diagonal, and
+conjugation by $`R_{\sigma}` moves it to $`A_{\sigma i}`
+({forward}`tetrahedronSymmetryMatrix_mul_vertexSeedMatrix_mul`), so it is fixed by the symmetries
+fixing {lean}`i`. -/
 noncomputable def tetrahedronVertexSeedMatrix (i : Fin 4) : Matrix (Fin 3) (Fin 3) ℝ :=
   vecMulVec (tetrahedronCenteredVertex i) (tetrahedronCenteredVertex i) - (4 : ℝ)⁻¹ • 1
 
-/-- The defining formula `Aᵢ = qᵢ qᵢᵀ - ¼ 1`. -/
+/-- The defining formula $`A_i = q_i q_i^T - \frac{1}{4} 1`. -/
 theorem tetrahedronVertexSeedMatrix_def (i : Fin 4) :
     tetrahedronVertexSeedMatrix i =
       vecMulVec (tetrahedronCenteredVertex i) (tetrahedronCenteredVertex i) - (4 : ℝ)⁻¹ • 1 :=
   (rfl)
 
-/-- The entries of `Aᵢ`: zero on the diagonal and `qᵢₖ qᵢₗ = ±¼` off it. -/
+/-- The entries of $`A_i`: zero on the diagonal and $`q_{ik} q_{il} = \pm\frac{1}{4}` off it. -/
 theorem tetrahedronVertexSeedMatrix_apply (i : Fin 4) (k l : Fin 3) :
     tetrahedronVertexSeedMatrix i k l =
       if k = l then 0 else tetrahedronCenteredVertex i k * tetrahedronCenteredVertex i l := by
@@ -102,7 +110,7 @@ theorem diag_tetrahedronVertexSeedMatrix (i : Fin 4) :
   ext k
   simp [tetrahedronVertexSeedMatrix_apply]
 
-/-- Conjugation by `R_σ` moves the seed matrix of `i` to that of `σ i`. -/
+/-- Conjugation by $`R_{\sigma}` moves the seed matrix of {lean}`i` to that of {lean}`σ i`. -/
 @[simp]
 theorem tetrahedronSymmetryMatrix_mul_vertexSeedMatrix_mul (σ : Equiv.Perm (Fin 4)) (i : Fin 4) :
     tetrahedronSymmetryMatrix σ * tetrahedronVertexSeedMatrix i * tetrahedronSymmetryMatrix σ⁻¹ =
@@ -151,36 +159,36 @@ theorem mem_span_range_tetrahedronVertexSeedMatrix_iff (A : Matrix (Fin 3) (Fin 
 
 /-! ### The breathing mode and the vertex seeds -/
 
-/-- The breathing mode `uⱼ = qⱼ`, which moves every vertex radially. -/
+/-- The breathing mode $`u_j = q_j`, which moves every vertex radially. -/
 noncomputable def tetrahedronBreathingMode : Fin 4 × Fin 3 → ℝ :=
   tetrahedronAffineFieldEquiv (0, 1)
 
-/-- The breathing mode is the field `(t, A) = (0, 1)`. -/
+/-- The breathing mode is the field $`(t, A) = (0, 1)`. -/
 theorem tetrahedronBreathingMode_def :
     tetrahedronBreathingMode = tetrahedronAffineFieldEquiv (0, 1) :=
   (rfl)
 
-/-- The translation seed `uⱼ = qᵢ` of the vertex `i`: every vertex moves along the direction of
-the vertex `i`. -/
+/-- The translation seed $`u_j = q_i` of the vertex {lean}`i`: every vertex moves along the
+direction of the vertex {lean}`i`. -/
 noncomputable def tetrahedronTranslationSeed (i : Fin 4) : Fin 4 × Fin 3 → ℝ :=
   tetrahedronAffineFieldEquiv (tetrahedronCenteredVertex i, 0)
 
-/-- The translation seed of `i` is the field `(t, A) = (qᵢ, 0)`. -/
+/-- The translation seed of {lean}`i` is the field $`(t, A) = (q_i, 0)`. -/
 theorem tetrahedronTranslationSeed_def (i : Fin 4) :
     tetrahedronTranslationSeed i = tetrahedronAffineFieldEquiv (tetrahedronCenteredVertex i, 0) :=
   (rfl)
 
-/-- The vibration seed `uⱼ = Aᵢ qⱼ` of the vertex `i`, where `Aᵢ = qᵢ qᵢᵀ - ¼ 1` is
-`tetrahedronVertexSeedMatrix i`. -/
+/-- The vibration seed $`u_j = A_i q_j` of the vertex {lean}`i`, where
+$`A_i = q_i q_i^T - \frac{1}{4} 1` is {lean}`tetrahedronVertexSeedMatrix i`. -/
 noncomputable def tetrahedronVibrationSeed (i : Fin 4) : Fin 4 × Fin 3 → ℝ :=
   tetrahedronAffineFieldEquiv (0, tetrahedronVertexSeedMatrix i)
 
-/-- The vibration seed of `i` is the field `(t, A) = (0, Aᵢ)`. -/
+/-- The vibration seed of {lean}`i` is the field $`(t, A) = (0, A_i)`. -/
 theorem tetrahedronVibrationSeed_def (i : Fin 4) :
     tetrahedronVibrationSeed i = tetrahedronAffineFieldEquiv (0, tetrahedronVertexSeedMatrix i) :=
   (rfl)
 
-/-- The breathing mode has squared norm `∑ⱼ qⱼ ⬝ qⱼ = 3`. -/
+/-- The breathing mode has squared norm $`\sum_j q_j \cdot q_j = 3`. -/
 @[simp]
 theorem dotProduct_tetrahedronBreathingMode_self :
     tetrahedronBreathingMode ⬝ᵥ tetrahedronBreathingMode = 3 := by
@@ -189,8 +197,8 @@ theorem dotProduct_tetrahedronBreathingMode_self :
     tetrahedronCenteredVertex_eq]
   norm_num
 
-/-- The Gram matrix of the translation seeds: `Tᵢ ⬝ Tⱼ = 4 (qᵢ ⬝ qⱼ)`, which is `3` for `i = j`
-and `-1` otherwise. -/
+/-- The Gram matrix of the translation seeds: $`T_i \cdot T_j = 4 (q_i \cdot q_j)`, which is $`3`
+for $`i = j` and $`-1` otherwise. -/
 theorem dotProduct_tetrahedronTranslationSeed (i j : Fin 4) :
     tetrahedronTranslationSeed i ⬝ᵥ tetrahedronTranslationSeed j = if i = j then 3 else -1 := by
   rw [tetrahedronTranslationSeed_def, tetrahedronTranslationSeed_def]
@@ -198,14 +206,14 @@ theorem dotProduct_tetrahedronTranslationSeed (i j : Fin 4) :
     simp [dotProduct, Fintype.sum_prod_type, Fin.sum_univ_three, tetrahedronCenteredVertex_eq] <;>
       norm_num
 
-/-- Each translation seed has squared norm `3`. -/
+/-- Each translation seed has squared norm $`3`. -/
 @[simp]
 theorem dotProduct_tetrahedronTranslationSeed_self (i : Fin 4) :
     tetrahedronTranslationSeed i ⬝ᵥ tetrahedronTranslationSeed i = 3 := by
   simp [dotProduct_tetrahedronTranslationSeed]
 
-/-- The Gram matrix of the vibration seeds: `Vᵢ ⬝ Vⱼ = tr (Aᵢ Aⱼ)`, which is `3/8` for `i = j`
-and `-1/8` otherwise. -/
+/-- The Gram matrix of the vibration seeds: $`V_i \cdot V_j = tr(A_i(A_j))`, which is $`3/8` for
+$`i = j` and $`-1/8` otherwise. -/
 theorem dotProduct_tetrahedronVibrationSeed (i j : Fin 4) :
     tetrahedronVibrationSeed i ⬝ᵥ tetrahedronVibrationSeed j =
       if i = j then 3 / 8 else -1 / 8 := by
@@ -214,13 +222,13 @@ theorem dotProduct_tetrahedronVibrationSeed (i j : Fin 4) :
     simp [dotProduct, Fintype.sum_prod_type, Fin.sum_univ_four, Fin.sum_univ_three, mulVec,
       tetrahedronCenteredVertex_eq, tetrahedronVertexSeedMatrix_apply] <;> norm_num
 
-/-- Each vibration seed has squared norm `3/8`. -/
+/-- Each vibration seed has squared norm $`3/8`. -/
 @[simp]
 theorem dotProduct_tetrahedronVibrationSeed_self (i : Fin 4) :
     tetrahedronVibrationSeed i ⬝ᵥ tetrahedronVibrationSeed i = 3 / 8 := by
   simp [dotProduct_tetrahedronVibrationSeed]
 
-/-- The translation seeds are orthogonal to the breathing mode, as `∑ⱼ qⱼ = 0`. -/
+/-- The translation seeds are orthogonal to the breathing mode, as $`\sum_j q_j = 0`. -/
 @[simp]
 theorem dotProduct_tetrahedronTranslationSeed_breathingMode (i : Fin 4) :
     tetrahedronTranslationSeed i ⬝ᵥ tetrahedronBreathingMode = 0 := by
@@ -235,7 +243,7 @@ theorem dotProduct_tetrahedronBreathingMode_translationSeed (i : Fin 4) :
     tetrahedronBreathingMode ⬝ᵥ tetrahedronTranslationSeed i = 0 := by
   rw [dotProduct_comm, dotProduct_tetrahedronTranslationSeed_breathingMode]
 
-/-- The vibration seeds are orthogonal to the breathing mode, as `tr Aᵢ = 0`. -/
+/-- The vibration seeds are orthogonal to the breathing mode, as $`tr A_i = 0`. -/
 @[simp]
 theorem dotProduct_tetrahedronVibrationSeed_breathingMode (i : Fin 4) :
     tetrahedronVibrationSeed i ⬝ᵥ tetrahedronBreathingMode = 0 := by
@@ -250,7 +258,7 @@ theorem dotProduct_tetrahedronBreathingMode_vibrationSeed (i : Fin 4) :
     tetrahedronBreathingMode ⬝ᵥ tetrahedronVibrationSeed i = 0 := by
   rw [dotProduct_comm, dotProduct_tetrahedronVibrationSeed_breathingMode]
 
-/-- The vibration seeds are orthogonal to the translation seeds, as `∑ⱼ qⱼ = 0`. -/
+/-- The vibration seeds are orthogonal to the translation seeds, as $`\sum_j q_j = 0`. -/
 @[simp]
 theorem dotProduct_tetrahedronVibrationSeed_translationSeed (i j : Fin 4) :
     tetrahedronVibrationSeed i ⬝ᵥ tetrahedronTranslationSeed j = 0 := by
@@ -272,14 +280,14 @@ theorem tetrahedronDisplacementRep_breathingMode (σ : Equiv.Perm (Fin 4)) :
   rw [tetrahedronBreathingMode_def, tetrahedronDisplacementRep_affineFieldEquiv, mulVec_zero,
     Matrix.mul_one, ← map_mul, mul_inv_cancel, map_one]
 
-/-- The symmetries permute the translation seeds: `σ • Tᵢ = T_{σ i}`. -/
+/-- The symmetries permute the translation seeds: $`\sigma \cdot T_i = T_{\sigma i}`. -/
 @[simp]
 theorem tetrahedronDisplacementRep_translationSeed (σ : Equiv.Perm (Fin 4)) (i : Fin 4) :
     tetrahedronDisplacementRep σ (tetrahedronTranslationSeed i) =
       tetrahedronTranslationSeed (σ i) := by
   simp [tetrahedronTranslationSeed_def, tetrahedronDisplacementRep_affineFieldEquiv]
 
-/-- The symmetries permute the vibration seeds: `σ • Vᵢ = V_{σ i}`. -/
+/-- The symmetries permute the vibration seeds: $`\sigma \cdot V_i = V_{\sigma i}`. -/
 @[simp]
 theorem tetrahedronDisplacementRep_vibrationSeed (σ : Equiv.Perm (Fin 4)) (i : Fin 4) :
     tetrahedronDisplacementRep σ (tetrahedronVibrationSeed i) =
@@ -303,7 +311,8 @@ theorem tetrahedronVibrationSeed_injective : Function.Injective tetrahedronVibra
   tetrahedronAffineFieldEquiv.injective.comp <|
     (Prod.mk_right_injective 0).comp tetrahedronVertexSeedMatrix_injective
 
-/-- The stabilizer of the vibration seed of `i` in `S₄` is the stabilizer of the vertex `i`. -/
+/-- The stabilizer of the vibration seed of {lean}`i` in $`S_4` is the stabilizer of the vertex
+{lean}`i`. -/
 theorem stabilizer_tetrahedronVibrationSeed (i : Fin 4) :
     tetrahedronDisplacementRep.stabilizer (tetrahedronVibrationSeed i) =
       MulAction.stabilizer (Equiv.Perm (Fin 4)) i := by
@@ -312,7 +321,7 @@ theorem stabilizer_tetrahedronVibrationSeed (i : Fin 4) :
     tetrahedronDisplacementRep_vibrationSeed, tetrahedronVibrationSeed_injective.eq_iff,
     Equiv.Perm.smul_def]
 
-/-- The `S₄`-orbit of a vibration seed is the set of the four vibration seeds. -/
+/-- The $`S_4`-orbit of a vibration seed is the set of the four vibration seeds. -/
 theorem range_tetrahedronDisplacementRep_vibrationSeed (i : Fin 4) :
     Set.range (fun σ ↦ tetrahedronDisplacementRep σ (tetrahedronVibrationSeed i)) =
       Set.range tetrahedronVibrationSeed := by
@@ -320,7 +329,7 @@ theorem range_tetrahedronDisplacementRep_vibrationSeed (i : Fin 4) :
   simp only [Set.mem_range, tetrahedronDisplacementRep_vibrationSeed]
   exact ⟨fun ⟨σ, h⟩ ↦ ⟨σ i, h⟩, fun ⟨j, h⟩ ↦ ⟨Equiv.swap i j, by rwa [Equiv.swap_apply_left]⟩⟩
 
-/-- The `S₄`-orbit of a vibration seed has exactly four elements. -/
+/-- The $`S_4`-orbit of a vibration seed has exactly four elements. -/
 theorem ncard_range_tetrahedronDisplacementRep_vibrationSeed (i : Fin 4) :
     (Set.range (fun σ ↦ tetrahedronDisplacementRep σ (tetrahedronVibrationSeed i))).ncard = 4 := by
   rw [range_tetrahedronDisplacementRep_vibrationSeed,
@@ -329,7 +338,7 @@ theorem ncard_range_tetrahedronDisplacementRep_vibrationSeed (i : Fin 4) :
 
 /-! ### The seeds in the eigenspaces of the force matrix -/
 
-/-- The breathing mode lies in the eigenspace of the force matrix for `-8`. -/
+/-- The breathing mode lies in the eigenspace of the force matrix for $`-8`. -/
 theorem tetrahedronBreathingMode_mem_eigenspace :
     tetrahedronBreathingMode ∈ Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-8) := by
   rw [tetrahedronBreathingMode_def, tetrahedronAffineFieldEquiv_mem_eigenspace_neg_eight_iff]
@@ -341,13 +350,13 @@ theorem tetrahedronTranslationSeed_mem_eigenspace (i : Fin 4) :
   rw [tetrahedronTranslationSeed_def, tetrahedronAffineFieldEquiv_mem_eigenspace_zero_iff]
   simp
 
-/-- The vibration seeds lie in the eigenspace of the force matrix for `-4`. -/
+/-- The vibration seeds lie in the eigenspace of the force matrix for $`-4`. -/
 theorem tetrahedronVibrationSeed_mem_eigenspace (i : Fin 4) :
     tetrahedronVibrationSeed i ∈ Module.End.eigenspace tetrahedronSpringMatrix.mulVecLin (-4) := by
   rw [tetrahedronVibrationSeed_def, tetrahedronAffineFieldEquiv_mem_eigenspace_neg_four_iff]
   exact ⟨rfl, isSymm_tetrahedronVertexSeedMatrix i, diag_tetrahedronVertexSeedMatrix i⟩
 
-/-- The four vibration seeds span the eigenspace of the force matrix for `-4`, the vibrational
+/-- The four vibration seeds span the eigenspace of the force matrix for $`-4`, the vibrational
 copy of the standard module. -/
 theorem span_range_tetrahedronVibrationSeed :
     Submodule.span ℝ (Set.range tetrahedronVibrationSeed) =
@@ -365,8 +374,8 @@ theorem span_range_tetrahedronVibrationSeed :
 
 /-! ### The vertex stabilizer -/
 
-/-- A displacement `(t + A qₗ)ₗ` fixed by the transposition of `j` and `k` has `t` and `A` fixed by
-the reflection `S = 1 - (qⱼ - qₖ)(qⱼ - qₖ)ᵀ`. -/
+/-- A displacement $`(t + A q_l)_l` fixed by the transposition of {lean}`j` and {lean}`k` has
+{lean}`t` and {lean}`A` fixed by the reflection $`S = 1 - (q_j - q_k)(q_j - q_k)^T`. -/
 private theorem fixed_of_tetrahedronDisplacementRep_swap {j k : Fin 4} {t : Fin 3 → ℝ}
     {A : Matrix (Fin 3) (Fin 3) ℝ}
     (hu : tetrahedronDisplacementRep (Equiv.swap j k) (tetrahedronAffineFieldEquiv (t, A)) =
@@ -381,8 +390,8 @@ private theorem fixed_of_tetrahedronDisplacementRep_swap {j k : Fin 4} {t : Fin 
     tetrahedronAffineFieldEquiv.injective.eq_iff, Prod.mk.injEq,
     tetrahedronSymmetryMatrix_swap] at hu
 
-/-- The displacements fixed by the stabilizer `S₃` of the vertex `i` are the combinations of the
-breathing mode, the translation seed and the vibration seed of `i`. -/
+/-- The displacements fixed by the stabilizer $`S_3` of the vertex {lean}`i` are the combinations of
+the breathing mode, the translation seed and the vibration seed of {lean}`i`. -/
 theorem invariants_tetrahedronDisplacementRep_comp_stabilizer (i : Fin 4) :
     Representation.invariants (tetrahedronDisplacementRep.comp
         (MulAction.stabilizer (Equiv.Perm (Fin 4)) i).subtype) =
@@ -446,7 +455,7 @@ theorem linearIndependent_tetrahedronBreathingMode_translationSeed_vibrationSeed
     norm_num [tetrahedronCenteredVertex_eq, tetrahedronVertexSeedMatrix_apply] at h0 h00 h01 <;>
     intro n <;> fin_cases n <;> simp [h0, h00, h01]
 
-/-- The space of displacements fixed by the stabilizer `S₃` of a vertex is three-dimensional. -/
+/-- The space of displacements fixed by the stabilizer $`S_3` of a vertex is three-dimensional. -/
 theorem finrank_invariants_tetrahedronDisplacementRep_comp_stabilizer (i : Fin 4) :
     Module.finrank ℝ (Representation.invariants (tetrahedronDisplacementRep.comp
       (MulAction.stabilizer (Equiv.Perm (Fin 4)) i).subtype)) = 3 := by

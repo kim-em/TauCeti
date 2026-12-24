@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite log-sum-exp identities and stability
@@ -18,8 +21,8 @@ at most one and their sum lie between one and the cardinality. These exact real 
 underlie max-shift stabilization of log-domain algorithms; they assert no floating-point
 error bounds.
 
-`Finset.log_sum_exp_sub_log_sum_exp_mem_Icc` bounds changes of log-sum-exp by the changes of
-the log weights.
+{forward}`Finset.log_sum_exp_sub_log_sum_exp_mem_Icc` bounds changes of log-sum-exp by the changes
+of the log weights.
 -/
 
 public section
@@ -36,7 +39,7 @@ theorem sum_exp_pos (s : Finset ι) (hs : s.Nonempty) (f : ι → ℝ) :
   sum_pos (fun i _ ↦ exp_pos (f i)) hs
 
 /-- Log-sum-exp is unchanged by subtracting a common shift inside the exponentials and
-adding it back outside the logarithm. The nonempty hypothesis excludes `log 0`. -/
+adding it back outside the logarithm. The nonempty hypothesis excludes {lean}`log 0`. -/
 theorem log_sum_exp_eq_add_log_sum_exp_sub (s : Finset ι) (hs : s.Nonempty)
     (f : ι → ℝ) (c : ℝ) :
     log (∑ i ∈ s, exp (f i)) = c + log (∑ i ∈ s, exp (f i - c)) := by

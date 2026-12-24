@@ -11,6 +11,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Bounds for the nonpositive-curvature model cotangent
 
@@ -22,19 +24,19 @@ at negative parameters and at the totalized value at zero.
 The linear-profile comparison bounds the model cotangent by the reciprocal radius minus
 one third of curvature times radius, for nonpositive curvature and nonnegative radius.
 It is strict for negative curvature and positive radius. These are contributions per
-transverse direction: multiplying by `n - 1` gives the full distance-support trace
-comparison, which is strict only when `n > 1`. For nonpositive curvature and any signed
+transverse direction: multiplying by $`n - 1` gives the full distance-support trace
+comparison, which is strict only when $`n > 1`. For nonpositive curvature and any signed
 radius, the model cotangent equals the linear-profile expression exactly when curvature
 or radius vanishes.
 
-The elementary hyperbolic estimate follows from `1 + 2x ≤ exp (2x)`.
+The elementary hyperbolic estimate follows from $`1 + 2x \le \exp (2x)`.
 
 Adapted from Otis Chodosh's formalization in
-`ForTauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature/Bounds.lean` in
+ForTauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature/Bounds.lean in
 [ColdingMinicozziTheory][source].
 
 The linear-profile comparison is adapted from Otis Chodosh's formalization in
-`ForTauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature/LinearBound.lean` in
+ForTauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature/LinearBound.lean in
 [ColdingMinicozziTheory][linear-source].
 
 [linear-source]: https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/fe6fa284d9cc53f70c80ba9c9be619cb13ab1b89/ForTauCeti/Analysis/SpecialFunctions/Trigonometric/Curvature/LinearBound.lean

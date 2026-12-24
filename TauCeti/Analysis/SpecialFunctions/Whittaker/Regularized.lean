@@ -11,58 +11,75 @@ import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.LowerParameterPol
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Parameters
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Transformation
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The regularized Whittaker function `𝐌_{κ,μ}`
+# The regularized Whittaker function $`\mathbf{M}_{\kappa,\mu}`
 
 The regularized Whittaker function is
 
-`𝐌_{κ,μ}(z) = e^{−z/2} z^{½+μ} 𝐌(½ + μ − κ, 1 + 2μ, z)`,
+$`\mathbf{M}_{\kappa,\mu}(z) = e^{-z/2} z^{1/2+\mu} \mathbf{M}(1/2 + \mu - \kappa, 1 + 2\mu, z)`,
 
-where `𝐌(a, b, z) = Complex.regularizedHGFun {a} {b} z` is Olver's regularized Kummer function
-and `z^{½+μ}` is the principal power. Away from the poles `2μ ∈ {−1, −2, …}` of `Γ(1 + 2μ)` it
-is Whittaker's `M_{κ,μ}(z)` (DLMF 13.14.2) divided by `Γ(1 + 2μ)`. At those poles `M_{κ,μ}` is the
-totalized `0` and the quotient does not recover `𝐌_{κ,μ}`, which is the holomorphic extension of
-the quotient in the parameters: unlike `M_{κ,μ}` it is entire in `κ` and `μ`. Its continuation
-to the logarithmic plane `z = e^w` is
-`Complex.regularizedWhittakerMLog κ μ w = e^{−e^w/2} e^{(½+μ)w} 𝐌(½ + μ − κ, 1 + 2μ, e^w)`, which
-is entire in `(κ, μ, w)`.
+where $`\mathbf{M}(a, b, z)` $`=` {forward_lean}`Complex.regularizedHGFun {a} {b} z` is Olver's
+regularized Kummer function and $`z^{1/2+\mu}` is the principal power. Away from the poles
+$`2\mu \in \{-1, -2, \dots\}` of $`\Gamma(1 + 2\mu)` it is Whittaker's $`M_{\kappa,\mu}(z)` (DLMF
+13.14.2) divided by $`\Gamma(1 + 2\mu)`. At those poles $`M_{\kappa,\mu}` is the totalized $`0` and
+the quotient does not recover $`\mathbf{M}_{\kappa,\mu}`, which is the holomorphic extension of the
+quotient in the parameters: unlike $`M_{\kappa,\mu}` it is entire in $`\kappa` and $`\mu`. Its
+continuation to the logarithmic plane $`z = e^w` is
+$`\operatorname{regularizedWhittakerMLog}(\kappa, \mu, w) = e^{-e^w/2} e^{(1/2+\mu)w} \mathbf{M}(1/2 + \mu - \kappa, 1 + 2\mu, e^w)`,
+which is entire in $`(\kappa, \mu, w)`.
 
 ## Main definitions
 
-* `Complex.regularizedWhittakerM κ μ z`: the regularized Whittaker function `𝐌_{κ,μ}(z)`.
-* `Complex.regularizedWhittakerMLog κ μ w`: `𝐌_{κ,μ}(e^w)` on the logarithmic plane.
+* {forward_lean}`Complex.regularizedWhittakerM κ μ z`: the regularized Whittaker function
+  $`\mathbf{M}_{\kappa,\mu}(z)`.
+* {forward_lean}`Complex.regularizedWhittakerMLog κ μ w`: $`\mathbf{M}_{\kappa,\mu}(e^w)` on the
+  logarithmic plane.
 
 ## Main results
 
-* `Complex.whittakerM_eq_Gamma_mul_regularizedWhittakerM`: `M_{κ,μ}(z) = Γ(1 + 2μ) 𝐌_{κ,μ}(z)`;
-* `Complex.regularizedWhittakerM_ode`: Whittaker's equation (DLMF 13.14.1) for `𝐌_{κ,μ}`, for all
-  `κ`, `μ`; `Complex.whittakerM_ode`: the equation for `M_{κ,μ}`;
-* `Complex.hasDerivAt_regularizedWhittakerM`: the derivative on the slit plane;
-* `Complex.differentiable_regularizedWhittakerMLog`: `(κ, μ, w) ↦ 𝐌_{κ,μ}(e^w)` is entire;
-  `Complex.differentiable_regularizedWhittakerM_left`: `(κ, μ) ↦ 𝐌_{κ,μ}(z)` is entire;
-  `Complex.differentiableAt_regularizedWhittakerM`: `𝐌_{κ,μ}` is holomorphic on the slit plane;
-* `Complex.regularizedWhittakerM_zero_right`: `𝐌_{κ,μ}(0) = 0`;
-* `Complex.regularizedWhittakerMLog_log`: on the principal sheet,
-  `regularizedWhittakerMLog κ μ (log z) = 𝐌_{κ,μ}(z)`;
-* `Complex.regularizedHGFun_singleton_eq_exp_mul_cpow_mul_regularizedWhittakerM`: the inverse
-  relation DLMF 13.14.4, `𝐌(a, b, z) = e^{z/2} z^{−b/2} 𝐌_{b/2−a, b/2−½}(z)` for `z ≠ 0`;
-* `Complex.hasSum_regularizedWhittakerM`: the power series DLMF 13.14.6;
-* `Complex.regularizedWhittakerM_neg_natCast_add_one_div_two`: DLMF 13.14.7,
-  `𝐌_{κ,−(n+1)/2}(z) = (−n/2 − κ)_{n+1} 𝐌_{κ,(n+1)/2}(z)`;
-* `Complex.regularizedWhittakerMLog_add_pi_mul_I`, `Complex.regularizedWhittakerMLog_sub_pi_mul_I`,
-  `Complex.regularizedWhittakerMLog_add_int_mul_two_pi_mul_I`: the continuation formulas
+* {forward}`Complex.whittakerM_eq_Gamma_mul_regularizedWhittakerM`:
+  $`M_{\kappa,\mu}(z) = \Gamma(1 + 2\mu) \mathbf{M}_{\kappa,\mu}(z)`;
+* {forward}`Complex.regularizedWhittakerM_ode`: Whittaker's equation (DLMF 13.14.1) for
+  $`\mathbf{M}_{\kappa,\mu}`, for all $`\kappa`, $`\mu`; {forward}`Complex.whittakerM_ode`: the
+  equation for $`M_{\kappa,\mu}`;
+* {forward}`Complex.hasDerivAt_regularizedWhittakerM`: the derivative on the slit plane;
+* {forward}`Complex.differentiable_regularizedWhittakerMLog`:
+  $`(\kappa, \mu, w) \mapsto \mathbf{M}_{\kappa,\mu}(e^w)` is entire;
+  {forward}`Complex.differentiable_regularizedWhittakerM_left`:
+  $`(\kappa, \mu) \mapsto \mathbf{M}_{\kappa,\mu}(z)` is entire;
+  {forward}`Complex.differentiableAt_regularizedWhittakerM`: $`\mathbf{M}_{\kappa,\mu}` is
+  holomorphic on the slit plane;
+* {forward}`Complex.regularizedWhittakerM_zero_right`: $`\mathbf{M}_{\kappa,\mu}(0) = 0`;
+* {forward}`Complex.regularizedWhittakerMLog_log`: on the principal sheet,
+  $`\operatorname{regularizedWhittakerMLog}(\kappa, \mu, \log z) = \mathbf{M}_{\kappa,\mu}(z)`;
+* {forward}`Complex.regularizedHGFun_singleton_eq_exp_mul_cpow_mul_regularizedWhittakerM`: the
+  inverse relation DLMF 13.14.4,
+  $`\mathbf{M}(a, b, z) = e^{z/2} z^{-b/2} \mathbf{M}_{b/2-a, b/2-1/2}(z)` for $`z \ne 0`;
+* {forward}`Complex.hasSum_regularizedWhittakerM`: the power series DLMF 13.14.6;
+* {forward}`Complex.regularizedWhittakerM_neg_natCast_add_one_div_two`: DLMF 13.14.7,
+  $`\mathbf{M}_{\kappa,-(n+1)/2}(z) = (-n/2 - \kappa)_{n+1} \mathbf{M}_{\kappa,(n+1)/2}(z)`;
+* {forward}`Complex.regularizedWhittakerMLog_add_pi_mul_I`,
+  {forward}`Complex.regularizedWhittakerMLog_sub_pi_mul_I`,
+  {forward}`Complex.regularizedWhittakerMLog_add_int_mul_two_pi_mul_I`: the continuation formulas
   DLMF 13.14.10 and 13.14.11.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §13.14, <https://dlmf.nist.gov/13.14>.
+* NIST Digital Library of Mathematical Functions, §13.14, {url}`https://dlmf.nist.gov/13.14`.
 
-The definitions and the statements DLMF 13.14.4, 13.14.7, 13.14.10 and 13.14.11 follow the
-lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/Confluent/Basic/Whittaker.lean` (`regularizedWhittakerM`, `whittakerMOnLog`) and
-`DLMF/Confluent/Whittaker.lean` (`kummerM_eq_whittakerM`, `tendsto_whittakerM_div_Gamma`,
-`whittakerM_neg_argument`, `whittakerM_continuation`), here stated for the regularized function.
+The definitions and the statements DLMF 13.14.4, 13.14.7, 13.14.10 and 13.14.11 follow the lean-DLMF
+project ({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/Confluent/Basic/Whittaker.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Confluent/Basic/Whittaker.lean)
+({forward (full := Complex.regularizedWhittakerM)}`regularizedWhittakerM`, the source's definition
+on the logarithmic plane) and
+[DLMF/Confluent/Whittaker.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Confluent/Whittaker.lean)
+(the source's Kummer–Whittaker relation, the source's limit of the quotient by the Gamma function,
+the source's negative-argument formula, the source's continuation formula), here stated for the
+regularized function.
 -/
 
 public section
@@ -74,32 +91,34 @@ open scoped Real Topology Nat
 
 namespace Complex
 
-/-- The **regularized Whittaker function**
-`𝐌_{κ,μ}(z) = e^{−z/2} z^{½+μ} 𝐌(½ + μ − κ, 1 + 2μ, z)`, with the principal power and Olver's
-regularized Kummer function. Away from the poles of `Γ(1 + 2μ)` it is Whittaker's `M_{κ,μ}(z)`
-(DLMF 13.14.2) divided by `Γ(1 + 2μ)`; it is entire in `κ` and `μ`, and so extends that quotient
+/-- The *regularized Whittaker function*
+$`\mathbf{M}_{\kappa,\mu}(z) = e^{-z/2} z^{1/2+\mu} \mathbf{M}(1/2 + \mu - \kappa, 1 + 2\mu, z)`,
+with the principal power and Olver's regularized Kummer function. Away from the poles of
+$`\Gamma(1 + 2\mu)` it is Whittaker's $`M_{\kappa,\mu}(z)` (DLMF 13.14.2) divided by
+$`\Gamma(1 + 2\mu)`; it is entire in {lean}`κ` and {lean}`μ`, and so extends that quotient
 holomorphically across the poles, where the totalized quotient does not recover it. -/
 def regularizedWhittakerM (κ μ z : ℂ) : ℂ :=
   cexp (-z / 2) * z ^ (1 / 2 + μ) * regularizedHGFun {1 / 2 + μ - κ} {1 + 2 * μ} z
 
-/-- The defining formula of `regularizedWhittakerM`. -/
+/-- The defining formula of {name}`regularizedWhittakerM`. -/
 theorem regularizedWhittakerM_def (κ μ z : ℂ) :
     regularizedWhittakerM κ μ z =
       cexp (-z / 2) * z ^ (1 / 2 + μ) * regularizedHGFun {1 / 2 + μ - κ} {1 + 2 * μ} z := (rfl)
 
 /-- The regularized Whittaker function on the logarithmic plane,
-`𝐌_{κ,μ}(e^w) = e^{−e^w/2} e^{(½+μ)w} 𝐌(½ + μ − κ, 1 + 2μ, e^w)`, in which the power `z^{½+μ}` is
-continued along every path from the positive axis. -/
+$`\mathbf{M}_{\kappa,\mu}(e^w) = e^{-e^w/2} e^{(1/2+\mu)w} \mathbf{M}(1/2 + \mu - \kappa, 1 + 2\mu, e^w)`,
+in which the power $`z^{1/2+\mu}` is continued along every path from the positive axis. -/
 def regularizedWhittakerMLog (κ μ w : ℂ) : ℂ :=
   cexp (-cexp w / 2) * cexp ((1 / 2 + μ) * w) *
     regularizedHGFun {1 / 2 + μ - κ} {1 + 2 * μ} (cexp w)
 
-/-- The defining formula of `regularizedWhittakerMLog`. -/
+/-- The defining formula of {name}`regularizedWhittakerMLog`. -/
 theorem regularizedWhittakerMLog_def (κ μ w : ℂ) :
     regularizedWhittakerMLog κ μ w = cexp (-cexp w / 2) * cexp ((1 / 2 + μ) * w) *
       regularizedHGFun {1 / 2 + μ - κ} {1 + 2 * μ} (cexp w) := (rfl)
 
-/-- Whittaker's `M_{κ,μ}(z)` (DLMF 13.14.2) is `Γ(1 + 2μ) 𝐌_{κ,μ}(z)`, for all `κ`, `μ`, `z`. -/
+/-- Whittaker's $`M_{\kappa,\mu}(z)` (DLMF 13.14.2) is
+$`\Gamma(1 + 2\mu) \mathbf{M}_{\kappa,\mu}(z)`, for all {lean}`κ`, {lean}`μ`, {lean}`z`. -/
 theorem whittakerM_eq_Gamma_mul_regularizedWhittakerM (κ μ z : ℂ) :
     whittakerM κ μ z = Gamma (1 + 2 * μ) * regularizedWhittakerM κ μ z := by
   rw [whittakerM_def, regularizedWhittakerM_def, neg_div]
@@ -108,8 +127,8 @@ theorem whittakerM_eq_Gamma_mul_regularizedWhittakerM (κ μ z : ℂ) :
 /-! ### Whittaker's equation -/
 
 /-- The derivative of the regularized Whittaker function on the slit plane:
-`𝐌_{κ,μ}'(z) = ((1/2 + μ) / z - 1/2) 𝐌_{κ,μ}(z)
-  + e^{-z/2} z^{1/2 + μ} (1/2 + μ - κ) 𝐌(3/2 + μ - κ, 2 + 2μ, z)`. -/
+$`\mathbf{M}_{\kappa,\mu}'(z) = ((1/2 + \mu) / z - 1/2) \mathbf{M}_{\kappa,\mu}(z) + e^{-z/2} z^{1/2 + \mu} (1/2 + \mu - \kappa) \mathbf{M}(3/2 + \mu - \kappa, 2 + 2\mu, z)`.
+-/
 theorem hasDerivAt_regularizedWhittakerM (κ μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (regularizedWhittakerM κ μ)
       (((1 / 2 + μ) / z - 1 / 2) * regularizedWhittakerM κ μ z +
@@ -122,14 +141,14 @@ theorem hasDerivAt_regularizedWhittakerM (κ μ : ℂ) {z : ℂ} (hz : z ∈ sli
   · rw [regularizedWhittakerM_def, neg_div]
     ring
 
-/-- `𝐌_{κ,μ}` is complex differentiable on the slit plane. -/
+/-- $`\mathbf{M}_{\kappa,\mu}` is complex differentiable on the slit plane. -/
 theorem differentiableAt_regularizedWhittakerM (κ μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     DifferentiableAt ℂ (regularizedWhittakerM κ μ) z :=
   (hasDerivAt_regularizedWhittakerM κ μ hz).differentiableAt
 
-/-- **Whittaker's equation** (DLMF 13.14.1) for the regularized function: on the slit plane,
-`w = 𝐌_{κ,μ}` satisfies `w'' + (-1/4 + κ / z + (1/4 - μ²) / z²) w = 0`, for all complex `κ` and
-`μ`. -/
+/-- *Whittaker's equation* (DLMF 13.14.1) for the regularized function: on the slit plane,
+$`w = \mathbf{M}_{\kappa,\mu}` satisfies $`w'' + (-1/4 + \kappa / z + (1/4 - \mu^2) / z^2) w = 0`,
+for all complex {lean}`κ` and {lean}`μ`. -/
 theorem regularizedWhittakerM_ode (κ μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv (deriv (regularizedWhittakerM κ μ)) z +
       (-1 / 4 + κ / z + (1 / 4 - μ ^ 2) / z ^ 2) * regularizedWhittakerM κ μ z = 0 := by
@@ -142,8 +161,9 @@ theorem regularizedWhittakerM_ode (κ μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane)
       ((differentiable_regularizedHGFun_of_card_le (by simp)).analyticAt z)
       (regularizedHGFun_singleton_ode (1 / 2 + μ - κ) (1 + 2 * μ) z)
 
-/-- **Whittaker's equation** (DLMF 13.14.1): on the slit plane, `w = M_{κ,μ}` satisfies
-`w'' + (-1/4 + κ / z + (1/4 - μ²) / z²) w = 0`, for all complex `κ` and `μ`. -/
+/-- *Whittaker's equation* (DLMF 13.14.1): on the slit plane, $`w = M_{\kappa,\mu}` satisfies
+$`w'' + (-1/4 + \kappa / z + (1/4 - \mu^2) / z^2) w = 0`, for all complex {lean}`κ` and {lean}`μ`.
+-/
 theorem whittakerM_ode (κ μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv^[2] (whittakerM κ μ) z +
       (-1 / 4 + κ / z + (1 / 4 - μ ^ 2) / z ^ 2) * whittakerM κ μ z = 0 := by
@@ -155,13 +175,15 @@ theorem whittakerM_ode (κ μ : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
 
 /-! ### The logarithmic plane and analyticity -/
 
-/-- On the principal sheet, `regularizedWhittakerMLog κ μ (log z) = 𝐌_{κ,μ}(z)` for `z ≠ 0`. -/
+/-- On the principal sheet,
+$`\operatorname{regularizedWhittakerMLog}(\kappa, \mu, \log z) = \mathbf{M}_{\kappa,\mu}(z)` for
+$`z \ne 0`. -/
 theorem regularizedWhittakerMLog_log (κ μ : ℂ) {z : ℂ} (hz : z ≠ 0) :
     regularizedWhittakerMLog κ μ (log z) = regularizedWhittakerM κ μ z := by
   rw [regularizedWhittakerMLog_def, exp_log hz, regularizedWhittakerM_def,
     cpow_def_of_ne_zero hz, mul_comm (log z)]
 
-/-- `(κ, μ, w) ↦ 𝐌_{κ,μ}(e^w)` is entire (DLMF §13.14(ii)). -/
+/-- $`(\kappa, \mu, w) \mapsto \mathbf{M}_{\kappa,\mu}(e^w)` is entire (DLMF §13.14(ii)). -/
 theorem differentiable_regularizedWhittakerMLog :
     Differentiable ℂ fun p : ℂ × ℂ × ℂ => regularizedWhittakerMLog p.1 p.2.1 p.2.2 := by
   have h : (fun p : ℂ × ℂ × ℂ => regularizedWhittakerMLog p.1 p.2.1 p.2.2) = fun p =>
@@ -175,8 +197,9 @@ theorem differentiable_regularizedWhittakerMLog :
       (by fun_prop : Differentiable ℂ fun p : ℂ × ℂ × ℂ => 1 / 2 + p.2.1 - p.1)
       (by fun_prop) (by fun_prop))
 
-/-- `𝐌_{κ,μ}(0) = 0` for all `κ`, `μ`: `0^{½+μ} = 0` for `μ ≠ −½`, and at `μ = −½` the Kummer
-factor is `𝐌(a, 0, 0) = Γ(0)⁻¹ = 0`. -/
+/-- $`\mathbf{M}_{\kappa,\mu}(0) = 0` for all {lean}`κ`, {lean}`μ`: $`0^{1/2+\mu} = 0` for
+$`\mu \ne -1/2`, and at $`\mu = -1/2` the Kummer factor is
+$`\mathbf{M}(a, 0, 0) = \Gamma(0)^{-1} = 0`. -/
 @[simp]
 theorem regularizedWhittakerM_zero_right (κ μ : ℂ) : regularizedWhittakerM κ μ 0 = 0 := by
   rcases eq_or_ne (1 / 2 + μ) 0 with h | h
@@ -185,7 +208,7 @@ theorem regularizedWhittakerM_zero_right (κ μ : ℂ) : regularizedWhittakerM �
       regularizedHGFunCoeff_singleton_zero, Gamma_zero, inv_zero, mul_zero]
   · rw [regularizedWhittakerM_def, zero_cpow h, mul_zero, zero_mul]
 
-/-- `(κ, μ) ↦ 𝐌_{κ,μ}(z)` is entire, for every `z`. -/
+/-- $`(\kappa, \mu) \mapsto \mathbf{M}_{\kappa,\mu}(z)` is entire, for every {lean}`z`. -/
 theorem differentiable_regularizedWhittakerM_left (z : ℂ) :
     Differentiable ℂ fun p : ℂ × ℂ => regularizedWhittakerM p.1 p.2 z := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -200,8 +223,9 @@ theorem differentiable_regularizedWhittakerM_left (z : ℂ) :
 
 /-! ### Kummer's function in Whittaker's form, and the power series -/
 
-/-- **DLMF 13.14.4**, regularized: `𝐌(a, b, z) = e^{z/2} z^{−b/2} 𝐌_{b/2−a, b/2−½}(z)` for
-`z ≠ 0` and all `a`, `b`. -/
+/-- *DLMF 13.14.4*, regularized:
+$`\mathbf{M}(a, b, z) = e^{z/2} z^{-b/2} \mathbf{M}_{b/2-a, b/2-1/2}(z)` for $`z \ne 0` and all
+{lean}`a`, {lean}`b`. -/
 theorem regularizedHGFun_singleton_eq_exp_mul_cpow_mul_regularizedWhittakerM (a b : ℂ) {z : ℂ}
     (hz : z ≠ 0) :
     regularizedHGFun {a} {b} z =
@@ -217,8 +241,9 @@ theorem regularizedHGFun_singleton_eq_exp_mul_cpow_mul_regularizedWhittakerM (a 
   linear_combination (-(regularizedHGFun {a} {b} z)) * (cexp (z / 2) * cexp (-z / 2) *
     hpow + hexp)
 
-/-- **The power series DLMF 13.14.6**, regularized:
-`𝐌_{κ,μ}(z) = e^{−z/2} z^{½+μ} ∑ₛ (½ + μ − κ)ₛ zˢ / (s! Γ(1 + 2μ + s))`, for all `κ`, `μ`, `z`. -/
+/-- *The power series DLMF 13.14.6*, regularized:
+$`\mathbf{M}_{\kappa,\mu}(z) = e^{-z/2} z^{1/2+\mu} \sum_s (1/2 + \mu - \kappa)_s z^s / (s! \, \Gamma(1 + 2\mu + s))`,
+for all {lean}`κ`, {lean}`μ`, {lean}`z`. -/
 theorem hasSum_regularizedWhittakerM (κ μ z : ℂ) :
     HasSum (fun s : ℕ => cexp (-z / 2) * z ^ (1 / 2 + μ) *
         ((ascPochhammer ℂ s).eval (1 / 2 + μ - κ) / (s ! * Gamma (1 + 2 * μ + s)) * z ^ s))
@@ -228,9 +253,10 @@ theorem hasSum_regularizedWhittakerM (κ μ z : ℂ) :
   simp only [regularizedHGFunCoeff_singleton] at h
   rwa [regularizedWhittakerM_def]
 
-/-- **DLMF 13.14.7**, regularized: at `2μ = −n − 1`,
-`𝐌_{κ,−(n+1)/2}(z) = (−n/2 − κ)_{n+1} 𝐌_{κ,(n+1)/2}(z)`. Since `Γ(n + 2) = (n + 1)!`, this is
-DLMF's `𝐌_{κ,−(n+1)/2}(z) = ((−n/2 − κ)_{n+1}/(n + 1)!) M_{κ,(n+1)/2}(z)`. -/
+/-- *DLMF 13.14.7*, regularized: at $`2\mu = -n - 1`,
+$`\mathbf{M}_{\kappa,-(n+1)/2}(z) = (-n/2 - \kappa)_{n+1} \mathbf{M}_{\kappa,(n+1)/2}(z)`. Since
+$`\Gamma(n + 2) = (n + 1)!`, this is DLMF's
+$`\mathbf{M}_{\kappa,-(n+1)/2}(z) = ((-n/2 - \kappa)_{n+1}/(n + 1)!) M_{\kappa,(n+1)/2}(z)`. -/
 theorem regularizedWhittakerM_neg_natCast_add_one_div_two (κ z : ℂ) (n : ℕ) :
     regularizedWhittakerM κ (-((n : ℂ) + 1) / 2) z =
       (ascPochhammer ℂ (n + 1)).eval (-(n : ℂ) / 2 - κ) *
@@ -252,8 +278,9 @@ theorem regularizedWhittakerM_neg_natCast_add_one_div_two (κ z : ℂ) (n : ℕ)
 
 /-! ### Continuation formulas -/
 
-/-- **DLMF 13.14.10**, upper sign, on the logarithmic plane:
-`𝐌_{κ,μ}(e^{w+πi}) = i e^{μπi} 𝐌_{−κ,μ}(e^w)`, for all `κ`, `μ`, `w`. -/
+/-- *DLMF 13.14.10*, upper sign, on the logarithmic plane:
+$`\mathbf{M}_{\kappa,\mu}(e^{w+\pi i}) = i e^{\mu\pi i} \mathbf{M}_{-\kappa,\mu}(e^w)`, for all
+{lean}`κ`, {lean}`μ`, {lean}`w`. -/
 theorem regularizedWhittakerMLog_add_pi_mul_I (κ μ w : ℂ) :
     regularizedWhittakerMLog κ μ (w + π * I) =
       I * cexp (μ * π * I) * regularizedWhittakerMLog (-κ) μ w := by
@@ -273,8 +300,9 @@ theorem regularizedWhittakerMLog_add_pi_mul_I (κ μ w : ℂ) :
     ← hexp]
   ring
 
-/-- **DLMF 13.14.10**, lower sign, on the logarithmic plane:
-`𝐌_{κ,μ}(e^{w−πi}) = −i e^{−μπi} 𝐌_{−κ,μ}(e^w)`, for all `κ`, `μ`, `w`. -/
+/-- *DLMF 13.14.10*, lower sign, on the logarithmic plane:
+$`\mathbf{M}_{\kappa,\mu}(e^{w-\pi i}) = -i e^{-\mu\pi i} \mathbf{M}_{-\kappa,\mu}(e^w)`, for all
+{lean}`κ`, {lean}`μ`, {lean}`w`. -/
 theorem regularizedWhittakerMLog_sub_pi_mul_I (κ μ w : ℂ) :
     regularizedWhittakerMLog κ μ (w - π * I) =
       -I * cexp (-(μ * π * I)) * regularizedWhittakerMLog (-κ) μ w := by
@@ -286,8 +314,9 @@ theorem regularizedWhittakerMLog_sub_pi_mul_I (κ μ w : ℂ) :
     simp
   rw [h, ← mul_assoc, hc, one_mul]
 
-/-- **DLMF 13.14.11** on the logarithmic plane:
-`𝐌_{κ,μ}(e^{w+2mπi}) = (−1)^m e^{2mμπi} 𝐌_{κ,μ}(e^w)`, for all `κ`, `μ`, `w` and `m ∈ ℤ`. -/
+/-- *DLMF 13.14.11* on the logarithmic plane:
+$`\mathbf{M}_{\kappa,\mu}(e^{w+2m\pi i}) = (-1)^m e^{2m\mu\pi i} \mathbf{M}_{\kappa,\mu}(e^w)`, for
+all {lean}`κ`, {lean}`μ`, {lean}`w` and $`m \in \mathbb{Z}`. -/
 theorem regularizedWhittakerMLog_add_int_mul_two_pi_mul_I (κ μ w : ℂ) (m : ℤ) :
     regularizedWhittakerMLog κ μ (w + m * (2 * π * I)) =
       (-1 : ℂ) ^ m * cexp (2 * m * μ * π * I) * regularizedWhittakerMLog κ μ w := by

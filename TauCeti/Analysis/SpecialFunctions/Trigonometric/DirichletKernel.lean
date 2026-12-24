@@ -8,36 +8,39 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet kernel
 
-The Dirichlet kernel of degree `n` is the real trigonometric polynomial
-`D_n(t) = 1 + 2 (cos t + ⋯ + cos n t)` (`TauCeti.dirichletKernel`). It is the kernel of the
-partial Fourier sums of degree `n` on the circle of length `2π`, and, through `x = cos θ`, of the
-Chebyshev projections on `[-1, 1]`. It is continuous, even and `2π`-periodic, with
-`D_n(0) = 2n + 1`, and it has the closed form `sin(t/2) D_n(t) = sin((n + 1/2) t)`
-(`TauCeti.sin_half_mul_dirichletKernel`).
+The Dirichlet kernel of degree $`n` is the real trigonometric polynomial
+$`D_n(t) = 1 + 2 (\cos t + \cdots + \cos n t)` ({forward}`TauCeti.dirichletKernel`). It is the
+kernel of the partial Fourier sums of degree $`n` on the circle of length $`2\pi`, and, through
+$`x = \cos \theta`, of the Chebyshev projections on $`[-1, 1]`. It is continuous, even and
+$`2\pi`-periodic, with $`D_n(0) = 2n + 1`, and it has the closed form
+$`\sin(t/2) D_n(t) = \sin((n + 1/2) t)` ({forward}`TauCeti.sin_half_mul_dirichletKernel`).
 
-On `[0, π]` the closed form compares `|D_n(t)|` with the scaled sinc function
-`(2n + 1) |sinc((n + 1/2) t)|`, which is `|sin((n + 1/2) t)| / (t/2)` away from `0`: it is a lower
-bound, since `sin(t/2) ≤ t/2`, and an upper bound up to the constant `π²/24`, since
-`1/sin x - 1/x ≤ π²/24` on `(0, π/2]`. Integrated, these comparisons give the logarithmic growth
-of the `L¹` norm of `D_n`.
+On $`[0, \pi]` the closed form compares $`|D_n(t)|` with the scaled sinc function
+$`(2n + 1) |\operatorname{sinc}((n + 1/2) t)|`, which is $`|\sin((n + 1/2) t)| / (t/2)` away from
+$`0`: it is a lower bound, since $`\sin(t/2) \le t/2`, and an upper bound up to the constant
+$`\pi^2/24`, since $`1/\sin x - 1/x \le \pi^2/24` on $`(0, \pi/2]`. Integrated, these comparisons
+give the logarithmic growth of the $`L^1` norm of $`D_n`.
 
 ## Main results
 
-* `TauCeti.sin_half_mul_dirichletKernel`: `sin(t/2) D_n(t) = sin((n + 1/2) t)`.
-* `TauCeti.dirichletKernel_sub_add_dirichletKernel_add`:
-  `D_n(θ - φ) + D_n(θ + φ) = 2 + 4 ∑_{k=1}^{n} cos kθ cos kφ`.
-* `TauCeti.mul_abs_sinc_le_abs_dirichletKernel`,
-  `TauCeti.abs_dirichletKernel_le_mul_abs_sinc_add`: for `t ∈ [0, π]`,
-  `(2n + 1) |sinc((n + 1/2) t)| ≤ |D_n(t)| ≤ (2n + 1) |sinc((n + 1/2) t)| + π²/24`.
+* {forward}`TauCeti.sin_half_mul_dirichletKernel`: $`\sin(t/2) D_n(t) = \sin((n + 1/2) t)`.
+* {forward}`TauCeti.dirichletKernel_sub_add_dirichletKernel_add`:
+  $`D_n(\theta - \varphi) + D_n(\theta + \varphi) = 2 + 4 \sum_{k=1}^{n} \cos k\theta \cos k\varphi`.
+* {forward}`TauCeti.mul_abs_sinc_le_abs_dirichletKernel`,
+  {forward}`TauCeti.abs_dirichletKernel_le_mul_abs_sinc_add`: for $`t \in [0, \pi]`,
+  $`(2n + 1) |\operatorname{sinc}((n + 1/2) t)| \le |D_n(t)| \le (2n + 1) |\operatorname{sinc}((n + 1/2) t)| + \pi^2/24`.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 2, §1.
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013, Chapter 15.
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 2, §1.
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013, Chapter 15.
 -/
 
 public section
@@ -46,28 +49,28 @@ open Real
 
 namespace TauCeti
 
-/-- The Dirichlet kernel of degree `n`, `D_n(t) = 1 + 2 ∑_{k=1}^{n} cos kt`. -/
+/-- The Dirichlet kernel of degree {lean}`n`, $`D_n(t) = 1 + 2 \sum_{k=1}^n \cos kt`. -/
 noncomputable def dirichletKernel (n : ℕ) (t : ℝ) : ℝ :=
   1 + 2 * ∑ k ∈ Finset.Icc 1 n, cos (k * t)
 
-/-- The defining formula of `TauCeti.dirichletKernel`. -/
+/-- The defining formula of {name}`TauCeti.dirichletKernel`. -/
 theorem dirichletKernel_def (n : ℕ) (t : ℝ) :
     dirichletKernel n t = 1 + 2 * ∑ k ∈ Finset.Icc 1 n, cos (k * t) :=
   (rfl)
 
-/-- The Dirichlet kernel of degree `0` is the constant `1`. -/
+/-- The Dirichlet kernel of degree $`0` is the constant $`1`. -/
 @[simp]
 theorem dirichletKernel_zero (t : ℝ) : dirichletKernel 0 t = 1 := by
   simp [dirichletKernel_def]
 
-/-- The Dirichlet kernel of degree `n + 1` adds the term `2 cos((n + 1) t)`. -/
+/-- The Dirichlet kernel of degree $`n + 1` adds the term $`2 \cos((n + 1) t)`. -/
 theorem dirichletKernel_succ (n : ℕ) (t : ℝ) :
     dirichletKernel (n + 1) t = dirichletKernel n t + 2 * cos ((n + 1) * t) := by
   simp only [dirichletKernel_def, Finset.sum_Icc_succ_top (Nat.le_add_left 1 n), Nat.cast_add,
     Nat.cast_one]
   ring
 
-/-- The value of the Dirichlet kernel at `0` is `2n + 1`. -/
+/-- The value of the Dirichlet kernel at $`0` is $`2n + 1`. -/
 @[simp]
 theorem dirichletKernel_apply_zero (n : ℕ) : dirichletKernel n 0 = 2 * n + 1 := by
   simp [dirichletKernel_def, add_comm]
@@ -83,14 +86,14 @@ theorem continuous_dirichletKernel (n : ℕ) : Continuous (dirichletKernel n) :=
 theorem dirichletKernel_neg (n : ℕ) (t : ℝ) : dirichletKernel n (-t) = dirichletKernel n t := by
   simp [dirichletKernel_def]
 
-/-- The Dirichlet kernel is `2π`-periodic. -/
+/-- The Dirichlet kernel is $`2\pi`-periodic. -/
 theorem dirichletKernel_periodic (n : ℕ) : Function.Periodic (dirichletKernel n) (2 * π) := by
   intro t
   simp only [dirichletKernel_def, mul_add]
   congr 2
   exact Finset.sum_congr rfl fun k _ ↦ cos_add_nat_mul_two_pi _ k
 
-/-- **The closed form of the Dirichlet kernel**: `sin(t/2) D_n(t) = sin((n + 1/2) t)`. -/
+/-- *The closed form of the Dirichlet kernel*: $`\sin(t/2) D_n(t) = \sin((n + 1/2) t)`. -/
 theorem sin_half_mul_dirichletKernel (n : ℕ) (t : ℝ) :
     sin (t / 2) * dirichletKernel n t = sin ((n + 1 / 2) * t) := by
   induction n with
@@ -103,13 +106,14 @@ theorem sin_half_mul_dirichletKernel (n : ℕ) (t : ℝ) :
     rw [dirichletKernel_succ, mul_add, ih]
     linarith
 
-/-- The Dirichlet kernel is `sin((n + 1/2) t) / sin(t/2)` wherever `sin(t/2) ≠ 0`. -/
+/-- The Dirichlet kernel is $`\sin((n + 1/2) t) / \sin(t/2)` wherever $`\sin(t/2) \ne 0`. -/
 theorem dirichletKernel_eq_sin_div_sin {n : ℕ} {t : ℝ} (ht : sin (t / 2) ≠ 0) :
     dirichletKernel n t = sin ((n + 1 / 2) * t) / sin (t / 2) := by
   rw [← sin_half_mul_dirichletKernel, mul_div_cancel_left₀ _ ht]
 
 /-- The product-to-sum form of the symmetrized Dirichlet kernel:
-`D_n(θ - φ) + D_n(θ + φ) = 2 + 4 ∑_{k=1}^{n} cos kθ cos kφ`. -/
+$`D_n(\theta - \varphi) + D_n(\theta + \varphi) = 2 + 4 \sum_{k=1}^{n} \cos k\theta \cos k\varphi`.
+-/
 theorem dirichletKernel_sub_add_dirichletKernel_add (n : ℕ) (θ φ : ℝ) :
     dirichletKernel n (θ - φ) + dirichletKernel n (θ + φ) =
       2 + 4 * ∑ k ∈ Finset.Icc 1 n, cos (k * θ) * cos (k * φ) := by
@@ -124,9 +128,9 @@ theorem dirichletKernel_sub_add_dirichletKernel_add (n : ℕ) (θ φ : ℝ) :
         rw [Finset.sum_congr rfl fun k _ ↦ h k, ← Finset.mul_sum]
         ring
 
-/-- On `[0, π]` the Dirichlet kernel dominates the scaled sinc function:
-`(2n + 1) |sinc((n + 1/2) t)| ≤ |D_n(t)|`. Away from `0` the left side is
-`|sin((n + 1/2) t)| / (t/2)`, and `sin(t/2) ≤ t/2`. -/
+/-- On $`[0, \pi]` the Dirichlet kernel dominates the scaled sinc function:
+$`(2n + 1) |\operatorname{sinc}((n + 1/2) t)| \le |D_n(t)|`. Away from $`0` the left side is
+$`|\sin((n + 1/2) t)| / (t/2)`, and $`\sin(t/2) \le t/2`. -/
 theorem mul_abs_sinc_le_abs_dirichletKernel (n : ℕ) {t : ℝ} (ht₀ : 0 ≤ t) (htπ : t ≤ π) :
     (2 * n + 1) * |sinc ((n + 1 / 2) * t)| ≤ |dirichletKernel n t| := by
   rcases ht₀.eq_or_lt with rfl | ht₀
@@ -140,8 +144,8 @@ theorem mul_abs_sinc_le_abs_dirichletKernel (n : ℕ) {t : ℝ} (ht₀ : 0 ≤ t
         mul_le_mul_of_nonneg_left (sin_le (by positivity)) (by positivity)
     _ = |sin ((n + 1 / 2) * t)| * ((n + 1 / 2) * t) := by ring
 
-/-- On `[0, π]` the Dirichlet kernel exceeds the scaled sinc function by at most `π²/24`:
-`|D_n(t)| ≤ (2n + 1) |sinc((n + 1/2) t)| + π²/24`. -/
+/-- On $`[0, \pi]` the Dirichlet kernel exceeds the scaled sinc function by at most $`\pi^2/24`:
+$`|D_n(t)| \le (2n + 1) |\operatorname{sinc}((n + 1/2) t)| + \pi^2/24`. -/
 theorem abs_dirichletKernel_le_mul_abs_sinc_add (n : ℕ) {t : ℝ} (ht₀ : 0 ≤ t) (htπ : t ≤ π) :
     |dirichletKernel n t| ≤ (2 * n + 1) * |sinc ((n + 1 / 2) * t)| + π ^ 2 / 24 := by
   rcases ht₀.eq_or_lt with rfl | ht₀

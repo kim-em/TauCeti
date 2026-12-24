@@ -10,44 +10,48 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.Order.Field.GeomSum
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absorption lemma for estimates between nested radii
 
-Let `f` be bounded above on an interval `[r₀, r₁]` and satisfy
+Let $`f` be bounded above on an interval $`[r_0, r_1]` and satisfy
 
-`f s ≤ θ f t + A (t - s)^{-β} + B` whenever `r₀ ≤ s < t ≤ r₁`,
+$`f s \le \theta f t + A (t - s)^{-\beta} + B` whenever $`r_0 \le s < t \le r_1`,
 
-with `0 ≤ θ < 1` and `A, B ≥ 0`. Then `f r₀ ≤ C (A (r₁ - r₀)^{-β} + B)`, where `C` depends only
-on `θ` and `β`. The term `θ f t` is *absorbed*: iterating the inequality along the radii
-`sᵢ = r₁ - τⁱ (r₁ - r₀)`, for a ratio `τ ∈ (0, 1)` with `θ < τ^β`, produces a convergent
-geometric series, while the bounded remainder `θᵏ f(sₖ)` tends to zero.
+with $`0 \le \theta < 1` and $`A, B \ge 0`. Then $`f r_0 \le C (A (r_1 - r_0)^{-\beta} + B)`, where
+$`C` depends only on $`\theta` and $`\beta`. The term $`\theta f t` is _absorbed_: iterating the
+inequality along the radii $`s_i = r_1 - \tau^i (r_1 - r_0)`, for a ratio $`\tau \in (0, 1)` with
+$`\theta < \tau^{\beta}`, produces a convergent geometric series, while the bounded remainder
+$`\theta^k f(s_k)` tends to zero.
 
 This is the standard device for removing a fraction of the quantity being estimated from the
-right-hand side of an estimate on concentric balls, where `f r` is a norm of the unknown on the
-ball of radius `r`. In De Giorgi–Nash–Moser theory it turns an `L²` bound for the supremum of a
-subsolution into an `Lᵖ` bound with `p < 2`.
+right-hand side of an estimate on concentric balls, where $`f(r)` is a norm of the unknown on the
+ball of radius $`r`. In De Giorgi–Nash–Moser theory it turns an $`L^2` bound for the supremum of a
+subsolution into an $`L^p` bound with $`p < 2`.
 
 ## Main declarations
 
-* `TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`: the absorption lemma.
-* `TauCeti.sq_mul_le_of_forall_le`: a coupled form for two quantities `k` and `h` on concentric
-  balls, where `k` is bounded by `h` and `h` by an arbitrarily small multiple of `k`. It absorbs
-  the weighted suprema `sup (R - σ) h(σ)` and `sup (R - σ)² k(σ)`, as in the interior `W^{2,p}`
-  estimate.
-* `TauCeti.le_add_mul_of_le_add_of_le_add_mul_add_mul`: absorbs bounded lower-order terms of a
-  step estimate between concentric balls into the `(t - s)⁻¹` and `(t - s)⁻²` terms, so that
-  `TauCeti.sq_mul_le_of_forall_le` applies.
-* `TauCeti.exists_le_mul_add_rpow_mul_of_le`: absorbs, by Young's inequality, a step estimate
-  between concentric balls whose right-hand side carries the quantity to the power `1 - θ`, as in
-  the interior `W^{1,p}` estimate with VMO coefficients.
+* {forward}`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`: the absorption lemma.
+* {forward}`TauCeti.sq_mul_le_of_forall_le`: a coupled form for two quantities $`k` and $`h` on
+  concentric balls, where $`k` is bounded by $`h` and $`h` by an arbitrarily small multiple of $`k`.
+  It absorbs the weighted suprema $`\sup (R - \sigma) h(\sigma)` and
+  $`\sup (R - \sigma)^2 k(\sigma)`, as in the interior $`W^{2,p}` estimate.
+* {forward}`TauCeti.le_add_mul_of_le_add_of_le_add_mul_add_mul`: absorbs bounded lower-order terms
+  of a step estimate between concentric balls into the $`(t - s)^{-1}` and $`(t - s)^{-2}` terms, so
+  that {forward}`TauCeti.sq_mul_le_of_forall_le` applies.
+* {forward}`TauCeti.exists_le_mul_add_rpow_mul_of_le`: absorbs, by Young's inequality, a step
+  estimate between concentric balls whose right-hand side carries the quantity to the power
+  $`1 - \theta`, as in the interior $`W^{1,p}` estimate with VMO coefficients.
 
 ## References
 
 * M. Giaquinta, *Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic
   Systems*, Chapter V, Lemma 3.1.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Lemma 4.3.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*, proof of
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Lemma 4.3.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, proof of
   Theorem 9.11 (the weighted interior seminorms).
 -/
 
@@ -57,10 +61,10 @@ namespace TauCeti
 
 open Filter Set Topology
 
-/-- The radii iteration behind `TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`. Applying the
-step estimate `f s ≤ θ f t + A (t - s)^{-β} + B` along the radii `sᵢ = r₁ - τⁱ (r₁ - r₀)`
-bounds `f r₀` by `θᵏ M` plus a partial geometric sum, for every `k`, where `M` bounds `f` above on
-`[r₀, r₁]`. -/
+/-- The radii iteration behind {forward}`TauCeti.exists_le_mul_mul_rpow_add_of_le_mul_add`. Applying
+the step estimate $`f s \le \theta f t + A (t - s)^{-\beta} + B` along the radii
+$`s_i = r_1 - \tau^i (r_1 - r_0)` bounds {lean}`f r₀` by $`\theta^k M` plus a partial geometric sum,
+for every {lean}`k`, where {lean}`M` bounds {lean}`f` above on $`[r_0, r_1]`. -/
 private theorem le_pow_mul_max_add_sum_of_le_mul_add {f : ℝ → ℝ} {r₀ r₁ A B θ τ β M : ℝ}
     (hθ0 : 0 ≤ θ) (hτ0 : 0 < τ) (hτ1 : τ < 1) (hr : r₀ < r₁)
     (hM : M ∈ upperBounds (f '' Icc r₀ r₁))
@@ -105,13 +109,13 @@ private theorem le_pow_mul_max_add_sum_of_le_mul_add {f : ℝ → ℝ} {r₀ r�
   exact (key k).trans (add_le_add_left (mul_le_mul_of_nonneg_left
     ((hM (mem_image_of_mem f (hs_mem k))).trans (le_max_left _ _)) (pow_nonneg hθ0 k)) _)
 
-/-- **The absorption lemma.** Fix `0 ≤ θ < 1` and an exponent `β`. There is `C > 0`, depending
-only on `θ` and `β`, such that the following holds. Let `f` be bounded above on `[r₀, r₁]`,
-with `r₀ < r₁`, and suppose that
+/-- *The absorption lemma.* Fix $`0 \le \theta < 1` and an exponent {lean}`β`. There is $`C > 0`,
+depending only on {lean}`θ` and {lean}`β`, such that the following holds. Let $`f` be bounded above
+on $`[r_0, r_1]`, with $`r_0 < r_1`, and suppose that
 
-`f s ≤ θ f t + A (t - s)^{-β} + B` whenever `r₀ ≤ s < t ≤ r₁`,
+$`f s \le \theta f t + A (t - s)^{-\beta} + B` whenever $`r_0 \le s < t \le r_1`,
 
-for some `A, B ≥ 0`. Then `f r₀ ≤ C (A (r₁ - r₀)^{-β} + B)`. -/
+for some $`A, B \ge 0`. Then $`f r_0 \le C (A (r_1 - r_0)^{-\beta} + B)`. -/
 theorem exists_le_mul_mul_rpow_add_of_le_mul_add {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (β : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {f : ℝ → ℝ} {r₀ r₁ A B : ℝ}, r₀ < r₁ → 0 ≤ A → 0 ≤ B →
       BddAbove (f '' Icc r₀ r₁) →
@@ -161,10 +165,10 @@ theorem exists_le_mul_mul_rpow_add_of_le_mul_add {θ : ℝ} (hθ0 : 0 ≤ θ) (h
   · rw [div_eq_mul_inv, mul_comm]
     exact mul_le_mul_of_nonneg_right (le_max_right _ _) hB
 
-/-- The arithmetic of the absorption. If `θ (16 K c_A + 4 c_B + 1) = 1` and the weighted
-suprema satisfy `Φ₂ ≤ P + 4 K c_A (Φ₁ + z)` and
-`Φ₁ ≤ 2 θ Φ₂ + 2 θ c_B Φ₁ + (2 θ c_B + 2 N / θ) z`, then `Φ₁` can be absorbed and `Φ₂` is bounded
-by `P` and `z` alone. -/
+/-- The arithmetic of the absorption. If $`\theta(16 K c_A + 4 c_B + 1) = 1` and the weighted
+suprema satisfy $`\Phi_2 \le P + 4 K c_A (\Phi_1 + z)` and
+$`\Phi_1 \le 2 \theta \Phi_2 + 2 \theta c_B \Phi_1 + (2 \theta c_B + 2 N / \theta) z`, then
+{lean}`Φ₁` can be absorbed and {lean}`Φ₂` is bounded by {lean}`P` and {lean}`z` alone. -/
 private theorem le_two_mul_add_mul_sq_mul_of_le_of_le {Φ₁ Φ₂ P z K cA cB N θ : ℝ}
     (hΦ₁0 : 0 ≤ Φ₁) (hz0 : 0 ≤ z) (hP0 : 0 ≤ P) (hK1 : 1 ≤ K) (hcA : 0 ≤ cA) (hcB : 0 ≤ cB)
     (hN : 0 ≤ N) (hθ0 : 0 < θ) (hθ : θ * (16 * K * cA + 4 * cB + 1) = 1)
@@ -191,10 +195,10 @@ private theorem le_two_mul_add_mul_sq_mul_of_le_of_le {Φ₁ Φ₂ P z K cA cB N
     (by positivity : (0 : ℝ) ≤ (8 * cA + 16 * cA * N * (4 * cB + 1)) * z)
   nlinarith
 
-/-- The pointwise bound on the weighted quantity `(R - σ)² k(σ)` in the proof of
-`TauCeti.sq_mul_le_of_forall_le`: the step estimate for `k` from `σ` to the midpoint
-`(σ + R) / 2`, together with the bound `(R - σ') h(σ') ≤ Φ₁` at the midpoint, gives
-`(R - σ)² k(σ) ≤ R² a₀ + 4 K c_A (Φ₁ + z)`. -/
+/-- The pointwise bound on the weighted quantity $`(R - \sigma)^2 k(\sigma)` in the proof of
+{forward}`TauCeti.sq_mul_le_of_forall_le`: the step estimate for {lean}`k` from {lean}`σ` to the
+midpoint $`(\sigma + R) / 2`, together with the bound $`(R - \sigma') h(\sigma') \le \Phi_1` at the
+midpoint, gives $`(R - \sigma)^2 k(\sigma) \le R^2 a_0 + 4 K c_A (\Phi_1 + z)`. -/
 private theorem sq_mul_le_add_of_step_midpoint {R z a₀ K cA Φ₁ : ℝ} {k h : ℝ → ℝ}
     (ha₀ : 0 ≤ a₀) (hK0 : 0 ≤ K) (hcA : 0 ≤ cA)
     (hA : ∀ {s t : ℝ}, 0 < s → s < t → t ≤ R →
@@ -224,16 +228,18 @@ private theorem sq_mul_le_add_of_step_midpoint {R z a₀ K cA Φ₁ : ℝ} {k h 
         · linarith [hσ.1]
     _ = _ := by ring
 
-/-- **Absorption over concentric balls.** Let `0 < r < R`, and let `k`, `h`, `y` be nonnegative
-functions of the radius, thought of as the norms of `D²u`, `∇u` and `u` on `B_σ`, with `k` and
-`h` bounded on `(0, R)` by their values at `R` and `y ≤ z` there. Suppose that for `0 < s < t ≤ R`
+/-- *Absorption over concentric balls.* Let $`0 < r < R`, and let {lean}`k`, {lean}`h`, {lean}`y` be
+nonnegative functions of the radius, thought of as the norms of $`D^2u`, $`\nabla u` and $`u` on
+$`B_{\sigma}`, with {lean}`k` and {lean}`h` bounded on $`(0, R)` by their values at {lean}`R` and
+$`y \le z` there. Suppose that for $`0 < s < t \le R`
 
-`k(s) ≤ a₀ + K (c_A (t - s)⁻¹ h(t) + c_A (t - s)⁻² z)` and
-`h(s) ≤ η (k(t) + c_B (t - s)⁻¹ h(t) + c_B (t - s)⁻² y(t)) + (N / η) y(t)` for all `η > 0`.
+$`k(s) \le a_0 + K (c_A (t - s)^{-1} h(t) + c_A (t - s)^{-2} z)` and
+$`h(s) \le \eta (k(t) + c_B (t - s)^{-1} h(t) + c_B (t - s)^{-2} y(t)) + (N / \eta) y(t)` for all
+$`\eta > 0`.
 
-Then `(R - r)² k(r)` is bounded by `R² a₀` and `z` alone. The proof absorbs the weighted suprema
-`sup (R - σ) h(σ)` and `sup (R - σ)² k(σ)` over `0 < σ < R`, applying both inequalities at `σ` and
-the midpoint `(σ + R) / 2`. -/
+Then $`(R - r)^2 k(r)` is bounded by $`R^2 a_0` and {lean}`z` alone. The proof absorbs the weighted
+suprema $`\sup (R - \sigma) h(\sigma)` and $`\sup (R - \sigma)^2 k(\sigma)` over $`0 < \sigma < R`,
+applying both inequalities at $`\sigma` and the midpoint $`(\sigma + R) / 2`. -/
 theorem sq_mul_le_of_forall_le {R z a₀ K cA cB N : ℝ} {k h y : ℝ → ℝ} (hR0 : 0 < R)
     (ha₀ : 0 ≤ a₀) (hK1 : 1 ≤ K) (hcA : 0 ≤ cA) (hcB : 0 ≤ cB) (hN : 0 ≤ N)
     (hk0 : ∀ σ, 0 ≤ k σ) (hh0 : ∀ σ, 0 ≤ h σ) (hkR : ∀ σ ∈ Set.Ioo 0 R, k σ ≤ k R)
@@ -323,13 +329,14 @@ theorem sq_mul_le_of_forall_le {R z a₀ K cA cB N : ℝ} {k h y : ℝ → ℝ} 
   exact (hle₂ r ⟨hr, hrR⟩).trans
     (le_two_mul_add_mul_sq_mul_of_le_of_le hΦ₁0 hz0 (by positivity) hK1 hcA hcB hN hθ0 hθeq hΦ₂ hΦ₁)
 
-/-- **Absorbing bounded lower-order terms in the step between concentric balls.** Let
-`0 < s < t ≤ R`. If the step between `B_s` and `B_t` bounds `k` by `a G` plus terms in
-`(t - s)⁻¹ h` and `(t - s)⁻² z`, and `G ≤ F + β h + γ z`, then since `t - s ≤ R` the terms `β h`
-and `γ z` are absorbed into the last two terms: their coefficient `K` becomes
-`K + a (β R + γ R²)` and the constant `cA` becomes `cA + 1`. This puts a step estimate with
-lower-order terms into the form required by `TauCeti.sq_mul_le_of_forall_le`, as in the interior
-`W^{2,p}` estimate with lower-order terms. -/
+/-- *Absorbing bounded lower-order terms in the step between concentric balls.* Let
+$`0 < s < t \le R`. If the step between $`B_s` and $`B_t` bounds {lean}`k` by {lean}`a * G` plus
+terms in $`(t - s)^{-1} h` and $`(t - s)^{-2} z`, and $`G \le F + \beta h + \gamma z`, then since
+$`t - s \le R` the terms $`\beta h` and $`\gamma z` are absorbed into the last two terms: their
+coefficient {lean}`K` becomes $`K + a (\beta R + \gamma R^2)` and the constant {lean}`cA` becomes
+{lean}`cA + 1`. This puts a step estimate with lower-order terms into the form required by
+{name}`TauCeti.sq_mul_le_of_forall_le`, as in the interior $`W^{2,p}` estimate with lower-order
+terms. -/
 theorem le_add_mul_of_le_add_of_le_add_mul_add_mul {k G F h z a K cA β γ R s t : ℝ}
     (ha : 0 ≤ a) (hK : 0 ≤ K) (hcA : 0 ≤ cA) (hβ : 0 ≤ β) (hγ : 0 ≤ γ) (hh : 0 ≤ h)
     (hz : 0 ≤ z) (hs : 0 < s) (hst : s < t) (htR : t ≤ R)
@@ -372,7 +379,7 @@ theorem le_add_mul_of_le_add_of_le_add_mul_add_mul {k G F h z a K cA β γ R s t
   linarith
 
 /-- One step of the absorption: Young's inequality turns the step estimate into
-`f s ≤ f t / 2 + A (t - s)^(-1/θ) + B`. -/
+$`f s \le f t / 2 + A (t - s)^{-1/\theta} + B`. -/
 private theorem le_half_add_of_step {θ Cs R Γ X ε : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ 1)
     (hCs : 0 ≤ Cs) (hΓ : 0 ≤ Γ) (hX : 0 ≤ X) (hε : 0 ≤ ε) {f : ℝ → ℝ} (hf0 : ∀ σ, 0 ≤ f σ)
     {s t : ℝ} (hs : R / 2 ≤ s) (hst : s < t) (htR : t ≤ R)
@@ -412,12 +419,13 @@ private theorem le_half_add_of_step {θ Cs R Γ X ε : ℝ} (hθ0 : 0 < θ) (hθ
         gcongr
     _ = _ := by ring
 
-/-- **Absorption over concentric balls.** Fix `0 < θ ≤ 1` and `Cs ≥ 0`. If a nonnegative function
-`f`, bounded on `[R/2, R]`, satisfies for `R/2 ≤ s < t ≤ R`
+/-- *Absorption over concentric balls.* Fix $`0 < \theta \le 1` and {lean}`Cs ≥ 0`. If a nonnegative
+function $`f`, bounded on $`[R/2, R]`, satisfies for $`R/2 \le s < t \le R`
 
-`f s ≤ Cs ((1 + t/(t - s)) Γ + t/(t - s) ε X^θ (f t)^(1-θ))`,
+{lean}`∀ (f : ℝ → ℝ) (s t Γ X ε : ℝ), f s ≤ Cs * ((1 + t / (t - s)) * Γ + t / (t - s) * ε * (X ^ θ * f t ^ (1 - θ)))`,
 
-then `f (R/2) ≤ C₁ (Γ + ε^(1/θ) X)`, with `C₁` depending only on `θ` and `Cs`. -/
+then $`f (R/2) \le C_1 (\Gamma + \varepsilon^{1/\theta} X)`, with $`C_1` depending only on {lean}`θ`
+and {lean}`Cs`. -/
 theorem exists_le_mul_add_rpow_mul_of_le {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ 1) {Cs : ℝ}
     (hCs : 0 ≤ Cs) :
     ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∀ {f : ℝ → ℝ} {R Γ X ε : ℝ}, 0 < R → 0 ≤ Γ → 0 ≤ X → 0 ≤ ε →

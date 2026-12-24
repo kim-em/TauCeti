@@ -16,50 +16,57 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of trigonometric expressions
 
-The derivative of `t ↦ sin (c t)` is `c cos (c t)` (`TauCeti.deriv_sin_mul`), so for `c ≠ 0`
-that of `t ↦ sin (c t) / c` is `cos (c t)` (`TauCeti.deriv_sin_mul_div`). The first and
-second derivatives of `t ↦ cos (c t)` are `-c sin (c t)` and `-c² cos (c t)`
-(`TauCeti.deriv_cos_mul`, `TauCeti.deriv_deriv_cos_mul`). For a `C²` function `ζ`, the second
-derivative of `t ↦ ζ(t) cos(k t + θ)` is
-`ζ'' cos(k t + θ) - 2 k ζ' sin(k t + θ) - k² ζ cos(k t + θ)` (`TauCeti.iteratedDeriv_two_mul_cos`).
-The shifted waves `t ↦ sin (c (t - a))` and `t ↦ cos (c (t - a))` have derivatives
-`c cos (c (t - a))` and `-c sin (c (t - a))` (`TauCeti.hasDerivAt_sin_mul_sub`,
-`TauCeti.hasDerivAt_cos_mul_sub`).
-Where `cos t ≠ 0`, the first and second derivatives of `log (cos t)` are `-tan t` and
-`-(1 / cos t ^ 2)` (`TauCeti.deriv_log_cos`, `TauCeti.iteratedDeriv_two_log_cos`).
+The derivative of $`t \mapsto \sin(c t)` is $`c \cos(c t)` ({forward}`TauCeti.deriv_sin_mul`), so
+for $`c \ne 0` that of $`t \mapsto \sin(c t) / c` is $`\cos(c(t))`
+({forward}`TauCeti.deriv_sin_mul_div`). The first and second derivatives of $`t \mapsto \cos(c t)`
+are $`-c \sin(c t)` and $`-c^2 \cos(c t)` ({forward}`TauCeti.deriv_cos_mul`,
+{forward}`TauCeti.deriv_deriv_cos_mul`). For a $`C^2` function $`\zeta`, the second derivative of
+$`t \mapsto \zeta(t) \cos(k t + \theta)` is
+$`\zeta'' \cos(k t + \theta) - 2 k \zeta' \sin(k t + \theta) - k^2 \zeta \cos(k t + \theta)`
+({forward}`TauCeti.iteratedDeriv_two_mul_cos`). The shifted waves $`t \mapsto \sin (c (t - a))` and
+$`t \mapsto \cos (c (t - a))` have derivatives $`c \cos(c (t - a))` and $`-c \sin(c (t - a))`
+({forward}`TauCeti.hasDerivAt_sin_mul_sub`, {forward}`TauCeti.hasDerivAt_cos_mul_sub`). Where
+$`\cos t \ne 0`, the first and second derivatives of {forward_lean (ns := HasDerivAt)}`log (cos t)`
+are $`-\tan t` and $`-(1 / \cos t^2)` ({forward}`TauCeti.deriv_log_cos`,
+{forward}`TauCeti.iteratedDeriv_two_log_cos`).
 
-The derivative of `z ↦ sin (π z)` at an integer `n` is `π (−1)ⁿ`
-(`Complex.hasDerivAt_sin_pi_mul_intCast`, `Complex.deriv_sin_pi_mul_intCast`).
+The derivative of $`z \mapsto \sin(\pi z)` at an integer $`n` is $`\pi (-1)^n`
+({forward}`Complex.hasDerivAt_sin_pi_mul_intCast`, {forward}`Complex.deriv_sin_pi_mul_intCast`).
 
-At `0`, the derivative of `cos (t / 2) ^ a * sin (t / 2) ^ b` is `1 / 2` when `b = 1`,
-and zero otherwise (`TauCeti.hasDerivAt_cos_half_pow_mul_sin_half_pow_zero`).
+At $`0`, the derivative of $`\cos (t / 2)^a \cdot \sin (t / 2)^b` is $`1 / 2` when $`b = 1`,
+and zero otherwise ({forward}`TauCeti.hasDerivAt_cos_half_pow_mul_sin_half_pow_zero`).
 
-The derivative of cotangent is `-1 / sin z ^ 2` away from its poles
-(`Complex.hasDerivAt_cot`, `Real.hasDerivAt_cot`), so that of `z ↦ cot (π z)` is
-`-π / sin (π z) ^ 2` (`Complex.hasDerivAt_cot_pi_mul`).
+The derivative of cotangent is $`-1 / \sin z^2` away from its poles
+({forward}`Complex.hasDerivAt_cot`, {forward}`Real.hasDerivAt_cot`), so that of
+$`z \mapsto \cot(\pi z)` is $`-\pi / \sin (\pi z)^2` ({forward}`Complex.hasDerivAt_cot_pi_mul`).
 
-For every real exponent `p`, the map `(k, θ) ↦ (1 - k² sin² θ) ^ p` is smooth on the open set
-`{(k, θ) | k ^ 2 < 1}`, where its base is positive, and its partial derivative in `k` there is
-`-2 p k sin² θ (1 - k² sin² θ) ^ (p - 1)`. The exponents `p = -1/2` and `p = 1/2` give the
-integrands of Legendre's elliptic integrals of the first and second kind.
+For every real exponent $`p`, the map $`(k, \theta) \mapsto (1 - k^2 \sin^2 \theta)^p` is smooth on
+the open set $`\{(k, \theta) \mid k^2 < 1\}`, where its base is positive, and its partial derivative
+in $`k` there is $`-2 p k \sin^2 \theta (1 - k^2 \sin^2 \theta)^{p - 1}`. The exponents $`p = -1/2`
+and $`p = 1/2` give the integrands of Legendre's elliptic integrals of the first and second kind.
 
-Every iterated derivative of `sin` is `±sin` or `±cos`. Hence it is bounded by `1`
-(`TauCeti.nnnorm_iteratedDeriv_sin_le_one`, `TauCeti.norm_iteratedFDeriv_sin_le_one`), `1`-Lipschitz
-(`TauCeti.lipschitzWith_iteratedDeriv_sin`), changes sign under the shift by `π`
-(`TauCeti.iteratedDeriv_sin_add_pi`) and attains the absolute value `1`
-(`TauCeti.exists_abs_iteratedDeriv_sin_eq_one`).
+Every iterated derivative of $`\sin` is $`\pm\sin` or $`\pm\cos`. Hence it is bounded by $`1`
+({forward}`TauCeti.nnnorm_iteratedDeriv_sin_le_one`,
+{forward}`TauCeti.norm_iteratedFDeriv_sin_le_one`), $`1`-Lipschitz
+({forward}`TauCeti.lipschitzWith_iteratedDeriv_sin`), changes sign under the shift by $`\pi`
+({forward}`TauCeti.iteratedDeriv_sin_add_pi`) and attains the absolute value $`1`
+({forward}`TauCeti.exists_abs_iteratedDeriv_sin_eq_one`).
 
-If `(f² + g²) θ' = f' g - f g'` on `ℝ`, with `f² + g²` nowhere zero, and the polar form
-`f = √(f² + g²) sin θ`, `g = √(f² + g²) cos θ` holds at one point, then it holds everywhere
-(`TauCeti.eq_sqrt_mul_sin_and_eq_sqrt_mul_cos_of_hasDerivAt`).
+If $`(f^2 + g^2) \theta' = f' g - f g'` on $`\mathbb{R}`, with $`f^2 + g^2` nowhere zero, and the
+polar form $`f = \sqrt{f^2 + g^2} \sin \theta`, $`g = \sqrt{f^2 + g^2} \cos \theta` holds at one
+point, then it holds everywhere
+({forward}`TauCeti.eq_sqrt_mul_sin_and_eq_sqrt_mul_cos_of_hasDerivAt`).
 
-Away from `f x = ±1`, the chain rule for `Real.arccos` gives the derivative
-`-(1 / √(1 - f x ^ 2)) * f'` of `y ↦ arccos (f y)` (`HasDerivAt.arccos`), the counterpart of
-Mathlib's `HasDerivAt.arctan`.
+Away from $`f x = \pm1`, the chain rule for {name}`Real.arccos` gives the derivative
+$`-(1 / \sqrt{1 - f x^2}) \cdot f'` of $`y \mapsto \arccos(f(y))` ({forward}`HasDerivAt.arccos`),
+the counterpart of Mathlib's {name}`HasDerivAt.arctan`.
 -/
 
 public section
@@ -68,14 +75,14 @@ namespace Complex
 
 open scoped Real
 
-/-- `z ↦ sin (π z)` has derivative `π (−1)ⁿ` at an integer `n`. -/
+/-- $`z \mapsto \sin(\pi z)` has derivative $`\pi (-1)^n` at an integer {lean}`n`. -/
 theorem hasDerivAt_sin_pi_mul_intCast (n : ℤ) :
     HasDerivAt (fun z : ℂ ↦ sin (π * z)) (π * (-1) ^ n) n :=
   ((hasDerivAt_id' (n : ℂ)).const_mul (π : ℂ)).csin.congr_deriv <| by
     rw [mul_comm (π : ℂ) n, cos_int_mul_pi]
     ring
 
-/-- The derivative of `z ↦ sin (π z)` at an integer `n` is `π (−1)ⁿ`. -/
+/-- The derivative of $`z \mapsto \sin(\pi z)` at an integer {lean}`n` is $`\pi (-1)^n`. -/
 theorem deriv_sin_pi_mul_intCast (n : ℤ) :
     deriv (fun z : ℂ => sin (π * z)) n = π * (-1) ^ n :=
   (hasDerivAt_sin_pi_mul_intCast n).deriv
@@ -88,8 +95,8 @@ theorem hasDerivAt_cot {z : ℂ} (hz : sin z ≠ 0) : HasDerivAt cot (-1 / sin z
   congr 1
   linear_combination -(sin_sq_add_cos_sq z)
 
-/-- Where `sin (π z) ≠ 0`, the function `w ↦ cot (π w)` has derivative `-π / sin (π z) ^ 2` at
-`z`. -/
+/-- Where $`\sin(\pi(z)) \ne 0`, the function $`w \mapsto \cot(\pi w)` has derivative
+$`-\pi / \sin (\pi z)^2` at {lean}`z`. -/
 theorem hasDerivAt_cot_pi_mul {z : ℂ} (hz : sin (π * z) ≠ 0) :
     HasDerivAt (fun w ↦ cot (π * w)) (-π / sin (π * z) ^ 2) z :=
   ((hasDerivAt_cot hz).comp z ((hasDerivAt_id' z).const_mul (π : ℂ))).congr_deriv (by ring)
@@ -108,7 +115,7 @@ theorem hasDerivAt_cot {x : ℝ} (hx : sin x ≠ 0) : HasDerivAt cot (-(sin x ^ 
   simpa only [cos_pi_div_two_sub, one_div] using
     (hasDerivAt_tan hcos).comp_const_sub (π / 2) x
 
-/-- The derivative function of real cotangent, with value `0` at its poles. -/
+/-- The derivative function of real cotangent, with value $`0` at its poles. -/
 @[simp]
 theorem deriv_cot (x : ℝ) : deriv cot x = -(sin x ^ 2)⁻¹ := by
   rw [cot_eq_reflected_tan, deriv_comp_const_sub, deriv_tan, cos_pi_div_two_sub, one_div]
@@ -120,8 +127,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The derivative at `0` of `cos (t / 2) ^ a * sin (t / 2) ^ b` is `1 / 2` if `b = 1` and `0`
-otherwise. -/
+/-- The derivative at $`0` of $`\cos (t / 2)^a \cdot \sin (t / 2)^b` is $`1 / 2` if $`b = 1` and
+$`0` otherwise. -/
 theorem hasDerivAt_cos_half_pow_mul_sin_half_pow_zero (a b : ℕ) :
     HasDerivAt (fun t : ℝ ↦ Real.cos (t / 2) ^ a * Real.sin (t / 2) ^ b)
       (if b = 1 then 1 / 2 else 0) 0 := by
@@ -130,40 +137,40 @@ theorem hasDerivAt_cos_half_pow_mul_sin_half_pow_zero (a b : ℕ) :
   refine ((hc.pow a).mul (hs.pow b)).congr_deriv ?_
   rcases b with _ | _ | b <;> simp
 
-/-- For every real exponent `p`, the map `(k, θ) ↦ (1 - k² sin² θ) ^ p` is smooth on
-`{(k, θ) | k ^ 2 < 1}`. -/
+/-- For every real exponent {lean}`p`, the map $`(k, \theta) \mapsto (1 - k^2 \sin^2 \theta)^p` is
+smooth on $`\{(k, \theta) \mid k^2 < 1\}`. -/
 theorem contDiffOn_one_sub_sq_mul_sin_sq_rpow {n : WithTop ℕ∞} (p : ℝ) :
     ContDiffOn ℝ n (fun z : ℝ × ℝ ↦ (1 - z.1 ^ 2 * sin z.2 ^ 2) ^ p)
       {z : ℝ × ℝ | z.1 ^ 2 < 1} :=
   (by fun_prop : ContDiff ℝ n fun z : ℝ × ℝ ↦ 1 - z.1 ^ 2 * sin z.2 ^ 2).contDiffOn
     |>.rpow_const_of_ne fun z hz ↦ (one_sub_mul_sin_sq_pos hz z.2).ne'
 
-/-- The derivative of `t ↦ sin (c t)` is `c cos (c t)`. -/
+/-- The derivative of $`t \mapsto \sin(c t)` is $`c \cos(c t)`. -/
 theorem deriv_sin_mul (c t : ℝ) : deriv (fun s ↦ sin (c * s)) t = c * cos (c * t) := by
   rw [deriv_comp_mul_left (f := sin), Real.deriv_sin, smul_eq_mul]
 
-/-- For `c ≠ 0`, the derivative of `t ↦ sin (c t) / c` is `cos (c t)`. -/
+/-- For $`c \ne 0`, the derivative of $`t \mapsto \sin(c t) / c` is $`\cos(c(t))`. -/
 theorem deriv_sin_mul_div {c : ℝ} (hc : c ≠ 0) (t : ℝ) :
     deriv (fun s ↦ sin (c * s) / c) t = cos (c * t) := by
   rw [deriv_div_const, deriv_sin_mul, mul_div_cancel_left₀ _ hc]
 
-/-- The derivative of `t ↦ cos (c t)` is `-c sin (c t)`. -/
+/-- The derivative of $`t \mapsto \cos(c t)` is $`-c \sin(c t)`. -/
 theorem deriv_cos_mul (c t : ℝ) : deriv (fun s ↦ cos (c * s)) t = -(c * sin (c * t)) := by
   rw [deriv_comp_mul_left (f := cos), Real.deriv_cos, smul_eq_mul, mul_neg]
 
-/-- `t ↦ sin (c (t - a))` has derivative `c cos (c (t - a))`. -/
+/-- $`t \mapsto \sin (c (t - a))` has derivative $`c \cos(c (t - a))`. -/
 theorem hasDerivAt_sin_mul_sub (c a t : ℝ) :
     HasDerivAt (fun s ↦ sin (c * (s - a))) (c * cos (c * (t - a))) t := by
   convert (((hasDerivAt_id' t).sub_const a).const_mul c).sin using 1
   ring
 
-/-- `t ↦ cos (c (t - a))` has derivative `-c sin (c (t - a))`. -/
+/-- $`t \mapsto \cos (c (t - a))` has derivative $`-c \sin(c (t - a))`. -/
 theorem hasDerivAt_cos_mul_sub (c a t : ℝ) :
     HasDerivAt (fun s ↦ cos (c * (s - a))) (-c * sin (c * (t - a))) t := by
   convert (((hasDerivAt_id' t).sub_const a).const_mul c).cos using 1
   ring
 
-/-- The second derivative of `t ↦ cos (c t)` is `-c² cos (c t)`. -/
+/-- The second derivative of $`t \mapsto \cos(c t)` is $`-c^2 \cos(c t)`. -/
 theorem deriv_deriv_cos_mul (c t : ℝ) :
     deriv (deriv fun s ↦ cos (c * s)) t = -(c ^ 2 * cos (c * t)) := by
   have hderiv : (deriv fun s ↦ cos (c * s)) = fun s ↦ -(c * sin (c * s)) :=
@@ -172,8 +179,9 @@ theorem deriv_deriv_cos_mul (c t : ℝ) :
     Real.deriv_sin, smul_eq_mul]
   ring
 
-/-- The second derivative of a `C²` function modulated by a cosine, `t ↦ ζ(t) cos(k t + θ)`, is
-`ζ'' cos(k t + θ) - 2 k ζ' sin(k t + θ) - k² ζ cos(k t + θ)`. -/
+/-- The second derivative of a $`C^2` function modulated by a cosine,
+$`t \mapsto \zeta(t) \cos(k t + \theta)`, is
+$`\zeta'' \cos(k t + \theta) - 2 k \zeta' \sin(k t + \theta) - k^2 \zeta \cos(k t + \theta)`. -/
 theorem iteratedDeriv_two_mul_cos {ζ : ℝ → ℝ} (hζ : ContDiff ℝ 2 ζ) (k θ t : ℝ) :
     iteratedDeriv 2 (fun t => ζ t * cos (k * t + θ)) t =
       iteratedDeriv 2 ζ t * cos (k * t + θ) -
@@ -194,8 +202,8 @@ theorem iteratedDeriv_two_mul_cos {ζ : ℝ → ℝ} (hζ : ContDiff ℝ 2 ζ) (
   refine hd2.deriv.trans ?_
   ring
 
-/-- For `k ^ 2 < 1` and every real exponent `p`, the derivative in `k` of
-`(1 - k² sin² θ) ^ p` is `-2 p k sin² θ (1 - k² sin² θ) ^ (p - 1)`. -/
+/-- For $`k^2 < 1` and every real exponent {lean}`p`, the derivative in {lean}`k` of
+$`(1 - k^2 \sin^2 \theta)^p` is $`-2 p k \sin^2 \theta (1 - k^2 \sin^2 \theta)^{p - 1}`. -/
 theorem hasDerivAt_one_sub_sq_mul_sin_sq_rpow {k : ℝ} (hk : k ^ 2 < 1) (p θ : ℝ) :
     HasDerivAt (fun k ↦ (1 - k ^ 2 * sin θ ^ 2) ^ p)
       (-(2 * p * k * sin θ ^ 2 * (1 - k ^ 2 * sin θ ^ 2) ^ (p - 1))) k := by
@@ -203,12 +211,13 @@ theorem hasDerivAt_one_sub_sq_mul_sin_sq_rpow {k : ℝ} (hk : k ^ 2 < 1) (p θ :
     (p := p) (Or.inl (one_sub_mul_sin_sq_pos hk θ).ne')
   exact h.congr_deriv (by push_cast; ring)
 
-/-- The derivative of `log (cos t)` is `-tan t` wherever the cosine is nonzero. -/
+/-- The derivative of {lean}`log (cos t)` is $`-\tan t` wherever the cosine is nonzero. -/
 theorem deriv_log_cos {t : ℝ} (hc : cos t ≠ 0) :
     deriv (fun s : ℝ ↦ log (cos s)) t = -tan t := by
   simpa [Real.tan_eq_sin_div_cos, neg_div] using ((Real.hasDerivAt_cos t).log hc).deriv
 
-/-- The second derivative of `log (cos t)` is `-(1 / cos t ^ 2)` wherever the cosine is nonzero. -/
+/-- The second derivative of {lean}`log (cos t)` is {lean}`-(1 / cos t ^ 2)` wherever the cosine is
+nonzero. -/
 theorem iteratedDeriv_two_log_cos {t : ℝ} (hc : cos t ≠ 0) :
     iteratedDeriv 2 (fun s : ℝ ↦ log (cos s)) t = -(1 / cos t ^ 2) := by
   rw [iteratedDeriv_succ, iteratedDeriv_succ, iteratedDeriv_zero]
@@ -219,34 +228,34 @@ theorem iteratedDeriv_two_log_cos {t : ℝ} (hc : cos t ≠ 0) :
   rw [heq.deriv_eq]
   exact (Real.hasDerivAt_tan hc).neg.deriv
 
-/-- Every iterated derivative of `sin` has `‖·‖₊` at most `1`. -/
+/-- Every iterated derivative of {name}`sin` has $`\|\cdot\|_+` at most $`1`. -/
 theorem nnnorm_iteratedDeriv_sin_le_one (n : ℕ) (x : ℝ) : ‖iteratedDeriv n sin x‖₊ ≤ 1 := by
   simpa [← NNReal.coe_le_coe] using abs_iteratedDeriv_sin_le_one n x
 
-/-- Every iterated Fréchet derivative of `sin` has norm at most `1`. -/
+/-- Every iterated Fréchet derivative of {name}`sin` has norm at most $`1`. -/
 theorem norm_iteratedFDeriv_sin_le_one (n : ℕ) (x : ℝ) : ‖iteratedFDeriv ℝ n sin x‖ ≤ 1 := by
   simpa [norm_iteratedFDeriv_eq_norm_iteratedDeriv] using abs_iteratedDeriv_sin_le_one n x
 
-/-- Every iterated derivative of `sin` is `1`-Lipschitz. -/
+/-- Every iterated derivative of {name}`sin` is $`1`-Lipschitz. -/
 theorem lipschitzWith_iteratedDeriv_sin (n : ℕ) : LipschitzWith 1 (iteratedDeriv n sin) :=
   lipschitzWith_of_nnNorm_deriv_le (differentiable_iteratedDeriv_sin n) fun x ↦ by
     simpa [iteratedDeriv_succ] using nnnorm_iteratedDeriv_sin_le_one (n + 1) x
 
-/-- Every iterated derivative of `sin` changes sign under the shift by `π`. -/
+/-- Every iterated derivative of {name}`sin` changes sign under the shift by $`\pi`. -/
 theorem iteratedDeriv_sin_add_pi (n : ℕ) (x : ℝ) :
     iteratedDeriv n sin (x + π) = -iteratedDeriv n sin x := by
   obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' n <;> simp [sin_add_pi, cos_add_pi]
 
-/-- Every iterated derivative of `sin` attains the absolute value `1`. -/
+/-- Every iterated derivative of {name}`sin` attains the absolute value $`1`. -/
 theorem exists_abs_iteratedDeriv_sin_eq_one (n : ℕ) : ∃ x, |iteratedDeriv n sin x| = 1 := by
   obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' n
   · exact ⟨π / 2, by simp⟩
   · exact ⟨0, by simp⟩
 
-/-- **Polar form along a curve.** Let `f`, `g`, `θ` be differentiable on `ℝ` with `f² + g²`
-nowhere zero and `(f² + g²) θ' = f' g - f g'`, the derivative of the angle of the point `(g, f)`.
-If `f = r sin θ` and `g = r cos θ` hold at one point `x₀`, with `r = √(f² + g²)`, then they hold
-everywhere. -/
+/-- *Polar form along a curve.* Let {lean}`f`, {lean}`g`, {lean}`θ` be differentiable on
+$`\mathbb{R}` with $`f^2 + g^2` nowhere zero and $`(f^2 + g^2) \theta' = f' g - f g'`, the
+derivative of the angle of the point $`(g, f)`. If $`f = r \sin \theta` and $`g = r \cos \theta`
+hold at one point {lean}`x₀`, with $`r = \sqrt{f^2 + g^2}`, then they hold everywhere. -/
 theorem eq_sqrt_mul_sin_and_eq_sqrt_mul_cos_of_hasDerivAt {f g θ f' g' θ' : ℝ → ℝ}
     (hf : ∀ x, HasDerivAt f (f' x) x) (hg : ∀ x, HasDerivAt g (g' x) x)
     (hθ : ∀ x, HasDerivAt θ (θ' x) x) (h : ∀ x, f x ^ 2 + g x ^ 2 ≠ 0)
@@ -292,9 +301,10 @@ theorem eq_sqrt_mul_sin_and_eq_sqrt_mul_cos_of_hasDerivAt {f g θ f' g' θ' : �
 
 end TauCeti
 
-/-- **The chain rule for `Real.arccos`.** If `f` has derivative `f'` at `x` and `f x ≠ ±1`, then
-`y ↦ arccos (f y)` has derivative `-(1 / √(1 - f x ^ 2)) * f'` at `x`. The `Real.arccos`
-counterpart of Mathlib's `HasDerivAt.arctan`. -/
+/-- *The chain rule for {name}`Real.arccos`.* If {lean}`f` has derivative {lean}`f'` at {lean}`x`
+and $`f x \ne \pm1`, then $`y \mapsto \arccos(f(y))` has derivative
+{lean}`-(1 / √(1 - f x ^ 2)) * f'` at {lean}`x`. The {name}`Real.arccos` counterpart of Mathlib's
+{name}`HasDerivAt.arctan`. -/
 theorem HasDerivAt.arccos {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) (h₁ : f x ≠ -1)
     (h₂ : f x ≠ 1) : HasDerivAt (fun y ↦ Real.arccos (f y)) (-(1 / √(1 - f x ^ 2)) * f') x :=
   (Real.hasDerivAt_arccos h₁ h₂).comp x hf

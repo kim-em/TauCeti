@@ -8,29 +8,33 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 import TauCeti.Algebra.Group.ForwardDiff
 import TauCeti.Analysis.SpecificLimits.Cesaro.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker's lemma
 
-If a scale `b : ℕ → ℝ` is monotone and tends to infinity, and the series `∑ x i / b i`
-converges, possibly only conditionally, then the partial sums of `x` are negligible against `b`:
-`(x 0 + ⋯ + x (n - 1)) / b n → 0`. This is the deterministic step that turns the almost sure
-convergence of a random series `∑ X i / b i` into the strong law
-`(X 0 + ⋯ + X (n - 1)) / b n → 0`.
+If a scale $`b : \mathbb{N} \to \mathbb{R}` is monotone and tends to infinity, and the series
+$`\sum_i x(i) / b(i)` converges, possibly only conditionally, then the partial sums of $`x` are
+negligible against $`b`: $`(x 0 + \cdots + x (n - 1)) / b n \to 0`. This is the deterministic step
+that turns the almost sure convergence of a random series $`\sum_i X(i) / b(i)` into the strong law
+$`(X 0 + \cdots + X (n - 1)) / b n \to 0`.
 
-The proof writes the partial sums of `x` by summation by parts (`TauCeti.sum_range_smul_fwdDiff`)
-against the remainders of the convergent series, which tend to zero, and then averages the
-remainders against the increments of `b` (`TauCeti.tendsto_inv_smul_sum_range_sub_smul`).
+The proof writes the partial sums of $`x` by summation by parts
+({name}`TauCeti.sum_range_smul_fwdDiff`) against the remainders of the convergent series, which tend
+to zero, and then averages the remainders against the increments of $`b`
+({name}`TauCeti.tendsto_inv_smul_sum_range_sub_smul`).
 
 ## Main results
 
-* `TauCeti.tendsto_inv_smul_sum_range_of_tendsto_sum_range_inv_smul`: Kronecker's lemma in a real
-  normed space.
-* `TauCeti.tendsto_sum_div_of_tendsto_sum_div`: Kronecker's lemma for real sequences.
+* {forward}`TauCeti.tendsto_inv_smul_sum_range_of_tendsto_sum_range_inv_smul`: Kronecker's lemma in
+  a real normed space.
+* {forward}`TauCeti.tendsto_sum_div_of_tendsto_sum_div`: Kronecker's lemma for real sequences.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th ed. (2019), Theorem 2.5.9.
+* R. Durrett, _Probability: Theory and Examples_, 5th ed. (2019), Theorem 2.5.9.
 -/
 
 public section
@@ -41,13 +45,13 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Kronecker's lemma.** If a scale `b` is monotone and tends to infinity, and the series
-`∑ (b i)⁻¹ • x i` converges, then the partial sums of `x` are negligible against `b`:
-`(b n)⁻¹ • ∑ i < n, x i → 0`.
+/-- *Kronecker's lemma.* If a scale {lean}`b` is monotone and tends to infinity, and the series
+$`\sum_i b(i)^{-1} \cdot x(i)` converges, then the partial sums of {lean}`x` are negligible against
+{lean}`b`: $`b(n)^{-1} \cdot \sum_{i < n} x(i) \to 0`.
 
-No positivity of `b` is assumed: `b` is positive from some index on, and the finitely many
-earlier terms, whatever the junk value `(b i)⁻¹ = 0` makes of them when `b i = 0`, contribute a
-fixed sum. -/
+No positivity of {lean}`b` is assumed: {lean}`b` is positive from some index on, and the finitely
+many earlier terms, whatever the junk value $`(b i)^{-1} = 0` makes of them when $`b(i) = 0`,
+contribute a fixed sum. -/
 theorem tendsto_inv_smul_sum_range_of_tendsto_sum_range_inv_smul {x : ℕ → E} {b : ℕ → ℝ}
     (hb : Monotone b) (hb_top : Tendsto b atTop atTop) {s : E}
     (hs : Tendsto (fun n ↦ ∑ i ∈ range n, (b i)⁻¹ • x i) atTop (𝓝 s)) :
@@ -83,8 +87,8 @@ theorem tendsto_inv_smul_sum_range_of_tendsto_sum_range_inv_smul {x : ℕ → E}
   simp only [smul_add, smul_sub, inv_smul_smul₀ (hm n hn).ne']
   abel
 
-/-- **Kronecker's lemma** for real sequences. If `b` is monotone and tends to infinity, and the
-series `∑ x i / b i` converges, then `(∑ i < n, x i) / b n → 0`. -/
+/-- *Kronecker's lemma* for real sequences. If {lean}`b` is monotone and tends to infinity, and the
+series $`\sum_i x(i) / b(i)` converges, then $`\left(\sum_{i < n} x(i)\right) / b(n) \to 0`. -/
 theorem tendsto_sum_div_of_tendsto_sum_div {x b : ℕ → ℝ} (hb : Monotone b)
     (hb_top : Tendsto b atTop atTop) {s : ℝ}
     (hs : Tendsto (fun n ↦ ∑ i ∈ range n, x i / b i) atTop (𝓝 s)) :

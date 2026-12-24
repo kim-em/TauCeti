@@ -12,28 +12,33 @@ import Mathlib.Algebra.Polynomial.Eval.SMul
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.FejerSum
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.LevelSet
 import TauCeti.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de la Vallée Poussin mean of Chebyshev projections
 
-For `n ≥ 1`, averaging the projections of degrees `n` through `2n - 1` retains all modes through
-`n` while bounding the operator norm independently of `n`. For continuous real functions on
-`[-1, 1]` this gives a polynomial of degree at most `2n - 1` with error at most four times the
-best error in degree `n`.
-Conversely, an error at even one point gives a lower bound for best polynomial approximation.
+For $`n \ge 1`, averaging the projections of degrees $`n` through $`2n - 1` retains all modes
+through $`n` while bounding the operator norm independently of $`n`. For continuous real functions
+on $`[-1, 1]` this gives a polynomial of degree at most $`2n - 1` with error at most four times the
+best error in degree $`n`. Conversely, an error at even one point gives a lower bound for best
+polynomial approximation.
 
 ## Main results
 
-* `TauCeti.norm_sum_chebyshevProj_le`: the Fejér averages are contractive on `[-1, 1]`.
-* `TauCeti.valleePoussinMean_eq_sum`: the Chebyshev expansion with linearly tapered weights.
-* `TauCeti.valleePoussinMean_eval_of_degree_le`: reproduction of polynomials of degree at most `n`.
-* `TauCeti.norm_valleePoussinMean_le`: the uniform bound with constant `3`.
-* `TauCeti.abs_sub_valleePoussinMean_le`: near-best approximation with constant `4`.
+* {forward}`TauCeti.norm_sum_chebyshevProj_le`: the Fejér averages are contractive on $`[-1, 1]`.
+* {forward}`TauCeti.valleePoussinMean_eq_sum`: the Chebyshev expansion with linearly tapered
+  weights.
+* {forward}`TauCeti.valleePoussinMean_eval_of_degree_le`: reproduction of polynomials of degree at
+  most $`n`.
+* {forward}`TauCeti.norm_valleePoussinMean_le`: the uniform bound with constant $`3`.
+* {forward}`TauCeti.abs_sub_valleePoussinMean_le`: near-best approximation with constant $`4`.
 
 ## References
 
-* T. J. Rivlin, *Chebyshev Polynomials*, 2nd ed., Wiley, 1990, §3.4, Exercises 3.4.5–3.4.7,
-  pp. 169–170. For positivity we use `Real.fejer_cos_sum_nonneg` at the difference and the
+* T. J. Rivlin, _Chebyshev Polynomials_, 2nd ed., Wiley, 1990, §3.4, Exercises 3.4.5–3.4.7,
+  pp. 169–170. For positivity we use {name}`Real.fejer_cos_sum_nonneg` at the difference and the
   sum of the two angles.
 -/
 
@@ -93,9 +98,9 @@ private theorem integral_chebyshevFejerKernel (n : ℕ) (t : ℝ) :
   simp only [eval_one] at hproj
   simpa [hproj] using h.symm
 
-/-- The unnormalized Fejér sum of `n` Chebyshev projections is bounded by `n * M` on `[-1, 1]`
-when `‖f‖ ≤ M` there. Under this bound, if `f ∘ cos` is not interval integrable on `[0, π]`,
-all Chebyshev coefficients vanish. -/
+/-- The unnormalized Fejér sum of {lean}`n` Chebyshev projections is bounded by $`n \cdot M` on
+$`[-1, 1]` when $`\|f\| \le M` there. Under this bound, if $`f \circ \cos` is not interval
+integrable on $`[0, \pi]`, all Chebyshev coefficients vanish. -/
 theorem norm_sum_chebyshevProj_le (hM : ∀ y ∈ Set.Icc (-1) 1, ‖f y‖ ≤ M)
     (n : ℕ) (hx : x ∈ Set.Icc (-1) 1) :
     ‖∑ k ∈ range n, chebyshevProj f k x‖ ≤ n * M := by
@@ -132,9 +137,9 @@ theorem norm_sum_chebyshevProj_le (hM : ∀ y ∈ Set.Icc (-1) 1, ‖f y‖ ≤ 
 
 /-! ## The de la Vallée Poussin mean -/
 
-/-- The de la Vallée Poussin mean `τ_{2n-1}` of the Chebyshev series of `f`, averaging the
-projections of degrees `n, …, 2n - 1`. At `n = 0` the mean is zero. As for `chebyshevProj`, it
-is identically zero for incomplete `E`. -/
+/-- The de la Vallée Poussin mean $`\tau_{2n-1}` of the Chebyshev series of {lean}`f`, averaging the
+projections of degrees $`n, \ldots, 2n - 1`. At $`n = 0` the mean is zero. As for
+{name}`chebyshevProj`, it is identically zero for incomplete {lean}`E`. -/
 def valleePoussinMean (f : ℝ → E) (n : ℕ) (x : ℝ) : E :=
   (n : ℝ)⁻¹ • ∑ k ∈ Ico n (2 * n), chebyshevProj f k x
 
@@ -143,8 +148,8 @@ theorem valleePoussinMean_def (f : ℝ → E) (n : ℕ) (x : ℝ) :
     valleePoussinMean f n x = (n : ℝ)⁻¹ • ∑ k ∈ Ico n (2 * n), chebyshevProj f k x :=
   (rfl)
 
-/-- The mean keeps the Chebyshev coefficients through degree `n` and tapers the remaining
-weights linearly to zero at degree `2n`. For `n = 0` the sum is empty. -/
+/-- The mean keeps the Chebyshev coefficients through degree {lean}`n` and tapers the remaining
+weights linearly to zero at degree $`2n`. For $`n = 0` the sum is empty. -/
 theorem valleePoussinMean_eq_sum (f : ℝ → E) (n : ℕ) (x : ℝ) :
     valleePoussinMean f n x = ∑ j ∈ range (2 * n),
       (if j ≤ n then 1 else (2 * (n : ℝ) - j) / n) •
@@ -186,7 +191,7 @@ theorem valleePoussinMean_zero_fun (n : ℕ) : valleePoussinMean (0 : ℝ → E)
   funext x
   simp [valleePoussinMean_def]
 
-/-- The mean depends only on the values of the function on `[-1, 1]`. -/
+/-- The mean depends only on the values of the function on $`[-1, 1]`. -/
 theorem valleePoussinMean_congr (h : Set.EqOn f g (Set.Icc (-1) 1)) (n : ℕ) :
     valleePoussinMean f n = valleePoussinMean g n := by
   funext x
@@ -228,7 +233,7 @@ theorem continuous_valleePoussinMean (f : ℝ → E) (n : ℕ) : Continuous (val
   unfold valleePoussinMean
   fun_prop
 
-/-- For real input the mean is a polynomial of degree at most `2n - 1`. -/
+/-- For real input the mean is a polynomial of degree at most $`2n - 1`. -/
 theorem exists_polynomial_valleePoussinMean (f : ℝ → ℝ) (n : ℕ) :
     ∃ p : ℝ[X], p.degree ≤ ↑(2 * n - 1) ∧ valleePoussinMean f n = fun x ↦ p.eval x := by
   choose p hp heval using exists_polynomial_chebyshevProj f
@@ -238,7 +243,8 @@ theorem exists_polynomial_valleePoussinMean (f : ℝ → ℝ) (n : ℕ) :
   · funext x
     simp [valleePoussinMean_def, heval, eval_finsetSum]
 
-/-- For positive `n`, the mean reproduces every polynomial of degree at most `n` on all of `ℝ`. -/
+/-- For positive {lean}`n`, the mean reproduces every polynomial of degree at most {lean}`n` on all
+of $`\mathbb{R}`. -/
 theorem valleePoussinMean_eval_of_degree_le (hn : 0 < n) {p : ℝ[X]} (hp : p.degree ≤ n) :
     valleePoussinMean (fun y ↦ p.eval y) n = fun y ↦ p.eval y := by
   funext x
@@ -249,8 +255,8 @@ theorem valleePoussinMean_eval_of_degree_le (hn : 0 < n) {p : ℝ[X]} (hp : p.de
   simpa [valleePoussinMean_def, expect_eq_sum_div_card, div_eq_inv_mul, two_mul] using
     (expect_congr rfl h).trans (expect_const hne (p.eval x))
 
-/-- A bound `M` for `‖f‖` on `[-1, 1]` gives the bound `3M` for every de la Vallée Poussin
-mean there. -/
+/-- A bound {lean}`M` for $`\|f\|` on $`[-1, 1]` gives the bound $`3M` for every de la Vallée
+Poussin mean there. -/
 theorem norm_valleePoussinMean_le (hM : ∀ y ∈ Set.Icc (-1) 1, ‖f y‖ ≤ M)
     (n : ℕ) (hx : x ∈ Set.Icc (-1) 1) :
     ‖valleePoussinMean f n x‖ ≤ 3 * M := by
@@ -268,7 +274,7 @@ theorem norm_valleePoussinMean_le (hM : ∀ y ∈ Set.Icc (-1) 1, ‖f y‖ ≤ 
   ring
 
 /-- The pointwise error of the de la Vallée Poussin mean of a continuous real function on
-`[-1, 1]` is at most four times the best uniform error of degree `n`. -/
+$`[-1, 1]` is at most four times the best uniform error of degree {lean}`n`. -/
 theorem abs_sub_valleePoussinMean_le {f : ℝ → ℝ} (hf : ContinuousOn f (Set.Icc (-1) 1))
     (hn : 0 < n) (hx : x ∈ Set.Icc (-1) 1) :
     |f x - valleePoussinMean f n x| ≤

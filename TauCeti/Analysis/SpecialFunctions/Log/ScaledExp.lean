@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic linearization of a positively scaled exponential inequality
 
-For `a > 0`, an upper bound `a * exp s ≤ R` forces `0 < R` and is equivalent to
-`0 < R ∧ log a + s ≤ log R`. Retaining the strict positivity conjunct is essential because
-Mathlib's `Real.log` is extended to nonpositive inputs by `log 0 = 0`, whereas `a * exp s > 0`
-excludes every `R ≤ 0`.
+For $`a > 0`, an upper bound $`a \cdot \exp s \le R` forces $`0 < R` and is equivalent to
+$`0 < R \land \log a + s \le \log R`. Retaining the strict positivity conjunct is essential because
+Mathlib's {name}`Real.log` is extended to nonpositive inputs by $`\log 0 = 0`, whereas
+$`a \cdot \exp s > 0` excludes every $`R \le 0`.
 
 Above an explicit natural-number cutoff, half the exponential decay absorbs a constant
 prefactor and bounds the scaled exponential by a natural power.
 
 ## Main results
 
-* `Real.mul_exp_le_iff_log_add_le_log`: for `0 < a`,
-  `a * exp s ≤ R ↔ 0 < R ∧ log a + s ≤ log R`.
+* {forward}`Real.mul_exp_le_iff_log_add_le_log`: for $`0 < a`,
+  $`a \cdot \exp s \le R \leftrightarrow 0 < R \land \log a + s \le \log R`.
 -/
 
 public section
 
 namespace Real
 
-/-- For `a > 0`, a scaled exponential bound `a * exp s ≤ R` is equivalent to `0 < R` together
-with the linearized logarithmic inequality `log a + s ≤ log R`. The positivity conjunct cannot
-be omitted because `a * exp s > 0` while `Real.log` is totalized at nonpositive arguments. -/
+/-- For $`a > 0`, a scaled exponential bound {lean}`a * exp s ≤ R` is equivalent to $`0 < R`
+together with the linearized logarithmic inequality {lean}`log a + s ≤ log R`. The positivity
+conjunct cannot be omitted because {lean}`a * exp s > 0` while {name}`Real.log` is totalized at
+nonpositive arguments. -/
 theorem mul_exp_le_iff_log_add_le_log {a s R : ℝ} (ha : 0 < a) :
     a * exp s ≤ R ↔ 0 < R ∧ log a + s ≤ log R := by
   have heq : exp (log a + s) = a * exp s := by
@@ -42,8 +46,8 @@ theorem mul_exp_le_iff_log_add_le_log {a s R : ℝ} (ha : 0 < a) :
   · rintro ⟨hR, h⟩
     exact heq.symm.trans_le ((le_log_iff_exp_le hR).mp h)
 
-/-- Above the cutoff `⌈2 * log D / a⌉₊`, the scaled exponential is bounded by a power of
-any base at least `exp (-(a / 2))`. -/
+/-- Above the cutoff {lean}`⌈2 * log D / a⌉₊`, the scaled exponential is bounded by a power of
+any base at least {lean}`exp (-(a / 2))`. -/
 theorem mul_exp_neg_mul_le_pow_of_ceil_le {D a c : ℝ} {d : ℕ}
     (ha : 0 < a) (hd : ⌈2 * log D / a⌉₊ ≤ d) (hc : exp (-(a / 2)) ≤ c) :
     D * exp (-a * d) ≤ c ^ d := by

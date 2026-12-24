@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Increments of sequences negligible against a power scale
 
-A real sequence `s` that is negligible against `n ^ (1 / p)` has increments `s (n + 1) - s n`
-negligible against the same scale. Raised to the power `p`, this says
-`|s (n + 1) - s n| ^ p / n → 0`. Applied to partial sums `s n = X 0 + ⋯ + X (n - 1)`, whose
+A real sequence $`s` that is negligible against $`n^{1 / p}` has increments $`s(n + 1) - s(n)`
+negligible against the same scale. Raised to the power $`p`, this says
+$`|s (n + 1) - s n|^p / n \to 0`. Applied to partial sums $`s n = X 0 + \cdots + X (n - 1)`, whose
 increments are the summands, this is the first step of the converse of the
-Marcinkiewicz–Zygmund strong law: it turns `Sₙ / n ^ (1 / p) → 0` into `|X n| ^ p / n → 0`.
+Marcinkiewicz–Zygmund strong law: it turns $`S_n / n^{1 / p} \to 0` into $`|X n|^p / n \to 0`.
 
 ## Main results
 
-* `TauCeti.tendsto_abs_sub_rpow_div_of_tendsto_div_rpow`: if `s n / n ^ (1 / p) → 0` with
-  `p > 0`, then `|s (n + 1) - s n| ^ p / n → 0`.
+* {forward}`TauCeti.tendsto_abs_sub_rpow_div_of_tendsto_div_rpow`: if $`s n / n^{1 / p} \to 0` with
+  $`p > 0`, then $`|s (n + 1) - s n|^p / n \to 0`.
 -/
 
 public section
@@ -29,8 +32,9 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- **Increments of a sequence negligible against `n ^ (1 / p)`.** For `p > 0`, if
-`s n / n ^ (1 / p) → 0`, then the increments of `s` satisfy `|s (n + 1) - s n| ^ p / n → 0`. -/
+/-- *Increments of a sequence negligible against $`n^{1 / p}`.* For $`p > 0`, if
+$`s n / n^{1 / p} \to 0`, then the increments of {lean}`s` satisfy $`|s (n + 1) - s n|^p / n \to 0`.
+-/
 theorem tendsto_abs_sub_rpow_div_of_tendsto_div_rpow {s : ℕ → ℝ} {p : ℝ} (hp : 0 < p)
     (h : Tendsto (fun n : ℕ ↦ s n / (n : ℝ) ^ (1 / p)) atTop (𝓝 0)) :
     Tendsto (fun n : ℕ ↦ |s (n + 1) - s n| ^ p / n) atTop (𝓝 0) := by

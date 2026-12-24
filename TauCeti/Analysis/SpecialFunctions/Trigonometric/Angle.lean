@@ -11,66 +11,75 @@ import Mathlib.Algebra.Field.Periodic
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normalising a real angle into `[0, 2π)`
+# Normalising a real angle into $`[0, 2\pi)`
 
-`Real.Angle` is `ℝ` modulo `2π`, and `toIcoMod Real.two_pi_pos 0` is the section of the quotient
-map picking the representative in `[0, 2π)`. Mathlib records one direction of the relationship
-between the two, as `Real.Angle.coe_toIcoMod`: normalising and then projecting to `Real.Angle`
-changes nothing.
+{name}`Real.Angle` is $`\mathbb{R}` modulo $`2\pi`, and {lean}`toIcoMod Real.two_pi_pos 0` is the
+section of the quotient map picking the representative in $`[0, 2\pi)`. Mathlib records one
+direction of the relationship between the two, as {name}`Real.Angle.coe_toIcoMod`: normalising and
+then projecting to {name}`Real.Angle` changes nothing.
 
-This file records that the section is *injective on angles* — the normalisations of two reals
-agree exactly when the reals agree in `Real.Angle`. That is the transport step behind any
-computation of a normalised angle: the identity is proved in `Real.Angle`, where `2π` is
+This file records that the section is _injective on angles_ — the normalisations of two reals
+agree exactly when the reals agree in {name}`Real.Angle`. That is the transport step behind any
+computation of a normalised angle: the identity is proved in {name}`Real.Angle`, where $`2\pi` is
 invisible, and then read back as an equality of representatives.
 
-It also records how the representative `Real.Angle.toReal ∈ (-π, π]` behaves on differences of
-angles of the same sign, the difference counterpart of Mathlib's `toReal_add_of_sign_eq_neg_sign`,
-and on sums of two angles that add up to a third angle plus `π`.
+It also records how the representative $`\operatorname{toReal} \in (-\pi, \pi]` behaves on
+differences of angles of the same sign, the difference counterpart of Mathlib's
+{name (full := Real.Angle.toReal_add_of_sign_eq_neg_sign)}`toReal_add_of_sign_eq_neg_sign`, and on
+sums of two angles that add up to a third angle plus $`\pi`.
 
-For integers `m ≠ 0` and `n`, the cosine of `2 n π / m` is one exactly when `m ∣ n`; this bounds
-the order of the rank-two rotations in the geometric representation of a Coxeter group.
+For integers $`m \ne 0` and $`n`, the cosine of $`2 n \pi / m` is one exactly when $`m \mid n`; this
+bounds the order of the rank-two rotations in the geometric representation of a Coxeter group.
 
-Finally, it records polar coordinates with the angle in an interval of length `2π`: they are
-injective on `(0, ∞) × [a, a + 2π)`, and each point of the plane has such a representation.
+Finally, it records polar coordinates with the angle in an interval of length $`2\pi`: they are
+injective on $`(0, \infty) \times [a, a + 2\pi)`, and each point of the plane has such a
+representation.
 
 ## Main results
 
-* `Real.injOn_cos_sin_Ico`, `Real.injOn_mul_cos_mul_sin`: `φ ↦ (cos φ, sin φ)` is injective on
-  an interval `[a, b)` with `b - a ≤ 2π`, and polar coordinates `(r, φ) ↦ (r cos φ, r sin φ)` are
-  injective on `(0, ∞) × [a, b)`.
-* `Real.exists_mem_Ico_sqrt_mul_cos_eq_and_sqrt_mul_sin_eq`: each point `(u, v)` of the plane is
-  `√(u² + v²) (cos φ, sin φ)` for some `φ ∈ [a, a + 2π)`.
-* `Real.mul_cos_ne_zero_or_mul_sin_ne_zero`: for `r ≠ 0`, `r cos φ` and `r sin φ` are not both
-  zero.
-* `Real.exists_int_eq_add_of_cos_sin_eq`: reals whose `cos` and `sin` at `2π` times them agree
-  differ by an integer.
-* `Real.cos_two_mul_pi_div_eq_one_iff_dvd`: for integers `m ≠ 0` and `n`,
-  `cos (2 n (π / m)) = 1` exactly when `m ∣ n`.
-* `Real.Angle.toIcoMod_eq_toIcoMod_iff_coe_eq`: two reals have the same `[0, 2π)` representative
-  exactly when they are equal in `Real.Angle`.
-* `AddCircle.coe_neg_pi`: the points `-π` and `π` of `AddCircle (2π)` agree.
-* `Real.Angle.toReal_sub_of_sign_eq`: for angles of the same sign, the subtracted one not `π`,
-  `toReal` of the difference is the difference of the `toReal`s.
-* `Real.Angle.sign_sub_pos_iff_toReal_lt_of_sign_eq`: for angles of the same nonzero sign, the
-  difference has positive sign exactly when the representatives increase.
-* `Real.Angle.toReal_add_toReal_eq_add_pi_or_eq_sub_pi`: if `θ₁ + θ₂ = θ + π`, then the sum of the
-  representatives of `θ₁` and `θ₂` is that of `θ` plus or minus `π`; the sign is `+` exactly when
-  this sum is positive (`Real.Angle.toReal_add_toReal_eq_add_pi_iff`) and `-` exactly when it is
-  nonpositive (`Real.Angle.toReal_add_toReal_eq_sub_pi_iff`).
-* `Real.Angle.eq_two_mul_of_abs_toReal_eq`: if `θ + α = β ∈ (0, 2π)` with `|θ| = α`, then
-  `β = 2α`.
+* {forward}`Real.injOn_cos_sin_Ico`, {forward}`Real.injOn_mul_cos_mul_sin`:
+  $`\varphi \mapsto (\cos \varphi, \sin \varphi)` is injective on an interval $`[a, b)` with
+  $`b - a \le 2\pi`, and polar coordinates $`(r, \varphi) \mapsto (r \cos \varphi, r \sin \varphi)`
+  are injective on $`(0, \infty) \times [a, b)`.
+* {forward}`Real.exists_mem_Ico_sqrt_mul_cos_eq_and_sqrt_mul_sin_eq`: each point $`(u, v)` of the
+  plane is $`\sqrt{u^2 + v^2} (\cos \varphi, \sin \varphi)` for some $`\varphi \in [a, a + 2\pi)`.
+* {forward}`Real.mul_cos_ne_zero_or_mul_sin_ne_zero`: for $`r \ne 0`, $`r \cos \varphi` and
+  $`r \sin \varphi` are not both zero.
+* {forward}`Real.exists_int_eq_add_of_cos_sin_eq`: reals whose $`\cos` and $`\sin` at $`2\pi` times
+  them agree differ by an integer.
+* {forward}`Real.cos_two_mul_pi_div_eq_one_iff_dvd`: for integers $`m \ne 0` and $`n`,
+  $`\cos (2 n (\pi / m)) = 1` exactly when $`m \mid n`.
+* {forward}`Real.Angle.toIcoMod_eq_toIcoMod_iff_coe_eq`: two reals have the same $`[0, 2\pi)`
+  representative exactly when they are equal in {name}`Real.Angle`.
+* {forward}`AddCircle.coe_neg_pi`: the points $`-\pi` and $`\pi` of
+  $`\operatorname{AddCircle}(2\pi)` agree.
+* {forward}`Real.Angle.toReal_sub_of_sign_eq`: for angles of the same sign, the subtracted one not
+  $`\pi`, {forward_lean (ns := Real.Angle)}`toReal` of the difference is the difference of the
+  {forward_lean (ns := Real.Angle)}`toReal`s.
+* {forward}`Real.Angle.sign_sub_pos_iff_toReal_lt_of_sign_eq`: for angles of the same nonzero sign,
+  the difference has positive sign exactly when the representatives increase.
+* {forward}`Real.Angle.toReal_add_toReal_eq_add_pi_or_eq_sub_pi`: if
+  $`\theta_1 + \theta_2 = \theta + \pi`, then the sum of the representatives of $`\theta_1` and
+  $`\theta_2` is that of $`\theta` plus or minus $`\pi`; the sign is $`+` exactly when this sum is
+  positive ({forward}`Real.Angle.toReal_add_toReal_eq_add_pi_iff`) and $`-` exactly when it is
+  nonpositive ({forward}`Real.Angle.toReal_add_toReal_eq_sub_pi_iff`).
+* {forward}`Real.Angle.eq_two_mul_of_abs_toReal_eq`: if $`\theta + \alpha = \beta \in (0, 2\pi)`
+  with $`|\theta| = \alpha`, then $`\beta = 2\alpha`.
 -/
 
 public section
 
-/-- **Equal angles are exactly equal normalisations.** Two reals agree in `Real.Angle` — that is,
-differ by an integer multiple of `2π` — exactly when their representatives in `[0, 2π)` agree,
-since the normalisation discards precisely such a multiple.
+/-- *Equal angles are exactly equal normalisations.* Two reals agree in {name}`Real.Angle` — that
+is, differ by an integer multiple of $`2\pi` — exactly when their representatives in $`[0, 2\pi)`
+agree, since the normalisation discards precisely such a multiple.
 
-The forward direction is Mathlib's `Real.Angle.coe_toIcoMod` applied on both sides; the reverse
-shifts one argument by the multiple and uses `toIcoMod_add_zsmul`. -/
+The forward direction is Mathlib's {name}`Real.Angle.coe_toIcoMod` applied on both sides; the
+reverse shifts one argument by the multiple and uses {name}`toIcoMod_add_zsmul`. -/
 theorem Real.Angle.toIcoMod_eq_toIcoMod_iff_coe_eq {x y : ℝ} :
     toIcoMod Real.two_pi_pos 0 x = toIcoMod Real.two_pi_pos 0 y ↔
       (x : Real.Angle) = (y : Real.Angle) := by
@@ -80,13 +89,13 @@ theorem Real.Angle.toIcoMod_eq_toIcoMod_iff_coe_eq {x y : ℝ} :
     have hshift : x = y + k • (2 * Real.pi) := by rw [zsmul_eq_mul]; linarith
     rw [hshift, toIcoMod_add_zsmul]
 
-/-- The points `-π` and `π` of the circle `AddCircle (2π)` agree: this is
-`AddCircle.coe_neg_period_div_two` for the period `2π`. -/
+/-- The points $`-\pi` and $`\pi` of the circle $`\operatorname{AddCircle}(2\pi)` agree: this is
+{name}`AddCircle.coe_neg_period_div_two` for the period $`2\pi`. -/
 theorem AddCircle.coe_neg_pi : ((-Real.pi : ℝ) : AddCircle (2 * Real.pi)) = (Real.pi : ℝ) := by
   simpa using AddCircle.coe_neg_period_div_two (2 * Real.pi)
 
 /-- The representative of a difference of two angles of the same sign is the difference of the
-representatives, provided the subtracted angle is not `π`. -/
+representatives, provided the subtracted angle is not $`\pi`. -/
 theorem Real.Angle.toReal_sub_of_sign_eq {θ ψ : Real.Angle} (hψ : ψ ≠ ↑Real.pi)
     (hs : θ.sign = ψ.sign) : (θ - ψ).toReal = θ.toReal - ψ.toReal := by
   have hψ' : -ψ ≠ ↑Real.pi := fun h ↦ hψ (by rw [← neg_neg ψ, h, Real.Angle.neg_coe_pi])
@@ -102,8 +111,8 @@ theorem Real.Angle.sign_sub_pos_iff_toReal_lt_of_sign_eq {θ ψ : Real.Angle}
     Real.Angle.toReal_sub_of_sign_eq (Real.Angle.sign_ne_zero_iff.1 h0).2 hs.symm, sign_eq_one_iff,
     sub_pos]
 
-/-- If two angles add up to a third one plus `π`, the sum of their representatives is the
-representative of the third angle plus `π` exactly when this sum is positive. -/
+/-- If two angles add up to a third one plus $`\pi`, the sum of their representatives is the
+representative of the third angle plus $`\pi` exactly when this sum is positive. -/
 theorem Real.Angle.toReal_add_toReal_eq_add_pi_iff {θ₁ θ₂ θ : Real.Angle}
     (h : θ₁ + θ₂ = θ + Real.pi) :
     θ₁.toReal + θ₂.toReal = θ.toReal + Real.pi ↔ 0 < θ₁.toReal + θ₂.toReal := by
@@ -113,8 +122,8 @@ theorem Real.Angle.toReal_add_toReal_eq_add_pi_iff {θ₁ θ₂ θ : Real.Angle}
     ⟨by linarith, by linarith [θ₁.toReal_le_pi, θ₂.toReal_le_pi]⟩]
   ring
 
-/-- If two angles add up to a third one plus `π`, the sum of their representatives is the
-representative of the third angle minus `π` exactly when this sum is nonpositive. -/
+/-- If two angles add up to a third one plus $`\pi`, the sum of their representatives is the
+representative of the third angle minus $`\pi` exactly when this sum is nonpositive. -/
 theorem Real.Angle.toReal_add_toReal_eq_sub_pi_iff {θ₁ θ₂ θ : Real.Angle}
     (h : θ₁ + θ₂ = θ + Real.pi) :
     θ₁.toReal + θ₂.toReal = θ.toReal - Real.pi ↔ θ₁.toReal + θ₂.toReal ≤ 0 := by
@@ -126,24 +135,26 @@ theorem Real.Angle.toReal_add_toReal_eq_sub_pi_iff {θ₁ θ₂ θ : Real.Angle}
     ⟨by linarith [θ₁.neg_pi_lt_toReal, θ₂.neg_pi_lt_toReal], by linarith⟩]
   ring
 
-/-- If two angles add up to a third one plus `π`, the sum of their representatives is the
-representative of the third angle plus `π` or minus `π`. -/
+/-- If two angles add up to a third one plus $`\pi`, the sum of their representatives is the
+representative of the third angle plus $`\pi` or minus $`\pi`. -/
 theorem Real.Angle.toReal_add_toReal_eq_add_pi_or_eq_sub_pi {θ₁ θ₂ θ : Real.Angle}
     (h : θ₁ + θ₂ = θ + Real.pi) :
     θ₁.toReal + θ₂.toReal = θ.toReal + Real.pi ∨ θ₁.toReal + θ₂.toReal = θ.toReal - Real.pi :=
   (lt_or_ge 0 (θ₁.toReal + θ₂.toReal)).imp (Real.Angle.toReal_add_toReal_eq_add_pi_iff h).2
     (Real.Angle.toReal_add_toReal_eq_sub_pi_iff h).2
 
-/-- If `cos` and `sin` agree at `2πa` and `2πb`, then `a` and `b` differ by an integer: this is
-Mathlib's `Real.Angle.cos_sin_inj` read through `Real.Angle.angle_eq_iff_two_pi_dvd_sub`. -/
+/-- If $`\cos` and $`\sin` agree at $`2\pi a` and $`2\pi b`, then {lean}`a` and {lean}`b` differ by
+an integer: this is Mathlib's {name}`Real.Angle.cos_sin_inj` read through
+{name}`Real.Angle.angle_eq_iff_two_pi_dvd_sub`. -/
 theorem Real.exists_int_eq_add_of_cos_sin_eq {a b : ℝ}
     (hc : Real.cos (2 * Real.pi * a) = Real.cos (2 * Real.pi * b))
     (hs : Real.sin (2 * Real.pi * a) = Real.sin (2 * Real.pi * b)) : ∃ n : ℤ, a = b + n := by
   obtain ⟨n, hn⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (Real.Angle.cos_sin_inj hc hs)
   exact ⟨n, mul_left_cancel₀ Real.two_pi_pos.ne' (by linarith)⟩
 
-/-- The cosine of `2 * n * (π / m)` is one, for an integer `m ≠ 0`, exactly when `m` divides `n`.
-So a rotation through the angle `2 π / m` has `n`-th power the identity exactly when `m ∣ n`. -/
+/-- The cosine of $`2 \cdot n \cdot (\pi / m)` is one, for an integer $`m \ne 0`, exactly when
+{lean}`m` divides {lean}`n`. So a rotation through the angle $`2 \pi / m` has {lean}`n`-th power the
+identity exactly when $`m \mid n`. -/
 theorem Real.cos_two_mul_pi_div_eq_one_iff_dvd {m n : ℤ} (hm : m ≠ 0) :
     Real.cos (2 * (n : ℝ) * (Real.pi / m)) = 1 ↔ m ∣ n := by
   have hm0 : (m : ℝ) ≠ 0 := Int.cast_ne_zero.2 hm
@@ -155,8 +166,9 @@ theorem Real.cos_two_mul_pi_div_eq_one_iff_dvd {m n : ℤ} (hm : m ≠ 0) :
   have hnj : (n : ℝ) = m * j := by rw [hjn]; field_simp
   exact_mod_cast hnj
 
-/-- If the oriented angles `θ` and `α` add up to `β ∈ (0, 2π)`, where `|θ| = α`,
-then `β = 2α`: the other possibility `θ = -α` would force `β` to be a multiple of `2π`. -/
+/-- If the oriented angles {lean}`θ` and {lean}`α` add up to $`\beta \in (0, 2\pi)`, where
+$`|\theta| = \alpha`, then $`\beta = 2\alpha`: the other possibility $`\theta = -\alpha` would force
+{lean}`β` to be a multiple of $`2\pi`. -/
 theorem Real.Angle.eq_two_mul_of_abs_toReal_eq {θ : Real.Angle} {α β : ℝ}
     (hθ : |θ.toReal| = α) (hβ : θ + α = β) (hβ₀ : 0 < β) (hβ2π : β < 2 * Real.pi) :
     β = 2 * α := by
@@ -175,8 +187,8 @@ theorem Real.Angle.eq_two_mul_of_abs_toReal_eq {θ : Real.Angle} {α β : ℝ}
   linarith [(AddCircle.coe_eq_coe_iff_of_mem_Ioc (p := 2 * Real.pi) (a := 0) (x := α + α)
     (y := β) ⟨lt_of_le_of_ne (by linarith) h0.symm, by linarith⟩ ⟨hβ₀, by linarith⟩).1 hsum]
 
-/-- The map `φ ↦ (cos φ, sin φ)` is injective on each interval `[a, b)` of length at most
-`2π`. -/
+/-- The map $`\varphi \mapsto (\cos \varphi, \sin \varphi)` is injective on each interval $`[a, b)`
+of length at most $`2\pi`. -/
 theorem Real.injOn_cos_sin_Ico {a b : ℝ} (hab : b - a ≤ 2 * Real.pi) :
     Set.InjOn (fun φ ↦ (Real.cos φ, Real.sin φ)) (Set.Ico a b) := by
   intro φ hφ ψ hψ h
@@ -185,8 +197,8 @@ theorem Real.injOn_cos_sin_Ico {a b : ℝ} (hab : b - a ≤ 2 * Real.pi) :
   exact (AddCircle.coe_eq_coe_iff_of_mem_Ico (p := 2 * Real.pi) (a := a)
     ⟨hφ.1, by linarith [hφ.2]⟩ ⟨hψ.1, by linarith [hψ.2]⟩).1 (Real.Angle.cos_sin_inj h.1 h.2)
 
-/-- Polar coordinates `(r, φ) ↦ (r cos φ, r sin φ)` are injective on `(0, ∞) × [a, b)` for each
-interval `[a, b)` of length at most `2π`. -/
+/-- Polar coordinates $`(r, \varphi) \mapsto (r \cos \varphi, r \sin \varphi)` are injective on
+$`(0, \infty) \times [a, b)` for each interval $`[a, b)` of length at most $`2\pi`. -/
 theorem Real.injOn_mul_cos_mul_sin {a b : ℝ} (hab : b - a ≤ 2 * Real.pi) :
     Set.InjOn (fun p : ℝ × ℝ ↦ (p.1 * Real.cos p.2, p.1 * Real.sin p.2))
       (Set.Ioi 0 ×ˢ Set.Ico a b) := by
@@ -201,8 +213,9 @@ theorem Real.injOn_mul_cos_mul_sin {a b : ℝ} (hab : b - a ≤ 2 * Real.pi) :
   exact ⟨rfl, injOn_cos_sin_Ico hab hφ hφ'
     (Prod.ext (mul_left_cancel₀ hr0 h0) (mul_left_cancel₀ hr0 h1))⟩
 
-/-- Polar form with the angle in `[a, a + 2π)`: for all reals `a`, `u` and `v` there is
-`φ ∈ [a, a + 2π)` with `√(u ^ 2 + v ^ 2) * cos φ = u` and `√(u ^ 2 + v ^ 2) * sin φ = v`. -/
+/-- Polar form with the angle in $`[a, a + 2\pi)`: for all reals {lean}`a`, {lean}`u` and {lean}`v`
+there is $`\varphi \in [a, a + 2\pi)` with $`\sqrt{u^2 + v^2} \cdot \cos \varphi = u` and
+$`\sqrt{u^2 + v^2} \cdot \sin \varphi = v`. -/
 theorem Real.exists_mem_Ico_sqrt_mul_cos_eq_and_sqrt_mul_sin_eq (a u v : ℝ) :
     ∃ φ ∈ Set.Ico a (a + 2 * Real.pi),
       √(u ^ 2 + v ^ 2) * Real.cos φ = u ∧ √(u ^ 2 + v ^ 2) * Real.sin φ = v := by
@@ -216,7 +229,7 @@ theorem Real.exists_mem_Ico_sqrt_mul_cos_eq_and_sqrt_mul_sin_eq (a u v : ℝ) :
   · rw [← hnorm, ← h.1, Complex.norm_mul_cos_arg]
   · rw [← hnorm, ← h.2, Complex.norm_mul_sin_arg]
 
-/-- If `r ≠ 0`, then `r cos φ` and `r sin φ` are not both zero. -/
+/-- If $`r \ne 0`, then $`r \cos \varphi` and $`r \sin \varphi` are not both zero. -/
 theorem Real.mul_cos_ne_zero_or_mul_sin_ne_zero {r : ℝ} (hr : r ≠ 0) (φ : ℝ) :
     r * Real.cos φ ≠ 0 ∨ r * Real.sin φ ≠ 0 := by
   by_contra! h

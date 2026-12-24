@@ -10,51 +10,55 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Algebra.Module.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The five-term relation for the Bloch–Wigner function
 
-The Bloch–Wigner function `D` satisfies the five-term relation exactly, on all of `ℂ`, with no
-branch corrections. This is the property that lets `D` descend to a linear map on the pre-Bloch
-group, spanned by symbols `[z]` modulo five-term relations, and makes it the regulator of
+The Bloch–Wigner function $`D` satisfies the five-term relation exactly, on all of $`\mathbb{C}`,
+with no branch corrections. This is the property that lets $`D` descend to a linear map on the
+pre-Bloch group, spanned by symbols $`[z]` modulo five-term relations, and makes it the regulator of
 weight two. We prove three equivalent forms:
 
-* the **cyclic form**: for all `x, y`,
-  `D(x) + D(y) + D((1 - x) / (1 - x y)) + D(1 - x y) + D((1 - y) / (1 - x y)) = 0`;
-* the **alternating form**: for `x, y ≠ 0`,
-  `D(x) - D(y) + D(y / x) - D((1 - x⁻¹) / (1 - y⁻¹)) + D((1 - x) / (1 - y)) = 0`,
-  whose left side is the alternating sum of `D` at the cross-ratios of the four-point
-  subconfigurations of `∞, 0, 1, x, y`;
-* **Abel's form**: for all `x, y`,
-  `D(x y / ((1 - x)(1 - y))) = D(y / (1 - x)) + D(x / (1 - y)) - D(x) - D(y)`.
+* the *cyclic form*: for all $`x, y`,
+  $`D(x) + D(y) + D((1 - x) / (1 - x y)) + D(1 - x y) + D((1 - y) / (1 - x y)) = 0`;
+* the *alternating form*: for $`x, y \ne 0`,
+  $`D(x) - D(y) + D(y / x) - D((1 - x^{-1}) / (1 - y^{-1})) + D((1 - x) / (1 - y)) = 0`,
+  whose left side is the alternating sum of $`D` at the cross-ratios of the four-point
+  subconfigurations of $`\infty, 0, 1, x, y`;
+* *Abel's form*: for all $`x, y`,
+  $`D(x y / ((1 - x)(1 - y))) = D(y / (1 - x)) + D(x / (1 - y)) - D(x) - D(y)`.
 
-With Lean's convention `a / 0 = 0` the hypotheses are exactly what each statement needs: in the
-alternating form at `x = 0` the left side becomes `D(y)`, nonzero off the real axis.
+With Lean's convention $`a / 0 = 0` the hypotheses are exactly what each statement needs: in the
+alternating form at $`x = 0` the left side becomes $`D(y)`, nonzero off the real axis.
 
 ## Main results
 
-* `TauCeti.Polylog.blochWigner_fiveTerm_cyclic`: the cyclic form.
-* `TauCeti.Polylog.blochWigner_fiveTerm`: the alternating form.
-* `TauCeti.Polylog.blochWigner_abel`: Abel's form.
+* {forward}`TauCeti.Polylog.blochWigner_fiveTerm_cyclic`: the cyclic form.
+* {forward}`TauCeti.Polylog.blochWigner_fiveTerm`: the alternating form.
+* {forward}`TauCeti.Polylog.blochWigner_abel`: Abel's form.
 
 ## Implementation notes
 
-The five arguments `z₁ = x`, `z₂ = (1 - x) / (1 - x y)`, `z₃ = (1 - y) / (1 - x y)`, `z₄ = y`,
-`z₅ = 1 - x y` of the cyclic form satisfy `1 - zₙ = zₙ₋₁ zₙ₊₁` (indices mod `5`). Since
-`dD = Im ((log |z| / (z - 1) - log |1 - z| / z) dz)` off `{0, 1}`
-(`TauCeti.Polylog.hasFDerivAt_blochWigner`), the differentials of the five terms are the
-imaginary parts of the forms `log |zₙ| (d zₙ₋₁ / zₙ₋₁ + d zₙ₊₁ / zₙ₊₁) -
-(log |zₙ₋₁| + log |zₙ₊₁|) d zₙ / zₙ`, whose sum over `n` cancels. For fixed `y ∉ {0, 1}` the sum
-is therefore locally constant in `x` on `ℂ \ {0, 1, y⁻¹}`, which is connected; by continuity of
-`D` (`TauCeti.Polylog.continuous_blochWigner`) its value is its value at `x = 0`, namely
-`D(y) + D(1 - y) = 0`. The other two forms follow from the cyclic one by the sixfold symmetry
-of `D`.
+The five arguments $`z_1 = x`, $`z_2 = (1 - x) / (1 - x y)`, $`z_3 = (1 - y) / (1 - x y)`,
+$`z_4 = y`, $`z_5 = 1 - x y` of the cyclic form satisfy $`1 - z_n = z_{n-1} z_{n+1}` (indices mod
+$`5`). Since $`dD = \operatorname{Im}((\log |z| / (z - 1) - \log |1 - z| / z)\, dz)` off $`\{0, 1\}`
+({name}`TauCeti.Polylog.hasFDerivAt_blochWigner`), the differentials of the five terms are the
+imaginary parts of the forms
+$`\log |z_n| (d z_{n-1} / z_{n-1} + d z_{n+1} / z_{n+1}) - (\log |z_{n-1}| + \log |z_{n+1}|)\, d z_n / z_n`,
+whose sum over $`n` cancels. For fixed $`y \notin \{0, 1\}` the sum is therefore locally constant in
+$`x` on $`\mathbb{C} \setminus \{0, 1, y^{-1}\}`, which is connected; by continuity of $`D`
+({name}`TauCeti.Polylog.continuous_blochWigner`) its value is its value at $`x = 0`, namely
+$`D(y) + D(1 - y) = 0`. The other two forms follow from the cyclic one by the sixfold symmetry of
+$`D`.
 
 ## References
 
-* Don Zagier, *The dilogarithm function*, in Frontiers in Number Theory, Physics, and
+* Don Zagier, _The dilogarithm function_, in Frontiers in Number Theory, Physics, and
   Geometry II (2007), Part I, §2, p. 9, and §3, (4), p. 11.
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762, Astérisque 216 (1993),
   §4.1, (32) and (34), pp. 59–60.
 -/
 
@@ -65,13 +69,14 @@ open scoped Topology
 
 namespace TauCeti.Polylog
 
-/-- The cyclic five-term sum as a function of `x`, for fixed `y`. -/
+/-- The cyclic five-term sum as a function of {lean}`x`, for fixed {lean}`y`. -/
 private noncomputable def cyclicSum (y x : ℂ) : ℝ :=
   blochWigner x + blochWigner y + blochWigner ((1 - x) / (1 - x * y)) +
     blochWigner (1 - x * y) + blochWigner ((1 - y) / (1 - x * y))
 
-/-- The complex coefficient of the differential of the cyclic five-term sum in `x` vanishes:
-the terms `log |zₙ| (d zₙ₋₁ / zₙ₋₁ + d zₙ₊₁ / zₙ₊₁) - (log |zₙ₋₁| + log |zₙ₊₁|) d zₙ / zₙ`
+/-- The complex coefficient of the differential of the cyclic five-term sum in {lean}`x` vanishes:
+the terms
+$`\log |z_n| (d z_{n-1} / z_{n-1} + d z_{n+1} / z_{n+1}) - (\log |z_{n-1}| + \log |z_{n+1}|) d z_n / z_n`
 cancel in pairs. -/
 private lemma cyclicSum_coeff_eq_zero {x y : ℂ} (hy₀ : y ≠ 0) (hy₁ : y ≠ 1) (hx₀ : x ≠ 0)
     (hx₁ : x ≠ 1) (hxy : 1 - x * y ≠ 0) :
@@ -105,7 +110,9 @@ private lemma cyclicSum_coeff_eq_zero {x y : ℂ} (hy₀ : y ≠ 0) (hy₁ : y �
   field_simp
   ring
 
-/-- For `y ∉ {0, 1}` the cyclic five-term sum has zero differential in `x` off `{0, 1, y⁻¹}`. -/
+/-- For $`y \notin \{0, 1\}` the cyclic five-term sum has zero differential in {lean}`x` off
+{lean}`({0, 1, y⁻¹} : Set ℂ)`.
+-/
 private lemma hasFDerivAt_cyclicSum {x y : ℂ} (hy₀ : y ≠ 0) (hy₁ : y ≠ 1) (hx₀ : x ≠ 0)
     (hx₁ : x ≠ 1) (hxy : 1 - x * y ≠ 0) : HasFDerivAt (cyclicSum y) (0 : ℂ →L[ℝ] ℝ) x := by
   have hx₁' : 1 - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hx₁)
@@ -149,7 +156,8 @@ private lemma hasFDerivAt_cyclicSum {x y : ℂ} (hy₀ : y ≠ 0) (hy₁ : y ≠
   simp at hv ⊢
   linear_combination hv
 
-/-- For `y ∉ {0, 1}` the cyclic five-term sum vanishes at every `x` with `x y ≠ 1`. -/
+/-- For $`y \notin \{0, 1\}` the cyclic five-term sum vanishes at every {lean}`x` with $`x y \ne 1`.
+-/
 private lemma cyclicSum_eq_zero {x y : ℂ} (hy₀ : y ≠ 0) (hy₁ : y ≠ 1) (hxy : 1 - x * y ≠ 0) :
     cyclicSum y x = 0 := by
   set B : Set ℂ := {0, 1, y⁻¹}
@@ -178,9 +186,9 @@ private lemma cyclicSum_eq_zero {x y : ℂ} (hy₀ : y ≠ 0) (hy₁ : y ≠ 1) 
   · simp only [B, mem_compl_iff, mem_insert_iff, mem_singleton_iff, not_or] at hw
     exact fun h ↦ hw.2.2 (eq_inv_of_mul_eq_one_left (by linear_combination -h))
 
-/-- **The five-term relation for the Bloch–Wigner function**, cyclic form: for all `x, y`,
-`D(x) + D(y) + D((1 - x) / (1 - x y)) + D(1 - x y) + D((1 - y) / (1 - x y)) = 0`. On the curve
-`x y = 1`, where `1 - x y = 0`, the identity reduces to `D(x) + D(x⁻¹) = 0`. -/
+/-- *The five-term relation for the Bloch–Wigner function*, cyclic form: for all $`x, y`,
+$`D(x) + D(y) + D((1 - x) / (1 - x y)) + D(1 - x y) + D((1 - y) / (1 - x y)) = 0`. On the curve
+$`x y = 1`, where $`1 - x y = 0`, the identity reduces to $`D(x) + D(x^{-1}) = 0`. -/
 theorem blochWigner_fiveTerm_cyclic (x y : ℂ) :
     blochWigner x + blochWigner y + blochWigner ((1 - x) / (1 - x * y)) +
       blochWigner (1 - x * y) + blochWigner ((1 - y) / (1 - x * y)) = 0 := by
@@ -195,10 +203,10 @@ theorem blochWigner_fiveTerm_cyclic (x y : ℂ) :
     simp [div_self hx]
   exact cyclicSum_eq_zero hy₀ hy₁ hxy'
 
-/-- **The five-term relation for the Bloch–Wigner function**, alternating form: for `x, y ≠ 0`,
-`D(x) - D(y) + D(y / x) - D((1 - x⁻¹) / (1 - y⁻¹)) + D((1 - x) / (1 - y)) = 0`. Its left side is
-the alternating sum of `D` at the cross-ratios of the four-point subconfigurations of
-`∞, 0, 1, x, y`, two of whose terms are written through `D(1 / z) = -D(z)`. -/
+/-- *The five-term relation for the Bloch–Wigner function*, alternating form: for $`x, y \ne 0`,
+$`D(x) - D(y) + D(y / x) - D((1 - x^{-1}) / (1 - y^{-1})) + D((1 - x) / (1 - y)) = 0`. Its left side
+is the alternating sum of $`D` at the cross-ratios of the four-point subconfigurations of
+$`\infty, 0, 1, x, y`, two of whose terms are written through $`D(1 / z) = -D(z)`. -/
 theorem blochWigner_fiveTerm {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
     blochWigner x - blochWigner y + blochWigner (y / x) -
       blochWigner ((1 - x⁻¹) / (1 - y⁻¹)) + blochWigner ((1 - x) / (1 - y)) = 0 := by
@@ -212,8 +220,8 @@ theorem blochWigner_fiveTerm {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
   rw [mul_div_cancel₀ _ hx, blochWigner_one_sub, e, blochWigner_one_sub] at h
   linarith
 
-/-- **Abel's five-term relation for the Bloch–Wigner function**: for all `x, y`,
-`D(x y / ((1 - x)(1 - y))) = D(y / (1 - x)) + D(x / (1 - y)) - D(x) - D(y)`. -/
+/-- *Abel's five-term relation for the Bloch–Wigner function*: for all $`x, y`,
+$`D(x y / ((1 - x)(1 - y))) = D(y / (1 - x)) + D(x / (1 - y)) - D(x) - D(y)`. -/
 theorem blochWigner_abel (x y : ℂ) :
     blochWigner (x * y / ((1 - x) * (1 - y))) =
       blochWigner (y / (1 - x)) + blochWigner (x / (1 - y)) - blochWigner x -

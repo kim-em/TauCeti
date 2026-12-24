@@ -19,178 +19,209 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal complex powers: scaling, sector inversion, and estimates
 
 Principal complex powers split across finite products of nonnegative reals (iterating
-`Complex.ofReal_mul_cpow`), and across products whose arguments add in the principal range.
+{name}`Complex.ofReal_mul_cpow`), and across products whose arguments add in the principal range.
 
-Taking the principal power `u ^ (r⁻¹ : ℝ)` of a nonzero `u` divides its argument by `r`, so
-raising the result back to the power `r` returns `u` — but only as long as the intermediate
-argument stays inside the principal range `(-π, π]`, which is where `Complex.cpow_mul` may be
-applied.  For a positive real exponent `r` that range is reached exactly on the sector
-`-(r * π) < arg u ≤ r * π`.
+Taking the principal power $`u^{r^{-1} : \mathbb{R}}` of a nonzero $`u` divides its argument by
+$`r`, so raising the result back to the power $`r` returns $`u` — but only as long as the
+intermediate argument stays inside the principal range $`(-\pi, \pi]`, which is where
+{name}`Complex.cpow_mul` may be applied. For a positive real exponent $`r` that range is reached
+exactly on the sector $`-(r \cdot \pi) < \arg u \le r \cdot \pi`.
 
-Rescaling the principal `k`-th root, `z ↦ c * (z / z₀) ^ (k⁻¹ : ℂ)`, gives a `k`-th root
-function that is complex differentiable at a nonzero `z₀` and takes there any prescribed `k`-th
-root `c` of `z₀`, since `z / z₀` stays in the slit plane near `z₀`.
+Rescaling the principal $`k`-th root, $`z \mapsto c \cdot (z / z_0)^{k^{-1} : \mathbb{C}}`, gives a
+$`k`-th root function that is complex differentiable at a nonzero $`z_0` and takes there any
+prescribed $`k`-th root $`c` of $`z_0`, since $`z / z_0` stays in the slit plane near $`z_0`.
 
 The Taylor coefficients at zero of finite products of principal powers are computed in
-`TauCeti.Analysis.SpecialFunctions.Pow.Complex.ProductTaylor`.
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Pow.Complex.ProductTaylor`.
 
-For a nonpositive real exponent `r`, the principal power `(t + x) ^ r` of a translate of `x` along
-the positive real axis is `O(t ^ r)` for `t > 0` when `x ∈ slitPlane ∪ {0}`, and bounded for
-`t ≥ 0` when `x ∈ slitPlane`; in the latter case it is `O((1 + t) ^ r)` for `t ≥ 0`, for a real
-exponent `r` of either sign. More generally, for `z ∈ slitPlane`, `t ≥ 0`,
-and any complex exponent `s` (with no sign restriction on `s.re`), `‖((t : ℂ) + w) ^ s‖` is bounded
-above by `C * (1 + t) ^ s.re` (with `C > 0`) locally uniformly in `w` near `z`, and
-`‖((t : ℂ) + z) ^ s‖` is bounded below by `c * (1 + t) ^ s.re` (with `c > 0`) at each fixed
-`z ∈ slitPlane`. These bounds control the integrands and parametric derivatives of improper
-integrals such as Carlson's elliptic integrals along `(0, ∞)`.
+For a nonpositive real exponent $`r`, the principal power $`(t + x)^r` of a translate of $`x` along
+the positive real axis is $`O(t^r)` for $`t > 0` when
+{forward_lean (ns := Complex)}`x ∈ slitPlane ∪ {0}`, and bounded for $`t \ge 0` when
+{forward_lean (ns := Complex)}`x ∈ slitPlane`; in the latter case it is $`O((1 + t)^r)` for
+$`t \ge 0`, for a real exponent $`r` of either sign. More generally, for
+{forward_lean (ns := Complex)}`z ∈ slitPlane`, $`t \ge 0`, and any complex exponent $`s` (with no
+sign restriction on $`\operatorname{Re} s`), $`\|((t : \mathbb{C}) + w)^s\|` is bounded above by
+$`C (1 + t)^{\operatorname{Re} s}` (with $`C > 0`) locally uniformly in $`w` near $`z`, and
+$`\|((t : \mathbb{C}) + z)^s\|` is bounded below by $`c (1 + t)^{\operatorname{Re} s}` (with
+$`c > 0`) at each fixed {forward_lean (ns := Complex)}`z ∈ slitPlane`. These bounds control the
+integrands and parametric derivatives of improper integrals such as Carlson's elliptic integrals
+along $`(0, \infty)`.
 
 ## Main results
 
-* `Multiset.prod_map_cpow_sub` -- a product of `w ^ (x - c)` over a multiset `a` equals
-  `w ^ (a.sum - a.card * c)` for `w ≠ 0`.
-* `TauCeti.arg_cpow_of_arg_mul_mem_Ioc` -- the argument of a real principal power when its
+* {forward}`Multiset.prod_map_cpow_sub` -- a product of $`w^{x - c}` over a multiset $`a` equals
+  $`w^{\operatorname{sum}(a) - \operatorname{card}(a) \cdot c}` for $`w \ne 0`.
+* {forward}`TauCeti.arg_cpow_of_arg_mul_mem_Ioc` -- the argument of a real principal power when its
   phase stays in the principal range, including at zero.
-* `TauCeti.ofReal_mul_cpow_cpow_of_arg_mul_mem_Ioc` -- separate a nonnegative real scaling and
-  composed principal powers under the same phase condition.
-* `TauCeti.div_ofReal_cpow` -- a principal power splits across division by a nonnegative real.
-* `TauCeti.ofReal_prod_cpow` -- a principal power splits across a finite product of nonnegative
-  reals.
-* `TauCeti.mul_cpow_of_re_pos` -- a principal power splits across a product of two numbers in the
-  open right half-plane, a special case of Mathlib's `Complex.mul_cpow`.
-* `TauCeti.div_cpow_of_arg_div_add_arg_mem` -- a principal power splits across a quotient
-  `x / y` when the arguments of `x / y` and `y` add in the principal range.
-* `TauCeti.ofReal_pow_cpow` -- a principal power of a natural power of a nonnegative real
+* {forward}`TauCeti.ofReal_mul_cpow_cpow_of_arg_mul_mem_Ioc` -- separate a nonnegative real scaling
+  and composed principal powers under the same phase condition.
+* {forward}`TauCeti.div_ofReal_cpow` -- a principal power splits across division by a nonnegative
+  real.
+* {forward}`TauCeti.ofReal_prod_cpow` -- a principal power splits across a finite product of
+  nonnegative reals.
+* {forward}`TauCeti.mul_cpow_of_re_pos` -- a principal power splits across a product of two numbers
+  in the open right half-plane, a special case of Mathlib's {name}`Complex.mul_cpow`.
+* {forward}`TauCeti.div_cpow_of_arg_div_add_arg_mem` -- a principal power splits across a quotient
+  $`x / y` when the arguments of $`x / y` and $`y` add in the principal range.
+* {forward}`TauCeti.ofReal_pow_cpow` -- a principal power of a natural power of a nonnegative real
   multiplies the exponents.
-* `TauCeti.ofReal_cpow_conj` -- a principal power of a nonnegative real commutes with complex
-  conjugation of the exponent; `TauCeti.ofNat_cpow_conj` is its case of a numeral base.
-* `TauCeti.cpow_sum` -- a principal power of a finite sum splits into a product for a nonzero
-  complex base.
-* `TauCeti.ofReal_exp_cpow` -- a principal power of a positive real exponential is an exponential.
-* `TauCeti.exp_cpow` -- the same for `exp z` with `z` a complex number whose imaginary part lies
-  in `(-π, π]`.
-* `TauCeti.ofReal_exp_cpow_smul` -- its action on a vector is the real scalar `exp (a x)`.
-* `TauCeti.ofReal_cpow_mul_ofReal_inv_cpow` -- the powers `x ^ c` and `x⁻¹ ^ c` of a positive real
-  cancel.
-* `TauCeti.natCast_cpow_ofReal_mul` -- the power `n ^ (c s)` of a positive integer is the
-  exponential of `(c log n) s`.
-* `TauCeti.natCast_cpow_ofReal` -- at a real exponent `x`, the power `n ^ x` of a natural number
-  is the real power `(n : ℝ) ^ x`.
-* `TauCeti.exists_cpow_neg_eq_of_ne_zero` -- for `0 < q ≠ 1`, every `u ≠ 0` is some `q ^ (-s)`.
-* `TauCeti.cpow_inv_cpow_of_arg_mem_Ioc` -- raising an inverse principal power recovers its
+* {forward}`TauCeti.ofReal_cpow_conj` -- a principal power of a nonnegative real commutes with
+  complex conjugation of the exponent; {forward}`TauCeti.ofNat_cpow_conj` is its case of a numeral
+  base.
+* {forward}`TauCeti.cpow_sum` -- a principal power of a finite sum splits into a product for a
+  nonzero complex base.
+* {forward}`TauCeti.ofReal_exp_cpow` -- a principal power of a positive real exponential is an
+  exponential.
+* {forward}`TauCeti.exp_cpow` -- the same for $`\exp z` with $`z` a complex number whose imaginary
+  part lies in $`(-\pi, \pi]`.
+* {forward}`TauCeti.ofReal_exp_cpow_smul` -- its action on a vector is the real scalar
+  $`\exp(a(x))`.
+* {forward}`TauCeti.ofReal_cpow_mul_ofReal_inv_cpow` -- the powers $`x^c` and $`{x^{-1}}^c` of a
+  positive real cancel.
+* {forward}`TauCeti.natCast_cpow_ofReal_mul` -- the power $`n^{c s}` of a positive integer is the
+  exponential of $`(c \log n) s`.
+* {forward}`TauCeti.natCast_cpow_ofReal` -- at a real exponent $`x`, the power $`n^x` of a natural
+  number is the real power $`(n : \mathbb{R})^x`.
+* {forward}`TauCeti.exists_cpow_neg_eq_of_ne_zero` -- for $`0 < q \ne 1`, every $`u \ne 0` is some
+  $`q^{-s}`.
+* {forward}`TauCeti.cpow_inv_cpow_of_arg_mem_Ioc` -- raising an inverse principal power recovers its
   base on a suitable sector.
-* `TauCeti.exists_analyticAt_pow_eq` -- near a nonzero point, a prescribed `k`-th root
-  extends to a `k`-th root function analytic at that point.
-* `TauCeti.cpow_mul_inv`, `TauCeti.cpow_add_one'` -- multiplying a principal power by `w⁻¹` or `w`
-  lowers or raises the exponent by one, including at the base `0`.
-* `TauCeti.cpow_add_one_of_ne_zero` -- `w ^ (s + 1) = w ^ s * w` for every exponent at a nonzero
-  base `w`.
-* `TauCeti.hasDerivAt_sub_div_sub_cpow` -- the derivative of `w ↦ ((w - α) / (w - γ)) ^ a` where
-  the quotient lies in the slit plane.
-* `TauCeti.hasDerivAt_one_sub_mul_cpow`, `TauCeti.deriv_deriv_one_sub_mul_cpow` -- the first and
-  second derivatives of `y ↦ (1 - κ y) ^ μ` where `1 - κ y` lies in the slit plane.
-* `TauCeti.hasDerivAt_factorial_mul_choose_mul_cpow` -- the derivatives of `x ↦ x ^ α` at
-  `x ≠ 0`: `i! C(α, i) x ^ (α - i)` has derivative `(i + 1)! C(α, i + 1) x ^ (α - (i + 1))`.
-* `TauCeti.exists_norm_ofReal_add_cpow_le_mul_rpow`, `TauCeti.exists_norm_ofReal_add_cpow_le`,
-  `TauCeti.exists_norm_ofReal_add_cpow_le_mul_one_add_rpow` -- bounds on `(t + x) ^ r` for
-  real `r` along the positive real axis; only the last allows `r > 0`.
-* `TauCeti.exists_mem_nhds_norm_ofReal_add_cpow_le_mul_one_add_rpow`,
-  `TauCeti.exists_pos_mul_one_add_rpow_le_norm_ofReal_add_cpow` -- locally uniform upper and
-  pointwise lower bounds comparing `‖((t : ℂ) + w) ^ s‖` with `(1 + t) ^ s.re` for `w` near
-  `z ∈ slitPlane`, `t ≥ 0`, and arbitrary `s : ℂ`.
-* `TauCeti.exists_ball_slitPlane_cpow_le` -- locally uniform bounds on `w ^ (σ + i y)` and its
-  `w`-derivative in `|y|` with exponential rate strictly below `π` around `w₀ ∈ slitPlane`.
-* `TauCeti.exists_norm_cpow_strip_le` -- for `u ≠ 0` and `x` in a compact interval,
-  `‖u ^ (x + i T)‖ ≤ C exp (|arg u| |T|)`.
-* `TauCeti.continuousOn_ofReal_add_cpow`, `TauCeti.continuousOn_ofReal_add_cpow_Ici`,
-  `TauCeti.continuous_ofReal_add_cpow_of_re_pos` -- continuity of `t ↦ (t + x) ^ s` on
-  `(0, ∞)`, on `[0, ∞)`, and everywhere when `0 < s.re`.
-* `TauCeti.ofReal_cpow_mul_inv_mul_inv_cpow` -- for `a > 0` and `w` off the negative real axis,
-  `a ^ s * (a⁻¹ * w⁻¹) ^ s = w ^ (-s)`.
-* `Complex.cpow_neg_mul_div_ofReal_cpow_add` -- cancel a principal power against a shifted
+* {forward}`TauCeti.exists_analyticAt_pow_eq` -- near a nonzero point, a prescribed $`k`-th root
+  extends to a $`k`-th root function analytic at that point.
+* {forward}`TauCeti.cpow_mul_inv`, {forward}`TauCeti.cpow_add_one'` -- multiplying a principal power
+  by $`w^{-1}` or $`w` lowers or raises the exponent by one, including at the base $`0`.
+* {forward}`TauCeti.cpow_add_one_of_ne_zero` -- $`w^{s + 1} = w^s \cdot w` for every exponent at a
+  nonzero base $`w`.
+* {forward}`TauCeti.hasDerivAt_sub_div_sub_cpow` -- the derivative of
+  $`w \mapsto ((w - \alpha) / (w - \gamma))^a` where the quotient lies in the slit plane.
+* {forward}`TauCeti.hasDerivAt_one_sub_mul_cpow`, {forward}`TauCeti.deriv_deriv_one_sub_mul_cpow` --
+  the first and second derivatives of $`y \mapsto (1 - \kappa y)^{\mu}` where $`1 - \kappa y` lies
+  in the slit plane.
+* {forward}`TauCeti.hasDerivAt_factorial_mul_choose_mul_cpow` -- the derivatives of
+  $`x \mapsto x^{\alpha}` at $`x \ne 0`: $`i! C(\alpha, i) x^{\alpha - i}` has derivative
+  $`(i + 1)! C(\alpha, i + 1) x^{\alpha - (i + 1)}`.
+* {forward}`TauCeti.exists_norm_ofReal_add_cpow_le_mul_rpow`,
+  {forward}`TauCeti.exists_norm_ofReal_add_cpow_le`,
+  {forward}`TauCeti.exists_norm_ofReal_add_cpow_le_mul_one_add_rpow` -- bounds on $`(t + x)^r` for
+  real $`r` along the positive real axis; only the last allows $`r > 0`.
+* {forward}`TauCeti.exists_mem_nhds_norm_ofReal_add_cpow_le_mul_one_add_rpow`,
+  {forward}`TauCeti.exists_pos_mul_one_add_rpow_le_norm_ofReal_add_cpow` -- locally uniform upper
+  and pointwise lower bounds comparing $`\|((t : \mathbb{C}) + w)^s\|` with
+  $`(1 + t)^{\operatorname{Re} s}` for $`w` near {forward_lean (ns := Complex)}`z ∈ slitPlane`,
+  $`t \ge 0`, and arbitrary $`s : \mathbb{C}`.
+* {forward}`TauCeti.exists_ball_slitPlane_cpow_le` -- locally uniform bounds on $`w^{\sigma + i y}`
+  and its $`w`-derivative in $`|y|` with exponential rate strictly below $`\pi` around
+  {forward_lean (ns := Complex)}`w₀ ∈ slitPlane`.
+* {forward}`TauCeti.exists_norm_cpow_strip_le` -- for $`u \ne 0` and $`x` in a compact interval,
+  $`\|u^{x + i T}\| \le C \exp(|\arg u| \, |T|)`.
+* {forward}`TauCeti.continuousOn_ofReal_add_cpow`,
+  {forward}`TauCeti.continuousOn_ofReal_add_cpow_Ici`,
+  {forward}`TauCeti.continuous_ofReal_add_cpow_of_re_pos` -- continuity of $`t \mapsto (t + x)^s` on
+  $`(0, \infty)`, on $`[0, \infty)`, and everywhere when $`0 < \operatorname{Re} s`.
+* {forward}`TauCeti.ofReal_cpow_mul_inv_mul_inv_cpow` -- for $`a > 0` and $`w` off the negative real
+  axis, $`a^s \cdot (a^{-1} \cdot w^{-1})^s = w^{-s}`.
+* {forward}`Complex.cpow_neg_mul_div_ofReal_cpow_add` -- cancel a principal power against a shifted
   power scaled by a nonnegative real, including at zero when the shift is nonzero.
-* `Complex.normSq_rpow` -- `normSq z ^ σ = ‖z‖ ^ (2 σ)`.
-* `Complex.mul_cpow_sub_one` -- `x * x ^ (s - 1) = x ^ s` for `x ≠ 0`.
-* `Complex.exp_log_add_mul` -- split an exponential at a principal logarithm.
-* `Complex.I_cpow`, `Complex.neg_I_cpow` -- the principal powers `i ^ s = e^{s π i / 2}` and
-  `(-i) ^ s = e^{-s π i / 2}`.
-* `Complex.cpow_half_mul_self`, `Complex.cpow_neg_half_mul_self`,
-  `Complex.cpow_neg_half_mul_eq_cpow_half`, `Complex.neg_cpow_half_eq_or_eq_neg` -- algebraic
-  identities for principal `±1/2` powers, including at `w = 0`, and the sign dichotomy
-  `(-w) ^ (1/2) = ±(I * w ^ (1/2))`.
-* `Complex.ofReal_cpow_neg_one_half` -- for `x ≥ 0`, `x ^ (-1 / 2) = (√x)⁻¹`.
-* `HasDerivAt.cpow_half` -- derivative of `w ↦ f w ^ (1/2)` in the slit plane over any
-  nontrivially normed field `𝕜` with `[NormedAlgebra 𝕜 ℂ]`.
-* `Complex.tendsto_ofReal_add_cpow_neg` -- for any complex `x` and real `s > 0`,
-  `(t + x) ^ (-s)` tends to `0` as the real number `t` tends to `∞`.
-* `Complex.tendsto_natCast_cpow_neg_atTop` -- for `0 < re y`, `N ^ (-y)` tends to `0` along the
-  natural numbers.
-* `Complex.tendsto_natCast_sub_div_natCast_cpow` -- for fixed `i` and any complex `s`,
-  `((n - i) / n) ^ s` tends to `1` along the natural numbers.
-* `Complex.tendsto_ofReal_cpow_nhds_zero` -- for `0 < re s`, `x ^ s` tends to `0` as the real
-  number `x` tends to `0`.
-* `Complex.continuousAt_neg_two_cpow_half_mul_inv`,
-  `Complex.hasDerivAt_neg_two_cpow_half_mul_inv`,
-  `Complex.tendsto_neg_two_cpow_half_mul_inv_atTop` -- continuity at `0`, derivative on `(0, ∞)` and
-  limit at `∞` of `t ↦ -2 (t + x) ^ (1/2) (t + y)⁻¹`. Continuity holds for arbitrary `x` and
-  `y ≠ 0`; the derivative needs `x, y ∈ slitPlane ∪ {0}`; the limit holds for arbitrary `x` and `y`.
-* `Complex.cpow_sub_natCast_mul_sum_mul_pow` -- reversing a finite sum of powers:
-  `z^{a−n} ∑_{k<n} f(n − 1 − k) z^k = z^{a−1} ∑_{k<n} f(k) / z^k` for `z ≠ 0`.
-* `Complex.norm_ofReal_cpow_le_add_of_re_mem_Icc` -- for a positive real base, the norm of a
-  complex power on a vertical strip is bounded by the sum of the norms at the real endpoints.
-* `Complex.norm_ofReal_cpow_le_max_one` and `Complex.norm_ofReal_cpow_neg_le_max_one` -- for a
-  real base `l ≥ 0` and `0 ≤ re z ≤ 1`, `‖l ^ z‖ ≤ max 1 l` and `‖l ^ (-z)‖ ≤ max 1 l⁻¹`.
-* `Complex.norm_ofReal_cpow_ofReal_le` and `Complex.norm_one_sub_ofReal_cpow_le_max` -- for
-  `0 ≤ x ≤ c`, `‖x ^ σ‖ ≤ c ^ σ` when `σ ≥ 0`, and `‖(1 - x) ^ μ‖ ≤ max 1 ((1 - c) ^ re μ)` when
-  `c < 1`.
-* `Complex.norm_ofReal_cpow_le_exp` -- for `a > 0`, `‖a ^ w‖ ≤ exp (|log a| ‖w‖)`.
-* `AnalyticAt.const_cpow` -- `y ↦ w ^ f y` is analytic at `x` whenever `f` is analytic at `x` and
-  either `w ≠ 0` or `f x ≠ 0`.
-* `Complex.norm_cpow_le_rpow_mul_exp_abs_arg_mul_abs_im` -- for any `w, s : ℂ`,
-  `‖w ^ s‖ ≤ ‖w‖ ^ s.re * exp (|arg w| * |Im s|)`.
-* `Complex.norm_cpow_le_max_rpow_mul_exp` -- uniform upper bound on `‖w ^ s‖` when
-  `0 < r₀ ≤ ‖w‖ ≤ r₁` and `|arg w| ≤ α`.
-* `Complex.norm_mul_cpow_sub_one_le_max_rpow_mul_exp` -- uniform upper bound on `‖s * w ^ (s - 1)‖`
-  when `0 < r₀ ≤ ‖w‖ ≤ r₁` and `|arg w| ≤ α`.
-* `Complex.norm_cpow_deriv_smul_le` -- norm bound for `((σ + y * I) * w ^ (σ + y * I - 1)) • v`
-  under polynomial–exponential decay on `v`.
-* `Complex.norm_ofReal_cpow_sub_ofReal_cpow_le` -- for `b ≥ 1` and exponents with `re ≤ M`,
-  `‖b ^ z - b ^ w‖ ≤ log b · b ^ M · ‖z - w‖`.
-* `Complex.norm_sub_cpow_div_le_sub_rpow_div` -- for `1 ≤ a ≤ b`, a nonzero real `σ` and
-  `re z ≤ σ`, `‖(b ^ z - a ^ z) / z‖ ≤ (b ^ σ - a ^ σ) / σ`, with no loss as `z → 0`.
-* `Complex.hasDerivAt_add_cpow_mul_exp_mul` -- the derivative of `w ↦ (w + c) ^ b e^{k w}` where
-  `z + c` is in the slit plane.
-* `Complex.norm_one_sub_mul_ofReal_cpow_le` -- for `‖z‖ ≤ 1`, `0 ≤ t < 1`, and any `s : ℂ`,
-  `‖(1 - z * t) ^ s‖ ≤ exp (π |s.im|) (2 ^ s.re + (1 - t) ^ s.re)`.
-* `Complex.inv_cpow_half_cpow` -- `((z ^ (1/2))⁻¹) ^ w = z ^ (-w / 2)` for all `z, w : ℂ`.
-* `Complex.one_sub_mul_cpow_eq_one_sub_cpow_mul`,
-  `Complex.mul_cpow_one_sub_cpow_mul_div_cpow` -- rescaling `(1 - z * t) ^ s` and splitting
-  powers of `t / (1 - t)` on `(0, 1)`.
-* `Complex.norm_cpow_le_mul_exp` -- `‖w ^ d‖ ≤ ‖w‖ ^ d.re * exp (π |d.im|)`.
-* `Complex.norm_cpow_add_mul_I_le` -- for `w ≠ 0`, `|log ‖w‖| ≤ M`, `|arg w| ≤ θ`, and `|σ| ≤ R`,
-  `‖w ^ (σ + y i)‖ ≤ exp (R * M + θ * |y|)`.
-* `Complex.norm_cpow_le_of_mem_closedBall` -- for `w ≠ 0`, a bound on `‖w ^ b‖` uniform for `b`
-  in a closed ball.
-* `Complex.norm_one_add_cpow_le`, `Complex.norm_one_add_ofReal_mul_exp_mul_I_cpow_le` --
-  `‖(1 + z) ^ d‖ ≤ exp (π |d.im|) (1 + ‖z‖) ^ max 0 d.re` for `0 ≤ z.re`, and
-  `‖(1 + r e^{iθ}) ^ d‖ ≤ exp (π |d.im|) (cos (θ / 2)) ^ min 0 d.re (1 + r) ^ max 0 d.re`
-  for `|θ| < π` and `0 ≤ r`.
-* `Complex.norm_neg_log_pow_mul_exp_neg_mul_log_le` -- uniform norm bound for
-  `(-log w) ^ k * exp (-s * log w)` on an annulus `δ ≤ ‖w‖ ≤ B` with `‖s‖ ≤ S`.
+* {forward}`Complex.normSq_rpow` -- $`\operatorname{normSq}(z)^{\sigma} = \|z\|^{2 \sigma}`.
+* {forward}`Complex.mul_cpow_sub_one` -- $`x \cdot x^{s - 1} = x^s` for $`x \ne 0`.
+* {forward}`Complex.exp_log_add_mul` -- split an exponential at a principal logarithm.
+* {forward}`Complex.I_cpow`, {forward}`Complex.neg_I_cpow` -- the principal powers
+  $`i^s = e^{s \pi i / 2}` and $`(-i)^s = e^{-s \pi i / 2}`.
+* {forward}`Complex.cpow_half_mul_self`, {forward}`Complex.cpow_neg_half_mul_self`,
+  {forward}`Complex.cpow_neg_half_mul_eq_cpow_half`, {forward}`Complex.neg_cpow_half_eq_or_eq_neg`
+  -- algebraic identities for principal $`\pm1/2` powers, including at $`w = 0`, and the sign
+  dichotomy $`(-w)^{1/2} = \pm(I \cdot w^{1/2})`.
+* {forward}`Complex.ofReal_cpow_neg_one_half` -- for $`x \ge 0`, $`x^{-1 / 2} = (\sqrt{x})^{-1}`.
+* {forward}`HasDerivAt.cpow_half` -- derivative of $`w \mapsto f w^{1/2}` in the slit plane over any
+  nontrivially normed field $`\mathbb{k}` with a {name}`NormedAlgebra` structure of $`\mathbb{C}`
+  over $`\mathbb{k}`.
+* {forward}`Complex.tendsto_ofReal_add_cpow_neg` -- for any complex $`x` and real $`s > 0`,
+  $`(t + x)^{-s}` tends to $`0` as the real number $`t` tends to $`\infty`.
+* {forward}`Complex.tendsto_natCast_cpow_neg_atTop` -- for {forward_lean (ns := Complex)}`0 < re y`,
+  $`N^{-y}` tends to $`0` along the natural numbers.
+* {forward}`Complex.tendsto_natCast_sub_div_natCast_cpow` -- for fixed $`i` and any complex $`s`,
+  $`((n - i) / n)^s` tends to $`1` along the natural numbers.
+* {forward}`Complex.tendsto_ofReal_cpow_nhds_zero` -- for {forward_lean (ns := Complex)}`0 < re s`,
+  $`x^s` tends to $`0` as the real number $`x` tends to $`0`.
+* {forward}`Complex.continuousAt_neg_two_cpow_half_mul_inv`,
+  {forward}`Complex.hasDerivAt_neg_two_cpow_half_mul_inv`,
+  {forward}`Complex.tendsto_neg_two_cpow_half_mul_inv_atTop` -- continuity at $`0`, derivative on
+  $`(0, \infty)` and limit at $`\infty` of $`t \mapsto -2 (t + x)^{1/2} (t + y)^{-1}`. Continuity
+  holds for arbitrary $`x` and $`y \ne 0`; the derivative needs
+  $`x, y \in \mathrm{slitPlane} \cup \{0\}`; the limit holds for arbitrary $`x` and $`y`.
+* {forward}`Complex.cpow_sub_natCast_mul_sum_mul_pow` -- reversing a finite sum of powers:
+  $`z^{a-n} \sum_{k<n} f(n - 1 - k) z^k = z^{a-1} \sum_{k<n} f(k) / z^k` for $`z \ne 0`.
+* {forward}`Complex.norm_ofReal_cpow_le_add_of_re_mem_Icc` -- for a positive real base, the norm of
+  a complex power on a vertical strip is bounded by the sum of the norms at the real endpoints.
+* {forward}`Complex.norm_ofReal_cpow_le_max_one` and
+  {forward}`Complex.norm_ofReal_cpow_neg_le_max_one` -- for a real base $`l \ge 0` and
+  $`0 \le re z \le 1`, $`\|l^z\| \le \max 1 l` and $`\|l^{-z}\| \le \max 1 l^{-1}`.
+* {forward}`Complex.norm_ofReal_cpow_ofReal_le` and
+  {forward}`Complex.norm_one_sub_ofReal_cpow_le_max` -- for $`0 \le x \le c`,
+  $`\|x^{\sigma}\| \le c^{\sigma}` when $`\sigma \ge 0`, and
+  $`\|(1 - x)^{\mu}\| \le \max(1, (1 - c)^{\operatorname{Re} \mu})` when $`c < 1`.
+* {forward}`Complex.norm_ofReal_cpow_le_exp` -- for $`a > 0`, $`\|a^w\| \le \exp (|\log a| \|w\|)`.
+* {forward}`AnalyticAt.const_cpow` -- $`y \mapsto w^f y` is analytic at $`x` whenever $`f` is
+  analytic at $`x` and either $`w \ne 0` or $`f x \ne 0`.
+* {forward}`Complex.norm_cpow_le_rpow_mul_exp_abs_arg_mul_abs_im` -- for any $`w, s : \mathbb{C}`,
+  $`\|w^s\| \le \|w\|^{\operatorname{Re} s} \exp(|\arg w| \cdot |\operatorname{Im} s|)`.
+* {forward}`Complex.norm_cpow_le_max_rpow_mul_exp` -- uniform upper bound on $`\|w^s\|` when
+  $`0 < r_0 \le \|w\| \le r_1` and $`|\arg w| \le \alpha`.
+* {forward}`Complex.norm_mul_cpow_sub_one_le_max_rpow_mul_exp` -- uniform upper bound on
+  $`\|s \cdot w^{s - 1}\|` when $`0 < r_0 \le \|w\| \le r_1` and $`|\arg w| \le \alpha`.
+* {forward}`Complex.norm_cpow_deriv_smul_le` -- norm bound for
+  $`((\sigma + y \cdot I) \cdot w^{\sigma + y \cdot I - 1}) \cdot v` under polynomial–exponential
+  decay on $`v`.
+* {forward}`Complex.norm_ofReal_cpow_sub_ofReal_cpow_le` -- for $`b \ge 1` and exponents with
+  $`re \le M`, $`\|b^z - b^w\| \le \log b \cdot b^M \cdot \|z - w\|`.
+* {forward}`Complex.norm_sub_cpow_div_le_sub_rpow_div` -- for $`1 \le a \le b`, a nonzero real
+  $`\sigma` and $`re z \le \sigma`, $`\|(b^z - a^z) / z\| \le (b^{\sigma} - a^{\sigma}) / \sigma`,
+  with no loss as $`z \to 0`.
+* {forward}`Complex.hasDerivAt_add_cpow_mul_exp_mul` -- the derivative of
+  $`w \mapsto (w + c)^b e^{k w}` where $`z + c` is in the slit plane.
+* {forward}`Complex.norm_one_sub_mul_ofReal_cpow_le` -- for $`\|z\| \le 1`, $`0 \le t < 1`, and any
+  $`s : \mathbb{C}`,
+  $`\|(1 - z t)^s\| \le \exp(\pi |\operatorname{Im} s|) (2^{\operatorname{Re} s} + (1 - t)^{\operatorname{Re} s})`.
+* {forward}`Complex.inv_cpow_half_cpow` -- $`((z^{1/2})^{-1})^w = z^{-w / 2}` for all
+  $`z, w : \mathbb{C}`.
+* {forward}`Complex.one_sub_mul_cpow_eq_one_sub_cpow_mul`,
+  {forward}`Complex.mul_cpow_one_sub_cpow_mul_div_cpow` -- rescaling $`(1 - z \cdot t)^s` and
+  splitting powers of $`t / (1 - t)` on $`(0, 1)`.
+* {forward}`Complex.norm_cpow_le_mul_exp` --
+  $`\|w^d\| \le \|w\|^{\operatorname{Re} d} \exp(\pi |\operatorname{Im} d|)`.
+* {forward}`Complex.norm_cpow_add_mul_I_le` -- for $`w \ne 0`, $`|\log \|w\|| \le M`,
+  $`|\arg w| \le \theta`, and $`|\sigma| \le R`,
+  $`\|w^{\sigma + y i}\| \le \exp (R \cdot M + \theta \cdot |y|)`.
+* {forward}`Complex.norm_cpow_le_of_mem_closedBall` -- for $`w \ne 0`, a bound on $`\|w^b\|` uniform
+  for $`b` in a closed ball.
+* {forward}`Complex.norm_one_add_cpow_le`,
+  {forward}`Complex.norm_one_add_ofReal_mul_exp_mul_I_cpow_le` --
+  $`\|(1 + z)^d\| \le \exp(\pi |\operatorname{Im} d|) (1 + \|z\|)^{\max(0, \operatorname{Re} d)}`
+  for $`0 \le \operatorname{Re} z`, and
+  $`\|(1 + r e^{i\theta})^d\| \le \exp(\pi |\operatorname{Im} d|) (\cos(\theta / 2))^{\min(0, \operatorname{Re} d)} (1 + r)^{\max(0, \operatorname{Re} d)}`
+  for $`|\theta| < \pi` and $`0 \le r`.
+* {forward}`Complex.norm_neg_log_pow_mul_exp_neg_mul_log_le` -- uniform norm bound for
+  {forward_lean (ns := Complex)}`(-log w) ^ k * exp (-s * log w)` on an annulus
+  $`\delta \le \|w\| \le B` with $`\|s\| \le S`.
 
-The derivative `TauCeti.hasDerivAt_sub_div_sub_cpow` is adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Hypergeometric/Riemann.lean`.
+The derivative {forward}`TauCeti.hasDerivAt_sub_div_sub_cpow` is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Hypergeometric/Riemann.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/Riemann.lean).
 -/
 
 public section
 
 namespace Multiset
 
-/-- For `w ≠ 0`, `∏_{x ∈ a} w^(x − c) = w^(Σ a − |a| c)`. -/
+/-- For $`w \ne 0`, $`\prod_{x \in a} w^{x - c} = w^{\Sigma a - |a| c}`. -/
 theorem prod_map_cpow_sub (a : Multiset ℂ) (c : ℂ) {w : ℂ} (hw : w ≠ 0) :
     (a.map fun x => w ^ (x - c)).prod = w ^ (a.sum - a.card * c) := by
   induction a using Multiset.induction_on with
@@ -210,15 +241,16 @@ open scoped Topology
 namespace TauCeti
 
 /-- A principal complex power splits across division by a nonnegative real scalar:
-`(z / r) ^ w = z ^ w / (r : ℂ) ^ w` for all complex `z` and `w`, without a branch hypothesis on
-`z`.  This generalizes `Complex.div_cpow_ofReal_nonneg` to a complex numerator. -/
+$`(z / r)^w = z^w / (r : \mathbb{C})^w` for all complex {lean}`z` and {lean}`w`, without a branch
+hypothesis on {lean}`z`. This generalizes {name}`Complex.div_cpow_ofReal_nonneg` to a complex
+numerator. -/
 theorem div_ofReal_cpow {r : ℝ} (hr : 0 ≤ r) (z w : ℂ) :
     (z / r) ^ w = z ^ w / (r : ℂ) ^ w := by
   rw [div_eq_inv_mul, ← Complex.ofReal_inv, Complex.ofReal_mul_cpow (inv_nonneg.mpr hr),
     Complex.ofReal_inv, Complex.inv_cpow_ofReal_nonneg hr, inv_mul_eq_div]
 
 /-- The argument of a principal real power is multiplied by its exponent when that
-product stays in the principal range `(-π, π]`. -/
+product stays in the principal range $`(-\pi, \pi]`. -/
 theorem arg_cpow_of_arg_mul_mem_Ioc {z : ℂ} {r : ℝ}
     (harg : arg z * r ∈ Set.Ioc (-Real.pi) Real.pi) :
     arg (z ^ (r : ℂ)) = arg z * r := by
@@ -230,7 +262,7 @@ theorem arg_cpow_of_arg_mul_mem_Ioc {z : ℂ} {r : ℝ}
   convert harg using 1; congr 1; ring
 
 /-- A nonnegative real scaling and two principal powers separate when the intermediate
-phase lies in `(-π, π]`. No nonvanishing hypothesis is needed. -/
+phase lies in $`(-\pi, \pi]`. No nonvanishing hypothesis is needed. -/
 theorem ofReal_mul_cpow_cpow_of_arg_mul_mem_Ioc {a r : ℝ} {z : ℂ} (ha : 0 ≤ a)
     (harg : arg z * r ∈ Set.Ioc (-Real.pi) Real.pi) (ν : ℂ) :
     ((a : ℂ) * z ^ (r : ℂ)) ^ ν = (a : ℂ) ^ ν * z ^ ((r : ℂ) * ν) := by
@@ -239,7 +271,7 @@ theorem ofReal_mul_cpow_cpow_of_arg_mul_mem_Ioc {a r : ℝ} {z : ℂ} (ha : 0 �
   · simpa [log_im] using harg.2
 
 /-- A principal complex power splits across a finite product of nonnegative reals:
-`((∏ i ∈ s, f i : ℝ) : ℂ) ^ z = ∏ i ∈ s, (f i : ℂ) ^ z`. -/
+{lean}`((∏ i ∈ s, f i : ℝ) : ℂ) ^ z = ∏ i ∈ s, (f i : ℂ) ^ z`. -/
 theorem ofReal_prod_cpow {ι : Type*} (s : Finset ι) {f : ι → ℝ} (hf : ∀ i ∈ s, 0 ≤ f i)
     (z : ℂ) : ((∏ i ∈ s, f i : ℝ) : ℂ) ^ z = ∏ i ∈ s, (f i : ℂ) ^ z := by
   classical
@@ -249,8 +281,9 @@ theorem ofReal_prod_cpow {ι : Type*} (s : Finset ι) {f : ι → ℝ} (hf : ∀
     rw [Finset.prod_insert hi, Finset.prod_insert hi, ofReal_mul,
       Complex.ofReal_mul_cpow (hf i (by simp)), ← ih fun j hj ↦ hf j (Finset.mem_insert_of_mem hj)]
 
-/-- A principal power splits across a quotient `x / y` when the arguments of `x / y` and of `y`
-add up to a value in the principal range `(-π, π]`, including when `y` is zero. -/
+/-- A principal power splits across a quotient $`x / y` when the arguments of $`x / y` and of
+{lean}`y` add up to a value in the principal range $`(-\pi, \pi]`, including when {lean}`y` is zero.
+-/
 theorem div_cpow_of_arg_div_add_arg_mem {x y : ℂ}
     (h : arg (x / y) + arg y ∈ Set.Ioc (-Real.pi) Real.pi) (w : ℂ) :
     (x / y) ^ w = x ^ w * y ^ (-w) := by
@@ -271,22 +304,23 @@ theorem mul_cpow_of_re_pos {x y : ℂ} (hx : 0 < x.re) (hy : 0 < y.re) (w : ℂ)
   exact Complex.mul_cpow ⟨by linarith, by linarith⟩ w
 
 /-- A principal complex power of a natural power of a nonnegative real multiplies the exponents:
-`((r : ℂ) ^ n) ^ s = (r : ℂ) ^ (n * s)`.  The argument of `(r : ℂ)` is `0`, so the principal branch
-is not crossed. -/
+$`((r : \mathbb{C})^n)^s = (r : \mathbb{C})^{n \cdot s}`. The argument of $`(r : \mathbb{C})` is
+$`0`, so the principal branch is not crossed. -/
 theorem ofReal_pow_cpow {r : ℝ} (hr : 0 ≤ r) (n : ℕ) (s : ℂ) :
     ((r : ℂ) ^ n) ^ s = (r : ℂ) ^ (n * s) := by
   have harg : (r : ℂ).arg = 0 := arg_ofReal_of_nonneg hr
   rw [cpow_nat_mul' (by simp [harg, Real.pi_pos]) (by simp [harg, Real.pi_pos.le])]
 
 /-- A principal complex power of a nonnegative real commutes with conjugation of the exponent:
-`(r : ℂ) ^ conj s = conj ((r : ℂ) ^ s)`.  The argument of `(r : ℂ)` is `0`, so this is
-`Complex.cpow_conj` without its branch hypothesis. -/
+{lean}`(r : ℂ) ^ conj s = conj ((r : ℂ) ^ s)`. The argument of $`(r : \mathbb{C})` is $`0`, so this
+is {name}`Complex.cpow_conj` without its branch hypothesis. -/
 theorem ofReal_cpow_conj {r : ℝ} (hr : 0 ≤ r) (s : ℂ) :
     (r : ℂ) ^ conj s = conj ((r : ℂ) ^ s) := by
   rw [Complex.cpow_conj _ _ (by simp [arg_ofReal_of_nonneg hr, Real.pi_pos.ne]), conj_ofReal]
 
 /-- A principal complex power of a numeral base commutes with conjugation of the exponent:
-`(n : ℂ) ^ conj s = conj ((n : ℂ) ^ s)`, the case `r = n` of `TauCeti.ofReal_cpow_conj`. -/
+{lean}`(n : ℂ) ^ conj s = conj ((n : ℂ) ^ s)`, the case $`r = n` of
+{name}`TauCeti.ofReal_cpow_conj`. -/
 theorem ofNat_cpow_conj (n : ℕ) [n.AtLeastTwo] (s : ℂ) :
     (ofNat(n) : ℂ) ^ conj s = conj ((ofNat(n) : ℂ) ^ s) := by
   simpa using ofReal_cpow_conj (r := OfNat.ofNat n) (Nat.ofNat_nonneg _) s
@@ -298,39 +332,39 @@ theorem cpow_sum {ι : Type*} {x : ℂ} (hx : x ≠ 0) (f : ι → ℂ) (s : Fin
   map_sum (⟨⟨fun y ↦ x ^ y, Complex.cpow_zero x⟩,
     fun y z ↦ Complex.cpow_add y z hx⟩ : ℂ →+ Additive ℂ) f s
 
-/-- A principal complex power of the positive real `Real.exp t` is `exp (t * s)`: the principal
-logarithm of `Real.exp t` is `t`. -/
+/-- A principal complex power of the positive real {lean}`Real.exp t` is {lean}`exp (t * s)`: the
+principal logarithm of {lean}`Real.exp t` is {lean}`t`. -/
 theorem ofReal_exp_cpow (t : ℝ) (s : ℂ) : ((Real.exp t : ℝ) : ℂ) ^ s = exp (t * s) := by
   rw [cpow_def_of_ne_zero (ofReal_ne_zero.2 (Real.exp_pos t).ne'),
     ← ofReal_log (Real.exp_pos t).le, Real.log_exp]
 
-/-- A principal complex power of `exp z` with `-π < z.im ≤ π` is the exponential of the product:
-the principal logarithm of `exp z` is then `z`. -/
+/-- A principal complex power of {lean}`exp z` with $`-\pi < \operatorname{Im} z \le \pi` is the
+exponential of the product: the principal logarithm of {lean}`exp z` is then {lean}`z`. -/
 theorem exp_cpow {z : ℂ} (h₁ : -Real.pi < z.im) (h₂ : z.im ≤ Real.pi) (s : ℂ) :
     exp z ^ s = exp (s * z) := by
   rw [cpow_def_of_ne_zero (exp_ne_zero z), log_exp h₁ h₂, mul_comm]
 
-/-- A complex power of `exp x` with real exponent `a` acts on a vector as the real scalar
-`exp (a x)`. -/
+/-- A complex power of {lean}`exp x` with real exponent {lean}`a` acts on a vector as the real
+scalar $`\exp(a(x))`. -/
 theorem ofReal_exp_cpow_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (x a : ℝ) (v : E) : ((Real.exp x : ℂ) ^ (a : ℂ)) • v = Real.exp (a * x) • v := by
   rw [ofReal_exp_cpow, ← ofReal_mul, ← Complex.ofReal_exp, Complex.coe_smul, mul_comm]
 
-/-- For a positive integer `n` and real `c`, the power `n ^ (c s)` is the exponential of the
-real multiple `(c log n) s`. -/
+/-- For a positive integer {lean}`n` and real {lean}`c`, the power $`n^{c s}` is the exponential of
+the real multiple $`(c \log n) s`. -/
 theorem natCast_cpow_ofReal_mul {n : ℕ} (hn : n ≠ 0) (c : ℝ) (s : ℂ) :
     (n : ℂ) ^ ((c : ℂ) * s) = exp (((c * Real.log n : ℝ) : ℂ) * s) := by
   rw [cpow_def_of_ne_zero (Nat.cast_ne_zero.mpr hn), ← natCast_log]
   push_cast
   ring_nf
 
-/-- At a real exponent `x`, the complex power `n ^ x` of a natural number is the real power
-`(n : ℝ) ^ x`, regarded as a complex number. -/
+/-- At a real exponent {lean}`x`, the complex power $`n^x` of a natural number is the real power
+$`(n : \mathbb{R})^x`, regarded as a complex number. -/
 theorem natCast_cpow_ofReal (n : ℕ) (x : ℝ) : (n : ℂ) ^ (x : ℂ) = (((n : ℝ) ^ x : ℝ) : ℂ) := by
   rw [ofReal_cpow n.cast_nonneg, ofReal_natCast]
 
-/-- For `0 < q` with `q ≠ 1`, every nonzero complex number `u` is `q ^ (-s)` for some `s` with
-real part `-log ‖u‖ / log q`. -/
+/-- For $`0 < q` with $`q \ne 1`, every nonzero complex number {lean}`u` is $`q^{-s}` for some $`s`
+with real part {lean}`-log ‖u‖ / log q`. -/
 theorem exists_cpow_neg_eq_of_ne_zero {q : ℝ} (hq₀ : 0 < q) (hq₁ : q ≠ 1) {u : ℂ} (hu : u ≠ 0) :
     ∃ s : ℂ, (q : ℂ) ^ (-s) = u ∧ s.re = -Real.log ‖u‖ / Real.log q := by
   refine ⟨-log u / (Real.log q : ℂ), ?_, ?_⟩
@@ -338,9 +372,10 @@ theorem exists_cpow_neg_eq_of_ne_zero {q : ℝ} (hq₀ : 0 < q) (hq₁ : q ≠ 1
       mul_div_cancel₀ _ (ofReal_ne_zero.2 (Real.log_ne_zero_of_pos_of_ne_one hq₀ hq₁)), exp_log hu]
   · rw [div_ofReal_re, neg_re, log_re]
 
-/-- The principal power `u ^ (r⁻¹ : ℝ)` raised to the real power `r` is again `u`, for a
-positive `r` and a base whose argument lies in the sector `(-(r * π), r * π]`.  The intermediate
-argument `arg u / r` then lies in `(-π, π]`, so the principal branch is not crossed. -/
+/-- The principal power $`u^{r^{-1} : \mathbb{R}}` raised to the real power {lean}`r` is again
+{lean}`u`, for a positive {lean}`r` and a base whose argument lies in the sector
+$`(-(r \cdot \pi), r \cdot \pi]`. The intermediate argument {lean}`arg u / r` then lies in
+$`(-\pi, \pi]`, so the principal branch is not crossed. -/
 theorem cpow_inv_cpow_of_arg_mem_Ioc {u : ℂ} {r : ℝ} (hr : 0 < r)
     (harg : u.arg ∈ Set.Ioc (-(r * Real.pi)) (r * Real.pi)) :
     (u ^ ((r⁻¹ : ℝ) : ℂ)) ^ (r : ℂ) = u := by
@@ -355,17 +390,17 @@ theorem cpow_inv_cpow_of_arg_mem_Ioc {u : ℂ} {r : ℝ} (hr : 0 < r)
       u.arg * r⁻¹ ≤ (r * Real.pi) * r⁻¹ := mul_le_mul_of_nonneg_right harg.2 (inv_nonneg.mpr hr.le)
       _ = Real.pi := by field_simp
 
-/-- The power coordinate `I * f ^ (1 / β)` is injective on a set where `f` is injective and
-`f` is recovered by raising its principal `β`-th root to the `β`-th power. -/
+/-- The power coordinate $`I \cdot f^{1 / \beta}` is injective on a set where {lean}`f` is injective
+and {lean}`f` is recovered by raising its principal {lean}`β`-th root to the {lean}`β`-th power. -/
 theorem injOn_I_mul_cpow_inv {S : Set ℂ} {f : ℂ → ℂ} {β : ℝ} (hinj : Set.InjOn f S)
     (hrecover : ∀ z ∈ S, (f z ^ ((β⁻¹ : ℝ) : ℂ)) ^ (β : ℂ) = f z) :
     Set.InjOn (fun z => I * f z ^ ((β⁻¹ : ℝ) : ℂ)) S := fun z hz w hw hzw => by
   have hp : f z ^ ((β⁻¹ : ℝ) : ℂ) = f w ^ ((β⁻¹ : ℝ) : ℂ) := mul_left_cancel₀ I_ne_zero hzw
   exact hinj hz hw (by rw [← hrecover z hz, ← hrecover w hw, hp])
 
-/-- **A local holomorphic branch of the `k`-th root.** Near a nonzero `z₀` with a chosen `k`-th
-root `c`, there is a `k`-th root function which is analytic at `z₀` and takes the value `c` there,
-namely `z ↦ c * (z / z₀) ^ (k⁻¹ : ℂ)`. -/
+/-- *A local holomorphic branch of the {lean}`k`-th root.* Near a nonzero {lean}`z₀` with a chosen
+{lean}`k`-th root {lean}`c`, there is a {lean}`k`-th root function which is analytic at {lean}`z₀`
+and takes the value {lean}`c` there, namely $`z \mapsto c \cdot (z / z_0)^{k^{-1} : \mathbb{C}}`. -/
 theorem exists_analyticAt_pow_eq {z₀ c : ℂ} {k : ℕ} (hk : k ≠ 0) (hz₀ : z₀ ≠ 0)
     (hc : c ^ k = z₀) :
     ∃ f : ℂ → ℂ, AnalyticAt ℂ f z₀ ∧ f z₀ = c ∧ ∀ z, f z ^ k = z := by
@@ -375,7 +410,7 @@ theorem exists_analyticAt_pow_eq {z₀ c : ℂ} {k : ℕ} (hk : k ≠ 0) (hz₀ 
   · rw [mul_pow, cpow_nat_inv_pow _ hk, hc, mul_div_cancel₀ _ hz₀]
 
 /-- Multiplying a principal power by the inverse of its base lowers the exponent by one:
-`w ^ s * w⁻¹ = w ^ (s - 1)`. Away from `s = 1` this also holds at `w = 0`, where both sides
+$`w^s \cdot w^{-1} = w^{s - 1}`. Away from $`s = 1` this also holds at $`w = 0`, where both sides
 vanish. -/
 theorem cpow_mul_inv {s : ℂ} (hs : s ≠ 1) (w : ℂ) : w ^ s * w⁻¹ = w ^ (s - 1) := by
   rcases eq_or_ne w 0 with rfl | hw
@@ -383,7 +418,7 @@ theorem cpow_mul_inv {s : ℂ} (hs : s ≠ 1) (w : ℂ) : w ^ s * w⁻¹ = w ^ (
   · rw [cpow_sub _ _ hw, cpow_one, div_eq_mul_inv]
 
 /-- Multiplying a principal power by its base raises the exponent by one:
-`w ^ (s + 1) = w ^ s * w`. Away from `s + 1 = 0` this also holds at `w = 0`, where both sides
+$`w^{s + 1} = w^s \cdot w`. Away from $`s + 1 = 0` this also holds at $`w = 0`, where both sides
 vanish. -/
 theorem cpow_add_one' {s : ℂ} (hs : s + 1 ≠ 0) (w : ℂ) : w ^ (s + 1) = w ^ s * w := by
   rcases eq_or_ne w 0 with rfl | hw
@@ -391,13 +426,13 @@ theorem cpow_add_one' {s : ℂ} (hs : s + 1 ≠ 0) (w : ℂ) : w ^ (s + 1) = w ^
   · rw [cpow_add _ _ hw, cpow_one]
 
 /-- Multiplying a principal power by its nonzero base raises the exponent by one:
-`w ^ (s + 1) = w ^ s * w` for every exponent `s`. -/
+$`w^{s + 1} = w^s \cdot w` for every exponent {lean}`s`. -/
 theorem cpow_add_one_of_ne_zero {w : ℂ} (hw : w ≠ 0) (s : ℂ) : w ^ (s + 1) = w ^ s * w := by
   rw [cpow_add _ _ hw, cpow_one]
 
-/-- The derivative of the power `w ↦ ((w - α) / (w - γ)) ^ a` at a point `z` where the quotient
-lies in the slit plane is the power times its logarithmic derivative
-`a ((z - α)⁻¹ - (z - γ)⁻¹)`. -/
+/-- The derivative of the power $`w \mapsto ((w - \alpha) / (w - \gamma))^a` at a point {lean}`z`
+where the quotient lies in the slit plane is the power times its logarithmic derivative
+$`a ((z - \alpha)^{-1} - (z - \gamma)^{-1})`. -/
 theorem hasDerivAt_sub_div_sub_cpow {α γ a z : ℂ} (h : (z - α) / (z - γ) ∈ slitPlane) :
     HasDerivAt (fun w ↦ ((w - α) / (w - γ)) ^ a)
       (((z - α) / (z - γ)) ^ a * (a * ((z - α)⁻¹ - (z - γ)⁻¹))) z := by
@@ -417,14 +452,14 @@ theorem hasDerivAt_sub_div_sub_cpow {α γ a z : ℂ} (h : (z - α) / (z - γ) �
   field_simp
   ring
 
-/-- The derivative of the power `y ↦ (1 - κ y) ^ μ` at a point `z` with `1 - κ z` in the slit
-plane is `-κ μ (1 - κ z) ^ (μ - 1)`. -/
+/-- The derivative of the power $`y \mapsto (1 - \kappa y)^{\mu}` at a point {lean}`z` with
+$`1 - \kappa z` in the slit plane is $`-\kappa \mu (1 - \kappa z)^{\mu - 1}`. -/
 theorem hasDerivAt_one_sub_mul_cpow {κ μ z : ℂ} (hz : 1 - κ * z ∈ slitPlane) :
     HasDerivAt (fun y ↦ (1 - κ * y) ^ μ) (-(κ * μ) * (1 - κ * z) ^ (μ - 1)) z :=
   ((((hasDerivAt_id' z).const_mul κ).const_sub 1).cpow_const hz).congr_deriv (by ring)
 
-/-- The second derivative of the power `y ↦ (1 - κ y) ^ μ` at a point `z` with `1 - κ z` in the
-slit plane is `κ² μ (μ - 1) (1 - κ z) ^ (μ - 2)`. -/
+/-- The second derivative of the power $`y \mapsto (1 - \kappa y)^{\mu}` at a point {lean}`z` with
+$`1 - \kappa z` in the slit plane is $`\kappa^2 \mu (\mu - 1) (1 - \kappa z)^{\mu - 2}`. -/
 theorem deriv_deriv_one_sub_mul_cpow {κ μ z : ℂ} (hz : 1 - κ * z ∈ slitPlane) :
     deriv (deriv fun y ↦ (1 - κ * y) ^ μ) z = κ ^ 2 * μ * (μ - 1) * (1 - κ * z) ^ (μ - 2) := by
   have hev : deriv (fun y ↦ (1 - κ * y) ^ μ) =ᶠ[𝓝 z]
@@ -436,8 +471,9 @@ theorem deriv_deriv_one_sub_mul_cpow {κ μ z : ℂ} (hz : 1 - κ * z ∈ slitPl
     show μ - 1 - 1 = μ - 2 by ring]
   ring
 
-/-- The derivatives of `x ↦ x ^ α` at a nonzero real point: `i! C(α, i) x ^ (α - i)` has derivative
-`(i + 1)! C(α, i + 1) x ^ (α - (i + 1))`, where `C(α, i) = Ring.choose α i`. -/
+/-- The derivatives of $`x \mapsto x^{\alpha}` at a nonzero real point:
+$`i! C(\alpha, i) x^{\alpha - i}` has derivative $`(i + 1)! C(\alpha, i + 1) x^{\alpha - (i + 1)}`,
+where $`C(\alpha, i)` = {lean}`Ring.choose α i`. -/
 theorem hasDerivAt_factorial_mul_choose_mul_cpow (α : ℂ) (i : ℕ) {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (fun y : ℝ => (i.factorial : ℂ) * Ring.choose α i * (y : ℂ) ^ (α - i))
       (((i + 1).factorial : ℂ) * Ring.choose α (i + 1) * (x : ℂ) ^ (α - (i + 1 : ℕ))) x := by
@@ -459,8 +495,8 @@ theorem hasDerivAt_factorial_mul_choose_mul_cpow (α : ℂ) (i : ℕ) {x : ℝ} 
   push_cast
   linear_combination (i.factorial : ℂ) * (x : ℂ) ^ (α - i - 1) * hrec
 
-/-- For `x ∈ slitPlane ∪ {0}` and a real exponent `r ≤ 0`, the principal power `(t + x) ^ r` is
-`O(t ^ r)` for `t > 0`. -/
+/-- For {lean}`x ∈ slitPlane ∪ {0}` and a real exponent $`r \le 0`, the principal power $`(t + x)^r`
+is $`O(t^r)` for $`t > 0`. -/
 theorem exists_norm_ofReal_add_cpow_le_mul_rpow {x : ℂ} (hx : x ∈ slitPlane ∪ {0}) {r : ℝ}
     (hr : r ≤ 0) : ∃ C, ∀ t : ℝ, 0 < t → ‖((t : ℂ) + x) ^ (r : ℂ)‖ ≤ C * t ^ r := by
   simp only [Complex.norm_cpow_real]
@@ -477,8 +513,9 @@ theorem exists_norm_ofReal_add_cpow_le_mul_rpow {x : ℂ} (hx : x ∈ slitPlane 
     rw [Set.mem_singleton_iff.mp hx, add_zero, Complex.norm_real,
       Real.norm_of_nonneg ht.le, one_mul]
 
-/-- Near any `z ∈ slitPlane`, the principal power `((t : ℂ) + w) ^ s` is bounded by a constant
-multiple of `(1 + t) ^ s.re` uniformly in `w` and in `t ≥ 0`, with no sign restriction on `s`. -/
+/-- Near any {lean}`z ∈ slitPlane`, the principal power $`((t : \mathbb{C}) + w)^s` is bounded by a
+constant multiple of $`(1 + t)^{\operatorname{Re} s}` uniformly in $`w` and in $`t \ge 0`, with no
+sign restriction on {lean}`s`. -/
 theorem exists_mem_nhds_norm_ofReal_add_cpow_le_mul_one_add_rpow {z : ℂ} (hz : z ∈ slitPlane)
     (s : ℂ) :
     ∃ U ∈ 𝓝 z, U ⊆ slitPlane ∧ ∃ C, 0 < C ∧
@@ -531,23 +568,23 @@ theorem exists_mem_nhds_norm_ofReal_add_cpow_le_mul_one_add_rpow {z : ℂ} (hz :
         mul_le_mul hrpow hexp (by positivity) (by positivity)
     _ = max (c ^ s.re) (M ^ s.re) * Real.exp (Real.pi * |s.im|) * (1 + t) ^ s.re := by ring
 
-/-- For `x ∈ slitPlane` and any real exponent `r`, the principal power `(t + x) ^ r` is
-`O((1 + t) ^ r)` for `t ≥ 0`. -/
+/-- For {lean}`x ∈ slitPlane` and any real exponent {lean}`r`, the principal power $`(t + x)^r` is
+$`O((1 + t)^r)` for $`t \ge 0`. -/
 theorem exists_norm_ofReal_add_cpow_le_mul_one_add_rpow {x : ℂ} (hx : x ∈ slitPlane) (r : ℝ) :
     ∃ C, 0 < C ∧ ∀ t : ℝ, 0 ≤ t → ‖((t : ℂ) + x) ^ (r : ℂ)‖ ≤ C * (1 + t) ^ r := by
   obtain ⟨U, hU, -, C, hC, h⟩ := exists_mem_nhds_norm_ofReal_add_cpow_le_mul_one_add_rpow hx r
   exact ⟨C, hC, fun t ht => by simpa using h x (mem_of_mem_nhds hU) t ht⟩
 
-/-- For `x ∈ slitPlane` and a real exponent `r ≤ 0`, the principal power `(t + x) ^ r` is bounded
-for `t ≥ 0`. -/
+/-- For {lean}`x ∈ slitPlane` and a real exponent $`r \le 0`, the principal power $`(t + x)^r` is
+bounded for $`t \ge 0`. -/
 theorem exists_norm_ofReal_add_cpow_le {x : ℂ} (hx : x ∈ slitPlane) {r : ℝ} (hr : r ≤ 0) :
     ∃ C, ∀ t : ℝ, 0 ≤ t → ‖((t : ℂ) + x) ^ (r : ℂ)‖ ≤ C := by
   obtain ⟨C, hC, h⟩ := exists_norm_ofReal_add_cpow_le_mul_one_add_rpow hx r
   exact ⟨C, fun t ht => (h t ht).trans <| mul_le_of_le_one_right hC.le <|
     Real.rpow_le_one_of_one_le_of_nonpos (by linarith) hr⟩
 
-/-- For `z ∈ slitPlane` and any `s : ℂ`, `‖((t : ℂ) + z) ^ s‖` is bounded below by a positive
-multiple of `(1 + t) ^ s.re` for all `t ≥ 0`. -/
+/-- For {lean}`z ∈ slitPlane` and any $`s : \mathbb{C}`, $`\|((t : \mathbb{C}) + z)^s\|` is bounded
+below by a positive multiple of $`(1 + t)^{\operatorname{Re} s}` for all $`t \ge 0`. -/
 theorem exists_pos_mul_one_add_rpow_le_norm_ofReal_add_cpow {z : ℂ} (hz : z ∈ slitPlane)
     (s : ℂ) :
     ∃ c, 0 < c ∧ ∀ t : ℝ, 0 ≤ t → c * (1 + t) ^ s.re ≤ ‖((t : ℂ) + z) ^ s‖ := by
@@ -569,7 +606,8 @@ theorem exists_pos_mul_one_add_rpow_le_norm_ofReal_add_cpow {z : ℂ} (hz : z �
   exact (inv_le_inv₀ (norm_pos_iff.mpr hne) (by positivity)).mp h'
 
 /-- On a vertical strip, the principal power of a nonzero base grows at most exponentially in the
-imaginary part of the exponent: `‖u ^ (x + i T)‖ ≤ C exp (|arg u| |T|)` for `x ∈ [A, B]`. -/
+imaginary part of the exponent: $`\|u^{x + i T}\| \le C \exp(|\arg u| \, |T|)` for $`x \in [A, B]`.
+-/
 theorem exists_norm_cpow_strip_le {u : ℂ} (hu : u ≠ 0) (A B : ℝ) :
     ∃ C : ℝ, ∀ x ∈ Set.Icc A B, ∀ T : ℝ,
       ‖u ^ ((x : ℂ) + T * I)‖ ≤ C * Real.exp (|arg u| * |T|) := by
@@ -586,22 +624,22 @@ theorem exists_norm_cpow_strip_le {u : ℂ} (hu : u ≠ 0) (A B : ℝ) :
   · rw [← abs_mul]
     exact neg_le_abs _
 
-/-- For `x ∈ slitPlane ∪ {0}` and any complex exponent `s`, the principal power `(t + x) ^ s` is
-continuous in the real variable `t > 0`. -/
+/-- For {forward_lean}`x ∈ slitPlane ∪ {0}` and any complex exponent {lean}`s`, the principal power
+$`(t + x)^s` is continuous in the real variable $`t > 0`. -/
 theorem continuousOn_ofReal_add_cpow {x : ℂ} (hx : x ∈ slitPlane ∪ {0}) (s : ℂ) :
     ContinuousOn (fun t : ℝ => ((t : ℂ) + x) ^ s) (Set.Ioi 0) := fun _ ht =>
   ((Complex.continuous_ofReal.add continuous_const).continuousAt.cpow continuousAt_const
     (ofReal_add_mem_slitPlane_of_mem_union hx ht)).continuousWithinAt
 
-/-- For `x ∈ slitPlane` and any complex exponent `s`, the principal power `(t + x) ^ s` is
-continuous in the real variable `t ≥ 0`. -/
+/-- For {forward_lean}`x ∈ slitPlane` and any complex exponent {lean}`s`, the principal power
+$`(t + x)^s` is continuous in the real variable $`t \ge 0`. -/
 theorem continuousOn_ofReal_add_cpow_Ici {x : ℂ} (hx : x ∈ slitPlane) (s : ℂ) :
     ContinuousOn (fun t : ℝ => ((t : ℂ) + x) ^ s) (Set.Ici 0) := fun _ ht =>
   ((Complex.continuous_ofReal.add continuous_const).continuousAt.cpow continuousAt_const
     (ofReal_add_mem_slitPlane hx ht)).continuousWithinAt
 
-/-- For any `x` and a complex exponent `s` with `0 < s.re`, the principal power `(t + x) ^ s` is
-continuous in the real variable `t`. -/
+/-- For any {lean}`x` and a complex exponent {lean}`s` with {lean}`0 < s.re`, the principal power
+$`(t + x)^s` is continuous in the real variable $`t`. -/
 theorem continuous_ofReal_add_cpow_of_re_pos {x : ℂ} {s : ℂ} (hs : 0 < s.re) :
     Continuous (fun t : ℝ => ((t : ℂ) + x) ^ s) := by
   by_cases him : x.im = 0
@@ -616,15 +654,15 @@ theorem continuous_ofReal_add_cpow_of_re_pos {x : ℂ} {s : ℂ} (hs : 0 < s.re)
     exact ContinuousAt.comp (f := fun u : ℝ => (u : ℂ) + x)
       (Complex.continuousAt_cpow_const_of_re_pos (Or.inr (by simpa using him)) hs) (by fun_prop)
 
-/-- For `w` off the negative real axis and `p ≥ 0`, the principal powers combine:
-`w⁻ʳ * pʳ = (p / w)ʳ`. -/
+/-- For {lean}`w` off the negative real axis and $`p \ge 0`, the principal powers combine:
+$`w^{-r} \cdot p^r = (p / w)^r`. -/
 theorem one_div_cpow_mul_ofReal_rpow {w : ℂ} (hw : w.arg ≠ Real.pi) {p : ℝ} (hp : 0 ≤ p) (r : ℝ) :
     (1 / w ^ (r : ℂ)) * ((p ^ r : ℝ) : ℂ) = ((p : ℂ) / w) ^ (r : ℂ) := by
   rw [div_eq_mul_inv (p : ℂ) w, Complex.ofReal_mul_cpow hp, Complex.inv_cpow w (r : ℂ) hw,
     ← Complex.ofReal_cpow hp, one_div, mul_comm]
 
-/-- For `a > 0` and `w` off the negative real axis, the principal powers combine:
-`a ^ s * (a⁻¹ * w⁻¹) ^ s = w ^ (-s)`. -/
+/-- For $`a > 0` and {lean}`w` off the negative real axis, the principal powers combine:
+$`a^s \cdot (a^{-1} \cdot w^{-1})^s = w^{-s}`. -/
 theorem ofReal_cpow_mul_inv_mul_inv_cpow {a : ℝ} (ha : 0 < a) {w : ℂ} (hw : w.arg ≠ Real.pi)
     (s : ℂ) : (a : ℂ) ^ s * ((a : ℂ)⁻¹ * w⁻¹) ^ s = w ^ (-s) := by
   have has : (a : ℂ) ^ s ≠ 0 := by simp [ha.ne']
@@ -633,13 +671,13 @@ theorem ofReal_cpow_mul_inv_mul_inv_cpow {a : ℝ} (ha : 0 < a) {w : ℂ} (hw : 
     inv_cpow_ofReal_nonneg ha.le, inv_cpow _ _ hw, cpow_neg]
   field_simp
 
-/-- For `x > 0`, the complex powers `x ^ c` and `x⁻¹ ^ c` cancel. -/
+/-- For $`x > 0`, the complex powers $`x^c` and $`{x^{-1}}^c` cancel. -/
 theorem ofReal_cpow_mul_ofReal_inv_cpow {x : ℝ} (hx : 0 < x) (c : ℂ) :
     (x : ℂ) ^ c * ((x⁻¹ : ℝ) : ℂ) ^ c = 1 := by
   rw [← ofReal_mul_cpow hx.le]
   simp [hx.ne']
 
-/-- Mean-value bound on `(y + 1) ^ (-w) - y ^ (-w)` along `(0, ∞)` when `-1 ≤ w.re`. -/
+/-- Mean-value bound on $`(y + 1)^{-w} - y^{-w}` along $`(0, \infty)` when {lean}`-1 ≤ w.re`. -/
 theorem norm_ofReal_add_one_cpow_neg_sub_le {w : ℂ} (hw : -1 ≤ w.re) {y : ℝ} (hy : 0 < y) :
     ‖((y : ℂ) + 1) ^ (-w) - (y : ℂ) ^ (-w)‖ ≤ ‖w‖ * y ^ (-w.re - 1) := by
   have hderiv : ∀ x ∈ Set.Ici y,
@@ -657,7 +695,8 @@ theorem norm_ofReal_add_one_cpow_neg_sub_le {w : ℂ} (hw : -1 ≤ w.re) {y : �
     (le_rfl : y ∈ Set.Ici y) (show y + 1 ∈ Set.Ici y by simp)
   simpa [Complex.ofReal_add, Complex.ofReal_one] using hmvt
 
-/-- For any `k : ℕ` and `0 ≤ z.re`, the principal power `(k : ℂ) ^ (-z)` has norm at most `1`. -/
+/-- For any $`k : \mathbb{N}` and {lean}`0 ≤ z.re`, the principal power $`(k : \mathbb{C})^{-z}` has
+norm at most $`1`. -/
 theorem norm_natCast_cpow_neg_le_one {z : ℂ} (hz : 0 ≤ z.re) (k : ℕ) :
     ‖(k : ℂ) ^ (-z)‖ ≤ 1 := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -670,7 +709,7 @@ theorem norm_natCast_cpow_neg_le_one {z : ℂ} (hz : 0 ≤ z.re) (k : ℕ) :
     exact Real.rpow_le_one_of_one_le_of_nonpos
       (by exact_mod_cast Nat.pos_of_ne_zero hk) (by linarith)
 
-/-- For `1 ≤ k` and `0 ≤ z.re`, `‖(k + 1) ^ (-z) - k ^ (-z)‖ ≤ ‖z‖`. -/
+/-- For $`1 \le k` and {lean}`0 ≤ z.re`, $`\|(k + 1)^{-z} - k^{-z}\| \le \|z\|`. -/
 theorem norm_natCast_add_one_cpow_neg_sub_le_norm {z : ℂ} (hz : 0 ≤ z.re) {k : ℕ}
     (hk : 1 ≤ k) : ‖((k + 1 : ℕ) : ℂ) ^ (-z) - (k : ℂ) ^ (-z)‖ ≤ ‖z‖ := by
   have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
@@ -685,7 +724,7 @@ theorem norm_natCast_add_one_cpow_neg_sub_le_norm {z : ℂ} (hz : 0 ≤ z.re) {k
     _ = ‖z‖ := mul_one _
 
 /-- Mean-value bound on the second forward difference
-`((k + 2) ^ (-z) - (k + 1) ^ (-z)) - ((k + 1) ^ (-z) - k ^ (-z))` for `1 ≤ k` and `0 ≤ z.re`. -/
+$`((k + 2)^{-z} - (k + 1)^{-z}) - ((k + 1)^{-z} - k^{-z})` for $`1 \le k` and {lean}`0 ≤ z.re`. -/
 theorem norm_natCast_add_two_cpow_neg_sub_sub_le {z : ℂ} (hz : 0 ≤ z.re) {k : ℕ}
     (hk : 1 ≤ k) :
     ‖(((k + 2 : ℕ) : ℂ) ^ (-z) - ((k + 1 : ℕ) : ℂ) ^ (-z)) -
@@ -745,7 +784,7 @@ end TauCeti
 namespace Complex
 
 /-- Cancellation of a principal power against a shifted power scaled by a nonnegative real:
-`z^{−s} (z/r)^{s+t} = z^t/r^{s+t}`. At zero this holds when `t ≠ 0`. -/
+$`z^{-s} (z/r)^{s+t} = z^t/r^{s+t}`. At zero this holds when $`t \ne 0`. -/
 theorem cpow_neg_mul_div_ofReal_cpow_add (s t z : ℂ) {r : ℝ} (hr : 0 ≤ r)
     (h : z ≠ 0 ∨ t ≠ 0) :
     z ^ (-s) * (z / r) ^ (s + t) = z ^ t / (r : ℂ) ^ (s + t) := by
@@ -759,17 +798,17 @@ theorem cpow_neg_mul_div_ofReal_cpow_add (s t z : ℂ) {r : ℝ} (hr : 0 ≤ r)
   have hp : z ^ s ≠ 0 := cpow_ne_zero_iff.2 (Or.inl hz)
   field_simp
 
-/-- A real power of `normSq z = ‖z‖ ^ 2` is a real power of the norm:
-`normSq z ^ σ = ‖z‖ ^ (2 σ)`. -/
+/-- A real power of {lean}`normSq z = ‖z‖ ^ 2` is a real power of the norm:
+$`\operatorname{normSq}(z)^{\sigma} = \|z\|^{2 \sigma}`. -/
 theorem normSq_rpow (z : ℂ) (σ : ℝ) : normSq z ^ σ = ‖z‖ ^ (2 * σ) := by
   rw [normSq_eq_norm_sq, Real.rpow_mul (norm_nonneg z), Real.rpow_two]
 
 /-- Multiplying a principal power of a nonzero base by the base raises the exponent by one:
-`x * x ^ (s - 1) = x ^ s`. -/
+$`x \cdot x^{s - 1} = x^s`. -/
 theorem mul_cpow_sub_one {x : ℂ} (hx : x ≠ 0) (s : ℂ) : x * x ^ (s - 1) = x ^ s := by
   rw [cpow_sub _ _ hx, cpow_one, mul_div_cancel₀ _ hx]
 
-/-- For `t > 0` and every complex `w`, `t (t²)^w = t^{2w+1}`. -/
+/-- For $`t > 0` and every complex {lean}`w`, $`t (t^2)^w = t^{2w+1}`. -/
 theorem ofReal_mul_ofReal_sq_cpow {t : ℝ} (ht : 0 < t) (w : ℂ) :
     (t : ℂ) * ((t ^ 2 : ℝ) : ℂ) ^ w = (t : ℂ) ^ (2 * w + 1) := by
   have ht0 : (t : ℂ) ≠ 0 := ofReal_ne_zero.2 ht.ne'
@@ -783,41 +822,43 @@ theorem exp_log_add_mul {z : ℂ} (hz : z ≠ 0) (w e : ℂ) :
     exp ((log z + w) * e) = z ^ e * exp (w * e) := by
   rw [add_mul, exp_add, cpow_def_of_ne_zero hz]
 
-/-- The principal power of `I` is `I ^ s = exp (s π i / 2)`, since `log I = π i / 2`. -/
+/-- The principal power of {name}`I` is $`I^s = \exp(s(\pi, i) / 2)`, since $`\log I = \pi i / 2`.
+-/
 theorem I_cpow (s : ℂ) : I ^ s = exp (s * Real.pi * I / 2) := by
   rw [cpow_def_of_ne_zero I_ne_zero, log_I]
   ring_nf
 
-/-- The principal power of `-I` is `(-I) ^ s = exp (-(s π i / 2))`, since `log (-I) = -π i / 2`. -/
+/-- The principal power of $`-I` is $`(-I)^s = \exp (-(s \pi i / 2))`, since
+$`\log (-I) = -\pi i / 2`. -/
 theorem neg_I_cpow (s : ℂ) : (-I) ^ s = exp (-(s * Real.pi * I / 2)) := by
   rw [cpow_def_of_ne_zero (neg_ne_zero.mpr I_ne_zero), log_neg_I]
   ring_nf
 
-/-- The product of two principal powers `w ^ (-1/2)` is `w⁻¹`, including at `w = 0`. -/
+/-- The product of two principal powers $`w^{-1/2}` is $`w^{-1}`, including at $`w = 0`. -/
 theorem cpow_neg_half_mul_self (w : ℂ) : w ^ (-(1 / 2) : ℂ) * w ^ (-(1 / 2) : ℂ) = w⁻¹ := by
   rcases eq_or_ne w 0 with rfl | hw
   · simp
   · rw [← cpow_add _ _ hw]
     norm_num [cpow_neg_one]
 
-/-- For `x ≥ 0`, `x ^ (-1 / 2) = (√x)⁻¹` as complex numbers. -/
+/-- For $`x \ge 0`, $`x^{-1 / 2} = (\sqrt{x})^{-1}` as complex numbers. -/
 theorem ofReal_cpow_neg_one_half {x : ℝ} (hx : 0 ≤ x) :
     (x : ℂ) ^ (-1 / 2 : ℂ) = ((√x : ℝ) : ℂ)⁻¹ := by
   rw [Real.sqrt_eq_rpow, ← ofReal_inv, ← Real.rpow_neg hx, ofReal_cpow hx]
   norm_num
 
-/-- Multiplying the principal power `w ^ (-1/2)` by `w` gives `w ^ (1/2)`, including at
-`w = 0`. -/
+/-- Multiplying the principal power $`w^{-1/2}` by {lean}`w` gives $`w^{1/2}`, including at
+$`w = 0`. -/
 theorem cpow_neg_half_mul_eq_cpow_half (w : ℂ) : w ^ (-(1 / 2) : ℂ) * w = w ^ (1 / 2 : ℂ) := by
   rw [← TauCeti.cpow_add_one' (by norm_num)]
   norm_num
 
-/-- The product of two principal square roots `w ^ (1/2)` is `w`, including at `w = 0`. -/
+/-- The product of two principal square roots $`w^{1/2}` is {lean}`w`, including at $`w = 0`. -/
 theorem cpow_half_mul_self (w : ℂ) : w ^ (1 / 2 : ℂ) * w ^ (1 / 2 : ℂ) = w := by
   rw [← sq, one_div, cpow_ofNat_inv_pow]
 
-/-- For any complex `x` and real `s > 0`, `(t + x) ^ (-s)` tends to `0` as the real number `t`
-tends to `∞`. -/
+/-- For any complex {lean}`x` and real $`s > 0`, $`(t + x)^{-s}` tends to $`0` as the real number
+$`t` tends to $`\infty`. -/
 theorem tendsto_ofReal_add_cpow_neg (x : ℂ) {s : ℝ} (hs : 0 < s) :
     Tendsto (fun t : ℝ => ((t : ℂ) + x) ^ (-(s : ℂ))) atTop (𝓝 0) := by
   -- `‖t + x‖ ≥ t - ‖x‖` by the triangle inequality.
@@ -832,7 +873,7 @@ theorem tendsto_ofReal_add_cpow_neg (x : ℂ) {s : ℝ} (hs : 0 < s) :
   simp only [← Complex.ofReal_neg, Complex.norm_cpow_real]
   exact (tendsto_rpow_neg_atTop hs).comp hnorm
 
-/-- For `0 < re y`, `N ^ (-y)` tends to `0` along the natural numbers. -/
+/-- For {lean}`0 < re y`, $`N^{-y}` tends to $`0` along the natural numbers. -/
 theorem tendsto_natCast_cpow_neg_atTop {y : ℂ} (hy : 0 < y.re) :
     Tendsto (fun N : ℕ => (N : ℂ) ^ (-y)) atTop (𝓝 0) := by
   rw [tendsto_zero_iff_norm_tendsto_zero]
@@ -840,8 +881,8 @@ theorem tendsto_natCast_cpow_neg_atTop {y : ℂ} (hy : 0 < y.re) :
   filter_upwards [eventually_gt_atTop 0] with N hN
   rw [norm_natCast_cpow_of_pos hN, neg_re, Function.comp_apply]
 
-/-- For a fixed shift `i` and any complex `s`, `((n - i) / n) ^ s` tends to `1` along the natural
-numbers `n`. -/
+/-- For a fixed shift {lean}`i` and any complex {lean}`s`, $`((n - i) / n)^s` tends to $`1` along
+the natural numbers $`n`. -/
 theorem tendsto_natCast_sub_div_natCast_cpow (s : ℂ) (i : ℕ) :
     Tendsto (fun n : ℕ => (((n - i : ℕ) : ℂ) / n) ^ s) atTop (𝓝 1) := by
   have hq : Tendsto (fun n : ℕ => ((n - i : ℕ) : ℝ) / n) atTop (𝓝 1) := by
@@ -854,14 +895,14 @@ theorem tendsto_natCast_sub_div_natCast_cpow (s : ℂ) (i : ℕ) :
     field_simp
   simpa using hq.ofReal.cpow (tendsto_const_nhds (x := s)) (by simp)
 
-/-- For `0 < re s`, `x ^ s` tends to `0` as the real number `x` tends to `0`. -/
+/-- For {lean}`0 < re s`, $`x^s` tends to $`0` as the real number $`x` tends to $`0`. -/
 theorem tendsto_ofReal_cpow_nhds_zero {s : ℂ} (hs : 0 < s.re) :
     Tendsto (fun x : ℝ => (x : ℂ) ^ s) (𝓝 0) (𝓝 0) := by
   simpa [zero_cpow (ne_zero_of_re_pos hs)] using
     (continuousAt_ofReal_cpow_const 0 s (Or.inl hs)).tendsto
 
-/-- The function `t ↦ -2 (t + x)^(1/2) (t + y)⁻¹` is continuous at `0`, even when
-`x = 0` (as `re (1/2) > 0`). -/
+/-- The function $`t \mapsto -2 (t + x)^{1/2} (t + y)^{-1}` is continuous at $`0`, even when
+$`x = 0` (as {lean}`re (1/2) > 0`). -/
 theorem continuousAt_neg_two_cpow_half_mul_inv {x y : ℂ} (hy : y ≠ 0) :
     ContinuousAt
       (fun t : ℝ => -2 * ((t : ℂ) + x) ^ (1 / 2 : ℂ) * ((t : ℂ) + y)⁻¹) 0 := by
@@ -871,10 +912,10 @@ theorem continuousAt_neg_two_cpow_half_mul_inv {x y : ℂ} (hy : y ≠ 0) :
   exact (continuousAt_const.mul
     (TauCeti.continuous_ofReal_add_cpow_of_re_pos (by norm_num)).continuousAt).mul hc2
 
-/-- The derivative of `t ↦ -2 (t + x)^(1/2) (t + y)⁻¹` on `(0, ∞)`:
-`(t + x)^(-1/2) (t + y)⁻¹ - 2 (y - x) (t + x)^(-1/2) (t + y)^(-1/2) (t + y)^(-1/2) (t + y)⁻¹`.
-For the Carlson integrals this is the `R_C(x, y)` integrand minus `2 (y - x)` times the
-`R_D(x, y, y)` integrand. -/
+/-- The derivative of $`t \mapsto -2 (t + x)^{1/2} (t + y)^{-1}` on $`(0, \infty)`:
+$`(t + x)^{-1/2} (t + y)^{-1} - 2 (y - x) (t + x)^{-1/2} (t + y)^{-1/2} (t + y)^{-1/2} (t + y)^{-1}`.
+For the Carlson integrals this is the $`R_C(x, y)` integrand minus {lean}`2 * (y - x)` times the
+$`R_D(x, y, y)` integrand. -/
 theorem hasDerivAt_neg_two_cpow_half_mul_inv {x y : ℂ}
     (hx : x ∈ slitPlane ∪ {0}) (hy : y ∈ slitPlane ∪ {0}) :
     ∀ t ∈ Set.Ioi (0 : ℝ),
@@ -906,7 +947,7 @@ theorem hasDerivAt_neg_two_cpow_half_mul_inv {x y : ℂ}
   rw [hv2, htx_eq, mul_assoc u, hv]
   linear_combination (2 * u * v⁻¹) * hv_inv
 
-/-- The function `t ↦ -2 (t + x)^(1/2) (t + y)⁻¹` tends to `0` as `t → ∞`. -/
+/-- The function $`t \mapsto -2 (t + x)^{1/2} (t + y)^{-1}` tends to $`0` as $`t \to \infty`. -/
 theorem tendsto_neg_two_cpow_half_mul_inv_atTop {x y : ℂ} :
     Tendsto (fun t : ℝ => -2 * ((t : ℂ) + x) ^ (1 / 2 : ℂ) * ((t : ℂ) + y)⁻¹) atTop (𝓝 0) := by
   have h0 : Tendsto
@@ -949,8 +990,8 @@ theorem tendsto_neg_two_cpow_half_mul_inv_atTop {x y : ℂ} :
     _ = 2 * (1 + ‖x‖) ^ (1 / 2 : ℝ) * 4 * ((1 + t) ^ (1 / 2 : ℝ) * (1 + t)⁻¹) := by ring
     _ = 2 * (1 + ‖x‖) ^ (1 / 2 : ℝ) * 4 * (1 + t) ^ (-(1 / 2) : ℝ) := by rw [hrpow]
 
-/-- The principal power of a complex number `u` by a real exponent `r` has positive imaginary part
-when `arg u * r` lies in `(0, π)`. -/
+/-- The principal power of a complex number {lean}`u` by a real exponent {lean}`r` has positive
+imaginary part when {lean}`arg u * r` lies in $`(0, \pi)`. -/
 theorem im_cpow_ofReal_pos {u : ℂ} {r : ℝ} (h0 : 0 < arg u * r) (hπ : arg u * r < Real.pi) :
     0 < (u ^ (r : ℂ)).im := by
   have hu : u ≠ 0 := by
@@ -960,15 +1001,15 @@ theorem im_cpow_ofReal_pos {u : ℂ} {r : ℝ} (h0 : 0 < arg u * r) (hπ : arg u
   exact mul_pos (Real.rpow_pos_of_pos (norm_pos_iff.mpr hu) _)
     (Real.sin_pos_of_pos_of_lt_pi h0 hπ)
 
-/-- The principal power of a complex number by a real exponent `r` is real when `arg u * r` is `0`
-or `π`. -/
+/-- The principal power of a complex number by a real exponent {lean}`r` is real when
+{lean}`arg u * r` is $`0` or $`\pi`. -/
 theorem im_cpow_ofReal_eq_zero {u : ℂ} {r : ℝ} (h : arg u * r = 0 ∨ arg u * r = Real.pi) :
     (u ^ (r : ℂ)).im = 0 := by
   rw [cpow_ofReal_im]
   rcases h with h | h <;> rw [h] <;> simp
 
-/-- The derivative of a shifted power times an exponential: where `z + c` lies in the slit plane,
-`w ↦ (w + c) ^ b e^{k w}` has derivative `(b / (z + c) + k) (z + c) ^ b e^{k z}`. -/
+/-- The derivative of a shifted power times an exponential: where $`z + c` lies in the slit plane,
+$`w \mapsto (w + c)^b e^{k w}` has derivative $`(b / (z + c) + k) (z + c)^b e^{k z}`. -/
 theorem hasDerivAt_add_cpow_mul_exp_mul (b c k : ℂ) {z : ℂ} (hz : z + c ∈ slitPlane) :
     HasDerivAt (fun w => (w + c) ^ b * cexp (k * w))
       ((b / (z + c) + k) * ((z + c) ^ b * cexp (k * z))) z := by
@@ -977,15 +1018,15 @@ theorem hasDerivAt_add_cpow_mul_exp_mul (b c k : ℂ) {z : ℂ} (hz : z + c ∈ 
   rw [id, cpow_sub _ _ (slitPlane_ne_zero hz), cpow_one]
   field_simp
 
-/-- For a positive real base `u` and `a ≤ s.re ≤ b`, the norm of `u ^ s` is bounded by the
-sum of the norms of its powers at the real endpoints `a` and `b`. -/
+/-- For a positive real base {lean}`u` and {lean}`a ≤ s.re ∧ s.re ≤ b`, the norm of $`u^s` is
+bounded by the sum of the norms of its powers at the real endpoints {lean}`a` and {lean}`b`. -/
 theorem norm_ofReal_cpow_le_add_of_re_mem_Icc {u a b : ℝ} (hu : 0 < u) {s : ℂ}
     (hs : s.re ∈ Set.Icc a b) :
     ‖(u : ℂ) ^ s‖ ≤ ‖(u : ℂ) ^ (a : ℂ)‖ + ‖(u : ℂ) ^ (b : ℂ)‖ := by
   simp only [norm_cpow_eq_rpow_re_of_pos hu, ofReal_re]
   exact Real.rpow_le_rpow_add_rpow_of_mem_Icc hu hs
 
-/-- For a real base `l ≥ 0` and `0 ≤ re z ≤ 1`, `‖l ^ z‖ ≤ max 1 l`. -/
+/-- For a real base $`l \ge 0` and $`0 \le re z \le 1`, $`\|l^z\| \le \max 1 l`. -/
 theorem norm_ofReal_cpow_le_max_one {l : ℝ} (hl : 0 ≤ l) {z : ℂ} (hz : z.re ∈ Set.Icc 0 1) :
     ‖(l : ℂ) ^ z‖ ≤ max 1 l := by
   rcases hl.eq_or_lt with rfl | hl
@@ -993,20 +1034,21 @@ theorem norm_ofReal_cpow_le_max_one {l : ℝ} (hl : 0 ≤ l) {z : ℂ} (hz : z.r
   rw [norm_cpow_eq_rpow_re_of_pos hl]
   simpa using TauCeti.rpow_mul_rpow_le_max zero_le_one hl.le hz
 
-/-- For a real base `l ≥ 0` and `0 ≤ re z ≤ 1`, `‖l ^ (-z)‖ ≤ max 1 l⁻¹`. -/
+/-- For a real base $`l \ge 0` and $`0 \le re z \le 1`, $`\|l^{-z}\| \le \max 1 l^{-1}`. -/
 theorem norm_ofReal_cpow_neg_le_max_one {l : ℝ} (hl : 0 ≤ l) {z : ℂ}
     (hz : z.re ∈ Set.Icc 0 1) : ‖(l : ℂ) ^ (-z)‖ ≤ max 1 l⁻¹ := by
   rw [cpow_neg, ← inv_cpow _ _ (by rw [arg_ofReal_of_nonneg hl]; exact Real.pi_pos.ne),
     ← ofReal_inv]
   exact norm_ofReal_cpow_le_max_one (inv_nonneg.2 hl) hz
 
-/-- For `0 ≤ x ≤ c` and `σ ≥ 0`, `‖x ^ σ‖ ≤ c ^ σ`. -/
+/-- For $`0 \le x \le c` and $`\sigma \ge 0`, $`\|x^{\sigma}\| \le c^{\sigma}`. -/
 theorem norm_ofReal_cpow_ofReal_le {x c σ : ℝ} (hx : 0 ≤ x) (hxc : x ≤ c) (hσ : 0 ≤ σ) :
     ‖(x : ℂ) ^ (σ : ℂ)‖ ≤ c ^ σ := by
   rw [← ofReal_cpow hx, Complex.norm_of_nonneg (Real.rpow_nonneg hx _)]
   exact Real.rpow_le_rpow hx hxc hσ
 
-/-- For `0 ≤ x ≤ c < 1`, the weight `(1 - x) ^ μ` is bounded by `max 1 ((1 - c) ^ re μ)`. -/
+/-- For $`0 \le x \le c < 1`, the weight $`(1 - x)^{\mu}` is bounded by
+{lean}`max 1 ((1 - c) ^ re μ)`. -/
 theorem norm_one_sub_ofReal_cpow_le_max {x c : ℝ} (μ : ℂ) (hx₀ : 0 ≤ x) (hx : x ≤ c)
     (hc : c < 1) : ‖(1 - (x : ℂ)) ^ μ‖ ≤ max 1 ((1 - c) ^ μ.re) := by
   have h1 : 0 < 1 - x := by linarith
@@ -1023,8 +1065,8 @@ theorem norm_ofReal_cpow_le_exp {a : ℝ} (ha : 0 < a) (w : ℂ) :
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left (abs_re_le_norm w) (abs_nonneg _)
 
-/-- For a fixed complex base `w`, the exponential `y ↦ w ^ f y` is analytic at `x` whenever `f` is
-analytic at `x` and either `w ≠ 0` or `f x ≠ 0`. -/
+/-- For a fixed complex base {lean}`w`, the exponential $`y \mapsto w^f y` is analytic at {lean}`x`
+whenever {lean}`f` is analytic at {lean}`x` and either $`w \ne 0` or {lean}`f x ≠ 0`. -/
 theorem _root_.AnalyticAt.const_cpow {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : E → ℂ} {x : E} {w : ℂ} (hf : AnalyticAt ℂ f x) (h : w ≠ 0 ∨ f x ≠ 0) :
     AnalyticAt ℂ (fun y => w ^ f y) x := by
@@ -1033,8 +1075,9 @@ theorem _root_.AnalyticAt.const_cpow {E : Type*} [NormedAddCommGroup E] [NormedS
   · exact ((differentiableOn_id.const_cpow (Or.inr fun _ ht => ht)).analyticAt
       (isOpen_ne.mem_nhds hfx)).comp hf
 
-/-- For any complex base `w` and complex exponent `s`,
-`‖w ^ s‖ ≤ ‖w‖ ^ s.re * exp (|arg w| * |Im s|)`. The bound also holds at `w = 0`. -/
+/-- For any complex base {lean}`w` and complex exponent {lean}`s`,
+$`\|w^s\| \le \|w\|^{\operatorname{Re} s} \exp(|\arg w| \cdot |\operatorname{Im} s|)`. The bound
+also holds at $`w = 0`. -/
 theorem norm_cpow_le_rpow_mul_exp_abs_arg_mul_abs_im (w s : ℂ) :
     ‖w ^ s‖ ≤ ‖w‖ ^ s.re * Real.exp (|w.arg| * |s.im|) := by
   refine (norm_cpow_le w s).trans ?_
@@ -1043,8 +1086,9 @@ theorem norm_cpow_le_rpow_mul_exp_abs_arg_mul_abs_im (w s : ℂ) :
   calc -(w.arg * s.im) ≤ |w.arg * s.im| := neg_le_abs _
     _ = |w.arg| * |s.im| := abs_mul _ _
 
-/-- If `0 < r₀ ≤ ‖w‖ ≤ r₁` and `|arg w| ≤ α`, then
-`‖w ^ s‖ ≤ max (r₀ ^ s.re) (r₁ ^ s.re) * exp (α * |Im s|)` for every `s : ℂ`. -/
+/-- If $`0 < r_0 \le \|w\| \le r_1` and {lean}`|arg w| ≤ α`, then
+$`\|w^s\| \le \max(r_0^{\operatorname{Re} s}, r_1^{\operatorname{Re} s}) \exp(\alpha |\operatorname{Im} s|)`
+for every $`s : \mathbb{C}`. -/
 theorem norm_cpow_le_max_rpow_mul_exp {w : ℂ} {r₀ r₁ α : ℝ} (hr₀ : 0 < r₀)
     (hw_lo : r₀ ≤ ‖w‖) (hw_hi : ‖w‖ ≤ r₁) (hw_arg : |w.arg| ≤ α) (s : ℂ) :
     ‖w ^ s‖ ≤ max (r₀ ^ s.re) (r₁ ^ s.re) * Real.exp (α * |s.im|) := by
@@ -1055,9 +1099,9 @@ theorem norm_cpow_le_max_rpow_mul_exp {w : ℂ} {r₀ r₁ α : ℝ} (hr₀ : 0 
     · exact (Real.rpow_le_rpow_of_nonpos hr₀ hw_lo hσ.le).trans (le_max_left _ _)
   gcongr
 
-/-- If `0 < r₀ ≤ ‖w‖ ≤ r₁` and `|arg w| ≤ α`, then for every `s : ℂ`,
-`‖s * w ^ (s - 1)‖ ≤
-  max |s.re| 1 * max (r₀ ^ (s.re - 1)) (r₁ ^ (s.re - 1)) * (1 + |s.im|) * exp (α * |s.im|)`. -/
+/-- If $`0 < r_0 \le \|w\| \le r_1` and {lean}`|arg w| ≤ α`, then for every $`s : \mathbb{C}`,
+{lean}`‖s * w ^ (s - 1)‖ ≤ max |s.re| 1 * max (r₀ ^ (s.re - 1)) (r₁ ^ (s.re - 1)) * (1 + |s.im|) * Real.exp (α * |s.im|)`.
+-/
 theorem norm_mul_cpow_sub_one_le_max_rpow_mul_exp {w : ℂ} {r₀ r₁ α : ℝ} (hr₀ : 0 < r₀)
     (hw_lo : r₀ ≤ ‖w‖) (hw_hi : ‖w‖ ≤ r₁) (hw_arg : |w.arg| ≤ α) (s : ℂ) :
     ‖s * w ^ (s - 1)‖ ≤
@@ -1077,10 +1121,11 @@ theorem norm_mul_cpow_sub_one_le_max_rpow_mul_exp {w : ℂ} {r₀ r₁ α : ℝ}
     _ = max |s.re| 1 * max (r₀ ^ (s.re - 1)) (r₁ ^ (s.re - 1)) * (1 + |s.im|) *
           Real.exp (α * |s.im|) := by ring
 
-/-- If `0 < r₀ ≤ ‖w‖ ≤ r₁`, `|arg w| ≤ α'`, and `‖v‖ ≤ C * (1 + |y|) ^ R * exp (-α * |y|)`,
-then `‖((σ + y * I) * w ^ (σ + y * I - 1)) • v‖` is bounded by
-`(max |σ| 1 * max (r₀ ^ (σ - 1)) (r₁ ^ (σ - 1)) * C) *`
-`((1 + |y|) ^ (R + 1) * exp (-((α - α') * |y|)))`. -/
+/-- If $`0 < r_0 \le \|w\| \le r_1`, {lean}`|arg w| ≤ α'`, and
+$`\|v\| \le C \cdot (1 + |y|)^R \cdot \exp (-\alpha \cdot |y|)`, then
+$`\|((\sigma + y \cdot I) \cdot w^{\sigma + y \cdot I - 1}) \cdot v\|` is bounded by
+$`(\max(|\sigma|, 1) \cdot \max(r_0^{\sigma - 1}, r_1^{\sigma - 1}) \cdot C) \cdot`
+$`((1 + |y|)^{R + 1} \cdot \exp (-((\alpha - \alpha') \cdot |y|)))`. -/
 theorem norm_cpow_deriv_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {σ y r₀ r₁ α' α C R : ℝ} {w : ℂ} {v : E} (hr₀ : 0 < r₀) (hw_lo : r₀ ≤ ‖w‖)
     (hw_hi : ‖w‖ ≤ r₁) (hw_arg : |w.arg| ≤ α')
@@ -1101,9 +1146,9 @@ theorem norm_cpow_deriv_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace 
     hmul hv).trans_eq ?_
   rw [hdeg, hrate, mul_assoc]
 
-/-- For a real base `b ≥ 1`, the principal power `b ^ z` is Lipschitz in the exponent on each
-half-plane `re z ≤ M`, with constant `log b · b ^ M`:
-`‖b ^ z - b ^ w‖ ≤ log b · b ^ M · ‖z - w‖` when `re z ≤ M` and `re w ≤ M`. -/
+/-- For a real base $`b \ge 1`, the principal power $`b^z` is Lipschitz in the exponent on each
+half-plane {lean}`re z ≤ M`, with constant $`\log b \cdot b^M`:
+$`\|b^z - b^w\| \le \log b \cdot b^M \cdot \|z - w\|` when {lean}`re z ≤ M` and {lean}`re w ≤ M`. -/
 theorem norm_ofReal_cpow_sub_ofReal_cpow_le {b : ℝ} (hb : 1 ≤ b) {z w : ℂ} {M : ℝ}
     (hz : z.re ≤ M) (hw : w.re ≤ M) :
     ‖(b : ℂ) ^ z - (b : ℂ) ^ w‖ ≤ Real.log b * b ^ M * ‖z - w‖ := by
@@ -1116,10 +1161,10 @@ theorem norm_ofReal_cpow_sub_ofReal_cpow_le {b : ℝ} (hb : 1 ≤ b) {z w : ℂ}
     Real.norm_of_nonneg (Real.log_nonneg hb), mul_comm]
   exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hb hx) (Real.log_nonneg hb)
 
-/-- For `1 ≤ a ≤ b`, a nonzero real `σ` and `re z ≤ σ`,
-`‖(b ^ z - a ^ z) / z‖ ≤ (b ^ σ - a ^ σ) / σ`. Both sides are integrals of the power
-derivative over `[a, b]`, so the bound does not degrade as `z → 0`, unlike bounding the two
-endpoint powers separately. At `z = 0` the quotient is totalized to zero. -/
+/-- For $`1 \le a \le b`, a nonzero real {lean}`σ` and {lean}`re z ≤ σ`,
+$`\|(b^z - a^z) / z\| \le (b^{\sigma} - a^{\sigma}) / \sigma`. Both sides are integrals of the power
+derivative over $`[a, b]`, so the bound does not degrade as $`z \to 0`, unlike bounding the two
+endpoint powers separately. At $`z = 0` the quotient is totalized to zero. -/
 theorem norm_sub_cpow_div_le_sub_rpow_div {a b σ : ℝ} {z : ℂ}
     (ha : 1 ≤ a) (hab : a ≤ b) (hσ : σ ≠ 0) (hz : z.re ≤ σ) :
     ‖((b : ℂ) ^ z - (a : ℂ) ^ z) / z‖ ≤ (b ^ σ - a ^ σ) / σ := by
@@ -1144,8 +1189,10 @@ theorem norm_sub_cpow_div_le_sub_rpow_div {a b σ : ℝ} {z : ℂ}
   have hz' : z - 1 ≠ -1 := fun h ↦ hz₀ (by linear_combination h)
   simpa only [integral_cpow (.inr ⟨hz', hI⟩), sub_add_cancel] using hcomp
 
-/-- On the closed unit disk `‖z‖ ≤ 1` and for `0 ≤ t < 1`, the principal power `(1 - z * t) ^ s`
-has norm at most `exp (π * |s.im|) * (2 ^ s.re + (1 - t) ^ s.re)` for any complex exponent `s`. -/
+/-- On the closed unit disk $`\|z\| \le 1` and for $`0 \le t < 1`, the principal power
+$`(1 - z \cdot t)^s` has norm at most
+$`\exp(\pi |\operatorname{Im} s|) (2^{\operatorname{Re} s} + (1 - t)^{\operatorname{Re} s})` for any
+complex exponent {lean}`s`. -/
 theorem norm_one_sub_mul_ofReal_cpow_le (s : ℂ) {z : ℂ} (hz : ‖z‖ ≤ 1) {t : ℝ}
     (ht₀ : 0 ≤ t) (ht₁ : t < 1) :
     ‖(1 - z * (t : ℂ)) ^ s‖ ≤
@@ -1174,8 +1221,8 @@ theorem norm_one_sub_mul_ofReal_cpow_le (s : ℂ) {z : ℂ} (hz : ‖z‖ ≤ 1)
           (add_nonneg (Real.rpow_nonneg zero_le_two _) (Real.rpow_nonneg h1t_pos.le _))
     _ = Real.exp (Real.pi * |s.im|) * (2 ^ s.re + (1 - t) ^ s.re) := mul_comm _ _
 
-/-- Raising the reciprocal `(z ^ (1 / 2))⁻¹` of the principal half-power to any complex exponent `w`
-gives `z ^ (-w / 2)` for all `z, w : ℂ`. -/
+/-- Raising the reciprocal $`(z^{1 / 2})^{-1}` of the principal half-power to any complex exponent
+{lean}`w` gives $`z^{-w / 2}` for all $`z, w : \mathbb{C}`. -/
 theorem inv_cpow_half_cpow (z w : ℂ) : (z ^ (1 / 2 : ℂ))⁻¹ ^ w = z ^ (-w / 2) := by
   have him : (log z * -(1 / 2 : ℂ)).im = -arg z / 2 := by simp [div_eq_mul_inv, log_im]
   rw [← cpow_neg, ← cpow_mul _ (by rw [him]; linarith [arg_le_pi z, Real.pi_pos])
@@ -1183,7 +1230,8 @@ theorem inv_cpow_half_cpow (z w : ℂ) : (z ^ (1 / 2 : ℂ))⁻¹ ^ w = z ^ (-w 
   congr 1
   ring
 
-/-- Rescaling `(1 - z * t) ^ s = (1 - t) ^ s * (1 + (t / (1 - t)) * (1 - z)) ^ s` for `t < 1`. -/
+/-- Rescaling $`(1 - z \cdot t)^s = (1 - t)^s \cdot (1 + (t / (1 - t)) \cdot (1 - z))^s` for
+$`t < 1`. -/
 theorem one_sub_mul_cpow_eq_one_sub_cpow_mul {z s : ℂ} {t : ℝ} (ht1 : t < 1) :
     (1 - z * (t : ℂ)) ^ s =
       (1 - (t : ℂ)) ^ s * (1 + ((t / (1 - t) : ℝ) : ℂ) * (1 - z)) ^ s := by
@@ -1195,8 +1243,9 @@ theorem one_sub_mul_cpow_eq_one_sub_cpow_mul {z s : ℂ} {t : ℝ} (ht1 : t < 1)
     ring
   rw [hfact, Complex.ofReal_mul_cpow h1t.le, ofReal_sub, ofReal_one]
 
-/-- Power-splitting for `t / (1 - t)` on `(0, 1)`:
-`t ^ u * (1 - t) ^ v * ((t / (1 - t)) * w) ^ s = t ^ (u + s) * (1 - t) ^ (v - s) * w ^ s`. -/
+/-- Power-splitting for $`t / (1 - t)` on $`(0, 1)`:
+$`t^u \cdot (1 - t)^v \cdot ((t / (1 - t)) \cdot w)^s = t^{u + s} \cdot (1 - t)^{v - s} \cdot w^s`.
+-/
 theorem mul_cpow_one_sub_cpow_mul_div_cpow {u v s w : ℂ} {t : ℝ}
     (ht0 : 0 < t) (ht1 : t < 1) :
     (t : ℂ) ^ u * (1 - (t : ℂ)) ^ v * (((t / (1 - t) : ℝ) : ℂ) * w) ^ s =
@@ -1214,16 +1263,17 @@ theorem mul_cpow_one_sub_cpow_mul_div_cpow {u v s w : ℂ} {t : ℝ}
   rw [Complex.ofReal_mul_cpow (div_pos ht0 h1t).le, hq_pow, ← hpow_t, ← hpow_1t]
   ring
 
-/-- For any complex base `w` and exponent `d`, `‖w ^ d‖ ≤ ‖w‖ ^ d.re * exp (π * |d.im|)`. -/
+/-- For any complex base {lean}`w` and exponent {lean}`d`,
+$`\|w^d\| \le \|w\|^{\operatorname{Re} d} \exp(\pi |\operatorname{Im} d|)`. -/
 theorem norm_cpow_le_mul_exp (w d : ℂ) :
     ‖w ^ d‖ ≤ ‖w‖ ^ d.re * Real.exp (Real.pi * |d.im|) := by
   refine (norm_cpow_le_rpow_mul_exp_abs_arg_mul_abs_im w d).trans ?_
   gcongr
   exact abs_arg_le_pi w
 
-/-- Sector-sensitive vertical-line bound for a principal complex power: for `w ≠ 0`,
-`|Real.log ‖w‖| ≤ M`, `|w.arg| ≤ θ`, and `|σ| ≤ R`,
-`‖w ^ ((σ : ℂ) + y * I)‖ ≤ Real.exp (R * M + θ * |y|)`. -/
+/-- Sector-sensitive vertical-line bound for a principal complex power: for $`w \ne 0`,
+{lean}`|Real.log ‖w‖| ≤ M`, {lean}`|w.arg| ≤ θ`, and $`|\sigma| \le R`,
+{lean}`‖w ^ ((σ : ℂ) + y * I)‖ ≤ Real.exp (R * M + θ * |y|)`. -/
 theorem norm_cpow_add_mul_I_le {w : ℂ} (hw : w ≠ 0) {R M θ : ℝ}
     (hM : |Real.log ‖w‖| ≤ M) (hθ : |w.arg| ≤ θ) {σ y : ℝ} (hσ : |σ| ≤ R) :
     ‖w ^ ((σ : ℂ) + y * I)‖ ≤ Real.exp (R * M + θ * |y|) := by
@@ -1238,8 +1288,8 @@ theorem norm_cpow_add_mul_I_le {w : ℂ} (hw : w ≠ 0) {R M θ : ℝ}
     (neg_le_abs _).trans ((abs_mul _ _).trans_le (mul_le_mul_of_nonneg_right hθ (abs_nonneg y)))
   linarith
 
-/-- Uniform norm bound for `(-log w) ^ k * exp (-s * log w)` on an annulus `δ ≤ ‖w‖ ≤ B`
-(`0 < δ`) with `‖s‖ ≤ S`. -/
+/-- Uniform norm bound for {lean}`(-log w) ^ k * exp (-s * log w)` on an annulus
+$`\delta \le \|w\| \le B` ($`0 < \delta`) with $`\|s\| \le S`. -/
 theorem norm_neg_log_pow_mul_exp_neg_mul_log_le {s w : ℂ} {S δ B : ℝ} (hS : ‖s‖ ≤ S)
     (hδ0 : 0 < δ) (hw_lo : δ ≤ ‖w‖) (hw_hi : ‖w‖ ≤ B) (k : ℕ) :
     ‖(-Complex.log w) ^ k * Complex.exp (-s * Complex.log w)‖ ≤
@@ -1291,9 +1341,10 @@ theorem norm_neg_log_pow_mul_exp_neg_mul_log_le {s w : ℂ} {S δ B : ℝ} (hS :
     _ = (|Real.log δ| + Real.pi + B) ^ k * Real.exp (S * Real.pi) *
           (Real.exp (-S * Real.log δ) + B ^ S) := by ring
 
-/-- For a nonzero base `w`, the norm of `w ^ b` is bounded uniformly for the exponent `b` in the
-closed ball of radius `R` about `a₀`:
-`‖w ^ b‖ ≤ e^{π (|Im a₀| + R)} (‖w‖^{Re a₀ − R} + ‖w‖^{Re a₀ + R})`. -/
+/-- For a nonzero base {lean}`w`, the norm of $`w^b` is bounded uniformly for the exponent {lean}`b`
+in the closed ball of radius {lean}`R` about {lean}`a₀`:
+$`\|w^b\| \le e^{\pi (|\operatorname{Im} a_0| + R)} (\|w\|^{\operatorname{Re} a_0 - R} + \|w\|^{\operatorname{Re} a_0 + R})`.
+-/
 theorem norm_cpow_le_of_mem_closedBall {w : ℂ} (hw : w ≠ 0) {a₀ b : ℂ} {R : ℝ}
     (hb : b ∈ Metric.closedBall a₀ R) :
     ‖w ^ b‖ ≤ Real.exp (Real.pi * (|a₀.im| + R)) * (‖w‖ ^ (a₀.re - R) + ‖w‖ ^ (a₀.re + R)) := by
@@ -1315,8 +1366,8 @@ theorem norm_cpow_le_of_mem_closedBall {w : ℂ} (hw : w ≠ 0) {a₀ b : ℂ} {
         gcongr
     _ = _ := mul_comm _ _
 
-/-- For `z` in the closed right half-plane (`0 ≤ z.re`) and any `d : ℂ`,
-`‖(1 + z) ^ d‖ ≤ exp (π * |d.im|) * (1 + ‖z‖) ^ max 0 d.re`. -/
+/-- For {lean}`z` in the closed right half-plane ({lean}`0 ≤ z.re`) and any $`d : \mathbb{C}`,
+$`\|(1 + z)^d\| \le \exp(\pi |\operatorname{Im} d|) (1 + \|z\|)^{\max(0, \operatorname{Re} d)}`. -/
 theorem norm_one_add_cpow_le {z : ℂ} (hz : 0 ≤ z.re) (d : ℂ) :
     ‖(1 + z) ^ d‖ ≤ Real.exp (Real.pi * |d.im|) * (1 + ‖z‖) ^ max 0 d.re := by
   have hrpow : ‖1 + z‖ ^ d.re ≤ (1 + ‖z‖) ^ max 0 d.re := by
@@ -1328,9 +1379,10 @@ theorem norm_one_add_cpow_le {z : ℂ} (hz : 0 ≤ z.re) (d : ℂ) :
   exact (norm_cpow_le_mul_exp _ _).trans <|
     (mul_comm _ _).trans_le (mul_le_mul_of_nonneg_left hrpow (Real.exp_pos _).le)
 
-/-- Along any ray `1 + r * exp (θ * I)` avoiding the negative real axis (`|θ| < π`, `0 ≤ r`),
-`‖(1 + r * exp (θ * I)) ^ d‖ ≤ exp (π * |d.im|) * (cos (θ / 2)) ^ min 0 d.re *
-(1 + r) ^ max 0 d.re`. -/
+/-- Along any ray {lean}`1 + r * exp (θ * I)` avoiding the negative real axis ($`|\theta| < \pi`,
+$`0 \le r`),
+$`\|(1 + r \exp(\theta I))^d\| \le \exp(\pi |\operatorname{Im} d|) (\cos(\theta / 2))^{\min(0, \operatorname{Re} d)} (1 + r)^{\max(0, \operatorname{Re} d)}`.
+-/
 theorem norm_one_add_ofReal_mul_exp_mul_I_cpow_le {θ r : ℝ} (hθ : |θ| < Real.pi)
     (hr : 0 ≤ r) (d : ℂ) :
     ‖(1 + (r : ℂ) * exp ((θ : ℂ) * I)) ^ d‖ ≤
@@ -1353,14 +1405,15 @@ theorem norm_one_add_ofReal_mul_exp_mul_I_cpow_le {θ r : ℝ} (hθ : |θ| < Rea
   exact (norm_cpow_le_mul_exp w d).trans <|
     (mul_le_mul_of_nonneg_right hrpow (Real.exp_pos _).le).trans_eq (by ring)
 
-/-- For every complex number `w`, the principal square root `(-w) ^ (1 / 2 : ℂ)` equals either
-`I * w ^ (1 / 2 : ℂ)` or `-(I * w ^ (1 / 2 : ℂ))`, since both sides square to `-w`. -/
+/-- For every complex number {lean}`w`, the principal square root $`(-w)^{1 / 2 : \mathbb{C}}`
+equals either $`I \cdot w^{1 / 2 : \mathbb{C}}` or $`-(I \cdot w^{1 / 2 : \mathbb{C}})`, since both
+sides square to $`-w`. -/
 theorem neg_cpow_half_eq_or_eq_neg (w : ℂ) :
     (-w) ^ (1 / 2 : ℂ) = I * w ^ (1 / 2 : ℂ) ∨
       (-w) ^ (1 / 2 : ℂ) = -(I * w ^ (1 / 2 : ℂ)) :=
   sq_eq_sq_iff_eq_or_eq_neg.mp <| by rw [mul_pow, I_sq]; simp [one_div]
 
-/-- On the unit circle, `w ^ ((-k - 2) / 2)` is `w⁻¹` times the conjugate of `w ^ (k / 2)`. -/
+/-- On the unit circle, $`w^{(-k - 2) / 2}` is $`w^{-1}` times the conjugate of $`w^{k / 2}`. -/
 theorem cpow_neg_sub_two_div_two_eq_inv_mul_conj_cpow {w : ℂ} (hw : ‖w‖ = 1) (k : ℤ) :
     w ^ (((-k - 2 : ℤ) : ℂ) / 2) = w⁻¹ * conj (w ^ ((k : ℂ) / 2)) := by
   have hw₀ := norm_ne_zero_iff.1 (hw.trans_ne one_ne_zero)
@@ -1372,8 +1425,8 @@ theorem cpow_neg_sub_two_div_two_eq_inv_mul_conj_cpow {w : ℂ} (hw : ‖w‖ = 
     ring
   rw [hexp, cpow_add _ _ hw₀, cpow_neg_one, cpow_neg, inv_eq_conj hn]
 
-/-- Reversing a finite sum of powers: for `z ≠ 0`,
-`z^{a−n} ∑_{k<n} f(n − 1 − k) z^k = z^{a−1} ∑_{k<n} f(k) / z^k`. -/
+/-- Reversing a finite sum of powers: for $`z \ne 0`,
+$`z^{a-n} \sum_{k<n} f(n - 1 - k) z^k = z^{a-1} \sum_{k<n} f(k) / z^k`. -/
 theorem cpow_sub_natCast_mul_sum_mul_pow (a : ℂ) {z : ℂ} (hz : z ≠ 0) (n : ℕ) (f : ℕ → ℂ) :
     z ^ (a - n) * ∑ k ∈ Finset.range n, f (n - 1 - k) * z ^ k =
       z ^ (a - 1) * ∑ k ∈ Finset.range n, f k / z ^ k := by
@@ -1396,9 +1449,9 @@ end Complex
 
 namespace TauCeti
 
-/-- Around any `w₀ ∈ slitPlane`, there is an open ball inside `slitPlane` on which
-`w ^ (σ + i y)` and its `w`-derivative `(σ + i y) w ^ (σ + i y - 1)` satisfy uniform exponential
-bounds in `|y|` with rate strictly below `Real.pi`. -/
+/-- Around any {lean}`w₀ ∈ slitPlane`, there is an open ball inside {name}`slitPlane` on which
+$`w^{\sigma + i y}` and its $`w`-derivative $`(\sigma + i y) w^{\sigma + i y - 1}` satisfy uniform
+exponential bounds in $`|y|` with rate strictly below {name}`Real.pi`. -/
 theorem exists_ball_slitPlane_cpow_le {w₀ : ℂ} (hw₀ : w₀ ∈ slitPlane) (σ : ℝ) :
     ∃ ε > 0, ∃ θ < Real.pi, ∃ M > 0, ∀ w ∈ Metric.ball w₀ ε,
       w ∈ slitPlane ∧
@@ -1434,9 +1487,10 @@ theorem exists_ball_slitPlane_cpow_le {w₀ : ℂ} (hw₀ : w₀ ∈ slitPlane) 
 
 end TauCeti
 
-/-- Derivative of the principal square root `w ↦ f w ^ (1 / 2 : ℂ)` at a point where `f x` lies
-in `Complex.slitPlane`: the derivative is `f' / (2 * f x ^ (1 / 2 : ℂ))`. The variable ranges over
-any nontrivially normed field `𝕜` over which `ℂ` is a normed algebra, such as `ℝ` or `ℂ`. -/
+/-- Derivative of the principal square root $`w \mapsto f w^{1 / 2 : \mathbb{C}}` at a point where
+{lean}`f x` lies in {name}`Complex.slitPlane`: the derivative is
+{lean}`f' / (2 * f x ^ (1 / 2 : ℂ))`. The variable ranges over any nontrivially normed field
+{lean}`𝕜` over which $`\mathbb{C}` is a normed algebra, such as $`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem HasDerivAt.cpow_half {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ]
     {f : 𝕜 → ℂ} {f' : ℂ} {x : 𝕜} (hf : HasDerivAt f f' x) (hx : f x ∈ Complex.slitPlane) :
     HasDerivAt (fun w : 𝕜 ↦ f w ^ (1 / 2 : ℂ)) (f' / (2 * f x ^ (1 / 2 : ℂ))) x := by

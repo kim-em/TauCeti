@@ -15,43 +15,50 @@ import TauCeti.Analysis.Matrix.SpecialOrthogonal
 import TauCeti.Analysis.MvPolynomial.Laplacian
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
 import TauCeti.RingTheory.Polynomial.CyclicInvariants.SemiInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the zonal harmonic
 
-For `n ≥ 3` and a unit vector `η` of `ℝⁿ`, the harmonic homogeneous polynomials of degree `l`
-that are invariant under the stabilizer `K_η` of `η` in `SO(n)` form the line spanned by the zonal
-harmonic `Z_{l,η}` (`TauCeti.zonalHarmonic`): such a polynomial `p` equals `p(η) Z_{l,η}`
-(`TauCeti.eq_smul_zonalHarmonic`). This is the class-one property of the representation of
-`SO(n)` on the spherical harmonics of degree `l`, the identification behind the addition theorem
-and the zonal spherical functions of `(SO(n), SO(n - 1))`
-(Vilenkin–Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2, §10.2.1, Lemma,
-p. 173, and §9.2.6, pp. 35–36; Dieudonné, *Special Functions and Linear Representations of Lie
-Groups*, §7, p. 23; Wawrzyńczyk, *Group Representations and Special Functions*, Theorem 9.2.4,
-pp. 326–327, and (9.2.10)–(9.2.11), p. 330).
+For $`n \ge 3` and a unit vector $`\eta` of $`\mathbb{R}^n`, the harmonic homogeneous polynomials of
+degree $`l` that are invariant under the stabilizer $`K_{\eta}` of $`\eta` in
+$`\operatorname{SO}(n)` form the line spanned by the zonal harmonic $`Z_{l,\eta}`
+({name}`TauCeti.zonalHarmonic`): such a polynomial $`p` equals $`p(\eta) Z_{l,\eta}`
+({forward}`TauCeti.eq_smul_zonalHarmonic`). This is the class-one property of the representation of
+$`\operatorname{SO}(n)` on the spherical harmonics of degree $`l`, the identification behind the
+addition theorem and the zonal spherical functions of
+$`(\operatorname{SO}(n), \operatorname{SO}(n - 1))` (Vilenkin–Klimyk, _Representation of Lie Groups
+and Special Functions_, Vol. 2, §10.2.1, Lemma, p. 173, and §9.2.6, pp. 35–36; Dieudonné, *Special
+Functions and Linear Representations of Lie Groups*, §7, p. 23; Wawrzyńczyk, _Group Representations
+and Special Functions_, Theorem 9.2.4, pp. 326–327, and (9.2.10)–(9.2.11), p. 330).
 
-For `n = 2` the stabilizer of `η` is trivial and the statement fails: every element of the
-two-dimensional space `H_l(ℝ²)`, `l ≥ 1`, is invariant.
+For $`n = 2` the stabilizer of $`\eta` is trivial and the statement fails: every element of the
+two-dimensional space $`H_l(\mathbb{R}^2)`, $`l \ge 1`, is invariant.
 
 ## Main results
 
-* `TauCeti.eq_smul_zonalHarmonic`: for `n ≥ 3` and a unit vector `η`, a `K_η`-invariant harmonic
-  homogeneous polynomial `p` of degree `l` is `p(η) Z_{l,η}`.
+* {forward}`TauCeti.eq_smul_zonalHarmonic`: for $`n \ge 3` and a unit vector $`\eta`, a
+  $`K_{\eta}`-invariant harmonic homogeneous polynomial $`p` of degree $`l` is
+  $`p(\eta) Z_{l,\eta}`.
 
 ## Implementation notes
 
-Fix a unit vector `ζ` orthogonal to `η`. For `n ≥ 3`, `K_η` is transitive on each set
-`{x : ⟪η, x⟫ = a, |x| = r}` (`TauCeti.exists_mem_stabilizer_smul_eq`), so an invariant `p`
-is determined by its values on the half-plane spanned by `η` and `ζ`. Its restriction
-`G(u) = p(ζ + u η)` has degree at most `l` and, since `ζ + u η` and `-(ζ - u η)` lie in one
-`K_η`-orbit, only coefficients `g_j` with `j ≡ l (mod 2)`. Off the axis `ℝ η` homogeneity
-then gives `p(x) = |x|ˡ P(⟪η, x⟫ / |x|)` with the polynomial
-`P(t) = ∑_{j ≡ l (2)} g_j tʲ (1 - t²)^{(l - j)/2}`. Because `p` is harmonic, the Laplacian
-of `|x|ˡ P(⟪η, x⟫ / |x|)` (`TauCeti.laplacian_norm_rpow_mul_comp_inner_div_norm`) vanishes, so
-`P` satisfies the differential equation of `ω_{n,l}` on `(-1, 1)`, hence identically, and is
-`P(1) ω_{n,l}` (`TauCeti.eq_C_mul_zonalPolynomial_of_ode`). So `p = P(1) Z_{l,η}` off the axis,
-and multiplying by `|x|² - ⟪η, x⟫²`, which vanishes exactly on the axis, gives the identity of
-polynomials.
+Fix a unit vector $`\zeta` orthogonal to $`\eta`. For $`n \ge 3`, $`K_{\eta}` is transitive on each
+set $`\{x : \langle \eta, x \rangle = a, |x| = r\}` ({name}`TauCeti.exists_mem_stabilizer_smul_eq`),
+so an invariant $`p` is determined by its values on the half-plane spanned by $`\eta` and $`\zeta`.
+Its restriction $`G(u) = p(\zeta + u \eta)` has degree at most $`l` and, since $`\zeta + u \eta` and
+$`-(\zeta - u \eta)` lie in one $`K_{\eta}`-orbit, only coefficients $`g_j` with
+$`j \equiv l(\operatorname{mod}(2))`. Off the axis $`\mathbb{R} \eta` homogeneity then gives
+$`p(x) = |x|^l P(\langle \eta, x \rangle / |x|)` with the polynomial
+$`P(t) = \sum_{j \equiv l (2)} g_j t^j (1 - t^2)^{(l - j)/2}`. Because $`p` is harmonic, the
+Laplacian of $`|x|^l P(\langle \eta, x \rangle / |x|)`
+({name}`TauCeti.laplacian_norm_rpow_mul_comp_inner_div_norm`) vanishes, so $`P` satisfies the
+differential equation of $`\omega_{n,l}` on $`(-1, 1)`, hence identically, and is
+$`P(1) \omega_{n,l}` ({name}`TauCeti.eq_C_mul_zonalPolynomial_of_ode`). So $`p = P(1) Z_{l,\eta}`
+off the axis, and multiplying by $`|x|^2 - \langle \eta, x \rangle^2`, which vanishes exactly on the
+axis, gives the identity of polynomials.
 -/
 
 public section
@@ -64,28 +71,29 @@ namespace TauCeti
 
 variable {n l : ℕ} {η ζ : EuclideanSpace ℝ (Fin n)} {p : MvPolynomial (Fin n) ℝ}
 
-/-- The restriction `u ↦ p(ζ + u η)` of `p` to the line through `ζ` in the direction `η`. -/
+/-- The restriction $`u \mapsto p(\zeta + u \eta)` of {lean}`p` to the line through {lean}`ζ` in the
+direction {lean}`η`. -/
 private noncomputable def lineRestriction (p : MvPolynomial (Fin n) ℝ)
     (η ζ : EuclideanSpace ℝ (Fin n)) : ℝ[X] :=
   MvPolynomial.aeval (fun i ↦ C (ζ i) + C (η i) * X) p
 
-/-- The line restriction evaluates `p` at `ζ + u η`. -/
+/-- The line restriction evaluates {lean}`p` at $`\zeta + u \eta`. -/
 private theorem eval_lineRestriction (p : MvPolynomial (Fin n) ℝ)
     (η ζ : EuclideanSpace ℝ (Fin n)) (u : ℝ) :
     (lineRestriction p η ζ).eval u = MvPolynomial.eval (fun i ↦ (ζ + u • η) i) p := by
   rw [lineRestriction, MvPolynomial.eval_aeval_C_add_C_mul_X]
   rw [WithLp.ofLp_add, WithLp.ofLp_smul]
 
-/-- The **axial profile** `∑_{j ≡ l (2)} g_j tʲ (1 - t²)^{(l - j)/2}` of `p`, where `g_j` are
-the coefficients of the restriction of `p` to the line `ζ + u η`. -/
+/-- The *axial profile* $`\sum_{j \equiv l (2)} g_j t^j (1 - t^2)^{(l - j)/2}` of {lean}`p`, where
+$`g_j` are the coefficients of the restriction of {lean}`p` to the line $`\zeta + u \eta`. -/
 private noncomputable def axialProfile (p : MvPolynomial (Fin n) ℝ)
     (η ζ : EuclideanSpace ℝ (Fin n)) (l : ℕ) : ℝ[X] :=
   ∑ j ∈ Finset.range (l + 1), if Even (l - j) then
     C ((lineRestriction p η ζ).coeff j) * X ^ j * (1 - X ^ 2) ^ ((l - j) / 2) else 0
 
-/-- For `p` invariant and homogeneous of degree `l`, the restriction of `p` to the line `ζ + u η`
-with `ζ ⊥ η` has only coefficients of the parity of `l`: `ζ + u η` and `-(ζ - u η)` lie in one
-`K_η`-orbit. -/
+/-- For {lean}`p` invariant and homogeneous of degree {lean}`l`, the restriction of {lean}`p` to the
+line $`\zeta + u \eta` with $`\zeta \bot \eta` has only coefficients of the parity of {lean}`l`:
+$`\zeta + u \eta` and $`-(\zeta - u \eta)` lie in one $`K_{\eta}`-orbit. -/
 private theorem coeff_lineRestriction_eq_zero_of_not_even (hn : 3 ≤ n) (hηζ : ⟪η, ζ⟫_ℝ = 0)
     (hp : p.IsHomogeneous l)
     (hinv : ∀ k ∈ MulAction.stabilizer (Matrix.specialOrthogonalGroup (Fin n) ℝ) η,
@@ -111,8 +119,8 @@ private theorem coeff_lineRestriction_eq_zero_of_not_even (hn : 3 ≤ n) (hηζ 
   rw [Nat.even_iff]
   omega
 
-/-- Off the axis `ℝ η`, a `K_η`-invariant homogeneous polynomial of degree `l` is
-`|x|ˡ P(⟪η, x⟫ / |x|)` for its axial profile `P`. -/
+/-- Off the axis $`\mathbb{R} \eta`, a $`K_{\eta}`-invariant homogeneous polynomial of degree
+{lean}`l` is $`|x|^l P(\langle \eta, x \rangle / |x|)` for its axial profile $`P`. -/
 private theorem eval_eq_norm_pow_mul_axialProfile (hn : 3 ≤ n) (hη : ‖η‖ = 1) (hζ : ‖ζ‖ = 1)
     (hηζ : ⟪η, ζ⟫_ℝ = 0) (hp : p.IsHomogeneous l)
     (hinv : ∀ k ∈ MulAction.stabilizer (Matrix.specialOrthogonalGroup (Fin n) ℝ) η,
@@ -155,8 +163,8 @@ private theorem eval_eq_norm_pow_mul_axialProfile (hn : 3 ≤ n) (hη : ‖η‖
   · rw [ite_eq_right hj', coeff_lineRestriction_eq_zero_of_not_even hn hηζ hp hinv hj', zero_mul,
       mul_zero, eval_zero, mul_zero]
 
-/-- The axial profile of a `K_η`-invariant harmonic polynomial of degree `l` satisfies the
-differential equation of `ω_{n,l}`, for `n ≥ 3`. -/
+/-- The axial profile of a $`K_{\eta}`-invariant harmonic polynomial of degree {lean}`l` satisfies
+the differential equation of $`\omega_{n,l}`, for $`n \ge 3`. -/
 private theorem axialProfile_ode (hn : 3 ≤ n) (hη : ‖η‖ = 1) (hζ : ‖ζ‖ = 1)
     (hηζ : ⟪η, ζ⟫_ℝ = 0) (hp : p ∈ MvPolynomial.harmonicSubmodule (Fin n) ℝ l)
     (hinv : ∀ k ∈ MulAction.stabilizer (Matrix.specialOrthogonalGroup (Fin n) ℝ) η,
@@ -207,9 +215,9 @@ private theorem axialProfile_ode (hn : 3 ≤ n) (hη : ‖η‖ = 1) (hζ : ‖�
     eval_X, eval_C]
   linear_combination h0
 
-/-- A polynomial that agrees with `c Z_{l,η}` off the axis `ℝ η` is `c Z_{l,η}`, for a unit
-vector `η` and `n ≥ 2`: the product with `|x|² - ⟪η, x⟫²`, which vanishes exactly on the axis,
-is zero. -/
+/-- A polynomial that agrees with $`c Z_{l,\eta}` off the axis $`\mathbb{R} \eta` is
+$`c Z_{l,\eta}`, for a unit vector {lean}`η` and $`n \ge 2`: the product with
+$`|x|^2 - \langle \eta, x \rangle^2`, which vanishes exactly on the axis, is zero. -/
 private theorem eq_smul_zonalHarmonic_of_eval_eq (hn : 2 ≤ n) (hη : ‖η‖ = 1) {c : ℝ}
     (hoff : ∀ x : EuclideanSpace ℝ (Fin n), ⟪η, x⟫_ℝ ^ 2 < ‖x‖ ^ 2 →
       MvPolynomial.eval (fun i ↦ x i) p =
@@ -238,9 +246,9 @@ private theorem eq_smul_zonalHarmonic_of_eval_eq (hn : 2 ≤ n) (hη : ‖η‖ 
     ← EuclideanSpace.real_norm_sq_eq, hζ] at h1
   norm_num at h1
 
-/-- **Uniqueness of the zonal harmonic.** For `n ≥ 3` and a unit vector `η`, a harmonic
-homogeneous polynomial `p` of degree `l` invariant under the rotations fixing `η` is the multiple
-`p(η) Z_{l,η}` of the zonal harmonic. -/
+/-- *Uniqueness of the zonal harmonic.* For $`n \ge 3` and a unit vector {lean}`η`, a harmonic
+homogeneous polynomial {lean}`p` of degree {lean}`l` invariant under the rotations fixing {lean}`η`
+is the multiple $`p(\eta) Z_{l,\eta}` of the zonal harmonic. -/
 theorem eq_smul_zonalHarmonic (hn : 3 ≤ n) (hη : ‖η‖ = 1)
     (hp : p ∈ MvPolynomial.harmonicSubmodule (Fin n) ℝ l)
     (hinv : ∀ k ∈ MulAction.stabilizer (Matrix.specialOrthogonalGroup (Fin n) ℝ) η,

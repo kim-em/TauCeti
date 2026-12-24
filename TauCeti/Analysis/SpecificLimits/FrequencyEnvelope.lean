@@ -9,54 +9,62 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frequency envelopes
 
-A frequency envelope for `u` records, at each dyadic frequency `2^k`, `k ∈ ℤ`, an upper bound
-`c_k` for the size `a_k = ‖P_k u‖_X` of the Littlewood–Paley block of `u` in a translation-invariant
-space `X`, chosen to vary slowly with `k`: `2^{-δ(j-k)} c_j ≲ c_k ≲ 2^{δ(j-k)} c_j` for `j > k`.
-Everything here is a statement about real sequences indexed by `ℤ`; it is applied to the weighted
-block sizes of elements of homogeneous Besov spaces in
-`TauCeti.Analysis.FunctionalSpaces.BesovSpace.FrequencyEnvelope`.
+A frequency envelope for $`u` records, at each dyadic frequency $`2^k`, $`k \in \mathbb{Z}`, an
+upper bound $`c_k` for the size $`a_k = \|P_k u\|_X` of the Littlewood–Paley block of $`u` in a
+translation-invariant space $`X`, chosen to vary slowly with $`k`:
+$`2^{-\delta(j-k)} c_j \lesssim c_k \lesssim 2^{\delta(j-k)} c_j` for $`j > k`. Everything here is a
+statement about real sequences indexed by $`\mathbb{Z}`; it is applied to the weighted block sizes
+of elements of homogeneous Besov spaces in
+{module -checked}`TauCeti.Analysis.FunctionalSpaces.BesovSpace.FrequencyEnvelope`.
 
 Following Oh–Tataru, Definitions 3.2–3.4 and Lemma 3.5:
 
-* `TauCeti.IsSlowlyVarying σ₁ σ₂ c`: `2^{-σ₁(j-k)} c_j ≲ c_k ≲ 2^{σ₂(j-k)} c_j` for `j > k`.
-* `TauCeti.IsFrequencyEnvelope δ a c`: `c` is positive, or identically zero, majorizes `a`, and is
-  slowly varying with both rates `δ`. The zero sequence is an envelope of `a` exactly when
-  `a ≤ 0`.
-* `TauCeti.IsAdmissibleEnvelope σ₁ σ₂ ε c`: `c` is `(-σ₁, σ₂)`-admissible, that is slowly varying
-  with the rates `σ₁(1 - ε)` and `σ₂(1 - ε)`.
-* `TauCeti.dyadicLowSum r d k = ∑_{j < k} 2^{r(j-k)} d_j` and `TauCeti.dyadicLowSup r c k =
-  sup_{j < k} 2^{r(j-k)} c_j`, so that the sequence `c^{[σ]}` of Oh–Tataru is
-  `dyadicLowSup ((1 - ε) σ) c`.
-* `TauCeti.IsFrequencyCompatible σ ε c d`: `d` is `σ`-compatible with `c`, that is the sums
-  `∑_{j < k} 2^{σ(1-ε)(j-k)} d_j` converge and `c_k ∑_{j < k} 2^{σ(1-ε)(j-k)} d_j ≲ d_k`.
+* {forward_lean}`TauCeti.IsSlowlyVarying σ₁ σ₂ c`:
+  $`2^{-\sigma_1(j-k)} c_j \lesssim c_k \lesssim 2^{\sigma_2(j-k)} c_j` for $`j > k`.
+* {forward_lean}`TauCeti.IsFrequencyEnvelope δ a c`: $`c` is positive, or identically zero,
+  majorizes $`a`, and is slowly varying with both rates $`\delta`. The zero sequence is an envelope
+  of $`a` exactly when $`a \le 0`.
+* {forward_lean}`TauCeti.IsAdmissibleEnvelope σ₁ σ₂ ε c`: $`c` is
+  $`(-\sigma_1, \sigma_2)`-admissible, that is slowly varying with the rates
+  $`\sigma_1(1 - \varepsilon)` and $`\sigma_2(1 - \varepsilon)`.
+* $`\operatorname{dyadicLowSum}(r, d, k) = \sum_{j < k} 2^{r(j-k)} d_j` and
+  $`\operatorname{dyadicLowSup}(r, c, k) = \sup_{j < k} 2^{r(j-k)} c_j`, so that the sequence
+  $`c^{[\sigma]}` of Oh–Tataru is {forward_lean (ns := TauCeti)}`dyadicLowSup ((1 - ε) * σ) c`.
+* {forward_lean}`TauCeti.IsFrequencyCompatible σ ε c d`: $`d` is $`\sigma`-compatible with $`c`,
+  that is the sums $`\sum_{j < k} 2^{\sigma(1-\varepsilon)(j-k)} d_j` converge and
+  $`c_k \sum_{j < k} 2^{\sigma(1-\varepsilon)(j-k)} d_j \lesssim d_k`.
 
 ## Main results
 
-* `TauCeti.exists_isFrequencyEnvelope_of_summable_sq`: every square-summable sequence has a
-  frequency envelope that is `(-σ₁, σ₂)`-admissible, with `‖c‖_{ℓ²} ≲ ‖a‖_{ℓ²}`, the constant
-  depending only on the rates. The envelope is `TauCeti.frequencyEnvelopeOf r a`, with
-  `c_k² = ∑_j 2^{-2r|j-k|} a_j²`.
-* `TauCeti.IsSlowlyVarying.of_le_two_rpow_mul_abs`: a nonnegative sequence with
-  `c_k ≤ 2^{r|k-k'|} c_{k'}` is slowly varying with all rates at least `r`.
-* `TauCeti.mul_dyadicLowSum_add_mul_dyadicLowSum_le` and
-  `TauCeti.isFrequencyCompatible_add_mul_dyadicLowSum` (Lemma 3.5): if `0 ≤ c ≤ M`, `0 ≤ d`,
-  `σ' < σ(1 - ε)` and the sums `∑_{j < k} 2^{σ'(j-k)} d_j` are finite, then
-  `e_k = d_k + c_k ∑_{j < k} 2^{σ'(j-k)} d_j` is `σ`-compatible with `c`, with constant
-  `1 + M / (2^{σ(1-ε) - σ'} - 1)`; the sums for `e` converge by
-  `TauCeti.summable_dyadicLowSum_add_mul_dyadicLowSum`. No slow variation of `c` or `d` is needed.
+* {forward}`TauCeti.exists_isFrequencyEnvelope_of_summable_sq`: every square-summable sequence has a
+  frequency envelope that is $`(-\sigma_1, \sigma_2)`-admissible, with
+  $`\|c\|_{\ell^2} \lesssim \|a\|_{\ell^2}`, the constant depending only on the rates. The envelope
+  is {forward_lean}`TauCeti.frequencyEnvelopeOf r a`, with $`c_k^2 = \sum_j 2^{-2r|j-k|} a_j^2`.
+* {forward}`TauCeti.IsSlowlyVarying.of_le_two_rpow_mul_abs`: a nonnegative sequence with
+  $`c_k \le 2^{r|k-k'|} c_{k'}` is slowly varying with all rates at least $`r`.
+* {forward}`TauCeti.mul_dyadicLowSum_add_mul_dyadicLowSum_le` and
+  {forward}`TauCeti.isFrequencyCompatible_add_mul_dyadicLowSum` (Lemma 3.5): if $`0 \le c \le M`,
+  $`0 \le d`, $`\sigma' < \sigma(1 - \varepsilon)` and the sums $`\sum_{j < k} 2^{\sigma'(j-k)} d_j`
+  are finite, then $`e_k = d_k + c_k \sum_{j < k} 2^{\sigma'(j-k)} d_j` is $`\sigma`-compatible with
+  $`c`, with constant $`1 + M / (2^{\sigma(1-\varepsilon) - \sigma'} - 1)`; the sums for $`e`
+  converge by {forward}`TauCeti.summable_dyadicLowSum_add_mul_dyadicLowSum`. No slow variation of
+  $`c` or $`d` is needed.
 
-Examples and counterexamples: `TauCeti.isFrequencyEnvelope_single` (a single nonzero block),
-`TauCeti.not_isAdmissibleEnvelope_two_rpow` (a sequence growing too fast to be admissible),
-`TauCeti.isFrequencyEnvelope_zero` (the zero envelope of zero data) and
-`TauCeti.not_summable_dyadicLowSum_one` (a lower sum that is infinite).
+Examples and counterexamples: {forward}`TauCeti.isFrequencyEnvelope_single` (a single nonzero
+block), {forward}`TauCeti.not_isAdmissibleEnvelope_two_rpow` (a sequence growing too fast to be
+admissible), {forward}`TauCeti.isFrequencyEnvelope_zero` (the zero envelope of zero data) and
+{forward}`TauCeti.not_summable_dyadicLowSum_one` (a lower sum that is infinite).
 
 ## References
 
-* S.-J. Oh and D. Tataru, *The Yang–Mills heat flow and the caloric gauge*, Astérisque 436
+* S.-J. Oh and D. Tataru, _The Yang–Mills heat flow and the caloric gauge_, Astérisque 436
   (2022), arXiv:1709.08599, Section 3, Definitions 3.2–3.4 (frequency envelopes, admissibility
   and compatibility) and Lemma 3.5.
 -/
@@ -67,22 +75,24 @@ noncomputable section
 
 namespace TauCeti
 
-/-- A sequence `c : ℤ → ℝ` is **slowly varying with rates `σ₁` and `σ₂`** if, up to a constant,
-it grows by at most `2^{σ₁ m}` and decays by at most `2^{-σ₂ m}` over `m` steps to the right:
-`2^{-σ₁(j-k)} c_j ≲ c_k ≲ 2^{σ₂(j-k)} c_j` for `j > k`. -/
+/-- A sequence $`c : \mathbb{Z} \to \mathbb{R}` is *slowly varying with rates {lean}`σ₁` and
+{lean}`σ₂`* if, up to a constant, it grows by at most $`2^{\sigma_1 m}` and decays by at most
+$`2^{-\sigma_2 m}` over $`m` steps to the right:
+$`2^{-\sigma_1(j-k)} c_j \lesssim c_k \lesssim 2^{\sigma_2(j-k)} c_j` for $`j > k`. -/
 def IsSlowlyVarying (σ₁ σ₂ : ℝ) (c : ℤ → ℝ) : Prop :=
   ∃ C : ℝ, ∀ k j : ℤ, k < j →
     (2 : ℝ) ^ (-σ₁ * (j - k : ℝ)) * c j ≤ C * c k ∧ c k ≤ C * (2 : ℝ) ^ (σ₂ * (j - k : ℝ)) * c j
 
-/-- A **frequency envelope** with rate `δ` for the block sizes `a_k = ‖P_k u‖_X`, `k ∈ ℤ`: a
-sequence `c` that is positive or identically zero, majorizes `a`, and is slowly varying with both
-rates `δ`, `2^{-δ(j-k)} c_j ≲ c_k ≲ 2^{δ(j-k)} c_j` for `j > k`. -/
+/-- A *frequency envelope* with rate {lean}`δ` for the block sizes $`a_k = \|P_k u\|_X`,
+$`k \in \mathbb{Z}`: a sequence {lean}`c` that is positive or identically zero, majorizes {lean}`a`,
+and is slowly varying with both rates {lean}`δ`,
+$`2^{-\delta(j-k)} c_j \lesssim c_k \lesssim 2^{\delta(j-k)} c_j` for $`j > k`. -/
 structure IsFrequencyEnvelope (δ : ℝ) (a c : ℤ → ℝ) : Prop where
   /-- The envelope is positive, or identically zero. -/
   pos_or_eq_zero : (∀ k, 0 < c k) ∨ c = 0
   /-- The envelope majorizes the block sizes. -/
   le : ∀ k, a k ≤ c k
-  /-- The envelope is slowly varying with both rates `δ`. -/
+  /-- The envelope is slowly varying with both rates {lean}`δ`. -/
   isSlowlyVarying : IsSlowlyVarying δ δ c
 
 /-- A frequency envelope is nonnegative. -/
@@ -92,24 +102,27 @@ theorem IsFrequencyEnvelope.nonneg {δ : ℝ} {a c : ℤ → ℝ} (h : IsFrequen
   · exact (hc k).le
   · exact le_rfl
 
-/-- A sequence is **`(-σ₁, σ₂)`-admissible** (with the loss `ε`) if it is slowly varying with the
-rates `σ₁(1 - ε)` and `σ₂(1 - ε)`:
-`2^{-σ₁(1-ε)(j-k)} c_j ≲ c_k ≲ 2^{σ₂(1-ε)(j-k)} c_j` for `j > k`. -/
+/-- A sequence is *$`(-\sigma_1, \sigma_2)`-admissible* (with the loss {lean}`ε`) if it is slowly
+varying with the rates $`\sigma_1(1 - \varepsilon)` and $`\sigma_2(1 - \varepsilon)`:
+$`2^{-\sigma_1(1-\varepsilon)(j-k)} c_j \lesssim c_k \lesssim 2^{\sigma_2(1-\varepsilon)(j-k)} c_j`
+for $`j > k`. -/
 def IsAdmissibleEnvelope (σ₁ σ₂ ε : ℝ) (c : ℤ → ℝ) : Prop :=
   IsSlowlyVarying (σ₁ * (1 - ε)) (σ₂ * (1 - ε)) c
 
-/-- The weighted lower sum `∑_{j < k} 2^{r(j-k)} d_j`. It is `0` when the series does not
+/-- The weighted lower sum $`\sum_{j < k} 2^{r(j-k)} d_j`. It is $`0` when the series does not
 converge. -/
 def dyadicLowSum (r : ℝ) (d : ℤ → ℝ) (k : ℤ) : ℝ :=
   ∑' j : Set.Iio k, (2 : ℝ) ^ (r * ((j : ℤ) - k : ℝ)) * d j
 
-/-- The weighted lower supremum `sup_{j < k} 2^{r(j-k)} c_j`; the sequence `c^{[σ]}` of Oh–Tataru
-is `dyadicLowSup ((1 - ε) * σ) c`. It is `0` when the family is not bounded above. -/
+/-- The weighted lower supremum $`\sup_{j < k} 2^{r(j-k)} c_j`; the sequence $`c^{[\sigma]}` of
+Oh–Tataru is {forward_lean}`dyadicLowSup ((1 - ε) * σ) c`. It is $`0` when the family is not bounded
+above. -/
 def dyadicLowSup (r : ℝ) (c : ℤ → ℝ) (k : ℤ) : ℝ :=
   ⨆ j : Set.Iio k, (2 : ℝ) ^ (r * ((j : ℤ) - k : ℝ)) * c j
 
-/-- `d` is **`σ`-compatible** with `c` (with the loss `ε`) if the sums
-`∑_{j < k} 2^{σ(1-ε)(j-k)} d_j` converge and `c_k ∑_{j < k} 2^{σ(1-ε)(j-k)} d_j ≲ d_k`. -/
+/-- {lean}`d` is *{lean}`σ`-compatible* with {lean}`c` (with the loss {lean}`ε`) if the sums
+$`\sum_{j < k} 2^{\sigma(1-\varepsilon)(j-k)} d_j` converge and
+$`c_k \sum_{j < k} 2^{\sigma(1-\varepsilon)(j-k)} d_j \lesssim d_k`. -/
 def IsFrequencyCompatible (σ ε : ℝ) (c d : ℤ → ℝ) : Prop :=
   (∀ k : ℤ, Summable fun j : Set.Iio k ↦ (2 : ℝ) ^ (σ * (1 - ε) * ((j : ℤ) - k : ℝ)) * d (j : ℤ)) ∧
     ∃ C : ℝ, ∀ k, c k * dyadicLowSum (σ * (1 - ε)) d k ≤ C * d k
@@ -139,13 +152,13 @@ theorem isFrequencyCompatible_iff {σ ε : ℝ} {c d : ℤ → ℝ} :
       ∃ C : ℝ, ∀ k, c k * dyadicLowSum (σ * (1 - ε)) d k ≤ C * d k :=
   Iff.rfl
 
-/-- The lower sums of a sequence compatible with `c` converge. -/
+/-- The lower sums of a sequence compatible with {lean}`c` converge. -/
 theorem IsFrequencyCompatible.summable {σ ε : ℝ} {c d : ℤ → ℝ} (h : IsFrequencyCompatible σ ε c d)
     (k : ℤ) :
     Summable fun j : Set.Iio k ↦ (2 : ℝ) ^ (σ * (1 - ε) * ((j : ℤ) - k : ℝ)) * d (j : ℤ) :=
   h.1 k
 
-/-- The compatibility bound `c_k ∑_{j < k} 2^{σ(1-ε)(j-k)} d_j ≤ C d_k`. -/
+/-- The compatibility bound $`c_k \sum_{j < k} 2^{\sigma(1-\varepsilon)(j-k)} d_j \le C d_k`. -/
 theorem IsFrequencyCompatible.exists_le {σ ε : ℝ} {c d : ℤ → ℝ}
     (h : IsFrequencyCompatible σ ε c d) :
     ∃ C : ℝ, ∀ k, c k * dyadicLowSum (σ * (1 - ε)) d k ≤ C * d k :=
@@ -169,8 +182,8 @@ theorem IsSlowlyVarying.mono {σ₁ σ₂ τ₁ τ₂ : ℝ} {c : ℤ → ℝ} (
     (hC k j hkj).2.trans hCj⟩
   exact Real.rpow_le_rpow_of_exponent_le one_le_two (by nlinarith)
 
-/-- A nonnegative sequence with `c_k ≤ 2^{r|k-k'|} c_{k'}` for all `k, k'` is slowly varying with
-all rates `σ₁, σ₂ ≥ r`, with constant `1`. -/
+/-- A nonnegative sequence with $`c_k \le 2^{r|k-k'|} c_{k'}` for all $`k, k'` is slowly varying
+with all rates $`\sigma_1, \sigma_2 \ge r`, with constant $`1`. -/
 theorem IsSlowlyVarying.of_le_two_rpow_mul_abs {r σ₁ σ₂ : ℝ} {c : ℤ → ℝ} (hc : ∀ k, 0 ≤ c k)
     (h₁ : r ≤ σ₁) (h₂ : r ≤ σ₂) (h : ∀ k k' : ℤ, c k ≤ 2 ^ (r * |(k - k' : ℝ)|) * c k') :
     IsSlowlyVarying σ₁ σ₂ c := by
@@ -196,13 +209,14 @@ theorem IsSlowlyVarying.of_le_two_rpow_mul_abs {r σ₁ σ₂ : ℝ} {c : ℤ �
 
 /-! ### Weighted lower sums and suprema -/
 
-/-- The lower sum as a sum over `ℤ` of the terms with `j < k`. -/
+/-- The lower sum as a sum over $`\mathbb{Z}` of the terms with $`j < k`. -/
 theorem dyadicLowSum_eq_tsum (r : ℝ) (d : ℤ → ℝ) (k : ℤ) :
     dyadicLowSum r d k = ∑' j, if j < k then (2 : ℝ) ^ (r * (j - k : ℝ)) * d j else 0 := by
   rw [dyadicLowSum, tsum_subtype (Set.Iio k) fun j : ℤ ↦ (2 : ℝ) ^ (r * (j - k : ℝ)) * d j]
   simp only [Set.indicator_apply, Set.mem_Iio]
 
-/-- The lower sum converges exactly when the sum over `ℤ` of the terms with `j < k` does. -/
+/-- The lower sum converges exactly when the sum over $`\mathbb{Z}` of the terms with $`j < k` does.
+-/
 theorem summable_dyadicLowSum_iff {r : ℝ} {d : ℤ → ℝ} {k : ℤ} :
     (Summable fun j : Set.Iio k ↦ (2 : ℝ) ^ (r * ((j : ℤ) - k : ℝ)) * d (j : ℤ)) ↔
       Summable fun j ↦ if j < k then (2 : ℝ) ^ (r * (j - k : ℝ)) * d j else 0 := by
@@ -218,15 +232,15 @@ theorem dyadicLowSum_nonneg {r : ℝ} {d : ℤ → ℝ} (hd : ∀ k, 0 ≤ d k) 
     0 ≤ dyadicLowSum r d k :=
   tsum_nonneg fun j ↦ mul_nonneg (by positivity) (hd j)
 
-/-- Every weighted term `2^{r(j-k)} c_j`, `j < k`, is at most `dyadicLowSup r c k`, when these
-terms are bounded above. -/
+/-- Every weighted term $`2^{r(j-k)} c_j`, $`j < k`, is at most {lean}`dyadicLowSup r c k`, when
+these terms are bounded above. -/
 theorem le_dyadicLowSup {r : ℝ} {c : ℤ → ℝ} {k j : ℤ}
     (h : BddAbove (Set.range fun j : Set.Iio k ↦ (2 : ℝ) ^ (r * ((j : ℤ) - k : ℝ)) * c j))
     (hj : j < k) : (2 : ℝ) ^ (r * (j - k : ℝ)) * c j ≤ dyadicLowSup r c k :=
   le_ciSup h (⟨j, hj⟩ : Set.Iio k)
 
-/-- A common bound for the weighted terms `2^{r(j-k)} c_j`, `j < k`, bounds
-`dyadicLowSup r c k`. -/
+/-- A common bound for the weighted terms $`2^{r(j-k)} c_j`, $`j < k`, bounds
+{lean}`dyadicLowSup r c k`. -/
 theorem dyadicLowSup_le {r M : ℝ} {c : ℤ → ℝ} {k : ℤ}
     (h : ∀ j < k, (2 : ℝ) ^ (r * (j - k : ℝ)) * c j ≤ M) : dyadicLowSup r c k ≤ M :=
   have : Nonempty (Set.Iio k) := ⟨⟨k - 1, by simp⟩⟩
@@ -234,8 +248,8 @@ theorem dyadicLowSup_le {r M : ℝ} {c : ℤ → ℝ} {k : ℤ}
 
 /-! ### Compatibility: Lemma 3.5 -/
 
-/-- The `d` part of Lemma 3.5: `∑_{j ∈ F, j < k} 2^{s(j-k)} d_j ≤ ∑_{j < k} 2^{t(j-k)} d_j` for
-`t ≤ s`. -/
+/-- The {lean}`d` part of Lemma 3.5:
+$`\sum_{j \in F, j < k} 2^{s(j-k)} d_j \le \sum_{j < k} 2^{t(j-k)} d_j` for $`t \le s`. -/
 private theorem sum_ite_two_rpow_mul_le {d : ℤ → ℝ} {s t : ℝ} (hd : ∀ k, 0 ≤ d k) (hts : t ≤ s)
     {k : ℤ} (hsum : Summable fun j ↦ if j < k then (2 : ℝ) ^ (t * (j - k : ℝ)) * d j else 0)
     (F : Finset ℤ) :
@@ -250,8 +264,9 @@ private theorem sum_ite_two_rpow_mul_le {d : ℤ → ℝ} {s t : ℝ} (hd : ∀ 
     nlinarith
   · rfl
 
-/-- The `c L` part of Lemma 3.5: for `t < s`,
-`∑_{j ∈ F, j < k} 2^{s(j-k)} L_j ≤ (2^{s-t} - 1)⁻¹ L_k`, where `L_j = ∑_{i < j} 2^{t(i-j)} d_i`. -/
+/-- The $`c L` part of Lemma 3.5: for $`t < s`,
+$`\sum_{j \in F, j < k} 2^{s(j-k)} L_j \le (2^{s-t} - 1)^{-1} L_k`, where
+$`L_j = \sum_{i < j} 2^{t(i-j)} d_i`. -/
 private theorem sum_ite_two_rpow_mul_dyadicLowSum_le {d : ℤ → ℝ} {s t : ℝ}
     (hd : ∀ k, 0 ≤ d k) (hts : t < s)
     (hsum : ∀ k : ℤ, Summable fun j : ℤ ↦ if j < k then (2 : ℝ) ^ (t * (j - k : ℝ)) * d j else 0)
@@ -299,9 +314,9 @@ private theorem sum_ite_two_rpow_mul_dyadicLowSum_le {d : ℤ → ℝ} {s t : �
     · rw [mul_zero]
     · rfl
 
-/-- The partial sums in Lemma 3.5: for `0 ≤ c ≤ M`, `0 ≤ d` and `t < s`, the finite sums of
-`2^{s(j-k)} e_j`, `j < k`, are at most `(1 + M / (2^{s-t} - 1)) L_k`, where
-`e = d + c L` and `L_j = ∑_{i < j} 2^{t(i-j)} d_i`. -/
+/-- The partial sums in Lemma 3.5: for $`0 \le c \le M`, $`0 \le d` and $`t < s`, the finite sums of
+$`2^{s(j-k)} e_j`, $`j < k`, are at most $`(1 + M / (2^{s-t} - 1)) L_k`, where
+$`e = d + c L` and $`L_j = \sum_{i < j} 2^{t(i-j)} d_i`. -/
 private theorem sum_ite_two_rpow_mul_add_mul_dyadicLowSum_le {c d : ℤ → ℝ} {M s t : ℝ}
     (hc : ∀ k, 0 ≤ c k) (hcM : ∀ k, c k ≤ M) (hd : ∀ k, 0 ≤ d k) (hts : t < s)
     (hsum : ∀ k : ℤ, Summable fun j : ℤ ↦ if j < k then (2 : ℝ) ^ (t * (j - k : ℝ)) * d j else 0)
@@ -329,8 +344,8 @@ private theorem sum_ite_two_rpow_mul_add_mul_dyadicLowSum_le {c d : ℤ → ℝ}
           (mul_le_mul_of_nonneg_left (sum_ite_two_rpow_mul_dyadicLowSum_le hd hts hsum k F) hM)
     _ = (1 + M / (2 ^ (s - t) - 1)) * L k := by ring
 
-/-- The terms of `e = d + c L`, `L_j = ∑_{i < j} 2^{t(i-j)} d_i`, in a weighted lower sum with
-rate `s`, are nonnegative for `0 ≤ c` and `0 ≤ d`. -/
+/-- The terms of $`e = d + c L`, $`L_j = \sum_{i < j} 2^{t(i-j)} d_i`, in a weighted lower sum with
+rate {lean}`s`, are nonnegative for $`0 \le c` and $`0 \le d`. -/
 private theorem ite_two_rpow_mul_add_mul_dyadicLowSum_nonneg {c d : ℤ → ℝ} {s t : ℝ}
     (hc : ∀ k, 0 ≤ c k) (hd : ∀ k, 0 ≤ d k) (k j : ℤ) :
     0 ≤ if j < k then (2 : ℝ) ^ (s * (j - k : ℝ)) * (d + c * dyadicLowSum t d) j else 0 := by
@@ -339,9 +354,9 @@ private theorem ite_two_rpow_mul_add_mul_dyadicLowSum_nonneg {c d : ℤ → ℝ}
       (dyadicLowSum_nonneg hd j)))
   · exact le_rfl
 
-/-- In Lemma 3.5 the sums for `e`, `∑_{j < k} 2^{s(j-k)} e_j` with
-`e_j = d_j + c_j ∑_{i < j} 2^{t(i-j)} d_i`, converge: let `0 ≤ c ≤ M`, `0 ≤ d`, `t < s`, and let the
-sums `∑_{j < k} 2^{t(j-k)} d_j` converge. -/
+/-- In Lemma 3.5 the sums for $`e`, $`\sum_{j < k} 2^{s(j-k)} e_j` with
+$`e_j = d_j + c_j \sum_{i < j} 2^{t(i-j)} d_i`, converge: let $`0 \le c \le M`, $`0 \le d`,
+$`t < s`, and let the sums $`\sum_{j < k} 2^{t(j-k)} d_j` converge. -/
 theorem summable_dyadicLowSum_add_mul_dyadicLowSum {c d : ℤ → ℝ} {M s t : ℝ}
     (hc : ∀ k, 0 ≤ c k) (hcM : ∀ k, c k ≤ M) (hd : ∀ k, 0 ≤ d k) (hts : t < s)
     (hsum : ∀ k : ℤ, Summable fun j : Set.Iio k ↦ (2 : ℝ) ^ (t * ((j : ℤ) - k : ℝ)) * d (j : ℤ))
@@ -353,10 +368,11 @@ theorem summable_dyadicLowSum_add_mul_dyadicLowSum {c d : ℤ → ℝ} {M s t : 
     (sum_ite_two_rpow_mul_add_mul_dyadicLowSum_le hc hcM hd hts
       (fun k ↦ summable_dyadicLowSum_iff.1 (hsum k)) k))
 
-/-- **Lemma 3.5 of Oh–Tataru**, quantitative form. Let `0 ≤ c ≤ M`, `0 ≤ d`, `t < s`, and
-let the sums `∑_{j < k} 2^{t(j-k)} d_j` converge. Then `e_k = d_k + c_k ∑_{j < k} 2^{t(j-k)} d_j`
-satisfies `c_k ∑_{j < k} 2^{s(j-k)} e_j ≤ (1 + M / (2^{s-t} - 1)) e_k`, where these sums converge
-by `TauCeti.summable_dyadicLowSum_add_mul_dyadicLowSum`. -/
+/-- *Lemma 3.5 of Oh–Tataru*, quantitative form. Let $`0 \le c \le M`, $`0 \le d`, $`t < s`, and let
+the sums $`\sum_{j < k} 2^{t(j-k)} d_j` converge. Then
+$`e_k = d_k + c_k \sum_{j < k} 2^{t(j-k)} d_j` satisfies
+$`c_k \sum_{j < k} 2^{s(j-k)} e_j \le (1 + M / (2^{s-t} - 1)) e_k`, where these sums converge by
+{name}`TauCeti.summable_dyadicLowSum_add_mul_dyadicLowSum`. -/
 theorem mul_dyadicLowSum_add_mul_dyadicLowSum_le {c d : ℤ → ℝ} {M s t : ℝ} (hc : ∀ k, 0 ≤ c k)
     (hcM : ∀ k, c k ≤ M) (hd : ∀ k, 0 ≤ d k) (hts : t < s)
     (hsum : ∀ k : ℤ, Summable fun j : Set.Iio k ↦ (2 : ℝ) ^ (t * ((j : ℤ) - k : ℝ)) * d (j : ℤ))
@@ -376,9 +392,9 @@ theorem mul_dyadicLowSum_add_mul_dyadicLowSum_le {c d : ℤ → ℝ} {M s t : �
   simp only [Pi.add_apply, Pi.mul_apply]
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + M / (2 ^ (s - t) - 1)) (hd k)]
 
-/-- **Lemma 3.5 of Oh–Tataru.** If `0 ≤ c ≤ M`, `0 ≤ d`, `σ' < σ(1 - ε)` and the sums
-`∑_{j < k} 2^{σ'(j-k)} d_j` converge, then `e_k = d_k + c_k ∑_{j < k} 2^{σ'(j-k)} d_j` is
-`σ`-compatible with `c`. -/
+/-- *Lemma 3.5 of Oh–Tataru.* If $`0 \le c \le M`, $`0 \le d`, $`\sigma' < \sigma(1 - \varepsilon)`
+and the sums $`\sum_{j < k} 2^{\sigma'(j-k)} d_j` converge, then
+$`e_k = d_k + c_k \sum_{j < k} 2^{\sigma'(j-k)} d_j` is {lean}`σ`-compatible with {lean}`c`. -/
 theorem isFrequencyCompatible_add_mul_dyadicLowSum {c d : ℤ → ℝ} {M σ ε σ' : ℝ} (hc : ∀ k, 0 ≤ c k)
     (hcM : ∀ k, c k ≤ M) (hd : ∀ k, 0 ≤ d k) (hσ' : σ' < σ * (1 - ε))
     (hsum : ∀ k : ℤ, Summable fun j : Set.Iio k ↦ (2 : ℝ) ^ (σ' * ((j : ℤ) - k : ℝ)) * d (j : ℤ)) :
@@ -388,9 +404,10 @@ theorem isFrequencyCompatible_add_mul_dyadicLowSum {c d : ℤ → ℝ} {M σ ε 
 
 /-! ### The envelope of a square-summable sequence -/
 
-/-- The frequency envelope of `a` with rate `r`: `c_k = (∑_j 2^{-2r|j-k|} a_j²)^{1/2}`. For
-`r > 0` and `a ∈ ℓ²` it majorizes `a`, satisfies `c_k ≤ 2^{r|k-k'|} c_{k'}`, and
-`‖c‖_{ℓ²}² = (∑_m 2^{-2r|m|}) ‖a‖_{ℓ²}²`. -/
+/-- The frequency envelope of {lean}`a` with rate {lean}`r`:
+$`c_k = (\sum_j 2^{-2r|j-k|} a_j^2)^{1/2}`. For $`r > 0` and $`a \in \mathcal{l}^2` it majorizes
+{lean}`a`, satisfies $`c_k \le 2^{r|k-k'|} c_{k'}`, and
+$`\|c\|_{\ell^2}^2 = (\sum_m 2^{-2r|m|}) \|a\|_{\ell^2}^2`. -/
 def frequencyEnvelopeOf (r : ℝ) (a : ℤ → ℝ) (k : ℤ) : ℝ :=
   √(∑' j : ℤ, (2 : ℝ) ^ (-(2 * r) * |(j - k : ℝ)|) * a j ^ 2)
 
@@ -402,7 +419,7 @@ theorem frequencyEnvelopeOf_def (r : ℝ) (a : ℤ → ℝ) (k : ℤ) :
 theorem frequencyEnvelopeOf_nonneg (r : ℝ) (a : ℤ → ℝ) (k : ℤ) : 0 ≤ frequencyEnvelopeOf r a k :=
   Real.sqrt_nonneg _
 
-/-- The square of the envelope: `c_k² = ∑_j 2^{-2r|j-k|} a_j²`. -/
+/-- The square of the envelope: $`c_k^2 = \sum_j 2^{-2r|j-k|} a_j^2`. -/
 theorem sq_frequencyEnvelopeOf (r : ℝ) (a : ℤ → ℝ) (k : ℤ) :
     frequencyEnvelopeOf r a k ^ 2 = ∑' j : ℤ, (2 : ℝ) ^ (-(2 * r) * |(j - k : ℝ)|) * a j ^ 2 :=
   Real.sq_sqrt (tsum_nonneg fun j ↦ mul_nonneg (by positivity) (sq_nonneg _))
@@ -427,7 +444,7 @@ theorem le_frequencyEnvelopeOf {r : ℝ} (hr : 0 ≤ r) {a : ℤ → ℝ}
     ((summable_weight_mul_sq hr ha k).le_tsum k fun j _ ↦ by positivity))
   simp
 
-/-- The envelope of `a` with rate `r ≥ 0` varies by at most `2^{r|k-k'|}`. -/
+/-- The envelope of {lean}`a` with rate $`r \ge 0` varies by at most $`2^{r|k-k'|}`. -/
 theorem frequencyEnvelopeOf_le {r : ℝ} (hr : 0 ≤ r) {a : ℤ → ℝ}
     (ha : Summable fun k ↦ a k ^ 2) (k k' : ℤ) :
     frequencyEnvelopeOf r a k ≤ 2 ^ (r * |(k - k' : ℝ)|) * frequencyEnvelopeOf r a k' := by
@@ -446,14 +463,14 @@ theorem frequencyEnvelopeOf_le {r : ℝ} (hr : 0 ≤ r) {a : ℤ → ℝ}
     (sq_nonneg _)
   nlinarith [abs_sub_le (j : ℝ) k k', abs_nonneg ((j : ℝ) - k), abs_nonneg ((k : ℝ) - k')]
 
-/-- The envelope of `a` with rate `r ≥ 0` is slowly varying with all rates `σ₁, σ₂ ≥ r`, with
-constant `1`. -/
+/-- The envelope of {lean}`a` with rate $`r \ge 0` is slowly varying with all rates
+$`\sigma_1, \sigma_2 \ge r`, with constant $`1`. -/
 theorem isSlowlyVarying_frequencyEnvelopeOf {r σ₁ σ₂ : ℝ} (hr : 0 ≤ r) (h₁ : r ≤ σ₁)
     (h₂ : r ≤ σ₂) {a : ℤ → ℝ} (ha : Summable fun k ↦ a k ^ 2) :
     IsSlowlyVarying σ₁ σ₂ (frequencyEnvelopeOf r a) :=
   .of_le_two_rpow_mul_abs (frequencyEnvelopeOf_nonneg r a) h₁ h₂ (frequencyEnvelopeOf_le hr ha)
 
-/-- The envelope of `a` is positive unless `a = 0`, in which case it is `0`. -/
+/-- The envelope of {lean}`a` is positive unless $`a = 0`, in which case it is $`0`. -/
 theorem frequencyEnvelopeOf_pos_or_eq_zero {r : ℝ} (hr : 0 ≤ r) {a : ℤ → ℝ}
     (ha : Summable fun k ↦ a k ^ 2) :
     (∀ k, 0 < frequencyEnvelopeOf r a k) ∨ frequencyEnvelopeOf r a = 0 := by
@@ -469,7 +486,9 @@ theorem frequencyEnvelopeOf_pos_or_eq_zero {r : ℝ} (hr : 0 ≤ r) {a : ℤ →
       ((summable_weight_mul_sq hr ha k).le_tsum j fun i _ ↦ by positivity))
     exact mul_pos (by positivity) (by positivity)
 
-/-- `‖c‖_{ℓ²}² = (∑_m 2^{-2r|m|}) ‖a‖_{ℓ²}²` for the envelope `c` of `a` with rate `r > 0`. -/
+/-- $`\|c\|_{\ell^2}^2 = (\sum_m 2^{-2r|m|}) \|a\|_{\ell^2}^2` for the envelope $`c` of {lean}`a`
+with rate $`r > 0`.
+-/
 theorem hasSum_sq_frequencyEnvelopeOf {r : ℝ} (hr : 0 < r) {a : ℤ → ℝ}
     (ha : Summable fun k ↦ a k ^ 2) :
     HasSum (fun k ↦ frequencyEnvelopeOf r a k ^ 2)
@@ -499,9 +518,10 @@ theorem hasSum_sq_frequencyEnvelopeOf {r : ℝ} (hr : 0 < r) {a : ℤ → ℝ}
   congr 1
   exact (Equiv.subLeft j).tsum_eq w
 
-/-- **Existence of admissible envelopes in `ℓ²`.** For rates `δ > 0`, `σ₁(1 - ε) > 0` and
-`σ₂(1 - ε) > 0` there is a constant `C` such that every square-summable `a` has a frequency envelope
-`c` with rate `δ` that is `(-σ₁, σ₂)`-admissible and has `‖c‖_{ℓ²}² ≤ C ‖a‖_{ℓ²}²`. -/
+/-- *Existence of admissible envelopes in $`\mathcal{l}^2`.* For rates $`\delta > 0`,
+$`\sigma_1(1 - \varepsilon) > 0` and $`\sigma_2(1 - \varepsilon) > 0` there is a constant $`C` such
+that every square-summable $`a` has a frequency envelope $`c` with rate {lean}`δ` that is
+$`(-\sigma_1, \sigma_2)`-admissible and has $`\|c\|_{\ell^2}^2 \le C \|a\|_{\ell^2}^2`. -/
 theorem exists_isFrequencyEnvelope_of_summable_sq {δ σ₁ σ₂ ε : ℝ} (hδ : 0 < δ)
     (h₁ : 0 < σ₁ * (1 - ε)) (h₂ : 0 < σ₂ * (1 - ε)) :
     ∃ C, ∀ a : ℤ → ℝ, Summable (fun k ↦ a k ^ 2) → ∃ c, IsFrequencyEnvelope δ a c ∧
@@ -520,13 +540,13 @@ theorem exists_isFrequencyEnvelope_of_summable_sq {δ σ₁ σ₂ ε : ℝ} (hδ
 
 /-! ### Checks -/
 
-/-- Zero data admit the zero envelope, whose `ℓ²` norm is `0`. -/
+/-- Zero data admit the zero envelope, whose $`\mathcal{l}^2` norm is $`0`. -/
 theorem isFrequencyEnvelope_zero (δ : ℝ) : IsFrequencyEnvelope δ 0 0 :=
   ⟨Or.inr rfl, fun _ ↦ le_rfl, ⟨0, fun _ _ _ ↦ by simp⟩⟩
 
-/-- **A single nonzero block.** If only the block `k₀` is nonzero, with size `b ≥ 0`, then
-`c_k = 2^{-δ|k-k₀|} b` is a frequency envelope with rate `δ ≥ 0`. Every envelope `c` of these
-block sizes has `c_{k₀} ≥ b`, by `TauCeti.IsFrequencyEnvelope.le`. -/
+/-- *A single nonzero block.* If only the block {lean}`k₀` is nonzero, with size $`b \ge 0`, then
+$`c_k = 2^{-\delta|k-k_0|} b` is a frequency envelope with rate $`\delta \ge 0`. Every envelope $`c`
+of these block sizes has $`c_{k_0} \ge b`, by {name}`TauCeti.IsFrequencyEnvelope.le`. -/
 theorem isFrequencyEnvelope_single {δ b : ℝ} (hδ : 0 ≤ δ) (hb : 0 ≤ b) (k₀ : ℤ) :
     IsFrequencyEnvelope δ (Pi.single k₀ b) fun k ↦ (2 : ℝ) ^ (-δ * |(k - k₀ : ℝ)|) * b := by
   refine ⟨?_, fun k ↦ ?_, .of_le_two_rpow_mul_abs (fun k ↦ mul_nonneg (by positivity) hb)
@@ -542,8 +562,9 @@ theorem isFrequencyEnvelope_single {δ b : ℝ} (hδ : 0 ≤ δ) (hb : 0 ≤ b) 
     refine mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le one_le_two ?_) hb
     nlinarith [abs_sub_le (k' : ℝ) k k₀, abs_sub_comm (k : ℝ) k']
 
-/-- The sequence `c_k = 2^k` for `k ≤ 0` and `c_k = 1` for `k > 0` grows at the rate `1 > 1 - ε`
-to the right on `k ≤ 0`, so it is not `(-1, S)`-admissible for any `S`. -/
+/-- The sequence $`c_k = 2^k` for $`k \le 0` and $`c_k = 1` for $`k > 0` grows at the rate
+$`1 > 1 - \varepsilon` to the right on $`k \le 0`, so it is not $`(-1, S)`-admissible for any
+{lean}`S`. -/
 theorem not_isAdmissibleEnvelope_two_rpow {ε : ℝ} (hε : 0 < ε) (S : ℝ) :
     ¬ IsAdmissibleEnvelope 1 S ε fun k : ℤ ↦ if k ≤ 0 then (2 : ℝ) ^ (k : ℝ) else 1 := by
   rintro ⟨C, hC⟩
@@ -562,8 +583,9 @@ theorem not_isAdmissibleEnvelope_two_rpow {ε : ℝ} (hε : 0 < ε) (S : ℝ) :
     mul_lt_mul_of_pos_right hn (by positivity)
   linarith
 
-/-- With `d_j = 1` and `σ' = 0`, the lower sum `∑_{j < 0} 2^{σ' j} d_j = ∑_{j < 0} 1` diverges, so
-`TauCeti.isFrequencyCompatible_add_mul_dyadicLowSum` does not apply. -/
+/-- With $`d_j = 1` and $`\sigma' = 0`, the lower sum
+$`\sum_{j < 0} 2^{\sigma' j} d_j = \sum_{j < 0} 1` diverges, so
+{name}`TauCeti.isFrequencyCompatible_add_mul_dyadicLowSum` does not apply. -/
 theorem not_summable_dyadicLowSum_one :
     ¬ Summable fun j : Set.Iio (0 : ℤ) ↦ (2 : ℝ) ^ (0 * ((j : ℤ) - 0 : ℝ)) * (1 : ℤ → ℝ) j := by
   have : Infinite (Set.Iio (0 : ℤ)) := (Set.Iio_infinite 0).to_subtype

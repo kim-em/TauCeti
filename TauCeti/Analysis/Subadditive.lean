@@ -6,53 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Subadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fekete's lemma without a lower bound, with an error term, and greedy covering
 
-This file provides two extensions of Mathlib's Fekete lemma (`Subadditive.tendsto_lim`) together
-with a deterministic greedy covering bound for two-index subadditive arrays:
+This file provides two extensions of Mathlib's Fekete lemma ({name}`Subadditive.tendsto_lim`)
+together with a deterministic greedy covering bound for two-index subadditive arrays:
 
-1. **Unbounded Fekete in `EReal`**: for any subadditive sequence `u : ℕ → ℝ` (without a lower bound
-   on `u n / n`), `u n / n` converges in `EReal` to `⨅ (n : ℕ) (_ : 0 < n), ((u n / n : ℝ) : EReal)`
-   (possibly `⊥`), with positive-index subadditive and superadditive variants leaving `u 0`
-   unconstrained.
-2. **Fekete's lemma with an error term** (de Bruijn and Erdős): let `f : ℕ → ℝ` be nondecreasing
-   with `∑ₖ f k / k ^ 2 < ∞`, and let `a : ℕ → ℝ` satisfy `a (n + m) ≥ a n + a m - f (n + m)` for
-   all `n, m ≥ n₀` with `n ≤ 2 m` and `m ≤ 2 n`. Then `a n / n` converges in `(-∞, +∞]`: to a real
-   limit if `a n / n` is bounded above, and to `+∞` otherwise.
-3. **Greedy covering bound**: a deterministic inequality for two-index subadditive arrays
-   `F : ℕ → ℕ → ℝ`, used for orbit-covering estimates such as in Steele's proof of Kingman's
-   subadditive ergodic theorem.
+1. *Unbounded Fekete in {name}`EReal`*: for any subadditive sequence
+   $`u : \mathbb{N} \to \mathbb{R}` (without a lower bound on $`u(n) / n`), $`u(n) / n` converges in
+   {name}`EReal` to $`\inf_{n > 0} u(n) / n` (possibly {lean}`(⊥ : EReal)`), with
+   positive-index subadditive and superadditive variants leaving $`u(0)` unconstrained.
+2. *Fekete's lemma with an error term* (de Bruijn and Erdős): let $`f : \mathbb{N} \to \mathbb{R}`
+   be nondecreasing with $`\sum_k f(k) / k^2 < \infty`, and let $`a : \mathbb{N} \to \mathbb{R}`
+   satisfy $`a (n + m) \ge a n + a m - f (n + m)` for all $`n, m \ge n_0` with $`n \le 2 m` and
+   $`m \le 2 n`. Then $`a(n) / n` converges in $`(-\infty, +\infty]`: to a real limit if $`a(n) / n`
+   is bounded above, and to $`+\infty` otherwise.
+3. *Greedy covering bound*: a deterministic inequality for two-index subadditive arrays
+   $`F : \mathbb{N} \to \mathbb{N} \to \mathbb{R}`, used for orbit-covering estimates such as in
+   Steele's proof of Kingman's subadditive ergodic theorem.
 
 ## Main results
 
-* `Subadditive.tendsto_div_ereal`: Fekete's lemma in `EReal` without a lower bound.
-* `TauCeti.tendsto_div_ereal_of_subadditive`: Fekete's lemma in `EReal` assuming
-  `u (m + n) ≤ u m + u n` only for `m, n > 0` (leaving `u 0` unconstrained).
-* `TauCeti.tendsto_div_ereal_of_superadditive`: superadditive dual in `EReal` without an upper
-  bound, assuming `u m + u n ≤ u (m + n)` only for `m, n > 0` (leaving `u 0` unconstrained).
-* `TauCeti.le_mul_add_mul_add_sum_add_sum_of_subadditive`: deterministic greedy covering inequality
-  for two-index subadditive real arrays `F : ℕ → ℕ → ℝ`.
-* `TauCeti.tendsto_div_of_superadditive_error`: if `a n / n` is bounded above, it converges.
-* `TauCeti.tendsto_div_atTop_of_superadditive_error`: otherwise `a n / n` tends to `+∞`.
-* `TauCeti.exists_tendsto_rpow_inv_of_supermultiplicative`: the `n`-th roots of a positive
-  supermultiplicative sequence bounded by `C ^ n` converge to a positive limit.
+* {forward}`Subadditive.tendsto_div_ereal`: Fekete's lemma in {name}`EReal` without a lower bound.
+* {forward}`TauCeti.tendsto_div_ereal_of_subadditive`: Fekete's lemma in {name}`EReal` assuming
+  $`u (m + n) \le u m + u n` only for $`m, n > 0` (leaving $`u(0)` unconstrained).
+* {forward}`TauCeti.tendsto_div_ereal_of_superadditive`: superadditive dual in {name}`EReal` without
+  an upper bound, assuming $`u m + u n \le u (m + n)` only for $`m, n > 0` (leaving $`u(0)`
+  unconstrained).
+* {forward}`TauCeti.le_mul_add_mul_add_sum_add_sum_of_subadditive`: deterministic greedy covering
+  inequality for two-index subadditive real arrays $`F : \mathbb{N} \to \mathbb{N} \to \mathbb{R}`.
+* {forward}`TauCeti.tendsto_div_of_superadditive_error`: if $`a(n) / n` is bounded above, it
+  converges.
+* {forward}`TauCeti.tendsto_div_atTop_of_superadditive_error`: otherwise $`a(n) / n` tends to
+  $`+\infty`.
+* {forward}`TauCeti.exists_tendsto_rpow_inv_of_supermultiplicative`: the $`n`-th roots of a positive
+  supermultiplicative sequence bounded by $`C^n` converge to a positive limit.
 
 ## Implementation notes
 
-For `Subadditive.tendsto_div_ereal`: the proof adapts Mathlib's `Submultiplicative.tendsto_lim` and
-`Subadditive.tendsto_lim` (`Mathlib/Analysis/Subadditive.lean`) via
-`Subadditive.submultiplicative_exp` and `Submultiplicative.eventually_rpow_lt_of_rpow_lt`.
+For {forward}`Subadditive.tendsto_div_ereal`: the proof adapts Mathlib's
+{name}`Submultiplicative.tendsto_lim` and {name}`Subadditive.tendsto_lim`
+({module}`Mathlib.Analysis.Subadditive`) via {name}`Subadditive.submultiplicative_exp` and
+{name}`Submultiplicative.eventually_rpow_lt_of_rpow_lt`.
 
-For the error-term theorem (de Bruijn–Erdős): fix `m ≥ n₀` and write `N = j m + p` with
-`m ≤ p < 2 m`. Splitting `j` copies of `m` and the extra
-piece `p` along a balanced binary tree, every split is admissible, and a node of size `x` whose
-parts are `u, v ≥ m` loses `f x`. The losses are absorbed by the invariant
-`a x ≥ (lower bound) - x E (x)` with `E (x) = 6 ∑_{2m ≤ n < 2x} f n / n ^ 2`: as both parts are at
-most `2x / 3`, the at least `2x / 3` terms `f n / n ^ 2 ≥ f x / (2x) ^ 2` with `max u v ≤ n / 2 < x`
-pay for `f x`. Since `E (x)` is at most a tail of the convergent series, this gives
-`a N ≥ N (a m / m - δ m) + C` with `δ m → 0`, which yields `liminf ≥ limsup`.
+For the error-term theorem (de Bruijn–Erdős): fix $`m \ge n_0` and write $`N = j m + p` with
+$`m \le p < 2 m`. Splitting $`j` copies of $`m` and the extra piece $`p` along a balanced binary
+tree, every split is admissible, and a node of size $`x` whose parts are $`u, v \ge m` loses
+$`f(x)`. The losses are absorbed by the invariant $`a(x) \ge (\text{lower bound}) - x E(x)` with
+$`E (x) = 6 \sum_{2m \le n < 2x} f n / n^2`: as both parts are at most $`2x / 3`, the at least
+$`2x / 3` terms $`f n / n^2 \ge f x / (2x)^2` with $`\max u v \le n / 2 < x` pay for $`f(x)`. Since
+$`E(x)` is at most a tail of the convergent series, this gives
+$`a(N) \ge N (a(m) / m - \delta(m)) + C` with $`\delta m \to 0`, which yields
+$`\liminf \ge \limsup`.
 
 ## References
 
@@ -61,12 +70,12 @@ pay for `f x`. Since `E (x)` is at most a tail of the convergent series, this gi
 * H. Chen, Convergence des polygones de Harder–Narasimhan, Mém. Soc. Math. Fr. 120 (2010),
   Prop. 3.1.
 * O. Kallenberg, Foundations of Modern Probability, 3rd ed., Springer, 2021, Lemma 25.19
-  (for the unbounded `EReal` statement `Subadditive.tendsto_div_ereal`).
+  (for the unbounded {name}`EReal` statement {forward}`Subadditive.tendsto_div_ereal`).
 * M. Viana, Lectures on Lyapunov Exponents, Cambridge University Press, 2014, Lemma 3.4
-  (for the unbounded `EReal` statement `Subadditive.tendsto_div_ereal`).
+  (for the unbounded {name}`EReal` statement {forward}`Subadditive.tendsto_div_ereal`).
 * J. M. Steele, Kingman's subadditive ergodic theorem, Ann. Inst. Henri Poincaré Probab. Statist.
-  **25**(1) (1989), 93–98 (for the deterministic covering bound
-  `TauCeti.le_mul_add_mul_add_sum_add_sum_of_subadditive`).
+  *25*(1) (1989), 93–98 (for the deterministic covering bound
+  {forward}`TauCeti.le_mul_add_mul_add_sum_add_sum_of_subadditive`).
 -/
 
 @[expose] public section
@@ -79,7 +88,7 @@ section ErrorTerm
 
 variable {a f : ℕ → ℝ} {n₀ : ℕ}
 
-/-- The loss budget `6 ∑_{2m ≤ n < 2x} f n / n ^ 2` of a node of size `x`. -/
+/-- The loss budget $`6 \sum_{2m \le n < 2x} f n / n^2` of a node of size {lean}`x`. -/
 private noncomputable def lossBudget (f : ℕ → ℝ) (m x : ℕ) : ℝ :=
   6 * ∑ n ∈ Ico (2 * m) (2 * x), f n / (n : ℝ) ^ 2
 
@@ -91,8 +100,8 @@ private lemma lossBudget_mono (hf0 : ∀ n, 0 ≤ f n) (m : ℕ) {x y : ℕ} (hx
   mul_le_mul_of_nonneg_left (sum_le_sum_of_subset_of_nonneg (Ico_subset_Ico_right (by omega))
     fun n _ _ ↦ div_nonneg (hf0 n) (sq_nonneg _)) (by norm_num)
 
-/-- A split of a node of size `u + v` into parts `m ≤ u, v` with `u ≤ 2v` and `v ≤ 2u` is paid
-for by the loss budget. -/
+/-- A split of a node of size $`u + v` into parts $`m \le u, v` with $`u \le 2v` and $`v \le 2u` is
+paid for by the loss budget. -/
 private lemma lossBudget_split (hf : Monotone f) (hf0 : ∀ n, 0 ≤ f n) {m u v : ℕ} (hm : 0 < m)
     (hu : m ≤ u) (hv : m ≤ v) (huv : u ≤ 2 * v) (hvu : v ≤ 2 * u) :
     u * lossBudget f m u + v * lossBudget f m v + f (u + v) ≤
@@ -133,7 +142,7 @@ private lemma lossBudget_split (hf : Monotone f) (hf0 : ∀ n, 0 ≤ f n) {m u v
   rw [hsplit]
   nlinarith
 
-/-- Combining lower bounds on `a u` and `a v` along an admissible split. -/
+/-- Combining lower bounds on {lean}`a u` and {lean}`a v` along an admissible split. -/
 private lemma le_of_split (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 * m → m ≤ 2 * n →
       a n + a m - f (n + m) ≤ a (n + m))
     (hf : Monotone f) (hf0 : ∀ n, 0 ≤ f n) {m u v : ℕ} (hm : 0 < m) (hm₀ : n₀ ≤ m)
@@ -144,7 +153,7 @@ private lemma le_of_split (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 *
   have := lossBudget_split hf hf0 hm hu hv huv hvu
   linarith
 
-/-- The `j` copies of `m`: `a (j m) ≥ j m μ - j m E (j m)` when `a m = m μ`. -/
+/-- The {lean}`j` copies of {lean}`m`: $`a(j m) \ge j m \mu - j m E(j m)` when $`a m = m \mu`. -/
 private lemma le_copies (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 * m → m ≤ 2 * n →
       a n + a m - f (n + m) ≤ a (n + m))
     (hf : Monotone f) (hf0 : ∀ n, 0 ≤ f n) {m : ℕ} (hm : 0 < m) (hm₀ : n₀ ≤ m) {μ : ℝ}
@@ -168,8 +177,8 @@ private lemma le_copies (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 * m
   push_cast
   ring
 
-/-- `j` copies of `m` and one extra piece `p ∈ [m, 2m)`: `a x ≥ x μ + C - x E (x)` for
-`x = j m + p`, when `a n ≥ n μ + C` for `n < 4m`. -/
+/-- {lean}`j` copies of {lean}`m` and one extra piece $`p \in [m, 2m)`:
+$`a x \ge x \mu + C - x E (x)` for $`x = j m + p`, when $`a n \ge n \mu + C` for $`n < 4m`. -/
 private lemma le_copies_add (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 * m → m ≤ 2 * n →
       a n + a m - f (n + m) ≤ a (n + m))
     (hf : Monotone f) (hf0 : ∀ n, 0 ≤ f n) {m : ℕ} (hm : 0 < m) (hm₀ : n₀ ≤ m) {μ C : ℝ}
@@ -196,8 +205,8 @@ private lemma le_copies_add (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2
   push_cast
   ring
 
-/-- For `m ≥ n₀`, `a N ≥ N (a m / m - δ) + C` for all `N ≥ m`, where `δ` is `6` times a tail of
-`∑ₖ f k / k ^ 2`. -/
+/-- For $`m \ge n_0`, $`a(N) \ge N (a(m) / m - \delta) + C` for all $`N \ge m`, where $`\delta` is
+$`6` times a tail of $`\sum_k f(k) / k^2`. -/
 private lemma exists_le_of_nonneg (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 * m → m ≤ 2 * n →
       a n + a m - f (n + m) ≤ a (n + m))
     (hf : Monotone f) (hf0 : ∀ n, 0 ≤ f n) (hs : Summable fun n : ℕ ↦ f n / (n : ℝ) ^ 2)
@@ -226,8 +235,8 @@ private lemma exists_le_of_nonneg (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n
   have : (0 : ℝ) ≤ N := Nat.cast_nonneg N
   nlinarith
 
-/-- The common core of both theorems: `a n / n` is eventually at least `a m / m - δ m - ε`,
-with `δ m → 0`. -/
+/-- The common core of both theorems: $`a(n) / n` is eventually at least
+$`a m / m - \delta m - \varepsilon`, with $`\delta m \to 0`. -/
 private lemma exists_tendsto_zero (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 * m → m ≤ 2 * n →
       a n + a m - f (n + m) ≤ a (n + m))
     (hf : Monotone f) (hs : Summable fun n : ℕ ↦ f n / (n : ℝ) ^ 2) :
@@ -256,9 +265,10 @@ private lemma exists_tendsto_zero (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n
   have : -ε * N < C := by rwa [lt_div_iff₀ hN0] at hCN
   nlinarith
 
-/-- **Fekete's lemma with an error term** (de Bruijn and Erdős). Let `f` be nondecreasing with
-`∑ₖ f k / k ^ 2 < ∞`, and let `a (n + m) ≥ a n + a m - f (n + m)` for all `n, m ≥ n₀` with
-`n ≤ 2m` and `m ≤ 2n`. If `a n / n` is bounded above, then it converges. -/
+/-- *Fekete's lemma with an error term* (de Bruijn and Erdős). Let {lean}`f` be nondecreasing with
+$`\sum_k f(k) / k^2 < \infty`, and let $`a (n + m) \ge a n + a m - f (n + m)` for all
+$`n, m \ge n_0` with $`n \le 2m` and $`m \le 2n`. If $`a(n) / n` is bounded above, then it
+converges. -/
 theorem tendsto_div_of_superadditive_error (hf : Monotone f)
     (hs : Summable fun n : ℕ ↦ f n / (n : ℝ) ^ 2)
     (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 * m → m ≤ 2 * n → a n + a m - f (n + m) ≤ a (n + m))
@@ -278,9 +288,9 @@ theorem tendsto_div_of_superadditive_error (hf : Monotone f)
   simp only [u] at this ⊢
   linarith
 
-/-- **Fekete's lemma with an error term** (de Bruijn and Erdős), unbounded case. Under the
-hypotheses of `TauCeti.tendsto_div_of_superadditive_error`, if `a n / n` is not bounded above,
-then it tends to `+∞`. -/
+/-- *Fekete's lemma with an error term* (de Bruijn and Erdős), unbounded case. Under the hypotheses
+of {name}`TauCeti.tendsto_div_of_superadditive_error`, if $`a(n) / n` is not bounded above, then it
+tends to $`+\infty`. -/
 theorem tendsto_div_atTop_of_superadditive_error (hf : Monotone f)
     (hs : Summable fun n : ℕ ↦ f n / (n : ℝ) ^ 2)
     (ha : ∀ n m, n₀ ≤ n → n₀ ≤ m → n ≤ 2 * m → m ≤ 2 * n → a n + a m - f (n + m) ≤ a (n + m))
@@ -306,9 +316,9 @@ end ErrorTerm
 
 end TauCeti
 
-/-- **Fekete's lemma** without a lower bound: for a subadditive real sequence `u`, `u n / n`
-converges in `EReal` to the infimum `⨅ (n : ℕ) (_ : 0 < n), ((u n / n : ℝ) : EReal)`, which may
-be `⊥`. -/
+/-- *Fekete's lemma* without a lower bound: for a subadditive real sequence {lean}`u`, $`u(n) / n`
+converges in {name}`EReal` to the infimum {lean}`⨅ (n : ℕ) (_ : 0 < n), ((u n / n : ℝ) : EReal)`,
+which may be {lean}`(⊥ : EReal)`. -/
 theorem Subadditive.tendsto_div_ereal {u : ℕ → ℝ} (hu : Subadditive u) :
     Tendsto (fun n : ℕ ↦ ((u n / n : ℝ) : EReal)) atTop
       (𝓝 (⨅ (n : ℕ) (_ : 0 < n), ((u n / n : ℝ) : EReal))) := by
@@ -332,9 +342,10 @@ theorem Subadditive.tendsto_div_ereal {u : ℕ → ℝ} (hu : Subadditive u) :
 
 namespace TauCeti
 
-/-- **Fekete's lemma** without a lower bound for sequences subadditive on positive indices: if
-`u (m + n) ≤ u m + u n` for all `m, n > 0` (leaving `u 0` unconstrained), then `u n / n` converges
-in `EReal` to `⨅ (n : ℕ) (_ : 0 < n), ((u n / n : ℝ) : EReal)`, which may be `⊥`. -/
+/-- *Fekete's lemma* without a lower bound for sequences subadditive on positive indices: if
+$`u (m + n) \le u m + u n` for all $`m, n > 0` (leaving {lean}`u 0` unconstrained), then $`u(n) / n`
+converges in {name}`EReal` to {lean}`⨅ (n : ℕ) (_ : 0 < n), ((u n / n : ℝ) : EReal)`, which may be
+{lean}`(⊥ : EReal)`. -/
 theorem tendsto_div_ereal_of_subadditive {u : ℕ → ℝ}
     (hu : ∀ m n, 0 < m → 0 < n → u (m + n) ≤ u m + u n) :
     Tendsto (fun n : ℕ ↦ ((u n / n : ℝ) : EReal)) atTop
@@ -351,9 +362,10 @@ theorem tendsto_div_ereal_of_subadditive {u : ℕ → ℝ}
   exact hv.tendsto_div_ereal.congr'
     ((eventually_gt_atTop 0).mono fun n hn ↦ by simp [v, hn.ne'])
 
-/-- **Fekete's lemma** without an upper bound: for a real sequence `u` satisfying
-`u m + u n ≤ u (m + n)` for all `m, n > 0` (leaving `u 0` unconstrained), `u n / n` converges in
-`EReal` to the supremum `⨆ (n : ℕ) (_ : 0 < n), ((u n / n : ℝ) : EReal)`, which may be `⊤`. -/
+/-- *Fekete's lemma* without an upper bound: for a real sequence {lean}`u` satisfying
+$`u m + u n \le u (m + n)` for all $`m, n > 0` (leaving {lean}`u 0` unconstrained), $`u(n) / n`
+converges in {name}`EReal` to the supremum {lean}`⨆ (n : ℕ) (_ : 0 < n), ((u n / n : ℝ) : EReal)`,
+which may be {lean}`(⊤ : EReal)`. -/
 theorem tendsto_div_ereal_of_superadditive {u : ℕ → ℝ}
     (hu : ∀ m n, 0 < m → 0 < n → u m + u n ≤ u (m + n)) :
     Tendsto (fun n : ℕ ↦ ((u n / n : ℝ) : EReal)) atTop
@@ -370,12 +382,14 @@ theorem tendsto_div_ereal_of_superadditive {u : ℕ → ℝ}
   rw [hsup, hsup'] at ht
   exact ht.congr fun n ↦ by simp [neg_div]
 
-/-- **Greedy covering bound for two-index subadditive arrays.** Let `N, M : ℕ` and suppose
-`F : ℕ → ℕ → ℝ` satisfies, for all `j : ℕ`, `F j (m + n) ≤ F j m + F (j + m) n` for all `m, n > 0`,
-`F j r ≤ ∑ s ∈ Ico j (j + r), b s` for `0 < r < N` with `b ≥ 0`, and
-`F j (t j) ≤ t j * c + h j` with `h ≥ 0` and step lengths `1 ≤ t j ≤ N`. Then for every `k < M`,
-`F k (M - k) ≤ (M - k) * c + N * max (-c) 0 + ∑ s ∈ Ico k M, h s + ∑ s ∈ Ico (M - N) M, b s`,
-where `M - N` denotes truncated natural subtraction. -/
+/-- *Greedy covering bound for two-index subadditive arrays.* Let $`N, M : \mathbb{N}` and suppose
+$`F : \mathbb{N} \to \mathbb{N} \to \mathbb{R}` satisfies, for all $`j : \mathbb{N}`,
+$`F j (m + n) \le F j m + F (j + m) n` for all $`m, n > 0`,
+{lean}`∀ j r, F j r ≤ ∑ s ∈ Ico j (j + r), b s` for $`0 < r < N` with $`b \ge 0`, and
+$`F(j, t(j)) \le t(j) \cdot c + h(j)` with $`h \ge 0` and step lengths $`1 \le t j \le N`. Then for
+every $`k < M`,
+{lean}`F k (M - k) ≤ (M - k) * c + N * max (-c) 0 + ∑ s ∈ Ico k M, h s + ∑ s ∈ Ico (M - N) M, b s`,
+where $`M - N` denotes truncated natural subtraction. -/
 theorem le_mul_add_mul_add_sum_add_sum_of_subadditive {F : ℕ → ℕ → ℝ} {b h : ℕ → ℝ} {t : ℕ → ℕ}
     {c : ℝ} {N M : ℕ} (hsub : ∀ j m n, 0 < m → 0 < n → F j (m + n) ≤ F j m + F (j + m) n)
     (hb : ∀ j r, 0 < r → r < N → F j r ≤ ∑ s ∈ Ico j (j + r), b s)
@@ -414,8 +428,8 @@ theorem le_mul_add_mul_add_sum_add_sum_of_subadditive {F : ℕ → ℕ → ℝ} 
       have hh_sum : 0 ≤ ∑ s ∈ Ico k M, h s := Finset.sum_nonneg fun s _ ↦ hh0 s
       rw [← d]; linarith [hfr, hb_le, hc_le, hh_sum]
 
-/-- **Fekete's lemma for supermultiplicative sequences.** If a positive sequence satisfies
-`q m * q n ≤ q (m + n)` and is bounded by `C ^ n`, then its `n`-th roots `q n ^ (1 / n)`
+/-- *Fekete's lemma for supermultiplicative sequences.* If a positive sequence satisfies
+$`q(m) \cdot q(n) \le q(m + n)` and is bounded by $`C^n`, then its $`n`-th roots $`q n^{1 / n}`
 converge, to a positive limit. -/
 theorem exists_tendsto_rpow_inv_of_supermultiplicative {q : ℕ → ℝ} (hpos : ∀ n, 0 < q n)
     (hmul : ∀ m n, q m * q n ≤ q (m + n)) {C : ℝ} (hC : ∀ n, q n ≤ C ^ n) :

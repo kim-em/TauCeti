@@ -11,41 +11,51 @@ import TauCeti.Analysis.LaplaceTransform.Elementary
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
 import TauCeti.Analysis.SpecialFunctions.Gamma.ModulusProduct
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplace transform of `t^(β-1) E_{α,β}(λ t^α)`
+# The Laplace transform of $`t^{\beta-1} E_{\alpha,\beta}(\lambda t^\alpha)`
 
-For `α > 0`, `Re β > 0` and `Re s > |λ|^(1/α)`, the one-sided Laplace transform of
-`t ↦ t^(β-1) E_{α,β}(λ t^α)` (with `λ` written `c` in the statements) is
+For $`\alpha > 0`, $`\operatorname{Re} \beta > 0` and $`\operatorname{Re} s > |\lambda|^{1/\alpha}`,
+the one-sided Laplace transform of $`t \mapsto t^{\beta-1} E_{\alpha,\beta}(\lambda t^\alpha)` (with
+$`\lambda` written $`c` in the statements) is
 
-`∫₀^∞ e^(-st) t^(β-1) E_{α,β}(λ t^α) dt = s^(α-β) / (s^α - λ)`.
+$`\int_0^\infty e^{-st} t^{\beta-1} E_{\alpha,\beta}(\lambda t^\alpha) \, dt = s^{\alpha-\beta} / (s^\alpha - \lambda)`.
 
-The proof integrates the series `t^(β-1) E_{α,β}(λ t^α) = ∑ₖ λ^k t^(αk+β-1) / Γ(αk + β)` term by
-term. The `k`-th term has transform `λ^k s^(-(αk+β))`, and these form the geometric series
-`s^(-β) ∑ₖ (λ s^(-α))^k`, with ratio of modulus `|λ| |s|^(-α) < 1`. The interchange of sum and
-integral is justified by the summability of the integrals of the moduli,
-`∑ₖ |λ|^k Γ(αk + Re β) / (|Γ(αk + β)| (Re s)^(αk + Re β))`: the ratio
-`Γ(αk + Re β) / |Γ(αk + β)|` is at most `Γ(Re β) / |Γ(β)|`
-(`TauCeti.Gamma_add_re_div_norm_Gamma_add_le`),
-and `|λ| (Re s)^(-α) < 1` is exactly the hypothesis `Re s > |λ|^(1/α)`.
+The proof integrates the series
+$`t^{\beta-1} E_{\alpha,\beta}(\lambda t^\alpha) = \sum_k \lambda^k t^{\alpha k+\beta-1} / \Gamma(\alpha k + \beta)`
+term by term. The $`k`-th term has transform $`\lambda^k s^{-(\alpha k+\beta)}`, and these form the
+geometric series $`s^{-\beta} \sum_k (\lambda s^{-\alpha})^k`, with ratio of modulus
+$`|\lambda| |s|^{-\alpha} < 1`. The interchange of sum and integral is justified by the summability
+of the integrals of the moduli,
+$`\sum_k |\lambda|^k \Gamma(\alpha k + \operatorname{Re} \beta) / (|\Gamma(\alpha k + \beta)| (\operatorname{Re} s)^{\alpha k + \operatorname{Re} \beta})`:
+the ratio $`\Gamma(\alpha k + \operatorname{Re} \beta) / |\Gamma(\alpha k + \beta)|` is at most
+$`\Gamma(\operatorname{Re} \beta) / |\Gamma(\beta)|`
+({name}`TauCeti.Gamma_add_re_div_norm_Gamma_add_le`), and
+$`|\lambda| (\operatorname{Re} s)^{-\alpha} < 1` is exactly the hypothesis
+$`\operatorname{Re} s > |\lambda|^{1/\alpha}`.
 
-The half-plane printed in Gorenflo–Kilbas–Mainardi–Rogosin (4.10.1), `Re s > 0` and
-`|λ s^(-α)| < 1`, does not make the integral converge: at `α = β = 1`, `λ = 1` the integrand is
-`e^((1-s)t)`, which is not integrable for `0 < Re s ≤ 1`.
+The half-plane printed in Gorenflo–Kilbas–Mainardi–Rogosin (4.10.1), $`\operatorname{Re} s > 0` and
+$`|\lambda s^{-\alpha}| < 1`, does not make the integral converge: at $`\alpha = \beta = 1`,
+$`\lambda = 1` the integrand is $`e^{(1-s)t}`, which is not integrable for
+$`0 < \operatorname{Re} s \le 1`.
 
 ## Main results
 
-* `TauCeti.hasLaplace_rpow_mul_mittagLeffler`: the Laplace transform of `t^(β-1) E_{α,β}(λ t^α)`.
+* {forward}`TauCeti.hasLaplace_rpow_mul_mittagLeffler`: the Laplace transform of
+  $`t^{\beta-1} E_{\alpha,\beta}(\lambda t^\alpha)`.
 
 ## References
 
 * R. Gorenflo, A. A. Kilbas, F. Mainardi and S. V. Rogosin, *Mittag-Leffler Functions, Related
   Topics and Applications*, Springer Monographs in Mathematics, Springer, Berlin, 2014, (4.10.1),
   p. 84, and (3.7.7), p. 41.
-* A. M. Mathai and H. J. Haubold, *Special Functions for Applied Scientists*, Springer, 2008,
+* A. M. Mathai and H. J. Haubold, _Special Functions for Applied Scientists_, Springer, 2008,
   (2.2.23), p. 86.
-* K. Diethelm, *The Analysis of Fractional Differential Equations*, Lecture Notes in Mathematics
-  2004, Springer, Berlin, 2010, Theorem 4.5, p. 72 (for `β = 1`).
+* K. Diethelm, _The Analysis of Fractional Differential Equations_, Lecture Notes in Mathematics
+  2004, Springer, Berlin, 2010, Theorem 4.5, p. 72 (for $`\beta = 1`).
 -/
 
 public section
@@ -56,7 +66,8 @@ open Complex MeasureTheory Set
 
 namespace TauCeti
 
-/-- The `k`-th term of the series of `t^(β-1) E_{α,β}(λ t^α)` for `t > 0`. -/
+/-- The {lean}`k`-th term of the series of $`t^{\beta-1} E_{\alpha,\beta}(\lambda t^\alpha)` for
+$`t > 0`. -/
 private theorem cpow_mul_pow_div_Gamma {α : ℝ} (β c : ℂ) {t : ℝ} (ht : 0 < t) (k : ℕ) :
     (t : ℂ) ^ (β - 1) * ((c * ((t ^ α : ℝ) : ℂ)) ^ k / Gamma (α * k + β)) =
       c ^ k / Gamma (α * k + β) * (t : ℂ) ^ (α * k + β - 1) := by
@@ -69,8 +80,9 @@ private theorem cpow_mul_pow_div_Gamma {α : ℝ} (β c : ℂ) {t : ℝ} (ht : 0
   rw [mul_pow, hpow, hexp, cpow_add _ _ ht0]
   ring
 
-/-- The `k`-th term `λ^k t^(αk+β-1) / Γ(αk + β)` has Laplace transform `λ^k s^(-(αk+β))`, for
-`α ≥ 0`, `Re β > 0` and `Re s > 0`. -/
+/-- The {lean}`k`-th term $`\lambda^k t^{\alpha k+\beta-1} / \Gamma(\alpha k + \beta)` has Laplace
+transform $`\lambda^k s^{-(\alpha k+\beta)}`, for $`\alpha \ge 0`, $`\operatorname{Re} \beta > 0`
+and $`\operatorname{Re} s > 0`. -/
 private theorem hasLaplace_mittagLefflerTerm {α : ℝ} (hα : 0 ≤ α) {β : ℂ} (hβ : 0 < β.re)
     (c : ℂ) {s : ℂ} (hs : 0 < s.re) (k : ℕ) :
     HasLaplace (fun t : ℝ ↦ c ^ k / Gamma (α * k + β) * (t : ℂ) ^ (α * k + β - 1)) s
@@ -83,9 +95,9 @@ private theorem hasLaplace_mittagLefflerTerm {α : ℝ} (hα : 0 ≤ α) {β : �
   rw [smul_eq_mul]
   field_simp
 
-/-- The integral of the modulus of the `k`-th Laplace integrand,
-`|λ|^k Γ(αk + Re β) / (|Γ(αk + β)| (Re s)^(αk + Re β))`, for `α ≥ 0`, `Re β > 0` and
-`Re s > 0`. -/
+/-- The integral of the modulus of the {lean}`k`-th Laplace integrand,
+$`|\lambda|^k \Gamma(\alpha k + \operatorname{Re} \beta) / (|\Gamma(\alpha k + \beta)| (\operatorname{Re} s)^{\alpha k + \operatorname{Re} \beta})`,
+for $`\alpha \ge 0`, $`\operatorname{Re} \beta > 0` and $`\operatorname{Re} s > 0`. -/
 private theorem integral_norm_cexp_smul_mittagLefflerTerm {α : ℝ} (hα : 0 ≤ α) {β : ℂ}
     (hβ : 0 < β.re) (c : ℂ) {s : ℂ} (hs : 0 < s.re) (k : ℕ) :
     ∫ t in Ioi (0 : ℝ),
@@ -99,8 +111,8 @@ private theorem integral_norm_cexp_smul_mittagLefflerTerm {α : ℝ} (hα : 0 �
   simp only [norm_smul, norm_mul, neg_mul]
   ring
 
-/-- The Laplace transforms of the terms form a geometric series: for `|λ| < |s^α|`,
-`∑ₖ λ^k s^(-(αk+β)) = s^(α-β) / (s^α - λ)`. -/
+/-- The Laplace transforms of the terms form a geometric series: for $`|\lambda| < |s^\alpha|`,
+$`\sum_k \lambda^k s^{-(\alpha k+\beta)} = s^{\alpha-\beta} / (s^\alpha - \lambda)`. -/
 private theorem hasSum_mul_cpow_neg {α : ℝ} {β c s : ℂ} (hsα : ‖c‖ < ‖s ^ (α : ℂ)‖) :
     HasSum (fun k : ℕ ↦ c ^ k * s ^ (-(α * k + β))) (s ^ ((α : ℂ) - β) / (s ^ (α : ℂ) - c)) := by
   have hsα0 : s ^ (α : ℂ) ≠ 0 := norm_pos_iff.1 ((norm_nonneg c).trans_lt hsα)
@@ -121,9 +133,10 @@ private theorem hasSum_mul_cpow_neg {α : ℝ} {β c s : ℂ} (hsα : ‖c‖ < 
   · rw [cpow_sub _ _ hs, cpow_neg, cpow_neg]
     field_simp
 
-/-- **Laplace transform of `t^(β-1) E_{α,β}(λ t^α)`**: for `α > 0`, `Re β > 0` and
-`Re s > |λ|^(1/α)`, `∫₀^∞ e^(-st) t^(β-1) E_{α,β}(λ t^α) dt = s^(α-β) / (s^α - λ)`, and the
-integral converges absolutely. -/
+/-- *Laplace transform of $`t^{\beta-1} E_{\alpha,\beta}(\lambda t^\alpha)`*: for $`\alpha > 0`,
+$`\operatorname{Re} \beta > 0` and $`\operatorname{Re} s > |\lambda|^{1/\alpha}`,
+$`\int_0^\infty e^{-st} t^{\beta-1} E_{\alpha,\beta}(\lambda t^\alpha) \, dt = s^{\alpha-\beta} / (s^\alpha - \lambda)`,
+and the integral converges absolutely. -/
 theorem hasLaplace_rpow_mul_mittagLeffler {α : ℝ} (hα : 0 < α) {β : ℂ} (hβ : 0 < β.re) (c : ℂ)
     {s : ℂ} (hs : ‖c‖ ^ α⁻¹ < s.re) :
     HasLaplace (fun t : ℝ ↦ (t : ℂ) ^ (β - 1) * mittagLeffler α β (c * ((t ^ α : ℝ) : ℂ))) s

@@ -9,38 +9,43 @@ public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Bornology.BoundedOperation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `₀F₁` for a large lower parameter
+# $`{}_0F_1` for a large lower parameter
 
-For fixed complex `c` and `w`, the regularized function
-`₀F₁(; c + n; w) = ∑ₖ wᵏ / (k! Γ(c + n + k))` (`Complex.regularizedHGFun 0 {c + n} w`)
-satisfies `Γ(c + n) ₀F₁(; c + n; w) → 1` as the natural number `n` tends to infinity: the lower
-parameter eventually has real part at least `1`, the terms after the first are then bounded by
-`‖w‖ᵏ / k!` and tend to `0`, and Tannery's theorem applies. No restriction on `c` is needed.
-Consequently `₀F₁(; c + n; w)` is eventually nonzero and the ratio
-`₀F₁(; c + n + 1; w) / ₀F₁(; c + n; w)` tends to `0`. Through
-`J_ν(z) = (z / 2)^ν ₀F₁(; ν + 1; -z² / 4)` this is the behaviour of the Bessel functions for large
-order.
+For fixed complex $`c` and $`w`, the regularized function
+$`{}_0F_1(; c + n; w) = \sum_k \frac{w^k}{k!\, \Gamma(c + n + k)}`
+({forward_lean}`Complex.regularizedHGFun 0 {c + n} w`) satisfies
+$`\Gamma(c + n)\, {}_0F_1(; c + n; w) \to 1` as the natural number $`n` tends to infinity: the lower
+parameter eventually has real part at least $`1`, the terms after the first are then bounded by
+$`\|w\|^k / k!` and tend to $`0`, and Tannery's theorem applies. No restriction on $`c` is needed.
+Consequently $`{}_0F_1(; c + n; w)` is eventually nonzero and the ratio
+$`{}_0F_1(; c + n + 1; w) / {}_0F_1(; c + n; w)` tends to $`0`. Through
+$`J_\nu(z) = (z / 2)^\nu\, {}_0F_1(; \nu + 1; -z^2 / 4)` this is the behaviour of the Bessel
+functions for large order.
 
 ## Main results
 
-* `Complex.tendsto_Gamma_mul_regularizedHGFun_zero_singleton_add_natCast`:
-  `Γ(c + n) ₀F₁(; c + n; w) → 1`.
-* `Complex.eventually_regularizedHGFun_zero_singleton_add_natCast_ne_zero`:
-  `₀F₁(; c + n; w)` is eventually nonzero.
-* `Complex.tendsto_regularizedHGFun_zero_singleton_add_natCast_add_one_div`:
-  `₀F₁(; c + n + 1; w) / ₀F₁(; c + n; w) → 0`.
+* {forward}`Complex.tendsto_Gamma_mul_regularizedHGFun_zero_singleton_add_natCast`:
+  $`\Gamma(c + n)\, {}_0F_1(; c + n; w) \to 1`.
+* {forward}`Complex.eventually_regularizedHGFun_zero_singleton_add_natCast_ne_zero`:
+  $`{}_0F_1(; c + n; w)` is eventually nonzero.
+* {forward}`Complex.tendsto_regularizedHGFun_zero_singleton_add_natCast_add_one_div`:
+  $`{}_0F_1(; c + n + 1; w) / {}_0F_1(; c + n; w) \to 0`.
 
 ## References
 
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, §13.3.
 
-The argument follows `tendsto_Gamma_mul_regularized0F1` of B. Braams, `lean-DLMF`, file
-`DLMF/Bessel/LargeOrder.lean` (<https://github.com/bjbraams/lean-DLMF>), there for a real
-parameter tending to infinity, and the structure of
-`Complex.tendsto_Gamma_mul_regularizedHGFun_nhds_exp_div_two`.
+The argument follows the source's theorem on $`\Gamma \cdot {}_0F_1` for large order of B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF), file DLMF/Bessel/LargeOrder.lean
+({url}`https://github.com/bjbraams/lean-DLMF`), there for a real parameter tending to infinity, and
+the structure of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Limit")}`Complex.tendsto_Gamma_mul_regularizedHGFun_nhds_exp_div_two`.
 -/
 
 public section
@@ -50,7 +55,7 @@ open scoped Nat Topology
 
 namespace Complex
 
-/-- The lower parameter `c + n` eventually has real part at least `1`. -/
+/-- The lower parameter $`c + n` eventually has real part at least $`1`. -/
 private theorem eventually_one_le_re_add_natCast (c : ℂ) :
     ∀ᶠ n : ℕ in atTop, 1 ≤ (c + n).re := by
   filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (1 - c.re))]
@@ -58,8 +63,8 @@ private theorem eventually_one_le_re_add_natCast (c : ℂ) :
   simp only [add_re, natCast_re]
   linarith
 
-/-- The consecutive coefficients of `Γ(s) ₀F₁(; s; ·)`. Where `Γ(s)` is the junk value `0` both
-sides vanish. -/
+/-- The consecutive coefficients of $`\Gamma(s)\, {}_0F_1(; s; \cdot)`. Where $`\Gamma(s)` is the
+junk value $`0` both sides vanish. -/
 private theorem Gamma_mul_regularizedHGFunCoeff_zero_singleton_succ (s : ℂ) (k : ℕ) :
     Gamma s * regularizedHGFunCoeff 0 {s} (k + 1) =
       Gamma s * regularizedHGFunCoeff 0 {s} k / ((s + k) * (k + 1)) := by
@@ -75,7 +80,8 @@ private theorem Gamma_mul_regularizedHGFunCoeff_zero_singleton_succ (s : ℂ) (k
     Multiset.prod_singleton]
   ring
 
-/-- The coefficients of `Γ(s) ₀F₁(; s; ·)` are bounded by `1 / k!` when `Re s ≥ 1`. -/
+/-- The coefficients of $`\Gamma(s)\, {}_0F_1(; s; \cdot)` are bounded by $`1 / k!` when
+$`\operatorname{Re} s \ge 1`. -/
 private theorem norm_Gamma_mul_regularizedHGFunCoeff_zero_singleton_le {s : ℂ} (hs : 1 ≤ s.re)
     (k : ℕ) : ‖Gamma s * regularizedHGFunCoeff 0 {s} k‖ ≤ (k ! : ℝ)⁻¹ := by
   induction k with
@@ -93,8 +99,8 @@ private theorem norm_Gamma_mul_regularizedHGFunCoeff_zero_singleton_le {s : ℂ}
       _ ≤ (k ! : ℝ)⁻¹ / (1 * ((k : ℝ) + 1)) := by gcongr
       _ = _ := by ring
 
-/-- For fixed `k`, the `k`-th coefficient of `Γ(c + n) ₀F₁(; c + n; ·)` tends to `1` for `k = 0`
-and to `0` otherwise. -/
+/-- For fixed {lean}`k`, the {lean}`k`-th coefficient of $`\Gamma(c + n)\, {}_0F_1(; c + n; \cdot)`
+tends to $`1` for $`k = 0` and to $`0` otherwise. -/
 private theorem tendsto_Gamma_mul_regularizedHGFunCoeff_zero_singleton_add_natCast (c : ℂ)
     (k : ℕ) :
     Tendsto (fun n : ℕ => Gamma (c + n) * regularizedHGFunCoeff 0 {c + n} k) atTop
@@ -117,8 +123,8 @@ private theorem tendsto_Gamma_mul_regularizedHGFunCoeff_zero_singleton_add_natCa
     refine hlim.congr fun n => ?_
     rw [Gamma_mul_regularizedHGFunCoeff_zero_singleton_succ _ k, div_eq_mul_inv]
 
-/-- For fixed `c` and `w`, `Γ(c + n) ₀F₁(; c + n; w) → 1` as the natural number `n` tends to
-infinity. -/
+/-- For fixed {lean}`c` and {lean}`w`, $`\Gamma(c + n)\, {}_0F_1(; c + n; w) \to 1` as the natural
+number $`n` tends to infinity. -/
 theorem tendsto_Gamma_mul_regularizedHGFun_zero_singleton_add_natCast (c w : ℂ) :
     Tendsto (fun n : ℕ => Gamma (c + n) * regularizedHGFun 0 {c + n} w) atTop (𝓝 1) := by
   have hlim := tendsto_tsum_of_dominated_convergence
@@ -137,14 +143,15 @@ theorem tendsto_Gamma_mul_regularizedHGFun_zero_singleton_add_natCast (c w : ℂ
     exact mul_le_mul_of_nonneg_right
       (norm_Gamma_mul_regularizedHGFunCoeff_zero_singleton_le hn k) (by positivity)
 
-/-- For fixed `c` and `w`, `₀F₁(; c + n; w)` is nonzero for all large natural numbers `n`. -/
+/-- For fixed {lean}`c` and {lean}`w`, $`{}_0F_1(; c + n; w)` is nonzero for all large natural
+numbers $`n`. -/
 theorem eventually_regularizedHGFun_zero_singleton_add_natCast_ne_zero (c w : ℂ) :
     ∀ᶠ n : ℕ in atTop, regularizedHGFun 0 {c + n} w ≠ 0 :=
   ((tendsto_Gamma_mul_regularizedHGFun_zero_singleton_add_natCast c w).eventually_ne
     one_ne_zero).mono fun _ hn => right_ne_zero_of_mul hn
 
-/-- For fixed `c` and `w`, `₀F₁(; c + n + 1; w) / ₀F₁(; c + n; w) → 0` as the natural number `n`
-tends to infinity. -/
+/-- For fixed {lean}`c` and {lean}`w`, $`{}_0F_1(; c + n + 1; w) / {}_0F_1(; c + n; w) \to 0` as the
+natural number $`n` tends to infinity. -/
 theorem tendsto_regularizedHGFun_zero_singleton_add_natCast_add_one_div (c w : ℂ) :
     Tendsto (fun n : ℕ => regularizedHGFun 0 {c + n + 1} w / regularizedHGFun 0 {c + n} w)
       atTop (𝓝 0) := by

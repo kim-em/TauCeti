@@ -11,38 +11,42 @@ public import TauCeti.Analysis.SpecialFunctions.TruncatedPower
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Calculus.DividedDifference.Leibniz
 import TauCeti.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # B-splines as divided differences of truncated powers
 
-For `x : ℝ` and `k : ℕ`, the truncated power `TauCeti.truncatedPower x k y` is `(y - x) ^ k` for
-`y > x` and `0` for `y ≤ x`; in degree `0` it is the indicator function of `y > x`. For a
-nondecreasing knot sequence `t`, the B-spline of degree `k` is at every point `x`, also at the
-knots, the scaled divided difference of the truncated power in the knot variable,
-`N_{i,k}(x) = (t_{i+k+1} − tᵢ) [tᵢ, …, t_{i+k+1}] (· − x)₊ ^ k`
-(`TauCeti.bSpline_eq_dividedDifference`), and away from the knots the B-splines satisfy the
+For $`x : \mathbb{R}` and $`k : \mathbb{N}`, the truncated power
+{forward_lean}`TauCeti.truncatedPower x k y` is $`(y - x)^k` for $`y > x` and $`0` for $`y \le x`;
+in degree $`0` it is the indicator function of $`y > x`. For a nondecreasing knot sequence $`t`, the
+B-spline of degree $`k` is at every point $`x`, also at the knots, the scaled divided difference of
+the truncated power in the knot variable,
+$`N_{i,k}(x) = (t_{i+k+1} - t_i) [t_i, \ldots, t_{i+k+1}] (\cdot - x)_+^k`
+({forward}`TauCeti.bSpline_eq_dividedDifference`), and away from the knots the B-splines satisfy the
 derivative formula
-`N'_{i,k+1} = (k + 1) (N_{i,k} / (t_{i+k+1} − tᵢ) − N_{i+1,k} / (t_{i+k+2} − t_{i+1}))`
-(`TauCeti.hasDerivAt_bSpline`).
+$`N'_{i,k+1} = (k + 1) (N_{i,k} / (t_{i+k+1} - t_i) - N_{i+1,k} / (t_{i+k+2} - t_{i+1}))`
+({forward}`TauCeti.hasDerivAt_bSpline`).
 
-The first formula follows from the Cox–de Boor recurrence by induction on `k`, through the
-Leibniz rule for the product of the truncated power with the linear factor `y − x`
-(`TauCeti.dividedDifference_truncatedPower_succ`): it holds for nondecreasing nodes, repeated or
-not, because away from `x` the truncated power is locally a polynomial, and at `x` all its iterated
-derivatives are `0`. The second follows
-from the first, since differentiating the truncated power in `x` lowers its degree
-(`TauCeti.hasDerivAt_dividedDifference_truncatedPower`).
+The first formula follows from the Cox–de Boor recurrence by induction on $`k`, through the Leibniz
+rule for the product of the truncated power with the linear factor $`y - x`
+({forward}`TauCeti.dividedDifference_truncatedPower_succ`): it holds for nondecreasing nodes,
+repeated or not, because away from $`x` the truncated power is locally a polynomial, and at $`x` all
+its iterated derivatives are $`0`. The second follows from the first, since differentiating the
+truncated power in $`x` lowers its degree
+({forward}`TauCeti.hasDerivAt_dividedDifference_truncatedPower`).
 
 ## Main results
 
-* `TauCeti.bSpline_eq_dividedDifference`: the B-spline as a divided difference.
-* `TauCeti.hasDerivAt_bSpline`: the derivative formula.
+* {forward}`TauCeti.bSpline_eq_dividedDifference`: the B-spline as a divided difference.
+* {forward}`TauCeti.hasDerivAt_bSpline`: the derivative formula.
 
 ## References
 
-* L. L. Schumaker, *Spline Functions: Basic Theory*, 3rd ed., Cambridge University Press, 2007,
+* L. L. Schumaker, _Spline Functions: Basic Theory_, 3rd ed., Cambridge University Press, 2007,
   Definition 4.12, Theorems 4.15 and 4.16.
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Springer, 1993, Chapter 5,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Springer, 1993, Chapter 5,
   (2.1), (2.7) and (2.9).
 -/
 
@@ -56,7 +60,7 @@ namespace TauCeti
 
 /-! ### Divided differences of truncated powers -/
 
-/-- The Leibniz rule for `(y − x)₊ ^ (k + 1) = (y − x) (y − x)₊ ^ k` on equal nodes. -/
+/-- The Leibniz rule for $`(y - x)_+^{k + 1} = (y - x) (y - x)_+^k` on equal nodes. -/
 private theorem dividedDifference_truncatedPower_succ_of_forall_eq {n : ℕ} {τ : Fin (n + 2) → ℝ}
     (hc : ∀ j, τ j = τ 0) (x : ℝ) (k : ℕ) :
     dividedDifference (truncatedPower x (k + 1)) (n + 1) τ =
@@ -72,10 +76,10 @@ private theorem dividedDifference_truncatedPower_succ_of_forall_eq {n : ℕ} {τ
   push_cast
   field_simp
 
-/-- **The Leibniz rule for truncated powers.** On nondecreasing nodes `τ₀ ≤ ⋯ ≤ τ_{n+1}`,
-repeated or not, and possibly equal to `x`,
-`[τ₀, …, τ_{n+1}] (· − x)₊ ^ (k + 1) = (τ₀ − x) [τ₀, …, τ_{n+1}] (· − x)₊ ^ k
-  + [τ₁, …, τ_{n+1}] (· − x)₊ ^ k`. -/
+/-- *The Leibniz rule for truncated powers.* On nondecreasing nodes
+$`\tau_0 \le \cdots \le \tau_{n+1}`, repeated or not, and possibly equal to {lean}`x`,
+$`[\tau_0, \ldots, \tau_{n+1}] (\cdot - x)_+^{k+1} = (\tau_0 - x) [\tau_0, \ldots, \tau_{n+1}] (\cdot - x)_+^{k} + [\tau_1, \ldots, \tau_{n+1}] (\cdot - x)_+^{k}`.
+-/
 theorem dividedDifference_truncatedPower_succ {n : ℕ} {τ : Fin (n + 2) → ℝ} (hτ : Monotone τ)
     (x : ℝ) (k : ℕ) :
     dividedDifference (truncatedPower x (k + 1)) (n + 1) τ =
@@ -109,8 +113,8 @@ theorem dividedDifference_truncatedPower_succ {n : ℕ} {τ : Fin (n + 2) → �
     linear_combination -key
 
 /-- The Leibniz rule for truncated powers, with the last node: on nondecreasing nodes,
-`[τ₀, …, τ_{n+1}] (· − x)₊ ^ (k + 1) = (τ_{n+1} − x) [τ₀, …, τ_{n+1}] (· − x)₊ ^ k
-  + [τ₀, …, τₙ] (· − x)₊ ^ k`. -/
+$`[\tau_0, \ldots, \tau_{n+1}] (\cdot - x)_+^{k+1} = (\tau_{n+1} - x) [\tau_0, \ldots, \tau_{n+1}] (\cdot - x)_+^{k} + [\tau_0, \ldots, \tau_n] (\cdot - x)_+^{k}`.
+-/
 theorem dividedDifference_truncatedPower_succ' {n : ℕ} {τ : Fin (n + 2) → ℝ} (hτ : Monotone τ)
     (x : ℝ) (k : ℕ) :
     dividedDifference (truncatedPower x (k + 1)) (n + 1) τ =
@@ -119,8 +123,9 @@ theorem dividedDifference_truncatedPower_succ' {n : ℕ} {τ : Fin (n + 2) → �
   rw [dividedDifference_truncatedPower_succ hτ x k]
   linear_combination -sub_mul_dividedDifference_succ (truncatedPower x k) hτ
 
-/-- When the endpoints coincide, the divided difference of order `k + 1` of `(· − x)₊ ^ k` vanishes,
-because the iterated derivative of order `k + 1` of the truncated power is `0` everywhere. -/
+/-- When the endpoints coincide, the divided difference of order $`k + 1` of $`(\cdot - x)_+^k`
+vanishes, because the iterated derivative of order $`k + 1` of the truncated power is $`0`
+everywhere. -/
 theorem dividedDifference_truncatedPower_eq_zero_of_last_eq {k : ℕ} {τ : Fin (k + 2) → ℝ}
     (hc : τ (Fin.last (k + 1)) = τ 0) (x : ℝ) :
     dividedDifference (truncatedPower x k) (k + 1) τ = 0 := by
@@ -128,9 +133,10 @@ theorem dividedDifference_truncatedPower_eq_zero_of_last_eq {k : ℕ} {τ : Fin 
     Nat.descFactorial_of_lt (Nat.lt_succ_self k)]
   simp
 
-/-- Differentiating in `x` lowers the degree of the truncated power inside a divided difference:
-on nodes avoiding `x`, the derivative in `x` of `[τ₀, …, τₙ] (· − x)₊ ^ (k + 1)` is
-`−(k + 1) [τ₀, …, τₙ] (· − x)₊ ^ k`. -/
+/-- Differentiating in {lean}`x` lowers the degree of the truncated power inside a divided
+difference: on nodes avoiding {lean}`x`, the derivative in {lean}`x` of
+$`[\tau_0, \ldots, \tau_n] (\cdot - x)_+^{k + 1}` is
+$`-(k + 1) [\tau_0, \ldots, \tau_n] (\cdot - x)_+^k`. -/
 theorem hasDerivAt_dividedDifference_truncatedPower {n : ℕ} {τ : Fin (n + 1) → ℝ}
     {x : ℝ} (hx : ∀ j, τ j ≠ x) (k : ℕ) :
     HasDerivAt (fun x' => dividedDifference (truncatedPower x' (k + 1)) n τ)
@@ -164,11 +170,11 @@ private theorem bSpline_div_eq_dividedDifference {t : ℕ → ℝ} {k i : ℕ} {
       (by simpa [← add_assoc] using sub_eq_zero.mp ha) x).symm
   · exact mul_div_cancel_left₀ _ ha
 
-/-- The recurrence behind `TauCeti.bSpline_eq_dividedDifference`: on the knots
-`t i, …, t (i + k + 2)`,
-`(t_{i+k+2} − tᵢ) [tᵢ, …, t_{i+k+2}] (· − x)₊ ^ (k + 1)` is
-`(t_{i+k+2} − x) [t_{i+1}, …, t_{i+k+2}] (· − x)₊ ^ k`
-`− (tᵢ − x) [tᵢ, …, t_{i+k+1}] (· − x)₊ ^ k`. -/
+/-- The recurrence behind {forward}`TauCeti.bSpline_eq_dividedDifference`: on the knots
+$`t i, \ldots, t (i + k + 2)`,
+$`(t_{i+k+2} - t_i) [t_i, \ldots, t_{i+k+2}] (\cdot - x)_+^{k + 1}` is
+$`(t_{i+k+2} - x) [t_{i+1}, \ldots, t_{i+k+2}] (\cdot - x)_+^k`
+$`- (t_i - x) [t_i, \ldots, t_{i+k+1}] (\cdot - x)_+^k`. -/
 private theorem sub_mul_dividedDifference_truncatedPower_succ
     {t : ℕ → ℝ} (ht : Monotone t) (k i : ℕ) (x : ℝ) :
     (t (i + k + 2) - t i) * dividedDifference (truncatedPower x (k + 1)) (k + 2)
@@ -186,9 +192,9 @@ private theorem sub_mul_dividedDifference_truncatedPower_succ
   simp only [Fin.val_last, Fin.val_zero, add_zero, ← add_assoc, add_right_comm i 1 k]
   ring
 
-/-- **The B-spline as a divided difference.** For a nondecreasing knot sequence and
-every `x`, also at the knots,
-`N_{i,k}(x) = (t_{i+k+1} − tᵢ) [tᵢ, …, t_{i+k+1}] (· − x)₊ ^ k`. -/
+/-- *The B-spline as a divided difference.* For a nondecreasing knot sequence and
+every {lean}`x`, also at the knots,
+$`N_{i,k}(x) = (t_{i+k+1} - t_i) [t_i, \ldots, t_{i+k+1}] (\cdot - x)_+^k`. -/
 theorem bSpline_eq_dividedDifference {t : ℕ → ℝ} (ht : Monotone t) (k i : ℕ) (x : ℝ) :
     bSpline t k i x = (t (i + k + 1) - t i) *
       dividedDifference (fun y => if x < y then (y - x) ^ k else 0) (k + 1)
@@ -220,10 +226,10 @@ theorem bSpline_eq_dividedDifference {t : ℕ → ℝ} (ht : Monotone t) (k i : 
       sub_mul_dividedDifference_truncatedPower_succ ht]
     ring
 
-/-- **The derivative of a B-spline.** At a point `x` that is not one of the knots
-`t i, …, t (i + k + 2)` of a nondecreasing knot sequence,
-`N'_{i,k+1}(x) = (k + 1) (N_{i,k}(x) / (t_{i+k+1} − tᵢ) − N_{i+1,k}(x) / (t_{i+k+2} − t_{i+1}))`,
-with the convention `x / 0 = 0` at repeated knots. -/
+/-- *The derivative of a B-spline.* At a point {lean}`x` that is not one of the knots
+$`t i, \ldots, t (i + k + 2)` of a nondecreasing knot sequence,
+$`N'_{i,k+1}(x) = (k + 1) (N_{i,k}(x) / (t_{i+k+1} - t_i) - N_{i+1,k}(x) / (t_{i+k+2} - t_{i+1}))`,
+with the convention $`x / 0 = 0` at repeated knots. -/
 theorem hasDerivAt_bSpline {t : ℕ → ℝ} (ht : Monotone t) (k i : ℕ) {x : ℝ}
     (hx : ∀ j ≤ k + 2, t (i + j) ≠ x) :
     HasDerivAt (bSpline t (k + 1) i)

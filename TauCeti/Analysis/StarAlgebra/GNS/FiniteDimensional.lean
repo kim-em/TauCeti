@@ -8,17 +8,21 @@ module
 public import TauCeti.Analysis.StarAlgebra.GNS.Bounded
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-/-!
-# C*-norms from finite-dimensional GNS representations
+set_option doc.verso true
 
-A finite-dimensional complex star algebra with a faithful positive functional is a C*-algebra
+/-!
+# C\*-norms from finite-dimensional GNS representations
+
+A finite-dimensional complex star algebra with a faithful positive functional is a C\*-algebra
 under the operator norm of left multiplication on its GNS space. Traciality is not required.
 In particular, this construction applies to finite-dimensional quotients by positive trace
-radicals, giving the C*-algebras underlying positive quotient towers.
+radicals, giving the C\*-algebras underlying positive quotient towers.
 
-`StarPositiveFunctional.cstarAlgebra` supplies this norm explicitly, rather than registering a
-global instance: the algebra may already carry a different norm. Its faithfulness hypothesis is
-`φ.nullSubmodule = ⊥`, equivalently that `φ (star a * a) = 0` implies `a = 0`.
+{forward}`TauCeti.StarPositiveFunctional.cstarAlgebra` supplies this norm explicitly, rather
+than registering a global instance: the algebra may already carry a different norm. Its
+faithfulness hypothesis is that the null submodule
+({name}`TauCeti.StarPositiveFunctional.nullSubmodule`) of $`\varphi` is $`\bot`, equivalently
+that $`\varphi(a^* a) = 0` implies $`a = 0`.
 The norm is characterized both by the bounded GNS representation and by the quadratic-form
 inequality for left multiplication. The latter uses no preexisting topology on the algebra.
 
@@ -27,8 +31,8 @@ dimension the quotient is already complete, and every left multiplication operat
 
 ## References
 
-* G. J. Murphy, *C*-Algebras and Operator Theory*, §3.3, for the GNS representation.
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Chapter 4, for positive traces on
+* G. J. Murphy, _C\*-Algebras and Operator Theory_, §3.3, for the GNS representation.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Chapter 4, for positive traces on
   finite-dimensional Temperley–Lieb quotients.
 -/
 
@@ -55,10 +59,10 @@ end NonUnital
 variable {A : Type*} [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]
   [FiniteDimensional ℂ A] (φ : StarPositiveFunctional A)
 
-/-- The C*-algebra structure obtained from the operator norm of left multiplication for a
+/-- The C\*-algebra structure obtained from the operator norm of left multiplication for a
 faithful positive functional on a finite-dimensional complex star algebra.
 
-This is not an instance: use `letI := φ.cstarAlgebra hφ` to choose this norm explicitly.
+This is not an instance: use {lit}`letI := φ.cstarAlgebra hφ` to choose this norm explicitly.
 The ring, algebra and involution are the original ones. -/
 @[expose, implicit_reducible]
 def cstarAlgebra (hφ : φ.nullSubmodule = ⊥) : CStarAlgebra A :=
@@ -74,7 +78,7 @@ def cstarAlgebra (hφ : φ.nullSubmodule = ⊥) : CStarAlgebra A :=
       exact @CStarRing.norm_mul_self_le (φ.HilbertGNS →L[ℂ] φ.HilbertGNS)
         inferInstance inferInstance inferInstance (π a) }
 
-/-- The chosen C*-norm is precisely the operator norm of left multiplication on the algebraic
+/-- The chosen C\*-norm is precisely the operator norm of left multiplication on the algebraic
 GNS space, which is already complete in finite dimension. -/
 @[simp]
 theorem norm_cstarAlgebra (hφ : φ.nullSubmodule = ⊥) (a : A) :
@@ -85,7 +89,7 @@ theorem norm_cstarAlgebra (hφ : φ.nullSubmodule = ⊥) (a : A) :
         (fun b ↦ (φ.leftMul b).continuous_of_finiteDimensional) a‖ := (rfl)
     _ = _ := by rw [φ.boundedRepresentation_apply, φ.norm_hilbertLeftMul]
 
-/-- A nonnegative number bounds the chosen C*-norm exactly when it bounds the quadratic form
+/-- A nonnegative number bounds the chosen C\*-norm exactly when it bounds the quadratic form
 of left multiplication on the GNS space. No trace hypothesis is needed. -/
 theorem norm_cstarAlgebra_le_iff (hφ : φ.nullSubmodule = ⊥) (a : A) {R : ℝ} (hR : 0 ≤ R) :
     letI := φ.cstarAlgebra hφ

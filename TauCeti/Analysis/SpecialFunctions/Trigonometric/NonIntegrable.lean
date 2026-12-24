@@ -15,27 +15,34 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Non-integrability of `cos t / t` and `sin² t / t` at infinity
+# Non-integrability of $`\cos t / t` and $`\sin^2 t / t` at infinity
 
-The function `t ↦ cos t / t` has a convergent improper integral on `(a, ∞)` for `a > 0`, but it is
-not Lebesgue integrable there. Translating by `π / 2` exchanges `|cos|` and `|sin|` up to a bounded
-factor, and `1 ≤ |cos t| + |sin t|`, so integrability would contradict that of `t⁻¹`
-(`not_integrableOn_Ioi_inv`). Oscillatory amplitudes such as `sin t / t` therefore have derivatives
-that are not integrable at infinity: the derivative `cos t / t - sin t / t²` of `sinc` differs from
-`cos t / t` by an integrable function.
+The function $`t \mapsto \cos t / t` has a convergent improper integral on $`(a, \infty)` for
+$`a > 0`, but it is not Lebesgue integrable there. Translating by $`\pi / 2` exchanges $`|\cos|` and
+$`|\sin|` up to a bounded factor, and $`1 \le |\cos t| + |\sin t|`, so integrability would
+contradict that of $`t^{-1}` ({name}`not_integrableOn_Ioi_inv`). Oscillatory amplitudes such as
+$`\sin t / t` therefore have derivatives that are not integrable at infinity: the derivative
+$`\cos t / t - \sin t / t^2` of {name}`Real.sinc` differs from $`\cos t / t` by an integrable
+function.
 
-The same translation exchanges `sin² t` and `cos² t`, whose sum is `1`, so `sin² t / t` is not
-integrable at infinity either. Since `sin² t / t = t sinc² t` for `t ≠ 0`, this is the divergence
-of `∫ |ξ| sinc² ξ dξ`, which keeps the indicator of an interval out of `H^{1/2}(ℝ)`.
+The same translation exchanges $`\sin^2 t` and $`\cos^2 t`, whose sum is $`1`, so $`\sin^2 t / t` is
+not integrable at infinity either. Since $`\sin^2 t / t = t \operatorname{sinc}^2 t` for $`t \ne 0`,
+this is the divergence of $`\int |\xi| \operatorname{sinc}^2 \xi \, d\xi`, which keeps the indicator
+of an interval out of $`H^{1/2}(\mathbb{R})`.
 
 ## Main results
 
-* `TauCeti.not_integrableOn_Ioi_cos_div`: `cos t / t` is not integrable on `(a, ∞)`.
-* `TauCeti.not_integrableOn_Ioi_deriv_sinc`: the derivative of `sinc` is not integrable on
-  `(a, ∞)`.
-* `TauCeti.not_integrableOn_Ioi_sin_sq_div`: `sin² t / t` is not integrable on `(a, ∞)`.
+* {forward}`TauCeti.not_integrableOn_Ioi_cos_div`: $`\cos t / t` is not integrable on
+  $`(a, \infty)`.
+* {forward}`TauCeti.not_integrableOn_Ioi_deriv_sinc`: the derivative of {name}`Real.sinc` is not
+  integrable on $`(a, \infty)`.
+* {forward}`TauCeti.not_integrableOn_Ioi_sin_sq_div`: $`\sin^2 t / t` is not integrable on
+  $`(a, \infty)`.
 -/
 
 public section
@@ -45,7 +52,7 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-- For `a < t` with `0 < a`, the translate `t + π / 2` is at most `(1 + π / (2 a)) t`. -/
+/-- For $`a < t` with $`0 < a`, the translate $`t + \pi / 2` is at most $`(1 + \pi / (2 a)) t`. -/
 private theorem add_pi_div_two_le_mul {a t : ℝ} (ha : 0 < a) (ht : a < t) :
     t + π / 2 ≤ (1 + π / (2 * a)) * t := by
   have hpi := Real.pi_pos
@@ -54,7 +61,7 @@ private theorem add_pi_div_two_le_mul {a t : ℝ} (ha : 0 < a) (ht : a < t) :
     nlinarith
   linarith
 
-/-- `cos t / t` is not absolutely integrable on `(a, ∞)`. -/
+/-- $`\cos t / t` is not absolutely integrable on $`(a, \infty)`. -/
 theorem not_integrableOn_Ioi_cos_div {a : ℝ} :
     ¬ IntegrableOn (fun t : ℝ => Real.cos t / t) (Ioi a) := by
   wlog ha : 0 < a generalizing a
@@ -93,8 +100,8 @@ theorem not_integrableOn_Ioi_cos_div {a : ℝ} :
     rw [← add_div, inv_eq_one_div]
     exact div_le_div_of_nonneg_right hone ht0.le
 
-/-- The derivative `cos t / t - sin t / t²` of `sinc` is not integrable on `(a, ∞)`, although
-`sinc` tends to zero there. -/
+/-- The derivative $`\cos t / t - \sin t / t^2` of {name}`Real.sinc` is not integrable on
+$`(a, \infty)`, although {name}`Real.sinc` tends to zero there. -/
 theorem not_integrableOn_Ioi_deriv_sinc {a : ℝ} :
     ¬ IntegrableOn (deriv Real.sinc) (Ioi a) := by
   wlog ha : 0 < a generalizing a
@@ -118,7 +125,7 @@ theorem not_integrableOn_Ioi_deriv_sinc {a : ℝ} :
     measurableSet_Ioi)
   simp
 
-/-- `sin² t / t` is not integrable on `(a, ∞)`. -/
+/-- $`\sin^2 t / t` is not integrable on $`(a, \infty)`. -/
 theorem not_integrableOn_Ioi_sin_sq_div {a : ℝ} :
     ¬ IntegrableOn (fun t : ℝ => Real.sin t ^ 2 / t) (Ioi a) := by
   wlog ha : 0 < a generalizing a

@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithm of `π`
+# The logarithm of $`\pi`
 
-* `Real.log_pi_pos`: `log π` is positive, since `π ≥ 2 > 1`.
+* {forward}`Real.log_pi_pos`: $`\log \pi` is positive, since $`\pi \ge 2 > 1`.
 -/
 
 public section
 
 namespace Real
 
-/-- `log π` is positive. -/
+/-- {lean}`log π` is positive. -/
 theorem log_pi_pos : 0 < log π := log_pos (by linarith [two_le_pi])
 
 end Real

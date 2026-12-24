@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
+set_option doc.verso true
+
 /-!
 # Cotangent differences and reciprocal sines
 
-The real cotangent has totalized value zero at `0`. Away from the poles, a difference of
+The real cotangent has totalized value zero at $`0`. Away from the poles, a difference of
 cotangents has a common denominator given by the product of the two sines. The sign change
 of reciprocal sine under argument swap and the bound on cotangent times reciprocal sine
 are used to cancel and bound mixed terms in the spectral proof of Hilbert's inequality.
@@ -30,7 +32,7 @@ end Complex
 
 namespace Real
 
-/-- The totalized real cotangent is zero at `0`. -/
+/-- The totalized real cotangent is zero at $`0`. -/
 @[simp]
 theorem cot_zero : cot 0 = 0 := by
   simp [cot_eq_cos_div_sin]

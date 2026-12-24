@@ -10,53 +10,64 @@ public import TauCeti.Analysis.SpecialFunctions.Hahn.Basic
 import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Order.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Racah polynomials
 
-The Racah polynomial of degree `n` is the terminating balanced hypergeometric sum
+The Racah polynomial of degree $`n` is the terminating balanced hypergeometric sum
 (DLMF 18.26.3)
 
-`R_n(λ(y); α, β, γ, δ) = ₄F₃(-n, n + α + β + 1, -y, y + γ + δ + 1; α + 1, β + δ + 1, γ + 1; 1)`,
+$`R_n(\lambda(y); \alpha, \beta, \gamma, \delta) = {}_4F_3(-n, n + \alpha + \beta + 1, -y, y + \gamma + \delta + 1; \alpha + 1, \beta + \delta + 1, \gamma + 1; 1)`,
 
-with `λ(y) = y (y + γ + δ + 1)`. Here it is a function of the real variable `y`; it depends on
-`y` only through `λ(y)`, since the reflection `y ↦ -y - γ - δ - 1`, which fixes `λ(y)`, exchanges
-the two upper parameters `-y` and `y + γ + δ + 1`. The Racah polynomials are the top family of
-the discrete Askey scheme, and at integral parameters they are, up to explicit factors, the
-6-j symbols of `SU(2)` read as functions of one intermediate spin [Vilenkin–Klimyk, §8.5.4].
+with $`\lambda(y) = y (y + \gamma + \delta + 1)`. Here it is a function of the real variable $`y`;
+it depends on $`y` only through $`\lambda(y)`, since the reflection
+$`y \mapsto -y - \gamma - \delta - 1`, which fixes $`\lambda(y)`, exchanges the two upper parameters
+$`-y` and $`y + \gamma + \delta + 1`. The Racah polynomials are the top family of the discrete Askey
+scheme, and at integral parameters they are, up to explicit factors, the 6-j symbols of
+$`\operatorname{SU}(2)` read as functions of one intermediate spin \[Vilenkin–Klimyk, §8.5.4\].
 
-Letting `δ → ∞` with `γ = -N - 1` gives the Hahn polynomials (DLMF 18.26.10): in each term of the
-sum, the two factors that involve `δ`, `(y + γ + δ + 1)ₖ` above and `(β + δ + 1)ₖ` below, have
-ratio tending to `1`, and the remaining factors are those of the Hahn polynomial `Q_n(y; α, β, N)`.
+Letting $`\delta \to \infty` with $`\gamma = -N - 1` gives the Hahn polynomials (DLMF 18.26.10): in
+each term of the sum, the two factors that involve $`\delta`, $`(y + \gamma + \delta + 1)_k` above
+and $`(\beta + \delta + 1)_k` below, have ratio tending to $`1`, and the remaining factors are those
+of the Hahn polynomial $`Q_n(y; \alpha, \beta, N)`.
 
-As for `TauCeti.hahn`, the definition is total: it is `List.terminatingSum`, in which a term with
-a vanishing denominator has the value `0`.
+As for {name}`TauCeti.hahn`, the definition is total: it is {name}`List.terminatingSum`, in which a
+term with a vanishing denominator has the value $`0`.
 
 ## Main definitions
 
-* `TauCeti.racahPolynomial n α β γ δ y`: the Racah polynomial `R_n(λ(y); α, β, γ, δ)`.
+* {forward_lean}`TauCeti.racahPolynomial n α β γ δ y`: the Racah polynomial
+  $`R_n(\lambda(y); \alpha, \beta, \gamma, \delta)`.
 
 ## Main results
 
-* `TauCeti.racahPolynomial_eq_sum`: the terminating sum written with `ascPochhammer`.
-* `TauCeti.racahPolynomial_reflect`: invariance under `y ↦ -y - γ - δ - 1`.
-* `TauCeti.racahPolynomial_degree_zero`, `TauCeti.racahPolynomial_degree_one`: `R₀ = 1` and
-  `R₁(λ(y)) = 1 + (α + β + 2) y (y + γ + δ + 1) / ((α + 1) (β + δ + 1) (γ + 1))`.
-* `TauCeti.racahPolynomial_zero_right`: `R_n(λ(0)) = 1`.
-* `TauCeti.tendsto_racahPolynomial_hahn`: `R_n(λ(x); α, β, -N - 1, δ) → Q_n(x; α, β, N)` as
-  `δ → ∞` (DLMF 18.26.10).
+* {forward}`TauCeti.racahPolynomial_eq_sum`: the terminating sum written with {name}`ascPochhammer`.
+* {forward}`TauCeti.racahPolynomial_reflect`: invariance under
+  $`y \mapsto -y - \gamma - \delta - 1`.
+* {forward}`TauCeti.racahPolynomial_degree_zero`, {forward}`TauCeti.racahPolynomial_degree_one`:
+  $`R_0 = 1` and
+  $`R_1(\lambda(y)) = 1 + \frac{(\alpha + \beta + 2) y (y + \gamma + \delta + 1)}{(\alpha + 1) (\beta + \delta + 1) (\gamma + 1)}`.
+* {forward}`TauCeti.racahPolynomial_zero_right`: $`R_n(\lambda(0)) = 1`.
+* {forward}`TauCeti.tendsto_racahPolynomial_hahn`:
+  $`R_n(\lambda(x); \alpha, \beta, -N - 1, \delta) \to Q_n(x; \alpha, \beta, N)` as
+  $`\delta \to \infty` (DLMF 18.26.10).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 18.26.3 and 18.26.10,
-  <https://dlmf.nist.gov/18.26>.
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* NIST _Digital Library of Mathematical Functions_, 18.26.3 and 18.26.10,
+  {url}`https://dlmf.nist.gov/18.26`.
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §8.5.4, pp. 552–553.
 
-The name and the argument order of the Racah polynomial, and the statement of the limit, follow
-the prior formalization lean-SFVK of B. J. Braams (<https://github.com/bjbraams/lean-SFVK>,
-Apache-2.0), files `SFVK/ClebschGordan/Basic/Polynomials.lean` and
-`SFVK/ClebschGordan/Polynomials.lean`.
+The name and the argument order of the Racah polynomial, and the statement of the limit, follow the
+prior formalization lean-SFVK of B. J. Braams ({url}`https://github.com/bjbraams/lean-SFVK`,
+Apache-2.0), files
+[SFVK/ClebschGordan/Basic/Polynomials.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/ClebschGordan/Basic/Polynomials.lean)
+and
+[SFVK/ClebschGordan/Polynomials.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/ClebschGordan/Polynomials.lean).
 -/
 
 public section
@@ -68,10 +79,11 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **The Racah polynomial** `R_n(λ(y); α, β, γ, δ) = ₄F₃(-n, n + α + β + 1, -y, y + γ + δ + 1;
-α + 1, β + δ + 1, γ + 1; 1)` with `λ(y) = y (y + γ + δ + 1)` (DLMF 18.26.3), as a function of the
-real variable `y`, by the terminating sum. A term whose denominator
-`(α + 1)ₖ (β + δ + 1)ₖ (γ + 1)ₖ k!` vanishes has the value `0`. -/
+/-- *The Racah polynomial*
+$`R_n(\lambda(y); \alpha, \beta, \gamma, \delta) = {}_4F_3(-n, n + \alpha + \beta + 1, -y, y + \gamma + \delta + 1; \alpha + 1, \beta + \delta + 1, \gamma + 1; 1)`
+with $`\lambda(y) = y (y + \gamma + \delta + 1)` (DLMF 18.26.3), as a function of the real variable
+{lean}`y`, by the terminating sum. A term whose denominator
+$`(\alpha + 1)_k (\beta + \delta + 1)_k (\gamma + 1)_k k!` vanishes has the value $`0`. -/
 def racahPolynomial (n : ℕ) (α β γ δ y : ℝ) : ℝ :=
   List.terminatingSum [-(n : ℝ), n + α + β + 1, -y, y + γ + δ + 1] [α + 1, β + δ + 1, γ + 1] n
 
@@ -83,8 +95,8 @@ theorem racahPolynomial_def (n : ℕ) (α β γ δ y : ℝ) :
   (rfl)
 
 /-- The Racah polynomial written out with rising factorials:
-`R_n(λ(y)) = Σ_{k ≤ n} (-n)ₖ (n + α + β + 1)ₖ (-y)ₖ (y + γ + δ + 1)ₖ /
-((α + 1)ₖ (β + δ + 1)ₖ (γ + 1)ₖ k!)`. -/
+$`R_n(\lambda(y)) = \sum_{k \le n} \frac{(-n)_k (n + \alpha + \beta + 1)_k (-y)_k (y + \gamma + \delta + 1)_k}{(\alpha + 1)_k (\beta + \delta + 1)_k (\gamma + 1)_k k!}`.
+-/
 theorem racahPolynomial_eq_sum (n : ℕ) (α β γ δ y : ℝ) :
     racahPolynomial n α β γ δ y =
       ∑ k ∈ range (n + 1),
@@ -94,9 +106,9 @@ theorem racahPolynomial_eq_sum (n : ℕ) (α β γ δ y : ℝ) :
             (ascPochhammer ℝ k).eval (γ + 1) * k.factorial) := by
   simp [racahPolynomial_def, List.terminatingSum_def, mul_assoc]
 
-/-- **The Racah polynomial is a function of `λ(y) = y (y + γ + δ + 1)`**: it is invariant under
-the reflection `y ↦ -y - γ - δ - 1`, which fixes `λ(y)` and exchanges the upper parameters `-y`
-and `y + γ + δ + 1`. -/
+/-- *The Racah polynomial is a function of $`\lambda(y) = y (y + \gamma + \delta + 1)`*: it is
+invariant under the reflection $`y \mapsto -y - \gamma - \delta - 1`, which fixes $`\lambda(y)` and
+exchanges the upper parameters $`-y` and $`y + \gamma + \delta + 1`. -/
 theorem racahPolynomial_reflect (n : ℕ) (α β γ δ y : ℝ) :
     racahPolynomial n α β γ δ (-y - γ - δ - 1) = racahPolynomial n α β γ δ y := by
   simp only [racahPolynomial_eq_sum]
@@ -104,13 +116,14 @@ theorem racahPolynomial_reflect (n : ℕ) (α β γ δ y : ℝ) :
   rw [show -(-y - γ - δ - 1) = y + γ + δ + 1 by ring, show -y - γ - δ - 1 + γ + δ + 1 = -y by ring,
     mul_right_comm _ ((ascPochhammer ℝ k).eval (y + γ + δ + 1))]
 
-/-- The Racah polynomial of degree zero is `1`. -/
+/-- The Racah polynomial of degree zero is $`1`. -/
 @[simp]
 theorem racahPolynomial_degree_zero (α β γ δ y : ℝ) : racahPolynomial 0 α β γ δ y = 1 := by
   rw [racahPolynomial_def, Nat.cast_zero, List.terminatingSum_zero]
 
 /-- The Racah polynomial of degree one:
-`R₁(λ(y)) = 1 + (α + β + 2) y (y + γ + δ + 1) / ((α + 1) (β + δ + 1) (γ + 1))`. -/
+$`R_1(\lambda(y)) = 1 + \frac{(\alpha + \beta + 2) y (y + \gamma + \delta + 1)}{(\alpha + 1) (\beta + \delta + 1) (\gamma + 1)}`.
+-/
 theorem racahPolynomial_degree_one (α β γ δ y : ℝ) :
     racahPolynomial 1 α β γ δ y =
       1 + (α + β + 2) * y * (y + γ + δ + 1) / ((α + 1) * (β + δ + 1) * (γ + 1)) := by
@@ -118,14 +131,15 @@ theorem racahPolynomial_degree_one (α β γ δ y : ℝ) :
   simp [sum_range_succ]
   ring
 
-/-- The Racah polynomials take the value `1` at `y = 0`, where `λ(y) = 0`. -/
+/-- The Racah polynomials take the value $`1` at $`y = 0`, where $`\lambda(y) = 0`. -/
 @[simp]
 theorem racahPolynomial_zero_right (n : ℕ) (α β γ δ : ℝ) : racahPolynomial n α β γ δ 0 = 1 := by
   rw [racahPolynomial_eq_sum, sum_range_succ', sum_eq_zero fun k _ ↦ by simp]
   simp
 
-/-- **Hahn polynomials as limits of Racah polynomials** (DLMF 18.26.10):
-`R_n(λ(x); α, β, -N - 1, δ) → Q_n(x; α, β, N)` as `δ → ∞`, for all real `α`, `β`, `x`. -/
+/-- *Hahn polynomials as limits of Racah polynomials* (DLMF 18.26.10):
+$`R_n(\lambda(x); \alpha, \beta, -N - 1, \delta) \to Q_n(x; \alpha, \beta, N)` as
+$`\delta \to \infty`, for all real {lean}`α`, {lean}`β`, {lean}`x`. -/
 theorem tendsto_racahPolynomial_hahn (N n : ℕ) (α β x : ℝ) :
     Tendsto (fun δ ↦ racahPolynomial n α β (-(N : ℝ) - 1) δ x) atTop
       (𝓝 (hahn N n α β x)) := by

@@ -11,57 +11,66 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.Calculus.Deriv.Second
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mathieu's equation and the modified Mathieu equation
 
-Mathieu's equation is `w'' + (a - 2q cos 2z) w = 0` (DLMF 28.2.1) and the modified Mathieu
-equation is `w'' - (a - 2q cosh 2z) w = 0` (DLMF 28.20.1), for complex parameters `a`, `q`. Their
+Mathieu's equation is $`w'' + (a - 2q\cos 2z) w = 0` (DLMF 28.2.1) and the modified Mathieu
+equation is $`w'' - (a - 2q\cosh 2z) w = 0` (DLMF 28.20.1), for complex parameters $`a`, $`q`. Their
 coefficients are entire, so every solution is entire; the predicates of this file ask for an entire
-solution on all of `ℂ`.
+solution on all of $`\mathbb{C}`.
 
 ## Main definitions
 
-* `TauCeti.IsMathieuSolution a q w`: `w` is an entire solution of Mathieu's equation.
-* `TauCeti.IsModifiedMathieuSolution a q w`: `w` is an entire solution of the modified equation.
+* {forward_lean}`TauCeti.IsMathieuSolution a q w`: $`w` is an entire solution of Mathieu's equation.
+* {forward_lean}`TauCeti.IsModifiedMathieuSolution a q w`: $`w` is an entire solution of the
+  modified equation.
 
 ## Main results
 
-* `TauCeti.isMathieuSolution_def`, `TauCeti.IsMathieuSolution.mk`,
-  `TauCeti.IsMathieuSolution.differentiable`, `TauCeti.IsMathieuSolution.deriv_deriv_add`, and
-  the same for `TauCeti.IsModifiedMathieuSolution`: the API of the two predicates.
-* `TauCeti.IsMathieuSolution.hasDerivAt_deriv`: the equation as a derivative of `w'`.
-* `TauCeti.IsMathieuSolution.add`, `TauCeti.IsMathieuSolution.smul`,
-  `TauCeti.IsMathieuSolution.comp_neg`: solutions form a vector space, stable under `z ↦ -z`.
-* `TauCeti.isModifiedMathieuSolution_comp_I_mul_iff`,
-  `TauCeti.isMathieuSolution_comp_neg_I_mul_iff`: `z ↦ w (i z)` solves the modified equation if
-  and only if `w` solves Mathieu's equation, and `z ↦ v (-i z)` solves Mathieu's equation if and
-  only if `v` solves the modified equation.
-* `TauCeti.mathieu_sin_sq_form`: with `ζ = sin² z`, Mathieu's equation becomes the algebraic form
-  `ζ (1 - ζ) u'' + ½ (1 - 2ζ) u' + ¼ (a - 2q (1 - 2ζ)) u = 0` (DLMF 28.2.2).
-* `TauCeti.mathieu_cos_form`: with `ζ = cos z`, it becomes
-  `(1 - ζ²) u'' - ζ u' + (a + 2q - 4qζ²) u = 0` (DLMF 28.2.3).
-* `TauCeti.modifiedMathieu_cosh_form`: with `ζ = cosh z`, the modified equation becomes
-  `(ζ² - 1) u'' + ζ u' + (4qζ² - 2q - a) u = 0` (DLMF 28.20.2).
+* {forward}`TauCeti.isMathieuSolution_def`, {forward}`TauCeti.IsMathieuSolution.mk`,
+  {forward}`TauCeti.IsMathieuSolution.differentiable`,
+  {forward}`TauCeti.IsMathieuSolution.deriv_deriv_add`, and the same for
+  {forward}`TauCeti.IsModifiedMathieuSolution`: the API of the two predicates.
+* {forward}`TauCeti.IsMathieuSolution.hasDerivAt_deriv`: the equation as a derivative of $`w'`.
+* {forward}`TauCeti.IsMathieuSolution.add`, {forward}`TauCeti.IsMathieuSolution.smul`,
+  {forward}`TauCeti.IsMathieuSolution.comp_neg`: solutions form a vector space, stable under
+  $`z \mapsto -z`.
+* {forward}`TauCeti.isModifiedMathieuSolution_comp_I_mul_iff`,
+  {forward}`TauCeti.isMathieuSolution_comp_neg_I_mul_iff`: $`z \mapsto w(i z)` solves the modified
+  equation if and only if $`w` solves Mathieu's equation, and $`z \mapsto v(-i z)` solves Mathieu's
+  equation if and only if $`v` solves the modified equation.
+* {forward}`TauCeti.mathieu_sin_sq_form`: with $`\zeta = \sin^2 z`, Mathieu's equation becomes the
+  algebraic form
+  $`\zeta (1 - \zeta) u'' + \tfrac{1}{2} (1 - 2\zeta) u' + \tfrac{1}{4} (a - 2q (1 - 2\zeta)) u = 0`
+  (DLMF 28.2.2).
+* {forward}`TauCeti.mathieu_cos_form`: with $`\zeta = \cos z`, it becomes
+  $`(1 - \zeta^2) u'' - \zeta u' + (a + 2q - 4q\zeta^2) u = 0` (DLMF 28.2.3).
+* {forward}`TauCeti.modifiedMathieu_cosh_form`: with $`\zeta = \operatorname{cosh}(z)`, the modified
+  equation becomes $`(\zeta^2 - 1) u'' + \zeta u' + (4q\zeta^2 - 2q - a) u = 0` (DLMF 28.20.2).
 
-The algebraic forms are stated for `u = w ∘ g`, where `g` is a holomorphic right-inverse branch of
-the change of variables `h` (`sin²`, `cos` or `cosh`) on an open set `U`. Differentiating
-`h ∘ g = id` gives `h′(g) g′ = 1`, so `U` contains no critical value of `h`: these are the finite
-singular points of the algebraic equations, `0` and `1` for DLMF 28.2.2 and `±1` for DLMF 28.2.3
-and 28.20.2, where the formulations do not apply. For such a branch, the second-order chain rule
-`TauCeti.deriv_deriv_comp_of_comp_eventuallyEq_id` gives
-`h′(g ζ)² u′′(ζ) + h′′(g ζ) u′(ζ) = w′′(g ζ)`, and the equation for `w` turns into the one for `u`.
+The algebraic forms are stated for $`u = w \circ g`, where $`g` is a holomorphic right-inverse
+branch of the change of variables $`h` ($`\sin^2`, $`\cos` or $`\cosh`) on an open set $`U`.
+Differentiating $`h \circ g = id` gives $`h'(g) g' = 1`, so $`U` contains no critical value of $`h`:
+these are the finite singular points of the algebraic equations, $`0` and $`1` for DLMF 28.2.2 and
+$`\pm1` for DLMF 28.2.3 and 28.20.2, where the formulations do not apply. For such a branch, the
+second-order chain rule {name}`TauCeti.deriv_deriv_comp_of_comp_eventuallyEq_id` gives
+$`h'(g \zeta)^2 u''(\zeta) + h''(g \zeta) u'(\zeta) = w''(g \zeta)`, and the equation for $`w` turns
+into the one for $`u`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §19.1, p. 406, and §19.5, p. 417.
-* N. M. Temme, *Special Functions*, Wiley, 1996, §10.2.3, pp. 263–264.
-* *NIST Digital Library of Mathematical Functions*, equations 28.2.1–28.2.3 and 28.20.1–28.20.2.
+* N. M. Temme, _Special Functions_, Wiley, 1996, §10.2.3, pp. 263–264.
+* _NIST Digital Library of Mathematical Functions_, equations 28.2.1–28.2.3 and 28.20.1–28.20.2.
 
-The computation of the algebraic forms follows lean-DLMF, `DLMF/Mathieu/Basic/Properties.lean`
-(`DLMF.Mathieu.algebraic_form_sin_sq`, `DLMF.Mathieu.algebraic_form_cos`), which treats the
-composition in the other direction, `z ↦ W (sin² z)`.
+The computation of the algebraic forms follows lean-DLMF, its file of basic properties of Mathieu
+functions (its lemma on the algebraic form in $`\sin^2`, its lemma on the algebraic form in
+$`\cos`), which treats the composition in the other direction, $`z \mapsto W(\sin^2 z)`.
 -/
 
 public section
@@ -70,24 +79,24 @@ open Complex Filter Topology
 
 namespace TauCeti
 
-/-- `w` is an entire solution of Mathieu's equation `w'' + (a - 2q cos 2z) w = 0`
+/-- {lean}`w` is an entire solution of Mathieu's equation $`w'' + (a - 2q\cos 2z) w = 0`
 (DLMF 28.2.1). -/
 def IsMathieuSolution (a q : ℂ) (w : ℂ → ℂ) : Prop :=
   Differentiable ℂ w ∧ ∀ z, deriv (deriv w) z + (a - 2 * q * Complex.cos (2 * z)) * w z = 0
 
-/-- `w` is an entire solution of the modified Mathieu equation `w'' - (a - 2q cosh 2z) w = 0`
+/-- {lean}`w` is an entire solution of the modified Mathieu equation $`w'' - (a - 2q\cosh 2z) w = 0`
 (DLMF 28.20.1). -/
 def IsModifiedMathieuSolution (a q : ℂ) (w : ℂ → ℂ) : Prop :=
   Differentiable ℂ w ∧ ∀ z, deriv (deriv w) z - (a - 2 * q * Complex.cosh (2 * z)) * w z = 0
 
 variable {a q : ℂ} {w : ℂ → ℂ}
 
-/-- Unfolding `IsMathieuSolution`. -/
+/-- Unfolding {name}`IsMathieuSolution`. -/
 theorem isMathieuSolution_def : IsMathieuSolution a q w ↔
     Differentiable ℂ w ∧ ∀ z, deriv (deriv w) z + (a - 2 * q * Complex.cos (2 * z)) * w z = 0 :=
   Iff.rfl
 
-/-- An entire solution of Mathieu's equation is an `IsMathieuSolution`. -/
+/-- An entire solution of Mathieu's equation is an {name}`IsMathieuSolution`. -/
 theorem IsMathieuSolution.mk (hw : Differentiable ℂ w)
     (h : ∀ z, deriv (deriv w) z + (a - 2 * q * Complex.cos (2 * z)) * w z = 0) :
     IsMathieuSolution a q w :=
@@ -97,13 +106,13 @@ theorem IsMathieuSolution.mk (hw : Differentiable ℂ w)
 theorem IsMathieuSolution.differentiable (hw : IsMathieuSolution a q w) : Differentiable ℂ w :=
   hw.1
 
-/-- A solution of Mathieu's equation satisfies `w'' + (a - 2q cos 2z) w = 0`. -/
+/-- A solution of Mathieu's equation satisfies $`w'' + (a - 2q\cos 2z) w = 0`. -/
 theorem IsMathieuSolution.deriv_deriv_add (hw : IsMathieuSolution a q w) (z : ℂ) :
     deriv (deriv w) z + (a - 2 * q * Complex.cos (2 * z)) * w z = 0 :=
   hw.2 z
 
-/-- The derivative of a solution `w` of Mathieu's equation has derivative
-`-(a - 2q cos 2z) w(z)` at `z`. -/
+/-- The derivative of a solution {lean}`w` of Mathieu's equation has derivative
+$`-(a - 2q\cos 2z) w(z)` at {lean}`z`. -/
 theorem IsMathieuSolution.hasDerivAt_deriv (hw : IsMathieuSolution a q w) (z : ℂ) :
     HasDerivAt (deriv w) (-(a - 2 * q * Complex.cos (2 * z)) * w z) z := by
   convert (hw.differentiable.deriv z).hasDerivAt using 1
@@ -126,8 +135,8 @@ theorem IsMathieuSolution.smul (c : ℂ) (hw : IsMathieuSolution a q w) :
   simp only [Pi.smul_apply, smul_eq_mul]
   linear_combination c * hw.deriv_deriv_add z
 
-/-- The reflection `z ↦ w (-z)` of a solution of Mathieu's equation is a solution, since the
-coefficient `a - 2q cos 2z` is even. -/
+/-- The reflection $`z \mapsto w (-z)` of a solution of Mathieu's equation is a solution, since the
+coefficient $`a - 2q\cos 2z` is even. -/
 theorem IsMathieuSolution.comp_neg (hw : IsMathieuSolution a q w) :
     IsMathieuSolution a q fun z ↦ w (-z) := by
   refine .mk (hw.differentiable.comp differentiable_neg) fun z ↦ ?_
@@ -136,12 +145,12 @@ theorem IsMathieuSolution.comp_neg (hw : IsMathieuSolution a q w) :
   rw [h]
   simpa only [mul_neg, Complex.cos_neg] using hw.deriv_deriv_add (-z)
 
-/-- Unfolding `IsModifiedMathieuSolution`. -/
+/-- Unfolding {name}`IsModifiedMathieuSolution`. -/
 theorem isModifiedMathieuSolution_def : IsModifiedMathieuSolution a q w ↔
     Differentiable ℂ w ∧ ∀ z, deriv (deriv w) z - (a - 2 * q * Complex.cosh (2 * z)) * w z = 0 :=
   Iff.rfl
 
-/-- An entire solution of the modified Mathieu equation is an `IsModifiedMathieuSolution`. -/
+/-- An entire solution of the modified Mathieu equation is an {name}`IsModifiedMathieuSolution`. -/
 theorem IsModifiedMathieuSolution.mk (hw : Differentiable ℂ w)
     (h : ∀ z, deriv (deriv w) z - (a - 2 * q * Complex.cosh (2 * z)) * w z = 0) :
     IsModifiedMathieuSolution a q w :=
@@ -152,12 +161,13 @@ theorem IsModifiedMathieuSolution.differentiable (hw : IsModifiedMathieuSolution
     Differentiable ℂ w :=
   hw.1
 
-/-- A solution of the modified Mathieu equation satisfies `w'' - (a - 2q cosh 2z) w = 0`. -/
+/-- A solution of the modified Mathieu equation satisfies $`w'' - (a - 2q\cosh 2z) w = 0`. -/
 theorem IsModifiedMathieuSolution.deriv_deriv_sub (hw : IsModifiedMathieuSolution a q w)
     (z : ℂ) : deriv (deriv w) z - (a - 2 * q * Complex.cosh (2 * z)) * w z = 0 :=
   hw.2 z
 
-/-- If `w` solves Mathieu's equation, then `z ↦ w (i z)` solves the modified equation. -/
+/-- If {lean}`w` solves Mathieu's equation, then $`z \mapsto w(i z)` solves the modified equation.
+-/
 theorem IsMathieuSolution.isModifiedMathieuSolution_comp_I_mul (hw : IsMathieuSolution a q w) :
     IsModifiedMathieuSolution a q fun z ↦ w (I * z) := by
   refine .mk (hw.differentiable.comp (differentiable_id.const_mul I)) fun z ↦ ?_
@@ -168,7 +178,7 @@ theorem IsMathieuSolution.isModifiedMathieuSolution_comp_I_mul (hw : IsMathieuSo
   rw [deriv_deriv_comp_mul_left, I_sq, smul_eq_mul]
   linear_combination -h
 
-/-- If `v` solves the modified Mathieu equation, then `z ↦ v (-i z)` solves Mathieu's
+/-- If {lean}`v` solves the modified Mathieu equation, then $`z \mapsto v(-i z)` solves Mathieu's
 equation. -/
 theorem IsModifiedMathieuSolution.isMathieuSolution_comp_neg_I_mul {v : ℂ → ℂ}
     (hv : IsModifiedMathieuSolution a q v) : IsMathieuSolution a q fun z ↦ v (-I * z) := by
@@ -180,8 +190,8 @@ theorem IsModifiedMathieuSolution.isMathieuSolution_comp_neg_I_mul {v : ℂ → 
   rw [deriv_deriv_comp_mul_left, neg_sq, I_sq, smul_eq_mul]
   linear_combination -h
 
-/-- `z ↦ w (i z)` solves the modified Mathieu equation if and only if `w` solves Mathieu's
-equation. -/
+/-- $`z \mapsto w(i z)` solves the modified Mathieu equation if and only if {lean}`w` solves
+Mathieu's equation. -/
 @[simp]
 theorem isModifiedMathieuSolution_comp_I_mul_iff :
     IsModifiedMathieuSolution a q (fun z ↦ w (I * z)) ↔ IsMathieuSolution a q w := by
@@ -193,8 +203,8 @@ theorem isModifiedMathieuSolution_comp_I_mul_iff :
     linear_combination (-z) * I_sq
   rwa [hw] at h'
 
-/-- `z ↦ v (-i z)` solves Mathieu's equation if and only if `v` solves the modified Mathieu
-equation. -/
+/-- $`z \mapsto v(-i z)` solves Mathieu's equation if and only if {lean}`v` solves the modified
+Mathieu equation. -/
 @[simp]
 theorem isMathieuSolution_comp_neg_I_mul_iff {v : ℂ → ℂ} :
     IsMathieuSolution a q (fun z ↦ v (-(I * z))) ↔ IsModifiedMathieuSolution a q v := by
@@ -207,10 +217,11 @@ theorem isMathieuSolution_comp_neg_I_mul_iff {v : ℂ → ℂ} :
     linear_combination (-z) * I_sq
   rwa [hv] at h'
 
-/-- **The algebraic form in `ζ = sin² z`** (DLMF 28.2.2). If `w` solves Mathieu's equation and `g`
-is a holomorphic right-inverse branch of `z ↦ sin² z` on an open set `U` (which then contains
-neither `0` nor `1`), then `u = w ∘ g` solves
-`ζ (1 - ζ) u'' + ½ (1 - 2ζ) u' + ¼ (a - 2q (1 - 2ζ)) u = 0` on `U`. -/
+/-- *The algebraic form in $`\zeta = \sin^2 z`* (DLMF 28.2.2). If {lean}`w` solves Mathieu's
+equation and {lean}`g` is a holomorphic right-inverse branch of $`z \mapsto \sin^2 z` on an open set
+{lean}`U` (which then contains neither $`0` nor $`1`), then $`u = w \circ g` solves
+$`\zeta (1 - \zeta) u'' + \tfrac{1}{2} (1 - 2\zeta) u' + \tfrac{1}{4} (a - 2q (1 - 2\zeta)) u = 0`
+on {lean}`U`. -/
 theorem mathieu_sin_sq_form (hw : IsMathieuSolution a q w) {U : Set ℂ} (hU : IsOpen U) {g : ℂ → ℂ}
     (hg : DifferentiableOn ℂ g U) (hgU : ∀ ζ ∈ U, Complex.sin (g ζ) ^ 2 = ζ) (ζ : ℂ)
     (hζ : ζ ∈ U) :
@@ -235,9 +246,10 @@ theorem mathieu_sin_sq_form (hw : IsMathieuSolution a q w) {U : Set ℂ} (hU : I
     ((1 - ζ - Complex.sin (g ζ) ^ 2) * deriv (deriv (w ∘ g)) ζ - deriv (w ∘ g) ζ +
       q * w (g ζ)) * hgU ζ hζ
 
-/-- **The algebraic form in `ζ = cos z`** (DLMF 28.2.3). If `w` solves Mathieu's equation and `g`
-is a holomorphic right-inverse branch of `cos` on an open set `U` (which then contains neither `1`
-nor `-1`), then `u = w ∘ g` solves `(1 - ζ²) u'' - ζ u' + (a + 2q - 4qζ²) u = 0` on `U`. -/
+/-- *The algebraic form in $`\zeta = \cos z`* (DLMF 28.2.3). If {lean}`w` solves Mathieu's equation
+and {lean}`g` is a holomorphic right-inverse branch of {name}`cos` on an open set {lean}`U` (which
+then contains neither $`1` nor $`-1`), then $`u = w \circ g` solves
+$`(1 - \zeta^2) u'' - \zeta u' + (a + 2q - 4q\zeta^2) u = 0` on {lean}`U`. -/
 theorem mathieu_cos_form (hw : IsMathieuSolution a q w) {U : Set ℂ} (hU : IsOpen U) {g : ℂ → ℂ}
     (hg : DifferentiableOn ℂ g U) (hgU : ∀ ζ ∈ U, Complex.cos (g ζ) = ζ) (ζ : ℂ) (hζ : ζ ∈ U) :
     (1 - ζ ^ 2) * deriv (deriv (w ∘ g)) ζ - ζ * deriv (w ∘ g) ζ +
@@ -253,10 +265,11 @@ theorem mathieu_cos_form (hw : IsMathieuSolution a q w) {U : Set ℂ} (hU : IsOp
     ((Complex.cos (g ζ) + ζ) * deriv (deriv (w ∘ g)) ζ + deriv (w ∘ g) ζ +
       4 * q * (ζ + Complex.cos (g ζ)) * w (g ζ)) * hgU ζ hζ
 
-/-- **The algebraic form of the modified equation in `ζ = cosh z`** (DLMF 28.20.2). If `w` solves
-the modified Mathieu equation and `g` is a holomorphic right-inverse branch of `cosh` on an open
-set `U` (which then contains neither `1` nor `-1`), then `u = w ∘ g` solves
-`(ζ² - 1) u'' + ζ u' + (4qζ² - 2q - a) u = 0` on `U`. -/
+/-- *The algebraic form of the modified equation in {forward_lean}`ζ = cosh z`* (DLMF 28.20.2). If
+{lean}`w` solves the modified Mathieu equation and {lean}`g` is a holomorphic right-inverse branch
+of {name}`cosh` on an open set {lean}`U` (which then contains neither $`1` nor $`-1`), then
+$`u = w \circ g` solves $`(\zeta^2 - 1) u'' + \zeta u' + (4q\zeta^2 - 2q - a) u = 0` on {lean}`U`.
+-/
 theorem modifiedMathieu_cosh_form (hw : IsModifiedMathieuSolution a q w) {U : Set ℂ}
     (hU : IsOpen U) {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g U)
     (hgU : ∀ ζ ∈ U, Complex.cosh (g ζ) = ζ) (ζ : ℂ) (hζ : ζ ∈ U) :

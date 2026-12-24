@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+
 /-!
 # Power sums of bounded nonnegative values
 
-For `1 ≤ q`, a finite family with `0 ≤ a j ≤ B` satisfies
-`∑ j ∈ T, a j ^ q ≤ B ^ (q - 1) * ∑ j ∈ T, a j`. Taking `B` to be the arithmetic mean of
+For $`1 \le q`, a finite family with $`0 \le a j \le B` satisfies
+$`\sum_{j \in T} a(j)^q \le B^{q - 1} \sum_{j \in T} a(j)`. Taking $`B` to be the arithmetic mean of
 larger coordinates gives the power-sum estimate for tails after retaining the largest entries.
 -/
 
@@ -19,8 +21,8 @@ public section
 
 namespace Finset
 
-/-- For `1 ≤ q`, the sum of `q`-th powers of nonnegative values bounded by `B` is at most
-`B ^ (q - 1)` times their sum. -/
+/-- For $`1 \le q`, the sum of {lean}`q`-th powers of nonnegative values bounded by {lean}`B` is at
+most $`B^{q - 1}` times their sum. -/
 theorem sum_rpow_le_rpow_mul_sum {ι : Type*} (T : Finset ι) (a : ι → ℝ)
     {q B : ℝ} (hq : 1 ≤ q) (ha : ∀ j ∈ T, 0 ≤ a j ∧ a j ≤ B) :
     ∑ j ∈ T, a j ^ q ≤ B ^ (q - 1) * ∑ j ∈ T, a j := by

@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.Order.Hom.MonoidWithZero
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Basic.NNReal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential with an adjoined zero
 
-`Real.expOrderMonoidIsoWithZero` extends `Real.expOrderIso` to an ordered multiplicative
-isomorphism from `WithZero (Multiplicative ℝ)` to the nonnegative reals.
+{forward}`Real.expOrderMonoidIsoWithZero` extends {name}`Real.expOrderIso` to an ordered
+multiplicative isomorphism from {lean}`WithZero (Multiplicative ℝ)` to the nonnegative reals.
 -/
 
 public section

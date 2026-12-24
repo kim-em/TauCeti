@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the real cotangent
 
-On `(0, π/2]` the cotangent is at least `1/x - x/2` (`Real.inv_sub_div_two_le_cot`): the first
-two terms of its Laurent expansion `1/x - x/3 - ⋯` at `0`, with the second weakened. It follows
-from `cos x ≥ 1 - x²/2` and `0 < sin x ≤ x` when `x² ≤ 2`, and from `cot x ≥ 0` otherwise. Summed
-over the half angles of the Chebyshev points, it bounds their Lebesgue function at `1` from below
-by a multiple of `log n`.
+On $`(0, \pi/2]` the cotangent is at least $`1/x - x/2` ({forward}`Real.inv_sub_div_two_le_cot`):
+the first two terms of its Laurent expansion $`1/x - x/3 - \cdots` at $`0`, with the second
+weakened. It follows from $`\cos x \ge 1 - x^2/2` and $`0 < \sin x \le x` when $`x^2 \le 2`, and
+from {forward_lean (ns := Real)}`cot x ≥ 0` otherwise. Summed over the half angles of the Chebyshev
+points, it bounds their Lebesgue function at $`1` from below by a multiple of $`\log n`.
 -/
 
 public section
@@ -24,7 +27,7 @@ open Set
 
 namespace Real
 
-/-- On `(0, π/2]`, the cotangent is at least `1/x - x/2`. -/
+/-- On $`(0, \pi/2]`, the cotangent is at least $`1/x - x/2`. -/
 theorem inv_sub_div_two_le_cot {x : ℝ} (hx₀ : 0 < x) (hx : x ≤ π / 2) : x⁻¹ - x / 2 ≤ cot x := by
   have hsin : 0 < sin x := sin_pos_of_pos_of_lt_pi hx₀ (by linarith [pi_pos])
   rw [cot_eq_cos_div_sin, le_div_iff₀ hsin]

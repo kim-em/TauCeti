@@ -17,34 +17,39 @@ import TauCeti.Analysis.SpecialFunctions.QPochhammer
 import TauCeti.Analysis.SpecialFunctions.QPochhammer.Taylor
 import TauCeti.Analysis.SpecificLimits.Basic
 import TauCeti.RingTheory.QCalculus.RogersRamanujan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Rogers–Ramanujan identities for `|q| < 1`
+# The Rogers–Ramanujan identities for $`|q| < 1`
 
-For complex `q` with `‖q‖ < 1`,
-`∑_{n ≥ 0} q^{n²} / (q; q)_n = 1 / ((q; q⁵)_∞ (q⁴; q⁵)_∞)` and
-`∑_{n ≥ 0} q^{n² + n} / (q; q)_n = 1 / ((q²; q⁵)_∞ (q³; q⁵)_∞)`.
+For complex $`q` with $`\|q\| < 1`,
+$`\sum_{n \ge 0} \frac{q^{n^2}}{(q; q)_n} = \frac{1}{(q; q^5)_\infty (q^4; q^5)_\infty}` and
+$`\sum_{n \ge 0} \frac{q^{n^2 + n}}{(q; q)_n} = \frac{1}{(q^2; q^5)_\infty (q^3; q^5)_\infty}`.
 Both series converge absolutely, and locally uniformly on the open unit disc.
 
-The identities are deduced from the formal ones over `ℂ`
-(`TauCeti.rogersRamanujanSeries_eq_invOfUnit_formalQPochhammerResidueProduct`). Both sides are
-holomorphic on the unit disc, as locally uniform limits of their finite sums and products, and
-their Taylor series at `0` are the formal series, since Taylor coefficients pass to locally uniform
-limits (for the products, `TauCeti.taylorSeries_prod_tprod_one_sub_pow_mul_pow`). The product of
-the series with the residue product therefore has Taylor series `1`, and
-the identity theorem extends this from a neighbourhood of `0` to the whole disc.
+The identities are deduced from the formal ones over $`\mathbb{C}`
+({name}`TauCeti.rogersRamanujanSeries_eq_invOfUnit_formalQPochhammerResidueProduct`). Both sides are
+holomorphic on the unit disc, as locally uniform limits of their finite sums and products, and their
+Taylor series at $`0` are the formal series, since Taylor coefficients pass to locally uniform
+limits (for the products, {name}`TauCeti.taylorSeries_prod_tprod_one_sub_pow_mul_pow`). The product
+of the series with the residue product therefore has Taylor series $`1`, and the identity theorem
+extends this from a neighbourhood of $`0` to the whole disc.
 
 ## Main results
 
-* `TauCeti.hasSumLocallyUniformlyOn_rogersRamanujan`, `TauCeti.hasSum_rogersRamanujan`,
-  `TauCeti.summable_norm_rogersRamanujan`: the first identity.
-* `TauCeti.hasSumLocallyUniformlyOn_rogersRamanujanTwo`, `TauCeti.hasSum_rogersRamanujanTwo`,
-  `TauCeti.summable_norm_rogersRamanujanTwo`: the second identity.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_rogersRamanujan`,
+  {forward}`TauCeti.hasSum_rogersRamanujan`, {forward}`TauCeti.summable_norm_rogersRamanujan`: the
+  first identity.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_rogersRamanujanTwo`,
+  {forward}`TauCeti.hasSum_rogersRamanujanTwo`, {forward}`TauCeti.summable_norm_rogersRamanujanTwo`:
+  the second identity.
 
 ## References
 
-* G. Gasper and M. Rahman, *Basic Hypergeometric Series*, 2nd ed., §2.7.
-* G. E. Andrews, *The Theory of Partitions*, Chapter 7.
+* G. Gasper and M. Rahman, _Basic Hypergeometric Series_, 2nd ed., §2.7.
+* G. E. Andrews, _The Theory of Partitions_, Chapter 7.
 -/
 
 public section
@@ -55,11 +60,11 @@ namespace TauCeti
 
 section Disc
 
-/-- The `n`-th Rogers–Ramanujan term `z^(n² + l n) / (z; z)_n`. -/
+/-- The {lean}`n`-th Rogers–Ramanujan term $`z^{n^2 + l n} / (z; z)_n`. -/
 private noncomputable abbrev rrTerm (l n : ℕ) (z : ℂ) : ℂ :=
   z ^ (n ^ 2 + l * n) / qPochhammer z z n
 
-/-- On `‖z‖ ≤ ρ < 1` the `n`-th term is at most `ρ^(n²) / (1 - ρ)^n`. -/
+/-- On $`\|z\| \le \rho < 1` the {lean}`n`-th term is at most $`\rho^{n^2} / (1 - \rho)^n`. -/
 private theorem norm_rrTerm_le {z : ℂ} {ρ : ℝ} (hz : ‖z‖ ≤ ρ) (hρ : ρ < 1) (l n : ℕ) :
     ‖rrTerm l n z‖ ≤ ρ ^ (n ^ 2) / (1 - ρ) ^ n := by
   have hz₁ : ‖z‖ ≤ 1 := hz.trans hρ.le
@@ -108,8 +113,8 @@ private theorem taylorSeries_rrTerm (l n : ℕ) :
   rw [hfun, taylorSeries_mul hm (hP.inv hP₀), taylorSeries_inv hP hP₀, hTP, taylorSeries_pow_id,
     invOfUnit_eq' _ 1 (by simp)]
 
-/-- The Taylor series at `0` of `∑_n z^(n² + l n) / (z; z)_n` is the formal series whose `k`-th
-coefficient is the sum of the `k`-th coefficients of its first `k + 1` terms. -/
+/-- The Taylor series at $`0` of $`\sum_n z^{n^2 + l n} / (z; z)_n` is the formal series whose
+$`k`-th coefficient is the sum of the $`k`-th coefficients of its first $`k + 1` terms. -/
 private theorem taylorSeries_tsum_rrTerm (l : ℕ) {P : ℂ⟦X⟧}
     (hP : ∀ k, coeff k P = ∑ j ∈ range (k + 1),
       coeff k (X ^ (j ^ 2 + l * j) * invOfUnit (qPochhammer X X j) 1 : ℂ⟦X⟧)) :
@@ -130,9 +135,9 @@ private theorem taylorSeries_tsum_rrTerm (l : ℕ) {P : ℂ⟦X⟧}
     nlinarith
   rw [coeff_X_pow_mul', ite_eq_right (not_le.2 hkj)]
 
-/-- If the formal series `P` is the Taylor series of `∑_n z^(n² + l n) / (z; z)_n` and inverts the
-residue product over `s`, then the series sums to the inverse of `∏_{r ∈ s} (z^r; z^d)_∞`,
-locally uniformly on the unit disc. -/
+/-- If the formal series {lean}`P` is the Taylor series of $`\sum_n z^{n^2 + l n} / (z; z)_n` and
+inverts the residue product over {lean}`s`, then the series sums to the inverse of
+$`\prod_{r \in s} (z^r; z^d)_\infty`, locally uniformly on the unit disc. -/
 private theorem hasSumLocallyUniformlyOn_rrTerm_inv (l : ℕ) (s : Finset ℕ) (d : ℕ+)
     {P : ℂ⟦X⟧} (hT : taylorSeries (fun z ↦ ∑' n, rrTerm l n z) 0 = P)
     (hP : P * formalQPochhammerResidueProduct ℂ s d = 1) :
@@ -155,7 +160,7 @@ private theorem hasSumLocallyUniformlyOn_rrTerm_inv (l : ℕ) (s : Finset ℕ) (
   rw [hasSumLocallyUniformlyOn_iff_tendstoLocallyUniformlyOn] at hsum ⊢
   exact hsum.congr_right fun z hz ↦ eq_inv_of_mul_eq_one_left (hEq hz)
 
-/-- The value of the residue product over two starts `a, b` with stride five on the unit disc. -/
+/-- The value of the residue product over two starts $`a, b` with stride five on the unit disc. -/
 private theorem prod_pair_tprod_one_sub_pow_mul_pow {a b : ℕ} (hab : a ≠ b) {q : ℂ}
     (hq : q ∈ ball (0 : ℂ) 1) :
     ∏ r ∈ {a, b}, ∏' n : ℕ, (1 - q ^ r * (q ^ ((5 : ℕ+) : ℕ)) ^ n) =
@@ -165,20 +170,21 @@ private theorem prod_pair_tprod_one_sub_pow_mul_pow {a b : ℕ} (hab : a ≠ b) 
     (multipliable_one_sub_mul_pow hq₅ _)]
   exact tprod_congr fun j ↦ by ring
 
-/-- The first formal Rogers–Ramanujan series inverts the residue product over `1, 4`. -/
+/-- The first formal Rogers–Ramanujan series inverts the residue product over $`1, 4`. -/
 private theorem rogersRamanujanSeries_mul_formalQPochhammerResidueProduct :
     rogersRamanujanSeries ℂ * formalQPochhammerResidueProduct ℂ {1, 4} 5 = 1 := by
   rw [rogersRamanujanSeries_eq_invOfUnit_formalQPochhammerResidueProduct, mul_comm]
   exact mul_invOfUnit _ _ (by simp)
 
-/-- The second formal Rogers–Ramanujan series inverts the residue product over `2, 3`. -/
+/-- The second formal Rogers–Ramanujan series inverts the residue product over $`2, 3`. -/
 private theorem rogersRamanujanSeriesTwo_mul_formalQPochhammerResidueProduct :
     rogersRamanujanSeriesTwo ℂ * formalQPochhammerResidueProduct ℂ {2, 3} 5 = 1 := by
   rw [rogersRamanujanSeriesTwo_eq_invOfUnit_formalQPochhammerResidueProduct, mul_comm]
   exact mul_invOfUnit _ _ (by simp)
 
-/-- **The first Rogers–Ramanujan identity**, locally uniformly on the unit disc:
-`∑_{n ≥ 0} q^{n²} / (q; q)_n = 1 / ∏_{j ≥ 0} (1 - q^{5j+1}) (1 - q^{5j+4})`. -/
+/-- *The first Rogers–Ramanujan identity*, locally uniformly on the unit disc:
+$`\sum_{n \ge 0} \frac{q^{n^2}}{(q; q)_n} = \frac{1}{\prod_{j \ge 0} (1 - q^{5j+1}) (1 - q^{5j+4})}`.
+-/
 theorem hasSumLocallyUniformlyOn_rogersRamanujan :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (q : ℂ) ↦ q ^ (n ^ 2) / qPochhammer q q n)
       (fun q ↦ (∏' j : ℕ, (1 - q ^ (5 * j + 1)) * (1 - q ^ (5 * j + 4)))⁻¹) (ball 0 1) := by
@@ -189,20 +195,22 @@ theorem hasSumLocallyUniformlyOn_rogersRamanujan :
   simpa [rrTerm] using h.congr_right fun q hq ↦ by
     rw [prod_pair_tprod_one_sub_pow_mul_pow (by norm_num) hq]
 
-/-- **The first Rogers–Ramanujan identity**: for `‖q‖ < 1`,
-`∑_{n ≥ 0} q^{n²} / (q; q)_n = 1 / ∏_{j ≥ 0} (1 - q^{5j+1}) (1 - q^{5j+4})`. -/
+/-- *The first Rogers–Ramanujan identity*: for $`\|q\| < 1`,
+$`\sum_{n \ge 0} \frac{q^{n^2}}{(q; q)_n} = \frac{1}{\prod_{j \ge 0} (1 - q^{5j+1}) (1 - q^{5j+4})}`.
+-/
 theorem hasSum_rogersRamanujan {q : ℂ} (hq : ‖q‖ < 1) :
     HasSum (fun n : ℕ ↦ q ^ (n ^ 2) / qPochhammer q q n)
       (∏' j : ℕ, (1 - q ^ (5 * j + 1)) * (1 - q ^ (5 * j + 4)))⁻¹ :=
   hasSumLocallyUniformlyOn_rogersRamanujan.hasSum (mem_ball_zero_iff.mpr hq)
 
-/-- The first Rogers–Ramanujan series converges absolutely for `‖q‖ < 1`. -/
+/-- The first Rogers–Ramanujan series converges absolutely for $`\|q\| < 1`. -/
 theorem summable_norm_rogersRamanujan {q : ℂ} (hq : ‖q‖ < 1) :
     Summable fun n : ℕ ↦ ‖q ^ (n ^ 2) / qPochhammer q q n‖ := by
   simpa [rrTerm] using summable_norm_rrTerm 0 hq
 
-/-- **The second Rogers–Ramanujan identity**, locally uniformly on the unit disc:
-`∑_{n ≥ 0} q^{n² + n} / (q; q)_n = 1 / ∏_{j ≥ 0} (1 - q^{5j+2}) (1 - q^{5j+3})`. -/
+/-- *The second Rogers–Ramanujan identity*, locally uniformly on the unit disc:
+$`\sum_{n \ge 0} \frac{q^{n^2 + n}}{(q; q)_n} = \frac{1}{\prod_{j \ge 0} (1 - q^{5j+2}) (1 - q^{5j+3})}`.
+-/
 theorem hasSumLocallyUniformlyOn_rogersRamanujanTwo :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (q : ℂ) ↦ q ^ (n ^ 2 + n) / qPochhammer q q n)
       (fun q ↦ (∏' j : ℕ, (1 - q ^ (5 * j + 2)) * (1 - q ^ (5 * j + 3)))⁻¹) (ball 0 1) := by
@@ -213,14 +221,15 @@ theorem hasSumLocallyUniformlyOn_rogersRamanujanTwo :
   simpa [rrTerm] using h.congr_right fun q hq ↦ by
     rw [prod_pair_tprod_one_sub_pow_mul_pow (by norm_num) hq]
 
-/-- **The second Rogers–Ramanujan identity**: for `‖q‖ < 1`,
-`∑_{n ≥ 0} q^{n² + n} / (q; q)_n = 1 / ∏_{j ≥ 0} (1 - q^{5j+2}) (1 - q^{5j+3})`. -/
+/-- *The second Rogers–Ramanujan identity*: for $`\|q\| < 1`,
+$`\sum_{n \ge 0} \frac{q^{n^2 + n}}{(q; q)_n} = \frac{1}{\prod_{j \ge 0} (1 - q^{5j+2}) (1 - q^{5j+3})}`.
+-/
 theorem hasSum_rogersRamanujanTwo {q : ℂ} (hq : ‖q‖ < 1) :
     HasSum (fun n : ℕ ↦ q ^ (n ^ 2 + n) / qPochhammer q q n)
       (∏' j : ℕ, (1 - q ^ (5 * j + 2)) * (1 - q ^ (5 * j + 3)))⁻¹ :=
   hasSumLocallyUniformlyOn_rogersRamanujanTwo.hasSum (mem_ball_zero_iff.mpr hq)
 
-/-- The second Rogers–Ramanujan series converges absolutely for `‖q‖ < 1`. -/
+/-- The second Rogers–Ramanujan series converges absolutely for $`\|q\| < 1`. -/
 theorem summable_norm_rogersRamanujanTwo {q : ℂ} (hq : ‖q‖ < 1) :
     Summable fun n : ℕ ↦ ‖q ^ (n ^ 2 + n) / qPochhammer q q n‖ := by
   simpa [rrTerm] using summable_norm_rrTerm 1 hq

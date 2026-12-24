@@ -8,30 +8,34 @@ module
 public import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.ENNReal.Geometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over level points of an antitone function
 
-Let `F` be antitone on `(0, ∞)`, and let `t n`, `n ∈ ℤ`, be points at which `F` is at least the
-geometric values `l e ^ (-n a)`, with `a, l > 0`, whenever `t n > 0`; for instance *level points* of
-`F`, at which it equals these values; points `t n ≤ 0` contribute nothing. A sum of powers of the
-`t n` is controlled by a lower integral of `F` against `ds / s`: writing `t n ^ P₀` as an integral
-over `(0, t n]`, only the levels `l e ^ (-n a) ≤ F(s)` contribute at a point `s`, and these form the
-tail of a geometric series (`TauCeti.tsum_indicator_ofReal_exp_le`). When `F` is moreover continuous
-and tends to `∞` at `0` and to `0` at `∞`, it has level points for every `l > 0`, by
+Let $`F` be antitone on $`(0, \infty)`, and let `t n`, $`n \in \mathbb{Z}`, be points at which $`F`
+is at least the geometric values $`l e^{-n a}`, with $`a, l > 0`, whenever `t n > 0`; for instance
+_level points_ of $`F`, at which it equals these values; points $`t n \le 0` contribute nothing. A
+sum of powers of the `t n` is controlled by a lower integral of $`F` against `ds / s`: writing
+$`t n^P_0` as an integral over `(0, t n]`, only the levels $`l e^{-n a} \le F(s)` contribute at a
+point $`s`, and these form the tail of a geometric series
+({name}`TauCeti.tsum_indicator_ofReal_exp_le`). When $`F` is moreover continuous and tends to
+$`\infty` at $`0` and to $`0` at $`\infty`, it has level points for every $`l > 0`, by
 `ContinuousOn.exists_monotone_eq_of_antitoneOn`. This is how the second mean of real interpolation
-with an infinite exponent is bounded by the `K`-method norm, after Lions and Peetre.
+with an infinite exponent is bounded by the $`K`-method norm, after Lions and Peetre.
 
 ## Main declarations
 
-* `TauCeti.tsum_indicator_Iic_le`: the pointwise bound at `s > 0` of the level-point sum, by
-  `ENNReal.ofReal ((s ^ a F(s) / l) ^ (P₀ / a)) / (1 - e ^ (-P₀))`.
-* `TauCeti.tsum_ofReal_mul_exp_rpow_le`: the comparison
+* {forward}`TauCeti.tsum_indicator_Iic_le`: the pointwise bound at $`s > 0` of the level-point sum,
+  by `ENNReal.ofReal ((s ^ a F(s) / l) ^ (P₀ / a)) / (1 - e ^ (-P₀))`.
+* {forward}`TauCeti.tsum_ofReal_mul_exp_rpow_le`: the comparison
   `∑ₙ (t n e ^ (-n)) ^ P₀ ≤ 2 ^ P₀ ∫⁻ ENNReal.ofReal ((s ^ a F(s) / l) ^ (P₀ / a)) ds / s`.
 
 ## References
 
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
 -/
 
@@ -42,11 +46,11 @@ open scoped ENNReal Topology
 
 namespace TauCeti
 
-/-- Let `a, l, P₀ > 0`, let `F` be antitone on `(0, ∞)`, and let `t n`, `n ∈ ℤ`, satisfy
-`l e ^ (-n a) ≤ F (t n)` whenever `t n > 0`. Then at every point `s > 0`,
-`∑ₙ e ^ (-n P₀) s ^ P₀ 1_{s ≤ t n}` is at most
-`ENNReal.ofReal ((s ^ a F(s) / l) ^ (P₀ / a) / (1 - e ^ (-P₀)))`.
-Only the points `t n ≥ s` contribute, and for them `l e ^ (-n a) ≤ F(s)`. -/
+/-- Let $`a, l, P_0 > 0`, let {lean}`F` be antitone on $`(0, \infty)`, and let `t n`,
+$`n \in \mathbb{Z}`, satisfy `l e ^ (-n a) ≤ F (t n)` whenever `t n > 0`. Then at every point
+$`s > 0`, `∑ₙ e ^ (-n P₀) s ^ P₀ 1_{s ≤ t n}` is at most
+`ENNReal.ofReal ((s ^ a F(s) / l) ^ (P₀ / a) / (1 - e ^ (-P₀)))`. Only the points $`t n \ge s`
+contribute, and for them $`l e^{-n a} \le F(s)`. -/
 theorem tsum_indicator_Iic_le {t : ℤ → ℝ} {F : ℝ → ℝ} {a l P₀ : ℝ} (ha : 0 < a)
     (hl : 0 < l) (hP₀ : 0 < P₀) (hF : AntitoneOn F (Ioi 0))
     (hFt : ∀ n : ℤ, 0 < t n → l * Real.exp (-(n * a)) ≤ F (t n)) {s : ℝ} (hs : 0 < s) :
@@ -77,11 +81,12 @@ theorem tsum_indicator_Iic_le {t : ℤ → ℝ} {F : ℝ → ℝ} {a l P₀ : �
             Real.mul_rpow (Real.rpow_nonneg hs.le _) (div_pos hFs hl).le,
             ← Real.rpow_mul hs.le, mul_div_cancel₀ _ ha.ne']
 
-/-- **Summing over level points.** Let `a, l, P₀ > 0`, let `F` be antitone on `(0, ∞)` and let
-`t n`, `n ∈ ℤ`, be points at which `F` is at least `l e ^ (-n a)` whenever `t n > 0`. Then
+/-- *Summing over level points.* Let $`a, l, P_0 > 0`, let {lean}`F` be antitone on $`(0, \infty)`
+and let `t n`, $`n \in \mathbb{Z}`, be points at which {lean}`F` is at least $`l e^{-n a}` whenever
+`t n > 0`. Then
 `∑ₙ (t n e ^ (-n)) ^ P₀ ≤ 2 ^ P₀ ∫⁻ ENNReal.ofReal ((s ^ a F(s) / l) ^ (P₀ / a)) ds / s`, a lower
-integral against `ds / s`: each `t n ^ P₀` is an integral over `(0, t n]`, and at a point `s` only
-the levels `l e ^ (-n a) ≤ F(s)` contribute. -/
+integral against `ds / s`: each $`t n^P_0` is an integral over `(0, t n]`, and at a point $`s` only
+the levels $`l e^{-n a} \le F(s)` contribute. -/
 theorem tsum_ofReal_mul_exp_rpow_le {t : ℤ → ℝ} {F : ℝ → ℝ} {a l P₀ : ℝ} (ha : 0 < a)
     (hl : 0 < l) (hP₀ : 0 < P₀) (hF : AntitoneOn F (Ioi 0))
     (hFt : ∀ n : ℤ, 0 < t n → l * Real.exp (-(n * a)) ≤ F (t n)) :

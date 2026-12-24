@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Pointwise limits from moving averages
 
@@ -18,11 +20,11 @@ above by a sequence tending to zero.
 
 The one-sided criterion is the analytic step used to pass from uniform occupation bounds
 to decay of transition probabilities in the null-recurrent case. No boundedness of the
-original sequence is required. The averages include times `n + 1` through `n + k`.
+original sequence is required. The averages include times $`n + 1` through $`n + k`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press (1997), §1.8.
+* J. R. Norris, _Markov Chains_, Cambridge University Press (1997), §1.8.
 -/
 
 public section
@@ -50,8 +52,8 @@ theorem tendsto_inv_smul_sum_range_add_sub {u : ℕ → E}
       inv_mul_cancel₀ (Nat.cast_ne_zero.mpr hk), one_smul]
   · simp
 
-/-- Uniform bounds tending to zero on the distance of forward averages from `l` force
-convergence to `l`, provided every fixed shift differs negligibly from the sequence. -/
+/-- Uniform bounds tending to zero on the distance of forward averages from {lean}`l` force
+convergence to {lean}`l`, provided every fixed shift differs negligibly from the sequence. -/
 theorem tendsto_of_norm_inv_smul_sum_range_add_sub_le {u : ℕ → E} {l : E} {b : ℕ → ℝ}
     (hshift : ∀ i, Tendsto (fun n => u (n + i) - u n) atTop (𝓝 0))
     (hb : Tendsto b atTop (𝓝 0))

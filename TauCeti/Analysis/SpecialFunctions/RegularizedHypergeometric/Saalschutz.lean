@@ -11,43 +11,48 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pfaff–Saalschütz sum
 
-For `n : ℕ` and parameters with `c + d = a + b + 1 − n` (a balanced `₃F₂`), the terminating sum
-with upper parameters `−n, a, b` and lower parameters `c, d` is (DLMF 16.4.3)
+For $`n : \mathbb{N}` and parameters with $`c + d = a + b + 1 - n` (a balanced $`{}_3F_2`), the
+terminating sum with upper parameters $`-n, a, b` and lower parameters $`c, d` is (DLMF 16.4.3)
 
-`∑_{k ≤ n} (−n)ₖ (a)ₖ (b)ₖ/((c)ₖ (d)ₖ k!) = (c − a)ₙ (c − b)ₙ/((c)ₙ (c − a − b)ₙ)`,
+$`\sum_{k \le n} (-n)_k (a)_k (b)_k/((c)_k (d)_k k!) = (c - a)_n (c - b)_n/((c)_n (c - a - b)_n)`,
 
-in a field of characteristic zero, provided `(c)ₙ ≠ 0` and `(d)ₙ ≠ 0`.
+in a field of characteristic zero, provided $`(c)_n \ne 0` and $`(d)_n \ne 0`.
 
 It follows from the polynomial identity, valid in every commutative semiring,
 
-`∑_{m ≤ n} C(n, m) (r)ₘ (s)ₘ (x)ₙ₋ₘ (x + r + s + m)ₙ₋ₘ = (x + r)ₙ (x + s)ₙ`,
+$`\sum_{m \le n} C(n, m) (r)_m (s)_m (x)_{n-m} (x + r + s + m)_{n-m} = (x + r)_n (x + s)_n`,
 
-at `x = 1 − n − c`, `r = a`, `s = b`, by the reflection `(c)ₘ (1 − n − c)ₙ₋ₘ = (−1)ⁿ⁻ᵐ (c)ₙ`.
+at $`x = 1 - n - c`, $`r = a`, $`s = b`, by the reflection
+$`(c)_m (1 - n - c)_{n-m} = (-1)^{n-m} (c)_n`.
 
 ## Main results
 
-* `TauCeti.sum_choose_mul_ascPochhammer_saalschutz`: the polynomial form of the sum.
-* `TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer_saalschutz`: the sum with cleared
+* {forward}`TauCeti.sum_choose_mul_ascPochhammer_saalschutz`: the polynomial form of the sum.
+* {forward}`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer_saalschutz`: the sum with cleared
   denominators, for all parameters.
-* `List.terminatingSum_saalschutz`: the Pfaff–Saalschütz sum, DLMF 16.4.3.
+* {forward}`List.terminatingSum_saalschutz`: the Pfaff–Saalschütz sum, DLMF 16.4.3.
 
 ## Implementation notes
 
-The polynomial identity is proved over commutative rings by induction on `n`, generalizing `x`,
+The polynomial identity is proved over commutative rings by induction on $`n`, generalizing $`x`,
 with the telescoping certificate
-`G(m + 1) = −C(n, m) (r)ₘ₊₁ (s)ₘ₊₁ (x + 1)ₙ₋ₘ (x + r + s + m + 1)ₙ₋ₘ`, and transferred to
-commutative semirings through the polynomial ring over `ℕ`. It is the `q → 1` form of
-`sum_qBinom_saalschutz` in `DLMF/QSeries/Saalschutz.lean` of B. Braams' lean-DLMF
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0), from which the proof is adapted.
+$`G(m + 1) = -C(n, m) (r)_{m+1} (s)_{m+1} (x + 1)_{n-m} (x + r + s + m + 1)_{n-m}`, and transferred
+to commutative semirings through the polynomial ring over $`\mathbb{N}`. It is the $`q \to 1` form
+of the $`q`-binomial Saalschütz sum lemma in the file DLMF/QSeries/Saalschutz.lean of B. Braams'
+lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0), from which the proof is
+adapted.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 16.4.3, <https://dlmf.nist.gov/16.4>.
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Theorem 2.2.6.
+* NIST _Digital Library of Mathematical Functions_, 16.4.3, {url}`https://dlmf.nist.gov/16.4`.
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Theorem 2.2.6.
 -/
 
 public section
@@ -85,7 +90,7 @@ private def saalCert (r s : R) (n : ℕ) (x : R) : ℕ → R
       (ascPochhammer R (n - k)).eval (x + 1) *
       (ascPochhammer R (n - k)).eval (x + r + s + (k + 1 : ℕ)))
 
-/-- One step of the recursion in `n`, as a telescoping difference of `saalCert`. -/
+/-- One step of the recursion in {lean}`n`, as a telescoping difference of {name}`saalCert`. -/
 private lemma saal_step (r s x : R) (n m : ℕ) :
     saalTerm r s (n + 1) x m - (x + r) * (x + s) * saalTerm r s n (x + 1) m =
       saalCert r s n x (m + 1) - saalCert r s n x m := by
@@ -151,8 +156,8 @@ private lemma sum_saalTerm (r s : R) (n : ℕ) (x : R) :
 
 end Ring
 
-/-- **The Pfaff–Saalschütz sum in polynomial form**: in every commutative semiring,
-`∑_{m ≤ n} C(n, m) (r)ₘ (s)ₘ (x)ₙ₋ₘ (x + r + s + m)ₙ₋ₘ = (x + r)ₙ (x + s)ₙ`. -/
+/-- *The Pfaff–Saalschütz sum in polynomial form*: in every commutative semiring,
+$`\sum_{m \le n} C(n, m) (r)_m (s)_m (x)_{n-m} (x + r + s + m)_{n-m} = (x + r)_n (x + s)_n`. -/
 theorem sum_choose_mul_ascPochhammer_saalschutz {R : Type*} [CommSemiring R] (n : ℕ)
     (x r s : R) :
     ∑ m ∈ range (n + 1), (n.choose m : R) * (ascPochhammer R m).eval r *
@@ -173,9 +178,10 @@ theorem sum_choose_mul_ascPochhammer_saalschutz {R : Type*} [CommSemiring R] (n 
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] using
       congrArg (MvPolynomial.eval₂Hom (Nat.castRingHom R) ![x, r, s]) hP
 
-/-- The reflections `(1 − d − n)ₙ₋ₘ = (−1)ⁿ⁻ᵐ (d + m)ₙ₋ₘ` inside a Pfaff–Saalschütz-type sum:
-`(−1)ⁿ ∑_{m ≤ n} C(n, m) (r)ₘ (s)ₘ (1 − d − n)ₙ₋ₘ Xₘ
-  = ∑_{m ≤ n} (−1)ᵐ C(n, m) (r)ₘ (s)ₘ (d + m)ₙ₋ₘ Xₘ`. -/
+/-- The reflections $`(1 - d - n)_{n-m} = (-1)^{n-m} (d + m)_{n-m}` inside a Pfaff–Saalschütz-type
+sum:
+$`(-1)^n \sum_{m \le n} C(n, m) (r)_m (s)_m (1 - d - n)_{n-m} X_m = \sum_{m \le n} (-1)^m C(n, m) (r)_m (s)_m (d + m)_{n-m} X_m`.
+-/
 private theorem neg_one_pow_mul_sum_choose_mul_ascPochhammer_one_sub_sub {R : Type*} [CommRing R]
     (n : ℕ) (r s d : R) (X : ℕ → R) :
     (-1) ^ n * ∑ m ∈ range (n + 1), (n.choose m : R) * (ascPochhammer R m).eval r *
@@ -194,10 +200,10 @@ private theorem neg_one_pow_mul_sum_choose_mul_ascPochhammer_one_sub_sub {R : Ty
     (ascPochhammer R m).eval s * (ascPochhammer R (n - m)).eval (d + m) * X m) *
     neg_one_pow_mul_neg_one_pow (α := R) (n - m)
 
-/-- **The Pfaff–Saalschütz sum with cleared denominators**: in every commutative ring, if
-`d + e = r + s + 1 − n`, then
-`∑_{m ≤ n} (−1)ᵐ C(n, m) (r)ₘ (s)ₘ (d + m)ₙ₋ₘ (e + m)ₙ₋ₘ = (−1)ⁿ (d − r)ₙ (d − s)ₙ`.
-Over a field where `(d)ₙ (e)ₙ ≠ 0` this is DLMF 16.4.3 multiplied by `(d)ₙ (e)ₙ`; here no
+/-- *The Pfaff–Saalschütz sum with cleared denominators*: in every commutative ring, if
+$`d + e = r + s + 1 - n`, then
+$`\sum_{m \le n} (-1)^m C(n, m) (r)_m (s)_m (d + m)_{n-m} (e + m)_{n-m} = (-1)^n (d - r)_n (d - s)_n`.
+Over a field where $`(d)_n (e)_n \ne 0` this is DLMF 16.4.3 multiplied by $`(d)_n (e)_n`; here no
 parameter is excluded. -/
 theorem sum_neg_one_pow_mul_choose_ascPochhammer_saalschutz {R : Type*} [CommRing R] (n : ℕ)
     {r s d e : R} (h : d + e = r + s + 1 - n) :
@@ -228,9 +234,9 @@ namespace List
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- The Pfaff–Saalschütz terminating sum, multiplied by `(c)ₙ (d)ₙ`, is the polynomial
-Pfaff–Saalschütz sum at `x = 1 − n − c` (with `(d + m)ₙ₋ₘ` in place of `(x + a + b + m)ₙ₋ₘ`),
-up to the sign `(−1)ⁿ`. -/
+/-- The Pfaff–Saalschütz terminating sum, multiplied by $`(c)_n (d)_n`, is the polynomial
+Pfaff–Saalschütz sum at $`x = 1 - n - c` (with $`(d + m)_{n-m}` in place of
+$`(x + a + b + m)_{n-m}`), up to the sign $`(-1)^n`. -/
 private lemma terminatingSum_mul_eq_sum (n : ℕ) (a b c d : K)
     (hc : (ascPochhammer K n).eval c ≠ 0) (hd : (ascPochhammer K n).eval d ≠ 0) :
     terminatingSum [-(n : K), a, b] [c, d] n *
@@ -246,10 +252,10 @@ private lemma terminatingSum_mul_eq_sum (n : ℕ) (a b c d : K)
     (TauCeti.neg_one_pow_mul_sum_choose_mul_ascPochhammer_one_sub_sub n a b c
       fun m => (ascPochhammer K (n - m)).eval (d + m)).symm
 
-/-- **The Pfaff–Saalschütz sum** (DLMF 16.4.3): for `n : ℕ` and parameters in a field of
-characteristic zero with `c + d = a + b + 1 − n`, `(c)ₙ ≠ 0` and `(d)ₙ ≠ 0`,
-`∑_{k ≤ n} (−n)ₖ (a)ₖ (b)ₖ/((c)ₖ (d)ₖ k!) = (c − a)ₙ (c − b)ₙ/((c)ₙ (c − a − b)ₙ)`.
-The balance condition gives `(d)ₙ = (−1)ⁿ (c − a − b)ₙ`, so the right side has a nonzero
+/-- *The Pfaff–Saalschütz sum* (DLMF 16.4.3): for $`n : \mathbb{N}` and parameters in a field of
+characteristic zero with $`c + d = a + b + 1 - n`, $`(c)_n \ne 0` and $`(d)_n \ne 0`,
+$`\sum_{k \le n} (-n)_k (a)_k (b)_k/((c)_k (d)_k k!) = (c - a)_n (c - b)_n/((c)_n (c - a - b)_n)`.
+The balance condition gives $`(d)_n = (-1)^n (c - a - b)_n`, so the right side has a nonzero
 denominator. -/
 theorem terminatingSum_saalschutz (n : ℕ) (a b c d : K) (hcd : c + d = a + b + 1 - n)
     (hc : (ascPochhammer K n).eval c ≠ 0) (hd : (ascPochhammer K n).eval d ≠ 0) :

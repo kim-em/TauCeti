@@ -13,41 +13,55 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.SineIntegral
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the sine integral
 
-This file defines the sine integral `Si x = ∫_0^x sin t / t dt` and proves the explicit bounds
-used to truncate Dirichlet-kernel integrals:
+This file defines the sine integral $`\operatorname{Si}(x) = \int_0^x \sin t / t \, dt` and proves
+the explicit bounds used to truncate Dirichlet-kernel integrals:
 
-* `Si` is odd and continuous, with derivative `sinc`, and tends to `-π / 2` at `-∞`;
-* `|Si x| ≤ Si π` for every real `x`, the first maximum of `Si` being its global maximum;
-* `(cos x - 1) / x ≤ π / 2 - Si x ≤ (1 + cos x) / x` for `x > 0`, so `|π / 2 - Si x| ≤ 2 / x`;
-* `|∫_a^b sin (T v) / v dv| ≤ 2 Si π` for all real `a`, `b` and `T`.
+* $`\operatorname{Si}` is odd and continuous, with derivative {forward_lean (ns := Real)}`sinc`, and
+  tends to $`-\pi / 2` at $`-\infty`;
+* $`|\operatorname{Si}(x)| \le \operatorname{Si}(\pi)` for every real $`x`, the first maximum of
+  $`\operatorname{Si}` being its global maximum;
+* $`(\cos x - 1) / x \le \pi / 2 - \operatorname{Si}(x) \le (1 + \cos x) / x` for $`x > 0`, so
+  $`|\pi / 2 - \operatorname{Si}(x)| \le 2 / x`;
+* $`\left|\int_a^b \sin(T v) / v \, dv\right| \le 2 \operatorname{Si}(\pi)` for all real $`a`, $`b`
+  and $`T`.
 
-The two-sided tail bound comes from two monotone comparison functions on `(0, ∞)`:
-`Si x + (cos x - 1) / x` has derivative `(1 - cos x) / x² ≥ 0` and `Si x + (cos x + 1) / x` has
-derivative `-(1 + cos x) / x² ≤ 0`. This is the integration by parts
-`∫_x^R sin t / t dt = cos x / x - cos R / R - ∫_x^R cos t / t² dt` in monotone form. Letting
-`R → ∞` against the Dirichlet integral `Si R → π / 2`, which is
-`TauCeti.Contour.tendsto_integral_sinc_atTop` after unfolding `sineIntegral`, gives the tail
-bound. On `[0, π]` the integrand is nonnegative, and beyond `π` the second comparison function is
-bounded by its value `Si π` at `π`, which gives the global maximum.
+The two-sided tail bound comes from two monotone comparison functions on $`(0, \infty)`:
+$`\operatorname{Si}(x) + (\cos x - 1) / x` has derivative $`(1 - \cos x) / x^2 \ge 0` and
+$`\operatorname{Si}(x) + (\cos x + 1) / x` has derivative $`-(1 + \cos x) / x^2 \le 0`. This is the
+integration by parts $`\int_x^R \sin t / t dt = \cos x / x - \cos R / R - \int_x^R \cos t / t^2 dt`
+in monotone form. Letting $`R \to \infty` against the Dirichlet integral
+$`\operatorname{Si}(R) \to \pi / 2`, which is {name}`TauCeti.Contour.tendsto_integral_sinc_atTop`
+after unfolding {forward (full := Real.sineIntegral)}`sineIntegral`, gives the tail bound. On
+$`[0, \pi]` the integrand is nonnegative, and beyond $`\pi` the second comparison function is
+bounded by its value $`\operatorname{Si}(\pi)` at $`\pi`, which gives the global maximum.
 
 ## Main declarations
 
-* `Real.sineIntegral`: the sine integral `Si x = ∫_0^x sinc t dt`.
-* `Real.integral_sin_div_eq_sub`: `∫_a^b sin t / t dt = Si b - Si a`.
-* `Real.tendsto_sineIntegral_mul_atTop`: `Si (T * u) → (π / 2) * sign u` as `T → ∞`.
-* `Real.abs_sineIntegral_le`: `|Si x| ≤ Si π`.
-* `Real.abs_sineIntegral_sub_le`: `|Si R - Si x| ≤ 2 / x` for `0 < x ≤ R`.
-* `Real.abs_pi_div_two_sub_sineIntegral_le`: `|π / 2 - Si x| ≤ 2 / x` for `x > 0`.
-* `Real.abs_integral_sin_mul_div_le`: `|∫_a^b sin (T v) / v dv| ≤ 2 Si π`.
+* {forward}`Real.sineIntegral`: the sine integral
+  $`\operatorname{Si}(x) = \int_0^x \operatorname{sinc}(t) \, dt`.
+* {forward}`Real.integral_sin_div_eq_sub`:
+  $`\int_a^b \sin t / t \, dt = \operatorname{Si}(b) - \operatorname{Si}(a)`.
+* {forward}`Real.tendsto_sineIntegral_mul_atTop`:
+  $`\operatorname{Si}(T u) \to (\pi / 2) \operatorname{sign}(u)` as $`T \to \infty`.
+* {forward}`Real.abs_sineIntegral_le`: $`|\operatorname{Si}(x)| \le \operatorname{Si}(\pi)`.
+* {forward}`Real.abs_sineIntegral_sub_le`:
+  $`|\operatorname{Si}(R) - \operatorname{Si}(x)| \le 2 / x` for $`0 < x \le R`.
+* {forward}`Real.abs_pi_div_two_sub_sineIntegral_le`: $`|\pi / 2 - \operatorname{Si}(x)| \le 2 / x`
+  for $`x > 0`.
+* {forward}`Real.abs_integral_sin_mul_div_le`:
+  $`\left|\int_a^b \sin(T v) / v \, dv\right| \le 2 \operatorname{Si}(\pi)`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §6.2 (6.2.19), §6.12 (6.12.5 to 6.12.8) and
-  §6.16 (the maxima of `Si`).
+  §6.16 (the maxima of $`\operatorname{Si}`).
 -/
 
 public section
@@ -56,12 +70,12 @@ open Filter Set Topology intervalIntegral Real
 
 namespace Real
 
-/-- The **sine integral** `Si x = ∫_0^x sin t / t dt`. The integrand is written as the continuous
-function `Real.sinc`, which agrees with `sin t / t` away from `t = 0`; see
-`integral_sin_div_eq_sub` for the `sin t / t` spelling. -/
+/-- The *sine integral* $`\operatorname{Si}(x) = \int_0^x \sin t / t \, dt`. The integrand is
+written as the continuous function {name}`Real.sinc`, which agrees with $`\sin t / t` away from
+$`t = 0`; see {forward}`integral_sin_div_eq_sub` for the $`\sin t / t` spelling. -/
 noncomputable def sineIntegral (x : ℝ) : ℝ := ∫ t in (0 : ℝ)..x, sinc t
 
-/-- The sine integral is a primitive of `sinc`. -/
+/-- The sine integral is a primitive of {name}`sinc`. -/
 theorem hasDerivAt_sineIntegral (x : ℝ) : HasDerivAt sineIntegral (sinc x) x :=
   (continuous_sinc.integral_hasStrictDerivAt 0 x).hasDerivAt
 
@@ -89,13 +103,13 @@ theorem sineIntegral_neg (x : ℝ) : sineIntegral (-x) = -sineIntegral x := by
 theorem odd_sineIntegral : Function.Odd sineIntegral :=
   sineIntegral_neg
 
-/-- The integral of `sinc` over any oriented interval is a difference of sine integrals. -/
+/-- The integral of {name}`sinc` over any oriented interval is a difference of sine integrals. -/
 theorem integral_sinc_eq_sub (a b : ℝ) :
     ∫ t in a..b, sinc t = sineIntegral b - sineIntegral a :=
   (integral_interval_sub_left (continuous_sinc.intervalIntegrable 0 b)
     (continuous_sinc.intervalIntegrable 0 a)).symm
 
-/-- The integral of `sin t / t` over any oriented interval is a difference of sine integrals. -/
+/-- The integral of $`\sin t / t` over any oriented interval is a difference of sine integrals. -/
 theorem integral_sin_div_eq_sub (a b : ℝ) :
     ∫ t in a..b, sin t / t = sineIntegral b - sineIntegral a := by
   rw [← integral_sinc_eq_sub]
@@ -108,13 +122,16 @@ theorem sineIntegral_eq_integral_sin_div (x : ℝ) :
     sineIntegral x = ∫ t in (0 : ℝ)..x, sin t / t := by
   simp [integral_sin_div_eq_sub]
 
-/-- `Si x → -π / 2` as `x → -∞`, by oddness from the Dirichlet integral
-`TauCeti.Contour.tendsto_integral_sinc_atTop`, which states `Si x → π / 2` as `x → ∞`. -/
+/-- $`\operatorname{Si}(x) \to -\pi / 2` as $`x \to -\infty`, by oddness from the Dirichlet integral
+{name}`TauCeti.Contour.tendsto_integral_sinc_atTop`, which states
+$`\operatorname{Si}(x) \to \pi / 2` as $`x \to \infty`.
+-/
 theorem tendsto_sineIntegral_atBot : Tendsto sineIntegral atBot (𝓝 (-(π / 2))) := by
   have h : Tendsto sineIntegral atTop (𝓝 (π / 2)) := TauCeti.Contour.tendsto_integral_sinc_atTop
   simpa [Function.comp_def] using (h.comp tendsto_neg_atBot_atTop).neg
 
-/-- As `T → ∞`, the sine integral of `T * u` tends to `π / 2` times the sign of `u`. -/
+/-- As $`T \to \infty`, the sine integral of $`T \cdot u` tends to $`\pi / 2` times the sign of
+{lean}`u`. -/
 theorem tendsto_sineIntegral_mul_atTop (u : ℝ) :
     Tendsto (fun T ↦ sineIntegral (T * u)) atTop (𝓝 (π / 2 * sign u)) := by
   rcases lt_trichotomy u 0 with hu | rfl | hu
@@ -124,9 +141,10 @@ theorem tendsto_sineIntegral_mul_atTop (u : ℝ) :
   · rw [sign_of_pos hu, mul_one]
     exact TauCeti.Contour.tendsto_integral_sinc_atTop.comp (tendsto_id.atTop_mul_const hu)
 
-/-! ### The comparison functions on `(0, ∞)` -/
+/-! ### The comparison functions on $`(0, \infty)` -/
 
-/-- For `x ≠ 0`, the derivative of `Si x + (cos x + c) / x` is `-(cos x + c) / x²`. -/
+/-- For $`x \ne 0`, the derivative of $`\operatorname{Si}(x) + (\cos x + c) / x` is
+$`-(\cos x + c) / x^2`. -/
 private theorem hasDerivAt_sineIntegral_add_div (c : ℝ) {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (fun y ↦ sineIntegral y + (cos y + c) / y) (-(cos x + c) / x ^ 2) x := by
   convert (hasDerivAt_sineIntegral x).add
@@ -139,7 +157,7 @@ private theorem continuousOn_sineIntegral_add_div (c : ℝ) :
     ContinuousOn (fun y ↦ sineIntegral y + (cos y + c) / y) (Ioi 0) := fun _ hy ↦
   (hasDerivAt_sineIntegral_add_div c (ne_of_gt hy)).continuousAt.continuousWithinAt
 
-/-- `Si x + (cos x - 1) / x` is monotone on `(0, ∞)`. -/
+/-- $`\operatorname{Si}(x) + (\cos x - 1) / x` is monotone on $`(0, \infty)`. -/
 private theorem monotoneOn_sineIntegral_add_cos_sub_one_div :
     MonotoneOn (fun y ↦ sineIntegral y + (cos y + -1) / y) (Ioi 0) := by
   refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun x ↦ -(cos x + -1) / x ^ 2) (convex_Ioi 0)
@@ -148,7 +166,7 @@ private theorem monotoneOn_sineIntegral_add_cos_sub_one_div :
     exact (hasDerivAt_sineIntegral_add_div (-1) (ne_of_gt hx)).hasDerivWithinAt
   · exact div_nonneg (by linarith [cos_le_one x]) (sq_nonneg x)
 
-/-- `Si x + (cos x + 1) / x` is antitone on `(0, ∞)`. -/
+/-- $`\operatorname{Si}(x) + (\cos x + 1) / x` is antitone on $`(0, \infty)`. -/
 private theorem antitoneOn_sineIntegral_add_cos_add_one_div :
     AntitoneOn (fun y ↦ sineIntegral y + (cos y + 1) / y) (Ioi 0) := by
   refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun x ↦ -(cos x + 1) / x ^ 2) (convex_Ioi 0)
@@ -168,7 +186,7 @@ private theorem tendsto_sineIntegral_add_div (c : ℝ) :
 
 /-! ### The tail bounds -/
 
-/-- Between two positive points `x ≤ R` the sine integral moves by at most `2 / x`. -/
+/-- Between two positive points $`x \le R` the sine integral moves by at most $`2 / x`. -/
 theorem abs_sineIntegral_sub_le {x R : ℝ} (hx : 0 < x) (hxR : x ≤ R) :
     |sineIntegral R - sineIntegral x| ≤ 2 / x := by
   have hR : 0 < R := hx.trans_le hxR
@@ -187,7 +205,8 @@ theorem abs_sineIntegral_sub_le {x R : ℝ} (hx : 0 < x) (hxR : x ≤ R) :
   rw [abs_le, neg_div']
   constructor <;> linarith
 
-/-- The lower half of the sharp tail bound: `(cos x - 1) / x ≤ π / 2 - Si x` for `x > 0`. -/
+/-- The lower half of the sharp tail bound: $`(\cos x - 1) / x \le \pi / 2 - \operatorname{Si}(x)`
+for $`x > 0`. -/
 theorem cos_sub_one_div_le_pi_div_two_sub_sineIntegral {x : ℝ} (hx : 0 < x) :
     (cos x - 1) / x ≤ π / 2 - sineIntegral x := by
   have h := ge_of_tendsto (tendsto_sineIntegral_add_div (-1)) <|
@@ -196,7 +215,8 @@ theorem cos_sub_one_div_le_pi_div_two_sub_sineIntegral {x : ℝ} (hx : 0 < x) :
   simp only [← sub_eq_add_neg] at h
   linarith
 
-/-- The upper half of the sharp tail bound: `π / 2 - Si x ≤ (1 + cos x) / x` for `x > 0`. -/
+/-- The upper half of the sharp tail bound: $`\pi / 2 - \operatorname{Si}(x) \le (1 + \cos x) / x`
+for $`x > 0`. -/
 theorem pi_div_two_sub_sineIntegral_le_one_add_cos_div {x : ℝ} (hx : 0 < x) :
     π / 2 - sineIntegral x ≤ (1 + cos x) / x := by
   have h := le_of_tendsto (tendsto_sineIntegral_add_div 1) <|
@@ -206,7 +226,8 @@ theorem pi_div_two_sub_sineIntegral_le_one_add_cos_div {x : ℝ} (hx : 0 < x) :
   rw [add_comm (cos x) 1] at h
   linarith
 
-/-- **Tail bound for the sine integral**: `|π / 2 - Si x| ≤ 2 / x` for `x > 0`. -/
+/-- *Tail bound for the sine integral*: $`|\pi / 2 - \operatorname{Si}(x)| \le 2 / x` for $`x > 0`.
+-/
 theorem abs_pi_div_two_sub_sineIntegral_le {x : ℝ} (hx : 0 < x) :
     |π / 2 - sineIntegral x| ≤ 2 / x := by
   have h₁ := cos_sub_one_div_le_pi_div_two_sub_sineIntegral hx
@@ -240,7 +261,7 @@ theorem sineIntegral_nonneg {x : ℝ} (hx : 0 ≤ x) : 0 ≤ sineIntegral x := b
 theorem sineIntegral_pi_nonneg : 0 ≤ sineIntegral π :=
   sineIntegral_nonneg pi_pos.le
 
-/-- The first maximum `Si π` of the sine integral is its global maximum. -/
+/-- The first maximum $`\operatorname{Si}(\pi)` of the sine integral is its global maximum. -/
 theorem sineIntegral_le_sineIntegral_pi (x : ℝ) : sineIntegral x ≤ sineIntegral π := by
   rcases lt_or_ge x 0 with hx | hx
   · have := sineIntegral_nonneg (neg_nonneg.2 hx.le)
@@ -256,14 +277,16 @@ theorem sineIntegral_le_sineIntegral_pi (x : ℝ) : sineIntegral x ≤ sineInteg
   simp only [cos_pi, neg_add_cancel, zero_div, add_zero] at h
   linarith
 
-/-- **The sine integral is bounded by its first maximum**: `|Si x| ≤ Si π` for every real `x`. -/
+/-- *The sine integral is bounded by its first maximum*:
+$`|\operatorname{Si}(x)| \le \operatorname{Si}(\pi)` for every real {lean}`x`.
+-/
 theorem abs_sineIntegral_le (x : ℝ) : |sineIntegral x| ≤ sineIntegral π := by
   refine abs_le.2 ⟨?_, sineIntegral_le_sineIntegral_pi x⟩
   have := sineIntegral_le_sineIntegral_pi (-x)
   rw [sineIntegral_neg] at this
   linarith
 
-/-- The first maximum of the sine integral is at most `π`. -/
+/-- The first maximum of the sine integral is at most $`\pi`. -/
 theorem sineIntegral_pi_le_pi : sineIntegral π ≤ π := by
   have heq : sineIntegral π = ∫ t in (0 : ℝ)..π, sinc t := by
     simpa using (integral_sinc_eq_sub 0 π).symm
@@ -283,7 +306,7 @@ theorem abs_sineIntegral_sub_le_of_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤
 
 /-! ### The truncated Dirichlet integral -/
 
-/-- The truncated Dirichlet integral at frequency `T` is a difference of sine integrals. -/
+/-- The truncated Dirichlet integral at frequency {lean}`T` is a difference of sine integrals. -/
 theorem integral_sin_mul_div_eq_sub (T a b : ℝ) :
     ∫ v in a..b, sin (T * v) / v = sineIntegral (T * b) - sineIntegral (T * a) := by
   have h (v : ℝ) : sin (T * v) / v = T * (sin (T * v) / (T * v)) := by
@@ -297,8 +320,8 @@ theorem integral_sin_mul_div_eq_sub (T a b : ℝ) :
   simp_rw [h]
   rw [integral_const_mul, hsub, integral_sin_div_eq_sub]
 
-/-- **Uniform bound for the truncated Dirichlet integral**: for all real `a`, `b` and `T`,
-`|∫_a^b sin (T v) / v dv| ≤ 2 Si π`. -/
+/-- *Uniform bound for the truncated Dirichlet integral*: for all real {lean}`a`, {lean}`b` and
+{lean}`T`, $`\left|\int_a^b \sin(T v) / v \, dv\right| \le 2 \operatorname{Si}(\pi)`. -/
 theorem abs_integral_sin_mul_div_le (T a b : ℝ) :
     |∫ v in a..b, sin (T * v) / v| ≤ 2 * sineIntegral π := by
   rw [integral_sin_mul_div_eq_sub]

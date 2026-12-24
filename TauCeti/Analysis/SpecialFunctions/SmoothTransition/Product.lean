@@ -16,31 +16,34 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Mul
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of smooth cutoffs
 
-Write `ψ = Real.smoothTransition`. For `c, τ ∈ ℝ` the function `s ↦ ψ (c (τ - s))` is a smooth
-cutoff, nonincreasing when `c ≥ 0`. This file collects calculus and convergence facts about the
-products `∏ k, ψ (c (τ - z k))` of such cutoffs, and about the products over rows
-`∏ u, (1 - ∏ t, ψ (c (τ - x (u, t))))` of their complements: these are the smooth approximations
-of the events `maxₖ z k < τ` and `minᵤ maxₜ x (u, t) ≥ τ` used in Gaussian comparison
-inequalities.
+Write {forward_lean}`ψ = Real.smoothTransition`. For $`c, \tau \in \mathbb{R}` the function
+$`s \mapsto \psi (c (\tau - s))` is a smooth cutoff, nonincreasing when $`c \ge 0`. This file
+collects calculus and convergence facts about the products $`\prod_k \psi (c (\tau - z(k)))` of such
+cutoffs, and about the products over rows $`\prod_u (1 - \prod_t \psi (c (\tau - x(u, t))))` of
+their complements: these are the smooth approximations of the events $`\max_k z k < \tau` and
+$`\min_u \max_t x (u, t) \ge \tau` used in Gaussian comparison inequalities.
 
 ## Main statements
 
-* `TauCeti.fderiv_prod_smoothTransition_apply_single`: the partial derivatives of the cutoff
-  `z ↦ ∏ k, ψ (c (τ - z k))`.
-* `TauCeti.fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg`: its mixed second
-  partial derivatives are nonnegative.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_prod_smoothTransition_le`: a product
-  `x ↦ ∏ k, ψ (c (τ - ℓ k x))` of cutoffs of continuous linear functionals has bounded
-  derivatives of every order.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_prod_one_sub_prod_smoothTransition_le`: the same for
-  `x ↦ ∏ u, (1 - ∏ t, ψ (c (τ - ℓ u t x)))`.
-* `MeasureTheory.Measure.tendsto_integral_prod_one_sub_prod_smoothTransition`: for a finite
-  measure, the integrals of `∏ u, (1 - ∏ t, ψ ((n + 1) (τ - f u t)))` converge to the measure of
-  `{x | ∀ u, ∃ t, τ ≤ f u t x}`.
+* {forward}`TauCeti.fderiv_prod_smoothTransition_apply_single`: the partial derivatives of the
+  cutoff $`z \mapsto \prod_k \psi (c (\tau - z(k)))`.
+* {forward}`TauCeti.fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg`: its mixed
+  second partial derivatives are nonnegative.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_prod_smoothTransition_le`: a product
+  $`x \mapsto \prod_k \psi (c (\tau - \ell(k, x)))` of cutoffs of continuous linear functionals has
+  bounded derivatives of every order.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_prod_one_sub_prod_smoothTransition_le`: the
+  same for $`x \mapsto \prod_u (1 - \prod_t \psi (c (\tau - \ell(u, t, x))))`.
+* {forward}`MeasureTheory.Measure.tendsto_integral_prod_one_sub_prod_smoothTransition`: for a finite
+  measure, the integrals of $`\prod_u (1 - \prod_t \psi ((n + 1) (\tau - f(u, t))))` converge to the
+  measure of $`\{x \mid \forall u, \exists t, \tau \le f(u, t, x)\}`.
 -/
 
 public section
@@ -51,9 +54,10 @@ variable {κ ι : Type*} [Fintype κ] [Fintype ι]
 
 namespace TauCeti
 
-/-- **The partial derivatives of a product of smooth cutoffs.** Differentiating the cutoff
-`z ↦ ∏ k, ψ (c (τ - z k))` on `ι → ℝ` in the `i`-th variable gives
-`-c ψ' (c (τ - z i)) ∏ k ≠ i, ψ (c (τ - z k))`, of the sign of `-c`. -/
+/-- *The partial derivatives of a product of smooth cutoffs.* Differentiating the cutoff
+$`z \mapsto \prod_k \psi (c (\tau - z(k)))` on $`\iota \to \mathbb{R}` in the {lean}`i`-th variable
+gives $`-c \, \psi'(c (\tau - z(i))) \prod_{k \ne i} \psi (c (\tau - z(k)))`, of the sign of $`-c`.
+-/
 theorem fderiv_prod_smoothTransition_apply_single [DecidableEq ι] (c τ : ℝ) (y : ι → ℝ)
     (i : ι) :
     fderiv ℝ (fun z : ι → ℝ ↦ ∏ k, Real.smoothTransition (c * (τ - z k))) y (Pi.single i 1) =
@@ -68,9 +72,10 @@ theorem fderiv_prod_smoothTransition_apply_single [DecidableEq ι] (c τ : ℝ) 
     (((hasDerivAt_id' (y i)).const_sub τ).const_mul c).smoothTransition.deriv]
   ring
 
-/-- **The mixed partial derivatives of a product of smooth cutoffs are nonnegative.** For every
-real `c`, the cutoff `z ↦ ∏ k, ψ (c (τ - z k))` on `ι → ℝ` has nonnegative mixed second partial
-derivatives `∂ᵢ∂ⱼ`, `i ≠ j`: each of the two differentiated factors has the sign of `-c`. -/
+/-- *The mixed partial derivatives of a product of smooth cutoffs are nonnegative.* For every real
+{lean}`c`, the cutoff $`z \mapsto \prod_k \psi (c (\tau - z(k)))` on $`\iota \to \mathbb{R}` has
+nonnegative mixed second partial derivatives $`\partial_i \partial_j`, $`i \ne j`: each of the two
+differentiated factors has the sign of $`-c`. -/
 theorem fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg [DecidableEq ι]
     (c τ : ℝ) (y : ι → ℝ) {i j : ι} (hij : i ≠ j) :
     0 ≤ fderiv ℝ (fderiv ℝ (fun z : ι → ℝ ↦ ∏ k, Real.smoothTransition (c * (τ - z k)))) y
@@ -88,9 +93,9 @@ theorem fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg [Decidabl
   nlinarith [mul_nonneg (mul_nonneg (Real.smoothTransition.deriv_nonneg (c * (τ - y i)))
     (Real.smoothTransition.deriv_nonneg (c * (τ - y j)))) (sq_nonneg c)]
 
-/-- A product `x ↦ ∏ k, ψ (c (τ - ℓ k x))` of smooth cutoffs of continuous linear functionals
-`ℓ k` has bounded derivatives: for every `m` there is one bound on its derivatives of all orders
-at most `m`. -/
+/-- A product $`x \mapsto \prod_k \psi (c (\tau - \ell(k, x)))` of smooth cutoffs of continuous
+linear functionals $`\mathcal{l} k` has bounded derivatives: for every {lean}`m` there is one bound
+on its derivatives of all orders at most {lean}`m`. -/
 theorem exists_forall_norm_iteratedFDeriv_prod_smoothTransition_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (ℓ : ι → StrongDual ℝ E) (c τ : ℝ) (m : ℕ) :
     ∃ C, ∀ l ≤ m, ∀ x : E, ‖iteratedFDeriv ℝ l
@@ -121,9 +126,9 @@ theorem exists_forall_norm_iteratedFDeriv_prod_smoothTransition_le {E : Type*}
   · exact (pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) l).trans
       (pow_le_pow_right₀ (le_max_left _ _) hl)
 
-/-- A product over rows `x ↦ ∏ u, (1 - ∏ t, ψ (c (τ - ℓ u t x)))` of complements of products of
-smooth cutoffs of continuous linear functionals has bounded derivatives: for every `m` there is
-one bound on its derivatives of all orders at most `m`. -/
+/-- A product over rows $`x \mapsto \prod_u (1 - \prod_t \psi (c (\tau - \ell(u, t, x))))` of
+complements of products of smooth cutoffs of continuous linear functionals has bounded derivatives:
+for every {lean}`m` there is one bound on its derivatives of all orders at most {lean}`m`. -/
 theorem exists_forall_norm_iteratedFDeriv_prod_one_sub_prod_smoothTransition_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (ℓ : κ → ι → StrongDual ℝ E) (c τ : ℝ) (m : ℕ) :
     ∃ C, ∀ l ≤ m, ∀ x : E, ‖iteratedFDeriv ℝ l
@@ -151,9 +156,10 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- **Smoothing a min–max event.** For a finite measure `μ` and measurable real functions
-`f u t`, the integrals of the smooth cutoffs `∏ u, (1 - ∏ t, ψ ((n + 1) (τ - f u t)))` converge
-to the measure of `{x | ∀ u, ∃ t, τ ≤ f u t x}`, the event `minᵤ maxₜ f u t ≥ τ`. -/
+/-- *Smoothing a min–max event.* For a finite measure {lean}`μ` and measurable real functions
+$`f(u, t)`, the integrals of the smooth cutoffs
+$`\prod_u (1 - \prod_t \psi ((n + 1) (\tau - f(u, t))))` converge to the measure of
+{lean}`{x | ∀ u, ∃ t, τ ≤ f u t x}`, the event $`\min_u \max_t f u t \ge \tau`. -/
 theorem tendsto_integral_prod_one_sub_prod_smoothTransition {X : Type*} [MeasurableSpace X]
     (μ : Measure X) [IsFiniteMeasure μ] {f : κ → ι → X → ℝ} (hf : ∀ u t, Measurable (f u t))
     (τ : ℝ) :

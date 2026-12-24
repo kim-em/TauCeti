@@ -16,58 +16,72 @@ import TauCeti.Analysis.SpecialFunctions.Polylogarithm.ClosedDisc
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Continuity
 import TauCeti.Analysis.SpecialFunctions.Polylogarithm.Holomorphy
 import TauCeti.NumberTheory.Bernoulli.Polynomials
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of polylogarithms
 
-This file relates `Li_n(z)` and `Li_n(1/z)` in every integer weight.
+This file relates $`\operatorname{Li}_n(z)` and $`\operatorname{Li}_n(1/z)` in every integer weight.
 
-In nonpositive integer weight `n ≤ 0`, the polylogarithm `Li_n(z)` satisfies the rational
-inversion relation
-`polylog n z + (-1) ^ n * polylog n z⁻¹ = -1` when `n = 0` (`z ∉ {0, 1}`), and `= 0` when `n < 0`
-(`z ≠ 1`).
+In nonpositive integer weight $`n \le 0`, the polylogarithm $`\operatorname{Li}_n(z)` satisfies the
+rational inversion relation
+{forward_lean (ns := TauCeti.Polylog)}`polylog n z + (-1) ^ n * polylog n z⁻¹ = -1` when $`n = 0`
+($`z \notin \{0, 1\}`), and $`= 0` when $`n < 0` ($`z \ne 1`).
 
-In weight zero this is the elementary identity `z / (1 - z) + z⁻¹ / (1 - z⁻¹) = -1` for
-`z ∉ {0, 1}`, matching the Bernoulli-polynomial inversion formula for `n ≥ 1` at `B_0 = 1`.
-Because the Euler differential operator `z ↦ z * deriv · z` anticommutes with `z ↦ z⁻¹`
-(`mul_deriv_polylog_neg_nat_comp_inv`) and kills the constant `-1`, induction on `-n` shows that
-`polylog n z + (-1) ^ n * polylog n z⁻¹ = 0` in every strictly negative weight `n < 0` for all
-`z ≠ 1` (including `z = 0`, where `0⁻¹ = 0` and `polylog n 0 = 0`).
+In weight zero this is the elementary identity $`z / (1 - z) + z^{-1} / (1 - z^{-1}) = -1` for
+$`z \notin \{0, 1\}`, matching the Bernoulli-polynomial inversion formula for $`n \ge 1` at
+$`B_0 = 1`. Because the Euler differential operator
+$`z \mapsto z \cdot \operatorname{deriv}(\cdot)(z)` anticommutes with $`z \mapsto z^{-1}`
+({name (full := TauCeti.Polylog.mul_deriv_polylog_neg_nat_comp_inv)}`mul_deriv_polylog_neg_nat_comp_inv`)
+and kills the constant $`-1`, induction on $`-n` shows that
+{forward_lean (ns := TauCeti.Polylog)}`polylog n z + (-1) ^ n * polylog n z⁻¹ = 0` in every strictly
+negative weight $`n < 0` for all $`z \ne 1` (including $`z = 0`, where $`0^{-1} = 0` and
+{forward_lean (ns := TauCeti.Polylog)}`polylog n 0 = 0`).
 
-In natural weight `n`, Bernoulli inversion holds for every `z ∉ [0, 1]`:
-`Li_n(z) + (-1) ^ n * Li_n(1/z) = -(2πi) ^ n / n! * B_n(1/2 + Log(-z) / (2πi))`,
-with Mathlib's principal logarithm and Bernoulli polynomials (`B_1(x) = x - 1/2`). Off `[0, ∞)`
-it follows by induction on `n`: weight zero is the rational identity above (`B_0 = 1`), the Euler
-recursion `z * Li_{n+1}'(z) = Li_n(z)` and `B_{n+1}' = (n + 1) B_n` show that both sides have the
-same derivative in each positive weight, and the constant is fixed at `z = -1`, where the identity
-reduces to the midpoint value `B_n(1/2) = (2^{1-n} - 1) B_n` and Euler's evaluation of `ζ(2k)`.
-On the cut `(1, ∞)` every term is the limit from the lower half-plane, so the identity extends
-there. On `(0, 1)` it fails in every positive weight `n ≥ 1`, since `Li_n(1/z)` takes its lower
-boundary value on the cut while the right side corresponds to the upper one; in weight zero `Li_0`
-is rational, with no cut, and the identity holds for all `z ∉ {0, 1}`.
+In natural weight $`n`, Bernoulli inversion holds for every $`z \notin [0, 1]`:
+$`\operatorname{Li}_n(z) + (-1)^n \operatorname{Li}_n(1/z) = -\frac{(2\pi i)^n}{n!} B_n\left(\frac{1}{2} + \frac{\operatorname{Log}(-z)}{2\pi i}\right)`,
+with Mathlib's principal logarithm and Bernoulli polynomials ($`B_1(x) = x - 1/2`). Off
+$`[0, \infty)` it follows by induction on $`n`: weight zero is the rational identity above
+($`B_0 = 1`), the Euler recursion $`z \cdot \operatorname{Li}_{n+1}'(z) = \operatorname{Li}_n(z)`
+and $`B_{n+1}' = (n + 1) B_n` show that both sides have the same derivative in each positive weight,
+and the constant is fixed at $`z = -1`, where the identity reduces to the midpoint value
+$`B_n(1/2) = (2^{1-n} - 1) B_n` and Euler's evaluation of $`\zeta(2k)`. On the cut $`(1, \infty)`
+every term is the limit from the lower half-plane, so the identity extends there. On $`(0, 1)` it
+fails in every positive weight $`n \ge 1`, since $`\operatorname{Li}_n(1/z)` takes its lower
+boundary value on the cut while the right side corresponds to the upper one; in weight zero
+$`\operatorname{Li}_0` is rational, with no cut, and the identity holds for all
+$`z \notin \{0, 1\}`.
 
 ## Main declarations
 
-* `TauCeti.Polylog.polylog_zero_weight_add_inv`: `polylog 0 z + polylog 0 z⁻¹ = -1` for
-  `z ≠ 0` and `z ≠ 1`.
-* `TauCeti.Polylog.polylog_add_zpow_mul_inv_of_neg`: `polylog n z + (-1) ^ n * polylog n z⁻¹ = 0`
-  for `n < 0` and `z ≠ 1`.
-* `TauCeti.Polylog.polylog_inv_of_neg`: `polylog n z⁻¹ = -(-1) ^ n * polylog n z` for `n < 0`
-  and `z ≠ 1`.
-* `TauCeti.Polylog.polylog_inversion_of_nonpos`, `TauCeti.Polylog.polylog_inv_of_nonpos`: unified
-  nonpositive-weight inversion formulas for `n ≤ 0`, `z ≠ 0`, and `z ≠ 1`.
-* `TauCeti.Polylog.polylog_neg_one_inv`: weight `-1` is invariant under `z ↦ z⁻¹`.
-* `TauCeti.Polylog.polylog_inversion`: Bernoulli inversion in every natural weight for `z ∉ [0, 1]`.
-* `TauCeti.Polylog.polylog_inversion_of_neg_mem_slitPlane`: the same identity stated for
-  `-z ∈ slitPlane`, that is `z ∉ [0, ∞)`.
-* `TauCeti.Polylog.polylog_two_add_polylog_two_inv`: Zagier's weight-two form
-  `Li_2(z) + Li_2(1/z) = -π² / 6 - Log(-z)² / 2`.
+* {forward}`TauCeti.Polylog.polylog_zero_weight_add_inv`:
+  {forward_lean (ns := TauCeti.Polylog)}`polylog 0 z + polylog 0 z⁻¹ = -1` for $`z \ne 0` and
+  $`z \ne 1`.
+* {forward}`TauCeti.Polylog.polylog_add_zpow_mul_inv_of_neg`:
+  {forward_lean (ns := TauCeti.Polylog)}`polylog n z + (-1) ^ n * polylog n z⁻¹ = 0` for $`n < 0`
+  and $`z \ne 1`.
+* {forward}`TauCeti.Polylog.polylog_inv_of_neg`:
+  {forward_lean (ns := TauCeti.Polylog)}`polylog n z⁻¹ = -(-1) ^ n * polylog n z` for $`n < 0` and
+  $`z \ne 1`.
+* {forward}`TauCeti.Polylog.polylog_inversion_of_nonpos`,
+  {forward}`TauCeti.Polylog.polylog_inv_of_nonpos`: unified nonpositive-weight inversion formulas
+  for $`n \le 0`, $`z \ne 0`, and $`z \ne 1`.
+* {forward}`TauCeti.Polylog.polylog_neg_one_inv`: weight $`-1` is invariant under
+  $`z \mapsto z^{-1}`.
+* {forward}`TauCeti.Polylog.polylog_inversion`: Bernoulli inversion in every natural weight for
+  $`z \notin [0, 1]`.
+* {forward}`TauCeti.Polylog.polylog_inversion_of_neg_mem_slitPlane`: the same identity stated for
+  {forward_lean (ns := TauCeti.Polylog)}`-z ∈ Complex.slitPlane`, that is $`z \notin [0, \infty)`.
+* {forward}`TauCeti.Polylog.polylog_two_add_polylog_two_inv`: Zagier's weight-two form
+  $`\operatorname{Li}_2(z) + \operatorname{Li}_2(1/z) = -\pi^2 / 6 - \operatorname{Log}(-z)^2 / 2`.
 
 ## References
 
-* Joseph Oesterlé, *Polylogarithmes*, Séminaire Bourbaki, exposé 762,
-  Astérisque 216 (1993), §1.3, `(5)`, p. 51.
-* Don Zagier, *The dilogarithm function*, in Frontiers in Number Theory, Physics,
+* Joseph Oesterlé, _Polylogarithmes_, Séminaire Bourbaki, exposé 762,
+  Astérisque 216 (1993), §1.3, $`(5)`, p. 51.
+* Don Zagier, _The dilogarithm function_, in Frontiers in Number Theory, Physics,
   and Geometry II (2007), Part I, §2, p. 8.
 -/
 
@@ -75,7 +89,7 @@ public section
 
 namespace TauCeti.Polylog
 
-/-- In weight zero, `polylog 0 z + polylog 0 z⁻¹ = -1` away from `0` and `1`. -/
+/-- In weight zero, {lean}`polylog 0 z + polylog 0 z⁻¹ = -1` away from $`0` and $`1`. -/
 theorem polylog_zero_weight_add_inv {z : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) :
     polylog 0 z + polylog 0 z⁻¹ = -1 := by
   have hz1' : 1 - z ≠ 0 := sub_ne_zero.mpr hz1.symm
@@ -83,14 +97,15 @@ theorem polylog_zero_weight_add_inv {z : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) :
   field_simp
   ring
 
-/-- Solved-for-`z⁻¹` form of weight-zero inversion away from `0` and `1`. -/
+/-- Solved-for-$`z^{-1}` form of weight-zero inversion away from $`0` and $`1`. -/
 theorem polylog_zero_weight_inv {z : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) :
     polylog 0 z⁻¹ = -1 - polylog 0 z := by
   linear_combination polylog_zero_weight_add_inv hz0 hz1
 
-/-- Applying the Euler differential operator to `polylog (-r) w + (-1) ^ r * polylog (-r) w⁻¹ = c`
-on `{w | w ≠ 0 ∧ w ≠ 1}` kills the constant `c` and flips the sign of the `w⁻¹` term, giving
-`polylog (-(r + 1)) z + (-1) ^ (r + 1) * polylog (-(r + 1)) z⁻¹ = 0` for all `z ≠ 1`. -/
+/-- Applying the Euler differential operator to
+{forward_lean}`polylog (-r) w + (-1) ^ r * polylog (-r) w⁻¹ = c` on {lean}`{w | w ≠ 0 ∧ w ≠ 1}`
+kills the constant {lean}`c` and flips the sign of the $`w^{-1}` term, giving
+{lean}`polylog (-(r + 1)) z + (-1) ^ (r + 1) * polylog (-(r + 1)) z⁻¹ = 0` for all $`z \ne 1`. -/
 private theorem polylog_neg_nat_succ_add_pow_mul_inv_of_eq_const (r : ℕ) (c : ℂ)
     (h : ∀ {w : ℂ}, w ≠ 0 → w ≠ 1 →
       polylog (-(r : ℤ)) w + (-1 : ℂ) ^ r * polylog (-(r : ℤ)) w⁻¹ = c)
@@ -116,8 +131,9 @@ private theorem polylog_neg_nat_succ_add_pow_mul_inv_of_eq_const (r : ℕ) (c : 
     have h2 := mul_deriv_polylog_neg_nat_comp_inv r z
     linear_combination (norm := (rw [pow_succ]; ring)) h1 + hderiv - (-1 : ℂ) ^ r * h2
 
-/-- In strictly negative weights `-(r + 1)`, `polylog (-(r + 1)) z + (-1) ^ (r + 1) *
-polylog (-(r + 1)) z⁻¹ = 0` for every `z ≠ 1` (including `z = 0`). -/
+/-- In strictly negative weights $`-(r + 1)`,
+{lean}`polylog (-(r + 1)) z + (-1) ^ (r + 1) * polylog (-(r + 1)) z⁻¹ = 0` for every $`z \ne 1`
+(including $`z = 0`). -/
 private theorem polylog_neg_nat_succ_add_pow_mul_inv (r : ℕ) {z : ℂ} (hz1 : z ≠ 1) :
     polylog (-((r + 1 : ℕ) : ℤ)) z + (-1 : ℂ) ^ (r + 1) * polylog (-((r + 1 : ℕ) : ℤ)) z⁻¹ = 0 := by
   induction r generalizing z with
@@ -127,8 +143,8 @@ private theorem polylog_neg_nat_succ_add_pow_mul_inv (r : ℕ) {z : ℂ} (hz1 : 
   | succ r ih =>
     exact polylog_neg_nat_succ_add_pow_mul_inv_of_eq_const (r + 1) 0 (fun _ hw1 => ih hw1) hz1
 
-/-- In strictly negative integer weight `n < 0`, `polylog n z + (-1) ^ n * polylog n z⁻¹ = 0` for
-every `z ≠ 1` (including `z = 0`). -/
+/-- In strictly negative integer weight $`n < 0`, {lean}`polylog n z + (-1) ^ n * polylog n z⁻¹ = 0`
+for every $`z \ne 1` (including $`z = 0`). -/
 theorem polylog_add_zpow_mul_inv_of_neg {n : ℤ} (hn : n < 0) {z : ℂ} (hz1 : z ≠ 1) :
     polylog n z + (-1 : ℂ) ^ n * polylog n z⁻¹ = 0 := by
   lift -n - 1 to ℕ using (by omega) with r hr
@@ -140,7 +156,8 @@ theorem polylog_add_zpow_mul_inv_of_neg {n : ℤ} (hn : n < 0) {z : ℂ} (hz1 : 
   rw [hsign]
   exact polylog_neg_nat_succ_add_pow_mul_inv r hz1
 
-/-- Solved-for-`z⁻¹` form of inversion in strictly negative weight `n < 0` away from `z = 1`. -/
+/-- Solved-for-$`z^{-1}` form of inversion in strictly negative weight $`n < 0` away from $`z = 1`.
+-/
 theorem polylog_inv_of_neg {n : ℤ} (hn : n < 0) {z : ℂ} (hz1 : z ≠ 1) :
     polylog n z⁻¹ = -(-1 : ℂ) ^ n * polylog n z := by
   have hsq : (-1 : ℂ) ^ n * (-1 : ℂ) ^ n = 1 := by
@@ -150,8 +167,8 @@ theorem polylog_inv_of_neg {n : ℤ} (hn : n < 0) {z : ℂ} (hz1 : z ≠ 1) :
   rw [mul_zero, mul_add, ← mul_assoc, hsq, one_mul] at h
   linear_combination h
 
-/-- Inversion in nonpositive weight: for `n ≤ 0` and `z ∉ {0, 1}`, the combination
-`polylog n z + (-1) ^ n * polylog n z⁻¹` is `-1` in weight zero and `0` below. -/
+/-- Inversion in nonpositive weight: for $`n \le 0` and $`z \notin \{0, 1\}`, the combination
+{lean}`polylog n z + (-1) ^ n * polylog n z⁻¹` is $`-1` in weight zero and $`0` below. -/
 theorem polylog_inversion_of_nonpos (n : ℤ) (hn : n ≤ 0) {z : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) :
     polylog n z + (-1 : ℂ) ^ n * polylog n z⁻¹ = if n = 0 then -1 else 0 := by
   rcases hn.eq_or_lt with rfl | hn'
@@ -159,7 +176,7 @@ theorem polylog_inversion_of_nonpos (n : ℤ) (hn : n ≤ 0) {z : ℂ} (hz0 : z 
   · simp only [hn'.ne, ↓reduceIte]
     exact polylog_add_zpow_mul_inv_of_neg hn' hz1
 
-/-- Solved-for-`z⁻¹` form of nonpositive-weight inversion away from `0` and `1`. -/
+/-- Solved-for-$`z^{-1}` form of nonpositive-weight inversion away from $`0` and $`1`. -/
 theorem polylog_inv_of_nonpos {n : ℤ} (hn : n ≤ 0) {z : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) :
     polylog n z⁻¹ = (if n = 0 then -1 else 0) - (-1 : ℂ) ^ n * polylog n z := by
   rcases hn.eq_or_lt with rfl | hn'
@@ -167,7 +184,7 @@ theorem polylog_inv_of_nonpos {n : ℤ} (hn : n ≤ 0) {z : ℂ} (hz0 : z ≠ 0)
   · simp only [hn'.ne, ↓reduceIte, zero_sub, ← neg_mul]
     exact polylog_inv_of_neg hn' hz1
 
-/-- Weight `-1` is invariant under `z ↦ z⁻¹`. -/
+/-- Weight $`-1` is invariant under $`z \mapsto z^{-1}`. -/
 theorem polylog_neg_one_inv (z : ℂ) :
     polylog (-1) z⁻¹ = polylog (-1) z := by
   rcases eq_or_ne z 1 with rfl | hz1
@@ -195,9 +212,9 @@ section Bernoulli
 open Complex Filter
 open scoped Nat Real Topology
 
-/-- Bernoulli inversion at `z = -1`, where `Log(-z) = 0`: both sides vanish in odd weight, and in
-even weight `n = 2k` the evaluation `Bₙ(1/2) = (2^{1-n} - 1) Bₙ` and Euler's value of `ζ(2k)`
-make the two sides agree. -/
+/-- Bernoulli inversion at $`z = -1`, where $`\operatorname{Log}(-z) = 0`: both sides vanish in odd
+weight, and in even weight $`n = 2k` the evaluation $`B_n(1/2) = (2^{1-n} - 1) B_n` and Euler's
+value of $`\zeta(2k)` make the two sides agree. -/
 private theorem polylog_inversion_neg_one {n : ℕ} (hn : n ≠ 0) :
     polylog n (-1) + (-1 : ℂ) ^ n * polylog n (-1)⁻¹ =
       -(2 * π * I) ^ n / (n ! : ℂ) *
@@ -230,8 +247,8 @@ private theorem polylog_inversion_neg_one {n : ℕ} (hn : n ≠ 0) :
   · rw [hodd.neg_one_pow, bernoulli_eval_inv_two_eq_zero_of_odd hodd]
     simp
 
-/-- Derivative of the Bernoulli side of inversion: off `[0, ∞)` its derivative in weight `n + 1`
-is its weight-`n` value divided by `z`. -/
+/-- Derivative of the Bernoulli side of inversion: off $`[0, \infty)` its derivative in weight
+$`n + 1` is its weight-{lean}`n` value divided by {lean}`z`. -/
 private theorem hasDerivAt_bernoulli_log_neg (n : ℕ) {z : ℂ} (hz : -z ∈ slitPlane) :
     HasDerivAt (fun w ↦ -(2 * π * I) ^ (n + 1) / ((n + 1)! : ℂ) *
         Polynomial.aeval (1 / 2 + log (-w) / (2 * π * I)) (Polynomial.bernoulli (n + 1)))
@@ -255,8 +272,9 @@ private theorem hasDerivAt_bernoulli_log_neg (n : ℕ) {z : ℂ} (hz : -z ∈ sl
   field_simp
   ring
 
-/-- Derivative of the polylogarithm side of inversion: off `[0, ∞)` the Euler recursion at `z`
-and at `z⁻¹` gives derivative `(Liₙ(z) + (-1)ⁿ Liₙ(z⁻¹)) / z` in weight `n + 1`. -/
+/-- Derivative of the polylogarithm side of inversion: off $`[0, \infty)` the Euler recursion at
+{lean}`z` and at $`z^{-1}` gives derivative
+$`(\operatorname{Li}_n(z) + (-1)^n \operatorname{Li}_n(z^{-1})) / z` in weight $`n + 1`. -/
 private theorem hasDerivAt_polylog_add_neg_one_pow_mul_polylog_inv (n : ℕ) {z : ℂ}
     (hz : -z ∈ slitPlane) :
     HasDerivAt (fun w ↦ polylog (n + 1 : ℕ) w + (-1 : ℂ) ^ (n + 1) * polylog (n + 1 : ℕ) w⁻¹)
@@ -278,10 +296,11 @@ private theorem hasDerivAt_polylog_add_neg_one_pow_mul_polylog_inv (n : ℕ) {z 
   field_simp
   ring
 
-/-- **Bernoulli inversion** off the closed positive real axis: for every natural weight `n` and
-every `z ∉ [0, ∞)` (that is, `-z ∈ slitPlane`),
-`Liₙ(z) + (-1)ⁿ Liₙ(1/z) = -(2πi)ⁿ / n! · Bₙ(1/2 + Log(-z) / (2πi))`.
-In weight zero this is `Li₀(z) + Li₀(1/z) = -1`, since `B₀ = 1`. -/
+/-- *Bernoulli inversion* off the closed positive real axis: for every natural weight {lean}`n` and
+every $`z \notin [0, \infty)` (that is, {lean}`-z ∈ slitPlane`),
+$`\operatorname{Li}_n(z) + (-1)^n \operatorname{Li}_n(1/z) = -\frac{(2\pi i)^n}{n!} \cdot B_n\left(\frac{1}{2} + \frac{\operatorname{Log}(-z)}{2\pi i}\right)`.
+In weight zero this is $`\operatorname{Li}_0(z) + \operatorname{Li}_0(1/z) = -1`, since $`B_0 = 1`.
+-/
 theorem polylog_inversion_of_neg_mem_slitPlane (n : ℕ) {z : ℂ} (hz : -z ∈ slitPlane) :
     polylog n z + (-1 : ℂ) ^ n * polylog n z⁻¹ =
       -(2 * π * I) ^ n / (n ! : ℂ) *
@@ -304,9 +323,9 @@ theorem polylog_inversion_of_neg_mem_slitPlane (n : ℕ) {z : ℂ} (hz : -z ∈ 
     rw [(hasDerivAt_polylog_add_neg_one_pow_mul_polylog_inv n hw).deriv,
       (hasDerivAt_bernoulli_log_neg n hw).deriv, ih hw]
 
-/-- **Bernoulli inversion** on the cut `(1, ∞)`: both sides are limits from the lower half-plane,
-`Liₙ(x)` by the lower boundary convention and `Log(-x)` because the argument of a negative real
-is `π`. -/
+/-- *Bernoulli inversion* on the cut $`(1, \infty)`: both sides are limits from the lower
+half-plane, $`\operatorname{Li}_n(x)` by the lower boundary convention and $`\operatorname{Log}(-x)`
+because the argument of a negative real is $`\pi`. -/
 private theorem polylog_inversion_ofReal_of_one_lt (n : ℕ) {x : ℝ} (hx : 1 < x) :
     polylog n x + (-1 : ℂ) ^ n * polylog n (x : ℂ)⁻¹ =
       -(2 * π * I) ^ n / (n ! : ℂ) *
@@ -337,14 +356,15 @@ private theorem polylog_inversion_ofReal_of_one_lt (n : ℕ) {x : ℝ} (hx : 1 <
   refine polylog_inversion_of_neg_mem_slitPlane n (mem_slitPlane_iff.mpr (Or.inr ?_))
   simpa using ht.ne'
 
-/-- **Bernoulli inversion** of the principal polylogarithm: for every natural weight `n` and every
-`z ∉ [0, 1]`,
-`Liₙ(z) + (-1)ⁿ Liₙ(1/z) = -(2πi)ⁿ / n! · Bₙ(1/2 + Log(-z) / (2πi))`,
-with Mathlib's principal logarithm and Bernoulli polynomials (`B₁(x) = x - 1/2`). On `(1, ∞)` both
-sides are lower boundary values. In positive weight `n ≥ 1` the interval `[0, 1]` must be
-excluded: on `(0, 1)` the left side uses the lower value of `Liₙ(1/z)` on the cut while the right
-side corresponds to the upper one, and the identity fails there (in weight one at `z = 1/2`, for
-instance). In weight zero it holds for all `z ∉ {0, 1}` (`polylog_zero_weight_add_inv`). -/
+/-- *Bernoulli inversion* of the principal polylogarithm: for every natural weight {lean}`n` and
+every $`z \notin [0, 1]`,
+$`\operatorname{Li}_n(z) + (-1)^n \operatorname{Li}_n(1/z) = -\frac{(2\pi i)^n}{n!} \cdot B_n\left(\frac{1}{2} + \frac{\operatorname{Log}(-z)}{2\pi i}\right)`,
+with Mathlib's principal logarithm and Bernoulli polynomials ($`B_1(x) = x - 1/2`). On
+$`(1, \infty)` both sides are lower boundary values. In positive weight $`n \ge 1` the interval
+$`[0, 1]` must be excluded: on $`(0, 1)` the left side uses the lower value of
+$`\operatorname{Li}_n(1/z)` on the cut while the right side corresponds to the upper one, and the
+identity fails there (in weight one at $`z = 1/2`, for instance). In weight zero it holds for all
+$`z \notin \{0, 1\}` ({name}`polylog_zero_weight_add_inv`). -/
 theorem polylog_inversion (n : ℕ) {z : ℂ} (hz : ¬(z.im = 0 ∧ 0 ≤ z.re ∧ z.re ≤ 1)) :
     polylog n z + (-1 : ℂ) ^ n * polylog n z⁻¹ =
       -(2 * π * I) ^ n / (n ! : ℂ) *
@@ -360,8 +380,8 @@ theorem polylog_inversion (n : ℕ) {z : ℂ} (hz : ¬(z.im = 0 ∧ 0 ≤ z.re �
     rw [hz']
     exact polylog_inversion_ofReal_of_one_lt n hx
 
-/-- Weight-two inversion in Zagier's form: for `z ∉ [0, 1]`,
-`Li₂(z) + Li₂(1/z) = -π²/6 - Log(-z)² / 2`. -/
+/-- Weight-two inversion in Zagier's form: for $`z \notin [0, 1]`,
+$`\operatorname{Li}_2(z) + \operatorname{Li}_2(1/z) = -\pi^2/6 - \operatorname{Log}(-z)^2 / 2`. -/
 theorem polylog_two_add_polylog_two_inv {z : ℂ} (hz : ¬(z.im = 0 ∧ 0 ≤ z.re ∧ z.re ≤ 1)) :
     polylog 2 z + polylog 2 z⁻¹ = -((π : ℂ) ^ 2 / 6) - log (-z) ^ 2 / 2 := by
   have h := polylog_inversion 2 hz

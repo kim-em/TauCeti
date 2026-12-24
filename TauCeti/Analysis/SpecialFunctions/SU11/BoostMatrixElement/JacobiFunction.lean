@@ -10,42 +10,49 @@ public import TauCeti.Analysis.SpecialFunctions.SU11.BoostMatrixElement.Hypergeo
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The matrix elements `𝔓^τ_{mn}(cosh t)` of `SU(1,1)` as Jacobi functions
+# The matrix elements $`\mathfrak{P}^{\tau}_{mn}(\operatorname{cosh}(t))` of
+$`\operatorname{SU}(1,1)` as Jacobi functions
 
-For `τ ∈ ℂ`, real `n` and `m = n + k` with `k ∈ ℕ`, the matrix element
-`𝔓^τ_{mn}(cosh t) = TauCeti.SU11.boostMatrixElement τ m n t` of the boosts of `SU(1,1)` is a
-Jacobi function at half the rapidity:
+For $`\tau \in \mathbb{C}`, real $`n` and $`m = n + k` with $`k \in \mathbb{N}`, the matrix element
+$`\mathfrak{P}^{\tau}_{mn}(\cosh t)`, i.e. {forward_lean}`TauCeti.SU11.boostMatrixElement τ m n t`
+of the boosts of $`\operatorname{SU}(1,1)` is a Jacobi function at half the rapidity:
 
-`𝔓^τ_{mn}(cosh t) = (τ − m + 1)_k / k! · sinh^k(t/2) cosh^{−(m+n)}(t/2) · φ_λ^{(k, −(m+n))}(t/2)`
+$`\mathfrak{P}^{\tau}_{mn}(\cosh t) = \frac{(\tau - m + 1)_k}{k!} \cdot \sinh^k(t/2) \cosh^{-(m+n)}(t/2) \cdot \varphi_\lambda^{(k, -(m+n))}(t/2)`
 
-with `λ = i(2τ + 1)`, so that `ρ = α + β + 1 = 1 − 2n`, `(ρ + iλ)/2 = −τ − n` and
-`(ρ − iλ)/2 = τ − n + 1` (Vilenkin–Klimyk Vol. 2, §11.4.1 (4)–(5)). Here
-`φ_λ^{(α,β)} = Complex.jacobiFunction α β λ`, and the power `cosh^{−(m+n)}(t/2)` is the principal
-power of a positive real number.
+with $`\lambda = i(2\tau + 1)`, so that $`\rho = \alpha + \beta + 1 = 1 - 2n`,
+$`(\rho + i\lambda)/2 = -\tau - n` and $`(\rho - i\lambda)/2 = \tau - n + 1` (Vilenkin–Klimyk Vol.
+2, §11.4.1 (4)–(5)). Here
+$`\varphi_\lambda^{(\alpha,\beta)} = \operatorname{jacobiFunction}(\alpha, \beta, \lambda)`
+({name}`Complex.jacobiFunction`), and the power $`\cosh^{-(m+n)}(t/2)` is the principal power of a
+positive real number.
 
 ## Main results
 
-* `TauCeti.SU11.boostMatrixElement_eq_jacobiFunction`: the identity above.
-* `Complex.jacobiFunction_zero_zero_eq_boostMatrixElement`: the zonal case `m = n = 0`,
-  `φ_λ^{(0,0)}(t) = 𝔓^{−1/2+iλ/2}_{00}(cosh 2t)`.
+* {forward}`TauCeti.SU11.boostMatrixElement_eq_jacobiFunction`: the identity above.
+* {forward}`Complex.jacobiFunction_zero_zero_eq_boostMatrixElement`: the zonal case $`m = n = 0`,
+  $`\varphi_\lambda^{(0,0)}(t) = \mathfrak{P}^{-1/2+i\lambda/2}_{00}(\cosh 2t)`.
 
 ## Implementation notes
 
-Both sides are hypergeometric at `tanh²(t/2)`: the left side by
-`TauCeti.SU11.boostMatrixElement_eq_hypergeometric`, the right side by the
-Pfaff-transformed definition of the Jacobi function (`Complex.jacobiFunction_def`), whose argument
-at radius `t/2` is `−sinh²(t/2) / (−sinh²(t/2) − 1) = tanh²(t/2)`. Both forms have the same
-Pochhammer prefactor.
+Both sides are hypergeometric at $`\tanh^2(t/2)`: the left side by
+{name}`TauCeti.SU11.boostMatrixElement_eq_hypergeometric`, the right side by the Pfaff-transformed
+definition of the Jacobi function ({name}`Complex.jacobiFunction_def`), whose argument at radius
+$`t/2` is $`-\sinh^2(t/2) / (-\sinh^2(t/2) - 1) = \tanh^2(t/2)`. Both forms have the same Pochhammer
+prefactor.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §11.4.1, (4)–(5), pp. 332–333.
 
-The zonal case adapts `SFVK.RankOne.jacobiFunction_zero_zero_eq_boostMatrixElement` of B. Braams,
-`lean-SFVK` (`SFVK/RankOne/JacobiIdentities.lean`), <https://github.com/bjbraams/lean-SFVK>.
+The zonal case adapts the source's zonal-case theorem of B. Braams,
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK) (file
+SFVK/RankOne/JacobiIdentities.lean), {url}`https://github.com/bjbraams/lean-SFVK`.
 -/
 
 public section
@@ -56,10 +63,10 @@ open Complex
 
 namespace TauCeti.SU11
 
-/-- **`𝔓^τ_{mn}` as a Jacobi function** (Vilenkin–Klimyk Vol. 2, §11.4.1 (4)–(5)). For `τ ∈ ℂ`,
-real `n`, `k ∈ ℕ`, `m = n + k` and real `t`,
-`𝔓^τ_{mn}(cosh t) = (τ − m + 1)_k / k! · sinh^k(t/2) cosh^{−(m+n)}(t/2) · φ_λ^{(k, −(m+n))}(t/2)`
-with `λ = i(2τ + 1)`. -/
+/-- *$`\mathfrak{P}^{\tau}_{mn}` as a Jacobi function* (Vilenkin–Klimyk Vol. 2, §11.4.1 (4)–(5)).
+For $`\tau \in \mathbb{C}`, real {lean}`n`, $`k \in \mathbb{N}`, $`m = n + k` and real {lean}`t`,
+$`\mathfrak{P}^{\tau}_{mn}(\cosh t) = \frac{(\tau - m + 1)_k}{k!} \cdot \sinh^k(t/2) \cosh^{-(m+n)}(t/2) \cdot \varphi_\lambda^{(k, -(m+n))}(t/2)`
+with $`\lambda = i(2\tau + 1)`. -/
 theorem boostMatrixElement_eq_jacobiFunction (τ : ℂ) (n : ℝ) (k : ℕ) (t : ℝ) :
     boostMatrixElement τ (n + k) n t =
       (ascPochhammer ℂ k).eval (τ - (n + k : ℝ) + 1) / (k.factorial : ℂ) *
@@ -116,7 +123,8 @@ end TauCeti.SU11
 
 namespace Complex
 
-/-- **The zonal `SU(1,1)` case**: `φ_λ^{(0,0)}(t) = 𝔓^{−1/2+iλ/2}_{00}(cosh 2t)`. -/
+/-- *The zonal $`\operatorname{SU}(1,1)` case*:
+$`\varphi_\lambda^{(0,0)}(t) = \mathfrak{P}^{-1/2+i\lambda/2}_{00}(\cosh 2t)`. -/
 theorem jacobiFunction_zero_zero_eq_boostMatrixElement (lam : ℂ) (t : ℝ) :
     jacobiFunction 0 0 lam t =
       TauCeti.SU11.boostMatrixElement (-1 / 2 + I * lam / 2) 0 0 (2 * t) := by

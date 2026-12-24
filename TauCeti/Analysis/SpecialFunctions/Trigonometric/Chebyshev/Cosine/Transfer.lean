@@ -10,22 +10,27 @@ public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Orthogonality
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chebyshev `T` transfer to the cosine side
+# Chebyshev $`T` transfer to the cosine side
 
 This file packages the cosine-side consequences of Mathlib's change-of-variables identity
-`Polynomial.Chebyshev.integral_measureT_eq_integral_cos`. It provides the one-dimensional integral
-API, the equivalence between the Chebyshev and angular measures, and the induced `L²` equivalence
-under `x = cos θ`. The cosine Hilbert basis
-(`TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Cosine.HilbertBasis`) uses this
-infrastructure to identify the normalized Chebyshev functions on `measureT` with the cosine basis.
+{name}`Polynomial.Chebyshev.integral_measureT_eq_integral_cos`. It provides the one-dimensional
+integral API, the equivalence between the Chebyshev and angular measures, and the induced $`L^2`
+equivalence under $`x = \cos \theta`. The cosine Hilbert basis
+({module -checked}`TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Cosine.HilbertBasis`)
+uses this infrastructure to identify the normalized Chebyshev functions on
+{name}`Polynomial.Chebyshev.measureT` with the cosine basis.
 
 ## Main declarations
 
-* `TauCeti.chebyshevAngleMeasure` is Lebesgue measure restricted to `(0, π]`.
-* `TauCeti.chebyshevCosineL2Equiv` pulls an `L²(measureT)` function back along `Real.cos`.
-* `TauCeti.normalizedChebyshevCosine` is the normalized angular cosine mode.
+* {forward}`TauCeti.chebyshevAngleMeasure` is Lebesgue measure restricted to $`(0, \pi]`.
+* {forward}`TauCeti.chebyshevCosineL2Equiv` pulls an $`L^2(\operatorname{measureT})` function back
+  along {name}`Real.cos`.
+* {forward}`TauCeti.normalizedChebyshevCosine` is the normalized angular cosine mode.
 -/
 
 public section
@@ -34,23 +39,24 @@ namespace TauCeti
 
 open MeasureTheory Polynomial.Chebyshev
 
-/-- Lebesgue measure on the angular interval `(0, π]`. The choice of half-open endpoints matches
-`intervalIntegral.integral_of_le`; changing either endpoint does not change the measure. -/
+/-- Lebesgue measure on the angular interval $`(0, \pi]`. The choice of half-open endpoints matches
+{name}`intervalIntegral.integral_of_le`; changing either endpoint does not change the measure. -/
 noncomputable def chebyshevAngleMeasure : Measure ℝ :=
   volume.restrict (Set.Ioc 0 Real.pi)
 
-/-- The angular Chebyshev measure is Lebesgue measure restricted to `(0, π]`. -/
+/-- The angular Chebyshev measure is Lebesgue measure restricted to $`(0, \pi]`. -/
 theorem chebyshevAngleMeasure_def :
     chebyshevAngleMeasure = volume.restrict (Set.Ioc 0 Real.pi) :=
   chebyshevAngleMeasure.eq_1
 
-/-- Integrating against `chebyshevAngleMeasure` is interval integration from `0` to `π`. -/
+/-- Integrating against {name}`chebyshevAngleMeasure` is interval integration from $`0` to $`\pi`.
+-/
 theorem integral_chebyshevAngleMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : ℝ → E) :
     ∫ θ, f θ ∂chebyshevAngleMeasure = ∫ θ in (0)..Real.pi, f θ := by
   rw [chebyshevAngleMeasure_def, intervalIntegral.integral_of_le Real.pi_nonneg]
 
-/-- The pushforward of angular Lebesgue measure under `cos` is the Chebyshev measure. -/
+/-- The pushforward of angular Lebesgue measure under $`\cos` is the Chebyshev measure. -/
 theorem map_cos_chebyshevAngleMeasure :
     Measure.map Real.cos chebyshevAngleMeasure = measureT := by
   let : IsFiniteMeasure chebyshevAngleMeasure := by
@@ -71,27 +77,28 @@ theorem map_cos_chebyshevAngleMeasure :
       f.toContinuousMap.continuous.stronglyMeasurable,
     integral_chebyshevAngleMeasure, integral_measureT_eq_integral_cos]
 
-/-- The cosine change of variables preserves `chebyshevAngleMeasure` and `measureT`. -/
+/-- The cosine change of variables preserves {name}`chebyshevAngleMeasure` and {name}`measureT`. -/
 theorem measurePreserving_cos_chebyshev :
     MeasurePreserving Real.cos chebyshevAngleMeasure measureT where
   measurable := Real.continuous_cos.measurable
   map_eq := map_cos_chebyshevAngleMeasure
 
-/-- The Chebyshev measure is concentrated on `[-1, 1]`, so `cos (arccos x) = x` almost
-everywhere. -/
+/-- The Chebyshev measure is concentrated on $`[-1, 1]`, so $`\cos(\operatorname{arccos}(x)) = x`
+almost everywhere. -/
 private theorem cos_comp_arccos_ae :
     Real.cos ∘ Real.arccos =ᵐ[measureT] id := by
   filter_upwards [ae_mem_Icc_measureT] with x hx
   exact Real.cos_arccos hx.1 hx.2
 
-/-- Angular Lebesgue measure is concentrated on `(0, π]`, so `arccos (cos θ) = θ` almost
-everywhere. -/
+/-- Angular Lebesgue measure is concentrated on $`(0, \pi]`, so
+$`\operatorname{arccos}(\cos \theta) = \theta` almost everywhere. -/
 private theorem arccos_comp_cos_ae :
     Real.arccos ∘ Real.cos =ᵐ[chebyshevAngleMeasure] id := by
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with θ hθ
   exact Real.arccos_cos hθ.1.le hθ.2
 
-/-- The inverse change of variables `arccos` preserves the Chebyshev and angular measures. -/
+/-- The inverse change of variables {name}`Real.arccos` preserves the Chebyshev and angular
+measures. -/
 theorem measurePreserving_arccos_chebyshev :
     MeasurePreserving Real.arccos measureT chebyshevAngleMeasure where
   measurable := Real.continuous_arccos.measurable
@@ -110,21 +117,22 @@ section L2
 
 variable (𝕜 : Type*) [NormedRing 𝕜]
 
-/-- **The Chebyshev-to-cosine `L²` equivalence.** It pulls a function on `[-1,1]` back along
-`x = cos θ`; its inverse pulls an angular function back along `θ = arccos x`. -/
+/-- *The Chebyshev-to-cosine $`L^2` equivalence.* It pulls a function on $`[-1,1]` back along
+$`x = \cos \theta`; its inverse pulls an angular function back along
+$`\theta = \operatorname{arccos}(x)`. -/
 noncomputable def chebyshevCosineL2Equiv :
     Lp 𝕜 2 measureT ≃ₗᵢ[𝕜] Lp 𝕜 2 chebyshevAngleMeasure :=
   Lp.compMeasurePreservingₗᵢEquiv 𝕜 measurePreserving_cos_chebyshev
     measurePreserving_arccos_chebyshev cos_comp_arccos_ae
 
-/-- The forward Chebyshev-to-cosine equivalence is composition with `Real.cos`. -/
+/-- The forward Chebyshev-to-cosine equivalence is composition with {name}`Real.cos`. -/
 theorem chebyshevCosineL2Equiv_apply (f : Lp 𝕜 2 measureT) :
     ⇑(chebyshevCosineL2Equiv 𝕜 f) =ᵐ[chebyshevAngleMeasure] fun θ => f (Real.cos θ) := by
   rw [chebyshevCosineL2Equiv]
   simpa [Function.comp_def] using Lp.coeFn_compMeasurePreservingₗᵢEquiv 𝕜
     measurePreserving_cos_chebyshev measurePreserving_arccos_chebyshev cos_comp_arccos_ae f
 
-/-- The inverse Chebyshev-to-cosine equivalence is composition with `Real.arccos`. -/
+/-- The inverse Chebyshev-to-cosine equivalence is composition with {name}`Real.arccos`. -/
 theorem chebyshevCosineL2Equiv_symm_apply (f : Lp 𝕜 2 chebyshevAngleMeasure) :
     ⇑((chebyshevCosineL2Equiv 𝕜).symm f) =ᵐ[measureT] fun x => f (Real.arccos x) := by
   rw [chebyshevCosineL2Equiv]
@@ -133,7 +141,7 @@ theorem chebyshevCosineL2Equiv_symm_apply (f : Lp 𝕜 2 chebyshevAngleMeasure) 
 
 end L2
 
-/-- The cosine-side representative corresponding to the Chebyshev polynomial `Tₙ`. -/
+/-- The cosine-side representative corresponding to the Chebyshev polynomial $`T_n`. -/
 noncomputable def chebyshevCosine (n : ℕ) (θ : ℝ) : ℝ :=
   Real.cos (n * θ)
 
@@ -149,7 +157,7 @@ lemma chebyshevCosine_zero (θ : ℝ) : chebyshevCosine 0 θ = 1 := by
 lemma chebyshevCosine_one (θ : ℝ) : chebyshevCosine 1 θ = Real.cos θ := by
   simp [chebyshevCosine_def]
 
-/-- Chebyshev polynomials restrict along `x = cos θ` to the cosine functions. -/
+/-- Chebyshev polynomials restrict along $`x = \cos \theta` to the cosine functions. -/
 lemma eval_T_real_cos_eq_chebyshevCosine (n : ℕ) (θ : ℝ) :
     (T ℝ n).eval (Real.cos θ) = chebyshevCosine n θ := by
   simp [chebyshevCosine_def, Polynomial.Chebyshev.T_real_cos]
@@ -160,7 +168,7 @@ lemma continuous_chebyshevCosine (n : ℕ) : Continuous (chebyshevCosine n) := b
     Real.continuous_cos.comp (continuous_const.mul continuous_id)
   exact h.congr fun θ => (chebyshevCosine_def n θ).symm
 
-/-- Transfer a single Chebyshev `T` integral from `measureT` to the angular
+/-- Transfer a single Chebyshev {name}`T` integral from {name}`measureT` to the angular
 cosine-side integral. -/
 lemma integral_eval_T_real_measureT_eq_integral_chebyshevCosine (n : ℕ) :
     ∫ x, (T ℝ n).eval x ∂Polynomial.Chebyshev.measureT =
@@ -168,7 +176,7 @@ lemma integral_eval_T_real_measureT_eq_integral_chebyshevCosine (n : ℕ) :
   rw [integral_measureT_eq_integral_cos]
   simp [chebyshevCosine_def]
 
-/-- Transfer a product of two Chebyshev `T` polynomials from `measureT` to the
+/-- Transfer a product of two Chebyshev {name}`T` polynomials from {name}`measureT` to the
 angular cosine-side integral. -/
 lemma integral_eval_T_real_mul_eval_T_real_measureT_eq_integral_chebyshevCosine_mul (m n : ℕ) :
     ∫ x, (T ℝ m).eval x * (T ℝ n).eval x ∂Polynomial.Chebyshev.measureT =
@@ -184,7 +192,7 @@ lemma integral_chebyshevCosine_zero :
   simp only [chebyshevCosine_def, Nat.cast_zero]
   exact h
 
-/-- Nonzero cosine modes have zero integral over `[0, π]`. -/
+/-- Nonzero cosine modes have zero integral over $`[0, \pi]`. -/
 lemma integral_chebyshevCosine_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     ∫ θ in (0)..Real.pi, chebyshevCosine n θ = 0 := by
   have h := integral_cos_int_mul (n : ℤ)
@@ -192,15 +200,15 @@ lemma integral_chebyshevCosine_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
   simp only [chebyshevCosine_def]
   exact h
 
-/-- The diagonal cosine-side `L²` integral, using the same squared-norm
-constant as the Chebyshev `T` polynomials. -/
+/-- The diagonal cosine-side $`L^2` integral, using the same squared-norm
+constant as the Chebyshev {name}`T` polynomials. -/
 lemma integral_chebyshevCosine_mul_self (n : ℕ) :
     ∫ θ in (0)..Real.pi, chebyshevCosine n θ * chebyshevCosine n θ =
       chebyshevTNormSq n := by
   rw [← integral_eval_T_real_mul_eval_T_real_measureT_eq_integral_chebyshevCosine_mul]
   exact integral_eval_T_real_mul_self_measureT n
 
-/-- Off-diagonal cosine modes are orthogonal over `[0, π]`. -/
+/-- Off-diagonal cosine modes are orthogonal over $`[0, \pi]`. -/
 lemma integral_chebyshevCosine_mul_chebyshevCosine_of_ne {m n : ℕ} (hmn : m ≠ n) :
     ∫ θ in (0)..Real.pi, chebyshevCosine m θ * chebyshevCosine n θ = 0 := by
   rw [← integral_eval_T_real_mul_eval_T_real_measureT_eq_integral_chebyshevCosine_mul]
@@ -217,7 +225,7 @@ lemma integral_chebyshevCosine_mul_chebyshevCosine_eq_ite (m n : ℕ) :
 
 /-! ### Normalized cosine modes -/
 
-/-- The normalized angular cosine mode corresponding to the normalized Chebyshev `Tₙ` mode. -/
+/-- The normalized angular cosine mode corresponding to the normalized Chebyshev $`T_n` mode. -/
 noncomputable def normalizedChebyshevCosine (n : ℕ) (θ : ℝ) : ℝ :=
   chebyshevCosine n θ / Real.sqrt (chebyshevTNormSq n)
 
@@ -247,16 +255,16 @@ lemma continuous_normalizedChebyshevCosine (n : ℕ) :
     Continuous (normalizedChebyshevCosine n) :=
   (continuous_chebyshevCosine n).div_const _
 
-/-- Pulling back a normalized Chebyshev `T` polynomial along `x = cos θ` gives the normalized
-angular cosine mode. -/
+/-- Pulling back a normalized Chebyshev {name}`T` polynomial along $`x = \cos \theta` gives the
+normalized angular cosine mode. -/
 lemma normalized_eval_T_real_cos_eq_normalizedChebyshevCosine (n : ℕ) (θ : ℝ) :
     (T ℝ n).eval (Real.cos θ) / Real.sqrt (chebyshevTNormSq n) =
       normalizedChebyshevCosine n θ := by
   rw [eval_T_real_cos_eq_chebyshevCosine]
   simp [normalizedChebyshevCosine_def]
 
-/-- Transfer a product of normalized Chebyshev `T` polynomials from `measureT` to the normalized
-angular cosine-side integral. -/
+/-- Transfer a product of normalized Chebyshev {name}`T` polynomials from {name}`measureT` to the
+normalized angular cosine-side integral. -/
 lemma integral_normalized_eval_T_real_mul_measureT_eq_integral_normalizedChebyshevCosine_mul
     (m n : ℕ) :
     ∫ x, ((T ℝ m).eval x / Real.sqrt (chebyshevTNormSq m)) *
@@ -266,7 +274,7 @@ lemma integral_normalized_eval_T_real_mul_measureT_eq_integral_normalizedChebysh
   rw [integral_measureT_eq_integral_cos]
   simp [normalizedChebyshevCosine_def, chebyshevCosine_def]
 
-/-- The diagonal normalized angular cosine modes have integral one over `[0, π]`. -/
+/-- The diagonal normalized angular cosine modes have integral one over $`[0, \pi]`. -/
 lemma integral_normalizedChebyshevCosine_mul_self (n : ℕ) :
     ∫ θ in (0)..Real.pi, normalizedChebyshevCosine n θ * normalizedChebyshevCosine n θ = 1 := by
   have hfun : (fun θ : ℝ => normalizedChebyshevCosine n θ * normalizedChebyshevCosine n θ) =
@@ -282,7 +290,7 @@ lemma integral_normalizedChebyshevCosine_mul_self (n : ℕ) :
   rw [hsqrt]
   field_simp [chebyshevTNormSq_ne_zero n]
 
-/-- Distinct normalized angular cosine modes are orthogonal over `[0, π]`. -/
+/-- Distinct normalized angular cosine modes are orthogonal over $`[0, \pi]`. -/
 lemma integral_normalizedChebyshevCosine_mul_normalizedChebyshevCosine_of_ne {m n : ℕ}
     (hmn : m ≠ n) :
     ∫ θ in (0)..Real.pi, normalizedChebyshevCosine m θ * normalizedChebyshevCosine n θ = 0 := by

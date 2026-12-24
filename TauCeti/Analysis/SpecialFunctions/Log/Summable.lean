@@ -7,50 +7,55 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import TauCeti.Topology.Algebra.InfiniteSum.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity and finite-level splitting of convergent real infinite products
 
-For a positive real family `f` satisfying `Summable fun a ↦ |f a - 1|`, the logarithms
-`Real.log (f a)` are summable, so `∏' a, f a = Real.exp (∑' a, Real.log (f a)) > 0`.
+For a positive real family $`f` satisfying $`\operatorname{Summable}(a \mapsto |f(a) - 1|)`, the
+logarithms $`\log(f(a))` are summable, so
+$`\prod'_{a} f(a) = \exp\left(\sum'_{a} \log(f(a))\right) > 0`.
 
 ## Main results
 
-* `TauCeti.summable_log_of_summable_abs_sub_one`,
-  `TauCeti.tprod_eq_rexp_tsum_log_of_summable_abs_sub_one`,
-  `TauCeti.tprod_pos_of_summable_abs_sub_one`: summability of `Real.log (f a)`, exponential
-  formula, and positivity of `∏' a, f a`.
-* `TauCeti.tprod_split_finset`: for `S ⊆ T`,
-  `(∏' i : {i // i ∉ S}, f i.1) = (∏ i ∈ T \ S, f i) * (∏' i : {i // i ∉ T}, f i.1)`.
+* {forward}`TauCeti.summable_log_of_summable_abs_sub_one`,
+  {forward}`TauCeti.tprod_eq_rexp_tsum_log_of_summable_abs_sub_one`,
+  {forward}`TauCeti.tprod_pos_of_summable_abs_sub_one`: summability of $`\log(f(a))`, exponential
+  formula, and positivity of $`\prod'_{a} f(a)`.
+* {forward}`TauCeti.tprod_split_finset`: for $`S \subseteq T`,
+  $`\prod'_{i \notin S} f(i) = \left(\prod_{i \in T \setminus S} f(i)\right) \cdot \prod'_{i \notin T} f(i)`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `∑' a, |f a - 1|` converges, then `∑' a, Real.log (f a)` converges. -/
+/-- If {lean}`∑' a, |f a - 1|` converges, then {lean}`∑' a, Real.log (f a)` converges. -/
 theorem summable_log_of_summable_abs_sub_one {α : Type*} {f : α → ℝ}
     (hconv : Summable fun a ↦ |f a - 1|) :
     Summable fun a ↦ Real.log (f a) := by
   simpa only [add_sub_cancel] using Real.summable_log_one_add_of_summable hconv.of_abs
 
-/-- For a positive real family `f` with `Summable fun a ↦ |f a - 1|`, the infinite product
-`∏' a, f a` equals `Real.exp (∑' a, Real.log (f a))`. -/
+/-- For a positive real family {lean}`f` with {lean}`Summable fun a ↦ |f a - 1|`, the infinite
+product {lean}`∏' a, f a` equals {lean}`Real.exp (∑' a, Real.log (f a))`. -/
 theorem tprod_eq_rexp_tsum_log_of_summable_abs_sub_one {α : Type*} {f : α → ℝ}
     (hf : ∀ a, 0 < f a) (hconv : Summable fun a ↦ |f a - 1|) :
     ∏' a, f a = Real.exp (∑' a, Real.log (f a)) :=
   (Real.rexp_tsum_eq_tprod hf (summable_log_of_summable_abs_sub_one hconv)).symm
 
-/-- For a positive real family `f` with `Summable fun a ↦ |f a - 1|`, the infinite product
-`∏' a, f a` is strictly positive. -/
+/-- For a positive real family {lean}`f` with {lean}`Summable fun a ↦ |f a - 1|`, the infinite
+product {lean}`∏' a, f a` is strictly positive. -/
 theorem tprod_pos_of_summable_abs_sub_one {α : Type*} {f : α → ℝ}
     (hf : ∀ a, 0 < f a) (hconv : Summable fun a ↦ |f a - 1|) :
     0 < ∏' a, f a :=
   tprod_eq_rexp_tsum_log_of_summable_abs_sub_one hf hconv ▸ Real.exp_pos _
 
-/-- For finite index sets `S ⊆ T` and a real family `f` that is positive outside `S` with
-`Summable fun i : {i // i ∉ S} ↦ |f i.1 - 1|`, the tail product outside `S` splits into the finite
-product over `T \ S` times the tail product outside `T`. -/
+/-- For finite index sets $`S \subseteq T` and a real family {lean}`f` that is positive outside
+{lean}`S` with {lean}`Summable fun i : {i // i ∉ S} ↦ |f i.1 - 1|`, the tail product outside
+{lean}`S` splits into the finite product over {lean}`T \ S` times the tail product outside
+{lean}`T`. -/
 theorem tprod_split_finset {ι : Type*} [DecidableEq ι] {S T : Finset ι} (hST : S ⊆ T)
     (f : ι → ℝ) (hf : ∀ i ∉ S, 0 < f i)
     (hconv : Summable fun i : {i // i ∉ S} ↦ |f i.val - 1|) :

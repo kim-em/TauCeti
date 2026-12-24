@@ -7,39 +7,42 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The product of two `₀F₁` functions as a `₂F₃` function
+# The product of two $`{}_0F_1` functions as a $`{}_2F_3` function
 
-For the regularized functions `𝐅(; b; z) = ₀F₁(; b; z) / Γ(b)` of `Complex.regularizedHGFun`, the
-product of two `₀F₁` functions of the same argument is a `₂F₃` function of four times the
-argument,
+For the regularized functions $`\mathbf{F}(; b; z) = {}_0F_1(; b; z) / \Gamma(b)` of
+{name}`Complex.regularizedHGFun`, the product of two $`{}_0F_1` functions of the same argument is a
+$`{}_2F_3` function of four times the argument,
 
-`𝐅(; a; z) 𝐅(; b; z) = Γ(a + b - 1) 𝐅((a + b)/2, (a + b - 1)/2; a, b, a + b - 1; 4z)`,
+$`\mathbf{F}(; a; z) \mathbf{F}(; b; z) = \Gamma(a + b - 1) \mathbf{F}((a + b)/2, (a + b - 1)/2; a, b, a + b - 1; 4z)`,
 
-for all complex `z` and all `a`, `b` such that `a + b - 1` is not a nonpositive integer
-(DLMF 16.12.1, in regularized form). No condition on `a` or on `b` separately is needed: at the
+for all complex $`z` and all $`a`, $`b` such that $`a + b - 1` is not a nonpositive integer (DLMF
+16.12.1, in regularized form). No condition on $`a` or on $`b` separately is needed: at the
 nonpositive integers both sides are given by the same everywhere convergent series. At
-`a + b - 1 = -k` the right-hand side is `0`, by Mathlib's value `Γ(-k) = 0`, and the identity
-fails in general.
+$`a + b - 1 = -k` the right-hand side is $`0`, by Mathlib's value $`\Gamma(-k) = 0`, and the
+identity fails in general.
 
-The coefficient of `zⁿ` in the product is `(a + b + n - 1)ₙ / (n! Γ(a + n) Γ(b + n))`, by the
-Chu–Vandermonde sum (`Complex.hasSum_regularizedHGFun_zero_singleton_mul`); the duplication
-formula `(c)₂ₙ = 4ⁿ (c/2)ₙ ((c + 1)/2)ₙ` and `Γ(c + n) = (c)ₙ Γ(c)` for `c = a + b - 1` identify
-it with the coefficient of the right-hand side.
+The coefficient of $`z^n` in the product is $`(a + b + n - 1)_n / (n! \Gamma(a + n) \Gamma(b + n))`,
+by the Chu–Vandermonde sum ({name}`Complex.hasSum_regularizedHGFun_zero_singleton_mul`); the
+duplication formula $`(c)_{2n} = 4^n (c/2)_n ((c + 1)/2)_n` and $`\Gamma(c + n) = (c)_n \Gamma(c)`
+for $`c = a + b - 1` identify it with the coefficient of the right-hand side.
 
 ## Main results
 
-* `Complex.regularizedHGFun_zero_singleton_mul`: the product formula.
+* {forward}`Complex.regularizedHGFun_zero_singleton_mul`: the product formula.
 
 ## References
 
 * [NIST Digital Library of Mathematical Functions, 16.12.1](https://dlmf.nist.gov/16.12.E1)
 
 The reduction to a coefficient identity follows the proof of the classical form of the formula
-in B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/GeneralizedHypergeometric/Transformations.lean`, theorem
-`generalizedHypergeometric_0F1_product`.
+in B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/GeneralizedHypergeometric/Transformations.lean, theorem
+generalizedHypergeometric\_0F1\_product.
 -/
 
 public section
@@ -48,9 +51,10 @@ open scoped Nat
 
 namespace Complex
 
-/-- For `a + b - 1` off the nonpositive integers, `Γ(a + b - 1) 4ⁿ` times the `n`th coefficient
-of `𝐅((a + b)/2, (a + b - 1)/2; a, b, a + b - 1; ·)` is the `n`th coefficient
-`(a + b + n - 1)ₙ / (n! Γ(a + n) Γ(b + n))` of the product `𝐅(; a; ·) 𝐅(; b; ·)`. -/
+/-- For $`a + b - 1` off the nonpositive integers, $`\Gamma(a + b - 1) 4^n` times the {lean}`n`th
+coefficient of $`\mathbf{F}((a + b)/2, (a + b - 1)/2; a, b, a + b - 1; \cdot)` is the {lean}`n`th
+coefficient $`(a + b + n - 1)_n / (n! \Gamma(a + n) \Gamma(b + n))` of the product
+$`\mathbf{F}(; a; \cdot) \mathbf{F}(; b; \cdot)`. -/
 private theorem Gamma_mul_regularizedHGFunCoeff_mul_four_pow {a b : ℂ}
     (h : ∀ k : ℕ, a + b - 1 ≠ -k) (n : ℕ) :
     Gamma (a + b - 1) *
@@ -75,9 +79,10 @@ private theorem Gamma_mul_regularizedHGFunCoeff_mul_four_pow {a b : ℂ}
     Multiset.map_singleton, Multiset.prod_cons, Multiset.prod_singleton]
   ring
 
-/-- **The product of two `₀F₁` functions** (DLMF 16.12.1, in regularized form): for all complex
-`z` and all `a`, `b` such that `a + b - 1` is not a nonpositive integer,
-`𝐅(; a; z) 𝐅(; b; z) = Γ(a + b - 1) 𝐅((a + b)/2, (a + b - 1)/2; a, b, a + b - 1; 4z)`. -/
+/-- *The product of two $`{}_0F_1` functions* (DLMF 16.12.1, in regularized form): for all complex
+{lean}`z` and all {lean}`a`, {lean}`b` such that $`a + b - 1` is not a nonpositive integer,
+$`\mathbf{F}(; a; z) \mathbf{F}(; b; z) = \Gamma(a + b - 1) \mathbf{F}((a + b)/2, (a + b - 1)/2; a, b, a + b - 1; 4z)`.
+-/
 theorem regularizedHGFun_zero_singleton_mul (a b : ℂ) (h : ∀ k : ℕ, a + b - 1 ≠ -k) (z : ℂ) :
     regularizedHGFun 0 {a} z * regularizedHGFun 0 {b} z =
       Gamma (a + b - 1) *

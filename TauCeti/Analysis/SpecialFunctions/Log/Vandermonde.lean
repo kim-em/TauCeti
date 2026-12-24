@@ -8,17 +8,20 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.LinearAlgebra.Vandermonde
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithms of Vandermonde determinants on separated blocks
 
-When a small block of nodes is followed by a block whose magnitudes are close to positive
-weights, each cross difference contributes approximately the logarithm of its weight.
-`Real.abs_sum_sum_log_sub_sub_le` bounds the sum of the cross logarithms directly, with no
-distinctness assumption. `Real.abs_log_det_vandermonde_append_sub_le` subtracts the internal log
-Vandermonde determinants of both blocks, leaving only this cross term. This is the cross term in
-estimating a Weyl dimension from the weights of successive theta lifts (cf. Levent Alpöge's
-[`Formalism.MainNotions.StandardLattice.part_five_all_of_explicit`][alpoege]).
+When a small block of nodes is followed by a block whose magnitudes are close to positive weights,
+each cross difference contributes approximately the logarithm of its weight.
+{forward}`Real.abs_sum_sum_log_sub_sub_le` bounds the sum of the cross logarithms directly, with no
+distinctness assumption. {forward}`Real.abs_log_det_vandermonde_append_sub_le` subtracts the
+internal log Vandermonde determinants of both blocks, leaving only this cross term. This is the
+cross term in estimating a Weyl dimension from the weights of successive theta lifts (cf. Levent
+Alpöge's [`Formalism.MainNotions.StandardLattice.part_five_all_of_explicit`][alpoege]).
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalSchurBounds/TheoremThreeOfExplicitAndCompact.lean
 -/
@@ -46,10 +49,10 @@ theorem log_det_vandermonde_append {n m : ℕ} {u : Fin n → ℝ} {v : Fin m �
   congr 1
   exact sum_congr rfl fun i _ ↦ log_prod fun j _ ↦ h i j
 
-/-- If every `|u i|` is at most `S`, every `|v j|` is within `E` of a weight `w j ≥ W`, and
-`S + E < W`, then the sum of `log (v j - u i)` over all cross pairs is within
-`n * m * ((S + E) / (W - (S + E)))` of `n * ∑ j, log (w j)`. Neither block needs distinct
-entries, a sign, or an ordering. -/
+/-- If every $`|u(i)|` is at most {lean}`S`, every $`|v(j)|` is within {lean}`E` of a weight
+$`w j \ge W`, and $`S + E < W`, then the sum of $`\log(v(j) - u(i))` over all cross pairs is within
+$`n \cdot m \cdot ((S + E) / (W - (S + E)))` of {lean}`n * ∑ j, log (w j)`. Neither block needs
+distinct entries, a sign, or an ordering. -/
 theorem abs_sum_sum_log_sub_sub_le {n m : ℕ} {u : Fin n → ℝ} {v w : Fin m → ℝ} {S E W : ℝ}
     (hS : ∀ i, |u i| ≤ S) (hE : ∀ j, |(|v j|) - w j| ≤ E) (hW : ∀ j, W ≤ w j)
     (hsep : S + E < W) :
@@ -77,10 +80,11 @@ theorem abs_sum_sum_log_sub_sub_le {n m : ℕ} {u : Fin n → ℝ} {v w : Fin m 
       sum_le_sum fun i _ ↦ (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun j _ ↦ hlog i j)
     _ = _ := by simp [mul_assoc]
 
-/-- If every `|u i|` is at most `S`, every `|v j|` is within `E` of a weight `w j ≥ W`, and
-`S + E < W`, then for blocks of distinct nodes the log Vandermonde determinant of `Fin.append u v`,
-minus the log Vandermonde determinants of `u` and of `v` and minus `n * ∑ j, log (w j)`, has
-absolute value at most `n * m * ((S + E) / (W - (S + E)))`. -/
+/-- If every $`|u(i)|` is at most {lean}`S`, every $`|v(j)|` is within {lean}`E` of a weight
+$`w j \ge W`, and $`S + E < W`, then for blocks of distinct nodes the log Vandermonde determinant of
+{lean}`Fin.append u v`, minus the log Vandermonde determinants of {lean}`u` and of {lean}`v` and
+minus {lean}`n * ∑ j, log (w j)`, has absolute value at most
+$`n \cdot m \cdot ((S + E) / (W - (S + E)))`. -/
 theorem abs_log_det_vandermonde_append_sub_le {n m : ℕ} {u : Fin n → ℝ} {v w : Fin m → ℝ}
     {S E W : ℝ} (hu : Function.Injective u) (hv : Function.Injective v)
     (hS : ∀ i, |u i| ≤ S) (hE : ∀ j, |(|v j|) - w j| ≤ E) (hW : ∀ j, W ≤ w j)

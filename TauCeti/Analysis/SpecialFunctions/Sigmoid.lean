@@ -15,74 +15,90 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logit function inverts the sigmoid; derivatives of the sigmoid
 
-Mathlib's `Real.sigmoid` maps `ℝ` increasingly onto `Set.Ioo 0 1`. Its inverse on that interval is
-the logit `u ↦ log (u / (1 - u))`. This file records the facts about the pair that are used to
-transport the uniform law on the unit interval along the logit: the logit is a two-sided inverse
-of the sigmoid, and the logit of a level lies below a point exactly when the level lies below the
-sigmoid of that point. It also writes the derivative `σ (1 - σ)` of the sigmoid in terms of the
-exponential.
+Mathlib's {name}`Real.sigmoid` maps $`\mathbb{R}` increasingly onto {lean}`Set.Ioo 0 1`. Its inverse
+on that interval is the logit $`u \mapsto \log (u / (1 - u))`. This file records the facts about the
+pair that are used to transport the uniform law on the unit interval along the logit: the logit is a
+two-sided inverse of the sigmoid, and the logit of a level lies below a point exactly when the level
+lies below the sigmoid of that point. It also writes the derivative $`\sigma (1 - \sigma)` of the
+sigmoid in terms of the exponential.
 
-The sigmoid is also the derivative of `x ↦ log (1 + exp x)`, the logarithm of the weight
-`1 + exp x`. Since `sigmoid' = sigmoid (1 - sigmoid)`, every derivative of the sigmoid is a
-polynomial in the sigmoid, hence bounded, and so Hölder continuous of every exponent `α ≤ 1`.
-Thus the logarithm of `1 + exp x` has bounded, Hölder continuous derivatives of every positive
-order, although it is itself unbounded. This is the hypothesis under which a parabolic equation
-for a function growing like `1 + exp x` can be conjugated by that weight into one with bounded
-coefficients, as for option prices of linear growth in the spot `exp x`.
+The sigmoid is also the derivative of {lean}`fun x : ℝ => Real.log (1 + Real.exp x)`, the logarithm
+of the weight $`1 + \exp x`. Since
+$`\operatorname{sigmoid}' = \operatorname{sigmoid} \cdot (1 - \operatorname{sigmoid})`, every
+derivative of the sigmoid is a polynomial in the sigmoid, hence bounded, and so Hölder continuous of
+every exponent $`\alpha \le 1`. Thus the logarithm of $`1 + \exp x` has bounded, Hölder continuous
+derivatives of every positive order, although it is itself unbounded. This is the hypothesis under
+which a parabolic equation for a function growing like $`1 + \exp x` can be conjugated by that
+weight into one with bounded coefficients, as for option prices of linear growth in the spot
+$`\exp x`.
 
 ## Main results
 
-* `Real.sigmoid_log` — `sigmoid (log s) = s / (1 + s)` for `0 < s`;
-* `Real.sigmoid_log_div_one_sub` — `sigmoid (log (u / (1 - u))) = u` for `0 < u < 1`;
-* `Real.log_sigmoid_div_one_sub` — `log (sigmoid x / (1 - sigmoid x)) = x`;
-* `Real.log_div_one_sub_le_iff` — `log (u / (1 - u)) ≤ y ↔ u ≤ sigmoid y` for `0 < u < 1`;
-* `Real.strictMonoOn_log_div_one_sub` — the logit is strictly increasing on the open unit
+* {forward}`Real.sigmoid_log` — {forward_lean (ns := Real)}`sigmoid (log s) = s / (1 + s)` for
+  $`0 < s`;
+* {forward}`Real.sigmoid_log_div_one_sub` —
+  {forward_lean (ns := Real)}`sigmoid (log (u / (1 - u))) = u` for $`0 < u < 1`;
+* {forward}`Real.log_sigmoid_div_one_sub` —
+  {forward_lean (ns := Real)}`log (sigmoid x / (1 - sigmoid x)) = x`;
+* {forward}`Real.log_div_one_sub_le_iff` —
+  {forward_lean (ns := Real)}`log (u / (1 - u)) ≤ y ↔ u ≤ sigmoid y` for $`0 < u < 1`;
+* {forward}`Real.strictMonoOn_log_div_one_sub` — the logit is strictly increasing on the open unit
   interval;
-* `Real.measurable_logit_affine` — affine transformations of the logit are measurable;
-* `Real.continuousOn_log_div_one_sub`, `Real.tendsto_log_div_one_sub_nhdsGT_zero`,
-  `Real.tendsto_log_div_one_sub_nhdsLT_one` — the logit is continuous on the open unit interval
-  and tends to `-∞` and `+∞` at its two ends, so a curve `ℝ → X` with limits at `±∞`, read along
-  it, extends to a path on the closed unit interval;
-* `Real.sigmoid_mul_one_sub_sigmoid` — the derivative of the sigmoid is
-  `sigmoid y * (1 - sigmoid y) = exp (-y) / (1 + exp (-y)) ^ 2`;
-* `Real.isOpenEmbedding_sigmoid` — the sigmoid is an open embedding of `ℝ` into itself;
-* `Real.exists_iteratedDeriv_sigmoid_eq_eval` — every derivative of the sigmoid is a polynomial
-  in the sigmoid;
-* `TauCeti.lipschitzWith_sigmoid` — `sigmoid` is Lipschitz with constant `1 / 4`;
-* `Real.abs_sigmoid_sub_sigmoid_le_tanh` — the sharp modulus of continuity
-  `|sigmoid x - sigmoid y| ≤ tanh (|x - y| / 4)`;
-* `TauCeti.abs_div_add_sub_div_add_le_tanh` — changing two weights by factors in
-  `[exp l, exp u]` moves the proportion of the first by at most `tanh ((u - l) / 4)`, and
-  `TauCeti.abs_toReal_div_add_sub_div_add_le_tanh` is the same bound for weights in `ℝ≥0∞`;
-* `Real.holderWith_sigmoid`, `Real.exists_abs_iteratedDeriv_sigmoid_le`,
-  `Real.memHolder_iteratedDeriv_sigmoid` — `sigmoid` is `1`-Hölder of every exponent `α ≤ 1`, and
-  every derivative of the sigmoid is bounded and Hölder continuous of every exponent `α ≤ 1`;
-* `Real.hasDerivAt_log_one_add_exp`, `Real.iteratedDeriv_succ_log_one_add_exp` — the derivatives
-  of `x ↦ log (1 + exp x)` of positive order are those of the sigmoid.
-* `unitInterval.coe_sigmoid` — the sigmoid into the unit interval is the real sigmoid.
-* `unitInterval.sigmoid_log_div_one_sub` — the sigmoid into the unit interval takes the value `r`
-  at the logit `log (r / (1 - r))` of a point `r` of the open unit interval.
-* `unitInterval.eq_zero_or_eq_one_or_exists_sigmoid_eq` — every point of the unit interval is an
-  end of it or a value of the sigmoid.
-* `unitInterval.eq_zero_or_eq_one_or_exists_eq_symm_sigmoid` — every point of the unit interval
-  other than its end points is the reflection `1 - sigmoid s` of a value of the sigmoid.
+* {forward}`Real.measurable_logit_affine` — affine transformations of the logit are measurable;
+* {forward}`Real.continuousOn_log_div_one_sub`, {forward}`Real.tendsto_log_div_one_sub_nhdsGT_zero`,
+  {forward}`Real.tendsto_log_div_one_sub_nhdsLT_one` — the logit is continuous on the open unit
+  interval and tends to $`-\infty` and $`+\infty` at its two ends, so a curve $`\mathbb{R} \to X`
+  with limits at $`\pm\infty`, read along it, extends to a path on the closed unit interval;
+* {forward}`Real.sigmoid_mul_one_sub_sigmoid` — the derivative of the sigmoid is
+  {forward_lean (ns := Real)}`sigmoid y * (1 - sigmoid y) = exp (-y) / (1 + exp (-y)) ^ 2`;
+* {forward}`Real.isOpenEmbedding_sigmoid` — the sigmoid is an open embedding of $`\mathbb{R}` into
+  itself;
+* {forward}`Real.exists_iteratedDeriv_sigmoid_eq_eval` — every derivative of the sigmoid is a
+  polynomial in the sigmoid;
+* {forward}`TauCeti.lipschitzWith_sigmoid` — {forward_lean (ns := unitInterval)}`sigmoid` is
+  Lipschitz with constant $`1 / 4`;
+* {forward}`Real.abs_sigmoid_sub_sigmoid_le_tanh` — the sharp modulus of continuity
+  {forward_lean (ns := Real)}`|sigmoid x - sigmoid y| ≤ tanh (|x - y| / 4)`;
+* {forward}`TauCeti.abs_div_add_sub_div_add_le_tanh` — changing two weights by factors in
+  $`[\exp l, \exp u]` moves the proportion of the first by at most
+  {forward_lean (ns := Real)}`tanh ((u - l) / 4)`, and
+  {forward}`TauCeti.abs_toReal_div_add_sub_div_add_le_tanh` is the same bound for weights in
+  $`\mathbb{R}\ge0\infty`;
+* {forward}`Real.holderWith_sigmoid`, {forward}`Real.exists_abs_iteratedDeriv_sigmoid_le`,
+  {forward}`Real.memHolder_iteratedDeriv_sigmoid` — {forward_lean (ns := unitInterval)}`sigmoid` is
+  $`1`-Hölder of every exponent $`\alpha \le 1`, and every derivative of the sigmoid is bounded and
+  Hölder continuous of every exponent $`\alpha \le 1`;
+* {forward}`Real.hasDerivAt_log_one_add_exp`, {forward}`Real.iteratedDeriv_succ_log_one_add_exp` —
+  the derivatives of {lean}`fun x : ℝ => Real.log (1 + Real.exp x)` of positive order are those of
+  the sigmoid.
+* {forward}`unitInterval.coe_sigmoid` — the sigmoid into the unit interval is the real sigmoid.
+* {forward}`unitInterval.sigmoid_log_div_one_sub` — the sigmoid into the unit interval takes the
+  value $`r` at the logit $`\log (r / (1 - r))` of a point $`r` of the open unit interval.
+* {forward}`unitInterval.eq_zero_or_eq_one_or_exists_sigmoid_eq` — every point of the unit interval
+  is an end of it or a value of the sigmoid.
+* {forward}`unitInterval.eq_zero_or_eq_one_or_exists_eq_symm_sigmoid` — every point of the unit
+  interval other than its end points is the reflection {forward_lean (ns := Real)}`1 - sigmoid s` of
+  a value of the sigmoid.
 -/
 
 public section
 
 namespace Real
 
-/-- Evaluating `sigmoid` at `log s` for `0 < s` yields `s / (1 + s)`. -/
+/-- Evaluating {name}`sigmoid` at {lean}`log s` for $`0 < s` yields $`s / (1 + s)`. -/
 theorem sigmoid_log {s : ℝ} (hs : 0 < s) : sigmoid (log s) = s / (1 + s) := by
   rw [sigmoid_def, exp_neg, exp_log hs]
   field_simp
   ring
 
-/-- The logit `u ↦ log (u / (1 - u))` is a right inverse of the sigmoid on the open unit
+/-- The logit $`u \mapsto \log (u / (1 - u))` is a right inverse of the sigmoid on the open unit
 interval. -/
 @[simp]
 theorem sigmoid_log_div_one_sub {u : ℝ} (h0 : 0 < u) (h1 : u < 1) :
@@ -96,14 +112,14 @@ theorem log_sigmoid_div_one_sub (x : ℝ) :
     log (sigmoid x / (1 - sigmoid x)) = x :=
   sigmoid_injective <| sigmoid_log_div_one_sub (sigmoid_pos x) (sigmoid_lt_one x)
 
-/-- On the open unit interval, the logit of `u` lies below `y` exactly when `u` lies below the
-sigmoid of `y`. -/
+/-- On the open unit interval, the logit of {lean}`u` lies below {lean}`y` exactly when {lean}`u`
+lies below the sigmoid of {lean}`y`. -/
 theorem log_div_one_sub_le_iff {u y : ℝ} (h0 : 0 < u) (h1 : u < 1) :
     log (u / (1 - u)) ≤ y ↔ u ≤ sigmoid y := by
   rw [← sigmoid_le_iff, sigmoid_log_div_one_sub h0 h1]
 
-/-- The logit `u ↦ log (u / (1 - u))` is strictly increasing on the open unit interval, being the
-inverse of the sigmoid there. -/
+/-- The logit $`u \mapsto \log (u / (1 - u))` is strictly increasing on the open unit interval,
+being the inverse of the sigmoid there. -/
 theorem strictMonoOn_log_div_one_sub :
     StrictMonoOn (fun u : ℝ ↦ log (u / (1 - u))) (Set.Ioo 0 1) := fun u hu v hv huv ↦ by
   refine log_lt_log (div_pos hu.1 (sub_pos.2 hu.2)) ?_
@@ -117,14 +133,15 @@ theorem measurable_logit_affine (m s : ℝ) :
   fun_prop
 
 open Filter Set Topology in
-/-- The logit `u ↦ log (u / (1 - u))` is continuous on the open unit interval. -/
+/-- The logit $`u \mapsto \log (u / (1 - u))` is continuous on the open unit interval. -/
 theorem continuousOn_log_div_one_sub :
     ContinuousOn (fun u : ℝ ↦ log (u / (1 - u))) (Ioo 0 1) :=
   ((continuousOn_id (s := Ioo (0 : ℝ) 1)).div (continuousOn_const.sub continuousOn_id) fun _ hu ↦
     (sub_pos.2 hu.2).ne').log fun _ hu ↦ (div_pos hu.1 (sub_pos.2 hu.2)).ne'
 
 open Filter Set Topology in
-/-- The logit `u ↦ log (u / (1 - u))` tends to `-∞` at the left end of the unit interval. -/
+/-- The logit $`u \mapsto \log (u / (1 - u))` tends to $`-\infty` at the left end of the unit
+interval. -/
 theorem tendsto_log_div_one_sub_nhdsGT_zero :
     Tendsto (fun u : ℝ ↦ log (u / (1 - u))) (𝓝[>] 0) atBot := by
   have h : Tendsto (fun u : ℝ ↦ u / (1 - u)) (𝓝[>] 0) (𝓝[>] 0) := by
@@ -135,7 +152,8 @@ theorem tendsto_log_div_one_sub_nhdsGT_zero :
   exact tendsto_log_nhdsGT_zero.comp h
 
 open Filter Set Topology in
-/-- The logit `u ↦ log (u / (1 - u))` tends to `+∞` at the right end of the unit interval. -/
+/-- The logit $`u \mapsto \log (u / (1 - u))` tends to $`+\infty` at the right end of the unit
+interval. -/
 theorem tendsto_log_div_one_sub_nhdsLT_one :
     Tendsto (fun u : ℝ ↦ log (u / (1 - u))) (𝓝[<] 1) atTop := by
   have h₁ : Tendsto (fun u : ℝ ↦ 1 - u) (𝓝[<] 1) (𝓝[>] 0) := by
@@ -149,14 +167,14 @@ theorem tendsto_log_div_one_sub_nhdsLT_one :
       (tendsto_inv_nhdsGT_zero.comp h₁)
   exact tendsto_log_atTop.comp h₂
 
-/-- The derivative `sigmoid y * (1 - sigmoid y)` of the sigmoid, written through the
+/-- The derivative {lean}`sigmoid y * (1 - sigmoid y)` of the sigmoid, written through the
 exponential. -/
 theorem sigmoid_mul_one_sub_sigmoid (y : ℝ) :
     sigmoid y * (1 - sigmoid y) = exp (-y) / (1 + exp (-y)) ^ 2 := by
   rw [← sigmoid_neg, ← sigmoid_mul_rexp_neg, sigmoid_def]
   field
 
-/-- The sigmoid is an open embedding of `ℝ` into itself, onto the open unit interval. -/
+/-- The sigmoid is an open embedding of $`\mathbb{R}` into itself, onto the open unit interval. -/
 theorem isOpenEmbedding_sigmoid : Topology.IsOpenEmbedding sigmoid :=
   ⟨Topology.IsEmbedding.subtypeVal.comp Topology.isEmbedding_sigmoid,
     range_sigmoid ▸ isOpen_Ioo⟩
@@ -167,8 +185,8 @@ namespace TauCeti
 
 open Real
 
-/-- The sigmoid is Lipschitz with constant `1 / 4`, the maximum of its derivative
-`sigmoid (1 - sigmoid)`, attained at `0`. -/
+/-- The sigmoid is Lipschitz with constant $`1 / 4`, the maximum of its derivative
+{lean}`Real.sigmoid * (1 - Real.sigmoid)`, attained at $`0`. -/
 theorem lipschitzWith_sigmoid : LipschitzWith 4⁻¹ sigmoid := by
   refine lipschitzWith_of_nnNorm_deriv_le differentiable_sigmoid fun x => ?_
   have hnonneg := mul_nonneg (sigmoid_nonneg x) (sub_nonneg.2 (sigmoid_le_one x))
@@ -180,9 +198,9 @@ end TauCeti
 
 namespace Real
 
-/-- **The sigmoid under a change of argument.** `|sigmoid x - sigmoid y| ≤ tanh (|x - y| / 4)`,
-with equality when `x + y = 0`. Since `tanh t ≤ t` for `t ≥ 0`, this sharpens the Lipschitz
-bound `TauCeti.lipschitzWith_sigmoid`. -/
+/-- *The sigmoid under a change of argument.* {lean}`|sigmoid x - sigmoid y| ≤ tanh (|x - y| / 4)`,
+with equality when $`x + y = 0`. Since {forward_lean}`tanh t ≤ t` for $`t \ge 0`, this sharpens the
+Lipschitz bound {name}`TauCeti.lipschitzWith_sigmoid`. -/
 theorem abs_sigmoid_sub_sigmoid_le_tanh (x y : ℝ) :
     |Real.sigmoid x - Real.sigmoid y| ≤ Real.tanh (|x - y| / 4) := by
   wlog hxy : y ≤ x generalizing x y
@@ -210,7 +228,7 @@ theorem abs_sigmoid_sub_sigmoid_le_tanh (x y : ℝ) :
   have h1 : 0 ≤ s ^ 2 - 1 := by nlinarith
   nlinarith [mul_nonneg h1 (sq_nonneg (a * s ^ 2 - 1))]
 
-/-- The sigmoid is `α`-Hölder with constant `1` for every exponent `α ≤ 1`. -/
+/-- The sigmoid is {lean}`α`-Hölder with constant $`1` for every exponent $`\alpha \le 1`. -/
 theorem holderWith_sigmoid {α : NNReal} (hα : α ≤ 1) : HolderWith 1 α sigmoid := by
   have hL : LipschitzWith 1 sigmoid :=
     TauCeti.lipschitzWith_sigmoid.weaken (inv_le_one_of_one_le₀ (by norm_num))
@@ -244,7 +262,7 @@ theorem exists_abs_iteratedDeriv_sigmoid_le (n : ℕ) :
   exact ⟨C, fun x => by
     simpa [hp, Real.norm_eq_abs] using hC (sigmoid x) ⟨sigmoid_nonneg x, sigmoid_le_one x⟩⟩
 
-/-- Every derivative of the sigmoid is Hölder continuous of every exponent `α ≤ 1`. -/
+/-- Every derivative of the sigmoid is Hölder continuous of every exponent $`\alpha \le 1`. -/
 theorem memHolder_iteratedDeriv_sigmoid (n : ℕ) {α : NNReal} (hα : α ≤ 1) :
     MemHolder α (iteratedDeriv n sigmoid) := by
   obtain ⟨C₀, hC₀⟩ := exists_abs_iteratedDeriv_sigmoid_le n
@@ -259,20 +277,20 @@ theorem memHolder_iteratedDeriv_sigmoid (n : ℕ) {α : NNReal} (hα : α ≤ 1)
   rw [Real.norm_eq_abs]
   exact (hC₀ x).trans (Real.le_coe_toNNReal C₀)
 
-/-- The sigmoid is the derivative of `x ↦ log (1 + exp x)`. -/
+/-- The sigmoid is the derivative of {lean}`fun x : ℝ => Real.log (1 + Real.exp x)`. -/
 theorem hasDerivAt_log_one_add_exp (x : ℝ) :
     HasDerivAt (fun x => log (1 + exp x)) (sigmoid x) x := by
   convert ((hasDerivAt_exp x).const_add 1).log (by positivity) using 1
   rw [sigmoid_def, exp_neg]
   field
 
-/-- The sigmoid is the derivative of `x ↦ log (1 + exp x)`. -/
+/-- The sigmoid is the derivative of {lean}`fun x : ℝ => Real.log (1 + Real.exp x)`. -/
 theorem deriv_log_one_add_exp : deriv (fun x => log (1 + exp x)) = sigmoid :=
   funext fun x => (hasDerivAt_log_one_add_exp x).deriv
 
-/-- The derivatives of positive order of `x ↦ log (1 + exp x)` are the derivatives of the
-sigmoid. In particular they are bounded and Hölder continuous
-(`Real.exists_abs_iteratedDeriv_sigmoid_le`, `Real.memHolder_iteratedDeriv_sigmoid`). -/
+/-- The derivatives of positive order of {lean}`fun x : ℝ => Real.log (1 + Real.exp x)` are the
+derivatives of the sigmoid. In particular they are bounded and Hölder continuous
+({name}`Real.exists_abs_iteratedDeriv_sigmoid_le`, {name}`Real.memHolder_iteratedDeriv_sigmoid`). -/
 theorem iteratedDeriv_succ_log_one_add_exp (n : ℕ) :
     iteratedDeriv (n + 1) (fun x => log (1 + exp x)) = iteratedDeriv n sigmoid := by
   rw [iteratedDeriv_succ', deriv_log_one_add_exp]
@@ -283,12 +301,12 @@ namespace TauCeti
 
 open Real
 
-/-- **Proportions of two weights under a bounded change.** Let weights `a` and `b` with positive
-sum be changed into `c` and `d` by factors in `[exp l, exp u]`. Then the proportion of the first
-weight changes by at most `tanh ((u - l) / 4)`:
-`|c / (c + d) - a / (a + b)| ≤ tanh ((u - l) / 4)`. For positive weights the proportion
-`a / (a + b)` is the sigmoid of the log-odds `log a - log b`, which the change moves by at most
-`u - l`. -/
+/-- *Proportions of two weights under a bounded change.* Let weights {lean}`a` and {lean}`b` with
+positive sum be changed into {lean}`c` and {lean}`d` by factors in {lean}`[exp l, exp u]`. Then the
+proportion of the first weight changes by at most {lean}`tanh ((u - l) / 4)`:
+{lean}`|c / (c + d) - a / (a + b)| ≤ tanh ((u - l) / 4)`. For positive weights the proportion
+$`a / (a + b)` is the sigmoid of the log-odds {lean}`log a - log b`, which the change moves by at
+most $`u - l`. -/
 theorem abs_div_add_sub_div_add_le_tanh {a b c d l u : ℝ} (hab : 0 < a + b)
     (hc : exp l * a ≤ c ∧ c ≤ exp u * a) (hd : exp l * b ≤ d ∧ d ≤ exp u * b) :
     |c / (c + d) - a / (a + b)| ≤ tanh ((u - l) / 4) := by
@@ -337,8 +355,8 @@ theorem abs_div_add_sub_div_add_le_tanh {a b c d l u : ℝ} (hab : 0 < a + b)
   refine div_le_div_of_nonneg_right ((abs_le.2 ⟨?_, ?_⟩)) (by norm_num) <;> linarith
 
 open scoped ENNReal in
-/-- The comparison `TauCeti.abs_div_add_sub_div_add_le_tanh` for weights in `ℝ≥0∞`, where a zero or
-infinite total weight makes both proportions `0`. -/
+/-- The comparison {name}`TauCeti.abs_div_add_sub_div_add_le_tanh` for weights in
+$`\mathbb{R}\ge0\infty`, where a zero or infinite total weight makes both proportions $`0`. -/
 theorem abs_toReal_div_add_sub_div_add_le_tanh {a b c d : ℝ≥0∞} {l u : ℝ} (hlu : l ≤ u)
     (hc : ENNReal.ofReal (exp l) * a ≤ c ∧ c ≤ ENNReal.ofReal (exp u) * a)
     (hd : ENNReal.ofReal (exp l) * b ≤ d ∧ d ≤ ENNReal.ofReal (exp u) * b) :
@@ -383,8 +401,8 @@ namespace unitInterval
 theorem coe_sigmoid (x : ℝ) : (sigmoid x : ℝ) = Real.sigmoid x :=
   rfl
 
-/-- The logit `log (r / (1 - r))` of a point `r` of the open unit interval is the height at which
-the sigmoid into the unit interval takes the value `r`. -/
+/-- The logit $`\log (r / (1 - r))` of a point {lean}`r` of the open unit interval is the height at
+which the sigmoid into the unit interval takes the value {lean}`r`. -/
 theorem sigmoid_log_div_one_sub {r : unitInterval} (h0 : 0 < (r : ℝ)) (h1 : (r : ℝ) < 1) :
     sigmoid (Real.log (r / (1 - r))) = r :=
   Subtype.ext <| by rw [coe_sigmoid, Real.sigmoid_log_div_one_sub h0 h1]
@@ -395,8 +413,8 @@ theorem eq_zero_or_eq_one_or_exists_sigmoid_eq (s : unitInterval) :
   rw [← Set.mem_range, range_sigmoid]
   exact Set.eq_endpoints_or_mem_Ioo_of_mem_Icc ⟨nonneg', le_one'⟩
 
-/-- A point of the unit interval is an end point or the reflection `1 - sigmoid s` of the value of
-the sigmoid at some real `s`. -/
+/-- A point of the unit interval is an end point or the reflection
+{forward_lean (ns := Real)}`1 - sigmoid s` of the value of the sigmoid at some real $`s`. -/
 theorem eq_zero_or_eq_one_or_exists_eq_symm_sigmoid (τ : I) :
     τ = 0 ∨ τ = 1 ∨ ∃ s, τ = σ (sigmoid s) := by
   rcases eq_or_ne τ 0 with rfl | h₀

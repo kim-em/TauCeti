@@ -13,34 +13,40 @@ import TauCeti.Algebra.Ring.QPochhammer.CyclicHypergeom
 import TauCeti.Algebra.Ring.QPochhammer.Order
 import TauCeti.Analysis.Complex.RootsOfUnity.NormOneSub
 import TauCeti.Analysis.SpecialFunctions.QPochhammer.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for finite Euler products near a root of unity
 
-Let `ζ` be a primitive `m`-th root of unity and let `x` be a real number in `[0, 1]`. The finite
-Euler product `(ζ x; ζ x)_n = ∏_{j = 1}^n (1 - ζ ^ j x ^ j)` is small only through its factors with
-`m ∣ j`. The main result compares it with a real product over blocks of length `m`:
+Let $`\zeta` be a primitive $`m`-th root of unity and let $`x` be a real number in $`[0, 1]`. The
+finite Euler product $`(\zeta x; \zeta x)_n = \prod_{j = 1}^n (1 - \zeta^j x^j)` is small only
+through its factors with $`m \mid j`. The main result compares it with a real product over blocks of
+length $`m`:
 
-`exp(-m²) / m ^ m * (x ^ m²; x ^ m²)_{⌊n / m⌋} ≤ ‖(ζ x; ζ x)_n‖`.
+$`\exp(-m^2) / m^m \cdot (x^{m^2}; x^{m^2})_{\lfloor n / m \rfloor} \le \|(\zeta x; \zeta x)_n\|`.
 
-The constant depends only on `m`. For `m = 1` and `m = 2` the same bound holds with the constant
-`1`. The bound of `TauCeti.qPochhammer_le_norm_of_norm_le` has the
-product `(x; x)_n` on the left side, which has about `m` times as many small factors.
+The constant depends only on $`m`. For $`m = 1` and $`m = 2` the same bound holds with the constant
+$`1`. The bound of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.QPochhammer.Bounds")}`TauCeti.qPochhammer_le_norm_of_norm_le`
+has the product $`(x; x)_n` on the left side, which has about $`m` times as many small factors.
 
-For the proof, let `u = x ^ (m k)` and `v = u x ^ m`. In the block `m k < j ≤ m (k + 1)`, replace
-each `x ^ j` by `v`. This gives the product `(ζ v; ζ)_m = 1 - v ^ m`. The norms of the factors
-change by at most `exp(m (u - v))`, because a factor `1 - z y` with `z ^ m = 1`, `z ≠ 1` and
-`y ≥ 0` has norm at least `1 / m`. The differences `u - v` of all blocks have a sum of at most `1`.
+For the proof, let $`u = x^{m k}` and $`v = u x^m`. In the block $`m k < j \le m (k + 1)`, replace
+each $`x^j` by $`v`. This gives the product $`(\zeta v; \zeta)_m = 1 - v^m`. The norms of the
+factors change by at most $`\exp(m(u - v))`, because a factor $`1 - z y` with $`z^m = 1`, $`z \ne 1`
+and $`y \ge 0` has norm at least $`1 / m`. The differences $`u - v` of all blocks have a sum of at
+most $`1`.
 
 ## Main results
 
-* `IsPrimitiveRoot.exp_neg_div_mul_qPochhammer_le_norm`: the lower bound for every `m`.
-* `IsPrimitiveRoot.qPochhammer_le_norm_of_le_two`: the lower bound with the constant `1` for
-  `m ≤ 2`.
+* {forward}`IsPrimitiveRoot.exp_neg_div_mul_qPochhammer_le_norm`: the lower bound for every $`m`.
+* {forward}`IsPrimitiveRoot.qPochhammer_le_norm_of_le_two`: the lower bound with the constant $`1`
+  for $`m \le 2`.
 
 ## References
 
-* S. Garoufalidis and D. Zagier, *Asymptotics of Nahm sums at roots of unity*, arXiv:1812.07690,
+* S. Garoufalidis and D. Zagier, _Asymptotics of Nahm sums at roots of unity_, arXiv:1812.07690,
   §4.1, the proof of Lemma 2.1.
 -/
 
@@ -52,12 +58,12 @@ namespace TauCeti
 
 variable {m : ℕ} {ζ : ℂ} {x : ℝ}
 
-/-- If `ζ ^ m = 1`, then the power of `ζ x` at a multiple of `m` is real. -/
+/-- If $`\zeta^m = 1`, then the power of $`\zeta x` at a multiple of {lean}`m` is real. -/
 private theorem mul_ofReal_pow_mul (hζ : ζ ^ m = 1) (k : ℕ) :
     (ζ * (x : ℂ)) ^ (m * k) = ((x ^ (m * k) : ℝ) : ℂ) := by
   simp [mul_pow, pow_mul ζ, hζ]
 
-/-- The lower bound for one block of `m` consecutive factors. -/
+/-- The lower bound for one block of {lean}`m` consecutive factors. -/
 private theorem one_sub_pow_le_norm_qPochhammer_mul_exp (hζ : IsPrimitiveRoot ζ m)
     (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) {u : ℝ} (hu₀ : 0 ≤ u) :
     1 - (u * x ^ m) ^ m ≤
@@ -127,9 +133,10 @@ private theorem qPochhammer_le_norm_qPochhammer_mul_exp (hζ : IsPrimitiveRoot �
     congr 2
     ring
 
-/-- **The block lower bound for finite Euler products.** Let `ζ` be a primitive `m`-th root of unity
-and `x ∈ [0, 1]`. Then `(ζ x; ζ x)_n` is bounded below by `(x ^ m²; x ^ m²)_{⌊n / m⌋}`, up to the
-constant `exp(-m²) / m ^ m`, which depends only on `m`. -/
+/-- *The block lower bound for finite Euler products.* Let {lean}`ζ` be a primitive {lean}`m`-th
+root of unity and $`x \in [0, 1]`. Then $`(\zeta x; \zeta x)_n` is bounded below by
+$`(x^{m^2}; x^{m^2})_{\lfloor n / m \rfloor}`, up to the constant $`\exp(-m^2) / m^m`, which depends
+only on {lean}`m`. -/
 theorem _root_.IsPrimitiveRoot.exp_neg_div_mul_qPochhammer_le_norm (hζ : IsPrimitiveRoot ζ m)
     (hm : m ≠ 0) (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (n : ℕ) :
     Real.exp (-m ^ 2) / m ^ m * qPochhammer (x ^ m ^ 2) (x ^ m ^ 2) (n / m) ≤
@@ -173,8 +180,8 @@ theorem _root_.IsPrimitiveRoot.exp_neg_div_mul_qPochhammer_le_norm (hζ : IsPrim
     _ = ‖qPochhammer (ζ * x) (ζ * x) n‖ := by
         rw [← norm_mul, ← mul_ofReal_pow_mul hζ.pow_eq_one, ← qPochhammer_add, Nat.div_add_mod]
 
-/-- The lower bound for `ζ = -1`. Two consecutive factors have the product
-`(1 + a) (1 - b) ≥ 1 - b ^ 2` with `a = x ^ (2 k + 1)` and `b = x ^ (2 k + 2)`. -/
+/-- The lower bound for $`\zeta = -1`. Two consecutive factors have the product
+$`(1 + a) (1 - b) \ge 1 - b^2` with $`a = x^{2 k + 1}` and $`b = x^{2 k + 2}`. -/
 private theorem qPochhammer_pow_four_le (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (n : ℕ) :
     qPochhammer (x ^ 4) (x ^ 4) (n / 2) ≤ qPochhammer (-x) (-x) n := by
   have hP (k : ℕ) : 0 ≤ qPochhammer (x ^ 4) (x ^ 4) k :=
@@ -207,8 +214,9 @@ private theorem qPochhammer_pow_four_le (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (n :
     exact (heven k).trans (le_mul_of_one_le_right ((hP k).trans (heven k))
       (le_add_of_nonneg_right (pow_nonneg hx₀ _)))
 
-/-- **The block lower bound for `m ≤ 2`.** For `ζ = 1` and for `ζ = -1`, the lower bound
-`(x ^ m²; x ^ m²)_{⌊n / m⌋} ≤ ‖(ζ x; ζ x)_n‖` holds with the constant `1`. -/
+/-- *The block lower bound for $`m \le 2`.* For $`\zeta = 1` and for $`\zeta = -1`, the lower bound
+$`(x^{m^2}; x^{m^2})_{\lfloor n / m \rfloor} \le \|(\zeta x; \zeta x)_n\|` holds with the constant
+$`1`. -/
 theorem _root_.IsPrimitiveRoot.qPochhammer_le_norm_of_le_two (hζ : IsPrimitiveRoot ζ m)
     (hm : m ≠ 0) (hm₂ : m ≤ 2) (hx₀ : 0 ≤ x) (hx₁ : x ≤ 1) (n : ℕ) :
     qPochhammer (x ^ m ^ 2) (x ^ m ^ 2) (n / m) ≤ ‖qPochhammer (ζ * x) (ζ * x) n‖ := by

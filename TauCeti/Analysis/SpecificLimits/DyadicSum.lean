@@ -10,126 +10,141 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Data.Int.Interval
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over dyadic scales
 
-For a base `b > 1` and an exponent `δ > 0`, the sum of `min (b ^ j u) ((b ^ j u) ^ (-δ))` over
-any finite set of integers `j` is at most `(1 - b⁻¹)⁻¹ + (1 - b ^ (-δ))⁻¹`, for every real `u`.
-For `u > 0`, the terms with `b ^ j u ≤ 1` are at most `b ^ j u`, a geometric series of ratio
-`b⁻¹` whose largest term is at most `1`, and the terms with `b ^ j u > 1` are `(b ^ j u) ^ (-δ)`,
-a geometric series of ratio `b ^ (-δ)` whose largest term is below `1`. For `u ≤ 0` every term is
-nonpositive.
+For a base $`b > 1` and an exponent $`\delta > 0`, the sum of $`\min (b^j u) ((b^j u)^{-\delta})`
+over any finite set of integers $`j` is at most $`(1 - b^{-1})^{-1} + (1 - b^{-\delta})^{-1}`, for
+every real $`u`. For $`u > 0`, the terms with $`b^j u \le 1` are at most $`b^j u`, a geometric
+series of ratio $`b^{-1}` whose largest term is at most $`1`, and the terms with $`b^j u > 1` are
+$`(b^j u)^{-\delta}`, a geometric series of ratio $`b^{-\delta}` whose largest term is below $`1`.
+For $`u \le 0` every term is nonpositive.
 
-With `b = 2` this is how per-scale estimates of the shape "at most `2 ^ j ‖h‖` for small scales and
-at most `(2 ^ j ‖h‖) ^ (-δ)` for large ones" are summed into a bound uniform in `h`, as in the
-verification of Hörmander's condition for the kernel of a Fourier multiplier cut into
+With $`b = 2` this is how per-scale estimates of the shape "at most $`2^j \|h\|` for small scales
+and at most $`(2^j \|h\|)^{-\delta}` for large ones" are summed into a bound uniform in $`h`, as in
+the verification of Hörmander's condition for the kernel of a Fourier multiplier cut into
 Littlewood–Paley pieces.
 
-Similarly, for `0 < α < 1`, a nonnegative sequence with `2^{jα} gⱼ ≤ a` and `2^{jα} gⱼ ≤ b 2^j d`
-sums to at most `C (a + b) d^α`: the second bound is the better one while `2^j d ≤ 1`, and the
-first beyond. Applied to the increments `gⱼ = |fⱼ(x) - fⱼ(y)|` at distance `d = |x - y|` of
-pieces with `‖fⱼ‖_∞ ≲ 2^{-jα}` and Lipschitz constants `≲ 2^{j(1-α)}`, this shows that `∑ⱼ fⱼ` is
-`α`-Hölder.
+Similarly, for $`0 < \alpha < 1`, a nonnegative sequence with $`2^{j\alpha} g_j \le a` and
+$`2^{j\alpha} g_j \le b 2^j d` sums to at most $`C (a + b) d^{\alpha}`: the second bound is the
+better one while $`2^j d \le 1`, and the first beyond. Applied to the increments
+$`g_j = |f_j(x) - f_j(y)|` at distance $`d = |x - y|` of pieces with
+$`\|f_j\|_\infty \lesssim 2^{-j\alpha}` and Lipschitz constants $`\lesssim 2^{j(1-\alpha)}`, this
+shows that $`\sum_j f_j` is $`\alpha`-Hölder.
 
-For `0 < s < t` the same bound sums `(2^j)^s (1 + 2^j r)^(-t)` over `j ∈ ℕ` to at most
-`C r^(-s)`, uniformly in `r > 0`: with `u = 2^j r`, the term is `r^(-s)` times
-`u^s (1 + u)^(-t) ≤ min (u^s) ((u^s)^(-(t - s)/s))`. These are the sums of the dyadic pieces of a
-kernel with the size `(2^j)^s` at scale `2^{-j}` and rapid decay beyond it, evaluated at
-distance `r`: they give the bound `C r^(-s)` of the whole kernel. For `r` bounded below by `ρ > 0`
-and `t > s` a natural number, the terms are moreover at most `ρ^(-t) (2^(s - t))^j`, a geometric
-sequence.
+For $`0 < s < t` the same bound sums $`(2^j)^s (1 + 2^j r)^{-t}` over $`j \in \mathbb{N}` to at most
+$`C r^{-s}`, uniformly in $`r > 0`: with $`u = 2^j r`, the term is $`r^{-s}` times
+$`u^s (1 + u)^{-t} \le \min (u^s) ((u^s)^{-(t - s)/s})`. These are the sums of the dyadic pieces of
+a kernel with the size $`(2^j)^s` at scale $`2^{-j}` and rapid decay beyond it, evaluated at
+distance $`r`: they give the bound $`C r^{-s}` of the whole kernel. For $`r` bounded below by
+$`\rho > 0` and $`t > s` a natural number, the terms are moreover at most
+$`\rho^{-t} (2^{s - t})^j`, a geometric sequence.
 
-When a series `∑ⱼ fⱼ` has terms bounded both by `D (2^j)^(s + 1) d` and by
-`C (2^j)^s (1 + 2^j r)^(-N)`, each term is at most the interpolation `A^δ B^(1 - δ)` of the two
-bounds `A` and `B`, for `0 ≤ δ ≤ 1`. The interpolated bounds are of the previous shape with
-exponents `s + δ` and `N (1 - δ)`, so the series sums to at most
-`E D^δ C^(1 - δ) d^δ r^(-(s + δ))` when `0 < s + δ < N (1 - δ)`. This is how increments of a
-kernel at distance `d`, cut into dyadic pieces, are bounded by `d^δ`.
+When a series $`\sum_j f_j` has terms bounded both by $`D (2^j)^{s + 1} d` and by
+$`C (2^j)^s (1 + 2^j r)^{-N}`, each term is at most the interpolation $`A^{\delta} B^{1 - \delta}`
+of the two bounds $`A` and $`B`, for $`0 \le \delta \le 1`. The interpolated bounds are of the
+previous shape with exponents $`s + \delta` and $`N (1 - \delta)`, so the series sums to at most
+$`E D^{\delta} C^{1 - \delta} d^{\delta} r^{-(s + \delta)}` when $`0 < s + \delta < N (1 - \delta)`.
+This is how increments of a kernel at distance $`d`, cut into dyadic pieces, are bounded by
+$`d^{\delta}`.
 
-If `2^{s tₖ} aₖ ≤ M` and `‖gₖ‖ ≤ C 2^{(s - 1) tₖ} aₖ` with exponents `tₖ ≥ k`, the terms
-`gₖ` are at most `C M 2^{-k}`, so in a complete group `∑ₖ gₖ` converges with norm at most
-`2 C M`. This is how the blocks of a Besov element of regularity `s` are summed after the
-Bessel potential `J^{s-1}`, which gains a factor `2^{-tₖ}` over the weights `2^{s tₖ}`.
+If $`2^{s t_k} a_k \le M` and $`\|g_k\| \le C 2^{(s - 1) t_k} a_k` with exponents $`t_k \ge k`, the
+terms $`g_k` are at most $`C M 2^{-k}`, so in a complete group $`\sum_k g_k` converges with norm at
+most $`2 C M`. This is how the blocks of a Besov element of regularity $`s` are summed after the
+Bessel potential $`J^{s-1}`, which gains a factor $`2^{-t_k}` over the weights $`2^{s t_k}`.
 
-For `Q ≥ 1`, at most `2Q + 1` dyadic scales `2^k` are comparable to a given `2^j` up to the factor
-`Q`, that is, satisfy `2^j ≤ Q 2^k` and `2^k ≤ Q 2^j`, and for these `2^{σ (j - k)} ≤ Q ^ |σ|`.
-These count and weigh the Littlewood–Paley pieces met by a translated piece.
+For $`Q \ge 1`, at most $`2Q + 1` dyadic scales $`2^k` are comparable to a given $`2^j` up to the
+factor $`Q`, that is, satisfy $`2^j \le Q 2^k` and $`2^k \le Q 2^j`, and for these
+$`2^{\sigma (j - k)} \le Q^{|\sigma|}`. These count and weigh the Littlewood–Paley pieces met by a
+translated piece.
 
-For `u > 0` and an integer `k`, the weights `2^{u(j-k)}` of the integers `j < k` sum to at most
-`1 / (2^u - 1)`: they form a geometric series of ratio `2^{-u}` starting at `2^{-u}`. This sums
+For $`u > 0` and an integer $`k`, the weights $`2^{u(j-k)}` of the integers $`j < k` sum to at most
+$`1 / (2^u - 1)`: they form a geometric series of ratio $`2^{-u}` starting at $`2^{-u}`. This sums
 lower-frequency contributions with a gain over the Littlewood–Paley decomposition.
 
-For `ε > 0`, the two-sided series `∑_{m ∈ ℤ} 2^{-ε |m|}` in `ℝ≥0∞` is finite, being the
-bilateral geometric series of ratio `2^{-ε}`. For `σ ≥ 1` the shifted sums
-`∑_{j ∈ ℤ} 2^{-ε |x - σ j|}` are at most `2^ε ∑_{m ∈ ℤ} 2^{-ε |m|}`, uniformly in `x`, since the
-points `σ j` are `1`-separated. These sum per-scale bounds over the dyadic time shells
-`|s - t| ≈ 2^j` in the endpoint Strichartz estimate.
+For $`\varepsilon > 0`, the two-sided series $`\sum_{m \in \mathbb{Z}} 2^{-\varepsilon |m|}` in
+$`\mathbb{R}\ge0\infty` is finite, being the bilateral geometric series of ratio
+$`2^{-\varepsilon}`. For $`\sigma \ge 1` the shifted sums
+$`\sum_{j \in \mathbb{Z}} 2^{-\varepsilon |x - \sigma j|}` are at most
+$`2^{\varepsilon} \sum_{m \in \mathbb{Z}} 2^{-\varepsilon |m|}`, uniformly in $`x`, since the points
+$`\sigma j` are $`1`-separated. These sum per-scale bounds over the dyadic time shells
+$`|s - t| \approx 2^j` in the endpoint Strichartz estimate.
 
-For a term `y ∈ ℝ≥0∞` with the dyadic weight `2^{lσ}`, shifting the index of the weight by each
-`d` in a finite set `S` and summing multiplies the weighted term by `∑_{d ∈ S} 2^{dσ}`. This
-collects the estimates of a block by its neighbouring blocks in the Littlewood–Paley
-decomposition.
-Underlying this, for `b > 0` the weight `(b^{j+k})^s` of a shifted index is the product
-`(b^j)^s (b^k)^s` in `ℝ≥0∞`.
-A series in `ℝ≥0∞` over `ℕ` is its first term plus the sum of its dyadic blocks
-`2^k ≤ n < 2^{k+1}`.
+For a term $`y \in \mathbb{R}\ge0\infty` with the dyadic weight $`2^{l\sigma}`, shifting the index
+of the weight by each $`d` in a finite set $`S` and summing multiplies the weighted term by
+$`\sum_{d \in S} 2^{d\sigma}`. This collects the estimates of a block by its neighbouring blocks in
+the Littlewood–Paley decomposition. Underlying this, for $`b > 0` the weight $`(b^{j+k})^s` of a
+shifted index is the product $`(b^j)^s (b^k)^s` in $`\mathbb{R}\ge0\infty`. A series in
+$`\mathbb{R}\ge0\infty` over $`\mathbb{N}` is its first term plus the sum of its dyadic blocks
+$`2^k \le n < 2^{k+1}`.
 
-Finally, for a base `b > 1`, a function `R` antitone on `(0, ∞)` is bounded by step functions
-built from its values at the left endpoints of the scales `b ^ n s`: on `(0, s]` by the values
-`R (b⁻¹ ^ (n + 1) s)` on `(b⁻¹ ^ (n + 1) s, b⁻¹ ^ n s]`, and on `[s, ∞)` by the values `R (b ^ n s)`
-on `[b ^ n s, b ^ (n + 1) s)`. Taking `Lᵖ` norms of these step functions bounds that of `R` by
-dyadic series.
+Finally, for a base $`b > 1`, a function $`R` antitone on $`(0, \infty)` is bounded by step
+functions built from its values at the left endpoints of the scales $`b^n s`: on $`(0, s]` by the
+values $`R ({b^{-1}}^{n + 1} s)` on $`({b^{-1}}^{n + 1} s, {b^{-1}}^n s]`, and on $`[s, \infty)` by
+the values $`R(b^n s)` on $`[b^n s, b^{n + 1} s)`. Taking $`L^p` norms of these step functions
+bounds that of $`R` by dyadic series.
 
 ## Main declarations
 
-* `TauCeti.sum_min_zpow_mul_rpow_neg_le`: the uniform bound over any finite set of scales.
-* `TauCeti.exists_tsum_rpow_mul_one_add_rpow_neg_le`: for `0 < s < t`,
-  `∑ⱼ (2^j)^s (1 + 2^j r)^(-t) ≤ C r^(-s)` for every `r > 0`.
-* `TauCeti.exists_tsum_le_mul_rpow_of_rpow_mul_le`: for `0 < α < 1`, a nonnegative sequence with
-  `2^{jα} gⱼ ≤ a` and `2^{jα} gⱼ ≤ b 2^j d` sums to at most `C (a + b) d^α`.
-* `TauCeti.rpow_mul_one_add_rpow_neg_le`: `(2^j)^s (1 + 2^j r)^(-N) ≤ ρ^(-N) (2^(s - N))^j` for
-  `r ≥ ρ > 0`.
-* `TauCeti.exists_norm_le_of_hasSum_of_le_of_le`: a series whose terms are bounded by
-  `D (2^j)^(s + 1) d` and by `C (2^j)^s (1 + 2^j r)^(-N)` sums to at most
-  `E D^δ C^(1 - δ) d^δ r^(-(s + δ))`.
-* `TauCeti.exists_hasSum_and_norm_le_of_two_rpow_mul_le`: if `2^{s tₖ} aₖ ≤ M` and
-  `‖gₖ‖ ≤ C 2^{(s - 1) tₖ} aₖ` with `tₖ ≥ k`, then `∑ₖ gₖ` converges with norm at most `2 C M`.
-* `TauCeti.card_filter_two_pow_le_mul_two_pow_le`: for `Q ≥ 1`, at most `2Q + 1` indices `k` have
-  `2^j ≤ Q 2^k` and `2^k ≤ Q 2^j`, and for these `2^{σ (j - k)} ≤ Q ^ |σ|`
-  (`TauCeti.two_rpow_mul_sub_le_rpow_abs`).
-* `TauCeti.sum_ite_two_rpow_le`: `∑_{j ∈ F, j < k} 2^{u(j-k)} ≤ 1 / (2^u - 1)` for `u > 0`.
-* `TauCeti.summable_two_rpow_neg_mul_abs`: `m ↦ 2^{-r|m|}` is summable over `ℤ` for `r > 0`.
-* `TauCeti.tsum_two_rpow_neg_mul_abs_ne_top`, `TauCeti.tsum_two_rpow_neg_mul_abs_sub_le`: the
-  two-sided series `∑_{m ∈ ℤ} 2^{-ε |m|}` is finite and bounds its shifts by `σ`-separated points.
-* `TauCeti.tsum_two_rpow_neg_mul_abs_natCast_sub_le`: the weights `2^{-c |k - j|}` of the natural
-  numbers `j` sum to at most `∑_{m ∈ ℤ} 2^{-c |m|}`, for every `k`.
-* `TauCeti.ofReal_zpow_add_rpow`: the weight `(b^{j+k})^s` is the product of `(b^j)^s` and
-  `(b^k)^s`.
-* `TauCeti.sum_ofReal_two_zpow_add_rpow_mul`: shifting the dyadic weight `2^{lσ}` of a term by
-  each element of a finite set `S` and summing multiplies it by `∑_{d ∈ S} 2^{dσ}`.
-* `TauCeti.tsum_ofReal_two_zpow_rpow_mul_le_of_eq_zero`: a dyadically weighted series whose terms
-  vanish outside a window `j - L < k < j + L` is at most `(∑_{-L < d < L} 2^{dσ}) 2^{jσ}` times a
-  bound on its terms.
-* `TauCeti.sum_range_sub_le_tsum`: a sum over the truncation `-N ≤ k < N` of `ℤ` is at most the
-  sum over all of `ℤ`.
-* `TauCeti.tsum_eq_add_tsum_sum_Ico_two_pow`: a series over `ℕ` is its first term plus the sum
-  of its dyadic blocks `[2^k, 2^{k+1})`.
-* `TauCeti.two_rpow_mul_norm_sum_Ico_le`: the weighted window-sum estimate
-  `2^{ks} ‖∑_{k - L ≤ j < k + L} gⱼ‖ ≤ max C 0 2^{|s| L} ∑_{k - L ≤ j < k + L} 2^{js} ‖xⱼ‖` when
-  `‖gⱼ‖ ≤ C ‖xⱼ‖`.
-* `TauCeti.norm_sum_Ico_le_of_norm_le_mul_rpow`: the window-sum estimate
-  `‖∑_{k - L ≤ j < k + L} gⱼ‖ ≤ 2L 2^{|s| L} 2^{ks} C` over `ℤ` when `‖gⱼ‖ ≤ C 2^{js}`.
-* `TauCeti.two_rpow_mul_norm_tsum_le`: the weighted tail-sum estimate
-  `2^{ks} ‖∑ⱼ gⱼ‖ ≤ K 2^{|s| N} ∑_{k - N ≤ j < k + N} aⱼ + K ∑_{d ≥ 0} (2^{-s})^d a_{d + k}` when
-  `gⱼ = 0` for `j + N ≤ k`, `‖gⱼ‖ ≤ K xⱼ`, and `2^{js} xⱼ ≤ aⱼ`.
-* `AntitoneOn.le_tsum_indicator_Ioc`, `AntitoneOn.le_tsum_indicator_Ico`: a function antitone on
-  `(0, ∞)` is bounded on `(0, s]` and on `[s, ∞)` by its values at the left endpoints of the
-  intervals between consecutive scales `b ^ n s`.
+* {forward}`TauCeti.sum_min_zpow_mul_rpow_neg_le`: the uniform bound over any finite set of scales.
+* {forward}`TauCeti.exists_tsum_rpow_mul_one_add_rpow_neg_le`: for $`0 < s < t`,
+  $`\sum_j (2^j)^s (1 + 2^j r)^{-t} \le C r^{-s}` for every $`r > 0`.
+* {forward}`TauCeti.exists_tsum_le_mul_rpow_of_rpow_mul_le`: for $`0 < \alpha < 1`, a nonnegative
+  sequence with $`2^{j\alpha} g_j \le a` and $`2^{j\alpha} g_j \le b 2^j d` sums to at most
+  $`C (a + b) d^{\alpha}`.
+* {forward}`TauCeti.rpow_mul_one_add_rpow_neg_le`:
+  $`(2^j)^s (1 + 2^j r)^{-N} \le \rho^{-N} (2^{s - N})^j` for $`r \ge \rho > 0`.
+* {forward}`TauCeti.exists_norm_le_of_hasSum_of_le_of_le`: a series whose terms are bounded by
+  $`D (2^j)^{s + 1} d` and by $`C (2^j)^s (1 + 2^j r)^{-N}` sums to at most
+  $`E D^{\delta} C^{1 - \delta} d^{\delta} r^{-(s + \delta)}`.
+* {forward}`TauCeti.exists_hasSum_and_norm_le_of_two_rpow_mul_le`: if $`2^{s t_k} a_k \le M` and
+  $`\|g_k\| \le C 2^{(s - 1) t_k} a_k` with $`t_k \ge k`, then $`\sum_k g_k` converges with norm at
+  most $`2 C M`.
+* {forward}`TauCeti.card_filter_two_pow_le_mul_two_pow_le`: for $`Q \ge 1`, at most $`2Q + 1`
+  indices $`k` have $`2^j \le Q 2^k` and $`2^k \le Q 2^j`, and for these
+  $`2^{\sigma (j - k)} \le Q^{|\sigma|}` ({forward}`TauCeti.two_rpow_mul_sub_le_rpow_abs`).
+* {forward}`TauCeti.sum_ite_two_rpow_le`: $`\sum_{j \in F, j < k} 2^{u(j-k)} \le 1 / (2^u - 1)` for
+  $`u > 0`.
+* {forward}`TauCeti.summable_two_rpow_neg_mul_abs`: $`m \mapsto 2^{-r|m|}` is summable over
+  $`\mathbb{Z}` for $`r > 0`.
+* {forward}`TauCeti.tsum_two_rpow_neg_mul_abs_ne_top`,
+  {forward}`TauCeti.tsum_two_rpow_neg_mul_abs_sub_le`: the two-sided series
+  $`\sum_{m \in \mathbb{Z}} 2^{-\varepsilon |m|}` is finite and bounds its shifts by
+  $`\sigma`-separated points.
+* {forward}`TauCeti.tsum_two_rpow_neg_mul_abs_natCast_sub_le`: the weights $`2^{-c |k - j|}` of the
+  natural numbers $`j` sum to at most $`\sum_{m \in \mathbb{Z}} 2^{-c |m|}`, for every $`k`.
+* {forward}`TauCeti.ofReal_zpow_add_rpow`: the weight $`(b^{j+k})^s` is the product of $`(b^j)^s`
+  and $`(b^k)^s`.
+* {forward}`TauCeti.sum_ofReal_two_zpow_add_rpow_mul`: shifting the dyadic weight $`2^{l\sigma}` of
+  a term by each element of a finite set $`S` and summing multiplies it by
+  $`\sum_{d \in S} 2^{d\sigma}`.
+* {forward}`TauCeti.tsum_ofReal_two_zpow_rpow_mul_le_of_eq_zero`: a dyadically weighted series whose
+  terms vanish outside a window $`j - L < k < j + L` is at most
+  $`(\sum_{-L < d < L} 2^{d\sigma}) 2^{j\sigma}` times a bound on its terms.
+* {forward}`TauCeti.sum_range_sub_le_tsum`: a sum over the truncation $`-N \le k < N` of
+  $`\mathbb{Z}` is at most the sum over all of $`\mathbb{Z}`.
+* {forward}`TauCeti.tsum_eq_add_tsum_sum_Ico_two_pow`: a series over $`\mathbb{N}` is its first term
+  plus the sum of its dyadic blocks $`[2^k, 2^{k+1})`.
+* {forward}`TauCeti.two_rpow_mul_norm_sum_Ico_le`: the weighted window-sum estimate
+  $`2^{ks} \|\sum_{k - L \le j < k + L} g_j\| \le \max C 0 2^{|s| L} \sum_{k - L \le j < k + L} 2^{js} \|x_j\|`
+  when $`\|g_j\| \le C \|x_j\|`.
+* {forward}`TauCeti.norm_sum_Ico_le_of_norm_le_mul_rpow`: the window-sum estimate
+  $`\|\sum_{k - L \le j < k + L} g_j\| \le 2L 2^{|s| L} 2^{ks} C` over $`\mathbb{Z}` when
+  $`\|g_j\| \le C 2^{js}`.
+* {forward}`TauCeti.two_rpow_mul_norm_tsum_le`: the weighted tail-sum estimate
+  $`2^{ks} \|\sum_j g_j\| \le K 2^{|s| N} \sum_{k - N \le j < k + N} a_j + K \sum_{d \ge 0} (2^{-s})^d a_{d + k}`
+  when $`g_j = 0` for $`j + N \le k`, $`\|g_j\| \le K x_j`, and $`2^{js} x_j \le a_j`.
+* {forward}`AntitoneOn.le_tsum_indicator_Ioc`, {forward}`AntitoneOn.le_tsum_indicator_Ico`: a
+  function antitone on $`(0, \infty)` is bounded on $`(0, s]` and on $`[s, \infty)` by its values at
+  the left endpoints of the intervals between consecutive scales $`b^n s`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., proof of Theorem 6.2.7.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., proof of Theorem 6.2.7.
 -/
 
 public section
@@ -138,9 +153,9 @@ namespace TauCeti
 
 open Finset
 
-/-- For `b > 1` and `δ > 0`, summing `min (b ^ j u) ((b ^ j u) ^ (-δ))` over any finite set of
-integers `j` gives at most `(1 - b⁻¹)⁻¹ + (1 - b ^ (-δ))⁻¹`, independently of `u`. For `b = 2` the
-first summand is `2`. -/
+/-- For $`b > 1` and $`\delta > 0`, summing $`\min (b^j u) ((b^j u)^{-\delta})` over any finite set
+of integers $`j` gives at most $`(1 - b^{-1})^{-1} + (1 - b^{-\delta})^{-1}`, independently of
+{lean}`u`. For $`b = 2` the first summand is $`2`. -/
 theorem sum_min_zpow_mul_rpow_neg_le {b δ : ℝ} (hb : 1 < b) (hδ : 0 < δ) (u : ℝ) (s : Finset ℤ) :
     ∑ j ∈ s, min (b ^ j * u) ((b ^ j * u) ^ (-δ)) ≤ (1 - b⁻¹)⁻¹ + (1 - b ^ (-δ))⁻¹ := by
   have hb0 : 0 < b := zero_lt_one.trans hb
@@ -181,9 +196,9 @@ theorem sum_min_zpow_mul_rpow_neg_le {b δ : ℝ} (hb : 1 < b) (hδ : 0 < δ) (u
     _ ≤ (1 - q)⁻¹ + (1 - b⁻¹)⁻¹ := sum_le_hasSum _ (fun i _ ↦ by positivity) hf
     _ = (1 - b⁻¹)⁻¹ + (1 - q)⁻¹ := add_comm _ _
 
-/-- With `u = 2^j r`, the term `(2^j)^s (1 + 2^j r)^(-t)` is `r^(-s)` times
-`u^s (1 + u)^(-t) ≤ min (u^s) ((u^s)^(-δ))`, where `u^s = b^j r^s` for `b = 2^s` and
-`δ = (t - s) / s`. -/
+/-- With $`u = 2^j r`, the term $`(2^j)^s (1 + 2^j r)^{-t}` is $`r^{-s}` times
+$`u^s (1 + u)^{-t} \le \min (u^s) ((u^s)^{-\delta})`, where $`u^s = b^j r^s` for $`b = 2^s` and
+$`\delta = (t - s) / s`. -/
 private theorem rpow_mul_one_add_rpow_neg_le_mul_min {s t r : ℝ} (hs : 0 < s) (hst : s < t)
     (hr : 0 < r) (j : ℕ) :
     ((2 : ℝ) ^ j) ^ s * (1 + 2 ^ j * r) ^ (-t) ≤ r ^ (-s) *
@@ -209,9 +224,9 @@ private theorem rpow_mul_one_add_rpow_neg_le_mul_min {s t r : ℝ} (hs : 0 < s) 
       (Real.rpow_le_rpow_of_nonpos hu (le_add_of_nonneg_left zero_le_one) (by linarith))
       (by positivity)
 
-/-- **Dyadic sums with polynomial decay.** For `0 < s < t` there is `C ≥ 0` such that for every
-`r > 0` the series `∑ⱼ (2^j)^s (1 + 2^j r)^(-t)` over `j ∈ ℕ` converges, with sum at most
-`C r^(-s)`. -/
+/-- *Dyadic sums with polynomial decay.* For $`0 < s < t` there is $`C \ge 0` such that for every
+$`r > 0` the series $`\sum_j (2^j)^s (1 + 2^j r)^{-t}` over $`j \in \mathbb{N}` converges, with sum
+at most $`C r^{-s}`. -/
 theorem exists_tsum_rpow_mul_one_add_rpow_neg_le {s t : ℝ} (hs : 0 < s) (hst : s < t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ r : ℝ, 0 < r →
       Summable (fun j : ℕ ↦ ((2 : ℝ) ^ j) ^ s * (1 + 2 ^ j * r) ^ (-t)) ∧
@@ -244,9 +259,9 @@ theorem exists_tsum_rpow_mul_one_add_rpow_neg_le {s t : ℝ} (hs : 0 < s) (hst :
       _ = C * r ^ (-s) := mul_comm _ _
   exact ⟨summable_of_sum_range_le hf0 hsum, Real.tsum_le_of_sum_range_le hf0 hsum⟩
 
-/-- **Summing two dyadic bounds.** For `0 < α < 1` there is `C ≥ 0` such that every nonnegative
-sequence with `2^{jα} gⱼ ≤ a` and `2^{jα} gⱼ ≤ b 2^j d` for all `j`, where `a, b, d ≥ 0`, is
-summable with `∑ⱼ gⱼ ≤ C (a + b) d^α`. -/
+/-- *Summing two dyadic bounds.* For $`0 < \alpha < 1` there is $`C \ge 0` such that every
+nonnegative sequence with $`2^{j\alpha} g_j \le a` and $`2^{j\alpha} g_j \le b 2^j d` for all $`j`,
+where $`a, b, d \ge 0`, is summable with $`\sum_j g_j \le C (a + b) d^{\alpha}`. -/
 theorem exists_tsum_le_mul_rpow_of_rpow_mul_le {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (g : ℕ → ℝ) {a b d : ℝ}, 0 ≤ a → 0 ≤ b → 0 ≤ d → (∀ j, 0 ≤ g j) →
       (∀ j : ℕ, 2 ^ (α * j) * g j ≤ a) → (∀ j : ℕ, 2 ^ (α * j) * g j ≤ b * 2 ^ j * d) →
@@ -350,8 +365,8 @@ theorem exists_tsum_le_mul_rpow_of_rpow_mul_le {α : ℝ} (hα0 : 0 < α) (hα1 
   have : 0 ≤ d ^ α := by positivity
   nlinarith [mul_nonneg ha0 hC₂, mul_nonneg hb0 hC₁]
 
-/-- For `r ≥ ρ > 0`, the term `(2^j)^s (1 + 2^j r)^(-N)` is at most `ρ^(-N) q^j` with
-`q = 2^(s - N)`: a geometric sequence, of ratio `q < 1` when `s < N`. -/
+/-- For $`r \ge \rho > 0`, the term $`(2^j)^s (1 + 2^j r)^{-N}` is at most $`\rho^{-N} q^j` with
+$`q = 2^{s - N}`: a geometric sequence, of ratio $`q < 1` when $`s < N`. -/
 theorem rpow_mul_one_add_rpow_neg_le {s ρ r : ℝ} {N : ℕ} (hρ : 0 < ρ) (hr : ρ ≤ r) (j : ℕ) :
     ((2 : ℝ) ^ j) ^ s * (1 + 2 ^ j * r) ^ (-(N : ℝ)) ≤
       ρ ^ (-(N : ℝ)) * ((2 : ℝ) ^ (s - N)) ^ j := by
@@ -367,10 +382,11 @@ theorem rpow_mul_one_add_rpow_neg_le {s ρ r : ℝ} {N : ℕ} (hρ : 0 < ρ) (hr
     _ = ρ ^ (-(N : ℝ)) * ((2 : ℝ) ^ (s - N)) ^ j := by
         rw [← sub_eq_add_neg, Real.rpow_pow_comm zero_le_two]
 
-/-- **Summing interpolated dyadic bounds.** For `0 < δ < 1` and `0 < s + δ < N (1 - δ)` there is
-`E ≥ 0` such that, if `L = ∑ⱼ fⱼ` in a normed group with `‖fⱼ‖ ≤ D (2^j)^(s + 1) d` and
-`‖fⱼ‖ ≤ C (2^j)^s (1 + 2^j r)^(-N)` for all `j`, where `C, D, d ≥ 0` and `r > 0`, then
-`‖L‖ ≤ E D^δ C^(1 - δ) d^δ r^(-(s + δ))`. -/
+/-- *Summing interpolated dyadic bounds.* For $`0 < \delta < 1` and
+$`0 < s + \delta < N (1 - \delta)` there is $`E \ge 0` such that, if $`L = \sum_j f_j` in a normed
+group with $`\|f_j\| \le D (2^j)^{s + 1} d` and $`\|f_j\| \le C (2^j)^s (1 + 2^j r)^{-N}` for all
+$`j`, where $`C, D, d \ge 0` and $`r > 0`, then
+$`\|L\| \le E D^{\delta} C^{1 - \delta} d^{\delta} r^{-(s + \delta)}`. -/
 theorem exists_norm_le_of_hasSum_of_le_of_le {s δ : ℝ} {N : ℕ} (hsδ : 0 < s + δ)
     (hδ0 : 0 < δ) (hδ1 : δ < 1) (hN : s + δ < N * (1 - δ)) :
     ∃ E, 0 ≤ E ∧ ∀ {F : Type*} [NormedAddCommGroup F] {f : ℕ → F} {L : F} {C D d r : ℝ},
@@ -400,11 +416,12 @@ theorem exists_norm_le_of_hasSum_of_le_of_le {s δ : ℝ} {N : ℕ} (hsδ : 0 < 
     _ ≤ c * (E * r ^ (-(s + δ))) := mul_le_mul_of_nonneg_left hle (by positivity)
     _ = E * D ^ δ * C ^ (1 - δ) * d ^ δ * r ^ (-(s + δ)) := by ring
 
-/-- **Summing blocks with a dyadic gain.** In a complete seminormed group, let `C ≥ 0` and let
-the exponents satisfy `tₖ ≥ k`. If `2^{s tₖ} aₖ ≤ M` and `‖gₖ‖ ≤ C 2^{(s - 1) tₖ} aₖ` for all
-`k`, then each `‖gₖ‖` is at most `C M 2^{-k}`, so `∑ₖ gₖ` converges to some `w` with
-`‖w‖ ≤ 2 C M`. This sums the Littlewood–Paley blocks of a Besov element of regularity `s` after
-the Bessel potential `J^{s-1}`, which gains a factor `2^{-tₖ}` over the weights `2^{s tₖ}`. -/
+/-- *Summing blocks with a dyadic gain.* In a complete seminormed group, let $`C \ge 0` and let the
+exponents satisfy $`t_k \ge k`. If $`2^{s t_k} a_k \le M` and $`\|g_k\| \le C 2^{(s - 1) t_k} a_k`
+for all $`k`, then each $`\|g_k\|` is at most $`C M 2^{-k}`, so $`\sum_k g_k` converges to some $`w`
+with $`\|w\| \le 2 C M`. This sums the Littlewood–Paley blocks of a Besov element of regularity
+{lean}`s` after the Bessel potential $`J^{s-1}`, which gains a factor $`2^{-t_k}` over the weights
+$`2^{s t_k}`. -/
 theorem exists_hasSum_and_norm_le_of_two_rpow_mul_le {X : Type*} [SeminormedAddCommGroup X]
     [CompleteSpace X] {g : ℕ → X} {a t : ℕ → ℝ} {s C M : ℝ} (hC : 0 ≤ C)
     (ht : ∀ k : ℕ, (k : ℝ) ≤ t k) (ha : ∀ k, 2 ^ (s * t k) * a k ≤ M)
@@ -428,8 +445,8 @@ theorem exists_hasSum_and_norm_le_of_two_rpow_mul_le {X : Type*} [SeminormedAddC
   obtain ⟨w, hw⟩ := hgeom.summable.of_norm_bounded hterm
   exact ⟨w, hw, (hw.norm_le_of_bounded hgeom hterm).trans_eq (by ring)⟩
 
-/-- **Counting comparable dyadic scales.** If `Q ≥ 1`, at most `2Q + 1` indices `k` satisfy both
-`2^j ≤ Q 2^k` and `2^k ≤ Q 2^j`. -/
+/-- *Counting comparable dyadic scales.* If $`Q \ge 1`, at most $`2Q + 1` indices $`k` satisfy both
+$`2^j \le Q 2^k` and $`2^k \le Q 2^j`. -/
 theorem card_filter_two_pow_le_mul_two_pow_le (s : Finset ℕ) (j : ℕ) {Q : ℝ} (hQ : 1 ≤ Q) :
     ((s.filter fun k ↦ (2 : ℝ) ^ j ≤ Q * 2 ^ k ∧ (2 : ℝ) ^ k ≤ Q * 2 ^ j).card : ℝ) ≤
       2 * Q + 1 := by
@@ -455,7 +472,8 @@ theorem card_filter_two_pow_le_mul_two_pow_le (s : Finset ℕ) (j : ℕ) {Q : �
         exact_mod_cast (by omega : j + d + 1 - (j - d) ≤ 2 * d + 1)
     _ ≤ 2 * Q + 1 := by gcongr; exact Nat.floor_le (by linarith)
 
-/-- If `2^j ≤ Q 2^k` and `2^k ≤ Q 2^j`, then `2^{σ (j - k)} ≤ Q ^ |σ|` for every real `σ`. -/
+/-- If $`2^j \le Q 2^k` and $`2^k \le Q 2^j`, then $`2^{\sigma (j - k)} \le Q^{|\sigma|}` for every
+real {lean}`σ`. -/
 theorem two_rpow_mul_sub_le_rpow_abs {j k : ℕ} {Q : ℝ} (h₁ : (2 : ℝ) ^ j ≤ Q * 2 ^ k)
     (h₂ : (2 : ℝ) ^ k ≤ Q * 2 ^ j) (σ : ℝ) :
     (2 : ℝ) ^ (σ * ((j : ℝ) - k)) ≤ Q ^ |σ| := by
@@ -469,9 +487,9 @@ theorem two_rpow_mul_sub_le_rpow_abs {j k : ℕ} {Q : ℝ} (h₁ : (2 : ℝ) ^ j
       Real.rpow_mul zero_le_two]
     exact Real.rpow_le_rpow (by positivity) (hle h₂) (by linarith)
 
-/-- For `u > 0`, the weights `2^{u(j-k)}` of the indices `j < k` in any finite set of integers sum
-to at most `1 / (2^u - 1)`, the sum of the geometric series of ratio `2^{-u}` without its first
-term. -/
+/-- For $`u > 0`, the weights $`2^{u(j-k)}` of the indices $`j < k` in any finite set of integers
+sum to at most $`1 / (2^u - 1)`, the sum of the geometric series of ratio $`2^{-u}` without its
+first term. -/
 theorem sum_ite_two_rpow_le {u : ℝ} (hu : 0 < u) (F : Finset ℤ) (k : ℤ) :
     ∑ j ∈ F, (if j < k then (2 : ℝ) ^ (u * (j - k : ℝ)) else 0) ≤ 1 / (2 ^ u - 1) := by
   set q : ℝ := (2 : ℝ) ^ (-u)
@@ -504,16 +522,16 @@ theorem sum_ite_two_rpow_le {u : ℝ} (hu : 0 < u) (F : Finset ℤ) (k : ℤ) :
 
 open scoped ENNReal NNReal
 
-/-- `m ↦ 2^{-r|m|}` is summable over `ℤ` for `r > 0`: it is the bilateral geometric series of ratio
-`2^{-r} < 1`. -/
+/-- $`m \mapsto 2^{-r|m|}` is summable over $`\mathbb{Z}` for $`r > 0`: it is the bilateral
+geometric series of ratio $`2^{-r} < 1`. -/
 theorem summable_two_rpow_neg_mul_abs {r : ℝ} (hr : 0 < r) :
     Summable fun m : ℤ ↦ (2 : ℝ) ^ (-r * |(m : ℝ)|) := by
   refine (summable_pow_natAbs (r := (2 : ℝ) ^ (-r)) (by positivity)
     (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith))).congr fun m ↦ ?_
   rw [← Real.rpow_natCast, ← Real.rpow_mul zero_le_two, Nat.cast_natAbs, Int.cast_abs]
 
-/-- `∑_{m ∈ ℤ} 2^{-ε |m|}` is finite for `ε > 0`: it is the bilateral geometric series of ratio
-`2^{-ε} < 1`. -/
+/-- $`\sum_{m \in \mathbb{Z}} 2^{-\varepsilon |m|}` is finite for $`\varepsilon > 0`: it is the
+bilateral geometric series of ratio $`2^{-\varepsilon} < 1`. -/
 theorem tsum_two_rpow_neg_mul_abs_ne_top {ε : ℝ} (hε : 0 < ε) :
     ∑' m : ℤ, (2 : ℝ≥0∞) ^ (-(ε * |(m : ℝ)|)) ≠ ∞ := by
   have hterm (m : ℤ) :
@@ -523,8 +541,9 @@ theorem tsum_two_rpow_neg_mul_abs_ne_top {ε : ℝ} (hε : 0 < ε) :
     (summable_two_rpow_neg_mul_abs hε)]
   exact ENNReal.ofReal_ne_top
 
-/-- The weights `j ↦ 2^{-c|k - j|}` over `ℕ` sum to at most the bilateral geometric series
-`∑_{m ∈ ℤ} 2^{-c|m|}`, for every `k`: the map `j ↦ j - k` embeds `ℕ` into `ℤ`. -/
+/-- The weights $`j \mapsto 2^{-c|k - j|}` over $`\mathbb{N}` sum to at most the bilateral geometric
+series $`\sum_{m \in \mathbb{Z}} 2^{-c|m|}`, for every {lean}`k`: the map $`j \mapsto j - k` embeds
+$`\mathbb{N}` into $`\mathbb{Z}`. -/
 theorem tsum_two_rpow_neg_mul_abs_natCast_sub_le (c : ℝ) (k : ℕ) :
     ∑' j : ℕ, (2 : ℝ≥0∞) ^ (-(c * |(k : ℝ) - j|)) ≤
       ∑' m : ℤ, (2 : ℝ≥0∞) ^ (-(c * |(m : ℝ)|)) := by
@@ -534,8 +553,10 @@ theorem tsum_two_rpow_neg_mul_abs_natCast_sub_le (c : ℝ) (k : ℕ) :
   push_cast
   rw [abs_sub_comm]
 
-/-- For `σ ≥ 1` and `ε > 0`, `∑_{j ∈ ℤ} 2^{-ε |x - σ j|}` is bounded uniformly in `x`: the points
-`σ j` are `1`-separated, so the sum is at most `2^ε ∑_{m ∈ ℤ} 2^{-ε |m|}`. -/
+/-- For $`\sigma \ge 1` and $`\varepsilon > 0`,
+$`\sum_{j \in \mathbb{Z}} 2^{-\varepsilon |x - \sigma j|}` is bounded uniformly in {lean}`x`: the
+points $`\sigma j` are $`1`-separated, so the sum is at most
+$`2^{\varepsilon} \sum_{m \in \mathbb{Z}} 2^{-\varepsilon |m|}`. -/
 theorem tsum_two_rpow_neg_mul_abs_sub_le {σ ε : ℝ} (hσ : 1 ≤ σ) (hε : 0 < ε) (x : ℝ) :
     ∑' j : ℤ, (2 : ℝ≥0∞) ^ (-(ε * |x - σ * j|)) ≤
       2 ^ ε * ∑' m : ℤ, (2 : ℝ≥0∞) ^ (-(ε * |(m : ℝ)|)) := by
@@ -563,16 +584,17 @@ theorem tsum_two_rpow_neg_mul_abs_sub_le {σ ε : ℝ} (hσ : 1 ≤ σ) (hε : 0
         congr 1
         exact (Equiv.subRight n).tsum_eq fun m : ℤ ↦ (2 : ℝ≥0∞) ^ (-(ε * |(m : ℝ)|))
 
-/-- **Splitting a shifted weight.** For `b > 0`, the weight `(b^{j+k})^s` of the index `j + k` is
-the product of the weights `(b^j)^s` and `(b^k)^s`. -/
+/-- *Splitting a shifted weight.* For $`b > 0`, the weight $`(b^{j+k})^s` of the index $`j + k` is
+the product of the weights $`(b^j)^s` and $`(b^k)^s`. -/
 theorem ofReal_zpow_add_rpow {b : ℝ} (hb : 0 < b) (s : ℝ) (j k : ℤ) :
     ENNReal.ofReal ((b ^ (j + k)) ^ s) =
       ENNReal.ofReal ((b ^ j) ^ s) * ENNReal.ofReal ((b ^ k) ^ s) := by
   rw [zpow_add₀ hb.ne', Real.mul_rpow (by positivity) (by positivity),
     ENNReal.ofReal_mul (by positivity)]
 
-/-- **Shifting a dyadic weight.** Shifting the index of the weight `2^{lσ}` of a term `y` by `d`
-costs the factor `2^{dσ}`: `∑_{d ∈ S} 2^{(d + l)σ} y = (∑_{d ∈ S} 2^{dσ}) 2^{lσ} y`. -/
+/-- *Shifting a dyadic weight.* Shifting the index of the weight $`2^{l\sigma}` of a term {lean}`y`
+by $`d` costs the factor $`2^{d\sigma}`:
+$`\sum_{d \in S} 2^{(d + l)\sigma} y = (\sum_{d \in S} 2^{d\sigma}) 2^{l\sigma} y`. -/
 theorem sum_ofReal_two_zpow_add_rpow_mul (σ : ℝ) (S : Finset ℤ) (l : ℤ) (y : ℝ≥0∞) :
     ∑ d ∈ S, ENNReal.ofReal (((2 : ℝ) ^ (d + l)) ^ σ) * y =
       ((∑ d ∈ S, (((2 : ℝ) ^ d) ^ σ).toNNReal : ℝ≥0) : ℝ≥0∞) *
@@ -582,9 +604,9 @@ theorem sum_ofReal_two_zpow_add_rpow_mul (σ : ℝ) (S : Finset ℤ) (l : ℤ) (
   rw [ENNReal.ofNNReal_toNNReal, ofReal_zpow_add_rpow two_pos]
   ring
 
-/-- **Dyadic weights over a window.** If `w k` vanishes for `k` outside the window
-`j - L < k < j + L` and is at most `B` inside it, then
-`∑ₖ 2^{kσ} w k ≤ (∑_{-L < d < L} 2^{dσ}) 2^{jσ} B`. -/
+/-- *Dyadic weights over a window.* If $`w(k)` vanishes for $`k` outside the window
+$`j - L < k < j + L` and is at most {lean}`B` inside it, then
+$`\sum_k 2^{k\sigma} w(k) \le (\sum_{-L < d < L} 2^{d\sigma}) 2^{j\sigma} B`. -/
 theorem tsum_ofReal_two_zpow_rpow_mul_le_of_eq_zero (σ : ℝ) {L : ℕ} {j : ℤ} {w : ℤ → ℝ≥0∞}
     {B : ℝ≥0∞} (hfar : ∀ k ∉ Finset.Ioo (j - L) (j + L), w k = 0)
     (hnear : ∀ k ∈ Finset.Ioo (j - L) (j + L), w k ≤ B) :
@@ -602,15 +624,15 @@ theorem tsum_ofReal_two_zpow_rpow_mul_le_of_eq_zero (σ : ℝ) {L : ℕ} {j : �
   rw [Finset.mem_Ioo] at hd ⊢
   omega
 
-/-- A sum over the truncation `-N ≤ k < N` is at most the sum over all of `ℤ`. -/
+/-- A sum over the truncation $`-N \le k < N` is at most the sum over all of $`\mathbb{Z}`. -/
 theorem sum_range_sub_le_tsum (f : ℤ → ℝ≥0∞) (N : ℕ) :
     ∑ i ∈ Finset.range (2 * N), f ((i : ℤ) - N) ≤ ∑' k, f k := by
   rw [← Finset.sum_image (g := fun i : ℕ ↦ (i : ℤ) - N) (f := f)
     fun i _ i' _ h ↦ by simpa using h]
   exact sum_le_tsum _
 
-/-- A series of extended nonnegative reals over `ℕ` is its first term plus the sum of its dyadic
-blocks `2^k ≤ n < 2^{k+1}`. -/
+/-- A series of extended nonnegative reals over $`\mathbb{N}` is its first term plus the sum of its
+dyadic blocks $`2^k \le n < 2^{k+1}`. -/
 theorem tsum_eq_add_tsum_sum_Ico_two_pow (u : ℕ → ℝ≥0∞) :
     ∑' n, u n = u 0 + ∑' k, ∑ n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)), u n := by
   have hfin (K : ℕ) : ∑ n ∈ Finset.range (2 ^ K), u n =
@@ -624,8 +646,9 @@ theorem tsum_eq_add_tsum_sum_Ico_two_pow (u : ℕ → ℝ≥0∞) :
     ENNReal.tsum_eq_iSup_nat, ENNReal.add_iSup]
   simp only [hfin]
 
-/-- **Weighted window sums.** If `‖gⱼ‖ ≤ C ‖xⱼ‖` for every `j`, then
-`2^{ks} ‖∑_{k - L ≤ j < k + L} gⱼ‖ ≤ max C 0 2^{|s| L} ∑_{k - L ≤ j < k + L} 2^{js} ‖xⱼ‖`. -/
+/-- *Weighted window sums.* If $`\|g_j\| \le C \|x_j\|` for every $`j`, then
+$`2^{ks} \|\sum_{k - L \le j < k + L} g_j\| \le \max C 0 2^{|s| L} \sum_{k - L \le j < k + L} 2^{js} \|x_j\|`.
+-/
 theorem two_rpow_mul_norm_sum_Ico_le {G H : Type*} [SeminormedAddCommGroup G]
     [SeminormedAddCommGroup H] (s : ℝ) {C : ℝ} {g : ℕ → G} {x : ℕ → H}
     (hg : ∀ j, ‖g j‖ ≤ C * ‖x j‖) (k L : ℕ) :
@@ -640,9 +663,10 @@ theorem two_rpow_mul_norm_sum_Ico_le {G H : Type*} [SeminormedAddCommGroup G]
         · exact (hg j).trans (by gcongr; exact le_max_left C 0)
     _ = _ := by ring
 
-/-- **Window sums of dyadically weighted terms.** If `‖gⱼ‖ ≤ C 2^{js}` with `C ≥ 0` for every
-integer `j` with `k - L ≤ j < k + L`, then `‖∑_{k - L ≤ j < k + L} gⱼ‖ ≤ 2L 2^{|s| L} 2^{ks} C`:
-the window has `2L` terms, each at most `2^{|s| L}` times the weight at its centre `k`. -/
+/-- *Window sums of dyadically weighted terms.* If $`\|g_j\| \le C 2^{js}` with $`C \ge 0` for every
+integer $`j` with $`k - L \le j < k + L`, then
+$`\|\sum_{k - L \le j < k + L} g_j\| \le 2L 2^{|s| L} 2^{ks} C`: the window has $`2L` terms, each at
+most $`2^{|s| L}` times the weight at its centre {lean}`k`. -/
 theorem norm_sum_Ico_le_of_norm_le_mul_rpow {G : Type*} [SeminormedAddCommGroup G] {s C : ℝ}
     (hC : 0 ≤ C) {k : ℤ} {L : ℕ} {g : ℤ → G}
     (hg : ∀ j ∈ Finset.Ico (k - L) (k + L), ‖g j‖ ≤ C * 2 ^ (s * j)) :
@@ -659,10 +683,12 @@ theorem norm_sum_Ico_le_of_norm_le_mul_rpow {G : Type*} [SeminormedAddCommGroup 
         push_cast
         ring
 
-/-- **Weighted tail sums.** Let `gⱼ` be vectors that vanish for `j + N ≤ k`, with `‖gⱼ‖ ≤ K xⱼ`
-and `2^{js} xⱼ ≤ aⱼ`. Splitting `∑ⱼ gⱼ` at `j = k`, the contributing terms below `k` lie within
-`N` of `k`, and each term above `k` carries the weight `2^{(k - j)s} = (2^{-s})^{j - k}`, so
-`2^{ks} ‖∑ⱼ gⱼ‖ ≤ K 2^{|s| N} ∑_{k - N ≤ j < k + N} aⱼ + K ∑_{d ≥ 0} (2^{-s})^d a_{d + k}`. -/
+/-- *Weighted tail sums.* Let $`g_j` be vectors that vanish for $`j + N \le k`, with
+$`\|g_j\| \le K x_j` and $`2^{js} x_j \le a_j`. Splitting $`\sum_j g_j` at $`j = k`, the
+contributing terms below {lean}`k` lie within {lean}`N` of {lean}`k`, and each term above {lean}`k`
+carries the weight $`2^{(k - j)s} = (2^{-s})^{j - k}`, so
+$`2^{ks} \|\sum_j g_j\| \le K 2^{|s| N} \sum_{k - N \le j < k + N} a_j + K \sum_{d \ge 0} (2^{-s})^d a_{d + k}`.
+-/
 theorem two_rpow_mul_norm_tsum_le {G : Type*} [NormedAddCommGroup G]
     {s K T : ℝ} (hK : 0 ≤ K) {k N : ℕ} {g : ℕ → G} {x a : ℕ → ℝ}
     (hg0 : ∀ j, j + N ≤ k → g j = 0) (hgx : ∀ j, ‖g j‖ ≤ K * x j)
@@ -739,8 +765,9 @@ namespace AntitoneOn
 open Set
 open scoped ENNReal
 
-/-- For a base `b > 1`, a function antitone on `(0, ∞)` is bounded on `(0, s]` by the step function
-taking, on each interval `(b⁻¹ ^ (n + 1) s, b⁻¹ ^ n s]`, its value at the left endpoint. -/
+/-- For a base $`b > 1`, a function antitone on $`(0, \infty)` is bounded on $`(0, s]` by the step
+function taking, on each interval $`({b^{-1}}^{n + 1} s, {b^{-1}}^n s]`, its value at the left
+endpoint. -/
 theorem le_tsum_indicator_Ioc {R : ℝ → ℝ≥0∞} (hR : AntitoneOn R (Ioi 0)) {b : ℝ} (hb : 1 < b)
     {s u : ℝ} (hu : 0 < u) (hus : u ≤ s) :
     R u ≤ ∑' n : ℕ, (Ioc (b⁻¹ ^ (n + 1) * s) (b⁻¹ ^ n * s)).indicator
@@ -756,9 +783,9 @@ theorem le_tsum_indicator_Ioc {R : ℝ → ℝ≥0∞} (hR : AntitoneOn R (Ioi 0
   rw [indicator_of_mem hmem]
   exact hR (show 0 < b⁻¹ ^ (n + 1) * s by positivity) hu hmem.1.le
 
-/-- For a base `b > 1`, a function antitone on `(0, ∞)` is bounded on `[s, ∞)`, `s > 0`, by the
-step function taking, on each interval `[b ^ n s, b ^ (n + 1) s)`, its value at the left
-endpoint. -/
+/-- For a base $`b > 1`, a function antitone on $`(0, \infty)` is bounded on $`[s, \infty)`,
+$`s > 0`, by the step function taking, on each interval $`[b^n s, b^{n + 1} s)`, its value at the
+left endpoint. -/
 theorem le_tsum_indicator_Ico {R : ℝ → ℝ≥0∞} (hR : AntitoneOn R (Ioi 0)) {b : ℝ} (hb : 1 < b)
     {s u : ℝ} (hs : 0 < s) (hsu : s ≤ u) :
     R u ≤ ∑' n : ℕ, (Ico (b ^ n * s) (b ^ (n + 1) * s)).indicator (fun _ ↦ R (b ^ n * s)) u := by

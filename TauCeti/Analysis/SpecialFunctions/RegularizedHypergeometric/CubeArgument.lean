@@ -7,45 +7,53 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.Data.Nat.Factorial.Triplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `₀F₁` at thirds with argument `z³/9`
+# $`{}_0F_1` at thirds with argument $`z^3/9`
 
-For `b = ⅓, ⅔, 4/3, 5/3`, the series `₀F₁(; b; z³/9) = ∑ (z³/9)^k/(k! Γ(b + k))`, multiplied by
-`1`, `1`, `z/3` and `z²/3` respectively, is a power series in `z` whose coefficients are Pochhammer
-symbols at thirds over factorials of `3k`, `3k`, `3k + 1` and `3k + 2`:
+For $`b = \tfrac{1}{3}, \tfrac{2}{3}, \tfrac{4}{3}, \tfrac{5}{3}`, the series
+$`{}_0F_1(; b; z^3/9) = \sum (z^3/9)^k/(k! \, \Gamma(b + k))`, multiplied by $`1`, $`1`, $`z/3` and
+$`z^2/3` respectively, is a power series in $`z` whose coefficients are Pochhammer symbols at thirds
+over factorials of $`3k`, $`3k`, $`3k + 1` and $`3k + 2`:
 
-`₀F₁(; ⅓; z³/9) = Γ(⅓)⁻¹ ∑ₖ 3^k (⅔)_k z^{3k}/(3k)!`,
+$`{}_0F_1(; \tfrac{1}{3}; z^3/9) = \Gamma(\tfrac{1}{3})^{-1} \sum_k 3^k (\tfrac{2}{3})_k z^{3k}/(3k)!`,
 
-`₀F₁(; ⅔; z³/9) = Γ(⅔)⁻¹ ∑ₖ 3^k (⅓)_k z^{3k}/(3k)!`,
+$`{}_0F_1(; \tfrac{2}{3}; z^3/9) = \Gamma(\tfrac{2}{3})^{-1} \sum_k 3^k (\tfrac{1}{3})_k z^{3k}/(3k)!`,
 
-`(z/3) ₀F₁(; 4/3; z³/9) = Γ(⅓)⁻¹ ∑ₖ 3^k (⅔)_k z^{3k+1}/(3k + 1)!`,
+$`(z/3) \, {}_0F_1(; 4/3; z^3/9) = \Gamma(\tfrac{1}{3})^{-1} \sum_k 3^k (\tfrac{2}{3})_k z^{3k+1}/(3k + 1)!`,
 
-`(z²/3) ₀F₁(; 5/3; z³/9) = Γ(⅔)⁻¹ ∑ₖ 3^k (4/3)_k z^{3k+2}/(3k + 2)!`.
+$`(z^2/3) \, {}_0F_1(; 5/3; z^3/9) = \Gamma(\tfrac{2}{3})^{-1} \sum_k 3^k (4/3)_k z^{3k+2}/(3k + 2)!`.
 
-All four come from one coefficient conversion: given a factorization
-`n! = C 27^k k! (b)_k (c)_k`, the `k`-th term of `₀F₁(; b; z³/9)` is
-`C Γ(b)⁻¹ 3^k (c)_k z^{3k}/n!`, by `Γ(b)⁻¹ = (b)_k Γ(b + k)⁻¹`. The factorizations are the
-triplications of factorials `(3k)! = 27^k k! (⅓)_k (⅔)_k`, `(3k + 1)! = 27^k k! (⅔)_k (4/3)_k`,
-`(3k + 2)! = 2 · 27^k k! (4/3)_k (5/3)_k` of `TauCeti.Data.Nat.Factorial.Triplication`. These
-are the series of the Airy functions and their derivatives (DLMF 9.4.1–9.4.4).
+All four come from one coefficient conversion: given a factorization $`n! = C 27^k k! (b)_k (c)_k`,
+the $`k`-th term of $`{}_0F_1(; b; z^3/9)` is $`C \Gamma(b)^{-1} 3^k (c)_k z^{3k}/n!`, by
+$`\Gamma(b)^{-1} = (b)_k \Gamma(b + k)^{-1}`. The factorizations are the triplications of factorials
+$`(3k)! = 27^k k! (\tfrac{1}{3})_k (\tfrac{2}{3})_k`,
+$`(3k + 1)! = 27^k k! (\tfrac{2}{3})_k (4/3)_k`, $`(3k + 2)! = 2 \cdot 27^k k! (4/3)_k (5/3)_k` of
+{module}`TauCeti.Data.Nat.Factorial.Triplication`. These are the series of the Airy functions and
+their derivatives (DLMF 9.4.1–9.4.4).
 
 ## Main results
 
-* `Complex.regularizedHGFunCoeff_zero_singleton_mul_cube_div_nine`: the coefficient conversion.
-* `Complex.hasSum_regularizedHGFun_one_third_cube_div_nine`: the series of `₀F₁(; ⅓; z³/9)`.
-* `Complex.hasSum_regularizedHGFun_two_thirds_cube_div_nine`: the series of `₀F₁(; ⅔; z³/9)`.
-* `Complex.hasSum_div_three_mul_regularizedHGFun_four_thirds_cube_div_nine`: the series of
-  `(z/3) ₀F₁(; 4/3; z³/9)`.
-* `Complex.hasSum_sq_div_three_mul_regularizedHGFun_five_thirds_cube_div_nine`: the series of
-  `(z²/3) ₀F₁(; 5/3; z³/9)`.
+* {forward}`Complex.regularizedHGFunCoeff_zero_singleton_mul_cube_div_nine`: the coefficient
+  conversion.
+* {forward}`Complex.hasSum_regularizedHGFun_one_third_cube_div_nine`: the series of
+  $`{}_0F_1(; \tfrac{1}{3}; z^3/9)`.
+* {forward}`Complex.hasSum_regularizedHGFun_two_thirds_cube_div_nine`: the series of
+  $`{}_0F_1(; \tfrac{2}{3}; z^3/9)`.
+* {forward}`Complex.hasSum_div_three_mul_regularizedHGFun_four_thirds_cube_div_nine`: the series of
+  $`(z/3) \, {}_0F_1(; 4/3; z^3/9)`.
+* {forward}`Complex.hasSum_sq_div_three_mul_regularizedHGFun_five_thirds_cube_div_nine`: the series
+  of $`(z^2/3) \, {}_0F_1(; 5/3; z^3/9)`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §9.4, <https://dlmf.nist.gov/9.4>.
+* NIST Digital Library of Mathematical Functions, §9.4, {url}`https://dlmf.nist.gov/9.4`.
 
-The computation is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/Airy/Basic/Maclaurin.lean`.
+The computation is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Airy/Basic/Maclaurin.lean.
 -/
 
 public section
@@ -56,9 +64,9 @@ open scoped Nat
 
 namespace Complex
 
-/-- If `n! = C 27^k k! (b)_k (c)_k`, then the `k`-th term of `₀F₁(; b; z³/9)` is
-`C Γ(b)⁻¹ 3^k (c)_k z^{3k}/n!`. This holds for every `b`, including the poles of `Γ`, where both
-sides are read with `Γ⁻¹`. -/
+/-- If $`n! = C 27^k k! (b)_k (c)_k`, then the {lean}`k`-th term of $`{}_0F_1(; b; z^3/9)` is
+$`C \Gamma(b)^{-1} 3^k (c)_k z^{3k}/n!`. This holds for every {lean}`b`, including the poles of
+$`\Gamma`, where both sides are read with $`\Gamma^{-1}`. -/
 theorem regularizedHGFunCoeff_zero_singleton_mul_cube_div_nine {b c C : ℂ} {k n : ℕ}
     (hn : (n ! : ℂ) = C * 27 ^ k * k ! * (ascPochhammer ℂ k).eval b * (ascPochhammer ℂ k).eval c)
     (z : ℂ) :
@@ -77,7 +85,9 @@ theorem regularizedHGFunCoeff_zero_singleton_mul_cube_div_nine {b c C : ℂ} {k 
   rw [pow_mul z 3 k, div_pow, h27, mul_pow]
   field_simp
 
-/-- `₀F₁(; ⅓; z³/9) = Γ(⅓)⁻¹ ∑ₖ 3^k (⅔)_k z^{3k}/(3k)!`. -/
+/-- $`{}_0F_1(; \tfrac{1}{3}; z^3/9)` equals
+$`\Gamma(\tfrac{1}{3})^{-1} \sum_k 3^k (\tfrac{2}{3})_k z^{3k}/(3k)!`.
+-/
 theorem hasSum_regularizedHGFun_one_third_cube_div_nine (z : ℂ) :
     HasSum (fun k : ℕ =>
       (Gamma (1 / 3))⁻¹ * (3 ^ k * (ascPochhammer ℂ k).eval (2 / 3) * z ^ (3 * k) / (3 * k)!))
@@ -87,7 +97,9 @@ theorem hasSum_regularizedHGFun_one_third_cube_div_nine (z : ℂ) :
   rw [regularizedHGFunCoeff_zero_singleton_mul_cube_div_nine (C := 1)
     (by rw [Nat.factorial_three_mul, one_mul]), one_mul]
 
-/-- `₀F₁(; ⅔; z³/9) = Γ(⅔)⁻¹ ∑ₖ 3^k (⅓)_k z^{3k}/(3k)!`. -/
+/-- $`{}_0F_1(; \tfrac{2}{3}; z^3/9)` equals
+$`\Gamma(\tfrac{2}{3})^{-1} \sum_k 3^k (\tfrac{1}{3})_k z^{3k}/(3k)!`.
+-/
 theorem hasSum_regularizedHGFun_two_thirds_cube_div_nine (z : ℂ) :
     HasSum (fun k : ℕ =>
       (Gamma (2 / 3))⁻¹ * (3 ^ k * (ascPochhammer ℂ k).eval (1 / 3) * z ^ (3 * k) / (3 * k)!))
@@ -97,7 +109,9 @@ theorem hasSum_regularizedHGFun_two_thirds_cube_div_nine (z : ℂ) :
   rw [regularizedHGFunCoeff_zero_singleton_mul_cube_div_nine (C := 1)
     (by rw [Nat.factorial_three_mul]; ring), one_mul]
 
-/-- `(z/3) ₀F₁(; 4/3; z³/9) = Γ(⅓)⁻¹ ∑ₖ 3^k (⅔)_k z^{3k+1}/(3k + 1)!`. -/
+/-- $`(z/3) \, {}_0F_1(; 4/3; z^3/9)` equals
+$`\Gamma(\tfrac{1}{3})^{-1} \sum_k 3^k (\tfrac{2}{3})_k z^{3k+1}/(3k + 1)!`.
+-/
 theorem hasSum_div_three_mul_regularizedHGFun_four_thirds_cube_div_nine (z : ℂ) :
     HasSum (fun k : ℕ =>
       (Gamma (1 / 3))⁻¹ *
@@ -114,7 +128,9 @@ theorem hasSum_div_three_mul_regularizedHGFun_four_thirds_cube_div_nine (z : ℂ
     (by rw [Nat.factorial_three_mul_add_one]; ring), h43, pow_succ]
   ring
 
-/-- `(z²/3) ₀F₁(; 5/3; z³/9) = Γ(⅔)⁻¹ ∑ₖ 3^k (4/3)_k z^{3k+2}/(3k + 2)!`. -/
+/-- $`(z^2/3) \, {}_0F_1(; 5/3; z^3/9)` equals
+$`\Gamma(\tfrac{2}{3})^{-1} \sum_k 3^k (4/3)_k z^{3k+2}/(3k + 2)!`.
+-/
 theorem hasSum_sq_div_three_mul_regularizedHGFun_five_thirds_cube_div_nine (z : ℂ) :
     HasSum (fun k : ℕ =>
       (Gamma (2 / 3))⁻¹ *

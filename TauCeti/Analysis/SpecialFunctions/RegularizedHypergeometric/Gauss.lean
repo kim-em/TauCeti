@@ -13,73 +13,88 @@ import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Analytic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
 import TauCeti.Topology.Algebra.InfiniteSum.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularized Gauss hypergeometric function `₂F₁`
+# Regularized Gauss hypergeometric function $`{}_2F_1`
 
 This file develops the unit-disk calculus, terminating-polynomial recurrences, parameter-shift
 relations, first-order contiguous-derivative relations, differential equation, and joint
 analyticity of the regularized Gauss hypergeometric function
-`Complex.regularizedGaussHGFun a b c z = ∑ (a)ₙ (b)ₙ zⁿ / (n! Γ(c + n))`.
+{forward_lean}`Complex.regularizedGaussHGFun a b c z`
+$`= \sum_{n} \frac{(a)_n (b)_n z^n}{n! \, \Gamma(c + n)}`.
 
-On the open unit disk `‖z‖ < 1`, `Complex.regularizedGaussHGFun a b c` evaluates to `(Gamma c)⁻¹`
-at `z = 0`, is analytic in `z`, has derivative
-`a * b * regularizedGaussHGFun (a + 1) (b + 1) (c + 1) z`, satisfies the classical first-order
-parameter-shift and derivative-contiguous relations and Gauss's hypergeometric equation, and is
-jointly analytic in `(a, b, c, z)`. Because `1 / Γ` vanishes at the poles of `Γ`, none of these
-statements needs a pole-avoidance hypothesis on the lower parameter.
+On the open unit disk $`\|z\| < 1`, {forward_lean}`Complex.regularizedGaussHGFun a b c` evaluates to
+{forward_lean (ns := Complex)}`(Gamma c)⁻¹` at $`z = 0`, is analytic in $`z`, has derivative
+{forward_lean (ns := Complex)}`a * b * regularizedGaussHGFun (a + 1) (b + 1) (c + 1) z`, satisfies
+the classical first-order parameter-shift and derivative-contiguous relations and Gauss's
+hypergeometric equation, and is jointly analytic in $`(a, b, c, z)`. Because $`1 / \Gamma` vanishes
+at the poles of $`\Gamma`, none of these statements needs a pole-avoidance hypothesis on the lower
+parameter.
 
 ## Main results
 
-* `Complex.regularizedGaussHGFun_eq_regularizedHGFun` — `𝐅(a, b; c; ·)` is
-  `Complex.regularizedHGFun {a, b} {c}`.
-* `Complex.hasSum_regularizedGaussHGFun`, `Complex.summable_norm_regularizedGaussHGFun` —
-  the power series of `regularizedGaussHGFun a b c` converges to it (and absolutely) on the open
-  unit disk `‖z‖ < 1`.
-* `Complex.Gamma_mul_regularizedGaussHGFun` — `Γ(c) 𝐅(a, b; c; z) = ₂F₁(a, b; c; z)` off the
-  poles of `Γ`.
-* `Complex.regularizedGaussHGFun_zero`, `Complex.regularizedGaussHGFun_zero_left`,
-  `Complex.regularizedGaussHGFun_zero_right`, `Complex.coeff_regularizedGaussHGFunSeries_zero` —
-  origin and zero-parameter values `(Gamma c)⁻¹`.
-* `Complex.hasSum_regularizedGaussHGFun_neg_natCast`,
-  `Complex.regularizedGaussHGFun_neg_natCast_eq_sum`, `Complex.regularizedGaussHGFun_neg_natCast`,
-  `Complex.regularizedGaussHGFun_neg_natCast_succ_eq_sub`,
-  `Complex.regularizedGaussHGFun_neg_natCast_succ_eq_add` — all-argument `HasSum`, finite-sum
-  formulas (regularized form of DLMF 15.2.4), and parameter-lowering recurrences for
-  `regularizedGaussHGFun (-n) b c z`.
-* `Complex.hasFPowerSeriesOnBall_regularizedGaussHGFun`, `Complex.analyticAt_regularizedGaussHGFun`,
-  `Complex.analyticOnNhd_regularizedGaussHGFun` — power-series representation and analyticity of
-  `regularizedGaussHGFun` on the open unit disk.
-* `Complex.deriv_regularizedGaussHGFun`, `Complex.hasDerivAt_regularizedGaussHGFun` — the derivative
-  `a * b * regularizedGaussHGFun (a + 1) (b + 1) (c + 1) z` on `‖z‖ < 1` (DLMF 15.5.1).
-* `Complex.regularizedGaussHGFun_eq_sub_mul_add_mul`,
-  `Complex.regularizedGaussHGFun_eq_regularizedGaussHGFun_sub_mul_mul`,
-  `Complex.mul_deriv_regularizedGaussHGFun_add_mul_eq`,
-  `Complex.mul_deriv_regularizedGaussHGFun_add_mul_eq_mul`,
-  `Complex.mul_one_sub_mul_deriv_regularizedGaussHGFun` — parameter-shift and first-order
-  contiguous-derivative identities on `‖z‖ < 1` (DLMF §15.5).
-* `Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul` — the three-term relation
-  `𝐅(a, b; c; z) = c (1 - z) 𝐅(a + 1, b + 1; c + 1; z) + (c - a)(c - b) z 𝐅(a + 1, b + 1; c + 2; z)`
-  on `‖z‖ < 1`.
-* `Complex.regularizedGaussHGFun_ode` — Gauss's hypergeometric equation
-  `z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w = 0` for `w = 𝐅(a, b; c; ·)` on `‖z‖ < 1`.
-* `Complex.choose_mul_coeff_regularizedGaussHGFunSeries` — the coefficient shift
-  `C(m + i, m) 𝐅ₘ₊ᵢ = (a)ₘ (b)ₘ / m! · 𝐅(a + m, b + m; c + m)ᵢ`.
-* `Complex.norm_regularizedGaussHGFun_le_tsum` — the majorant bound
-  `‖𝐅(a, b; c; w)‖ ≤ ∑ ‖𝐅ⱼ‖ yʲ` for `‖w‖ ≤ y < 1`.
-* `Complex.hasSum_choose_mul_coeff_regularizedGaussHGFunSeries`,
-  `Complex.hasSum_norm_choose_mul_coeff_regularizedGaussHGFunSeries` — the absolutely convergent
-  binomial double series of `𝐅(a, b; c; u + z)` in powers of `u` and `z` for `‖u‖ + ‖z‖ < 1`.
-* `Complex.add_one_mul_mul_coeff_regularizedGaussHGFunSeries_add_one` — the recurrence
-  `(n + 1)(c + n) 𝐅ₙ₊₁ = (a + n)(b + n) 𝐅ₙ` for all parameters.
-* `Complex.coeff_regularizedGaussHGFunSeries_eq_sub_mul_add_mul` — the shift of DLMF 15.5.15 for
-  the coefficients of the series, which holds for every `z`; the Gauss case of
-  `Complex.regularizedHGFunCoeff_shift_bottom`.
-* `Complex.analyticAt_uncurry_regularizedGaussHGFun`, `AnalyticAt.regularizedGaussHGFun`,
-  `DifferentiableAt.regularizedGaussHGFun`, `DifferentiableWithinAt.regularizedGaussHGFun`,
-  `DifferentiableOn.regularizedGaussHGFun`, `Differentiable.regularizedGaussHGFun` — joint
-  analyticity of `(a, b, c, z) ↦ regularizedGaussHGFun a b c z` on `‖z‖ < 1` and composition with
-  analytic or holomorphic maps on complex normed spaces.
+* {forward}`Complex.regularizedGaussHGFun_eq_regularizedHGFun` — $`\mathbf{F}(a, b; c; \cdot)` is
+  {forward_lean}`Complex.regularizedHGFun {a, b} {c}`.
+* {forward}`Complex.hasSum_regularizedGaussHGFun`,
+  {forward}`Complex.summable_norm_regularizedGaussHGFun` — the power series of
+  {forward_lean (ns := Complex)}`regularizedGaussHGFun a b c` converges to it (and absolutely) on
+  the open unit disk $`\|z\| < 1`.
+* {forward}`Complex.Gamma_mul_regularizedGaussHGFun` —
+  $`\Gamma(c) \mathbf{F}(a, b; c; z) = {}_2F_1(a, b; c; z)` off the poles of $`\Gamma`.
+* {forward}`Complex.regularizedGaussHGFun_zero`, {forward}`Complex.regularizedGaussHGFun_zero_left`,
+  {forward}`Complex.regularizedGaussHGFun_zero_right`,
+  {forward}`Complex.coeff_regularizedGaussHGFunSeries_zero` — origin and zero-parameter values
+  {forward_lean (ns := Complex)}`(Gamma c)⁻¹`.
+* {forward}`Complex.hasSum_regularizedGaussHGFun_neg_natCast`,
+  {forward}`Complex.regularizedGaussHGFun_neg_natCast_eq_sum`,
+  {forward}`Complex.regularizedGaussHGFun_neg_natCast`,
+  {forward}`Complex.regularizedGaussHGFun_neg_natCast_succ_eq_sub`,
+  {forward}`Complex.regularizedGaussHGFun_neg_natCast_succ_eq_add` — all-argument {name}`HasSum`,
+  finite-sum formulas (regularized form of DLMF 15.2.4), and parameter-lowering recurrences for
+  {forward_lean (ns := Complex)}`regularizedGaussHGFun (-n) b c z`.
+* {forward}`Complex.hasFPowerSeriesOnBall_regularizedGaussHGFun`,
+  {forward}`Complex.analyticAt_regularizedGaussHGFun`,
+  {forward}`Complex.analyticOnNhd_regularizedGaussHGFun` — power-series representation and
+  analyticity of {forward_lean (ns := Complex)}`regularizedGaussHGFun` on the open unit disk.
+* {forward}`Complex.deriv_regularizedGaussHGFun`,
+  {forward}`Complex.hasDerivAt_regularizedGaussHGFun` — the derivative
+  {forward_lean (ns := Complex)}`a * b * regularizedGaussHGFun (a + 1) (b + 1) (c + 1) z` on
+  $`\|z\| < 1` (DLMF 15.5.1).
+* {forward}`Complex.regularizedGaussHGFun_eq_sub_mul_add_mul`,
+  {forward}`Complex.regularizedGaussHGFun_eq_regularizedGaussHGFun_sub_mul_mul`,
+  {forward}`Complex.mul_deriv_regularizedGaussHGFun_add_mul_eq`,
+  {forward}`Complex.mul_deriv_regularizedGaussHGFun_add_mul_eq_mul`,
+  {forward}`Complex.mul_one_sub_mul_deriv_regularizedGaussHGFun` — parameter-shift and first-order
+  contiguous-derivative identities on $`\|z\| < 1` (DLMF §15.5).
+* {forward}`Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul` — the three-term relation
+  $`\mathbf{F}(a, b; c; z) = c (1 - z) \mathbf{F}(a + 1, b + 1; c + 1; z) + (c - a)(c - b) z \mathbf{F}(a + 1, b + 1; c + 2; z)`
+  on $`\|z\| < 1`.
+* {forward}`Complex.regularizedGaussHGFun_ode` — Gauss's hypergeometric equation
+  $`z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w = 0` for $`w = \mathbf{F}(a, b; c; \cdot)` on
+  $`\|z\| < 1`.
+* {forward}`Complex.choose_mul_coeff_regularizedGaussHGFunSeries` — the coefficient shift
+  $`C(m + i, m) \mathbf{F}_{m+i} = (a)_m (b)_m / m! \cdot \mathbf{F}(a + m, b + m; c + m)_i`.
+* {forward}`Complex.norm_regularizedGaussHGFun_le_tsum` — the majorant bound
+  $`\|\mathbf{F}(a, b; c; w)\| \le \sum \|\mathbf{F}_j\| y^j` for $`\|w\| \le y < 1`.
+* {forward}`Complex.hasSum_choose_mul_coeff_regularizedGaussHGFunSeries`,
+  {forward}`Complex.hasSum_norm_choose_mul_coeff_regularizedGaussHGFunSeries` — the absolutely
+  convergent binomial double series of $`\mathbf{F}(a, b; c; u + z)` in powers of $`u` and $`z` for
+  $`\|u\| + \|z\| < 1`.
+* {forward}`Complex.add_one_mul_mul_coeff_regularizedGaussHGFunSeries_add_one` — the recurrence
+  $`(n + 1)(c + n) \mathbf{F}_{n+1} = (a + n)(b + n) \mathbf{F}_n` for all parameters.
+* {forward}`Complex.coeff_regularizedGaussHGFunSeries_eq_sub_mul_add_mul` — the shift of DLMF
+  15.5.15 for the coefficients of the series, which holds for every $`z`; the Gauss case of
+  {name}`Complex.regularizedHGFunCoeff_shift_bottom`.
+* {forward}`Complex.analyticAt_uncurry_regularizedGaussHGFun`,
+  {forward}`AnalyticAt.regularizedGaussHGFun`, {forward}`DifferentiableAt.regularizedGaussHGFun`,
+  {forward}`DifferentiableWithinAt.regularizedGaussHGFun`,
+  {forward}`DifferentiableOn.regularizedGaussHGFun`, {forward}`Differentiable.regularizedGaussHGFun`
+  — joint analyticity of
+  {forward_lean (ns := Complex)}`fun ((a, b, c, z) : ℂ × ℂ × ℂ × ℂ) => regularizedGaussHGFun a b c z`
+  on $`\|z\| < 1` and composition with analytic or holomorphic maps on complex normed spaces.
 -/
 
 public section
@@ -92,7 +107,7 @@ open scoped Nat Topology ENNReal
 namespace Complex
 
 /-- The regularized Gauss function is the generalized regularized hypergeometric function with
-upper parameters `{a, b}` and lower parameter `{c}`. -/
+upper parameters {lean}`({a, b} : Multiset ℂ)` and lower parameter {lean}`({c} : Multiset ℂ)`. -/
 theorem regularizedGaussHGFun_eq_regularizedHGFun (a b c : ℂ) :
     regularizedGaussHGFun a b c = regularizedHGFun {a, b} {c} := by
   ext z
@@ -110,8 +125,8 @@ private theorem regularizedHGFunCoeff_pair_singleton (a b c : ℂ) (k : ℕ) :
     regularizedHGFunCoeff {a, b} {c} k = (regularizedGaussHGFunSeries a b c).coeff k := by
   rw [regularizedGaussHGFunSeries, regularizedHGFunSeries_coeff]
 
-/-- On the open unit disk `‖z‖ < 1`, the regularized Gauss hypergeometric power series converges
-to `regularizedGaussHGFun a b c z`. -/
+/-- On the open unit disk $`\|z\| < 1`, the regularized Gauss hypergeometric power series converges
+to {lean}`regularizedGaussHGFun a b c z`. -/
 theorem hasSum_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun n : ℕ => (regularizedGaussHGFunSeries a b c).coeff n * z ^ n)
       (regularizedGaussHGFun a b c z) := by
@@ -120,7 +135,7 @@ theorem hasSum_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) 
     hasSum_regularizedHGFun_of_card_eq_add_one (a := {a, b}) (b := {c})
       (by rw [Multiset.card_pair, Multiset.card_singleton]) hz
 
-/-- On the open unit disk `‖z‖ < 1`, the regularized Gauss hypergeometric power series converges
+/-- On the open unit disk $`\|z\| < 1`, the regularized Gauss hypergeometric power series converges
 absolutely. -/
 theorem summable_norm_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     Summable fun n : ℕ => ‖(regularizedGaussHGFunSeries a b c).coeff n * z ^ n‖ := by
@@ -130,7 +145,8 @@ theorem summable_norm_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z�
       (by rw [Multiset.card_pair, Multiset.card_singleton]) hz
 
 /-- The regularized Gaussian hypergeometric function is represented on the open unit ball by
-`regularizedGaussHGFunSeries a b c`, for all complex parameters `a`, `b`, `c`. -/
+{lean}`regularizedGaussHGFunSeries a b c`, for all complex parameters {lean}`a`, {lean}`b`,
+{lean}`c`. -/
 theorem hasFPowerSeriesOnBall_regularizedGaussHGFun (a b c : ℂ) :
     HasFPowerSeriesOnBall (regularizedGaussHGFun a b c)
       (regularizedGaussHGFunSeries a b c) 0 1 :=
@@ -138,58 +154,60 @@ theorem hasFPowerSeriesOnBall_regularizedGaussHGFun (a b c : ℂ) :
     (zero_lt_one.trans_le (radius_regularizedGaussHGFunSeries_ge_one a b c))).mono
     zero_lt_one (radius_regularizedGaussHGFunSeries_ge_one a b c)
 
-/-- For any complex parameters `a`, `b`, `c`, `regularizedGaussHGFun a b c` is analytic at every
-point of the open unit disk. -/
+/-- For any complex parameters {lean}`a`, {lean}`b`, {lean}`c`, {lean}`regularizedGaussHGFun a b c`
+is analytic at every point of the open unit disk. -/
 theorem analyticAt_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     AnalyticAt ℂ (regularizedGaussHGFun a b c) z := by
   rw [regularizedGaussHGFun_eq_regularizedHGFun]
   exact analyticAt_regularizedHGFun_of_card_eq_add_one (a := {a, b}) (b := {c})
     (by rw [Multiset.card_pair, Multiset.card_singleton]) hz
 
-/-- For any complex parameters `a`, `b`, `c`, `regularizedGaussHGFun a b c` is analytic on the open
-unit disk. -/
+/-- For any complex parameters {lean}`a`, {lean}`b`, {lean}`c`, {lean}`regularizedGaussHGFun a b c`
+is analytic on the open unit disk. -/
 theorem analyticOnNhd_regularizedGaussHGFun (a b c : ℂ) :
     AnalyticOnNhd ℂ (regularizedGaussHGFun a b c) (Metric.ball 0 1) := fun _ hz =>
   analyticAt_regularizedGaussHGFun a b c (by simpa using hz)
 
-/-- The defining `tsum` expansion of `regularizedGaussHGFun a b c z` in powers of `z`. -/
+/-- The defining {name}`tsum` expansion of {lean}`regularizedGaussHGFun a b c z` in powers of
+{lean}`z`. -/
 theorem regularizedGaussHGFun_eq_tsum_coeff_mul_pow (a b c z : ℂ) :
     regularizedGaussHGFun a b c z =
       ∑' n : ℕ, (regularizedGaussHGFunSeries a b c).coeff n * z ^ n := by
   simp [regularizedGaussHGFun, FormalMultilinearSeries.sum, mul_comm]
 
 /-- The regularized Gauss function is the sum of the series with generalized hypergeometric
-coefficients for upper parameters `{a, b}` and lower parameter `{c}`, for every `z`. -/
+coefficients for upper parameters {lean}`({a, b} : Multiset ℂ)` and lower parameter
+{lean}`({c} : Multiset ℂ)`, for every {lean}`z`. -/
 theorem regularizedGaussHGFun_eq_tsum_regularizedHGFunCoeff (a b c z : ℂ) :
     regularizedGaussHGFun a b c z =
       ∑' n : ℕ, regularizedHGFunCoeff {a, b} {c} n * z ^ n := by
   simpa only [regularizedHGFunCoeff_pair_singleton] using
     regularizedGaussHGFun_eq_tsum_coeff_mul_pow a b c z
 
-/-- At `z = 0`, the regularized Gaussian hypergeometric function evaluates to `(Gamma c)⁻¹` for all
-complex parameters `a`, `b`, `c`. -/
+/-- At $`z = 0`, the regularized Gaussian hypergeometric function evaluates to {lean}`(Gamma c)⁻¹`
+for all complex parameters {lean}`a`, {lean}`b`, {lean}`c`. -/
 @[simp]
 theorem regularizedGaussHGFun_zero (a b c : ℂ) :
     regularizedGaussHGFun a b c 0 = (Gamma c)⁻¹ := by
   rw [regularizedGaussHGFun_eq_regularizedHGFun, regularizedHGFun_zero]
   simp [regularizedHGFunCoeff]
 
-/-- Off the poles of `Γ`, the regularized and the ordinary Gauss hypergeometric functions differ
-by the factor `Γ(c)`: `Γ(c) 𝐅(a, b; c; z) = ₂F₁(a, b; c; z)`. This is Mathlib's
-`Complex.ordinaryHypergeometric_div_Gamma_eq` with the division cleared. -/
+/-- Off the poles of $`\Gamma`, the regularized and the ordinary Gauss hypergeometric functions
+differ by the factor $`\Gamma(c)`: $`\Gamma(c) \mathbf{F}(a, b; c; z) = {}_2F_1(a, b; c; z)`. This
+is Mathlib's {name}`Complex.ordinaryHypergeometric_div_Gamma_eq` with the division cleared. -/
 theorem Gamma_mul_regularizedGaussHGFun {a b c z : ℂ} (hc : ∀ j : ℕ, c ≠ -j) :
     Gamma c * regularizedGaussHGFun a b c z = ₂F₁ a b c z := by
   rw [← ordinaryHypergeometric_div_Gamma_eq hc, mul_div_cancel₀ _ (Gamma_ne_zero hc)]
 
-/-- On the open unit disk, the power series of `regularizedGaussHGFun a b c` is summable. -/
+/-- On the open unit disk, the power series of {lean}`regularizedGaussHGFun a b c` is summable. -/
 theorem summable_coeff_regularizedGaussHGFunSeries_mul_pow (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     Summable fun n : ℕ => (regularizedGaussHGFunSeries a b c).coeff n * z ^ n := by
   simpa only [← regularizedHGFunCoeff_pair_singleton] using
     (summable_norm_regularizedHGFun_of_card_eq_add_one (a := {a, b}) (b := {c})
       (by rw [Multiset.card_pair, Multiset.card_singleton]) hz).of_norm
 
-/-- When the first upper parameter is a nonpositive integer `-n`, the regularized Gauss
-hypergeometric series terminates after `n + 1` terms. -/
+/-- When the first upper parameter is a nonpositive integer $`-n`, the regularized Gauss
+hypergeometric series terminates after $`n + 1` terms. -/
 theorem regularizedGaussHGFun_neg_natCast_eq_sum (b c z : ℂ) (n : ℕ) :
     regularizedGaussHGFun (-n) b c z =
       ∑ k ∈ Finset.range (n + 1),
@@ -211,23 +229,24 @@ theorem regularizedGaussHGFun_neg_natCast (b c z : ℂ) (n : ℕ) :
   rw [TauCeti.ascPochhammer_eval_neg_natCast]
   field_simp
 
-/-- With first upper parameter `0`, `regularizedGaussHGFun 0 b c z` reduces to `(Gamma c)⁻¹` at
-every complex argument `z`. -/
+/-- With first upper parameter $`0`, {lean}`regularizedGaussHGFun 0 b c z` reduces to
+{lean}`(Gamma c)⁻¹` at every complex argument {lean}`z`. -/
 @[simp]
 theorem regularizedGaussHGFun_zero_left (b c z : ℂ) :
     regularizedGaussHGFun 0 b c z = (Gamma c)⁻¹ := by
   rw [regularizedGaussHGFun_eq_regularizedHGFun, regularizedHGFun_of_zero_mem (by simp)]
   simp
 
-/-- With second upper parameter `0`, `regularizedGaussHGFun a 0 c z` reduces to `(Gamma c)⁻¹` at
-every complex argument `z`. -/
+/-- With second upper parameter $`0`, {lean}`regularizedGaussHGFun a 0 c z` reduces to
+{lean}`(Gamma c)⁻¹` at every complex argument {lean}`z`. -/
 @[simp]
 theorem regularizedGaussHGFun_zero_right (a c z : ℂ) :
     regularizedGaussHGFun a 0 c z = (Gamma c)⁻¹ := by
   rw [funext_iff.mp (regularizedGaussHGFun_symm a 0 c) z, regularizedGaussHGFun_zero_left]
 
-/-- When the first upper parameter is a nonpositive integer `-n`, the regularized Gauss
-hypergeometric series converges to `regularizedGaussHGFun (-n) b c z` at every complex `z`. -/
+/-- When the first upper parameter is a nonpositive integer $`-n`, the regularized Gauss
+hypergeometric series converges to {lean}`regularizedGaussHGFun (-n) b c z` at every complex
+{lean}`z`. -/
 theorem hasSum_regularizedGaussHGFun_neg_natCast (b c z : ℂ) (n : ℕ) :
     HasSum (fun k : ℕ => (regularizedGaussHGFunSeries (-n) b c).coeff k * z ^ k)
       (regularizedGaussHGFun (-n) b c z) := by
@@ -236,15 +255,16 @@ theorem hasSum_regularizedGaussHGFun_neg_natCast (b c z : ℂ) (n : ℕ) :
     hasSum_regularizedHGFun_of_neg_natCast_mem (a := {-(n : ℂ), b}) (b := {c}) (n := n)
       (by simp) z
 
-/-- The zeroth coefficient of `regularizedGaussHGFunSeries a b c` is `(Gamma c)⁻¹`. -/
+/-- The zeroth coefficient of {lean}`regularizedGaussHGFunSeries a b c` is {lean}`(Gamma c)⁻¹`. -/
 @[simp]
 theorem coeff_regularizedGaussHGFunSeries_zero (a b c : ℂ) :
     (regularizedGaussHGFunSeries a b c).coeff 0 = (Gamma c)⁻¹ := by
   simp [coeff_regularizedGaussHGFunSeries]
 
-/-- The coefficients `𝐅ₙ` of the regularized Gauss series satisfy, for all complex parameters,
-the pole-safe recurrence `(n + 1)(c + n) 𝐅ₙ₊₁ = (a + n)(b + n) 𝐅ₙ`: the Gauss case of
-`Complex.add_one_mul_prod_map_add_mul_regularizedHGFunCoeff_add_one`. -/
+/-- The coefficients $`\mathbf{F}_n` of the regularized Gauss series satisfy, for all complex
+parameters, the pole-safe recurrence
+$`(n + 1)(c + n) \mathbf{F}_{n+1} = (a + n)(b + n) \mathbf{F}_n`: the Gauss case of
+{name}`Complex.add_one_mul_prod_map_add_mul_regularizedHGFunCoeff_add_one`. -/
 theorem add_one_mul_mul_coeff_regularizedGaussHGFunSeries_add_one (a b c : ℂ) (n : ℕ) :
     (n + 1) * (c + n) * (regularizedGaussHGFunSeries a b c).coeff (n + 1) =
       (a + n) * (b + n) * (regularizedGaussHGFunSeries a b c).coeff n := by
@@ -252,9 +272,10 @@ theorem add_one_mul_mul_coeff_regularizedGaussHGFunSeries_add_one (a b c : ℂ) 
     Multiset.map_cons, Multiset.map_singleton, Multiset.prod_cons, Multiset.prod_singleton] using
     add_one_mul_prod_map_add_mul_regularizedHGFunCoeff_add_one {a, b} {c} n
 
-/-- The coefficients of the regularized Gauss series satisfy the contiguous shift in `c` and `a`
-of DLMF 15.5.15, for all complex parameters: the `n`-th coefficient of `𝐅(a, b; c; ·)` is
-`c − a` times that of `𝐅(a, b; c + 1; ·)` plus `a` times that of `𝐅(a + 1, b; c + 1; ·)`. -/
+/-- The coefficients of the regularized Gauss series satisfy the contiguous shift in {lean}`c` and
+{lean}`a` of DLMF 15.5.15, for all complex parameters: the {lean}`n`-th coefficient of
+$`\mathbf{F}(a, b; c; \cdot)` is $`c - a` times that of $`\mathbf{F}(a, b; c + 1; \cdot)` plus
+{lean}`a` times that of $`\mathbf{F}(a + 1, b; c + 1; \cdot)`. -/
 theorem coeff_regularizedGaussHGFunSeries_eq_sub_mul_add_mul (a b c : ℂ) (n : ℕ) :
     (regularizedGaussHGFunSeries a b c).coeff n =
       (c - a) * (regularizedGaussHGFunSeries a b (c + 1)).coeff n +
@@ -262,7 +283,8 @@ theorem coeff_regularizedGaussHGFunSeries_eq_sub_mul_add_mul (a b c : ℂ) (n : 
   simpa only [← regularizedHGFunCoeff_pair_singleton, Multiset.insert_eq_cons,
     Multiset.cons_zero] using regularizedHGFunCoeff_shift_bottom a c {b} 0 n
 
-/-- The Gauss case of `Complex.hasSum_regularizedHGFunCoeff_shift_bottom`, shifting `c` and `a`. -/
+/-- The Gauss case of {name}`Complex.hasSum_regularizedHGFunCoeff_shift_bottom`, shifting {lean}`c`
+and {lean}`a`. -/
 private theorem hasSum_coeff_regularizedGaussHGFunSeries_shift_bottom {a b c z s₁ s₂ : ℂ}
     (h₁ : HasSum (fun n => (regularizedGaussHGFunSeries a b (c + 1)).coeff n * z ^ n) s₁)
     (h₂ : HasSum (fun n => (regularizedGaussHGFunSeries (a + 1) b (c + 1)).coeff n * z ^ n) s₂) :
@@ -271,7 +293,7 @@ private theorem hasSum_coeff_regularizedGaussHGFunSeries_shift_bottom {a b c z s
   simp only [← regularizedHGFunCoeff_pair_singleton, Multiset.insert_eq_cons] at h₁ h₂ ⊢
   exact hasSum_regularizedHGFunCoeff_shift_bottom (b := 0) h₁ h₂
 
-/-- The Gauss case of `Complex.hasSum_regularizedHGFunCoeff_shift_top`, shifting `b`. -/
+/-- The Gauss case of {name}`Complex.hasSum_regularizedHGFunCoeff_shift_top`, shifting {lean}`b`. -/
 private theorem hasSum_coeff_regularizedGaussHGFunSeries_shift_top {a b c z s₁ s₂ : ℂ}
     (h₁ : HasSum (fun n => (regularizedGaussHGFunSeries a (b + 1) c).coeff n * z ^ n) s₁)
     (h₂ : HasSum (fun n =>
@@ -282,8 +304,8 @@ private theorem hasSum_coeff_regularizedGaussHGFunSeries_shift_top {a b c z s₁
   simpa only [Multiset.prod_singleton, Multiset.cons_zero, mul_comm z a] using
     hasSum_regularizedHGFunCoeff_shift_top (a := {a}) (b := 0) h₁ h₂
 
-/-- Recurrence relating `regularizedGaussHGFun (-(n + 1 : ℕ)) b c z` to lower-parameter values at
-`c + 1`, valid at all complex parameters including nonpositive integer values of `c`. -/
+/-- Recurrence relating {lean}`regularizedGaussHGFun (-(n + 1 : ℕ)) b c z` to lower-parameter values
+at $`c + 1`, valid at all complex parameters including nonpositive integer values of {lean}`c`. -/
 theorem regularizedGaussHGFun_neg_natCast_succ_eq_sub (b c z : ℂ) (n : ℕ) :
     regularizedGaussHGFun (-((n + 1 : ℕ) : ℂ)) b c z =
       (c + n + 1) * regularizedGaussHGFun (-((n + 1 : ℕ) : ℂ)) b (c + 1) z -
@@ -298,8 +320,9 @@ theorem regularizedGaussHGFun_neg_natCast_succ_eq_sub (b c z : ℂ) (n : ℕ) :
   push_cast at h ⊢
   linear_combination h
 
-/-- Recurrence relating `regularizedGaussHGFun (-(n + 1 : ℕ)) b c z` to shifted-parameter values at
-`b + 1`, valid at all complex parameters including nonpositive integer values of `c`. -/
+/-- Recurrence relating {lean}`regularizedGaussHGFun (-(n + 1 : ℕ)) b c z` to shifted-parameter
+values at $`b + 1`, valid at all complex parameters including nonpositive integer values of
+{lean}`c`. -/
 theorem regularizedGaussHGFun_neg_natCast_succ_eq_add (b c z : ℂ) (n : ℕ) :
     regularizedGaussHGFun (-((n + 1 : ℕ) : ℂ)) b c z =
       regularizedGaussHGFun (-((n + 1 : ℕ) : ℂ)) (b + 1) c z +
@@ -314,10 +337,11 @@ theorem regularizedGaussHGFun_neg_natCast_succ_eq_add (b c z : ℂ) (n : ℕ) :
   push_cast at h ⊢
   linear_combination h
 
-/-- The coefficients `C(m + i, m) 𝐅ₘ₊ᵢ` of `regularizedGaussHGFunSeries a b c` are
-`(a)ₘ (b)ₘ / m!` times the coefficients of `regularizedGaussHGFunSeries (a + m) (b + m) (c + m)`,
-so that the `m`-th Taylor coefficient of `𝐅(a, b; c; ·)` at a point is a multiple of
-`𝐅(a + m, b + m; c + m; ·)` there. -/
+/-- The coefficients $`C(m + i, m) \mathbf{F}_{m+i}` of {lean}`regularizedGaussHGFunSeries a b c`
+are $`(a)_m (b)_m / m!` times the coefficients of
+{lean}`regularizedGaussHGFunSeries (a + m) (b + m) (c + m)`, so that the {lean}`m`-th Taylor
+coefficient of $`\mathbf{F}(a, b; c; \cdot)` at a point is a multiple of
+$`\mathbf{F}(a + m, b + m; c + m; \cdot)` there. -/
 theorem choose_mul_coeff_regularizedGaussHGFunSeries (a b c : ℂ) (m i : ℕ) :
     ((m + i).choose m : ℂ) * (regularizedGaussHGFunSeries a b c).coeff (m + i) =
       (ascPochhammer ℂ m).eval a * (ascPochhammer ℂ m).eval b / m ! *
@@ -327,8 +351,8 @@ theorem choose_mul_coeff_regularizedGaussHGFunSeries (a b c : ℂ) (m i : ℕ) :
     show c + ((m + i : ℕ) : ℂ) = c + m + i by push_cast; ring, Nat.cast_add_choose]
   field_simp [Nat.factorial_ne_zero]
 
-/-- For `‖w‖ ≤ y < 1`, `‖𝐅(a, b; c; w)‖` is at most the majorant series
-`∑ ‖𝐅ⱼ‖ yʲ` of the coefficients of `regularizedGaussHGFunSeries a b c`. -/
+/-- For $`\|w\| \le y < 1`, $`\|\mathbf{F}(a, b; c; w)\|` is at most the majorant series
+$`\sum \|\mathbf{F}_j\| y^j` of the coefficients of {lean}`regularizedGaussHGFunSeries a b c`. -/
 theorem norm_regularizedGaussHGFun_le_tsum (a b c : ℂ) {w : ℂ} {y : ℝ} (hw : ‖w‖ ≤ y)
     (hy : y < 1) :
     ‖regularizedGaussHGFun a b c w‖ ≤
@@ -345,8 +369,9 @@ theorem norm_regularizedGaussHGFun_le_tsum (a b c : ℂ) {w : ℂ} {y : ℝ} (hw
   exact (norm_tsum_le_tsum_norm hs').trans (Summable.tsum_le_tsum hle hs' hs)
 
 open Finset in
-/-- For `‖u‖ + ‖z‖ < 1`, the norms of the terms `C(i + j, i) 𝐅ᵢ₊ⱼ uⁱ zʲ` of the binomial double
-series of `𝐅(a, b; c; u + z)` sum to the majorant series `∑ ‖𝐅ₙ‖ (‖u‖ + ‖z‖)ⁿ`. -/
+/-- For $`\|u\| + \|z\| < 1`, the norms of the terms $`C(i + j, i) \mathbf{F}_{i+j} u^i z^j` of the
+binomial double series of $`\mathbf{F}(a, b; c; u + z)` sum to the majorant series
+$`\sum \|\mathbf{F}_n\| (\|u\| + \|z\|)^n`. -/
 theorem hasSum_norm_choose_mul_coeff_regularizedGaussHGFunSeries (a b c : ℂ) {u z : ℂ}
     (h : ‖u‖ + ‖z‖ < 1) :
     HasSum (fun q : ℕ × ℕ => ‖((q.1 + q.2).choose q.1 : ℂ) *
@@ -379,8 +404,8 @@ theorem hasSum_norm_choose_mul_coeff_regularizedGaussHGFunSeries (a b c : ℂ) {
   rwa [← hgrp.tsum_eq] at hg
 
 open Finset in
-/-- For `‖u‖ + ‖z‖ < 1`, `𝐅(a, b; c; u + z)` is the sum of the binomial double series
-`∑ C(i + j, i) 𝐅ᵢ₊ⱼ uⁱ zʲ` in powers of `u` and `z`. -/
+/-- For $`\|u\| + \|z\| < 1`, $`\mathbf{F}(a, b; c; u + z)` is the sum of the binomial double series
+$`\sum C(i + j, i) \mathbf{F}_{i+j} u^i z^j` in powers of {lean}`u` and {lean}`z`. -/
 theorem hasSum_choose_mul_coeff_regularizedGaussHGFunSeries (a b c : ℂ) {u z : ℂ}
     (h : ‖u‖ + ‖z‖ < 1) :
     HasSum (fun q : ℕ × ℕ => ((q.1 + q.2).choose q.1 : ℂ) *
@@ -413,8 +438,9 @@ private theorem succ_mul_coeff_regularizedGaussHGFunSeries_succ (a b c : ℂ) (n
     Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one, hc]
   field_simp
 
-/-- On the open unit disk, the derivative of `regularizedGaussHGFun a b c` is
-`a * b * regularizedGaussHGFun (a + 1) (b + 1) (c + 1)` (DLMF 15.5.1 in regularized form). -/
+/-- On the open unit disk, the derivative of {lean}`regularizedGaussHGFun a b c` is
+$`a \cdot b \cdot \operatorname{regularizedGaussHGFun}(a + 1, b + 1, c + 1)` (DLMF 15.5.1 in
+regularized form). -/
 theorem deriv_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     deriv (regularizedGaussHGFun a b c) z =
       a * b * regularizedGaussHGFun (a + 1) (b + 1) (c + 1) z := by
@@ -436,15 +462,17 @@ theorem deriv_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     Nat.cast_add, Nat.cast_one, succ_mul_coeff_regularizedGaussHGFunSeries_succ, mul_assoc,
     regularizedGaussHGFun_eq_tsum_coeff_mul_pow, ← tsum_mul_left]
 
-/-- `HasDerivAt` form of `Complex.deriv_regularizedGaussHGFun` on the open unit disk. -/
+/-- {name}`HasDerivAt` form of {name}`Complex.deriv_regularizedGaussHGFun` on the open unit disk. -/
 theorem hasDerivAt_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt (regularizedGaussHGFun a b c)
       (a * b * regularizedGaussHGFun (a + 1) (b + 1) (c + 1) z) z := by
   rw [← deriv_regularizedGaussHGFun a b c hz]
   exact (analyticAt_regularizedGaussHGFun a b c hz).differentiableAt.hasDerivAt
 
-/-- Regularized Gauss contiguous shift in `c` and `a` on the open unit disk (DLMF 15.5.15):
-`𝐅(a, b; c; z) = (c - a) 𝐅(a, b; c + 1; z) + a 𝐅(a + 1, b; c + 1; z)`. -/
+/-- Regularized Gauss contiguous shift in {lean}`c` and {lean}`a` on the open unit disk (DLMF
+15.5.15):
+$`\mathbf{F}(a, b; c; z) = (c - a) \mathbf{F}(a, b; c + 1; z) + a \mathbf{F}(a + 1, b; c + 1; z)`.
+-/
 theorem regularizedGaussHGFun_eq_sub_mul_add_mul (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z =
       (c - a) * regularizedGaussHGFun a b (c + 1) z +
@@ -454,8 +482,8 @@ theorem regularizedGaussHGFun_eq_sub_mul_add_mul (a b c : ℂ) {z : ℂ} (hz : �
       (hasSum_regularizedGaussHGFun a b (c + 1) hz)
       (hasSum_regularizedGaussHGFun (a + 1) b (c + 1) hz)
 
-/-- Regularized Gauss contiguous shift in `b` on the open unit disk (DLMF 15.5.16_5):
-`𝐅(a, b; c; z) = 𝐅(a, b + 1; c; z) - a z 𝐅(a + 1, b + 1; c + 1; z)`. -/
+/-- Regularized Gauss contiguous shift in {lean}`b` on the open unit disk (DLMF 15.5.16\_5):
+$`\mathbf{F}(a, b; c; z) = \mathbf{F}(a, b + 1; c; z) - a z \mathbf{F}(a + 1, b + 1; c + 1; z)`. -/
 theorem regularizedGaussHGFun_eq_regularizedGaussHGFun_sub_mul_mul (a b c : ℂ) {z : ℂ}
     (hz : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z =
@@ -465,8 +493,10 @@ theorem regularizedGaussHGFun_eq_regularizedGaussHGFun_sub_mul_mul (a b c : ℂ)
     hasSum_coeff_regularizedGaussHGFunSeries_shift_top (hasSum_regularizedGaussHGFun a (b + 1) c hz)
       (hasSum_regularizedGaussHGFun (a + 1) (b + 1) (c + 1) hz)
 
-/-- Regularized differential-contiguous relation lowering `c` on the open unit disk (DLMF 15.5.4):
-`z * deriv (𝐅(a, b; c + 1)) z + c * 𝐅(a, b; c + 1; z) = 𝐅(a, b; c; z)`. -/
+/-- Regularized differential-contiguous relation lowering {lean}`c` on the open unit disk (DLMF
+15.5.4):
+$`z \operatorname{deriv}(\mathbf{F}(a, b; c + 1))(z) + c \mathbf{F}(a, b; c + 1; z) = \mathbf{F}(a, b; c; z)`.
+-/
 theorem mul_deriv_regularizedGaussHGFun_add_mul_eq (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     z * deriv (regularizedGaussHGFun a b (c + 1)) z + c * regularizedGaussHGFun a b (c + 1) z =
       regularizedGaussHGFun a b c z := by
@@ -477,17 +507,19 @@ theorem mul_deriv_regularizedGaussHGFun_add_mul_eq (a b c : ℂ) {z : ℂ} (hz :
   rw [deriv_regularizedGaussHGFun a b (c + 1) hz]
   linear_combination -h₁ + a * h₂
 
-/-- Regularized differential-contiguous relation raising `b` on the open unit disk (DLMF 15.5.3):
-`z * deriv (𝐅(a, b; c)) z + b * 𝐅(a, b; c; z) = b * 𝐅(a, b + 1; c; z)`. -/
+/-- Regularized differential-contiguous relation raising {lean}`b` on the open unit disk (DLMF
+15.5.3):
+$`z \operatorname{deriv}(\mathbf{F}(a, b; c))(z) + b \mathbf{F}(a, b; c; z) = b \mathbf{F}(a, b + 1; c; z)`.
+-/
 theorem mul_deriv_regularizedGaussHGFun_add_mul_eq_mul (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     z * deriv (regularizedGaussHGFun a b c) z + b * regularizedGaussHGFun a b c z =
       b * regularizedGaussHGFun a (b + 1) c z := by
   rw [deriv_regularizedGaussHGFun a b c hz]
   linear_combination b * regularizedGaussHGFun_eq_regularizedGaussHGFun_sub_mul_mul a b c hz
 
-/-- Regularized differential-contiguous relation lowering `b` on the open unit disk (DLMF 15.5.19):
-`z * (1 - z) * deriv (𝐅(a, b; c)) z` equals
-`(c - b) * 𝐅(a, b - 1; c; z) - (c - b - a * z) * 𝐅(a, b; c; z)`. -/
+/-- Regularized differential-contiguous relation lowering {lean}`b` on the open unit disk (DLMF
+15.5.19): $`z (1 - z) \operatorname{deriv}(\mathbf{F}(a, b; c))(z)` equals
+$`(c - b) \mathbf{F}(a, b - 1; c; z) - (c - b - a z) \mathbf{F}(a, b; c; z)`. -/
 theorem mul_one_sub_mul_deriv_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     z * (1 - z) * deriv (regularizedGaussHGFun a b c) z =
       (c - b) * regularizedGaussHGFun a (b - 1) c z -
@@ -503,8 +535,8 @@ theorem mul_one_sub_mul_deriv_regularizedGaussHGFun (a b c : ℂ) {z : ℂ} (hz 
   rw [deriv_regularizedGaussHGFun a b c hz]
   linear_combination -a * z * h₁ - a * z * h₂ - (c - b) * h₃
 
-/-- The regularized Gaussian hypergeometric function is jointly analytic in `(a, b, c, z)` at every
-point where `‖z‖ < 1`. -/
+/-- The regularized Gaussian hypergeometric function is jointly analytic in $`(a, b, c, z)` at every
+point where $`\|z\| < 1`. -/
 theorem analyticAt_uncurry_regularizedGaussHGFun {p : ℂ × ℂ × ℂ × ℂ} (hp : ‖p.2.2.2‖ < 1) :
     AnalyticAt ℂ (fun q : ℂ × ℂ × ℂ × ℂ =>
       regularizedGaussHGFun q.1 q.2.1 q.2.2.1 q.2.2.2) p := by
@@ -517,8 +549,8 @@ theorem analyticAt_uncurry_regularizedGaussHGFun {p : ℂ × ℂ × ℂ × ℂ} 
     (Eventually.of_forall fun q => by
       simp [regularizedGaussHGFun_eq_regularizedHGFun, ← Multiset.cons_coe])
 
-/-- `Complex.regularizedGaussHGFun` composed with four analytic functions is analytic wherever the
-fourth function takes values in the open unit disk. -/
+/-- {name}`Complex.regularizedGaussHGFun` composed with four analytic functions is analytic wherever
+the fourth function takes values in the open unit disk. -/
 theorem _root_.AnalyticAt.regularizedGaussHGFun {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {fa fb fc fz : E → ℂ} {x : E}
     (ha : AnalyticAt ℂ fa x) (hb : AnalyticAt ℂ fb x)
@@ -526,8 +558,8 @@ theorem _root_.AnalyticAt.regularizedGaussHGFun {E : Type*} [NormedAddCommGroup 
     AnalyticAt ℂ (fun w => Complex.regularizedGaussHGFun (fa w) (fb w) (fc w) (fz w)) x :=
   (analyticAt_uncurry_regularizedGaussHGFun hz_lt).comp (ha.prod (hb.prod (hc.prod hz)))
 
-/-- `Complex.regularizedGaussHGFun` composed with four complex-differentiable functions at `x` is
-complex-differentiable at `x` when `‖fz x‖ < 1`. -/
+/-- {name}`Complex.regularizedGaussHGFun` composed with four complex-differentiable functions at
+{lean}`x` is complex-differentiable at {lean}`x` when {lean}`‖fz x‖ < 1`. -/
 theorem _root_.DifferentiableAt.regularizedGaussHGFun {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {fa fb fc fz : E → ℂ} {x : E}
     (ha : DifferentiableAt ℂ fa x) (hb : DifferentiableAt ℂ fb x)
@@ -536,8 +568,9 @@ theorem _root_.DifferentiableAt.regularizedGaussHGFun {E : Type*} [NormedAddComm
   (analyticAt_uncurry_regularizedGaussHGFun hz_lt).differentiableAt.comp x
     (ha.prodMk (hb.prodMk (hc.prodMk hz)))
 
-/-- `Complex.regularizedGaussHGFun` composed with four functions complex-differentiable within `s`
-at `x` is complex-differentiable within `s` at `x` when `‖fz x‖ < 1`. -/
+/-- {name}`Complex.regularizedGaussHGFun` composed with four functions complex-differentiable within
+{lean}`s` at {lean}`x` is complex-differentiable within {lean}`s` at {lean}`x` when
+{lean}`‖fz x‖ < 1`. -/
 theorem _root_.DifferentiableWithinAt.regularizedGaussHGFun {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {fa fb fc fz : E → ℂ} {s : Set E} {x : E}
     (ha : DifferentiableWithinAt ℂ fa s x) (hb : DifferentiableWithinAt ℂ fb s x)
@@ -548,8 +581,8 @@ theorem _root_.DifferentiableWithinAt.regularizedGaussHGFun {E : Type*} [NormedA
   (analyticAt_uncurry_regularizedGaussHGFun hz_lt).differentiableAt.comp_differentiableWithinAt x
     (ha.prodMk (hb.prodMk (hc.prodMk hz)))
 
-/-- `Complex.regularizedGaussHGFun` composed with four functions complex-differentiable on `s` is
-complex-differentiable on `s` when `‖fz x‖ < 1` on `s`. -/
+/-- {name}`Complex.regularizedGaussHGFun` composed with four functions complex-differentiable on
+{lean}`s` is complex-differentiable on {lean}`s` when {lean}`‖fz x‖ < 1` on {lean}`s`. -/
 theorem _root_.DifferentiableOn.regularizedGaussHGFun {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {fa fb fc fz : E → ℂ} {s : Set E}
     (ha : DifferentiableOn ℂ fa s) (hb : DifferentiableOn ℂ fb s)
@@ -558,8 +591,8 @@ theorem _root_.DifferentiableOn.regularizedGaussHGFun {E : Type*} [NormedAddComm
     DifferentiableOn ℂ (fun w => Complex.regularizedGaussHGFun (fa w) (fb w) (fc w) (fz w)) s :=
   fun x hx => (ha x hx).regularizedGaussHGFun (hb x hx) (hc x hx) (hz x hx) (hz_lt x hx)
 
-/-- `Complex.regularizedGaussHGFun` composed with four complex-differentiable functions is
-complex-differentiable everywhere when `‖fz x‖ < 1` everywhere. -/
+/-- {name}`Complex.regularizedGaussHGFun` composed with four complex-differentiable functions is
+complex-differentiable everywhere when {lean}`‖fz x‖ < 1` everywhere. -/
 theorem _root_.Differentiable.regularizedGaussHGFun {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {fa fb fc fz : E → ℂ}
     (ha : Differentiable ℂ fa) (hb : Differentiable ℂ fb)
@@ -567,9 +600,10 @@ theorem _root_.Differentiable.regularizedGaussHGFun {E : Type*} [NormedAddCommGr
     Differentiable ℂ fun w => Complex.regularizedGaussHGFun (fa w) (fb w) (fc w) (fz w) :=
   fun x => (ha x).regularizedGaussHGFun (hb x) (hc x) (hz x) (hz_lt x)
 
-/-- Regularized three-term contiguous relation raising `a`, `b` and `c` on the open unit disk:
-`𝐅(a, b; c; z) = c (1 - z) 𝐅(a + 1, b + 1; c + 1; z) + (c - a)(c - b) z 𝐅(a + 1, b + 1; c + 2; z)`,
-for all complex `a`, `b`, `c`. -/
+/-- Regularized three-term contiguous relation raising {lean}`a`, {lean}`b` and {lean}`c` on the
+open unit disk:
+$`\mathbf{F}(a, b; c; z) = c (1 - z) \mathbf{F}(a + 1, b + 1; c + 1; z) + (c - a)(c - b) z \mathbf{F}(a + 1, b + 1; c + 2; z)`,
+for all complex {lean}`a`, {lean}`b`, {lean}`c`. -/
 theorem regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z =
       c * (1 - z) * regularizedGaussHGFun (a + 1) (b + 1) (c + 1) z +
@@ -602,9 +636,10 @@ theorem regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul (a b c : ℂ) {z : ℂ}
     mul_left_cancel₀ (Set.mem_compl_singleton_iff.mp ha') (hmul a')
   exact congrFun hext a
 
-/-- **Gauss's hypergeometric equation** (DLMF 15.10.1): on the open unit disk, `w = 𝐅(a, b; c; ·)`
-satisfies `z (1 - z) w''(z) + (c - (a + b + 1) z) w'(z) - a b w(z) = 0`, for all complex `a`, `b`,
-`c`. -/
+/-- *Gauss's hypergeometric equation* (DLMF 15.10.1): on the open unit disk,
+$`w = \mathbf{F}(a, b; c; \cdot)` satisfies
+$`z (1 - z) w''(z) + (c - (a + b + 1) z) w'(z) - a b w(z) = 0`, for all complex {lean}`a`,
+{lean}`b`, {lean}`c`. -/
 theorem regularizedGaussHGFun_ode (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     z * (1 - z) * deriv^[2] (regularizedGaussHGFun a b c) z +
       (c - (a + b + 1) * z) * deriv (regularizedGaussHGFun a b c) z -

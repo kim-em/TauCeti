@@ -11,56 +11,62 @@ public import TauCeti.Analysis.Complex.QuasiPeriodic.Fourier
 public import TauCeti.Analysis.SpecialFunctions.Mathieu.Floquet.Basic
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier series of Floquet solutions of Mathieu's equation
 
-A Floquet solution of Mathieu's equation `w'' + (a - 2q cos 2z) w = 0` with Floquet exponent `ν`
-is an entire solution with `w (z + π) = e^{iπν} w z`. Then `e^{-iνz} w z` is entire and
-`π`-periodic, so `w` has the Fourier expansion
+A Floquet solution of Mathieu's equation $`w'' + (a - 2q \cos 2z) w = 0` with Floquet exponent
+$`\nu` is an entire solution with $`w(z + \pi) = e^{i\pi\nu} w(z)`. Then $`e^{-i\nu z} w(z)` is
+entire and $`\pi`-periodic, so $`w` has the Fourier expansion
 
-  `w z = ∑_{n ∈ ℤ} c_{2n} e^{i(ν+2n)z}`,  `c_{2n} = (1/π) ∫₀^π e^{-i(ν+2n)x} w(x) dx`,
+  $`w z = \sum_{n \in \mathbb{Z}} c_{2n} e^{i(\nu+2n)z}`,
+  $`c_{2n} = \frac{1}{\pi} \int_0^\pi e^{-i(\nu+2n)x} w(x) \, dx`,
 
-which converges absolutely and locally uniformly on `ℂ` (DLMF 28.2.18). Substituting the series into
-the equation gives the three-term recurrence (DLMF 28.2.19)
+which converges absolutely and locally uniformly on $`\mathbb{C}` (DLMF 28.2.18). Substituting the
+series into the equation gives the three-term recurrence (DLMF 28.2.19)
 
-  `(a - (ν + 2n)²) c_{2n} - q (c_{2n-2} + c_{2n+2}) = 0`.
+  $`(a - (\nu + 2n)^2) c_{2n} - q (c_{2n-2} + c_{2n+2}) = 0`.
 
-Conversely (DLMF 28.2.20), every nontrivial bounded solution of the recurrence is the
-coefficient sequence of a Floquet solution with exponent `ν`. Boundedness and the recurrence force
-the coefficients to decay faster than every exponential, so the series can be differentiated
-termwise on all of `ℂ`.
+Conversely (DLMF 28.2.20), every nontrivial bounded solution of the recurrence is the coefficient
+sequence of a Floquet solution with exponent $`\nu`. Boundedness and the recurrence force the
+coefficients to decay faster than every exponential, so the series can be differentiated termwise on
+all of $`\mathbb{C}`.
 
-We index the coefficient `c_{2n}` by `n : ℤ`.
+We index the coefficient $`c_{2n}` by $`n : \mathbb{Z}`.
 
 ## Main definitions
 
-* `TauCeti.mathieuFloquetCoeff ν w n`: the Fourier coefficient
-  `(1/π) ∫₀^π e^{-i(ν+2n)x} w(x) dx`.
+* {forward_lean}`TauCeti.mathieuFloquetCoeff ν w n`: the Fourier coefficient
+  $`\frac{1}{\pi} \int_0^\pi e^{-i(\nu+2n)x} w(x) \, dx`.
 
 ## Main results
 
-* `TauCeti.hasSum_mathieuFloquetCoeff`: the Fourier expansion of an entire function with
-  `w (z + π) = e^{iπν} w z`.
-* `TauCeti.summable_norm_mathieuFloquetCoeff_mul_exp`: the coefficients decay faster than every
-  exponential.
-* `TauCeti.hasSumLocallyUniformlyOn_mathieuFloquetCoeff`,
-  `TauCeti.summable_norm_mathieuFloquetCoeff_mul_cexp`: locally uniform and absolute
+* {forward}`TauCeti.hasSum_mathieuFloquetCoeff`: the Fourier expansion of an entire function with
+  $`w(z + \pi) = e^{i\pi\nu} w(z)`.
+* {forward}`TauCeti.summable_norm_mathieuFloquetCoeff_mul_exp`: the coefficients decay faster than
+  every exponential.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_mathieuFloquetCoeff`,
+  {forward}`TauCeti.summable_norm_mathieuFloquetCoeff_mul_cexp`: locally uniform and absolute
   convergence of the expansion.
-* `TauCeti.mathieuFloquetCoeff_eq_of_hasSum`: recovery of coefficients from a real-line expansion.
-* `TauCeti.summable_norm_mul_exp_of_mathieu_recurrence`: decay of bounded recurrence solutions.
-* `TauCeti.mathieuFloquetCoeff_recurrence`: the recurrence DLMF 28.2.19.
-* `TauCeti.exists_mathieuFloquet_of_recurrence`: the converse DLMF 28.2.20.
+* {forward}`TauCeti.mathieuFloquetCoeff_eq_of_hasSum`: recovery of coefficients from a real-line
+  expansion.
+* {forward}`TauCeti.summable_norm_mul_exp_of_mathieu_recurrence`: decay of bounded recurrence
+  solutions.
+* {forward}`TauCeti.mathieuFloquetCoeff_recurrence`: the recurrence DLMF 28.2.19.
+* {forward}`TauCeti.exists_mathieuFloquet_of_recurrence`: the converse DLMF 28.2.20.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §28.2(iv),
-  <https://dlmf.nist.gov/28.2.iv>, equations 28.2.14–28.2.20.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+  {url}`https://dlmf.nist.gov/28.2.iv`, equations 28.2.14–28.2.20.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §§19.4, 19.41, pp. 412–414.
-* The proofs follow B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>, file
-  `DLMF/Mathieu/Properties/Floquet.lean`, with the Fourier expansion taken from the twisted
-  Fourier series of quasi-periodic entire functions.
+* The proofs follow B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF),
+  {url}`https://github.com/bjbraams/lean-DLMF`, file DLMF/Mathieu/Properties/Floquet.lean, with the
+  Fourier expansion taken from the twisted Fourier series of quasi-periodic entire functions.
 -/
 
 public section
@@ -72,12 +78,12 @@ namespace TauCeti
 
 variable {a q ν : ℂ} {w : ℂ → ℂ}
 
-/-- The Fourier coefficient `c_{2n} = (1/π) ∫₀^π e^{-i(ν+2n)x} w(x) dx` of a function `w` with
-respect to the Floquet exponent `ν` (DLMF 28.2.18). -/
+/-- The Fourier coefficient $`c_{2n} = \frac{1}{\pi} \int_0^\pi e^{-i(\nu+2n)x} w(x) \, dx` of a
+function {lean}`w` with respect to the Floquet exponent {lean}`ν` (DLMF 28.2.18). -/
 noncomputable def mathieuFloquetCoeff (ν : ℂ) (w : ℂ → ℂ) (n : ℤ) : ℂ :=
   (π : ℂ)⁻¹ * ∫ x in (0 : ℝ)..π, cexp (-(I * (ν + 2 * n) * x)) * w x
 
-/-- Integral formula for the Floquet coefficient indexed by `n`. -/
+/-- Integral formula for the Floquet coefficient indexed by {lean}`n`. -/
 theorem mathieuFloquetCoeff_eq_integral (ν : ℂ) (w : ℂ → ℂ) (n : ℤ) :
     mathieuFloquetCoeff ν w n =
       (π : ℂ)⁻¹ * ∫ x in (0 : ℝ)..π, cexp (-(I * (ν + 2 * n) * x)) * w x := (rfl)
@@ -94,7 +100,7 @@ theorem mathieuFloquetCoeff_smul (ν b : ℂ) (w : ℂ → ℂ) (n : ℤ) :
   simp only [mathieuFloquetCoeff, Pi.smul_apply, smul_eq_mul, mul_left_comm _ b,
     intervalIntegral.integral_const_mul]
 
-/-- Floquet coefficients are additive on functions interval-integrable on `[0, π]`. -/
+/-- Floquet coefficients are additive on functions interval-integrable on $`[0, \pi]`. -/
 theorem mathieuFloquetCoeff_add {v : ℂ → ℂ}
     (hw : IntervalIntegrable (fun x : ℝ => w x) MeasureTheory.volume 0 π)
     (hv : IntervalIntegrable (fun x : ℝ => v x) MeasureTheory.volume 0 π) (n : ℤ) :
@@ -106,8 +112,8 @@ theorem mathieuFloquetCoeff_add {v : ℂ → ℂ}
 
 private theorem pi_ne_zero' : (π : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
 
-/-- `mathieuFloquetCoeff` as the twisted Fourier coefficient of the `1`-periodic function
-`z ↦ e^{-iπνz} w(πz)`. -/
+/-- {name}`mathieuFloquetCoeff` as the twisted Fourier coefficient of the $`1`-periodic function
+$`z \mapsto e^{-i\pi\nu z} w(\pi z)`. -/
 theorem mathieuFloquetCoeff_eq_twistedFourierCoeff (ν : ℂ) (w : ℂ → ℂ) (n : ℤ) :
     mathieuFloquetCoeff ν w n =
       twistedFourierCoeff 0 (fun z => cexp (-(π * I * ν * z)) * w (π * z)) n := by
@@ -132,8 +138,8 @@ private theorem floquetTwist_add_one (hper : ∀ z, w (z + π) = cexp (π * I * 
   congr 2
   ring
 
-/-- **Fourier expansion of a Floquet solution** (DLMF 28.2.18). An entire function with
-`w (z + π) = e^{iπν} w z` is the sum of its series `∑ c_{2n} e^{i(ν+2n)z}`. -/
+/-- *Fourier expansion of a Floquet solution* (DLMF 28.2.18). An entire function with
+$`w(z + \pi) = e^{i\pi\nu} w(z)` is the sum of its series $`\sum c_{2n} e^{i(\nu+2n)z}`. -/
 theorem hasSum_mathieuFloquetCoeff (hw : Differentiable ℂ w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) (z : ℂ) :
     HasSum (fun n : ℤ => mathieuFloquetCoeff ν w n * cexp (I * (ν + 2 * n) * z)) (w z) := by
@@ -161,7 +167,7 @@ private theorem exp_two_mul_abs_le (n : ℤ) (R : ℝ) :
     exact (le_of_eq (by ring_nf)).trans (le_add_of_nonneg_left (Real.exp_pos _).le)
 
 /-- The Fourier coefficients of a Floquet solution decay faster than every exponential:
-`∑ |c_{2n}| e^{2|n|R} < ∞` for every real `R`. -/
+$`\sum |c_{2n}| e^{2|n|R} < \infty` for every real {lean}`R`. -/
 theorem summable_norm_mathieuFloquetCoeff_mul_exp (hw : Differentiable ℂ w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) (R : ℝ) :
     Summable fun n : ℤ => ‖mathieuFloquetCoeff ν w n‖ * Real.exp (2 * |(n : ℝ)| * R) := by
@@ -179,7 +185,7 @@ theorem summable_norm_mathieuFloquetCoeff_mul_exp (hw : Differentiable ℂ w)
   gcongr
   simpa [neg_mul, mul_neg] using exp_two_mul_abs_le n R
 
-/-! ### Series `∑ c n e^{i(ν+2n)z}` with superexponentially decaying coefficients -/
+/-! ### Series $`\sum c(n) e^{i(\nu+2n)z}` with superexponentially decaying coefficients -/
 
 section Series
 
@@ -269,7 +275,7 @@ private theorem summable_mul_factor
         gcongr
     _ = _ := by ring
 
-/-- Termwise evaluation of Mathieu's operator on the series `∑ c n e^{i(ν+2n)z}`. -/
+/-- Termwise evaluation of Mathieu's operator on the series $`\sum c(n) e^{i(\nu+2n)z}`. -/
 private theorem hasSum_mathieu_tsum_mul_cexp
     (hc : ∀ R : ℝ, Summable fun n : ℤ => ‖c n‖ * Real.exp (2 * |(n : ℝ)| * R)) (z : ℂ) :
     HasSum (fun n : ℤ => ((a - (ν + 2 * n) ^ 2) * c n - q * (c (n - 1) + c (n + 1))) *
@@ -313,7 +319,7 @@ private theorem hasSum_mathieu_tsum_mul_cexp
     simp only [he]
     ring
 
-/-- A Floquet expansion on the real line determines the coefficients of `w`. -/
+/-- A Floquet expansion on the real line determines the coefficients of {lean}`w`. -/
 theorem mathieuFloquetCoeff_eq_of_hasSum
     (h : ∀ x : ℝ, HasSum (fun n : ℤ => c n * cexp (I * (ν + 2 * n) * x)) (w x)) :
     mathieuFloquetCoeff ν w = c := by
@@ -352,7 +358,7 @@ private theorem tsum_mathieuFloquetCoeff (hw : Differentiable ℂ w)
     (fun z => ∑' n : ℤ, mathieuFloquetCoeff ν w n * cexp (I * (ν + 2 * n) * z)) = w :=
   funext fun z => (hasSum_mathieuFloquetCoeff hw hper z).tsum_eq
 
-/-- The Fourier expansion of a Floquet solution converges locally uniformly on `ℂ`. -/
+/-- The Fourier expansion of a Floquet solution converges locally uniformly on $`\mathbb{C}`. -/
 theorem hasSumLocallyUniformlyOn_mathieuFloquetCoeff (hw : Differentiable ℂ w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) :
     HasSumLocallyUniformlyOn
@@ -360,8 +366,8 @@ theorem hasSumLocallyUniformlyOn_mathieuFloquetCoeff (hw : Differentiable ℂ w)
   simpa only [tsum_mathieuFloquetCoeff hw hper] using
     hasSumLocallyUniformlyOn_mul_cexp (ν := ν) (summable_norm_mathieuFloquetCoeff_mul_exp hw hper)
 
-/-- **The Fourier coefficients of a Floquet solution satisfy the three-term recurrence**
-`(a - (ν + 2n)²) c_{2n} - q (c_{2n-2} + c_{2n+2}) = 0` (DLMF 28.2.19). -/
+/-- *The Fourier coefficients of a Floquet solution satisfy the three-term recurrence*
+$`(a - (\nu + 2n)^2) c_{2n} - q (c_{2n-2} + c_{2n+2}) = 0` (DLMF 28.2.19). -/
 theorem mathieuFloquetCoeff_recurrence (hw : IsMathieuSolution a q w)
     (hper : ∀ z, w (z + π) = cexp (π * I * ν) * w z) (n : ℤ) :
     (a - (ν + 2 * n) ^ 2) * mathieuFloquetCoeff ν w n -
@@ -377,8 +383,8 @@ theorem mathieuFloquetCoeff_recurrence (hw : IsMathieuSolution a q w)
     hw.deriv_deriv_add] at h
   exact h
 
-/-- One step of the decay estimate: for large `|n|` the recurrence DLMF 28.2.19 bounds `|c_{2n}|`
-by `θ / 2` times the sum of its two neighbours. -/
+/-- One step of the decay estimate: for large $`|n|` the recurrence DLMF 28.2.19 bounds $`|c_{2n}|`
+by $`\theta / 2` times the sum of its two neighbours. -/
 private theorem norm_le_of_recurrence {c : ℤ → ℂ}
     (hrec : ∀ n : ℤ, (a - (ν + 2 * n) ^ 2) * c n - q * (c (n - 1) + c (n + 1)) = 0)
     {θ : ℝ} (hθ0 : 0 < θ) {K : ℕ} (hK : ‖ν‖ + ‖a‖ + 2 * ‖q‖ / θ + 1 ≤ K) {n : ℤ}
@@ -411,8 +417,9 @@ private theorem norm_le_of_recurrence {c : ℤ → ℂ}
       mul_le_mul hq (norm_add_le _ _) (norm_nonneg _) (by positivity)
     _ = _ := by ring
 
-/-- A solution of the recurrence DLMF 28.2.19 bounded by `B` satisfies
-`|c_{2n}| θ^K ≤ B θ^{|n|}` for every `0 < θ ≤ 1`, with `K` depending on `θ`. -/
+/-- A solution of the recurrence DLMF 28.2.19 bounded by {lean}`B` satisfies
+$`|c_{2n}| \theta^K \le B \theta^{|n|}` for every $`0 < \theta \le 1`, with {lean}`K` depending on
+{lean}`θ`. -/
 private theorem norm_mul_pow_le_of_recurrence {c : ℤ → ℂ}
     (hrec : ∀ n : ℤ, (a - (ν + 2 * n) ^ 2) * c n - q * (c (n - 1) + c (n + 1)) = 0)
     {θ B : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ 1) (hB : ∀ n, ‖c n‖ ≤ B) {K : ℕ}
@@ -468,10 +475,10 @@ theorem summable_norm_mul_exp_of_mathieu_recurrence {c : ℤ → ℂ}
     _ = B / θ ^ K * (θ ^ n.natAbs * Real.exp (2 * |(n : ℝ)| * R)) := by ring
     _ ≤ _ := by gcongr
 
-/-- **Converse to the recurrence** (DLMF 28.2.20). A nontrivial bounded solution `c` of
-the recurrence `(a - (ν + 2n)²) c_{2n} - q (c_{2n-2} + c_{2n+2}) = 0` is the coefficient sequence
-of a nontrivial Floquet solution `w z = ∑ c_{2n} e^{i(ν+2n)z}` of Mathieu's equation with
-exponent `ν`. -/
+/-- *Converse to the recurrence* (DLMF 28.2.20). A nontrivial bounded solution {lean}`c` of the
+recurrence $`(a - (\nu + 2n)^2) c_{2n} - q (c_{2n-2} + c_{2n+2}) = 0` is the coefficient sequence of
+a nontrivial Floquet solution $`w(z) = \sum c_{2n} e^{i(\nu+2n)z}` of Mathieu's equation with
+exponent {lean}`ν`. -/
 theorem exists_mathieuFloquet_of_recurrence {c : ℤ → ℂ} (hc : ∃ B, ∀ n, ‖c n‖ ≤ B)
     (hrec : ∀ n : ℤ, (a - (ν + 2 * n) ^ 2) * c n - q * (c (n - 1) + c (n + 1)) = 0)
     (hc0 : c ≠ 0) :

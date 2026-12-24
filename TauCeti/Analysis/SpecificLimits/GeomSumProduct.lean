@@ -13,36 +13,43 @@ import Mathlib.Topology.Algebra.InfiniteSum.GroupCompletion
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.SpecificLimits.Normed
 import TauCeti.Topology.Algebra.InfiniteSum.LinearRecurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generating function of a product of two geometric partial sums
 
-Write `S_a(k) = ∑_{i ≤ k} aⁱ`. In a normed field, if `x`, `a x`, `b x` and `a b x` all have norm
-less than one, then
+Write $`S_a(k) = \sum_{i \le k} a^i`. In a normed field, if $`x`, $`a x`, $`b x` and $`a b x` all
+have norm less than one, then
 
-`∑_k S_a(k) S_b(k) xᵏ = (1 - a b x²) / ((1 - x) (1 - a x) (1 - b x) (1 - a b x))`.
+$`\sum_k S_a(k) S_b(k) x^k = (1 - a b x^2) / ((1 - x) (1 - a x) (1 - b x) (1 - a b x))`.
 
-No hypothesis `a ≠ 1` or `b ≠ 1` is needed: instead of the closed form of `S_a(k)`, the proof uses
-the first-order recurrences `S_a(k + 1) = a S_a(k) + 1` and
-`S_a(k + 1) S_b(k + 1) = a b S_a(k) S_b(k) + S_a(k + 1) + S_b(k + 1) - 1`, summed by
-`HasSum.eq_smul_add_of_linearRec₁`. The series converges absolutely, since its `k`-th term has norm
-at most `(k + 1)² Rᵏ`, where `R < 1` is the largest of the four norms. Completeness is not needed:
-the identity is proved in the completion of the field and pulled back.
+No hypothesis $`a \ne 1` or $`b \ne 1` is needed: instead of the closed form of $`S_a(k)`, the proof
+uses the first-order recurrences $`S_a(k + 1) = a S_a(k) + 1` and
+$`S_a(k + 1) S_b(k + 1) = a b S_a(k) S_b(k) + S_a(k + 1) + S_b(k + 1) - 1`, summed by
+{name}`HasSum.eq_smul_add_of_linearRec₁`. The series converges absolutely, since its $`k`-th term
+has norm at most $`(k + 1)^2 R^k`, where $`R < 1` is the largest of the four norms. Completeness is
+not needed: the identity is proved in the completion of the field and pulled back.
 
-At `a = p^α`, `b = p^β` and `x = p^(-s)` this is the local factor at a prime `p` of the Dirichlet
-series of `σ_α(n) σ_β(n)` (Ramanujan's identity).
+At $`a = p^{\alpha}`, $`b = p^{\beta}` and $`x = p^{-s}` this is the local factor at a prime $`p` of
+the Dirichlet series of $`\sigma_{\alpha}(n) \sigma_{\beta}(n)` (Ramanujan's identity).
 
 ## Main results
 
-* `TauCeti.summable_norm_geom_sum_mul_geom_sum_mul_geometric`: the series converges absolutely.
-* `TauCeti.hasSum_geom_sum_mul_geom_sum_mul_geometric`: the identity above.
+* {forward}`TauCeti.summable_norm_geom_sum_mul_geom_sum_mul_geometric`: the series converges
+  absolutely.
+* {forward}`TauCeti.hasSum_geom_sum_mul_geom_sum_mul_geometric`: the identity above.
 
 ## References
 
 * Alex Kontorovich, Terence Tao and contributors, [Prime Number Theorem and More][PNTGeomSum],
-  `IwaniecKowalskiCh1.lean`, `ramanujan_geom_product_sum` (over `ℂ`, assuming summability).
+  [IwaniecKowalskiCh1.lean][IwaniecKowalskiCh1], the project's lemma on the Ramanujan geometric
+  product sum (over $`\mathbb{C}`, assuming summability).
 
 [PNTGeomSum]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/301f8be/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean
+
+[IwaniecKowalskiCh1]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/301f8be6c9860d0bf99f15670986593695abc95f/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean
 -/
 
 public section
@@ -53,8 +60,8 @@ namespace TauCeti
 
 variable {K : Type*} [NormedField K] {a b x : K}
 
-/-- For `i, j ≤ k`, the monomial `aⁱ bʲ xᵏ` has norm at most `Rᵏ`, where `R` is the largest of
-`‖x‖`, `‖a x‖`, `‖b x‖` and `‖a b x‖`. -/
+/-- For $`i, j \le k`, the monomial $`a^i b^j x^k` has norm at most $`R^k`, where $`R` is the
+largest of $`\|x\|`, $`\|a x\|`, $`\|b x\|` and $`\|a b x\|`. -/
 private theorem norm_pow_mul_pow_mul_pow_le {i j k : ℕ} (hi : i ≤ k) (hj : j ≤ k) :
     ‖a ^ i * b ^ j * x ^ k‖ ≤ max (max ‖x‖ ‖a * x‖) (max ‖b * x‖ ‖a * b * x‖) ^ k := by
   wlog hij : i ≤ j generalizing a b i j
@@ -73,10 +80,10 @@ private theorem norm_pow_mul_pow_mul_pow_le {i j k : ℕ} (hi : i ≤ k) (hj : j
   · exact le_max_of_le_right (le_max_left _ _)
   · exact le_max_of_le_left (le_max_left _ _)
 
-/-- If `x`, `a x`, `b x` and `a b x` have norm less than one, the series
-`∑_k S_a(k) S_b(k) xᵏ`, where `S_a(k) = ∑_{i ≤ k} aⁱ`, converges absolutely: its `k`-th term has
-norm at most `(k + 1)² Rᵏ`, where `R < 1` is the largest of `‖x‖`, `‖a x‖`, `‖b x‖` and
-`‖a b x‖`. -/
+/-- If {lean}`x`, $`a x`, $`b x` and $`a b x` have norm less than one, the series
+$`\sum_k S_a(k) S_b(k) x^k`, where $`S_a(k) = \sum_{i \le k} a^i`, converges absolutely: its $`k`-th
+term has norm at most $`(k + 1)^2 R^k`, where $`R < 1` is the largest of $`\|x\|`, $`\|a x\|`,
+$`\|b x\|` and $`\|a b x\|`. -/
 theorem summable_norm_geom_sum_mul_geom_sum_mul_geometric (hx : ‖x‖ < 1) (ha : ‖a * x‖ < 1)
     (hb : ‖b * x‖ < 1) (hab : ‖a * b * x‖ < 1) :
     Summable fun k : ℕ ↦
@@ -131,9 +138,9 @@ private theorem hasSum_geom_sum_mul_geom_sum_mul_geometric_of_complete [Complete
   field_simp at H ⊢
   linear_combination -H
 
-/-- **The generating function of `S_a(k) S_b(k)`.** In a normed field, if `x`, `a x`, `b x` and
-`a b x` have norm less than one, then, with `S_a(k) = ∑_{i ≤ k} aⁱ`,
-`∑_k S_a(k) S_b(k) xᵏ = (1 - a b x²) / ((1 - x) (1 - a x) (1 - b x) (1 - a b x))`. -/
+/-- *The generating function of $`S_a(k) S_b(k)`.* In a normed field, if {lean}`x`, $`a x`, $`b x`
+and $`a b x` have norm less than one, then, with $`S_a(k) = \sum_{i \le k} a^i`,
+$`\sum_k S_a(k) S_b(k) x^k = (1 - a b x^2) / ((1 - x) (1 - a x) (1 - b x) (1 - a b x))`. -/
 theorem hasSum_geom_sum_mul_geom_sum_mul_geometric (hx : ‖x‖ < 1) (ha : ‖a * x‖ < 1)
     (hb : ‖b * x‖ < 1) (hab : ‖a * b * x‖ < 1) :
     HasSum (fun k : ℕ ↦ (∑ i ∈ range (k + 1), a ^ i) * (∑ i ∈ range (k + 1), b ^ i) * x ^ k)

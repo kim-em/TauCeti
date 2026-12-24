@@ -14,13 +14,15 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+set_option doc.verso true
+
 /-!
 # Mixed squared-cosecant integral
 
 We bound the integral of a product of two squared cosecants over the two arcs left after
 cutting out neighborhoods of their poles. This is the integral majorant used for the mixed
 row sum in the weighted Hilbert inequality. The bound is that of Montgomery and Vaughan,
-*Hilbert's inequality*, J. London Math. Soc. (2) **8** (1974), 73–82, Lemma 5. We use a
+_Hilbert's inequality_, J. London Math. Soc. (2) *8* (1974), 73–82, Lemma 5. We use a
 real antiderivative: the cotangent and logarithmic corrections at the cut endpoints both
 have nonpositive sign.
 -/
@@ -31,18 +33,18 @@ open Real Set
 
 namespace TauCeti
 
-/-- The cotangent-logarithm primitive for the product of squared cosecants at `x` and `x - a`,
-valid where `sin a`, `sin x`, and `sin (x - a)` are nonzero. -/
+/-- The cotangent-logarithm primitive for the product of squared cosecants at {lean}`x` and
+$`x - a`, valid where {lean}`sin a`, {lean}`sin x`, and {lean}`sin (x - a)` are nonzero. -/
 noncomputable def mixedCosecantPrimitive (a x : ℝ) : ℝ :=
   (-cot x - cot (x - a) + 2 * cot a * (log (sin x) - log (sin (x - a)))) / sin a ^ 2
 
-/-- The explicit formula for `mixedCosecantPrimitive`. -/
+/-- The explicit formula for {name}`mixedCosecantPrimitive`. -/
 theorem mixedCosecantPrimitive_def (a x : ℝ) :
     mixedCosecantPrimitive a x =
       (-cot x - cot (x - a) + 2 * cot a * (log (sin x) - log (sin (x - a)))) / sin a ^ 2 := (rfl)
 
 /-- The mixed cosecant primitive differentiates to the product of squared cosecants where
-neither sine vanishes and the shift is not a multiple of `π`. -/
+neither sine vanishes and the shift is not a multiple of $`\pi`. -/
 theorem hasDerivAt_mixedCosecantPrimitive {a x : ℝ}
     (ha : sin a ≠ 0) (hx : sin x ≠ 0) (hxa : sin (x - a) ≠ 0) :
     HasDerivAt (mixedCosecantPrimitive a) ((sin x ^ 2)⁻¹ * (sin (x - a) ^ 2)⁻¹) x := by
@@ -73,9 +75,9 @@ theorem continuousOn_inv_sin_sq_mul_inv_sin_sub_sq (a : ℝ) :
     (hs.pow 2).continuousOn.fun_inv₀ (fun _ hx ↦ pow_ne_zero _ hx.2)
   exact h₁.fun_mul h₂
 
-/-- The oriented integral of the mixed squared-cosecant kernel on a pole-free interval,
-for a shift that is not a multiple of `π`, is the endpoint difference of
-`mixedCosecantPrimitive`. The endpoint formula is given by `mixedCosecantPrimitive_def`. -/
+/-- The oriented integral of the mixed squared-cosecant kernel on a pole-free interval, for a shift
+that is not a multiple of $`\pi`, is the endpoint difference of {name}`mixedCosecantPrimitive`. The
+endpoint formula is given by {name}`mixedCosecantPrimitive_def`. -/
 theorem integral_inv_sin_sq_mul_inv_sin_sub_sq {a l u : ℝ} (ha : sin a ≠ 0)
     (h : ∀ x ∈ uIcc l u, sin x ≠ 0 ∧ sin (x - a) ≠ 0) :
     (∫ x in l..u, (sin x ^ 2)⁻¹ * (sin (x - a) ^ 2)⁻¹) =
@@ -131,10 +133,10 @@ private theorem mixed_cut_endpoints_le {a b c : ℝ} (hb : 0 < b) (hc : 0 < c)
   apply div_le_div_of_nonneg_right _ (sq_nonneg _)
   linarith
 
-/-- The integral of the mixed squared-cosecant kernel over the two gaps between the cuts
-of radii `b` and `c` about `0` and `a`, on a circle of circumference `π`. Each cut radius
-is less than the distance between the poles. The integrals are oriented, so the estimate
-also holds when the cuts overlap and a gap is reversed. -/
+/-- The integral of the mixed squared-cosecant kernel over the two gaps between the cuts of radii
+{lean}`b` and {lean}`c` about $`0` and {lean}`a`, on a circle of circumference $`\pi`. Each cut
+radius is less than the distance between the poles. The integrals are oriented, so the estimate also
+holds when the cuts overlap and a gap is reversed. -/
 theorem integral_inv_sin_sq_mul_inv_sin_sub_sq_add_integral_le {a b c : ℝ}
     (hb : 0 < b) (hc : 0 < c)
     (hba : b < min a (π - a)) (hca : c < min a (π - a)) :
@@ -167,8 +169,8 @@ theorem integral_inv_sin_sq_mul_inv_sin_sub_sq_add_integral_le {a b c : ℝ}
         (integral_inv_sin_sq_mul_inv_sin_sub_sq hsin h₂)
     _ ≤ _ := mixed_cut_endpoints_le hb hc hb1 hc1 (by linarith) (by linarith)
 
-/-- The mixed squared-cosecant integral on the unit circle, with angular cut radii
-`π * b` and `π * c`. The right-hand side has inverse-linear dependence on each radius. -/
+/-- The mixed squared-cosecant integral on the unit circle, with angular cut radii $`\pi \cdot b`
+and $`\pi \cdot c`. The right-hand side has inverse-linear dependence on each radius. -/
 theorem integral_inv_sin_pi_mul_sq_mul_inv_sin_pi_mul_sub_sq_add_integral_le {a b c : ℝ}
     (hb : 0 < b) (hc : 0 < c)
     (hba : b < min a (1 - a)) (hca : c < min a (1 - a)) :

@@ -12,54 +12,58 @@ import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Sin.PowMoments
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series of the Anger and Weber functions, and the Anger function at integer orders
 
 With the entire series
-`S₁(ν, z) = 𝐅₁₂(1 + ν/2, 1 − ν/2; −z²/4) = ∑ₖ (−1)ᵏ (z/2)^{2k} / (Γ(k + 1 + ν/2) Γ(k + 1 − ν/2))`
+$`S_1(\nu, z) = \mathbf{F}_{12}(1 + \nu/2, 1 - \nu/2; -z^2/4) = \sum_k (-1)^k (z/2)^{2k} / (\Gamma(k + 1 + \nu/2) \Gamma(k + 1 - \nu/2))`
 and
-`S₂(ν, z) = (z/2) 𝐅₁₂(3/2 + ν/2, 3/2 − ν/2; −z²/4)
-  = ∑ₖ (−1)ᵏ (z/2)^{2k+1} / (Γ(k + 3/2 + ν/2) Γ(k + 3/2 − ν/2))`
-(DLMF 11.10.10–11.10.11), where `𝐅₁₂(b₁, b₂; x)` is the regularized hypergeometric function
-`Complex.regularizedHGFun {1} {b₁, b₂} x`, the Anger and Weber functions are
+$`S_2(\nu, z) = (z/2) \mathbf{F}_{12}(3/2 + \nu/2, 3/2 - \nu/2; -z^2/4) = \sum_k (-1)^k (z/2)^{2k+1} / (\Gamma(k + 3/2 + \nu/2) \Gamma(k + 3/2 - \nu/2))`
+(DLMF 11.10.10–11.10.11), where $`\mathbf{F}_{12}(b_1, b_2; x)` is the regularized hypergeometric
+function {forward_lean}`Complex.regularizedHGFun {1} {b₁, b₂} x`, the Anger and Weber functions are
 
-`𝐉_ν(z) = cos(πν/2) S₁(ν, z) + sin(πν/2) S₂(ν, z)`,
-`𝐄_ν(z) = sin(πν/2) S₁(ν, z) − cos(πν/2) S₂(ν, z)`
+$`\mathbf{J}_\nu(z) = \cos(\pi\nu/2) S_1(\nu, z) + \sin(\pi\nu/2) S_2(\nu, z)`,
+$`\mathbf{E}_\nu(z) = \sin(\pi\nu/2) S_1(\nu, z) - \cos(\pi\nu/2) S_2(\nu, z)`
 
-for all complex `ν` and `z` (DLMF 11.10.8–11.10.9). At an integer order `n` the Anger function is
-the Bessel function: `𝐉_n(z) = J_n(z)` (DLMF 11.10.29).
+for all complex $`\nu` and $`z` (DLMF 11.10.8–11.10.9). At an integer order $`n` the Anger function
+is the Bessel function: $`\mathbf{J}_n(z) = J_n(z)` (DLMF 11.10.29).
 
 ## Main results
 
-* `Complex.angerJ_eq_regularizedHGFun`, `Complex.weberE_eq_regularizedHGFun`: the series
-  DLMF 11.10.8–11.10.11.
-* `Complex.hasSum_weberE`: the combined power series at every complex order and argument.
-* `Complex.hasDerivAt_weberE_order_zero`: the order derivative at zero (DLMF 11.10.28).
-* `Complex.angerJ_intCast`: `𝐉_n(z) = J_n(z)` for `n ∈ ℤ` (DLMF 11.10.29), with the forms
-  `Complex.angerJ_natCast`, `Complex.angerJ_ofNat`, `Complex.angerJ_zero_left` and
-  `Complex.angerJ_one_left` for natural, numeral, zero and unit orders.
+* {forward}`Complex.angerJ_eq_regularizedHGFun`, {forward}`Complex.weberE_eq_regularizedHGFun`: the
+  series DLMF 11.10.8–11.10.11.
+* {forward}`Complex.hasSum_weberE`: the combined power series at every complex order and argument.
+* {forward}`Complex.hasDerivAt_weberE_order_zero`: the order derivative at zero (DLMF 11.10.28).
+* {forward}`Complex.angerJ_intCast`: $`\mathbf{J}_n(z) = J_n(z)` for $`n \in \mathbb{Z}` (DLMF
+  11.10.29), with the forms {forward}`Complex.angerJ_natCast`, {forward}`Complex.angerJ_ofNat`,
+  {forward}`Complex.angerJ_zero_left` and {forward}`Complex.angerJ_one_left` for natural, numeral,
+  zero and unit orders.
 
 ## Implementation notes
 
-The series come from expanding `cos(z sin θ)` and `sin(z sin θ)` in powers of `sin θ` and
-integrating termwise against `cos νθ` and `sin νθ`, with the sine-power moments of
-`TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Sin.PowMoments` and the series
-`Complex.hasSum_regularizedHGFun_one_pair`. The integer order follows from Bessel's integral
-`∫₀^{2π} e^{i(nθ − z sin θ)} dθ = 2π J_n(z)` (`Complex.integral_exp_mul_sub_mul_sin_mul_I`) and the
-full-period integral DLMF 11.10.3.
+The series come from expanding $`\cos(z \sin \theta)` and $`\sin(z \sin \theta)` in powers of
+$`\sin \theta` and integrating termwise against $`\cos \nu\theta` and $`\sin \nu\theta`, with the
+sine-power moments of
+{module}`TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Sin.PowMoments` and the series
+{name}`Complex.hasSum_regularizedHGFun_one_pair`. The integer order follows from Bessel's integral
+$`\int_0^{2\pi} e^{i(n\theta - z \sin \theta)} \, d\theta = 2\pi J_n(z)`
+({name}`Complex.integral_exp_mul_sub_mul_sin_mul_I`) and the full-period integral DLMF 11.10.3.
 
-The series are adapted from `angerJ_series`, `weberE_series`, `integral_mul_cos_mul_sin` and
-`integral_mul_sin_mul_sin` in `DLMF/Struve/AngerWeber/IntegralAndSeries.lean` of B. Braams'
-lean-DLMF (Apache-2.0). The combined Weber series interleaves these series. The order-zero
-derivative follows the statement `weberE_order_deriv_zero` in the companion
-`DLMF/Struve/AngerWeber/LommelConnections.lean`; its proof here differentiates
-`Complex.weberE_neg`.
+The series are adapted from the source's Anger series theorem, the source's Weber series theorem,
+{forward}`Complex.integral_mul_cos_mul_sin` and {forward}`Complex.integral_mul_sin_mul_sin` in the
+file DLMF/Struve/AngerWeber/IntegralAndSeries.lean of B. Braams' lean-DLMF (Apache-2.0). The
+combined Weber series interleaves these series. The order-zero derivative follows the source's
+statement of that derivative in the companion file DLMF/Struve/AngerWeber/LommelConnections.lean;
+its proof here differentiates {name}`Complex.weberE_neg`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §11.10, <https://dlmf.nist.gov/11.10>.
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, 2nd ed., Cambridge University
+* NIST _Digital Library of Mathematical Functions_, §11.10, {url}`https://dlmf.nist.gov/11.10`.
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, 2nd ed., Cambridge University
   Press, 1944, §10.1.
 -/
 
@@ -72,8 +76,10 @@ open scoped Nat Real
 
 namespace Complex
 
-/-- `∫₀^π g(θ) cos(z sin θ) dθ = π T 𝐅₁₂(1 + ν/2, 1 − ν/2; −z²/4)` when the even sine-power
-moments of `g` are `T` times those of `cos νθ` without the factor `cos(πν/2)`. -/
+/-- $`\int_0^\pi g(\theta) \cos(z \sin \theta) \, d\theta` equals
+$`\pi T \mathbf{F}_{12}(1 + \nu/2, 1 - \nu/2; -z^2/4)`
+when the even sine-power moments of {lean}`g` are {lean}`T` times those of $`\cos \nu\theta` without
+the factor $`\cos(\pi\nu/2)`. -/
 private theorem integral_mul_cos_mul_sin {g : ℝ → ℂ} (hg : IntervalIntegrable g volume 0 π)
     {ν T : ℂ}
     (hmom : ∀ k : ℕ, ∫ θ in (0 : ℝ)..π, (Real.sin θ : ℂ) ^ (2 * k) * g θ =
@@ -95,8 +101,10 @@ private theorem integral_mul_cos_mul_sin {g : ℝ → ℂ} (hg : IntervalIntegra
   rw [e₁, e₂, div_pow]
   field_simp
 
-/-- `∫₀^π g(θ) sin(z sin θ) dθ = π T (z/2) 𝐅₁₂(3/2 + ν/2, 3/2 − ν/2; −z²/4)` when the odd
-sine-power moments of `g` are `T` times those of `cos νθ` without the factor `cos(πν/2)`. -/
+/-- $`\int_0^\pi g(\theta) \sin(z \sin \theta) \, d\theta` equals
+$`\pi T (z/2) \mathbf{F}_{12}(3/2 + \nu/2, 3/2 - \nu/2; -z^2/4)`
+when the odd sine-power moments of {lean}`g` are {lean}`T` times those of $`\cos \nu\theta` without
+the factor $`\cos(\pi\nu/2)`. -/
 private theorem integral_mul_sin_mul_sin {g : ℝ → ℂ} (hg : IntervalIntegrable g volume 0 π)
     {ν T : ℂ}
     (hmom : ∀ k : ℕ, ∫ θ in (0 : ℝ)..π, (Real.sin θ : ℂ) ^ (2 * k + 1) * g θ =
@@ -119,10 +127,12 @@ private theorem integral_mul_sin_mul_sin {g : ℝ → ℂ} (hg : IntervalIntegra
   field_simp
   ring
 
-/-- The power series of the Anger function (DLMF 11.10.8, 11.10.10–11.10.11): for all complex `ν`
-and `z`, `𝐉_ν(z) = cos(πν/2) S₁(ν, z) + sin(πν/2) S₂(ν, z)` with
-`S₁(ν, z) = 𝐅₁₂(1 + ν/2, 1 − ν/2; −z²/4)` and
-`S₂(ν, z) = (z/2) 𝐅₁₂(3/2 + ν/2, 3/2 − ν/2; −z²/4)`. -/
+/-- The power series of the Anger function (DLMF 11.10.8, 11.10.10–11.10.11): for all complex
+{lean}`ν` and {lean}`z`,
+$`\mathbf{J}_\nu(z) = \cos(\pi\nu/2) S_1(\nu, z) + \sin(\pi\nu/2) S_2(\nu, z)` with
+$`S_1(\nu, z) = \mathbf{F}_{12}(1 + \nu/2, 1 - \nu/2; -z^2/4)` and
+$`S_2(\nu, z) = (z/2) \mathbf{F}_{12}(3/2 + \nu/2, 3/2 - \nu/2; -z^2/4)`.
+-/
 theorem angerJ_eq_regularizedHGFun (ν z : ℂ) :
     angerJ ν z = cos (π * ν / 2) * regularizedHGFun {1} {1 + ν / 2, 1 - ν / 2} (-z ^ 2 / 4) +
       sin (π * ν / 2) *
@@ -141,10 +151,12 @@ theorem angerJ_eq_regularizedHGFun (ν z : ℂ) :
   rw [angerJ_def, hsplit, h₁, h₂]
   field_simp
 
-/-- The power series of the Weber function (DLMF 11.10.9, 11.10.10–11.10.11): for all complex `ν`
-and `z`, `𝐄_ν(z) = sin(πν/2) S₁(ν, z) − cos(πν/2) S₂(ν, z)` with
-`S₁(ν, z) = 𝐅₁₂(1 + ν/2, 1 − ν/2; −z²/4)` and
-`S₂(ν, z) = (z/2) 𝐅₁₂(3/2 + ν/2, 3/2 − ν/2; −z²/4)`. -/
+/-- The power series of the Weber function (DLMF 11.10.9, 11.10.10–11.10.11): for all complex
+{lean}`ν` and {lean}`z`,
+$`\mathbf{E}_\nu(z) = \sin(\pi\nu/2) S_1(\nu, z) - \cos(\pi\nu/2) S_2(\nu, z)` with
+$`S_1(\nu, z) = \mathbf{F}_{12}(1 + \nu/2, 1 - \nu/2; -z^2/4)` and
+$`S_2(\nu, z) = (z/2) \mathbf{F}_{12}(3/2 + \nu/2, 3/2 - \nu/2; -z^2/4)`.
+-/
 theorem weberE_eq_regularizedHGFun (ν z : ℂ) :
     weberE ν z = sin (π * ν / 2) * regularizedHGFun {1} {1 + ν / 2, 1 - ν / 2} (-z ^ 2 / 4) -
       cos (π * ν / 2) *
@@ -164,7 +176,7 @@ theorem weberE_eq_regularizedHGFun (ν z : ℂ) :
   field_simp
 
 /-- At an integer order the Anger function is the Bessel function (DLMF 11.10.29):
-`𝐉_n(z) = J_n(z)` for every `n ∈ ℤ` and every complex `z`. -/
+$`\mathbf{J}_n(z) = J_n(z)` for every $`n \in \mathbb{Z}` and every complex {lean}`z`. -/
 @[simp]
 theorem angerJ_intCast (n : ℤ) (z : ℂ) : angerJ n z = besselJ n z := by
   -- `2 cos ψ = e^{iψ} + e^{−iψ}` with `ψ(θ) = nθ − z sin θ`, and `−ψ` is the phase at `(−n, −z)`.
@@ -188,29 +200,30 @@ theorem angerJ_intCast (n : ℤ) (z : ℂ) : angerJ n z = besselJ n z := by
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
   linear_combination (norm := (field_simp; ring)) -(2 * π : ℂ)⁻¹ * h3
 
-/-- At a natural order the Anger function is the Bessel function: `𝐉_n(z) = J_n(z)`. -/
+/-- At a natural order the Anger function is the Bessel function: $`\mathbf{J}_n(z) = J_n(z)`. -/
 @[simp]
 theorem angerJ_natCast (n : ℕ) (z : ℂ) : angerJ n z = besselJ n z := by
   exact_mod_cast angerJ_intCast n z
 
-/-- At a numeral order the Anger function is the Bessel function: `𝐉_n(z) = J_n(z)`. -/
+/-- At a numeral order the Anger function is the Bessel function: $`\mathbf{J}_n(z) = J_n(z)`. -/
 @[simp]
 theorem angerJ_ofNat (n : ℕ) [n.AtLeastTwo] (z : ℂ) :
     angerJ ofNat(n) z = besselJ ofNat(n) z :=
   angerJ_natCast n z
 
-/-- At order zero the Anger function is the Bessel function: `𝐉₀(z) = J₀(z)`. -/
+/-- At order zero the Anger function is the Bessel function: $`\mathbf{J}_0(z) = J_0(z)`. -/
 @[simp]
 theorem angerJ_zero_left (z : ℂ) : angerJ 0 z = besselJ 0 z := by
   exact_mod_cast angerJ_natCast 0 z
 
-/-- At order one the Anger function is the Bessel function: `𝐉₁(z) = J₁(z)`. -/
+/-- At order one the Anger function is the Bessel function: $`\mathbf{J}_1(z) = J_1(z)`. -/
 @[simp]
 theorem angerJ_one_left (z : ℂ) : angerJ 1 z = besselJ 1 z := by
   exact_mod_cast angerJ_natCast 1 z
 
-/-- The combined power series of the Weber function: for all complex `ν` and `z`,
-`𝐄_ν(z) = ∑_j sin(π(ν - j)/2) (z/2)^j / (Γ(1 + (j + ν)/2) Γ(1 + (j - ν)/2))`. -/
+/-- The combined power series of the Weber function: for all complex {lean}`ν` and {lean}`z`,
+$`\mathbf{E}_{\nu}(z) = \sum_j \sin(\pi(\nu - j)/2) (z/2)^j / (\Gamma(1 + (j + \nu)/2) \Gamma(1 + (j - \nu)/2))`.
+-/
 theorem hasSum_weberE (ν z : ℂ) :
     HasSum (fun j : ℕ => sin (π * (ν - j) / 2) * (z / 2) ^ j /
       (Gamma (1 + (j + ν) / 2) * Gamma (1 + (j - ν) / 2))) (weberE ν z) := by
@@ -233,8 +246,9 @@ theorem hasSum_weberE (ν z : ℂ) :
     rw [harg, sin_antiperiodic.sub_nat_mul_eq, sin_sub_pi_div_two, hΓ₁, hΓ₂]
     ring
 
-/-- The derivative of the Weber function in the order at `ν = 0` (DLMF 11.10.28):
-`∂𝐄_ν(z)/∂ν = (π/2) J₀(z)` at `ν = 0`, for every complex `z`. -/
+/-- The derivative of the Weber function in the order at $`\nu = 0` (DLMF 11.10.28):
+$`\partial\mathbf{E}_{\nu}(z)/\partial\nu = (\pi/2) J_0(z)` at $`\nu = 0`, for every complex
+{lean}`z`. -/
 theorem hasDerivAt_weberE_order_zero (z : ℂ) :
     HasDerivAt (fun ν => weberE ν z) (π / 2 * besselJ 0 z) 0 := by
   have hJ := hasDerivAt_angerJ_order z 0

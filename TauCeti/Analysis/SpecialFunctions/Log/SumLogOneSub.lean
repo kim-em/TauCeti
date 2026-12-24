@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivatives of a finite sum of logarithms `log (1 - 2 t aⱼ)`
+# Derivatives of a finite sum of logarithms $`\log(1 - 2 t a_j)`
 
-For real weights `a : ι → ℝ` indexed by a finite set `s` and a real constant `c`, consider
-`t ↦ -c / 2 * ∑ j ∈ s, log (1 - 2 * t * a j)`. When `c` is a positive natural number coerced to
-`ℝ`, this is locally the cumulant-generating function of a weighted sum of independent chi-squared
-variables, each with `c` degrees of freedom. For arbitrary real `c`, this file computes its first
-two derivatives at every `t` with `1 - 2 * t * a j ≠ 0` for all `j ∈ s`:
-`c * ∑ j ∈ s, a j / (1 - 2 * t * a j)` and `2 * c * ∑ j ∈ s, a j ^ 2 / (1 - 2 * t * a j) ^ 2`.
-At `t = 0` these are `c * ∑ j ∈ s, a j` and `2 * c * ∑ j ∈ s, a j ^ 2`.
+For real weights $`a : \iota \to \mathbb{R}` indexed by a finite set $`s` and a real constant $`c`,
+consider
+{forward_lean (ns := TauCeti)}`fun (t : ℝ) ↦ -(c : ℝ) / 2 * ∑ j ∈ (s : Finset ι), Real.log (1 - 2 * t * (a : ι → ℝ) j)`.
+When $`c` is a positive natural number coerced to $`\mathbb{R}`, this is locally the
+cumulant-generating function of a weighted sum of independent chi-squared variables, each with $`c`
+degrees of freedom. For arbitrary real $`c`, this file computes its first two derivatives at every
+$`t` with $`1 - 2 \cdot t \cdot a(j) \ne 0` for all $`j \in s`:
+$`c \cdot \sum_{j \in s} \frac{a(j)}{1 - 2 \cdot t \cdot a(j)}` and
+$`2 \cdot c \cdot \sum_{j \in s} \frac{a(j)^2}{(1 - 2 \cdot t \cdot a(j))^2}`. At $`t = 0` these are
+$`c \cdot \sum_{j \in s} a(j)` and $`2 \cdot c \cdot \sum_{j \in s} a(j)^2`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_neg_half_mul_sum_log` — the first derivative is
-  `c * ∑ j ∈ s, a j / (1 - 2 * t * a j)`;
-* `TauCeti.iteratedDeriv_two_neg_half_mul_sum_log` — the second derivative is
-  `2 * c * ∑ j ∈ s, a j ^ 2 / (1 - 2 * t * a j) ^ 2`.
+* {forward}`TauCeti.hasDerivAt_neg_half_mul_sum_log` — the first derivative is
+  $`c \cdot \sum_{j \in s} \frac{a(j)}{1 - 2 \cdot t \cdot a(j)}`;
+* {forward}`TauCeti.iteratedDeriv_two_neg_half_mul_sum_log` — the second derivative is
+  $`2 \cdot c \cdot \sum_{j \in s} \frac{a(j)^2}{(1 - 2 \cdot t \cdot a(j))^2}`.
 -/
 
 public section
@@ -35,9 +41,9 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- If `1 - 2 * t * a j ≠ 0` for all `j ∈ s`, then the function
-`u ↦ -c / 2 * ∑ j ∈ s, log (1 - 2 * u * a j)` has derivative
-`c * ∑ j ∈ s, a j / (1 - 2 * t * a j)` at `t`. -/
+/-- If $`1 - 2 \cdot t \cdot a(j) \ne 0` for all $`j \in s`, then the function
+{lean}`fun u ↦ -c / 2 * ∑ j ∈ s, Real.log (1 - 2 * u * a j)` has derivative
+{lean}`c * ∑ j ∈ s, a j / (1 - 2 * t * a j)` at {lean}`t`. -/
 theorem hasDerivAt_neg_half_mul_sum_log (c : ℝ) (s : Finset ι) (a : ι → ℝ) {t : ℝ}
     (ht : ∀ j ∈ s, 1 - 2 * t * a j ≠ 0) :
     HasDerivAt (fun u => -c / 2 * ∑ j ∈ s, Real.log (1 - 2 * u * a j))
@@ -50,9 +56,9 @@ theorem hasDerivAt_neg_half_mul_sum_log (c : ℝ) (s : Finset ι) (a : ι → �
   rw [Finset.mul_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ => by ring
 
-/-- If `1 - 2 * t * a j ≠ 0` for all `j ∈ s`, then the function
-`u ↦ -c / 2 * ∑ j ∈ s, log (1 - 2 * u * a j)` has second derivative
-`2 * c * ∑ j ∈ s, a j ^ 2 / (1 - 2 * t * a j) ^ 2` at `t`. -/
+/-- If $`1 - 2 \cdot t \cdot a(j) \ne 0` for all $`j \in s`, then the function
+{lean}`fun u ↦ -c / 2 * ∑ j ∈ s, Real.log (1 - 2 * u * a j)` has second derivative
+{lean}`2 * c * ∑ j ∈ s, a j ^ 2 / (1 - 2 * t * a j) ^ 2` at {lean}`t`. -/
 theorem iteratedDeriv_two_neg_half_mul_sum_log (c : ℝ) (s : Finset ι) (a : ι → ℝ) {t : ℝ}
     (ht : ∀ j ∈ s, 1 - 2 * t * a j ≠ 0) :
     iteratedDeriv 2 (fun u => -c / 2 * ∑ j ∈ s, Real.log (1 - 2 * u * a j)) t =

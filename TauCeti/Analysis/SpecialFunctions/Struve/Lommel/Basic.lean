@@ -10,57 +10,65 @@ public import TauCeti.Analysis.SpecialFunctions.Struve.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Shift
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Lommel function `s_{μ,ν}`
+# The Lommel function $`s_{\mu,\nu}`
 
-The Lommel function `s_{μ,ν}` is the power-series particular solution of the inhomogeneous Bessel
-equation with power forcing,
+The Lommel function $`s_{\mu,\nu}` is the power-series particular solution of the inhomogeneous
+Bessel equation with power forcing,
 
-`w′′ + w′/z + (1 − ν²/z²) w = z^{μ−1}`
+$`w'' + w'/z + (1 - \nu^2/z^2) w = z^{\mu-1}`
 
-(DLMF 11.9.1). With `a = ½(μ − ν + 1)`, `b = ½(μ + ν + 1)` and the regularized hypergeometric
-series `𝐅₁₂(b₁, b₂; x) = Complex.regularizedHGFun {1} {b₁, b₂} x = ∑ₖ xᵏ / (Γ(b₁ + k) Γ(b₂ + k))`,
-it is
+(DLMF 11.9.1). With $`a = \tfrac{1}{2}(\mu - \nu + 1)`, $`b = \tfrac{1}{2}(\mu + \nu + 1)` and the
+regularized hypergeometric series
+$`\mathbf{F}_{12}(b_1, b_2; x) = \sum_k x^k / (\Gamma(b_1 + k) \Gamma(b_2 + k))`, which is
+{forward_lean}`Complex.regularizedHGFun {1} {b₁, b₂} x`, it is
 
-`s_{μ,ν}(z) = 2^{μ−1} Γ(a) Γ(b) (z/2)^{μ+1} 𝐅₁₂(a + 1, b + 1; −(z/2)²)`,
+$`s_{\mu,\nu}(z) = 2^{\mu-1} \Gamma(a) \Gamma(b) (z/2)^{\mu+1} \mathbf{F}_{12}(a + 1, b + 1; -(z/2)^2)`,
 
-with principal powers, so that it is holomorphic on the slit plane. At the regular parameters,
-where neither `a` nor `b` is a pole of `Γ` (that is, `μ ± ν ∉ {−1, −3, −5, …}`), this is DLMF's
-series 11.9.3; at the other parameters DLMF leaves `s_{μ,ν}` undefined, and the definition takes
-the junk value `0` of Mathlib's `Γ` at its poles.
+with principal powers, so that it is holomorphic on the slit plane. At the regular parameters, where
+neither $`a` nor $`b` is a pole of $`\Gamma` (that is,
+$`\mu \pm \nu \notin \{-1, -3, -5, \ldots\}`), this is DLMF's series 11.9.3; at the other parameters
+DLMF leaves $`s_{\mu,\nu}` undefined, and the definition takes the junk value $`0` of Mathlib's
+$`\Gamma` at its poles.
 
-This file defines `Complex.lommelSmallS` and proves:
+This file defines {forward}`Complex.lommelSmallS` and proves:
 
-* the power series `s_{μ,ν}(z) = z^{μ+1} ∑ₖ (−1)ᵏ z^{2k} / a_{k+1}(μ, ν)` with
-  `a_k(μ, ν) = ∏_{m=1}^{k} ((μ + 2m − 1)² − ν²)` at regular parameters
-  (`Complex.hasSum_lommelSmallS`, DLMF 11.9.3–11.9.4);
-* holomorphy on the slit plane and the symmetry `s_{μ,−ν} = s_{μ,ν}` (DLMF 11.9.6);
-* Lommel's equation at regular parameters (`Complex.lommelSmallS_ode`, DLMF 11.9.1);
-* the recurrence `s_{μ+2,ν} = z^{μ+1} − ((μ + 1)² − ν²) s_{μ,ν}` and the derivative identities
-  `s′_{μ,ν} + (ν/z) s_{μ,ν} = (μ + ν − 1) s_{μ−1,ν−1}`,
-  `s′_{μ,ν} − (ν/z) s_{μ,ν} = (μ − ν − 1) s_{μ−1,ν+1}` with their sum and difference
-  (Gradshteyn–Ryzhik 8.575);
-* the Struve function as a Lommel function, `s_{ν,ν} = 2^{ν−1} √π Γ(ν + ½) 𝐇_ν`
-  (`Complex.lommelSmallS_self`), and `s_{1,0} = 1 − J₀` (`Complex.lommelSmallS_one_zero`).
+* the power series $`s_{\mu,\nu}(z) = z^{\mu+1} \sum_k (-1)^k z^{2k} / a_{k+1}(\mu, \nu)` with
+  $`a_k(\mu, \nu) = \prod_{m=1}^k ((\mu + 2m - 1)^2 - \nu^2)` at regular parameters
+  ({forward}`Complex.hasSum_lommelSmallS`, DLMF 11.9.3–11.9.4);
+* holomorphy on the slit plane and the symmetry $`s_{\mu,-\nu} = s_{\mu,\nu}` (DLMF 11.9.6);
+* Lommel's equation at regular parameters ({forward}`Complex.lommelSmallS_ode`, DLMF 11.9.1);
+* the recurrence $`s_{\mu+2,\nu} = z^{\mu+1} - ((\mu + 1)^2 - \nu^2) s_{\mu,\nu}` and the derivative
+  identities $`s'_{\mu,\nu} + (\nu/z) s_{\mu,\nu} = (\mu + \nu - 1) s_{\mu-1,\nu-1}`,
+  $`s'_{\mu,\nu} - (\nu/z) s_{\mu,\nu} = (\mu - \nu - 1) s_{\mu-1,\nu+1}` with their sum and
+  difference (Gradshteyn–Ryzhik 8.575);
+* the Struve function as a Lommel function,
+  $`s_{\nu,\nu} = 2^{\nu-1} \sqrt{\pi} \Gamma(\nu + \tfrac{1}{2}) \mathbf{H}_\nu`
+  ({forward}`Complex.lommelSmallS_self`), and $`s_{1,0} = 1 - J_0`
+  ({forward}`Complex.lommelSmallS_one_zero`).
 
-The function `(z/2)^{a+b} 𝐅₁₂(a + 1, b + 1; −(z/2)²)` is the Lommel kernel
-`Complex.lommelKernel` at `σ = −1` of `TauCeti.Analysis.SpecialFunctions.Struve.Basic`, shared
-with the Struve functions. The derivative identities come from its derivatives, which lower one
-parameter (`Complex.hasDerivAt_lommelKernel`), the recurrence from lowering both parameters
-(`Complex.lommelKernel_sub_one_sub_one`), and Lommel's equation from the kernel's
-(`Complex.lommelKernel_ode`). The power series comes from the series
-`Γ(a + 1) Γ(b + 1) 𝐅₁₂(a + 1, b + 1; x) = ∑ₖ xᵏ / ((a + 1)ₖ (b + 1)ₖ)` at regular parameters
-(`Complex.hasSum_prod_Gamma_mul_regularizedHGFun_one_left`). The derivative identities
-need no regularity, only `μ ∓ ν ≠ 1` (where the coefficient `μ ∓ ν − 1` vanishes): at the
-irregular parameters both sides take the junk value `0`.
+The function $`(z/2)^{a+b} \mathbf{F}_{12}(a + 1, b + 1; -(z/2)^2)` is the Lommel kernel
+{name}`Complex.lommelKernel` at $`\sigma = -1` of
+{module}`TauCeti.Analysis.SpecialFunctions.Struve.Basic`, shared with the Struve functions. The
+derivative identities come from its derivatives, which lower one parameter
+({name}`Complex.hasDerivAt_lommelKernel`), the recurrence from lowering both parameters
+({name}`Complex.lommelKernel_sub_one_sub_one`), and Lommel's equation from the kernel's
+({name}`Complex.lommelKernel_ode`). The power series comes from the series
+$`\Gamma(a + 1) \Gamma(b + 1) \mathbf{F}_{12}(a + 1, b + 1; x) = \sum_k x^k / ((a + 1)_k (b + 1)_k)`
+at regular parameters ({name}`Complex.hasSum_prod_Gamma_mul_regularizedHGFun_one_left`). The
+derivative identities need no regularity, only $`\mu \mp \nu \ne 1` (where the coefficient
+$`\mu \mp \nu - 1` vanishes): at the irregular parameters both sides take the junk value $`0`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §11.9, <https://dlmf.nist.gov/11.9>.
+* _NIST Digital Library of Mathematical Functions_, §11.9, {url}`https://dlmf.nist.gov/11.9`.
 * W. Magnus, F. Oberhettinger and R. P. Soni, *Formulas and Theorems for the Special Functions of
   Mathematical Physics*, 3rd ed., Springer, 1966, §3.10.1.
-* I. S. Gradshteyn and I. M. Ryzhik, *Table of Integrals, Series, and Products*, 7th ed.,
+* I. S. Gradshteyn and I. M. Ryzhik, _Table of Integrals, Series, and Products_, 7th ed.,
   8.570–8.577.
 -/
 
@@ -72,22 +80,23 @@ open scoped Real Topology
 
 namespace Complex
 
-/-- The Lommel function `s_{μ,ν}(z) = 2^{μ−1} Γ(a) Γ(b) (z/2)^{μ+1} 𝐅₁₂(a + 1, b + 1; −(z/2)²)`
-with `a = ½(μ − ν + 1)`, `b = ½(μ + ν + 1)` (DLMF 11.9.3), where
-`𝐅₁₂(b₁, b₂; x) = Complex.regularizedHGFun {1} {b₁, b₂} x`. It is DLMF's `s_{μ,ν}` when neither
-`a` nor `b` is a pole of `Γ`, and `0` otherwise. -/
+/-- The Lommel function
+$`s_{\mu,\nu}(z) = 2^{\mu-1} \Gamma(a) \Gamma(b) (z/2)^{\mu+1} \mathbf{F}_{12}(a + 1, b + 1; -(z/2)^2)`
+with $`a = \tfrac{1}{2}(\mu - \nu + 1)`, $`b = \tfrac{1}{2}(\mu + \nu + 1)` (DLMF 11.9.3), where
+$`\mathbf{F}_{12}(b_1, b_2; x)` is {forward_lean}`Complex.regularizedHGFun {1} {b₁, b₂} x`. It is
+DLMF's $`s_{\mu,\nu}` when neither $`a` nor $`b` is a pole of $`\Gamma`, and $`0` otherwise. -/
 def lommelSmallS (μ ν z : ℂ) : ℂ :=
   2 ^ (μ - 1) * Gamma ((μ - ν + 1) / 2) * Gamma ((μ + ν + 1) / 2) * (z / 2) ^ (μ + 1) *
     regularizedHGFun {1} {(μ - ν + 3) / 2, (μ + ν + 3) / 2} (-(z / 2) ^ 2)
 
-/-- The defining formula of the Lommel function `s_{μ,ν}`. -/
+/-- The defining formula of the Lommel function $`s_{\mu,\nu}`. -/
 theorem lommelSmallS_def (μ ν z : ℂ) :
     lommelSmallS μ ν z =
       2 ^ (μ - 1) * Gamma ((μ - ν + 1) / 2) * Gamma ((μ + ν + 1) / 2) * (z / 2) ^ (μ + 1) *
         regularizedHGFun {1} {(μ - ν + 3) / 2, (μ + ν + 3) / 2} (-(z / 2) ^ 2) :=
   (rfl)
 
-/-- The symmetry `s_{μ,−ν} = s_{μ,ν}` of the Lommel function (DLMF 11.9.6). -/
+/-- The symmetry $`s_{\mu,-\nu} = s_{\mu,\nu}` of the Lommel function (DLMF 11.9.6). -/
 @[simp]
 theorem lommelSmallS_neg (μ ν z : ℂ) : lommelSmallS μ (-ν) z = lommelSmallS μ ν z := by
   rw [lommelSmallS_def, lommelSmallS_def, sub_neg_eq_add, ← sub_eq_add_neg, Multiset.pair_comm]
@@ -95,9 +104,10 @@ theorem lommelSmallS_neg (μ ν z : ℂ) : lommelSmallS μ (-ν) z = lommelSmall
 
 /-! ### The Lommel function through the Lommel kernel -/
 
-/-- The Lommel function `s_{μ,ν}` as `2^{μ−1} Γ(a) Γ(b)` times the Lommel kernel
-`(z/2)^{a+b} 𝐅₁₂(a + 1, b + 1; −(z/2)²)` (`Complex.lommelKernel` at `σ = −1`), for parameters
-`a`, `b` given in any form equal to `½(μ − ν + 1)`, `½(μ + ν + 1)`. -/
+/-- The Lommel function $`s_{\mu,\nu}` as $`2^{\mu-1} \Gamma(a) \Gamma(b)` times the Lommel kernel
+$`(z/2)^{a+b} \mathbf{F}_{12}(a + 1, b + 1; -(z/2)^2)` ({name}`Complex.lommelKernel` at
+$`\sigma = -1`), for parameters {lean}`a`, {lean}`b` given in any form equal to
+$`\tfrac{1}{2}(\mu - \nu + 1)`, $`\tfrac{1}{2}(\mu + \nu + 1)`. -/
 private theorem lommelSmallS_eq_mul_lommelKernel {μ ν a b : ℂ} (ha : (μ - ν + 1) / 2 = a)
     (hb : (μ + ν + 1) / 2 = b) (z : ℂ) :
     lommelSmallS μ ν z = 2 ^ (μ - 1) * Gamma a * Gamma b * lommelKernel (-1) a b z := by
@@ -114,19 +124,21 @@ private theorem lommelSmallS_eq_lommelKernel (μ ν : ℂ) :
 
 /-! ### Holomorphy and the power series -/
 
-/-- The Lommel function `s_{μ,ν}` is analytic on the slit plane. -/
+/-- The Lommel function $`s_{\mu,\nu}` is analytic on the slit plane. -/
 theorem analyticAt_lommelSmallS (μ ν : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     AnalyticAt ℂ (lommelSmallS μ ν) z := by
   rw [lommelSmallS_eq_lommelKernel]
   exact analyticAt_const.mul (analyticAt_lommelKernel _ _ _ hz)
 
-/-- The Lommel function `s_{μ,ν}` is holomorphic on the slit plane. -/
+/-- The Lommel function $`s_{\mu,\nu}` is holomorphic on the slit plane. -/
 theorem analyticOnNhd_lommelSmallS (μ ν : ℂ) : AnalyticOnNhd ℂ (lommelSmallS μ ν) slitPlane :=
   fun _ hz => analyticAt_lommelSmallS μ ν hz
 
-/-- Away from `μ ∓ ν = −1`, the Lommel function in terms of the series at the raised parameters:
-`s_{μ,ν}(z) = z^{μ+1} Γ(a + 1) Γ(b + 1) 𝐅₁₂(a + 1, b + 1; −(z/2)²) / ((μ + 1)² − ν²)`, since
-`2^{μ−1} Γ(a) Γ(b) (z/2)^{μ+1} = z^{μ+1} Γ(a + 1) Γ(b + 1) / (4ab)` and `4ab = (μ + 1)² − ν²`. -/
+/-- Away from $`\mu \mp \nu = -1`, the Lommel function in terms of the series at the raised
+parameters:
+$`s_{\mu,\nu}(z) = z^{\mu+1} \Gamma(a + 1) \Gamma(b + 1) \mathbf{F}_{12}(a + 1, b + 1; -(z/2)^2) / ((\mu + 1)^2 - \nu^2)`,
+since $`2^{\mu-1} \Gamma(a) \Gamma(b) (z/2)^{\mu+1} = z^{\mu+1} \Gamma(a + 1) \Gamma(b + 1) / (4ab)`
+and $`4ab = (\mu + 1)^2 - \nu^2`. -/
 private theorem lommelSmallS_eq_div_mul_Gamma_mul_Gamma_mul {μ ν : ℂ}
     (h₁ : μ - ν ≠ -1) (h₂ : μ + ν ≠ -1) (z : ℂ) :
     lommelSmallS μ ν z = z ^ (μ + 1) / ((μ + 1) ^ 2 - ν ^ 2) *
@@ -149,9 +161,10 @@ private theorem lommelSmallS_eq_div_mul_Gamma_mul_Gamma_mul {μ ν : ℂ}
   field_simp
 
 /-- The power series of the Lommel function (DLMF 11.9.3–11.9.4): at the regular parameters
-`μ ± ν ∉ {−1, −3, −5, …}`, for every `z`,
-`s_{μ,ν}(z) = z^{μ+1} ∑ₖ (−1)ᵏ z^{2k} / a_{k+1}(μ, ν)` with
-`a_k(μ, ν) = ∏_{m=1}^{k} ((μ + 2m − 1)² − ν²)`, and the principal power `z^{μ+1}`. -/
+$`\mu \pm \nu \notin \{-1, -3, -5, \ldots\}`, for every {lean}`z`,
+$`s_{\mu,\nu}(z) = z^{\mu+1} \sum_k (-1)^k z^{2k} / a_{k+1}(\mu, \nu)` with
+$`a_k(\mu, \nu) = \prod_{m=1}^k ((\mu + 2m - 1)^2 - \nu^2)`, and the principal power $`z^{\mu+1}`.
+-/
 theorem hasSum_lommelSmallS {μ ν : ℂ} (h₁ : ∀ n : ℕ, μ - ν ≠ -(2 * n + 1))
     (h₂ : ∀ n : ℕ, μ + ν ≠ -(2 * n + 1)) (z : ℂ) :
     HasSum (fun k : ℕ => z ^ (μ + 1) * ((-1) ^ k * z ^ (2 * k) /
@@ -197,8 +210,8 @@ theorem hasSum_lommelSmallS {μ ν : ℂ} (h₁ : ∀ n : ℕ, μ - ν ≠ -(2 *
 
 /-! ### Lommel's equation -/
 
-/-- At regular parameters the constant `2^{μ−1} Γ(a) Γ(b)` cancels the reciprocal Gamma factors of
-the forcing term of the normalized Lommel function. -/
+/-- At regular parameters the constant $`2^{\mu-1} \Gamma(a) \Gamma(b)` cancels the reciprocal Gamma
+factors of the forcing term of the normalized Lommel function. -/
 private theorem two_cpow_mul_Gamma_mul_Gamma_mul_cpow {μ ν : ℂ}
     (h₁ : ∀ n : ℕ, μ - ν ≠ -(2 * n + 1)) (h₂ : ∀ n : ℕ, μ + ν ≠ -(2 * n + 1)) (z : ℂ) :
     2 ^ (μ - 1) * Gamma ((μ - ν + 1) / 2) * Gamma ((μ + ν + 1) / 2) *
@@ -215,8 +228,9 @@ private theorem two_cpow_mul_Gamma_mul_Gamma_mul_cpow {μ ν : ℂ}
   rw [he, hpow]
   field_simp
 
-/-- Lommel's equation (DLMF 11.9.1): at the regular parameters `μ ± ν ∉ {−1, −3, −5, …}`, the
-Lommel function `s_{μ,ν}` solves `w′′ + w′/z + (1 − ν²/z²) w = z^{μ−1}` on the slit plane. -/
+/-- Lommel's equation (DLMF 11.9.1): at the regular parameters
+$`\mu \pm \nu \notin \{-1, -3, -5, \ldots\}`, the Lommel function $`s_{\mu,\nu}` solves
+$`w'' + w'/z + (1 - \nu^2/z^2) w = z^{\mu-1}` on the slit plane. -/
 theorem lommelSmallS_ode {μ ν : ℂ} (h₁ : ∀ n : ℕ, μ - ν ≠ -(2 * n + 1))
     (h₂ : ∀ n : ℕ, μ + ν ≠ -(2 * n + 1)) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv^[2] (lommelSmallS μ ν) z + deriv (lommelSmallS μ ν) z / z +
@@ -233,8 +247,9 @@ theorem lommelSmallS_ode {μ ν : ℂ} (h₁ : ∀ n : ℕ, μ - ν ≠ -(2 * n 
 
 /-! ### Recurrences and derivative identities -/
 
-/-- `2^{μ−1} Γ(a) = (μ − ν − 1) 2^{μ−2} Γ(a − 1)` for `a = ½(μ − ν + 1) ≠ 1`, with Mathlib's
-functional equation of `Γ`, valid also at the poles. -/
+/-- $`2^{\mu-1} \Gamma(a) = (\mu - \nu - 1) 2^{\mu-2} \Gamma(a - 1)` for
+$`a = \tfrac{1}{2}(\mu - \nu + 1) \ne 1`, with Mathlib's functional equation of $`\Gamma`, valid
+also at the poles. -/
 private theorem two_cpow_mul_Gamma_eq {μ ν : ℂ} (h : μ - ν ≠ 1) :
     2 ^ (μ - 1) * Gamma ((μ - ν + 1) / 2) =
       (μ - ν - 1) * (2 ^ (μ - 1 - 1) * Gamma ((μ - ν + 1) / 2 - 1)) := by
@@ -246,8 +261,9 @@ private theorem two_cpow_mul_Gamma_eq {μ ν : ℂ} (h : μ - ν ≠ 1) :
   rw [hΓ, h2]
   ring
 
-/-- The derivative identity `s′_{μ,ν}(z) = (ν/z) s_{μ,ν}(z) + (μ − ν − 1) s_{μ−1,ν+1}(z)` of the
-Lommel function on the slit plane, for `μ − ν ≠ 1` (Gradshteyn–Ryzhik 8.575). -/
+/-- The derivative identity
+$`s'_{\mu,\nu}(z) = (\nu/z) s_{\mu,\nu}(z) + (\mu - \nu - 1) s_{\mu-1,\nu+1}(z)` of the Lommel
+function on the slit plane, for $`\mu - \nu \ne 1` (Gradshteyn–Ryzhik 8.575). -/
 theorem hasDerivAt_lommelSmallS {μ ν : ℂ} (h : μ - ν ≠ 1) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (lommelSmallS μ ν)
       (ν / z * lommelSmallS μ ν z + (μ - ν - 1) * lommelSmallS (μ - 1) (ν + 1) z) z := by
@@ -258,8 +274,9 @@ theorem hasDerivAt_lommelSmallS {μ ν : ℂ} (h : μ - ν ≠ 1) {z : ℂ} (hz 
   rw [two_cpow_mul_Gamma_eq h]
   ring
 
-/-- The derivative identity `s′_{μ,ν}(z) = (μ + ν − 1) s_{μ−1,ν−1}(z) − (ν/z) s_{μ,ν}(z)` of the
-Lommel function on the slit plane, for `μ + ν ≠ 1` (Gradshteyn–Ryzhik 8.575). -/
+/-- The derivative identity
+$`s'_{\mu,\nu}(z) = (\mu + \nu - 1) s_{\mu-1,\nu-1}(z) - (\nu/z) s_{\mu,\nu}(z)` of the Lommel
+function on the slit plane, for $`\mu + \nu \ne 1` (Gradshteyn–Ryzhik 8.575). -/
 theorem hasDerivAt_lommelSmallS' {μ ν : ℂ} (h : μ + ν ≠ 1) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (lommelSmallS μ ν)
       ((μ + ν - 1) * lommelSmallS (μ - 1) (ν - 1) z - ν / z * lommelSmallS μ ν z) z := by
@@ -270,8 +287,8 @@ theorem hasDerivAt_lommelSmallS' {μ ν : ℂ} (h : μ + ν ≠ 1) {z : ℂ} (hz
   refine h'.congr_deriv ?_
   ring
 
-/-- `2 s′_{μ,ν}(z) = (μ + ν − 1) s_{μ−1,ν−1}(z) + (μ − ν − 1) s_{μ−1,ν+1}(z)` on the slit plane,
-for `μ ± ν ≠ 1` (Gradshteyn–Ryzhik 8.575). -/
+/-- $`2 s'_{\mu,\nu}(z) = (\mu + \nu - 1) s_{\mu-1,\nu-1}(z) + (\mu - \nu - 1) s_{\mu-1,\nu+1}(z)`
+on the slit plane, for $`\mu \pm \nu \ne 1` (Gradshteyn–Ryzhik 8.575). -/
 theorem two_mul_deriv_lommelSmallS {μ ν : ℂ} (h₁ : μ + ν ≠ 1) (h₂ : μ - ν ≠ 1) {z : ℂ}
     (hz : z ∈ slitPlane) :
     2 * deriv (lommelSmallS μ ν) z =
@@ -280,9 +297,9 @@ theorem two_mul_deriv_lommelSmallS {μ ν : ℂ} (h₁ : μ + ν ≠ 1) (h₂ : 
   linear_combination (hasDerivAt_lommelSmallS' h₁ hz).deriv +
     (hasDerivAt_lommelSmallS h₂ hz).deriv
 
-/-- The three-term relation `2ν s_{μ,ν}(z) = z ((μ + ν − 1) s_{μ−1,ν−1}(z) −
-(μ − ν − 1) s_{μ−1,ν+1}(z))` on the slit plane, for `μ ± ν ≠ 1` (Gradshteyn–Ryzhik 8.575,
-multiplied by `z`). -/
+/-- The three-term relation
+$`2\nu s_{\mu,\nu}(z) = z ((\mu + \nu - 1) s_{\mu-1,\nu-1}(z) - (\mu - \nu - 1) s_{\mu-1,\nu+1}(z))`
+on the slit plane, for $`\mu \pm \nu \ne 1` (Gradshteyn–Ryzhik 8.575, multiplied by {lean}`z`). -/
 theorem two_mul_mul_lommelSmallS {μ ν : ℂ} (h₁ : μ + ν ≠ 1) (h₂ : μ - ν ≠ 1) {z : ℂ}
     (hz : z ∈ slitPlane) :
     2 * ν * lommelSmallS μ ν z =
@@ -294,7 +311,8 @@ theorem two_mul_mul_lommelSmallS {μ ν : ℂ} (h₁ : μ + ν ≠ 1) (h₂ : μ
   linear_combination -e
 
 /-- Lommel's recurrence in the first order (Gradshteyn–Ryzhik 8.575): at the regular parameters
-`μ ± ν ∉ {−1, −3, −5, …}`, `s_{μ+2,ν}(z) = z^{μ+1} − ((μ + 1)² − ν²) s_{μ,ν}(z)` for `z ≠ 0`. -/
+$`\mu \pm \nu \notin \{-1, -3, -5, \ldots\}`,
+$`s_{\mu+2,\nu}(z) = z^{\mu+1} - ((\mu + 1)^2 - \nu^2) s_{\mu,\nu}(z)` for $`z \ne 0`. -/
 theorem lommelSmallS_add_two {μ ν : ℂ} (h₁ : ∀ n : ℕ, μ - ν ≠ -(2 * n + 1))
     (h₂ : ∀ n : ℕ, μ + ν ≠ -(2 * n + 1)) {z : ℂ} (hz : z ≠ 0) :
     lommelSmallS (μ + 2) ν z = z ^ (μ + 1) - ((μ + 1) ^ 2 - ν ^ 2) * lommelSmallS μ ν z := by
@@ -333,7 +351,8 @@ theorem lommelSmallS_add_two {μ ν : ℂ} (h₁ : ∀ n : ℕ, μ - ν ≠ -(2 
 /-! ### Special cases -/
 
 /-- The Struve function as a Lommel function (Gradshteyn–Ryzhik 8.573):
-`s_{ν,ν}(z) = 2^{ν−1} √π Γ(ν + ½) 𝐇_ν(z)` for every order `ν` and argument `z`. -/
+$`s_{\nu,\nu}(z) = 2^{\nu-1} \sqrt{\pi} \Gamma(\nu + \tfrac{1}{2}) \mathbf{H}_\nu(z)` for every
+order {lean}`ν` and argument {lean}`z`. -/
 theorem lommelSmallS_self (ν z : ℂ) :
     lommelSmallS ν ν z = 2 ^ (ν - 1) * √π * Gamma (ν + 1 / 2) * struveH ν z := by
   have h₁ : (ν + ν + 1) / 2 = ν + 1 / 2 := by ring
@@ -342,8 +361,8 @@ theorem lommelSmallS_self (ν z : ℂ) :
   rw [h₁, h₃, Gamma_one_half_eq_sqrt]
   ring
 
-/-- `s_{1,0}(z) = 1 − J₀(z)` for every `z`: the Lommel function with forcing `1` that vanishes at
-the origin. -/
+/-- $`s_{1,0}(z) = 1 - J_0(z)` for every {lean}`z`: the Lommel function with forcing $`1` that
+vanishes at the origin. -/
 theorem lommelSmallS_one_zero (z : ℂ) : lommelSmallS 1 0 z = 1 - besselJ 0 z := by
   -- `𝐅₁₂(1, 1; x) = ₀F₁(; 1; x)`, since `Γ(1 + n) = n!`
   have hF : regularizedHGFun {1} {1, 1} = regularizedHGFun 0 {1} := by

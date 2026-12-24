@@ -9,22 +9,27 @@ public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import TauCeti.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Catalan generating function as a convergent series
 
-Mathlib proves the formal identity `catalanSeries ^ 2 * X + 1 = catalanSeries` for the generating
-function of the Catalan numbers. Since `catalan n ≤ 4 ^ n`, the series `∑ catalan n * q ^ n`
-converges absolutely for `‖q‖ < 1 / 4` in any complete normed ring, and its sum `c`
-satisfies the same quadratic equation `c ^ 2 * q + 1 = c`.
+Mathlib proves the formal identity
+$`\operatorname{catalanSeries}^2 \cdot X + 1 = \operatorname{catalanSeries}` for the generating
+function of the Catalan numbers. Since {forward_lean}`catalan n ≤ 4 ^ n`, the series
+$`\sum_n \operatorname{catalan}(n) \cdot q^n` converges absolutely for $`\|q\| < 1 / 4` in any
+complete normed ring, and its sum $`c` satisfies the same quadratic equation $`c^2 \cdot q + 1 = c`.
 
 This is the form in which the Catalan numbers enter the resolvent transform of the semicircle law:
-its expansion at infinity is the Catalan series in `z⁻²`.
+its expansion at infinity is the Catalan series in $`z^{-2}`.
 
 ## Main results
 
-* `TauCeti.summable_norm_catalan_mul_pow`: absolute convergence for `‖q‖ < 1 / 4`.
-* `TauCeti.tsum_catalan_mul_pow_sq_mul_add_one`: the sum `c` satisfies `c ^ 2 * q + 1 = c`.
+* {forward}`TauCeti.summable_norm_catalan_mul_pow`: absolute convergence for $`\|q\| < 1 / 4`.
+* {forward}`TauCeti.tsum_catalan_mul_pow_sq_mul_add_one`: the sum $`c` satisfies
+  $`c^2 \cdot q + 1 = c`.
 -/
 
 public section
@@ -35,7 +40,7 @@ namespace TauCeti
 
 variable {R : Type*} [NormedRing R] {q : R}
 
-/-- The Catalan generating series converges absolutely inside the disc of radius `1 / 4`. -/
+/-- The Catalan generating series converges absolutely inside the disc of radius $`1 / 4`. -/
 theorem summable_norm_catalan_mul_pow (hq : ‖q‖ < 4⁻¹) :
     Summable fun n ↦ ‖(catalan n : R) * q ^ n‖ := by
   refine Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun n ↦ ?_)
@@ -51,8 +56,8 @@ theorem summable_norm_catalan_mul_pow (hq : ‖q‖ < 4⁻¹) :
 
 variable [CompleteSpace R]
 
-/-- The sum `c = ∑ catalan n * q ^ n` of the Catalan generating series satisfies
-`c ^ 2 * q + 1 = c` for `‖q‖ < 1 / 4`. -/
+/-- The sum $`c` = {lean}`∑' n, (catalan n : R) * q ^ n` of the Catalan generating series satisfies
+$`c^2 \cdot q + 1 = c` for $`\|q\| < 1 / 4`. -/
 theorem tsum_catalan_mul_pow_sq_mul_add_one (hq : ‖q‖ < 4⁻¹) :
     (∑' n, (catalan n : R) * q ^ n) ^ 2 * q + 1 = ∑' n, (catalan n : R) * q ^ n := by
   have hs := summable_norm_catalan_mul_pow hq

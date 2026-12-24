@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.InvLog
 
+set_option doc.verso true
+
 /-!
 # Logarithmic-integral main terms at a cutoff and its square
 
 When a prime count has an exceptional-zero correction, the subtraction can make its
 main term much smaller than the logarithmic integral alone. Comparing the corrected
-main terms at `x` and `x²` avoids losing the saving as the zero tends to `1`.
+main terms at $`x` and $`x^2` avoids losing the saving as the zero tends to $`1`.
 -/
 
 public section
@@ -24,7 +26,7 @@ namespace TauCeti.Real
 
 open _root_.Real
 
-/-- The logarithmic integral at `x` is little-o of its value at `x²`. -/
+/-- The logarithmic integral at $`x` is little-o of its value at $`x^2`. -/
 theorem isLittleO_logIntegral_sq :
     logIntegral =o[atTop] (fun x : ℝ ↦ logIntegral (x ^ 2)) := by
   -- Compare the model functions `x / log x` at `x` and `x²`: their ratio is `2 / x`.
@@ -41,8 +43,9 @@ theorem isLittleO_logIntegral_sq :
   exact logIntegral_isEquivalent_div_log.isBigO.trans_isLittleO (hmodel.trans_isBigO
     (logIntegral_isEquivalent_div_log.comp_tendsto (tendsto_pow_atTop two_ne_zero)).symm.isBigO)
 
-/-- The logarithmic-integral gap `Li x − Li (x^β)` at `x` is bounded by `2/(βx)` times
-its value at `x²`, uniformly even as `β` approaches `1`. -/
+/-- The logarithmic-integral gap $`\operatorname{Li}(x) - \operatorname{Li}(x^\beta)` at {lean}`x`
+is bounded by $`2/(\beta x)` times its value at $`x^2`, uniformly even as {lean}`β` approaches $`1`.
+-/
 theorem logIntegral_sub_logIntegral_rpow_le_mul_sq {x β : ℝ} (hx : 1 < x)
     (hβ : 0 < β) (hβ₁ : β ≤ 1) :
     logIntegral x - logIntegral (x ^ β) ≤
@@ -77,9 +80,10 @@ theorem logIntegral_sub_logIntegral_rpow_le_mul_sq {x β : ℝ} (hx : 1 < x)
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (by simpa only [pow_one] using le_integral_inv_log_pow 1 hww hle) (by positivity)
 
-/-- For any prescribed positive ratio, the corrected logarithmic-integral main term at `x`
-is at most that ratio times its value at `x²`, for all sufficiently large `x`. The cutoff is
-uniform over `δ ≤ β ≤ 1`, for any fixed `δ > 0`, and over all exceptional coefficients `a ≤ 1`. -/
+/-- For any prescribed positive ratio, the corrected logarithmic-integral main term at $`x` is at
+most that ratio times its value at $`x^2`, for all sufficiently large $`x`. The cutoff is uniform
+over $`\delta \le \beta \le 1`, for any fixed $`\delta > 0`, and over all exceptional coefficients
+$`a \le 1`. -/
 theorem eventually_logIntegral_sub_mul_logIntegral_rpow_le_mul_sq {δ ε : ℝ} (hδ : 0 < δ)
     (hε : 0 < ε) :
     ∀ᶠ x : ℝ in atTop, ∀ β ∈ Set.Icc δ 1, ∀ a ≤ 1,

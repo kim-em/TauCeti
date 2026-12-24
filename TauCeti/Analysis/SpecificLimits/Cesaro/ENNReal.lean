@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cesàro means in `ℝ≥0∞`
+# Cesàro means in $`\mathbb{R}\ge0\infty`
 
-The Cesàro means `(∑ k < n, u k) / n` of a sequence `u : ℕ → ℝ≥0∞` of finite terms converging
-to `l` converge to `l`, also when `l = ∞`. As a corollary, an antitone sequence `c` with
-`c 0 ≠ ∞` converges to `⨅ k, c k`, and so do its Cesàro means.
+The Cesàro means $`\left(\sum_{k < n} u(k)\right) / n` of a sequence
+$`u : \mathbb{N} \to \mathbb{R}\ge0\infty` of finite terms converging to $`l` converge to $`l`, also
+when $`l = \infty`. As a corollary, an antitone sequence $`c` with $`c 0 \ne \infty` converges to
+$`\inf_{k} c(k)`, and so do its Cesàro means.
 
 ## Main results
 
-* `ENNReal.tendsto_sum_range_div_of_tendsto`: Cesàro's theorem in `ℝ≥0∞`.
-* `ENNReal.tendsto_sum_range_div_of_antitone`: the Cesàro means of an antitone sequence with
-  finite first term tend to its infimum.
+* {forward}`ENNReal.tendsto_sum_range_div_of_tendsto`: Cesàro's theorem in $`\mathbb{R}\ge0\infty`.
+* {forward}`ENNReal.tendsto_sum_range_div_of_antitone`: the Cesàro means of an antitone sequence
+  with finite first term tend to its infimum.
 -/
 
 public section
@@ -29,9 +33,9 @@ open scoped ENNReal
 
 namespace ENNReal
 
-/-- **Cesàro's theorem in `ℝ≥0∞`.** If a sequence `u` of finite terms converges to `l`, possibly
-`∞`, then so do its Cesàro means `(∑ k < n, u k) / n`. A single infinite term would make every
-later mean infinite. -/
+/-- *Cesàro's theorem in $`\mathbb{R}\ge0\infty`.* If a sequence {lean}`u` of finite terms converges
+to {lean}`l`, possibly $`\infty`, then so do its Cesàro means $`\left(\sum_{k < n} u(k)\right) / n`.
+A single infinite term would make every later mean infinite. -/
 theorem tendsto_sum_range_div_of_tendsto {u : ℕ → ℝ≥0∞} {l : ℝ≥0∞} (hu : ∀ k, u k ≠ ∞)
     (h : Tendsto u atTop (𝓝 l)) :
     Tendsto (fun n : ℕ ↦ (∑ k ∈ range n, u k) / n) atTop (𝓝 l) := by
@@ -79,8 +83,8 @@ theorem tendsto_sum_range_div_of_tendsto {u : ℕ → ℝ≥0∞} {l : ℝ≥0�
     filter_upwards [htend.eventually (gt_mem_nhds hb'b), eventually_ge_atTop (m + 1)] with n h1 h2
     exact (hbound n (by omega) (by omega)).trans_lt h1
 
-/-- The Cesàro means `(∑ k < n, c k) / n` of an antitone sequence `c` in `ℝ≥0∞` with `c 0 ≠ ∞`
-tend to its infimum `⨅ k, c k`. -/
+/-- The Cesàro means $`\left(\sum_{k < n} c(k)\right) / n` of an antitone sequence {lean}`c` in
+$`\mathbb{R}\ge0\infty` with {lean}`c 0 ≠ ∞` tend to its infimum {lean}`⨅ k, c k`. -/
 theorem tendsto_sum_range_div_of_antitone {c : ℕ → ℝ≥0∞} (hc : Antitone c) (h0 : c 0 ≠ ∞) :
     Tendsto (fun n : ℕ ↦ (∑ k ∈ range n, c k) / n) atTop (𝓝 (⨅ k, c k)) :=
   tendsto_sum_range_div_of_tendsto (fun k ↦ ne_top_of_le_ne_top h0 (hc (Nat.zero_le k)))

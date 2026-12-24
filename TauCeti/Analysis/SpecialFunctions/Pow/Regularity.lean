@@ -20,37 +20,45 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Basic.Real.Sign
 import TauCeti.Topology.Instances.Real.Sign
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp finite regularity of absolute powers
 
-For `k < p < k + 1`, the function `x ↦ |x| ^ p` is not `C^(k+1)` at zero
-(`TauCeti.not_contDiffAt_abs_rpow`); that it is `C^k` (`TauCeti.contDiff_abs_rpow_of_lt`) is
-the case `E = ℝ` of `TauCeti.contDiff_norm_rpow_of_lt`. This supplies sharp obstructions to
-finite regularity for radial powers and their restrictions to real lines.
+For $`k < p < k + 1`, the function $`x \mapsto |x|^p` is not $`C^{k+1}` at zero
+({forward}`TauCeti.not_contDiffAt_abs_rpow`); that it is $`C^k`
+({forward}`TauCeti.contDiff_abs_rpow_of_lt`) is the case $`E = \mathbb{R}` of
+{name}`TauCeti.contDiff_norm_rpow_of_lt`. This supplies sharp obstructions to finite regularity for
+radial powers and their restrictions to real lines.
 
-The derivatives are computed through the signed powers `|x|^r sgn(x)^j`, which for `r > 1` have
-derivative `r |x|^(r - 1) sgn(x)^(j + 1)` everywhere (`TauCeti.hasDerivAt_abs_rpow_mul_sign_pow`),
-so that `D^j |x|^p = p (p - 1) ⋯ (p - j + 1) |x|^(p - j) sgn(x)^j` for `j < p`
-(`TauCeti.iteratedDeriv_abs_rpow`). Away from the origin the sign is locally constant
-(`Real.eventually_sign_eq_nhds`), and the signed power is at most `|x|^r` in absolute value
-(`TauCeti.abs_abs_rpow_mul_sign_pow_le`, in `TauCeti.Analysis.SpecialFunctions.Pow.PowSign`).
-For `p > 1`, Mathlib's derivative `p |x| ^ (p - 2) x` of `|x| ^ p` (`hasDerivAt_abs_rpow`) is the
-signed power `p |x| ^ (p - 1) sgn(x)` (`Real.abs_rpow_sub_two_mul_eq_mul_sign`, ibid.).
+The derivatives are computed through the signed powers $`|x|^r \operatorname{sgn}(x)^j`, which for
+$`r > 1` have derivative $`r |x|^{r - 1} \operatorname{sgn}(x)^{j + 1}` everywhere
+({forward}`TauCeti.hasDerivAt_abs_rpow_mul_sign_pow`), so that
+$`D^j |x|^p = p (p - 1) \cdots (p - j + 1) |x|^{p - j} \operatorname{sgn}(x)^j` for $`j < p`
+({forward}`TauCeti.iteratedDeriv_abs_rpow`). Away from the origin the sign is locally constant
+({name}`Real.eventually_sign_eq_nhds`), and the signed power is at most $`|x|^r` in absolute value
+({name}`TauCeti.abs_abs_rpow_mul_sign_pow_le`, in
+{module}`TauCeti.Analysis.SpecialFunctions.Pow.PowSign`). For $`p > 1`, Mathlib's derivative
+$`p |x|^{p - 2} x` of $`|x|^p` ({name}`hasDerivAt_abs_rpow`) is the signed power
+$`p |x|^{p - 1} \operatorname{sgn}(x)` ({name}`Real.abs_rpow_sub_two_mul_eq_mul_sign`, ibid.).
 
-For `0 < β ≤ 1` the `k`-th derivative of `|x| ^ (k + β)` is `β`-Hölder on the whole line, with an
-explicit constant (`TauCeti.holderWith_iteratedFDeriv_abs_rpow`). For `p > k` the `k`-th derivative
-of `|x| ^ p` is `γ`-Hölder near the origin for no `γ > p - k`
-(`TauCeti.not_holderOnWith_iteratedFDeriv_abs_rpow`), and on the whole line for no `γ < p - k`
-(`TauCeti.not_holderWith_iteratedFDeriv_abs_rpow`), since it grows like `|x| ^ (p - k)`. So for
-`0 < β ≤ 1` the function `|x| ^ (k + β)` is `C^{k,β}` near the origin, its `k`-th derivative is
-`γ`-Hölder there for no `γ > β`, and it is `γ`-Hölder on the whole line exactly for `γ = β`
-(`TauCeti.exists_holderWith_iteratedFDeriv_abs_rpow_iff`).
+For $`0 < \beta \le 1` the $`k`-th derivative of $`|x|^{k + \beta}` is $`\beta`-Hölder on the whole
+line, with an explicit constant ({forward}`TauCeti.holderWith_iteratedFDeriv_abs_rpow`). For
+$`p > k` the $`k`-th derivative of $`|x|^p` is $`\gamma`-Hölder near the origin for no
+$`\gamma > p - k` ({forward}`TauCeti.not_holderOnWith_iteratedFDeriv_abs_rpow`), and on the whole
+line for no $`\gamma < p - k` ({forward}`TauCeti.not_holderWith_iteratedFDeriv_abs_rpow`), since it
+grows like $`|x|^{p - k}`. So for $`0 < \beta \le 1` the function $`|x|^{k + \beta}` is
+$`C^{k,\beta}` near the origin, its $`k`-th derivative is $`\gamma`-Hölder there for no
+$`\gamma > \beta`, and it is $`\gamma`-Hölder on the whole line exactly for $`\gamma = \beta`
+({forward}`TauCeti.exists_holderWith_iteratedFDeriv_abs_rpow_iff`).
 
-The odd power `|x| ^ p x` has derivative `(p + 1) |x| ^ p` for `p ≥ 0`
-(`TauCeti.hasDerivAt_abs_rpow_mul_self`). In particular `x ↦ x |x|` is `C^1` with `2`-Lipschitz
-derivative `2 |x|` (`TauCeti.contDiff_mul_abs`, `TauCeti.holderWith_iteratedFDeriv_one_mul_abs`),
-and it is not `C^2` at the origin (`TauCeti.not_contDiffAt_mul_abs_zero`).
+The odd power $`|x|^p x` has derivative $`(p + 1) |x|^p` for $`p \ge 0`
+({forward}`TauCeti.hasDerivAt_abs_rpow_mul_self`). In particular $`x \mapsto x |x|` is $`C^1` with
+$`2`-Lipschitz derivative $`2 |x|` ({forward}`TauCeti.contDiff_mul_abs`,
+{forward}`TauCeti.holderWith_iteratedFDeriv_one_mul_abs`), and it is not $`C^2` at the origin
+({forward}`TauCeti.not_contDiffAt_mul_abs_zero`).
 -/
 
 public section
@@ -60,10 +68,11 @@ open scoped ContDiff NNReal
 
 namespace TauCeti
 
-/-! ### Signed powers and the derivatives of `|x|^p` -/
+/-! ## Signed powers and the derivatives of $`|x|^p` -/
 
-/-- For `r > 1`, the signed power `|x|^r sgn(x)^j` is differentiable everywhere, with derivative
-`r |x|^(r - 1) sgn(x)^(j + 1)`. At the origin both sides vanish, since `|x|^r = o(x)`. -/
+/-- For $`r > 1`, the signed power $`|x|^r \operatorname{sgn}(x)^j` is differentiable everywhere,
+with derivative $`r |x|^{r - 1} \operatorname{sgn}(x)^{j + 1}`. At the origin both sides vanish,
+since $`|x|^r = o(x)`. -/
 theorem hasDerivAt_abs_rpow_mul_sign_pow {r : ℝ} (hr : 1 < r) (j : ℕ) (x : ℝ) :
     HasDerivAt (fun y : ℝ ↦ |y| ^ r * Real.sign y ^ j)
       (r * (|x| ^ (r - 1) * Real.sign x ^ (j + 1))) x := by
@@ -87,8 +96,9 @@ theorem hasDerivAt_abs_rpow_mul_sign_pow {r : ℝ} (hr : 1 < r) (j : ℕ) (x : �
     rw [mul_assoc r, Real.abs_rpow_sub_two_mul_eq_mul_sign, pow_succ]
     ring
 
-/-- For `j < p`, the `j`-th derivative of `|x|^p` is `p (p - 1) ⋯ (p - j + 1) |x|^(p - j) sgn(x)^j`,
-the falling factorial being `(descPochhammer ℝ j).eval p`. -/
+/-- For $`j < p`, the {lean}`j`-th derivative of $`|x|^p` is
+$`p (p - 1) \cdots (p - j + 1) |x|^{p - j} \operatorname{sgn}(x)^j`, the falling factorial being
+{lean}`(descPochhammer ℝ j).eval p`. -/
 theorem iteratedDeriv_abs_rpow {p : ℝ} {j : ℕ} (hj : (j : ℝ) < p) :
     iteratedDeriv j (fun x : ℝ ↦ |x| ^ p) =
       fun x ↦ (descPochhammer ℝ j).eval p * (|x| ^ (p - j) * Real.sign x ^ j) := by
@@ -104,14 +114,15 @@ theorem iteratedDeriv_abs_rpow {p : ℝ} {j : ℕ} (hj : (j : ℝ) < p) :
     rw [sub_sub]
     ring
 
-/-- For `p > k`, the function `x ↦ |x| ^ p` is `C^k` on the whole line. This is the case `E = ℝ`
-of `TauCeti.contDiff_norm_rpow_of_lt`. -/
+/-- For $`p > k`, the function $`x \mapsto |x|^p` is $`C^k` on the whole line. This is the case
+$`E = \mathbb{R}` of {name}`TauCeti.contDiff_norm_rpow_of_lt`. -/
 theorem contDiff_abs_rpow_of_lt {k : ℕ} {p : ℝ} (hp : (k : ℝ) < p) :
     ContDiff ℝ k fun x : ℝ ↦ |x| ^ p := by
   simpa only [Real.norm_eq_abs] using contDiff_norm_rpow_of_lt (E := ℝ) hp
 
-/-- For `0 < β ≤ 1`, the `k`-th derivative of `|x|^(k + β)`, which is
-`(k + β) (k + β - 1) ⋯ (1 + β) |x|^β sgn(x)^k`, is `β`-Hölder on `ℝ`. -/
+/-- For $`0 < \beta \le 1`, the {lean}`k`-th derivative of $`|x|^{k + \beta}`, which is
+$`(k + \beta) (k + \beta - 1) \cdots (1 + \beta) |x|^{\beta} \operatorname{sgn}(x)^k`, is
+{lean}`β`-Hölder on $`\mathbb{R}`. -/
 theorem holderWith_iteratedFDeriv_abs_rpow (k : ℕ) {β : ℝ≥0} (hβ0 : 0 < β) (hβ1 : β ≤ 1) :
     HolderWith (2 * ‖(descPochhammer ℝ k).eval ((k : ℝ) + β)‖₊) β
       (iteratedFDeriv ℝ k fun x : ℝ ↦ |x| ^ ((k : ℝ) + β)) := by
@@ -122,8 +133,9 @@ theorem holderWith_iteratedFDeriv_abs_rpow (k : ℕ) {β : ℝ≥0} (hβ0 : 0 < 
 
 /-! ### Odd powers -/
 
-/-- The odd power `|x| ^ p * x`, that is `sign(x) |x| ^ (p + 1)`, has derivative `(p + 1) |x| ^ p`,
-for `p ≥ 0`. This is the line case of `TauCeti.hasFDerivAt_norm_rpow_smul_self`. -/
+/-- The odd power $`|x|^p \cdot x`, that is $`\operatorname{sign}(x) |x|^{p + 1}`, has derivative
+$`(p + 1) |x|^p`, for $`p \ge 0`. This is the line case of
+{name}`TauCeti.hasFDerivAt_norm_rpow_smul_self`. -/
 theorem hasDerivAt_abs_rpow_mul_self {p : ℝ} (hp : 0 ≤ p) (x : ℝ) :
     HasDerivAt (fun x : ℝ ↦ |x| ^ p * x) ((p + 1) * |x| ^ p) x := by
   have hd := (hasFDerivAt_norm_rpow_smul_self (E := ℝ) hp x).hasDerivAt
@@ -141,7 +153,7 @@ theorem hasDerivAt_abs_rpow_mul_self {p : ℝ} (hp : 0 ≤ p) (x : ℝ) :
       one_mul]
     linear_combination p * h
 
-/-- The function `x ↦ x |x|` has derivative `2 |x|` everywhere. -/
+/-- The function $`x \mapsto x |x|` has derivative $`2 |x|` everywhere. -/
 theorem hasDerivAt_mul_abs (x : ℝ) : HasDerivAt (fun y : ℝ ↦ y * |y|) (2 * |x|) x := by
   have h := hasDerivAt_abs_rpow_mul_self (zero_le_one' ℝ) x
   simp only [Real.rpow_one] at h
@@ -150,16 +162,16 @@ theorem hasDerivAt_mul_abs (x : ℝ) : HasDerivAt (fun y : ℝ ↦ y * |y|) (2 *
     ring
   · ring
 
-/-- The derivative of `x ↦ x |x|` is `x ↦ 2 |x|`. -/
+/-- The derivative of $`x \mapsto x |x|` is $`x \mapsto 2 |x|`. -/
 theorem deriv_mul_abs : deriv (fun y : ℝ ↦ y * |y|) = fun x ↦ 2 * |x| :=
   funext fun x ↦ (hasDerivAt_mul_abs x).deriv
 
-/-- The function `x ↦ x |x|` is `C^1`. -/
+/-- The function $`x \mapsto x |x|` is $`C^1`. -/
 theorem contDiff_mul_abs : ContDiff ℝ 1 fun y : ℝ ↦ y * |y| := by
   rw [contDiff_one_iff_deriv, deriv_mul_abs]
   exact ⟨fun x ↦ (hasDerivAt_mul_abs x).differentiableAt, by fun_prop⟩
 
-/-- The first derivative of `x ↦ x |x|` is `2`-Lipschitz. -/
+/-- The first derivative of $`x \mapsto x |x|` is $`2`-Lipschitz. -/
 theorem holderWith_iteratedFDeriv_one_mul_abs :
     HolderWith 2 1 (iteratedFDeriv ℝ 1 fun y : ℝ ↦ y * |y|) := by
   rw [iteratedFDeriv_eq_equiv_comp, iteratedDeriv_one, deriv_mul_abs]
@@ -203,7 +215,7 @@ theorem not_contDiffAt_abs_rpow {k : ℕ} {p : ℝ} (hkp : (k : ℝ) < p)
   apply not_tendsto_nhds_of_tendsto_atTop htop _
   exact hlim.congr' (eventually_mem_nhdsWithin.mono fun x hx ↦ heq x hx)
 
-/-- The function `x ↦ x |x|` is not `C^2` at the origin: its derivative `2 |x|` is not
+/-- The function $`x \mapsto x |x|` is not $`C^2` at the origin: its derivative $`2 |x|` is not
 differentiable there. -/
 theorem not_contDiffAt_mul_abs_zero : ¬ ContDiffAt ℝ 2 (fun x : ℝ ↦ x * |x|) 0 := by
   intro hF
@@ -221,8 +233,8 @@ theorem not_contDiffAt_mul_abs_zero : ¬ ContDiffAt ℝ 2 (fun x : ℝ ↦ x * |
     ring
   exact not_differentiableAt_abs_zero habs
 
-/-- At `t > 0` the `k`-th derivative of `|x| ^ p`, `p > k`, is at distance
-`p (p - 1) ⋯ (p - k + 1) t ^ (p - k)` from its value `0` at the origin. -/
+/-- At $`t > 0` the {lean}`k`-th derivative of $`|x|^p`, $`p > k`, is at distance
+$`p (p - 1) \cdots (p - k + 1) t^{p - k}` from its value $`0` at the origin. -/
 private theorem dist_iteratedFDeriv_abs_rpow_zero {k : ℕ} {p : ℝ} (hp : (k : ℝ) < p) {t : ℝ}
     (ht : 0 < t) :
     dist (iteratedFDeriv ℝ k (fun x : ℝ ↦ |x| ^ p) t)
@@ -239,9 +251,9 @@ private theorem dist_iteratedFDeriv_abs_rpow_zero {k : ℕ} {p : ℝ} (hp : (k :
     hD, hD0, dist_zero_right, Real.norm_eq_abs]
   exact abs_of_pos (mul_pos (descPochhammer_pos (by linarith)) (by positivity))
 
-/-- For `p > k` and `γ > p - k`, the `k`-th derivative of `x ↦ |x| ^ p` is not `γ`-Hölder on any
-neighbourhood of the origin, whatever the constant: it vanishes at the origin and equals
-`p (p - 1) ⋯ (p - k + 1) x ^ (p - k)` for `x > 0`. -/
+/-- For $`p > k` and $`\gamma > p - k`, the {lean}`k`-th derivative of $`x \mapsto |x|^p` is not
+{lean}`γ`-Hölder on any neighbourhood of the origin, whatever the constant: it vanishes at the
+origin and equals $`p (p - 1) \cdots (p - k + 1) x^{p - k}` for $`x > 0`. -/
 theorem not_holderOnWith_iteratedFDeriv_abs_rpow {k : ℕ} {p : ℝ} (hp : (k : ℝ) < p) {γ C : ℝ≥0}
     (hγ : p - k < γ) {s : Set ℝ} (hs : s ∈ 𝓝 0) :
     ¬ HolderOnWith C γ (iteratedFDeriv ℝ k fun x : ℝ ↦ |x| ^ p) s := by
@@ -259,9 +271,9 @@ theorem not_holderOnWith_iteratedFDeriv_abs_rpow {k : ℕ} {p : ℝ} (hp : (k : 
   rw [div_mul_eq_mul_div, le_div_iff₀ hc0]
   linarith
 
-/-- For `p > k` and `γ < p - k`, the `k`-th derivative of `x ↦ |x| ^ p` is not `γ`-Hölder on the
-whole line, whatever the constant: it vanishes at the origin and grows like
-`p (p - 1) ⋯ (p - k + 1) t ^ (p - k)` as `t → ∞`. -/
+/-- For $`p > k` and $`\gamma < p - k`, the {lean}`k`-th derivative of $`x \mapsto |x|^p` is not
+{lean}`γ`-Hölder on the whole line, whatever the constant: it vanishes at the origin and grows like
+$`p (p - 1) \cdots (p - k + 1) t^{p - k}` as $`t \to \infty`. -/
 theorem not_holderWith_iteratedFDeriv_abs_rpow {k : ℕ} {p : ℝ} (hp : (k : ℝ) < p) {γ C : ℝ≥0}
     (hγ : γ < p - k) : ¬ HolderWith C γ (iteratedFDeriv ℝ k fun x : ℝ ↦ |x| ^ p) := by
   intro hH
@@ -275,10 +287,11 @@ theorem not_holderWith_iteratedFDeriv_abs_rpow {k : ℕ} {p : ℝ} (hp : (k : �
   rw [div_mul_eq_mul_div, le_div_iff₀ hc0]
   linarith
 
-/-- For `0 < β ≤ 1`, the `k`-th derivative of `|x| ^ (k + β)` is `γ`-Hölder on the whole line, with
-some constant, exactly when `γ = β`. For `γ > β` the Hölder bound fails near the origin, and for
-`γ < β`, where the derivative grows like `|x| ^ β`, it fails at infinity: without a bound on the
-function, a Hölder bound of one exponent need not imply one of a smaller exponent. -/
+/-- For $`0 < \beta \le 1`, the {lean}`k`-th derivative of $`|x|^{k + \beta}` is {lean}`γ`-Hölder on
+the whole line, with some constant, exactly when $`\gamma = \beta`. For $`\gamma > \beta` the Hölder
+bound fails near the origin, and for $`\gamma < \beta`, where the derivative grows like
+$`|x|^{\beta}`, it fails at infinity: without a bound on the function, a Hölder bound of one
+exponent need not imply one of a smaller exponent. -/
 theorem exists_holderWith_iteratedFDeriv_abs_rpow_iff (k : ℕ) {β γ : ℝ≥0} (hβ0 : 0 < β)
     (hβ1 : β ≤ 1) :
     (∃ C, HolderWith C γ (iteratedFDeriv ℝ k fun x : ℝ ↦ |x| ^ ((k : ℝ) + β))) ↔ γ = β := by
