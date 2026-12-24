@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted parametric integrals
 
-Let `Φ : M → N → E₁` be a `C^n` function of a point `x` and a parameter `a`, let `g : N → E₂` be
-merely continuous on a compact set `K` of parameters, and let `L : E₁ →L[ℝ] E₂ →L[ℝ] F` be a
-continuous bilinear map. Then
+Let $`\Phi : M \to N \to E_1` be a $`C^n` function of a point $`x` and a parameter $`a`, let
+$`g : N \to E_2` be merely continuous on a compact set $`K` of parameters, and let $`L`, a
+continuous $`\mathbb{R}`-linear map from $`E_1` to the continuous $`\mathbb{R}`-linear maps from
+$`E_2` to $`F`, be a continuous bilinear map. Then
 
-`x ↦ ∫ a in K, L (Φ x a) (g a) ∂μ`
+$`x \mapsto \int_K L(\Phi(x, a))(g(a)) \, d\mu(a)`
 
-is `C^n`: all derivatives fall on the smooth factor `Φ`. The integrand is not jointly smooth, so
-`IsCompact.contMDiffAt_parametric_setIntegral` does not apply directly. Instead the weight is moved
-into the measure: with `j a = (a, g a)`, the integral is the integral of the jointly smooth function
-`(x, (a, e)) ↦ L (Φ x a) e` against the pushforward of `μ` restricted to `K` along `j`, which is
-concentrated on the compact graph `j '' K` of `g` over `K`.
+is $`C^n`: all derivatives fall on the smooth factor $`\Phi`. The integrand is not jointly smooth,
+so {name}`IsCompact.contMDiffAt_parametric_setIntegral` does not apply directly. Instead the weight
+is moved into the measure: with $`j(a) = (a, g(a))`, the integral is the integral of the jointly
+smooth function $`(x, (a, e)) \mapsto L(\Phi(x, a))(e)` against the pushforward of $`\mu` restricted
+to $`K` along $`j`, which is concentrated on the compact graph $`j '' K` of $`g` over $`K`.
 
-On a Lie group this gives smoothness of the convolution `x ↦ ∫ y, L (a y) (b (y⁻¹ * x)) ∂ν` of a
-continuous compactly supported function `a` with a `C^n` function `b`
-(`ContinuousLinearMap.contMDiff_integral_inv_mul`), and of `x ↦ ∫ y, L (a (x⁻¹ * y)) (f y) ∂ν` for
-a compactly supported `C^n` function `a` and a continuous `f`
-(`ContinuousLinearMap.contMDiff_integral_comp_inv_mul`). For a strongly continuous representation
-`π`, the vector `π(x) π(a) v` is this integral with `f y = π y v`, which is the analytic input of
-Gårding smoothing.
+On a Lie group this gives smoothness of the convolution
+$`x \mapsto \int L(a(y))(b(y^{-1} x)) \, d\nu(y)` of a continuous compactly supported function $`a`
+with a $`C^n` function $`b` ({forward}`ContinuousLinearMap.contMDiff_integral_inv_mul`), and of
+$`x \mapsto \int L(a(x^{-1} y))(f(y)) \, d\nu(y)` for a compactly supported $`C^n` function $`a` and
+a continuous $`f` ({forward}`ContinuousLinearMap.contMDiff_integral_comp_inv_mul`). For a strongly
+continuous representation $`\pi`, the vector $`\pi(x) \pi(a) v` is this integral with
+$`f y = \pi y v`, which is the analytic input of Gårding smoothing.
 
 ## Main results
 
-* `IsCompact.contMDiffAt_parametric_setIntegral_clm`: smoothness of a weighted integral over a
-  compact set.
-* `ContinuousLinearMap.contMDiff_integral_inv_mul`,
-  `ContinuousLinearMap.contMDiff_integral_comp_inv_mul`: the Lie-group corollaries.
+* {forward}`IsCompact.contMDiffAt_parametric_setIntegral_clm`: smoothness of a weighted integral
+  over a compact set.
+* {forward}`ContinuousLinearMap.contMDiff_integral_inv_mul`,
+  {forward}`ContinuousLinearMap.contMDiff_integral_comp_inv_mul`: the Lie-group corollaries.
 -/
 
 public section
@@ -57,10 +61,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
   {n : ℕ∞} [IsManifold I n M] [IsManifold J n N] {x₀ : M}
 
-/-- **Smoothness of a weighted integral over a compact set of parameters.** Let `K` be a compact
-set of parameters with `μ K < ∞`, let `g` be continuous on `K` and let `L` be a continuous bilinear
-map. If `(x, a) ↦ Φ x a` is `C^n` at every point `(x₀, a)` with `a ∈ K`, then
-`x ↦ ∫ a in K, L (Φ x a) (g a) ∂μ` is `C^n` at `x₀`. No smoothness of `g` is needed. -/
+/-- *Smoothness of a weighted integral over a compact set of parameters.* Let {lean}`K` be a compact
+set of parameters with $`\mu K < \infty`, let {lean}`g` be continuous on {lean}`K` and let {lean}`L`
+be a continuous bilinear map. If $`(x, a) \mapsto \Phi x a` is $`C^n` at every point $`(x_0, a)`
+with $`a \in K`, then $`x \mapsto \int_K L(\Phi(x, a))(g(a)) \, d\mu(a)` is $`C^n` at {lean}`x₀`. No
+smoothness of {lean}`g` is needed. -/
 theorem _root_.IsCompact.contMDiffAt_parametric_setIntegral_clm (L : E₁ →L[ℝ] E₂ →L[ℝ] F)
     {Φ : M → N → E₁} {g : N → E₂} {K : Set N} (hK : IsCompact K) (hμK : μ K ≠ ⊤)
     (hΦ : ∀ a ∈ K, ContMDiffAt (I.prod J) 𝓘(ℝ, E₁) n (uncurry Φ) (x₀, a))
@@ -102,10 +107,10 @@ theorem _root_.IsCompact.contMDiffAt_parametric_setIntegral_clm (L : E₁ →L[�
     simpa only [hνK] using hc.aestronglyMeasurable_of_isCompact (μ := ν) hK' hK'.measurableSet
   rw [hνK, integral_map hj hm]
 
-/-- **Smoothness of a convolution on a Lie group.** If `a` is continuous with compact support
-and `b` is `C^n` on a Lie group `G` carrying a measure `ν` for which the support of `a` has finite
-measure, then for a continuous bilinear map `L` the convolution
-`x ↦ ∫ y, L (a y) (b (y⁻¹ * x)) ∂ν` is `C^n`. Only `b` is differentiated. -/
+/-- *Smoothness of a convolution on a Lie group.* If {lean}`a` is continuous with compact support
+and {lean}`b` is $`C^n` on a Lie group {lean}`G` carrying a measure {lean}`ν` for which the support
+of {lean}`a` has finite measure, then for a continuous bilinear map {lean}`L` the convolution
+$`x \mapsto \int L(a(y))(b(y^{-1} x)) \, d\nu(y)` is $`C^n`. Only {lean}`b` is differentiated. -/
 theorem _root_.ContinuousLinearMap.contMDiff_integral_inv_mul {G : Type*} [TopologicalSpace G]
     [ChartedSpace H G] [Group G] [LieGroup I n G] [T2Space G] [MeasurableSpace G]
     [OpensMeasurableSpace G] {ν : Measure G} (L : E₁ →L[ℝ] E₂ →L[ℝ] F) {a : G → E₁}
@@ -119,10 +124,10 @@ theorem _root_.ContinuousLinearMap.contMDiff_integral_inv_mul {G : Type*} [Topol
   refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy ↦ ?_).symm
   simp [image_eq_zero_of_notMem_tsupport hy]
 
-/-- **Smoothing by a test function on a Lie group.** If `a` is `C^n` with compact support and `f`
-is continuous on a locally compact Lie group `G` carrying a measure `ν` that is finite on compact
-sets, then for a continuous bilinear map `L` the function `x ↦ ∫ y, L (a (x⁻¹ * y)) (f y) ∂ν` is
-`C^n`. Only `a` is differentiated. -/
+/-- *Smoothing by a test function on a Lie group.* If {lean}`a` is $`C^n` with compact support and
+{lean}`f` is continuous on a locally compact Lie group {lean}`G` carrying a measure {lean}`ν` that
+is finite on compact sets, then for a continuous bilinear map {lean}`L` the function
+$`x \mapsto \int L(a(x^{-1} y))(f(y)) \, d\nu(y)` is $`C^n`. Only {lean}`a` is differentiated. -/
 theorem _root_.ContinuousLinearMap.contMDiff_integral_comp_inv_mul {G : Type*}
     [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I n G] [T2Space G]
     [LocallyCompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G] {ν : Measure G}

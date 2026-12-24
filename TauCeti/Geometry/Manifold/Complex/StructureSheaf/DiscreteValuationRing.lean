@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LocalRing
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Order
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Holomorphic stalks are discrete valuation rings
 
@@ -23,7 +25,7 @@ connectedness or Hausdorff hypothesis is needed.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§1, 6 and 16.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§1, 6 and 16.
 -/
 
 public noncomputable section

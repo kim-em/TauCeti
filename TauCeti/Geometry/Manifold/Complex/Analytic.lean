@@ -12,49 +12,57 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex manifolds are analytic
 
 A complex manifold is a manifold modelled on a finite-dimensional complex normed space whose
-transition maps are holomorphic, that is `C^1` over `ℂ`. By the several-variable Cauchy integral
-formula, a function of finitely many complex variables which is complex differentiable on an open
-set is analytic there (`DifferentiableOn.analyticOnNhd_of_finiteDimensional`). This file draws the
-manifold consequences of that fact, for a model without boundary.
+transition maps are holomorphic, that is $`C^1` over $`\mathbb{C}`. By the several-variable Cauchy
+integral formula, a function of finitely many complex variables which is complex differentiable on
+an open set is analytic there ({name}`DifferentiableOn.analyticOnNhd_of_finiteDimensional`). This
+file draws the manifold consequences of that fact, for a model without boundary.
 
-* The `C^n` groupoids over `ℂ` coincide for all `n ≠ 0`, so a complex manifold of class `C^1` is
-  automatically of class `C^n` for every `n`, including `n = ω`, with the same maximal atlas.
-* Restricting scalars, a complex manifold modelled on `𝓘(ℂ, E)` is a real-analytic manifold
-  modelled on `𝓘(ℝ, E)`, and each of its holomorphic charts is a real-analytic chart. This is the
-  smooth structure underlying the real differential geometry of complex manifolds.
-* A map between complex manifolds is holomorphic on an open set if and only if it is `C^n` there,
-  for any `n ≠ 0`; holomorphy near a point is equivalent to being `C^n` at that point.
+* The $`C^n` groupoids over $`\mathbb{C}` coincide for all $`n \ne 0`, so a complex manifold of
+  class $`C^1` is automatically of class $`C^n` for every $`n`, including $`n = \omega`, with the
+  same maximal atlas.
+* Restricting scalars, a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)` is a
+  real-analytic manifold modelled on $`\mathcal{I}(\mathbb{R}, E)`, and each of its holomorphic
+  charts is a real-analytic chart. This is the smooth structure underlying the real differential
+  geometry of complex manifolds.
+* A map between complex manifolds is holomorphic on an open set if and only if it is $`C^n` there,
+  for any $`n \ne 0`; holomorphy near a point is equivalent to being $`C^n` at that point.
 
 ## Main results
 
-* `TauCeti.contDiffGroupoid_le_of_ne_zero`, `TauCeti.contDiffGroupoid_eq_of_ne_zero`: the `C^m`
-  and `C^n` groupoids of a boundaryless model on a finite-dimensional complex space agree for
-  `m, n ≠ 0`.
-* `IsManifold.of_ne_zero`: a complex `C^m` manifold, `m ≠ 0`, is a complex `C^n` manifold for
-  every `n`.
-* `IsManifold.maximalAtlas_eq_of_ne_zero`: its maximal atlases for all orders `n ≠ 0` agree.
-* `IsManifold.mem_maximalAtlas_of_ne_zero`: every `C^m` chart (`m ≠ 0`) belongs to the `C^n`
-  maximal atlas for every `n`, in particular `n = ω`.
-* `IsManifold.restrictScalars_of_ne_zero`: a complex manifold modelled on `𝓘(ℂ, E)` is a real
-  `C^n` manifold modelled on `𝓘(ℝ, E)` for every `n`, in particular a real-analytic one.
-* `IsManifold.maximalAtlas_subset_restrictScalars_of_ne_zero`: its holomorphic charts belong to the
-  real-analytic maximal atlas.
-* `MDifferentiableOn.contMDiffOn`, `MDifferentiable.contMDiff`: a holomorphic map between complex
-  manifolds is `C^n` for every `n`.
-* `MDifferentiable.contMDiff_real`: it is also `C^n` for every `n` as a map between the underlying
-  real manifolds.
-* `TauCeti.contMDiffOn_iff_mdifferentiableOn`, `TauCeti.contMDiff_iff_mdifferentiable`,
-  `TauCeti.contMDiffAt_iff_eventually_mdifferentiableAt`: the corresponding characterizations of
-  holomorphy.
+* {forward}`TauCeti.contDiffGroupoid_le_of_ne_zero`,
+  {forward}`TauCeti.contDiffGroupoid_eq_of_ne_zero`: the $`C^m` and $`C^n` groupoids of a
+  boundaryless model on a finite-dimensional complex space agree for $`m, n \ne 0`.
+* {forward}`IsManifold.of_ne_zero`: a complex $`C^m` manifold, $`m \ne 0`, is a complex $`C^n`
+  manifold for every $`n`.
+* {forward}`IsManifold.maximalAtlas_eq_of_ne_zero`: its maximal atlases for all orders $`n \ne 0`
+  agree.
+* {forward}`IsManifold.mem_maximalAtlas_of_ne_zero`: every $`C^m` chart ($`m \ne 0`) belongs to the
+  $`C^n` maximal atlas for every $`n`, in particular $`n = \omega`.
+* {forward}`IsManifold.restrictScalars_of_ne_zero`: a complex manifold modelled on
+  $`\mathcal{I}(\mathbb{C}, E)` is a real $`C^n` manifold modelled on $`\mathcal{I}(\mathbb{R}, E)`
+  for every $`n`, in particular a real-analytic one.
+* {forward}`IsManifold.maximalAtlas_subset_restrictScalars_of_ne_zero`: its holomorphic charts
+  belong to the real-analytic maximal atlas.
+* {forward}`MDifferentiableOn.contMDiffOn`, {forward}`MDifferentiable.contMDiff`: a holomorphic map
+  between complex manifolds is $`C^n` for every $`n`.
+* {forward}`MDifferentiable.contMDiff_real`: it is also $`C^n` for every $`n` as a map between the
+  underlying real manifolds.
+* {forward}`TauCeti.contMDiffOn_iff_mdifferentiableOn`,
+  {forward}`TauCeti.contMDiff_iff_mdifferentiable`,
+  {forward}`TauCeti.contMDiffAt_iff_eventually_mdifferentiableAt`: the corresponding
+  characterizations of holomorphy.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section
@@ -70,8 +78,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 /-! ### The groupoids and atlases of a complex manifold -/
 
-/-- For a boundaryless model on a finite-dimensional complex space, the `C^1` groupoid is contained
-in the `C^n` groupoid for every `n`: a holomorphic open partial homeomorphism is analytic. -/
+/-- For a boundaryless model on a finite-dimensional complex space, the $`C^1` groupoid is contained
+in the $`C^n` groupoid for every {lean}`n`: a holomorphic open partial homeomorphism is analytic. -/
 private theorem contDiffGroupoid_one_le : contDiffGroupoid 1 I ≤ contDiffGroupoid n I := by
   have key {g : E → E} {u : Set H} (hu : IsOpen u) (hg : ContDiffOn ℂ 1 g (I.symm ⁻¹' u)) :
       ContDiffOn ℂ n g (I.symm ⁻¹' u) :=
@@ -83,22 +91,22 @@ private theorem contDiffGroupoid_one_le : contDiffGroupoid 1 I ≤ contDiffGroup
   simp only [contDiffPregroupoid, I.range_eq_univ, inter_univ] at he ⊢
   exact ⟨key e.open_source he.1, key e.open_target he.2⟩
 
-/-- For a boundaryless model on a finite-dimensional complex space, the `C^m` groupoid is contained
-in the `C^n` groupoid for every `n` as soon as `m ≠ 0`. -/
+/-- For a boundaryless model on a finite-dimensional complex space, the $`C^m` groupoid is contained
+in the $`C^n` groupoid for every {lean}`n` as soon as $`m \ne 0`. -/
 theorem contDiffGroupoid_le_of_ne_zero (hm : m ≠ 0) :
     contDiffGroupoid m I ≤ contDiffGroupoid n I :=
   (contDiffGroupoid_le (ENat.one_le_iff_ne_zero_withTop.2 hm)).trans contDiffGroupoid_one_le
 
-/-- For a boundaryless model on a finite-dimensional complex space, the `C^m` and `C^n` groupoids
-agree whenever `m` and `n` are nonzero. -/
+/-- For a boundaryless model on a finite-dimensional complex space, the $`C^m` and $`C^n` groupoids
+agree whenever {lean}`m` and {lean}`n` are nonzero. -/
 theorem contDiffGroupoid_eq_of_ne_zero (hm : m ≠ 0) (hn : n ≠ 0) :
     contDiffGroupoid m I = contDiffGroupoid n I :=
   le_antisymm (contDiffGroupoid_le_of_ne_zero hm) (contDiffGroupoid_le_of_ne_zero hn)
 
 variable (n) in
-/-- A complex manifold of class `C^m` for some `m ≠ 0`, modelled without boundary on a
-finite-dimensional space, is a complex manifold of class `C^n` for every `n`, including
-`n = ω`. -/
+/-- A complex manifold of class $`C^m` for some $`m \ne 0`, modelled without boundary on a
+finite-dimensional space, is a complex manifold of class $`C^n` for every {lean}`n`, including
+$`n = \omega`. -/
 theorem _root_.IsManifold.of_ne_zero (hm : m ≠ 0) (h : IsManifold I m M) : IsManifold I n M :=
   { hasGroupoid_of_le h.toHasGroupoid (contDiffGroupoid_le_of_ne_zero hm) with }
 
@@ -108,9 +116,9 @@ theorem _root_.IsManifold.maximalAtlas_eq_of_ne_zero (hm : m ≠ 0) (hn : n ≠ 
     IsManifold.maximalAtlas I m M = IsManifold.maximalAtlas I n M := by
   rw [IsManifold.maximalAtlas, IsManifold.maximalAtlas, contDiffGroupoid_eq_of_ne_zero hm hn]
 
-/-- Every `C^m` chart (`m ≠ 0`) of a complex manifold, modelled without boundary on a
-finite-dimensional space, belongs to the `C^n` maximal atlas for every `n`, and in particular to
-the analytic maximal atlas (`n = ω`). -/
+/-- Every $`C^m` chart ($`m \ne 0`) of a complex manifold, modelled without boundary on a
+finite-dimensional space, belongs to the $`C^n` maximal atlas for every {lean}`n`, and in particular
+to the analytic maximal atlas ($`n = \omega`). -/
 theorem _root_.IsManifold.mem_maximalAtlas_of_ne_zero (hm : m ≠ 0)
     {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I m M) :
     e ∈ IsManifold.maximalAtlas I n M :=
@@ -123,17 +131,18 @@ section RestrictScalars
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
 variable (n) in
-/-- **A complex manifold is a real-analytic manifold.** A complex manifold modelled on
-`𝓘(ℂ, E)`, of class `C^m` for some `m ≠ 0` with `E` finite-dimensional, is with the same charts a
-real `C^n` manifold modelled on `𝓘(ℝ, E)` for every `n`; for `n = ω` it is real-analytic. -/
+/-- *A complex manifold is a real-analytic manifold.* A complex manifold modelled on
+$`\mathcal{I}(\mathbb{C}, E)`, of class $`C^m` for some $`m \ne 0` with {lean}`E`
+finite-dimensional, is with the same charts a real $`C^n` manifold modelled on
+$`\mathcal{I}(\mathbb{R}, E)` for every {lean}`n`; for $`n = \omega` it is real-analytic. -/
 theorem _root_.IsManifold.restrictScalars_of_ne_zero (hm : m ≠ 0) (h : IsManifold 𝓘(ℂ, E) m M) :
     IsManifold 𝓘(ℝ, E) n M :=
   (h.of_ne_zero n hm).restrictScalars ℝ
 
 variable (n) in
-/-- Every holomorphic chart of a complex manifold modelled on `𝓘(ℂ, E)`, with `E`
-finite-dimensional, is a chart of the real `C^n` maximal atlas for every `n`; for `n = ω` it is a
-real-analytic chart. -/
+/-- Every holomorphic chart of a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)`, with
+{lean}`E` finite-dimensional, is a chart of the real $`C^n` maximal atlas for every {lean}`n`; for
+$`n = \omega` it is a real-analytic chart. -/
 theorem _root_.IsManifold.maximalAtlas_subset_restrictScalars_of_ne_zero (hm : m ≠ 0) :
     IsManifold.maximalAtlas 𝓘(ℂ, E) m M ⊆ IsManifold.maximalAtlas 𝓘(ℝ, E) n M := by
   rw [IsManifold.maximalAtlas_eq_of_ne_zero hm (n := ω) (by simp)]
@@ -151,9 +160,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [CompleteSpac
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I 1 M] [IsManifold I' 1 M']
   {f : M → M'} {s : Set M} {x : M}
 
-/-- A map between complex manifolds which is holomorphic on an open set is `C^n` on it for every
-`n`, including `n = ω`. The source is modelled without boundary on a finite-dimensional space; the
-target only needs a complete model space. -/
+/-- A map between complex manifolds which is holomorphic on an open set is $`C^n` on it for every
+{lean}`n`, including $`n = \omega`. The source is modelled without boundary on a finite-dimensional
+space; the target only needs a complete model space. -/
 theorem _root_.MDifferentiableOn.contMDiffOn (hf : MDifferentiableOn I I' f s) (hs : IsOpen s) :
     ContMDiffOn I I' n f s := by
   intro x hx
@@ -172,26 +181,27 @@ theorem _root_.MDifferentiableOn.contMDiffOn (hf : MDifferentiableOn I I' f s) (
   rw [I.range_eq_univ, contDiffWithinAt_univ]
   exact ((hd x (f x)).contDiffOn_of_finiteDimensional ht).contDiffAt (ht.mem_nhds hxt)
 
-/-- A holomorphic map between complex manifolds is `C^n` for every `n`, including `n = ω`. -/
+/-- A holomorphic map between complex manifolds is $`C^n` for every {lean}`n`, including
+$`n = \omega`. -/
 theorem _root_.MDifferentiable.contMDiff (hf : MDifferentiable I I' f) : ContMDiff I I' n f := by
   rw [← contMDiffOn_univ]
   exact hf.mdifferentiableOn.contMDiffOn isOpen_univ
 
-/-- On an open set, a map between complex manifolds is `C^n`, for any `n ≠ 0`, if and only if it
+/-- On an open set, a map between complex manifolds is $`C^n`, for any $`n \ne 0`, if and only if it
 is holomorphic. -/
 theorem contMDiffOn_iff_mdifferentiableOn (hn : n ≠ 0) (hs : IsOpen s) :
     ContMDiffOn I I' n f s ↔ MDifferentiableOn I I' f s :=
   ⟨fun h ↦ h.mdifferentiableOn hn, fun h ↦ h.contMDiffOn hs⟩
 
-/-- A map between complex manifolds is `C^n`, for any `n ≠ 0`, if and only if it is
+/-- A map between complex manifolds is $`C^n`, for any $`n \ne 0`, if and only if it is
 holomorphic. -/
 theorem contMDiff_iff_mdifferentiable (hn : n ≠ 0) :
     ContMDiff I I' n f ↔ MDifferentiable I I' f :=
   ⟨fun h ↦ h.mdifferentiable hn, fun h ↦ h.contMDiff⟩
 
-/-- A map between complex manifolds is `C^n` at a point, for any `n ≠ 0`, if and only if it is
+/-- A map between complex manifolds is $`C^n` at a point, for any $`n \ne 0`, if and only if it is
 holomorphic at every point of a neighbourhood. This is the manifold form of
-`Complex.analyticAt_iff_eventually_differentiableAt`. -/
+{name}`Complex.analyticAt_iff_eventually_differentiableAt`. -/
 theorem contMDiffAt_iff_eventually_mdifferentiableAt (hn : n ≠ 0) :
     ContMDiffAt I I' n f x ↔ ∀ᶠ y in 𝓝 x, MDifferentiableAt I I' f y := by
   refine ⟨fun hf ↦ ?_, fun hf ↦ ?_⟩
@@ -211,8 +221,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [CompleteSpac
   {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℂ, E) 1 N]
   {N' : Type*} [TopologicalSpace N'] [ChartedSpace E' N'] [IsManifold 𝓘(ℂ, E') 1 N'] {f : N → N'}
 
-/-- A holomorphic map between complex manifolds modelled on `𝓘(ℂ, E)` and `𝓘(ℂ, E')` is `C^n`, for
-every `n`, as a map between the underlying real manifolds modelled on `𝓘(ℝ, E)` and `𝓘(ℝ, E')`. -/
+/-- A holomorphic map between complex manifolds modelled on $`\mathcal{I}(\mathbb{C}, E)` and
+$`\mathcal{I}(\mathbb{C}, E')` is $`C^n`, for every {lean}`n`, as a map between the underlying real
+manifolds modelled on $`\mathcal{I}(\mathbb{R}, E)` and $`\mathcal{I}(\mathbb{R}, E')`. -/
 theorem _root_.MDifferentiable.contMDiff_real (hf : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, E') f) :
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') n f := by
   simpa only [modelWithCornersSelf_restrictScalars] using (hf.contMDiff (n := n)).restrictScalars ℝ

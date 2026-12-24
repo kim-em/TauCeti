@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Charts
 import TauCeti.Geometry.Manifold.Boundary.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps with values in the intrinsic boundary
 
 A map to the actual boundary manifold is smooth exactly when its composite with the boundary
 inclusion is smooth. This holds even before proving smooth compatibility of the ambient atlas:
-`TauCeti.boundaryParam_extChartAt` identifies the inclusion with insertion of a zero coordinate
-in preferred charts. Conversely, a smooth map on the ambient manifold
-restricts to a smooth map on the boundary manifold (`ContMDiff.comp_subtypeVal_boundary`), and a
-proper map on it restricts to a proper map on the closed boundary
-(`IsProperMap.comp_subtypeVal_boundary`).
+{name}`TauCeti.boundaryParam_extChartAt` identifies the inclusion with insertion of a zero
+coordinate in preferred charts. Conversely, a smooth map on the ambient manifold restricts to a
+smooth map on the boundary manifold ({forward}`ContMDiff.comp_subtypeVal_boundary`), and a proper
+map on it restricts to a proper map on the closed boundary
+({forward}`IsProperMap.comp_subtypeVal_boundary`).
 -/
 
 public section

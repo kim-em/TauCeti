@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Meromorphic.Rescale
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.RegularEval
 
+set_option doc.verso true
+
 /-!
 # Rescaling holomorphic germs at zero
 
@@ -46,7 +48,8 @@ private theorem toMeromorphicGerms_rescaleRingEquiv (q : ℂˣ)
       meromorphicGerms.rescale q (toMeromorphicGerms 0 s) := by
   simp [rescaleRingEquiv]
 
-/-- The action of complex units on the holomorphic stalk at zero by pullback along `z ↦ q * z`. -/
+/-- The action of complex units on the holomorphic stalk at zero by pullback along
+$`z \mapsto q \cdot z`. -/
 def rescale : ℂˣ →*
     ((holomorphicStructureSheaf 𝓘(ℂ) ℂ).presheaf.stalk (0 : ℂ) ≃ₐ[ℂ]
       (holomorphicStructureSheaf 𝓘(ℂ) ℂ).presheaf.stalk (0 : ℂ)) where

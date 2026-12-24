@@ -8,34 +8,48 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nijenhuis equations in a product trivialization
 
-In a smooth product trivialization with constant base complex structure `i`, as in linear
+In a smooth product trivialization with constant base complex structure $`i`, as in linear
 holomorphic base coordinates, a complex-structure family has block form
-`J(a,v) = (i a, α a + j v)`. Only `α` and `j` vary with the point. Its mixed, horizontal and
-vertical Nijenhuis components are computed here on the native smooth almost-complex-structure
-carrier. Total vanishing is equivalent to the mixed, horizontal and fibrewise equations.
+$`J(a,v) = (i a, \alpha a + j v)`. Only $`\alpha` and $`j` vary with the point. Its mixed,
+horizontal and vertical Nijenhuis components are computed here on the native smooth
+almost-complex-structure carrier. Total vanishing is equivalent to the mixed, horizontal and
+fibrewise equations.
 
-The formulas `mixedTerm` and `horizontalTerm` follow Robbin–Salamon's corrected family
-integrability calculation. Their vector-field bracket is the negative of Mathlib's bracket.
-Consequently the native Nijenhuis values are `(0, -j M)` and `(0, -ζ)`, respectively.
-All derivatives below are real derivatives on the total product, so the formulas include
-both base and fibre variation.
+The formulas {forward (full := TauCeti.ComplexStructureFamily.mixedTerm)}`mixedTerm` and
+{forward (full := TauCeti.ComplexStructureFamily.horizontalTerm)}`horizontalTerm` follow
+Robbin–Salamon's corrected family integrability calculation. Their vector-field bracket is the
+negative of Mathlib's bracket. Consequently the native Nijenhuis values are $`(0, -j M)` and
+$`(0, -\zeta)`, respectively. All derivatives below are real derivatives on the total product, so
+the formulas include both base and fibre variation.
 
 ## Main declarations
 
-* `verticalTerm`, `fderiv_blockEndomorphism_apply`, `fderiv_fiber_connection`: the vertical family
-  expression and block/fibre Fréchet derivatives.
-* `blockNijenhuisExpr` and `blockNijenhuisExpr_horizontal_vertical`,
-  `blockNijenhuisExpr_horizontal_horizontal`, `blockNijenhuisExpr_vertical_vertical`: raw
-  normed-space Nijenhuis expression and component formulas (without finite-dimensionality).
-* `nijenhuis_horizontal_vertical` and `nijenhuis_horizontal_horizontal`: the mixed and horizontal
-  component formulas.
-* `nijenhuis_vertical_vertical`: the fibrewise component formula.
-* `lieBracket_fiber_eq`: the native fibre bracket and its sign comparison with the source bracket.
-* `nijenhuis_eq_zero_iff`: the full vanishing criterion.
+* {forward (full := TauCeti.ComplexStructureFamily.verticalTerm)}`verticalTerm`,
+  {forward (full := TauCeti.ComplexStructureFamily.fderiv_blockEndomorphism_apply)}`fderiv_blockEndomorphism_apply`,
+  {forward (full := TauCeti.ComplexStructureFamily.fderiv_fiber_connection)}`fderiv_fiber_connection`:
+  the vertical family expression and block/fibre Fréchet derivatives.
+* {forward (full := TauCeti.ComplexStructureFamily.blockNijenhuisExpr)}`blockNijenhuisExpr` and
+  {forward (full := TauCeti.ComplexStructureFamily.blockNijenhuisExpr_horizontal_vertical)}`blockNijenhuisExpr_horizontal_vertical`,
+  {forward (full := TauCeti.ComplexStructureFamily.blockNijenhuisExpr_horizontal_horizontal)}`blockNijenhuisExpr_horizontal_horizontal`,
+  {forward (full := TauCeti.ComplexStructureFamily.blockNijenhuisExpr_vertical_vertical)}`blockNijenhuisExpr_vertical_vertical`:
+  raw normed-space Nijenhuis expression and component formulas (without finite-dimensionality).
+* {forward (full := TauCeti.ComplexStructureFamily.nijenhuis_horizontal_vertical)}`nijenhuis_horizontal_vertical`
+  and
+  {forward (full := TauCeti.ComplexStructureFamily.nijenhuis_horizontal_horizontal)}`nijenhuis_horizontal_horizontal`:
+  the mixed and horizontal component formulas.
+* {forward (full := TauCeti.ComplexStructureFamily.nijenhuis_vertical_vertical)}`nijenhuis_vertical_vertical`:
+  the fibrewise component formula.
+* {forward (full := TauCeti.ComplexStructureFamily.lieBracket_fiber_eq)}`lieBracket_fiber_eq`: the
+  native fibre bracket and its sign comparison with the source bracket.
+* {forward (full := TauCeti.ComplexStructureFamily.nijenhuis_eq_zero_iff)}`nijenhuis_eq_zero_iff`:
+  the full vanishing criterion.
 
 ## References
 
@@ -52,8 +66,8 @@ namespace TauCeti.ComplexStructureFamily
 variable {B V : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The block endomorphism `J(a,v) = (i a, α a + j v)` on a product, with constant base block `i`;
-only `α` and `j` vary with the point. -/
+/-- The block endomorphism $`J(a,v) = (i a, \alpha a + j v)` on a product, with constant base block
+{lean}`i`; only {lean}`α` and {lean}`j` vary with the point. -/
 def blockEndomorphism (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (p : B × V) : (B × V) →L[ℝ] B × V :=
   (i.comp (ContinuousLinearMap.fst ℝ B V)).prod
@@ -66,7 +80,8 @@ theorem blockEndomorphism_apply (i : B →L[ℝ] B) (α : B × V → B →L[ℝ]
     (j : B × V → V →L[ℝ] V) (p w : B × V) :
     blockEndomorphism i α j p w = (i w.1, α p w.1 + j p w.2) := (rfl)
 
-/-- Expressing `blockEndomorphism` via `inl` and `inr` exposes its regularity in `(α, j)`. -/
+/-- Expressing {name}`blockEndomorphism` via {name (full := ContinuousLinearMap.inl)}`inl` and
+{name (full := ContinuousLinearMap.inr)}`inr` exposes its regularity in $`(\alpha, j)`. -/
 theorem blockEndomorphism_eq_inl_add_inr (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (p : B × V) :
     blockEndomorphism i α j p =
@@ -76,7 +91,8 @@ theorem blockEndomorphism_eq_inl_add_inr (i : B →L[ℝ] B) (α : B × V → B 
             (j p).comp (ContinuousLinearMap.snd ℝ B V)) := by
   ext w <;> simp [blockEndomorphism_apply]
 
-/-- Differentiability of `blockEndomorphism i α j` at `p` from differentiability of `α` and `j`. -/
+/-- Differentiability of {lean}`blockEndomorphism i α j` at {lean}`p` from differentiability of
+{lean}`α` and {lean}`j`. -/
 theorem differentiableAt_blockEndomorphism {p : B × V}
     (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V}
     (hα : DifferentiableAt ℝ α p) (hj : DifferentiableAt ℝ j p) :
@@ -85,8 +101,8 @@ theorem differentiableAt_blockEndomorphism {p : B × V}
   exact (differentiableAt_const _).add ((differentiableAt_const _).clm_comp
     ((hα.clm_comp (differentiableAt_const _)).add (hj.clm_comp (differentiableAt_const _))))
 
-/-- Fréchet derivative of `blockEndomorphism i α j`: the constant base block differentiates to `0`,
-while the vertical block differentiates to `fderiv ℝ α q h w.1 + fderiv ℝ j q h w.2`. -/
+/-- Fréchet derivative of {lean}`blockEndomorphism i α j`: the constant base block differentiates to
+$`0`, while the vertical block differentiates to {lean}`fderiv ℝ α q h w.1 + fderiv ℝ j q h w.2`. -/
 theorem fderiv_blockEndomorphism_apply (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     {j : B × V → V →L[ℝ] V} {q : B × V}
     (hα : DifferentiableAt ℝ α q) (hj : DifferentiableAt ℝ j q) (h w : B × V) :
@@ -99,8 +115,8 @@ theorem fderiv_blockEndomorphism_apply (i : B →L[ℝ] B) {α : B × V → B �
     (Filter.EventuallyEq.of_eq (funext fun r ↦ blockEndomorphism_apply i α j r w))
   simpa using congrArg (fun D : (B × V) →L[ℝ] B × V ↦ D h) (h1.unique hd)
 
-/-- The corrected mixed equation `dj(a) + j dj(ia) + j L_(αa) j`, evaluated on `v`.
-The Lie derivative here is `L_ξ j = dj(ξ) + j Dξ - Dξ j`. -/
+/-- The corrected mixed equation $`dj(a) + j\, dj(ia) + j\, L_{\alpha a} j`, evaluated on {lean}`v`.
+The Lie derivative here is $`L_\xi j = dj(\xi) + j\, D\xi - D\xi\, j`. -/
 def mixedTerm (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (p : B × V) (a : B) (v : V) : V :=
   fderiv ℝ j p (a, 0) v + j p (fderiv ℝ j p (i a, 0) v) +
@@ -115,9 +131,10 @@ theorem mixedTerm_def (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
         j p (fderiv ℝ j p (0, α p a) v +
           j p (fderiv ℝ α p (0, v) a) - fderiv ℝ α p (0, j p v) a) := (rfl)
 
-/-- The corrected horizontal curvature equation, evaluated on two constant base directions.
-Its last two terms are the source bracket `[αa,αb] = D(αa)(αb) - D(αb)(αa)`,
-which is the negative of Mathlib's vector-field bracket. -/
+/-- The corrected horizontal curvature equation, evaluated on two constant base directions. Its last
+two terms are the source bracket
+$`[\alpha a, \alpha b] = D(\alpha a)(\alpha b) - D(\alpha b)(\alpha a)`, which is the negative of
+Mathlib's vector-field bracket. -/
 def horizontalTerm (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (p : B × V) (a b : B) : V :=
   fderiv ℝ α p (i b, 0) a - j p (fderiv ℝ α p (b, 0) a) -
@@ -132,8 +149,8 @@ theorem horizontalTerm_def (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
         fderiv ℝ α p (i a, 0) b + j p (fderiv ℝ α p (a, 0) b) +
         fderiv ℝ α p (0, α p b) a - fderiv ℝ α p (0, α p a) b := (rfl)
 
-/-- The vertical (fibrewise) Nijenhuis expression of `j` at `p`, evaluated on fibre vectors `v`
-and `w`. Only fibre derivatives `(0, ·)` of `j` occur. -/
+/-- The vertical (fibrewise) Nijenhuis expression of {lean}`j` at {lean}`p`, evaluated on fibre
+vectors {lean}`v` and {lean}`w`. Only fibre derivatives $`(0, \cdot)` of {lean}`j` occur. -/
 def verticalTerm (j : B × V → V →L[ℝ] V) (p : B × V) (v w : V) : V :=
   fderiv ℝ j p (0, j p v) w - fderiv ℝ j p (0, j p w) v +
     j p (fderiv ℝ j p (0, w) v) - j p (fderiv ℝ j p (0, v) w)
@@ -144,7 +161,7 @@ theorem verticalTerm_def (j : B × V → V →L[ℝ] V) (p : B × V) (v w : V) :
       fderiv ℝ j p (0, j p v) w - fderiv ℝ j p (0, j p w) v +
         j p (fderiv ℝ j p (0, w) v) - j p (fderiv ℝ j p (0, v) w) := (rfl)
 
-/-- Directional derivative along the fibre `{p.1} × V` of `y ↦ α (p.1, y) a`. -/
+/-- Directional derivative along the fibre $`\{p_1\} \times V` of {lean}`fun y ↦ α (p.1, y) a`. -/
 theorem fderiv_fiber_connection {α : B × V → B →L[ℝ] V} {p : B × V}
     (hα : DifferentiableAt ℝ α p) (a : B) (v : V) :
     fderiv ℝ (fun y ↦ α (p.1, y) a) p.2 v = fderiv ℝ α p (0, v) a := by
@@ -154,22 +171,23 @@ theorem fderiv_fiber_connection {α : B × V → B →L[ℝ] V} {p : B × V}
     ContinuousLinearMap.inr_apply, fderiv_clm_apply hα (differentiableAt_const a)]
   simp
 
-/-- The native bracket of two fibre vector fields from `α`, in total-space derivatives.
-The source bracket in `horizontalTerm` is its negative. -/
+/-- The native bracket of two fibre vector fields from {lean}`α`, in total-space derivatives.
+The source bracket in {name}`horizontalTerm` is its negative. -/
 theorem lieBracket_fiber_eq (α : B × V → B →L[ℝ] V) {p : B × V}
     (hα : DifferentiableAt ℝ α p) (a b : B) :
     VectorField.lieBracket ℝ (fun v ↦ α (p.1, v) a) (fun v ↦ α (p.1, v) b) p.2 =
       fderiv ℝ α p (0, α p a) b - fderiv ℝ α p (0, α p b) a := by
   simp only [VectorField.lieBracket_eq, fderiv_fiber_connection hα]
 
-/-- Pointwise Nijenhuis expression of `blockEndomorphism i α j` at `p` on `u, w` (valid on arbitrary
-real normed spaces without finite-dimensionality). -/
+/-- Pointwise Nijenhuis expression of {lean}`blockEndomorphism i α j` at {lean}`p` on $`u, w` (valid
+on arbitrary real normed spaces without finite-dimensionality). -/
 def blockNijenhuisExpr (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V)
     (p u w : B × V) : B × V :=
   let A := blockEndomorphism i α j
   fderiv ℝ A p (A p u) w - fderiv ℝ A p (A p w) u + A p (fderiv ℝ A p w u) - A p (fderiv ℝ A p u w)
 
-/-- Expansion of `blockNijenhuisExpr` in terms of `fderiv ℝ (blockEndomorphism i α j)`. -/
+/-- Expansion of {name}`blockNijenhuisExpr` in terms of {lean}`fderiv ℝ (blockEndomorphism i α j)`.
+-/
 theorem blockNijenhuisExpr_def (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V)
     (p u w : B × V) : blockNijenhuisExpr i α j p u w =
       fderiv ℝ (blockEndomorphism i α j) p (blockEndomorphism i α j p u) w -
@@ -177,8 +195,8 @@ theorem blockNijenhuisExpr_def (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] 
         blockEndomorphism i α j p (fderiv ℝ (blockEndomorphism i α j) p w u) -
         blockEndomorphism i α j p (fderiv ℝ (blockEndomorphism i α j) p u w) := (rfl)
 
-/-- Raw mixed component of `blockNijenhuisExpr`: when `j(p)² = -1`, its value on `(a, 0)` and
-`(0, v)` is `(0, -j p (mixedTerm i α j p a v))`. -/
+/-- Raw mixed component of {name}`blockNijenhuisExpr`: when $`j(p)^2 = -1`, its value on $`(a, 0)`
+and $`(0, v)` is {lean}`(0, -j p (mixedTerm i α j p a v))`. -/
 theorem blockNijenhuisExpr_horizontal_vertical (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : DifferentiableAt ℝ α p) (hj : DifferentiableAt ℝ j p)
@@ -193,8 +211,8 @@ theorem blockNijenhuisExpr_horizontal_vertical (i : B →L[ℝ] B) {α : B × V 
   congr 1
   abel
 
-/-- Raw horizontal component of `blockNijenhuisExpr`: its value on `(a, 0)` and `(b, 0)` is
-`(0, -horizontalTerm i α j p a b)`. -/
+/-- Raw horizontal component of {name}`blockNijenhuisExpr`: its value on $`(a, 0)` and $`(b, 0)` is
+{lean}`(0, -horizontalTerm i α j p a b)`. -/
 theorem blockNijenhuisExpr_horizontal_horizontal (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     (j : B × V → V →L[ℝ] V) {p : B × V}
     (hα : DifferentiableAt ℝ α p) (hj : DifferentiableAt ℝ j p) (a b : B) :
@@ -207,8 +225,8 @@ theorem blockNijenhuisExpr_horizontal_horizontal (i : B →L[ℝ] B) {α : B × 
   congr 1
   abel
 
-/-- Raw vertical component of `blockNijenhuisExpr`: its value on `(0, v)` and `(0, w)` is
-`(0, verticalTerm j p v w)`, independent of `i` and `α`. -/
+/-- Raw vertical component of {name}`blockNijenhuisExpr`: its value on $`(0, v)` and $`(0, w)` is
+{lean}`(0, verticalTerm j p v w)`, independent of {lean}`i` and {lean}`α`. -/
 theorem blockNijenhuisExpr_vertical_vertical (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : DifferentiableAt ℝ α p) (hj : DifferentiableAt ℝ j p) (v w : V) :
@@ -240,8 +258,9 @@ private theorem j_apply_apply (v : V) : j p (j p v) = -v := by
 
 include hα hj
 
-/-- When `J` agrees with `blockEndomorphism i α j` near `p` and `α`, `j` are differentiable at `p`,
-the native Nijenhuis tensor `J.nijenhuis p` agrees with `blockNijenhuisExpr i α j p`. -/
+/-- When {lean}`J` agrees with {lean}`blockEndomorphism i α j` near {lean}`p` and {lean}`α`,
+{lean}`j` are differentiable at {lean}`p`, the native Nijenhuis tensor {lean}`J.nijenhuis p` agrees
+with {lean}`blockNijenhuisExpr i α j p`. -/
 theorem nijenhuis_eq_blockNijenhuisExpr (u w : B × V) :
     J.nijenhuis p u w = blockNijenhuisExpr i α j p u w := by
   have hA := differentiableAt_blockEndomorphism i hα hj
@@ -253,7 +272,7 @@ theorem nijenhuis_eq_blockNijenhuisExpr (u w : B × V) :
   rw [J.nijenhuis_eq_fderiv (blockEndomorphism i α j) p hJ, hd, hd, hd, hd, blockNijenhuisExpr_def]
 
 /-- The mixed Nijenhuis component in a product trivialization. With the native Lie bracket
-its sign is the negative of Robbin–Salamon's `j M`. -/
+its sign is the negative of Robbin–Salamon's $`j M`. -/
 theorem nijenhuis_horizontal_vertical (a : B) (v : V) :
     J.nijenhuis p (a, 0) (0, v) = (0, -j p (mixedTerm i α j p a v)) :=
   (nijenhuis_eq_blockNijenhuisExpr J i α j hJ hα hj (a, 0) (0, v)).trans
@@ -267,7 +286,7 @@ theorem nijenhuis_horizontal_horizontal (a b : B) :
     (blockNijenhuisExpr_horizontal_horizontal i j hα hj a b)
 
 /-- The vertical component is the ordinary fibre Nijenhuis expression: only fibre derivatives
-of `j` occur, and the connection term `α` drops out. -/
+of {lean}`j` occur, and the connection term {lean}`α` drops out. -/
 theorem nijenhuis_vertical_vertical (v w : V) :
     J.nijenhuis p (0, v) (0, w) = (0, verticalTerm j p v w) :=
   (nijenhuis_eq_blockNijenhuisExpr J i α j hJ hα hj (0, v) (0, w)).trans

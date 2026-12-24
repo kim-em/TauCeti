@@ -8,20 +8,25 @@ module
 public import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Matrix
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Germ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix germs in the holomorphic structure sheaf
 
-This module lifts the scalar germ comparison `TauCeti.holomorphicStructureSheaf.toFilterGerm` to
-matrices of holomorphic germs:
+This module lifts the scalar germ comparison {name}`TauCeti.holomorphicStructureSheaf.toFilterGerm`
+to matrices of holomorphic germs:
 
-* `TauCeti.holomorphicStructureSheaf.toFilterGerm_matrix_mul`: passing to germs along `l ≤ 𝓝 x`
-  turns a product of stalk matrices into the pointwise product of representatives.
-* `TauCeti.holomorphicStructureSheaf.exists_analyticAt_matrix_toFilterGerm_eq`: on a complex normed
-  space, every matrix of holomorphic germs at `p` is represented by an analytic matrix-valued
-  function near `p` whose value at `p` is the entrywise evaluation.
-* `TauCeti.holomorphicStructureSheaf.exists_matrix_toFilterGerm_eq_of_analyticAt`: conversely, every
-  matrix-valued function analytic at `p` is represented by a matrix of holomorphic germs at `p`.
+* {forward}`TauCeti.holomorphicStructureSheaf.toFilterGerm_matrix_mul`: passing to germs along
+  $`l \le \mathcal{N} x` turns a product of stalk matrices into the pointwise product of
+  representatives.
+* {forward}`TauCeti.holomorphicStructureSheaf.exists_analyticAt_matrix_toFilterGerm_eq`: on a
+  complex normed space, every matrix of holomorphic germs at $`p` is represented by an analytic
+  matrix-valued function near $`p` whose value at $`p` is the entrywise evaluation.
+* {forward}`TauCeti.holomorphicStructureSheaf.exists_matrix_toFilterGerm_eq_of_analyticAt`:
+  conversely, every matrix-valued function analytic at $`p` is represented by a matrix of
+  holomorphic germs at $`p`.
 -/
 
 public noncomputable section
@@ -37,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℂ E H}
   {X : Type} [TopologicalSpace X] [ChartedSpace H X]
 
-/-- Passing to germs along a filter `l ≤ 𝓝 x` turns a product of stalk matrices into the
+/-- Passing to germs along a filter {lean}`l ≤ 𝓝 x` turns a product of stalk matrices into the
 pointwise product of representatives. -/
 theorem toFilterGerm_matrix_mul {m n p : Type*} [Fintype n] {x : X} {l : Filter X}
     (hl : l ≤ 𝓝 x)
@@ -69,9 +74,9 @@ open scoped Matrix.Norms.Operator
 
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- Every matrix of holomorphic germs at a point `p` of a complex normed space has a matrix
-representative analytic at `p`, simultaneously along every filter finer than `𝓝 p`, whose value
-at `p` equals the entrywise evaluation of the stalk matrix. -/
+/-- Every matrix of holomorphic germs at a point {lean}`p` of a complex normed space has a matrix
+representative analytic at {lean}`p`, simultaneously along every filter finer than {lean}`𝓝 p`,
+whose value at {lean}`p` equals the entrywise evaluation of the stalk matrix. -/
 theorem exists_analyticAt_matrix_toFilterGerm_eq {m n : Type*} [Fintype m] [Fintype n] (p : V)
     (M : Matrix m n ↑((holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p)) :
     ∃ F : V → Matrix m n ℂ, AnalyticAt ℂ F p ∧
@@ -90,9 +95,9 @@ theorem exists_analyticAt_matrix_toFilterGerm_eq {m n : Type*} [Fintype m] [Fint
   · simpa only [hFentry] using hfs i j l hl
   · rw [hFentry, Matrix.map_apply, eval_eq_of_toFilterGerm_eq (hfs i j (𝓝 p) le_rfl)]
 
-/-- Every matrix-valued function analytic at a point `p` of a complex normed space is represented
-by a matrix of holomorphic germs at `p`, simultaneously along every filter finer than `𝓝 p`,
-whose entrywise evaluation at `p` recovers `H p`. -/
+/-- Every matrix-valued function analytic at a point {lean}`p` of a complex normed space is
+represented by a matrix of holomorphic germs at {lean}`p`, simultaneously along every filter finer
+than {lean}`𝓝 p`, whose entrywise evaluation at {lean}`p` recovers {lean}`H p`. -/
 theorem exists_matrix_toFilterGerm_eq_of_analyticAt {m n : Type*} [Fintype m] [Fintype n] {p : V}
     {H : V → Matrix m n ℂ} (hH : AnalyticAt ℂ H p) :
     ∃ M : Matrix m n ↑((holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p),

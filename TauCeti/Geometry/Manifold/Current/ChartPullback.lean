@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Continuity
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Topology.VectorBundle.ContinuousAlternatingMap
 
+set_option doc.verso true
+
 /-!
 # Localized coordinate pullbacks of manifold test forms
 
@@ -27,9 +29,9 @@ defining the coordinate current of a manifold current.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.3, for localization
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.3, for localization
   of test functions and distributions on smooth manifolds.
-* G. de Rham, *Variétés différentielles*, Chapter III, for manifold currents on compactly supported
+* G. de Rham, _Variétés différentielles_, Chapter III, for manifold currents on compactly supported
   test forms.
 -/
 
@@ -146,8 +148,8 @@ theorem chartPullbackCLM_overlap {x' : M} {ψ' : C^∞⟮I, M; ℝ⟯} {L' : Com
     ContinuousAlternatingMap.compContinuousLinearMap_apply]
 
 /-- Near a chart point where the cutoff is identically one, the localized chart pullback commutes
-with the exterior derivative: the pullback of `dη` is the flat exterior derivative of the pullback
-of `η`. -/
+with the exterior derivative: the pullback of $`d\eta` is the flat exterior derivative of the
+pullback of {lean}`η`. -/
 theorem chartPullbackCLM_extDerivCLM_apply [T2Space M] [LindelofSpace M] (η : TestForm I M k)
     {z : E} (hz : z ∈ (extChartAt I x).target)
     (hψz : ∀ᶠ w in 𝓝 z, ψ ((extChartAt I x).symm w) = 1) :

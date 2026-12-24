@@ -11,56 +11,65 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Rechart
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Weierstrass
 import Mathlib.RingTheory.AdjoinRoot
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weierstrass normal form of a holomorphic node equation
 
-The local model for smoothing a node over a base `E` is the hypersurface `xy = s(b)` in
-`(E × ℂ) × ℂ`, for a holomorphic base germ `s`. Its local ring at the node `((b, 0), 0)` is the
-quotient of the holomorphic stalk by the node equation `xy - s(b)`
-(`TauCeti.holomorphicStructureSheaf.nodeEquation`). No condition is imposed on `s`: it may vanish
-identically (a permanent node) or to any order, as in `xy = b²`, and then the total space is
-singular.
+The local model for smoothing a node over a base $`E` is the hypersurface $`xy = s(b)` in
+$`(E \times \mathbb{C}) \times \mathbb{C}`, for a holomorphic base germ $`s`. Its local ring at the
+node $`((b, 0), 0)` is the quotient of the holomorphic stalk by the node equation $`xy - s(b)`
+({forward}`TauCeti.holomorphicStructureSheaf.nodeEquation`). No condition is imposed on $`s`: it may
+vanish identically (a permanent node) or to any order, as in $`xy = b^2`, and then the total space
+is singular.
 
-The linear change of coordinates `x = u + v`, `y = u - v` turns `xy - s(b)` into
-`u² - (v² + s(b))`. This is a monic quadratic polynomial in `u` over the ring `𝒪_{E × ℂ, (b, 0)}`
-of holomorphic germs in the transverse coordinates `(b, v)`
-(`TauCeti.holomorphicStructureSheaf.nodeNormalForm`). When `s(b) = 0`, so that the node lies on
-the hypersurface, it is a distinguished polynomial. Weierstrass division then presents the local
-ring of the node as a finite free module over `𝒪_{E × ℂ, (b, 0)}`.
+The linear change of coordinates $`x = u + v`, $`y = u - v` turns $`xy - s(b)` into
+$`u^2 - (v^2 + s(b))`. This is a monic quadratic polynomial in $`u` over the ring
+$`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}` of holomorphic germs in the transverse coordinates
+$`(b, v)` ({forward}`TauCeti.holomorphicStructureSheaf.nodeNormalForm`). When $`s(b) = 0`, so that
+the node lies on the hypersurface, it is a distinguished polynomial. Weierstrass division then
+presents the local ring of the node as a finite free module over
+$`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}`.
 
 ## Main definitions
 
-* `TauCeti.holomorphicStructureSheaf.nodeEquation`: the germ of `xy - s(b)` at a point of
-  `(E × ℂ) × ℂ`.
-* `TauCeti.holomorphicStructureSheaf.nodeNormalForm`: the polynomial `X² - (v² + s(b))` over
-  `𝒪_{E × ℂ, (b, 0)}`.
-* `TauCeti.holomorphicStructureSheaf.nodeQuotientEquiv`: the coordinate change identifies the local
-  ring `𝒪 ⧸ (xy - s(b))` of the node with the normal form quotient `𝒪 ⧸ (u² - (v² + s(b)))`.
-* `TauCeti.holomorphicStructureSheaf.nodeTransverseHom`: the structure map
-  `𝒪_{E × ℂ, (b, 0)} → 𝒪 ⧸ (xy - s(b))`, pulling a germ back along
-  `((b, x), y) ↦ (b, (x - y) / 2)` (`nodeTransverseHom_eq_mk`).
+* {forward}`TauCeti.holomorphicStructureSheaf.nodeEquation`: the germ of $`xy - s(b)` at a point of
+  $`(E \times \mathbb{C}) \times \mathbb{C}`.
+* {forward}`TauCeti.holomorphicStructureSheaf.nodeNormalForm`: the polynomial $`X^2 - (v^2 + s(b))`
+  over $`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}`.
+* {forward}`TauCeti.holomorphicStructureSheaf.nodeQuotientEquiv`: the coordinate change identifies
+  the local ring $`\mathcal{O} / (xy - s(b))` of the node with the normal form quotient
+  $`\mathcal{O} / (u^2 - (v^2 + s(b)))`.
+* {forward}`TauCeti.holomorphicStructureSheaf.nodeTransverseHom`: the structure map
+  $`\mathcal{O}_{E \times \mathbb{C}, (b, 0)} \to \mathcal{O} / (xy - s(b))`, pulling a germ back
+  along $`((b, x), y) \mapsto (b, (x - y) / 2)`
+  ({forward (full := TauCeti.holomorphicStructureSheaf.nodeTransverseHom_eq_mk)}`nodeTransverseHom_eq_mk`).
 
 ## Main results
 
-* `TauCeti.holomorphicStructureSheaf.stalkPrecomp_assoc_bijective`,
-  `TauCeti.holomorphicStructureSheaf.stalkPrecomp_assoc_smoothingEquation`: the associator
-  `((b, x), y) ↦ (b, x, y)` identifies holomorphic stalks in the coordinates of `OffNodeChart`
-  with those used here, and carries the local equation `smoothingEquation` to `nodeEquation`.
-* `TauCeti.holomorphicStructureSheaf.nodeTransverseHom_comp_stalkPrecomp_fst`: the structure map
-  extends the pullback of base germs along `((b, x), y) ↦ b`.
-* `TauCeti.holomorphicStructureSheaf.nodeTransverseHom_flat`,
-  `TauCeti.holomorphicStructureSheaf.nodeTransverseHom_finite`: the local ring of the node is a
-  flat and finite algebra over `𝒪_{E × ℂ, (b, 0)}`, for every holomorphic base germ `s`.
-* `TauCeti.holomorphicStructureSheaf.bijective_nodeTransverseHom_add_mul`: if `s(b) = 0`, the local
-  ring of the node is free of rank two over `𝒪_{E × ℂ, (b, 0)}`, with basis `1` and the class
-  of `(x + y) / 2`.
+* {forward}`TauCeti.holomorphicStructureSheaf.stalkPrecomp_assoc_bijective`,
+  {forward}`TauCeti.holomorphicStructureSheaf.stalkPrecomp_assoc_smoothingEquation`: the associator
+  $`((b, x), y) \mapsto (b, x, y)` identifies holomorphic stalks in the coordinates of the off-node
+  chart with those used here, and carries the local equation
+  {name (full := TauCeti.holomorphicStructureSheaf.smoothingEquation)}`smoothingEquation` to
+  {forward (full := TauCeti.holomorphicStructureSheaf.nodeEquation)}`nodeEquation`.
+* {forward}`TauCeti.holomorphicStructureSheaf.nodeTransverseHom_comp_stalkPrecomp_fst`: the
+  structure map extends the pullback of base germs along $`((b, x), y) \mapsto b`.
+* {forward}`TauCeti.holomorphicStructureSheaf.nodeTransverseHom_flat`,
+  {forward}`TauCeti.holomorphicStructureSheaf.nodeTransverseHom_finite`: the local ring of the node
+  is a flat and finite algebra over $`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}`, for every
+  holomorphic base germ $`s`.
+* {forward}`TauCeti.holomorphicStructureSheaf.bijective_nodeTransverseHom_add_mul`: if $`s(b) = 0`,
+  the local ring of the node is free of rank two over $`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}`,
+  with basis $`1` and the class of $`(x + y) / 2`.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, for the local models `xy = a` of nodal families.
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II,
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, for the local models $`xy = a` of nodal families.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II,
   for Weierstrass division and analytic hypersurface local rings.
 -/
 
@@ -75,7 +84,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-! ### The node equation and the coordinate change -/
 
-/-- The holomorphic germ of `xy - s(b)` at a point of the ambient base times two lines.
+/-- The holomorphic germ of $`xy - s(b)` at a point of the ambient base times two lines.
 The parameter is an arbitrary holomorphic base germ, not a globally defined function. -/
 def nodeEquation (b : E) (x y : ℂ)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
@@ -85,7 +94,7 @@ def nodeEquation (b : E) (x y : ℂ)
     stalkPrecomp 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ) (fun z ↦ z.1.1)
       (contMDiff_iff_contDiff.mpr (by fun_prop)) ((b, x), y) s
 
-/-- In any representative of the base germ, the node equation is `xy - s(b)`. -/
+/-- In any representative of the base germ, the node equation is $`xy - s(b)`. -/
 theorem toFilterGerm_nodeEquation (b : E) (x y : ℂ)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b)
     {f : E → ℂ} (hf : toFilterGerm 𝓘(ℂ, E) E b (𝓝 b) le_rfl s = f) :
@@ -103,9 +112,9 @@ theorem eval_nodeEquation (b : E) (x y : ℂ)
       x * y - eval 𝓘(ℂ, E) E b s := by
   simp [nodeEquation, eval_stalkPrecomp]
 
-/-- Pullback along the associator `((b, x), y) ↦ (b, x, y)` is a bijection of holomorphic
-stalks. It identifies local rings in the coordinates of `OffNodeChart` with those in the
-coordinates of `Node.NormalForm`. -/
+/-- Pullback along the associator $`((b, x), y) \mapsto (b, x, y)` is a bijection of holomorphic
+stalks. It identifies local rings in the coordinates of the off-node chart with those in the
+coordinates of {module}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.NormalForm`. -/
 theorem stalkPrecomp_assoc_bijective (p : (E × ℂ) × ℂ) :
     Function.Bijective (stalkPrecomp 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ)
       (fun z ↦ (z.1.1, z.1.2, z.2)) (contMDiff_iff_contDiff.mpr (by fun_prop)) p) := by
@@ -114,8 +123,9 @@ theorem stalkPrecomp_assoc_bijective (p : (E × ℂ) × ℂ) :
     (.of_forall fun _ ↦ (contMDiff_iff_contDiff.mpr (by fun_prop)).contMDiffAt)
     (.of_forall fun _ ↦ rfl) (.of_forall fun _ ↦ rfl)
 
-/-- The associator `((b, x), y) ↦ (b, x, y)` carries the local equation of `N_s` in the
-coordinates of `OffNodeChart` to the node equation in the coordinates of `Node.NormalForm`. -/
+/-- The associator $`((b, x), y) \mapsto (b, x, y)` carries the local equation of $`N_s` in the
+coordinates of the off-node chart to the node equation in the coordinates of
+{module}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.NormalForm`. -/
 theorem stalkPrecomp_assoc_smoothingEquation (b : E) (x y : ℂ)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     stalkPrecomp 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ) (fun z ↦ (z.1.1, z.1.2, z.2))
@@ -128,9 +138,10 @@ theorem stalkPrecomp_assoc_smoothingEquation (b : E) (x y : ℂ)
   -- Both sides are the germ of `((b, x), y) ↦ x * y - S b`.
   rfl
 
-/-- The linear change of coordinates `((b, v), u) ↦ ((b, u + v), u - v)` of `(E × ℂ) × ℂ`, that is
-`x = u + v` and `y = u - v`. It carries `xy` to `u² - v²` and fixes the base coordinate `b`.
-It is reducible so that the preserved base coordinate stays visible in dependent stalk types. -/
+/-- The linear change of coordinates $`((b, v), u) \mapsto ((b, u + v), u - v)` of
+$`(E \times \mathbb{C}) \times \mathbb{C}`, that is $`x = u + v` and $`y = u - v`. It carries $`xy`
+to $`u^2 - v^2` and fixes the base coordinate $`b`. It is reducible so that the preserved base
+coordinate stays visible in dependent stalk types. -/
 private abbrev nodeCoordinateChange :
     ((E × ℂ) × ℂ) ≃ₘ^ω⟮𝓘(ℂ, (E × ℂ) × ℂ), 𝓘(ℂ, (E × ℂ) × ℂ)⟯ ((E × ℂ) × ℂ) where
   toFun p := ((p.1.1, p.2 + p.1.2), p.2 - p.1.2)
@@ -145,8 +156,8 @@ private theorem nodeCoordinateChange_apply (p : (E × ℂ) × ℂ) :
 
 /-! ### The normal form polynomial -/
 
-/-- The Weierstrass normal form `X² - (v² + s(b))` of the node equation, a polynomial over the
-holomorphic germs at `(b, 0)` in the transverse coordinates `(b, v)`. -/
+/-- The Weierstrass normal form $`X^2 - (v^2 + s(b))` of the node equation, a polynomial over the
+holomorphic germs at $`(b, 0)` in the transverse coordinates $`(b, v)`. -/
 def nodeNormalForm (b : E) (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     ((holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (b, 0))[X] :=
   X ^ 2 - C (evalVertical b 0 (X ^ 2 + C s))
@@ -166,7 +177,7 @@ theorem natDegree_nodeNormalForm (b : E)
     (nodeNormalForm b s).natDegree = 2 :=
   natDegree_X_pow_sub_C _
 
-/-- At a node on the hypersurface, that is when `s(b) = 0`, the normal form is distinguished. -/
+/-- At a node on the hypersurface, that is when $`s(b) = 0`, the normal form is distinguished. -/
 theorem isDistinguishedAt_nodeNormalForm {b : E}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b}
     (hs : eval 𝓘(ℂ, E) E b s = 0) :
@@ -184,13 +195,13 @@ theorem isDistinguishedAt_nodeNormalForm {b : E}
 
 /-! ### The coordinate change on the stalk at the node -/
 
-/-- The origin `((b, 0), 0)` is fixed by `nodeCoordinateChange`. -/
+/-- The origin $`((b, 0), 0)` is fixed by {name}`nodeCoordinateChange`. -/
 private theorem nodeCoordinateChange_origin (b : E) :
     ((b, (0 : ℂ)), (0 : ℂ)) = nodeCoordinateChange ((b, (0 : ℂ)), (0 : ℂ)) := by
   simp [nodeCoordinateChange_apply]
 
-/-- Pullback along `nodeCoordinateChange`, as a ring automorphism of the holomorphic stalk at the
-origin, which the coordinate change fixes. -/
+/-- Pullback along {name}`nodeCoordinateChange`, as a ring automorphism of the holomorphic stalk at
+the origin, which the coordinate change fixes. -/
 private def nodeCoordinateStalkEquiv (b : E) :
     (holomorphicStructureSheaf 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ)).presheaf.stalk ((b, 0), 0) ≃+*
       (holomorphicStructureSheaf 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ)).presheaf.stalk ((b, 0), 0) :=
@@ -226,7 +237,7 @@ private theorem nodeCoordinateStalkEquiv_nodeEquation (b : E)
     Pi.sub_apply, Pi.add_apply, Pi.pow_apply]
   ring
 
-/-- The coordinate change fixes germs pulled back from the base `E`. -/
+/-- The coordinate change fixes germs pulled back from the base {lean}`E`. -/
 private theorem nodeCoordinateStalkEquiv_stalkPrecomp (b : E)
     (a : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     nodeCoordinateStalkEquiv b (stalkPrecomp 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ) (fun z ↦ z.1.1)
@@ -242,10 +253,10 @@ private theorem nodeCoordinateStalkEquiv_stalkPrecomp (b : E)
 
 /-! ### The local ring of the node in normal form -/
 
-/-- **The node in Weierstrass normal form.** The coordinate change `x = u + v`, `y = u - v`
-identifies the local ring `𝒪 ⧸ (xy - s(b))` of the node `((b, 0), 0)` with the quotient
-`𝒪 ⧸ (u² - (v² + s(b)))` by the normal form, read as a polynomial in the vertical coordinate `u`
-with coefficients in the transverse coordinates `(b, v)`. -/
+/-- *The node in Weierstrass normal form.* The coordinate change $`x = u + v`, $`y = u - v`
+identifies the local ring $`\mathcal{O} / (xy - s(b))` of the node $`((b, 0), 0)` with the quotient
+$`\mathcal{O} / (u^2 - (v^2 + s(b)))` by the normal form, read as a polynomial in the vertical
+coordinate $`u` with coefficients in the transverse coordinates $`(b, v)`. -/
 def nodeQuotientEquiv (b : E) (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     ((holomorphicStructureSheaf 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ)).presheaf.stalk ((b, 0), 0) ⧸
         Ideal.span {nodeEquation b 0 0 s}) ≃+*
@@ -255,8 +266,8 @@ def nodeQuotientEquiv (b : E) (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).pr
     rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe,
       nodeCoordinateStalkEquiv_nodeEquation])
 
-/-- The isomorphism `nodeQuotientEquiv` sends the class of a germ represented by `f` near the
-node to the class of the germ of `((b, v), u) ↦ f ((b, u + v), u - v)`. -/
+/-- The isomorphism {name}`nodeQuotientEquiv` sends the class of a germ represented by {lean}`f`
+near the node to the class of the germ of $`((b, v), u) \mapsto f ((b, u + v), u - v)`. -/
 theorem nodeQuotientEquiv_mk {b : E} {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b}
     {g g' :
       (holomorphicStructureSheaf 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ)).presheaf.stalk ((b, 0), 0)}
@@ -272,9 +283,10 @@ theorem nodeQuotientEquiv_mk {b : E} {s : (holomorphicStructureSheaf 𝓘(ℂ, E
   -- `f ∘ nodeCoordinateChange` is the displayed function by `nodeCoordinateChange_apply`.
   rfl
 
-/-- The structure map of the local ring of the node over the holomorphic germs at `(b, 0)` in the
-transverse coordinates `(b, v)`, with `v = (x - y) / 2` (`nodeTransverseHom_eq_mk`). Under
-`nodeQuotientEquiv` it is pullback along the projection `((b, v), u) ↦ (b, v)`. -/
+/-- The structure map of the local ring of the node over the holomorphic germs at $`(b, 0)` in the
+transverse coordinates $`(b, v)`, with $`v = (x - y) / 2` ({forward}`nodeTransverseHom_eq_mk`).
+Under {name}`nodeQuotientEquiv` it is pullback along the projection $`((b, v), u) \mapsto (b, v)`.
+-/
 def nodeTransverseHom (b : E) (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (b, 0) →+*
       (holomorphicStructureSheaf 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ)).presheaf.stalk ((b, 0), 0) ⧸
@@ -283,7 +295,8 @@ def nodeTransverseHom (b : E) (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).pr
     (stalkPrecomp 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ) Prod.fst
       (contMDiff_iff_contDiff.mpr contDiff_fst) ((b, 0), 0)))
 
-/-- Under `nodeQuotientEquiv`, the structure map is pullback along `((b, v), u) ↦ (b, v)`. -/
+/-- Under {name}`nodeQuotientEquiv`, the structure map is pullback along
+$`((b, v), u) \mapsto (b, v)`. -/
 @[simp]
 theorem nodeQuotientEquiv_nodeTransverseHom (b : E)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b)
@@ -293,8 +306,8 @@ theorem nodeQuotientEquiv_nodeTransverseHom (b : E)
         (contMDiff_iff_contDiff.mpr contDiff_fst) ((b, 0), 0) a) := by
   simp [nodeTransverseHom]
 
-/-- The structure map sends a germ represented by `f` near `(b, 0)` to the class of the germ of
-`((b, x), y) ↦ f (b, (x - y) / 2)`. -/
+/-- The structure map sends a germ represented by {lean}`f` near $`(b, 0)` to the class of the germ
+of $`((b, x), y) \mapsto f (b, (x - y) / 2)`. -/
 theorem nodeTransverseHom_eq_mk {b : E}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b}
     {a : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (b, 0)}
@@ -314,8 +327,9 @@ theorem nodeTransverseHom_eq_mk {b : E}
   · rfl
   · ring
 
-/-- The structure map extends pullback of base germs along `((b, x), y) ↦ b`: the local ring of
-the node is an algebra over the base `𝒪_{E, b}` through `𝒪_{E × ℂ, (b, 0)}`. -/
+/-- The structure map extends pullback of base germs along $`((b, x), y) \mapsto b`: the local ring
+of the node is an algebra over the base $`\mathcal{O}_{E, b}` through
+$`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}`. -/
 theorem nodeTransverseHom_comp_stalkPrecomp_fst (b : E)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     (nodeTransverseHom b s).comp (stalkPrecomp 𝓘(ℂ, E × ℂ) (E × ℂ) Prod.fst
@@ -341,8 +355,8 @@ private theorem map_residue_verticalPowerSeries_nodeNormalForm_ne_zero (b : E)
 
 variable [FiniteDimensional ℂ E]
 
-/-- **The node is flat over its transverse coordinates.** For every holomorphic base germ `s`,
-the local ring of the node is a flat algebra over `𝒪_{E × ℂ, (b, 0)}`. -/
+/-- *The node is flat over its transverse coordinates.* For every holomorphic base germ {lean}`s`,
+the local ring of the node is a flat algebra over $`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}`. -/
 theorem nodeTransverseHom_flat (b : E)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     (nodeTransverseHom b s).Flat :=
@@ -350,8 +364,8 @@ theorem nodeTransverseHom_flat (b : E)
     (map_residue_verticalPowerSeries_nodeNormalForm_ne_zero b s)).comp
     (RingHom.Flat.of_bijective (nodeQuotientEquiv b s).symm.bijective)
 
-/-- **The node is finite over its transverse coordinates.** For every holomorphic base germ `s`,
-the local ring of the node is a finite algebra over `𝒪_{E × ℂ, (b, 0)}`. -/
+/-- *The node is finite over its transverse coordinates.* For every holomorphic base germ {lean}`s`,
+the local ring of the node is a finite algebra over $`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}`. -/
 theorem nodeTransverseHom_finite (b : E)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     (nodeTransverseHom b s).Finite :=
@@ -360,9 +374,9 @@ theorem nodeTransverseHom_finite (b : E)
     (finite_quotientMk_comp_stalkPrecomp_fst _
       (map_residue_verticalPowerSeries_nodeNormalForm_ne_zero b s))
 
-/-- **The node is free of rank two over its transverse coordinates.** If `s(b) = 0`, every
-element of the local ring of the node is uniquely `α + β u` with `α` and `β` in the image of
-`nodeTransverseHom`, where `u` is the class of `(x + y) / 2`. -/
+/-- *The node is free of rank two over its transverse coordinates.* If $`s(b) = 0`, every element of
+the local ring of the node is uniquely $`\alpha + \beta u` with $`\alpha` and $`\beta` in the image
+of {name}`nodeTransverseHom`, where $`u` is the class of $`(x + y) / 2`. -/
 theorem bijective_nodeTransverseHom_add_mul {b : E}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b}
     (hs : eval 𝓘(ℂ, E) E b s = 0) :

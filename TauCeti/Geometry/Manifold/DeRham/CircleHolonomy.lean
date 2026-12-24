@@ -6,64 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.DeRham.IntegralLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Circle holonomy of first de Rham classes and the torus `H¹_dR(M) / 2π H¹(M; ℤ)`
+# Circle holonomy of first de Rham classes and the torus $`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z})`
 
-A closed real `1`-form `a` on a manifold `M` is a flat connection `d + i a` on the trivial circle
-bundle, and its holonomy around a loop `z` is `exp (i ∮_z a)`: the period `∮_z a` read modulo
-`2π`. This file studies this reduction of periods modulo `2π` on the first de Rham cohomology.
+A closed real $`1`-form $`a` on a manifold $`M` is a flat connection $`d + i a` on the trivial
+circle bundle, and its holonomy around a loop $`z` is $`\exp(i \oint_z a)`: the period $`\oint_z a`
+read modulo $`2\pi`. This file studies this reduction of periods modulo $`2\pi` on the first de Rham
+cohomology.
 
-The **circle holonomy** of a class `c ∈ H¹_dR(M)` (`TauCeti.deRhamCohomology.circleHolonomy`) is
-the homomorphism `H₁(M; ℤ) → ℝ / 2πℤ` sending a class `z` to the period `⟨c, z⟩` modulo `2π`. Its
-kernel is the lattice `2π H¹(M; ℤ)` of classes with periods in `2πℤ`
-(`TauCeti.deRhamCohomology.ker_circleHolonomy`), so two classes have the same holonomy exactly
-when they differ by an element of this lattice
-(`TauCeti.deRhamCohomology.circleHolonomy_eq_circleHolonomy_iff`), and the holonomy is injective
-on `H¹_dR(M) / 2π H¹(M; ℤ)`
-(`TauCeti.deRhamCohomology.quotientCircleHolonomy_injective`).
+The *circle holonomy* of a class $`c \in H^1_{dR}(M)`
+({forward}`TauCeti.deRhamCohomology.circleHolonomy`) is the homomorphism
+$`H_1(M; \mathbb{Z}) \to \mathbb{R} / 2\pi\mathbb{Z}` sending a class $`z` to the period
+$`\langle c, z\rangle` modulo $`2\pi`. Its kernel is the lattice $`2\pi H^1(M; \mathbb{Z})` of
+classes with periods in $`2\pi\mathbb{Z}` ({forward}`TauCeti.deRhamCohomology.ker_circleHolonomy`),
+so two classes have the same holonomy exactly when they differ by an element of this lattice
+({forward}`TauCeti.deRhamCohomology.circleHolonomy_eq_circleHolonomy_iff`), and the holonomy is
+injective on $`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z})`
+({forward}`TauCeti.deRhamCohomology.quotientCircleHolonomy_injective`).
 
-The lattice `TauCeti.deRhamCohomology.circlePeriodLattice` is defined through periods in `2πℤ`.
-It is `2π` times the integral lattice `TauCeti.deRhamCohomology.integralLattice` of classes with
-integer periods (`TauCeti.deRhamCohomology.circlePeriodLattice_eq_map_integralLattice`), so the
-factor `2π` cannot be dropped: a class whose periods are integers but not multiples of `2π` has
+The lattice {name}`TauCeti.deRhamCohomology.circlePeriodLattice` is defined through periods in
+$`2\pi\mathbb{Z}`. It is $`2\pi` times the integral lattice
+{name}`TauCeti.deRhamCohomology.integralLattice` of classes with integer periods
+({forward}`TauCeti.deRhamCohomology.circlePeriodLattice_eq_map_integralLattice`), so the factor
+$`2\pi` cannot be dropped: a class whose periods are integers but not multiples of $`2\pi` has
 nontrivial holonomy.
 
-When `M` is path-connected and σ-compact and `H₁(M; ℤ)` is finitely generated, for instance when
-`M` is a compact connected boundaryless manifold, the integral lattice is the `ℤ`-span of the
-integral basis `θ₁, …, θ_b` of `H¹_dR(M)`, `b = dim H¹_dR(M)`, whose coordinates are the periods
-on the integral homology classes `c₁, …, c_b ∈ H₁(M; ℤ)`
-(`TauCeti.deRhamCohomology.integralBasis`). Hence the holonomies around `c₁, …, c_b` identify the
-quotient with a torus of dimension `b`:
+When $`M` is path-connected and σ-compact and $`H_1(M; \mathbb{Z})` is finitely generated, for
+instance when $`M` is a compact connected boundaryless manifold, the integral lattice is the
+$`\mathbb{Z}`-span of the integral basis $`\theta_1, \ldots, \theta_b` of $`H^1_{dR}(M)`,
+$`b = \dim H^1_{dR}(M)`, whose coordinates are the periods on the integral homology classes
+$`c_1, \ldots, c_b \in H_1(M; \mathbb{Z})` ({name}`TauCeti.deRhamCohomology.integralBasis`). Hence
+the holonomies around $`c_1, \ldots, c_b` identify the quotient with a torus of dimension $`b`:
 
-`H¹_dR(M) / 2π H¹(M; ℤ) ≃ (ℝ / 2πℤ)^b`
+$`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z}) \simeq_{+} (\mathbb{R} / 2\pi\mathbb{Z})^b`
 
-(`TauCeti.deRhamCohomology.quotientCirclePeriodLatticeEquiv`). This is the torus of flat
-`U(1)`-connections on the trivial bundle modulo gauge, by
-`TauCeti.flatCircleModuliEquiv`.
+({forward}`TauCeti.deRhamCohomology.quotientCirclePeriodLatticeEquiv`). This is the torus of flat
+$`U(1)`-connections on the trivial bundle modulo gauge, by
+{name (scope := "TauCeti.Geometry.Symplectic.AtiyahBott.Circle.Moduli")}`TauCeti.flatCircleModuliEquiv`.
 
 ## Main definitions
 
-* `TauCeti.deRhamCohomology.circleHolonomy`: the periods of a class modulo `2π`.
-* `TauCeti.deRhamCohomology.quotientCircleHolonomy`: the circle holonomy on
-  `H¹_dR(M) / 2π H¹(M; ℤ)`.
-* `TauCeti.deRhamCohomology.quotientCirclePeriodLatticeEquiv`: the identification
-  `H¹_dR(M) / 2π H¹(M; ℤ) ≃ (ℝ / 2πℤ)^b` by the holonomies around the integral homology classes.
+* {forward}`TauCeti.deRhamCohomology.circleHolonomy`: the periods of a class modulo $`2\pi`.
+* {forward}`TauCeti.deRhamCohomology.quotientCircleHolonomy`: the circle holonomy on
+  $`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z})`.
+* {forward}`TauCeti.deRhamCohomology.quotientCirclePeriodLatticeEquiv`: the identification
+  $`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z}) \simeq_{+} (\mathbb{R} / 2\pi\mathbb{Z})^b` by the
+  holonomies around the integral homology classes.
 
 ## Main results
 
-* `TauCeti.deRhamCohomology.ker_circleHolonomy`: the classes with trivial holonomy are the
-  lattice `2π H¹(M; ℤ)`.
-* `TauCeti.deRhamCohomology.circlePeriodLattice_eq_map_integralLattice`: this lattice is `2π`
-  times the integral lattice.
-* `TauCeti.deRhamCohomology.quotientCircleHolonomy_injective`: a class modulo the lattice is
-  determined by its holonomy.
+* {forward}`TauCeti.deRhamCohomology.ker_circleHolonomy`: the classes with trivial holonomy are the
+  lattice $`2\pi H^1(M; \mathbb{Z})`.
+* {forward}`TauCeti.deRhamCohomology.circlePeriodLattice_eq_map_integralLattice`: this lattice is
+  $`2\pi` times the integral lattice.
+* {forward}`TauCeti.deRhamCohomology.quotientCircleHolonomy_injective`: a class modulo the lattice
+  is determined by its holonomy.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
-  Roy. Soc. London Ser. A 308 (1983), 523–615 (the torus of flat `U(1)`-connections).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
+  Roy. Soc. London Ser. A 308 (1983), 523–615 (the torus of flat $`U(1)`-connections).
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §5 (integral de Rham classes).
 -/
 
@@ -82,12 +89,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-! ### Holonomy modulo `2π` -/
+/-! ### Holonomy modulo $`2\pi` -/
 
 variable (I M) in
-/-- The **circle holonomy** of a first de Rham class `c`: the homomorphism `H₁(M; ℤ) → ℝ / 2πℤ`
-taking a class `z` to the period `⟨c, z⟩` modulo `2π`. For the class of a closed form `a` this is
-the holonomy `exp (i ∮_z a)` of the flat connection `d + i a` on the trivial circle bundle. -/
+/-- The *circle holonomy* of a first de Rham class $`c`: the homomorphism
+$`H_1(M; \mathbb{Z}) \to \mathbb{R} / 2\pi\mathbb{Z}` taking a class $`z` to the period
+$`\langle c, z\rangle` modulo $`2\pi`. For the class of a closed form $`a` this is the holonomy
+$`\exp(i \oint_z a)` of the flat connection $`d + i a` on the trivial circle bundle. -/
 def circleHolonomy :
     deRhamCohomology I M 1 →+
       ((singularChains ℤ).obj (.of M)).homology 1 →+ AddCircle (2 * π) :=
@@ -101,8 +109,8 @@ theorem circleHolonomy_apply (c : deRhamCohomology I M 1)
   (rfl)
 
 variable (I M) in
-/-- **The classes with trivial holonomy are the lattice `2π H¹(M; ℤ)`** of classes whose periods
-lie in `2πℤ`. -/
+/-- *The classes with trivial holonomy are the lattice $`2\pi H^1(M; \mathbb{Z})`* of classes whose
+periods lie in $`2\pi\mathbb{Z}`. -/
 theorem ker_circleHolonomy : (circleHolonomy I M).ker = circlePeriodLattice I M := by
   ext c
   rw [AddMonoidHom.mem_ker, mem_circlePeriodLattice_iff, DFunLike.ext_iff]
@@ -111,13 +119,13 @@ theorem ker_circleHolonomy : (circleHolonomy I M).ker = circlePeriodLattice I M 
   simp only [zsmul_eq_mul, eq_comm]
 
 /-- Two classes have the same holonomy exactly when they differ by an element of the lattice
-`2π H¹(M; ℤ)`. -/
+$`2\pi H^1(M; \mathbb{Z})`. -/
 theorem circleHolonomy_eq_circleHolonomy_iff {c d : deRhamCohomology I M 1} :
     circleHolonomy I M c = circleHolonomy I M d ↔ c - d ∈ circlePeriodLattice I M := by
   rw [← ker_circleHolonomy, AddMonoidHom.mem_ker, map_sub, sub_eq_zero]
 
 variable (I M) in
-/-- The circle holonomy on the quotient `H¹_dR(M) / 2π H¹(M; ℤ)`. -/
+/-- The circle holonomy on the quotient $`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z})`. -/
 def quotientCircleHolonomy :
     deRhamCohomology I M 1 ⧸ circlePeriodLattice I M →+
       ((singularChains ℤ).obj (.of M)).homology 1 →+ AddCircle (2 * π) :=
@@ -129,15 +137,15 @@ theorem quotientCircleHolonomy_mk (c : deRhamCohomology I M 1) :
     quotientCircleHolonomy I M (QuotientAddGroup.mk c) = circleHolonomy I M c :=
   (rfl)
 
-/-- **A class modulo `2π H¹(M; ℤ)` is determined by its holonomy.** -/
+/-- *A class modulo $`2\pi H^1(M; \mathbb{Z})` is determined by its holonomy.* -/
 theorem quotientCircleHolonomy_injective :
     Function.Injective (quotientCircleHolonomy I M) :=
   (QuotientAddGroup.injective_lift_iff _ _ _).2 (ker_circleHolonomy I M).symm
 
-/-! ### The lattice `2π H¹(M; ℤ)` -/
+/-! ### The lattice $`2\pi H^1(M; \mathbb{Z})` -/
 
-/-- **The lattice `2π H¹(M; ℤ)` is `2π` times the integral lattice**: a class has periods in
-`2πℤ` exactly when `(2π)⁻¹` times it has integer periods. -/
+/-- *The lattice $`2\pi H^1(M; \mathbb{Z})` is $`2\pi` times the integral lattice*: a class has
+periods in $`2\pi\mathbb{Z}` exactly when $`(2\pi)^{-1}` times it has integer periods. -/
 theorem mem_circlePeriodLattice_iff_inv_smul_mem_integralLattice
     {c : deRhamCohomology I M 1} :
     c ∈ circlePeriodLattice I M ↔ (2 * π)⁻¹ • c ∈ integralLattice I M := by
@@ -147,14 +155,15 @@ theorem mem_circlePeriodLattice_iff_inv_smul_mem_integralLattice
   refine forall_congr' fun z ↦ exists_congr fun n ↦ ?_
   rw [inv_mul_eq_iff_eq_mul₀ h2π, mul_comm]
 
-/-- A multiple `2π x` lies in `2π H¹(M; ℤ)` exactly when `x` is integral. -/
+/-- A multiple $`2\pi x` lies in $`2\pi H^1(M; \mathbb{Z})` exactly when {lean}`x` is integral. -/
 theorem two_pi_smul_mem_circlePeriodLattice_iff {x : deRhamCohomology I M 1} :
     (2 * π) • x ∈ circlePeriodLattice I M ↔ x ∈ integralLattice I M := by
   rw [mem_circlePeriodLattice_iff_inv_smul_mem_integralLattice, smul_smul,
     inv_mul_cancel₀ (by positivity), one_smul]
 
 variable (I M) in
-/-- **`2π H¹(M; ℤ)` is the image of the integral lattice under multiplication by `2π`.** -/
+/-- *$`2\pi H^1(M; \mathbb{Z})` is the image of the integral lattice under multiplication by
+$`2\pi`.* -/
 theorem circlePeriodLattice_eq_map_integralLattice :
     circlePeriodLattice I M =
       (integralLattice I M).toAddSubgroup.map
@@ -168,7 +177,7 @@ theorem circlePeriodLattice_eq_map_integralLattice :
   · rintro ⟨x, hx, rfl⟩
     exact two_pi_smul_mem_circlePeriodLattice_iff.2 hx
 
-/-! ### The torus `H¹_dR(M) / 2π H¹(M; ℤ)` -/
+/-! ### The torus $`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z})` -/
 
 section Torus
 
@@ -176,7 +185,7 @@ variable [SigmaCompactSpace M] [PathConnectedSpace M]
   [AddGroup.FG (((singularChains ℤ).obj (.of M)).homology 1)]
 
 variable (I M) in
-/-- The holonomies of a class around the integral homology classes `c₁, …, c_b`. -/
+/-- The holonomies of a class around the integral homology classes $`c_1, \ldots, c_b`. -/
 private def circleHolonomyCoordinates :
     deRhamCohomology I M 1 →+ (Fin (finrank ℝ (deRhamCohomology I M 1)) → AddCircle (2 * π)) :=
   AddMonoidHom.pi fun i ↦ (AddMonoidHom.eval (integralHomologyClass I M i)).comp
@@ -210,18 +219,18 @@ private theorem circlePeriodLattice_eq_ker_circleHolonomyCoordinates :
   rw [inv_mul_eq_iff_eq_mul₀ h2π, mul_comm, eq_comm]
 
 variable (I M) in
-/-- **`H¹_dR(M) / 2π H¹(M; ℤ)` is a torus of dimension `b = dim H¹_dR(M)`.** On a path-connected
-σ-compact manifold with finitely generated first integral homology, for instance a compact
-connected boundaryless manifold, the holonomies around the integral homology classes
-`c₁, …, c_b` identify the quotient with `(ℝ / 2πℤ)^b`. -/
+/-- *$`H^1_{dR}(M) / 2\pi H^1(M; \mathbb{Z})` is a torus of dimension $`b = \dim H^1_{dR}(M)`.* On a
+path-connected σ-compact manifold with finitely generated first integral homology, for instance a
+compact connected boundaryless manifold, the holonomies around the integral homology classes
+$`c_1, \ldots, c_b` identify the quotient with $`(\mathbb{R} / 2\pi\mathbb{Z})^b`. -/
 def quotientCirclePeriodLatticeEquiv :
     deRhamCohomology I M 1 ⧸ circlePeriodLattice I M ≃+
       (Fin (finrank ℝ (deRhamCohomology I M 1)) → AddCircle (2 * π)) :=
   QuotientAddGroup.liftEquiv (circlePeriodLattice I M) surjective_circleHolonomyCoordinates
     circlePeriodLattice_eq_ker_circleHolonomyCoordinates
 
-/-- The coordinates of a class in the torus `(ℝ / 2πℤ)^b` are its holonomies around the integral
-homology classes. -/
+/-- The coordinates of a class in the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^b` are its holonomies
+around the integral homology classes. -/
 @[simp]
 theorem quotientCirclePeriodLatticeEquiv_mk (c : deRhamCohomology I M 1)
     (i : Fin (finrank ℝ (deRhamCohomology I M 1))) :

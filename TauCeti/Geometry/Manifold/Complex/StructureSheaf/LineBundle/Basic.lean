@@ -15,77 +15,85 @@ import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of holomorphic sections of a holomorphic vector bundle
 
-Let `V` be a complex vector bundle with model fibre `F` over a complex manifold `X` with model
-`I`. Its sheaf of holomorphic sections assigns to an open set `U` the complex vector space of
-sections `s : (x : U) → V x` whose bundled map `x ↦ ⟨x, s x⟩` into the total space is complex
-analytic. When the coordinate changes of `V` are holomorphic (Mathlib's
-`ContMDiffVectorBundle ω F V I`), this is the sheaf of sections of the holomorphic bundle `V`; for
-`F = ℂ` it is the sheaf of sections of a holomorphic line bundle `L`, the sheaf `𝒪(L)` of
-Forster's *Lectures on Riemann Surfaces*, §29. The construction itself needs only a vector bundle
-structure on `V`: sums and scalar multiples of analytic sections are analytic by Mathlib's
-`ContMDiffAt.add_section` and `ContMDiffAt.const_smul_section`.
+Let $`V` be a complex vector bundle with model fibre $`F` over a complex manifold $`X` with model
+$`I`. Its sheaf of holomorphic sections assigns to an open set $`U` the complex vector space of
+sections $`s : (x : U) \to V x` whose bundled map $`x \mapsto \langle x, s x\rangle` into the total
+space is complex analytic. When the coordinate changes of $`V` are holomorphic (Mathlib's
+{name}`ContMDiffVectorBundle` ω $`F` $`V` $`I`), this is the sheaf of sections of the holomorphic
+bundle $`V`; for $`F = \mathbb{C}` it is the sheaf of sections of a holomorphic line bundle $`L`,
+the sheaf $`\mathcal{O}(L)` of Forster's _Lectures on Riemann Surfaces_, §29. The construction
+itself needs only a vector bundle structure on $`V`: sums and scalar multiples of analytic sections
+are analytic by Mathlib's {name}`ContMDiffAt.add_section` and
+{name}`ContMDiffAt.const_smul_section`.
 
-The underlying sheaf of types is Mathlib's `TopCat.subsheafToTypes` for the local predicate
-`TauCeti.holomorphicSectionLocalPredicate`. Analyticity of the bundled map is local, using
-`TauCeti.contMDiffLocalPredicate` with independent source and target universes. The sheaf of complex
-vector spaces has exactly this underlying presheaf of types, which gives its sheaf condition, as for
-`TauCeti.holomorphicStructureSheafModules`.
+The underlying sheaf of types is Mathlib's {name}`TopCat.subsheafToTypes` for the local predicate
+{forward}`TauCeti.holomorphicSectionLocalPredicate`. Analyticity of the bundled map is local, using
+{name}`TauCeti.contMDiffLocalPredicate` with independent source and target universes. The sheaf of
+complex vector spaces has exactly this underlying presheaf of types, which gives its sheaf
+condition, as for {name}`TauCeti.holomorphicStructureSheafModules`.
 
 ## Main definitions
 
-* `Bundle.Trivialization.holomorphicSectionLinearEquiv`: a holomorphic rank-one frame and
+* {forward}`Bundle.Trivialization.holomorphicSectionLinearEquiv`: a holomorphic rank-one frame and
   model coordinate identify native bundle sections with native holomorphic functions inside
   its base set; this commutes with restriction and makes no integrability assertion.
 
-* `TauCeti.holomorphicSectionSheaf.contMDiff_mk_iff_extendSection`: analyticity of a section over
-  an open set, read through its extension by zero `TauCeti.extendSectionByZero`.
-* `TauCeti.holomorphicBundleSections`: the holomorphic sections of `V` over an open set, as a
-  complex subspace of all sections.
-* `TauCeti.holomorphicBundleSections.topEquivContMDiffSection`: global holomorphic sections
+* {forward}`TauCeti.holomorphicSectionSheaf.contMDiff_mk_iff_extendSection`: analyticity of a
+  section over an open set, read through its extension by zero {name}`TauCeti.extendSectionByZero`.
+* {forward}`TauCeti.holomorphicBundleSections`: the holomorphic sections of $`V` over an open set,
+  as a complex subspace of all sections.
+* {forward}`TauCeti.holomorphicBundleSections.topEquivContMDiffSection`: global holomorphic sections
   identified with native analytic sections, preserving their values in the original fibres.
-* `TauCeti.holomorphicSectionSheaf`: the sheaf of holomorphic sections, as a
-  `TopCat.Sheaf (ModuleCat.{max u v} ℂ)`.
-* `TauCeti.holomorphicSectionSheaf.sectionEval`: evaluation of the sections over an open set at
-  one of its points, a linear map to the fibre.
-* `TauCeti.holomorphicSectionSheaf.homOfLinearMap`: the sheaf morphism induced by a fibrewise
-  linear map whose total-space map is analytic.
-* `TauCeti.holomorphicSectionSheaf.isoOfLinearEquiv`: the sheaf isomorphism induced by an
+* {forward}`TauCeti.holomorphicSectionSheaf`: the sheaf of holomorphic sections, as a
+  {forward_lean}`TopCat.Sheaf (ModuleCat.{max u v} ℂ)`.
+* {forward}`TauCeti.holomorphicSectionSheaf.sectionEval`: evaluation of the sections over an open
+  set at one of its points, a linear map to the fibre.
+* {forward}`TauCeti.holomorphicSectionSheaf.homOfLinearMap`: the sheaf morphism induced by a
+  fibrewise linear map whose total-space map is analytic.
+* {forward}`TauCeti.holomorphicSectionSheaf.isoOfLinearEquiv`: the sheaf isomorphism induced by an
   isomorphism of holomorphic vector bundles.
-* `TauCeti.holomorphicSectionSheaf.trivialIso`: the sheaf of the trivial line bundle is the
-  holomorphic structure sheaf `TauCeti.holomorphicStructureSheafModules`.
-* `TauCeti.holomorphicSectionSheaf.prodFst`, `prodSnd`, `prodInl`, `prodInr` and
-  `TauCeti.holomorphicSectionSheaf.prodBicone`: the projections and inclusions of a direct sum
-  `V₁ ×ᵇ V₂` on sheaves of sections.
+* {forward}`TauCeti.holomorphicSectionSheaf.trivialIso`: the sheaf of the trivial line bundle is the
+  holomorphic structure sheaf {name}`TauCeti.holomorphicStructureSheafModules`.
+* {forward}`TauCeti.holomorphicSectionSheaf.prodFst`,
+  {forward (full := TauCeti.holomorphicSectionSheaf.prodSnd)}`prodSnd`,
+  {forward (full := TauCeti.holomorphicSectionSheaf.prodInl)}`prodInl`,
+  {forward (full := TauCeti.holomorphicSectionSheaf.prodInr)}`prodInr` and
+  {forward}`TauCeti.holomorphicSectionSheaf.prodBicone`: the projections and inclusions of a direct
+  sum $`V_1 \times^{b} V_2` on sheaves of sections.
 
 ## Main results
 
-* `TauCeti.holomorphicSectionSheaf.existsUnique_gluing`: holomorphic sections that agree on
-  overlaps glue uniquely; restriction is `TauCeti.holomorphicSectionSheaf.map_apply`.
-  `TauCeti.holomorphicSectionSheaf.exists_gluing_of_le` restricts the glued section to any open
-  set covered by the family.
-* `TauCeti.holomorphicSectionSheaf.ext_nhdsNE`, `TauCeti.holomorphicSectionSheaf.eq_of_forall_ne`:
-  over a base without isolated points, sections over an open set that agree on a punctured
-  neighbourhood of every point, or off one point, are equal.
-* `Bundle.Trivialization.sectionEval_surjective`: in a holomorphic frame, sections over an open
-  set in the frame domain take every value in each fibre.
-* `TauCeti.holomorphicSectionSheaf.sum_hom_app_apply` and
-  `TauCeti.holomorphicSectionSheaf.comp_hom_app_apply`: finite sums and composites of morphisms of
-  sheaves of holomorphic sections act pointwise on values.
-* `TauCeti.holomorphicSectionSheaf.sectionEval_surjective_iff_of_linearEquiv`: isomorphic
+* {forward}`TauCeti.holomorphicSectionSheaf.existsUnique_gluing`: holomorphic sections that agree on
+  overlaps glue uniquely; restriction is {forward}`TauCeti.holomorphicSectionSheaf.map_apply`.
+  {forward}`TauCeti.holomorphicSectionSheaf.exists_gluing_of_le` restricts the glued section to any
+  open set covered by the family.
+* {forward}`TauCeti.holomorphicSectionSheaf.ext_nhdsNE`,
+  {forward}`TauCeti.holomorphicSectionSheaf.eq_of_forall_ne`: over a base without isolated points,
+  sections over an open set that agree on a punctured neighbourhood of every point, or off one
+  point, are equal.
+* {forward}`Bundle.Trivialization.sectionEval_surjective`: in a holomorphic frame, sections over an
+  open set in the frame domain take every value in each fibre.
+* {forward}`TauCeti.holomorphicSectionSheaf.sum_hom_app_apply` and
+  {forward}`TauCeti.holomorphicSectionSheaf.comp_hom_app_apply`: finite sums and composites of
+  morphisms of sheaves of holomorphic sections act pointwise on values.
+* {forward}`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_iff_of_linearEquiv`: isomorphic
   holomorphic vector bundles have sections taking every value at the same points; a bundle whose
   global sections take every value at every point is globally generated.
-* `TauCeti.holomorphicSectionSheaf.prodBiconeIsBilimit`: the sheaf of sections of a direct sum
-  `V₁ ×ᵇ V₂` is the biproduct of the two sheaves of sections.
-* `TauCeti.holomorphicSectionSheaf.prodIso`: the resulting isomorphism with `⊞`. Finite direct
-  sums are iterated binary ones.
+* {forward}`TauCeti.holomorphicSectionSheaf.prodBiconeIsBilimit`: the sheaf of sections of a direct
+  sum $`V_1 \times^{b} V_2` is the biproduct of the two sheaves of sections.
+* {forward}`TauCeti.holomorphicSectionSheaf.prodIso`: the resulting isomorphism with
+  {name}`CategoryTheory.Limits.biprod` ($`\boxplus`). Finite direct sums are iterated binary ones.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §29.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §29.
 -/
 
 public noncomputable section
@@ -104,8 +112,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (V : X → Type v) [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V]
 
-/-- Analyticity of the bundled map `x ↦ ⟨x, s x⟩` into the total space, as a local predicate on
-sections of `V` over open sets. -/
+/-- Analyticity of the bundled map $`x \mapsto \langle x, s x\rangle` into the total space, as a
+local predicate on sections of {lean}`V` over open sets. -/
 def holomorphicSectionLocalPredicate : TopCat.LocalPredicate (fun x : TopCat.of X ↦ V x) where
   pred {U} s := ContMDiff I (I.prod 𝓘(ℂ, F)) ω (fun x : U ↦ TotalSpace.mk' F (x : X) (s x))
   res {U W} i f h := by
@@ -145,8 +153,8 @@ theorem contMDiff_mk_iff_extendSection {U : Opens X} (s : (x : U) → V x) :
 end holomorphicSectionSheaf
 
 open holomorphicSectionSheaf in
-/-- The holomorphic sections of `V` over an open set `U`, as a complex subspace of all sections:
-those whose bundled map into the total space is complex analytic. -/
+/-- The holomorphic sections of {lean}`V` over an open set {lean}`U`, as a complex subspace of all
+sections: those whose bundled map into the total space is complex analytic. -/
 def holomorphicBundleSections (U : Opens X) : Submodule ℂ ((x : U) → V x) where
   carrier := {s | ContMDiff I (I.prod 𝓘(ℂ, F)) ω (fun x : U ↦ TotalSpace.mk' F (x : X) (s x))}
   zero_mem' := (contMDiff_zeroSection ℂ V).comp contMDiff_subtypeVal
@@ -195,9 +203,9 @@ theorem mem_holomorphicBundleSections_iff {U : Opens X} {s : (x : U) → V x} :
       ContMDiff I (I.prod 𝓘(ℂ, F)) ω (fun x : U ↦ TotalSpace.mk' F (x : X) (s x)) :=
   Iff.rfl
 
-/-- The sheaf of holomorphic sections of a vector bundle `V` over a complex manifold, as a sheaf
-of complex vector spaces. Its sections over `U` are the sections of `V` over `U` whose bundled
-map into the total space is complex analytic. -/
+/-- The sheaf of holomorphic sections of a vector bundle {lean}`V` over a complex manifold, as a
+sheaf of complex vector spaces. Its sections over $`U` are the sections of {lean}`V` over $`U` whose
+bundled map into the total space is complex analytic. -/
 def holomorphicSectionSheaf : TopCat.Sheaf (ModuleCat.{max u v} ℂ) (TopCat.of X) where
   obj :=
     { obj := fun U ↦ ModuleCat.of ℂ (holomorphicBundleSections I F V (unop U))
@@ -216,12 +224,12 @@ def holomorphicSectionSheaf : TopCat.Sheaf (ModuleCat.{max u v} ℂ) (TopCat.of 
 
 namespace holomorphicSectionSheaf
 
-/-- Sections of the sheaf are the holomorphic sections of `V` over the open set. -/
+/-- Sections of the sheaf are the holomorphic sections of {lean}`V` over the open set. -/
 theorem obj_eq (U : (Opens (TopCat.of X))ᵒᵖ) :
     (holomorphicSectionSheaf I F V).obj.obj U =
       ModuleCat.of ℂ (holomorphicBundleSections I F V (unop U)) := (rfl)
 
-/-- The section of `V` underlying a section of the sheaf. -/
+/-- The section of {lean}`V` underlying a section of the sheaf. -/
 def toFun {U : (Opens (TopCat.of X))ᵒᵖ} (s : (holomorphicSectionSheaf I F V).obj.obj U) :
     (x : ↥(unop U)) → V x :=
   Subtype.val (p := (· ∈ holomorphicBundleSections I F V (unop U))) s
@@ -245,7 +253,7 @@ theorem contMDiff {U : (Opens (TopCat.of X))ᵒᵖ} (s : (holomorphicSectionShea
 
 /-- Over a base without isolated points, two sections of the sheaf over an open set which agree on
 a punctured neighbourhood of every point of the set are equal: at each point both values are limits
-along the punctured neighbourhood (`Bundle.apply_eq_of_eventually_nhdsNE`). -/
+along the punctured neighbourhood ({name}`Bundle.apply_eq_of_eventually_nhdsNE`). -/
 theorem ext_nhdsNE [PerfectSpace X] {U : (Opens (TopCat.of X))ᵒᵖ}
     {s t : (holomorphicSectionSheaf I F V).obj.obj U}
     (h : ∀ x : ↥(unop U), ∀ᶠ y in 𝓝[≠] x, s y = t y) : s = t :=
@@ -259,10 +267,10 @@ theorem ext_nhdsNE [PerfectSpace X] {U : (Opens (TopCat.of X))ᵒᵖ}
       ((contMDiff_mk_iff_extendSection _).1 (contMDiff s) z).continuousAt
       ((contMDiff_mk_iff_extendSection _).1 (contMDiff t) z).continuousAt hz
 
-/-- Over a base without isolated points, two sections of the sheaf over an open set that agree
-off a point are equal. This is the sheaf analogue of `ContMDiffSection.eq_of_forall_ne`: as the
-base is `T1`, the sections agree on a punctured neighbourhood of every point
-(`TauCeti.holomorphicSectionSheaf.ext_nhdsNE`). -/
+/-- Over a base without isolated points, two sections of the sheaf over an open set that agree off a
+point are equal. This is the sheaf analogue of {name}`ContMDiffSection.eq_of_forall_ne`: as the base
+is $`T_1`, the sections agree on a punctured neighbourhood of every point
+({name}`TauCeti.holomorphicSectionSheaf.ext_nhdsNE`). -/
 theorem eq_of_forall_ne [PerfectSpace X] {U : (Opens (TopCat.of X))ᵒᵖ}
     {s t : (holomorphicSectionSheaf I F V).obj.obj U} {x : X}
     (h : ∀ z : ↥(unop U), (z : X) ≠ x → s z = t z) : s = t := by
@@ -272,7 +280,8 @@ theorem eq_of_forall_ne [PerfectSpace X] {U : (Opens (TopCat.of X))ᵒᵖ}
     ((Filter.eventually_cofinite_ne x).filter_mono (nhdsNE_le_cofinite _))] with y hy
   exact h y hy
 
-/-- A section of `V` over `U` whose bundled map is complex analytic, as a section of the sheaf. -/
+/-- A section of {lean}`V` over {lean}`U` whose bundled map is complex analytic, as a section of the
+sheaf. -/
 def ofContMDiff {U : Opens X} (s : (x : U) → V x)
     (hs : ContMDiff I (I.prod 𝓘(ℂ, F)) ω (fun x : U ↦ TotalSpace.mk' F (x : X) (s x))) :
     (holomorphicSectionSheaf I F V).obj.obj (op U) :=
@@ -283,7 +292,7 @@ theorem ofContMDiff_apply {U : Opens X} (s : (x : U) → V x)
     (hs : ContMDiff I (I.prod 𝓘(ℂ, F)) ω (fun x : U ↦ TotalSpace.mk' F (x : X) (s x))) (x : U) :
     ofContMDiff s hs x = s x := (rfl)
 
-/-- The underlying section of `ofContMDiff s hs` is `s`. -/
+/-- The underlying section of {lean}`ofContMDiff s hs` is {lean}`s`. -/
 @[simp]
 theorem coe_ofContMDiff {U : Opens X} (s : (x : U) → V x)
     (hs : ContMDiff I (I.prod 𝓘(ℂ, F)) ω (fun x : U ↦ TotalSpace.mk' F (x : X) (s x))) :
@@ -309,14 +318,14 @@ theorem sub_apply {U : (Opens (TopCat.of X))ᵒᵖ} (s t : (holomorphicSectionSh
 theorem smul_apply {U : (Opens (TopCat.of X))ᵒᵖ} (c : ℂ)
     (s : (holomorphicSectionSheaf I F V).obj.obj U) (x : ↥(unop U)) : (c • s) x = c • s x := (rfl)
 
-/-- Restriction of sections of the sheaf restricts the underlying sections of `V`. -/
+/-- Restriction of sections of the sheaf restricts the underlying sections of {lean}`V`. -/
 @[simp]
 theorem map_apply {U W : (Opens (TopCat.of X))ᵒᵖ} (h : U ⟶ W)
     (s : (holomorphicSectionSheaf I F V).obj.obj U) (x : ↥(unop W)) :
     (holomorphicSectionSheaf I F V).obj.map h s x = s (Opens.inclusion (leOfHom h.unop) x) :=
   (rfl)
 
-/-- **Gluing.** Holomorphic sections over the members of a family of open sets that agree on all
+/-- *Gluing.* Holomorphic sections over the members of a family of open sets that agree on all
 overlaps glue to a unique holomorphic section over the union. -/
 theorem existsUnique_gluing {ι : Type*} (U : ι → Opens X)
     (s : ∀ i, (holomorphicSectionSheaf I F V).obj.obj (op (U i)))
@@ -331,9 +340,9 @@ theorem existsUnique_gluing {ι : Type*} (U : ι → Opens X)
   refine ⟨t, fun i x ↦ congrArg (fun r ↦ toFun I F V r x) (ht i), fun t' ht' ↦ hu t' ?_⟩
   exact fun i ↦ ext fun x ↦ ht' i x
 
-/-- **Gluing over a covered open set.** Holomorphic sections over the members of a family of open
-sets that agree on all overlaps glue to a holomorphic section over any open set `W` covered by the
-family, agreeing with each member of the family on its part of `W`. -/
+/-- *Gluing over a covered open set.* Holomorphic sections over the members of a family of open sets
+that agree on all overlaps glue to a holomorphic section over any open set {lean}`W` covered by the
+family, agreeing with each member of the family on its part of {lean}`W`. -/
 theorem exists_gluing_of_le {ι : Type*} (U : ι → Opens X)
     (s : ∀ i, (holomorphicSectionSheaf I F V).obj.obj (op (U i)))
     (h : ∀ i j (x : X) (hi : x ∈ U i) (hj : x ∈ U j), s i ⟨x, hi⟩ = s j ⟨x, hj⟩)
@@ -345,8 +354,8 @@ theorem exists_gluing_of_le {ι : Type*} (U : ι → Opens X)
     (map_apply _ t _).trans (ht i ⟨x, hx⟩)⟩
 
 variable (I F V) in
-/-- Evaluation of holomorphic sections of `V` over an open set `U` at a point `x ∈ U`, as a linear
-map to the fibre `V x`. -/
+/-- Evaluation of holomorphic sections of {lean}`V` over an open set {lean}`U` at a point
+$`x \in U`, as a linear map to the fibre {lean}`V x`. -/
 def sectionEval (U : Opens X) (x : X) (hx : x ∈ U) :
     (holomorphicSectionSheaf I F V).obj.obj (op U) →ₗ[ℂ] V x where
   toFun s := s ⟨x, hx⟩
@@ -533,8 +542,9 @@ theorem sum_hom_app_apply {ι : Type*} (t : Finset ι)
              map_add' := fun f g ↦ add_hom_app_apply f g s x } :
     (holomorphicSectionSheaf I F₁ V₁ ⟶ holomorphicSectionSheaf I F₂ V₂) →+ V₂ x) f t
 
-/-- A fibrewise linear map `φ : V₁ x → V₂ x` whose total-space map is complex analytic induces a
-morphism of sheaves of holomorphic sections, by `s ↦ (x ↦ φ x (s x))`. -/
+/-- A fibrewise linear map $`\varphi : V_1 x \to V_2 x` whose total-space map is complex analytic
+induces a morphism of sheaves of holomorphic sections, by {lean}`fun (s : ∀ x, V₁ x) x ↦ φ x (s x)`.
+-/
 def homOfLinearMap (φ : ∀ x, V₁ x →ₗ[ℂ] V₂ x)
     (hφ : ContMDiff (I.prod 𝓘(ℂ, F₁)) (I.prod 𝓘(ℂ, F₂)) ω
       (fun v : TotalSpace F₁ V₁ ↦ TotalSpace.mk' F₂ v.proj (φ v.proj v.snd))) :
@@ -610,9 +620,9 @@ theorem isoOfLinearEquiv_inv_app_apply (φ : ∀ x, V₁ x ≃ₗ[ℂ] V₂ x)
     (x : ↥(unop U)) :
     (isoOfLinearEquiv φ hφ hφ').inv.hom.app U s x = (φ x).symm (s x) := (rfl)
 
-/-- If the sections of `V₁` over `U` take every value at `x`, and a fibrewise linear map
-`φ : V₁ → V₂` with analytic total-space map is onto at `x`, then the sections of `V₂` over `U`
-take every value at `x`. -/
+/-- If the sections of {lean}`V₁` over {lean}`U` take every value at {lean}`x`, and a fibrewise
+linear map $`\varphi : V_1 \to V_2` with analytic total-space map is onto at {lean}`x`, then the
+sections of {lean}`V₂` over {lean}`U` take every value at {lean}`x`. -/
 theorem sectionEval_surjective_of_homOfLinearMap (φ : ∀ x, V₁ x →ₗ[ℂ] V₂ x)
     (hφ : ContMDiff (I.prod 𝓘(ℂ, F₁)) (I.prod 𝓘(ℂ, F₂)) ω
       (fun v : TotalSpace F₁ V₁ ↦ TotalSpace.mk' F₂ v.proj (φ v.proj v.snd)))
@@ -641,8 +651,8 @@ theorem sectionEval_surjective_iff_of_linearEquiv (φ : ∀ x, V₁ x ≃ₗ[ℂ
 
 section Trivial
 
-/-- The holomorphic sections of the trivial line bundle over `U` are the holomorphic functions on
-`U`. -/
+/-- The holomorphic sections of the trivial line bundle over {lean}`U` are the holomorphic functions
+on {lean}`U`. -/
 private def trivialSectionsEquiv (U : Opens X) :
     (holomorphicSectionSheaf I ℂ (Trivial X ℂ)).obj.obj (op U) ≃ₗ[ℂ]
       (holomorphicStructureSheafModules I X).obj.obj (op U) where
@@ -657,8 +667,8 @@ private def trivialSectionsEquiv (U : Opens X) :
   right_inv _ := holomorphicStructureSheafModules.ext fun _ ↦ by simp
 
 variable (I X) in
-/-- The sheaf of holomorphic sections of the trivial line bundle `X × ℂ` is the holomorphic
-structure sheaf, as a sheaf of complex vector spaces. -/
+/-- The sheaf of holomorphic sections of the trivial line bundle $`X \times \mathbb{C}` is the
+holomorphic structure sheaf, as a sheaf of complex vector spaces. -/
 def trivialIso :
     holomorphicSectionSheaf I ℂ (Trivial X ℂ) ≅ holomorphicStructureSheafModules I X :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso <| NatIso.ofComponents
@@ -700,19 +710,22 @@ section Prod
 
 variable (I F₁ V₁ F₂ V₂)
 
-/-- The projection of the sheaf of sections of a direct sum `V₁ ×ᵇ V₂` onto the first sheaf. -/
+/-- The projection of the sheaf of sections of a direct sum {lean}`V₁ ×ᵇ V₂` onto the first sheaf.
+-/
 def prodFst : holomorphicSectionSheaf I (F₁ × F₂) (V₁ ×ᵇ V₂) ⟶ holomorphicSectionSheaf I F₁ V₁ :=
   homOfLinearMap (fun x ↦ LinearMap.fst ℂ (V₁ x) (V₂ x)) Bundle.Prod.contMDiff_fst
 
-/-- The projection of the sheaf of sections of a direct sum `V₁ ×ᵇ V₂` onto the second sheaf. -/
+/-- The projection of the sheaf of sections of a direct sum {lean}`V₁ ×ᵇ V₂` onto the second sheaf.
+-/
 def prodSnd : holomorphicSectionSheaf I (F₁ × F₂) (V₁ ×ᵇ V₂) ⟶ holomorphicSectionSheaf I F₂ V₂ :=
   homOfLinearMap (fun x ↦ LinearMap.snd ℂ (V₁ x) (V₂ x)) Bundle.Prod.contMDiff_snd
 
-/-- The inclusion of the first sheaf into the sheaf of sections of a direct sum `V₁ ×ᵇ V₂`. -/
+/-- The inclusion of the first sheaf into the sheaf of sections of a direct sum {lean}`V₁ ×ᵇ V₂`. -/
 def prodInl : holomorphicSectionSheaf I F₁ V₁ ⟶ holomorphicSectionSheaf I (F₁ × F₂) (V₁ ×ᵇ V₂) :=
   homOfLinearMap (fun x ↦ LinearMap.inl ℂ (V₁ x) (V₂ x)) Bundle.Prod.contMDiff_inl
 
-/-- The inclusion of the second sheaf into the sheaf of sections of a direct sum `V₁ ×ᵇ V₂`. -/
+/-- The inclusion of the second sheaf into the sheaf of sections of a direct sum {lean}`V₁ ×ᵇ V₂`.
+-/
 def prodInr : holomorphicSectionSheaf I F₂ V₂ ⟶ holomorphicSectionSheaf I (F₁ × F₂) (V₁ ×ᵇ V₂) :=
   homOfLinearMap (fun x ↦ LinearMap.inr ℂ (V₁ x) (V₂ x)) Bundle.Prod.contMDiff_inr
 
@@ -762,8 +775,8 @@ theorem prodFst_prodInl_add_prodSnd_prodInr :
   hom_ext fun _ _ _ ↦ Prod.ext (add_zero _) (zero_add _)
 
 variable (I F₁ V₁ F₂ V₂) in
-/-- The sheaf of holomorphic sections of a direct sum `V₁ ×ᵇ V₂`, with the morphisms induced by
-the fibrewise projections and inclusions, as a bicone over the two sheaves of sections. -/
+/-- The sheaf of holomorphic sections of a direct sum {lean}`V₁ ×ᵇ V₂`, with the morphisms induced
+by the fibrewise projections and inclusions, as a bicone over the two sheaves of sections. -/
 -- Exposed so that the cone point is visibly the sheaf of the direct sum: otherwise the legs
 -- cannot be stated as `prodFst`, `prodSnd`, `prodInl` and `prodInr` in the simp lemmas.
 @[expose, simps]
@@ -780,7 +793,7 @@ def prodBicone :
   inr_snd := prodInr_prodSnd
 
 variable (I F₁ V₁ F₂ V₂) in
-/-- The sheaf of holomorphic sections of a direct sum `V₁ ×ᵇ V₂` is the biproduct of the two
+/-- The sheaf of holomorphic sections of a direct sum {lean}`V₁ ×ᵇ V₂` is the biproduct of the two
 sheaves of holomorphic sections. -/
 def prodBiconeIsBilimit : (prodBicone I F₁ V₁ F₂ V₂).IsBilimit :=
   isBinaryBilimitOfTotal _ prodFst_prodInl_add_prodSnd_prodInr
@@ -792,8 +805,9 @@ instance hasBinaryBiproduct :
   HasBinaryBiproduct.mk ⟨_, prodBiconeIsBilimit I F₁ V₁ F₂ V₂⟩
 
 variable (I F₁ V₁ F₂ V₂) in
-/-- The sheaf of holomorphic sections of a direct sum `V₁ ×ᵇ V₂` is isomorphic to the biproduct
-`⊞` of the two sheaves of holomorphic sections. -/
+/-- The sheaf of holomorphic sections of a direct sum {lean}`V₁ ×ᵇ V₂` is isomorphic to the
+biproduct {name}`CategoryTheory.Limits.biprod` ($`\boxplus`) of the two sheaves of holomorphic
+sections. -/
 def prodIso :
     holomorphicSectionSheaf I (F₁ × F₂) (V₁ ×ᵇ V₂) ≅
       holomorphicSectionSheaf I F₁ V₁ ⊞ holomorphicSectionSheaf I F₂ V₂ :=

@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Manifold.ContMDiff.Holder
 import TauCeti.Analysis.Holder.FaaDiBruno
 import TauCeti.Geometry.Manifold.ExtChartAt.WrittenInModelSpace
 
+set_option doc.verso true
+
 /-!
 # Composition with Hölder jets on a closed domain
 
 A map into a real normed space can run along the boundary of the domain of an outer function.
 For positive order and exponent at most one, local Hölder control of the highest derivative
-*within* a uniquely differentiable domain containing the image suffices for Hölder regularity
+_within_ a uniquely differentiable domain containing the image suffices for Hölder regularity
 of the composition. This includes the restriction of a Hölder jet on a closed ball to its
 boundary sphere.
 -/
@@ -31,10 +33,10 @@ variable {E F G H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {i : M → F} {g : F → G} {T : Set F} {k : ℕ} {α : ℝ≥0}
 
-/-- For `1 ≤ k` and `α ≤ 1`, composing a `C^{k,α}` map with values in a uniquely
-differentiable set `T` with a `C^k` function on `T` preserves `C^{k,α}` regularity if its
-`k`th derivative within `T` is locally `α`-Hölder near each image point. This includes
-points sent to the frontier of `T`. -/
+/-- For $`1 \le k` and $`\alpha \le 1`, composing a $`C^{k,\alpha}` map with values in a uniquely
+differentiable set {lean}`T` with a $`C^k` function on {lean}`T` preserves $`C^{k,\alpha}`
+regularity if its {lean}`k`th derivative within {lean}`T` is locally {lean}`α`-Hölder near each
+image point. This includes points sent to the frontier of {lean}`T`. -/
 theorem _root_.ContDiffOn.comp_contMDiffHolder_of_holderOnWith (hg : ContDiffOn ℝ k g T)
     (hi : ContMDiffHolder I 𝓘(ℝ, F) k α i) (hk : 1 ≤ k) (hα : α ≤ 1)
     (hT : UniqueDiffOn ℝ T) (hiT : ∀ x, i x ∈ T)

@@ -8,16 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex atlases from pseudoholomorphic charts
 
-`Homeomorph.isManifold_of_isPseudoholomorphicAt` generalizes the isothermal atlas construction
-`IsothermalSurface.instIsManifold` from `Complex/Isothermal.lean` to finite-dimensional complex
-models. It applies `MDifferentiableOn.differentiableOn_symm_trans_of_isPseudoholomorphicAt` to
-the charts of an atlas transported by a homeomorphism. Complex differentiability on the open
-chart overlaps gives analytic transitions by `DifferentiableOn.contDiffOn_of_finiteDimensional`.
-Mathlib's `isManifold_of_contDiffOn` then gives the analytic manifold structure.
+{forward}`Homeomorph.isManifold_of_isPseudoholomorphicAt` generalizes the isothermal atlas
+construction
+{name (scope := "TauCeti.Geometry.Manifold.Complex.Isothermal")}`IsothermalSurface.instIsManifold`
+from {module -checked}`TauCeti.Geometry.Manifold.Complex.Isothermal` to finite-dimensional complex
+models. It applies {name}`MDifferentiableOn.differentiableOn_symm_trans_of_isPseudoholomorphicAt` to
+the charts of an atlas transported by a homeomorphism. Complex differentiability on the open chart
+overlaps gives analytic transitions by {name}`DifferentiableOn.contDiffOn_of_finiteDimensional`.
+Mathlib's {name}`isManifold_of_contDiffOn` then gives the analytic manifold structure.
 -/
 
 public section
@@ -30,10 +35,10 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [NormedAddCommGroup V] [NormedSpace ℂ V] {J : SmoothAlmostComplexStructure I M}
 
-/-- For a finite-dimensional complex model `V`, an atlas transported from real charts by a
-homeomorphism is complex analytic if the real charts have differentiable inverses and carry the
-same almost complex structure `J` to multiplication by `i`. The charted space on `N` need not
-already be a manifold. -/
+/-- For a finite-dimensional complex model {lean}`V`, an atlas transported from real charts by a
+homeomorphism is complex analytic if the real charts have differentiable inverses and carry the same
+almost complex structure {lean}`J` to multiplication by $`i`. The charted space on {lean}`N` need
+not already be a manifold. -/
 theorem Homeomorph.isManifold_of_isPseudoholomorphicAt
     {N : Type*} [TopologicalSpace N] [ChartedSpace V N] [FiniteDimensional ℂ V]
     (f : N ≃ₜ M)

@@ -8,21 +8,25 @@ module
 public import TauCeti.Analysis.PDE.FullyNonlinear.AdmissiblePair
 public import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction
 import TauCeti.Analysis.Convex.SpectralFunction.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise comparison for complex Hessian operators
 
-At a local maximum of `ψ - φ`, the Levi form of the difference is nonpositive, so each
-eigenvalue of `α + i ∂∂bar ψ` is bounded above by the corresponding eigenvalue of
-`α + i ∂∂bar φ`. A differentiable function with nonnegative coordinate derivatives preserves
-the inequality on an open domain stable under adding the positive orthant.
+At a local maximum of $`\psi - \varphi`, the Levi form of the difference is nonpositive, so each
+eigenvalue of $`\alpha + i \partial\partial\operatorname{bar}(\psi)` is bounded above by the
+corresponding eigenvalue of $`\alpha + i \partial\partial\operatorname{bar}(\varphi)`. A
+differentiable function with nonnegative coordinate derivatives preserves the inequality on an open
+domain stable under adding the positive orthant.
 
-* `TauCeti.SmoothTwoForm.Compatible.relEigenvalueFunction_le_of_isLocalMax_sub` compares the
-  eigenvalue vectors.
-* `Compatible.apply_relEigenvalueFunction_le_of_isLocalMax_sub_of_nonneg_partials`
+* {forward}`TauCeti.SmoothTwoForm.Compatible.relEigenvalueFunction_le_of_isLocalMax_sub` compares
+  the eigenvalue vectors.
+* {forward (full := TauCeti.SmoothTwoForm.Compatible.apply_relEigenvalueFunction_le_of_isLocalMax_sub_of_nonneg_partials)}`Compatible.apply_relEigenvalueFunction_le_of_isLocalMax_sub_of_nonneg_partials`
   compares their values under any such function.
-* `TauCeti.SmoothTwoForm.Compatible.apply_relEigenvalueFunction_le_of_isLocalMax_sub` compares
-  their values under an admissible function.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.apply_relEigenvalueFunction_le_of_isLocalMax_sub`
+  compares their values under an admissible function.
 -/
 
 public section
@@ -36,8 +40,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
   {κ : SmoothTwoForm 𝓘(ℝ, E) X} {α : RoughForm 𝓘(ℝ, E) X ℝ 2} {φ ψ : X → ℝ} {x : X}
 
-/-- At a local maximum of `ψ - φ`, each relative eigenvalue for `ψ` is at most the
-corresponding relative eigenvalue for `φ`. -/
+/-- At a local maximum of $`\psi - \varphi`, each relative eigenvalue for {lean}`ψ` is at most the
+corresponding relative eigenvalue for {lean}`φ`. -/
 theorem Compatible.relEigenvalueFunction_le_of_isLocalMax_sub
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hα : ∀ u v : E, α x ![I • u, I • v] = α x ![u, v])
@@ -59,7 +63,7 @@ theorem Compatible.relEigenvalueFunction_le_of_isLocalMax_sub
   simp only [ddbarSesqForm_apply, ddbarHermitianForm_def, two_mul, add_re]
   linarith
 
-/-- At a local maximum of `ψ - φ`, comparison of the relative spectra is preserved by a
+/-- At a local maximum of $`\psi - \varphi`, comparison of the relative spectra is preserved by a
 differentiable function with nonnegative coordinate derivatives. Openness and stability under
 positive increments put the larger spectrum in the domain once the smaller spectrum belongs. -/
 theorem Compatible.apply_relEigenvalueFunction_le_of_isLocalMax_sub_of_nonneg_partials
@@ -77,9 +81,10 @@ theorem Compatible.apply_relEigenvalueFunction_le_of_isLocalMax_sub_of_nonneg_pa
   le_of_le_of_forall_fderiv_single_nonneg hΓo hΓ hf hf' hψΓ
     (hκ.relEigenvalueFunction_le_of_isLocalMax_sub hα hφ hψ hmax)
 
-/-- At a local maximum of `ψ - φ`, an elliptic admissible function evaluated on the relative
-spectrum for `ψ` is bounded above by its value for `φ`. Membership of the former spectrum in the
-domain suffices, since stability under positive increments and openness imply upward closure. -/
+/-- At a local maximum of $`\psi - \varphi`, an elliptic admissible function evaluated on the
+relative spectrum for {lean}`ψ` is bounded above by its value for {lean}`φ`. Membership of the
+former spectrum in the domain suffices, since stability under positive increments and openness imply
+upward closure. -/
 theorem Compatible.apply_relEigenvalueFunction_le_of_isLocalMax_sub
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hα : ∀ u v : E, α x ![I • u, I • v] = α x ![u, v])

@@ -12,35 +12,39 @@ import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic immersion normal forms and regularity promotion of complex embeddings
 
 Because a holomorphic map on an open subset of a finite-dimensional boundaryless complex manifold is
-complex analytic (`MDifferentiableOn.contMDiffOn`, `MDifferentiable.contMDiff`), at any point of an
-open holomorphy domain between `C¹` complex manifolds a map has a `C^n` (`1 ≤ n`, including `n = ∞`
-and `n = ω`) immersion normal form if and only if its complex differential `mfderiv I J f x` is
-injective (`TauCeti.isImmersionAt_iff_injective_mfderiv_of_mdifferentiableOn`), and globally an
-`MDifferentiable` map with everywhere injective differential is a `C^n` immersion for every `n`
-(`MDifferentiable.isImmersion_of_injective_mfderiv`). At nonzero regularity
-`TauCeti.isImmersion_iff_isImmersion_restrictScalars_and_mdifferentiable` characterizes complex
-immersions by the underlying real immersion and complex manifold differentiability.
-`TauCeti.isSmoothEmbedding_iff_isSmoothEmbedding_restrictScalars_and_mdifferentiable` gives the
-corresponding criterion for embeddings by adding topological embedding to both sides. If a
-holomorphic immersion is also a topological embedding, it promotes to a `C^n` smooth embedding
-(`MDifferentiable.isSmoothEmbedding_of_isEmbedding_of_injective_mfderiv`,
-`TauCeti.SmoothEmbedding.ofMDifferentiable`), and any complex `SmoothEmbedding` of nonzero
-regularity `m₀ ≠ 0` promotes to arbitrary regularity `n : ℕ∞ω` via
-`TauCeti.SmoothEmbedding.ofNeZero`.
+complex analytic ({name}`MDifferentiableOn.contMDiffOn`, {name}`MDifferentiable.contMDiff`), at any
+point of an open holomorphy domain between $`C^1` complex manifolds a map has a $`C^n` ($`1 \le n`,
+including $`n = \infty` and $`n = \omega`) immersion normal form if and only if its complex
+differential $`\operatorname{mfderiv}(I, J, f, x)` is injective
+({forward}`TauCeti.isImmersionAt_iff_injective_mfderiv_of_mdifferentiableOn`), and globally an
+{name}`MDifferentiable` map with everywhere injective differential is a $`C^n` immersion for every
+$`n` ({forward}`MDifferentiable.isImmersion_of_injective_mfderiv`). At nonzero regularity
+{forward}`TauCeti.isImmersion_iff_isImmersion_restrictScalars_and_mdifferentiable` characterizes
+complex immersions by the underlying real immersion and complex manifold differentiability.
+{forward}`TauCeti.isSmoothEmbedding_iff_isSmoothEmbedding_restrictScalars_and_mdifferentiable` gives
+the corresponding criterion for embeddings by adding topological embedding to both sides. If a
+holomorphic immersion is also a topological embedding, it promotes to a $`C^n` smooth embedding
+({forward}`MDifferentiable.isSmoothEmbedding_of_isEmbedding_of_injective_mfderiv`,
+{forward}`TauCeti.SmoothEmbedding.ofMDifferentiable`), and any complex
+{forward}`TauCeti.SmoothEmbedding` of nonzero regularity $`m_0 \ne 0` promotes to arbitrary
+regularity $`n \in \mathbb{N}_{\infty\omega}` via {forward}`TauCeti.SmoothEmbedding.ofNeZero`.
 
 This file is the immersion and embedding counterpart of
-`TauCeti.Geometry.Manifold.Complex.Submersion`.
+{module -checked}`TauCeti.Geometry.Manifold.Complex.Submersion`.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., North-Holland,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., North-Holland,
   1990, Section 2.1.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.1.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.1.
 -/
 
 public noncomputable section
@@ -62,9 +66,9 @@ section C1
 
 variable [IsManifold I 1 M] [IsManifold J 1 N]
 
-/-- At a point of an open holomorphy domain between `C¹` complex manifolds, the existence of a
-`C^n` (`1 ≤ n`, including `n = ∞` and `n = ω`) immersion normal form is equivalent to injectivity of
-the complex differential. -/
+/-- At a point of an open holomorphy domain between $`C^1` complex manifolds, the existence of a
+$`C^n` ($`1 \le n`, including $`n = \infty` and $`n = \omega`) immersion normal form is equivalent
+to injectivity of the complex differential. -/
 theorem isImmersionAt_iff_injective_mfderiv_of_mdifferentiableOn
     {f : M → N} {U : Set M} {x : M} {n : ℕ∞ω}
     (hf : MDifferentiableOn I J f U) (hU : IsOpen U) (hx : x ∈ U) (hn : 1 ≤ n) :
@@ -74,8 +78,9 @@ theorem isImmersionAt_iff_injective_mfderiv_of_mdifferentiableOn
   have : IsManifold J n N := IsManifold.of_ne_zero n one_ne_zero inferInstance
   exact (hf.contMDiffOn hU).isImmersionAt_iff_injective_mfderiv hU hx hn
 
-/-- A holomorphic (`MDifferentiable`) map between `C¹` complex manifolds with injective complex
-differential everywhere is a `C^n` immersion for every `n : ℕ∞ω`, including `n = ∞` and `n = ω`. -/
+/-- A holomorphic ({name}`MDifferentiable`) map between $`C^1` complex manifolds with injective
+complex differential everywhere is a $`C^n` immersion for every {lean}`n : ℕ∞ω`, including
+$`n = \infty` and $`n = \omega`. -/
 theorem _root_.MDifferentiable.isImmersion_of_injective_mfderiv {f : M → N}
     (hf : MDifferentiable I J f) (hdf : ∀ x, Injective (mfderiv I J f x)) (n : ℕ∞ω) :
     IsImmersion I J n f := by
@@ -87,8 +92,8 @@ theorem _root_.MDifferentiable.isImmersion_of_injective_mfderiv {f : M → N}
 
 omit [FiniteDimensional ℂ E] in
 /-- Between complex manifolds with boundaryless models and finite-dimensional target model,
-a map is a `C^n` complex immersion for `n ≠ 0` exactly when it is a `C^n` immersion of the
-underlying real manifolds and is complex `MDifferentiable`. -/
+a map is a $`C^n` complex immersion for $`n \ne 0` exactly when it is a $`C^n` immersion of the
+underlying real manifolds and is complex {name}`MDifferentiable`. -/
 theorem isImmersion_iff_isImmersion_restrictScalars_and_mdifferentiable
     {f : M → N} {n : ℕ∞ω} (hn : n ≠ 0) :
     IsImmersion I J n f ↔
@@ -118,8 +123,8 @@ theorem isImmersion_iff_isImmersion_restrictScalars_and_mdifferentiable
 
 omit [FiniteDimensional ℂ E] in
 /-- Between complex manifolds with boundaryless models and finite-dimensional target model,
-a map is a `C^n` complex embedding for `n ≠ 0` exactly when it is a `C^n` embedding of the
-underlying real manifolds and is complex `MDifferentiable`. -/
+a map is a $`C^n` complex embedding for $`n \ne 0` exactly when it is a $`C^n` embedding of the
+underlying real manifolds and is complex {name}`MDifferentiable`. -/
 theorem isSmoothEmbedding_iff_isSmoothEmbedding_restrictScalars_and_mdifferentiable
     {f : M → N} {n : ℕ∞ω} (hn : n ≠ 0) :
     IsSmoothEmbedding I J n f ↔
@@ -134,8 +139,9 @@ theorem isSmoothEmbedding_iff_isSmoothEmbedding_restrictScalars_and_mdifferentia
   · rintro ⟨hf, hd⟩
     exact ⟨h.mpr ⟨hf.isImmersion, hd⟩, hf.isEmbedding⟩
 
-/-- A holomorphic topological embedding between `C¹` complex manifolds with injective complex
-differential everywhere is a `C^n` smooth embedding for every `n : ℕ∞ω` (`∞` and `ω` included). -/
+/-- A holomorphic topological embedding between $`C^1` complex manifolds with injective complex
+differential everywhere is a $`C^n` smooth embedding for every {lean}`n : ℕ∞ω` ($`\infty` and
+$`\omega` included). -/
 theorem _root_.MDifferentiable.isSmoothEmbedding_of_isEmbedding_of_injective_mfderiv {f : M → N}
     (hf : MDifferentiable I J f) (hemb : IsEmbedding f)
     (hdf : ∀ x, Injective (mfderiv I J f x)) (n : ℕ∞ω) :
@@ -147,9 +153,9 @@ namespace SmoothEmbedding
 variable (f : M → N) (hf : MDifferentiable I J f) (hemb : IsEmbedding f)
   (hdf : ∀ x, Injective (mfderiv I J f x)) (n : ℕ∞ω)
 
-/-- Bundle a holomorphic (`MDifferentiable`) topological embedding with injective complex
-differential into a `SmoothEmbedding I J n M N` of arbitrary smoothness order `n : ℕ∞ω` (in
-particular `n = ∞` or `n = ω`). -/
+/-- Bundle a holomorphic ({name}`MDifferentiable`) topological embedding with injective complex
+differential into a {lean}`SmoothEmbedding I J n M N` of arbitrary smoothness order {lean}`n : ℕ∞ω`
+(in particular $`n = \infty` or $`n = \omega`). -/
 def ofMDifferentiable : SmoothEmbedding I J n M N :=
   haveI : IsManifold I n M := IsManifold.of_ne_zero n one_ne_zero inferInstance
   haveI : IsManifold J n N := IsManifold.of_ne_zero n one_ne_zero inferInstance
@@ -173,8 +179,9 @@ namespace SmoothEmbedding
 variable {m₀ : ℕ∞ω} [IsManifold I m₀ M] [IsManifold J m₀ N]
   (f : SmoothEmbedding I J m₀ M N) (hm₀ : m₀ ≠ 0) (n : ℕ∞ω)
 
-/-- Promote a positive-regularity (`m₀ ≠ 0`) complex embedding to any smoothness order `n : ℕ∞ω`,
-including `n = ∞` and complex-analytic order `n = ω`, matching `IsManifold.of_ne_zero`. -/
+/-- Promote a positive-regularity ($`m_0 \ne 0`) complex embedding to any smoothness order
+{lean}`n : ℕ∞ω`, including $`n = \infty` and complex-analytic order $`n = \omega`, matching
+{name}`IsManifold.of_ne_zero`. -/
 def ofNeZero : SmoothEmbedding I J n M N :=
   letI : IsManifold I 1 M := IsManifold.of_ne_zero 1 hm₀ inferInstance
   letI : IsManifold J 1 N := IsManifold.of_ne_zero 1 hm₀ inferInstance

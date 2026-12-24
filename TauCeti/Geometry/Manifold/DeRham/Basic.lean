@@ -9,26 +9,29 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de Rham complex and its cohomology
 
 The exterior derivative on smooth real-valued forms defines the nonnegative de Rham cochain
 complex. Its cohomology is Mathlib's categorical homology, with a concrete linear class map from
-closed forms, `HomologicalComplex.moduleCatHomologyClass` of their inclusion. This map is
+closed forms, {name}`HomologicalComplex.moduleCatHomologyClass` of their inclusion. This map is
 surjective and its kernel consists exactly of exact forms; exact forms in degree zero are zero,
 and exact one-forms are differentials of smooth real functions.
 On a manifold modelled on a finite-dimensional space every alternating form of degree above the
 dimension is zero, so de Rham cohomology vanishes there, and every top form on an oriented
-manifold is closed (`TauCeti.mem_closedForms_top`).
+manifold is closed ({forward}`TauCeti.mem_closedForms_top`).
 
-The construction applies to manifolds of class `C²` with corners and does not require finite
+The construction applies to manifolds of class $`C^2` with corners and does not require finite
 dimensionality, separation, or completeness of the model space.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17.
-* Mathlib's `CochainComplex.of` provides the complex.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17.
+* Mathlib's {name}`CochainComplex.of` provides the complex.
 -/
 
 public section
@@ -51,7 +54,7 @@ def deRhamComplex : CochainComplex (ModuleCat ℝ) ℕ :=
     (fun k ↦ ModuleCat.ofHom (mextDerivₗ I (F := ℝ) k))
     (fun k ↦ ModuleCat.hom_ext (mextDerivₗ_comp_mextDerivₗ I (F := ℝ) k))
 
-/-- The canonical identification of the degree-`k` object with smooth `k`-forms.
+/-- The canonical identification of the degree-{lean}`k` object with smooth {lean}`k`-forms.
 This isomorphism makes the form carrier available without unfolding the complex. -/
 def deRhamComplexXIso (k : ℕ) :
     (deRhamComplex I M).X k ≅ ModuleCat.of ℝ (SmoothForm I M ℝ k) :=
@@ -148,14 +151,14 @@ theorem mextDerivₗ_mem_closedForms (k : ℕ) (φ : SmoothForm I M ℝ k) :
     mextDerivₗ I (F := ℝ) k φ ∈ closedForms I M (k + 1) :=
   exactForms_le_closedForms I (k + 1) (LinearMap.mem_range_self _ φ)
 
-/-- On a manifold of finite dimension at most `k`, every smooth `k`-form is closed. -/
+/-- On a manifold of finite dimension at most {lean}`k`, every smooth {lean}`k`-form is closed. -/
 theorem mem_closedForms_of_finrank_le [FiniteDimensional ℝ E] {k : ℕ}
     (h : Module.finrank ℝ E ≤ k) (φ : SmoothForm I M ℝ k) : φ ∈ closedForms I M k :=
   (mem_closedForms I φ).mpr (mextDeriv_eq_zero_of_finrank_le h _)
 
 variable {I} in
-/-- **Every top form is closed**: on a manifold with an orientation of dimension `m`, every smooth
-form of degree `k ≥ m` is closed. -/
+/-- *Every top form is closed*: on a manifold with an orientation of dimension {lean}`m`, every
+smooth form of degree $`k \ge m` is closed. -/
 theorem mem_closedForms_top [FiniteDimensional ℝ E] {m k : ℕ}
     (o : Manifold.Orientation I M (Fin m)) (hk : m ≤ k) (φ : SmoothForm I M ℝ k) :
     φ ∈ closedForms I M k :=
@@ -240,7 +243,7 @@ theorem mk_eq_mk_iff (k : ℕ) (φ ψ : closedForms I M k) :
     mk I k φ = mk I k ψ ↔ φ.val - ψ.val ∈ exactForms I M k := by
   rw [← sub_eq_zero, ← map_sub, mk_eq_zero_iff, Submodule.coe_sub]
 
-/-- Adding an exact form `dγ` to a closed form does not change its de Rham class. -/
+/-- Adding an exact form $`d\gamma` to a closed form does not change its de Rham class. -/
 theorem mk_eq_mk_of_eq_add_mextDerivₗ {k : ℕ} {φ ψ : closedForms I M (k + 1)}
     (γ : SmoothForm I M ℝ k) (h : ψ.val = φ.val + mextDerivₗ I k γ) :
     mk I (k + 1) ψ = mk I (k + 1) φ := by

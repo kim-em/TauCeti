@@ -8,40 +8,47 @@ module
 public import TauCeti.Analysis.Calculus.AdaptedChart.Parametric
 public import TauCeti.Geometry.Manifold.Complex.TotallyReal.AdaptedChart
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted charts along a totally real embedding, depending on a parameter
 
-Let `J s` be `C^ℓ` almost complex structures on a boundaryless manifold `M`, depending on a
-parameter `s` in an open set `S` of a normed space `P`, jointly `C^ℓ` in `s` and the point when
-read in the extended chart `χ` at `ι x₀`. Let `ι : N → M` be a `C^k` totally real embedding for
-`J s₀`, with `1 ≤ ℓ` and `ℓ + 1 ≤ k`. This file chooses, for every `s` near `s₀`, an adapted
-chart `ψ s` of `M` for `ι (N)` and `J s` (`TauCeti.IsAdaptedChart`), such that
+Let $`J s` be $`C^{\mathcal{l}}` almost complex structures on a boundaryless manifold $`M`,
+depending on a parameter $`s` in an open set $`S` of a normed space $`P`, jointly $`C^{\mathcal{l}}`
+in $`s` and the point when read in the extended chart $`\chi` at $`\iota x_0`. Let
+$`\iota : N \to M` be a $`C^k` totally real embedding for $`J s_0`, with $`1 \le \mathcal{l}` and
+$`\mathcal{l} + 1 \le k`. This file chooses, for every $`s` near $`s_0`, an adapted chart $`\psi s`
+of $`M` for $`\iota (N)` and $`J s` ({name}`TauCeti.IsAdaptedChart`), such that
 
-* the sources of the `ψ s` contain one open neighbourhood `O` of `ι x₀`;
-* the charts depend `C^ℓ` on the parameter: `ψ s x` and `(ψ s)⁻¹ p` are read off from one
-  partial homeomorphism `e` of `(P × F) × F` onto an open subset of `P × E` that is `C^ℓ` with
-  `C^ℓ` inverse, the parametric adapted extension
-  `TauCeti.parametricAdaptedNormalExtension` of `ι` and `J` read in the extended charts.
+* the sources of the $`\psi s` contain one open neighbourhood $`O` of $`\iota x_0`;
+* the charts depend $`C^{\mathcal{l}}` on the parameter: $`\psi s x` and $`(\psi s)^{-1} p` are read
+  off from one partial homeomorphism $`e` of $`(P \times F) \times F` onto an open subset of
+  $`P \times E` that is $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse, the parametric adapted
+  extension {name}`TauCeti.parametricAdaptedNormalExtension` of $`\iota` and $`J` read in the
+  extended charts.
 
 This is McDuff–Salamon Exercise B.4.10 with parameters
-(`TauCeti.IsTotallyRealEmbedding.exists_parametricAdaptedChart`). Only `J s₀` needs `ι` to be
-totally real: total reality is an open condition, and the inverse function theorem for the
-parametric extension (`TauCeti.exists_parametricAdaptedChart`) gives it for `s` near `s₀`. The
-chart `ψ s` is the slice of `e` at `s` (`OpenPartialHomeomorph.slice`), restricted by the
-shrinking step of `TauCeti.exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension`; the open set
-cutting the sources is chosen once for all parameters near `s₀`, using that `ι` is an embedding.
+({forward}`TauCeti.IsTotallyRealEmbedding.exists_parametricAdaptedChart`). Only $`J s_0` needs
+$`\iota` to be totally real: total reality is an open condition, and the inverse function theorem
+for the parametric extension ({name}`TauCeti.exists_parametricAdaptedChart`) gives it for $`s` near
+$`s_0`. The chart $`\psi s` is the slice of $`e` at $`s` ({name}`OpenPartialHomeomorph.slice`),
+restricted by the shrinking step of
+{name}`TauCeti.exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension`; the open set cutting the
+sources is chosen once for all parameters near $`s_0`, using that $`\iota` is an embedding.
 
 The consumer in view is the boundary regularity of pseudoholomorphic maps for a structure
 depending on the domain point, with the parameter the boundary coordinate.
 
 ## Main declarations
 
-* `TauCeti.IsTotallyRealEmbedding.exists_parametricAdaptedChart`: the family of adapted charts.
+* {forward}`TauCeti.IsTotallyRealEmbedding.exists_parametricAdaptedChart`: the family of adapted
+  charts.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Exercise B.4.10.
 -/
 
@@ -62,11 +69,12 @@ variable {E H M F H' N P : Type*}
   {ℓ : ℕ∞} {k : ℕ∞ω} {ι : N → M}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- **One slice.** For a partial homeomorphism `e` whose underlying map is the parametric adapted
-extension of `ι` and `J` read in the extended charts `φ` at `x₀` and `χ` at `ι x₀`, with `C^ℓ`
-inverse and source over the domain of `ι` read in `φ`, and an open `O ∋ ι x₀` such that the
-points `z` with `ι z ∈ O` have `((s, φ z), 0)` in the source of `e`, the slice of `e` at `s`
-gives an adapted chart for `ι (N)` and `J s`. -/
+/-- *One slice.* For a partial homeomorphism {lean}`e` whose underlying map is the parametric
+adapted extension of {lean}`ι` and {lean}`J` read in the extended charts $`\varphi` at {lean}`x₀`
+and $`\chi` at {lean}`ι x₀`, with $`C^{\mathcal{l}}` inverse and source over the domain of {lean}`ι`
+read in $`\varphi`, and an open $`O \ni \iota x_0` such that the points $`z` with $`\iota z \in O`
+have $`((s, \varphi z), 0)` in the source of {lean}`e`, the slice of {lean}`e` at {lean}`s` gives an
+adapted chart for $`\iota (N)` and {lean}`J s`. -/
 private theorem exists_isAdaptedChart_slice [IsManifold I' k N]
     {J : P → ContMDiffAlmostComplexStructure I ℓ M} {x₀ : N} {s : P}
     (hι : ContMDiff I' I k ι) (hℓ : 1 ≤ ℓ) (hk : (ℓ : ℕ∞ω) + 1 ≤ k)
@@ -116,15 +124,17 @@ private theorem exists_isAdaptedChart_slice [IsManifold I' k N]
   exact ⟨ψ, hψ, fun x ↦ by rw [hψcoe, hess], fun x ↦ by rw [hψsrc, hestgt],
     fun p hp ↦ ⟨(hessrc p).1 ((hψtgt p).1 hp).1, by rw [hψsymm, hes]⟩⟩
 
-/-- **Adapted charts depending on a parameter.** Let `J s`, for `s` in an open set `S` of a
-complete normed space `P`, be `C^ℓ` almost complex structures on `M` which, read in the extended
-chart `χ` at `ι x₀`, are jointly `C^ℓ` in `(s, v)`, and let `ι` be a `C^k` totally real embedding
-for `J s₀`, `s₀ ∈ S`, with `1 ≤ ℓ` and `ℓ + 1 ≤ k`. Then there are an open `S' ∋ s₀` inside `S`,
-an open `O ∋ ι x₀` of `M`, a partial homeomorphism `e` of `(P × F) × F` into `P × E` which is the
-parametric adapted extension of `ι` and `J` read in the extended charts at `x₀` and `ι x₀`, `C^ℓ`
-with `C^ℓ` inverse, and for every `s ∈ S'` an adapted chart `ψ s` for `ι (N)` and `J s`
-(`TauCeti.IsAdaptedChart`) whose source contains `O`, given by the slice of `e⁻¹` at `s` read
-after `χ`, with inverse `χ⁻¹` after the slice of `e`. -/
+/-- *Adapted charts depending on a parameter.* Let $`J s`, for $`s` in an open set {lean}`S` of a
+complete normed space {lean}`P`, be $`C^{\mathcal{l}}` almost complex structures on {lean}`M` which,
+read in the extended chart $`\chi` at {lean}`ι x₀`, are jointly $`C^{\mathcal{l}}` in $`(s, v)`, and
+let {lean}`ι` be a $`C^k` totally real embedding for {lean}`J s₀`, $`s_0 \in S`, with
+$`1 \le \mathcal{l}` and $`\mathcal{l} + 1 \le k`. Then there are an open $`S' \ni s_0` inside
+{lean}`S`, an open $`O \ni \iota x_0` of {lean}`M`, a partial homeomorphism $`e` of
+$`(P \times F) \times F` into $`P \times E` which is the parametric adapted extension of {lean}`ι`
+and {lean}`J` read in the extended charts at {lean}`x₀` and {lean}`ι x₀`, $`C^{\mathcal{l}}` with
+$`C^{\mathcal{l}}` inverse, and for every $`s \in S'` an adapted chart $`\psi s` for $`\iota (N)`
+and $`J s` ({name}`TauCeti.IsAdaptedChart`) whose source contains $`O`, given by the slice of
+$`e^{-1}` at $`s` read after $`\chi`, with inverse $`\chi^{-1}` after the slice of $`e`. -/
 theorem IsTotallyRealEmbedding.exists_parametricAdaptedChart [CompleteSpace P]
     [IsManifold I' k N] {J : P → ContMDiffAlmostComplexStructure I ℓ M} {S : Set P} {s₀ : P}
     {x₀ : N} (h : IsTotallyRealEmbedding I' I k (J s₀).almostComplexStructureAt ι)

@@ -6,43 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.PullbackGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of maps for pulled-back charted-space structures
 
-Given a charted space `M` modelled on `H` and a homeomorphism `e : M' ≃ₜ M`, the pulled-back
-charted-space structure `e.pullbackChartedSpace` makes `e` a `C^n` diffeomorphism
-(`Homeomorph.pullbackDiffeomorph`). Consequently, smoothness (within a set at a point, at a point,
-on a set, or globally) of maps out of or into `M'` is equivalent to smoothness of the corresponding
-maps conjugated by `e`.
+Given a charted space $`M` modelled on $`H` and a homeomorphism $`e : M' \simeq_t M`, the
+pulled-back charted-space structure {name}`Homeomorph.pullbackChartedSpace` of $`e` makes $`e` a
+$`C^n` diffeomorphism ({name}`Homeomorph.pullbackDiffeomorph`). Consequently, smoothness (within a
+set at a point, at a point, on a set, or globally) of maps out of or into $`M'` is equivalent to
+smoothness of the corresponding maps conjugated by $`e`.
 
-No `IsManifold` or boundarylessness hypothesis is needed: the coordinate changes with the
-pulled-back charts cancel `e` directly.
+No {name}`IsManifold` or boundarylessness hypothesis is needed: the coordinate changes with the
+pulled-back charts cancel $`e` directly.
 
 ## Main results
 
-* `Homeomorph.contMDiff_pullbackChartedSpace`,
-  `Homeomorph.contMDiff_symm_pullbackChartedSpace`: `e` and `e.symm` are `C^n` for
-  `e.pullbackChartedSpace`.
-* `Homeomorph.contMDiffWithinAt_pullbackChartedSpace_left_iff`,
-  `Homeomorph.contMDiffAt_pullbackChartedSpace_left_iff`,
-  `Homeomorph.contMDiffOn_pullbackChartedSpace_left_iff`,
-  `Homeomorph.contMDiff_pullbackChartedSpace_left_iff`: smoothness of maps out of a pulled-back
-  charted space.
-* `Homeomorph.contMDiffWithinAt_pullbackChartedSpace_right_iff`,
-  `Homeomorph.contMDiffAt_pullbackChartedSpace_right_iff`,
-  `Homeomorph.contMDiffOn_pullbackChartedSpace_right_iff`,
-  `Homeomorph.contMDiff_pullbackChartedSpace_right_iff`: smoothness of maps into a pulled-back
-  charted space.
-* `Homeomorph.contMDiffWithinAt_pullbackChartedSpace_iff`,
-  `Homeomorph.contMDiffAt_pullbackChartedSpace_iff`,
-  `Homeomorph.contMDiffOn_pullbackChartedSpace_iff`,
-  `Homeomorph.contMDiff_pullbackChartedSpace_iff`: smoothness when both source and target carry
-  pulled-back charted-space structures.
+* {forward}`Homeomorph.contMDiff_pullbackChartedSpace`,
+  {forward}`Homeomorph.contMDiff_symm_pullbackChartedSpace`: $`e` and {name}`Homeomorph.symm` of
+  $`e` are $`C^n` for {name}`Homeomorph.pullbackChartedSpace` of $`e`.
+* {forward}`Homeomorph.contMDiffWithinAt_pullbackChartedSpace_left_iff`,
+  {forward}`Homeomorph.contMDiffAt_pullbackChartedSpace_left_iff`,
+  {forward}`Homeomorph.contMDiffOn_pullbackChartedSpace_left_iff`,
+  {forward}`Homeomorph.contMDiff_pullbackChartedSpace_left_iff`: smoothness of maps out of a
+  pulled-back charted space.
+* {forward}`Homeomorph.contMDiffWithinAt_pullbackChartedSpace_right_iff`,
+  {forward}`Homeomorph.contMDiffAt_pullbackChartedSpace_right_iff`,
+  {forward}`Homeomorph.contMDiffOn_pullbackChartedSpace_right_iff`,
+  {forward}`Homeomorph.contMDiff_pullbackChartedSpace_right_iff`: smoothness of maps into a
+  pulled-back charted space.
+* {forward}`Homeomorph.contMDiffWithinAt_pullbackChartedSpace_iff`,
+  {forward}`Homeomorph.contMDiffAt_pullbackChartedSpace_iff`,
+  {forward}`Homeomorph.contMDiffOn_pullbackChartedSpace_iff`,
+  {forward}`Homeomorph.contMDiff_pullbackChartedSpace_iff`: smoothness when both source and target
+  carry pulled-back charted-space structures.
 
 ## References
 
-* Shoshichi Kobayashi and Katsumi Nomizu, *Foundations of Differential Geometry*, Volume I,
+* Shoshichi Kobayashi and Katsumi Nomizu, _Foundations of Differential Geometry_, Volume I,
   Chapter I, Section 1.
 -/
 
@@ -62,14 +65,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {N' : Type*} [TopologicalSpace N']
   {n : ℕ∞ω}
 
-/-- A homeomorphism onto a charted space is `C^n` for the pulled-back charted-space structure. -/
+/-- A homeomorphism onto a charted space is $`C^n` for the pulled-back charted-space structure. -/
 theorem contMDiff_pullbackChartedSpace (e : M' ≃ₜ M) :
     letI := e.pullbackChartedSpace (H := H)
     ContMDiff I I n e := by
   let := e.pullbackChartedSpace (H := H)
   simpa only [coe_pullbackDiffeomorph] using (e.pullbackDiffeomorph I n).contMDiff
 
-/-- The inverse of a homeomorphism onto a charted space is `C^n` for the pulled-back charted-space
+/-- The inverse of a homeomorphism onto a charted space is $`C^n` for the pulled-back charted-space
 structure. -/
 theorem contMDiff_symm_pullbackChartedSpace (e : M' ≃ₜ M) :
     letI := e.pullbackChartedSpace (H := H)
@@ -79,8 +82,9 @@ theorem contMDiff_symm_pullbackChartedSpace (e : M' ≃ₜ M) :
 
 /-! ### Pulling back the source atlas -/
 
-/-- Precomposing a map with `e : M' ≃ₜ M` is `C^n` within `s` at `x` for `e.pullbackChartedSpace`
-if and only if the map is `C^n` within `e.symm ⁻¹' s` at `e x`. -/
+/-- Precomposing a map with {lean}`e : M' ≃ₜ M` is $`C^n` within {lean}`s` at {lean}`x` for
+{name}`Homeomorph.pullbackChartedSpace` of $`e` if and only if the map is $`C^n` within
+{lean}`e.symm ⁻¹' s` at {lean}`e x`. -/
 @[simp]
 theorem contMDiffWithinAt_comp_pullbackChartedSpace_iff (e : M' ≃ₜ M) {f : M → N}
     {s : Set M'} {x : M'} :
@@ -91,8 +95,9 @@ theorem contMDiffWithinAt_comp_pullbackChartedSpace_iff (e : M' ≃ₜ M) {f : M
     (e.pullbackDiffeomorph I n).contMDiffWithinAt_comp_diffeomorph_iff
       (I' := I') (f := f) (s := s) (x := x) le_rfl
 
-/-- A map out of `M'` is `C^n` within `s` at `x` for `e.pullbackChartedSpace` if and only if
-`g ∘ e.symm` is `C^n` within `e.symm ⁻¹' s` at `e x`. -/
+/-- A map out of {lean}`M'` is $`C^n` within {lean}`s` at {lean}`x` for
+{name}`Homeomorph.pullbackChartedSpace` of $`e` if and only if {lean}`g ∘ e.symm` is $`C^n` within
+{lean}`e.symm ⁻¹' s` at {lean}`e x`. -/
 theorem contMDiffWithinAt_pullbackChartedSpace_left_iff (e : M' ≃ₜ M) {g : M' → N}
     {s : Set M'} {x : M'} :
     letI := e.pullbackChartedSpace (H := H)
@@ -102,8 +107,8 @@ theorem contMDiffWithinAt_pullbackChartedSpace_left_iff (e : M' ≃ₜ M) {g : M
   have heq : (g ∘ e.symm) ∘ e = g := funext fun y ↦ congrArg g (e.symm_apply_apply y)
   rw [← e.contMDiffWithinAt_comp_pullbackChartedSpace_iff (f := g ∘ e.symm), heq]
 
-/-- Precomposing a map with `e : M' ≃ₜ M` is `C^n` at `x` for `e.pullbackChartedSpace` if and only
-if the map is `C^n` at `e x`. -/
+/-- Precomposing a map with {lean}`e : M' ≃ₜ M` is $`C^n` at {lean}`x` for
+{name}`Homeomorph.pullbackChartedSpace` of $`e` if and only if the map is $`C^n` at {lean}`e x`. -/
 @[simp]
 theorem contMDiffAt_comp_pullbackChartedSpace_iff (e : M' ≃ₜ M) {f : M → N} {x : M'} :
     letI := e.pullbackChartedSpace (H := H)
@@ -113,8 +118,8 @@ theorem contMDiffAt_comp_pullbackChartedSpace_iff (e : M' ≃ₜ M) {f : M → N
     (e.pullbackDiffeomorph I n).contMDiffAt_comp_diffeomorph_iff
       (I' := I') (f := f) (x := x) le_rfl
 
-/-- A map out of `M'` is `C^n` at `x` for `e.pullbackChartedSpace` if and only if `g ∘ e.symm` is
-`C^n` at `e x`. -/
+/-- A map out of {lean}`M'` is $`C^n` at {lean}`x` for {name}`Homeomorph.pullbackChartedSpace` of
+$`e` if and only if {lean}`g ∘ e.symm` is $`C^n` at {lean}`e x`. -/
 theorem contMDiffAt_pullbackChartedSpace_left_iff (e : M' ≃ₜ M) {g : M' → N} {x : M'} :
     letI := e.pullbackChartedSpace (H := H)
     ContMDiffAt I I' n g x ↔ ContMDiffAt I I' n (g ∘ e.symm) (e x) := by
@@ -122,8 +127,9 @@ theorem contMDiffAt_pullbackChartedSpace_left_iff (e : M' ≃ₜ M) {g : M' → 
   have heq : (g ∘ e.symm) ∘ e = g := funext fun y ↦ congrArg g (e.symm_apply_apply y)
   rw [← e.contMDiffAt_comp_pullbackChartedSpace_iff (f := g ∘ e.symm), heq]
 
-/-- Precomposing a map with `e : M' ≃ₜ M` is `C^n` on `s` for `e.pullbackChartedSpace` if and only
-if the map is `C^n` on `e.symm ⁻¹' s`. -/
+/-- Precomposing a map with {lean}`e : M' ≃ₜ M` is $`C^n` on {lean}`s` for
+{name}`Homeomorph.pullbackChartedSpace` of $`e` if and only if the map is $`C^n` on
+{lean}`e.symm ⁻¹' s`. -/
 @[simp]
 theorem contMDiffOn_comp_pullbackChartedSpace_iff (e : M' ≃ₜ M) {f : M → N} {s : Set M'} :
     letI := e.pullbackChartedSpace (H := H)
@@ -133,8 +139,8 @@ theorem contMDiffOn_comp_pullbackChartedSpace_iff (e : M' ≃ₜ M) {f : M → N
     (e.pullbackDiffeomorph I n).contMDiffOn_comp_diffeomorph_iff
       (I' := I') (f := f) (s := s) le_rfl
 
-/-- A map out of `M'` is `C^n` on `s` for `e.pullbackChartedSpace` if and only if `g ∘ e.symm` is
-`C^n` on `e.symm ⁻¹' s`. -/
+/-- A map out of {lean}`M'` is $`C^n` on {lean}`s` for {name}`Homeomorph.pullbackChartedSpace` of
+$`e` if and only if {lean}`g ∘ e.symm` is $`C^n` on {lean}`e.symm ⁻¹' s`. -/
 theorem contMDiffOn_pullbackChartedSpace_left_iff (e : M' ≃ₜ M) {g : M' → N} {s : Set M'} :
     letI := e.pullbackChartedSpace (H := H)
     ContMDiffOn I I' n g s ↔ ContMDiffOn I I' n (g ∘ e.symm) (e.symm ⁻¹' s) := by
@@ -142,8 +148,8 @@ theorem contMDiffOn_pullbackChartedSpace_left_iff (e : M' ≃ₜ M) {g : M' → 
   have heq : (g ∘ e.symm) ∘ e = g := funext fun y ↦ congrArg g (e.symm_apply_apply y)
   rw [← e.contMDiffOn_comp_pullbackChartedSpace_iff (f := g ∘ e.symm), heq]
 
-/-- Precomposing a map with `e : M' ≃ₜ M` is `C^n` for `e.pullbackChartedSpace` if and only if the
-map is `C^n`. -/
+/-- Precomposing a map with {lean}`e : M' ≃ₜ M` is $`C^n` for
+{name}`Homeomorph.pullbackChartedSpace` of $`e` if and only if the map is $`C^n`. -/
 @[simp]
 theorem contMDiff_comp_pullbackChartedSpace_iff (e : M' ≃ₜ M) {f : M → N} :
     letI := e.pullbackChartedSpace (H := H)
@@ -152,7 +158,8 @@ theorem contMDiff_comp_pullbackChartedSpace_iff (e : M' ≃ₜ M) {f : M → N} 
   simpa only [coe_pullbackDiffeomorph] using
     (e.pullbackDiffeomorph I n).contMDiff_comp_diffeomorph_iff (I' := I') (f := f) le_rfl
 
-/-- A map out of `M'` is `C^n` for `e.pullbackChartedSpace` if and only if `g ∘ e.symm` is `C^n`. -/
+/-- A map out of {lean}`M'` is $`C^n` for {name}`Homeomorph.pullbackChartedSpace` of $`e` if and
+only if {lean}`g ∘ e.symm` is $`C^n`. -/
 theorem contMDiff_pullbackChartedSpace_left_iff (e : M' ≃ₜ M) {g : M' → N} :
     letI := e.pullbackChartedSpace (H := H)
     ContMDiff I I' n g ↔ ContMDiff I I' n (g ∘ e.symm) := by
@@ -162,8 +169,9 @@ theorem contMDiff_pullbackChartedSpace_left_iff (e : M' ≃ₜ M) {g : M' → N}
 
 /-! ### Pulling back the target atlas -/
 
-/-- A map into `N'` is `C^n` within `s` at `x` for `e'.pullbackChartedSpace` if and only if
-`e' ∘ g` is `C^n` within `s` at `x`. -/
+/-- A map into {lean}`N'` is $`C^n` within {lean}`s` at {lean}`x` for
+{lean}`e'.pullbackChartedSpace (H := H')` if and only if $`e' \circ g` is $`C^n` within {lean}`s` at
+{lean}`x`. -/
 theorem contMDiffWithinAt_pullbackChartedSpace_right_iff (e' : N' ≃ₜ N) {g : M → N'}
     {s : Set M} {x : M} :
     letI := e'.pullbackChartedSpace (H := H')
@@ -173,8 +181,9 @@ theorem contMDiffWithinAt_pullbackChartedSpace_right_iff (e' : N' ≃ₜ N) {g :
     ((e'.pullbackDiffeomorph I' n).contMDiffWithinAt_diffeomorph_comp_iff
       (I' := I) (f := g) (s := s) (x := x) le_rfl).symm
 
-/-- Postcomposing a map into `N` with `e'.symm` is `C^n` within `s` at `x` for
-`e'.pullbackChartedSpace` if and only if the map is `C^n` within `s` at `x`. -/
+/-- Postcomposing a map into {lean}`N` with {lean}`e'.symm` is $`C^n` within {lean}`s` at {lean}`x`
+for {lean}`e'.pullbackChartedSpace (H := H')` if and only if the map is $`C^n` within {lean}`s` at
+{lean}`x`. -/
 @[simp]
 theorem contMDiffWithinAt_symm_comp_pullbackChartedSpace_iff (e' : N' ≃ₜ N) {f : M → N}
     {s : Set M} {x : M} :
@@ -185,8 +194,8 @@ theorem contMDiffWithinAt_symm_comp_pullbackChartedSpace_iff (e' : N' ≃ₜ N) 
     (e'.pullbackDiffeomorph I' n).symm.contMDiffWithinAt_diffeomorph_comp_iff
       (I' := I) (f := f) (s := s) (x := x) le_rfl
 
-/-- A map into `N'` is `C^n` at `x` for `e'.pullbackChartedSpace` if and only if `e' ∘ g` is `C^n`
-at `x`. -/
+/-- A map into {lean}`N'` is $`C^n` at {lean}`x` for {lean}`e'.pullbackChartedSpace (H := H')` if
+and only if $`e' \circ g` is $`C^n` at {lean}`x`. -/
 theorem contMDiffAt_pullbackChartedSpace_right_iff (e' : N' ≃ₜ N) {g : M → N'} {x : M} :
     letI := e'.pullbackChartedSpace (H := H')
     ContMDiffAt I I' n g x ↔ ContMDiffAt I I' n (e' ∘ g) x := by
@@ -195,8 +204,8 @@ theorem contMDiffAt_pullbackChartedSpace_right_iff (e' : N' ≃ₜ N) {g : M →
     ((e'.pullbackDiffeomorph I' n).contMDiffAt_diffeomorph_comp_iff
       (I' := I) (f := g) (x := x) le_rfl).symm
 
-/-- Postcomposing a map into `N` with `e'.symm` is `C^n` at `x` for `e'.pullbackChartedSpace` if
-and only if the map is `C^n` at `x`. -/
+/-- Postcomposing a map into {lean}`N` with {lean}`e'.symm` is $`C^n` at {lean}`x` for
+{lean}`e'.pullbackChartedSpace (H := H')` if and only if the map is $`C^n` at {lean}`x`. -/
 @[simp]
 theorem contMDiffAt_symm_comp_pullbackChartedSpace_iff (e' : N' ≃ₜ N) {f : M → N} {x : M} :
     letI := e'.pullbackChartedSpace (H := H')
@@ -206,8 +215,8 @@ theorem contMDiffAt_symm_comp_pullbackChartedSpace_iff (e' : N' ≃ₜ N) {f : M
     (e'.pullbackDiffeomorph I' n).symm.contMDiffAt_diffeomorph_comp_iff
       (I' := I) (f := f) (x := x) le_rfl
 
-/-- A map into `N'` is `C^n` on `s` for `e'.pullbackChartedSpace` if and only if `e' ∘ g` is `C^n`
-on `s`. -/
+/-- A map into {lean}`N'` is $`C^n` on {lean}`s` for {lean}`e'.pullbackChartedSpace (H := H')` if
+and only if $`e' \circ g` is $`C^n` on {lean}`s`. -/
 theorem contMDiffOn_pullbackChartedSpace_right_iff (e' : N' ≃ₜ N) {g : M → N'} {s : Set M} :
     letI := e'.pullbackChartedSpace (H := H')
     ContMDiffOn I I' n g s ↔ ContMDiffOn I I' n (e' ∘ g) s := by
@@ -216,8 +225,8 @@ theorem contMDiffOn_pullbackChartedSpace_right_iff (e' : N' ≃ₜ N) {g : M →
     ((e'.pullbackDiffeomorph I' n).contMDiffOn_diffeomorph_comp_iff
       (I' := I) (f := g) (s := s) le_rfl).symm
 
-/-- Postcomposing a map into `N` with `e'.symm` is `C^n` on `s` for `e'.pullbackChartedSpace` if
-and only if the map is `C^n` on `s`. -/
+/-- Postcomposing a map into {lean}`N` with {lean}`e'.symm` is $`C^n` on {lean}`s` for
+{lean}`e'.pullbackChartedSpace (H := H')` if and only if the map is $`C^n` on {lean}`s`. -/
 @[simp]
 theorem contMDiffOn_symm_comp_pullbackChartedSpace_iff (e' : N' ≃ₜ N) {f : M → N} {s : Set M} :
     letI := e'.pullbackChartedSpace (H := H')
@@ -227,7 +236,8 @@ theorem contMDiffOn_symm_comp_pullbackChartedSpace_iff (e' : N' ≃ₜ N) {f : M
     (e'.pullbackDiffeomorph I' n).symm.contMDiffOn_diffeomorph_comp_iff
       (I' := I) (f := f) (s := s) le_rfl
 
-/-- A map into `N'` is `C^n` for `e'.pullbackChartedSpace` if and only if `e' ∘ g` is `C^n`. -/
+/-- A map into {lean}`N'` is $`C^n` for {lean}`e'.pullbackChartedSpace (H := H')` if and only if
+$`e' \circ g` is $`C^n`. -/
 theorem contMDiff_pullbackChartedSpace_right_iff (e' : N' ≃ₜ N) {g : M → N'} :
     letI := e'.pullbackChartedSpace (H := H')
     ContMDiff I I' n g ↔ ContMDiff I I' n (e' ∘ g) := by
@@ -236,8 +246,8 @@ theorem contMDiff_pullbackChartedSpace_right_iff (e' : N' ≃ₜ N) {g : M → N
     ((e'.pullbackDiffeomorph I' n).contMDiff_diffeomorph_comp_iff
       (I' := I) (f := g) le_rfl).symm
 
-/-- Postcomposing a map into `N` with `e'.symm` is `C^n` for `e'.pullbackChartedSpace` if and only
-if the map is `C^n`. -/
+/-- Postcomposing a map into {lean}`N` with {lean}`e'.symm` is $`C^n` for
+{lean}`e'.pullbackChartedSpace (H := H')` if and only if the map is $`C^n`. -/
 @[simp]
 theorem contMDiff_symm_comp_pullbackChartedSpace_iff (e' : N' ≃ₜ N) {f : M → N} :
     letI := e'.pullbackChartedSpace (H := H')
@@ -249,8 +259,9 @@ theorem contMDiff_symm_comp_pullbackChartedSpace_iff (e' : N' ≃ₜ N) {f : M �
 
 /-! ### Pulling back both source and target atlases -/
 
-/-- A map between spaces carrying pulled-back charted-space structures is `C^n` within `s` at `x`
-if and only if its conjugate `e' ∘ g ∘ e.symm` is `C^n` within `e.symm ⁻¹' s` at `e x`. -/
+/-- A map between spaces carrying pulled-back charted-space structures is $`C^n` within {lean}`s` at
+{lean}`x` if and only if its conjugate {lean}`e' ∘ g ∘ e.symm` is $`C^n` within {lean}`e.symm ⁻¹' s`
+at {lean}`e x`. -/
 theorem contMDiffWithinAt_pullbackChartedSpace_iff (e : M' ≃ₜ M) (e' : N' ≃ₜ N) {g : M' → N'}
     {s : Set M'} {x : M'} :
     letI := e.pullbackChartedSpace (H := H)
@@ -262,8 +273,8 @@ theorem contMDiffWithinAt_pullbackChartedSpace_iff (e : M' ≃ₜ M) (e' : N' �
   exact (e'.contMDiffWithinAt_pullbackChartedSpace_right_iff (I := I)).trans
     (e.contMDiffWithinAt_pullbackChartedSpace_left_iff (I' := I'))
 
-/-- A map between spaces carrying pulled-back charted-space structures is `C^n` at `x` if and only
-if its conjugate `e' ∘ g ∘ e.symm` is `C^n` at `e x`. -/
+/-- A map between spaces carrying pulled-back charted-space structures is $`C^n` at {lean}`x` if and
+only if its conjugate {lean}`e' ∘ g ∘ e.symm` is $`C^n` at {lean}`e x`. -/
 theorem contMDiffAt_pullbackChartedSpace_iff (e : M' ≃ₜ M) (e' : N' ≃ₜ N) {g : M' → N'}
     {x : M'} :
     letI := e.pullbackChartedSpace (H := H)
@@ -274,8 +285,8 @@ theorem contMDiffAt_pullbackChartedSpace_iff (e : M' ≃ₜ M) (e' : N' ≃ₜ N
   exact (e'.contMDiffAt_pullbackChartedSpace_right_iff (I := I)).trans
     (e.contMDiffAt_pullbackChartedSpace_left_iff (I' := I'))
 
-/-- A map between spaces carrying pulled-back charted-space structures is `C^n` on `s` if and only
-if its conjugate `e' ∘ g ∘ e.symm` is `C^n` on `e.symm ⁻¹' s`. -/
+/-- A map between spaces carrying pulled-back charted-space structures is $`C^n` on {lean}`s` if and
+only if its conjugate {lean}`e' ∘ g ∘ e.symm` is $`C^n` on {lean}`e.symm ⁻¹' s`. -/
 theorem contMDiffOn_pullbackChartedSpace_iff (e : M' ≃ₜ M) (e' : N' ≃ₜ N) {g : M' → N'}
     {s : Set M'} :
     letI := e.pullbackChartedSpace (H := H)
@@ -286,8 +297,8 @@ theorem contMDiffOn_pullbackChartedSpace_iff (e : M' ≃ₜ M) (e' : N' ≃ₜ N
   exact (e'.contMDiffOn_pullbackChartedSpace_right_iff (I := I)).trans
     (e.contMDiffOn_pullbackChartedSpace_left_iff (I' := I'))
 
-/-- A map between spaces carrying pulled-back charted-space structures is `C^n` if and only if its
-conjugate `e' ∘ g ∘ e.symm` is `C^n`. -/
+/-- A map between spaces carrying pulled-back charted-space structures is $`C^n` if and only if its
+conjugate {lean}`e' ∘ g ∘ e.symm` is $`C^n`. -/
 theorem contMDiff_pullbackChartedSpace_iff (e : M' ≃ₜ M) (e' : N' ≃ₜ N) {g : M' → N'} :
     letI := e.pullbackChartedSpace (H := H)
     letI := e'.pullbackChartedSpace (H := H')

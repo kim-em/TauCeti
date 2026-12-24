@@ -11,35 +11,42 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Coordinate
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Analytic.Hadamard
 import TauCeti.Geometry.Manifold.ContMDiff.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local coordinates generate the maximal ideal of a holomorphic stalk
 
-Let `X` be a complex manifold modelled on `𝓘(ℂ, E)` and let `e` be a holomorphic chart at `x`.
-Every continuous linear functional `ℓ` on `E` gives a holomorphic coordinate `y ↦ ℓ (e y - e x)`
-centered at `x`, and its germ `e.holomorphicLinearCoordinateGerm he x ℓ hx` lies in the maximal
-ideal of the stalk `𝒪_x`, which is the kernel of evaluation at `x`.
+Let $`X` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)` and let $`e` be a
+holomorphic chart at $`x`. Every continuous linear functional $`\mathcal{l}` on $`E` gives a
+holomorphic coordinate $`y \mapsto \ell(e(y) - e(x))` centered at $`x`, and its germ
+{forward}`OpenPartialHomeomorph.holomorphicLinearCoordinateGerm` of the chart $`e` at $`x` along ℓ
+(with hypotheses he and hx) lies in the maximal ideal of the stalk $`\mathcal{O}_x`, which is the
+kernel of evaluation at $`x`.
 
-When `E` is finite-dimensional, Hadamard's lemma `AnalyticAt.exists_analyticAt_eventually_sub_eq`
-writes every germ vanishing at `x` as `∑ i, zᵢ * qᵢ`, where `zᵢ` are the coordinate germs along
-the coordinate functionals `b.coord i` of a basis `b` of `E`, and the values `qᵢ(x)` are the partial
-derivatives of the germ in the chart. Consequently:
+When $`E` is finite-dimensional, Hadamard's lemma
+{name}`AnalyticAt.exists_analyticAt_eventually_sub_eq` writes every germ vanishing at $`x` as
+$`\sum_i z_i q_i`, where $`z_i` are the coordinate germs along the coordinate functionals
+$`b_i^*` ({name}`Module.Basis.coord`) of a basis $`b` of $`E`, and the values $`q_i(x)` are
+the partial derivatives of the germ in the chart. Consequently:
 
-* the coordinate germs `z₁, …, zₙ` of any chart and any basis generate the maximal ideal of the
-  holomorphic stalk (`OpenPartialHomeomorph.ker_eval_eq_span_holomorphicLinearCoordinateGerm`);
-* a germ lies in the square of the maximal ideal exactly when it vanishes at `x` together with its
-  derivative read in the chart (`OpenPartialHomeomorph.mem_ker_eval_sq_iff`).
+* the coordinate germs $`z_1, \ldots, z_n` of any chart and any basis generate the maximal ideal of
+  the holomorphic stalk
+  ({forward}`OpenPartialHomeomorph.ker_eval_eq_span_holomorphicLinearCoordinateGerm`);
+* a germ lies in the square of the maximal ideal exactly when it vanishes at $`x` together with its
+  derivative read in the chart ({forward}`OpenPartialHomeomorph.mem_ker_eval_sq_iff`).
 
 The first statement is the several-variable analogue of the one-variable
-`OpenPartialHomeomorph.ker_eval_eq_span_holomorphicCoordinateGerm` for complex curves. Together,
-the two statements say that `n = dim E` coordinate germs generate the maximal ideal `𝔪` of the
-analytic local ring, and that a germ in `𝔪` is determined modulo `𝔪²` by its derivative at `x`
-read in the chart.
+{name}`OpenPartialHomeomorph.ker_eval_eq_span_holomorphicCoordinateGerm` for complex curves.
+Together, the two statements say that $`n = \dim E` coordinate germs generate the maximal ideal
+$`\mathfrak{m}` of the analytic local ring, and that a germ in $`\mathfrak{m}` is determined modulo
+$`\mathfrak{m}^2` by its derivative at $`x` read in the chart.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II.
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II.
 -/
 
 public noncomputable section
@@ -56,8 +63,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-! ### Linear coordinates of a chart -/
 
-/-- The coordinate of the chart `e` along a continuous linear functional `ℓ`, translated by `z`,
-as a holomorphic section on the chart source: `y ↦ ℓ (e y - z)`. -/
+/-- The coordinate of the chart {lean}`e` along a continuous linear functional {lean}`ℓ`, translated
+by {lean}`z`, as a holomorphic section on the chart source: {lean}`fun y ↦ ℓ (e y - z)`. -/
 def holomorphicLinearCoordinateSection (ℓ : StrongDual ℂ E) (z : E) :
     (holomorphicStructureSheaf 𝓘(ℂ, E) X).obj.obj (op ⟨e.source, e.open_source⟩) :=
   ofContMDiff (fun y ↦ ℓ (e y - z)) fun y ↦
@@ -65,7 +72,7 @@ def holomorphicLinearCoordinateSection (ℓ : StrongDual ℂ E) (z : E) :
       (e.open_source.mem_nhds y.property)).comp y contMDiff_subtypeVal.contMDiffAt).sub
         contMDiffAt_const)
 
-/-- The translated linear coordinate section evaluates at `y` to `ℓ (e y - z)`. -/
+/-- The translated linear coordinate section evaluates at {lean}`y` to {lean}`ℓ (e y - z)`. -/
 -- Index on evaluation rather than the unexposed section carrier and its dependent open set.
 @[simp]
 theorem holomorphicLinearCoordinateSection_apply (ℓ : StrongDual ℂ E) (z : E)
@@ -75,7 +82,8 @@ theorem holomorphicLinearCoordinateSection_apply (ℓ : StrongDual ℂ E) (z : E
   rw [holomorphicLinearCoordinateSection]
   exact ofContMDiff_apply (U := ⟨e.source, e.open_source⟩) _ _ y)
 
-/-- The germ at `x` of the centered linear coordinate `y ↦ ℓ (e y - e x)` of the chart `e`. -/
+/-- The germ at {lean}`x` of the centered linear coordinate $`y \mapsto \ell(e(y) - e(x))` of the
+chart {lean}`e`. -/
 def holomorphicLinearCoordinateGerm (ℓ : StrongDual ℂ E) (hx : x ∈ e.source) :
     (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x :=
   (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.germ ⟨e.source, e.open_source⟩ x hx
@@ -87,7 +95,8 @@ theorem holomorphicLinearCoordinateGerm_def (ℓ : StrongDual ℂ E) (hx : x ∈
       (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.germ ⟨e.source, e.open_source⟩ x hx
         (holomorphicLinearCoordinateSection e he ℓ (e x)) := (rfl)
 
-/-- As a germ of functions, the centered linear coordinate germ is `y ↦ ℓ (e y - e x)`. -/
+/-- As a germ of functions, the centered linear coordinate germ is $`y \mapsto \ell(e(y) - e(x))`.
+-/
 @[simp]
 theorem toFilterGerm_holomorphicLinearCoordinateGerm (ℓ : StrongDual ℂ E) (hx : x ∈ e.source)
     {l : Filter X} (hl : l ≤ 𝓝 x) :
@@ -115,8 +124,8 @@ theorem eval_holomorphicLinearCoordinateGerm (ℓ : StrongDual ℂ E) (hx : x �
 variable {x}
 
 include he in
-/-- Every representative of a holomorphic germ at `x` is analytic at `e x` when read in the
-chart `e`. -/
+/-- Every representative of a holomorphic germ at {lean}`x` is analytic at {lean}`e x` when read in
+the chart {lean}`e`. -/
 theorem analyticAt_comp_symm_of_toFilterGerm_eq (hx : x ∈ e.source)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x} {φ : X → ℂ}
     (hφ : toFilterGerm 𝓘(ℂ, E) X x (𝓝 x) le_rfl s = φ) :
@@ -125,8 +134,8 @@ theorem analyticAt_comp_symm_of_toFilterGerm_eq (hx : x ∈ e.source)
     he hx
 
 include he in
-/-- Every representative of a germ in the square of the ideal of germs vanishing at `x` has
-vanishing derivative at `x`, read in the chart `e`. -/
+/-- Every representative of a germ in the square of the ideal of germs vanishing at {lean}`x` has
+vanishing derivative at {lean}`x`, read in the chart {lean}`e`. -/
 private theorem hasFDerivAt_comp_symm_of_mem_ker_eval_sq (hx : x ∈ e.source)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x}
     (hs : s ∈ RingHom.ker (eval 𝓘(ℂ, E) X x) ^ 2) {φ : X → ℂ}
@@ -160,10 +169,11 @@ private theorem hasFDerivAt_comp_symm_of_mem_ker_eval_sq (hx : x ∈ e.source)
 
 variable [FiniteDimensional ℂ E] {ι : Type*} (b : Module.Basis ι ℂ E)
 
-/-- **Hadamard's lemma for holomorphic germs.** A holomorphic germ vanishing at `x` is a
-combination `∑ i, zᵢ * qᵢ` of the centered coordinate germs `zᵢ` along the coordinate functionals
-of a basis `b`, whose coefficients `qᵢ` take at `x` the values of the partial derivatives
-`∂φ/∂zᵢ` of any representative `φ`, read in the chart `e`. -/
+/-- *Hadamard's lemma for holomorphic germs.* A holomorphic germ vanishing at {lean}`x` is a
+combination $`\sum_i z_i q_i` of the centered coordinate germs $`z_i` along the coordinate
+functionals of a basis {lean}`b`, whose coefficients $`q_i` take at {lean}`x` the values of the
+partial derivatives $`\partial\varphi/\partial z_i` of any representative {lean}`φ`, read in the
+chart {lean}`e`. -/
 theorem exists_eq_sum_holomorphicLinearCoordinateGerm_mul [Fintype ι] (hx : x ∈ e.source)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x} (hs : eval 𝓘(ℂ, E) X x s = 0)
     {φ : X → ℂ} (hφ : toFilterGerm 𝓘(ℂ, E) X x (𝓝 x) le_rfl s = φ) :
@@ -200,9 +210,11 @@ theorem exists_eq_sum_holomorphicLinearCoordinateGerm_mul [Fintype ι] (hx : x �
 
 /-! ### The maximal ideal and its square -/
 
-/-- **Local coordinates generate the maximal ideal.** The germs at `x` of the centered
-coordinates `y ↦ b.coord i (e y - e x)` of a holomorphic chart, for a basis `b` of the
-finite-dimensional model `E`, generate the ideal of holomorphic germs vanishing at `x`. -/
+/-- *Local coordinates generate the maximal ideal.* The germs at {lean}`x` of the centered
+coordinates {lean}`fun (i : ι) (y : X) ↦ b.coord i (e y - e x)` of a holomorphic chart, for a basis
+{lean}`b` of the finite-dimensional model {lean}`E`, generate the ideal of holomorphic germs
+vanishing at {lean}`x`.
+-/
 theorem ker_eval_eq_span_holomorphicLinearCoordinateGerm (hx : x ∈ e.source) :
     RingHom.ker (eval 𝓘(ℂ, E) X x) = Ideal.span (range fun i ↦
       holomorphicLinearCoordinateGerm e he x (LinearMap.toContinuousLinearMap (b.coord i)) hx) := by
@@ -215,9 +227,9 @@ theorem ker_eval_eq_span_holomorphicLinearCoordinateGerm (hx : x ∈ e.source) :
     exists_eq_sum_holomorphicLinearCoordinateGerm_mul e he b hx (RingHom.mem_ker.1 hs) (hφ _ _)
   exact sum_mem fun i _ ↦ Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨i, rfl⟩)
 
-/-- The ideal of holomorphic germs vanishing at `x` is generated by the centered linear
-coordinate germs `y ↦ ℓ (e y - e x)` of a holomorphic chart, over all continuous linear
-functionals `ℓ` on the finite-dimensional model `E`. -/
+/-- The ideal of holomorphic germs vanishing at {lean}`x` is generated by the centered linear
+coordinate germs $`y \mapsto \ell(e(y) - e(x))` of a holomorphic chart, over all continuous linear
+functionals $`\mathcal{l}` on the finite-dimensional model {lean}`E`. -/
 theorem ker_eval_eq_span_range_holomorphicLinearCoordinateGerm (hx : x ∈ e.source) :
     RingHom.ker (eval 𝓘(ℂ, E) X x) =
       Ideal.span (range fun ℓ ↦ holomorphicLinearCoordinateGerm e he x ℓ hx) := by
@@ -227,9 +239,9 @@ theorem ker_eval_eq_span_range_holomorphicLinearCoordinateGerm (hx : x ∈ e.sou
   exact Ideal.span_mono <| range_subset_iff.2 fun i ↦ ⟨_, rfl⟩
 
 include he in
-/-- **The square of the maximal ideal.** A holomorphic germ lies in the square of the ideal of
-germs vanishing at `x` exactly when any of its representatives `φ` vanishes at `x` together with
-its derivative read in a holomorphic chart `e`. -/
+/-- *The square of the maximal ideal.* A holomorphic germ lies in the square of the ideal of germs
+vanishing at {lean}`x` exactly when any of its representatives {lean}`φ` vanishes at {lean}`x`
+together with its derivative read in a holomorphic chart {lean}`e`. -/
 theorem mem_ker_eval_sq_iff (hx : x ∈ e.source)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x} {φ : X → ℂ}
     (hφ : toFilterGerm 𝓘(ℂ, E) X x (𝓝 x) le_rfl s = φ) :

@@ -10,74 +10,86 @@ public import TauCeti.Geometry.Manifold.Boundary.Orientation
 public import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent, inward and outward directions at the boundary
 
-Let `M` be a `C¹` manifold with boundary modelled on the Euclidean half-space `𝓡∂ (n + 1)`, and
-let `q ∈ ∂M`. The tangent space of the boundary at `q`, `boundaryTangentSpace q`, is the subspace
-`T_q∂M` of `T_qM` given by the range of the differential of the inclusion `ι : ∂M → M`, for Tau
-Ceti's boundary manifold structure (`TauCeti.boundaryChartedSpace`).
+Let $`M` be a $`C^1` manifold with boundary modelled on the Euclidean half-space
+$`\mathcal{R}\partial (n + 1)`, and let $`q \in \partial M`. The tangent space of the boundary at
+$`q`, {forward}`TauCeti.boundaryTangentSpace` of $`q`, is the subspace $`T_q\partial M` of $`T_qM`
+given by the range of the differential of the inclusion $`\iota : \partial M \to M`, for Tau Ceti's
+boundary manifold structure ({name}`TauCeti.boundaryChartedSpace`).
 
-Mathlib's half-space constrains the coordinate `x⁰`. In the preferred chart at `q`, `dι_q` is the
-zero-insertion map, so `T_q∂M` is the coordinate hyperplane `{v⁰ = 0}`. More intrinsically,
-`T_q∂M` is the kernel of the differential at `q` of the normal coordinate `x⁰` of every chart of the
-maximal atlas around `q`. Each tangent vector at `q` is then exactly one of: outward
-(`TauCeti.IsOutwardPointing`, `v⁰ < 0`), tangent (`v ∈ T_q∂M`), or inward (`-v` outward,
-`v⁰ > 0`), and none of these classes depends on the chart. The inward and the outward vectors
-(open half-spaces by `Boundary/Orientation.lean`) have common frontier `T_q∂M`.
+Mathlib's half-space constrains the coordinate $`x^0`. In the preferred chart at $`q`, $`d\iota_q`
+is the zero-insertion map, so $`T_q\partial M` is the coordinate hyperplane $`\{v^0 = 0\}`. More
+intrinsically, $`T_q\partial M` is the kernel of the differential at $`q` of the normal coordinate
+$`x^0` of every chart of the maximal atlas around $`q`. Each tangent vector at $`q` is then exactly
+one of: outward ({name}`TauCeti.IsOutwardPointing`, $`v^0 < 0`), tangent ($`v \in T_q\partial M`),
+or inward ($`-v` outward, $`v^0 > 0`), and none of these classes depends on the chart. The inward
+and the outward vectors (open half-spaces by
+{module}`TauCeti.Geometry.Manifold.Boundary.Orientation`) have common frontier $`T_q\partial M`.
 
-The velocity at `t` of a curve `c` on `ℝ` with `c t ∈ ∂M` is tangent to the boundary, and the
-one-sided velocity of a curve starting at a boundary point is not outward
-(`TauCeti.not_isOutwardPointing_curveVelocityWithin_Ici`, in `Boundary/Orientation.lean`). A
-diffeomorphism of class `C^k`, `k ≠ 0`, carries `T_q∂M` onto the tangent space of the boundary at
-the image point.
+The velocity at $`t` of a curve $`c` on $`\mathbb{R}` with $`c t \in \partial M` is tangent to the
+boundary, and the one-sided velocity of a curve starting at a boundary point is not outward
+({name}`TauCeti.not_isOutwardPointing_curveVelocityWithin_Ici`, in
+{module}`TauCeti.Geometry.Manifold.Boundary.Orientation`). A diffeomorphism of class $`C^k`,
+$`k \ne 0`, carries $`T_q\partial M` onto the tangent space of the boundary at the image point.
 
 ## Main declarations
 
-* `TauCeti.boundaryTangentSpace`: the tangent space `T_q∂M ⊆ T_qM` of the boundary.
-* `TauCeti.boundaryTangentSpace_eq_euclideanHalfSpaceBoundary`: in the preferred chart it is the
-  coordinate hyperplane; `TauCeti.finrank_boundaryTangentSpace`: it has dimension `n`, the
-  differential of the inclusion being injective (`TauCeti.injective_mfderiv_subtypeVal_boundary`).
-* `TauCeti.boundaryTangentEquiv`: the differential of the inclusion, as a linear isomorphism from
-  the tangent space of the boundary manifold onto `T_q∂M`.
-* `TauCeti.boundaryTangentSpace_eq_ker_of_mem_maximalAtlas`: it is the kernel of the differential
-  of the normal coordinate of any chart of the maximal atlas.
-* `TauCeti.mem_boundaryTangentSpace_iff_proj`: `v ∈ T_q∂M` exactly when its normal coordinate in
-  the preferred chart vanishes; `TauCeti.mem_boundaryTangentSpace_iff_tangentCoordChange`: the
-  same in any preferred chart.
-* `TauCeti.exists_mdifferentiableAt_extension_mem_boundaryTangentSpace`: a tangent vector of the
-  boundary extends to a vector field differentiable at the point and tangent to the boundary
+* {forward}`TauCeti.boundaryTangentSpace`: the tangent space $`T_q\partial M \subseteq T_qM` of the
+  boundary.
+* {forward}`TauCeti.boundaryTangentSpace_eq_euclideanHalfSpaceBoundary`: in the preferred chart it
+  is the coordinate hyperplane; {forward}`TauCeti.finrank_boundaryTangentSpace`: it has dimension
+  $`n`, the differential of the inclusion being injective
+  ({forward}`TauCeti.injective_mfderiv_subtypeVal_boundary`).
+* {forward}`TauCeti.boundaryTangentEquiv`: the differential of the inclusion, as a linear
+  isomorphism from the tangent space of the boundary manifold onto $`T_q\partial M`.
+* {forward}`TauCeti.boundaryTangentSpace_eq_ker_of_mem_maximalAtlas`: it is the kernel of the
+  differential of the normal coordinate of any chart of the maximal atlas.
+* {forward}`TauCeti.mem_boundaryTangentSpace_iff_proj`: $`v \in T_q\partial M` exactly when its
+  normal coordinate in the preferred chart vanishes;
+  {forward}`TauCeti.mem_boundaryTangentSpace_iff_tangentCoordChange`: the same in any preferred
+  chart.
+* {forward}`TauCeti.exists_mdifferentiableAt_extension_mem_boundaryTangentSpace`: a tangent vector
+  of the boundary extends to a vector field differentiable at the point and tangent to the boundary
   along it.
-* `TauCeti.isOutwardPointing_or_mem_boundaryTangentSpace_or_isOutwardPointing_neg`, with
-  `TauCeti.IsOutwardPointing.notMem_boundaryTangentSpace` and
-  `TauCeti.IsOutwardPointing.not_isOutwardPointing_neg` (in `Boundary/Orientation.lean`): the
-  trichotomy, restated as
-  `TauCeti.mem_boundaryTangentSpace_iff_not_isOutwardPointing_and_not_isOutwardPointing_neg`.
-* `TauCeti.frontier_setOf_isOutwardPointing`, `TauCeti.frontier_setOf_isOutwardPointing_neg`:
-  the outward and inward half-spaces have frontier `T_q∂M`.
-* `TauCeti.mvfderiv_eq_zero_iff_mem_boundaryTangentSpace_of_isLocalMin`: a function with a local
-  minimum and nonzero differential at `q` has differential vanishing exactly on `T_q∂M`.
-* `TauCeti.curveVelocity_mem_boundaryTangentSpace`: velocities of curves through the boundary.
-* `TauCeti.BoundaryTangentCorr`: tangent vectors of the boundaries corresponding under a map,
-  `dι' u' = df (dι u)`; they vanish together when `df` is injective
-  (`TauCeti.BoundaryTangentCorr.eq_zero_iff`).
-* `TauCeti.map_mfderiv_boundaryTangentSpace`: naturality under diffeomorphisms.
-* `TauCeti.exists_boundaryTangentCorr`, `TauCeti.exists_boundaryTangentCorr_symm`: under a
-  diffeomorphism, every tangent vector of either boundary has a corresponding one, and
-  `TauCeti.boundaryTangentMap`: the correspondence is a linear isomorphism `T_q∂M ≃ T_{Φ q}∂M'`
-  (`TauCeti.boundaryTangentCorr_iff_eq_boundaryTangentMap`).
-* `TauCeti.mfderiv_mem_boundaryTangentSpace_iff`,
-  `TauCeti.eventually_mpullback_mem_boundaryTangentSpace`: a diffeomorphism sends `v` into
-  `T_{Φ q}∂M'` exactly when `v ∈ T_q∂M`, so pullbacks of fields tangent to `∂M'` are tangent to
-  `∂M`.
+* {forward}`TauCeti.isOutwardPointing_or_mem_boundaryTangentSpace_or_isOutwardPointing_neg`, with
+  {forward}`TauCeti.IsOutwardPointing.notMem_boundaryTangentSpace` and
+  {name}`TauCeti.IsOutwardPointing.not_isOutwardPointing_neg` (in
+  {module}`TauCeti.Geometry.Manifold.Boundary.Orientation`): the trichotomy, restated as
+  {forward}`TauCeti.mem_boundaryTangentSpace_iff_not_isOutwardPointing_and_not_isOutwardPointing_neg`.
+* {forward}`TauCeti.frontier_setOf_isOutwardPointing`,
+  {forward}`TauCeti.frontier_setOf_isOutwardPointing_neg`: the outward and inward half-spaces have
+  frontier $`T_q\partial M`.
+* {forward}`TauCeti.mvfderiv_eq_zero_iff_mem_boundaryTangentSpace_of_isLocalMin`: a function with a
+  local minimum and nonzero differential at $`q` has differential vanishing exactly on
+  $`T_q\partial M`.
+* {forward}`TauCeti.curveVelocity_mem_boundaryTangentSpace`: velocities of curves through the
+  boundary.
+* {forward}`TauCeti.BoundaryTangentCorr`: tangent vectors of the boundaries corresponding under a
+  map, $`d\iota'(u') = df(d\iota(u))`; they vanish together when $`df` is injective
+  ({forward}`TauCeti.BoundaryTangentCorr.eq_zero_iff`).
+* {forward}`TauCeti.map_mfderiv_boundaryTangentSpace`: naturality under diffeomorphisms.
+* {forward}`TauCeti.exists_boundaryTangentCorr`, {forward}`TauCeti.exists_boundaryTangentCorr_symm`:
+  under a diffeomorphism, every tangent vector of either boundary has a corresponding one, and
+  {forward}`TauCeti.boundaryTangentMap`: the correspondence is a linear isomorphism
+  $`T_q\partial M \simeq T_{\Phi q}\partial M'`
+  ({forward}`TauCeti.boundaryTangentCorr_iff_eq_boundaryTangentMap`).
+* {forward}`TauCeti.mfderiv_mem_boundaryTangentSpace_iff`,
+  {forward}`TauCeti.eventually_mpullback_mem_boundaryTangentSpace`: a diffeomorphism sends $`v` into
+  $`T_{\Phi q}\partial M'` exactly when $`v \in T_q\partial M`, so pullbacks of fields tangent to
+  $`\partial M'` are tangent to $`\partial M`.
 
 ## References
 
 * G. P. Paternain, M. Salo, G. Uhlmann, *Geometric Inverse Problems, with Emphasis on Two
   Dimensions*, Cambridge University Press (2023), Chapter 3 (inward, outward and tangent unit
   vectors at the boundary).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), Chapter 5 (inward- and outward-pointing vectors).
 -/
 
@@ -98,23 +110,23 @@ local instance instIsManifoldBoundaryTangentSpace [IsManifold (𝓡∂ (n + 1)) 
     IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 ((𝓡∂ (n + 1)).boundary M) :=
   isManifold_boundary M
 
-/-- The tangent space `T_q∂M` of the boundary at `q ∈ ∂M`, as a subspace of `T_qM`: the range of
-the differential of the inclusion `∂M → M`, for Tau Ceti's manifold structure on the boundary. It
-is the hyperplane of vectors with vanishing normal coordinate
-(`TauCeti.boundaryTangentSpace_eq_ker_of_mem_maximalAtlas`). -/
+/-- The tangent space $`T_q\partial M` of the boundary at $`q \in \partial M`, as a subspace of
+$`T_qM`: the range of the differential of the inclusion $`\partial M \to M`, for Tau Ceti's manifold
+structure on the boundary. It is the hyperplane of vectors with vanishing normal coordinate
+({forward}`TauCeti.boundaryTangentSpace_eq_ker_of_mem_maximalAtlas`). -/
 def boundaryTangentSpace (q : (𝓡∂ (n + 1)).boundary M) :
     Submodule ℝ (TangentSpace (𝓡∂ (n + 1)) (q : M)) :=
   LinearMap.range (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ (n + 1))
     (Subtype.val : (𝓡∂ (n + 1)).boundary M → M) q).toLinearMap
 
-/-- The defining formula of `boundaryTangentSpace`. -/
+/-- The defining formula of {name}`boundaryTangentSpace`. -/
 theorem boundaryTangentSpace_def (q : (𝓡∂ (n + 1)).boundary M) :
     boundaryTangentSpace q = LinearMap.range (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (𝓡∂ (n + 1)) (Subtype.val : (𝓡∂ (n + 1)).boundary M → M) q).toLinearMap :=
   (rfl)
 
 /-- In the preferred chart, the tangent space of the boundary is the coordinate hyperplane
-`{v⁰ = 0}`: the differential of the inclusion is the zero-insertion map. -/
+$`\{v^0 = 0\}`: the differential of the inclusion is the zero-insertion map. -/
 theorem boundaryTangentSpace_eq_euclideanHalfSpaceBoundary (q : (𝓡∂ (n + 1)).boundary M) :
     boundaryTangentSpace q = euclideanHalfSpaceBoundary n := by
   rw [boundaryTangentSpace_def, mfderiv_subtypeVal_boundary]
@@ -138,7 +150,7 @@ theorem injective_mfderiv_subtypeVal_boundary (q : (𝓡∂ (n + 1)).boundary M)
   rw [mfderiv_subtypeVal_boundary]
   exact euclideanHalfSpaceBoundaryParam_injective n
 
-/-- The tangent space of the boundary has dimension `n`, one less than that of `M`. -/
+/-- The tangent space of the boundary has dimension {lean}`n`, one less than that of {lean}`M`. -/
 @[simp]
 theorem finrank_boundaryTangentSpace (q : (𝓡∂ (n + 1)).boundary M) :
     Module.finrank ℝ (boundaryTangentSpace q) = n := by
@@ -146,14 +158,15 @@ theorem finrank_boundaryTangentSpace (q : (𝓡∂ (n + 1)).boundary M) :
     LinearMap.finrank_range_of_inj (injective_mfderiv_subtypeVal_boundary q)]
   exact finrank_euclideanSpace_fin
 
-/-- The differential `dι_q` of the boundary inclusion, as a linear isomorphism from the tangent
-space of the boundary manifold onto the tangent space `T_q∂M ⊆ T_qM` of the boundary. -/
+/-- The differential $`d\iota_q` of the boundary inclusion, as a linear isomorphism from the tangent
+space of the boundary manifold onto the tangent space $`T_q\partial M \subseteq T_qM` of the
+boundary. -/
 def boundaryTangentEquiv (q : (𝓡∂ (n + 1)).boundary M) :
     TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q ≃ₗ[ℝ] boundaryTangentSpace q :=
   (LinearEquiv.ofInjective _ (injective_mfderiv_subtypeVal_boundary q)).trans
     (LinearEquiv.ofEq _ _ (boundaryTangentSpace_def q).symm)
 
-/-- The isomorphism `TauCeti.boundaryTangentEquiv` is the differential of the inclusion. -/
+/-- The isomorphism {name}`TauCeti.boundaryTangentEquiv` is the differential of the inclusion. -/
 @[simp]
 theorem coe_boundaryTangentEquiv_apply (q : (𝓡∂ (n + 1)).boundary M)
     (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -162,9 +175,9 @@ theorem coe_boundaryTangentEquiv_apply (q : (𝓡∂ (n + 1)).boundary M)
         (Subtype.val : (𝓡∂ (n + 1)).boundary M → M) q u :=
   (rfl)
 
-/-- The tangent space of the boundary at `q` is the kernel of the differential at `q` of the normal
-coordinate `x⁰` of any chart of the maximal atlas around `q`. In particular it is a hyperplane of
-`T_qM`. -/
+/-- The tangent space of the boundary at {lean}`q` is the kernel of the differential at {lean}`q` of
+the normal coordinate $`x^0` of any chart of the maximal atlas around {lean}`q`. In particular it is
+a hyperplane of $`T_qM`. -/
 theorem boundaryTangentSpace_eq_ker_of_mem_maximalAtlas [IsManifold (𝓡∂ (n + 1)) 1 M]
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))}
     (he : e ∈ IsManifold.maximalAtlas (𝓡∂ (n + 1)) 1 M) {q : (𝓡∂ (n + 1)).boundary M}
@@ -239,9 +252,9 @@ theorem mem_boundaryTangentSpace_iff_tangentCoordChange [IsManifold (𝓡∂ (n 
   rw [mem_boundaryTangentSpace_iff_proj, hnormal v, mul_eq_zero, or_iff_right ha.ne']
   rfl
 
-/-- A tangent vector of the boundary at `q` extends to a vector field differentiable at `q` and
-tangent to the boundary at the boundary points near `q`: the field with constant coordinates in
-the preferred chart at `q`. -/
+/-- A tangent vector of the boundary at {lean}`q` extends to a vector field differentiable at
+{lean}`q` and tangent to the boundary at the boundary points near {lean}`q`: the field with constant
+coordinates in the preferred chart at {lean}`q`. -/
 theorem exists_mdifferentiableAt_extension_mem_boundaryTangentSpace
     [IsManifold (𝓡∂ (n + 1)) 2 M] (q : (𝓡∂ (n + 1)).boundary M)
     (w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -266,10 +279,10 @@ theorem exists_mdifferentiableAt_extension_mem_boundaryTangentSpace
   rw [hv] at hext
   exact hext
 
-/-- **Trichotomy.** A tangent vector at a boundary point is outward, tangent to the boundary, or
+/-- *Trichotomy.* A tangent vector at a boundary point is outward, tangent to the boundary, or
 inward (its negative is outward). The three cases are mutually exclusive
-(`TauCeti.IsOutwardPointing.notMem_boundaryTangentSpace`,
-`TauCeti.IsOutwardPointing.not_isOutwardPointing_neg`). -/
+({forward}`TauCeti.IsOutwardPointing.notMem_boundaryTangentSpace`,
+{name}`TauCeti.IsOutwardPointing.not_isOutwardPointing_neg`). -/
 theorem isOutwardPointing_or_mem_boundaryTangentSpace_or_isOutwardPointing_neg
     (q : (𝓡∂ (n + 1)).boundary M) (v : TangentSpace (𝓡∂ (n + 1)) (q : M)) :
     IsOutwardPointing (q : M) v ∨ v ∈ boundaryTangentSpace q ∨ IsOutwardPointing (q : M) (-v) := by
@@ -297,8 +310,8 @@ theorem mem_boundaryTangentSpace_iff_not_isOutwardPointing_and_not_isOutwardPoin
   exact ((isOutwardPointing_or_mem_boundaryTangentSpace_or_isOutwardPointing_neg q v).resolve_left
     h₁).resolve_right h₂
 
-/-- Adding a boundary tangent vector preserves `IsOutwardPointing`, since boundary tangent vectors
-have zero constrained coordinate. -/
+/-- Adding a boundary tangent vector preserves {name}`IsOutwardPointing`, since boundary tangent
+vectors have zero constrained coordinate. -/
 theorem isOutwardPointing_add_mfderiv_subtypeVal_boundary [IsManifold (𝓡∂ (n + 1)) 1 M]
     (x : (𝓡∂ (n + 1)).boundary M)
     (v : TangentSpace (𝓡∂ (n + 1)) (x : M)) (w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :
@@ -347,7 +360,7 @@ theorem frontier_setOf_isOutwardPointing_neg (q : (𝓡∂ (n + 1)).boundary M) 
   ext v
   exact mem_boundaryTangentSpace_iff_proj.symm
 
-/-- A function with a local minimum and nonzero differential at a boundary point `q` has
+/-- A function with a local minimum and nonzero differential at a boundary point {lean}`q` has
 differential vanishing exactly on the tangent space of the boundary. -/
 theorem mvfderiv_eq_zero_iff_mem_boundaryTangentSpace_of_isLocalMin {f : M → ℝ}
     {q : (𝓡∂ (n + 1)).boundary M} (hmin : IsLocalMin f q)
@@ -358,8 +371,8 @@ theorem mvfderiv_eq_zero_iff_mem_boundaryTangentSpace_of_isLocalMin {f : M → �
     isOutwardPointing_neg_iff_mvfderiv_pos_of_isLocalMin q.property hmin hne, not_lt, not_lt]
   exact ⟨fun h ↦ ⟨h.ge, h.le⟩, fun h ↦ le_antisymm h.2 h.1⟩
 
-/-- The velocity at `t` of a curve `c` with `c t ∈ ∂M` is tangent to the boundary. (Without
-differentiability the velocity is `0` by convention.) -/
+/-- The velocity at {lean}`t` of a curve {lean}`c` with $`c t \in \partial M` is tangent to the
+boundary. (Without differentiability the velocity is $`0` by convention.) -/
 theorem curveVelocity_mem_boundaryTangentSpace (c : ℝ → M) {t : ℝ}
     (hq : c t ∈ (𝓡∂ (n + 1)).boundary M) :
     Manifold.curveVelocity (𝓡∂ (n + 1)) c t ∈ boundaryTangentSpace ⟨c t, hq⟩ := by
@@ -382,9 +395,9 @@ section Correspondence
 
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace (EuclideanHalfSpace (n + 1)) M']
 
-/-- Tangent vectors `u ∈ T_q∂M` and `u' ∈ T_{q'}∂M'` of the boundaries **correspond** under a map
-`f : M → M'` when `dι' u' = df (dι u)`, for the boundary inclusions `ι : ∂M → M` and
-`ι' : ∂M' → M'`. -/
+/-- Tangent vectors $`u \in T_q\partial M` and $`u' \in T_{q'}\partial M'` of the boundaries
+*correspond* under a map $`f : M \to M'` when $`d\iota'(u') = df(d\iota(u))`, for the boundary
+inclusions $`\iota : \partial M \to M` and $`\iota' : \partial M' \to M'`. -/
 abbrev BoundaryTangentCorr (f : M → M') (q : (𝓡∂ (n + 1)).boundary M)
     (q' : (𝓡∂ (n + 1)).boundary M') (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q)
     (u' : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q') : Prop :=
@@ -415,9 +428,10 @@ local instance instIsManifoldBoundaryTangentSpaceNaturality :
     IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 ((𝓡∂ (n + 1)).boundary M') :=
   isManifold_boundary M'
 
-/-- **Naturality.** A diffeomorphism `Φ` of manifolds with boundary, of class `C^k` with `k ≠ 0`,
-maps `∂M` onto `∂M'` (Mathlib's `Diffeomorph.image_boundary`), and its differential at `q ∈ ∂M`
-carries `T_q∂M` onto `T_{Φ q}∂M'`. -/
+/-- *Naturality.* A diffeomorphism {lean}`Φ` of manifolds with boundary, of class $`C^k` with
+$`k \ne 0`, maps $`\partial M` onto $`\partial M'` (Mathlib's {name}`Diffeomorph.image_boundary`),
+and its differential at $`q \in \partial M` carries $`T_q\partial M` onto $`T_{\Phi q}\partial M'`.
+-/
 theorem map_mfderiv_boundaryTangentSpace {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') (q : (𝓡∂ (n + 1)).boundary M) :
     (boundaryTangentSpace q).map (mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) Φ q).toLinearMap =
@@ -448,8 +462,9 @@ theorem map_mfderiv_boundaryTangentSpace {k : WithTop ℕ∞} (hk : k ≠ 0)
   rw [← (Submodule.equivMapOfInjective _ hinj _).finrank_eq, finrank_boundaryTangentSpace]
   exact (finrank_boundaryTangentSpace _).symm
 
-/-- The differential at `q ∈ ∂M` of a diffeomorphism `Φ` of manifolds with boundary, of class
-`C^k` with `k ≠ 0`, sends `v ∈ T_q M` into `T_{Φ q}∂M'` exactly when `v ∈ T_q∂M`. -/
+/-- The differential at $`q \in \partial M` of a diffeomorphism {lean}`Φ` of manifolds with
+boundary, of class $`C^k` with $`k \ne 0`, sends $`v \in T_q M` into $`T_{\Phi q}\partial M'`
+exactly when $`v \in T_q\partial M`. -/
 theorem mfderiv_mem_boundaryTangentSpace_iff {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') (q : (𝓡∂ (n + 1)).boundary M)
     {v : TangentSpace (𝓡∂ (n + 1)) (q : M)} :
@@ -461,8 +476,9 @@ theorem mfderiv_mem_boundaryTangentSpace_iff {k : WithTop ℕ∞} (hk : k ≠ 0)
   refine ⟨fun ⟨u, hu, huv⟩ ↦ ?_, fun hv ↦ ⟨v, hv, rfl⟩⟩
   rwa [← (Φ.isInvertible_mfderiv hk).injective huv]
 
-/-- The pullback along a diffeomorphism `Φ` of manifolds with boundary, of class `C^k` with
-`k ≠ 0`, of a vector field tangent to `∂M'` near `Φ q` is tangent to `∂M` near `q`. -/
+/-- The pullback along a diffeomorphism {lean}`Φ` of manifolds with boundary, of class $`C^k` with
+$`k \ne 0`, of a vector field tangent to $`\partial M'` near {lean}`Φ q` is tangent to $`\partial M`
+near {lean}`q`. -/
 theorem eventually_mpullback_mem_boundaryTangentSpace {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') {q : (𝓡∂ (n + 1)).boundary M}
     {V : (y : M') → TangentSpace (𝓡∂ (n + 1)) y}
@@ -478,8 +494,9 @@ theorem eventually_mpullback_mem_boundaryTangentSpace {k : WithTop ℕ∞} (hk :
   rwa [← mfderiv_mem_boundaryTangentSpace_iff hk Φ p, VectorField.mpullback_apply,
     (Φ.isInvertible_mfderiv hk).self_apply_inverse]
 
-/-- Under a diffeomorphism `Φ` of manifolds with boundary, of class `C^k` with `k ≠ 0`, every
-tangent vector of `∂M` at `q` corresponds to one of `∂M'` at `Φ q`. -/
+/-- Under a diffeomorphism {lean}`Φ` of manifolds with boundary, of class $`C^k` with $`k \ne 0`,
+every tangent vector of $`\partial M` at {lean}`q` corresponds to one of $`\partial M'` at
+{lean}`Φ q`. -/
 theorem exists_boundaryTangentCorr {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') (q : (𝓡∂ (n + 1)).boundary M)
     (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q) :
@@ -491,8 +508,9 @@ theorem exists_boundaryTangentCorr {k : WithTop ℕ∞} (hk : k ≠ 0)
   obtain ⟨u', hu'⟩ := h
   exact ⟨u', hu'⟩
 
-/-- Under a diffeomorphism `Φ` of manifolds with boundary, of class `C^k` with `k ≠ 0`, every
-tangent vector of `∂M'` at `Φ q` corresponds to one of `∂M` at `q`. -/
+/-- Under a diffeomorphism {lean}`Φ` of manifolds with boundary, of class $`C^k` with $`k \ne 0`,
+every tangent vector of $`\partial M'` at {lean}`Φ q` corresponds to one of $`\partial M` at
+{lean}`q`. -/
 theorem exists_boundaryTangentCorr_symm {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') (q : (𝓡∂ (n + 1)).boundary M)
     (u' : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
@@ -508,10 +526,11 @@ theorem exists_boundaryTangentCorr_symm {k : WithTop ℕ∞} (hk : k ≠ 0)
   obtain ⟨u, rfl⟩ := hv
   exact ⟨u, hu.symm⟩
 
-/-- The **boundary tangent map** of a diffeomorphism `Φ` of manifolds with boundary, of class
-`C^k` with `k ≠ 0`, from `q ∈ ∂M` to `q' = Φ q ∈ ∂M'`: the linear isomorphism `T_q∂M ≃ T_{q'}∂M'`
-sending `u` to the unique `u'` with `dι' u' = dΦ (dι u)`
-(`TauCeti.boundaryTangentCorr_iff_eq_boundaryTangentMap`). -/
+/-- The *boundary tangent map* of a diffeomorphism {lean}`Φ` of manifolds with boundary, of class
+$`C^k` with $`k \ne 0`, from $`q \in \partial M` to $`q' = \Phi q \in \partial M'`: the linear
+isomorphism $`T_q\partial M \simeq T_{q'}\partial M'` sending $`u` to the unique $`u'` with
+$`d\iota'(u') = d\Phi(d\iota(u))`
+({forward}`TauCeti.boundaryTangentCorr_iff_eq_boundaryTangentMap`). -/
 def boundaryTangentMap {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') (q : (𝓡∂ (n + 1)).boundary M)
     (q' : (𝓡∂ (n + 1)).boundary M') (h : Φ q = q') :
@@ -534,8 +553,8 @@ def boundaryTangentMap {k : WithTop ℕ∞} (hk : k ≠ 0)
         ((Φ.isInvertible_mfderiv hk).injective (congrArg Subtype.val huv)))
     rfl
 
-/-- Under a diffeomorphism `Φ` of manifolds with boundary, of class `C^k` with `k ≠ 0`, every
-`u ∈ T_q∂M` corresponds to its image under the boundary tangent map. -/
+/-- Under a diffeomorphism {lean}`Φ` of manifolds with boundary, of class $`C^k` with $`k \ne 0`,
+every $`u \in T_q\partial M` corresponds to its image under the boundary tangent map. -/
 theorem boundaryTangentCorr_boundaryTangentMap {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') (q : (𝓡∂ (n + 1)).boundary M)
     (q' : (𝓡∂ (n + 1)).boundary M') (h : Φ q = q')
@@ -544,9 +563,9 @@ theorem boundaryTangentCorr_boundaryTangentMap {k : WithTop ℕ∞} (hk : k ≠ 
   rw [BoundaryTangentCorr, ← coe_boundaryTangentEquiv_apply]
   exact congrArg Subtype.val ((boundaryTangentEquiv q').apply_symm_apply _)
 
-/-- Under a diffeomorphism `Φ` of manifolds with boundary, of class `C^k` with `k ≠ 0`, the vector
-of `T_{q'}∂M'`, `q' = Φ q`, corresponding to `u ∈ T_q∂M` is exactly its image under the boundary
-tangent map. -/
+/-- Under a diffeomorphism {lean}`Φ` of manifolds with boundary, of class $`C^k` with $`k \ne 0`,
+the vector of $`T_{q'}\partial M'`, {lean}`q' = Φ q`, corresponding to $`u \in T_q\partial M` is
+exactly its image under the boundary tangent map. -/
 theorem boundaryTangentCorr_iff_eq_boundaryTangentMap {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') {q : (𝓡∂ (n + 1)).boundary M}
     {q' : (𝓡∂ (n + 1)).boundary M'} (h : Φ q = q')

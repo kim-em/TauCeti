@@ -13,57 +13,65 @@ import TauCeti.Analysis.Calculus.BumpFunction.DerivativeApproximation
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth maps are dense in the `C^N` maps
+# Smooth maps are dense in the $`C^N` maps
 
-Let `M` be a σ-compact Hausdorff manifold without boundary, modelled on a finite-dimensional real
-space `E`, let `F` be a real Banach space and `N` a finite or infinite order of differentiability.
-In the weak Whitney topology on the `C^N` maps `M → F`, the smooth (`C^∞`) maps form a dense set
-(`ContMDiffMap.dense_setOf_contMDiff`): every `C^N` map is a limit of smooth maps, with all
-coordinate derivatives of order at most `N` converging uniformly on compact subsets of chart
-targets. For finite `N = k`, on a compact manifold this topology is that of the finite-atlas `C^k`
-norm (`ContMDiffMap.withSeminorms_finiteAtlasSeminorm`), so the smooth maps are dense in the Banach
-space of `C^k` maps. This is what lets genericity statements proved in that Banach space, such as
-the density of functions with only nondegenerate critical points, be read for smooth maps.
+Let $`M` be a σ-compact Hausdorff manifold without boundary, modelled on a finite-dimensional real
+space $`E`, let $`F` be a real Banach space and $`N` a finite or infinite order of
+differentiability. In the weak Whitney topology on the $`C^N` maps $`M \to F`, the smooth
+($`C^{\infty}`) maps form a dense set ({forward}`ContMDiffMap.dense_setOf_contMDiff`): every $`C^N`
+map is a limit of smooth maps, with all coordinate derivatives of order at most $`N` converging
+uniformly on compact subsets of chart targets. For finite $`N = k`, on a compact manifold this
+topology is that of the finite-atlas $`C^k` norm
+({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.FiniteAtlas")}`ContMDiffMap.withSeminorms_finiteAtlasSeminorm`),
+so the smooth maps are dense in the Banach space of $`C^k` maps. This is what lets genericity
+statements proved in that Banach space, such as the density of functions with only nondegenerate
+critical points, be read for smooth maps.
 
 The proof localizes and mollifies.
 
-* **On the model space.** For `M = E` with its identity chart, the coordinate derivatives are the
-  ordinary iterated derivatives (`ContMDiffMap.chartIteratedFDeriv_self_target_apply`). A basic weak
-  Whitney neighbourhood controls finitely many of them on a compact set, and mollification
-  approximates a `C^N` map in all derivatives of order at most `N`, uniformly on compact sets
-  (`ContDiffOn.exists_contDiff_hasCompactSupport_tendstoUniformlyOn_iteratedFDeriv`).
-* **In one chart.** Let `ψ` be a smooth function with compact support in the source of the chart
-  at `x`, and `e` the extended chart. Choose a smooth cutoff `ρ` equal to one on the support of
-  `ψ` and supported in the chart source, and let `κ = ρ • e : M → E`, a globally smooth map which is
-  `e` on the support of `ψ`. The map `f ∘ e⁻¹` is `C^N` on the open chart target, so it agrees near
-  the compact set `e (tsupport ψ)` with a `C^N` map `h₀ : E → F`. The operator
-  `g ↦ ψ • (g ∘ κ)` from the `C^N` maps on `E` to those on `M` is continuous, by continuity of
-  composition (`ContMDiffMap.continuous_comp_manifoldWeakWhitney`) and of multiplication by a fixed
-  smooth function (`ContMDiffMap.continuous_clmApplyLinearMap`). It sends smooth maps to smooth
-  maps and `h₀` to `ψ • f`, so `ψ • f` is a limit of smooth maps, as `h₀` is.
-* **Compact supports.** For a smooth compactly supported `ψ`, a partition of unity on the support of
-  `ψ` subordinate to the chart sources writes `ψ • f` as a finite sum of products of `f` with
-  smooth functions compactly supported in chart sources. The closure of the smooth maps is closed
-  under addition, so it contains `ψ • f` (`ContMDiffMap.smul_mem_closure_setOf_contMDiff`).
-* **Density.** A basic weak Whitney neighbourhood of `f` only sees `f` near a compact set `K`. For a
-  smooth compactly supported `ψ` equal to one near `K`, the map `ψ • f` has the same coordinate
-  derivatives as `f` there, and it is a limit of smooth maps.
+* *On the model space.* For $`M = E` with its identity chart, the coordinate derivatives are the
+  ordinary iterated derivatives ({name}`ContMDiffMap.chartIteratedFDeriv_self_target_apply`). A
+  basic weak Whitney neighbourhood controls finitely many of them on a compact set, and
+  mollification approximates a $`C^N` map in all derivatives of order at most $`N`, uniformly on
+  compact sets
+  ({name}`ContDiffOn.exists_contDiff_hasCompactSupport_tendstoUniformlyOn_iteratedFDeriv`).
+* *In one chart.* Let $`\psi` be a smooth function with compact support in the source of the chart
+  at $`x`, and $`e` the extended chart. Choose a smooth cutoff $`\rho` equal to one on the support
+  of $`\psi` and supported in the chart source, and let $`\kappa = \rho \cdot e : M \to E`, a
+  globally smooth map which is $`e` on the support of $`\psi`. The map $`f \circ e^{-1}` is $`C^N`
+  on the open chart target, so it agrees near the compact set $`e(\operatorname{tsupport}(\psi))`
+  with a $`C^N` map $`h_0 : E \to F`. The operator $`g \mapsto \psi \cdot (g \circ \kappa)` from the
+  $`C^N` maps on $`E` to those on $`M` is continuous, by continuity of composition
+  ({name}`ContMDiffMap.continuous_comp_manifoldWeakWhitney`) and of multiplication by a fixed smooth
+  function ({name}`ContMDiffMap.continuous_clmApplyLinearMap`). It sends smooth maps to smooth maps
+  and $`h_0` to $`\psi \cdot f`, so $`\psi \cdot f` is a limit of smooth maps, as $`h_0` is.
+* *Compact supports.* For a smooth compactly supported $`\psi`, a partition of unity on the support
+  of $`\psi` subordinate to the chart sources writes $`\psi \cdot f` as a finite sum of products of
+  $`f` with smooth functions compactly supported in chart sources. The closure of the smooth maps is
+  closed under addition, so it contains $`\psi \cdot f`
+  ({forward}`ContMDiffMap.smul_mem_closure_setOf_contMDiff`).
+* *Density.* A basic weak Whitney neighbourhood of $`f` only sees $`f` near a compact set $`K`. For
+  a smooth compactly supported $`\psi` equal to one near $`K`, the map $`\psi \cdot f` has the same
+  coordinate derivatives as $`f` there, and it is a limit of smooth maps.
 
 The model must be boundaryless: the argument uses that the chart targets are open, so that
-`f ∘ e⁻¹` is `C^N` on an open set of `E`.
+$`f \circ e^{-1}` is $`C^N` on an open set of $`E`.
 
 ## Main results
 
-* `ContMDiffMap.smul_mem_closure_setOf_contMDiff`: the product of a `C^N` map with a smooth
-  compactly supported function is a limit of smooth maps.
-* `ContMDiffMap.dense_setOf_contMDiff`: the smooth maps are dense in the `C^N` maps.
+* {forward}`ContMDiffMap.smul_mem_closure_setOf_contMDiff`: the product of a $`C^N` map with a
+  smooth compactly supported function is a limit of smooth maps.
+* {forward}`ContMDiffMap.dense_setOf_contMDiff`: the smooth maps are dense in the $`C^N` maps.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Springer, 1976, Chapter 2, Theorem 2.6 (smooth maps
-  are dense in the `C^r` maps), proved there by the same convolution and partition of unity
+* M. Hirsch, _Differential Topology_, GTM 33, Springer, 1976, Chapter 2, Theorem 2.6 (smooth maps
+  are dense in the $`C^r` maps), proved there by the same convolution and partition of unity
   argument.
 -/
 
@@ -79,8 +87,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 section ModelSpace
 
-/-- On the model space, the smooth maps are dense in the `C^N` maps. This is the case `M = E` of
-`ContMDiffMap.dense_setOf_contMDiff`. -/
+/-- On the model space, the smooth maps are dense in the $`C^N` maps. This is the case $`M = E` of
+{forward}`ContMDiffMap.dense_setOf_contMDiff`. -/
 private theorem dense_setOf_contMDiff_modelSpace :
     Dense {g : C^N⟮𝓘(ℝ, E), E; 𝓘(ℝ, F), F⟯ | ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ g} := by
   -- A basic neighbourhood controls finitely many derivatives on a compact set, and mollification
@@ -122,8 +130,8 @@ end ModelSpace
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Smoothing in one chart.** The product `ψ • f` of a `C^N` map `f` with a smooth function `ψ`
-compactly supported in the source of a chart is a limit of smooth maps. -/
+/-- *Smoothing in one chart.* The product $`\psi \cdot f` of a $`C^N` map {lean}`f` with a smooth
+function {lean}`ψ` compactly supported in the source of a chart is a limit of smooth maps. -/
 private theorem smul_mem_closure_setOf_contMDiff_of_subset_chart [SigmaCompactSpace M]
     (f : C^N⟮I, M; 𝓘(ℝ, F), F⟯) {ψ : C^N⟮I, M; 𝓘(ℝ), ℝ⟯} (hψ : ContMDiff I 𝓘(ℝ) ∞ ψ)
     (hψc : HasCompactSupport ψ) {x : M}
@@ -174,9 +182,9 @@ private theorem smul_mem_closure_setOf_contMDiff_of_subset_chart [SigmaCompactSp
   simp only [mem_ofPred_eq, hΛ_apply] at hg ⊢
   exact hψ.smul (hg.comp hκ)
 
-/-- **Smoothing a compactly supported localization.** The product `ψ • f` of a `C^N` map `f` with
-a smooth compactly supported function `ψ` is a limit of smooth maps, in the weak Whitney
-topology. -/
+/-- *Smoothing a compactly supported localization.* The product $`\psi \cdot f` of a $`C^N` map
+{lean}`f` with a smooth compactly supported function {lean}`ψ` is a limit of smooth maps, in the
+weak Whitney topology. -/
 theorem smul_mem_closure_setOf_contMDiff [SigmaCompactSpace M] (f : C^N⟮I, M; 𝓘(ℝ, F), F⟯)
     {ψ : C^N⟮I, M; 𝓘(ℝ), ℝ⟯} (hψ : ContMDiff I 𝓘(ℝ) ∞ ψ) (hψc : HasCompactSupport ψ) :
     ψ • f ∈ closure {g : C^N⟮I, M; 𝓘(ℝ, F), F⟯ | ContMDiff I 𝓘(ℝ, F) ∞ g} := by
@@ -216,10 +224,12 @@ theorem smul_mem_closure_setOf_contMDiff [SigmaCompactSpace M] (f : C^N⟮I, M; 
   rw [← SetLike.mem_coe, AddSubmonoid.coe_topologicalClosure] at hmem
   exact hmem
 
-/-- **Smooth maps are dense in the `C^N` maps** on a σ-compact boundaryless manifold modelled on a
-finite-dimensional real space, for the weak Whitney topology: every `C^N` map into a real Banach
-space is a limit of smooth maps. For finite `N = k`, on a compact manifold this is the topology of
-the finite-atlas `C^k` norm (`ContMDiffMap.withSeminorms_finiteAtlasSeminorm`). -/
+/-- *Smooth maps are dense in the $`C^N` maps* on a σ-compact boundaryless manifold modelled on a
+finite-dimensional real space, for the weak Whitney topology: every $`C^N` map into a real Banach
+space is a limit of smooth maps. For finite $`N = k`, on a compact manifold this is the topology of
+the finite-atlas $`C^k` norm
+({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.FiniteAtlas")}`ContMDiffMap.withSeminorms_finiteAtlasSeminorm`).
+-/
 theorem dense_setOf_contMDiff [SigmaCompactSpace M] :
     Dense {g : C^N⟮I, M; 𝓘(ℝ, F), F⟯ | ContMDiff I 𝓘(ℝ, F) ∞ g} := by
   have : LocallyCompactSpace H := I.locallyCompactSpace

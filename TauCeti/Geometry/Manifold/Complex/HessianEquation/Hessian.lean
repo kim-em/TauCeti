@@ -8,50 +8,62 @@ module
 public import TauCeti.Analysis.MvPolynomial.NewtonMaclaurin
 public import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.MixedPower
 public import TauCeti.Geometry.Manifold.Complex.HessianEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complex `σ_k`-Hessian equation in terms of mixed wedge powers
+# The complex $`\sigma_k`-Hessian equation in terms of mixed wedge powers
 
-Let `X` be a complex manifold of complex dimension `n = finrank ℂ E` with a Hermitian metric `κ`,
-let `χ` be a real two-form of type (1,1) and `φ` a `C²` function, and write
-`χ_φ = χ + i ∂∂bar φ` for the real two-form `χ + TauCeti.ddbarForm E φ`. For `1 ≤ k ≤ n`, the
-Hessian pair is `f(μ) = σ_k(μ)^{1/k}` on the Hessian cone
-`Γ_k = {μ | σ_1(μ) > 0, …, σ_k(μ) > 0}` (`TauCeti.hessianCone`,
-`TauCeti.isAdmissiblePair_esymm_rpow`). This file rewrites the complex Hessian equation
-`f(λ_κ[χ_φ]) = c·e^F` for this pair in terms of the mixed top-degree forms
-`χ_φ^j ∧ κ^{n-j}`, as it is usually written for the complex Hessian equation.
+Let $`X` be a complex manifold of complex dimension $`n = \operatorname{finrank}(\mathbb{C}, E)`
+with a Hermitian metric $`\kappa`, let $`\chi` be a real two-form of type (1,1) and $`\varphi` a
+$`C^2` function, and write $`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)`
+for the real two-form $`\chi` plus {name}`TauCeti.ddbarForm` of $`E` and $`\varphi`. For
+$`1 \le k \le n`, the Hessian pair is $`f(\mu) = \sigma_k(\mu)^{1/k}` on the Hessian cone
+$`\Gamma_k = \{\mu \mid \sigma_1(\mu) > 0, \ldots, \sigma_k(\mu) > 0\}`
+({name}`TauCeti.hessianCone`,
+{name (scope := "TauCeti.Analysis.PDE.FullyNonlinear.HessianCone.Pair")}`TauCeti.isAdmissiblePair_esymm_rpow`).
+This file rewrites the complex Hessian equation $`f(\lambda_\kappa[\chi_{\varphi}]) = c \cdot e^F`
+for this pair in terms of the mixed top-degree forms $`\chi_{\varphi}^j \land \kappa^{n-j}`, as it
+is usually written for the complex Hessian equation.
 
 The input is the mixed-power identity
-`χ_φ^j ∧ κ^{n-j} = binom(n, j)⁻¹ σ_j(λ_κ[χ_φ]) κ^n`
-(`TauCeti.SmoothTwoForm.Compatible.pairedWedge_wedgePow_add_ddbarForm_eq_esymm_mul`). Since mixed
-powers are forms of degree `2j + 2(n - j)`, they are compared with `κ^n` after reindexing the
-tangent frame along `2j + 2(n - j) = 2n`.
+$`\chi_{\varphi}^j \land \kappa^{n-j} = \binom{n}{j}^{-1} \sigma_j(\lambda_\kappa[\chi_{\varphi}]) \kappa^n`
+({name}`TauCeti.SmoothTwoForm.Compatible.pairedWedge_wedgePow_add_ddbarForm_eq_esymm_mul`). Since
+mixed powers are forms of degree $`2j + 2(n - j)`, they are compared with $`\kappa^n` after
+reindexing the tangent frame along $`2j + 2(n - j) = 2n`.
 
-* `σ_j(λ_κ[χ_φ]) > 0` exactly when `χ_φ^j ∧ κ^{n-j}` is positive on every tangent frame on which
-  `κ^n` is positive (`TauCeti.SmoothTwoForm.Compatible.esymm_relEigenvalueFunction_pos_iff`).
-* Where `σ_k(λ_κ[χ_φ]) ≥ 0`, `σ_k(λ_κ[χ_φ])^{1/k} = y` for `y ≥ 0` exactly when
-  `χ_φ^k ∧ κ^{n-k} = binom(n, k)⁻¹ yᵏ κ^n`
-  (`TauCeti.SmoothTwoForm.Compatible.esymm_rpow_relEigenvalueFunction_eq_iff`).
-* So `φ` is `(χ, Γ_k)`-admissible exactly when it is `C²` and `χ_φ^j ∧ κ^{n-j} > 0` for
-  `1 ≤ j ≤ k` (`TauCeti.isAdmissiblePotential_hessianCone_iff`), and the normalized solutions for
-  the Hessian pair are exactly the normalized admissible potentials with
-  `χ_φ^k ∧ κ^{n-k} = binom(n, k)⁻¹ cᵏ e^{kF} κ^n` (`TauCeti.isNormalizedSolution_esymm_rpow_iff`).
+* $`\sigma_j(\lambda_\kappa[\chi_{\varphi}]) > 0` exactly when
+  $`\chi_{\varphi}^j \land \kappa^{n-j}` is positive on every tangent frame on which $`\kappa^n` is
+  positive ({forward}`TauCeti.SmoothTwoForm.Compatible.esymm_relEigenvalueFunction_pos_iff`).
+* Where $`\sigma_k(\lambda_\kappa[\chi_{\varphi}]) \ge 0`,
+  $`\sigma_k(\lambda_\kappa[\chi_{\varphi}])^{1/k} = y` for $`y \ge 0` exactly when
+  $`\chi_{\varphi}^k \land \kappa^{n-k} = \binom{n}{k}^{-1} y^k \kappa^n`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.esymm_rpow_relEigenvalueFunction_eq_iff`).
+* So $`\varphi` is $`(\chi, \Gamma_k)`-admissible exactly when it is $`C^2` and
+  $`\chi_{\varphi}^j \land \kappa^{n-j} > 0` for $`1 \le j \le k`
+  ({forward}`TauCeti.isAdmissiblePotential_hessianCone_iff`), and the normalized solutions for the
+  Hessian pair are exactly the normalized admissible potentials with
+  $`\chi_{\varphi}^k \land \kappa^{n-k} = \binom{n}{k}^{-1} c^k e^{kF} \kappa^n`
+  ({forward}`TauCeti.isNormalizedSolution_esymm_rpow_iff`).
 
-For `k = n` the Hessian cone is the positive orthant (`TauCeti.hessianCone_self`) and `σ_n` is the
-product of the entries, so the Hessian pair is then the Monge–Ampère pair, whose equation is
-written as `χ_φ^n = cⁿ e^{nF} κ^n` in
-`TauCeti.Geometry.Manifold.Complex.HessianEquation.MongeAmpere`.
+For $`k = n` the Hessian cone is the positive orthant
+({name (scope := "TauCeti.Analysis.PDE.FullyNonlinear.HessianCone")}`TauCeti.hessianCone_self`) and
+$`\sigma_n` is the product of the entries, so the Hessian pair is then the Monge–Ampère pair, whose
+equation is written as $`\chi_{\varphi}^n = c^n e^{nF} \kappa^n` in
+{module -checked}`TauCeti.Geometry.Manifold.Complex.HessianEquation.MongeAmpere`.
 
 ## References
 
-* S. Dinew and S. Kołodziej, *A priori estimates for complex Hessian equations*,
-  Anal. PDE 7 (2014), arXiv:1112.3063v1. The introduction writes the complex Hessian equation
-  as `(ω + i ∂∂bar u)^k ∧ ω^{n-k} = f ω^n`, with admissibility a condition on the mixed powers
-  `(ω + i ∂∂bar u)^j ∧ ω^{n-j}` for `j ≤ k`, and relates mixed powers to `σ_j` by the form
-  identity.
-* B. Guo, D. H. Phong, and F. Tong, *On L∞ estimates for complex Monge–Ampère equations*,
+* S. Dinew and S. Kołodziej, _A priori estimates for complex Hessian equations_, Anal. PDE 7 (2014),
+  arXiv:1112.3063v1. The introduction writes the complex Hessian equation as
+  $`(\omega + i \partial\partial\operatorname{bar}(u))^k \land \omega^{n-k} = f \omega^n`, with
+  admissibility a condition on the mixed powers
+  $`(\omega + i \partial\partial\operatorname{bar}(u))^j \land \omega^{n-j}` for $`j \le k`, and
+  relates mixed powers to $`\sigma_j` by the form identity.
+* B. Guo, D. H. Phong, and F. Tong, _On L∞ estimates for complex Monge–Ampère equations_,
   Ann. of Math. 198 (2023), [arXiv:2106.02224v1](https://arxiv.org/abs/2106.02224v1), where the
-  Hessian equations are the cases `f = σ_k^{1/k}` of equation (1.1).
+  Hessian equations are the cases $`f = \sigma_k^{1/k}` of equation (1.1).
 -/
 
 public section
@@ -69,10 +81,12 @@ namespace SmoothTwoForm
 
 variable {x : X}
 
-/-- **Positivity of the mixed powers.** On a Hermitian manifold of dimension `n`, where `χ` has
-type (1,1) and `φ` is `C²`, for `j ≤ n` the elementary symmetric function `σ_j(λ_κ[χ_φ])` of the
-eigenvalues of `χ_φ = χ + i ∂∂bar φ` is positive exactly when the mixed power
-`χ_φ^j ∧ κ^{n-j}` is positive on every tangent frame on which `κ^n` is positive. -/
+/-- *Positivity of the mixed powers.* On a Hermitian manifold of dimension $`n`, where {lean}`χ` has
+type (1,1) and {lean}`φ` is $`C^2`, for $`j \le n` the elementary symmetric function
+$`\sigma_j(\lambda_\kappa[\chi_{\varphi}])` of the eigenvalues of
+$`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)` is positive exactly when
+the mixed power $`\chi_{\varphi}^j \land \kappa^{n-j}` is positive on every tangent frame on which
+$`\kappa^n` is positive. -/
 theorem Compatible.esymm_relEigenvalueFunction_pos_iff
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ u v : E, χ x ![I • u, I • v] = χ x ![u, v])
@@ -98,9 +112,11 @@ theorem Compatible.esymm_relEigenvalueFunction_pos_iff
   rw [hκ.pairedWedge_wedgePow_add_ddbarForm_eq_esymm_mul hχ hφ (Nat.add_sub_cancel' hj)] at hpos
   exact (mul_pos_iff_of_pos_left hC).1 ((mul_pos_iff_of_pos_right hb).1 hpos)
 
-/-- **The `σ_k`-Hessian equation at a point.** On a Hermitian manifold of dimension `n`, where `χ`
-has type (1,1), `φ` is `C²` and `σ_k(λ_κ[χ_φ]) ≥ 0` for `χ_φ = χ + i ∂∂bar φ`, for `1 ≤ k ≤ n`
-and `y ≥ 0`, `σ_k(λ_κ[χ_φ])^{1/k} = y` exactly when `χ_φ^k ∧ κ^{n-k} = binom(n, k)⁻¹ yᵏ κ^n`. -/
+/-- *The $`\sigma_k`-Hessian equation at a point.* On a Hermitian manifold of dimension $`n`, where
+{lean}`χ` has type (1,1), {lean}`φ` is $`C^2` and $`\sigma_k(\lambda_\kappa[\chi_{\varphi}]) \ge 0`
+for $`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)`, for $`1 \le k \le n`
+and $`y \ge 0`, $`\sigma_k(\lambda_\kappa[\chi_{\varphi}])^{1/k} = y` exactly when
+$`\chi_{\varphi}^k \land \kappa^{n-k} = \binom{n}{k}^{-1} y^k \kappa^n`. -/
 theorem Compatible.esymm_rpow_relEigenvalueFunction_eq_iff
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ u v : E, χ x ![I • u, I • v] = χ x ![u, v])
@@ -128,10 +144,12 @@ theorem Compatible.esymm_rpow_relEigenvalueFunction_eq_iff
 
 end SmoothTwoForm
 
-/-- **Admissibility for the Hessian cone.** On a Hermitian manifold of dimension `n`, for a
-background `χ` of type (1,1) and `k ≤ n`, a potential `φ` is `(χ, Γ_k)`-admissible exactly when it
-is `C²` and, for `1 ≤ j ≤ k`, the mixed power `χ_φ^j ∧ κ^{n-j}` of `χ_φ = χ + i ∂∂bar φ` is
-positive on every tangent frame on which `κ^n` is positive. -/
+/-- *Admissibility for the Hessian cone.* On a Hermitian manifold of dimension $`n`, for a
+background {lean}`χ` of type (1,1) and $`k \le n`, a potential {lean}`φ` is
+$`(\chi, \Gamma_k)`-admissible exactly when it is $`C^2` and, for $`1 \le j \le k`, the mixed power
+$`\chi_{\varphi}^j \land \kappa^{n-j}` of
+$`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)` is positive on every
+tangent frame on which $`\kappa^n` is positive. -/
 theorem isAdmissiblePotential_hessianCone_iff
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ (x : X) (u v : E), χ x ![I • u, I • v] = χ x ![u, v]) {k : ℕ}
@@ -160,12 +178,15 @@ theorem isAdmissiblePotential_hessianCone_iff
   exact ⟨fun h ↦ ⟨h.contMDiff, fun x ↦ (key x h.contMDiff.contMDiffAt).1 (h.mem_cone x)⟩,
     fun h ↦ ⟨h.1, fun x ↦ (key x h.1.contMDiffAt).2 (h.2 x)⟩⟩
 
-/-- **Normalized solutions of the complex `σ_k`-Hessian equation.** On a Hermitian manifold of
-dimension `n`, for a background `χ` of type (1,1) and `1 ≤ k ≤ n`, `(c, φ)` is a normalized
-solution for the Hessian pair `(σ_k^{1/k}, Γ_k)` exactly when `c > 0`, `F` is continuous, `φ` is
-`C²`, the mixed powers `χ_φ^j ∧ κ^{n-j}` of `χ_φ = χ + i ∂∂bar φ` are positive for `1 ≤ j ≤ k`
-(on every tangent frame on which `κ^n` is positive),
-`χ_φ^k ∧ κ^{n-k} = binom(n, k)⁻¹ cᵏ e^{kF} κ^n` at every point, and `φ ≤ 0` with a zero. -/
+/-- *Normalized solutions of the complex $`\sigma_k`-Hessian equation.* On a Hermitian manifold of
+dimension $`n`, for a background {lean}`χ` of type (1,1) and $`1 \le k \le n`, $`(c, \varphi)` is a
+normalized solution for the Hessian pair $`(\sigma_k^{1/k}, \Gamma_k)` exactly when $`c > 0`,
+{lean}`F` is continuous, {lean}`φ` is $`C^2`, the mixed powers
+$`\chi_{\varphi}^j \land \kappa^{n-j}` of
+$`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)` are positive for
+$`1 \le j \le k` (on every tangent frame on which $`\kappa^n` is positive),
+$`\chi_{\varphi}^k \land \kappa^{n-k} = \binom{n}{k}^{-1} c^k e^{kF} \kappa^n` at every point, and
+$`\varphi \le 0` with a zero. -/
 theorem isNormalizedSolution_esymm_rpow_iff
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ (x : X) (u v : E), χ x ![I • u, I • v] = χ x ![u, v]) {k : ℕ} (hk : 1 ≤ k)

@@ -8,39 +8,45 @@ module
 public import TauCeti.Geometry.Manifold.Current.Boundary
 public import TauCeti.Geometry.Manifold.Current.Dirac
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation of a compactly supported zero-current
 
-On a manifold `M` a compactly supported smooth function `χ` defines a test zero-form
-(`TauCeti.TestForm.ofFunction`). The constant function `1` is not a test form on a noncompact
-manifold, so a zero-current `T` is evaluated on the constant only through a cutoff: if `χ` has
-compact support and equals one near the support of `T`, then `T χ` does not depend on `χ`
-(`TauCeti.Current.augmentation_eq`). Such a cutoff exists exactly when the support of `T` is
-compact, and the common value is the *augmentation* `TauCeti.Current.augmentation T`; it is the
-junk value zero when the support is not compact. The augmentation is homogeneous, additive on
-compactly supported zero-currents, the point current has augmentation one, and the boundary of a
-compactly supported one-current has augmentation zero (`TauCeti.Current.augmentation_boundaryCLM`),
-since `dχ` vanishes where `χ` is constant. On a Riemannian manifold the augmentation is bounded by
-the mass (`TauCeti.Current.enorm_augmentation_le_mass`).
+On a manifold $`M` a compactly supported smooth function $`\chi` defines a test zero-form
+({name}`TauCeti.TestForm.ofFunction`). The constant function $`1` is not a test form on a noncompact
+manifold, so a zero-current $`T` is evaluated on the constant only through a cutoff: if $`\chi` has
+compact support and equals one near the support of $`T`, then $`T \chi` does not depend on $`\chi`
+({forward}`TauCeti.Current.augmentation_eq`). Such a cutoff exists exactly when the support of $`T`
+is compact, and the common value is the _augmentation_ {forward}`TauCeti.Current.augmentation` of
+$`T`; it is the junk value zero when the support is not compact. The augmentation is homogeneous,
+additive on compactly supported zero-currents, the point current has augmentation one, and the
+boundary of a compactly supported one-current has augmentation zero
+({forward}`TauCeti.Current.augmentation_boundaryCLM`), since $`d\chi` vanishes where $`\chi` is
+constant. On a Riemannian manifold the augmentation is bounded by the mass
+({forward}`TauCeti.Current.enorm_augmentation_le_mass`).
 
-This is the manifold counterpart of `Distribution.augmentation` on open subsets of a normed space
-(`TauCeti/Analysis/Distribution/Support.lean`).
+This is the manifold counterpart of
+{name (scope := "TauCeti.Analysis.Distribution.Support")}`Distribution.augmentation` on open subsets
+of a normed space ({module}`TauCeti.Analysis.Distribution.Support`).
 
 ## Main declarations
 
-* `TauCeti.Current.augmentation`, `TauCeti.Current.augmentation_eq`: the augmentation and its
-  independence of the cutoff.
-* `TauCeti.Current.augmentation_add`, `TauCeti.Current.augmentation_smul`,
-  `TauCeti.Current.augmentation_neg`, `TauCeti.Current.augmentation_sub`,
-  `TauCeti.Current.augmentation_dirac`, `TauCeti.Current.augmentation_boundaryCLM`,
-  `TauCeti.Current.enorm_augmentation_le_mass`.
-* `TauCeti.Current.boundaryCLM_ne_dirac`: a point current bounds no compactly supported
+* {forward}`TauCeti.Current.augmentation`, {forward}`TauCeti.Current.augmentation_eq`: the
+  augmentation and its independence of the cutoff.
+* {forward}`TauCeti.Current.augmentation_add`, {forward}`TauCeti.Current.augmentation_smul`,
+  {forward}`TauCeti.Current.augmentation_neg`, {forward}`TauCeti.Current.augmentation_sub`,
+  {forward}`TauCeti.Current.augmentation_dirac`,
+  {forward}`TauCeti.Current.augmentation_boundaryCLM`,
+  {forward}`TauCeti.Current.enorm_augmentation_le_mass`.
+* {forward}`TauCeti.Current.boundaryCLM_ne_dirac`: a point current bounds no compactly supported
   one-current.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (the augmentation of zero-dimensional
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (the augmentation of zero-dimensional
   currents).
 -/
 
@@ -60,17 +66,17 @@ namespace Current
 variable [T2Space M] {T S : Current I M 0}
 
 open scoped Classical in
-/-- The **augmentation** of a zero-current `T`: its value `T χ` on a compactly supported smooth
-cutoff `χ` equal to one near the support of `T`. It does not depend on `χ`
-(`TauCeti.Current.augmentation_eq`); such a `χ` exists exactly when the support is compact, and
-the augmentation is zero otherwise. -/
+/-- The *augmentation* of a zero-current {lean}`T`: its value $`T \chi` on a compactly supported
+smooth cutoff $`\chi` equal to one near the support of {lean}`T`. It does not depend on $`\chi`
+({forward}`TauCeti.Current.augmentation_eq`); such a $`\chi` exists exactly when the support is
+compact, and the augmentation is zero otherwise. -/
 def augmentation (T : Current I M 0) : ℝ :=
   if h : ∃ χ : C^∞⟮I, M; ℝ⟯, ∃ _ : HasCompactSupport χ,
       ∀ᶠ x in 𝓝ˢ (BundleTest.dsupport T), χ x = 1 then
     T (TestForm.ofFunction h.choose h.choose_spec.choose)
   else 0
 
-/-- **Independence of the cutoff**: the augmentation is the value on any compactly supported
+/-- *Independence of the cutoff*: the augmentation is the value on any compactly supported
 smooth function equal to one near the support. -/
 theorem augmentation_eq (T : Current I M 0) {χ : C^∞⟮I, M; ℝ⟯} (hχ : HasCompactSupport χ)
     (h₁ : ∀ᶠ x in 𝓝ˢ (BundleTest.dsupport T), χ x = 1) :
@@ -140,7 +146,7 @@ theorem augmentation_dirac (x : M) : augmentation (dirac (I := I) x) = 1 := by
     TestForm.formEquiv_ofFunction_apply, h₁.self_of_nhdsSet x rfl]
 
 /-- On a Riemannian manifold the augmentation of a zero-current is bounded by its mass: a cutoff
-with values in `[0, 1]` has comass at most one. -/
+with values in $`[0, 1]` has comass at most one. -/
 theorem enorm_augmentation_le_mass [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     (T : Current I M 0) : ‖augmentation T‖ₑ ≤ mass T := by
   by_cases hT : IsCompact (BundleTest.dsupport T)
@@ -155,8 +161,9 @@ theorem enorm_augmentation_le_mass [RiemannianBundle (fun x : M ↦ TangentSpace
 
 variable [I.Boundaryless] [LindelofSpace M]
 
-/-- The boundary of a compactly supported one-current has augmentation zero: on a cutoff `χ`
-equal to one near its support, `∂T χ = T (dχ)` and `dχ` vanishes near the support. -/
+/-- The boundary of a compactly supported one-current has augmentation zero: on a cutoff $`\chi`
+equal to one near its support, $`\partial T(\chi) = T(d\chi)` and $`d\chi` vanishes near the
+support. -/
 theorem augmentation_boundaryCLM {T : Current I M 1} (hT : IsCompact (BundleTest.dsupport T)) :
     augmentation (boundaryCLM T) = 0 := by
   obtain ⟨χ, hχ, h₁⟩ := hT.exists_contMDiffMap_one_nhds_hasCompactSupport I

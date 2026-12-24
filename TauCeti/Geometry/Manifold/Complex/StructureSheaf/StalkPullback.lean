@@ -9,31 +9,45 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Germ
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LocalRing
 public import TauCeti.Order.Filter.Germ
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of holomorphic stalks by local analytic maps
 
-`stalkPullback` pulls back holomorphic germs along a map between complex manifolds analytic
-near the chosen point. Unlike the sheaf morphism `stalkPrecomp`, this requires no globally
-holomorphic extension of the map. Equality, evaluation and composition are characterized
-through the injective comparison with function germs. The two pullbacks agree when both apply.
-Pullback along a map with a local analytic inverse, such as a chart, is an equivalence
-(`stalkPullbackEquiv`), with evaluation and function-germ laws in both directions.
-It is in particular bijective (`stalkPullback_bijective`), as is pullback along a continuous
-linear equivalence (`ContinuousLinearEquiv.holomorphicStalkPullback_bijective`) and along the
-inclusion of an open subset (`stalkPrecomp_subtypeVal_bijective`, packaged as the ring
-isomorphism `stalkPrecompSubtypeValEquiv`). For a boundaryless
-model, `OpenPartialHomeomorph.holomorphicStalkEquivModelSpace` identifies a manifold stalk with a
-stalk on a continuously linearly equivalent model space using any analytic chart, and
-`OpenPartialHomeomorph.holomorphicStalkEquivFin` specializes this to `Fin d → ℂ` for a `C¹` chart;
-`stalkEquivModelSpace` specializes this ring equivalence to the preferred chart, which identifies
-a stalk of a finite-dimensional manifold with a stalk of a model space in `Type`
-(`exists_ringEquiv_stalk_modelSpace`). Together with isolated-point evaluation in dimension zero,
-this gives an induction principle on the complex dimension (`stalk_induction_modelSpace` on
-`Fin n → ℂ`, and `stalk_induction` on finite-dimensional boundaryless complex manifolds) for
-isomorphism-invariant ring properties of holomorphic stalks.
-On the complex line, `eventually_contMDiffAt_of_analyticAt` supplies the local hypothesis
-from `AnalyticAt`.
+{forward (full := TauCeti.holomorphicStructureSheaf.stalkPullback)}`stalkPullback` pulls back
+holomorphic germs along a map between complex manifolds analytic near the chosen point. Unlike the
+sheaf morphism {name (full := TauCeti.holomorphicStructureSheaf.stalkPrecomp)}`stalkPrecomp`, this
+requires no globally holomorphic extension of the map. Equality, evaluation and composition are
+characterized through the injective comparison with function germs. The two pullbacks agree when
+both apply. Pullback along a map with a local analytic inverse, such as a chart, is an equivalence
+({forward (full := TauCeti.holomorphicStructureSheaf.stalkPullbackEquiv)}`stalkPullbackEquiv`), with
+evaluation and function-germ laws in both directions. It is in particular bijective
+({forward (full := TauCeti.holomorphicStructureSheaf.stalkPullback_bijective)}`stalkPullback_bijective`),
+as is pullback along a continuous linear equivalence
+({forward}`ContinuousLinearEquiv.holomorphicStalkPullback_bijective`) and along the inclusion of an
+open subset
+({forward (full := TauCeti.holomorphicStructureSheaf.stalkPrecomp_subtypeVal_bijective)}`stalkPrecomp_subtypeVal_bijective`,
+packaged as the ring isomorphism
+{forward (full := TauCeti.holomorphicStructureSheaf.stalkPrecompSubtypeValEquiv)}`stalkPrecompSubtypeValEquiv`).
+For a boundaryless model, {forward}`OpenPartialHomeomorph.holomorphicStalkEquivModelSpace`
+identifies a manifold stalk with a stalk on a continuously linearly equivalent model space using any
+analytic chart, and {forward}`OpenPartialHomeomorph.holomorphicStalkEquivFin` specializes this to
+{forward_lean}`Fin d → ℂ` for a $`C^1` chart;
+{forward (full := TauCeti.holomorphicStructureSheaf.stalkEquivModelSpace)}`stalkEquivModelSpace`
+specializes this ring equivalence to the preferred chart, which identifies a stalk of a
+finite-dimensional manifold with a stalk of a model space in {lean}`Type`
+({forward (full := TauCeti.holomorphicStructureSheaf.exists_ringEquiv_stalk_modelSpace)}`exists_ringEquiv_stalk_modelSpace`).
+Together with isolated-point evaluation in dimension zero, this gives an induction principle on the
+complex dimension
+({forward (full := TauCeti.holomorphicStructureSheaf.stalk_induction_modelSpace)}`stalk_induction_modelSpace`
+on {forward_lean}`Fin n → ℂ`, and
+{forward (full := TauCeti.holomorphicStructureSheaf.stalk_induction)}`stalk_induction` on
+finite-dimensional boundaryless complex manifolds) for isomorphism-invariant ring properties of
+holomorphic stalks. On the complex line,
+{name (full := TauCeti.holomorphicStructureSheaf.eventually_contMDiffAt_of_analyticAt)}`eventually_contMDiffAt_of_analyticAt`
+supplies the local hypothesis from {name}`AnalyticAt`.
 -/
 
 public noncomputable section
@@ -242,8 +256,10 @@ theorem toFilterGerm_stalkPullbackEquiv_symm
 end LocalInverse
 
 omit [TopologicalSpace Y] [ChartedSpace H' Y] in
-/-- Pulling holomorphic germs back along the inclusion of an open subset `U` of `X` is bijective:
-near each point of `U` the inclusion has the analytic local inverse `y ↦ ⟨y, _⟩`. -/
+/-- Pulling holomorphic germs back along the inclusion of an open subset {lean}`U` of {lean}`X` is
+bijective: near each point of {lean}`U` the inclusion has the analytic local inverse
+$`y \mapsto \langle y, \_ \rangle`.
+-/
 theorem stalkPrecomp_subtypeVal_bijective (U : TopologicalSpace.Opens X) (x : U) :
     Function.Bijective (stalkPrecomp I U Subtype.val contMDiff_subtypeVal x) := by
   classical
@@ -259,8 +275,9 @@ theorem stalkPrecomp_subtypeVal_bijective (U : TopologicalSpace.Opens X) (x : U)
 
 variable (I) in
 omit [TopologicalSpace Y] [ChartedSpace H' Y] in
-/-- Pulling holomorphic germs back along the inclusion of an open subset `U` of `X`, as a ring
-isomorphism from the stalk of `X` at a point of `U` to the stalk of `U` there. -/
+/-- Pulling holomorphic germs back along the inclusion of an open subset {lean}`U` of {lean}`X`, as
+a ring isomorphism from the stalk of {lean}`X` at a point of {lean}`U` to the stalk of {lean}`U`
+there. -/
 def stalkPrecompSubtypeValEquiv (U : TopologicalSpace.Opens X) (x : U) :
     (holomorphicStructureSheaf I X).presheaf.stalk x.val ≃+*
       (holomorphicStructureSheaf I U).presheaf.stalk x :=
@@ -275,8 +292,8 @@ theorem stalkPrecompSubtypeValEquiv_apply (U : TopologicalSpace.Opens X) (x : U)
   (rfl)
 
 omit [TopologicalSpace Y] [ChartedSpace H' Y] in
-/-- The function germ of the restriction of a holomorphic germ to an open subset `U` is the
-composition of the function germ with the inclusion of `U`. -/
+/-- The function germ of the restriction of a holomorphic germ to an open subset {lean}`U` is the
+composition of the function germ with the inclusion of {lean}`U`. -/
 theorem toFilterGerm_stalkPrecompSubtypeValEquiv (U : TopologicalSpace.Opens X) (x : U)
     (s : (holomorphicStructureSheaf I X).presheaf.stalk x.val) :
     toFilterGerm I U x (𝓝 x) le_rfl (stalkPrecompSubtypeValEquiv I U x s) =
@@ -296,7 +313,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
 /-- For a boundaryless model, an analytic chart identifies a holomorphic stalk with a stalk on a
-continuously linearly equivalent model space `V : Type`. No global manifold instance is required. -/
+continuously linearly equivalent model space {lean}`V : Type`. No global manifold instance is
+required. -/
 def holomorphicStalkEquivModelSpace (c : OpenPartialHomeomorph X H)
     (hc : c ∈ IsManifold.maximalAtlas I ω X) (x : X) (hx : x ∈ c.source)
     (e : E ≃L[ℂ] V) :
@@ -327,7 +345,7 @@ def holomorphicStalkEquivModelSpace (c : OpenPartialHomeomorph X H)
 variable (c : OpenPartialHomeomorph X H) (hc : c ∈ IsManifold.maximalAtlas I ω X)
   (x : X) (hx : x ∈ c.source) (e : E ≃L[ℂ] V)
 
-/-- Inverse chart comparison is pullback along the extended chart followed by `e`. -/
+/-- Inverse chart comparison is pullback along the extended chart followed by {lean}`e`. -/
 theorem holomorphicStalkEquivModelSpace_symm_apply
     (s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk (e (c.extend I x))) :
     (c.holomorphicStalkEquivModelSpace hc x hx e).symm s =
@@ -373,7 +391,7 @@ theorem eval_holomorphicStalkEquivModelSpace
       eval I X x s := by
   rw [← c.eval_holomorphicStalkEquivModelSpace_symm hc x hx e, RingEquiv.symm_apply_apply]
 
-/-- On function germs, inverse chart comparison is composition with the chart and `e`. -/
+/-- On function germs, inverse chart comparison is composition with the chart and {lean}`e`. -/
 @[simp↓]
 theorem toFilterGerm_holomorphicStalkEquivModelSpace_symm
     (s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk (e (c.extend I x))) :
@@ -383,7 +401,7 @@ theorem toFilterGerm_holomorphicStalkEquivModelSpace_symm
   simp only [c.holomorphicStalkEquivModelSpace_symm_apply, toFilterGerm_stalkPullback,
     Function.comp_apply]
 
-/-- On function germs, chart comparison is composition with the inverse chart and `e.symm`. -/
+/-- On function germs, chart comparison is composition with the inverse chart and {lean}`e.symm`. -/
 @[simp↓]
 theorem toFilterGerm_holomorphicStalkEquivModelSpace
     (s : (holomorphicStructureSheaf I X).presheaf.stalk x) :
@@ -404,8 +422,8 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℂ E]
 
-/-- For a boundaryless model of finite dimension, a `C¹` chart identifies a holomorphic stalk with
-a stalk on `Fin (Module.finrank ℂ E) → ℂ`. -/
+/-- For a boundaryless model of finite dimension, a $`C^1` chart identifies a holomorphic stalk with
+a stalk on {lean}`Fin (Module.finrank ℂ E) → ℂ`. -/
 def holomorphicStalkEquivFin (c : OpenPartialHomeomorph X H)
     (hc : c ∈ IsManifold.maximalAtlas I 1 X) {x : X} (hx : x ∈ c.source) :
     (holomorphicStructureSheaf I X).presheaf.stalk x ≃+*
@@ -417,8 +435,8 @@ def holomorphicStalkEquivFin (c : OpenPartialHomeomorph X H)
     (IsManifold.mem_maximalAtlas_of_ne_zero one_ne_zero hc) x hx
     (ContinuousLinearEquiv.ofFinrankEq (by simp))
 
-/-- `holomorphicStalkEquivFin` is `holomorphicStalkEquivModelSpace` specialized to
-`ContinuousLinearEquiv.ofFinrankEq`. -/
+/-- {name}`holomorphicStalkEquivFin` is {name}`holomorphicStalkEquivModelSpace` specialized to
+{name}`ContinuousLinearEquiv.ofFinrankEq`. -/
 theorem holomorphicStalkEquivFin_eq (c : OpenPartialHomeomorph X H)
     (hc : c ∈ IsManifold.maximalAtlas I 1 X) {x : X} (hx : x ∈ c.source) :
     c.holomorphicStalkEquivFin hc hx =
@@ -438,7 +456,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
 /-- For a boundaryless model, chart comparison identifies a holomorphic stalk with a stalk on a
-chosen continuously linearly equivalent model space. The choice of `V : Type` also covers
+chosen continuously linearly equivalent model space. The choice of {lean}`V : Type` also covers
 higher-universe manifold models. -/
 def stalkEquivModelSpace
     (x : X) (e : E ≃L[ℂ] V) :
@@ -447,7 +465,7 @@ def stalkEquivModelSpace
   (chartAt H x).holomorphicStalkEquivModelSpace (IsManifold.chart_mem_maximalAtlas x)
     x (mem_chart_source H x) e
 
-/-- The inverse chart comparison is pullback along the chart followed by `e`. -/
+/-- The inverse chart comparison is pullback along the chart followed by {lean}`e`. -/
 theorem stalkEquivModelSpace_symm_apply
     (x : X) (e : E ≃L[ℂ] V)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk (e (extChartAt I x x))) :
@@ -493,7 +511,7 @@ theorem eval_stalkEquivModelSpace
       eval I X x s := by
   rw [← eval_stalkEquivModelSpace_symm, RingEquiv.symm_apply_apply]
 
-/-- On function germs, the inverse chart comparison is composition with the chart and `e`. -/
+/-- On function germs, the inverse chart comparison is composition with the chart and {lean}`e`. -/
 @[simp↓]
 theorem toFilterGerm_stalkEquivModelSpace_symm
     (x : X) (e : E ≃L[ℂ] V)
@@ -505,7 +523,8 @@ theorem toFilterGerm_stalkEquivModelSpace_symm
   simp only [stalkEquivModelSpace_symm_apply, toFilterGerm_stalkPullback, Function.comp_apply]
 
 omit [I.Boundaryless] [IsManifold I ω X] in
-/-- The inverse of the chart comparison map `e ∘ extChartAt I x` tends to `x` at the image of `x`.
+/-- The inverse of the chart comparison map {lean}`e ∘ extChartAt I x` tends to {lean}`x` at the
+image of {lean}`x`.
 -/
 theorem tendsto_extChartAt_symm_comp_symm (x : X) (e : E ≃L[ℂ] V) :
     Tendsto ((extChartAt I x).symm ∘ e.symm) (𝓝 (e (extChartAt I x x))) (𝓝 x) := by
@@ -513,7 +532,7 @@ theorem tendsto_extChartAt_symm_comp_symm (x : X) (e : E ≃L[ℂ] V) :
   rw [e.symm_apply_apply] at he
   simpa only [extChartAt_to_inv] using (continuousAt_extChartAt_symm x).tendsto.comp he
 
-/-- On function germs, chart comparison is composition with the inverse chart and `e.symm`. -/
+/-- On function germs, chart comparison is composition with the inverse chart and {lean}`e.symm`. -/
 @[simp↓]
 theorem toFilterGerm_stalkEquivModelSpace
     (x : X) (e : E ≃L[ℂ] V) (s : (holomorphicStructureSheaf I X).presheaf.stalk x) :
@@ -525,9 +544,9 @@ theorem toFilterGerm_stalkEquivModelSpace
     (IsManifold.chart_mem_maximalAtlas x) x (mem_chart_source H x) e s
 
 omit [IsManifold I ω X] in
-/-- A chart at `x`, followed by a linear isomorphism onto a model in `Type`, identifies the
-holomorphic stalk at `x` with a holomorphic stalk of a finite-dimensional complex vector space of
-the same dimension. -/
+/-- A chart at {lean}`x`, followed by a linear isomorphism onto a model in {lean}`Type`, identifies
+the holomorphic stalk at {lean}`x` with a holomorphic stalk of a finite-dimensional complex vector
+space of the same dimension. -/
 theorem exists_ringEquiv_stalk_modelSpace [FiniteDimensional ℂ E] [IsManifold I 1 X] (x : X) :
     ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : NormedSpace ℂ V) (_ : FiniteDimensional ℂ V)
       (v : V), Module.finrank ℂ V = Module.finrank ℂ E ∧
@@ -560,8 +579,9 @@ end ContinuousLinearEquiv
 namespace TauCeti.holomorphicStructureSheaf
 
 /-- An isomorphism-invariant property of commutative rings holds for every holomorphic stalk of
-`Fin n → ℂ` as soon as it holds for `ℂ` and passes, for every `n : ℕ`, from the holomorphic stalk
-of `Fin n → ℂ` at `0` to the holomorphic stalk of `(Fin n → ℂ) × ℂ` at `(0, 0)`. -/
+{lean}`Fin n → ℂ` as soon as it holds for $`\mathbb{C}` and passes, for every $`n : \mathbb{N}`,
+from the holomorphic stalk of {lean}`Fin n → ℂ` at $`0` to the holomorphic stalk of
+{lean}`(Fin n → ℂ) × ℂ` at $`(0, 0)`. -/
 theorem stalk_induction_modelSpace (P : ∀ (R : Type) [CommRing R], Prop)
     (hequiv : ∀ {A B : Type} [CommRing A] [CommRing B], (A ≃+* B) → P A → P B)
     (h₀ : P ℂ)
@@ -601,9 +621,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {X : Type} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I 1 X]
 
 /-- An isomorphism-invariant property of commutative rings holds for every holomorphic stalk of a
-finite-dimensional complex manifold without boundary as soon as it holds for `ℂ` and passes, for
-every `n : ℕ`, from the holomorphic stalk of `Fin n → ℂ` at `0` to the holomorphic stalk of
-`(Fin n → ℂ) × ℂ` at `(0, 0)`. -/
+finite-dimensional complex manifold without boundary as soon as it holds for $`\mathbb{C}` and
+passes, for every $`n : \mathbb{N}`, from the holomorphic stalk of {forward_lean}`Fin n → ℂ` at $`0`
+to the holomorphic stalk of {forward_lean}`(Fin n → ℂ) × ℂ` at $`(0, 0)`. -/
 theorem stalk_induction (P : ∀ (R : Type) [CommRing R], Prop)
     (hequiv : ∀ {A B : Type} [CommRing A] [CommRing B], (A ≃+* B) → P A → P B)
     (h₀ : P ℂ)

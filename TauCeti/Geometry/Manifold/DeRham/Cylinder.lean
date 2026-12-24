@@ -13,63 +13,74 @@ import TauCeti.Geometry.Manifold.DeRham.Euclidean
 import TauCeti.Geometry.Manifold.DeRham.HomotopyInvariance
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported cohomology of a cylinder in degree one
 
-Let `N` be a compact connected nonempty manifold. This file computes the first compactly supported
-de Rham cohomology of the cylinder `ℝ × N`: pullback along the projection `ℝ × N → ℝ` is an
-isomorphism
+Let $`N` be a compact connected nonempty manifold. This file computes the first compactly supported
+de Rham cohomology of the cylinder $`\mathbb{R} \times N`: pullback along the projection
+$`\mathbb{R} \times N \to \mathbb{R}` is an isomorphism
 
-`H¹_c(ℝ) ≅ H¹_c(ℝ × N)`
+$`H^1_c(\mathbb{R}) \cong H^1_c(\mathbb{R} \times N)`
 
-(`TauCeti.compactlySupportedDeRhamCohomology.bijective_map_fst`), and for every `x₀ ∈ N` its
-inverse is pullback along the line `r ↦ (r, x₀)`
-(`TauCeti.compactlySupportedDeRhamCohomology.bijective_map_prodMk`). Since integration identifies
-`H¹_c(ℝ)` with `ℝ`, a compactly supported closed one-form `α` on `ℝ × N` is the differential of a
-compactly supported function exactly when its integral along one line vanishes,
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.bijective_map_fst`), and for every
+$`x_0 \in N` its inverse is pullback along the line $`r \mapsto (r, x_0)`
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.bijective_map_prodMk`). Since integration
+identifies $`H^1_c(\mathbb{R})` with $`\mathbb{R}`, a compactly supported closed one-form $`\alpha`
+on $`\mathbb{R} \times N` is the differential of a compactly supported function exactly when its
+integral along one line vanishes,
 
-`∫ α_(r, x₀)(∂_r) dr = 0`
+$`\int \alpha_{(r, x_0)}(\partial_r)\, dr = 0`
 
-(`TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_integral_eq_zero`), and `H¹_c(ℝ × N)`
-is a line (`TauCeti.finrank_compactlySupportedDeRhamCohomology_prod_real`). For the circle
-`N = ℝ / pℤ` this is `H¹_c(ℝ × S¹) ≅ ℝ`, in which the compactly supported flux of symplectic
-isotopies of the cylinder `ℝ × S¹` takes its values. Neither compactness nor connectedness of `N`
-can be dropped: `H¹_c(ℝ²) = 0`, and the cylinder over two points has a two-dimensional `H¹_c`.
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_integral_eq_zero`), and
+$`H^1_c(\mathbb{R} \times N)` is a line
+({forward}`TauCeti.finrank_compactlySupportedDeRhamCohomology_prod_real`). For the circle
+$`N = \mathbb{R} / p\mathbb{Z}` this is $`H^1_c(\mathbb{R} \times S^1) \cong \mathbb{R}`, in which
+the compactly supported flux of symplectic isotopies of the cylinder $`\mathbb{R} \times S^1` takes
+its values. Neither compactness nor connectedness of $`N` can be dropped:
+$`H^1_c(\mathbb{R}^2) = 0`, and the cylinder over two points has a two-dimensional $`H^1_c`.
 
-The proof shows that pullback along `r ↦ (r, x₀)` is injective. Let `α` be compactly supported and
-closed, supported in `[-R, R] × N`, with compactly supported exact pullback to the line.
+The proof shows that pullback along $`r \mapsto (r, x_0)` is injective. Let $`\alpha` be compactly
+supported and closed, supported in $`[-R, R] \times N`, with compactly supported exact pullback to
+the line.
 
-* **`α` is exact.** The identity of `ℝ × N` is homotopic to `(r, x) ↦ (R + 1, x)`, which factors
-  through the slice `x ↦ (R + 1, x)`, along which `α` pulls back to zero. So the de Rham class of
-  `α` vanishes, and `α = df` for a smooth function `f`.
-* **`f` is constant at both ends.** Its differential vanishes on the two connected ends
-  `(R, ∞) × N` and `(-∞, -R) × N`, so `f` is constant on each of them.
-* **The two constants agree.** By the fundamental theorem of calculus along the line, their
-  difference is the integral of the pullback of `α`, which vanishes because that pullback is the
-  differential of a compactly supported function. Subtracting the common constant from `f` gives a
-  compactly supported primitive of `α`.
+* *$`\alpha` is exact.* The identity of $`\mathbb{R} \times N` is homotopic to
+  $`(r, x) \mapsto (R + 1, x)`, which factors through the slice $`x \mapsto (R + 1, x)`, along which
+  $`\alpha` pulls back to zero. So the de Rham class of $`\alpha` vanishes, and $`\alpha = df` for a
+  smooth function $`f`.
+* *$`f` is constant at both ends.* Its differential vanishes on the two connected ends
+  $`(R, \infty) \times N` and $`(-\infty, -R) \times N`, so $`f` is constant on each of them.
+* *The two constants agree.* By the fundamental theorem of calculus along the line, their difference
+  is the integral of the pullback of $`\alpha`, which vanishes because that pullback is the
+  differential of a compactly supported function. Subtracting the common constant from $`f` gives a
+  compactly supported primitive of $`\alpha`.
 
 ## Main results
 
-* `TauCeti.mem_exactCompactlySupportedForms_of_mpullback_prodMk`: a compactly supported closed
-  one-form whose pullback to a line `r ↦ (r, x₀)` is compactly supported exact is itself
-  compactly supported exact.
-* `TauCeti.compactlySupportedDeRhamCohomology.bijective_map_prodMk`,
-  `TauCeti.compactlySupportedDeRhamCohomology.bijective_map_fst`: pullback along a line and along
-  the projection are mutually inverse isomorphisms between `H¹_c(ℝ × N)` and `H¹_c(ℝ)`.
-* `TauCeti.compactlySupportedDeRhamCohomology.integral_map_prodMk_mk`: pulling back along a line
-  and integrating over `ℝ` is the line integral `∫ α_(r, x₀)(∂_r) dr`.
-* `TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_integral_eq_zero`: a compactly
-  supported closed one-form on `ℝ × N` is compactly supported exact exactly when its integral
-  along a line vanishes.
-* `TauCeti.finrank_compactlySupportedDeRhamCohomology_prod_real`: `H¹_c(ℝ × N)` is a line.
+* {forward}`TauCeti.mem_exactCompactlySupportedForms_of_mpullback_prodMk`: a compactly supported
+  closed one-form whose pullback to a line $`r \mapsto (r, x_0)` is compactly supported exact is
+  itself compactly supported exact.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.bijective_map_prodMk`,
+  {forward}`TauCeti.compactlySupportedDeRhamCohomology.bijective_map_fst`: pullback along a line and
+  along the projection are mutually inverse isomorphisms between $`H^1_c(\mathbb{R} \times N)` and
+  $`H^1_c(\mathbb{R})`.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.integral_map_prodMk_mk`: pulling back along a
+  line and integrating over $`\mathbb{R}` is the line integral
+  $`\int \alpha_{(r, x_0)}(\partial_r)\, dr`.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_integral_eq_zero`: a compactly
+  supported closed one-form on $`\mathbb{R} \times N` is compactly supported exact exactly when its
+  integral along a line vanishes.
+* {forward}`TauCeti.finrank_compactlySupportedDeRhamCohomology_prod_real`:
+  $`H^1_c(\mathbb{R} \times N)` is a line.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4 (compactly
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4 (compactly
   supported cohomology and the Poincaré lemma for compact supports,
-  `H^•_c(M × ℝ) ≅ H^(• - 1)_c(M)`).
+  $`H^\bullet_c(M \times \mathbb{R}) \cong H^{\bullet - 1}_c(M)`).
 -/
 
 public section
@@ -84,8 +95,8 @@ namespace TauCeti
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-/-- The homotopy `((r, x), t) ↦ ((1 - t) r + t a, x)` from the identity of `ℝ × N` to the map
-`(r, x) ↦ (a, x)` is smooth. -/
+/-- The homotopy $`((r, x), t) \mapsto ((1 - t) r + t a, x)` from the identity of
+$`\mathbb{R} \times N` to the map $`(r, x) \mapsto (a, x)` is smooth. -/
 private theorem contMDiff_homotopy_const_fst (a : ℝ) :
     ContMDiff ((𝓘(ℝ).prod I).prod (𝓡∂ 1)) (𝓘(ℝ).prod I) ∞
       fun p : (ℝ × N) × Icc (0 : ℝ) 1 ↦ ((1 - (p.2 : ℝ)) * p.1.1 + (p.2 : ℝ) * a, p.1.2) := by
@@ -100,15 +111,16 @@ private theorem contMDiff_homotopy_const_fst (a : ℝ) :
 
 variable [IsManifold I ∞ N]
 
-/-- A smooth one-form on `ℝ × N` vanishing at every point of the slice `{a} × N` pulls back to zero
-along the slice `x ↦ (a, x)`. -/
+/-- A smooth one-form on $`\mathbb{R} \times N` vanishing at every point of the slice
+$`\{a\} \times N` pulls back to zero along the slice $`x \mapsto (a, x)`. -/
 private theorem mpullback_prodMk_left_eq_zero {α : SmoothForm (𝓘(ℝ).prod I) (ℝ × N) ℝ 1} {a : ℝ}
     (ha : ∀ x : N, α.val (a, x) = 0) :
     SmoothForm.mpullback (fun x : N ↦ (a, x)) (contMDiff_const.prodMk contMDiff_id) α = 0 := by
   ext x v
   simp [SmoothForm.coe_mpullback, mpullback_apply, ha]
 
-/-- A compactly supported one-form on `ℝ × N` is supported in `[-R, R] × N` for some `R`. -/
+/-- A compactly supported one-form on $`\mathbb{R} \times N` is supported in $`[-R, R] \times N` for
+some $`R`. -/
 private theorem exists_forall_lt_abs_imp_eq_zero {α : SmoothForm (𝓘(ℝ).prod I) (ℝ × N) ℝ 1}
     (hα : α ∈ compactlySupportedForms (𝓘(ℝ).prod I) (ℝ × N) 1) :
     ∃ R : ℝ, ∀ y : ℝ × N, R < |y.1| → α.val y = 0 := by
@@ -117,8 +129,9 @@ private theorem exists_forall_lt_abs_imp_eq_zero {α : SmoothForm (𝓘(ℝ).pro
   exact ⟨R, fun y hy ↦ image_eq_zero_of_notMem_tsupport fun h ↦
     (hR y h).not_gt (by rwa [Real.norm_eq_abs])⟩
 
-/-- A smooth function on `ℝ × N` whose differential vanishes outside `[-R, R] × N` is constant on
-`s × N` for every preconnected open set `s` of reals of absolute value greater than `R`. -/
+/-- A smooth function on $`\mathbb{R} \times N` whose differential vanishes outside
+$`[-R, R] \times N` is constant on $`s \times N` for every preconnected open set {lean}`s` of reals
+of absolute value greater than {lean}`R`. -/
 private theorem apply_eq_of_mextDeriv_eq_zero [PreconnectedSpace N] {f : ℝ × N → ℝ}
     (hf : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) ∞ f) {R : ℝ}
     (hR : ∀ y : ℝ × N, R < |y.1| → mextDeriv (RoughForm.ofFunction (𝓘(ℝ).prod I) f) y = 0)
@@ -129,8 +142,9 @@ private theorem apply_eq_of_mextDeriv_eq_zero [PreconnectedSpace N] {f : ℝ × 
     ⟨hz, trivial⟩
   exact mextDeriv_ofFunction_apply_eq_zero_iff.mp (hR w (hsR _ hw.1))
 
-/-- Along the line `r ↦ (r, x₀)`, a primitive `f` of a one-form `α` on `ℝ × N` changes as a
-primitive `G` of the pullback of `α` to the line does, by the fundamental theorem of calculus. -/
+/-- Along the line $`r \mapsto (r, x_0)`, a primitive {lean}`f` of a one-form {lean}`α` on
+$`\mathbb{R} \times N` changes as a primitive {lean}`G` of the pullback of {lean}`α` to the line
+does, by the fundamental theorem of calculus. -/
 private theorem apply_sub_apply_eq_of_mpullback {α : SmoothForm (𝓘(ℝ).prod I) (ℝ × N) ℝ 1}
     {f : ℝ × N → ℝ} (hf : ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) ∞ f)
     (hdf : mextDeriv (RoughForm.ofFunction (𝓘(ℝ).prod I) f) = α.val) (x₀ : N) {G : ℝ → ℝ}
@@ -146,9 +160,9 @@ private theorem apply_sub_apply_eq_of_mpullback {α : SmoothForm (𝓘(ℝ).prod
   rw [← hline, ← hdf]
   exact (pathIntegral_mextDeriv_ofFunction (hf.of_le (by simp)) (hι.of_le (by simp)) a b).symm
 
-/-- **A closed one-form on `ℝ × N` vanishing outside a band is exact.** If it vanishes outside
-`[-R, R] × N`, the identity of `ℝ × N` is homotopic to a map through a slice `{a} × N` on which it
-vanishes. -/
+/-- *A closed one-form on $`\mathbb{R} \times N` vanishing outside a band is exact.* If it vanishes
+outside $`[-R, R] \times N`, the identity of $`\mathbb{R} \times N` is homotopic to a map through a
+slice $`\{a\} \times N` on which it vanishes. -/
 private theorem mem_exactForms_of_forall_lt_abs_imp_eq_zero
     {α : SmoothForm (𝓘(ℝ).prod I) (ℝ × N) ℝ 1} (hcl : α ∈ closedForms (𝓘(ℝ).prod I) (ℝ × N) 1)
     {R : ℝ} (hR : ∀ y : ℝ × N, R < |y.1| → α.val y = 0) :
@@ -172,10 +186,11 @@ private theorem mem_exactForms_of_forall_lt_abs_imp_eq_zero
 
 variable [CompactSpace N] [PreconnectedSpace N]
 
-/-- **Compactly supported primitives on a cylinder.** Let `N` be a compact connected manifold and
-`x₀ ∈ N`. A compactly supported closed one-form on `ℝ × N` whose pullback along the line
-`r ↦ (r, x₀)` is the differential of a compactly supported function on `ℝ` is itself the
-differential of a compactly supported function on `ℝ × N`. -/
+/-- *Compactly supported primitives on a cylinder.* Let {lean}`N` be a compact connected manifold
+and $`x_0 \in N`. A compactly supported closed one-form on $`\mathbb{R} \times N` whose pullback
+along the line $`r \mapsto (r, x_0)` is the differential of a compactly supported function on
+$`\mathbb{R}` is itself the differential of a compactly supported function on
+$`\mathbb{R} \times N`. -/
 theorem mem_exactCompactlySupportedForms_of_mpullback_prodMk
     {α : SmoothForm (𝓘(ℝ).prod I) (ℝ × N) ℝ 1}
     (hα : α ∈ compactlySupportedClosedForms (𝓘(ℝ).prod I) (ℝ × N) 1) (x₀ : N)
@@ -232,8 +247,9 @@ namespace compactlySupportedDeRhamCohomology
 
 variable [T1Space N]
 
-/-- **Pullback to a line is injective on `H¹_c` of a cylinder.** For a compact connected manifold
-`N` and `x₀ ∈ N`, pullback along the line `r ↦ (r, x₀)` is injective on `H¹_c(ℝ × N)`. -/
+/-- *Pullback to a line is injective on $`H^1_c` of a cylinder.* For a compact connected manifold
+{lean}`N` and $`x_0 \in N`, pullback along the line $`r \mapsto (r, x_0)` is injective on
+$`H^1_c(\mathbb{R} \times N)`. -/
 theorem injective_map_prodMk (x₀ : N) :
     Function.Injective (map (I := 𝓘(ℝ)) (I' := 𝓘(ℝ).prod I) (fun r : ℝ ↦ (r, x₀))
       (contMDiff_id.prodMk contMDiff_const)
@@ -245,8 +261,9 @@ theorem injective_map_prodMk (x₀ : N) :
     (mem_exactCompactlySupportedForms_of_mpullback_prodMk α.property x₀ hc)
 
 omit [IsManifold I ∞ N] [PreconnectedSpace N] in
-/-- Pulling back along the projection `ℝ × N → ℝ` and then along a line `r ↦ (r, x₀)` is the
-identity of `H^k_c(ℝ)`, since the line is a section of the projection. -/
+/-- Pulling back along the projection $`\mathbb{R} \times N \to \mathbb{R}` and then along a line
+$`r \mapsto (r, x_0)` is the identity of $`H^k_c(\mathbb{R})`, since the line is a section of the
+projection. -/
 @[simp]
 theorem map_prodMk_map_fst [IsManifold I 2 N] (x₀ : N) {k : ℕ}
     (c : compactlySupportedDeRhamCohomology 𝓘(ℝ) ℝ k) :
@@ -259,8 +276,8 @@ theorem map_prodMk_map_fst [IsManifold I 2 N] (x₀ : N) {k : ℕ}
   -- The composite `r ↦ (r, x₀).1` is the identity of `ℝ`.
   exact LinearMap.congr_fun (map_id (I := 𝓘(ℝ)) (M := ℝ) k) c
 
-/-- Pulling back along a line `r ↦ (r, x₀)` and then along the projection `ℝ × N → ℝ` is the
-identity of `H¹_c(ℝ × N)`. -/
+/-- Pulling back along a line $`r \mapsto (r, x_0)` and then along the projection
+$`\mathbb{R} \times N \to \mathbb{R}` is the identity of $`H^1_c(\mathbb{R} \times N)`. -/
 @[simp]
 theorem map_fst_map_prodMk (x₀ : N)
     (c : compactlySupportedDeRhamCohomology (𝓘(ℝ).prod I) (ℝ × N) 1) :
@@ -271,16 +288,18 @@ theorem map_fst_map_prodMk (x₀ : N)
         ((isClosed_singleton (x := x₀)).isProperMap_prodMk_right) 1 c) = c :=
   injective_map_prodMk x₀ (map_prodMk_map_fst x₀ _)
 
-/-- **`H¹_c` of a cylinder is `H¹_c` of the line.** For a compact connected manifold `N` and
-`x₀ ∈ N`, pullback along the line `r ↦ (r, x₀)` is an isomorphism `H¹_c(ℝ × N) ≅ H¹_c(ℝ)`. -/
+/-- *$`H^1_c` of a cylinder is $`H^1_c` of the line.* For a compact connected manifold {lean}`N` and
+$`x_0 \in N`, pullback along the line $`r \mapsto (r, x_0)` is an isomorphism
+$`H^1_c(\mathbb{R} \times N) \cong H^1_c(\mathbb{R})`. -/
 theorem bijective_map_prodMk (x₀ : N) :
     Function.Bijective (map (I := 𝓘(ℝ)) (I' := 𝓘(ℝ).prod I) (fun r : ℝ ↦ (r, x₀))
       (contMDiff_id.prodMk contMDiff_const)
       ((isClosed_singleton (x := x₀)).isProperMap_prodMk_right) 1) :=
   ⟨injective_map_prodMk x₀, fun c ↦ ⟨_, map_prodMk_map_fst x₀ c⟩⟩
 
-/-- **`H¹_c` of a cylinder is `H¹_c` of the line.** For a compact connected nonempty manifold `N`,
-pullback along the projection is an isomorphism `H¹_c(ℝ) ≅ H¹_c(ℝ × N)`. -/
+/-- *$`H^1_c` of a cylinder is $`H^1_c` of the line.* For a compact connected nonempty manifold
+{lean}`N`, pullback along the projection is an isomorphism
+$`H^1_c(\mathbb{R}) \cong H^1_c(\mathbb{R} \times N)`. -/
 theorem bijective_map_fst [Nonempty N] :
     Function.Bijective (map (I := 𝓘(ℝ).prod I) (I' := 𝓘(ℝ)) (Prod.fst : ℝ × N → ℝ) contMDiff_fst
       isProperMap_fst_of_compactSpace 1) := by
@@ -289,8 +308,8 @@ theorem bijective_map_fst [Nonempty N] :
       ((isClosed_singleton (x := x₀)).isProperMap_prodMk_right) 1) h,
     fun c ↦ ⟨_, map_fst_map_prodMk x₀ c⟩⟩
 
-/-- Pullback along a line of the cylinder `ℝ × N` does not depend on the line: on `H¹_c(ℝ × N)`
-both are inverse to pullback along the projection. -/
+/-- Pullback along a line of the cylinder $`\mathbb{R} \times N` does not depend on the line: on
+$`H^1_c(\mathbb{R} \times N)` both are inverse to pullback along the projection. -/
 theorem map_prodMk_eq_map_prodMk (x₀ x₁ : N) :
     map (I := 𝓘(ℝ)) (I' := 𝓘(ℝ).prod I) (fun r : ℝ ↦ (r, x₀))
         (contMDiff_id.prodMk contMDiff_const)
@@ -302,9 +321,10 @@ theorem map_prodMk_eq_map_prodMk (x₀ x₁ : N) :
   exact map_prodMk_map_fst x₀ _
 
 omit [CompactSpace N] [PreconnectedSpace N] in
-/-- **The line integral on `H¹_c` of a cylinder.** Pulling the class of a compactly supported
-closed one-form `α` on `ℝ × N` back along the line `r ↦ (r, x₀)` and integrating it over `ℝ` gives
-the line integral `∫ α_(r, x₀)(∂_r) dr`. -/
+/-- *The line integral on $`H^1_c` of a cylinder.* Pulling the class of a compactly supported closed
+one-form {lean}`α` on $`\mathbb{R} \times N` back along the line $`r \mapsto (r, x_0)` and
+integrating it over $`\mathbb{R}` gives the line integral
+$`\int \alpha_{(r, x_0)}(\partial_r)\, dr`. -/
 theorem integral_map_prodMk_mk
     (α : compactlySupportedClosedForms (𝓘(ℝ).prod I) (ℝ × N) 1) (x₀ : N) :
     integral Manifold.Orientation.real
@@ -323,10 +343,11 @@ theorem integral_map_prodMk_mk
   -- model spaces `ℝ` and `E`.
   rfl
 
-/-- **Compactly supported primitives on a cylinder, by a line integral.** Let `N` be a compact
-connected manifold and `x₀ ∈ N`. A compactly supported closed one-form `α` on `ℝ × N` is the
-differential of a compactly supported function exactly when its integral along the line through
-`x₀` vanishes: `∫ α_(r, x₀)(∂_r) dr = 0`. -/
+/-- *Compactly supported primitives on a cylinder, by a line integral.* Let {lean}`N` be a compact
+connected manifold and $`x_0 \in N`. A compactly supported closed one-form {lean}`α` on
+$`\mathbb{R} \times N` is the differential of a compactly supported function exactly when its
+integral along the line through {lean}`x₀` vanishes: $`\int \alpha_{(r, x_0)}(\partial_r)\, dr = 0`.
+-/
 theorem mk_eq_zero_iff_integral_eq_zero
     (α : compactlySupportedClosedForms (𝓘(ℝ).prod I) (ℝ × N) 1) (x₀ : N) :
     mk _ 1 α = 0 ↔ ∫ r, α.val.val (r, x₀) (fun _ ↦ ((1 : ℝ), (0 : E))) = 0 := by
@@ -336,15 +357,16 @@ theorem mk_eq_zero_iff_integral_eq_zero
 
 end compactlySupportedDeRhamCohomology
 
-/-- **`H¹_c` of a cylinder is a line.** For a compact connected nonempty manifold `N`, the first
-compactly supported de Rham cohomology of `ℝ × N` is one-dimensional. -/
+/-- *$`H^1_c` of a cylinder is a line.* For a compact connected nonempty manifold {lean}`N`, the
+first compactly supported de Rham cohomology of $`\mathbb{R} \times N` is one-dimensional. -/
 theorem finrank_compactlySupportedDeRhamCohomology_prod_real [T1Space N] [Nonempty N] :
     finrank ℝ (compactlySupportedDeRhamCohomology (𝓘(ℝ).prod I) (ℝ × N) 1) = 1 := by
   rw [← (LinearEquiv.ofBijective _
       (compactlySupportedDeRhamCohomology.bijective_map_fst (I := I) (N := N))).finrank_eq]
   exact finrank_compactlySupportedDeRhamCohomology_normedSpace (E := ℝ) (finrank_self ℝ)
 
-/-- For a compact connected nonempty manifold `N`, `H¹_c(ℝ × N)` is finite-dimensional. -/
+/-- For a compact connected nonempty manifold {lean}`N`, $`H^1_c(\mathbb{R} \times N)` is
+finite-dimensional. -/
 instance finiteDimensional_compactlySupportedDeRhamCohomology_prod_real [T1Space N] [Nonempty N] :
     FiniteDimensional ℝ (compactlySupportedDeRhamCohomology (𝓘(ℝ).prod I) (ℝ × N) 1) :=
   Module.finite_of_finrank_eq_succ finrank_compactlySupportedDeRhamCohomology_prod_real

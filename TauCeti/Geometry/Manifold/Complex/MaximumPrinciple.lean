@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi maximum test on complex submanifolds
@@ -19,26 +22,29 @@ is nonpositive on the image of the tangent map. Consequently a nonempty compact 
 of positive dimension cannot immerse holomorphically into a strictly plurisubharmonic domain.
 The ambient space may itself be a complex manifold, not just a complex vector space.
 
-Real `C²` regularity and Levi positivity are stated in the preferred holomorphic charts. The
+Real $`C^2` regularity and Levi positivity are stated in the preferred holomorphic charts. The
 conclusions use the actual manifold derivative, with the canonical tangent-to-model maps made
 explicit. Neither real criticality of the ambient function nor an embedding hypothesis is needed.
 The compactness obstruction applies in particular to embedded complex submanifolds, and requires
 no properness hypothesis on the immersion.
 
-`not_isImmersion_of_isManifoldStrictlyPlurisubharmonicAt` states the obstruction using
-manifold strict plurisubharmonicity and real manifold `C²` regularity.
+{forward (full := TauCeti.not_isImmersion_of_isManifoldStrictlyPlurisubharmonicAt)}`not_isImmersion_of_isManifoldStrictlyPlurisubharmonicAt`
+states the obstruction using manifold strict plurisubharmonicity and real manifold $`C^2`
+regularity.
 
-More generally, if the ambient function is only strongly `q`-pseudoconvex, so that its Levi form
-is positive on a complex subspace of codimension at most `q`, then a nonempty compact complex
-manifold immersing holomorphically into the domain has complex dimension at most `q`
-(`finrank_le_of_isStronglyPseudoconvexAt`, and `finrank_le_of_isManifoldStronglyPseudoconvexAt`
+More generally, if the ambient function is only strongly $`q`-pseudoconvex, so that its Levi form is
+positive on a complex subspace of codimension at most $`q`, then a nonempty compact complex manifold
+immersing holomorphically into the domain has complex dimension at most $`q`
+({forward (full := TauCeti.finrank_le_of_isStronglyPseudoconvexAt)}`finrank_le_of_isStronglyPseudoconvexAt`,
+and
+{forward (full := TauCeti.finrank_le_of_isManifoldStronglyPseudoconvexAt)}`finrank_le_of_isManifoldStronglyPseudoconvexAt`
 on a complex manifold). This version needs a finite-dimensional ambient model, while the strictly
 plurisubharmonic obstruction does not.
 
 ## References
 
-* R. Hain, *Notes on the Morse theory of complex manifolds*.
-* J. Milnor, *Morse Theory*, §7.
+* R. Hain, _Notes on the Morse theory of complex manifolds_.
+* J. Milnor, _Morse Theory_, §7.
 -/
 
 public section
@@ -58,9 +64,9 @@ variable {E F H K M N : Type*}
   [TopologicalSpace N] [ChartedSpace K N]
   {f : N → ℝ} {g : M → N} {x : M}
 
-/-- At a local maximum of a holomorphic pullback, the ambient Levi form is nonpositive on the
-image of every tangent vector. The ambient real function need only be `C²` in a chart at `g x`.
-In particular, `g x` need not be an ambient critical point. -/
+/-- At a local maximum of a holomorphic pullback, the ambient Levi form is nonpositive on the image
+of every tangent vector. The ambient real function need only be $`C^2` in a chart at {lean}`g x`. In
+particular, {lean}`g x` need not be an ambient critical point. -/
 theorem re_leviForm_mfderiv_nonpos_of_isLocalMax
     (hf : ContDiffAt ℝ 2 (f ∘ (extChartAt J (g x)).symm) (extChartAt J (g x) (g x)))
     (hg : ContMDiffAt I J 2 g x) (hmax : IsLocalMax (f ∘ g) x)
@@ -94,7 +100,7 @@ theorem re_leviForm_mfderiv_nonpos_of_isLocalMax
   simpa only [G, z, ← MDifferentiableAt.tangentSpaceCastModel_mfderiv_apply
     (hg.mdifferentiableAt (by norm_num))] using hnonpos
 
-/-- For a real function that is `C²` near the image of a complex `C²` map from a nonempty
+/-- For a real function that is $`C^2` near the image of a complex $`C^2` map from a nonempty
 compact complex manifold, at some point its Levi form is nonpositive on the whole tangent image.
 Continuity of the restriction follows from the chartwise regularity hypotheses. -/
 theorem exists_forall_re_leviForm_mfderiv_nonpos [CompactSpace M] [Nonempty M]
@@ -114,9 +120,9 @@ theorem exists_forall_re_leviForm_mfderiv_nonpos [CompactSpace M] [Nonempty M]
   exact ⟨x, fun v ↦ re_leviForm_mfderiv_nonpos_of_isLocalMax (hf₂ x) (hg x)
     (hx.isLocalMax (by simp)) v⟩
 
-/-- **The compact complex submanifold obstruction.** A nonempty compact complex manifold with a
+/-- *The compact complex submanifold obstruction.* A nonempty compact complex manifold with a
 nonzero tangent direction cannot immerse holomorphically into a domain where a continuous real
-`C²` function has positive definite Levi form. This includes compact embedded complex
+$`C^2` function has positive definite Levi form. This includes compact embedded complex
 submanifolds of every positive complex dimension. -/
 theorem not_forall_injective_mfderiv_of_re_leviForm_pos
     [CompactSpace M] [Nonempty M] [Nontrivial E]
@@ -134,12 +140,12 @@ theorem not_forall_injective_mfderiv_of_re_leviForm_pos
     EmbeddingLike.map_ne_zero_iff.mpr (((hinj x).ne_iff' (map_zero _)).mpr hu)
   exact (not_lt_of_ge (hx u)) (hpos x _ hw)
 
-/-- **Compact complex submanifolds of strongly `q`-pseudoconvex domains.** If a nonempty compact
-complex manifold `M` immerses holomorphically into a domain carrying a real function that is
-`C²` and strongly `q`-pseudoconvex in the charts at every point of the image, then
-`dim_ℂ M ≤ q`. At a maximum of the restriction, the Levi form is nonpositive on the image of the
-tangent space, which therefore meets the Levi-positive subspace of codimension at most `q` only
-in `0`. -/
+/-- *Compact complex submanifolds of strongly {lean}`q`-pseudoconvex domains.* If a nonempty compact
+complex manifold {lean}`M` immerses holomorphically into a domain carrying a real function that is
+$`C^2` and strongly {lean}`q`-pseudoconvex in the charts at every point of the image, then
+$`\dim_{\mathbb{C}} M \le q`. At a maximum of the restriction, the Levi form is nonpositive on the
+image of the tangent space, which therefore meets the Levi-positive subspace of codimension at most
+{lean}`q` only in $`0`. -/
 theorem finrank_le_of_isStronglyPseudoconvexAt [CompactSpace M] [Nonempty M]
     [FiniteDimensional ℂ F] {q : ℕ}
     (hf₂ : ∀ x, ContDiffAt ℝ 2 (f ∘ (extChartAt J (g x)).symm)
@@ -167,7 +173,7 @@ theorem finrank_le_of_isStronglyPseudoconvexAt [CompactSpace M] [Nonempty M]
 variable {P : Type*} [TopologicalSpace P] [ChartedSpace F P] {u : P → ℝ} {i : M → P}
 
 /-- A nonempty compact complex manifold with a nonzero tangent direction admits no holomorphic
-`C²` immersion into a complex manifold carrying a real function that is `C²` and strictly
+$`C^2` immersion into a complex manifold carrying a real function that is $`C^2` and strictly
 plurisubharmonic at every point of the immersion's image. -/
 theorem not_isImmersion_of_isManifoldStrictlyPlurisubharmonicAt
     [CompactSpace M] [Nonempty M] [Nontrivial E]
@@ -188,10 +194,10 @@ theorem not_isImmersion_of_isManifoldStrictlyPlurisubharmonicAt
       Function.id_comp] using
       (isManifoldStrictlyPlurisubharmonicAt_iff.mp (hpos x) w hw)
 
-/-- **Compact complex submanifolds of strongly `q`-pseudoconvex manifolds.** A nonempty compact
-complex manifold admitting a holomorphic `C²` immersion into a complex manifold that carries a real
-function, `C²` and strongly `q`-pseudoconvex at every point of the image, has complex dimension at
-most `q`. No properness or exhaustion hypothesis on the function is needed. -/
+/-- *Compact complex submanifolds of strongly {lean}`q`-pseudoconvex manifolds.* A nonempty compact
+complex manifold admitting a holomorphic $`C^2` immersion into a complex manifold that carries a
+real function, $`C^2` and strongly {lean}`q`-pseudoconvex at every point of the image, has complex
+dimension at most {lean}`q`. No properness or exhaustion hypothesis on the function is needed. -/
 theorem finrank_le_of_isManifoldStronglyPseudoconvexAt [CompactSpace M] [Nonempty M]
     [FiniteDimensional ℂ F] {q : ℕ}
     (hpos : ∀ x, IsManifoldStronglyPseudoconvexAt F q u (i x))

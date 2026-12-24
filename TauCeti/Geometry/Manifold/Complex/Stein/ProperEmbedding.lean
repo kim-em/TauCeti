@@ -11,39 +11,44 @@ import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper holomorphic embeddings of and into Stein manifolds
 
-Let `f : X → Y` be an injective proper map of complex charted spaces whose differential
-`mfderiv I J f x` is injective at every point `x : X`. When `Y` is a Stein manifold and the
-source model is finite-dimensional, `X` inherits the Stein property
-(`TauCeti.IsSteinManifold.of_isProperMap_of_injective_mfderiv`):
+Let $`f : X \to Y` be an injective proper map of complex charted spaces whose differential
+$`\operatorname{mfderiv}(I, J, f, x)` is injective at every point $`x : X`. When $`Y` is a Stein
+manifold and the source model is finite-dimensional, $`X` inherits the Stein property
+({forward}`TauCeti.IsSteinManifold.of_isProperMap_of_injective_mfderiv`):
 
 * the source hull lies in the preimage of the ambient hull of the image
-  (`MDifferentiable.mapsTo_mholomorphicHull`); for a compact original set this preimage is compact
-  by properness, and the source hull is a closed subset of it;
-* global holomorphic functions on `Y` separate points of `X` after composition with `f`;
-* at each `x : X`, composing a global holomorphic coordinate map `G : Y → F` at `f x` with `f` and
-  with a continuous `ℂ`-linear left inverse `F →L[ℂ] E` of the injective differential of `G ∘ f` at
-  `x` produces a global holomorphic map `X → E` with injective differential at `x`.
+  ({name}`MDifferentiable.mapsTo_mholomorphicHull`); for a compact original set this preimage is
+  compact by properness, and the source hull is a closed subset of it;
+* global holomorphic functions on $`Y` separate points of $`X` after composition with $`f`;
+* at each $`x : X`, composing a global holomorphic coordinate map $`G : Y \to F` at $`f(x)` with
+  $`f` and with a continuous $`\mathbb{C}`-linear left inverse from $`F` to $`E` of the injective
+  differential of $`G \circ f` at $`x` produces a global holomorphic map $`X \to E` with injective
+  differential at $`x`.
 
-Neither `IsManifold` nor boundarylessness is needed for this inheritance. Together with the
+Neither {name}`IsManifold` nor boundarylessness is needed for this inheritance. Together with the
 induced analytic manifold structure on closed complex analytic submanifolds
-(`TauCeti.IsMAnalyticSubmanifold.exists_isSteinManifold_of_isClosed`), this yields **Steinness of
-holomorphic graphs** (`MDifferentiable.exists_isSteinManifold_range_graph`) for any holomorphic map
-from a nonempty boundaryless `C¹` Stein manifold `X` into a boundaryless `C¹` complex manifold `Y`,
-both with finite-dimensional models (the graph is closed in `X × Y` when `Y` is Hausdorff).
+({forward}`TauCeti.IsMAnalyticSubmanifold.exists_isSteinManifold_of_isClosed`), this yields
+*Steinness of holomorphic graphs* ({forward}`MDifferentiable.exists_isSteinManifold_range_graph`)
+for any holomorphic map from a nonempty boundaryless $`C^1` Stein manifold $`X` into a boundaryless
+$`C^1` complex manifold $`Y`, both with finite-dimensional models (the graph is closed in
+$`X \times Y` when $`Y` is Hausdorff).
 
 ## References
 
-* R. Narasimhan, *Imbedding of holomorphically complete complex spaces*, American Journal of
-  Mathematics **82** (1960), 917–934.
+* R. Narasimhan, _Imbedding of holomorphically complete complex spaces_, American Journal of
+  Mathematics *82* (1960), 917–934.
 * R. Remmert, *Sur les espaces analytiques holomorphiquement séparables et holomorphiquement
-  convexes*, Comptes Rendus de l'Académie des Sciences **243** (1956), 118–121.
-* H. Grauert and R. Remmert, *Theory of Stein Spaces*, Grundlehren der mathematischen
-  Wissenschaften **236**, Springer, 1979, Chapter IV.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., North-Holland,
+  convexes*, Comptes Rendus de l'Académie des Sciences *243* (1956), 118–121.
+* H. Grauert and R. Remmert, _Theory of Stein Spaces_, Grundlehren der mathematischen
+  Wissenschaften *236*, Springer, 1979, Chapter IV.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., North-Holland,
   1990, §5.1 and §5.3.
 -/
 
@@ -66,12 +71,11 @@ variable {E F H H' X Y : Type*}
   [TopologicalSpace X] [ChartedSpace H X]
   [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- **Proper injective holomorphic immersions into Stein manifolds have Stein source.** Let
-`f : X → Y` be an injective proper map into a Stein manifold `Y` from a source with
-finite-dimensional model `E`
-such that `mfderiv I J f x` is injective at every `x : X`. Then `X` is a Stein manifold. Neither
-`IsManifold` nor boundarylessness is needed, and holomorphy of `f` is derived from injectivity
-of `mfderiv`. -/
+/-- *Proper injective holomorphic immersions into Stein manifolds have Stein source.* Let
+$`f : X \to Y` be an injective proper map into a Stein manifold {lean}`Y` from a source with
+finite-dimensional model {lean}`E` such that $`\operatorname{mfderiv}(I, J, f, x)` is injective at
+every $`x : X`. Then {lean}`X` is a Stein manifold. Neither {name}`IsManifold` nor boundarylessness
+is needed, and holomorphy of {lean}`f` is derived from injectivity of {name}`mfderiv`. -/
 theorem IsSteinManifold.of_isProperMap_of_injective_mfderiv [FiniteDimensional ℂ E]
     [IsSteinManifold J Y] {f : X → Y}
     (hinj : Injective f) (hprop : IsProperMap f)
@@ -105,9 +109,10 @@ theorem IsSteinManifold.of_isProperMap_of_injective_mfderiv [FiniteDimensional �
     intro u v huv
     exact (tangentSpaceCastModel I x).injective (by rw [← hderiv u, ← hderiv v, huv])
 
-/-- Every closed `d`-dimensional complex analytic submanifold `s` of a boundaryless `C¹` Stein
-manifold `Y` admits an induced `C^ω` complex manifold structure modelled on `Fin d → ℂ` for which
-the inclusion `Subtype.val : s → Y` is a `C^ω` smooth embedding and `s` is a Stein manifold. -/
+/-- Every closed {lean}`d`-dimensional complex analytic submanifold {lean}`s` of a boundaryless
+$`C^1` Stein manifold {lean}`Y` admits an induced $`C^{\omega}` complex manifold structure modelled
+on {lean}`Fin d → ℂ` for which the inclusion {lean}`Subtype.val : s → Y` is a $`C^{\omega}` smooth
+embedding and {lean}`s` is a Stein manifold. -/
 theorem IsMAnalyticSubmanifold.exists_isSteinManifold_of_isClosed [J.Boundaryless]
     [IsManifold J 1 Y] [IsSteinManifold J Y] {N d : ℕ} {e_F : F ≃L[ℂ] Fin N → ℂ} {s : Set Y}
     (hs : IsMAnalyticSubmanifold J e_F d s) (hcl : IsClosed s) :
@@ -122,12 +127,13 @@ theorem IsMAnalyticSubmanifold.exists_isSteinManifold_of_isClosed [J.Boundaryles
   refine ⟨C, hM, hemb, IsSteinManifold.of_isProperMap_of_injective_mfderiv
     Subtype.val_injective hcl.isProperMap_subtypeVal (hemb.isImmersion.mfderiv_injective (by simp))⟩
 
-/-- The graph `Set.range (fun x ↦ (x, g x))` of a holomorphic map `g : X → Y` from a nonempty
-boundaryless `C¹` Stein manifold `X` into a boundaryless `C¹` complex manifold `Y`, both with
-finite-dimensional models (as witnessed by the coordinates `e_prod` on `E × F`), admits an induced
-`C^ω` complex manifold structure modelled on `Fin (Module.finrank ℂ E) → ℂ` for which the
-inclusion into `X × Y` is a `C^ω` smooth embedding and the graph is a Stein manifold. When `Y` is
-Hausdorff, the graph is also closed in `X × Y` by `Continuous.isClosed_graph`. -/
+/-- The graph {lean}`Set.range (fun x ↦ (x, g x))` of a holomorphic map $`g : X \to Y` from a
+nonempty boundaryless $`C^1` Stein manifold {lean}`X` into a boundaryless $`C^1` complex manifold
+{lean}`Y`, both with finite-dimensional models (as witnessed by the coordinates {lean}`e_prod` on
+$`E \times F`), admits an induced $`C^{\omega}` complex manifold structure modelled on
+{lean}`Fin (Module.finrank ℂ E) → ℂ` for which the inclusion into $`X \times Y` is a $`C^{\omega}`
+smooth embedding and the graph is a Stein manifold. When {lean}`Y` is Hausdorff, the graph is also
+closed in $`X \times Y` by {name}`Continuous.isClosed_graph`. -/
 theorem _root_.MDifferentiable.exists_isSteinManifold_range_graph [Nonempty X]
     [I.Boundaryless] [J.Boundaryless] [IsManifold I 1 X] [IsManifold J 1 Y]
     [IsSteinManifold I X]

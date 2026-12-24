@@ -11,28 +11,32 @@ public import TauCeti.Geometry.Manifold.Morse.ScalarComposition
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import TauCeti.Geometry.Manifold.Complex.SquaredDistance
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse indices of reciprocal plurisubharmonic exhaustions
 
-At a nondegenerate critical point of a strictly plurisubharmonic function ρ on a complex
-n-manifold, the Morse index of `(1 + ρ)⁻¹` is at least n, provided `ρ ≠ -1` at that point.
-Indeed, its index is `2n` minus the index of ρ, which is at most n.
+At a nondegenerate critical point of a strictly plurisubharmonic function ρ on a complex n-manifold,
+the Morse index of $`(1 + \rho)^{-1}` is at least n, provided $`\rho \ne -1` at that point. Indeed,
+its index is $`2n` minus the index of ρ, which is at most n.
 
-Together with `TauCeti.IsMorse.inv_one_add` and preservation of critical points under scalar
+Together with {name}`TauCeti.IsMorse.inv_one_add` and preservation of critical points under scalar
 reparametrization, this supplies the local high-index condition for reversed handle attachments
 near a compactifying hyperplane. Properness, extension across that hyperplane and the handle
 attachments themselves are separate topological questions.
 
-For a holomorphic immersion `ψ : M → ℂⁿ` of a finite-dimensional complex manifold, the squared
-Euclidean distance `‖ψ z - c‖²` is strictly plurisubharmonic, and it is a Morse function for almost
-every centre `c`. So for some centre `c` the reciprocal transform
-`z ↦ (1 + dist (ψ z, c)²)⁻¹` is a Morse function all of whose critical points have index at least
-`dim_ℂ M` (`TauCeti.exists_isMorse_inv_one_add_dist_sq`).
+For a holomorphic immersion $`\psi : M \to \mathbb{C}^n` of a finite-dimensional complex manifold,
+the squared Euclidean distance $`\|\psi(z) - c\|^2` is strictly plurisubharmonic, and it is a Morse
+function for almost every centre $`c`. So for some centre $`c` the reciprocal transform
+$`z \mapsto (1 + \operatorname{dist}(\psi(z), c)^2)^{-1}` is a Morse function all of whose critical
+points have index at least $`\dim_{\mathbb{C}} M`
+({forward}`TauCeti.exists_isMorse_inv_one_add_dist_sq`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 7.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 7.
 -/
 
 public section
@@ -45,12 +49,11 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℂ, E) 2 M] {f : M → ℝ} {x : M}
 
-/-- The reciprocal of one plus a strictly plurisubharmonic function has index at least the
-complex dimension at every nondegenerate critical point of the original function where the
-denominator is nonzero.
-The complementary-index formula is
-`manifoldMorseIndex_inv_one_add_add_manifoldMorseIndex_eq_finrank` in the
-`IsManifoldNondegenerateCriticalPoint` namespace. -/
+/-- The reciprocal of one plus a strictly plurisubharmonic function has index at least the complex
+dimension at every nondegenerate critical point of the original function where the denominator is
+nonzero. The complementary-index formula is
+{name (full := TauCeti.IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_inv_one_add_add_manifoldMorseIndex_eq_finrank)}`manifoldMorseIndex_inv_one_add_add_manifoldMorseIndex_eq_finrank`
+in the {name}`IsManifoldNondegenerateCriticalPoint` namespace. -/
 theorem IsManifoldStrictlyPlurisubharmonicAt.le_manifoldMorseIndex_inv_one_add
     (h : IsManifoldStrictlyPlurisubharmonicAt E f x)
     (hc : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x) (hf : 1 + f x ≠ 0) :
@@ -69,11 +72,12 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {n : ℕ}
 
 open Function in
-/-- **The reciprocal squared distance from a generic centre is a high-index Morse function.** Let
-`ψ : M → ℂⁿ` be a holomorphic immersion of a finite-dimensional complex manifold. For some centre
-`c`, the reciprocal transform `z ↦ (1 + dist (ψ z, c)²)⁻¹` of the squared Euclidean distance from
-`c` is a Morse function on `M` all of whose critical points have Morse index at least
-`dim_ℂ M`. -/
+/-- *The reciprocal squared distance from a generic centre is a high-index Morse function.* Let
+$`\psi : M \to \mathbb{C}^n` be a holomorphic immersion of a finite-dimensional complex manifold.
+For some centre $`c`, the reciprocal transform
+$`z \mapsto (1 + \operatorname{dist}(\psi(z), c)^2)^{-1}` of the squared Euclidean distance from
+$`c` is a Morse function on {lean}`M` all of whose critical points have Morse index at least
+$`\dim_{\mathbb{C}} M`. -/
 theorem exists_isMorse_inv_one_add_dist_sq {ψ : M → Fin n → ℂ}
     (hψ : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin n → ℂ) ∞ ψ)
     (hinj : ∀ z, Injective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, Fin n → ℂ) ψ z)) :

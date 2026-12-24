@@ -12,58 +12,69 @@ import TauCeti.Geometry.Euclidean.Inversion
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected sum with a sphere
 
-The connected sum `M # Sⁿ` of a manifold with a sphere is diffeomorphic to `M`. This is the first
-computation with the connected sum `TauCeti.ConnectedSum e₁ e₂` of
-`TauCeti.Geometry.Manifold.ConnectedSum.Basic`, which removes the centres of two balls
-`e₁ : E → M`, `e₂ : E → N` and glues `e₁ v` to `e₂ (inversion 0 1 v)` for `v ≠ 0`.
+The connected sum $`M \# S^n` of a manifold with a sphere is diffeomorphic to $`M`. This is the
+first computation with the connected sum {name}`TauCeti.ConnectedSum` $`e_1` $`e_2` of
+{module}`TauCeti.Geometry.Manifold.ConnectedSum.Basic`, which removes the centres of two balls
+$`e_1 : E \to M`, $`e_2 : E \to N` and glues $`e_1 v` to $`e_2(\operatorname{inversion}(0, 1, v))`
+for $`v \ne 0`.
 
-The sphere enters through a pair of balls. A ball `s' : E → N` is complementary to a ball
-`s : E → N` (`TauCeti.IsComplementaryBall s s'`) when it is an open embedding onto `N ∖ {s 0}` and
-`s' w = s (inversion 0 1 w)` for `w ≠ 0`: the two balls are the two stereographic charts of a
-sphere. Then the punctured summand `N ∖ {s 0}` of a connected sum along `s` is the ball `s'`
-(`TauCeti.IsComplementaryBall.homeomorphPuncture`), and the connected sum along `e : E → M` and `s`
-maps back to `M` by the identity on `M ∖ {e 0}` and by `e ∘ s'⁻¹` on `N ∖ {s 0}`; the pole `s' 0`
-fills the removed centre `e 0`. The two pieces agree on the glued punctured balls because
-`s' w = s (inversion 0 1 w)`. This map is a homeomorphism
-(`TauCeti.IsComplementaryBall.connectedSumHomeomorph`), and a `C^n` diffeomorphism for the charts
-of the connected sum when the three balls are `C^n` local diffeomorphisms
-(`TauCeti.IsComplementaryBall.connectedSumDiffeomorph`).
+The sphere enters through a pair of balls. A ball $`s' : E \to N` is complementary to a ball
+$`s : E \to N` ({forward}`TauCeti.IsComplementaryBall` $`s` $`s'`) when it is an open embedding onto
+$`N \setminus \{s(0)\}` and $`s'(w) = s(\operatorname{inversion}(0, 1, w))` for $`w \ne 0`: the two
+balls are the two stereographic charts of a sphere. Then the punctured summand
+$`N \setminus \{s(0)\}` of a connected sum along $`s` is the ball $`s'`
+({forward}`TauCeti.IsComplementaryBall.homeomorphPuncture`), and the connected sum along
+$`e : E \to M` and $`s` maps back to $`M` by the identity on $`M \setminus \{e(0)\}` and by
+$`e \circ s'^{-1}` on $`N \setminus \{s(0)\}`; the pole $`s'(0)` fills the removed centre $`e(0)`.
+The two pieces agree on the glued punctured balls because
+$`s'(w) = s(\operatorname{inversion}(0, 1, w))`. This map is a homeomorphism
+({forward}`TauCeti.IsComplementaryBall.connectedSumHomeomorph`), and a $`C^n` diffeomorphism for the
+charts of the connected sum when the three balls are $`C^n` local diffeomorphisms
+({forward}`TauCeti.IsComplementaryBall.connectedSumDiffeomorph`).
 
-For the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real inner product space, the balls are
-inverse stereographic projections. Read through the inversion in the sphere of radius `2`, Mathlib's
-inverse stereographic projection `(stereographic' n v).symm` from `v` is the antipode of itself read
-through `x ↦ -x`. So the ball `TauCeti.sphereBall v w = (stereographic' n v).symm (2 • w)`,
-centred at `-v`, has as complementary ball the antipodal ball `w ↦ -sphereBall v (-w)`, centred at
-`v` (`TauCeti.isComplementaryBall_sphereBall`). This gives `M # Sⁿ ≃ M` for every `n`-dimensional
-`C^k` manifold `M` (`TauCeti.connectedSumSphereDiffeomorph`), and in particular `Sⁿ # Sⁿ ≃ Sⁿ`
-(`TauCeti.nonempty_diffeomorph_connectedSum_sphereBall`).
+For the unit sphere $`S^n` of an $`(n + 1)`-dimensional real inner product space, the balls are
+inverse stereographic projections. Read through the inversion in the sphere of radius $`2`,
+Mathlib's inverse stereographic projection $`\operatorname{stereographic'}(n, v)^{-1}` from $`v` is
+the antipode of itself read through $`x \mapsto -x`. So the ball
+$`\operatorname{sphereBall}(v, w) = \operatorname{stereographic'}(n, v)^{-1}(2 w)`, centred at
+$`-v`, has as complementary ball the antipodal ball $`w \mapsto -\operatorname{sphereBall}(v, -w)`,
+centred at $`v` ({forward}`TauCeti.isComplementaryBall_sphereBall`). This gives $`M \# S^n \simeq M`
+for every $`n`-dimensional $`C^k` manifold $`M` ({forward}`TauCeti.connectedSumSphereDiffeomorph`),
+and in particular $`S^n \# S^n \simeq S^n`
+({forward}`TauCeti.nonempty_diffeomorph_connectedSum_sphereBall`).
 
-Rotating a ball and its complementary ball by the same linear isometry of `E` gives complementary
-balls again (`TauCeti.IsComplementaryBall.comp_linearIsometryEquiv`), so a sphere also has
+Rotating a ball and its complementary ball by the same linear isometry of $`E` gives complementary
+balls again ({forward}`TauCeti.IsComplementaryBall.comp_linearIsometryEquiv`), so a sphere also has
 complementary balls of the other orientation behaviour; this is how the oriented connected sum with
 a sphere is computed for either orientation of the sphere.
 
 ## Main definitions
 
-* `TauCeti.IsComplementaryBall s s'`: the balls `s` and `s'` are the two charts of a sphere, glued
-  by the inversion in the unit sphere.
-* `TauCeti.IsComplementaryBall.connectedSumHomeomorph`: the homeomorphism from the connected sum
-  with such a sphere to the other summand.
-* `TauCeti.IsComplementaryBall.connectedSumDiffeomorph`: the same map, as a `C^n` diffeomorphism.
-* `TauCeti.connectedSumSphereDiffeomorph`: the diffeomorphism `M # Sⁿ ≃ M`.
+* {forward}`TauCeti.IsComplementaryBall` $`s` $`s'`: the balls $`s` and $`s'` are the two charts of
+  a sphere, glued by the inversion in the unit sphere.
+* {forward}`TauCeti.IsComplementaryBall.connectedSumHomeomorph`: the homeomorphism from the
+  connected sum with such a sphere to the other summand.
+* {forward}`TauCeti.IsComplementaryBall.connectedSumDiffeomorph`: the same map, as a $`C^n`
+  diffeomorphism.
+* {forward}`TauCeti.connectedSumSphereDiffeomorph`: the diffeomorphism $`M \# S^n \simeq M`.
 
 ## Main results
 
-* `TauCeti.isComplementaryBall_sphereBall`: the antipodal ball is complementary to `sphereBall v`.
-* `TauCeti.nonempty_diffeomorph_connectedSum_sphereBall`: `Sⁿ # Sⁿ` is diffeomorphic to `Sⁿ`.
+* {forward}`TauCeti.isComplementaryBall_sphereBall`: the antipodal ball is complementary to
+  $`\operatorname{sphereBall}(v)`.
+* {forward}`TauCeti.nonempty_diffeomorph_connectedSum_sphereBall`: $`S^n \# S^n` is diffeomorphic to
+  $`S^n`.
 
 ## References
 
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1 (the connected
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1 (the connected
   sum, glued by the inversion of the punctured balls).
 -/
 
@@ -79,11 +90,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [T1Space M] {N : Type*} [TopologicalSpace N] [T1Space N]
 
-/-- The ball `s' : E → N` is **complementary** to the ball `s : E → N` when it is an open embedding
-onto the complement of the centre `s 0`, glued to `s` by the inversion of `E` in its unit sphere:
-`s' w = s (inversion 0 1 w)` for `w ≠ 0`. Then the two balls cover `N` and overlap along their
-punctures, glued by the inversion, as the two stereographic charts of a round sphere are
-(`TauCeti.isComplementaryBall_sphereBall`); `s 0` and `s' 0` are the two poles. -/
+/-- The ball $`s' : E \to N` is *complementary* to the ball $`s : E \to N` when it is an open
+embedding onto the complement of the centre {lean}`s 0`, glued to {lean}`s` by the inversion of
+{lean}`E` in its unit sphere: $`s'(w) = s(\operatorname{inversion}(0, 1, w))` for $`w \ne 0`. Then
+the two balls cover {lean}`N` and overlap along their punctures, glued by the inversion, as the two
+stereographic charts of a round sphere are ({forward}`TauCeti.isComplementaryBall_sphereBall`);
+{lean}`s 0` and {lean}`s' 0` are the two poles. -/
 structure IsComplementaryBall (s s' : E → N) : Prop where
   /-- The complementary ball is an open embedding. -/
   isOpenEmbedding : IsOpenEmbedding s'
@@ -125,7 +137,7 @@ theorem injective : Injective s := by
 
 omit [T1Space N] in
 include h in
-/-- Rotating both balls by the same linear isometry of `E` keeps them complementary, since the
+/-- Rotating both balls by the same linear isometry of {lean}`E` keeps them complementary, since the
 rotation commutes with the inversion in the unit sphere. -/
 theorem comp_linearIsometryEquiv (R : E ≃ₗᵢ[ℝ] E) : IsComplementaryBall (s ∘ R) (s' ∘ R) where
   isOpenEmbedding := h.isOpenEmbedding.comp_linearIsometryEquiv R
@@ -134,8 +146,8 @@ theorem comp_linearIsometryEquiv (R : E ≃ₗᵢ[ℝ] E) : IsComplementaryBall 
     rw [Function.comp_apply, Function.comp_apply, R.map_inversion_zero]
     exact h.apply_eq_inversion _ (by simpa using hw)
 
-/-- A complementary ball of `s` parametrizes the punctured summand `N ∖ {s 0}` of a connected sum
-along `s`. -/
+/-- A complementary ball of {lean}`s` parametrizes the punctured summand $`N \setminus \{s(0)\}` of
+a connected sum along {lean}`s`. -/
 def homeomorphPuncture : E ≃ₜ ConnectedSum.puncture s :=
   h.isOpenEmbedding.toIsEmbedding.toHomeomorph.trans
     (.setCongr (h.range_eq.trans (Set.ext fun _ ↦ ConnectedSum.mem_puncture.symm)))
@@ -158,8 +170,9 @@ theorem homeomorphPuncture_symm_apply (w : E) :
 variable (e : E → M)
 
 /-- The map from the connected sum with a sphere back to the other summand: the identity on the
-punctured summand `M ∖ {e 0}`, and the complementary ball read through `e` on `N ∖ {s 0}`, which
-sends the remaining pole `s' 0` to the removed centre `e 0`. -/
+punctured summand $`M \setminus \{e(0)\}`, and the complementary ball read through {lean}`e` on
+$`N \setminus \{s(0)\}`, which sends the remaining pole {lean}`s' 0` to the removed centre
+{lean}`e 0`. -/
 def connectedSumMap : ConnectedSum e s → M :=
   lift Subtype.val (e ∘ h.homeomorphPuncture.symm) fun v hv _ _ ↦
     congrArg e (h.homeomorphPuncture_symm_apply_eq_iff.2 (h.apply_eq_inversion v hv).symm).symm
@@ -216,9 +229,10 @@ theorem isOpenMap_connectedSumMap (he : IsOpenEmbedding e) :
     (he.isOpenMap.comp h.homeomorphPuncture.symm.isOpenMap)) _
     (hU.preimage (ConnectedSum.continuous_mk e s))
 
-/-- **The connected sum with a sphere is homeomorphic to the other summand.** If `s'` is a ball
-complementary to `s`, so that `N` is a sphere, the connected sum of `M` and `N` along `e` and `s` is
-homeomorphic to `M`, by the identity on `M ∖ {e 0}` and by `e ∘ s'⁻¹` on `N ∖ {s 0}`. -/
+/-- *The connected sum with a sphere is homeomorphic to the other summand.* If {lean}`s'` is a ball
+complementary to {lean}`s`, so that {lean}`N` is a sphere, the connected sum of {lean}`M` and
+{lean}`N` along {lean}`e` and {lean}`s` is homeomorphic to {lean}`M`, by the identity on
+$`M \setminus \{e(0)\}` and by $`e \circ s'^{-1}` on $`N \setminus \{s(0)\}`. -/
 def connectedSumHomeomorph (he : IsOpenEmbedding e) : ConnectedSum e s ≃ₜ M :=
   (Equiv.ofBijective _ ⟨h.connectedSumMap_injective he.injective,
     h.connectedSumMap_surjective⟩).toHomeomorphOfContinuousOpen
@@ -248,7 +262,7 @@ section Smooth
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞}
   [ChartedSpace H M] [ChartedSpace H N]
 
-/-- The inverse of a complementary ball which is a `C^n` local diffeomorphism is `C^n` on the
+/-- The inverse of a complementary ball which is a $`C^n` local diffeomorphism is $`C^n` on the
 punctured summand. -/
 theorem contMDiff_homeomorphPuncture_symm (ds' : IsLocalDiffeomorph 𝓘(ℝ, E) I n s') :
     ContMDiff I 𝓘(ℝ, E) n h.homeomorphPuncture.symm := by
@@ -258,8 +272,8 @@ theorem contMDiff_homeomorphPuncture_symm (ds' : IsLocalDiffeomorph 𝓘(ℝ, E)
   obtain ⟨w, rfl⟩ := h.homeomorphPuncture.surjective y
   simp
 
-/-- A complementary ball which is a `C^n` local diffeomorphism is `C^n` as a map into the punctured
-summand. -/
+/-- A complementary ball which is a $`C^n` local diffeomorphism is $`C^n` as a map into the
+punctured summand. -/
 theorem contMDiff_homeomorphPuncture (ds' : IsLocalDiffeomorph 𝓘(ℝ, E) I n s') :
     ContMDiff 𝓘(ℝ, E) I n h.homeomorphPuncture :=
   (isLocalDiffeomorph_subtype_val.comp_contMDiff_iff h.homeomorphPuncture.continuous).1
@@ -269,11 +283,11 @@ variable [IsManifold I n M] [IsManifold I n N]
   (he : IsOpenEmbedding e) (hs : IsOpenEmbedding s) (de : IsLocalDiffeomorph 𝓘(ℝ, E) I n e)
   (ds : IsLocalDiffeomorph 𝓘(ℝ, E) I n s) (ds' : IsLocalDiffeomorph 𝓘(ℝ, E) I n s')
 
-/-- **The connected sum with a sphere is diffeomorphic to the other summand.** If the balls `e`,
-`s` and the complementary ball `s'` are `C^n` local diffeomorphisms, the homeomorphism
-`TauCeti.IsComplementaryBall.connectedSumHomeomorph` from the connected sum of `M` and the sphere
-`N` to `M` is a `C^n` diffeomorphism, for the charts of the connected sum
-(`TauCeti.ConnectedSum.chartedSpace`). -/
+/-- *The connected sum with a sphere is diffeomorphic to the other summand.* If the balls {lean}`e`,
+{lean}`s` and the complementary ball {lean}`s'` are $`C^n` local diffeomorphisms, the homeomorphism
+{name}`TauCeti.IsComplementaryBall.connectedSumHomeomorph` from the connected sum of {lean}`M` and
+the sphere {lean}`N` to {lean}`M` is a $`C^n` diffeomorphism, for the charts of the connected sum
+({name}`TauCeti.ConnectedSum.chartedSpace`). -/
 def connectedSumDiffeomorph :
     letI := ConnectedSum.chartedSpace (H := H) he hs
     ConnectedSum e s ≃ₘ^n⟮I, I⟯ M :=
@@ -318,8 +332,8 @@ theorem coe_connectedSumDiffeomorph :
     ⇑(h.connectedSumDiffeomorph he hs de ds ds') = h.connectedSumMap e :=
   (rfl)
 
-/-- The diffeomorphism `TauCeti.IsComplementaryBall.connectedSumDiffeomorph` is the homeomorphism
-`TauCeti.IsComplementaryBall.connectedSumHomeomorph`. -/
+/-- The diffeomorphism {name}`TauCeti.IsComplementaryBall.connectedSumDiffeomorph` is the
+homeomorphism {name}`TauCeti.IsComplementaryBall.connectedSumHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_connectedSumDiffeomorph :
     letI := ConnectedSum.chartedSpace (H := H) he hs
@@ -345,9 +359,9 @@ open Metric Module
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {n : ℕ}
   [Fact (finrank ℝ F = n + 1)]
 
-/-- **The antipodal ball is complementary.** The ball `w ↦ -sphereBall v (-w)`, centred at `v`, is
-complementary to the ball `sphereBall v` centred at `-v`: the two cover the sphere and are glued by
-the inversion in the unit sphere. -/
+/-- *The antipodal ball is complementary.* The ball $`w \mapsto -\operatorname{sphereBall}(v, -w)`,
+centred at {lean}`v`, is complementary to the ball $`\operatorname{sphereBall}(v)` centred at $`-v`:
+the two cover the sphere and are glued by the inversion in the unit sphere. -/
 theorem isComplementaryBall_sphereBall (v : sphere (0 : F) 1) :
     IsComplementaryBall (sphereBall (n := n) v) fun w ↦ -sphereBall v (-w) where
   isOpenEmbedding := isOpenEmbedding_neg_sphereBall_neg v
@@ -370,9 +384,10 @@ theorem isComplementaryBall_sphereBall (v : sphere (0 : F) 1) :
 variable {M : Type*} [TopologicalSpace M] [T1Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   {k : ℕ∞} [IsManifold (𝓡 n) k M] {e : EuclideanSpace ℝ (Fin n) → M}
 
-/-- **The connected sum with a sphere is trivial**: the connected sum `M # Sⁿ` of an
-`n`-dimensional `C^k` manifold `M` and the unit sphere `Sⁿ`, along a ball `e` of `M` and the ball
-`sphereBall v` of the sphere, is `C^k` diffeomorphic to `M`. -/
+/-- *The connected sum with a sphere is trivial*: the connected sum $`M \# S^n` of an
+{lean}`n`-dimensional $`C^k` manifold {lean}`M` and the unit sphere $`S^n`, along a ball {lean}`e`
+of {lean}`M` and the ball $`\operatorname{sphereBall}(v)` of the sphere, is $`C^k` diffeomorphic to
+{lean}`M`. -/
 def connectedSumSphereDiffeomorph (he : IsOpenEmbedding e)
     (de : IsLocalDiffeomorph (𝓡 n) (𝓡 n) k e) (v : sphere (0 : F) 1) :
     letI := ConnectedSum.chartedSpace (H := EuclideanSpace ℝ (Fin n)) he
@@ -381,7 +396,8 @@ def connectedSumSphereDiffeomorph (he : IsOpenEmbedding e)
   (isComplementaryBall_sphereBall v).connectedSumDiffeomorph he (isOpenEmbedding_sphereBall v) de
     (isLocalDiffeomorph_sphereBall v k) (isLocalDiffeomorph_neg_sphereBall_neg v k)
 
-/-- The diffeomorphism `M # Sⁿ ≃ M` is the identity away from the removed centre of `M`. -/
+/-- The diffeomorphism $`M \# S^n \simeq M` is the identity away from the removed centre of
+{lean}`M`. -/
 @[simp]
 theorem connectedSumSphereDiffeomorph_inl (he : IsOpenEmbedding e)
     (de : IsLocalDiffeomorph (𝓡 n) (𝓡 n) k e) (v : sphere (0 : F) 1)
@@ -391,8 +407,9 @@ theorem connectedSumSphereDiffeomorph_inl (he : IsOpenEmbedding e)
     connectedSumSphereDiffeomorph he de v (ConnectedSum.inl e (sphereBall v) x) = x := by
   simp [connectedSumSphereDiffeomorph]
 
-/-- The diffeomorphism `M # Sⁿ ≃ M` reads the punctured sphere through the antipodal ball
-`w ↦ -sphereBall v (-w)` and sends it into `M` through the ball `e`. -/
+/-- The diffeomorphism $`M \# S^n \simeq M` reads the punctured sphere through the antipodal ball
+$`w \mapsto -\operatorname{sphereBall}(v, -w)` and sends it into {lean}`M` through the ball
+{lean}`e`. -/
 @[simp]
 theorem connectedSumSphereDiffeomorph_inr (he : IsOpenEmbedding e)
     (de : IsLocalDiffeomorph (𝓡 n) (𝓡 n) k e) (v : sphere (0 : F) 1)
@@ -404,8 +421,8 @@ theorem connectedSumSphereDiffeomorph_inr (he : IsOpenEmbedding e)
         ((isComplementaryBall_sphereBall v).homeomorphPuncture w)) = e w := by
   simp [connectedSumSphereDiffeomorph]
 
-/-- The inverse of the diffeomorphism `M # Sⁿ ≃ M` is the inclusion away from the removed centre
-of `M`. -/
+/-- The inverse of the diffeomorphism $`M \# S^n \simeq M` is the inclusion away from the removed
+centre of {lean}`M`. -/
 theorem connectedSumSphereDiffeomorph_symm_apply_of_ne (he : IsOpenEmbedding e)
     (de : IsLocalDiffeomorph (𝓡 n) (𝓡 n) k e) (v : sphere (0 : F) 1) {x : M} (hx : x ≠ e 0) :
     letI := ConnectedSum.chartedSpace (H := EuclideanSpace ℝ (Fin n)) he
@@ -414,8 +431,8 @@ theorem connectedSumSphereDiffeomorph_symm_apply_of_ne (he : IsOpenEmbedding e)
       ConnectedSum.inl e (sphereBall v) ⟨x, ConnectedSum.mem_puncture.2 hx⟩ :=
   (isComplementaryBall_sphereBall v).connectedSumHomeomorph_symm_apply_of_ne he hx
 
-/-- The inverse of the diffeomorphism `M # Sⁿ ≃ M` sends the ball `e` to the punctured sphere,
-through the antipodal ball `w ↦ -sphereBall v (-w)`. -/
+/-- The inverse of the diffeomorphism $`M \# S^n \simeq M` sends the ball {lean}`e` to the punctured
+sphere, through the antipodal ball $`w \mapsto -\operatorname{sphereBall}(v, -w)`. -/
 theorem connectedSumSphereDiffeomorph_symm_apply (he : IsOpenEmbedding e)
     (de : IsLocalDiffeomorph (𝓡 n) (𝓡 n) k e) (v : sphere (0 : F) 1)
     (w : EuclideanSpace ℝ (Fin n)) :
@@ -426,8 +443,9 @@ theorem connectedSumSphereDiffeomorph_symm_apply (he : IsOpenEmbedding e)
         ((isComplementaryBall_sphereBall v).homeomorphPuncture w) :=
   (isComplementaryBall_sphereBall v).connectedSumHomeomorph_symm_apply he w
 
-/-- **`Sⁿ # Sⁿ ≃ Sⁿ`**: the connected sum of two copies of the unit sphere `Sⁿ`, along the balls
-`sphereBall v` and `sphereBall w`, is `C^k` diffeomorphic to `Sⁿ`. -/
+/-- *$`S^n \# S^n \simeq S^n`*: the connected sum of two copies of the unit sphere $`S^n`, along the
+balls $`\operatorname{sphereBall}(v)` and $`\operatorname{sphereBall}(w)`, is $`C^k` diffeomorphic
+to $`S^n`. -/
 theorem nonempty_diffeomorph_connectedSum_sphereBall (k : ℕ∞) (v w : sphere (0 : F) 1) :
     letI := ConnectedSum.chartedSpace (H := EuclideanSpace ℝ (Fin n))
       (isOpenEmbedding_sphereBall (n := n) v) (isOpenEmbedding_sphereBall w)

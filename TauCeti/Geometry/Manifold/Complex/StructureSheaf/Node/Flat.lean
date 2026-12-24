@@ -8,32 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.NormalForm
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.OffNodeChart
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flatness of the smoothing family `xy = s(b)` over its base
+# Flatness of the smoothing family $`xy = s(b)` over its base
 
-The local model for smoothing a node over a base `E` is the hypersurface
-`N_s = {(b, x, y) | xy = s(b)}`, for a holomorphic base germ `s`. This file proves that `N_s` is
-flat over the base at every point, for every `s`: pulling base germs back along `(b, x, y) ↦ b`
-makes the local ring of `N_s` a flat algebra over the holomorphic stalk of the base
-(`TauCeti.holomorphicStructureSheaf.flat_quotientMk_comp_stalkPrecomp_smoothingEquation`). No
-condition is imposed on `s`: it may vanish identically (a permanent node). When `s` and its
-differential both vanish at `b`, as for `xy = b²`, the total space is singular at the node.
+The local model for smoothing a node over a base $`E` is the hypersurface
+$`N_s = \{(b, x, y) \mid xy = s(b)\}`, for a holomorphic base germ $`s`. This file proves that
+$`N_s` is flat over the base at every point, for every $`s`: pulling base germs back along
+$`(b, x, y) \mapsto b` makes the local ring of $`N_s` a flat algebra over the holomorphic stalk of
+the base
+({forward}`TauCeti.holomorphicStructureSheaf.flat_quotientMk_comp_stalkPrecomp_smoothingEquation`).
+No condition is imposed on $`s`: it may vanish identically (a permanent node). When $`s` and its
+differential both vanish at $`b`, as for $`xy = b^2`, the total space is singular at the node.
 
-At the node the local ring is flat over the germs `𝒪_{E × ℂ, (b, 0)}` in the transverse
-coordinates `(b, v)` (`nodeTransverseHom_flat`), and these are flat over `𝒪_{E, b}`
-(`flat_stalkPrecomp_fst`); the composite is the pullback from the base
-(`nodeTransverseHom_comp_stalkPrecomp_fst`). This gives
-`TauCeti.holomorphicStructureSheaf.flat_quotientMk_comp_stalkPrecomp_nodeEquation` in the
-coordinates `((b, x), y)` of `Node.NormalForm`. Away from the node a product chart
-(`offNodeChartFstEquiv`, `offNodeChartSndEquiv`) identifies the local ring of `N_s` with the
-germs on `E × ℂ`, which are again flat over the base. Off `N_s` the local ring is zero.
+At the node the local ring is flat over the germs $`\mathcal{O}_{E \times \mathbb{C}, (b, 0)}` in
+the transverse coordinates $`(b, v)`
+({name (full := TauCeti.holomorphicStructureSheaf.nodeTransverseHom_flat)}`nodeTransverseHom_flat`),
+and these are flat over $`\mathcal{O}_{E, b}`
+({name (full := TauCeti.holomorphicStructureSheaf.flat_stalkPrecomp_fst)}`flat_stalkPrecomp_fst`);
+the composite is the pullback from the base
+({name (full := TauCeti.holomorphicStructureSheaf.nodeTransverseHom_comp_stalkPrecomp_fst)}`nodeTransverseHom_comp_stalkPrecomp_fst`).
+This gives
+{forward}`TauCeti.holomorphicStructureSheaf.flat_quotientMk_comp_stalkPrecomp_nodeEquation` in the
+coordinates $`((b, x), y)` of
+{module}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.NormalForm`. Away from the node a
+product chart
+({name (full := TauCeti.holomorphicStructureSheaf.offNodeChartFstEquiv)}`offNodeChartFstEquiv`,
+{name (full := TauCeti.holomorphicStructureSheaf.offNodeChartSndEquiv)}`offNodeChartSndEquiv`)
+identifies the local ring of $`N_s` with the germs on $`E \times \mathbb{C}`, which are again flat
+over the base. Off $`N_s` the local ring is zero.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, for the local models `xy = a` of nodal families.
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II,
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, for the local models $`xy = a` of nodal families.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II,
   for Weierstrass division and analytic hypersurface local rings.
 -/
 
@@ -48,9 +60,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [FiniteDimensional ℂ E]
 
-/-- **The node is flat over the base.** For every holomorphic base germ `s`, pulling base germs
-back along `((b, x), y) ↦ b` makes the local ring `𝒪 ⧸ (xy - s(b))` at the node `((b, 0), 0)` a
-flat algebra over `𝒪_{E, b}`. -/
+/-- *The node is flat over the base.* For every holomorphic base germ {lean}`s`, pulling base germs
+back along $`((b, x), y) \mapsto b` makes the local ring $`\mathcal{O} / (xy - s(b))` at the node
+$`((b, 0), 0)` a flat algebra over $`\mathcal{O}_{E, b}`. -/
 theorem flat_quotientMk_comp_stalkPrecomp_nodeEquation (b : E)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     ((Ideal.Quotient.mk (Ideal.span {nodeEquation b 0 0 s})).comp
@@ -59,8 +71,8 @@ theorem flat_quotientMk_comp_stalkPrecomp_nodeEquation (b : E)
   rw [← nodeTransverseHom_comp_stalkPrecomp_fst]
   exact (flat_stalkPrecomp_fst b 0).comp (nodeTransverseHom_flat b s)
 
-/-- At the node `(b, 0, 0)`, the flatness of `flat_quotientMk_comp_stalkPrecomp_nodeEquation`
-transported along the associator `((b, x), y) ↦ (b, x, y)`. -/
+/-- At the node $`(b, 0, 0)`, the flatness of {name}`flat_quotientMk_comp_stalkPrecomp_nodeEquation`
+transported along the associator $`((b, x), y) \mapsto (b, x, y)`. -/
 private theorem flat_quotientMk_comp_stalkPrecomp_smoothingEquation_node (b : E)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     ((Ideal.Quotient.mk (Ideal.span {smoothingEquation (b, 0, 0) s})).comp
@@ -85,9 +97,10 @@ private theorem flat_quotientMk_comp_stalkPrecomp_smoothingEquation_node (b : E)
   rw [← RingHom.Flat.comp_iff_of_bijective_left (g := Q.toRingHom) Q.bijective, key]
   exact flat_quotientMk_comp_stalkPrecomp_nodeEquation b s
 
-/-- **`N_s` is flat over the base.** At every point `p = (b, x, y)` of `E × ℂ × ℂ` and for every
-holomorphic germ `s` at `b`, pulling base germs back along `(b, x, y) ↦ b` makes the local ring
-`𝒪_p ⧸ (xy - s(b))` of `N_s` a flat algebra over `𝒪_{E, b}`. -/
+/-- *$`N_s` is flat over the base.* At every point $`p = (b, x, y)` of
+$`E \times \mathbb{C} \times \mathbb{C}` and for every holomorphic germ {lean}`s` at $`b`, pulling
+base germs back along $`(b, x, y) \mapsto b` makes the local ring $`\mathcal{O}_p / (xy - s(b))` of
+$`N_s` a flat algebra over $`\mathcal{O}_{E, b}`. -/
 theorem flat_quotientMk_comp_stalkPrecomp_smoothingEquation (p : E × ℂ × ℂ)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk p.1) :
     ((Ideal.Quotient.mk (Ideal.span {smoothingEquation p s})).comp

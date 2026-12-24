@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square roots of real functions on manifolds
 
-The square root `x ↦ Real.sqrt (u x)` of a `C^n` real function `u` on a manifold is `C^n`
-wherever `u` does not vanish, since `Real.sqrt` is smooth away from `0`.
+The square root $`x \mapsto \sqrt{u(x)}` of a $`C^n` real function $`u` on a manifold is $`C^n`
+wherever $`u` does not vanish, since {name}`Real.sqrt` is smooth away from $`0`.
 
 ## Main results
 
-* `ContMDiffWithinAt.sqrt`, `ContMDiffAt.sqrt`, `ContMDiffOn.sqrt`, `ContMDiff.sqrt`:
-  square-root composition preserves `C^n` regularity away from zeros.
+* {forward}`ContMDiffWithinAt.sqrt`, {forward}`ContMDiffAt.sqrt`, {forward}`ContMDiffOn.sqrt`,
+  {forward}`ContMDiff.sqrt`: square-root composition preserves $`C^n` regularity away from zeros.
 -/
 
 public section
@@ -29,25 +32,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω} {u : M → ℝ} {s : Set M} {x : M}
 
-/-- The square root of a real function that is `C^n` within a set at a point where it does not
-vanish is `C^n` within that set at that point. -/
+/-- The square root of a real function that is $`C^n` within a set at a point where it does not
+vanish is $`C^n` within that set at that point. -/
 theorem ContMDiffWithinAt.sqrt (hu : ContMDiffWithinAt I 𝓘(ℝ) n u s x) (hx : u x ≠ 0) :
     ContMDiffWithinAt I 𝓘(ℝ) n (fun y ↦ Real.sqrt (u y)) s x :=
   (Real.contDiffAt_sqrt hx).comp_contMDiffWithinAt hu
 
-/-- The square root of a real function that is `C^n` at a point where it does not vanish is
-`C^n` there. -/
+/-- The square root of a real function that is $`C^n` at a point where it does not vanish is
+$`C^n` there. -/
 theorem ContMDiffAt.sqrt (hu : ContMDiffAt I 𝓘(ℝ) n u x) (hx : u x ≠ 0) :
     ContMDiffAt I 𝓘(ℝ) n (fun y ↦ Real.sqrt (u y)) x :=
   (Real.contDiffAt_sqrt hx).comp_contMDiffAt hu
 
-/-- The square root of a `C^n` real function that does not vanish on a set is `C^n` on that
+/-- The square root of a $`C^n` real function that does not vanish on a set is $`C^n` on that
 set. -/
 theorem ContMDiffOn.sqrt (hu : ContMDiffOn I 𝓘(ℝ) n u s) (hs : ∀ x ∈ s, u x ≠ 0) :
     ContMDiffOn I 𝓘(ℝ) n (fun y ↦ Real.sqrt (u y)) s :=
   fun x hx ↦ (hu x hx).sqrt (hs x hx)
 
-/-- The square root of a nowhere-vanishing `C^n` real function is `C^n`. -/
+/-- The square root of a nowhere-vanishing $`C^n` real function is $`C^n`. -/
 theorem ContMDiff.sqrt (hu : ContMDiff I 𝓘(ℝ) n u) (h : ∀ x, u x ≠ 0) :
     ContMDiff I 𝓘(ℝ) n (fun y ↦ Real.sqrt (u y)) :=
   fun x ↦ (hu x).sqrt (h x)

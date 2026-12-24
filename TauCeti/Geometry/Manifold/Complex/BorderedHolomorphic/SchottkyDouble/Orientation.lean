@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Boundary.InducedOrientation
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDouble.Basic
 public import TauCeti.Geometry.Manifold.Complex.Orientation
 import Mathlib.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the two Schottky sheets
@@ -17,19 +20,21 @@ The conjugating sheet swap reverses the canonical tangent orientation of the dou
 The two native smooth sheet inclusions therefore pull this orientation back to opposite
 orientations on the original bordered surface. Applying the outward-first convention
 gives opposite tangent orientations on the common native boundary, identified by
-`TauCeti.SchottkyDouble.boundaryInl_eq_inr`.
+{name}`TauCeti.SchottkyDouble.boundaryInl_eq_inr`.
 
 ## Main declarations
 
-* `TauCeti.SchottkyDouble.complexOrientationFinTwo`: the complex orientation of the double,
-  indexed by `Fin 2` like the orientations of the original surface; at every point it is
-  `Complex.orientation` (`TauCeti.SchottkyDouble.orientationAt_complexOrientationFinTwo`).
-* `TauCeti.SchottkyDouble.sheetOrientation`: the orientation of the original surface pulled
-  back along the first sheet inclusion; `TauCeti.SchottkyDouble.eq_sheetOrientation_iff` and
-  `TauCeti.SchottkyDouble.eq_neg_sheetOrientation_iff` characterise it and its opposite.
-* `TauCeti.SchottkyDouble.eq_neg_of_isOrientationPreservingAt_inl_inr`: orientations preserved
-  by the first and by the second sheet inclusion are opposite.
-* `TauCeti.SchottkyDouble.boundaryOrientation_inr_eq_neg_inl`: they induce opposite outward
+* {forward}`TauCeti.SchottkyDouble.complexOrientationFinTwo`: the complex orientation of the double,
+  indexed by {lean}`Fin 2` like the orientations of the original surface; at every point it is
+  {name}`Complex.orientation`
+  ({forward}`TauCeti.SchottkyDouble.orientationAt_complexOrientationFinTwo`).
+* {forward}`TauCeti.SchottkyDouble.sheetOrientation`: the orientation of the original surface pulled
+  back along the first sheet inclusion; {forward}`TauCeti.SchottkyDouble.eq_sheetOrientation_iff`
+  and {forward}`TauCeti.SchottkyDouble.eq_neg_sheetOrientation_iff` characterise it and its
+  opposite.
+* {forward}`TauCeti.SchottkyDouble.eq_neg_of_isOrientationPreservingAt_inl_inr`: orientations
+  preserved by the first and by the second sheet inclusion are opposite.
+* {forward}`TauCeti.SchottkyDouble.boundaryOrientation_inr_eq_neg_inl`: they induce opposite outward
   orientations on the common boundary.
 -/
 
@@ -59,27 +64,27 @@ theorem isOrientationReversingAt_swap (z : SchottkyDouble M) :
   norm_num
 
 variable (M) in
-/-- The canonical complex orientation of the Schottky double, indexed by `Fin 2`, the index type
-of orientations of the native half-space model of the original surface. -/
+/-- The canonical complex orientation of the Schottky double, indexed by {lean}`Fin 2`, the index
+type of orientations of the native half-space model of the original surface. -/
 noncomputable def complexOrientationFinTwo :
     Manifold.Orientation 𝓘(ℝ, ℂ) (SchottkyDouble M) (Fin 2) :=
   Manifold.Orientation.reindex (finCongr (by simp : 2 * Module.finrank ℂ ℂ = 2)) oD
 
-/-- The complex orientation of the double indexed by `Fin 2` is the reindexed complex
+/-- The complex orientation of the double indexed by {lean}`Fin 2` is the reindexed complex
 orientation. -/
 theorem complexOrientationFinTwo_def :
     complexOrientationFinTwo M =
       Manifold.Orientation.reindex (finCongr (by simp : 2 * Module.finrank ℂ ℂ = 2)) oD :=
   (rfl)
 
-/-- At every point, the complex orientation of the double indexed by `Fin 2` is the standard
-orientation `Complex.orientation` of the tangent space `ℂ`. -/
+/-- At every point, the complex orientation of the double indexed by {lean}`Fin 2` is the standard
+orientation {name}`Complex.orientation` of the tangent space $`\mathbb{C}`. -/
 @[simp]
 theorem orientationAt_complexOrientationFinTwo (z : SchottkyDouble M) :
     (complexOrientationFinTwo M).orientationAt z = Complex.orientation :=
   orientationAt_reindex_complexManifoldOrientation_complex _ z
 
-/-- The sheet swap reverses the complex orientation of the double indexed by `Fin 2`. -/
+/-- The sheet swap reverses the complex orientation of the double indexed by {lean}`Fin 2`. -/
 theorem isOrientationReversingAt_swap_complexOrientationFinTwo (z : SchottkyDouble M) :
     IsOrientationReversingAt (complexOrientationFinTwo M) (complexOrientationFinTwo M)
       (DoubleAlong.swap A) z :=
@@ -95,8 +100,9 @@ local instance : IsManifold (𝓡 1) 1 ((𝓡∂ (1 + 1)).boundary M) := isManif
 local notation "HS" => 𝓡∂ (1 + 1)
 local notation "oF" => complexOrientationFinTwo M
 
-/-- If the first-sheet inclusion preserves `o` at `x`, then the second-sheet inclusion reverses
-`o` at `x`. The two inclusions are the original maps from the bordered surface into its double. -/
+/-- If the first-sheet inclusion preserves {lean}`o` at {lean}`x`, then the second-sheet inclusion
+reverses {lean}`o` at {lean}`x`. The two inclusions are the original maps from the bordered surface
+into its double. -/
 theorem isOrientationReversingAt_inr_of_isOrientationPreservingAt_inl
     {o : Manifold.Orientation HS M (Fin 2)} {x : M}
     (h : IsOrientationPreservingAt o oF (DoubleAlong.inl A) x) :
@@ -106,7 +112,8 @@ theorem isOrientationReversingAt_inr_of_isOrientationPreservingAt_inl
   rw [hinr]
   exact (isOrientationReversingAt_swap_complexOrientationFinTwo _).comp_preserving h
 
-/-- If the first-sheet inclusion preserves `o`, then the second-sheet inclusion preserves `-o`. -/
+/-- If the first-sheet inclusion preserves {lean}`o`, then the second-sheet inclusion preserves
+$`-o`. -/
 theorem isOrientationPreservingAt_neg_inr_of_isOrientationPreservingAt_inl
     {o : Manifold.Orientation HS M (Fin 2)} {x : M}
     (h : IsOrientationPreservingAt o oF (DoubleAlong.inl A) x) :
@@ -114,7 +121,7 @@ theorem isOrientationPreservingAt_neg_inr_of_isOrientationPreservingAt_inl
   (isOrientationPreservingAt_neg_left o oF (DoubleAlong.inr A) x).2
     (isOrientationReversingAt_inr_of_isOrientationPreservingAt_inl h)
 
-/-- **The two sheet orientations are opposite.** An orientation of the original surface preserved
+/-- *The two sheet orientations are opposite.* An orientation of the original surface preserved
 by the second sheet inclusion is the opposite of one preserved by the first. -/
 theorem eq_neg_of_isOrientationPreservingAt_inl_inr {o₁ o₂ : Manifold.Orientation HS M (Fin 2)}
     (h₁ : ∀ x, IsOrientationPreservingAt o₁ oF (DoubleAlong.inl A) x)
@@ -165,7 +172,8 @@ theorem isOrientationReversingAt_inr_sheetOrientation (x : M) :
     (isOrientationPreservingAt_inl_sheetOrientation x)
 
 /-- The second sheet inclusion preserves orientation from the opposite of the first-sheet
-orientation. `simp` proves this from `isOrientationReversingAt_inr_sheetOrientation`. -/
+orientation. {tactic}`simp` proves this from {name}`isOrientationReversingAt_inr_sheetOrientation`.
+-/
 theorem isOrientationPreservingAt_inr_neg_sheetOrientation (x : M) :
     IsOrientationPreservingAt (-sheetOrientation M) oF (DoubleAlong.inr A) x :=
   isOrientationPreservingAt_neg_inr_of_isOrientationPreservingAt_inl

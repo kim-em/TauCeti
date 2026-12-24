@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.ExtendByZero
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported forms along injective local diffeomorphisms
 
-Let `φ : N → M` be an injective smooth local diffeomorphism into a Hausdorff manifold, for instance
-a chart, or an open embedding whose differential is everywhere invertible. Then `φ` is a
-diffeomorphism onto its open image (`IsLocalDiffeomorph.diffeomorphOfInjective`), so a compactly
-supported smooth form `γ` on `N` can be moved to the image and extended by zero to `M`
-(`TauCeti.compactlySupportedForms.exists_mpullback_subtypeVal_eq`). The result is a compactly
-supported smooth form `α` on `M`, supported in the image of `φ`, whose pullback along `φ` is `γ`
-(`TauCeti.compactlySupportedForms.exists_mpullback_eq_of_isLocalDiffeomorph`).
+Let $`\varphi : N \to M` be an injective smooth local diffeomorphism into a Hausdorff manifold, for
+instance a chart, or an open embedding whose differential is everywhere invertible. Then $`\varphi`
+is a diffeomorphism onto its open image ({name}`IsLocalDiffeomorph.diffeomorphOfInjective`), so a
+compactly supported smooth form $`\gamma` on $`N` can be moved to the image and extended by zero to
+$`M` ({name}`TauCeti.compactlySupportedForms.exists_mpullback_subtypeVal_eq`). The result is a
+compactly supported smooth form $`\alpha` on $`M`, supported in the image of $`\varphi`, whose
+pullback along $`\varphi` is $`\gamma`
+({forward}`TauCeti.compactlySupportedForms.exists_mpullback_eq_of_isLocalDiffeomorph`).
 
 This is how forms built in a local model, such as a Euclidean space, are transplanted to a manifold
 along a chart: integrals of the transplanted forms are computed by pulling them back to the model.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17,
   "Cohomology with Compact Support".
 -/
 
@@ -45,10 +49,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
 
-/-- **Transplanting a compactly supported form along an injective local diffeomorphism.** Let
-`φ : N → M` be an injective smooth local diffeomorphism into a Hausdorff manifold. Every compactly
-supported smooth form `γ` on `N` is the pullback along `φ` of a compactly supported smooth form on
-`M` supported in the image of `φ`: the form `γ` moved to the image of `φ` and extended by zero. -/
+/-- *Transplanting a compactly supported form along an injective local diffeomorphism.* Let
+$`\varphi : N \to M` be an injective smooth local diffeomorphism into a Hausdorff manifold. Every
+compactly supported smooth form {lean}`γ` on {lean}`N` is the pullback along {lean}`φ` of a
+compactly supported smooth form on {lean}`M` supported in the image of {lean}`φ`: the form {lean}`γ`
+moved to the image of {lean}`φ` and extended by zero. -/
 theorem exists_mpullback_eq_of_isLocalDiffeomorph {φ : N → M}
     (hφ : IsLocalDiffeomorph J I ∞ φ) (hinj : Function.Injective φ) {k : ℕ}
     {γ : SmoothForm J N ℝ k} (hγ : γ ∈ compactlySupportedForms J N k) :

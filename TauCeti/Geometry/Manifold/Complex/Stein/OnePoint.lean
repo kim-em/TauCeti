@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.Stein.Basic
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann sphere is not a Stein manifold
 
-The Riemann sphere `OnePoint ℂ` is a compact infinite complex manifold without boundary, whereas a
-compact Stein manifold without boundary is finite
-(`TauCeti.IsSteinManifold.finite_of_compactSpace`). Hence `OnePoint ℂ` is not Stein.
+The Riemann sphere {lean}`OnePoint ℂ` is a compact infinite complex manifold without boundary,
+whereas a compact Stein manifold without boundary is finite
+({name}`TauCeti.IsSteinManifold.finite_of_compactSpace`). Hence {lean}`OnePoint ℂ` is not Stein.
 
 ## Main declarations
 
-* `TauCeti.not_isSteinManifold_onePoint_complex`: `OnePoint ℂ` is not a Stein manifold.
+* {forward}`TauCeti.not_isSteinManifold_onePoint_complex`: {lean}`OnePoint ℂ` is not a Stein
+  manifold.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   Definition 5.1.3.
-* H. Grauert and R. Remmert, *Theory of Stein Spaces*, Grundlehren der mathematischen
+* H. Grauert and R. Remmert, _Theory of Stein Spaces_, Grundlehren der mathematischen
   Wissenschaften 236, Springer, 1979, Chapter IV, §1.
 -/
 
@@ -33,7 +37,7 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-- The Riemann sphere `OnePoint ℂ` is not a Stein manifold. -/
+/-- The Riemann sphere {lean}`OnePoint ℂ` is not a Stein manifold. -/
 theorem not_isSteinManifold_onePoint_complex : ¬ IsSteinManifold 𝓘(ℂ) (OnePoint ℂ) := fun _ ↦ by
   have : IsManifold 𝓘(ℂ) 1 (OnePoint ℂ) := .of_le (n := ω) (by simp)
   have := IsSteinManifold.finite_of_compactSpace (M := OnePoint ℂ) 𝓘(ℂ)

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 public import TauCeti.Geometry.Manifold.Boundary.Derivative
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 
+set_option doc.verso true
+
 /-!
 # Boundary restriction in coordinates
 
@@ -99,7 +101,7 @@ theorem indicator_inChartAt_boundaryRestriction (φ : RoughForm (𝓡∂ (n + 1)
       (fun h ↦ hy ((boundaryParam_mem_extChartAt_target_iff α y).mp h))]
     rfl
 
-/-- Boundary restriction preserves arbitrary regularity of forms on a `C¹` manifold. -/
+/-- Boundary restriction preserves arbitrary regularity of forms on a $`C^1` manifold. -/
 theorem IsSmoothForm.boundaryRestriction {r : WithTop ℕ∞}
     {φ : RoughForm (𝓡∂ (n + 1)) M F k} (hφ : IsSmoothForm (𝓡∂ (n + 1)) r φ) :
     IsSmoothForm 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) r (TauCeti.boundaryRestriction φ) := by

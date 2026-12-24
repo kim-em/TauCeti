@@ -15,91 +15,101 @@ import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form on a complex manifold
 
-Let `M` be a complex manifold modelled on `𝓘(ℂ, E)`, and let `f : M → ℝ`. The **Levi form**
-`TauCeti.manifoldLeviForm E f x` of `f` at `x` is the Levi form `TauCeti.leviForm` of the
-coordinate expression of `f` in the preferred chart at `x`. It is a sesquilinear form on the model
-space `E`, which is the tangent space at `x`.
+Let $`M` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)`, and let
+$`f : M \to \mathbb{R}`. The *Levi form* {forward}`TauCeti.manifoldLeviForm` $`E` $`f` $`x` of $`f`
+at $`x` is the Levi form {name}`TauCeti.leviForm` of the coordinate expression of $`f` in the
+preferred chart at $`x`. It is a sesquilinear form on the model space $`E`, which is the tangent
+space at $`x`.
 
-Unlike the real Hessian, the Levi form of a function which is real `C²` at `x` is intrinsic at
-every point: in any chart `e` at `x` of the holomorphic `C²` maximal atlas, the Levi form of the
-coordinate expression `f ∘ e.symm`, evaluated on the images of tangent vectors under the derivative
-of `e`, is `TauCeti.manifoldLeviForm E f x`. This is because the second derivative of a holomorphic
-chart transition is complex bilinear and does not contribute to the Levi form.
+Unlike the real Hessian, the Levi form of a function which is real $`C^2` at $`x` is intrinsic at
+every point: in any chart $`e` at $`x` of the holomorphic $`C^2` maximal atlas, the Levi form of the
+coordinate expression $`f \circ e^{-1}`, evaluated on the images of tangent vectors under the
+derivative of $`e`, is {forward}`TauCeti.manifoldLeviForm` $`E` $`f` $`x`. This is because the
+second derivative of a holomorphic chart transition is complex bilinear and does not contribute to
+the Levi form.
 
-The underlying real manifold of `M` is modelled on `𝓘(ℝ, E)`, with the same charts, and its
-holomorphic charts are real `C²` charts (`IsManifold.maximalAtlas_subset_restrictScalars`). Its
-critical Hessian `TauCeti.criticalHessian 𝓘(ℝ, E) f x` is the real second derivative in the
-preferred chart, and the Levi form of `f` is the Levi form of this real bilinear form. In
-particular, for `C²` `f` the diagonal of the Levi form is one quarter of
-`Hess f(v, v) + Hess f(I • v, I • v)`. At a critical point the critical Hessian is intrinsic as
-well, and this diagonal may be computed from the real Hessian in any real `C²` chart.
-Strict plurisubharmonicity and strong `q`-pseudoconvexity of `f` at `x` are positivity conditions
-on `TauCeti.manifoldLeviForm E f x`, so for `f` real `C²` at `x` they may be checked in any
-holomorphic chart. Consequently the index bounds of strongly `q`-pseudoconvex functions hold for
-the manifold Morse index: at a critical point where `f` is strongly `q`-pseudoconvex, the Morse
-index is at most `dim_ℂ E + q`.
+The underlying real manifold of $`M` is modelled on $`\mathcal{I}(\mathbb{R}, E)`, with the same
+charts, and its holomorphic charts are real $`C^2` charts
+({name}`IsManifold.maximalAtlas_subset_restrictScalars`). Its critical Hessian
+$`\operatorname{criticalHessian}(\mathcal{I}(\mathbb{R}, E), f, x)` is the real second derivative in
+the preferred chart, and the Levi form of $`f` is the Levi form of this real bilinear form. In
+particular, for $`C^2` $`f` the diagonal of the Levi form is one quarter of
+$`\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v)`. At a critical point
+the critical Hessian is intrinsic as well, and this diagonal may be computed from the real Hessian
+in any real $`C^2` chart. Strict plurisubharmonicity and strong $`q`-pseudoconvexity of $`f` at $`x`
+are positivity conditions on {forward}`TauCeti.manifoldLeviForm` $`E` $`f` $`x`, so for $`f` real
+$`C^2` at $`x` they may be checked in any holomorphic chart. Consequently the index bounds of
+strongly $`q`-pseudoconvex functions hold for the manifold Morse index: at a critical point where
+$`f` is strongly $`q`-pseudoconvex, the Morse index is at most $`\dim_{\mathbb{C}} E + q`.
 
 ## Main definitions
 
-* `TauCeti.manifoldLeviForm E f x`: the Levi form of `f` at `x`, computed in the preferred chart.
-* `TauCeti.IsManifoldStrictlyPlurisubharmonicAt E f x`,
-  `TauCeti.IsManifoldStronglyPseudoconvexAt E q f x`: positive definiteness of the Levi form at
-  `x`, on all of `E` or on a complex subspace of codimension at most `q`.
+* {forward}`TauCeti.manifoldLeviForm` $`E` $`f` $`x`: the Levi form of $`f` at $`x`, computed in the
+  preferred chart.
+* {forward}`TauCeti.IsManifoldStrictlyPlurisubharmonicAt` $`E` $`f` $`x`,
+  {forward}`TauCeti.IsManifoldStronglyPseudoconvexAt` $`E` $`q` $`f` $`x`: positive definiteness of
+  the Levi form at $`x`, on all of $`E` or on a complex subspace of codimension at most $`q`.
 
 ## Main results
 
-* `TauCeti.leviForm_comp_symm_apply_of_mem_maximalAtlas`: for `f` real `C²` at `x`, the Levi
-  form of the coordinate expression in any holomorphic `C²` chart at `x` is the manifold Levi
-  form.
-* `TauCeti.tendsto_manifoldLeviForm_tangentCoordChange`: for `f` real `C²` at `x₀`, the Levi form
-  read in the chart at `x₀` is continuous at `x₀`.
-* `TauCeti.re_manifoldLeviForm_apply`, `TauCeti.im_manifoldLeviForm_apply`: the real and imaginary
-  parts of the Levi form in terms of the real critical Hessian.
-* `TauCeti.manifoldLeviForm_apply_self`: for `C²` `f`, its diagonal is the real number
-  `(Hess f(v, v) + Hess f(I • v, I • v)) / 4`.
-* `TauCeti.re_manifoldLeviForm_apply_self_nonpos_of_isLocalMax`: at a local maximum of a `C²`
-  function, the Levi form is negative semidefinite.
-* `TauCeti.manifoldLeviForm_add`, `TauCeti.manifoldLeviForm_neg`, `TauCeti.manifoldLeviForm_smul`,
-  `TauCeti.manifoldLeviForm_mul_apply`, `TauCeti.manifoldLeviForm_scalar_comp_apply`: the sum,
-  negation, scalar multiple, product and composition rules, and `TauCeti.manifoldLeviForm_const`:
-  the Levi form of a constant function vanishes.
-* `TauCeti.manifoldLeviForm_mul_of_eq_zero_of_mvfderiv_eq_zero`: product rule at a first-order zero.
-* `TauCeti.manifoldLeviForm_I_smul_I_smul`: invariance under `I • ·` in both arguments.
-* `TauCeti.manifoldLeviForm_comp_apply`: the pullback rule under a complex `C²` map.
-* `TauCeti.le_re_manifoldLeviForm_scalar_comp_apply_self`: post-composition with an increasing
-  convex function preserves positivity of the Levi form.
-* `TauCeti.isManifoldStrictlyPlurisubharmonicAt_iff_criticalHessian`: strict plurisubharmonicity
-  in terms of the real critical Hessian.
-* `TauCeti.IsManifoldStrictlyPlurisubharmonicAt.scalar_comp` and
-  `TauCeti.IsManifoldStronglyPseudoconvexAt.scalar_comp`: increasing convex post-composition
-  preserves the corresponding positivity conditions.
-* `TauCeti.IsManifoldStrictlyPlurisubharmonicAt.eventually_atTop_add_smul`: a large multiple
-  of a strictly plurisubharmonic function makes a sum strictly plurisubharmonic at a point,
-  by `IsCompact.eventually_exists_pos_forall_mul_norm_sq_le_mul_add`.
-* `TauCeti.IsManifoldStrictlyPlurisubharmonicAt.comp` and
-  `TauCeti.IsManifoldStronglyPseudoconvexAt.comp`: the positivity conditions restrict along
+* {forward}`TauCeti.leviForm_comp_symm_apply_of_mem_maximalAtlas`: for $`f` real $`C^2` at $`x`, the
+  Levi form of the coordinate expression in any holomorphic $`C^2` chart at $`x` is the manifold
+  Levi form.
+* {forward}`TauCeti.tendsto_manifoldLeviForm_tangentCoordChange`: for $`f` real $`C^2` at $`x_0`,
+  the Levi form read in the chart at $`x_0` is continuous at $`x_0`.
+* {forward}`TauCeti.re_manifoldLeviForm_apply`, {forward}`TauCeti.im_manifoldLeviForm_apply`: the
+  real and imaginary parts of the Levi form in terms of the real critical Hessian.
+* {forward}`TauCeti.manifoldLeviForm_apply_self`: for $`C^2` $`f`, its diagonal is the real number
+  $`(\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v)) / 4`.
+* {forward}`TauCeti.re_manifoldLeviForm_apply_self_nonpos_of_isLocalMax`: at a local maximum of a
+  $`C^2` function, the Levi form is negative semidefinite.
+* {forward}`TauCeti.manifoldLeviForm_add`, {forward}`TauCeti.manifoldLeviForm_neg`,
+  {forward}`TauCeti.manifoldLeviForm_smul`, {forward}`TauCeti.manifoldLeviForm_mul_apply`,
+  {forward}`TauCeti.manifoldLeviForm_scalar_comp_apply`: the sum, negation, scalar multiple, product
+  and composition rules, and {forward}`TauCeti.manifoldLeviForm_const`: the Levi form of a constant
+  function vanishes.
+* {forward}`TauCeti.manifoldLeviForm_mul_of_eq_zero_of_mvfderiv_eq_zero`: product rule at a
+  first-order zero.
+* {forward}`TauCeti.manifoldLeviForm_I_smul_I_smul`: invariance under $`I \cdot \cdot` in both
+  arguments.
+* {forward}`TauCeti.manifoldLeviForm_comp_apply`: the pullback rule under a complex $`C^2` map.
+* {forward}`TauCeti.le_re_manifoldLeviForm_scalar_comp_apply_self`: post-composition with an
+  increasing convex function preserves positivity of the Levi form.
+* {forward}`TauCeti.isManifoldStrictlyPlurisubharmonicAt_iff_criticalHessian`: strict
+  plurisubharmonicity in terms of the real critical Hessian.
+* {forward}`TauCeti.IsManifoldStrictlyPlurisubharmonicAt.scalar_comp` and
+  {forward}`TauCeti.IsManifoldStronglyPseudoconvexAt.scalar_comp`: increasing convex
+  post-composition preserves the corresponding positivity conditions.
+* {forward}`TauCeti.IsManifoldStrictlyPlurisubharmonicAt.eventually_atTop_add_smul`: a large
+  multiple of a strictly plurisubharmonic function makes a sum strictly plurisubharmonic at a point,
+  by {name}`IsCompact.eventually_exists_pos_forall_mul_norm_sq_le_mul_add`.
+* {forward}`TauCeti.IsManifoldStrictlyPlurisubharmonicAt.comp` and
+  {forward}`TauCeti.IsManifoldStronglyPseudoconvexAt.comp`: the positivity conditions restrict along
   holomorphic immersions.
-* `TauCeti.re_manifoldLeviForm_apply_of_mem_maximalAtlas` and
-  `TauCeti.im_manifoldLeviForm_apply_of_mem_maximalAtlas`: at a critical point, the real and
-  imaginary parts may be computed from the real Hessian in any real `C²` chart.
-* `TauCeti.manifoldLeviForm_apply_self_of_mem_maximalAtlas`: at a critical point the same holds
-  with the real Hessian computed in any real `C²` chart.
-* `TauCeti.isManifoldStrictlyPlurisubharmonicAt_iff_of_mem_maximalAtlas` and
-  `TauCeti.isManifoldStronglyPseudoconvexAt_iff_of_mem_maximalAtlas`: for `f` real `C²` at `x`,
-  these positivity conditions may be checked in any holomorphic chart.
-* `TauCeti.IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le`,
-  `TauCeti.IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le_of_mem_criticalPoints`, and
-  `TauCeti.IsManifoldStrictlyPlurisubharmonicAt.manifoldMorseIndex_le`: the manifold Morse index
-  bounds `λ ≤ n + q` and `λ ≤ n` at critical points.
+* {forward}`TauCeti.re_manifoldLeviForm_apply_of_mem_maximalAtlas` and
+  {forward}`TauCeti.im_manifoldLeviForm_apply_of_mem_maximalAtlas`: at a critical point, the real
+  and imaginary parts may be computed from the real Hessian in any real $`C^2` chart.
+* {forward}`TauCeti.manifoldLeviForm_apply_self_of_mem_maximalAtlas`: at a critical point the same
+  holds with the real Hessian computed in any real $`C^2` chart.
+* {forward}`TauCeti.isManifoldStrictlyPlurisubharmonicAt_iff_of_mem_maximalAtlas` and
+  {forward}`TauCeti.isManifoldStronglyPseudoconvexAt_iff_of_mem_maximalAtlas`: for $`f` real $`C^2`
+  at $`x`, these positivity conditions may be checked in any holomorphic chart.
+* {forward}`TauCeti.IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le`,
+  {forward}`TauCeti.IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le_of_mem_criticalPoints`,
+  and {forward}`TauCeti.IsManifoldStrictlyPlurisubharmonicAt.manifoldMorseIndex_le`: the manifold
+  Morse index bounds $`\lambda \le n + q` and $`\lambda \le n` at critical points.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 7.
-* R. Hain, *Notes on the Morse theory of complex manifolds*, Section 2.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 7.
+* R. Hain, _Notes on the Morse theory of complex manifolds_, Section 2.
 -/
 
 public section
@@ -115,11 +125,11 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSp
   [ChartedSpace E M] {f : M → ℝ} {x : M}
 
 variable (E) in
-/-- The **Levi form** of a real function `f` on a complex manifold at `x`: the Levi form of the
-coordinate expression of `f` in the preferred chart at `x`. It is a sesquilinear form on the model
-space `E`, which is the tangent space `TangentSpace 𝓘(ℂ, E) x`. By
-`TauCeti.leviForm_comp_symm_apply_of_mem_maximalAtlas`, when `f` is real `C²` at `x` it may be
-computed in any chart at `x` of the holomorphic `C²` maximal atlas. -/
+/-- The *Levi form* of a real function {lean}`f` on a complex manifold at {lean}`x`: the Levi form
+of the coordinate expression of {lean}`f` in the preferred chart at {lean}`x`. It is a sesquilinear
+form on the model space {lean}`E`, which is the tangent space {lean}`TangentSpace 𝓘(ℂ, E) x`. By
+{forward}`TauCeti.leviForm_comp_symm_apply_of_mem_maximalAtlas`, when {lean}`f` is real $`C^2` at
+{lean}`x` it may be computed in any chart at {lean}`x` of the holomorphic $`C^2` maximal atlas. -/
 def manifoldLeviForm (f : M → ℝ) (x : M) : E →ₗ⋆[ℂ] E →ₗ[ℂ] ℂ :=
   leviForm (f ∘ (chartAt E x).symm) (chartAt E x x)
 
@@ -148,8 +158,8 @@ theorem manifoldLeviForm_congr_of_eventuallyEq {g : M → ℝ} (hfg : f =ᶠ[�
 /-! ### Comparison with the real critical Hessian -/
 
 /-- The real part of the Levi form is one quarter of the sum
-`Hess f(v, w) + Hess f(I • v, I • w)` of critical-Hessian values, that is, one half of the
-`I`-invariant part of the critical Hessian. -/
+$`\operatorname{Hess} f(v, w) + \operatorname{Hess} f(I \cdot v, I \cdot w)` of critical-Hessian
+values, that is, one half of the {name}`I`-invariant part of the critical Hessian. -/
 @[simp]
 theorem re_manifoldLeviForm_apply (v w : E) :
     (manifoldLeviForm E f x v w).re =
@@ -158,8 +168,10 @@ theorem re_manifoldLeviForm_apply (v w : E) :
     fderiv_fderiv_comp_chartAt_symm]
 
 /-- The imaginary part of the Levi form is one quarter of the mixed difference
-`Hess f(I • v, w) - Hess f(v, I • w)` of critical-Hessian values. Only the `I`-invariant part of
-the critical Hessian contributes; its `I`-anti-invariant part cancels in this difference. -/
+$`\operatorname{Hess} f(I \cdot v, w) - \operatorname{Hess} f(v, I \cdot w)` of critical-Hessian
+values. Only the {name}`I`-invariant part of the critical Hessian contributes; its
+{name}`I`-anti-invariant part cancels in this difference.
+-/
 @[simp]
 theorem im_manifoldLeviForm_apply (v w : E) :
     (manifoldLeviForm E f x v w).im =
@@ -167,9 +179,11 @@ theorem im_manifoldLeviForm_apply (v w : E) :
   rw [manifoldLeviForm_def, im_leviForm_apply, fderiv_fderiv_comp_chartAt_symm,
     fderiv_fderiv_comp_chartAt_symm]
 
-/-- **The diagonal of the Levi form.** For a function which is `C²` at `x`, the diagonal value of
-the Levi form on `v` is the real number `(Hess f(v, v) + Hess f(I • v, I • v)) / 4`, where `Hess`
-is the critical Hessian of `f` on the real manifold underlying `M`. -/
+/-- *The diagonal of the Levi form.* For a function which is $`C^2` at {lean}`x`, the diagonal value
+of the Levi form on {lean}`v` is the real number
+$`(\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v)) / 4`, where
+$`\operatorname{Hess}` is the critical Hessian of {lean}`f` on the real manifold underlying
+{lean}`M`. -/
 theorem manifoldLeviForm_apply_self (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (v : E) :
     manifoldLeviForm E f x v v =
       ((criticalHessian 𝓘(ℝ, E) f x v v + criticalHessian 𝓘(ℝ, E) f x (I • v) (I • v)) / 4 :
@@ -178,13 +192,13 @@ theorem manifoldLeviForm_apply_self (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f
     hessianQuadraticForm_apply, hessianQuadraticForm_apply, fderiv_fderiv_comp_chartAt_symm,
     fderiv_fderiv_comp_chartAt_symm]
 
-/-- The Levi form of a function which is `C²` at `x` is Hermitian. -/
+/-- The Levi form of a function which is $`C^2` at {lean}`x` is Hermitian. -/
 theorem isSymm_manifoldLeviForm (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) :
     (manifoldLeviForm E f x).IsSymm :=
   isSymm_leviForm hf.contDiffAt_comp_chartAt_symm
 
-/-- **The Levi form at a local maximum.** If `f` is `C²` at a local maximum `x`, the real part of
-`L_f(x)(v, v)` is nonpositive. -/
+/-- *The Levi form at a local maximum.* If {lean}`f` is $`C^2` at a local maximum {lean}`x`, the
+real part of $`L_f(x)(v, v)` is nonpositive. -/
 theorem re_manifoldLeviForm_apply_self_nonpos_of_isLocalMax
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (hmax : IsLocalMax f x) (v : E) :
     (manifoldLeviForm E f x v v).re ≤ 0 := by
@@ -197,7 +211,7 @@ theorem re_manifoldLeviForm_apply_self_nonpos_of_isLocalMax
 
 /-! ### Algebraic rules -/
 
-/-- **The sum rule** for the Levi form on a complex manifold. -/
+/-- *The sum rule* for the Levi form on a complex manifold. -/
 theorem manifoldLeviForm_add {g : M → ℝ} (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x)
     (hg : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 g x) :
     manifoldLeviForm E (f + g) x = manifoldLeviForm E f x + manifoldLeviForm E g x :=
@@ -220,15 +234,16 @@ theorem manifoldLeviForm_smul (a : ℝ) (f : M → ℝ) (x : M) :
     manifoldLeviForm E (a • f) x = (a : ℂ) • manifoldLeviForm E f x :=
   leviForm_smul a (f ∘ (chartAt E x).symm) (chartAt E x x)
 
-/-- The Levi form on a complex manifold is invariant under applying the complex structure `I • ·`
-to both arguments. -/
+/-- The Levi form on a complex manifold is invariant under applying the complex structure
+$`I \cdot \cdot` to both arguments. -/
 theorem manifoldLeviForm_I_smul_I_smul (f : M → ℝ) (x : M) (v w : E) :
     manifoldLeviForm E f x (I • v) (I • w) = manifoldLeviForm E f x v w :=
   leviForm_I_smul_I_smul (f ∘ (chartAt E x).symm) (chartAt E x x) v w
 
-/-- **The product rule** for the Levi form on a complex manifold. Writing `∂f` for the
-complex-linear extension `StrongDual.extendRCLike` of the real differential `mvfderiv 𝓘(ℝ, E) f x`,
-the Levi form of `f g` at `x` is `f(x) L g + g(x) L f + (conj (∂f v) ∂g w + conj (∂g v) ∂f w) / 4`.
+/-- *The product rule* for the Levi form on a complex manifold. Writing $`\partial f` for the
+complex-linear extension {name}`StrongDual.extendRCLike` of the real differential
+{lean}`mvfderiv 𝓘(ℝ, E) f x`, the Levi form of {lean}`f * g` at {lean}`x` is
+$`f(x) L g + g(x) L f + (\overline{\partial f(v)}\, \partial g(w) + \overline{\partial g(v)}\, \partial f(w)) / 4`.
 -/
 theorem manifoldLeviForm_mul_apply {g : M → ℝ} (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x)
     (hg : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 g x) (v w : E) :
@@ -245,8 +260,8 @@ theorem manifoldLeviForm_mul_apply {g : M → ℝ} (hf : ContMDiffAt 𝓘(ℝ, E
     TauCeti.fderiv_comp_chartAt_symm (g := g), comp_apply, comp_apply,
     (chartAt E x).left_inv (mem_chart_source E x)] at h
 
-/-- For real `C²` functions `r` and `p`, at a first-order zero of `p` the Levi form of `r * p`
-is `r(x)` times that of `p`. -/
+/-- For real $`C^2` functions {lean}`r` and {lean}`p`, at a first-order zero of {lean}`p` the Levi
+form of $`r \cdot p` is $`r(x)` times that of {lean}`p`. -/
 theorem manifoldLeviForm_mul_of_eq_zero_of_mvfderiv_eq_zero
     {p r : M → ℝ} (hr : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 r x)
     (hp : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 p x)
@@ -261,10 +276,11 @@ theorem manifoldLeviForm_mul_of_eq_zero_of_mvfderiv_eq_zero
         (StrongDual.extendRCLikeₗ (𝕜 := ℂ) (F := E)).map_zero
   simp [h₀, hD]
 
-/-- **The composition rule** for the Levi form on a complex manifold, for post-composition with a
-function of one real variable. Writing `∂f` for the complex-linear extension
-`StrongDual.extendRCLike` of `mvfderiv 𝓘(ℝ, E) f x`, the Levi form of `φ ∘ f` at `x` is
-`φ'(f x) L f + φ''(f x) conj (∂f v) ∂f w / 4`. -/
+/-- *The composition rule* for the Levi form on a complex manifold, for post-composition with a
+function of one real variable. Writing $`\partial f` for the complex-linear extension
+{name}`StrongDual.extendRCLike` of {lean}`mvfderiv 𝓘(ℝ, E) f x`, the Levi form of $`\varphi \circ f`
+at {lean}`x` is
+$`\varphi'(f(x)) L f + \varphi''(f(x)) \overline{\partial f(v)}\, \partial f(w) / 4`. -/
 theorem manifoldLeviForm_scalar_comp_apply {φ : ℝ → ℝ} (hφ : ContDiffAt ℝ 2 φ (f x))
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (v w : E) :
     manifoldLeviForm E (φ ∘ f) x v w =
@@ -278,10 +294,10 @@ theorem manifoldLeviForm_scalar_comp_apply {φ : ℝ → ℝ} (hφ : ContDiffAt 
   rwa [TauCeti.fderiv_comp_chartAt_symm (g := f), comp_apply,
     (chartAt E x).left_inv (mem_chart_source E x)] at h
 
-/-- **Post-composition with a convex function** on a complex manifold. If `φ'' ≥ 0` at `f x`, then
-the diagonal of the Levi form of `φ ∘ f` dominates `φ'(f x)` times the diagonal of the Levi form
-of `f`. In particular, if moreover `φ'(f x) > 0`, post-composition with `φ` preserves strict
-positivity of the Levi form at `x`. -/
+/-- *Post-composition with a convex function* on a complex manifold. If $`\varphi'' \ge 0` at
+{lean}`f x`, then the diagonal of the Levi form of $`\varphi \circ f` dominates $`\varphi'(f x)`
+times the diagonal of the Levi form of {lean}`f`. In particular, if moreover $`\varphi'(f x) > 0`,
+post-composition with {lean}`φ` preserves strict positivity of the Levi form at {lean}`x`. -/
 theorem le_re_manifoldLeviForm_scalar_comp_apply_self {φ : ℝ → ℝ} (hφ : ContDiffAt ℝ 2 φ (f x))
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (hφ₂ : 0 ≤ iteratedDeriv 2 φ (f x)) (v : E) :
     deriv φ (f x) * (manifoldLeviForm E f x v v).re ≤
@@ -297,9 +313,9 @@ section Pullback
 variable {F N : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace N]
   [ChartedSpace F N] {g : M → N} {u : N → ℝ}
 
-/-- **The holomorphic pullback rule** for the Levi form on complex manifolds. If `g` is complex
-`C²` at `x` and `u` is real `C²` at `g x`, then the Levi form of `u ∘ g` is the pullback of the
-Levi form of `u` by the complex manifold derivative of `g`. -/
+/-- *The holomorphic pullback rule* for the Levi form on complex manifolds. If {lean}`g` is complex
+$`C^2` at {lean}`x` and {lean}`u` is real $`C^2` at {lean}`g x`, then the Levi form of $`u \circ g`
+is the pullback of the Levi form of {lean}`u` by the complex manifold derivative of {lean}`g`. -/
 theorem manifoldLeviForm_comp_apply (hu : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ) 2 u (g x))
     (hg : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 g x) (v w : E) :
     manifoldLeviForm E (u ∘ g) x v w =
@@ -342,11 +358,12 @@ section Chart
 
 variable {e : OpenPartialHomeomorph M E}
 
-/-- **The Levi form in an arbitrary holomorphic chart.** Let `e` be a chart of the `C²` maximal
-atlas of the complex manifold `M`, with `x` in its source, and let `f` be `C²` at `x`. The Levi
-form of the coordinate expression `f ∘ e.symm` at `e x`, evaluated on the images of `v` and `w`
-under the derivative of `e`, is the Levi form of `f` at `x`. Unlike the real Hessian, the Levi form
-thus transforms as a Hermitian form under holomorphic changes of coordinates at every point. -/
+/-- *The Levi form in an arbitrary holomorphic chart.* Let {lean}`e` be a chart of the $`C^2`
+maximal atlas of the complex manifold {lean}`M`, with {lean}`x` in its source, and let {lean}`f` be
+$`C^2` at {lean}`x`. The Levi form of the coordinate expression {lean}`f ∘ e.symm` at {lean}`e x`,
+evaluated on the images of {lean}`v` and {lean}`w` under the derivative of {lean}`e`, is the Levi
+form of {lean}`f` at {lean}`x`. Unlike the real Hessian, the Levi form thus transforms as a
+Hermitian form under holomorphic changes of coordinates at every point. -/
 theorem leviForm_comp_symm_apply_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) 2 M) (hx : x ∈ e.source)
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (v w : E) :
@@ -398,7 +415,7 @@ theorem manifoldLeviForm_tangentCoordChange [IsManifold 𝓘(ℂ, E) 2 M] {x₀ 
     hx hf, hD, hD]
 
 /-- The Levi coefficients in a fixed complex tangent chart are continuous when the function is
-real `C²` on the chart source. -/
+real $`C^2` on the chart source. -/
 theorem continuousOn_manifoldLeviForm_tangentCoordChange [IsManifold 𝓘(ℂ, E) 2 M]
     {x₀ : M} (hf : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) 2 f (chartAt E x₀).source) (u v : E) :
     ContinuousOn (fun x ↦ manifoldLeviForm E f x (tangentCoordChange 𝓘(ℂ, E) x₀ x x u)
@@ -417,9 +434,9 @@ theorem continuousOn_manifoldLeviForm_tangentCoordChange [IsManifold 𝓘(ℂ, E
   exact (hcont.comp c.continuousOn c.mapsTo).congr fun _ hx ↦
     manifoldLeviForm_tangentCoordChange hx (hf_at hx) u v
 
-/-- **The Levi form, read in the chart at `x₀`, is continuous at `x₀`** for a function that is
-real `C²` at `x₀`: `L_f(x)(B x u, B x v) → L_f(x₀)(u, v)`, where `B x` is the tangent coordinate
-change from the chart at `x₀` to the chart at `x`. -/
+/-- *The Levi form, read in the chart at {lean}`x₀`, is continuous at {lean}`x₀`* for a function
+that is real $`C^2` at {lean}`x₀`: $`L_f(x)(B x u, B x v) \to L_f(x_0)(u, v)`, where $`B x` is the
+tangent coordinate change from the chart at {lean}`x₀` to the chart at $`x`. -/
 theorem tendsto_manifoldLeviForm_tangentCoordChange [IsManifold 𝓘(ℂ, E) 2 M] {x₀ : M}
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x₀) (u v : E) :
     Tendsto (fun x ↦ manifoldLeviForm E f x (tangentCoordChange 𝓘(ℂ, E) x₀ x x u)
@@ -447,22 +464,26 @@ end Chart
 section Positivity
 
 variable (E) in
-/-- A real function `f` on a complex manifold is **strictly plurisubharmonic** at `x` if its Levi
-form at `x` is positive definite: `0 < Re (manifoldLeviForm E f x v v)` for every nonzero `v`
-(`TauCeti.isManifoldStrictlyPlurisubharmonicAt_iff`). As for `TauCeti.manifoldLeviForm`, it is
-defined in the preferred chart at `x`; by
-`TauCeti.isManifoldStrictlyPlurisubharmonicAt_iff_of_mem_maximalAtlas`, for `f` real `C²` at `x` it
-may be checked in any chart at `x` of the holomorphic `C²` maximal atlas. -/
+/-- A real function {lean}`f` on a complex manifold is *strictly plurisubharmonic* at {lean}`x` if
+its Levi form at {lean}`x` is positive definite:
+$`0 < \operatorname{Re}(\operatorname{manifoldLeviForm}(E, f, x, v, v))` for every nonzero $`v`
+({forward}`TauCeti.isManifoldStrictlyPlurisubharmonicAt_iff`). As for
+{name}`TauCeti.manifoldLeviForm`, it is defined in the preferred chart at {lean}`x`; by
+{forward}`TauCeti.isManifoldStrictlyPlurisubharmonicAt_iff_of_mem_maximalAtlas`, for {lean}`f` real
+$`C^2` at {lean}`x` it may be checked in any chart at {lean}`x` of the holomorphic $`C^2` maximal
+atlas. -/
 def IsManifoldStrictlyPlurisubharmonicAt (f : M → ℝ) (x : M) : Prop :=
   IsStrictlyPlurisubharmonicAt (f ∘ (chartAt E x).symm) (chartAt E x x)
 
 variable (E) in
-/-- A real function `f` on a complex manifold modelled on a finite-dimensional space `E` is
-**strongly `q`-pseudoconvex** at `x` if its Levi form at `x` is positive definite on a complex
-subspace `P` of `E` with `dim_ℂ E ≤ dim_ℂ P + q` (`TauCeti.isManifoldStronglyPseudoconvexAt_iff`).
-As for `TauCeti.manifoldLeviForm`, it is defined in the preferred chart at `x`; by
-`TauCeti.isManifoldStronglyPseudoconvexAt_iff_of_mem_maximalAtlas`, for `f` real `C²` at `x` it
-may be checked in any chart at `x` of the holomorphic `C²` maximal atlas. -/
+/-- A real function {lean}`f` on a complex manifold modelled on a finite-dimensional space {lean}`E`
+is *strongly {lean}`q`-pseudoconvex* at {lean}`x` if its Levi form at {lean}`x` is positive definite
+on a complex subspace $`P` of {lean}`E` with $`\dim_{\mathbb{C}} E \le \dim_{\mathbb{C}} P + q`
+({forward}`TauCeti.isManifoldStronglyPseudoconvexAt_iff`). As for {name}`TauCeti.manifoldLeviForm`,
+it is defined in the preferred chart at {lean}`x`; by
+{forward}`TauCeti.isManifoldStronglyPseudoconvexAt_iff_of_mem_maximalAtlas`, for {lean}`f` real
+$`C^2` at {lean}`x` it may be checked in any chart at {lean}`x` of the holomorphic $`C^2` maximal
+atlas. -/
 def IsManifoldStronglyPseudoconvexAt [FiniteDimensional ℂ E] (q : ℕ) (f : M → ℝ) (x : M) :
     Prop :=
   IsStronglyPseudoconvexAt q (f ∘ (chartAt E x).symm) (chartAt E x x)
@@ -473,23 +494,24 @@ theorem isManifoldStrictlyPlurisubharmonicAt_iff :
       ∀ v : E, v ≠ 0 → 0 < (manifoldLeviForm E f x v v).re :=
   isStrictlyPlurisubharmonicAt_iff
 
-/-- Strong `q`-pseudoconvexity on a complex manifold is positive definiteness of the Levi form on
-a complex subspace of codimension at most `q`. -/
+/-- Strong {lean}`q`-pseudoconvexity on a complex manifold is positive definiteness of the Levi form
+on a complex subspace of codimension at most {lean}`q`. -/
 theorem isManifoldStronglyPseudoconvexAt_iff [FiniteDimensional ℂ E] {q : ℕ} :
     IsManifoldStronglyPseudoconvexAt E q f x ↔ ∃ P : Submodule ℂ E,
       finrank ℂ E ≤ finrank ℂ P + q ∧ ∀ v ∈ P, v ≠ 0 → 0 < (manifoldLeviForm E f x v v).re :=
   isStronglyPseudoconvexAt_iff
 
-/-- Strict plurisubharmonicity on a complex manifold in terms of the real critical Hessian: `f` is
-strictly plurisubharmonic at `x` exactly when `Hess f(v, v) + Hess f(I • v, I • v) > 0` for every
-`v ≠ 0`. -/
+/-- Strict plurisubharmonicity on a complex manifold in terms of the real critical Hessian:
+{lean}`f` is strictly plurisubharmonic at {lean}`x` exactly when
+$`\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v) > 0` for every
+$`v \ne 0`. -/
 theorem isManifoldStrictlyPlurisubharmonicAt_iff_criticalHessian :
     IsManifoldStrictlyPlurisubharmonicAt E f x ↔ ∀ v : E, v ≠ 0 →
       0 < criticalHessian 𝓘(ℝ, E) f x v v + criticalHessian 𝓘(ℝ, E) f x (I • v) (I • v) := by
   simp only [isManifoldStrictlyPlurisubharmonicAt_iff, re_manifoldLeviForm_apply]
   exact forall₂_congr fun _ _ ↦ div_pos_iff_of_pos_right (by norm_num)
 
-/-- Strong `q`-pseudoconvexity on a complex manifold is weaker for larger `q`. -/
+/-- Strong {lean}`q`-pseudoconvexity on a complex manifold is weaker for larger {lean}`q`. -/
 theorem IsManifoldStronglyPseudoconvexAt.mono [FiniteDimensional ℂ E] {q r : ℕ}
     (h : IsManifoldStronglyPseudoconvexAt E q f x) (hqr : q ≤ r) :
     IsManifoldStronglyPseudoconvexAt E r f x := by
@@ -497,7 +519,7 @@ theorem IsManifoldStronglyPseudoconvexAt.mono [FiniteDimensional ℂ E] {q r : �
   obtain ⟨P, hP, hpos⟩ := h
   exact ⟨P, by omega, hpos⟩
 
-/-- Strong `0`-pseudoconvexity on a complex manifold is strict plurisubharmonicity. -/
+/-- Strong $`0`-pseudoconvexity on a complex manifold is strict plurisubharmonicity. -/
 @[simp]
 theorem isManifoldStronglyPseudoconvexAt_zero_iff [FiniteDimensional ℂ E] :
     IsManifoldStronglyPseudoconvexAt E 0 f x ↔
@@ -509,15 +531,15 @@ theorem isManifoldStronglyPseudoconvexAt_zero_iff [FiniteDimensional ℂ E] :
     exact hpos v (hP ▸ Submodule.mem_top) hv
   · exact fun h ↦ ⟨⊤, by simp, fun v _ hv ↦ h v hv⟩
 
-/-- A strictly plurisubharmonic function on a complex manifold is strongly `q`-pseudoconvex for
-every `q`. -/
+/-- A strictly plurisubharmonic function on a complex manifold is strongly {lean}`q`-pseudoconvex
+for every {lean}`q`. -/
 theorem IsManifoldStrictlyPlurisubharmonicAt.isManifoldStronglyPseudoconvexAt
     [FiniteDimensional ℂ E] (h : IsManifoldStrictlyPlurisubharmonicAt E f x) (q : ℕ) :
     IsManifoldStronglyPseudoconvexAt E q f x :=
   IsStrictlyPlurisubharmonicAt.isStronglyPseudoconvexAt h q
 
-/-- Post-composition with a function `φ` of one real variable with `φ'(f x) > 0` and
-`φ''(f x) ≥ 0` preserves strict plurisubharmonicity on a complex manifold at `x`. -/
+/-- Post-composition with a function {lean}`φ` of one real variable with $`\varphi'(f x) > 0` and
+$`\varphi''(f x) \ge 0` preserves strict plurisubharmonicity on a complex manifold at {lean}`x`. -/
 theorem IsManifoldStrictlyPlurisubharmonicAt.scalar_comp {φ : ℝ → ℝ}
     (h : IsManifoldStrictlyPlurisubharmonicAt E f x) (hφ : ContDiffAt ℝ 2 φ (f x))
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (hφ₁ : 0 < deriv φ (f x))
@@ -527,8 +549,9 @@ theorem IsManifoldStrictlyPlurisubharmonicAt.scalar_comp {φ : ℝ → ℝ}
   exact fun v hv ↦ (mul_pos hφ₁ (h v hv)).trans_le
     (le_re_manifoldLeviForm_scalar_comp_apply_self hφ hf hφ₂ v)
 
-/-- Post-composition with a function `φ` of one real variable with `φ'(f x) > 0` and
-`φ''(f x) ≥ 0` preserves strong `q`-pseudoconvexity on a complex manifold at `x`. -/
+/-- Post-composition with a function {lean}`φ` of one real variable with $`\varphi'(f x) > 0` and
+$`\varphi''(f x) \ge 0` preserves strong {lean}`q`-pseudoconvexity on a complex manifold at
+{lean}`x`. -/
 theorem IsManifoldStronglyPseudoconvexAt.scalar_comp [FiniteDimensional ℂ E] {q : ℕ}
     {φ : ℝ → ℝ} (h : IsManifoldStronglyPseudoconvexAt E q f x)
     (hφ : ContDiffAt ℝ 2 φ (f x)) (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x)
@@ -539,24 +562,24 @@ theorem IsManifoldStronglyPseudoconvexAt.scalar_comp [FiniteDimensional ℂ E] {
   exact ⟨P, hP, fun v hv hv0 ↦ (mul_pos hφ₁ (hpos v hv hv0)).trans_le
     (le_re_manifoldLeviForm_scalar_comp_apply_self hφ hf hφ₂ v)⟩
 
-/-- Strict plurisubharmonicity on a complex manifold at `x` depends only on the germ of the
-function at `x`. -/
+/-- Strict plurisubharmonicity on a complex manifold at {lean}`x` depends only on the germ of the
+function at {lean}`x`. -/
 theorem IsManifoldStrictlyPlurisubharmonicAt.congr_of_eventuallyEq {g : M → ℝ}
     (h : IsManifoldStrictlyPlurisubharmonicAt E f x) (hfg : g =ᶠ[𝓝 x] f) :
     IsManifoldStrictlyPlurisubharmonicAt E g x := by
   rw [isManifoldStrictlyPlurisubharmonicAt_iff, manifoldLeviForm_congr_of_eventuallyEq hfg]
   exact isManifoldStrictlyPlurisubharmonicAt_iff.mp h
 
-/-- Strong `q`-pseudoconvexity on a complex manifold at `x` depends only on the germ of the
-function at `x`. -/
+/-- Strong {lean}`q`-pseudoconvexity on a complex manifold at {lean}`x` depends only on the germ of
+the function at {lean}`x`. -/
 theorem IsManifoldStronglyPseudoconvexAt.congr_of_eventuallyEq [FiniteDimensional ℂ E] {q : ℕ}
     {g : M → ℝ} (h : IsManifoldStronglyPseudoconvexAt E q f x) (hfg : g =ᶠ[𝓝 x] f) :
     IsManifoldStronglyPseudoconvexAt E q g x := by
   rw [isManifoldStronglyPseudoconvexAt_iff, manifoldLeviForm_congr_of_eventuallyEq hfg]
   exact isManifoldStronglyPseudoconvexAt_iff.mp h
 
-/-- The sum of two `C²` functions strictly plurisubharmonic at `x` on a complex manifold is
-strictly plurisubharmonic at `x`. -/
+/-- The sum of two $`C^2` functions strictly plurisubharmonic at {lean}`x` on a complex manifold is
+strictly plurisubharmonic at {lean}`x`. -/
 theorem IsManifoldStrictlyPlurisubharmonicAt.add {g : M → ℝ}
     (hf : IsManifoldStrictlyPlurisubharmonicAt E f x)
     (hg : IsManifoldStrictlyPlurisubharmonicAt E g x) (hf' : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x)
@@ -567,8 +590,8 @@ theorem IsManifoldStrictlyPlurisubharmonicAt.add {g : M → ℝ}
   rw [manifoldLeviForm_add hf' hg']
   simpa using add_pos (hf v hv) (hg v hv)
 
-/-- At a point where `p` is strictly plurisubharmonic, adding a sufficiently large constant
-multiple of `p` to a `C²` function makes the sum strictly plurisubharmonic. -/
+/-- At a point where {lean}`p` is strictly plurisubharmonic, adding a sufficiently large constant
+multiple of {lean}`p` to a $`C^2` function makes the sum strictly plurisubharmonic. -/
 theorem IsManifoldStrictlyPlurisubharmonicAt.eventually_atTop_add_smul
     {p r : M → ℝ} {x : M} [FiniteDimensional ℂ E] (h : IsManifoldStrictlyPlurisubharmonicAt E p x)
     (hp : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 p x) (hr : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 r x) :
@@ -608,9 +631,9 @@ section Pullback
 variable {F N : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace N]
   [ChartedSpace F N] {g : M → N} {u : N → ℝ}
 
-/-- **Restriction along a holomorphic immersion** of complex manifolds. If `u` is strictly
-plurisubharmonic at `g x` and the complex manifold derivative of the complex `C²` map `g` at `x` is
-injective, then `u ∘ g` is strictly plurisubharmonic at `x`. -/
+/-- *Restriction along a holomorphic immersion* of complex manifolds. If {lean}`u` is strictly
+plurisubharmonic at {lean}`g x` and the complex manifold derivative of the complex $`C^2` map
+{lean}`g` at {lean}`x` is injective, then $`u \circ g` is strictly plurisubharmonic at {lean}`x`. -/
 theorem IsManifoldStrictlyPlurisubharmonicAt.comp
     (h : IsManifoldStrictlyPlurisubharmonicAt F u (g x))
     (hu : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ) 2 u (g x)) (hg : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 g x)
@@ -621,10 +644,11 @@ theorem IsManifoldStrictlyPlurisubharmonicAt.comp
   rw [manifoldLeviForm_comp_apply hu hg]
   exact h _ ((map_ne_zero_iff _ hg').2 hv)
 
-/-- **Restriction along a holomorphic immersion** of complex manifolds. If `u` is strongly
-`q`-pseudoconvex at `g x` and the complex manifold derivative of the complex `C²` map `g` at `x` is
-injective, then `u ∘ g` is strongly `q`-pseudoconvex at `x`: the preimage of a positive subspace of
-codimension at most `q` is a positive subspace of codimension at most `q`. -/
+/-- *Restriction along a holomorphic immersion* of complex manifolds. If {lean}`u` is strongly
+{lean}`q`-pseudoconvex at {lean}`g x` and the complex manifold derivative of the complex $`C^2` map
+{lean}`g` at {lean}`x` is injective, then $`u \circ g` is strongly {lean}`q`-pseudoconvex at
+{lean}`x`: the preimage of a positive subspace of codimension at most {lean}`q` is a positive
+subspace of codimension at most {lean}`q`. -/
 theorem IsManifoldStronglyPseudoconvexAt.comp [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
     {q : ℕ} (h : IsManifoldStronglyPseudoconvexAt F q u (g x))
     (hu : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ) 2 u (g x)) (hg : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 g x)
@@ -644,9 +668,10 @@ end Pullback
 
 variable {e : OpenPartialHomeomorph M E}
 
-/-- **Strict plurisubharmonicity in an arbitrary holomorphic chart.** For `f` real `C²` at `x` and
-a chart `e` at `x` of the holomorphic `C²` maximal atlas, `f` is strictly plurisubharmonic at `x`
-if and only if its coordinate expression `f ∘ e.symm` is strictly plurisubharmonic at `e x`. -/
+/-- *Strict plurisubharmonicity in an arbitrary holomorphic chart.* For {lean}`f` real $`C^2` at
+{lean}`x` and a chart {lean}`e` at {lean}`x` of the holomorphic $`C^2` maximal atlas, {lean}`f` is
+strictly plurisubharmonic at {lean}`x` if and only if its coordinate expression {lean}`f ∘ e.symm`
+is strictly plurisubharmonic at {lean}`e x`. -/
 theorem isManifoldStrictlyPlurisubharmonicAt_iff_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) 2 M) (hx : x ∈ e.source)
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) :
@@ -667,9 +692,10 @@ theorem isManifoldStrictlyPlurisubharmonicAt_iff_of_mem_maximalAtlas
   · rw [← key]
     exact h (D v) (by simpa using hv)
 
-/-- **Strong `q`-pseudoconvexity in an arbitrary holomorphic chart.** For `f` real `C²` at `x` and
-a chart `e` at `x` of the holomorphic `C²` maximal atlas, `f` is strongly `q`-pseudoconvex at `x`
-if and only if its coordinate expression `f ∘ e.symm` is strongly `q`-pseudoconvex at `e x`. -/
+/-- *Strong {lean}`q`-pseudoconvexity in an arbitrary holomorphic chart.* For {lean}`f` real $`C^2`
+at {lean}`x` and a chart {lean}`e` at {lean}`x` of the holomorphic $`C^2` maximal atlas, {lean}`f`
+is strongly {lean}`q`-pseudoconvex at {lean}`x` if and only if its coordinate expression
+{lean}`f ∘ e.symm` is strongly {lean}`q`-pseudoconvex at {lean}`e x`. -/
 theorem isManifoldStronglyPseudoconvexAt_iff_of_mem_maximalAtlas [FiniteDimensional ℂ E]
     {q : ℕ} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) 2 M) (hx : x ∈ e.source)
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) :
@@ -705,9 +731,9 @@ section Critical
 
 variable {e : OpenPartialHomeomorph M E}
 
-/-- **The real part of the Levi form at a critical point, in an arbitrary real chart.** For a
-real `C²` chart `e`, it is the quarter-sum of the real Hessian on the chart derivatives of
-`(v, w)` and `(I • v, I • w)`. -/
+/-- *The real part of the Levi form at a critical point, in an arbitrary real chart.* For a
+real $`C^2` chart {lean}`e`, it is the quarter-sum of the real Hessian on the chart derivatives of
+$`(v, w)` and $`(I \cdot v, I \cdot w)`. -/
 theorem re_manifoldLeviForm_apply_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 2 M) (hx : x ∈ e.source)
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (hcrit : mvfderiv 𝓘(ℝ, E) f x = 0) (v w : E) :
@@ -725,9 +751,9 @@ theorem re_manifoldLeviForm_apply_of_mem_maximalAtlas
   -- On the model space `E`, `mvfderiv 𝓘(ℝ, E) e x` is `mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e x` by definition.
   exact congrArg₂ (fun a b : ℝ ↦ (a + b) / 4) h₁ h₂
 
-/-- **The imaginary part of the Levi form at a critical point, in an arbitrary real chart.** For
-a real `C²` chart `e`, it is one quarter of the difference of the two mixed real-Hessian terms on
-the chart derivatives of `(I • v, w)` and `(v, I • w)`. -/
+/-- *The imaginary part of the Levi form at a critical point, in an arbitrary real chart.* For a
+real $`C^2` chart {lean}`e`, it is one quarter of the difference of the two mixed real-Hessian terms
+on the chart derivatives of $`(I \cdot v, w)` and $`(v, I \cdot w)`. -/
 theorem im_manifoldLeviForm_apply_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 2 M) (hx : x ∈ e.source)
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (hcrit : mvfderiv 𝓘(ℝ, E) f x = 0) (v w : E) :
@@ -746,11 +772,11 @@ theorem im_manifoldLeviForm_apply_of_mem_maximalAtlas
   -- On the model space `E`, `mvfderiv 𝓘(ℝ, E) e x` is `mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e x` by definition.
   exact congrArg₂ (fun a b : ℝ ↦ (a - b) / 4) h₁ h₂
 
-/-- **The Levi form at a critical point, from the real Hessian in any chart.** At a critical point
-`x` of a function `f` which is `C²` at `x`, the diagonal value of the Levi form on `v` is
-`(Hess f(v, v) + Hess f(I • v, I • v)) / 4`, where the real Hessian may be computed in any chart
-`e` of the real `C²` maximal atlas, holomorphic or not, after transporting the tangent vectors by
-the derivative of `e`. -/
+/-- *The Levi form at a critical point, from the real Hessian in any chart.* At a critical point
+{lean}`x` of a function {lean}`f` which is $`C^2` at {lean}`x`, the diagonal value of the Levi form
+on {lean}`v` is $`(\operatorname{Hess} f(v, v) + \operatorname{Hess} f(I \cdot v, I \cdot v)) / 4`,
+where the real Hessian may be computed in any chart {lean}`e` of the real $`C^2` maximal atlas,
+holomorphic or not, after transporting the tangent vectors by the derivative of {lean}`e`. -/
 theorem manifoldLeviForm_apply_self_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 2 M) (hx : x ∈ e.source)
     (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x) (hcrit : mvfderiv 𝓘(ℝ, E) f x = 0) (v : E) :
@@ -771,9 +797,10 @@ theorem manifoldLeviForm_apply_self_of_mem_maximalAtlas
 
 variable [FiniteDimensional ℂ E]
 
-/-- **The index bound for strongly `q`-pseudoconvex functions on a complex manifold.** At a
-critical point `x` of a function `f` which is `C²` at `x` and strongly `q`-pseudoconvex at `x`, the
-Morse index of `f` is at most `dim_ℂ E + q`. -/
+/-- *The index bound for strongly {lean}`q`-pseudoconvex functions on a complex manifold.* At a
+critical point {lean}`x` of a function {lean}`f` which is $`C^2` at {lean}`x` and strongly
+{lean}`q`-pseudoconvex at {lean}`x`, the Morse index of {lean}`f` is at most
+$`\dim_{\mathbb{C}} E + q`. -/
 theorem IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le [IsManifold 𝓘(ℂ, E) 2 M] {q : ℕ}
     (h : IsManifoldStronglyPseudoconvexAt E q f x) (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x)
     (hcrit : mvfderiv 𝓘(ℝ, E) f x = 0) :
@@ -786,8 +813,8 @@ theorem IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le [IsManifold 𝓘(
     modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, id_comp, comp_id] using
     IsStronglyPseudoconvexAt.morseIndex_le h
 
-/-- A version of `TauCeti.IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le` taking membership
-in `TauCeti.criticalPoints` and smoothness of order `r ≥ 2`. -/
+/-- A version of {name}`TauCeti.IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le` taking
+membership in {name}`TauCeti.criticalPoints` and smoothness of order $`r \ge 2`. -/
 theorem IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le_of_mem_criticalPoints
     [IsManifold 𝓘(ℂ, E) 2 M] {q : ℕ} {r : ℕ∞ω}
     (h : IsManifoldStronglyPseudoconvexAt E q f x) (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) r f x)
@@ -796,10 +823,10 @@ theorem IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le_of_mem_criticalPo
   h.manifoldMorseIndex_le (hf.of_le hr) (mem_criticalPoints.1 hx)
 
 omit [FiniteDimensional ℂ E] in
-/-- **The index bound for strictly plurisubharmonic functions on a complex manifold.** At a
-critical point `x` of a function `f` which is `C²` at `x` and strictly plurisubharmonic at `x`, the
-Morse index of `f` is at most `dim_ℂ E`. In infinite dimensions the index is `0` and
-`finrank ℂ E = 0` by convention. -/
+/-- *The index bound for strictly plurisubharmonic functions on a complex manifold.* At a critical
+point {lean}`x` of a function {lean}`f` which is $`C^2` at {lean}`x` and strictly plurisubharmonic
+at {lean}`x`, the Morse index of {lean}`f` is at most $`\dim_{\mathbb{C}} E`. In infinite dimensions
+the index is $`0` and {lean}`finrank ℂ E = 0` by convention. -/
 theorem IsManifoldStrictlyPlurisubharmonicAt.manifoldMorseIndex_le [IsManifold 𝓘(ℂ, E) 2 M]
     (h : IsManifoldStrictlyPlurisubharmonicAt E f x) (hf : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f x)
     (hcrit : mvfderiv 𝓘(ℝ, E) f x = 0) :

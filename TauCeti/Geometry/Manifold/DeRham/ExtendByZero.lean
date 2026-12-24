@@ -13,18 +13,22 @@ import TauCeti.Geometry.Manifold.DeRham.DegreeZero
 import TauCeti.Geometry.Manifold.DifferentialForm.Support
 import TauCeti.Topology.PartitionOfUnity.Basic
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero of compactly supported forms
 
-For open subsets `U ≤ W` of a Hausdorff manifold, a compactly supported smooth form on `U` extends
-by zero to a compactly supported smooth form on `W`: the image of its support is compact, hence
-closed in `W`, so the extension vanishes near every point of `W` outside `U`. The exterior
+For open subsets $`U \le W` of a Hausdorff manifold, a compactly supported smooth form on $`U`
+extends by zero to a compactly supported smooth form on $`W`: the image of its support is compact,
+hence closed in $`W`, so the extension vanishes near every point of $`W` outside $`U`. The exterior
 derivative commutes with extension by zero, so extension by zero is a cochain map
-`Ω_c^•(U) ⟶ Ω_c^•(W)` and induces a map `H^•_c(U) → H^•_c(W)`. These maps are functorial in the
-inclusion. This covariant functoriality of compactly supported de Rham cohomology along open
-inclusions is opposite to the contravariant functoriality of de Rham cohomology, and provides the
-arrows of the compactly supported Mayer–Vietoris sequence.
+$`\Omega_c^\bullet(U) \longrightarrow \Omega_c^\bullet(W)` and induces a map
+$`H^\bullet_c(U) \to H^\bullet_c(W)`. These maps are functorial in the inclusion. This covariant
+functoriality of compactly supported de Rham cohomology along open inclusions is opposite to the
+contravariant functoriality of de Rham cohomology, and provides the arrows of the compactly
+supported Mayer–Vietoris sequence.
 
 The Hausdorff hypothesis cannot be dropped. On the line with two origins, a bump function supported
 near one origin, in the chart omitting the other, is compactly supported on that chart, but its
@@ -32,45 +36,49 @@ extension by zero is discontinuous at the other origin.
 
 ## Main definitions and results
 
-* `TauCeti.compactlySupportedForms.extendByZero`: extension by zero of compactly supported smooth
-  forms along an inclusion of open subsets.
-* `TauCeti.compactlySupportedForms.extendByZero_injective` and
-  `TauCeti.compactlySupportedForms.mem_range_extendByZero_iff`: it is injective, and its image
-  consists of the compactly supported forms supported in the smaller open subset.
-* `TauCeti.compactlySupportedForms.exists_sum_extendByZero`: every compactly supported form is
-  a finite sum of extensions by zero from an arbitrary open cover.
-* `TauCeti.RoughForm.mpullback_subtypeVal_mpullback_ofTop_symm_extendByZero` and
-  `TauCeti.RoughForm.tsupport_mpullback_ofTop_symm_extendByZero_subset`: the extension by zero of a
-  form on an open subset `U` to the whole manifold restricts back to it, and is supported in `U`
-  when the form is compactly supported. So every compactly supported smooth form on `U` is the
-  restriction of a compactly supported smooth form on the whole manifold
-  (`TauCeti.compactlySupportedForms.exists_mpullback_subtypeVal_eq`). The same holds for the
-  pullback to `U` of a compactly supported form supported in the image of a smooth open embedding
-  of `U` (`TauCeti.compactlySupportedForms.exists_mpullback_subtypeVal_eq_mpullback`).
-* `TauCeti.compactlySupportedForms.mextDerivₗ_extendByZero`: it commutes with the exterior
+* {forward}`TauCeti.compactlySupportedForms.extendByZero`: extension by zero of compactly supported
+  smooth forms along an inclusion of open subsets.
+* {forward}`TauCeti.compactlySupportedForms.extendByZero_injective` and
+  {forward}`TauCeti.compactlySupportedForms.mem_range_extendByZero_iff`: it is injective, and its
+  image consists of the compactly supported forms supported in the smaller open subset.
+* {forward}`TauCeti.compactlySupportedForms.exists_sum_extendByZero`: every compactly supported form
+  is a finite sum of extensions by zero from an arbitrary open cover.
+* {forward}`TauCeti.RoughForm.mpullback_subtypeVal_mpullback_ofTop_symm_extendByZero` and
+  {forward}`TauCeti.RoughForm.tsupport_mpullback_ofTop_symm_extendByZero_subset`: the extension by
+  zero of a form on an open subset $`U` to the whole manifold restricts back to it, and is supported
+  in $`U` when the form is compactly supported. So every compactly supported smooth form on $`U` is
+  the restriction of a compactly supported smooth form on the whole manifold
+  ({forward}`TauCeti.compactlySupportedForms.exists_mpullback_subtypeVal_eq`). The same holds for
+  the pullback to $`U` of a compactly supported form supported in the image of a smooth open
+  embedding of $`U`
+  ({forward}`TauCeti.compactlySupportedForms.exists_mpullback_subtypeVal_eq_mpullback`).
+* {forward}`TauCeti.compactlySupportedForms.mextDerivₗ_extendByZero`: it commutes with the exterior
   derivative.
-* `TauCeti.compactlySupportedDeRhamComplex.extendByZero`: the induced cochain map of compactly
-  supported de Rham complexes.
-* `TauCeti.compactlySupportedDeRhamCohomology.extendByZero`: the induced map on compactly supported
-  de Rham cohomology, computed on classes by `extendByZero_mk`.
-* `TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero`: in degree at least the
-  model dimension, every class is a finite sum of extensions by zero from an open cover.
-* `TauCeti.compactlySupportedDeRhamCohomology.extendByZeroTop`: extension by zero from an open
-  subset into the whole manifold on compactly supported cohomology. A class of a form supported in
-  `U` comes from `U` (`mk_mem_range_extendByZeroTop`), and in the top degree the classes from the
-  members of an open cover span (`eq_top_of_forall_range_extendByZeroTop_le`).
-* `TauCeti.mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_exactForms` and
-  `TauCeti.mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_closedForms`: let `η` be a
-  smooth form on `W`, exact on an open subset `U ≤ W`, and let a smooth function on `W` vanish near
-  `W \ U` and equal one off a compact set. Then `dη` is the exterior derivative of a compactly
-  supported form. In degree zero it suffices that `W \ U` is compact, `U` is preconnected and `η`
-  is locally constant on `U`.
+* {forward}`TauCeti.compactlySupportedDeRhamComplex.extendByZero`: the induced cochain map of
+  compactly supported de Rham complexes.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.extendByZero`: the induced map on compactly
+  supported de Rham cohomology, computed on classes by
+  {forward (full := TauCeti.compactlySupportedDeRhamCohomology.extendByZero_mk)}`extendByZero_mk`.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero`: in degree at least
+  the model dimension, every class is a finite sum of extensions by zero from an open cover.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.extendByZeroTop`: extension by zero from an
+  open subset into the whole manifold on compactly supported cohomology. A class of a form supported
+  in $`U` comes from $`U`
+  ({forward (full := TauCeti.compactlySupportedDeRhamCohomology.mk_mem_range_extendByZeroTop)}`mk_mem_range_extendByZeroTop`),
+  and in the top degree the classes from the members of an open cover span
+  ({forward (full := TauCeti.compactlySupportedDeRhamCohomology.eq_top_of_forall_range_extendByZeroTop_le)}`eq_top_of_forall_range_extendByZeroTop_le`).
+* {forward}`TauCeti.mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_exactForms` and
+  {forward}`TauCeti.mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_closedForms`: let
+  $`\eta` be a smooth form on $`W`, exact on an open subset $`U \le W`, and let a smooth function on
+  $`W` vanish near $`W \setminus U` and equal one off a compact set. Then $`d\eta` is the exterior
+  derivative of a compactly supported form. In degree zero it suffices that $`W \setminus U` is
+  compact, $`U` is preconnected and $`\eta` is locally constant on $`U`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17,
   "Cohomology with Compact Support".
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §2.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §2.
 -/
 
 public section
@@ -90,8 +98,9 @@ namespace RoughForm
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
 omit [T2Space M] in
-/-- The extension by zero of a form `η` on an open subset `U` of `M` to the open subset `⊤`, read
-on `M` through `Diffeomorph.ofTop`, restricts back to `η` on `U`. -/
+/-- The extension by zero of a form {lean}`η` on an open subset {lean}`U` of {lean}`M` to the open
+subset {lean}`(⊤ : Opens M)`, read on {lean}`M` through {name}`Diffeomorph.ofTop`, restricts back to
+{lean}`η` on {lean}`U`. -/
 theorem mpullback_subtypeVal_mpullback_ofTop_symm_extendByZero (U : Opens M)
     (η : RoughForm I U F k) :
     mpullback I I (Subtype.val : U → M)
@@ -104,8 +113,10 @@ theorem mpullback_subtypeVal_mpullback_ofTop_symm_extendByZero (U : Opens M)
   rw [← mpullback_comp ((contMDiff_subtypeVal (n := 1)).mdifferentiable one_ne_zero)
     (Φ.symm.mdifferentiable (by simp)), hcomp, mpullback_inclusion_extendByZero]
 
-/-- The extension by zero of a compactly supported form on an open subset `U` of `M` to the open
-subset `⊤`, read on `M` through `Diffeomorph.ofTop`, is supported in `U`. -/
+/-- The extension by zero of a compactly supported form on an open subset {lean}`U` of {lean}`M` to
+the open subset {lean}`(⊤ : Opens M)`, read on {lean}`M` through {name}`Diffeomorph.ofTop`, is
+supported in {lean}`U`.
+-/
 theorem tsupport_mpullback_ofTop_symm_extendByZero_subset {U : Opens M} {η : RoughForm I U F k}
     (hη : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F) η)) :
     _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] F)
@@ -127,7 +138,7 @@ section Forms
 
 variable [IsManifold I 1 M]
 
-/-- Extension by zero of compactly supported smooth forms along an inclusion `U ≤ W` of open
+/-- Extension by zero of compactly supported smooth forms along an inclusion $`U \le W` of open
 subsets of a Hausdorff manifold. -/
 def extendByZero {U W : Opens M} (h : U ≤ W) (k : ℕ) :
     compactlySupportedForms I U k →ₗ[ℝ] compactlySupportedForms I W k where
@@ -156,7 +167,8 @@ theorem extendByZero_self (U : Opens M) (k : ℕ) :
     extendByZero (I := I) (le_refl U) k = LinearMap.id :=
   LinearMap.ext fun φ ↦ Subtype.ext <| Subtype.ext <| RoughForm.extendByZero_self φ.val.val
 
-/-- Extending by zero in two steps along `U ≤ V ≤ W` is extending by zero from `U` to `W`. -/
+/-- Extending by zero in two steps along $`U \le V \le W` is extending by zero from {lean}`U` to
+{lean}`W`. -/
 @[simp]
 theorem extendByZero_extendByZero {U V W : Opens M} (h₁ : U ≤ V) (h₂ : V ≤ W) (k : ℕ)
     (φ : compactlySupportedForms I U k) :
@@ -172,8 +184,8 @@ theorem extendByZero_injective {U W : Opens M} (h : U ≤ W) (k : ℕ) :
   simp only [coe_extendByZero, RoughForm.mpullback_inclusion_extendByZero] at this
   exact Subtype.ext (Subtype.ext this)
 
-/-- A compactly supported form on `W` is the extension by zero of a compactly supported form on an
-open subset `U ≤ W` exactly when its support lies in `U`. -/
+/-- A compactly supported form on {lean}`W` is the extension by zero of a compactly supported form
+on an open subset $`U \le W` exactly when its support lies in {lean}`U`. -/
 theorem mem_range_extendByZero_iff {U W : Opens M} (h : U ≤ W) {k : ℕ}
     {φ : compactlySupportedForms I W k} :
     φ ∈ LinearMap.range (extendByZero h k) ↔
@@ -209,9 +221,10 @@ theorem mem_range_extendByZero_iff {U W : Opens M} (h : U ≤ W) {k : ℕ}
     exact (_root_.image_eq_zero_of_notMem_tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ)
       fun hx' ↦ hx (hφ hx')).symm
 
-/-- A compactly supported smooth form on an open subset `U` of `M` is the restriction to `U` of a
-compactly supported smooth form on `M` supported in `U`: its extension by zero to the open subset
-`⊤`, read on `M` through `Diffeomorph.ofTop`. -/
+/-- A compactly supported smooth form on an open subset {lean}`U` of {lean}`M` is the restriction to
+{lean}`U` of a compactly supported smooth form on {lean}`M` supported in {lean}`U`: its extension by
+zero to the open subset {lean}`(⊤ : Opens M)`, read on {lean}`M` through {name}`Diffeomorph.ofTop`.
+-/
 theorem exists_mpullback_subtypeVal_eq (U : Opens M) {k : ℕ} {γ : SmoothForm I U ℝ k}
     (hγ : γ ∈ compactlySupportedForms I U k) :
     ∃ β ∈ compactlySupportedForms I M k,
@@ -227,9 +240,10 @@ theorem exists_mpullback_subtypeVal_eq (U : Opens M) {k : ℕ} {γ : SmoothForm 
   · rw [SmoothForm.coe_mpullback, coe_mpullback, SmoothForm.coe_mpullback, coe_extendByZero]
     exact RoughForm.mpullback_subtypeVal_mpullback_ofTop_symm_extendByZero U γ.val
 
-/-- Let `φ : U → N` be a smooth open embedding from an open subset `U` of `M`. The pullback to `U`
-of a compactly supported smooth form `α` on `N` supported in the image of `φ` is the restriction to
-`U` of a compactly supported smooth form on `M` supported in `U`. -/
+/-- Let $`\varphi : U \to N` be a smooth open embedding from an open subset {lean}`U` of {lean}`M`.
+The pullback to {lean}`U` of a compactly supported smooth form {lean}`α` on {lean}`N` supported in
+the image of {lean}`φ` is the restriction to {lean}`U` of a compactly supported smooth form on
+{lean}`M` supported in {lean}`U`. -/
 theorem exists_mpullback_subtypeVal_eq_mpullback {E' H' N : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] [IsManifold I' 1 N] {U : Opens M} {φ : U → N}
@@ -303,7 +317,7 @@ variable [IsManifold I 2 M]
 
 namespace compactlySupportedClosedForms
 
-/-- Extension by zero of compactly supported closed forms along an inclusion `U ≤ W` of open
+/-- Extension by zero of compactly supported closed forms along an inclusion $`U \le W` of open
 subsets of a Hausdorff manifold. -/
 def extendByZero {U W : Opens M} (h : U ≤ W) (k : ℕ) :
     compactlySupportedClosedForms I U k →ₗ[ℝ] compactlySupportedClosedForms I W k :=
@@ -348,7 +362,7 @@ theorem compactlySupportedForms.toClosedOfFinrankLe_extendByZero [FiniteDimensio
 namespace compactlySupportedDeRhamComplex
 
 /-- The cochain map between compactly supported de Rham complexes given by extension by zero along
-an inclusion `U ≤ W` of open subsets of a Hausdorff manifold. -/
+an inclusion $`U \le W` of open subsets of a Hausdorff manifold. -/
 def extendByZero {U W : Opens M} (h : U ≤ W) :
     compactlySupportedDeRhamComplex I U ⟶ compactlySupportedDeRhamComplex I W :=
   CochainComplex.ofHom
@@ -373,7 +387,7 @@ theorem extendByZero_f {U W : Opens M} (h : U ≤ W) (k : ℕ) :
   simp [extendByZero]
 
 /-- The cochain map of extension by zero, on a form read through the canonical identification of
-the degree-`k` object, is extension by zero of that form. -/
+the degree-{lean}`k` object, is extension by zero of that form. -/
 theorem extendByZero_f_inv_apply {U W : Opens M} (h : U ≤ W) (k : ℕ)
     (φ : compactlySupportedForms I U k) :
     (extendByZero (I := I) h).f k ((compactlySupportedDeRhamComplexXIso I k).inv φ) =
@@ -390,7 +404,7 @@ theorem extendByZero_self (U : Opens M) : extendByZero (I := I) (le_refl U) = �
     compactlySupportedForms.extendByZero_self]
   simp
 
-/-- The cochain maps of extension by zero compose along `U ≤ V ≤ W`. -/
+/-- The cochain maps of extension by zero compose along $`U \le V \le W`. -/
 @[simp]
 theorem extendByZero_comp_extendByZero {U V W : Opens M} (h₁ : U ≤ V) (h₂ : V ≤ W) :
     extendByZero (I := I) h₁ ≫ extendByZero h₂ = extendByZero (h₁.trans h₂) := by
@@ -406,7 +420,7 @@ end compactlySupportedDeRhamComplex
 namespace compactlySupportedDeRhamCohomology
 
 /-- The map on compactly supported de Rham cohomology induced by extension by zero along an
-inclusion `U ≤ W` of open subsets of a Hausdorff manifold. -/
+inclusion $`U \le W` of open subsets of a Hausdorff manifold. -/
 def extendByZero {U W : Opens M} (h : U ≤ W) (k : ℕ) :
     compactlySupportedDeRhamCohomology I U k →ₗ[ℝ] compactlySupportedDeRhamCohomology I W k :=
   (HomologicalComplex.homologyMap (compactlySupportedDeRhamComplex.extendByZero h) k).hom
@@ -439,8 +453,8 @@ theorem extendByZero_self (U : Opens M) (k : ℕ) :
   rw [extendByZero, compactlySupportedDeRhamComplex.extendByZero_self,
     HomologicalComplex.homologyMap_id, ModuleCat.hom_id]
 
-/-- Extending by zero in two steps along `U ≤ V ≤ W` is extending by zero from `U` to `W` on
-compactly supported cohomology. -/
+/-- Extending by zero in two steps along $`U \le V \le W` is extending by zero from {lean}`U` to
+{lean}`W` on compactly supported cohomology. -/
 @[simp]
 theorem extendByZero_extendByZero {U V W : Opens M} (h₁ : U ≤ V) (h₂ : V ≤ W) (k : ℕ)
     (c : compactlySupportedDeRhamCohomology I U k) :
@@ -484,13 +498,14 @@ theorem compactlySupportedDeRhamComplex.homologyMap_extendByZero {U W : Opens M}
 
 /-! ### Compactly supported primitives from exactness near infinity
 
-Let `U ≤ W` be open subsets whose difference `W \ U` stays in a compact set. A form `η` on `W`
-whose restriction to `U` is exact, `η = dθ` on `U`, differs from a compactly supported form by an
-exact form: for a smooth function `ρ` on `W` vanishing near `W \ U` and equal to one off a compact
-set, the form `η - d(ρ θ)`, with `ρ θ` extended by zero from `U`, vanishes wherever `ρ` is
-identically one. Hence `dη` is the exterior derivative of a compactly supported form. In degree
-zero the same holds when `U` is preconnected and `η` is locally constant on `U`: then `η` is
-constant on `U`, and subtracting that constant leaves a form supported in `W \ U`. -/
+Let $`U \le W` be open subsets whose difference $`W \setminus U` stays in a compact set. A form
+$`\eta` on $`W` whose restriction to $`U` is exact, $`\eta = d\theta` on $`U`, differs from a
+compactly supported form by an exact form: for a smooth function $`\rho` on $`W` vanishing near
+$`W \setminus U` and equal to one off a compact set, the form $`\eta - d(\rho \theta)`, with
+$`\rho \theta` extended by zero from $`U`, vanishes wherever $`\rho` is identically one. Hence
+$`d\eta` is the exterior derivative of a compactly supported form. In degree zero the same holds
+when $`U` is preconnected and $`\eta` is locally constant on $`U`: then $`\eta` is constant on $`U`,
+and subtracting that constant leaves a form supported in $`W \setminus U`. -/
 
 section ExactNearInfinity
 
@@ -500,10 +515,11 @@ open Topology
 
 variable {U W : Opens M} (h : U ≤ W)
 
-/-- **The exterior derivative of a cut-off primitive.** Let `θ` be a smooth form on an open
-subset `U ≤ W` with `dθ = η` on `U`, for a smooth form `η` on `W`, and let `ρ` be a function on `W`
-vanishing near every point of `W` outside `U`. At a point near which `ρ` is identically one, the
-exterior derivative of the cut-off primitive `ρ θ`, extended by zero to `W`, is `η`. -/
+/-- *The exterior derivative of a cut-off primitive.* Let {lean}`θ` be a smooth form on an open
+subset $`U \le W` with $`d\theta = \eta` on {lean}`U`, for a smooth form {lean}`η` on {lean}`W`, and
+let {lean}`ρ` be a function on {lean}`W` vanishing near every point of {lean}`W` outside {lean}`U`.
+At a point near which {lean}`ρ` is identically one, the exterior derivative of the cut-off primitive
+$`\rho \theta`, extended by zero to {lean}`W`, is {lean}`η`. -/
 theorem mextDeriv_extendByZero_smul_apply_of_eventuallyEq_one {ρ : W → ℝ}
     (hρU : ∀ x : W, (x : M) ∉ U → ∀ᶠ y in 𝓝 x, ρ y = 0) {k : ℕ} {η : SmoothForm I W ℝ (k + 1)}
     {θ : SmoothForm I U ℝ k}
@@ -528,9 +544,10 @@ theorem mextDeriv_extendByZero_smul_apply_of_eventuallyEq_one {ρ : W → ℝ}
     mpullback_inclusion_mextDeriv,
     RoughForm.mpullback_inclusion_extendByZero, mextDeriv_congr_of_eventuallyEq hμ, hdθ]
 
-/-- Let `ρ` be a smooth function on `W` that vanishes near every point of `W` outside `U` and
-such that `1 - ρ` has compact support. If a smooth form `η` on `W` is exact on `U`, then `dη` is
-the exterior derivative of a compactly supported form on `W`. -/
+/-- Let {lean}`ρ` be a smooth function on {lean}`W` that vanishes near every point of {lean}`W`
+outside {lean}`U` and such that $`1 - \rho` has compact support. If a smooth form {lean}`η` on
+{lean}`W` is exact on {lean}`U`, then $`d\eta` is the exterior derivative of a compactly supported
+form on {lean}`W`. -/
 theorem mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_exactForms {ρ : W → ℝ}
     (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρU : ∀ x : W, (x : M) ∉ U → ∀ᶠ y in 𝓝 x, ρ y = 0)
     (hρc : HasCompactSupport fun x ↦ 1 - ρ x) {k : ℕ} {η : SmoothForm I W ℝ (k + 1)}
@@ -559,9 +576,10 @@ theorem mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_exactForm
   · rw [map_sub, ← LinearMap.comp_apply (mextDerivₗ I (k + 1)), mextDerivₗ_comp_mextDerivₗ,
       LinearMap.zero_apply, sub_zero]
 
-/-- Let `U ≤ W` be open subsets such that the points of `W` outside `U` form a compact set, with
-`U` preconnected. If a smooth function `η` on `W` is locally constant on `U`, then its differential
-`dη` is the differential of a compactly supported function on `W`. -/
+/-- Let $`U \le W` be open subsets such that the points of {lean}`W` outside {lean}`U` form a
+compact set, with {lean}`U` preconnected. If a smooth function {lean}`η` on {lean}`W` is locally
+constant on {lean}`U`, then its differential $`d\eta` is the differential of a compactly supported
+function on {lean}`W`. -/
 theorem mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_closedForms
     [PreconnectedSpace U] (hU : IsCompact {x : W | (x : M) ∉ U}) {η : SmoothForm I W ℝ 0}
     (hη : SmoothForm.mpullback (Opens.inclusion h) (contMDiff_inclusion h) η ∈
@@ -582,9 +600,9 @@ end ClosedForms
 
 /-! ### Extension by zero into the whole manifold
 
-Extension by zero is defined between open subsets of `M`. To extend from an open subset `U` into
-`M` itself, extend to the open subset `⊤` and identify `⊤` with `M` through its inclusion
-`Diffeomorph.ofTop`. -/
+Extension by zero is defined between open subsets of $`M`. To extend from an open subset $`U` into
+$`M` itself, extend to the open subset {lean}`(⊤ : Opens M)` and identify {lean}`(⊤ : Opens M)` with
+$`M` through its inclusion {name}`Diffeomorph.ofTop`. -/
 
 section Top
 
@@ -594,15 +612,15 @@ section
 
 variable [IsManifold I 2 M]
 
-/-- Extension by zero from an open subset `U` of a Hausdorff manifold `M` into `M` itself, on
-compactly supported cohomology: extension by zero to the open subset `⊤`, identified with `M`
-through its inclusion. -/
+/-- Extension by zero from an open subset {lean}`U` of a Hausdorff manifold {lean}`M` into {lean}`M`
+itself, on compactly supported cohomology: extension by zero to the open subset
+{lean}`(⊤ : Opens M)`, identified with {lean}`M` through its inclusion. -/
 def extendByZeroTop (U : Opens M) (k : ℕ) :
     compactlySupportedDeRhamCohomology I U k →ₗ[ℝ] compactlySupportedDeRhamCohomology I M k :=
   (equivOfDiffeomorph (Diffeomorph.ofTop ⊤ rfl) k).symm.toLinearMap ∘ₗ extendByZero le_top k
 
-/-- Under the identification of the open subset `⊤` with `M`, extension by zero into `M` is
-extension by zero into `⊤`. -/
+/-- Under the identification of the open subset {lean}`(⊤ : Opens M)` with {lean}`M`, extension by
+zero into {lean}`M` is extension by zero into {lean}`(⊤ : Opens M)`. -/
 theorem equivOfDiffeomorph_extendByZeroTop (U : Opens M) (k : ℕ)
     (x : compactlySupportedDeRhamCohomology I U k) :
     equivOfDiffeomorph (Diffeomorph.ofTop ⊤ rfl) k (extendByZeroTop U k x) =
@@ -610,9 +628,9 @@ theorem equivOfDiffeomorph_extendByZeroTop (U : Opens M) (k : ℕ)
   rw [extendByZeroTop, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
 
-/-- Extension by zero into `M` sends the class of a compactly supported closed form on `U` to the
-class of the pullback, along the identification of `M` with the open subset `⊤`, of its extension
-by zero to `⊤`. -/
+/-- Extension by zero into {lean}`M` sends the class of a compactly supported closed form on
+{lean}`U` to the class of the pullback, along the identification of {lean}`M` with the open subset
+{lean}`(⊤ : Opens M)`, of its extension by zero to {lean}`(⊤ : Opens M)`. -/
 @[simp]
 theorem extendByZeroTop_mk (U : Opens M) (k : ℕ) (φ : compactlySupportedClosedForms I U k) :
     extendByZeroTop U k (mk I k φ) =
@@ -624,8 +642,8 @@ theorem extendByZeroTop_mk (U : Opens M) (k : ℕ) (φ : compactlySupportedClose
     equivOfDiffeomorph_symm_apply]
   exact map_mk _ _ _ k _
 
-/-- The class of a compactly supported closed form on `M` supported in an open subset `U` comes from
-`H^k_c(U)` by extension by zero. -/
+/-- The class of a compactly supported closed form on {lean}`M` supported in an open subset
+{lean}`U` comes from $`H^k_c(U)` by extension by zero. -/
 theorem mk_mem_range_extendByZeroTop (U : Opens M) {k : ℕ}
     (φ : compactlySupportedClosedForms I M k)
     (hφ : _root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) φ.val.val ⊆ U) :
@@ -661,9 +679,9 @@ theorem mk_mem_range_extendByZeroTop (U : Opens M) {k : ℕ}
 
 end
 
-/-- In the top degree, a submodule of `H^n_c(M)` containing the classes from every member of a
-family of open subsets covering `M` is everything: every class is a finite sum of extensions by zero
-from members of the family (`exists_sum_extendByZero`). -/
+/-- In the top degree, a submodule of $`H^n_c(M)` containing the classes from every member of a
+family of open subsets covering {lean}`M` is everything: every class is a finite sum of extensions
+by zero from members of the family ({name}`exists_sum_extendByZero`). -/
 theorem eq_top_of_forall_range_extendByZeroTop_le [IsManifold I ∞ M] [FiniteDimensional ℝ E]
     [SigmaCompactSpace M] {n : ℕ} (hn : Module.finrank ℝ E ≤ n)
     {K : Submodule ℝ (compactlySupportedDeRhamCohomology I M n)} (V : M → Opens M)

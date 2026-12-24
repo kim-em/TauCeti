@@ -11,25 +11,29 @@ public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth functions are dense in `L²` of a compact manifold
+# Smooth functions are dense in $`L^2` of a compact manifold
 
-Let `M` be a compact Hausdorff manifold modelled on a finite-dimensional real space and `μ` a
-finite Borel measure on `M`. A smooth function on `M` with values in `𝕜 = ℝ` or `ℂ` is continuous,
-hence square-integrable, so it has a class in `L²(M, μ)`; for `𝕜 = ℂ` this is the complex-linear
-map `ContMDiffMap.toL2`, and the `L²` inner product of two such classes is the integral of the
-pointwise inner product (`ContMDiffMap.inner_toL2`). This map is injective when `μ` is positive on
-nonempty open sets (`ContMDiffMap.toL2_injective`). This file proves that these classes are dense
-(`ContMDiffMap.denseRange_toLp`, and `ContMDiffMap.denseRange_toL2` for `ℂ`): they form a
-`𝕜`-subspace containing the real-valued smooth functions, and on a σ-compact Hausdorff manifold
-such a subspace is dense for every locally finite measure
-(`Submodule.dense_of_contMDiff_hasCompactSupport`): a function in `L²(M, μ)` orthogonal to it has
-zero integral against every real-valued compactly supported smooth function, and therefore
+Let $`M` be a compact Hausdorff manifold modelled on a finite-dimensional real space and $`\mu` a
+finite Borel measure on $`M`. A smooth function on $`M` with values in $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}` is continuous, hence square-integrable, so it has a class in $`L^2(M, \mu)`; for
+$`\mathbb{k} = \mathbb{C}` this is the complex-linear map {forward}`ContMDiffMap.toL2`, and the
+$`L^2` inner product of two such classes is the integral of the pointwise inner product
+({forward}`ContMDiffMap.inner_toL2`). This map is injective when $`\mu` is positive on nonempty open
+sets ({forward}`ContMDiffMap.toL2_injective`). This file proves that these classes are dense
+({forward}`ContMDiffMap.denseRange_toLp`, and {forward}`ContMDiffMap.denseRange_toL2` for
+$`\mathbb{C}`): they form a $`\mathbb{k}`-subspace containing the real-valued smooth functions, and
+on a σ-compact Hausdorff manifold such a subspace is dense for every locally finite measure
+({forward}`Submodule.dense_of_contMDiff_hasCompactSupport`): a function in $`L^2(M, \mu)` orthogonal
+to it has zero integral against every real-valued compactly supported smooth function, and therefore
 vanishes almost everywhere by the fundamental lemma of the calculus of variations on manifolds
-(`ae_eq_zero_of_integral_contMDiff_smul_eq_zero`).
+({name}`ae_eq_zero_of_integral_contMDiff_smul_eq_zero`).
 
-No regularity of `μ` is assumed: the argument only uses that `μ` is finite, so that continuous
+No regularity of $`\mu` is assumed: the argument only uses that $`\mu` is finite, so that continuous
 functions are square-integrable.
 -/
 
@@ -40,11 +44,11 @@ noncomputable section
 open MeasureTheory
 open scoped ContDiff Manifold InnerProductSpace
 
-/-- **Compactly supported smooth functions are dense in `L²`.** On a σ-compact Hausdorff
-manifold modelled on a finite-dimensional real space, a `𝕜`-subspace of `L²(M, μ)` containing the
+/-- *Compactly supported smooth functions are dense in $`L^2`.* On a σ-compact Hausdorff manifold
+modelled on a finite-dimensional real space, a {lean}`𝕜`-subspace of $`L^2(M, \mu)` containing the
 class of every real-valued compactly supported smooth function is dense, for every locally finite
-measure `μ`: a function orthogonal to it vanishes almost everywhere by the
-fundamental lemma of the calculus of variations on manifolds. -/
+measure {lean}`μ`: a function orthogonal to it vanishes almost everywhere by the fundamental lemma
+of the calculus of variations on manifolds. -/
 theorem Submodule.dense_of_contMDiff_hasCompactSupport
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -77,7 +81,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable (μ : Measure M) [IsFiniteMeasure μ]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- The class in `L²(M, μ)` of a complex-valued smooth function on a compact manifold, as a
+/-- The class in $`L^2(M, \mu)` of a complex-valued smooth function on a compact manifold, as a
 complex-linear map. -/
 def toL2 : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] Lp ℂ 2 μ :=
   (ContinuousMap.toLp 2 μ ℂ).toLinearMap ∘ₗ
@@ -92,7 +96,7 @@ theorem toL2_apply (u : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) :
   (rfl)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- The `L²` inner product of the classes of two complex-valued smooth functions is the integral
+/-- The $`L^2` inner product of the classes of two complex-valued smooth functions is the integral
 of their pointwise inner product. -/
 theorem inner_toL2 (u v : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) :
     ⟪toL2 μ u, toL2 μ v⟫_ℂ = ∫ x, ⟪u x, v x⟫_ℂ ∂μ := by
@@ -101,16 +105,17 @@ theorem inner_toL2 (u v : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) :
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
 /-- A complex-valued smooth function on a compact manifold is determined by its class in
-`L²(M, μ)` when `μ` is positive on nonempty open sets. -/
+$`L^2(M, \mu)` when {lean}`μ` is positive on nonempty open sets. -/
 theorem toL2_injective [μ.IsOpenPosMeasure] : Function.Injective (toL2 (I := I) μ) :=
   fun u v h ↦ ext fun x ↦ by
     have h' : ContinuousMap.ofClass u = ContinuousMap.ofClass v :=
       ContinuousMap.toLp_injective μ (by simpa only [toL2_apply] using h)
     simpa using congrFun (congrArg DFunLike.coe h') x
 
-/-- **Smooth functions are dense in `L²`.** On a compact Hausdorff manifold modelled on a
-finite-dimensional real space, the classes in `L²(M, μ)` of the `𝕜`-valued smooth functions are
-dense, for every finite Borel measure `μ` and `𝕜 = ℝ` or `ℂ`. -/
+/-- *Smooth functions are dense in $`L^2`.* On a compact Hausdorff manifold modelled on a
+finite-dimensional real space, the classes in $`L^2(M, \mu)` of the {lean}`𝕜`-valued smooth
+functions are dense, for every finite Borel measure {lean}`μ` and $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`. -/
 theorem denseRange_toLp (𝕜 : Type*) [RCLike 𝕜] :
     DenseRange fun u : C^∞⟮I, M; 𝓘(ℝ, 𝕜), 𝕜⟯ ↦
       ContinuousMap.toLp 2 μ 𝕜 (ContinuousMap.ofClass u) := by
@@ -135,9 +140,9 @@ theorem denseRange_toLp (𝕜 : Type*) [RCLike 𝕜] :
   refine S.dense_of_contMDiff_hasCompactSupport I fun g hg _ ↦ ⟨_, ⟨⟨fun x ↦ (g x : 𝕜),
     (RCLike.ofRealCLM (K := 𝕜)).contMDiff.comp hg⟩, rfl⟩, ContinuousMap.coeFn_toLp μ _⟩
 
-/-- **Smooth functions are dense in `L²`.** On a compact Hausdorff manifold modelled on a
-finite-dimensional real space, the classes in `L²(M, μ)` of the complex-valued smooth functions
-are dense, for every finite Borel measure `μ`. -/
+/-- *Smooth functions are dense in $`L^2`.* On a compact Hausdorff manifold modelled on a
+finite-dimensional real space, the classes in $`L^2(M, \mu)` of the complex-valued smooth functions
+are dense, for every finite Borel measure {lean}`μ`. -/
 theorem denseRange_toL2 : DenseRange (toL2 (I := I) μ) :=
   denseRange_toLp μ ℂ
 

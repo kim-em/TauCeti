@@ -8,43 +8,48 @@ module
 public import TauCeti.Analysis.Normed.Module.Multilinear.SecondCountable
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CountableSeminorms
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Second countability of spaces of `C^n` maps
+# Second countability of spaces of $`C^n` maps
 
-Let `M` be a manifold modelled on a finite-dimensional space `E` over a complete field `𝕜`, and `F`
-a second-countable normed space. Choose countably many charts of `M` whose sources cover `M`, and a
-compact exhaustion of each chart target. Restricting the coordinate derivatives of order at most `n`
-to the compact pieces of these exhaustions gives a linear map `ContMDiffMap.chartExhaustionJet` from
-the vector-valued `C^n` maps into a countable product of supremum-norm spaces of continuous maps on
-compact sets. The supremum norms of its components are the compact chart derivative seminorms, which
-are equivalent to the compact chart `C^k` seminorms generating the weak Whitney topology
-(`ContMDiffMap.withSeminorms_chartExhaustion`), so this map induces the weak Whitney topology
-(`ContMDiffMap.isInducing_chartExhaustionJet`). Each factor is second countable: the compact pieces
-are compact metrizable, and the derivatives take values in a second-countable space of continuous
-multilinear maps (`ContinuousMultilinearMap.secondCountableTopology`). So the space of `C^n` maps is
-second countable, and in particular separable.
+Let $`M` be a manifold modelled on a finite-dimensional space $`E` over a complete field
+$`\mathbb{k}`, and $`F` a second-countable normed space. Choose countably many charts of $`M` whose
+sources cover $`M`, and a compact exhaustion of each chart target. Restricting the coordinate
+derivatives of order at most $`n` to the compact pieces of these exhaustions gives a linear map
+{name}`ContMDiffMap.chartExhaustionJet` from the vector-valued $`C^n` maps into a countable product
+of supremum-norm spaces of continuous maps on compact sets. The supremum norms of its components are
+the compact chart derivative seminorms, which are equivalent to the compact chart $`C^k` seminorms
+generating the weak Whitney topology ({name}`ContMDiffMap.withSeminorms_chartExhaustion`), so this
+map induces the weak Whitney topology ({name}`ContMDiffMap.isInducing_chartExhaustionJet`). Each
+factor is second countable: the compact pieces are compact metrizable, and the derivatives take
+values in a second-countable space of continuous multilinear maps
+({name}`ContinuousMultilinearMap.secondCountableTopology`). So the space of $`C^n` maps is second
+countable, and in particular separable.
 
 This holds on every sigma-compact manifold with locally compact model over a complete field, for
-every regularity `n`, including manifolds with boundary or corners, because such a model is
-finite-dimensional. The finite-atlas norm of `ContMDiffMap.finiteAtlasNormedAddCommGroup` carries
-the weak Whitney topology by construction, so on a compact manifold the Banach space of `C^k` maps
-is separable. These are the separability hypotheses of the Sard–Smale theorem and of parametric
-transversality when the parameter space is a space of functions: the product of the parameter space
-with a second-countable manifold, and hence every subset of it, such as the zero set of a universal
-section, is again second countable.
+every regularity $`n`, including manifolds with boundary or corners, because such a model is
+finite-dimensional. The finite-atlas norm of
+{name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Banach")}`ContMDiffMap.finiteAtlasNormedAddCommGroup`
+carries the weak Whitney topology by construction, so on a compact manifold the Banach space of
+$`C^k` maps is separable. These are the separability hypotheses of the Sard–Smale theorem and of
+parametric transversality when the parameter space is a space of functions: the product of the
+parameter space with a second-countable manifold, and hence every subset of it, such as the zero set
+of a universal section, is again second countable.
 
 ## Main results
 
-* `ContMDiffMap.secondCountableTopology_chartExhaustion`: the weak Whitney topology is second
-  countable, given countably many covering charts with compact exhaustions.
-* `ContMDiffMap.secondCountableTopology_manifoldWeakWhitney_of_sigmaCompact`: the weak Whitney
-  topology is second countable on a sigma-compact manifold with locally compact model; it is a
-  scoped instance in `TauCeti.ManifoldWeakWhitney`.
+* {forward}`ContMDiffMap.secondCountableTopology_chartExhaustion`: the weak Whitney topology is
+  second countable, given countably many covering charts with compact exhaustions.
+* {forward}`ContMDiffMap.secondCountableTopology_manifoldWeakWhitney_of_sigmaCompact`: the weak
+  Whitney topology is second countable on a sigma-compact manifold with locally compact model; it is
+  a scoped instance in the namespace TauCeti.ManifoldWeakWhitney.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2 (the weak topology on `C^r` maps and
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2 (the weak topology on $`C^r` maps and
   its countability properties).
 -/
 
@@ -68,7 +73,7 @@ variable {n : WithTop ℕ∞} [IsManifold I n M] {ι : Type*} (c : ι → M)
 
 include hcover in
 /-- Countably many charts whose sources cover the manifold, with compact exhaustions of their
-targets, make the weak Whitney topology on vector-valued `C^n` maps second countable when the
+targets, make the weak Whitney topology on vector-valued $`C^n` maps second countable when the
 model space is finite-dimensional over a complete field and the target is second countable. -/
 theorem secondCountableTopology_chartExhaustion [Countable ι] [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 E] [SecondCountableTopology F]
@@ -79,8 +84,8 @@ theorem secondCountableTopology_chartExhaustion [Countable ι] [CompleteSpace �
 end Exhaustion
 
 /-- On a sigma-compact manifold with locally compact model over a complete field, the weak Whitney
-topology on `C^n` maps into a second-countable normed space is second countable, hence separable.
-This holds for every regularity `n` and also on manifolds with boundary or corners. -/
+topology on $`C^n` maps into a second-countable normed space is second countable, hence separable.
+This holds for every regularity {lean}`n` and also on manifolds with boundary or corners. -/
 theorem secondCountableTopology_manifoldWeakWhitney_of_sigmaCompact {n : WithTop ℕ∞}
     [IsManifold I n M] [CompleteSpace 𝕜] [LocallyCompactSpace E] [SecondCountableTopology F]
     [SigmaCompactSpace M] :

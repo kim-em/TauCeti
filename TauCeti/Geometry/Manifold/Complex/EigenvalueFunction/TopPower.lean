@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.MixedPower
 
+set_option doc.verso true
+
 /-!
 # The top power and relative spectrum of a real (1,1)-form
 
-At a point of a Hermitian manifold, the top power of a (1,1)-form is the product of its
-relative eigenvalues times the metric's top power. This is the case `k = n`, `l = 0`
-of the mixed-power identity in
-`TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.MixedPower`.
-In particular, for a `C²` function `φ`, the top power of `χ + i ∂∂bar φ` is the product of the
-relative eigenvalues `λ_κ[χ + i ∂∂bar φ]` times the metric's top power.
+At a point of a Hermitian manifold, the top power of a (1,1)-form is the product of its relative
+eigenvalues times the metric's top power. This is the case $`k = n`, $`l = 0` of the mixed-power
+identity in {module}`TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.MixedPower`. In
+particular, for a $`C^2` function $`\varphi`, the top power of
+$`\chi + i \partial\partial\operatorname{bar}(\varphi)` is the product of the relative eigenvalues
+$`\lambda_{\kappa}[\chi + i \partial\partial\operatorname{bar}(\varphi)]` times the metric's top
+power.
 -/
 
 public section
@@ -50,9 +53,12 @@ theorem Compatible.wedgePow_eq_prod_relEigenvalueFunction_smul
 
 variable {χ : RoughForm 𝓘(ℝ, E) X ℝ 2} {φ : X → ℝ}
 
-/-- **The top power of `χ + i ∂∂bar φ`.** On a Hermitian manifold, where `χ` has type (1,1) and
-`φ` is `C²`, the top power of `χ_φ = χ + i ∂∂bar φ` is `(∏ᵢ λᵢ[χ_φ])·κ^n`, for the eigenvalues
-`λ[χ_φ] = λ_κ[χ + i ∂∂bar φ](x)`. -/
+/-- *The top power of $`\chi + i \partial\partial\operatorname{bar}(\varphi)`.* On a Hermitian
+manifold, where {lean}`χ` has type (1,1) and {lean}`φ` is $`C^2`, the top power of
+$`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)` is
+$`(\prod_i \lambda_i[\chi_{\varphi}]) \cdot \kappa^n`, for the eigenvalues
+$`\lambda[\chi_{\varphi}] = \lambda_{\kappa}[\chi + i \partial\partial\operatorname{bar}(\varphi)](x)`.
+-/
 theorem Compatible.wedgePow_add_ddbarForm_eq_prod_smul
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ u v : E, χ x ![I • u, I • v] = χ x ![u, v])

@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.PDE.FullyNonlinear.AdmissiblePair
 public import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction
 public import TauCeti.Geometry.Manifold.Complex.FormPowIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible potentials and the complex Hessian equation
@@ -19,18 +22,19 @@ attains maximum zero. The normalization of the right-hand side is a separate int
 
 ## Main declarations
 
-* `TauCeti.IsAdmissiblePotential`: regularity and pointwise admissibility of the potential.
-* `TauCeti.IsNormalizedSolution`: normalized solutions of the complex Hessian-type equation.
-* `TauCeti.IsNormalizedHessianDensity`: the volume normalization of the prescribed density.
+* {forward}`TauCeti.IsAdmissiblePotential`: regularity and pointwise admissibility of the potential.
+* {forward}`TauCeti.IsNormalizedSolution`: normalized solutions of the complex Hessian-type
+  equation.
+* {forward}`TauCeti.IsNormalizedHessianDensity`: the volume normalization of the prescribed density.
 
 ## References
 
-* B. Guo, D. H. Phong, and F. Tong, *On L∞ estimates for complex Monge–Ampère equations*,
+* B. Guo, D. H. Phong, and F. Tong, _On L∞ estimates for complex Monge–Ampère equations_,
   Ann. of Math. 198 (2023), [arXiv:2106.02224v1](https://arxiv.org/abs/2106.02224v1).
   Equations (1.1) and (1.7)
   give the admissibility condition and both normalizations, with a positive constant when
   the perturbed background varies.
-* B. Guo and D. H. Phong, *On L∞ estimates for fully non-linear partial differential equations*,
+* B. Guo and D. H. Phong, _On L∞ estimates for fully non-linear partial differential equations_,
   Ann. of Math. 200 (2024), [arXiv:2204.12549v3](https://arxiv.org/abs/2204.12549v3).
   Equation (1.3) and Theorem 1
   use the relative Hermitian spectrum and normalize the supremum of the potential to zero.
@@ -52,7 +56,7 @@ variable {κ : SmoothTwoForm 𝓘(ℝ, E) X} {χ : RoughForm 𝓘(ℝ, E) X ℝ 
   {Γ : Set (Fin (finrank ℂ E) → ℝ)} {f : (Fin (finrank ℂ E) → ℝ) → ℝ}
   {φ F : X → ℝ} {c : ℝ}
 
-/-- A `C²` potential is admissible if all the perturbed relative spectra lie in `Γ`. -/
+/-- A $`C^2` potential is admissible if all the perturbed relative spectra lie in {lean}`Γ`. -/
 structure IsAdmissiblePotential (κ : SmoothTwoForm 𝓘(ℝ, E) X) (χ : RoughForm 𝓘(ℝ, E) X ℝ 2)
     (Γ : Set (Fin (finrank ℂ E) → ℝ)) (φ : X → ℝ) : Prop where
   /-- The potential is twice continuously differentiable. -/
@@ -60,8 +64,8 @@ structure IsAdmissiblePotential (κ : SmoothTwoForm 𝓘(ℝ, E) X) (χ : RoughF
   /-- The relative spectrum lies in the prescribed cone at every point. -/
   mem_cone (x : X) : relEigenvalueFunction E κ χ φ x ∈ Γ
 
-/-- A normalized solution of the complex Hessian-type equation has positive constant `c`,
-continuous right-hand side data `F`, an admissible potential, and maximum potential zero. -/
+/-- A normalized solution of the complex Hessian-type equation has positive constant {lean}`c`,
+continuous right-hand side data {lean}`F`, an admissible potential, and maximum potential zero. -/
 structure IsNormalizedSolution (κ : SmoothTwoForm 𝓘(ℝ, E) X) (χ : RoughForm 𝓘(ℝ, E) X ℝ 2)
     (Γ : Set (Fin (finrank ℂ E) → ℝ)) (f : (Fin (finrank ℂ E) → ℝ) → ℝ)
     (F : X → ℝ) (c : ℝ) (φ : X → ℝ) : Prop where
@@ -71,7 +75,7 @@ structure IsNormalizedSolution (κ : SmoothTwoForm 𝓘(ℝ, E) X) (χ : RoughFo
   continuous_rhs : Continuous F
   /-- The potential is admissible for the background and cone. -/
   admissible : IsAdmissiblePotential κ χ Γ φ
-  /-- The equation holds pointwise with eigenvalues relative to the metric `κ`. -/
+  /-- The equation holds pointwise with eigenvalues relative to the metric {lean}`κ`. -/
   equation (x : X) : f (relEigenvalueFunction E κ χ φ x) = c * Real.exp (F x)
   /-- The potential is nonpositive. -/
   nonpos (x : X) : φ x ≤ 0
@@ -89,8 +93,8 @@ theorem IsAdmissiblePotential.add_const (hφ : IsAdmissiblePotential κ χ Γ φ
   rw [relEigenvalueFunction_def, hform, ← relEigenvalueFunction_def]
   exact hφ.mem_cone x
 
-/-- An admissible potential satisfies `Δ_κ φ > -tr_κ χ` at each point where the background
-has type (1,1). -/
+/-- An admissible potential satisfies $`\Delta_{\kappa} \varphi > -tr_{\kappa} \chi` at each point
+where the background has type (1,1). -/
 theorem IsAdmissiblePotential.neg_trace_lt_complexLaplacian
     (hφ : IsAdmissiblePotential κ χ Γ φ) (hΓ : IsAdmissibleCone Γ)
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
@@ -139,8 +143,8 @@ theorem isNormalizedSolution_iff_exists_isRelEigenvalueVector (h : IsAdmissibleP
       exact ⟨h.isAdmissibleCone.comp_perm_mem σ hμΓ, (h.apply_comp_perm σ hμΓ).trans hμeq⟩
     exact ⟨hc, hF, ⟨hφ, fun x ↦ (hsorted x).1⟩, fun x ↦ (hsorted x).2, hnonpos, hzero⟩
 
-/-- For `χ = κ` and constant `F = a`, zero potential solves the equation with
-`c = f(1, …, 1) · exp(-a)`. -/
+/-- For $`\chi = \kappa` and constant $`F = a`, zero potential solves the equation with
+$`c = f(1, \ldots, 1) \cdot \exp(-a)`. -/
 theorem IsAdmissiblePair.isNormalizedSolution_self_const [Nonempty X] (h : IsAdmissiblePair Γ f)
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X)) (a : ℝ) :
     IsNormalizedSolution κ κ.val Γ f (fun _ ↦ a) (f 1 * Real.exp (-a)) 0 := by
@@ -156,8 +160,8 @@ section Integral
 
 variable [FiniteDimensional ℂ E]
 
-/-- The right-hand side exponent is normalized if `exp(n F)` integrates to the background
-volume against `κ^n`. This is distinct from the maximum normalization of the potential. -/
+/-- The right-hand side exponent is normalized if $`\exp(n F)` integrates to the background
+volume against $`\kappa^n`. This is distinct from the maximum normalization of the potential. -/
 def IsNormalizedHessianDensity (κ : SmoothTwoForm 𝓘(ℝ, E) X) (F : X → ℝ) : Prop :=
   formPowIntegral κ (fun x ↦ Real.exp ((finrank ℂ E : ℝ) * F x)) = formPowIntegral κ 1
 
@@ -174,7 +178,7 @@ theorem isNormalizedHessianDensity_zero (κ : SmoothTwoForm 𝓘(ℝ, E) X) :
     IsNormalizedHessianDensity κ 0 := by
   simp [isNormalizedHessianDensity_iff, Pi.one_def]
 
-/-- Integrating the `n`-th power of the equation extracts `c^n` as a constant factor. -/
+/-- Integrating the $`n`-th power of the equation extracts $`c^n` as a constant factor. -/
 theorem IsNormalizedSolution.formPowIntegral_eq (hs : IsNormalizedSolution κ χ Γ f F c φ) :
     formPowIntegral κ (fun x ↦ f (relEigenvalueFunction E κ χ φ x) ^ finrank ℂ E) =
       c ^ finrank ℂ E * formPowIntegral κ (fun x ↦ Real.exp ((finrank ℂ E : ℝ) * F x)) := by
@@ -183,8 +187,8 @@ theorem IsNormalizedSolution.formPowIntegral_eq (hs : IsNormalizedSolution κ χ
   funext x
   rw [hs.equation, mul_pow, Real.exp_natCast_mul]
 
-/-- With normalized right-hand side and nonzero volume, `c^n` is the volume average of
-`f(λ)^n`. -/
+/-- With normalized right-hand side and nonzero volume, $`c^n` is the volume average of
+$`f(\lambda)^n`. -/
 theorem IsNormalizedSolution.pow_constant_eq (hs : IsNormalizedSolution κ χ Γ f F c φ)
     (hF : IsNormalizedHessianDensity κ F) (hV : formPowIntegral κ 1 ≠ 0) :
     c ^ finrank ℂ E = (formPowIntegral κ 1)⁻¹ *

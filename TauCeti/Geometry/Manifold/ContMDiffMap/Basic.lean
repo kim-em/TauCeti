@@ -8,18 +8,22 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Basic lemmas on bundled `C^n` maps
+# Basic lemmas on bundled $`C^n` maps
 
-This file evaluates Mathlib's basic bundled `C^n` maps (`ContMDiffMap.id`, `ContMDiffMap.const`,
-`ContMDiffMap.fst`, `ContMDiffMap.snd`, and `ContMDiffMap.prodMk`) pointwise, and defines the
-`C^n` function `e^{t f}` of a real `C^n` function `f` (`ContMDiffMap.expMul`), with inverse
-`e^{-t f}` (`ContMDiffMap.expMul_mul_expMul_neg`). A continuous map is a `C⁰` map
-(`ContMDiffMap.ofContinuous`), with the order written as the cast of the natural number `0`, and a
-`C^n` map between normed spaces is a bundled `C^n` map (`ContMDiffMap.ofContDiff`). For `n ≠ 0`,
-the derivative of a composite of bundled `C^n` maps is the composite of their derivatives
-(`ContMDiffMap.mfderiv_comp`).
+This file evaluates Mathlib's basic bundled $`C^n` maps ({name}`ContMDiffMap.id`,
+{name}`ContMDiffMap.const`, {name}`ContMDiffMap.fst`, {name}`ContMDiffMap.snd`, and
+{name}`ContMDiffMap.prodMk`) pointwise, and defines the $`C^n` function $`e^{t f}` of a real $`C^n`
+function $`f` ({forward}`ContMDiffMap.expMul`), with inverse $`e^{-t f}`
+({forward}`ContMDiffMap.expMul_mul_expMul_neg`). A continuous map is a $`C^0` map
+({forward}`ContMDiffMap.ofContinuous`), with the order written as the cast of the natural number
+$`0`, and a $`C^n` map between normed spaces is a bundled $`C^n` map
+({forward}`ContMDiffMap.ofContDiff`). For $`n \ne 0`, the derivative of a composite of bundled
+$`C^n` maps is the composite of their derivatives ({forward}`ContMDiffMap.mfderiv_comp`).
 -/
 
 public section
@@ -37,45 +41,45 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {J : ModelWithCorners 𝕜 F G} {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : WithTop ℕ∞}
 
-/-- The identity `C^n` map coerces to `id`. -/
+/-- The identity $`C^n` map coerces to {name}`id`. -/
 @[simp]
 theorem coe_id : ⇑(ContMDiffMap.id : C^n⟮I, M; I, M⟯) = _root_.id :=
   rfl
 
-/-- The identity `C^n` map evaluates to the identity at every point. -/
+/-- The identity $`C^n` map evaluates to the identity at every point. -/
 @[simp, grind =]
 theorem id_apply (x : M) : (ContMDiffMap.id : C^n⟮I, M; I, M⟯) x = x :=
   rfl
 
-/-- The composition of bundled `C^n` maps coerces to function composition. -/
+/-- The composition of bundled $`C^n` maps coerces to function composition. -/
 @[simp]
 theorem coe_comp (g : C^n⟮I', M'; J, N⟯) (f : C^n⟮I, M; I', M'⟯) :
     ⇑(g.comp f) = g ∘ f :=
   funext (g.comp_apply f)
 
-/-- The constant `C^n` map with value `y` takes the value `y` at every point. -/
+/-- The constant $`C^n` map with value {lean}`y` takes the value {lean}`y` at every point. -/
 @[simp, grind =]
 theorem const_apply (y : M') (x : M) : (const y : C^n⟮I, M; I', M'⟯) x = y :=
   rfl
 
-/-- The first projection `C^n` map evaluates to `Prod.fst`. -/
+/-- The first projection $`C^n` map evaluates to {name}`Prod.fst`. -/
 @[simp, grind =]
 theorem fst_apply (p : M × M') : (fst : C^n⟮I.prod I', M × M'; I, M⟯) p = p.1 :=
   rfl
 
-/-- The second projection `C^n` map evaluates to `Prod.snd`. -/
+/-- The second projection $`C^n` map evaluates to {name}`Prod.snd`. -/
 @[simp, grind =]
 theorem snd_apply (p : M × M') : (snd : C^n⟮I.prod I', M × M'; I', M'⟯) p = p.2 :=
   rfl
 
-/-- The product of two `C^n` maps evaluates to the pair of their values. -/
+/-- The product of two $`C^n` maps evaluates to the pair of their values. -/
 @[simp, grind =]
 theorem prodMk_apply (f : C^n⟮J, N; I, M⟯) (g : C^n⟮J, N; I', M'⟯) (x : N) :
     f.prodMk g x = (f x, g x) :=
   rfl
 
-/-- A continuous map as a `C⁰` map, with the order written as the cast of the natural number `0`,
-the form in which `TauCeti.CompactChartAtlas.CkHolderSpace 0` asks for it. -/
+/-- A continuous map as a $`C^0` map, with the order written as the cast of the natural number $`0`,
+the form in which the $`C^k` Hölder space with order $`0` asks for it. -/
 def ofContinuous (f : M → M') (hf : Continuous f) : C^(0 : ℕ)⟮I, M; I', M'⟯ :=
   ⟨f, by
     rw [Nat.cast_zero]
@@ -86,7 +90,7 @@ theorem coe_ofContinuous (f : M → M') (hf : Continuous f) :
     ⇑(ofContinuous (I := I) (I' := I') f hf) = f :=
   (rfl)
 
-/-- A `C^n` map between normed spaces, as a `C^n` map for their model structures. -/
+/-- A $`C^n` map between normed spaces, as a $`C^n` map for their model structures. -/
 def ofContDiff (f : E → E') (hf : ContDiff 𝕜 n f) : C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, E'), E'⟯ :=
   ⟨f, hf.contMDiff⟩
 
@@ -94,7 +98,8 @@ def ofContDiff (f : E → E') (hf : ContDiff 𝕜 n f) : C^n⟮𝓘(𝕜, E), E;
 theorem coe_ofContDiff (f : E → E') (hf : ContDiff 𝕜 n f) : ⇑(ofContDiff f hf) = f :=
   (rfl)
 
-/-- **The chain rule** for bundled `C^n` maps with `n ≠ 0`: `D (g ∘ f)(x) = D g(f x) ∘ D f(x)`. -/
+/-- *The chain rule* for bundled $`C^n` maps with $`n \ne 0`:
+$`D (g \circ f)(x) = D g(f x) \circ D f(x)`. -/
 theorem mfderiv_comp (hn : n ≠ 0) (g : C^n⟮I', M'; J, N⟯) (f : C^n⟮I, M; I', M'⟯) (x : M) :
     mfderiv I J (g.comp f) x = (mfderiv I' J g (f x)).comp (mfderiv I I' f x) := by
   rw [coe_comp]
@@ -106,18 +111,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : WithTop ℕ∞}
 
-/-- The `C^n` function `e^{t f}` of a real `C^n` function `f`. -/
+/-- The $`C^n` function $`e^{t f}` of a real $`C^n` function {lean}`f`. -/
 noncomputable def expMul (f : C^n⟮I, M; ℝ⟯) (t : ℝ) : C^n⟮I, M; ℝ⟯ :=
   ⟨fun x ↦ Real.exp (t * f x),
     ((Real.contDiff_exp.comp (contDiff_const.mul contDiff_id)).comp_contMDiff f.contMDiff :)⟩
 
-/-- The value of `e^{t f}` at `x` is `Real.exp (t * f x)`. -/
+/-- The value of $`e^{t f}` at {lean}`x` is {lean}`Real.exp (t * f x)`. -/
 @[simp]
 theorem expMul_apply (f : C^n⟮I, M; ℝ⟯) (t : ℝ) (x : M) :
     expMul f t x = Real.exp (t * f x) :=
   (rfl)
 
-/-- `e^{t f} e^{-t f} = 1`. -/
+/-- $`e^{t f} e^{-t f} = 1`. -/
 theorem expMul_mul_expMul_neg (f : C^n⟮I, M; ℝ⟯) (t : ℝ) (x : M) :
     expMul f t x * expMul f (-t) x = 1 := by
   rw [expMul_apply, expMul_apply, ← Real.exp_add, neg_mul, add_neg_cancel, Real.exp_zero]

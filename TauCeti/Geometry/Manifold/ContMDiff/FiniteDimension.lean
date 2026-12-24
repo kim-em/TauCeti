@@ -9,18 +9,20 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Smooth finite-dimensional families of continuous linear maps
 
-A family of continuous linear maps with finite-dimensional domain is smooth exactly when all
-its evaluations are smooth. The source may be a manifold with corners. These criteria recover
-joint Christoffel regularity from smooth contractions. The general forms allow the maps to be
-linear over a larger field `𝕜'` than the manifold's field `𝕜`, for example complex-linear maps
-parametrized by a real manifold.
+A family of continuous linear maps with finite-dimensional domain is smooth exactly when all its
+evaluations are smooth. The source may be a manifold with corners. These criteria recover joint
+Christoffel regularity from smooth contractions. The general forms allow the maps to be linear over
+a larger field $`\mathbb{k}'` than the manifold's field $`\mathbb{k}`, for example complex-linear
+maps parametrized by a real manifold.
 
 ## Formal sources
 
-The finite-dimensional identification follows Mathlib's `contDiffWithinAt_clm_apply`, by
+The finite-dimensional identification follows Mathlib's {name}`contDiffWithinAt_clm_apply`, by
 Sébastien Gouëzel and Floris van Doorn; the proof uses the same continuous linear equivalence.
 -/
 
@@ -40,9 +42,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {n : ℕ∞ω} {f : M → E →L[𝕜] F} {s : Set M} {x : M}
 
 omit [CompleteSpace 𝕜] in
-/-- A family of `𝕜'`-linear maps on a finite-dimensional `𝕜'`-space, parametrized by a manifold
-over a subfield `𝕜`, is smooth within a set exactly when its applications to every fixed vector
-are smooth within that set. -/
+/-- A family of {lean}`𝕜'`-linear maps on a finite-dimensional {lean}`𝕜'`-space, parametrized by a
+manifold over a subfield {lean}`𝕜`, is smooth within a set exactly when its applications to every
+fixed vector are smooth within that set. -/
 theorem contMDiffWithinAt_clm_apply_of_isScalarTower {𝕜' : Type*} [NontriviallyNormedField 𝕜']
     [NormedAlgebra 𝕜 𝕜'] [CompleteSpace 𝕜'] {E' F' : Type*}
     [NormedAddCommGroup E'] [NormedSpace 𝕜' E'] [FiniteDimensional 𝕜' E']
@@ -62,9 +64,9 @@ theorem contMDiffWithinAt_clm_apply_of_isScalarTower {𝕜' : Type*} [Nontrivial
     (fun y _ ↦ by simp) (by simp)
 
 omit [CompleteSpace 𝕜] in
-/-- A family of `𝕜'`-linear maps on a finite-dimensional `𝕜'`-space, parametrized by a manifold
-over a subfield `𝕜`, is smooth at a point exactly when its applications to every fixed vector
-are smooth there. -/
+/-- A family of {lean}`𝕜'`-linear maps on a finite-dimensional {lean}`𝕜'`-space, parametrized by a
+manifold over a subfield {lean}`𝕜`, is smooth at a point exactly when its applications to every
+fixed vector are smooth there. -/
 theorem contMDiffAt_clm_apply_of_isScalarTower {𝕜' : Type*} [NontriviallyNormedField 𝕜']
     [NormedAlgebra 𝕜 𝕜'] [CompleteSpace 𝕜'] {E' F' : Type*}
     [NormedAddCommGroup E'] [NormedSpace 𝕜' E'] [FiniteDimensional 𝕜' E']

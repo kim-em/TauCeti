@@ -13,31 +13,40 @@ import TauCeti.Analysis.Matrix.PosDef
 import TauCeti.Geometry.Manifold.Complex.LeviForm
 import TauCeti.Geometry.Manifold.Complex.TwoFormHermitianForm.Continuity
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenvalue function in a chart
 
-Let `X` be a complex manifold modelled on `𝓘(ℂ, E)`. The forms `H y` at points `y` of the source
-of the chart at `x₀` act on the tangent space at `y`, which is `E` read in the chart at `y`.
-Transporting the basis `Module.finBasis ℂ E` from the chart at `x₀` to `y` by the tangent
-coordinate change gives a square matrix, `TauCeti.chartFormMatrix x₀ H y`.
+Let $`X` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)`. The forms $`H(y)` at
+points $`y` of the source of the chart at $`x_0` act on the tangent space at $`y`, which is $`E`
+read in the chart at $`y`. Transporting the basis {name}`Module.finBasis` of $`E` over $`\mathbb{C}`
+from the chart at $`x_0` to $`y` by the tangent coordinate change gives a square matrix,
+$`\operatorname{chartFormMatrix}(x_0, H, y)`.
 
-For a Hermitian metric `κ` this matrix is positive definite, and for `α + i ∂∂bar φ` with `α` of
-type (1,1) it is Hermitian (`TauCeti.ddbarChartHermitian`). On the chart source the eigenvalue
-function `λ_κ[α + i ∂∂bar φ]` is the sorted spectrum of the second matrix normalized by the first
-(`TauCeti.relEigenvalueFunction_eq_chartFormMatrix`). Both matrices are continuous on the chart
-source, and the difference of the matrices for two potentials is twice the coordinate Levi matrix
-of their difference.
+For a Hermitian metric $`\kappa` this matrix is positive definite, and for
+$`\alpha + i \partial\partial\operatorname{bar}(\varphi)` with $`\alpha` of type (1,1) it is
+Hermitian ({forward}`TauCeti.ddbarChartHermitian`). On the chart source the eigenvalue function
+$`\lambda_\kappa[\alpha + i \partial\partial\operatorname{bar}(\varphi)]` is the sorted spectrum of
+the second matrix normalized by the first
+({forward}`TauCeti.relEigenvalueFunction_eq_chartFormMatrix`). Both matrices are continuous on the
+chart source, and the difference of the matrices for two potentials is twice the coordinate Levi
+matrix of their difference.
 
 ## Main declarations
 
-* `TauCeti.chartFormMatrix`: the matrix of the forms `H y` on the coordinate frame of a chart.
-* `TauCeti.posDef_chartFormMatrix_twoFormHermitianForm`: the matrix of a Hermitian metric is
-  positive definite.
-* `TauCeti.ddbarChartHermitian`: the matrix of `H_{α + i ∂∂bar φ}`, as a Hermitian matrix.
-* `TauCeti.relEigenvalueFunction_eq_chartFormMatrix`: the eigenvalue function read in a chart.
-* `TauCeti.chartFormMatrix_ddbarHermitianForm_sub`: the difference of two such matrices is twice
-  a coordinate Levi matrix.
+* {forward}`TauCeti.chartFormMatrix`: the matrix of the forms $`H(y)` on the coordinate frame of a
+  chart.
+* {forward}`TauCeti.posDef_chartFormMatrix_twoFormHermitianForm`: the matrix of a Hermitian metric
+  is positive definite.
+* {forward}`TauCeti.ddbarChartHermitian`: the matrix of
+  $`H_{\alpha + i \partial\partial\operatorname{bar}(\varphi)}`, as a Hermitian matrix.
+* {forward}`TauCeti.relEigenvalueFunction_eq_chartFormMatrix`: the eigenvalue function read in a
+  chart.
+* {forward}`TauCeti.chartFormMatrix_ddbarHermitianForm_sub`: the difference of two such matrices is
+  twice a coordinate Levi matrix.
 -/
 
 public section
@@ -51,15 +60,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
   {κ : SmoothTwoForm 𝓘(ℝ, E) X} {χ : RoughForm 𝓘(ℝ, E) X ℝ 2} {φ ψ : X → ℝ}
 
-/-- The matrix of the forms `H y` on the coordinate frame of the chart at `x₀`, transported to
-`y` by the tangent coordinate change. -/
+/-- The matrix of the forms {lean}`H y` on the coordinate frame of the chart at {lean}`x₀`,
+transported to {lean}`y` by the tangent coordinate change. -/
 noncomputable def chartFormMatrix (x₀ : X) (H : X → E → E → ℂ) (y : X) :
     Matrix (Fin (finrank ℂ E)) (Fin (finrank ℂ E)) ℂ :=
   Matrix.of fun i j ↦ H y (tangentCoordChange 𝓘(ℂ, E) x₀ y y (Module.finBasis ℂ E i))
     (tangentCoordChange 𝓘(ℂ, E) x₀ y y (Module.finBasis ℂ E j))
 
-/-- The entries of `TauCeti.chartFormMatrix` are the values of `H y` on the transported basis
-vectors. -/
+/-- The entries of {name}`TauCeti.chartFormMatrix` are the values of {lean}`H y` on the transported
+basis vectors. -/
 @[simp]
 theorem chartFormMatrix_apply (x₀ : X) (H : X → E → E → ℂ) (y : X)
     (i j : Fin (finrank ℂ E)) :
@@ -67,9 +76,10 @@ theorem chartFormMatrix_apply (x₀ : X) (H : X → E → E → ℂ) (y : X)
       (tangentCoordChange 𝓘(ℂ, E) x₀ y y (Module.finBasis ℂ E j)) := by
   rw [chartFormMatrix, Matrix.of_apply]
 
-/-- On the source of the chart at `x₀`, the tangent coordinate change to the chart at `y` is a
-linear equivalence `e`. The coordinate matrix of `H` at `y` is then the matrix, in the basis
-`Module.finBasis ℂ E`, of any sesquilinear form agreeing with `H y`, pulled back along `e`. -/
+/-- On the source of the chart at {lean}`x₀`, the tangent coordinate change to the chart at
+{lean}`y` is a linear equivalence $`e`. The coordinate matrix of $`H` at {lean}`y` is then the
+matrix, in the basis {lean}`Module.finBasis ℂ E`, of any sesquilinear form agreeing with $`H(y)`,
+pulled back along $`e`. -/
 theorem exists_toMatrix₂_eq_chartFormMatrix {x₀ y : X} (hy : y ∈ (chartAt E x₀).source) :
     ∃ e : E ≃ₗ[ℂ] E, (∀ v, e v = tangentCoordChange 𝓘(ℂ, E) x₀ y y v) ∧
       ∀ (H : X → E → E → ℂ) (s : E →ₗ⋆[ℂ] E →ₗ[ℂ] ℂ), (∀ u v, s u v = H y u v) →
@@ -82,8 +92,8 @@ theorem exists_toMatrix₂_eq_chartFormMatrix {x₀ y : X} (hy : y ∈ (chartAt 
   ext i j
   simp [LinearMap.toMatrix₂_apply, he, hs]
 
-/-- The coordinate matrix of `H_{α + i ∂∂bar u}` is Hermitian where `α` has type (1,1) and `u` is
-`C²`. -/
+/-- The coordinate matrix of $`H_{\alpha + i \partial\partial\operatorname{bar}(u)}` is Hermitian
+where $`\alpha` has type (1,1) and $`u` is $`C^2`. -/
 theorem isHermitian_chartFormMatrix_ddbarHermitianForm {x₀ y : X}
     (hχ : ∀ u v : E, χ y ![I • u, I • v] = χ y ![u, v])
     (hφ : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 φ y) :
@@ -108,15 +118,16 @@ theorem posDef_chartFormMatrix_twoFormHermitianForm
 local notation "Hermitian" =>
   selfAdjoint.submodule ℝ (Matrix (Fin (finrank ℂ E)) (Fin (finrank ℂ E)) ℂ)
 
-/-- The coordinate matrix of `H_{α + i ∂∂bar u}` in the chart at `x₀`, as a Hermitian matrix. -/
+/-- The coordinate matrix of $`H_{\alpha + i \partial\partial\operatorname{bar}(u)}` in the chart at
+{lean}`x₀`, as a Hermitian matrix. -/
 noncomputable def ddbarChartHermitian
     (hχ : ∀ (x : X) (u v : E), χ x ![I • u, I • v] = χ x ![u, v])
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 φ) (x₀ y : X) : Hermitian :=
   ⟨chartFormMatrix x₀ (ddbarHermitianForm E χ φ) y,
     (isHermitian_chartFormMatrix_ddbarHermitianForm (hχ y) hφ.contMDiffAt).isSelfAdjoint⟩
 
-/-- The underlying matrix of `TauCeti.ddbarChartHermitian` is the coordinate matrix of
-`H_{α + i ∂∂bar u}`. -/
+/-- The underlying matrix of {name}`TauCeti.ddbarChartHermitian` is the coordinate matrix of
+$`H_{\alpha + i \partial\partial\operatorname{bar}(u)}`. -/
 @[simp]
 theorem coe_ddbarChartHermitian
     (hχ : ∀ (x : X) (u v : E), χ x ![I • u, I • v] = χ x ![u, v])
@@ -125,8 +136,9 @@ theorem coe_ddbarChartHermitian
       chartFormMatrix x₀ (ddbarHermitianForm E χ φ) y := by
   rw [ddbarChartHermitian]
 
-/-- On the source of the chart at `x₀`, the eigenvalue function is the sorted spectrum of the
-coordinate matrix of `H_{α + i ∂∂bar u}` normalized by the coordinate matrix of the metric. -/
+/-- On the source of the chart at {lean}`x₀`, the eigenvalue function is the sorted spectrum of the
+coordinate matrix of $`H_{\alpha + i \partial\partial\operatorname{bar}(u)}` normalized by the
+coordinate matrix of the metric. -/
 theorem relEigenvalueFunction_eq_chartFormMatrix
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ (x : X) (u v : E), χ x ![I • u, I • v] = χ x ![u, v])
@@ -165,8 +177,8 @@ theorem continuousOn_chartFormMatrix_twoFormHermitianForm {α : RoughForm 𝓘(�
   continuousOn_pi.2 fun _ ↦ continuousOn_pi.2 fun _ ↦
     hα.continuousOn_twoFormHermitianForm_tangentCoordChange x₀ _ _
 
-/-- The coordinate matrix of `H_{α + i ∂∂bar u}` is continuous on the chart source for a
-continuous two-form `α` and a `C²` function `u`. -/
+/-- The coordinate matrix of $`H_{\alpha + i \partial\partial\operatorname{bar}(u)}` is continuous
+on the chart source for a continuous two-form $`\alpha` and a $`C^2` function $`u`. -/
 theorem continuousOn_chartFormMatrix_ddbarHermitianForm (hχc : IsSmoothForm 𝓘(ℝ, E) 0 χ)
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 φ) (x₀ : X) :
     ContinuousOn (chartFormMatrix x₀ (ddbarHermitianForm E χ φ)) (chartAt E x₀).source := by
@@ -176,8 +188,10 @@ theorem continuousOn_chartFormMatrix_ddbarHermitianForm (hχc : IsSmoothForm �
     (continuousOn_const.mul
       (continuousOn_manifoldLeviForm_tangentCoordChange hφ.contMDiffOn _ _))
 
-/-- On the chart source, the difference of the coordinate matrices of `H_{α + i ∂∂bar ψ}` and
-`H_{α + i ∂∂bar φ}` is twice the coordinate Levi matrix of `ψ - φ` in the chart at `x₀`. -/
+/-- On the chart source, the difference of the coordinate matrices of
+$`H_{\alpha + i \partial\partial\operatorname{bar}(\psi)}` and
+$`H_{\alpha + i \partial\partial\operatorname{bar}(\varphi)}` is twice the coordinate Levi matrix of
+$`\psi - \varphi` in the chart at {lean}`x₀`. -/
 theorem chartFormMatrix_ddbarHermitianForm_sub {x₀ y : X} (hy : y ∈ (chartAt E x₀).source)
     (hφ : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 φ y) (hψ : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 ψ y) :
     chartFormMatrix x₀ (ddbarHermitianForm E χ ψ) y -

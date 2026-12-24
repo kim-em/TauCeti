@@ -11,12 +11,14 @@ import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import Mathlib.Tactic.Choose
 
+set_option doc.verso true
+
 /-!
 # Signed flow entry into the interior sheets of a Schottky double
 
 A complete C¹ ambient field whose preferred doubled-chart imaginary derivative is positive on a
-compact subset of the native gluing set `(borderedInterior M)ᶜ` flows into the first interior sheet
-at positive small times and
+compact subset of the native gluing set, the complement of {name}`TauCeti.borderedInterior`,
+flows into the first interior sheet at positive small times and
 into the second interior sheet at negative small times. One time interval works for every start
 in that compact set. On the same interval the flow meets the gluing set exactly at time zero.
 

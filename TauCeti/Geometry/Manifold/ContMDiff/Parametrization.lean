@@ -14,31 +14,34 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.ModelTransport.Boundaryless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Globally defined differentiable local parametrizations
 
-Every point of a finite-dimensional boundaryless real `C^n` manifold lies in the image of a
-`C^n` parametrization defined on an entire Cartesian space, with `C^n` inverse on its image,
-for every finite order or smoothness order `n ≤ ∞`.
+Every point of a finite-dimensional boundaryless real $`C^n` manifold lies in the image of a
+$`C^n` parametrization defined on an entire Cartesian space, with $`C^n` inverse on its image,
+for every finite order or smoothness order $`n \le \infty`.
 These parametrizations allow continuity and smoothness to be tested on globally defined plots,
 without requiring a chart inverse to extend beyond its domain.
 In particular, every point of a finite-dimensional boundaryless real manifold, on any boundaryless
-model, has an open neighbourhood homeomorphic to `ℝᵐ`
-(`TauCeti.exists_isOpen_mem_nonempty_homeomorph_euclideanSpace`).
+model, has an open neighbourhood homeomorphic to $`\mathbb{R}^m`
+({forward}`TauCeti.exists_isOpen_mem_nonempty_homeomorph_euclideanSpace`).
 
-The construction uses Mathlib's `OpenPartialHomeomorph.univBall` and `toEuclidean` to shrink
-an ordinary manifold chart.
+The construction uses Mathlib's {name}`OpenPartialHomeomorph.univBall` and {name}`toEuclidean` to
+shrink an ordinary manifold chart.
 
-When the model space `F` is itself a real inner product space, no change of coordinates is needed:
-every point of a boundaryless `C^n` manifold modelled on `F` is the centre of a coordinate ball, an
-open embedding `F → N` which is a `C^n` local diffeomorphism
-(`TauCeti.exists_isOpenEmbedding_isLocalDiffeomorph`).
+When the model space $`F` is itself a real inner product space, no change of coordinates is needed:
+every point of a boundaryless $`C^n` manifold modelled on $`F` is the centre of a coordinate ball,
+an open embedding $`F \to N` which is a $`C^n` local diffeomorphism
+({forward}`TauCeti.exists_isOpenEmbedding_isLocalDiffeomorph`).
 
-For an arbitrary model with corners, every interior point of a finite-dimensional real `C^n`
-manifold has an open neighbourhood `C^n`-diffeomorphic to the Euclidean space of the same
-dimension (`TauCeti.exists_opens_diffeomorph_euclideanSpace`). Such Euclidean neighbourhoods let
-invariants computed on `ℝⁿ` be transported to small open subsets of a manifold.
+For an arbitrary model with corners, every interior point of a finite-dimensional real $`C^n`
+manifold has an open neighbourhood $`C^n`-diffeomorphic to the Euclidean space of the same dimension
+({forward}`TauCeti.exists_opens_diffeomorph_euclideanSpace`). Such Euclidean neighbourhoods let
+invariants computed on $`\mathbb{R}^n` be transported to small open subsets of a manifold.
 -/
 
 public noncomputable section
@@ -52,8 +55,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   {n : ℕ∞} [IsManifold 𝓘(ℝ, E) n M]
 
-/-- A point of a finite-dimensional boundaryless real `C^n` manifold, for `n ≤ ∞`, has `C^n`
-local coordinates parametrized by an entire Cartesian space, with a `C^n` inverse on their
+/-- A point of a finite-dimensional boundaryless real $`C^n` manifold, for $`n \le \infty`, has
+$`C^n` local coordinates parametrized by an entire Cartesian space, with a $`C^n` inverse on their
 open image. -/
 theorem exists_contMDiff_parametrization (x : M) :
     ∃ e : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) M,
@@ -96,8 +99,9 @@ theorem exists_contMDiff_parametrization (x : M) :
         simpa only [b, OpenPartialHomeomorph.univBall_target _ hr] using hz.2)
 
 /-- Every point of a finite-dimensional boundaryless real manifold has an open neighbourhood
-homeomorphic to `ℝᵐ`, where `m` is the dimension of the model vector space. The neighbourhood is
-the image of a global parametrization of the copy of the manifold modelled on `E`. -/
+homeomorphic to $`\mathbb{R}^m`, where $`m` is the dimension of the model vector space. The
+neighbourhood is the image of a global parametrization of the copy of the manifold modelled on
+{lean}`E`. -/
 theorem exists_isOpen_mem_nonempty_homeomorph_euclideanSpace {H N : Type*} [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [I.Boundaryless] [TopologicalSpace N] [ChartedSpace H N]
     (x : N) : ∃ U : Set N, IsOpen U ∧ x ∈ U ∧
@@ -117,10 +121,10 @@ section CoordinateBall
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {N : Type*} [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) n N]
 
-/-- **Coordinate balls exist.** Every point `x` of a `C^n` manifold without boundary modelled on a
-real inner product space `F` is the centre `e 0` of an open embedding `e : F → N` which is a `C^n`
-local diffeomorphism: a chart inverse precomposed with a diffeomorphism of `F` onto a small
-ball. -/
+/-- *Coordinate balls exist.* Every point {lean}`x` of a $`C^n` manifold without boundary modelled
+on a real inner product space {lean}`F` is the centre $`e(0)` of an open embedding $`e : F \to N`
+which is a $`C^n` local diffeomorphism: a chart inverse precomposed with a diffeomorphism of
+{lean}`F` onto a small ball. -/
 theorem exists_isOpenEmbedding_isLocalDiffeomorph (x : N) :
     ∃ e : F → N, e 0 = x ∧ Topology.IsOpenEmbedding e ∧
       IsLocalDiffeomorph 𝓘(ℝ, F) 𝓘(ℝ, F) n e := by
@@ -155,9 +159,9 @@ section EuclideanNeighbourhood
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I n N]
 
-/-- **Euclidean neighbourhoods.** An interior point `x` of a finite-dimensional real `C^n` manifold
-with corners, for `n ≤ ∞`, has an open neighbourhood which is `C^n`-diffeomorphic to the Euclidean
-space of the same dimension. -/
+/-- *Euclidean neighbourhoods.* An interior point {lean}`x` of a finite-dimensional real $`C^n`
+manifold with corners, for $`n \le \infty`, has an open neighbourhood which is $`C^n`-diffeomorphic
+to the Euclidean space of the same dimension. -/
 theorem exists_opens_diffeomorph_euclideanSpace {x : N} (hx : I.IsInteriorPoint x) :
     ∃ U : TopologicalSpace.Opens N, x ∈ U ∧
       Nonempty (U ≃ₘ^n⟮I, 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))⟯

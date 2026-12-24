@@ -12,66 +12,74 @@ public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 import TauCeti.Geometry.Symplectic.Manifold.Surface
 import TauCeti.Analysis.InnerProductSpace.Radial.Rescale
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing a coordinate disc of a Riemann surface
 
-Let `N` be a Riemann surface, `x₀ ∈ N`, and read `N` near `x₀` in the chart at `x₀`, with centre
-`c`, the image of `x₀`. For radii `0 < δ < R` such that the closed disc of radius `δ` about `c`
-lies in the chart, this file constructs a smooth family `ρ t`, `t ∈ [0, 1]`, of self-maps of `N`
-(`TauCeti.exists_contMDiff_family_collapse_disc`) such that, writing `D` and `U` for the discs of
-radii `δ` and `R` about `x₀` in the chart:
+Let $`N` be a Riemann surface, $`x_0 \in N`, and read $`N` near $`x_0` in the chart at $`x_0`, with
+centre $`c`, the image of $`x_0`. For radii $`0 < \delta < R` such that the closed disc of radius
+$`\delta` about $`c` lies in the chart, this file constructs a smooth family $`\rho t`,
+$`t \in [0, 1]`, of self-maps of $`N` ({forward}`TauCeti.exists_contMDiff_family_collapse_disc`)
+such that, writing $`D` and $`U` for the discs of radii $`\delta` and $`R` about $`x_0` in the
+chart:
 
-* `ρ 0` is the identity, and every `ρ t` maps `U` into itself and fixes every point outside a
-  compact subset of `U`; so `ρ` is an isotopy from the identity, supported in `U`;
-* `ρ 1` is constant on `D`, with value `x₀`;
-* `ρ 1` has nonnegative Jacobian: it pulls every two-form taming the complex structure back to a
+* $`\rho 0` is the identity, and every $`\rho t` maps $`U` into itself and fixes every point outside
+  a compact subset of $`U`; so $`\rho` is an isotopy from the identity, supported in $`U`;
+* $`\rho 1` is constant on $`D`, with value $`x_0`;
+* $`\rho 1` has nonnegative Jacobian: it pulls every two-form taming the complex structure back to a
   form which is nonnegative on positively oriented pairs, although it is not injective.
 
-The family is constructed in the chart. There `ρ 1` is taken to be the radial collapse
-`ζ ↦ c + b (|ζ - c|) (ζ - c)` of `TauCeti.exists_collapse_closedBall`, for a smooth nondecreasing
-profile `b` vanishing on `[0, δ]` and equal to `1` beyond some radius smaller than `R`, and `ρ t`
-the straight-line interpolation `ζ ↦ ζ + t (ρ 1 ζ - ζ)` of
-`TauCeti.exists_family_collapse_closedBall`, which stays in every disc about `c` by convexity. The
-family is transplanted from the chart to `N` by `TauCeti.chartExtend`, which keeps the joint
-smoothness in `(t, x)`.
+The family is constructed in the chart. There $`\rho 1` is taken to be the radial collapse
+$`\zeta \mapsto c + b (|\zeta - c|) (\zeta - c)` of {name}`TauCeti.exists_collapse_closedBall`, for
+a smooth nondecreasing profile $`b` vanishing on $`[0, \delta]` and equal to $`1` beyond some radius
+smaller than $`R`, and $`\rho t` the straight-line interpolation
+$`\zeta \mapsto \zeta + t (\rho 1 \zeta - \zeta)` of
+{name}`TauCeti.exists_family_collapse_closedBall`, which stays in every disc about $`c` by
+convexity. The family is transplanted from the chart to $`N` by {name}`TauCeti.chartExtend`, which
+keeps the joint smoothness in $`(t, x)`.
 
-On the Riemann sphere `OnePoint ℂ` at `x₀ = ∞` the chart is `z ↦ 1 / z` onto all of `ℂ`, so every
-pair of radii `0 < δ < R` is allowed. There `ρ 1` collapses a small round cap about `∞` to `∞`
-without leaving a larger cap and without reversing orientation anywhere, and `t ↦ ρ t` is the
-radial interpolation joining it to the identity. These are the maps by which the strip
-reparametrization `TauCeti.stripReparam` straightens the diffeomorphism of `S² × S²` built from
-two families of holomorphic spheres near the two cap spheres, in Gromov's recognition of the
-standard symplectic `ℝ⁴` among symplectic four-manifolds standard at infinity: the family is the
-input of `TauCeti.Diffeotopy.stripReparam`, and the sign of the Jacobian is the hypothesis on `ρ`
-of `TauCeti.SmoothTwoForm.eval₂_mpullback_prod_stripReparam_pos_of_mem_right`.
+On the Riemann sphere $`\operatorname{OnePoint}(\mathbb{C})` at $`x_0 = \infty` the chart is
+$`z \mapsto 1 / z` onto all of $`\mathbb{C}`, so every pair of radii $`0 < \delta < R` is allowed.
+There $`\rho 1` collapses a small round cap about $`\infty` to $`\infty` without leaving a larger
+cap and without reversing orientation anywhere, and $`t \mapsto \rho t` is the radial interpolation
+joining it to the identity. These are the maps by which the strip reparametrization
+{name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.StripReparam")}`TauCeti.stripReparam`
+straightens the diffeomorphism of $`S^2 \times S^2` built from two families of holomorphic spheres
+near the two cap spheres, in Gromov's recognition of the standard symplectic $`\mathbb{R}^4` among
+symplectic four-manifolds standard at infinity: the family is the input of
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.StripReparam")}`TauCeti.Diffeotopy.stripReparam`,
+and the sign of the Jacobian is the hypothesis on $`\rho` of
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.StripReparam")}`TauCeti.SmoothTwoForm.eval₂_mpullback_prod_stripReparam_pos_of_mem_right`.
 
 The Jacobian is controlled through the chart. Holomorphic maps between Riemann surfaces have real
-derivatives commuting with multiplication by `i`, hence of nonnegative determinant
-(`MDifferentiableAt.det_mfderiv_nonneg`, in
-`TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure`). Near a point `w` of the chart, `ρ 1`
-reads as a plane map `φ` of nonnegative Jacobian between the chart and its inverse, so its
-derivative at `w` has nonnegative determinant
-(`TauCeti.det_mfderiv_nonneg_of_eventuallyEq_extChartAt_symm_comp`, in the same file); away from
-the chart it is the identity near `w` (`TauCeti.det_mfderiv_chartExtend_nonneg`). A real-linear
-map of nonnegative determinant between tangent planes of a Riemann surface keeps nonnegative every
-two-form taming the complex structure on the images of positively oriented pairs
-(`TauCeti.SmoothTwoForm.Tames.eval₂_map_nonneg_of_det_nonneg`, in
-`TauCeti.Geometry.Symplectic.Manifold.Surface`).
+derivatives commuting with multiplication by $`i`, hence of nonnegative determinant
+({name}`MDifferentiableAt.det_mfderiv_nonneg`, in
+{module}`TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure`). Near a point $`w` of the chart,
+$`\rho 1` reads as a plane map $`\varphi` of nonnegative Jacobian between the chart and its inverse,
+so its derivative at $`w` has nonnegative determinant
+({name}`TauCeti.det_mfderiv_nonneg_of_eventuallyEq_extChartAt_symm_comp`, in the same file); away
+from the chart it is the identity near $`w` ({forward}`TauCeti.det_mfderiv_chartExtend_nonneg`). A
+real-linear map of nonnegative determinant between tangent planes of a Riemann surface keeps
+nonnegative every two-form taming the complex structure on the images of positively oriented pairs
+({name}`TauCeti.SmoothTwoForm.Tames.eval₂_map_nonneg_of_det_nonneg`, in
+{module}`TauCeti.Geometry.Symplectic.Manifold.Surface`).
 
 ## Main results
 
-* `TauCeti.det_mfderiv_chartExtend_nonneg`: the extension through a chart of a compactly
+* {forward}`TauCeti.det_mfderiv_chartExtend_nonneg`: the extension through a chart of a compactly
   supported plane map of nonnegative Jacobian has nonnegative Jacobian.
-* `TauCeti.exists_contMDiff_family_collapse_disc`: the radial collapse of a coordinate disc and
-  its radial interpolation with the identity.
+* {forward}`TauCeti.exists_contMDiff_family_collapse_disc`: the radial collapse of a coordinate disc
+  and its radial interpolation with the identity.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  American Mathematical Society Colloquium Publications **52** (2012), proof of Theorem 9.4.7 (ii)
-  (the radial cutoff `ρ(ζ) = b(|ζ|) ζ` in a disc coordinate centred at `∞`, and the isotopy
-  through radial interpolations).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, American
+  Mathematical Society Colloquium Publications *52* (2012), proof of Theorem 9.4.7 (ii) (the radial
+  cutoff $`\rho(\zeta) = b(|\zeta|) \zeta` in a disc coordinate centred at $`\infty`, and the
+  isotopy through radial interpolations).
 -/
 
 public section
@@ -87,11 +95,12 @@ open SmoothAlmostComplexStructure
 
 /-! ### Orientation of derivatives on a Riemann surface -/
 
-/-- **Extensions through a chart keep nonnegative Jacobians.** Let `g` be a map of the plane
-fixing every point outside a compact subset `K` of the target of the chart at `x₀` and mapping `K`
-into itself, differentiable with nonnegative Jacobian determinant at the points of `K`. Then its
-extension `TauCeti.chartExtend` through the chart, `κ⁻¹ ∘ g ∘ κ` on the chart and the identity
-elsewhere, has nonnegative Jacobian at every point of the Riemann surface. -/
+/-- *Extensions through a chart keep nonnegative Jacobians.* Let {lean}`g` be a map of the plane
+fixing every point outside a compact subset {lean}`K` of the target of the chart at {lean}`x₀` and
+mapping {lean}`K` into itself, differentiable with nonnegative Jacobian determinant at the points of
+{lean}`K`. Then its extension {name}`TauCeti.chartExtend` through the chart,
+$`\kappa^{-1} \circ g \circ \kappa` on the chart and the identity elsewhere, has nonnegative
+Jacobian at every point of the Riemann surface. -/
 theorem det_mfderiv_chartExtend_nonneg [T2Space N] {g : ℂ → ℂ} {x₀ : N} {K : Set ℂ}
     (hK : IsCompact K) (hKt : K ⊆ (extChartAt 𝓘(ℝ, ℂ) x₀).target) (hgK : MapsTo g K K)
     (hg' : ∀ ζ ∉ K, g ζ = ζ) (hg : ∀ ζ ∈ K, DifferentiableAt ℝ g ζ)
@@ -122,21 +131,23 @@ theorem det_mfderiv_chartExtend_nonneg [T2Space N] {g : ℂ → ℂ} {x₀ : N} 
 
 /-! ### The radial collapse of a coordinate disc -/
 
-/-- **The radial collapse of a coordinate disc and its isotopy to the identity.** Let `x₀` be a
-point of a Riemann surface `N`, with image `c` under the chart `κ` at `x₀`, and let `0 < δ < R` be
-radii such that the closed disc of radius `δ` about `c` lies in the chart target. Write
-`U` for the part of the chart source sent into the open disc of radius `R` about `c`, and `D` for
-the part sent into the closed disc of radius `δ`.
-There is a family `ρ t`, `t ∈ [0, 1]`, of self-maps of `N`, jointly smooth in `t` and the point,
-and a compact subset `K ⊆ U`, such that
+/-- *The radial collapse of a coordinate disc and its isotopy to the identity.* Let {lean}`x₀` be a
+point of a Riemann surface {lean}`N`, with image $`c` under the chart $`\kappa` at {lean}`x₀`, and
+let $`0 < \delta < R` be radii such that the closed disc of radius {lean}`δ` about $`c` lies in the
+chart target. Write $`U` for the part of the chart source sent into the open disc of radius
+{lean}`R` about $`c`, and $`D` for the part sent into the closed disc of radius {lean}`δ`. There is
+a family $`\rho t`, $`t \in [0, 1]`, of self-maps of {lean}`N`, jointly smooth in $`t` and the
+point, and a compact subset $`K \subseteq U`, such that
 
-* every `ρ t` fixes every point outside `K` and maps `U` into itself, and `ρ 0` is the identity;
-* `ρ 1` sends every point of `D` to `x₀`;
-* `ρ 1` has nonnegative Jacobian: for every two-form `σ` taming the complex structure of `N`, its
-  derivative sends pairs `(v, v')` with `σ_w(v, v') > 0` to pairs on which `σ` is nonnegative.
+* every $`\rho t` fixes every point outside $`K` and maps $`U` into itself, and $`\rho 0` is the
+  identity;
+* $`\rho 1` sends every point of $`D` to {lean}`x₀`;
+* $`\rho 1` has nonnegative Jacobian: for every two-form $`\sigma` taming the complex structure of
+  {lean}`N`, its derivative sends pairs $`(v, v')` with $`\sigma_w(v, v') > 0` to pairs on which
+  $`\sigma` is nonnegative.
 
-The family is constructed in the chart, where `ρ 1` is taken to be a radial rescaling about `c`
-and `ρ t` the straight-line interpolation between the identity and `ρ 1`. -/
+The family is constructed in the chart, where $`\rho 1` is taken to be a radial rescaling about $`c`
+and $`\rho t` the straight-line interpolation between the identity and $`\rho 1`. -/
 theorem exists_contMDiff_family_collapse_disc [T2Space N] (x₀ : N) {δ R : ℝ} (hδ : 0 < δ)
     (hδR : δ < R)
     (hδt : closedBall (extChartAt 𝓘(ℝ, ℂ) x₀ x₀) δ ⊆ (extChartAt 𝓘(ℝ, ℂ) x₀).target) :

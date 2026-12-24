@@ -10,33 +10,36 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic inverse function theorem on complex manifolds
 
 A map between finite-dimensional complex manifolds which is holomorphic near a point and whose
 complex differential there is invertible is a local biholomorphism at that point: a local
-diffeomorphism of class `C^n` for every `n`, including complex analytic regularity `ω`. The
-complex manifolds need only be of class `C¹`, since their atlases are then complex analytic.
+diffeomorphism of class $`C^n` for every $`n`, including complex analytic regularity $`\omega`. The
+complex manifolds need only be of class $`C^1`, since their atlases are then complex analytic.
 
-The conclusion is Mathlib's `IsLocalDiffeomorphAt`, so its local inverse
-`IsLocalDiffeomorphAt.localInverse` is holomorphic, the differential of that inverse is the
-inverse of the differential (`IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv`), and local
-biholomorphisms compose (`IsLocalDiffeomorphAt.comp`). A holomorphic bijection with invertible
-differentials is a biholomorphism through `IsLocalDiffeomorph.diffeomorphOfBijective`.
+The conclusion is Mathlib's {name}`IsLocalDiffeomorphAt`, so its local inverse
+{name}`IsLocalDiffeomorphAt.localInverse` is holomorphic, the differential of that inverse is the
+inverse of the differential ({name}`IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv`), and local
+biholomorphisms compose ({name}`IsLocalDiffeomorphAt.comp`). A holomorphic bijection with invertible
+differentials is a biholomorphism through {name}`IsLocalDiffeomorph.diffeomorphOfBijective`.
 
 ## Main declarations
 
-* `MDifferentiableOn.isLocalDiffeomorphAt_of_mfderiv_eq` and
-  `MDifferentiableOn.isLocalDiffeomorphAt_of_bijective_mfderiv`: the holomorphic inverse function
-  theorem at a point.
-* `MDifferentiableOn.isLocalDiffeomorphAt_iff_bijective_mfderiv`: at an interior point of a
+* {forward}`MDifferentiableOn.isLocalDiffeomorphAt_of_mfderiv_eq` and
+  {forward}`MDifferentiableOn.isLocalDiffeomorphAt_of_bijective_mfderiv`: the holomorphic inverse
+  function theorem at a point.
+* {forward}`MDifferentiableOn.isLocalDiffeomorphAt_iff_bijective_mfderiv`: at an interior point of a
   holomorphy domain, being a local biholomorphism is bijectivity of the differential.
-* `MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv`: the global form.
+* {forward}`MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv`: the global form.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Prentice-Hall
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Prentice-Hall
   (1965), Chapter I, §B (the holomorphic inverse function theorem).
 -/
 
@@ -56,10 +59,10 @@ variable {E F H G M N : Type*}
 
 namespace MDifferentiableOn
 
-/-- **The holomorphic inverse function theorem on complex manifolds.** A map holomorphic on a
-neighbourhood of a point, whose complex differential there is a continuous linear equivalence,
-is a local biholomorphism there, of class `C^n` for every `n`, including `n = ω`. The target model
-is finite-dimensional because the differential is an equivalence. -/
+/-- *The holomorphic inverse function theorem on complex manifolds.* A map holomorphic on a
+neighbourhood of a point, whose complex differential there is a continuous linear equivalence, is a
+local biholomorphism there, of class $`C^n` for every {lean}`n`, including $`n = \omega`. The target
+model is finite-dimensional because the differential is an equivalence. -/
 theorem isLocalDiffeomorphAt_of_mfderiv_eq (hf : MDifferentiableOn I J f s) (hs : s ∈ 𝓝 x)
     {e : TangentSpace I x ≃L[ℂ] TangentSpace J (f x)}
     (he : (e : TangentSpace I x →L[ℂ] TangentSpace J (f x)) = mfderiv I J f x) :
@@ -76,9 +79,9 @@ theorem isLocalDiffeomorphAt_of_mfderiv_eq (hf : MDifferentiableOn I J f s) (hs 
     ((hf.mono interior_subset).contMDiffOn isOpen_interior) isOpen_interior
     (mem_interior_iff_mem_nhds.2 hs) BoundarylessManifold.isInteriorPoint le_top he).of_le le_top
 
-/-- **The holomorphic inverse function theorem on complex manifolds**, with a bijective
+/-- *The holomorphic inverse function theorem on complex manifolds*, with a bijective
 differential. A map holomorphic on a neighbourhood of a point, whose complex differential there is
-bijective, is a local biholomorphism there, of class `C^n` for every `n`. -/
+bijective, is a local biholomorphism there, of class $`C^n` for every {lean}`n`. -/
 theorem isLocalDiffeomorphAt_of_bijective_mfderiv (hf : MDifferentiableOn I J f s)
     (hs : s ∈ 𝓝 x) (hb : Bijective (mfderiv I J f x)) : IsLocalDiffeomorphAt I J n f x :=
   hf.isLocalDiffeomorphAt_of_mfderiv_eq hs
@@ -86,7 +89,7 @@ theorem isLocalDiffeomorphAt_of_bijective_mfderiv (hf : MDifferentiableOn I J f 
     (by ext; simp)
 
 /-- At a point with a neighbourhood on which a map between complex manifolds is holomorphic, the
-map is a local diffeomorphism of class `C^n`, for any `n ≠ 0`, exactly when its complex
+map is a local diffeomorphism of class $`C^n`, for any $`n \ne 0`, exactly when its complex
 differential there is bijective. -/
 theorem isLocalDiffeomorphAt_iff_bijective_mfderiv (hf : MDifferentiableOn I J f s)
     (hs : s ∈ 𝓝 x) (hn : n ≠ 0) :
@@ -96,9 +99,9 @@ theorem isLocalDiffeomorphAt_iff_bijective_mfderiv (hf : MDifferentiableOn I J f
 
 end MDifferentiableOn
 
-/-- **The global holomorphic inverse function theorem.** A holomorphic map between complex
+/-- *The global holomorphic inverse function theorem.* A holomorphic map between complex
 manifolds all of whose complex differentials are bijective is a local biholomorphism, of class
-`C^n` for every `n`, including `n = ω`. -/
+$`C^n` for every {lean}`n`, including $`n = \omega`. -/
 theorem MDifferentiable.isLocalDiffeomorph_of_bijective_mfderiv
     (hf : MDifferentiable I J f) (hb : ∀ x, Bijective (mfderiv I J f x)) :
     IsLocalDiffeomorph I J n f := fun x ↦

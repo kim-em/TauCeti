@@ -12,55 +12,59 @@ public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.RestrictScalars
 import TauCeti.Topology.VectorBundle.Orientation.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler class of the tangent bundle of a complex manifold
 
-Let `M` be a complex manifold modelled on `𝓘(ℂ, E)`, with `E` of complex dimension `r + 1`. Its
-holomorphic tangent bundle `TM`, with fibres `TangentSpace 𝓘(ℂ, E) x`, is a complex vector
-bundle, so it has an Euler class `TauCeti.complexEulerClass`, that of its underlying real bundle
-with the canonical complex orientation. With the same charts `M` is a real manifold, whose tangent
-bundle, with fibres `TangentSpace 𝓘(ℝ, E) x`, carries the orientation induced by the canonical
-orientation of `M` (`TauCeti.complexManifoldOrientation`).
+Let $`M` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)`, with $`E` of complex
+dimension $`r + 1`. Its holomorphic tangent bundle $`TM`, with fibres
+$`\operatorname{TangentSpace}(\mathcal{I}(\mathbb{C}, E), x)`, is a complex vector bundle, so it has
+an Euler class {name}`TauCeti.complexEulerClass`, that of its underlying real bundle with the
+canonical complex orientation. With the same charts $`M` is a real manifold, whose tangent bundle,
+with fibres $`\operatorname{TangentSpace}(\mathcal{I}(\mathbb{R}, E), x)`, carries the orientation
+induced by the canonical orientation of $`M` ({name}`TauCeti.complexManifoldOrientation`).
 
-The two bundles are the same real oriented bundle: the identity of `E` on fibres is continuous on
-total spaces in both directions (`TangentBundle.restrictScalarsHomeomorph`), and it carries the
-complex orientation of each fibre to the canonical orientation of `M` at that point, which in the
-preferred chart is the complex orientation of `E`
-(`TauCeti.orientationAt_complexManifoldOrientation_eq_complexOrientation`). So the complex Euler
-class of `TM` is the Euler class of the oriented real tangent bundle
-(`TauCeti.complexEulerClass_tangentSpace_eq_eulerClass`).
+The two bundles are the same real oriented bundle: the identity of $`E` on fibres is continuous on
+total spaces in both directions ({name}`TangentBundle.restrictScalarsHomeomorph`), and it carries
+the complex orientation of each fibre to the canonical orientation of $`M` at that point, which in
+the preferred chart is the complex orientation of $`E`
+({name}`TauCeti.orientationAt_complexManifoldOrientation_eq_complexOrientation`). So the complex
+Euler class of $`TM` is the Euler class of the oriented real tangent bundle
+({forward}`TauCeti.complexEulerClass_tangentSpace_eq_eulerClass`).
 
-For a compact Riemann surface `M`, evaluating on the fundamental class `[M]` of the complex
-orientation and applying `e(TM)[M] = χ(M)`
-(`TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar`) gives
-`⟨e(TM), [M]⟩ = χ(M)`
-(`TauCeti.evalFundamentalClass_complexEulerClass_tangentSpace_eq_eulerChar`), the Euler
-characteristic of a finite CW model of `M`. Since `complexEulerClass` defines the first Chern class
-of a complex line bundle, this is `c₁(TM)[M] = χ(M)`.
+For a compact Riemann surface $`M`, evaluating on the fundamental class $`[M]` of the complex
+orientation and applying $`e(TM)[M] = \chi(M)`
+({name}`TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar`) gives
+$`\langle e(TM), [M]\rangle = \chi(M)`
+({forward}`TauCeti.evalFundamentalClass_complexEulerClass_tangentSpace_eq_eulerChar`), the Euler
+characteristic of a finite CW model of $`M`. Since {name}`TauCeti.complexEulerClass` defines the
+first Chern class of a complex line bundle, this is $`c_1(TM)[M] = \chi(M)`.
 
 ## Main definitions
 
-* `TauCeti.riemannSurfaceTangentOrientation`: the canonical orientation of the real tangent bundle
-  of a Riemann surface, indexed by `Fin 2`.
+* {forward}`TauCeti.riemannSurfaceTangentOrientation`: the canonical orientation of the real tangent
+  bundle of a Riemann surface, indexed by {lean}`Fin 2`.
 
 ## Main results
 
-* `TauCeti.complexEulerClass_tangentSpace_eq_eulerClass`: the complex Euler class of the tangent
-  bundle of a complex manifold is the Euler class of its oriented real tangent bundle.
-* `TauCeti.evalFundamentalClass_complexEulerClass_tangentSpace_eq_eulerChar`: on a compact Riemann
-  surface, `⟨e(TM), [M]⟩ = χ(M)`.
-* `TauCeti.evalFundamentalClass_eulerClass_riemannSurfaceTangentOrientation`: the same for the real
-  tangent bundle of a Riemann surface with its canonical orientation
-  `TauCeti.riemannSurfaceTangentOrientation`, which the tangent trivialization at each point reads
-  as `Complex.orientation` there
-  (`TauCeti.mapOrientation_trivializationAt_riemannSurfaceTangentOrientation_self`).
+* {forward}`TauCeti.complexEulerClass_tangentSpace_eq_eulerClass`: the complex Euler class of the
+  tangent bundle of a complex manifold is the Euler class of its oriented real tangent bundle.
+* {forward}`TauCeti.evalFundamentalClass_complexEulerClass_tangentSpace_eq_eulerChar`: on a compact
+  Riemann surface, $`\langle e(TM), [M]\rangle = \chi(M)`.
+* {forward}`TauCeti.evalFundamentalClass_eulerClass_riemannSurfaceTangentOrientation`: the same for
+  the real tangent bundle of a Riemann surface with its canonical orientation
+  {forward}`TauCeti.riemannSurfaceTangentOrientation`, which the tangent trivialization at each
+  point reads as {name}`Complex.orientation` there
+  ({forward}`TauCeti.mapOrientation_trivializationAt_riemannSurfaceTangentOrientation_self`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Theorem C.1.10 (the Riemann–Roch formula, whose closed case uses `c₁(TΣ)[Σ] = χ(Σ)`).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, Theorem
+  C.1.10 (the Riemann–Roch formula, whose closed case uses $`c_1(T\Sigma)[\Sigma] = \chi(\Sigma)`).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the canonical orientation of a complex vector bundle) and Corollary 11.12.
 -/
 
@@ -84,11 +88,11 @@ local instance instVectorBundleRealTangentSpaceComplex :
     VectorBundle ℝ E (TangentSpace 𝓘(ℂ, E) : M → Type w) :=
   VectorBundle.restrictScalars ℝ ℂ E _
 
-/-- **The complex Euler class of the tangent bundle of a complex manifold is its real Euler
-class.** The Euler class of the holomorphic tangent bundle of a complex manifold `M` modelled on
-`𝓘(ℂ, E)`, of complex dimension `r + 1`, as a complex vector bundle (`TauCeti.complexEulerClass`),
-is the Euler class of the tangent bundle of the underlying real manifold, oriented by the
-canonical orientation of `M`. -/
+/-- *The complex Euler class of the tangent bundle of a complex manifold is its real Euler class.*
+The Euler class of the holomorphic tangent bundle of a complex manifold {lean}`M` modelled on
+$`\mathcal{I}(\mathbb{C}, E)`, of complex dimension $`r + 1`, as a complex vector bundle
+({name}`TauCeti.complexEulerClass`), is the Euler class of the tangent bundle of the underlying real
+manifold, oriented by the canonical orientation of {lean}`M`. -/
 theorem complexEulerClass_tangentSpace_eq_eulerClass [IsManifold 𝓘(ℝ, E) 1 M] {r : ℕ}
     (hE : finrank ℂ E = r + 1) :
     complexEulerClass E (TangentSpace 𝓘(ℂ, E) : M → Type w) hE =
@@ -138,8 +142,8 @@ section RiemannSurface
 open scoped TauCeti.ComplexManifold
 
 variable (M) in
-/-- The canonical orientation of the tangent bundle of the Riemann surface `M`, as a real plane
-bundle, indexed by `Fin 2`. -/
+/-- The canonical orientation of the tangent bundle of the Riemann surface {lean}`M`, as a real
+plane bundle, indexed by {lean}`Fin 2`. -/
 def riemannSurfaceTangentOrientation :
     VectorBundleOrientation ℂ (TangentSpace 𝓘(ℝ, ℂ) : M → Type) (Fin (1 + 1)) :=
   ((complexManifoldOrientation ℂ M).reindex
@@ -148,7 +152,7 @@ def riemannSurfaceTangentOrientation :
 
 variable (M) in
 /-- The canonical orientation of the tangent bundle of a Riemann surface is the canonical
-orientation of the complex manifold `M`, reindexed by `Fin 2`. -/
+orientation of the complex manifold {lean}`M`, reindexed by {lean}`Fin 2`. -/
 theorem riemannSurfaceTangentOrientation_def :
     riemannSurfaceTangentOrientation M =
       ((complexManifoldOrientation ℂ M).reindex
@@ -156,8 +160,8 @@ theorem riemannSurfaceTangentOrientation_def :
         ).toVectorBundleOrientation :=
   (rfl)
 
-/-- The tangent trivialization at `z` reads the canonical orientation of `M` at `z` as the
-standard orientation of `ℂ`. -/
+/-- The tangent trivialization at {lean}`z` reads the canonical orientation of {lean}`M` at
+{lean}`z` as the standard orientation of $`\mathbb{C}`. -/
 theorem mapOrientation_trivializationAt_riemannSurfaceTangentOrientation_self (z : M) :
     (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) z).mapOrientation (Fin (1 + 1))
         (FiberBundle.mem_baseSet_trivializationAt' z) (riemannSurfaceTangentOrientation M z) =
@@ -181,10 +185,11 @@ theorem mapOrientation_trivializationAt_riemannSurfaceTangentOrientation_self (z
 
 variable [T2Space M] [CompactSpace M]
 
-/-- **The Euler number of the oriented real tangent bundle of a compact Riemann surface is its
-Euler characteristic.** The Euler class of the tangent bundle of `M`, as a real plane bundle with
-the canonical orientation `TauCeti.riemannSurfaceTangentOrientation`, evaluated on the fundamental
-class of the canonical orientation, is the Euler characteristic of `M`: `e(TM)[M] = χ(M)`. -/
+/-- *The Euler number of the oriented real tangent bundle of a compact Riemann surface is its Euler
+characteristic.* The Euler class of the tangent bundle of {lean}`M`, as a real plane bundle with the
+canonical orientation {name}`TauCeti.riemannSurfaceTangentOrientation`, evaluated on the fundamental
+class of the canonical orientation, is the Euler characteristic of {lean}`M`: $`e(TM)[M] = \chi(M)`.
+-/
 theorem evalFundamentalClass_eulerClass_riemannSurfaceTangentOrientation :
     ((complexHomologicalOrientation M).evalFundamentalClass Complex.finrank_real_complex
       (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id M)
@@ -199,10 +204,11 @@ end RiemannSurface
 
 variable [T2Space M] [CompactSpace M]
 
-/-- **The Euler number of the tangent bundle of a compact Riemann surface is its Euler
-characteristic.** For a compact Riemann surface `M`, the Euler class of its holomorphic tangent
-bundle (`TauCeti.complexEulerClass`, which defines `c₁(TM)`), evaluated on the fundamental class
-of the canonical orientation, is the Euler characteristic of `M`: `c₁(TM)[M] = χ(M)`. -/
+/-- *The Euler number of the tangent bundle of a compact Riemann surface is its Euler
+characteristic.* For a compact Riemann surface {lean}`M`, the Euler class of its holomorphic tangent
+bundle ({name}`TauCeti.complexEulerClass`, which defines $`c_1(TM)`), evaluated on the fundamental
+class of the canonical orientation, is the Euler characteristic of {lean}`M`:
+$`c_1(TM)[M] = \chi(M)`. -/
 theorem evalFundamentalClass_complexEulerClass_tangentSpace_eq_eulerChar :
     ((complexHomologicalOrientation M).evalFundamentalClass Complex.finrank_real_complex
         (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id M)

@@ -7,68 +7,81 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.Family.Nijenhuis
 public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block almost complex structures in a product trivialization
 
-In a smooth product trivialization `B × V` over a base `B` carrying a constant complex structure
-`i`, a smooth almost complex structure `J` makes the projection `Prod.fst : B × V → B`
-pseudoholomorphic precisely when `J` has the lower-triangular block form
+In a smooth product trivialization $`B \times V` over a base $`B` carrying a constant complex
+structure $`i`, a smooth almost complex structure $`J` makes the projection {name}`Prod.fst` :
+$`B \times V \to B` pseudoholomorphic precisely when $`J` has the lower-triangular block form
 
-`J(p)(a, v) = (i a, α(p) a + j(p) v)`
+$`J(p)(a, v) = (i a, \alpha(p) a + j(p) v)`
 
-(`TauCeti.ComplexStructureFamily.blockEndomorphism i α j p`), where at each point `p : B × V`
-the fibre block `j(p)` is an almost complex structure on `V` and the connection block `α(p)` is
-`(i, j(p))`-complex-antilinear, `α(p)(i a) + j(p)(α(p) a) = 0`.
+($`\operatorname{blockEndomorphism}(i, \alpha, j, p)`), where at each point $`p : B \times V`
+the fibre block $`j(p)` is an almost complex structure on $`V` and the connection block $`\alpha(p)`
+is $`(i, j(p))`-complex-antilinear, $`\alpha(p)(i a) + j(p)(\alpha(p) a) = 0`.
 
-This file builds both directions of that correspondence on arbitrary real normed spaces `B` and `V`
-(without finite-dimensionality assumptions):
+This file builds both directions of that correspondence on arbitrary real normed spaces $`B` and
+$`V` (without finite-dimensionality assumptions):
 
-* `blockEndomorphism_comp_self_eq_neg_id_iff` characterizes when `blockEndomorphism i α j p`
-  squares to `-1` in terms of `i² = -1`, `j(p)² = -1`, and `α(p)(i a) + j(p)(α(p) a) = 0`
-  (equivalently `IsComplexAntilinear`, `TauCeti.isComplexAntilinear_iff_apply_add_apply_eq_zero`);
-* `blockAlmostComplexStructure` bundles smooth `α` and `j` satisfying these identities into a
-  `SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V)` whose projection `Prod.fst` is
-  pseudoholomorphic (`isPseudoholomorphic_fst_blockAlmostComplexStructure`);
-* conversely, `connectionBlock` and `fiberBlock` extract smooth blocks from any
-  `J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V)`, and
-  `isPseudoholomorphicAt_fst_iff_toEndomorphism_eq_blockEndomorphism` proves that `Prod.fst` is
-  pseudoholomorphic at `p` if and only if `J` equals `blockEndomorphism i (connectionBlock J)
-  (fiberBlock J)` at `p`.
+* {forward (full := TauCeti.ComplexStructureFamily.blockEndomorphism_comp_self_eq_neg_id_iff)}`blockEndomorphism_comp_self_eq_neg_id_iff`
+  characterizes when $`\operatorname{blockEndomorphism}(i, \alpha, j, p)` squares to $`-1` in terms
+  of $`i^2 = -1`, $`j(p)^2 = -1`, and $`\alpha(p)(i a) + j(p)(\alpha(p) a) = 0` (equivalently
+  {name}`TauCeti.IsComplexAntilinear`,
+  {name}`TauCeti.isComplexAntilinear_iff_apply_add_apply_eq_zero`);
+* {forward (full := TauCeti.ComplexStructureFamily.blockAlmostComplexStructure)}`blockAlmostComplexStructure`
+  bundles smooth $`\alpha` and $`j` satisfying these identities into a a smooth almost complex
+  structure on $`B \times V` whose projection {name}`Prod.fst` is pseudoholomorphic
+  ({forward (full := TauCeti.ComplexStructureFamily.isPseudoholomorphic_fst_blockAlmostComplexStructure)}`isPseudoholomorphic_fst_blockAlmostComplexStructure`);
+* conversely, {forward (full := TauCeti.ComplexStructureFamily.connectionBlock)}`connectionBlock`
+  and {forward (full := TauCeti.ComplexStructureFamily.fiberBlock)}`fiberBlock` extract smooth
+  blocks from any $`J`, a {name}`TauCeti.SmoothAlmostComplexStructure` on $`B \times V` (with model
+  $`\mathcal{I}(\mathbb{R}, B \times V)`), and
+  {forward (full := TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_fst_iff_toEndomorphism_eq_blockEndomorphism)}`isPseudoholomorphicAt_fst_iff_toEndomorphism_eq_blockEndomorphism`
+  proves that {name}`Prod.fst` is pseudoholomorphic at $`p` if and only if $`J` equals
+  $`\operatorname{blockEndomorphism}(i, \operatorname{connectionBlock}(J), \operatorname{fiberBlock}(J))`
+  at $`p`.
 
-The fibres `{b} × V` of a block structure are `J`-complex: `J` sends a vertical vector `(0, w)` at
-`(b, v)` to `(0, j(b, v) w)` (`apply_zero_prodMk`). So `v ↦ j(b, v)` is a smooth almost complex
-structure on `V`, the fibre structure over `b` (`fiberAlmostComplexStructure`), and a map
-`y ↦ (b, g y)` into the fibre over `b` is pseudoholomorphic exactly when `g` is pseudoholomorphic
-for the fibre structure (`isPseudoholomorphicAt_prodMk_right_iff`). In particular the fibre
-component of a pseudoholomorphic map lying in one fibre is pseudoholomorphic for the fibre
-structure (`TauCeti.IsPseudoholomorphicAt.snd_of_forall_fst_eq`).
+The fibres $`\{b\} \times V` of a block structure are $`J`-complex: $`J` sends a vertical vector
+$`(0, w)` at $`(b, v)` to $`(0, j(b, v) w)`
+({forward (full := TauCeti.ComplexStructureFamily.apply_zero_prodMk)}`apply_zero_prodMk`). So
+$`v \mapsto j(b, v)` is a smooth almost complex structure on $`V`, the fibre structure over $`b`
+({forward (full := TauCeti.ComplexStructureFamily.fiberAlmostComplexStructure)}`fiberAlmostComplexStructure`),
+and a map $`y \mapsto (b, g y)` into the fibre over $`b` is pseudoholomorphic exactly when $`g` is
+pseudoholomorphic for the fibre structure
+({forward (full := TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_prodMk_right_iff)}`isPseudoholomorphicAt_prodMk_right_iff`).
+In particular the fibre component of a pseudoholomorphic map lying in one fibre is pseudoholomorphic
+for the fibre structure ({forward}`TauCeti.IsPseudoholomorphicAt.snd_of_forall_fst_eq`).
 
-For the manifold-level diagonal (`α = 0`) product family on `P × M`, see
-`TauCeti.SmoothAlmostComplexStructure.prodFamily`.
+For the manifold-level diagonal ($`\alpha = 0`) product family on $`P \times M`, see
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod")}`TauCeti.SmoothAlmostComplexStructure.prodFamily`.
 
 ## Main declarations
 
-* `TauCeti.ComplexStructureFamily.blockEndomorphism_comp_self_eq_neg_id_iff`: block square `-1`
-  criterion.
-* `TauCeti.ComplexStructureFamily.blockAlmostComplexStructure`: smooth almost complex structure
-  associated to `(i, α, j)`.
-* `TauCeti.ComplexStructureFamily.connectionBlock`,
-  `TauCeti.ComplexStructureFamily.fiberBlock`: the off-diagonal and vertical blocks of an almost
-  complex structure on `B × V`.
-* `TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_fst_iff_toEndomorphism_eq_blockEndomorphism`
-  and `ComplexStructureFamily.isPseudoholomorphic_fst_iff_toEndomorphism_eq_blockEndomorphism`:
-  characterization of block structures via pseudoholomorphy of `Prod.fst`.
-* `TauCeti.ComplexStructureFamily.fiberAlmostComplexStructure`: the almost complex structure of
-  the fibre over a point of the base.
-* `TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_prodMk_right_iff`: maps into one fibre are
-  pseudoholomorphic exactly when they are for the fibre structure.
+* {forward}`TauCeti.ComplexStructureFamily.blockEndomorphism_comp_self_eq_neg_id_iff`: block square
+  $`-1` criterion.
+* {forward}`TauCeti.ComplexStructureFamily.blockAlmostComplexStructure`: smooth almost complex
+  structure associated to $`(i, \alpha, j)`.
+* {forward}`TauCeti.ComplexStructureFamily.connectionBlock`,
+  {forward}`TauCeti.ComplexStructureFamily.fiberBlock`: the off-diagonal and vertical blocks of an
+  almost complex structure on $`B \times V`.
+* {forward}`TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_fst_iff_toEndomorphism_eq_blockEndomorphism`
+  and
+  {forward (full := TauCeti.ComplexStructureFamily.isPseudoholomorphic_fst_iff_toEndomorphism_eq_blockEndomorphism)}`ComplexStructureFamily.isPseudoholomorphic_fst_iff_toEndomorphism_eq_blockEndomorphism`:
+  characterization of block structures via pseudoholomorphy of {name}`Prod.fst`.
+* {forward}`TauCeti.ComplexStructureFamily.fiberAlmostComplexStructure`: the almost complex
+  structure of the fibre over a point of the base.
+* {forward}`TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_prodMk_right_iff`: maps into one
+  fibre are pseudoholomorphic exactly when they are for the fibre structure.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*, J. Eur. Math.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_, J. Eur. Math.
   Soc. 8 (2006), 611–699, Section 8.9.
-* J. W. Robbin and D. A. Salamon, *Corrigendum to A construction of the Deligne–Mumford orbifold*,
+* J. W. Robbin and D. A. Salamon, _Corrigendum to A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 9 (2007), 901–905.
 -/
 
@@ -82,18 +95,18 @@ namespace TauCeti.ComplexStructureFamily
 variable {B V : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-! ### Algebraic structure and regularity of `blockEndomorphism` -/
+/-! ### Algebraic structure and regularity of {name}`blockEndomorphism` -/
 
-/-- Applying `blockEndomorphism i α j p` twice yields
-`(i (i w.1), α p (i w.1) + j p (α p w.1) + j p (j p w.2))`. -/
+/-- Applying {lean}`blockEndomorphism i α j p` twice yields
+{lean}`(i (i w.1), α p (i w.1) + j p (α p w.1) + j p (j p w.2))`. -/
 theorem blockEndomorphism_comp_self_apply (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (p w : B × V) :
     blockEndomorphism i α j p (blockEndomorphism i α j p w) =
       (i (i w.1), (α p (i w.1) + j p (α p w.1)) + j p (j p w.2)) := by
   simp only [blockEndomorphism_apply, map_add, add_assoc]
 
-/-- The block endomorphism `[[i, 0], [α, j]]` at `p` squares to `-1` if and only if `i² = -1`,
-`j(p)² = -1`, and `α(p)(i a) + j(p)(α(p) a) = 0` for all `a`. -/
+/-- The block endomorphism $`[[i, 0], [\alpha, j]]` at {lean}`p` squares to $`-1` if and only if
+$`i^2 = -1`, $`j(p)^2 = -1`, and $`\alpha(p)(i a) + j(p)(\alpha(p) a) = 0` for all $`a`. -/
 theorem blockEndomorphism_comp_self_eq_neg_id_iff (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (p : B × V) :
     (blockEndomorphism i α j p).comp (blockEndomorphism i α j p) =
@@ -135,9 +148,9 @@ theorem contDiff_blockEndomorphism {n : ℕ∞ω}
 
 /-! ### Smooth block almost complex structures and projection characterization -/
 
-/-- Construct a `SmoothAlmostComplexStructure` on `B × V` from a constant base complex structure
-`i`, a smooth connection block `α`, and a smooth fibre almost complex structure family `j`
-satisfying `α(p)(i a) + j(p)(α(p) a) = 0`. -/
+/-- Construct a {name}`SmoothAlmostComplexStructure` on $`B \times V` from a constant base complex
+structure {lean}`i`, a smooth connection block {lean}`α`, and a smooth fibre almost complex
+structure family {lean}`j` satisfying $`\alpha(p)(i a) + j(p)(\alpha(p) a) = 0`. -/
 def blockAlmostComplexStructure (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (hα : ContDiff ℝ ∞ α) (hj : ContDiff ℝ ∞ j)
     (hi : ∀ a, i (i a) = -a) (hj_sq : ∀ p v, j p (j p v) = -v)
@@ -167,7 +180,7 @@ theorem blockAlmostComplexStructure_apply (i : B →L[ℝ] B) (α : B × V → B
     blockAlmostComplexStructure i α j hα hj hi hj_sq hαj p w = (i w.1, α p w.1 + j p w.2) :=
   blockEndomorphism_apply i α j p w
 
-/-- For a smooth block almost complex structure, the base projection `Prod.fst : B × V → B` is
+/-- For a smooth block almost complex structure, the base projection {lean}`Prod.fst : B × V → B` is
 pseudoholomorphic. -/
 theorem isPseudoholomorphic_fst_blockAlmostComplexStructure (i : B →L[ℝ] B)
     (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V)
@@ -182,15 +195,15 @@ theorem isPseudoholomorphic_fst_blockAlmostComplexStructure (i : B →L[ℝ] B)
   exact (congrArg Prod.fst (blockAlmostComplexStructure_apply i α j hα hj hi hj_sq hαj p w')).trans
     (SmoothAlmostComplexStructure.const_apply i hi p.1 w'.1).symm
 
-/-- The off-diagonal connection block `a ↦ (J(p)(a, 0)).2` of a smooth almost complex structure on
-`B × V`. -/
+/-- The off-diagonal connection block {lean}`fun a : B => (J p (a, 0)).2` of a smooth almost complex
+structure on $`B \times V`. -/
 def connectionBlock (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V)) (p : B × V) :
     B →L[ℝ] V :=
   (ContinuousLinearMap.snd ℝ B V).comp
     ((J.toEndomorphism p : (B × V) →L[ℝ] B × V).comp (ContinuousLinearMap.inl ℝ B V))
 
-/-- The vertical fibre block `v ↦ (J(p)(0, v)).2` of a smooth almost complex structure on
-`B × V`. -/
+/-- The vertical fibre block {lean}`fun v : V => (J p (0, v)).2` of a smooth almost complex
+structure on $`B \times V`. -/
 def fiberBlock (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V)) (p : B × V) :
     V →L[ℝ] V :=
   (ContinuousLinearMap.snd ℝ B V).comp
@@ -232,8 +245,9 @@ theorem contDiff_fiberBlock (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) 
     ContDiff ℝ ∞ (fiberBlock J) :=
   contDiff_const.clm_comp (J.contDiff_toEndomorphism.clm_comp contDiff_const)
 
-/-- The projection `Prod.fst : B × V → B` is pseudoholomorphic at `p` from `J` to the constant
-structure `i` if and only if `(J p w).1 = i w.1` for every `w`. -/
+/-- The projection {lean}`Prod.fst : B × V → B` is pseudoholomorphic at {lean}`p` from {lean}`J` to
+the constant structure {lean}`i` if and only if {lean}`∀ w : B × V, (J p w).1 = i w.1` for every
+$`w`. -/
 theorem isPseudoholomorphicAt_fst_iff (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a) (p : B × V) :
     IsPseudoholomorphicAt J (SmoothAlmostComplexStructure.const i hi) Prod.fst p ↔
@@ -255,9 +269,9 @@ theorem isPseudoholomorphicAt_fst_iff (J : SmoothAlmostComplexStructure 𝓘(ℝ
     -- As above, on self-modelled spaces `ContinuousLinearMap.fst` on `TangentSpace` is `Prod.fst`.
     exact (h w').trans (SmoothAlmostComplexStructure.const_apply i hi p.1 w'.1).symm
 
-/-- A smooth almost complex structure `J` on `B × V` agrees at `p` with
-`blockEndomorphism i (connectionBlock J) (fiberBlock J) p` if and only if `Prod.fst` is
-pseudoholomorphic at `p`. -/
+/-- A smooth almost complex structure {lean}`J` on $`B \times V` agrees at {lean}`p` with
+{lean}`blockEndomorphism i (connectionBlock J) (fiberBlock J) p` if and only if {name}`Prod.fst` is
+pseudoholomorphic at {lean}`p`. -/
 theorem isPseudoholomorphicAt_fst_iff_toEndomorphism_eq_blockEndomorphism
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a) (p : B × V) :
@@ -277,8 +291,8 @@ theorem isPseudoholomorphicAt_fst_iff_toEndomorphism_eq_blockEndomorphism
   simp only [blockEndomorphism_apply]
   exact congrArg Prod.snd hKw
 
-/-- When `Prod.fst` is pseudoholomorphic at `p`, the extracted blocks satisfy `j(p)² = -1` and
-`α(p)(i a) + j(p)(α(p) a) = 0`. -/
+/-- When {name}`Prod.fst` is pseudoholomorphic at {lean}`p`, the extracted blocks satisfy
+$`j(p)^2 = -1` and $`\alpha(p)(i a) + j(p)(\alpha(p) a) = 0`. -/
 theorem fiberBlock_apply_apply_and_connectionBlock_anticommute
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a) {p : B × V}
@@ -289,8 +303,9 @@ theorem fiberBlock_apply_apply_and_connectionBlock_anticommute
   exact ((blockEndomorphism_comp_self_eq_neg_id_iff i (connectionBlock J) (fiberBlock J) p).1
     (hblk ▸ J.square_neg p)).2
 
-/-- Global characterization: `Prod.fst : B × V → B` is pseudoholomorphic if and only if `J` is the
-block almost complex structure built from `i`, `connectionBlock J`, and `fiberBlock J`. -/
+/-- Global characterization: {lean}`Prod.fst : B × V → B` is pseudoholomorphic if and only if
+{lean}`J` is the block almost complex structure built from {lean}`i`, {lean}`connectionBlock J`, and
+{lean}`fiberBlock J`. -/
 theorem isPseudoholomorphic_fst_iff_toEndomorphism_eq_blockEndomorphism
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a) :
@@ -301,7 +316,8 @@ theorem isPseudoholomorphic_fst_iff_toEndomorphism_eq_blockEndomorphism
   exact forall_congr' fun p ↦
     isPseudoholomorphicAt_fst_iff_toEndomorphism_eq_blockEndomorphism J i hi p
 
-/-- Reconstructing `J` as `blockAlmostComplexStructure` when `Prod.fst` is pseudoholomorphic. -/
+/-- Reconstructing {lean}`J` as {name}`blockAlmostComplexStructure` when {name}`Prod.fst` is
+pseudoholomorphic. -/
 theorem eq_blockAlmostComplexStructure_of_isPseudoholomorphic_fst
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a)
@@ -325,10 +341,11 @@ variable (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V)) {i : B �
   (hJ : IsPseudoholomorphic J (SmoothAlmostComplexStructure.const i hi) Prod.fst)
 
 include hJ in
-/-- The **fibre structure** over `b` of a block almost complex structure `J` on `B × V`: the smooth
-almost complex structure `v ↦ j(b, v)` on `V` given by the fibre block of `J` along the fibre
-`{b} × V`. The fibres `{b} × V` are `J`-complex submanifolds, and this is the structure `J`
-induces on them (`TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_prodMk_right_iff`). -/
+/-- The *fibre structure* over {lean}`b` of a block almost complex structure {lean}`J` on
+$`B \times V`: the smooth almost complex structure $`v \mapsto j(b, v)` on {lean}`V` given by the
+fibre block of {lean}`J` along the fibre $`\{b\} \times V`. The fibres $`\{b\} \times V` are
+{lean}`J`-complex submanifolds, and this is the structure {lean}`J` induces on them
+({forward}`TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_prodMk_right_iff`). -/
 def fiberAlmostComplexStructure (b : B) : SmoothAlmostComplexStructure 𝓘(ℝ, V) V where
   toEndomorphism := Manifold.tangentEndomorphismOfModel (fun v ↦ fiberBlock J (b, v))
     ((contDiff_fiberBlock J).comp (contDiff_const.prodMk contDiff_id))
@@ -343,15 +360,16 @@ theorem fiberAlmostComplexStructure_toEndomorphism (b : B) (v : V) :
     (fiberAlmostComplexStructure J hJ b).toEndomorphism v = fiberBlock J (b, v) :=
   Manifold.tangentEndomorphismOfModel_apply _ _ v
 
-/-- The fibre structure over `b` acts on a vertical vector `w` at `v` as `J` does on `(0, w)` at
-`(b, v)`. -/
+/-- The fibre structure over {lean}`b` acts on a vertical vector {lean}`w` at {lean}`v` as {lean}`J`
+does on $`(0, w)` at $`(b, v)`. -/
 theorem fiberAlmostComplexStructure_apply (b : B) (v w : V) :
     fiberAlmostComplexStructure J hJ b v w = (J (b, v) (0, w)).2 :=
   (congrArg (fun A : V →L[ℝ] V ↦ A w)
     (fiberAlmostComplexStructure_toEndomorphism J hJ b v)).trans (fiberBlock_apply J (b, v) w)
 
-/-- A block structure sends a vertical vector `(0, w)` at `(b, v)` to the vertical vector
-`(0, j w)`, with `j` the fibre structure over `b`: the vertical subspaces are `J`-complex. -/
+/-- A block structure sends a vertical vector $`(0, w)` at $`(b, v)` to the vertical vector
+$`(0, j w)`, with $`j` the fibre structure over {lean}`b`: the vertical subspaces are
+{lean}`J`-complex. -/
 theorem apply_zero_prodMk (b : B) (v w : V) :
     J (b, v) (0, w) = ((0 : B), fiberAlmostComplexStructure J hJ b v w) := by
   refine Prod.ext ?_ (fiberAlmostComplexStructure_apply J hJ b v w).symm
@@ -365,9 +383,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable {J}
 
-/-- **Vertical maps.** A map `y ↦ (b, g y)` into the fibre over `b` is pseudoholomorphic at `x`
-for a block structure `J` exactly when `g` is pseudoholomorphic at `x` for the fibre structure
-over `b`. -/
+/-- *Vertical maps.* A map $`y \mapsto (b, g y)` into the fibre over {lean}`b` is pseudoholomorphic
+at {lean}`x` for a block structure {lean}`J` exactly when {lean}`g` is pseudoholomorphic at
+{lean}`x` for the fibre structure over {lean}`b`. -/
 theorem isPseudoholomorphicAt_prodMk_right_iff {b : B} {g : M → V} {x : M} :
     IsPseudoholomorphicAt j J (fun y ↦ (b, g y)) x ↔
       IsPseudoholomorphicAt j (fiberAlmostComplexStructure J hJ b) g x := by
@@ -401,9 +419,9 @@ theorem isPseudoholomorphicAt_prodMk_right_iff {b : B} {g : M → V} {x : M} :
     exact (congrArg (fun v : V ↦ ((0 : B), v)) (hg.mfderiv_apply_commute w)).trans
       (apply_zero_prodMk J hJ b (g x) _).symm
 
-/-- **Vertical curves.** If a map `u` into `B × V` is pseudoholomorphic at `x` for a block
-structure `J` and lies in the fibre over `b`, then its fibre component is pseudoholomorphic at `x`
-for the fibre structure over `b`. -/
+/-- *Vertical curves.* If a map {lean}`u` into $`B \times V` is pseudoholomorphic at {lean}`x` for a
+block structure {lean}`J` and lies in the fibre over {lean}`b`, then its fibre component is
+pseudoholomorphic at {lean}`x` for the fibre structure over {lean}`b`. -/
 theorem _root_.TauCeti.IsPseudoholomorphicAt.snd_of_forall_fst_eq {b : B} {u : M → B × V} {x : M}
     (hu : IsPseudoholomorphicAt j J u x) (hb : ∀ y, (u y).1 = b) :
     IsPseudoholomorphicAt j (fiberAlmostComplexStructure J hJ b) (fun y ↦ (u y).2) x := by

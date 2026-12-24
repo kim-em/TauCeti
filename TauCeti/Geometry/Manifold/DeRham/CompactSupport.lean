@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 public import TauCeti.Geometry.Manifold.DifferentialForm.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported de Rham cohomology
@@ -15,51 +18,57 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Support
 Smooth real-valued forms with compact topological support form a submodule of all smooth forms.
 The exterior derivative does not enlarge supports, so these forms are a subcomplex of the de Rham
 complex, the compactly supported de Rham complex; its cohomology is compactly supported de Rham
-cohomology `H^•_c`.
+cohomology $`H^\bullet_c`.
 
-A compactly supported closed form has a class in `H^•_c`; every class arises this way, and a class
-vanishes exactly when its representative is the exterior derivative of a compactly supported form.
-The inclusion of complexes induces the comparison `H^•_c(M) → H^•_dR(M)`, which takes the de Rham
-class of the representative; it is an isomorphism on compact manifolds, where every form is
-compactly supported.
+A compactly supported closed form has a class in $`H^\bullet_c`; every class arises this way, and a
+class vanishes exactly when its representative is the exterior derivative of a compactly supported
+form. The inclusion of complexes induces the comparison $`H^\bullet_c(M) \to H^\bullet_{dR}(M)`,
+which takes the de Rham class of the representative; it is an isomorphism on compact manifolds,
+where every form is compactly supported.
 
 On a manifold modelled on a finite-dimensional space, every alternating form of degree above the
-dimension is zero, so `H^k_c(M)` vanishes for `k > dim M`.
+dimension is zero, so $`H^k_c(M)` vanishes for $`k > \dim M`.
 
-Pullback along a smooth proper map preserves compact support, so `H^•_c` is contravariant for
-smooth proper maps, and a diffeomorphism induces an isomorphism. Pullback along a general smooth
-map does not preserve compact support: the constant map `ℝ → pt` pulls the constant function `1`
-back to a function without compact support. A closed form whose support has compact preimage
+Pullback along a smooth proper map preserves compact support, so $`H^\bullet_c` is contravariant for
+smooth proper maps, and a diffeomorphism induces an isomorphism. Pullback along a general smooth map
+does not preserve compact support: the constant map $`\mathbb{R} \to pt` pulls the constant function
+$`1` back to a function without compact support. A closed form whose support has compact preimage
 still pulls back to a compactly supported closed form.
 
 ## Main definitions
 
-* `TauCeti.compactlySupportedForms I M k`: compactly supported smooth `k`-forms.
-* `TauCeti.compactlySupportedForms.ofCompactSpace I M k`: on a compact manifold, every smooth
-  `k`-form as a compactly supported one.
-* `TauCeti.compactlySupportedClosedForms I M k`: compactly supported closed smooth `k`-forms.
-* `TauCeti.compactlySupportedDeRhamComplex I M`: the compactly supported de Rham complex.
-* `TauCeti.compactlySupportedDeRhamCohomology I M k`: its cohomology.
-* `TauCeti.compactlySupportedDeRhamCohomology.mk`: the class of a compactly supported closed form.
-* `TauCeti.compactlySupportedDeRhamCohomology.toDeRhamCohomology`: the comparison with de Rham
+* {forward}`TauCeti.compactlySupportedForms` applied to $`I`, $`M` and $`k`: compactly supported
+  smooth $`k`-forms.
+* {forward}`TauCeti.compactlySupportedForms.ofCompactSpace` applied to $`I`, $`M` and $`k`: on a
+  compact manifold, every smooth $`k`-form as a compactly supported one.
+* {forward}`TauCeti.compactlySupportedClosedForms` applied to $`I`, $`M` and $`k`: compactly
+  supported closed smooth $`k`-forms.
+* {forward}`TauCeti.compactlySupportedDeRhamComplex` applied to $`I` and $`M`: the compactly
+  supported de Rham complex.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology` applied to $`I`, $`M` and $`k`: its
   cohomology.
-* `TauCeti.compactlySupportedDeRhamComplex.ι`: the inclusion into the de Rham complex.
-* `TauCeti.compactlySupportedDeRhamComplex.map`: the cochain map induced by a smooth proper map.
-* `TauCeti.compactlySupportedDeRhamCohomology.map`: the induced map on cohomology.
-* `TauCeti.compactlySupportedDeRhamCohomology.equivOfDiffeomorph`: the induced isomorphism for a
-  diffeomorphism.
-* `TauCeti.SmoothForm.funSMulₗ_mem_compactlySupportedForms`: the product of a compactly
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.mk`: the class of a compactly supported
+  closed form.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.toDeRhamCohomology`: the comparison with de
+  Rham cohomology.
+* {forward}`TauCeti.compactlySupportedDeRhamComplex.ι`: the inclusion into the de Rham complex.
+* {forward}`TauCeti.compactlySupportedDeRhamComplex.map`: the cochain map induced by a smooth proper
+  map.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.map`: the induced map on cohomology.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.equivOfDiffeomorph`: the induced isomorphism
+  for a diffeomorphism.
+* {forward}`TauCeti.SmoothForm.funSMulₗ_mem_compactlySupportedForms`: the product of a compactly
   supported form with a smooth function is compactly supported.
-* `TauCeti.SmoothForm.mpullback_subtypeVal_mem_compactlySupportedForms`: the restriction to an
-  open subset `U` of a form with compact support inside `U` is compactly supported.
-* `TauCeti.SmoothForm.mpullback_mem_compactlySupportedClosedForms`: the pullback of a closed form
-  whose support has compact preimage is compactly supported and closed.
-* `TauCeti.subsingleton_compactlySupportedDeRhamCohomology_of_finrank_lt`: `H^k_c(M) = 0` above
-  the dimension.
+* {forward}`TauCeti.SmoothForm.mpullback_subtypeVal_mem_compactlySupportedForms`: the restriction to
+  an open subset $`U` of a form with compact support inside $`U` is compactly supported.
+* {forward}`TauCeti.SmoothForm.mpullback_mem_compactlySupportedClosedForms`: the pullback of a
+  closed form whose support has compact preimage is compactly supported and closed.
+* {forward}`TauCeti.subsingleton_compactlySupportedDeRhamCohomology_of_finrank_lt`: $`H^k_c(M) = 0`
+  above the dimension.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17,
   "Cohomology with Compact Support".
 -/
 
@@ -80,7 +89,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 variable [IsManifold I 1 M]
 
 variable (M) in
-/-- The submodule of smooth real-valued `k`-forms with compact topological support. -/
+/-- The submodule of smooth real-valued {lean}`k`-forms with compact topological support. -/
 def compactlySupportedForms (k : ℕ) : Submodule ℝ (SmoothForm I M ℝ k) where
   carrier := {φ | IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) φ.val)}
   add_mem' := RoughForm.isCompact_tsupport_add
@@ -97,7 +106,7 @@ theorem mem_compactlySupportedForms {k : ℕ} {φ : SmoothForm I M ℝ k} :
   Iff.rfl
 
 variable {I} in
-/-- The product `g α` of a compactly supported smooth form with a smooth function is compactly
+/-- The product $`g \alpha` of a compactly supported smooth form with a smooth function is compactly
 supported. -/
 theorem SmoothForm.funSMulₗ_mem_compactlySupportedForms {k : ℕ} (g : C^∞⟮I, M; ℝ⟯)
     {α : SmoothForm I M ℝ k} (hα : α ∈ compactlySupportedForms I M k) :
@@ -151,7 +160,8 @@ theorem compactlySupportedForms.ofCompactSpace_coe [CompactSpace M] {k : ℕ}
     compactlySupportedForms.ofCompactSpace I M k (φ : SmoothForm I M ℝ k) = φ :=
   (rfl)
 
-/-- The inverse of `TauCeti.compactlySupportedForms.ofCompactSpace` forgets compact support. -/
+/-- The inverse of {name}`TauCeti.compactlySupportedForms.ofCompactSpace` forgets compact support.
+-/
 @[simp]
 theorem compactlySupportedForms.ofCompactSpace_symm_apply [CompactSpace M] {k : ℕ}
     (φ : compactlySupportedForms I M k) :
@@ -217,8 +227,8 @@ def compactlySupportedDeRhamComplex : CochainComplex (ModuleCat ℝ) ℕ :=
     (fun k ↦ ModuleCat.ofHom (compactlySupportedForms.mextDerivₗ I M k))
     (fun k ↦ ModuleCat.hom_ext (compactlySupportedForms.mextDerivₗ_comp_mextDerivₗ I k))
 
-/-- The canonical identification of the degree-`k` object with compactly supported smooth
-`k`-forms. -/
+/-- The canonical identification of the degree-{lean}`k` object with compactly supported smooth
+{lean}`k`-forms. -/
 def compactlySupportedDeRhamComplexXIso (k : ℕ) :
     (compactlySupportedDeRhamComplex I M).X k ≅
       ModuleCat.of ℝ (compactlySupportedForms I M k) :=
@@ -397,7 +407,7 @@ theorem exactCompactlySupportedForms_le_compactlySupportedClosedForms (k : ℕ) 
 
 /-- A compactly supported exact smooth real one-form is the differential of a smooth real function
 with compact support. This is the compactly supported counterpart of
-`TauCeti.exists_contMDiff_mextDeriv_eq_of_mem_exactForms`. -/
+{name}`TauCeti.exists_contMDiff_mextDeriv_eq_of_mem_exactForms`. -/
 theorem exists_contMDiff_hasCompactSupport_mextDeriv_eq_of_mem_exactCompactlySupportedForms
     {φ : SmoothForm I M ℝ 1} (hφ : φ ∈ exactCompactlySupportedForms I M 1) :
     ∃ f : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ HasCompactSupport f ∧
@@ -592,9 +602,9 @@ theorem mpullback_comp (f : M → M') (g : M' → M'') (hf : ContMDiff I I' ∞ 
 
 end compactlySupportedForms
 
-/-- The restriction to an open subset `U` of a smooth form whose topological support is a compact
-subset of `U` is compactly supported. The inclusion of `U` is not proper, so this does not follow
-from `TauCeti.compactlySupportedForms.mpullback`. -/
+/-- The restriction to an open subset {lean}`U` of a smooth form whose topological support is a
+compact subset of {lean}`U` is compactly supported. The inclusion of {lean}`U` is not proper, so
+this does not follow from {name}`TauCeti.compactlySupportedForms.mpullback`. -/
 theorem SmoothForm.mpullback_subtypeVal_mem_compactlySupportedForms [IsManifold I 1 M]
     {U : TopologicalSpace.Opens M} {k : ℕ} {γ : SmoothForm I M ℝ k}
     (hγc : IsCompact (_root_.tsupport (α := E [⋀^Fin k]→L[ℝ] ℝ) γ.val))
@@ -633,7 +643,7 @@ theorem SmoothForm.mpullback_mem_exactCompactlySupportedForms (f : M → M')
 
 /-- The pullback of a closed form along a smooth map is compactly supported and closed when the
 preimage of the support of the form is compact. The map need not be proper, so this does not
-follow from `TauCeti.compactlySupportedClosedForms.mpullback`. -/
+follow from {forward}`TauCeti.compactlySupportedClosedForms.mpullback`. -/
 theorem SmoothForm.mpullback_mem_compactlySupportedClosedForms {k : ℕ}
     {φ : SmoothForm I' M' ℝ k} (hφ : φ.IsClosed) {f : M → M'} (hf : ContMDiff I I' ∞ f)
     (hK : IsCompact (f ⁻¹' _root_.tsupport (α := E' [⋀^Fin k]→L[ℝ] ℝ) φ.val)) :
@@ -751,8 +761,8 @@ theorem map_comp (f : M → M') (g : M' → M'') (hf : ContMDiff I I' ∞ f)
     compactlySupportedClosedForms.mpullback_comp f g hf hg hfp hgp]
   rfl
 
-/-- Pullback on compactly supported cohomology along a smooth proper map `f` is injective when `f`
-has a smooth proper section `s`: pullback along `s` is a left inverse. -/
+/-- Pullback on compactly supported cohomology along a smooth proper map {lean}`f` is injective when
+{lean}`f` has a smooth proper section {lean}`s`: pullback along {lean}`s` is a left inverse. -/
 theorem map_injective_of_leftInverse (f : M → M') (s : M' → M) (hf : ContMDiff I I' ∞ f)
     (hs : ContMDiff I' I ∞ s) (hfp : IsProperMap f) (hsp : IsProperMap s)
     (hfs : Function.LeftInverse f s) (k : ℕ) :
@@ -774,9 +784,9 @@ theorem toDeRhamCohomology_map (f : M → M') (hf : ContMDiff I I' ∞ f) (hp : 
   apply Subtype.ext
   rw [compactlySupportedClosedForms.coe_mpullback, closedForms.coe_mpullback]
 
-/-- A diffeomorphism `Φ : M ≃ M'`, which is a proper map, induces a linear equivalence
-`H^k_c(M') ≃ H^k_c(M)` on compactly supported de Rham cohomology: pullback along `Φ`, with inverse
-pullback along `Φ.symm`. -/
+/-- A diffeomorphism $`\Phi : M \simeq M'`, which is a proper map, induces a linear equivalence
+$`H^k_c(M') \simeq H^k_c(M)` on compactly supported de Rham cohomology: pullback along {lean}`Φ`,
+with inverse pullback along {lean}`Φ.symm`. -/
 def equivOfDiffeomorph (Φ : M ≃ₘ⟮I, I'⟯ M') (k : ℕ) :
     compactlySupportedDeRhamCohomology I' M' k ≃ₗ[ℝ] compactlySupportedDeRhamCohomology I M k :=
   LinearEquiv.ofLinearMap (map Φ Φ.contMDiff Φ.toHomeomorph.isProperMap k)

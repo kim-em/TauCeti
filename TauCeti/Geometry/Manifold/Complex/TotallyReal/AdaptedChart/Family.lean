@@ -8,43 +8,50 @@ module
 public import TauCeti.Analysis.Calculus.AdaptedChart.Family
 public import TauCeti.Geometry.Manifold.Complex.TotallyReal.AdaptedChart
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Converging families of adapted charts along a totally real embedding
 
-Let `ι : N → M` be a totally real embedding for a `C^ℓ` almost complex structure `J₀` on a
-boundaryless manifold `M`, with `1 ≤ ℓ`, and let `J i` be `C^ℓ` almost complex structures with
-`J i → J₀` in `C^ℓ` along the image of `ι` near `ι x₀`, read in the extended chart `χ` at
-`ι x₀`. This file chooses the adapted charts of `TauCeti.IsTotallyRealEmbedding.exists_adaptedChart`
-for `J₀` and, eventually along the filter, for every `J i` (`TauCeti.IsAdaptedChart`: flattening
-`ι (N)`, intertwining the structure with the standard one along `ι (N)`, standard pushforward on
-the zero section) so that they converge in `C^ℓ`:
+Let $`\iota : N \to M` be a totally real embedding for a $`C^{\mathcal{l}}` almost complex structure
+$`J_0` on a boundaryless manifold $`M`, with $`1 \le \mathcal{l}`, and let $`J(i)` be
+$`C^{\mathcal{l}}` almost complex structures with $`J i \to J_0` in $`C^{\mathcal{l}}` along the
+image of $`\iota` near $`\iota x_0`, read in the extended chart $`\chi` at $`\iota x_0`. This file
+chooses the adapted charts of {name}`TauCeti.IsTotallyRealEmbedding.exists_adaptedChart` for $`J_0`
+and, eventually along the filter, for every $`J(i)` ({name}`TauCeti.IsAdaptedChart`: flattening
+$`\iota (N)`, intertwining the structure with the standard one along $`\iota (N)`, standard
+pushforward on the zero section) so that they converge in $`C^{\mathcal{l}}`:
 
-* the targets of the charts `ψ i` all contain one open neighbourhood `T` of `ψ₀ (ι x₀)`, and on
-  `T` the inverse charts, read in `χ`, converge to that of `ψ₀` in `C^ℓ`;
-* the sources of the charts all contain the image under `χ⁻¹` of one open neighbourhood `S` of
-  `χ (ι x₀)`, and on `S` the charts, read in `χ`, converge to `ψ₀` in `C^ℓ`.
+* the targets of the charts $`\psi i` all contain one open neighbourhood $`T` of
+  $`\psi_0(\iota(x_0))`, and on $`T` the inverse charts, read in $`\chi`, converge to that of
+  $`\psi_0` in $`C^{\mathcal{l}}`;
+* the sources of the charts all contain the image under $`\chi^{-1}` of one open neighbourhood $`S`
+  of $`\chi(\iota(x_0))`, and on $`S` the charts, read in $`\chi`, converge to $`\psi_0` in
+  $`C^{\mathcal{l}}`.
 
 This is the last clause of McDuff–Salamon Exercise B.4.10. The charts are those of the model
-construction `TauCeti.exists_adaptedChart_family` in the extended charts at `x₀` and `ι x₀`. Its
-adapted extensions share one source, so the shrinking of the chart sources that makes them meet
-`ι (N)` only near `ι x₀` can be done once for the whole family
-(`TauCeti.exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension`).
-Convergence is `TauCeti.TendstoContDiffAt`: continuous convergence of the derivatives of order at
-most `ℓ`, which on open sets is locally uniform convergence of these derivatives.
+construction {name}`TauCeti.exists_adaptedChart_family` in the extended charts at $`x_0` and
+$`\iota x_0`. Its adapted extensions share one source, so the shrinking of the chart sources that
+makes them meet $`\iota (N)` only near $`\iota x_0` can be done once for the whole family
+({name}`TauCeti.exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension`). Convergence is
+{name}`TauCeti.TendstoContDiffAt`: continuous convergence of the derivatives of order at most
+$`\mathcal{l}`, which on open sets is locally uniform convergence of these derivatives.
 
-The regularity is `ℓ : ℕ∞`, and for `ℓ = ∞` the convergence, in hypothesis and conclusion, is at
-every finite order. In particular, for smooth structures `J i → J₀` in `C^∞`,
-the adapted charts can be chosen to converge in `C^∞`.
+The regularity is {forward_lean (ns := TauCeti)}`(ℓ : ℕ∞)`, and for $`\mathcal{l} = \infty` the
+convergence, in hypothesis and conclusion, is at every finite order. In particular, for smooth
+structures $`J i \to J_0` in $`C^{\infty}`, the adapted charts can be chosen to converge in
+$`C^{\infty}`.
 
 ## Main declarations
 
-* `TauCeti.IsTotallyRealEmbedding.exists_adaptedChart_family`: adapted charts converging in
-  `C^ℓ`, for `ℓ : ℕ∞`.
+* {forward}`TauCeti.IsTotallyRealEmbedding.exists_adaptedChart_family`: adapted charts converging in
+  $`C^{\mathcal{l}}`, for {forward_lean (ns := TauCeti)}`(ℓ : ℕ∞)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Exercise B.4.10.
 -/
 
@@ -64,14 +71,15 @@ variable {E H M F H' N : Type*}
   {ℓ : ℕ∞} {k : ℕ∞ω} {ι : N → M} {α : Type*} {l : Filter α}
   {J₀ : ContMDiffAlmostComplexStructure I ℓ M} {J : α → ContMDiffAlmostComplexStructure I ℓ M}
 
-/-- **The model family in the extended charts.** Write `φ` and `χ` for the extended charts at `x₀`
-and `ι x₀`, and `γ` for `ι` read in them. Under the hypotheses of
-`TauCeti.IsTotallyRealEmbedding.exists_adaptedChart_family`, the adapted extensions of `J₀` and,
-eventually, of the `J i`, read in `χ`, restrict to partial homeomorphisms `e₀` and `e i` with one
-source inside the domain of `γ`, whose inverses converge in `C^ℓ` on a neighbourhood `T₀` of
-`χ (ι x₀)` and which themselves converge in `C^ℓ` on the source. There
-are also an open `O ∋ ι x₀` whose points of `ι (N)` have their zero-section point in the source,
-and an open `W ∋ (φ x₀, 0)` that the `e i` eventually map into `χ (O)`. -/
+/-- *The model family in the extended charts.* Write $`\varphi` and $`\chi` for the extended charts
+at {lean}`x₀` and {lean}`ι x₀`, and $`\gamma` for {lean}`ι` read in them. Under the hypotheses of
+{forward}`TauCeti.IsTotallyRealEmbedding.exists_adaptedChart_family`, the adapted extensions of
+{lean}`J₀` and, eventually, of the $`J(i)`, read in $`\chi`, restrict to partial homeomorphisms
+$`e_0` and $`e(i)` with one source inside the domain of $`\gamma`, whose inverses converge in
+$`C^{\mathcal{l}}` on a neighbourhood $`T_0` of $`\chi(\iota(x_0))` and which themselves converge in
+$`C^{\mathcal{l}}` on the source. There are also an open $`O \ni \iota x_0` whose points of
+$`\iota (N)` have their zero-section point in the source, and an open $`W \ni (\varphi x_0, 0)` that
+the $`e(i)` eventually map into $`\chi (O)`. -/
 private theorem exists_adaptedChart_family_model [IsManifold I' k N]
     (h : IsTotallyRealEmbedding I' I k J₀.almostComplexStructureAt ι) (hℓ : 1 ≤ ℓ)
     (hk : (ℓ : ℕ∞ω) + 1 ≤ k) (x₀ : N)
@@ -148,12 +156,12 @@ private theorem exists_adaptedChart_family_model [IsManifold I' k N]
     rwa [hei]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- **Adapted charts from a family of adapted extensions.** For partial homeomorphisms `e i` that
-are adapted extensions for the `J i`, read in the extended chart `χ` at `ι x₀`, with the common
-source of `e₀`, inside the domain of `ι` read in the charts, and with `C^ℓ` inverses, there are
-adapted charts `ψ i` for the `J i` built from them by
-`TauCeti.exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension` with one cut-off set `O`. The
-chart `ψ₀` is the value at the other indices. -/
+/-- *Adapted charts from a family of adapted extensions.* For partial homeomorphisms {lean}`e i`
+that are adapted extensions for the {lean}`J i`, read in the extended chart $`\chi` at {lean}`ι x₀`,
+with the common source of {lean}`e₀`, inside the domain of {lean}`ι` read in the charts, and with
+$`C^{\mathcal{l}}` inverses, there are adapted charts $`\psi i` for the {lean}`J i` built from them
+by {name}`TauCeti.exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension` with one cut-off set
+{lean}`O`. The chart {lean}`ψ₀` is the value at the other indices. -/
 private theorem exists_isAdaptedChart_family_of_adaptedNormalExtension [IsManifold I' k N]
     (hι : ContMDiff I' I k ι) (hℓ : 1 ≤ ℓ) (hk : (ℓ : ℕ∞ω) + 1 ≤ k) {x₀ : N}
     {e₀ : OpenPartialHomeomorph (F × F) E} (e : α → OpenPartialHomeomorph (F × F) E)
@@ -182,18 +190,21 @@ private theorem exists_isAdaptedChart_family_of_adaptedNormalExtension [IsManifo
     exact ⟨ψ', fun _ _ _ ↦ hψ'⟩
   · exact ⟨ψ₀, fun hei hsi hci ↦ (hi ⟨hei, hsi, hci⟩).elim⟩
 
-/-- **Adapted charts converging in `C^ℓ`.** Let `ι` be a `C^k` totally real embedding for a
-`C^ℓ` almost complex structure `J₀`, with `ℓ : ℕ∞` (possibly `∞`), `1 ≤ ℓ` and `ℓ + 1 ≤ k`, and
-let `J i` be `C^ℓ` almost complex structures converging to `J₀` in `C^ℓ` at every point of
-`ι (N)` near `ι x₀`, read in the extended chart `χ` at `ι x₀`. Then
-there are an adapted chart `ψ₀` for `J₀` and, eventually along `l`, adapted charts `ψ i` for
-`J i`, all defined at `ι x₀` with the same value there and with sources inside that of `χ`, such
-that
+/-- *Adapted charts converging in $`C^{\mathcal{l}}`.* Let {lean}`ι` be a $`C^k` totally real
+embedding for a $`C^{\mathcal{l}}` almost complex structure {lean}`J₀`, with {lean}`ℓ : ℕ∞`
+(possibly $`\infty`), $`1 \le \mathcal{l}` and $`\mathcal{l} + 1 \le k`, and let $`J(i)` be
+$`C^{\mathcal{l}}` almost complex structures converging to {lean}`J₀` in $`C^{\mathcal{l}}` at every
+point of $`\iota (N)` near {lean}`ι x₀`, read in the extended chart $`\chi` at {lean}`ι x₀`. Then
+there are an adapted chart $`\psi_0` for {lean}`J₀` and, eventually along {lean}`l`, adapted charts
+$`\psi i` for $`J(i)`, all defined at {lean}`ι x₀` with the same value there and with sources inside
+that of $`\chi`, such that
 
-* the targets of all of them contain one open neighbourhood `T` of `ψ₀ (ι x₀)`, on which
-  `χ ∘ (ψ i)⁻¹ → χ ∘ ψ₀⁻¹` in `C^ℓ`;
-* their sources all contain `χ⁻¹ (S)` for one open neighbourhood `S ⊆ χ.target` of `χ (ι x₀)`,
-  on which `ψ i ∘ χ⁻¹ → ψ₀ ∘ χ⁻¹` in `C^ℓ`. -/
+* the targets of all of them contain one open neighbourhood $`T` of $`\psi_0(\iota(x_0))`, on which
+  $`\chi \circ (\psi i)^{-1} \to \chi \circ \psi_0^{-1}` in $`C^{\mathcal{l}}`;
+* their sources all contain $`\chi^{-1} (S)` for one open neighbourhood
+  $`S \subseteq \operatorname{target}(\chi)` of $`\chi(\iota(x_0))`, on which
+  $`\psi i \circ \chi^{-1} \to \psi_0 \circ \chi^{-1}` in $`C^{\mathcal{l}}`.
+-/
 theorem IsTotallyRealEmbedding.exists_adaptedChart_family [IsManifold I' k N]
     (h : IsTotallyRealEmbedding I' I k J₀.almostComplexStructureAt ι) (hℓ : 1 ≤ ℓ)
     (hk : (ℓ : ℕ∞ω) + 1 ≤ k) (x₀ : N)

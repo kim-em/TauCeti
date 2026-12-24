@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 public import TauCeti.Geometry.Manifold.ContMDiff.Sigma
 import TauCeti.Topology.Homeomorph.Sigma
 
+set_option doc.verso true
+
 /-!
 # Boundary of a disjoint union
 

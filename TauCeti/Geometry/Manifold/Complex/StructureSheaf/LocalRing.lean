@@ -10,24 +10,28 @@ import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Local rings of holomorphic germs
 
 A germ of a holomorphic function is invertible exactly when its value at the base point
 is nonzero. Consequently the stalks of the holomorphic structure sheaf are local rings,
 their maximal ideals consist of the germs vanishing at the base point, and their residue
-fields are canonically `ℂ` via evaluation. These are the local algebra needed for local
+fields are canonically $`\mathbb{C}` via evaluation. These are the local algebra needed for local
 equations of divisors and their invertible sheaves on complex curves.
 
 The results hold for any complex model with corners;
 compactness, connectedness, and a manifold regularity assumption are unnecessary.
 
-The unit criterion adapts Heather Macbeth's `smoothSheafCommRing.isUnit_stalk_iff` in
-`Mathlib/Geometry/Manifold/Sheaf/LocallyRingedSpace.lean` to the analytic structure sheaf.
+The unit criterion adapts Heather Macbeth's
+{name (scope := "Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace")}`smoothSheafCommRing.isUnit_stalk_iff`
+in {module -checked}`Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace` to the analytic structure
+sheaf.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§6 and 16.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§6 and 16.
 -/
 
 public noncomputable section
@@ -100,7 +104,7 @@ theorem maximalIdeal_stalk (x : X) :
       RingHom.ker (eval I X x) := by
   exact (IsLocalRing.ker_eq_maximalIdeal (eval I X x) (eval_surjective I X x)).symm
 
-/-- Evaluation identifies the residue field of a holomorphic stalk with `ℂ`. -/
+/-- Evaluation identifies the residue field of a holomorphic stalk with $`\mathbb{C}`. -/
 def residueFieldEquiv (x : X) :
     IsLocalRing.ResidueField ((holomorphicStructureSheaf I X).presheaf.stalk x) ≃+* ℂ :=
   (Ideal.quotEquivOfEq (maximalIdeal_stalk I X x)).trans

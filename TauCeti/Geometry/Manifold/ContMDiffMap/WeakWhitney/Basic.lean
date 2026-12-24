@@ -8,54 +8,57 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Maps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Whitney topology in one global chart
 
-For maps between normed spaces, the weak Whitney `C^n` topology is the initial topology for all
-iterated derivatives of order at most `n`, each regarded as a continuous map with the compact-open
+For maps between normed spaces, the weak Whitney $`C^n` topology is the initial topology for all
+iterated derivatives of order at most $`n`, each regarded as a continuous map with the compact-open
 topology. Thus a family converges precisely when every derivative converges uniformly on compact
 sets (in the compact-open sense).
 
 This is the global-chart building block for the weak Whitney topology on smooth maps between
 manifolds. On a manifold, the same construction is applied to coordinate representatives on
-compact subsets of chart domains. In particular, for `n = ∞` it supplies the chart-level
+compact subsets of chart domains. In particular, for $`n = \infty` it supplies the chart-level
 topology used to topologize diffeomorphism groups.
 
 We also characterize continuity of arbitrary families by their compact-open derivative maps.
-When `E` is locally compact, this is equivalent to joint continuity of every spatial derivative;
+When $`E` is locally compact, this is equivalent to joint continuity of every spatial derivative;
 no differentiability in the parameter is required for this characterization.
 
 ## Main definitions
 
-* `ContMDiffMap.iteratedFDerivContinuousMap`: the `m`th derivative of a bundled `C^n` map,
-  bundled as a continuous map.
-* `ContMDiffMap.weakWhitneyJet`: the family of all compact-open-valued derivatives through
-  order `n`.
-* `ContMDiffMap.weakWhitneyTopology`: the initial topology induced by the compact-open topologies
-  of all derivatives through order `n`.
+* {forward}`ContMDiffMap.iteratedFDerivContinuousMap`: the $`m`th derivative of a bundled $`C^n`
+  map, bundled as a continuous map.
+* {forward}`ContMDiffMap.weakWhitneyJet`: the family of all compact-open-valued derivatives through
+  order $`n`.
+* {forward}`ContMDiffMap.weakWhitneyTopology`: the initial topology induced by the compact-open
+  topologies of all derivatives through order $`n`.
 
 ## Main results
 
-* `ContMDiffMap.continuous_iteratedFDerivContinuousMap`: every derivative projection is
+* {forward}`ContMDiffMap.continuous_iteratedFDerivContinuousMap`: every derivative projection is
   continuous for the weak Whitney topology.
-* `ContMDiffMap.continuous_toContinuousMap`: forgetting differentiability continuously maps the
-  weak Whitney topology to the compact-open topology.
-* `ContMDiffMap.isInducing_weakWhitneyJet`: the weak Whitney topology is exactly the topology
-  induced by the full jet.
-* `ContMDiffMap.isEmbedding_weakWhitneyJet`: the full jet realizes the weak Whitney map space as
-  a subspace of the product of compact-open map spaces.
-* `ContMDiffMap.tendsto_weakWhitney_iff`: convergence is equivalent to compact-open convergence
-  of every derivative through order `n`.
-* `ContMDiffMap.tendsto_weakWhitney_iff_eventually_mapsTo`: the same criterion in terms of the
-  compact-open subbasic sets.
-* `ContMDiffMap.continuous_weakWhitney_iff`: a family is continuous exactly when every derivative
-  through order `n` is continuous as a compact-open-valued map.
-* `ContMDiffMap.continuous_weakWhitney_iff_continuous_iteratedFDeriv`: for locally compact `E`,
-  a family is continuous exactly when every derivative through order `n` is jointly continuous
-  in the parameter and the point.
+* {forward}`ContMDiffMap.continuous_toContinuousMap`: forgetting differentiability continuously maps
+  the weak Whitney topology to the compact-open topology.
+* {forward}`ContMDiffMap.isInducing_weakWhitneyJet`: the weak Whitney topology is exactly the
+  topology induced by the full jet.
+* {forward}`ContMDiffMap.isEmbedding_weakWhitneyJet`: the full jet realizes the weak Whitney map
+  space as a subspace of the product of compact-open map spaces.
+* {forward}`ContMDiffMap.tendsto_weakWhitney_iff`: convergence is equivalent to compact-open
+  convergence of every derivative through order $`n`.
+* {forward}`ContMDiffMap.tendsto_weakWhitney_iff_eventually_mapsTo`: the same criterion in terms of
+  the compact-open subbasic sets.
+* {forward}`ContMDiffMap.continuous_weakWhitney_iff`: a family is continuous exactly when every
+  derivative through order $`n` is continuous as a compact-open-valued map.
+* {forward}`ContMDiffMap.continuous_weakWhitney_iff_continuous_iteratedFDeriv`: for locally compact
+  $`E`, a family is continuous exactly when every derivative through order $`n` is jointly
+  continuous in the parameter and the point.
 
-The construction follows M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33,
+The construction follows M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33,
 Chapter 2, §1, specialized to maps whose source and target each have one global chart.
 -/
 
@@ -71,8 +74,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : WithTop ℕ∞}
 
-/-- The `m`th derivative of a bundled `C^n` map between normed spaces, bundled as a continuous
-map. The bound `m ≤ n` guarantees that this derivative is continuous. -/
+/-- The {lean}`m`th derivative of a bundled $`C^n` map between normed spaces, bundled as a
+continuous map. The bound $`m \le n` guarantees that this derivative is continuous. -/
 noncomputable def iteratedFDerivContinuousMap
     (f : C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯)
     (m : ℕ) (hm : m ≤ n) :
@@ -87,8 +90,8 @@ theorem iteratedFDerivContinuousMap_apply
     iteratedFDerivContinuousMap f m hm x = iteratedFDeriv 𝕜 m f x :=
   (rfl)
 
-/-- The weak Whitney `C^n` jet of a bundled map is the family of its derivatives of every order
-at most `n`, each bundled as a continuous map with the compact-open topology. -/
+/-- The weak Whitney $`C^n` jet of a bundled map is the family of its derivatives of every order
+at most {lean}`n`, each bundled as a continuous map with the compact-open topology. -/
 noncomputable def weakWhitneyJet
     (f : C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯) :
     (m : {m : ℕ // m ≤ n}) → C(E, E [×(m : ℕ)]→L[𝕜] F) :=
@@ -101,15 +104,15 @@ theorem weakWhitneyJet_apply
     weakWhitneyJet f m = iteratedFDerivContinuousMap f m m.property :=
   (rfl)
 
-/-- The weak Whitney `C^n` topology on bundled `C^n` maps between normed spaces. It is the
-coarsest topology making the compact-open-valued derivative maps of every order `m ≤ n`
+/-- The weak Whitney $`C^n` topology on bundled $`C^n` maps between normed spaces. It is the
+coarsest topology making the compact-open-valued derivative maps of every order $`m \le n`
 continuous. -/
 @[instance_reducible]
 noncomputable def weakWhitneyTopology :
     TopologicalSpace C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ :=
   TopologicalSpace.induced weakWhitneyJet inferInstance
 
-/-- Bundled `C^n` maps between normed spaces carry the weak Whitney topology. -/
+/-- Bundled $`C^n` maps between normed spaces carry the weak Whitney topology. -/
 noncomputable instance instTopologicalSpaceWeakWhitney :
     TopologicalSpace C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ :=
   weakWhitneyTopology
@@ -121,14 +124,14 @@ theorem continuous_weakWhitneyJet :
         (m : {m : ℕ // m ≤ n}) → C(E, E [×(m : ℕ)]→L[𝕜] F)) :=
   continuous_induced_dom
 
-/-- The `m`th derivative map from the weak Whitney `C^n` topology to the compact-open topology is
-continuous. -/
+/-- The {lean}`m`th derivative map from the weak Whitney $`C^n` topology to the compact-open
+topology is continuous. -/
 theorem continuous_iteratedFDerivContinuousMap (m : ℕ) (hm : m ≤ n) :
     Continuous (fun f : C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ ↦
       iteratedFDerivContinuousMap f m hm) := by
   simpa [Function.comp_def] using (continuous_apply ⟨m, hm⟩).comp continuous_weakWhitneyJet
 
-/-- Forgetting the derivatives is a continuous map from the weak Whitney `C^n` topology to the
+/-- Forgetting the derivatives is a continuous map from the weak Whitney $`C^n` topology to the
 compact-open topology on continuous maps. This is the order-zero derivative projection, followed
 by the canonical identification of zero-linear maps with their values. -/
 theorem continuous_toContinuousMap :
@@ -165,13 +168,13 @@ theorem isEmbedding_weakWhitneyJet :
         (m : {m : ℕ // m ≤ n}) → C(E, E [×(m : ℕ)]→L[𝕜] F)) :=
   ⟨isInducing_weakWhitneyJet, weakWhitneyJet_injective⟩
 
-/-- The weak Whitney topology on `C^n` maps between normed spaces is Hausdorff. -/
+/-- The weak Whitney topology on $`C^n` maps between normed spaces is Hausdorff. -/
 instance instT2SpaceWeakWhitney :
     T2Space C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ :=
   isEmbedding_weakWhitneyJet.t2Space
 
-/-- A family of `C^n` maps converges in the weak Whitney topology exactly when every derivative
-through order `n` converges in the compact-open topology. -/
+/-- A family of $`C^n` maps converges in the weak Whitney topology exactly when every derivative
+through order {lean}`n` converges in the compact-open topology. -/
 theorem tendsto_weakWhitney_iff {X : Type*} {l : Filter X}
     {f : X → C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯}
     {g : C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯} :
@@ -207,7 +210,7 @@ theorem continuous_weakWhitney_iff {X : Type*} [TopologicalSpace X]
     Subtype.forall]
 
 /-- A family is continuous in the weak Whitney topology if every spatial derivative through
-order `n` varies jointly continuously in the parameter and evaluation point. -/
+order {lean}`n` varies jointly continuously in the parameter and evaluation point. -/
 theorem continuous_weakWhitney_of_continuous_iteratedFDeriv {X : Type*} [TopologicalSpace X]
     {f : X → C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯}
     (hf : ∀ (m : ℕ), m ≤ n →
@@ -218,7 +221,7 @@ theorem continuous_weakWhitney_of_continuous_iteratedFDeriv {X : Type*} [Topolog
       simpa [Function.uncurry_def] using hf m hm
 
 /-- For a locally compact source, continuity of a family in the weak Whitney topology is
-exactly joint continuity of all spatial derivatives through order `n`. -/
+exactly joint continuity of all spatial derivatives through order {lean}`n`. -/
 theorem continuous_weakWhitney_iff_continuous_iteratedFDeriv [LocallyCompactSpace E]
     {X : Type*} [TopologicalSpace X]
     {f : X → C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯} :

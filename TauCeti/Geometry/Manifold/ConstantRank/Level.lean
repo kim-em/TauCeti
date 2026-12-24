@@ -13,6 +13,9 @@ import TauCeti.Geometry.Manifold.Gluing.Basic
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level manifolds of constant-rank maps
@@ -24,19 +27,20 @@ enough that the rank be constant on an open neighbourhood of the entire level. N
 manifold needs to be Hausdorff or second-countable, and the level may be empty.
 
 The constant-rank coordinates give local regular equations with values in the image of the
-derivative. The resulting regular-level manifolds glue by their immersion universal property.
-The construction uses `TauCeti.regularLevelChartedSpace` and
-`TauCeti.chartedSpaceOfIsOpenEmbedding`, following the embedded-patch gluing argument of
-`TauCeti.exists_isManifold_transverseFiberProduct_isSmoothEmbedding`.
+derivative. The resulting regular-level manifolds glue by their immersion universal property. The
+construction uses {name}`TauCeti.regularLevelChartedSpace` and
+{name}`TauCeti.chartedSpaceOfIsOpenEmbedding`, following the embedded-patch gluing argument of
+{name (scope := "TauCeti.Geometry.Manifold.FiberProduct.Manifold")}`TauCeti.exists_isManifold_transverseFiberProduct_isSmoothEmbedding`.
 
-`constantRankFiberChartedSpace` is a named, non-instance atlas. Its manifold, embedding and
-tangent-image properties are given below. The embedding supplies the smooth universal property
-through `Manifold.IsSmoothEmbedding.contMDiff_iff_comp`: a map into the fibre is smooth exactly
-when its composite with the inclusion is smooth.
+{forward (full := TauCeti.constantRankFiberChartedSpace)}`constantRankFiberChartedSpace` is a named,
+non-instance atlas. Its manifold, embedding and tangent-image properties are given below. The
+embedding supplies the smooth universal property through
+{name}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`: a map into the fibre is smooth exactly when
+its composite with the inclusion is smooth.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer (2013),
   Theorems 4.12 and 5.12 (constant rank and constant-rank level sets).
 -/
 
@@ -59,7 +63,7 @@ variable {𝕜 E F H G M N : Type*} [RCLike 𝕜]
 
 /-- Near a point where the derivative rank bounds all nearby ranks, the level has regular
 equations with values in a finite-dimensional vector space of dimension equal to the rank.
-This does not require that `f` itself be a submersion. -/
+This does not require that {lean}`f` itself be a submersion. -/
 theorem _root_.ContMDiffOn.exists_isRegularValue_eq_zero_iff_eq_of_mfderivRank_le
     (hf : ContMDiffOn I J n f U) (hU : IsOpen U) (hx : x ∈ U) (hn : 1 ≤ n)
     (hrank : ∀ y ∈ U, mfderivRank I J f y ≤ mfderivRank I J f x) :
@@ -144,9 +148,9 @@ private theorem exists_levelPatch_of_constantRank
   refine ⟨V, hzV, inferInstance, inferInstance, hi'.isImmersion, ?_⟩
   exact Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
 
-/-- **The constant-rank level theorem.** If a map has rank `r` on an open neighbourhood of its
-entire fibre, that fibre, with its subspace topology, admits an embedded `C^n` manifold structure
-of dimension `dim M - r`, whose tangent image is `ker df`. Empty fibres are allowed. No
+/-- *The constant-rank level theorem.* If a map has rank {lean}`r` on an open neighbourhood of its
+entire fibre, that fibre, with its subspace topology, admits an embedded $`C^n` manifold structure
+of dimension $`\dim M - r`, whose tangent image is $`\ker df`. Empty fibres are allowed. No
 Hausdorffness or countability is needed, and the target model may be infinite-dimensional. -/
 theorem exists_constantRankFiber_smoothEmbedding
     (hf : ContMDiffOn I J n f U) (hU : IsOpen U) (hn : 1 ≤ n)
@@ -195,8 +199,9 @@ theorem exists_constantRankFiber_smoothEmbedding
   omega
 
 /-- A fixed atlas on a constant-rank fibre, retaining its subspace topology. It is not a global
-instance. Use `isManifold_constantRankFiber`, `isSmoothEmbedding_coe_constantRankFiber` and
-`range_mfderiv_coe_constantRankFiber` for its geometric properties. -/
+instance. Use {forward}`isManifold_constantRankFiber`,
+{forward}`isSmoothEmbedding_coe_constantRankFiber` and
+{forward}`range_mfderiv_coe_constantRankFiber` for its geometric properties. -/
 @[instance_reducible]
 noncomputable def constantRankFiberChartedSpace
     (hf : ContMDiffOn I J n f U) (hU : IsOpen U) (hn : 1 ≤ n)
@@ -204,7 +209,7 @@ noncomputable def constantRankFiberChartedSpace
     ChartedSpace (Fin (finrank 𝕜 E - r) → 𝕜) {x : M // f x = c} :=
   (exists_constantRankFiber_smoothEmbedding hf hU hn hlevel hrank).choose
 
-/-- The constant-rank fibre with its chosen atlas is a `C^n` manifold. -/
+/-- The constant-rank fibre with its chosen atlas is a $`C^n` manifold. -/
 theorem isManifold_constantRankFiber
     (hf : ContMDiffOn I J n f U) (hU : IsOpen U) (hn : 1 ≤ n)
     (hlevel : ∀ x, f x = c → x ∈ U) (hrank : ∀ y ∈ U, mfderivRank I J f y = r) :

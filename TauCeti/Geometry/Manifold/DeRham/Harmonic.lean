@@ -12,94 +12,107 @@ public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Green
 import TauCeti.Geometry.Manifold.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic forms and de Rham cohomology
 
-On an oriented Riemannian manifold `M` of dimension `m`, the harmonic `k`-forms are the kernel of
-the Hodge Laplacian `Δ = d*d + dd*`, and the coexact `k`-forms are the image of the
-codifferential `d*` of `(k + 1)`-forms (zero in the top degree).
+On an oriented Riemannian manifold $`M` of dimension $`m`, the harmonic $`k`-forms are the kernel of
+the Hodge Laplacian $`\Delta = d\cdot d + dd^*`, and the coexact $`k`-forms are the image of the
+codifferential $`d^*` of $`(k + 1)`-forms (zero in the top degree).
 
-This file proves the orthogonality half of the Hodge decomposition, which uses only that `d*` is
-the formal adjoint of `d`. On a boundaryless manifold a closed form `α` is `L²`-orthogonal to a
-coexact form `d*β`, and a coclosed form `β` to an exact form `dα`, for the pairing
-`∫_M ⟨α, β⟩ vol`, provided `α` or `β` is compactly supported. Consequently, if `a - dα` is
-coclosed then the coclosed summand of `a = dα + (a - dα)` is unique and
-`∫_M |a|² vol = ∫_M |a - dα|² vol + ∫_M |dα|² vol`; pairing with `d1 = 0` also gives
-`∫_M d*a vol = 0` for a compactly supported one-form `a`. On a compact
-boundaryless manifold, where harmonic forms are exactly the closed and coclosed forms,
-definiteness of the pairing gives:
+This file proves the orthogonality half of the Hodge decomposition, which uses only that $`d^*` is
+the formal adjoint of $`d`. On a boundaryless manifold a closed form $`\alpha` is $`L^2`-orthogonal
+to a coexact form $`d\cdot\beta`, and a coclosed form $`\beta` to an exact form $`d\alpha`, for the
+pairing $`\int_M \langle\alpha, \beta\rangle \operatorname{vol}`, provided $`\alpha` or $`\beta` is
+compactly supported. Consequently, if $`a - d\alpha` is coclosed then the coclosed summand of
+$`a = d\alpha + (a - d\alpha)` is unique and
+$`\int_M |a|^2 \operatorname{vol} = \int_M |a - d\alpha|^2 \operatorname{vol} + \int_M |d\alpha|^2 \operatorname{vol}`;
+pairing with $`d_1 = 0` also gives $`\int_M d^*a \operatorname{vol} = 0` for a compactly supported
+one-form $`a`. On a compact boundaryless manifold, where harmonic forms are exactly the closed and
+coclosed forms, definiteness of the pairing gives:
 
-* closed forms meet coexact forms only in `0`, and harmonic forms meet exact forms only in `0`;
-* the harmonic, exact and coexact forms are independent: `ℋ ⊔ B` is disjoint from `B*`;
-* the closed forms in `ℋ ⊔ B ⊔ B*` are exactly `ℋ ⊔ B`;
+* closed forms meet coexact forms only in $`0`, and harmonic forms meet exact forms only in $`0`;
+* the harmonic, exact and coexact forms are independent: $`\mathcal{H} \sqcup B` is disjoint from
+  $`B^*`;
+* the closed forms in $`\mathcal{H} \sqcup B \sqcup B^*` are exactly $`\mathcal{H} \sqcup B`;
 * harmonic forms are closed, and sending a harmonic form to its de Rham class is injective, so
   each de Rham class has at most one harmonic representative.
 
-Since the Hodge star commutes with the Hodge Laplacian, it maps harmonic `k`-forms isomorphically
-onto harmonic `(m - k)`-forms. In the two extreme degrees this gives the Hodge theorem without any
-elliptic theory. Harmonic functions are the closed `0`-forms, that is the locally constant
-functions, so every degree-zero class has exactly one harmonic representative. Harmonic `m`-forms
-are the stars `f vol` of locally constant functions `f`. Each connected component `V` is clopen
-and preconnected, so integration is injective on the compactly supported top classes on `V`, and
-the class of the harmonic form `1_V vol` spans them. These classes span the top-degree cohomology,
-so every top-degree class has exactly one harmonic representative; on a connected manifold the
-harmonic top forms form a line.
+Since the Hodge star commutes with the Hodge Laplacian, it maps harmonic $`k`-forms isomorphically
+onto harmonic $`(m - k)`-forms. In the two extreme degrees this gives the Hodge theorem without any
+elliptic theory. Harmonic functions are the closed $`0`-forms, that is the locally constant
+functions, so every degree-zero class has exactly one harmonic representative. Harmonic $`m`-forms
+are the stars $`f \operatorname{vol}` of locally constant functions $`f`. Each connected component
+$`V` is clopen and preconnected, so integration is injective on the compactly supported top classes
+on $`V`, and the class of the harmonic form $`1_V \operatorname{vol}` spans them. These classes span
+the top-degree cohomology, so every top-degree class has exactly one harmonic representative; on a
+connected manifold the harmonic top forms form a line.
 
 The remaining analytic half of the Hodge theorem in the intermediate degrees is that
-`ℋ ⊔ B ⊔ B*` is every smooth form; by the identity for closed forms above it makes every closed
-form harmonic plus exact, so that the map from harmonic forms to de Rham cohomology is also
-surjective. On manifolds modelled on `ℝⁿ` this is proved by elliptic theory in
-`TauCeti.Geometry.Manifold.DeRham.Harmonic.HodgeTheorem`.
+$`\mathcal{H} \sqcup B \sqcup B^*` is every smooth form; by the identity for closed forms above it
+makes every closed form harmonic plus exact, so that the map from harmonic forms to de Rham
+cohomology is also surjective. On manifolds modelled on $`\mathbb{R}^n` this is proved by elliptic
+theory in {module -checked}`TauCeti.Geometry.Manifold.DeRham.Harmonic.HodgeTheorem`.
 
 ## Main definitions
 
-* `TauCeti.harmonicForms`: the harmonic `k`-forms, the kernel of the Hodge Laplacian.
-* `TauCeti.coexactForms`: the coexact `k`-forms, the image of the codifferential.
-* `TauCeti.harmonicForms.toDeRhamCohomology`: on a compact boundaryless manifold, the de Rham
-  class of a harmonic form.
-* `TauCeti.harmonicForms.hodgeStar`: the Hodge star as an isomorphism of harmonic forms.
-* `TauCeti.harmonicFormsZeroEquiv`, `TauCeti.harmonicFormsTopEquiv`: on a compact boundaryless
-  manifold, harmonic functions and harmonic top forms are the locally constant functions.
+* {forward}`TauCeti.harmonicForms`: the harmonic $`k`-forms, the kernel of the Hodge Laplacian.
+* {forward}`TauCeti.coexactForms`: the coexact $`k`-forms, the image of the codifferential.
+* {forward}`TauCeti.harmonicForms.toDeRhamCohomology`: on a compact boundaryless manifold, the de
+  Rham class of a harmonic form.
+* {forward}`TauCeti.harmonicForms.hodgeStar`: the Hodge star as an isomorphism of harmonic forms.
+* {forward}`TauCeti.harmonicFormsZeroEquiv`, {forward}`TauCeti.harmonicFormsTopEquiv`: on a compact
+  boundaryless manifold, harmonic functions and harmonic top forms are the locally constant
+  functions.
 
 ## Main results
 
-* `TauCeti.SmoothForm.integralTopForm_inner_codifferential_eq_zero_of_mextDeriv_eq_zero`,
-  `TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_zero_of_codifferential_eq_zero`: closed
-  forms are orthogonal to coexact forms, and exact forms to coclosed forms, when one of the forms
-  or the chosen primitive is compactly supported.
-* `TauCeti.SmoothForm.mextDerivₗ_eq_of_codifferential_sub_eq_zero`: in a decomposition
-  `a = dα + (a - dα)` with `a - dα` coclosed, the coclosed summand is unique.
-* `TauCeti.SmoothForm.integralTopForm_inner_self_eq_add_of_codifferential_sub_eq_zero`: the
-  Pythagorean identity `‖a‖² = ‖a - dα‖² + ‖dα‖²` in `L²` for such a decomposition, with its
-  consequences `TauCeti.SmoothForm.integralTopForm_inner_self_sub_le_of_codifferential_sub_eq_zero`
-  and `TauCeti.SmoothForm.integralTopForm_inner_self_mextDerivₗ_le_of_codifferential_sub_eq_zero`.
-* `TauCeti.SmoothForm.integralTopForm_codifferential_smul_riemannianVolumeForm_eq_zero`: the
-  codifferential of a compactly supported one-form has integral zero.
-* `TauCeti.mem_harmonicForms_add_one_iff`: on a compact boundaryless manifold a form is harmonic
-  exactly when it is closed and coclosed.
-  `TauCeti.ofContMDiffSection_mem_harmonicForms_iff` states this for the exterior derivative and
-  codifferential of smooth sections of `Λᵏ⁺¹ T*M`, and
-  `TauCeti.ofContMDiffSection_mem_harmonicForms_zero_iff` and
-  `TauCeti.ofContMDiffSection_mem_harmonicForms_top_iff` for sections in degree `0`, which
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_codifferential_eq_zero_of_mextDeriv_eq_zero`,
+  {forward}`TauCeti.SmoothForm.integralTopForm_inner_mextDeriv_eq_zero_of_codifferential_eq_zero`:
+  closed forms are orthogonal to coexact forms, and exact forms to coclosed forms, when one of the
+  forms or the chosen primitive is compactly supported.
+* {forward}`TauCeti.SmoothForm.mextDerivₗ_eq_of_codifferential_sub_eq_zero`: in a decomposition
+  $`a = d\alpha + (a - d\alpha)` with $`a - d\alpha` coclosed, the coclosed summand is unique.
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_self_eq_add_of_codifferential_sub_eq_zero`: the
+  Pythagorean identity $`\|a\|^2 = \|a - d\alpha\|^2 + \|d\alpha\|^2` in $`L^2` for such a
+  decomposition, with its consequences
+  {forward}`TauCeti.SmoothForm.integralTopForm_inner_self_sub_le_of_codifferential_sub_eq_zero` and
+  {forward}`TauCeti.SmoothForm.integralTopForm_inner_self_mextDerivₗ_le_of_codifferential_sub_eq_zero`.
+* {forward}`TauCeti.SmoothForm.integralTopForm_codifferential_smul_riemannianVolumeForm_eq_zero`:
+  the codifferential of a compactly supported one-form has integral zero.
+* {forward}`TauCeti.mem_harmonicForms_add_one_iff`: on a compact boundaryless manifold a form is
+  harmonic exactly when it is closed and coclosed.
+  {forward}`TauCeti.ofContMDiffSection_mem_harmonicForms_iff` states this for the exterior
+  derivative and codifferential of smooth sections of $`\Lambda^{k+1}(T)\cdot M`, and
+  {forward}`TauCeti.ofContMDiffSection_mem_harmonicForms_zero_iff` and
+  {forward}`TauCeti.ofContMDiffSection_mem_harmonicForms_top_iff` for sections in degree $`0`, which
   are harmonic when closed, and in the top degree, which are harmonic when coclosed.
-* `TauCeti.disjoint_closedForms_coexactForms`, `TauCeti.disjoint_harmonicForms_exactForms`,
-  `TauCeti.disjoint_harmonicForms_sup_exactForms_coexactForms`: the Hodge summands are
+* {forward}`TauCeti.disjoint_closedForms_coexactForms`,
+  {forward}`TauCeti.disjoint_harmonicForms_exactForms`,
+  {forward}`TauCeti.disjoint_harmonicForms_sup_exactForms_coexactForms`: the Hodge summands are
   independent.
-* `TauCeti.closedForms_inf_sup_coexactForms`: `Z ⊓ (ℋ ⊔ B ⊔ B*) = ℋ ⊔ B`.
-* `TauCeti.harmonicForms.toDeRhamCohomology_injective`: a harmonic form with exact de Rham class
-  vanishes.
-* `TauCeti.hodgeStar_mem_harmonicForms_iff`: a form is harmonic exactly when its Hodge star is.
-* `TauCeti.harmonicForms.toDeRhamCohomology_bijective_zero`: the Hodge theorem in degree zero.
-* `TauCeti.mem_harmonicForms_top_iff`, `TauCeti.mem_harmonicForms_top_iff_of_preconnectedSpace`:
-  harmonic top forms are the locally constant multiples of the volume form.
-* `TauCeti.harmonicForms.toDeRhamCohomology_bijective_top`: the Hodge theorem in the top degree.
-* `TauCeti.finrank_harmonicForms_top`: on a compact connected manifold the harmonic top forms
-  form a line.
+* {forward}`TauCeti.closedForms_inf_sup_coexactForms`:
+  $`Z \sqcap (\mathcal{H} \sqcup B \sqcup B^*) = \mathcal{H} \sqcup B`.
+* {forward}`TauCeti.harmonicForms.toDeRhamCohomology_injective`: a harmonic form with exact de Rham
+  class vanishes.
+* {forward}`TauCeti.hodgeStar_mem_harmonicForms_iff`: a form is harmonic exactly when its Hodge star
+  is.
+* {forward}`TauCeti.harmonicForms.toDeRhamCohomology_bijective_zero`: the Hodge theorem in degree
+  zero.
+* {forward}`TauCeti.mem_harmonicForms_top_iff`,
+  {forward}`TauCeti.mem_harmonicForms_top_iff_of_preconnectedSpace`: harmonic top forms are the
+  locally constant multiples of the volume form.
+* {forward}`TauCeti.harmonicForms.toDeRhamCohomology_bijective_top`: the Hodge theorem in the top
+  degree.
+* {forward}`TauCeti.finrank_harmonicForms_top`: on a compact connected manifold the harmonic top
+  forms form a line.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), Chapter 6.
 -/
 
@@ -121,8 +134,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### Harmonic and coexact forms -/
 
-/-- The harmonic `k`-forms on an oriented Riemannian manifold of dimension `m = k + l`: the
-kernel of the Hodge Laplacian `Δ = d*d + dd*`. -/
+/-- The harmonic {lean}`k`-forms on an oriented Riemannian manifold of dimension $`m = k + l`: the
+kernel of the Hodge Laplacian $`\Delta = d\cdot d + dd^*`. -/
 def harmonicForms (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
     Submodule ℝ (SmoothForm I M ℝ k) :=
   LinearMap.ker (SmoothForm.hodgeLaplacian o hkl)
@@ -148,8 +161,9 @@ theorem harmonicForms_neg_orientation (o : Manifold.Orientation I M (Fin m)) (hk
   ext α
   simp
 
-/-- **The Hodge star preserves harmonic forms**: since `⋆Δ = Δ⋆`, the Hodge star of a harmonic
-`k`-form on an oriented Riemannian manifold of dimension `m = k + l` is a harmonic `l`-form. -/
+/-- *The Hodge star preserves harmonic forms*: since $`\star\Delta = \Delta\star`, the Hodge star of
+a harmonic {lean}`k`-form on an oriented Riemannian manifold of dimension $`m = k + l` is a harmonic
+{lean}`l`-form. -/
 theorem hodgeStar_mem_harmonicForms (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hlk : l + k = m) {α : SmoothForm I M ℝ k} (hα : α ∈ harmonicForms o hkl) :
     SmoothForm.hodgeStar o hkl α ∈ harmonicForms o hlk := by
@@ -167,9 +181,9 @@ theorem hodgeStar_mem_harmonicForms_iff (o : Manifold.Orientation I M (Fin m)) (
   rwa [SmoothForm.hodgeStar_hodgeStar, smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow,
     one_smul] at h'
 
-/-- **The Hodge star on harmonic forms**: on an oriented Riemannian manifold of dimension
-`m = k + l`, the Hodge star is a linear isomorphism from the harmonic `k`-forms onto the harmonic
-`l`-forms, with inverse `(-1) ^ (k l) ⋆`. -/
+/-- *The Hodge star on harmonic forms*: on an oriented Riemannian manifold of dimension
+$`m = k + l`, the Hodge star is a linear isomorphism from the harmonic {lean}`k`-forms onto the
+harmonic {lean}`l`-forms, with inverse $`(-1)^{k l} \star`. -/
 def harmonicForms.hodgeStar (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m)
     (hlk : l + k = m) : harmonicForms o hkl ≃ₗ[ℝ] harmonicForms o hlk where
   toFun α := ⟨SmoothForm.hodgeStar o hkl α, hodgeStar_mem_harmonicForms o hkl hlk α.property⟩
@@ -191,7 +205,7 @@ theorem harmonicForms.coe_hodgeStar_apply (o : Manifold.Orientation I M (Fin m))
     (harmonicForms.hodgeStar o hkl hlk α : SmoothForm I M ℝ l) = SmoothForm.hodgeStar o hkl α :=
   (rfl)
 
-/-- The inverse of the Hodge star on harmonic forms is `(-1) ^ (k l) ⋆`. -/
+/-- The inverse of the Hodge star on harmonic forms is $`(-1)^{k l} \star`. -/
 @[simp]
 theorem harmonicForms.coe_hodgeStar_symm_apply (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) (hlk : l + k = m) (β : harmonicForms o hlk) :
@@ -199,8 +213,8 @@ theorem harmonicForms.coe_hodgeStar_symm_apply (o : Manifold.Orientation I M (Fi
       (-1 : ℝ) ^ (k * l) • SmoothForm.hodgeStar o hlk β :=
   (rfl)
 
-/-- The coexact `k`-forms on an oriented Riemannian manifold of dimension `m = k + l`: the image
-of the codifferential `d*` of `(k + 1)`-forms. They are zero in the top degree `k = m`. -/
+/-- The coexact {lean}`k`-forms on an oriented Riemannian manifold of dimension $`m = k + l`: the
+image of the codifferential $`d^*` of $`(k + 1)`-forms. They are zero in the top degree $`k = m`. -/
 def coexactForms (o : Manifold.Orientation I M (Fin m)) :
     ∀ {k l : ℕ}, k + l = m → Submodule ℝ (SmoothForm I M ℝ k)
   | _, 0, _ => ⊥
@@ -236,7 +250,7 @@ theorem coexactForms_neg_orientation (o : Manifold.Orientation I M (Fin m)) (hkl
   · ext α
     simp
 
-/-- **Coexact forms are coclosed**: since `d* ∘ d* = 0`, the codifferential of a coexact form
+/-- *Coexact forms are coclosed*: since $`d^* \circ d^* = 0`, the codifferential of a coexact form
 vanishes. -/
 theorem codifferential_eq_zero_of_mem_coexactForms (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) {φ : SmoothForm I M ℝ (k + 1)} (hφ : φ ∈ coexactForms o hkl) :
@@ -252,8 +266,9 @@ namespace SmoothForm
 
 variable [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **Closed forms are orthogonal to coexact forms**: on an oriented boundaryless Riemannian
-manifold, if `dα = 0` then `∫_M ⟨α, d*β⟩ vol = 0`, when `α` or `β` is compactly supported. -/
+/-- *Closed forms are orthogonal to coexact forms*: on an oriented boundaryless Riemannian manifold,
+if $`d\alpha = 0` then $`\int_M \langle\alpha, d^*\beta\rangle \operatorname{vol} = 0`, when
+{lean}`α` or {lean}`β` is compactly supported. -/
 theorem integralTopForm_inner_codifferential_eq_zero_of_mextDeriv_eq_zero
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) {α : SmoothForm I M ℝ k}
     (hα : mextDerivₗ I k α = 0) (β : SmoothForm I M ℝ (k + 1))
@@ -264,8 +279,9 @@ theorem integralTopForm_inner_codifferential_eq_zero_of_mextDeriv_eq_zero
   simp only [ZeroMemClass.coe_zero, Pi.zero_apply, LinearMap.map_zero₂, zero_smul]
   exact integralTopForm_zero o
 
-/-- **Coclosed forms are orthogonal to exact forms**: on an oriented boundaryless Riemannian
-manifold, if `d*β = 0` then `∫_M ⟨dα, β⟩ vol = 0`, when `α` or `β` is compactly supported. -/
+/-- *Coclosed forms are orthogonal to exact forms*: on an oriented boundaryless Riemannian manifold,
+if $`d\cdot\beta = 0` then $`\int_M \langle d\alpha, \beta\rangle \operatorname{vol} = 0`, when
+{lean}`α` or {lean}`β` is compactly supported. -/
 theorem integralTopForm_inner_mextDeriv_eq_zero_of_codifferential_eq_zero
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) (α : SmoothForm I M ℝ k)
     {β : SmoothForm I M ℝ (k + 1)} (hβ : codifferential o hkl β = 0)
@@ -276,9 +292,9 @@ theorem integralTopForm_inner_mextDeriv_eq_zero_of_codifferential_eq_zero
   simp only [ZeroMemClass.coe_zero, Pi.zero_apply, map_zero, zero_smul]
   exact integralTopForm_zero o
 
-/-- **The coclosed summand is unique**: on an oriented boundaryless Riemannian manifold, if both
-`a - dα` and `a - dβ` are coclosed and `α - β` is compactly supported, then `dα = dβ`, so the two
-coclosed forms agree. -/
+/-- *The coclosed summand is unique*: on an oriented boundaryless Riemannian manifold, if both
+$`a - d\alpha` and $`a - d\beta` are coclosed and $`\alpha - \beta` is compactly supported, then
+$`d\alpha = d\beta`, so the two coclosed forms agree. -/
 theorem mextDerivₗ_eq_of_codifferential_sub_eq_zero (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) {a : SmoothForm I M ℝ (k + 1)} {α β : SmoothForm I M ℝ k}
     (hα : codifferential o hkl (a - mextDerivₗ I k α) = 0)
@@ -296,9 +312,11 @@ theorem mextDerivₗ_eq_of_codifferential_sub_eq_zero (o : Manifold.Orientation 
       (mextDerivₗ_mem_compactlySupportedForms I hαβ), map_sub, sub_eq_zero] at h
   exact h
 
-/-- **The Pythagorean identity of the decomposition `a = dα + (a - dα)`**: on an oriented
-boundaryless Riemannian manifold, if `a - dα` is coclosed, with `a` and `α` compactly supported,
-then `∫_M |a|² vol = ∫_M |a - dα|² vol + ∫_M |dα|² vol`. -/
+/-- *The Pythagorean identity of the decomposition $`a = d\alpha + (a - d\alpha)`*: on an oriented
+boundaryless Riemannian manifold, if $`a - d\alpha` is coclosed, with {lean}`a` and {lean}`α`
+compactly supported, then
+$`\int_M |a|^2 \operatorname{vol} = \int_M |a - d\alpha|^2 \operatorname{vol} + \int_M |d\alpha|^2 \operatorname{vol}`.
+-/
 theorem integralTopForm_inner_self_eq_add_of_codifferential_sub_eq_zero
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     {a : SmoothForm I M ℝ (k + 1)} {α : SmoothForm I M ℝ k}
@@ -320,9 +338,9 @@ theorem integralTopForm_inner_self_eq_add_of_codifferential_sub_eq_zero
     integralTopForm_inner_mextDeriv_eq_zero_of_codifferential_eq_zero o hkl α hα (.inl hαc),
     mul_zero, add_zero, add_comm]
 
-/-- **The coclosed summand has smaller `L²` norm**: on an oriented boundaryless Riemannian
-manifold, if `a - dα` is coclosed, with `a` and `α` compactly supported, then
-`∫_M |a - dα|² vol ≤ ∫_M |a|² vol`. -/
+/-- *The coclosed summand has smaller $`L^2` norm*: on an oriented boundaryless Riemannian
+manifold, if $`a - d\alpha` is coclosed, with {lean}`a` and {lean}`α` compactly supported, then
+$`\int_M |a - d\alpha|^2 \operatorname{vol} \le \int_M |a|^2 \operatorname{vol}`. -/
 theorem integralTopForm_inner_self_sub_le_of_codifferential_sub_eq_zero
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     {a : SmoothForm I M ℝ (k + 1)} {α : SmoothForm I M ℝ k}
@@ -338,9 +356,9 @@ theorem integralTopForm_inner_self_sub_le_of_codifferential_sub_eq_zero
   exact le_add_of_nonneg_right
     (RoughForm.integralTopForm_inner_self_smul_riemannianVolumeForm_nonneg o _)
 
-/-- **The exact summand has smaller `L²` norm**: on an oriented boundaryless Riemannian manifold,
-if `a - dα` is coclosed, with `a` and `α` compactly supported, then
-`∫_M |dα|² vol ≤ ∫_M |a|² vol`. -/
+/-- *The exact summand has smaller $`L^2` norm*: on an oriented boundaryless Riemannian manifold,
+if $`a - d\alpha` is coclosed, with {lean}`a` and {lean}`α` compactly supported, then
+$`\int_M |d\alpha|^2 \operatorname{vol} \le \int_M |a|^2 \operatorname{vol}`. -/
 theorem integralTopForm_inner_self_mextDerivₗ_le_of_codifferential_sub_eq_zero
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m)
     {a : SmoothForm I M ℝ (k + 1)} {α : SmoothForm I M ℝ k}
@@ -355,9 +373,11 @@ theorem integralTopForm_inner_self_mextDerivₗ_le_of_codifferential_sub_eq_zero
   exact le_add_of_nonneg_left
     (RoughForm.integralTopForm_inner_self_smul_riemannianVolumeForm_nonneg o _)
 
-/-- **The codifferential of a one-form has integral zero**: on an oriented boundaryless Riemannian
-manifold, `∫_M d*a vol = 0` for every compactly supported smooth one-form `a`. It is the adjoint
-identity `∫_M ⟨dα, a⟩ vol = ∫_M ⟨α, d*a⟩ vol` for the constant function `α = 1`. -/
+/-- *The codifferential of a one-form has integral zero*: on an oriented boundaryless Riemannian
+manifold, $`\int_M d^*a \operatorname{vol} = 0` for every compactly supported smooth one-form
+{lean}`a`. It is the adjoint identity
+$`\int_M \langle d\alpha, a\rangle \operatorname{vol} = \int_M \langle\alpha, d^*a\rangle \operatorname{vol}`
+for the constant function $`\alpha = 1`. -/
 theorem integralTopForm_codifferential_smul_riemannianVolumeForm_eq_zero
     (o : Manifold.Orientation I M (Fin m)) (hkl : 0 + 1 + l = m) {a : SmoothForm I M ℝ 1}
     (ha : a ∈ compactlySupportedForms I M 1) :
@@ -382,8 +402,8 @@ section Compact
 
 variable [BoundarylessManifold I M] [T2Space M] [CompactSpace M]
 
-/-- **Harmonic forms are closed and coclosed**: on a compact oriented boundaryless Riemannian
-manifold, a `(k + 1)`-form is harmonic exactly when `dα = 0` and `d*α = 0`. -/
+/-- *Harmonic forms are closed and coclosed*: on a compact oriented boundaryless Riemannian
+manifold, a $`(k + 1)`-form is harmonic exactly when $`d\alpha = 0` and $`d\cdot\alpha = 0`. -/
 theorem mem_harmonicForms_add_one_iff (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) (α : SmoothForm I M ℝ (k + 1)) :
     α ∈ harmonicForms o hkl ↔
@@ -391,8 +411,8 @@ theorem mem_harmonicForms_add_one_iff (o : Manifold.Orientation I M (Fin m))
   rw [mem_harmonicForms, SmoothForm.hodgeLaplacian_eq_zero_iff o hkl
     (by simp [compactlySupportedForms_eq_top])]
 
-/-- A smooth `(k + 1)`-form, read as a smooth section of `Λᵏ⁺¹ T*M`, is harmonic exactly when the
-section is killed by the codifferential and the exterior derivative of sections. -/
+/-- A smooth $`(k + 1)`-form, read as a smooth section of $`\Lambda^{k+1}(T)\cdot M`, is harmonic
+exactly when the section is killed by the codifferential and the exterior derivative of sections. -/
 theorem ofContMDiffSection_mem_harmonicForms_iff (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m)
     (s : Cₛ^∞⟮I; E [⋀^Fin (k + 1)]→L[ℝ] ℝ,
@@ -405,7 +425,7 @@ theorem ofContMDiffSection_mem_harmonicForms_iff (o : Manifold.Orientation I M (
     LinearMap.mem_ker]
   simp only [← SmoothBundleForm.toContMDiffSectionEquiv_symm_apply, LinearEquiv.map_eq_zero_iff]
 
-/-- **Harmonic functions are locally constant**: on a compact oriented boundaryless Riemannian
+/-- *Harmonic functions are locally constant*: on a compact oriented boundaryless Riemannian
 manifold, a function is harmonic exactly when its differential vanishes. -/
 theorem mem_harmonicForms_zero_iff (o : Manifold.Orientation I M (Fin m)) (hl : 0 + l = m)
     (f : SmoothForm I M ℝ 0) :
@@ -413,8 +433,8 @@ theorem mem_harmonicForms_zero_iff (o : Manifold.Orientation I M (Fin m)) (hl : 
   rw [mem_harmonicForms, SmoothForm.hodgeLaplacian_eq_zero_iff_mextDeriv_eq_zero o hl
     (by simp [compactlySupportedForms_eq_top])]
 
-/-- A smooth function, read as a smooth section of `Λ⁰ T*M`, is harmonic exactly when the section
-is killed by the exterior derivative of sections. -/
+/-- A smooth function, read as a smooth section of $`\Lambda^0(T)\cdot M`, is harmonic exactly when
+the section is killed by the exterior derivative of sections. -/
 theorem ofContMDiffSection_mem_harmonicForms_zero_iff (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + l = m)
     (s : Cₛ^∞⟮I; E [⋀^Fin 0]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin 0]→L[ℝ] Trivial M ℝ x⟯) :
@@ -423,8 +443,8 @@ theorem ofContMDiffSection_mem_harmonicForms_zero_iff (o : Manifold.Orientation 
   rw [mem_harmonicForms_zero_iff, ← ofContMDiffSection_mextDerivSection, LinearMap.mem_ker]
   simp only [← SmoothBundleForm.toContMDiffSectionEquiv_symm_apply, LinearEquiv.map_eq_zero_iff]
 
-/-- A smooth top form, read as a smooth section of `Λᵐ T*M`, is harmonic exactly when the section
-is killed by the codifferential of sections: every top form is closed. -/
+/-- A smooth top form, read as a smooth section of $`\Lambda^m(T)\cdot M`, is harmonic exactly when
+the section is killed by the codifferential of sections: every top form is closed. -/
 theorem ofContMDiffSection_mem_harmonicForms_top_iff
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + 0 = m)
     (s : Cₛ^∞⟮I; E [⋀^Fin (k + 1)]→L[ℝ] ℝ,
@@ -446,15 +466,15 @@ theorem harmonicForms_le_closedForms (o : Manifold.Orientation I M (Fin m)) (hkl
   · exact (mem_harmonicForms_zero_iff o hkl α).1 hα
   · exact ((mem_harmonicForms_add_one_iff o hkl α).1 hα).1
 
-/-- On a compact oriented boundaryless Riemannian manifold, harmonic `(k + 1)`-forms are
+/-- On a compact oriented boundaryless Riemannian manifold, harmonic $`(k + 1)`-forms are
 coclosed. -/
 theorem codifferential_eq_zero_of_mem_harmonicForms (o : Manifold.Orientation I M (Fin m))
     (hkl : k + 1 + l = m) {α : SmoothForm I M ℝ (k + 1)} (hα : α ∈ harmonicForms o hkl) :
     SmoothForm.codifferential o hkl α = 0 :=
   ((mem_harmonicForms_add_one_iff o hkl α).1 hα).2
 
-/-- **A closed coexact form vanishes**: on a compact oriented boundaryless Riemannian manifold,
-closed and coexact forms meet only in `0`. -/
+/-- *A closed coexact form vanishes*: on a compact oriented boundaryless Riemannian manifold,
+closed and coexact forms meet only in $`0`. -/
 theorem disjoint_closedForms_coexactForms (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) : Disjoint (closedForms I M k) (coexactForms o hkl) := by
   rcases l with _ | l
@@ -471,8 +491,8 @@ theorem disjoint_closedForms_coexactForms (o : Manifold.Orientation I M (Fin m))
     ((mem_closedForms_iff_mextDerivₗ_eq_zero I _).1 hφ) β
     (.inr (by simp [compactlySupportedForms_eq_top]))
 
-/-- **A coclosed exact form vanishes**: on a compact oriented boundaryless Riemannian manifold,
-an exact `(k + 1)`-form `φ` with `d*φ = 0` is zero. -/
+/-- *A coclosed exact form vanishes*: on a compact oriented boundaryless Riemannian manifold,
+an exact $`(k + 1)`-form {lean}`φ` with $`d\cdot\varphi = 0` is zero. -/
 theorem eq_zero_of_mem_exactForms_of_codifferential_eq_zero
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + l = m) {φ : SmoothForm I M ℝ (k + 1)}
     (hφ : φ ∈ exactForms I M (k + 1)) (hφ' : SmoothForm.codifferential o hkl φ = 0) : φ = 0 := by
@@ -485,8 +505,8 @@ theorem eq_zero_of_mem_exactForms_of_codifferential_eq_zero
   exact SmoothForm.integralTopForm_inner_mextDeriv_eq_zero_of_codifferential_eq_zero o hkl α hφ'
     (.inl (by simp [compactlySupportedForms_eq_top]))
 
-/-- **A harmonic exact form vanishes**: on a compact oriented boundaryless Riemannian manifold,
-harmonic and exact forms meet only in `0`. -/
+/-- *A harmonic exact form vanishes*: on a compact oriented boundaryless Riemannian manifold,
+harmonic and exact forms meet only in $`0`. -/
 theorem disjoint_harmonicForms_exactForms (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) : Disjoint (harmonicForms o hkl) (exactForms I M k) := by
   rcases k with _ | k
@@ -495,18 +515,20 @@ theorem disjoint_harmonicForms_exactForms (o : Manifold.Orientation I M (Fin m))
   exact fun φ hφ hφ' ↦ eq_zero_of_mem_exactForms_of_codifferential_eq_zero o hkl hφ'
     (codifferential_eq_zero_of_mem_harmonicForms o hkl hφ)
 
-/-- **The Hodge summands are independent**: on a compact oriented boundaryless Riemannian
-manifold, the sum of the harmonic and exact forms meets the coexact forms only in `0`. Together
-with `TauCeti.disjoint_harmonicForms_exactForms` this makes the sum `ℋ ⊔ B ⊔ B*` direct. -/
+/-- *The Hodge summands are independent*: on a compact oriented boundaryless Riemannian manifold,
+the sum of the harmonic and exact forms meets the coexact forms only in $`0`. Together with
+{name}`TauCeti.disjoint_harmonicForms_exactForms` this makes the sum
+$`\mathcal{H} \sqcup B \sqcup B^*` direct. -/
 theorem disjoint_harmonicForms_sup_exactForms_coexactForms
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + l = m) :
     Disjoint (harmonicForms o hkl ⊔ exactForms I M k) (coexactForms o hkl) :=
   (disjoint_closedForms_coexactForms o hkl).mono_left
     (sup_le (harmonicForms_le_closedForms o hkl) (exactForms_le_closedForms I k))
 
-/-- **The closed part of the Hodge sum**: on a compact oriented boundaryless Riemannian manifold,
-the closed forms in `ℋ ⊔ B ⊔ B*` are exactly `ℋ ⊔ B`. Thus once every form lies in `ℋ ⊔ B ⊔ B*`,
-every closed form is a harmonic form plus an exact form. -/
+/-- *The closed part of the Hodge sum*: on a compact oriented boundaryless Riemannian manifold, the
+closed forms in $`\mathcal{H} \sqcup B \sqcup B^*` are exactly $`\mathcal{H} \sqcup B`. Thus once
+every form lies in $`\mathcal{H} \sqcup B \sqcup B^*`, every closed form is a harmonic form plus an
+exact form. -/
 theorem closedForms_inf_sup_coexactForms (o : Manifold.Orientation I M (Fin m))
     (hkl : k + l = m) :
     closedForms I M k ⊓ (harmonicForms o hkl ⊔ exactForms I M k ⊔ coexactForms o hkl) =
@@ -531,7 +553,7 @@ theorem harmonicForms.toDeRhamCohomology_apply (o : Manifold.Orientation I M (Fi
       deRhamCohomology.mk I k ⟨α.val, harmonicForms_le_closedForms o hkl α.property⟩ :=
   (rfl)
 
-/-- **Harmonic representatives are unique**: on a compact oriented boundaryless Riemannian
+/-- *Harmonic representatives are unique*: on a compact oriented boundaryless Riemannian
 manifold, a harmonic form whose de Rham class vanishes is zero, so the de Rham class map on
 harmonic forms is injective. -/
 theorem harmonicForms.toDeRhamCohomology_injective (o : Manifold.Orientation I M (Fin m))
@@ -546,14 +568,14 @@ theorem harmonicForms.toDeRhamCohomology_injective (o : Manifold.Orientation I M
 /-! ### The Hodge theorem in degree zero -/
 
 /-- On a compact oriented boundaryless Riemannian manifold, the harmonic functions are exactly the
-closed `0`-forms. -/
+closed $`0`-forms. -/
 @[simp]
 theorem harmonicForms_zero_eq_closedForms (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + l = m) : harmonicForms o hl = closedForms I M 0 := by
   ext f
   rw [mem_harmonicForms_zero_iff, mem_closedForms_iff_mextDerivₗ_eq_zero]
 
-/-- **The Hodge theorem in degree zero**: on a compact oriented boundaryless Riemannian manifold,
+/-- *The Hodge theorem in degree zero*: on a compact oriented boundaryless Riemannian manifold,
 every degree-zero de Rham class has exactly one harmonic representative. -/
 theorem harmonicForms.toDeRhamCohomology_bijective_zero (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + l = m) : Function.Bijective (harmonicForms.toDeRhamCohomology o hl) := by
@@ -562,7 +584,7 @@ theorem harmonicForms.toDeRhamCohomology_bijective_zero (o : Manifold.Orientatio
   exact ⟨⟨φ.val, (harmonicForms_zero_eq_closedForms o hl).ge φ.property⟩,
     harmonicForms.toDeRhamCohomology_apply o hl _⟩
 
-/-- **Harmonic functions are the locally constant functions**: on a compact oriented boundaryless
+/-- *Harmonic functions are the locally constant functions*: on a compact oriented boundaryless
 Riemannian manifold, the harmonic functions form the space of locally constant real functions. -/
 def harmonicFormsZeroEquiv (o : Manifold.Orientation I M (Fin m)) (hl : 0 + l = m) :
     harmonicForms o hl ≃ₗ[ℝ] LocallyConstant M ℝ :=
@@ -575,7 +597,7 @@ theorem harmonicFormsZeroEquiv_apply (o : Manifold.Orientation I M (Fin m)) (hl 
   rw [harmonicFormsZeroEquiv, LinearEquiv.trans_apply, closedFormsZeroEquiv_apply,
     LinearEquiv.coe_ofEq_apply]
 
-/-- The harmonic function of a locally constant function is its `0`-form. -/
+/-- The harmonic function of a locally constant function is its $`0`-form. -/
 @[simp]
 theorem coe_harmonicFormsZeroEquiv_symm_apply (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + l = m) (f : LocallyConstant M ℝ) :
@@ -585,14 +607,14 @@ theorem coe_harmonicFormsZeroEquiv_symm_apply (o : Manifold.Orientation I M (Fin
 
 /-! ### The Hodge theorem in the top degree -/
 
-/-- **Harmonic top forms**: on a compact oriented boundaryless Riemannian manifold of dimension
-`m`, the Hodge star identifies the harmonic `m`-forms with the locally constant real functions;
-the inverse sends `f` to `f vol`. -/
+/-- *Harmonic top forms*: on a compact oriented boundaryless Riemannian manifold of dimension
+{lean}`m`, the Hodge star identifies the harmonic {lean}`m`-forms with the locally constant real
+functions; the inverse sends $`f` to $`f \operatorname{vol}`. -/
 def harmonicFormsTopEquiv (o : Manifold.Orientation I M (Fin m)) (hm : m + 0 = m) :
     harmonicForms o hm ≃ₗ[ℝ] LocallyConstant M ℝ :=
   harmonicForms.hodgeStar o hm (Nat.zero_add m) ≪≫ₗ harmonicFormsZeroEquiv o (Nat.zero_add m)
 
-/-- The locally constant function of a harmonic top form `α` is `⋆α`. -/
+/-- The locally constant function of a harmonic top form {lean}`α` is $`\star\alpha`. -/
 @[simp]
 theorem harmonicFormsTopEquiv_apply (o : Manifold.Orientation I M (Fin m)) (hm : m + 0 = m)
     (α : harmonicForms o hm) (x : M) :
@@ -600,7 +622,7 @@ theorem harmonicFormsTopEquiv_apply (o : Manifold.Orientation I M (Fin m)) (hm :
   rw [harmonicFormsTopEquiv, LinearEquiv.trans_apply, harmonicFormsZeroEquiv_apply,
     harmonicForms.coe_hodgeStar_apply]
 
-/-- The harmonic top form of a locally constant function `f` is `f vol`. -/
+/-- The harmonic top form of a locally constant function {lean}`f` is $`f \operatorname{vol}`. -/
 @[simp]
 theorem coe_harmonicFormsTopEquiv_symm_apply (o : Manifold.Orientation I M (Fin m))
     (hm : m + 0 = m) (f : LocallyConstant M ℝ) :
@@ -610,9 +632,9 @@ theorem coe_harmonicFormsTopEquiv_symm_apply (o : Manifold.Orientation I M (Fin 
     SmoothForm.coe_hodgeStar, coe_harmonicFormsZeroEquiv_symm_apply,
     RoughForm.hodgeStar_ofFunction]
 
-/-- **Harmonic top forms are the locally constant multiples of the volume form**: on a compact
-oriented boundaryless Riemannian manifold of dimension `m`, an `m`-form is harmonic exactly when it
-is `f vol` for a locally constant function `f`. -/
+/-- *Harmonic top forms are the locally constant multiples of the volume form*: on a compact
+oriented boundaryless Riemannian manifold of dimension {lean}`m`, an {lean}`m`-form is harmonic
+exactly when it is $`f \operatorname{vol}` for a locally constant function $`f`. -/
 theorem mem_harmonicForms_top_iff (o : Manifold.Orientation I M (Fin m)) (hm : m + 0 = m)
     (α : SmoothForm I M ℝ m) :
     α ∈ harmonicForms o hm ↔
@@ -622,8 +644,8 @@ theorem mem_harmonicForms_top_iff (o : Manifold.Orientation I M (Fin m)) (hm : m
   · rw [← coe_harmonicFormsTopEquiv_symm_apply o hm f] at hf
     exact (Subtype.ext hf : α = _) ▸ ((harmonicFormsTopEquiv o hm).symm f).property
 
-/-- **Harmonic top forms on a preconnected manifold**: on a compact preconnected oriented
-boundaryless Riemannian manifold of dimension `m`, an `m`-form is harmonic exactly when it is a
+/-- *Harmonic top forms on a preconnected manifold*: on a compact preconnected oriented boundaryless
+Riemannian manifold of dimension {lean}`m`, an {lean}`m`-form is harmonic exactly when it is a
 constant multiple of the volume form. -/
 theorem mem_harmonicForms_top_iff_of_preconnectedSpace [PreconnectedSpace M]
     (o : Manifold.Orientation I M (Fin m)) (hm : m + 0 = m) (α : SmoothForm I M ℝ m) :
@@ -634,8 +656,8 @@ theorem mem_harmonicForms_top_iff_of_preconnectedSpace [PreconnectedSpace M]
   exact ⟨c, hf⟩
 
 open compactlySupportedDeRhamCohomology in
-/-- **The Hodge theorem in the top degree**: on a compact oriented boundaryless Riemannian
-manifold of dimension `m`, every de Rham class of degree `m` has exactly one harmonic
+/-- *The Hodge theorem in the top degree*: on a compact oriented boundaryless Riemannian
+manifold of dimension {lean}`m`, every de Rham class of degree {lean}`m` has exactly one harmonic
 representative. -/
 theorem harmonicForms.toDeRhamCohomology_bijective_top (o : Manifold.Orientation I M (Fin m))
     (hm : m + 0 = m) : Function.Bijective (harmonicForms.toDeRhamCohomology o hm) := by
@@ -685,8 +707,9 @@ theorem harmonicForms.toDeRhamCohomology_bijective_top (o : Manifold.Orientation
   obtain ⟨c, rfl⟩ := (compactlySupportedDeRhamCohomology.toDeRhamCohomology_bijective I m).2 c
   exact LinearMap.mem_range.1 (Submodule.mem_comap.1 (hK.ge Submodule.mem_top))
 
-/-- **Harmonic top forms on a connected manifold form a line**: on a compact connected oriented
-boundaryless Riemannian manifold of dimension `m`, the harmonic `m`-forms are one-dimensional. -/
+/-- *Harmonic top forms on a connected manifold form a line*: on a compact connected oriented
+boundaryless Riemannian manifold of dimension {lean}`m`, the harmonic {lean}`m`-forms are
+one-dimensional. -/
 theorem finrank_harmonicForms_top [ConnectedSpace M] (o : Manifold.Orientation I M (Fin m))
     (hm : m + 0 = m) : Module.finrank ℝ (harmonicForms o hm) = 1 :=
   ((harmonicFormsTopEquiv o hm).trans (deRhamCohomologyZeroEquiv I M).symm).finrank_eq.trans

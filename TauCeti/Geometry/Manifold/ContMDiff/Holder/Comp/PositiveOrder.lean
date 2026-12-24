@@ -9,20 +9,24 @@ public import TauCeti.Geometry.Manifold.ContMDiff.Holder
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.Analysis.Holder.FaaDiBruno
 import TauCeti.Geometry.Manifold.ContMDiff.Holder.Comp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composition of `C^{k,α}` maps between manifolds
+# Composition of $`C^{k,\alpha}` maps between manifolds
 
-For `1 ≤ k` and `α ≤ 1`, if `f` is `C^{k,α}` at `x` and `g` is `C^{k,α}` at `f x`, then `g ∘ f` is
-`C^{k,α}` at `x` (`TauCeti.ContMDiffHolderAt.comp`). In the preferred charts at `x`, `f x` and
-`g (f x)` the representative of `g ∘ f` is the composite of the representatives of `g` and `f` on a
+For $`1 \le k` and $`\alpha \le 1`, if $`f` is $`C^{k,\alpha}` at $`x` and $`g` is $`C^{k,\alpha}`
+at $`f(x)`, then $`g \circ f` is $`C^{k,\alpha}` at $`x`
+({forward}`TauCeti.ContMDiffHolderAt.comp`). In the preferred charts at $`x`, $`f(x)` and $`g(f(x))`
+the representative of $`g \circ f` is the composite of the representatives of $`g` and $`f` on a
 small relative ball, which is convex; the Euclidean Hölder chain rule
-`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp_of_convex` then bounds the `k`th derivative
-of the composite near the base point. Boundary and corners are allowed.
+{name}`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp_of_convex` then bounds the $`k`th
+derivative of the composite near the base point. Boundary and corners are allowed.
 
-For `α ≤ 1` at any order `k`, pre- and postcomposition with `C^{k+1}` maps preserve
-`C^{k,α}` regularity (`ContMDiffAt.comp_contMDiffHolderAt`,
-`TauCeti.ContMDiffHolderAt.comp_contMDiffAt`). The order-zero case uses the order-zero
+For $`\alpha \le 1` at any order $`k`, pre- and postcomposition with $`C^{k+1}` maps preserve
+$`C^{k,\alpha}` regularity ({forward}`ContMDiffAt.comp_contMDiffHolderAt`,
+{forward}`TauCeti.ContMDiffHolderAt.comp_contMDiffAt`). The order-zero case uses the order-zero
 composition lemmas.
 -/
 
@@ -41,8 +45,9 @@ variable {E E' E'' H H' H'' M N P : Type*} [NormedAddCommGroup E] [NormedSpace �
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
   {k : ℕ} {α : ℝ≥0} {f : M → N} {g : N → P} {x : M}
 
-/-- **Composition of `C^{k,α}` maps.** For `1 ≤ k` and `α ≤ 1`, if `f` is `C^{k,α}` at `x` and
-`g` is `C^{k,α}` at `f x`, then `g ∘ f` is `C^{k,α}` at `x`. -/
+/-- *Composition of $`C^{k,\alpha}` maps.* For $`1 \le k` and $`\alpha \le 1`, if {lean}`f` is
+$`C^{k,\alpha}` at {lean}`x` and {lean}`g` is $`C^{k,\alpha}` at {lean}`f x`, then $`g \circ f` is
+$`C^{k,\alpha}` at {lean}`x`. -/
 theorem ContMDiffHolderAt.comp (hk : 1 ≤ k) (hα : α ≤ 1)
     (hg : ContMDiffHolderAt J K k α g (f x)) (hf : ContMDiffHolderAt I J k α f x) :
     ContMDiffHolderAt I K k α (g ∘ f) x := by
@@ -96,14 +101,15 @@ theorem ContMDiffHolderAt.comp (hk : 1 ≤ k) (hα : α ≤ 1)
   · exact (holderOnWith_iteratedFDerivWithin_inter_ball_of_le (min_le_left _ _) hGF
       (hL.mono hWρ)).congr fun a ha ↦ (iteratedFDerivWithin_congr (heq.mono hWU) ha _).symm
 
-/-- **Composition of `C^{k,α}` maps.** For `1 ≤ k` and `α ≤ 1`, the composite of two `C^{k,α}`
-maps is `C^{k,α}`. -/
+/-- *Composition of $`C^{k,\alpha}` maps.* For $`1 \le k` and $`\alpha \le 1`, the composite of two
+$`C^{k,\alpha}` maps is $`C^{k,\alpha}`. -/
 theorem ContMDiffHolder.comp (hk : 1 ≤ k) (hα : α ≤ 1) (hg : ContMDiffHolder J K k α g)
     (hf : ContMDiffHolder I J k α f) : ContMDiffHolder I K k α (g ∘ f) :=
   contMDiffHolder_iff.2 fun x ↦
     (contMDiffHolder_iff.1 hg (f x)).comp hk hα (contMDiffHolder_iff.1 hf x)
 
-/-- Postcomposition with a `C^{k+1}` map preserves `C^{k,α}` at a point for `α ≤ 1`. -/
+/-- Postcomposition with a $`C^{k+1}` map preserves $`C^{k,\alpha}` at a point for $`\alpha \le 1`.
+-/
 theorem _root_.ContMDiffAt.comp_contMDiffHolderAt (hα : α ≤ 1)
     (hg : ContMDiffAt J K (k + 1 : ℕ) g (f x)) (hf : ContMDiffHolderAt I J k α f x) :
     ContMDiffHolderAt I K k α (g ∘ f) x := by
@@ -112,7 +118,8 @@ theorem _root_.ContMDiffAt.comp_contMDiffHolderAt (hα : α ≤ 1)
     exact ContMDiffHolderAt.comp_of_order_zero_of_contMDiffAt_left hg hf
   · exact (hg.contMDiffHolderAt_one.of_exponent_le hα).comp hk hα hf
 
-/-- Precomposition with a `C^{k+1}` map preserves `C^{k,α}` at a point for `α ≤ 1`. -/
+/-- Precomposition with a $`C^{k+1}` map preserves $`C^{k,\alpha}` at a point for $`\alpha \le 1`.
+-/
 theorem ContMDiffHolderAt.comp_contMDiffAt (hα : α ≤ 1)
     (hg : ContMDiffHolderAt J K k α g (f x)) (hf : ContMDiffAt I J (k + 1 : ℕ) f x) :
     ContMDiffHolderAt I K k α (g ∘ f) x := by
@@ -121,14 +128,14 @@ theorem ContMDiffHolderAt.comp_contMDiffAt (hα : α ≤ 1)
     exact hg.comp_of_order_zero_of_contMDiffAt_right hf
   · exact hg.comp hk hα (hf.contMDiffHolderAt_one.of_exponent_le hα)
 
-/-- Postcomposition with a `C^{k+1}` map preserves `C^{k,α}` for `α ≤ 1`. -/
+/-- Postcomposition with a $`C^{k+1}` map preserves $`C^{k,\alpha}` for $`\alpha \le 1`. -/
 theorem _root_.ContMDiff.comp_contMDiffHolder (hα : α ≤ 1)
     (hg : ContMDiff J K (k + 1 : ℕ) g) (hf : ContMDiffHolder I J k α f) :
     ContMDiffHolder I K k α (g ∘ f) :=
   contMDiffHolder_iff.2 fun x ↦
     (hg (f x)).comp_contMDiffHolderAt hα (contMDiffHolder_iff.1 hf x)
 
-/-- Precomposition with a `C^{k+1}` map preserves `C^{k,α}` for `α ≤ 1`. -/
+/-- Precomposition with a $`C^{k+1}` map preserves $`C^{k,\alpha}` for $`\alpha \le 1`. -/
 theorem ContMDiffHolder.comp_contMDiff (hα : α ≤ 1)
     (hg : ContMDiffHolder J K k α g) (hf : ContMDiff I J (k + 1 : ℕ) f) :
     ContMDiffHolder I K k α (g ∘ f) :=

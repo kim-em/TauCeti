@@ -10,21 +10,28 @@ public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import TauCeti.MeasureTheory.Measure.ContentOfOpens
 import TauCeti.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass measure of a current
 
-`Current.massMeasure` uses `contentOfOpens` to extend `Current.localMass` from open sets
-to a Radon measure for locally finite mass currents. Its total mass is then `Current.mass`.
-For currents without locally finite mass it is zero. `Current.massMeasure_le_of_enorm_apply_le`
-compares it with outer regular measures satisfying an integral bound on evaluations.
-The reverse bound need not hold for a discontinuous fibre metric: lowering the comass at a
-single point does not relax the unit comass constraint on continuous forms there if the
-comass off that point already imposes a stricter bound.
+{forward (full := TauCeti.Current.massMeasure)}`Current.massMeasure` uses
+{name (full := TauCeti.contentOfOpens)}`contentOfOpens` to extend
+{name (full := TauCeti.Current.localMass)}`Current.localMass` from open sets to a Radon measure for
+locally finite mass currents. Its total mass is then
+{name (full := TauCeti.Current.mass)}`Current.mass`. For currents without locally finite mass it is
+zero.
+{forward (full := TauCeti.Current.massMeasure_le_of_enorm_apply_le)}`Current.massMeasure_le_of_enorm_apply_le`
+compares it with outer regular measures satisfying an integral bound on evaluations. The reverse
+bound need not hold for a discontinuous fibre metric: lowering the comass at a single point does not
+relax the unit comass constraint on continuous forms there if the comass off that point already
+imposes a stricter bound.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.5 and §4.1.7 (the variation measure of a current).
+* H. Federer, _Geometric Measure Theory_, §4.1.5 and §4.1.7 (the variation measure of a current).
 -/
 
 public noncomputable section
@@ -39,8 +46,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [T2Space M] {k : ℕ}
 
-/-- Implementation content on the subtype of `⊤ : Opens M`; its pushforward defines
-`massMeasure` on the manifold. -/
+/-- Implementation content on the subtype of {lean}`⊤ : Opens M`; its pushforward defines
+{forward}`massMeasure` on the manifold. -/
 private def massContent (T : Current I M k) (hT : T.HasLocallyFiniteMass) : Content (⊤ : Opens M) :=
   contentOfOpens (m := fun U ↦ T.localMass U)
     (fun _ _ h ↦ localMass_mono h)
@@ -52,8 +59,8 @@ private def massContent (T : Current I M k) (hT : T.HasLocallyFiniteMass) : Cont
       exact ⟨⟨V, hV⟩, hKV, hfin⟩
 
 variable [MeasurableSpace M] [BorelSpace M]
-/-- The Borel mass measure of `T`, obtained from its variational mass on open sets by
-`contentOfOpens` when `T` has locally finite mass, and zero otherwise. -/
+/-- The Borel mass measure of {lean}`T`, obtained from its variational mass on open sets by
+{name}`contentOfOpens` when {lean}`T` has locally finite mass, and zero otherwise. -/
 def massMeasure (T : Current I M k) : Measure M :=
   open scoped Classical in
   if hT : T.HasLocallyFiniteMass then
@@ -61,7 +68,7 @@ def massMeasure (T : Current I M k) : Measure M :=
     (massContent T hT).measure.map (Homeomorph.Set.univ M)
   else 0
 
-/-- The mass measure is zero by convention when `T` does not have locally finite mass. -/
+/-- The mass measure is zero by convention when {lean}`T` does not have locally finite mass. -/
 @[simp] theorem massMeasure_of_not_hasLocallyFiniteMass {T : Current I M k}
     (hT : ¬T.HasLocallyFiniteMass) : T.massMeasure = 0 := by
   rw [massMeasure, dite_eq_right hT]
@@ -126,7 +133,7 @@ theorem eq_massMeasure_of_isOpen (T : Current I M k) (hT : T.HasLocallyFiniteMas
 variable {T S : Current I M k}
 
 /-- An outer regular measure whose comass integral bounds every evaluation dominates
-`Current.massMeasure`. -/
+{name}`Current.massMeasure`. -/
 theorem massMeasure_le_of_enorm_apply_le (T : Current I M k) (ν : Measure M) [ν.OuterRegular]
     (h : ∀ s : TestForm I M k, ‖T s‖ₑ ≤ ∫⁻ x, ‖TestForm.formEquiv s x‖ₑ ∂ν) :
     T.massMeasure ≤ ν := by

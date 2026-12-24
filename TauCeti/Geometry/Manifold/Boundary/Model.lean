@@ -34,8 +34,9 @@ functional that is positive off the hyperplane near a boundary point within the 
 positive multiple of the boundary coordinate. Multiplication by a positive scalar is a
 diffeomorphism of the half-space model, {forward}`TauCeti.EuclideanHalfSpace.smulDiffeomorph`. The
 model is not boundaryless ({forward}`TauCeti.not_boundaryless_modelWithCornersEuclideanHalfSpace`),
-so results stated for boundaryless models, such as the transport `TauCeti.BoundarylessModel` to the
-model vector space, do not apply to it. The half-space is Hausdorff
+so results stated for boundaryless models, such as the transport
+{name (scope := "TauCeti.Geometry.Manifold.ModelTransport.Boundaryless")}`TauCeti.BoundarylessModel`
+to the model vector space, do not apply to it. The half-space is Hausdorff
 ({forward}`EuclideanHalfSpace.instT2Space`), and in positive dimension it has no isolated points
 ({forward}`EuclideanHalfSpace.instPerfectSpace`).
 -/
@@ -72,10 +73,11 @@ theorem euclideanHalfSpaceBoundaryNormalEquiv_apply_succ (n : ℕ)
     euclideanHalfSpaceBoundaryNormalEquiv n (x, r) i.succ = x i := by
   simp [euclideanHalfSpaceBoundaryNormalEquiv]
 
-/-- The continuous linear equivalence `(t, v) ↦ (t, v ∘ Fin.cast hk.symm)` of
-{lean}`ℝ × (Fin k → ℝ)` with $`\mathbb{R}^{n+1}`, for $`k = n`: the scalar $`t` is the normal
-coordinate in slot $`0`, and $`v`, reindexed along $`k = n` by {name}`LinearEquiv.funCongrLeft`,
-gives the coordinates in slots $`1, \ldots, n`. It is the boundary-normal identification
+/-- The continuous linear equivalence
+{lean}`fun ((t, v) : ℝ × (Fin k → ℝ)) => (t, v ∘ Fin.cast hk.symm)` of {lean}`ℝ × (Fin k → ℝ)` with
+$`\mathbb{R}^{n+1}`, for $`k = n`: the scalar $`t` is the normal coordinate in slot $`0`, and $`v`,
+reindexed along $`k = n` by {name}`LinearEquiv.funCongrLeft`, gives the coordinates in slots
+$`1, \ldots, n`. It is the boundary-normal identification
 {lean}`TauCeti.euclideanHalfSpaceBoundaryNormalEquiv n` after this reindexing. -/
 noncomputable def euclideanFinConsEquiv {k n : ℕ} (hk : k = n) :
     (ℝ × (Fin k → ℝ)) ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
@@ -272,7 +274,8 @@ theorem euclideanSpace_equiv_symm_finCons_zero (n : ℕ) (y : Fin n → ℝ) :
     simp [euclideanHalfSpaceBoundaryParam_apply_zero, euclideanHalfSpaceBoundaryParam_apply_succ]
 
 /-- The preimage of {lean}`range (𝓡∂ (n + 1))` under
-{lean}`(EuclideanSpace.equiv (Fin (n + 1)) ℝ).symm` is the coordinate half-space `{x | 0 ≤ x 0}`. -/
+{lean}`(EuclideanSpace.equiv (Fin (n + 1)) ℝ).symm` is the coordinate half-space
+{lean}`{x : Fin (n + 1) → ℝ | 0 ≤ x 0}`. -/
 theorem preimage_euclideanSpace_equiv_symm_range_modelWithCornersEuclideanHalfSpace (n : ℕ) :
     (EuclideanSpace.equiv (Fin (n + 1)) ℝ).symm ⁻¹' range (𝓡∂ (n + 1)) =
       {x : Fin (n + 1) → ℝ | 0 ≤ x 0} := by
@@ -288,8 +291,9 @@ theorem modelWithCornersEuclideanHalfSpace_mem_frontier_range_iff {n : ℕ}
   exact eq_comm
 
 /-- *The half-space model is not boundaryless.* The range of $`\mathcal{R}\partial n`, $`n \ne 0`,
-is the closed half-space `{y | 0 ≤ y 0}`, which misses the points with negative zeroth coordinate;
-for $`n = 1` it is the half-line $`[0, \infty)` of $`\mathbb{R}^1`. -/
+is the closed half-space {lean}`{y : EuclideanSpace ℝ (Fin n) | 0 ≤ y 0}`, which misses the points
+with negative zeroth coordinate; for $`n = 1` it is the half-line $`[0, \infty)` of $`\mathbb{R}^1`.
+-/
 theorem not_boundaryless_modelWithCornersEuclideanHalfSpace (n : ℕ) [NeZero n] :
     ¬(𝓡∂ n).Boundaryless := by
   intro h
@@ -475,9 +479,9 @@ namespace ContinuousLinearMap
 
 open Filter Topology in
 /-- A continuous linear functional on $`\mathbb{R}^k` which vanishes at a point {lean}`p` of the
-boundary hyperplane of the half-space `{y | y 0 ≥ 0}`, and which near {lean}`p` within the
-half-space is positive off the hyperplane, is a positive multiple of the boundary coordinate
-$`u \mapsto u 0`. -/
+boundary hyperplane of the half-space {lean}`{y : EuclideanSpace ℝ (Fin k) | y 0 ≥ 0}`, and which
+near {lean}`p` within the half-space is positive off the hyperplane, is a positive multiple of the
+boundary coordinate $`u \mapsto u 0`. -/
 theorem exists_pos_eq_mul_apply_zero_of_eventually_pos {k : ℕ} [NeZero k]
     (ν : EuclideanSpace ℝ (Fin k) →L[ℝ] ℝ) {p : EuclideanSpace ℝ (Fin k)} (hp : p 0 = 0)
     (hνp : ν p = 0) (hpos : ∀ᶠ u in 𝓝[{y | 0 ≤ y 0}] p, 0 < u 0 → 0 < ν u) :

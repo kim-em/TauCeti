@@ -8,29 +8,32 @@ module
 public import TauCeti.Geometry.Manifold.Complex.LeviForm
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Strong
 public import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudoconvexity in the strong Whitney topology
 
-Strong `q`-pseudoconvexity everywhere is open in the strong Whitney topology on real-valued
-`C^r` functions, for every `r ≥ 2`. More precisely,
-`TauCeti.exists_strongCkControl_isManifoldStronglyPseudoconvexAt` constructs a control of order
-exactly two whose ball preserves the positivity. The compact coordinate sets cover the manifold,
-and their tolerances may tend to zero at infinity. Thus the control can be supplied directly to
-approximation theorems formulated with strong Whitney balls.
+Strong $`q`-pseudoconvexity everywhere is open in the strong Whitney topology on real-valued $`C^r`
+functions, for every $`r \ge 2`. More precisely,
+{forward}`TauCeti.exists_strongCkControl_isManifoldStronglyPseudoconvexAt` constructs a control of
+order exactly two whose ball preserves the positivity. The compact coordinate sets cover the
+manifold, and their tolerances may tend to zero at infinity. Thus the control can be supplied
+directly to approximation theorems formulated with strong Whitney balls.
 
 The proof tests the second coordinate jet against the open set of bilinear forms positive on a
-complex subspace of codimension at most `q`. Compactness gives a uniform tolerance on each
+complex subspace of codimension at most $`q`. Compactness gives a uniform tolerance on each
 member of a locally finite compact chart cover; holomorphic chart invariance then transports the
-test back to the manifold. Strict plurisubharmonicity is the case `q = 0`.
-The same test and `TauCeti.isOpen_setOf_extChartAt_mem` give
-`TauCeti.isOpen_setOf_isManifoldStronglyPseudoconvexAt`, openness of the strongly
-`q`-pseudoconvex locus of a real `C²` function.
+test back to the manifold. Strict plurisubharmonicity is the case $`q = 0`.
+The same test and {name}`TauCeti.isOpen_setOf_extChartAt_mem` give
+{forward}`TauCeti.isOpen_setOf_isManifoldStronglyPseudoconvexAt`, openness of the strongly
+$`q`-pseudoconvex locus of a real $`C^2` function.
 
 ## References
 
-* R. Hain, *Notes on the Morse theory of complex manifolds*, Section 2.
-* M. Hirsch, *Differential Topology*, Chapter 2, Section 1 (strong Whitney topology).
+* R. Hain, _Notes on the Morse theory of complex manifolds_, Section 2.
+* M. Hirsch, _Differential Topology_, Chapter 2, Section 1 (strong Whitney topology).
 -/
 
 public section
@@ -49,10 +52,10 @@ variable {E : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
 local instance : IsManifold 𝓘(ℝ, E) r M :=
   IsManifold.restrictScalars ℝ (inferInstance : IsManifold 𝓘(ℂ, E) r M)
 
-/-- Strong `q`-pseudoconvexity at a point is detected by the second chart jet: there is an open
-set `V` of second-order jets such that, in every chart, the second jet of `g` at a point of the
-chart target lies in `V` exactly when `g` is strongly `q`-pseudoconvex at the corresponding
-point of the manifold. -/
+/-- Strong {lean}`q`-pseudoconvexity at a point is detected by the second chart jet: there is an
+open set $`V` of second-order jets such that, in every chart, the second jet of $`g` at a point of
+the chart target lies in $`V` exactly when $`g` is strongly {lean}`q`-pseudoconvex at the
+corresponding point of the manifold. -/
 theorem exists_isOpen_chartIteratedFDeriv_mem_iff_isManifoldStronglyPseudoconvexAt
     (hr : 2 ≤ r) (q : ℕ) :
     ∃ V : Set (E [×2]→L[ℝ] ℝ), IsOpen V ∧
@@ -94,7 +97,7 @@ theorem exists_isOpen_chartIteratedFDeriv_mem_iff_isManifoldStronglyPseudoconvex
         (IsManifold.chart_mem_maximalAtlas a) hx (g.contMDiff.of_le hr).contMDiffAt).symm
   exact ⟨V, hV, htest⟩
 
-/-- The strongly `q`-pseudoconvex locus of a `C²` function on a finite-dimensional complex
+/-- The strongly {lean}`q`-pseudoconvex locus of a $`C^2` function on a finite-dimensional complex
 manifold is open. -/
 theorem isOpen_setOf_isManifoldStronglyPseudoconvexAt [IsManifold 𝓘(ℂ, E) 2 M]
     (q : ℕ) {p : M → ℝ} (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 p) :
@@ -120,17 +123,18 @@ theorem isOpen_setOf_isManifoldStronglyPseudoconvexAt [IsManifold 𝓘(ℂ, E) 2
     ((isOpen_setOf_extChartAt_mem x hA).mem_nhds ⟨hxSource, (htestAt x hxSource).mpr hx⟩)
     (fun y ⟨hy, hjet⟩ ↦ (htestAt y hy).mp hjet)
 
-/-- The strictly plurisubharmonic locus of a `C²` function on a finite-dimensional complex
-manifold is open, by the strongly `0`-pseudoconvex case. -/
+/-- The strictly plurisubharmonic locus of a $`C^2` function on a finite-dimensional complex
+manifold is open, by the strongly $`0`-pseudoconvex case. -/
 theorem isOpen_setOf_isManifoldStrictlyPlurisubharmonicAt [IsManifold 𝓘(ℂ, E) 2 M]
     {p : M → ℝ} (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 p) :
     IsOpen {x | IsManifoldStrictlyPlurisubharmonicAt E p x} := by
   simpa only [isManifoldStronglyPseudoconvexAt_zero_iff] using
     isOpen_setOf_isManifoldStronglyPseudoconvexAt 0 hp
 
-/-- A globally strongly `q`-pseudoconvex `C^r` function, `r ≥ 2`, has a strong Whitney ball of
-order exactly two consisting of globally strongly `q`-pseudoconvex functions. The control uses a
-locally finite compact chart cover and separate positive tolerances on its members. -/
+/-- A globally strongly {lean}`q`-pseudoconvex $`C^r` function, $`r \ge 2`, has a strong Whitney
+ball of order exactly two consisting of globally strongly {lean}`q`-pseudoconvex functions. The
+control uses a locally finite compact chart cover and separate positive tolerances on its members.
+-/
 theorem exists_strongCkControl_isManifoldStronglyPseudoconvexAt [T2Space M]
     [SigmaCompactSpace M] (hr : 2 ≤ r) (q : ℕ)
     (f : C^r⟮𝓘(ℝ, E), M; 𝓘(ℝ), ℝ⟯)
@@ -166,7 +170,7 @@ theorem exists_strongCkControl_isManifoldStronglyPseudoconvexAt [T2Space M]
   rw [← hx]
   exact (htest g (a i) z).mp (hmem hz)
 
-/-- Everywhere strong `q`-pseudoconvexity is open in the strong Whitney topology, with no
+/-- Everywhere strong {lean}`q`-pseudoconvexity is open in the strong Whitney topology, with no
 uniform positivity bound at infinity. -/
 theorem isOpen_setOf_forall_isManifoldStronglyPseudoconvexAt [T2Space M]
     [SigmaCompactSpace M] (hr : 2 ≤ r) (q : ℕ) :

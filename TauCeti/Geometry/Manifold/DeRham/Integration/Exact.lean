@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of pullbacks of forms that are exact near the image
 
-Let `M` be a compact oriented boundaryless manifold of dimension `n` and `f : M → N` a smooth map.
-Stokes' theorem on `M` says that an exact top form integrates to zero
-(`TauCeti.integralTopForm_eq_zero_of_mem_exactForms`), and pullback preserves exactness. So
+Let $`M` be a compact oriented boundaryless manifold of dimension $`n` and $`f : M \to N` a smooth
+map. Stokes' theorem on $`M` says that an exact top form integrates to zero
+({name}`TauCeti.integralTopForm_eq_zero_of_mem_exactForms`), and pullback preserves exactness. So
 
 `∫_M f^*φ = 0`
 
-for every exact `n`-form `φ` on `N` (`TauCeti.integralTopForm_mpullback_eq_zero_of_mem_exactForms`).
-Only the restriction of `φ` to a neighbourhood of the image matters: if `f` maps `M` into an open
-subset `U` of `N` on which `φ` is exact, that is, if the restriction `φ|_U` is the exterior
-derivative of a smooth form on `U`, then again `∫_M f^*φ = 0`
-(`TauCeti.integralTopForm_mpullback_eq_zero_of_range_subset`). The primitive on `U` need not
-extend to `N`. For a closed form `φ`, this applies whenever the de Rham cohomology of `U` vanishes
-in the degree of `φ`
-(`TauCeti.integralTopForm_mpullback_eq_zero_of_subsingleton_deRhamCohomology`), for instance when
-`U` is smoothly contractible
+for every exact $`n`-form $`\varphi` on $`N`
+({forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_mem_exactForms`). Only the restriction of
+$`\varphi` to a neighbourhood of the image matters: if $`f` maps $`M` into an open subset $`U` of
+$`N` on which $`\varphi` is exact, that is, if the restriction $`\varphi|_U` is the exterior
+derivative of a smooth form on $`U`, then again `∫_M f^*φ = 0`
+({forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_range_subset`). The primitive on $`U` need
+not extend to $`N`. For a closed form $`\varphi`, this applies whenever the de Rham cohomology of
+$`U` vanishes in the degree of $`\varphi`
+({forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_subsingleton_deRhamCohomology`), for
+instance when $`U` is smoothly contractible
 (`TauCeti.subsingleton_deRhamCohomology_of_contraction`).
 
 This is how the symplectic area of a closed curve lying in a region where the symplectic form is
@@ -33,17 +37,17 @@ exact is seen to vanish.
 
 ## Main results
 
-* `TauCeti.integralTopForm_mpullback_eq_zero_of_mem_exactForms`: a closed manifold pulls an exact
-  top form back to a form of integral zero.
-* `TauCeti.integralTopForm_mpullback_eq_zero_of_range_subset`: the same when the form is only exact
-  on an open set containing the image.
-* `TauCeti.integralTopForm_mpullback_eq_zero_of_subsingleton_deRhamCohomology`: the same for a
-  closed form and an open set containing the image whose de Rham cohomology vanishes in the
+* {forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_mem_exactForms`: a closed manifold pulls an
+  exact top form back to a form of integral zero.
+* {forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_range_subset`: the same when the form is
+  only exact on an open set containing the image.
+* {forward}`TauCeti.integralTopForm_mpullback_eq_zero_of_subsingleton_deRhamCohomology`: the same
+  for a closed form and an open set containing the image whose de Rham cohomology vanishes in the
   degree of the form.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 16 (Stokes' theorem) and Chapter 17 (de Rham cohomology).
 -/
 
@@ -63,8 +67,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {I' : ModelWithCorners ℝ E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I' ∞ N] {n : ℕ}
 
-/-- **Stokes' theorem for pullbacks of exact forms.** A smooth map from a compact oriented
-boundaryless `n`-manifold pulls every exact `n`-form back to a form of integral zero:
+/-- *Stokes' theorem for pullbacks of exact forms.* A smooth map from a compact oriented
+boundaryless {lean}`n`-manifold pulls every exact {lean}`n`-form back to a form of integral zero:
 `∫_M f^*φ = 0`. -/
 theorem integralTopForm_mpullback_eq_zero_of_mem_exactForms
     (o : Manifold.Orientation I M (Fin n)) {f : M → N} (hf : ContMDiff I I' ∞ f)
@@ -74,10 +78,10 @@ theorem integralTopForm_mpullback_eq_zero_of_mem_exactForms
   rw [closedForms.coe_mpullback] at h
   simpa using integralTopForm_eq_zero_of_mem_exactForms o h
 
-/-- **Stokes' theorem for forms that are exact near the image.** Let `f` map a compact oriented
-boundaryless `n`-manifold `M` into an open subset `U` of `N`, and let the restriction of the
-`n`-form `φ` to `U` be exact. Then `∫_M f^*φ = 0`. The primitive of `φ` on `U` need not extend to
-`N`. -/
+/-- *Stokes' theorem for forms that are exact near the image.* Let {lean}`f` map a compact oriented
+boundaryless {lean}`n`-manifold {lean}`M` into an open subset {lean}`U` of {lean}`N`, and let the
+restriction of the {lean}`n`-form {lean}`φ` to {lean}`U` be exact. Then `∫_M f^*φ = 0`. The
+primitive of {lean}`φ` on {lean}`U` need not extend to {lean}`N`. -/
 theorem integralTopForm_mpullback_eq_zero_of_range_subset
     (o : Manifold.Orientation I M (Fin n)) {f : M → N} (hf : ContMDiff I I' ∞ f) (U : Opens N)
     (hfU : Set.range f ⊆ U) {φ : SmoothForm I' N ℝ n}
@@ -92,10 +96,10 @@ theorem integralTopForm_mpullback_eq_zero_of_range_subset
     ← SmoothForm.coe_mpullback _ contMDiff_subtypeVal]
   exact integralTopForm_mpullback_eq_zero_of_mem_exactForms o hg hφ
 
-/-- **Stokes' theorem for closed forms near an acyclic image.** Let `f` map a compact oriented
-boundaryless `n`-manifold `M` into an open subset `U` of `N` with `H^n_dR(U) = 0`, such as a
-smoothly contractible one when `n ≠ 0`. Then every closed `n`-form `φ` on `N` satisfies
-`∫_M f^*φ = 0`. -/
+/-- *Stokes' theorem for closed forms near an acyclic image.* Let {lean}`f` map a compact oriented
+boundaryless {lean}`n`-manifold {lean}`M` into an open subset {lean}`U` of {lean}`N` with
+`H^n_dR(U) = 0`, such as a smoothly contractible one when $`n \ne 0`. Then every closed
+{lean}`n`-form {lean}`φ` on {lean}`N` satisfies `∫_M f^*φ = 0`. -/
 theorem integralTopForm_mpullback_eq_zero_of_subsingleton_deRhamCohomology
     (o : Manifold.Orientation I M (Fin n)) {f : M → N} (hf : ContMDiff I I' ∞ f) (U : Opens N)
     [Subsingleton (deRhamCohomology I' U n)] (hfU : Set.range f ⊆ U) {φ : SmoothForm I' N ℝ n}

@@ -11,33 +11,38 @@ import TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
 import TauCeti.Topology.LocallyFinite.Basic
 public import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and locality in the manifold Whitney topologies
 
-Restriction to an open source is continuous for the existing weak Whitney topology. Its
-coordinate derivatives agree with the ambient derivatives in inherited charts, so a compact chart
-`C^k` seminorm of a restricted map is the seminorm of the ambient map on the same coordinate set
-read in the ambient chart (`ContMDiffMap.chartCkSeminorm_restrict`). Likewise the differential of
-a restricted map at `x ∈ U` is the ambient differential at `x`, the tangent spaces being identified
-through `TauCeti.Manifold.tangentSpaceOpenEquiv` (`ContMDiffMap.mvfderiv_restrict`).
+Restriction to an open source is continuous for the existing weak Whitney topology. Its coordinate
+derivatives agree with the ambient derivatives in inherited charts, so a compact chart $`C^k`
+seminorm of a restricted map is the seminorm of the ambient map on the same coordinate set read in
+the ambient chart ({forward}`ContMDiffMap.chartCkSeminorm_restrict`). Likewise the differential of a
+restricted map at $`x \in U` is the ambient differential at $`x`, the tangent spaces being
+identified through {name}`TauCeti.Manifold.tangentSpaceOpenEquiv`
+({forward}`ContMDiffMap.mvfderiv_restrict`).
 
 For the strong Whitney topology the situation is different, because a strong neighbourhood on an
-open subset `U` may impose tolerances tending to zero near the frontier of `U`, where the ambient
-manifold allows no such control. Restriction is continuous from the strong topology of `M` into
-the weak topology of `U` (`ContMDiffMap.continuous_restrict_manifoldStrongWhitney_weak`), and it is
-continuous for the two strong topologies when `U` is also closed
-(`ContMDiffMap.continuous_restrict_manifoldStrongWhitney`). In that case a locally finite family
-of compact coordinate sets of `U` stays locally finite in `M`, so every strong control on `U` is
-read as a strong control on `M` (`ContMDiffMap.StrongCkControl.ofOpens`), whose neighbourhood of
-`f` is exactly the preimage under restriction of the neighbourhood of the restriction of `f`.
-Without closedness restriction can fail to be continuous for the strong topologies; see
-`TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Examples.Restriction` for `(0, 1) ⊆ ℝ`.
+open subset $`U` may impose tolerances tending to zero near the frontier of $`U`, where the ambient
+manifold allows no such control. Restriction is continuous from the strong topology of $`M` into the
+weak topology of $`U` ({forward}`ContMDiffMap.continuous_restrict_manifoldStrongWhitney_weak`), and
+it is continuous for the two strong topologies when $`U` is also closed
+({forward}`ContMDiffMap.continuous_restrict_manifoldStrongWhitney`). In that case a locally finite
+family of compact coordinate sets of $`U` stays locally finite in $`M`, so every strong control on
+$`U` is read as a strong control on $`M` ({forward}`ContMDiffMap.StrongCkControl.ofOpens`), whose
+neighbourhood of $`f` is exactly the preimage under restriction of the neighbourhood of the
+restriction of $`f`. Without closedness restriction can fail to be continuous for the strong
+topologies; see {module -checked}`TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Examples.Restriction`
+for $`(0, 1) \subseteq \mathbb{R}`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, pp. 34–36, for the weak and strong
-  `C^r` topologies.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, pp. 34–36, for the weak and strong
+  $`C^r` topologies.
 -/
 
 public section
@@ -106,8 +111,8 @@ theorem restrict_mul (f g : C^n⟮I, M; 𝕜⟯) (U : Opens M) :
   ext x
   simp
 
-/-- The differential at `x ∈ U` of the restriction of `f` is the differential of `f` at `x`,
-composed with the identification of the tangent spaces of `U` and `M`. -/
+/-- The differential at $`x \in U` of the restriction of {lean}`f` is the differential of {lean}`f`
+at {lean}`x`, composed with the identification of the tangent spaces of {lean}`U` and {lean}`M`. -/
 theorem mvfderiv_restrict (hn : n ≠ 0) (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) (U : Opens M) (x : U) :
     mvfderiv I (f.restrict U) x =
       (mvfderiv I f x).comp
@@ -184,8 +189,8 @@ theorem iteratedFDerivWithin_eq_restrict_taylorComp [IsManifold I n M]
   rw [← ftaylorSeriesWithin_restrict_extChartAt f U y hv] at h
   simpa only [coe_restrict] using h
 
-/-- Convergence of the Taylor coefficients, computed in the inherited chart at `y`, of the
-restrictions `g p`, jointly with the point moved into that chart. -/
+/-- Convergence of the Taylor coefficients, computed in the inherited chart at {lean}`y`, of the
+restrictions $`g(p)`, jointly with the point moved into that chart. -/
 private theorem tendsto_ftaylorSeriesWithin_restrict_extChartAt [IsManifold I n M]
     [LocallyCompactSpace E] {P : Type*} {l : Filter P} {g : P → C^n⟮I, M; 𝓘(𝕜, F), F⟯}
     {g₀ : C^n⟮I, M; 𝓘(𝕜, F), F⟯} (U : Opens M)
@@ -299,7 +304,7 @@ theorem continuous_iff_forall_continuous_restrict [IsManifold I n M] [LocallyCom
 
 /-! ### Compact chart seminorms and the strong Whitney topology -/
 
-/-- A compact chart `C^k` seminorm of a restriction is the ambient seminorm on the same coordinate
+/-- A compact chart $`C^k` seminorm of a restriction is the ambient seminorm on the same coordinate
 set, read in the ambient chart at the same point. -/
 theorem chartCkSeminorm_restrict [IsManifold I n M] (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) (U : Opens M)
     (x : U) (K : Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n) :
@@ -320,10 +325,10 @@ theorem chartCkSeminorm_restrict [IsManifold I n M] (f : C^n⟮I, M; 𝓘(𝕜, 
 
 namespace StrongCkControl
 
-/-- A strong control on an open subset `U` which is also closed, read as a strong control on the
-ambient manifold: the same compact coordinate sets, read in the ambient charts at the same points,
-with the same order and tolerances. Closedness of `U` keeps the family locally finite in the
-ambient manifold. -/
+/-- A strong control on an open subset {lean}`U` which is also closed, read as a strong control on
+the ambient manifold: the same compact coordinate sets, read in the ambient charts at the same
+points, with the same order and tolerances. Closedness of {lean}`U` keeps the family locally finite
+in the ambient manifold. -/
 def ofOpens {U : Opens M} (c : StrongCkControl I U n)
     (hU : IsClosed (U : Set M)) : StrongCkControl I M n where
   ι := c.ι
@@ -347,8 +352,8 @@ def ofOpens {U : Opens M} (c : StrongCkControl I U n)
     exact LocallyFinite.image_of_isClosedMap c.locallyFinite hU.isClosedMap_subtypeVal fun _ ↦
       (subsingleton_singleton.preimage Subtype.val_injective).isCompact
 
-/-- The ambient neighbourhood of `f` of a strong control on a closed open subset is the preimage,
-under restriction, of the neighbourhood of the restriction of `f`. -/
+/-- The ambient neighbourhood of {lean}`f` of a strong control on a closed open subset is the
+preimage, under restriction, of the neighbourhood of the restriction of {lean}`f`. -/
 theorem ball_ofOpens [IsManifold I n M] {U : Opens M} (c : StrongCkControl I U n)
     (hU : IsClosed (U : Set M)) (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) :
     (c.ofOpens hU).ball f = (fun g ↦ g.restrict U) ⁻¹' c.ball (f.restrict U) := by
@@ -363,9 +368,10 @@ section Strong
 
 variable [IsManifold I n M]
 
-/-- **Restriction to a clopen subset is continuous for the strong Whitney topologies.** The
-closedness hypothesis cannot be dropped: restriction from `ℝ` to `(0, 1)` is not continuous
-(`ContMDiffMap.not_continuous_restrict_Ioo_manifoldStrongWhitney`). -/
+/-- *Restriction to a clopen subset is continuous for the strong Whitney topologies.* The closedness
+hypothesis cannot be dropped: restriction from $`\mathbb{R}` to $`(0, 1)` is not continuous
+({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Examples.Restriction")}`ContMDiffMap.not_continuous_restrict_Ioo_manifoldStrongWhitney`).
+-/
 theorem continuous_restrict_manifoldStrongWhitney (U : Opens M) (hU : IsClosed (U : Set M)) :
     Continuous[manifoldStrongWhitneyTopology, manifoldStrongWhitneyTopology]
       (fun f : C^n⟮I, M; 𝓘(𝕜, F), F⟯ ↦ f.restrict U) := by
@@ -377,7 +383,7 @@ theorem continuous_restrict_manifoldStrongWhitney (U : Opens M) (hU : IsClosed (
       fun g hg ↦ ?_⟩
   rwa [c.ball_ofOpens hU f] at hg
 
-/-- **Restriction from the strong Whitney topology to the weak Whitney topology is continuous**,
+/-- *Restriction from the strong Whitney topology to the weak Whitney topology is continuous*,
 for every open subset. -/
 theorem continuous_restrict_manifoldStrongWhitney_weak [LocallyCompactSpace E]
     (U : Opens M) :

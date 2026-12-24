@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 
+set_option doc.verso true
+
 /-!
 # Holomorphic stalks are integral domains
 
@@ -28,10 +30,10 @@ second countability are not needed. Zero-dimensional models are included.
 
 ## References
 
-* Lars Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
-* Otto Forster, *Lectures on Riemann Surfaces*, §§1, 6 and 16, for the curve case.
-* The section argument uses `ContMDiff.eq_of_eventuallyEq`;
-  the passage to stalks uses `TopCat.Presheaf.noZeroDivisors_stalk_of_hasBasis`.
+* Lars Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§1, 6 and 16, for the curve case.
+* The section argument uses {name}`ContMDiff.eq_of_eventuallyEq`;
+  the passage to stalks uses {name}`TopCat.Presheaf.noZeroDivisors_stalk_of_hasBasis`.
 -/
 
 public noncomputable section
@@ -82,8 +84,9 @@ instance stalkIsDomain (x : X) :
     infer_instance
   exact NoZeroDivisors.to_isDomain _
 
-/-- Complex-smooth sections on a preconnected open set have no zero divisors. This is the
-native smooth-sheaf version of `sectionsNoZeroDivisors`, over `ℂ`, not over `ℝ`. -/
+/-- Complex-smooth sections on a preconnected open set have no zero divisors. This is the native
+smooth-sheaf version of {name}`sectionsNoZeroDivisors`, over $`\mathbb{C}`, not over $`\mathbb{R}`.
+-/
 instance smoothSectionsNoZeroDivisors (U : Opens X) [PreconnectedSpace U] :
     NoZeroDivisors ((smoothSheafCommRing I 𝓘(ℂ) X ℂ).obj.obj (op U)) :=
   (smoothSectionsEquiv I X U).symm.toMulEquiv.noZeroDivisors

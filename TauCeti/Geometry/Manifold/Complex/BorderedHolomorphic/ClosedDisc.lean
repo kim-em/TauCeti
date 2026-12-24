@@ -10,56 +10,61 @@ public import TauCeti.Analysis.Normed.Module.Ball.Opens
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.Interior
 public import TauCeti.Topology.Constructions.DoubleAlong.Disc
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed unit disc as a Riemann surface with boundary
 
-The closed unit disc `Complex.UnitClosedDisc` is a Riemann surface with boundary, modelled on the
-closed upper half-plane. For a point `ζ` of the unit circle, the Cayley chart
-`Complex.UnitClosedDisc.cayleyChart ζ` is `z ↦ I (ζ - z) / (ζ + z)`. It is defined on the closed
-disc minus `-ζ`, its image is the whole closed upper half-plane, and its inverse is
-`w ↦ ζ (I - w) / (w + I)`: the imaginary part of `I (ζ - z) / (ζ + z)` is
-`(1 - ‖z‖²) / ‖ζ + z‖²`, so the image of `z` is real exactly when `‖z‖ = 1`. The atlas consists of
-the Cayley charts for all `ζ`; the chart at `z` uses `ζ = 1` when `0 ≤ re z` and `ζ = -1`
-otherwise. The transition maps are Möbius maps preserving the closed upper half-plane, with their
-pole on the real axis, so they are holomorphic on their domains, up to the boundary, and lie in
-the bordered holomorphic groupoid.
+The closed unit disc {name}`Complex.UnitClosedDisc` is a Riemann surface with boundary, modelled on
+the closed upper half-plane. For a point $`\zeta` of the unit circle, the Cayley chart
+{forward_lean}`Complex.UnitClosedDisc.cayleyChart ζ` is $`z \mapsto I (\zeta - z) / (\zeta + z)`. It
+is defined on the closed disc minus $`-\zeta`, its image is the whole closed upper half-plane, and
+its inverse is $`w \mapsto \zeta (I - w) / (w + I)`: the imaginary part of
+$`I (\zeta - z) / (\zeta + z)` is $`(1 - \|z\|^2) / \|\zeta + z\|^2`, so the image of $`z` is real
+exactly when $`\|z\| = 1`. The atlas consists of the Cayley charts for all $`\zeta`; the chart at
+$`z` uses $`\zeta = 1` when $`0 \le re z` and $`\zeta = -1` otherwise. The transition maps are
+Möbius maps preserving the closed upper half-plane, with their pole on the real axis, so they are
+holomorphic on their domains, up to the boundary, and lie in the bordered holomorphic groupoid.
 
 The manifold interior is the open unit disc, and the manifold boundary is the unit circle, which
-`Complex.UnitClosedDisc.homeomorphClosedBall` identifies with `TauCeti.DoubleAlong.discBoundary`,
-the boundary along which `TauCeti.DoubleAlong` doubles the disc to the Riemann sphere. The
-inclusion of the closed disc into `ℂ` is smooth up to the boundary, and the inclusion of the
-interior into `ℂ` is analytic for the complex structure induced on the interior.
-The interior is biholomorphic to the open unit disc `unitBallOpens ℂ` by the identity on complex
-coordinates.
+{name}`Complex.UnitClosedDisc.homeomorphClosedBall` identifies with
+{name}`TauCeti.DoubleAlong.discBoundary`, the boundary along which {name}`TauCeti.DoubleAlong`
+doubles the disc to the Riemann sphere. The inclusion of the closed disc into $`\mathbb{C}` is
+smooth up to the boundary, and the inclusion of the interior into $`\mathbb{C}` is analytic for the
+complex structure induced on the interior. The interior is biholomorphic to the open unit disc
+$`\operatorname{unitBallOpens}(\mathbb{C})` by the identity on complex coordinates.
 
-Mathlib's `closedBall (0 : ℂ) 1` already carries the half-space atlas
-`TauCeti.instChartedSpaceClosedBallComplex` modelled on `EuclideanHalfSpace 2`. The Cayley atlas
-is put on the type synonym `Complex.UnitClosedDisc` instead, which keeps the two charted space
-structures on separate types.
+Mathlib's $`\operatorname{closedBall}(0 : \mathbb{C}, 1)` already carries the half-space atlas
+{name (scope := "TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic")}`TauCeti.instChartedSpaceClosedBallComplex`
+modelled on {lean}`EuclideanHalfSpace 2`. The Cayley atlas is put on the type synonym
+{name}`Complex.UnitClosedDisc` instead, which keeps the two charted space structures on separate
+types.
 
 ## Main declarations
 
-* `Complex.UnitClosedDisc.cayleyChart`: the Cayley chart attached to a point of the unit circle.
-* `Complex.UnitClosedDisc.instChartedSpace`: the atlas of Cayley charts.
-* `Complex.UnitClosedDisc.instHasGroupoid`: the Cayley charts have bordered holomorphic
+* {forward}`Complex.UnitClosedDisc.cayleyChart`: the Cayley chart attached to a point of the unit
+  circle.
+* {forward}`Complex.UnitClosedDisc.instChartedSpace`: the atlas of Cayley charts.
+* {forward}`Complex.UnitClosedDisc.instHasGroupoid`: the Cayley charts have bordered holomorphic
   transition maps, so the closed disc is a Riemann surface with boundary.
-* `Complex.UnitClosedDisc.mem_borderedInterior_iff`,
-  `Complex.UnitClosedDisc.notMem_borderedInterior_iff` and
-  `Complex.UnitClosedDisc.compl_borderedInterior`: the interior is the open disc and its
+* {forward}`Complex.UnitClosedDisc.mem_borderedInterior_iff`,
+  {forward}`Complex.UnitClosedDisc.notMem_borderedInterior_iff` and
+  {forward}`Complex.UnitClosedDisc.compl_borderedInterior`: the interior is the open disc and its
   complement is the unit circle, which
-  `Complex.UnitClosedDisc.image_homeomorphClosedBall_compl_borderedInterior` identifies with
-  `TauCeti.DoubleAlong.discBoundary`.
-* `Complex.UnitClosedDisc.contMDiff_coe`: the inclusion of the closed disc into `ℂ` is smooth up
-  to the boundary.
-* `Complex.UnitClosedDisc.contMDiff_coe_borderedInterior`: the inclusion of the interior into
-  `ℂ` is analytic for the induced complex structure.
-* `Complex.UnitClosedDisc.borderedInteriorDiffeomorphUnitBall`: the biholomorphism of the
+  {forward}`Complex.UnitClosedDisc.image_homeomorphClosedBall_compl_borderedInterior` identifies
+  with {name}`TauCeti.DoubleAlong.discBoundary`.
+* {forward}`Complex.UnitClosedDisc.contMDiff_coe`: the inclusion of the closed disc into
+  $`\mathbb{C}` is smooth up to the boundary.
+* {forward}`Complex.UnitClosedDisc.contMDiff_coe_borderedInterior`: the inclusion of the interior
+  into $`\mathbb{C}` is analytic for the induced complex structure.
+* {forward}`Complex.UnitClosedDisc.borderedInteriorDiffeomorphUnitBall`: the biholomorphism of the
   interior with the open unit disc.
 
 ## References
 
-* L. V. Ahlfors and L. Sario, *Riemann Surfaces*, Princeton University Press, 1960, Ch. II, for
+* L. V. Ahlfors and L. Sario, _Riemann Surfaces_, Princeton University Press, 1960, Ch. II, for
   bordered Riemann surfaces.
 -/
 
@@ -80,9 +85,10 @@ private theorem ne_zero_of_norm_eq_one {ζ : ℂ} (hζ : ‖ζ‖ = 1) : ζ ≠ 
 private theorem add_ne_zero_of_ne_neg {ζ z : ℂ} (hz : z ≠ -ζ) : ζ + z ≠ 0 :=
   fun h ↦ hz (eq_neg_of_add_eq_zero_right h)
 
-/-- The Cayley chart attached to a point `ζ` of the unit circle: the map
-`z ↦ I (ζ - z) / (ζ + z)` from the closed unit disc minus `-ζ` onto the closed upper half-plane,
-with inverse `w ↦ ζ (I - w) / (w + I)`. It sends `ζ` to `0` and `0` to `I`. -/
+/-- The Cayley chart attached to a point {lean}`ζ` of the unit circle: the map
+$`z \mapsto I (\zeta - z) / (\zeta + z)` from the closed unit disc minus $`-\zeta` onto the closed
+upper half-plane, with inverse $`w \mapsto \zeta (I - w) / (w + I)`. It sends {lean}`ζ` to $`0` and
+$`0` to {name}`I`. -/
 def cayleyChart (ζ : ℂ) (hζ : ‖ζ‖ = 1) : OpenPartialHomeomorph 𝕔𝔻 ClosedUpperHalfPlane where
   toFun z := ⟨I * (ζ - z) / (ζ + z), im_I_mul_sub_div_add_nonneg (hζ ▸ z.norm_le_one)⟩
   invFun w := mk (ζ * (I - w) / (w + I)) (norm_mul_I_sub_div_add_I_le_one hζ.le w.property)
@@ -115,19 +121,19 @@ def cayleyChart (ζ : ℂ) (hζ : ‖ζ‖ = 1) : OpenPartialHomeomorph 𝕔𝔻
 
 variable {ζ : ℂ} {hζ : ‖ζ‖ = 1}
 
-/-- A Cayley chart is `z ↦ I (ζ - z) / (ζ + z)`. -/
+/-- A Cayley chart is $`z \mapsto I (\zeta - z) / (\zeta + z)`. -/
 @[simp]
 theorem coe_cayleyChart_apply (z : 𝕔𝔻) :
     (cayleyChart ζ hζ z : ℂ) = I * (ζ - z) / (ζ + z) :=
   (rfl)
 
-/-- The inverse of a Cayley chart is `w ↦ ζ (I - w) / (w + I)`. -/
+/-- The inverse of a Cayley chart is $`w \mapsto \zeta (I - w) / (w + I)`. -/
 @[simp]
 theorem coe_cayleyChart_symm_apply (w : ClosedUpperHalfPlane) :
     ((cayleyChart ζ hζ).symm w : ℂ) = ζ * (I - w) / (w + I) :=
   (rfl)
 
-/-- A Cayley chart is defined on the closed unit disc minus `-ζ`. -/
+/-- A Cayley chart is defined on the closed unit disc minus $`-\zeta`. -/
 @[simp]
 theorem cayleyChart_source : (cayleyChart ζ hζ).source = {z : 𝕔𝔻 | (z : ℂ) ≠ -ζ} :=
   (rfl)
@@ -137,15 +143,15 @@ theorem cayleyChart_source : (cayleyChart ζ hζ).source = {z : 𝕔𝔻 | (z : 
 theorem cayleyChart_target : (cayleyChart ζ hζ).target = univ :=
   (rfl)
 
-/-- The imaginary part of a Cayley chart is `(1 - ‖z‖²) / ‖ζ + z‖²`. -/
+/-- The imaginary part of a Cayley chart is $`(1 - \|z\|^2) / \|\zeta + z\|^2`. -/
 theorem im_cayleyChart_apply (z : 𝕔𝔻) :
     (cayleyChart ζ hζ z : ℂ).im = (1 - ‖(z : ℂ)‖ ^ 2) / ‖ζ + z‖ ^ 2 := by
   rw [coe_cayleyChart_apply, im_I_mul_sub_div_add, normSq_eq_norm_sq, normSq_eq_norm_sq,
     normSq_eq_norm_sq, hζ, one_pow]
 
 /-- The image of a point under a Cayley chart has positive imaginary part exactly when the point
-lies in the open unit disc. At `z = -ζ`, outside the source, the chart takes the value `0` and
-`‖z‖ = 1`, so both sides fail there too. -/
+lies in the open unit disc. At $`z = -\zeta`, outside the source, the chart takes the value $`0` and
+$`\|z\| = 1`, so both sides fail there too. -/
 theorem im_cayleyChart_pos_iff {z : 𝕔𝔻} : 0 < (cayleyChart ζ hζ z : ℂ).im ↔ ‖(z : ℂ)‖ < 1 := by
   by_cases hz : (z : ℂ) = -ζ
   · simp [hz, hζ]
@@ -162,13 +168,15 @@ theorem im_cayleyChart_eq_zero_iff {z : 𝕔𝔻} (hz : z ∈ (cayleyChart ζ h�
   rw [im_cayleyChart_apply, div_eq_zero_iff, or_iff_left hz0, sub_eq_zero, eq_comm,
     pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero]
 
-/-- The norm of a Cayley chart: `‖I (ζ - z) / (ζ + z)‖ = ‖ζ - z‖ / ‖ζ + z‖`. -/
+/-- The norm of a Cayley chart: $`\|I (\zeta - z) / (\zeta + z)\| = \|\zeta - z\| / \|\zeta + z\|`.
+-/
 theorem norm_coe_cayleyChart_apply (z : 𝕔𝔻) :
     ‖(cayleyChart ζ hζ z : ℂ)‖ = ‖ζ - z‖ / ‖ζ + z‖ := by
   rw [coe_cayleyChart_apply, norm_div, norm_mul, norm_I, one_mul]
 
-/-- **Half-disc charts.** The Cayley chart centered at `ζ` maps the points `z` of the closed disc
-with `‖ζ - z‖ < r ‖ζ + z‖` onto the half-disc `{w : ‖w‖ < r}` of the closed upper half-plane. -/
+/-- *Half-disc charts.* The Cayley chart centered at {lean}`ζ` maps the points $`z` of the closed
+disc with $`\|\zeta - z\| < r \|\zeta + z\|` onto the half-disc $`\{w : \|w\| < r\}` of the closed
+upper half-plane. -/
 theorem cayleyChart_image_setOf_lt (r : ℝ) :
     cayleyChart ζ hζ '' {z | ‖ζ - z‖ < r * ‖ζ + z‖} =
       {w : ClosedUpperHalfPlane | ‖(w : ℂ)‖ < r} := by
@@ -189,20 +197,21 @@ theorem cayleyChart_image_setOf_lt (r : ℝ) :
 
 /-! ### The atlas -/
 
-/-- The center of the preferred chart at `z`: `1` if `0 ≤ re z`, and `-1` otherwise. -/
+/-- The center of the preferred chart at {lean}`z`: $`1` if {lean}`0 ≤ re z`, and $`-1` otherwise.
+-/
 def chartCenter (z : 𝕔𝔻) : ℂ :=
   if 0 ≤ (z : ℂ).re then 1 else -1
 
-/-- The defining formula of `chartCenter`. -/
+/-- The defining formula of {name}`chartCenter`. -/
 theorem chartCenter_def (z : 𝕔𝔻) : chartCenter z = if 0 ≤ (z : ℂ).re then 1 else -1 :=
   (rfl)
 
-/-- The preferred chart at the centre of the disc is centred at `1`. -/
+/-- The preferred chart at the centre of the disc is centred at $`1`. -/
 @[simp]
 theorem chartCenter_zero : chartCenter 0 = 1 := by
   simp [chartCenter_def]
 
-/-- The preferred chart at the boundary point `-1` is centred at `-1`. -/
+/-- The preferred chart at the boundary point $`-1` is centred at $`-1`. -/
 @[simp]
 theorem chartCenter_neg_one : chartCenter (-1) = -1 := by
   simp [chartCenter_def, coe_neg]
@@ -222,7 +231,7 @@ theorem coe_ne_neg_chartCenter (z : 𝕔𝔻) : (z : ℂ) ≠ -chartCenter z := 
     norm_num at h
 
 /-- The closed unit disc is a charted space modelled on the closed upper half-plane: the atlas
-consists of the Cayley charts, and the chart at `z` has center `1` if `0 ≤ re z` and `-1`
+consists of the Cayley charts, and the chart at $`z` has center $`1` if $`0 \le re z` and $`-1`
 otherwise. -/
 instance instChartedSpace : ChartedSpace ClosedUpperHalfPlane 𝕔𝔻 where
   atlas := {e | ∃ (ζ : ℂ) (hζ : ‖ζ‖ = 1), e = cayleyChart ζ hζ}
@@ -232,7 +241,7 @@ instance instChartedSpace : ChartedSpace ClosedUpperHalfPlane 𝕔𝔻 where
     exact coe_ne_neg_chartCenter z
   chart_mem_atlas _ := ⟨_, _, rfl⟩
 
-/-- The chart at `z` is the Cayley chart centered at `chartCenter z`. -/
+/-- The chart at {lean}`z` is the Cayley chart centered at {lean}`chartCenter z`. -/
 theorem chartAt_eq (z : 𝕔𝔻) :
     chartAt ClosedUpperHalfPlane z = cayleyChart (chartCenter z) (norm_chartCenter z) :=
   (rfl)
@@ -251,7 +260,8 @@ theorem cayleyChart_mem_atlas (ζ : ℂ) (hζ : ‖ζ‖ = 1) :
 /-! ### Transition maps -/
 
 /-- The transition map between two Cayley charts is, on its source, the Möbius map
-`w ↦ I (ζ' - u) / (ζ' + u)` with `u = ζ (I - w) / (w + I)`, which is analytic there. -/
+$`w \mapsto I (\zeta' - u) / (\zeta' + u)` with $`u = \zeta (I - w) / (w + I)`, which is analytic
+there. -/
 private theorem cayleyChart_symm_trans_apply (ζ ζ' : ℂ) (hζ : ‖ζ‖ = 1) (hζ' : ‖ζ'‖ = 1) :
     ∀ w ∈ ((cayleyChart ζ hζ).symm ≫ₕ cayleyChart ζ' hζ').source,
       ContDiffAt ℂ ∞ (fun w : ℂ ↦ I * (ζ' - ζ * (I - w) / (w + I)) / (ζ' + ζ * (I - w) / (w + I)))
@@ -307,11 +317,11 @@ theorem notMem_borderedInterior_iff {z : 𝕔𝔻} : z ∉ borderedInterior 𝕔
 theorem zero_mem_borderedInterior : (0 : 𝕔𝔻) ∈ borderedInterior 𝕔𝔻 := by
   simp
 
-/-- The point `-1` of the closed unit disc lies on its boundary. -/
+/-- The point $`-1` of the closed unit disc lies on its boundary. -/
 theorem neg_one_notMem_borderedInterior : (-1 : 𝕔𝔻) ∉ borderedInterior 𝕔𝔻 :=
   notMem_borderedInterior_iff.2 (by simp [coe_neg])
 
-/-- The centre and the boundary point `-1` of the closed unit disc are distinct. -/
+/-- The centre and the boundary point $`-1` of the closed unit disc are distinct. -/
 theorem zero_ne_neg_one : (0 : 𝕔𝔻) ≠ -1 := fun h ↦
   neg_one_notMem_borderedInterior (h ▸ zero_mem_borderedInterior)
 
@@ -323,15 +333,15 @@ theorem compl_borderedInterior :
   exact ⟨fun h ↦ le_antisymm z.norm_le_one h, fun h ↦ h.ge⟩
 
 /-- The complement of the interior of the closed unit disc is the boundary circle
-`TauCeti.DoubleAlong.discBoundary` along which `TauCeti.DoubleAlong` doubles the disc to the
-Riemann sphere. -/
+{name}`TauCeti.DoubleAlong.discBoundary` along which {name}`TauCeti.DoubleAlong` doubles the disc to
+the Riemann sphere. -/
 theorem image_homeomorphClosedBall_compl_borderedInterior :
     homeomorphClosedBall '' (borderedInterior 𝕔𝔻 : Set 𝕔𝔻)ᶜ = DoubleAlong.discBoundary := by
   rw [compl_borderedInterior, homeomorphClosedBall.image_eq_preimage_symm]
   ext z
   rw [mem_preimage, mem_ofPred_eq, coe_homeomorphClosedBall_symm, DoubleAlong.mem_discBoundary]
 
-/-- The inclusion of the closed unit disc into `ℂ` is smooth up to the boundary. -/
+/-- The inclusion of the closed unit disc into $`\mathbb{C}` is smooth up to the boundary. -/
 theorem contMDiff_coe {n : ℕ∞ω} : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ, ℂ) n ((↑) : 𝕔𝔻 → ℂ) := by
   intro x
   refine contMDiffAt_iff.2 ⟨continuous_coe.continuousAt, ?_⟩
@@ -346,8 +356,8 @@ theorem contMDiff_coe {n : ℕ∞ω} : ContMDiff closedUpperHalfPlaneModel 𝓘(
   exact ((contDiffAt_mul_I_sub_div_add_I _ (add_I_ne_zero_of_im_nonneg hx)).restrict_scalars
     ℝ).contDiffWithinAt.congr hcoe (hcoe _ hx)
 
-/-- The inclusion of the interior of the closed unit disc into `ℂ` is analytic for the complex
-structure induced on the interior by the Cayley charts. -/
+/-- The inclusion of the interior of the closed unit disc into $`\mathbb{C}` is analytic for the
+complex structure induced on the interior by the Cayley charts. -/
 theorem contMDiff_coe_borderedInterior {n : ℕ∞ω} :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) n (fun z : borderedInterior 𝕔𝔻 ↦ ((z : 𝕔𝔻) : ℂ)) := by
   refine ContMDiff.of_le (fun x ↦ ?_) le_top

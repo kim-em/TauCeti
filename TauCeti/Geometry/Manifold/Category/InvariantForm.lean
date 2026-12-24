@@ -9,18 +9,21 @@ public import Mathlib.CategoryTheory.Functor.Category
 public import TauCeti.CategoryTheory.Category.QuiverTotal
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms on smooth presentations
 
 For a quiver with smooth source and target on its total arrow manifold, invariant forms are the
-forms on objects satisfying `s*ω = t*ω`. They are closed under exterior differentiation and wedge
-products. The object and arrow manifolds may have different models; neither properness nor
-étaleness is needed for these operations.
+forms on objects satisfying $`s\cdot\omega = t\cdot\omega`. They are closed under exterior
+differentiation and wedge products. The object and arrow manifolds may have different models;
+neither properness nor étaleness is needed for these operations.
 
 A prefunctor smooth on objects and total arrows pulls invariant forms back to invariant forms;
 for rough forms, differentiability on objects and total arrows suffices
-(`Prefunctor.mpullback_left_mpullback_obj_eq_mpullback_right`).
+({forward}`Prefunctor.mpullback_left_mpullback_obj_eq_mpullback_right`).
 These pullbacks commute with differentiation, reverse composition, and agree for object maps joined
 by a smooth family of connecting arrows. In particular this applies to functors joined by a smooth
 natural transformation, not just a natural isomorphism. On groupoids it gives the
@@ -31,8 +34,8 @@ ineffective isotropy, are discarded, and no descent to the coarse space is asser
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Chapter 2.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Sections 2–3.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Chapter 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Sections 2–3.
 -/
 
 public noncomputable section
@@ -133,10 +136,10 @@ variable {E H A K E' H' A' K' C D : Type*}
 
 open TauCeti
 
-/-- **Pulling back invariant rough forms.** Let `Φ : C ⥤q D` be a prefunctor whose maps on objects
-and on total arrows are differentiable, between quivers with differentiable source and target
-maps. If a form `φ` on the objects of `D` is invariant, `s^*φ = t^*φ`, then so is its pullback
-`Φ^*φ` to the objects of `C`. -/
+/-- *Pulling back invariant rough forms.* Let {lean}`Φ : C ⥤q D` be a prefunctor whose maps on
+objects and on total arrows are differentiable, between quivers with differentiable source and
+target maps. If a form {lean}`φ` on the objects of {lean}`D` is invariant,
+$`s^*\varphi = t^*\varphi`, then so is its pullback $`\Phi^*\varphi` to the objects of {lean}`C`. -/
 theorem mpullback_left_mpullback_obj_eq_mpullback_right (Φ : C ⥤q D)
     (hs : MDifferentiable J I (Quiver.Total.left : Quiver.Total C → C))
     (ht : MDifferentiable J I (Quiver.Total.right : Quiver.Total C → C))

@@ -8,32 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Pow
 import TauCeti.Topology.Algebra.Module.Alternating.HermitianForm.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace identity on a Hermitian manifold
 
-Let `X` be a complex manifold of complex dimension `n = m + 1` with a Hermitian metric `κ`, and
-let `α` be a real two-form that has type (1,1) at a point `x`. Then at `x`
+Let $`X` be a complex manifold of complex dimension $`n = m + 1` with a Hermitian metric $`\kappa`,
+and let $`\alpha` be a real two-form that has type (1,1) at a point $`x`. Then at $`x`
 
-`n α ∧ κ ^ (n - 1) = (∑ⱼ λⱼ[α]) κ ^ n`
+$`n\,\alpha \land \kappa^{n-1} = \left(\sum_j \lambda_j[\alpha]\right) \kappa^n`
 
-(`TauCeti.SmoothTwoForm.Compatible.nsmul_wedge_wedgePow_apply`), where `λ[α] = λ_κ[α](x)` is the
-eigenvalue vector of `α` relative to `κ` (`TauCeti.relEigenvalueFunction`), so that
-`∑ⱼ λⱼ[α] = tr_κ α`. This is the pointwise identity `n·α ∧ ω^{n−1} = (tr_ω α)·ω^n` on a
-manifold whose metric varies from point to point.
+({forward}`TauCeti.SmoothTwoForm.Compatible.nsmul_wedge_wedgePow_apply`), where
+$`\lambda[\alpha] = \lambda_\kappa[\alpha](x)` is the eigenvalue vector of $`\alpha` relative to
+$`\kappa` ({name}`TauCeti.relEigenvalueFunction`), so that
+$`\sum_j \lambda_j[\alpha] = \operatorname{tr}_\kappa \alpha`. This is the pointwise identity
+$`n\cdot\alpha \land \omega^{n-1} = (tr_{\omega} \alpha)\cdot\omega^n` on a manifold whose metric
+varies from point to point.
 
-The proof takes an `h_x`-orthonormal family `b` (it exists since `λ_κ[κ] = e`), in which the trace
-is `∑ⱼ α(bⱼ, i bⱼ)` (`TauCeti.SmoothTwoForm.Compatible.sum_relEigenvalueFunction_eq_sum_re`), and
-applies the linear-algebra identity
-`ContinuousAlternatingMap.nsmul_pairedWedge_wedgePow_eq_sum_smul` on the tangent space at `x`.
+The proof takes an $`h_x`-orthonormal family $`b` (it exists since $`\lambda_\kappa[\kappa] = e`),
+in which the trace is $`\sum_j \alpha(b_j, i\, b_j)`
+({name}`TauCeti.SmoothTwoForm.Compatible.sum_relEigenvalueFunction_eq_sum_re`), and applies the
+linear-algebra identity {name}`ContinuousAlternatingMap.nsmul_pairedWedge_wedgePow_eq_sum_smul` on
+the tangent space at $`x`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.Compatible.nsmul_wedge_wedgePow_apply`: the trace identity at a point.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.nsmul_wedge_wedgePow_apply`: the trace identity at a
+  point.
 
 ## References
 
-* G. Székelyhidi, *Fully non-linear elliptic equations on compact Hermitian manifolds*,
+* G. Székelyhidi, _Fully non-linear elliptic equations on compact Hermitian manifolds_,
   J. Differential Geom. 109 (2018), Section 2.
 -/
 
@@ -50,9 +57,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ∞ X]
   {κ : SmoothTwoForm 𝓘(ℝ, E) X} {α : RoughForm 𝓘(ℝ, E) X ℝ 2} {x : X}
 
-/-- **The trace identity on a Hermitian manifold**: on a complex manifold of dimension `m + 1` with
-a Hermitian metric `κ`, a real two-form `α` of type (1,1) at `x` satisfies
-`(m + 1) α ∧ κ ^ m = (∑ⱼ λⱼ[α]) κ ^ (m + 1)` at `x`, for `λ[α] = λ_κ[α](x)`. -/
+/-- *The trace identity on a Hermitian manifold*: on a complex manifold of dimension $`m + 1` with a
+Hermitian metric {lean}`κ`, a real two-form {lean}`α` of type (1,1) at {lean}`x` satisfies
+$`(m + 1)\, \alpha \land \kappa^m = \left(\sum_j \lambda_j[\alpha]\right) \kappa^{m+1}` at
+{lean}`x`, for $`\lambda[\alpha] = \lambda_\kappa[\alpha](x)`. -/
 theorem Compatible.nsmul_wedge_wedgePow_apply
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X)) {m : ℕ}
     (hm : finrank ℂ E = m + 1) (hα : ∀ u v : E, α x ![I • u, I • v] = α x ![u, v]) :

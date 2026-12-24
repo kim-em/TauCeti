@@ -11,18 +11,23 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
-# `C^n` families of continuous alternating maps
+# $`C^n` families of continuous alternating maps
 
-A family of continuous alternating maps `f : M → E [⋀^ι]→L[𝕜] F` on a finite-dimensional space
-`E`, parametrized by a manifold, is `C^n` exactly when each evaluation `y ↦ f y v` is `C^n`.
-This is the alternating counterpart of Mathlib's `contDiffWithinAt_clm_apply` for continuous
-linear maps. It reduces the regularity of a differential form, read in a trivialization of the
-alternating bundle, to the regularity of its values on fixed tuples of model vectors.
+A family $`f` of continuous alternating maps from $`E` to $`F` indexed by $`\iota` (each a
+{name}`ContinuousAlternatingMap` over $`𝕜`) on a finite-dimensional space $`E`, parametrized by a
+manifold $`M`, is $`C^n` exactly when each evaluation $`y \mapsto f y v` is $`C^n`.
+This is the alternating counterpart of Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension")}`contDiffWithinAt_clm_apply`
+for continuous linear maps. It reduces the regularity of a differential form, read in a
+trivialization of the alternating bundle, to the regularity of its values on fixed tuples of model
+vectors.
 
-The converse direction expands an alternating map as `∑ₜ c t (·) • f y (b ∘ t)` over all tuples
-`t` of basis indices, with scalar coefficient forms `c t` that do not depend on `f`. This is a
-continuous linear function of the evaluations, so the coefficient space `F` may be
+The converse direction expands an alternating map as $`\sum_t c(t)(\cdot) \cdot f(y)(b \circ t)`
+over all tuples $`t` of basis indices, with scalar coefficient forms $`c(t)` that do not depend on
+$`f`. This is a continuous linear function of the evaluations, so the coefficient space $`F` may be
 infinite-dimensional.
 -/
 
@@ -40,7 +45,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {ι : Type*} [Fintype ι] {n : WithTop ℕ∞} {f : M → E [⋀^ι]→L[𝕜] F} {s : Set M} {x : M}
 
-/-- A family of continuous alternating maps on a finite-dimensional space is `C^n` within a set at
+/-- A family of continuous alternating maps on a finite-dimensional space is $`C^n` within a set at
 a point if and only if all its evaluations are. -/
 theorem contMDiffWithinAt_continuousAlternatingMap_apply :
     ContMDiffWithinAt I 𝓘(𝕜, E [⋀^ι]→L[𝕜] F) n f s x ↔
@@ -89,7 +94,7 @@ theorem contMDiffWithinAt_continuousAlternatingMap_apply :
   rw [hf]
   exact R.contMDiffAt.comp_contMDiffWithinAt x (contMDiffWithinAt_pi_module_iff.2 fun t ↦ h _)
 
-/-- A family of continuous alternating maps on a finite-dimensional space is `C^n` at a point if
+/-- A family of continuous alternating maps on a finite-dimensional space is $`C^n` at a point if
 and only if all its evaluations are. -/
 theorem contMDiffAt_continuousAlternatingMap_apply :
     ContMDiffAt I 𝓘(𝕜, E [⋀^ι]→L[𝕜] F) n f x ↔

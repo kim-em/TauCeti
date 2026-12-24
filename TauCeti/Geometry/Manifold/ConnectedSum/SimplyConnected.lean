@@ -11,6 +11,8 @@ import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 import TauCeti.Geometry.Manifold.ConnectedSum.FundamentalGroup
 import TauCeti.Geometry.Manifold.Topology
 
+set_option doc.verso true
+
 /-!
 # Simple connectedness of connected sums
 
@@ -22,7 +24,7 @@ from surgery components.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 15.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 15.3.
 * The [FrenzyMath Poincaré formalization](https://github.com/frenzymath/PoincareConjecture)
   extracts simple connectedness of each surgery factor from a finite connected-sum
   presentation. The [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)

@@ -16,37 +16,42 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Topology.Instances.AddCircle.Lift
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Whitney topology on functions on a circle
 
-The charts of the circle `AddCircle p` are local real lifts: on the target of the chart at `x`,
-the inverse chart is the quotient map `ℝ → AddCircle p`. So the coordinate derivatives of a
-vector-valued `C^n` map `f` on the circle, which define the weak Whitney topology, are the
-derivatives of its periodic lift `f ∘ (↑)` on `ℝ`, restricted to the chart targets
-(`ContMDiffMap.chartIteratedFDeriv_addCircle_apply`).
+The charts of the circle $`\operatorname{AddCircle}(p)` are local real lifts: on the target of the
+chart at $`x`, the inverse chart is the quotient map $`\mathbb{R} \to \operatorname{AddCircle}(p)`.
+So the coordinate derivatives of a vector-valued $`C^n` map $`f` on the circle, which define the
+weak Whitney topology, are the derivatives of its periodic lift $`f \circ (\uparrow)` on
+$`\mathbb{R}`, restricted to the chart targets
+({forward}`ContMDiffMap.chartIteratedFDeriv_addCircle_apply`).
 
-Consequently a family of `C^n` maps on the circle converges in the weak Whitney topology as soon
-as the derivatives of order at most `n` of their lifts converge locally uniformly on `ℝ`
-(`ContMDiffMap.tendsto_addCircle_of_tendstoLocallyUniformly`). In particular lifts of periodic
-functions converge when, for each order `m ≤ n`, the `m`-th derivatives of their differences are
-bounded uniformly by constants tending to `0`
-(`ContMDiffMap.tendsto_addCircle_of_norm_iteratedDeriv_sub_le`). This is how explicit families of
-functions on the circle, given by periodic formulas, are shown to converge in the `C^n` topology.
+Consequently a family of $`C^n` maps on the circle converges in the weak Whitney topology as soon as
+the derivatives of order at most $`n` of their lifts converge locally uniformly on $`\mathbb{R}`
+({forward}`ContMDiffMap.tendsto_addCircle_of_tendstoLocallyUniformly`). In particular lifts of
+periodic functions converge when, for each order $`m \le n`, the $`m`-th derivatives of their
+differences are bounded uniformly by constants tending to $`0`
+({forward}`ContMDiffMap.tendsto_addCircle_of_norm_iteratedDeriv_sub_le`). This is how explicit
+families of functions on the circle, given by periodic formulas, are shown to converge in the $`C^n`
+topology.
 
-The same description holds for maps between circles `AddCircle p → AddCircle q`, through their
-continuous real lifts `F`, `f [x] = [F x]`. Read in charts, such a map is near each point its lift
-plus an integer multiple of the period `q`
-(`AddCircle.exists_extChartAt_comp_eventuallyEq_add_zsmul`), so its coordinate derivatives of
-positive order are those of the lift. The lift itself is only
-defined up to adding a multiple of `q`; normalized to vanish at `0` it is unique. For `1 ≤ n`, a
-family of `C^n` maps of circles converges in the weak Whitney topology exactly when the values at
-`0` converge and the normalized lifts converge in every `C^m`, `m ≤ n`, locally uniformly on `ℝ`
-(`ContMDiffMap.tendsto_addCircle_addCircle_iff_lift`). The two directions are
-`ContMDiffMap.tendsto_addCircle_addCircle_of_lift` and
-`ContMDiffMap.tendstoLocallyUniformly_iteratedFDeriv_lift`,
-`ContMDiffMap.tendstoLocallyUniformly_lift_sub_lift_zero`. This is what makes constructions on
-diffeomorphisms of the circle through their lifts continuous on the diffeomorphism group.
+The same description holds for maps between circles
+$`\operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)`, through their continuous real lifts
+$`F`, $`f([x]) = [F(x)]`. Read in charts, such a map is near each point its lift plus an integer
+multiple of the period $`q` ({name}`AddCircle.exists_extChartAt_comp_eventuallyEq_add_zsmul`), so
+its coordinate derivatives of positive order are those of the lift. The lift itself is only defined
+up to adding a multiple of $`q`; normalized to vanish at $`0` it is unique. For $`1 \le n`, a family
+of $`C^n` maps of circles converges in the weak Whitney topology exactly when the values at $`0`
+converge and the normalized lifts converge in every $`C^m`, $`m \le n`, locally uniformly on
+$`\mathbb{R}` ({forward}`ContMDiffMap.tendsto_addCircle_addCircle_iff_lift`). The two directions are
+{forward}`ContMDiffMap.tendsto_addCircle_addCircle_of_lift` and
+{forward}`ContMDiffMap.tendstoLocallyUniformly_iteratedFDeriv_lift`,
+{forward}`ContMDiffMap.tendstoLocallyUniformly_lift_sub_lift_zero`. This is what makes constructions
+on diffeomorphisms of the circle through their lifts continuous on the diffeomorphism group.
 -/
 
 public section
@@ -70,8 +75,9 @@ theorem chartIteratedFDeriv_addCircle_apply (f : C^n⟮𝓘(ℝ), AddCircle p; �
   filter_upwards [hT.mem_nhds y.property] with u hu
   simp only [Function.comp_apply, AddCircle.extChartAt_symm_apply x hu]
 
-/-- A family of `C^n` maps on the circle converges in the weak Whitney topology when the
-derivatives of order at most `n` of their lifts to `ℝ` converge locally uniformly. -/
+/-- A family of $`C^n` maps on the circle converges in the weak Whitney topology when the
+derivatives of order at most {lean}`n` of their lifts to $`\mathbb{R}` converge locally uniformly.
+-/
 theorem tendsto_addCircle_of_tendstoLocallyUniformly {ι : Type*} {l : Filter ι}
     {f : ι → C^n⟮𝓘(ℝ), AddCircle p; 𝓘(ℝ, F), F⟯} {g : C^n⟮𝓘(ℝ), AddCircle p; 𝓘(ℝ, F), F⟯}
     (h : ∀ m : ℕ, m ≤ n → TendstoLocallyUniformly
@@ -86,9 +92,9 @@ theorem tendsto_addCircle_of_tendstoLocallyUniformly {ι : Type*} {l : Filter ι
   simp only [hφ]
   exact (h m hm).comp _ continuous_subtypeVal
 
-/-- Lifts of `p`-periodic `C^n` functions `f i` converge to the lift of `g` in the weak Whitney
-topology when, for each order `m ≤ n`, eventually `‖(f i - g)⁽ᵐ⁾ t‖ ≤ b m i` for all `t`, with
-bounds `b m i` tending to `0`. -/
+/-- Lifts of {lean}`p`-periodic $`C^n` functions $`f(i)` converge to the lift of {lean}`g` in the
+weak Whitney topology when, for each order $`m \le n`, eventually $`\|(f i - g)^{(m)} t\| \le b m i`
+for all $`t`, with bounds $`b(m, i)` tending to $`0`. -/
 theorem tendsto_addCircle_of_norm_iteratedDeriv_sub_le {ι : Type*} {l : Filter ι}
     {f : ι → ℝ → F} {g : ℝ → F} (hf : ∀ i, Function.Periodic (f i) p)
     (hg : Function.Periodic g p) (hfn : ∀ i, ContDiff ℝ n (f i)) (hgn : ContDiff ℝ n g)
@@ -105,7 +111,7 @@ theorem tendsto_addCircle_of_norm_iteratedDeriv_sub_le {ι : Type*} {l : Filter 
     (hgn.contDiffAt.of_le hm), norm_iteratedFDeriv_eq_norm_iteratedDeriv]
   exact hi t
 
-/-! ### Maps between circles -/
+/-! ## Maps between circles -/
 
 section CircleMaps
 
@@ -115,9 +121,9 @@ variable {q : ℝ} [Fact (0 < q)] {ι : Type*} {l : Filter ι}
   {f : ι → C^n⟮𝓘(ℝ), AddCircle p; 𝓘(ℝ), AddCircle q⟯}
   {g : C^n⟮𝓘(ℝ), AddCircle p; 𝓘(ℝ), AddCircle q⟯} {F : ι → ℝ → ℝ} {G : ℝ → ℝ}
 
-/-- Near a point `w₀` of the chart target, where `g` is read in the charts at `x` and `y` as its
-lift `G` plus `k • q`, so are the maps `f i`, with their lifts `F i` and the same `k`, eventually,
-as soon as the lifts converge locally uniformly. -/
+/-- Near a point {lean}`w₀` of the chart target, where {lean}`g` is read in the charts at {lean}`x`
+and {lean}`y` as its lift {lean}`G` plus $`k \cdot q`, so are the maps $`f(i)`, with their lifts
+$`F(i)` and the same $`k`, eventually, as soon as the lifts converge locally uniformly. -/
 private theorem exists_eventually_extChartAt_comp_eventuallyEq (hG : Continuous G)
     (hfF : ∀ i (x : ℝ), f i x = F i x) (hgG : ∀ x : ℝ, g x = G x)
     (h₀ : TendstoLocallyUniformly F G l) {x : AddCircle p} {y : AddCircle q} {w₀ : ℝ}
@@ -156,8 +162,9 @@ private theorem exists_eventually_extChartAt_comp_eventuallyEq (hG : Continuous 
   exact ⟨(hread (hfF i) hSv.self_of_nhds.2.2 (hFv hSv.self_of_nhds)).2,
     hSv.mono fun v' hv' ↦ (hread (hfF i) hv'.2.2 (hFv hv')).1⟩
 
-/-- The pointwise step of `tendsto_addCircle_addCircle_of_lift`: near a point `w₀` of the chart
-target where `g` passes a chart derivative test, the maps `f i` eventually pass it too. -/
+/-- The pointwise step of {forward}`tendsto_addCircle_addCircle_of_lift`: near a point {lean}`w₀` of
+the chart target where {lean}`g` passes a chart derivative test, the maps $`f(i)` eventually pass it
+too. -/
 private theorem eventually_chartJetSet_of_lift (hG : Continuous G)
     (hfF : ∀ i (x : ℝ), f i x = F i x) (hgG : ∀ x : ℝ, g x = G x)
     (h₀ : TendstoLocallyUniformly F G l) {x : AddCircle p} {y : AddCircle q} {m : ℕ}
@@ -198,10 +205,10 @@ private theorem eventually_chartJetSet_of_lift (hG : Continuous G)
         exact add_lt_add (hi v hvt') hAv
     _ = δ := add_halves δ
 
-/-- **Convergence of circle maps from their lifts.** A family `f i` of `C^n` maps
-`AddCircle p → AddCircle q` converges to `g` in the weak Whitney topology when lifts `F i` of the
-`f i` and a continuous lift `G` of `g` have iterated derivatives of each order `m ≤ n` converging
-locally uniformly on `ℝ`. -/
+/-- *Convergence of circle maps from their lifts.* A family $`f(i)` of $`C^n` maps
+{lean}`AddCircle p → AddCircle q` converges to {lean}`g` in the weak Whitney topology when lifts
+$`F(i)` of the $`f(i)` and a continuous lift {lean}`G` of {lean}`g` have iterated derivatives of
+each order $`m \le n` converging locally uniformly on $`\mathbb{R}`. -/
 theorem tendsto_addCircle_addCircle_of_lift (hG : Continuous G)
     (hfF : ∀ i (x : ℝ), f i x = F i x) (hgG : ∀ x : ℝ, g x = G x)
     (h : ∀ m : ℕ, m ≤ n → TendstoLocallyUniformly (fun i ↦ iteratedFDeriv ℝ m (F i))
@@ -220,10 +227,10 @@ theorem tendsto_addCircle_addCircle_of_lift (hG : Continuous G)
   filter_upwards [Filter.Eventually.curry key] with i hi z hz
   exact hi.self_of_nhdsSet z ⟨z, hz, rfl⟩ z.property
 
-/-- The chart derivative test behind `tendstoLocallyUniformly_iteratedFDeriv_lift`: on a closed
-ball of a chart target where `g` lands in the chart at `y` and the `m`-th derivative of its lift
-`G` stays within `c` of its value at the centre, the `m`-th derivatives of the lifts `F i` of the
-`f i` eventually do so too. -/
+/-- The chart derivative test behind {forward}`tendstoLocallyUniformly_iteratedFDeriv_lift`: on a
+closed ball of a chart target where {lean}`g` lands in the chart at {lean}`y` and the {lean}`m`-th
+derivative of its lift {lean}`G` stays within {lean}`c` of its value at the centre, the {lean}`m`-th
+derivatives of the lifts $`F(i)` of the $`f(i)` eventually do so too. -/
 private theorem eventually_forall_closedBall_dist_iteratedFDeriv_lt (hF : ∀ i, Continuous (F i))
     (hG : Continuous G) (hfF : ∀ i (x : ℝ), f i x = F i x) (hgG : ∀ x : ℝ, g x = G x)
     (hfg : Tendsto f l (𝓝 g)) {m : ℕ} (hm : m ≤ n) (hm₀ : m ≠ 0) {x : AddCircle p}
@@ -251,10 +258,11 @@ private theorem eventually_forall_closedBall_dist_iteratedFDeriv_lt (hF : ∀ i,
   rwa [AddCircle.iteratedFDerivWithin_extChartAt_comp_of_lift (hF i) (hfF i) (hρ hv).1 hfs hm₀,
     mem_ball] at hfd
 
-/-- **Lifts of convergent circle maps.** If `C^n` maps `f i : AddCircle p → AddCircle q` converge
-to `g` in the weak Whitney topology, then for each positive order `m ≤ n` the iterated derivatives
-of continuous lifts of the `f i` converge locally uniformly on `ℝ` to those of a continuous lift
-of `g`. -/
+/-- *Lifts of convergent circle maps.* If $`C^n` maps
+$`f(i) \colon \operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)` converge to {lean}`g` in
+the weak Whitney topology, then for each positive order $`m \le n` the iterated derivatives of
+continuous lifts of the $`f(i)` converge locally uniformly on $`\mathbb{R}` to those of a continuous
+lift of {lean}`g`. -/
 theorem tendstoLocallyUniformly_iteratedFDeriv_lift (hF : ∀ i, Continuous (F i))
     (hG : Continuous G) (hfF : ∀ i (x : ℝ), f i x = F i x) (hgG : ∀ x : ℝ, g x = G x)
     (hfg : Tendsto f l (𝓝 g)) {m : ℕ} (hm : m ≤ n) (hm₀ : m ≠ 0) :
@@ -297,10 +305,11 @@ theorem tendstoLocallyUniformly_iteratedFDeriv_lift (hF : ∀ i, Continuous (F i
     _ < ε / 2 + ε / 2 := add_lt_add hvd hfd
     _ = ε := add_halves ε
 
-/-- **Normalized lifts of convergent circle maps.** If `C^n` maps `f i : AddCircle p → AddCircle q`,
-`1 ≤ n`, converge to `g` in the weak Whitney topology, then continuous lifts of the `f i`,
-normalized to vanish at `0`, converge locally uniformly on `ℝ` to the normalized continuous lift
-of `g`. -/
+/-- *Normalized lifts of convergent circle maps.* If $`C^n` maps
+$`f(i) \colon \operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)`, $`1 \le n`, converge to
+{lean}`g` in the weak Whitney topology, then continuous lifts of the $`f(i)`, normalized to vanish
+at $`0`, converge locally uniformly on $`\mathbb{R}` to the normalized continuous lift of {lean}`g`.
+-/
 theorem tendstoLocallyUniformly_lift_sub_lift_zero (hn : 1 ≤ n) (hF : ∀ i, Continuous (F i))
     (hG : Continuous G) (hfF : ∀ i (x : ℝ), f i x = F i x) (hgG : ∀ x : ℝ, g x = G x)
     (hfg : Tendsto f l (𝓝 g)) :
@@ -338,11 +347,13 @@ theorem tendstoLocallyUniformly_lift_sub_lift_zero (hn : 1 ≤ n) (hF : ∀ i, C
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
         nlinarith
 
-/-- **The weak Whitney topology on circle maps, through lifts.** For `1 ≤ n`, `C^n` maps
-`f i : AddCircle p → AddCircle q` with continuous lifts `F i` converge to `g`, with continuous lift
-`G`, exactly when their values at `0` converge and, for each order `m ≤ n`, the iterated
-derivatives of the lifts normalized to vanish at `0` converge locally uniformly on `ℝ`. The
-normalized lift `x ↦ F x - F 0` does not depend on the choice of the lift. -/
+/-- *The weak Whitney topology on circle maps, through lifts.* For $`1 \le n`, $`C^n` maps
+$`f(i) \colon \operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)` with continuous lifts
+$`F(i)` converge to {lean}`g`, with continuous lift {lean}`G`, exactly when their values at $`0`
+converge and, for each order $`m \le n`, the iterated derivatives of the lifts normalized to vanish
+at $`0` converge locally uniformly on $`\mathbb{R}`. The normalized lift $`x \mapsto F x - F 0` does
+not depend on the choice of the lift.
+-/
 theorem tendsto_addCircle_addCircle_iff_lift (hn : 1 ≤ n) (hF : ∀ i, Continuous (F i))
     (hG : Continuous G) (hfF : ∀ i (x : ℝ), f i x = F i x) (hgG : ∀ x : ℝ, g x = G x) :
     Tendsto f l (𝓝 g) ↔ Tendsto (fun i ↦ f i 0) l (𝓝 (g 0)) ∧ ∀ m : ℕ, m ≤ n →

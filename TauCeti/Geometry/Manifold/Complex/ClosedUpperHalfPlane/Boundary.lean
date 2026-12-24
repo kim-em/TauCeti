@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.ClosedUpperHalfPlane
 import TauCeti.Geometry.Manifold.Boundary.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary points in charts of the closed upper half-plane
 
-Let `X` be a charted space modelled on the closed upper half-plane, for instance a Riemann
-surface with boundary. Read in the extended chart `φ.extend closedUpperHalfPlaneModel` of any
-chart `φ` of `X`, the boundary points of `X` are exactly the real points of the extended target
-(`OpenPartialHomeomorph.isBoundaryPoint_extend_symm_iff`). Consequently, over an open set of `X`
-without boundary points, the coordinate domain of a chart is open in `ℂ`
-(`OpenPartialHomeomorph.isOpen_extend_target_inter_preimage_of_subset_compl`), the interior
-counterpart of `OpenPartialHomeomorph.exists_isOpen_extend_target_inter_preimage`.
+Let $`X` be a charted space modelled on the closed upper half-plane, for instance a Riemann surface
+with boundary. Read in the extended chart $`\varphi.\mathrm{extend}(I)` (see
+{name}`OpenPartialHomeomorph.extend`, with $`I` the model
+{name}`TauCeti.closedUpperHalfPlaneModel`) of any chart $`\varphi` of $`X`, the boundary points
+of $`X` are exactly the real points of the extended target
+({forward}`OpenPartialHomeomorph.isBoundaryPoint_extend_symm_iff`). Consequently, over an open set
+of $`X` without boundary points, the coordinate domain of a chart is open in $`\mathbb{C}`
+({forward}`OpenPartialHomeomorph.isOpen_extend_target_inter_preimage_of_subset_compl`), the interior
+counterpart of {name}`OpenPartialHomeomorph.exists_isOpen_extend_target_inter_preimage`.
 
 Both are topological statements: they hold for every chart, in an atlas or not, by the
-topological invariance of the boundary (`OpenPartialHomeomorph.isBoundaryPoint_iff`).
+topological invariance of the boundary ({name}`OpenPartialHomeomorph.isBoundaryPoint_iff`).
 -/
 
 public section
@@ -45,9 +50,9 @@ theorem isBoundaryPoint_extend_symm_iff (φ : OpenPartialHomeomorph X ClosedUppe
     (φ.map_target hz.1)
   simpa [φ.right_inv hz.1, coe_closedUpperHalfPlaneModel_symm_of_im_nonneg hz.2] using h
 
-/-- Over an open set `t` without boundary points, the coordinate domain of a chart `φ` of a space
-modelled on the closed upper half-plane is open in `ℂ`: it is relatively open in the closed upper
-half-plane and avoids the real axis. -/
+/-- Over an open set {lean}`t` without boundary points, the coordinate domain of a chart {lean}`φ`
+of a space modelled on the closed upper half-plane is open in $`\mathbb{C}`: it is relatively open
+in the closed upper half-plane and avoids the real axis. -/
 theorem isOpen_extend_target_inter_preimage_of_subset_compl
     (φ : OpenPartialHomeomorph X ClosedUpperHalfPlane) {t : Set X} (ht : IsOpen t)
     (htb : t ⊆ (closedUpperHalfPlaneModel.boundary X)ᶜ) :

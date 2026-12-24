@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth inversion of operator families on manifolds
 
-A family of continuous linear equivalences whose underlying operators depend `C^n` on a
-manifold parameter has a `C^n` family of inverse operators. These lemmas apply smooth operator
+A family of continuous linear equivalences whose underlying operators depend $`C^n` on a
+manifold parameter has a $`C^n` family of inverse operators. These lemmas apply smooth operator
 inversion at each equivalence, without requiring a manifold structure on the space of equivalences.
 
-More generally, a family `f : M → F₁ →L[𝕜'] F₂` of continuous linear maps between Banach spaces
-over `𝕜'` that is `C^n` over a subfield `𝕜` has `C^n` inverses `y ↦ (f y).inverse` wherever it is
-invertible (`ContMDiffWithinAt.clm_inverse`, `ContMDiffOn.clm_inverse`): inversion is `C^n` at
-every invertible operator (`ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse`), also over
-`𝕜`. The main example is a family of complex-linear maps on a real manifold.
+More generally, a family $`f : M \to (F_1 \to F_2)`, with values continuous $`\mathbb{k}'`-linear
+maps from $`F_1` to $`F_2`, of continuous linear maps between Banach spaces over $`\mathbb{k}'` that
+is $`C^n` over a subfield $`\mathbb{k}` has $`C^n` inverses $`y \mapsto f(y)^{-1}` (given by
+{name}`ContinuousLinearMap.inverse`) wherever it is invertible
+({forward}`ContMDiffWithinAt.clm_inverse`, {forward}`ContMDiffOn.clm_inverse`): inversion is $`C^n`
+at every invertible operator ({name}`ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse`), also
+over $`\mathbb{k}`. The main example is a family of complex-linear maps on a real manifold.
 -/
 
 public section
@@ -34,8 +39,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {A : M → E ≃L[𝕜] F} {n : WithTop ℕ∞} {x : M}
 
-/-- A family of inverse continuous linear equivalences is `C^n` at a point whenever the
-forward operators are `C^n` there. -/
+/-- A family of inverse continuous linear equivalences is $`C^n` at a point whenever the
+forward operators are $`C^n` there. -/
 theorem ContMDiffAt.continuousLinearEquiv_symm
     (hA : ContMDiffAt I 𝓘(𝕜, E →L[𝕜] F) n (fun y ↦ (A y : E →L[𝕜] F)) x) :
     ContMDiffAt I 𝓘(𝕜, F →L[𝕜] E) n (fun y ↦ ((A y).symm : F →L[𝕜] E)) x := by
@@ -46,7 +51,7 @@ theorem ContMDiffAt.continuousLinearEquiv_symm
   rw [heq]
   exact ContDiffAt.comp_contMDiffAt (contDiffAt_map_inverse (A x)) hA
 
-/-- A `C^n` family of continuous linear equivalences has a `C^n` family of inverse operators. -/
+/-- A $`C^n` family of continuous linear equivalences has a $`C^n` family of inverse operators. -/
 theorem ContMDiff.continuousLinearEquiv_symm
     (hA : ContMDiff I 𝓘(𝕜, E →L[𝕜] F) n fun y ↦ (A y : E →L[𝕜] F)) :
     ContMDiff I 𝓘(𝕜, F →L[𝕜] E) n fun y ↦ ((A y).symm : F →L[𝕜] E) :=
@@ -59,15 +64,15 @@ variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 �
   [IsScalarTower 𝕜 𝕜' F₁] [NormedAddCommGroup F₂] [NormedSpace 𝕜' F₂] [NormedSpace 𝕜 F₂]
   [IsScalarTower 𝕜 𝕜' F₂] {f : M → F₁ →L[𝕜'] F₂} {s : Set M}
 
-/-- The inverses of an operator family that is `C^n` within `s` at a point where it is invertible
-are `C^n` within `s` at that point. -/
+/-- The inverses of an operator family that is $`C^n` within {lean}`s` at a point where it is
+invertible are $`C^n` within {lean}`s` at that point. -/
 theorem ContMDiffWithinAt.clm_inverse [CompleteSpace F₁]
     (hf : ContMDiffWithinAt I 𝓘(𝕜, F₁ →L[𝕜'] F₂) n f s x) (hx : (f x).IsInvertible) :
     ContMDiffWithinAt I 𝓘(𝕜, F₂ →L[𝕜'] F₁) n (fun y ↦ (f y).inverse) s x :=
   ((hx.contDiffAt_map_inverse (𝕜 := 𝕜')).restrict_scalars 𝕜).contMDiffAt.comp_contMDiffWithinAt x hf
 
-/-- The inverses of an operator family that is `C^n` on `s` and invertible at every point of `s`
-are `C^n` on `s`. -/
+/-- The inverses of an operator family that is $`C^n` on {lean}`s` and invertible at every point of
+{lean}`s` are $`C^n` on {lean}`s`. -/
 theorem ContMDiffOn.clm_inverse [CompleteSpace F₁]
     (hf : ContMDiffOn I 𝓘(𝕜, F₁ →L[𝕜'] F₂) n f s) (hinv : ∀ y ∈ s, (f y).IsInvertible) :
     ContMDiffOn I 𝓘(𝕜, F₂ →L[𝕜'] F₁) n (fun y ↦ (f y).inverse) s :=

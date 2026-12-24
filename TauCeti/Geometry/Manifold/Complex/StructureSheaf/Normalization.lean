@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.LocalRing
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.DiscreteValuationRing
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 
+set_option doc.verso true
+
 /-!
 # Normalization of an analytic node
 
@@ -24,14 +26,14 @@ the branch stalks are discrete valuation rings, and hence integrally closed; the
 exactly the integral closure in this total ring of fractions. The node itself is not integrally
 closed: the idempotent separating its branches does not descend.
 
-The fraction-ring and integral-closure proofs adapt the corresponding polynomial-node
-arguments in `TauCeti.RingTheory.Node.Normalization` to two possibly different holomorphic
+The fraction-ring and integral-closure proofs adapt the corresponding polynomial-node arguments in
+{module -checked}`TauCeti.RingTheory.Node.Normalization` to two possibly different holomorphic
 stalks. No identification of convergent germs with formal power series is used.
 
 ## References
 
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46.
-* Otto Forster, *Lectures on Riemann Surfaces*, §§1, 6, for holomorphic and meromorphic germs.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§1, 6, for holomorphic and meromorphic germs.
 -/
 
 public noncomputable section
@@ -60,8 +62,8 @@ variable (K L : Type*) [CommRing K]
   [Algebra ((holomorphicStructureSheaf I X).presheaf.stalk p) K]
   [CommRing L] [Algebra ((holomorphicStructureSheaf J Y).presheaf.stalk q) L]
 
-/-- Restriction to the two branches followed by the algebra maps to `K` and `L`. For branch
-fraction fields this is the inclusion into pairs of meromorphic germs. -/
+/-- Restriction to the two branches followed by the algebra maps to {lean}`K` and {lean}`L`. For
+branch fraction fields this is the inclusion into pairs of meromorphic germs. -/
 def branchFractionMap : N →+* K × L :=
   ((algebraMap A K).prodMap (algebraMap B L)).comp (nodeLocalRing I J p q).subtype
 

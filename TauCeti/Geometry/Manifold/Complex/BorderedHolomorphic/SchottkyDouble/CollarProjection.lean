@@ -7,46 +7,53 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDouble.DefiningFunction
 public import TauCeti.Geometry.Manifold.IntegralCurve.LevelRetraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A collar projection of a Riemann surface with boundary through its Schottky double
 
-Let `M` be a Hausdorff, second-countable Riemann surface with compact boundary `A`, and `D` its
-Schottky double, with sheet swap `τ` and seam `inl '' A`, the fixed set of `τ`. This file
-constructs a *collar projection* of `M`: a map `ρ : M → M` from an open neighbourhood `U` of the
-boundary onto the boundary, fixing the boundary, which is smooth when read on the double through
-the fold (`TauCeti.SchottkyDouble.exists_collarProjection`). These are the collar hypotheses of
-`TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`, under which a complex core
-constant along the fibres of `ρ` has a smooth double. The map `ρ` is also continuous on all of `M`,
-so cores can be pulled back along it.
+Let $`M` be a Hausdorff, second-countable Riemann surface with compact boundary $`A`, and $`D` its
+Schottky double, with sheet swap $`\tau` and seam $`\operatorname{inl}(A)`, the fixed set of
+$`\tau`. This file constructs a _collar projection_ of $`M`: a map $`\rho : M \to M` from an open
+neighbourhood $`U` of the boundary onto the boundary, fixing the boundary, which is smooth when read
+on the double through the fold ({forward}`TauCeti.SchottkyDouble.exists_collarProjection`). These
+are the collar hypotheses of
+{name (scope := "TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle")}`TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`,
+under which a complex core constant along the fibres of $`\rho` has a smooth double. The map $`\rho`
+is also continuous on all of $`M`, so cores can be pulled back along it.
 
-The construction goes through the double. A smooth defining function `g` of the seam which is odd
-under `τ` (`TauCeti.SchottkyDouble.exists_odd_definingFunction`) has the seam as a compact regular
-zero level, and `τ` reverses its sign and fixes the zero level. Flowing to the zero level along a
-field which `τ` reverses gives a smooth retraction `r` of a neighbourhood `W` of the seam onto the
-seam, invariant under `τ` on `W`
-(`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive_of_eqOn`, here
-`TauCeti.SchottkyDouble.exists_retraction_seam`).
+The construction goes through the double. A smooth defining function $`g` of the seam which is odd
+under $`\tau` ({name}`TauCeti.SchottkyDouble.exists_odd_definingFunction`) has the seam as a compact
+regular zero level, and $`\tau` reverses its sign and fixes the zero level. Flowing to the zero
+level along a field which $`\tau` reverses gives a smooth retraction $`r` of a neighbourhood $`W` of
+the seam onto the seam, invariant under $`\tau` on $`W`
+({name}`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive_of_eqOn`, here
+{forward}`TauCeti.SchottkyDouble.exists_retraction_seam`).
 
-The collar projection is `ρ x = fold (r (inl x))` on `U = inl⁻¹ W`. Since `r` is invariant under
-`τ`, a point and its mirror image have the same image, so `ρ ∘ fold = fold ∘ r` on `fold⁻¹ U`.
-The fold is not differentiable across the seam, but it is smooth read within the first copy of
-`M` (`TauCeti.SchottkyDouble.contMDiffOn_fold_range_inl`), and `r` maps `fold⁻¹ U` into the seam,
-which lies in the first copy; so `fold ∘ r`, hence `ρ ∘ fold`, is smooth on `fold⁻¹ U`.
+The collar projection is $`\rho(x) = \operatorname{fold}(r(\operatorname{inl}(x)))` on
+$`U = \operatorname{inl}^{-1}(W)`. Since $`r` is invariant under $`\tau`, a point and its mirror
+image have the same image, so $`\rho \circ \operatorname{fold} = \operatorname{fold} \circ r` on
+$`\operatorname{fold}^{-1}(U)`. The fold is not differentiable across the seam, but it is smooth
+read within the first copy of $`M` ({name}`TauCeti.SchottkyDouble.contMDiffOn_fold_range_inl`), and
+$`r` maps $`\operatorname{fold}^{-1}(U)` into the seam, which lies in the first copy; so
+$`\operatorname{fold} \circ r`, hence $`\rho \circ \operatorname{fold}`, is smooth on
+$`\operatorname{fold}^{-1}(U)`.
 
 ## Main results
 
-* `TauCeti.SchottkyDouble.exists_retraction_seam`: a smooth retraction of a neighbourhood of the
-  seam onto the seam, invariant under the sheet swap.
-* `TauCeti.SchottkyDouble.exists_collarProjection`: a collar projection of `M` which is smooth
-  when read on the double through the fold, smooth on a neighbourhood `U` of the boundary, and
-  continuous on `M`.
+* {forward}`TauCeti.SchottkyDouble.exists_retraction_seam`: a smooth retraction of a neighbourhood
+  of the seam onto the seam, invariant under the sheet swap.
+* {forward}`TauCeti.SchottkyDouble.exists_collarProjection`: a collar projection of $`M` which is
+  smooth when read on the double through the fold, smooth on a neighbourhood $`U` of the boundary,
+  and continuous on $`M`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.3, for the doubled bundle built on a collar.
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, Section 5, for collars
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, Section 5, for collars
   obtained by flowing to a regular level.
 -/
 
@@ -63,9 +70,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
 local notation "A" => (borderedInterior M : Set M)ᶜ
 local notation "D" => SchottkyDouble M
 
-/-- **An invariant retraction onto the seam.** If the boundary of `M` is compact, there are a
-smooth map `r` of the Schottky double fixing the seam pointwise and an open neighbourhood `W` of
-the seam such that `r` maps `W` into the seam and is invariant under the sheet swap on `W`. -/
+/-- *An invariant retraction onto the seam.* If the boundary of {lean}`M` is compact, there are a
+smooth map $`r` of the Schottky double fixing the seam pointwise and an open neighbourhood $`W` of
+the seam such that $`r` maps $`W` into the seam and is invariant under the sheet swap on $`W`. -/
 theorem exists_retraction_seam (hA : IsCompact A) :
     ∃ r : D → D, ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ r ∧ (∀ z ∈ DoubleAlong.inl A '' A, r z = z) ∧
       ∃ W, IsOpen W ∧ DoubleAlong.inl A '' A ⊆ W ∧
@@ -91,13 +98,14 @@ theorem exists_retraction_seam (hA : IsCompact A) :
   obtain ⟨h0, hτ⟩ := hrW z hz
   exact ⟨(hzero _).1 h0, by simpa only [coe_swapDiffeomorph] using hτ⟩
 
-/-- **A collar projection through the double.** If the boundary `A` of `M` is compact, there are an
-open neighbourhood `U` of `A` and a continuous map `ρ : M → M` which maps `U` into `A`, fixes `A`
-pointwise, is smooth on `U`, and is smooth on `fold⁻¹ U` when read on the Schottky double through
-the fold.
+/-- *A collar projection through the double.* If the boundary $`A` of {lean}`M` is compact, there
+are an open neighbourhood $`U` of $`A` and a continuous map $`\rho : M \to M` which maps $`U` into
+$`A`, fixes $`A` pointwise, is smooth on $`U`, and is smooth on $`\operatorname{fold}^{-1}(U)` when
+read on the Schottky double through the fold.
 
 The last property is the regularity required of a collar projection by
-`TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`. -/
+{name (scope := "TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle")}`TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`.
+-/
 theorem exists_collarProjection (hA : IsCompact A) :
     ∃ U : Set M, IsOpen U ∧ A ⊆ U ∧ ∃ ρ : M → M, Continuous ρ ∧ MapsTo ρ U A ∧
       (∀ x ∈ A, ρ x = x) ∧

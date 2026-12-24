@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DualGraph.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of stable types of bordered domains
@@ -16,35 +19,35 @@ isomorphism. This is the discrete part of the compactness of stable domains: a s
 nodal domains with boundary and punctures of fixed topological type has a subsequence of constant
 combinatorial type, before any analytic chart is chosen.
 
-`TauCeti.BorderedDualGraph.exists_finset_stable_representatives` supplies actual stable dual graphs,
-not only bounds on their numbers of components and nodes. The representatives have their
-components, nodes and collapsed circles in `Type`, while the dual graph being represented may live
-in any universe. The labels of the interior and boundary special points are preserved
-individually, so original and auxiliary marks and the signs of the ends are never mixed. The domains
-need not be connected; loops and multiple nodes are allowed.
+{forward}`TauCeti.BorderedDualGraph.exists_finset_stable_representatives` supplies actual stable
+dual graphs, not only bounds on their numbers of components and nodes. The representatives have
+their components, nodes and collapsed circles in {lean}`Type`, while the dual graph being
+represented may live in any universe. The labels of the interior and boundary special points are
+preserved individually, so original and auxiliary marks and the signs of the ends are never mixed.
+The domains need not be connected; loops and multiple nodes are allowed.
 
-The proof enumerates the possible endpoint, genus, boundary, collapsed-circle and marking
-functions on standard finite carriers. Stability bounds the numbers of components, of nodes and of
-collapsed circles, and the genus and number of boundary circles of every component, in terms of
-`χ`, `#ι` and `#κ` alone (`TauCeti.BorderedDualGraph.IsStable.card_vertex_le` and the companion
-bounds next to it), so finitely many carriers suffice. It does not choose an ordering of the
-branches of the nodes invariant under automorphisms: the resulting isomorphisms are the
-unordered-branch `TauCeti.BorderedDualGraph.Iso`. The argument follows the closed-curve
-`TauCeti.DualGraph.exists_finset_stable_representatives`, extended to boundary nodes, collapsed
-circles and boundary special points.
+The proof enumerates the possible endpoint, genus, boundary, collapsed-circle and marking functions
+on standard finite carriers. Stability bounds the numbers of components, of nodes and of collapsed
+circles, and the genus and number of boundary circles of every component, in terms of $`\chi`,
+$`\#\iota` and $`\#\kappa` alone ({name}`TauCeti.BorderedDualGraph.IsStable.card_vertex_le` and the
+companion bounds next to it), so finitely many carriers suffice. It does not choose an ordering of
+the branches of the nodes invariant under automorphisms: the resulting isomorphisms are the
+unordered-branch {name}`TauCeti.BorderedDualGraph.Iso`. The argument follows the closed-curve
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.DualGraph.Finite")}`TauCeti.DualGraph.exists_finset_stable_representatives`,
+extended to boundary nodes, collapsed circles and boundary special points.
 
 ## Main results
 
-* `TauCeti.BorderedDualGraph.exists_finset_representatives_of_bounds`: finitely many dual graphs
-  represent every dual graph with bounded numbers of components, nodes and collapsed circles and
-  bounded genera and numbers of boundary circles.
-* `TauCeti.BorderedDualGraph.exists_finset_stable_representatives`: finitely many stable dual graphs
-  represent every stable dual graph of a given Euler characteristic.
+* {forward}`TauCeti.BorderedDualGraph.exists_finset_representatives_of_bounds`: finitely many dual
+  graphs represent every dual graph with bounded numbers of components, nodes and collapsed circles
+  and bounded genera and numbers of boundary circles.
+* {forward}`TauCeti.BorderedDualGraph.exists_finset_stable_representatives`: finitely many stable
+  dual graphs represent every stable dual graph of a given Euler characteristic.
 
 ## References
 
 * F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki and E. Zehnder, *Compactness results in
-  symplectic field theory*, Geom. Topol. **7** (2003), 799–888, arXiv:math/0308183, §4.1 and §4.4
+  symplectic field theory*, Geom. Topol. *7* (2003), 799–888, arXiv:math/0308183, §4.1 and §4.4
   (stable punctured nodal Riemann surfaces and the finiteness of their combinatorial types).
 -/
 
@@ -150,10 +153,11 @@ theorem exists_finset_representatives_of_bounds [Finite ι] [Finite κ] (N : ℕ
       vertexEquiv_marking := fun i ↦ rfl
       vertexEquiv_boundaryMarking := fun j ↦ rfl }
 
-/-- **Finiteness of stable types.** For a fixed Euler characteristic `χ` of the smoothing and fixed
-finite sets of interior and boundary special points, finitely many stable dual graphs represent all
-stable dual graphs of nodal domains with boundary, up to isomorphism preserving the labels of the
-special points. Every representative is itself stable, with Euler characteristic `χ`. -/
+/-- *Finiteness of stable types.* For a fixed Euler characteristic {lean}`χ` of the smoothing and
+fixed finite sets of interior and boundary special points, finitely many stable dual graphs
+represent all stable dual graphs of nodal domains with boundary, up to isomorphism preserving the
+labels of the special points. Every representative is itself stable, with Euler characteristic
+{lean}`χ`. -/
 theorem exists_finset_stable_representatives [Fintype ι] [Fintype κ] (χ : ℤ) :
     ∃ S : Finset (BorderedDualGraph.{0} ι κ),
       (∀ H ∈ S, H.IsStable ∧ H.eulerChar = χ) ∧

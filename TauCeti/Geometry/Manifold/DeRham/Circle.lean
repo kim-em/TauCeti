@@ -20,77 +20,96 @@ import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Parametrization
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import TauCeti.Topology.Circle.Arc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angular form on the circle: de Rham class, pullback calculus, integral, time coordinate
 
-The angular form `dθ` on the unit circle `S¹ ⊆ ℂ` is the pullback, along the inclusion, of the
-`1`-form `x dy − y dx` on the plane `ℂ = ℝ²`. It is a smooth form on `S¹`, and it is closed for
-dimension reasons: every `1`-form on a `1`-dimensional manifold is closed.
+The angular form $`d\theta` on the unit circle $`S^1 \subseteq \mathbb{C}` is the pullback, along
+the inclusion, of the $`1`-form $`x dy - y dx` on the plane $`\mathbb{C} = \mathbb{R}^2`. It is a
+smooth form on $`S^1`, and it is closed for dimension reasons: every $`1`-form on a $`1`-dimensional
+manifold is closed.
 
-Along the standard parametrization `t ↦ exp (t i)` of the circle, the angular form integrates to
-the length of the parameter interval (`TauCeti.pathIntegral_circleAngularForm_circleExp`). The
-loop over `[0, 2π]` therefore has period `2π ≠ 0`, whereas exact forms integrate to zero around
-closed curves. Hence `dθ` is closed but not exact, and its class in `H¹_dR(S¹)` is nonzero: the
-circle has nontrivial first de Rham cohomology, unlike the normed spaces of
-`TauCeti.subsingleton_deRhamCohomology_normedSpace`.
+Along the standard parametrization $`t \mapsto \exp(t i)` of the circle, the angular form integrates
+to the length of the parameter interval
+({forward}`TauCeti.pathIntegral_circleAngularForm_circleExp`). The loop over $`[0, 2\pi]` therefore
+has period $`2\pi \ne 0`, whereas exact forms integrate to zero around closed curves. Hence
+$`d\theta` is closed but not exact, and its class in $`H^1_{dR}(S^1)` is nonzero: the circle has
+nontrivial first de Rham cohomology, unlike the normed spaces of
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.NormedSpace")}`TauCeti.subsingleton_deRhamCohomology_normedSpace`.
 
-The angular form vanishes nowhere, so it orients the circle (`TauCeti.circleOrientation`, the
-counterclockwise orientation). Computing through the positively oriented parametrization
-`z ↦ exp (z₀ i)` of the circle minus one point, the oriented integral of `dθ` is `2π`, and its
-absolute value is `2π` for either orientation of the circle.
+The angular form vanishes nowhere, so it orients the circle ({forward}`TauCeti.circleOrientation`,
+the counterclockwise orientation). Computing through the positively oriented parametrization
+$`z \mapsto \exp(z_0 i)` of the circle minus one point, the oriented integral of $`d\theta` is
+$`2\pi`, and its absolute value is $`2\pi` for either orientation of the circle.
 
-For any differentiable circle-valued map `f : M → Circle`, the pulled-back angular form `f^* dθ` is
-the imaginary part of the logarithmic derivative `dlog f`
-(`TauCeti.mpullback_circleAngularForm_apply_eq_im_mlogDeriv`). Because `dlog` turns pointwise
-products into sums, pullback of `dθ` turns pointwise multiplication into addition, inversion into
-negation, division into subtraction, negation into the identity, and integer powers into scalar
-multiplication; on `Circle` itself, `(· ^ k)^* dθ = k • dθ`
-(`TauCeti.mpullback_zpow_id_circleAngularForm`).
+For any differentiable circle-valued map {forward_lean (ns := TauCeti)}`f : M → Circle`, the
+pulled-back angular form $`f^* d\theta` is the imaginary part of the logarithmic derivative
+$`\operatorname{dlog}(f)` ({forward}`TauCeti.mpullback_circleAngularForm_apply_eq_im_mlogDeriv`).
+Because $`\operatorname{dlog}` turns pointwise products into sums, pullback of $`d\theta` turns
+pointwise multiplication into addition, inversion into negation, division into subtraction, negation
+into the identity, and integer powers into scalar multiplication; on {name}`Circle` itself,
+$`(\cdot^k)^* d\theta = k \cdot d\theta` ({forward}`TauCeti.mpullback_zpow_id_circleAngularForm`).
 
-The standard parametrization pulls `dθ` back to `dt` on `ℝ`
-(`TauCeti.mpullback_circleExp_circleAngularForm`). Through the identification
-`AddCircle.toCircle : AddCircle p → Circle`, `[t] ↦ exp (2π i t / p)`, of the circle of period
-`p > 0` with the unit circle (`AddCircle.diffeomorphCircle`), the angular form and the time form
-`dt_p` of `AddCircle p` therefore differ by the constant factor of the angle `θ = 2π t / p`: `dθ`
-pulls back to `(2π / p) dt_p` (`AddCircle.mpullback_toCircle_circleAngularForm`), and `dt_p`
-corresponds to `(p / 2π) dθ` on the unit circle
-(`AddCircle.mpullback_homeomorphCircle_symm_timeForm`).
-In particular the time form of the unit-period circle is `dθ / 2π`. Since the factor is positive,
-`toCircle` carries the positive orientation of `AddCircle p` to the counterclockwise orientation
-(`AddCircle.isOrientationPreservingAt_toCircle`).
+The standard parametrization pulls $`d\theta` back to $`dt` on $`\mathbb{R}`
+({forward}`TauCeti.mpullback_circleExp_circleAngularForm`). Through the identification
+{forward_lean (ns := AddCircle)}`AddCircle.toCircle : AddCircle p → Circle`,
+$`[t] \mapsto \exp(2\pi i t / p)`, of the circle of period $`p > 0` with the unit circle
+({name}`AddCircle.diffeomorphCircle`), the angular form and the time form $`dt_p` of
+{name}`AddCircle` $`p` therefore differ by the constant factor of the angle $`\theta = 2\pi t / p`:
+$`d\theta` pulls back to $`(2\pi / p) dt_p`
+({forward}`AddCircle.mpullback_toCircle_circleAngularForm`), and $`dt_p` corresponds to
+$`(p / 2\pi) d\theta` on the unit circle
+({forward}`AddCircle.mpullback_homeomorphCircle_symm_timeForm`). In particular the time form of the
+unit-period circle is $`d\theta / 2\pi`. Since the factor is positive,
+{forward_lean (ns := AddCircle)}`toCircle` carries the positive orientation of {name}`AddCircle`
+$`p` to the counterclockwise orientation ({forward}`AddCircle.isOrientationPreservingAt_toCircle`).
 
 ## Main declarations
 
-* `TauCeti.planeAngularForm`: the `1`-form `x dy − y dx` on `ℂ`.
-* `TauCeti.circleAngularForm`: the angular form `dθ` on `Circle`, its pullback along the
-  inclusion.
-* `TauCeti.circleAngularForm_apply`: evaluation of `dθ` via the ambient derivative in `ℂ`.
-* `TauCeti.circleAngularClosedForm`: `dθ` as a smooth closed form.
-* `TauCeti.mextDeriv_circleAngularForm`: `dθ` is closed.
-* `TauCeti.pathIntegral_circleAngularForm_circleExp`: `∫_{exp (· i)} dθ = b − a` over `a..b`.
-* `TauCeti.pathIntegral_circleAngularForm_circleExp_two_pi_mul`: `∫_{exp (2π i ·)} dθ = 2π`
-  over `[0, 1]`.
-* `TauCeti.circleAngularClosedForm_notMem_exactForms`: `dθ` is not exact.
-* `TauCeti.deRhamCohomology.mk_circleAngularClosedForm_ne_zero`: `[dθ] ≠ 0` in `H¹_dR(S¹)`.
-* `TauCeti.circleOrientation`, `TauCeti.circleOrientation_def`: the orientation of the circle on
-  which `dθ` is positive.
-* `TauCeti.integralTopForm_circleOrientation_circleAngularForm`: `∫_{S¹} dθ = 2π`.
-* `TauCeti.abs_integralTopForm_circleAngularForm`: `|∫_{S¹} dθ| = 2π` for every orientation.
-* `TauCeti.mpullback_circleAngularForm_apply_eq_im_mlogDeriv`,
-  `TauCeti.mpullback_mul_circleAngularForm`, `TauCeti.mpullback_inv_circleAngularForm`,
-  `TauCeti.mpullback_div_circleAngularForm`, `TauCeti.mpullback_pow_circleAngularForm`,
-  `TauCeti.mpullback_zpow_circleAngularForm`, `TauCeti.mpullback_neg_circleAngularForm`,
-  `TauCeti.mpullback_zpow_id_circleAngularForm`: pullback calculus of `dθ` under group operations
-  and integer powers.
-* `TauCeti.mpullback_circleExp_circleAngularForm`: `t ↦ exp (t i)` pulls `dθ` back to `dt`.
-* `AddCircle.mpullback_toCircle_circleAngularForm`: `toCircle` pulls `dθ` back to `(2π / p) dt_p`.
-* `AddCircle.mpullback_homeomorphCircle_symm_timeForm`: on the unit circle, `dt_p = (p / 2π) dθ`.
-* `AddCircle.isOrientationPreservingAt_toCircle`: `toCircle` preserves orientation.
+* {forward}`TauCeti.planeAngularForm`: the $`1`-form $`x dy - y dx` on $`\mathbb{C}`.
+* {forward}`TauCeti.circleAngularForm`: the angular form $`d\theta` on {name}`Circle`, its pullback
+  along the inclusion.
+* {forward}`TauCeti.circleAngularForm_apply`: evaluation of $`d\theta` via the ambient derivative in
+  $`\mathbb{C}`.
+* {forward}`TauCeti.circleAngularClosedForm`: $`d\theta` as a smooth closed form.
+* {forward}`TauCeti.mextDeriv_circleAngularForm`: $`d\theta` is closed.
+* {forward}`TauCeti.pathIntegral_circleAngularForm_circleExp`:
+  $`\int_{\exp(\cdot\, i)} d\theta = b - a` over $`a..b`.
+* {forward}`TauCeti.pathIntegral_circleAngularForm_circleExp_two_pi_mul`:
+  $`\int_{\exp(2\pi i \cdot)} d\theta = 2\pi` over $`[0, 1]`.
+* {forward}`TauCeti.circleAngularClosedForm_notMem_exactForms`: $`d\theta` is not exact.
+* {forward}`TauCeti.deRhamCohomology.mk_circleAngularClosedForm_ne_zero`: $`[d\theta] \ne 0` in
+  $`H^1_{dR}(S^1)`.
+* {forward}`TauCeti.circleOrientation`, {forward}`TauCeti.circleOrientation_def`: the orientation of
+  the circle on which $`d\theta` is positive.
+* {forward}`TauCeti.integralTopForm_circleOrientation_circleAngularForm`:
+  $`\int_{S^1} d\theta = 2\pi`.
+* {forward}`TauCeti.abs_integralTopForm_circleAngularForm`:
+  $`\left|\int_{S^1} d\theta\right| = 2\pi` for every orientation.
+* {forward}`TauCeti.mpullback_circleAngularForm_apply_eq_im_mlogDeriv`,
+  {forward}`TauCeti.mpullback_mul_circleAngularForm`,
+  {forward}`TauCeti.mpullback_inv_circleAngularForm`,
+  {forward}`TauCeti.mpullback_div_circleAngularForm`,
+  {forward}`TauCeti.mpullback_pow_circleAngularForm`,
+  {forward}`TauCeti.mpullback_zpow_circleAngularForm`,
+  {forward}`TauCeti.mpullback_neg_circleAngularForm`,
+  {forward}`TauCeti.mpullback_zpow_id_circleAngularForm`: pullback calculus of $`d\theta` under
+  group operations and integer powers.
+* {forward}`TauCeti.mpullback_circleExp_circleAngularForm`: $`t \mapsto \exp(t i)` pulls $`d\theta`
+  back to $`dt`.
+* {forward}`AddCircle.mpullback_toCircle_circleAngularForm`:
+  {forward_lean (ns := AddCircle)}`toCircle` pulls $`d\theta` back to $`(2\pi / p) dt_p`.
+* {forward}`AddCircle.mpullback_homeomorphCircle_symm_timeForm`: on the unit circle,
+  $`dt_p = (p / 2\pi) d\theta`.
+* {forward}`AddCircle.isOrientationPreservingAt_toCircle`:
+  {forward_lean (ns := AddCircle)}`toCircle` preserves orientation.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 11 (line integrals, closed
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 11 (line integrals, closed
   and exact covector fields), Chapter 15 (orientations from nonvanishing top forms), Chapter 16
   (integration of top forms over parametrizations) and Chapter 17.
 -/
@@ -105,13 +124,13 @@ namespace TauCeti
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- The `1`-form `x dy − y dx` on the plane `ℂ = ℝ²`, whose pullback to the unit circle is the
-angular form `dθ`. -/
+/-- The $`1`-form $`x dy - y dx` on the plane $`\mathbb{C} = \mathbb{R}^2`, whose pullback to the
+unit circle is the angular form $`d\theta`. -/
 def planeAngularForm : RoughForm 𝓘(ℝ, ℂ) ℂ ℝ 1 :=
   fun z ↦ ContinuousAlternatingMap.ofSubsingleton ℝ ℂ ℝ (0 : Fin 1)
     (z.re • Complex.imCLM - z.im • Complex.reCLM)
 
-/-- Evaluation of the plane angular form: `(x dy − y dx)(v) = x v_y − y v_x` at `z = x + y i`. -/
+/-- Evaluation of the plane angular form: $`(x dy - y dx)(v) = x v_y - y v_x` at $`z = x + y i`. -/
 @[simp]
 theorem planeAngularForm_apply (z : ℂ) (v : Fin 1 → ℂ) :
     planeAngularForm z v = z.re * (v 0).im - z.im * (v 0).re :=
@@ -125,8 +144,8 @@ theorem isSmoothForm_planeAngularForm : IsSmoothForm 𝓘(ℝ, ℂ) ∞ planeAng
   exact (Complex.reCLM.contDiff.smul contDiff_const).sub
     (Complex.imCLM.contDiff.smul contDiff_const)
 
-/-- The angular form `dθ` on the unit circle: the pullback of `x dy − y dx` along the inclusion
-`S¹ → ℂ`. -/
+/-- The angular form $`d\theta` on the unit circle: the pullback of $`x dy - y dx` along the
+inclusion $`S^1 \to \mathbb{C}`. -/
 def circleAngularForm : RoughForm (𝓡 1) Circle ℝ 1 :=
   mpullback (𝓡 1) 𝓘(ℝ, ℂ) (fun z : Circle ↦ (z : ℂ)) planeAngularForm
 
@@ -136,7 +155,8 @@ theorem circleAngularForm_def :
     circleAngularForm = mpullback (𝓡 1) 𝓘(ℝ, ℂ) (fun z : Circle ↦ (z : ℂ)) planeAngularForm :=
   (rfl)
 
-/-- Evaluation of the angular form `dθ` on `Circle` in terms of the ambient derivative in `ℂ`. -/
+/-- Evaluation of the angular form $`d\theta` on {name}`Circle` in terms of the ambient derivative
+in $`\mathbb{C}`. -/
 @[simp]
 theorem circleAngularForm_apply (z : Circle) (v : Fin 1 → TangentSpace (𝓡 1) z) :
     circleAngularForm z v =
@@ -151,13 +171,13 @@ theorem circleAngularForm_apply (z : Circle) (v : Fin 1 → TangentSpace (𝓡 1
 theorem isSmoothForm_circleAngularForm : IsSmoothForm (𝓡 1) ∞ circleAngularForm :=
   isSmoothForm_planeAngularForm.mpullback contMDiff_coe_sphere
 
-/-- The angular form `dθ` as a smooth closed form on the circle. It is closed because the circle
-is `1`-dimensional. -/
+/-- The angular form $`d\theta` as a smooth closed form on the circle. It is closed because the
+circle is $`1`-dimensional. -/
 def circleAngularClosedForm : closedForms (𝓡 1) Circle 1 :=
   ⟨⟨circleAngularForm, isSmoothForm_circleAngularForm.mem_smoothBundleForms⟩,
     mem_closedForms_of_finrank_le (𝓡 1) (by simp) _⟩
 
-/-- The underlying rough form of `circleAngularClosedForm` is `circleAngularForm`. -/
+/-- The underlying rough form of {name}`circleAngularClosedForm` is {name}`circleAngularForm`. -/
 @[simp]
 theorem coe_circleAngularClosedForm :
     ((circleAngularClosedForm : SmoothForm (𝓡 1) Circle ℝ 1) : RoughForm (𝓡 1) Circle ℝ 1) =
@@ -170,8 +190,8 @@ theorem mextDeriv_circleAngularForm : mextDeriv circleAngularForm = 0 := by
   simpa only [coe_circleAngularClosedForm] using
     (mem_closedForms (𝓡 1) _).mp circleAngularClosedForm.property
 
-/-- The angular form takes the value `1` on the velocity of the standard parametrization
-`t ↦ exp (t i)` of the circle. -/
+/-- The angular form takes the value $`1` on the velocity of the standard parametrization
+$`t \mapsto \exp(t i)` of the circle. -/
 theorem circleAngularForm_apply_curveVelocity_circleExp (t : ℝ) :
     circleAngularForm (Circle.exp t) (fun _ ↦ Manifold.curveVelocity (𝓡 1) Circle.exp t) =
       (1 : ℝ) := by
@@ -198,16 +218,16 @@ theorem circleAngularForm_apply_curveVelocity_circleExp (t : ℝ) :
   simp only [Circle.coe_exp, mul_comm Complex.I]
   exact (planeAngularForm_apply _ _).trans h1
 
-/-- Along the standard parametrization `t ↦ exp (t i)` of the circle, the angular form integrates
-to the length of the oriented parameter interval. -/
+/-- Along the standard parametrization $`t \mapsto \exp(t i)` of the circle, the angular form
+integrates to the length of the oriented parameter interval. -/
 theorem pathIntegral_circleAngularForm_circleExp (a b : ℝ) :
     pathIntegral circleAngularForm Circle.exp a b = b - a := by
   rw [pathIntegral_def]
   simp only [circleAngularForm_apply_curveVelocity_circleExp]
   rw [intervalIntegral.integral_const, smul_eq_mul, mul_one]
 
-/-- Along the rescaled standard loop `t ↦ exp (2π i t)` over `[0, 1]`, the angular form
-integrates to `2π`. -/
+/-- Along the rescaled standard loop $`t \mapsto \exp(2\pi i t)` over $`[0, 1]`, the angular form
+integrates to $`2\pi`. -/
 theorem pathIntegral_circleAngularForm_circleExp_two_pi_mul :
     pathIntegral circleAngularForm (fun t : ℝ ↦ Circle.exp (2 * Real.pi * t)) 0 1 =
       2 * Real.pi := by
@@ -223,7 +243,7 @@ theorem circleAngularForm_ne_zero (z : Circle) : circleAngularForm z ≠ 0 := by
   rw [h] at h1
   simp at h1
 
-/-- The angular form is not exact: its period around the circle is `2π ≠ 0`. -/
+/-- The angular form is not exact: its period around the circle is $`2\pi \ne 0`. -/
 theorem circleAngularClosedForm_notMem_exactForms :
     (circleAngularClosedForm : SmoothForm (𝓡 1) Circle ℝ 1) ∉ exactForms (𝓡 1) Circle 1 := by
   intro h
@@ -232,7 +252,7 @@ theorem circleAngularClosedForm_notMem_exactForms :
   rw [coe_circleAngularClosedForm, pathIntegral_circleAngularForm_circleExp] at h0
   linarith [Real.pi_pos]
 
-/-- The de Rham class `[dθ]` of the angular form is nonzero in `H¹_dR(S¹)`. -/
+/-- The de Rham class $`[d\theta]` of the angular form is nonzero in $`H^1_{dR}(S^1)`. -/
 theorem deRhamCohomology.mk_circleAngularClosedForm_ne_zero :
     deRhamCohomology.mk (𝓡 1) 1 circleAngularClosedForm ≠ 0 := by
   rw [Ne, deRhamCohomology.mk_eq_zero_iff]
@@ -250,15 +270,15 @@ def circleOrientation : Manifold.Orientation (𝓡 1) Circle (Fin 1) :=
   Manifold.Orientation.ofTopForm finrank_euclideanSpace_fin circleAngularForm
     (isSmoothForm_circleAngularForm.of_le zero_le) circleAngularForm_ne_zero
 
-/-- The orientation `circleOrientation` is the top-form orientation attached to
-`circleAngularForm`. -/
+/-- The orientation {name}`circleOrientation` is the top-form orientation attached to
+{name}`circleAngularForm`. -/
 theorem circleOrientation_def :
     circleOrientation =
       Manifold.Orientation.ofTopForm finrank_euclideanSpace_fin circleAngularForm
         (isSmoothForm_circleAngularForm.of_le zero_le) circleAngularForm_ne_zero :=
   (rfl)
 
-/-- A tangent basis of the circle is positive for `circleOrientation` exactly when the angular
+/-- A tangent basis of the circle is positive for {name}`circleOrientation` exactly when the angular
 form is positive on it. -/
 theorem orientation_eq_orientationAt_circleOrientation_iff {z : Circle}
     (b : Module.Basis (Fin 1) ℝ (TangentSpace (𝓡 1) z)) :
@@ -266,7 +286,7 @@ theorem orientation_eq_orientationAt_circleOrientation_iff {z : Circle}
   Manifold.Orientation.orientation_eq_orientationAt_ofTopForm_iff _ _ _ b
 
 /-- The angular form is homogeneous of degree one in a multiple of the velocity of
-`t ↦ exp (t i)`. -/
+$`t \mapsto \exp(t i)`. -/
 private theorem circleAngularForm_apply_smul_curveVelocity_circleExp (t c : ℝ) :
     circleAngularForm (Circle.exp t)
       (fun _ ↦ c • Manifold.curveVelocity (𝓡 1) Circle.exp t) = c := by
@@ -275,8 +295,8 @@ private theorem circleAngularForm_apply_smul_curveVelocity_circleExp (t c : ℝ)
   rw [circleAngularForm_apply_curveVelocity_circleExp] at h
   simpa using h
 
-/-- The standard parametrization `t ↦ exp (t i)` of the circle pulls the angular form `dθ` back to
-the differential `dt` of the coordinate of `ℝ`. -/
+/-- The standard parametrization $`t \mapsto \exp(t i)` of the circle pulls the angular form
+$`d\theta` back to the differential $`dt` of the coordinate of $`\mathbb{R}`. -/
 @[simp]
 theorem mpullback_circleExp_circleAngularForm :
     mpullback 𝓘(ℝ) (𝓡 1) Circle.exp circleAngularForm =
@@ -292,11 +312,11 @@ theorem mpullback_circleExp_circleAngularForm :
   rw [mpullback_apply, hv, circleAngularForm_apply_smul_curveVelocity_circleExp,
     mextDeriv_ofFunction_id_apply, hw]
 
-/-! The parametrization `z ↦ exp (z₀ i)` of the circle by the Euclidean line, used to compute
-the integral of the angular form. -/
+/-! The parametrization $`z \mapsto \exp(z_0 i)` of the circle by the Euclidean line, used to
+compute the integral of the angular form. -/
 
-/-- The derivative of `z ↦ exp (z₀ i)` at `z`: `w ↦ w₀ v`, for the velocity `v` of
-`t ↦ exp (t i)` at `z₀`. -/
+/-- The derivative of $`z \mapsto \exp(z_0 i)` at {lean}`z`: $`w \mapsto w_0 v`, for the velocity
+$`v` of $`t \mapsto \exp(t i)` at $`z_0`. -/
 private def circleParamDeriv (z : EuclideanSpace ℝ (Fin 1)) :
     EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
   ((1 : ℝ →L[ℝ] ℝ).smulRight (Manifold.curveVelocity (𝓡 1) Circle.exp (z 0))).comp
@@ -347,7 +367,7 @@ private theorem hasMFDerivAt_circleParam (z : EuclideanSpace ℝ (Fin 1)) :
   -- `circleParamDeriv z` is by definition the composite derivative of `Circle.exp ∘ proj 0`.
   exact h
 
-/-- On the image of the standard basis vector, the angular form takes the value `1`. -/
+/-- On the image of the standard basis vector, the angular form takes the value $`1`. -/
 private theorem circleAngularForm_apply_circleParamDerivEquiv (z : EuclideanSpace ℝ (Fin 1)) :
     circleAngularForm (Circle.exp (z 0))
       (fun i ↦ circleParamDerivEquiv z ((EuclideanSpace.basisFun (Fin 1) ℝ).toBasis i)) =
@@ -358,7 +378,7 @@ private theorem circleAngularForm_apply_circleParamDerivEquiv (z : EuclideanSpac
   simp only [h, circleAngularForm_apply_circleParamDeriv]
   simp
 
-/-- The parametrization is positively oriented for `circleOrientation`. -/
+/-- The parametrization is positively oriented for {name}`circleOrientation`. -/
 private theorem map_circleParamDerivEquiv_orientation (z : EuclideanSpace ℝ (Fin 1)) :
     Orientation.map (Fin 1) (circleParamDerivEquiv z).toLinearEquiv
         (EuclideanSpace.basisFun (Fin 1) ℝ).toBasis.orientation =
@@ -395,7 +415,7 @@ private theorem injOn_circleParam :
   rw [Subsingleton.elim j 0]
   exact h
 
-/-- The parameter domain `(-π, π)` of the parametrization has volume `2π`. -/
+/-- The parameter domain $`(-\pi, \pi)` of the parametrization has volume $`2\pi`. -/
 private theorem volume_preimage_proj_Ioo_neg_pi_pi :
     MeasureTheory.volume ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)) ⁻¹'
       Set.Ioo (-Real.pi) Real.pi) = ENNReal.ofReal (2 * Real.pi) := by
@@ -404,7 +424,7 @@ private theorem volume_preimage_proj_Ioo_neg_pi_pi :
   congr 1
   ring
 
-/-- The integral of the angular form over the counterclockwise circle is `2π`. -/
+/-- The integral of the angular form over the counterclockwise circle is $`2\pi`. -/
 theorem integralTopForm_circleOrientation_circleAngularForm :
     integralTopForm circleOrientation circleAngularForm = 2 * Real.pi := by
   obtain ⟨l, hl⟩ := circleOrientation.exists_lift
@@ -430,7 +450,7 @@ theorem integralTopForm_circleOrientation_circleAngularForm :
     volume_preimage_proj_Ioo_neg_pi_pi]
   simp [Real.pi_pos.le]
 
-/-- The angular form integrates to `±2π` over the circle, the sign being that of the
+/-- The angular form integrates to $`\pm2\pi` over the circle, the sign being that of the
 orientation. -/
 theorem abs_integralTopForm_circleAngularForm (o : Manifold.Orientation (𝓡 1) Circle (Fin 1)) :
     |integralTopForm o circleAngularForm| = 2 * Real.pi := by
@@ -446,8 +466,10 @@ section PullbackAngularForm
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- For a map `f : M → Circle` differentiable at `x`, the pulled-back angular form `f^* dθ` at `x`
-is the imaginary part of the logarithmic derivative `dlog f`. -/
+/-- For a map {lean}`f : M → Circle` differentiable at {lean}`x`, the pulled-back angular form
+$`f^* d\theta` at {lean}`x` is the imaginary part of the logarithmic derivative
+$`\operatorname{dlog}(f)`.
+-/
 theorem mpullback_circleAngularForm_apply_eq_im_mlogDeriv {f : M → Circle} {x : M}
     (hf : MDifferentiableAt I (𝓡 1) f x) (v : Fin 1 → TangentSpace I x) :
     mpullback I (𝓡 1) f circleAngularForm x v =
@@ -461,8 +483,9 @@ theorem mpullback_circleAngularForm_apply_eq_im_mlogDeriv {f : M → Circle} {x 
     Circle.coe_inv_eq_conj, Complex.mul_im, Complex.conj_re, Complex.conj_im]
   ring
 
-/-- **Pullback of `dθ` turns products into sums.** If `f, g : M → Circle` are differentiable at `x`,
-then `(f * g)^* dθ = f^* dθ + g^* dθ` at `x`. -/
+/-- *Pullback of $`d\theta` turns products into sums.* If {lean}`f : M → Circle` and
+{lean}`g : M → Circle` are differentiable at {lean}`x`, then
+$`(f g)^* d\theta = f^* d\theta + g^* d\theta` at {lean}`x`. -/
 @[to_fun mpullback_fun_mul_circleAngularForm_apply]
 theorem mpullback_mul_circleAngularForm_apply {f g : M → Circle} {x : M}
     (hf : MDifferentiableAt I (𝓡 1) f x) (hg : MDifferentiableAt I (𝓡 1) g x) :
@@ -482,21 +505,24 @@ theorem mpullback_mul_circleAngularForm_apply {f g : M → Circle} {x : M}
   simpa only [Pi.mul_def, Circle.coe_mul, _root_.add_apply,
     Complex.add_im] using congrArg (fun η ↦ (η v).im) hmul
 
-/-- For differentiable maps `f, g : M → Circle`, `(f * g)^* dθ = f^* dθ + g^* dθ`. -/
+/-- For differentiable maps {lean}`f : M → Circle` and {lean}`g : M → Circle`,
+$`(f g)^* d\theta = f^* d\theta + g^* d\theta`. -/
 theorem mpullback_mul_circleAngularForm {f g : M → Circle} (hf : MDifferentiable I (𝓡 1) f)
     (hg : MDifferentiable I (𝓡 1) g) :
     mpullback I (𝓡 1) (f * g) circleAngularForm =
       mpullback I (𝓡 1) f circleAngularForm + mpullback I (𝓡 1) g circleAngularForm :=
   funext fun x ↦ mpullback_mul_circleAngularForm_apply (hf x) (hg x)
 
-/-- For differentiable maps `f, g : M → Circle`, `(fun y ↦ f y * g y)^* dθ = f^* dθ + g^* dθ`. -/
+/-- For differentiable maps {lean}`f : M → Circle` and {lean}`g : M → Circle`,
+$`(y \mapsto f(y) g(y))^* d\theta = f^* d\theta + g^* d\theta`. -/
 theorem mpullback_fun_mul_circleAngularForm {f g : M → Circle} (hf : MDifferentiable I (𝓡 1) f)
     (hg : MDifferentiable I (𝓡 1) g) :
     mpullback I (𝓡 1) (fun y ↦ f y * g y) circleAngularForm =
       mpullback I (𝓡 1) f circleAngularForm + mpullback I (𝓡 1) g circleAngularForm :=
   mpullback_mul_circleAngularForm hf hg
 
-/-- If `f : M → Circle` is differentiable at `x`, then `(f⁻¹)^* dθ = - f^* dθ` at `x`. -/
+/-- If {lean}`f : M → Circle` is differentiable at {lean}`x`, then
+$`(f^{-1})^* d\theta = - f^* d\theta` at {lean}`x`. -/
 @[to_fun mpullback_fun_inv_circleAngularForm_apply]
 theorem mpullback_inv_circleAngularForm_apply {f : M → Circle} {x : M}
     (hf : MDifferentiableAt I (𝓡 1) f x) :
@@ -509,18 +535,20 @@ theorem mpullback_inv_circleAngularForm_apply {f : M → Circle} {x : M}
   rw [h1, mpullback_const one_ne_zero, Pi.zero_apply] at h
   exact eq_neg_of_add_eq_zero_right h.symm
 
-/-- For a differentiable map `f : M → Circle`, `(f⁻¹)^* dθ = - f^* dθ`. -/
+/-- For a differentiable map {lean}`f : M → Circle`, $`(f^{-1})^* d\theta = - f^* d\theta`. -/
 theorem mpullback_inv_circleAngularForm {f : M → Circle} (hf : MDifferentiable I (𝓡 1) f) :
     mpullback I (𝓡 1) f⁻¹ circleAngularForm = -mpullback I (𝓡 1) f circleAngularForm :=
   funext fun x ↦ mpullback_inv_circleAngularForm_apply (hf x)
 
-/-- For a differentiable map `f : M → Circle`, `(fun y ↦ (f y)⁻¹)^* dθ = - f^* dθ`. -/
+/-- For a differentiable map {lean}`f : M → Circle`,
+$`(y \mapsto f(y)^{-1})^* d\theta = - f^* d\theta`. -/
 theorem mpullback_fun_inv_circleAngularForm {f : M → Circle} (hf : MDifferentiable I (𝓡 1) f) :
     mpullback I (𝓡 1) (fun y ↦ (f y)⁻¹) circleAngularForm =
       -mpullback I (𝓡 1) f circleAngularForm :=
   mpullback_inv_circleAngularForm hf
 
-/-- If `f, g : M → Circle` are differentiable at `x`, then `(f / g)^* dθ = f^* dθ - g^* dθ` at `x`.
+/-- If {lean}`f : M → Circle` and {lean}`g : M → Circle` are differentiable at {lean}`x`, then
+$`(f / g)^* d\theta = f^* d\theta - g^* d\theta` at {lean}`x`.
 -/
 @[to_fun mpullback_fun_div_circleAngularForm_apply]
 theorem mpullback_div_circleAngularForm_apply {f g : M → Circle} {x : M}
@@ -532,22 +560,24 @@ theorem mpullback_div_circleAngularForm_apply {f g : M → Circle} {x : M}
   rw [div_eq_mul_inv, mpullback_mul_circleAngularForm_apply hf hinv,
     mpullback_inv_circleAngularForm_apply hg, sub_eq_add_neg]
 
-/-- For differentiable maps `f, g : M → Circle`, `(f / g)^* dθ = f^* dθ - g^* dθ`. -/
+/-- For differentiable maps {lean}`f : M → Circle` and {lean}`g : M → Circle`,
+$`(f / g)^* d\theta = f^* d\theta - g^* d\theta`. -/
 theorem mpullback_div_circleAngularForm {f g : M → Circle} (hf : MDifferentiable I (𝓡 1) f)
     (hg : MDifferentiable I (𝓡 1) g) :
     mpullback I (𝓡 1) (f / g) circleAngularForm =
       mpullback I (𝓡 1) f circleAngularForm - mpullback I (𝓡 1) g circleAngularForm :=
   funext fun x ↦ mpullback_div_circleAngularForm_apply (hf x) (hg x)
 
-/-- For differentiable maps `f, g : M → Circle`, `(fun y ↦ f y / g y)^* dθ = f^* dθ - g^* dθ`. -/
+/-- For differentiable maps {lean}`f : M → Circle` and {lean}`g : M → Circle`,
+$`(y \mapsto f(y) / g(y))^* d\theta = f^* d\theta - g^* d\theta`. -/
 theorem mpullback_fun_div_circleAngularForm {f g : M → Circle} (hf : MDifferentiable I (𝓡 1) f)
     (hg : MDifferentiable I (𝓡 1) g) :
     mpullback I (𝓡 1) (fun y ↦ f y / g y) circleAngularForm =
       mpullback I (𝓡 1) f circleAngularForm - mpullback I (𝓡 1) g circleAngularForm :=
   mpullback_div_circleAngularForm hf hg
 
-/-- If `f : M → Circle` is differentiable at `x`, then `(f ^ n)^* dθ = n • f^* dθ` at `x` for every
-`n : ℕ`. -/
+/-- If {lean}`f : M → Circle` is differentiable at {lean}`x`, then
+$`(f^n)^* d\theta = n \cdot f^* d\theta` at {lean}`x` for every $`n : \mathbb{N}`. -/
 @[to_fun mpullback_fun_pow_circleAngularForm_apply]
 theorem mpullback_pow_circleAngularForm_apply {f : M → Circle} {x : M}
     (hf : MDifferentiableAt I (𝓡 1) f x) (n : ℕ) :
@@ -564,23 +594,24 @@ theorem mpullback_pow_circleAngularForm_apply {f : M → Circle} {x : M}
     rw [pow_succ, mpullback_mul_circleAngularForm_apply hpow hf, ih, Nat.cast_add, Nat.cast_one,
       add_smul, one_smul]
 
-/-- For a differentiable map `f : M → Circle` and `n : ℕ`, `(f ^ n)^* dθ = n • f^* dθ`. -/
+/-- For a differentiable map {lean}`f : M → Circle` and $`n : \mathbb{N}`,
+$`(f^n)^* d\theta = n \cdot f^* d\theta`. -/
 theorem mpullback_pow_circleAngularForm {f : M → Circle} (hf : MDifferentiable I (𝓡 1) f)
     (n : ℕ) :
     mpullback I (𝓡 1) (f ^ n) circleAngularForm =
       (n : ℝ) • mpullback I (𝓡 1) f circleAngularForm :=
   funext fun x ↦ mpullback_pow_circleAngularForm_apply (hf x) n
 
-/-- For a differentiable map `f : M → Circle` and `n : ℕ`,
-`(fun y ↦ f y ^ n)^* dθ = n • f^* dθ`. -/
+/-- For a differentiable map {lean}`f : M → Circle` and $`n : \mathbb{N}`,
+$`(y \mapsto f(y)^n)^* d\theta = n \cdot f^* d\theta`. -/
 theorem mpullback_fun_pow_circleAngularForm {f : M → Circle} (hf : MDifferentiable I (𝓡 1) f)
     (n : ℕ) :
     mpullback I (𝓡 1) (fun y ↦ f y ^ n) circleAngularForm =
       (n : ℝ) • mpullback I (𝓡 1) f circleAngularForm :=
   mpullback_pow_circleAngularForm hf n
 
-/-- If `f : M → Circle` is differentiable at `x`, then `(f ^ k)^* dθ = k • f^* dθ` at `x` for every
-`k : ℤ`. -/
+/-- If {lean}`f : M → Circle` is differentiable at {lean}`x`, then
+$`(f^k)^* d\theta = k \cdot f^* d\theta` at {lean}`x` for every $`k : \mathbb{Z}`. -/
 @[to_fun mpullback_fun_zpow_circleAngularForm_apply]
 theorem mpullback_zpow_circleAngularForm_apply {f : M → Circle} {x : M}
     (hf : MDifferentiableAt I (𝓡 1) f x) (k : ℤ) :
@@ -595,22 +626,24 @@ theorem mpullback_zpow_circleAngularForm_apply {f : M → Circle} {x : M}
     ext v
     simp
 
-/-- For a differentiable map `f : M → Circle` and `k : ℤ`, `(f ^ k)^* dθ = k • f^* dθ`. -/
+/-- For a differentiable map {lean}`f : M → Circle` and $`k : \mathbb{Z}`,
+$`(f^k)^* d\theta = k \cdot f^* d\theta`. -/
 theorem mpullback_zpow_circleAngularForm {f : M → Circle} (hf : MDifferentiable I (𝓡 1) f)
     (k : ℤ) :
     mpullback I (𝓡 1) (f ^ k) circleAngularForm =
       (k : ℝ) • mpullback I (𝓡 1) f circleAngularForm :=
   funext fun x ↦ mpullback_zpow_circleAngularForm_apply (hf x) k
 
-/-- For a differentiable map `f : M → Circle` and `k : ℤ`,
-`(fun y ↦ f y ^ k)^* dθ = k • f^* dθ`. -/
+/-- For a differentiable map {lean}`f : M → Circle` and $`k : \mathbb{Z}`,
+$`(y \mapsto f(y)^k)^* d\theta = k \cdot f^* d\theta`. -/
 theorem mpullback_fun_zpow_circleAngularForm {f : M → Circle} (hf : MDifferentiable I (𝓡 1) f)
     (k : ℤ) :
     mpullback I (𝓡 1) (fun y ↦ f y ^ k) circleAngularForm =
       (k : ℝ) • mpullback I (𝓡 1) f circleAngularForm :=
   mpullback_zpow_circleAngularForm hf k
 
-/-- If `f : M → Circle` is differentiable at `x`, then `(-f)^* dθ = f^* dθ` at `x`. -/
+/-- If {lean}`f : M → Circle` is differentiable at {lean}`x`, then $`(-f)^* d\theta = f^* d\theta`
+at {lean}`x`. -/
 @[to_fun mpullback_fun_neg_circleAngularForm_apply]
 theorem mpullback_neg_circleAngularForm_apply {f : M → Circle} {x : M}
     (hf : MDifferentiableAt I (𝓡 1) f x) :
@@ -619,19 +652,20 @@ theorem mpullback_neg_circleAngularForm_apply {f : M → Circle} {x : M}
   rw [hneg, mpullback_mul_circleAngularForm_apply mdifferentiableAt_const hf,
     mpullback_const one_ne_zero, Pi.zero_apply, zero_add]
 
-/-- For a differentiable map `f : M → Circle`, `(-f)^* dθ = f^* dθ`. -/
+/-- For a differentiable map {lean}`f : M → Circle`, $`(-f)^* d\theta = f^* d\theta`. -/
 theorem mpullback_neg_circleAngularForm {f : M → Circle} (hf : MDifferentiable I (𝓡 1) f) :
     mpullback I (𝓡 1) (-f) circleAngularForm = mpullback I (𝓡 1) f circleAngularForm :=
   funext fun x ↦ mpullback_neg_circleAngularForm_apply (hf x)
 
-/-- For a differentiable map `f : M → Circle`, `(fun y ↦ -f y)^* dθ = f^* dθ`. -/
+/-- For a differentiable map {lean}`f : M → Circle`, $`(y \mapsto -f(y))^* d\theta = f^* d\theta`.
+-/
 theorem mpullback_fun_neg_circleAngularForm {f : M → Circle} (hf : MDifferentiable I (𝓡 1) f) :
     mpullback I (𝓡 1) (fun y ↦ -f y) circleAngularForm = mpullback I (𝓡 1) f circleAngularForm :=
   mpullback_neg_circleAngularForm hf
 
 end PullbackAngularForm
 
-/-- Left multiplication on `Circle` preserves the angular form `dθ`. -/
+/-- Left multiplication on {name}`Circle` preserves the angular form $`d\theta`. -/
 @[simp]
 theorem mpullback_mul_left_circleAngularForm (z₀ : Circle) :
     mpullback (𝓡 1) (𝓡 1) (z₀ * ·) circleAngularForm = circleAngularForm := by
@@ -639,7 +673,7 @@ theorem mpullback_mul_left_circleAngularForm (z₀ : Circle) :
     mpullback_fun_mul_circleAngularForm (I := 𝓡 1) (mdifferentiable_const (c := z₀))
       mdifferentiable_id
 
-/-- Right multiplication on `Circle` preserves the angular form `dθ`. -/
+/-- Right multiplication on {name}`Circle` preserves the angular form $`d\theta`. -/
 @[simp]
 theorem mpullback_mul_right_circleAngularForm (z₀ : Circle) :
     mpullback (𝓡 1) (𝓡 1) (· * z₀) circleAngularForm = circleAngularForm := by
@@ -647,14 +681,15 @@ theorem mpullback_mul_right_circleAngularForm (z₀ : Circle) :
     mpullback_fun_mul_circleAngularForm (I := 𝓡 1) mdifferentiable_id
       (mdifferentiable_const (c := z₀))
 
-/-- Inversion on `Circle` negates the angular form `dθ`. -/
+/-- Inversion on {name}`Circle` negates the angular form $`d\theta`. -/
 @[simp]
 theorem mpullback_inv_id_circleAngularForm :
     mpullback (𝓡 1) (𝓡 1) (·⁻¹ : Circle → Circle) circleAngularForm = -circleAngularForm := by
   simpa only [id_eq, mpullback_id] using mpullback_fun_inv_circleAngularForm (I := 𝓡 1)
     mdifferentiable_id
 
-/-- The natural power map `z ↦ z ^ n` on `Circle` pulls `dθ` back to `n • dθ`. -/
+/-- The natural power map $`z \mapsto z^n` on {name}`Circle` pulls $`d\theta` back to
+$`n \cdot d\theta`. -/
 @[simp]
 theorem mpullback_pow_id_circleAngularForm (n : ℕ) :
     mpullback (𝓡 1) (𝓡 1) (fun z : Circle ↦ z ^ n) circleAngularForm =
@@ -662,8 +697,8 @@ theorem mpullback_pow_id_circleAngularForm (n : ℕ) :
   simpa only [id_eq, mpullback_id] using mpullback_fun_pow_circleAngularForm (I := 𝓡 1)
     mdifferentiable_id n
 
-/-- **Pullback of `dθ` by `z ↦ z ^ k`.** For every integer `k : ℤ`, the power map `z ↦ z ^ k` on
-`Circle` pulls the angular form `dθ` back to `k • dθ`. -/
+/-- *Pullback of $`d\theta` by $`z \mapsto z^k`.* For every integer $`k : \mathbb{Z}`, the power map
+$`z \mapsto z^k` on {name}`Circle` pulls the angular form $`d\theta` back to $`k \cdot d\theta`. -/
 @[simp]
 theorem mpullback_zpow_id_circleAngularForm (k : ℤ) :
     mpullback (𝓡 1) (𝓡 1) (fun z : Circle ↦ z ^ k) circleAngularForm =
@@ -671,7 +706,7 @@ theorem mpullback_zpow_id_circleAngularForm (k : ℤ) :
   simpa only [id_eq, mpullback_id] using mpullback_fun_zpow_circleAngularForm (I := 𝓡 1)
     mdifferentiable_id k
 
-/-- Negation `z ↦ -z` on `Circle` preserves the angular form `dθ`. -/
+/-- Negation $`z \mapsto -z` on {name}`Circle` preserves the angular form $`d\theta`. -/
 @[simp]
 theorem mpullback_neg_id_circleAngularForm :
     mpullback (𝓡 1) (𝓡 1) (fun z : Circle ↦ -z) circleAngularForm = circleAngularForm := by
@@ -680,7 +715,7 @@ theorem mpullback_neg_id_circleAngularForm :
 
 end TauCeti
 
-/-! ### The angular form on the circles `AddCircle p` -/
+/-! ### The angular form on the circles {name}`AddCircle` $`p` -/
 
 namespace AddCircle
 
@@ -689,10 +724,11 @@ open scoped Real
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- **The angular form in the time coordinate.** The identification
-`toCircle : AddCircle p → Circle`, `[t] ↦ exp (2π i t / p)`, pulls the angular form `dθ` of the
-unit circle back to `(2π / p) • dt_p`, where `dt_p` is the time form of `AddCircle p`. Equivalently
-the angle is `θ = 2π t / p`, and `dt_p = (p / 2π) dθ`; for the unit period, `dt = dθ / 2π`. -/
+/-- *The angular form in the time coordinate.* The identification
+{lean}`toCircle : AddCircle p → Circle`, $`[t] \mapsto \exp(2\pi i t / p)`, pulls the angular form
+$`d\theta` of the unit circle back to $`(2\pi / p) \cdot dt_p`, where $`dt_p` is the time form of
+{lean}`AddCircle p`. Equivalently the angle is $`\theta = 2\pi t / p`, and
+$`dt_p = (p / 2\pi) d\theta`; for the unit period, $`dt = d\theta / 2\pi`. -/
 @[simp]
 theorem mpullback_toCircle_circleAngularForm :
     mpullback 𝓘(ℝ) (𝓡 1) (toCircle : AddCircle p → Circle) circleAngularForm =
@@ -719,9 +755,9 @@ theorem mpullback_toCircle_circleAngularForm :
   -- Tangent vectors of `ℝ` are real numbers, on which `c • id` acts by multiplication by `c`.
   rfl
 
-/-- The identification `toCircle : AddCircle p → Circle` preserves orientation, from the positive
-orientation of `AddCircle p`, on which `dt_p` is positive, to the counterclockwise orientation of
-the unit circle, on which `dθ` is positive. -/
+/-- The identification {lean}`toCircle : AddCircle p → Circle` preserves orientation, from the
+positive orientation of {lean}`AddCircle p`, on which $`dt_p` is positive, to the counterclockwise
+orientation of the unit circle, on which $`d\theta` is positive. -/
 theorem isOrientationPreservingAt_toCircle (x : AddCircle p) :
     IsOrientationPreservingAt (AddCircle.orientation p) circleOrientation
       (toCircle : AddCircle p → Circle) x := by
@@ -744,8 +780,8 @@ theorem isOrientationPreservingAt_toCircle (x : AddCircle p) :
   exact mul_pos (div_pos Real.two_pi_pos (Fact.out : 0 < p))
     (one_pos.trans_eq (Module.Basis.singleton_apply (Fin 1) ℝ 0).symm)
 
-/-- **The time form on the unit circle.** Transported to the unit circle by the identification
-`AddCircle p ≃ Circle`, the time form `dt_p` is `(p / 2π) dθ`. -/
+/-- *The time form on the unit circle.* Transported to the unit circle by the identification
+{lean}`AddCircle p ≃ Circle`, the time form $`dt_p` is $`(p / 2\pi) d\theta`. -/
 theorem mpullback_homeomorphCircle_symm_timeForm :
     mpullback (𝓡 1) 𝓘(ℝ) (homeomorphCircle (Fact.out : 0 < p).ne').symm (timeForm p).val =
       (p / (2 * π)) • circleAngularForm := by

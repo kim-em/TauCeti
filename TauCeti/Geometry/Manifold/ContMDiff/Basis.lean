@@ -8,29 +8,39 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Geometry.Manifold.ContMDiff.ContinuousLinearEquiv
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^n` families of bases
+# $`C^n` families of bases
 
-Let `B : M → Basis ι 𝕜 F` be a family of bases of a normed space `F`, indexed by a finite type and
-parametrized by a manifold `M`. If every basis vector `B y i` depends `C^n` on `y`, then so do the
-frame `(B y).equivFunL.symm : (ι → 𝕜) →L[𝕜] F`, `x ↦ ∑ i, x i • B y i`, and the coordinate map
-`(B y).equivFunL : F →L[𝕜] ι → 𝕜`, both in the operator norm. The frame is the image of the vectors
-`B y i` under the continuous linear equivalence `ContinuousLinearEquiv.piRing`, and the coordinate
-map is its inverse, which depends smoothly on the frame by `contDiffAt_map_inverse`.
+Let $`B : M \to \operatorname{Basis}(\iota, \Bbbk, F)` be a family of bases of a normed space $`F`,
+indexed by a finite type and parametrized by a manifold $`M`. If every basis vector $`B(y)(i)`
+depends $`C^n` on $`y`, then so do the frame $`B(y)`'s {name}`Module.Basis.equivFunL`, inverted by
+{name}`ContinuousLinearEquiv.symm` (a continuous $`\Bbbk`-linear map from $`\iota \to \Bbbk` to
+$`F`), $`x \mapsto \sum_i x(i) \cdot B(y)(i)`, and the coordinate map
+{name}`Module.Basis.equivFunL` of $`B(y)` itself, a continuous $`\Bbbk`-linear map from $`F` to
+$`\iota \to \Bbbk`, both in the operator norm. The frame is the image of the vectors
+$`B(y)(i)` under the continuous linear equivalence {name}`ContinuousLinearEquiv.piRing`, and the
+coordinate map is its inverse, which depends smoothly on the frame by
+{name}`contDiffAt_map_inverse`.
 
-These are the smooth counterparts of `Module.Basis.continuous_equivFunL_symm_of_continuous` and
-`Module.Basis.continuous_equivFunL_of_continuous`. They give smooth local coordinates adapted to a
-smoothly varying basis, as for the period frame of a smooth family of lattices.
+These are the smooth counterparts of
+{name (scope := "TauCeti.Analysis.Normed.Module.FiniteDimension")}`Module.Basis.continuous_equivFunL_symm_of_continuous`
+and
+{name (scope := "TauCeti.Analysis.Normed.Module.FiniteDimension")}`Module.Basis.continuous_equivFunL_of_continuous`.
+They give smooth local coordinates adapted to a smoothly varying basis, as for the period frame of a
+smooth family of lattices.
 
 ## Main results
 
-* `Module.Basis.contMDiffAt_equivFunL_symm_of_contMDiffAt`,
-  `Module.Basis.contMDiff_equivFunL_symm_of_contMDiff`: the frame of a `C^n` family of bases
-  is `C^n`.
-* `Module.Basis.contMDiffAt_equivFunL_of_contMDiffAt`,
-  `Module.Basis.contMDiff_equivFunL_of_contMDiff`: the coordinate map of a `C^n` family of bases
-  is `C^n`.
+* {forward}`Module.Basis.contMDiffAt_equivFunL_symm_of_contMDiffAt`,
+  {forward}`Module.Basis.contMDiff_equivFunL_symm_of_contMDiff`: the frame of a $`C^n` family of
+  bases is $`C^n`.
+* {forward}`Module.Basis.contMDiffAt_equivFunL_of_contMDiffAt`,
+  {forward}`Module.Basis.contMDiff_equivFunL_of_contMDiff`: the coordinate map of a $`C^n` family of
+  bases is $`C^n`.
 -/
 
 public section
@@ -45,9 +55,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {I : ModelWithCorners 𝕜 EM H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {ι : Type*} [Fintype ι] {B : M → Basis ι 𝕜 F} {n : WithTop ℕ∞} {y : M}
 
-/-- **Smoothness of a family of frames at a point.** If every vector of a family of bases is `C^n`
-at `y` as a function of the parameter, then so is the frame `x ↦ ∑ i, x i • B y i`, in the
-operator norm. -/
+/-- *Smoothness of a family of frames at a point.* If every vector of a family of bases is $`C^n` at
+{lean}`y` as a function of the parameter, then so is the frame
+$`x \mapsto \sum_i x(i) \cdot B(y)(i)`, in the operator norm. -/
 theorem contMDiffAt_equivFunL_symm_of_contMDiffAt
     (h : ∀ i, ContMDiffAt I 𝓘(𝕜, F) n (fun y ↦ B y i) y) :
     ContMDiffAt I 𝓘(𝕜, (ι → 𝕜) →L[𝕜] F) n
@@ -65,24 +75,25 @@ theorem contMDiffAt_equivFunL_symm_of_contMDiffAt
   rw [hframe]
   exact e.contMDiffAt.comp y (contMDiffAt_pi_module_iff.2 h)
 
-/-- **Smoothness of a family of frames.** If every vector of a family of bases depends `C^n` on the
-parameter, then so does the frame `x ↦ ∑ i, x i • B y i`, in the operator norm. -/
+/-- *Smoothness of a family of frames.* If every vector of a family of bases depends $`C^n` on the
+parameter, then so does the frame $`x \mapsto \sum_i x(i) \cdot B(y)(i)`, in the operator norm. -/
 theorem contMDiff_equivFunL_symm_of_contMDiff (h : ∀ i, ContMDiff I 𝓘(𝕜, F) n fun y ↦ B y i) :
     ContMDiff I 𝓘(𝕜, (ι → 𝕜) →L[𝕜] F) n
       fun y ↦ ((B y).equivFunL.symm : (ι → 𝕜) →L[𝕜] F) :=
   fun y ↦ contMDiffAt_equivFunL_symm_of_contMDiffAt fun i ↦ h i y
 
-/-- **Smoothness of a family of coordinate maps at a point.** If every vector of a family of bases
-is `C^n` at `y` as a function of the parameter, then so is the coordinate map `F → ι → 𝕜`, in the
-operator norm. -/
+/-- *Smoothness of a family of coordinate maps at a point.* If every vector of a family of bases is
+$`C^n` at {lean}`y` as a function of the parameter, then so is the coordinate map
+$`F \to \iota \to \mathbb{k}`, in the operator norm. -/
 theorem contMDiffAt_equivFunL_of_contMDiffAt
     (h : ∀ i, ContMDiffAt I 𝓘(𝕜, F) n (fun y ↦ B y i) y) :
     ContMDiffAt I 𝓘(𝕜, F →L[𝕜] ι → 𝕜) n (fun y ↦ ((B y).equivFunL : F →L[𝕜] ι → 𝕜)) y := by
   simpa only [ContinuousLinearEquiv.symm_symm] using
     (contMDiffAt_equivFunL_symm_of_contMDiffAt h).continuousLinearEquiv_symm
 
-/-- **Smoothness of a family of coordinate maps.** If every vector of a family of bases depends
-`C^n` on the parameter, then so does the coordinate map `F → ι → 𝕜`, in the operator norm. -/
+/-- *Smoothness of a family of coordinate maps.* If every vector of a family of bases depends $`C^n`
+on the parameter, then so does the coordinate map $`F \to \iota \to \mathbb{k}`, in the operator
+norm. -/
 theorem contMDiff_equivFunL_of_contMDiff (h : ∀ i, ContMDiff I 𝓘(𝕜, F) n fun y ↦ B y i) :
     ContMDiff I 𝓘(𝕜, F →L[𝕜] ι → 𝕜) n fun y ↦ ((B y).equivFunL : F →L[𝕜] ι → 𝕜) :=
   fun y ↦ contMDiffAt_equivFunL_of_contMDiffAt fun i ↦ h i y

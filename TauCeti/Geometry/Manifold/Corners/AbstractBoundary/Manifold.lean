@@ -8,63 +8,71 @@ module
 public import TauCeti.Geometry.Manifold.Corners.AbstractBoundary.Basic
 public import TauCeti.Geometry.Manifold.Corners.Model
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abstract boundary of a manifold with corners is a manifold with corners
 
-Let `M` be a manifold modelled on the quadrant `𝓡c (m + 1)`, so that its charts take values in
-`[0, ∞)^(m + 1)`. A face `{z | z i = 0}` of the quadrant is a copy of the quadrant `[0, ∞)^m` one
-dimension down: deleting the vanishing coordinate `i` identifies them. This file uses that
-identification to give the abstract boundary `(𝓡c (m + 1)).AbstractBoundary M` (its points are
-pairs of a point of `M` and a local face through it) the structure of a manifold with corners
-modelled on `𝓡c m`.
+Let $`M` be a manifold modelled on the quadrant
+{forward_lean}`modelWithCornersEuclideanQuadrant (m + 1)`, so that its charts take values in
+$`[0, \infty)^{m + 1}`. A face $`\{z \mid z(i) = 0\}` of the quadrant is a copy of the quadrant
+$`[0, \infty)^m` one dimension down: deleting the vanishing coordinate $`i` identifies them. This
+file uses that identification to give the abstract boundary of $`M`
+({name}`ModelWithCorners.AbstractBoundary`; its points are pairs of a point of $`M` and a local face
+through it) the structure of a manifold with corners modelled on
+{forward_lean}`modelWithCornersEuclideanQuadrant m`.
 
-* For a chart `e` of `M` and a coordinate `i`, the face chart
-  `ModelWithCorners.AbstractBoundary.faceChart` is defined on the face section of `e` along `i`,
-  an open subset of the abstract boundary. It reads a point through `e` and deletes the
-  coordinate `i` (`TauCeti.euclideanQuadrantFaceProj`). Its inverse reinserts a zero coordinate in
-  slot `i` (`TauCeti.euclideanQuadrantFaceParam`, from
-  `TauCeti.Geometry.Manifold.Corners.Model`) and applies the inverse of `e`.
+* For a chart $`e` of $`M` and a coordinate $`i`, the face chart
+  {forward}`ModelWithCorners.AbstractBoundary.faceChart` is defined on the face section of $`e`
+  along $`i`, an open subset of the abstract boundary. It reads a point through $`e` and deletes the
+  coordinate $`i` ({name}`TauCeti.euclideanQuadrantFaceProj`). Its inverse reinserts a zero
+  coordinate in slot $`i` ({name}`TauCeti.euclideanQuadrantFaceParam`, from
+  {module}`TauCeti.Geometry.Manifold.Corners.Model`) and applies the inverse of $`e`.
 * The face charts form the atlas of the abstract boundary. Their transition maps are those of
-  `M`, restricted to a coordinate hyperplane and followed by the deletion of a coordinate. So the
-  abstract boundary is a `C^n` manifold whenever `M` is, for every `n`, including `n = 0`.
-* In the face charts the map `ModelWithCorners.AbstractBoundary.point` to `M` is the linear
-  inclusion of a coordinate hyperplane, so it is `C^n`.
+  $`M`, restricted to a coordinate hyperplane and followed by the deletion of a coordinate. So the
+  abstract boundary is a $`C^n` manifold whenever $`M` is, for every $`n`, including $`n = 0`.
+* In the face charts the map {name}`ModelWithCorners.AbstractBoundary.point` to $`M` is the linear
+  inclusion of a coordinate hyperplane, so it is $`C^n`.
 
-Two faces through a corner of `M` give two distinct points of the abstract boundary, each with its
-own face chart. This is why the abstract boundary, and not the set `(𝓡c (m + 1)).boundary M`, is
-the manifold one dimension down.
+Two faces through a corner of $`M` give two distinct points of the abstract boundary, each with its
+own face chart. This is why the abstract boundary, and not the set
+{name}`ModelWithCorners.boundary` of the points of $`M` that lie on its boundary, is the manifold
+one dimension down.
 
 ## Main definitions
 
-* `ModelWithCorners.AbstractBoundary.faceChart`: the chart of the abstract boundary on a face
-  section.
-* `ModelWithCorners.AbstractBoundary.chartedSpace`: the instance
-  `ChartedSpace (EuclideanQuadrant m) ((𝓡c (m + 1)).AbstractBoundary M)`, whose atlas consists of
-  the face charts of the charts of `M` (`ModelWithCorners.AbstractBoundary.mem_atlas_iff`).
+* {forward}`ModelWithCorners.AbstractBoundary.faceChart`: the chart of the abstract boundary on a
+  face section.
+* {forward}`ModelWithCorners.AbstractBoundary.chartedSpace`: the {name}`ChartedSpace` instance
+  of the abstract boundary of $`M` on the model space {forward_lean}`EuclideanQuadrant m`, whose
+  atlas consists of the face charts of the charts of $`M`
+  ({forward}`ModelWithCorners.AbstractBoundary.mem_atlas_iff`).
 
 ## Main results
 
-* `ModelWithCorners.AbstractBoundary.isManifold`: the abstract boundary of a `C^n` manifold
-  modelled on `𝓡c (m + 1)` is a `C^n` manifold modelled on `𝓡c m`.
-* `ModelWithCorners.AbstractBoundary.contMDiff_point`: the map from the abstract boundary to `M`
-  is `C^n`.
+* {forward}`ModelWithCorners.AbstractBoundary.isManifold`: the abstract boundary of a $`C^n`
+  manifold modelled on {forward_lean}`modelWithCornersEuclideanQuadrant (m + 1)` is a $`C^n`
+  manifold modelled on {forward_lean}`modelWithCornersEuclideanQuadrant m`.
+* {forward}`ModelWithCorners.AbstractBoundary.contMDiff_point`: the map from the abstract boundary
+  to $`M` is $`C^n`.
 
 ## References
 
-* D. Joyce, *On manifolds with corners*, in *Advances in Geometric Analysis*, Adv. Lect. Math. 21,
-  International Press (2012), 225–258, Section 2 (the boundary `∂X` of a manifold with corners is
-  a manifold with corners). [arXiv:0910.3518](https://arxiv.org/abs/0910.3518)
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
-  Springer (2013), Chapter 16, section *Manifolds with Corners*.
+* D. Joyce, _On manifolds with corners_, in _Advances in Geometric Analysis_, Adv. Lect. Math. 21,
+  International Press (2012), 225–258, Section 2 (the boundary $`\partial X` of a manifold with
+  corners is a manifold with corners). [arXiv:0910.3518](https://arxiv.org/abs/0910.3518)
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer (2013), Chapter 16, section _Manifolds with Corners_.
 
 The formal construction follows the boundary charts of a manifold modelled on the half-space in
-`TauCeti.Geometry.Manifold.Boundary.Charts`: a chart of `M` is restricted to a coordinate
+{module}`TauCeti.Geometry.Manifold.Boundary.Charts`: a chart of $`M` is restricted to a coordinate
 hyperplane and composed with the deletion of the vanishing coordinate, and the transition maps are
-shown to be smooth as transition maps of `M` precomposed with the insertion of a zero coordinate
+shown to be smooth as transition maps of $`M` precomposed with the insertion of a zero coordinate
 and followed by the deletion of a coordinate. Here the hyperplane may be any coordinate face of the
 quadrant rather than the zeroth coordinate of the half-space. As there, the restricted chart is
-`OpenPartialHomeomorph.subtypeCoord`, with the coordinate face as the slice.
+{name}`OpenPartialHomeomorph.subtypeCoord`, with the coordinate face as the slice.
 -/
 
 public section
@@ -82,8 +90,8 @@ variable {m : ℕ} {M : Type*} [TopologicalSpace M]
 
 variable {e : OpenPartialHomeomorph M (EuclideanQuadrant (m + 1))} {i : Fin (m + 1)}
 
-/-- A point of the face `z i = 0` which the chart `e` sees lies, through `e⁻¹`, on the face of `e`
-along `i`. -/
+/-- A point of the face $`z(i) = 0` which the chart {lean}`e` sees lies, through $`e^{-1}`, on the
+face of {lean}`e` along {lean}`i`. -/
 private theorem symm_faceInclusion_mem {q : EuclideanQuadrant m}
     (hq : euclideanQuadrantFaceInclusion i q ∈ e.target) :
     e.symm (euclideanQuadrantFaceInclusion i q) ∈
@@ -92,15 +100,16 @@ private theorem symm_faceInclusion_mem {q : EuclideanQuadrant m}
   rw [OpenPartialHomeomorph.extend_coe, comp_apply, e.right_inv hq]
   simp
 
-/-- A chart of `M` reads a point of its face along `i` on the face `z i = 0` of the quadrant. -/
+/-- A chart of {lean}`M` reads a point of its face along {lean}`i` on the face $`z(i) = 0` of the
+quadrant. -/
 private theorem faceInclusion_faceRetract {p : M}
     (hp : p ∈ {p | p ∈ e.source ∧ e.extend (𝓡c (m + 1)) p i = 0}) :
     euclideanQuadrantFaceInclusion i (euclideanQuadrantFaceRetract i (e p)) = e p :=
   euclideanQuadrantFaceInclusion_faceRetract
     (by simpa [OpenPartialHomeomorph.extend_coe] using hp.2)
 
-/-- A chart of `M` restricted to its face along `i`, with the vanishing coordinate deleted. The
-hypothesis `hs` says that the face is nonempty. -/
+/-- A chart of {lean}`M` restricted to its face along {lean}`i`, with the vanishing coordinate
+deleted. The hypothesis {lean}`hs` says that the face is nonempty. -/
 private def faceCoordChart (e : OpenPartialHomeomorph M (EuclideanQuadrant (m + 1)))
     (i : Fin (m + 1)) (hs : Nonempty {p : M // p ∈ e.source ∧ e.extend (𝓡c (m + 1)) p i = 0}) :
     OpenPartialHomeomorph {p : M // p ∈ e.source ∧ e.extend (𝓡c (m + 1)) p i = 0}
@@ -116,9 +125,9 @@ private def faceCoordChart (e : OpenPartialHomeomorph M (EuclideanQuadrant (m + 
 
 variable [ChartedSpace (EuclideanQuadrant (m + 1)) M]
 
-/-- The **face chart** of a chart `e` of `M` along the coordinate `i`: on the face section of `e`
-along `i`, read the point of `M` through `e` and delete the vanishing coordinate `i`. The
-hypothesis `hs` says that this face is nonempty. -/
+/-- The *face chart* of a chart {lean}`e` of {lean}`M` along the coordinate {lean}`i`: on the face
+section of {lean}`e` along {lean}`i`, read the point of {lean}`M` through {lean}`e` and delete the
+vanishing coordinate {lean}`i`. The hypothesis {lean}`hs` says that this face is nonempty. -/
 def faceChart (he : e ∈ atlas (EuclideanQuadrant (m + 1)) M) (i : Fin (m + 1))
     (hs : Nonempty {p : M // p ∈ e.source ∧ e.extend (𝓡c (m + 1)) p i = 0}) :
     OpenPartialHomeomorph ((𝓡c (m + 1)).AbstractBoundary M) (EuclideanQuadrant m) :=
@@ -141,8 +150,8 @@ theorem faceChart_source : (faceChart he i hs).source =
   rw [mem_preimage, faceCoordChart, OpenPartialHomeomorph.subtypeCoord_source, mem_preimage]
   exact (fun p : {p : M // p ∈ e.source ∧ e.extend (𝓡c (m + 1)) p i = 0} ↦ p.property.1) _
 
-/-- The target of a face chart is the preimage of the target of the chart of `M` under the
-inclusion of the quadrant onto the face `z i = 0`. -/
+/-- The target of a face chart is the preimage of the target of the chart of {lean}`M` under the
+inclusion of the quadrant onto the face $`z(i) = 0`. -/
 @[simp]
 theorem faceChart_target :
     (faceChart he i hs).target = euclideanQuadrantFaceInclusion i ⁻¹' e.target := by
@@ -150,8 +159,8 @@ theorem faceChart_target :
     IsOpenEmbedding.toOpenPartialHomeomorph_source, preimage_univ, inter_univ, faceCoordChart,
     OpenPartialHomeomorph.subtypeCoord_target]
 
-/-- A face chart reads a point of the face section through the chart of `M` and deletes the
-coordinate `i`. -/
+/-- A face chart reads a point of the face section through the chart of {lean}`M` and deletes the
+coordinate {lean}`i`. -/
 @[simp]
 theorem faceChart_faceSection
     (p : {p : M // p ∈ e.source ∧ e.extend (𝓡c (m + 1)) p i = 0}) :
@@ -163,8 +172,8 @@ theorem faceChart_faceSection
     IsOpenEmbedding.toOpenPartialHomeomorph_left_inv, faceCoordChart]
   exact e.subtypeCoord_apply {p | p ∈ e.source ∧ e.extend (𝓡c (m + 1)) p i = 0} _ _ _ _ _ _ _ _ p
 
-/-- The inverse of a face chart reinserts a zero coordinate in slot `i` and applies the inverse
-of the chart of `M`. -/
+/-- The inverse of a face chart reinserts a zero coordinate in slot {lean}`i` and applies the
+inverse of the chart of {lean}`M`. -/
 theorem point_faceChart_symm {q : EuclideanQuadrant m}
     (hq : q ∈ (faceChart he i hs).target) :
     ((faceChart he i hs).symm q).point = e.symm (euclideanQuadrantFaceInclusion i q) := by
@@ -176,7 +185,7 @@ theorem point_faceChart_symm {q : EuclideanQuadrant m}
   exact OpenPartialHomeomorph.coe_subtypeCoord_symm_apply _ _ _ _ _ _ _ _ _ _ hq
 
 /-- A face chart, extended to the model vector space, reads a point of the face section through
-the extended chart of `M` and deletes the coordinate `i`. -/
+the extended chart of {lean}`M` and deletes the coordinate {lean}`i`. -/
 theorem extend_faceChart_faceSection
     (p : {p : M // p ∈ e.source ∧ e.extend (𝓡c (m + 1)) p i = 0}) :
     (faceChart he i hs).extend (𝓡c m)
@@ -187,7 +196,7 @@ theorem extend_faceChart_faceSection
   simp only [OpenPartialHomeomorph.extend_coe, comp_apply]
 
 /-- The target of an extended face chart is the preimage of the target of the extended chart of
-`M` under the insertion of a zero coordinate in slot `i`. -/
+{lean}`M` under the insertion of a zero coordinate in slot {lean}`i`. -/
 theorem extend_faceChart_target :
     ((faceChart he i hs).extend (𝓡c m)).target =
       euclideanQuadrantFaceParam i ⁻¹' (e.extend (𝓡c (m + 1))).target := by
@@ -206,8 +215,9 @@ theorem extend_faceChart_target :
       modelWithCornersEuclideanQuadrant_symm_euclideanQuadrantFaceParam] at hy
     exact ⟨by rwa [(𝓡c m).left_inv], q, rfl⟩
 
-/-- On its target, the inverse of an extended face chart lands over the point of `M` obtained by
-inserting a zero coordinate in slot `i` and applying the inverse of the extended chart of `M`. -/
+/-- On its target, the inverse of an extended face chart lands over the point of {lean}`M` obtained
+by inserting a zero coordinate in slot {lean}`i` and applying the inverse of the extended chart of
+{lean}`M`. -/
 theorem point_extend_faceChart_symm {y : EuclideanSpace ℝ (Fin m)}
     (hy : y ∈ ((faceChart he i hs).extend (𝓡c m)).target) :
     (((faceChart he i hs).extend (𝓡c m)).symm y).point =
@@ -222,8 +232,8 @@ theorem point_extend_faceChart_symm {y : EuclideanSpace ℝ (Fin m)}
 
 /-! ### The manifold structure -/
 
-/-- A chart of `M` whose face section through `b.point` contains `b`. Its face chart is the
-preferred chart at `b`. -/
+/-- A chart of {lean}`M` whose face section through {lean}`b.point` contains {lean}`b`. Its face
+chart is the preferred chart at {lean}`b`. -/
 private def baseChart (b : (𝓡c (m + 1)).AbstractBoundary M) :
     OpenPartialHomeomorph M (EuclideanQuadrant (m + 1)) :=
   (exists_faceSection_eq b).choose
@@ -232,11 +242,11 @@ private theorem baseChart_mem_atlas (b : (𝓡c (m + 1)).AbstractBoundary M) :
     baseChart b ∈ atlas (EuclideanQuadrant (m + 1)) M :=
   (exists_faceSection_eq b).choose_spec.choose
 
-/-- The coordinate of `baseChart b` along which its face section contains `b`. -/
+/-- The coordinate of {lean}`baseChart b` along which its face section contains {lean}`b`. -/
 private def baseCoord (b : (𝓡c (m + 1)).AbstractBoundary M) : Fin (m + 1) :=
   (exists_faceSection_eq b).choose_spec.choose_spec.choose
 
-/-- The point `b.point`, on the face of `baseChart b` along `baseCoord b`. -/
+/-- The point {lean}`b.point`, on the face of {lean}`baseChart b` along {lean}`baseCoord b`. -/
 private def basePoint (b : (𝓡c (m + 1)).AbstractBoundary M) :
     {p : M // p ∈ (baseChart b).source ∧
       (baseChart b).extend (𝓡c (m + 1)) p (baseCoord b) = 0} :=
@@ -247,9 +257,9 @@ private theorem faceSection_basePoint (b : (𝓡c (m + 1)).AbstractBoundary M) :
       (nonneg_of_mem_range_modelWithCornersEuclideanQuadrant (baseCoord b)) (basePoint b) = b :=
   (exists_faceSection_eq b).choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
 
-/-- The abstract boundary of a manifold modelled on the quadrant `𝓡c (m + 1)` is a charted space
-modelled on the quadrant `EuclideanQuadrant m`. Its atlas consists of the face charts of the
-charts of `M` (`ModelWithCorners.AbstractBoundary.mem_atlas_iff`). -/
+/-- The abstract boundary of a manifold modelled on the quadrant {lean}`𝓡c (m + 1)` is a charted
+space modelled on the quadrant {lean}`EuclideanQuadrant m`. Its atlas consists of the face charts of
+the charts of {lean}`M` ({forward}`ModelWithCorners.AbstractBoundary.mem_atlas_iff`). -/
 @[irreducible, instance] noncomputable def chartedSpace :
     ChartedSpace (EuclideanQuadrant m) ((𝓡c (m + 1)).AbstractBoundary M) where
   atlas := {c | ∃ (e : OpenPartialHomeomorph M (EuclideanQuadrant (m + 1)))
@@ -261,7 +271,7 @@ charts of `M` (`ModelWithCorners.AbstractBoundary.mem_atlas_iff`). -/
     exact ⟨basePoint b, faceSection_basePoint b⟩
   chart_mem_atlas b := ⟨_, baseChart_mem_atlas b, _, ⟨basePoint b⟩, rfl⟩
 
-/-- The atlas of the abstract boundary consists of the face charts of the charts of `M`. -/
+/-- The atlas of the abstract boundary consists of the face charts of the charts of {lean}`M`. -/
 theorem mem_atlas_iff
     {c : OpenPartialHomeomorph ((𝓡c (m + 1)).AbstractBoundary M) (EuclideanQuadrant m)} :
     c ∈ atlas (EuclideanQuadrant m) ((𝓡c (m + 1)).AbstractBoundary M) ↔
@@ -274,8 +284,8 @@ theorem mem_atlas_iff
 
 variable {n : WithTop ℕ∞}
 
-/-- The transition map between two face charts is `C^n`: read in the model vector spaces, it is
-the transition map of `M`, precomposed with the insertion of a zero coordinate and followed by
+/-- The transition map between two face charts is $`C^n`: read in the model vector spaces, it is
+the transition map of {lean}`M`, precomposed with the insertion of a zero coordinate and followed by
 the deletion of a coordinate. -/
 private theorem contDiffOn_faceChart_symm_trans [IsManifold (𝓡c (m + 1)) n M]
     {e' : OpenPartialHomeomorph M (EuclideanQuadrant (m + 1))}
@@ -325,9 +335,9 @@ private theorem contDiffOn_faceChart_symm_trans [IsManifold (𝓡c (m + 1)) n M]
     rw [modelWithCornersEuclideanQuadrant_apply m (p := q),
       modelWithCornersEuclideanQuadrant_symm_euclideanQuadrantFaceParam, ← hp']
 
-/-- **The abstract boundary of a `C^n` manifold with corners is a `C^n` manifold with corners**,
-one dimension down: for `M` modelled on `𝓡c (m + 1)`, its abstract boundary is modelled on
-`𝓡c m`. -/
+/-- *The abstract boundary of a $`C^n` manifold with corners is a $`C^n` manifold with corners*, one
+dimension down: for {lean}`M` modelled on {lean}`𝓡c (m + 1)`, its abstract boundary is modelled on
+{lean}`𝓡c m`. -/
 instance isManifold [IsManifold (𝓡c (m + 1)) n M] :
     IsManifold (𝓡c m) n ((𝓡c (m + 1)).AbstractBoundary M) :=
   isManifold_of_contDiffOn _ _ _ fun c c' hc hc' ↦ by
@@ -335,8 +345,8 @@ instance isManifold [IsManifold (𝓡c (m + 1)) n M] :
     obtain ⟨e', he', j, hs', rfl⟩ := mem_atlas_iff.1 hc'
     exact contDiffOn_faceChart_symm_trans he' hs'
 
-/-- **The map from the abstract boundary to `M` is `C^n`.** In a face chart and the chart of `M`
-it comes from, it is the insertion of a zero coordinate. -/
+/-- *The map from the abstract boundary to {lean}`M` is $`C^n`.* In a face chart and the chart of
+{lean}`M` it comes from, it is the insertion of a zero coordinate. -/
 theorem contMDiff_point [IsManifold (𝓡c (m + 1)) n M] :
     ContMDiff (𝓡c m) (𝓡c (m + 1)) n (point : (𝓡c (m + 1)).AbstractBoundary M → M) := by
   intro b

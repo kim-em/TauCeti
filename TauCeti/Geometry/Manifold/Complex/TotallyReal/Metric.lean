@@ -14,63 +14,69 @@ import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.CompatibleMetric
 import TauCeti.LinearAlgebra.BilinearForm.ContinuousProd
 import TauCeti.LinearAlgebra.TotallyReal.CompatibleForm
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Metrics for which `J T L` is orthogonal to `T L`
+# Metrics for which $`J T L` is orthogonal to $`T L`
 
-Let `J` be a `C^ℓ` almost complex structure on a boundaryless manifold `M` and `ι : N → M` a
-totally real embedding with closed image, so that `T_{ι y} M = T L ⊕ J T L` at every point of
-`L = ι (N)`, where `T L` is the tangent image `dι (T_y N)`. Boundary value problems for
-`J`-holomorphic curves with boundary on `L` are set up with a Riemannian metric `g` on `M` for which
+Let $`J` be a $`C^{\mathcal{l}}` almost complex structure on a boundaryless manifold $`M` and
+$`\iota : N \to M` a totally real embedding with closed image, so that
+$`T_{\iota y} M = T L \oplus J T L` at every point of $`L = \iota (N)`, where $`T L` is the tangent
+image $`d\iota(T_y N)`. Boundary value problems for $`J`-holomorphic curves with boundary on $`L`
+are set up with a Riemannian metric $`g` on $`M` for which
 
-* `J` is an isometry, `g (J u, J v) = g (u, v)`, so that `g` is the real part of a Hermitian metric
-  on `(T M, J)`;
-* `J T L` is the `g`-orthogonal complement of `T L` at every point of `L`.
+* $`J` is an isometry, $`g(J u, J v) = g(u, v)`, so that $`g` is the real part of a Hermitian
+  metric on $`(T M, J)`;
+* $`J T L` is the $`g`-orthogonal complement of $`T L` at every point of $`L`.
 
-With such a metric the normal bundle of `L` is `J T L`, which is how the boundary mean-value
-estimates, the normal exponential tube around `L` and the removal of boundary singularities of
+With such a metric the normal bundle of $`L` is $`J T L`, which is how the boundary mean-value
+estimates, the normal exponential tube around $`L` and the removal of boundary singularities of
 McDuff and Salamon are arranged. This file proves that such metrics exist
-(`TauCeti.IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal`) on a
-σ-compact Hausdorff manifold, of class `C^n` whenever `n + 1 ≤ ℓ`; for smooth `J` and `ι` the
-metric is smooth.
+({forward}`TauCeti.IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal`)
+on a σ-compact Hausdorff manifold, of class $`C^n` whenever $`n + 1 \le \mathcal{l}`; for smooth
+$`J` and $`\iota` the metric is smooth.
 
 The construction follows that of
-`TauCeti.exists_contMDiffRiemannianMetric_compatible_totallyReal_on`
-(`TauCeti/Geometry/Manifold/VectorBundle/Riemannian/TotallyReal.lean`) for a totally real subbundle
-of a smooth complex vector bundle. That theorem does not apply to `(T M, J)` directly, since `J` is
-only `C^ℓ` here; and near `L` the local metrics below come from an adapted chart instead of the
-projection onto `T L` along `J T L`, so no smooth local frame of `J T L` is needed.
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.TotallyReal")}`TauCeti.exists_contMDiffRiemannianMetric_compatible_totallyReal_on`
+({module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.TotallyReal`) for a totally
+real subbundle of a smooth complex vector bundle. That theorem does not apply to $`(T M, J)`
+directly, since $`J` is only $`C^{\mathcal{l}}` here; and near $`L` the local metrics below come
+from an adapted chart instead of the projection onto $`T L` along $`J T L`, so no smooth local frame
+of $`J T L` is needed.
 
 The metric is glued by a smooth partition of unity from local metrics, all of the form
-`β (u, v) + β (J u, J v)` (`TauCeti.ContMDiffAlmostComplexStructure.jAverage`), which is
-`J`-invariant for every `β`. The conditions asked of the metric
-at each point (symmetry, positivity, `J`-invariance and, along `L`, `g (a, J c) = 0` for `a, c` in
-`T L`) are convex, so they survive the gluing.
+$`\beta(u, v) + \beta(J u, J v)` ({name}`TauCeti.ContMDiffAlmostComplexStructure.jAverage`), which
+is $`J`-invariant for every $`\beta`. The conditions asked of the metric at each point (symmetry,
+positivity, $`J`-invariance and, along $`L`, $`g(a, J c) = 0` for $`a, c` in $`T L`) are convex, so
+they survive the gluing.
 
-* Near a point of `L`, take an adapted chart `ψ` with values in `F × F`
-  (`TauCeti.IsTotallyRealEmbedding.exists_adaptedChart`), which flattens `L` onto `F × {0}` and
-  turns `J` into the standard structure `(p, q) ↦ (-q, p)` along `L`, and let `β` be the pullback
-  by `ψ` of a product inner product on `F × F`. Along `L` the differential of `ψ` takes `T L` into
-  `F × {0}` (`TauCeti.IsAdaptedChart.snd_mfderiv_mfderiv_eq_zero`) and `J T L` into `{0} × F`, which
-  are orthogonal for the product inner product.
-* Away from the closed set `L`, let `β` be any metric.
+* Near a point of $`L`, take an adapted chart $`\psi` with values in $`F \times F`
+  ({name}`TauCeti.IsTotallyRealEmbedding.exists_adaptedChart`), which flattens $`L` onto
+  $`F \times \{0\}` and turns $`J` into the standard structure $`(p, q) \mapsto (-q, p)` along $`L`,
+  and let $`\beta` be the pullback by $`\psi` of a product inner product on $`F \times F`. Along
+  $`L` the differential of $`\psi` takes $`T L` into $`F \times \{0\}`
+  ({name}`TauCeti.IsAdaptedChart.snd_mfderiv_mfderiv_eq_zero`) and $`J T L` into $`\{0\} \times F`,
+  which are orthogonal for the product inner product.
+* Away from the closed set $`L`, let $`\beta` be any metric.
 
-At a point of `L` the glued metric is `J`-invariant and makes `T L` orthogonal to `J T L`; since
-`T L` is maximal totally real, `J T L` is then the whole orthogonal complement of `T L`
-(`TauCeti.IsMaximalTotallyReal.orthogonal_eq_map`).
+At a point of $`L` the glued metric is $`J`-invariant and makes $`T L` orthogonal to $`J T L`; since
+$`T L` is maximal totally real, $`J T L` is then the whole orthogonal complement of $`T L`
+({name}`TauCeti.IsMaximalTotallyReal.orthogonal_eq_map`).
 
-McDuff and Salamon also ask that `L` be totally geodesic for the metric; that refinement, which
+McDuff and Salamon also ask that $`L` be totally geodesic for the metric; that refinement, which
 needs the Levi-Civita connection, is not part of this file.
 
 ## Main results
 
-* `TauCeti.IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal`: there
-  is a metric for which `J` is an isometry and `J T L` is the orthogonal complement of `T L` along
-  `L`.
+* {forward}`TauCeti.IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal`:
+  there is a metric for which $`J` is an isometry and $`J T L` is the orthogonal complement of
+  $`T L` along $`L`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52 (2012), Section 4.3 (the mean value inequality at a totally real
   boundary, which is proved with such a metric) and Section C.1 (the linear model).
 -/
@@ -91,14 +97,14 @@ variable {E H M F H' N : Type*}
   {I' : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N]
   {ℓ : ℕ∞} {J : ContMDiffAlmostComplexStructure I ℓ M} {ι : N → M}
 
-/-! ### A product inner product on `F × F` -/
+/-! ### A product inner product on $`F \times F` -/
 
 section ProdForm
 
 variable [FiniteDimensional ℝ F]
 
 variable (F) in
-/-- An inner product on `F`, transported from a Euclidean space of the same dimension. -/
+/-- An inner product on {lean}`F`, transported from a Euclidean space of the same dimension. -/
 private def euclidForm : F →L[ℝ] F →L[ℝ] ℝ :=
   (innerSL ℝ).bilinearComp (toEuclidean : F ≃L[ℝ] _).toContinuousLinearMap
     (toEuclidean : F ≃L[ℝ] _).toContinuousLinearMap
@@ -113,9 +119,10 @@ private theorem euclidForm_self_pos {a : F} (ha : a ≠ 0) : 0 < euclidForm F a 
   have h := (toEuclidean : F ≃L[ℝ] _).map_ne_zero_iff.2 ha
   simpa [euclidForm] using pow_pos (norm_pos_iff.2 h) 2
 
-/-! The product inner product `⟨(a, b), (c, d)⟩ = ⟨a, c⟩ + ⟨b, d⟩` on `F × F`, for which
-`F × {0}` and `{0} × F` are orthogonal, is the orthogonal product
-`(euclidForm F).prodForm (euclidForm F)`. -/
+/-! The product inner product
+$`\langle(a, b), (c, d)\rangle = \langle a, c\rangle + \langle b, d\rangle` on $`F \times F`, for
+which $`F \times \{0\}` and $`\{0\} \times F` are orthogonal, is the orthogonal product
+{lean}`(euclidForm F).prodForm (euclidForm F)`. -/
 
 private theorem prodForm_comm (p q : F × F) :
     (euclidForm F).prodForm (euclidForm F) p q = (euclidForm F).prodForm (euclidForm F) q p := by
@@ -143,12 +150,14 @@ section Metric
 
 variable [FiniteDimensional ℝ F]
 
-/-- The differential of a chart with values in `F × F`, with codomain `F × F`. -/
+/-- The differential of a chart with values in $`F \times F`, with codomain $`F \times F`. -/
 private def chartDeriv (ψ : OpenPartialHomeomorph M (F × F)) (x : M) :
     TangentSpace I x →L[ℝ] F × F :=
   mfderiv I 𝓘(ℝ, F × F) ψ x
 
-/-- The pullback `(u, v) ↦ ⟨dψ u, dψ v⟩` of the product inner product of `F × F` by a chart. -/
+/-- The pullback $`(u, v) \mapsto \langle d\psi(u), d\psi(v)\rangle` of the product inner product of
+$`F \times F` by a chart.
+-/
 private def chartForm (ψ : OpenPartialHomeomorph M (F × F)) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   (ContinuousLinearMap.precomp ℝ (chartDeriv ψ x)).comp
@@ -180,7 +189,7 @@ private theorem chartForm_self_pos {s : Set M} {ψ : OpenPartialHomeomorph M (F 
   rw [map_zero]
   exact h0
 
-/-- The metric of an adapted chart is `C^n` on its source, for `n + 1 ≤ ℓ`. -/
+/-- The metric of an adapted chart is $`C^n` on its source, for $`n + 1 \le \mathcal{l}`. -/
 private theorem contMDiffAt_chartForm {s : Set M} {ψ : OpenPartialHomeomorph M (F × F)}
     (hψ : IsAdaptedChart J s ψ) {n : ℕ∞} (hn : n + 1 ≤ ℓ) {x : M} (hx : x ∈ ψ.source) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) n
@@ -192,9 +201,9 @@ private theorem contMDiffAt_chartForm {s : Set M} {ψ : OpenPartialHomeomorph M 
     (Bundle.contMDiff_const_bilinearForm ((euclidForm F).prodForm (euclidForm F)) _)
     ((hψ.contMDiffOn.contMDiffAt (ψ.open_source.mem_nhds hx)).of_le (by exact_mod_cast hn))
 
-/-- Along the image of `ι`, the `J`-average of the metric of an adapted chart pairs a tangent
-vector of the image with the `J`-image of another one to zero: the chart takes the first into
-`F × {0}` and the second into `{0} × F`. -/
+/-- Along the image of {lean}`ι`, the {lean}`J`-average of the metric of an adapted chart pairs a
+tangent vector of the image with the {lean}`J`-image of another one to zero: the chart takes the
+first into $`F \times \{0\}` and the second into $`\{0\} \times F`. -/
 private theorem jAverage_chartForm_apply_eq_zero {ψ : OpenPartialHomeomorph M (F × F)}
     (hψ : IsAdaptedChart J (range ι) ψ) (hℓ : 1 ≤ ℓ) {y : N} (hι : MDifferentiableAt I' I ι y)
     (hy : ι y ∈ ψ.source) (u u' : TangentSpace I' y) :
@@ -211,8 +220,9 @@ private theorem jAverage_chartForm_apply_eq_zero {ψ : OpenPartialHomeomorph M (
   simp [hflat u, hflat u']
 
 variable (I' J ι) in
-/-- The fibrewise conditions on the metric at `b`: a positive definite symmetric form, invariant
-under `J`, which at a point `b = ι y` pairs the tangent image of `ι` with its `J`-image to zero. -/
+/-- The fibrewise conditions on the metric at {lean}`b`: a positive definite symmetric form,
+invariant under {lean}`J`, which at a point $`b = \iota y` pairs the tangent image of {lean}`ι` with
+its {lean}`J`-image to zero. -/
 private def compatibleSet (b : M) : Set (TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ) :=
   {s | (∀ v w, s v w = s w v) ∧ (∀ v, v ≠ 0 → 0 < s v v) ∧
     (∀ v w, s (J b v) (J b w) = s v w) ∧
@@ -227,9 +237,9 @@ private theorem convex_compatibleSet (b : M) : Convex ℝ (compatibleSet I' J ι
   subst hy
   simp [hs₄ y rfl u u', hs₄' y rfl u u']
 
-/-- **Local metrics satisfying the conditions.** Near a point of `ι (N)`, the `J`-average of the
-metric of an adapted chart satisfies the conditions `compatibleSet`; away from the closed set
-`ι (N)`, so does the `J`-average of any metric. -/
+/-- *Local metrics satisfying the conditions.* Near a point of $`\iota (N)`, the {lean}`J`-average
+of the metric of an adapted chart satisfies the conditions {name}`compatibleSet`; away from the
+closed set $`\iota (N)`, so does the {lean}`J`-average of any metric. -/
 private theorem exists_nhds_mem_compatibleSet [FiniteDimensional ℝ E] [I.Boundaryless]
     [I'.Boundaryless] {k : ℕ∞ω} [IsManifold I' k N] [T2Space M] [SigmaCompactSpace M]
     (h : IsTotallyRealEmbedding I' I k J.almostComplexStructureAt ι) (hι : IsClosed (range ι))
@@ -268,12 +278,13 @@ private theorem exists_nhds_mem_compatibleSet [FiniteDimensional ℝ E] [I.Bound
     · simp
     · exact (g₀.pos x u hu).le
 
-/-- **Metrics for which `J T L` is the orthogonal complement of `T L`.** Let `J` be a `C^ℓ` almost
-complex structure on a σ-compact Hausdorff boundaryless manifold `M` and `ι : N → M` a totally real
-embedding with closed image, of class `C^k` with `ℓ + 1 ≤ k`. For every `n` with `n + 1 ≤ ℓ` there
-is a `C^n` Riemannian metric `g` on `M` for which `J` is an isometry, `g (J u, J v) = g (u, v)`, and
-at every point `ι y` the image `J (dι (T_y N))` is the `g`-orthogonal complement of the tangent
-image `dι (T_y N)`. For smooth `J` and `ι` the metric is smooth. -/
+/-- *Metrics for which $`J T L` is the orthogonal complement of $`T L`.* Let {lean}`J` be a
+$`C^{\mathcal{l}}` almost complex structure on a σ-compact Hausdorff boundaryless manifold {lean}`M`
+and $`\iota : N \to M` a totally real embedding with closed image, of class $`C^k` with
+$`\mathcal{l} + 1 \le k`. For every {lean}`n` with $`n + 1 \le \mathcal{l}` there is a $`C^n`
+Riemannian metric $`g` on {lean}`M` for which {lean}`J` is an isometry, $`g(J u, J v) = g(u, v)`,
+and at every point $`\iota y` the image $`J(d\iota(T_y N))` is the $`g`-orthogonal complement of the
+tangent image $`d\iota(T_y N)`. For smooth {lean}`J` and {lean}`ι` the metric is smooth. -/
 theorem IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal
     [FiniteDimensional ℝ E] [I.Boundaryless] [I'.Boundaryless] {k : ℕ∞ω} [IsManifold I' k N]
     [T2Space M] [SigmaCompactSpace M]

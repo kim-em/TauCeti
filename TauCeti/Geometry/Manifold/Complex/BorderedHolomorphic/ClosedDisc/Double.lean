@@ -9,55 +9,61 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDouble.Basic
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Moebius
 public import TauCeti.Topology.Constructions.DoubleAlong.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schottky double of the closed disc is the Riemann sphere
 
-The closed unit disc `𝕔𝔻`, with its Cayley charts, is a Riemann surface with boundary, and its
-Schottky double `TauCeti.SchottkyDouble 𝕔𝔻` is a Riemann surface without boundary. This file
-shows that this double is biholomorphic to the Riemann sphere `OnePoint ℂ`.
+The closed unit disc $`\overline{\mathbb{D}}`, with its Cayley charts, is a Riemann surface with
+boundary, and its Schottky double {lean}`TauCeti.SchottkyDouble Complex.UnitClosedDisc` is a
+Riemann surface without boundary. This file shows that this double is biholomorphic to the Riemann
+sphere {lean}`OnePoint ℂ`.
 
-Topologically, the boundary of `𝕔𝔻` is the unit circle, so the Schottky double is the double
-`TauCeti.DoubleAlong TauCeti.DoubleAlong.discBoundary` of the closed disc along its boundary
-circle, which `TauCeti.DoubleAlong.discDoubleHomeomorph` identifies with the sphere: the first
-sheet is sent identically to the closed disc and the second to the closed exterior by the
-inversion `w ↦ (conj w)⁻¹` in the unit circle.
+Topologically, the boundary of $`\overline{\mathbb{D}}` is the unit circle, so the Schottky double
+is the double {lean}`TauCeti.DoubleAlong TauCeti.DoubleAlong.discBoundary` of the closed disc along
+its boundary circle, which {name}`TauCeti.DoubleAlong.discDoubleHomeomorph` identifies with the
+sphere: the first sheet is sent identically to the closed disc and the second to the closed exterior
+by the inversion $`w \mapsto \operatorname{conj}(w)^{-1}` in the unit circle.
 
 The homeomorphism is holomorphic with holomorphic inverse because in every doubled chart it is a
-single Möbius transformation. The doubled Cayley chart at a point `ζ` of the unit circle has
-inverse `w ↦ ζ (I - w) / (w + I)` on the closed upper half-plane, landing in the first sheet, and
-`w ↦ ζ (I - conj w) / (conj w + I)` on the open lower half-plane, landing in the second sheet. The
-inversion in the unit circle turns the second formula into the first, because `conj ζ = ζ⁻¹`. So
-the inverse of the doubled chart, followed by the homeomorphism to the sphere, is the Möbius
-transformation
-`w ↦ ζ (I - w) / (w + I)` of the matrix `!![-ζ, ζ * I; 1, I]` on the whole plane, with
-`-I ↦ ∞`, and Möbius transformations are biholomorphisms of the sphere.
+single Möbius transformation. The doubled Cayley chart at a point $`\zeta` of the unit circle has
+inverse $`w \mapsto \zeta (I - w) / (w + I)` on the closed upper half-plane, landing in the first
+sheet, and $`w \mapsto \zeta (I - \operatorname{conj}(w)) / (\operatorname{conj}(w) + I)` on the
+open lower half-plane, landing in the second sheet. The inversion in the unit circle turns the
+second formula into the first, because $`\operatorname{conj}(\zeta) = \zeta^{-1}`. So the inverse of
+the doubled chart, followed by the homeomorphism to the sphere, is the Möbius transformation
+$`w \mapsto \zeta (I - w) / (w + I)` of the matrix {forward_lean}`!![-ζ, ζ * I; 1, I]` on the whole
+plane, with $`-I \mapsto \infty`, and Möbius transformations are biholomorphisms of the sphere.
 
 Under the biholomorphism the sheet swap of the double, which is antiholomorphic
-(`TauCeti.SchottkyDouble.writtenInExtChartAt_swap_eventuallyEq_conj`), becomes the inversion in
-the unit circle, and its fixed set, the boundary, becomes the unit circle. The Euler
-characteristic of the double is `2 = 2 · 1`, twice that of the disc.
+({name}`TauCeti.SchottkyDouble.writtenInExtChartAt_swap_eventuallyEq_conj`), becomes the inversion
+in the unit circle, and its fixed set, the boundary, becomes the unit circle. The Euler
+characteristic of the double is $`2 = 2 \cdot 1`, twice that of the disc.
 
 ## Main declarations
 
-* `Complex.UnitClosedDisc.schottkyDoubleHomeomorphDiscDouble`: the Schottky double of `𝕔𝔻` is
-  the topological double of the closed disc along its boundary circle.
-* `Complex.UnitClosedDisc.schottkyDoubleDiffeomorph`: the Schottky double of `𝕔𝔻` is
-  biholomorphic to the Riemann sphere.
-* `Complex.UnitClosedDisc.schottkyDoubleDiffeomorph_doubleChart_symm`: in the doubled Cayley
-  chart centred at `ζ`, the biholomorphism is the Möbius transformation of
-  `Complex.UnitClosedDisc.cayleyMoebius ζ`, that is, `w ↦ ζ (I - w) / (w + I)`.
-* `Complex.UnitClosedDisc.schottkyDoubleDiffeomorph_swap`: the sheet swap becomes the inversion
-  `OnePoint.unitCircleInversion`.
-* `Complex.UnitClosedDisc.schottkyDoubleDiffeomorph_image_fixed`: the fixed set of the sheet swap
-  becomes the unit circle.
-* `Complex.UnitClosedDisc.eulerChar_schottkyDouble` and
-  `Complex.UnitClosedDisc.eulerChar_schottkyDouble_eq_two_mul`: `χ = 2 = 2 · χ(𝕔𝔻)`, where
-  `χ(𝕔𝔻) = 1` (`Complex.UnitClosedDisc.eulerChar_eq_one`) since the disc is contractible.
+* {forward}`Complex.UnitClosedDisc.schottkyDoubleHomeomorphDiscDouble`: the Schottky double of
+  $`\overline{\mathbb{D}}` is the topological double of the closed disc along its boundary circle.
+* {forward}`Complex.UnitClosedDisc.schottkyDoubleDiffeomorph`: the Schottky double of
+  {lean}`Complex.UnitClosedDisc` is biholomorphic to the Riemann sphere.
+* {forward}`Complex.UnitClosedDisc.schottkyDoubleDiffeomorph_doubleChart_symm`: in the doubled
+  Cayley chart centred at $`\zeta`, the biholomorphism is the Möbius transformation of
+  {forward_lean}`Complex.UnitClosedDisc.cayleyMoebius ζ`, that is,
+  $`w \mapsto \zeta (I - w) / (w + I)`.
+* {forward}`Complex.UnitClosedDisc.schottkyDoubleDiffeomorph_swap`: the sheet swap becomes the
+  inversion {name}`OnePoint.unitCircleInversion`.
+* {forward}`Complex.UnitClosedDisc.schottkyDoubleDiffeomorph_image_fixed`: the fixed set of the
+  sheet swap becomes the unit circle.
+* {forward}`Complex.UnitClosedDisc.eulerChar_schottkyDouble` and
+  {forward}`Complex.UnitClosedDisc.eulerChar_schottkyDouble_eq_two_mul`:
+  $`\chi = 2 = 2 \cdot \chi(\overline{\mathbb{D}})`, where $`\chi(\overline{\mathbb{D}}) = 1`
+  ({name}`Complex.UnitClosedDisc.eulerChar_eq_one`) since the disc is contractible.
 
 ## References
 
-* L. V. Ahlfors and L. Sario, *Riemann Surfaces*, Princeton University Press, 1960, Ch. II, for
+* L. V. Ahlfors and L. Sario, _Riemann Surfaces_, Princeton University Press, 1960, Ch. II, for
   the double of a bordered Riemann surface.
 -/
 
@@ -70,11 +76,11 @@ open scoped Manifold ContDiff Topology Complex.UnitDisc ComplexConjugate
 
 namespace Complex.UnitClosedDisc
 
-/-! ### The topological double -/
+/-! # The topological double -/
 
-/-- The Schottky double of the closed unit disc is the topological double of the closed disc
-along its boundary circle `TauCeti.DoubleAlong.discBoundary`: the boundary of `𝕔𝔻` as a Riemann
-surface with boundary is the unit circle. -/
+/-- The Schottky double of the closed unit disc is the topological double of the closed disc along
+its boundary circle {name}`TauCeti.DoubleAlong.discBoundary`: the boundary of {lean}`𝕔𝔻` as a
+Riemann surface with boundary is the unit circle. -/
 def schottkyDoubleHomeomorphDiscDouble :
     SchottkyDouble 𝕔𝔻 ≃ₜ DoubleAlong DoubleAlong.discBoundary :=
   DoubleAlong.congr homeomorphClosedBall image_homeomorphClosedBall_compl_borderedInterior
@@ -127,11 +133,11 @@ theorem schottkyDoubleHomeomorphDiscDouble_symm_swap (p : DoubleAlong DoubleAlon
   rw [Homeomorph.symm_apply_eq, schottkyDoubleHomeomorphDiscDouble_swap,
     Homeomorph.apply_symm_apply]
 
-/-! ### The Möbius transformation of a doubled Cayley chart -/
+/-! # The Möbius transformation of a doubled Cayley chart -/
 
-/-- The matrix `!![-ζ, ζ * I; 1, I]` of the Möbius transformation `w ↦ ζ (I - w) / (w + I)`, the
-inverse of the Cayley chart centred at `ζ` extended to the whole sphere. Its determinant is
-`-2 ζ I`, nonzero for `ζ ≠ 0`. -/
+/-- The matrix {lean}`!![-ζ, ζ * I; 1, I]` of the Möbius transformation
+$`w \mapsto \zeta (I - w) / (w + I)`, the inverse of the Cayley chart centred at {lean}`ζ` extended
+to the whole sphere. Its determinant is $`-2 \zeta I`, nonzero for $`\zeta \ne 0`. -/
 def cayleyMoebius (ζ : ℂ) (hζ : ζ ≠ 0) : GL (Fin 2) ℂ :=
   GeneralLinearGroup.mkOfDetNeZero !![-ζ, ζ * I; 1, I] (by
     rw [det_fin_two_of]
@@ -139,25 +145,26 @@ def cayleyMoebius (ζ : ℂ) (hζ : ζ ≠ 0) : GL (Fin 2) ℂ :=
     rw [this]
     exact mul_ne_zero (mul_ne_zero (by norm_num) I_ne_zero) hζ)
 
-/-- The matrix of `cayleyMoebius ζ`. -/
+/-- The matrix of {lean}`cayleyMoebius ζ`. -/
 @[simp]
 theorem coe_cayleyMoebius (ζ : ℂ) (hζ : ζ ≠ 0) :
     (cayleyMoebius ζ hζ : Matrix (Fin 2) (Fin 2) ℂ) = !![-ζ, ζ * I; 1, I] :=
   (rfl)
 
-/-- The Möbius transformation of `cayleyMoebius ζ` sends `-I` to `∞`. -/
+/-- The Möbius transformation of {lean}`cayleyMoebius ζ` sends $`-I` to $`\infty`. -/
 @[simp]
 theorem cayleyMoebius_smul_neg_I (ζ : ℂ) (hζ : ζ ≠ 0) :
     cayleyMoebius ζ hζ • ((-I : ℂ) : OnePoint ℂ) = (∞ : OnePoint ℂ) := by
   simp [smul_some_eq_ite, coe_cayleyMoebius]
 
-/-- The Möbius transformation of `cayleyMoebius ζ` sends `∞` to `-ζ`. -/
+/-- The Möbius transformation of {lean}`cayleyMoebius ζ` sends $`\infty` to $`-\zeta`. -/
 @[simp]
 theorem cayleyMoebius_smul_infty (ζ : ℂ) (hζ : ζ ≠ 0) :
     cayleyMoebius ζ hζ • (∞ : OnePoint ℂ) = ((-ζ : ℂ) : OnePoint ℂ) := by
   simp [smul_infty_eq_ite, coe_cayleyMoebius]
 
-/-- Away from `-I`, the Möbius transformation of `cayleyMoebius ζ` is `w ↦ ζ (I - w) / (w + I)`. -/
+/-- Away from $`-I`, the Möbius transformation of {lean}`cayleyMoebius ζ` is
+$`w \mapsto \zeta (I - w) / (w + I)`. -/
 theorem cayleyMoebius_smul_coe (ζ : ℂ) (hζ : ζ ≠ 0) {w : ℂ} (hw : w + I ≠ 0) :
     cayleyMoebius ζ hζ • (w : OnePoint ℂ) = ((ζ * (I - w) / (w + I) : ℂ) : OnePoint ℂ) := by
   simp [smul_some_eq_ite, hw]
@@ -176,7 +183,7 @@ private theorem toSphere_inr (z : 𝕔𝔻) :
   simp [toSphere]
 
 /-- The inverse of a doubled Cayley chart followed by the homeomorphism to the sphere is the
-Möbius transformation `w ↦ ζ (I - w) / (w + I)` on the whole plane. -/
+Möbius transformation $`w \mapsto \zeta (I - w) / (w + I)` on the whole plane. -/
 private theorem toSphere_doubleChart_symm {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     (he : cayleyChart ζ hζ ∈ IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 𝕔𝔻) (w : ℂ) :
     toSphere ((SchottkyDouble.doubleChart (cayleyChart ζ hζ) he).symm w) =
@@ -208,13 +215,13 @@ private theorem toSphere_doubleChart_symm {ζ : ℂ} (hζ : ‖ζ‖ = 1)
       field_simp
       ring
 
-/-- The Möbius transformation attached to the chart of the double at `p`. -/
+/-- The Möbius transformation attached to the chart of the double at {lean}`p`. -/
 private def chartMoebius (p : SchottkyDouble 𝕔𝔻) : GL (Fin 2) ℂ :=
   cayleyMoebius (chartCenter (DoubleAlong.fold _ p))
     (ne_zero_of_norm_ne_zero ((norm_chartCenter _).symm ▸ one_ne_zero))
 
-/-- On the source of the chart of the double at `p`, the homeomorphism to the sphere is the chart
-followed by a Möbius transformation. -/
+/-- On the source of the chart of the double at {lean}`p`, the homeomorphism to the sphere is the
+chart followed by a Möbius transformation. -/
 private theorem toSphere_eq_smul_chartAt {p q : SchottkyDouble 𝕔𝔻}
     (hq : q ∈ (chartAt ℂ p).source) :
     toSphere q = chartMoebius p • ((chartAt ℂ p q : ℂ) : OnePoint ℂ) := by
@@ -263,9 +270,10 @@ private theorem contMDiff_toSphere_symm : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω toSph
     exact contMDiffOn_chart_symm.contMDiffAt (c.open_target.mem_nhds (mem_chart_target ℂ p))
   exact (hc.comp x (haff.comp x hsmul)).congr_of_eventuallyEq hev
 
-/-- **The Schottky double of the closed disc is the Riemann sphere.** The Schottky double of the
-closed unit disc, with its Cayley charts, is biholomorphic to `OnePoint ℂ`: the first sheet goes
-identically to the closed disc and the second to the closed exterior by `w ↦ (conj w)⁻¹`. -/
+/-- *The Schottky double of the closed disc is the Riemann sphere.* The Schottky double of the
+closed unit disc, with its Cayley charts, is biholomorphic to {lean}`OnePoint ℂ`: the first sheet
+goes identically to the closed disc and the second to the closed exterior by
+$`w \mapsto \operatorname{conj}(w)^{-1}`. -/
 def schottkyDoubleDiffeomorph : SchottkyDouble 𝕔𝔻 ≃ₘ^ω⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ where
   toEquiv := toSphere.toEquiv
   contMDiff_toFun := contMDiff_toSphere
@@ -283,16 +291,16 @@ theorem schottkyDoubleDiffeomorph_inr (z : 𝕔𝔻) :
   toSphere_inr z
 
 /-- The underlying homeomorphism of the biholomorphism is
-`Complex.UnitClosedDisc.schottkyDoubleHomeomorphDiscDouble` followed by
-`TauCeti.DoubleAlong.discDoubleHomeomorph`. -/
+{name}`Complex.UnitClosedDisc.schottkyDoubleHomeomorphDiscDouble` followed by
+{name}`TauCeti.DoubleAlong.discDoubleHomeomorph`. -/
 theorem schottkyDoubleDiffeomorph_toHomeomorph :
     schottkyDoubleDiffeomorph.toHomeomorph =
       schottkyDoubleHomeomorphDiscDouble.trans DoubleAlong.discDoubleHomeomorph :=
   (rfl)
 
-/-- **The biholomorphism in a doubled Cayley chart.** In the doubled Cayley chart centred at a
-point `ζ` of the unit circle, the biholomorphism onto the sphere is the single Möbius
-transformation `w ↦ ζ (I - w) / (w + I)` of the whole plane, with `-I ↦ ∞`. -/
+/-- *The biholomorphism in a doubled Cayley chart.* In the doubled Cayley chart centred at a point
+{lean}`ζ` of the unit circle, the biholomorphism onto the sphere is the single Möbius transformation
+$`w \mapsto \zeta (I - w) / (w + I)` of the whole plane, with $`-I \mapsto \infty`. -/
 @[simp]
 theorem schottkyDoubleDiffeomorph_doubleChart_symm {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     (he : cayleyChart ζ hζ ∈ IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 𝕔𝔻) (w : ℂ) :
@@ -300,10 +308,10 @@ theorem schottkyDoubleDiffeomorph_doubleChart_symm {ζ : ℂ} (hζ : ‖ζ‖ = 
       cayleyMoebius ζ (ne_zero_of_norm_ne_zero (hζ ▸ one_ne_zero)) • (w : OnePoint ℂ) :=
   toSphere_doubleChart_symm hζ he w
 
-/-! ### The sheet swap and the Euler characteristic -/
+/-! # The sheet swap and the Euler characteristic -/
 
-/-- The biholomorphism carries the sheet swap of the Schottky double, an antiholomorphic
-involution, to the inversion `w ↦ (conj w)⁻¹` of the sphere in the unit circle. -/
+/-- The biholomorphism carries the sheet swap of the Schottky double, an antiholomorphic involution,
+to the inversion $`w \mapsto \operatorname{conj}(w)^{-1}` of the sphere in the unit circle. -/
 @[simp]
 theorem schottkyDoubleDiffeomorph_swap (p : SchottkyDouble 𝕔𝔻) :
     schottkyDoubleDiffeomorph (DoubleAlong.swap _ p) =
@@ -357,14 +365,14 @@ theorem schottkyDoubleDiffeomorph_image_fixed :
 instance finiteCWType_schottkyDouble : FiniteCWType (SchottkyDouble 𝕔𝔻) :=
   schottkyDoubleDiffeomorph.toHomeomorph.finiteCWType
 
-/-- **Euler characteristic of the Schottky double of the disc.** It is the Riemann sphere, with
-Euler characteristic `2`. -/
+/-- *Euler characteristic of the Schottky double of the disc.* It is the Riemann sphere, with
+Euler characteristic $`2`. -/
 @[simp]
 theorem eulerChar_schottkyDouble : eulerChar (SchottkyDouble 𝕔𝔻) = 2 := by
   rw [schottkyDoubleHomeomorphDiscDouble.eulerChar_eq, DoubleAlong.eulerChar_discDouble]
 
 /-- The Euler characteristic of the Schottky double of the disc is twice that of the disc:
-`2 = 2 · 1`. -/
+$`2 = 2 \cdot 1`. -/
 theorem eulerChar_schottkyDouble_eq_two_mul :
     eulerChar (SchottkyDouble 𝕔𝔻) = 2 * eulerChar 𝕔𝔻 := by
   rw [eulerChar_schottkyDouble, eulerChar_eq_one, mul_one]

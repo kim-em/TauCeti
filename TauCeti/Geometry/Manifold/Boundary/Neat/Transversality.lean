@@ -10,45 +10,49 @@ public import TauCeti.Geometry.Manifold.Boundary.Neat.Basic
 import TauCeti.Geometry.Manifold.Boundary.Orientation
 import TauCeti.Geometry.Manifold.IsManifold.Interior.Boundary
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neat embeddings are transverse to the boundary
 
-Let `f : S → W` be a neat embedding (`TauCeti.IsNeatEmbedding`) of manifolds modelled on the
-half-spaces `𝓡∂ (k + 1)` and `𝓡∂ (n + 1)`. At a boundary point `x` of `S`, the normal coordinate
-`x⁰` of any chart of `W` at `f x`, pulled back along `f`, has nonzero differential
-(`TauCeti.IsNeatEmbedding.mvfderiv_normal_comp_ne_zero`). Equivalently, the image of the
-differential of `f` at `x` is not contained in the tangent space of the boundary of `W`, so that
-`df_x (T_x S) + T_{f x} ∂W = T_{f x} W`. Consequently a boundary defining function of `W` pulls back
-along `f` to a boundary defining function of `S`
-(`TauCeti.IsBoundaryDefiningFunctionOn.comp_isNeatEmbedding`).
+Let $`f : S \to W` be a neat embedding ({name}`TauCeti.IsNeatEmbedding`) of manifolds modelled on
+the half-spaces $`\mathcal{R}\partial (k + 1)` and $`\mathcal{R}\partial (n + 1)`. At a boundary
+point $`x` of $`S`, the normal coordinate $`x^0` of any chart of $`W` at $`f(x)`, pulled back along
+$`f`, has nonzero differential ({forward}`TauCeti.IsNeatEmbedding.mvfderiv_normal_comp_ne_zero`).
+Equivalently, the image of the differential of $`f` at $`x` is not contained in the tangent space of
+the boundary of $`W`, so that $`df_x(T_x S) + T_{f(x)} \partial W = T_{f(x)} W`. Consequently a
+boundary defining function of $`W` pulls back along $`f` to a boundary defining function of $`S`
+({forward}`TauCeti.IsBoundaryDefiningFunctionOn.comp_isNeatEmbedding`).
 
-The hypothesis that `f` is an immersion in Mathlib's sense is essential. Mathlib defines immersions
-by the normal form `u ↦ L (u, 0)` in charts of the maximal atlases, for a linear isomorphism `L`,
-and at a boundary point this forces transversality. The arc `t ↦ (t²(1 - t)², t)` in the
-half-plane is a topological embedding with injective derivative meeting the boundary line exactly
-at its endpoints, but it is tangent to the boundary line there, so it is not an immersion in this
-sense.
+The hypothesis that $`f` is an immersion in Mathlib's sense is essential. Mathlib defines immersions
+by the normal form $`u \mapsto L (u, 0)` in charts of the maximal atlases, for a linear isomorphism
+$`L`, and at a boundary point this forces transversality. The arc $`t \mapsto (t^2(1 - t)^2, t)` in
+the half-plane is a topological embedding with injective derivative meeting the boundary line
+exactly at its endpoints, but it is tangent to the boundary line there, so it is not an immersion in
+this sense.
 
-The proof reads `f` in the charts of its immersion normal form at `x`. There the normal coordinate
-of the ambient chart pulled back along `f` is the linear functional `ν u = L (u, 0)⁰` applied to the
-domain chart. By neatness it is positive at the interior points of the domain chart, which exist
-near `x`, so `ν ≠ 0`, and the domain chart has invertible differential. The normal coordinate of
-any other ambient chart has, at the boundary point `f x`, a differential which is a positive
-multiple of that of the immersion chart (`TauCeti.exists_pos_mvfderiv_normal_eq_smul`).
+The proof reads $`f` in the charts of its immersion normal form at $`x`. There the normal coordinate
+of the ambient chart pulled back along $`f` is the linear functional $`\nu u = L (u, 0)^0` applied
+to the domain chart. By neatness it is positive at the interior points of the domain chart, which
+exist near $`x`, so $`\nu \ne 0`, and the domain chart has invertible differential. The normal
+coordinate of any other ambient chart has, at the boundary point $`f(x)`, a differential which is a
+positive multiple of that of the immersion chart
+({name}`TauCeti.exists_pos_mvfderiv_normal_eq_smul`).
 
 ## Main results
 
-* `TauCeti.IsNeatEmbedding.mvfderiv_normal_comp_ne_zero`: transversality, in any chart of the
-  maximal atlas of the target.
-* `TauCeti.IsNeatEmbedding.mfderiv_boundaryCoord_ne_zero`: transversality, in the preferred
+* {forward}`TauCeti.IsNeatEmbedding.mvfderiv_normal_comp_ne_zero`: transversality, in any chart of
+  the maximal atlas of the target.
+* {forward}`TauCeti.IsNeatEmbedding.mfderiv_boundaryCoord_ne_zero`: transversality, in the preferred
   extended chart of the target.
-* `TauCeti.IsBoundaryDefiningFunctionOn.comp_isNeatEmbedding`: boundary defining functions pull
-  back along neat embeddings.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.comp_isNeatEmbedding`: boundary defining functions
+  pull back along neat embeddings.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 1, §4 (neat submanifolds are transverse to the boundary).
 -/
 
@@ -111,9 +115,9 @@ private theorem mvfderiv_normal_codChart_comp_ne_zero (hf : IsNeatEmbedding k n 
     (f := h.domChart.extend (𝓡∂ (k + 1))), NormedSpace.fromTangentSpace_apply, hu] at h'
   exact hw h'.symm
 
-/-- **A neat embedding is transverse to the boundary.** At a boundary point `x` of the source, the
-normal coordinate of a chart of the maximal atlas of the target at `f x`, pulled back along a neat
-embedding `f`, has nonzero differential. -/
+/-- *A neat embedding is transverse to the boundary.* At a boundary point {lean}`x` of the source,
+the normal coordinate of a chart of the maximal atlas of the target at {lean}`f x`, pulled back
+along a neat embedding {lean}`f`, has nonzero differential. -/
 theorem mvfderiv_normal_comp_ne_zero (hf : IsNeatEmbedding k n f) {x : S}
     (hx : x ∈ (𝓡∂ (k + 1)).boundary S) {e : OpenPartialHomeomorph W (EuclideanHalfSpace (n + 1))}
     (he : e ∈ IsManifold.maximalAtlas (𝓡∂ (n + 1)) 1 W) (hxe : f x ∈ e.source) :
@@ -131,9 +135,9 @@ theorem mvfderiv_normal_comp_ne_zero (hf : IsNeatEmbedding k n f) {x : S}
       (mdifferentiableAt_normal hψ₁ h.mem_codChart_source) hfd]
   exact smul_ne_zero ha.ne' (mvfderiv_normal_codChart_comp_ne_zero hf h)
 
-/-- **Transversality to the boundary** in the preferred extended chart: at a boundary point `x`
+/-- *Transversality to the boundary* in the preferred extended chart: at a boundary point {lean}`x`
 of the source, the boundary-defining coordinate of the preferred extended chart of the target at
-`f x`, pulled back along a neat embedding `f`, has nonzero derivative at `x`. -/
+{lean}`f x`, pulled back along a neat embedding {lean}`f`, has nonzero derivative at {lean}`x`. -/
 theorem mfderiv_boundaryCoord_ne_zero (hf : IsNeatEmbedding k n f) {x : S}
     (hx : x ∈ (𝓡∂ (k + 1)).boundary S) :
     mfderiv (𝓡∂ (k + 1)) 𝓘(ℝ, ℝ)
@@ -166,9 +170,9 @@ theorem mfderiv_boundaryCoord_ne_zero (hf : IsNeatEmbedding k n f) {x : S}
 
 end IsNeatEmbedding
 
-/-- **Boundary defining functions pull back along neat embeddings.** If `ρ` is a boundary defining
-function on an open set `U` of `W` and `f : S → W` is a neat embedding, then `ρ ∘ f` is a boundary
-defining function on `f ⁻¹' U`. -/
+/-- *Boundary defining functions pull back along neat embeddings.* If {lean}`ρ` is a boundary
+defining function on an open set {lean}`U` of {lean}`W` and $`f : S \to W` is a neat embedding, then
+$`\rho \circ f` is a boundary defining function on {lean}`f ⁻¹' U`. -/
 theorem IsBoundaryDefiningFunctionOn.comp_isNeatEmbedding [IsManifold (𝓡∂ (n + 1)) ∞ W]
     {ρ : W → ℝ} {U : Set W}
     (hρ : IsBoundaryDefiningFunctionOn n ρ U) (hf : IsNeatEmbedding k n f) :

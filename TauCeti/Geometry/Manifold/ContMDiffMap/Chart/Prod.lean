@@ -11,40 +11,44 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Prod
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing maps in the manifold weak Whitney topology
 
-Pairing `C^n⟮I, M; J, N⟯ × C^n⟮I, M; J', N'⟯ → C^n⟮I, M; J.prod J', N × N'⟯`, `(f, g) ↦ (f, g)`,
-is continuous for the weak Whitney topologies. No local compactness is needed.
+Pairing
+$`C^n\langle I, M; J, N\rangle \times C^n\langle I, M; J', N'\rangle \to C^n\langle I, M; \operatorname{prod}(J, J'), N \times N'\rangle`,
+$`(f, g) \mapsto (f, g)`, is continuous for the weak Whitney topologies. No local compactness is
+needed.
 
-A chart of `N × N'` at a pair of points is the product of the charts of the factors, and a
+A chart of $`N \times N'` at a pair of points is the product of the charts of the factors, and a
 coordinate derivative of a pair is the pair of the coordinate derivatives
-(`ContMDiffMap.iteratedFDerivWithin_extChartAt_prodMk`). On the compact set of a derivative test,
-the coordinate derivatives of maps near `f₀` converge uniformly to those of `f₀`
-(`ContMDiffMap.tendstoUniformlyOn_iteratedFDerivWithin_extChartAt`), and the coordinate
-derivatives of the pair of `f₀` and `g₀` stay in a compact subset of the open set of the test,
-which gives continuity.
-Together with composition (`ContMDiffMap.continuous_comp_manifoldWeakWhitney`, when the models
-of the source and of all the variables are locally compact, or
-`ContMDiffMap.continuous_postcomp_manifoldWeakWhitney`, when the outer map is fixed and the
-source model is locally compact), this makes the pointwise application of a fixed smooth map of
-several variables continuous. For instance, pointwise division of maps into a Lie group, and
-subtraction of maps into an additive Lie group, are continuous.
+({forward}`ContMDiffMap.iteratedFDerivWithin_extChartAt_prodMk`). On the compact set of a derivative
+test, the coordinate derivatives of maps near $`f_0` converge uniformly to those of $`f_0`
+({name}`ContMDiffMap.tendstoUniformlyOn_iteratedFDerivWithin_extChartAt`), and the coordinate
+derivatives of the pair of $`f_0` and $`g_0` stay in a compact subset of the open set of the test,
+which gives continuity. Together with composition
+({name}`ContMDiffMap.continuous_comp_manifoldWeakWhitney`, when the models of the source and of all
+the variables are locally compact, or {name}`ContMDiffMap.continuous_postcomp_manifoldWeakWhitney`,
+when the outer map is fixed and the source model is locally compact), this makes the pointwise
+application of a fixed smooth map of several variables continuous. For instance, pointwise division
+of maps into a Lie group, and subtraction of maps into an additive Lie group, are continuous.
 
 ## Main results
 
-* `ContMDiffMap.iteratedFDerivWithin_extChartAt_prodMk`: a coordinate derivative of a pair of maps,
-  read in the product chart, is the pair of the coordinate derivatives.
-* `ContMDiffMap.continuous_prodMk_manifoldWeakWhitney`: pairing is jointly continuous.
-* `ContMDiffMap.continuous_prodMkSpace_manifoldWeakWhitney`: so is pairing of vector-valued maps
-  into the product normed space `F × F'` with its own model, when the source model is locally
-  compact.
-* `ContMDiffMap.continuous_div_manifoldWeakWhitney_of_lieGroup`,
-  `ContMDiffMap.continuous_sub_manifoldWeakWhitney_of_lieAddGroup`: pointwise division of maps
-  into a Lie group, and subtraction of maps into an additive Lie group, are jointly continuous.
+* {forward}`ContMDiffMap.iteratedFDerivWithin_extChartAt_prodMk`: a coordinate derivative of a pair
+  of maps, read in the product chart, is the pair of the coordinate derivatives.
+* {forward}`ContMDiffMap.continuous_prodMk_manifoldWeakWhitney`: pairing is jointly continuous.
+* {forward}`ContMDiffMap.continuous_prodMkSpace_manifoldWeakWhitney`: so is pairing of vector-valued
+  maps into the product normed space $`F \times F'` with its own model, when the source model is
+  locally compact.
+* {forward}`ContMDiffMap.continuous_div_manifoldWeakWhitney_of_lieGroup`,
+  {forward}`ContMDiffMap.continuous_sub_manifoldWeakWhitney_of_lieAddGroup`: pointwise division of
+  maps into a Lie group, and subtraction of maps into an additive Lie group, are jointly continuous.
 
-The weak topology is treated in M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1.
+The weak topology is treated in M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1.
 -/
 
 public section
@@ -89,9 +93,9 @@ theorem iteratedFDerivWithin_extChartAt_prodMk (f : C^n⟮I, M; J, N⟯) (g : C^
   exact iteratedFDerivWithin_prodMk (f.contDiffWithinAt_extChartAt hw hf)
     (g.contDiffWithinAt_extChartAt hw hg) (uniqueDiffOn_extChartAt_target x) hw hm
 
-/-- If `f₀` is visible in a target chart on a compact set `K` of a source chart target, then
-every map near `f₀` is visible there on `K`, with `m`-th coordinate derivatives uniformly
-`δ`-close to those of `f₀` on `K`. -/
+/-- If {lean}`f₀` is visible in a target chart on a compact set {lean}`K` of a source chart target,
+then every map near {lean}`f₀` is visible there on {lean}`K`, with {lean}`m`-th coordinate
+derivatives uniformly {lean}`δ`-close to those of {lean}`f₀` on {lean}`K`. -/
 private theorem eventually_forall_mem_source_and_dist_iteratedFDerivWithin_lt
     {f₀ : C^n⟮I, M; J, N⟯} {x : M} {y : N} {K : Set (extChartAt I x).target} (hK : IsCompact K)
     (hK₀ : ∀ w ∈ K, f₀ ((extChartAt I x).symm w) ∈ (extChartAt J y).source) {m : ℕ} (hm : m ≤ n)
@@ -110,7 +114,7 @@ private theorem eventually_forall_mem_source_and_dist_iteratedFDerivWithin_lt
   rw [dist_comm]
   exact ⟨((mem_chartJetSet.mp hf) w hw).1, hf' w (mem_image_of_mem _ hw)⟩
 
-/-- Pairing of `C^n` maps is jointly continuous for the manifold weak Whitney topologies. -/
+/-- Pairing of $`C^n` maps is jointly continuous for the manifold weak Whitney topologies. -/
 theorem continuous_prodMk_manifoldWeakWhitney :
     Continuous (fun p : C^n⟮I, M; J, N⟯ × C^n⟮I, M; J', N'⟯ ↦ p.1.prodMk p.2) := by
   refine continuous_iff_continuousAt.mpr fun ⟨f₀, g₀⟩ ↦ ?_
@@ -156,9 +160,9 @@ section ProdMkSpace
 variable [LocallyCompactSpace E]
 
 variable (I M) in
-/-- **Pairing into the product normed space is continuous.** The pair `x ↦ (f x, f' x)` of two
-vector-valued `C^n` maps, as a map into the normed space `F × F'`, depends continuously on the two
-maps in the weak Whitney topologies, when the model of `M` is locally compact. -/
+/-- *Pairing into the product normed space is continuous.* The pair $`x \mapsto (f x, f' x)` of two
+vector-valued $`C^n` maps, as a map into the normed space $`F \times F'`, depends continuously on
+the two maps in the weak Whitney topologies, when the model of {lean}`M` is locally compact. -/
 theorem continuous_prodMkSpace_manifoldWeakWhitney :
     Continuous (fun f : C^n⟮I, M; 𝓘(𝕜, F), F⟯ × C^n⟮I, M; 𝓘(𝕜, F'), F'⟯ ↦
       f.1.prodMkSpace f.2) := by
@@ -180,11 +184,11 @@ theorem continuous_prodMkSpace_manifoldWeakWhitney :
 
 end ProdMkSpace
 
-/-- Pointwise division of `C^n` maps into a Lie group is jointly continuous for the manifold weak
-Whitney topologies, provided the models of the source and of the Lie group are locally compact:
-it is pairing followed by composition with the division `ContMDiffMap.fst / ContMDiffMap.snd`.
-For vector-valued maps, `ContMDiffMap.continuous_sub_manifoldWeakWhitney` needs no local
-compactness. -/
+/-- Pointwise division of $`C^n` maps into a Lie group is jointly continuous for the manifold weak
+Whitney topologies, provided the models of the source and of the Lie group are locally compact: it
+is pairing followed by composition with the division {name}`ContMDiffMap.fst` /
+{name}`ContMDiffMap.snd`. For vector-valued maps,
+{name}`ContMDiffMap.continuous_sub_manifoldWeakWhitney` needs no local compactness. -/
 @[to_additive
 /-- Pointwise subtraction of `C^n` maps into an additive Lie group is jointly continuous for the
 manifold weak Whitney topologies, provided the models of the source and of the Lie group are

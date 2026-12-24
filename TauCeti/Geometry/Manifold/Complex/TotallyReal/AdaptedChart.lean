@@ -10,50 +10,56 @@ public import TauCeti.Geometry.Manifold.Complex.TotallyReal.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted charts along a totally real embedding
 
-Let `ι : N → M` be a totally real embedding for a `C^ℓ` almost complex structure `J` on a
-boundaryless manifold `M`, where `N` is modelled on `F` and `M` on `E`, and let `x₀ ∈ N`. This
-file constructs a `C^ℓ` chart `ψ` of `M` near `ι x₀` with values in `F × F`, in which the zero
-section `F × {0}` plays the role of `ℝⁿ ⊆ ℂⁿ` and `(v, w) ↦ (-w, v)` the role of multiplication
-by `i`, such that
+Let $`\iota : N \to M` be a totally real embedding for a $`C^{\mathcal{l}}` almost complex structure
+$`J` on a boundaryless manifold $`M`, where $`N` is modelled on $`F` and $`M` on $`E`, and let
+$`x_0 \in N`. This file constructs a $`C^{\mathcal{l}}` chart $`\psi` of $`M` near $`\iota x_0` with
+values in $`F \times F`, in which the zero section $`F \times \{0\}` plays the role of
+$`\mathbb{R}^n \subseteq \mathbb{C}^n` and $`(v, w) \mapsto (-w, v)` the role of multiplication by
+$`i`, such that
 
-* `ψ` flattens `ι`: a point of the source of `ψ` lies on `ι (N)` exactly when its image lies on
-  the zero section, so `ψ (ι (N)) = ψ (U) ∩ (F × {0})` on the source `U` of `ψ`;
-* along `ι (N)` the derivative of `ψ` turns `J` into the standard structure;
-* the pushed-forward structure `ψ_* J = dψ ∘ J ∘ dψ⁻¹` is `C^(ℓ-1)` on the target of `ψ` and
-  equals the standard structure on the zero section.
+* $`\psi` flattens $`\iota`: a point of the source of $`\psi` lies on $`\iota (N)` exactly when its
+  image lies on the zero section, so $`\psi(\iota(N)) = \psi(U) \cap (F \times \{0\})` on the source
+  $`U` of $`\psi`;
+* along $`\iota (N)` the derivative of $`\psi` turns $`J` into the standard structure;
+* the pushed-forward structure $`\psi_* J = d\psi \circ J \circ d\psi^{-1}` is $`C^{\mathcal{l}-1}`
+  on the target of $`\psi` and equals the standard structure on the zero section.
 
 This is McDuff–Salamon Exercise B.4.10. The chart is read off from the model construction of
-`TauCeti.exists_adaptedChart`: with `χ` the extended chart of `M` at `ι x₀`, `φ` that of `N` at
-`x₀`, `γ = χ ∘ ι ∘ φ⁻¹` and `J_χ` the structure read in `χ`, the inverse of `ψ` is
-`χ⁻¹ ∘ Φ` for the adapted normal extension `Φ (x, y) = γ x + J_χ (γ x) (Dγ x y)`. The topological
-embedding hypothesis is what allows the source of `ψ` to be shrunk so that it meets `ι (N)` only
-in the image of a neighbourhood of `x₀`. The step from a model adapted extension and a shrinking
-set to the manifold chart is stated separately, so that the converging families of
-`TauCeti.Geometry.Manifold.Complex.TotallyReal.AdaptedChart.Family` can reuse it.
+{name}`TauCeti.exists_adaptedChart`: with $`\chi` the extended chart of $`M` at $`\iota x_0`,
+$`\varphi` that of $`N` at $`x_0`, $`\gamma = \chi \circ \iota \circ \varphi^{-1}` and $`J_{\chi}`
+the structure read in $`\chi`, the inverse of $`\psi` is $`\chi^{-1} \circ \Phi` for the adapted
+normal extension $`\Phi(x, y) = \gamma(x) + J_{\chi}(\gamma(x))(D\gamma(x)(y))`. The topological
+embedding hypothesis is what allows the source of $`\psi` to be shrunk so that it meets $`\iota (N)`
+only in the image of a neighbourhood of $`x_0`. The step from a model adapted extension and a
+shrinking set to the manifold chart is stated separately, so that the converging families of
+{module -checked}`TauCeti.Geometry.Manifold.Complex.TotallyReal.AdaptedChart.Family` can reuse it.
 
 ## Main declarations
 
-* `TauCeti.IsAdaptedChart`: the properties of an adapted chart listed above, for the image
-  `ι (N)` or any other subset of `M`.
-* `TauCeti.IsMaximalTotallyRealMap.isMaximalTotallyReal_range_fderiv_writtenInExtChartAt`: the
-  total reality hypothesis of the model construction, read in the extended charts.
-* `TauCeti.exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension`: the adapted chart built
+* {forward}`TauCeti.IsAdaptedChart`: the properties of an adapted chart listed above, for the image
+  $`\iota (N)` or any other subset of $`M`.
+* {forward}`TauCeti.IsMaximalTotallyRealMap.isMaximalTotallyReal_range_fderiv_writtenInExtChartAt`:
+  the total reality hypothesis of the model construction, read in the extended charts.
+* {forward}`TauCeti.exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension`: the adapted chart built
   from a model adapted extension.
-* `TauCeti.IsTotallyRealEmbedding.exists_adaptedChart`: the adapted chart.
-* `TauCeti.adaptedNormalExtension_writtenInExtChartAt_inl`: in the flat model `V ⊆ V × V` with
-  the standard structure the adapted extension is the identity.
-* `TauCeti.IsAdaptedChart.mdifferentiable`: an adapted chart of positive regularity is a
+* {forward}`TauCeti.IsTotallyRealEmbedding.exists_adaptedChart`: the adapted chart.
+* {forward}`TauCeti.adaptedNormalExtension_writtenInExtChartAt_inl`: in the flat model
+  $`V \subseteq V \times V` with the standard structure the adapted extension is the identity.
+* {forward}`TauCeti.IsAdaptedChart.mdifferentiable`: an adapted chart of positive regularity is a
   differentiable open partial homeomorphism.
-* `TauCeti.IsAdaptedChart.snd_mfderiv_mfderiv_eq_zero`: an adapted chart takes the tangent vectors
-  of a map into the flattened set into the zero section.
+* {forward}`TauCeti.IsAdaptedChart.snd_mfderiv_mfderiv_eq_zero`: an adapted chart takes the tangent
+  vectors of a map into the flattened set into the zero section.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Exercise B.4.10.
 -/
 
@@ -73,25 +79,25 @@ variable {E H M F H' N : Type*}
   {ℓ : ℕ∞} {k : ℕ∞ω} {J : ContMDiffAlmostComplexStructure I ℓ M} {ι : N → M}
 
 variable (J) in
-/-- **Adapted charts along a subset.** A chart `ψ` of `M` with values in `F × F` is adapted to
-a subset `s ⊆ M`, typically the image of a totally real embedding, and to the `C^ℓ` almost
-complex structure `J` when
+/-- *Adapted charts along a subset.* A chart {lean}`ψ` of {lean}`M` with values in $`F \times F` is
+adapted to a subset $`s \subseteq M`, typically the image of a totally real embedding, and to the
+$`C^{\mathcal{l}}` almost complex structure {lean}`J` when
 
-* `ψ` is `C^ℓ` with `C^ℓ` inverse;
-* `ψ` flattens `s`: a point of the source of `ψ` lies in `s` exactly when its image lies on
-  the zero section `F × {0}`;
-* at points of `s` the derivative of `ψ` intertwines `J` with the standard structure
-  `(v, w) ↦ (-w, v)`;
-* the pushed-forward structure `ψ_* J = dψ ∘ J ∘ dψ⁻¹` is `C^(ℓ-1)` on the target of `ψ` and
-  standard on its zero section. -/
+* {lean}`ψ` is $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse;
+* {lean}`ψ` flattens {lean}`s`: a point of the source of {lean}`ψ` lies in {lean}`s` exactly when
+  its image lies on the zero section $`F \times \{0\}`;
+* at points of {lean}`s` the derivative of {lean}`ψ` intertwines {lean}`J` with the standard
+  structure $`(v, w) \mapsto (-w, v)`;
+* the pushed-forward structure $`\psi_* J = d\psi \circ J \circ d\psi^{-1}` is $`C^{\mathcal{l}-1}`
+  on the target of {lean}`ψ` and standard on its zero section. -/
 structure IsAdaptedChart (s : Set M) (ψ : OpenPartialHomeomorph M (F × F)) : Prop where
-  /-- The chart is `C^ℓ` on its source. -/
+  /-- The chart is $`C^{\mathcal{l}}` on its source. -/
   contMDiffOn : ContMDiffOn I 𝓘(ℝ, F × F) ℓ ψ ψ.source
-  /-- The inverse chart is `C^ℓ` on its target. -/
+  /-- The inverse chart is $`C^{\mathcal{l}}` on its target. -/
   contMDiffOn_symm : ContMDiffOn 𝓘(ℝ, F × F) I ℓ ψ.symm ψ.target
-  /-- The chart flattens `s` onto the zero section. -/
+  /-- The chart flattens {lean}`s` onto the zero section. -/
   isImage : ψ.IsImage s {p | p.2 = 0}
-  /-- Along `s` the derivative of the chart turns `J` into the standard structure. -/
+  /-- Along {lean}`s` the derivative of the chart turns {lean}`J` into the standard structure. -/
   mfderiv_comp_toEndomorphism : ∀ x ∈ ψ.source ∩ s,
     (mfderiv I 𝓘(ℝ, F × F) ψ x).comp (J.toEndomorphism x) =
       ((-ContinuousLinearMap.snd ℝ F F).prod (ContinuousLinearMap.fst ℝ F F)).comp
@@ -104,9 +110,9 @@ structure IsAdaptedChart (s : Set M) (ψ : OpenPartialHomeomorph M (F × F)) : P
     J.chartPushforward ψ p = (-ContinuousLinearMap.snd ℝ F F).prod (ContinuousLinearMap.fst ℝ F F)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ F] in
-/-- Read in the extended charts at `x₀` and `ι x₀`, the tangent image at `x₀` of a maximal totally
-real map for `J`, differentiable at `x₀`, is maximal totally real for `J` read in the chart at
-`ι x₀`. -/
+/-- Read in the extended charts at {lean}`x₀` and {lean}`ι x₀`, the tangent image at {lean}`x₀` of a
+maximal totally real map for {lean}`J`, differentiable at {lean}`x₀`, is maximal totally real for
+{lean}`J` read in the chart at {lean}`ι x₀`. -/
 theorem IsMaximalTotallyRealMap.isMaximalTotallyReal_range_fderiv_writtenInExtChartAt
     (h : IsMaximalTotallyRealMap I' I J.almostComplexStructureAt ι) {x₀ : N}
     (hι : MDifferentiableAt I' I ι x₀) :
@@ -118,17 +124,20 @@ theorem IsMaximalTotallyRealMap.isMaximalTotallyReal_range_fderiv_writtenInExtCh
   exact h.isMaximalTotallyReal_range_mfderiv x₀
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- **Adapted charts from adapted extensions.** Let `ι` be a `C^k` map, `J` a `C^ℓ` almost
-complex structure, with `1 ≤ ℓ` and `ℓ + 1 ≤ k`, and write `φ` and `χ` for the extended charts
-at `x₀` and `ι x₀`. Let `e` be a partial homeomorphism with `C^ℓ` inverse,
-whose underlying map is the adapted normal extension of `ι` and `J` read in `φ` and `χ`, with
-source over the parameters `z` with `φ⁻¹ z ∈ ι⁻¹ (χ.source)`. Let `O ∋ ι x₀` be open in `M` such
-that a point `z` of `N` with `ι z ∈ O` lies in the source of `φ` with `(φ z, 0)` in the source
-of `e`. Then `x ↦ e⁻¹ (χ x)`, restricted to `O`, is an adapted chart for `ι (N)` and `J`, sending
-`ι x₀` to `(φ x₀, 0)`.
+/-- *Adapted charts from adapted extensions.* Let {lean}`ι` be a $`C^k` map, {lean}`J` a
+$`C^{\mathcal{l}}` almost complex structure, with $`1 \le \mathcal{l}` and $`\mathcal{l} + 1 \le k`,
+and write $`\varphi` and $`\chi` for the extended charts at {lean}`x₀` and {lean}`ι x₀`. Let
+{lean}`e` be a partial homeomorphism with $`C^{\mathcal{l}}` inverse, whose underlying map is the
+adapted normal extension of {lean}`ι` and {lean}`J` read in $`\varphi` and $`\chi`, with source over
+the parameters $`z` with $`\varphi^{-1}(z) \in \iota^{-1}(\operatorname{source}(\chi))`. Let
+$`O \ni \iota x_0` be open in {lean}`M` such that a point $`z` of {lean}`N` with $`\iota z \in O`
+lies in the source of $`\varphi` with $`(\varphi z, 0)` in the source of {lean}`e`. Then
+$`x \mapsto e^{-1}(\chi(x))`, restricted to {lean}`O`, is an adapted chart for $`\iota (N)` and
+{lean}`J`, sending {lean}`ι x₀` to $`(\varphi x_0, 0)`.
 
-Several extensions with one source, as produced by `TauCeti.exists_adaptedChart_family`, can share
-one `O`; this is how converging families of adapted charts are built. -/
+Several extensions with one source, as produced by
+{name (scope := "TauCeti.Analysis.Calculus.AdaptedChart.Family")}`TauCeti.exists_adaptedChart_family`,
+can share one {lean}`O`; this is how converging families of adapted charts are built. -/
 theorem exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension
     [IsManifold I' k N] (hι : ContMDiff I' I k ι) (hℓ : 1 ≤ ℓ) (hk : (ℓ : ℕ∞ω) + 1 ≤ k)
     {x₀ : N} {e : OpenPartialHomeomorph (F × F) E}
@@ -259,18 +268,21 @@ theorem exists_isAdaptedChart_of_coe_eq_adaptedNormalExtension
       ((hcont_symm.contMDiffAt (ψ.open_target.mem_nhds hpx)).mdifferentiableAt hℓ0),
     hstd _ hpx ((hImage hx).2 hxι)]
 
-/-- **Adapted charts along a totally real embedding.** Let `ι` be a `C^k` totally real embedding
-for a `C^ℓ` almost complex structure `J`, with `1 ≤ ℓ` and `ℓ + 1 ≤ k`. Near `ι x₀` there is an
-adapted chart `ψ` of `M` into `F × F` (`TauCeti.IsAdaptedChart`): `C^ℓ` with `C^ℓ` inverse,
+/-- *Adapted charts along a totally real embedding.* Let {lean}`ι` be a $`C^k` totally real
+embedding for a $`C^{\mathcal{l}}` almost complex structure {lean}`J`, with $`1 \le \mathcal{l}` and
+$`\mathcal{l} + 1 \le k`. Near {lean}`ι x₀` there is an adapted chart $`\psi` of {lean}`M` into
+$`F \times F` ({name}`TauCeti.IsAdaptedChart`): $`C^{\mathcal{l}}` with $`C^{\mathcal{l}}` inverse,
 
-* a point of the source of `ψ` lies on `ι (N)` exactly when its image lies on `F × {0}`;
-* at points of `ι (N)` the derivative of `ψ` intertwines `J` with `(v, w) ↦ (-w, v)`;
-* the pushed-forward structure `ψ_* J = dψ ∘ J ∘ dψ⁻¹` is `C^(ℓ-1)` on the target of `ψ` and
-  standard on its zero section.
+* a point of the source of $`\psi` lies on $`\iota (N)` exactly when its image lies on
+  $`F \times \{0\}`;
+* at points of $`\iota (N)` the derivative of $`\psi` intertwines {lean}`J` with
+  $`(v, w) \mapsto (-w, v)`;
+* the pushed-forward structure $`\psi_* J = d\psi \circ J \circ d\psi^{-1}` is $`C^{\mathcal{l}-1}`
+  on the target of $`\psi` and standard on its zero section.
 
-Moreover `ψ⁻¹ = χ⁻¹ ∘ e` on the target of `ψ`, for the extended chart `χ` at `ι x₀` and a
-partial homeomorphism `e` whose underlying map is the adapted normal extension of `ι` and `J`
-read in the extended charts at `x₀` and `ι x₀`. -/
+Moreover $`\psi^{-1} = \chi^{-1} \circ e` on the target of $`\psi`, for the extended chart $`\chi`
+at {lean}`ι x₀` and a partial homeomorphism $`e` whose underlying map is the adapted normal
+extension of {lean}`ι` and {lean}`J` read in the extended charts at {lean}`x₀` and {lean}`ι x₀`. -/
 theorem IsTotallyRealEmbedding.exists_adaptedChart [IsManifold I' k N]
     (h : IsTotallyRealEmbedding I' I k J.almostComplexStructureAt ι) (hℓ : 1 ≤ ℓ)
     (hk : (ℓ : ℕ∞ω) + 1 ≤ k) (x₀ : N) :
@@ -300,9 +312,9 @@ theorem IsTotallyRealEmbedding.exists_adaptedChart [IsManifold I' k N]
   exact ⟨ψ, e, he, fun p hp ↦ ((hψtgt p).1 hp).1, fun p _ ↦ hψsymm p, hx₀ψ,
     fun x hx ↦ ((hψsrc x).1 hx).1, hψ⟩
 
-/-- **Flat model.** For the inclusion `V → V × V`, `v ↦ (v, 0)`, and the standard structure
-`(v, w) ↦ (-w, v)` on `V × V`, the adapted extension built from the extended charts is the
-identity. -/
+/-- *Flat model.* For the inclusion $`V \to V \times V`, $`v \mapsto (v, 0)`, and the standard
+structure $`(v, w) \mapsto (-w, v)` on $`V \times V`, the adapted extension built from the extended
+charts is the identity. -/
 theorem adaptedNormalExtension_writtenInExtChartAt_inl {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (x₀ : V) :
     adaptedNormalExtension
@@ -331,9 +343,9 @@ theorem mdifferentiable (hψ : IsAdaptedChart J s ψ) (hℓ : 1 ≤ ℓ) :
   ⟨hψ.contMDiffOn.mdifferentiableOn (by exact_mod_cast (zero_lt_one.trans_le hℓ).ne'),
     hψ.contMDiffOn_symm.mdifferentiableOn (by exact_mod_cast (zero_lt_one.trans_le hℓ).ne')⟩
 
-/-- **An adapted chart flattens tangent vectors of the flattened set.** If a map `f` takes the
-points near `y` into the set `s` flattened by `ψ`, then `ψ` takes the tangent vectors `df (u)` at
-`y` into the zero section `F × {0}`. -/
+/-- *An adapted chart flattens tangent vectors of the flattened set.* If a map {lean}`f` takes the
+points near {lean}`y` into the set {lean}`s` flattened by {lean}`ψ`, then {lean}`ψ` takes the
+tangent vectors $`\operatorname{df}(u)` at {lean}`y` into the zero section $`F \times \{0\}`. -/
 theorem snd_mfderiv_mfderiv_eq_zero (hψ : IsAdaptedChart J s ψ) (hℓ : 1 ≤ ℓ) {f : N → M}
     {y : N} (hf : MDifferentiableAt I' I f y) (hfs : ∀ᶠ z in 𝓝 y, f z ∈ s)
     (hy : f y ∈ ψ.source) (u : TangentSpace I' y) :

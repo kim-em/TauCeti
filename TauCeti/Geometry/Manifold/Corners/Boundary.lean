@@ -8,65 +8,78 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.OfHomeomorph
 public import TauCeti.Geometry.Manifold.Corners.Model
 public import TauCeti.Topology.Order.MinCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a manifold with corners is a topological manifold
 
-The boundary of the quadrant `[0, ∞)^(m + 1)` consists of the points with a vanishing
-coordinate. Although it has corners, it is homeomorphic to `ℝ^m`: every line parallel to the
-diagonal `(1, …, 1)` meets it in exactly one point, the point of the line whose smallest
-coordinate is `0`, so projecting along the diagonal identifies it with any hyperplane transverse
-to the diagonal. This file uses the coordinates `z ↦ (z₁ - z₀, …, zₘ - z₀)`
-(`TauCeti.euclideanQuadrantBoundaryProj`), whose inverse sends `y` to `(0, y₁, …, yₘ)` translated
-along the diagonal until its smallest coordinate vanishes
-(`TauCeti.euclideanQuadrantBoundaryParam`). The resulting homeomorphism is
-`TauCeti.euclideanQuadrantBoundaryHomeomorph`.
+The boundary of the quadrant $`[0, \infty)^{m + 1}` consists of the points with a vanishing
+coordinate. Although it has corners, it is homeomorphic to $`\mathbb{R}^m`: every line parallel to
+the diagonal $`(1, \ldots, 1)` meets it in exactly one point, the point of the line whose smallest
+coordinate is $`0`, so projecting along the diagonal identifies it with any hyperplane transverse to
+the diagonal. This file uses the coordinates $`z \mapsto (z_1 - z_0, \ldots, z_m - z_0)`
+({forward}`TauCeti.euclideanQuadrantBoundaryProj`), whose inverse sends $`y` to
+$`(0, y_1, \ldots, y_m)` translated along the diagonal until its smallest coordinate vanishes
+({forward}`TauCeti.euclideanQuadrantBoundaryParam`). The resulting homeomorphism is
+{forward}`TauCeti.euclideanQuadrantBoundaryHomeomorph`.
 
-Let `M` be a charted space modelled on the quadrant through `𝓡c (m + 1)`, a topological manifold
-with corners. Every chart, in the atlas or not, detects its boundary points as the points read
-with a vanishing coordinate (`TauCeti.ModelWithCorners.mem_boundary_euclideanQuadrant_iff`): this
-is the topological invariance of the boundary, and it needs no condition on the transition maps.
-So each chart of `M` restricts to the boundary, and followed by the homeomorphism above it becomes
-a chart of the boundary with values in `ℝ^m`. These charts make the boundary of `M` a charted
-space modelled on `EuclideanSpace ℝ (Fin m)` (`TauCeti.euclideanQuadrantBoundaryChartedSpace`), a
-topological manifold without boundary of one dimension less. Its topology is the subspace topology,
-since it is a structure on the subtype `(𝓡c (m + 1)).boundary M`. It is the instance of the general
-construction `ModelWithCorners.boundaryChartedSpaceOfHomeomorph` for the homeomorphism above, and
-its characteristic lemmas follow those of `TauCeti.halfSpaceBoundaryChartedSpace` in
-`TauCeti/Geometry/Manifold/Boundary/ProductHalfSpace/Basic.lean`.
+Let $`M` be a charted space modelled on the quadrant through the model with corners on the quadrant
+$`[0, \infty)^{m + 1}`, a topological manifold with corners. Every chart, in the atlas or not,
+detects its boundary points as the points read with a vanishing coordinate
+({forward}`TauCeti.ModelWithCorners.mem_boundary_euclideanQuadrant_iff`): this is the topological
+invariance of the boundary, and it needs no condition on the transition maps. So each chart of $`M`
+restricts to the boundary, and followed by the homeomorphism above it becomes a chart of the
+boundary with values in $`\mathbb{R}^m`. These charts make the boundary of $`M` a charted space
+modelled on {forward_lean}`EuclideanSpace ℝ (Fin m)`
+({forward}`TauCeti.euclideanQuadrantBoundaryChartedSpace`), a topological manifold without boundary
+of one dimension less. Its topology is the subspace topology, since it is a structure on the subtype
+{forward_lean}`(modelWithCornersEuclideanQuadrant (m + 1)).boundary` of $`M`.
+It is the instance of the general construction
+{name}`ModelWithCorners.boundaryChartedSpaceOfHomeomorph` for the homeomorphism above, and its
+characteristic lemmas follow those of
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.ProductHalfSpace.Basic")}`TauCeti.halfSpaceBoundaryChartedSpace`
+in {module -checked}`TauCeti.Geometry.Manifold.Boundary.ProductHalfSpace.Basic`.
 
-The corners of `M` are invisible in this structure: the boundary of the square `[0, 1]²` is a
-topological circle. This is the structure under which statements about closed manifolds, such as
-the characterization of fundamental classes by their local classes on a dense set, apply to the
-boundary of a compact manifold with corners, whose faces are glued along their own boundaries.
-The structure is only topological. The transition maps of the boundary charts are not smooth at
-the corners, and the smooth manifold one dimension down is the abstract boundary
-`ModelWithCorners.AbstractBoundary`, which separates the faces through a corner.
+The corners of $`M` are invisible in this structure: the boundary of the square $`[0, 1]^2` is a
+topological circle. This is the structure under which statements about closed manifolds, such as the
+characterization of fundamental classes by their local classes on a dense set, apply to the boundary
+of a compact manifold with corners, whose faces are glued along their own boundaries. The structure
+is only topological. The transition maps of the boundary charts are not smooth at the corners, and
+the smooth manifold one dimension down is the abstract boundary
+{name (scope := "TauCeti.Geometry.Manifold.Corners.AbstractBoundary.Basic")}`TauCeti.ModelWithCorners.AbstractBoundary`,
+which separates the faces through a corner.
 
 ## Main definitions
 
-* `TauCeti.euclideanQuadrantBoundaryProj`, `TauCeti.euclideanQuadrantBoundaryParam`: coordinates
-  on the boundary of the quadrant and their inverse.
-* `TauCeti.euclideanQuadrantBoundaryHomeomorph`: the boundary of the quadrant `[0, ∞)^(m + 1)` is
-  homeomorphic to `ℝ^m`.
-* `TauCeti.euclideanQuadrantBoundaryChartedSpace`: the charted-space structure on the boundary of
-  a manifold modelled on `𝓡c (m + 1)`, modelled on `EuclideanSpace ℝ (Fin m)`.
+* {forward}`TauCeti.euclideanQuadrantBoundaryProj`,
+  {forward}`TauCeti.euclideanQuadrantBoundaryParam`: coordinates on the boundary of the quadrant and
+  their inverse.
+* {forward}`TauCeti.euclideanQuadrantBoundaryHomeomorph`: the boundary of the quadrant
+  $`[0, \infty)^{m + 1}` is homeomorphic to $`\mathbb{R}^m`.
+* {forward}`TauCeti.euclideanQuadrantBoundaryChartedSpace`: the charted-space structure on the
+  boundary of a manifold modelled on {forward_lean}`modelWithCornersEuclideanQuadrant (m + 1)`,
+  modelled on {forward_lean}`EuclideanSpace ℝ (Fin m)`.
 
 ## Main results
 
-* `TauCeti.ModelWithCorners.mem_boundary_euclideanQuadrant_iff`: a point lies on the boundary
-  exactly when any chart around it reads it with a vanishing coordinate.
-* `TauCeti.euclideanQuadrantBoundaryChartedSpace_atlas` and the
-  `euclideanQuadrantBoundaryChartedSpace_chartAt_*` lemmas: the atlas of the boundary and the
-  source, target, values and inverse of its charts.
+* {forward}`TauCeti.ModelWithCorners.mem_boundary_euclideanQuadrant_iff`: a point lies on the
+  boundary exactly when any chart around it reads it with a vanishing coordinate.
+* {forward}`TauCeti.euclideanQuadrantBoundaryChartedSpace_atlas`,
+  {forward}`TauCeti.euclideanQuadrantBoundaryChartedSpace_chartAt_source`,
+  {forward}`TauCeti.euclideanQuadrantBoundaryChartedSpace_chartAt_target`,
+  {forward}`TauCeti.euclideanQuadrantBoundaryChartedSpace_chartAt_apply` and
+  {forward}`TauCeti.coe_euclideanQuadrantBoundaryChartedSpace_chartAt_symm_apply`: the atlas of the
+  boundary and the source, target, values and inverse of its charts.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
-  Springer (2013), Chapter 16, section *Manifolds with Corners*, where the quadrant is shown to be
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer (2013), Chapter 16, section _Manifolds with Corners_, where the quadrant is shown to be
   homeomorphic to the half-space, so that a manifold with corners is a topological manifold with
   boundary.
-* D. Joyce, *On manifolds with corners*, in *Advances in Geometric Analysis*, Adv. Lect. Math. 21,
+* D. Joyce, _On manifolds with corners_, in _Advances in Geometric Analysis_, Adv. Lect. Math. 21,
   International Press (2012), 225–258, Section 2, on the boundary of a manifold with corners and
   the abstract boundary. [arXiv:0910.3518](https://arxiv.org/abs/0910.3518)
 -/
@@ -86,10 +99,10 @@ section Model
 variable {m : ℕ}
 
 variable (m) in
-/-- Coordinates on the boundary of the quadrant `[0, ∞)^(m + 1)`: the differences
-`(z₁ - z₀, …, zₘ - z₀)` of the coordinates with the zeroth one. This linear map is constant along
-the diagonal `(1, …, 1)`, and it is injective on the boundary of the quadrant, which meets each
-line parallel to the diagonal exactly once. -/
+/-- Coordinates on the boundary of the quadrant $`[0, \infty)^{m + 1}`: the differences
+$`(z_1 - z_0, \ldots, z_m - z_0)` of the coordinates with the zeroth one. This linear map is
+constant along the diagonal $`(1, \ldots, 1)`, and it is injective on the boundary of the quadrant,
+which meets each line parallel to the diagonal exactly once. -/
 noncomputable def euclideanQuadrantBoundaryProj :
     EuclideanSpace ℝ (Fin (m + 1)) →L[ℝ] EuclideanSpace ℝ (Fin m) :=
   LinearMap.toContinuousLinearMap
@@ -102,7 +115,7 @@ theorem euclideanQuadrantBoundaryProj_apply (z : EuclideanSpace ℝ (Fin (m + 1)
     euclideanQuadrantBoundaryProj m z i = z i.succ - z 0 :=
   (rfl)
 
-/-- The point `(0, y₁, …, yₘ)`, before its translation along the diagonal. -/
+/-- The point $`(0, y_1, \ldots, y_m)`, before its translation along the diagonal. -/
 private noncomputable def boundaryParamAux (y : EuclideanSpace ℝ (Fin m)) : Fin (m + 1) → ℝ :=
   Fin.cons 0 fun i ↦ y i
 
@@ -110,16 +123,17 @@ private theorem continuous_boundaryParamAux : Continuous (boundaryParamAux (m :=
   continuous_const.finCons (continuous_pi fun i ↦ PiLp.continuous_apply 2 _ i)
 
 variable (m) in
-/-- The inverse of the boundary coordinates `TauCeti.euclideanQuadrantBoundaryProj`: the point
-`(0, y₁, …, yₘ)` translated along the diagonal `(1, …, 1)` until its smallest coordinate is `0`.
-It lies on the boundary of the quadrant (`TauCeti.exists_euclideanQuadrantBoundaryParam_eq_zero`).
+/-- The inverse of the boundary coordinates {name}`TauCeti.euclideanQuadrantBoundaryProj`: the point
+$`(0, y_1, \ldots, y_m)` translated along the diagonal $`(1, \ldots, 1)` until its smallest
+coordinate is $`0`. It lies on the boundary of the quadrant
+({forward}`TauCeti.exists_euclideanQuadrantBoundaryParam_eq_zero`).
 -/
 noncomputable def euclideanQuadrantBoundaryParam (y : EuclideanSpace ℝ (Fin m)) :
     EuclideanQuadrant (m + 1) :=
   ⟨WithLp.toLp 2 fun j ↦ boundaryParamAux y j - minCoord (boundaryParamAux y),
     sub_minCoord_nonneg _⟩
 
-/-- The coordinates of the boundary parametrization: `(0, y₁, …, yₘ)` minus its smallest
+/-- The coordinates of the boundary parametrization: $`(0, y_1, \ldots, y_m)` minus its smallest
 coordinate. -/
 @[simp]
 theorem coe_euclideanQuadrantBoundaryParam_apply (y : EuclideanSpace ℝ (Fin m))
@@ -166,9 +180,9 @@ theorem euclideanQuadrantBoundaryParam_euclideanQuadrantBoundaryProj
   simp [euclideanQuadrantBoundaryParam, haux, hmin]
 
 variable (m) in
-/-- **The boundary of the quadrant is a Euclidean space.** The points of `[0, ∞)^(m + 1)` with a
-vanishing coordinate form a space homeomorphic to `ℝ^m`, through the coordinates
-`z ↦ (z₁ - z₀, …, zₘ - z₀)`. -/
+/-- *The boundary of the quadrant is a Euclidean space.* The points of $`[0, \infty)^{m + 1}` with a
+vanishing coordinate form a space homeomorphic to $`\mathbb{R}^m`, through the coordinates
+$`z \mapsto (z_1 - z_0, \ldots, z_m - z_0)`. -/
 noncomputable def euclideanQuadrantBoundaryHomeomorph :
     {z : EuclideanQuadrant (m + 1) // ∃ j, z.val j = 0} ≃ₜ EuclideanSpace ℝ (Fin m) where
   toFun z := euclideanQuadrantBoundaryProj m z.val.val
@@ -198,9 +212,9 @@ end Model
 
 section Manifold
 
-/-- **Topological invariance of the boundary.** A point of a charted space modelled on the
-quadrant `[0, ∞)ⁿ` lies on the boundary exactly when any chart around it, in the atlas or not,
-reads it with a vanishing coordinate. -/
+/-- *Topological invariance of the boundary.* A point of a charted space modelled on the quadrant
+$`[0, \infty)^n` lies on the boundary exactly when any chart around it, in the atlas or not, reads
+it with a vanishing coordinate. -/
 theorem ModelWithCorners.mem_boundary_euclideanQuadrant_iff {n : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanQuadrant n) M]
     {e : OpenPartialHomeomorph M (EuclideanQuadrant n)} {x : M} (hx : x ∈ e.source) :
@@ -231,9 +245,10 @@ variable {m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanQuad
 
 variable (m M) in
 /-- The charted-space structure on the boundary of a manifold modelled on the quadrant
-`[0, ∞)^(m + 1)`, modelled on `ℝ^m`. Its charts are the charts of `M` restricted to the boundary,
-followed by the boundary coordinates `TauCeti.euclideanQuadrantBoundaryProj` of the quadrant. The
-implementation is opaque; use the characteristic lemmas below to reason about its charts. -/
+$`[0, \infty)^{m + 1}`, modelled on $`\mathbb{R}^m`. Its charts are the charts of {lean}`M`
+restricted to the boundary, followed by the boundary coordinates
+{name}`TauCeti.euclideanQuadrantBoundaryProj` of the quadrant. The implementation is opaque; use the
+characteristic lemmas below to reason about its charts. -/
 @[irreducible, instance] noncomputable def euclideanQuadrantBoundaryChartedSpace :
     ChartedSpace (EuclideanSpace ℝ (Fin m)) ((𝓡c (m + 1)).boundary M) :=
   (𝓡c (m + 1)).boundaryChartedSpaceOfHomeomorph M (euclideanQuadrantFrontierHomeomorph m)
@@ -248,16 +263,16 @@ theorem euclideanQuadrantBoundaryChartedSpace_atlas :
   unfold euclideanQuadrantBoundaryChartedSpace
   exact ModelWithCorners.boundaryChartedSpaceOfHomeomorph_atlas _ _ _ _ _
 
-/-- The source of the preferred boundary chart at `p` is the part of the boundary that the
-preferred chart of `M` at `p` sees. -/
+/-- The source of the preferred boundary chart at {lean}`p` is the part of the boundary that the
+preferred chart of {lean}`M` at {lean}`p` sees. -/
 theorem euclideanQuadrantBoundaryChartedSpace_chartAt_source (p : (𝓡c (m + 1)).boundary M) :
     (chartAt (EuclideanSpace ℝ (Fin m)) p).source =
       Subtype.val ⁻¹' (chartAt (EuclideanQuadrant (m + 1)) (p : M)).source := by
   unfold euclideanQuadrantBoundaryChartedSpace
   exact ModelWithCorners.boundaryChartedSpaceOfHomeomorph_chartAt_source p
 
-/-- The target of the preferred boundary chart at `p` is the target of the preferred chart of `M`
-at `p`, pulled back along the boundary parametrization of the quadrant. -/
+/-- The target of the preferred boundary chart at {lean}`p` is the target of the preferred chart of
+{lean}`M` at {lean}`p`, pulled back along the boundary parametrization of the quadrant. -/
 theorem euclideanQuadrantBoundaryChartedSpace_chartAt_target (p : (𝓡c (m + 1)).boundary M) :
     (chartAt (EuclideanSpace ℝ (Fin m)) p).target =
       {y | euclideanQuadrantBoundaryParam m y ∈
@@ -266,16 +281,17 @@ theorem euclideanQuadrantBoundaryChartedSpace_chartAt_target (p : (𝓡c (m + 1)
   simp_rw [ModelWithCorners.boundaryChartedSpaceOfHomeomorph_chartAt_target,
     coe_euclideanQuadrantFrontierHomeomorph_symm_apply]
 
-/-- The preferred boundary chart at `p` reads a point through the preferred chart of `M` at `p` and
-takes its boundary coordinates in the quadrant. -/
+/-- The preferred boundary chart at {lean}`p` reads a point through the preferred chart of {lean}`M`
+at {lean}`p` and takes its boundary coordinates in the quadrant. -/
 theorem euclideanQuadrantBoundaryChartedSpace_chartAt_apply (p q : (𝓡c (m + 1)).boundary M) :
     chartAt (EuclideanSpace ℝ (Fin m)) p q =
       euclideanQuadrantBoundaryProj m (chartAt (EuclideanQuadrant (m + 1)) (p : M) q).val := by
   unfold euclideanQuadrantBoundaryChartedSpace
   exact ModelWithCorners.boundaryChartedSpaceOfHomeomorph_chartAt_apply p q
 
-/-- On its target, the inverse of the preferred boundary chart at `p` is the inverse of the
-preferred chart of `M` at `p`, applied to the boundary parametrization of the quadrant. -/
+/-- On its target, the inverse of the preferred boundary chart at {lean}`p` is the inverse of the
+preferred chart of {lean}`M` at {lean}`p`, applied to the boundary parametrization of the quadrant.
+-/
 theorem coe_euclideanQuadrantBoundaryChartedSpace_chartAt_symm_apply
     (p : (𝓡c (m + 1)).boundary M) {y : EuclideanSpace ℝ (Fin m)}
     (hy : euclideanQuadrantBoundaryParam m y ∈

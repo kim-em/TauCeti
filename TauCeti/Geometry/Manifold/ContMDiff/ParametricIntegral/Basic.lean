@@ -12,44 +12,47 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.Measure.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over a manifold of parameters
 
-Let `f : M → N → F` be a function of a point of a manifold `M` and of a parameter in a compact
-manifold `N`, with values in a real normed space, and let `μ` be a finite measure on `N`. If
-`(x, a) ↦ f x a` is `C^n`, then so is the averaged function
+Let $`f : M \to N \to F` be a function of a point of a manifold $`M` and of a parameter in a compact
+manifold $`N`, with values in a real normed space, and let $`\mu` be a finite measure on $`N`. If
+$`(x, a) \mapsto f x a` is $`C^n`, then so is the averaged function
 
-`x ↦ ∫ a, f x a ∂μ`.
+$`x \mapsto \int f(x, a) \, d\mu(a)`.
 
-This is the manifold counterpart of Mathlib's `ContDiff.parametric_integral`, where the
+This is the manifold counterpart of Mathlib's {name}`ContDiff.parametric_integral`, where the
 parameter ranges over a compact subset of a normed space. The typical use is averaging over a
 compact Lie group with its Haar measure, for instance to produce invariant Riemannian metrics.
 
-The proof is local. For `n` finite, the tube lemma `TauCeti.exists_isOpen_prod_contMDiffOn` makes
-`f` a `C^n` map on `U × N` for an open neighbourhood `U` of the base point. The parameter space is
-covered by finitely many compact sets each contained in one chart. On such a compact set `K`, the
-chart `ψ` of `N` transports the integral over a measurable subset `s ⊆ K` to the integral, against
-the pushforward of `μ` restricted to `s`, of a function that is `C^n` on the product of a
-neighbourhood of the chart point of the base point and the compact set `ψ '' K` of the model
-spaces. Near the chart point, that neighbourhood contains the intersection of `range I` with a
-ball, a convex set with unique derivatives, on which
-`Convex.contDiffOn_setIntegral_of_contDiffOn` differentiates the integral. Integrals over the
-finitely many pieces are then added up by induction on the cover.
+The proof is local. For $`n` finite, the tube lemma {name}`TauCeti.exists_isOpen_prod_contMDiffOn`
+makes $`f` a $`C^n` map on $`U \times N` for an open neighbourhood $`U` of the base point. The
+parameter space is covered by finitely many compact sets each contained in one chart. On such a
+compact set $`K`, the chart $`\psi` of $`N` transports the integral over a measurable subset
+$`s \subseteq K` to the integral, against the pushforward of $`\mu` restricted to $`s`, of a
+function that is $`C^n` on the product of a neighbourhood of the chart point of the base point and
+the compact set $`\psi '' K` of the model spaces. Near the chart point, that neighbourhood contains
+the intersection of $`\operatorname{range}(I)` with a ball, a convex set with unique derivatives, on
+which {name}`Convex.contDiffOn_setIntegral_of_contDiffOn` differentiates the integral. Integrals
+over the finitely many pieces are then added up by induction on the cover.
 
-The same argument applies when the parameter manifold is not compact but `f x` vanishes outside a
-fixed compact set `K` for all `x` near the base point, and `μ K` is finite
-(`IsCompact.contMDiffAt_parametric_integral`), and to the integral over a compact set `K` of
-finite measure (`IsCompact.contMDiffAt_parametric_setIntegral`). In particular a `C^n` function
-`(x, a) ↦ f x a` with compact support has `C^n` integral against a measure that is finite on
-compact sets (`ContMDiff.parametric_integral_of_hasCompactSupport`).
+The same argument applies when the parameter manifold is not compact but $`f(x)` vanishes outside a
+fixed compact set $`K` for all $`x` near the base point, and $`\mu K` is finite
+({forward}`IsCompact.contMDiffAt_parametric_integral`), and to the integral over a compact set $`K`
+of finite measure ({forward}`IsCompact.contMDiffAt_parametric_setIntegral`). In particular a $`C^n`
+function $`(x, a) \mapsto f x a` with compact support has $`C^n` integral against a measure that is
+finite on compact sets ({forward}`ContMDiff.parametric_integral_of_hasCompactSupport`).
 
-Both manifolds may have boundary and corners. For `M` this covers families of functions over a
+Both manifolds may have boundary and corners. For $`M` this covers families of functions over a
 cube, a simplex or a collar of parameters, whose charts at boundary points have targets that are
 not open in the model space.
 
 Differentiation under the integral sign is in
-`TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Deriv`.
+{module -checked}`TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Deriv`.
 -/
 
 public section
@@ -69,10 +72,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {f : M → N → F} {x₀ : M}
 
-/-- The integral of a `C^m` function over a measurable set of parameters contained in a compact
-subset of one chart of the parameter manifold is `C^m` at `x₀`, provided the function is `C^m`
-on `U × V` for open neighbourhoods `U` of `x₀` and `V` of that compact subset. The manifold `M`
-may have boundary and corners. -/
+/-- The integral of a $`C^m` function over a measurable set of parameters contained in a compact
+subset of one chart of the parameter manifold is $`C^m` at {lean}`x₀`, provided the function is
+$`C^m` on $`U \times V` for open neighbourhoods {lean}`U` of {lean}`x₀` and {lean}`V` of that
+compact subset. The manifold {lean}`M` may have boundary and corners. -/
 private theorem contMDiffAt_setIntegral_of_subset_chart {m : ℕ} [IsManifold I m M]
     [IsManifold J m N] {U : Set M} {V : Set N} (hU : IsOpen U) (hV : IsOpen V) (hx₀ : x₀ ∈ U)
     (hf : ContMDiffOn (I.prod J) 𝓘(ℝ, F) m (uncurry f) (U ×ˢ V))
@@ -128,9 +131,9 @@ private theorem contMDiffAt_setIntegral_of_subset_chart {m : ℕ} [IsManifold I 
 
 variable [T2Space N] {n : ℕ∞} [IsManifold I n M] [IsManifold J n N]
 
-/-- **Smoothness of an integral over a compact set of parameters.** Let `K` be a compact set of
-parameters with `μ K < ∞`. If `(x, a) ↦ f x a` is `C^n` at every point `(x₀, a)` with `a ∈ K`,
-then `x ↦ ∫ a in K, f x a ∂μ` is `C^n` at `x₀`. -/
+/-- *Smoothness of an integral over a compact set of parameters.* Let {lean}`K` be a compact set of
+parameters with $`\mu K < \infty`. If $`(x, a) \mapsto f x a` is $`C^n` at every point $`(x_0, a)`
+with $`a \in K`, then {lean}`fun x ↦ ∫ a in K, f x a ∂μ` is $`C^n` at {lean}`x₀`. -/
 theorem _root_.IsCompact.contMDiffAt_parametric_setIntegral {K : Set N} (hK : IsCompact K)
     (hμK : μ K ≠ ⊤) (hf : ∀ a ∈ K, ContMDiffAt (I.prod J) 𝓘(ℝ, F) n (uncurry f) (x₀, a)) :
     ContMDiffAt I 𝓘(ℝ, F) n (fun x ↦ ∫ a in K, f x a ∂μ) x₀ := by
@@ -178,10 +181,10 @@ theorem _root_.IsCompact.contMDiffAt_parametric_setIntegral {K : Set N} (hK : Is
       exact (integral_inter_add_sdiff hLm ((hint x hx).mono_set hsK)).symm
   exact key t K hK.measurableSet subset_rfl hKL.subset
 
-/-- **Smoothness of an integral with compact support in the parameter.** Let `K` be a compact set
-of parameters with `μ K < ∞` such that, for `x` near `x₀`, the function `f x` vanishes outside
-`K`. If `(x, a) ↦ f x a` is `C^n` at every point `(x₀, a)` with `a ∈ K`, then
-`x ↦ ∫ a, f x a ∂μ` is `C^n` at `x₀`. -/
+/-- *Smoothness of an integral with compact support in the parameter.* Let {lean}`K` be a compact
+set of parameters with $`\mu K < \infty` such that, for $`x` near {lean}`x₀`, the function $`f(x)`
+vanishes outside {lean}`K`. If $`(x, a) \mapsto f x a` is $`C^n` at every point $`(x_0, a)` with
+$`a \in K`, then $`x \mapsto \int f(x, a) \, d\mu(a)` is $`C^n` at {lean}`x₀`. -/
 theorem _root_.IsCompact.contMDiffAt_parametric_integral {K : Set N} (hK : IsCompact K)
     (hμK : μ K ≠ ⊤) (hf : ∀ a ∈ K, ContMDiffAt (I.prod J) 𝓘(ℝ, F) n (uncurry f) (x₀, a))
     (hfK : ∀ᶠ x in 𝓝 x₀, ∀ a ∉ K, f x a = 0) :
@@ -190,9 +193,10 @@ theorem _root_.IsCompact.contMDiffAt_parametric_integral {K : Set N} (hK : IsCom
   filter_upwards [hfK] with x hx
   exact (setIntegral_eq_integral_of_forall_compl_eq_zero hx).symm
 
-/-- **Smoothness of the integral of a compactly supported function.** If `(x, a) ↦ f x a` is `C^n`
-and compactly supported, and `μ` is finite on compact sets, then `x ↦ ∫ a, f x a ∂μ` is `C^n`:
-every `f x` vanishes off the second projection of the support, a compact set of finite measure. -/
+/-- *Smoothness of the integral of a compactly supported function.* If $`(x, a) \mapsto f x a` is
+$`C^n` and compactly supported, and {lean}`μ` is finite on compact sets, then
+$`x \mapsto \int f(x, a) \, d\mu(a)` is $`C^n`: every {lean}`f x` vanishes off the second projection
+of the support, a compact set of finite measure. -/
 theorem _root_.ContMDiff.parametric_integral_of_hasCompactSupport [IsFiniteMeasureOnCompacts μ]
     (hf : ContMDiff (I.prod J) 𝓘(ℝ, F) n (uncurry f)) (hfc : HasCompactSupport (uncurry f)) :
     ContMDiff I 𝓘(ℝ, F) n (fun x ↦ ∫ a, f x a ∂μ) := fun _ ↦
@@ -201,18 +205,18 @@ theorem _root_.ContMDiff.parametric_integral_of_hasCompactSupport [IsFiniteMeasu
     (.of_forall fun x a ha ↦ image_eq_zero_of_notMem_tsupport (f := uncurry f) (x := (x, a))
       fun h ↦ ha ⟨(x, a), h, rfl⟩)
 
-/-- **Smoothness of an integral over a compact manifold of parameters.** If `(x, a) ↦ f x a` is
-`C^n` at every point `(x₀, a)`, with the parameter `a` ranging over a compact manifold carrying a
-finite measure `μ`, then `x ↦ ∫ a, f x a ∂μ` is `C^n` at `x₀`. -/
+/-- *Smoothness of an integral over a compact manifold of parameters.* If $`(x, a) \mapsto f x a` is
+$`C^n` at every point $`(x_0, a)`, with the parameter $`a` ranging over a compact manifold carrying
+a finite measure {lean}`μ`, then $`x \mapsto \int f(x, a) \, d\mu(a)` is $`C^n` at {lean}`x₀`. -/
 theorem contMDiffAt_parametric_integral [CompactSpace N] [IsFiniteMeasure μ]
     (hf : ∀ a, ContMDiffAt (I.prod J) 𝓘(ℝ, F) n (uncurry f) (x₀, a)) :
     ContMDiffAt I 𝓘(ℝ, F) n (fun x ↦ ∫ a, f x a ∂μ) x₀ :=
   isCompact_univ.contMDiffAt_parametric_integral (measure_ne_top μ univ) (fun a _ ↦ hf a)
     (.of_forall fun _ a ha ↦ (ha (mem_univ a)).elim)
 
-/-- **Smoothness of an integral over a compact manifold of parameters.** If `(x, a) ↦ f x a` is
-`C^n`, with the parameter `a` ranging over a compact manifold carrying a finite measure `μ`, then
-`x ↦ ∫ a, f x a ∂μ` is `C^n`. -/
+/-- *Smoothness of an integral over a compact manifold of parameters.* If $`(x, a) \mapsto f x a` is
+$`C^n`, with the parameter $`a` ranging over a compact manifold carrying a finite measure {lean}`μ`,
+then $`x \mapsto \int f(x, a) \, d\mu(a)` is $`C^n`. -/
 theorem _root_.ContMDiff.parametric_integral [CompactSpace N] [IsFiniteMeasure μ]
     (hf : ContMDiff (I.prod J) 𝓘(ℝ, F) n (uncurry f)) :
     ContMDiff I 𝓘(ℝ, F) n (fun x ↦ ∫ a, f x a ∂μ) := fun _ ↦

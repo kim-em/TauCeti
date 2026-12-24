@@ -12,45 +12,51 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strong Whitney neighbourhoods on `ℝ`, the circle and `ℝ ⊔ ℝ`
+# Strong Whitney neighbourhoods on $`\mathbb{R}`, the circle and $`\mathbb{R} \sqcup \mathbb{R}`
 
-This file tests the strong Whitney topology `ContMDiffMap.manifoldStrongWhitneyTopology` on three
-small manifolds, against the weak Whitney topology `ContMDiffMap.manifoldWeakWhitneyTopology`.
+This file tests the strong Whitney topology {name}`ContMDiffMap.manifoldStrongWhitneyTopology` on
+three small manifolds, against the weak Whitney topology
+{name}`ContMDiffMap.manifoldWeakWhitneyTopology`.
 
-* **A tolerance tending to zero on `ℝ`.** For a `C^n` function `f` on `ℝ`, the functions `g` with
-  `|g x - f x| < exp (-x²)` at every point form a strong neighbourhood of `f`
-  (`ContMDiffMap.setOf_forall_abs_sub_lt_exp_neg_sq_mem_nhds_manifoldStrongWhitney`), an instance
-  of `ContMDiffMap.setOf_forall_norm_sub_lt_mem_nhds_manifoldStrongWhitney`. It contains no
-  perturbation `f + a` of `f` by a nonzero constant
-  (`ContMDiffMap.add_const_mem_setOf_forall_abs_sub_lt_exp_neg_sq_iff`), and so it is not a weak
-  neighbourhood (`ContMDiffMap.setOf_forall_abs_sub_lt_exp_neg_sq_notMem_nhds_manifoldWeakWhitney`):
-  every weak neighbourhood of `f` contains `f + a` for all small `a`. The weak neighbourhood which
-  asks for the same bound on `[-1, 1]` only
-  (`ContMDiffMap.setOf_forall_mem_Icc_abs_sub_lt_exp_neg_sq_mem_nhds_manifoldWeakWhitney`)
-  contains `f + a` whenever `|a| < exp (-1)`
-  (`ContMDiffMap.add_const_mem_setOf_forall_mem_Icc_abs_sub_lt_exp_neg_sq`).
-* **The circle.** The circle is compact, so the controls with finitely many compact coordinate
-  sets already give a basis of strong neighbourhoods
-  (`ContMDiffMap.hasBasis_nhds_manifoldStrongWhitney_finite`). A tolerance `ε` on a coordinate
-  set bounds the difference of the values by `ε` there
-  (`ContMDiffMap.StrongCkControl.norm_sub_lt_of_mem_ball`), as well as that of the coordinate
+* *A tolerance tending to zero on $`\mathbb{R}`.* For a $`C^n` function $`f` on $`\mathbb{R}`, the
+  functions $`g` with $`|g x - f x| < \exp (-x^2)` at every point form a strong neighbourhood of
+  $`f` ({forward}`ContMDiffMap.setOf_forall_abs_sub_lt_exp_neg_sq_mem_nhds_manifoldStrongWhitney`),
+  an instance of {name}`ContMDiffMap.setOf_forall_norm_sub_lt_mem_nhds_manifoldStrongWhitney`. It
+  contains no perturbation $`f + a` of $`f` by a nonzero constant
+  ({forward}`ContMDiffMap.add_const_mem_setOf_forall_abs_sub_lt_exp_neg_sq_iff`), and so it is not a
+  weak neighbourhood
+  ({forward}`ContMDiffMap.setOf_forall_abs_sub_lt_exp_neg_sq_notMem_nhds_manifoldWeakWhitney`):
+  every weak neighbourhood of $`f` contains $`f + a` for all small $`a`. The weak neighbourhood
+  which asks for the same bound on $`[-1, 1]` only
+  ({forward}`ContMDiffMap.setOf_forall_mem_Icc_abs_sub_lt_exp_neg_sq_mem_nhds_manifoldWeakWhitney`)
+  contains $`f + a` whenever $`|a| < \exp (-1)`
+  ({forward}`ContMDiffMap.add_const_mem_setOf_forall_mem_Icc_abs_sub_lt_exp_neg_sq`).
+* *The circle.* The circle is compact, so the controls with finitely many compact coordinate sets
+  already give a basis of strong neighbourhoods
+  ({name}`ContMDiffMap.hasBasis_nhds_manifoldStrongWhitney_finite`). A tolerance $`\varepsilon` on a
+  coordinate set bounds the difference of the values by $`\varepsilon` there
+  ({name}`ContMDiffMap.StrongCkControl.norm_sub_lt_of_mem_ball`), as well as that of the coordinate
   derivatives through the order of the control
-  (`ContMDiffMap.StrongCkControl.mem_ball_iff_forall_norm_sub_lt`).
-* **A clopen summand.** The left summand of `ℝ ⊔ ℝ` is open and closed, so a locally finite family
-  of compact coordinate sets in it stays locally finite in `ℝ ⊔ ℝ`, and restriction to it is
-  continuous for the strong topologies (`ContMDiffMap.continuous_restrict_manifoldStrongWhitney`).
-  By contrast, restriction from `ℝ` to `(0, 1)` is not
-  (`ContMDiffMap.not_continuous_restrict_Ioo_manifoldStrongWhitney`).
+  ({name}`ContMDiffMap.StrongCkControl.mem_ball_iff_forall_norm_sub_lt`).
+* *A clopen summand.* The left summand of $`\mathbb{R} \sqcup \mathbb{R}` is open and closed, so a
+  locally finite family of compact coordinate sets in it stays locally finite in
+  $`\mathbb{R} \sqcup \mathbb{R}`, and restriction to it is continuous for the strong topologies
+  ({name}`ContMDiffMap.continuous_restrict_manifoldStrongWhitney`). By contrast, restriction from
+  $`\mathbb{R}` to $`(0, 1)` is not
+  ({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Examples.Restriction")}`ContMDiffMap.not_continuous_restrict_Ioo_manifoldStrongWhitney`).
 
 On a single point the strong topology is the topology of the values
-(`ContMDiffMap.isHomeomorph_eval_manifoldStrongWhitney`).
+({name}`ContMDiffMap.isHomeomorph_eval_manifoldStrongWhitney`).
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, pp. 34–36, for the weak and strong
-  `C^r` topologies.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, pp. 34–36, for the weak and strong
+  $`C^r` topologies.
 -/
 
 public section
@@ -62,16 +68,16 @@ namespace ContMDiffMap
 
 variable {n : WithTop ℕ∞}
 
-/-! ### A tolerance tending to zero on `ℝ` -/
+/-! ### A tolerance tending to zero on $`\mathbb{R}` -/
 
 section Real
 
-/-- The value of a perturbation of a function on `ℝ` by a constant. -/
+/-- The value of a perturbation of a function on $`\mathbb{R}` by a constant. -/
 private theorem add_const_apply_sub (f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯) (a x : ℝ) :
     (f + const a : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯) x - f x = a := by
   simp [const_apply]
 
-/-- **The functions within `exp (-x²)` of `f` form a strong neighbourhood of `f`.** -/
+/-- *The functions within $`\exp (-x^2)` of {lean}`f` form a strong neighbourhood of {lean}`f`.* -/
 theorem setOf_forall_abs_sub_lt_exp_neg_sq_mem_nhds_manifoldStrongWhitney
     (f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯) :
     {g : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯ | ∀ x, |g x - f x| < Real.exp (-x ^ 2)} ∈
@@ -80,7 +86,7 @@ theorem setOf_forall_abs_sub_lt_exp_neg_sq_mem_nhds_manifoldStrongWhitney
     setOf_forall_norm_sub_lt_mem_nhds_manifoldStrongWhitney f (by fun_prop)
       fun x ↦ Real.exp_pos (-x ^ 2)
 
-/-- **The tolerance `exp (-x²)` excludes every nonzero constant perturbation.** -/
+/-- *The tolerance $`\exp (-x^2)` excludes every nonzero constant perturbation.* -/
 theorem add_const_mem_setOf_forall_abs_sub_lt_exp_neg_sq_iff (f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯)
     (a : ℝ) :
     f + const a ∈ {g : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯ | ∀ x, |g x - f x| < Real.exp (-x ^ 2)} ↔
@@ -94,8 +100,9 @@ theorem add_const_mem_setOf_forall_abs_sub_lt_exp_neg_sq_iff (f : C^n⟮𝓘(ℝ
   exact (h x).not_ge hx
 
 open scoped TauCeti.ManifoldWeakWhitney in
-/-- **The functions within `exp (-x²)` of `f` do not form a weak neighbourhood of `f`**: every weak
-neighbourhood contains the perturbations of `f` by small nonzero constants. -/
+/-- *The functions within $`\exp (-x^2)` of {lean}`f` do not form a weak neighbourhood of
+{lean}`f`*: every weak neighbourhood contains the perturbations of {lean}`f` by small nonzero
+constants. -/
 theorem setOf_forall_abs_sub_lt_exp_neg_sq_notMem_nhds_manifoldWeakWhitney
     (f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯) :
     {g : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯ | ∀ x, |g x - f x| < Real.exp (-x ^ 2)} ∉
@@ -111,7 +118,8 @@ theorem setOf_forall_abs_sub_lt_exp_neg_sq_notMem_nhds_manifoldWeakWhitney
   obtain ⟨δ, hδ, hδ0⟩ := ((ht.eventually hS).and self_mem_nhdsWithin).exists
   exact hδ0 ((add_const_mem_setOf_forall_abs_sub_lt_exp_neg_sq_iff f δ).mp hδ)
 
-/-- The functions within `exp (-x²)` of `f` on `[-1, 1]` form a weak neighbourhood of `f`. -/
+/-- The functions within $`\exp (-x^2)` of {lean}`f` on $`[-1, 1]` form a weak neighbourhood of
+{lean}`f`. -/
 theorem setOf_forall_mem_Icc_abs_sub_lt_exp_neg_sq_mem_nhds_manifoldWeakWhitney
     (f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯) :
     {g : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯ | ∀ x ∈ Icc (-1) 1, |g x - f x| < Real.exp (-x ^ 2)} ∈
@@ -121,8 +129,8 @@ theorem setOf_forall_mem_Icc_abs_sub_lt_exp_neg_sq_mem_nhds_manifoldWeakWhitney
   simp only [Real.dist_eq] at h
   exact h
 
-/-- **The weak neighbourhood which controls only `[-1, 1]` contains every constant perturbation
-`f + a` with `|a| < exp (-1)`**, nonzero ones included. -/
+/-- *The weak neighbourhood which controls only $`[-1, 1]` contains every constant perturbation
+$`f + a` with $`|a| < \exp (-1)`*, nonzero ones included. -/
 theorem add_const_mem_setOf_forall_mem_Icc_abs_sub_lt_exp_neg_sq (f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯)
     {a : ℝ} (ha : |a| < Real.exp (-1)) :
     f + const a ∈

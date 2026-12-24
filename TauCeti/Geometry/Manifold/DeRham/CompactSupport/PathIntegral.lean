@@ -11,61 +11,68 @@ public import TauCeti.Geometry.Manifold.DeRham.PathIntegral
 import TauCeti.Geometry.Manifold.DeRham.PoincarePairing.FiniteDimensional
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line integrals detect compactly supported primitives of one-forms
 
-Let `M` be a connected boundaryless finite-dimensional manifold and `L ⊆ M` a compact set all of
-whose complementary components have noncompact closure, as provided around every compact set by
-`TauCeti.exists_isCompact_finite_connectedComponents_compl`. A compactly supported closed one-form
-`φ` vanishing outside `L` has a compactly supported primitive, that is, its class in `H¹_c(M)`
-vanishes, exactly when its line integrals vanish along every smooth loop and along every smooth
-curve with both endpoints outside `L`
-(`TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_forall_pathIntegral_eq_zero`).
+Let $`M` be a connected boundaryless finite-dimensional manifold and $`L \subseteq M` a compact set
+all of whose complementary components have noncompact closure, as provided around every compact set
+by
+{name (scope := "TauCeti.Topology.FilledHull")}`TauCeti.exists_isCompact_finite_connectedComponents_compl`.
+A compactly supported closed one-form $`\varphi` vanishing outside $`L` has a compactly supported
+primitive, that is, its class in $`H^1_c(M)` vanishes, exactly when its line integrals vanish along
+every smooth loop and along every smooth curve with both endpoints outside $`L`
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_forall_pathIntegral_eq_zero`).
 
-Indeed, a compactly supported primitive `g` of `φ` is constant on every component of `M \ L`, where
-its differential vanishes, and it vanishes somewhere on that component, whose closure is not
-contained in the compact support of `g`: so `g = 0` outside `L`, and the integral of `φ = dg` along
-a curve with endpoints outside `L` is `g(γ 1) - g(γ 0) = 0`. Conversely, vanishing integrals along
-loops give a primitive `g` of `φ`, and vanishing integrals along curves joining points outside `L`
-make `g` constant outside the compact set `L`, so `g` minus that constant is a compactly supported
-primitive. On the cylinder `ℝ × S¹`, with `L = [-R, R] × S¹`, the curves of the second kind detect
-the class of `f(r) dr` with `∫ f ≠ 0`, while every loop integral of it vanishes.
+Indeed, a compactly supported primitive $`g` of $`\varphi` is constant on every component of
+$`M \setminus L`, where its differential vanishes, and it vanishes somewhere on that component,
+whose closure is not contained in the compact support of $`g`: so $`g = 0` outside $`L`, and the
+integral of $`\varphi = dg` along a curve with endpoints outside $`L` is
+$`g(\gamma 1) - g(\gamma 0) = 0`. Conversely, vanishing integrals along loops give a primitive $`g`
+of $`\varphi`, and vanishing integrals along curves joining points outside $`L` make $`g` constant
+outside the compact set $`L`, so $`g` minus that constant is a compactly supported primitive. On the
+cylinder $`\mathbb{R} \times S^1`, with $`L = [-R, R] \times S^1`, the curves of the second kind
+detect the class of $`f(r)\,dr` with $`\int f \neq 0`, while every loop integral of it vanishes.
 
-Finitely many such curves suffice, although `H¹_c(M)` may be infinite-dimensional: the classes of
-the forms vanishing outside `L` span a finite-dimensional subspace of `H¹_c(M)`
-(`TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`), so every linear
-functional `f` on `H¹_c(M)`, read on these forms, is a finite linear combination of their line
-integrals (`TauCeti.compactlySupportedDeRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`).
-So the coordinates in `H¹_c(M)` of a family of compactly supported closed forms, all vanishing
-outside one compact set, depend smoothly on a parameter as soon as their line integrals along smooth
-curves do. This is the compactly supported counterpart of
-`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`, where loops alone suffice.
+Finitely many such curves suffice, although $`H^1_c(M)` may be infinite-dimensional: the classes of
+the forms vanishing outside $`L` span a finite-dimensional subspace of $`H^1_c(M)`
+({name}`TauCeti.compactlySupportedDeRhamCohomology.exists_finiteDimensional_mk_mem`), so every
+linear functional $`f` on $`H^1_c(M)`, read on these forms, is a finite linear combination of their
+line integrals
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`). So the
+coordinates in $`H^1_c(M)` of a family of compactly supported closed forms, all vanishing outside
+one compact set, depend smoothly on a parameter as soon as their line integrals along smooth curves
+do. This is the compactly supported counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Period")}`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`,
+where loops alone suffice.
 
-Along a `C¹` loop the integral of a compactly supported exact form vanishes, as it does for every
-exact form, so the loop integral descends to a linear functional on `H¹_c(M)`
-(`TauCeti.compactlySupportedDeRhamCohomology.loopIntegral`), defined over any manifold.
+Along a $`C^1` loop the integral of a compactly supported exact form vanishes, as it does for every
+exact form, so the loop integral descends to a linear functional on $`H^1_c(M)`
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.loopIntegral`), defined over any manifold.
 
 ## Main definitions
 
-* `TauCeti.compactlySupportedDeRhamCohomology.loopIntegral`: the integral along a `C¹` loop, as a
-  linear functional on `H¹_c(M)`.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.loopIntegral`: the integral along a $`C^1`
+  loop, as a linear functional on $`H^1_c(M)`.
 
 ## Main results
 
-* `TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_forall_pathIntegral_eq_zero`: a
-  compactly supported closed one-form vanishing outside `L` has a compactly supported primitive
-  exactly when its integrals along smooth loops and along smooth curves joining points outside `L`
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.mk_eq_zero_iff_forall_pathIntegral_eq_zero`:
+  a compactly supported closed one-form vanishing outside $`L` has a compactly supported primitive
+  exactly when its integrals along smooth loops and along smooth curves joining points outside $`L`
   vanish.
-* `TauCeti.compactlySupportedDeRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`: every linear
-  functional on `H¹_c(M)` is, on the forms vanishing outside `L`, a finite linear combination of
-  such line integrals.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.exists_apply_mk_eq_sum_pathIntegral`: every
+  linear functional on $`H^1_c(M)` is, on the forms vanishing outside $`L`, a finite linear
+  combination of such line integrals.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Springer GTM 82, 1982, §1
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Springer GTM 82, 1982, §1
   (compactly supported cohomology of the line and of products with the line).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 11, section *Conservative
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 11, section *Conservative
   Covector Fields*.
 -/
 
@@ -85,10 +92,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace compactlySupportedDeRhamCohomology
 
-/-- **The integral along a loop, as a linear functional on `H¹_c(M)`.** For a `C¹` loop
-`γ : [0, 1] → M`, the line integral `∫_γ φ` of a compactly supported closed one-form only depends
-on the class `[φ] ∈ H¹_c(M)`, since compactly supported exact forms are exact, so integrate to zero
-along loops. -/
+/-- *The integral along a loop, as a linear functional on $`H^1_c(M)`.* For a $`C^1` loop
+$`\gamma : [0, 1] \to M`, the line integral $`\int_{\gamma} \varphi` of a compactly supported closed
+one-form only depends on the class $`[\varphi] \in H^1_c(M)`, since compactly supported exact forms
+are exact, so integrate to zero along loops. -/
 def loopIntegral {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (hloop : γ 0 = γ 1) :
     compactlySupportedDeRhamCohomology I M 1 →ₗ[ℝ] ℝ :=
   LinearMap.liftOfSurjective (R := ℝ) (M := compactlySupportedClosedForms I M 1)
@@ -119,11 +126,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace compactlySupportedDeRhamCohomology
 
-/-- **Line integrals detect compactly supported primitives.** On a connected manifold, let `L` be
-a compact set all of whose complementary components have noncompact closure. A compactly
-supported closed one-form `φ` vanishing outside `L` is the differential of a compactly supported
-function exactly when its integral vanishes along every smooth loop and along every smooth curve
-with both endpoints outside `L`. -/
+/-- *Line integrals detect compactly supported primitives.* On a connected manifold, let {lean}`L`
+be a compact set all of whose complementary components have noncompact closure. A compactly
+supported closed one-form {lean}`φ` vanishing outside {lean}`L` is the differential of a compactly
+supported function exactly when its integral vanishes along every smooth loop and along every smooth
+curve with both endpoints outside {lean}`L`. -/
 theorem mk_eq_zero_iff_forall_pathIntegral_eq_zero [PreconnectedSpace M] {L : Set M}
     (hL : IsCompact L) (hLc : ∀ x ∈ Lᶜ, ¬IsCompact (closure (connectedComponentIn Lᶜ x)))
     (φ : compactlySupportedClosedForms I M 1) (hφL : ∀ x ∉ L, φ.val.val x = 0) :
@@ -169,7 +176,7 @@ theorem mk_eq_zero_iff_forall_pathIntegral_eq_zero [PreconnectedSpace M] {L : Se
       exact mextDerivₗ_mem_exactCompactlySupportedForms_of_eq_const I hL hL.isClosed (c := 0)
         fun y hy ↦ absurd (hLM y) hy
 
-/-- The compactly supported closed one-forms vanishing outside a set `L`. -/
+/-- The compactly supported closed one-forms vanishing outside a set {lean}`L`. -/
 private def vanishingOutside (L : Set M) : Submodule ℝ (SmoothForm I M ℝ 1) :=
   compactlySupportedClosedForms I M 1 ⊓
     { carrier := {φ | ∀ x ∉ L, φ.val x = 0}
@@ -183,11 +190,12 @@ private def vanishingOutside (L : Set M) : Submodule ℝ (SmoothForm I M ℝ 1) 
         change c • φ.val x = 0
         rw [hφ x hx, smul_zero] }
 
-/-- **Line integrals express the functionals on `H¹_c`.** On a connected manifold, let `L` be a
-compact set all of whose complementary components have noncompact closure. Every linear functional
-`f` on `H¹_c(M)` is, on the compactly supported closed one-forms vanishing outside `L`, a finite
-linear combination of line integrals along smooth curves `γ j`, each a loop or a curve with both
-endpoints outside `L`: `f [φ] = ∑ j, c j ∫_{γ j} φ`. -/
+/-- *Line integrals express the functionals on $`H^1_c`.* On a connected manifold, let {lean}`L` be
+a compact set all of whose complementary components have noncompact closure. Every linear functional
+{lean}`f` on $`H^1_c(M)` is, on the compactly supported closed one-forms vanishing outside
+{lean}`L`, a finite linear combination of line integrals along smooth curves $`\gamma j`, each a
+loop or a curve with both endpoints outside {lean}`L`:
+$`f([\varphi]) = \sum_j c(j) \int_{\gamma(j)} \varphi`. -/
 theorem exists_apply_mk_eq_sum_pathIntegral [PreconnectedSpace M] {L : Set M}
     (hL : IsCompact L) (hLc : ∀ x ∈ Lᶜ, ¬IsCompact (closure (connectedComponentIn Lᶜ x)))
     (f : Module.Dual ℝ (compactlySupportedDeRhamCohomology I M 1)) :

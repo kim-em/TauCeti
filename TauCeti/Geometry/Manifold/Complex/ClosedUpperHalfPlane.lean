@@ -13,45 +13,56 @@ public import TauCeti.Analysis.Convex.Cone.StrictInward
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
 import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed upper half-plane as a model with corners
 
-`ClosedUpperHalfPlane` is the subtype of complex numbers with nonnegative imaginary part. Being a
-closed subset of `ℂ`, it is locally compact (`ClosedUpperHalfPlane.instLocallyCompactSpace`).
-`closedUpperHalfPlaneModel` is its real model with corners in `ℂ`. Its manifold interior is the
-open upper half-plane, and its manifold boundary is the real axis. The inverse of the model
-retracts the lower half-plane onto the real axis; it is only a model inverse on the model range.
-Read in `ℂ`, it is a `1`-Lipschitz retraction of the plane onto the closed upper half-plane
-(`TauCeti.lipschitzWith_coe_closedUpperHalfPlaneModel_symm`).
+{forward (full := TauCeti.ClosedUpperHalfPlane)}`ClosedUpperHalfPlane` is the subtype of complex
+numbers with nonnegative imaginary part. Being a closed subset of $`\mathbb{C}`, it is locally
+compact
+({forward (full := TauCeti.ClosedUpperHalfPlane.instLocallyCompactSpace)}`ClosedUpperHalfPlane.instLocallyCompactSpace`).
+{forward (full := TauCeti.closedUpperHalfPlaneModel)}`closedUpperHalfPlaneModel` is its real model
+with corners in $`\mathbb{C}`. Its manifold interior is the open upper half-plane, and its manifold
+boundary is the real axis. The inverse of the model retracts the lower half-plane onto the real
+axis; it is only a model inverse on the model range. Read in $`\mathbb{C}`, it is a $`1`-Lipschitz
+retraction of the plane onto the closed upper half-plane
+({forward}`TauCeti.lipschitzWith_coe_closedUpperHalfPlaneModel_symm`).
 
-`ClosedUpperHalfPlane.upperHalfPlaneChart` is the inclusion of the open upper half-plane into `ℂ`,
-as an open partial homeomorphism. A chart change that is `C^n` up to the boundary, read in `ℂ`
-through it, is `C^n`; see
-`ClosedUpperHalfPlane.upperHalfPlaneChart_symm_trans_mem_contDiffGroupoid_of_mem_contDiffGroupoid`.
+{forward (full := TauCeti.ClosedUpperHalfPlane.upperHalfPlaneChart)}`ClosedUpperHalfPlane.upperHalfPlaneChart`
+is the inclusion of the open upper half-plane into $`\mathbb{C}`, as an open partial homeomorphism.
+A chart change that is $`C^n` up to the boundary, read in $`\mathbb{C}` through it, is $`C^n`; see
+{forward (full := TauCeti.ClosedUpperHalfPlane.upperHalfPlaneChart_symm_trans_mem_contDiffGroupoid_of_mem_contDiffGroupoid)}`ClosedUpperHalfPlane.upperHalfPlaneChart_symm_trans_mem_contDiffGroupoid_of_mem_contDiffGroupoid`.
 
-The real coordinate comparison uses `(Im z, Re z)`: Mathlib's `EuclideanHalfSpace 2` requires
-its *first* coordinate to be nonnegative. Thus the normal coordinate precedes the tangential one,
-whereas complex coordinates conventionally write `z = s + it`. The comparison is a smooth
-real diffeomorphism up to the boundary. Smooth chart changes preserve the real boundary, by
-Mathlib's invariance of the manifold interior under local diffeomorphisms. Reading the charts of a
-`C^n` manifold modelled on the closed upper half-plane through the comparison makes it a `C^n`
-manifold modelled on `𝓡∂ 2` (`ClosedUpperHalfPlane.isManifold_euclideanHalfSpace`).
+The real coordinate comparison uses $`(\operatorname{Im} z, \operatorname{Re} z)`: Mathlib's
+{lean}`EuclideanHalfSpace 2` requires its _first_ coordinate to be nonnegative. Thus the normal
+coordinate precedes the tangential one, whereas complex coordinates conventionally write
+$`z = s + it`. The comparison is a smooth real diffeomorphism up to the boundary. Smooth chart
+changes preserve the real boundary, by Mathlib's invariance of the manifold interior under local
+diffeomorphisms. Reading the charts of a $`C^n` manifold modelled on the closed upper half-plane
+through the comparison makes it a $`C^n` manifold modelled on $`\mathcal{R}\partial 2`
+({forward (full := TauCeti.ClosedUpperHalfPlane.isManifold_euclideanHalfSpace)}`ClosedUpperHalfPlane.isManifold_euclideanHalfSpace`).
 
-The fold `ClosedUpperHalfPlane.fold` sends `z` to `re z + |im z| i`; it identifies `z` with
-`conj z` and agrees with the model inverse on the closed upper half-plane. An open partial
-homeomorphism of the closed upper half-plane satisfies `ClosedUpperHalfPlane.PreservesRealAxis`
-when it sends real points, and only those, to real points; smooth chart changes do so.
-The explicit constructor `ClosedUpperHalfPlane.euclideanHalfSpaceChartedSpace` transports any
-bordered atlas to the native real half-space model. Its preferred chart law fixes the chosen
-structure for boundary constructions. The strict inward cone at the real axis has positive
-imaginary component; the native boundary parametrization has range `Complex.imCLM.ker`.
+The fold {forward (full := TauCeti.ClosedUpperHalfPlane.fold)}`ClosedUpperHalfPlane.fold` sends $`z`
+to $`\operatorname{re}(z) + |\operatorname{im}(z)| i`; it identifies $`z` with
+$`\operatorname{conj}(z)` and agrees with the model inverse on the closed upper half-plane. An open
+partial homeomorphism of the closed upper half-plane satisfies
+{forward (full := TauCeti.ClosedUpperHalfPlane.PreservesRealAxis)}`ClosedUpperHalfPlane.PreservesRealAxis`
+when it sends real points, and only those, to real points; smooth chart changes do so. The explicit
+constructor
+{forward (full := TauCeti.ClosedUpperHalfPlane.euclideanHalfSpaceChartedSpace)}`ClosedUpperHalfPlane.euclideanHalfSpaceChartedSpace`
+transports any bordered atlas to the native real half-space model. Its preferred chart law fixes the
+chosen structure for boundary constructions. The strict inward cone at the real axis has positive
+imaginary component; the native boundary parametrization has range {lean}`Complex.imCLM.ker`.
 
-The inclusion of the closed upper half-plane into `ℂ` is smooth
-(`ClosedUpperHalfPlane.contMDiff_coe`), the interior in `ℂ` of a subset of the closed upper
-half-plane has positive imaginary part (`interior_subset_setOf_im_pos`), and off the real axis the
-inverse of a chart of a `C^n` maximal atlas, `n ≠ 0`, is differentiable
-(`ClosedUpperHalfPlane.mdifferentiableAt_extend_symm_of_im_pos`).
+The inclusion of the closed upper half-plane into $`\mathbb{C}` is smooth
+({forward (full := TauCeti.ClosedUpperHalfPlane.contMDiff_coe)}`ClosedUpperHalfPlane.contMDiff_coe`),
+the interior in $`\mathbb{C}` of a subset of the closed upper half-plane has positive imaginary part
+({forward (full := TauCeti.interior_subset_setOf_im_pos)}`interior_subset_setOf_im_pos`), and off
+the real axis the inverse of a chart of a $`C^n` maximal atlas, $`n \ne 0`, is differentiable
+({forward (full := TauCeti.ClosedUpperHalfPlane.mdifferentiableAt_extend_symm_of_im_pos)}`ClosedUpperHalfPlane.mdifferentiableAt_extend_symm_of_im_pos`).
 
 -/
 
@@ -78,14 +89,14 @@ theorem coe_ofReal (s : ℝ) : (ofReal s : ℂ) = s := by rw [ofReal]
 /-- The imaginary coordinate of every point of the closed upper half-plane is nonnegative. -/
 theorem im_nonneg (z : ClosedUpperHalfPlane) : 0 ≤ (z : ℂ).im := z.property
 
-/-- The closed upper half-plane is locally compact, being a closed subset of `ℂ`. -/
+/-- The closed upper half-plane is locally compact, being a closed subset of $`\mathbb{C}`. -/
 instance instLocallyCompactSpace : LocallyCompactSpace ClosedUpperHalfPlane :=
   (isClosed_le continuous_const Complex.continuous_im).locallyCompactSpace
 
 end ClosedUpperHalfPlane
 
-/-- Inclusion of the closed upper half-plane into `ℂ`, with the retraction
-`s + it ↦ s + i max(t,0)` as its model inverse. -/
+/-- Inclusion of the closed upper half-plane into $`\mathbb{C}`, with the retraction
+$`s + it \mapsto s + i \max(t,0)` as its model inverse. -/
 def closedUpperHalfPlaneModel : ModelWithCorners ℝ ℂ ClosedUpperHalfPlane :=
   ModelWithCorners.ofConvexRange
     { toFun := Subtype.val
@@ -142,8 +153,8 @@ theorem closedUpperHalfPlaneModel_symm_im (z : ℂ) :
     (closedUpperHalfPlaneModel.symm z : ℂ).im = max z.im 0 := by
   simp [closedUpperHalfPlaneModel_symm_apply]
 
-/-- The model inverse, read in `ℂ`, is a `1`-Lipschitz retraction of the plane onto the closed
-upper half-plane. -/
+/-- The model inverse, read in $`\mathbb{C}`, is a $`1`-Lipschitz retraction of the plane onto the
+closed upper half-plane. -/
 theorem lipschitzWith_coe_closedUpperHalfPlaneModel_symm :
     LipschitzWith 1 fun z : ℂ ↦ (closedUpperHalfPlaneModel.symm z : ℂ) :=
   LipschitzWith.of_dist_le_mul fun z z' ↦ by
@@ -172,15 +183,15 @@ theorem range_closedUpperHalfPlaneModel :
   rw [h]
   exact Subtype.range_coe_subtype
 
-/-- The interior in `ℂ` of a subset of the closed upper half-plane consists of points of positive
-imaginary part. -/
+/-- The interior in $`\mathbb{C}` of a subset of the closed upper half-plane consists of points of
+positive imaginary part. -/
 theorem interior_subset_setOf_im_pos {t : Set ℂ} (ht : t ⊆ range closedUpperHalfPlaneModel) :
     interior t ⊆ {z : ℂ | 0 < z.im} := by
   have h := interior_mono ht
   rwa [range_closedUpperHalfPlaneModel, Complex.interior_setOfPred_le_im] at h
 
-/-- Off the real axis, the inverse of a chart of the `C^n` maximal atlas of a manifold modelled on
-the closed upper half-plane, `n ≠ 0`, is differentiable. -/
+/-- Off the real axis, the inverse of a chart of the $`C^n` maximal atlas of a manifold modelled on
+the closed upper half-plane, $`n \ne 0`, is differentiable. -/
 theorem ClosedUpperHalfPlane.mdifferentiableAt_extend_symm_of_im_pos {M : Type*}
     [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M] {n : ℕ∞ω} (hn : n ≠ 0)
     {φ : OpenPartialHomeomorph M ClosedUpperHalfPlane}
@@ -194,14 +205,14 @@ theorem ClosedUpperHalfPlane.mdifferentiableAt_extend_symm_of_im_pos {M : Type*}
     (φ.open_target.preimage closedUpperHalfPlaneModel.continuous_symm)]
   exact ⟨hz.1, hzim⟩
 
-/-- The inclusion of the closed upper half-plane into `ℂ` is smooth up to the boundary. -/
+/-- The inclusion of the closed upper half-plane into $`\mathbb{C}` is smooth up to the boundary. -/
 theorem ClosedUpperHalfPlane.contMDiff_coe {n : ℕ∞ω} :
     ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ, ℂ) n ((↑) : ClosedUpperHalfPlane → ℂ) :=
   funext closedUpperHalfPlaneModel_apply ▸ closedUpperHalfPlaneModel.contMDiff
 
-/-- The part of the extended target of a chart into the closed upper half-plane lying over an
-open set is relatively open in the closed upper half-plane: it is `Ω ∩ {z | 0 ≤ z.im}` for an
-open `Ω ⊆ ℂ`. -/
+/-- The part of the extended target of a chart into the closed upper half-plane lying over an open
+set is relatively open in the closed upper half-plane: it is
+$`\Omega \cap \{z \mid 0 \le \operatorname{im}(z)\}` for an open $`\Omega \subseteq \mathbb{C}`. -/
 theorem _root_.OpenPartialHomeomorph.exists_isOpen_extend_target_inter_preimage {X : Type*}
     [TopologicalSpace X] (φ : OpenPartialHomeomorph X ClosedUpperHalfPlane) {W : Set X}
     (hW : IsOpen W) :
@@ -218,10 +229,12 @@ theorem _root_.OpenPartialHomeomorph.exists_isOpen_extend_target_inter_preimage 
     range_closedUpperHalfPlaneModel, mem_inter_iff, mem_preimage, mem_ofPred_eq]
   tauto
 
-/-- The part of the target of the extended chart at `x` of a manifold modelled on the closed upper
-half-plane lying over an open set is relatively open in the closed upper half-plane: it is
-`Ω ∩ {z | 0 ≤ z.im}` for an open `Ω ⊆ ℂ`. This is
-`OpenPartialHomeomorph.exists_isOpen_extend_target_inter_preimage` for the chart at `x`. -/
+/-- The part of the target of the extended chart at {lean}`x` of a manifold modelled on the closed
+upper half-plane lying over an open set is relatively open in the closed upper half-plane: it is
+$`\Omega \cap \{z \mid 0 \le \operatorname{im}(z)\}` for an open $`\Omega \subseteq \mathbb{C}`.
+This is {name}`OpenPartialHomeomorph.exists_isOpen_extend_target_inter_preimage` for the chart at
+{lean}`x`.
+-/
 theorem exists_isOpen_extChartAt_target_inter_preimage {M : Type*} [TopologicalSpace M]
     [ChartedSpace ClosedUpperHalfPlane M] (x : M) {W : Set M} (hW : IsOpen W) :
     ∃ Ω : Set ℂ, IsOpen Ω ∧ (extChartAt closedUpperHalfPlaneModel x).target ∩
@@ -241,9 +254,9 @@ theorem closedUpperHalfPlaneModel_isBoundaryPoint_iff (z : ClosedUpperHalfPlane)
 
 namespace ClosedUpperHalfPlane
 
-/-- The inclusion of the open upper half-plane into `ℂ`, as an open partial homeomorphism from the
-closed upper half-plane. Its source is the set of points of positive imaginary part, and its
-inverse is the model inverse `closedUpperHalfPlaneModel.symm`. -/
+/-- The inclusion of the open upper half-plane into $`\mathbb{C}`, as an open partial homeomorphism
+from the closed upper half-plane. Its source is the set of points of positive imaginary part, and
+its inverse is the model inverse {lean}`closedUpperHalfPlaneModel.symm`. -/
 def upperHalfPlaneChart : OpenPartialHomeomorph ClosedUpperHalfPlane ℂ where
   toFun := Subtype.val
   invFun := closedUpperHalfPlaneModel.symm
@@ -260,31 +273,31 @@ def upperHalfPlaneChart : OpenPartialHomeomorph ClosedUpperHalfPlane ℂ where
   continuousOn_toFun := continuous_subtypeVal.continuousOn
   continuousOn_invFun := closedUpperHalfPlaneModel.continuous_symm.continuousOn
 
-/-- `upperHalfPlaneChart` is the inclusion into `ℂ`. -/
+/-- {name}`upperHalfPlaneChart` is the inclusion into $`\mathbb{C}`. -/
 @[simp, mfld_simps]
 theorem upperHalfPlaneChart_apply (z : ClosedUpperHalfPlane) : upperHalfPlaneChart z = z :=
   (rfl)
 
-/-- The inverse of `upperHalfPlaneChart` is the model inverse. -/
+/-- The inverse of {name}`upperHalfPlaneChart` is the model inverse. -/
 @[simp, mfld_simps]
 theorem upperHalfPlaneChart_symm_apply (z : ℂ) :
     upperHalfPlaneChart.symm z = closedUpperHalfPlaneModel.symm z :=
   (rfl)
 
-/-- `upperHalfPlaneChart` is defined at the points of positive imaginary part. -/
+/-- {name}`upperHalfPlaneChart` is defined at the points of positive imaginary part. -/
 @[simp, mfld_simps]
 theorem upperHalfPlaneChart_source :
     upperHalfPlaneChart.source = {z : ClosedUpperHalfPlane | 0 < (z : ℂ).im} :=
   (rfl)
 
-/-- `upperHalfPlaneChart` takes values in the open upper half-plane. -/
+/-- {name}`upperHalfPlaneChart` takes values in the open upper half-plane. -/
 @[simp, mfld_simps]
 theorem upperHalfPlaneChart_target : upperHalfPlaneChart.target = {z : ℂ | 0 < z.im} :=
   (rfl)
 
-/-- A chart change of the closed upper half-plane, read in `ℂ` through the open upper half-plane,
-is in `contDiffGroupoid n 𝓘(𝕜, ℂ)` when it and its inverse, so read, are `C^n` over `𝕜` on their
-sources. -/
+/-- A chart change of the closed upper half-plane, read in $`\mathbb{C}` through the open upper
+half-plane, is in {lean}`contDiffGroupoid n 𝓘(𝕜, ℂ)` when it and its inverse, so read, are $`C^n`
+over {lean}`𝕜` on their sources. -/
 theorem upperHalfPlaneChart_symm_trans_mem_contDiffGroupoid_of_contDiffOn
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 ℂ] {n : ℕ∞ω}
     {e : OpenPartialHomeomorph ClosedUpperHalfPlane ClosedUpperHalfPlane}
@@ -302,8 +315,8 @@ theorem upperHalfPlaneChart_symm_trans_mem_contDiffGroupoid_of_contDiffOn
   · simpa [contDiffPregroupoid, inter_assoc] using h
   · simpa [contDiffPregroupoid, inter_assoc] using h_symm
 
-/-- A chart change of the closed upper half-plane that is `C^n` up to the boundary, read in `ℂ`
-through the open upper half-plane, is `C^n`. -/
+/-- A chart change of the closed upper half-plane that is $`C^n` up to the boundary, read in
+$`\mathbb{C}` through the open upper half-plane, is $`C^n`. -/
 theorem upperHalfPlaneChart_symm_trans_mem_contDiffGroupoid_of_mem_contDiffGroupoid {n : ℕ∞ω}
     {e : OpenPartialHomeomorph ClosedUpperHalfPlane ClosedUpperHalfPlane}
     (he : e ∈ contDiffGroupoid n closedUpperHalfPlaneModel) :
@@ -323,7 +336,7 @@ theorem upperHalfPlaneChart_symm_trans_mem_contDiffGroupoid_of_mem_contDiffGroup
 
 end ClosedUpperHalfPlane
 
-/-- Real coordinates with the normal coordinate first: `s + it ↦ (t,s)`. -/
+/-- Real coordinates with the normal coordinate first: $`s + it \mapsto (t,s)`. -/
 def closedUpperHalfPlaneCoordinates : ℂ ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (Complex.orthonormalBasisOneI.repr.trans
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap 0 1))).toContinuousLinearEquiv
@@ -342,7 +355,7 @@ theorem closedUpperHalfPlaneCoordinates_apply_one (z : ℂ) :
   simp [closedUpperHalfPlaneCoordinates, LinearIsometryEquiv.piLpCongrLeft_apply,
     Equiv.piCongrLeft']
 
-/-- Convert real coordinates back to `s + it`. -/
+/-- Convert real coordinates back to $`s + it`. -/
 @[simp]
 theorem closedUpperHalfPlaneCoordinates_symm_apply (v : EuclideanSpace ℝ (Fin 2)) :
     closedUpperHalfPlaneCoordinates.symm v = v 1 + v 0 * I := by
@@ -368,7 +381,7 @@ theorem ClosedUpperHalfPlane.coe_euclideanHalfSpaceHomeomorph_symm (v : Euclidea
   rw [euclideanHalfSpaceHomeomorph]
   rfl
 
-/-- The native real coordinate comparison is `Cⁿ` up to the boundary for every regularity. -/
+/-- The native real coordinate comparison is $`C^n` up to the boundary for every regularity. -/
 def ClosedUpperHalfPlane.euclideanHalfSpaceDiffeomorph (n : ℕ∞ω) :
     Diffeomorph closedUpperHalfPlaneModel (𝓡∂ 2) ClosedUpperHalfPlane
       (EuclideanHalfSpace 2) n where
@@ -482,15 +495,15 @@ theorem range_closedUpperHalfPlaneCoordinates_symm_boundaryParam :
     exact Complex.ext rfl (by simpa using hz'.symm)
 
 /-- The native coordinate comparison, as a homeomorphism, is the underlying homeomorphism of the
-diffeomorphism `ClosedUpperHalfPlane.euclideanHalfSpaceDiffeomorph n`. -/
+diffeomorphism {lean}`ClosedUpperHalfPlane.euclideanHalfSpaceDiffeomorph n`. -/
 theorem ClosedUpperHalfPlane.toHomeomorph_euclideanHalfSpaceDiffeomorph (n : ℕ∞ω) :
     (euclideanHalfSpaceDiffeomorph n).toHomeomorph = euclideanHalfSpaceHomeomorph :=
   Homeomorph.ext fun z ↦ Subtype.ext (by simp)
 
 /-- The canonical native half-space charts of a closed-upper-half-plane charted space.
 The original charts are followed by the existing real coordinate homeomorphism
-(`Homeomorph.chartedSpaceComp`). This is an explicitly chosen charted-space structure, rather
-than a global instance on every `M`. -/
+({name}`Homeomorph.chartedSpaceComp`). This is an explicitly chosen charted-space structure, rather
+than a global instance on every {lean}`M`. -/
 @[instance_reducible]
 def ClosedUpperHalfPlane.euclideanHalfSpaceChartedSpace (M : Type*)
     [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M] :
@@ -540,8 +553,9 @@ theorem ClosedUpperHalfPlane.mem_chartAt_euclideanHalfSpace_target (M : Type*)
   rw [chartAt_euclideanHalfSpace]
   simp
 
-/-- A `C^n` manifold modelled on the closed upper half-plane is a `C^n` manifold modelled on
-`𝓡∂ 2`, for its charts read in the native half-space coordinates `s + it ↦ (t, s)`. -/
+/-- A $`C^n` manifold modelled on the closed upper half-plane is a $`C^n` manifold modelled on
+$`\mathcal{R}\partial 2`, for its charts read in the native half-space coordinates
+$`s + it \mapsto (t, s)`. -/
 theorem ClosedUpperHalfPlane.isManifold_euclideanHalfSpace {n : ℕ∞ω} (M : Type*)
     [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
     [IsManifold closedUpperHalfPlaneModel n M] :
@@ -552,10 +566,10 @@ theorem ClosedUpperHalfPlane.isManifold_euclideanHalfSpace {n : ℕ∞ω} (M : T
 
 namespace ClosedUpperHalfPlane
 
-/-! ### The fold of the plane onto the closed upper half-plane -/
+/-! ## The fold of the plane onto the closed upper half-plane -/
 
-/-- The fold `z ↦ re z + |im z| i` of the plane onto the closed upper half-plane. It identifies
-`z` with `conj z` and is the identity on the closed upper half-plane. -/
+/-- The fold $`z \mapsto re z + |im z| i` of the plane onto the closed upper half-plane. It
+identifies {lean}`z` with {lean}`conj z` and is the identity on the closed upper half-plane. -/
 def fold (z : ℂ) : ClosedUpperHalfPlane :=
   ⟨(z.re : ℂ) + (|z.im| : ℝ) * I, by simp⟩
 
@@ -597,8 +611,8 @@ theorem closedUpperHalfPlaneModel_symm_eq_fold {z : ℂ} (hz : 0 ≤ z.im) :
 
 /-- An open partial homeomorphism of the closed upper half-plane preserves the real axis if it
 sends a point of its source to the real axis exactly when the point is real. Members of
-`contDiffGroupoid n closedUpperHalfPlaneModel` with `n ≠ 0` do so
-(`ClosedUpperHalfPlane.preservesRealAxis_of_mem_contDiffGroupoid`). -/
+{forward_lean}`contDiffGroupoid n closedUpperHalfPlaneModel` with $`n \ne 0` do so
+({forward}`ClosedUpperHalfPlane.preservesRealAxis_of_mem_contDiffGroupoid`). -/
 def PreservesRealAxis (e : OpenPartialHomeomorph ClosedUpperHalfPlane ClosedUpperHalfPlane) :
     Prop :=
   ∀ z ∈ e.source, (z : ℂ).im = 0 ↔ (e z : ℂ).im = 0

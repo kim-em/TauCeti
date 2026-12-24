@@ -12,22 +12,25 @@ import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of maps with a manifold parameter
 
-Let `Φ : E × G → F` be a `C^n` map on an open set, where `E` and `F` are normed spaces and `G` is
-a manifold without boundary. For a fixed parameter `g`, the map `x ↦ Φ (x, g)` is a `C^n` map
-between normed spaces, with ordinary iterated derivatives. This file proves that these partial
-derivatives of every order `k ≤ n` are jointly continuous in `(x, g)`
-(`ContMDiffOn.continuousOn_iteratedFDeriv_partial`). The proof reads the parameter in a chart of
-`G`, where it becomes `ContDiffOn.continuousOn_iteratedFDeriv_partial` for a parameter in a normed
-space.
+Let $`\Phi : E \times G \to F` be a $`C^n` map on an open set, where $`E` and $`F` are normed spaces
+and $`G` is a manifold without boundary. For a fixed parameter $`g`, the map
+$`x \mapsto \Phi (x, g)` is a $`C^n` map between normed spaces, with ordinary iterated derivatives.
+This file proves that these partial derivatives of every order $`k \le n` are jointly continuous in
+$`(x, g)` ({forward}`ContMDiffOn.continuousOn_iteratedFDeriv_partial`). The proof reads the
+parameter in a chart of $`G`, where it becomes
+{name}`ContDiffOn.continuousOn_iteratedFDeriv_partial` for a parameter in a normed space.
 
-Joint continuity of the partial derivatives is the hypothesis under which derivatives pass under
-an integral over a compact parameter space
-(`TauCeti.contDiffOn_integral_smul_of_continuousOn_iteratedFDeriv`), for instance an average over
-a compact Lie group acting smoothly.
+Joint continuity of the partial derivatives is the hypothesis under which derivatives pass under an
+integral over a compact parameter space
+({name (scope := "TauCeti.Analysis.Calculus.ParametricIntegral.Basic")}`TauCeti.contDiffOn_integral_smul_of_continuousOn_iteratedFDeriv`),
+for instance an average over a compact Lie group acting smoothly.
 -/
 
 public section
@@ -43,9 +46,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F EG HG G : Type*} [No
   {IG : ModelWithCorners 𝕜 EG HG} [IG.Boundaryless] [TopologicalSpace G] [ChartedSpace HG G]
   {n : WithTop ℕ∞} [IsManifold IG n G]
 
-/-- **Continuity of partial derivatives with a manifold parameter.** If `Φ : E × G → F` is `C^n`
-on an open set `W`, where `G` is a manifold without boundary, then for every `k ≤ n` the `k`-th
-derivative of `x ↦ Φ (x, p.2)` at `p.1` is continuous in `p` on `W`. -/
+/-- *Continuity of partial derivatives with a manifold parameter.* If $`\Phi : E \times G \to F` is
+$`C^n` on an open set {lean}`W`, where {lean}`G` is a manifold without boundary, then for every
+$`k \le n` the {lean}`k`-th derivative of $`x \mapsto \Phi(x, p_2)` at $`p_1` is continuous in $`p`
+on {lean}`W`. -/
 theorem ContMDiffOn.continuousOn_iteratedFDeriv_partial {Φ : E × G → F} {W : Set (E × G)}
     (hΦ : ContMDiffOn (𝓘(𝕜, E).prod IG) 𝓘(𝕜, F) n Φ W) (hW : IsOpen W) {k : ℕ}
     (hk : (k : WithTop ℕ∞) ≤ n) :

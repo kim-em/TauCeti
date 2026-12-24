@@ -17,81 +17,93 @@ import Mathlib.RingTheory.AdjoinRoot
 import TauCeti.Analysis.Analytic.IteratedDeriv
 import TauCeti.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.Weierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass preparation and division in holomorphic stalks
 
-Let `E` be a complex normed space, `x₀ : E`, and `w₀ : ℂ`. Write `𝒪_{E, x₀}` and
-`𝒪_{E × ℂ, (x₀, w₀)}` for the stalks of `holomorphicStructureSheaf` at `x₀` and `(x₀, w₀)`. This
-file connects the local analytic Weierstrass preparation and division theorems on `E × ℂ`
-(`AnalyticAt.exists_weierstrassPreparation`, `AnalyticAt.exists_weierstrassDivision`) with
-Mathlib's formal power series Weierstrass API (`PowerSeries.IsWeierstrassFactorization`,
-`PowerSeries.IsWeierstrassDivision`) and deduces uniqueness, polynomial divisibility reflection,
-polynomial quotient isomorphisms, and flatness and finiteness of local hypersurface quotients over
-the base stalk. The uniqueness statements are also restated for functions rather than germs.
+Let $`E` be a complex normed space, $`x_0 : E`, and $`w_0 : \mathbb{C}`. Write
+$`\mathcal{O}_{E, x_0}` and $`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` for the stalks of
+{name}`TauCeti.holomorphicStructureSheaf` at $`x_0` and $`(x_0, w_0)`. This file connects the local
+analytic Weierstrass preparation and division theorems on $`E \times \mathbb{C}`
+({name}`AnalyticAt.exists_weierstrassPreparation`, {name}`AnalyticAt.exists_weierstrassDivision`)
+with Mathlib's formal power series Weierstrass API ({name}`PowerSeries.IsWeierstrassFactorization`,
+{name}`PowerSeries.IsWeierstrassDivision`) and deduces uniqueness, polynomial divisibility
+reflection, polynomial quotient isomorphisms, and flatness and finiteness of local hypersurface
+quotients over the base stalk. The uniqueness statements are also restated for functions rather than
+germs.
 
 ## Main definitions
 
-* `TauCeti.holomorphicStructureSheaf.evalVertical`: evaluates a polynomial over `𝒪_{E, x₀}` as a
-  holomorphic germ at `(x₀, w₀)` by pulling coefficients back along `Prod.fst` and substituting the
-  centered vertical coordinate germ `p ↦ p.2 - w₀`.
-* `TauCeti.holomorphicStructureSheaf.verticalPowerSeries`: expands a holomorphic germ at `(x₀, w₀)`
-  as a formal power series over `𝒪_{E, x₀}` in `w - w₀` via iterated vertical derivatives.
-* `TauCeti.holomorphicStructureSheaf.quotientEquivOfIsDistinguishedAt`: for
-  `[FiniteDimensional ℂ E]` and a distinguished polynomial `P ∈ (𝒪_{E, x₀})[X]`, the canonical
-  ring isomorphism
-  `(𝒪_{E, x₀})[X] ⧸ Ideal.span {P} ≃+* 𝒪_{E × ℂ, (x₀, w₀)} ⧸ Ideal.span {evalVertical x₀ w₀ P}`.
-* `TauCeti.holomorphicStructureSheaf.weierstrassQuotientEquiv`: the induced ring isomorphism
-  `(𝒪_{E, x₀})[X] ⧸ Ideal.span {P} ≃+* 𝒪_{E × ℂ, (x₀, w₀)} ⧸ Ideal.span {f}` for a Weierstrass
-  factorization `f = evalVertical x₀ w₀ P * u`.
+* {forward}`TauCeti.holomorphicStructureSheaf.evalVertical`: evaluates a polynomial over
+  $`\mathcal{O}_{E, x_0}` as a holomorphic germ at $`(x_0, w_0)` by pulling coefficients back along
+  {name}`Prod.fst` and substituting the centered vertical coordinate germ $`p \mapsto p_2 - w_0`.
+* {forward}`TauCeti.holomorphicStructureSheaf.verticalPowerSeries`: expands a holomorphic germ at
+  $`(x_0, w_0)` as a formal power series over $`\mathcal{O}_{E, x_0}` in $`w - w_0` via iterated
+  vertical derivatives.
+* {forward}`TauCeti.holomorphicStructureSheaf.quotientEquivOfIsDistinguishedAt`: for $`E`
+  finite-dimensional over $`\mathbb{C}` ({name}`FiniteDimensional`) and a distinguished polynomial
+  $`P \in (\mathcal{O}_{E, x_0})[X]`, the canonical ring isomorphism
+  $`(\mathcal{O}_{E, x_0})[X] / (P) \simeq_{+*}
+  \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)} / (\operatorname{evalVertical}(x_0, w_0, P))`.
+* {forward}`TauCeti.holomorphicStructureSheaf.weierstrassQuotientEquiv`: the induced ring
+  isomorphism
+  $`(\mathcal{O}_{E, x_0})[X] / (P) \simeq_{+*} \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)} / (f)`
+  for a
+  Weierstrass factorization $`f = \operatorname{evalVertical}(x_0, w_0, P) \cdot u`.
 
 ## Main results
 
-* `TauCeti.holomorphicStructureSheaf.verticalPowerSeries_injective`: vertical Taylor expansion is
-  injective (with no finite-dimensionality assumption on `E`).
-* `TauCeti.holomorphicStructureSheaf.order_map_residue_verticalPowerSeries`: the formal order of
-  the residue-field reduction of `verticalPowerSeries x₀ w₀ g` equals the analytic order of the
-  vertical slice `w ↦ G (x₀, w)` at `w₀`.
-* `TauCeti.holomorphicStructureSheaf.isWeierstrassFactorization_verticalPowerSeries_iff`,
-  `TauCeti.holomorphicStructureSheaf.isWeierstrassDivision_verticalPowerSeries_iff`: alignment of
-  holomorphic germ factorizations and divisions with `PowerSeries.IsWeierstrassFactorization` and
-  `PowerSeries.IsWeierstrassDivision`.
-* `TauCeti.holomorphicStructureSheaf.weierstrassPreparation_unique`,
-  `TauCeti.holomorphicStructureSheaf.weierstrassDivision_unique`: uniqueness of Weierstrass
-  preparation and division in `𝒪_{E × ℂ, (x₀, w₀)}` (without `FiniteDimensional ℂ E`, deduced from
-  maximal-ideal Hausdorffness via `PowerSeries.IsWeierstrassFactorization.elim` and
-  `PowerSeries.IsWeierstrassDivision.elim`).
-* `TauCeti.eventuallyEq_of_weierstrassPreparation`, `TauCeti.eventuallyEq_of_weierstrassDivision`:
-  the same uniqueness for functions on any complex normed space `E : Type*`, stated without stalks:
-  two Weierstrass preparations of a holomorphic function near `(x₀, w₀)` have the same coefficient
-  and unit germs, and two divisions by the same Weierstrass polynomial have the same quotient and
-  remainder germs. They are reduced along complex lines to the `E = ℂ` case of
-  `weierstrassDivision_unique_of_isDistinguishedAt`.
-* `TauCeti.holomorphicStructureSheaf.evalVertical_dvd_iff_of_isDistinguishedAt`: divisibility by a
-  distinguished polynomial `P` in `(𝒪_{E, x₀})[X]` agrees with divisibility by
-  `evalVertical x₀ w₀ P` in `𝒪_{E × ℂ, (x₀, w₀)}`.
-* `TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassPreparation`,
-  `TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassPreparation_of_analyticOrderAt`,
-  `TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassDivision_of_isDistinguishedAt`,
-  `TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassDivision`: existence and uniqueness of
-  Weierstrass preparation and division on finite-dimensional holomorphic stalks.
-* `TauCeti.holomorphicStructureSheaf.flat_quotientMk_comp_stalkPrecomp_fst`,
-  `TauCeti.holomorphicStructureSheaf.finite_quotientMk_comp_stalkPrecomp_fst`: any hypersurface
-  germ whose vertical slice does not vanish identically defines a flat and finite algebra over the
-  base stalk `𝒪_{E, x₀}`.
+* {forward}`TauCeti.holomorphicStructureSheaf.verticalPowerSeries_injective`: vertical Taylor
+  expansion is injective (with no finite-dimensionality assumption on $`E`).
+* {forward}`TauCeti.holomorphicStructureSheaf.order_map_residue_verticalPowerSeries`: the formal
+  order of the residue-field reduction of $`\operatorname{verticalPowerSeries}(x_0, w_0, g)` equals
+  the analytic order of the vertical slice $`w \mapsto G (x_0, w)` at $`w_0`.
+* {forward}`TauCeti.holomorphicStructureSheaf.isWeierstrassFactorization_verticalPowerSeries_iff`,
+  {forward}`TauCeti.holomorphicStructureSheaf.isWeierstrassDivision_verticalPowerSeries_iff`:
+  alignment of holomorphic germ factorizations and divisions with
+  {name}`PowerSeries.IsWeierstrassFactorization` and {name}`PowerSeries.IsWeierstrassDivision`.
+* {forward}`TauCeti.holomorphicStructureSheaf.weierstrassPreparation_unique`,
+  {forward}`TauCeti.holomorphicStructureSheaf.weierstrassDivision_unique`: uniqueness of Weierstrass
+  preparation and division in $`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` (without $`E` being
+  finite-dimensional over $`\mathbb{C}` ({name}`FiniteDimensional`), deduced from maximal-ideal
+  Hausdorffness via {name}`PowerSeries.IsWeierstrassFactorization.elim` and
+  {name}`PowerSeries.IsWeierstrassDivision.elim`).
+* {forward}`TauCeti.eventuallyEq_of_weierstrassPreparation`,
+  {forward}`TauCeti.eventuallyEq_of_weierstrassDivision`: the same uniqueness for functions on any
+  complex normed space $`E` in an arbitrary universe, stated without stalks: two Weierstrass
+  preparations of a holomorphic function near $`(x_0, w_0)` have the same coefficient and unit
+  germs, and two divisions by the same Weierstrass polynomial have the same quotient and remainder
+  germs. They are reduced along complex lines to the $`E = \mathbb{C}` case of
+  {forward (full := TauCeti.holomorphicStructureSheaf.weierstrassDivision_unique_of_isDistinguishedAt)}`weierstrassDivision_unique_of_isDistinguishedAt`.
+* {forward}`TauCeti.holomorphicStructureSheaf.evalVertical_dvd_iff_of_isDistinguishedAt`:
+  divisibility by a distinguished polynomial $`P` in $`(\mathcal{O}_{E, x_0})[X]` agrees with
+  divisibility by $`\operatorname{evalVertical}(x_0, w_0, P)` in
+  $`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}`.
+* {forward}`TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassPreparation`,
+  {forward}`TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassPreparation_of_analyticOrderAt`,
+  {forward}`TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassDivision_of_isDistinguishedAt`,
+  {forward}`TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassDivision`: existence and
+  uniqueness of Weierstrass preparation and division on finite-dimensional holomorphic stalks.
+* {forward}`TauCeti.holomorphicStructureSheaf.flat_quotientMk_comp_stalkPrecomp_fst`,
+  {forward}`TauCeti.holomorphicStructureSheaf.finite_quotientMk_comp_stalkPrecomp_fst`: any
+  hypersurface germ whose vertical slice does not vanish identically defines a flat and finite
+  algebra over the base stalk $`\mathcal{O}_{E, x_0}`.
 
 ## Attribution
 
 The alignment with formal power series and polynomial quotient comparison builds on Jz Pan's
 formalization of formal Weierstrass preparation and division
-(`Mathlib.RingTheory.PowerSeries.WeierstrassPreparation`), in particular its `IsHausdorff`
-uniqueness theorems and `Polynomial.IsDistinguishedAt.algEquivQuotient`.
+({module}`Mathlib.RingTheory.PowerSeries.WeierstrassPreparation`), in particular its
+{name}`IsHausdorff` uniqueness theorems and {name}`Polynomial.IsDistinguishedAt.algEquivQuotient`.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §6.1.
-* H. Grauert, R. Remmert, *Coherent Analytic Sheaves*, Ch. 2, §1.
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Ch. II, §B.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §6.1.
+* H. Grauert, R. Remmert, _Coherent Analytic Sheaves_, Ch. 2, §1.
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Ch. II, §B.
 -/
 
 public noncomputable section
@@ -105,9 +117,10 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-! ### Vertical polynomial evaluation -/
 
-/-- Evaluates a polynomial over `(holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀` as a
-holomorphic germ on `E × ℂ` at `(x₀, w₀)`, pulling coefficients back along `Prod.fst` and
-sending `X` to the centered vertical coordinate germ `p ↦ p.2 - w₀`. -/
+/-- Evaluates a polynomial over {lean}`(holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀` as a
+holomorphic germ on $`E \times \mathbb{C}` at $`(x_0, w_0)`, pulling coefficients back along
+{name}`Prod.fst` and sending {name}`X` to the centered vertical coordinate germ
+$`p \mapsto p_2 - w_0`. -/
 def evalVertical (x₀ : E) (w₀ : ℂ) :
     ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X] →+*
       (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀) :=
@@ -140,7 +153,8 @@ theorem evalVertical_monomial (x₀ : E) (w₀ : ℂ) (n : ℕ)
           (contMDiff_iff_contDiff.2 (contDiff_snd.sub contDiff_const)) (x₀, w₀) ^ n :=
   Polynomial.eval₂_monomial _ _
 
-/-- Evaluating `evalVertical x₀ w₀ P` at `(x₀, w₀)` evaluates the constant term of `P` at `x₀`. -/
+/-- Evaluating {lean}`evalVertical x₀ w₀ P` at $`(x_0, w_0)` evaluates the constant term of
+{lean}`P` at {lean}`x₀`. -/
 @[simp]
 theorem eval_evalVertical (x₀ : E) (w₀ : ℂ)
     (P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]) :
@@ -154,8 +168,10 @@ theorem eval_evalVertical (x₀ : E) (w₀ : ℂ)
     · simp
   exact RingHom.congr_fun heq P
 
-/-- If `C i` represents `c i` near `x₀`, then `(x, w) ↦ ∑ i, C i x * (w - w₀) ^ i` represents
-`evalVertical x₀ w₀ (∑ i, monomial i (c i))` near `(x₀, w₀)`. -/
+/-- If $`C(i)` represents $`c(i)` near {lean}`x₀`, then
+{lean}`fun ((x, w) : E × ℂ) ↦ ∑ i, C i x * (w - w₀) ^ (i : ℕ)` represents
+$`\operatorname{evalVertical}(x_0, w_0, \sum_i \operatorname{monomial}(i, c(i)))` near
+$`(x_0, w_0)`. -/
 theorem toFilterGerm_evalVertical_sum_monomial {x₀ : E} {w₀ : ℂ} {d : ℕ}
     {c : Fin d → (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀}
     {C : Fin d → E → ℂ}
@@ -168,8 +184,9 @@ theorem toFilterGerm_evalVertical_sum_monomial {x₀ : E} {w₀ : ℂ} {d : ℕ}
   exact (map_sum (Germ.coeAddHom (M := ℂ) (𝓝 (x₀, w₀))) _ Finset.univ).symm.trans
     (congrArg _ (funext fun _ ↦ by simp [Function.comp_apply]))
 
-/-- If `C i` represents `c i` near `x₀`, then `(x, w) ↦ (monicOfCoeff (C · x)).eval (w - w₀)`
-represents `evalVertical x₀ w₀ (monicOfCoeff c)` near `(x₀, w₀)`. -/
+/-- If $`C(i)` represents $`c(i)` near {lean}`x₀`, then
+{lean}`fun ((x, w) : E × ℂ) ↦ (TauCeti.Polynomial.monicOfCoeff (C · x)).eval (w - w₀)` represents
+{lean}`evalVertical x₀ w₀ (TauCeti.Polynomial.monicOfCoeff c)` near $`(x_0, w_0)`. -/
 theorem toFilterGerm_evalVertical_monicOfCoeff {x₀ : E} {w₀ : ℂ} {d : ℕ}
     {c : Fin d → (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀}
     {C : Fin d → E → ℂ}
@@ -185,8 +202,9 @@ theorem toFilterGerm_evalVertical_monicOfCoeff {x₀ : E} {w₀ : ℂ} {d : ℕ}
     toFilterGerm_evalVertical_sum_monomial hC, ← Germ.coe_pow, ← Germ.coe_add]
   exact congrArg _ (funext fun _ ↦ (TauCeti.Polynomial.eval_monicOfCoeff _ _).symm)
 
-/-- A monic polynomial `monicOfCoeff c` over `𝒪_{E, x₀}` is distinguished at the maximal ideal if
-and only if all lower coefficient germs `c i` vanish at `x₀`. -/
+/-- A monic polynomial $`\operatorname{monicOfCoeff}(c)` over $`\mathcal{O}_{E, x_0}` is
+distinguished at the maximal ideal if and only if all lower coefficient germs $`c(i)` vanish at
+{lean}`x₀`. -/
 theorem isDistinguishedAt_monicOfCoeff_iff {x₀ : E} {d : ℕ}
     (c : Fin d → (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀) :
     (TauCeti.Polynomial.monicOfCoeff c).IsDistinguishedAt
@@ -235,9 +253,9 @@ private theorem toFilterGerm_verticalCoeffFun {x₀ : E} {w₀ : ℂ}
     exact hball (ball_prod_same x₀ w₀ δ ▸ ⟨hx, hw⟩)
   rw [hslice.iteratedDeriv_eq n]
 
-/-- Expands a holomorphic germ at `(x₀, w₀)` on `E × ℂ` as a formal power series in `w - w₀` over
-the base stalk `(holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀`, sending `g` to
-`∑ n, ((n!)⁻¹ · ∂_w^n g(·, w₀)) X ^ n`. -/
+/-- Expands a holomorphic germ at $`(x_0, w_0)` on $`E \times \mathbb{C}` as a formal power series
+in $`w - w_0` over the base stalk {lean}`(holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀`,
+sending $`g` to $`\sum_n \left((n!)^{-1} \cdot \partial_w^n g(\cdot, w_0)\right) X^n`. -/
 def verticalPowerSeries (x₀ : E) (w₀ : ℂ) :
     (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀) →+*
       ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)⟦X⟧ where
@@ -294,8 +312,9 @@ def verticalPowerSeries (x₀ : E) (w₀ : ℂ) :
     rw [iteratedDeriv_fun_add (h₁.curry_right.contDiffAt.of_le le_top)
       (h₂.curry_right.contDiffAt.of_le le_top), mul_add]
 
-/-- If `G` represents `g` near `(x₀, w₀)`, then `x ↦ (n!)⁻¹ * iteratedDeriv n (G (x, ·)) w₀`
-represents the `n`-th coefficient of `verticalPowerSeries x₀ w₀ g` near `x₀`. -/
+/-- If {lean}`G` represents {lean}`g` near $`(x_0, w_0)`, then
+$`x \mapsto (n!)^{-1} \cdot \operatorname{iteratedDeriv}(n, G(x, \cdot), w_0)` represents the
+{lean}`n`-th coefficient of {lean}`verticalPowerSeries x₀ w₀ g` near {lean}`x₀`. -/
 theorem toFilterGerm_coeff_verticalPowerSeries {x₀ : E} {w₀ : ℂ}
     {g : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {G : E × ℂ → ℂ}
@@ -305,8 +324,8 @@ theorem toFilterGerm_coeff_verticalPowerSeries {x₀ : E} {w₀ : ℂ}
       (fun x : E ↦ (n.factorial : ℂ)⁻¹ * iteratedDeriv n (fun w ↦ G (x, w)) w₀) := by
   simpa [verticalPowerSeries] using toFilterGerm_verticalCoeffFun hgG n
 
-/-- Evaluating the constant coefficient of `verticalPowerSeries x₀ w₀ g` at `x₀` recovers the
-value of `g` at `(x₀, w₀)`. -/
+/-- Evaluating the constant coefficient of {lean}`verticalPowerSeries x₀ w₀ g` at {lean}`x₀`
+recovers the value of {lean}`g` at $`(x_0, w_0)`. -/
 @[simp]
 theorem eval_constantCoeff_verticalPowerSeries (x₀ : E) (w₀ : ℂ)
     (g : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)) :
@@ -318,7 +337,7 @@ theorem eval_constantCoeff_verticalPowerSeries (x₀ : E) (w₀ : ℂ)
     eval_eq_of_toFilterGerm_eq (hG _ le_rfl)]
   simp [iteratedDeriv_zero]
 
-/-- Pulling a base germ back along `Prod.fst` sends it to a constant vertical power series. -/
+/-- Pulling a base germ back along {name}`Prod.fst` sends it to a constant vertical power series. -/
 @[simp]
 theorem verticalPowerSeries_stalkPrecomp_fst (x₀ : E) (w₀ : ℂ)
     (hf : ContMDiff 𝓘(ℂ, E × ℂ) 𝓘(ℂ, E) ω Prod.fst)
@@ -335,7 +354,8 @@ theorem verticalPowerSeries_stalkPrecomp_fst (x₀ : E) (w₀ : ℂ)
   · simp [iteratedDeriv_zero, hA _ le_rfl]
   · simp [iteratedDeriv_const]; rfl
 
-/-- The vertical power series of `evalVertical x₀ w₀ P` is `P` viewed as a power series. -/
+/-- The vertical power series of {lean}`evalVertical x₀ w₀ P` is {lean}`P` viewed as a power series.
+-/
 @[simp]
 theorem verticalPowerSeries_evalVertical (x₀ : E) (w₀ : ℂ)
     (P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]) :
@@ -356,8 +376,8 @@ theorem verticalPowerSeries_evalVertical (x₀ : E) (w₀ : ℂ)
       · simp [iteratedDeriv_succ', deriv_sub_const_fun, deriv_id'', iteratedDeriv_const]; rfl
   exact RingHom.congr_fun heq P
 
-/-- Vertical Taylor expansion at `(x₀, w₀)` is injective (without assuming finite-dimensionality
-of `E`). -/
+/-- Vertical Taylor expansion at $`(x_0, w_0)` is injective (without assuming finite-dimensionality
+of {lean}`E`). -/
 theorem verticalPowerSeries_injective (x₀ : E) (w₀ : ℂ) :
     Injective (verticalPowerSeries x₀ w₀) := by
   rw [injective_iff_map_eq_zero]
@@ -395,7 +415,7 @@ theorem verticalPowerSeries_injective (x₀ : E) (w₀ : ℂ) :
   exact hslice_an.eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (convex_ball w₀ r).isPreconnected (mem_ball_self hr) hslice_ev hw
 
-/-- Polynomial evaluation `evalVertical x₀ w₀` is injective. -/
+/-- Polynomial evaluation {lean}`evalVertical x₀ w₀` is injective. -/
 theorem evalVertical_injective (x₀ : E) (w₀ : ℂ) : Injective (evalVertical x₀ w₀) :=
   fun P Q hPQ ↦ Polynomial.coe_inj.1 <|
     (verticalPowerSeries_evalVertical x₀ w₀ P).symm.trans <|
@@ -409,8 +429,9 @@ theorem isUnit_verticalPowerSeries_iff (x₀ : E) (w₀ : ℂ)
   rw [PowerSeries.isUnit_iff_constantCoeff, isUnit_stalk_iff, isUnit_stalk_iff,
     eval_constantCoeff_verticalPowerSeries]
 
-/-- The formal order of the residue-field reduction of `verticalPowerSeries x₀ w₀ g` equals the
-analytic order of the vertical slice `w ↦ G (x₀, w)` at `w₀` for any representative `G` of `g`. -/
+/-- The formal order of the residue-field reduction of {lean}`verticalPowerSeries x₀ w₀ g` equals
+the analytic order of the vertical slice $`w \mapsto G (x_0, w)` at {lean}`w₀` for any
+representative {lean}`G` of {lean}`g`. -/
 theorem order_map_residue_verticalPowerSeries {x₀ : E} {w₀ : ℂ}
     {g : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {G : E × ℂ → ℂ}
@@ -432,8 +453,8 @@ theorem order_map_residue_verticalPowerSeries {x₀ : E} {w₀ : ℂ}
       or_iff_right (inv_ne_zero (Nat.cast_ne_zero.2 i.factorial_ne_zero))]
   exact ENat.eq_of_forall_natCast_le_iff hle_iff
 
-/-- The residue-field reduction of `verticalPowerSeries x₀ w₀ g` is nonzero if and only if the
-vertical slice `w ↦ G (x₀, w)` has finite analytic order at `w₀`. -/
+/-- The residue-field reduction of {lean}`verticalPowerSeries x₀ w₀ g` is nonzero if and only if the
+vertical slice $`w \mapsto G (x_0, w)` has finite analytic order at {lean}`w₀`. -/
 theorem map_residue_verticalPowerSeries_ne_zero_iff {x₀ : E} {w₀ : ℂ}
     {g : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {G : E × ℂ → ℂ}
@@ -444,11 +465,12 @@ theorem map_residue_verticalPowerSeries_ne_zero_iff {x₀ : E} {w₀ : ℂ}
   rw [← PowerSeries.order_finite_iff_ne_zero, lt_top_iff_ne_top,
     order_map_residue_verticalPowerSeries hgG]
 
-/-! ### Alignment with `PowerSeries` and uniqueness -/
+/-! ### Alignment with {name}`PowerSeries` and uniqueness -/
 
-/-- A holomorphic germ factorization `g = evalVertical x₀ w₀ P * u` is a Weierstrass factorization
-in the formal power series sense if and only if `P` is distinguished at the maximal ideal of
-`𝒪_{E, x₀}` and `u` is a unit of `𝒪_{E × ℂ, (x₀, w₀)}`. -/
+/-- A holomorphic germ factorization {lean}`g = evalVertical x₀ w₀ P * u` is a Weierstrass
+factorization in the formal power series sense if and only if {lean}`P` is distinguished at the
+maximal ideal of $`\mathcal{O}_{E, x_0}` and {lean}`u` is a unit of
+$`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}`. -/
 theorem isWeierstrassFactorization_verticalPowerSeries_iff {x₀ : E} {w₀ : ℂ}
     {g u : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]} :
@@ -460,9 +482,9 @@ theorem isWeierstrassFactorization_verticalPowerSeries_iff {x₀ : E} {w₀ : �
     isUnit_verticalPowerSeries_iff, ← verticalPowerSeries_evalVertical x₀ w₀ P, ← map_mul,
     (verticalPowerSeries_injective x₀ w₀).eq_iff]
 
-/-- A holomorphic germ division `g = f * q + evalVertical x₀ w₀ r` is a Weierstrass division in the
-formal power series sense if and only if `r` has degree strictly less than the residue-field order
-of `verticalPowerSeries x₀ w₀ f`. -/
+/-- A holomorphic germ division {lean}`g = f * q + evalVertical x₀ w₀ r` is a Weierstrass division
+in the formal power series sense if and only if {lean}`r` has degree strictly less than the
+residue-field order of {lean}`verticalPowerSeries x₀ w₀ f`. -/
 theorem isWeierstrassDivision_verticalPowerSeries_iff {x₀ : E} {w₀ : ℂ}
     {f g q : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {r : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]} :
@@ -477,8 +499,8 @@ theorem isWeierstrassDivision_verticalPowerSeries_iff {x₀ : E} {w₀ : ℂ}
     (verticalPowerSeries_injective x₀ w₀).eq_iff]
   rfl
 
-/-- **Uniqueness of Weierstrass preparation in holomorphic stalks** (without assuming
-finite-dimensionality of `E`). -/
+/-- *Uniqueness of Weierstrass preparation in holomorphic stalks* (without assuming
+finite-dimensionality of {lean}`E`). -/
 theorem weierstrassPreparation_unique {x₀ : E} {w₀ : ℂ}
     {g u u' : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {P P' : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
@@ -494,8 +516,8 @@ theorem weierstrassPreparation_unique {x₀ : E} {w₀ : ℂ}
   obtain ⟨hPP', huu'⟩ := H₁.elim H₂
   exact ⟨hPP', verticalPowerSeries_injective x₀ w₀ huu'⟩
 
-/-- **Uniqueness of Weierstrass division in holomorphic stalks** (without assuming
-finite-dimensionality of `E`). -/
+/-- *Uniqueness of Weierstrass division in holomorphic stalks* (without assuming
+finite-dimensionality of {lean}`E`). -/
 theorem weierstrassDivision_unique {x₀ : E} {w₀ : ℂ}
     {f g q q' : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {r r' : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
@@ -513,8 +535,9 @@ theorem weierstrassDivision_unique {x₀ : E} {w₀ : ℂ}
   obtain ⟨hqq', hrr'⟩ := H₁.elim hf H₂
   exact ⟨verticalPowerSeries_injective x₀ w₀ hqq', hrr'⟩
 
-/-- For a distinguished polynomial `P` over `𝒪_{E, x₀}`, the residue-field reduction of
-`verticalPowerSeries x₀ w₀ (evalVertical x₀ w₀ P)` has formal order `P.natDegree`. -/
+/-- For a distinguished polynomial {lean}`P` over $`\mathcal{O}_{E, x_0}`, the residue-field
+reduction of {lean}`verticalPowerSeries x₀ w₀ (evalVertical x₀ w₀ P)` has formal order
+{lean}`P.natDegree`. -/
 theorem order_map_residue_verticalPowerSeries_evalVertical_of_isDistinguishedAt {x₀ : E} {w₀ : ℂ}
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     (hP : P.IsDistinguishedAt
@@ -527,8 +550,8 @@ theorem order_map_residue_verticalPowerSeries_evalVertical_of_isDistinguishedAt 
     rw [verticalPowerSeries_evalVertical, mul_one]
   exact (hP.coe_natDegree_eq_order_map _ 1 (by simp) h1.eq_mul).symm
 
-/-- For a distinguished polynomial `P` over `𝒪_{E, x₀}`, the residue-field reduction of
-`verticalPowerSeries x₀ w₀ (evalVertical x₀ w₀ P)` is nonzero. -/
+/-- For a distinguished polynomial {lean}`P` over $`\mathcal{O}_{E, x_0}`, the residue-field
+reduction of {lean}`verticalPowerSeries x₀ w₀ (evalVertical x₀ w₀ P)` is nonzero. -/
 theorem map_residue_verticalPowerSeries_evalVertical_ne_zero_of_isDistinguishedAt {x₀ : E} {w₀ : ℂ}
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     (hP : P.IsDistinguishedAt
@@ -539,8 +562,8 @@ theorem map_residue_verticalPowerSeries_evalVertical_ne_zero_of_isDistinguishedA
     ⟨hP, isUnit_one, by rw [verticalPowerSeries_evalVertical, mul_one]⟩
   exact h1.map_ne_zero
 
-/-- Uniqueness of Weierstrass division by `evalVertical x₀ w₀ P` for a distinguished polynomial
-`P` (without assuming finite-dimensionality of `E`). -/
+/-- Uniqueness of Weierstrass division by {lean}`evalVertical x₀ w₀ P` for a distinguished
+polynomial {lean}`P` (without assuming finite-dimensionality of {lean}`E`). -/
 theorem weierstrassDivision_unique_of_isDistinguishedAt {x₀ : E} {w₀ : ℂ}
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     (hP : P.IsDistinguishedAt
@@ -558,9 +581,10 @@ theorem weierstrassDivision_unique_of_isDistinguishedAt {x₀ : E} {w₀ : ℂ}
     (map_residue_verticalPowerSeries_evalVertical_ne_zero_of_isDistinguishedAt hP)
     (by rwa [hord]) hg (by rwa [hord]) hg'
 
-/-- A distinguished polynomial `P` over `𝒪_{E, x₀}` divides a polynomial `Q` in `(𝒪_{E, x₀})[X]`
-if and only if `evalVertical x₀ w₀ P` divides `evalVertical x₀ w₀ Q` in `𝒪_{E × ℂ, (x₀, w₀)}`
-(without assuming finite-dimensionality of `E`). -/
+/-- A distinguished polynomial {lean}`P` over $`\mathcal{O}_{E, x_0}` divides a polynomial {lean}`Q`
+in $`(\mathcal{O}_{E, x_0})[X]` if and only if {lean}`evalVertical x₀ w₀ P` divides
+{lean}`evalVertical x₀ w₀ Q` in $`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` (without assuming
+finite-dimensionality of {lean}`E`). -/
 theorem evalVertical_dvd_iff_of_isDistinguishedAt {x₀ : E} {w₀ : ℂ}
     {P Q : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     (hP : P.IsDistinguishedAt
@@ -580,10 +604,12 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℂ E]
 
-/-- **Weierstrass preparation in holomorphic stalks (explicit degree form).** When a representative
-`F` of `f` has vertical slice `w ↦ F (x₀, w)` of analytic order `d` at `w₀`, there exist unique
-coefficient germs `c : Fin d → 𝒪_{E, x₀}` vanishing at `x₀` and unit germ `u ∈ 𝒪_{E × ℂ, (x₀, w₀)}`
-such that `f = evalVertical x₀ w₀ (monicOfCoeff c) * u`. -/
+/-- *Weierstrass preparation in holomorphic stalks (explicit degree form).* When a representative
+{lean}`F` of {lean}`f` has vertical slice $`w \mapsto F (x_0, w)` of analytic order {lean}`d` at
+{lean}`w₀`, there exist unique coefficient germs
+$`c : \operatorname{Fin}(d) \to \mathcal{O}_{E, x_0}` vanishing at {lean}`x₀` and unit germ
+$`u \in \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` such that
+$`f = \operatorname{evalVertical}(x_0, w_0, \operatorname{monicOfCoeff}(c)) \cdot u`. -/
 theorem existsUnique_weierstrassPreparation_of_analyticOrderAt {x₀ : E} {w₀ : ℂ} {d : ℕ}
     {f : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {F : E × ℂ → ℂ}
@@ -617,10 +643,11 @@ theorem existsUnique_weierstrassPreparation_of_analyticOrderAt {x₀ : E} {w₀ 
     ((isDistinguishedAt_monicOfCoeff_iff c).2 hc_eval) hu_unit hf_eq
   exact Prod.ext ((TauCeti.Polynomial.monicOfCoeff_inj c' c).1 hP) hu
 
-/-- **Weierstrass preparation theorem in holomorphic stalks.** Every holomorphic germ `f` at
-`(x₀, w₀)` whose vertical power series has nonzero image in `(𝒪_{E, x₀} ⧸ 𝔪_{x₀})⟦X⟧` admits a
-unique factorization `f = evalVertical x₀ w₀ P * u` into a distinguished polynomial `P` over
-`𝒪_{E, x₀}` and a unit germ `u` at `(x₀, w₀)`. -/
+/-- *Weierstrass preparation theorem in holomorphic stalks.* Every holomorphic germ {lean}`f` at
+$`(x_0, w_0)` whose vertical power series has nonzero image in
+$`(\mathcal{O}_{E, x_0} / \mathfrak{m}_{x_0})[\![X]\!]` admits a unique factorization
+$`f = \operatorname{evalVertical}(x_0, w_0, P) \cdot u` into a distinguished polynomial $`P` over
+$`\mathcal{O}_{E, x_0}` and a unit germ $`u` at $`(x_0, w_0)`. -/
 theorem existsUnique_weierstrassPreparation {x₀ : E} {w₀ : ℂ}
     {f : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     (hf : (verticalPowerSeries x₀ w₀ f).map
@@ -642,10 +669,12 @@ theorem existsUnique_weierstrassPreparation {x₀ : E} {w₀ : ℂ}
     ((isDistinguishedAt_monicOfCoeff_iff c).2 hc0) hu hfac
   exact Prod.ext hPP' huu'
 
-/-- **Weierstrass division by a distinguished polynomial in holomorphic stalks.** Given a
-distinguished polynomial `P` over `𝒪_{E, x₀}` and any germ `g` at `(x₀, w₀)`, there exist unique
-`q ∈ 𝒪_{E × ℂ, (x₀, w₀)}` and `r ∈ (𝒪_{E, x₀})[X]` of degree `< P.natDegree` such that
-`g = evalVertical x₀ w₀ P * q + evalVertical x₀ w₀ r`. -/
+/-- *Weierstrass division by a distinguished polynomial in holomorphic stalks.* Given a
+distinguished polynomial {lean}`P` over $`\mathcal{O}_{E, x_0}` and any germ {lean}`g` at
+$`(x_0, w_0)`, there exist unique $`q \in \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` and
+$`r \in (\mathcal{O}_{E, x_0})[X]` of degree less than {lean}`P.natDegree` such that
+$`g = \operatorname{evalVertical}(x_0, w_0, P) \cdot q + \operatorname{evalVertical}(x_0, w_0, r)`.
+-/
 theorem existsUnique_weierstrassDivision_of_isDistinguishedAt {x₀ : E} {w₀ : ℂ}
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     (hP : P.IsDistinguishedAt
@@ -685,10 +714,11 @@ theorem existsUnique_weierstrassDivision_of_isDistinguishedAt {x₀ : E} {w₀ :
     hr_deg hg_eq
   exact Prod.ext hqq' hrr'
 
-/-- **Weierstrass division theorem in holomorphic stalks.** Given germs `f` and `g` at `(x₀, w₀)`
-such that the vertical power series of `f` has nonzero image in `(𝒪_{E, x₀} ⧸ 𝔪_{x₀})⟦X⟧`, there
-exist unique `q ∈ 𝒪_{E × ℂ, (x₀, w₀)}` and `r ∈ (𝒪_{E, x₀})[X]` forming a Weierstrass division of
-`g` by `f`. -/
+/-- *Weierstrass division theorem in holomorphic stalks.* Given germs {lean}`f` and {lean}`g` at
+$`(x_0, w_0)` such that the vertical power series of {lean}`f` has nonzero image in
+$`(\mathcal{O}_{E, x_0} / \mathfrak{m}_{x_0})[\![X]\!]`, there exist unique
+$`q \in \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` and $`r \in (\mathcal{O}_{E, x_0})[X]`
+forming a Weierstrass division of {lean}`g` by {lean}`f`. -/
 theorem existsUnique_weierstrassDivision {x₀ : E} {w₀ : ℂ}
     {f : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     (hf : (verticalPowerSeries x₀ w₀ f).map
@@ -716,8 +746,10 @@ theorem existsUnique_weierstrassDivision {x₀ : E} {w₀ : ℂ}
 
 /-! ### Polynomial quotient isomorphism, flatness, and finiteness -/
 
-/-- For a distinguished polynomial `P` over `𝒪_{E, x₀}`, evaluating polynomials vertically induces
-a canonical ring isomorphism `(𝒪_{E, x₀})[X] ⧸ (P) ≃+* 𝒪_{E × ℂ, (x₀, w₀)} ⧸ (evalVertical P)`. -/
+/-- For a distinguished polynomial {lean}`P` over $`\mathcal{O}_{E, x_0}`, evaluating polynomials
+vertically induces a canonical ring isomorphism
+$`(\mathcal{O}_{E, x_0})[X] / (P) \simeq_{+*} \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)} / (\operatorname{evalVertical}(P))`.
+-/
 def quotientEquivOfIsDistinguishedAt (x₀ : E) (w₀ : ℂ)
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     (hP : P.IsDistinguishedAt
@@ -752,8 +784,9 @@ theorem quotientEquivOfIsDistinguishedAt_mk (x₀ : E) (w₀ : ℂ)
       Ideal.Quotient.mk _ (evalVertical x₀ w₀ Q) :=
   (rfl)
 
-/-- If `g = evalVertical x₀ w₀ P * q + evalVertical x₀ w₀ r`, then the inverse of
-`quotientEquivOfIsDistinguishedAt` maps the residue class of `g` to the residue class of `r`. -/
+/-- If {lean}`g = evalVertical x₀ w₀ P * q + evalVertical x₀ w₀ r`, then the inverse of
+{name}`quotientEquivOfIsDistinguishedAt` maps the residue class of {lean}`g` to the residue class of
+{lean}`r`. -/
 theorem quotientEquivOfIsDistinguishedAt_symm_mk_of_eq {x₀ : E} {w₀ : ℂ}
     {P r : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     (hP : P.IsDistinguishedAt
@@ -766,8 +799,9 @@ theorem quotientEquivOfIsDistinguishedAt_symm_mk_of_eq {x₀ : E} {w₀ : ℂ}
     rw [RingEquiv.apply_symm_apply, quotientEquivOfIsDistinguishedAt_mk, hg, map_add,
       Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton.2 ⟨q, rfl⟩), zero_add]
 
-/-- Composing `quotientEquivOfIsDistinguishedAt` with the canonical `𝒪_{E, x₀}`-algebra map into
-`(𝒪_{E, x₀})[X] ⧸ (P)` recovers pullback along `Prod.fst` followed by the quotient map. -/
+/-- Composing {name}`quotientEquivOfIsDistinguishedAt` with the canonical
+$`\mathcal{O}_{E, x_0}`-algebra map into $`(\mathcal{O}_{E, x_0})[X] / (P)` recovers pullback along
+{name}`Prod.fst` followed by the quotient map. -/
 theorem quotientEquivOfIsDistinguishedAt_comp_algebraMap {x₀ : E} {w₀ : ℂ}
     (hπ : ContMDiff 𝓘(ℂ, E × ℂ) 𝓘(ℂ, E) ω Prod.fst)
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
@@ -783,9 +817,10 @@ theorem quotientEquivOfIsDistinguishedAt_comp_algebraMap {x₀ : E} {w₀ : ℂ}
     Polynomial.algebraMap_eq, quotientEquivOfIsDistinguishedAt_mk, evalVertical_C,
     RingHom.comp_apply]
 
-/-- For a Weierstrass factorization `f = evalVertical x₀ w₀ P * u`, evaluating polynomials
+/-- For a Weierstrass factorization {lean}`f = evalVertical x₀ w₀ P * u`, evaluating polynomials
 vertically induces a canonical ring isomorphism
-`(𝒪_{E, x₀})[X] ⧸ (P) ≃+* 𝒪_{E × ℂ, (x₀, w₀)} ⧸ (f)`. -/
+$`(\mathcal{O}_{E, x_0})[X] / (P) \simeq_{+*} \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)} / (f)`.
+-/
 def weierstrassQuotientEquiv {x₀ : E} {w₀ : ℂ}
     {f u : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
@@ -810,9 +845,9 @@ theorem weierstrassQuotientEquiv_mk {x₀ : E} {w₀ : ℂ}
       Ideal.Quotient.mk _ (evalVertical x₀ w₀ Q) :=
   (rfl)
 
-/-- If `f = evalVertical x₀ w₀ P * u` is a Weierstrass factorization and
-`g = f * q + evalVertical x₀ w₀ r`, then the inverse of `weierstrassQuotientEquiv` maps the residue
-class of `g` to the residue class of `r`. -/
+/-- If {lean}`f = evalVertical x₀ w₀ P * u` is a Weierstrass factorization and
+{lean}`g = f * q + evalVertical x₀ w₀ r`, then the inverse of {name}`weierstrassQuotientEquiv` maps
+the residue class of {lean}`g` to the residue class of {lean}`r`. -/
 theorem weierstrassQuotientEquiv_symm_mk_of_eq {x₀ : E} {w₀ : ℂ}
     {f u g q : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     {P r : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
@@ -826,9 +861,9 @@ theorem weierstrassQuotientEquiv_symm_mk_of_eq {x₀ : E} {w₀ : ℂ}
     rw [RingEquiv.apply_symm_apply, weierstrassQuotientEquiv_mk, hg, map_add,
       Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton.2 ⟨q, rfl⟩), zero_add]
 
-/-- Composing `weierstrassQuotientEquiv` with the canonical `𝒪_{E, x₀}`-algebra map into
-`(𝒪_{E, x₀})[X] ⧸ (P)` recovers pullback along `Prod.fst` followed by the quotient map modulo
-`f`. -/
+/-- Composing {name}`weierstrassQuotientEquiv` with the canonical $`\mathcal{O}_{E, x_0}`-algebra
+map into $`(\mathcal{O}_{E, x_0})[X] / (P)` recovers pullback along {name}`Prod.fst` followed by the
+quotient map modulo {lean}`f`. -/
 theorem weierstrassQuotientEquiv_comp_algebraMap {x₀ : E} {w₀ : ℂ}
     (hπ : ContMDiff 𝓘(ℂ, E × ℂ) 𝓘(ℂ, E) ω Prod.fst)
     {f u : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
@@ -845,8 +880,9 @@ theorem weierstrassQuotientEquiv_comp_algebraMap {x₀ : E} {w₀ : ℂ}
   rw [RingHom.comp_apply, RingHom.coe_coe, ← Ideal.Quotient.mk_algebraMap,
     Polynomial.algebraMap_eq, weierstrassQuotientEquiv_mk, evalVertical_C, RingHom.comp_apply]
 
-/-- Pullback along `Prod.fst` makes the local quotient `𝒪_{E × ℂ, (x₀, w₀)} ⧸ (evalVertical P)`
-flat over the base stalk `𝒪_{E, x₀}` for every distinguished polynomial `P`. -/
+/-- Pullback along {name}`Prod.fst` makes the local quotient
+$`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)} / (\operatorname{evalVertical}(P))` flat over the
+base stalk $`\mathcal{O}_{E, x_0}` for every distinguished polynomial {lean}`P`. -/
 theorem flat_quotientMk_comp_stalkPrecomp_fst_of_isDistinguishedAt {x₀ : E} {w₀ : ℂ}
     (hπ : ContMDiff 𝓘(ℂ, E × ℂ) 𝓘(ℂ, E) ω Prod.fst)
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
@@ -861,8 +897,9 @@ theorem flat_quotientMk_comp_stalkPrecomp_fst_of_isDistinguishedAt {x₀ : E} {w
   exact (RingHom.flat_algebraMap_iff.2 inferInstance).comp
     (RingHom.Flat.of_bijective (quotientEquivOfIsDistinguishedAt x₀ w₀ hP).bijective)
 
-/-- Pullback along `Prod.fst` makes the local quotient `𝒪_{E × ℂ, (x₀, w₀)} ⧸ (evalVertical P)`
-finite over the base stalk `𝒪_{E, x₀}` for every distinguished polynomial `P`. -/
+/-- Pullback along {name}`Prod.fst` makes the local quotient
+$`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)} / (\operatorname{evalVertical}(P))` finite over the
+base stalk $`\mathcal{O}_{E, x_0}` for every distinguished polynomial {lean}`P`. -/
 theorem finite_quotientMk_comp_stalkPrecomp_fst_of_isDistinguishedAt {x₀ : E} {w₀ : ℂ}
     (hπ : ContMDiff 𝓘(ℂ, E × ℂ) 𝓘(ℂ, E) ω Prod.fst)
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
@@ -878,10 +915,11 @@ theorem finite_quotientMk_comp_stalkPrecomp_fst_of_isDistinguishedAt {x₀ : E} 
     (RingHom.Finite.of_surjective _ (quotientEquivOfIsDistinguishedAt x₀ w₀ hP).surjective)
     (RingHom.finite_algebraMap.2 inferInstance)
 
-/-- **Local hypersurface flatness via Weierstrass preparation.** If `f ∈ 𝒪_{E × ℂ, (x₀, w₀)}` has
-vertical power series with nonzero residue-field reduction (equivalently, its vertical slice at `x₀`
-does not vanish identically near `w₀`), then `𝒪_{E × ℂ, (x₀, w₀)} ⧸ (f)` is flat over the base stalk
-`𝒪_{E, x₀}` via pullback along `Prod.fst`. -/
+/-- *Local hypersurface flatness via Weierstrass preparation.* If
+$`f \in \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` has vertical power series with nonzero
+residue-field reduction (equivalently, its vertical slice at {lean}`x₀` does not vanish identically
+near {lean}`w₀`), then $`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)} / (f)` is flat over the base
+stalk $`\mathcal{O}_{E, x_0}` via pullback along {name}`Prod.fst`. -/
 theorem flat_quotientMk_comp_stalkPrecomp_fst {x₀ : E} {w₀ : ℂ}
     (hπ : ContMDiff 𝓘(ℂ, E × ℂ) 𝓘(ℂ, E) ω Prod.fst)
     {f : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
@@ -894,9 +932,10 @@ theorem flat_quotientMk_comp_stalkPrecomp_fst {x₀ : E} {w₀ : ℂ}
     rw [hf_eq, Ideal.span_singleton_mul_right_unit hu]
   exact hspan ▸ flat_quotientMk_comp_stalkPrecomp_fst_of_isDistinguishedAt hπ hP
 
-/-- **Local hypersurface finiteness via Weierstrass preparation.** If `f ∈ 𝒪_{E × ℂ, (x₀, w₀)}` has
-vertical power series with nonzero residue-field reduction, then `𝒪_{E × ℂ, (x₀, w₀)} ⧸ (f)` is a
-finite algebra over the base stalk `𝒪_{E, x₀}` via pullback along `Prod.fst`. -/
+/-- *Local hypersurface finiteness via Weierstrass preparation.* If
+$`f \in \mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` has vertical power series with nonzero
+residue-field reduction, then $`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)} / (f)` is a finite
+algebra over the base stalk $`\mathcal{O}_{E, x_0}` via pullback along {name}`Prod.fst`. -/
 theorem finite_quotientMk_comp_stalkPrecomp_fst {x₀ : E} {w₀ : ℂ}
     (hπ : ContMDiff 𝓘(ℂ, E × ℂ) 𝓘(ℂ, E) ω Prod.fst)
     {f : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
@@ -929,8 +968,9 @@ private theorem isDistinguishedAt_monicOfCoeff_of_toFilterGerm_eq {E : Type}
   (isDistinguishedAt_monicOfCoeff_iff s).2 fun i ↦
     (eval_eq_of_toFilterGerm_eq (hs i)).trans (hc0 i)
 
-/-- Stalk-level specialization of `eventuallyEq_of_weierstrassDivision` on `ℂ × ℂ`, used as the
-1-dimensional base case for universe-polymorphic spaces `E : Type*`. -/
+/-- Stalk-level specialization of {forward}`eventuallyEq_of_weierstrassDivision` on
+$`\mathbb{C} \times \mathbb{C}`, used as the 1-dimensional base case for universe-polymorphic spaces
+$`E` in an arbitrary universe. -/
 private theorem eventuallyEq_of_weierstrassDivision_complex {x₀ w₀ : ℂ} {d : ℕ}
     {c : Fin d → ℂ → ℂ} {q q' : ℂ × ℂ → ℂ} {r r' : Fin d → ℂ → ℂ}
     (hc : ∀ i, AnalyticAt ℂ (c i) x₀) (hc0 : ∀ i, c i x₀ = 0)
@@ -974,11 +1014,12 @@ private theorem eventuallyEq_of_weierstrassDivision_complex {x₀ w₀ : ℂ} {d
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Uniqueness of the local Weierstrass division of a holomorphic function.** Two divisions
-`P_c (w - w₀) * q + ∑ i, r i x * (w - w₀) ^ i = P_c (w - w₀) * q' + ∑ i, r' i x * (w - w₀) ^ i`
-near `(x₀, w₀)` by the Weierstrass polynomial `P_c = TauCeti.Polynomial.monicOfCoeff c`, with
-coefficients `c i x` vanishing at `x₀`, have the same quotient germ at `(x₀, w₀)` and the same
-remainder coefficient germs at `x₀`. -/
+/-- *Uniqueness of the local Weierstrass division of a holomorphic function.* Two divisions
+$`P_c(w - w_0) \cdot q + \sum_i r(i, x) (w - w_0)^i = P_c(w - w_0) \cdot q' + \sum_i r'(i, x) (w - w_0)^i`
+near $`(x_0, w_0)` by the Weierstrass polynomial $`P_c` (that is,
+{lean}`TauCeti.Polynomial.monicOfCoeff c`), with coefficients $`c(i, x)` vanishing at {lean}`x₀`,
+have the same quotient germ at $`(x_0, w_0)` and the same remainder coefficient germs at {lean}`x₀`.
+-/
 theorem eventuallyEq_of_weierstrassDivision {x₀ : E} {w₀ : ℂ} {d : ℕ} {c : Fin d → E → ℂ}
     {q q' : E × ℂ → ℂ} {r r' : Fin d → E → ℂ}
     (hc : ∀ i, AnalyticAt ℂ (c i) x₀) (hc0 : ∀ i, c i x₀ = 0)
@@ -1019,11 +1060,11 @@ theorem eventuallyEq_of_weierstrassDivision {x₀ : E} {w₀ : ℂ} {d : ℕ} {c
         ((hline v).2 i).mono fun s hs ↦ by simpa [Pi.sub_apply] using sub_eq_zero.2 hs
     exact hsub.mono fun x hx ↦ sub_eq_zero.1 hx
 
-/-- **Uniqueness of the local Weierstrass preparation of a holomorphic function.** If two
-factorizations `P_c (w - w₀) * u = P_{c'} (w - w₀) * u'` of the same degree `d` agree near
-`(x₀, w₀)`, where `P_c = TauCeti.Polynomial.monicOfCoeff c` has lower coefficients vanishing at
-`x₀` and `u'` does not vanish at `(x₀, w₀)`, then they have the same coefficient germs at `x₀` and
-the same unit germ at `(x₀, w₀)`. -/
+/-- *Uniqueness of the local Weierstrass preparation of a holomorphic function.* If two
+factorizations $`P_c(w - w_0) \cdot u = P_{c'}(w - w_0) \cdot u'` of the same degree {lean}`d` agree
+near $`(x_0, w_0)`, where $`P_c` (that is, {lean}`TauCeti.Polynomial.monicOfCoeff c`) has lower
+coefficients vanishing at {lean}`x₀` and {lean}`u'` does not vanish at $`(x_0, w_0)`, then they have
+the same coefficient germs at {lean}`x₀` and the same unit germ at $`(x_0, w_0)`. -/
 theorem eventuallyEq_of_weierstrassPreparation {x₀ : E} {w₀ : ℂ} {d : ℕ}
     {c c' : Fin d → E → ℂ} {u u' : E × ℂ → ℂ}
     (hc : ∀ i, AnalyticAt ℂ (c i) x₀) (hc0 : ∀ i, c i x₀ = 0)

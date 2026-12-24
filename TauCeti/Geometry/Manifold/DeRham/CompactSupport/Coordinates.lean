@@ -12,22 +12,27 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.MeasureTheory.Integral.ComapSubtype
 import Mathlib.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate pairings of forms on open subsets of a Euclidean space
 
-Let `b` be an orthonormal basis of a finite-dimensional real inner product space `V` and `U` an
-open subset of `V`. In the coordinates `OrthonormalBasis.alternatingFormCoeffs` of `b`, a smooth
-`k`-form `β` on `V` pairs with a family `Θ : V → Finset ι → ℝ` of coordinate vectors to the
-function `x ↦ ∑ s, Θ x s * b.alternatingFormCoeffs k (β x) s`. This file compares the integral of
-this pairing over `V` with the integral over `U` of the pairing of the restriction of `β` to `U`.
+Let $`b` be an orthonormal basis of a finite-dimensional real inner product space $`V` and $`U` an
+open subset of $`V`. In the coordinates {name}`OrthonormalBasis.alternatingFormCoeffs` of $`b`, a
+smooth $`k`-form $`\beta` on $`V` pairs with a family
+$`\Theta : V \to \operatorname{Finset}(\iota) \to \mathbb{R}` of coordinate vectors to the function
+$`x \mapsto \sum_s \Theta(x, s) \cdot \operatorname{alternatingFormCoeffs}_b(k, \beta(x), s)`. This
+file compares the integral of this pairing over $`V` with the integral over $`U` of the pairing of
+the restriction of $`\beta` to $`U`.
 
 ## Main results
 
-* `OrthonormalBasis.integral_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal`: for `β`
-  supported in `U`, the pairing integrates to the same value over `U` and over `V`.
-* `OrthonormalBasis.integrable_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal`: for a
-  compactly supported `β` and a continuous `Θ`, the pairing on `U` is integrable.
+* {forward}`OrthonormalBasis.integral_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal`: for
+  $`\beta` supported in $`U`, the pairing integrates to the same value over $`U` and over $`V`.
+* {forward}`OrthonormalBasis.integrable_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal`:
+  for a compactly supported $`\beta` and a continuous $`\Theta`, the pairing on $`U` is integrable.
 -/
 
 public section
@@ -45,10 +50,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V] {μ : Measure V}
   {k : ℕ} {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **The pairing of a form with a coordinate family on an open subset.** For a smooth form `β`
-on `V` supported in an open subset `U`, the integral over `U` of the pairing of the restriction of
-`β` to `U` with a family `Θ`, in the coordinates of an orthonormal basis `b`, is the integral over
-`V` of the pairing of `β` with `Θ`. -/
+/-- *The pairing of a form with a coordinate family on an open subset.* For a smooth form {lean}`β`
+on {lean}`V` supported in an open subset {lean}`U`, the integral over {lean}`U` of the pairing of
+the restriction of {lean}`β` to {lean}`U` with a family {lean}`Θ`, in the coordinates of an
+orthonormal basis {lean}`b`, is the integral over {lean}`V` of the pairing of {lean}`β` with
+{lean}`Θ`. -/
 theorem integral_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal
     (b : OrthonormalBasis ι ℝ V) {U : Opens V} (Θ : V → Finset ι → ℝ)
     {β : SmoothForm 𝓘(ℝ, V) V ℝ k} (hβU : _root_.tsupport (α := V [⋀^Fin k]→L[ℝ] ℝ) β.val ⊆ U) :
@@ -66,9 +72,9 @@ theorem integral_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal
     exact LinearMap.map_zero _
   simp [h0]
 
-/-- For a compactly supported smooth form `β` on `V` and a continuous family `Θ`, the pairing on an
-open subset `U` of the restriction of `β` to `U` with `Θ`, in the coordinates of an orthonormal
-basis `b`, is integrable. -/
+/-- For a compactly supported smooth form {lean}`β` on {lean}`V` and a continuous family {lean}`Θ`,
+the pairing on an open subset {lean}`U` of the restriction of {lean}`β` to {lean}`U` with {lean}`Θ`,
+in the coordinates of an orthonormal basis {lean}`b`, is integrable. -/
 theorem integrable_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal
     [IsFiniteMeasureOnCompacts μ] (b : OrthonormalBasis ι ℝ V) {U : Opens V}
     {Θ : V → Finset ι → ℝ} (hΘ : Continuous Θ) {β : SmoothForm 𝓘(ℝ, V) V ℝ k}

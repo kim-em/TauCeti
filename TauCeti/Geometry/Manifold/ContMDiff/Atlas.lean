@@ -14,66 +14,76 @@ public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 public import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts of the model vector space read through a preferred chart
 
-On a manifold with a boundaryless model `I`, the extended chart at a point identifies a
-neighbourhood of that point with an open subset of the model vector space `E`. A chart `c` of the
-`C^n` maximal atlas of `E` itself can therefore be read through it: the composite
-`I.symm ∘ c ∘ extChartAt I x` is a chart of the manifold, and it lies in the `C^n` maximal atlas.
-This carries normal forms found in the model vector space, such as those produced by an inverse
-function theorem in coordinates, back to the manifold.
+On a manifold with a boundaryless model $`I`, the extended chart at a point identifies a
+neighbourhood of that point with an open subset of the model vector space $`E`. A chart $`c` of the
+$`C^n` maximal atlas of $`E` itself can therefore be read through it: the composite
+$`I^{-1} \circ c \circ \operatorname{extChartAt}(I, x)` is a chart of the manifold, and it lies in
+the $`C^n` maximal atlas. This carries normal forms found in the model vector space, such as those
+produced by an inverse function theorem in coordinates, back to the manifold.
 
-A chart `φ` of the maximal atlas of a manifold modelled on `E`, times the identity of a normed
-space `F`, is smooth on its source as a map `M × F → E × F`, and so is its inverse on its target;
-here `E × F` carries the model `𝓘(𝕜, E × F)` of the vector space rather than the product model.
+A chart $`\varphi` of the maximal atlas of a manifold modelled on $`E`, times the identity of a
+normed space $`F`, is smooth on its source as a map $`M \times F \to E \times F`, and so is its
+inverse on its target; here $`E \times F` carries the model $`\mathcal{I}(\mathbb{k}, E \times F)`
+of the vector space rather than the product model.
 
-Similarly, a maximal-atlas chart `c` transported to another normed space `F` by a homeomorphism
-`Ψ : E ≃ₜ F` via `OpenPartialHomeomorph.extendTrans` is `C^n` on its source when `Ψ` is `C^n` on
-the target of `c.extend I`, and its inverse is `C^n` on the target of `c.extendTrans I Ψ` when
-`Ψ.symm` is `C^n` on that target.
+Similarly, a maximal-atlas chart $`c` transported to another normed space $`F` by a homeomorphism
+$`\Psi : E \simeq_{t} F` via {name}`OpenPartialHomeomorph.extendTrans` is $`C^n` on its source when
+$`\Psi` is $`C^n` on the target of the chart $`c` extended along $`I`
+({name}`OpenPartialHomeomorph.extend`), and its inverse is $`C^n` on the target of the
+chart $`c` extended along $`I` and transported by $`\Psi`
+({name}`OpenPartialHomeomorph.extendTrans`) when $`\Psi^{-1}` is $`C^n` on that target.
 
 ## Main results
 
-* `TauCeti.conj_mem_maximalAtlas`, `TauCeti.conj_chartAt_mem_maximalAtlas`: a chart of the model
-  vector space, read through a chart of the manifold's maximal atlas (or the preferred chart at a
-  point), is a chart of the manifold's maximal atlas.
-* `TauCeti.contMDiffAt_prodMap_id_of_mem_maximalAtlas`,
-  `TauCeti.contMDiffAt_prodMap_symm_id_of_mem_maximalAtlas`: a chart times the identity, and its
-  inverse, are smooth.
-* `ContMDiffOn.contDiffOn_comp_symm_of_mem_maximalAtlas`,
-  `ContMDiffAt.contDiffAt_comp_symm_of_mem_maximalAtlas`: a `C^n` map into a normed space, read
-  through the inverse of a chart of the maximal atlas, is `C^n`.
-* `OpenPartialHomeomorph.toDiffeomorphSourceTarget`: a maximal-atlas chart as a native C^n
+* {forward}`TauCeti.conj_mem_maximalAtlas`, {forward}`TauCeti.conj_chartAt_mem_maximalAtlas`: a
+  chart of the model vector space, read through a chart of the manifold's maximal atlas (or the
+  preferred chart at a point), is a chart of the manifold's maximal atlas.
+* {forward}`TauCeti.contMDiffAt_prodMap_id_of_mem_maximalAtlas`,
+  {forward}`TauCeti.contMDiffAt_prodMap_symm_id_of_mem_maximalAtlas`: a chart times the identity,
+  and its inverse, are smooth.
+* {forward}`ContMDiffOn.contDiffOn_comp_symm_of_mem_maximalAtlas`,
+  {forward}`ContMDiffAt.contDiffAt_comp_symm_of_mem_maximalAtlas`: a $`C^n` map into a normed space,
+  read through the inverse of a chart of the maximal atlas, is $`C^n`.
+* {forward}`OpenPartialHomeomorph.toDiffeomorphSourceTarget`: a maximal-atlas chart as a native C^n
   diffeomorphism between its intrinsic open source and target, including models with corners.
-* `TauCeti.extChartAtDiffeomorph`: on a boundaryless model, the extended chart at a point as a
-  native `C^n` diffeomorphism from `TauCeti.chartSourceOpens` onto `TauCeti.extChartTargetOpens`,
-  the open target of the chart in the model vector space.
-* `TauCeti.isOpenEmbedding_extChartAt_symm`: on a boundaryless model, the inverse extended chart is
-  an open embedding of `TauCeti.extChartTargetOpens` into the manifold.
-* `TauCeti.extChartAtRestrictDiffeomorph`: the extended chart at a point, restricted to the
-  preimage of an open subset `C` of its target, as a native `C^n` diffeomorphism onto `C`; no
+* {forward}`TauCeti.extChartAtDiffeomorph`: on a boundaryless model, the extended chart at a point
+  as a native $`C^n` diffeomorphism from {forward}`TauCeti.chartSourceOpens` onto
+  {forward}`TauCeti.extChartTargetOpens`, the open target of the chart in the model vector space.
+* {forward}`TauCeti.isOpenEmbedding_extChartAt_symm`: on a boundaryless model, the inverse extended
+  chart is an open embedding of {forward}`TauCeti.extChartTargetOpens` into the manifold.
+* {forward}`TauCeti.extChartAtRestrictDiffeomorph`: the extended chart at a point, restricted to the
+  preimage of an open subset $`C` of its target, as a native $`C^n` diffeomorphism onto $`C`; no
   boundarylessness is needed.
-* `OpenPartialHomeomorph.contMDiffOn_extendTrans`, `OpenPartialHomeomorph.contMDiffAt_extendTrans`
-  and `OpenPartialHomeomorph.contMDiffOn_extendTrans_symm`,
-  `OpenPartialHomeomorph.contMDiffAt_extendTrans_symm`: `C^n` regularity of a maximal-atlas chart
-  transported by `OpenPartialHomeomorph.extendTrans` and of its inverse.
-* `OpenPartialHomeomorph.contDiffOn_comp_symm_of_contMDiffOn`: the transition map between two
-  charts with values in a normed space that are `C^n` with `C^n` inverses is `C^n`.
-* `OpenPartialHomeomorph.contMDiffAt_extend_symm`: the inverse of an extended chart `e.extend I`
-  of the maximal atlas is `C^n` at every point of the interior of its target.
-* `ContMDiffAt.contDiffAt_comp_prodMap_extend_symm`: a `C^n` family of maps on `P × M`, depending
-  on a parameter in a normed space `P`, read in a chart of the maximal atlas, is `C^n`.
-* `OpenPartialHomeomorph.exists_mem_maximalAtlas_source_subset`: any open neighbourhood `U` of a
-  point `x` contains the source of a chart of the maximal atlas at `x`, the preferred chart at `x`
-  restricted to `U`; translating it gives a chart of the maximal atlas centred at `x`, with
-  `e x = 0` (`OpenPartialHomeomorph.exists_mem_maximalAtlas_apply_eq_zero`).
-* `ContMDiffAt.contDiffAt_extChartAt_comp`: a `C^n` map from a normed space into a manifold is
-  `C^n` when read in an extended chart whose source contains its value.
-* `Homeomorph.contMDiffOn_liftCodTransition` and `Homeomorph.liftCodTransition_mem_maximalAtlas`:
-  `Homeomorph.liftCodTransition` preserves `C^n` regularity and maximal-atlas membership when
-  `L` and `L.symm` are `C^n` on the relevant sets.
+* {forward}`OpenPartialHomeomorph.contMDiffOn_extendTrans`,
+  {forward}`OpenPartialHomeomorph.contMDiffAt_extendTrans` and
+  {forward}`OpenPartialHomeomorph.contMDiffOn_extendTrans_symm`,
+  {forward}`OpenPartialHomeomorph.contMDiffAt_extendTrans_symm`: $`C^n` regularity of a
+  maximal-atlas chart transported by {name}`OpenPartialHomeomorph.extendTrans` and of its inverse.
+* {forward}`OpenPartialHomeomorph.contDiffOn_comp_symm_of_contMDiffOn`: the transition map between
+  two charts with values in a normed space that are $`C^n` with $`C^n` inverses is $`C^n`.
+* {forward}`OpenPartialHomeomorph.contMDiffAt_extend_symm`: the inverse of a chart of the
+  maximal atlas extended along $`I` ({name}`OpenPartialHomeomorph.extend`) is $`C^n` at every
+  point of the interior of its target.
+* {forward}`ContMDiffAt.contDiffAt_comp_prodMap_extend_symm`: a $`C^n` family of maps on
+  $`P \times M`, depending on a parameter in a normed space $`P`, read in a chart of the maximal
+  atlas, is $`C^n`.
+* {forward}`OpenPartialHomeomorph.exists_mem_maximalAtlas_source_subset`: any open neighbourhood
+  $`U` of a point $`x` contains the source of a chart of the maximal atlas at $`x`, the preferred
+  chart at $`x` restricted to $`U`; translating it gives a chart of the maximal atlas centred at
+  $`x`, with $`e(x) = 0` ({forward}`OpenPartialHomeomorph.exists_mem_maximalAtlas_apply_eq_zero`).
+* {forward}`ContMDiffAt.contDiffAt_extChartAt_comp`: a $`C^n` map from a normed space into a
+  manifold is $`C^n` when read in an extended chart whose source contains its value.
+* {forward}`Homeomorph.contMDiffOn_liftCodTransition` and
+  {forward}`Homeomorph.liftCodTransition_mem_maximalAtlas`: {name}`Homeomorph.liftCodTransition`
+  preserves $`C^n` regularity and maximal-atlas membership when $`L` and $`L^{-1}` are $`C^n` on the
+  relevant sets.
 -/
 
 public section
@@ -86,7 +96,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- A chart of the model vector space, read through any chart `c₀` of the maximal atlas of a
+/-- A chart of the model vector space, read through any chart {lean}`c₀` of the maximal atlas of a
 manifold with a boundaryless model, is a chart of the manifold's maximal atlas. -/
 theorem conj_mem_maximalAtlas [I.Boundaryless] [IsManifold I n M]
     {c₀ : OpenPartialHomeomorph M H} (hc₀ : c₀ ∈ IsManifold.maximalAtlas I n M)
@@ -118,8 +128,8 @@ theorem conj_mem_maximalAtlas [I.Boundaryless] [IsManifold I n M]
     intro y _
     simp [mfld_simps, ModelWithCorners.toHomeomorph_apply, ModelWithCorners.toHomeomorph_symm_apply]
 
-/-- A chart of the model vector space, read through the preferred chart at `x` of a manifold with
-a boundaryless model, is a chart of the manifold's maximal atlas. -/
+/-- A chart of the model vector space, read through the preferred chart at {lean}`x` of a manifold
+with a boundaryless model, is a chart of the manifold's maximal atlas. -/
 theorem conj_chartAt_mem_maximalAtlas [I.Boundaryless] [IsManifold I n M] (x : M)
     {c : OpenPartialHomeomorph E E} (hc : c ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n E) :
     (((chartAt H x).transHomeomorph I.toHomeomorph).trans c).transHomeomorph
@@ -131,15 +141,15 @@ section ProdMap
 variable {F M' : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace M']
   [ChartedSpace E M'] {φ : OpenPartialHomeomorph M' E}
 
-/-- A chart of the maximal atlas times the identity of a normed space `F` is smooth on its source,
-as a map into the vector space `E × F`. -/
+/-- A chart of the maximal atlas times the identity of a normed space {lean}`F` is smooth on its
+source, as a map into the vector space $`E \times F`. -/
 theorem contMDiffAt_prodMap_id_of_mem_maximalAtlas
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M') {y : M' × F} (hy : y.1 ∈ φ.source) :
     ContMDiffAt (𝓘(𝕜, E).prod 𝓘(𝕜, F)) 𝓘(𝕜, E × F) n (Prod.map φ id) y :=
   ((contMDiffAt_of_mem_maximalAtlas hφ hy).comp y contMDiffAt_fst).prodMk_space contMDiffAt_snd
 
-/-- The inverse of a chart of the maximal atlas, times the identity of a normed space `F`, is
-smooth on its target, as a map out of the vector space `E × F`. -/
+/-- The inverse of a chart of the maximal atlas, times the identity of a normed space {lean}`F`, is
+smooth on its target, as a map out of the vector space $`E \times F`. -/
 theorem contMDiffAt_prodMap_symm_id_of_mem_maximalAtlas
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M') {y : E × F} (hy : y.1 ∈ φ.target) :
     ContMDiffAt 𝓘(𝕜, E × F) (𝓘(𝕜, E).prod 𝓘(𝕜, F)) n (Prod.map φ.symm id) y :=
@@ -153,16 +163,17 @@ section CompSymm
 variable {F M' : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace M']
   [ChartedSpace E M'] {φ : OpenPartialHomeomorph M' E}
 
-/-- A map `f` that is `C^n` on a set `S`, read through the inverse of a chart `φ` of the maximal
-atlas, is `C^n` on the set of points of the target of `φ` that `φ.symm` sends into `S`. -/
+/-- A map {lean}`f` that is $`C^n` on a set {lean}`S`, read through the inverse of a chart {lean}`φ`
+of the maximal atlas, is $`C^n` on the set of points of the target of {lean}`φ` that {lean}`φ.symm`
+sends into {lean}`S`. -/
 theorem _root_.ContMDiffOn.contDiffOn_comp_symm_of_mem_maximalAtlas {f : M' → F} {S : Set M'}
     (hf : ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, F) n f S) (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M') :
     ContDiffOn 𝕜 n (f ∘ φ.symm) (φ.target ∩ φ.symm ⁻¹' S) :=
   contMDiffOn_iff_contDiffOn.1 (hf.comp
     ((contMDiffOn_symm_of_mem_maximalAtlas hφ).mono Set.inter_subset_left) Set.inter_subset_right)
 
-/-- A map `f` that is `C^n` at a point `z` of the source of a chart `φ` of the maximal atlas, read
-through the inverse of `φ`, is `C^n` at `φ z`. -/
+/-- A map {lean}`f` that is $`C^n` at a point {lean}`z` of the source of a chart {lean}`φ` of the
+maximal atlas, read through the inverse of {lean}`φ`, is $`C^n` at {lean}`φ z`. -/
 theorem _root_.ContMDiffAt.contDiffAt_comp_symm_of_mem_maximalAtlas {f : M' → F} {z : M'}
     (hf : ContMDiffAt 𝓘(𝕜, E) 𝓘(𝕜, F) n f z) (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M')
     (hz : z ∈ φ.source) : ContDiffAt 𝕜 n (f ∘ φ.symm) (φ z) :=
@@ -182,9 +193,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Lifting a partial homeomorphism `σ` that is `C^n` on its source along a homeomorphism
-`L : E ≃ₜ E'' × F` gives a partial homeomorphism that is `C^n` on its source, provided `L` is
-`C^n` on that source and `L.symm` is `C^n` on `σ.target ×ˢ Set.univ`. -/
+/-- Lifting a partial homeomorphism {lean}`σ` that is $`C^n` on its source along a homeomorphism
+{lean}`L : E ≃ₜ E'' × F` gives a partial homeomorphism that is $`C^n` on its source, provided
+{lean}`L` is $`C^n` on that source and {lean}`L.symm` is $`C^n` on
+$`\operatorname{target}(\sigma) \times \operatorname{univ}`. -/
 theorem contMDiffOn_liftCodTransition (L : E ≃ₜ E'' × F) {n : ℕ∞ω}
     {σ : OpenPartialHomeomorph E'' E''}
     (hσ : ContMDiffOn 𝓘(𝕜, E'') 𝓘(𝕜, E'') n σ σ.source)
@@ -201,9 +213,10 @@ theorem contMDiffOn_liftCodTransition (L : E ≃ₜ E'' × F) {n : ℕ∞ω}
       fun _ hu ↦ ⟨σ.map_source ((L.mem_liftCodTransition_source_iff σ _).mp hu), trivial⟩
   exact hcomp.contMDiffOn.congr fun u _ ↦ L.liftCodTransition_apply σ u
 
-/-- Lifting a chart `σ` of the maximal `C^n` atlas of `E''` along a homeomorphism
-`L : E ≃ₜ E'' × F` gives a chart of the maximal `C^n` atlas of `E`, provided `L` is `C^n` on
-the union of the source and target and `L.symm` is `C^n` on `(σ.source ∪ σ.target) ×ˢ Set.univ`. -/
+/-- Lifting a chart {lean}`σ` of the maximal $`C^n` atlas of {lean}`E''` along a homeomorphism
+{lean}`L : E ≃ₜ E'' × F` gives a chart of the maximal $`C^n` atlas of {lean}`E`, provided {lean}`L`
+is $`C^n` on the union of the source and target and {lean}`L.symm` is $`C^n` on
+$`(\operatorname{source}(\sigma) \cup \operatorname{target}(\sigma)) \times \operatorname{univ}`. -/
 theorem liftCodTransition_mem_maximalAtlas (L : E ≃ₜ E'' × F) {n : ℕ∞ω}
     {σ : OpenPartialHomeomorph E'' E''} (hσ : σ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E'') n E'')
     (hL : ContDiffOn 𝕜 n L ((L.liftCodTransition σ).source ∪ (L.liftCodTransition σ).target))
@@ -229,9 +242,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] {e : OpenPartialHomeomorph M H}
 
-/-- The inverse of an extended chart of the maximal `C^n` atlas is `C^n` at every point `y` of the
-model vector space of which the target of the extended chart is a neighbourhood, that is, at every
-point of the interior of that target. -/
+/-- The inverse of an extended chart of the maximal $`C^n` atlas is $`C^n` at every point {lean}`y`
+of the model vector space of which the target of the extended chart is a neighbourhood, that is, at
+every point of the interior of that target. -/
 theorem contMDiffAt_extend_symm [ChartedSpace H M] {n : ℕ∞ω}
     (he : e ∈ IsManifold.maximalAtlas I n M) {y : E} (hy : (e.extend I).target ∈ 𝓝 y) :
     ContMDiffAt 𝓘(𝕜, E) I n (e.extend I).symm y :=
@@ -247,10 +260,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {P F : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P] [NormedAddCommGroup F]
   [NormedSpace 𝕜 F] {n : ℕ∞ω} {e : OpenPartialHomeomorph M H} {f : P × M → F} {p : P} {x : M}
 
-/-- **A family of maps read in a chart.** On a manifold with a boundaryless model, let
-`f : P × M → F` be `C^n` at `(p, x)` and `e` a chart of the `C^n` maximal atlas whose source
-contains `x`. Then the family `(q, y) ↦ f (q, e⁻¹ y)`, read in the extended chart `e`, is `C^n` at
-`(p, e x)`. -/
+/-- *A family of maps read in a chart.* On a manifold with a boundaryless model, let
+$`f : P \times M \to F` be $`C^n` at $`(p, x)` and {lean}`e` a chart of the $`C^n` maximal atlas
+whose source contains {lean}`x`. Then the family $`(q, y) \mapsto f(q, e^{-1}(y))`, read in the
+extended chart {lean}`e`, is $`C^n` at {lean}`(p, e x)`. -/
 theorem ContMDiffAt.contDiffAt_comp_prodMap_extend_symm
     (hf : ContMDiffAt (𝓘(𝕜, P).prod I) 𝓘(𝕜, F) n f (p, x))
     (he : e ∈ IsManifold.maximalAtlas I n M) (hx : x ∈ e.source) :
@@ -272,8 +285,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H]
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- The transition map between two charts of `M` with values in a normed space `F` that are `C^n`,
-with `C^n` inverses, is `C^n`. -/
+/-- The transition map between two charts of {lean}`M` with values in a normed space {lean}`F` that
+are $`C^n`, with $`C^n` inverses, is $`C^n`. -/
 theorem contDiffOn_comp_symm_of_contMDiffOn {e₁ e₂ : OpenPartialHomeomorph M F}
     (h₁ : ContMDiffOn 𝓘(𝕜, F) I n e₁.symm e₁.target) (h₂ : ContMDiffOn I 𝓘(𝕜, F) n e₂ e₂.source) :
     ContDiffOn 𝕜 n (e₂ ∘ e₁.symm) (e₁.symm ≫ₕ e₂).source := by
@@ -290,8 +303,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω}
 
-/-- A chart `c` of the maximal `C^n` atlas, read in `E` and moved to `F` by a homeomorphism `Ψ`
-that is `C^n` on the target of `c.extend I`, is `C^n` on its source. -/
+/-- A chart {lean}`c` of the maximal $`C^n` atlas, read in {lean}`E` and moved to {lean}`F` by a
+homeomorphism {lean}`Ψ` that is $`C^n` on the target of {lean}`c.extend I`, is $`C^n` on its source.
+-/
 theorem contMDiffOn_extendTrans (c : OpenPartialHomeomorph M H)
     (hc : c ∈ IsManifold.maximalAtlas I n M) {Ψ : E ≃ₜ F}
     (hΨ : ContDiffOn 𝕜 n Ψ (c.extend I).target) :
@@ -300,8 +314,9 @@ theorem contMDiffOn_extendTrans (c : OpenPartialHomeomorph M H)
   exact hΨ.contMDiffOn.comp (c.contMDiffOn_extend hc) fun _ hx ↦
     (c.extend I).map_source (by rwa [c.extend_source])
 
-/-- The inverse of `c.extendTrans I Ψ`, for `c` in the maximal `C^n` atlas and `Ψ.symm` of class
-`C^n` on the target of `c.extendTrans I Ψ`, is `C^n` on that target. -/
+/-- The inverse of {lean}`c.extendTrans I Ψ`, for {lean}`c` in the maximal $`C^n` atlas and
+{lean}`Ψ.symm` of class $`C^n` on the target of {lean}`c.extendTrans I Ψ`, is $`C^n` on that target.
+-/
 theorem contMDiffOn_extendTrans_symm (c : OpenPartialHomeomorph M H)
     (hc : c ∈ IsManifold.maximalAtlas I n M) {Ψ : E ≃ₜ F}
     (hΨ : ContDiffOn 𝕜 n Ψ.symm (c.extendTrans I Ψ).target) :
@@ -311,8 +326,9 @@ theorem contMDiffOn_extendTrans_symm (c : OpenPartialHomeomorph M H)
   exact (contMDiffOn_extend_symm hc).comp hΨ.contMDiffOn
     (c.extend_target' (I := I) ▸ Set.mapsTo_preimage _ _)
 
-/-- A chart `c` of the maximal `C^n` atlas, read in `E` and moved to `F` by a homeomorphism `Ψ`
-that is `C^n` at `I (c x)`, is `C^n` at the point `x` of the source of `c`. -/
+/-- A chart {lean}`c` of the maximal $`C^n` atlas, read in {lean}`E` and moved to {lean}`F` by a
+homeomorphism {lean}`Ψ` that is $`C^n` at {lean}`I (c x)`, is $`C^n` at the point {lean}`x` of the
+source of {lean}`c`. -/
 theorem contMDiffAt_extendTrans (c : OpenPartialHomeomorph M H)
     (hc : c ∈ IsManifold.maximalAtlas I n M) {Ψ : E ≃ₜ F} {x : M}
     (hΨ : ContDiffAt 𝕜 n Ψ (I (c x))) (hx : x ∈ c.source) :
@@ -321,8 +337,9 @@ theorem contMDiffAt_extendTrans (c : OpenPartialHomeomorph M H)
   exact hΨ.contMDiffAt.comp_of_eq (c.contMDiffAt_extend hc hx)
     (by simp only [c.extend_coe, Function.comp_apply])
 
-/-- The inverse of `c.extendTrans I Ψ`, for `c` in the maximal `C^n` atlas and `Ψ.symm` of class
-`C^n` at a point `v` of the target of `c.extendTrans I Ψ`, is `C^n` at `v`. -/
+/-- The inverse of {lean}`c.extendTrans I Ψ`, for {lean}`c` in the maximal $`C^n` atlas and
+{lean}`Ψ.symm` of class $`C^n` at a point {lean}`v` of the target of {lean}`c.extendTrans I Ψ`, is
+$`C^n` at {lean}`v`. -/
 theorem contMDiffAt_extendTrans_symm (c : OpenPartialHomeomorph M H)
     (hc : c ∈ IsManifold.maximalAtlas I n M) {Ψ : E ≃ₜ F} {v : F}
     (hΨ : ContDiffAt 𝕜 n Ψ.symm v) (hv : v ∈ (c.extendTrans I Ψ).target) :
@@ -335,8 +352,8 @@ end OpenPartialHomeomorph
 
 namespace OpenPartialHomeomorph
 
-/-- A chart of the maximal atlas at `x` whose source lies in a given open neighbourhood `U` of `x`:
-the preferred chart at `x`, restricted to `U`. -/
+/-- A chart of the maximal atlas at {lean}`x` whose source lies in a given open neighbourhood
+{lean}`U` of {lean}`x`: the preferred chart at {lean}`x`, restricted to {lean}`U`. -/
 theorem exists_mem_maximalAtlas_source_subset {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -351,9 +368,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E] {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {n : ℕ∞ω}
   [IsManifold 𝓘(𝕜, E) n M]
 
-/-- **Centred charts.** Every point `x` is the centre of a chart `e` of the maximal atlas, with
-`e x = 0` and source inside any prescribed neighbourhood of `x`: a chart of the maximal atlas with
-source in that neighbourhood, translated by `-e x`. -/
+/-- *Centred charts.* Every point {lean}`x` is the centre of a chart $`e` of the maximal atlas, with
+$`e(x) = 0` and source inside any prescribed neighbourhood of {lean}`x`: a chart of the maximal
+atlas with source in that neighbourhood, translated by $`-e(x)`. -/
 theorem exists_mem_maximalAtlas_apply_eq_zero (x : M) {W : Set M} (hW : W ∈ nhds x) :
     ∃ e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M, x ∈ e.source ∧ e x = 0 ∧ e.source ⊆ W := by
   obtain ⟨U, hUW, hU, hxU⟩ := mem_nhds_iff.1 hW
@@ -432,7 +449,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
 variable (H) in
-/-- The domain of the preferred chart at `x`, as an open subset of the manifold. -/
+/-- The domain of the preferred chart at {lean}`x`, as an open subset of the manifold. -/
 def chartSourceOpens (x : M) : Opens M :=
   ⟨(chartAt H x).source, (chartAt H x).open_source⟩
 
@@ -445,7 +462,7 @@ theorem mem_chartSourceOpens {x y : M} : y ∈ chartSourceOpens H x ↔ y ∈ (c
   Iff.rfl
 
 variable (I) in
-/-- On a boundaryless model, the target of the extended chart at `x`, as an open subset of the
+/-- On a boundaryless model, the target of the extended chart at {lean}`x`, as an open subset of the
 model vector space. -/
 def extChartTargetOpens [I.Boundaryless] (x : M) : Opens E :=
   ⟨(extChartAt I x).target, isOpen_extChartAt_target x⟩
@@ -461,8 +478,8 @@ theorem mem_extChartTargetOpens [I.Boundaryless] {x : M} {z : E} :
   Iff.rfl
 
 variable (n) in
-/-- On a boundaryless model, the extended chart at `x` is a native `C^n` diffeomorphism from the
-domain of the chart onto its open target in the model vector space. -/
+/-- On a boundaryless model, the extended chart at {lean}`x` is a native $`C^n` diffeomorphism from
+the domain of the chart onto its open target in the model vector space. -/
 def extChartAtDiffeomorph [I.Boundaryless] [IsManifold I n M] (x : M) :
     chartSourceOpens H x ≃ₘ^n⟮I, 𝓘(𝕜, E)⟯ extChartTargetOpens I x where
   toFun p := ⟨extChartAt I x p, (extChartAt I x).map_source (by
@@ -493,18 +510,18 @@ theorem coe_extChartAtDiffeomorph_symm_apply [I.Boundaryless] [IsManifold I n M]
     ((extChartAtDiffeomorph (I := I) n x).symm z : M) = (extChartAt I x).symm z :=
   (rfl)
 
-/-- On a boundaryless model, the inverse of the extended chart at `x` embeds its open target as
-an open subset of the manifold. -/
+/-- On a boundaryless model, the inverse of the extended chart at {lean}`x` embeds its open target
+as an open subset of the manifold. -/
 theorem isOpenEmbedding_extChartAt_symm [I.Boundaryless] (x : M) :
     Topology.IsOpenEmbedding (fun z : extChartTargetOpens I x ↦ (extChartAt I x).symm z) :=
   (chartSourceOpens H x).isOpenEmbedding'.comp
     (extChartAtDiffeomorph (I := I) 0 x).symm.toHomeomorph.isOpenEmbedding
 
 variable (n) in
-/-- The extended chart at `x` restricts to a native `C^n` diffeomorphism from the open subset
-`U = (chartAt H x).source ∩ (extChartAt I x)⁻¹' C` of the manifold onto an open subset `C` of the
-model vector space contained in the target of the chart. No boundarylessness is needed, since `C`
-lies in the target. -/
+/-- The extended chart at {lean}`x` restricts to a native $`C^n` diffeomorphism from the open subset
+{lean}`U = (chartAt H x).source ∩ (extChartAt I x)⁻¹' C` of the manifold onto an open subset
+{lean}`C` of the model vector space contained in the target of the chart. No boundarylessness is
+needed, since {lean}`C` lies in the target. -/
 def extChartAtRestrictDiffeomorph [IsManifold I n M] (x : M) {U : Opens M} {C : Opens E}
     (hC : (C : Set E) ⊆ (extChartAt I x).target)
     (hU : (U : Set M) = (chartAt H x).source ∩ extChartAt I x ⁻¹' C) :
@@ -555,7 +572,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- A `C^n` map into the model space composes with the inverse extended chart at a point
+/-- A $`C^n` map into the model space composes with the inverse extended chart at a point
 where its value lies in the chart target, provided nearby values lie in the model range. -/
 theorem _root_.ContMDiffAt.extChartAt_symm_comp_of_eventually_mem_range
     [IsManifold I n M] {P : N → E} {x : N} {a : M}
@@ -570,8 +587,8 @@ theorem _root_.ContMDiffAt.extChartAt_symm_comp_of_eventually_mem_range
   apply inter_mem univ_mem
   exact Filter.eventually_mem_set.mp hrange
 
-/-- A map from a normed space into a `C^n` manifold which is `C^n` at `t` is `C^n` at `t` when read
-in any extended chart whose source contains its value at `t`. -/
+/-- A map from a normed space into a $`C^n` manifold which is $`C^n` at {lean}`t` is $`C^n` at
+{lean}`t` when read in any extended chart whose source contains its value at {lean}`t`. -/
 theorem _root_.ContMDiffAt.contDiffAt_extChartAt_comp [IsManifold I n M] {f : E' → M} {t : E'}
     {a : M} (hf : ContMDiffAt 𝓘(𝕜, E') I n f t) (hsrc : f t ∈ (extChartAt I a).source) :
     ContDiffAt 𝕜 n (extChartAt I a ∘ f) t :=

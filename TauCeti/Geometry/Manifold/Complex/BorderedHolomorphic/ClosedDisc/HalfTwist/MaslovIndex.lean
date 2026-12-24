@@ -9,48 +9,54 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc.H
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle.MaslovIndex
 import TauCeti.Analysis.Complex.Conformal.Reflection.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.Section.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalization of the boundary Maslov index
 
-For every integer `k`, the half-twisted bundle pair `(ℂ, e^{ikθ/2} ℝ)` over the closed unit disc
-(`Complex.UnitClosedDisc.halfTwistCore k`) has Maslov index `k`
-(`Complex.UnitClosedDisc.maslovIndex_halfTwistCore`). This is the normalization axiom of the
-boundary Maslov index (McDuff–Salamon, Theorem C.3.5). The Maslov index is the first Chern number
-`c₁(E_F)[Σ_ℂ]` of the doubled bundle over the Schottky double of the disc, the Riemann sphere
-(`TauCeti.FiniteRankBundleCore.maslovIndex`), and it is computed here by counting, with signs, the
-zeros of the double of the boundary-real section `Complex.UnitClosedDisc.halfTwistSection k`
-(`TauCeti.evalFundamentalClass_firstChernClass_eq_sum_of_eventuallyEq_smul`).
+For every integer $`k`, the half-twisted bundle pair $`(\mathbb{C}, e^{ik\theta/2} \mathbb{R})` over
+the closed unit disc ({forward_lean}`Complex.UnitClosedDisc.halfTwistCore k`) has Maslov index $`k`
+({forward}`Complex.UnitClosedDisc.maslovIndex_halfTwistCore`). This is the normalization axiom of
+the boundary Maslov index (McDuff–Salamon, Theorem C.3.5). The Maslov index is the first Chern
+number $`c_1(E_F)[\Sigma_{\mathbb{C}}]` of the doubled bundle over the Schottky double of the disc,
+the Riemann sphere ({name}`TauCeti.FiniteRankBundleCore.maslovIndex`), and it is computed here by
+counting, with signs, the zeros of the double of the boundary-real section
+{forward_lean}`Complex.UnitClosedDisc.halfTwistSection k`
+({name}`TauCeti.evalFundamentalClass_firstChernClass_eq_sum_of_eventuallyEq_smul`).
 
-Write `|k| = 2m + e` with `e ∈ {0, 1}`. The section is the half-twist profile, `z^m (1 + z)^e` for
-`k ≥ 0` and its conjugate for `k < 0`, read in the frames of the pair. Its double vanishes over `0`
-on both sheets when `m ≥ 1`, and at the boundary point `-1` when `e = 1`. In the preferred charts of
-the double these zeros read as follows.
+Write $`|k| = 2m + e` with $`e \in \{0, 1\}`. The section is the half-twist profile,
+$`z^m (1 + z)^e` for $`k \ge 0` and its conjugate for $`k < 0`, read in the frames of the pair. Its
+double vanishes over $`0` on both sheets when $`m \ge 1`, and at the boundary point $`-1` when
+$`e = 1`. In the preferred charts of the double these zeros read as follows.
 
-* **Over the centre.** The chart of the double at either copy of `0` is the doubled Cayley chart
-  centred at `1`, which sends the first copy to `I` and the second to `-I`. There the section is
-  the profile itself, so near `I` it is `(z - I)^m` (for `k ≥ 0`) or its conjugate (for `k < 0`)
-  times a continuous nonvanishing factor. On the second sheet it is conjugated, and, the profile
-  being real on the real line, it is the profile of the conjugate point: again a power of order `m`
-  of `z + I` or of its conjugate.
-* **At the seam.** The chart at `-1` is the doubled Cayley chart centred at `-1`, sending `-1` to
-  `0`. On the upper half-plane the section, read in the frame at `-1`, is `G z * z` (for `k > 0`)
-  or `G z * conj z` (for `k < 0`), where the factor `G z` is that reading divided by `z` or by
-  `conj z`. On the lower half-plane it is the conjugate reading at the reflected point,
-  `conj (G (conj z))` times the same power. These two factors agree at `0` because `G 0` is real:
-  the frame at `-1` is there a square root of `(-1)^k = -1`, so `± I`.
+* *Over the centre.* The chart of the double at either copy of $`0` is the doubled Cayley chart
+  centred at $`1`, which sends the first copy to $`I` and the second to $`-I`. There the section is
+  the profile itself, so near $`I` it is $`(z - I)^m` (for $`k \ge 0`) or its conjugate (for
+  $`k < 0`) times a continuous nonvanishing factor. On the second sheet it is conjugated, and, the
+  profile being real on the real line, it is the profile of the conjugate point: again a power of
+  order $`m` of $`z + I` or of its conjugate.
+* *At the seam.* The chart at $`-1` is the doubled Cayley chart centred at $`-1`, sending $`-1` to
+  $`0`. On the upper half-plane the section, read in the frame at $`-1`, is $`G(z) \cdot z` (for
+  $`k > 0`) or $`G(z) \cdot \operatorname{conj}(z)` (for $`k < 0`), where the factor $`G(z)` is that
+  reading divided by $`z` or by $`\operatorname{conj}(z)`. On the lower half-plane it is the
+  conjugate reading at the reflected point, $`\operatorname{conj}(G(\operatorname{conj}(z)))` times
+  the same power. These two factors agree at $`0` because $`G(0)` is real: the frame at $`-1` is
+  there a square root of $`(-1)^k = -1`, so $`\pm I`.
 
 Holomorphic zeros count positively and antiholomorphic ones negatively
-(`TauCeti.sectionIndex_eq_of_eventuallyEq_mul_pow_mul_conj_pow`), so the zeros contribute
-`±m` twice and `±e` once, in total `±(2m + e) = k`.
+({name}`TauCeti.sectionIndex_eq_of_eventuallyEq_mul_pow_mul_conj_pow`), so the zeros contribute
+$`\pm m` twice and $`\pm e` once, in total $`\pm(2m + e) = k`.
 
 ## Main results
 
-* `Complex.UnitClosedDisc.maslovIndex_halfTwistCore`: `μ(ℂ, e^{ikθ/2} ℝ) = k`.
+* {forward}`Complex.UnitClosedDisc.maslovIndex_halfTwistCore`:
+  $`\mu(\mathbb{C}, e^{ik\theta/2} \mathbb{R}) = k`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.3.5 (normalization of the boundary Maslov index), Appendix C.3 (doubling).
 -/
 
@@ -71,13 +77,13 @@ local notation "D" k => FiniteRankBundleCore.doubleAlong (halfTwistCore k)
   (isRealAlong_halfTwistCore k)
 
 /-- The double of the boundary-real section of the half-twisted pair, as a section of the
-doubled bundle: its value on the constant vector `1`. -/
+doubled bundle: its value on the constant vector $`1`. -/
 private def doubledSection (k : ℤ) (y : SchottkyDouble 𝕔𝔻) : (D k).core.Fiber y :=
   (doubleAlongSection (isRealAlong_halfTwistCore k) (halfTwistSection k)
     (halfTwistSection_real k)).fiberMap y fun _ ↦ 1
 
-/-- The reading of the doubled section in the preferred chart and trivialization at `x`: the
-section read in the frame at the folded point, at the point `u` of the disc where the doubled chart
+/-- The reading of the doubled section in the preferred chart and trivialization at {lean}`x`: the
+section read in the frame at the folded point, at the point $`u` of the disc where the doubled chart
 lands, conjugated on the second sheet. -/
 private theorem preferredChartReading_doubledSection (k : ℤ) (x : SchottkyDouble 𝕔𝔻) (z : ℂ)
     (hz : (chartAt ClosedUpperHalfPlane (DoubleAlong.fold A x)).symm
@@ -120,13 +126,13 @@ private theorem preferredChartReading_doubledSection (k : ℤ) (x : SchottkyDoub
 
 /-! ### Factorizations of the half-twist profile -/
 
-/-- The signed order of the zero of the half-twist profile at `0`: `m = |k| / 2` for `k ≥ 0` and
-`-m` for `k < 0`. -/
+/-- The signed order of the zero of the half-twist profile at $`0`: $`m = |k| / 2` for $`k \ge 0`
+and $`-m` for $`k < 0`. -/
 private def centerOrder (k : ℤ) : ℤ :=
   if 0 ≤ k then ((k.natAbs / 2 : ℕ) : ℤ) else -((k.natAbs / 2 : ℕ) : ℤ)
 
-/-- At a point `w = (z - c) h`, the half-twist profile is a power of `z - c` (for `k ≥ 0`) or of its
-conjugate (for `k < 0`) of order `|k| / 2`, times `h ^ m (1 + w) ^ e` or its conjugate. -/
+/-- At a point $`w = (z - c) h`, the half-twist profile is a power of $`z - c` (for $`k \ge 0`) or
+of its conjugate (for $`k < 0`) of order $`|k| / 2`, times $`h^m (1 + w)^e` or its conjugate. -/
 private theorem halfTwistProfile_sub_mul (k : ℤ) (c h z : ℂ) :
     halfTwistProfile k ((z - c) * h) =
       (if 0 ≤ k then h ^ (k.natAbs / 2) * (1 + (z - c) * h) ^ (k.natAbs % 2)
@@ -141,11 +147,12 @@ private theorem halfTwistProfile_sub_mul (k : ℤ) (c h z : ℂ) :
     rw [show (-((k.natAbs / 2 : ℕ) : ℤ)).toNat = 0 by omega, pow_zero, mul_one]
     ring
 
-/-- The sign of an odd `k`, the signed order of the zero of the half-twist profile at `-1`. -/
+/-- The sign of an odd {lean}`k`, the signed order of the zero of the half-twist profile at $`-1`.
+-/
 private def seamOrder (k : ℤ) : ℤ := if 0 ≤ k then 1 else -1
 
-/-- For odd `k`, at a point `w` with `1 + w = q z`, the half-twist profile is `z` (for `k > 0`) or
-its conjugate (for `k < 0`), times `w ^ m q` or its conjugate. -/
+/-- For odd {lean}`k`, at a point {lean}`w` with {lean}`1 + w = q * z`, the half-twist profile is
+{lean}`z` (for $`k > 0`) or its conjugate (for $`k < 0`), times $`w^m q` or its conjugate. -/
 private theorem halfTwistProfile_of_odd (k : ℤ) (hk : k.natAbs % 2 = 1) (w q z : ℂ)
     (hw : 1 + w = q * z) :
     halfTwistProfile k w =
@@ -161,38 +168,39 @@ private theorem halfTwistProfile_of_odd (k : ℤ) (hk : k.natAbs % 2 = 1) (w q z
 
 /-! ### The readings at the zeros of the doubled section -/
 
-/-- The inverse of the chart of the disc at `a`, at the fold of `z`. -/
+/-- The inverse of the chart of the disc at {lean}`a`, at the fold of {lean}`z`. -/
 private theorem coe_chartAt_symm_fold (a : 𝕔𝔻) (z : ℂ) :
     (((chartAt ClosedUpperHalfPlane a).symm (ClosedUpperHalfPlane.fold z) : 𝕔𝔻) : ℂ) =
       chartCenter a * (I - (ClosedUpperHalfPlane.fold z : ℂ)) /
         ((ClosedUpperHalfPlane.fold z : ℂ) + I) := by
   rw [chartAt_eq, coe_cayleyChart_symm_apply]
 
-/-- The chart of the double at the first copy of the centre of the disc sends it to `I`. -/
+/-- The chart of the double at the first copy of the centre of the disc sends it to {name}`I`. -/
 private theorem chartAt_inl_zero :
     chartAt ℂ (DoubleAlong.inl A (0 : 𝕔𝔻)) (DoubleAlong.inl A 0) = I := by
   rw [SchottkyDouble.chartAt_inl, SchottkyDouble.doubleChart_inl, chartAt_eq,
     coe_cayleyChart_apply, chartCenter_zero]
   simp
 
-/-- The chart of the double at the second copy of the centre of the disc sends it to `-I`. -/
+/-- The chart of the double at the second copy of the centre of the disc sends it to $`-I`. -/
 private theorem chartAt_inr_zero :
     chartAt ℂ (DoubleAlong.inr A (0 : 𝕔𝔻)) (DoubleAlong.inr A 0) = -I := by
   rw [SchottkyDouble.chartAt_inr, SchottkyDouble.doubleChart_inr _
     (mem_chart_source ClosedUpperHalfPlane 0), chartAt_eq, coe_cayleyChart_apply, chartCenter_zero]
   simp
 
-/-- The chart of the double at the boundary point `-1` sends it to `0`. -/
+/-- The chart of the double at the boundary point $`-1` sends it to $`0`. -/
 private theorem chartAt_inl_neg_one :
     chartAt ℂ (DoubleAlong.inl A (-1 : 𝕔𝔻)) (DoubleAlong.inl A (-1)) = 0 := by
   rw [SchottkyDouble.chartAt_inl, SchottkyDouble.doubleChart_inl, chartAt_eq,
     coe_cayleyChart_apply, chartCenter_neg_one]
   simp [coe_neg]
 
-/-- Near a point `c` off the real line, `(z - c) * (-1 / (z - conj c))` lies in the open disc,
-and the half-twist profile there is a power of `z - c` of order `|k| / 2` (for `k ≥ 0`) or of its
-conjugate (for `k < 0`), times a continuous factor which does not vanish at `c`. The charts of the
-double at the two copies of the centre land at such points, for `c = I` and `c = -I`. -/
+/-- Near a point {lean}`c` off the real line, {forward_lean}`(z - c) * (-1 / (z - conj c))` lies in
+the open disc, and the half-twist profile there is a power of $`z - c` of order $`|k| / 2` (for
+$`k \ge 0`) or of its conjugate (for $`k < 0`), times a continuous factor which does not vanish at
+{lean}`c`. The charts of the double at the two copies of the centre land at such points, for
+$`c = I` and $`c = -I`. -/
 private theorem exists_halfTwistProfile_sub_mul_eq (k : ℤ) {c : ℂ} (hc : c - conj c ≠ 0) :
     ∃ g : ℂ → ℂ, ContinuousAt g c ∧ g c ≠ 0 ∧ ∀ᶠ z in 𝓝 c,
       ‖(z - c) * (-1 / (z - conj c))‖ < 1 ∧
@@ -213,9 +221,9 @@ private theorem exists_halfTwistProfile_sub_mul_eq (k : ℤ) {c : ℂ} (hc : c -
   filter_upwards [hnorm] with z hz
   exact ⟨hz, halfTwistProfile_sub_mul k c (h z) z⟩
 
-/-- Near the image `I` of the first copy of the centre, the doubled section reads as a power of
-`z - I` of order `|k| / 2` (for `k ≥ 0`) or of its conjugate (for `k < 0`), times a continuous
-factor which does not vanish at `I`. -/
+/-- Near the image {name}`I` of the first copy of the centre, the doubled section reads as a power
+of $`z - I` of order $`|k| / 2` (for $`k \ge 0`) or of its conjugate (for $`k < 0`), times a
+continuous factor which does not vanish at {name}`I`. -/
 private theorem exists_preferredChartReading_inl_zero (k : ℤ) :
     ∃ g : ℂ → ℂ, ContinuousAt g I ∧ g I ≠ 0 ∧ ∀ᶠ z in 𝓝 I,
       preferredChartReading ℂ (Fin (D k).rank → ℂ) (doubledSection k)
@@ -246,9 +254,9 @@ private theorem exists_preferredChartReading_inl_zero (k : ℤ) :
   simp only [him.le, ↓reduceIte, DoubleAlong.fold_inl]
   rw [halfTwistExponent_of_norm_lt_one k (by simp), Complex.exp_zero, inv_one, one_mul, hu, hprof]
 
-/-- Near the image `-I` of the second copy of the centre, the doubled section reads as a power of
-`z + I` of order `|k| / 2` (for `k ≥ 0`) or of its conjugate (for `k < 0`), times a continuous
-factor which does not vanish at `-I`. -/
+/-- Near the image $`-I` of the second copy of the centre, the doubled section reads as a power of
+$`z + I` of order $`|k| / 2` (for $`k \ge 0`) or of its conjugate (for $`k < 0`), times a continuous
+factor which does not vanish at $`-I`. -/
 private theorem exists_preferredChartReading_inr_zero (k : ℤ) :
     ∃ g : ℂ → ℂ, ContinuousAt g (-I) ∧ g (-I) ≠ 0 ∧ ∀ᶠ z in 𝓝 (-I),
       preferredChartReading ℂ (Fin (D k).rank → ℂ) (doubledSection k)
@@ -279,16 +287,17 @@ private theorem exists_preferredChartReading_inr_zero (k : ℤ) :
 
 /-! ### The reading at the boundary zero -/
 
-/-- The point `-(I - z) / (z + I)` of the plane; on the closed upper half-plane it is the point of
-the disc where the Cayley chart centred at `-1` lands. -/
+/-- The point $`-(I - z) / (z + I)` of the plane; on the closed upper half-plane it is the point of
+the disc where the Cayley chart centred at $`-1` lands. -/
 private def seamPoint (z : ℂ) : ℂ := -1 * (I - z) / (z + I)
 
-/-- The half-twisted frame at `-1`, `exp ((k / 2) (log (-1) + log (w / -1)))`, at a point `w` of the
-plane. -/
+/-- The half-twisted frame at $`-1`, $`\exp((k / 2)(\log(-1) + \log(w / -1)))`, at a point {lean}`w`
+of the plane. -/
 private def seamFrame (k : ℤ) (w : ℂ) : ℂ := exp ((k / 2 : ℂ) * (log (-1) + log (w / -1)))
 
-/-- The factor of the reading at `-1` on the upper half-plane: the section read in the frame at `-1`
-at `seamPoint z`, divided by `z` (for `k > 0`) or by `conj z` (for `k < 0`). -/
+/-- The factor of the reading at $`-1` on the upper half-plane: the section read in the frame at
+$`-1` at {lean}`seamPoint z`, divided by {lean}`z` (for $`k > 0`) or by {lean}`conj z` (for
+$`k < 0`). -/
 private def seamFactor (k : ℤ) (z : ℂ) : ℂ :=
   (seamFrame k (seamPoint z))⁻¹ *
     if 0 ≤ k then seamPoint z ^ (k.natAbs / 2) * (2 / (z + I))
@@ -300,12 +309,12 @@ private theorem seamPoint_zero : seamPoint 0 = -1 := by
 private theorem continuousAt_seamPoint : ContinuousAt seamPoint 0 :=
   (by fun_prop : ContinuousAt (fun z : ℂ ↦ -1 * (I - z)) 0).div (by fun_prop) (by simp)
 
-/-- The half-twisted frame at the boundary point `-1` is `seamFrame`. -/
+/-- The half-twisted frame at the boundary point $`-1` is {name}`seamFrame`. -/
 private theorem exp_halfTwistExponent_neg_one (k : ℤ) (w : 𝕔𝔻) :
     exp (halfTwistExponent k (-1) w) = seamFrame k w := by
   rw [halfTwistExponent_of_norm_eq_one k (by simp [coe_neg]), seamFrame, coe_neg, coe_one]
 
-/-- The seam factor is continuous at `0`. -/
+/-- The seam factor is continuous at $`0`. -/
 private theorem continuousAt_seamFactor (k : ℤ) : ContinuousAt (seamFactor k) 0 := by
   have hp := continuousAt_seamPoint
   have hframe : ContinuousAt (seamFrame k) (-1) := by
@@ -319,8 +328,8 @@ private theorem continuousAt_seamFactor (k : ℤ) : ContinuousAt (seamFactor k) 
   · exact (hp.pow _).mul hq
   · exact continuous_conj.continuousAt.comp ((hp.pow _).mul hq)
 
-/-- For odd `k` the seam factor is real at `0`: there the frame at `-1` is a square root of
-`(-1) ^ k = -1`, so `± I`, and the other factor is `± 2 I`. -/
+/-- For odd {lean}`k` the seam factor is real at $`0`: there the frame at $`-1` is a square root of
+$`(-1)^k = -1`, so $`\pm I`, and the other factor is $`\pm 2 I`. -/
 private theorem conj_seamFactor_zero (k : ℤ) (hk : k.natAbs % 2 = 1) :
     conj (seamFactor k 0) = seamFactor k 0 := by
   have hE : seamFrame k (-1) ^ 2 = -1 := by
@@ -351,8 +360,8 @@ private theorem seamFactor_zero_ne_zero (k : ℤ) : seamFactor k 0 ≠ 0 := by
   refine mul_ne_zero (inv_ne_zero (exp_ne_zero _)) ?_
   split_ifs <;> simp
 
-/-- For odd `k`, the section read in the frame at `-1` at `seamPoint z` is the seam factor times
-`z` (for `k > 0`) or `conj z` (for `k < 0`). -/
+/-- For odd {lean}`k`, the section read in the frame at $`-1` at {lean}`seamPoint z` is the seam
+factor times {lean}`z` (for $`k > 0`) or {lean}`conj z` (for $`k < 0`). -/
 private theorem seamFrame_inv_mul_halfTwistProfile (k : ℤ) (hk : k.natAbs % 2 = 1) {z : ℂ}
     (hz : z + I ≠ 0) :
     (seamFrame k (seamPoint z))⁻¹ * halfTwistProfile k (seamPoint z) =
@@ -364,10 +373,11 @@ private theorem seamFrame_inv_mul_halfTwistProfile (k : ℤ) (hk : k.natAbs % 2 
   rw [halfTwistProfile_of_odd k hk _ _ _ hw, seamFactor]
   ring
 
-/-- For odd `k`, near the image `0` of the boundary point `-1`, the doubled section reads as `z`
-(for `k > 0`) or its conjugate (for `k < 0`), times a continuous factor which does not vanish at
-`0`. On the upper half-plane the factor is the seam factor, and on the lower half-plane it is its
-reflection `conj (seamFactor k (conj z))`; these agree at `0`, where the seam factor is real. -/
+/-- For odd {lean}`k`, near the image $`0` of the boundary point $`-1`, the doubled section reads as
+$`z` (for $`k > 0`) or its conjugate (for $`k < 0`), times a continuous factor which does not vanish
+at $`0`. On the upper half-plane the factor is the seam factor, and on the lower half-plane it is
+its reflection $`\operatorname{conj}(\operatorname{seamFactor}(k, \operatorname{conj}(z)))`; these
+agree at $`0`, where the seam factor is real. -/
 private theorem exists_preferredChartReading_inl_neg_one (k : ℤ) (hk : k.natAbs % 2 = 1) :
     ∃ g : ℂ → ℂ, ContinuousAt g 0 ∧ g 0 ≠ 0 ∧ ∀ᶠ z in 𝓝 0,
       preferredChartReading ℂ (Fin (D k).rank → ℂ) (doubledSection k)
@@ -428,8 +438,8 @@ private theorem doubledSection_eq_zero_iff (k : ℤ) (y : SchottkyDouble 𝕔�
     rw [hv, map_smul, h, smul_zero, zero_apply]
   exact ⟨key _, fun h ↦ by rw [doubledSection, h]; rfl⟩
 
-/-- The zeros of the doubled section: the two copies of `0` when `|k| ≥ 2`, and the boundary point
-`-1` when `k` is odd. -/
+/-- The zeros of the doubled section: the two copies of $`0` when $`|k| \ge 2`, and the boundary
+point $`-1` when {lean}`k` is odd. -/
 private theorem eq_of_doubledSection_eq_zero (k : ℤ) {y : SchottkyDouble 𝕔𝔻}
     (hy : doubledSection k y = 0) :
     (y = DoubleAlong.inl A 0 ∨ y = DoubleAlong.inr A 0) ∧ 2 ≤ k.natAbs ∨
@@ -451,8 +461,8 @@ private theorem eq_of_doubledSection_eq_zero (k : ℤ) {y : SchottkyDouble 𝕔�
       exact (DoubleAlong.inl_coe_eq_inr _ ⟨-1, neg_one_notMem_borderedInterior⟩).symm
 
 open Classical in
-/-- The signed order of the doubled section at a point: `centerOrder k` away from `-1`,
-`seamOrder k` at `-1` for odd `k`, and `0` at `-1` for even `k`. -/
+/-- The signed order of the doubled section at a point: {lean}`centerOrder k` away from $`-1`,
+{lean}`seamOrder k` at $`-1` for odd {lean}`k`, and $`0` at $`-1` for even {lean}`k`. -/
 private def signedOrder (k : ℤ) (y : SchottkyDouble 𝕔𝔻) : ℤ :=
   if DoubleAlong.fold A y = -1 then seamOrder k * (k.natAbs % 2 : ℕ) else centerOrder k
 
@@ -468,8 +478,8 @@ private theorem signedOrder_inl_neg_one (k : ℤ) :
     signedOrder k (DoubleAlong.inl A (-1)) = seamOrder k * (k.natAbs % 2 : ℕ) := by
   simp [signedOrder, DoubleAlong.fold_inl]
 
-/-- At each of its zeros, the doubled section reads as a power of order `signedOrder k y` of the
-centred coordinate (or of its conjugate, for negative order), times a continuous nonvanishing
+/-- At each of its zeros, the doubled section reads as a power of order {lean}`signedOrder k y` of
+the centred coordinate (or of its conjugate, for negative order), times a continuous nonvanishing
 factor. -/
 private theorem exists_preferredChartReading_of_doubledSection_eq_zero (k : ℤ)
     {y : SchottkyDouble 𝕔𝔻} (hy : doubledSection k y = 0) :
@@ -486,8 +496,8 @@ private theorem exists_preferredChartReading_of_doubledSection_eq_zero (k : ℤ)
   · rw [chartAt_inl_neg_one, signedOrder_inl_neg_one, hk, Nat.cast_one, mul_one]
     exact exists_preferredChartReading_inl_neg_one k hk
 
-/-- The signed orders of the zeros of the doubled section add up to `k`: `±m` at each copy of
-`0` and `±e` at `-1`, where `|k| = 2m + e`. -/
+/-- The signed orders of the zeros of the doubled section add up to {lean}`k`: $`\pm m` at each copy
+of $`0` and $`\pm e` at $`-1`, where $`|k| = 2m + e`. -/
 private theorem sum_signedOrder (k : ℤ) (hZ : {y | doubledSection k y = 0}.Finite) :
     ∑ y ∈ hZ.toFinset, signedOrder k y = k := by
   classical
@@ -532,8 +542,9 @@ private theorem sum_signedOrder (k : ℤ) (hZ : {y | doubledSection k y = 0}.Fin
   · have := Int.ofNat_natAbs_of_nonpos (not_le.1 h).le
     omega
 
-/-- **Normalization of the boundary Maslov index** (McDuff–Salamon, Theorem C.3.5):
-`μ(ℂ, e^{ikθ/2} ℝ) = k` on the closed unit disc, for every integer `k`. -/
+/-- *Normalization of the boundary Maslov index* (McDuff–Salamon, Theorem C.3.5):
+$`\mu(\mathbb{C}, e^{ik\theta/2} \mathbb{R}) = k` on the closed unit disc, for every integer
+{lean}`k`. -/
 theorem maslovIndex_halfTwistCore (k : ℤ) :
     (halfTwistCore k).maslovIndex (isRealAlong_halfTwistCore k) = k := by
   have hZ : {y | doubledSection k y = 0}.Finite := by

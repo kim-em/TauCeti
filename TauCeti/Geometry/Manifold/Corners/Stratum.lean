@@ -9,80 +9,87 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Geometry.Manifold.Corners.Depth
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The depth strata of a manifold with corners
 
-A manifold with corners `M` is partitioned by the depth of its points
-(`ModelWithCorners.depth`): its *depth-`k` stratum* `I.depthStratum M k` is the set of points of
-depth `k`. The depth-zero stratum is the interior and is open; on a manifold with boundary
-modelled on the half-space the depth-one stratum is the boundary, and there are no strata of depth
-greater than one. The strata of higher depth are the edges and vertices of the corners: on the
-cube `[0, 1]³` the strata of depth `0, 1, 2, 3` are the open cube, the six open faces, the twelve
-open edges and the eight vertices.
+A manifold with corners $`M` is partitioned by the depth of its points
+({name}`ModelWithCorners.depth`): its _depth-$`k` stratum_ {forward}`ModelWithCorners.depthStratum`
+of $`I`, $`M` and $`k` is the set of points of depth $`k`. The depth-zero stratum is the interior
+and is open; on a manifold with boundary modelled on the half-space the depth-one stratum is the
+boundary, and there are no strata of depth greater than one. The strata of higher depth are the
+edges and vertices of the corners: on the cube $`[0, 1]^3` the strata of depth $`0, 1, 2, 3` are the
+open cube, the six open faces, the twelve open edges and the eight vertices.
 
-The main point of this file is that on a manifold modelled on the quadrant `[0, ∞)ⁿ` every stratum
-is itself a manifold, without boundary and of the expected dimension: on the quadrant `[0, ∞)²`
-the boundary, an L-shaped union of two half-axes, is not a smooth submanifold of `ℝ²` at the
-origin, where it has a corner, whereas its strata, the two open half-axes, of depth `1`, and the
-origin, of depth `2`, are. The depth-`k` stratum of a `C^1` manifold modelled on `[0, ∞)ⁿ` is a
-manifold modelled on `ℝⁿ⁻ᵏ`, of class `C^r` whenever the ambient manifold is
-(`TauCeti.isManifold_depthStratum`), and its inclusion is a `C^r` smooth embedding
-(`TauCeti.isSmoothEmbedding_subtypeVal_depthStratum`). The ambient `C^1` structure
-(`[IsManifold (𝓡c n) 1 M]`) is needed already to form the charts: without it the depth may depend
-on the chart. Its topology is the subspace
-topology, so it inherits Hausdorffness and second countability from `M`. This is what lets
+The main point of this file is that on a manifold modelled on the quadrant $`[0, \infty)^n` every
+stratum is itself a manifold, without boundary and of the expected dimension: on the quadrant
+$`[0, \infty)^2` the boundary, an L-shaped union of two half-axes, is not a smooth submanifold of
+$`\mathbb{R}^2` at the origin, where it has a corner, whereas its strata, the two open half-axes, of
+depth $`1`, and the origin, of depth $`2`, are. The depth-$`k` stratum of a $`C^1` manifold modelled
+on $`[0, \infty)^n` is a manifold modelled on $`\mathbb{R}^{n-k}`, of class $`C^r` whenever the
+ambient manifold is ({forward}`TauCeti.isManifold_depthStratum`), and its inclusion is a $`C^r`
+smooth embedding ({forward}`TauCeti.isSmoothEmbedding_subtypeVal_depthStratum`). The ambient $`C^1`
+structure ({name}`IsManifold` for the model 𝓡c n on $`M` with smoothness $`1`) is needed already to
+form the charts: without it the depth may depend on the chart. Its topology is the subspace
+topology, so it inherits Hausdorffness and second countability from $`M`. This is what lets
 statements proved for manifolds without boundary, such as Sard's theorem, be applied to manifolds
 with corners one stratum at a time.
 
-The charts are read off the ambient charts. A point `p` of depth `k` is sent by the preferred
-chart at `p` to a point of the quadrant with exactly `k` vanishing coordinates. Near `p` the other
-coordinates stay positive, so there the points of depth `k` are exactly those at which the same
-`k` coordinates vanish (`ModelWithCorners.depth_modelWithCornersEuclideanQuadrant`, which uses
-the chart independence of the depth). Deleting these coordinates gives a chart of the stratum
-at `p`. A transition map between two such charts is an ambient transition map restricted to a
-coordinate face and composed with linear coordinate maps, so it is `C^r`.
+The charts are read off the ambient charts. A point $`p` of depth $`k` is sent by the preferred
+chart at $`p` to a point of the quadrant with exactly $`k` vanishing coordinates. Near $`p` the
+other coordinates stay positive, so there the points of depth $`k` are exactly those at which the
+same $`k` coordinates vanish ({name}`ModelWithCorners.depth_modelWithCornersEuclideanQuadrant`,
+which uses the chart independence of the depth). Deleting these coordinates gives a chart of the
+stratum at $`p`. A transition map between two such charts is an ambient transition map restricted to
+a coordinate face and composed with linear coordinate maps, so it is $`C^r`.
 
 ## Main definitions
 
-* `ModelWithCorners.depthStratum`: the depth-`k` stratum of a manifold with corners.
-* `TauCeti.depthStratumChartedSpace`: the charted-space structure on the depth-`k` stratum of a
-  `C^1` manifold modelled on `[0, ∞)ⁿ`, modelled on `EuclideanSpace ℝ (Fin (n - k))`.
+* {forward}`ModelWithCorners.depthStratum`: the depth-$`k` stratum of a manifold with corners.
+* {forward}`TauCeti.depthStratumChartedSpace`: the charted-space structure on the depth-$`k` stratum
+  of a $`C^1` manifold modelled on $`[0, \infty)^n`, modelled on
+  {forward_lean}`EuclideanSpace ℝ (Fin (n - k))`.
 
 ## Main results
 
-* `ModelWithCorners.iUnion_depthStratum`, `ModelWithCorners.pairwise_disjoint_depthStratum`,
-  `ModelWithCorners.depthStratum_eq_empty_of_finrank_lt`: the strata partition the manifold, and
-  only the strata of depth at most its dimension are nonempty.
-* `ModelWithCorners.depthStratum_zero`: the depth-zero stratum is the interior.
-* `ModelWithCorners.depthStratum_modelWithCornersEuclideanHalfSpace_one`,
-  `ModelWithCorners.depthStratum_modelWithCornersEuclideanHalfSpace_eq_empty_of_one_lt`: on a
-  manifold modelled on the half-space, the depth-one stratum is the boundary and there are no
+* {forward}`ModelWithCorners.iUnion_depthStratum`,
+  {forward}`ModelWithCorners.pairwise_disjoint_depthStratum`,
+  {forward}`ModelWithCorners.depthStratum_eq_empty_of_finrank_lt`: the strata partition the
+  manifold, and only the strata of depth at most its dimension are nonempty.
+* {forward}`ModelWithCorners.depthStratum_zero`: the depth-zero stratum is the interior.
+* {forward}`ModelWithCorners.depthStratum_modelWithCornersEuclideanHalfSpace_one`,
+  {forward}`ModelWithCorners.depthStratum_modelWithCornersEuclideanHalfSpace_eq_empty_of_one_lt`: on
+  a manifold modelled on the half-space, the depth-one stratum is the boundary and there are no
   strata of higher depth.
-* `TauCeti.card_filter_chartAt_eq_of_mem_depthStratum`: on a `C^1` manifold modelled on the
-  quadrant, a point of the depth-`k` stratum has exactly `k` vanishing coordinates in its preferred
-  chart.
-* `TauCeti.depthStratumChartedSpace_atlas`, `TauCeti.depthStratumChartedSpace_chartAt_source` and
-  its companions: the atlas of the stratum is the range of its preferred charts, which read the
-  ambient preferred charts with the vanishing coordinates deleted.
-* `TauCeti.isManifold_depthStratum`: the depth-`k` stratum of a `C^1` manifold modelled on the
-  quadrant that is `C^r` is a `C^r` manifold without boundary.
-* `TauCeti.isImmersion_subtypeVal_depthStratum`,
-  `TauCeti.isSmoothEmbedding_subtypeVal_depthStratum`: under the same hypotheses its inclusion is a
-  `C^r` immersion and a `C^r` smooth embedding.
+* {forward}`TauCeti.card_filter_chartAt_eq_of_mem_depthStratum`: on a $`C^1` manifold modelled on
+  the quadrant, a point of the depth-$`k` stratum has exactly $`k` vanishing coordinates in its
+  preferred chart.
+* {forward}`TauCeti.depthStratumChartedSpace_atlas`,
+  {forward}`TauCeti.depthStratumChartedSpace_chartAt_source` and its companions: the atlas of the
+  stratum is the range of its preferred charts, which read the ambient preferred charts with the
+  vanishing coordinates deleted.
+* {forward}`TauCeti.isManifold_depthStratum`: the depth-$`k` stratum of a $`C^1` manifold modelled
+  on the quadrant that is $`C^r` is a $`C^r` manifold without boundary.
+* {forward}`TauCeti.isImmersion_subtypeVal_depthStratum`,
+  {forward}`TauCeti.isSmoothEmbedding_subtypeVal_depthStratum`: under the same hypotheses its
+  inclusion is a $`C^r` immersion and a $`C^r` smooth embedding.
 
 ## References
 
-* D. Joyce, *On manifolds with corners*, in Advances in Geometric Analysis, Adv. Lect. Math. 21,
+* D. Joyce, _On manifolds with corners_, in Advances in Geometric Analysis, Adv. Lect. Math. 21,
   International Press, 2012, 225–258, §2 (the depth stratification).
 
 The formal construction of the stratum charts follows that of the boundary charts of a manifold
-modelled on the half-space, `TauCeti.boundaryChartedSpace` in
-`TauCeti.Geometry.Manifold.Boundary.Charts`: an ambient chart is restricted to a coordinate face
-with `OpenPartialHomeomorph.subtypeCoord` and composed with the deletion of the vanishing
-coordinates, and the transition maps are ambient transition maps precomposed with a coordinate
-insertion and followed by a coordinate deletion. Here the face is cut out by the `k` coordinates
-vanishing at the base point rather than by the zeroth coordinate of the half-space.
+modelled on the half-space,
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.Charts")}`TauCeti.boundaryChartedSpace` in
+{module -checked}`TauCeti.Geometry.Manifold.Boundary.Charts`: an ambient chart is restricted to a
+coordinate face with {name}`OpenPartialHomeomorph.subtypeCoord` and composed with the deletion of
+the vanishing coordinates, and the transition maps are ambient transition maps precomposed with a
+coordinate insertion and followed by a coordinate deletion. Here the face is cut out by the $`k`
+coordinates vanishing at the base point rather than by the zeroth coordinate of the half-space.
 -/
 
 public section
@@ -98,8 +105,8 @@ namespace ModelWithCorners
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The **depth-`k` stratum** of a manifold with corners `M`: the set of its points of depth `k`
-(`ModelWithCorners.depth`). -/
+/-- The *depth-{lean}`k` stratum* of a manifold with corners {lean}`M`: the set of its points of
+depth {lean}`k` ({name}`ModelWithCorners.depth`). -/
 def depthStratum (k : ℕ) : Set M :=
   {x | I.depth x = k}
 
@@ -109,7 +116,7 @@ variable {I M}
 theorem mem_depthStratum {k : ℕ} {x : M} : x ∈ I.depthStratum M k ↔ I.depth x = k :=
   Iff.rfl
 
-/-- A point of the depth-`k` stratum has depth `k`. -/
+/-- A point of the depth-{lean}`k` stratum has depth {lean}`k`. -/
 @[simp, grind =]
 theorem depth_subtypeVal_depthStratum {k : ℕ} (p : I.depthStratum M k) : I.depth (p : M) = k :=
   p.prop
@@ -139,7 +146,7 @@ theorem depthStratum_zero : I.depthStratum M 0 = I.interior M := by
   ext x
   simp [ModelWithCorners.interior]
 
-/-- The depth-zero stratum of a `C^r` manifold, `r ≠ 0`, is open. -/
+/-- The depth-zero stratum of a $`C^r` manifold, $`r \ne 0`, is open. -/
 theorem isOpen_depthStratum_zero {r : WithTop ℕ∞} [IsManifold I r M] (hr : r ≠ 0) :
     IsOpen (I.depthStratum M 0) :=
   depthStratum_zero (I := I) (M := M) ▸ I.isOpen_interior hr
@@ -173,13 +180,13 @@ open EuclideanSpace (finsetComplEquivProd finsetComplEquivProd_symm_mk_fst_zero
 variable {n k : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanQuadrant n) M]
 
 variable (n) in
-/-- The coordinates vanishing at the image of `x` in its preferred chart. -/
+/-- The coordinates vanishing at the image of {lean}`x` in its preferred chart. -/
 private def zeroCoords (x : M) : Finset (Fin n) :=
   {i | (chartAt (EuclideanQuadrant n) x x).val i = 0}
 
 variable (n) in
-/-- The part of the preferred chart domain at `x` on which the coordinates that do not vanish at
-`x` stay positive. -/
+/-- The part of the preferred chart domain at {lean}`x` on which the coordinates that do not vanish
+at {lean}`x` stay positive. -/
 private def stratumDomain (x : M) : Set M :=
   (chartAt (EuclideanQuadrant n) x).source ∩
     {y | ∀ i ∉ zeroCoords n x, 0 < (chartAt (EuclideanQuadrant n) x y).val i}
@@ -197,18 +204,18 @@ private theorem mem_stratumDomain (x : M) : x ∈ stratumDomain n x := by
   simpa [zeroCoords] using hi
 
 variable (n) in
-/-- The preferred chart at `x`, restricted to `stratumDomain n x`. -/
+/-- The preferred chart at {lean}`x`, restricted to {lean}`stratumDomain n x`. -/
 private def stratumAmbientChart (x : M) : OpenPartialHomeomorph M (EuclideanQuadrant n) :=
   (chartAt (EuclideanQuadrant n) x).restrOpen _ (isOpen_stratumDomain (n := n) x)
 
 variable (k) in
-/-- The parametrization of the stratum through `x` near `x`: insert a vector outside the
-coordinates vanishing at `x` and read it in the quadrant. -/
+/-- The parametrization of the stratum through {lean}`x` near {lean}`x`: insert a vector outside the
+coordinates vanishing at {lean}`x` and read it in the quadrant. -/
 private def stratumParam (x : M) (hx : #(zeroCoords n x) = k)
     (w : EuclideanSpace ℝ (Fin (n - k))) : EuclideanQuadrant n :=
   (𝓡c n).symm ((finsetComplEquivProd ℝ (zeroCoords n x) hx).symm (w, 0))
 
-/-- The coordinates of a point of the quadrant outside those vanishing at `x`. -/
+/-- The coordinates of a point of the quadrant outside those vanishing at {lean}`x`. -/
 private def stratumProj (x : M) (hx : #(zeroCoords n x) = k) (h : EuclideanQuadrant n) :
     EuclideanSpace ℝ (Fin (n - k)) :=
   (finsetComplEquivProd ℝ (zeroCoords n x) hx ((𝓡c n) h)).1
@@ -282,8 +289,8 @@ private theorem leftInvOn_stratumProj_stratumParam (x : M) (hx : #(zeroCoords n 
 
 variable [IsManifold (𝓡c n) 1 M]
 
-/-- On a `C^1` manifold modelled on the quadrant, a point of the depth-`k` stratum has exactly `k`
-coordinates vanishing at its image in its preferred chart. -/
+/-- On a $`C^1` manifold modelled on the quadrant, a point of the depth-{lean}`k` stratum has
+exactly {lean}`k` coordinates vanishing at its image in its preferred chart. -/
 theorem card_filter_chartAt_eq_of_mem_depthStratum {x : M} (hx : x ∈ (𝓡c n).depthStratum M k) :
     #{i | (chartAt (EuclideanQuadrant n) x x).val i = 0} = k :=
   (ModelWithCorners.depth_eq_card_filter_chartAt one_ne_zero (mem_chart_source _ x)).symm.trans hx
@@ -291,8 +298,8 @@ theorem card_filter_chartAt_eq_of_mem_depthStratum {x : M} (hx : x ∈ (𝓡c n)
 private theorem card_zeroCoords (x : M) : #(zeroCoords n x) = (𝓡c n).depth x :=
   (ModelWithCorners.depth_eq_card_filter_chartAt one_ne_zero (mem_chart_source _ x)).symm
 
-/-- On `stratumDomain n x`, the points of the depth of `x` are those whose image in the chart at
-`x` vanishes on `zeroCoords n x`. -/
+/-- On {lean}`stratumDomain n x`, the points of the depth of {lean}`x` are those whose image in the
+chart at {lean}`x` vanishes on {lean}`zeroCoords n x`. -/
 private theorem depth_eq_iff {x y : M} (hy : y ∈ stratumDomain n x) :
     (𝓡c n).depth y = (𝓡c n).depth x ↔
       ∀ i ∈ zeroCoords n x, (chartAt (EuclideanQuadrant n) x y).val i = 0 := by
@@ -326,7 +333,8 @@ private theorem stratumParam_stratumProj {x : M} {hx : #(zeroCoords n x) = k} {y
 private theorem card_zeroCoords_eq (p : (𝓡c n).depthStratum M k) : #(zeroCoords n p.val) = k :=
   card_filter_chartAt_eq_of_mem_depthStratum p.prop
 
-/-- The parametrization of the stratum at `p`, with the coordinates vanishing at `p` written out. -/
+/-- The parametrization of the stratum at {lean}`p`, with the coordinates vanishing at {lean}`p`
+written out. -/
 private theorem stratumParam_eq (p : (𝓡c n).depthStratum M k)
     (w : EuclideanSpace ℝ (Fin (n - k))) :
     stratumParam k p.val (card_zeroCoords_eq p) w =
@@ -336,8 +344,8 @@ private theorem stratumParam_eq (p : (𝓡c n).depthStratum M k)
   rw [stratumParam]
   dsimp only [zeroCoords]
 
-/-- The chart of the depth-`k` stratum at `p`: the ambient chart at `p`, restricted to the stratum
-near `p`, with the coordinates vanishing at `p` deleted. -/
+/-- The chart of the depth-{lean}`k` stratum at {lean}`p`: the ambient chart at {lean}`p`,
+restricted to the stratum near {lean}`p`, with the coordinates vanishing at {lean}`p` deleted. -/
 private def stratumChart (p : (𝓡c n).depthStratum M k) :
     OpenPartialHomeomorph ((𝓡c n).depthStratum M k) (EuclideanSpace ℝ (Fin (n - k))) :=
   (stratumAmbientChart n p.val).subtypeCoord _ ⟨p⟩ (stratumParam k p.val (card_zeroCoords_eq p))
@@ -376,8 +384,8 @@ private theorem coe_stratumChart_symm_apply (p : (𝓡c n).depthStratum M k)
   apply OpenPartialHomeomorph.coe_subtypeCoord_symm_apply
   exacts [symm_stratumParam_mem, stratumParam_stratumProj, hw]
 
-/-- A point of the target of the stratum chart at `p` is sent into the target of the ambient
-chart at `p`, where the quadrant inclusion reads it as a coordinate insertion. -/
+/-- A point of the target of the stratum chart at {lean}`p` is sent into the target of the ambient
+chart at {lean}`p`, where the quadrant inclusion reads it as a coordinate insertion. -/
 private theorem stratumParam_mem_target_of_mem {p : (𝓡c n).depthStratum M k}
     {w : EuclideanSpace ℝ (Fin (n - k))} (hw : w ∈ (stratumChart p).target) :
     stratumParam k p.val (card_zeroCoords_eq p) w ∈ (chartAt (EuclideanQuadrant n) p.val).target ∧
@@ -387,7 +395,7 @@ private theorem stratumParam_mem_target_of_mem {p : (𝓡c n).depthStratum M k}
   exact ⟨(mem_stratumAmbientChart_target.1 hw).1,
     stratumParam_eq_of_nonneg fun j ↦ (pos_of_mem_target hw j).le⟩
 
-/-- The transition maps between stratum charts are `C^r`: through the coordinate splittings at the
+/-- The transition maps between stratum charts are $`C^r`: through the coordinate splittings at the
 two base points they are the ambient transition maps, restricted to a coordinate face. -/
 private theorem contDiffOn_stratumChart_symm_trans {r : WithTop ℕ∞} [IsManifold (𝓡c n) r M]
     (p q : (𝓡c n).depthStratum M k) :
@@ -420,12 +428,14 @@ private theorem contDiffOn_stratumChart_symm_trans {r : WithTop ℕ∞} [IsManif
       coe_stratumChart_symm_apply p hw₁]
     simp [A, B, stratumProj, stratumParam]
 
-/-- The canonical charted-space structure on the depth-`k` stratum of a `C^1` manifold modelled
-on the quadrant `[0, ∞)ⁿ`, modelled on `ℝⁿ⁻ᵏ`. The chart at `p` is the preferred ambient chart at
-`p`, restricted to the points near `p` where the coordinates positive at `p` stay positive, with
-the `k` coordinates vanishing at `p` deleted. The implementation is opaque; use
-`TauCeti.depthStratumChartedSpace_atlas`, `TauCeti.depthStratumChartedSpace_chartAt_source` and
-its companions, `TauCeti.isManifold_depthStratum` and `TauCeti.isImmersion_subtypeVal_depthStratum`.
+/-- The canonical charted-space structure on the depth-{lean}`k` stratum of a $`C^1` manifold
+modelled on the quadrant $`[0, \infty)^n`, modelled on $`\mathbb{R}^{n-k}`. The chart at $`p` is the
+preferred ambient chart at $`p`, restricted to the points near $`p` where the coordinates positive
+at $`p` stay positive, with the {lean}`k` coordinates vanishing at $`p` deleted. The implementation
+is opaque; use {forward}`TauCeti.depthStratumChartedSpace_atlas`,
+{forward}`TauCeti.depthStratumChartedSpace_chartAt_source` and its companions,
+{forward}`TauCeti.isManifold_depthStratum` and
+{forward}`TauCeti.isImmersion_subtypeVal_depthStratum`.
 -/
 @[irreducible, instance] noncomputable def depthStratumChartedSpace :
     ChartedSpace (EuclideanSpace ℝ (Fin (n - k))) ((𝓡c n).depthStratum M k) where
@@ -442,16 +452,16 @@ private theorem depthStratumChartedSpace_chartAt (p : (𝓡c n).depthStratum M k
   rfl
 
 variable (M k) in
-/-- The atlas of the depth-`k` stratum is the range of its preferred charts. -/
+/-- The atlas of the depth-{lean}`k` stratum is the range of its preferred charts. -/
 theorem depthStratumChartedSpace_atlas :
     atlas (EuclideanSpace ℝ (Fin (n - k))) ((𝓡c n).depthStratum M k) =
       range (chartAt (EuclideanSpace ℝ (Fin (n - k)))) := by
   unfold atlas chartAt depthStratumChartedSpace
   rfl
 
-/-- The source of the preferred chart of the depth-`k` stratum at `p` is the part of the stratum
-that the preferred ambient chart at `p` sees and on which the coordinates not vanishing at `p` stay
-positive. -/
+/-- The source of the preferred chart of the depth-{lean}`k` stratum at {lean}`p` is the part of the
+stratum that the preferred ambient chart at {lean}`p` sees and on which the coordinates not
+vanishing at {lean}`p` stay positive. -/
 theorem depthStratumChartedSpace_chartAt_source (p : (𝓡c n).depthStratum M k) :
     (chartAt (EuclideanSpace ℝ (Fin (n - k))) p).source =
       Subtype.val ⁻¹' ((chartAt (EuclideanQuadrant n) p.val).source ∩
@@ -459,9 +469,9 @@ theorem depthStratumChartedSpace_chartAt_source (p : (𝓡c n).depthStratum M k)
           0 < (chartAt (EuclideanQuadrant n) p.val y).val i}) := by
   rw [depthStratumChartedSpace_chartAt, stratumChart_source, stratumDomain, zeroCoords]
 
-/-- The target of the preferred chart of the depth-`k` stratum at `p`: the vectors with positive
-coordinates whose insertion outside the `k` coordinates vanishing at `p` lies in the target of the
-preferred ambient chart at `p`. -/
+/-- The target of the preferred chart of the depth-{lean}`k` stratum at {lean}`p`: the vectors with
+positive coordinates whose insertion outside the {lean}`k` coordinates vanishing at {lean}`p` lies
+in the target of the preferred ambient chart at {lean}`p`. -/
 theorem depthStratumChartedSpace_chartAt_target (p : (𝓡c n).depthStratum M k) :
     (chartAt (EuclideanSpace ℝ (Fin (n - k))) p).target =
       {w | (∀ j, 0 < w j) ∧ (𝓡c n).symm ((finsetComplEquivProd ℝ _
@@ -480,8 +490,9 @@ theorem depthStratumChartedSpace_chartAt_target (p : (𝓡c n).depthStratum M k)
   rw [h]
   exact (forall_finsetComplEquivProd_symm_mk_zero_iff (0 < ·) w).2 hpos i hi
 
-/-- The preferred chart of the depth-`k` stratum at `p` reads a point through the preferred
-ambient chart at `p` and deletes the `k` coordinates vanishing at `p`. -/
+/-- The preferred chart of the depth-{lean}`k` stratum at {lean}`p` reads a point through the
+preferred ambient chart at {lean}`p` and deletes the {lean}`k` coordinates vanishing at {lean}`p`.
+-/
 theorem depthStratumChartedSpace_chartAt_apply (p q : (𝓡c n).depthStratum M k) :
     chartAt (EuclideanSpace ℝ (Fin (n - k))) p q =
       (finsetComplEquivProd ℝ _ (card_filter_chartAt_eq_of_mem_depthStratum p.prop)
@@ -489,9 +500,9 @@ theorem depthStratumChartedSpace_chartAt_apply (p q : (𝓡c n).depthStratum M k
   rw [depthStratumChartedSpace_chartAt, stratumChart_apply, stratumProj]
   dsimp only [zeroCoords]
 
-/-- On its target, the inverse of the preferred chart of the depth-`k` stratum at `p` inserts zeros
-at the `k` coordinates vanishing at `p` and applies the inverse of the preferred ambient chart at
-`p`. -/
+/-- On its target, the inverse of the preferred chart of the depth-{lean}`k` stratum at {lean}`p`
+inserts zeros at the {lean}`k` coordinates vanishing at {lean}`p` and applies the inverse of the
+preferred ambient chart at {lean}`p`. -/
 theorem depthStratumChartedSpace_chartAt_symm_apply (p : (𝓡c n).depthStratum M k)
     {w : EuclideanSpace ℝ (Fin (n - k))}
     (hw : w ∈ (chartAt (EuclideanSpace ℝ (Fin (n - k))) p).target) :
@@ -502,9 +513,9 @@ theorem depthStratumChartedSpace_chartAt_symm_apply (p : (𝓡c n).depthStratum 
   rw [depthStratumChartedSpace_chartAt] at hw ⊢
   rw [coe_stratumChart_symm_apply p hw, stratumParam_eq]
 
-/-- **The depth-`k` stratum of a `C^1` manifold modelled on the quadrant `[0, ∞)ⁿ` that is `C^r`
-is a `C^r` manifold without boundary**, modelled on `ℝⁿ⁻ᵏ`. Both `[IsManifold (𝓡c n) 1 M]` and
-`[IsManifold (𝓡c n) r M]` are assumed. -/
+/-- *The depth-{lean}`k` stratum of a $`C^1` manifold modelled on the quadrant $`[0, \infty)^n` that
+is $`C^r` is a $`C^r` manifold without boundary*, modelled on $`\mathbb{R}^{n-k}`. Both
+{lean}`[IsManifold (𝓡c n) 1 M]` and {lean}`[IsManifold (𝓡c n) r M]` are assumed. -/
 instance isManifold_depthStratum {r : WithTop ℕ∞} [IsManifold (𝓡c n) r M] :
     IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin (n - k))) r ((𝓡c n).depthStratum M k) := by
   refine isManifold_of_contDiffOn _ r _ ?_
@@ -512,8 +523,8 @@ instance isManifold_depthStratum {r : WithTop ℕ∞} [IsManifold (𝓡c n) r M]
   rintro _ _ ⟨p, rfl⟩ ⟨q, rfl⟩
   simpa [depthStratumChartedSpace_chartAt] using contDiffOn_stratumChart_symm_trans p q
 
-/-- The inclusion of the depth-`k` stratum of a `C^1` manifold modelled on the quadrant `[0, ∞)ⁿ`
-that is `C^r` is a `C^r` immersion. -/
+/-- The inclusion of the depth-{lean}`k` stratum of a $`C^1` manifold modelled on the quadrant
+$`[0, \infty)^n` that is $`C^r` is a $`C^r` immersion. -/
 theorem isImmersion_subtypeVal_depthStratum {r : WithTop ℕ∞} [IsManifold (𝓡c n) r M] :
     Manifold.IsImmersion 𝓘(ℝ, EuclideanSpace ℝ (Fin (n - k))) (𝓡c n) r
       (Subtype.val : (𝓡c n).depthStratum M k → M) := by
@@ -534,8 +545,8 @@ theorem isImmersion_subtypeVal_depthStratum {r : WithTop ℕ∞} [IsManifold (�
     coe_stratumChart_symm_apply p hw₁]
   rw [(chartAt (EuclideanQuadrant n) p.val).right_inv hw₂, hw₃]
 
-/-- The inclusion of the depth-`k` stratum of a `C^1` manifold modelled on the quadrant `[0, ∞)ⁿ`
-that is `C^r` is a `C^r` smooth embedding. -/
+/-- The inclusion of the depth-{lean}`k` stratum of a $`C^1` manifold modelled on the quadrant
+$`[0, \infty)^n` that is $`C^r` is a $`C^r` smooth embedding. -/
 theorem isSmoothEmbedding_subtypeVal_depthStratum {r : WithTop ℕ∞} [IsManifold (𝓡c n) r M] :
     Manifold.IsSmoothEmbedding 𝓘(ℝ, EuclideanSpace ℝ (Fin (n - k))) (𝓡c n) r
       (Subtype.val : (𝓡c n).depthStratum M k → M) :=

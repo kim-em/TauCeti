@@ -6,35 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed unit disc with Cayley charts centered at boundary points
 
-The closed unit disc `Complex.UnitClosedDisc` is a Riemann surface with boundary whose atlas
-consists of the Cayley charts `Complex.UnitClosedDisc.cayleyChart ζ`, `z ↦ I (ζ - z) / (ζ + z)`,
-one for each point `ζ` of the unit circle. Its preferred chart at a point uses only `ζ = ±1`. The
-type synonym `TauCeti.CenteredClosedDisc` carries the same atlas but a different choice of
-preferred charts: at a point `ζ` of the unit circle it is the Cayley chart centered at `ζ`, which
-sends `ζ` to `0`, and at an interior point it is the preferred chart of `𝕔𝔻`. So finite bundle
-atlases over `TauCeti.CenteredClosedDisc` can use the Cayley chart centered at any boundary point,
-as in the half-disc charts of `TauCeti.CenteredClosedDisc.cayleyChart_image_halfDiscDom`.
+The closed unit disc {name}`Complex.UnitClosedDisc` is a Riemann surface with boundary whose atlas
+consists of the Cayley charts {forward_lean}`Complex.UnitClosedDisc.cayleyChart ζ`,
+$`z \mapsto I (\zeta - z) / (\zeta + z)`, one for each point $`\zeta` of the unit circle. Its
+preferred chart at a point uses only $`\zeta = \pm1`. The type synonym
+{forward}`TauCeti.CenteredClosedDisc` carries the same atlas but a different choice of preferred
+charts: at a point $`\zeta` of the unit circle it is the Cayley chart centered at $`\zeta`, which
+sends $`\zeta` to $`0`, and at an interior point it is the preferred chart of $`\mathbb{D}`. So
+finite bundle atlases over {forward}`TauCeti.CenteredClosedDisc` can use the Cayley chart centered
+at any boundary point, as in the half-disc charts of
+{forward}`TauCeti.CenteredClosedDisc.cayleyChart_image_halfDiscDom`.
 
-The Cayley chart centered at `ζ` maps the points `z` of the closed disc with
-`‖ζ - z‖ < r ‖ζ + z‖` onto the half-disc `D⁺_r = {w : ‖w‖ < r, 0 ≤ im w}`
-(`Complex.UnitClosedDisc.cayleyChart_image_setOf_lt`), since `‖I (ζ - z) / (ζ + z)‖` is
-`‖ζ - z‖ / ‖ζ + z‖`.
+The Cayley chart centered at $`\zeta` maps the points $`z` of the closed disc with
+$`\|\zeta - z\| < r \|\zeta + z\|` onto the half-disc
+$`D^+_r = \{w : \|w\| < r,\ 0 \le \operatorname{im}(w)\}`
+({name}`Complex.UnitClosedDisc.cayleyChart_image_setOf_lt`), since
+$`\|I (\zeta - z) / (\zeta + z)\|` is $`\|\zeta - z\| / \|\zeta + z\|`.
 
 ## Main declarations
 
-* `TauCeti.CenteredClosedDisc`: the closed unit disc with the Cayley charts centered at boundary
-  points as preferred charts.
-* `TauCeti.CenteredClosedDisc.instHasGroupoid`: it is a Riemann surface with boundary, with the
-  same atlas as `Complex.UnitClosedDisc` (`TauCeti.CenteredClosedDisc.mem_atlas_iff`).
-* `TauCeti.CenteredClosedDisc.chartAt_of_norm_eq_one`: at a point `ζ` of the unit circle, the
-  preferred chart is the Cayley chart centered at `ζ`.
-* `TauCeti.CenteredClosedDisc.halfDiscDom`,
-  `TauCeti.CenteredClosedDisc.cayleyChart_image_halfDiscDom`: half-disc chart domains and their
-  images.
+* {forward}`TauCeti.CenteredClosedDisc`: the closed unit disc with the Cayley charts centered at
+  boundary points as preferred charts.
+* {forward}`TauCeti.CenteredClosedDisc.instHasGroupoid`: it is a Riemann surface with boundary, with
+  the same atlas as {name}`Complex.UnitClosedDisc`
+  ({forward}`TauCeti.CenteredClosedDisc.mem_atlas_iff`).
+* {forward}`TauCeti.CenteredClosedDisc.chartAt_of_norm_eq_one`: at a point $`\zeta` of the unit
+  circle, the preferred chart is the Cayley chart centered at $`\zeta`.
+* {forward}`TauCeti.CenteredClosedDisc.halfDiscDom`,
+  {forward}`TauCeti.CenteredClosedDisc.cayleyChart_image_halfDiscDom`: half-disc chart domains and
+  their images.
 -/
 
 public section
@@ -47,7 +54,7 @@ open scoped Manifold Complex.UnitDisc
 namespace TauCeti
 
 /-- The closed unit disc with the Cayley charts centered at boundary points as preferred charts:
-a type synonym for `Complex.UnitClosedDisc` with the same topology and atlas. -/
+a type synonym for {name}`Complex.UnitClosedDisc` with the same topology and atlas. -/
 @[expose] def CenteredClosedDisc : Type := 𝕔𝔻
 
 namespace CenteredClosedDisc
@@ -58,10 +65,10 @@ instance : CompactSpace CenteredClosedDisc := inferInstanceAs (CompactSpace 𝕔
 
 instance : T2Space CenteredClosedDisc := inferInstanceAs (T2Space 𝕔𝔻)
 
-/-- A point of the closed disc as a point of `TauCeti.CenteredClosedDisc`. -/
+/-- A point of the closed disc as a point of {name}`TauCeti.CenteredClosedDisc`. -/
 def ofDisc : 𝕔𝔻 ≃ CenteredClosedDisc := Equiv.refl _
 
-/-- A point of `TauCeti.CenteredClosedDisc` as a point of `ℂ`. -/
+/-- A point of {name}`TauCeti.CenteredClosedDisc` as a point of $`\mathbb{C}`. -/
 @[coe] def toComplex (z : CenteredClosedDisc) : ℂ := ((ofDisc.symm z : 𝕔𝔻) : ℂ)
 
 instance : CoeOut CenteredClosedDisc ℂ := ⟨toComplex⟩
@@ -92,7 +99,8 @@ theorem coe_inj {z w : CenteredClosedDisc} : (z : ℂ) = w ↔ z = w :=
 theorem ext {z w : CenteredClosedDisc} (h : (z : ℂ) = w) : z = w :=
   coe_injective h
 
-/-- The point of `TauCeti.CenteredClosedDisc` with coordinate `z`, for `‖z‖ ≤ 1`. -/
+/-- The point of {name}`TauCeti.CenteredClosedDisc` with coordinate {lean}`z`, for $`\|z\| \le 1`.
+-/
 def mk (z : ℂ) (hz : ‖z‖ ≤ 1) : CenteredClosedDisc := ofDisc (Complex.UnitClosedDisc.mk z hz)
 
 @[simp]
@@ -103,19 +111,20 @@ theorem coe_mk (z : ℂ) (hz : ‖z‖ ≤ 1) : (mk z hz : ℂ) = z := by
 theorem mk_coe (z : CenteredClosedDisc) (hz : ‖(z : ℂ)‖ ≤ 1 := norm_le_one z) : mk z hz = z :=
   ext (coe_mk _ _)
 
-/-- The center of the preferred Cayley chart at `z`: `z` itself on the unit circle, and the
-center `Complex.UnitClosedDisc.chartCenter z` of the preferred chart of `𝕔𝔻` otherwise. -/
+/-- The center of the preferred Cayley chart at {lean}`z`: {lean}`z` itself on the unit circle, and
+the center {lean}`Complex.UnitClosedDisc.chartCenter z` of the preferred chart of {lean}`𝕔𝔻`
+otherwise. -/
 def chartCenter (z : CenteredClosedDisc) : ℂ :=
   open Classical in
   if ‖(z : ℂ)‖ = 1 then z else Complex.UnitClosedDisc.chartCenter (ofDisc.symm z)
 
-/-- The defining formula of `TauCeti.CenteredClosedDisc.chartCenter`. -/
+/-- The defining formula of {name}`TauCeti.CenteredClosedDisc.chartCenter`. -/
 theorem chartCenter_def (z : CenteredClosedDisc) :
     chartCenter z = open Classical in
       if ‖(z : ℂ)‖ = 1 then (z : ℂ) else Complex.UnitClosedDisc.chartCenter (ofDisc.symm z) :=
   (rfl)
 
-/-- At a point off the unit circle, the preferred chart is that of `𝕔𝔻`. -/
+/-- At a point off the unit circle, the preferred chart is that of {lean}`𝕔𝔻`. -/
 theorem chartCenter_of_norm_ne_one {z : CenteredClosedDisc} (hz : ‖(z : ℂ)‖ ≠ 1) :
     chartCenter z = Complex.UnitClosedDisc.chartCenter (ofDisc.symm z) := by
   simp [chartCenter_def, hz]
@@ -132,7 +141,7 @@ theorem chartCenter_of_norm_eq_one {z : CenteredClosedDisc} (hz : ‖(z : ℂ)�
     chartCenter z = z := by
   simp [chartCenter_def, hz]
 
-/-- At `0` the preferred chart is centered at `1`. -/
+/-- At $`0` the preferred chart is centered at $`1`. -/
 @[simp]
 theorem chartCenter_mk_zero : chartCenter (mk 0 (by simp)) = 1 := by
   rw [chartCenter_of_norm_ne_one (by simp), Complex.UnitClosedDisc.chartCenter_def]
@@ -147,7 +156,7 @@ theorem coe_ne_neg_chartCenter (z : CenteredClosedDisc) : (z : ℂ) ≠ -chartCe
   · rw [chartCenter_of_norm_ne_one h, ← coe_ofDisc_symm]
     exact Complex.UnitClosedDisc.coe_ne_neg_chartCenter _
 
-/-- The Cayley chart centered at `ζ`, on `TauCeti.CenteredClosedDisc`. -/
+/-- The Cayley chart centered at {lean}`ζ`, on {name}`TauCeti.CenteredClosedDisc`. -/
 def cayleyChart (ζ : ℂ) (hζ : ‖ζ‖ = 1) :
     OpenPartialHomeomorph CenteredClosedDisc ClosedUpperHalfPlane :=
   Complex.UnitClosedDisc.cayleyChart ζ hζ
@@ -157,7 +166,7 @@ theorem coe_cayleyChart_apply {ζ : ℂ} {hζ : ‖ζ‖ = 1} (z : CenteredClose
     (cayleyChart ζ hζ z : ℂ) = I * (ζ - z) / (ζ + z) :=
   Complex.UnitClosedDisc.coe_cayleyChart_apply _
 
-/-- The inverse of a Cayley chart is `w ↦ ζ (I - w) / (w + I)`. -/
+/-- The inverse of a Cayley chart is $`w \mapsto \zeta (I - w) / (w + I)`. -/
 @[simp]
 theorem coe_cayleyChart_symm_apply {ζ : ℂ} {hζ : ‖ζ‖ = 1} (w : ClosedUpperHalfPlane) :
     ((cayleyChart ζ hζ).symm w : ℂ) = ζ * (I - w) / (w + I) :=
@@ -173,14 +182,14 @@ theorem cayleyChart_target {ζ : ℂ} {hζ : ‖ζ‖ = 1} : (cayleyChart ζ hζ
   Complex.UnitClosedDisc.cayleyChart_target
 
 /-- The image of a point under a Cayley chart has positive imaginary part exactly when the point
-lies in the open unit disc (`Complex.UnitClosedDisc.im_cayleyChart_pos_iff`). -/
+lies in the open unit disc ({name}`Complex.UnitClosedDisc.im_cayleyChart_pos_iff`). -/
 theorem im_cayleyChart_pos_iff {ζ : ℂ} {hζ : ‖ζ‖ = 1} {z : CenteredClosedDisc} :
     0 < (cayleyChart ζ hζ z : ℂ).im ↔ ‖(z : ℂ)‖ < 1 :=
   -- `CenteredClosedDisc` and its `cayleyChart` are by definition `𝕔𝔻` and its Cayley chart.
   Complex.UnitClosedDisc.im_cayleyChart_pos_iff
 
-/-- The closed unit disc with the Cayley charts as atlas, the preferred chart at `z` being centered
-at `TauCeti.CenteredClosedDisc.chartCenter z`. -/
+/-- The closed unit disc with the Cayley charts as atlas, the preferred chart at $`z` being centered
+at {forward_lean}`TauCeti.CenteredClosedDisc.chartCenter z`. -/
 instance instChartedSpace : ChartedSpace ClosedUpperHalfPlane CenteredClosedDisc where
   atlas := {e | ∃ (ζ : ℂ) (hζ : ‖ζ‖ = 1), e = cayleyChart ζ hζ}
   chartAt z := cayleyChart (chartCenter z) (norm_chartCenter z)
@@ -191,18 +200,20 @@ theorem chartAt_eq (z : CenteredClosedDisc) :
     chartAt ClosedUpperHalfPlane z = cayleyChart (chartCenter z) (norm_chartCenter z) :=
   (rfl)
 
-/-- The preferred chart at `z` is the Cayley chart centered at `ζ` whenever `chartCenter z = ζ`. -/
+/-- The preferred chart at {lean}`z` is the Cayley chart centered at {lean}`ζ` whenever
+{lean}`chartCenter z = ζ`. -/
 theorem chartAt_eq_cayleyChart {z : CenteredClosedDisc} {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     (h : chartCenter z = ζ) : chartAt ClosedUpperHalfPlane z = cayleyChart ζ hζ := by
   subst h
   rfl
 
-/-- At a point `ζ` of the unit circle, the preferred chart is the Cayley chart centered at `ζ`. -/
+/-- At a point $`\zeta` of the unit circle, the preferred chart is the Cayley chart centered at
+$`\zeta`. -/
 theorem chartAt_of_norm_eq_one {z : CenteredClosedDisc} (hz : ‖(z : ℂ)‖ = 1) :
     chartAt ClosedUpperHalfPlane z = cayleyChart z hz :=
   chartAt_eq_cayleyChart hz (chartCenter_of_norm_eq_one hz)
 
-/-- The charts of the atlas are the Cayley charts, as for `Complex.UnitClosedDisc`. -/
+/-- The charts of the atlas are the Cayley charts, as for {name}`Complex.UnitClosedDisc`. -/
 theorem mem_atlas_iff {e : OpenPartialHomeomorph CenteredClosedDisc ClosedUpperHalfPlane} :
     e ∈ atlas ClosedUpperHalfPlane CenteredClosedDisc ↔
       ∃ (ζ : ℂ) (hζ : ‖ζ‖ = 1), e = cayleyChart ζ hζ :=
@@ -221,7 +232,8 @@ instance instHasGroupoid : HasGroupoid CenteredClosedDisc borderedHolomorphicGro
     rintro _ _ ⟨ζ, hζ, rfl⟩ ⟨ζ', hζ', rfl⟩
     exact cayleyChart_symm_trans_mem_borderedHolomorphicGroupoid ζ ζ' hζ hζ'
 
-/-- The domain `{z : ‖ζ - z‖ < r ‖ζ + z‖}` of the half-disc chart centered at `ζ`. -/
+/-- The domain {lean}`{z : CenteredClosedDisc | ‖ζ - z‖ < r * ‖ζ + z‖}` of the half-disc chart
+centered at {lean}`ζ`. -/
 def halfDiscDom (ζ : ℂ) (r : ℝ) : Set CenteredClosedDisc := {z | ‖ζ - z‖ < r * ‖ζ + z‖}
 
 @[simp]
@@ -234,7 +246,7 @@ theorem isOpen_halfDiscDom (ζ : ℂ) (r : ℝ) : IsOpen (halfDiscDom ζ r) :=
   isOpen_lt (continuous_const.sub continuous_coe).norm
     (continuous_const.mul (continuous_const.add continuous_coe).norm)
 
-/-- The closure of a half-disc domain does not contain `-ζ`, for `ζ ≠ 0`. -/
+/-- The closure of a half-disc domain does not contain $`-\zeta`, for $`\zeta \ne 0`. -/
 theorem closure_halfDiscDom_subset {ζ : ℂ} (hζ : ζ ≠ 0) (r : ℝ) :
     closure (halfDiscDom ζ r) ⊆ {z | (z : ℂ) ≠ -ζ} := by
   refine (closure_lt_subset_le (continuous_const.sub continuous_coe).norm
@@ -244,9 +256,10 @@ theorem closure_halfDiscDom_subset {ζ : ℂ} (hζ : ζ ≠ 0) (r : ℝ) :
   simp only [hzζ, sub_neg_eq_add, add_neg_cancel, norm_zero, mul_zero, ← two_mul, norm_mul] at hz
   linarith [mul_pos (norm_pos_iff.2 (two_ne_zero : (2 : ℂ) ≠ 0)) (norm_pos_iff.2 hζ)]
 
-/-- **Half-disc charts.** The Cayley chart centered at `ζ` maps the half-disc domain
-`TauCeti.CenteredClosedDisc.halfDiscDom ζ r` onto the half-disc `{w : ‖w‖ < r}` of the closed upper
-half-plane (`Complex.UnitClosedDisc.cayleyChart_image_setOf_lt`). -/
+/-- *Half-disc charts.* The Cayley chart centered at {lean}`ζ` maps the half-disc domain
+{lean}`TauCeti.CenteredClosedDisc.halfDiscDom ζ r` onto the half-disc
+{lean}`{w : ClosedUpperHalfPlane | ‖(w : ℂ)‖ < r}` of the closed upper half-plane
+({name}`Complex.UnitClosedDisc.cayleyChart_image_setOf_lt`). -/
 theorem cayleyChart_image_halfDiscDom {ζ : ℂ} (hζ : ‖ζ‖ = 1) (r : ℝ) :
     cayleyChart ζ hζ '' halfDiscDom ζ r = {w : ClosedUpperHalfPlane | ‖(w : ℂ)‖ < r} :=
   Complex.UnitClosedDisc.cayleyChart_image_setOf_lt r

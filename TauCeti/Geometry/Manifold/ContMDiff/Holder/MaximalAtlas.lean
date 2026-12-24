@@ -8,14 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiff.Holder
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.ContMDiff.Holder.Comp.PositiveOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Hölder regularity in atlas charts
 
-`TauCeti.contMDiffHolderAt_iff_of_mem_maximalAtlas` transports local `C^{k,α}`
-regularity into and out of charts of class `C^{k+1}`. For `α ≤ 1`, a map continuous at the
-point is locally `C^{k,α}` there exactly when its representative in any such pair of charts
-is locally `C^{k,α}` at the corresponding chart point.
+{forward}`TauCeti.contMDiffHolderAt_iff_of_mem_maximalAtlas` transports local $`C^{k,\alpha}`
+regularity into and out of charts of class $`C^{k+1}`. For $`\alpha \le 1`, a map continuous at the
+point is locally $`C^{k,\alpha}` there exactly when its representative in any such pair of charts
+is locally $`C^{k,\alpha}` at the corresponding chart point.
 -/
 
 public section
@@ -32,10 +35,11 @@ variable {E E' H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {k : ℕ} {α : ℝ≥0} {f : M → N} {x : M}
   {e : OpenPartialHomeomorph M H} {e' : OpenPartialHomeomorph N H'}
 
-/-- For `α ≤ 1`, local `C^{k,α}` regularity at `x` is equivalent to local `C^{k,α}`
-regularity of the map in any pair of `C^{k+1}` charts containing `x` and `f x`.
-The chart ranges are regarded as open subsets of the model spaces. The chart test also requires
-continuity of `f` at `x`, since a chart's values outside its source do not determine `f`. -/
+/-- For $`\alpha \le 1`, local $`C^{k,\alpha}` regularity at {lean}`x` is equivalent to local
+$`C^{k,\alpha}` regularity of the map in any pair of $`C^{k+1}` charts containing {lean}`x` and
+{lean}`f x`. The chart ranges are regarded as open subsets of the model spaces. The chart test also
+requires continuity of {lean}`f` at {lean}`x`, since a chart's values outside its source do not
+determine {lean}`f`. -/
 theorem contMDiffHolderAt_iff_of_mem_maximalAtlas (hα : α ≤ 1)
     (he : e ∈ maximalAtlas I (k + 1 : ℕ) M) (he' : e' ∈ maximalAtlas J (k + 1 : ℕ) N)
     (hx : x ∈ e.source) (hfx : f x ∈ e'.source) :

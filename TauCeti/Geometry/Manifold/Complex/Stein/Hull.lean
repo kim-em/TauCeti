@@ -11,51 +11,59 @@ import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Analysis.Convex.Caratheodory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic hulls on Stein manifolds and in complex normed spaces
 
-This file computes the holomorphic hull `TauCeti.mholomorphicHull` for basic geometric subsets of
-Stein manifolds and of complex normed spaces.
+This file computes the holomorphic hull {name}`TauCeti.mholomorphicHull` for basic geometric subsets
+of Stein manifolds and of complex normed spaces.
 
-On any Stein manifold `M`, global holomorphic functions separate points, so shifting a separating
-function by its value at `a` shows that the holomorphic hull of a singleton `{a}` is `{a}` itself
-(`TauCeti.mholomorphicHull_singleton`).
+On any Stein manifold $`M`, global holomorphic functions separate points, so shifting a separating
+function by its value at $`a` shows that the holomorphic hull of a singleton $`\{a\}` is $`\{a\}`
+itself ({forward}`TauCeti.mholomorphicHull_singleton`).
 
-In an arbitrary complex normed space `E` (with no finite-dimensionality or completeness
-assumption), geometric Hahn–Banach separation produces for each point outside `closedConvexHull ℝ K`
-a continuous complex-linear functional whose real part strictly separates the point from the closed
-real convex hull; composing with the complex exponential shows that
-`mholomorphicHull 𝓘(ℂ, E) K ⊆ closedConvexHull ℝ K`
-(`TauCeti.mholomorphicHull_subset_closedConvexHull`). Consequently, every closed real-convex set
-equals its holomorphic hull (`Convex.mholomorphicHull_eq`), including all closed balls
-(`TauCeti.mholomorphicHull_closedBall`) and finite products of closed balls such as closed
-polydiscs (`TauCeti.mholomorphicHull_pi_closedBall`). Conversely, when `E` is nontrivial, the
-maximum modulus principle on open balls shows that the holomorphic hull of any sphere is the
-corresponding closed ball (`TauCeti.mholomorphicHull_sphere`).
+In an arbitrary complex normed space $`E` (with no finite-dimensionality or completeness
+assumption), geometric Hahn–Banach separation produces for each point outside
+$`\operatorname{closedConvexHull}(\mathbb{R}, K)` a continuous complex-linear functional whose real
+part strictly separates the point from the closed real convex hull; composing with the complex
+exponential shows that
+$`\operatorname{mholomorphicHull}(\mathcal{I}(\mathbb{C}, E), K) \subseteq \operatorname{closedConvexHull}(\mathbb{R}, K)`
+({forward}`TauCeti.mholomorphicHull_subset_closedConvexHull`). Consequently, every closed
+real-convex set equals its holomorphic hull ({forward}`Convex.mholomorphicHull_eq`), including all
+closed balls ({forward}`TauCeti.mholomorphicHull_closedBall`) and finite products of closed balls
+such as closed polydiscs ({forward}`TauCeti.mholomorphicHull_pi_closedBall`). Conversely, when $`E`
+is nontrivial, the maximum modulus principle on open balls shows that the holomorphic hull of any
+sphere is the corresponding closed ball ({forward}`TauCeti.mholomorphicHull_sphere`).
 
-The planar hull comparisons `TauCeti.holomorphicHull_subset_closedConvexHull`,
-`IsCompact.holomorphicHull_subset_convexHull`, and `Convex.holomorphicHull_eq_inter` follow by
-specializing to `ℂ` and restricting the domain. In particular, the entire holomorphic hull of the
-real axis is the real axis itself (`TauCeti.holomorphicHull_univ_range_ofReal`).
+The planar hull comparisons {forward}`TauCeti.holomorphicHull_subset_closedConvexHull`,
+{forward}`IsCompact.holomorphicHull_subset_convexHull`, and
+{forward}`Convex.holomorphicHull_eq_inter` follow by specializing to $`\mathbb{C}` and restricting
+the domain. In particular, the entire holomorphic hull of the real axis is the real axis itself
+({forward}`TauCeti.holomorphicHull_univ_range_ofReal`).
 
 ## Main results
 
-* `TauCeti.mholomorphicHull_singleton`: on a Stein manifold, `mholomorphicHull I {a} = {a}`.
-* `TauCeti.mholomorphicHull_subset_closedConvexHull`: in a complex normed space `E`,
-  `mholomorphicHull 𝓘(ℂ, E) K ⊆ closedConvexHull ℝ K`.
-* `Convex.mholomorphicHull_eq`: a closed real-convex set `K ⊆ E` satisfies
-  `mholomorphicHull 𝓘(ℂ, E) K = K`.
-* `TauCeti.mholomorphicHull_closedBall` and `TauCeti.mholomorphicHull_pi_closedBall`: closed balls
-  and finite products of closed balls equal their holomorphic hulls.
-* `TauCeti.mholomorphicHull_sphere`: in a nontrivial complex normed space `E`,
-  `mholomorphicHull 𝓘(ℂ, E) (Metric.sphere a r) = Metric.closedBall a r` for every `r : ℝ`.
+* {forward}`TauCeti.mholomorphicHull_singleton`: on a Stein manifold,
+  $`\operatorname{mholomorphicHull}(I, \{a\}) = \{a\}`.
+* {forward}`TauCeti.mholomorphicHull_subset_closedConvexHull`: in a complex normed space $`E`,
+  $`\operatorname{mholomorphicHull}(\mathcal{I}(\mathbb{C}, E), K) \subseteq \operatorname{closedConvexHull}(\mathbb{R}, K)`.
+* {forward}`Convex.mholomorphicHull_eq`: a closed real-convex set $`K \subseteq E` satisfies
+  $`\operatorname{mholomorphicHull}(\mathcal{I}(\mathbb{C}, E), K) = K`.
+* {forward}`TauCeti.mholomorphicHull_closedBall` and
+  {forward}`TauCeti.mholomorphicHull_pi_closedBall`: closed balls and finite products of closed
+  balls equal their holomorphic hulls.
+* {forward}`TauCeti.mholomorphicHull_sphere`: in a nontrivial complex normed space $`E`,
+  $`\operatorname{mholomorphicHull}(\mathcal{I}(\mathbb{C}, E), \operatorname{sphere}(a, r)) = \operatorname{closedBall}(a, r)`
+  for every $`r : \mathbb{R}`.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., §2.7 and
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., §2.7 and
   §5.1.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §6.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §6.
 -/
 
 public section
@@ -142,7 +150,7 @@ theorem mholomorphicHull_sphere [Nontrivial E] (a : E) (r : ℝ) :
 end NormedSpace
 
 /-- In a finite product of complex normed spaces, the holomorphic hull of a product of closed balls
-(in particular, a closed polydisc in `ι → ℂ`) is the product itself. -/
+(in particular, a closed polydisc in $`\iota \to \mathbb{C}`) is the product itself. -/
 @[simp]
 theorem mholomorphicHull_pi_closedBall {ι : Type*} {F : ι → Type*} [Fintype ι]
     [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℂ (F i)] (a : ∀ i, F i) (r : ι → ℝ) :
@@ -153,21 +161,22 @@ theorem mholomorphicHull_pi_closedBall {ι : Type*} {F : ι → Type*} [Fintype 
 
 /-! ### Convex hull comparison -/
 
-/-- The `Ω`-holomorphic hull of any set lies in its closed real convex hull. -/
+/-- The {lean}`Ω`-holomorphic hull of any set lies in its closed real convex hull. -/
 theorem holomorphicHull_subset_closedConvexHull (Ω K : Set ℂ) :
     holomorphicHull Ω K ⊆ closedConvexHull ℝ K :=
   (holomorphicHull_mono_left (subset_univ Ω)).trans
     ((mholomorphicHull_eq_holomorphicHull_univ K).symm ▸ mholomorphicHull_subset_closedConvexHull K)
 
-/-- For compact `K ⊆ ℂ`, the `Ω`-holomorphic hull of `K` lies in its ordinary convex hull
-`convexHull ℝ K`. -/
+/-- For compact $`K \subseteq \mathbb{C}`, the {lean}`Ω`-holomorphic hull of {lean}`K` lies in its
+ordinary convex hull {lean}`convexHull ℝ K`. -/
 theorem _root_.IsCompact.holomorphicHull_subset_convexHull {Ω K : Set ℂ} (hK : IsCompact K) :
     holomorphicHull Ω K ⊆ convexHull ℝ K := by
   have hcl : closedConvexHull ℝ K = convexHull ℝ K := by
     rw [closedConvexHull_eq_closure_convexHull, (hK.convexHull (𝕜 := ℝ)).isClosed.closure_eq]
   exact hcl ▸ holomorphicHull_subset_closedConvexHull Ω K
 
-/-- For a closed real-convex set `K ⊆ ℂ`, the `Ω`-holomorphic hull of `K` is `K ∩ Ω`. -/
+/-- For a closed real-convex set $`K \subseteq \mathbb{C}`, the {lean}`Ω`-holomorphic hull of
+{lean}`K` is $`K \cap \Omega`. -/
 theorem _root_.Convex.holomorphicHull_eq_inter {Ω K : Set ℂ} (hconv : Convex ℝ K)
     (hcl : IsClosed K) :
     TauCeti.holomorphicHull Ω K = K ∩ Ω :=
@@ -178,13 +187,15 @@ theorem _root_.Convex.holomorphicHull_eq_inter {Ω K : Set ℂ} (hconv : Convex 
       (holomorphicHull_subset_left Ω K))
     (inter_subset_holomorphicHull Ω K)
 
-/-- For a closed real-convex set `K ⊆ Ω`, the `Ω`-holomorphic hull of `K` is `K` itself. -/
+/-- For a closed real-convex set $`K \subseteq \Omega`, the {lean}`Ω`-holomorphic hull of {lean}`K`
+is {lean}`K` itself. -/
 theorem _root_.Convex.holomorphicHull_eq {Ω K : Set ℂ} (hconv : Convex ℝ K) (hcl : IsClosed K)
     (hKΩ : K ⊆ Ω) :
     TauCeti.holomorphicHull Ω K = K := by
   rw [hconv.holomorphicHull_eq_inter hcl, inter_eq_left.mpr hKΩ]
 
-/-- The entire holomorphic hull of the real axis `ℝ ⊆ ℂ` is `ℝ` itself. -/
+/-- The entire holomorphic hull of the real axis $`\mathbb{R} \subseteq \mathbb{C}` is $`\mathbb{R}`
+itself. -/
 @[simp]
 theorem holomorphicHull_univ_range_ofReal :
     holomorphicHull univ (range Complex.ofReal) = range Complex.ofReal := by

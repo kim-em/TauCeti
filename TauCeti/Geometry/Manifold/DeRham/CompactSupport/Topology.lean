@@ -10,76 +10,82 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.BundleTest.Cotangen
 import TauCeti.Geometry.Manifold.DifferentialForm.ParametricIntegral
 import TauCeti.Topology.Algebra.Group.OpenQuotient
 import TauCeti.Topology.Algebra.Module.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The locally convex quotient topology on `H¹_c`
+# The locally convex quotient topology on $`H^1_c`
 
-Let `M` be a smooth manifold. A compactly supported smooth one-form is the same as a compactly
+Let $`M` be a smooth manifold. A compactly supported smooth one-form is the same as a compactly
 supported smooth section of the cotangent bundle
-(`TauCeti.compactlySupportedForms.cotangentTestEquiv`), that is, a bundle test of the cotangent
-bundle (`TauCeti.BundleTest`). The bundle tests carry the final locally convex topology of their
-fixed-compact support stages, each with its smooth compact derivative topology: the LF topology of
-compactly supported sections. Through this identification:
+({name}`TauCeti.compactlySupportedForms.cotangentTestEquiv`), that is, a bundle test of the
+cotangent bundle ({name}`TauCeti.BundleTest`). The bundle tests carry the final locally convex
+topology of their fixed-compact support stages, each with its smooth compact derivative topology:
+the LF topology of compactly supported sections. Through this identification:
 
 * the compactly supported closed one-forms carry the subspace topology
-  (`TauCeti.compactlySupportedClosedForms.testTopology`), a Hausdorff locally convex vector
+  ({forward}`TauCeti.compactlySupportedClosedForms.testTopology`), a Hausdorff locally convex vector
   topology;
-* the first compactly supported de Rham cohomology `H¹_c(M)`, the quotient of the closed forms by
-  the differentials `d C_c^∞(M)`, carries the quotient topology
-  (`TauCeti.compactlySupportedDeRhamCohomology.quotientTopology`).
+* the first compactly supported de Rham cohomology $`H^1_c(M)`, the quotient of the closed forms by
+  the differentials $`d C_c^{\infty}(M)`, carries the quotient topology
+  ({forward}`TauCeti.compactlySupportedDeRhamCohomology.quotientTopology`).
 
-The class map `φ ↦ [φ]` is a continuous open surjection
-(`TauCeti.compactlySupportedDeRhamCohomology.isOpenQuotientMap_mk`), since the quotient is by a
-subgroup, so the quotient topology makes `H¹_c(M)` a topological vector space
-(`isTopologicalAddGroup_quotientTopology`, `continuousSMul_quotientTopology`) which is locally
-convex (`locallyConvexSpace_quotientTopology`, all in the namespace
-`TauCeti.compactlySupportedDeRhamCohomology`). It need not be Hausdorff: that is the closedness
-of `d C_c^∞(M)` in the closed forms, which this file does not decide.
+The class map $`\varphi \mapsto [\varphi]` is a continuous open surjection
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.isOpenQuotientMap_mk`), since the quotient is
+by a subgroup, so the quotient topology makes $`H^1_c(M)` a topological vector space
+({forward (full := TauCeti.compactlySupportedDeRhamCohomology.isTopologicalAddGroup_quotientTopology)}`isTopologicalAddGroup_quotientTopology`,
+{forward (full := TauCeti.compactlySupportedDeRhamCohomology.continuousSMul_quotientTopology)}`continuousSMul_quotientTopology`)
+which is locally convex
+({forward (full := TauCeti.compactlySupportedDeRhamCohomology.locallyConvexSpace_quotientTopology)}`locallyConvexSpace_quotientTopology`,
+all in the namespace {name}`TauCeti.compactlySupportedDeRhamCohomology`). It need not be Hausdorff:
+that is the closedness of $`d C_c^{\infty}(M)` in the closed forms, which this file does not decide.
 
 Line integrals are continuous for this topology when the model space is locally compact. The
-integral of a compactly supported one-form along a fixed `C¹` curve over a fixed interval is a
+integral of a compactly supported one-form along a fixed $`C^1` curve over a fixed interval is a
 continuous linear functional on the bundle tests
-(`TauCeti.compactlySupportedForms.continuous_pathIntegral_cotangentTestEquiv_symm`): by the
+({forward}`TauCeti.compactlySupportedForms.continuous_pathIntegral_cotangentTestEquiv_symm`): by the
 universal property of the final topology it suffices to check continuity on each fixed-compact
 support stage, where the sections depend jointly continuously on the stage element and the base
-point. The integral along a `C¹` loop, which descends to a linear functional on `H¹_c(M)`
-(`TauCeti.compactlySupportedDeRhamCohomology.loopIntegral`), is therefore continuous for the
-quotient topology (`TauCeti.compactlySupportedDeRhamCohomology.continuous_loopIntegral`).
+point. The integral along a $`C^1` loop, which descends to a linear functional on $`H^1_c(M)`
+({name}`TauCeti.compactlySupportedDeRhamCohomology.loopIntegral`), is therefore continuous for the
+quotient topology ({forward}`TauCeti.compactlySupportedDeRhamCohomology.continuous_loopIntegral`).
 
-This quotient topology on `H¹_c(M)` is the target topology for the compactly supported flux of
-symplectic isotopies; it is distinct from the topology induced by the weak `C^∞` topology on the
-union of the support stages, for which the endpoint flux fails to be continuous.
+This quotient topology on $`H^1_c(M)` is the target topology for the compactly supported flux of
+symplectic isotopies; it is distinct from the topology induced by the weak $`C^{\infty}` topology on
+the union of the support stages, for which the endpoint flux fails to be continuous.
 
 ## Main definitions
 
-* `TauCeti.compactlySupportedClosedForms.toCotangentTest`: compactly supported closed one-forms as
-  bundle tests of the cotangent bundle.
-* `TauCeti.compactlySupportedClosedForms.testTopology`: the subspace topology of the closed forms
-  among the bundle tests.
-* `TauCeti.compactlySupportedDeRhamCohomology.quotientTopology`: the quotient topology on
-  `H¹_c(M)`.
+* {forward}`TauCeti.compactlySupportedClosedForms.toCotangentTest`: compactly supported closed
+  one-forms as bundle tests of the cotangent bundle.
+* {forward}`TauCeti.compactlySupportedClosedForms.testTopology`: the subspace topology of the closed
+  forms among the bundle tests.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.quotientTopology`: the quotient topology on
+  $`H^1_c(M)`.
 
 ## Main results
 
-* `TauCeti.compactlySupportedForms.continuous_pathIntegral_cotangentTestEquiv_symm`: line integrals
-  are continuous on the bundle tests of the cotangent bundle.
-* `TauCeti.compactlySupportedDeRhamCohomology.isOpenQuotientMap_mk`: the class map is continuous,
-  open and surjective.
-* `isTopologicalAddGroup_quotientTopology`, `continuousSMul_quotientTopology`,
-  `locallyConvexSpace_quotientTopology` (in the namespace
-  `TauCeti.compactlySupportedDeRhamCohomology`): the quotient topology is a locally convex vector
-  topology.
-* `TauCeti.compactlySupportedDeRhamCohomology.continuous_loopIntegral`: loop integrals are
-  continuous on `H¹_c(M)`.
+* {forward}`TauCeti.compactlySupportedForms.continuous_pathIntegral_cotangentTestEquiv_symm`: line
+  integrals are continuous on the bundle tests of the cotangent bundle.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.isOpenQuotientMap_mk`: the class map is
+  continuous, open and surjective.
+* {forward (full := TauCeti.compactlySupportedDeRhamCohomology.isTopologicalAddGroup_quotientTopology)}`isTopologicalAddGroup_quotientTopology`,
+  {forward (full := TauCeti.compactlySupportedDeRhamCohomology.continuousSMul_quotientTopology)}`continuousSMul_quotientTopology`,
+  {forward (full := TauCeti.compactlySupportedDeRhamCohomology.locallyConvexSpace_quotientTopology)}`locallyConvexSpace_quotientTopology`
+  (in the namespace {name}`TauCeti.compactlySupportedDeRhamCohomology`): the quotient topology is a
+  locally convex vector topology.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.continuous_loopIntegral`: loop integrals are
+  continuous on $`H^1_c(M)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford Graduate Texts
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford Graduate Texts
   in Mathematics 27, Oxford University Press, 2017, Section 10.2 (the flux homomorphism, and its
-  compactly supported version on `H¹_c`).
-* L. Schwartz, *Théorie des distributions*, Hermann, 1966, Chapter III (the inductive limit
+  compactly supported version on $`H^1_c`).
+* L. Schwartz, _Théorie des distributions_, Hermann, 1966, Chapter III (the inductive limit
   topology of compactly supported smooth functions and sections).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, Section 1.1 (compactly supported de Rham cohomology).
 -/
 
@@ -102,9 +108,10 @@ namespace compactlySupportedForms
 
 variable [LocallyCompactSpace E]
 
-/-- **Line integrals are continuous on compactly supported one-forms.** For a fixed `C¹` curve `γ`
-and interval `[a, b]`, the line integral of the compactly supported one-form of a bundle test `s`
-of the cotangent bundle depends continuously on `s` for the LF topology of bundle tests. -/
+/-- *Line integrals are continuous on compactly supported one-forms.* For a fixed $`C^1` curve
+{lean}`γ` and interval $`[a, b]`, the line integral of the compactly supported one-form of a bundle
+test $`s` of the cotangent bundle depends continuously on $`s` for the LF topology of bundle tests.
+-/
 theorem continuous_pathIntegral_cotangentTestEquiv_symm {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (a b : ℝ) :
     Continuous fun s : BundleTest I (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) ↦
@@ -143,22 +150,22 @@ namespace compactlySupportedClosedForms
 
 variable (I M) in
 /-- A compactly supported closed one-form as a bundle test of the cotangent bundle: its section
-`x ↦ φ_x` of the cotangent bundle. -/
+$`x \mapsto \varphi_x` of the cotangent bundle. -/
 def toCotangentTest :
     compactlySupportedClosedForms I M 1 →ₗ[ℝ]
       BundleTest I (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) :=
   (compactlySupportedForms.cotangentTestEquiv I M).toLinearMap ∘ₗ
     Submodule.inclusion (compactlySupportedClosedForms_le_compactlySupportedForms I 1)
 
-/-- The bundle test of a compactly supported closed one-form `φ` is its section `x ↦ φ_x` of the
-cotangent bundle. -/
+/-- The bundle test of a compactly supported closed one-form {lean}`φ` is its section
+$`x \mapsto \varphi_x` of the cotangent bundle. -/
 @[simp]
 theorem toCotangentTest_apply (φ : compactlySupportedClosedForms I M 1) (x : M) :
     toCotangentTest I M φ x = SmoothForm.degreeOneEquiv φ.val x :=
   compactlySupportedForms.cotangentTestEquiv_apply _ x
 
 /-- The compactly supported one-form of the bundle test of a compactly supported closed one-form
-`φ` is `φ`. -/
+{lean}`φ` is {lean}`φ`. -/
 @[simp]
 theorem coe_cotangentTestEquiv_symm_toCotangentTest (φ : compactlySupportedClosedForms I M 1) :
     ((compactlySupportedForms.cotangentTestEquiv I M).symm (toCotangentTest I M φ) :
@@ -171,9 +178,9 @@ theorem toCotangentTest_injective : Function.Injective (toCotangentTest I M) :=
     (Submodule.inclusion_injective _)
 
 variable (I M) in
-/-- The **test topology** on compactly supported closed one-forms: the subspace topology of the
+/-- The *test topology* on compactly supported closed one-forms: the subspace topology of the
 LF topology of bundle tests of the cotangent bundle, through
-`TauCeti.compactlySupportedClosedForms.toCotangentTest`. -/
+{name}`TauCeti.compactlySupportedClosedForms.toCotangentTest`. -/
 @[instance_reducible]
 def testTopology : TopologicalSpace (compactlySupportedClosedForms I M 1) :=
   TopologicalSpace.induced (toCotangentTest I M) inferInstance
@@ -213,29 +220,30 @@ theorem t2Space_testTopology :
 
 end compactlySupportedClosedForms
 
-/-! ### The quotient topology on `H¹_c` -/
+/-! ### The quotient topology on $`H^1_c` -/
 
 namespace compactlySupportedDeRhamCohomology
 
 open compactlySupportedClosedForms
 
 variable (I M) in
-/-- The **quotient topology** on the first compactly supported de Rham cohomology `H¹_c(M)`: the
-quotient by `d C_c^∞(M)` of the test topology of the compactly supported closed one-forms, the
-finest topology making the class map `φ ↦ [φ]` continuous. -/
+/-- The *quotient topology* on the first compactly supported de Rham cohomology $`H^1_c(M)`: the
+quotient by $`d C_c^{\infty}(M)` of the test topology of the compactly supported closed one-forms,
+the finest topology making the class map $`\varphi \mapsto [\varphi]` continuous. -/
 @[instance_reducible]
 def quotientTopology : TopologicalSpace (compactlySupportedDeRhamCohomology I M 1) :=
   letI := testTopology I M
   TopologicalSpace.coinduced (mk I 1) inferInstance
 
-/-- The quotient topology on `H¹_c(M)` is coinduced by the class map. -/
+/-- The quotient topology on $`H^1_c(M)` is coinduced by the class map. -/
 theorem quotientTopology_def :
     quotientTopology I M = letI := testTopology I M
       TopologicalSpace.coinduced (mk I 1) inferInstance :=
   (rfl)
 
-/-- **The class map is an open quotient map**: `φ ↦ [φ]` from compactly supported closed one-forms
-to `H¹_c(M)` is continuous, open and surjective for the test and quotient topologies. -/
+/-- *The class map is an open quotient map*: $`\varphi \mapsto [\varphi]` from compactly supported
+closed one-forms to $`H^1_c(M)` is continuous, open and surjective for the test and quotient
+topologies. -/
 theorem isOpenQuotientMap_mk :
     letI := testTopology I M
     letI := quotientTopology I M
@@ -264,7 +272,7 @@ theorem isOpenMap_mk :
   let := quotientTopology I M
   exact isOpenQuotientMap_mk.isOpenMap
 
-/-- The quotient topology on `H¹_c(M)` is a group topology. -/
+/-- The quotient topology on $`H^1_c(M)` is a group topology. -/
 theorem isTopologicalAddGroup_quotientTopology :
     letI := quotientTopology I M
     IsTopologicalAddGroup (compactlySupportedDeRhamCohomology I M 1) := by
@@ -273,7 +281,7 @@ theorem isTopologicalAddGroup_quotientTopology :
   have := isTopologicalAddGroup_testTopology (I := I) (M := M)
   exact IsOpenQuotientMap.isTopologicalAddGroup (f := mk I (M := M) 1) isOpenQuotientMap_mk
 
-/-- Real scalar multiplication on `H¹_c(M)` is continuous for the quotient topology. -/
+/-- Real scalar multiplication on $`H^1_c(M)` is continuous for the quotient topology. -/
 theorem continuousSMul_quotientTopology :
     letI := quotientTopology I M
     ContinuousSMul ℝ (compactlySupportedDeRhamCohomology I M 1) := by
@@ -282,7 +290,7 @@ theorem continuousSMul_quotientTopology :
   have := continuousSMul_testTopology (I := I) (M := M)
   exact IsOpenQuotientMap.continuousSMul (f := mk I (M := M) 1) isOpenQuotientMap_mk
 
-/-- **The quotient topology on `H¹_c(M)` is locally convex**, as a quotient of the locally convex
+/-- *The quotient topology on $`H^1_c(M)` is locally convex*, as a quotient of the locally convex
 test topology of compactly supported closed one-forms. -/
 theorem locallyConvexSpace_quotientTopology :
     letI := quotientTopology I M
@@ -292,8 +300,8 @@ theorem locallyConvexSpace_quotientTopology :
   have := locallyConvexSpace_testTopology (I := I) (M := M)
   exact IsOpenQuotientMap.locallyConvexSpace (f := mk I (M := M) 1) isOpenQuotientMap_mk
 
-/-- **A map out of `H¹_c(M)` is continuous for the quotient topology exactly when its composite
-with the class map is continuous for the test topology** of compactly supported closed
+/-- *A map out of $`H^1_c(M)` is continuous for the quotient topology exactly when its composite
+with the class map is continuous for the test topology* of compactly supported closed
 one-forms. -/
 theorem continuous_iff_continuous_comp_mk {X : Type*} [TopologicalSpace X]
     {f : compactlySupportedDeRhamCohomology I M 1 → X} :
@@ -306,8 +314,8 @@ theorem continuous_iff_continuous_comp_mk {X : Type*} [TopologicalSpace X]
 
 /-! ### Loop integrals -/
 
-/-- **Loop integrals are continuous on `H¹_c(M)`**: for a `C¹` loop `γ`, the functional
-`[φ] ↦ ∫_γ φ` is continuous for the quotient topology. -/
+/-- *Loop integrals are continuous on $`H^1_c(M)`*: for a $`C^1` loop {lean}`γ`, the functional
+$`[\varphi] \mapsto \int_{\gamma} \varphi` is continuous for the quotient topology. -/
 theorem continuous_loopIntegral [LocallyCompactSpace E] {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) (hloop : γ 0 = γ 1) :
     letI := quotientTopology I M

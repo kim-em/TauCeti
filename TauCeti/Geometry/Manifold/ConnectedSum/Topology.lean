@@ -14,44 +14,50 @@ public import TauCeti.Geometry.Manifold.ConnectedSum.Basic
 import Mathlib.Topology.DiscreteSubset
 import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness and connectedness of the connected sum
 
-The connected sum `TauCeti.ConnectedSum e₁ e₂` of `M` and `N` removes the centres of the balls
-`e₁ : E → M` and `e₂ : E → N` and glues `e₁ v` to `e₂ (inversion 0 1 v)` for `v ≠ 0`. This file
-shows that it keeps the global properties of a closed connected manifold: the connected sum of two
-compact spaces is compact, and that of two connected spaces is connected when `E` has dimension at
-least two. Together with the Hausdorff property (`TauCeti.ConnectedSum.t2Space`) and the manifold
-structure (`TauCeti.ConnectedSum.isManifold`), this places the connected sum of two closed
-connected manifolds, such as two closed `3`-manifolds, among the closed connected manifolds again.
+The connected sum {name}`TauCeti.ConnectedSum` of $`M` and $`N` removes the centres of the balls
+$`e_1 : E \to M` and $`e_2 : E \to N` and glues $`e_1 v` to
+$`e_2(\operatorname{inversion}(0, 1, v))` for $`v \ne 0`. This file shows that it keeps the global
+properties of a closed connected manifold: the connected sum of two compact spaces is compact, and
+that of two connected spaces is connected when $`E` has dimension at least two. Together with the
+Hausdorff property ({name}`TauCeti.ConnectedSum.t2Space`) and the manifold structure
+({name (scope := "TauCeti.Geometry.Manifold.ConnectedSum.Smooth")}`TauCeti.ConnectedSum.isManifold`),
+this places the connected sum of two closed connected manifolds, such as two closed $`3`-manifolds,
+among the closed connected manifolds again.
 
-* **Compactness** (`TauCeti.ConnectedSum.compactSpace`). A punctured summand is not compact, but
-  the connected sum is already covered by the two summands with the open unit balls removed,
-  `M ∖ e₁ (ball 0 1)` and `N ∖ e₂ (ball 0 1)`, which are compact. A point `e₁ v` with
-  `0 < ‖v‖ < 1` is glued to `e₂ (inversion 0 1 v)`, and `‖inversion 0 1 v‖ = ‖v‖⁻¹ > 1`, so it
-  lies in the second piece.
-* **Connectedness** (`TauCeti.ConnectedSum.connectedSpace`). Removing the centre of a ball modelled
-  on a real vector space of dimension at least two does not disconnect a connected space
-  (`TauCeti.ConnectedSum.isPreconnected_puncture`), since the ball punctured at its centre is
-  connected. The two punctured summands are then connected open subspaces of the connected sum
-  which meet along the glued punctured balls. In dimension one this fails: removing a point from
-  the line disconnects it, and the connected sum of two lines along the identity is the disjoint
-  union of two lines.
+* *Compactness* ({forward}`TauCeti.ConnectedSum.compactSpace`). A punctured summand is not compact,
+  but the connected sum is already covered by the two summands with the open unit balls removed,
+  $`M \setminus e_1(\operatorname{ball}(0, 1))` and $`N \setminus e_2(\operatorname{ball}(0, 1))`,
+  which are compact. A point $`e_1 v` with $`0 < \|v\| < 1` is glued to
+  $`e_2(\operatorname{inversion}(0, 1, v))`, and
+  $`\|\operatorname{inversion}(0, 1, v)\| = \|v\|^{-1} > 1`, so it lies in the second piece.
+* *Connectedness* ({forward}`TauCeti.ConnectedSum.connectedSpace`). Removing the centre of a ball
+  modelled on a real vector space of dimension at least two does not disconnect a connected space
+  ({forward}`TauCeti.ConnectedSum.isPreconnected_puncture`), since the ball punctured at its centre
+  is connected. The two punctured summands are then connected open subspaces of the connected sum
+  which meet along the glued punctured balls. In dimension one this fails: removing a point from the
+  line disconnects it, and the connected sum of two lines along the identity is the disjoint union
+  of two lines.
 
 ## Main results
 
-* `TauCeti.ConnectedSum.isPreconnected_puncture`: a preconnected space with the centre of a ball of
-  dimension at least two removed is preconnected.
-* `TauCeti.ConnectedSum.pathConnectedSpace_puncture`: a locally path-connected preconnected
+* {forward}`TauCeti.ConnectedSum.isPreconnected_puncture`: a preconnected space with the centre of a
+  ball of dimension at least two removed is preconnected.
+* {forward}`TauCeti.ConnectedSum.pathConnectedSpace_puncture`: a locally path-connected preconnected
   space with the centre of such a ball removed is path connected.
-* `TauCeti.ConnectedSum.compactSpace`: the connected sum of compact spaces is compact.
-* `TauCeti.ConnectedSum.connectedSpace`: the connected sum of connected spaces along balls of
-  dimension at least two is connected.
+* {forward}`TauCeti.ConnectedSum.compactSpace`: the connected sum of compact spaces is compact.
+* {forward}`TauCeti.ConnectedSum.connectedSpace`: the connected sum of connected spaces along balls
+  of dimension at least two is connected.
 
 ## References
 
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1.
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1.
 -/
 
 public section
@@ -65,8 +71,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {e₁ : E → M} {e₂ : E → N}
 
 omit [InnerProductSpace ℝ E] in
-/-- **Removing the centre of a ball keeps a space preconnected**, when the ball `e : E → M` is an
-open embedding of a real normed space of dimension at least two: near its centre, `M` is the
+/-- *Removing the centre of a ball keeps a space preconnected*, when the ball $`e : E \to M` is an
+open embedding of a real normed space of dimension at least two: near its centre, {lean}`M` is the
 ball, and the ball punctured at its centre is connected. -/
 theorem isPreconnected_puncture [NormedSpace ℝ E] [PreconnectedSpace M]
     (h : 1 < Module.rank ℝ E) {e : E → M}
@@ -118,15 +124,15 @@ theorem pathConnectedSpace_puncture [NormedSpace ℝ E] [PreconnectedSpace M]
   exact .of_locallyPathConnectedSpace
 
 omit [InnerProductSpace ℝ E] in
-/-- A compact summand with the open unit ball of `e` removed is a compact subset of the punctured
-summand. -/
+/-- A compact summand with the open unit ball of {lean}`e` removed is a compact subset of the
+punctured summand. -/
 private theorem isCompact_preimage_compl_image_ball [CompactSpace M] {e : E → M}
     (he : IsOpenEmbedding e) : IsCompact (((↑) : puncture e → M) ⁻¹' (e '' ball 0 1)ᶜ) := by
   rw [Subtype.isCompact_iff, image_preimage_eq_of_subset fun x hx ↦
     ⟨⟨x, mem_puncture.2 fun hx0 ↦ hx ⟨0, mem_ball_self one_pos, hx0.symm⟩⟩, rfl⟩]
   exact (he.isOpenMap _ isOpen_ball).isClosed_compl.isCompact
 
-/-- **The connected sum of compact spaces is compact.** It is covered by the images of the two
+/-- *The connected sum of compact spaces is compact.* It is covered by the images of the two
 summands with the open unit balls removed. -/
 theorem compactSpace [CompactSpace M] [CompactSpace N] (h₁ : IsOpenEmbedding e₁)
     (h₂ : IsOpenEmbedding e₂) : CompactSpace (ConnectedSum e₁ e₂) := by
@@ -164,7 +170,7 @@ theorem compactSpace [CompactSpace M] [CompactSpace N] (h₁ : IsOpenEmbedding e
   exact ((isCompact_preimage_compl_image_ball h₁).image (continuous_inl e₁ e₂)).union
     ((isCompact_preimage_compl_image_ball h₂).image (continuous_inr e₁ e₂))
 
-/-- **The connected sum of connected spaces is connected**, along balls modelled on a real inner
+/-- *The connected sum of connected spaces is connected*, along balls modelled on a real inner
 product space of dimension at least two. The two punctured summands are connected and meet along
 the glued punctured balls. -/
 theorem connectedSpace [ConnectedSpace M] [ConnectedSpace N] (h : 1 < Module.rank ℝ E)

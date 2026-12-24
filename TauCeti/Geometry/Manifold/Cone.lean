@@ -16,21 +16,25 @@ import TauCeti.Analysis.Normed.MulAction
 import TauCeti.Geometry.Manifold.MFDeriv.Inner
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive-radius parametrization of a cone
 
-This file constructs the open radial domain `radiusDomain`, its logarithmic coordinate
-`radiusLogDiffeomorph`, its unit coordinate vector
-`radialVector`, and the cone parametrization `(r, x) ↦ r • f x`, with smoothness and
-differential formulas. The map `radialChange` reparametrizes the positive radial domain by a
-real function with positive values there. For a link of locally constant unit length, the cone
-differential pairs the radial and link components orthogonally. These formulas apply to the
-regular part of a cone over
-an immersion.
-For the unit sphere inclusion, the parametrization is injective, the norm of the parametrized
-point is its radius, and the image is the punctured space.
-The intrinsic metric is constructed separately in `TauCeti.Geometry.Manifold.Riemannian.Cone`.
+This file constructs the open radial domain
+{forward (full := TauCeti.Manifold.Cone.radiusDomain)}`radiusDomain`, its logarithmic coordinate
+{forward (full := TauCeti.Manifold.Cone.radiusLogDiffeomorph)}`radiusLogDiffeomorph`, its unit
+coordinate vector {forward (full := TauCeti.Manifold.Cone.radialVector)}`radialVector`, and the cone
+parametrization $`(r, x) \mapsto r \cdot f x`, with smoothness and differential formulas. The map
+{forward (full := TauCeti.Manifold.Cone.radialChange)}`radialChange` reparametrizes the positive
+radial domain by a real function with positive values there. For a link of locally constant unit
+length, the cone differential pairs the radial and link components orthogonally. These formulas
+apply to the regular part of a cone over an immersion. For the unit sphere inclusion, the
+parametrization is injective, the norm of the parametrized point is its radius, and the image is the
+punctured space. The intrinsic metric is constructed separately in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Cone`.
 
 Adapted from Yangyang Li's formalization, ported by Riccardo Brasca.
 -/
@@ -129,7 +133,7 @@ theorem mvfderiv_subtype_val_radialVector (r : radiusDomain) :
   simp only [radialVector, mvfderiv, ContinuousLinearMap.comp_apply, mfderiv_subtype_val,
     ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- The radial vector field is `C^k` for every regularity order. -/
+/-- The radial vector field is $`C^k` for every regularity order. -/
 theorem contMDiff_radialVector {k : ℕ∞ω} :
     ContMDiff 𝓘(ℝ) 𝓘(ℝ).tangent k (T% radialVector) := by
   intro r

@@ -10,26 +10,29 @@ public import TauCeti.Geometry.Manifold.ExtChartAt
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Hom.ContinuousEval
 public import Mathlib.Topology.UniformSpace.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint evaluation in the manifold weak Whitney topology
 
-The weak Whitney topology controls coordinate derivatives on compact subsets of source charts.
-For a locally compact source model, local compactness gives a compact chart neighbourhood of
-each point, so a coordinate derivative of a map is continuous jointly in the map and the chart
-point: `ContMDiffMap.tendsto_iteratedFDerivWithin_extChartAt`. In order zero this is the
-continuity of evaluation jointly in the map and the source point, which is what the natural
-action of the diffeomorphism group on its manifold needs. It also gives the continuous forgetful
-map `ContMDiffMap.forgetManifoldWeakWhitney` to the compact-open topology, so that the maps sending
-a compact set into an open set form a neighbourhood of each of them
-(`ContMDiffMap.eventually_mapsTo`). In higher order it is
-the input for continuity of composition. On compact subsets of a chart target the convergence is
-uniform (`ContMDiffMap.tendstoUniformlyOn_iteratedFDerivWithin_extChartAt`, which needs no local
-compactness): every chartwise `C^m` neighbourhood of a map on a compact coordinate set, for
-`m ≤ n`, is a weak Whitney neighbourhood.
+The weak Whitney topology controls coordinate derivatives on compact subsets of source charts. For a
+locally compact source model, local compactness gives a compact chart neighbourhood of each point,
+so a coordinate derivative of a map is continuous jointly in the map and the chart point:
+{forward}`ContMDiffMap.tendsto_iteratedFDerivWithin_extChartAt`. In order zero this is the
+continuity of evaluation jointly in the map and the source point, which is what the natural action
+of the diffeomorphism group on its manifold needs. It also gives the continuous forgetful map
+{forward}`ContMDiffMap.forgetManifoldWeakWhitney` to the compact-open topology, so that the maps
+sending a compact set into an open set form a neighbourhood of each of them
+({forward}`ContMDiffMap.eventually_mapsTo`). In higher order it is the input for continuity of
+composition. On compact subsets of a chart target the convergence is uniform
+({forward}`ContMDiffMap.tendstoUniformlyOn_iteratedFDerivWithin_extChartAt`, which needs no local
+compactness): every chartwise $`C^m` neighbourhood of a map on a compact coordinate set, for
+$`m \le n`, is a weak Whitney neighbourhood.
 
 The compact-neighbourhood argument is the standard one for compact-open evaluation; see
-M. Hirsch, *Differential Topology*, Chapter 2, §1.
+M. Hirsch, _Differential Topology_, Chapter 2, §1.
 -/
 
 public section
@@ -57,7 +60,7 @@ theorem _root_.ContinuousAt.eventually_mem_extChartAt_source {f : M → N} {x : 
   (hfc.comp_continuousWithinAt (continuousOn_extChartAt_symm x w hw)).preimage_mem_nhdsWithin
     ((isOpen_extChartAt_source y).mem_nhds hf)
 
-/-- The coordinate representative of a `C^n` map in any pair of extended charts is `C^n` within
+/-- The coordinate representative of a $`C^n` map in any pair of extended charts is $`C^n` within
 the source chart target, at every point where the map is visible in the target chart. -/
 theorem contDiffWithinAt_extChartAt (f : C^n⟮I, M; J, N⟯) {x : M} {y : N} {w : E}
     (hw : w ∈ (extChartAt I x).target)
@@ -67,9 +70,10 @@ theorem contDiffWithinAt_extChartAt (f : C^n⟮I, M; J, N⟯) {x : M} {y : N} {w
     ((map_continuous f).continuousAt.eventually_mem_extChartAt_source hw hf)).mp
     ((contMDiff_iff.mp f.contMDiff).2 x y w ⟨hw, hf⟩)
 
-/-- The Taylor coefficients of order `k ≤ n` of the chart transition
-`extChartAt y ∘ (extChartAt x).symm` are continuous within the chart target `(extChartAt x).target`
-at any point `z` of it whose preimage lies in the source of the chart at `y`. -/
+/-- The Taylor coefficients of order $`k \le n` of the chart transition
+{lean}`extChartAt I y ∘ (extChartAt I x).symm` are continuous within the chart target
+{lean}`(extChartAt I x).target` at any point {lean}`z` of it whose preimage lies in the source of
+the chart at {lean}`y`. -/
 theorem _root_.TauCeti.continuousWithinAt_ftaylorSeriesWithin_extChartAt_comp_symm (x y : M)
     {z : E} (hz : z ∈ (extChartAt I x).target)
     (hys : (extChartAt I x).symm z ∈ (extChartAt I y).source)
@@ -84,9 +88,10 @@ section LocallyCompact
 
 variable [LocallyCompactSpace E]
 
-/-- A coordinate derivative test passed near a chart point is passed, in a neighbourhood of
-that point, by every nearby map. This is the compact-neighbourhood argument behind
-`tendsto_iteratedFDerivWithin_extChartAt` and `eventually_mem_extChartAt_source`. -/
+/-- A coordinate derivative test passed near a chart point is passed, in a neighbourhood of that
+point, by every nearby map. This is the compact-neighbourhood argument behind
+{forward}`tendsto_iteratedFDerivWithin_extChartAt` and {forward}`eventually_mem_extChartAt_source`.
+-/
 private theorem eventually_mem_source_and_iteratedFDerivWithin_mem {f₀ : C^n⟮I, M; J, N⟯}
     {x : M} {y : N} {w₀ : E} (hw₀ : w₀ ∈ (extChartAt I x).target)
     (hf₀ : f₀ ((extChartAt I x).symm w₀) ∈ (extChartAt J y).source) {m : ℕ} (hm : m ≤ n)
@@ -119,7 +124,7 @@ private theorem eventually_mem_source_and_iteratedFDerivWithin_mem {f₀ : C^n�
   obtain ⟨h₁, h₂⟩ := mem_chartJetSet.mp hf z hz
   exact ⟨h₁, hWV h₂⟩
 
-/-- A coordinate derivative of a `C^n` map is continuous jointly in the map, for the manifold
+/-- A coordinate derivative of a $`C^n` map is continuous jointly in the map, for the manifold
 weak Whitney topology, and the point of the source chart target, provided the source model is
 locally compact. Derivatives are taken within the chart target, so boundary and corner points
 are included. -/
@@ -145,10 +150,10 @@ theorem eventually_mem_extChartAt_source {f₀ : C^n⟮I, M; J, N⟯} {x : M} {y
     univ_mem).mono fun _ h ↦ h.1
 
 omit [LocallyCompactSpace E] in
-/-- On a compact subset of a source chart target which `f₀` maps into a target chart, the
-coordinate derivatives of maps near `f₀` converge uniformly to those of `f₀`. Derivatives are taken
-within the chart target, so boundary and corner points are included. No local compactness of the
-source model is needed. -/
+/-- On a compact subset of a source chart target which {lean}`f₀` maps into a target chart, the
+coordinate derivatives of maps near {lean}`f₀` converge uniformly to those of {lean}`f₀`.
+Derivatives are taken within the chart target, so boundary and corner points are included. No local
+compactness of the source model is needed. -/
 theorem tendstoUniformlyOn_iteratedFDerivWithin_extChartAt {f₀ : C^n⟮I, M; J, N⟯} {x : M}
     {y : N} {C : Set E} (hC : IsCompact C) (hCx : C ⊆ (extChartAt I x).target)
     (hCy : ∀ w ∈ C, f₀ ((extChartAt I x).symm w) ∈ (extChartAt J y).source) {m : ℕ}
@@ -203,7 +208,7 @@ theorem tendstoUniformlyOn_iteratedFDerivWithin_extChartAt {f₀ : C^n⟮I, M; J
     _ < ε / 4 + ε / 4 := add_lt_add h₂ (by rw [dist_comm]; exact h₁)
     _ < ε := by linarith
 
-/-- Evaluation of a `C^n` map is continuous jointly in the map and the source point for the
+/-- Evaluation of a $`C^n` map is continuous jointly in the map and the source point for the
 manifold weak Whitney topology, provided the source model is locally compact. -/
 theorem continuous_eval_manifoldWeakWhitney :
     Continuous (fun p : C^n⟮I, M; J, N⟯ × M ↦ p.1 p.2) := by

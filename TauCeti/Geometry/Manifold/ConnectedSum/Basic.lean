@@ -12,32 +12,37 @@ public import Mathlib.Topology.Maps.OpenQuotient
 public import Mathlib.Topology.Sets.Opens
 
 import TauCeti.Topology.Separation.OpenEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected sum of two spaces along coordinate balls
 
-Let `E` be a real inner product space and let `e₁ : E → M` and `e₂ : E → N` be open embeddings of
-`E` into two spaces, the coordinate balls along which the connected sum is formed. The connected sum
-`TauCeti.ConnectedSum e₁ e₂` removes the centres `e₁ 0` and `e₂ 0` and glues the punctured balls
-`e₁ (E ∖ {0})` and `e₂ (E ∖ {0})` by the inversion `v ↦ v / ‖v‖²` of `E` in its unit sphere: for
-`v ≠ 0`, the point `e₁ v` is identified with `e₂ (inversion 0 1 v)`. As `v` runs from the centre of
-the first ball to its end, its partner runs from the end of the second ball to its centre, so a
-neighbourhood of the removed centre on either side is replaced by the far end of the other ball.
+Let $`E` be a real inner product space and let $`e_1 : E \to M` and $`e_2 : E \to N` be open
+embeddings of $`E` into two spaces, the coordinate balls along which the connected sum is formed.
+The connected sum $`\operatorname{ConnectedSum}(e_1, e_2)` removes the centres $`e_1 0` and $`e_2 0`
+and glues the punctured balls $`e_1(E \setminus \{0\})` and $`e_2(E \setminus \{0\})` by the
+inversion $`v \mapsto v / \|v\|^2` of $`E` in its unit sphere: for $`v \ne 0`, the point $`e_1 v` is
+identified with $`e_2(\operatorname{inversion}(0, 1, v))`. As $`v` runs from the centre of the first
+ball to its end, its partner runs from the end of the second ball to its centre, so a neighbourhood
+of the removed centre on either side is replaced by the far end of the other ball.
 
-This is Kosinski's construction of the connected sum (*Differential Manifolds*, Chapter VI,
-Section 1), where the closed unit disc is used and `t u` is glued to `(1 - t) u`; the inversion of
+This is Kosinski's construction of the connected sum (_Differential Manifolds_, Chapter VI,
+Section 1), where the closed unit disc is used and $`t u` is glued to $`(1 - t) u`; the inversion of
 the whole space is the same gluing after rescaling the radial coordinate. Removing a point rather
 than an open ball means that no boundary appears and no collar is needed, so the summands are glued
 along open subsets.
 
-The summands with their centres removed, `TauCeti.ConnectedSum.puncture e₁` and
-`TauCeti.ConnectedSum.puncture e₂`, are open subspaces of the connected sum
-(`TauCeti.ConnectedSum.isOpenEmbedding_inl`, `TauCeti.ConnectedSum.isOpenEmbedding_inr`) which
-together cover it, and they meet exactly along the glued punctured balls
-(`TauCeti.ConnectedSum.inl_eq_inr_iff`); so the quotient map from their disjoint union is a local
-homeomorphism (`TauCeti.ConnectedSum.isLocalHomeomorph_mk`). When `E` is finite-dimensional and `M`
-and `N` are Hausdorff, so is the connected sum (`TauCeti.ConnectedSum.t2Space`): a point outside
-both balls is kept apart from the far end of the other ball by the image of a closed ball.
+The summands with their centres removed, $`\operatorname{puncture}(e_1)` and
+$`\operatorname{puncture}(e_2)`, are open subspaces of the connected sum
+({forward}`TauCeti.ConnectedSum.isOpenEmbedding_inl`,
+{forward}`TauCeti.ConnectedSum.isOpenEmbedding_inr`) which together cover it, and they meet exactly
+along the glued punctured balls ({forward}`TauCeti.ConnectedSum.inl_eq_inr_iff`); so the quotient
+map from their disjoint union is a local homeomorphism
+({forward}`TauCeti.ConnectedSum.isLocalHomeomorph_mk`). When $`E` is finite-dimensional and $`M` and
+$`N` are Hausdorff, so is the connected sum ({forward}`TauCeti.ConnectedSum.t2Space`): a point
+outside both balls is kept apart from the far end of the other ball by the image of a closed ball.
 
 The construction takes the balls as data, as the connected sum depends on them; that the result
 does not depend on the choice up to diffeomorphism, for orientation-compatible balls in connected
@@ -45,41 +50,44 @@ manifolds, is the disc theorem of Palais and is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.ConnectedSum e₁ e₂`: the connected sum of `M` and `N` along `e₁` and `e₂`.
-* `TauCeti.ConnectedSum.puncture e`: the complement of the centre of the ball `e`, as an open set.
-* `TauCeti.ConnectedSum.punctureMap`: the restriction of a map preserving the centres to the
-  punctured summands.
-* `TauCeti.ConnectedSum.mk`, `TauCeti.ConnectedSum.inl`, `TauCeti.ConnectedSum.inr`: the quotient
-  map from the disjoint union of the punctured summands and its two components.
-* `TauCeti.ConnectedSum.punctureBall`: a ball avoiding the centre of another ball, as a ball of
-  the punctured summand.
-* `TauCeti.ConnectedSum.inlBall`, `TauCeti.ConnectedSum.inrBall`: a ball of a summand avoiding
-  the centre of the ball of the connected sum, as a ball of the connected sum, through the
-  punctured summand.
+* $`\operatorname{ConnectedSum}(e_1, e_2)`: the connected sum of $`M` and $`N` along $`e_1` and
+  $`e_2`.
+* $`\operatorname{puncture}(e)`: the complement of the centre of the ball $`e`, as an open set.
+* {forward}`TauCeti.ConnectedSum.punctureMap`: the restriction of a map preserving the centres to
+  the punctured summands.
+* {forward}`TauCeti.ConnectedSum.mk`, {forward}`TauCeti.ConnectedSum.inl`,
+  {forward}`TauCeti.ConnectedSum.inr`: the quotient map from the disjoint union of the punctured
+  summands and its two components.
+* {forward}`TauCeti.ConnectedSum.punctureBall`: a ball avoiding the centre of another ball, as a
+  ball of the punctured summand.
+* {forward}`TauCeti.ConnectedSum.inlBall`, {forward}`TauCeti.ConnectedSum.inrBall`: a ball of a
+  summand avoiding the centre of the ball of the connected sum, as a ball of the connected sum,
+  through the punctured summand.
 
 ## Main results
 
-* `TauCeti.ConnectedSum.mk_eq_mk_iff`, `TauCeti.ConnectedSum.inl_eq_inr_iff`: the identifications
-  made by the gluing.
-* `TauCeti.ConnectedSum.lift_unique`, `TauCeti.ConnectedSum.hom_ext`: a map out of the connected
-  sum is determined by its restrictions to the two punctured summands.
-* `TauCeti.ConnectedSum.isOpenQuotientMap_mk`: the quotient map is open.
-* `TauCeti.ConnectedSum.isLocalHomeomorph_mk`: the quotient map is a local homeomorphism.
-* `TauCeti.ConnectedSum.isOpenEmbedding_inl`, `TauCeti.ConnectedSum.isOpenEmbedding_inr`: each
-  punctured summand is an open subspace.
-* `TauCeti.ConnectedSum.t1Space`: the connected sum of `T1` spaces is `T1`.
-* `TauCeti.ConnectedSum.isOpenEmbedding_inlBall`, `TauCeti.ConnectedSum.isOpenEmbedding_inrBall`:
-  balls of a summand which are open embeddings are open embeddings into the connected sum.
-* `TauCeti.ConnectedSum.inr_ne_inlBall_zero`, `TauCeti.ConnectedSum.inl_ne_inrBall_zero`: when a
-  ball of a summand also avoids the ball of that summand, its centre lies in one punctured summand
-  only.
-* `TauCeti.ConnectedSum.t2Space`: the connected sum of Hausdorff spaces along finite-dimensional
-  balls is Hausdorff.
+* {forward}`TauCeti.ConnectedSum.mk_eq_mk_iff`, {forward}`TauCeti.ConnectedSum.inl_eq_inr_iff`: the
+  identifications made by the gluing.
+* {forward}`TauCeti.ConnectedSum.lift_unique`, {forward}`TauCeti.ConnectedSum.hom_ext`: a map out of
+  the connected sum is determined by its restrictions to the two punctured summands.
+* {forward}`TauCeti.ConnectedSum.isOpenQuotientMap_mk`: the quotient map is open.
+* {forward}`TauCeti.ConnectedSum.isLocalHomeomorph_mk`: the quotient map is a local homeomorphism.
+* {forward}`TauCeti.ConnectedSum.isOpenEmbedding_inl`,
+  {forward}`TauCeti.ConnectedSum.isOpenEmbedding_inr`: each punctured summand is an open subspace.
+* {forward}`TauCeti.ConnectedSum.t1Space`: the connected sum of $`T_1` spaces is $`T_1`.
+* {forward}`TauCeti.ConnectedSum.isOpenEmbedding_inlBall`,
+  {forward}`TauCeti.ConnectedSum.isOpenEmbedding_inrBall`: balls of a summand which are open
+  embeddings are open embeddings into the connected sum.
+* {forward}`TauCeti.ConnectedSum.inr_ne_inlBall_zero`,
+  {forward}`TauCeti.ConnectedSum.inl_ne_inrBall_zero`: when a ball of a summand also avoids the ball
+  of that summand, its centre lies in one punctured summand only.
+* {forward}`TauCeti.ConnectedSum.t2Space`: the connected sum of Hausdorff spaces along
+  finite-dimensional balls is Hausdorff.
 
 ## References
 
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1.
-* R. Palais, *Extending diffeomorphisms*, Proc. Amer. Math. Soc. 11 (1960), 274–277.
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1.
+* R. Palais, _Extending diffeomorphisms_, Proc. Amer. Math. Soc. 11 (1960), 274–277.
 -/
 
 public section
@@ -93,8 +101,8 @@ variable {E : Type*} [NormedAddCommGroup E]
 
 namespace ConnectedSum
 
-/-- The complement of the centre `e 0` of a coordinate ball `e : E → M`, as an open subset of `M`:
-a summand of the connected sum along `e`, with the centre removed. -/
+/-- The complement of the centre {lean}`e 0` of a coordinate ball $`e : E \to M`, as an open subset
+of {lean}`M`: a summand of the connected sum along {lean}`e`, with the centre removed. -/
 def puncture (e : E → M) : Opens M :=
   ⟨{e 0}ᶜ, isOpen_compl_singleton⟩
 
@@ -102,7 +110,8 @@ def puncture (e : E → M) : Opens M :=
 theorem mem_puncture {e : E → M} {x : M} : x ∈ puncture e ↔ x ≠ e 0 :=
   Iff.rfl
 
-/-- A vector whose image under `e` lies in the punctured summand `M ∖ {e 0}` is nonzero. -/
+/-- A vector whose image under {lean}`e` lies in the punctured summand $`M \setminus \{e(0)\}` is
+nonzero. -/
 theorem ne_zero_of_apply_mem_puncture {e : E → M} {w : E} (h : e w ∈ puncture e) : w ≠ 0 :=
   fun hw ↦ mem_puncture.1 h (congrArg e hw)
 
@@ -110,8 +119,9 @@ theorem ne_zero_of_apply_mem_puncture {e : E → M} {w : E} (h : e w ∈ punctur
 theorem coe_puncture (e : E → M) : (puncture e : Set M) = {e 0}ᶜ :=
   (rfl)
 
-/-- An injective map carrying the centre of the ball `e` to the centre of the ball `e'` carries
-the punctured summand `M ∖ {e 0}` into the punctured summand `M' ∖ {e' 0}`. -/
+/-- An injective map carrying the centre of the ball {lean}`e` to the centre of the ball {lean}`e'`
+carries the punctured summand $`M \setminus \{e(0)\}` into the punctured summand
+$`M' \setminus \{e'(0)\}`. -/
 theorem apply_mem_puncture {M' : Type*} [TopologicalSpace M'] [T1Space M'] {e : E → M}
     {e' : E → M'} {φ : M → M'} (hφ : Injective φ) (h0 : φ (e 0) = e' 0) {x : M}
     (hx : x ∈ puncture e) : φ x ∈ puncture e' :=
@@ -123,8 +133,8 @@ variable {M' : Type*} [TopologicalSpace M'] [T1Space M'] {e : E → M} {e' : E �
   (hφ : Injective φ) (h0 : φ (e 0) = e' 0)
 
 variable (φ) in
-/-- The restriction of an injective map carrying the centre of the ball `e` to the centre of the
-ball `e'` to the punctured summands `M ∖ {e 0} → M' ∖ {e' 0}`. -/
+/-- The restriction of an injective map carrying the centre of the ball {lean}`e` to the centre of
+the ball {lean}`e'` to the punctured summands $`M \setminus \{e(0)\} \to M' \setminus \{e'(0)\}`. -/
 def punctureMap : puncture e → puncture e' :=
   MapsTo.restrict φ (puncture e) (puncture e') fun _ hx ↦ apply_mem_puncture hφ h0 hx
 
@@ -150,8 +160,8 @@ end punctureMap
 
 section punctureBall
 
-/-- A ball `f : E → M` whose image avoids the centre of the ball `e`, as a ball of the punctured
-summand `M ∖ {e 0}`. -/
+/-- A ball $`f : E \to M` whose image avoids the centre of the ball {lean}`e`, as a ball of the
+punctured summand $`M \setminus \{e(0)\}`. -/
 def punctureBall (e f : E → M) (h : e 0 ∉ range f) : E → puncture e :=
   codRestrict f (puncture e) fun w ↦ mem_puncture.2 fun hw ↦ h ⟨w, hw⟩
 
@@ -177,8 +187,9 @@ theorem apply_inversion_mem_puncture [InnerProductSpace ℝ E] {e : E → M} (he
 
 variable [InnerProductSpace ℝ E] (e₁ : E → M) (e₂ : E → N)
 
-/-- The gluing relation of the connected sum: for `v ≠ 0`, the point `e₁ v` of the first punctured
-summand is related to the point `e₂ (inversion 0 1 v)` of the second. -/
+/-- The gluing relation of the connected sum: for $`v \ne 0`, the point $`e_1 v` of the first
+punctured summand is related to the point $`e_2(\operatorname{inversion}(0, 1, v))` of the second.
+-/
 def Rel : puncture e₁ ⊕ puncture e₂ → puncture e₁ ⊕ puncture e₂ → Prop
   | .inl x, .inr y => ∃ v ≠ 0, e₁ v = x ∧ e₂ (inversion 0 1 v) = y
   | _, _ => False
@@ -206,9 +217,9 @@ end ConnectedSum
 
 variable [InnerProductSpace ℝ E]
 
-/-- The **connected sum** of `M` and `N` along the coordinate balls `e₁ : E → M` and `e₂ : E → N`:
-the centres `e₁ 0` and `e₂ 0` are removed, and for `v ≠ 0` the point `e₁ v` is glued to
-`e₂ (inversion 0 1 v)`. -/
+/-- The *connected sum* of {lean}`M` and {lean}`N` along the coordinate balls $`e_1 : E \to M` and
+$`e_2 : E \to N`: the centres {lean}`e₁ 0` and {lean}`e₂ 0` are removed, and for $`v \ne 0` the
+point $`e_1 v` is glued to $`e_2(\operatorname{inversion}(0, 1, v))`. -/
 def ConnectedSum (e₁ : E → M) (e₂ : E → N) : Type _ :=
   Quot (ConnectedSum.Rel e₁ e₂)
 
@@ -239,11 +250,11 @@ theorem mk_inl (x : puncture e₁) : mk e₁ e₂ (.inl x) = inl e₁ e₂ x :=
 theorem mk_inr (y : puncture e₂) : mk e₁ e₂ (.inr y) = inr e₁ e₂ y :=
   (rfl)
 
-/-- The quotient map restricted to the first punctured summand is `inl`. -/
+/-- The quotient map restricted to the first punctured summand is {name}`inl`. -/
 theorem mk_comp_inl : mk e₁ e₂ ∘ Sum.inl = inl e₁ e₂ :=
   funext (mk_inl e₁ e₂)
 
-/-- The quotient map restricted to the second punctured summand is `inr`. -/
+/-- The quotient map restricted to the second punctured summand is {name}`inr`. -/
 theorem mk_comp_inr : mk e₁ e₂ ∘ Sum.inr = inr e₁ e₂ :=
   funext (mk_inr e₁ e₂)
 
@@ -292,7 +303,7 @@ private theorem rel_trans (he₁ : Injective e₁) (he₂ : Injective e₂)
   · subst hab; exact hbc
   · exact hab.trans hbc
 
-/-- **The identifications of the connected sum.** Two points of the punctured summands are
+/-- *The identifications of the connected sum.* Two points of the punctured summands are
 identified exactly when they are equal or glued, provided the balls are injective. -/
 theorem mk_eq_mk_iff (he₁ : Injective e₁) (he₂ : Injective e₂)
     {a b : puncture e₁ ⊕ puncture e₂} :
@@ -315,7 +326,7 @@ section lift
 variable {Z : Type*} (f : puncture e₁ → Z) (g : puncture e₂ → Z)
   (hfg : ∀ v ≠ 0, ∀ hx hy, f ⟨e₁ v, hx⟩ = g ⟨e₂ (inversion 0 1 v), hy⟩)
 
-/-- **Maps out of the connected sum.** Maps on the two punctured summands which agree at glued
+/-- *Maps out of the connected sum.* Maps on the two punctured summands which agree at glued
 points descend to the connected sum. -/
 def lift : ConnectedSum e₁ e₂ → Z :=
   Quot.lift (Sum.elim f g) <| by
@@ -340,8 +351,8 @@ theorem hom_ext {φ ψ : ConnectedSum e₁ e₂ → Z} (hl : ∀ x, φ (inl e₁
     (hr : ∀ y, φ (inr e₁ e₂ y) = ψ (inr e₁ e₂ y)) : φ = ψ :=
   funext <| Quot.ind <| Sum.rec hl hr
 
-/-- **Uniqueness of maps out of the connected sum.** A map restricting to `f` and `g` on the
-punctured summands is the lift of `f` and `g`. -/
+/-- *Uniqueness of maps out of the connected sum.* A map restricting to {lean}`f` and {lean}`g` on
+the punctured summands is the lift of {lean}`f` and {lean}`g`. -/
 theorem lift_unique (φ : ConnectedSum e₁ e₂ → Z) (hl : ∀ x, φ (inl e₁ e₂ x) = f x)
     (hr : ∀ y, φ (inr e₁ e₂ y) = g y) : φ = lift f g hfg :=
   hom_ext hl hr
@@ -354,9 +365,10 @@ theorem continuous_lift [TopologicalSpace Z] (hf : Continuous f) (hg : Continuou
 
 end lift
 
-/-- If the first ball is injective, the second punctured summand embeds into the connected sum,
-and a point `e₁ v` of the first summand is recorded as the point `e₂ (inversion 0 1 v)` of the
-second: there is a function on the connected sum recording this. -/
+/-- If the first ball is injective, the second punctured summand embeds into the connected sum, and
+a point $`e_1 v` of the first summand is recorded as the point
+$`e_2(\operatorname{inversion}(0, 1, v))` of the second: there is a function on the connected sum
+recording this. -/
 private theorem exists_eq_some_comp_inr (he₁ : Injective e₁) :
     ∃ Ψ : ConnectedSum e₁ e₂ → Option N, (∀ y, Ψ (inr e₁ e₂ y) = some y.val) ∧
       (∀ x v, v ≠ 0 → e₁ v = x.val → Ψ (inl e₁ e₂ x) = some (e₂ (inversion 0 1 v))) ∧
@@ -375,9 +387,9 @@ private theorem exists_eq_some_comp_inr (he₁ : Injective e₁) :
     fun x v hv hx ↦ (lift_inl ..).trans (hf x v hv hx),
     fun x hx ↦ (lift_inl ..).trans (hf' x hx)⟩
 
-/-- If the second ball is injective, the first punctured summand embeds into the connected sum:
-this is the mirror image of `exists_eq_some_comp_inr`, where a point `e₂ w` of the second summand is
-recorded as the point `e₁ (inversion 0 1 w)` of the first. -/
+/-- If the second ball is injective, the first punctured summand embeds into the connected sum: this
+is the mirror image of {name}`exists_eq_some_comp_inr`, where a point $`e_2 w` of the second summand
+is recorded as the point $`e_1(\operatorname{inversion}(0, 1, w))` of the first. -/
 private theorem exists_eq_some_comp_inl (he₂ : Injective e₂) :
     ∃ Ψ : ConnectedSum e₁ e₂ → Option M, ∀ x, Ψ (inl e₁ e₂ x) = some x.val := by
   classical
@@ -405,8 +417,9 @@ theorem inr_injective (he₁ : Injective e₁) : Injective (inr e₁ e₂) := by
   rw [hΨ, hΨ] at this
   exact Subtype.ext (Option.some.inj this)
 
-/-- **The two punctured summands meet along the glued punctured balls**: `x` and `y` are
-identified exactly when `x = e₁ v` and `y = e₂ (inversion 0 1 v)` for some `v ≠ 0`. -/
+/-- *The two punctured summands meet along the glued punctured balls*: {lean}`x` and {lean}`y` are
+identified exactly when $`x = e_1 v` and $`y = e_2(\operatorname{inversion}(0, 1, v))` for some
+$`v \ne 0`. -/
 theorem inl_eq_inr_iff (he₁ : Injective e₁) {x : puncture e₁} {y : puncture e₂} :
     inl e₁ e₂ x = inr e₁ e₂ y ↔ ∃ v ≠ 0, e₁ v = x ∧ e₂ (inversion 0 1 v) = y := by
   refine ⟨fun h ↦ ?_, fun ⟨v, hv, hx, hy⟩ ↦ Quot.sound ⟨v, hv, hx, hy⟩⟩
@@ -420,14 +433,14 @@ theorem inl_eq_inr_iff (he₁ : Injective e₁) {x : puncture e₁} {y : punctur
   · rw [hΨ₃ x hv] at h'
     exact absurd h' (by simp)
 
-/-- The glued points determined by a nonzero vector `v`. -/
+/-- The glued points determined by a nonzero vector {lean}`v`. -/
 theorem inl_eq_inr (v : E) (hx : e₁ v ∈ puncture e₁)
     (hy : e₂ (inversion 0 1 v) ∈ puncture e₂) :
     inl e₁ e₂ ⟨e₁ v, hx⟩ = inr e₁ e₂ ⟨e₂ (inversion 0 1 v), hy⟩ :=
   Quot.sound ⟨v, ne_zero_of_apply_mem_puncture hx, rfl, rfl⟩
 
-/-- The glued points determined by a nonzero vector `w`, read from the second ball: `e₂ w` is glued
-to `e₁ (inversion 0 1 w)`, as the inversion is an involution. -/
+/-- The glued points determined by a nonzero vector {lean}`w`, read from the second ball:
+{lean}`e₂ w` is glued to {lean}`e₁ (inversion 0 1 w)`, as the inversion is an involution. -/
 theorem inl_inversion_eq_inr {w : E} (hx : e₁ (inversion 0 1 w) ∈ puncture e₁)
     (hy : e₂ w ∈ puncture e₂) :
     inl e₁ e₂ ⟨e₁ (inversion 0 1 w), hx⟩ = inr e₁ e₂ ⟨e₂ w, hy⟩ :=
@@ -507,8 +520,8 @@ theorem isOpenEmbedding_inr (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbeddin
     (inr_injective h₁.injective)
     ((isOpenQuotientMap_mk h₁ h₂).isOpenMap.comp isOpenMap_inr)
 
-/-- **The connected sum of `T1` spaces is `T1`**: each point lies in one of the two punctured
-summands, open subspaces which are `T1`. -/
+/-- *The connected sum of $`T_1` spaces is $`T_1`*: each point lies in one of the two punctured
+summands, open subspaces which are $`T_1`. -/
 theorem t1Space (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂) :
     T1Space (ConnectedSum e₁ e₂) := by
   refine t1Space_iff_exists_open.2 fun p q hpq ↦ ?_
@@ -520,13 +533,13 @@ section Ball
 
 variable (e₁ e₂) {f : E → M} {g : E → N}
 
-/-- A ball `f : E → M` of the first summand avoiding the centre of `e₁`, as a ball of the
-connected sum along `e₁` and `e₂`, through the first punctured summand. -/
+/-- A ball $`f : E \to M` of the first summand avoiding the centre of {lean}`e₁`, as a ball of the
+connected sum along {lean}`e₁` and {lean}`e₂`, through the first punctured summand. -/
 def inlBall (f : E → M) (h : e₁ 0 ∉ range f) : E → ConnectedSum e₁ e₂ :=
   inl e₁ e₂ ∘ punctureBall e₁ f h
 
-/-- A ball `g : E → N` of the second summand avoiding the centre of `e₂`, as a ball of the
-connected sum along `e₁` and `e₂`, through the second punctured summand. -/
+/-- A ball $`g : E \to N` of the second summand avoiding the centre of {lean}`e₂`, as a ball of the
+connected sum along {lean}`e₁` and {lean}`e₂`, through the second punctured summand. -/
 def inrBall (g : E → N) (h : e₂ 0 ∉ range g) : E → ConnectedSum e₁ e₂ :=
   inr e₁ e₂ ∘ punctureBall e₂ g h
 
@@ -550,8 +563,8 @@ theorem inr_comp_punctureBall (h : e₂ 0 ∉ range g) :
 
 variable {e₁ e₂}
 
-/-- If moreover `f 0 ∉ range e₁`, the centre of the ball `f` of the connected sum is not a point
-of the second summand. -/
+/-- If moreover {lean}`f 0 ∉ range e₁`, the centre of the ball {lean}`f` of the connected sum is not
+a point of the second summand. -/
 theorem inr_ne_inlBall_zero (h : e₁ 0 ∉ range f)
     (hf : f 0 ∉ range e₁) (y : puncture e₂) : inr e₁ e₂ y ≠ inlBall e₁ e₂ f h 0 := by
   intro hy
@@ -566,8 +579,8 @@ theorem inr_ne_inlBall_zero (h : e₁ 0 ∉ range f)
     exact hf ⟨v, by simpa using hv⟩
   · exact not_rel_inr_inl hx
 
-/-- If moreover `g 0 ∉ range e₂`, the centre of the ball `g` of the connected sum is not a point
-of the first summand. -/
+/-- If moreover {lean}`g 0 ∉ range e₂`, the centre of the ball {lean}`g` of the connected sum is not
+a point of the first summand. -/
 theorem inl_ne_inrBall_zero (h : e₂ 0 ∉ range g)
     (hg : g 0 ∉ range e₂) (x : puncture e₁) : inl e₁ e₂ x ≠ inrBall e₁ e₂ g h 0 := by
   intro hx
@@ -666,7 +679,7 @@ private theorem inr_mem_range_inl_of_mem_range (h₁ : IsOpenEmbedding e₁)
   refine ⟨inversion 0 1 w, by simpa [inversion_eq_center one_ne_zero] using hw0, rfl, ?_⟩
   rw [inversion_inversion (0 : E) one_ne_zero, hw]
 
-/-- **The connected sum of Hausdorff spaces is Hausdorff**, for balls modelled on a
+/-- *The connected sum of Hausdorff spaces is Hausdorff*, for balls modelled on a
 finite-dimensional space. -/
 theorem t2Space [T2Space M] [T2Space N] [ProperSpace E] (h₁ : IsOpenEmbedding e₁)
     (h₂ : IsOpenEmbedding e₂) : T2Space (ConnectedSum e₁ e₂) := by

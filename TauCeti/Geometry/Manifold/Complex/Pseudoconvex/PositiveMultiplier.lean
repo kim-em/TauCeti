@@ -9,26 +9,31 @@ public import TauCeti.Geometry.Manifold.Complex.LeviForm
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.Complex.Pseudoconvex.Strong
 import TauCeti.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth positive multipliers for strictly plurisubharmonic functions
 
-If `p` is strictly plurisubharmonic and vanishes to first order on a closed set `S`,
-`TauCeti.exists_pos_contMDiff_add_mul_isManifoldStrictlyPlurisubharmonicAt` makes `r + μ * p`
-strictly plurisubharmonic on a neighbourhood of `S` for any real `C²` function `r`.
-The multiplier `μ` is positive and smooth. This is the multiplier step in Grauert's
+If $`p` is strictly plurisubharmonic and vanishes to first order on a closed set $`S`,
+{forward}`TauCeti.exists_pos_contMDiff_add_mul_isManifoldStrictlyPlurisubharmonicAt` makes
+$`r + \mu \cdot p` strictly plurisubharmonic on a neighbourhood of $`S` for any real $`C^2` function
+$`r`. The multiplier $`\mu` is positive and smooth. This is the multiplier step in Grauert's
 construction of strictly plurisubharmonic tubes.
 
-The Levi product rule gives `manifoldLeviForm_mul_of_eq_zero_of_mvfderiv_eq_zero` at a
-first-order zero. The open second-jet test gives
-`isOpen_setOf_isManifoldStrictlyPlurisubharmonicAt` for real `C²` functions.
-The pointwise bound `IsManifoldStrictlyPlurisubharmonicAt.eventually_atTop_add_smul`
+The Levi product rule gives
+{name (full := TauCeti.manifoldLeviForm_mul_of_eq_zero_of_mvfderiv_eq_zero)}`manifoldLeviForm_mul_of_eq_zero_of_mvfderiv_eq_zero`
+at a first-order zero. The open second-jet test gives
+{name (full := TauCeti.isOpen_setOf_isManifoldStrictlyPlurisubharmonicAt)}`isOpen_setOf_isManifoldStrictlyPlurisubharmonicAt`
+for real $`C^2` functions. The pointwise bound
+{name (full := TauCeti.IsManifoldStrictlyPlurisubharmonicAt.eventually_atTop_add_smul)}`IsManifoldStrictlyPlurisubharmonicAt.eventually_atTop_add_smul`
 gives locally admissible constants for Mathlib's smooth selection theorem
-`exists_contMDiffMap_forall_mem_convex_of_local_const`.
+{name}`exists_contMDiffMap_forall_mem_convex_of_local_const`.
 
 ## References
 
-* H. Grauert, *On Levi's problem and the imbedding of real-analytic manifolds*,
+* H. Grauert, _On Levi's problem and the imbedding of real-analytic manifolds_,
   Annals of Mathematics 68 (1958), §3, Propositions 6–7.
 -/
 
@@ -44,10 +49,10 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable [FiniteDimensional ℂ E]
 
-/-- Let `p` and `r` be real `C²` functions on a finite-dimensional complex manifold. If `p`
-vanishes with its differential and is strictly plurisubharmonic on a closed subset `S`,
-then `r + μ * p` is strictly plurisubharmonic on an open neighbourhood of `S` for some
-everywhere positive smooth function `μ`. -/
+/-- Let {lean}`p` and {lean}`r` be real $`C^2` functions on a finite-dimensional complex manifold.
+If {lean}`p` vanishes with its differential and is strictly plurisubharmonic on a closed subset
+{lean}`S`, then $`r + \mu \cdot p` is strictly plurisubharmonic on an open neighbourhood of
+{lean}`S` for some everywhere positive smooth function $`\mu`. -/
 theorem exists_pos_contMDiff_add_mul_isManifoldStrictlyPlurisubharmonicAt
     [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M] [SigmaCompactSpace M]
     {S : Set M} (hS : IsClosed S)

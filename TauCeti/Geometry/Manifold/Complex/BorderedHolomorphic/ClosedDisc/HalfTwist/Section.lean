@@ -7,35 +7,48 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc.HalfTwist
 public import TauCeti.Topology.VectorBundle.FiniteRank.DoubleAlong.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the half-twisted bundle pairs with real boundary values
 
-The half-twisted pair `(ℂ, z^{k/2} ℝ)` over the closed unit disc (`halfTwistCore k`) has continuous
-sections with values in `z^{k/2} ℝ` along the circle and finitely many zeros, which double to
-sections of the doubled bundle over the Riemann sphere with finitely many zeros. The sum of the
-local indices of the zeros of the doubled section, a zero of order `m` at `0` on each sheet (with
-sign) and, for odd `k`, a simple zero at `-1` on the seam, is `k`; it computes the Maslov index
-`μ(halfTwistCore k) = k` (`Complex.UnitClosedDisc.maslovIndex_halfTwistCore`).
+The half-twisted pair $`(\mathbb{C}, z^{k/2} \mathbb{R})` over the closed unit disc
+({forward_lean (ns := Complex.UnitClosedDisc)}`halfTwistCore k`) has continuous sections with values
+in $`z^{k/2} \mathbb{R}` along the circle and finitely many zeros, which double to sections of the
+doubled bundle over the Riemann sphere with finitely many zeros. The sum of the local indices of the
+zeros of the doubled section, a zero of order $`m` at $`0` on each sheet (with sign) and, for odd
+$`k`, a simple zero at $`-1` on the seam, is $`k`; it computes the Maslov index
+$`\mu(\operatorname{halfTwistCore}(k)) = k`
+({name (scope := "TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc.HalfTwist.MaslovIndex")}`Complex.UnitClosedDisc.maslovIndex_halfTwistCore`).
 
-Write `|k| = 2m + e` with `e ∈ {0, 1}`. The *half-twist profile* (`halfTwistProfile k`) is the
-function `z ↦ z^m (1 + z)^e` for `k ≥ 0` and its complex conjugate for `k < 0`. On the circle,
-divided by the frame `z^{k/2}` of the pair, it becomes the real number `(r + r⁻¹)^e` for
-`r = z^{1/2}`, as `r⁻¹ = conj r` (`cpow_inv_mul_halfTwistProfile`). Its zeros are `0` (for
-`|k| ≥ 2`) and `-1` (for odd `k`) (`halfTwistProfile_eq_zero_iff`). Its coefficients are real, so
-conjugating it conjugates its argument (`conj_halfTwistProfile`).
+Write $`|k| = 2m + e` with $`e \in \{0, 1\}`. The _half-twist profile_
+({forward_lean (ns := Complex.UnitClosedDisc)}`halfTwistProfile k`) is the function
+$`z \mapsto z^m (1 + z)^e` for $`k \ge 0` and its complex conjugate for $`k < 0`. On the circle,
+divided by the frame $`z^{k/2}` of the pair, it becomes the real number $`(r + r^{-1})^e` for
+$`r = z^{1/2}`, as $`r^{-1} = \operatorname{conj}(r)`
+({forward (full := Complex.UnitClosedDisc.cpow_inv_mul_halfTwistProfile)}`cpow_inv_mul_halfTwistProfile`).
+Its zeros are $`0` (for $`|k| \ge 2`) and $`-1` (for odd $`k`)
+({forward (full := Complex.UnitClosedDisc.halfTwistProfile_eq_zero_iff)}`halfTwistProfile_eq_zero_iff`).
+Its coefficients are real, so conjugating it conjugates its argument
+({forward (full := Complex.UnitClosedDisc.conj_halfTwistProfile)}`conj_halfTwistProfile`).
 
-The section `halfTwistSection k` of `halfTwistCore k` is the profile, read through the isomorphism
-`halfTwistIso k` with the trivial line core. It is real along the circle
-(`halfTwistSection_real`), vanishes exactly at the zeros of the profile
-(`halfTwistSection_eq_zero_iff`). Read in the frame at a point `i`, it is the profile divided by
-that frame (`coordChange_fiberMap_halfTwistSection`). Its double
-(`TauCeti.FiniteRankBundleCore.doubleAlongSection`) has finitely many zeros
-(`finite_setOf_doubleAlongSection_halfTwistSection_eq_zero`).
+The section {forward_lean (ns := Complex.UnitClosedDisc)}`halfTwistSection k` of
+{forward_lean (ns := Complex.UnitClosedDisc)}`halfTwistCore k` is the profile, read through the
+isomorphism {forward_lean (ns := Complex.UnitClosedDisc)}`halfTwistIso k` with the trivial line
+core. It is real along the circle
+({forward (full := Complex.UnitClosedDisc.halfTwistSection_real)}`halfTwistSection_real`), vanishes
+exactly at the zeros of the profile
+({forward (full := Complex.UnitClosedDisc.halfTwistSection_eq_zero_iff)}`halfTwistSection_eq_zero_iff`).
+Read in the frame at a point $`i`, it is the profile divided by that frame
+({forward (full := Complex.UnitClosedDisc.coordChange_fiberMap_halfTwistSection)}`coordChange_fiberMap_halfTwistSection`).
+Its double ({name}`TauCeti.FiniteRankBundleCore.doubleAlongSection`) has finitely many zeros
+({forward (full := Complex.UnitClosedDisc.finite_setOf_doubleAlongSection_halfTwistSection_eq_zero)}`finite_setOf_doubleAlongSection_halfTwistSection_eq_zero`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.3.5 (normalization of the boundary Maslov index), Appendix C.3 (doubling).
 -/
 
@@ -50,8 +63,8 @@ namespace Complex.UnitClosedDisc
 
 local notation "A" => (borderedInterior 𝕔𝔻 : Set 𝕔𝔻)ᶜ
 
-/-- The half-twist profile: `z ↦ z^m (1 + z)^e` for `k = 2m + e ≥ 0` with `e ∈ {0, 1}`, and its
-complex conjugate for `k < 0`. -/
+/-- The half-twist profile: $`z \mapsto z^m (1 + z)^e` for $`k = 2m + e \ge 0` with
+$`e \in \{0, 1\}`, and its complex conjugate for $`k < 0`. -/
 def halfTwistProfile (k : ℤ) (z : ℂ) : ℂ :=
   if 0 ≤ k then z ^ (k.natAbs / 2) * (1 + z) ^ (k.natAbs % 2)
   else conj (z ^ (k.natAbs / 2) * (1 + z) ^ (k.natAbs % 2))
@@ -62,18 +75,18 @@ theorem continuous_halfTwistProfile (k : ℤ) : Continuous (halfTwistProfile k) 
   · fun_prop
   · exact continuous_conj.comp (by fun_prop)
 
-/-- For `k ≥ 0` the half-twist profile is `z^m (1 + z)^e`, `|k| = 2m + e`. -/
+/-- For $`k \ge 0` the half-twist profile is $`z^m (1 + z)^e`, $`|k| = 2m + e`. -/
 theorem halfTwistProfile_of_nonneg {k : ℤ} (hk : 0 ≤ k) (z : ℂ) :
     halfTwistProfile k z = z ^ (k.natAbs / 2) * (1 + z) ^ (k.natAbs % 2) := by
   simp only [halfTwistProfile, hk, ↓reduceIte]
 
-/-- For `k < 0` the half-twist profile is the conjugate of `z^m (1 + z)^e`, `|k| = 2m + e`. -/
+/-- For $`k < 0` the half-twist profile is the conjugate of $`z^m (1 + z)^e`, $`|k| = 2m + e`. -/
 theorem halfTwistProfile_of_neg {k : ℤ} (hk : k < 0) (z : ℂ) :
     halfTwistProfile k z = conj (z ^ (k.natAbs / 2) * (1 + z) ^ (k.natAbs % 2)) := by
   simp only [halfTwistProfile, not_le.2 hk, ↓reduceIte]
 
-/-- The half-twist profile vanishes at `0` when `|k| ≥ 2` and at `-1` when `k` is odd, and
-nowhere else. -/
+/-- The half-twist profile vanishes at $`0` when $`|k| \ge 2` and at $`-1` when {lean}`k` is odd,
+and nowhere else. -/
 theorem halfTwistProfile_eq_zero_iff {k : ℤ} {z : ℂ} :
     halfTwistProfile k z = 0 ↔ (z = 0 ∧ 2 ≤ k.natAbs) ∨ (z = -1 ∧ k.natAbs % 2 = 1) := by
   have h : z ^ (k.natAbs / 2) * (1 + z) ^ (k.natAbs % 2) = 0 ↔
@@ -93,9 +106,9 @@ theorem conj_halfTwistProfile (k : ℤ) (w : ℂ) :
   · simp [halfTwistProfile_of_nonneg hk]
   · simp [halfTwistProfile_of_neg hk]
 
-/-- **The half-twist profile divided by the frame is real on the circle**: for `‖a‖ = 1`,
-`a^{-k/2}` times the profile at `a` is `(r + r⁻¹)^e` with `r = a^{1/2}` and `e = |k| mod 2`, a real
-number since `r⁻¹ = conj r`. -/
+/-- *The half-twist profile divided by the frame is real on the circle*: for $`\|a\| = 1`,
+$`a^{-k/2}` times the profile at {lean}`a` is $`(r + r^{-1})^e` with $`r = a^{1/2}` and
+$`e = |k| \bmod 2`, a real number since $`r^{-1} = \operatorname{conj}(r)`. -/
 theorem cpow_inv_mul_halfTwistProfile (k : ℤ) {a : ℂ} (ha : ‖a‖ = 1) :
     (a ^ ((k : ℂ) / 2))⁻¹ * halfTwistProfile k a =
       (a ^ (2⁻¹ : ℂ) + (a ^ (2⁻¹ : ℂ))⁻¹) ^ (k.natAbs % 2) := by
@@ -129,7 +142,7 @@ theorem cpow_inv_mul_halfTwistProfile (k : ℤ) {a : ℂ} (ha : ‖a‖ = 1) :
     · rw [h]
       field_simp
 
-/-- On the circle, the half-twist profile divided by the frame `a^{k/2}` is real. -/
+/-- On the circle, the half-twist profile divided by the frame $`a^{k/2}` is real. -/
 theorem conj_cpow_inv_mul_halfTwistProfile (k : ℤ) {a : ℂ} (ha : ‖a‖ = 1) :
     conj ((a ^ ((k : ℂ) / 2))⁻¹ * halfTwistProfile k a) =
       (a ^ ((k : ℂ) / 2))⁻¹ * halfTwistProfile k a := by
@@ -137,14 +150,15 @@ theorem conj_cpow_inv_mul_halfTwistProfile (k : ℤ) {a : ℂ} (ha : ‖a‖ = 1
   rw [cpow_inv_mul_halfTwistProfile k ha, map_pow, map_add, map_inv₀, ← inv_eq_conj hr, inv_inv,
     add_comm]
 
-/-- **The boundary-real section of the half-twisted pair**: the half-twist profile, read through
-the isomorphism of `halfTwistCore k` with the trivial line core. -/
+/-- *The boundary-real section of the half-twisted pair*: the half-twist profile, read through
+the isomorphism of {lean}`halfTwistCore k` with the trivial line core. -/
 def halfTwistSection (k : ℤ) : trivial ℂ 𝕔𝔻 1 ⟶ halfTwistCore k :=
   smulTrivial (fun z : 𝕔𝔻 ↦ halfTwistProfile k z)
       ((continuous_halfTwistProfile k).comp continuous_coe) ≫
     (halfTwistIso k).inv
 
-/-- The fibre map of the section over `z` is multiplication by the profile divided by the frame. -/
+/-- The fibre map of the section over {lean}`z` is multiplication by the profile divided by the
+frame. -/
 theorem fiberMap_halfTwistSection (k : ℤ) (z : 𝕔𝔻) :
     (halfTwistSection k).fiberMap z =
       ((exp (halfTwistExponent k z z))⁻¹ * halfTwistProfile k z) •
@@ -158,8 +172,8 @@ theorem fiberMap_halfTwistSection (k : ℤ) (z : 𝕔𝔻) :
   -- The fibres of both cores are `Fin 1 → ℂ` (`rank_trivial`, `rank_halfTwistCore`).
   exact h _ _
 
-/-- Read in the half-twisted frame at `i`, the boundary-real section of the half-twisted pair is
-the half-twist profile divided by the frame. -/
+/-- Read in the half-twisted frame at {lean}`i`, the boundary-real section of the half-twisted pair
+is the half-twist profile divided by the frame. -/
 theorem coordChange_fiberMap_halfTwistSection (k : ℤ) {i z : 𝕔𝔻} (hz : z ∈ halfTwistDomain i)
     (v : Fin 1 → ℂ) :
     (halfTwistCore k).core.coordChange z i z ((halfTwistSection k).fiberMap z v) =
@@ -179,7 +193,7 @@ theorem coordChange_fiberMap_halfTwistSection (k : ℤ) {i z : 𝕔𝔻} (hz : z
   field_simp [exp_ne_zero]
 
 /-- The section of the half-twisted pair is real along the circle: its values there lie in
-`z^{k/2} ℝ`. -/
+$`z^{k/2} \mathbb{R}`. -/
 theorem halfTwistSection_real (k : ℤ) :
     ∀ a ∈ A, ∀ v, (halfTwistSection k).fiberMap a (star v) =
       star ((halfTwistSection k).fiberMap a v) := by

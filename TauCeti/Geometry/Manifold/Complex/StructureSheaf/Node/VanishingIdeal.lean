@@ -9,42 +9,51 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.NormalForm
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.OffNodeChart
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Domain
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The vanishing ideal of the smoothing family `xy = s(b)`
+# The vanishing ideal of the smoothing family $`xy = s(b)`
 
-The local model for smoothing a node over a base `E` is the hypersurface
-`N_s = {(b, x, y) | xy = s(b)}`, for a holomorphic base germ `s`. Its structure sheaf is the
-quotient of the ambient holomorphic germs by the local equation `xy - s(b)`. This file shows that
-this quotient is the ring of germs on `N_s` of ambient holomorphic functions: a holomorphic germ
-vanishes on `N_s` near a point exactly when it is a multiple of `xy - s(b)`
-(`TauCeti.holomorphicStructureSheaf.mem_span_smoothingEquation_iff`). Equivalently, the kernel of
-restricting holomorphic germs to `N_s` is the ideal of the local equation
-(`TauCeti.holomorphicStructureSheaf.ker_toFilterGerm_nhdsWithin_smoothingEquation`), so the local
-ring of `N_s` is isomorphic to the ring of restricted germs
-(`TauCeti.holomorphicStructureSheaf.smoothingQuotientEquivRange`) and the ideal `(xy - s(b))` is
-radical at every point (`TauCeti.holomorphicStructureSheaf.isRadical_span_smoothingEquation`).
-No condition is imposed on `s`: it may vanish identically (a permanent node) or to any order, as in
-`xy = b²`, where the total space is singular. So the equation `xy - s(b)` alone defines `N_s` as a
-reduced analytic subset, without an extra reducedness or admissibility assumption on the family.
+The local model for smoothing a node over a base $`E` is the hypersurface
+$`N_s = \{(b, x, y) \mid xy = s(b)\}`, for a holomorphic base germ $`s`. Its structure sheaf is the
+quotient of the ambient holomorphic germs by the local equation $`xy - s(b)`. This file shows that
+this quotient is the ring of germs on $`N_s` of ambient holomorphic functions: a holomorphic germ
+vanishes on $`N_s` near a point exactly when it is a multiple of $`xy - s(b)`
+({forward}`TauCeti.holomorphicStructureSheaf.mem_span_smoothingEquation_iff`). Equivalently, the
+kernel of restricting holomorphic germs to $`N_s` is the ideal of the local equation
+({forward}`TauCeti.holomorphicStructureSheaf.ker_toFilterGerm_nhdsWithin_smoothingEquation`), so the
+local ring of $`N_s` is isomorphic to the ring of restricted germs
+({forward}`TauCeti.holomorphicStructureSheaf.smoothingQuotientEquivRange`) and the ideal
+$`(xy - s(b))` is radical at every point
+({forward}`TauCeti.holomorphicStructureSheaf.isRadical_span_smoothingEquation`). No condition is
+imposed on $`s`: it may vanish identically (a permanent node) or to any order, as in $`xy = b^2`,
+where the total space is singular. So the equation $`xy - s(b)` alone defines $`N_s` as a reduced
+analytic subset, without an extra reducedness or admissibility assumption on the family.
 
-Off the node, `N_s` is a graph over `E × ℂ` and this is Hadamard's lemma along the graph
-(`mem_span_smoothingEquation_iff_of_fst_ne_zero`, `mem_span_smoothingEquation_iff_of_snd_ne_zero`).
-At the node `((b, 0), 0)` (`TauCeti.holomorphicStructureSheaf.mem_span_nodeEquation_iff`), every
-germ is congruent modulo `xy - s(b)` to `α(b, v) + β(b, v) u` in the coordinates `x = u + v`,
-`y = u - v` (`bijective_nodeTransverseHom_add_mul`). Over a point `(b, v)` near `(b₀, 0)` both
-square roots `u = ±t` of `v² + s(b)` give points of `N_s`, so vanishing on `N_s` forces
-`α + β t = α - β t = 0`. Thus `α = 0` and `β² (v² + s(b)) = 0`, and `β = 0` because the germ
-`v² + s(b)` is nonzero in the integral domain of holomorphic germs. This is the Rückert
-Nullstellensatz for the radical ideal `(xy - s(b))` (`isRadical_span_nodeEquation`), proved
-directly for this hypersurface.
+Off the node, $`N_s` is a graph over $`E \times \mathbb{C}` and this is Hadamard's lemma along the
+graph
+({name (full := TauCeti.holomorphicStructureSheaf.mem_span_smoothingEquation_iff_of_fst_ne_zero)}`mem_span_smoothingEquation_iff_of_fst_ne_zero`,
+{name (full := TauCeti.holomorphicStructureSheaf.mem_span_smoothingEquation_iff_of_snd_ne_zero)}`mem_span_smoothingEquation_iff_of_snd_ne_zero`).
+At the node $`((b, 0), 0)` ({forward}`TauCeti.holomorphicStructureSheaf.mem_span_nodeEquation_iff`),
+every germ is congruent modulo $`xy - s(b)` to $`\alpha(b, v) + \beta(b, v) u` in the coordinates
+$`x = u + v`, $`y = u - v`
+({name (full := TauCeti.holomorphicStructureSheaf.bijective_nodeTransverseHom_add_mul)}`bijective_nodeTransverseHom_add_mul`).
+Over a point $`(b, v)` near $`(b_0, 0)` both square roots $`u = \pm t` of $`v^2 + s(b)` give points
+of $`N_s`, so vanishing on $`N_s` forces $`\alpha + \beta t = \alpha - \beta t = 0`. Thus
+$`\alpha = 0` and $`\beta^2 (v^2 + s(b)) = 0`, and $`\beta = 0` because the germ $`v^2 + s(b)` is
+nonzero in the integral domain of holomorphic germs. This is the Rückert Nullstellensatz for the
+radical ideal $`(xy - s(b))`
+({name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.Reduced")}`TauCeti.holomorphicStructureSheaf.isRadical_span_nodeEquation`),
+proved directly for this hypersurface.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II,
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II,
   for Weierstrass division and the vanishing ideals of analytic hypersurfaces.
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), 611–699, for the local models `xy = a` of nodal families.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), 611–699, for the local models $`xy = a` of nodal families.
 -/
 
 public section
@@ -58,9 +67,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-! ### The vanishing ideal at the node -/
 
-/-- Over a point `(b, v)` near `(b₀, 0)`, both square roots `u` of `v² + S(b)` are small. If
-`a(b, v) + c(b, v) u` vanishes at all such small roots, then `a = 0` and `c² (v² + S(b)) = 0` near
-`(b₀, 0)`. -/
+/-- Over a point $`(b, v)` near $`(b_0, 0)`, both square roots $`u` of $`v^2 + S(b)` are small. If
+$`a(b, v) + c(b, v) u` vanishes at all such small roots, then $`a = 0` and $`c^2 (v^2 + S(b)) = 0`
+near $`(b_0, 0)`. -/
 private theorem eventually_eq_zero_and_sq_mul_eq_zero {B : Type*} [TopologicalSpace B] {b₀ : B}
     {S : B → ℂ} (hS : ContinuousAt S b₀) (hS₀ : S b₀ = 0) {a c : B × ℂ → ℂ}
     (h : ∀ᶠ q : (B × ℂ) × ℂ in 𝓝 ((b₀, 0), 0),
@@ -89,9 +98,10 @@ private theorem eventually_eq_zero_and_sq_mul_eq_zero {B : Type*} [TopologicalSp
   rw [← ht]
   linear_combination (c w * t / 2) * (h₁ - h₂)
 
-/-- If the class of `g` modulo `xy - s(b)` is `α(b, v) + β(b, v) u` in the coordinates
-`x = u + v`, `y = u - v`, then on the hypersurface near the node a representative `G` of `g`
-is `a(b, v) + c(b, v) u`, for representatives `a` of `α` and `c` of `β`. -/
+/-- If the class of {lean}`g` modulo $`xy - s(b)` is $`\alpha(b, v) + \beta(b, v) u` in the
+coordinates $`x = u + v`, $`y = u - v`, then on the hypersurface near the node a representative
+{lean}`G` of {lean}`g` is $`a(b, v) + c(b, v) u`, for representatives {lean}`a` of {lean}`α` and
+{lean}`c` of {lean}`β`. -/
 private theorem eventually_eq_add_mul_of_nodeTransverseHom {b : E}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b} {S : E → ℂ}
     (hS : toFilterGerm 𝓘(ℂ, E) E b (𝓝 b) le_rfl s = S)
@@ -131,9 +141,9 @@ private theorem eventually_eq_add_mul_of_nodeTransverseHom {b : E}
 
 variable [FiniteDimensional ℂ E]
 
-/-- At a node on the hypersurface, germs `α` and `β` at `(b, 0)` vanish if `α + β u` vanishes at
-the points `((b, v), u)` with `u² = v² + s(b)` near `((b, 0), 0)`, for representatives `a` of `α`
-and `c` of `β`. -/
+/-- At a node on the hypersurface, germs {lean}`α` and {lean}`β` at $`(b, 0)` vanish if
+$`\alpha + \beta u` vanishes at the points $`((b, v), u)` with $`u^2 = v^2 + s(b)` near
+$`((b, 0), 0)`, for representatives {lean}`a` of {lean}`α` and {lean}`c` of {lean}`β`. -/
 private theorem eq_zero_and_eq_zero_of_eventually_add_mul_eq_zero {b : E}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b} {S : E → ℂ}
     (hS : toFilterGerm 𝓘(ℂ, E) E b (𝓝 b) le_rfl s = S) (hs : eval 𝓘(ℂ, E) E b s = 0)
@@ -161,11 +171,11 @@ private theorem eq_zero_and_eq_zero_of_eventually_add_mul_eq_zero {b : E}
     ((map_ne_zero_iff _ (evalVertical_injective b 0)).2
       (monic_X_pow_add_C s two_ne_zero).ne_zero))
 
-/-- **The vanishing ideal at a node.** At the node `((b, 0), 0)` of `xy = s(b)`, a holomorphic germ
-lies in the ideal generated by `xy - s(b)` exactly when it vanishes on the hypersurface near the
-node, for representatives `G` of the germ and `S` of `s`. This holds for every holomorphic base
-germ `s`, including permanent nodes and singular total spaces such as `xy = b²`. If `s(b) ≠ 0`
-both sides hold for every germ. -/
+/-- *The vanishing ideal at a node.* At the node $`((b, 0), 0)` of $`xy = s(b)`, a holomorphic germ
+lies in the ideal generated by $`xy - s(b)` exactly when it vanishes on the hypersurface near the
+node, for representatives {lean}`G` of the germ and {lean}`S` of {lean}`s`. This holds for every
+holomorphic base germ {lean}`s`, including permanent nodes and singular total spaces such as
+$`xy = b^2`. If $`s(b) \ne 0` both sides hold for every germ. -/
 theorem mem_span_nodeEquation_iff {b : E}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b} {S : E → ℂ}
     (hS : toFilterGerm 𝓘(ℂ, E) E b (𝓝 b) le_rfl s = S)
@@ -217,8 +227,9 @@ theorem mem_span_nodeEquation_iff {b : E}
 
 /-! ### The vanishing ideal at every point -/
 
-/-- The vanishing ideal at the node `(b, 0, 0)` in the coordinates of `OffNodeChart`, transported
-from `mem_span_nodeEquation_iff` along the associator `((b, x), y) ↦ (b, x, y)`. -/
+/-- The vanishing ideal at the node $`(b, 0, 0)` in the coordinates of
+{forward}`TauCeti.holomorphicStructureSheaf.OffNodeChart`, transported from
+{name}`mem_span_nodeEquation_iff` along the associator $`((b, x), y) \mapsto (b, x, y)`. -/
 private theorem mem_span_smoothingEquation_node_iff {b : E}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b} {S : E → ℂ}
     (hS : toFilterGerm 𝓘(ℂ, E) E b (𝓝 b) le_rfl s = S)
@@ -239,8 +250,8 @@ private theorem mem_span_smoothingEquation_node_iff {b : E}
   -- Both sides are the same statement about `(b, x, y) = ((b, x), y)`.
   rfl
 
-/-- Near a point `p` of the hypersurface `xy = S(b)` with `x ≠ 0`, the hypersurface is the graph
-`y = S(b)/x`, so vanishing on the graph is vanishing on the hypersurface. -/
+/-- Near a point {lean}`p` of the hypersurface $`xy = S(b)` with $`x \ne 0`, the hypersurface is the
+graph $`y = S(b)/x`, so vanishing on the graph is vanishing on the hypersurface. -/
 private theorem eventually_graph_eq_zero_iff_of_fst_ne_zero {B : Type*} [TopologicalSpace B]
     {p : B × ℂ × ℂ} {S : B → ℂ}
     (hSc : ContinuousAt S p.1) (hSp : S p.1 = p.2.1 * p.2.2) (hx : p.2.1 ≠ 0)
@@ -264,8 +275,8 @@ private theorem eventually_graph_eq_zero_iff_of_fst_ne_zero {B : Type*} [Topolog
     filter_upwards [hσ.eventually h, continuous_snd.continuousAt.eventually_ne hx] with w hw hwx
     exact hw (mul_div_cancel₀ _ hwx)
 
-/-- Near a point `p` of the hypersurface `xy = S(b)` with `y ≠ 0`, the hypersurface is the graph
-`x = S(b)/y`, so vanishing on the graph is vanishing on the hypersurface. -/
+/-- Near a point {lean}`p` of the hypersurface $`xy = S(b)` with $`y \ne 0`, the hypersurface is the
+graph $`x = S(b)/y`, so vanishing on the graph is vanishing on the hypersurface. -/
 private theorem eventually_graph_eq_zero_iff_of_snd_ne_zero {B : Type*} [TopologicalSpace B]
     {p : B × ℂ × ℂ} {S : B → ℂ}
     (hSc : ContinuousAt S p.1) (hSp : S p.1 = p.2.1 * p.2.2) (hy : p.2.2 ≠ 0)
@@ -280,10 +291,11 @@ private theorem eventually_graph_eq_zero_iff_of_snd_ne_zero {B : Type*} [Topolog
   rw [← hτ, eventually_map] at h
   simpa only [mul_comm] using h
 
-/-- **The vanishing ideal of `N_s`.** At every point `p = (b, x, y)` of `E × ℂ × ℂ`, a holomorphic
-germ lies in the ideal generated by the local equation `xy - s(b)` exactly when it vanishes on the
-hypersurface `xy = s(b)` near `p`, for representatives `G` of the germ and `S` of `s`. No condition
-is imposed on `s`: permanent nodes and singular total spaces are included. -/
+/-- *The vanishing ideal of $`N_s`.* At every point $`p = (b, x, y)` of
+$`E \times \mathbb{C} \times \mathbb{C}`, a holomorphic germ lies in the ideal generated by the
+local equation $`xy - s(b)` exactly when it vanishes on the hypersurface $`xy = s(b)` near
+{lean}`p`, for representatives {lean}`G` of the germ and {lean}`S` of {lean}`s`. No condition is
+imposed on {lean}`s`: permanent nodes and singular total spaces are included. -/
 theorem mem_span_smoothingEquation_iff {p : E × ℂ × ℂ}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk p.1} {S : E → ℂ}
     (hS : toFilterGerm 𝓘(ℂ, E) E p.1 (𝓝 p.1) le_rfl s = S)
@@ -315,11 +327,12 @@ theorem mem_span_smoothingEquation_iff {p : E × ℂ × ℂ}
   rw [mem_span_smoothingEquation_iff_of_fst_ne_zero hx hs hS g G hgG,
     eventually_graph_eq_zero_iff_of_fst_ne_zero hSc (hSp.symm.trans hs) hx]
 
-/-- **The structure sheaf of `N_s` consists of restricted holomorphic functions.** At every point
-`p` of `E × ℂ × ℂ`, the kernel of restricting holomorphic germs at `p` to germs on the hypersurface
-`xy = S(b)` is the ideal generated by the local equation `xy - s(b)`, for any representative `S` of
-`s`. Thus the local ring `𝒪_p ⧸ (xy - s(b))` of `N_s` embeds into the germs of functions on `N_s`
-at `p`, with image the restrictions of ambient holomorphic germs. -/
+/-- *The structure sheaf of $`N_s` consists of restricted holomorphic functions.* At every point
+{lean}`p` of $`E \times \mathbb{C} \times \mathbb{C}`, the kernel of restricting holomorphic germs
+at {lean}`p` to germs on the hypersurface $`xy = S(b)` is the ideal generated by the local equation
+$`xy - s(b)`, for any representative {lean}`S` of {lean}`s`. Thus the local ring
+$`\mathcal{O}_p / (xy - s(b))` of $`N_s` embeds into the germs of functions on $`N_s` at {lean}`p`,
+with image the restrictions of ambient holomorphic germs. -/
 theorem ker_toFilterGerm_nhdsWithin_smoothingEquation {p : E × ℂ × ℂ}
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk p.1} {S : E → ℂ}
     (hS : toFilterGerm 𝓘(ℂ, E) E p.1 (𝓝 p.1) le_rfl s = S) :
@@ -332,10 +345,11 @@ theorem ker_toFilterGerm_nhdsWithin_smoothingEquation {p : E × ℂ × ℂ}
     Germ.coe_eq, EventuallyEq, eventually_nhdsWithin_iff]
   simp only [Set.mem_ofPred_eq, Pi.zero_apply]
 
-/-- **The local ring of `N_s` is the ring of restricted holomorphic germs.** At any point `p` of
-`E × ℂ × ℂ`, restricting germs to `N_s = {xy = S(b)}` identifies the local ring
-`𝒪_p ⧸ (xy - s(b))` with the ring of germs at `p` of functions on `N_s` which are restrictions of
-holomorphic functions near `p`. Here `S` is a representative of `s`. -/
+/-- *The local ring of $`N_s` is the ring of restricted holomorphic germs.* At any point {lean}`p`
+of $`E \times \mathbb{C} \times \mathbb{C}`, restricting germs to $`N_s = \{xy = S(b)\}` identifies
+the local ring $`\mathcal{O}_p / (xy - s(b))` with the ring of germs at {lean}`p` of functions on
+$`N_s` which are restrictions of holomorphic functions near {lean}`p`. Here {lean}`S` is a
+representative of {lean}`s`. -/
 noncomputable def smoothingQuotientEquivRange (p : E × ℂ × ℂ)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk p.1} {S : E → ℂ}
     (hS : toFilterGerm 𝓘(ℂ, E) E p.1 (𝓝 p.1) le_rfl s = S) :
@@ -346,7 +360,7 @@ noncomputable def smoothingQuotientEquivRange (p : E × ℂ × ℂ)
   (Ideal.quotEquivOfEq (ker_toFilterGerm_nhdsWithin_smoothingEquation hS).symm).trans
     (RingHom.quotientKerEquivRange _)
 
-/-- The class of a germ goes to its restriction to `N_s`. -/
+/-- The class of a germ goes to its restriction to $`N_s`. -/
 @[simp]
 theorem smoothingQuotientEquivRange_mk (p : E × ℂ × ℂ)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk p.1} {S : E → ℂ}
@@ -358,7 +372,7 @@ theorem smoothingQuotientEquivRange_mk (p : E × ℂ × ℂ)
   simp only [smoothingQuotientEquivRange, RingHom.quotientKerEquivRange, RingEquiv.trans_apply,
     Ideal.quotEquivOfEq_mk, RingHom.quotientKerEquivOfSurjective_apply_mk]
 
-/-- The inverse isomorphism sends the restriction of a germ to `N_s` to the class of the germ. -/
+/-- The inverse isomorphism sends the restriction of a germ to $`N_s` to the class of the germ. -/
 @[simp]
 theorem smoothingQuotientEquivRange_symm_rangeRestrict (p : E × ℂ × ℂ)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk p.1} {S : E → ℂ}
@@ -369,8 +383,8 @@ theorem smoothingQuotientEquivRange_symm_rangeRestrict (p : E × ℂ × ℂ)
       Ideal.Quotient.mk _ g := by
   rw [RingEquiv.symm_apply_eq, smoothingQuotientEquivRange_mk]
 
-/-- **`N_s` is reduced.** At any point `p` of `E × ℂ × ℂ`, the ideal generated by the local
-equation `xy - s(b)` is radical. -/
+/-- *$`N_s` is reduced.* At any point {lean}`p` of $`E \times \mathbb{C} \times \mathbb{C}`, the
+ideal generated by the local equation $`xy - s(b)` is radical. -/
 theorem isRadical_span_smoothingEquation (p : E × ℂ × ℂ)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk p.1) :
     (Ideal.span {smoothingEquation p s}).IsRadical := by

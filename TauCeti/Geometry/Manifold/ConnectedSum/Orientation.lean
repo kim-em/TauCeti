@@ -10,49 +10,54 @@ public import TauCeti.Geometry.Manifold.Orientation.OpenSubset
 public import TauCeti.Geometry.Manifold.Orientation.Inversion
 import TauCeti.Geometry.Manifold.Orientation.Glue
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation of a connected sum
 
-The connected sum `TauCeti.ConnectedSum e₁ e₂` of two manifolds `M` and `N` removes the centres of
-the balls `e₁ : E → M` and `e₂ : E → N` and glues `e₁ v` to `e₂ (inversion 0 1 v)` for `v ≠ 0`. For
-oriented summands the result is oriented, provided the balls are chosen to induce opposite
-orientations of `E`. This file constructs that orientation.
+The connected sum {name}`TauCeti.ConnectedSum` of two manifolds $`M` and $`N` along balls
+$`e_1 : E \to M` and $`e_2 : E \to N` removes the centres of the balls and glues $`e_1 v` to
+$`e_2(\operatorname{inversion}(0, 1, v))` for $`v \ne 0`. For oriented summands the result is
+oriented, provided the balls are chosen to induce opposite orientations of $`E`. This file
+constructs that orientation.
 
-Let `o₁` and `o₂` be orientations of `M` and `N`, and let `oE` be an orientation of `E` such that
-`e₁` preserves orientation from `oE` to `o₁` and `e₂` reverses orientation from `oE` to `o₂`, at
-every `v ≠ 0`. The inversion `v ↦ v / ‖v‖²` reverses every orientation of `E`
-(`TauCeti.Manifold.Orientation.isOrientationReversingAt_inversion`), so the gluing map
-`e₂ ∘ inversion 0 1 ∘ e₁⁻¹` preserves orientation from `o₁` to `o₂`. Hence the orientations of the
-punctured summands `M ∖ {e₁ 0}` and `N ∖ {e₂ 0}`, carried to the connected sum by the derivative of
-the quotient map, agree wherever both are defined. The inclusions of the punctured summands are
-injective local diffeomorphisms whose ranges cover `M # N`, so these orientations glue to an
-orientation of `M # N` (`TauCeti.Manifold.Orientation.glue`), which is
-`TauCeti.ConnectedSum.orientation`.
+Let $`o_1` and $`o_2` be orientations of $`M` and $`N`, and let $`o_E` be an orientation of $`E`
+such that $`e_1` preserves orientation from $`o_E` to $`o_1` and $`e_2` reverses orientation from
+$`o_E` to $`o_2`, at every $`v \ne 0`. The inversion $`v \mapsto v / \lVert v \rVert^2` reverses
+every orientation of $`E` ({name}`TauCeti.Manifold.Orientation.isOrientationReversingAt_inversion`),
+so the gluing map $`e_2 \circ \operatorname{inversion}(0, 1) \circ e_1^{-1}` preserves orientation
+from $`o_1` to $`o_2`. Hence the orientations of the punctured summands $`M \setminus \{e_1(0)\}`
+and $`N \setminus \{e_2(0)\}`, carried to the connected sum by the derivative of the quotient map,
+agree wherever both are defined. The inclusions of the punctured summands are injective local
+diffeomorphisms whose ranges cover $`M \# N`, so these orientations glue to an orientation of
+$`M \# N` ({name}`TauCeti.Manifold.Orientation.glue`), which is
+{forward}`TauCeti.ConnectedSum.orientation`.
 
-If instead both balls preserve orientation from `oE`, then `e₂` reverses orientation from `oE` to
-`-o₂`, and the same construction orients `M # N` compatibly with `o₁` and `-o₂`. So the oriented
-connected sum depends on the orientations of the summands, not only on the manifolds.
+If instead both balls preserve orientation from $`o_E`, then $`e_2` reverses orientation from $`o_E`
+to $`-o_2`, and the same construction orients $`M \# N` compatibly with $`o_1` and $`-o_2`. So the
+oriented connected sum depends on the orientations of the summands, not only on the manifolds.
 
 ## Main definitions
 
-* `TauCeti.ConnectedSum.orientation`: the orientation of the connected sum of oriented manifolds
-  along balls inducing opposite orientations of `E`.
+* {forward}`TauCeti.ConnectedSum.orientation`: the orientation of the connected sum of oriented
+  manifolds along balls inducing opposite orientations of $`E`.
 
 ## Main results
 
-* `TauCeti.ConnectedSum.isOrientationPreservingAt_inl`,
-  `TauCeti.ConnectedSum.isOrientationPreservingAt_inr`: the inclusions of the punctured summands
-  into the connected sum preserve orientation.
-* `TauCeti.ConnectedSum.eq_orientation_iff`: this property characterizes the orientation.
-* `TauCeti.ConnectedSum.orientable`: the connected sum of oriented manifolds along such balls is
-  orientable.
+* {forward}`TauCeti.ConnectedSum.isOrientationPreservingAt_inl`,
+  {forward}`TauCeti.ConnectedSum.isOrientationPreservingAt_inr`: the inclusions of the punctured
+  summands into the connected sum preserve orientation.
+* {forward}`TauCeti.ConnectedSum.eq_orientation_iff`: this property characterizes the orientation.
+* {forward}`TauCeti.ConnectedSum.orientable`: the connected sum of oriented manifolds along such
+  balls is orientable.
 
 ## References
 
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1 (the connected
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1 (the connected
   sum of oriented manifolds).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in Mathematics
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in Mathematics
   218, Springer (2013), Chapter 15 (orientations, and their pullbacks along local
   diffeomorphisms).
 -/
@@ -76,17 +81,18 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂)
   (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I 1 e₁) (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I 1 e₂)
 
-/-- `TauCeti.ConnectedSum.isLocalDiffeomorph_inl` and `isLocalDiffeomorph_inr` are stated at a
-smoothness `n : ℕ∞`, so at `n = 1` their smoothness is the cast of `1 : ℕ∞`; the orientation API
-needs it nonzero. -/
+/-- {name}`TauCeti.ConnectedSum.isLocalDiffeomorph_inl` and {name}`isLocalDiffeomorph_inr` are
+stated at a smoothness $`n \in \mathbb{N}_\infty`, so at $`n = 1` their smoothness is the cast of
+{lean}`1 : ℕ∞`; the orientation API needs it nonzero. -/
 private local instance : NeZero ((1 : ℕ∞) : WithTop ℕ∞) := ⟨one_ne_zero⟩
 
 variable (o₁ : Manifold.Orientation I M ι) (o₂ : Manifold.Orientation I N ι)
   (oE : Manifold.Orientation 𝓘(ℝ, E) E ι)
 
-/-- **The gluing preserves orientation.** If `e₁` preserves and `e₂` reverses orientation from
-`oE`, then at glued points `e₁ v` and `e₂ (inversion 0 1 v)` the inclusions of the punctured
-summands into the connected sum carry `o₁` and `o₂` to the same tangent orientation. -/
+/-- *The gluing preserves orientation.* If {lean}`e₁` preserves and {lean}`e₂` reverses orientation
+from {lean}`oE`, then at glued points $`e_1 v` and $`e_2(\operatorname{inversion}(0, 1, v))` the
+inclusions of the punctured summands into the connected sum carry {lean}`o₁` and {lean}`o₂` to the
+same tangent orientation. -/
 private theorem map_orientationAt_inl_eq_inr
     (he₁ : ∀ v ≠ 0, IsOrientationPreservingAt oE o₁ e₁ v)
     (he₂ : ∀ v ≠ 0, IsOrientationReversingAt oE o₂ e₂ v) (x : puncture e₁) (y : puncture e₂)
@@ -142,13 +148,14 @@ private theorem map_orientationAt_inl_eq_inr
   exact (map_orientationAt_eq_of_comp_eventuallyEq (isLocalDiffeomorph_inl h₁ h₂ d₁ d₂)
     (isLocalDiffeomorph_inr h₁ h₂ d₁ d₂) hρ₁ hρ₂ (.of_eq hρ) :)
 
-/-- **The orientation of the connected sum.** Let `o₁` and `o₂` be orientations of `M` and `N`,
-and let the balls `e₁` and `e₂` induce opposite orientations of `E`: `e₁` preserves and `e₂`
-reverses orientation from an orientation `oE` of `E`, away from the centre. Then the connected sum
-`M # N` carries the orientation which agrees with `o₁` on `M ∖ {e₁ 0}` and with `o₂` on
-`N ∖ {e₂ 0}` (`TauCeti.ConnectedSum.isOrientationPreservingAt_inl`,
-`TauCeti.ConnectedSum.isOrientationPreservingAt_inr`). The two agree on the glued punctured balls
-because the inversion `v ↦ v / ‖v‖²` reverses orientation. -/
+/-- *The orientation of the connected sum.* Let {lean}`o₁` and {lean}`o₂` be orientations of
+{lean}`M` and {lean}`N`, and let the balls {lean}`e₁` and {lean}`e₂` induce opposite orientations of
+{lean}`E`: {lean}`e₁` preserves and {lean}`e₂` reverses orientation from an orientation {lean}`oE`
+of {lean}`E`, away from the centre. Then the connected sum $`M \# N` carries the orientation which
+agrees with {lean}`o₁` on $`M \setminus \{e_1(0)\}` and with {lean}`o₂` on $`N \setminus \{e_2(0)\}`
+({forward}`TauCeti.ConnectedSum.isOrientationPreservingAt_inl`,
+{forward}`TauCeti.ConnectedSum.isOrientationPreservingAt_inr`). The two agree on the glued punctured
+balls because the inversion $`v \mapsto v / \lVert v \rVert^2` reverses orientation. -/
 def orientation (he₁ : ∀ v ≠ 0, IsOrientationPreservingAt oE o₁ e₁ v)
     (he₂ : ∀ v ≠ 0, IsOrientationReversingAt oE o₂ e₂ v) :
     letI := chartedSpace (H := H) h₁ h₂
@@ -162,9 +169,10 @@ def orientation (he₁ : ∀ v ≠ 0, IsOrientationPreservingAt oE o₁ e₁ v)
 variable {o₁ o₂ oE} (he₁ : ∀ v ≠ 0, IsOrientationPreservingAt oE o₁ e₁ v)
   (he₂ : ∀ v ≠ 0, IsOrientationReversingAt oE o₂ e₂ v)
 
-/-- The inclusion of the punctured first summand `M ∖ {e₁ 0}` into the connected sum preserves
-orientation at `x`, from any orientation `o` of `M ∖ {e₁ 0}` which agrees with `o₁` at `x`: that
-is, for which the inclusion into `M` preserves orientation at `x`. -/
+/-- The inclusion of the punctured first summand $`M \setminus \{e_1(0)\}` into the connected sum
+preserves orientation at {lean}`x`, from any orientation {lean}`o` of $`M \setminus \{e_1(0)\}`
+which agrees with {lean}`o₁` at {lean}`x`: that is, for which the inclusion into {lean}`M` preserves
+orientation at {lean}`x`. -/
 theorem isOrientationPreservingAt_inl {o : Manifold.Orientation I (puncture e₁) ι}
     {x : puncture e₁} (ho : IsOrientationPreservingAt o o₁ Subtype.val x) :
     letI := chartedSpace (H := H) h₁ h₂
@@ -186,9 +194,10 @@ theorem isOrientationPreservingAt_inl {o : Manifold.Orientation I (puncture e₁
     (map_orientationAt_inl_eq_inr h₁ h₂ d₁ d₂ o₁ o₂ oE he₁ he₂) x
   exact (isOrientationPreservingAt_iff _ _ _ _).2 ⟨D', hD', hx ▸ hD'o⟩
 
-/-- The inclusion of the punctured second summand `N ∖ {e₂ 0}` into the connected sum preserves
-orientation at `y`, from any orientation `o` of `N ∖ {e₂ 0}` which agrees with `o₂` at `y`: that
-is, for which the inclusion into `N` preserves orientation at `y`. -/
+/-- The inclusion of the punctured second summand $`N \setminus \{e_2(0)\}` into the connected sum
+preserves orientation at {lean}`y`, from any orientation {lean}`o` of $`N \setminus \{e_2(0)\}`
+which agrees with {lean}`o₂` at {lean}`y`: that is, for which the inclusion into {lean}`N` preserves
+orientation at {lean}`y`. -/
 theorem isOrientationPreservingAt_inr {o : Manifold.Orientation I (puncture e₂) ι}
     {y : puncture e₂} (ho : IsOrientationPreservingAt o o₂ Subtype.val y) :
     letI := chartedSpace (H := H) h₁ h₂
@@ -210,10 +219,11 @@ theorem isOrientationPreservingAt_inr {o : Manifold.Orientation I (puncture e₂
     (map_orientationAt_inl_eq_inr h₁ h₂ d₁ d₂ o₁ o₂ oE he₁ he₂) y
   exact (isOrientationPreservingAt_iff _ _ _ _).2 ⟨D', hD', hy ▸ hD'o⟩
 
-/-- **The orientation of the connected sum is characterized by its summands.** For orientations
-`o₁'` of `M ∖ {e₁ 0}` and `o₂'` of `N ∖ {e₂ 0}` restricting `o₁` and `o₂`, an orientation of the
-connected sum is `TauCeti.ConnectedSum.orientation` exactly when the inclusions of the two punctured
-summands preserve orientation from `o₁'` and `o₂'`. -/
+/-- *The orientation of the connected sum is characterized by its summands.* For orientations
+{lean}`o₁'` of $`M \setminus \{e_1(0)\}` and {lean}`o₂'` of $`N \setminus \{e_2(0)\}` restricting
+{lean}`o₁` and {lean}`o₂`, an orientation of the connected sum is
+{name}`TauCeti.ConnectedSum.orientation` exactly when the inclusions of the two punctured summands
+preserve orientation from {lean}`o₁'` and {lean}`o₂'`. -/
 theorem eq_orientation_iff {o₁' : Manifold.Orientation I (puncture e₁) ι}
     {o₂' : Manifold.Orientation I (puncture e₂) ι}
     (ho₁ : ∀ x, IsOrientationPreservingAt o₁' o₁ Subtype.val x)
@@ -236,8 +246,8 @@ theorem eq_orientation_iff {o₁' : Manifold.Orientation I (puncture e₁) ι}
   · exact (hr y).orientationAt_eq (isOrientationPreservingAt_inr h₁ h₂ d₁ d₂ he₁ he₂ (ho₂ y))
 
 include d₁ d₂ in
-/-- **The connected sum of oriented manifolds is orientable**, when the balls induce opposite
-orientations of `E`. -/
+/-- *The connected sum of oriented manifolds is orientable*, when the balls induce opposite
+orientations of {lean}`E`. -/
 theorem orientable {o₁ : Manifold.Orientation I M (Fin (finrank ℝ E))}
     {o₂ : Manifold.Orientation I N (Fin (finrank ℝ E))}
     {oE : Manifold.Orientation 𝓘(ℝ, E) E (Fin (finrank ℝ E))}

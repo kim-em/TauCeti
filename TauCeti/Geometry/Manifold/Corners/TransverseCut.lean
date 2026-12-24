@@ -14,61 +14,64 @@ import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domains cut out by transverse inequalities are manifolds with corners
 
-Let `M` be a boundaryless `C^m` manifold, `m ≥ 1`, modelled on a real space `E` of dimension `n`,
-and let `f : ι → M → ℝ` be a finite family of functions that are `C^m` on an open set `U`.
-Consider the domain
+Let $`M` be a boundaryless $`C^m` manifold, $`m \ge 1`, modelled on a real space $`E` of dimension
+$`n`, and let $`f : \iota \to M \to \mathbb{R}` be a finite family of functions that are $`C^m` on
+an open set $`U`. Consider the domain
 
-`X = {x | ∀ i, 0 ≤ f i x}`
+$`X = \{x \mid \forall i,\ 0 \le f(i, x)\}`
 
-cut out by the inequalities `f i ≥ 0`, and suppose that it lies in `U`. Call the constraints with
-`f i x = 0` *active* at `x`. If at every point `x` of `X` the differentials of the active
-constraints are linearly independent, then
-`X` is a `C^m` manifold with corners, modelled on the quadrant `EuclideanQuadrant n`
-(`TauCeti.isManifold_transverseCut`), and its inclusion into `M` is `C^m`
-(`TauCeti.contMDiff_subtypeVal_transverseCut`). The functions need not be smooth outside `U`: the
-cut of the space of cyclic tuples of points of a Riemannian manifold by bounds on the squared
-consecutive distances, at generic bounds below the injectivity radius, is of this kind, although
-the squared distance is not smooth at the cut locus.
+cut out by the inequalities $`f i \ge 0`, and suppose that it lies in $`U`. Call the constraints
+with $`f(i, x) = 0` _active_ at $`x`. If at every point $`x` of $`X` the differentials of the active
+constraints are linearly independent, then $`X` is a $`C^m` manifold with corners, modelled on the
+quadrant {forward_lean}`EuclideanQuadrant n` ({forward}`TauCeti.isManifold_transverseCut`), and its
+inclusion into $`M` is $`C^m` ({forward}`TauCeti.contMDiff_subtypeVal_transverseCut`). The functions
+need not be smooth outside $`U`: the cut of the space of cyclic tuples of points of a Riemannian
+manifold by bounds on the squared consecutive distances, at generic bounds below the injectivity
+radius, is of this kind, although the squared distance is not smooth at the cut locus.
 
-At a point `x` of `X` the chart, a chart satisfying `TauCeti.IsTransverseCutChart`, is built in
-three steps (`TauCeti.exists_transverseCutChart`).
+At a point $`x` of $`X` the chart, a chart satisfying {forward}`TauCeti.IsTransverseCutChart`, is
+built in three steps ({forward}`TauCeti.exists_transverseCutChart`).
 
-* The linearly independent differentials `D i` of the active constraints are among the coordinates
-  of a linear isomorphism `A : E ≃ ℝⁿ`, placed injectively by some `σ`
-  (`LinearIndependent.exists_linearEquiv_pi_apply_eq`).
-* In the preferred chart of `M` at `x`, the active constraints form a submersion to `ℝ^S`, which
-  agrees near `x` with its derivative after a local diffeomorphism `Θ`
-  (`ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`). So in the coordinates `A ∘ Θ`, the
-  coordinate `σ i` is the constraint `f i` itself, and the other coordinates can be translated so
-  that they are positive at `x`
-  (`ContDiffOn.exists_openPartialHomeomorph_apply_eq_of_linearIndependent`).
+* The linearly independent differentials $`D(i)` of the active constraints are among the coordinates
+  of a linear isomorphism $`A : E \simeq \mathbb{R}^n`, placed injectively by some $`\sigma`
+  ({name (scope := "TauCeti.LinearAlgebra.Dual.Lemmas")}`LinearIndependent.exists_linearEquiv_pi_apply_eq`).
+* In the preferred chart of $`M` at $`x`, the active constraints form a submersion to
+  $`\mathbb{R}^S`, which agrees near $`x` with its derivative after a local diffeomorphism $`\Theta`
+  ({name}`ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`). So in the coordinates
+  $`A \circ \Theta`, the coordinate $`\sigma i` is the constraint $`f(i)` itself, and the other
+  coordinates can be translated so that they are positive at $`x`
+  ({name}`ContDiffOn.exists_openPartialHomeomorph_apply_eq_of_linearIndependent`).
 * The chart is restricted to where the other coordinates stay positive and the inactive
   constraints stay positive.
 
-On the source of such a chart a point lies in `X` exactly when all its coordinates are nonnegative,
-so the chart restricts to a chart of `X` with values in the quadrant
-(`OpenPartialHomeomorph.rangeChart`). The coordinates of `x` that vanish in its preferred chart are
-exactly those of the active constraints (`TauCeti.exists_transverseCutChartAt_apply`).
+On the source of such a chart a point lies in $`X` exactly when all its coordinates are nonnegative,
+so the chart restricts to a chart of $`X` with values in the quadrant
+({name}`OpenPartialHomeomorph.rangeChart`). The coordinates of $`x` that vanish in its preferred
+chart are exactly those of the active constraints
+({forward}`TauCeti.exists_transverseCutChartAt_apply`).
 
 ## Main declarations
 
-* `TauCeti.IsTransverseCutChart` and `TauCeti.exists_transverseCutChart`: the local charts adapted
-  to the active constraints, and their existence.
-* `TauCeti.transverseCutChartAt` and `TauCeti.transverseCutChartedSpace`: the preferred charts
-  and the atlas of `X`, modelled on `EuclideanQuadrant n`, with the coordinate law
-  `TauCeti.exists_transverseCutChartAt_apply`.
-* `TauCeti.isManifold_transverseCut`: `X` is a `C^m` manifold with corners.
-* `TauCeti.contMDiff_subtypeVal_transverseCut`: its inclusion into `M` is `C^m`.
+* {forward}`TauCeti.IsTransverseCutChart` and {forward}`TauCeti.exists_transverseCutChart`: the
+  local charts adapted to the active constraints, and their existence.
+* {forward}`TauCeti.transverseCutChartAt` and {forward}`TauCeti.transverseCutChartedSpace`: the
+  preferred charts and the atlas of $`X`, modelled on {forward_lean}`EuclideanQuadrant n`, with the
+  coordinate law {forward}`TauCeti.exists_transverseCutChartAt_apply`.
+* {forward}`TauCeti.isManifold_transverseCut`: $`X` is a $`C^m` manifold with corners.
+* {forward}`TauCeti.contMDiff_subtypeVal_transverseCut`: its inclusion into $`M` is $`C^m`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 16, manifolds with corners, and Proposition 5.47 for one inequality.
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
   topology*, IRMA Lect. Math. Theor. Phys. 24, Eur. Math. Soc., 2015, Lemma 3.2.6.
 -/
 
@@ -84,11 +87,12 @@ section Chart
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   [TopologicalSpace M] [ChartedSpace H M] {ι : Type*} {n : ℕ}
 
-/-- A chart `e` of `M` with values in `ℝⁿ` is *adapted to the transverse cut* by `f` at `x` inside
-`U` if `x` lies in its source, `e` is `C^m` with `C^m` inverse, its source lies in `U`, and for an
-injective placement `σ` of the constraints active at `x` among the coordinates, on the source of
-`e` the coordinate `σ i` is the constraint `f i`, the other coordinates are positive, and so are
-the constraints inactive at `x`. -/
+/-- A chart {lean}`e` of {lean}`M` with values in $`\mathbb{R}^n` is _adapted to the transverse cut_
+by {lean}`f` at {lean}`x` inside {lean}`U` if {lean}`x` lies in its source, {lean}`e` is $`C^m` with
+$`C^m` inverse, its source lies in {lean}`U`, and for an injective placement $`\sigma` of the
+constraints active at {lean}`x` among the coordinates, on the source of {lean}`e` the coordinate
+$`\sigma i` is the constraint $`f(i)`, the other coordinates are positive, and so are the
+constraints inactive at {lean}`x`. -/
 structure IsTransverseCutChart (I : ModelWithCorners ℝ E H) (m : ℕ∞ω) (f : ι → M → ℝ)
     (U : Set M) (x : M) (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) : Prop where
   mem_source : x ∈ e.source
@@ -105,10 +109,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H M] {ι : Type*} [Finite ι] {f : ι → M → ℝ} {n : ℕ} {m : ℕ∞ω}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- A chart `P` of `M` with values in `ℝⁿ`, `C^m` with `C^m` inverse, in which the active
-constraints at `x` are the coordinates placed by `σ` and the other coordinates are positive at `x`,
-restricts to a chart around `x` on which the other coordinates and the inactive constraints stay
-positive. -/
+/-- A chart {lean}`P` of {lean}`M` with values in $`\mathbb{R}^n`, $`C^m` with $`C^m` inverse, in
+which the active constraints at {lean}`x` are the coordinates placed by {lean}`σ` and the other
+coordinates are positive at {lean}`x`, restricts to a chart around {lean}`x` on which the other
+coordinates and the inactive constraints stay positive. -/
 private theorem exists_restr_transverseCutChart {U : Set M} (hU : IsOpen U)
     (hf : ∀ i, ContinuousOn (f i) U) {x : M} (hxU : x ∈ U) (hx : ∀ i, 0 ≤ f i x)
     {P : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
@@ -133,14 +137,15 @@ private theorem exists_restr_transverseCutChart {U : Set M} (hU : IsOpen U)
   · exact mem_iInter₂.1 hw.2.1.1.2 j hj
   · exact (mem_iInter₂.1 hw.2.2 i hi).2
 
-/-- **Charts adapted to transverse inequalities.** Let `f` be a finite family of functions on a
-boundaryless manifold `M` of dimension `n`, `C^m`, `m ≥ 1`, on an open set `U`, and let `x ∈ U` be a
-point with `f i x ≥ 0` for every `i`, at which the differentials of the active constraints (those
-with `f i x = 0`) are linearly independent. Then there is a chart `e` of `M` around `x` inside `U`
-with values in `ℝⁿ`, `C^m` with `C^m` inverse, and an injective placement `σ` of the active
-constraints among the coordinates, such that on the source of `e` the coordinate `σ i` is the
-constraint `f i`, the other coordinates are positive, and so are the inactive constraints
-(`TauCeti.IsTransverseCutChart`). -/
+/-- *Charts adapted to transverse inequalities.* Let {lean}`f` be a finite family of functions on a
+boundaryless manifold {lean}`M` of dimension {lean}`n`, $`C^m`, $`m \ge 1`, on an open set
+{lean}`U`, and let $`x \in U` be a point with $`f i x \ge 0` for every $`i`, at which the
+differentials of the active constraints (those with $`f(i, x) = 0`) are linearly independent. Then
+there is a chart $`e` of {lean}`M` around {lean}`x` inside {lean}`U` with values in $`\mathbb{R}^n`,
+$`C^m` with $`C^m` inverse, and an injective placement $`\sigma` of the active constraints among the
+coordinates, such that on the source of $`e` the coordinate $`\sigma i` is the constraint $`f(i)`,
+the other coordinates are positive, and so are the inactive constraints
+({name}`TauCeti.IsTransverseCutChart`). -/
 theorem exists_transverseCutChart [IsManifold I m M] (hm : 1 ≤ m) (hn : finrank ℝ E = n)
     {U : Set M} (hU : IsOpen U) (hf : ∀ i, ContMDiffOn I 𝓘(ℝ) m (f i) U) {x : M} (hxU : x ∈ U)
     (hx : ∀ i, 0 ≤ f i x)
@@ -190,7 +195,8 @@ variable [IsManifold I m M] (hm : 1 ≤ m) (hn : finrank ℝ E = n) {U : Set M} 
   (hreg : ∀ x, (∀ i, 0 ≤ f i x) →
     LinearIndependent ℝ fun i : {i // f i x = 0} ↦ mvfderiv I (f i) x)
 
-/-- The chart of `M` around a point of the cut given by `TauCeti.exists_transverseCutChart`. -/
+/-- The chart of {lean}`M` around a point of the cut given by
+{name}`TauCeti.exists_transverseCutChart`. -/
 private noncomputable def ambientChart (x : {x | ∀ i, 0 ≤ f i x}) :
     OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)) :=
   Classical.choose
@@ -221,18 +227,19 @@ private theorem mem_iff_ambientChart_mem_range (x : {x | ∀ i, 0 ≤ f i x}) :
       exact hz _
     · exact (h₃ i hi).le
 
-/-- The preferred chart at a point `x` of the domain `{x | ∀ i, 0 ≤ f i x}` cut out by transverse
-inequalities, with values in the quadrant `EuclideanQuadrant n`: a chart of `M` adapted to the
-constraints active at `x` (`TauCeti.exists_transverseCutChart`), restricted to the cut. -/
+/-- The preferred chart at a point {lean}`x` of the domain {lean}`{x | ∀ i, 0 ≤ f i x}` cut out by
+transverse inequalities, with values in the quadrant {lean}`EuclideanQuadrant n`: a chart of
+{lean}`M` adapted to the constraints active at {lean}`x`
+({name}`TauCeti.exists_transverseCutChart`), restricted to the cut. -/
 noncomputable def transverseCutChartAt (x : {x | ∀ i, 0 ≤ f i x}) :
     OpenPartialHomeomorph {x | ∀ i, 0 ≤ f i x} (EuclideanQuadrant n) :=
   (ambientChart hm hn hU hf hXU hreg x).rangeChart (𝓡c n)
     (mem_iff_ambientChart_mem_range hm hn hU hf hXU hreg x) ⟨x⟩
 
-/-- **The coordinates of the preferred chart.** In the preferred chart at `x`, the constraints
-active at `x` are coordinates, placed injectively by some `σ`, and the other coordinates are
-positive. In particular the coordinates of `x` itself that vanish are exactly those of the active
-constraints. -/
+/-- *The coordinates of the preferred chart.* In the preferred chart at {lean}`x`, the constraints
+active at {lean}`x` are coordinates, placed injectively by some $`\sigma`, and the other coordinates
+are positive. In particular the coordinates of {lean}`x` itself that vanish are exactly those of the
+active constraints. -/
 theorem exists_transverseCutChartAt_apply (x : {x | ∀ i, 0 ≤ f i x}) :
     ∃ σ : {i // f i x = 0} → Fin n, Injective σ ∧
       ∀ w ∈ (transverseCutChartAt hm hn hU hf hXU hreg x).source,
@@ -254,10 +261,10 @@ theorem mem_transverseCutChartAt_source (x : {x | ∀ i, 0 ≤ f i x}) :
   rw [transverseCutChartAt, OpenPartialHomeomorph.rangeChart_source]
   exact (ambientChart_spec hm hn hU hf hXU hreg x).mem_source
 
-/-- The atlas of the domain `{x | ∀ i, 0 ≤ f i x}` cut out by finitely many inequalities, `C^m`,
-`m ≥ 1`, on an open set containing the domain, whose active differentials are linearly independent
-at every point of the domain, modelled on the quadrant `EuclideanQuadrant n`, where `n = dim E`,
-with preferred charts `TauCeti.transverseCutChartAt`. -/
+/-- The atlas of the domain {lean}`{x | ∀ i, 0 ≤ f i x}` cut out by finitely many inequalities,
+$`C^m`, $`m \ge 1`, on an open set containing the domain, whose active differentials are linearly
+independent at every point of the domain, modelled on the quadrant {lean}`EuclideanQuadrant n`,
+where $`n = \dim E`, with preferred charts {name}`TauCeti.transverseCutChartAt`. -/
 @[irreducible]
 noncomputable def transverseCutChartedSpace :
     ChartedSpace (EuclideanQuadrant n) {x | ∀ i, 0 ≤ f i x} where
@@ -266,7 +273,7 @@ noncomputable def transverseCutChartedSpace :
   mem_chart_source := mem_transverseCutChartAt_source hm hn hU hf hXU hreg
   chart_mem_atlas := mem_range_self
 
-/-- The installed preferred charts are `TauCeti.transverseCutChartAt`. -/
+/-- The installed preferred charts are {name}`TauCeti.transverseCutChartAt`. -/
 @[simp]
 theorem transverseCutChartedSpace_chartAt (x : {x | ∀ i, 0 ≤ f i x}) :
     @chartAt (EuclideanQuadrant n) _ {x | ∀ i, 0 ≤ f i x} _
@@ -284,8 +291,8 @@ theorem transverseCutChartedSpace_atlas :
   unfold transverseCutChartedSpace
   rfl
 
-/-- Every chart of the atlas of the cut is the range restriction of an ambient chart that is `C^m`
-with `C^m` inverse. -/
+/-- Every chart of the atlas of the cut is the range restriction of an ambient chart that is $`C^m`
+with $`C^m` inverse. -/
 private theorem forall_mem_atlas_transverseCut :
     letI := transverseCutChartedSpace hm hn hU hf hXU hreg
     ∀ e ∈ atlas (EuclideanQuadrant n) {x | ∀ i, 0 ≤ f i x},
@@ -302,12 +309,12 @@ private theorem forall_mem_atlas_transverseCut :
   exact ⟨_, mem_iff_ambientChart_mem_range hm hn hU hf hXU hreg x, ⟨x⟩, h.contMDiffOn,
     h.contMDiffOn_symm, rfl⟩
 
-/-- **A domain cut out by transverse inequalities is a manifold with corners.** Let `f` be a finite
-family of functions on a boundaryless `C^m` manifold modelled on a space of dimension `n`, `C^m`,
-`m ≥ 1`, on an open set containing `{x | ∀ i, 0 ≤ f i x}`, whose active differentials are linearly
-independent at every point of this domain. Then this domain is a `C^m` manifold with corners for its
-preferred atlas `TauCeti.transverseCutChartedSpace`, modelled on the quadrant
-`EuclideanQuadrant n`. -/
+/-- *A domain cut out by transverse inequalities is a manifold with corners.* Let {lean}`f` be a
+finite family of functions on a boundaryless $`C^m` manifold modelled on a space of dimension
+{lean}`n`, $`C^m`, $`m \ge 1`, on an open set containing {lean}`{x | ∀ i, 0 ≤ f i x}`, whose active
+differentials are linearly independent at every point of this domain. Then this domain is a $`C^m`
+manifold with corners for its preferred atlas {name}`TauCeti.transverseCutChartedSpace`, modelled on
+the quadrant {lean}`EuclideanQuadrant n`. -/
 theorem isManifold_transverseCut :
     letI := transverseCutChartedSpace hm hn hU hf hXU hreg
     IsManifold (𝓡c n) m {x | ∀ i, 0 ≤ f i x} :=
@@ -315,8 +322,8 @@ theorem isManifold_transverseCut :
   isManifold_of_forall_mem_atlas_rangeChart (I := I)
     (forall_mem_atlas_transverseCut hm hn hU hf hXU hreg)
 
-/-- The inclusion into `M` of a domain cut out by transverse `C^m` inequalities is `C^m` for its
-preferred atlas. -/
+/-- The inclusion into {lean}`M` of a domain cut out by transverse $`C^m` inequalities is $`C^m` for
+its preferred atlas. -/
 theorem contMDiff_subtypeVal_transverseCut :
     letI := transverseCutChartedSpace hm hn hU hf hXU hreg
     ContMDiff (𝓡c n) I m (Subtype.val : {x | ∀ i, 0 ≤ f i x} → M) :=

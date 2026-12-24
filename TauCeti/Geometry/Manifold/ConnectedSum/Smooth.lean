@@ -14,53 +14,62 @@ import TauCeti.Geometry.Manifold.Instances.Quotient
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sum
 import TauCeti.Geometry.Manifold.MFDeriv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected sum of two manifolds
 
-Let `M` and `N` be `C^n` manifolds modelled on `I : ModelWithCorners ℝ E H`, with `E` a real inner
-product space, and let `e₁ : E → M` and `e₂ : E → N` be open embeddings which are `C^n` local
-diffeomorphisms, the coordinate balls of the connected sum `TauCeti.ConnectedSum e₁ e₂`. The
-punctured summands are open subsets of `M` and `N`, so their disjoint union is a `C^n` manifold, and
-the quotient map onto the connected sum is a local homeomorphism
-(`TauCeti.ConnectedSum.isLocalHomeomorph_mk`, in `TauCeti.Geometry.Manifold.ConnectedSum.Basic`).
-Pushing the charts forward along it gives the connected sum a charted-space structure
-(`TauCeti.ConnectedSum.chartedSpace`).
+Let $`M` and $`N` be $`C^n` manifolds modelled on
+$`I : \operatorname{ModelWithCorners}(\mathbb{R}, E, H)`, with $`E` a real inner product space, and
+let $`e_1 : E \to M` and $`e_2 : E \to N` be open embeddings which are $`C^n` local diffeomorphisms,
+the coordinate balls of the connected sum {forward_lean}`TauCeti.ConnectedSum e₁ e₂`. The punctured
+summands are open subsets of $`M` and $`N`, so their disjoint union is a $`C^n` manifold, and the
+quotient map onto the connected sum is a local homeomorphism
+({name}`TauCeti.ConnectedSum.isLocalHomeomorph_mk`, in
+{module}`TauCeti.Geometry.Manifold.ConnectedSum.Basic`). Pushing the charts forward along it gives
+the connected sum a charted-space structure ({forward}`TauCeti.ConnectedSum.chartedSpace`).
 
-These charts form a `C^n` manifold (`TauCeti.ConnectedSum.isManifold`): two points of the punctured
-summands with the same image are glued by the inversion `v ↦ v / ‖v‖²` of `E`, read through the
-balls, and near such a point this transition `e₂ ∘ inversion 0 1 ∘ e₁⁻¹` is a composite of `C^n`
-maps, since the inversion is smooth away from the centre. This is Mathlib's condition
-`ContMDiffTransitions` of `IsLocalHomeomorph.isManifold_of_rightInverse`. The quotient map is then
-a `C^n` local diffeomorphism (`TauCeti.ConnectedSum.isLocalDiffeomorph_mk`).
+These charts form a $`C^n` manifold ({forward}`TauCeti.ConnectedSum.isManifold`): two points of the
+punctured summands with the same image are glued by the inversion $`v \mapsto v / \|v\|^2` of $`E`,
+read through the balls, and near such a point this transition
+$`e_2 \circ \operatorname{inversion}(0, 1) \circ e_1^{-1}` is a composite of $`C^n` maps, since the
+inversion is smooth away from the centre. This is Mathlib's condition {name}`ContMDiffTransitions`
+of {name}`IsLocalHomeomorph.isManifold_of_rightInverse`. The quotient map is then a $`C^n` local
+diffeomorphism ({forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_mk`).
 
 The charts are not instances, as they depend on the hypotheses on the balls; consumers use them with
-`letI`, as for other spaces glued from charts.
+{tactic}`letI`, as for other spaces glued from charts.
 
 ## Main definitions
 
-* `TauCeti.ConnectedSum.chartedSpace`: the charts of the connected sum, pushed forward from the
-  punctured summands.
+* {forward}`TauCeti.ConnectedSum.chartedSpace`: the charts of the connected sum, pushed forward from
+  the punctured summands.
 
 ## Main results
 
-* `TauCeti.ConnectedSum.isManifold`: the connected sum of two `C^n` manifolds is a `C^n` manifold.
-* `TauCeti.ConnectedSum.isLocalDiffeomorph_mk`: its quotient map is a `C^n` local diffeomorphism.
-* `TauCeti.ConnectedSum.isLocalDiffeomorph_inl`, `TauCeti.ConnectedSum.isLocalDiffeomorph_inr`:
-  so are the inclusions of the punctured summands.
-* `TauCeti.ConnectedSum.isLocalDiffeomorph_punctureBall`,
-  `TauCeti.ConnectedSum.isLocalDiffeomorph_inlBall`,
-  `TauCeti.ConnectedSum.isLocalDiffeomorph_inrBall`: a ball of a summand avoiding the centre of
-  the ball of the connected sum which is a `C^n` local diffeomorphism stays one as a ball of the
-  punctured summand and of the connected sum.
-* `TauCeti.ConnectedSum.isLocalDiffeomorph_punctureMap`: the restriction of a `C^n` local
-  diffeomorphism to the punctured summands is a `C^n` local diffeomorphism.
-* `TauCeti.ConnectedSum.mfderiv_inl_apply`, `TauCeti.ConnectedSum.mfderiv_inr_apply`: the
-  differentials of the inclusions of the punctured summands are those of the quotient map.
+* {forward}`TauCeti.ConnectedSum.isManifold`: the connected sum of two $`C^n` manifolds is a $`C^n`
+  manifold.
+* {forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_mk`: its quotient map is a $`C^n` local
+  diffeomorphism.
+* {forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_inl`,
+  {forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_inr`: so are the inclusions of the punctured
+  summands.
+* {forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_punctureBall`,
+  {forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_inlBall`,
+  {forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_inrBall`: a ball of a summand avoiding the
+  centre of the ball of the connected sum which is a $`C^n` local diffeomorphism stays one as a ball
+  of the punctured summand and of the connected sum.
+* {forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_punctureMap`: the restriction of a $`C^n` local
+  diffeomorphism to the punctured summands is a $`C^n` local diffeomorphism.
+* {forward}`TauCeti.ConnectedSum.mfderiv_inl_apply`,
+  {forward}`TauCeti.ConnectedSum.mfderiv_inr_apply`: the differentials of the inclusions of the
+  punctured summands are those of the quotient map.
 
 ## References
 
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1.
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1.
 -/
 
 public section
@@ -72,8 +81,8 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.ConnectedSum
 
-/-- A ball avoiding the centre of the ball `e` which is a `C^n` local diffeomorphism is one as a
-ball of the punctured summand `M ∖ {e 0}`. -/
+/-- A ball avoiding the centre of the ball {lean}`e` which is a $`C^n` local diffeomorphism is one
+as a ball of the punctured summand $`M \setminus \{e(0)\}`. -/
 theorem isLocalDiffeomorph_punctureBall {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞}
     {M : Type*} [TopologicalSpace M] [T1Space M] [ChartedSpace H M] {e f : E → M}
@@ -84,7 +93,7 @@ theorem isLocalDiffeomorph_punctureBall {E : Type*} [NormedAddCommGroup E] [Norm
     (continuous_induced_rng.2
       ((subtypeVal_comp_punctureBall h).symm ▸ df.contMDiff.continuous)).continuousAt
 
-/-- The restriction of a `C^n` local diffeomorphism to the punctured summands is a `C^n` local
+/-- The restriction of a $`C^n` local diffeomorphism to the punctured summands is a $`C^n` local
 diffeomorphism. -/
 theorem isLocalDiffeomorph_punctureMap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞}
@@ -104,7 +113,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [T1Space N] [ChartedSpace H N]
   {e₁ : E → M} {e₂ : E → N}
 
-/-- The **charts of the connected sum**, pushed forward from the punctured summands along the
+/-- The *charts of the connected sum*, pushed forward from the punctured summands along the
 quotient map. -/
 @[instance_reducible]
 def chartedSpace (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂) :
@@ -113,9 +122,10 @@ def chartedSpace (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂) :
 
 variable {n : ℕ∞}
 
-/-- **The transition map of the connected sum.** Near a point `x = f v` of the punctured ball `f`,
-with `v ≠ 0`, the points of the punctured summand are glued by a map to the other punctured summand
-which is `C^n` at `x`, given near `x` by `g ∘ inversion 0 1 ∘ f⁻¹`. -/
+/-- *The transition map of the connected sum.* Near a point {lean}`x = f v` of the punctured ball
+{lean}`f`, with $`v \ne 0`, the points of the punctured summand are glued by a map to the other
+punctured summand which is $`C^n` at {lean}`x`, given near {lean}`x` by
+$`g \circ \operatorname{inversion}(0, 1) \circ f^{-1}`. -/
 private theorem exists_transition {X Y : Type*} [TopologicalSpace X] [T1Space X] [ChartedSpace H X]
     [TopologicalSpace Y] [T1Space Y] [ChartedSpace H Y]
     {f : E → X} {g : E → Y} (df : IsLocalDiffeomorph 𝓘(ℝ, E) I n f)
@@ -156,8 +166,8 @@ private theorem exists_transition {X Y : Type*} [TopologicalSpace X] [T1Space X]
     exact (TauCeti.ContMDiffAt.subtypeVal_comp_iff (puncture g) τ x).mp hcomp
   · rw [hτ.self_of_nhds, hτ₀x]
 
-/-- The local deck transformations of the quotient map of the connected sum are `C^n`: two points
-with the same image are exchanged near the first by a `C^n` map commuting with the quotient
+/-- The local deck transformations of the quotient map of the connected sum are $`C^n`: two points
+with the same image are exchanged near the first by a $`C^n` map commuting with the quotient
 map. -/
 private theorem contMDiffTransitions_mk (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂)
     (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₁) (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₂) :
@@ -195,8 +205,8 @@ private theorem contMDiffTransitions_mk (h₁ : IsOpenEmbedding e₁) (h₂ : Is
 
 variable [IsManifold I n M] [IsManifold I n N]
 
-/-- **The connected sum of two `C^n` manifolds is a `C^n` manifold**, for coordinate balls which
-are open embeddings and `C^n` local diffeomorphisms. -/
+/-- *The connected sum of two $`C^n` manifolds is a $`C^n` manifold*, for coordinate balls which
+are open embeddings and $`C^n` local diffeomorphisms. -/
 theorem isManifold (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂)
     (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₁) (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₂) :
     letI := chartedSpace (H := H) h₁ h₂
@@ -206,7 +216,7 @@ theorem isManifold (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂)
     (contMDiffTransitions_mk h₁ h₂ d₁ d₂)
 
 /-- The quotient map from the disjoint union of the punctured summands onto the connected sum is a
-`C^n` local diffeomorphism. -/
+$`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_mk (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂)
     (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₁) (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₂) :
     letI := chartedSpace (H := H) h₁ h₂
@@ -215,7 +225,7 @@ theorem isLocalDiffeomorph_mk (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedd
     (mk_surjective e₁ e₂).hasRightInverse.choose_spec
     (contMDiffTransitions_mk h₁ h₂ d₁ d₂)
 
-/-- The first punctured summand is a `C^n` local diffeomorphism into the connected sum. -/
+/-- The first punctured summand is a $`C^n` local diffeomorphism into the connected sum. -/
 theorem isLocalDiffeomorph_inl (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂)
     (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₁) (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₂) :
     letI := chartedSpace (H := H) h₁ h₂
@@ -224,7 +234,7 @@ theorem isLocalDiffeomorph_inl (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbed
   rw [← mk_comp_inl]
   exact fun x ↦ (isLocalDiffeomorph_sumInl x).comp (hg := isLocalDiffeomorph_mk h₁ h₂ d₁ d₂ _)
 
-/-- The second punctured summand is a `C^n` local diffeomorphism into the connected sum. -/
+/-- The second punctured summand is a $`C^n` local diffeomorphism into the connected sum. -/
 theorem isLocalDiffeomorph_inr (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂)
     (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₁) (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₂) :
     letI := chartedSpace (H := H) h₁ h₂
@@ -239,7 +249,7 @@ variable {f : E → M} {g : E → N} (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpe
   (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₁) (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₂)
 
 include d₁ d₂ in
-/-- A ball of the first summand which is a `C^n` local diffeomorphism is one as a ball of the
+/-- A ball of the first summand which is a $`C^n` local diffeomorphism is one as a ball of the
 connected sum. -/
 theorem isLocalDiffeomorph_inlBall (h : e₁ 0 ∉ range f)
     (df : IsLocalDiffeomorph 𝓘(ℝ, E) I n f) :
@@ -250,7 +260,7 @@ theorem isLocalDiffeomorph_inlBall (h : e₁ 0 ∉ range f)
     (hg := isLocalDiffeomorph_inl h₁ h₂ d₁ d₂ _)
 
 include d₁ d₂ in
-/-- A ball of the second summand which is a `C^n` local diffeomorphism is one as a ball of the
+/-- A ball of the second summand which is a $`C^n` local diffeomorphism is one as a ball of the
 connected sum. -/
 theorem isLocalDiffeomorph_inrBall (h : e₂ 0 ∉ range g)
     (dg : IsLocalDiffeomorph 𝓘(ℝ, E) I n g) :

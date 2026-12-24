@@ -7,58 +7,65 @@ module
 
 public import TauCeti.Geometry.Manifold.Corners.Depth
 import TauCeti.Topology.Algebra.Module.AddSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local faces of a manifold with corners do not depend on the chart
 
-Near a point `y` of the region `R = {z | ∀ i ∈ S, 0 ≤ z i}` of `EuclideanSpace ℝ ι`, the boundary
-of `R` is the union of the *local faces* `{z ∈ R | z i = 0}` for the indices `i ∈ S` with
-`y i = 0`; there are `ModelWithCorners.depthAt` of them
-(`ModelWithCorners.depthAt_eq_natCard_of_range_eq`). The quadrant model `𝓡c n` (with `S` all of
-`Fin n`) and the half-space model `𝓡∂ n` (with `S = {0}`) have ranges of this form. On a manifold
-with corners modelled on such a region, a chart therefore presents the faces through a point `x`
-as the coordinate hyperplanes through its image. These are the faces along which manifolds with
-corners are cut and glued, and the points of the abstract boundary of a manifold with corners are
-the pairs of a point and a local face through it.
+Near a point $`y` of the region $`R = \{z \mid \forall i \in S,\ 0 \le z(i)\}` of
+{forward_lean}`EuclideanSpace ℝ ι`, the boundary of $`R` is the union of the _local faces_
+$`\{z \in R \mid z(i) = 0\}` for the indices $`i \in S` with $`y(i) = 0`; there are
+{name}`ModelWithCorners.depthAt` of them ({name}`ModelWithCorners.depthAt_eq_natCard_of_range_eq`).
+The quadrant model $`\mathcal{R}c\,n` (with $`S` all of {forward_lean}`Fin n`) and the half-space
+model $`\mathcal{R}\partial n` (with $`S = \{0\}`) have ranges of this form. On a manifold with
+corners modelled on such a region, a chart therefore presents the faces through a point $`x` as the
+coordinate hyperplanes through its image. These are the faces along which manifolds with corners are
+cut and glued, and the points of the abstract boundary of a manifold with corners are the pairs of a
+point and a local face through it.
 
-This file proves that this presentation is intrinsic: two charts at `x` give the same faces, up to
-a unique relabelling. Precisely, for charts `e` and `e'` of the maximal atlas at `x` there is a
-unique bijection `σ` from the vanishing coordinates of `e.extend J x` to those of `e'.extend J x`
-such that, for every point `p` near `x`, `e.extend J p i = 0` exactly when
-`e'.extend J p (σ i) = 0` (`ModelWithCorners.existsUnique_equiv_extend_apply_eq_zero_iff`).
+This file proves that this presentation is intrinsic: two charts at $`x` give the same faces, up to
+a unique relabelling. Precisely, for charts $`e` and $`e'` of the maximal atlas at $`x` there is a
+unique bijection $`\sigma` from the vanishing coordinates of $`\operatorname{extend}(e, J, x)` to
+those of $`\operatorname{extend}(e', J, x)` such that, for every point $`p` near $`x`,
+$`\operatorname{extend}(e, J, p, i) = 0` exactly when
+$`\operatorname{extend}(e', J, p, \sigma(i)) = 0`
+({forward}`ModelWithCorners.existsUnique_equiv_extend_apply_eq_zero_iff`).
 
 The chart independence is deduced from a statement about maps between such regions
-(`ModelWithCorners.existsUnique_equiv_apply_eq_zero_iff_of_depthAt_eq`): a homeomorphism between
-neighbourhoods of `y` in `R` and of `φ y` in a second such region `R'` which preserves the depth
-carries each local face at `y` onto a local face at `φ y`. Chart transitions preserve the depth
-(`ModelWithCorners.depthAt_extend_eq_depth`), which is where the differentiability of the charts
-enters. Distinct faces through a point stay distinct near it
-(`TauCeti.eq_of_eventually_apply_eq_zero_imp`), which makes the matching unique.
+({forward}`ModelWithCorners.existsUnique_equiv_apply_eq_zero_iff_of_depthAt_eq`): a homeomorphism
+between neighbourhoods of $`y` in $`R` and of $`\varphi y` in a second such region $`R'` which
+preserves the depth carries each local face at $`y` onto a local face at $`\varphi y`. Chart
+transitions preserve the depth ({name}`ModelWithCorners.depthAt_extend_eq_depth`), which is where
+the differentiability of the charts enters. Distinct faces through a point stay distinct near it
+({forward}`TauCeti.eq_of_eventually_apply_eq_zero_imp`), which makes the matching unique.
 
 ## Main results
 
-* `TauCeti.eq_of_eventually_apply_eq_zero_imp`: if near `y` the face `z i = 0` lies in the
-  face `z k = 0`, then `i = k`.
-* `ModelWithCorners.existsUnique_equiv_apply_eq_zero_iff_of_depthAt_eq`: a depth-preserving local
-  homeomorphism of regions of the form `{z | ∀ i ∈ S, 0 ≤ z i}` matches their local faces.
-* `ModelWithCorners.existsUnique_equiv_extend_apply_eq_zero_iff`: on a `C¹` manifold modelled on
-  such a region, two charts at a point present the same local faces through it.
+* {forward}`TauCeti.eq_of_eventually_apply_eq_zero_imp`: if near $`y` the face $`z(i) = 0` lies in
+  the face $`z(k) = 0`, then $`i = k`.
+* {forward}`ModelWithCorners.existsUnique_equiv_apply_eq_zero_iff_of_depthAt_eq`: a depth-preserving
+  local homeomorphism of regions of the form $`\{z \mid \forall i \in S,\ 0 \le z(i)\}` matches
+  their local faces.
+* {forward}`ModelWithCorners.existsUnique_equiv_extend_apply_eq_zero_iff`: on a $`C^1` manifold
+  modelled on such a region, two charts at a point present the same local faces through it.
 
 ## Implementation notes
 
-The points of depth one near `y` on the face `z i = 0` form a convex, hence connected, set, which
-a depth-preserving map `φ` carries into the points of depth one near `φ y`. Those split into
-finitely many relatively open pieces, one on each face at `φ y`, so the image lies on a single
-face, and so does its closure, which is the face near `y`. Applying this to the inverse map gives
-the inverse bijection.
+The points of depth one near $`y` on the face $`z(i) = 0` form a convex, hence connected, set, which
+a depth-preserving map $`\varphi` carries into the points of depth one near $`\varphi y`. Those
+split into finitely many relatively open pieces, one on each face at $`\varphi y`, so the image lies
+on a single face, and so does its closure, which is the face near $`y`. Applying this to the inverse
+map gives the inverse bijection.
 
 ## References
 
-* D. Joyce, *On manifolds with corners*, in *Advances in Geometric Analysis*, Adv. Lect. Math. 21,
+* D. Joyce, _On manifolds with corners_, in _Advances in Geometric Analysis_, Adv. Lect. Math. 21,
   International Press (2012), 225–258, Section 2 (local boundary components, and their number at
   a point being its depth). [arXiv:0910.3518](https://arxiv.org/abs/0910.3518)
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
-  Springer (2013), Chapter 16, section *Manifolds with Corners*.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer (2013), Chapter 16, section _Manifolds with Corners_.
 -/
 
 public section
@@ -70,9 +77,9 @@ namespace TauCeti
 
 variable {ι ι' : Type*} {S : Set ι} {S' : Set ι'}
 
-/-- **Distinct local faces through a point are distinct near it.** If `y` lies on the faces
-`z i = 0` and `z k = 0` of the region `{z | ∀ i ∈ S, 0 ≤ z i}`, and near `y` every point of the
-region on the first face lies on the second, then `i = k`. -/
+/-- *Distinct local faces through a point are distinct near it.* If {lean}`y` lies on the faces
+$`z(i) = 0` and $`z(k) = 0` of the region $`\{z \mid \forall i \in S,\ 0 \le z(i)\}`, and near
+{lean}`y` every point of the region on the first face lies on the second, then $`i = k`. -/
 theorem eq_of_eventually_apply_eq_zero_imp [Finite ι] {y : EuclideanSpace ℝ ι}
     (hy : ∀ i ∈ S, 0 ≤ y i) {i k : ι} (hi : y i = 0) (hk : y k = 0)
     (h : ∀ᶠ z in 𝓝[{z | ∀ i ∈ S, 0 ≤ z i}] y, z i = 0 → z k = 0) : i = k := by
@@ -97,8 +104,8 @@ theorem eq_of_eventually_apply_eq_zero_imp [Finite ι] {y : EuclideanSpace ℝ �
   simp only [hpath, hk, ↓reduceIte, zero_add] at this
   exact ht0.ne' this
 
-/-- Near a point of `{z | ∀ j ∈ T, 0 ≤ z j}`, the coordinates in `T` positive at the point stay
-positive. -/
+/-- Near a point of {lean}`{z : EuclideanSpace ℝ κ | ∀ j ∈ T, 0 ≤ z j}`, the coordinates in
+{lean}`T` positive at the point stay positive. -/
 private theorem eventually_forall_pos {κ : Type*} [Finite κ] {T : Set κ}
     {w : EuclideanSpace ℝ κ} (hw : ∀ j ∈ T, 0 ≤ w j) :
     ∀ᶠ w' in 𝓝 w, ∀ j ∈ T, w j ≠ 0 → 0 < w' j := by
@@ -110,8 +117,8 @@ private theorem eventually_forall_pos {κ : Type*} [Finite κ] {T : Set κ}
     exact hw'
   · exact Eventually.of_forall fun w' hjT hj' ↦ absurd ⟨hjT, hj'⟩ hj
 
-/-- The points of a convex set on the face `z i = 0` whose other coordinates in `S` are positive
-form a convex set. -/
+/-- The points of a convex set on the face $`z(i) = 0` whose other coordinates in {lean}`S` are
+positive form a convex set. -/
 private theorem convex_apply_eq_zero_pos {C : Set (EuclideanSpace ℝ ι)} (hC : Convex ℝ C)
     (i : ι) : Convex ℝ {z | z ∈ C ∧ z i = 0 ∧ ∀ k ∈ S, k ≠ i → 0 < z k} := by
   rintro z ⟨hz, hzi, hzS⟩ z' ⟨hz', hz'i, hz'S⟩ a b ha hb hab
@@ -123,8 +130,9 @@ private theorem convex_apply_eq_zero_pos {C : Set (EuclideanSpace ℝ ι)} (hC :
   · nlinarith [mul_pos (show (0 : ℝ) < b by linarith) h₂]
   · nlinarith [mul_pos ha' h₁, mul_nonneg hb h₂.le]
 
-/-- If `z` has exactly one vanishing coordinate `i` in `S`, and `w` has as many vanishing
-coordinates in `S'` as `z` has in `S`, then `w` has exactly one vanishing coordinate in `S'`. -/
+/-- If {lean}`z` has exactly one vanishing coordinate {lean}`i` in {lean}`S`, and {lean}`w` has as
+many vanishing coordinates in {lean}`S'` as {lean}`z` has in {lean}`S`, then {lean}`w` has exactly
+one vanishing coordinate in {lean}`S'`. -/
 private theorem exists_apply_eq_zero_unique_of_natCard_eq {z : EuclideanSpace ℝ ι}
     {w : EuclideanSpace ℝ ι'}
     (h : Nat.card {j // j ∈ S' ∧ w j = 0} = Nat.card {k // k ∈ S ∧ z k = 0}) {i : ι}
@@ -137,8 +145,9 @@ private theorem exists_apply_eq_zero_unique_of_natCard_eq {z : EuclideanSpace �
   obtain ⟨⟨j, hjS, hj⟩, huniq⟩ := Nat.card_eq_one_iff_exists.1 (h.trans hcard)
   exact ⟨j, hjS, hj, fun k hkS hk ↦ congrArg Subtype.val (huniq ⟨k, hkS, hk⟩)⟩
 
-/-- Every point `z` of the face `z i = 0` of `{z | ∀ k ∈ S, 0 ≤ z k}` lying in an open set `U` is
-a limit of points of `U` on that face whose other coordinates in `S` are positive. -/
+/-- Every point {lean}`z` of the face {lean}`z i = 0` of
+{lean}`{z : EuclideanSpace ℝ ι | ∀ k ∈ S, 0 ≤ z k}` lying in an open set {lean}`U` is a limit of
+points of {lean}`U` on that face whose other coordinates in {lean}`S` are positive. -/
 private theorem mem_closure_apply_eq_zero_pos [Finite ι] {U : Set (EuclideanSpace ℝ ι)}
     (hU : IsOpen U) {z : EuclideanSpace ℝ ι} (hz : z ∈ U) (hzS : ∀ k ∈ S, 0 ≤ z k) {i : ι}
     (hzi : z i = 0) : z ∈ closure {z | z ∈ U ∧ z i = 0 ∧ ∀ k ∈ S, k ≠ i → 0 < z k} := by
@@ -156,8 +165,8 @@ private theorem mem_closure_apply_eq_zero_pos [Finite ι] {U : Set (EuclideanSpa
   simp only [v, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, hki, ↓reduceIte]
   linarith
 
-/-- If every point of a preconnected set `P` has exactly one vanishing coordinate in `T`, then
-this coordinate is the same at all points of `P`. -/
+/-- If every point of a preconnected set {lean}`P` has exactly one vanishing coordinate in
+{lean}`T`, then this coordinate is the same at all points of {lean}`P`. -/
 private theorem apply_eq_zero_of_isPreconnected {κ : Type*} [Finite κ] {T : Set κ}
     {P : Set (EuclideanSpace ℝ κ)} (hP : IsPreconnected P)
     (hone : ∀ w ∈ P, ∃ j ∈ T, w j = 0 ∧ ∀ k ∈ T, w k = 0 → k = j)
@@ -184,11 +193,11 @@ private theorem apply_eq_zero_of_isPreconnected {κ : Type*} [Finite κ] {T : Se
   · exact absurd hj₀ (hsub hw₀)
   · exact fun w hw ↦ (hiff hw).2 (hsub hw)
 
-/-- A depth-preserving map carries a local face into a local face. Let `φ` be continuous on a
-neighbourhood `s` of `y` in `R = {z | ∀ i ∈ S, 0 ≤ z i}`, with values in
-`R' = {w | ∀ j ∈ S', 0 ≤ w j}`, preserving the number of vanishing coordinates. Then for each face
-`z i = 0` through `y` there is a face `w j = 0` through `φ y` into which `φ` carries the first one
-near `y`. -/
+/-- A depth-preserving map carries a local face into a local face. Let {lean}`φ` be continuous on a
+neighbourhood {lean}`s` of {lean}`y` in $`R = \{z \mid \forall i \in S,\ 0 \le z(i)\}`, with values
+in $`R' = \{w \mid \forall j \in S',\ 0 \le w(j)\}`, preserving the number of vanishing coordinates.
+Then for each face $`z(i) = 0` through {lean}`y` there is a face $`w(j) = 0` through {lean}`φ y`
+into which {lean}`φ` carries the first one near {lean}`y`. -/
 private theorem exists_eventually_apply_eq_zero_of_apply_eq_zero [Finite ι] [Finite ι']
     {φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι'} {y : EuclideanSpace ℝ ι}
     (hy : ∀ i ∈ S, 0 ≤ y i) {s : Set (EuclideanSpace ℝ ι)}
@@ -255,12 +264,13 @@ variable [Fintype ι] [Fintype ι'] {H : Type*} [TopologicalSpace H]
   {J' : ModelWithCorners ℝ (EuclideanSpace ℝ ι') H'}
 
 omit [Fintype ι] [Fintype ι'] in
-/-- **Face matching from eventual implications.** Let `φ` and `ψ` be mutually inverse on
-neighbourhoods `s` of `y` and `t` of `φ y` in the regions cut out by `S` and `S'`, carrying these
-neighbourhoods to each other. If `σ` sends each coordinate in `S` vanishing at `y` to a coordinate
-in `S'` vanishing at `φ y`, and `τ` goes back, with `z i = 0` eventually implying `φ z (σ i) = 0`
-and `w j = 0` eventually implying `ψ w (τ j) = 0`, then `σ` is part of a bijection, unique with this
-property, matching the local faces. -/
+/-- *Face matching from eventual implications.* Let {lean}`φ` and {lean}`ψ` be mutually inverse on
+neighbourhoods {lean}`s` of {lean}`y` and {lean}`t` of {lean}`φ y` in the regions cut out by
+{lean}`S` and {lean}`S'`, carrying these neighbourhoods to each other. If {lean}`σ` sends each
+coordinate in {lean}`S` vanishing at {lean}`y` to a coordinate in {lean}`S'` vanishing at
+{lean}`φ y`, and {lean}`τ` goes back, with $`z(i) = 0` eventually implying
+$`\varphi(z)(\sigma(i)) = 0` and $`w(j) = 0` eventually implying $`\psi(w)(\tau(j)) = 0`, then
+{lean}`σ` is part of a bijection, unique with this property, matching the local faces. -/
 private theorem existsUnique_equiv_of_eventually_apply_eq_zero_imp [Finite ι] [Finite ι']
     {φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι'} {ψ : EuclideanSpace ℝ ι' → EuclideanSpace ℝ ι}
     {y : EuclideanSpace ℝ ι} (hy : ∀ i ∈ S, 0 ≤ y i) (hφy : ∀ j ∈ S', 0 ≤ φ y j)
@@ -311,13 +321,14 @@ private theorem existsUnique_equiv_of_eventually_apply_eq_zero_imp [Finite ι] [
   rw [hφψ hwt] at h₁ h₂
   exact h₂.2 ((h₁ i).1 h)
 
-/-- **A depth-preserving local homeomorphism matches the local faces.** Let `J` and `J'` be models
-with corners whose ranges are cut out by the nonnegativity of the coordinates indexed by `S` and
-`S'`. Let `φ` and `ψ` be mutually inverse continuous maps between neighbourhoods `s` of `y` in
-`range J` and `t` of `φ y` in `range J'`, with `φ` preserving the depth. Then there is a unique
-bijection `σ` from the coordinates in `S` vanishing at `y` to those in `S'` vanishing at `φ y` such
-that, near `y`, a point lies on the face `z i = 0` exactly when its image lies on the face
-`w (σ i) = 0`. -/
+/-- *A depth-preserving local homeomorphism matches the local faces.* Let {lean}`J` and {lean}`J'`
+be models with corners whose ranges are cut out by the nonnegativity of the coordinates indexed by
+{lean}`S` and {lean}`S'`. Let {lean}`φ` and {lean}`ψ` be mutually inverse continuous maps between
+neighbourhoods {lean}`s` of {lean}`y` in {lean}`range J` and {lean}`t` of {lean}`φ y` in
+{lean}`range J'`, with {lean}`φ` preserving the depth. Then there is a unique bijection $`\sigma`
+from the coordinates in {lean}`S` vanishing at {lean}`y` to those in {lean}`S'` vanishing at
+{lean}`φ y` such that, near {lean}`y`, a point lies on the face $`z(i) = 0` exactly when its image
+lies on the face $`w(\sigma(i)) = 0`. -/
 theorem existsUnique_equiv_apply_eq_zero_iff_of_depthAt_eq
     (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hJ' : range J' = {w | ∀ j ∈ S', 0 ≤ w j})
     {φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι'} {ψ : EuclideanSpace ℝ ι' → EuclideanSpace ℝ ι}
@@ -377,12 +388,13 @@ variable [Fintype ι] {H : Type*} [TopologicalSpace H]
   {J : ModelWithCorners ℝ (EuclideanSpace ℝ ι) H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] {n : WithTop ℕ∞} [IsManifold J n M]
 
-/-- **The local faces of a manifold with corners do not depend on the chart.** On a `C¹`
-manifold modelled on a region `{z | ∀ i ∈ S, 0 ≤ z i}`, let `e` and `e'` be charts of the maximal
-atlas at `x`. There is a unique bijection `σ` from the coordinates in `S` vanishing at
-`e.extend J x` to those vanishing at `e'.extend J x` such that, for every point `p` near `x`,
-`e.extend J p i = 0` exactly when `e'.extend J p (σ i) = 0`: the two charts present the same local
-faces through `x`. -/
+/-- *The local faces of a manifold with corners do not depend on the chart.* On a $`C^1` manifold
+modelled on a region $`\{z \mid \forall i \in S,\ 0 \le z(i)\}`, let {lean}`e` and {lean}`e'` be
+charts of the maximal atlas at {lean}`x`. There is a unique bijection $`\sigma` from the coordinates
+in {lean}`S` vanishing at {lean}`e.extend J x` to those vanishing at {lean}`e'.extend J x` such
+that, for every point $`p` near {lean}`x`, $`\operatorname{extend}(e, J, p, i) = 0` exactly when
+$`\operatorname{extend}(e', J, p, \sigma(i)) = 0`: the two charts present the same local faces
+through {lean}`x`. -/
 theorem existsUnique_equiv_extend_apply_eq_zero_iff (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i})
     (hn : n ≠ 0) {e e' : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas J n M)
     (he' : e' ∈ IsManifold.maximalAtlas J n M) {x : M} (hx : x ∈ e.source)

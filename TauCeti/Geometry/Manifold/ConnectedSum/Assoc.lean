@@ -8,54 +8,65 @@ module
 public import TauCeti.Geometry.Manifold.ConnectedSum.Map
 
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the connected sum
 
-The connected sum `TauCeti.ConnectedSum e₁ e₂` of `M` and `N` removes the centres of the balls
-`e₁ : E → M` and `e₂ : E → N` and glues `e₁ v` to `e₂ (inversion 0 1 v)` for `v ≠ 0`. To form an
-iterated connected sum `(M # N) # P`, the middle summand `N` needs two balls, one for each of its
+The connected sum $`\operatorname{ConnectedSum}(e_1, e_2)` of $`M` and $`N` removes the centres of
+the balls $`e_1 : E \to M` and $`e_2 : E \to N` and glues $`e_1 v` to
+$`e_2(\operatorname{inversion}(0, 1, v))` for $`v \ne 0`. To form an iterated connected sum
+$`(M \mathbin{\#} N) \mathbin{\#} P`, the middle summand $`N` needs two balls, one for each of its
 neighbours. This file shows that the result does not depend on the bracketing.
 
-* **Balls in a summand.** A ball `f : E → M` of a summand whose image avoids the centre of the
-  ball `e₁` of the connected sum stays a ball of the connected sum, through the punctured summand:
-  `TauCeti.ConnectedSum.inlBall` and `TauCeti.ConnectedSum.inrBall`, from
-  `TauCeti.Geometry.Manifold.ConnectedSum.Basic`. They are open embeddings, and `C^n` local
-  diffeomorphisms for the charts of the connected sum when `f` is one
-  (`TauCeti.ConnectedSum.isLocalDiffeomorph_inlBall`, in
-  `TauCeti.Geometry.Manifold.ConnectedSum.Smooth`).
-* **Associativity.** Let `a : E → M`, `b, b' : E → N` and `c : E → P` be balls, where `b` is used
-  to glue `N` to `M` and `b'` to glue `N` to `P`, and assume that neither of `b` and `b'` meets the
-  centre of the other. Then `(M # N) # P`, formed along `a`, `b` and then along `b'` (as a ball of
-  `M # N`) and `c`, is homeomorphic to `M # (N # P)`, formed along `b'`, `c` and then along `a` and
-  `b` (as a ball of `N # P`) (`TauCeti.ConnectedSum.assocHomeomorph`). The homeomorphism is the
-  identity on the three summands with their centres removed: `M ∖ {a 0}`, `N ∖ {b 0, b' 0}` and
-  `P ∖ {c 0}`. For balls which are `C^n` local diffeomorphisms it is a `C^n` diffeomorphism for the
-  charts of the connected sums (`TauCeti.ConnectedSum.assocDiffeomorph`).
+* *Balls in a summand.* A ball $`f : E \to M` of a summand whose image avoids the centre of the
+  ball $`e_1` of the connected sum stays a ball of the connected sum, through the punctured summand:
+  {name}`TauCeti.ConnectedSum.inlBall` and {name}`TauCeti.ConnectedSum.inrBall`, from
+  {module}`TauCeti.Geometry.Manifold.ConnectedSum.Basic`. They are open embeddings, and $`C^n` local
+  diffeomorphisms for the charts of the connected sum when $`f` is one
+  ({name}`TauCeti.ConnectedSum.isLocalDiffeomorph_inlBall`, in
+  {module}`TauCeti.Geometry.Manifold.ConnectedSum.Smooth`).
+* *Associativity.* Let $`a : E \to M`, $`b, b' : E \to N` and $`c : E \to P` be balls, where $`b` is
+  used to glue $`N` to $`M` and $`b'` to glue $`N` to $`P`, and assume that neither of $`b` and
+  $`b'` meets the centre of the other. Then $`(M \mathbin{\#} N) \mathbin{\#} P`, formed along $`a`,
+  $`b` and then along $`b'` (as a ball of $`M \mathbin{\#} N`) and $`c`, is homeomorphic to
+  $`M \mathbin{\#} (N \mathbin{\#} P)`, formed along $`b'`, $`c` and then along $`a` and $`b` (as a
+  ball of $`N \mathbin{\#} P`) ({forward}`TauCeti.ConnectedSum.assocHomeomorph`). The homeomorphism
+  is the identity on the three summands with their centres removed: $`M \setminus \{a(0)\}`,
+  $`N \setminus \{b(0), b'(0)\}` and $`P \setminus \{c(0)\}`. For balls which are $`C^n` local
+  diffeomorphisms it is a $`C^n` diffeomorphism for the charts of the connected sums
+  ({forward}`TauCeti.ConnectedSum.assocDiffeomorph`).
 
-The proof identifies the punctured summand `(M # N) ∖ {b' 0}` of the outer connected sum with the
-connected sum of `M` and `N ∖ {b' 0}`, along `a` and the ball `b` read in `N ∖ {b' 0}`, through
-the map of connected sums induced by the inclusion `N ∖ {b' 0} → N`
-(`TauCeti.ConnectedSum.map`). The hypothesis on the centres makes `b' 0` a point of the second
-summand only, and `b 0` a point of the first summand of `N # P` only. Together with the
-commutativity of the connected sum (`TauCeti.ConnectedSum.commHomeomorph`) and the connected sum
-with a sphere (`TauCeti.connectedSumSphereDiffeomorph`), this gives the laws of a commutative monoid
-with unit the sphere, for connected sums along explicit balls.
+The proof identifies the punctured summand $`(M \mathbin{\#} N) \setminus \{b'(0)\}` of the outer
+connected sum with the connected sum of $`M` and $`N \setminus \{b'(0)\}`, along $`a` and the ball
+$`b` read in $`N \setminus \{b'(0)\}`, through the map of connected sums induced by the inclusion
+$`N \setminus \{b'(0)\} \to N` ({name}`TauCeti.ConnectedSum.map`). The hypothesis on the centres
+makes $`b'(0)` a point of the second summand only, and $`b(0)` a point of the first summand of
+$`N \mathbin{\#} P` only. Together with the commutativity of the connected sum
+({name (scope := "TauCeti.Geometry.Manifold.ConnectedSum.Congr")}`TauCeti.ConnectedSum.commHomeomorph`)
+and the connected sum with a sphere
+({name (scope := "TauCeti.Geometry.Manifold.ConnectedSum.Sphere.Basic")}`TauCeti.connectedSumSphereDiffeomorph`),
+this gives the laws of a commutative monoid with unit the sphere, for connected sums along explicit
+balls.
 
 ## Main definitions
 
-* `TauCeti.ConnectedSum.assocHomeomorph`: the homeomorphism `(M # N) # P ≃ M # (N # P)`.
-* `TauCeti.ConnectedSum.assocDiffeomorph`: the same map, as a `C^n` diffeomorphism.
+* {forward}`TauCeti.ConnectedSum.assocHomeomorph`: the homeomorphism
+  $`(M \mathbin{\#} N) \mathbin{\#} P \simeq M \mathbin{\#} (N \mathbin{\#} P)`.
+* {forward}`TauCeti.ConnectedSum.assocDiffeomorph`: the same map, as a $`C^n` diffeomorphism.
 
 ## Main results
 
-* `TauCeti.ConnectedSum.assocHomeomorph_inl_inl`, `TauCeti.ConnectedSum.assocHomeomorph_inl_inr`,
-  `TauCeti.ConnectedSum.assocHomeomorph_inr`: the associativity homeomorphism is the identity on
-  each of the three punctured summands.
+* {forward}`TauCeti.ConnectedSum.assocHomeomorph_inl_inl`,
+  {forward}`TauCeti.ConnectedSum.assocHomeomorph_inl_inr`,
+  {forward}`TauCeti.ConnectedSum.assocHomeomorph_inr`: the associativity homeomorphism is the
+  identity on each of the three punctured summands.
 
 ## References
 
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1.
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1.
 -/
 
 public section
@@ -78,17 +89,20 @@ section Assoc
 variable [InnerProductSpace ℝ E] {a : E → M} {b b' : E → N} {c : E → P}
   (hbb' : b' 0 ∉ range b) (hb'b : b 0 ∉ range b')
 
-/-! The outer ball of `M # N` is `inrBall a b b' hb'b`, the ball `b'` read in the second summand,
-and the outer ball of `N # P` is `inlBall b' c b hbb'`, the ball `b` read in the first summand. The
-punctured summand of `M # N` along its outer ball is the connected sum of `M` and `N ∖ {b' 0}`,
-and that of `N # P` is the connected sum of `N ∖ {b 0}` and `P`. -/
+/-! The outer ball of $`M \mathbin{\#} N` is {lean}`inrBall a b b' hb'b`, the ball $`b'` read in the
+second summand, and the outer ball of $`N \mathbin{\#} P` is {lean}`inlBall b' c b hbb'`, the ball
+$`b` read in the first summand. The punctured summand of $`M \mathbin{\#} N` along its outer ball is
+the connected sum of $`M` and $`N \setminus \{b'(0)\}`, and that of $`N \mathbin{\#} P` is the
+connected sum of $`N \setminus \{b(0)\}` and $`P`. -/
 
-/-- The connected sum of `M` and `N ∖ {b' 0}`, included in that of `M` and `N`. -/
+/-- The connected sum of {lean}`M` and $`N \setminus \{b'(0)\}`, included in that of {lean}`M` and
+{lean}`N`. -/
 private def leftIncl : ConnectedSum a (punctureBall b' b hbb') → ConnectedSum a b :=
   map id Subtype.val injective_id Subtype.val_injective (id_comp a)
     (subtypeVal_comp_punctureBall hbb')
 
-/-- The connected sum of `N ∖ {b 0}` and `P`, included in that of `N` and `P`. -/
+/-- The connected sum of $`N \setminus \{b(0)\}` and {lean}`P`, included in that of {lean}`N` and
+{lean}`P`. -/
 private def rightIncl : ConnectedSum (punctureBall b b' hb'b) c → ConnectedSum b' c :=
   map Subtype.val id Subtype.val_injective injective_id (subtypeVal_comp_punctureBall hb'b)
     (id_comp c)
@@ -113,16 +127,18 @@ private theorem rightIncl_inr (y : puncture c) :
     rightIncl hb'b (inr (punctureBall b b' hb'b) c y) = inr b' c y := by
   simp [rightIncl]
 
-/-- A point of `N ∖ {b 0, b' 0}`, read in the punctured second summand of `M # (N ∖ {b' 0})`,
-as a point of the punctured first summand of `(N ∖ {b 0}) # P`. -/
+/-- A point of $`N \setminus \{b(0), b'(0)\}`, read in the punctured second summand of
+$`M \mathbin{\#} (N \setminus \{b'(0)\})`, as a point of the punctured first summand of
+$`(N \setminus \{b(0)\}) \mathbin{\#} P`. -/
 private def leftToRight (y : puncture (punctureBall b' b hbb')) :
     puncture (punctureBall b b' hb'b) :=
   ⟨⟨y.val.val, mem_puncture.2 fun h ↦ mem_puncture.1 y.property (Subtype.ext (by rwa
       [coe_punctureBall]))⟩,
     mem_puncture.2 fun h ↦ mem_puncture.1 y.val.property (by simpa using congrArg Subtype.val h)⟩
 
-/-- A point of `N ∖ {b 0, b' 0}`, read in the punctured first summand of `(N ∖ {b 0}) # P`, as a
-point of the punctured second summand of `M # (N ∖ {b' 0})`. -/
+/-- A point of $`N \setminus \{b(0), b'(0)\}`, read in the punctured first summand of
+$`(N \setminus \{b(0)\}) \mathbin{\#} P`, as a point of the punctured second summand of
+$`M \mathbin{\#} (N \setminus \{b'(0)\})`. -/
 private def rightToLeft (x : puncture (punctureBall b b' hb'b)) :
     puncture (punctureBall b' b hbb') :=
   ⟨⟨x.val.val, mem_puncture.2 fun h ↦ mem_puncture.1 x.property (Subtype.ext (by rwa
@@ -194,7 +210,8 @@ private theorem isOpenEmbedding_rightIncl : IsOpenEmbedding (rightIncl hb'b (c :
     (id_comp c) (puncture b).isOpen.isOpenEmbedding_subtypeVal .id
     (isOpenEmbedding_punctureBall hb'b hb') hc
 
-/-- `M # (N ∖ {b' 0})` is the punctured summand of `M # N` along its outer ball. -/
+/-- $`M \mathbin{\#} (N \setminus \{b'(0)\})` is the punctured summand of $`M \mathbin{\#} N` along
+its outer ball. -/
 private def leftHomeomorph :
     haveI := t1Space ha hb
     ConnectedSum a (punctureBall b' b hbb') ≃ₜ puncture (inrBall a b b' hb'b) :=
@@ -202,7 +219,8 @@ private def leftHomeomorph :
   (isOpenEmbedding_leftIncl hbb' ha hb).toIsEmbedding.toHomeomorph.trans
     (.setCongr (range_leftIncl hbb' hb'b ha hb))
 
-/-- `(N ∖ {b 0}) # P` is the punctured summand of `N # P` along its outer ball. -/
+/-- $`(N \setminus \{b(0)\}) \mathbin{\#} P` is the punctured summand of $`N \mathbin{\#} P` along
+its outer ball. -/
 private def rightHomeomorph :
     haveI := t1Space hb' hc
     ConnectedSum (punctureBall b b' hb'b) c ≃ₜ puncture (inlBall b' c b hbb') :=
@@ -236,22 +254,24 @@ private theorem rightHomeomorph_symm_apply (z : ConnectedSum (punctureBall b b' 
   rw [Homeomorph.symm_apply_eq]
   exact Subtype.ext (hx.trans (coe_rightHomeomorph hbb' hb'b hb' hc z).symm)
 
-/-- The third summand `P ∖ {c 0}`, as a subspace of the punctured summand of `N # P`. -/
+/-- The third summand $`P \setminus \{c(0)\}`, as a subspace of the punctured summand of
+$`N \mathbin{\#} P`. -/
 private def assocInr (y : puncture c) :
     haveI := t1Space hb' hc
     puncture (inlBall b' c b hbb') :=
   haveI := t1Space hb' hc
   ⟨inr b' c y, mem_puncture.2 (inr_ne_inlBall_zero hbb' hb'b y)⟩
 
-/-- The first summand `M ∖ {a 0}`, as a subspace of the punctured summand of `M # N`. -/
+/-- The first summand $`M \setminus \{a(0)\}`, as a subspace of the punctured summand of
+$`M \mathbin{\#} N`. -/
 private def assocInl (x : puncture a) :
     haveI := t1Space ha hb
     puncture (inrBall a b b' hb'b) :=
   haveI := t1Space ha hb
   ⟨inl a b x, mem_puncture.2 (inl_ne_inrBall_zero hb'b hbb' x)⟩
 
-/-- `M # (N ∖ {b' 0})` maps to `M # (N # P)`, by the identity on `M ∖ {a 0}` and on
-`N ∖ {b 0, b' 0}`. -/
+/-- $`M \mathbin{\#} (N \setminus \{b'(0)\})` maps to $`M \mathbin{\#} (N \mathbin{\#} P)`, by the
+identity on $`M \setminus \{a(0)\}` and on $`N \setminus \{b(0), b'(0)\}`. -/
 private def leftMap :
     haveI := t1Space hb' hc
     ConnectedSum a (punctureBall b' b hbb') → ConnectedSum a (inlBall b' c b hbb') :=
@@ -259,8 +279,8 @@ private def leftMap :
   map id (inl b' c) injective_id (inl_injective hc.injective) (id_comp a)
     (inl_comp_punctureBall b' c hbb')
 
-/-- `(N ∖ {b 0}) # P` maps to `(M # N) # P`, by the identity on `N ∖ {b 0, b' 0}` and on
-`P ∖ {c 0}`. -/
+/-- $`(N \setminus \{b(0)\}) \mathbin{\#} P` maps to $`(M \mathbin{\#} N) \mathbin{\#} P`, by the
+identity on $`N \setminus \{b(0), b'(0)\}` and on $`P \setminus \{c(0)\}`. -/
 private def rightMap :
     haveI := t1Space ha hb
     ConnectedSum (punctureBall b b' hb'b) c → ConnectedSum (inrBall a b b' hb'b) c :=
@@ -302,7 +322,9 @@ private theorem rightMap_inr (y : puncture c) :
   have := t1Space ha hb
   simp [rightMap]
 
-/-- The point `b' v` of the punctured second summand of `M # N`, read in `M # (N ∖ {b' 0})`. -/
+/-- The point {lean}`b' v` of the punctured second summand of $`M \mathbin{\#} N`, read in
+$`M \mathbin{\#} (N \setminus \{b'(0)\})`.
+-/
 private theorem leftHomeomorph_symm_inrBall {v : E} (hv : v ≠ 0)
     (hx : haveI := t1Space ha hb; inrBall a b b' hb'b v ∈ puncture (inrBall a b b' hb'b)) :
     (leftHomeomorph hbb' hb'b ha hb).symm ⟨_, hx⟩ =
@@ -313,7 +335,8 @@ private theorem leftHomeomorph_symm_inrBall {v : E} (hv : v ≠ 0)
   exact (inrBall_apply a b hb'b v).trans
     (congrArg _ (Subtype.ext (coe_punctureBall _ _)))
 
-/-- The point `b w` of the punctured first summand of `N # P`, read in `(N ∖ {b 0}) # P`. -/
+/-- The point {lean}`b w` of the punctured first summand of $`N \mathbin{\#} P`, read in
+$`(N \setminus \{b(0)\}) \mathbin{\#} P`. -/
 private theorem rightHomeomorph_symm_inlBall {w : E} (hw : w ≠ 0)
     (hx : haveI := t1Space hb' hc; inlBall b' c b hbb' w ∈ puncture (inlBall b' c b hbb')) :
     (rightHomeomorph hbb' hb'b hb' hc).symm ⟨_, hx⟩ =
@@ -324,8 +347,8 @@ private theorem rightHomeomorph_symm_inlBall {w : E} (hw : w ≠ 0)
   exact (inlBall_apply b' c hbb' w).trans
     (congrArg _ (Subtype.ext (coe_punctureBall _ _)))
 
-/-- The map `(M # N) # P → M # (N # P)`: the identity on `M ∖ {a 0}`, `N ∖ {b 0, b' 0}` and
-`P ∖ {c 0}`. -/
+/-- The map $`(M \mathbin{\#} N) \mathbin{\#} P \to M \mathbin{\#} (N \mathbin{\#} P)`: the identity
+on $`M \setminus \{a(0)\}`, $`N \setminus \{b(0), b'(0)\}` and $`P \setminus \{c(0)\}`. -/
 private def assocFun :
     haveI := t1Space ha hb
     haveI := t1Space hb' hc
@@ -338,8 +361,8 @@ private def assocFun :
         assocInr]
       exact congrArg _ (Subtype.ext (inl_eq_inr v _ hy))
 
-/-- The map `M # (N # P) → (M # N) # P`: the identity on `M ∖ {a 0}`, `N ∖ {b 0, b' 0}` and
-`P ∖ {c 0}`. -/
+/-- The map $`M \mathbin{\#} (N \mathbin{\#} P) \to (M \mathbin{\#} N) \mathbin{\#} P`: the identity
+on $`M \setminus \{a(0)\}`, $`N \setminus \{b(0), b'(0)\}` and $`P \setminus \{c(0)\}`. -/
 private def assocInvFun :
     haveI := t1Space ha hb
     haveI := t1Space hb' hc
@@ -444,12 +467,13 @@ private theorem continuous_assocInvFun :
   exact (continuous_map _ _ _ _ (continuous_inr a b) continuous_id).comp
     (rightHomeomorph hbb' hb'b hb' hc).symm.continuous
 
-/-- **The connected sum is associative.** Let `a : E → M`, `b, b' : E → N` and `c : E → P` be
-balls which are open embeddings, such that neither of `b` and `b'` meets the centre of the other.
-Then the connected sum of `M # N` (along `a` and `b`) and `P`, along the ball `b'` of `M # N` and
-`c`, is homeomorphic to the connected sum of `M` and `N # P` (along `b'` and `c`), along `a` and the
-ball `b` of `N # P`. The homeomorphism is the identity on `M ∖ {a 0}`, on `N ∖ {b 0, b' 0}` and on
-`P ∖ {c 0}`. -/
+/-- *The connected sum is associative.* Let $`a : E \to M`, $`b, b' : E \to N` and $`c : E \to P` be
+balls which are open embeddings, such that neither of {lean}`b` and {lean}`b'` meets the centre of
+the other. Then the connected sum of $`M \mathbin{\#} N` (along {lean}`a` and {lean}`b`) and
+{lean}`P`, along the ball {lean}`b'` of $`M \mathbin{\#} N` and {lean}`c`, is homeomorphic to the
+connected sum of {lean}`M` and $`N \mathbin{\#} P` (along {lean}`b'` and {lean}`c`), along {lean}`a`
+and the ball {lean}`b` of $`N \mathbin{\#} P`. The homeomorphism is the identity on
+$`M \setminus \{a(0)\}`, on $`N \setminus \{b(0), b'(0)\}` and on $`P \setminus \{c(0)\}`. -/
 def assocHomeomorph :
     haveI := t1Space ha hb
     haveI := t1Space hb' hc
@@ -469,7 +493,8 @@ private theorem coe_assocHomeomorph :
     ⇑(assocHomeomorph hbb' hb'b ha hb hb' hc) = assocFun hbb' hb'b ha hb hb' hc :=
   (rfl)
 
-/-- On the first summand `M ∖ {a 0}`, the associativity homeomorphism is the identity. -/
+/-- On the first summand $`M \setminus \{a(0)\}`, the associativity homeomorphism is the identity.
+-/
 @[simp]
 theorem assocHomeomorph_inl_inl (x : puncture a)
     (hx : haveI := t1Space ha hb; inl a b x ∈ puncture (inrBall a b b' hb'b)) :
@@ -481,7 +506,8 @@ theorem assocHomeomorph_inl_inl (x : puncture a)
   rw [coe_assocHomeomorph, assocFun_inl, leftHomeomorph_symm_apply hbb' hb'b ha hb (inl a _ x) _
     (leftIncl_inl hbb' x).symm, leftMap_inl]
 
-/-- On the middle summand `N ∖ {b 0, b' 0}`, the associativity homeomorphism is the identity. -/
+/-- On the middle summand $`N \setminus \{b(0), b'(0)\}`, the associativity homeomorphism is the
+identity. -/
 @[simp]
 theorem assocHomeomorph_inl_inr (y : puncture b)
     (hy : haveI := t1Space ha hb; inr a b y ∈ puncture (inrBall a b b' hb'b)) :
@@ -502,7 +528,8 @@ theorem assocHomeomorph_inl_inr (y : puncture b)
     (inr a _ ⟨⟨y, hy'⟩, mem_puncture.2 fun h ↦ mem_puncture.1 y.property (by
       simpa using congrArg Subtype.val h)⟩) _ (by rw [leftIncl_inr]), leftMap_inr]
 
-/-- On the third summand `P ∖ {c 0}`, the associativity homeomorphism is the identity. -/
+/-- On the third summand $`P \setminus \{c(0)\}`, the associativity homeomorphism is the identity.
+-/
 @[simp]
 theorem assocHomeomorph_inr (y : puncture c) :
     haveI := t1Space ha hb
@@ -559,7 +586,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : �
   (db' : IsLocalDiffeomorph 𝓘(ℝ, E) I n b') (dc : IsLocalDiffeomorph 𝓘(ℝ, E) I n c)
 
 include da db db' dc in
-/-- The associativity map is a `C^n` local diffeomorphism, for the charts of the connected sums:
+/-- The associativity map is a $`C^n` local diffeomorphism, for the charts of the connected sums:
 on each of the three punctured summands it is the composite of inclusions of open subsets. -/
 private theorem isLocalDiffeomorph_assocFun :
     haveI := t1Space ha hb
@@ -619,10 +646,11 @@ private theorem isLocalDiffeomorph_assocFun :
     rw [this]
     exact (dInr y).comp (hg := isLocalDiffeomorph_inr ha hrB da drB _)
 
-/-- **The connected sum of manifolds is associative.** For balls which are open embeddings and
-`C^n` local diffeomorphisms, such that neither of `b` and `b'` meets the centre of the other, the
-homeomorphism `TauCeti.ConnectedSum.assocHomeomorph` from `(M # N) # P` to `M # (N # P)` is a `C^n`
-diffeomorphism for the charts of the connected sums (`TauCeti.ConnectedSum.chartedSpace`). -/
+/-- *The connected sum of manifolds is associative.* For balls which are open embeddings and $`C^n`
+local diffeomorphisms, such that neither of {lean}`b` and {lean}`b'` meets the centre of the other,
+the homeomorphism {name}`TauCeti.ConnectedSum.assocHomeomorph` from
+$`(M \mathbin{\#} N) \mathbin{\#} P` to $`M \mathbin{\#} (N \mathbin{\#} P)` is a $`C^n`
+diffeomorphism for the charts of the connected sums ({name}`TauCeti.ConnectedSum.chartedSpace`). -/
 def assocDiffeomorph :
     haveI := t1Space ha hb
     haveI := t1Space hb' hc
@@ -678,8 +706,8 @@ theorem coe_assocDiffeomorph_symm :
   rw [Homeomorph.eq_symm_apply, ← coe_assocDiffeomorph hbb' hb'b ha hb hb' hc da db db' dc,
     Diffeomorph.apply_symm_apply]
 
-/-- The diffeomorphism `TauCeti.ConnectedSum.assocDiffeomorph` is the homeomorphism
-`TauCeti.ConnectedSum.assocHomeomorph`. -/
+/-- The diffeomorphism {name}`TauCeti.ConnectedSum.assocDiffeomorph` is the homeomorphism
+{name}`TauCeti.ConnectedSum.assocHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_assocDiffeomorph :
     haveI := t1Space ha hb

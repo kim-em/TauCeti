@@ -15,47 +15,53 @@ import TauCeti.Geometry.Manifold.IsManifold.Interior.Chart
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.FiniteDimensional.RankNormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal forms of analytic maps of constant rank
 
-Let `f : M → N` be an analytic map between boundaryless analytic manifolds over a complete
-nontrivially normed field of characteristic zero, such as `ℚ_p`, the target being modelled on a
-finite-dimensional space. If the source model is finite-dimensional as well, then near a point
-`x` around which the rank of `f` does not exceed its rank `k` at `x`, `f` reads as
-`(x₁, …, x_m) ↦ (x₁, …, x_k, 0, …, 0)` in analytic coordinates centred at `x` and `f x`, with
-analytic inverses
-(`ContMDiffOn.exists_openPartialHomeomorph_apply_eq_dite_of_omega`). For manifolds modelled on
-`𝕜^m` and `𝕜^n`, a map analytic at `a` whose rank is `k` at every point near `a` has this normal
-form in charts with values in `𝕜^m` and `𝕜^n` themselves
-(`ContMDiffAt.exists_openPartialHomeomorph_apply_eq_dite_of_omega`). This combines the constant rank
-theorem `ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_omega`, in which `f` is
-its own derivative in suitable charts, with the rank normal form of that derivative
-(`LinearMap.exists_rank_normal_form`).
+Let $`f : M \to N` be an analytic map between boundaryless analytic manifolds over a complete
+nontrivially normed field of characteristic zero, such as $`\mathbb{Q}_p`, the target being modelled
+on a finite-dimensional space. If the source model is finite-dimensional as well, then near a point
+$`x` around which the rank of $`f` does not exceed its rank $`k` at $`x`, $`f` reads as
+$`(x_1, \ldots, x_m) \mapsto (x_1, \ldots, x_k, 0, \ldots, 0)` in analytic coordinates centred at
+$`x` and $`f(x)`, with analytic inverses
+({forward}`ContMDiffOn.exists_openPartialHomeomorph_apply_eq_dite_of_omega`). For manifolds modelled
+on $`\mathbb{k}^m` and $`\mathbb{k}^n`, a map analytic at $`a` whose rank is $`k` at every point
+near $`a` has this normal form in charts with values in $`\mathbb{k}^m` and $`\mathbb{k}^n`
+themselves ({forward}`ContMDiffAt.exists_openPartialHomeomorph_apply_eq_dite_of_omega`). This
+combines the constant rank theorem
+{name}`ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_omega`, in which $`f` is its
+own derivative in suitable charts, with the rank normal form of that derivative
+({name}`LinearMap.exists_rank_normal_form`).
 
-The two extreme ranks give Mathlib's chart-based notions. A surjective derivative at `x` forces the
-rank near `x` to be maximal, and `f` is then an analytic submersion at `x`
-(`ContMDiffOn.isSubmersionAt_of_surjective_mfderiv_of_omega`), with the standard complement
-`𝕜^(dim E - dim F)` when the source is finite-dimensional
-(`ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv_of_omega`), and an open map near `x`
-(`ContMDiffOn.exists_isOpen_forall_isOpen_image_of_surjective_mfderiv_of_omega`). An injective
-derivative at `x` makes `f` an analytic immersion at `x`
-(`ContMDiffOn.isImmersionAt_of_injective_mfderiv_of_omega`). The source of a submersion may be
-modelled on any Banach space. Neither manifold needs to be Hausdorff or second-countable.
-Over `ℝ` and `ℂ` the corresponding smooth statements are
-`ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv` and
-`ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv`; the statements here hold over every complete
-field of characteristic zero, where no mean value theorem is available.
+The two extreme ranks give Mathlib's chart-based notions. A surjective derivative at $`x` forces the
+rank near $`x` to be maximal, and $`f` is then an analytic submersion at $`x`
+({forward}`ContMDiffOn.isSubmersionAt_of_surjective_mfderiv_of_omega`), with the standard complement
+$`\mathbb{k}^{\dim E - \dim F}` when the source is finite-dimensional
+({forward}`ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv_of_omega`), and an open map
+near $`x` ({forward}`ContMDiffOn.exists_isOpen_forall_isOpen_image_of_surjective_mfderiv_of_omega`).
+An injective derivative at $`x` makes $`f` an analytic immersion at $`x`
+({forward}`ContMDiffOn.isImmersionAt_of_injective_mfderiv_of_omega`). The source of a submersion may
+be modelled on any Banach space. Neither manifold needs to be Hausdorff or second-countable. Over
+$`\mathbb{R}` and $`\mathbb{C}` the corresponding smooth statements are
+{name (scope := "TauCeti.Geometry.Manifold.Submersion.Split")}`ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Immersion.Differential")}`ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv`;
+the statements here hold over every complete field of characteristic zero, where no mean value
+theorem is available.
 
 The submersion and immersion charts are the analytic coordinates above, transported from the
 model vector space to the model space of the manifold
-(`OpenPartialHomeomorph.transHomeomorph_toHomeomorph_symm_mem_maximalAtlas`).
+({name}`OpenPartialHomeomorph.transHomeomorph_toHomeomorph_symm_mem_maximalAtlas`).
 
 ## References
 
-* P. Schneider, *p-Adic Lie Groups*, Grundlehren der mathematischen Wissenschaften 344, Springer,
+* P. Schneider, _p-Adic Lie Groups_, Grundlehren der mathematischen Wissenschaften 344, Springer,
   2011, §9, Proposition 9.3 (the rank theorem for analytic manifolds) and its corollaries.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Theorem 4.12 (the rank theorem).
 -/
 
@@ -76,8 +82,8 @@ variable {𝕜 E F H G M N : Type*} [NontriviallyNormedField 𝕜] [CompleteSpac
   [IsManifold I ω M] [IsManifold J ω N]
   {f : M → N} {U : Set M} {x : M}
 
-/-- The analytic constant rank coordinates, with the derivative at the centre read as a
-continuous linear map `D` of the model spaces. Its rank is the rank of `f` at `x`, and it is
+/-- The analytic constant rank coordinates, with the derivative at the centre read as a continuous
+linear map $`D` of the model spaces. Its rank is the rank of {lean}`f` at {lean}`x`, and it is
 surjective or injective when the manifold derivative is. -/
 private theorem exists_charts_apply_eq_of_omega [CompleteSpace E]
     (hf : ContMDiffOn I J ω f U) (hU : IsOpen U) (hx : x ∈ U)
@@ -104,8 +110,8 @@ private theorem exists_charts_apply_eq_of_omega [CompleteSpace E]
   exact LinearMap.finrank_range_comp_comp _ (mfderiv I J f x).toLinearMap _ cJ.injective
     cI.symm.surjective
 
-/-- The analytic constant rank coordinates with values in `𝕜^m` and `𝕜^n`, for any presentation
-`m` and `n` of the dimensions of the model spaces. -/
+/-- The analytic constant rank coordinates with values in $`\mathbb{k}^m` and $`\mathbb{k}^n`, for
+any presentation {lean}`m` and {lean}`n` of the dimensions of the model spaces. -/
 private theorem exists_coordinates_apply_eq_dite_of_omega [FiniteDimensional 𝕜 E] {m n : ℕ}
     (hm : finrank 𝕜 E = m) (hn : finrank 𝕜 F = n)
     (hf : ContMDiffOn I J ω f U) (hU : IsOpen U) (hx : x ∈ U)
@@ -137,14 +143,15 @@ private theorem exists_coordinates_apply_eq_dite_of_omega [FiniteDimensional �
   rw [ContinuousLinearMap.coe_coe, ← hD y hy] at h
   simpa [A, B, hrk] using h
 
-/-- **The analytic constant rank theorem in coordinates.** Let `f : M → N` be an analytic map
+/-- *The analytic constant rank theorem in coordinates.* Let $`f : M \to N` be an analytic map
 between boundaryless analytic manifolds over a complete nontrivially normed field of characteristic
-zero, such as `ℚ_p`, modelled on finite-dimensional spaces of dimensions `m` and `n`. If the rank of
-`f` on an open neighbourhood of `x` does not exceed its rank `k` at `x`, for instance if it is
-constant there, then `f` reads as `(x₁, …, x_m) ↦ (x₁, …, x_k, 0, …, 0)` in analytic coordinates
-`φ` at `x` and `ψ` at `f x` with values in `𝕜^m` and `𝕜^n`, centred at zero and with analytic
-inverses. The source of `φ` lies inside the prescribed open set and is mapped by `f` into the
-source of `ψ`. -/
+zero, such as $`\mathbb{Q}_p`, modelled on finite-dimensional spaces of dimensions $`m` and $`n`. If
+the rank of {lean}`f` on an open neighbourhood of {lean}`x` does not exceed its rank $`k` at
+{lean}`x`, for instance if it is constant there, then {lean}`f` reads as
+$`(x_1, \ldots, x_m) \mapsto (x_1, \ldots, x_k, 0, \ldots, 0)` in analytic coordinates $`\varphi` at
+{lean}`x` and $`\psi` at {lean}`f x` with values in $`\mathbb{k}^m` and $`\mathbb{k}^n`, centred at
+zero and with analytic inverses. The source of $`\varphi` lies inside the prescribed open set and is
+mapped by {lean}`f` into the source of $`\psi`. -/
 theorem ContMDiffOn.exists_openPartialHomeomorph_apply_eq_dite_of_omega [FiniteDimensional 𝕜 E]
     (hf : ContMDiffOn I J ω f U) (hU : IsOpen U) (hx : x ∈ U)
     (hrank : ∀ y ∈ U, TauCeti.mfderivRank I J f y ≤ TauCeti.mfderivRank I J f x) :
@@ -161,13 +168,15 @@ theorem ContMDiffOn.exists_openPartialHomeomorph_apply_eq_dite_of_omega [FiniteD
           φ y ⟨j, h.trans_le TauCeti.mfderivRank_le_finrank_source⟩ else 0 :=
   exists_coordinates_apply_eq_dite_of_omega rfl rfl hf hU hx hrank
 
-/-- **The analytic constant rank theorem on manifolds modelled on `𝕜^m` and `𝕜^n`.** Let
-`f : M → N` be a map of analytic manifolds over a complete nontrivially normed field of
-characteristic zero, modelled on `𝕜^m` and `𝕜^n`, analytic at `a`, whose tangent map has rank `k`
-at every point near `a`. Then there are analytic charts `φ` at `a` and `ψ` at `f a`, centred at zero
-and with analytic inverses, such that `f` maps the source of `φ` into the source of `ψ` and
-`ψ ∘ f ∘ φ⁻¹ (x₁, …, x_m) = (x₁, …, x_k, 0, …, 0)`. The bound `k ≤ m`, which follows from the rank
-hypothesis, is only needed to state the coordinate formula. -/
+/-- *The analytic constant rank theorem on manifolds modelled on $`\mathbb{k}^m` and
+$`\mathbb{k}^n`.* Let $`f : M \to N` be a map of analytic manifolds over a complete nontrivially
+normed field of characteristic zero, modelled on $`\mathbb{k}^m` and $`\mathbb{k}^n`, analytic at
+{lean}`a`, whose tangent map has rank {lean}`k` at every point near {lean}`a`. Then there are
+analytic charts $`\varphi` at {lean}`a` and $`\psi` at {lean}`f a`, centred at zero and with
+analytic inverses, such that {lean}`f` maps the source of $`\varphi` into the source of $`\psi` and
+$`\psi \circ f \circ \varphi^{-1} (x_1, \ldots, x_m) = (x_1, \ldots, x_k, 0, \ldots, 0)`. The bound
+$`k \le m`, which follows from the rank hypothesis, is only needed to state the coordinate formula.
+-/
 theorem ContMDiffAt.exists_openPartialHomeomorph_apply_eq_dite_of_omega {m n k : ℕ} (hkm : k ≤ m)
     [ChartedSpace (Fin m → 𝕜) M] [IsManifold 𝓘(𝕜, Fin m → 𝕜) ω M]
     [ChartedSpace (Fin n → 𝕜) N] [IsManifold 𝓘(𝕜, Fin n → 𝕜) ω N] {f : M → N} {a : M}
@@ -218,10 +227,10 @@ private theorem exists_isSubmersionAtOfComplement_ker_of_omega [CompleteSpace E]
       (OpenPartialHomeomorph.eqOn_extend_transHomeomorph_toHomeomorph_symm hD hv).trans
         (by simp [L])⟩
 
-/-- **Analytic submersions from surjective derivatives.** Over a complete nontrivially normed field
-of characteristic zero, such as `ℚ_p`, an analytic map from a boundaryless analytic Banach manifold
-to a boundaryless analytic manifold with finite-dimensional model is an analytic submersion at
-every point where its derivative is surjective. Only analyticity on an open neighbourhood of the
+/-- *Analytic submersions from surjective derivatives.* Over a complete nontrivially normed field of
+characteristic zero, such as $`\mathbb{Q}_p`, an analytic map from a boundaryless analytic Banach
+manifold to a boundaryless analytic manifold with finite-dimensional model is an analytic submersion
+at every point where its derivative is surjective. Only analyticity on an open neighbourhood of the
 point is assumed: the rank near the point cannot exceed the dimension of the target. -/
 theorem ContMDiffOn.isSubmersionAt_of_surjective_mfderiv_of_omega [CompleteSpace E]
     (hf : ContMDiffOn I J ω f U) (hU : IsOpen U) (hx : x ∈ U)
@@ -229,10 +238,10 @@ theorem ContMDiffOn.isSubmersionAt_of_surjective_mfderiv_of_omega [CompleteSpace
     IsSubmersionAt I J ω f x :=
   (exists_isSubmersionAtOfComplement_ker_of_omega hf hU hx hs).choose_spec.2.isSubmersionAt
 
-/-- **Analytic submersions with the standard complement.** If the source model is
+/-- *Analytic submersions with the standard complement.* If the source model is
 finite-dimensional as well, the analytic submersion normal form of
-`ContMDiffOn.isSubmersionAt_of_surjective_mfderiv_of_omega` can be taken with complement
-`𝕜^(dim E - dim F)`. -/
+{name}`ContMDiffOn.isSubmersionAt_of_surjective_mfderiv_of_omega` can be taken with complement
+$`\mathbb{k}^{\dim E - \dim F}`. -/
 theorem ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv_of_omega
     [FiniteDimensional 𝕜 E] (hf : ContMDiffOn I J ω f U) (hU : IsOpen U) (hx : x ∈ U)
     (hs : Surjective (mfderiv I J f x)) :
@@ -243,22 +252,22 @@ theorem ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv_of_omega
   rw [finrank_fin_fun]
   exact D.toLinearMap.finrank_ker_eq_sub_of_surjective hDs
 
-/-- **Analytic submersions are open near the point.** Under the hypotheses of
-`ContMDiffOn.isSubmersionAt_of_surjective_mfderiv_of_omega`, `f` maps every open set contained in
-some open neighbourhood of `x` to an open set, by
-`Manifold.IsSubmersionAt.exists_isOpen_forall_isOpen_image`. -/
+/-- *Analytic submersions are open near the point.* Under the hypotheses of
+{name}`ContMDiffOn.isSubmersionAt_of_surjective_mfderiv_of_omega`, {lean}`f` maps every open set
+contained in some open neighbourhood of {lean}`x` to an open set, by
+{name}`Manifold.IsSubmersionAt.exists_isOpen_forall_isOpen_image`. -/
 theorem ContMDiffOn.exists_isOpen_forall_isOpen_image_of_surjective_mfderiv_of_omega
     [CompleteSpace E] (hf : ContMDiffOn I J ω f U) (hU : IsOpen U) (hx : x ∈ U)
     (hs : Surjective (mfderiv I J f x)) :
     ∃ V : Set M, IsOpen V ∧ x ∈ V ∧ ∀ s ⊆ V, IsOpen s → IsOpen (f '' s) :=
   (hf.isSubmersionAt_of_surjective_mfderiv_of_omega hU hx hs).exists_isOpen_forall_isOpen_image
 
-/-- **Analytic immersions from injective derivatives.** Over a complete nontrivially normed field
-of characteristic zero, such as `ℚ_p`, an analytic map between boundaryless analytic manifolds,
-the target having a finite-dimensional model, is an analytic immersion at every point where its
-derivative is injective. Only analyticity on an open neighbourhood of the point is assumed: the
-rank near the point cannot exceed the dimension of the source, which is finite since the
-derivative embeds it into the target model. -/
+/-- *Analytic immersions from injective derivatives.* Over a complete nontrivially normed field of
+characteristic zero, such as $`\mathbb{Q}_p`, an analytic map between boundaryless analytic
+manifolds, the target having a finite-dimensional model, is an analytic immersion at every point
+where its derivative is injective. Only analyticity on an open neighbourhood of the point is
+assumed: the rank near the point cannot exceed the dimension of the source, which is finite since
+the derivative embeds it into the target model. -/
 theorem ContMDiffOn.isImmersionAt_of_injective_mfderiv_of_omega
     (hf : ContMDiffOn I J ω f U) (hU : IsOpen U) (hx : x ∈ U)
     (hi : Injective (mfderiv I J f x)) :

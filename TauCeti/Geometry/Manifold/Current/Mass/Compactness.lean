@@ -10,61 +10,65 @@ public import TauCeti.Geometry.Manifold.Current.Mass.FormCurrent
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Analysis.InnerProductSpace.Comass
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak compactness of mass-bounded currents on a manifold
 
-Let `M` be a smooth manifold with a continuous Riemannian metric.
+Let $`M` be a smooth manifold with a continuous Riemannian metric.
 
-**Order-zero functionals are currents.** A linear functional `t` on the test `k`-forms of `M`
-which is bounded by a constant `C` on the tests of pointwise comass at most one is automatically
-continuous for the test topology (`TauCeti.Current.continuous_of_abs_apply_le`), so it is a
-`k`-current (`TauCeti.Current.mkOfBound`), of mass at most `C`
-(`TauCeti.Current.mass_mkOfBound_le`). On a fixed-compact support stage `K` the comass of a test
-form is at most its pointwise Gram norm, which depends continuously on the test and the base point
-jointly; its supremum over the compact `K` is therefore continuous in the test and vanishes at the
-zero test, and it bounds `|t|` up to the factor `C`.
+*Order-zero functionals are currents.* A linear functional $`t` on the test $`k`-forms of $`M` which
+is bounded by a constant $`C` on the tests of pointwise comass at most one is automatically
+continuous for the test topology ({forward}`TauCeti.Current.continuous_of_abs_apply_le`), so it is a
+$`k`-current ({forward}`TauCeti.Current.mkOfBound`), of mass at most $`C`
+({forward}`TauCeti.Current.mass_mkOfBound_le`). On a fixed-compact support stage $`K` the comass of
+a test form is at most its pointwise Gram norm, which depends continuously on the test and the base
+point jointly; its supremum over the compact $`K` is therefore continuous in the test and vanishes
+at the zero test, and it bounds $`|t|` up to the factor $`C`.
 
-**Weak compactness.** The evaluation functions `s ↦ T s` of the currents of mass at most `C` form a
-compact subset of the product of copies of `ℝ` indexed by the test forms, the topology of
-convergence on each test (`TauCeti.Current.isCompact_image_coe_mass_le`). They are exactly the
-linear functions bounded by `C` on the unit-comass tests: such functions lie in a product of
-compact intervals by Tychonoff's theorem, they form a closed set, and each of them is a current by
-the criterion above. Closed currents, those with zero boundary, form a closed subset, so the
-mass-bounded closed currents are weakly compact as well
-(`TauCeti.Current.isCompact_image_coe_mass_le_boundaryCLM_eq_zero`). Mass may escape to infinity
-in a weak limit, and no integrality of a limit is asserted.
+*Weak compactness.* The evaluation functions $`s \mapsto T s` of the currents of mass at most $`C`
+form a compact subset of the product of copies of $`\mathbb{R}` indexed by the test forms, the
+topology of convergence on each test ({forward}`TauCeti.Current.isCompact_image_coe_mass_le`). They
+are exactly the linear functions bounded by $`C` on the unit-comass tests: such functions lie in a
+product of compact intervals by Tychonoff's theorem, they form a closed set, and each of them is a
+current by the criterion above. Closed currents, those with zero boundary, form a closed subset, so
+the mass-bounded closed currents are weakly compact as well
+({forward}`TauCeti.Current.isCompact_image_coe_mass_le_boundaryCLM_eq_zero`). Mass may escape to
+infinity in a weak limit, and no integrality of a limit is asserted.
 
-**Weak limits.** Every family of currents of mass at most `C` along a nontrivial filter therefore
-has a weak cluster point, a current of mass at most `C`, which is closed when the members are
-(`TauCeti.Current.exists_mapClusterPt_of_mass_le`,
-`TauCeti.Current.exists_mapClusterPt_of_mass_le_of_boundaryCLM_eq_zero`). For the currents
-`[F] ζ = ∫_M F ∧ ζ` of closed forms on an oriented manifold this applies as soon as the integrals
-`∫_M ‖F‖ d(vol_g)` of their comasses are bounded
-(`TauCeti.Manifold.Orientation.exists_mapClusterPt_formCurrent`), as for the curvature currents
-`(2π)⁻¹ [i F_A]` of a family of Hermitian connections on a line bundle whose curvatures are
-bounded in `L¹`, the setting of Taubes's large-parameter limits: there `i F_A` is a real closed
-`2`-form. The Euclidean counterpart is
-`Distribution.isCompact_image_coe_mass_le`.
+*Weak limits.* Every family of currents of mass at most $`C` along a nontrivial filter therefore has
+a weak cluster point, a current of mass at most $`C`, which is closed when the members are
+({forward}`TauCeti.Current.exists_mapClusterPt_of_mass_le`,
+{forward}`TauCeti.Current.exists_mapClusterPt_of_mass_le_of_boundaryCLM_eq_zero`). For the currents
+$`[F] \zeta = \int_M F \land \zeta` of closed forms on an oriented manifold this applies as soon as
+the integrals $`\int_M \|F\| d(\operatorname{vol}_g)` of their comasses are bounded
+({forward}`TauCeti.Manifold.Orientation.exists_mapClusterPt_formCurrent`), as for the curvature
+currents $`(2\pi)^{-1} [i F_A]` of a family of Hermitian connections on a line bundle whose
+curvatures are bounded in $`L^1`, the setting of Taubes's large-parameter limits: there $`i F_A` is
+a real closed $`2`-form. The Euclidean counterpart is
+{name (scope := "TauCeti.Analysis.Distribution.Mass.Compactness")}`TauCeti.Distribution.isCompact_image_coe_mass_le`.
 
 ## Main results
 
-* `TauCeti.Current.continuous_of_abs_apply_le`: a linear functional on test forms bounded on the
-  unit-comass tests is continuous.
-* `TauCeti.Current.mkOfBound`: such a functional as a current, of mass at most the bound.
-* `TauCeti.Current.isCompact_image_coe_mass_le`: currents of mass at most `C` are weakly compact.
-* `TauCeti.Current.isCompact_image_coe_mass_le_boundaryCLM_eq_zero`: so are closed currents of
-  mass at most `C`.
-* `TauCeti.Current.exists_mapClusterPt_of_mass_le_of_boundaryCLM_eq_zero`: a family of closed
-  currents of mass at most `C` has a closed weak cluster point of mass at most `C`.
-* `TauCeti.Manifold.Orientation.exists_mapClusterPt_formCurrent`: the currents of closed forms with
-  bounded `L¹` comass have a closed weak cluster point.
+* {forward}`TauCeti.Current.continuous_of_abs_apply_le`: a linear functional on test forms bounded
+  on the unit-comass tests is continuous.
+* {forward}`TauCeti.Current.mkOfBound`: such a functional as a current, of mass at most the bound.
+* {forward}`TauCeti.Current.isCompact_image_coe_mass_le`: currents of mass at most $`C` are weakly
+  compact.
+* {forward}`TauCeti.Current.isCompact_image_coe_mass_le_boundaryCLM_eq_zero`: so are closed currents
+  of mass at most $`C`.
+* {forward}`TauCeti.Current.exists_mapClusterPt_of_mass_le_of_boundaryCLM_eq_zero`: a family of
+  closed currents of mass at most $`C` has a closed weak cluster point of mass at most $`C`.
+* {forward}`TauCeti.Manifold.Orientation.exists_mapClusterPt_formCurrent`: the currents of closed
+  forms with bounded $`L^1` comass have a closed weak cluster point.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, Springer, 1969, §4.1.7 (mass and weak convergence of
+* H. Federer, _Geometric Measure Theory_, Springer, 1969, §4.1.7 (mass and weak convergence of
   currents).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §5 (weak limits of the curvature currents).
 -/
 
@@ -143,8 +147,8 @@ private theorem continuous_comp_of_abs_apply_le {X : Type*} [AddCommGroup X] [Mo
       Real.sqrt_zero]
     exact c.coe_nonneg
 
-/-- **Order-zero functionals are continuous.** A linear functional on the test `k`-forms which is
-bounded by a constant on the tests of pointwise comass at most one is continuous for the test
+/-- *Order-zero functionals are continuous.* A linear functional on the test {lean}`k`-forms which
+is bounded by a constant on the tests of pointwise comass at most one is continuous for the test
 topology. -/
 theorem continuous_of_abs_apply_le {t : TestForm I M k →ₗ[ℝ] ℝ} {C : ℝ}
     (ht : ∀ s : TestForm I M k, (∀ x, ‖TestForm.formEquiv s x‖ ≤ 1) → |t s| ≤ C) :
@@ -155,10 +159,10 @@ theorem continuous_of_abs_apply_le {t : TestForm I M k →ₗ[ℝ] ℝ} {C : ℝ
     (fun σ x hx ↦ Bundle.apply_eq_zero_of_notMem_closure fun h ↦
       hx (BundleTest.tsupport_ofSupportedIn_subset K σ h)) t ht
 
-/-- **A linear functional bounded on the unit-comass tests is a current.** A linear functional
-`t` on the test `k`-forms with `|t s| ≤ C` for every test `s` of pointwise comass at most one, as a
-`k`-current (`TauCeti.Current.continuous_of_abs_apply_le`). Its mass is at most `C`
-(`TauCeti.Current.mass_mkOfBound_le`). -/
+/-- *A linear functional bounded on the unit-comass tests is a current.* A linear functional
+{lean}`t` on the test {lean}`k`-forms with $`|t s| \le C` for every test $`s` of pointwise comass at
+most one, as a {lean}`k`-current ({name}`TauCeti.Current.continuous_of_abs_apply_le`). Its mass is
+at most {lean}`C` ({forward}`TauCeti.Current.mass_mkOfBound_le`). -/
 def mkOfBound (t : TestForm I M k →ₗ[ℝ] ℝ) (C : ℝ≥0)
     (ht : ∀ s : TestForm I M k, (∀ x, ‖TestForm.formEquiv s x‖ ≤ 1) → |t s| ≤ C) :
     Current I M k :=
@@ -170,14 +174,14 @@ theorem mkOfBound_apply (t : TestForm I M k →ₗ[ℝ] ℝ) (C : ℝ≥0)
     (s : TestForm I M k) : mkOfBound t C ht s = t s :=
   (rfl)
 
-/-- The current `TauCeti.Current.mkOfBound t C ht` has mass at most `C`. -/
+/-- The current {lean}`TauCeti.Current.mkOfBound t C ht` has mass at most {lean}`C`. -/
 theorem mass_mkOfBound_le (t : TestForm I M k →ₗ[ℝ] ℝ) (C : ℝ≥0)
     (ht : ∀ s : TestForm I M k, (∀ x, ‖TestForm.formEquiv s x‖ ≤ 1) → |t s| ≤ C) :
     mass (mkOfBound t C ht) ≤ C :=
   mass_le_coe_iff.2 ht
 
-/-- The evaluation functions of the currents of mass at most `C` are exactly the linear functions
-on test forms bounded by `C` on the unit-comass tests. -/
+/-- The evaluation functions of the currents of mass at most {lean}`C` are exactly the linear
+functions on test forms bounded by {lean}`C` on the unit-comass tests. -/
 private theorem image_coe_mass_le_eq (C : ℝ≥0) :
     (fun T : Current I M k ↦ (T : TestForm I M k → ℝ)) '' {T | mass T ≤ C} =
       range ((↑) : (TestForm I M k →ₗ[ℝ] ℝ) → TestForm I M k → ℝ) ∩
@@ -189,10 +193,10 @@ private theorem image_coe_mass_le_eq (C : ℝ≥0) :
   · rintro ⟨⟨L, rfl⟩, hb⟩
     exact ⟨mkOfBound L C hb, mass_mkOfBound_le L C hb, rfl⟩
 
-/-- **Weak compactness of mass-bounded currents.** The evaluation functions of the `k`-currents of
-mass at most `C` form a compact subset of the product of copies of `ℝ` indexed by the test forms:
-currents of mass at most `C` are compact for convergence on each test form. Mass may escape to
-infinity in a weak limit. -/
+/-- *Weak compactness of mass-bounded currents.* The evaluation functions of the {lean}`k`-currents
+of mass at most {lean}`C` form a compact subset of the product of copies of $`\mathbb{R}` indexed by
+the test forms: currents of mass at most {lean}`C` are compact for convergence on each test form.
+Mass may escape to infinity in a weak limit. -/
 theorem isCompact_image_coe_mass_le (C : ℝ≥0) :
     IsCompact ((fun T : Current I M k ↦ (T : TestForm I M k → ℝ)) '' {T | mass T ≤ C}) := by
   rw [image_coe_mass_le_eq]
@@ -207,9 +211,9 @@ theorem isCompact_image_coe_mass_le (C : ℝ≥0) :
   · subst hL
     exact abs_le.1 (TestForm.abs_apply_le_mul_of_forall_norm_formEquiv_le hbd (hb s))
 
-/-- **Weak limits of mass-bounded currents.** A family of `k`-currents of mass at most `C` along a
-nontrivial filter has a weak cluster point, for convergence on each test form, which is a current
-of mass at most `C`. -/
+/-- *Weak limits of mass-bounded currents.* A family of {lean}`k`-currents of mass at most {lean}`C`
+along a nontrivial filter has a weak cluster point, for convergence on each test form, which is a
+current of mass at most {lean}`C`. -/
 theorem exists_mapClusterPt_of_mass_le {ι : Type*} {f : Filter ι} [f.NeBot]
     {T : ι → Current I M k} {C : ℝ≥0} (hT : ∀ i, mass (T i) ≤ C) :
     ∃ T₀ : Current I M k, mass T₀ ≤ C ∧ MapClusterPt (⇑T₀) f fun i ↦ ⇑(T i) := by
@@ -221,9 +225,9 @@ section Boundary
 
 variable [I.Boundaryless] [T2Space M] [LindelofSpace M]
 
-/-- **Weak compactness of mass-bounded closed currents.** The evaluation functions of the
-`(k + 1)`-currents of mass at most `C` with zero boundary form a compact subset of the product of
-copies of `ℝ` indexed by the test forms. -/
+/-- *Weak compactness of mass-bounded closed currents.* The evaluation functions of the
+$`(k + 1)`-currents of mass at most {lean}`C` with zero boundary form a compact subset of the
+product of copies of $`\mathbb{R}` indexed by the test forms. -/
 theorem isCompact_image_coe_mass_le_boundaryCLM_eq_zero (C : ℝ≥0) :
     IsCompact ((fun T : Current I M (k + 1) ↦ (T : TestForm I M (k + 1) → ℝ)) ''
       {T | mass T ≤ C ∧ boundaryCLM T = 0}) := by
@@ -243,9 +247,9 @@ theorem isCompact_image_coe_mass_le_boundaryCLM_eq_zero (C : ℝ≥0) :
     refine ⟨T, ⟨hT, DFunLike.ext _ _ fun s ↦ ?_⟩, rfl⟩
     rw [boundaryCLM_apply, hdT s, zero_apply]
 
-/-- **Weak limits of mass-bounded closed currents.** A family of closed `(k + 1)`-currents of mass
-at most `C` along a nontrivial filter has a weak cluster point, for convergence on each test form,
-which is a closed current of mass at most `C`. -/
+/-- *Weak limits of mass-bounded closed currents.* A family of closed $`(k + 1)`-currents of mass at
+most {lean}`C` along a nontrivial filter has a weak cluster point, for convergence on each test
+form, which is a closed current of mass at most {lean}`C`. -/
 theorem exists_mapClusterPt_of_mass_le_of_boundaryCLM_eq_zero {ι : Type*} {f : Filter ι}
     [f.NeBot] {T : ι → Current I M (k + 1)} {C : ℝ≥0} (hT : ∀ i, mass (T i) ≤ C)
     (hdT : ∀ i, boundaryCLM (T i) = 0) :
@@ -265,13 +269,13 @@ namespace Manifold.Orientation
 variable [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] [MeasurableSpace M] [BorelSpace M] {j : ℕ}
 
-/-- **Weak limits of the currents of closed forms.** On a manifold of dimension `j + (k + 1)`
-oriented by `o`, with a continuous Riemannian metric, let `F i` be closed `C¹` `j`-forms whose
-comasses have integral at most `C`. Along a nontrivial filter, their currents `[F i] ζ = ∫ F i ∧ ζ`
-have a weak cluster point, for convergence on each test form, which is a closed current of mass at
-most `(j + (k + 1)).choose j * C`. For Hermitian connections `A` on a line bundle, the real closed
-`2`-forms `(2π)⁻¹ i F_A`, when bounded in `L¹`, therefore give a closed weak cluster point of
-their curvature currents. -/
+/-- *Weak limits of the currents of closed forms.* On a manifold of dimension $`j + (k + 1)`
+oriented by {lean}`o`, with a continuous Riemannian metric, let $`F_i` be closed $`C^1`
+{lean}`j`-forms whose comasses have integral at most {lean}`C`. Along a nontrivial filter, their
+currents $`[F_i] \zeta = \int F_i \land \zeta` have a weak cluster point, for convergence on each
+test form, which is a closed current of mass at most {lean}`(j + (k + 1)).choose j * C`. For
+Hermitian connections $`A` on a line bundle, the real closed $`2`-forms $`(2\pi)^{-1} i F_A`, when
+bounded in $`L^1`, therefore give a closed weak cluster point of their curvature currents. -/
 theorem exists_mapClusterPt_formCurrent (o : Manifold.Orientation I M (Fin (j + (k + 1))))
     {ι : Type*} {f : Filter ι} [f.NeBot] {F : ι → RoughForm I M ℝ j}
     (hF : ∀ i, IsSmoothForm I 1 (F i)) (hdF : ∀ i, mextDeriv (F i) = 0) {C : ℝ≥0}

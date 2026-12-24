@@ -9,10 +9,12 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDoub
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ClosedCover
 import TauCeti.Topology.Constructions.DoubleAlong.Separation
 
+set_option doc.verso true
+
 /-!
 # Gluing native sections across a Schottky seam
 
-Given `C^n` sections over open neighbourhoods of the two sheets, a common section germ
+Given $`C^n` sections over open neighbourhoods of the two sheets, a common section germ
 along the seam suffices to glue the two original-sheet restrictions. This applies directly
 to native pullbacks of a given bundle on the double, such as a determinant line, without
 choosing bundle trivializations on either sheet.

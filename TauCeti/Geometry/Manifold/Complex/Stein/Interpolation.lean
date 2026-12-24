@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 
+set_option doc.verso true
+
 /-!
 # First-jet interpolation on Stein manifolds
 
@@ -69,7 +71,7 @@ theorem exists_mdifferentiable_eq_one_eq_zero {x : M} {s : Finset M} (hx : x ∉
     rw [Fintype.prod_apply]
     exact Finset.prod_eq_zero (Finset.mem_univ ⟨y, hy⟩) (hgy ⟨y, hy⟩)
 
-/-- **Finite first-jet interpolation.** On a finite-dimensional Stein manifold, any values and
+/-- *Finite first-jet interpolation.* On a finite-dimensional Stein manifold, any values and
 complex differentials prescribed at finitely many distinct points are realized simultaneously
 by a single global holomorphic map to a complex normed space. -/
 theorem exists_mdifferentiable_forall_mvfderiv_eq [FiniteDimensional ℂ E]

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Montel
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CountableSeminorms
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 
+set_option doc.verso true
+
 /-!
 # Smooth subsequence extraction from eventual chart bounds
 

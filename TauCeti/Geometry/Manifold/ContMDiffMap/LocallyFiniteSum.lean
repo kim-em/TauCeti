@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Locally finite sums of operators into `C^n` functions
+# Locally finite sums of operators into $`C^n` functions
 
-Let `Pᵢ` be linear maps from a module `V` into the `C^n` functions on a manifold `M` with values in
-a normed algebra `A`, such that for every `f` the supports of the outputs `Pᵢ f` form a locally
-finite family. Then `f ↦ ∑ᶠ i, Pᵢ f` is again a linear map into the `C^n` functions
-(`ContMDiffMap.locallyFiniteSum`): the sum is smooth because near every point only finitely many
-terms are nonzero. Such sums glue operators along a partition of unity, and patch local operators
-built in charts into operators on `M`.
+Let $`P_i` be linear maps from a module $`V` into the $`C^n` functions on a manifold $`M` with
+values in a normed algebra $`A`, such that for every $`f` the supports of the outputs $`P_i f` form
+a locally finite family. Then $`f \mapsto \sum^{\mathrm{f}}_{i} P_i(f)` is again a linear map into
+the $`C^n` functions ({forward}`ContMDiffMap.locallyFiniteSum`): the sum is smooth because near
+every point only finitely many terms are nonzero. Such sums glue operators along a partition of
+unity, and patch local operators built in charts into operators on $`M`.
 
-The operators are linear over any commutative semiring `R` acting on the `C^n` functions through an
-algebra structure, which covers both the scalar field of `M` and the complex scalars acting on
+The operators are linear over any commutative semiring $`R` acting on the $`C^n` functions through
+an algebra structure, which covers both the scalar field of $`M` and the complex scalars acting on
 complex-valued functions on a real manifold.
 
 ## Main results
 
-* `ContMDiffMap.locallyFiniteSum`: the locally finite sum `f ↦ ∑ᶠ i, Pᵢ f` of linear maps into
-  the `C^n` functions.
-* `ContMDiffMap.locallyFiniteSum_apply_eq_sum`: at a point of a compact set `K`, the sum is the
-  finite sum over the indices whose output supports `Sᵢ` meet `K`.
+* {forward}`ContMDiffMap.locallyFiniteSum`: the locally finite sum
+  $`f \mapsto \sum^{\mathrm{f}}_{i} P_i(f)` of linear maps into the $`C^n` functions.
+* {forward}`ContMDiffMap.locallyFiniteSum_apply_eq_sum`: at a point of a compact set $`K`, the sum
+  is the finite sum over the indices whose output supports $`S_i` meet $`K`.
 -/
 
 public section
@@ -45,8 +48,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {R : Type*} [CommSemiring R] [Algebra R C^n⟮I, M; 𝓘(𝕜, A), A⟯]
   {V : Type*} [AddCommMonoid V] [Module R V] {ι : Type*}
 
-/-- The **locally finite sum** `f ↦ ∑ᶠ i, Pᵢ f` of linear maps `Pᵢ` into the `C^n` functions on `M`,
-when for every `f` the supports of the outputs `Pᵢ f` form a locally finite family. -/
+/-- The *locally finite sum* $`f \mapsto \sum^{\mathrm{f}}_{i} P_i(f)` of linear maps $`P_i` into
+the $`C^n` functions on {lean}`M`, when for every $`f` the supports of the outputs $`P_i f` form a
+locally finite family. -/
 def locallyFiniteSum (P : ι → V →ₗ[R] C^n⟮I, M; 𝓘(𝕜, A), A⟯)
     (hP : ∀ f, LocallyFinite fun i ↦ Function.support (P i f)) :
     V →ₗ[R] C^n⟮I, M; 𝓘(𝕜, A), A⟯ :=
@@ -69,14 +73,14 @@ def locallyFiniteSum (P : ι → V →ₗ[R] C^n⟮I, M; 𝓘(𝕜, A), A⟯)
 variable {P : ι → V →ₗ[R] C^n⟮I, M; 𝓘(𝕜, A), A⟯}
   {hP : ∀ f, LocallyFinite fun i ↦ Function.support (P i f)}
 
-/-- A locally finite sum of operators is evaluated pointwise as a `finsum`. -/
+/-- A locally finite sum of operators is evaluated pointwise as a {name}`finsum`. -/
 @[simp]
 theorem locallyFiniteSum_apply (f : V) (x : M) :
     locallyFiniteSum P hP f x = ∑ᶠ i, P i f x :=
   (rfl)
 
-/-- At a point of a compact set `K`, a locally finite sum of operators with outputs supported in
-the sets `Sᵢ` is the finite sum over the indices with `Sᵢ` meeting `K`. -/
+/-- At a point of a compact set {lean}`K`, a locally finite sum of operators with outputs supported
+in the sets $`S_i` is the finite sum over the indices with $`S_i` meeting {lean}`K`. -/
 theorem locallyFiniteSum_apply_eq_sum {S : ι → Set M} (hS : LocallyFinite S)
     (hsupp : ∀ i f, tsupport (P i f) ⊆ S i) {K : Set M} (hK : IsCompact K) (f : V) {x : M}
     (hx : x ∈ K) :

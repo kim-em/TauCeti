@@ -7,63 +7,71 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.Harmonic
 public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic projection on a compact Riemannian manifold
 
-Let `M` be a compact oriented Riemannian manifold without boundary, modelled on `ℝⁿ`, of dimension
-`m = k + 2 + l`, so that `k + 1` is an intermediate degree. By Weyl's lemma
-(`TauCeti.L2Form.mem_harmonicSpace_iff_exists_mem_harmonicForms`), the `L²` harmonic space
-`ℋᵏ⁺¹` of weakly closed and weakly coclosed square-integrable forms consists of the classes of the
-smooth harmonic forms; this file records it as a linear equivalence
-(`TauCeti.harmonicFormsEquivHarmonicSpace`). The harmonic space is closed, so it has an orthogonal
-projection, and pulling it back to smooth forms gives the **harmonic projection**
-`H : Ωᵏ⁺¹(M) → ℋᵏ⁺¹(M)` (`TauCeti.harmonicProjection`): `H φ` is the unique harmonic form with
-`φ - H φ` orthogonal to all harmonic forms for the pairing `∫_M ⟨α, β⟩ dvol`
-(`TauCeti.harmonicProjection_eq_iff`).
+Let $`M` be a compact oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`, of
+dimension $`m = k + 2 + l`, so that $`k + 1` is an intermediate degree. By Weyl's lemma
+({name}`TauCeti.L2Form.mem_harmonicSpace_iff_exists_mem_harmonicForms`), the $`L^2` harmonic space
+$`\mathcal{H}^{k+1}` of weakly closed and weakly coclosed square-integrable forms consists of the
+classes of the smooth harmonic forms; this file records it as a linear equivalence
+({forward}`TauCeti.harmonicFormsEquivHarmonicSpace`). The harmonic space is closed, so it has an
+orthogonal projection, and pulling it back to smooth forms gives the *harmonic projection*
+$`H : \Omega^{k+1}(M) \to \mathcal{H}^{k+1}(M)` ({forward}`TauCeti.harmonicProjection`):
+$`H \varphi` is the unique harmonic form with $`\varphi - H \varphi` orthogonal to all harmonic
+forms for the pairing $`\int_M \langle \alpha, \beta \rangle \, \mathrm{dvol}`
+({forward}`TauCeti.harmonicProjection_eq_iff`).
 
-The harmonic projection is the identity on harmonic forms, symmetric for the pairing, and kills
-the exact and the coexact forms (`TauCeti.harmonicProjection_mextDerivₗ`,
-`TauCeti.harmonicProjection_codifferential`); in particular cohomologous closed forms have the same
-harmonic projection. By the Hodge–Kodaira decomposition of `L²` forms, the
-remainder `φ - H φ` of a smooth form lies in the `L²` closure of the exact plus coexact forms, and
-in the closure of the exact forms when `φ` is closed
-(`TauCeti.toL2Form_sub_harmonicProjection_mem_topologicalClosure_range_mextDerivₗ`). That a
-closed form is in fact its harmonic projection plus an exact form, the remaining analytic content
-of the Hodge theorem in these degrees, is proved through the Poisson equation `Δβ = φ - H φ` in
-`TauCeti.Geometry.Manifold.DeRham.Harmonic.HodgeTheorem`.
+The harmonic projection is the identity on harmonic forms, symmetric for the pairing, and kills the
+exact and the coexact forms ({forward}`TauCeti.harmonicProjection_mextDerivₗ`,
+{forward}`TauCeti.harmonicProjection_codifferential`); in particular cohomologous closed forms have
+the same harmonic projection. By the Hodge–Kodaira decomposition of $`L^2` forms, the remainder
+$`\varphi - H \varphi` of a smooth form lies in the $`L^2` closure of the exact plus coexact forms,
+and in the closure of the exact forms when $`\varphi` is closed
+({forward}`TauCeti.toL2Form_sub_harmonicProjection_mem_topologicalClosure_range_mextDerivₗ`). That a
+closed form is in fact its harmonic projection plus an exact form, the remaining analytic content of
+the Hodge theorem in these degrees, is proved through the Poisson equation
+$`\Delta \beta = \varphi - H \varphi` in
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.Harmonic.HodgeTheorem`.
 
 ## Main definitions
 
-* `TauCeti.harmonicFormsEquivHarmonicSpace`: the smooth harmonic forms are the `L²` harmonic
-  space.
-* `TauCeti.harmonicProjection`: the harmonic projection of smooth forms.
+* {forward}`TauCeti.harmonicFormsEquivHarmonicSpace`: the smooth harmonic forms are the $`L^2`
+  harmonic space.
+* {forward}`TauCeti.harmonicProjection`: the harmonic projection of smooth forms.
 
 ## Main results
 
-* `TauCeti.toL2Form_harmonicProjection`: the harmonic projection is the orthogonal projection onto
-  the `L²` harmonic space.
-* `TauCeti.harmonicProjection_coe`: it is the identity on harmonic forms.
-* `TauCeti.integral_alternatingFormInner_sub_harmonicProjection_eq_zero`,
-  `TauCeti.harmonicProjection_eq_iff`: `H φ` is the harmonic form with `φ - H φ` orthogonal to the
-  harmonic forms.
-* `TauCeti.harmonicProjection_eq_harmonicProjection_iff`: two forms have the same harmonic
+* {forward}`TauCeti.toL2Form_harmonicProjection`: the harmonic projection is the orthogonal
+  projection onto the $`L^2` harmonic space.
+* {forward}`TauCeti.harmonicProjection_coe`: it is the identity on harmonic forms.
+* {forward}`TauCeti.integral_alternatingFormInner_sub_harmonicProjection_eq_zero`,
+  {forward}`TauCeti.harmonicProjection_eq_iff`: $`H \varphi` is the harmonic form with
+  $`\varphi - H \varphi` orthogonal to the harmonic forms.
+* {forward}`TauCeti.harmonicProjection_eq_harmonicProjection_iff`: two forms have the same harmonic
   projection exactly when they have the same pairing with every harmonic form.
-* `TauCeti.integral_alternatingFormInner_harmonicProjection_left_eq_right`: it is symmetric.
-* `TauCeti.harmonicProjection_mextDerivₗ`, `TauCeti.harmonicProjection_codifferential`,
-  `TauCeti.harmonicProjection_hodgeLaplacian`: it kills exact and coexact forms, and so the image
-  of the Hodge Laplacian.
-* `TauCeti.toL2Form_sub_harmonicProjection_mem_sup`,
-  `TauCeti.toL2Form_sub_harmonicProjection_mem_topologicalClosure_range_mextDerivₗ`: the
-  remainder `φ - H φ` is a limit of exact plus coexact forms, of exact forms if `φ` is closed.
-* `TauCeti.toL2Form_mem_orthogonal_ker_weakCodifferential_of_mem_exactForms`: in every degree, the
-  `L²` class of an exact form is orthogonal to the weakly coclosed forms.
+* {forward}`TauCeti.integral_alternatingFormInner_harmonicProjection_left_eq_right`: it is
+  symmetric.
+* {forward}`TauCeti.harmonicProjection_mextDerivₗ`,
+  {forward}`TauCeti.harmonicProjection_codifferential`,
+  {forward}`TauCeti.harmonicProjection_hodgeLaplacian`: it kills exact and coexact forms, and so the
+  image of the Hodge Laplacian.
+* {forward}`TauCeti.toL2Form_sub_harmonicProjection_mem_sup`,
+  {forward}`TauCeti.toL2Form_sub_harmonicProjection_mem_topologicalClosure_range_mextDerivₗ`: the
+  remainder $`\varphi - H \varphi` is a limit of exact plus coexact forms, of exact forms if
+  $`\varphi` is closed.
+* {forward}`TauCeti.toL2Form_mem_orthogonal_ker_weakCodifferential_of_mem_exactForms`: in every
+  degree, the $`L^2` class of an exact form is orthogonal to the weakly coclosed forms.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.8–6.11.
-* K. Kodaira, *Harmonic fields in Riemannian manifolds (generalized potential theory)*, Ann. of
+* K. Kodaira, _Harmonic fields in Riemannian manifolds (generalized potential theory)_, Ann. of
   Math. 50 (1949), 587–665.
 -/
 
@@ -85,7 +93,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {m k l l' : ℕ} (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin m))
   (hkl : k + 1 + 1 + l = m) (hkl' : k + 1 + l' = m)
 
-/-- The Riemannian volume and the `L²` metric need only a continuous metric. -/
+/-- The Riemannian volume and the $`L^2` metric need only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceHarmonicProjection :
     IsContinuousRiemannianBundle (CoordinateSpace n)
       (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x) :=
@@ -95,11 +103,11 @@ local instance instIsContinuousRiemannianBundleTangentSpaceHarmonicProjection :
 
 open compactlySupportedForms
 
-/-! ### Smooth harmonic forms and the `L²` harmonic space -/
+/-! ### Smooth harmonic forms and the $`L^2` harmonic space -/
 
-/-- **The `L²` harmonic space consists of the smooth harmonic forms.** On a compact oriented
-Riemannian manifold without boundary, taking `L²` classes is a linear equivalence from the
-harmonic `(k + 1)`-forms onto the space of weakly closed and weakly coclosed `L²` forms. -/
+/-- *The $`L^2` harmonic space consists of the smooth harmonic forms.* On a compact oriented
+Riemannian manifold without boundary, taking $`L^2` classes is a linear equivalence from the
+harmonic $`(k + 1)`-forms onto the space of weakly closed and weakly coclosed $`L^2` forms. -/
 def harmonicFormsEquivHarmonicSpace :
     harmonicForms o hkl' ≃ₗ[ℝ] L2Form.harmonicSpace o hkl :=
   LinearEquiv.ofBijective
@@ -116,7 +124,7 @@ def harmonicFormsEquivHarmonicSpace :
         exact ⟨⟨α, hα⟩, Subtype.ext <|
           (LinearMap.codRestrict_apply _ _ _).trans (by simpa using hαu)⟩⟩
 
-/-- The equivalence sends a harmonic form to its `L²` class. -/
+/-- The equivalence sends a harmonic form to its $`L^2` class. -/
 @[simp]
 theorem coe_harmonicFormsEquivHarmonicSpace_apply (α : harmonicForms o hkl') :
     (harmonicFormsEquivHarmonicSpace o hkl hkl' α : L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)) =
@@ -124,8 +132,8 @@ theorem coe_harmonicFormsEquivHarmonicSpace_apply (α : harmonicForms o hkl') :
         (ofCompactSpace 𝓘(ℝ, CoordinateSpace n) M (k + 1) α) :=
   (rfl)
 
-/-- The inverse of the equivalence sends an `L²` harmonic form to the harmonic form whose `L²` class
-it is. -/
+/-- The inverse of the equivalence sends an $`L^2` harmonic form to the harmonic form whose $`L^2`
+class it is. -/
 @[simp]
 theorem toL2Form_ofCompactSpace_harmonicFormsEquivHarmonicSpace_symm_apply
     (u : L2Form.harmonicSpace o hkl) :
@@ -135,9 +143,9 @@ theorem toL2Form_ofCompactSpace_harmonicFormsEquivHarmonicSpace_symm_apply
 
 /-! ### The harmonic projection of smooth forms -/
 
-/-- **The harmonic projection** of smooth `(k + 1)`-forms on a compact oriented Riemannian manifold
-without boundary: the harmonic form whose `L²` class is the orthogonal projection of the class of
-`φ` onto the `L²` harmonic space. -/
+/-- *The harmonic projection* of smooth $`(k + 1)`-forms on a compact oriented Riemannian manifold
+without boundary: the harmonic form whose $`L^2` class is the orthogonal projection of the class of
+$`\varphi` onto the $`L^2` harmonic space. -/
 def harmonicProjection :
     SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1) →ₗ[ℝ] harmonicForms o hkl' :=
   (harmonicFormsEquivHarmonicSpace o hkl hkl').symm.toLinearMap ∘ₗ
@@ -145,8 +153,8 @@ def harmonicProjection :
       toL2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1) ∘ₗ
         (ofCompactSpace 𝓘(ℝ, CoordinateSpace n) M (k + 1)).toLinearMap
 
-/-- The harmonic projection, read in the `L²` harmonic space, is the orthogonal projection of the
-`L²` class. -/
+/-- The harmonic projection, read in the $`L^2` harmonic space, is the orthogonal projection of the
+$`L^2` class. -/
 theorem harmonicFormsEquivHarmonicSpace_harmonicProjection
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     harmonicFormsEquivHarmonicSpace o hkl hkl' (harmonicProjection o hkl hkl' φ) =
@@ -155,8 +163,8 @@ theorem harmonicFormsEquivHarmonicSpace_harmonicProjection
           (ofCompactSpace 𝓘(ℝ, CoordinateSpace n) M (k + 1) φ)) := by
   simp [harmonicProjection]
 
-/-- **The harmonic projection is the orthogonal projection onto the `L²` harmonic space**: the
-`L²` class of `H φ` is the orthogonal projection of the class of `φ`. -/
+/-- *The harmonic projection is the orthogonal projection onto the $`L^2` harmonic space*: the
+$`L^2` class of $`H \varphi` is the orthogonal projection of the class of {lean}`φ`. -/
 theorem toL2Form_harmonicProjection (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     toL2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)
         (ofCompactSpace 𝓘(ℝ, CoordinateSpace n) M (k + 1) (harmonicProjection o hkl hkl' φ)) =
@@ -166,7 +174,7 @@ theorem toL2Form_harmonicProjection (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n
   rw [← coe_harmonicFormsEquivHarmonicSpace_apply o hkl hkl',
     harmonicFormsEquivHarmonicSpace_harmonicProjection, Submodule.starProjection_apply]
 
-/-- **The harmonic projection is the identity on harmonic forms.** -/
+/-- *The harmonic projection is the identity on harmonic forms.* -/
 @[simp]
 theorem harmonicProjection_coe (α : harmonicForms o hkl') :
     harmonicProjection o hkl hkl' α = α := by
@@ -175,14 +183,14 @@ theorem harmonicProjection_coe (α : harmonicForms o hkl') :
     ← coe_harmonicFormsEquivHarmonicSpace_apply,
     Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
 
-/-- **The harmonic projection fixes harmonic forms**: `H φ = φ` for harmonic `φ`, read as smooth
-forms. -/
+/-- *The harmonic projection fixes harmonic forms*: $`H \varphi = \varphi` for harmonic {lean}`φ`,
+read as smooth forms. -/
 theorem coe_harmonicProjection_of_mem {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     (hφ : φ ∈ harmonicForms o hkl') :
     (harmonicProjection o hkl hkl' φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) = φ :=
   congrArg Subtype.val (harmonicProjection_coe o hkl hkl' ⟨φ, hφ⟩)
 
-/-- **Harmonic projections are harmonic**: `Δ (H φ) = 0`. -/
+/-- *Harmonic projections are harmonic*: $`\Delta (H \varphi) = 0`. -/
 @[simp]
 theorem hodgeLaplacian_harmonicProjection (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     SmoothForm.hodgeLaplacian o hkl' (harmonicProjection o hkl hkl' φ) = 0 :=
@@ -192,8 +200,9 @@ theorem hodgeLaplacian_harmonicProjection (φ : SmoothForm 𝓘(ℝ, CoordinateS
 theorem harmonicProjection_surjective : Function.Surjective (harmonicProjection o hkl hkl') :=
   fun α ↦ ⟨α, harmonicProjection_coe o hkl hkl' α⟩
 
-/-- **`φ - H φ` is orthogonal to the harmonic forms**: for every smooth `(k + 1)`-form `φ` and
-harmonic `(k + 1)`-form `η`, `∫_M ⟨φ - H φ, η⟩ dvol = 0`. -/
+/-- *$`\varphi - H \varphi` is orthogonal to the harmonic forms*: for every smooth $`(k + 1)`-form
+{lean}`φ` and harmonic $`(k + 1)`-form {lean}`η`,
+$`\int_M \langle \varphi - H \varphi, \eta \rangle \, \mathrm{dvol} = 0`. -/
 theorem integral_alternatingFormInner_sub_harmonicProjection_eq_zero
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) (η : harmonicForms o hkl') :
     ∫ x, alternatingFormInner (TangentSpace 𝓘(ℝ, CoordinateSpace n) x) (k + 1)
@@ -204,8 +213,9 @@ theorem integral_alternatingFormInner_sub_harmonicProjection_eq_zero
     toL2Form_harmonicProjection, ← coe_harmonicFormsEquivHarmonicSpace_apply o hkl hkl']
   exact Submodule.starProjection_inner_eq_zero _ _ (Submodule.coe_mem _)
 
-/-- **The harmonic projection is characterized by orthogonality**: `H φ` is the harmonic form `η`
-such that `∫_M ⟨φ - η, θ⟩ dvol = 0` for every harmonic form `θ`. -/
+/-- *The harmonic projection is characterized by orthogonality*: $`H \varphi` is the harmonic form
+{lean}`η` such that $`\int_M \langle \varphi - \eta, \theta \rangle \, \mathrm{dvol} = 0` for every
+harmonic form $`\theta`. -/
 theorem harmonicProjection_eq_iff {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     {η : harmonicForms o hkl'} :
     harmonicProjection o hkl hkl' φ = η ↔
@@ -224,8 +234,8 @@ theorem harmonicProjection_eq_iff {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) 
     inner_toL2Form_ofCompactSpace]
   exact h _ (Submodule.coe_mem _)
 
-/-- The harmonic projection of `φ` vanishes exactly when `φ` is orthogonal to every harmonic
-form. -/
+/-- The harmonic projection of {lean}`φ` vanishes exactly when {lean}`φ` is orthogonal to every
+harmonic form. -/
 theorem harmonicProjection_eq_zero_iff {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} :
     harmonicProjection o hkl hkl' φ = 0 ↔
       ∀ θ ∈ harmonicForms o hkl',
@@ -234,7 +244,7 @@ theorem harmonicProjection_eq_zero_iff {φ : SmoothForm 𝓘(ℝ, CoordinateSpac
   simpa using harmonicProjection_eq_iff o hkl hkl' (φ := φ) (η := 0)
 
 /-- Two smooth forms have the same harmonic projection exactly when they have the same pairing
-`∫_M ⟨·, θ⟩ dvol` with every harmonic form `θ`. -/
+$`\int_M \langle \cdot, \theta \rangle \, \mathrm{dvol}` with every harmonic form $`\theta`. -/
 theorem harmonicProjection_eq_harmonicProjection_iff
     {φ ψ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} :
     harmonicProjection o hkl hkl' φ = harmonicProjection o hkl hkl' ψ ↔
@@ -248,7 +258,9 @@ theorem harmonicProjection_eq_harmonicProjection_iff
   rw [← inner_toL2Form_ofCompactSpace, ← inner_toL2Form_ofCompactSpace,
     ← inner_toL2Form_ofCompactSpace, toL2Form_ofCompactSpace_sub, inner_sub_left, sub_eq_zero]
 
-/-- **The harmonic projection is symmetric**: `∫_M ⟨H φ, η⟩ dvol = ∫_M ⟨φ, H η⟩ dvol`. -/
+/-- *The harmonic projection is symmetric*:
+$`\int_M \langle H \varphi, \eta \rangle \, \mathrm{dvol} = \int_M \langle \varphi, H \eta \rangle \, \mathrm{dvol}`.
+-/
 theorem integral_alternatingFormInner_harmonicProjection_left_eq_right
     (φ η : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     ∫ x, alternatingFormInner (TangentSpace 𝓘(ℝ, CoordinateSpace n) x) (k + 1)
@@ -261,7 +273,7 @@ theorem integral_alternatingFormInner_harmonicProjection_left_eq_right
     toL2Form_harmonicProjection, toL2Form_harmonicProjection,
     Submodule.inner_starProjection_left_eq_right]
 
-/-- The `L²` class of a smooth form is orthogonal to the `L²` harmonic space exactly when its
+/-- The $`L^2` class of a smooth form is orthogonal to the $`L^2` harmonic space exactly when its
 harmonic projection vanishes. -/
 private theorem harmonicProjection_eq_zero_iff_mem_orthogonal
     {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} :
@@ -272,7 +284,7 @@ private theorem harmonicProjection_eq_zero_iff_mem_orthogonal
     ← harmonicFormsEquivHarmonicSpace_harmonicProjection o hkl hkl',
     LinearEquiv.map_eq_zero_iff]
 
-/-- **Exact forms have zero harmonic projection.** -/
+/-- *Exact forms have zero harmonic projection.* -/
 @[simp]
 theorem harmonicProjection_mextDerivₗ (α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k) :
     harmonicProjection o hkl hkl' (mextDerivₗ 𝓘(ℝ, CoordinateSpace n) k α) = 0 := by
@@ -281,7 +293,7 @@ theorem harmonicProjection_mextDerivₗ (α : SmoothForm 𝓘(ℝ, CoordinateSpa
     Submodule.mem_sup_left ⟨ofCompactSpace 𝓘(ℝ, CoordinateSpace n) M k α, ?_⟩
   rw [LinearMap.comp_apply, mextDerivₗ_ofCompactSpace]
 
-/-- **Coexact forms have zero harmonic projection.** -/
+/-- *Coexact forms have zero harmonic projection.* -/
 @[simp]
 theorem harmonicProjection_codifferential (β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1 + 1)) :
     harmonicProjection o hkl hkl' (SmoothForm.codifferential o hkl β) = 0 := by
@@ -290,7 +302,7 @@ theorem harmonicProjection_codifferential (β : SmoothForm 𝓘(ℝ, CoordinateS
     Submodule.mem_sup_right ⟨ofCompactSpace 𝓘(ℝ, CoordinateSpace n) M (k + 1 + 1) β, ?_⟩
   rw [LinearMap.comp_apply, codifferential_ofCompactSpace]
 
-/-- **Hodge Laplacians have zero harmonic projection**: `H (Δ β) = 0`. -/
+/-- *Hodge Laplacians have zero harmonic projection*: $`H (\Delta \beta) = 0`. -/
 @[simp]
 theorem harmonicProjection_hodgeLaplacian (β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     harmonicProjection o hkl hkl' (SmoothForm.hodgeLaplacian o hkl' β) = 0 := by
@@ -298,14 +310,14 @@ theorem harmonicProjection_hodgeLaplacian (β : SmoothForm 𝓘(ℝ, CoordinateS
   rw [SmoothForm.hodgeLaplacian_add_one_add_one o hkl' hkl, map_add,
     harmonicProjection_codifferential, harmonicProjection_mextDerivₗ, add_zero]
 
-/-- The remainder `β - H β` has zero harmonic projection. -/
+/-- The remainder $`\beta - H \beta` has zero harmonic projection. -/
 @[simp]
 theorem harmonicProjection_sub_harmonicProjection
     (β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     harmonicProjection o hkl hkl' (β - harmonicProjection o hkl hkl' β) = 0 := by
   rw [LinearMap.map_sub, harmonicProjection_coe, sub_self]
 
-/-- **A form with zero harmonic projection and zero Hodge Laplacian vanishes**: such a form is
+/-- *A form with zero harmonic projection and zero Hodge Laplacian vanishes*: such a form is
 harmonic, hence equal to its harmonic projection. -/
 theorem eq_zero_of_hodgeLaplacian_eq_zero_of_harmonicProjection_eq_zero
     {β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
@@ -314,10 +326,11 @@ theorem eq_zero_of_hodgeLaplacian_eq_zero_of_harmonicProjection_eq_zero
   rw [← coe_harmonicProjection_of_mem o hkl hkl' ((mem_harmonicForms o hkl' β).2 hΔ), hH,
     Submodule.coe_zero]
 
-/-! ### The remainder `φ - H φ` -/
+/-! ### The remainder $`\varphi - H \varphi` -/
 
-/-- If the `L²` class `u` of `φ` is the sum of an element of a subspace `X` orthogonal to the
-harmonic space and of a harmonic `L²` form, then the class of `φ - H φ` lies in `X`. -/
+/-- If the $`L^2` class $`u` of {lean}`φ` is the sum of an element of a subspace {lean}`X`
+orthogonal to the harmonic space and of a harmonic $`L^2` form, then the class of
+$`\varphi - H \varphi` lies in {lean}`X`. -/
 private theorem toL2Form_sub_harmonicProjection_mem_of_mem_sup
     {X : Submodule ℝ (L2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1))}
     (hX : X ⟂ L2Form.harmonicSpace o hkl) {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
@@ -337,9 +350,9 @@ private theorem toL2Form_sub_harmonicProjection_mem_of_mem_sup
     ← hah, add_sub_cancel_right]
   exact ha
 
-/-- **The remainder `φ - H φ` is a limit of exact plus coexact forms**: the `L²` class of
-`φ - H φ` lies in the sum of the closures of the exterior derivatives and of the codifferentials of
-smooth forms. -/
+/-- *The remainder $`\varphi - H \varphi` is a limit of exact plus coexact forms*: the $`L^2` class
+of $`\varphi - H \varphi` lies in the sum of the closures of the exterior derivatives and of the
+codifferentials of smooth forms. -/
 theorem toL2Form_sub_harmonicProjection_mem_sup
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     toL2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1) (ofCompactSpace 𝓘(ℝ, CoordinateSpace n) M (k + 1)
@@ -357,8 +370,8 @@ theorem toL2Form_sub_harmonicProjection_mem_sup
       L2Form.topologicalClosure_range_sup_harmonicSpace_sup_topologicalClosure_range]
     exact Submodule.mem_top
 
-/-- **The remainder of a closed form is a limit of exact forms**: if `φ` is closed, the `L²` class
-of `φ - H φ` lies in the closure of the exterior derivatives of smooth forms. -/
+/-- *The remainder of a closed form is a limit of exact forms*: if {lean}`φ` is closed, the $`L^2`
+class of $`\varphi - H \varphi` lies in the closure of the exterior derivatives of smooth forms. -/
 theorem toL2Form_sub_harmonicProjection_mem_topologicalClosure_range_mextDerivₗ
     {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     (hφ : mextDerivₗ 𝓘(ℝ, CoordinateSpace n) (k + 1) φ = 0) :
@@ -373,7 +386,7 @@ theorem toL2Form_sub_harmonicProjection_mem_topologicalClosure_range_mextDeriv�
   ext1
   simpa [compactlySupportedForms.coe_mextDerivₗ] using hφ
 
-/-- **The `L²` class of an exact form is orthogonal to the weakly coclosed forms.** -/
+/-- *The $`L^2` class of an exact form is orthogonal to the weakly coclosed forms.* -/
 theorem toL2Form_mem_orthogonal_ker_weakCodifferential_of_mem_exactForms
     {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     (hφ : φ ∈ exactForms 𝓘(ℝ, CoordinateSpace n) M (k + 1)) :

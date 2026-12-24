@@ -8,35 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.Harmonic
 public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.HodgeStar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries and harmonic forms
 
-Let `f : M → N` be an orientation-preserving local Riemannian isometry between oriented
+Let $`f : M \to N` be an orientation-preserving local Riemannian isometry between oriented
 Riemannian manifolds of the same dimension, for instance an orientation-preserving isometry. Then
-`f` commutes with the Hodge Laplacian
-(`TauCeti.IsLocalRiemannianIsometry.hodgeLaplacian_mpullback`), so pulling back along `f` carries
-harmonic forms of `N` to harmonic forms of `M`
-(`TauCeti.IsLocalRiemannianIsometry.mpullback_mem_harmonicForms`).
+$`f` commutes with the Hodge Laplacian
+({name}`TauCeti.IsLocalRiemannianIsometry.hodgeLaplacian_mpullback`), so pulling back along $`f`
+carries harmonic forms of $`N` to harmonic forms of $`M`
+({forward}`TauCeti.IsLocalRiemannianIsometry.mpullback_mem_harmonicForms`).
 
-If moreover `N = M` is compact and boundaryless and `f` acts trivially on de Rham cohomology, for
-instance because it is smoothly homotopic to the identity, then `f` fixes every harmonic form
-(`TauCeti.IsLocalRiemannianIsometry.mpullback_eq_self_of_mem_harmonicForms`): `f^* α` is a harmonic
-form with the same de Rham class as `α`, and a class has only one harmonic representative
-(`TauCeti.harmonicForms.toDeRhamCohomology_injective`). For instance every translation of the flat
-torus is such an isometry, so the harmonic forms of the flat torus are translation-invariant
-(`TauCeti.Geometry.Manifold.DeRham.Harmonic.FlatTorus`).
+If moreover $`N = M` is compact and boundaryless and $`f` acts trivially on de Rham cohomology, for
+instance because it is smoothly homotopic to the identity, then $`f` fixes every harmonic form
+({forward}`TauCeti.IsLocalRiemannianIsometry.mpullback_eq_self_of_mem_harmonicForms`): $`f^* \alpha`
+is a harmonic form with the same de Rham class as $`\alpha`, and a class has only one harmonic
+representative ({name}`TauCeti.harmonicForms.toDeRhamCohomology_injective`). For instance every
+translation of the flat torus is such an isometry, so the harmonic forms of the flat torus are
+translation-invariant ({module -checked}`TauCeti.Geometry.Manifold.DeRham.Harmonic.FlatTorus`).
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.mpullback_mem_harmonicForms`: orientation-preserving local
-  isometries preserve harmonic forms.
-* `TauCeti.IsLocalRiemannianIsometry.mpullback_eq_self_of_mem_harmonicForms`: on a compact
+* {forward}`TauCeti.IsLocalRiemannianIsometry.mpullback_mem_harmonicForms`: orientation-preserving
+  local isometries preserve harmonic forms.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.mpullback_eq_self_of_mem_harmonicForms`: on a compact
   manifold, those acting trivially on de Rham cohomology fix every harmonic form.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), Chapter 6 (the Hodge theorem).
 -/
 
@@ -58,7 +61,7 @@ variable {E H M F H' N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topo
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {m k l : ℕ} {o : Manifold.Orientation I M (Fin m)}
 
-/-- **Orientation-preserving local isometries preserve harmonic forms**: the pullback of a
+/-- *Orientation-preserving local isometries preserve harmonic forms*: the pullback of a
 harmonic form along such a map is harmonic. -/
 theorem mpullback_mem_harmonicForms [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'} [TopologicalSpace N]
@@ -72,10 +75,10 @@ theorem mpullback_mem_harmonicForms [NormedAddCommGroup F] [NormedSpace ℝ F]
   rw [mem_harmonicForms] at hα ⊢
   rw [hf.hodgeLaplacian_mpullback ho, hα, map_zero]
 
-/-- **An isometry acting trivially on de Rham cohomology fixes every harmonic form**: on a compact
-oriented boundaryless Riemannian manifold, if an orientation-preserving local isometry `f` induces
-the identity on `H^k_dR(M)`, for instance because it is smoothly homotopic to the identity, then
-`f^* α = α` for every harmonic `k`-form `α`. -/
+/-- *An isometry acting trivially on de Rham cohomology fixes every harmonic form*: on a compact
+oriented boundaryless Riemannian manifold, if an orientation-preserving local isometry {lean}`f`
+induces the identity on $`H^k_{dR}(M)`, for instance because it is smoothly homotopic to the
+identity, then $`f^* \alpha = \alpha` for every harmonic {lean}`k`-form {lean}`α`. -/
 theorem mpullback_eq_self_of_mem_harmonicForms [BoundarylessManifold I M] [T2Space M]
     [CompactSpace M] {f : M → M} (hf : IsLocalRiemannianIsometry I I f)
     (ho : ∀ x, o.IsOrientationPreservingAt o f x)

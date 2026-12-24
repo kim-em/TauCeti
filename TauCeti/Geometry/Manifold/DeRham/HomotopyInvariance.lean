@@ -9,49 +9,54 @@ public import TauCeti.Geometry.Manifold.DeRham.CompactSupport
 public import Mathlib.Geometry.Manifold.Instances.Real
 import TauCeti.Geometry.Manifold.DeRham.DegreeZero
 import TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of de Rham cohomology
 
 Smoothly homotopic maps induce the same map on de Rham cohomology
-(`TauCeti.deRhamCohomology.map_eq_of_homotopy`). A homotopy from `f` to `g` is a smooth map
-`F : M × [0, 1] → M'` with `F (x, 0) = f x` and `F (x, 1) = g x`, where the cylinder
-`M × [0, 1]` is a manifold over `I.prod (𝓡∂ 1)`. The source `M` may have boundary or corners.
+({forward}`TauCeti.deRhamCohomology.map_eq_of_homotopy`). A homotopy from $`f` to $`g` is a smooth
+map $`F : M \times [0, 1] \to M'` with $`F(x, 0) = f(x)` and $`F(x, 1) = g(x)`, where the cylinder
+$`M \times [0, 1]` is a manifold over `I.prod (𝓡∂ 1)`. The source $`M` may have boundary or corners.
 
-Since `f` and `g` factor through `F` along the slice inclusions `x ↦ (x, 0)` and `x ↦ (x, 1)`,
-functoriality reduces the statement to the cylinder itself: the two slice inclusions induce the
-same map on cohomology (`TauCeti.deRhamCohomology.map_prodMk_left_zero_eq_map_prodMk_left_one`).
-In positive degree this is the cochain-homotopy identity of the homotopy operator: for a closed
-form `φ` on `M × [0, 1]`, `ι₁^* φ - ι₀^* φ = d (h φ)` (`TauCeti.mextDeriv_homotopyOperator`),
-and `h φ` is again smooth. In degree zero a closed form is a locally constant function, which is
-constant along each segment `{x} × [0, 1]`. A constant map pulls forms of positive degree back to
+Since $`f` and $`g` factor through $`F` along the slice inclusions $`x \mapsto (x, 0)` and
+$`x \mapsto (x, 1)`, functoriality reduces the statement to the cylinder itself: the two slice
+inclusions induce the same map on cohomology
+({forward}`TauCeti.deRhamCohomology.map_prodMk_left_zero_eq_map_prodMk_left_one`). In positive
+degree this is the cochain-homotopy identity of the homotopy operator: for a closed form $`\varphi`
+on $`M \times [0, 1]`, $`\iota_1^* \varphi - \iota_0^* \varphi = d(h(\varphi))` ({name}`TauCeti.mextDeriv_homotopyOperator`), and
+$`h \varphi` is again smooth. In degree zero a closed form is a locally constant function, which is
+constant along each segment $`\{x\} \times [0, 1]`. A constant map pulls forms of positive degree back to
 zero, so a smoothly contractible manifold has no cohomology in positive degrees
-(`TauCeti.subsingleton_deRhamCohomology_of_contraction`).
+({forward}`TauCeti.subsingleton_deRhamCohomology_of_contraction`).
 
 On a compact manifold compactly supported and ordinary de Rham cohomology agree
-(`TauCeti.compactlySupportedDeRhamCohomology.toDeRhamCohomology_bijective`), so smoothly homotopic
-maps out of a compact manifold also induce the same map on compactly supported cohomology
-(`TauCeti.compactlySupportedDeRhamCohomology.map_eq_of_homotopy`). This is what makes the mapping
-degree a homotopy invariant.
+({name}`TauCeti.compactlySupportedDeRhamCohomology.toDeRhamCohomology_bijective`), so smoothly
+homotopic maps out of a compact manifold also induce the same map on compactly supported cohomology
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.map_eq_of_homotopy`). This is what makes the
+mapping degree a homotopy invariant.
 
 ## Main declarations
 
-* `TauCeti.deRhamCohomology.map_prodMk_left_zero_eq_map_prodMk_left_one`: the slice inclusions
-  `x ↦ (x, 0)` and `x ↦ (x, 1)` of `M` into `M × [0, 1]` induce the same map on cohomology.
-* `TauCeti.deRhamCohomology.map_eq_of_homotopy`: smoothly homotopic maps induce the same map on
-  de Rham cohomology.
-* `TauCeti.deRhamCohomology.equivOfHomotopy`: a smooth homotopy equivalence induces a linear
-  equivalence on de Rham cohomology.
-* `TauCeti.subsingleton_deRhamCohomology_of_contraction`: a smoothly contractible manifold has no
-  de Rham cohomology in positive degrees.
-* `TauCeti.compactlySupportedDeRhamCohomology.map_eq_of_homotopy`: smoothly homotopic maps out of
-  a compact manifold induce the same map on compactly supported de Rham cohomology.
+* {forward}`TauCeti.deRhamCohomology.map_prodMk_left_zero_eq_map_prodMk_left_one`: the slice
+  inclusions $`x \mapsto (x, 0)` and $`x \mapsto (x, 1)` of $`M` into $`M \times [0, 1]` induce the
+  same map on cohomology.
+* {forward}`TauCeti.deRhamCohomology.map_eq_of_homotopy`: smoothly homotopic maps induce the same
+  map on de Rham cohomology.
+* {forward}`TauCeti.deRhamCohomology.equivOfHomotopy`: a smooth homotopy equivalence induces a
+  linear equivalence on de Rham cohomology.
+* {forward}`TauCeti.subsingleton_deRhamCohomology_of_contraction`: a smoothly contractible manifold
+  has no de Rham cohomology in positive degrees.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.map_eq_of_homotopy`: smoothly homotopic maps
+  out of a compact manifold induce the same map on compactly supported de Rham cohomology.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, section Homotopy
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, section Homotopy
   Invariance.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public section
@@ -77,8 +82,9 @@ section Homotopy
 
 variable [IsManifold I' 2 M']
 
-/-- The slice inclusions `x ↦ (x, 0)` and `x ↦ (x, 1)` of a smooth manifold `M`, possibly with
-boundary or corners, into the cylinder `M × [0, 1]` induce the same map on de Rham cohomology. -/
+/-- The slice inclusions $`x \mapsto (x, 0)` and $`x \mapsto (x, 1)` of a smooth manifold {lean}`M`,
+possibly with boundary or corners, into the cylinder $`M \times [0, 1]` induce the same map on de
+Rham cohomology. -/
 theorem map_prodMk_left_zero_eq_map_prodMk_left_one (k : ℕ) :
     map (I' := I.prod (𝓡∂ 1)) (fun x : M ↦ (x, (0 : Icc (0 : ℝ) 1)))
         (contMDiff_id.prodMk contMDiff_const) k =
@@ -111,9 +117,9 @@ theorem map_prodMk_left_zero_eq_map_prodMk_left_one (k : ℕ) :
       ((mem_closedForms _ φ.val).mp φ.property)]
     simp
 
-/-- **Homotopy invariance of de Rham cohomology.** If `F : M × [0, 1] → M'` is a smooth
-homotopy from `f` to `g`, then `f` and `g` induce the same map on de Rham cohomology. The source
-`M` may have boundary or corners. -/
+/-- *Homotopy invariance of de Rham cohomology.* If $`F : M \times [0, 1] \to M'` is a smooth
+homotopy from {lean}`f` to {lean}`g`, then {lean}`f` and {lean}`g` induce the same map on de Rham
+cohomology. The source {lean}`M` may have boundary or corners. -/
 theorem map_eq_of_homotopy {f g : M → M'} (hf : ContMDiff I I' ∞ f) (hg : ContMDiff I I' ∞ g)
     {F : M × Icc (0 : ℝ) 1 → M'} (hF : ContMDiff (I.prod (𝓡∂ 1)) I' ∞ F)
     (h₀ : ∀ x, F (x, 0) = f x) (h₁ : ∀ x, F (x, 1) = g x) (k : ℕ) :
@@ -135,11 +141,11 @@ variable [IsManifold I' ∞ M'] {f : M → M'} {g : M' → M} (hf : ContMDiff I 
   (hG₀ : ∀ y, G (y, 0) = f (g y)) (hG₁ : ∀ y, G (y, 1) = y)
 
 include hF hF₀ hF₁ hG hG₀ hG₁ in
-/-- **Smooth homotopy equivalences induce isomorphisms on de Rham cohomology.** Let
-`f : M → M'` and `g : M' → M` be smooth maps such that `F` is a smooth homotopy from `g ∘ f` to
-the identity of `M` and `G` is a smooth homotopy from `f ∘ g` to the identity of `M'`. Then
-pullback along `f` is a linear equivalence `H^k(M') ≃ H^k(M)`, with inverse pullback along `g`.
-Either manifold may have boundary or corners. -/
+/-- *Smooth homotopy equivalences induce isomorphisms on de Rham cohomology.* Let $`f : M \to M'`
+and $`g : M' \to M` be smooth maps such that {lean}`F` is a smooth homotopy from $`g \circ f` to the
+identity of {lean}`M` and {lean}`G` is a smooth homotopy from $`f \circ g` to the identity of
+{lean}`M'`. Then pullback along {lean}`f` is a linear equivalence $`H^k(M') \simeq H^k(M)`, with
+inverse pullback along {lean}`g`. Either manifold may have boundary or corners. -/
 def equivOfHomotopy (k : ℕ) : deRhamCohomology I' M' k ≃ₗ[ℝ] deRhamCohomology I M k :=
   LinearEquiv.ofLinearMap (map f hf k) (map g hg k)
     (by rw [← map_comp, map_eq_of_homotopy (hg.comp hf) contMDiff_id hF hF₀ hF₁, map_id])
@@ -159,9 +165,10 @@ end HomotopyEquivalence
 
 end deRhamCohomology
 
-/-- **De Rham cohomology of a smoothly contractible manifold vanishes in positive degrees.** If
-`F : M × [0, 1] → M` is a smooth homotopy from the identity of `M` to the constant map at `c`,
-then `H^k(M) = 0` for `k ≠ 0`. The manifold `M` may have boundary or corners. -/
+/-- *De Rham cohomology of a smoothly contractible manifold vanishes in positive degrees.* If
+$`F : M \times [0, 1] \to M` is a smooth homotopy from the identity of {lean}`M` to the constant map
+at {lean}`c`, then $`H^k(M) = 0` for $`k \ne 0`. The manifold {lean}`M` may have boundary or
+corners. -/
 theorem subsingleton_deRhamCohomology_of_contraction {F : M × Icc (0 : ℝ) 1 → M}
     (hF : ContMDiff (I.prod (𝓡∂ 1)) I ∞ F) {c : M} (hF₀ : ∀ x, F (x, 0) = x)
     (hF₁ : ∀ x, F (x, 1) = c) {k : ℕ} (hk : k ≠ 0) :
@@ -174,10 +181,10 @@ namespace compactlySupportedDeRhamCohomology
 
 variable [IsManifold I' 2 M'] [CompactSpace M]
 
-/-- **Homotopy invariance of compactly supported de Rham cohomology** for a compact source. If
-`F : M × [0, 1] → M'` is a smooth homotopy from `f` to `g`, and `M` is compact, then the proper maps
-`f` and `g` induce the same map on compactly supported de Rham cohomology. The source `M` may have
-boundary or corners. -/
+/-- *Homotopy invariance of compactly supported de Rham cohomology* for a compact source. If
+$`F : M \times [0, 1] \to M'` is a smooth homotopy from {lean}`f` to {lean}`g`, and {lean}`M` is
+compact, then the proper maps {lean}`f` and {lean}`g` induce the same map on compactly supported de
+Rham cohomology. The source {lean}`M` may have boundary or corners. -/
 theorem map_eq_of_homotopy {f g : M → M'} (hf : ContMDiff I I' ∞ f) (hg : ContMDiff I I' ∞ g)
     (hfp : IsProperMap f) (hgp : IsProperMap g) {F : M × Icc (0 : ℝ) 1 → M'}
     (hF : ContMDiff (I.prod (𝓡∂ 1)) I' ∞ F) (h₀ : ∀ x, F (x, 0) = f x)

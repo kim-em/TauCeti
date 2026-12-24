@@ -9,23 +9,24 @@ public import TauCeti.Geometry.Manifold.DeRham.Integration.Localization
 import TauCeti.Geometry.Manifold.DeRham.Integration.Surjective
 import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Integration on overlapping coordinate domains and connected covers
 
-Top compactly supported cohomology on a Euclidean coordinate domain is determined by
-integration. Classes of integral one from two overlapping coordinate domains have the
-same image in any larger open set: a normalized bump form in the intersection compares
-them. Connectedness then identifies all the local generators, and a finite decomposition
-of a compactly supported class proves injectivity of integration.
-The global integration isomorphism is provided in
-`TauCeti.Geometry.Manifold.DeRham.Integration.Bijective`. No positive-dimensional assumption is
-needed here.
+Top compactly supported cohomology on a Euclidean coordinate domain is determined by integration.
+Classes of integral one from two overlapping coordinate domains have the same image in any larger
+open set: a normalized bump form in the intersection compares them. Connectedness then identifies
+all the local generators, and a finite decomposition of a compactly supported class proves
+injectivity of integration. The global integration isomorphism is provided in
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.Integration.Bijective`. No positive-dimensional
+assumption is needed here.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 17,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 17,
   the integration theorem for compactly supported top-degree cohomology.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public noncomputable section
@@ -103,7 +104,7 @@ private theorem extendByZero_normalized_eq_of_cover
       (hg ⟨Φ j 0, hU j (Φ j 0).property⟩ j (Φ j 0).property))
 
 /-- Integration is injective on a preconnected open set covered by open sets diffeomorphic to
-the model vector space `E`. The cover may be infinite, and its intersections need not be
+the model vector space {lean}`E`. The cover may be infinite, and its intersections need not be
 connected. -/
 theorem injective_integral_of_cover
     (o : Manifold.Orientation I M (Fin n)) {W : Opens M}

@@ -9,39 +9,45 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Leray
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Trivialization
 public import TauCeti.Topology.Sheaves.Cohomology.Restriction
 import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate discs on which a line bundle is trivial are acyclic
 
-Let `L` be a holomorphic line bundle, with any normed rank-one model `F`, on a Riemann surface `X`.
-On a coordinate disc `e.source ∩ e ⁻¹' D`, for a disc `D ⊆ e.target`, contained in the base set
-of a holomorphic trivialization of `L`, the sheaf `𝒪(L)` of holomorphic sections is isomorphic to
-the holomorphic structure sheaf `𝒪` (`Bundle.Trivialization.holomorphicSectionSheafIso`). Sheaf
+Let $`L` be a holomorphic line bundle, with any normed rank-one model $`F`, on a Riemann surface
+$`X`. On a coordinate disc $`\operatorname{source}(e) \cap e^{-1}(D)`, for a disc
+$`D \subseteq \operatorname{target}(e)`, contained in the base set of a holomorphic trivialization
+of $`L`, the sheaf $`\mathcal{O}(L)` of holomorphic sections is isomorphic to the holomorphic
+structure sheaf $`\mathcal{O}` ({name}`Bundle.Trivialization.holomorphicSectionSheafIso`). Sheaf
 cohomology of an open only depends on the restriction of the sheaf to it, so such a disc has
-vanishing `H¹` for `𝒪(L)`, as it has for `𝒪`
-(`TauCeti.subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball`).
+vanishing $`H^1` for $`\mathcal{O}(L)`, as it has for $`\mathcal{O}`
+({name}`TauCeti.subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball`).
 
-Every point has a trivializing neighbourhood and a basis of coordinate discs, so these acyclic
-discs form a neighbourhood basis of every point. On a compact Riemann surface every open cover is
-therefore refined by a finite cover by opens `U i` with `H¹(U i, 𝒪(L)) = 0`, and the degree one
-Leray theorem (`CategoryTheory.Sheaf.isIso_toCechCohomology_one_of_subsingleton_H'`) shows that
-every such finite cover computes the degree one Čech cohomology of `𝒪(L)`.
+Every point has a trivializing neighbourhood and a basis of coordinate discs, so these acyclic discs
+form a neighbourhood basis of every point. On a compact Riemann surface every open cover is
+therefore refined by a finite cover by opens $`U(i)` with $`H^1(U i, \mathcal{O}(L)) = 0`, and the
+degree one Leray theorem
+({name}`CategoryTheory.Sheaf.isIso_toCechCohomology_one_of_subsingleton_H'`) shows that every such
+finite cover computes the degree one Čech cohomology of $`\mathcal{O}(L)`.
 
 ## Main results
 
-* `Bundle.Trivialization.subsingleton_H'_one_holomorphicSectionSheaf_chart_eball`: a coordinate
-  disc inside the base set of a holomorphic trivialization of a line bundle has vanishing `H¹`
-  for its sheaf of holomorphic sections.
-* `TauCeti.RiemannSurface.exists_mem_subset_subsingleton_H'_one_holomorphicSectionSheaf`: such
-  acyclic opens form a neighbourhood basis of every point.
-* `TauCeti.RiemannSurface.exists_finite_cover_subsingleton_H'_one_holomorphicSectionSheaf`: on a
-  compact Riemann surface, every open cover has a finite refinement by such acyclic opens.
-* `TauCeti.RiemannSurface.isIso_toCechCohomology_one_holomorphicSectionSheaf`: every finite cover
-  by opens with vanishing `H¹` for `𝒪(L)` computes the degree one Čech cohomology of `𝒪(L)`.
+* {forward}`Bundle.Trivialization.subsingleton_H'_one_holomorphicSectionSheaf_chart_eball`: a
+  coordinate disc inside the base set of a holomorphic trivialization of a line bundle has vanishing
+  $`H^1` for its sheaf of holomorphic sections.
+* {forward}`TauCeti.RiemannSurface.exists_mem_subset_subsingleton_H'_one_holomorphicSectionSheaf`:
+  such acyclic opens form a neighbourhood basis of every point.
+* {forward}`TauCeti.RiemannSurface.exists_finite_cover_subsingleton_H'_one_holomorphicSectionSheaf`:
+  on a compact Riemann surface, every open cover has a finite refinement by such acyclic opens.
+* {forward}`TauCeti.RiemannSurface.isIso_toCechCohomology_one_holomorphicSectionSheaf`: every finite
+  cover by opens with vanishing $`H^1` for $`\mathcal{O}(L)` computes the degree one Čech cohomology
+  of $`\mathcal{O}(L)`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §12 (Leray's theorem) and §29.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §12 (Leray's theorem) and §29.
 -/
 
 public noncomputable section
@@ -59,9 +65,10 @@ namespace Bundle.Trivialization
 
 open TauCeti
 
-/-- **Frame discs are acyclic.** On a Riemann surface, a coordinate disc `e.source ∩ e ⁻¹' D`,
-for a disc `D ⊆ e.target`, contained in the base set of a holomorphic trivialization `τ` of a line
-bundle has vanishing `H¹` for the sheaf of holomorphic sections of the bundle. -/
+/-- *Frame discs are acyclic.* On a Riemann surface, a coordinate disc
+$`\operatorname{source}(e) \cap e^{-1}(D)`, for a disc $`D \subseteq \operatorname{target}(e)`,
+contained in the base set of a holomorphic trivialization {lean}`τ` of a line bundle has vanishing
+$`H^1` for the sheaf of holomorphic sections of the bundle. -/
 theorem subsingleton_H'_one_holomorphicSectionSheaf_chart_eball
     (τ : Trivialization F (π F V)) [τ.IsLinear ℂ] (q : F ≃L[ℂ] ℂ)
     (hτa : τ.toOpenPartialHomeomorph ∈
@@ -87,8 +94,8 @@ end Bundle.Trivialization
 
 namespace TauCeti.RiemannSurface
 
-/-- **Acyclic neighbourhoods for a line bundle.** Every neighbourhood of a point of a Riemann
-surface contains an open neighbourhood with vanishing `H¹` for the sheaf of holomorphic sections
+/-- *Acyclic neighbourhoods for a line bundle.* Every neighbourhood of a point of a Riemann
+surface contains an open neighbourhood with vanishing $`H^1` for the sheaf of holomorphic sections
 of a holomorphic line bundle, namely a coordinate disc on which the bundle is trivial. -/
 theorem exists_mem_subset_subsingleton_H'_one_holomorphicSectionSheaf
     (hF : Module.finrank ℂ F = 1) (x : X) {N : Set X} (hN : N ∈ 𝓝 x) :
@@ -117,8 +124,8 @@ theorem exists_mem_subset_subsingleton_H'_one_holomorphicSectionSheaf
       (Trivialization.mem_maximalAtlas_of_memTrivializationAtlas 𝓘(ℂ) ω τ)
       (IsManifold.chart_mem_maximalAtlas x) hRe fun y hy ↦ (hW hy).2⟩
 
-/-- **Finite acyclic covers for a line bundle.** On a compact Riemann surface, every open cover is
-refined by a finite open cover whose members have vanishing `H¹` for the sheaf of holomorphic
+/-- *Finite acyclic covers for a line bundle.* On a compact Riemann surface, every open cover is
+refined by a finite open cover whose members have vanishing $`H^1` for the sheaf of holomorphic
 sections of a holomorphic line bundle. -/
 theorem exists_finite_cover_subsingleton_H'_one_holomorphicSectionSheaf [CompactSpace X]
     (hF : Module.finrank ℂ F = 1) {κ : Type*} (W : κ → Opens (TopCat.of X)) (hW : IsOpenCover W) :
@@ -135,9 +142,9 @@ theorem exists_finite_cover_subsingleton_H'_one_holomorphicSectionSheaf [Compact
   exact ⟨s, inferInstance, fun i ↦ U i.val, hs.iSup_eq_top, fun i ↦ ⟨k i.val, hUW i.val⟩,
     fun i ↦ hU i.val⟩
 
-/-- **Finite acyclic covers compute `H¹(X, 𝒪(L))`.** On a compact Riemann surface, a finite open
-cover whose members have vanishing `H¹` for the sheaf of holomorphic sections of a holomorphic line
-bundle computes its degree one Čech cohomology. -/
+/-- *Finite acyclic covers compute $`H^1(X, \mathcal{O}(L))`.* On a compact Riemann surface, a
+finite open cover whose members have vanishing $`H^1` for the sheaf of holomorphic sections of a
+holomorphic line bundle computes its degree one Čech cohomology. -/
 theorem isIso_toCechCohomology_one_holomorphicSectionSheaf [CompactSpace X]
     (hF : Module.finrank ℂ F = 1)
     {ι : Type} [Finite ι] (U : ι → Opens (TopCat.of X)) (hU : ⨆ i, U i = ⊤)

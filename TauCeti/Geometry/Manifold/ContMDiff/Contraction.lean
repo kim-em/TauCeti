@@ -10,26 +10,30 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth contractions of star-convex chart domains
 
-An open subset `U` of an extended chart source `(extChartAt I x).source` in a `C^n` manifold
-modelled on a real model with corners `I` whose image under `extChartAt I x` is star-convex with
-respect to `extChartAt I x c` admits a global `C^n` contraction `F : ℝ × U → U` with
-`F (0, z) = z` and `F (1, z) = c`
-(`TauCeti.exists_contMDiff_contraction_of_starConvex_image_extChartAt`).
+An open subset $`U` of an extended chart source $`\operatorname{extChartAt}(I, x).\mathrm{source}`
+in a $`C^n` manifold modelled on a real model with corners $`I` whose image under
+$`\operatorname{extChartAt}(I, x)` is star-convex with respect to
+$`\operatorname{extChartAt}(I, x, c)` admits a global $`C^n` contraction
+$`F : \mathbb{R} \times U \to U` with $`F(0, z) = z` and $`F(1, z) = c`
+({forward}`TauCeti.exists_contMDiff_contraction_of_starConvex_image_extChartAt`).
 
-The contraction is defined on all of `ℝ × U` by reparametrizing straight-line interpolation in
-chart coordinates via `Real.smoothTransition`, so that the time parameter remains in `[0, 1]` and
-the chart coordinates stay inside the star-convex image of `U`.
+The contraction is defined on all of $`\mathbb{R} \times U` by reparametrizing straight-line
+interpolation in chart coordinates via {name}`Real.smoothTransition`, so that the time parameter
+remains in $`[0, 1]` and the chart coordinates stay inside the star-convex image of $`U`.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_contraction_of_starConvex_image_extChartAt`: an open subset of an
-  extended chart source with star-convex chart image admits a `C^n` contraction.
-* `TauCeti.exists_contMDiff_contraction_of_starConvex`: an open subset of the model space `H`
-  with star-convex image under `I` admits a smooth contraction to `I.symm c` (vacuously when
+* {forward}`TauCeti.exists_contMDiff_contraction_of_starConvex_image_extChartAt`: an open subset of
+  an extended chart source with star-convex chart image admits a $`C^n` contraction.
+* {forward}`TauCeti.exists_contMDiff_contraction_of_starConvex`: an open subset of the model space
+  $`H` with star-convex image under $`I` admits a smooth contraction to $`I^{-1}(c)` (vacuously when
   empty).
 -/
 
@@ -44,11 +48,12 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞}
 
-/-- **Smooth contraction of an open chart domain with star-convex chart image.** Let `U` be an open
-subset of `M` contained in `(extChartAt I x).source` whose image under `extChartAt I x` is
-star-convex with respect to `extChartAt I x c` for `c : U`. Reparametrizing straight-line
-interpolation towards `extChartAt I x c` in chart coordinates by `Real.smoothTransition` produces a
-`C^n` map `F : ℝ × U → U` with `F (0, z) = z` and `F (1, z) = c`. -/
+/-- *Smooth contraction of an open chart domain with star-convex chart image.* Let {lean}`U` be an
+open subset of {lean}`M` contained in {lean}`(extChartAt I x).source` whose image under
+{lean}`extChartAt I x` is star-convex with respect to {lean}`extChartAt I x c` for $`c : U`.
+Reparametrizing straight-line interpolation towards {lean}`extChartAt I x c` in chart coordinates by
+{name}`Real.smoothTransition` produces a $`C^n` map $`F : \mathbb{R} \times U \to U` with
+$`F(0, z) = z` and $`F(1, z) = c`. -/
 theorem exists_contMDiff_contraction_of_starConvex_image_extChartAt [IsManifold I n M]
     {x : M} {U : TopologicalSpace.Opens M} (hU : (U : Set M) ⊆ (extChartAt I x).source) (c : U)
     (hc : StarConvex ℝ (extChartAt I x c) (extChartAt I x '' (U : Set M))) :
@@ -91,13 +96,14 @@ theorem exists_contMDiff_contraction_of_starConvex_image_extChartAt [IsManifold 
     rw [Real.smoothTransition.one, sub_self, zero_smul, add_zero]
     exact (extChartAt I x).left_inv (hU c.property)
 
-/-- **The straight-line contraction of an open set with star-convex image in the model.** Let `U`
-be an open set of the model space `H` of a model with corners `I` whose image `I '' U` is
-star-convex about `c`. When `U` is nonempty, `(t, x) ↦ I.symm (c + (1 - ψ t) • (I x - c))`, with
-`ψ` the smooth transition function from `0` to `1`, is a smooth map `ℝ × U → U` joining the
-identity to the constant map with value `I.symm c ∈ U`. This is the case `M = H` of
-`exists_contMDiff_contraction_of_starConvex_image_extChartAt`, where the extended chart is `I`;
-when `U` is empty, the universal conditions over `U` hold vacuously. -/
+/-- *The straight-line contraction of an open set with star-convex image in the model.* Let
+{lean}`U` be an open set of the model space {lean}`H` of a model with corners {lean}`I` whose image
+$`I '' U` is star-convex about {lean}`c`. When {lean}`U` is nonempty,
+$`(t, x) \mapsto I^{-1}(c + (1 - \psi(t)) \cdot (I(x) - c))`, with $`\psi` the smooth transition
+function from $`0` to $`1`, is a smooth map $`\mathbb{R} \times U \to U` joining the identity to the
+constant map with value {lean}`I.symm c ∈ U`. This is the case $`M = H` of
+{name}`exists_contMDiff_contraction_of_starConvex_image_extChartAt`, where the extended chart is
+{lean}`I`; when {lean}`U` is empty, the universal conditions over {lean}`U` hold vacuously. -/
 theorem exists_contMDiff_contraction_of_starConvex {U : TopologicalSpace.Opens H} {c : E}
     (hU : StarConvex ℝ c (I '' U)) :
     ∃ F : ℝ × U → U, ContMDiff (𝓘(ℝ).prod I) I ∞ F ∧ (∀ x, F (0, x) = x) ∧

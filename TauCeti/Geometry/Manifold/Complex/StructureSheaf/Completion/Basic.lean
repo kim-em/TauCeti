@@ -16,54 +16,61 @@ import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Noetherian
 import TauCeti.RingTheory.AdicCompletion.Flat.Basic
 import TauCeti.Data.Finsupp.Interval
 import TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion of a holomorphic stalk is a formal power series ring
 
-Let `𝒪_x` be the ring of germs at `x` of holomorphic functions on `ℂ^ι`, for a finite type `ι`,
-and let `𝔪` be its maximal ideal, the germs vanishing at `x`. The Taylor series at `x` is a ring
-homomorphism `taylorSeries x : 𝒪_x →+* ℂ⟦z_i⟧`, in the centred coordinates `z i - x i`. It is
-injective by the identity theorem, but not surjective: a formal power series need not converge.
+Let $`\mathcal{O}_x` be the ring of germs at $`x` of holomorphic functions on $`\mathbb{C}^{\iota}`,
+for a finite type $`\iota`, and let $`\mathfrak{m}` be its maximal ideal, the germs vanishing at
+$`x`. The Taylor series at $`x` is a ring homomorphism $`\operatorname{taylorSeries}(x)`, from
+$`\mathcal{O}_x` to $`\mathbb{C}[[z_i]]`, in the centred coordinates $`z_i - x_i`. It is injective
+by the identity theorem, but not surjective: a formal power series need not converge.
 
-Modulo the powers of `𝔪`, the Taylor series is an isomorphism. A germ lies in `𝔪 ^ n` exactly when
-its Taylor coefficients of total degree below `n` vanish, and every polynomial of degree below `n`
-is a Taylor polynomial. Hence the `𝔪`-adic completion of `𝒪_x` is the formal power series ring
-`ℂ⟦z_i⟧`, compatibly with the Taylor series. This is the analytic half of the comparison of the
-completed local rings of a complex algebraic variety and of its analytification.
+Modulo the powers of $`\mathfrak{m}`, the Taylor series is an isomorphism. A germ lies in
+$`\mathfrak{m}^n` exactly when its Taylor coefficients of total degree below $`n` vanish, and every
+polynomial of degree below $`n` is a Taylor polynomial. Hence the $`\mathfrak{m}`-adic completion of
+$`\mathcal{O}_x` is the formal power series ring $`\mathbb{C}[[z_i]]`, compatibly with the Taylor
+series. This is the analytic half of the comparison of the completed local rings of a complex
+algebraic variety and of its analytification.
 
-The analytic input is that the centred coordinate germs generate `𝔪`, by Hadamard's lemma
-(`OpenPartialHomeomorph.ker_eval_eq_span_holomorphicLinearCoordinateGerm`), together with the
-multiplicativity of Taylor coefficients (`AnalyticAt.mvTaylorCoeff_mul`). The rest is the
-algebraic comparison `TauCeti.adicCompletionEquivMvPowerSeries`.
+The analytic input is that the centred coordinate germs generate $`\mathfrak{m}`, by Hadamard's
+lemma ({name}`OpenPartialHomeomorph.ker_eval_eq_span_holomorphicLinearCoordinateGerm`), together
+with the multiplicativity of Taylor coefficients ({name}`AnalyticAt.mvTaylorCoeff_mul`). The rest is
+the algebraic comparison {name}`TauCeti.adicCompletionEquivMvPowerSeries`.
 
 ## Main definitions and results
 
-* `TauCeti.holomorphicStructureSheaf.taylorSeries`: the Taylor series of holomorphic germs, with
-  coefficients `TauCeti.holomorphicStructureSheaf.coeff_taylorSeries` and constant term the value
-  at `x` (`TauCeti.holomorphicStructureSheaf.constantCoeff_taylorSeries`). It sends constant germs
-  to constants (`TauCeti.holomorphicStructureSheaf.taylorSeries_germ_algebraMap`) and the centred
+* {forward}`TauCeti.holomorphicStructureSheaf.taylorSeries`: the Taylor series of holomorphic germs,
+  with coefficients {forward}`TauCeti.holomorphicStructureSheaf.coeff_taylorSeries` and constant
+  term the value at $`x` ({forward}`TauCeti.holomorphicStructureSheaf.constantCoeff_taylorSeries`).
+  It sends constant germs to constants
+  ({forward}`TauCeti.holomorphicStructureSheaf.taylorSeries_germ_algebraMap`) and the centred
   coordinate germs to the variables
-  (`TauCeti.holomorphicStructureSheaf.taylorSeries_holomorphicLinearCoordinateGerm_basisFun`).
-* `TauCeti.holomorphicStructureSheaf.span_range_holomorphicLinearCoordinateGerm_basisFun`: the
-  centred coordinate germs generate the maximal ideal of the stalk.
-* `TauCeti.holomorphicStructureSheaf.taylorSeries_injective`: a germ is determined by its
+  ({forward}`TauCeti.holomorphicStructureSheaf.taylorSeries_holomorphicLinearCoordinateGerm_basisFun`).
+* {forward}`TauCeti.holomorphicStructureSheaf.span_range_holomorphicLinearCoordinateGerm_basisFun`:
+  the centred coordinate germs generate the maximal ideal of the stalk.
+* {forward}`TauCeti.holomorphicStructureSheaf.taylorSeries_injective`: a germ is determined by its
   Taylor series.
-* `TauCeti.holomorphicStructureSheaf.comap_taylorSeries_maximalIdeal_pow`: the germs whose Taylor
-  series has order at least `n` are those of `𝔪 ^ n`; in terms of a representative,
-  `TauCeti.holomorphicStructureSheaf.mem_maximalIdeal_pow_iff_mvTaylorCoeff_eq_zero`.
-* `TauCeti.holomorphicStructureSheaf.adicCompletionEquiv`: the `𝔪`-adic completion of `𝒪_x` is
-  `ℂ⟦z_i⟧`, extending the Taylor series
-  (`TauCeti.holomorphicStructureSheaf.adicCompletionEquiv_of`) and inducing it modulo every power
-  of `𝔪` (`TauCeti.holomorphicStructureSheaf.mk_adicCompletionEquiv`).
-* `TauCeti.holomorphicStructureSheaf.taylorSeries_faithfullyFlat`: Taylor expansion is faithfully
-  flat; it extends the maximal ideal onto the formal variable ideal
-  (`TauCeti.holomorphicStructureSheaf.map_taylorSeries_maximalIdeal`).
+* {forward}`TauCeti.holomorphicStructureSheaf.comap_taylorSeries_maximalIdeal_pow`: the germs whose
+  Taylor series has order at least $`n` are those of $`\mathfrak{m}^n`; in terms of a
+  representative,
+  {forward}`TauCeti.holomorphicStructureSheaf.mem_maximalIdeal_pow_iff_mvTaylorCoeff_eq_zero`.
+* {forward}`TauCeti.holomorphicStructureSheaf.adicCompletionEquiv`: the $`\mathfrak{m}`-adic
+  completion of $`\mathcal{O}_x` is $`\mathbb{C}[[z_i]]`, extending the Taylor series
+  ({forward}`TauCeti.holomorphicStructureSheaf.adicCompletionEquiv_of`) and inducing it modulo every
+  power of $`\mathfrak{m}` ({forward}`TauCeti.holomorphicStructureSheaf.mk_adicCompletionEquiv`).
+* {forward}`TauCeti.holomorphicStructureSheaf.taylorSeries_faithfullyFlat`: Taylor expansion is
+  faithfully flat; it extends the maximal ideal onto the formal variable ideal
+  ({forward}`TauCeti.holomorphicStructureSheaf.map_taylorSeries_maximalIdeal`).
 
 ## References
 
-* A. Grothendieck et al., *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII,
+* A. Grothendieck et al., _Revêtements étales et groupe fondamental_ (SGA 1), Exposé XII,
   Théorème et définition 1.1 and its proof.
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II.
 -/
 
 public noncomputable section
@@ -75,8 +82,8 @@ namespace TauCeti.holomorphicStructureSheaf
 
 variable {ι : Type} [Fintype ι] (x : ι → ℂ)
 
-/-- The power series whose coefficients are the Taylor coefficients at `x` of any representative of
-a germ of functions. -/
+/-- The power series whose coefficients are the Taylor coefficients at {lean}`x` of any
+representative of a germ of functions. -/
 private def germTaylorSeries (g : Germ (𝓝 x) ℂ) : MvPowerSeries ι ℂ :=
   fun α ↦ g.liftOn (fun φ ↦ mvTaylorCoeff φ x α) fun _ _ h ↦ h.mvTaylorCoeff_eq α
 
@@ -84,9 +91,10 @@ private theorem coeff_germTaylorSeries (φ : (ι → ℂ) → ℂ) (α : ι →�
     coeff α (germTaylorSeries x (φ : Germ (𝓝 x) ℂ)) = mvTaylorCoeff φ x α :=
   coeff_apply _ _
 
-/-- The **Taylor series** at `x` of a holomorphic germ at `x` on `ℂ^ι`: the formal power series in
-the centred coordinates `z i - x i` whose coefficients are the multi-index Taylor coefficients at
-`x` of any representative (`coeff_taylorSeries`). -/
+/-- The *Taylor series* at {lean}`x` of a holomorphic germ at {lean}`x` on $`\mathbb{C}^{\iota}`:
+the formal power series in the centred coordinates $`z_i - x_i` whose coefficients are the
+multi-index Taylor coefficients at {lean}`x` of any representative ({forward}`coeff_taylorSeries`).
+-/
 def taylorSeries :
     (holomorphicStructureSheaf 𝓘(ℂ, ι → ℂ) (ι → ℂ)).presheaf.stalk x →+* MvPowerSeries ι ℂ where
   toFun s := germTaylorSeries x (toFilterGerm 𝓘(ℂ, ι → ℂ) (ι → ℂ) x (𝓝 x) le_rfl s)
@@ -129,7 +137,7 @@ theorem coeff_taylorSeries {s : (holomorphicStructureSheaf 𝓘(ℂ, ι → ℂ)
     coeff α (taylorSeries x s) = mvTaylorCoeff φ x α := by
   rw [taylorSeries_apply, h, coeff_germTaylorSeries]
 
-/-- The constant term of the Taylor series of a holomorphic germ is its value at `x`. -/
+/-- The constant term of the Taylor series of a holomorphic germ is its value at {lean}`x`. -/
 @[simp]
 theorem constantCoeff_taylorSeries
     (s : (holomorphicStructureSheaf 𝓘(ℂ, ι → ℂ) (ι → ℂ)).presheaf.stalk x) :
@@ -146,7 +154,7 @@ theorem coeff_taylorSeries_germOfContMDiff (φ : (ι → ℂ) → ℂ)
     coeff α (taylorSeries x (germOfContMDiff φ hφ x)) = mvTaylorCoeff φ x α :=
   coeff_taylorSeries (toFilterGerm_germOfContMDiff φ hφ le_rfl) α
 
-/-- **Identity theorem**: a holomorphic germ is determined by its Taylor series. -/
+/-- *Identity theorem*: a holomorphic germ is determined by its Taylor series. -/
 theorem taylorSeries_injective : Function.Injective (taylorSeries x) := by
   intro s t hst
   obtain ⟨φ, hφ, hs⟩ := exists_analyticAt_toFilterGerm_eq x s
@@ -173,7 +181,9 @@ theorem taylorSeries_germ_algebraMap (r : ℂ) :
       (algebraMap ℂ _ r)) = C r :=
   RingHom.congr_fun (taylorSeries_comp_algebraMap x) r
 
-/-- The Taylor series of the centred coordinate germ `y ↦ y i - x i` is the variable `X i`. -/
+/-- The Taylor series of the centred coordinate germ $`y \mapsto y i - x i` is the variable
+{lean}`(X i : MvPowerSeries ι ℂ)`.
+-/
 @[simp]
 theorem taylorSeries_holomorphicLinearCoordinateGerm_basisFun (i : ι) :
     taylorSeries x ((OpenPartialHomeomorph.refl (ι → ℂ)).holomorphicLinearCoordinateGerm
@@ -192,7 +202,8 @@ theorem taylorSeries_holomorphicLinearCoordinateGerm_basisFun (i : ι) :
   rw [← h, mvTaylorCoeff_prod_sub_pow, coeff_X, ← Finsupp.coe_single]
   simp only [DFunLike.coe_fn_eq]
 
-/-- The centred coordinate germs `y ↦ y i - x i` generate the maximal ideal of the stalk at `x`. -/
+/-- The centred coordinate germs $`y \mapsto y i - x i` generate the maximal ideal of the stalk at
+{lean}`x`. -/
 theorem span_range_holomorphicLinearCoordinateGerm_basisFun :
     Ideal.span (Set.range fun i ↦
       (OpenPartialHomeomorph.refl (ι → ℂ)).holomorphicLinearCoordinateGerm
@@ -214,9 +225,9 @@ private theorem mk_maximalIdeal_comp_algebraMap_surjective :
   rw [maximalIdeal_stalk, RingHom.mem_ker, map_sub,
     eval_eq_of_toFilterGerm_eq (toFilterGerm_algebraMap_stalk le_rfl _), sub_self]
 
-/-- **Taylor series and powers of the maximal ideal.** A holomorphic germ at `x` lies in the
-`n`-th power of the maximal ideal exactly when its Taylor series lies in the `n`-th power of the
-maximal ideal of `ℂ⟦z_i⟧`, that is, has order at least `n`. -/
+/-- *Taylor series and powers of the maximal ideal.* A holomorphic germ at {lean}`x` lies in the
+{lean}`n`-th power of the maximal ideal exactly when its Taylor series lies in the {lean}`n`-th
+power of the maximal ideal of $`\mathbb{C}[[z_i]]`, that is, has order at least {lean}`n`. -/
 theorem comap_taylorSeries_maximalIdeal_pow (n : ℕ) :
     (IsLocalRing.maximalIdeal (MvPowerSeries ι ℂ) ^ n).comap (taylorSeries x) =
       IsLocalRing.maximalIdeal
@@ -228,8 +239,9 @@ theorem comap_taylorSeries_maximalIdeal_pow (n : ℕ) :
     (mk_maximalIdeal_comp_algebraMap_surjective x) n
 
 variable {x} in
-/-- A holomorphic germ at `x` lies in the `n`-th power of the maximal ideal exactly when the Taylor
-coefficients at `x` of total degree below `n` of any representative vanish. -/
+/-- A holomorphic germ at {lean}`x` lies in the {lean}`n`-th power of the maximal ideal exactly when
+the Taylor coefficients at {lean}`x` of total degree below {lean}`n` of any representative vanish.
+-/
 theorem mem_maximalIdeal_pow_iff_mvTaylorCoeff_eq_zero
     {s : (holomorphicStructureSheaf 𝓘(ℂ, ι → ℂ) (ι → ℂ)).presheaf.stalk x}
     {φ : (ι → ℂ) → ℂ}
@@ -245,9 +257,9 @@ theorem mem_maximalIdeal_pow_iff_mvTaylorCoeff_eq_zero
   · rw [coeff_taylorSeries h]
     exact h' d (by simpa [Finsupp.degree_eq_sum] using hd)
 
-/-- **The completed holomorphic stalk.** The completion of the ring of holomorphic germs at `x`
-on `ℂ^ι` at its maximal ideal is the formal power series ring `ℂ⟦z_i⟧`, compatibly with the Taylor
-series (`adicCompletionEquiv_of`). -/
+/-- *The completed holomorphic stalk.* The completion of the ring of holomorphic germs at {lean}`x`
+on $`\mathbb{C}^{\iota}` at its maximal ideal is the formal power series ring $`\mathbb{C}[[z_i]]`,
+compatibly with the Taylor series ({forward}`adicCompletionEquiv_of`). -/
 def adicCompletionEquiv :
     AdicCompletion
       (IsLocalRing.maximalIdeal ((holomorphicStructureSheaf 𝓘(ℂ, ι → ℂ) (ι → ℂ)).presheaf.stalk x))
@@ -257,15 +269,15 @@ def adicCompletionEquiv :
     (span_range_holomorphicLinearCoordinateGerm_basisFun x)
     (mk_maximalIdeal_comp_algebraMap_surjective x)
 
-/-- The completion isomorphism `adicCompletionEquiv` extends the Taylor series. -/
+/-- The completion isomorphism {name}`adicCompletionEquiv` extends the Taylor series. -/
 @[simp]
 theorem adicCompletionEquiv_of
     (s : (holomorphicStructureSheaf 𝓘(ℂ, ι → ℂ) (ι → ℂ)).presheaf.stalk x) :
     adicCompletionEquiv x (AdicCompletion.of _ _ s) = taylorSeries x s :=
   adicCompletionEquivMvPowerSeries_of _ _ _ _ s
 
-/-- Modulo the `n`-th power of the maximal ideal, the completion isomorphism `adicCompletionEquiv`
-is the isomorphism of quotients induced by the Taylor series. -/
+/-- Modulo the {lean}`n`-th power of the maximal ideal, the completion isomorphism
+{name}`adicCompletionEquiv` is the isomorphism of quotients induced by the Taylor series. -/
 @[simp]
 theorem mk_adicCompletionEquiv (n : ℕ)
     (y : AdicCompletion

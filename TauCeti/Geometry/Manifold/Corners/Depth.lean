@@ -11,89 +11,96 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import TauCeti.Analysis.Calculus.TangentCone.Basic
 public import TauCeti.Analysis.Calculus.TangentCone.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The depth of a point of a manifold with corners
 
-A point of the quadrant `[0, ∞)ⁿ` lies on as many boundary faces as it has vanishing
-coordinates; this number is its *depth*. On a manifold with corners the depth of a point is the
+A point of the quadrant $`[0, \infty)^n` lies on as many boundary faces as it has vanishing
+coordinates; this number is its _depth_. On a manifold with corners the depth of a point is the
 depth of its image in a chart, and the point of this file is that it does not depend on the chart.
-The points of depth `0` are the interior points, and those of positive depth are the boundary
+The points of depth $`0` are the interior points, and those of positive depth are the boundary
 points; the points of depth at least two are the corners. For the quadrant model the depth is the
 number of local boundary faces through a point, so it is the multiplicity with which a point of
 the boundary is covered by the faces along which manifolds with corners are cut and glued.
 
-The depth is defined for every real model with corners `I`, without reference to coordinates. The
-*depth* `I.depthAt y` of a point `y` of the model vector space `E` is, when `E` is
-finite-dimensional, the codimension of the largest linear subspace contained in the positive
-tangent cone of `range I` at `y`. If `E` is infinite-dimensional then `finrank ℝ E = 0` and the
-depth is identically `0`, so the results below assume finite dimensionality. For the
-quadrant model `𝓡c n` it is the number of vanishing coordinates of `y`
-(`ModelWithCorners.depthAt_modelWithCornersEuclideanQuadrant`), and for the half-space model
-`𝓡∂ n` it is `1` on the boundary hyperplane and `0` elsewhere
-(`ModelWithCorners.depthAt_modelWithCornersEuclideanHalfSpace`).
+The depth is defined for every real model with corners $`I`, without reference to coordinates. The
+_depth_ $`\operatorname{depthAt}_I(y)` of a point $`y` of the model vector space $`E` is, when $`E`
+is finite-dimensional, the codimension of the largest linear subspace contained in the positive
+tangent cone of $`\operatorname{range}(I)` at $`y`. If $`E` is infinite-dimensional then
+$`\operatorname{finrank}(\mathbb{R}, E) = 0` and the depth is identically $`0`, so the results below
+assume finite dimensionality. For the quadrant model $`\mathcal{R}c\, n` it is the number of
+vanishing coordinates of $`y`
+({forward}`ModelWithCorners.depthAt_modelWithCornersEuclideanQuadrant`), and for the half-space
+model $`\mathcal{R}\partial n` it is $`1` on the boundary hyperplane and $`0` elsewhere
+({forward}`ModelWithCorners.depthAt_modelWithCornersEuclideanHalfSpace`).
 
-The depth `I.depth x` of a point `x` of a manifold is the depth of its image in the preferred
-extended chart. On a `C¹` manifold the image in any chart of the maximal atlas has the same depth
-(`ModelWithCorners.depthAt_extend_eq_depth`). The reason is that the differential of a map carries
-positive tangent cones into positive tangent cones, so an injective differential cannot decrease
-the dimension of the largest linear subspace in the cone
-(`ModelWithCorners.finrank_sub_depthAt_le_of_hasFDerivWithinAt`). Applied to chart transitions in
-both directions this gives chart independence, and applied to a map with injective differential
-it shows that local diffeomorphisms and diffeomorphisms preserve the depth
-(`IsLocalDiffeomorphAt.depth_eq`, `Diffeomorph.depth_eq`).
+The depth $`\operatorname{depth}_I(x)` of a point $`x` of a manifold is the depth of its image in
+the preferred extended chart. On a $`C^1` manifold the image in any chart of the maximal atlas has
+the same depth ({forward}`ModelWithCorners.depthAt_extend_eq_depth`). The reason is that the
+differential of a map carries positive tangent cones into positive tangent cones, so an injective
+differential cannot decrease the dimension of the largest linear subspace in the cone
+({forward}`ModelWithCorners.finrank_sub_depthAt_le_of_hasFDerivWithinAt`). Applied to chart
+transitions in both directions this gives chart independence, and applied to a map with injective
+differential it shows that local diffeomorphisms and diffeomorphisms preserve the depth
+({forward}`IsLocalDiffeomorphAt.depth_eq`, {forward}`Diffeomorph.depth_eq`).
 
-The depth is additive on products (`ModelWithCorners.depthAt_prod`, `ModelWithCorners.depth_prod`):
-the range of a product model is the product of the ranges, both are convex, and the positive tangent
-cone of a product of convex sets is the product of the cones (`Convex.posTangentConeAt_prod`). So a
-product of manifolds with boundary has corners of depth two exactly over pairs of boundary points
-(`ModelWithCorners.depth_prod_eq_two_iff`). For instance, a handle `Dᵏ × Dⁿ⁻ᵏ` has its corners
-along `Sᵏ⁻¹ × Sⁿ⁻ᵏ⁻¹`, and `M × [0, 1]` along `∂M × {0, 1}`.
+The depth is additive on products ({forward}`ModelWithCorners.depthAt_prod`,
+{forward}`ModelWithCorners.depth_prod`): the range of a product model is the product of the ranges,
+both are convex, and the positive tangent cone of a product of convex sets is the product of the
+cones ({name}`Convex.posTangentConeAt_prod`). So a product of manifolds with boundary has corners of
+depth two exactly over pairs of boundary points ({forward}`ModelWithCorners.depth_prod_eq_two_iff`).
+For instance, a handle $`D^k \times D^{n-k}` has its corners along $`S^{k-1} \times S^{n-k-1}`, and
+$`M \times [0, 1]` along $`\partial M \times \{0, 1\}`.
 
 ## Main definitions
 
-* `ModelWithCorners.depthAt`: the depth of a point of the model vector space.
-* `ModelWithCorners.depth`: the depth of a point of a manifold, read in its preferred chart.
+* {forward}`ModelWithCorners.depthAt`: the depth of a point of the model vector space.
+* {forward}`ModelWithCorners.depth`: the depth of a point of a manifold, read in its preferred
+  chart.
 
 ## Main results
 
-* `ModelWithCorners.depthAt_eq_iff`: the depth is the codimension of the largest linear subspace
-  in the positive tangent cone.
-* `ModelWithCorners.depthAt_eq_zero_iff`, `ModelWithCorners.depth_eq_zero_iff`: depth zero means
-  interior point.
-* `ModelWithCorners.depthAt_eq_natCard_of_range_eq`: for a model whose range is cut out by the
-  nonnegativity of some coordinates, the depth counts the vanishing ones among them.
-* `ModelWithCorners.depthAt_extend_eq_depth`: the depth does not depend on the chart.
-* `ModelWithCorners.depth_modelWithCornersEuclideanQuadrant`: on a manifold modelled on the
+* {forward}`ModelWithCorners.depthAt_eq_iff`: the depth is the codimension of the largest linear
+  subspace in the positive tangent cone.
+* {forward}`ModelWithCorners.depthAt_eq_zero_iff`, {forward}`ModelWithCorners.depth_eq_zero_iff`:
+  depth zero means interior point.
+* {forward}`ModelWithCorners.depthAt_eq_natCard_of_range_eq`: for a model whose range is cut out by
+  the nonnegativity of some coordinates, the depth counts the vanishing ones among them.
+* {forward}`ModelWithCorners.depthAt_extend_eq_depth`: the depth does not depend on the chart.
+* {forward}`ModelWithCorners.depth_modelWithCornersEuclideanQuadrant`: on a manifold modelled on the
   quadrant, the depth of a point counts the vanishing coordinates of its image in any chart.
-* `ModelWithCorners.depth_eq_card_filter_chartAt`: the same count in a preferred chart, as the
-  cardinality of a finset.
-* `MDifferentiableAt.finrank_sub_depth_le`: a map with injective differential does not decrease
-  the dimension of the largest linear subspace in the cone.
-* `IsLocalDiffeomorphAt.depth_eq`, `Diffeomorph.depth_eq`: (local) diffeomorphisms preserve the
-  depth.
-* `ModelWithCorners.depthAt_prod`, `ModelWithCorners.depth_prod`: the depth of a point of a
-  product is the sum of the depths of its coordinates.
-* `ModelWithCorners.depth_modelWithCornersEuclideanHalfSpace_eq_one_iff`: on a manifold modelled on
-  the half-space, the points of depth one are the boundary points.
-* `ModelWithCorners.depth_prod_eq_two_iff`: in a product of two such manifolds, the points of
-  depth two are the pairs of boundary points.
+* {forward}`ModelWithCorners.depth_eq_card_filter_chartAt`: the same count in a preferred chart, as
+  the cardinality of a finset.
+* {forward}`MDifferentiableAt.finrank_sub_depth_le`: a map with injective differential does not
+  decrease the dimension of the largest linear subspace in the cone.
+* {forward}`IsLocalDiffeomorphAt.depth_eq`, {forward}`Diffeomorph.depth_eq`: (local) diffeomorphisms
+  preserve the depth.
+* {forward}`ModelWithCorners.depthAt_prod`, {forward}`ModelWithCorners.depth_prod`: the depth of a
+  point of a product is the sum of the depths of its coordinates.
+* {forward}`ModelWithCorners.depth_modelWithCornersEuclideanHalfSpace_eq_one_iff`: on a manifold
+  modelled on the half-space, the points of depth one are the boundary points.
+* {forward}`ModelWithCorners.depth_prod_eq_two_iff`: in a product of two such manifolds, the points
+  of depth two are the pairs of boundary points.
 
 ## Implementation notes
 
-The comparison of charts and the passage to maps follow Mathlib's proofs that interior points do
-not depend on the chart, `ModelWithCorners.mem_interior_range_of_mem_interior_range_of_mem_atlas`
-and `MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv`, with the transport of positive
+The comparison of charts and the passage to maps follow Mathlib's proofs that interior points do not
+depend on the chart, {name}`ModelWithCorners.mem_interior_range_of_mem_interior_range_of_mem_atlas`
+and {name}`MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv`, with the transport of positive
 tangent cones by the differential in place of their separation argument. At a point outside
-`range I` the definition gives the junk value `finrank ℝ E`.
+$`\operatorname{range}(I)` the definition gives the junk value
+$`\operatorname{finrank}(\mathbb{R}, E)`.
 
 ## References
 
-* D. Joyce, *On manifolds with corners*, in *Advances in Geometric Analysis*, Adv. Lect. Math. 21,
+* D. Joyce, _On manifolds with corners_, in _Advances in Geometric Analysis_, Adv. Lect. Math. 21,
   International Press (2012), 225–258, Section 2 (the depth of a point and its independence of
   the chart). [arXiv:0910.3518](https://arxiv.org/abs/0910.3518)
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
-  Springer (2013), Chapter 16, section *Manifolds with Corners*.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer (2013), Chapter 16, section _Manifolds with Corners_.
 -/
 
 public section
@@ -113,12 +120,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
 section Model
 
 open Classical in
-/-- The **depth** of a point `y` of the model vector space of a real model with corners `I`: when
-the model vector space is finite-dimensional, the codimension of the largest linear subspace
-contained in the positive tangent cone of `range I` at `y` (see `ModelWithCorners.depthAt_eq_iff`).
-Interior points of `range I` have depth `0`, and a point of the quadrant `[0, ∞)ⁿ` has as depth its
-number of vanishing coordinates. In an infinite-dimensional model vector space `finrank ℝ E = 0`,
-so the depth is identically `0`. -/
+/-- The *depth* of a point {lean}`y` of the model vector space of a real model with corners
+{lean}`I`: when the model vector space is finite-dimensional, the codimension of the largest linear
+subspace contained in the positive tangent cone of {lean}`range I` at {lean}`y` (see
+{forward}`ModelWithCorners.depthAt_eq_iff`). Interior points of {lean}`range I` have depth $`0`, and
+a point of the quadrant $`[0, \infty)^n` has as depth its number of vanishing coordinates. In an
+infinite-dimensional model vector space {lean}`finrank ℝ E = 0`, so the depth is identically $`0`.
+-/
 def depthAt (y : E) : ℕ :=
   finrank ℝ E - Nat.findGreatest
     (fun d ↦ ∃ V : Submodule ℝ E, (V : Set E) ⊆ posTangentConeAt (range I) y ∧ finrank ℝ V = d)
@@ -134,8 +142,8 @@ theorem depthAt_le_finrank (y : E) : I.depthAt y ≤ finrank ℝ E := by
 variable {y : E}
 
 open Classical in
-/-- At a point of `range I`, some linear subspace in the positive tangent cone has the dimension
-complementary to the depth. -/
+/-- At a point of {lean}`range I`, some linear subspace in the positive tangent cone has the
+dimension complementary to the depth. -/
 theorem exists_finrank_add_depthAt_eq (hy : y ∈ range I) :
     ∃ V : Submodule ℝ E, (V : Set E) ⊆ posTangentConeAt (range I) y ∧
       finrank ℝ V + I.depthAt y = finrank ℝ E := by
@@ -168,8 +176,8 @@ theorem finrank_add_depthAt_le (V : Submodule ℝ E)
   simp only [depthAt]
   omega
 
-/-- The depth of a point of `range I` is the codimension of the largest linear subspace contained
-in the positive tangent cone of `range I` at that point. -/
+/-- The depth of a point of {lean}`range I` is the codimension of the largest linear subspace
+contained in the positive tangent cone of {lean}`range I` at that point. -/
 theorem depthAt_eq_iff (hy : y ∈ range I) {d : ℕ} :
     I.depthAt y = d ↔
       (∃ V : Submodule ℝ E, (V : Set E) ⊆ posTangentConeAt (range I) y ∧
@@ -184,7 +192,8 @@ theorem depthAt_eq_iff (hy : y ∈ range I) {d : ℕ} :
     have h₂ := hle W hW
     omega
 
-/-- A point of `range I` has depth zero exactly when it lies in the interior of `range I`. -/
+/-- A point of {lean}`range I` has depth zero exactly when it lies in the interior of
+{lean}`range I`. -/
 @[simp]
 theorem depthAt_eq_zero_iff (hy : y ∈ range I) : I.depthAt y = 0 ↔ y ∈ interior (range I) := by
   rw [depthAt_eq_iff hy]
@@ -214,8 +223,9 @@ theorem depthAt_eq_zero_iff (hy : y ∈ range I) : I.depthAt y = 0 ↔ y ∈ int
 variable [FiniteDimensional ℝ E']
 
 omit [FiniteDimensional ℝ E] in
-/-- An injective linear map carrying the positive tangent cone of `range I` at `y` into that of
-`range I'` at `y'` cannot decrease the dimension of the largest linear subspace in the cone. -/
+/-- An injective linear map carrying the positive tangent cone of {lean}`range I` at {lean}`y` into
+that of {lean}`range I'` at {lean}`y'` cannot decrease the dimension of the largest linear subspace
+in the cone. -/
 theorem finrank_sub_depthAt_le_of_mapsTo (hy : y ∈ range I) {y' : E'} {D : E →ₗ[ℝ] E'}
     (hD : Injective D)
     (hmaps : MapsTo D (posTangentConeAt (range I) y) (posTangentConeAt (range I') y')) :
@@ -229,9 +239,10 @@ theorem finrank_sub_depthAt_le_of_mapsTo (hy : y ∈ range I) {y' : E'} {D : E �
   omega
 
 omit [FiniteDimensional ℝ E] in
-/-- Let `φ` be differentiable within `s` at `y`, with injective differential, where `s` is a
-neighbourhood of `y` within `range I` which `φ` maps into `range I'`. Then the largest linear
-subspace in the positive tangent cone at `φ y` has at least the dimension of the one at `y`. -/
+/-- Let {lean}`φ` be differentiable within {lean}`s` at {lean}`y`, with injective differential,
+where {lean}`s` is a neighbourhood of {lean}`y` within {lean}`range I` which {lean}`φ` maps into
+{lean}`range I'`. Then the largest linear subspace in the positive tangent cone at {lean}`φ y` has
+at least the dimension of the one at {lean}`y`. -/
 theorem finrank_sub_depthAt_le_of_hasFDerivWithinAt (hy : y ∈ range I) {φ : E → E'}
     {D : E →L[ℝ] E'} {s : Set E} (hs : s ∈ 𝓝[range I] y) (hφ : MapsTo φ s (range I'))
     (hφD : HasFDerivWithinAt φ D s y) (hD : Injective D) :
@@ -240,8 +251,8 @@ theorem finrank_sub_depthAt_le_of_hasFDerivWithinAt (hy : y ∈ range I) {φ : E
   have hv' : v ∈ posTangentConeAt s y := tangentConeAt_mono_nhds (nhdsWithin_le_iff.mpr hs) hv
   exact posTangentConeAt_mono (image_subset_iff.mpr hφ) (hφD.mapsTo_posTangentConeAt hv')
 
-/-- **The depth is additive on product models**: the depth of a point of the range of `I.prod I'`
-is the sum of the depths of its two coordinates. -/
+/-- *The depth is additive on product models*: the depth of a point of the range of
+{lean}`I.prod I'` is the sum of the depths of its two coordinates. -/
 @[simp]
 theorem depthAt_prod (hy : y ∈ range I) {y' : E'} (hy' : y' ∈ range I') :
     (I.prod I').depthAt (y, y') = I.depthAt y + I'.depthAt y' := by
@@ -276,8 +287,8 @@ section Coordinates
 
 variable {ι : Type*} [Fintype ι] {J : ModelWithCorners ℝ (EuclideanSpace ℝ ι) H} {S : Set ι}
 
-/-- For a region `{z | ∀ i ∈ S, 0 ≤ z i}`, the coordinates which are nonnegative on the whole
-region are exactly those of `S`. -/
+/-- For a region {lean}`{z : EuclideanSpace ℝ ι | ∀ i ∈ S, 0 ≤ z i}`, the coordinates which are
+nonnegative on the whole region are exactly those of {lean}`S`. -/
 theorem forall_mem_range_nonneg_iff (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) {i : ι} :
     (∀ z ∈ range J, 0 ≤ z i) ↔ i ∈ S := by
   classical
@@ -293,20 +304,20 @@ theorem forall_mem_range_nonneg_iff (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}
   have := h z hz
   norm_num [z] at this
 
-/-- The quadrant is the region of `EuclideanSpace ℝ (Fin n)` cut out by the nonnegativity of
+/-- The quadrant is the region of {lean}`EuclideanSpace ℝ (Fin n)` cut out by the nonnegativity of
 every coordinate. -/
 theorem range_modelWithCornersEuclideanQuadrant_eq (n : ℕ) :
     range (𝓡c n) = {z | ∀ i ∈ (univ : Set (Fin n)), 0 ≤ z i} := by
   simp [range_modelWithCornersEuclideanQuadrant]
 
-/-- The half-space is the region of `EuclideanSpace ℝ (Fin n)` cut out by the nonnegativity of the
-coordinate `0`. -/
+/-- The half-space is the region of {lean}`EuclideanSpace ℝ (Fin n)` cut out by the nonnegativity of
+the coordinate $`0`. -/
 theorem range_modelWithCornersEuclideanHalfSpace_eq (n : ℕ) [NeZero n] :
     range (𝓡∂ n) = {z | ∀ i ∈ ({0} : Set (Fin n)), 0 ≤ z i} := by
   simp [range_modelWithCornersEuclideanHalfSpace]
 
-/-- For a model with corners whose range is cut out by the nonnegativity of the coordinates
-indexed by `S`, the depth of a point of the range is the number of those coordinates that vanish
+/-- For a model with corners whose range is cut out by the nonnegativity of the coordinates indexed
+by {lean}`S`, the depth of a point of the range is the number of those coordinates that vanish
 there. -/
 theorem depthAt_eq_natCard_of_range_eq (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i})
     {y : EuclideanSpace ℝ ι} (hy : y ∈ range J) :
@@ -362,7 +373,7 @@ theorem depthAt_eq_natCard_of_range_eq (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z
     have := Submodule.finrank_mono hVK
     omega
 
-/-- In the quadrant model `𝓡c n`, the depth of a point of the quadrant is its number of
+/-- In the quadrant model {lean}`𝓡c n`, the depth of a point of the quadrant is its number of
 vanishing coordinates. -/
 @[simp]
 theorem depthAt_modelWithCornersEuclideanQuadrant {n : ℕ} {y : EuclideanSpace ℝ (Fin n)}
@@ -370,8 +381,8 @@ theorem depthAt_modelWithCornersEuclideanQuadrant {n : ℕ} {y : EuclideanSpace 
   rw [depthAt_eq_natCard_of_range_eq (range_modelWithCornersEuclideanQuadrant_eq n) hy]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun i ↦ by simp)
 
-/-- In the half-space model `𝓡∂ n`, a point of the half-space has depth `1` on the boundary
-hyperplane and depth `0` elsewhere. -/
+/-- In the half-space model $`\mathcal{R}\partial n`, a point of the half-space has depth $`1` on
+the boundary hyperplane and depth $`0` elsewhere. -/
 @[simp]
 theorem depthAt_modelWithCornersEuclideanHalfSpace {n : ℕ} [NeZero n]
     {y : EuclideanSpace ℝ (Fin n)} (hy : y ∈ range (𝓡∂ n)) :
@@ -390,9 +401,9 @@ section Manifold
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- The **depth** of a point `x` of a manifold with corners: the depth of its image in the
-preferred extended chart. On a `C¹` manifold every chart of the maximal atlas gives the same
-value (`ModelWithCorners.depthAt_extend_eq_depth`). -/
+/-- The *depth* of a point {lean}`x` of a manifold with corners: the depth of its image in the
+preferred extended chart. On a $`C^1` manifold every chart of the maximal atlas gives the same
+value ({forward}`ModelWithCorners.depthAt_extend_eq_depth`). -/
 def depth (x : M) : ℕ :=
   I.depthAt (extChartAt I x x)
 
@@ -419,8 +430,8 @@ theorem depth_eq_zero_iff {x : M} : I.depth x = 0 ↔ I.IsInteriorPoint x := by
 theorem depth_pos_iff {x : M} : 0 < I.depth x ↔ I.IsBoundaryPoint x := by
   rw [Nat.pos_iff_ne_zero, Ne, depth_eq_zero_iff, isBoundaryPoint_iff_not_isInteriorPoint]
 
-/-- **The depth is additive on product manifolds**: the depth of a point of `M × N` is the sum of
-the depths of its two coordinates. -/
+/-- *The depth is additive on product manifolds*: the depth of a point of $`M \times N` is the sum
+of the depths of its two coordinates. -/
 @[simp]
 theorem depth_prod [FiniteDimensional ℝ E'] (x : M) (x' : N) :
     (I.prod I').depth (x, x') = I.depth x + I'.depth x' := by
@@ -430,7 +441,7 @@ theorem depth_prod [FiniteDimensional ℝ E'] (x : M) (x' : N) :
 
 variable {n : WithTop ℕ∞} [IsManifold I n M]
 
-/-- On a `C¹` manifold the depth of a point does not depend on the chart: its image in any chart
+/-- On a $`C^1` manifold the depth of a point does not depend on the chart: its image in any chart
 of the maximal atlas has the depth of the point. -/
 theorem depthAt_extend_eq_depth (hn : n ≠ 0) {e : OpenPartialHomeomorph M H}
     (he : e ∈ IsManifold.maximalAtlas I n M) {x : M} (hx : x ∈ e.source) :
@@ -467,8 +478,8 @@ section Quadrant
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanQuadrant n) M]
   {r : WithTop ℕ∞} [IsManifold (𝓡c n) r M]
 
-/-- On a `C^r` manifold modelled on the quadrant `𝓡c n`, `r ≠ 0`, the depth of a point is the
-number of vanishing coordinates of its image in any chart of the maximal atlas. -/
+/-- On a $`C^r` manifold modelled on the quadrant {lean}`𝓡c n`, $`r \ne 0`, the depth of a point is
+the number of vanishing coordinates of its image in any chart of the maximal atlas. -/
 theorem depth_modelWithCornersEuclideanQuadrant (hr : r ≠ 0)
     {e : OpenPartialHomeomorph M (EuclideanQuadrant n)}
     (he : e ∈ IsManifold.maximalAtlas (𝓡c n) r M) {x : M} (hx : x ∈ e.source) :
@@ -478,9 +489,9 @@ theorem depth_modelWithCornersEuclideanQuadrant (hr : r ≠ 0)
     modelWithCornersEuclideanQuadrant_apply]
 
 open scoped Finset in
-/-- On a `C^r` manifold modelled on the quadrant `𝓡c n`, `r ≠ 0`, the depth of a point `y` of the
-source of the preferred chart at `x` is the number of vanishing coordinates of its image in that
-chart. -/
+/-- On a $`C^r` manifold modelled on the quadrant {lean}`𝓡c n`, $`r \ne 0`, the depth of a point
+{lean}`y` of the source of the preferred chart at {lean}`x` is the number of vanishing coordinates
+of its image in that chart. -/
 theorem depth_eq_card_filter_chartAt (hr : r ≠ 0) {x y : M}
     (hy : y ∈ (chartAt (EuclideanQuadrant n) x).source) :
     (𝓡c n).depth y = #{i | (chartAt (EuclideanQuadrant n) x y).val i = 0} := by
@@ -494,14 +505,15 @@ section HalfSpace
 variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
 
-/-- On a manifold modelled on the half-space `𝓡∂ n`, every point has depth at most `1`. -/
+/-- On a manifold modelled on the half-space $`\mathcal{R}\partial n`, every point has depth at most
+$`1`. -/
 theorem depth_modelWithCornersEuclideanHalfSpace_le_one (x : M) : (𝓡∂ n).depth x ≤ 1 := by
   rw [depth_def, depthAt_modelWithCornersEuclideanHalfSpace
     (extChartAt_target_subset_range x (mem_extChartAt_target x))]
   split_ifs <;> simp
 
-/-- On a manifold modelled on the half-space `𝓡∂ n`, the points of depth `1` are exactly the
-boundary points; the others are the interior points, of depth `0`. -/
+/-- On a manifold modelled on the half-space $`\mathcal{R}\partial n`, the points of depth $`1` are
+exactly the boundary points; the others are the interior points, of depth $`0`. -/
 @[simp]
 theorem depth_modelWithCornersEuclideanHalfSpace_eq_one_iff {x : M} :
     (𝓡∂ n).depth x = 1 ↔ (𝓡∂ n).IsBoundaryPoint x := by
@@ -513,7 +525,7 @@ variable {m : ℕ} [NeZero m] {N : Type*} [TopologicalSpace N]
   [ChartedSpace (EuclideanHalfSpace m) N]
 
 /-- In the product of two manifolds with boundary modelled on half-spaces, the corners, the points
-of depth `2`, are exactly the pairs of boundary points. -/
+of depth $`2`, are exactly the pairs of boundary points. -/
 theorem depth_prod_eq_two_iff {x : M} {y : N} :
     ((𝓡∂ n).prod (𝓡∂ m)).depth (x, y) = 2 ↔
       (𝓡∂ n).IsBoundaryPoint x ∧ (𝓡∂ m).IsBoundaryPoint y := by
@@ -538,9 +550,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- If a map is differentiable at `x` with injective differential, the largest linear subspace in
-the positive tangent cone at `f x` has at least the dimension of the one at `x`. In equal
-dimensions, the map does not increase the depth. -/
+/-- If a map is differentiable at {lean}`x` with injective differential, the largest linear subspace
+in the positive tangent cone at {lean}`f x` has at least the dimension of the one at {lean}`x`. In
+equal dimensions, the map does not increase the depth. -/
 theorem MDifferentiableAt.finrank_sub_depth_le {f : M → N} {x : M} (hf : MDifferentiableAt I I' f x)
     (hf' : Injective (mfderiv I I' f x)) :
     finrank ℝ E - I.depth x ≤ finrank ℝ E' - I'.depth (f x) := by

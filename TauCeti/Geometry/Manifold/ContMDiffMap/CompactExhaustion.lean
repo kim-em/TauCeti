@@ -9,22 +9,27 @@ public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import TauCeti.Algebra.Order.BigOperators.Sum.SubSumBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth limits of sequences stabilizing along a compact exhaustion
 
-A sequence of `C^n` maps `F : ℕ → C^n⟮I, M; J, Y⟯` which stops changing on each member `L r` of a
-compact exhaustion of `M` from some index on has a `C^n` limit: near every point the sequence is
-eventually constant, so the pointwise limit is locally one of the maps `F (N + 1)`. No
-convergence argument is needed. This is the gluing step of constructions which correct a map
-successively on the compact sets `L r`.
+A sequence of $`C^n` maps $`F \colon \mathbb{N} \to C^n\langle I, M; J, Y \rangle` which stops
+changing on each member $`L(r)` of a compact exhaustion of $`M` from some index on has a $`C^n`
+limit: near every point the sequence is eventually constant, so the pointwise limit is locally one
+of the maps $`F(N + 1)`. No convergence argument is needed. This is the gluing step of constructions
+which correct a map successively on the compact sets $`L(r)`.
 
 ## Main results
 
-* `ContMDiffMap.exists_eqOn_of_eqOn_compactExhaustion`: the limit of such a sequence is `C^n`.
-* `CompactExhaustion.seminorm_sub_lt_of_stages` and `CompactExhaustion.abs_sub_lt_of_stages`: the
-  limit of real-valued stages stays within a prescribed seminorm bound, respectively pointwise
-  bound, of the first stage, obtained by telescoping weighted per-step bounds.
+* {forward}`ContMDiffMap.exists_eqOn_of_eqOn_compactExhaustion`: the limit of such a sequence is
+  $`C^n`.
+* {forward}`CompactExhaustion.seminorm_sub_lt_of_stages` and
+  {forward}`CompactExhaustion.abs_sub_lt_of_stages`: the limit of real-valued stages stays within a
+  prescribed seminorm bound, respectively pointwise bound, of the first stage, obtained by
+  telescoping weighted per-step bounds.
 -/
 
 public section
@@ -40,9 +45,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H E' H' : Type*}
   {M Y : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace Y] [ChartedSpace H' Y]
   {n : WithTop ℕ∞}
 
-/-- A sequence of `C^n` maps which stabilizes along a compact exhaustion `L`, in the sense that
-the maps of index `r + 1` and `r + 2` agree on `L r`, has a `C^n` limit which agrees with the map
-of index `N + 1` on `L N`. -/
+/-- A sequence of $`C^n` maps which stabilizes along a compact exhaustion {lean}`L`, in the sense
+that the maps of index $`r + 1` and $`r + 2` agree on $`L(r)`, has a $`C^n` limit which agrees with
+the map of index $`N + 1` on $`L(N)`. -/
 theorem exists_eqOn_of_eqOn_compactExhaustion (L : CompactExhaustion M)
     (F : ℕ → C^n⟮I, M; J, Y⟯) (hF : ∀ r, EqOn (F (r + 2)) (F (r + 1)) (L r)) :
     ∃ g : C^n⟮I, M; J, Y⟯, ∀ N, EqOn g (F (N + 1)) (L N) := by
@@ -73,10 +78,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : WithTop ℕ∞}
 
-/-- If the steps `F (r + 1) - F r` are supported in `L (r + 2)`, the seminorm `q` vanishes on
-functions that are zero near the compact set `A`, and `q (F (r + 1) - F r) < t * w r` whenever `A`
-meets `L (r + 2)`, for positive weights `w` with partial sums at most `1`, then the limit `g` of the
-stages satisfies `q (g - F 0) < t`. -/
+/-- If the steps $`F(r + 1) - F(r)` are supported in $`L(r + 2)`, the seminorm {lean}`q` vanishes on
+functions that are zero near the compact set {lean}`A`, and $`q(F(r + 1) - F(r)) < t \cdot w(r)`
+whenever {lean}`A` meets $`L(r + 2)`, for positive weights {lean}`w` with partial sums at most $`1`,
+then the limit {lean}`g` of the stages satisfies {lean}`q (g - F 0) < t`. -/
 theorem seminorm_sub_lt_of_stages (L : CompactExhaustion M)
     (q : Seminorm ℝ C^n⟮I, M; 𝓘(ℝ), ℝ⟯) {A : Set M} (hA : IsCompact A)
     (hq0 : ∀ u : C^n⟮I, M; 𝓘(ℝ), ℝ⟯, (∀ y ∈ A, (u : M → ℝ) =ᶠ[𝓝 y] 0) → q u = 0) {t : ℝ}
@@ -106,8 +111,9 @@ theorem seminorm_sub_lt_of_stages (L : CompactExhaustion M)
       exact TauCeti.lt_of_forall_sub_lt_mul q (map_add_le_add _) ht hwsum F (N + 1)
         hterm
 
-/-- The limit `g` of stages which each change a point `x` by less than `ε x * w r` (and only
-inside `L (r + 2)`) is within `ε x` of `F 0` at `x`. -/
+/-- The limit {lean}`g` of stages which each change a point {lean}`x` by less than
+$`\varepsilon(x) \cdot w(r)` (and only inside $`L(r + 2)`) is within {lean}`ε x` of {lean}`F 0` at
+{lean}`x`. -/
 theorem abs_sub_lt_of_stages (L : CompactExhaustion M) {ε : M → ℝ} (hε₀ : ∀ x, 0 < ε x)
     {w : ℕ → ℝ} (hw : ∀ r, 0 < w r) (hwsum : ∀ N, ∑ r ∈ Finset.range N, w r ≤ 1)
     (F : ℕ → C^n⟮I, M; 𝓘(ℝ), ℝ⟯) (g : C^n⟮I, M; 𝓘(ℝ), ℝ⟯)

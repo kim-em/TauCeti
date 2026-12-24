@@ -11,50 +11,78 @@ import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Symplectic.Finrank
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of product-trivialized almost complex families
 
-In a product trivialization `B × V` over a base `B` with constant complex structure `i`, an almost
-complex family of block form `J(p)(a, v) = (i a, α(p) a + j(p) v)` has three Nijenhuis components
-(`TauCeti.ComplexStructureFamily.nijenhuis_eq_zero_iff`): the mixed equation `mixedTerm`, the
-horizontal curvature equation `horizontalTerm`, and the vertical fibre Nijenhuis component
-`verticalTerm`.
+In a product trivialization $`B \times V` over a base $`B` with constant complex structure $`i`, an
+almost complex family of block form $`J(p)(a, v) = (i a, \alpha(p) a + j(p) v)` has three Nijenhuis
+components ({name}`TauCeti.ComplexStructureFamily.nijenhuis_eq_zero_iff`): the mixed equation
+{name (full := TauCeti.ComplexStructureFamily.mixedTerm)}`mixedTerm`, the horizontal curvature
+equation {name (full := TauCeti.ComplexStructureFamily.horizontalTerm)}`horizontalTerm`, and the
+vertical fibre Nijenhuis component
+{name (full := TauCeti.ComplexStructureFamily.verticalTerm)}`verticalTerm`.
 
 This file develops the Lie-derivative and integrability theory of these equations:
 
-1. **Lie-derivative and Lie-bracket dictionary**: `mixedTerm_eq_add_lieDerivEndomorphism` rewrites
-   `mixedTerm` as `∂_a j + j ∂_{i a} j + j L_{α a} j`, and `horizontalTerm_eq_sub_lieBracket`
-   relates `horizontalTerm` to Mathlib's `VectorField.lieBracket` (with the opposite sign from
-   Robbin–Salamon's source bracket).
-2. **Horizontal connection dictionary**: when `α` arises from a horizontal connection lift
-   `(a, -v(a))` via `connectionOfHorizontal i v j q a = j(q)(v(q) a + j(q)(v(q)(i a)))`,
-   `mixedTerm_connectionOfHorizontal` identifies `mixedTerm` (when `verticalTerm j p` vanishes)
-   with `(∂_a j - L_{v a} j) + j (∂_{i a} j - L_{v(i a)} j)`, twice the complex-antilinear part
-   `2 • ∂bar^H j` of the horizontal covariant derivative `∇^H_a j = ∂_a j - L_{v a} j`.
-3. **Surface-fibre and split-family criteria**: when `Module.finrank ℝ V ≤ 2` (in particular on
-   real 2-dimensional surface fibres), the vertical Nijenhuis component vanishes automatically
-   (`nijenhuis_eq_zero_iff_of_finrank_le_two`, `nijenhuis_eq_zero_iff_of_finrank_eq_two`). When
-   `α =ᶠ[𝓝 p] 0`, `horizontalTerm` vanishes and `mixedTerm` reduces to base-holomorphy
-   `∂_a j + j ∂_{i a} j = 0` (`nijenhuis_eq_zero_iff_of_eventuallyEq_zero_of_finrank_le_two`).
-4. **Robbin–Salamon Corrigendum Lemma B**: `lieDerivEndomorphism_horizontalTerm_eq_zero` proves on
-   arbitrary real normed spaces `B, V` under `C²` regularity of `α` and `j` that if `mixedTerm`
-   vanishes on a neighborhood of `p` and `verticalTerm` also vanishes on a neighborhood of `p`
-   (the `verticalTerm` hypothesis being automatic when `Module.finrank ℝ V ≤ 2`, with `mixedTerm`
-   vanishing retained as a hypothesis in
-   `lieDerivEndomorphism_horizontalTerm_eq_zero_of_finrank_le_two`), then the horizontal curvature
-   `y ↦ horizontalTerm i α j (p.1, y) a b` is an infinitesimal automorphism of the fibre complex
-   structure (`L_{ζ(a, b)} j = 0` at `p.2`). On a product `B × V` this does not force
-   `horizontalTerm = 0` on its own (since `(ℝ², j)` carries nonzero holomorphic vector fields), so
-   both `mixedTerm = 0` and `horizontalTerm = 0` remain necessary in a local product chart
-   (`nijenhuis_eq_zero_iff_of_finrank_eq_two`); Lemma B provides the local chart identity used when
-   globalizing to closed fibres without nonzero holomorphic vector fields.
+1. *Lie-derivative and Lie-bracket dictionary*:
+   {forward (full := TauCeti.ComplexStructureFamily.mixedTerm_eq_add_lieDerivEndomorphism)}`mixedTerm_eq_add_lieDerivEndomorphism`
+   rewrites {name (full := TauCeti.ComplexStructureFamily.mixedTerm)}`mixedTerm` as
+   $`\partial_a j + j \partial_{i a} j + j L_{\alpha a} j`, and
+   {forward (full := TauCeti.ComplexStructureFamily.horizontalTerm_eq_sub_lieBracket)}`horizontalTerm_eq_sub_lieBracket`
+   relates {name (full := TauCeti.ComplexStructureFamily.horizontalTerm)}`horizontalTerm` to
+   Mathlib's {name}`VectorField.lieBracket` (with the opposite sign from Robbin–Salamon's source
+   bracket).
+2. *Horizontal connection dictionary*: when $`\alpha` arises from a horizontal connection lift
+   $`(a, -v(a))` via
+   $`\operatorname{connectionOfHorizontal}(i, v, j, q, a) = j(q)(v(q) a + j(q)(v(q)(i a)))`,
+   {forward (full := TauCeti.ComplexStructureFamily.mixedTerm_connectionOfHorizontal)}`mixedTerm_connectionOfHorizontal`
+   identifies {name (full := TauCeti.ComplexStructureFamily.mixedTerm)}`mixedTerm` (when
+   $`\operatorname{verticalTerm}(j, p)` vanishes) with
+   $`(\partial_a j - L_{v a} j) + j (\partial_{i a} j - L_{v(i a)} j)`, twice the complex-antilinear
+   part $`2 \bar{\partial}^H j` of the horizontal covariant derivative
+   $`\nabla^H_a j = \partial_a j - L_{v a} j`.
+3. *Surface-fibre and split-family criteria*: when $`\operatorname{finrank}_{\mathbb{R}} V \le 2`
+   (in particular on real 2-dimensional surface fibres), the vertical Nijenhuis component vanishes
+   automatically
+   ({forward (full := TauCeti.ComplexStructureFamily.nijenhuis_eq_zero_iff_of_finrank_le_two)}`nijenhuis_eq_zero_iff_of_finrank_le_two`,
+   {forward (full := TauCeti.ComplexStructureFamily.nijenhuis_eq_zero_iff_of_finrank_eq_two)}`nijenhuis_eq_zero_iff_of_finrank_eq_two`).
+   When $`\alpha = 0` on a neighborhood of $`p`,
+   {name (full := TauCeti.ComplexStructureFamily.horizontalTerm)}`horizontalTerm` vanishes and
+   {name (full := TauCeti.ComplexStructureFamily.mixedTerm)}`mixedTerm` reduces to base-holomorphy
+   $`\partial_a j + j \partial_{i a} j = 0`
+   ({forward (full := TauCeti.ComplexStructureFamily.nijenhuis_eq_zero_iff_of_eventuallyEq_zero_of_finrank_le_two)}`nijenhuis_eq_zero_iff_of_eventuallyEq_zero_of_finrank_le_two`).
+4. *Robbin–Salamon Corrigendum Lemma B*:
+   {forward (full := TauCeti.ComplexStructureFamily.lieDerivEndomorphism_horizontalTerm_eq_zero)}`lieDerivEndomorphism_horizontalTerm_eq_zero`
+   proves on arbitrary real normed spaces $`B, V` under $`C^2` regularity of $`\alpha` and $`j` that
+   if {name (full := TauCeti.ComplexStructureFamily.mixedTerm)}`mixedTerm` vanishes on a
+   neighborhood of $`p` and
+   {name (full := TauCeti.ComplexStructureFamily.verticalTerm)}`verticalTerm` also vanishes on a
+   neighborhood of $`p` (the
+   {name (full := TauCeti.ComplexStructureFamily.verticalTerm)}`verticalTerm` hypothesis being
+   automatic when $`\operatorname{finrank}_{\mathbb{R}} V \le 2`, with
+   {name (full := TauCeti.ComplexStructureFamily.mixedTerm)}`mixedTerm` vanishing retained as a
+   hypothesis in
+   {forward (full := TauCeti.ComplexStructureFamily.lieDerivEndomorphism_horizontalTerm_eq_zero_of_finrank_le_two)}`lieDerivEndomorphism_horizontalTerm_eq_zero_of_finrank_le_two`),
+   then the horizontal curvature
+   $`y \mapsto \operatorname{horizontalTerm}(i, \alpha, j, (p_1, y), a, b)` is an infinitesimal
+   automorphism of the fibre complex structure ($`L_{\zeta(a, b)} j = 0` at $`p_2`). On a product
+   $`B \times V` this does not force $`\operatorname{horizontalTerm} = 0` on its own (since
+   $`(\mathbb{R}^2, j)` carries nonzero holomorphic vector fields), so both
+   $`\operatorname{mixedTerm} = 0` and $`\operatorname{horizontalTerm} = 0` remain necessary in a
+   local product chart
+   ({forward (full := TauCeti.ComplexStructureFamily.nijenhuis_eq_zero_iff_of_finrank_eq_two)}`nijenhuis_eq_zero_iff_of_finrank_eq_two`);
+   Lemma B provides the local chart identity used when globalizing to closed fibres without nonzero
+   holomorphic vector fields.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*, J. Eur. Math.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_, J. Eur. Math.
   Soc. 8 (2006), 611–699, Section 8.9.
-* J. W. Robbin and D. A. Salamon, *Corrigendum to A construction of the Deligne–Mumford orbifold*,
+* J. W. Robbin and D. A. Salamon, _Corrigendum to A construction of the Deligne–Mumford orbifold_,
   J. Eur. Math. Soc. 9 (2007), 901–905, Lemmas A and B and Remark.
 -/
 
@@ -70,14 +98,15 @@ variable {B V : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
 
 /-! ### Fibre derivatives, Lie derivatives, and bracket form -/
 
-/-- Directional derivative along the fibre `{p.1} × V` of `y ↦ j (p.1, y)`. -/
+/-- Directional derivative along the fibre $`\{p_1\} \times V` of {lean}`fun y ↦ j (p.1, y)`. -/
 theorem fderiv_fiber_apply {j : B × V → V →L[ℝ] V} {p : B × V}
     (hj : DifferentiableAt ℝ j p) (u v : V) :
     fderiv ℝ (fun y ↦ j (p.1, y)) p.2 u v = fderiv ℝ j p (0, u) v := by
   simpa [Prod.mk.eta] using congrArg (fun D : V →L[ℝ] V →L[ℝ] V ↦ D u v)
     (fderiv_slice_right (a := p.1) (b := p.2) (by rwa [Prod.mk.eta]))
 
-/-- The fibre Lie derivative `L_{α(a)} j` at `p.2` matches the last three terms of `mixedTerm`. -/
+/-- The fibre Lie derivative $`L_{\alpha(a)} j` at {lean}`p.2` matches the last three terms of
+{name}`mixedTerm`. -/
 theorem lieDerivEndomorphism_fiber_connection_apply {α : B × V → B →L[ℝ] V}
     {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : DifferentiableAt ℝ α p) (hj : DifferentiableAt ℝ j p) (a : B) (v : V) :
@@ -86,8 +115,9 @@ theorem lieDerivEndomorphism_fiber_connection_apply {α : B × V → B →L[ℝ]
   rw [lieDerivEndomorphism_apply, fderiv_fiber_apply hj, fderiv_fiber_connection hα,
     fderiv_fiber_connection hα]
 
-/-- Express `mixedTerm` in terms of the fibre endomorphism Lie derivative:
-`mixedTerm i α j p a v = ∂_a j(v) + j(∂_{i a} j(v)) + j((L_{α a} j) v)`. -/
+/-- Express {name}`mixedTerm` in terms of the fibre endomorphism Lie derivative:
+$`\operatorname{mixedTerm}(i, \alpha, j, p, a, v) = \partial_a j(v) + j(\partial_{i a} j(v)) + j((L_{\alpha a} j) v)`.
+-/
 theorem mixedTerm_eq_add_lieDerivEndomorphism (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : DifferentiableAt ℝ α p) (hj : DifferentiableAt ℝ j p) (a : B) (v : V) :
@@ -95,8 +125,9 @@ theorem mixedTerm_eq_add_lieDerivEndomorphism (i : B →L[ℝ] B) {α : B × V �
       j p (lieDerivEndomorphism (fun y ↦ α (p.1, y) a) (fun y ↦ j (p.1, y)) p.2 v) := by
   rw [mixedTerm_def, lieDerivEndomorphism_fiber_connection_apply hα hj]
 
-/-- Express `horizontalTerm` in terms of Mathlib's `VectorField.lieBracket` on the fibre. Because
-Robbin–Salamon's source bracket is `-lieBracket`, the bracket appears with a minus sign. -/
+/-- Express {name}`horizontalTerm` in terms of Mathlib's {name}`VectorField.lieBracket` on the
+fibre. Because Robbin–Salamon's source bracket is $`-\operatorname{lieBracket}`, the bracket appears
+with a minus sign. -/
 theorem horizontalTerm_eq_sub_lieBracket (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     (j : B × V → V →L[ℝ] V) {p : B × V} (hα : DifferentiableAt ℝ α p) (a b : B) :
     horizontalTerm i α j p a b =
@@ -105,10 +136,10 @@ theorem horizontalTerm_eq_sub_lieBracket (i : B →L[ℝ] B) {α : B × V → B 
         lieBracket ℝ (fun y ↦ α (p.1, y) a) (fun y ↦ α (p.1, y) b) p.2 := by
   rw [horizontalTerm_def, lieBracket_fiber_eq α hα a b]; abel
 
-/-! ### Horizontal connection dictionary (`α(a) = j(v(a) + j v(i a))`) -/
+/-! ### Horizontal connection dictionary ($`\alpha(a) = j(v(a) + j v(i a))`) -/
 
-/-- The off-diagonal connection block `a ↦ j(q)(v(q) a + j(q)(v(q)(i a)))` induced by a horizontal
-connection 1-form `v` (whose horizontal lift of `a` is `(a, -v(q) a)`). -/
+/-- The off-diagonal connection block $`a \mapsto j(q)(v(q) a + j(q)(v(q)(i a)))` induced by a
+horizontal connection 1-form {lean}`v` (whose horizontal lift of $`a` is $`(a, -v(q) a)`). -/
 def connectionOfHorizontal (i : B →L[ℝ] B) (v : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (q : B × V) : B →L[ℝ] V :=
   (j q).comp (v q + (j q).comp ((v q).comp i))
@@ -118,7 +149,8 @@ theorem connectionOfHorizontal_apply (i : B →L[ℝ] B) (v : B × V → B →L[
     (j : B × V → V →L[ℝ] V) (q : B × V) (a : B) :
     connectionOfHorizontal i v j q a = j q (v q a + j q (v q (i a))) := (rfl)
 
-/-- When `i² = -1` and `j(q)² = -1`, `connectionOfHorizontal i v j q` is `(i, j(q))`-antilinear. -/
+/-- When $`i^2 = -1` and $`j(q)^2 = -1`, {lean}`connectionOfHorizontal i v j q` is
+$`(i, j(q))`-antilinear. -/
 theorem connectionOfHorizontal_anticommute {i : B →L[ℝ] B} (hi : ∀ a, i (i a) = -a)
     (v : B × V → B →L[ℝ] V) {j : B × V → V →L[ℝ] V} {q : B × V}
     (hj : ∀ w, j q (j q w) = -w) (a : B) :
@@ -156,10 +188,12 @@ theorem contDiff_connectionOfHorizontal {n : ℕ∞ω} (i : B →L[ℝ] B)
     ContDiff ℝ n (connectionOfHorizontal i v j) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_connectionOfHorizontal i hv.contDiffAt hj.contDiffAt
 
-/-- **Horizontal `∂bar^H j` identity**: when `α = connectionOfHorizontal i v j` and the vertical
-Nijenhuis expression `verticalTerm j p` vanishes, `mixedTerm` equals
-`(∂_a j - L_{v a} j) + j (∂_{i a} j - L_{v(i a)} j)`, twice the complex-antilinear part of the
-covariant horizontal derivative `∇^H_a j = ∂_a j - L_{v a} j` along `(a, -v(a))`. -/
+/-- *Horizontal $`\bar{\partial}^H j` identity*: when
+$`\alpha = \operatorname{connectionOfHorizontal}(i, v, j)` and the vertical Nijenhuis expression
+{lean}`verticalTerm j p` vanishes, {name}`mixedTerm` equals
+$`(\partial_a j - L_{v a} j) + j (\partial_{i a} j - L_{v(i a)} j)`, twice the complex-antilinear
+part of the covariant horizontal derivative $`\nabla^H_a j = \partial_a j - L_{v a} j` along
+$`(a, -v(a))`. -/
 theorem mixedTerm_connectionOfHorizontal (i : B →L[ℝ] B) {v : B × V → B →L[ℝ] V}
     {j : B × V → V →L[ℝ] V} {p : B × V} (hv : DifferentiableAt ℝ v p) (hj : DifferentiableAt ℝ j p)
     (hj_sq : ∀ᶠ q in 𝓝 p, ∀ w, j q (j q w) = -w) (hvert : ∀ u w, verticalTerm j p u w = 0)
@@ -195,10 +229,12 @@ theorem mixedTerm_connectionOfHorizontal (i : B →L[ℝ] B) {v : B × V → B �
   rw [mixedTerm_eq_add_lieDerivEndomorphism i hα hj a w, hLα]
   simp only [map_sub, hj_sq.self_of_nhds]; abel
 
-/-! ### Surface-fibre (`finrank ≤ 2`) and split-family (`α = 0`) integrability -/
+/-! ### Surface-fibre ($`\operatorname{finrank} \le 2`) and split-family ($`\alpha = 0`)
+integrability -/
 
-/-- When `V` has real dimension at most `2` and `j(q)² = -1` on a neighborhood of `p`, the
-fibrewise Nijenhuis expression `verticalTerm j p` vanishes automatically at `p`. -/
+/-- When {lean}`V` has real dimension at most $`2` and $`j(q)^2 = -1` on a neighborhood of
+{lean}`p`, the fibrewise Nijenhuis expression {lean}`verticalTerm j p` vanishes automatically at
+{lean}`p`. -/
 theorem verticalTerm_eq_zero_of_finrank_le_two [FiniteDimensional ℝ V]
     (hdim : Module.finrank ℝ V ≤ 2) {j : B × V → V →L[ℝ] V} {p : B × V}
     (hj : DifferentiableAt ℝ j p) (hj_sq : ∀ᶠ q in 𝓝 p, ∀ w, j q (j q w) = -w) (u w : V) :
@@ -241,7 +277,7 @@ variable [FiniteDimensional ℝ B] [FiniteDimensional ℝ V]
   (hα : DifferentiableAt ℝ α p) (hj : DifferentiableAt ℝ j p)
 
 include hJ hα hj in
-/-- On surface fibres (`Module.finrank ℝ V ≤ 2`), the vertical Nijenhuis component vanishes
+/-- On surface fibres ({lean}`Module.finrank ℝ V ≤ 2`), the vertical Nijenhuis component vanishes
 automatically. -/
 theorem nijenhuis_vertical_vertical_eq_zero_of_finrank_le_two
     (hdim : Module.finrank ℝ V ≤ 2) (v w : V) : J.nijenhuis p (0, v) (0, w) = 0 := by
@@ -252,8 +288,8 @@ theorem nijenhuis_vertical_vertical_eq_zero_of_finrank_le_two
   exact Prod.mk_zero_zero
 
 include hJ hα hj in
-/-- On fibres of real dimension at most `2`, vanishing of `J.nijenhuis p` reduces to the mixed and
-horizontal family equations. -/
+/-- On fibres of real dimension at most $`2`, vanishing of {lean}`J.nijenhuis p` reduces to the
+mixed and horizontal family equations. -/
 theorem nijenhuis_eq_zero_iff_of_finrank_le_two (hdim : Module.finrank ℝ V ≤ 2) :
     J.nijenhuis p = 0 ↔
       (∀ a v, mixedTerm i α j p a v = 0) ∧ (∀ a b, horizontalTerm i α j p a b = 0) := by
@@ -262,8 +298,8 @@ theorem nijenhuis_eq_zero_iff_of_finrank_le_two (hdim : Module.finrank ℝ V ≤
     (nijenhuis_vertical_vertical_eq_zero_of_finrank_le_two J i α j hJ hα hj hdim)
 
 include hJ hα hj in
-/-- Real surface-fibre (`Module.finrank ℝ V = 2`) specialization of
-`nijenhuis_eq_zero_iff_of_finrank_le_two`. -/
+/-- Real surface-fibre ({lean}`Module.finrank ℝ V = 2`) specialization of
+{name}`nijenhuis_eq_zero_iff_of_finrank_le_two`. -/
 theorem nijenhuis_eq_zero_iff_of_finrank_eq_two (hdim : Module.finrank ℝ V = 2) :
     J.nijenhuis p = 0 ↔
       (∀ a v, mixedTerm i α j p a v = 0) ∧ (∀ a b, horizontalTerm i α j p a b = 0) :=
@@ -271,22 +307,23 @@ theorem nijenhuis_eq_zero_iff_of_finrank_eq_two (hdim : Module.finrank ℝ V = 2
 
 end FiniteDimTotal
 
-/-- When `α =ᶠ[𝓝 p] 0`, the horizontal curvature equation vanishes identically at `p`. -/
+/-- When {lean}`α =ᶠ[𝓝 p] 0`, the horizontal curvature equation vanishes identically at {lean}`p`.
+-/
 theorem horizontalTerm_eq_zero_of_eventuallyEq_zero (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     (j : B × V → V →L[ℝ] V) {p : B × V} (hα : α =ᶠ[𝓝 p] 0) (a b : B) :
     horizontalTerm i α j p a b = 0 := by
   simp [horizontalTerm_def, hα.fderiv_eq.trans (fderiv_const_apply 0), hα.self_of_nhds]
 
-/-- When `α =ᶠ[𝓝 p] 0`, `mixedTerm` reduces to the base-holomorphy expression
-`∂_a j(v) + j(∂_{i a} j(v))`. -/
+/-- When {lean}`α =ᶠ[𝓝 p] 0`, {name}`mixedTerm` reduces to the base-holomorphy expression
+$`\partial_a j(v) + j(\partial_{i a} j(v))`. -/
 theorem mixedTerm_of_eventuallyEq_zero (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     (j : B × V → V →L[ℝ] V) {p : B × V} (hα : α =ᶠ[𝓝 p] 0) (a : B) (v : V) :
     mixedTerm i α j p a v = fderiv ℝ j p (a, 0) v + j p (fderiv ℝ j p (i a, 0) v) := by
   simp [mixedTerm_def, hα.fderiv_eq.trans (fderiv_const_apply 0), hα.self_of_nhds,
     Prod.mk_zero_zero]
 
-/-- For a split family (`α =ᶠ[𝓝 p] 0`), integrability at `p` is equivalent to base-holomorphy of
-`j` together with fibrewise Nijenhuis vanishing. -/
+/-- For a split family ({lean}`α =ᶠ[𝓝 p] 0`), integrability at {lean}`p` is equivalent to
+base-holomorphy of {lean}`j` together with fibrewise Nijenhuis vanishing. -/
 theorem nijenhuis_eq_zero_iff_of_eventuallyEq_zero [FiniteDimensional ℝ B] [FiniteDimensional ℝ V]
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V} (j : B × V → V →L[ℝ] V) {p : B × V}
@@ -299,9 +336,9 @@ theorem nijenhuis_eq_zero_iff_of_eventuallyEq_zero [FiniteDimensional ℝ B] [Fi
   simp only [mixedTerm_of_eventuallyEq_zero i j hα0,
     horizontalTerm_eq_zero_of_eventuallyEq_zero i j hα0, implies_true, true_and]
 
-/-- For a split family (`α =ᶠ[𝓝 p] 0`) on fibres of real dimension at most `2`
-(`Module.finrank ℝ V ≤ 2`), base-holomorphy of `j` is necessary and sufficient for
-`J.nijenhuis p = 0`. -/
+/-- For a split family ({lean}`α =ᶠ[𝓝 p] 0`) on fibres of real dimension at most $`2`
+({lean}`Module.finrank ℝ V ≤ 2`), base-holomorphy of {lean}`j` is necessary and sufficient for
+{lean}`J.nijenhuis p = 0`. -/
 theorem nijenhuis_eq_zero_iff_of_eventuallyEq_zero_of_finrank_le_two
     [FiniteDimensional ℝ B] [FiniteDimensional ℝ V] (hdim : Module.finrank ℝ V ≤ 2)
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
@@ -314,10 +351,11 @@ theorem nijenhuis_eq_zero_iff_of_eventuallyEq_zero_of_finrank_le_two
   simp only [mixedTerm_of_eventuallyEq_zero i j hα0,
     horizontalTerm_eq_zero_of_eventuallyEq_zero i j hα0, implies_true, and_true]
 
-/-! ### Robbin–Salamon Corrigendum Lemma B (`L_{ζ(a, b)} j = 0`) -/
+/-! ### Robbin–Salamon Corrigendum Lemma B ($`L_{\zeta(a, b)} j = 0`) -/
 
-/-- When `mixedTerm` and `verticalTerm` vanish at `q` (with `j(q)² = -1`), `blockNijenhuisExpr`
-reduces on all vectors `U, W` to `(0, -horizontalTerm i α j q U.1 W.1)`. -/
+/-- When {name}`mixedTerm` and {name}`verticalTerm` vanish at {lean}`q` (with $`j(q)^2 = -1`),
+{name}`blockNijenhuisExpr` reduces on all vectors $`U, W` to
+{lean}`(0, -horizontalTerm i α j q U.1 W.1)`. -/
 private theorem blockNijenhuisExpr_eq (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     {j : B × V → V →L[ℝ] V} {q : B × V} (hα : DifferentiableAt ℝ α q)
     (hj : DifferentiableAt ℝ j q) (hj_sq : ∀ v, j q (j q v) = -v)
@@ -337,8 +375,9 @@ private theorem blockNijenhuisExpr_eq (i : B →L[ℝ] B) {α : B × V → B →
     blockNijenhuisExpr_vertical_vertical i hα hj]
   simp [hmix, hvert]
 
-/-- Restricting the block Lie derivative along a vertical vector field `Z` (`(Z q).1 = 0`) to a
-vertical vector `(0, v)` gives the fibrewise Lie derivative along `y ↦ (Z (p.1, y)).2`. -/
+/-- Restricting the block Lie derivative along a vertical vector field {lean}`Z`
+({lean}`∀ q, (Z q).1 = 0`) to a vertical vector $`(0, v)` gives the fibrewise Lie derivative along
+{lean}`fun y ↦ (Z (p.1, y)).2`. -/
 private theorem lieDerivEndomorphism_vertical_apply (i : B →L[ℝ] B) {α : B × V → B →L[ℝ] V}
     {j : B × V → V →L[ℝ] V} {Z : B × V → B × V} {p : B × V} (hZ : DifferentiableAt ℝ Z p)
     (hZ1 : ∀ q, (Z q).1 = 0) (hα : DifferentiableAt ℝ α p) (hj : DifferentiableAt ℝ j p) (v : V) :
@@ -353,8 +392,8 @@ private theorem lieDerivEndomorphism_vertical_apply (i : B →L[ℝ] B) {α : B 
     fderiv_blockEndomorphism_apply i hα hj, fderiv_fiber_apply hj, hdZ2]
   rw [(Prod.ext (hZ1 p) rfl : Z p = (0, (Z p).2))]; ext <;> simp [hdZ1]
 
-/-- When `mixedTerm` and `verticalTerm` vanish at `q`, `L_{A Y} A (q)` and `A(q) ∘ L_Y A (q)`
-agree on every vertical vector `(0, v)`. -/
+/-- When {name}`mixedTerm` and {name}`verticalTerm` vanish at {lean}`q`, $`L_{A Y} A (q)` and
+$`A(q) \circ L_Y A (q)` agree on every vertical vector $`(0, v)`. -/
 private theorem lieDerivEndomorphism_blockEndomorphism_apply_zero_snd (i : B →L[ℝ] B)
     {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V} {Y : B × V → B × V} {q : B × V}
     (hαq : DifferentiableAt ℝ α q) (hjq : DifferentiableAt ℝ j q) (hjsqq : ∀ v, j q (j q v) = -v)
@@ -371,9 +410,10 @@ private theorem lieDerivEndomorphism_blockEndomorphism_apply_zero_snd (i : B →
   exact eq_of_sub_eq_zero ((lieDerivEndomorphism_apply_sub_apply
     (differentiableAt_blockEndomorphism i hαq hjq) hYq hAsqq (0, v)).trans hN0)
 
-/-- The `J`-compatible lift `q ↦ (c, (1/2) • j(q)(α(q) c))` of a constant base vector `c`, chosen
-so that `blockEndomorphism i α j q (horizontalLiftHalf α j c q) = horizontalLiftHalf α j (i c) q`
-whenever `j(q)² = -1` and `α(q)` is `(i, j(q))`-antilinear. -/
+/-- The $`J`-compatible lift $`q \mapsto (c, (1/2) \cdot j(q)(\alpha(q) c))` of a constant base
+vector {lean}`c`, chosen so that
+$`\operatorname{blockEndomorphism}(i, \alpha, j, q, \operatorname{horizontalLiftHalf}(\alpha, j, c, q)) = \operatorname{horizontalLiftHalf}(\alpha, j, i(c), q)`
+whenever $`j(q)^2 = -1` and $`\alpha(q)` is $`(i, j(q))`-antilinear. -/
 private def horizontalLiftHalf (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V)
     (c : B) (q : B × V) : B × V := (c, (2⁻¹ : ℝ) • j q (α q c))
 
@@ -409,8 +449,8 @@ private theorem eventually_blockEndomorphism_apply_apply {i : B →L[ℝ] B} (hi
   (hj_sq.and hαj).mono fun q ⟨hjq, hαjq⟩ u ↦
     congrArg (· u) ((blockEndomorphism_comp_self_eq_neg_id_iff i α j q).2 ⟨hi, hjq, hαjq⟩)
 
-/-- Express `q ↦ (0, -horizontalTerm i α j q a b)` near `p` as the Nijenhuis Lie-bracket
-combination of the lifts `horizontalLiftHalf α j`. -/
+/-- Express {lean}`fun q ↦ ((0 : V), -horizontalTerm i α j q a b)` near {lean}`p` as the Nijenhuis
+Lie-bracket combination of the lifts {lean}`horizontalLiftHalf α j`. -/
 private theorem neg_horizontalTerm_eventuallyEq_lieBracket {i : B →L[ℝ] B} (hi : ∀ a, i (i a) = -a)
     {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : ContDiffAt ℝ 2 α p) (hj : ContDiffAt ℝ 2 j p)
@@ -444,14 +484,15 @@ private theorem neg_horizontalTerm_eventuallyEq_lieBracket {i : B →L[ℝ] B} (
   exact (lieBracket_apply_sub_lieBracket_eq
     (differentiableAt_blockEndomorphism i hαq hjq) hXaq hXbq hAsqq).symm
 
-/-- Projection `(a, v) ↦ (0, v)` onto the vertical factor of `B × V`. -/
+/-- Projection $`(a, v) \mapsto (0, v)` onto the vertical factor of $`B \times V`. -/
 private def verticalProj : (B × V) →L[ℝ] B × V :=
   (0 : (B × V) →L[ℝ] B).prod (ContinuousLinearMap.snd ℝ B V)
 
 @[simp]
 private theorem verticalProj_apply (w : B × V) : verticalProj w = (0, w.2) := (rfl)
 
-/-- Restriction `(L_{X c} A) ∘ verticalProj` of the block Lie derivative to vertical inputs. -/
+/-- Restriction $`(L_{X c} A) \circ \operatorname{verticalProj}` of the block Lie derivative to
+vertical inputs. -/
 private def verticalLieDeriv (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V)
     (j : B × V → V →L[ℝ] V) (c : B) (q : B × V) : (B × V) →L[ℝ] B × V :=
   (lieDerivEndomorphism (horizontalLiftHalf α j c) (blockEndomorphism i α j) q).comp verticalProj
@@ -461,8 +502,8 @@ private theorem verticalLieDeriv_apply (i : B →L[ℝ] B) (α : B × V → B �
     (j : B × V → V →L[ℝ] V) (c : B) (q w : B × V) : verticalLieDeriv i α j c q w =
       lieDerivEndomorphism (horizontalLiftHalf α j c) (blockEndomorphism i α j) q (0, w.2) := (rfl)
 
-/-- On vertical vectors `(0, v)`, taking `L_{X c₁}` of `L_{X c₂} A` agrees with taking `L_{X c₁}`
-of `verticalLieDeriv i α j c₂` because `D(X c₁)(0, v)` is purely vertical. -/
+/-- On vertical vectors $`(0, v)`, taking $`L_{X c_1}` of $`L_{X c_2} A` agrees with taking
+$`L_{X c_1}` of {lean}`verticalLieDeriv i α j c₂` because $`D(X c_1)(0, v)` is purely vertical. -/
 private theorem lieDerivEndomorphism_lieDerivEndomorphism_eq_verticalLieDeriv (i : B →L[ℝ] B)
     {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : ContDiffAt ℝ 2 α p) (hj : ContDiffAt ℝ 2 j p) (c₁ c₂ : B) (v : V) :
@@ -491,7 +532,8 @@ private theorem lieDerivEndomorphism_lieDerivEndomorphism_eq_verticalLieDeriv (i
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply,
     verticalProj_apply, verticalLieDeriv_apply, hdX]
 
-/-- Near `p`, `verticalLieDeriv i α j (i c)` equals `A ∘ verticalLieDeriv i α j c`. -/
+/-- Near {lean}`p`, {lean}`verticalLieDeriv i α j (i c)` equals
+$`A \circ \operatorname{verticalLieDeriv}(i, \alpha, j, c)`. -/
 private theorem verticalLieDeriv_complex_eventuallyEq {i : B →L[ℝ] B} (hi : ∀ a, i (i a) = -a)
     {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : ContDiffAt ℝ 2 α p) (hj : ContDiffAt ℝ 2 j p)
@@ -513,7 +555,8 @@ private theorem verticalLieDeriv_complex_eventuallyEq {i : B →L[ℝ] B} (hi : 
   exact lieDerivEndomorphism_blockEndomorphism_apply_zero_snd i hαq hjq hjsqq hAsqq hmixq hvertq
     hXcq w.2
 
-/-- Leibniz expansion of `L_{X c₁} (verticalLieDeriv (i c₂))` at `p` on `(0, v)`. -/
+/-- Leibniz expansion of $`L_{X c_1}(\operatorname{verticalLieDeriv}(i c_2))` at {lean}`p` on
+$`(0, v)`. -/
 private theorem lieDerivEndomorphism_verticalLieDeriv_complex_apply {i : B →L[ℝ] B}
     (hi : ∀ a, i (i a) = -a) {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : ContDiffAt ℝ 2 α p) (hj : ContDiffAt ℝ 2 j p)
@@ -547,9 +590,10 @@ private theorem lieDerivEndomorphism_verticalLieDeriv_complex_apply {i : B →L[
     lieDerivEndomorphism_comp (differentiableAt_blockEndomorphism i hα1 hj1) hE_diff]
   simp only [add_apply, ContinuousLinearMap.comp_apply, hDE_eq_EE]
 
-/-- Restricting a vanishing block Lie derivative along `Z q = (0, -horizontalTerm i α j q a b)` to a
-vertical vector `(0, v)` shows that the fibrewise Lie derivative of `j` along `horizontalTerm`
-vanishes at `v`. -/
+/-- Restricting a vanishing block Lie derivative along
+$`Z(q) = (0, -\operatorname{horizontalTerm}(i, \alpha, j, q, a, b))` to a vertical vector $`(0, v)`
+shows that the fibrewise Lie derivative of {lean}`j` along {name}`horizontalTerm` vanishes at
+{lean}`v`. -/
 private theorem lieDerivEndomorphism_horizontalTerm_apply_eq_zero_of_block (i : B →L[ℝ] B)
     {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V} {p : B × V} {a b : B} {v : V}
     (hZ : DifferentiableAt ℝ (fun q ↦ ((0 : B), -horizontalTerm i α j q a b)) p)
@@ -565,11 +609,12 @@ private theorem lieDerivEndomorphism_horizontalTerm_apply_eq_zero_of_block (i : 
   rw [← Pi.neg_def, lieDerivEndomorphism_neg_left, neg_apply, neg_eq_zero] at hsnd
   simpa using hsnd
 
-/-- **Robbin–Salamon Corrigendum Lemma B** (on arbitrary real normed spaces under `C²` regularity):
-if `i² = -1`, `j(q)² = -1`, `α(q)(i a) + j(q)(α(q) a) = 0`, `mixedTerm i α j q = 0`, and
-`verticalTerm j q = 0` on a neighborhood of `p`, then the fibre vector field
-`y ↦ horizontalTerm i α j (p.1, y) a b` has vanishing endomorphism Lie derivative on `j(p.1, ·)`
-at `p.2`. -/
+/-- *Robbin–Salamon Corrigendum Lemma B* (on arbitrary real normed spaces under $`C^2` regularity):
+if $`i^2 = -1`, $`j(q)^2 = -1`, $`\alpha(q)(i a) + j(q)(\alpha(q) a) = 0`,
+$`\operatorname{mixedTerm}(i, \alpha, j, q) = 0`, and $`\operatorname{verticalTerm}(j, q) = 0` on a
+neighborhood of {lean}`p`, then the fibre vector field
+$`y \mapsto \operatorname{horizontalTerm}(i, \alpha, j, (p_1, y), a, b)` has vanishing endomorphism
+Lie derivative on $`j(p_1, \cdot)` at {lean}`p.2`. -/
 theorem lieDerivEndomorphism_horizontalTerm_eq_zero {i : B →L[ℝ] B} (hi : ∀ a, i (i a) = -a)
     {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V} {p : B × V}
     (hα : ContDiffAt ℝ 2 α p) (hj : ContDiffAt ℝ 2 j p)
@@ -634,9 +679,9 @@ theorem lieDerivEndomorphism_horizontalTerm_eq_zero {i : B →L[ℝ] B} (hi : �
   -- Step 3: Restrict `L_Z A (p) (0, v) = 0` to `{p.1} × V` to obtain `L_{ζ(a, b)} j = 0`.
   exact lieDerivEndomorphism_horizontalTerm_apply_eq_zero_of_block i hZ_diff hα1 hj1 hLZ_zero
 
-/-- Surface-fibre (`Module.finrank ℝ V ≤ 2`) version of
-`lieDerivEndomorphism_horizontalTerm_eq_zero`: the `verticalTerm` hypothesis is discharged
-automatically. -/
+/-- Surface-fibre ({lean}`Module.finrank ℝ V ≤ 2`) version of
+{name}`lieDerivEndomorphism_horizontalTerm_eq_zero`: the {name}`verticalTerm` hypothesis is
+discharged automatically. -/
 theorem lieDerivEndomorphism_horizontalTerm_eq_zero_of_finrank_le_two
     [FiniteDimensional ℝ V] (hdim : Module.finrank ℝ V ≤ 2) {i : B →L[ℝ] B} (hi : ∀ a, i (i a) = -a)
     {α : B × V → B →L[ℝ] V} {j : B × V → V →L[ℝ] V} {p : B × V}

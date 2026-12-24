@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Seminorm
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact chart seminorms under coordinate changes
 
 On a compact set contained in the overlap of two charts of the maximal atlas, the
-coordinate derivatives through order `k` in the first chart are bounded by a constant
+coordinate derivatives through order $`k` in the first chart are bounded by a constant
 times any bound on those in the second chart at the transformed points
-(`ContMDiffMap.exists_norm_iteratedFDerivWithin_comp_extend_symm_le`). For preferred
-charts this says that the compact `C^k` seminorm in either chart is bounded by a constant
+({forward}`ContMDiffMap.exists_norm_iteratedFDerivWithin_comp_extend_symm_le`). For preferred
+charts this says that the compact $`C^k` seminorm in either chart is bounded by a constant
 times the seminorm in the other chart on a compact set containing the transformed
 coordinates. The constant is independent of the vector-valued map. This is the
 coordinate-change estimate used in comparing fixed-support smooth test topologies and in
@@ -26,12 +29,12 @@ Derivatives are taken within extended chart targets. In particular, the estimate
 also apply to manifolds with boundary and corners. The compact sets may be empty,
 and the coefficient space need not be finite dimensional.
 
-The analytic input is `ContDiffOn.exists_norm_iteratedFDerivWithin_clm_apply_comp_le`,
+The analytic input is {name}`ContDiffOn.exists_norm_iteratedFDerivWithin_clm_apply_comp_le`,
 the compact Leibniz/Faà di Bruno estimate, applied with the identity fibre map.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.1.
 -/
 
 public section
@@ -87,9 +90,9 @@ theorem chartIteratedFDeriv_eq_iteratedFDerivWithin_coordChange
 
 omit [IsManifold I n M] in
 /-- On a compact subset of the overlap of two charts of the maximal atlas, the coordinate
-derivatives through order `k` of a map in the first chart are bounded by a constant multiple of
-any common bound on its coordinate derivatives through order `k` in the second chart, taken at
-the transformed points. The constant does not depend on the map. -/
+derivatives through order {lean}`k` of a map in the first chart are bounded by a constant multiple
+of any common bound on its coordinate derivatives through order {lean}`k` in the second chart, taken
+at the transformed points. The constant does not depend on the map. -/
 theorem exists_norm_iteratedFDerivWithin_comp_extend_symm_le
     {e e' : OpenPartialHomeomorph M H} (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I n M) {K : Set E} (hK : IsCompact K)
@@ -127,8 +130,8 @@ theorem exists_norm_iteratedFDerivWithin_comp_extend_symm_le
         exact (Finset.single_le_sum (fun j _ ↦ abs_nonneg (C j)) (Finset.mem_univ i')).trans
           (le_add_of_nonneg_right zero_le_one)
 
-/-- On a compact chart overlap, changing coordinates bounds the `C^k` seminorm by a
-constant multiple of the `C^k` seminorm on any compact set containing the transformed
+/-- On a compact chart overlap, changing coordinates bounds the $`C^k` seminorm by a
+constant multiple of the $`C^k` seminorm on any compact set containing the transformed
 coordinates. The constant does not depend on the map being measured. -/
 theorem exists_chartCkSeminorm_le_coordChange
     (x y : M) (K : TopologicalSpace.Compacts (extChartAt I x).target)
@@ -162,7 +165,7 @@ theorem exists_chartCkSeminorm_le_coordChange
   exact hb
 
 /-- A compact set in a chart overlap has a compact coordinate image in the other chart.
-The two compact `C^k` seminorms on this same set of manifold points bound one another,
+The two compact $`C^k` seminorms on this same set of manifold points bound one another,
 with positive constants independent of the map. The membership equation specifies the
 coordinate image exactly, rather than choosing a larger compact neighborhood. -/
 theorem exists_chartCkSeminorm_coordChange

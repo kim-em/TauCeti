@@ -8,21 +8,25 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import TauCeti.Topology.Algebra.Order.Floor
 import TauCeti.Geometry.Diffeomorphism.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of periodizations
 
-Let `ψ` be a homeomorphism of `M` which is `C^n` with a `C^n` inverse, and `G : X × ℝ → M` a `C^n`
-map with `G (y, t + 1) = ψ (G (y, t))` for `t` slightly below `0`. Then the twisted periodization
-`(y, t) ↦ ψ^⌊t⌋ (G (y, fract t))` is `C^n` (`ContMDiff.zpow_floor_comp_fract_snd`): near every
-point it is a translate of `G` followed by a power of `ψ`
-(`TauCeti.apply_zpow_floor_fract_snd_eventuallyEq`), and these powers are `C^n` as elements of the
-group of self-diffeomorphisms. It satisfies the seam relation `u (y, t + 1) = ψ (u (y, t))` for
-every `t`, and agrees with `G` on `X × [0, 1)`.
+Let $`\psi` be a homeomorphism of $`M` which is $`C^n` with a $`C^n` inverse, and
+$`G : X \times \mathbb{R} \to M` a $`C^n` map with $`G (y, t + 1) = \psi (G (y, t))` for $`t`
+slightly below $`0`. Then the twisted periodization
+$`(y, t) \mapsto \psi^{\lfloor t \rfloor}(G(y, \operatorname{fract}(t)))` is $`C^n`
+({forward}`ContMDiff.zpow_floor_comp_fract_snd`): near every point it is a translate of $`G`
+followed by a power of $`\psi` ({name}`TauCeti.apply_zpow_floor_fract_snd_eventuallyEq`), and these
+powers are $`C^n` as elements of the group of self-diffeomorphisms. It satisfies the seam relation
+$`u (y, t + 1) = \psi (u (y, t))` for every $`t`, and agrees with $`G` on $`X \times [0, 1)`.
 
-For `ψ = 1` this says that a `C^n` map `G` which is periodic in its second coordinate near `0`,
-`G (y, t + 1) = G (y, t)` for `t` slightly below `0`, has a `C^n` periodization
-`(y, t) ↦ G (y, fract t)` (`ContMDiff.comp_fract_snd`).
+For $`\psi = 1` this says that a $`C^n` map $`G` which is periodic in its second coordinate near
+$`0`, $`G(y, t + 1) = G(y, t)` for $`t` slightly below $`0`, has a $`C^n` periodization
+$`(y, t) \mapsto G(y, \operatorname{fract}(t))` ({forward}`ContMDiff.comp_fract_snd`).
 -/
 
 public section
@@ -34,10 +38,11 @@ variable {E F HX H X M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Norm
   [ChartedSpace HX X] [TopologicalSpace H] {I : ModelWithCorners ℝ F H} [TopologicalSpace M]
   [ChartedSpace H M] {n : WithTop ℕ∞} {G : X × ℝ → M} {ε : ℝ}
 
-/-- **Twisted periodizations.** Let `ψ` be a homeomorphism which is `C^n` with a `C^n` inverse,
-and `G : X × ℝ → M` a `C^n` map with `G (y, t + 1) = ψ (G (y, t))` for `t` slightly below `0`.
-Then the twisted periodization `(y, t) ↦ ψ^⌊t⌋ (G (y, fract t))` is `C^n`: near every point it is
-`G` translated in `t` and followed by a power of `ψ`. -/
+/-- *Twisted periodizations.* Let {lean}`ψ` be a homeomorphism which is $`C^n` with a $`C^n`
+inverse, and $`G : X \times \mathbb{R} \to M` a $`C^n` map with $`G (y, t + 1) = \psi (G (y, t))`
+for $`t` slightly below $`0`. Then the twisted periodization
+$`(y, t) \mapsto \psi^{\lfloor t \rfloor}(G(y, \operatorname{fract}(t)))` is $`C^n`: near every
+point it is {lean}`G` translated in $`t` and followed by a power of {lean}`ψ`. -/
 theorem ContMDiff.zpow_floor_comp_fract_snd {ψ : M ≃ₜ M} (hψ : ContMDiff I I n ψ)
     (hψ' : ContMDiff I I n ψ.symm) (hG : ContMDiff (J.prod 𝓘(ℝ, ℝ)) I n G) (hε : 0 < ε)
     (hper : ∀ y {t : ℝ}, -ε < t → t < 0 → G (y, t + 1) = ψ (G (y, t))) :
@@ -56,8 +61,8 @@ theorem ContMDiff.zpow_floor_comp_fract_snd {ψ : M ≃ₜ M} (hψ : ContMDiff I
     ((contDiff_id.sub contDiff_const).contMDiff.comp contMDiff_snd)))) z).congr_of_eventuallyEq
     (hloc z)
 
-/-- The periodization `(y, t) ↦ G (y, fract t)` in the second coordinate of a `C^n` map `G` which
-is periodic in its second coordinate near `0` is `C^n`. -/
+/-- The periodization $`(y, t) \mapsto G(y, \operatorname{fract}(t))` in the second coordinate of a
+$`C^n` map {lean}`G` which is periodic in its second coordinate near $`0` is $`C^n`. -/
 theorem ContMDiff.comp_fract_snd (hG : ContMDiff (J.prod 𝓘(ℝ, ℝ)) I n G) (hε : 0 < ε)
     (hper : ∀ y {t : ℝ}, -ε < t → t < 0 → G (y, t + 1) = G (y, t)) :
     ContMDiff (J.prod 𝓘(ℝ, ℝ)) I n fun w : X × ℝ ↦ G (w.1, Int.fract w.2) := by

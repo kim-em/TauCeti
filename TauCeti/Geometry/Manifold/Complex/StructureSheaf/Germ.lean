@@ -9,46 +9,62 @@ public import Mathlib.Order.Filter.Germ.Basic
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 import TauCeti.Geometry.Manifold.ContMDiff.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic germs as germs of functions
 
-An element of the stalk at `x` of the holomorphic structure sheaf is represented by a holomorphic
-function on some open neighbourhood of `x`. Forgetting everything but its values near `x` gives a
-germ of functions in Mathlib's sense, along `𝓝 x` or along any finer filter, for instance the
-punctured neighbourhood filter `𝓝[≠] x`. This file constructs that comparison as a ring
-homomorphism `TauCeti.holomorphicStructureSheaf.toFilterGerm I X x l hl` and proves:
+An element of the stalk at $`x` of the holomorphic structure sheaf is represented by a holomorphic
+function on some open neighbourhood of $`x`. Forgetting everything but its values near $`x` gives a
+germ of functions in Mathlib's sense, along $`\mathcal{N} x` or along any finer filter, for instance
+the punctured neighbourhood filter $`\mathcal{N}[\ne] x`. This file constructs that comparison as a
+ring homomorphism {forward}`TauCeti.holomorphicStructureSheaf.toFilterGerm`, applied to $`I`,
+$`X`, $`x`, a filter $`l` and a proof that $`l \le \mathcal{N} x`, and proves:
 
-* `toFilterGerm_germ`: the germ of a section is the germ of any function agreeing with it on
-  the domain of the section;
-* `toFilterGerm_nhds_injective`: a holomorphic germ is determined by its germ along `𝓝 x`; in
-  particular it vanishes exactly when a representative vanishes near `x`
-  (`eq_zero_iff_of_toFilterGerm_eq`);
-* `toFilterGerm_ringEquivCast`: transporting a germ along an equality of points with
-  `RingEquiv.cast` keeps its representative;
-* `continuousAt_of_toFilterGerm_eq`: a function with the same germ along `𝓝 x` as a holomorphic
-  germ is continuous at `x`;
-* `toFilterGerm_nhdsNE_injective`: when `x` is not isolated, it is even determined by its
-  germ along the punctured neighbourhoods `𝓝[≠] x`, by continuity;
-* `exists_toFilterGerm_nhds_eq_iff`: the image of the comparison along `𝓝 x` consists of the
-  germs of the functions which are complex analytic (`ContMDiffAt` at order `ω`) near `x` (and on a
-  complex normed space, `exists_analyticAt_toFilterGerm_eq`, `exists_toFilterGerm_eq_of_analyticAt`,
-  and `exists_toFilterGerm_nhds_eq_iff_analyticAt` express this directly via `AnalyticAt`);
-* `eval_eq_of_toFilterGerm_eq`: the value of a holomorphic germ is the value of any function
-  with the same germ;
-* `evalEquivOfNhdsEqPure`: at an isolated point (`𝓝 x = pure x`), evaluation identifies the
-  holomorphic stalk at `x` with `ℂ`;
-* `toFilterGerm_stalkPrecomp`: pulling a holomorphic germ back along a complex analytic map `f`
-  is composition of germs with `f`;
-* `quotientMk_comp_stalkPrecomp_bijective`: if an ideal of germs at `p` on a normed space consists
-  of the germs vanishing along a local holomorphic section `σ` of a holomorphic map
-  `π`, then pulling back along `π` identifies the germs at `π p` with the quotient by that ideal.
-  This computes local rings of analytic subsets that are locally graphs.
-  The inverse is composition with `σ` (`toFilterGerm_eq_comp_of_quotientMk_stalkPrecomp_eq`).
+* {forward (full := TauCeti.holomorphicStructureSheaf.toFilterGerm_germ)}`toFilterGerm_germ`: the
+  germ of a section is the germ of any function agreeing with it on the domain of the section;
+* {forward (full := TauCeti.holomorphicStructureSheaf.toFilterGerm_nhds_injective)}`toFilterGerm_nhds_injective`:
+  a holomorphic germ is determined by its germ along $`\mathcal{N} x`; in particular it vanishes
+  exactly when a representative vanishes near $`x`
+  ({forward (full := TauCeti.holomorphicStructureSheaf.eq_zero_iff_of_toFilterGerm_eq)}`eq_zero_iff_of_toFilterGerm_eq`);
+* {forward (full := TauCeti.holomorphicStructureSheaf.toFilterGerm_ringEquivCast)}`toFilterGerm_ringEquivCast`:
+  transporting a germ along an equality of points with {name}`RingEquiv.cast` keeps its
+  representative;
+* {forward (full := TauCeti.holomorphicStructureSheaf.continuousAt_of_toFilterGerm_eq)}`continuousAt_of_toFilterGerm_eq`:
+  a function with the same germ along $`\mathcal{N} x` as a holomorphic germ is continuous at $`x`;
+* {forward (full := TauCeti.holomorphicStructureSheaf.toFilterGerm_nhdsNE_injective)}`toFilterGerm_nhdsNE_injective`:
+  when $`x` is not isolated, it is even determined by its germ along the punctured neighbourhoods
+  $`\mathcal{N}[\ne] x`, by continuity;
+* {forward (full := TauCeti.holomorphicStructureSheaf.exists_toFilterGerm_nhds_eq_iff)}`exists_toFilterGerm_nhds_eq_iff`:
+  the image of the comparison along $`\mathcal{N} x` consists of the germs of the functions which
+  are complex analytic ({name}`ContMDiffAt` at order $`\omega`) near $`x` (and on a complex normed
+  space,
+  {forward (full := TauCeti.holomorphicStructureSheaf.exists_analyticAt_toFilterGerm_eq)}`exists_analyticAt_toFilterGerm_eq`,
+  {forward (full := TauCeti.holomorphicStructureSheaf.exists_toFilterGerm_eq_of_analyticAt)}`exists_toFilterGerm_eq_of_analyticAt`,
+  and
+  {forward (full := TauCeti.holomorphicStructureSheaf.exists_toFilterGerm_nhds_eq_iff_analyticAt)}`exists_toFilterGerm_nhds_eq_iff_analyticAt`
+  express this directly via {name}`AnalyticAt`);
+* {forward (full := TauCeti.holomorphicStructureSheaf.eval_eq_of_toFilterGerm_eq)}`eval_eq_of_toFilterGerm_eq`:
+  the value of a holomorphic germ is the value of any function with the same germ;
+* {forward (full := TauCeti.holomorphicStructureSheaf.evalEquivOfNhdsEqPure)}`evalEquivOfNhdsEqPure`:
+  at an isolated point ($`\mathcal{N} x = \operatorname{pure}(x)`), evaluation identifies the
+  holomorphic stalk at $`x` with $`\mathbb{C}`;
+* {forward (full := TauCeti.holomorphicStructureSheaf.toFilterGerm_stalkPrecomp)}`toFilterGerm_stalkPrecomp`:
+  pulling a holomorphic germ back along a complex analytic map $`f` is composition of germs with
+  $`f`;
+* {forward (full := TauCeti.holomorphicStructureSheaf.quotientMk_comp_stalkPrecomp_bijective)}`quotientMk_comp_stalkPrecomp_bijective`:
+  if an ideal of germs at $`p` on a normed space consists of the germs vanishing along a local
+  holomorphic section $`\sigma` of a holomorphic map $`\pi`, then pulling back along $`\pi`
+  identifies the germs at $`\pi p` with the quotient by that ideal. This computes local rings of
+  analytic subsets that are locally graphs. The inverse is composition with $`\sigma`
+  ({forward (full := TauCeti.holomorphicStructureSheaf.toFilterGerm_eq_comp_of_quotientMk_stalkPrecomp_eq)}`toFilterGerm_eq_comp_of_quotientMk_stalkPrecomp_eq`).
   For a principal ideal, the hypothesis follows from a division lemma along the section
-  (`mem_span_singleton_iff_eventually_comp_eq_zero`).
+  ({forward (full := TauCeti.holomorphicStructureSheaf.mem_span_singleton_iff_eventually_comp_eq_zero)}`mem_span_singleton_iff_eventually_comp_eq_zero`).
 
-The holomorphic germ of a globally analytic function is `germOfContMDiff`.
+The holomorphic germ of a globally analytic function is
+{forward (full := TauCeti.holomorphicStructureSheaf.germOfContMDiff)}`germOfContMDiff`.
 
 This is the bridge between the categorical stalk and concrete function germs, used to compare
 holomorphic germs with meromorphic germs on punctured neighbourhoods.
@@ -65,8 +81,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℂ E H)
   (X : Type) [TopologicalSpace X] [ChartedSpace H X]
 
-/-- The germ along `l ≤ 𝓝 x` of a function agreeing on `U ∋ x` with a section on `U` does not
-depend on the values of the function off `U`. -/
+/-- The germ along {lean}`l ≤ 𝓝 x` of a function agreeing on $`U \ni x` with a section on {lean}`U`
+does not depend on the values of the function off {lean}`U`. -/
 private theorem coe_extend_eq {U : Opens X} {x : X} (hx : x ∈ U) {l : Filter X} (hl : l ≤ 𝓝 x)
     (f : (holomorphicStructureSheaf I X).obj.obj (op U)) (g : X → ℂ)
     (hfg : ∀ y : U, toFun I X (op U) f y = g y) :
@@ -74,7 +90,7 @@ private theorem coe_extend_eq {U : Opens X} {x : X} (hx : x ∈ U) {l : Filter X
   Germ.coe_eq.2 <| (Eventually.filter_mono hl (U.isOpen.mem_nhds hx)).mono fun y hy ↦
     (extend_apply _ (⟨y, hy⟩ : U)).trans (hfg ⟨y, hy⟩)
 
-/-- The germ along `l ≤ 𝓝 x` of a section on a neighbourhood `U` of `x`, as a ring
+/-- The germ along {lean}`l ≤ 𝓝 x` of a section on a neighbourhood {lean}`U` of {lean}`x`, as a ring
 homomorphism. -/
 private def sectionToFilterGerm {U : Opens X} {x : X} (hx : x ∈ U) {l : Filter X}
     (hl : l ≤ 𝓝 x) : (holomorphicStructureSheaf I X).obj.obj (op U) →+* Germ l ℂ where
@@ -89,7 +105,7 @@ private def sectionToFilterGerm {U : Opens X} {x : X} (hx : x ∈ U) {l : Filter
     exact add_apply f g y
 
 /-- The comparison of holomorphic germs with germs of functions, as a morphism in
-`CommRingCat`. -/
+{name}`CommRingCat`. -/
 private def toFilterGermHom (x : X) (l : Filter X) (hl : l ≤ 𝓝 x) :
     (holomorphicStructureSheaf I X).presheaf.stalk x ⟶ CommRingCat.of (Germ l ℂ) :=
   colimit.desc ((OpenNhds.inclusion (X := TopCat.of X) x).op ⋙
@@ -109,9 +125,9 @@ private def toFilterGermHom (x : X) (l : Filter X) (hl : l ≤ 𝓝 x) :
                 ((OpenNhds.inclusion (X := TopCat.of X) x).map h.unop).op f y).trans
                 (extend_apply _ _).symm } }
 
-/-- The comparison of holomorphic germs at `x` with germs of functions along a filter `l` finer
-than `𝓝 x`: the germ of a section is the germ along `l` of any function agreeing with the section
-on its domain (`toFilterGerm_germ`). -/
+/-- The comparison of holomorphic germs at {lean}`x` with germs of functions along a filter
+{lean}`l` finer than {lean}`𝓝 x`: the germ of a section is the germ along {lean}`l` of any function
+agreeing with the section on its domain ({forward}`toFilterGerm_germ`). -/
 def toFilterGerm (x : X) (l : Filter X) (hl : l ≤ 𝓝 x) :
     (holomorphicStructureSheaf I X).presheaf.stalk x →+* Germ l ℂ :=
   (toFilterGermHom I X x l hl).hom
@@ -148,20 +164,21 @@ theorem toFilterGerm_algebraMap_stalk {x : X} {l : Filter X} (hl : l ≤ 𝓝 x)
   exact toFilterGerm_germ hl (U := ⊤) trivial (algebraMap ℂ _ c) (fun _ ↦ c)
     (algebraMap_apply (op ⊤) c)
 
-/-- The holomorphic germ at `x` of a function which is complex analytic on all of `X`. -/
+/-- The holomorphic germ at {lean}`x` of a function which is complex analytic on all of {lean}`X`.
+-/
 def germOfContMDiff (f : X → ℂ) (hf : ContMDiff I 𝓘(ℂ) ω f) (x : X) :
     (holomorphicStructureSheaf I X).presheaf.stalk x :=
   ConcreteCategory.hom ((holomorphicStructureSheaf I X).presheaf.germ ⊤ x trivial)
     (ofContMDiff (fun y : (⊤ : Opens X) ↦ f y) (hf.comp contMDiff_subtypeVal))
 
-/-- The holomorphic germ of a globally analytic function `f` is the germ of `f`. -/
+/-- The holomorphic germ of a globally analytic function {lean}`f` is the germ of {lean}`f`. -/
 @[simp]
 theorem toFilterGerm_germOfContMDiff (f : X → ℂ) (hf : ContMDiff I 𝓘(ℂ) ω f) {x : X}
     {l : Filter X} (hl : l ≤ 𝓝 x) : toFilterGerm I X x l hl (germOfContMDiff f hf x) = f :=
   toFilterGerm_germ hl trivial _ f fun y ↦ ofContMDiff_apply _ _ y
 
-/-- Every holomorphic germ at `x` is represented by a function which is complex analytic near
-`x`, simultaneously along every filter finer than `𝓝 x`. -/
+/-- Every holomorphic germ at {lean}`x` is represented by a function which is complex analytic near
+{lean}`x`, simultaneously along every filter finer than {lean}`𝓝 x`. -/
 theorem exists_toFilterGerm_eq (x : X)
     (s : (holomorphicStructureSheaf I X).presheaf.stalk x) :
     ∃ f : X → ℂ, (∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℂ) ω f y) ∧
@@ -172,8 +189,8 @@ theorem exists_toFilterGerm_eq (x : X)
   filter_upwards [U.isOpen.mem_nhds hx] with y hy
   exact contMDiffAt_extend f ⟨y, hy⟩
 
-/-- A function which is complex analytic near `x` has a holomorphic germ at `x`, with the same
-germ as the function along every filter finer than `𝓝 x`. -/
+/-- A function which is complex analytic near {lean}`x` has a holomorphic germ at {lean}`x`, with
+the same germ as the function along every filter finer than {lean}`𝓝 x`. -/
 theorem exists_toFilterGerm_eq_of_eventually_contMDiffAt {x : X} {f : X → ℂ}
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℂ) ω f y) :
     ∃ s : (holomorphicStructureSheaf I X).presheaf.stalk x,
@@ -199,7 +216,7 @@ theorem eventually_contMDiffAt_of_analyticAt {f : ℂ → ℂ} {a : ℂ} (hf : A
     ∀ᶠ z in 𝓝 a, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ω f z :=
   hf.eventually_analyticAt.mono fun _ hz ↦ contMDiffAt_iff_contDiffAt.mpr hz.contDiffAt
 
-/-- A holomorphic germ is determined by its germ along `𝓝 x`. -/
+/-- A holomorphic germ is determined by its germ along {lean}`𝓝 x`. -/
 theorem toFilterGerm_nhds_injective (x : X) :
     Injective (toFilterGerm I X x (𝓝 x) le_rfl) := by
   rw [injective_iff_map_eq_zero]
@@ -216,15 +233,15 @@ theorem toFilterGerm_nhds_injective (x : X) :
   exact (extend_apply _ (Opens.inclusion hWU y)).symm.trans
     (ht y y.property).1
 
-/-- A holomorphic germ vanishes exactly when a function with the same germ along `𝓝 x` vanishes
-near `x`. -/
+/-- A holomorphic germ vanishes exactly when a function with the same germ along {lean}`𝓝 x`
+vanishes near {lean}`x`. -/
 theorem eq_zero_iff_of_toFilterGerm_eq {x : X}
     {s : (holomorphicStructureSheaf I X).presheaf.stalk x} {f : X → ℂ}
     (h : toFilterGerm I X x (𝓝 x) le_rfl s = f) : s = 0 ↔ f =ᶠ[𝓝 x] 0 := by
   rw [← (toFilterGerm_nhds_injective x).eq_iff, h, map_zero, ← Germ.coe_zero, Germ.coe_eq]
 
-/-- If a holomorphic germ `s` divides `t`, then near `x` a function representing `t` vanishes at
-every zero of a function representing `s`. -/
+/-- If a holomorphic germ {lean}`s` divides {lean}`t`, then near {lean}`x` a function representing
+{lean}`t` vanishes at every zero of a function representing {lean}`s`. -/
 theorem eventually_eq_zero_of_dvd {x : X}
     {s t : (holomorphicStructureSheaf I X).presheaf.stalk x} {f g : X → ℂ}
     (hf : toFilterGerm I X x (𝓝 x) le_rfl s = f) (hg : toFilterGerm I X x (𝓝 x) le_rfl t = g)
@@ -235,7 +252,7 @@ theorem eventually_eq_zero_of_dvd {x : X}
   filter_upwards [hg] with y hy h0
   rw [← hy, Pi.mul_apply, h0, zero_mul]
 
-/-- Transporting a holomorphic germ along an equality of points `x = y` with `RingEquiv.cast`
+/-- Transporting a holomorphic germ along an equality of points $`x = y` with {name}`RingEquiv.cast`
 keeps its representative. This lets coordinate changes that fix a point only propositionally
 compare germs at the two descriptions of the point. -/
 theorem toFilterGerm_ringEquivCast {x y : X} (h : x = y)
@@ -246,7 +263,8 @@ theorem toFilterGerm_ringEquivCast {x y : X} (h : x = y)
   subst h
   exact hs
 
-/-- Any function with the same germ along `𝓝 x` as a holomorphic germ is continuous at `x`. -/
+/-- Any function with the same germ along {lean}`𝓝 x` as a holomorphic germ is continuous at
+{lean}`x`. -/
 theorem continuousAt_of_toFilterGerm_eq {x : X}
     {s : (holomorphicStructureSheaf I X).presheaf.stalk x} {f : X → ℂ}
     (h : toFilterGerm I X x (𝓝 x) le_rfl s = f) : ContinuousAt f x := by
@@ -266,8 +284,8 @@ theorem toFilterGerm_nhdsNE_injective (x : X) [(𝓝[≠] x).NeBot] :
   refine (eq_zero_iff_of_toFilterGerm_eq (hfs _ le_rfl)).2 ?_
   exact (hc.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (g := fun _ ↦ 0) continuousAt_const).1 hs
 
-/-- A function has a holomorphic germ at `x` with the same germ along `𝓝 x` exactly when it is
-complex analytic near `x`. -/
+/-- A function has a holomorphic germ at {lean}`x` with the same germ along {lean}`𝓝 x` exactly when
+it is complex analytic near {lean}`x`. -/
 theorem exists_toFilterGerm_nhds_eq_iff {x : X} {f : X → ℂ} :
     (∃ s, toFilterGerm I X x (𝓝 x) le_rfl s = f) ↔ ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℂ) ω f y := by
   refine ⟨fun ⟨s, hs⟩ ↦ ?_, fun hf ↦
@@ -278,7 +296,7 @@ theorem exists_toFilterGerm_nhds_eq_iff {x : X} {f : X → ℂ} :
   exact hy.congr_of_eventuallyEq hgf.symm
 
 /-- The value of a holomorphic germ is the value at the base point of any function with the same
-germ along `𝓝 x`. -/
+germ along {lean}`𝓝 x`. -/
 theorem eval_eq_of_toFilterGerm_eq {x : X} {s : (holomorphicStructureSheaf I X).presheaf.stalk x}
     {f : X → ℂ} (h : toFilterGerm I X x (𝓝 x) le_rfl s = f) : eval I X x s = f x := by
   obtain ⟨U, hx, g, rfl⟩ := (holomorphicStructureSheaf I X).presheaf.exists_germ_eq s
@@ -287,14 +305,15 @@ theorem eval_eq_of_toFilterGerm_eq {x : X} {s : (holomorphicStructureSheaf I X).
   rw [eval_germ, ← h.eq_of_nhds]
   exact (extend_apply _ (⟨x, hx⟩ : U)).symm
 
-/-- The value of the holomorphic germ of a globally analytic function `f` at `x` is `f x`. -/
+/-- The value of the holomorphic germ of a globally analytic function {lean}`f` at {lean}`x` is
+{lean}`f x`. -/
 @[simp]
 theorem eval_germOfContMDiff (f : X → ℂ) (hf : ContMDiff I 𝓘(ℂ) ω f) (x : X) :
     eval I X x (germOfContMDiff f hf x) = f x :=
   eval_eq_of_toFilterGerm_eq (toFilterGerm_germOfContMDiff f hf le_rfl)
 
-/-- At an isolated point (`𝓝 x = pure x`), evaluation identifies the holomorphic stalk at `x`
-with `ℂ`. -/
+/-- At an isolated point ({lean}`𝓝 x = pure x`), evaluation identifies the holomorphic stalk at
+{lean}`x` with $`\mathbb{C}`. -/
 def evalEquivOfNhdsEqPure (I : ModelWithCorners ℂ E H) {x : X} (hx : 𝓝 x = pure x) :
     (holomorphicStructureSheaf I X).presheaf.stalk x ≃+* ℂ :=
   RingEquiv.ofBijective (eval I X x)
@@ -305,7 +324,7 @@ def evalEquivOfNhdsEqPure (I : ModelWithCorners ℂ E H) {x : X} (hx : 𝓝 x = 
       exact eventually_pure.2 ((eval_eq_of_toFilterGerm_eq (hφ _ le_rfl)).symm.trans hs),
       eval_surjective I X x⟩
 
-/-- Evaluating the stalk isomorphism at an isolated point agrees with `eval`. -/
+/-- Evaluating the stalk isomorphism at an isolated point agrees with {name}`eval`. -/
 @[simp]
 theorem evalEquivOfNhdsEqPure_apply (I : ModelWithCorners ℂ E H) {x : X} (hx : 𝓝 x = pure x)
     (s : (holomorphicStructureSheaf I X).presheaf.stalk x) :
@@ -325,7 +344,8 @@ theorem eval_evalEquivOfNhdsEqPure_symm (I : ModelWithCorners ℂ E H) {x : X} (
     (c : ℂ) : eval I X x ((evalEquivOfNhdsEqPure I hx).symm c) = c := by
   rw [← evalEquivOfNhdsEqPure_apply I hx, RingEquiv.apply_symm_apply]
 
-/-- At an isolated point, the inverse of `evalEquivOfNhdsEqPure` sends `c` to the constant germ. -/
+/-- At an isolated point, the inverse of {name}`evalEquivOfNhdsEqPure` sends {lean}`c` to the
+constant germ. -/
 theorem evalEquivOfNhdsEqPure_symm_apply (I : ModelWithCorners ℂ E H) {x : X} (hx : 𝓝 x = pure x)
     (c : ℂ) :
     (evalEquivOfNhdsEqPure I hx).symm c = germOfContMDiff (fun _ ↦ c) contMDiff_const x :=
@@ -335,8 +355,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℂ E' H'}
   {Y : Type} [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- The germ of the pullback of a holomorphic germ along a complex analytic map `f` is the
-composition with `f` of the germ. -/
+/-- The germ of the pullback of a holomorphic germ along a complex analytic map {lean}`f` is the
+composition with {lean}`f` of the germ. -/
 theorem toFilterGerm_stalkPrecomp (f : X → Y) (hf : ContMDiff I J ω f) (x : X)
     (s : (holomorphicStructureSheaf J Y).presheaf.stalk (f x)) :
     toFilterGerm I X x (𝓝 x) le_rfl (stalkPrecomp I X f hf x s) =
@@ -349,8 +369,8 @@ theorem toFilterGerm_stalkPrecomp (f : X → Y) (hf : ContMDiff I J ω f) (x : X
     _ fun y ↦ (precomp_apply I X f hf (op U) g y).trans (hg ⟨f y.val, y.property⟩)).trans
     (Germ.coe_compTendsto _ _).symm
 
-/-- Pulling back the holomorphic germ of a globally analytic function `g` along a complex analytic
-map `f` gives the holomorphic germ of `g ∘ f`. -/
+/-- Pulling back the holomorphic germ of a globally analytic function {lean}`g` along a complex
+analytic map {lean}`f` gives the holomorphic germ of $`g \circ f`. -/
 @[simp]
 theorem stalkPrecomp_germOfContMDiff (f : X → Y) (hf : ContMDiff I J ω f) (g : Y → ℂ)
     (hg : ContMDiff J 𝓘(ℂ) ω g) (x : X) :
@@ -364,8 +384,8 @@ section NormedSpace
 
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- On a complex normed space, every holomorphic germ at `p` is represented by a function
-analytic at `p`, simultaneously along every filter finer than `𝓝 p`. -/
+/-- On a complex normed space, every holomorphic germ at {lean}`p` is represented by a function
+analytic at {lean}`p`, simultaneously along every filter finer than {lean}`𝓝 p`. -/
 theorem exists_analyticAt_toFilterGerm_eq (p : V)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p) :
     ∃ φ : V → ℂ, AnalyticAt ℂ φ p ∧
@@ -373,16 +393,16 @@ theorem exists_analyticAt_toFilterGerm_eq (p : V)
   obtain ⟨φ, hφ_cm, hφ⟩ := exists_toFilterGerm_eq p s
   exact ⟨φ, contMDiffAt_modelSpace_omega_iff_analyticAt.1 hφ_cm.self_of_nhds, hφ⟩
 
-/-- On a complex normed space, a function analytic at `p` has a holomorphic germ at `p`, with
-the same germ along every filter finer than `𝓝 p`. -/
+/-- On a complex normed space, a function analytic at {lean}`p` has a holomorphic germ at {lean}`p`,
+with the same germ along every filter finer than {lean}`𝓝 p`. -/
 theorem exists_toFilterGerm_eq_of_analyticAt {p : V} {φ : V → ℂ} (hφ : AnalyticAt ℂ φ p) :
     ∃ s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p,
       ∀ (l : Filter V) (hl : l ≤ 𝓝 p), toFilterGerm 𝓘(ℂ, V) V p l hl s = φ :=
   exists_toFilterGerm_eq_of_eventually_contMDiffAt
     (hφ.eventually_analyticAt.mono fun _ ↦ contMDiffAt_modelSpace_omega_iff_analyticAt.2)
 
-/-- On a complex normed space, a function has a holomorphic germ at `p` with the same germ
-along `𝓝 p` exactly when it is analytic at `p`. -/
+/-- On a complex normed space, a function has a holomorphic germ at {lean}`p` with the same germ
+along {lean}`𝓝 p` exactly when it is analytic at {lean}`p`. -/
 theorem exists_toFilterGerm_nhds_eq_iff_analyticAt {p : V} {φ : V → ℂ} :
     (∃ s, toFilterGerm 𝓘(ℂ, V) V p (𝓝 p) le_rfl s = φ) ↔ AnalyticAt ℂ φ p :=
   exists_toFilterGerm_nhds_eq_iff.trans
@@ -391,18 +411,18 @@ theorem exists_toFilterGerm_nhds_eq_iff_analyticAt {p : V} {φ : V → ℂ} :
 
 end NormedSpace
 
-/-! ### Germs along a holomorphic section -/
+/-! ## Germs along a holomorphic section -/
 
 section HolomorphicSection
 
 variable {V W : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- **Principal ideals of germs vanishing along a map.** Let `e` be a holomorphic germ at `p`
-represented by `F`, and `σ` a map tending to `p` along which `F` vanishes. If every function
-analytic at `p` and vanishing along `σ` is, near `p`, the product of `F` with a function analytic
-at `p`, then a germ at `p` lies in the ideal generated by `e` exactly when it vanishes along
-`σ`. -/
+/-- *Principal ideals of germs vanishing along a map.* Let {lean}`e` be a holomorphic germ at
+{lean}`p` represented by {lean}`F`, and {lean}`σ` a map tending to {lean}`p` along which {lean}`F`
+vanishes. If every function analytic at {lean}`p` and vanishing along {lean}`σ` is, near {lean}`p`,
+the product of {lean}`F` with a function analytic at {lean}`p`, then a germ at {lean}`p` lies in the
+ideal generated by {lean}`e` exactly when it vanishes along {lean}`σ`. -/
 theorem mem_span_singleton_iff_eventually_comp_eq_zero {Y : Type*} [TopologicalSpace Y] {p : V}
     {e : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p} {F : V → ℂ}
     (heF : toFilterGerm 𝓘(ℂ, V) V p (𝓝 p) le_rfl e = F) {σ : Y → V} {w₀ : Y}
@@ -432,10 +452,11 @@ theorem mem_span_singleton_iff_eventually_comp_eq_zero {Y : Type*} [TopologicalS
     filter_upwards [hGK] with q hq
     rw [hq, Pi.mul_apply, mul_comm]
 
-/-- **Inverting pullback along a holomorphic section.** Let `σ` be a local section of `π : V → W`
-near `π p`, and `J` an ideal of the holomorphic germs at `p` consisting exactly of the germs
-vanishing along `σ`. If the pullback along `π` of a germ `h` at `π p` agrees modulo `J` with a
-germ represented by `G`, then `h` is represented by `G ∘ σ`. -/
+/-- *Inverting pullback along a holomorphic section.* Let {lean}`σ` be a local section of
+$`\pi : V \to W` near {lean}`π p`, and {lean}`J` an ideal of the holomorphic germs at {lean}`p`
+consisting exactly of the germs vanishing along {lean}`σ`. If the pullback along {lean}`π` of a germ
+{lean}`h` at {lean}`π p` agrees modulo {lean}`J` with a germ represented by {lean}`G`, then
+{lean}`h` is represented by $`G \circ \sigma`. -/
 theorem toFilterGerm_eq_comp_of_quotientMk_stalkPrecomp_eq {π : V → W}
     (hπ : ContMDiff 𝓘(ℂ, V) 𝓘(ℂ, W) ω π) {σ : W → V} {p : V}
     (hπσ : ∀ᶠ w in 𝓝 (π p), π (σ w) = w)
@@ -456,10 +477,11 @@ theorem toFilterGerm_eq_comp_of_quotientMk_stalkPrecomp_eq {π : V → W}
   filter_upwards [hHG, hπσ] with w hw hπw
   rwa [Pi.sub_apply, Function.comp_apply, hπw, sub_eq_zero] at hw
 
-/-- **Germs on the image of a holomorphic section.** Let `π : V → W` be holomorphic and `σ` a
-local holomorphic section of `π` near `π p`. If an ideal `J` of the holomorphic germs
-at `p` consists exactly of the germs vanishing along `σ`, then pulling back along `π` identifies
-the holomorphic germs at `π p` with the germs at `p` modulo `J`. -/
+/-- *Germs on the image of a holomorphic section.* Let $`\pi : V \to W` be holomorphic and {lean}`σ`
+a local holomorphic section of {lean}`π` near {lean}`π p`. If an ideal {lean}`J` of the holomorphic
+germs at {lean}`p` consists exactly of the germs vanishing along {lean}`σ`, then pulling back along
+{lean}`π` identifies the holomorphic germs at {lean}`π p` with the germs at {lean}`p` modulo
+{lean}`J`. -/
 theorem quotientMk_comp_stalkPrecomp_bijective {π : V → W} (hπ : ContMDiff 𝓘(ℂ, V) 𝓘(ℂ, W) ω π)
     {σ : W → V} {p : V} (hσ : ContDiffAt ℂ ω σ (π p))
     (hπσ : ∀ᶠ w in 𝓝 (π p), π (σ w) = w)

@@ -12,6 +12,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.NormalCol
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.Topology
 
+set_option doc.verso true
+
 /-!
 # Separation by compact two-sided hypersurfaces
 

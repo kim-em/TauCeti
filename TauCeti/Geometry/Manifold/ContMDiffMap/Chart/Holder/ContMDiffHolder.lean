@@ -8,27 +8,32 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Holder.Atlas
 public import TauCeti.Geometry.Manifold.ContMDiff.Holder
 import TauCeti.Geometry.Manifold.ExtChartAt.WrittenInModelSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite-atlas Hölder space is the space of `C^{k,α}` maps
+# The finite-atlas Hölder space is the space of $`C^{k,\alpha}` maps
 
-Let `A` be a compact chart atlas of a boundaryless `C^{k+1}` manifold `M` modelled on a real
-normed space, and `α ≤ 1`. A vector-valued `C^k` map has `α`-Hölder `k`th
-coordinate derivatives on the pieces of `A` exactly when it is `C^{k,α}` in the sense of
-`TauCeti.ContMDiffHolder`, which asks for a Hölder bound on a small relative ball around each point
-in its preferred chart (`TauCeti.CompactChartAtlas.forall_memChartHolder_iff_contMDiffHolder`). So
-the set `A.CkHolderSpace k α F` does not depend on `A` and is the set of `C^{k,α}` maps
-(`TauCeti.CompactChartAtlas.CkHolderSpace.contMDiffHolder`,
-`TauCeti.CompactChartAtlas.CkHolderSpace.ofContMDiffHolder`).
+Let $`A` be a compact chart atlas of a boundaryless $`C^{k+1}` manifold $`M` modelled on a real
+normed space, and $`\alpha \le 1`. A vector-valued $`C^k` map has $`\alpha`-Hölder $`k`th coordinate
+derivatives on the pieces of $`A` exactly when it is $`C^{k,\alpha}` in the sense of
+{name}`TauCeti.ContMDiffHolder`, which asks for a Hölder bound on a small relative ball around each
+point in its preferred chart
+({forward}`TauCeti.CompactChartAtlas.forall_memChartHolder_iff_contMDiffHolder`). So the set
+{name}`TauCeti.CompactChartAtlas.CkHolderSpace` of $`A` with parameters $`k`, $`\alpha` and $`F`
+(written A.CkHolderSpace k α F) does not depend on $`A` and is the set of $`C^{k,\alpha}` maps
+({forward}`TauCeti.CompactChartAtlas.CkHolderSpace.contMDiffHolder`,
+{forward}`TauCeti.CompactChartAtlas.CkHolderSpace.ofContMDiffHolder`).
 
 On a relative ball inside the chart target, derivatives within the ball are derivatives within the
 target, so the two definitions compare the same derivative fields
-(`ContMDiffMap.contMDiffHolderAt_of_holderOnWith_chartIteratedFDeriv`,
-`TauCeti.ContMDiffHolderAt.exists_memChartHolder_ball`). From the pieces to the balls,
-`ContMDiffMap.MemChartHolder.of_cover` gives Hölder bounds in the chart at each point on compact
-sets; back from the balls, the balls around all points have relative interiors covering `M`. If
-`M` is nonempty, a piece of `A` is a compact neighbourhood in the model space, which is therefore
-finite-dimensional, so the relative closed balls in the charts are compact.
+({forward}`ContMDiffMap.contMDiffHolderAt_of_holderOnWith_chartIteratedFDeriv`,
+{forward}`TauCeti.ContMDiffHolderAt.exists_memChartHolder_ball`). From the pieces to the balls,
+{name}`ContMDiffMap.MemChartHolder.of_cover` gives Hölder bounds in the chart at each point on
+compact sets; back from the balls, the balls around all points have relative interiors covering
+$`M`. If $`M` is nonempty, a piece of $`A` is a compact neighbourhood in the model space, which is
+therefore finite-dimensional, so the relative closed balls in the charts are compact.
 -/
 
 public section
@@ -45,8 +50,9 @@ namespace ContMDiffMap
 
 variable [IsManifold I k M]
 
-/-- A `C^k` map whose `k`th coordinate derivative in the chart at `x` is `α`-Hölder on a relative
-ball around `extChartAt I x x` inside the chart target is `C^{k,α}` at `x`. -/
+/-- A $`C^k` map whose {lean}`k`th coordinate derivative in the chart at {lean}`x` is
+{lean}`α`-Hölder on a relative ball around {lean}`extChartAt I x x` inside the chart target is
+$`C^{k,\alpha}` at {lean}`x`. -/
 theorem contMDiffHolderAt_of_holderOnWith_chartIteratedFDeriv (f : C^k⟮I, M; 𝓘(ℝ, F), F⟯)
     (x : M) {r : ℝ} (hr : 0 < r)
     (hsub : range I ∩ Metric.ball (extChartAt I x x) r ⊆ (extChartAt I x).target) {C : ℝ≥0}
@@ -68,8 +74,9 @@ namespace TauCeti
 
 variable [IsManifold I k M]
 
-/-- A `C^k` map that is `C^{k,α}` at `x` has `α`-Hölder `k`th coordinate derivative in the chart
-at `x` on a relative ball around `extChartAt I x x` inside the chart target. -/
+/-- A $`C^k` map that is $`C^{k,\alpha}` at {lean}`x` has {lean}`α`-Hölder {lean}`k`th coordinate
+derivative in the chart at {lean}`x` on a relative ball around {lean}`extChartAt I x x` inside the
+chart target. -/
 theorem ContMDiffHolderAt.exists_memChartHolder_ball {f : C^k⟮I, M; 𝓘(ℝ, F), F⟯} {x : M}
     (hf : ContMDiffHolderAt I 𝓘(ℝ, F) k α f x) :
     ∃ r > 0, range I ∩ Metric.ball (extChartAt I x x) r ⊆ (extChartAt I x).target ∧
@@ -89,9 +96,9 @@ namespace CompactChartAtlas
 
 variable [I.Boundaryless] [IsManifold I (k + 1) M]
 
-/-- **The pieces of a compact chart atlas test `C^{k,α}` regularity.** For `α ≤ 1`, a `C^k` map
-has `α`-Hölder `k`th coordinate derivatives on the pieces of a compact chart atlas exactly when it
-is `C^{k,α}`. -/
+/-- *The pieces of a compact chart atlas test $`C^{k,\alpha}` regularity.* For $`\alpha \le 1`, a
+$`C^k` map has {lean}`α`-Hölder {lean}`k`th coordinate derivatives on the pieces of a compact chart
+atlas exactly when it is $`C^{k,\alpha}`. -/
 theorem forall_memChartHolder_iff_contMDiffHolder (A : CompactChartAtlas I M) (hα : α ≤ 1)
     {f : C^k⟮I, M; 𝓘(ℝ, F), F⟯} :
     (∀ i, ContMDiffMap.MemChartHolder (A.center i) (A.piece i) k le_rfl α f) ↔
@@ -133,13 +140,14 @@ theorem forall_memChartHolder_iff_contMDiffHolder (A : CompactChartAtlas I M) (h
 
 namespace CkHolderSpace
 
-/-- An element of the finite-atlas Hölder space `C^{k,α}(M, F)` is `C^{k,α}`, for `α ≤ 1`. -/
+/-- An element of the finite-atlas Hölder space $`C^{k,\alpha}(M, F)` is $`C^{k,\alpha}`, for
+$`\alpha \le 1`. -/
 theorem contMDiffHolder {A : CompactChartAtlas I M} (hα : α ≤ 1) (f : A.CkHolderSpace k α F) :
     ContMDiffHolder I 𝓘(ℝ, F) k α f :=
   (forall_memChartHolder_iff_contMDiffHolder A hα).1 (memChartHolder f)
 
-/-- A `C^{k,α}` map, for `α ≤ 1`, as an element of the finite-atlas Hölder space
-`C^{k,α}(M, F)`. -/
+/-- A $`C^{k,\alpha}` map, for $`\alpha \le 1`, as an element of the finite-atlas Hölder space
+$`C^{k,\alpha}(M, F)`. -/
 noncomputable def ofContMDiffHolder (A : CompactChartAtlas I M) (hα : α ≤ 1)
     (f : C^k⟮I, M; 𝓘(ℝ, F), F⟯) (hf : ContMDiffHolder I 𝓘(ℝ, F) k α f) :
     A.CkHolderSpace k α F :=

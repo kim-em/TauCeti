@@ -10,76 +10,85 @@ import TauCeti.Analysis.InnerProductSpace.LinearPMap.Green
 import TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.CompactResolvent
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Topology.LocallyConstant.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge theorem for de Rham cohomology
 
-Let `M` be a compact oriented Riemannian manifold without boundary, modelled on `ℝⁿ`, with a
-smooth metric, of dimension `m`. This file proves the **Hodge theorem**: every de Rham class of
-`M`, in every degree `k ≤ m`, has exactly one harmonic representative, and the de Rham cohomology
-of `M` is finite-dimensional in every degree `k ≤ m`.
+Let $`M` be a compact oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`,
+with a smooth metric, of dimension $`m`. This file proves the *Hodge theorem*: every de Rham class
+of $`M`, in every degree $`k \le m`, has exactly one harmonic representative, and the de Rham
+cohomology of $`M` is finite-dimensional in every degree $`k \le m`.
 
-The analytic input is the **Poisson equation** in the intermediate degrees `0 < k + 1 < m`: for
-a smooth `(k + 1)`-form `φ` with harmonic projection `H φ` (`TauCeti.harmonicProjection`), there
-is a smooth form `β` with `Δβ = φ - H φ`
-(`TauCeti.exists_hodgeLaplacian_eq_sub_harmonicProjection`).
-Indeed the `L²` class of `φ - H φ` is orthogonal to the `L²` harmonic space, the kernel of the
-self-adjoint `L²` Hodge Laplacian, which has compact resolvent
-(`TauCeti.L2Form.hasCompactResolvent_hodgeLaplacian`), so it lies in its range
-(`IsSelfAdjoint.exists_apply_eq_iff_mem_orthogonal_ker`); and a solution `u` of `Δu = f` with `f`
-smooth is smooth, by elliptic regularity (`TauCeti.L2Form.mem_range_toL2Form_iff_hodgeLaplacian`).
-Thus the image of the Hodge Laplacian on smooth forms is the kernel of the harmonic projection
-(`TauCeti.range_hodgeLaplacian_eq_ker_harmonicProjection`).
+The analytic input is the *Poisson equation* in the intermediate degrees $`0 < k + 1 < m`: for a
+smooth $`(k + 1)`-form $`\varphi` with harmonic projection $`H \varphi`
+({name}`TauCeti.harmonicProjection`), there is a smooth form $`\beta` with
+$`\Delta \beta = \varphi - H \varphi`
+({forward}`TauCeti.exists_hodgeLaplacian_eq_sub_harmonicProjection`). Indeed the $`L^2` class of
+$`\varphi - H \varphi` is orthogonal to the $`L^2` harmonic space, the kernel of the self-adjoint
+$`L^2` Hodge Laplacian, which has compact resolvent
+({name}`TauCeti.L2Form.hasCompactResolvent_hodgeLaplacian`), so it lies in its range
+({name}`IsSelfAdjoint.exists_apply_eq_iff_mem_orthogonal_ker`); and a solution $`u` of
+$`\Delta u = f` with $`f` smooth is smooth, by elliptic regularity
+({name}`TauCeti.L2Form.mem_range_toL2Form_iff_hodgeLaplacian`). Thus the image of the Hodge
+Laplacian on smooth forms is the kernel of the harmonic projection
+({forward}`TauCeti.range_hodgeLaplacian_eq_ker_harmonicProjection`).
 
-Writing `Δβ = d d*β + d* dβ` gives the **Hodge decomposition** of smooth forms
-`φ = H φ + d(d*β) + d*(dβ)`, so that the harmonic, exact and coexact forms span all forms
-(`TauCeti.harmonicForms_sup_exactForms_sup_coexactForms_eq_top`). If `φ` is closed, the coexact
-summand `d*dβ` is closed too, hence zero (`TauCeti.disjoint_closedForms_coexactForms`), and
-`φ - H φ = d(d*β)` is exact (`TauCeti.sub_harmonicProjection_mem_exactForms`), so `H φ` represents
-the class of `φ` (`TauCeti.harmonicForms.toDeRhamCohomology_harmonicProjection`). So sending a
-harmonic form to its de Rham class is surjective, and it is injective in every degree
-(`TauCeti.harmonicForms.toDeRhamCohomology_injective`). With the degrees `0` and `m`, where the
-harmonic forms are the locally constant functions and their multiples of the volume form, this
-gives the Hodge theorem in every degree (`TauCeti.harmonicForms.toDeRhamCohomology_bijective`,
-`TauCeti.harmonicFormsEquivDeRhamCohomology`), whose inverse sends the class of a closed form to
-its harmonic projection (`TauCeti.harmonicFormsEquivDeRhamCohomology_symm_mk`).
-The harmonic forms are finite-dimensional (`TauCeti.finiteDimensional_harmonicForms`): in the
-intermediate degrees they are the `L²` harmonic space, the kernel of an operator with compact
+Writing $`\Delta \beta = d d^* \beta + d^* d \beta` gives the *Hodge decomposition* of smooth forms
+$`\varphi = H \varphi + d(d^* \beta) + d^*(d \beta)`, so that the harmonic, exact and coexact forms
+span all forms ({forward}`TauCeti.harmonicForms_sup_exactForms_sup_coexactForms_eq_top`). If
+$`\varphi` is closed, the coexact summand $`d^* d \beta` is closed too, hence zero
+({name}`TauCeti.disjoint_closedForms_coexactForms`), and $`\varphi - H(\varphi) = d(d\cdot\beta)` is
+exact ({forward}`TauCeti.sub_harmonicProjection_mem_exactForms`), so $`H \varphi` represents the
+class of $`\varphi` ({forward}`TauCeti.harmonicForms.toDeRhamCohomology_harmonicProjection`). So
+sending a harmonic form to its de Rham class is surjective, and it is injective in every degree
+({name}`TauCeti.harmonicForms.toDeRhamCohomology_injective`). With the degrees $`0` and $`m`, where
+the harmonic forms are the locally constant functions and their multiples of the volume form, this
+gives the Hodge theorem in every degree
+({forward}`TauCeti.harmonicForms.toDeRhamCohomology_bijective`,
+{forward}`TauCeti.harmonicFormsEquivDeRhamCohomology`), whose inverse sends the class of a closed
+form to its harmonic projection ({forward}`TauCeti.harmonicFormsEquivDeRhamCohomology_symm_mk`). The
+harmonic forms are finite-dimensional ({forward}`TauCeti.finiteDimensional_harmonicForms`): in the
+intermediate degrees they are the $`L^2` harmonic space, the kernel of an operator with compact
 resolvent, and in the extreme degrees a compact manifold has finitely many connected components.
-Hence so is the de Rham cohomology (`TauCeti.finiteDimensional_deRhamCohomology`). The
-statement `TauCeti.hodge_theorem_deRham` combines finiteness with the unique representation of
-each class of positive degree by a closed form annihilated by the codifferential.
+Hence so is the de Rham cohomology ({forward}`TauCeti.finiteDimensional_deRhamCohomology`). The
+statement {forward}`TauCeti.hodge_theorem_deRham` combines finiteness with the unique representation
+of each class of positive degree by a closed form annihilated by the codifferential.
 
 ## Main results
 
-* `TauCeti.exists_hodgeLaplacian_eq_sub_harmonicProjection`,
-  `TauCeti.range_hodgeLaplacian_eq_ker_harmonicProjection`: the Poisson equation `Δβ = φ` for
-  smooth forms is solvable exactly when `φ` has zero harmonic projection.
-* `TauCeti.harmonicForms_sup_exactForms_sup_coexactForms_eq_top`: the Hodge decomposition of smooth
-  forms.
-* `TauCeti.sub_harmonicProjection_mem_exactForms`: a closed form differs from its harmonic
+* {forward}`TauCeti.exists_hodgeLaplacian_eq_sub_harmonicProjection`,
+  {forward}`TauCeti.range_hodgeLaplacian_eq_ker_harmonicProjection`: the Poisson equation
+  $`\Delta \beta = \varphi` for smooth forms is solvable exactly when $`\varphi` has zero harmonic
+  projection.
+* {forward}`TauCeti.harmonicForms_sup_exactForms_sup_coexactForms_eq_top`: the Hodge decomposition
+  of smooth forms.
+* {forward}`TauCeti.sub_harmonicProjection_mem_exactForms`: a closed form differs from its harmonic
   projection by an exact form.
-* `TauCeti.harmonicProjection_eq_zero_iff_mem_exactForms`: a closed form is exact exactly when its
-  harmonic projection vanishes.
-* `TauCeti.harmonicForms.toDeRhamCohomology_harmonicProjection`: the harmonic projection of a
-  closed form represents its de Rham class.
-* `TauCeti.harmonicForms.toDeRhamCohomology_bijective`,
-  `TauCeti.harmonicFormsEquivDeRhamCohomology`: the Hodge theorem, every de Rham class has exactly
-  one harmonic representative.
-* `TauCeti.harmonicFormsEquivDeRhamCohomology_symm_mk`: the harmonic representative of the class of
-  a closed form is its harmonic projection.
-* `TauCeti.finiteDimensional_harmonicForms`, `TauCeti.finiteDimensional_deRhamCohomology`: the
-  harmonic forms and the de Rham cohomology are finite-dimensional.
-* `TauCeti.hodge_theorem_deRham`: the de Rham cohomology in positive degree is finite-dimensional,
-  and each class has exactly one closed representative with zero codifferential.
+* {forward}`TauCeti.harmonicProjection_eq_zero_iff_mem_exactForms`: a closed form is exact exactly
+  when its harmonic projection vanishes.
+* {forward}`TauCeti.harmonicForms.toDeRhamCohomology_harmonicProjection`: the harmonic projection of
+  a closed form represents its de Rham class.
+* {forward}`TauCeti.harmonicForms.toDeRhamCohomology_bijective`,
+  {forward}`TauCeti.harmonicFormsEquivDeRhamCohomology`: the Hodge theorem, every de Rham class has
+  exactly one harmonic representative.
+* {forward}`TauCeti.harmonicFormsEquivDeRhamCohomology_symm_mk`: the harmonic representative of the
+  class of a closed form is its harmonic projection.
+* {forward}`TauCeti.finiteDimensional_harmonicForms`,
+  {forward}`TauCeti.finiteDimensional_deRhamCohomology`: the harmonic forms and the de Rham
+  cohomology are finite-dimensional.
+* {forward}`TauCeti.hodge_theorem_deRham`: the de Rham cohomology in positive degree is
+  finite-dimensional, and each class has exactly one closed representative with zero codifferential.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §§6.8–6.11 (the Hodge theorem).
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, (3.16)–(3.17)
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, (3.16)–(3.17)
   (harmonic representatives of de Rham classes).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer (2011), Chapter 5, §8 (the
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer (2011), Chapter 5, §8 (the
   Hodge decomposition through the compact resolvent of the Hodge Laplacian).
 -/
 
@@ -107,7 +116,7 @@ section Poisson
 variable [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M]
   (hkl : k + 1 + 1 + l = m) (hkl' : k + 1 + (l + 1) = m)
 
-/-- The Riemannian volume and the `L²` metric need only a continuous metric. -/
+/-- The Riemannian volume and the $`L^2` metric need only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceHodgeTheorem :
     IsContinuousRiemannianBundle (CoordinateSpace n)
       (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x) :=
@@ -116,9 +125,10 @@ local instance instIsContinuousRiemannianBundleTangentSpaceHodgeTheorem :
     (V := fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)
 
 open compactlySupportedForms in
-/-- **The Poisson equation for forms.** On a compact oriented Riemannian manifold without boundary,
-for every smooth `(k + 1)`-form `φ` in an intermediate degree there is a smooth form `β` with
-`Δβ = φ - H φ`, where `H φ` is the harmonic projection of `φ`. -/
+/-- *The Poisson equation for forms.* On a compact oriented Riemannian manifold without boundary,
+for every smooth $`(k + 1)`-form {lean}`φ` in an intermediate degree there is a smooth form $`\beta`
+with $`\Delta \beta = \varphi - H \varphi`, where $`H \varphi` is the harmonic projection of
+{lean}`φ`. -/
 theorem exists_hodgeLaplacian_eq_sub_harmonicProjection
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     ∃ β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1),
@@ -140,10 +150,10 @@ theorem exists_hodgeLaplacian_eq_sub_harmonicProjection
   refine ⟨β, ?_⟩
   simpa using congrArg Subtype.val (toL2Form_injective hu)
 
-/-- **Solvability of the Poisson equation for forms.** On a compact oriented Riemannian manifold
-without boundary, a smooth `(k + 1)`-form `φ` in an intermediate degree is the Hodge Laplacian of a
-smooth form exactly when its harmonic projection vanishes, that is when `φ` is orthogonal to the
-harmonic forms. -/
+/-- *Solvability of the Poisson equation for forms.* On a compact oriented Riemannian manifold
+without boundary, a smooth $`(k + 1)`-form $`\varphi` in an intermediate degree is the Hodge
+Laplacian of a smooth form exactly when its harmonic projection vanishes, that is when $`\varphi` is
+orthogonal to the harmonic forms. -/
 theorem range_hodgeLaplacian_eq_ker_harmonicProjection :
     LinearMap.range (SmoothForm.hodgeLaplacian o hkl') =
       LinearMap.ker (harmonicProjection o hkl hkl') := by
@@ -153,9 +163,9 @@ theorem range_hodgeLaplacian_eq_ker_harmonicProjection :
   · obtain ⟨β, hβ⟩ := exists_hodgeLaplacian_eq_sub_harmonicProjection o hkl hkl' φ
     exact ⟨β, by rw [hβ, LinearMap.mem_ker.1 hφ, Submodule.coe_zero, sub_zero]⟩
 
-/-- **A closed form is its harmonic projection plus an exact form.** On a compact oriented
-Riemannian manifold without boundary, if the smooth `(k + 1)`-form `φ` in an intermediate degree is
-closed, then `φ - H φ` is exact. -/
+/-- *A closed form is its harmonic projection plus an exact form.* On a compact oriented Riemannian
+manifold without boundary, if the smooth $`(k + 1)`-form {lean}`φ` in an intermediate degree is
+closed, then $`\varphi - H \varphi` is exact. -/
 theorem sub_harmonicProjection_mem_exactForms
     {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     (hφ : φ ∈ closedForms 𝓘(ℝ, CoordinateSpace n) M (k + 1)) :
@@ -175,9 +185,9 @@ theorem sub_harmonicProjection_mem_exactForms
   rw [← hβ, hc, zero_add, exactForms_succ]
   exact ⟨_, rfl⟩
 
-/-- **A closed form is exact exactly when its harmonic projection vanishes.** On a compact oriented
-Riemannian manifold without boundary, a closed smooth `(k + 1)`-form `φ` in an intermediate degree
-is exact if and only if `H φ = 0`. -/
+/-- *A closed form is exact exactly when its harmonic projection vanishes.* On a compact oriented
+Riemannian manifold without boundary, a closed smooth $`(k + 1)`-form {lean}`φ` in an intermediate
+degree is exact if and only if $`H \varphi = 0`. -/
 theorem harmonicProjection_eq_zero_iff_mem_exactForms
     {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     (hφ : φ ∈ closedForms 𝓘(ℝ, CoordinateSpace n) M (k + 1)) :
@@ -188,9 +198,9 @@ theorem harmonicProjection_eq_zero_iff_mem_exactForms
   obtain ⟨α, rfl⟩ := h
   exact harmonicProjection_mextDerivₗ o hkl hkl' α
 
-/-- **The harmonic projection of a closed form represents its de Rham class.** On a compact
-oriented Riemannian manifold without boundary, if the smooth `(k + 1)`-form `φ` in an intermediate
-degree is closed, then `H φ` and `φ` have the same de Rham class. -/
+/-- *The harmonic projection of a closed form represents its de Rham class.* On a compact oriented
+Riemannian manifold without boundary, if the smooth $`(k + 1)`-form {lean}`φ` in an intermediate
+degree is closed, then $`H \varphi` and {lean}`φ` have the same de Rham class. -/
 theorem harmonicForms.toDeRhamCohomology_harmonicProjection
     (φ : closedForms 𝓘(ℝ, CoordinateSpace n) M (k + 1)) :
     harmonicForms.toDeRhamCohomology o hkl' (harmonicProjection o hkl hkl' φ) =
@@ -203,11 +213,11 @@ end Poisson
 
 /-! ### The Hodge decomposition and the Hodge theorem -/
 
-/-- **The Hodge decomposition of smooth forms.** On a compact oriented Riemannian manifold without
-boundary, every smooth `(k + 1)`-form in an intermediate degree is the sum of a harmonic form, an
+/-- *The Hodge decomposition of smooth forms.* On a compact oriented Riemannian manifold without
+boundary, every smooth $`(k + 1)`-form in an intermediate degree is the sum of a harmonic form, an
 exact form and a coexact form. The three summands are independent
-(`TauCeti.disjoint_harmonicForms_exactForms`,
-`TauCeti.disjoint_harmonicForms_sup_exactForms_coexactForms`). -/
+({name}`TauCeti.disjoint_harmonicForms_exactForms`,
+{name}`TauCeti.disjoint_harmonicForms_sup_exactForms_coexactForms`). -/
 theorem harmonicForms_sup_exactForms_sup_coexactForms_eq_top (hkl : k + 1 + (l + 1) = m) :
     harmonicForms o hkl ⊔ exactForms 𝓘(ℝ, CoordinateSpace n) M (k + 1) ⊔ coexactForms o hkl =
       ⊤ := by
@@ -227,8 +237,8 @@ theorem harmonicForms_sup_exactForms_sup_coexactForms_eq_top (hkl : k + 1 + (l +
   rw [exactForms_succ]
   exact ⟨_, rfl⟩
 
-/-- **The Hodge theorem.** On a compact oriented Riemannian manifold without boundary, every de Rham
-class of every degree `k ≤ m` has exactly one harmonic representative. -/
+/-- *The Hodge theorem.* On a compact oriented Riemannian manifold without boundary, every de Rham
+class of every degree $`k \le m` has exactly one harmonic representative. -/
 theorem harmonicForms.toDeRhamCohomology_bijective (hkl : k + l = m) :
     Function.Bijective (harmonicForms.toDeRhamCohomology o hkl) := by
   rcases k with _ | k
@@ -244,7 +254,7 @@ theorem harmonicForms.toDeRhamCohomology_bijective (hkl : k + l = m) :
   obtain ⟨φ, rfl⟩ := deRhamCohomology.mk_surjective 𝓘(ℝ, CoordinateSpace n) (k + 1) c
   exact ⟨_, harmonicForms.toDeRhamCohomology_harmonicProjection o hkl' hkl φ⟩
 
-/-- **The Hodge isomorphism**: on a compact oriented Riemannian manifold without boundary, sending a
+/-- *The Hodge isomorphism*: on a compact oriented Riemannian manifold without boundary, sending a
 harmonic form to its de Rham class is a linear isomorphism onto the de Rham cohomology. -/
 def harmonicFormsEquivDeRhamCohomology (hkl : k + l = m) :
     harmonicForms o hkl ≃ₗ[ℝ] deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M k :=
@@ -270,7 +280,7 @@ theorem harmonicFormsEquivDeRhamCohomology_symm_mk [MeasurableSpace M] [BorelSpa
 
 /-! ### Finite dimensionality -/
 
-/-- **The harmonic forms are finite-dimensional** on a compact oriented Riemannian manifold without
+/-- *The harmonic forms are finite-dimensional* on a compact oriented Riemannian manifold without
 boundary, in every degree. -/
 theorem finiteDimensional_harmonicForms (hkl : k + l = m) :
     FiniteDimensional ℝ (harmonicForms o hkl) := by
@@ -289,15 +299,15 @@ theorem finiteDimensional_harmonicForms (hkl : k + l = m) :
   exact Module.Finite.equiv (harmonicFormsEquivHarmonicSpace o hkl' hkl).symm
 
 include o in
-/-- **The de Rham cohomology of a compact orientable manifold is finite-dimensional**, in every
-degree `k ≤ m`, where `m` is its dimension. -/
+/-- *The de Rham cohomology of a compact orientable manifold is finite-dimensional*, in every
+degree $`k \le m`, where {lean}`m` is its dimension. -/
 theorem finiteDimensional_deRhamCohomology (hkl : k + l = m) :
     FiniteDimensional ℝ (deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M k) :=
   have := finiteDimensional_harmonicForms o hkl
   Module.Finite.equiv (harmonicFormsEquivDeRhamCohomology o hkl)
 
-/-- **The Hodge theorem for de Rham cohomology.** On a compact oriented Riemannian manifold without
-boundary, of dimension `m = k + 1 + l`, the de Rham cohomology in degree `k + 1` is
+/-- *The Hodge theorem for de Rham cohomology.* On a compact oriented Riemannian manifold without
+boundary, of dimension $`m = k + 1 + l`, the de Rham cohomology in degree $`k + 1` is
 finite-dimensional, and every class has exactly one closed representative annihilated by the
 codifferential, that is, exactly one harmonic representative. -/
 theorem hodge_theorem_deRham (hkl : k + 1 + l = m) :

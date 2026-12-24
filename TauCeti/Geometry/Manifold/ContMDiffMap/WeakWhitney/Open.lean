@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.WeakWhitney.Complete
 public import TauCeti.Geometry.Manifold.ExtChartAt
 public import Mathlib.Topology.Metrizable.Uniformity
 
+set_option doc.verso true
+
 /-!
 # Weak Whitney jets on open subsets of normed spaces
 
@@ -30,7 +32,7 @@ the target is needed.
 This supplies open coefficient-map spaces used in local bundle frames. Cover independence,
 completeness of spaces of global sections, and Montel properties require further bundle gluing.
 
-The topology convention follows M. Hirsch, *Differential Topology*, Chapter 2, §1; the
+The topology convention follows M. Hirsch, _Differential Topology_, Chapter 2, §1; the
 closed-jet argument uses Mathlib's derivative-limit theorem on open sets.
 -/
 
@@ -296,8 +298,8 @@ theorem completeSpace_openWeakWhitney [CompleteSpace F] :
     (isUniformEmbedding_openWeakWhitneyJet U).isUniformInducing).2
       (isClosedEmbedding_openWeakWhitneyJet U).isClosed_range.isComplete
 
-/-- Completeness at every finite or smooth exponent, with the native `LEInfty` class excluding
-analytic regularity. -/
+/-- Completeness at every finite or smooth exponent, with the native
+{name (full := ENat.LEInfty)}`LEInfty` class excluding analytic regularity. -/
 theorem instCompleteSpaceOpenWeakWhitney [CompleteSpace F] [hn : ENat.LEInfty n] :
     CompleteSpace C^n⟮𝓘(𝕜, E), U; 𝓘(𝕜, F), F⟯ := by
   obtain ⟨q, rfl⟩ := WithTop.ne_top_iff_exists.1

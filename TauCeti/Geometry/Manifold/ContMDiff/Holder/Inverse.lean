@@ -10,25 +10,31 @@ import TauCeti.Analysis.Holder.Inverse
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder regularity of local inverses between manifolds
 
-Let `1 ≤ k` and `α ≤ 1`, and let `g : N → M` be a `C^k` local inverse of `f : M → N` near `y`:
-`g ∘ f` is the identity near `g y` and `f ∘ g` is the identity near `y`. If `f` is `C^{k,α}` at
-`g y`, then `g` is `C^{k,α}` at `y` (`TauCeti.ContMDiffHolderAt.of_local_inverse`). Boundary and
-corners are allowed.
+Let $`1 \le k` and $`\alpha \le 1`, and let $`g : N \to M` be a $`C^k` local inverse of
+$`f : M \to N` near $`y`: $`g \circ f` is the identity near $`g(y)` and $`f \circ g` is the identity
+near $`y`. If $`f` is $`C^{k,\alpha}` at $`g(y)`, then $`g` is $`C^{k,\alpha}` at $`y`
+({forward}`TauCeti.ContMDiffHolderAt.of_local_inverse`). Boundary and corners are allowed.
 
-In the preferred charts at `g y` and `y`, the representatives `F` of `f` and `G` of `g` are
-mutually inverse between a relative ball `t` of `Set.range J` and its preimage under `F` inside a
-relative ball of `Set.range I`, once both balls are small enough for `g ∘ f` and `f ∘ g` to be
-the identity on their images in the manifolds. The Euclidean estimate
-`ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_of_invOn`, which works within sets with
-unique derivatives, then bounds the `k`th derivative of `G` near the chart image of `y`.
+In the preferred charts at $`g(y)` and $`y`, the representatives $`F` of $`f` and $`G` of $`g` are
+mutually inverse between a relative ball $`t` of {forward_lean}`Set.range J` and its preimage under
+$`F` inside a relative ball of {forward_lean}`Set.range I`, once both balls are small enough for
+$`g \circ f` and $`f \circ g` to be the identity on their images in the manifolds. The Euclidean
+estimate {name}`ContDiffOn.exists_holderOnWith_iteratedFDerivWithin_of_invOn`, which works within
+sets with unique derivatives, then bounds the $`k`th derivative of $`G` near the chart image of
+$`y`.
 
-This is the local statement behind the Hölder regularity of the inverse of a `C^{k,α}`
-diffeomorphism (`Diffeomorph.contMDiffHolderAt_symm`) and of the inverse of a local
-diffeomorphism that is `C^{k,α}` (`PartialDiffeomorph.contMDiffHolderAt_symm`).
+This is the local statement behind the Hölder regularity of the inverse of a $`C^{k,\alpha}`
+diffeomorphism
+({name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Holder")}`Diffeomorph.contMDiffHolderAt_symm`)
+and of the inverse of a local diffeomorphism that is $`C^{k,\alpha}`
+({name (scope := "TauCeti.Geometry.Manifold.LocalDiffeomorph.Holder")}`PartialDiffeomorph.contMDiffHolderAt_symm`).
 -/
 
 public section
@@ -43,9 +49,10 @@ variable {E E' H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {k : ℕ} {α : ℝ≥0}
 
-/-- **Hölder regularity of a local inverse.** For `1 ≤ k` and `α ≤ 1`, let `g` be `C^k` at `y`,
-with `g ∘ f` the identity near `g y` and `f ∘ g` the identity near `y`. If `f` is `C^{k,α}` at
-`g y`, then `g` is `C^{k,α}` at `y`. Boundary and corners are allowed. -/
+/-- *Hölder regularity of a local inverse.* For $`1 \le k` and $`\alpha \le 1`, let {lean}`g` be
+$`C^k` at {lean}`y`, with $`g \circ f` the identity near {lean}`g y` and $`f \circ g` the identity
+near {lean}`y`. If {lean}`f` is $`C^{k,\alpha}` at {lean}`g y`, then {lean}`g` is $`C^{k,\alpha}` at
+{lean}`y`. Boundary and corners are allowed. -/
 theorem ContMDiffHolderAt.of_local_inverse {f : M → N} {g : N → M} {y : N} (hk : 1 ≤ k)
     (hα : α ≤ 1) (hf : ContMDiffHolderAt I J k α f (g y)) (hg : ContMDiffAt J I k g y)
     (hgf : ∀ᶠ x in 𝓝 (g y), g (f x) = x) (hfg : ∀ᶠ w in 𝓝 y, f (g w) = w) :

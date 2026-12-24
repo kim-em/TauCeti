@@ -9,31 +9,35 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Holder.Basic
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CoordinateChange
 import Mathlib.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Holder.FaaDiBruno
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Independence of the Hölder spaces `C^{k,α}(M)` from the atlas
+# Independence of the Hölder spaces $`C^{k,\alpha}(M)` from the atlas
 
-Let `M` be a boundaryless `C^{k+1}` manifold over `ℝ` or `ℂ` and `α ≤ 1`. If the `k`th coordinate
-derivatives of a vector-valued `C^k` map are `α`-Hölder on a family of coordinate sets whose
-relative interiors cover `M`, then its `k`th coordinate derivative in any chart is `α`-Hölder on
-every compact subset of the chart target (`ContMDiffMap.MemChartHolder.of_cover`). Near a point,
-this is the Hölder chain rule `TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp` for the
-transition map, which is `C^{k+1}`; the local Hölder bounds combine on a compact set by a Lebesgue
-number argument (`IsCompact.exists_holderOnWith_thickening_and_norm_le`).
+Let $`M` be a boundaryless $`C^{k+1}` manifold over $`\mathbb{R}` or $`\mathbb{C}` and
+$`\alpha \le 1`. If the $`k`th coordinate derivatives of a vector-valued $`C^k` map are
+$`\alpha`-Hölder on a family of coordinate sets whose relative interiors cover $`M`, then its $`k`th
+coordinate derivative in any chart is $`\alpha`-Hölder on every compact subset of the chart target
+({forward}`ContMDiffMap.MemChartHolder.of_cover`). Near a point, this is the Hölder chain rule
+{name}`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp` for the transition map, which is
+$`C^{k+1}`; the local Hölder bounds combine on a compact set by a Lebesgue number argument
+({name}`IsCompact.exists_holderOnWith_thickening_and_norm_le`).
 
-Consequently, two compact chart atlases `A` and `B` of `M` define the same Hölder space: a `C^k`
-map belongs to `A.CkHolderSpace k α F` exactly when it belongs to `B.CkHolderSpace k α F`
-(`TauCeti.CompactChartAtlas.forall_memChartHolder_iff`), and the identity of underlying maps is a
-linear equivalence `TauCeti.CompactChartAtlas.CkHolderSpace.atlasLinearEquiv`. When the model
-vector space is locally compact and `F` is complete, both spaces are Banach, and the closed graph
-theorem makes this equivalence continuous in both directions
-(`TauCeti.CompactChartAtlas.CkHolderSpace.atlasEquiv`): the two `C^{k,α}` norms are equivalent
-(`TauCeti.CompactChartAtlas.CkHolderSpace.exists_norm_le_and_norm_le`). Thus `C^{k,α}(M, F)` is
-a Banach space determined by `M` up to equivalence of norms.
+Consequently, two compact chart atlases $`A` and $`B` of $`M` define the same Hölder space: a $`C^k`
+map belongs to $`C^{k,\alpha}_A(M, F)` exactly when it belongs to $`C^{k,\alpha}_B(M, F)`
+({forward}`TauCeti.CompactChartAtlas.forall_memChartHolder_iff`), and the identity of underlying
+maps is a linear equivalence {forward}`TauCeti.CompactChartAtlas.CkHolderSpace.atlasLinearEquiv`.
+When the model vector space is locally compact and $`F` is complete, both spaces are Banach, and the
+closed graph theorem makes this equivalence continuous in both directions
+({forward}`TauCeti.CompactChartAtlas.CkHolderSpace.atlasEquiv`): the two $`C^{k,\alpha}` norms are
+equivalent ({forward}`TauCeti.CompactChartAtlas.CkHolderSpace.exists_norm_le_and_norm_le`). Thus
+$`C^{k,\alpha}(M, F)` is a Banach space determined by $`M` up to equivalence of norms.
 
 ## References
 
-* M. Taylor, *Partial Differential Equations III*, Chapter 13, for Hölder spaces on compact
+* M. Taylor, _Partial Differential Equations III_, Chapter 13, for Hölder spaces on compact
   manifolds defined through finitely many charts.
 -/
 
@@ -51,10 +55,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : WithTop ℕ∞} {k : ℕ} {α : ℝ≥0} [IsManifold I n M] [IsManifold I (k + 1) M]
 
-/-- **Local change of charts for Hölder derivatives.** If the `k`th coordinate derivative of `f`
-in the chart at `y` is `α`-Hölder on `K`, and a point `z₀` of the chart target at `x` corresponds
-to a point of the relative interior of `K`, then the `k`th coordinate derivative of `f` in the
-chart at `x` is `α`-Hölder on a ball around `z₀`. -/
+/-- *Local change of charts for Hölder derivatives.* If the {lean}`k`th coordinate derivative of
+{lean}`f` in the chart at {lean}`y` is {lean}`α`-Hölder on {lean}`K`, and a point {lean}`z₀` of the
+chart target at {lean}`x` corresponds to a point of the relative interior of {lean}`K`, then the
+{lean}`k`th coordinate derivative of {lean}`f` in the chart at {lean}`x` is {lean}`α`-Hölder on a
+ball around {lean}`z₀`. -/
 theorem exists_holderOnWith_chartIteratedFDeriv_ball (hα : α ≤ 1) {hk : k ≤ n}
     {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {y : M} {K : Set (extChartAt I y).target}
     (hf : MemChartHolder y K k hk α f) (x : M) (z₀ : (extChartAt I x).target)
@@ -112,9 +117,10 @@ theorem exists_holderOnWith_chartIteratedFDeriv_ball (hα : α ≤ 1) {hk : k �
   exact hL _ (Metric.ball_subset_ball (min_le_left _ _) hp') _
     (Metric.ball_subset_ball (min_le_left _ _) hq')
 
-/-- **Hölder derivatives in every chart.** If the `k`th coordinate derivatives of `f` are
-`α`-Hölder on coordinate sets whose relative interiors cover `M`, then the `k`th coordinate
-derivative of `f` in any chart is `α`-Hölder on every compact subset of the chart target. -/
+/-- *Hölder derivatives in every chart.* If the {lean}`k`th coordinate derivatives of {lean}`f` are
+{lean}`α`-Hölder on coordinate sets whose relative interiors cover {lean}`M`, then the {lean}`k`th
+coordinate derivative of {lean}`f` in any chart is {lean}`α`-Hölder on every compact subset of the
+chart target. -/
 theorem MemChartHolder.of_cover (hα : α ≤ 1) {ι : Type*} {c : ι → M}
     {K : ∀ i, Set (extChartAt I (c i)).target}
     (hK : ∀ y : M, ∃ i, ∃ hy : y ∈ (extChartAt I (c i)).source,
@@ -142,9 +148,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜
   {n : WithTop ℕ∞} {k : ℕ} {α : ℝ≥0} {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [IsManifold I (k + 1) M]
 
-/-- **Atlas independence of Hölder membership.** For `α ≤ 1`, a `C^k` map has `α`-Hölder `k`th
-coordinate derivatives on the pieces of one compact chart atlas exactly when it has on the pieces
-of another. -/
+/-- *Atlas independence of Hölder membership.* For $`\alpha \le 1`, a $`C^k` map has
+{lean}`α`-Hölder {lean}`k`th coordinate derivatives on the pieces of one compact chart atlas exactly
+when it has on the pieces of another. -/
 theorem forall_memChartHolder_iff [IsManifold I n M] (hα : α ≤ 1) {hk : k ≤ n}
     (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) :
     (∀ i, ContMDiffMap.MemChartHolder (A.center i) (A.piece i) k hk α f) ↔
@@ -156,8 +162,8 @@ namespace CkHolderSpace
 
 variable [IsManifold I k M]
 
-/-- The `k`th coordinate derivative of an element of `C^{k,α}(M, F)` in any chart is `α`-Hölder
-on every compact subset of the chart target, for `α ≤ 1`. -/
+/-- The {lean}`k`th coordinate derivative of an element of $`C^{k,\alpha}(M, F)` in any chart is
+{lean}`α`-Hölder on every compact subset of the chart target, for $`\alpha \le 1`. -/
 theorem memChartHolder_of_isCompact {A : CompactChartAtlas I M} (hα : α ≤ 1)
     (f : A.CkHolderSpace k α F) (x : M) {L : Set (extChartAt I x).target} (hL : IsCompact L) :
     ContMDiffMap.MemChartHolder x L k le_rfl α (toContMDiffMap A k α F f) :=
@@ -165,9 +171,9 @@ theorem memChartHolder_of_isCompact {A : CompactChartAtlas I M} (hα : α ≤ 1)
 
 variable (k α F)
 
-/-- **The Hölder spaces of two atlases agree.** For `α ≤ 1`, the Hölder spaces `C^{k,α}(M, F)`
-of two compact chart atlases consist of the same maps; this is the identity on underlying maps,
-as a linear equivalence. -/
+/-- *The Hölder spaces of two atlases agree.* For $`\alpha \le 1`, the Hölder spaces
+$`C^{k,\alpha}(M, F)` of two compact chart atlases consist of the same maps; this is the identity on
+underlying maps, as a linear equivalence. -/
 noncomputable def atlasLinearEquiv (hα : α ≤ 1) :
     A.CkHolderSpace k α F ≃ₗ[𝕜] B.CkHolderSpace k α F where
   toFun f := mk (toContMDiffMap A k α F f) fun j ↦
@@ -203,8 +209,8 @@ theorem toContMDiffMap_atlasLinearEquiv_symm (hα : α ≤ 1) (f : B.CkHolderSpa
       toContMDiffMap B k α F f :=
   ContMDiffMap.ext fun y ↦ by simp
 
-/-- The inverse of the identification of the Hölder spaces of `A` and `B` is the identification
-of those of `B` and `A`. -/
+/-- The inverse of the identification of the Hölder spaces of {lean}`A` and {lean}`B` is the
+identification of those of {lean}`B` and {lean}`A`. -/
 theorem atlasLinearEquiv_symm (hα : α ≤ 1) :
     (atlasLinearEquiv A B k α F hα).symm = atlasLinearEquiv B A k α F hα :=
   LinearEquiv.ext fun f ↦ ext fun y ↦ by simp
@@ -226,17 +232,17 @@ section Complete
 
 variable [LocallyCompactSpace E] [CompleteSpace F]
 
-/-- For `α ≤ 1`, when the model space is locally compact and `F` is complete, the linear
-equivalence identifying the Hölder spaces of two compact chart atlases is continuous. -/
+/-- For $`\alpha \le 1`, when the model space is locally compact and {lean}`F` is complete, the
+linear equivalence identifying the Hölder spaces of two compact chart atlases is continuous. -/
 theorem continuous_atlasLinearEquiv (hα : α ≤ 1) :
     Continuous (atlasLinearEquiv A B k α F hα) :=
   continuous_of_coe_eq _ (coe_atlasLinearEquiv A B hα)
 
 variable (k α F)
 
-/-- **The canonical Hölder space `C^{k,α}(M, F)`.** For `α ≤ 1`, the Hölder spaces of two compact
-chart atlases are the same space of maps with equivalent norms: the identity on underlying maps
-is a continuous linear equivalence. -/
+/-- *The canonical Hölder space $`C^{k,\alpha}(M, F)`.* For $`\alpha \le 1`, the Hölder spaces of
+two compact chart atlases are the same space of maps with equivalent norms: the identity on
+underlying maps is a continuous linear equivalence. -/
 noncomputable def atlasEquiv (hα : α ≤ 1) :
     A.CkHolderSpace k α F ≃L[𝕜] B.CkHolderSpace k α F :=
   (atlasLinearEquiv A B k α F hα).toContinuousLinearEquivOfContinuous
@@ -270,8 +276,8 @@ theorem toContMDiffMap_atlasEquiv_symm (hα : α ≤ 1) (f : B.CkHolderSpace k �
     toContMDiffMap A k α F ((atlasEquiv A B k α F hα).symm f) = toContMDiffMap B k α F f :=
   ContMDiffMap.ext fun y ↦ by simp
 
-/-- The inverse of the continuous identification of the Hölder spaces of `A` and `B` is that of
-`B` and `A`. -/
+/-- The inverse of the continuous identification of the Hölder spaces of {lean}`A` and {lean}`B` is
+that of {lean}`B` and {lean}`A`. -/
 theorem atlasEquiv_symm (hα : α ≤ 1) :
     (atlasEquiv A B k α F hα).symm = atlasEquiv B A k α F hα :=
   ContinuousLinearEquiv.ext <| funext fun f ↦ ext fun y ↦ by simp
@@ -289,8 +295,8 @@ theorem atlasEquiv_trans (C : CompactChartAtlas I M) (hα : α ≤ 1) :
     (atlasEquiv A B k α F hα).trans (atlasEquiv B C k α F hα) = atlasEquiv A C k α F hα :=
   ContinuousLinearEquiv.ext <| funext fun f ↦ ext fun y ↦ by simp
 
-/-- **Equivalence of the `C^{k,α}` norms of two atlases.** For `α ≤ 1`, the Hölder norms of two
-compact chart atlases bound each other up to a constant factor. -/
+/-- *Equivalence of the $`C^{k,\alpha}` norms of two atlases.* For $`\alpha \le 1`, the Hölder norms
+of two compact chart atlases bound each other up to a constant factor. -/
 theorem exists_norm_le_and_norm_le (hα : α ≤ 1) :
     ∃ C : ℝ, 0 < C ∧ ∀ f : A.CkHolderSpace k α F,
       ‖atlasEquiv A B k α F hα f‖ ≤ C * ‖f‖ ∧ ‖f‖ ≤ C * ‖atlasEquiv A B k α F hα f‖ := by

@@ -9,37 +9,40 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Differential
 public import TauCeti.Geometry.Manifold.Orientation.Preserving
 import TauCeti.Analysis.Normed.Module.Orientation
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Preserving orientation at a point is an open condition on `C^n` maps
+# Preserving orientation at a point is an open condition on $`C^n` maps
 
-Let `M` and `N` be manifolds of the same finite dimension with orientations `o` and `o'`, and let
-`1 ≤ n`. For a point `x` of `M`, the `C^n` maps `M → N` that preserve the orientations at `x` form
-an open set for the weak Whitney topology
-(`ContMDiffMap.isOpen_setOf_isOrientationPreservingAt`), and so do those that reverse them
-(`ContMDiffMap.isOpen_setOf_isOrientationReversingAt`).
+Let $`M` and $`N` be manifolds of the same finite dimension with orientations $`o` and $`o'`, and
+let $`1 \le n`. For a point $`x` of $`M`, the $`C^n` maps $`M \to N` that preserve the orientations
+at $`x` form an open set for the weak Whitney topology
+({forward}`ContMDiffMap.isOpen_setOf_isOrientationPreservingAt`), and so do those that reverse them
+({forward}`ContMDiffMap.isOpen_setOf_isOrientationReversingAt`).
 
-Read in the extended chart of `M` at `x` and the chart of `N` at `f₀ x`, the derivatives at `x` of
-the maps near `f₀` form a continuous family of linear maps
-(`TauCeti.tendsto_fderivWithin_extChartAt`). Near an equivalence, such a family transports a fixed
-orientation of the model as its value at `f₀` does
-(`Orientation.eventually_map_eq_map_of_continuousAt`). In the preferred trivialization of the
-tangent bundle at `f₀ x` the orientations of `o'` are locally constant, and nearby maps send `x`
-near `f₀ x`, so the orientation equation at `f₀` persists.
+Read in the extended chart of $`M` at $`x` and the chart of $`N` at $`f_0 x`, the derivatives at
+$`x` of the maps near $`f_0` form a continuous family of linear maps
+({name}`TauCeti.tendsto_fderivWithin_extChartAt`). Near an equivalence, such a family transports a
+fixed orientation of the model as its value at $`f_0` does
+({name}`Orientation.eventually_map_eq_map_of_continuousAt`). In the preferred trivialization of the
+tangent bundle at $`f_0 x` the orientations of $`o'` are locally constant, and nearby maps send $`x`
+near $`f_0 x`, so the orientation equation at $`f_0` persists.
 
 This is the local input for the topology of the orientation-preserving diffeomorphisms of a
 compact oriented manifold, which form an open and closed subgroup.
 
 ## Main results
 
-* `ContMDiffMap.isOpen_setOf_isOrientationPreservingAt`: the `C^n` maps preserving the
-  orientations at `x` form an open set.
-* `ContMDiffMap.isOpen_setOf_isOrientationReversingAt`: the `C^n` maps reversing the orientations
-  at `x` form an open set.
+* {forward}`ContMDiffMap.isOpen_setOf_isOrientationPreservingAt`: the $`C^n` maps preserving the
+  orientations at $`x` form an open set.
+* {forward}`ContMDiffMap.isOpen_setOf_isOrientationReversingAt`: the $`C^n` maps reversing the
+  orientations at $`x` form an open set.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 2, §1 (the weak topology).
 -/
 
@@ -60,9 +63,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 open TauCeti.Manifold.Orientation
 
 omit [IsManifold I n M] [IsManifold J n N] in
-/-- A map `g` preserves the orientations `o` and `o'` at `x` when its derivative at `x`, followed
-by the preferred trivialization at `y`, is a linear equivalence `A` carrying the orientation of `o`
-at `x` to that of `o'` at `g x` read in the trivialization. -/
+/-- A map {lean}`g` preserves the orientations {lean}`o` and {lean}`o'` at {lean}`x` when its
+derivative at {lean}`x`, followed by the preferred trivialization at {lean}`y`, is a linear
+equivalence {lean}`A` carrying the orientation of {lean}`o` at {lean}`x` to that of {lean}`o'` at
+{lean}`g x` read in the trivialization. -/
 private theorem isOrientationPreservingAt_of_trivializationAt {g : M → N} {x : M} {y : N}
     (o : TauCeti.Manifold.Orientation I M ι) (o' : TauCeti.Manifold.Orientation J N ι)
     (hy : g x ∈ (trivializationAt F (TangentSpace J) y).baseSet) (A : E ≃L[ℝ] F)
@@ -86,9 +90,9 @@ private theorem isOrientationPreservingAt_of_trivializationAt {g : M → N} {x :
           (Orientation.map ι T.toLinearEquiv (o'.orientationAt (g x))) := congrArg _ ho
     _ = o'.orientationAt (g x) := Orientation.map_symm_map _ _
 
-/-- **Preserving orientation at a point is an open condition.** For `1 ≤ n`, the `C^n` maps
-`M → N` preserving the orientations `o` and `o'` at `x` form an open set in the weak Whitney
-topology. -/
+/-- *Preserving orientation at a point is an open condition.* For $`1 \le n`, the $`C^n` maps
+$`M \to N` preserving the orientations {lean}`o` and {lean}`o'` at {lean}`x` form an open set in the
+weak Whitney topology. -/
 theorem isOpen_setOf_isOrientationPreservingAt (hn : 1 ≤ n)
     (o : TauCeti.Manifold.Orientation I M ι) (o' : TauCeti.Manifold.Orientation J N ι) (x : M) :
     IsOpen {f : C^n⟮I, M; J, N⟯ | IsOrientationPreservingAt o o' f x} := by
@@ -132,9 +136,9 @@ theorem isOpen_setOf_isOrientationPreservingAt (hn : 1 ≤ n)
     ((hgA A hA).trans ((Orientation.map_trans e₀.toLinearEquiv (e'.linearEquivAt ℝ (f₀ x) hy)
       (o.orientationAt x)).trans ((congrArg _ ho₀).trans (hgo hgb).symm)))
 
-/-- **Reversing orientation at a point is an open condition.** For `1 ≤ n`, the `C^n` maps
-`M → N` reversing the orientations `o` and `o'` at `x` form an open set in the weak Whitney
-topology. -/
+/-- *Reversing orientation at a point is an open condition.* For $`1 \le n`, the $`C^n` maps
+$`M \to N` reversing the orientations {lean}`o` and {lean}`o'` at {lean}`x` form an open set in the
+weak Whitney topology. -/
 theorem isOpen_setOf_isOrientationReversingAt (hn : 1 ≤ n)
     (o : TauCeti.Manifold.Orientation I M ι) (o' : TauCeti.Manifold.Orientation J N ι) (x : M) :
     IsOpen {f : C^n⟮I, M; J, N⟯ | IsOrientationReversingAt o o' f x} := by

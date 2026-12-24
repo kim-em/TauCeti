@@ -13,43 +13,49 @@ import TauCeti.Analysis.Analytic.Uniqueness
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Germ
 import TauCeti.Geometry.Manifold.ContMDiff.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal-ideal separatedness of holomorphic stalks
 
-Let `X` be a complex analytic manifold modelled without boundary on a complex normed space `E`.
-This file proves that the stalk `(holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x` is
-separated (`IsHausdorff`) with respect to its maximal ideal: a holomorphic germ lying in every
-power of the maximal ideal is zero.
+Let $`X` be a complex analytic manifold modelled without boundary on a complex normed space $`E`.
+This file proves that the stalk at $`x` of
+{name (full := TauCeti.holomorphicStructureSheaf)}`holomorphicStructureSheaf`
+$`\mathcal{I}(\mathbb{C}, E)\ X` is separated ({name}`IsHausdorff`) with respect to its maximal
+ideal: a holomorphic germ lying in every power of the maximal ideal is zero.
 
-The argument requires neither finite-dimensionality of `E` nor Noetherianity of the stalk (so
-Krull's intersection theorem is not needed). If a germ `s` lies in `𝔪_x ^ n`, restricting any local
-representative of `s` read in a holomorphic chart `e` to any complex line `z ↦ e x + z • v`
-through `e x` produces a one-variable holomorphic function vanishing to order at least `n` at
-`0`. Lying in `𝔪_x ^ n` for every `n` therefore forces infinite analytic order at `0` along every
-complex line, hence vanishing near `e x` by one-variable analytic continuation along radial discs
-(`AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul`). (For complex curves
-`E = ℂ`, `TauCeti.Geometry.Manifold.Complex.StructureSheaf.Order` obtains separatedness from local
-coordinate division instead.)
+The argument requires neither finite-dimensionality of $`E` nor Noetherianity of the stalk (so
+Krull's intersection theorem is not needed). If a germ $`s` lies in $`\mathfrak{m}_x^n`, restricting
+any local representative of $`s` read in a holomorphic chart $`e` to any complex line
+$`z \mapsto e x + z \cdot v` through $`e(x)` produces a one-variable holomorphic function vanishing
+to order at least $`n` at $`0`. Lying in $`\mathfrak{m}_x^n` for every $`n` therefore forces
+infinite analytic order at $`0` along every complex line, hence vanishing near $`e(x)` by
+one-variable analytic continuation along radial discs
+({name}`AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul`). (For complex
+curves $`E = \mathbb{C}`, {module -checked}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Order`
+obtains separatedness from local coordinate division instead.)
 
 ## Main results
 
-* `OpenPartialHomeomorph.iInf_pow_ker_eval_eq_bot`: at the center `x` of any chart
-  `e ∈ maximalAtlas 𝓘(ℂ, E) ω X`, the intersection of all powers of `RingHom.ker (eval 𝓘(ℂ, E) X x)`
-  is `⊥`.
-* `OpenPartialHomeomorph.isHausdorff_maximalIdeal_stalk`: the stalk at `x` is `IsHausdorff` with
-  respect to its maximal ideal.
-* `TauCeti.holomorphicStructureSheaf.instIsHausdorffMaximalIdealStalkOfOmega`: `IsHausdorff`
-  instance on stalks of any complex analytic manifold `[IsManifold 𝓘(ℂ, E) ω X]`, with no
-  finite-dimensionality assumption on `E`.
-* `TauCeti.holomorphicStructureSheaf.instIsHausdorffMaximalIdealStalk`: `IsHausdorff` instance on
-  stalks of any finite-dimensional complex manifold
-  `[FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) 1 X]`.
+* {forward}`OpenPartialHomeomorph.iInf_pow_ker_eval_eq_bot`: at the center $`x` of any chart
+  $`e \in \operatorname{maximalAtlas}(\mathcal{I}(\mathbb{C}, E), \omega, X)`, the intersection of
+  all powers of $`\ker(\operatorname{eval}(\mathcal{I}(\mathbb{C}, E), X, x))` is $`\bot`.
+* {forward}`OpenPartialHomeomorph.isHausdorff_maximalIdeal_stalk`: the stalk at $`x` is
+  {name}`IsHausdorff` with respect to its maximal ideal.
+* {forward}`TauCeti.holomorphicStructureSheaf.instIsHausdorffMaximalIdealStalkOfOmega`:
+  {name}`IsHausdorff` instance on stalks of any complex analytic manifold
+  ({name}`IsManifold` $`\mathcal{I}(\mathbb{C}, E)\ \omega\ X`), with no finite-dimensionality
+  assumption on $`E`.
+* {forward}`TauCeti.holomorphicStructureSheaf.instIsHausdorffMaximalIdealStalk`: {name}`IsHausdorff`
+  instance on stalks of any finite-dimensional complex manifold ({name}`FiniteDimensional`
+  $`\mathbb{C}\ E` and {name}`IsManifold` $`\mathcal{I}(\mathbb{C}, E)\ 1\ X`).
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II, §3.
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II, §3.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II.
 -/
 
 public noncomputable section
@@ -65,8 +71,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (e : OpenPartialHomeomorph X E) (he : e ∈ maximalAtlas 𝓘(ℂ, E) ω X)
 
 include he in
-/-- Reading any representative of a holomorphic germ at `x` in the chart `e` along a complex line
-through `e x` gives a function analytic at `0`. -/
+/-- Reading any representative of a holomorphic germ at {lean}`x` in the chart {lean}`e` along a
+complex line through {lean}`e x` gives a function analytic at $`0`. -/
 private theorem analyticAt_line_of_toFilterGerm_eq {x : X} (hx : x ∈ e.source)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x} {φ : X → ℂ}
     (hφ : toFilterGerm 𝓘(ℂ, E) X x (𝓝 x) le_rfl s = φ) (v : E) :
@@ -77,8 +83,9 @@ private theorem analyticAt_line_of_toFilterGerm_eq {x : X} (hx : x ∈ e.source)
   exact hφe.comp_of_eq (by fun_prop) (by simp)
 
 include he in
-/-- Every representative of a germ in `RingHom.ker (eval 𝓘(ℂ, E) X x) ^ n` vanishes to analytic
-order at least `n` at `0` along every complex line through `e x` in the chart `e`. -/
+/-- Every representative of a germ in {lean}`RingHom.ker (eval 𝓘(ℂ, E) X x) ^ n` vanishes to
+analytic order at least {lean}`n` at $`0` along every complex line through {lean}`e x` in the chart
+{lean}`e`. -/
 private theorem natCast_le_analyticOrderAt_line_of_mem_pow_ker_eval {x : X} (hx : x ∈ e.source) :
     ∀ {n : ℕ} {s : (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x},
       s ∈ RingHom.ker (eval 𝓘(ℂ, E) X x) ^ n →

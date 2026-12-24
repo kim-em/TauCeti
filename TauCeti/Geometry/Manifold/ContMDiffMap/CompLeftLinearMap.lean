@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Post-composition of smooth maps with a continuous linear map
 
-For a continuous linear map `L : E' →L[𝕜] F'` between normed spaces, post-composition with `L`
-sends the `C^n` maps `M → E'` to `C^n` maps `M → F'`, linearly. This is the linear analogue of
-Mathlib's `ContMDiffMap.compLeftAddMonoidHom` and `ContMDiffMap.compLeftRingHom`.
+For a continuous $`\mathbb{k}`-linear map $`L : E' \to F'` between normed spaces, post-composition
+with $`L` sends the $`C^n` maps $`M \to E'` to $`C^n` maps $`M \to F'`, linearly. This is the linear
+analogue of Mathlib's {name}`ContMDiffMap.compLeftAddMonoidHom` and
+{name}`ContMDiffMap.compLeftRingHom`.
 
 ## Main definitions
 
-* `ContMDiffMap.compLeftLinearMap`: post-composition with `L`, as a `𝕜`-linear map
-  `C^n⟮I, M; 𝓘(𝕜, E'), E'⟯ →ₗ[𝕜] C^n⟮I, M; 𝓘(𝕜, F'), F'⟯`.
+* {forward}`ContMDiffMap.compLeftLinearMap`: post-composition with $`L`, as a $`\mathbb{k}`-linear
+  map from $`C^n⟮I, M; \mathcal{I}(\mathbb{k}, E'), E'⟯` to
+  $`C^n⟮I, M; \mathcal{I}(\mathbb{k}, F'), F'⟯`.
 -/
 
 public section
@@ -32,9 +37,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] {n : WithTop ℕ∞}
 
-/-- For a manifold `M` and a continuous linear map `L : E' →L[𝕜] F'`, the
-left-composition-by-`L` linear map from `C^n⟮I, M; 𝓘(𝕜, E'), E'⟯` to `C^n⟮I, M; 𝓘(𝕜, F'), F'⟯`.
-It is the linear analogue of `ContMDiffMap.compLeftAddMonoidHom`. -/
+/-- For a manifold {lean}`M` and a continuous linear map {lean}`L : E' →L[𝕜] F'`, the
+left-composition-by-{lean}`L` linear map from {lean}`C^n⟮I, M; 𝓘(𝕜, E'), E'⟯` to
+{lean}`C^n⟮I, M; 𝓘(𝕜, F'), F'⟯`. It is the linear analogue of
+{name}`ContMDiffMap.compLeftAddMonoidHom`. -/
 def compLeftLinearMap (L : E' →L[𝕜] F') :
     C^n⟮I, M; 𝓘(𝕜, E'), E'⟯ →ₗ[𝕜] C^n⟮I, M; 𝓘(𝕜, F'), F'⟯ where
   toFun f := ⟨L ∘ f, L.contMDiff.comp f.contMDiff⟩

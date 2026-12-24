@@ -10,35 +10,42 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import TauCeti.Analysis.Normed.Operator.Splitting.RangeComplement
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothly varying left and right inverses
 
-Let `𝕜 → 𝕜'` be a normed field extension. Let `A x` be a continuous `𝕜'`-linear map from a Banach
-space `G` to a normed space `F`, depending `C^n` over `𝕜` on a point `x` of a manifold. If `A x₀`
-has a continuous left inverse `P`, then the compression `P ∘ A x` is the identity at `x₀`, hence
-invertible near `x₀`, and `(P ∘ A x)⁻¹ ∘ P` is a left inverse of `A x` for `x` near `x₀`. Operator
-inversion is analytic over the ground field on the invertible operators, so this left inverse is
-again `C^n` over `𝕜` at `x₀`, while retaining its `𝕜'`-linearity. The supplied ground-field scalar
-structures are preserved. This is the smooth counterpart of
-`ContinuousAt.exists_continuousAt_leftInverse`. Dually, if `F` is complete and `A x₀` has a
-continuous right inverse `B`, then `B ∘ (A x ∘ B)⁻¹` is a `C^n` right inverse of `A x` near `x₀`.
+Let $`\mathbb{k} \to \mathbb{k}'` be a normed field extension. Let $`A(x)` be a continuous
+$`\mathbb{k}'`-linear map from a Banach space $`G` to a normed space $`F`, depending $`C^n` over
+$`\mathbb{k}` on a point $`x` of a manifold. If $`A x_0` has a continuous left inverse $`P`, then
+the compression $`P \circ A x` is the identity at $`x_0`, hence invertible near $`x_0`, and
+$`(P \circ A x)^{-1} \circ P` is a left inverse of $`A(x)` for $`x` near $`x_0`. Operator inversion
+is analytic over the ground field on the invertible operators, so this left inverse is again $`C^n`
+over $`\mathbb{k}` at $`x_0`, while retaining its $`\mathbb{k}'`-linearity. The supplied
+ground-field scalar structures are preserved. This is the smooth counterpart of
+{name (scope := "TauCeti.Analysis.Normed.Module.ContinuousInverse")}`ContinuousAt.exists_continuousAt_leftInverse`.
+Dually, if $`F` is complete and $`A x_0` has a continuous right inverse $`B`, then
+$`B \circ (A x \circ B)^{-1}` is a $`C^n` right inverse of $`A(x)` near $`x_0`.
 
-For `G = (𝕜')ᵏ` and `A x` the operator `c ↦ ∑ i, c i • X i x` of a family of linearly independent
-vectors depending smoothly on `x`, the left inverse sends a vector of the span of the `X i x` to
-its coordinates. So coordinates in a smoothly moving basis depend smoothly on the base point,
-which is what makes the local trivializations of a subbundle spanned by smooth local frames
-smoothly compatible.
+For $`G = (\mathbb{k}')^k` and $`A(x)` the operator $`c \mapsto \sum_i c(i) \cdot X_i(x)` of a
+family of linearly independent vectors depending smoothly on $`x`, the left inverse sends a vector
+of the span of the $`X_i(x)` to its coordinates. So coordinates in a smoothly moving basis depend
+smoothly on the base point, which is what makes the local trivializations of a subbundle spanned by
+smooth local frames smoothly compatible.
 
 ## Main results
 
-* `ContMDiffAt.exists_contMDiffAt_leftInverse`: `C^n` varying left inverses of a `C^n` family of
-  operators whose member at `x₀` has a continuous left inverse.
-* `ContMDiffAt.exists_contMDiffAt_rightInverse`: dually, `C^n` varying right inverses of a `C^n`
-  family of operators into a Banach space whose member at `x₀` has a continuous right inverse.
-* `ContMDiffAt.of_clm_apply`: regularity can be tested after a smoothly varying split injection.
-* `ContMDiffOn.exists_isOpen_contMDiffOn_sub_comp_leftInverseAlong`: near a point where a left
-  inverse compresses a smooth family of operators to the identity, the projections of a fixed
+* {forward}`ContMDiffAt.exists_contMDiffAt_leftInverse`: $`C^n` varying left inverses of a $`C^n`
+  family of operators whose member at $`x_0` has a continuous left inverse.
+* {forward}`ContMDiffAt.exists_contMDiffAt_rightInverse`: dually, $`C^n` varying right inverses of a
+  $`C^n` family of operators into a Banach space whose member at $`x_0` has a continuous right
+  inverse.
+* {forward}`ContMDiffAt.of_clm_apply`: regularity can be tested after a smoothly varying split
+  injection.
+* {forward}`ContMDiffOn.exists_isOpen_contMDiffOn_sub_comp_leftInverseAlong`: near a point where a
+  left inverse compresses a smooth family of operators to the identity, the projections of a fixed
   covector annihilating the central member are smooth and nonzero, and the compression stays
   invertible, on an open neighborhood.
 -/
@@ -60,11 +67,12 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace 𝕜' F]
   [IsScalarTower 𝕜 𝕜' F] {n : ℕ∞ω}
 
-/-- **Left inverses vary smoothly.** Let `A x` be a continuous linear map into a normed space from
-a Banach space, linear over the extension field `𝕜'` and depending `C^n` over the ground field
-`𝕜` on a manifold point `x` at `x₀`. If `A x₀` has a continuous `𝕜'`-linear left inverse, then
-there are continuous `𝕜'`-linear maps `L x`, depending `C^n` over `𝕜` on `x` at `x₀`, such that
-`L x` is a left inverse of `A x` for all `x` near `x₀`. -/
+/-- *Left inverses vary smoothly.* Let $`A(x)` be a continuous linear map into a normed space from a
+Banach space, linear over the extension field {lean}`𝕜'` and depending $`C^n` over the ground field
+{lean}`𝕜` on a manifold point $`x` at {lean}`x₀`. If {lean}`A x₀` has a continuous {lean}`𝕜'`-linear
+left inverse, then there are continuous {lean}`𝕜'`-linear maps $`L(x)`, depending $`C^n` over
+{lean}`𝕜` on $`x` at {lean}`x₀`, such that $`L(x)` is a left inverse of $`A(x)` for all $`x` near
+{lean}`x₀`. -/
 theorem ContMDiffAt.exists_contMDiffAt_leftInverse {A : M → G →L[𝕜'] F} {x₀ : M}
     (hA : ContMDiffAt I 𝓘(𝕜, G →L[𝕜'] F) n A x₀) (h : (A x₀).HasLeftInverse) :
     ∃ L : M → F →L[𝕜'] G, ContMDiffAt I 𝓘(𝕜, F →L[𝕜'] G) n L x₀ ∧
@@ -91,11 +99,12 @@ theorem ContMDiffAt.exists_contMDiffAt_leftInverse {A : M → G →L[𝕜'] F} {
     (hinv.comp_contMDiffAt (f := fun x ↦ P ∘L A x) hQ)
 
 omit [CompleteSpace G] in
-/-- **Right inverses vary smoothly.** Let `A x` be a continuous linear map from a normed space to
-a Banach space, linear over the extension field `𝕜'` and depending `C^n` over the ground field
-`𝕜` on a manifold point `x` at `x₀`. If `A x₀` has a continuous `𝕜'`-linear right inverse, then
-there are continuous `𝕜'`-linear maps `R x`, depending `C^n` over `𝕜` on `x` at `x₀`, such that
-`R x` is a right inverse of `A x` for all `x` near `x₀`. -/
+/-- *Right inverses vary smoothly.* Let $`A(x)` be a continuous linear map from a normed space to a
+Banach space, linear over the extension field {lean}`𝕜'` and depending $`C^n` over the ground field
+{lean}`𝕜` on a manifold point $`x` at {lean}`x₀`. If {lean}`A x₀` has a continuous {lean}`𝕜'`-linear
+right inverse, then there are continuous {lean}`𝕜'`-linear maps $`R(x)`, depending $`C^n` over
+{lean}`𝕜` on $`x` at {lean}`x₀`, such that $`R(x)` is a right inverse of $`A(x)` for all $`x` near
+{lean}`x₀`. -/
 theorem ContMDiffAt.exists_contMDiffAt_rightInverse [CompleteSpace F] {A : M → G →L[𝕜'] F}
     {x₀ : M} (hA : ContMDiffAt I 𝓘(𝕜, G →L[𝕜'] F) n A x₀) (h : (A x₀).HasRightInverse) :
     ∃ R : M → F →L[𝕜'] G, ContMDiffAt I 𝓘(𝕜, F →L[𝕜'] G) n R x₀ ∧
@@ -119,7 +128,7 @@ theorem ContMDiffAt.exists_contMDiffAt_rightInverse [CompleteSpace F] {A : M →
   exact congr($(Ring.mul_inverse_cancel _ hx) v)
 
 /-- Ground-field smoothness can be tested after a smoothly varying extension-linear split
-injection. No regularity of `v` is assumed in advance. -/
+injection. No regularity of {lean}`v` is assumed in advance. -/
 theorem ContMDiffAt.of_clm_apply {A : M → G →L[𝕜'] F} {v : M → G} {x₀ : M}
     (hAv : ContMDiffAt I 𝓘(𝕜, F) n (fun x ↦ A x (v x)) x₀)
     (hA : ContMDiffAt I 𝓘(𝕜, G →L[𝕜'] F) n A x₀) (h : (A x₀).HasLeftInverse) :
@@ -129,11 +138,11 @@ theorem ContMDiffAt.of_clm_apply {A : M → G →L[𝕜'] F} {v : M → G} {x₀
   exact (hL'.clm_apply hAv).congr_of_eventuallyEq
     (hLA.mono fun x hx ↦ (hx (v x)).symm)
 
-/-- Near a point where a smooth family of operators `A y : G → F` is compressed by a left inverse
-`P` to the identity and `a` is a covector killing `A x`, the covectors
-`a - a (A y) (P (A y))⁻¹ P` are smooth and nonzero, and the compression `P (A y)` is invertible,
-on an open neighborhood of `x` inside the domain of smoothness. They annihilate `A y` by
-`ContinuousLinearMap.leftInverseAlong_comp_self`. -/
+/-- Near a point where a smooth family of operators $`A y : G \to F` is compressed by a left inverse
+{lean}`P` to the identity and {lean}`a` is a covector killing {lean}`A x`, the covectors
+$`a - a (A y) (P (A y))^{-1} P` are smooth and nonzero, and the compression $`P(A(y))` is
+invertible, on an open neighborhood of {lean}`x` inside the domain of smoothness. They annihilate
+$`A(y)` by {name}`ContinuousLinearMap.leftInverseAlong_comp_self`. -/
 theorem ContMDiffOn.exists_isOpen_contMDiffOn_sub_comp_leftInverseAlong
     {A : M → G →L[𝕜] F} {S : Set M}
     (hA : ContMDiffOn I 𝓘(𝕜, G →L[𝕜] F) n A S) (hS : IsOpen S) {x : M} (hxS : x ∈ S)

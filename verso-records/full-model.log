@@ -3869,3 +3869,5 @@
 2026-12-24 11:57:16 chunk 139: 500 files from TauCeti/Geometry/Contact/VectorField/PrescribedLinearization.lean to TauCeti/Geometry/Lie/LeftInvariantForm.lean
 2026-12-24 12:28:34 chunk 139 done in 1879s: 500 files, chunk cost $26.60, escalated 76, errors 0; total 37051 files, $2362.96
 2026-12-24 12:28:36 chunk 140: 500 files from TauCeti/Geometry/Lie/MaurerCartan.lean to TauCeti/Geometry/Manifold/ContMDiff/AddSmul.lean
+2026-12-24 13:04:08 chunk 140 done in 2132s: 500 files, chunk cost $29.19, escalated 92, errors 0; total 37551 files, $2392.15
+2026-12-24 13:04:09 chunk 141: 500 files from TauCeti/Geometry/Manifold/ContMDiff/Analytic.lean to TauCeti/Geometry/Manifold/DifferentialForm/Pullback/Submersion.lean

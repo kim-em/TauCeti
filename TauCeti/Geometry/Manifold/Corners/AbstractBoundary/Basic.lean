@@ -8,85 +8,94 @@ module
 public import Mathlib.Order.Filter.Germ.Basic
 public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import TauCeti.Geometry.Manifold.Corners.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abstract boundary of a manifold with corners
 
-The boundary `I.boundary M` of a manifold with corners is only a set, and at a corner it is not a
-manifold: the boundary of the quadrant `[0, ∞)²` has no smooth structure making its inclusion an
-immersion at the origin. It also forgets how many faces meet at a point, which is what Stokes'
-theorem and gluing along faces need. The *abstract boundary* `∂ₐM` repairs both defects. Its points
-are the pairs of a point `x` of `M` and a local face through `x`, so the fibre of `∂ₐM → M` over
-`x` has as many points as `x` has local faces, that is `depth x` of them; and near each of its
-points it looks like a single face of a chart, which is what makes it a manifold with corners one
-dimension down.
+The boundary ({name}`ModelWithCorners.boundary`) of a manifold with corners is only a set, and at a
+corner it is not a manifold: the boundary of the quadrant $`[0, \infty)^2` has no smooth structure
+making its inclusion an immersion at the origin. It also forgets how many faces meet at a point,
+which is what Stokes' theorem and gluing along faces need. The _abstract boundary_ $`\partial_a M`
+repairs both defects. Its points are the pairs of a point $`x` of $`M` and a local face through
+$`x`, so the fibre of $`\partial_a M \to M` over $`x` has as many points as $`x` has local faces,
+that is $`\operatorname{depth}(x)` of them; and near each of its points it looks like a single face
+of a chart, which is what makes it a manifold with corners one dimension down.
 
-This file constructs `∂ₐM` as a topological space; for the quadrant model its charts are in
-`TauCeti.Geometry.Manifold.Corners.AbstractBoundary.Manifold`. It works for models with
-corners `J` on `EuclideanSpace ℝ ι` whose range is cut out by the nonnegativity of some
-coordinates, such as the quadrant `𝓡c n` and the half-space `𝓡∂ n`. In a chart `e`, the
-faces of `range J` through `e.extend J x` are the hyperplanes `z i = 0` for the vanishing
-coordinates `i` that are nonnegative on `range J`. The corresponding local face of `M` through `x`
-is the germ at `x` of the set `{p | e.extend J p i = 0}` (`ModelWithCorners.faceGerm`), and
-`ModelWithCorners.localFaces J x` is the set of these germs, over all charts of the atlas.
+This file constructs $`\partial_a M` as a topological space; for the quadrant model its charts are
+in {module -checked}`TauCeti.Geometry.Manifold.Corners.AbstractBoundary.Manifold`. It works for
+models with corners $`J` on {forward_lean}`EuclideanSpace ℝ ι` whose range is cut out by the
+nonnegativity of some coordinates, such as the quadrant $`\mathcal{R}c n` and the half-space
+$`\mathcal{R}\partial n`. In a chart $`e`, the faces of $`\operatorname{range}(J)` through the image
+of $`x` under the extended chart {name}`OpenPartialHomeomorph.extend` of $`e` and $`J` are the
+hyperplanes $`z_i = 0` for the vanishing coordinates $`i` that are nonnegative on
+$`\operatorname{range}(J)`. The corresponding local face of $`M` through $`x` is the germ at $`x` of
+the set $`\{p \mid \operatorname{extend}(e, J, p)_i = 0\}` ({forward}`ModelWithCorners.faceGerm`),
+and {forward}`ModelWithCorners.localFaces` of $`J` at $`x` is the set of these germs, over all
+charts of the atlas.
 
-* `ModelWithCorners.AbstractBoundary J M`, written `∂ₐM` above, has as points the pairs of a point
-  `x` and a germ in `J.localFaces x`; `ModelWithCorners.AbstractBoundary.point` is the map to `M`.
-* For a chart `e` of the atlas and a coordinate `i` nonnegative on `range J`,
-  `ModelWithCorners.AbstractBoundary.faceSection` sends each point `p` of the face
-  `{p ∈ e.source | e.extend J p i = 0}` to the point `(p, faceGerm e i p)` of `∂ₐM`. The topology
-  of `∂ₐM` is the finest one making all these maps continuous.
+* {forward}`ModelWithCorners.AbstractBoundary` of $`J` and $`M`, written $`\partial_a M` above, has
+  as points the pairs of a point $`x` and a germ in {forward}`ModelWithCorners.localFaces` of $`J`
+  at $`x`; {forward}`ModelWithCorners.AbstractBoundary.point` is the map to $`M`.
+* For a chart $`e` of the atlas and a coordinate $`i` nonnegative on $`\operatorname{range}(J)`,
+  {forward}`ModelWithCorners.AbstractBoundary.faceSection` sends each point $`p` of the face
+  $`\{p \in \operatorname{source}(e) \mid \operatorname{extend}(e, J, p)_i = 0\}` to the point
+  $`(p, \operatorname{faceGerm}(e, i, p))` of $`\partial_a M`. The topology of $`\partial_a M` is
+  the finest one making all these maps continuous.
 
 With this topology each face section is an open embedding
-(`ModelWithCorners.AbstractBoundary.isOpenEmbedding_faceSection`), their ranges cover `∂ₐM`, and the
-map to `M` is continuous. The open embedding rests on germs propagating: if two face germs agree
-at `x`, the two face sets agree near `x`, so the germs agree at every nearby point
-(`ModelWithCorners.isOpen_setOf_faceGerm_eq`).
+({forward}`ModelWithCorners.AbstractBoundary.isOpenEmbedding_faceSection`), their ranges cover
+$`\partial_a M`, and the map to $`M` is continuous. The open embedding rests on germs propagating:
+if two face germs agree at $`x`, the two face sets agree near $`x`, so the germs agree at every
+nearby point ({forward}`ModelWithCorners.isOpen_setOf_faceGerm_eq`).
 
-On a `C¹` manifold the local faces do not depend on the chart
-(`ModelWithCorners.existsUnique_equiv_extend_apply_eq_zero_iff`). Hence any single chart `e` of
-the maximal atlas at `x` lists the local faces through `x` without repetition
-(`ModelWithCorners.faceGermEquiv`), the fibre of `∂ₐM → M` over `x` has exactly `depth x` points
-(`ModelWithCorners.AbstractBoundary.natCard_preimage_point`), and `∂ₐM` is Hausdorff when `M` is
-(`ModelWithCorners.AbstractBoundary.t2Space`). On a manifold with boundary modelled on the
-half-space every boundary point has exactly one local face, and the abstract boundary is the
-boundary (`ModelWithCorners.AbstractBoundary.homeomorphBoundary`).
+On a $`C^1` manifold the local faces do not depend on the chart
+({name}`ModelWithCorners.existsUnique_equiv_extend_apply_eq_zero_iff`). Hence any single chart $`e`
+of the maximal atlas at $`x` lists the local faces through $`x` without repetition
+({forward}`ModelWithCorners.faceGermEquiv`), the fibre of $`\partial_a M \to M` over $`x` has
+exactly $`\operatorname{depth}(x)` points
+({forward}`ModelWithCorners.AbstractBoundary.natCard_preimage_point`), and $`\partial_a M` is
+Hausdorff when $`M` is ({forward}`ModelWithCorners.AbstractBoundary.t2Space`). On a manifold with
+boundary modelled on the half-space every boundary point has exactly one local face, and the
+abstract boundary is the boundary ({forward}`ModelWithCorners.AbstractBoundary.homeomorphBoundary`).
 
 ## Main definitions
 
-* `ModelWithCorners.faceGerm J e i x`: the germ at `x` of the face `{p | e.extend J p i = 0}` of
-  a chart.
-* `ModelWithCorners.localFaces J x`: the local faces through `x`.
-* `ModelWithCorners.AbstractBoundary J M`: the abstract boundary, with its map
-  `ModelWithCorners.AbstractBoundary.point` to `M`.
-* `ModelWithCorners.AbstractBoundary.faceSection`: a face of a chart, as an open subset of the
-  abstract boundary.
-* `ModelWithCorners.faceGermEquiv`: the vanishing face coordinates of a chart at `x` enumerate
-  the local faces through `x`.
+* {forward}`ModelWithCorners.faceGerm` of $`J`, $`e`, $`i` and $`x`: the germ at $`x` of the face
+  $`\{p \mid \operatorname{extend}(e, J, p)_i = 0\}` of a chart.
+* {forward}`ModelWithCorners.localFaces` of $`J` at $`x`: the local faces through $`x`.
+* {forward}`ModelWithCorners.AbstractBoundary` of $`J` and $`M`: the abstract boundary, with its map
+  {forward}`ModelWithCorners.AbstractBoundary.point` to $`M`.
+* {forward}`ModelWithCorners.AbstractBoundary.faceSection`: a face of a chart, as an open subset of
+  the abstract boundary.
+* {forward}`ModelWithCorners.faceGermEquiv`: the vanishing face coordinates of a chart at $`x`
+  enumerate the local faces through $`x`.
 
 ## Main results
 
-* `ModelWithCorners.AbstractBoundary.isOpenEmbedding_faceSection`: the face sections are open
-  embeddings.
-* `ModelWithCorners.AbstractBoundary.continuous_point`: the map to `M` is continuous.
-* `ModelWithCorners.natCard_localFaces`,
-  `ModelWithCorners.AbstractBoundary.natCard_preimage_point`: a point of depth `d` has `d` local
-  faces, and `d` preimages in the abstract boundary.
-* `ModelWithCorners.AbstractBoundary.range_point`: the image of the abstract boundary is the
-  boundary.
-* `ModelWithCorners.AbstractBoundary.t2Space`: the abstract boundary of a Hausdorff manifold is
-  Hausdorff.
-* `ModelWithCorners.AbstractBoundary.homeomorphBoundary`: for the half-space model, the map to `M`
-  is a homeomorphism onto the boundary.
+* {forward}`ModelWithCorners.AbstractBoundary.isOpenEmbedding_faceSection`: the face sections are
+  open embeddings.
+* {forward}`ModelWithCorners.AbstractBoundary.continuous_point`: the map to $`M` is continuous.
+* {forward}`ModelWithCorners.natCard_localFaces`,
+  {forward}`ModelWithCorners.AbstractBoundary.natCard_preimage_point`: a point of depth $`d` has
+  $`d` local faces, and $`d` preimages in the abstract boundary.
+* {forward}`ModelWithCorners.AbstractBoundary.range_point`: the image of the abstract boundary is
+  the boundary.
+* {forward}`ModelWithCorners.AbstractBoundary.t2Space`: the abstract boundary of a Hausdorff
+  manifold is Hausdorff.
+* {forward}`ModelWithCorners.AbstractBoundary.homeomorphBoundary`: for the half-space model, the map
+  to $`M` is a homeomorphism onto the boundary.
 
 ## References
 
-* D. Joyce, *On manifolds with corners*, in *Advances in Geometric Analysis*, Adv. Lect. Math. 21,
+* D. Joyce, _On manifolds with corners_, in _Advances in Geometric Analysis_, Adv. Lect. Math. 21,
   International Press (2012), 225–258, Section 2 (local boundary components, and the boundary
-  `∂X` as the set of pairs of a point and a local boundary component through it).
+  $`\partial X` as the set of pairs of a point and a local boundary component through it).
   [arXiv:0910.3518](https://arxiv.org/abs/0910.3518)
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
-  Springer (2013), Chapter 16, section *Manifolds with Corners*.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
+  Springer (2013), Chapter 16, section _Manifolds with Corners_.
 -/
 
 public section
@@ -104,20 +113,20 @@ variable {ι : Type*} [Fintype ι] {H : Type*} [TopologicalSpace H]
 /-! ### Face germs -/
 
 variable (J) in
-/-- The **face germ** of a chart `e` along the coordinate `i` at `x`: the germ at `x` of the set
-`{p | e.extend J p i = 0}`. When `i` is a coordinate nonnegative on `range J` and
-`e.extend J x i = 0`, this is the local face of `M` through `x` which the chart presents as the
-hyperplane `z i = 0`. -/
+/-- The *face germ* of a chart {lean}`e` along the coordinate {lean}`i` at {lean}`x`: the germ at
+{lean}`x` of the set {lean}`{p | e.extend J p i = 0}`. When {lean}`i` is a coordinate nonnegative on
+{lean}`range J` and {lean}`e.extend J x i = 0`, this is the local face of {lean}`M` through
+{lean}`x` which the chart presents as the hyperplane $`z_i = 0`. -/
 def faceGerm (e : OpenPartialHomeomorph M H) (i : ι) (x : M) : Germ (𝓝 x) Prop :=
   ↑(fun p ↦ e.extend J p i = 0)
 
-/-- Two face germs agree at `x` exactly when the two face sets agree near `x`. -/
+/-- Two face germs agree at {lean}`x` exactly when the two face sets agree near {lean}`x`. -/
 theorem faceGerm_eq_faceGerm_iff {e e' : OpenPartialHomeomorph M H} {i j : ι} {x : M} :
     J.faceGerm e i x = J.faceGerm e' j x ↔
       ∀ᶠ p in 𝓝 x, e.extend J p i = 0 ↔ e'.extend J p j = 0 := by
   simp only [faceGerm, Germ.coe_eq, EventuallyEq, eq_iff_iff]
 
-/-- **Face germs propagate**: if two face germs agree at `x`, they agree at every point near `x`.
+/-- *Face germs propagate*: if two face germs agree at $`x`, they agree at every point near $`x`.
 So the set of points where they agree is open. -/
 theorem isOpen_setOf_faceGerm_eq (e e' : OpenPartialHomeomorph M H) (i j : ι) :
     IsOpen {x | J.faceGerm e i x = J.faceGerm e' j x} := by
@@ -132,8 +141,8 @@ theorem extend_apply_eq_zero_of_faceGerm_eq {e e' : OpenPartialHomeomorph M H} {
     e.extend J x i = 0 :=
   ((faceGerm_eq_faceGerm_iff.1 h).self_of_nhds).2 hx
 
-/-- **A chart presents distinct faces through a point as distinct germs.** If two vanishing
-coordinates of a chart at `x` give the same face germ, they are equal. -/
+/-- *A chart presents distinct faces through a point as distinct germs.* If two vanishing
+coordinates of a chart at {lean}`x` give the same face germ, they are equal. -/
 theorem eq_of_faceGerm_eq (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i})
     {e : OpenPartialHomeomorph M H} {x : M} (hx : x ∈ e.source) {i k : ι}
     (hi : e.extend J x i = 0) (hk : e.extend J x k = 0)
@@ -147,8 +156,9 @@ theorem eq_of_faceGerm_eq (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i})
 
 variable [ChartedSpace H M] {n : WithTop ℕ∞} [IsManifold J n M]
 
-/-- **Every chart sees every local face.** On a `C¹` manifold, a face of one chart of the maximal
-atlas through `x` is, near `x`, a face of any other chart of the maximal atlas at `x`. -/
+/-- *Every chart sees every local face.* On a $`C^1` manifold, a face of one chart of the maximal
+atlas through {lean}`x` is, near {lean}`x`, a face of any other chart of the maximal atlas at
+{lean}`x`. -/
 theorem exists_faceGerm_eq (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n ≠ 0)
     {e e' : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas J n M)
     (he' : e' ∈ IsManifold.maximalAtlas J n M) {x : M} (hx : x ∈ e.source) (hx' : x ∈ e'.source)
@@ -172,11 +182,12 @@ variable {ι : Type*} [Fintype ι] {H : Type*} [TopologicalSpace H]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 variable (J) in
-/-- The **local faces** of `M` through `x`: the face germs `J.faceGerm e i x` of the charts `e`
-of the atlas at `x`, along the coordinates `i` nonnegative on `range J` that vanish at the image
-of `x`. On a `C¹` manifold one chart of the maximal atlas already lists them all
-(`ModelWithCorners.faceGermEquiv`), and there are `J.depth x` of them
-(`ModelWithCorners.natCard_localFaces`). -/
+/-- The *local faces* of {lean}`M` through {lean}`x`: the face germs
+({name}`ModelWithCorners.faceGerm`) of the charts $`e` of the atlas at {lean}`x`, along the
+coordinates $`i` nonnegative on {lean}`range J` that vanish at the image of {lean}`x`. On a $`C^1`
+manifold one chart of the maximal atlas already lists them all
+({forward}`ModelWithCorners.faceGermEquiv`), and there are {lean}`J.depth x` of them
+({forward}`ModelWithCorners.natCard_localFaces`). -/
 def localFaces (x : M) : Set (Germ (𝓝 x) Prop) :=
   {F | ∃ e ∈ atlas H M, x ∈ e.source ∧ ∃ i, (∀ z ∈ range J, 0 ≤ z i) ∧ e.extend J x i = 0 ∧
     F = J.faceGerm e i x}
@@ -187,8 +198,8 @@ theorem mem_localFaces_iff {x : M} {F : Germ (𝓝 x) Prop} :
       e.extend J x i = 0 ∧ F = J.faceGerm e i x :=
   Iff.rfl
 
-/-- The face germ of a chart of the atlas along a face coordinate vanishing at `x` is a local
-face through `x`. -/
+/-- The face germ of a chart of the atlas along a face coordinate vanishing at {lean}`x` is a local
+face through {lean}`x`. -/
 theorem faceGerm_mem_localFaces {e : OpenPartialHomeomorph M H} (he : e ∈ atlas H M) {x : M}
     (hx : x ∈ e.source) {i : ι} (hi : ∀ z ∈ range J, 0 ≤ z i) (hix : e.extend J x i = 0) :
     J.faceGerm e i x ∈ J.localFaces x :=
@@ -196,8 +207,9 @@ theorem faceGerm_mem_localFaces {e : OpenPartialHomeomorph M H} (he : e ∈ atla
 
 variable {n : WithTop ℕ∞} [IsManifold J n M]
 
-/-- On a `C¹` manifold the local faces through `x` are the face germs of any single chart `e` of
-the maximal atlas at `x`, along the coordinates of `S` vanishing at the image of `x`. -/
+/-- On a $`C^1` manifold the local faces through {lean}`x` are the face germs of any single chart
+{lean}`e` of the maximal atlas at {lean}`x`, along the coordinates of {lean}`S` vanishing at the
+image of {lean}`x`. -/
 theorem mem_localFaces_iff_of_mem_maximalAtlas (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i})
     (hn : n ≠ 0) {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas J n M) {x : M}
     (hx : x ∈ e.source) {F : Germ (𝓝 x) Prop} :
@@ -214,9 +226,9 @@ theorem mem_localFaces_iff_of_mem_maximalAtlas (hJ : range J = {z | ∀ i ∈ S,
     exact faceGerm_mem_localFaces (chart_mem_atlas H x) (mem_chart_source H x)
       ((forall_mem_range_nonneg_iff hJ).2 hk) hkx
 
-/-- **A chart enumerates the local faces.** On a `C¹` manifold, for a chart `e` of the maximal
-atlas at `x`, the coordinates of `S` vanishing at `e.extend J x` correspond bijectively to the
-local faces through `x`, by `i ↦ J.faceGerm e i x`. -/
+/-- *A chart enumerates the local faces.* On a $`C^1` manifold, for a chart {lean}`e` of the maximal
+atlas at {lean}`x`, the coordinates of {lean}`S` vanishing at {lean}`e.extend J x` correspond
+bijectively to the local faces through {lean}`x`, by {lean}`fun i ↦ J.faceGerm e i x`. -/
 def faceGermEquiv (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n ≠ 0)
     {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas J n M) {x : M}
     (hx : x ∈ e.source) :
@@ -230,14 +242,15 @@ def faceGermEquiv (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n ≠ 0)
         obtain ⟨i, hi, hix, hF⟩ := (mem_localFaces_iff_of_mem_maximalAtlas hJ hn he hx).1 F.property
         exact ⟨⟨i, hi, hix⟩, Subtype.ext hF.symm⟩⟩
 
-/-- The local face of the vanishing coordinate `i` is the face germ of `e` along `i`. -/
+/-- The local face of the vanishing coordinate {lean}`i` is the face germ of {lean}`e` along
+{lean}`i`. -/
 theorem coe_faceGermEquiv_apply (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n ≠ 0)
     {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas J n M) {x : M}
     (hx : x ∈ e.source) (i : {i // i ∈ S ∧ e.extend J x i = 0}) :
     (faceGermEquiv hJ hn he hx i : Germ (𝓝 x) Prop) = J.faceGerm e i x :=
   (rfl)
 
-/-- **A point of depth `d` has `d` local faces.** -/
+/-- *A point of depth $`d` has $`d` local faces.* -/
 theorem natCard_localFaces (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n ≠ 0) (x : M) :
     Nat.card (J.localFaces x) = J.depth x := by
   have hx : (chartAt H x).extend J x ∈ range J := ⟨_, rfl⟩
@@ -273,14 +286,15 @@ variable {ι : Type*} [Fintype ι] {H : Type*} [TopologicalSpace H]
   (J : ModelWithCorners ℝ (EuclideanSpace ℝ ι) H) (M : Type*) [TopologicalSpace M]
   [ChartedSpace H M]
 
-/-- The **abstract boundary** of a manifold with corners modelled on a region of
-`EuclideanSpace ℝ ι`: the pairs of a point of `M` and a local face through it. Over a point of
-depth `d` it has `d` points (`ModelWithCorners.AbstractBoundary.natCard_preimage_point`), and its
-topology makes every face of a chart an open subset
-(`ModelWithCorners.AbstractBoundary.isOpenEmbedding_faceSection`). -/
+/-- The *abstract boundary* of a manifold with corners modelled on a region of
+{lean}`EuclideanSpace ℝ ι`: the pairs of a point of {lean}`M` and a local face through it. Over a
+point of depth $`d` it has $`d` points
+({forward}`ModelWithCorners.AbstractBoundary.natCard_preimage_point`), and its topology makes every
+face of a chart an open subset
+({forward}`ModelWithCorners.AbstractBoundary.isOpenEmbedding_faceSection`). -/
 @[ext]
 structure AbstractBoundary where
-  /-- The underlying point of `M`. -/
+  /-- The underlying point of {lean}`M`. -/
   point : M
   /-- A local face through the point. -/
   face : Germ (𝓝 point) Prop
@@ -291,7 +305,7 @@ namespace AbstractBoundary
 
 variable {J M} {S : Set ι}
 
-/-- The points of the abstract boundary over `x` are the local faces through `x`. -/
+/-- The points of the abstract boundary over {lean}`x` are the local faces through {lean}`x`. -/
 def preimagePointEquiv (x : M) : (point : J.AbstractBoundary M → M) ⁻¹' {x} ≃ J.localFaces x where
   toFun b := ⟨b.property ▸ b.val.face, by obtain ⟨⟨y, F, hF⟩, rfl : y = x⟩ := b; exact hF⟩
   invFun F := ⟨⟨x, F.val, F.property⟩, rfl⟩
@@ -305,9 +319,9 @@ theorem coe_preimagePointEquiv_symm_apply (x : M) (F : J.localFaces x) :
 
 /-! #### Face sections -/
 
-/-- The **face section** of a chart `e` of the atlas along a coordinate `i` nonnegative on
-`range J`: each point `p` of the face `{p ∈ e.source | e.extend J p i = 0}` goes to the point of
-the abstract boundary over `p` given by this face. -/
+/-- The *face section* of a chart {lean}`e` of the atlas along a coordinate {lean}`i` nonnegative on
+{lean}`range J`: each point {lean}`p` of the face {lean}`{p ∈ e.source | e.extend J p i = 0}` goes
+to the point of the abstract boundary over {lean}`p` given by this face. -/
 def faceSection {e : OpenPartialHomeomorph M H} (he : e ∈ atlas H M) {i : ι}
     (hi : ∀ z ∈ range J, 0 ≤ z i) (p : {p : M // p ∈ e.source ∧ e.extend J p i = 0}) :
     J.AbstractBoundary M :=
@@ -321,7 +335,7 @@ theorem point_faceSection (p : {p : M // p ∈ e.source ∧ e.extend J p i = 0})
     (faceSection he hi p).point = p :=
   (rfl)
 
-/-- Two face sections meet over `p` exactly when their face germs agree at `p`. -/
+/-- Two face sections meet over {lean}`p` exactly when their face germs agree at {lean}`p`. -/
 theorem faceSection_eq_faceSection_iff {p : {p : M // p ∈ e.source ∧ e.extend J p i = 0}}
     {q : {q : M // q ∈ e'.source ∧ e'.extend J q j = 0}} :
     faceSection he hi p = faceSection he' hj q ↔
@@ -367,13 +381,13 @@ theorem continuous_faceSection : Continuous (faceSection he hi) :=
       TopologicalSpace.coinduced (faceSection e.property i.property) inferInstance) ⟨e, he⟩ ⟨i,
           hi⟩ le_rfl
 
-/-- The map from the abstract boundary to `M` is continuous. -/
+/-- The map from the abstract boundary to {lean}`M` is continuous. -/
 @[fun_prop]
 theorem continuous_point : Continuous (point : J.AbstractBoundary M → M) := by
   refine continuous_def.2 fun U hU ↦ isOpen_iff.2 fun e _ i _ ↦ ?_
   exact hU.preimage continuous_subtypeVal
 
-/-- The face sections are injective: a face section remembers its point of `M`. -/
+/-- The face sections are injective: a face section remembers its point of {lean}`M`. -/
 theorem faceSection_injective : Injective (faceSection he hi) := fun _ _ h ↦
   Subtype.ext (congrArg point h)
 
@@ -401,7 +415,7 @@ theorem isOpenMap_faceSection : IsOpenMap (faceSection he hi) := by
   exact ((hO.inter e.open_source).inter (isOpen_setOf_faceGerm_eq e e' i j)).preimage
     continuous_subtypeVal
 
-/-- **The faces of a chart are open pieces of the abstract boundary**: every face section is an
+/-- *The faces of a chart are open pieces of the abstract boundary*: every face section is an
 open embedding. -/
 theorem isOpenEmbedding_faceSection : IsOpenEmbedding (faceSection he hi) :=
   .of_continuous_injective_isOpenMap continuous_faceSection faceSection_injective
@@ -411,17 +425,17 @@ theorem isOpenEmbedding_faceSection : IsOpenEmbedding (faceSection he hi) :=
 theorem isOpen_range_faceSection : IsOpen (range (faceSection he hi)) :=
   isOpenEmbedding_faceSection.isOpen_range
 
-/-! #### The fibres of the map to `M` -/
+/-! #### The fibres of the map to $`M` -/
 
 variable {n : WithTop ℕ∞} [IsManifold J n M]
 
-/-- **The fibre of the abstract boundary over a point of depth `d` has `d` points.** -/
+/-- *The fibre of the abstract boundary over a point of depth $`d` has $`d` points.* -/
 theorem natCard_preimage_point (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n ≠ 0) (x : M) :
     Nat.card (point ⁻¹' {x} : Set (J.AbstractBoundary M)) = J.depth x := by
   rw [Nat.card_congr (preimagePointEquiv x), natCard_localFaces hJ hn]
 
-/-- **The abstract boundary lies over the boundary**: the image of the map to `M` is
-`J.boundary M`. -/
+/-- *The abstract boundary lies over the boundary*: the image of the map to {lean}`M` is
+{lean}`J.boundary M`. -/
 theorem range_point (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n ≠ 0) :
     range (point : J.AbstractBoundary M → M) = J.boundary M := by
   ext x
@@ -435,7 +449,7 @@ theorem point_mem_boundary (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n
   rw [← range_point hJ hn]
   exact mem_range_self b
 
-/-- **The abstract boundary of a Hausdorff manifold with corners is Hausdorff.** -/
+/-- *The abstract boundary of a Hausdorff manifold with corners is Hausdorff.* -/
 theorem t2Space [T2Space M] (hJ : range J = {z | ∀ i ∈ S, 0 ≤ z i}) (hn : n ≠ 0) :
     T2Space (J.AbstractBoundary M) := by
   refine ⟨fun b₁ b₂ hb ↦ ?_⟩
@@ -475,7 +489,7 @@ section HalfSpace
 variable {m : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (m + 1)) M] {n : WithTop ℕ∞} [IsManifold (𝓡∂ (m + 1)) n M]
 
-/-- **On a manifold with boundary every point has at most one local face.** -/
+/-- *On a manifold with boundary every point has at most one local face.* -/
 theorem subsingleton_localFaces_modelWithCornersEuclideanHalfSpace (hn : n ≠ 0) (x : M) :
     ((𝓡∂ (m + 1)).localFaces x).Subsingleton := by
   have : Subsingleton
@@ -488,14 +502,14 @@ theorem subsingleton_localFaces_modelWithCornersEuclideanHalfSpace (hn : n ≠ 0
 namespace AbstractBoundary
 
 /-- On a manifold with boundary, a point of the abstract boundary is determined by its point
-of `M`. -/
+of {lean}`M`. -/
 theorem point_injective_modelWithCornersEuclideanHalfSpace (hn : n ≠ 0) :
     Injective (point : (𝓡∂ (m + 1)).AbstractBoundary M → M) := by
   rintro ⟨x, F, hF⟩ ⟨y, F', hF'⟩ (rfl : x = y)
   obtain rfl := subsingleton_localFaces_modelWithCornersEuclideanHalfSpace hn x hF hF'
   rfl
 
-/-- On a manifold with boundary, the map from the abstract boundary to the boundary of `M` is
+/-- On a manifold with boundary, the map from the abstract boundary to the boundary of {lean}`M` is
 open. -/
 theorem isOpenMap_codRestrict_point_modelWithCornersEuclideanHalfSpace (hn : n ≠ 0) :
     IsOpenMap (codRestrict (point : (𝓡∂ (m + 1)).AbstractBoundary M → M) _
@@ -520,9 +534,9 @@ theorem isOpenMap_codRestrict_point_modelWithCornersEuclideanHalfSpace (hn : n �
   rw [← mem_preimage, ← hOU]
   exact hyO
 
-/-- **The abstract boundary of a manifold with boundary is its boundary.** For a manifold
-modelled on the half-space, the map from the abstract boundary to `M` is a homeomorphism onto
-the boundary `(𝓡∂ (m + 1)).boundary M`. -/
+/-- *The abstract boundary of a manifold with boundary is its boundary.* For a manifold
+modelled on the half-space, the map from the abstract boundary to {lean}`M` is a homeomorphism onto
+the boundary {lean}`(𝓡∂ (m + 1)).boundary M`. -/
 def homeomorphBoundary (hn : n ≠ 0) :
     (𝓡∂ (m + 1)).AbstractBoundary M ≃ₜ (𝓡∂ (m + 1)).boundary M :=
   Equiv.toHomeomorphOfContinuousOpen

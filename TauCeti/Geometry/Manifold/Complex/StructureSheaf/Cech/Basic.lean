@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
 public import TauCeti.Topology.Sheaves.Cech.Cocycle.Basic
 
+set_option doc.verso true
+
 /-!
 # Pointwise holomorphic Čech identities
 
@@ -18,7 +20,7 @@ These identities apply without choosing a partition of unity.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §14.
+* O. Forster, _Lectures on Riemann Surfaces_, §14.
 -/
 
 public noncomputable section

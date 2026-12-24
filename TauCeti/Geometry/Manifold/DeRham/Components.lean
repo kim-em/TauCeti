@@ -8,38 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms with coefficients in a finite-dimensional space, componentwise
 
-Let `F` be a finite-dimensional real normed space with a basis `b = (bᵢ)`. A smooth `F`-valued
-form `φ` is determined by its real components `φⁱ = bⁱ ∘ φ`, the images of `φ` under the
-coordinate functionals `bⁱ` of `b`, through `φ = ∑ᵢ φⁱ bᵢ`. This file packages that as a linear
-equivalence `SmoothForm I M F k ≃ₗ[ℝ] (ι → SmoothForm I M ℝ k)`
-(`TauCeti.SmoothForm.componentsEquiv`) under which the exterior derivative acts componentwise
-(`TauCeti.SmoothForm.componentsEquiv_mextDerivₗ`). It reduces the de Rham theory of forms with
-values in `F`, for instance in the Lie algebra of a commutative Lie group, to real de Rham theory:
+Let $`F` be a finite-dimensional real normed space with a basis $`b = (b_i)`. A smooth $`F`-valued
+form $`\varphi` is determined by its real components $`\varphi^i = b^i \circ \varphi`, the images of
+$`\varphi` under the coordinate functionals $`b^i` of $`b`, through
+$`\varphi = \sum_i \varphi^i b_i`. This file packages that as a linear equivalence
+$`\operatorname{SmoothForm}(I, M, F, k) \simeq_{\mathbb{R}\text{-lin}} (\iota \to \operatorname{SmoothForm}(I, M, \mathbb{R}, k))`
+({forward}`TauCeti.SmoothForm.componentsEquiv`) under which the exterior derivative acts
+componentwise ({forward}`TauCeti.SmoothForm.componentsEquiv_mextDerivₗ`). It reduces the de Rham
+theory of forms with values in $`F`, for instance in the Lie algebra of a commutative Lie group, to
+real de Rham theory:
 
-* an `F`-valued form is exact exactly when each of its components is
-  (`TauCeti.SmoothForm.mem_range_mextDerivₗ_iff_forall_componentsEquiv`), equivalently when its
-  image `ℓ ∘ φ` under every continuous linear functional `ℓ` on `F` is exact
-  (`TauCeti.SmoothForm.mem_range_mextDerivₗ_iff_forall_mapCoeff`);
-* sending a closed `F`-valued form to the de Rham classes of its components
-  (`TauCeti.deRhamCohomology.mkComponents`) is surjective onto `ι → Hᵏ_dR(M)`
-  (`TauCeti.deRhamCohomology.mkComponents_surjective`), with kernel the exact forms in positive
-  degree (`TauCeti.deRhamCohomology.mkComponents_eq_zero_iff`) and zero kernel in degree zero
-  (`TauCeti.deRhamCohomology.mkComponents_zero_injective`). So the closed `F`-valued forms modulo
-  the exact ones are `dim F` copies of real de Rham cohomology.
+* an $`F`-valued form is exact exactly when each of its components is
+  ({forward}`TauCeti.SmoothForm.mem_range_mextDerivₗ_iff_forall_componentsEquiv`), equivalently when
+  its image $`\mathcal{l} \circ \varphi` under every continuous linear functional $`\mathcal{l}` on
+  $`F` is exact ({forward}`TauCeti.SmoothForm.mem_range_mextDerivₗ_iff_forall_mapCoeff`);
+* sending a closed $`F`-valued form to the de Rham classes of its components
+  ({forward}`TauCeti.deRhamCohomology.mkComponents`) is surjective onto $`\iota \to H^k_{dR}(M)`
+  ({forward}`TauCeti.deRhamCohomology.mkComponents_surjective`), with kernel the exact forms in
+  positive degree ({forward}`TauCeti.deRhamCohomology.mkComponents_eq_zero_iff`) and zero kernel in
+  degree zero ({forward}`TauCeti.deRhamCohomology.mkComponents_zero_injective`). So the closed
+  $`F`-valued forms modulo the exact ones are $`\dim F` copies of real de Rham cohomology.
 
 ## Main definitions
 
-* `TauCeti.SmoothForm.componentsEquiv b`: the components of `F`-valued forms in the basis `b`.
-* `TauCeti.deRhamCohomology.mkComponents b k`: the de Rham classes of the components of a closed
-  `F`-valued `k`-form.
+* {forward}`TauCeti.SmoothForm.componentsEquiv` $`b`: the components of $`F`-valued forms in the
+  basis $`b`.
+* {forward}`TauCeti.deRhamCohomology.mkComponents` $`b` $`k`: the de Rham classes of the components
+  of a closed $`F`-valued $`k`-form.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §1 (forms with values in a vector space).
 -/
 
@@ -63,9 +69,10 @@ section Components
 
 variable [IsManifold I 1 M] {k : ℕ}
 
-/-- The **components** of `F`-valued forms in a basis `b` of `F`: the linear equivalence sending a
-form `φ` to its real components `bⁱ ∘ φ`, for the coordinate functionals `bⁱ` of `b`, with inverse
-`(φⁱ)ᵢ ↦ ∑ᵢ φⁱ bᵢ`. -/
+/-- The *components* of {lean}`F`-valued forms in a basis {lean}`b` of {lean}`F`: the linear
+equivalence sending a form $`\varphi` to its real components $`b^i \circ \varphi`, for the
+coordinate functionals $`b^i` of {lean}`b`, with inverse
+$`(\varphi^i)_i \mapsto \sum_i \varphi^i b_i`. -/
 def componentsEquiv : SmoothForm I M F k ≃ₗ[ℝ] (ι → SmoothForm I M ℝ k) where
   toFun φ i := mapCoeff (LinearMap.toContinuousLinearMap (b.coord i)) φ
   invFun c := ∑ i, mapCoeff ((ContinuousLinearMap.id ℝ ℝ).smulRight (b i)) (c i)
@@ -105,20 +112,21 @@ theorem componentsEquiv_symm_apply (c : ι → SmoothForm I M ℝ k) :
 
 variable [IsManifold I 2 M]
 
-/-- **The exterior derivative acts componentwise**: the components of `dφ` are the exterior
-derivatives of the components of `φ`. -/
+/-- *The exterior derivative acts componentwise*: the components of $`d\varphi` are the exterior
+derivatives of the components of {lean}`φ`. -/
 theorem componentsEquiv_mextDerivₗ (φ : SmoothForm I M F k) (i : ι) :
     componentsEquiv b (mextDerivₗ I k φ) i = mextDerivₗ I k (componentsEquiv b φ i) := by
   simp
 
-/-- The exterior derivative of the form with components `cᵢ` has components `dcᵢ`. -/
+/-- The exterior derivative of the form with components $`c_i` has components $`dc_i`. -/
 theorem mextDerivₗ_componentsEquiv_symm (c : ι → SmoothForm I M ℝ k) :
     mextDerivₗ I k ((componentsEquiv b).symm c) =
       (componentsEquiv b).symm fun i ↦ mextDerivₗ I k (c i) := by
   simp [componentsEquiv_symm_apply]
 
-/-- **Exactness is componentwise**: an `F`-valued form is the exterior derivative of an `F`-valued
-form exactly when each of its components in a basis is the exterior derivative of a real form. -/
+/-- *Exactness is componentwise*: an {lean}`F`-valued form is the exterior derivative of an
+{lean}`F`-valued form exactly when each of its components in a basis is the exterior derivative of a
+real form. -/
 theorem mem_range_mextDerivₗ_iff_forall_componentsEquiv {φ : SmoothForm I M F (k + 1)} :
     φ ∈ LinearMap.range (mextDerivₗ I k) ↔
       ∀ i, componentsEquiv b φ i ∈ LinearMap.range (mextDerivₗ I k) := by
@@ -128,7 +136,7 @@ theorem mem_range_mextDerivₗ_iff_forall_componentsEquiv {φ : SmoothForm I M F
   exact ⟨(componentsEquiv b).symm ψ, by
     simp only [mextDerivₗ_componentsEquiv_symm, hψ, LinearEquiv.symm_apply_apply]⟩
 
-/-- **Exactness is tested by functionals**: a form with values in a finite-dimensional space is
+/-- *Exactness is tested by functionals*: a form with values in a finite-dimensional space is
 exact exactly when its image under every continuous linear functional is exact. -/
 theorem mem_range_mextDerivₗ_iff_forall_mapCoeff {φ : SmoothForm I M F (k + 1)} :
     φ ∈ LinearMap.range (mextDerivₗ I k) ↔
@@ -137,7 +145,7 @@ theorem mem_range_mextDerivₗ_iff_forall_mapCoeff {φ : SmoothForm I M F (k + 1
     (mem_range_mextDerivₗ_iff_forall_componentsEquiv (Module.finBasis ℝ F)).2 fun _ ↦ h _⟩
 
 omit [IsManifold I 1 M] in
-/-- A component of a closed `F`-valued form is closed. -/
+/-- A component of a closed {lean}`F`-valued form is closed. -/
 theorem componentsEquiv_mem_closedForms
     (φ : LinearMap.ker (mextDerivₗ I k : SmoothForm I M F k →ₗ[ℝ] _)) (i : ι) :
     componentsEquiv b (φ : SmoothForm I M F k) i ∈ closedForms I M k := by
@@ -153,8 +161,8 @@ namespace deRhamCohomology
 variable [IsManifold I 2 M]
 
 variable (I) in
-/-- The **de Rham classes of the components** of a closed `F`-valued `k`-form in a basis `b` of
-`F`. -/
+/-- The *de Rham classes of the components* of a closed {lean}`F`-valued {lean}`k`-form in a basis
+{lean}`b` of {lean}`F`. -/
 def mkComponents (k : ℕ) :
     LinearMap.ker (mextDerivₗ I k : SmoothForm I M F k →ₗ[ℝ] _) →ₗ[ℝ]
       (ι → deRhamCohomology I M k) :=
@@ -171,8 +179,8 @@ theorem mkComponents_apply {k : ℕ}
         SmoothForm.componentsEquiv_mem_closedForms b φ i⟩ :=
   (rfl)
 
-/-- **Every tuple of de Rham classes is the tuple of classes of the components of a closed
-`F`-valued form.** -/
+/-- *Every tuple of de Rham classes is the tuple of classes of the components of a closed
+{lean}`F`-valued form.* -/
 theorem mkComponents_surjective (k : ℕ) : Function.Surjective (mkComponents I (M := M) b k) := by
   intro x
   choose c hc using fun i ↦ mk_surjective I k (x i)
@@ -187,8 +195,8 @@ theorem mkComponents_surjective (k : ℕ) : Function.Surjective (mkComponents I 
   congr 1
   exact Subtype.ext (by simp only [LinearEquiv.apply_symm_apply])
 
-/-- **A closed `F`-valued form of positive degree has zero component classes exactly when it is
-exact.** -/
+/-- *A closed {lean}`F`-valued form of positive degree has zero component classes exactly when it is
+exact.* -/
 theorem mkComponents_eq_zero_iff {k : ℕ}
     (φ : LinearMap.ker (mextDerivₗ I (k + 1) : SmoothForm I M F (k + 1) →ₗ[ℝ] _)) :
     mkComponents I b (k + 1) φ = 0 ↔
@@ -196,7 +204,7 @@ theorem mkComponents_eq_zero_iff {k : ℕ}
   rw [SmoothForm.mem_range_mextDerivₗ_iff_forall_componentsEquiv b, funext_iff]
   simp only [mkComponents_apply, Pi.zero_apply, mk_eq_zero_iff, exactForms_succ]
 
-/-- **In degree zero the component classes determine a closed `F`-valued form.** -/
+/-- *In degree zero the component classes determine a closed {lean}`F`-valued form.* -/
 theorem mkComponents_zero_injective : Function.Injective (mkComponents I (M := M) b 0) := by
   refine (injective_iff_map_eq_zero _).2 fun φ hφ ↦ Subtype.ext ?_
   have h : ∀ i, SmoothForm.componentsEquiv b (φ : SmoothForm I M F 0) i = 0 := fun i ↦ by

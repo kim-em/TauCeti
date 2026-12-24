@@ -14,29 +14,34 @@ import Mathlib.Geometry.Manifold.Algebra.Monoid
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothly varying kernels of constant-rank operator families
 
-Let `A y : E →L[𝕜] G` be a family of operators between finite-dimensional spaces, depending `C^n`
-on a point `y` of a manifold, whose kernels all have the same dimension `k` on an open set `U`.
-Then near every point of `U` the kernels are spanned by `k` linearly independent vectors which
-depend `C^n` on `y` (`ContMDiffOn.exists_contMDiffOn_basis_ker`).
+Let $`A(y)`, a continuous $`\Bbbk`-linear map from $`E` to $`G`, be a family of operators between
+finite-dimensional spaces, depending $`C^n` on a point $`y` of a manifold, whose kernels all have
+the same dimension $`k` on an open set $`U`. Then near every point of $`U` the kernels are spanned
+by $`k` linearly independent vectors which depend $`C^n` on $`y`
+({forward}`ContMDiffOn.exists_contMDiffOn_basis_ker`).
 
-Fix `x₀ ∈ U`, write `R` for the range of `A x₀`, and choose a linear projection `ψ : G → R` and a
-right inverse `κ : R → E` of `A x₀` over `R`. The compression `Q y = ψ ∘ A y ∘ κ` of `A y` to `R`
-is the identity at `x₀`, hence invertible near `x₀`, and there the operator
+Fix $`x_0 \in U`, write $`R` for the range of $`A x_0`, and choose a linear projection
+$`\psi : G \to R` and a right inverse $`\kappa : R \to E` of $`A x_0` over $`R`. The compression
+$`Q y = \psi \circ A y \circ \kappa` of $`A(y)` to $`R` is the identity at $`x_0`, hence invertible
+near $`x_0`, and there the operator
 
-`T y = 1 - κ ∘ (Q y)⁻¹ ∘ ψ ∘ A y`
+$`T y = 1 - \kappa \circ (Q y)^{-1} \circ \psi \circ A y`
 
-maps `ker (A x₀)` injectively into `ker (ψ ∘ A y)`. Since `ψ ∘ A y` is onto `R`, its kernel has
-dimension `dim E - dim R = k`, so it is the image of `ker (A x₀)` under `T y`; it also contains
-`ker (A y)`, which has the same dimension `k`. Hence `T y` carries a basis of `ker (A x₀)` to a
-basis of `ker (A y)`, and these vectors depend `C^n` on `y` because operator inversion is
-analytic.
+maps $`\ker(A(x_0))` injectively into $`\ker(\psi \circ A(y))`. Since $`\psi \circ A y` is onto
+$`R`, its kernel has dimension $`\dim E - \dim R = k`, so it is the image of $`\ker(A(x_0))` under
+$`T(y)`; it also contains $`\ker(A(y))`, which has the same dimension $`k`. Hence $`T(y)` carries a
+basis of $`\ker(A(x_0))` to a basis of $`\ker(A(y))`, and these vectors depend $`C^n` on $`y`
+because operator inversion is analytic.
 
-The constant-rank hypothesis cannot be dropped: for `A y = y • 1` on `𝕜`, the kernel is `𝕜` at
-`y = 0` and zero elsewhere, so it has no continuous local basis at `0`.
+The constant-rank hypothesis cannot be dropped: for $`A y = y \cdot 1` on $`\mathbb{k}`, the kernel
+is $`\mathbb{k}` at $`y = 0` and zero elsewhere, so it has no continuous local basis at $`0`.
 
 This is the local frame construction for the kernel of a constant-rank bundle homomorphism,
 read in local trivializations; it gives, for instance, the smoothness of the kernel distribution
@@ -44,12 +49,12 @@ of a two-form of constant rank.
 
 ## Main results
 
-* `ContMDiffOn.exists_contMDiffOn_basis_ker`: the kernels of a `C^n` family of operators of
-  constant rank have `C^n` local bases.
+* {forward}`ContMDiffOn.exists_contMDiffOn_basis_ker`: the kernels of a $`C^n` family of operators
+  of constant rank have $`C^n` local bases.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10
   (kernels and images of constant-rank bundle homomorphisms are smooth subbundles).
 -/
 
@@ -68,11 +73,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] [FiniteDimensional 𝕜 G] {n : ℕ∞ω}
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 G] in
-/-- The linear algebra behind `ContMDiffOn.exists_contMDiffOn_basis_ker`. Let `ψ : G → R` and
-`κ : R → E` compress `A₀ : E → G` to the identity of `R`, where `dim R + dim ker A₀ = dim E`. If
-the compression `ψ ∘ A ∘ κ` of a second operator `A` is invertible and `ker A` has the dimension of
-`ker A₀`, then `T = 1 - κ ∘ (ψ ∘ A ∘ κ)⁻¹ ∘ ψ ∘ A` carries every basis of `ker A₀` to a basis of
-`ker A`. -/
+/-- The linear algebra behind {forward}`ContMDiffOn.exists_contMDiffOn_basis_ker`. Let
+$`\psi : G \to R` and $`\kappa : R \to E` compress $`A_0 : E \to G` to the identity of {lean}`R`,
+where $`\dim R + \dim \ker A_0 = \dim E`. If the compression $`\psi \circ A \circ \kappa` of a
+second operator {lean}`A` is invertible and $`\ker A` has the dimension of $`\ker A_0`, then
+$`T = 1 - \kappa \circ (\psi \circ A \circ \kappa)^{-1} \circ \psi \circ A` carries every basis of
+$`\ker A_0` to a basis of $`\ker A`. -/
 private theorem linearIndependent_and_span_eq_ker {R : Type*} [NormedAddCommGroup R]
     [NormedSpace 𝕜 R] {A₀ A : E →L[𝕜] G} {ψ : G →L[𝕜] R} {κ : R →L[𝕜] E}
     (hψκ : ∀ z, ψ (A₀ (κ z)) = z) (hR : finrank 𝕜 R + finrank 𝕜 A₀.ker = finrank 𝕜 E)
@@ -120,11 +126,12 @@ private theorem linearIndependent_and_span_eq_ker {R : Type*} [NormedAddCommGrou
     · rw [hA, hk, hkerψA]
   rw [hspan, hker]
 
-/-- **Kernels of constant rank vary smoothly.** Let `A y : E →L[𝕜] G` be a family of operators
-between finite-dimensional spaces, `C^n` on an open set `U` of a manifold, whose kernels all have
-dimension `k` on `U`. Then every point of `U` has an open neighbourhood `W ⊆ U` on which there are
-`k` maps `v i : M → E`, each `C^n` on `W`, whose values at every `y ∈ W` form a basis of
-`ker (A y)`. -/
+/-- *Kernels of constant rank vary smoothly.* Let $`A(y)`, a continuous $`\Bbbk`-linear map from
+$`E` to $`G`, be a family of operators between finite-dimensional spaces, $`C^n` on an open set
+{lean}`U` of a manifold, whose kernels all have dimension {lean}`k` on {lean}`U`. Then every point
+of {lean}`U` has an open neighbourhood $`W \subseteq U` on which there are {lean}`k` maps
+$`v i : M \to E`, each $`C^n` on $`W`, whose values at every $`y \in W` form a basis of
+$`\ker(A(y))`. -/
 theorem ContMDiffOn.exists_contMDiffOn_basis_ker {A : M → E →L[𝕜] G} {U : Set M}
     (hA : ContMDiffOn I 𝓘(𝕜, E →L[𝕜] G) n A U) (hU : IsOpen U) {k : ℕ}
     (hk : ∀ y ∈ U, finrank 𝕜 (A y).ker = k) {x₀ : M} (hx₀ : x₀ ∈ U) :

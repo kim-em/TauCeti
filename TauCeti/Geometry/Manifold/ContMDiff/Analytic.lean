@@ -13,48 +13,56 @@ public import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Geometry.Manifold.ExtChartAt.ExtendTrans
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic maps on manifolds, read in charts
 
-On a manifold modelled without boundary, Mathlib's `C^ω` maps (`ContMDiffAt I I' ω f x`) are
-exactly the maps whose coordinate expressions in charts are analytic in the sense of convergent
-power series (`AnalyticAt`). This file records that dictionary, so that results about analytic
-functions on open subsets of a normed space (identity theorem, semianalytic presentations,
-complexification) can be applied to analytic functions on analytic manifolds chart by chart.
+On a manifold modelled without boundary, Mathlib's $`C^{\omega}` maps ({name}`ContMDiffAt` with
+models $`I`, $`I'` and order ω, for $`f` at $`x`) are exactly the maps whose coordinate expressions
+in charts are analytic in the sense of convergent power series ({name}`AnalyticAt`). This file
+records that dictionary, so that results about analytic functions on open subsets of a normed space
+(identity theorem, semianalytic presentations, complexification) can be applied to analytic
+functions on analytic manifolds chart by chart.
 
-* The change of coordinates between two charts of the maximal `C^ω` atlas is analytic on its
+* The change of coordinates between two charts of the maximal $`C^{\omega}` atlas is analytic on its
   (open) domain.
-* A map is `C^ω` at `x` if and only if it is continuous at `x` and its coordinate expression in
-  any charts of the maximal atlases at `x` and `f x` is analytic at the coordinate of `x`; for a
-  function with values in a normed space, continuity is automatic. Only the converse direction
-  needs a complete target. On an open subset of a chart domain, being `C^ω` is analyticity of the
-  coordinate expression on the image of that subset.
-* The identity theorem: two functions that are `C^ω` on a preconnected set and agree near one of
-  its points agree on all of it.
+* A map is $`C^{\omega}` at $`x` if and only if it is continuous at $`x` and its coordinate
+  expression in any charts of the maximal atlases at $`x` and $`f(x)` is analytic at the coordinate
+  of $`x`; for a function with values in a normed space, continuity is automatic. Only the converse
+  direction needs a complete target. On an open subset of a chart domain, being $`C^{\omega}` is
+  analyticity of the coordinate expression on the image of that subset.
+* The identity theorem: two functions that are $`C^{\omega}` on a preconnected set and agree near
+  one of its points agree on all of it.
 
 The model is assumed boundaryless throughout, so that chart images of open sets are open and
-`C^ω` within the model's range is `C^ω` on a neighbourhood.
+$`C^{\omega}` within the model's range is $`C^{\omega}` on a neighbourhood.
 
 ## Main results
 
-* `ModelWithCorners.analyticOnNhd_extendCoordChange`,
-  `ModelWithCorners.analyticAt_extendCoordChange`, `TauCeti.analyticOnNhd_ext_coord_change`,
-  `OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans`, and
-  `OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans_map`:
-  changes of coordinates in a `C^ω` atlas, and the coordinate expression of a `C^ω` map in two
-  charts, are analytic; the first is the special case of the second for the identity.
-* `ContMDiffAt.analyticAt_extend_comp_extend_symm`, `ContMDiffAt.analyticAt_writtenInExtChartAt`,
-  `TauCeti.contMDiffAt_omega_iff_of_mem_maximalAtlas` and `TauCeti.contMDiffAt_omega_iff`: `C^ω`
-  maps between manifolds in arbitrary and in preferred charts.
-* `ContMDiffAt.analyticAt_comp_extend_symm`,
-  `TauCeti.contMDiffAt_omega_iff_analyticAt_of_mem_maximalAtlas` and
-  `TauCeti.contMDiffAt_omega_iff_analyticAt`: `C^ω` functions with values in a normed space;
-  `TauCeti.contMDiffAt_modelSpace_omega_iff_analyticAt` is the case of the trivial model.
-* `TauCeti.contMDiffOn_omega_iff_analyticOnNhd_of_mem_maximalAtlas`: the same on open subsets of a
-  chart domain.
-* `TauCeti.eqOn_of_preconnected_of_eventuallyEq_of_contMDiffAt` and
-  `ContMDiff.eq_of_eventuallyEq`: the identity theorem.
+* {forward}`ModelWithCorners.analyticOnNhd_extendCoordChange`,
+  {forward}`ModelWithCorners.analyticAt_extendCoordChange`,
+  {forward}`TauCeti.analyticOnNhd_ext_coord_change`,
+  {forward}`OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans`, and
+  {forward}`OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans_map`: changes of coordinates
+  in a $`C^{\omega}` atlas, and the coordinate expression of a $`C^{\omega}` map in two charts, are
+  analytic; the first is the special case of the second for the identity.
+* {forward}`ContMDiffAt.analyticAt_extend_comp_extend_symm`,
+  {forward}`ContMDiffAt.analyticAt_writtenInExtChartAt`,
+  {forward}`TauCeti.contMDiffAt_omega_iff_of_mem_maximalAtlas` and
+  {forward}`TauCeti.contMDiffAt_omega_iff`: $`C^{\omega}` maps between manifolds in arbitrary and in
+  preferred charts.
+* {forward}`ContMDiffAt.analyticAt_comp_extend_symm`,
+  {forward}`TauCeti.contMDiffAt_omega_iff_analyticAt_of_mem_maximalAtlas` and
+  {forward}`TauCeti.contMDiffAt_omega_iff_analyticAt`: $`C^{\omega}` functions with values in a
+  normed space; {forward}`TauCeti.contMDiffAt_modelSpace_omega_iff_analyticAt` is the case of the
+  trivial model.
+* {forward}`TauCeti.contMDiffOn_omega_iff_analyticOnNhd_of_mem_maximalAtlas`: the same on open
+  subsets of a chart domain.
+* {forward}`TauCeti.eqOn_of_preconnected_of_eventuallyEq_of_contMDiffAt` and
+  {forward}`ContMDiff.eq_of_eventuallyEq`: the identity theorem.
 -/
 
 public section
@@ -77,8 +85,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace ModelWithCorners
 
-/-- **Changes of coordinates are analytic.** For a boundaryless model, the change of coordinates
-between two charts of the maximal `C^ω` atlas is analytic on its domain. -/
+/-- *Changes of coordinates are analytic.* For a boundaryless model, the change of coordinates
+between two charts of the maximal $`C^{\omega}` atlas is analytic on its domain. -/
 theorem analyticOnNhd_extendCoordChange (he : e ∈ maximalAtlas I ω M)
     (he' : e' ∈ maximalAtlas I ω M) :
     AnalyticOnNhd 𝕜 (I.extendCoordChange e e') (I.extendCoordChange e e').source :=
@@ -86,9 +94,9 @@ theorem analyticOnNhd_extendCoordChange (he : e ∈ maximalAtlas I ω M)
     (contDiffOn_omega_iff_analyticOn I.uniqueDiffOn_extendCoordChange_source).1 <|
       I.contDiffOn_extendCoordChange he he'
 
-/-- **Changes of coordinates are analytic.** For a boundaryless model, the change of coordinates
-between two charts of the maximal `C^ω` atlas is analytic at the coordinate of every point of both
-chart domains. -/
+/-- *Changes of coordinates are analytic.* For a boundaryless model, the change of coordinates
+between two charts of the maximal $`C^{\omega}` atlas is analytic at the coordinate of every point
+of both chart domains. -/
 theorem analyticAt_extendCoordChange (he : e ∈ maximalAtlas I ω M)
     (he' : e' ∈ maximalAtlas I ω M) (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
     AnalyticAt 𝕜 (I.extendCoordChange e e') (I (e x)) :=
@@ -98,16 +106,16 @@ theorem analyticAt_extendCoordChange (he : e ∈ maximalAtlas I ω M)
 end ModelWithCorners
 
 /-- For a boundaryless model, the change of coordinates between the preferred charts at two
-points of a `C^ω` manifold is analytic on its domain. -/
+points of a $`C^{\omega}` manifold is analytic on its domain. -/
 theorem TauCeti.analyticOnNhd_ext_coord_change [IsManifold I ω M] (x x' : M) :
     AnalyticOnNhd 𝕜 (extChartAt I x ∘ (extChartAt I x').symm)
       ((extChartAt I x').symm ≫ extChartAt I x).source :=
   I.analyticOnNhd_extendCoordChange (chart_mem_maximalAtlas x') (chart_mem_maximalAtlas x)
 
 variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] in
-/-- The coordinate expression of an open partial homeomorphism `Φ`, which is `C^ω` on its source,
-in two `C^ω` charts followed by homeomorphisms `Ψ`, `Ψ'` with `Ψ.symm` and `Ψ'` of class `C^ω` is
-analytic on its source. -/
+/-- The coordinate expression of an open partial homeomorphism {lean}`Φ`, which is $`C^{\omega}` on
+its source, in two $`C^{\omega}` charts followed by homeomorphisms {lean}`Ψ`, {lean}`Ψ'` with
+{lean}`Ψ.symm` and {lean}`Ψ'` of class $`C^{\omega}` is analytic on its source. -/
 theorem OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans_map [I'.Boundaryless]
     (Φ : OpenPartialHomeomorph M M') (hΦ : ContMDiffOn I I' ω Φ Φ.source)
     {Ψ : E ≃ₜ F} {Ψ' : E' ≃ₜ F'} (hΨ : ContDiff 𝕜 ω Ψ.symm) (hΨ' : ContDiff 𝕜 ω Ψ')
@@ -127,10 +135,11 @@ theorem OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans_map [I'.Bound
   exact ((c'.contMDiffOn_extendTrans hc' hΨ'.contDiffOn).comp hstep1 fun _ hv ↦ hv.2.2).congr
     fun _ _ ↦ rfl
 
-/-- For a boundaryless model, the transition map between two maximal `C^ω`-atlas charts
-`c₁, c₂`, read in `E` and moved to `F` by homeomorphisms `Ψ₁, Ψ₂` with `Ψ₁.symm` and `Ψ₂` of class
-`C^ω`, is analytic on its open source. This is the case `Φ = refl` of
-`OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans_map`. -/
+/-- For a boundaryless model, the transition map between two maximal $`C^{\omega}`-atlas charts
+$`c_1, c_2`, read in {lean}`E` and moved to {lean}`F` by homeomorphisms $`\Psi_1, \Psi_2` with
+{lean}`Ψ₁.symm` and {lean}`Ψ₂` of class $`C^{\omega}`, is analytic on its open source. This is the
+case $`\Phi = \operatorname{refl}` of
+{name}`OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans_map`. -/
 theorem OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans
     {c₁ c₂ : OpenPartialHomeomorph M H} (hc₁ : c₁ ∈ maximalAtlas I ω M)
     (hc₂ : c₂ ∈ maximalAtlas I ω M) {Ψ₁ Ψ₂ : E ≃ₜ F}
@@ -141,17 +150,19 @@ theorem OpenPartialHomeomorph.analyticOnNhd_extendTrans_symm_trans
     (OpenPartialHomeomorph.refl M).analyticOnNhd_extendTrans_symm_trans_map contMDiffOn_id
       hΨ₁ hΨ₂ hc₁ hc₂
 
-/-! ### `C^ω` maps in charts -/
+/-! ### $`C^{\omega}` maps in charts -/
 
-/-- A function with values in a normed space that is `C^ω` at `x` has an analytic coordinate
-expression at the coordinate of `x` in any chart at `x` of the maximal `C^ω` atlas. -/
+/-- A function with values in a normed space that is $`C^{\omega}` at {lean}`x` has an analytic
+coordinate expression at the coordinate of {lean}`x` in any chart at {lean}`x` of the maximal
+$`C^{\omega}` atlas. -/
 theorem ContMDiffAt.analyticAt_comp_extend_symm {f : M → F}
     (hf : ContMDiffAt I 𝓘(𝕜, F) ω f x) (he : e ∈ maximalAtlas I ω M) (hx : x ∈ e.source) :
     AnalyticAt 𝕜 (f ∘ (e.extend I).symm) (I (e x)) :=
   ((TauCeti.contMDiffAt_iff_contDiffAt_comp_extend_symm he hx).1 hf).analyticAt
 
-/-- A map that is `C^ω` at `x` has an analytic coordinate expression at the coordinate of `x` in
-any charts `e` at `x` and `e'` at `f x` of the maximal `C^ω` atlases. -/
+/-- A map that is $`C^{\omega}` at {lean}`x` has an analytic coordinate expression at the coordinate
+of {lean}`x` in any charts {lean}`e` at {lean}`x` and {lean}`e'` at {lean}`f x` of the maximal
+$`C^{\omega}` atlases. -/
 theorem ContMDiffAt.analyticAt_extend_comp_extend_symm {f : M → M'}
     {e' : OpenPartialHomeomorph M' H'} (hf : ContMDiffAt I I' ω f x)
     (he : e ∈ maximalAtlas I ω M) (he' : e' ∈ maximalAtlas I' ω M') (hx : x ∈ e.source)
@@ -160,17 +171,18 @@ theorem ContMDiffAt.analyticAt_extend_comp_extend_symm {f : M → M'}
   (((contMDiffAt_iff_of_mem_maximalAtlas he he' hx hy).1 hf).2.contDiffAt <|
     by simp [I.range_eq_univ]).analyticAt
 
-/-- A map that is `C^ω` at `x` has an analytic coordinate expression in the preferred charts at `x`
-and `f x`, at the coordinate of `x`. -/
+/-- A map that is $`C^{\omega}` at {lean}`x` has an analytic coordinate expression in the preferred
+charts at {lean}`x` and {lean}`f x`, at the coordinate of {lean}`x`. -/
 theorem ContMDiffAt.analyticAt_writtenInExtChartAt {f : M → M'} (hf : ContMDiffAt I I' ω f x) :
     AnalyticAt 𝕜 (writtenInExtChartAt I I' x f) (extChartAt I x x) :=
   hf.contDiffAt_writtenInExtChartAt.analyticAt
 
 namespace TauCeti
 
-/-- **`C^ω` maps in charts.** For boundaryless models, a map is `C^ω` at `x` if and only if it is
-continuous at `x` and its coordinate expression in charts `e` at `x` and `e'` at `f x` of the
-maximal `C^ω` atlases is analytic at the coordinate of `x`. -/
+/-- *$`C^{\omega}` maps in charts.* For boundaryless models, a map is $`C^{\omega}` at {lean}`x` if
+and only if it is continuous at {lean}`x` and its coordinate expression in charts {lean}`e` at
+{lean}`x` and {lean}`e'` at {lean}`f x` of the maximal $`C^{\omega}` atlases is analytic at the
+coordinate of {lean}`x`. -/
 theorem contMDiffAt_omega_iff_of_mem_maximalAtlas [CompleteSpace E']
     {f : M → M'} {e' : OpenPartialHomeomorph M' H'} (he : e ∈ maximalAtlas I ω M)
     (he' : e' ∈ maximalAtlas I' ω M') (hx : x ∈ e.source) (hy : f x ∈ e'.source) :
@@ -180,42 +192,45 @@ theorem contMDiffAt_omega_iff_of_mem_maximalAtlas [CompleteSpace E']
     fun hf ↦ (contMDiffAt_iff_of_mem_maximalAtlas he he' hx hy).2
       ⟨hf.1, hf.2.contDiffAt.contDiffWithinAt⟩⟩
 
-/-- **`C^ω` maps in charts.** For boundaryless models, a map is `C^ω` at `x` if and only if it is
-continuous at `x` and its coordinate expression in the preferred charts at `x` and `f x` is analytic
-at the coordinate of `x`. -/
+/-- *$`C^{\omega}` maps in charts.* For boundaryless models, a map is $`C^{\omega}` at {lean}`x` if
+and only if it is continuous at {lean}`x` and its coordinate expression in the preferred charts at
+{lean}`x` and {lean}`f x` is analytic at the coordinate of {lean}`x`. -/
 theorem contMDiffAt_omega_iff [CompleteSpace E'] {f : M → M'} :
     ContMDiffAt I I' ω f x ↔
       ContinuousAt f x ∧ AnalyticAt 𝕜 (writtenInExtChartAt I I' x f) (extChartAt I x x) :=
   ⟨fun hf ↦ ⟨hf.continuousAt, hf.analyticAt_writtenInExtChartAt⟩,
     fun hf ↦ contMDiffAt_iff.2 ⟨hf.1, hf.2.contDiffAt.contDiffWithinAt⟩⟩
 
-/-- **Analytic functions in charts.** For a boundaryless model, a function with values in a
-complete normed space is `C^ω` at `x` if and only if its coordinate expression in a chart `e` at `x`
-of the maximal `C^ω` atlas is analytic at the coordinate of `x`. -/
+/-- *Analytic functions in charts.* For a boundaryless model, a function with values in a complete
+normed space is $`C^{\omega}` at {lean}`x` if and only if its coordinate expression in a chart
+{lean}`e` at {lean}`x` of the maximal $`C^{\omega}` atlas is analytic at the coordinate of
+{lean}`x`. -/
 theorem contMDiffAt_omega_iff_analyticAt_of_mem_maximalAtlas [CompleteSpace F] {f : M → F}
     (he : e ∈ maximalAtlas I ω M) (hx : x ∈ e.source) :
     ContMDiffAt I 𝓘(𝕜, F) ω f x ↔ AnalyticAt 𝕜 (f ∘ (e.extend I).symm) (e.extend I x) :=
   ⟨fun hf ↦ hf.analyticAt_comp_extend_symm he hx,
     fun hf ↦ (contMDiffAt_iff_contDiffAt_comp_extend_symm he hx).2 hf.contDiffAt⟩
 
-/-- **Analytic functions in charts.** For a boundaryless model, a function with values in a
-complete normed space is `C^ω` at `x` if and only if its coordinate expression in the preferred
-chart at `x` is analytic at the coordinate of `x`. -/
+/-- *Analytic functions in charts.* For a boundaryless model, a function with values in a complete
+normed space is $`C^{\omega}` at {lean}`x` if and only if its coordinate expression in the preferred
+chart at {lean}`x` is analytic at the coordinate of {lean}`x`. -/
 theorem contMDiffAt_omega_iff_analyticAt [CompleteSpace F] {f : M → F} :
     ContMDiffAt I 𝓘(𝕜, F) ω f x ↔
       AnalyticAt 𝕜 (f ∘ (extChartAt I x).symm) (extChartAt I x x) :=
   contMDiffAt_iff_contDiffAt_comp_extChartAt_symm.trans
     ⟨ContDiffAt.analyticAt, AnalyticAt.contDiffAt⟩
 
-/-- **Analytic functions on a normed space.** With the trivial model `𝓘(𝕜, E)`, a function with
-values in a complete normed space is `C^ω` at `x` if and only if it is analytic at `x`. -/
+/-- *Analytic functions on a normed space.* With the trivial model $`\mathcal{I}(\mathbb{k}, E)`, a
+function with values in a complete normed space is $`C^{\omega}` at {lean}`x` if and only if it is
+analytic at {lean}`x`. -/
 theorem contMDiffAt_modelSpace_omega_iff_analyticAt [CompleteSpace F] {f : E → F} {x : E} :
     ContMDiffAt 𝓘(𝕜, E) 𝓘(𝕜, F) ω f x ↔ AnalyticAt 𝕜 f x :=
   contMDiffAt_iff_contDiffAt.trans ⟨ContDiffAt.analyticAt, AnalyticAt.contDiffAt⟩
 
-/-- **Analytic functions on a chart domain.** For a boundaryless model and an open subset `U` of
-the domain of a chart `e` of the maximal `C^ω` atlas, a function with values in a normed space is
-`C^ω` on `U` if and only if its coordinate expression is analytic on the image of `U`. -/
+/-- *Analytic functions on a chart domain.* For a boundaryless model and an open subset {lean}`U` of
+the domain of a chart {lean}`e` of the maximal $`C^{\omega}` atlas, a function with values in a
+normed space is $`C^{\omega}` on {lean}`U` if and only if its coordinate expression is analytic on
+the image of {lean}`U`. -/
 theorem contMDiffOn_omega_iff_analyticOnNhd_of_mem_maximalAtlas {f : M → F}
     {U : Set M} (he : e ∈ maximalAtlas I ω M) (hU : IsOpen U) (hUe : U ⊆ e.source) :
     ContMDiffOn I 𝓘(𝕜, F) ω f U ↔ AnalyticOnNhd 𝕜 (f ∘ (e.extend I).symm) (e.extend I '' U) := by
@@ -231,9 +246,10 @@ theorem contMDiffOn_omega_iff_analyticOnNhd_of_mem_maximalAtlas {f : M → F}
 
 /-! ### The identity theorem -/
 
-/-- **The identity theorem on analytic manifolds.** On a `C^ω` manifold modelled without boundary
-on a locally connected space, two functions with values in a normed space that are `C^ω` at every
-point of a preconnected set `U`, and agree on a neighbourhood of a point of `U`, agree on `U`. -/
+/-- *The identity theorem on analytic manifolds.* On a $`C^{\omega}` manifold modelled without
+boundary on a locally connected space, two functions with values in a normed space that are
+$`C^{\omega}` at every point of a preconnected set {lean}`U`, and agree on a neighbourhood of a
+point of {lean}`U`, agree on {lean}`U`. -/
 theorem eqOn_of_preconnected_of_eventuallyEq_of_contMDiffAt [LocallyConnectedSpace E]
     [IsManifold I ω M] {f g : M → F} {U : Set M} (hf : ∀ x ∈ U, ContMDiffAt I 𝓘(𝕜, F) ω f x)
     (hg : ∀ x ∈ U, ContMDiffAt I 𝓘(𝕜, F) ω g x) (hU : IsPreconnected U) {x₀ : M} (h₀ : x₀ ∈ U)
@@ -281,9 +297,9 @@ theorem eqOn_of_preconnected_of_eventuallyEq_of_contMDiffAt [LocallyConnectedSpa
 
 end TauCeti
 
-/-- **The identity theorem on analytic manifolds.** On a preconnected `C^ω` manifold modelled
-without boundary on a locally connected space, two `C^ω` functions with values in a normed space
-that agree on a neighbourhood of a point are equal. -/
+/-- *The identity theorem on analytic manifolds.* On a preconnected $`C^{\omega}` manifold modelled
+without boundary on a locally connected space, two $`C^{\omega}` functions with values in a normed
+space that agree on a neighbourhood of a point are equal. -/
 theorem ContMDiff.eq_of_eventuallyEq [LocallyConnectedSpace E] [IsManifold I ω M]
     [PreconnectedSpace M] {f g : M → F} (hf : ContMDiff I 𝓘(𝕜, F) ω f)
     (hg : ContMDiff I 𝓘(𝕜, F) ω g) {x₀ : M} (hfg : f =ᶠ[𝓝 x₀] g) : f = g :=

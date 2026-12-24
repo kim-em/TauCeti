@@ -10,27 +10,32 @@ public import Mathlib.RingTheory.RingHom.Flat
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LocalRing
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Noetherian
 import TauCeti.RingTheory.Flat.LocalCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of holomorphic germs over a factor
 
-For a finite-dimensional complex vector space `E`, pulling holomorphic germs back along the
-projection `E × ℂ → E` makes the holomorphic stalk `𝒪_{E × ℂ, (a, w)}` a flat algebra over
-`𝒪_{E, a}` (`TauCeti.holomorphicStructureSheaf.flat_stalkPrecomp_fst`). In coordinates this is the
-flatness of `ℂ{b, v}` over `ℂ{b}`, which is not a finite extension.
+For a finite-dimensional complex vector space $`E`, pulling holomorphic germs back along the
+projection $`E \times \mathbb{C} \to E` makes the holomorphic stalk
+$`\mathcal{O}_{E \times \mathbb{C}, (a, w)}` a flat algebra over $`\mathcal{O}_{E, a}`
+({forward}`TauCeti.holomorphicStructureSheaf.flat_stalkPrecomp_fst`). In coordinates this is the
+flatness of $`\mathbb{C}\{b, v\}` over $`\mathbb{C}\{b\}`, which is not a finite extension.
 
 The proof uses the local flatness criterion along a regular element of the algebra
-(`Module.Flat.of_flat_quotSMulTop_of_isSMulRegular`). The centered last coordinate `w - w₀` is a
-nonzero element of the maximal ideal of the Noetherian domain `𝒪_{E × ℂ, (a, w₀)}`, so it is
-regular. The quotient by it is the stalk `𝒪_{E, a}` itself (`hyperplaneQuotientEquiv`), and the
-identification is linear over `𝒪_{E, a}` because restricting to the hyperplane undoes the
-pullback along the projection. A free module of rank one is flat.
+({name}`Module.Flat.of_flat_quotSMulTop_of_isSMulRegular`). The centered last coordinate $`w - w_0`
+is a nonzero element of the maximal ideal of the Noetherian domain
+$`\mathcal{O}_{E \times \mathbb{C}, (a, w_0)}`, so it is regular. The quotient by it is the stalk
+$`\mathcal{O}_{E, a}` itself ({forward}`TauCeti.holomorphicStructureSheaf.hyperplaneQuotientEquiv`),
+and the identification is linear over $`\mathcal{O}_{E, a}` because restricting to the hyperplane
+undoes the pullback along the projection. A free module of rank one is flat.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 22.5, for the local flatness criterion along a
+* H. Matsumura, _Commutative Ring Theory_, Theorem 22.5, for the local flatness criterion along a
   regular element.
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II, for
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II, for
   the local rings of holomorphic germs.
 -/
 
@@ -42,8 +47,9 @@ namespace TauCeti.holomorphicStructureSheaf
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- **Holomorphic germs are flat over a factor.** Pullback along the projection `E × ℂ → E` makes
-the holomorphic stalk at `(a, w)` a flat algebra over the holomorphic stalk at `a`. -/
+/-- *Holomorphic germs are flat over a factor.* Pullback along the projection
+$`E \times \mathbb{C} \to E` makes the holomorphic stalk at $`(a, w)` a flat algebra over the
+holomorphic stalk at {lean}`a`. -/
 theorem flat_stalkPrecomp_fst (a : E) (w : ℂ) :
     (stalkPrecomp 𝓘(ℂ, E × ℂ) (E × ℂ) Prod.fst contDiff_fst.contMDiff (a, w)).Flat := by
   algebraize [stalkPrecomp 𝓘(ℂ, E × ℂ) (E × ℂ) Prod.fst contDiff_fst.contMDiff (a, w)]

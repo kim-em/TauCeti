@@ -15,77 +15,88 @@ public import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.MeasureTheory.Integral.ConnectedComponent
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical compactly supported primitive of a compactly supported exact one-form
 
-Let `M` be a smooth manifold, not necessarily compact, and `μ` a measure on `M` which is finite on
-compact sets and charges every nonempty open set, such as the Liouville measure of a symplectic
-form. A compactly supported exact one-form `α`, the differential of a compactly supported smooth
-function, has many compactly supported primitives: any two differ by a compactly supported locally
-constant function. Such a function vanishes on every connected component of `M` that is not
-compact, and is an arbitrary constant on each compact component. So exactly one compactly
-supported primitive has integral zero over every compact connected component. This file constructs
-it, as a linear map
+Let $`M` be a smooth manifold, not necessarily compact, and $`\mu` a measure on $`M` which is finite
+on compact sets and charges every nonempty open set, such as the Liouville measure of a symplectic
+form. A compactly supported exact one-form $`\alpha`, the differential of a compactly supported
+smooth function, has many compactly supported primitives: any two differ by a compactly supported
+locally constant function. Such a function vanishes on every connected component of $`M` that is not
+compact, and is an arbitrary constant on each compact component. So exactly one compactly supported
+primitive has integral zero over every compact connected component. This file constructs it, as a
+linear map
 
-`S = TauCeti.compactlySupportedPrimitive I μ`
+$`S` = {forward_lean (ns := TauCeti)}`compactlySupportedPrimitive I μ`
 
-from the compactly supported exact one-forms to the smooth real functions on `M`. Its value `S α`
-is a primitive of `α` (`TauCeti.mextDeriv_ofFunction_compactlySupportedPrimitive`) with compact
-support (`TauCeti.hasCompactSupport_compactlySupportedPrimitive`) and with integral zero over every
+from the compactly supported exact one-forms to the smooth real functions on $`M`. Its value
+$`S \alpha` is a primitive of $`\alpha`
+({forward}`TauCeti.mextDeriv_ofFunction_compactlySupportedPrimitive`) with compact support
+({forward}`TauCeti.hasCompactSupport_compactlySupportedPrimitive`) and with integral zero over every
 compact connected component
-(`TauCeti.setIntegral_connectedComponent_compactlySupportedPrimitive`), and these three properties
-characterize it (`TauCeti.eq_compactlySupportedPrimitive_iff`).
+({forward}`TauCeti.setIntegral_connectedComponent_compactlySupportedPrimitive`), and these three
+properties characterize it ({forward}`TauCeti.eq_compactlySupportedPrimitive_iff`).
 
-The selector is computed component by component, from the restriction of `α` to each component.
+The selector is computed component by component, from the restriction of $`\alpha` to each
+component.
 
-* On a compact component `C`, `S α = f - ⨍_C f dμ` for every primitive `f` of `α` on `C`
-  (`TauCeti.compactlySupportedPrimitive_apply_eq_sub_setAverage`): the mean is taken over all of
-  `C`, wherever `α` is supported in it. In particular, on a compact manifold `S` is the mean-zero
-  primitive `TauCeti.meanZeroPrimitive`, which is defined as this selector.
-* On a noncompact component, `S α` agrees with every compactly supported primitive of `α` there
-  (`TauCeti.compactlySupportedPrimitive_apply_eq_of_not_isCompact`); no normalization enters, so
-  on a manifold without compact components `S α` is the unique compactly supported primitive and
-  does not depend on `μ` (`TauCeti.compactlySupportedPrimitive_eq_of_forall_not_isCompact`).
-* On a component where `α` vanishes, `S α` vanishes
-  (`TauCeti.compactlySupportedPrimitive_apply_eq_zero`).
+* On a compact component $`C`, $`S \alpha = f - \mathop{\rlap{\,-}\!\int_C} f \, d\mu` for every
+  primitive $`f` of $`\alpha` on $`C`
+  ({forward}`TauCeti.compactlySupportedPrimitive_apply_eq_sub_setAverage`): the mean is taken over
+  all of $`C`, wherever $`\alpha` is supported in it. In particular, on a compact manifold $`S` is
+  the mean-zero primitive
+  {name (scope := "TauCeti.Geometry.Manifold.DeRham.MeanZeroPrimitive")}`TauCeti.meanZeroPrimitive`,
+  which is defined as this selector.
+* On a noncompact component, $`S \alpha` agrees with every compactly supported primitive of
+  $`\alpha` there ({forward}`TauCeti.compactlySupportedPrimitive_apply_eq_of_not_isCompact`); no
+  normalization enters, so on a manifold without compact components $`S \alpha` is the unique
+  compactly supported primitive and does not depend on $`\mu`
+  ({forward}`TauCeti.compactlySupportedPrimitive_eq_of_forall_not_isCompact`).
+* On a component where $`\alpha` vanishes, $`S \alpha` vanishes
+  ({forward}`TauCeti.compactlySupportedPrimitive_apply_eq_zero`).
 
-For example, on `M = S² ⊔ ℝ²` with `α` supported in the sphere, `S α` is the mean-zero primitive of
-`α` on `S²`, extended by zero to the plane. Subtracting instead the mean over a bounded piece of the
-sphere would give a different primitive, depending on that piece.
+For example, on $`M = S^2 \sqcup \mathbb{R}^2` with $`\alpha` supported in the sphere, $`S \alpha`
+is the mean-zero primitive of $`\alpha` on $`S^2`, extended by zero to the plane. Subtracting
+instead the mean over a bounded piece of the sphere would give a different primitive, depending on
+that piece.
 
 The selector is natural under diffeomorphisms carrying one measure to the other
-(`TauCeti.compactlySupportedPrimitive_eq_comp_of_measurePreserving`), so for the Liouville measure
-under every symplectomorphism. It picks out a canonical compactly supported Hamiltonian for each
-symplectic vector field whose contraction with the symplectic form is the differential of a
+({forward}`TauCeti.compactlySupportedPrimitive_eq_comp_of_measurePreserving`), so for the Liouville
+measure under every symplectomorphism. It picks out a canonical compactly supported Hamiltonian for
+each symplectic vector field whose contraction with the symplectic form is the differential of a
 compactly supported function, the normalization used for the compactly supported flux and for the
-group `Ham_c` of compactly supported Hamiltonian diffeomorphisms.
+group $`\operatorname{Ham}_c` of compactly supported Hamiltonian diffeomorphisms.
 
 ## Main definitions
 
-* `TauCeti.compactlySupportedPrimitive I μ`: the linear map sending a compactly supported exact
-  one-form to its compactly supported primitive with mean zero on every compact connected
-  component.
+* {forward_lean}`TauCeti.compactlySupportedPrimitive I μ`: the linear map sending a compactly
+  supported exact one-form to its compactly supported primitive with mean zero on every compact
+  connected component.
 
 ## Main results
 
-* `TauCeti.mextDeriv_ofFunction_compactlySupportedPrimitive`: `d (S α) = α`.
-* `TauCeti.hasCompactSupport_compactlySupportedPrimitive`: `S α` has compact support.
-* `TauCeti.setIntegral_connectedComponent_compactlySupportedPrimitive`: `S α` has integral zero
-  over every compact connected component.
-* `TauCeti.eq_compactlySupportedPrimitive_iff`: these three properties characterize `S α`.
-* `TauCeti.compactlySupportedPrimitive_apply_eq_sub_setAverage` and
-  `TauCeti.compactlySupportedPrimitive_apply_eq_of_not_isCompact`: `S α` on a compact and on a
-  noncompact component, from any primitive of `α` there.
-* `TauCeti.compactlySupportedPrimitive_eq_comp_of_measurePreserving`: naturality under
+* {forward}`TauCeti.mextDeriv_ofFunction_compactlySupportedPrimitive`: $`d(S \alpha) = \alpha`.
+* {forward}`TauCeti.hasCompactSupport_compactlySupportedPrimitive`: $`S \alpha` has compact support.
+* {forward}`TauCeti.setIntegral_connectedComponent_compactlySupportedPrimitive`: $`S \alpha` has
+  integral zero over every compact connected component.
+* {forward}`TauCeti.eq_compactlySupportedPrimitive_iff`: these three properties characterize
+  $`S \alpha`.
+* {forward}`TauCeti.compactlySupportedPrimitive_apply_eq_sub_setAverage` and
+  {forward}`TauCeti.compactlySupportedPrimitive_apply_eq_of_not_isCompact`: $`S \alpha` on a compact
+  and on a noncompact component, from any primitive of $`\alpha` there.
+* {forward}`TauCeti.compactlySupportedPrimitive_eq_comp_of_measurePreserving`: naturality under
   measure-preserving diffeomorphisms.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 10.2 (normalized
   Hamiltonian functions and the flux homomorphism).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, "Cohomology with Compact
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, "Cohomology with Compact
   Support".
 -/
 
@@ -215,7 +226,8 @@ section Primitive
 
 omit [MeasurableSpace M] in
 /-- The compactly supported smooth primitive of a compactly supported exact one-form chosen by
-`TauCeti.exists_contMDiff_hasCompactSupport_mextDeriv_eq_of_mem_exactCompactlySupportedForms`. -/
+{name}`TauCeti.exists_contMDiff_hasCompactSupport_mextDeriv_eq_of_mem_exactCompactlySupportedForms`.
+-/
 private def compactPrimitive (α : exactCompactlySupportedForms I M 1) : M → ℝ :=
   (exists_contMDiff_hasCompactSupport_mextDeriv_eq_of_mem_exactCompactlySupportedForms I
     α.property).choose
@@ -271,12 +283,12 @@ private theorem eq_normalizeCompact_compactPrimitive {α : exactCompactlySupport
     fun x hx ↦ by rw [hint x hx, setIntegral_normalizeCompact _ hx]
 
 variable (I μ) in
-/-- The **compactly supported primitive** of a compactly supported exact one-form `α`, for a
-measure `μ` finite on compact sets and charging every nonempty open set: the unique compactly
-supported smooth function `S α` with `d (S α) = α` and with integral zero over every compact
-connected component of `M`. If `f` is any compactly supported primitive of `α`, then
-`S α = f - ⨍_C f dμ` on each compact component `C`, and `S α = f` on the noncompact components.
-The selector `S` is linear. -/
+/-- The *compactly supported primitive* of a compactly supported exact one-form $`\alpha`, for a
+measure {lean}`μ` finite on compact sets and charging every nonempty open set: the unique compactly
+supported smooth function $`S \alpha` with $`d(S \alpha) = \alpha` and with integral zero over every
+compact connected component of {lean}`M`. If $`f` is any compactly supported primitive of $`\alpha`,
+then $`S \alpha = f - \mathop{\rlap{\,-}\!\int_C} f \, d\mu` on each compact component $`C`, and
+$`S \alpha = f` on the noncompact components. The selector $`S` is linear. -/
 def compactlySupportedPrimitive : exactCompactlySupportedForms I M 1 →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ where
   toFun α :=
     ⟨normalizeCompact μ (compactPrimitive α), contMDiff_normalizeCompact_compactPrimitive α⟩
@@ -309,15 +321,16 @@ private theorem coe_compactlySupportedPrimitive (α : exactCompactlySupportedFor
     ⇑(compactlySupportedPrimitive I μ α) = normalizeCompact μ (compactPrimitive α) :=
   (rfl)
 
-/-- The compactly supported primitive of `α` is a primitive of `α`: `d (S α) = α`. -/
+/-- The compactly supported primitive of {lean}`α` is a primitive of {lean}`α`:
+$`d(S \alpha) = \alpha`. -/
 @[simp]
 theorem mextDeriv_ofFunction_compactlySupportedPrimitive (α : exactCompactlySupportedForms I M 1) :
     mextDeriv (RoughForm.ofFunction I (compactlySupportedPrimitive I μ α)) =
       ((α : SmoothForm I M ℝ 1) : RoughForm I M ℝ 1) := by
   rw [coe_compactlySupportedPrimitive, mextDeriv_normalizeCompact, mextDeriv_compactPrimitive]
 
-/-- The compactly supported primitive of `α` is a primitive of `α`, as an identity of smooth
-forms. -/
+/-- The compactly supported primitive of {lean}`α` is a primitive of {lean}`α`, as an identity of
+smooth forms. -/
 theorem mextDerivₗ_ofFunction_compactlySupportedPrimitive
     (α : exactCompactlySupportedForms I M 1) :
     mextDerivₗ I 0 (SmoothForm.ofFunction (compactlySupportedPrimitive I μ α)) = α :=
@@ -339,9 +352,9 @@ theorem setIntegral_connectedComponent_compactlySupportedPrimitive
   rw [coe_compactlySupportedPrimitive]
   exact setIntegral_normalizeCompact _ hx
 
-/-- **The characterization of the compactly supported primitive.** A differentiable function is
-the compactly supported primitive of `α` exactly when it is a compactly supported primitive of `α`
-with integral zero over every compact connected component. -/
+/-- *The characterization of the compactly supported primitive.* A differentiable function is the
+compactly supported primitive of {lean}`α` exactly when it is a compactly supported primitive of
+{lean}`α` with integral zero over every compact connected component. -/
 theorem eq_compactlySupportedPrimitive_iff {α : exactCompactlySupportedForms I M 1} {f : M → ℝ}
     (hf : MDifferentiable I 𝓘(ℝ, ℝ) f) :
     f = compactlySupportedPrimitive I μ α ↔ HasCompactSupport f ∧
@@ -353,8 +366,8 @@ theorem eq_compactlySupportedPrimitive_iff {α : exactCompactlySupportedForms I 
     mextDeriv_ofFunction_compactlySupportedPrimitive α,
     fun _ hx ↦ setIntegral_connectedComponent_compactlySupportedPrimitive α hx⟩
 
-/-- If the differential of `f` agrees with `α` on the connected component of `x`, then `S α - f`
-has zero differential there. -/
+/-- If the differential of {lean}`f` agrees with {lean}`α` on the connected component of {lean}`x`,
+then $`S \alpha - f` has zero differential there. -/
 private theorem mfderiv_compactlySupportedPrimitive_sub_eq_zero
     {α : exactCompactlySupportedForms I M 1} {f : M → ℝ} {x : M}
     (hf : MDifferentiableOn I 𝓘(ℝ, ℝ) f (connectedComponent x))
@@ -368,10 +381,11 @@ private theorem mfderiv_compactlySupportedPrimitive_sub_eq_zero
     (hf.mdifferentiableAt (isOpen_connectedComponent.mem_nhds hz))
     (by rw [mextDeriv_ofFunction_compactlySupportedPrimitive, hdf z hz])
 
-/-- **The compactly supported primitive on a compact component.** Let `C` be a compact connected
-component of `M` and `f` a function differentiable on `C` whose differential agrees with `α` on
-`C`. Then at a point of `C`, the compactly supported primitive of `α` is `f - ⨍_C f dμ`. The mean
-is taken over the whole component, whatever the support of `α`. -/
+/-- *The compactly supported primitive on a compact component.* Let $`C` be a compact connected
+component of {lean}`M` and {lean}`f` a function differentiable on $`C` whose differential agrees
+with {lean}`α` on $`C`. Then at a point of $`C`, the compactly supported primitive of {lean}`α` is
+$`f - \mathop{\rlap{\,-}\!\int_C} f \, d\mu`. The mean is taken over the whole component, whatever
+the support of {lean}`α`. -/
 theorem compactlySupportedPrimitive_apply_eq_sub_setAverage
     {α : exactCompactlySupportedForms I M 1} {f : M → ℝ} {x : M}
     (hx : IsCompact (connectedComponent x))
@@ -401,10 +415,10 @@ theorem compactlySupportedPrimitive_apply_eq_sub_setAverage
   field_simp
   linarith
 
-/-- **The compactly supported primitive on a noncompact component.** Let `f` be a compactly
-supported function, differentiable on a noncompact connected component `C` of `M`, whose
-differential agrees with `α` on `C`. Then the compactly supported primitive of `α` agrees with `f`
-on `C`: no normalization enters on a noncompact component. -/
+/-- *The compactly supported primitive on a noncompact component.* Let {lean}`f` be a compactly
+supported function, differentiable on a noncompact connected component $`C` of {lean}`M`, whose
+differential agrees with {lean}`α` on $`C`. Then the compactly supported primitive of {lean}`α`
+agrees with {lean}`f` on $`C`: no normalization enters on a noncompact component. -/
 theorem compactlySupportedPrimitive_apply_eq_of_not_isCompact
     {α : exactCompactlySupportedForms I M 1} {f : M → ℝ} {x : M}
     (hx : ¬IsCompact (connectedComponent x))
@@ -421,8 +435,8 @@ theorem compactlySupportedPrimitive_apply_eq_of_not_isCompact
     (by rwa [isClosed_connectedComponent.closure_eq]) mem_connectedComponent
   exact sub_eq_zero.mp h
 
-/-- The compactly supported primitive of `α` vanishes on every connected component on which `α`
-vanishes. -/
+/-- The compactly supported primitive of {lean}`α` vanishes on every connected component on which
+{lean}`α` vanishes. -/
 theorem compactlySupportedPrimitive_apply_eq_zero {α : exactCompactlySupportedForms I M 1}
     {x : M}
     (hα : ∀ y ∈ connectedComponent x, ((α : SmoothForm I M ℝ 1) : RoughForm I M ℝ 1) y = 0) :
@@ -438,9 +452,10 @@ theorem compactlySupportedPrimitive_apply_eq_zero {α : exactCompactlySupportedF
   · exact compactlySupportedPrimitive_apply_eq_of_not_isCompact (f := 0) hx
       mdifferentiableOn_const HasCompactSupport.zero hdf
 
-/-- **Without compact components, the compactly supported primitive is unique.** If no connected
-component of `M` is compact, every compactly supported differentiable primitive of `α` is the
-compactly supported primitive of `α`; in particular the latter does not depend on `μ`. -/
+/-- *Without compact components, the compactly supported primitive is unique.* If no connected
+component of {lean}`M` is compact, every compactly supported differentiable primitive of {lean}`α`
+is the compactly supported primitive of {lean}`α`; in particular the latter does not depend on
+{lean}`μ`. -/
 theorem compactlySupportedPrimitive_eq_of_forall_not_isCompact
     (hM : ∀ x : M, ¬IsCompact (connectedComponent x)) {α : exactCompactlySupportedForms I M 1}
     {f : M → ℝ} (hf : MDifferentiable I 𝓘(ℝ, ℝ) f) (hfc : HasCompactSupport f)
@@ -448,7 +463,7 @@ theorem compactlySupportedPrimitive_eq_of_forall_not_isCompact
     ⇑(compactlySupportedPrimitive I μ α) = f :=
   ((eq_compactlySupportedPrimitive_iff hf).2 ⟨hfc, hdf, fun x hx ↦ (hM x hx).elim⟩).symm
 
-/-- The compactly supported primitive determines the form: `S` is injective. -/
+/-- The compactly supported primitive determines the form: $`S` is injective. -/
 theorem compactlySupportedPrimitive_injective :
     Function.Injective (compactlySupportedPrimitive I μ) := by
   intro α β h
@@ -468,10 +483,11 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   [BorelSpace M] [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure]
   [BorelSpace N] [IsFiniteMeasureOnCompacts ν] [ν.IsOpenPosMeasure]
 
-/-- **Naturality of the compactly supported primitive.** Let `Φ : M → N` be a diffeomorphism
-carrying the measure `μ` to `ν`. If the compactly supported exact form `β` on `M` is the pullback
-`Φ^* α` of a compactly supported exact form `α` on `N`, then the compactly supported primitive of
-`β` is the compactly supported primitive of `α` composed with `Φ`. -/
+/-- *Naturality of the compactly supported primitive.* Let $`\Phi : M \to N` be a diffeomorphism
+carrying the measure {lean}`μ` to {lean}`ν`. If the compactly supported exact form {lean}`β` on
+{lean}`M` is the pullback $`\Phi^* \alpha` of a compactly supported exact form {lean}`α` on
+{lean}`N`, then the compactly supported primitive of {lean}`β` is the compactly supported primitive
+of {lean}`α` composed with {lean}`Φ`. -/
 theorem compactlySupportedPrimitive_eq_comp_of_measurePreserving (Φ : M ≃ₘ⟮I, J⟯ N)
     (hΦ : MeasurePreserving Φ μ ν) {α : exactCompactlySupportedForms J N 1}
     {β : exactCompactlySupportedForms I M 1}

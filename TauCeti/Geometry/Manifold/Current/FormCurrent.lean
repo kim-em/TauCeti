@@ -12,73 +12,84 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection
 import TauCeti.Analysis.Normed.Module.Alternating.Wedge.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The current of a form on an oriented manifold
 
-Let `M` be a manifold of dimension `j + l` oriented by `o`, and `F` a `j`-form on `M`. The
-`l`-current of `F` (`TauCeti.Manifold.Orientation.formCurrent o F`) is
+Let $`M` be a manifold of dimension $`j + l` oriented by $`o`, and $`F` a $`j`-form on $`M`. The
+$`l`-current of $`F` ({forward}`TauCeti.Manifold.Orientation.formCurrent` applied to $`o` and $`F`)
+is
 
-`[F] ζ = ∫_M F ∧ ζ`
+$`[F] \zeta = \int_M F \land \zeta`
 
-on test `l`-forms `ζ` (`TauCeti.Manifold.Orientation.formCurrent_apply`, for continuous `F`). A
-typical example is the curvature current `(2π)⁻¹ ∫ i F_A ∧ ζ` of a unitary connection on a
-Hermitian line bundle over a closed four-manifold, whose weak limits are studied through their
-mass.
+on test $`l`-forms $`\zeta` ({forward}`TauCeti.Manifold.Orientation.formCurrent_apply`, for
+continuous $`F`). A typical example is the curvature current $`(2\pi)^{-1} \int i F_A \land \zeta`
+of a unitary connection on a Hermitian line bundle over a closed four-manifold, whose weak limits
+are studied through their mass.
 
-**Construction.** An `l`-current of `M` is a distributional section of the bundle of
-density-valued `l`-vectors (`TauCeti.Current`). The form `F` defines such a section: at `x` it
-sends an `l`-covector `ψ` to the density of the top form `F x ∧ ψ` for the orientation of the
-tangent space (`TauCeti.Manifold.Orientation.formCurrentSection`). The current of `F` is the
-distributional section of this field (`TauCeti.BundleDistribution.ofSection`). A test form `ζ`
-pairs with it to the density of `F ∧ ζ`, whose integral is the oriented integral of `F ∧ ζ`
-(`TauCeti.integralTopForm_eq_integralDensity`).
+*Construction.* An $`l`-current of $`M` is a distributional section of the bundle of density-valued
+$`l`-vectors ({name}`TauCeti.Current`). The form $`F` defines such a section: at $`x` it sends an
+$`l`-covector $`\psi` to the density of the top form $`F x \land \psi` for the orientation of the
+tangent space ({forward}`TauCeti.Manifold.Orientation.formCurrentSection`). The current of $`F` is
+the distributional section of this field ({name}`TauCeti.BundleDistribution.ofSection`). A test form
+$`\zeta` pairs with it to the density of $`F \land \zeta`, whose integral is the oriented integral
+of $`F \land \zeta` ({name}`TauCeti.integralTopForm_eq_integralDensity`).
 
-**Continuity.** For a continuous form `F` the field is continuous
-(`TauCeti.Manifold.Orientation.continuous_formCurrentSection`), hence locally integrable. In the
-preferred trivializations at a point `x₀`, its value at `y` sends a model `l`-covector `ψ` to the
-wedge of the coordinates of `F y` with `ψ`, evaluated on a fixed basis of the model, times the sign
-of that basis for the tangent orientation read in the chart. That sign is locally constant, since
-the tangent orientation of an oriented manifold is a continuous orientation of the tangent bundle.
+*Continuity.* For a continuous form $`F` the field is continuous
+({forward}`TauCeti.Manifold.Orientation.continuous_formCurrentSection`), hence locally integrable.
+In the preferred trivializations at a point $`x_0`, its value at $`y` sends a model $`l`-covector
+$`\psi` to the wedge of the coordinates of $`F(y)` with $`\psi`, evaluated on a fixed basis of the
+model, times the sign of that basis for the tangent orientation read in the chart. That sign is
+locally constant, since the tangent orientation of an oriented manifold is a continuous orientation
+of the tangent bundle.
 
-**Stokes' theorem.** The current depends linearly on the form
-(`TauCeti.Manifold.Orientation.formCurrent_smul`, `TauCeti.Manifold.Orientation.formCurrent_add`).
-On a manifold without boundary, the Leibniz rule `d (F ∧ ζ) = dF ∧ ζ + (-1) ^ j F ∧ dζ` and
-`∫_M d (F ∧ ζ) = 0` give `[F] (dζ) = (-1) ^ (j + 1) [dF] ζ` for `C¹` forms `F`
-(`TauCeti.integralTopForm_wedge_mextDeriv`, integration by parts): the boundary of
-the current of `F` is `(-1) ^ (j + 1)` times the current of `dF`
-(`TauCeti.Manifold.Orientation.boundaryCLM_formCurrent`). In particular the current of a closed
-form is closed (`TauCeti.Manifold.Orientation.boundaryCLM_formCurrent_of_mextDeriv_eq_zero`). The
+*Stokes' theorem.* The current depends linearly on the form
+({forward}`TauCeti.Manifold.Orientation.formCurrent_smul`,
+{forward}`TauCeti.Manifold.Orientation.formCurrent_add`). On a manifold without boundary, the
+Leibniz rule $`d(F \land \zeta) = dF \land \zeta + (-1)^j F \land d\zeta` and
+$`\int_M d (F \land \zeta) = 0` give $`[F](d\zeta) = (-1)^{j + 1} [dF] \zeta` for $`C^1` forms $`F`
+({name}`TauCeti.integralTopForm_wedge_mextDeriv`, integration by parts): the boundary of the current
+of $`F` is $`(-1)^{j + 1}` times the current of $`dF`
+({forward}`TauCeti.Manifold.Orientation.boundaryCLM_formCurrent`). In particular the current of a
+closed form is closed
+({forward}`TauCeti.Manifold.Orientation.boundaryCLM_formCurrent_of_mextDeriv_eq_zero`). The
 Euclidean counterpart, for forms on an open subset of an oriented vector space, is
-`Orientation.formCurrent`.
+{forward (full := TauCeti.Manifold.Orientation.formCurrent)}`Orientation.formCurrent`.
 
 ## Main definitions
 
-* `TauCeti.Manifold.Orientation.formCurrentSection`: the density-valued `l`-vector field of `F`.
-* `TauCeti.Manifold.Orientation.formCurrent`: the current `ζ ↦ ∫_M F ∧ ζ` of `F`.
+* {forward}`TauCeti.Manifold.Orientation.formCurrentSection`: the density-valued $`l`-vector field
+  of $`F`.
+* {forward}`TauCeti.Manifold.Orientation.formCurrent`: the current
+  $`\zeta \mapsto \int_M F \land \zeta` of $`F`.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.continuous_formCurrentSection`: the field of a continuous form is
-  continuous.
-* `TauCeti.Manifold.Orientation.formCurrent_apply`: `[F] ζ = ∫_M F ∧ ζ` for continuous `F`.
-* `TauCeti.Manifold.Orientation.formCurrent_of_not_locallyIntegrableSection`: the current is zero
-  when the field is not locally integrable.
-* `TauCeti.integrableTopForm_wedge_formEquiv`: `F ∧ ζ` is integrable for
-  continuous `F` and a test form `ζ`.
-* `TauCeti.Manifold.Orientation.formCurrent_smul`, `TauCeti.Manifold.Orientation.formCurrent_zero`,
-  `TauCeti.Manifold.Orientation.formCurrent_neg`, `TauCeti.Manifold.Orientation.formCurrent_add`:
-  linearity in the form.
-* `TauCeti.Manifold.Orientation.boundaryCLM_formCurrent`: Stokes' theorem
-  `∂[F] = (-1) ^ (j + 1) [dF]` for `C¹` forms on a manifold without boundary.
-* `TauCeti.Manifold.Orientation.boundaryCLM_formCurrent_of_mextDeriv_eq_zero`: closed forms give
-  closed currents.
+* {forward}`TauCeti.Manifold.Orientation.continuous_formCurrentSection`: the field of a continuous
+  form is continuous.
+* {forward}`TauCeti.Manifold.Orientation.formCurrent_apply`: $`[F] \zeta = \int_M F \land \zeta` for
+  continuous $`F`.
+* {forward}`TauCeti.Manifold.Orientation.formCurrent_of_not_locallyIntegrableSection`: the current
+  is zero when the field is not locally integrable.
+* {forward}`TauCeti.integrableTopForm_wedge_formEquiv`: $`F \land \zeta` is integrable for
+  continuous $`F` and a test form $`\zeta`.
+* {forward}`TauCeti.Manifold.Orientation.formCurrent_smul`,
+  {forward}`TauCeti.Manifold.Orientation.formCurrent_zero`,
+  {forward}`TauCeti.Manifold.Orientation.formCurrent_neg`,
+  {forward}`TauCeti.Manifold.Orientation.formCurrent_add`: linearity in the form.
+* {forward}`TauCeti.Manifold.Orientation.boundaryCLM_formCurrent`: Stokes' theorem
+  $`\partial[F] = (-1)^{j + 1} [dF]` for $`C^1` forms on a manifold without boundary.
+* {forward}`TauCeti.Manifold.Orientation.boundaryCLM_formCurrent_of_mextDeriv_eq_zero`: closed forms
+  give closed currents.
 
 ## References
 
-* G. de Rham, *Variétés différentiables*, Hermann, 1955, Chapter III (currents on manifolds, and
+* G. de Rham, _Variétés différentiables_, Hermann, 1955, Chapter III (currents on manifolds, and
   the currents of forms).
-* H. Federer, *Geometric Measure Theory*, Springer, 1969, §4.1.7 (currents represented by
+* H. Federer, _Geometric Measure Theory_, Springer, 1969, §4.1.7 (currents represented by
   integration).
 -/
 
@@ -97,9 +108,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 variable [FiniteDimensional ℝ E]
 
 variable [IsManifold I ∞ M] {F : RoughForm I M ℝ j} in
-/-- A continuous form wedged with a test form of complementary degree is integrable,
-even on a nonorientable manifold. More generally, for continuous forms on a `C¹` manifold,
-`(hφ.wedge hψ).integrableTopForm hc b` only needs compact support of the wedge itself. -/
+/-- A continuous form wedged with a test form of complementary degree is integrable, even on a
+nonorientable manifold. More generally, for continuous forms on a $`C^1` manifold,
+{name}`TauCeti.IsSmoothForm.integrableTopForm` applied to {name}`TauCeti.IsSmoothForm.wedge` of hφ
+and hψ, with hc and b only needs compact support of the wedge itself. -/
 theorem integrableTopForm_wedge_formEquiv (hdim : finrank ℝ E = j + l)
     (hF : Continuous fun x ↦ TotalSpace.mk' (E [⋀^Fin j]→L[ℝ] ℝ) x (F x)) (s : TestForm I M l) :
     IntegrableTopForm (F.wedge ⇑(TestForm.formEquiv s)) := by
@@ -113,22 +125,23 @@ theorem integrableTopForm_wedge_formEquiv (hdim : finrank ℝ E = j + l)
 
 namespace Manifold.Orientation
 
-/-- The degree `j + l` of an orientation indexed by `Fin (j + l)` is the dimension of `M`. -/
+/-- The degree $`j + l` of an orientation indexed by {lean}`Fin (j + l)` is the dimension of
+{lean}`M`. -/
 private theorem add_eq_finrank (o : Manifold.Orientation I M (Fin (j + l))) :
     j + l = finrank ℝ E := by
   simpa using o.card_eq
 
-/-- The basis of the model `E` indexed by `Fin (j + l)`. -/
+/-- The basis of the model {lean}`E` indexed by {lean}`Fin (j + l)`. -/
 private def modelBasis (o : Manifold.Orientation I M (Fin (j + l))) : Basis (Fin (j + l)) ℝ E :=
   (finBasis ℝ E).reindex (finCongr o.add_eq_finrank.symm)
 
 variable [IsManifold I ∞ M] (o : Manifold.Orientation I M (Fin (j + l))) (F : RoughForm I M ℝ j)
 
-/-! ### The density-valued `l`-vector field of a form -/
+/-! ### The density-valued $`l`-vector field of a form -/
 
-/-- The density-valued `l`-vector at `x` of a `j`-form `F` on a manifold of dimension `j + l`
-oriented by `o`: it sends an `l`-covector `ψ` at `x` to the density of the top form `F x ∧ ψ` for
-the orientation of the tangent space. -/
+/-- The density-valued {lean}`l`-vector at {lean}`x` of a {lean}`j`-form {lean}`F` on a manifold of
+dimension $`j + l` oriented by {lean}`o`: it sends an {lean}`l`-covector $`\psi` at {lean}`x` to the
+density of the top form $`F x \land \psi` for the orientation of the tangent space. -/
 def formCurrentSection (x : M) :
     (TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] DensityBundle I M x :=
   haveI := o.fact_finrank_tangentSpace x
@@ -146,8 +159,9 @@ def formCurrentSection (x : M) :
           ContinuousAlternatingMap.toAlternatingMap_smul, AlternatingMap.toDensity_smul,
           RingHom.id_apply] }
 
-/-- The density-valued `l`-vector of `F` at `x` evaluates an `l`-covector `ψ` on a tuple `v` of
-tangent vectors to the density of `F x ∧ ψ` on `v`, read in degree `j + l`. -/
+/-- The density-valued {lean}`l`-vector of {lean}`F` at {lean}`x` evaluates an {lean}`l`-covector
+{lean}`ψ` on a tuple {lean}`v` of tangent vectors to the density of $`F x \land \psi` on {lean}`v`,
+read in degree $`j + l`. -/
 theorem formCurrentSection_apply (x : M) (ψ : TangentSpace I x [⋀^Fin l]→L[ℝ] ℝ)
     (v : Fin (finrank ℝ E) → TangentSpace I x) :
     o.formCurrentSection F x ψ v =
@@ -157,8 +171,8 @@ theorem formCurrentSection_apply (x : M) (ψ : TangentSpace I x [⋀^Fin l]→L[
           (o.orientationAt x) (v ∘ Fin.cast (by simpa using o.card_eq)) :=
   Density.cast_apply _ _ v
 
-/-- Evaluated on the value of an `l`-form `α`, the density-valued `l`-vector of `F` is the density
-of the top form `F ∧ α`. -/
+/-- Evaluated on the value of an {lean}`l`-form {lean}`α`, the density-valued {lean}`l`-vector of
+{lean}`F` is the density of the top form $`F \land \alpha`. -/
 theorem formCurrentSection_apply_apply (α : RoughForm I M ℝ l) (x : M)
     (v : Fin (finrank ℝ E) → TangentSpace I x) :
     o.formCurrentSection F x (α x) v =
@@ -171,8 +185,8 @@ theorem formCurrentSection_apply_apply (α : RoughForm I M ℝ l) (x : M)
     RoughForm.toDensity_apply_basis, AlternatingMap.toDensity_apply_basis, RoughForm.wedge_def,
     RoughForm.wedgeWith_apply', ContinuousAlternatingMap.coe_toAlternatingMap]
 
-/-- Evaluated on the value of an `l`-form `α`, the density-valued `l`-vector of `F` is the density
-of the top form `F ∧ α`, read in degree `finrank ℝ E`. -/
+/-- Evaluated on the value of an {lean}`l`-form {lean}`α`, the density-valued {lean}`l`-vector of
+{lean}`F` is the density of the top form $`F \land \alpha`, read in degree {lean}`finrank ℝ E`. -/
 theorem formCurrentSection_apply_apply_eq (α : RoughForm I M ℝ l) (x : M) :
     o.formCurrentSection F x (α x) =
       LinearEquiv.cast (R := ℝ) (M := fun q ↦ Density (TangentSpace I x) q)
@@ -180,9 +194,9 @@ theorem formCurrentSection_apply_apply_eq (α : RoughForm I M ℝ l) (x : M) :
   ext v
   rw [formCurrentSection_apply_apply, Density.cast_apply]
 
-/-- In the preferred trivialization at `x₀`, the density-valued `l`-vector of `F` at `y`, applied
-to an `l`-covector `θ`, is read on the model basis carried to `T_y M`: the sign of that basis for
-the orientation, times `F y ∧ θ` on it. -/
+/-- In the preferred trivialization at {lean}`x₀`, the density-valued {lean}`l`-vector of {lean}`F`
+at {lean}`y`, applied to an {lean}`l`-covector {lean}`θ`, is read on the model basis carried to
+$`T_y M`: the sign of that basis for the orientation, times $`F y \land \theta` on it. -/
 private theorem continuousLinearEquivAt_formCurrentSection_apply {x₀ y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet)
     (hyD : y ∈ (trivializationAt ℝ (DensityBundle I M) x₀).baseSet)
@@ -213,9 +227,10 @@ private theorem continuousLinearEquivAt_formCurrentSection_apply {x₀ y : M}
     simp [modelBasis, Trivialization.linearEquivAt_symm_apply]
   rw [hBv, AlternatingMap.toDensity_apply_basis, ContinuousAlternatingMap.coe_toAlternatingMap]
 
-/-- In the preferred trivializations at `x₀`, the density-valued `l`-vector of `F` at `y` sends an
-`l`-covector `ψ` of the model to `F ∧ ψ` read in coordinates on the model basis, weighted by the
-sign of that basis for the tangent orientation read in coordinates. -/
+/-- In the preferred trivializations at {lean}`x₀`, the density-valued {lean}`l`-vector of {lean}`F`
+at {lean}`y` sends an {lean}`l`-covector {lean}`ψ` of the model to $`F \land \psi` read in
+coordinates on the model basis, weighted by the sign of that basis for the tangent orientation read
+in coordinates. -/
 private theorem inCoordinates_formCurrentSection_apply {x₀ y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet)
     (ψ : E [⋀^Fin l]→L[ℝ] ℝ) :
@@ -258,10 +273,10 @@ private theorem inCoordinates_formCurrentSection_apply {x₀ y : M}
     simp [ContinuousAlternatingMap.inCoordinates]
 
 variable {F} in
-/-- **The density-valued `l`-vector field of a continuous form is continuous.** In the preferred
-trivializations at `x₀`, it reads near `x₀` as the wedge with the coordinates of `F`, evaluated on
-a basis of the model, times the sign of that basis for the tangent orientation, which is locally
-constant. -/
+/-- *The density-valued {lean}`l`-vector field of a continuous form is continuous.* In the preferred
+trivializations at $`x_0`, it reads near $`x_0` as the wedge with the coordinates of {lean}`F`,
+evaluated on a basis of the model, times the sign of that basis for the tangent orientation, which
+is locally constant. -/
 theorem continuous_formCurrentSection
     (hF : Continuous fun x ↦ TotalSpace.mk' (E [⋀^Fin j]→L[ℝ] ℝ) x (F x)) :
     Continuous fun x ↦
@@ -291,14 +306,14 @@ theorem continuous_formCurrentSection
     rw [inCoordinates_formCurrentSection_apply o F hyb]
     simp [hy hyb]
 
-/-- The density-valued `l`-vector field is homogeneous in the form. -/
+/-- The density-valued {lean}`l`-vector field is homogeneous in the form. -/
 theorem formCurrentSection_smul (c : ℝ) (x : M) :
     o.formCurrentSection (c • F) x = c • o.formCurrentSection F x := by
   ext ψ v
   simp [formCurrentSection_apply, ContinuousAlternatingMap.pairedWedge_smul_left,
     AlternatingMap.toDensity_smul]
 
-/-- The density-valued `l`-vector field is additive in the form. -/
+/-- The density-valued {lean}`l`-vector field is additive in the form. -/
 theorem formCurrentSection_add (F' : RoughForm I M ℝ j) (x : M) :
     o.formCurrentSection (F + F') x = o.formCurrentSection F x + o.formCurrentSection F' x := by
   ext ψ v
@@ -309,12 +324,12 @@ theorem formCurrentSection_add (F' : RoughForm I M ℝ j) (x : M) :
 
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-/-- The **current of a form**: for a `j`-form `F` on a manifold `M` oriented by `o`, of dimension
-`j + l`, the `l`-current `[F] ζ = ∫_M F ∧ ζ` on test `l`-forms `ζ`
-(`TauCeti.Manifold.Orientation.formCurrent_apply`, for continuous `F`). It is the distributional
-section of the density-valued `l`-vector field of `F`
-(`TauCeti.Manifold.Orientation.formCurrentSection`), and is zero when that field is not locally
-integrable. -/
+/-- The *current of a form*: for a {lean}`j`-form {lean}`F` on a manifold {lean}`M` oriented by
+{lean}`o`, of dimension $`j + l`, the {lean}`l`-current $`[F] \zeta = \int_M F \land \zeta` on test
+{lean}`l`-forms $`\zeta` ({forward}`TauCeti.Manifold.Orientation.formCurrent_apply`, for continuous
+{lean}`F`). It is the distributional section of the density-valued {lean}`l`-vector field of
+{lean}`F` ({name}`TauCeti.Manifold.Orientation.formCurrentSection`), and is zero when that field is
+not locally integrable. -/
 def formCurrent : Current I M l :=
   letI : MeasurableSpace E := borel E
   haveI : BorelSpace E := ⟨rfl⟩
@@ -322,15 +337,15 @@ def formCurrent : Current I M l :=
 
 variable {F}
 
-/-- The current of `F` is the distributional section of its density-valued `l`-vector field, for
-any Borel measurable structure on the model. -/
+/-- The current of {lean}`F` is the distributional section of its density-valued {lean}`l`-vector
+field, for any Borel measurable structure on the model. -/
 theorem formCurrent_eq_ofSection [MeasurableSpace E] [BorelSpace E] :
     o.formCurrent F =
       BundleDistribution.ofSection I ((E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] ℝ) (o.formCurrentSection F) := by
   obtain rfl : ‹MeasurableSpace E› = borel E := BorelSpace.measurable_eq
   rfl
 
-/-- The current of a form whose density-valued `l`-vector field is not locally integrable is
+/-- The current of a form whose density-valued {lean}`l`-vector field is not locally integrable is
 zero. -/
 theorem formCurrent_of_not_locallyIntegrableSection [MeasurableSpace E] [BorelSpace E]
     (hF : ¬LocallyIntegrableSection I ((E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] ℝ) (o.formCurrentSection F)) :
@@ -338,8 +353,8 @@ theorem formCurrent_of_not_locallyIntegrableSection [MeasurableSpace E] [BorelSp
   rw [formCurrent_eq_ofSection,
     BundleDistribution.ofSection_eq_zero_of_not_locallyIntegrableSection hF]
 
-/-- **The current of a continuous form** `F` evaluates a test form `ζ` to the integral of the top
-form `F ∧ ζ` over `M`. -/
+/-- *The current of a continuous form* {lean}`F` evaluates a test form $`\zeta` to the integral of
+the top form $`F \land \zeta` over {lean}`M`. -/
 theorem formCurrent_apply (hF : Continuous fun x ↦ TotalSpace.mk' (E [⋀^Fin j]→L[ℝ] ℝ) x (F x))
     (s : TestForm I M l) :
     o.formCurrent F s = integralTopForm o (F.wedge ⇑(TestForm.formEquiv s)) := by
@@ -387,10 +402,11 @@ theorem formCurrent_add {F' : RoughForm I M ℝ j}
 /-! ### Stokes' theorem -/
 
 omit o in
-/-- **Stokes' theorem for the current of a form.** On a manifold without boundary oriented by
-`o`, the boundary of the current of a `C¹` `j`-form `F` is, up to the sign `(-1) ^ (j + 1)`, the
-current of its exterior derivative: `[F] (dζ) = ∫ F ∧ dζ = (-1) ^ (j + 1) ∫ dF ∧ ζ` for every
-test form `ζ`. The current of the `(j + 1)`-form `dF` uses the orientation `o` with its index
+/-- *Stokes' theorem for the current of a form.* On a manifold without boundary oriented by
+{lean}`o`, the boundary of the current of a $`C^1` {lean}`j`-form {lean}`F` is, up to the sign
+$`(-1)^{j + 1}`, the current of its exterior derivative:
+$`[F](d\zeta) = \int F \land d\zeta = (-1)^{j + 1} \int dF \land \zeta` for every test form
+$`\zeta`. The current of the $`(j + 1)`-form $`dF` uses the orientation {lean}`o` with its index
 reassociated. -/
 theorem boundaryCLM_formCurrent {k : ℕ} (o : Manifold.Orientation I M (Fin (j + (k + 1))))
     (hF : IsSmoothForm I 1 F) :
@@ -409,9 +425,9 @@ theorem boundaryCLM_formCurrent {k : ℕ} (o : Manifold.Orientation I M (Fin (j 
   exact integralTopForm_wedge_mextDeriv o hF hα (TestForm.formEquiv s).isCompact_tsupport
 
 omit o in
-/-- **Stokes' theorem for the current of a closed form.** On a manifold without boundary, the
-current of a closed `C¹` form has zero boundary: `[F] (dζ) = ∫ F ∧ dζ = 0` for every test form
-`ζ`. -/
+/-- *Stokes' theorem for the current of a closed form.* On a manifold without boundary, the current
+of a closed $`C^1` form has zero boundary: $`[F](d\zeta) = \int F \land d\zeta = 0` for every test
+form $`\zeta`. -/
 theorem boundaryCLM_formCurrent_of_mextDeriv_eq_zero {k : ℕ}
     (o : Manifold.Orientation I M (Fin (j + (k + 1)))) (hF : IsSmoothForm I 1 F)
     (hdF : mextDeriv F = 0) :

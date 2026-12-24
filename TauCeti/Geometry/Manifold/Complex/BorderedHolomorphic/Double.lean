@@ -9,59 +9,69 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.Basic
 public import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
 -- Non-public: the non-differentiability of the absolute value is used only in a proof.
 import Mathlib.Analysis.Calculus.Deriv.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflected chart changes for the Schottky double
 
-The Schottky double of a Riemann surface with boundary glues the surface to its conjugate along
-the boundary, using `z ↦ conj z` on boundary charts. A chart change `e` of the closed upper
-half-plane that sends real points, and only those, to real points then induces the chart change
-`ClosedUpperHalfPlane.schwarzDouble e` of the plane: it is `e` on the closed upper half-plane and
-`z ↦ conj (e (conj z))` on the lower half-plane, that is, the Schwarz reflection
-`schwarzReflection (closedUpperHalfPlaneModel ∘ e ∘ closedUpperHalfPlaneModel.symm)`.
-Its source is the preimage of `e.source` under the fold `ClosedUpperHalfPlane.fold`, which sends
-`z` to `re z + |im z| i`, so it is open in the plane because `e.source` is relatively open in the
-closed upper half-plane.
+The Schottky double of a Riemann surface with boundary glues the surface to its conjugate along the
+boundary, using $`z \mapsto \operatorname{conj}(z)` on boundary charts. A chart change $`e` of the
+closed upper half-plane that sends real points, and only those, to real points then induces the
+chart change
+{forward_lean (ns := TauCeti.ClosedUpperHalfPlane)}`ClosedUpperHalfPlane.schwarzDouble e` of the
+plane: it is $`e` on the closed upper half-plane and
+$`z \mapsto \operatorname{conj}(e(\operatorname{conj}(z)))` on the lower half-plane, that is, the
+Schwarz reflection
+{forward_lean (ns := TauCeti.ClosedUpperHalfPlane)}`schwarzReflection (closedUpperHalfPlaneModel ∘ e ∘ closedUpperHalfPlaneModel.symm)`.
+Its source is the preimage of the source of $`e` under the fold
+{name (full := TauCeti.ClosedUpperHalfPlane.fold)}`ClosedUpperHalfPlane.fold`, which sends $`z` to
+$`\operatorname{re}(z) + |\operatorname{im}(z)| i`, so it is open in the plane because the source
+of $`e` is relatively open in the closed upper half-plane.
 
-When `e` belongs to the bordered holomorphic groupoid, the reflected chart change is
-holomorphic with holomorphic inverse, by the Schwarz reflection principle; it lies in
-`contDiffGroupoid ω 𝓘(ℂ)`, the groupoid of a Riemann surface without boundary. Reflection
-commutes with conjugation, restricts to `e` on the closed upper half-plane, and respects
-`OpenPartialHomeomorph.symm`, `OpenPartialHomeomorph.trans` (up to
-`OpenPartialHomeomorph.EqOnSource`) and `OpenPartialHomeomorph.refl`. These are the properties of
-chart changes needed to give the Schottky double a holomorphic atlas; the double itself is not
-constructed here.
+When $`e` belongs to the bordered holomorphic groupoid, the reflected chart change is holomorphic
+with holomorphic inverse, by the Schwarz reflection principle; it lies in
+{lean}`contDiffGroupoid ⊤ (modelWithCornersSelf ℂ ℂ)`, the groupoid of a Riemann surface without
+boundary. Reflection commutes with conjugation, restricts to $`e` on the closed upper half-plane,
+and respects {name}`OpenPartialHomeomorph.symm`, {name}`OpenPartialHomeomorph.trans`
+(up to {name}`OpenPartialHomeomorph.EqOnSource`) and {name}`OpenPartialHomeomorph.refl`. These are
+the properties of chart changes needed to give the Schottky double a holomorphic atlas; the double
+itself is not constructed here.
 
-The translation `z ↦ z + 1` and the dilation `z ↦ 2z` reflect to the same maps of the plane. The
-outer conjugation in `z ↦ conj (e (conj z))` matters: with `z ↦ -conj z` in its place, the
-identity would become the piecewise map that is `z` on the closed upper half-plane and `-z` on the
-lower half-plane, which is not complex differentiable at any real point.
+The translation $`z \mapsto z + 1` and the dilation $`z \mapsto 2z` reflect to the same maps of the
+plane. The outer conjugation in $`z \mapsto \operatorname{conj}(e(\operatorname{conj}(z)))` matters:
+with $`z \mapsto -\operatorname{conj}(z)` in its place, the identity would become the piecewise map
+that is $`z` on the closed upper half-plane and $`-z` on the lower half-plane, which is not complex
+differentiable at any real point.
 
 ## Main definitions
 
-* `TauCeti.ClosedUpperHalfPlane.schwarzDouble`: the reflected chart change of the plane, for a
-  chart change satisfying `TauCeti.ClosedUpperHalfPlane.PreservesRealAxis`.
+* {forward}`TauCeti.ClosedUpperHalfPlane.schwarzDouble`: the reflected chart change of the plane,
+  for a chart change satisfying {name}`TauCeti.ClosedUpperHalfPlane.PreservesRealAxis`.
 
 ## Main results
 
-* `TauCeti.ClosedUpperHalfPlane.schwarzDouble_mem_contDiffGroupoid`: reflecting a member of the
-  bordered holomorphic groupoid gives a holomorphic chart change of the plane.
-* `TauCeti.ClosedUpperHalfPlane.schwarzDouble_conj`: the reflected chart change commutes with
-  conjugation.
-* `TauCeti.ClosedUpperHalfPlane.schwarzDouble_coe`: it restricts to `e` on the closed upper
-  half-plane.
-* `TauCeti.ClosedUpperHalfPlane.schwarzDouble_symm`, `schwarzDouble_trans`, `schwarzDouble_refl`:
+* {forward}`TauCeti.ClosedUpperHalfPlane.schwarzDouble_mem_contDiffGroupoid`: reflecting a member of
+  the bordered holomorphic groupoid gives a holomorphic chart change of the plane.
+* {forward}`TauCeti.ClosedUpperHalfPlane.schwarzDouble_conj`: the reflected chart change commutes
+  with conjugation.
+* {forward}`TauCeti.ClosedUpperHalfPlane.schwarzDouble_coe`: it restricts to $`e` on the closed
+  upper half-plane.
+* {forward}`TauCeti.ClosedUpperHalfPlane.schwarzDouble_symm`,
+  {forward (full := TauCeti.ClosedUpperHalfPlane.schwarzDouble_trans)}`schwarzDouble_trans`,
+  {forward (full := TauCeti.ClosedUpperHalfPlane.schwarzDouble_refl)}`schwarzDouble_refl`:
   compatibility with the groupoid operations.
-* `TauCeti.exists_extension_bordered_transition`: on a Riemann surface with boundary, a change of
-  bordered holomorphic chart read in the extended charts is the restriction to the closed upper
-  half-plane of a holomorphic chart change of `ℂ`.
-* `TauCeti.ClosedUpperHalfPlane.not_differentiableAt_negConj_glue`: the piecewise map that is `z`
-  on the closed upper half-plane and `-conj (conj z) = -z` on the lower half-plane is not complex
-  differentiable at any real point.
+* {forward}`TauCeti.exists_extension_bordered_transition`: on a Riemann surface with boundary, a
+  change of bordered holomorphic chart read in the extended charts is the restriction to the closed
+  upper half-plane of a holomorphic chart change of $`\mathbb{C}`.
+* {forward}`TauCeti.ClosedUpperHalfPlane.not_differentiableAt_negConj_glue`: the piecewise map that
+  is $`z` on the closed upper half-plane and $`-\operatorname{conj}(\operatorname{conj}(z)) = -z` on
+  the lower half-plane is not complex differentiable at any real point.
 
 ## References
 
-* L. V. Ahlfors and L. Sario, *Riemann Surfaces*, Princeton University Press, 1960, Ch. II, for
+* L. V. Ahlfors and L. Sario, _Riemann Surfaces_, Princeton University Press, 1960, Ch. II, for
   the double of a bordered Riemann surface.
 -/
 
@@ -103,7 +113,7 @@ private theorem schwarzReflection_of_im_neg_fold (e : OpenPartialHomeomorph
       conj (e (fold z) : ℂ) := by
   simp only [schwarzReflection_apply_fold, not_le.2 hz, ↓reduceIte]
 
-/-- The fold of the reflected value is the value of `e` at the fold. -/
+/-- The fold of the reflected value is the value of {lean}`e` at the fold. -/
 private theorem fold_schwarzReflection (e : OpenPartialHomeomorph ClosedUpperHalfPlane
     ClosedUpperHalfPlane) (z : ℂ) :
     fold (schwarzReflection (closedUpperHalfPlaneModel ∘ e ∘ closedUpperHalfPlaneModel.symm) z) =
@@ -164,10 +174,11 @@ private theorem continuousOn_schwarzReflection_fold_preimage (he : PreservesReal
   continuousOn_schwarzReflection_of_symmetric (fun z hz ↦ by simpa using hz)
     (continuousOn_model_comp e) fun _ hz hz0 ↦ im_model_comp_eq_zero he hz hz0
 
-/-- The chart change of the plane obtained from a chart change `e` of the closed upper half-plane
-that preserves the real axis by Schwarz reflection: it is `e` on the closed upper half-plane and
-`z ↦ conj (e (conj z))` on the lower half-plane. This is the chart change of the Schottky double
-glued along the real axis by `z ↦ conj z`. -/
+/-- The chart change of the plane obtained from a chart change {lean}`e` of the closed upper
+half-plane that preserves the real axis by Schwarz reflection: it is {lean}`e` on the closed upper
+half-plane and $`z \mapsto \operatorname{conj}(e(\operatorname{conj}(z)))` on the lower half-plane.
+This is the chart change of the Schottky double glued along the real axis by
+$`z \mapsto \operatorname{conj}(z)`. -/
 def schwarzDouble (e : OpenPartialHomeomorph ClosedUpperHalfPlane ClosedUpperHalfPlane)
     (he : PreservesRealAxis e) : OpenPartialHomeomorph ℂ ℂ where
   toFun := schwarzReflection (closedUpperHalfPlaneModel ∘ e ∘ closedUpperHalfPlaneModel.symm)
@@ -212,7 +223,7 @@ theorem schwarzDouble_apply_of_im_neg {z : ℂ} (hz : z.im < 0) :
     schwarzDouble e he z = conj (e (fold z) : ℂ) :=
   schwarzReflection_of_im_neg_fold e hz
 
-/-- On the closed upper half-plane the reflected chart change is `e`. -/
+/-- On the closed upper half-plane the reflected chart change is {lean}`e`. -/
 @[simp]
 theorem schwarzDouble_coe (z : ClosedUpperHalfPlane) : schwarzDouble e he z = e z := by
   rw [schwarzDouble_apply_of_im_nonneg he z.property, fold_coe]
@@ -288,7 +299,7 @@ theorem differentiableOn_schwarzDouble (hmem : e ∈ borderedHolomorphicGroupoid
   refine ⟨?_, hzim⟩
   simpa [mem_preimage, closedUpperHalfPlaneModel_symm_eq_fold hzim.le] using hz
 
-/-- **Reflected chart changes are holomorphic.** Reflecting a member of the bordered holomorphic
+/-- *Reflected chart changes are holomorphic.* Reflecting a member of the bordered holomorphic
 groupoid along the real axis gives a holomorphic chart change of the plane with holomorphic
 inverse. -/
 theorem schwarzDouble_mem_contDiffGroupoid (hmem : e ∈ borderedHolomorphicGroupoid) :
@@ -304,8 +315,8 @@ theorem schwarzDouble_mem_contDiffGroupoid (hmem : e ∈ borderedHolomorphicGrou
 
 /-! ### Checks -/
 
-/-- Reflecting the translation `z ↦ z + 1` of the closed upper half-plane gives the translation
-`z ↦ z + 1` of the plane. -/
+/-- Reflecting the translation $`z \mapsto z + 1` of the closed upper half-plane gives the
+translation $`z \mapsto z + 1` of the plane. -/
 theorem schwarzDouble_addOne (h : PreservesRealAxis addOne.toOpenPartialHomeomorph) :
     schwarzDouble addOne.toOpenPartialHomeomorph h =
       (Homeomorph.addRight (1 : ℂ)).toOpenPartialHomeomorph := by
@@ -320,8 +331,8 @@ theorem schwarzDouble_addOne (h : PreservesRealAxis addOne.toOpenPartialHomeomor
     · simp [schwarzDouble_apply_of_im_neg _ hneg, coe_fold_of_im_nonpos hneg.le,
         Homeomorph.addRight_symm, sub_eq_add_neg]
 
-/-- Reflecting the dilation `z ↦ 2z` of the closed upper half-plane gives the dilation
-`z ↦ 2z` of the plane. -/
+/-- Reflecting the dilation $`z \mapsto 2z` of the closed upper half-plane gives the dilation
+$`z \mapsto 2z` of the plane. -/
 theorem schwarzDouble_twoMul (h : PreservesRealAxis twoMul.toOpenPartialHomeomorph) :
     schwarzDouble twoMul.toOpenPartialHomeomorph h =
       (Homeomorph.mulLeft₀ (2 : ℂ) two_ne_zero).toOpenPartialHomeomorph := by
@@ -334,10 +345,12 @@ theorem schwarzDouble_twoMul (h : PreservesRealAxis twoMul.toOpenPartialHomeomor
     · simp [schwarzDouble_apply_of_im_nonneg _ hnn, coe_fold_of_im_nonneg hnn]
     · simp [schwarzDouble_apply_of_im_neg _ hneg, coe_fold_of_im_nonpos hneg.le, map_ofNat]
 
-/-- The piecewise map that is `z` on the closed upper half-plane and `-conj (conj z) = -z` on the
-lower half-plane is not complex differentiable at any real point `x`: its imaginary part along the
-vertical line through `x` is `t ↦ |t|`. This is what the lower-half formula `conj (e (conj z))` of
-`schwarzDouble` gives for the identity `e` if the outer `conj` is replaced by `z ↦ -conj z`. -/
+/-- The piecewise map that is $`z` on the closed upper half-plane and
+{forward_lean}`-conj (conj z) = -z` on the lower half-plane is not complex differentiable at any
+real point {lean}`x`: its imaginary part along the vertical line through {lean}`x` is
+$`t \mapsto |t|`. This is what the lower-half formula
+$`\operatorname{conj}(e(\operatorname{conj}(z)))` of {name}`schwarzDouble` gives for the identity
+$`e` if the outer {lean}`(conj : ℂ →+* ℂ)` is replaced by $`z \mapsto -\operatorname{conj}(z)`. -/
 theorem not_differentiableAt_negConj_glue (x : ℝ) :
     ¬ DifferentiableAt ℂ (fun z : ℂ ↦ if 0 ≤ z.im then z else -conj (conj z)) x := by
   intro hd
@@ -361,11 +374,12 @@ open ClosedUpperHalfPlane
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
 
-/-- **The Schwarz reflection of a change of bordered holomorphic chart.** For two bordered
-holomorphic charts `φ` and `φ'`, there is a holomorphic chart change `Φ` of `ℂ` that is defined on
-the part of the extended target of `φ'` over the source of `φ` and agrees with the transition map
-`φ ∘ φ'⁻¹`, read in the extended charts, on the closed upper half-plane. It is the Schwarz
-reflection `TauCeti.ClosedUpperHalfPlane.schwarzDouble` of `φ'⁻¹ ≫ φ`. -/
+/-- *The Schwarz reflection of a change of bordered holomorphic chart.* For two bordered holomorphic
+charts {lean}`φ` and {lean}`φ'`, there is a holomorphic chart change $`\Phi` of $`\mathbb{C}` that
+is defined on the part of the extended target of {lean}`φ'` over the source of {lean}`φ` and agrees
+with the transition map $`\varphi \circ \varphi'^{-1}`, read in the extended charts, on the closed
+upper half-plane. It is the Schwarz reflection {name}`TauCeti.ClosedUpperHalfPlane.schwarzDouble` of
+$`\varphi'^{-1} \gg \varphi`. -/
 theorem exists_extension_bordered_transition {φ φ' : OpenPartialHomeomorph X ClosedUpperHalfPlane}
     (hφ : φ ∈ borderedHolomorphicGroupoid.maximalAtlas X)
     (hφ' : φ' ∈ borderedHolomorphicGroupoid.maximalAtlas X) :

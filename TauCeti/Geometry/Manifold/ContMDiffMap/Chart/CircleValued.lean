@@ -19,67 +19,74 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Opens
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Prod
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
 import TauCeti.Geometry.Manifold.Instances.Icc.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle-valued maps vanishing near a connected set form a contractible space
 
-Let `M` be a compact, simply connected manifold, possibly with boundary or corners, and let `s` be
-a nonempty connected subset of `M`. This file shows that the `C^n` maps `g : M → AddCircle T`
-which vanish on a neighbourhood of `s` form a contractible space for the weak Whitney topology
-(`ContMDiffMap.contractibleSpace_nhdsZeroAddSubgroup_addCircle`). These maps form an additive
-subgroup of the group of `C^n` maps into the circle (`ContMDiffMap.nhdsZeroAddSubgroup`).
+Let $`M` be a compact, simply connected manifold, possibly with boundary or corners, and let $`s` be
+a nonempty connected subset of $`M`. This file shows that the $`C^n` maps
+$`g : M \to \operatorname{AddCircle}(T)` which vanish on a neighbourhood of $`s` form a contractible
+space for the weak Whitney topology
+({forward}`ContMDiffMap.contractibleSpace_nhdsZeroAddSubgroup_addCircle`). These maps form an
+additive subgroup of the group of $`C^n` maps into the circle
+({name}`ContMDiffMap.nhdsZeroAddSubgroup`).
 
-For `M` the square `[0, 1]²` and `s` its boundary, these maps are the angle functions `g` of the
-unit vector fields `v = (cos (2π g / T), sin (2π g / T))` on the square equal to `∂ₓ` near the
-boundary. In Smale's proof that the diffeomorphisms of the square equal to the identity near the
-boundary form a contractible space, the space of such unit vector fields is the base of the map
-sending a diffeomorphism `f` to the normalized field `f_* ∂ₓ / |f_* ∂ₓ|`, whose fibre over `∂ₓ`
-consists of the diffeomorphisms preserving the horizontal lines; its contractibility is the
-statement proved here, read through the angle functions.
+For $`M` the square $`[0, 1]^2` and $`s` its boundary, these maps are the angle functions $`g` of
+the unit vector fields $`v = (\cos(2\pi g / T), \sin(2\pi g / T))` on the square equal to
+$`\partial_x` near the boundary. In Smale's proof that the diffeomorphisms of the square equal to
+the identity near the boundary form a contractible space, the space of such unit vector fields is
+the base of the map sending a diffeomorphism $`f` to the normalized field
+$`f_* \partial_x / |f_* \partial_x|`, whose fibre over $`\partial_x` consists of the diffeomorphisms
+preserving the horizontal lines; its contractibility is the statement proved here, read through the
+angle functions.
 
-**Continuity of the angle lift.** On a simply connected manifold every `C^n` map `g` into the
-circle has, for each base point `x₀`, a unique `C^n` angle lift `θ` with `θ x₀ = 0` and
-`[θ x] = g x - g x₀` (`ContMDiffMap.addCircleLift`). For a compact `M` with a locally compact
-model the angle lift depends continuously on `g` for the weak Whitney topologies
-(`ContMDiffMap.continuous_addCircleLift`). Near a map `g₀`, every `g` stays uniformly close to
-`g₀`, so the differences `g x - g₀ x` lie in the source of the chart of the circle at `0`, which
-is a local lift to `ℝ`. Reading these differences through that chart gives the angle lift of `g`
-as the angle lift of `g₀` plus a superposition of the chart with `g - g₀`, corrected by a
-constant, and superposition operators with a `C^n` map on an open set are continuous for a
-compact source (`ContMDiffMap.continuousAt_manifoldWeakWhitney_of_apply_eq`). The chart is
-analytic on its source, so this works for every `n`, including `n = ω`.
+*Continuity of the angle lift.* On a simply connected manifold every $`C^n` map $`g` into the circle
+has, for each base point $`x_0`, a unique $`C^n` angle lift $`\theta` with $`\theta x_0 = 0` and
+$`[\theta x] = g x - g x_0` ({name}`ContMDiffMap.addCircleLift`). For a compact $`M` with a locally
+compact model the angle lift depends continuously on $`g` for the weak Whitney topologies
+({forward}`ContMDiffMap.continuous_addCircleLift`). Near a map $`g_0`, every $`g` stays uniformly
+close to $`g_0`, so the differences $`g x - g_0 x` lie in the source of the chart of the circle at
+$`0`, which is a local lift to $`\mathbb{R}`. Reading these differences through that chart gives the
+angle lift of $`g` as the angle lift of $`g_0` plus a superposition of the chart with $`g - g_0`,
+corrected by a constant, and superposition operators with a $`C^n` map on an open set are continuous
+for a compact source ({name}`ContMDiffMap.continuousAt_manifoldWeakWhitney_of_apply_eq`). The chart
+is analytic on its source, so this works for every $`n`, including $`n = \omega`.
 
-**The contraction.** Fix `x₀ ∈ s`. If `g` vanishes near `s`, so does its angle lift `G` relative
-to `x₀`, because `s` is connected (`ContMDiffMap.addCircleLift_eventually_eq_zero`). The
-contraction is
+*The contraction.* Fix $`x_0 \in s`. If $`g` vanishes near $`s`, so does its angle lift $`G`
+relative to $`x_0`, because $`s` is connected
+({name}`ContMDiffMap.addCircleLift_eventually_eq_zero`). The contraction is
 
-`(t, g) ↦ [(1 - t) G]`,
+$`(t, g) \mapsto [(1 - t) G]`,
 
-which is `g` at `t = 0`, `0` at `t = 1`, and vanishes near `s` at all times. Everything is a
+which is $`g` at $`t = 0`, $`0` at $`t = 1`, and vanishes near $`s` at all times. Everything is a
 composition of continuous operations of the weak Whitney topology (pairing, postcomposition with a
 fixed smooth map, constant maps) and of the angle lift.
 
-Both hypotheses on `s` are needed. For `s` empty all maps are allowed, and their space is homotopy
-equivalent to the circle. For `s` two distinct points `a` and `b` of the square, the difference
-`G b - G a ∈ T ℤ` of the lifts is locally constant in `g` and takes every value in `T ℤ`, so the
-space is disconnected. Simple connectivity of `M` is needed as well: on `M = AddCircle T` with `s`
-a point, the degree of a map is locally constant and takes every integer value.
+Both hypotheses on $`s` are needed. For $`s` empty all maps are allowed, and their space is homotopy
+equivalent to the circle. For $`s` two distinct points $`a` and $`b` of the square, the difference
+$`G b - G a \in T \mathbb{Z}` of the lifts is locally constant in $`g` and takes every value in
+$`T \mathbb{Z}`, so the space is disconnected. Simple connectivity of $`M` is needed as well: on
+$`M = \operatorname{AddCircle}(T)` with $`s` a point, the degree of a map is locally constant and
+takes every integer value.
 
 ## Main declarations
 
-* `ContMDiffMap.continuous_addCircleLift`: for a compact source, the angle lift is continuous for
-  the weak Whitney topologies.
-* `ContMDiffMap.contractibleSpace_nhdsZeroAddSubgroup_addCircle`: the `C^n` circle-valued maps
-  vanishing near a nonempty connected subset of a compact simply connected manifold form a
+* {forward}`ContMDiffMap.continuous_addCircleLift`: for a compact source, the angle lift is
+  continuous for the weak Whitney topologies.
+* {forward}`ContMDiffMap.contractibleSpace_nhdsZeroAddSubgroup_addCircle`: the $`C^n` circle-valued
+  maps vanishing near a nonempty connected subset of a compact simply connected manifold form a
   contractible space.
-* `ContMDiffMap.contractibleSpace_nhdsZeroAddSubgroup_boundary_Icc_prod`: the `C^n` circle-valued
-  maps on a rectangle vanishing near its boundary form a contractible space.
+* {forward}`ContMDiffMap.contractibleSpace_nhdsZeroAddSubgroup_boundary_Icc_prod`: the $`C^n`
+  circle-valued maps on a rectangle vanishing near its boundary form a contractible space.
 
 ## References
 
-* S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626, proof of
+* S. Smale, _Diffeomorphisms of the 2-sphere_, Proc. Amer. Math. Soc. 10 (1959), 621–626, proof of
   Theorem B.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Proposition 1.33 (lifting
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Proposition 1.33 (lifting
   criterion) and Proposition 1.34 (uniqueness of lifts).
 -/
 
@@ -97,7 +104,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [SimplyConnectedSpace M] [IsManifold I n M] [CompactSpace M] [LocallyCompactSpace E]
 
-/-- **The angle lift is continuous.** On a compact simply connected manifold, the angle lift
+/-- *The angle lift is continuous.* On a compact simply connected manifold, the angle lift
 relative to a base point is continuous for the weak Whitney topologies. -/
 theorem continuous_addCircleLift (x₀ : M) :
     Continuous fun g : C^n⟮I, M; 𝓘(ℝ), AddCircle T⟯ ↦ g.addCircleLift x₀ := by
@@ -136,13 +143,13 @@ theorem continuous_addCircleLift (x₀ : M) :
     AddCircle.coe_sub, coe_addCircleLift_apply, compOpens_apply σ 0 hg, hσ, hδ_apply]
   abel
 
-/-- **Circle-valued maps vanishing near a connected set form a contractible space.** Let `M` be a
-compact, simply connected manifold, possibly with boundary or corners, and `s` a nonempty
-connected subset of `M`. The `C^n` maps `M → AddCircle T` which vanish on a neighbourhood of `s`
-form a contractible space for the weak Whitney topology. For the square and its boundary, these
-maps are the angle functions of the unit vector fields on the square equal to `∂ₓ` near the
-boundary, the base of the fibration in Smale's proof that the diffeomorphisms of the square equal
-to the identity near the boundary form a contractible space. -/
+/-- *Circle-valued maps vanishing near a connected set form a contractible space.* Let {lean}`M` be
+a compact, simply connected manifold, possibly with boundary or corners, and {lean}`s` a nonempty
+connected subset of {lean}`M`. The $`C^n` maps {lean}`M → AddCircle T` which vanish on a
+neighbourhood of {lean}`s` form a contractible space for the weak Whitney topology. For the square
+and its boundary, these maps are the angle functions of the unit vector fields on the square equal
+to $`\partial_x` near the boundary, the base of the fibration in Smale's proof that the
+diffeomorphisms of the square equal to the identity near the boundary form a contractible space. -/
 theorem contractibleSpace_nhdsZeroAddSubgroup_addCircle (hs : IsConnected s) :
     ContractibleSpace
       (nhdsZeroAddSubgroup (I := I) (I' := 𝓘(ℝ)) (G := AddCircle T) (n := n) s) := by
@@ -179,10 +186,11 @@ theorem contractibleSpace_nhdsZeroAddSubgroup_addCircle (hs : IsConnected s) :
         rw [hKapply]
         simp }⟩⟩
 
-/-- **Angle functions on a rectangle vanishing near its boundary.** The `C^n` maps
-`[a, b] × [c, d] → AddCircle T` which vanish on a neighbourhood of the boundary of the rectangle
-form a contractible space for the weak Whitney topology. These are the angle functions of the unit
-vector fields on the rectangle equal to `∂ₓ` near its boundary. -/
+/-- *Angle functions on a rectangle vanishing near its boundary.* The $`C^n` maps
+$`[a, b] \times [c, d] \to \operatorname{AddCircle}(T)` which vanish on a neighbourhood of the
+boundary of the rectangle form a contractible space for the weak Whitney topology. These are the
+angle functions of the unit vector fields on the rectangle equal to $`\partial_x` near its boundary.
+-/
 theorem contractibleSpace_nhdsZeroAddSubgroup_boundary_Icc_prod {a b c d : ℝ} [Fact (a < b)]
     [Fact (c < d)] :
     ContractibleSpace (nhdsZeroAddSubgroup (I := (𝓡∂ 1).prod (𝓡∂ 1)) (I' := 𝓘(ℝ))

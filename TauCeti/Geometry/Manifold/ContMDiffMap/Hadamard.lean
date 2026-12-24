@@ -9,23 +9,27 @@ public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 import TauCeti.Analysis.Calculus.Hadamard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard's lemma for smooth functions on a normed space
 
-Subtracting its value at `x`, a smooth real function on a real normed space is a combination of
-the coordinate functions of a finite basis, each relative to its value at `x`, with smooth
-coefficients whose values at `x` are the directional derivatives along the basis. More generally,
-subtracting its Taylor polynomial of order `n` at `x`, it is a combination of the products of
-`n + 1` such relative coordinate functions, with smooth coefficients.
+Subtracting its value at $`x`, a smooth real function on a real normed space is a combination of
+the coordinate functions of a finite basis, each relative to its value at $`x`, with smooth
+coefficients whose values at $`x` are the directional derivatives along the basis. More generally,
+subtracting its Taylor polynomial of order $`n` at $`x`, it is a combination of the products of
+$`n + 1` such relative coordinate functions, with smooth coefficients.
 
 ## Main results
 
-* `ContMDiffMap.exists_hadamard_coords`: Hadamard's lemma in the coordinates of a finite basis.
-* `ContMDiffMap.exists_sub_algebraMap_eq_sum_mul_sub_algebraMap`: the coordinate identity in the
-  algebra of smooth functions, using `Module.Basis.smoothCoord`.
-* `ContMDiffMap.exists_taylor_coords`: Taylor's formula of order `n` with the remainder written
-  in the same coordinates.
+* {forward}`ContMDiffMap.exists_hadamard_coords`: Hadamard's lemma in the coordinates of a finite
+  basis.
+* {forward}`ContMDiffMap.exists_sub_algebraMap_eq_sum_mul_sub_algebraMap`: the coordinate identity
+  in the algebra of smooth functions, using {name}`Module.Basis.smoothCoord`.
+* {forward}`ContMDiffMap.exists_taylor_coords`: Taylor's formula of order $`n` with the remainder
+  written in the same coordinates.
 -/
 
 public section
@@ -36,10 +40,10 @@ noncomputable section
 
 namespace ContMDiffMap
 
-/-- **Hadamard's lemma in coordinates.** Subtracting its value at `x` writes a smooth real
+/-- *Hadamard's lemma in coordinates.* Subtracting its value at {lean}`x` writes a smooth real
 function as a combination of the coordinate functions of any finitely-indexed basis, each taken
-relative to its own value at `x`, with smooth coefficients. At the base point those coefficients
-are the directional derivatives along the basis. -/
+relative to its own value at {lean}`x`, with smooth coefficients. At the base point those
+coefficients are the directional derivatives along the basis. -/
 theorem exists_hadamard_coords {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {ι : Type*} [Fintype ι]
     (f : C^∞⟮modelWithCornersSelf ℝ E, E; ℝ⟯) (x : E) (b : Module.Basis ι ℝ E) :
@@ -64,10 +68,11 @@ theorem exists_hadamard_coords {E : Type*} [NormedAddCommGroup E]
         rw [map_smul]
         simp [mul_comm]
 
-/-- **Bundled Hadamard identity.** For a smooth real-valued function `f` on a finite-dimensional
-real normed space, `f - f x` is a sum of basis-coordinate differences with smooth coefficients.
-At `x`, those coefficients are the directional derivatives along the basis. The pointwise
-factorization is provided by `ContMDiffMap.exists_hadamard_coords`. -/
+/-- *Bundled Hadamard identity.* For a smooth real-valued function {lean}`f` on a finite-dimensional
+real normed space, {lean}`f - algebraMap ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ (f x)` is a sum of basis-coordinate
+differences with smooth coefficients. At {lean}`x`, those coefficients are the directional
+derivatives along the basis. The pointwise factorization is provided by
+{name}`ContMDiffMap.exists_hadamard_coords`. -/
 theorem exists_sub_algebraMap_eq_sum_mul_sub_algebraMap {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {ι : Type*} [Fintype ι]
     (f : C^∞⟮𝓘(ℝ, E), E; ℝ⟯) (x : E) (b : Module.Basis ι ℝ E) :
@@ -81,11 +86,12 @@ theorem exists_sub_algebraMap_eq_sum_mul_sub_algebraMap {E : Type*} [NormedAddCo
   exact ⟨a, hax, TauCeti.sub_algebraMap_eq_sum_mul_sub_algebraMap x f a b.smoothCoord hfactor⟩
 
 open scoped Nat in
-/-- **Taylor's formula in coordinates.** A smooth real function on a finite-dimensional space is
-its Taylor polynomial of order `n` at `x` plus a combination of the products of `n + 1`
-coordinate functions of any finitely-indexed basis, each taken relative to its value at `x`, with
-smooth coefficients. When the derivatives of order at most `n` vanish at `x`, this writes the
-function as a sum of products of `n + 1` functions vanishing at `x` with smooth functions. -/
+/-- *Taylor's formula in coordinates.* A smooth real function on a finite-dimensional space is its
+Taylor polynomial of order {lean}`n` at {lean}`x` plus a combination of the products of $`n + 1`
+coordinate functions of any finitely-indexed basis, each taken relative to its value at {lean}`x`,
+with smooth coefficients. When the derivatives of order at most {lean}`n` vanish at {lean}`x`, this
+writes the function as a sum of products of $`n + 1` functions vanishing at {lean}`x` with smooth
+functions. -/
 theorem exists_taylor_coords {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {ι : Type*} [Fintype ι] (f : C^∞⟮modelWithCornersSelf ℝ E, E; ℝ⟯) (x : E)
     (b : Module.Basis ι ℝ E) (n : ℕ) :

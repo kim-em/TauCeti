@@ -8,20 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.Current.DegreeZero
 public import TauCeti.Geometry.Manifold.Current.Mass
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass of the point current
 
 The point current evaluates the scalar coefficient of an intrinsic test zero-form at a point:
-`dirac x s = toFunction s x` (`TauCeti.Current.dirac_apply_eq_toFunction`), so
-`dirac x (ofFunction χ) = χ x` (`TauCeti.Current.dirac_ofFunction`).
-On a Hausdorff manifold its mass is one, and its variational local mass on a set is one
-precisely at interior points of the set. At a boundary point every smooth test supported in the
-set vanishes. This accounts for the open-set hypothesis in the mass measure formula.
+$`\operatorname{dirac}(x)(s) = \operatorname{toFunction}(s)(x)`
+({forward}`TauCeti.Current.dirac_apply_eq_toFunction`), so
+$`\operatorname{dirac}(x)(\operatorname{ofFunction}(\chi)) = \chi(x)`
+({forward}`TauCeti.Current.dirac_ofFunction`). On a Hausdorff manifold its mass is one, and its
+variational local mass on a set is one precisely at interior points of the set. At a boundary point
+every smooth test supported in the set vanishes. This accounts for the open-set hypothesis in the
+mass measure formula.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7.
+* H. Federer, _Geometric Measure Theory_, §4.1.7.
 -/
 
 public noncomputable section
@@ -35,7 +40,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The unit point current at `x`, acting on the scalar coefficient of a test zero-form. -/
+/-- The unit point current at {lean}`x`, acting on the scalar coefficient of a test zero-form. -/
 def dirac (x : M) : Current I M 0 :=
   letI := ContinuousLinearMap.topologicalSpace (σ := RingHom.id ℝ)
     (E := (TangentSpace I x [⋀^Fin 0]→L[ℝ] ℝ) →L[ℝ] DensityBundle I M x)
@@ -56,12 +61,12 @@ theorem dirac_apply (x : M) (s : TestForm I M 0) : dirac x s = TestForm.formEqui
   rw [← TestForm.formDensityDoubleDualEquiv_formEquiv_apply s x,
     ContinuousLinearEquiv.symm_apply_apply]
 
-/-- The Dirac current at `x` evaluates the function of a test zero-form at `x`. -/
+/-- The Dirac current at {lean}`x` evaluates the function of a test zero-form at {lean}`x`. -/
 theorem dirac_apply_eq_toFunction (x : M) (s : TestForm I M 0) :
     dirac x s = TestForm.toFunction s x := by
   rw [dirac_apply, TestForm.formEquiv_apply_apply_eq_toFunction]
 
-/-- The Dirac current at `x` evaluates a compactly supported smooth function at `x`. -/
+/-- The Dirac current at {lean}`x` evaluates a compactly supported smooth function at {lean}`x`. -/
 theorem dirac_ofFunction (x : M) (χ : C^∞⟮I, M; ℝ⟯) (hχ : HasCompactSupport χ) :
     dirac x (TestForm.ofFunction χ hχ) = χ x := by
   rw [dirac_apply_eq_toFunction, TestForm.toFunction_ofFunction]

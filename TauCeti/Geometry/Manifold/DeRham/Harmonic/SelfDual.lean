@@ -7,48 +7,53 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.Harmonic.HodgeTheorem
 public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Hodge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson equation for self-dual forms
 
-Let `M` be a compact oriented Riemannian manifold without boundary, modelled on `ℝⁿ`, of even
-dimension `2p` with `p ≥ 1`, such as a closed oriented four-manifold (`p = 2`). The Hodge star
-squares to `(-1) ^ p` on middle-degree forms, and the self-dual forms are those with `⋆γ = γ`
-(`TauCeti.SmoothForm.selfDualForms`). This file solves the Poisson equation inside the self-dual
-forms: every smooth self-dual `p`-form `γ` is a harmonic form plus the Hodge Laplacian of a smooth
-self-dual form,
+Let $`M` be a compact oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`, of
+even dimension $`2p` with $`p \ge 1`, such as a closed oriented four-manifold ($`p = 2`). The Hodge
+star squares to $`(-1)^p` on middle-degree forms, and the self-dual forms are those with
+$`\star\gamma = \gamma` ({name}`TauCeti.SmoothForm.selfDualForms`). This file solves the Poisson
+equation inside the self-dual forms: every smooth self-dual $`p`-form $`\gamma` is a harmonic form
+plus the Hodge Laplacian of a smooth self-dual form,
 
-`γ = h + Δβ`, `h` harmonic, `β` self-dual
+$`\gamma = h + \Delta\beta`, $`h` harmonic, $`\beta` self-dual
 
-(`TauCeti.exists_mem_selfDualForms_sub_hodgeLaplacian_mem_harmonicForms`). The harmonic part
-`h = γ - Δβ` is then self-dual as well, since `Δ` preserves self-dual forms
-(`TauCeti.SmoothForm.hodgeLaplacian_mem_selfDualForms`).
+({forward}`TauCeti.exists_mem_selfDualForms_sub_hodgeLaplacian_mem_harmonicForms`). The harmonic
+part $`h = \gamma - \Delta\beta` is then self-dual as well, since $`\Delta` preserves self-dual
+forms ({name}`TauCeti.SmoothForm.hodgeLaplacian_mem_selfDualForms`).
 
-The proof takes a solution `β₀` of the Poisson equation `Δβ₀ = γ - H γ` for the harmonic projection
-`H γ` (`TauCeti.exists_hodgeLaplacian_eq_sub_harmonicProjection`) and replaces it by its self-dual
-part `β = (β₀ + ⋆β₀) / 2`. Since `⋆` commutes with `Δ`
-(`TauCeti.SmoothForm.hodgeStar_hodgeLaplacian`) and `γ` is self-dual, `Δβ = γ - (H γ + ⋆H γ) / 2`,
-and `⋆` preserves harmonic forms. When `p` is odd, `⋆⋆ = -1` and the only self-dual form is zero.
+The proof takes a solution $`\beta_0` of the Poisson equation $`\Delta\beta_0 = \gamma - H \gamma`
+for the harmonic projection $`H \gamma`
+({name}`TauCeti.exists_hodgeLaplacian_eq_sub_harmonicProjection`) and replaces it by its self-dual
+part $`\beta = (\beta_0 + \star\beta_0) / 2`. Since $`\star` commutes with $`\Delta`
+({name}`TauCeti.SmoothForm.hodgeStar_hodgeLaplacian`) and $`\gamma` is self-dual,
+$`\Delta\beta = \gamma - (H \gamma + \star H \gamma) / 2`, and $`\star` preserves harmonic forms.
+When $`p` is odd, $`\star\star = -1` and the only self-dual form is zero.
 
 On a four-manifold this is the input that identifies the cokernel of the anti-self-dual
-deformation operator `(-d*, √2 d⁺)` with the harmonic self-dual forms.
+deformation operator $`(-d^*, \sqrt{2} d^+)` with the harmonic self-dual forms.
 
-A self-dual form is closed exactly when it is coclosed, so it is harmonic exactly when it is
-closed (`TauCeti.mem_harmonicForms_iff_mextDeriv_eq_zero_of_mem_selfDualForms`); this needs no
+A self-dual form is closed exactly when it is coclosed, so it is harmonic exactly when it is closed
+({forward}`TauCeti.mem_harmonicForms_iff_mextDeriv_eq_zero_of_mem_selfDualForms`); this needs no
 elliptic theory.
 
 ## Main results
 
-* `TauCeti.exists_mem_selfDualForms_sub_hodgeLaplacian_mem_harmonicForms`: a self-dual form is
-  the Hodge Laplacian of a self-dual form up to a harmonic form.
-* `TauCeti.mem_harmonicForms_iff_mextDeriv_eq_zero_of_mem_selfDualForms`: a self-dual form is
-  harmonic exactly when it is closed.
-* `TauCeti.finiteDimensional_comap_subtype_selfDualForms_harmonicForms`: the harmonic self-dual
-  forms are finite-dimensional.
+* {forward}`TauCeti.exists_mem_selfDualForms_sub_hodgeLaplacian_mem_harmonicForms`: a self-dual form
+  is the Hodge Laplacian of a self-dual form up to a harmonic form.
+* {forward}`TauCeti.mem_harmonicForms_iff_mextDeriv_eq_zero_of_mem_selfDualForms`: a self-dual form
+  is harmonic exactly when it is closed.
+* {forward}`TauCeti.finiteDimensional_comap_subtype_selfDualForms_harmonicForms`: the harmonic
+  self-dual forms are finite-dimensional.
 
 ## References
 
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press
   (1990), §1.1.5 and §4.2.1 (self-dual harmonic forms and the deformation complex).
 -/
 
@@ -86,8 +91,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] {k : ℕ}
 
-/-- **A self-dual form is harmonic exactly when it is closed.** On a compact oriented Riemannian
-manifold of dimension `2 (k + 1)` without boundary, a smooth self-dual `(k + 1)`-form is closed
+/-- *A self-dual form is harmonic exactly when it is closed.* On a compact oriented Riemannian
+manifold of dimension $`2 (k + 1)` without boundary, a smooth self-dual $`(k + 1)`-form is closed
 exactly when it is coclosed, so it is harmonic exactly when it is closed. -/
 theorem mem_harmonicForms_iff_mextDeriv_eq_zero_of_mem_selfDualForms
     (o : Manifold.Orientation I M (Fin ((k + 1) + (k + 1)))) {γ : SmoothForm I M ℝ (k + 1)}
@@ -106,9 +111,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
   [T2Space M] [CompactSpace M] {k : ℕ}
 
-/-- **The Poisson equation for self-dual forms.** On a compact oriented Riemannian manifold of
-dimension `2 (k + 1)` without boundary, modelled on `ℝⁿ`, every smooth self-dual `(k + 1)`-form
-`γ` differs from the Hodge Laplacian `Δβ` of a smooth self-dual form `β` by a harmonic form. -/
+/-- *The Poisson equation for self-dual forms.* On a compact oriented Riemannian manifold of
+dimension $`2 (k + 1)` without boundary, modelled on $`\mathbb{R}^n`, every smooth self-dual
+$`(k + 1)`-form {lean}`γ` differs from the Hodge Laplacian $`\Delta\beta` of a smooth self-dual form
+$`\beta` by a harmonic form. -/
 theorem exists_mem_selfDualForms_sub_hodgeLaplacian_mem_harmonicForms
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin ((k + 1) + (k + 1))))
     {γ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} (hγ : γ ∈ SmoothForm.selfDualForms o) :
@@ -142,10 +148,10 @@ theorem exists_mem_selfDualForms_sub_hodgeLaplacian_mem_harmonicForms
     rw [hγ0, map_zero, sub_zero]
     exact zero_mem _
 
-/-- **The harmonic self-dual forms are finite-dimensional.** On a compact oriented Riemannian
-manifold of dimension `2 (k + 1)` without boundary, modelled on `ℝⁿ`, the smooth self-dual
-`(k + 1)`-forms that are harmonic form a finite-dimensional space, a subspace of the harmonic
-`(k + 1)`-forms. -/
+/-- *The harmonic self-dual forms are finite-dimensional.* On a compact oriented Riemannian manifold
+of dimension $`2 (k + 1)` without boundary, modelled on $`\mathbb{R}^n`, the smooth self-dual
+$`(k + 1)`-forms that are harmonic form a finite-dimensional space, a subspace of the harmonic
+$`(k + 1)`-forms. -/
 theorem finiteDimensional_comap_subtype_selfDualForms_harmonicForms
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin ((k + 1) + (k + 1)))) :
     FiniteDimensional ℝ ((harmonicForms o rfl).comap (SmoothForm.selfDualForms o).subtype) := by

@@ -9,28 +9,31 @@ public import TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
 public import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Topology.ContinuousMap.CompactConvergence.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the weak Whitney topology on a manifold
 
-Let `M` be a manifold, possibly with boundary or corners, modelled on a locally compact space over
-`ℝ` or `ℂ`, and let `F` be a Banach space. This file proves that the vector-valued `C^r` maps on
-`M`, for finite or smooth regularity `r`, form a complete space in the weak Whitney topology, for
-the uniform structure of this topological vector space
-(`ContMDiffMap.completeSpace_manifoldWeakWhitney`).
+Let $`M` be a manifold, possibly with boundary or corners, modelled on a locally compact space over
+$`\mathbb{R}` or $`\mathbb{C}`, and let $`F` be a Banach space. This file proves that the
+vector-valued $`C^r` maps on $`M`, for finite or smooth regularity $`r`, form a complete space in
+the weak Whitney topology, for the uniform structure of this topological vector space
+({forward}`ContMDiffMap.completeSpace_manifoldWeakWhitney`).
 
-The proof is local. In each chart, locally uniform limits of the coordinate derivatives of a net
-of maps form the Taylor series of a `C^r` function on the chart target
-(`HasFTaylorSeriesUpToOn.of_tendstoLocallyUniformlyOn_of_convex`). These coordinate limits agree
-on chart overlaps, since their values are the pointwise limits of the net, so they glue to a `C^r`
-map on `M` whose coordinate derivatives are the given limits
-(`ContMDiffMap.exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn`). A Cauchy net has
-such limits, because each coordinate derivative is a continuous additive map into a complete
+The proof is local. In each chart, locally uniform limits of the coordinate derivatives of a net of
+maps form the Taylor series of a $`C^r` function on the chart target
+({name}`HasFTaylorSeriesUpToOn.of_tendstoLocallyUniformlyOn_of_convex`). These coordinate limits
+agree on chart overlaps, since their values are the pointwise limits of the net, so they glue to a
+$`C^r` map on $`M` whose coordinate derivatives are the given limits
+({forward}`ContMDiffMap.exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn`). A Cauchy net
+has such limits, because each coordinate derivative is a continuous additive map into a complete
 space of continuous maps with the topology of compact convergence.
 
 On a compact manifold the topology is also normable
-(`ContMDiffMap.isNormableSpace_of_compactSpace`), so together these give the Banach spaces of
-`C^k` functions on compact manifolds.
+({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.FiniteAtlas")}`ContMDiffMap.isNormableSpace_of_compactSpace`),
+so together these give the Banach spaces of $`C^k` functions on compact manifolds.
 
 A chart target need not be open: at boundary and corner points it is relatively open in the
 range of the model, a closed half-space or orthant for the standard models. The range of a model
@@ -40,16 +43,16 @@ within-set derivatives. Analytic regularity is excluded.
 
 ## Main results
 
-* `ContMDiffMap.exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn`: locally uniform
-  limits of the coordinate derivatives of a net of `C^r` maps are the coordinate derivatives of a
-  `C^r` map.
-* `ContMDiffMap.completeSpace_manifoldWeakWhitney`: the weak Whitney space of vector-valued `C^r`
-  maps is complete.
+* {forward}`ContMDiffMap.exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn`: locally
+  uniform limits of the coordinate derivatives of a net of $`C^r` maps are the coordinate
+  derivatives of a $`C^r` map.
+* {forward}`ContMDiffMap.completeSpace_manifoldWeakWhitney`: the weak Whitney space of vector-valued
+  $`C^r` maps is complete.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1 and §4, for the weak topology and
-  the completeness of spaces of `C^r` maps.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1 and §4, for the weak topology and
+  the completeness of spaces of $`C^r` maps.
 -/
 
 public section
@@ -70,9 +73,9 @@ section Gluing
 variable {r : ℕ∞} [IsManifold I r M]
 
 omit [LocallyCompactSpace E] in
-/-- **Gluing coordinate limits.** If, in every chart, the coordinate derivatives of order at most
-`r` of a net of `C^r` maps converge locally uniformly on the chart target, then the limits are the
-coordinate derivatives of a single `C^r` map. -/
+/-- *Gluing coordinate limits.* If, in every chart, the coordinate derivatives of order at most
+{lean}`r` of a net of $`C^r` maps converge locally uniformly on the chart target, then the limits
+are the coordinate derivatives of a single $`C^r` map. -/
 theorem exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn
     {ι : Type*} {l : Filter ι} [l.NeBot] {f : ι → C^(r : ℕ∞ω)⟮I, M; 𝓘(𝕜, F), F⟯}
     {q : M → E → FormalMultilinearSeries 𝕜 E F}
@@ -127,10 +130,10 @@ theorem exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn
 
 end Gluing
 
-/-- **Completeness of the weak Whitney topology.** On a manifold, possibly with boundary or
-corners, modelled on a locally compact space over `ℝ` or `ℂ`, the vector-valued `C^n` maps with
-values in a Banach space, for finite or smooth regularity `n`, form a complete space for the
-uniform structure of the weak Whitney topological vector space. -/
+/-- *Completeness of the weak Whitney topology.* On a manifold, possibly with boundary or corners,
+modelled on a locally compact space over $`\mathbb{R}` or $`\mathbb{C}`, the vector-valued $`C^n`
+maps with values in a Banach space, for finite or smooth regularity {lean}`n`, form a complete space
+for the uniform structure of the weak Whitney topological vector space. -/
 theorem completeSpace_manifoldWeakWhitney [CompleteSpace F] {n : ℕ∞ω} [IsManifold I n M]
     [hn : ENat.LEInfty n] :
     @CompleteSpace C^n⟮I, M; 𝓘(𝕜, F), F⟯

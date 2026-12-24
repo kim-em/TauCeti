@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Meromorphic.Pullback
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.MeromorphicGerm
 
+set_option doc.verso true
+
 /-!
 # Holomorphic stalks inside meromorphic pullback
 
@@ -21,7 +23,7 @@ regularity predicate is introduced.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §1.
+* Otto Forster, _Lectures on Riemann Surfaces_, §1.
 -/
 
 public noncomputable section
@@ -47,7 +49,7 @@ theorem exists_toMeromorphicGerms_pullback {a b : ℂ} (g : ℂ → ℂ)
     hfs, Germ.coe_compTendsto]
 
 /-- The holomorphic-stalk embedding intertwines its native pullback with meromorphic
-pullback. Here the global analytic hypothesis is exactly that of `stalkPrecomp`. -/
+pullback. Here the global analytic hypothesis is exactly that of {name}`stalkPrecomp`. -/
 @[simp]
 theorem toMeromorphicGerms_stalkPrecomp (g : ℂ → ℂ) (hg : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω g)
     (a : ℂ) (ht : Tendsto g (𝓝[≠] a) (𝓝[≠] g a))

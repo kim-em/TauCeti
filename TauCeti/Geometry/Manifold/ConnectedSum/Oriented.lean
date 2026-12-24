@@ -10,57 +10,62 @@ public import TauCeti.Geometry.Manifold.ConnectedSum.Sphere.Basic
 public import TauCeti.Geometry.Manifold.ConnectedSum.Topology
 import TauCeti.Geometry.Manifold.ConnectedSum.Sphere.Reduction
 import TauCeti.Geometry.Manifold.Orientation.CoordinateBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented connected sum of connected oriented manifolds
 
-The connected sum `TauCeti.ConnectedSum e₁ e₂` takes its coordinate balls `e₁ : E → M` and
-`e₂ : E → N` as data. For connected, Hausdorff oriented manifolds `M` and `N` without
-boundary, modelled on a finite-dimensional real inner product space `E`, its diffeomorphism type
+The connected sum {name}`TauCeti.ConnectedSum` e₁ e₂ takes its coordinate balls $`e_1 : E \to M` and
+$`e_2 : E \to N` as data. For connected, Hausdorff oriented manifolds $`M` and $`N` without
+boundary, modelled on a finite-dimensional real inner product space $`E`, its diffeomorphism type
 depends on the balls only through their orientation behaviour at the centres
-(`TauCeti.ConnectedSum.nonempty_diffeomorph_of_isOrientationPreservingAt`). This file picks the
-balls, so that for such summands the oriented connected sum `M # N` becomes a manifold determined
-up to diffeomorphism by the two oriented summands alone.
+({name}`TauCeti.ConnectedSum.nonempty_diffeomorph_of_isOrientationPreservingAt`). This file picks
+the balls, so that for such summands the oriented connected sum $`M \# N` becomes a manifold
+determined up to diffeomorphism by the two oriented summands alone.
 
-* **Choosing the balls.** Every point of a smooth manifold without boundary modelled on a
-  nontrivial `E` is the centre of a coordinate ball which preserves any given orientations of `E`
-  and of the manifold at its centre
-  (`Manifold.Orientation.exists_isOpenEmbedding_isLocalDiffeomorph_isOrientationPreservingAt`).
-* **The oriented connected sum.** For orientations `oM` of `M` and `oN` of `N`,
-  `TauCeti.OrientedConnectedSum oM oN` is the connected sum along a chosen ball of `M` and a chosen
-  ball of `N` which, for some orientation of `E`, respectively preserve and reverse the
-  orientations at their centres. It is a smooth manifold, Hausdorff when `M` and `N` are, compact
-  when they are, and connected when they are and `E` has dimension at least two.
-* **It does not depend on the choice.** For connected, Hausdorff summands, the oriented
-  connected sum is diffeomorphic to the connected sum along any two balls which, for some
-  orientation of `E`, preserve and reverse the orientations at their centres
-  (`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_connectedSum`). When that orientation of `E`
-  is the opposite of the one the chosen balls use, both balls are first rotated by a reflection,
-  which does not change the connected sum
-  (`TauCeti.ConnectedSum.compLinearIsometryEquivDiffeomorph`). Consequently the oriented connected
-  sum is commutative (`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_comm`) and unchanged by
-  reversing both orientations (`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_neg`).
-* **The connected sum with a sphere is trivial.** If `N` is covered by a ball and a complementary
-  ball, as a round sphere is, then `M # N` is diffeomorphic to `M` for every orientation of `N`
-  (`TauCeti.IsComplementaryBall.nonempty_diffeomorph_orientedConnectedSum`). In particular
-  `M # Sⁿ ≃ M` (`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_sphere`).
+* *Choosing the balls.* Every point of a smooth manifold without boundary modelled on a nontrivial
+  $`E` is the centre of a coordinate ball which preserves any given orientations of $`E` and of the
+  manifold at its centre
+  ({name (full := TauCeti.Manifold.Orientation.exists_isOpenEmbedding_isLocalDiffeomorph_isOrientationPreservingAt)}`Manifold.Orientation.exists_isOpenEmbedding_isLocalDiffeomorph_isOrientationPreservingAt`).
+* *The oriented connected sum.* For orientations $`oM` of $`M` and $`oN` of $`N`,
+  {forward}`TauCeti.OrientedConnectedSum` oM oN is the connected sum along a chosen ball of $`M` and
+  a chosen ball of $`N` which, for some orientation of $`E`, respectively preserve and reverse the
+  orientations at their centres. It is a smooth manifold, Hausdorff when $`M` and $`N` are, compact
+  when they are, and connected when they are and $`E` has dimension at least two.
+* *It does not depend on the choice.* For connected, Hausdorff summands, the oriented connected sum
+  is diffeomorphic to the connected sum along any two balls which, for some orientation of $`E`,
+  preserve and reverse the orientations at their centres
+  ({forward}`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_connectedSum`). When that orientation
+  of $`E` is the opposite of the one the chosen balls use, both balls are first rotated by a
+  reflection, which does not change the connected sum
+  ({name}`TauCeti.ConnectedSum.compLinearIsometryEquivDiffeomorph`). Consequently the oriented
+  connected sum is commutative ({forward}`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_comm`)
+  and unchanged by reversing both orientations
+  ({forward}`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_neg`).
+* *The connected sum with a sphere is trivial.* If $`N` is covered by a ball and a complementary
+  ball, as a round sphere is, then $`M \# N` is diffeomorphic to $`M` for every orientation of $`N`
+  ({forward}`TauCeti.IsComplementaryBall.nonempty_diffeomorph_orientedConnectedSum`). In particular
+  $`M \# S^n \simeq M` ({forward}`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_sphere`).
 
 ## Main definitions
 
-* `TauCeti.OrientedConnectedSum oM oN`: the oriented connected sum of `M` and `N`.
-* `TauCeti.OrientedConnectedSum.diffeomorphConnectedSum oM oN`: its identification with the
+* {forward}`TauCeti.OrientedConnectedSum` oM oN: the oriented connected sum of $`M` and $`N`.
+* {forward}`TauCeti.OrientedConnectedSum.diffeomorphConnectedSum` oM oN: its identification with the
   connected sum along its two balls.
 
 ## Main results
 
-* `TauCeti.OrientedConnectedSum.nonempty_diffeomorph_connectedSum`: the oriented connected sum is
-  diffeomorphic to the connected sum along any two balls with the right orientation behaviour.
-* `TauCeti.OrientedConnectedSum.nonempty_diffeomorph_comm`: `M # N ≃ N # M`.
-* `TauCeti.OrientedConnectedSum.nonempty_diffeomorph_sphere`: `M # Sⁿ ≃ M`.
+* {forward}`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_connectedSum`: the oriented connected
+  sum is diffeomorphic to the connected sum along any two balls with the right orientation
+  behaviour.
+* {forward}`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_comm`: $`M \# N \simeq N \# M`.
+* {forward}`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_sphere`: $`M \# S^n \simeq M`.
 
 ## References
 
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1.
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1.
 -/
 
 public section
@@ -82,8 +87,8 @@ namespace OrientedConnectedSum
 variable [Nontrivial E] [Nonempty M] [Nonempty N]
   (oM : Manifold.Orientation 𝓘(ℝ, E) M ι) (oN : Manifold.Orientation 𝓘(ℝ, E) N ι)
 
-/-- A ball of `M` and a ball of `N` which, for some orientation of `E`, respectively preserve and
-reverse the orientations `oM` and `oN` everywhere. -/
+/-- A ball of {lean}`M` and a ball of {lean}`N` which, for some orientation of {lean}`E`,
+respectively preserve and reverse the orientations {lean}`oM` and {lean}`oN` everywhere. -/
 private theorem exists_balls : ∃ p : (E → M) × (E → N),
     IsOpenEmbedding p.1 ∧ IsOpenEmbedding p.2 ∧ IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ p.1 ∧
       IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ p.2 ∧
@@ -102,11 +107,13 @@ private theorem exists_balls : ∃ p : (E → M) × (E → N),
       (-oN) (Classical.arbitrary N)
   exact ⟨(e₁, e₂), h₁, h₂, d₁, d₂, oE, hf₁, fun v ↦ by simpa using hf₂ v⟩
 
-/-- The coordinate ball of `M` along which the oriented connected sum of `M` and `N` is formed. -/
+/-- The coordinate ball of {lean}`M` along which the oriented connected sum of {lean}`M` and
+{lean}`N` is formed. -/
 def ballLeft : E → M :=
   (exists_balls oM oN).choose.1
 
-/-- The coordinate ball of `N` along which the oriented connected sum of `M` and `N` is formed. -/
+/-- The coordinate ball of {lean}`N` along which the oriented connected sum of {lean}`M` and
+{lean}`N` is formed. -/
 def ballRight : E → N :=
   (exists_balls oM oN).choose.2
 
@@ -122,8 +129,8 @@ theorem isLocalDiffeomorph_ballLeft : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, 
 theorem isLocalDiffeomorph_ballRight : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (ballRight oM oN) :=
   (exists_balls oM oN).choose_spec.2.2.2.1
 
-/-- For some orientation of `E`, the ball of `M` preserves and the ball of `N` reverses the
-orientations everywhere. -/
+/-- For some orientation of {lean}`E`, the ball of {lean}`M` preserves and the ball of {lean}`N`
+reverses the orientations everywhere. -/
 theorem exists_isOrientationPreservingAt_ballLeft :
     ∃ oE : Manifold.Orientation 𝓘(ℝ, E) E ι,
       (∀ v, oE.IsOrientationPreservingAt oM (ballLeft oM oN) v) ∧
@@ -134,11 +141,11 @@ end OrientedConnectedSum
 
 variable [Nontrivial E] [Nonempty M] [Nonempty N] [T1Space M] [T1Space N]
 
-/-- The **oriented connected sum** `M # N` of the oriented manifolds `(M, oM)` and `(N, oN)`: the
-connected sum along a ball of `M` and a ball of `N` which, for some orientation of `E`, preserve
-and reverse the orientations at their centres. For connected, Hausdorff summands it
-does not depend on the balls, up to diffeomorphism
-(`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_connectedSum`). -/
+/-- The *oriented connected sum* $`M \# N` of the oriented manifolds {lean}`(M, oM)` and
+{lean}`(N, oN)`: the connected sum along a ball of {lean}`M` and a ball of {lean}`N` which, for some
+orientation of {lean}`E`, preserve and reverse the orientations at their centres. For connected,
+Hausdorff summands it does not depend on the balls, up to diffeomorphism
+({forward}`TauCeti.OrientedConnectedSum.nonempty_diffeomorph_connectedSum`). -/
 def OrientedConnectedSum (oM : Manifold.Orientation 𝓘(ℝ, E) M ι)
     (oN : Manifold.Orientation 𝓘(ℝ, E) N ι) : Type _ :=
   ConnectedSum (OrientedConnectedSum.ballLeft oM oN) (OrientedConnectedSum.ballRight oM oN)
@@ -165,9 +172,9 @@ instance : IsManifold 𝓘(ℝ, E) ∞ (OrientedConnectedSum oM oN) :=
   inferInstanceAs (IsManifold 𝓘(ℝ, E) ∞ (ConnectedSum (ballLeft oM oN) (ballRight oM oN)))
 
 /-- The oriented connected sum is, by definition, the connected sum along its two balls
-`OrientedConnectedSum.ballLeft oM oN` and `OrientedConnectedSum.ballRight oM oN`; this
-diffeomorphism is the identity map. It transports the API of `TauCeti.ConnectedSum`, such as the
-inclusions of the punctured summands, to the oriented connected sum. -/
+{lean}`OrientedConnectedSum.ballLeft oM oN` and {lean}`OrientedConnectedSum.ballRight oM oN`; this
+diffeomorphism is the identity map. It transports the API of {name}`TauCeti.ConnectedSum`, such as
+the inclusions of the punctured summands, to the oriented connected sum. -/
 def diffeomorphConnectedSum :
     letI := ConnectedSum.chartedSpace (H := E) (isOpenEmbedding_ballLeft oM oN)
       (isOpenEmbedding_ballRight oM oN)
@@ -198,12 +205,12 @@ section Independence
 variable [T2Space M] [PreconnectedSpace M]
   [T2Space N] [PreconnectedSpace N]
 
-/-- **The oriented connected sum does not depend on its balls.** Let `M` and `N` be connected,
-Hausdorff smooth manifolds without boundary, oriented by `oM` and `oN`. Let
-`e₁ : E → M` and `e₂ : E → N` be balls, open embeddings and smooth local diffeomorphisms, which for
-some orientation `oE` of `E` respectively preserve and reverse the orientations at `0`. Then the
-oriented connected sum of `M` and `N` is diffeomorphic to the connected sum along `e₁` and
-`e₂`. -/
+/-- *The oriented connected sum does not depend on its balls.* Let {lean}`M` and {lean}`N` be
+connected, Hausdorff smooth manifolds without boundary, oriented by {lean}`oM` and {lean}`oN`. Let
+$`e_1 : E \to M` and $`e_2 : E \to N` be balls, open embeddings and smooth local diffeomorphisms,
+which for some orientation {lean}`oE` of {lean}`E` respectively preserve and reverse the
+orientations at $`0`. Then the oriented connected sum of {lean}`M` and {lean}`N` is diffeomorphic to
+the connected sum along {lean}`e₁` and {lean}`e₂`. -/
 theorem nonempty_diffeomorph_connectedSum {e₁ : E → M} {e₂ : E → N} (h₁ : IsOpenEmbedding e₁)
     (h₂ : IsOpenEmbedding e₂) (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ e₁)
     (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ e₂) (oE : Manifold.Orientation 𝓘(ℝ, E) E ι)
@@ -217,7 +224,7 @@ theorem nonempty_diffeomorph_connectedSum {e₁ : E → M} {e₂ : E → N} (h�
     (isLocalDiffeomorph_ballLeft oM oN) (isLocalDiffeomorph_ballRight oM oN) d₁ d₂
     oE₀ oE oM oN (hl 0) (hr 0) hf₁ hf₂
 
-/-- **The oriented connected sum is commutative**: `M # N` is diffeomorphic to `N # M`. -/
+/-- *The oriented connected sum is commutative*: $`M \# N` is diffeomorphic to $`N \# M`. -/
 theorem nonempty_diffeomorph_comm :
     Nonempty (OrientedConnectedSum oM oN ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ OrientedConnectedSum oN oM) := by
   obtain ⟨oE, hl, hr⟩ := exists_isOrientationPreservingAt_ballLeft oM oN
@@ -252,9 +259,10 @@ variable [T2Space M]
   [T2Space N] [PreconnectedSpace N]
   (oM : Manifold.Orientation 𝓘(ℝ, E) M ι) (oN : Manifold.Orientation 𝓘(ℝ, E) N ι)
 
-/-- **The connected sum with a sphere is trivial.** If `N` is covered by a ball `s` and a
-complementary ball `s'`, both smooth local diffeomorphisms, as a round sphere is, then the oriented
-connected sum `M # N` is diffeomorphic to `M`, for all orientations of `M` and `N`. -/
+/-- *The connected sum with a sphere is trivial.* If {lean}`N` is covered by a ball {lean}`s` and a
+complementary ball {lean}`s'`, both smooth local diffeomorphisms, as a round sphere is, then the
+oriented connected sum $`M \# N` is diffeomorphic to {lean}`M`, for all orientations of {lean}`M`
+and {lean}`N`. -/
 theorem nonempty_diffeomorph_orientedConnectedSum {s s' : E → N} (h : IsComplementaryBall s s')
     (hs : IsOpenEmbedding s) (ds : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ s)
     (ds' : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ s') :
@@ -274,10 +282,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {n : ℕ} 
   {X : Type*} [TopologicalSpace X] [T2Space X]
   [Nonempty X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X] [IsManifold (𝓡 n) ∞ X]
 
-/-- **`X # Sⁿ ≃ X`**: the oriented connected sum of a nonempty, Hausdorff smooth
-`n`-manifold `X`, for `n ≥ 1`, with the unit sphere `Sⁿ`, is diffeomorphic to `X`, for all
-orientations of `X` and of the sphere. The sphere is nonempty because `F` has dimension `n + 1`,
-so no separate nonemptiness hypothesis is needed for the sphere. -/
+/-- *$`X \# S^n \simeq X`*: the oriented connected sum of a nonempty, Hausdorff smooth
+{lean}`n`-manifold {lean}`X`, for $`n \ge 1`, with the unit sphere $`S^n`, is diffeomorphic to
+{lean}`X`, for all orientations of {lean}`X` and of the sphere. The sphere is nonempty because
+{lean}`F` has dimension $`n + 1`, so no separate nonemptiness hypothesis is needed for the sphere.
+-/
 theorem nonempty_diffeomorph_sphere (oX : Manifold.Orientation (𝓡 n) X ι)
     (oS : Manifold.Orientation (𝓡 n) (sphere (0 : F) 1) ι) :
     -- The sphere is nonempty since `F` has positive dimension.

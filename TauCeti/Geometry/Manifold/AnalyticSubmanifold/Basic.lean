@@ -109,7 +109,7 @@ theorem IsAnalyticChart.contMDiffOn_symm {S : Set (Fin n → 𝕜)} {k : WithTop
 /-- A subset {lean}`s` of a charted space {lean}`M` is a {lean}`d`-dimensional _analytic
 submanifold_ with respect to {lean}`I : ModelWithCorners 𝕜 E H` and {lean}`e : E ≃L[𝕜] Fin n → 𝕜` if
 {lean}`s` is nonempty and, around every $`x \in s`, the image of
-{forward_lean}`s ∩ (extChartAt I x).source` under
+$`s \cap \operatorname{extChartAt}(I, x).\mathrm{source}` under
 $`e \circ \operatorname{extChartAt}(I, x)` is a {lean}`d`-dimensional analytic submanifold of
 {lean}`Fin n → 𝕜`. -/
 def IsMAnalyticSubmanifold (I : ModelWithCorners 𝕜 E H) (e : E ≃L[𝕜] Fin n → 𝕜)
@@ -421,9 +421,10 @@ theorem isMAnalyticSubmanifold_iff_exists_mem_maximalAtlas {e : E ≃L[𝕜] Fin
 /-- *Local open-neighborhood characterization in preferred charts.* On a boundaryless $`C^{\omega}`
 manifold, {lean}`s` is a {lean}`d`-dimensional analytic submanifold if and only if it is nonempty
 and around each $`x \in s` there is an open neighborhood
-{forward_lean}`U ⊆ e '' (extChartAt I x).target` of $`e(\operatorname{extChartAt}(I, x, x))` whose
-intersection with {forward_lean}`(e ∘ extChartAt I x) '' (s ∩ (extChartAt I x).source)` is a
-{lean}`d`-dimensional analytic submanifold. -/
+$`U \subseteq e(\operatorname{extChartAt}(I, x).\mathrm{target})` of
+$`e(\operatorname{extChartAt}(I, x, x))` whose intersection with
+$`(e \circ \operatorname{extChartAt}(I, x))(s \cap \operatorname{extChartAt}(I, x).\mathrm{source})`
+is a {lean}`d`-dimensional analytic submanifold. -/
 theorem isMAnalyticSubmanifold_iff_exists_isOpen_extChartAt {e : E ≃L[𝕜] Fin n → 𝕜} :
     IsMAnalyticSubmanifold I e d s ↔
       s.Nonempty ∧ ∀ x ∈ s, ∃ U : Set (Fin n → 𝕜), IsOpen U ∧ e (extChartAt I x x) ∈ U ∧

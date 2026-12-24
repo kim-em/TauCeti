@@ -7,41 +7,48 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.TopPower
 public import TauCeti.Geometry.Manifold.Complex.HessianEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex Monge–Ampère equation as a complex Hessian equation
 
-Let `X` be a complex manifold of complex dimension `n = finrank ℂ E` with a Hermitian metric `κ`,
-let `χ` be a real two-form of type (1,1) and `φ` a `C²` function, and write
-`χ_φ = χ + i ∂∂bar φ` for the real two-form `χ + TauCeti.ddbarForm E φ`. The Monge–Ampère pair is
-`f(μ) = (∏ᵢ μᵢ)^{1/n}` on the positive orthant `Γ_n = {μ | ∀ i, 0 < μ i}`
-(`TauCeti.isAdmissiblePair_prod_rpow`). This file identifies the complex Hessian equation
-`f(λ_κ[χ_φ]) = c·e^F` for this pair with the complex Monge–Ampère equation
-`χ_φ^n = c^n e^{nF} κ^n`.
+Let $`X` be a complex manifold of complex dimension $`n = \operatorname{finrank}(\mathbb{C}, E)`
+with a Hermitian metric $`\kappa`, let $`\chi` be a real two-form of type (1,1) and $`\varphi` a
+$`C^2` function, and write $`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)`
+for the real two-form $`\chi + \operatorname{ddbarForm}(E, \varphi)`. The Monge–Ampère pair is
+$`f(\mu) = (\prod_i \mu_i)^{1/n}` on the positive orthant
+$`\Gamma_n = \{\mu \mid \forall i,\ 0 < \mu_i\}` ({name}`TauCeti.isAdmissiblePair_prod_rpow`). This
+file identifies the complex Hessian equation $`f(\lambda_{\kappa}[\chi_{\varphi}]) = c\cdot e^F` for
+this pair with the complex Monge–Ampère equation $`\chi_{\varphi}^n = c^n e^{nF} \kappa^n`.
 
-* `φ` is `(χ, Γ_n)`-admissible exactly when it is `C²` and `χ_φ > 0`, that is,
-  `χ_φ(v, J v) > 0` for every nonzero tangent vector `v`
-  (`TauCeti.isAdmissiblePotential_setOf_forall_pos_iff`).
-* At every point, `χ_φ^n = (∏ᵢ λᵢ[χ_φ])·κ^n`
-  (`TauCeti.SmoothTwoForm.Compatible.wedgePow_add_ddbarForm_eq_prod_smul`, in
-  `TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.TopPower`). So where the product
-  of the eigenvalues is nonnegative, `(∏ᵢ λᵢ[χ_φ])^{1/n} = y` for `y ≥ 0` exactly when
-  `χ_φ^n = yⁿ·κ^n` (`TauCeti.SmoothTwoForm.Compatible.prod_rpow_relEigenvalueFunction_eq_iff`).
+* $`\varphi` is $`(\chi, \Gamma_n)`-admissible exactly when it is $`C^2` and $`\chi_{\varphi} > 0`,
+  that is, $`\chi_{\varphi}(v, J v) > 0` for every nonzero tangent vector $`v`
+  ({forward}`TauCeti.isAdmissiblePotential_setOf_forall_pos_iff`).
+* At every point, $`\chi_{\varphi}^n = (\prod_i \lambda_i[\chi_{\varphi}])\cdot\kappa^n`
+  ({name}`TauCeti.SmoothTwoForm.Compatible.wedgePow_add_ddbarForm_eq_prod_smul`, in
+  {module}`TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.TopPower`). So where the product of
+  the eigenvalues is nonnegative, $`(\prod_i \lambda_i[\chi_{\varphi}])^{1/n} = y` for $`y \ge 0`
+  exactly when $`\chi_{\varphi}^n = y^n\cdot\kappa^n`
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.prod_rpow_relEigenvalueFunction_eq_iff`).
 * Consequently the normalized solutions for the Monge–Ampère pair are exactly the normalized
-  `C²` potentials with `χ_φ > 0` and `χ_φ^n = c^n e^{nF} κ^n`
-  (`TauCeti.isNormalizedSolution_prod_rpow_iff`).
+  $`C^2` potentials with $`\chi_{\varphi} > 0` and $`\chi_{\varphi}^n = c^n e^{nF} \kappa^n`
+  ({forward}`TauCeti.isNormalizedSolution_prod_rpow_iff`).
 
-These statements need `n ≥ 1`: in dimension `0` both `f` and every top power are constant `1`,
-so the equation `1 = c·e^F` is not a condition on top powers.
+These statements need $`n \ge 1`: in dimension $`0` both $`f` and every top power are constant $`1`,
+so the equation $`1 = c\cdot e^F` is not a condition on top powers.
 
 ## References
 
-* V. Tosatti and B. Weinkove, *The complex Monge–Ampère equation on compact Hermitian manifolds*,
-  J. Amer. Math. Soc. 23 (2010), [arXiv:0910.1390](https://arxiv.org/abs/0910.1390). The
-  introduction writes the equation as `(ω + i ∂∂bar φ)^n = e^F ω^n` with `ω + i ∂∂bar φ > 0`.
-* B. Guo, D. H. Phong, and F. Tong, *On L∞ estimates for complex Monge–Ampère equations*,
+* V. Tosatti and B. Weinkove, _The complex Monge–Ampère equation on compact Hermitian manifolds_, J.
+  Amer. Math. Soc. 23 (2010), [arXiv:0910.1390](https://arxiv.org/abs/0910.1390). The introduction
+  writes the equation as
+  $`(\omega + i \partial\partial\operatorname{bar}(\varphi))^n = e^F \omega^n` with
+  $`\omega + i \partial\partial\operatorname{bar}(\varphi) > 0`.
+* B. Guo, D. H. Phong, and F. Tong, _On L∞ estimates for complex Monge–Ampère equations_,
   Ann. of Math. 198 (2023), [arXiv:2106.02224v1](https://arxiv.org/abs/2106.02224v1), where the
-  Monge–Ampère equation is the case `f = σ_n^{1/n}` of equation (1.1).
+  Monge–Ampère equation is the case $`f = \sigma_n^{1/n}` of equation (1.1).
 -/
 
 public section
@@ -59,9 +66,11 @@ namespace SmoothTwoForm
 
 variable {x : X}
 
-/-- **The Monge–Ampère equation at a point.** On a Hermitian manifold of positive dimension `n`,
-where `χ` has type (1,1), `φ` is `C²` and the eigenvalues `λ[χ_φ]` of `χ_φ = χ + i ∂∂bar φ` have
-nonnegative product, `(∏ᵢ λᵢ[χ_φ])^{1/n} = y` for `y ≥ 0` exactly when `χ_φ^n = yⁿ·κ^n`. -/
+/-- *The Monge–Ampère equation at a point.* On a Hermitian manifold of positive dimension $`n`,
+where {lean}`χ` has type (1,1), {lean}`φ` is $`C^2` and the eigenvalues $`\lambda[\chi_{\varphi}]`
+of $`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)` have nonnegative
+product, $`(\prod_i \lambda_i[\chi_{\varphi}])^{1/n} = y` for $`y \ge 0` exactly when
+$`\chi_{\varphi}^n = y^n\cdot\kappa^n`. -/
 theorem Compatible.prod_rpow_relEigenvalueFunction_eq_iff
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ u v : E, χ x ![I • u, I • v] = χ x ![u, v])
@@ -77,9 +86,10 @@ theorem Compatible.prod_rpow_relEigenvalueFunction_eq_iff
 
 end SmoothTwoForm
 
-/-- **Admissibility for the Monge–Ampère cone.** On a Hermitian manifold, for a background `χ` of
-type (1,1), a potential `φ` is `(χ, Γ_n)`-admissible exactly when it is `C²` and
-`χ_φ = χ + i ∂∂bar φ` is positive: `χ_φ(v, J v) > 0` for every nonzero tangent vector `v`. -/
+/-- *Admissibility for the Monge–Ampère cone.* On a Hermitian manifold, for a background {lean}`χ`
+of type (1,1), a potential {lean}`φ` is $`(\chi, \Gamma_n)`-admissible exactly when it is $`C^2` and
+$`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)` is positive:
+$`\chi_{\varphi}(v, J v) > 0` for every nonzero tangent vector $`v`. -/
 theorem isAdmissiblePotential_setOf_forall_pos_iff
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ (x : X) (u v : E), χ x ![I • u, I • v] = χ x ![u, v]) :
@@ -95,11 +105,12 @@ theorem isAdmissiblePotential_setOf_forall_pos_iff
   refine ⟨fun h ↦ ⟨h.contMDiff, fun x ↦ (key x h.contMDiff.contMDiffAt).1 (h.mem_cone x)⟩,
     fun h ↦ ⟨h.1, fun x ↦ (key x h.1.contMDiffAt).2 (h.2 x)⟩⟩
 
-/-- **Normalized solutions of the complex Monge–Ampère equation.** On a Hermitian manifold of
-positive dimension `n`, for a background `χ` of type (1,1), `(c, φ)` is a normalized solution for
-the Monge–Ampère pair `((∏ᵢ μᵢ)^{1/n}, Γ_n)` exactly when `c > 0`, `F` is continuous, `φ` is `C²`
-with `χ_φ = χ + i ∂∂bar φ > 0`, `χ_φ^n = c^n e^{nF} κ^n` at every point, and `φ ≤ 0` with a
-zero. -/
+/-- *Normalized solutions of the complex Monge–Ampère equation.* On a Hermitian manifold of positive
+dimension $`n`, for a background {lean}`χ` of type (1,1), $`(c, \varphi)` is a normalized solution
+for the Monge–Ampère pair $`((\prod_i \mu_i)^{1/n}, \Gamma_n)` exactly when $`c > 0`, {lean}`F` is
+continuous, {lean}`φ` is $`C^2` with
+$`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi) > 0`,
+$`\chi_{\varphi}^n = c^n e^{nF} \kappa^n` at every point, and $`\varphi \le 0` with a zero. -/
 theorem isNormalizedSolution_prod_rpow_iff
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hχ : ∀ (x : X) (u v : E), χ x ![I • u, I • v] = χ x ![u, v]) (hn : finrank ℂ E ≠ 0) :

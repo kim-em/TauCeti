@@ -10,18 +10,24 @@ import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of Hölder continuous maps between manifolds
 
-For `k = 0` the chart Hölder class `C^{0,α}` of `TauCeti.ContMDiffHolderAt` is local Hölder
-continuity in the preferred charts. If `f` is `C^{0,β}` at `x` and `g` is `C^{0,γ}` at `f x`, then
-`g ∘ f` is `C^{0,γβ}` at `x` (`TauCeti.ContMDiffHolderAt.comp_of_order_zero`): in the charts at
-`x`, `f x` and `g (f x)`, the representative of `g ∘ f` is the composite of the representatives of
-`g` and `f` near `x`, and Hölder bounds compose with the product of the exponents. If one of the
-two maps is `C^1`, it is `C^{0,1}`, and the composite has the exponent of the other
-(`TauCeti.ContMDiffHolderAt.comp_of_order_zero_of_contMDiffAt_left`, `…_right`). Each statement
-also has a form on sets (`ContMDiffHolderOn`) and a global form (`ContMDiffHolder`).
+For $`k = 0` the chart Hölder class $`C^{0,\alpha}` of {name}`TauCeti.ContMDiffHolderAt` is local
+Hölder continuity in the preferred charts. If $`f` is $`C^{0,\beta}` at $`x` and $`g` is
+$`C^{0,\gamma}` at $`f(x)`, then $`g \circ f` is $`C^{0,\gamma\beta}` at $`x`
+({forward}`TauCeti.ContMDiffHolderAt.comp_of_order_zero`): in the charts at $`x`, $`f(x)` and
+$`g(f(x))`, the representative of $`g \circ f` is the composite of the representatives of $`g` and
+$`f` near $`x`, and Hölder bounds compose with the product of the exponents. If one of the two maps
+is $`C^1`, it is $`C^{0,1}`, and the composite has the exponent of the other
+({forward}`TauCeti.ContMDiffHolderAt.comp_of_order_zero_of_contMDiffAt_left`,
+{forward}`TauCeti.ContMDiffHolderAt.comp_of_order_zero_of_contMDiffAt_right`). Each statement also
+has a form on sets ({name}`TauCeti.ContMDiffHolderOn`) and a global form
+({name}`TauCeti.ContMDiffHolder`).
 -/
 
 public section
@@ -39,8 +45,9 @@ variable {E E' E'' H H' H'' M N P : Type*} [NormedAddCommGroup E] [NormedSpace �
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
   {β γ : ℝ≥0} {f : M → N} {g : N → P} {x : M} {s : Set M} {t : Set N}
 
-/-- **Composition of Hölder continuous maps.** If `f` is `C^{0,β}` at `x` and `g` is `C^{0,γ}`
-at `f x`, then `g ∘ f` is `C^{0,γβ}` at `x`. -/
+/-- *Composition of Hölder continuous maps.* If {lean}`f` is $`C^{0,\beta}` at {lean}`x` and
+{lean}`g` is $`C^{0,\gamma}` at {lean}`f x`, then $`g \circ f` is $`C^{0,\gamma\beta}` at {lean}`x`.
+-/
 theorem ContMDiffHolderAt.comp_of_order_zero (hg : ContMDiffHolderAt J K 0 γ g (f x))
     (hf : ContMDiffHolderAt I J 0 β f x) : ContMDiffHolderAt I K 0 (γ * β) (g ∘ f) x := by
   obtain ⟨hgc, R, hR, Cg, hgdom, hgd, hgH⟩ := contMDiffHolderAt_iff.1 hg
@@ -86,35 +93,37 @@ theorem ContMDiffHolderAt.comp_of_order_zero (hg : ContMDiffHolderAt J K 0 γ g 
   · rw [holderOnWith_iteratedFDerivWithin_zero_iff]
     exact (hgH.comp (hfH.mono hUS) hmaps).congr heq.symm
 
-/-- **Composition of Hölder continuous maps on sets.** -/
+/-- *Composition of Hölder continuous maps on sets.* -/
 theorem ContMDiffHolderOn.comp_of_order_zero (hg : ContMDiffHolderOn J K 0 γ g t)
     (hf : ContMDiffHolderOn I J 0 β f s) (hst : MapsTo f s t) :
     ContMDiffHolderOn I K 0 (γ * β) (g ∘ f) s :=
   contMDiffHolderOn_iff.2 fun x hx ↦
     (contMDiffHolderOn_iff.1 hg (f x) (hst hx)).comp_of_order_zero (contMDiffHolderOn_iff.1 hf x hx)
 
-/-- **Composition of Hölder continuous maps.** If `f` is `C^{0,β}` and `g` is `C^{0,γ}`, then
-`g ∘ f` is `C^{0,γβ}`. -/
+/-- *Composition of Hölder continuous maps.* If {lean}`f` is $`C^{0,\beta}` and {lean}`g` is
+$`C^{0,\gamma}`, then $`g \circ f` is $`C^{0,\gamma\beta}`. -/
 theorem ContMDiffHolder.comp_of_order_zero (hg : ContMDiffHolder J K 0 γ g)
     (hf : ContMDiffHolder I J 0 β f) : ContMDiffHolder I K 0 (γ * β) (g ∘ f) :=
   contMDiffHolder_iff.2 fun x ↦
     (contMDiffHolder_iff.1 hg (f x)).comp_of_order_zero (contMDiffHolder_iff.1 hf x)
 
-/-- If `g` is `C^1` at `f x` and `f` is `C^{0,β}` at `x`, then `g ∘ f` is `C^{0,β}` at `x`. -/
+/-- If {lean}`g` is $`C^1` at {lean}`f x` and {lean}`f` is $`C^{0,\beta}` at {lean}`x`, then
+$`g \circ f` is $`C^{0,\beta}` at {lean}`x`. -/
 theorem ContMDiffHolderAt.comp_of_order_zero_of_contMDiffAt_left (hg : ContMDiffAt J K 1 g (f x))
     (hf : ContMDiffHolderAt I J 0 β f x) : ContMDiffHolderAt I K 0 β (g ∘ f) x := by
   simpa using
     (ContMDiffAt.contMDiffHolderAt_one (k := 0) (by simpa using hg)).comp_of_order_zero hf
 
-/-- If `g` is `C^{0,γ}` at `f x` and `f` is `C^1` at `x`, then `g ∘ f` is `C^{0,γ}` at `x`. -/
+/-- If {lean}`g` is $`C^{0,\gamma}` at {lean}`f x` and {lean}`f` is $`C^1` at {lean}`x`, then
+$`g \circ f` is $`C^{0,\gamma}` at {lean}`x`. -/
 theorem ContMDiffHolderAt.comp_of_order_zero_of_contMDiffAt_right
     (hg : ContMDiffHolderAt J K 0 γ g (f x)) (hf : ContMDiffAt I J 1 f x) :
     ContMDiffHolderAt I K 0 γ (g ∘ f) x := by
   simpa using hg.comp_of_order_zero
     (ContMDiffAt.contMDiffHolderAt_one (k := 0) (by simpa using hf))
 
-/-- If `g` is `C^1` on an open set `t` and `f` is `C^{0,β}` on `s` with `MapsTo f s t`, then
-`g ∘ f` is `C^{0,β}` on `s`. -/
+/-- If {lean}`g` is $`C^1` on an open set {lean}`t` and {lean}`f` is $`C^{0,\beta}` on {lean}`s`
+with {lean}`MapsTo f s t`, then $`g \circ f` is $`C^{0,\beta}` on {lean}`s`. -/
 theorem ContMDiffHolderOn.comp_of_order_zero_of_contMDiffOn_left (hg : ContMDiffOn J K 1 g t)
     (ht : IsOpen t) (hf : ContMDiffHolderOn I J 0 β f s) (hst : MapsTo f s t) :
     ContMDiffHolderOn I K 0 β (g ∘ f) s :=
@@ -122,8 +131,8 @@ theorem ContMDiffHolderOn.comp_of_order_zero_of_contMDiffOn_left (hg : ContMDiff
     (contMDiffHolderOn_iff.1 hf x hx).comp_of_order_zero_of_contMDiffAt_left
       (hg.contMDiffAt (ht.mem_nhds (hst hx)))
 
-/-- If `g` is `C^{0,γ}` on `t` and `f` is `C^1` on an open set `s` with `MapsTo f s t`, then
-`g ∘ f` is `C^{0,γ}` on `s`. -/
+/-- If {lean}`g` is $`C^{0,\gamma}` on {lean}`t` and {lean}`f` is $`C^1` on an open set {lean}`s`
+with {lean}`MapsTo f s t`, then $`g \circ f` is $`C^{0,\gamma}` on {lean}`s`. -/
 theorem ContMDiffHolderOn.comp_of_order_zero_of_contMDiffOn_right
     (hg : ContMDiffHolderOn J K 0 γ g t) (hf : ContMDiffOn I J 1 f s) (hs : IsOpen s)
     (hst : MapsTo f s t) : ContMDiffHolderOn I K 0 γ (g ∘ f) s :=
@@ -131,13 +140,14 @@ theorem ContMDiffHolderOn.comp_of_order_zero_of_contMDiffOn_right
     (contMDiffHolderOn_iff.1 hg (f x) (hst hx)).comp_of_order_zero_of_contMDiffAt_right
       (hf.contMDiffAt (hs.mem_nhds hx))
 
-/-- If `g` is `C^1` and `f` is `C^{0,β}`, then `g ∘ f` is `C^{0,β}`. -/
+/-- If {lean}`g` is $`C^1` and {lean}`f` is $`C^{0,\beta}`, then $`g \circ f` is $`C^{0,\beta}`. -/
 theorem ContMDiffHolder.comp_of_order_zero_of_contMDiff_left (hg : ContMDiff J K 1 g)
     (hf : ContMDiffHolder I J 0 β f) : ContMDiffHolder I K 0 β (g ∘ f) :=
   contMDiffHolder_iff.2 fun x ↦
     (contMDiffHolder_iff.1 hf x).comp_of_order_zero_of_contMDiffAt_left (hg (f x))
 
-/-- If `g` is `C^{0,γ}` and `f` is `C^1`, then `g ∘ f` is `C^{0,γ}`. -/
+/-- If {lean}`g` is $`C^{0,\gamma}` and {lean}`f` is $`C^1`, then $`g \circ f` is $`C^{0,\gamma}`.
+-/
 theorem ContMDiffHolder.comp_of_order_zero_of_contMDiff_right (hg : ContMDiffHolder J K 0 γ g)
     (hf : ContMDiff I J 1 f) : ContMDiffHolder I K 0 γ (g ∘ f) :=
   contMDiffHolder_iff.2 fun x ↦

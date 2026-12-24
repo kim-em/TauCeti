@@ -8,25 +8,33 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import TauCeti.Geometry.Manifold.Instances.Sigma
 public import TauCeti.Topology.ContinuousMap.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps on disjoint unions of manifolds
 
-The disjoint union `Σ i, M i` of manifolds on a common model is charted by lifting the charts of
-each component along the open embedding `Sigma.mk i` (`ChartedSpace.sigma`). Read in these charts,
-a map out of the disjoint union is, near a point of the component `M i`, the same as its restriction
-to `M i`. Smoothness of maps out of and into a disjoint union is therefore checked componentwise.
-This is the indexed form of Mathlib's lemmas for the binary disjoint union `M ⊕ M'`
-(`ContMDiff.inl`, `ContMDiff.sumElim`, `ContMDiff.sumMap`).
+The disjoint union $`\Sigma i, M i` of manifolds on a common model is charted by lifting the charts
+of each component along the open embedding {forward_lean}`Sigma.mk i` ({name}`ChartedSpace.sigma`).
+Read in these charts, a map out of the disjoint union is, near a point of the component $`M(i)`, the
+same as its restriction to $`M(i)`. Smoothness of maps out of and into a disjoint union is therefore
+checked componentwise. This is the indexed form of Mathlib's lemmas for the binary disjoint union
+$`M \oplus M'`
+({name (scope := "Mathlib.Geometry.Manifold.ContMDiff.Constructions")}`ContMDiff.inl`,
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiff.Constructions")}`ContMDiff.sumElim`,
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiff.Constructions")}`ContMDiff.sumMap`).
 
 ## Main results
 
-* `contMDiff_sigmaMk`: the inclusion of a component is `C^n`.
-* `contMDiff_sigmaRetraction`: the retraction onto a component, constant on all other
-  components, is `C^n`.
-* `contMDiffAt_sigma_iff`, `contMDiff_sigma_iff`: a map out of a disjoint union is `C^n` exactly
-  when its restriction to each component is.
-* `ContMDiff.sigmaMap`: a family of `C^n` maps between components induces a `C^n` map of
+* {forward (full := TauCeti.contMDiff_sigmaMk)}`contMDiff_sigmaMk`: the inclusion of a component is
+  $`C^n`.
+* {forward (full := TauCeti.contMDiff_sigmaRetraction)}`contMDiff_sigmaRetraction`: the retraction
+  onto a component, constant on all other components, is $`C^n`.
+* {forward (full := TauCeti.contMDiffAt_sigma_iff)}`contMDiffAt_sigma_iff`,
+  {forward (full := TauCeti.contMDiff_sigma_iff)}`contMDiff_sigma_iff`: a map out of a disjoint
+  union is $`C^n` exactly when its restriction to each component is.
+* {forward}`ContMDiff.sigmaMap`: a family of $`C^n` maps between components induces a $`C^n` map of
   disjoint unions.
 -/
 
@@ -45,37 +53,37 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace TauCeti
 
-/-- The extended chart of a disjoint union at `⟨i, x⟩` agrees on the copy of `M i` with the
-extended chart of `M i` at `x`. -/
+/-- The extended chart of a disjoint union at $`\langle i, x\rangle` agrees on the copy of
+{lean}`M i` with the extended chart of {lean}`M i` at {lean}`x`. -/
 @[mfld_simps]
 theorem extChartAt_sigmaMk_apply {i : ι} {x y : M i} :
     extChartAt I (⟨i, x⟩ : Σ i, M i) ⟨i, y⟩ = extChartAt I x y := by
   simp only [extChartAt, OpenPartialHomeomorph.extend_coe, Function.comp_apply,
     ChartedSpace.sigma_chartAt_mk_apply]
 
-/-- The inverse of the extended chart of a disjoint union at `⟨i, x⟩` is the inverse of the
-extended chart of `M i` at `x`, followed by the inclusion of `M i`. -/
+/-- The inverse of the extended chart of a disjoint union at $`\langle i, x\rangle` is the inverse
+of the extended chart of {lean}`M i` at {lean}`x`, followed by the inclusion of {lean}`M i`. -/
 theorem extChartAt_sigmaMk_symm {i : ι} {x : M i} :
     ⇑(extChartAt I (⟨i, x⟩ : Σ i, M i)).symm = Sigma.mk i ∘ (extChartAt I x).symm := by
   have : Nonempty H := nonempty_of_chartedSpace x
   simp only [extChartAt, OpenPartialHomeomorph.extend_coe_symm, ChartedSpace.sigma_chartAt,
     OpenPartialHomeomorph.liftOpenEmbedding_symm, Function.comp_assoc]
 
-/-- **Restriction to a component.** A map out of a disjoint union is `C^n` at a point of the
-component `M i` exactly when its restriction to `M i` is `C^n` there. -/
+/-- *Restriction to a component.* A map out of a disjoint union is $`C^n` at a point of the
+component {lean}`M i` exactly when its restriction to {lean}`M i` is $`C^n` there. -/
 theorem contMDiffAt_sigma_iff {f : (Σ i, M i) → N} {i : ι} {x : M i} :
     ContMDiffAt I J n f ⟨i, x⟩ ↔ ContMDiffAt I J n (f ∘ Sigma.mk i) x := by
   rw [contMDiffAt_iff, contMDiffAt_iff, IsOpenEmbedding.sigmaMk.continuousAt_iff,
     extChartAt_sigmaMk_symm, extChartAt_sigmaMk_apply]
   rfl
 
-/-- A map out of a disjoint union is `C^n` exactly when its restriction to each component is. -/
+/-- A map out of a disjoint union is $`C^n` exactly when its restriction to each component is. -/
 theorem contMDiff_sigma_iff {f : (Σ i, M i) → N} :
     ContMDiff I J n f ↔ ∀ i, ContMDiff I J n (f ∘ Sigma.mk i) :=
   ⟨fun h i x ↦ contMDiffAt_sigma_iff.mp (h ⟨i, x⟩),
     fun h ⟨i, x⟩ ↦ contMDiffAt_sigma_iff.mpr (h i x)⟩
 
-/-- The inclusion of a component into a disjoint union is `C^n`: read in charts it is the
+/-- The inclusion of a component into a disjoint union is $`C^n`: read in charts it is the
 identity. -/
 theorem contMDiff_sigmaMk (i : ι) : ContMDiff I I n (Sigma.mk i : M i → Σ i, M i) := by
   intro x
@@ -123,8 +131,8 @@ theorem contMDiff_sigmaMk_iff {i : ι} {f : N → M i} :
 
 end TauCeti
 
-/-- **Maps of disjoint unions.** A family of `C^n` maps `g i : M i → M' (f i)` induces a `C^n` map
-`Sigma.map f g` of disjoint unions. -/
+/-- *Maps of disjoint unions.* A family of $`C^n` maps $`g(i) : M(i) \to M'(f(i))` induces a $`C^n`
+map {lean}`Sigma.map f g` of disjoint unions. -/
 theorem ContMDiff.sigmaMap {ι' : Type*} {M' : ι' → Type*} [∀ i, TopologicalSpace (M' i)]
     [∀ i, ChartedSpace H' (M' i)] {f : ι → ι'} {g : ∀ i, M i → M' (f i)}
     (hg : ∀ i, ContMDiff I J n (g i)) : ContMDiff I J n (Sigma.map f g) :=

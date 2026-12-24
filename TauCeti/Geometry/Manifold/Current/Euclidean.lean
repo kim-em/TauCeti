@@ -17,62 +17,76 @@ import TauCeti.Analysis.Distribution.Constancy.Current
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Opens.ModelSpace
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test forms and currents on an open subset of a Euclidean space
 
-Let `Ω` be a nonempty open subset of a finite-dimensional real normed space `E`, regarded as a
-manifold modelled on `E`. Its tangent spaces are `E`, and in the standard frame a test `k`-form on
-`Ω` is a compactly supported smooth map with values in the alternating `k`-forms on `E`, that is a
-native test function `Ω → E [⋀^Fin k]→L[ℝ] ℝ`. This file proves that this identification is an
-isomorphism of topological vector spaces (`TauCeti.TestForm.testFunctionEquiv`): the test topology
-of the manifold test forms (`TauCeti.TestForm`) is the inductive-limit topology of the Euclidean
-test functions. It keeps the values: a test form `s` and the test function `φ` it corresponds to
-satisfy `φ y = formEquiv s ⟨y, hy⟩` for `y ∈ Ω` (`TauCeti.TestForm.testFunctionEquiv_apply`),
-so the two have the same support.
+Let $`\Omega` be a nonempty open subset of a finite-dimensional real normed space $`E`, regarded as
+a manifold modelled on $`E`. Its tangent spaces are $`E`, and in the standard frame a test $`k`-form
+on $`\Omega` is a compactly supported smooth map with values in the alternating $`k`-forms on $`E`,
+that is a native test function from $`\Omega` to the continuous alternating $`k`-linear maps from
+$`E` to $`\mathbb{R}`. This file proves that this identification is an isomorphism of topological
+vector spaces ({forward}`TauCeti.TestForm.testFunctionEquiv`): the test topology of the manifold
+test forms ({name}`TauCeti.TestForm`) is the inductive-limit topology of the Euclidean test
+functions. It keeps the values: a test form $`s` and the test function $`\varphi` it corresponds to
+satisfy $`\varphi(y) = \operatorname{formEquiv}(s)(\langle y, hy \rangle)` for $`y \in \Omega`
+({forward}`TauCeti.TestForm.testFunctionEquiv_apply`), so the two have the same support.
 
-Through this comparison the Euclidean theory of currents on open subsets of `E` (in
-`TauCeti.Analysis.Distribution`), for instance the constancy theorem, applies to currents on `Ω`
-regarded as a manifold. Carrying it to the charts of a general manifold is a later step that this
-comparison is meant to support; this file does not localize currents on a general manifold. The
-identification is the inverse of the extension of test functions through the global chart
-`Ω ↪ E` (`PartialDiffeomorph.subtypeVal`) and the standard frame of the bundle of alternating forms
-(`Bundle.Trivialization.chartTestCLE`). That frame reads a form as itself
-(`TauCeti.trivializationAt_opens_model_space_continuousAlternatingMap_apply_snd`), since all the
-charts of `Ω` are one and the same restriction of the identity. The identification commutes with
-the exterior derivative (`TauCeti.TestForm.testFunctionEquiv_extDerivCLM`), so through it the
-Euclidean constancy theorem applies to top-degree currents on `Ω` with zero boundary
-(`TauCeti.Current.existsUnique_apply_eq_mul_integrationCurrent_of_boundaryCLM_eq_zero`).
+Through this comparison the Euclidean theory of currents on open subsets of $`E` (in
+the TauCeti distribution library), for instance the constancy theorem, applies to currents on
+$`\Omega` regarded as a manifold. Carrying it to the charts of a general manifold is a later step
+that this comparison is meant to support; this file does not localize currents on a general
+manifold. The identification is the inverse of the extension of test functions through the global
+chart $`\Omega \hookrightarrow E` ({name}`PartialDiffeomorph.subtypeVal`) and the standard frame of
+the bundle of alternating forms ({name}`Bundle.Trivialization.chartTestCLE`). That frame reads a
+form as itself
+({name}`TauCeti.trivializationAt_opens_model_space_continuousAlternatingMap_apply_snd`), since all
+the charts of $`\Omega` are one and the same restriction of the identity. The identification
+commutes with the exterior derivative ({forward}`TauCeti.TestForm.testFunctionEquiv_extDerivCLM`),
+so through it the Euclidean constancy theorem applies to top-degree currents on $`\Omega` with zero
+boundary
+({forward}`TauCeti.Current.existsUnique_apply_eq_mul_integrationCurrent_of_boundaryCLM_eq_zero`).
 
-The induced linear equivalence `TauCeti.Current.euclideanEquiv` identifies manifold currents
-with distributional currents and commutes with boundary. With the inherited Euclidean metric,
-it preserves local and total mass, mass measures, local normality and normality. Vanishing and
-support correspond under the inclusion of `Ω` into `E`.
+The induced linear equivalence {forward}`TauCeti.Current.euclideanEquiv` identifies manifold
+currents with distributional currents and commutes with boundary. With the inherited Euclidean
+metric, it preserves local and total mass, mass measures, local normality and normality. Vanishing
+and support correspond under the inclusion of $`\Omega` into $`E`.
 
 ## Main definitions
 
-* `TauCeti.TestForm.testFunctionEquiv`: test `k`-forms on an open subset `Ω` of `E` are the test
-  functions on `Ω` with values in `E [⋀^Fin k]→L[ℝ] ℝ`, as topological vector spaces.
-* `TauCeti.Current.euclideanEquiv`: manifold currents on `Ω` are distributional currents.
+* {forward}`TauCeti.TestForm.testFunctionEquiv`: test $`k`-forms on an open subset $`\Omega` of $`E`
+  are the test functions on $`\Omega` with values in the continuous alternating $`k`-linear maps
+  from $`E` to $`\mathbb{R}`, as topological vector spaces.
+* {forward}`TauCeti.Current.euclideanEquiv`: manifold currents on $`\Omega` are distributional
+  currents.
 
 ## Main results
 
-* `TauCeti.TestForm.testFunctionEquiv_apply`, `TauCeti.TestForm.testFunctionEquiv_apply_of_notMem`,
-  `TauCeti.TestForm.formEquiv_testFunctionEquiv_symm_apply`: the identification keeps the values.
-* `TauCeti.TestForm.testFunctionEquiv_extDerivCLM`: it commutes with the exterior derivative.
-* `TauCeti.Current.existsUnique_apply_eq_mul_integrationCurrent_of_boundaryCLM_eq_zero`: the
-  constancy theorem for top-degree currents on a connected open subset of `E`.
-* `TauCeti.Current.localMass_euclideanEquiv`, `TauCeti.Current.mass_euclideanEquiv`,
-  `TauCeti.Current.massMeasure_euclideanEquiv`: local mass, total mass and mass measures agree.
-* `TauCeti.Current.isNormal_euclideanEquiv_iff`: the current identification preserves normality.
-* `TauCeti.Current.preimage_dsupport_euclideanEquiv`: distributional support pulls back to
+* {forward}`TauCeti.TestForm.testFunctionEquiv_apply`,
+  {forward}`TauCeti.TestForm.testFunctionEquiv_apply_of_notMem`,
+  {forward}`TauCeti.TestForm.formEquiv_testFunctionEquiv_symm_apply`: the identification keeps the
+  values.
+* {forward}`TauCeti.TestForm.testFunctionEquiv_extDerivCLM`: it commutes with the exterior
+  derivative.
+* {forward}`TauCeti.Current.existsUnique_apply_eq_mul_integrationCurrent_of_boundaryCLM_eq_zero`:
+  the constancy theorem for top-degree currents on a connected open subset of $`E`.
+* {forward}`TauCeti.Current.localMass_euclideanEquiv`,
+  {forward}`TauCeti.Current.mass_euclideanEquiv`,
+  {forward}`TauCeti.Current.massMeasure_euclideanEquiv`: local mass, total mass and mass measures
+  agree.
+* {forward}`TauCeti.Current.isNormal_euclideanEquiv_iff`: the current identification preserves
+  normality.
+* {forward}`TauCeti.Current.preimage_dsupport_euclideanEquiv`: distributional support pulls back to
   manifold-current support.
 
 ## References
 
-* G. de Rham, *Variétés différentiables*, Hermann, 1955, Chapter III (currents on manifolds,
-  read in charts as currents on open subsets of `ℝⁿ`).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §6.3 (distributions on
+* G. de Rham, _Variétés différentiables_, Hermann, 1955, Chapter III (currents on manifolds,
+  read in charts as currents on open subsets of $`\mathbb{R}^n`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §6.3 (distributions on
   manifolds through their local representatives).
 -/
 
@@ -96,11 +110,12 @@ local notation "frame" => trivializationAt (E [⋀^Fin k]→L[ℝ] ℝ)
   (fun y : Ω ↦ TangentSpace 𝓘(ℝ, E) y [⋀^Fin k]→L[ℝ] ℝ) (Classical.arbitrary Ω)
 
 variable (k) in
-/-- **Test forms on an open subset of a Euclidean space are test functions.** On a nonempty open
-subset `Ω` of a finite-dimensional real normed space `E`, regarded as a manifold modelled on `E`,
-reading a test `k`-form in the standard frame identifies it with a native test function on `Ω`
-with values in the alternating `k`-forms on `E`. The identification is an isomorphism of
-topological vector spaces and keeps the values (`TauCeti.TestForm.testFunctionEquiv_apply`). -/
+/-- *Test forms on an open subset of a Euclidean space are test functions.* On a nonempty open
+subset {lean}`Ω` of a finite-dimensional real normed space {lean}`E`, regarded as a manifold
+modelled on {lean}`E`, reading a test {lean}`k`-form in the standard frame identifies it with a
+native test function on {lean}`Ω` with values in the alternating {lean}`k`-forms on {lean}`E`. The
+identification is an isomorphism of topological vector spaces and keeps the values
+({forward}`TauCeti.TestForm.testFunctionEquiv_apply`). -/
 def testFunctionEquiv :
     TestForm 𝓘(ℝ, E) Ω k ≃L[ℝ] 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) :=
   formEquiv.trans <|
@@ -111,8 +126,8 @@ def testFunctionEquiv :
     -- The chart target is `Ω` only up to a proof.
     TestFunction.congrCLE ℝ (Opens.ext (PartialDiffeomorph.subtypeVal_target Ω inferInstance))
 
-/-- **The identification keeps the values.** At a point `y` of `Ω`, the test function of a test
-form `s` takes the value of the form of `s` at `y`. -/
+/-- *The identification keeps the values.* At a point {lean}`y` of {lean}`Ω`, the test function of a
+test form {lean}`s` takes the value of the form of {lean}`s` at {lean}`y`. -/
 @[simp]
 theorem testFunctionEquiv_apply (s : TestForm 𝓘(ℝ, E) Ω k) {y : E} (hy : y ∈ Ω) :
     testFunctionEquiv Ω k s y = formEquiv s ⟨y, hy⟩ := by
@@ -128,18 +143,18 @@ theorem testFunctionEquiv_apply (s : TestForm 𝓘(ℝ, E) Ω k) {y : E} (hy : y
     (mem_trivializationAt_opens_model_space_continuousAlternatingMap_baseSet _ _) _).trans
     (trivializationAt_opens_model_space_continuousAlternatingMap_apply_snd _ _ _)
 
-/-- The test function of a test form vanishes outside `Ω`. -/
+/-- The test function of a test form vanishes outside {lean}`Ω`. -/
 theorem testFunctionEquiv_apply_of_notMem (s : TestForm 𝓘(ℝ, E) Ω k) {y : E} (hy : y ∉ Ω) :
     testFunctionEquiv Ω k s y = 0 :=
   image_eq_zero_of_notMem_tsupport fun h ↦ hy ((testFunctionEquiv Ω k s).tsupport_subset h)
 
-/-- The form of the test form of a test function `φ` on `Ω` is `φ`. -/
+/-- The form of the test form of a test function {lean}`φ` on {lean}`Ω` is {lean}`φ`. -/
 @[simp]
 theorem formEquiv_testFunctionEquiv_symm_apply (φ : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ)) (x : Ω) :
     formEquiv ((testFunctionEquiv Ω k).symm φ) x = φ x := by
   rw [← testFunctionEquiv_apply Ω _ x.property, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **The identification commutes with the exterior derivative.** The test function of the
+/-- *The identification commutes with the exterior derivative.* The test function of the
 exterior derivative of a test form is the exterior derivative of its test function. -/
 @[simp]
 theorem testFunctionEquiv_extDerivCLM (s : TestForm 𝓘(ℝ, E) Ω k) :
@@ -155,7 +170,7 @@ theorem testFunctionEquiv_extDerivCLM (s : TestForm 𝓘(ℝ, E) Ω k) :
     exact (image_eq_zero_of_notMem_tsupport fun h ↦
       hy ((TestFunction.extDerivCLM (testFunctionEquiv Ω k s)).tsupport_subset h)).symm
 
-/-- **The inverse identification commutes with the exterior derivative.** The test form of the
+/-- *The inverse identification commutes with the exterior derivative.* The test form of the
 exterior derivative of a test function is the exterior derivative of its test form. -/
 @[simp]
 theorem testFunctionEquiv_symm_extDerivCLM (φ : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ)) :
@@ -173,12 +188,12 @@ open TestForm
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (Ω : Opens E) [Nonempty Ω] {k : ℕ}
 
-/-- **The constancy theorem on an open subset of a Euclidean space.** On a connected open subset
-`Ω` of an oriented real vector space `E` of dimension `k + 1`, regarded as a manifold, a
-top-degree current `T` with zero boundary is a unique real multiple of the oriented integration
-current `[[Ω]]` (`Orientation.integrationCurrent`), read on test forms through their test
-functions: `T s = c [[Ω]] (φ_s)`, where `φ_s` is the test function of `s`
-(`TauCeti.TestForm.testFunctionEquiv`). -/
+/-- *The constancy theorem on an open subset of a Euclidean space.* On a connected open subset
+{lean}`Ω` of an oriented real vector space {lean}`E` of dimension $`k + 1`, regarded as a manifold,
+a top-degree current {lean}`T` with zero boundary is a unique real multiple of the oriented
+integration current $`[[\Omega]]` ({name}`Orientation.integrationCurrent`), read on test forms
+through their test functions: $`T s = c [[\Omega]] (\varphi_s)`, where $`\varphi_s` is the test
+function of $`s` ({name}`TauCeti.TestForm.testFunctionEquiv`). -/
 theorem existsUnique_apply_eq_mul_integrationCurrent_of_boundaryCLM_eq_zero
     (o : Orientation ℝ E (Fin (k + 1))) (hE : Module.finrank ℝ E = k + 1)
     (hΩ : IsConnected (Ω : Set E)) {T : Current 𝓘(ℝ, E) Ω (k + 1)} (hT : boundaryCLM T = 0) :

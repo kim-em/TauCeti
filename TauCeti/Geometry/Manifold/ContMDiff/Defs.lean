@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The set of points where a map is `C^n`
+# The set of points where a map is $`C^n`
 
-For `n ≠ ∞`, a map between manifolds is `C^n` at a point if and only if it is `C^n` on a
-neighbourhood of that point (`contMDiffAt_iff_contMDiffAt_nhds`), so the set of points where it
-is `C^n` is open. This file records that openness, that `C¹` regularity at a point implies
-differentiability throughout a neighbourhood, and that a map `C^n` away from a point and at it
-after changing its value there is `C^n` after the change.
+For $`n \ne \infty`, a map between manifolds is $`C^n` at a point if and only if it is $`C^n` on a
+neighbourhood of that point ({name}`contMDiffAt_iff_contMDiffAt_nhds`), so the set of points where
+it is $`C^n` is open. This file records that openness, that $`C^1` regularity at a point implies
+differentiability throughout a neighbourhood, and that a map $`C^n` away from a point and at it
+after changing its value there is $`C^n` after the change.
 
-It also records that the regularity indices `∞` and `ω` are nonzero, as `NeZero` instances, so
-that statements about `C^n` manifolds assuming `[NeZero n]` (that is, `n ≠ 0`) apply to smooth
-and analytic manifolds.
+It also records that the regularity indices $`\infty` and $`\omega` are nonzero, as {name}`NeZero`
+instances, so that statements about $`C^n` manifolds assuming an instance {forward_lean}`NeZero n`
+(that is, $`n \ne 0`) apply to smooth and analytic manifolds.
 
 ## Main results
 
-* `TauCeti.isOpen_setOfPred_contMDiffAt`: for `n ≠ ∞`, the set of points where a map is `C^n` is
-  open.
-* `ContMDiffAt.eventually_mdifferentiableAt`: `C^n` regularity at a point, with `n ≠ 0`,
-  implies differentiability throughout a neighbourhood.
-* `TauCeti.contMDiffOn_update_of_contMDiffOn_diff_singleton`: a map `C^n` on an open set
-  punctured at a point, and `C^n` at that point after changing its value there, is `C^n` on the
+* {forward}`TauCeti.isOpen_setOfPred_contMDiffAt`: for $`n \ne \infty`, the set of points where a
+  map is $`C^n` is open.
+* {forward}`ContMDiffAt.eventually_mdifferentiableAt`: $`C^n` regularity at a point, with
+  $`n \ne 0`, implies differentiability throughout a neighbourhood.
+* {forward}`TauCeti.contMDiffOn_update_of_contMDiffOn_diff_singleton`: a map $`C^n` on an open set
+  punctured at a point, and $`C^n` at that point after changing its value there, is $`C^n` on the
   whole set after the change.
-* The instances `NeZero (∞ : ℕ∞ω)` and `NeZero (ω : ℕ∞ω)`.
+* The instances {lean}`open scoped ContDiff in NeZero (∞ : ℕ∞ω)` and
+  {lean}`open scoped ContDiff in NeZero (ω : ℕ∞ω)`.
 -/
 
 public section
@@ -39,11 +43,11 @@ open scoped ContDiff Manifold Topology
 
 namespace TauCeti
 
-/-- The smoothness index `∞` is nonzero, so smooth manifolds are differentiable. -/
+/-- The smoothness index $`\infty` is nonzero, so smooth manifolds are differentiable. -/
 instance : NeZero (∞ : ℕ∞ω) :=
   ⟨WithTop.coe_ne_zero.2 ENat.top_ne_zero⟩
 
-/-- The analyticity index `ω` is nonzero, so analytic manifolds are differentiable. -/
+/-- The analyticity index $`\omega` is nonzero, so analytic manifolds are differentiable. -/
 instance : NeZero (ω : ℕ∞ω) :=
   ⟨WithTop.top_ne_zero⟩
 
@@ -57,13 +61,13 @@ variable
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   {n : ℕ∞ω} {f : M → M'}
 
-/-- For `n ≠ ∞`, the set of points where a map is `C^n` is open.  This fails for `n = ∞`, where
-the neighbourhood on which `f` is `C^k` may shrink with `k`. -/
+/-- For $`n \ne \infty`, the set of points where a map is $`C^n` is open. This fails for
+$`n = \infty`, where the neighbourhood on which {lean}`f` is $`C^k` may shrink with $`k`. -/
 theorem isOpen_setOfPred_contMDiffAt [IsManifold I n M] [IsManifold I' n M'] (hn : n ≠ ∞) :
     IsOpen {x | ContMDiffAt I I' n f x} :=
   isOpen_iff_mem_nhds.2 fun _ hx ↦ (contMDiffAt_iff_contMDiffAt_nhds hn).1 hx
 
-/-- A map between `C¹` manifolds that is `C^n` at a point, with `n ≠ 0`, is differentiable
+/-- A map between $`C^1` manifolds that is $`C^n` at a point, with $`n \ne 0`, is differentiable
 throughout a neighbourhood of that point. -/
 theorem _root_.ContMDiffAt.eventually_mdifferentiableAt [IsManifold I 1 M] [IsManifold I' 1 M']
     {x : M} (hf : ContMDiffAt I I' n f x) (hn : n ≠ 0) :
@@ -96,8 +100,9 @@ theorem _root_.ContMDiffAt.exists_contDiffOn_chartBall {x : M}
     let h := hsub ⟨hy.2, hy.1⟩
     ⟨h.1, h.2.1⟩), htd.mono fun _ hy ↦ (hsub ⟨hy.2, hy.1⟩).2.2⟩
 
-/-- **Filling in a point.** A map that is `C^n` on an open set `s` with the point `x` removed, and
-that is `C^n` at `x` once its value there is changed to `y`, is `C^n` on `s` after that change. -/
+/-- *Filling in a point.* A map that is $`C^n` on an open set {lean}`s` with the point {lean}`x`
+removed, and that is $`C^n` at {lean}`x` once its value there is changed to {lean}`y`, is $`C^n` on
+{lean}`s` after that change. -/
 theorem contMDiffOn_update_of_contMDiffOn_diff_singleton [T1Space M] [DecidableEq M] {s : Set M}
     {x : M} {y : M'} (hs : IsOpen s) (hf : ContMDiffOn I I' n f (s \ {x}))
     (hx : ContMDiffAt I I' n (Function.update f x y) x) :

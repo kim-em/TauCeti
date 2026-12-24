@@ -11,10 +11,12 @@ public import Mathlib.Topology.UniformSpace.CompactConvergence
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Completeness of the weak Whitney topology in one chart
 
-The jet of a `C^n` map records its continuous derivatives through order `n`. Over a real or
+The jet of a $`C^n` map records its continuous derivatives through order $`n`. Over a real or
 complex normed field and a locally compact source, the image of this jet map is closed in the
 product of compact-open continuous-map spaces. Indeed, compact-open convergence is locally
 uniform convergence, which preserves the derivative relations between successive coefficients.
@@ -26,9 +28,9 @@ complete target this uniform space is complete. This is the local completeness r
 when smooth bundle sections are reconstructed from compatible limits in charts and frames.
 No countability or finite-dimensionality assumption on the target is required.
 
-The topology convention is that of M. Hirsch, *Differential Topology*, Chapter 2, §1.
+The topology convention is that of M. Hirsch, _Differential Topology_, Chapter 2, §1.
 The derivative-limit argument uses Mathlib's Taylor derivative series and
-`HasFTaylorSeriesUpTo.of_tendstoLocallyUniformly`.
+{name}`HasFTaylorSeriesUpTo.of_tendstoLocallyUniformly`.
 -/
 
 public section
@@ -48,7 +50,7 @@ section Uniformity
 
 variable {n : ℕ∞ω}
 
-/-- The compact-open derivative uniformity on `C^n` maps. Its topology is the existing weak
+/-- The compact-open derivative uniformity on $`C^n` maps. Its topology is the existing weak
 Whitney topology, not a newly chosen topology on the map carrier. -/
 instance instUniformSpaceWeakWhitney : UniformSpace C^n⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ :=
   isEmbedding_weakWhitneyJet.comapUniformSpace weakWhitneyJet
@@ -63,7 +65,7 @@ end Uniformity
 
 variable [IsRCLikeNormedField 𝕜] [LocallyCompactSpace E] {n : ℕ∞}
 
-/-- A compact-open limit of jets of `C^n` maps is the jet of a `C^n` map. Here `n` may be
+/-- A compact-open limit of jets of $`C^n` maps is the jet of a $`C^n` map. Here {lean}`n` may be
 finite or infinite, but not analytic regularity. -/
 theorem exists_weakWhitneyJet_eq_of_tendsto
     {ι : Type*} {l : Filter ι} [l.NeBot]
@@ -98,7 +100,7 @@ theorem exists_weakWhitneyJet_eq_of_tendsto
   rw [weakWhitneyJet_apply H m, iteratedFDerivContinuousMap_apply]
   exact (hh.eq_iteratedFDeriv m.property x).symm.trans (hp m m.property x)
 
-/-- The weak Whitney jet realizes the `C^n` map space as a closed subspace of the product of
+/-- The weak Whitney jet realizes the $`C^n` map space as a closed subspace of the product of
 its compact-open derivative spaces. -/
 theorem isClosedEmbedding_weakWhitneyJet :
     IsClosedEmbedding (weakWhitneyJet :
@@ -114,15 +116,16 @@ theorem isClosedEmbedding_weakWhitneyJet :
     funext fun z ↦ Classical.choose_spec z.property
   exact exists_weakWhitneyJet_eq_of_tendsto (l := l) (f := f) (by rw [hf]; exact tendsto_comap)
 
-/-- For a complete target, the weak Whitney `C^n` map space is complete. This includes the
+/-- For a complete target, the weak Whitney $`C^n` map space is complete. This includes the
 smooth map space, with uniform convergence of every derivative on compact subsets. -/
 theorem completeSpace_weakWhitney [CompleteSpace F] :
     CompleteSpace C^(n : ℕ∞ω)⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ :=
   (completeSpace_iff_isComplete_range isUniformEmbedding_weakWhitneyJet.isUniformInducing).2
     isClosedEmbedding_weakWhitneyJet.isClosed_range.isComplete
 
-/-- Finite and smooth regularity give complete weak Whitney map spaces. The native `LEInfty`
-class permits instance synthesis for both numeral regularities and variable exponents. -/
+/-- Finite and smooth regularity give complete weak Whitney map spaces. The native
+{name (full := ENat.LEInfty)}`LEInfty` class permits instance synthesis for both numeral
+regularities and variable exponents. -/
 instance instCompleteSpaceWeakWhitney [CompleteSpace F] {m : ℕ∞ω} [hm : ENat.LEInfty m] :
     CompleteSpace C^m⟮𝓘(𝕜, E), E; 𝓘(𝕜, F), F⟯ := by
   obtain ⟨q, rfl⟩ := WithTop.ne_top_iff_exists.1

@@ -7,37 +7,45 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a disjoint union
 
 Mathlib computes the boundary of a disjoint union of two manifolds as a set,
-`ModelWithCorners.boundary_disjointUnion`: it is the union of the images of the two boundaries
+{name}`ModelWithCorners.boundary_disjointUnion`: it is the union of the images of the two boundaries
 under the inclusions. This file upgrades that computation to the intrinsic boundary manifolds of
-manifolds modelled on the Euclidean half-space. The boundary of `M ⊕ M'`, with its canonical
-charts `TauCeti.boundaryChartedSpace`, is diffeomorphic to the disjoint union `∂M ⊕ ∂M'` of the
-two boundary manifolds by the map induced by the inclusions (`TauCeti.boundarySumDiffeomorph`).
-This is what lets constructions on boundaries, such as collars and gluings, be carried out
-summand by summand.
+manifolds modelled on the Euclidean half-space. The boundary of $`M \oplus M'`, with its canonical
+charts {name}`TauCeti.boundaryChartedSpace`, is diffeomorphic to the disjoint union
+$`\partial M \oplus \partial M'` of the two boundary manifolds by the map induced by the inclusions
+({forward}`TauCeti.boundarySumDiffeomorph`). This is what lets constructions on boundaries, such as
+collars and gluings, be carried out summand by summand.
 
 ## Main definitions
 
-* `TauCeti.boundarySumInl`, `TauCeti.boundarySumInr`: for any model with corners, the inclusions
-  `∂M → ∂(M ⊕ M')` and `∂M' → ∂(M ⊕ M')`.
-* `TauCeti.boundarySumSplit`: for any model with corners, the splitting
-  `∂(M ⊕ M') ≃ ∂M ⊕ ∂M'`, whose inverse is `Sum.elim boundarySumInl boundarySumInr`.
-* `TauCeti.boundarySumDiffeomorph`: the `C^k` diffeomorphism `∂M ⊕ ∂M' ≃ ∂(M ⊕ M')` induced by
-  the inclusions of the summands; its inverse is `TauCeti.boundarySumSplit`.
+* {forward}`TauCeti.boundarySumInl`, {forward}`TauCeti.boundarySumInr`: for any model with corners,
+  the inclusions $`\partial M \to \partial(M \oplus M')` and
+  $`\partial M' \to \partial(M \oplus M')`.
+* {forward}`TauCeti.boundarySumSplit`: for any model with corners, the splitting
+  $`\partial(M \oplus M') \simeq \partial M \oplus \partial M'`, whose inverse is {name}`Sum.elim`
+  applied to {forward}`TauCeti.boundarySumInl` and {forward}`TauCeti.boundarySumInr`.
+* {forward}`TauCeti.boundarySumDiffeomorph`: the $`C^k` diffeomorphism
+  $`\partial M \oplus \partial M' \simeq \partial(M \oplus M')` induced by the inclusions of the
+  summands; its inverse is {forward}`TauCeti.boundarySumSplit`.
 
 ## Main results
 
-* `ModelWithCorners.inl_mem_boundary_disjointUnion_iff`,
-  `ModelWithCorners.inr_mem_boundary_disjointUnion_iff`: a point of a summand is a boundary point
-  of the disjoint union exactly when it is a boundary point of its summand.
-* `TauCeti.coe_boundarySumDiffeomorph_inl`, `TauCeti.coe_boundarySumDiffeomorph_inr`: the
-  diffeomorphism is the inclusion of each summand.
-* `TauCeti.isLocalDiffeomorph_boundarySumInl`, `TauCeti.isLocalDiffeomorph_boundarySumInr`: the
-  inclusions of the boundaries of the summands are `C^k` local diffeomorphisms.
+* {forward}`ModelWithCorners.inl_mem_boundary_disjointUnion_iff`,
+  {forward}`ModelWithCorners.inr_mem_boundary_disjointUnion_iff`: a point of a summand is a boundary
+  point of the disjoint union exactly when it is a boundary point of its summand.
+* {forward}`TauCeti.coe_boundarySumDiffeomorph_inl`,
+  {forward}`TauCeti.coe_boundarySumDiffeomorph_inr`: the diffeomorphism is the inclusion of each
+  summand.
+* {forward}`TauCeti.isLocalDiffeomorph_boundarySumInl`,
+  {forward}`TauCeti.isLocalDiffeomorph_boundarySumInr`: the inclusions of the boundaries of the
+  summands are $`C^k` local diffeomorphisms.
 -/
 
 public section
@@ -83,12 +91,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 
 variable (M') in
-/-- The inclusion `∂M → ∂(M ⊕ M')`, `x ↦ inl x`. -/
+/-- The inclusion $`\partial M \to \partial(M \oplus M')`, $`x \mapsto \operatorname{inl}(x)`. -/
 def boundarySumInl (x : I.boundary M) : I.boundary (M ⊕ M') :=
   ⟨Sum.inl x, ModelWithCorners.inl_mem_boundary_disjointUnion_iff.2 x.property⟩
 
 variable (M) in
-/-- The inclusion `∂M' → ∂(M ⊕ M')`, `x ↦ inr x`. -/
+/-- The inclusion $`\partial M' \to \partial(M \oplus M')`, $`x \mapsto \operatorname{inr}(x)`. -/
 def boundarySumInr (x : I.boundary M') : I.boundary (M ⊕ M') :=
   ⟨Sum.inr x, ModelWithCorners.inr_mem_boundary_disjointUnion_iff.2 x.property⟩
 
@@ -102,9 +110,10 @@ theorem coe_boundarySumInr (x : I.boundary M') :
     (boundarySumInr M x : M ⊕ M') = Sum.inr (x : M') :=
   (rfl)
 
-/-- The splitting `∂(M ⊕ M') ≃ ∂M ⊕ ∂M'` of a boundary point of the disjoint union according to
-the summand it lies in (Mathlib's `Equiv.subtypeSum`). Its inverse is
-`Sum.elim (boundarySumInl M') (boundarySumInr M)` (`TauCeti.coe_boundarySumSplit_symm`). -/
+/-- The splitting $`\partial(M \oplus M') \simeq \partial M \oplus \partial M'` of a boundary point
+of the disjoint union according to the summand it lies in (Mathlib's {name}`Equiv.subtypeSum`). Its
+inverse is {lean}`Sum.elim (boundarySumInl (I := I) M') (boundarySumInr (I := I) M)`
+({forward}`TauCeti.coe_boundarySumSplit_symm`). -/
 def boundarySumSplit : I.boundary (M ⊕ M') ≃ I.boundary M ⊕ I.boundary M' :=
   Equiv.subtypeSum.trans <|
     Equiv.sumCongr
@@ -127,7 +136,8 @@ theorem boundarySumSplit_boundarySumInr (x : I.boundary M') :
     boundarySumSplit (boundarySumInr M x) = .inr x :=
   (rfl)
 
-/-- Every boundary point of `M ⊕ M'` lies in the image of `∂M` or of `∂M'`. -/
+/-- Every boundary point of $`M \oplus M'` lies in the image of $`\partial M` or of $`\partial M'`.
+-/
 theorem boundarySumInl_or_boundarySumInr (q : I.boundary (M ⊕ M')) :
     (∃ x, boundarySumInl M' x = q) ∨ ∃ x, boundarySumInr M x = q := by
   rw [← boundarySumSplit.symm_apply_apply q]
@@ -154,7 +164,7 @@ private theorem contMDiffAt_of_eventuallyEq_inl {X : Type*} [TopologicalSpace X]
   (ContMDiff.inl.comp (contMDiff_iff_comp_subtypeVal_boundary.2 hr)).contMDiffAt
     |>.congr_of_eventuallyEq hg
 
-/-- The right-summand analogue of `contMDiffAt_of_eventuallyEq_inl`. -/
+/-- The right-summand analogue of {name}`contMDiffAt_of_eventuallyEq_inl`. -/
 private theorem contMDiffAt_of_eventuallyEq_inr {X : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
     {g : X → ↥((𝓡∂ (n + 1)).boundary M) ⊕ ↥((𝓡∂ (n + 1)).boundary M')}
@@ -167,9 +177,10 @@ private theorem contMDiffAt_of_eventuallyEq_inr {X : Type*} [TopologicalSpace X]
 variable [IsManifold (𝓡∂ (n + 1)) k M] [IsManifold (𝓡∂ (n + 1)) k M']
 
 variable (M M') in
-/-- **The boundary of a disjoint union is the disjoint union of the boundaries.** The map
-`∂M ⊕ ∂M' → ∂(M ⊕ M')` induced by the inclusions of the summands is a `C^k` diffeomorphism of the
-boundary manifolds. Its inverse is `TauCeti.boundarySumSplit`. -/
+/-- *The boundary of a disjoint union is the disjoint union of the boundaries.* The map
+$`\partial M \oplus \partial M' \to \partial(M \oplus M')` induced by the inclusions of the summands
+is a $`C^k` diffeomorphism of the boundary manifolds. Its inverse is
+{name}`TauCeti.boundarySumSplit`. -/
 def boundarySumDiffeomorph :
     (↥((𝓡∂ (n + 1)).boundary M) ⊕ ↥((𝓡∂ (n + 1)).boundary M')) ≃ₘ^k⟮𝓡 n, 𝓡 n⟯
       ↥((𝓡∂ (n + 1)).boundary (M ⊕ M')) where
@@ -210,52 +221,57 @@ def boundarySumDiffeomorph :
       · exact (Sum.inr_ne_inl hw).elim
       · rfl
 
-/-- The diffeomorphism `∂M ⊕ ∂M' ≃ ∂(M ⊕ M')` is the left inclusion on the left summand. -/
+/-- The diffeomorphism $`\partial M \oplus \partial M' \simeq \partial(M \oplus M')` is the left
+inclusion on the left summand. -/
 @[simp]
 theorem coe_boundarySumDiffeomorph_inl (x : ↥((𝓡∂ (n + 1)).boundary M)) :
     (boundarySumDiffeomorph (k := k) M M' (Sum.inl x) : M ⊕ M') = Sum.inl (x : M) := (rfl)
 
-/-- The diffeomorphism `∂M ⊕ ∂M' ≃ ∂(M ⊕ M')` is the right inclusion on the right summand. -/
+/-- The diffeomorphism $`\partial M \oplus \partial M' \simeq \partial(M \oplus M')` is the right
+inclusion on the right summand. -/
 @[simp]
 theorem coe_boundarySumDiffeomorph_inr (x : ↥((𝓡∂ (n + 1)).boundary M')) :
     (boundarySumDiffeomorph (k := k) M M' (Sum.inr x) : M ⊕ M') = Sum.inr (x : M') := (rfl)
 
-/-- The inverse of `∂M ⊕ ∂M' ≃ ∂(M ⊕ M')` sends a boundary point of the left summand to the left
-summand. -/
+/-- The inverse of $`\partial M \oplus \partial M' \simeq \partial(M \oplus M')` sends a boundary
+point of the left summand to the left summand. -/
 @[simp]
 theorem boundarySumDiffeomorph_symm_apply_inl {x : M}
     (hx : (Sum.inl x : M ⊕ M') ∈ (𝓡∂ (n + 1)).boundary (M ⊕ M')) :
     (boundarySumDiffeomorph (k := k) M M').symm ⟨Sum.inl x, hx⟩ =
       Sum.inl ⟨x, ModelWithCorners.inl_mem_boundary_disjointUnion_iff.1 hx⟩ := (rfl)
 
-/-- The inverse of `∂M ⊕ ∂M' ≃ ∂(M ⊕ M')` sends a boundary point of the right summand to the
-right summand. -/
+/-- The inverse of $`\partial M \oplus \partial M' \simeq \partial(M \oplus M')` sends a boundary
+point of the right summand to the right summand. -/
 @[simp]
 theorem boundarySumDiffeomorph_symm_apply_inr {x : M'}
     (hx : (Sum.inr x : M ⊕ M') ∈ (𝓡∂ (n + 1)).boundary (M ⊕ M')) :
     (boundarySumDiffeomorph (k := k) M M').symm ⟨Sum.inr x, hx⟩ =
       Sum.inr ⟨x, ModelWithCorners.inr_mem_boundary_disjointUnion_iff.1 hx⟩ := (rfl)
 
-/-- The diffeomorphism `∂M ⊕ ∂M' ≃ ∂(M ⊕ M')` is `Sum.elim boundarySumInl boundarySumInr`. -/
+/-- The diffeomorphism $`\partial M \oplus \partial M' \simeq \partial(M \oplus M')` is
+{name}`Sum.elim` applied to {forward}`TauCeti.boundarySumInl` and {forward}`TauCeti.boundarySumInr`.
+-/
 theorem coe_boundarySumDiffeomorph :
     ⇑(boundarySumDiffeomorph (n := n) (k := k) M M') =
       Sum.elim (boundarySumInl M') (boundarySumInr M) :=
   coe_boundarySumSplit_symm
 
-/-- The inverse of `∂M ⊕ ∂M' ≃ ∂(M ⊕ M')` is the splitting `TauCeti.boundarySumSplit`. -/
+/-- The inverse of $`\partial M \oplus \partial M' \simeq \partial(M \oplus M')` is the splitting
+{name}`TauCeti.boundarySumSplit`. -/
 theorem coe_boundarySumDiffeomorph_symm :
     ⇑(boundarySumDiffeomorph (n := n) (k := k) M M').symm = boundarySumSplit :=
   (rfl)
 
 variable (k M') in
-/-- The inclusion `∂M → ∂(M ⊕ M')` is a `C^k` local diffeomorphism. -/
+/-- The inclusion $`\partial M \to \partial(M \oplus M')` is a $`C^k` local diffeomorphism. -/
 theorem isLocalDiffeomorph_boundarySumInl :
     IsLocalDiffeomorph (𝓡 n) (𝓡 n) k (boundarySumInl M' : (𝓡∂ (n + 1)).boundary M → _) :=
   fun x ↦ (isLocalDiffeomorph_sumInl x).comp _ _
     ((boundarySumDiffeomorph (k := k) M M').isLocalDiffeomorph _)
 
 variable (k M) in
-/-- The inclusion `∂M' → ∂(M ⊕ M')` is a `C^k` local diffeomorphism. -/
+/-- The inclusion $`\partial M' \to \partial(M \oplus M')` is a $`C^k` local diffeomorphism. -/
 theorem isLocalDiffeomorph_boundarySumInr :
     IsLocalDiffeomorph (𝓡 n) (𝓡 n) k (boundarySumInr M : (𝓡∂ (n + 1)).boundary M' → _) :=
   fun x ↦ (isLocalDiffeomorph_sumInr x).comp _ _

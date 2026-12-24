@@ -13,20 +13,24 @@ import TauCeti.Analysis.Complex.UnitDisc.AdjointBoundary
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar `(0,1)`-forms on the bordered disc in the ambient complex coordinate
+# Scalar $`(0,1)`-forms on the bordered disc in the ambient complex coordinate
 
-The actual covector `d(conj z)` identifies native scalar `(0,1)`-forms with their coefficients
-in the ambient complex coordinate, smoothly up to the circle. Evaluating `a d(conj z)` on
-the angular tangent vector at `w` gives `-I * conj w * a`. For `a = conj c`, the real-line
-boundary condition with twist `k` becomes the rotating-line condition of twist `-k - 2` on
-`I * c`. This is the pointwise form of the boundary duality between the Cauchy–Riemann problem
-of twist `k` and its formal adjoint of twist `-k - 2`.
+The actual covector $`d(\operatorname{conj}(z))` identifies native scalar $`(0,1)`-forms with their
+coefficients in the ambient complex coordinate, smoothly up to the circle. Evaluating
+$`a \, d(\operatorname{conj}(z))` on the angular tangent vector at $`w` gives
+$`-I \cdot \operatorname{conj}(w) \cdot a`. For $`a = \operatorname{conj}(c)`, the real-line
+boundary condition with twist $`k` becomes the rotating-line condition of twist $`-k - 2` on
+$`I \cdot c`. This is the pointwise form of the boundary duality between the Cauchy–Riemann problem
+of twist $`k` and its formal adjoint of twist $`-k - 2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section C.1.3 (the boundary adjoint duality).
 -/
 
@@ -55,20 +59,20 @@ theorem dzbar_apply (w : 𝕔𝔻) (v : TangentSpace ID w) :
       (Complex.conjCLE : ℂ →L[ℝ] ℂ).mvfderiv_comp_apply h v
     _ = conj (ambientTangentEquiv w v) := congrArg conj (mvfderiv_coe_apply w v)
 
-/-- The differential of the conjugate coordinate is a native `(0,1)`-form. -/
+/-- The differential of the conjugate coordinate is a native $`(0,1)`-form. -/
 theorem isZeroOneForm_dzbar (w : 𝕔𝔻) :
     (ofBorderedHolomorphic 𝕔𝔻).IsZeroOneForm (V := Trivial 𝕔𝔻 ℂ) (dzbar w) := by
   refine isZeroOneForm_iff.2 fun v ↦ ?_
   rw [dzbar_apply, ambientTangentEquiv_ofBorderedHolomorphic, dzbar_apply,
     map_mul, conj_I, neg_mul, smul_eq_mul]
 
-/-- The native `(0,1)`-form `d(conj z)` varies smoothly on the closed disc. -/
+/-- The native $`(0,1)`-form $`d(\operatorname{conj}(z))` varies smoothly on the closed disc. -/
 theorem contMDiff_dzbar {n : ℕ∞ω} :
     ContMDiff ID IHom n (fun w ↦ TotalSpace.mk' (ℂ →L[ℝ] ℂ) (E := Fac) w (dzbar w)) :=
   (((Complex.conjCLE : ℂ →L[ℝ] ℂ).contMDiff (n := n + 1)).comp
     (contMDiff_coe (n := n + 1))).contMDiff_totalSpaceMk_mvfderiv
 
-/-- The coefficient of a scalar `(0,1)`-form in the ambient coordinate is its value on the
+/-- The coefficient of a scalar $`(0,1)`-form in the ambient coordinate is its value on the
 intrinsic vector that reads as one in the complex plane. -/
 def zeroOneCoefficient {w : 𝕔𝔻} (η : TangentSpace ID w →L[ℝ] ℂ) : ℂ :=
   η ((ambientTangentEquiv w).symm 1)
@@ -88,7 +92,8 @@ theorem zeroOneCoefficient_smul_dzbar (w : 𝕔𝔻) (a : ℂ) :
     _ = a • conj 1 := congrArg (fun z : ℂ ↦ a • conj z) hv
     _ = a := by simp
 
-/-- A scalar `(0,1)`-form is its ambient coefficient times the actual `d(conj z)` covector. -/
+/-- A scalar $`(0,1)`-form is its ambient coefficient times the actual $`d(\operatorname{conj}(z))`
+covector. -/
 theorem eq_zeroOneCoefficient_smul_dzbar {w : 𝕔𝔻} {η : TangentSpace ID w →L[ℝ] ℂ}
     (hη : (ofBorderedHolomorphic 𝕔𝔻).IsZeroOneForm (V := Trivial 𝕔𝔻 ℂ) η) :
     η = zeroOneCoefficient η • dzbar w := by
@@ -109,7 +114,7 @@ theorem eq_zeroOneCoefficient_smul_dzbar {w : 𝕔𝔻} {η : TangentSpace ID w 
     η v = η (e.symm (e v)) := (congrArg η (e.symm_apply_apply v)).symm
     _ = _ := by rw [← h, smul_apply, dzbar_apply, smul_eq_mul, zeroOneCoefficient_def, mul_comm]
 
-/-- Smooth scalar `(0,1)`-forms have smooth coefficient functions in the ambient coordinate. -/
+/-- Smooth scalar $`(0,1)`-forms have smooth coefficient functions in the ambient coordinate. -/
 theorem contMDiff_zeroOneCoefficient {n : ℕ∞ω} {η : ∀ z : 𝕔𝔻, TangentSpace ID z →L[ℝ] ℂ}
     (hη : ContMDiff ID IHom n (fun z ↦ TotalSpace.mk' (ℂ →L[ℝ] ℂ) (E := Fac) z (η z))) :
     ContMDiff ID IC n (fun z ↦ zeroOneCoefficient (η z)) := by
@@ -133,7 +138,7 @@ theorem contMDiff_smul_dzbar {n : ℕ∞ω} {a : 𝕔𝔻 → ℂ} (ha : ContMDi
     (E₂ := Trivial 𝕔𝔻 ℂ) (n := n) (fun z ↦ a z • dzbar z)).2
     ((ha.comp (contMDiff_proj (TangentSpace ID))).smul_totalSpace h)
 
-/-- Smoothness of a native scalar `(0,1)`-form is equivalent to smoothness of its ambient
+/-- Smoothness of a native scalar $`(0,1)`-form is equivalent to smoothness of its ambient
 coefficient on the closed disc. -/
 theorem contMDiff_iff_contMDiff_zeroOneCoefficient {n : ℕ∞ω}
     {η : ∀ z : 𝕔𝔻, TangentSpace ID z →L[ℝ] ℂ}
@@ -149,8 +154,8 @@ theorem dzbar_angularTangent (w : 𝕔𝔻) :
     dzbar w (angularTangent w) = -I * conj (w : ℂ) := by
   rw [dzbar_apply, ambientTangentEquiv_angularTangent, map_mul, conj_I]
 
-/-- The angular evaluation of a scalar `(0,1)`-form with ambient coefficient `a` is
-`-I * conj w * a`. -/
+/-- The angular evaluation of a scalar $`(0,1)`-form with ambient coefficient $`a` is
+{forward_lean}`-I * conj w * a`. -/
 theorem zeroOneForm_apply_angularTangent {w : 𝕔𝔻} {η : TangentSpace ID w →L[ℝ] ℂ}
     (hη : (ofBorderedHolomorphic 𝕔𝔻).IsZeroOneForm (V := Trivial 𝕔𝔻 ℂ) η) :
     η (angularTangent w) = -I * conj (w : ℂ) * zeroOneCoefficient η := by
@@ -159,8 +164,8 @@ theorem zeroOneForm_apply_angularTangent {w : 𝕔𝔻} {η : TangentSpace ID w 
       DFunLike.congr_fun (eq_zeroOneCoefficient_smul_dzbar hη) _
     _ = _ := by rw [smul_apply, dzbar_angularTangent, smul_eq_mul, mul_comm]
 
-/-- The rotating-line boundary equation of twist `k` for the native angular evaluation is the
-rotating-line equation of twist `-k - 2` for `I` times the conjugate coefficient. -/
+/-- The rotating-line boundary equation of twist {lean}`k` for the native angular evaluation is the
+rotating-line equation of twist $`-k - 2` for {name}`I` times the conjugate coefficient. -/
 theorem zeroOneForm_angularTangent_adjoint_boundary_iff {k : ℤ} {w : 𝕔𝔻}
     (hw : ‖(w : ℂ)‖ = 1) {η : TangentSpace ID w →L[ℝ] ℂ}
     (hη : (ofBorderedHolomorphic 𝕔𝔻).IsZeroOneForm (V := Trivial 𝕔𝔻 ℂ) η) :
@@ -170,9 +175,9 @@ theorem zeroOneForm_angularTangent_adjoint_boundary_iff {k : ℤ} {w : 𝕔𝔻}
   rw [zeroOneForm_apply_angularTangent hη]
   simpa only [conj_conj] using adjoint_boundary_iff (k := k) hw (conj (zeroOneCoefficient η))
 
-/-- A native scalar form's angular evaluation belongs to the actual half-twist real fibre of
-index `k` exactly when `I` times the conjugate coefficient belongs to the actual real fibre of
-index `-k-2`. Both real fibres are read using their native half-twist isomorphisms. -/
+/-- A native scalar form's angular evaluation belongs to the actual half-twist real fibre of index
+{lean}`k` exactly when {name}`I` times the conjugate coefficient belongs to the actual real fibre of
+index $`-k-2`. Both real fibres are read using their native half-twist isomorphisms. -/
 theorem zeroOneForm_angularTangent_halfTwist_iff (k : ℤ) {w : 𝕔𝔻}
     (hw : ‖(w : ℂ)‖ = 1) {η : TangentSpace ID w →L[ℝ] ℂ}
     (hη : (ofBorderedHolomorphic 𝕔𝔻).IsZeroOneForm (V := Trivial 𝕔𝔻 ℂ) η) :

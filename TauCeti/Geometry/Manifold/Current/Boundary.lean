@@ -17,68 +17,81 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalOperator
 import TauCeti.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior derivative of test forms and the boundary of currents
 
-Let `M` be a smooth boundaryless manifold, Hausdorff and Lindelöf, modelled on a
-finite-dimensional real space. The exterior derivative of differential forms (`TauCeti.mextDeriv`)
-is local and does not enlarge supports, so it acts on the test forms of `M`
-(`TauCeti.TestForm`): `TauCeti.TestForm.extDerivCLM` sends a test `k`-form to the test
-`(k + 1)`-form whose underlying differential form (`TauCeti.TestForm.formEquiv`) is the exterior
-derivative of the underlying form of the original one
-(`TauCeti.TestForm.formEquiv_extDerivCLM_apply`). It is continuous for the test topologies, since
-every local operator on sections is (`TauCeti.BundleTest.localOperatorCLM`), and it squares to zero
-(`TauCeti.TestForm.extDerivCLM_comp_extDerivCLM`).
+Let $`M` be a smooth boundaryless manifold, Hausdorff and Lindelöf, modelled on a finite-dimensional
+real space. The exterior derivative of differential forms ({name}`TauCeti.mextDeriv`) is local and
+does not enlarge supports, so it acts on the test forms of $`M` ({name}`TauCeti.TestForm`):
+{forward}`TauCeti.TestForm.extDerivCLM` sends a test $`k`-form to the test $`(k + 1)`-form whose
+underlying differential form ({name}`TauCeti.TestForm.formEquiv`) is the exterior derivative of the
+underlying form of the original one ({forward}`TauCeti.TestForm.formEquiv_extDerivCLM_apply`). It is
+continuous for the test topologies, since every local operator on sections is
+({name}`TauCeti.BundleTest.localOperatorCLM`), and it squares to zero
+({forward}`TauCeti.TestForm.extDerivCLM_comp_extDerivCLM`).
 
-The **boundary** of a `(k + 1)`-current `T` is the `k`-current `∂T = T ∘ d`
-(`TauCeti.Current.boundaryCLM`), with no additional sign. It is a continuous linear map for the
-topologies of uniform convergence on compact sets of tests, it satisfies `∂ ∘ ∂ = 0`
-(`TauCeti.Current.boundaryCLM_comp_boundaryCLM`), and it is local: a current vanishing on a set has
-boundary vanishing there (`TauCeti.Current.isVanishingOn_boundaryCLM`), so
-`supp ∂T ⊆ supp T` (`TauCeti.Current.dsupport_boundaryCLM_subset`). None of this needs an
-orientation or a metric. The supports of `0`, `T + S`, `-T` and `a • T` are controlled as for
-distributions (`TauCeti.Current.dsupport_zero`, `TauCeti.Current.dsupport_add_subset`,
-`TauCeti.Current.dsupport_neg`, `TauCeti.Current.dsupport_smul_subset`,
-`TauCeti.Current.dsupport_smul_of_ne_zero`).
+The *boundary* of a $`(k + 1)`-current $`T` is the $`k`-current $`\partial T = T \circ d`
+({forward}`TauCeti.Current.boundaryCLM`), with no additional sign. It is a continuous linear map for
+the topologies of uniform convergence on compact sets of tests, it satisfies
+$`\partial \circ \partial = 0` ({forward}`TauCeti.Current.boundaryCLM_comp_boundaryCLM`), and it is
+local: a current vanishing on a set has boundary vanishing there
+({forward}`TauCeti.Current.isVanishingOn_boundaryCLM`), so
+$`\operatorname{supp} \partial T \subseteq \operatorname{supp} T`
+({forward}`TauCeti.Current.dsupport_boundaryCLM_subset`). None of this needs an orientation or a
+metric. The supports of $`0`, $`T + S`, $`-T` and $`a \cdot T` are controlled as for distributions
+({forward}`TauCeti.Current.dsupport_zero`, {forward}`TauCeti.Current.dsupport_add_subset`,
+{forward}`TauCeti.Current.dsupport_neg`, {forward}`TauCeti.Current.dsupport_smul_subset`,
+{forward}`TauCeti.Current.dsupport_smul_of_ne_zero`).
 
-The currents and their boundaries form a native `ℕ`-indexed chain complex
-(`TauCeti.Current.chainComplex`): its differential out of degree zero vanishes, so a `0`-current
-has zero boundary (`TauCeti.Current.chainComplex_d_zero`), and `∂ ∘ ∂ = 0` holds in every degree,
-including on `1`-currents (`HomologicalComplex.d_comp_d`). Extended by zero in negative degrees,
-it is the `ℤ`-indexed graded current complex (`TauCeti.Current.chainComplexInt`), whose term in
-degree `-1` is zero (`TauCeti.Current.isZero_chainComplexInt_X`).
+The currents and their boundaries form a native $`\mathbb{N}`-indexed chain complex
+({forward}`TauCeti.Current.chainComplex`): its differential out of degree zero vanishes, so a
+$`0`-current has zero boundary ({forward}`TauCeti.Current.chainComplex_d_zero`), and
+$`\partial \circ \partial = 0` holds in every degree, including on $`1`-currents
+({name}`HomologicalComplex.d_comp_d`). Extended by zero in negative degrees, it is the
+$`\mathbb{Z}`-indexed graded current complex ({forward}`TauCeti.Current.chainComplexInt`), whose
+term in degree $`-1` is zero ({forward}`TauCeti.Current.isZero_chainComplexInt_X`).
 
-In a chart the pointwise formula reads as the flat exterior derivative of the coordinate
-expression, through `TauCeti.mextDeriv_eq_extDeriv_inChartAt`; in degree zero it is the manifold
-derivative of the underlying function (`TauCeti.TestForm.formEquiv_extDerivCLM_apply_finZero`).
+In a chart the pointwise formula reads as the flat exterior derivative of the coordinate expression,
+through {name}`TauCeti.mextDeriv_eq_extDeriv_inChartAt`; in degree zero it is the manifold
+derivative of the underlying function
+({forward}`TauCeti.TestForm.formEquiv_extDerivCLM_apply_finZero`).
 
-For a smooth function `ρ`, exterior multiplication by `dρ` acts on test forms
-(`TauCeti.TestForm.extDerivWedgeCLM`), and the Leibniz rule `d (ρ s) = dρ ∧ s + ρ ds` holds
-(`TauCeti.TestForm.extDerivCLM_smulLeftCLM`). Its transpose is the interior product
-`T⌞dρ : s ↦ T (dρ ∧ s)` of a current (`TauCeti.Current.extDerivWedgeDualCLM`), and the boundary
-of the product `ρ T` of a current with `ρ` (`TauCeti.BundleTest.smulLeftDualCLM`) is
-`∂(ρ T) = ρ ∂T - T⌞dρ` (`TauCeti.Current.boundaryCLM_smulLeftDualCLM`). A `0`-current has zero
-boundary (`TauCeti.Current.chainComplex_d_zero`, `TauCeti.Current.chainComplexInt_d_zero_neg_one`)
-and the term of degree `-1` of the `ℤ`-indexed complex is zero, so in degree zero the weighted
-identity holds trivially.
+For a smooth function $`\rho`, exterior multiplication by $`d\rho` acts on test forms
+({forward}`TauCeti.TestForm.extDerivWedgeCLM`), and the Leibniz rule
+$`d(\rho s) = d\rho \wedge s + \rho \, ds` holds
+({forward}`TauCeti.TestForm.extDerivCLM_smulLeftCLM`). Its transpose is the interior product
+$`T \llcorner d\rho : s \mapsto T(d\rho \wedge s)` of a current
+({forward}`TauCeti.Current.extDerivWedgeDualCLM`), and the boundary of the product $`\rho T` of a
+current with $`\rho` ({name}`TauCeti.BundleTest.smulLeftDualCLM`) is
+$`\partial(\rho T) = \rho \partial T - T \llcorner d\rho`
+({forward}`TauCeti.Current.boundaryCLM_smulLeftDualCLM`). A $`0`-current has zero boundary
+({forward}`TauCeti.Current.chainComplex_d_zero`,
+{forward}`TauCeti.Current.chainComplexInt_d_zero_neg_one`) and the term of degree $`-1` of the
+$`\mathbb{Z}`-indexed complex is zero, so in degree zero the weighted identity holds trivially.
 
 ## Main definitions
 
-* `TauCeti.TestForm.extDerivCLM`: the exterior derivative of test forms.
-* `TauCeti.TestForm.extDerivWedgeCLM`: exterior multiplication of test forms by `dρ`.
-* `TauCeti.Current.boundaryCLM`: the boundary of currents, `∂T = T ∘ d`.
-* `TauCeti.Current.extDerivWedgeDualCLM`: the interior product `T⌞dρ` of a current.
-* `TauCeti.Current.chainComplex`: the chain complex of currents, with differential the boundary.
-* `TauCeti.Current.chainComplexInt`: the chain complex of currents extended by zero in negative
-  degrees.
+* {forward}`TauCeti.TestForm.extDerivCLM`: the exterior derivative of test forms.
+* {forward}`TauCeti.TestForm.extDerivWedgeCLM`: exterior multiplication of test forms by $`d\rho`.
+* {forward}`TauCeti.Current.boundaryCLM`: the boundary of currents, $`\partial T = T \circ d`.
+* {forward}`TauCeti.Current.extDerivWedgeDualCLM`: the interior product $`T \llcorner d\rho` of a
+  current.
+* {forward}`TauCeti.Current.chainComplex`: the chain complex of currents, with differential the
+  boundary.
+* {forward}`TauCeti.Current.chainComplexInt`: the chain complex of currents extended by zero in
+  negative degrees.
 
 ## References
 
-* G. de Rham, *Variétés différentiables*, Hermann, 1955, Chapter III (the boundary of a current
+* G. de Rham, _Variétés différentiables_, Hermann, 1955, Chapter III (the boundary of a current
   on a manifold as the transpose of the exterior derivative).
-* H. Federer, *Geometric Measure Theory*, Springer, 1969, §4.1.7 (the boundary `∂T = T ∘ d`, the
-  interior product `T⌞φ` and the formula for the boundary of `ρ T`).
+* H. Federer, _Geometric Measure Theory_, Springer, 1969, §4.1.7 (the boundary
+  $`\partial T = T \circ d`, the interior product $`T \llcorner \varphi` and the formula for the
+  boundary of $`\rho T`).
 -/
 
 public section
@@ -119,8 +132,8 @@ private theorem sectionMap_apply {l : ℕ} (P : SmoothForm I M ℝ k →ₗ[ℝ]
 
 variable [I.Boundaryless] [T2Space M] [LindelofSpace M]
 
-/-- A local linear map of smooth forms, acting on test forms through `TauCeti.TestForm.formEquiv`
-as a continuous linear map. -/
+/-- A local linear map of smooth forms, acting on test forms through
+{name}`TauCeti.TestForm.formEquiv` as a continuous linear map. -/
 private def smoothFormOperatorCLM {l : ℕ} (P : SmoothForm I M ℝ k →ₗ[ℝ] SmoothForm I M ℝ l)
     (hP : ∀ (s : Cₛ^∞⟮I; E [⋀^Fin k]→L[ℝ] ℝ, fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ⟯)
       (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → (P (SmoothBundleForm.ofContMDiffSection s)).val x = 0) :
@@ -141,9 +154,11 @@ private theorem formEquiv_smoothFormOperatorCLM_apply {l : ℕ}
 
 /-! ### The exterior derivative of test forms -/
 
-/-- The **exterior derivative of test forms**, as a continuous linear map from test `k`-forms to
-test `(k + 1)`-forms. The underlying differential form of `extDerivCLM s` is the exterior
-derivative of the underlying form of `s` (`TauCeti.TestForm.formEquiv_extDerivCLM_apply`). -/
+/-- The *exterior derivative of test forms*, as a continuous linear map from test {lean}`k`-forms to
+test $`(k + 1)`-forms. The underlying differential form of {name}`TauCeti.TestForm.extDerivCLM`
+applied to $`s` is the exterior derivative of the underlying form of $`s`
+({forward}`TauCeti.TestForm.formEquiv_extDerivCLM_apply`).
+-/
 def extDerivCLM : TestForm I M k →L[ℝ] TestForm I M (k + 1) :=
   smoothFormOperatorCLM (mextDerivₗ I k) fun s x hs ↦ by
     rw [mextDerivₗ_apply, SmoothBundleForm.coe_ofContMDiffSection,
@@ -163,7 +178,7 @@ theorem coe_formEquiv_extDerivCLM (s : TestForm I M k) :
     ⇑(formEquiv (extDerivCLM s)) = mextDeriv (I := I) (F := ℝ) (⇑(formEquiv s)) :=
   funext (formEquiv_extDerivCLM_apply s)
 
-/-- In degree zero, the exterior derivative of a test `0`-form is the manifold derivative of its
+/-- In degree zero, the exterior derivative of a test $`0`-form is the manifold derivative of its
 underlying function. -/
 theorem formEquiv_extDerivCLM_apply_finZero (s : TestForm I M 0) (x : M)
     (v : TangentSpace I x) :
@@ -173,7 +188,7 @@ theorem formEquiv_extDerivCLM_apply_finZero (s : TestForm I M 0) (x : M)
   rw [formEquiv_extDerivCLM_apply, h, mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply,
     NormedSpace.fromTangentSpace_apply]
 
-/-- **`d ∘ d = 0`** on test forms. -/
+/-- *$`d \circ d = 0`* on test forms. -/
 @[simp]
 theorem extDerivCLM_extDerivCLM (s : TestForm I M k) :
     extDerivCLM (extDerivCLM s) = 0 := by
@@ -185,7 +200,7 @@ theorem extDerivCLM_extDerivCLM (s : TestForm I M k) :
   rw [formEquiv_extDerivCLM_apply, coe_formEquiv_extDerivCLM, mextDeriv_mextDeriv _ hs, map_zero,
     Pi.zero_apply, BundleTest.zero_apply]
 
-/-- **`d ∘ d = 0`** on test forms, as an identity of continuous linear maps. -/
+/-- *$`d \circ d = 0`* on test forms, as an identity of continuous linear maps. -/
 @[simp]
 theorem extDerivCLM_comp_extDerivCLM :
     (extDerivCLM ∘L extDerivCLM : TestForm I M k →L[ℝ] TestForm I M (k + 2)) = 0 := by
@@ -200,7 +215,7 @@ theorem extDerivCLM_apply_eq_zero_of_eventually_eq_zero {s : TestForm I M k} {x 
     mextDeriv_congr_of_eventuallyEq (η := 0) (hs.mono fun _ hy ↦ formEquiv_apply_eq_zero_iff.2 hy),
     mextDeriv_zero, Pi.zero_apply]
 
-/-- The exterior derivative of the test zero-form of `χ` vanishes where `χ` is locally
+/-- The exterior derivative of the test zero-form of {lean}`χ` vanishes where {lean}`χ` is locally
 constant. -/
 theorem extDerivCLM_ofFunction_apply_eq_zero {χ : C^∞⟮I, M; ℝ⟯} (hχ : HasCompactSupport χ)
     {x : M} {r : ℝ} (h : ⇑χ =ᶠ[𝓝 x] fun _ ↦ r) : extDerivCLM (ofFunction χ hχ) x = 0 := by
@@ -217,8 +232,8 @@ theorem tsupport_extDerivCLM_subset (s : TestForm I M k) :
   by_contra h'
   exact hy (subset_closure h')
 
-/-- On a manifold of dimension at most `k`, the exterior derivative of every test `k`-form
-vanishes, since there are no nonzero `(k + 1)`-forms. -/
+/-- On a manifold of dimension at most {lean}`k`, the exterior derivative of every test
+{lean}`k`-form vanishes, since there are no nonzero $`(k + 1)`-forms. -/
 theorem extDerivCLM_eq_zero_of_finrank_le (h : Module.finrank ℝ E ≤ k) :
     (extDerivCLM : TestForm I M k →L[ℝ] TestForm I M (k + 1)) = 0 := by
   ext s : 1
@@ -229,11 +244,13 @@ theorem extDerivCLM_eq_zero_of_finrank_le (h : Module.finrank ℝ E ≤ k) :
 
 /-! ### Smooth multipliers and the Leibniz rule -/
 
-/-- **Exterior multiplication by `dρ`** on test forms, for a smooth function `ρ`, as a continuous
-linear map from test `k`-forms to test `(k + 1)`-forms: the underlying differential form of
-`extDerivWedgeCLM ρ s` is `dρ ∧ α` for the underlying form `α` of `s`
-(`TauCeti.TestForm.formEquiv_extDerivWedgeCLM_apply`). It is the commutator of the exterior
-derivative with multiplication by `ρ` (`TauCeti.TestForm.extDerivCLM_smulLeftCLM`). -/
+/-- *Exterior multiplication by $`d\rho`* on test forms, for a smooth function {lean}`ρ`, as a
+continuous linear map from test {lean}`k`-forms to test $`(k + 1)`-forms: the underlying
+differential form of {name}`TauCeti.TestForm.extDerivWedgeCLM` applied to {lean}`ρ` and $`s` is
+$`d\rho \wedge \alpha` for the underlying form $`\alpha` of $`s`
+({forward}`TauCeti.TestForm.formEquiv_extDerivWedgeCLM_apply`). It is the commutator of the exterior
+derivative with multiplication by {lean}`ρ` ({forward}`TauCeti.TestForm.extDerivCLM_smulLeftCLM`).
+-/
 def extDerivWedgeCLM (ρ : C^∞⟮I, M; ℝ⟯) : TestForm I M k →L[ℝ] TestForm I M (k + 1) :=
   smoothFormOperatorCLM (SmoothForm.extDerivWedgeₗ ρ k) fun s x hs ↦ by
     ext v
@@ -241,8 +258,9 @@ def extDerivWedgeCLM (ρ : C^∞⟮I, M; ℝ⟯) : TestForm I M k →L[ℝ] Test
       SmoothBundleForm.coe_ofContMDiffSection, hs.self_of_nhds]
     simp
 
-/-- The differential form of `dρ ∧ s` is the wedge product of `dρ` with the differential form of
-`s`. The degree `0 + 1 + k` of the wedge is identified with `k + 1` by `Fin.cast`. -/
+/-- The differential form of $`d\rho \wedge s` is the wedge product of $`d\rho` with the
+differential form of {lean}`s`. The degree $`0 + 1 + k` of the wedge is identified with $`k + 1` by
+{name}`Fin.cast`. -/
 @[simp]
 theorem formEquiv_extDerivWedgeCLM_apply (ρ : C^∞⟮I, M; ℝ⟯) (s : TestForm I M k) (x : M)
     (v : Fin (k + 1) → TangentSpace I x) :
@@ -252,7 +270,7 @@ theorem formEquiv_extDerivWedgeCLM_apply (ρ : C^∞⟮I, M; ℝ⟯) (s : TestFo
   rw [extDerivWedgeCLM, formEquiv_smoothFormOperatorCLM_apply, SmoothForm.extDerivWedgeₗ_apply,
     SmoothBundleForm.coe_ofContMDiffSection]
 
-/-- `dρ ∧ s` vanishes wherever `s` does. -/
+/-- $`d\rho \wedge s` vanishes wherever {lean}`s` does. -/
 theorem tsupport_extDerivWedgeCLM_subset (ρ : C^∞⟮I, M; ℝ⟯) (s : TestForm I M k) :
     closure {x | extDerivWedgeCLM ρ s x ≠ 0} ⊆ closure {x | s x ≠ 0} := by
   refine closure_mono fun x hx hs ↦ hx ?_
@@ -262,8 +280,8 @@ theorem tsupport_extDerivWedgeCLM_subset (ρ : C^∞⟮I, M; ℝ⟯) (s : TestFo
     (formEquiv_apply_eq_zero_iff (s := s)).2 hs]
   simp
 
-/-- **The Leibniz rule** `d (ρ s) = dρ ∧ s + ρ ds` for a smooth function `ρ` times a test form
-`s`. -/
+/-- *The Leibniz rule* $`d(\rho s) = d\rho \wedge s + \rho \, ds` for a smooth function {lean}`ρ`
+times a test form {lean}`s`. -/
 theorem extDerivCLM_smulLeftCLM (ρ : C^∞⟮I, M; ℝ⟯) (s : TestForm I M k) :
     extDerivCLM (BundleTest.smulLeftCLM ρ s) =
       extDerivWedgeCLM ρ s + BundleTest.smulLeftCLM ρ (extDerivCLM s) := by
@@ -308,9 +326,9 @@ theorem dsupport_smul_of_ne_zero {a : ℝ} (ha : a ≠ 0) (T : Current I M k) :
 
 variable [I.Boundaryless] [T2Space M] [LindelofSpace M]
 
-/-- The **boundary** of currents: a `(k + 1)`-current `T` is sent to the `k`-current
-`∂T = T ∘ d`, with `d` the exterior derivative of test forms. It is continuous for the topologies
-of uniform convergence on compact sets of tests. -/
+/-- The *boundary* of currents: a $`(k + 1)`-current $`T` is sent to the {lean}`k`-current
+$`\partial T = T \circ d`, with $`d` the exterior derivative of test forms. It is continuous for the
+topologies of uniform convergence on compact sets of tests. -/
 def boundaryCLM : Current I M (k + 1) →L[ℝ] Current I M k :=
   TestForm.extDerivCLM.precompCompactConvergenceCLM ℝ
 
@@ -320,7 +338,7 @@ theorem boundaryCLM_apply (T : Current I M (k + 1)) (s : TestForm I M k) :
     boundaryCLM T s = T (TestForm.extDerivCLM s) :=
   ContinuousLinearMap.precompCompactConvergenceCLM_apply_apply _ _ _
 
-/-- **`∂ ∘ ∂ = 0`** on currents. -/
+/-- *$`\partial \circ \partial = 0`* on currents. -/
 @[simp]
 theorem boundaryCLM_boundaryCLM (T : Current I M (k + 2)) :
     boundaryCLM (boundaryCLM T) = 0 := by
@@ -328,7 +346,7 @@ theorem boundaryCLM_boundaryCLM (T : Current I M (k + 2)) :
   rw [boundaryCLM_apply, boundaryCLM_apply, TestForm.extDerivCLM_extDerivCLM, map_zero]
   exact (_root_.zero_apply (F := Current I M k) s).symm
 
-/-- **`∂ ∘ ∂ = 0`** on currents, as an identity of continuous linear maps. -/
+/-- *$`\partial \circ \partial = 0`* on currents, as an identity of continuous linear maps. -/
 @[simp]
 theorem boundaryCLM_comp_boundaryCLM :
     (boundaryCLM ∘L boundaryCLM : Current I M (k + 2) →L[ℝ] Current I M k) = 0 := by
@@ -350,20 +368,23 @@ theorem dsupport_boundaryCLM_subset (T : Current I M (k + 1)) :
   obtain ⟨U, hU, hxU, hTU⟩ := BundleTest.notMem_dsupport_iff.1 h
   exact BundleTest.notMem_dsupport_iff.2 ⟨U, hU, hxU, isVanishingOn_boundaryCLM hTU⟩ hx
 
-/-- The **interior product** `T⌞dρ` of a `(k + 1)`-current `T` with the differential of a smooth
-function `ρ`: the `k`-current `s ↦ T (dρ ∧ s)`, the transpose of exterior multiplication by `dρ`.
-It is continuous for the topologies of uniform convergence on compact sets of tests. -/
+/-- The *interior product* $`T \llcorner d\rho` of a $`(k + 1)`-current $`T` with the differential
+of a smooth function {lean}`ρ`: the {lean}`k`-current $`s \mapsto T(d\rho \wedge s)`, the transpose
+of exterior multiplication by $`d\rho`. It is continuous for the topologies of uniform convergence
+on compact sets of tests. -/
 def extDerivWedgeDualCLM (ρ : C^∞⟮I, M; ℝ⟯) : Current I M (k + 1) →L[ℝ] Current I M k :=
   (TestForm.extDerivWedgeCLM ρ).precompCompactConvergenceCLM ℝ
 
-/-- The interior product `T⌞dρ` evaluates a test form `s` as `T (dρ ∧ s)`. -/
+/-- The interior product $`T \llcorner d\rho` evaluates a test form {lean}`s` as
+$`T(d\rho \wedge s)`. -/
 @[simp]
 theorem extDerivWedgeDualCLM_apply (ρ : C^∞⟮I, M; ℝ⟯) (T : Current I M (k + 1))
     (s : TestForm I M k) :
     extDerivWedgeDualCLM ρ T s = T (TestForm.extDerivWedgeCLM ρ s) :=
   ContinuousLinearMap.precompCompactConvergenceCLM_apply_apply _ _ _
 
-/-- **The boundary of a product with a smooth function**: `∂(ρ T) = ρ ∂T - T⌞dρ`. -/
+/-- *The boundary of a product with a smooth function*:
+$`\partial(\rho T) = \rho \partial T - T \llcorner d\rho`. -/
 theorem boundaryCLM_smulLeftDualCLM (ρ : C^∞⟮I, M; ℝ⟯) (T : Current I M (k + 1)) :
     boundaryCLM (BundleTest.smulLeftDualCLM ρ T) =
       BundleTest.smulLeftDualCLM ρ (boundaryCLM T) - extDerivWedgeDualCLM ρ T := by
@@ -375,10 +396,10 @@ theorem boundaryCLM_smulLeftDualCLM (ρ : C^∞⟮I, M; ℝ⟯) (T : Current I M
 open CategoryTheory
 
 variable (I M) in
-/-- The **chain complex of currents**: the `ℕ`-indexed native chain complex whose term in degree
-`k` is the space of `k`-currents and whose differential is the boundary. Its differential out of
-degree zero vanishes (`TauCeti.Current.chainComplex_d_zero`); its extension by zero in negative
-degrees is `TauCeti.Current.chainComplexInt`.
+/-- The *chain complex of currents*: the $`\mathbb{N}`-indexed native chain complex whose term in
+degree $`k` is the space of $`k`-currents and whose differential is the boundary. Its differential
+out of degree zero vanishes ({forward}`TauCeti.Current.chainComplex_d_zero`); its extension by zero
+in negative degrees is {forward}`TauCeti.Current.chainComplexInt`.
 
 The body is exposed so that the terms of the complex are definitionally the spaces of currents. -/
 @[expose] def chainComplex : ChainComplex (ModuleCat ℝ) ℕ :=
@@ -398,23 +419,23 @@ theorem chainComplex_d_apply (T : Current I M (k + 1)) :
   simp only [chainComplex, ChainComplex.of_d]
   rfl
 
-/-- **A `0`-current has zero boundary**: the differential of the chain complex of currents out of
+/-- *A $`0`-current has zero boundary*: the differential of the chain complex of currents out of
 degree zero vanishes. -/
 theorem chainComplex_d_zero (j : ℕ) : (chainComplex I M).d 0 j = 0 :=
   (chainComplex I M).shape 0 j (by simp)
 
 variable (I M) in
-/-- The **chain complex of currents in integer degrees**: the chain complex of currents
-`TauCeti.Current.chainComplex` extended by zero in negative degrees. Its term in degree `k ≥ 0`
-is the space of `k`-currents (`TauCeti.Current.chainComplexIntXIso`), its terms in negative
-degrees are zero (`TauCeti.Current.isZero_chainComplexInt_X`), and its differential is the
-boundary (`TauCeti.Current.chainComplexInt_d_apply`). -/
+/-- The *chain complex of currents in integer degrees*: the chain complex of currents
+{name}`TauCeti.Current.chainComplex` extended by zero in negative degrees. Its term in degree
+$`k \ge 0` is the space of $`k`-currents ({forward}`TauCeti.Current.chainComplexIntXIso`), its terms
+in negative degrees are zero ({forward}`TauCeti.Current.isZero_chainComplexInt_X`), and its
+differential is the boundary ({forward}`TauCeti.Current.chainComplexInt_d_apply`). -/
 def chainComplexInt : ChainComplex (ModuleCat ℝ) ℤ :=
   (chainComplex I M).extend ComplexShape.embeddingDownNatDownInt
 
 variable (I M) in
-/-- The term of degree `k ≥ 0` of the chain complex of currents in integer degrees is the space of
-`k`-currents. -/
+/-- The term of degree $`k \ge 0` of the chain complex of currents in integer degrees is the space
+of {lean}`k`-currents. -/
 def chainComplexIntXIso (k : ℕ) :
     (chainComplexInt I M).X k ≅ ModuleCat.of ℝ (Current I M k) :=
   (chainComplex I M).extendXIso _ rfl
@@ -436,8 +457,8 @@ theorem chainComplexInt_d_apply (T : Current I M (k + 1)) :
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, Iso.inv_hom_id_apply]
   exact congrArg (ConcreteCategory.hom (chainComplexIntXIso I M k).inv) (chainComplex_d_apply T)
 
-/-- **A `0`-current has zero boundary into degree `-1`**: the differential of the chain complex of
-currents in integer degrees from degree `0` to degree `-1` vanishes. -/
+/-- *A $`0`-current has zero boundary into degree $`-1`*: the differential of the chain complex of
+currents in integer degrees from degree $`0` to degree $`-1` vanishes. -/
 theorem chainComplexInt_d_zero_neg_one : (chainComplexInt I M).d 0 (-1) = 0 :=
   (isZero_chainComplexInt_X (by norm_num)).eq_of_tgt _ _
 

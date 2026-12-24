@@ -8,15 +8,17 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Topology.Algebra.Support
 
+set_option doc.verso true
+
 /-!
 # Smooth linear multipliers
 
-A smooth family `A x : F →L[𝕜] G` acts linearly on smooth vector-valued maps by
-`f x ↦ A x (f x)`. This action does not enlarge closed support, and it preserves
-closed support when every `A x` is injective.
+A smooth family $`A(x)`, a continuous $`\Bbbk`-linear map from $`F` to $`G`, acts linearly on smooth
+vector-valued maps by $`f(x) \mapsto A(x)(f(x))`. This action does not enlarge closed support, and
+it preserves closed support when every $`A(x)` is injective.
 
-Smoothness uses Mathlib's `ContMDiff.clm_apply`. Compact chart seminorm bounds
-for this action are proved in `ContMDiffMap.Chart.CLMApply`.
+Smoothness uses Mathlib's {name}`ContMDiff.clm_apply`. Compact chart seminorm bounds
+for this action are proved in the module TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CLMApply.
 -/
 
 public section

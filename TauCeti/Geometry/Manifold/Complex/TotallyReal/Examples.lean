@@ -9,24 +9,28 @@ public import TauCeti.Geometry.Manifold.Complex.TotallyReal.Basic
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.CoordinateSpace
 public import TauCeti.LinearAlgebra.TotallyReal.Complex
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Model examples of totally real embeddings
 
-The real locus in complex coordinate space, in particular the real line in `ℂ`, and the unit
-circle give totally real embeddings.
-Complex tangent planes fail the maximal-total-reality test, and a real line in complex dimension
-two fails the half-dimension condition. The statements use the native constant smooth structure
-for multiplication by `I`, interpreted pointwise, and allow every embedding regularity.
+The real locus in complex coordinate space, in particular the real line in $`\mathbb{C}`, and the
+unit circle give totally real embeddings. Complex tangent planes fail the maximal-total-reality
+test, and a real line in complex dimension two fails the half-dimension condition. The statements
+use the native constant smooth structure for multiplication by $`I`, interpreted pointwise, and
+allow every embedding regularity.
 
-The real locus is also Lagrangian for the standard symplectic form `ω₀ = Σ_j ds_j ∧ dt_j`, and the
-Lagrangian comparison recovers its total reality both for `I`, which `ω₀` tames, and for `-I`,
-which `-ω₀` tames. The conclusion does not depend on the sign of the complex structure, in
-agreement with `isTotallyRealEmbedding_neg_iff`.
+The real locus is also Lagrangian for the standard symplectic form
+$`\omega_0 = \Sigma_j ds_j \land dt_j`, and the Lagrangian comparison recovers its total reality
+both for $`I`, which $`\omega_0` tames, and for $`-I`, which $`-\omega_0` tames. The conclusion does
+not depend on the sign of the complex structure, in agreement with
+{name (full := TauCeti.isTotallyRealEmbedding_neg_iff)}`isTotallyRealEmbedding_neg_iff`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix B.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix B.
 -/
 
 public noncomputable section
@@ -63,9 +67,10 @@ theorem isTotallyRealEmbedding_realLocus {ι : Type*} [Fintype ι] (n : ℕ∞ω
   rw [LinearMap.finrank_range_of_inj hinj]
   simp [Module.finrank_pi_fintype, Nat.mul_comm]
 
-/-- The real line is a totally real embedding into `ℂ` for the standard complex structure, for
-every regularity: the case of a single coordinate of `TauCeti.isTotallyRealEmbedding_realLocus`,
-with the real line `ℝ` itself as domain. -/
+/-- The real line is a totally real embedding into $`\mathbb{C}` for the standard complex structure,
+for every regularity: the case of a single coordinate of
+{name}`TauCeti.isTotallyRealEmbedding_realLocus`, with the real line $`\mathbb{R}` itself as domain.
+-/
 theorem isTotallyRealEmbedding_ofRealCLM (n : ℕ∞ω) :
     IsTotallyRealEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) n
       (AlmostComplexStructure.ofComplexModule ℂ).constSmooth.almostComplexStructureAt
@@ -143,10 +148,11 @@ section Lagrangian
 
 variable {ι : Type*} [Fintype ι]
 
-/-! The Lagrangian comparison recovers the smooth case of `isTotallyRealEmbedding_realLocus`:
-the real locus, Lagrangian for `Σ_j ds_j ∧ dt_j`, is totally real for multiplication by `I`,
-which that form tames, and, Lagrangian for `-Σ_j ds_j ∧ dt_j`, is totally real for
-multiplication by `-I`, which the reversed form tames. -/
+/-! The Lagrangian comparison recovers the smooth case of
+{forward}`isTotallyRealEmbedding_realLocus`: the real locus, Lagrangian for
+$`\Sigma_j ds_j \land dt_j`, is totally real for multiplication by {name}`I`, which that form tames,
+and, Lagrangian for $`-\Sigma_j ds_j \land dt_j`, is totally real for multiplication by $`-I`, which
+the reversed form tames. -/
 
 example :
     IsTotallyRealEmbedding 𝓘(ℝ, ι → ℝ) 𝓘(ℝ, ι → ℂ) ∞

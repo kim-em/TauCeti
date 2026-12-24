@@ -10,39 +10,44 @@ public import Mathlib.RingTheory.Noetherian.Defs
 
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Rueckert
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic stalks are Noetherian
 
-The ring `𝒪_{X, x}` of germs of holomorphic functions at a point of a finite-dimensional complex
-manifold without boundary is Noetherian. In a chart this is the ring of convergent power series
-in `n` variables, and the proof is the classical induction on `n` through Weierstrass preparation
-and division.
+The ring $`\mathcal{O}_{X, x}` of germs of holomorphic functions at a point of a finite-dimensional
+complex manifold without boundary is Noetherian. In a chart this is the ring of convergent power
+series in $`n` variables, and the proof is the classical induction on $`n` through Weierstrass
+preparation and division.
 
-In dimension zero the stalk is `ℂ`. For the inductive step from `Fin n → ℂ` to
-`(Fin n → ℂ) × ℂ` at `(0, 0)`, vertical polynomial evaluation satisfies the Rückert hypotheses
-with respect to distinguished polynomials
-(`TauCeti.holomorphicStructureSheaf.isRueckert_evalVertical`), and Rückert's Noetherian descent
-(`RingHom.IsRueckert.isNoetherianRing`) passes Noetherianity from `𝒪_{Fin n → ℂ, 0}` to
-`𝒪_{(Fin n → ℂ) × ℂ, (0, 0)}`.
+In dimension zero the stalk is $`\mathbb{C}`. For the inductive step from {forward_lean}`Fin n → ℂ`
+to {forward_lean}`(Fin n → ℂ) × ℂ` at $`(0, 0)`, vertical polynomial evaluation satisfies the
+Rückert hypotheses with respect to distinguished polynomials
+({name}`TauCeti.holomorphicStructureSheaf.isRueckert_evalVertical`), and Rückert's Noetherian
+descent ({name}`RingHom.IsRueckert.isNoetherianRing`) passes Noetherianity from
+$`\mathcal{O}_{\operatorname{Fin}(n) \to \mathbb{C}, 0}` to
+$`\mathcal{O}_{(\operatorname{Fin}(n) \to \mathbb{C}) \times \mathbb{C}, (0, 0)}`.
 
-Dimension induction and chart pullback (`TauCeti.holomorphicStructureSheaf.stalk_induction`) then
-extend the result to every finite-dimensional complex manifold without boundary. Through the
+Dimension induction and chart pullback ({name}`TauCeti.holomorphicStructureSheaf.stalk_induction`)
+then extend the result to every finite-dimensional complex manifold without boundary. Through the
 comparison of holomorphic and complex-smooth germs, the same holds for the stalks of Mathlib's
 complex-smooth structure sheaf.
 
 ## Main declarations
 
-* `TauCeti.holomorphicStructureSheaf.stalkIsNoetherianRing`: holomorphic stalks are Noetherian.
-* `TauCeti.holomorphicStructureSheaf.smoothStalkIsNoetherianRing`: so are the stalks of the
+* {forward}`TauCeti.holomorphicStructureSheaf.stalkIsNoetherianRing`: holomorphic stalks are
+  Noetherian.
+* {forward}`TauCeti.holomorphicStructureSheaf.smoothStalkIsNoetherianRing`: so are the stalks of the
   complex-smooth structure sheaf.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, Chapter VI.
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Ch. II, §B.
-* H. Grauert, R. Remmert, *Coherent Analytic Sheaves*, Ch. 2.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.2.5.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, Chapter VI.
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Ch. II, §B.
+* H. Grauert, R. Remmert, _Coherent Analytic Sheaves_, Ch. 2.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.2.5.
 -/
 
 public noncomputable section

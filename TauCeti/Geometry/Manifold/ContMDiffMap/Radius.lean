@@ -7,19 +7,21 @@ module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
+set_option doc.verso true
+
 /-!
 # Smooth radii inside product neighbourhoods
 
-A neighbourhood of a constant section in `M × V` contains a closed ball of positive smooth
+A neighbourhood of a constant section in $`M \times V` contains a closed ball of positive smooth
 radius in each fibre, and the radius can be chosen below any positive lower semicontinuous
-bound. The radius can tend to zero at infinity; no uniform radius or compactness of `M` is
+bound. The radius can tend to zero at infinity; no uniform radius or compactness of $`M` is
 required. This is the shrinking step used to fit normal disc bundles
 inside prescribed neighbourhoods before constructing tubular coordinates.
 
 The construction uses Mathlib's convex-valued smooth selection theorem
-`exists_contMDiffMap_forall_mem_convex_of_local_const`.
+{name}`exists_contMDiffMap_forall_mem_convex_of_local_const`.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public section

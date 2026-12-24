@@ -10,28 +10,36 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Holder.Basic
 public import TauCeti.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder functions for the Riemannian distance lie in `C^{0,α}` of a compact chart atlas
+# Hölder functions for the Riemannian distance lie in $`C^{0,\alpha}` of a compact chart atlas
 
-Let `M` be a boundaryless `C¹` manifold with a continuous Riemannian metric whose distance is the
-metric of `M`. On a compact subset of an extended chart target, the inverse chart is Lipschitz from
+Let $`M` be a boundaryless $`C^1` manifold with a continuous Riemannian metric whose distance is the
+metric of $`M`. On a compact subset of an extended chart target, the inverse chart is Lipschitz from
 the norm distance of the model space to the Riemannian distance
-(`TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_extChartAt_symm_of_isCompact`); this file
-fixes such a Lipschitz constant on each piece of a compact chart atlas `A`.
+({name}`TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_extChartAt_symm_of_isCompact`); this
+file fixes such a Lipschitz constant on each piece of a compact chart atlas $`A`.
 
-Consequently a function `M → F` that is `α`-Hölder for the Riemannian distance is `α`-Hölder in
-the coordinates of every piece of `A`, and the Hölder space of the metric space `M` maps
-continuously into the atlas Hölder space `C^{0,α}(M, F)`
-(`TauCeti.CompactChartAtlas.CkHolderSpace.ofHolderSpaceL`).
+Consequently a function $`M \to F` that is $`\alpha`-Hölder for the Riemannian distance is
+$`\alpha`-Hölder in the coordinates of every piece of $`A`, and the Hölder space of the metric space
+$`M` maps continuously into the atlas Hölder space $`C^{0,\alpha}(M, F)`
+({forward}`TauCeti.CompactChartAtlas.CkHolderSpace.ofHolderSpaceL`).
 
 ## Main results
 
-* `TauCeti.CompactChartAtlas.lipschitzOnWith_chartSymmLipschitzConst`: the inverse chart of the
-  atlas is Lipschitz on each piece with constant `chartSymmLipschitzConst`.
-* `TauCeti.CompactChartAtlas.CkHolderSpace.ofHolderSpaceL`: the continuous linear inclusion
-  `HolderSpace α M F → A.CkHolderSpace 0 α F`, with `coe_ofHolderSpaceL`,
-  `ofHolderSpaceL_injective` and the operator-norm bound `opNorm_ofHolderSpaceL_le`.
+* {forward}`TauCeti.CompactChartAtlas.lipschitzOnWith_chartSymmLipschitzConst`: the inverse chart of
+  the atlas is Lipschitz on each piece with constant
+  {forward (full := TauCeti.CompactChartAtlas.chartSymmLipschitzConst)}`chartSymmLipschitzConst`.
+* {forward}`TauCeti.CompactChartAtlas.CkHolderSpace.ofHolderSpaceL`: the continuous linear inclusion
+  $`\operatorname{HolderSpace}(\alpha, M, F) \to \operatorname{CkHolderSpace}(A, 0, \alpha, F)`,
+  with
+  {forward (full := TauCeti.CompactChartAtlas.CkHolderSpace.coe_ofHolderSpaceL)}`coe_ofHolderSpaceL`,
+  {forward (full := TauCeti.CompactChartAtlas.CkHolderSpace.ofHolderSpaceL_injective)}`ofHolderSpaceL_injective`
+  and the operator-norm bound
+  {forward (full := TauCeti.CompactChartAtlas.CkHolderSpace.opNorm_ofHolderSpaceL_le)}`opNorm_ofHolderSpaceL_le`.
 -/
 
 public section
@@ -62,13 +70,13 @@ private theorem exists_lipschitzOnWith_piece (i : A.ι) :
     ((A.piece i).isCompact.image continuous_subtypeVal)
     (image_subset_iff.mpr fun z _ ↦ z.property)
 
-/-- A Lipschitz constant of the inverse chart of the atlas `A` on its `i`th piece, from
-`TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_extChartAt_symm_of_isCompact`. -/
+/-- A Lipschitz constant of the inverse chart of the atlas {lean}`A` on its {lean}`i`th piece, from
+{name}`TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_extChartAt_symm_of_isCompact`. -/
 def chartSymmLipschitzConst (i : A.ι) : ℝ≥0 :=
   (A.exists_lipschitzOnWith_piece i).choose
 
-/-- The inverse chart of the atlas `A` is Lipschitz on the `i`th piece with constant
-`A.chartSymmLipschitzConst i`. -/
+/-- The inverse chart of the atlas {lean}`A` is Lipschitz on the {lean}`i`th piece with constant
+{lean}`A.chartSymmLipschitzConst i`. -/
 theorem lipschitzOnWith_chartSymmLipschitzConst (i : A.ι) :
     LipschitzOnWith (A.chartSymmLipschitzConst i) (extChartAt I (A.center i)).symm
       (Subtype.val '' (A.piece i : Set (extChartAt I (A.center i)).target)) :=
@@ -84,9 +92,10 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
 namespace CkHolderSpace
 
-/-- An element `f` of the Hölder space for the Riemannian distance has, on the `i`th piece, an
-order-zero coordinate derivative whose values oscillate by at most `[f]_α L^α |z - w|^α`, where
-`L` is the Lipschitz constant of the inverse chart. -/
+/-- An element {lean}`f` of the Hölder space for the Riemannian distance has, on the {lean}`i`th
+piece, an order-zero coordinate derivative whose values oscillate by at most
+$`[f]_{\alpha} L^{\alpha} |z - w|^{\alpha}`, where $`L` is the Lipschitz constant of the inverse
+chart. -/
 private theorem norm_chartIteratedFDeriv_ofContinuous_sub_le (f : HolderSpace α M F) (i : A.ι)
     {z w : (extChartAt I (A.center i)).target}
     (hz : z ∈ (A.piece i : Set (extChartAt I (A.center i)).target))
@@ -107,8 +116,8 @@ private theorem norm_chartIteratedFDeriv_ofContinuous_sub_le (f : HolderSpace α
   exact hL
 
 variable (A) in
-/-- A function that is `α`-Hölder for the Riemannian distance belongs to the atlas Hölder space
-`C^{0,α}(M, F)`. -/
+/-- A function that is {lean}`α`-Hölder for the Riemannian distance belongs to the atlas Hölder
+space $`C^{0,\alpha}(M, F)`. -/
 def ofHolderSpace (f : HolderSpace α M F) : A.CkHolderSpace 0 α F :=
   mk (ContMDiffMap.ofContinuous f f.continuous) fun i ↦
     ContMDiffMap.MemChartHolder.of_norm_sub_le fun _ hz _ hw ↦
@@ -144,10 +153,10 @@ theorem norm_ofHolderSpace_le (f : HolderSpace α M F) :
 
 variable (A α F)
 
-/-- **Hölder functions for the Riemannian distance are `C^{0,α}` in charts.** On a boundaryless
-`C¹` manifold with a continuous Riemannian metric, the inclusion of the Hölder space of the metric
-space `M` into the Hölder space `C^{0,α}(M, F)` of a compact chart atlas, as a continuous linear
-map. -/
+/-- *Hölder functions for the Riemannian distance are $`C^{0,\alpha}` in charts.* On a boundaryless
+$`C^1` manifold with a continuous Riemannian metric, the inclusion of the Hölder space of the metric
+space {lean}`M` into the Hölder space $`C^{0,\alpha}(M, F)` of a compact chart atlas, as a
+continuous linear map. -/
 def ofHolderSpaceL : HolderSpace α M F →L[ℝ] A.CkHolderSpace 0 α F :=
   LinearMap.mkContinuous
     { toFun := ofHolderSpace A
@@ -158,7 +167,8 @@ def ofHolderSpaceL : HolderSpace α M F →L[ℝ] A.CkHolderSpace 0 α F :=
 variable {A α F}
 
 /-- The operator norm of the inclusion of the Hölder space for the Riemannian distance is at most
-`1 + ∑ᵢ Lᵢ^α`, where `Lᵢ` is the Lipschitz constant of the inverse chart on the `i`th piece. -/
+$`1 + \sum_i L_i^\alpha`, where $`L_i` is the Lipschitz constant of the inverse chart on the $`i`th
+piece. -/
 theorem opNorm_ofHolderSpaceL_le :
     ‖ofHolderSpaceL A α F‖ ≤ 1 + ∑ i, (A.chartSymmLipschitzConst i : ℝ) ^ (α : ℝ) :=
   LinearMap.mkContinuous_norm_le _

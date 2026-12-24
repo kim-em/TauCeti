@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Analysis.Calculus.QuotientRange
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth quotient coordinates over manifold parameters
 
 A family of split injections parametrized by a manifold admits a fixed closed complement
-near each parameter. If the family is `C^n` on an open domain, its quotient-coordinate
-operators are `C^n` on a single smaller open domain, including when `n = ∞`.
+near each parameter. If the family is $`C^n` on an open domain, its quotient-coordinate
+operators are $`C^n` on a single smaller open domain, including when $`n = \infty`.
 
 These operators give fixed model fibres for normal-bundle charts: the quotient of the
 ambient model space by the range of a coordinate differential is identified with the
-complement by `ContinuousLinearMap.quotientRangeEquiv`. Regularity is checked on ambient
+complement by {name}`ContinuousLinearMap.quotientRangeEquiv`. Regularity is checked on ambient
 representatives, before assigning a smooth structure to the total quotient bundle.
 
 The neighbourhood theorem uses regularity on an open domain, rather than regularity
 only at its centre. This distinction matters at smooth order: smoothness at one point
 does not in general give one neighbourhood on which the family is smooth.
 
-The same coordinates give smooth local frames of annihilators: if the family consists of
-injections of `𝕜ᵏ` into a space of dimension `k + r`, the coordinates of the quotient coordinate
-operators in a basis of the complement are `r` covectors depending `C^n` on the parameter, linearly
-independent and annihilating the range at every point
-(`ContMDiffOn.exists_contMDiffOn_linearIndependent_comp_eq_zero`). This adapts the chart
-construction of conormal frames (`chartConormalFrame` in
-`TauCeti/Geometry/Manifold/VectorBundle/Cotangent/Conormal/Subbundle.lean`).
+The same coordinates give smooth local frames of annihilators: if the family consists of injections
+of $`\mathbb{k}^k` into a space of dimension $`k + r`, the coordinates of the quotient coordinate
+operators in a basis of the complement are $`r` covectors depending $`C^n` on the parameter,
+linearly independent and annihilating the range at every point
+({forward}`ContMDiffOn.exists_contMDiffOn_linearIndependent_comp_eq_zero`). This adapts the chart
+construction of conormal frames
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Conormal.Subbundle")}`chartConormalFrame`
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Conormal.Subbundle`).
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the normal-bundle
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the normal-bundle
 construction preceding Theorem 6.24.
 -/
 
@@ -61,28 +65,28 @@ theorem ContMDiffWithinAt.quotientRangeCoordinate [CompleteSpace (E × G)]
       (fun y => (A y).quotientRangeCoordinate B) s x :=
   (contDiffAt_id.quotientRangeCoordinate B h).contMDiffAt.comp_contMDiffWithinAt x hA
 
-/-- Quotient-coordinate operators are `C^n` at a parameter where the fixed complement
-is valid and the operator family is `C^n`. -/
+/-- Quotient-coordinate operators are $`C^n` at a parameter where the fixed complement
+is valid and the operator family is $`C^n`. -/
 theorem ContMDiffAt.quotientRangeCoordinate [CompleteSpace (E × G)]
     (hA : ContMDiffAt I 𝓘(𝕜, E →L[𝕜] F) n A x) (B : G →L[𝕜] F)
     (h : ((A x).coprod B).IsInvertible) :
     ContMDiffAt I 𝓘(𝕜, F →L[𝕜] G) n (fun y => (A y).quotientRangeCoordinate B) x :=
   (hA.contMDiffWithinAt.quotientRangeCoordinate B h).contMDiffAt univ_mem
 
-/-- A fixed complement gives `C^n` quotient-coordinate operators throughout any
-domain on which it is valid and the operator family is `C^n`. -/
+/-- A fixed complement gives $`C^n` quotient-coordinate operators throughout any
+domain on which it is valid and the operator family is $`C^n`. -/
 theorem ContMDiffOn.quotientRangeCoordinate [CompleteSpace (E × G)]
     (hA : ContMDiffOn I 𝓘(𝕜, E →L[𝕜] F) n A s) (B : G →L[𝕜] F)
     (h : ∀ y ∈ s, ((A y).coprod B).IsInvertible) :
     ContMDiffOn I 𝓘(𝕜, F →L[𝕜] G) n (fun y => (A y).quotientRangeCoordinate B) s :=
   fun y hy => (hA y hy).quotientRangeCoordinate B (h y hy)
 
-/-- A `C^n` operator family on an open manifold domain, split injective at one point,
-admits a fixed closed complementary fibre and `C^n` quotient coordinates on one open
+/-- A $`C^n` operator family on an open manifold domain, split injective at one point,
+admits a fixed closed complementary fibre and $`C^n` quotient coordinates on one open
 neighbourhood of that point. Smooth and analytic orders are included.
 
 The complement is valid at every point of the neighbourhood, so
-`ContinuousLinearMap.quotientRangeEquiv` identifies every moving quotient with this
+{name}`ContinuousLinearMap.quotientRangeEquiv` identifies every moving quotient with this
 same model fibre. Completeness is required only of the ambient model. -/
 theorem ContMDiffOn.exists_contMDiffOn_quotientRangeCoordinate [CompleteSpace F]
     (hA : ContMDiffOn I 𝓘(𝕜, E →L[𝕜] F) n A s) (hs : IsOpen s) (hx : x ∈ s)
@@ -101,11 +105,12 @@ theorem ContMDiffOn.exists_contMDiffOn_quotientRangeCoordinate [CompleteSpace F]
   exact (hA.mono inter_subset_right).quotientRangeCoordinate Q.subtypeL
     (fun y hy => hInv y hy.1)
 
-/-- **Smooth local frames of annihilators.** Let `A y : 𝕜ᵏ →L[𝕜] F` be a family of operators,
-depending `C^n` on `y` in an open set `s`, into a space of dimension `k + r`, and injective at a
-point `x` of `s`. Near `x` there are `r` covectors `c j y`, depending `C^n` on `y`, which at every
-point are linearly independent and annihilate the range of `A y`. They are the coordinates of the
-quotient coordinate operators of `A y` for a fixed complement of the range of `A x`. -/
+/-- *Smooth local frames of annihilators.* Let $`A(y)`, a continuous $`\mathbb{k}`-linear map from
+$`\mathbb{k}^k` to $`F`, be a family of operators, depending $`C^n` on $`y` in an open set
+{lean}`s`, into a space of dimension $`k + r`, and injective at a point {lean}`x` of {lean}`s`. Near
+{lean}`x` there are {lean}`r` covectors $`c(j, y)`, depending $`C^n` on $`y`, which at every point
+are linearly independent and annihilate the range of $`A(y)`. They are the coordinates of the
+quotient coordinate operators of $`A(y)` for a fixed complement of the range of {lean}`A x`. -/
 theorem ContMDiffOn.exists_contMDiffOn_linearIndependent_comp_eq_zero [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 F] {k r : ℕ} {A : M → (Fin k → 𝕜) →L[𝕜] F}
     (hA : ContMDiffOn I 𝓘(𝕜, (Fin k → 𝕜) →L[𝕜] F) n A s) (hs : IsOpen s) (hx : x ∈ s)

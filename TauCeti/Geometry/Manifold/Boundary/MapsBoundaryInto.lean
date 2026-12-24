@@ -13,12 +13,12 @@ set_option doc.verso true
 /-!
 # Maps sending the manifold boundary into a subset
 
-Let $`X` be a charted space with model `IX`, possibly with boundary, and $`\iota : L \to M` a map.
-The predicate `TauCeti.MapsBoundaryInto IX u ι` says that $`u : X \to M` sends the manifold boundary
-of $`X` into the image of $`\iota`: the boundary condition $`u(\partial X) \subseteq \iota(L)` of
-boundary value problems for maps from manifolds with boundary, such as pseudoholomorphic curves with
-totally real boundary conditions. The map $`\iota` is a plain map: hypotheses such as total reality
-belong to the theorems that use them.
+Let $`X` be a charted space with model $`IX`, possibly with boundary, and $`\iota : L \to M` a map.
+The predicate {forward}`TauCeti.MapsBoundaryInto`, applied to $`IX`, $`u` and $`\iota`, says that
+$`u : X \to M` sends the manifold boundary of $`X` into the image of $`\iota`: the boundary
+condition $`u(\partial X) \subseteq \iota(L)` of boundary value problems for maps from manifolds
+with boundary, such as pseudoholomorphic curves with totally real boundary conditions. The map
+$`\iota` is a plain map: hypotheses such as total reality belong to the theorems that use them.
 
 ## Main results
 
@@ -30,10 +30,11 @@ belong to the theorems that use them.
   {forward}`TauCeti.mapsBoundaryInto_comp_diffeomorph_iff` for precomposition with a diffeomorphism.
 * {forward}`TauCeti.mapsBoundaryInto_of_boundaryless`: on a manifold without boundary every map
   satisfies every boundary condition.
-* {forward}`TauCeti.MapsBoundaryInto.of_tendsto`: closedness under pointwise limits when `range ι`
-  is closed.
-* {forward}`TauCeti.MapsBoundaryInto.of_subset_closure`: for `range ι` closed and $`u` continuous on
-  the boundary, it suffices to check a subset of the boundary whose closure contains the boundary.
+* {forward}`TauCeti.MapsBoundaryInto.of_tendsto`: closedness under pointwise limits when
+  {forward_lean (ns := TauCeti)}`Set.range ι` is closed.
+* {forward}`TauCeti.MapsBoundaryInto.of_subset_closure`: for
+  {forward_lean (ns := TauCeti)}`Set.range ι` closed and $`u` continuous on the boundary, it
+  suffices to check a subset of the boundary whose closure contains the boundary.
 -/
 
 public section

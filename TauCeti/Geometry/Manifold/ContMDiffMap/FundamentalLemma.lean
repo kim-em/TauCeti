@@ -9,25 +9,29 @@ public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental lemma against complex-valued smooth test functions
 
-A continuous complex-valued function `h` on a σ-compact Hausdorff manifold modelled on a
-finite-dimensional real normed space is determined by its integrals `∫ g h dμ` against the
-compactly supported smooth complex-valued functions `g`, for a locally finite measure `μ` that
-charges every nonempty open set. Locally, if these integrals vanish for every `g` supported in an
-open set `U`, then `h` vanishes on `U`.
+A continuous complex-valued function $`h` on a σ-compact Hausdorff manifold modelled on a
+finite-dimensional real normed space is determined by its integrals $`\int g h \, d\mu` against the
+compactly supported smooth complex-valued functions $`g`, for a locally finite measure $`\mu` that
+charges every nonempty open set. Locally, if these integrals vanish for every $`g` supported in an
+open set $`U`, then $`h` vanishes on $`U`.
 
-This is Mathlib's `IsOpen.ae_eq_zero_of_integral_contMDiff_smul_eq_zero`, tested against the
-complex-valued functions `ContMDiffMap.ofReal φ` and upgraded from almost everywhere to everywhere
-by continuity (`MeasureTheory.Measure.eqOn_open_of_ae_eq`).
+This is Mathlib's {name}`IsOpen.ae_eq_zero_of_integral_contMDiff_smul_eq_zero`, tested against the
+complex-valued functions $`\operatorname{ofReal}(\varphi)` (see {name}`ContMDiffMap.ofReal`) and
+upgraded from almost everywhere to everywhere by continuity
+({name}`MeasureTheory.Measure.eqOn_open_of_ae_eq`).
 
 ## Main results
 
-* `TauCeti.apply_eq_zero_of_forall_integral_contMDiffMap_mul_eq_zero`: the fundamental lemma on
-  an open set.
-* `TauCeti.eq_of_forall_integral_contMDiffMap_mul_eq`: the fundamental lemma.
+* {forward}`TauCeti.apply_eq_zero_of_forall_integral_contMDiffMap_mul_eq_zero`: the fundamental
+  lemma on an open set.
+* {forward}`TauCeti.eq_of_forall_integral_contMDiffMap_mul_eq`: the fundamental lemma.
 -/
 
 public section
@@ -43,9 +47,9 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteDimens
   [SigmaCompactSpace M] [MeasurableSpace M] [BorelSpace M] {μ : Measure M}
   [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
-/-- **The fundamental lemma, locally.** If `∫ g h dμ = 0` for every compactly supported smooth
-complex-valued function `g` supported in an open set `U`, then a function `h` continuous on `U`
-vanishes on `U`. -/
+/-- *The fundamental lemma, locally.* If $`\int g h \, d\mu = 0` for every compactly supported
+smooth complex-valued function $`g` supported in an open set {lean}`U`, then a function {lean}`h`
+continuous on {lean}`U` vanishes on {lean}`U`. -/
 theorem apply_eq_zero_of_forall_integral_contMDiffMap_mul_eq_zero
     {h : M → ℂ} {U : Set M} (hh : ContinuousOn h U) (hU : IsOpen U)
     (H : ∀ g : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport g → tsupport g ⊆ U →
@@ -61,8 +65,8 @@ theorem apply_eq_zero_of_forall_integral_contMDiffMap_mul_eq_zero
   exact Measure.eqOn_open_of_ae_eq ((ae_restrict_iff' hU.measurableSet).2 hae) hU
     hh continuousOn_const hx
 
-/-- **The fundamental lemma.** A continuous complex-valued function `h` is determined by the
-integrals `∫ g h dμ` against the compactly supported smooth functions `g`. -/
+/-- *The fundamental lemma.* A continuous complex-valued function $`h` is determined by the
+integrals $`\int g h \, d\mu` against the compactly supported smooth functions $`g`. -/
 theorem eq_of_forall_integral_contMDiffMap_mul_eq {h₁ h₂ : M → ℂ} (hh₁ : Continuous h₁)
     (hh₂ : Continuous h₂)
     (H : ∀ g : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯, HasCompactSupport g →

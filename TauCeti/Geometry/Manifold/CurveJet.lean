@@ -10,25 +10,28 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jets of manifold-valued curves
 
-Fix a time `t` and a point `x` in a charted space `Q`. The fibre
-`TauCeti.Manifold.CurveJetAt I r t x` consists of order-`r` jets in the preferred
-chart at `x` with value fixed to the coordinate of `x`. At an interior point every
-such jet is represented by a curve `γ` with `γ t = x` that is smooth at `t`.
-Here smoothness at a point means `ContMDiffAt` of order `∞`. The neighbourhoods
-on which finite orders of differentiability hold may depend on the order.
+Fix a time $`t` and a point $`x` in a charted space $`Q`. The fibre
+{forward}`TauCeti.Manifold.CurveJetAt` applied to $`I`, $`r`, $`t` and $`x` consists of order-$`r`
+jets in the preferred chart at $`x` with value fixed to the coordinate of $`x`. At an interior point
+every such jet is represented by a curve $`\gamma` with $`\gamma t = x` that is smooth at $`t`. Here
+smoothness at a point means {name}`ContMDiffAt` of order $`\infty`. The neighbourhoods on which
+finite orders of differentiability hold may depend on the order.
 
 At a boundary point the fibre may contain formal jets that no such curve realizes.
 For example, a two-sided curve in the half-line through zero that is differentiable
 there must have zero velocity, whereas the formal fibre admits velocity one.
 
-A chart through `x` determines the jet uniquely. The formula
-`TauCeti.Manifold.CurveJetAt.coordinates_map_inChart` gives the higher chain rule
+A chart through $`x` determines the jet uniquely. The formula
+{forward}`TauCeti.Manifold.CurveJetAt.coordinates_map_inChart` gives the higher chain rule
 under changes of chart and time. The map on ambient derivative tuples is smooth
-at the given tuple even when the target is an arbitrary map smooth at `x`.
+at the given tuple even when the target is an arbitrary map smooth at $`x`.
 
 -/
 
@@ -47,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q]
 
-/-- Prolong a map smooth at `γ (ρ s)` after a change of time smooth at `s`. -/
+/-- Prolong a map smooth at {lean}`γ (ρ s)` after a change of time smooth at {lean}`s`. -/
 theorem chartJet_map_time (r : ℕ) {s : ℝ} {ρ : ℝ → ℝ} {γ : ℝ → Q}
     (hρ : ContDiffAt ℝ ∞ ρ s) (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ (ρ s))
     (φ : PartialDiffeomorph I 𝓘(ℝ, Y) Q Y ∞)
@@ -65,8 +68,8 @@ theorem chartJet_map_time (r : ℕ) {s : ℝ} {ρ : ℝ → ℝ} {γ : ℝ → Q
     (hγ.continuousAt.tendsto.comp hρ.continuousAt.tendsto)
 
 variable (I) in
-/-- The fibre of the order-`r` jet bundle of curves over time `t` and position `x`.
-The fixed value is recorded in the preferred chart at `x`. -/
+/-- The fibre of the order-{lean}`r` jet bundle of curves over time {lean}`t` and position
+{lean}`x`. The fixed value is recorded in the preferred chart at {lean}`x`. -/
 abbrev CurveJetAt (r : ℕ) (t : ℝ) (x : Q) :=
   {j : JetAt ℝ E r t // j.value = extChartAt I x x}
 
@@ -74,7 +77,7 @@ namespace CurveJetAt
 
 variable {r m : ℕ} {t : ℝ} {x : Q}
 
-/-- Read a jet in another chart. The geometric interpretation requires `x ∈ φ.source`. -/
+/-- Read a jet in another chart. The geometric interpretation requires {lean}`x ∈ φ.source`. -/
 def inChart (j : CurveJetAt I r t x) (φ : PartialDiffeomorph I 𝓘(ℝ, Y) Q Y ∞) :
     JetAt ℝ Y r t :=
   JetAt.map (x := t) id (fun z : ℝ × E ↦ φ ((extChartAt I x).symm z.2)) j.val
@@ -114,8 +117,8 @@ theorem inChart_truncate (hm : m ≤ r) (j : CurveJetAt I r t x)
     (j.truncate hm).inChart φ = (j.inChart φ).truncate hm :=
   (JetAt.truncate_map hm id _ j.val).symm
 
-/-- Precompose the preferred-coordinate jet with a change of time.
-If `ContDiffAt ℝ ∞ ρ s` fails, `JetAt.map` returns the constant jet at the same value. -/
+/-- Precompose the preferred-coordinate jet with a change of time. If {lean}`ContDiffAt ℝ ∞ ρ s`
+fails, {name}`JetAt.map` returns the constant jet at the same value. -/
 def reparam {s : ℝ} (ρ : ℝ → ℝ) (j : CurveJetAt I r (ρ s) x) : CurveJetAt I r s x :=
   ⟨JetAt.map ρ Prod.snd j.val, (JetAt.value_map _ _ _).trans j.property⟩
 
@@ -139,7 +142,7 @@ theorem truncate_reparam (hm : m ≤ r) (ρ : ℝ → ℝ) (j : CurveJetAt I r (
     (reparam (s := t) ρ j).truncate hm = reparam (s := t) ρ (j.truncate hm) :=
   Subtype.ext (JetAt.truncate_map hm ρ Prod.snd j.val)
 
-/-- A map smooth at `x` induces a map smooth at the given ambient derivative tuple. -/
+/-- A map smooth at {lean}`x` induces a map smooth at the given ambient derivative tuple. -/
 theorem contDiffAt_coordinates_change {ρ : ℝ → ℝ} (hρ : ContDiffAt ℝ ∞ ρ t)
     (j : CurveJetAt I r (ρ t) x) (φ : PartialDiffeomorph I 𝓘(ℝ, Y) Q Y ∞)
     (ψ : Q → Z) (hφ : x ∈ φ.source) (hψ : ContMDiffAt I 𝓘(ℝ, Z) ∞ ψ x) :
@@ -199,7 +202,7 @@ theorem inChart_ofCurve {γ : ℝ → Q} (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞
   exact (comp_extChartAt_symm_comp_extChartAt_eventuallyEq (I := I) φ (γ t)).comp_tendsto
     hγ.continuousAt.tendsto
 
-/-- At an interior point every formal jet is represented by a curve smooth at `t`. -/
+/-- At an interior point every formal jet is represented by a curve smooth at {lean}`t`. -/
 theorem exists_ofCurve (j : CurveJetAt I r t x) (hi : I.IsInteriorPoint x) :
     ∃ (γ : ℝ → Q) (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t) (hx : γ t = x),
       ofCurve r hγ hx = j := by

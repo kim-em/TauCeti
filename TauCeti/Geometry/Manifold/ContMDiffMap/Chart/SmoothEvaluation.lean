@@ -8,36 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Banach
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 import TauCeti.Analysis.Calculus.ContDiff.OperatorFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Evaluation on the Banach space of `C^k` maps is `C^k`
+# Evaluation on the Banach space of $`C^k` maps is $`C^k`
 
-Let `M` be a boundaryless manifold modelled on a locally compact space over `ℝ` or `ℂ`, and give
-the vector-valued `C^k` maps on `M` the norm of a finite chart atlas whose compact pieces have
-relative interiors covering `M` (`ContMDiffMap.finiteAtlasNormedAddCommGroup`). This file proves
-that the evaluation map `(f, x) ↦ f x` is `C^k` on the product of this normed space with `M`
-(`ContMDiffMap.contMDiff_eval_finiteAtlas`).
+Let $`M` be a boundaryless manifold modelled on a locally compact space over $`\mathbb{R}` or
+$`\mathbb{C}`, and give the vector-valued $`C^k` maps on $`M` the norm of a finite chart atlas whose
+compact pieces have relative interiors covering $`M`
+({name}`ContMDiffMap.finiteAtlasNormedAddCommGroup`). This file proves that the evaluation map
+$`(f, x) \mapsto f x` is $`C^k` on the product of this normed space with $`M`
+({forward}`ContMDiffMap.contMDiff_eval_finiteAtlas`).
 
-The regularity is sharp, and it is better than what composition with the dual space gives: for
-the `C^k` norm, `x ↦ (f ↦ f x)` is in general only `C^(k - 1)` into the dual space, because the
-`k`th derivatives of the unit ball are not equicontinuous. In a chart the statement is the joint
-regularity theorem for pointwise smooth families of operators,
-`TauCeti.contDiffOn_apply_of_forall_norm_iteratedFDeriv_le`, applied to evaluation at the points
-of the chart: the finite-atlas norm bounds the coordinate derivatives of order at most `k` near
-each point of a chart target (`ContMDiffMap.exists_norm_iteratedFDeriv_extChartAt_symm_le`).
+The regularity is sharp, and it is better than what composition with the dual space gives: for the
+$`C^k` norm, $`x \mapsto (f \mapsto f x)` is in general only $`C^{k - 1}` into the dual space,
+because the $`k`th derivatives of the unit ball are not equicontinuous. In a chart the statement is
+the joint regularity theorem for pointwise smooth families of operators,
+{name}`TauCeti.contDiffOn_apply_of_forall_norm_iteratedFDeriv_le`, applied to evaluation at the
+points of the chart: the finite-atlas norm bounds the coordinate derivatives of order at most $`k`
+near each point of a chart target
+({name}`ContMDiffMap.exists_norm_iteratedFDeriv_extChartAt_symm_le`).
 
-Joint regularity of evaluation is what makes universal constructions over spaces of `C^k` maps
-smooth, such as the section `(f, x) ↦ df_x` over the product of `C^k` functions on a compact
+Joint regularity of evaluation is what makes universal constructions over spaces of $`C^k` maps
+smooth, such as the section $`(f, x) \mapsto df_x` over the product of $`C^k` functions on a compact
 manifold with the manifold, whose regular zeros give Morse functions by the Sard–Smale theorem.
 
 ## Main results
 
-* `ContMDiffMap.contMDiff_eval_finiteAtlas`: evaluation is `C^k` for the finite-atlas `C^k` norm.
+* {forward}`ContMDiffMap.contMDiff_eval_finiteAtlas`: evaluation is $`C^k` for the finite-atlas
+  $`C^k` norm.
 
 ## References
 
-* R. Abraham and J. Robbin, *Transversal mappings and flows*, W. A. Benjamin, 1967, Chapter II
-  (the evaluation map of a space of `C^k` maps is `C^k`).
+* R. Abraham and J. Robbin, _Transversal mappings and flows_, W. A. Benjamin, 1967, Chapter II
+  (the evaluation map of a space of $`C^k` maps is $`C^k`).
 -/
 
 public section
@@ -60,10 +66,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜
       (extChartAt I (c i)).target) ∈ interior (K i : Set (extChartAt I (c i)).target))
 
 include hK in
-/-- **Evaluation is `C^k`.** Let `M` be a boundaryless manifold modelled on a locally compact
-space, and give the vector-valued `C^k` maps on `M` the norm of a finite atlas whose compact pieces
-have relative interiors covering `M`. Then the evaluation map `(f, x) ↦ f x` is `C^k` on the
-product of this normed space with `M`. -/
+/-- *Evaluation is $`C^k`.* Let {lean}`M` be a boundaryless manifold modelled on a locally compact
+space, and give the vector-valued $`C^k` maps on {lean}`M` the norm of a finite atlas whose compact
+pieces have relative interiors covering {lean}`M`. Then the evaluation map $`(f, x) \mapsto f x` is
+$`C^k` on the product of this normed space with {lean}`M`. -/
 theorem contMDiff_eval_finiteAtlas :
     letI := finiteAtlasNormedAddCommGroup (F := F) k hK
     letI := finiteAtlasNormedSpace (F := F) k hK

@@ -8,15 +8,20 @@ module
 public import TauCeti.Analysis.Complex.HolomorphicSheaf
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure sheaf of the complex line
 
-`isHolomorphicSection_iff_contMDiff` identifies the sections of
-`holomorphicSheaf` with manifold-analytic functions. In the scalar case,
-`holomorphicStructureSheafIsoHolomorphicSheaf` identifies the sheaf of types
-underlying `holomorphicStructureSheaf 𝓘(ℂ) ℂ` with `holomorphicSheaf ℂ`,
-preserving section values in both directions.
+{forward (full := TauCeti.isHolomorphicSection_iff_contMDiff)}`isHolomorphicSection_iff_contMDiff`
+identifies the sections of {forward_lean (ns := TauCeti)}`holomorphicSheaf` with manifold-analytic
+functions. In the scalar case,
+{forward (full := TauCeti.holomorphicStructureSheafIsoHolomorphicSheaf)}`holomorphicStructureSheafIsoHolomorphicSheaf`
+identifies the sheaf of types underlying
+{forward_lean (ns := TauCeti)}`holomorphicStructureSheaf (modelWithCornersSelf ℂ ℂ) ℂ` with
+{forward_lean (ns := TauCeti)}`holomorphicSheaf ℂ`, preserving section values in both directions.
 -/
 
 public noncomputable section
@@ -26,7 +31,7 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-- For maps from an open subset of `ℂ` to a normed complex vector space, the holomorphic
+/-- For maps from an open subset of $`\mathbb{C}` to a normed complex vector space, the holomorphic
 section predicate agrees with manifold analyticity for the identity models. -/
 theorem isHolomorphicSection_iff_contMDiff {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {U : Opens (TopCat.of ℂ)} {f : U → E} :
@@ -68,7 +73,7 @@ def holomorphicStructureSheafIsoHolomorphicSheaf :
     eqToIso (holomorphicSheaf_obj (E := ℂ)).symm
 
 /-- The forward comparison preserves the value of a section at each point, read on the target
-via the presheaf identification `holomorphicSheaf_obj`. -/
+via the presheaf identification {name}`holomorphicSheaf_obj`. -/
 @[simp]
 theorem holomorphicStructureSheafIsoHolomorphicSheaf_hom_app_apply
     {U : (Opens (TopCat.of ℂ))ᵒᵖ} (s : (holomorphicStructureSheaf 𝓘(ℂ) ℂ).obj.obj U)
@@ -85,7 +90,7 @@ theorem holomorphicStructureSheafIsoHolomorphicSheaf_hom_app_apply
   rfl
 
 /-- The inverse comparison preserves the value of a section at each point, with the input
-identified with a sheaf section by `holomorphicSheaf_obj`. -/
+identified with a sheaf section by {name}`holomorphicSheaf_obj`. -/
 @[simp]
 theorem holomorphicStructureSheafIsoHolomorphicSheaf_inv_app_apply
     {U : (Opens (TopCat.of ℂ))ᵒᵖ} (s : (holomorphicPresheaf ℂ).obj U) (x : ↥(unop U)) :

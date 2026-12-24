@@ -10,25 +10,31 @@ public import TauCeti.Geometry.Manifold.Instances.AddCircle
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder continuous functions on the circle
 
-The inverse of every extended chart of `AddCircle p` is the quotient map `ℝ → AddCircle p` on its
-target (`AddCircle.extChartAt_symm_apply`). Hence a function `g` on the circle whose lift
-`g ∘ (↑)` is `C^k` on `ℝ` with `α`-Hölder `k`th derivative is `C^{k,α}`
-(`AddCircle.contMDiffHolder_of_contDiff_comp_coe`). In particular, a continuous `g` whose lift is
-`α`-Hölder is `C^{0,α}` (`AddCircle.contMDiffHolder_of_holderWith_comp_coe`).
+The inverse of every extended chart of {name}`AddCircle` $`p` is the quotient map
+$`\mathbb{R} \to \operatorname{AddCircle}(p)` on its target
+({name}`AddCircle.extChartAt_symm_apply`). Hence a function $`g` on the circle whose lift
+$`g \circ (\uparrow)` is $`C^k` on $`\mathbb{R}` with $`\alpha`-Hölder $`k`th derivative is
+$`C^{k,\alpha}` ({forward}`AddCircle.contMDiffHolder_of_contDiff_comp_coe`). In particular, a
+continuous $`g` whose lift is $`\alpha`-Hölder is $`C^{0,\alpha}`
+({forward}`AddCircle.contMDiffHolder_of_holderWith_comp_coe`).
 
-A function on the line whose closed support lies in `(-p/2, p/2)` gives a function on the circle
-by `AddCircle.liftIco`, equal near `0` to the given one and zero near the antipode. If the given
-function is `C^k` with `α`-Hölder `k`th derivative, so is the function on the circle
-(`AddCircle.contMDiffHolder_liftIco`, and `AddCircle.contMDiffHolder_of_eqOn_Ico` for any
-function on the circle with this lift on `[-p/2, p/2)`). The support vanishes at distance at least
-`p/2 - δ` from `0` for some `δ > 0`, so near each point the lift to `ℝ` agrees, on a ball of radius
-`p/2 + δ` about a multiple `n p` of the period, with the translate `y ↦ h (y - n p)`. Hence its
-`k`th derivative is `α`-Hölder at distances less than `δ`, and it is bounded. This makes local
-singularities such as `x ↦ x |x|` near `0` into functions on the circle.
+A function on the line whose closed support lies in $`(-p/2, p/2)` gives a function on the circle by
+{name}`AddCircle.liftIco`, equal near $`0` to the given one and zero near the antipode. If the given
+function is $`C^k` with $`\alpha`-Hölder $`k`th derivative, so is the function on the circle
+({forward}`AddCircle.contMDiffHolder_liftIco`, and {forward}`AddCircle.contMDiffHolder_of_eqOn_Ico`
+for any function on the circle with this lift on $`[-p/2, p/2)`). The support vanishes at distance
+at least $`p/2 - \delta` from $`0` for some $`\delta > 0`, so near each point the lift to
+$`\mathbb{R}` agrees, on a ball of radius $`p/2 + \delta` about a multiple $`n p` of the period,
+with the translate $`y \mapsto h(y - n p)`. Hence its $`k`th derivative is $`\alpha`-Hölder at
+distances less than $`\delta`, and it is bounded. This makes local singularities such as
+$`x \mapsto x |x|` near $`0` into functions on the circle.
 -/
 
 public section
@@ -40,8 +46,8 @@ namespace AddCircle
 
 variable {p : ℝ} [Fact (0 < p)] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A function on `AddCircle p` whose lift to `ℝ` is `C^k` with `α`-Hölder `k`th derivative is
-`C^{k,α}`. -/
+/-- A function on {lean}`AddCircle p` whose lift to $`\mathbb{R}` is $`C^k` with {lean}`α`-Hölder
+{lean}`k`th derivative is $`C^{k,\alpha}`. -/
 theorem contMDiffHolder_of_contDiff_comp_coe {g : AddCircle p → F} {k : ℕ} {C α : ℝ≥0}
     (hg : ContDiff ℝ k (g ∘ ((↑) : ℝ → AddCircle p)))
     (hD : HolderWith C α (iteratedFDeriv ℝ k (g ∘ ((↑) : ℝ → AddCircle p)))) :
@@ -67,9 +73,9 @@ theorem contMDiffHolder_of_contDiff_comp_coe {g : AddCircle p → F} {k : ℕ} {
     iteratedFDerivWithin_of_isOpen _ hsopen hy, iteratedFDerivWithin_of_isOpen _ hsopen hw]
   exact hD.dist_le y w
 
-/-- A continuous function on `AddCircle p` whose lift to `ℝ` is `α`-Hölder is `C^{0,α}`. The
-continuity hypothesis is needed for `α = 0`, where the Hölder condition only bounds the
-oscillation of the lift. -/
+/-- A continuous function on {lean}`AddCircle p` whose lift to $`\mathbb{R}` is {lean}`α`-Hölder is
+$`C^{0,\alpha}`. The continuity hypothesis is needed for $`\alpha = 0`, where the Hölder condition
+only bounds the oscillation of the lift. -/
 theorem contMDiffHolder_of_holderWith_comp_coe {g : AddCircle p → F} {C α : ℝ≥0}
     (hgc : Continuous g) (hg : HolderWith C α (g ∘ ((↑) : ℝ → AddCircle p))) :
     ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ, F) 0 α g := by
@@ -77,7 +83,8 @@ theorem contMDiffHolder_of_holderWith_comp_coe {g : AddCircle p → F} {C α : �
     (contDiff_zero.2 (hgc.comp (AddCircle.continuous_mk' p)))
     (holderOnWith_univ.1 (holderOnWith_iteratedFDeriv_zero_iff.2 (hg.holderOnWith univ)))
 
-/-- Every real number lies in `[-p/2, p/2)` after a translation by a multiple `n p` of `p`. -/
+/-- Every real number lies in $`[-p/2, p/2)` after a translation by a multiple $`n p` of {lean}`p`.
+-/
 private theorem exists_sub_mul_mem_Ico (x : ℝ) : ∃ n : ℤ, x - n * p ∈ Ico (-(p / 2)) (p / 2) := by
   have hp : 0 < p := Fact.out
   have h := toIcoMod_mem_Ico hp (-(p / 2)) x
@@ -87,9 +94,9 @@ private theorem exists_sub_mul_mem_Ico (x : ℝ) : ∃ n : ℤ, x - n * p ∈ Ic
 variable {g : AddCircle p → F} {h : ℝ → F}
 
 omit [NormedSpace ℝ F] in
-/-- If the lift of `g` agrees on `[-p/2, p/2)` with a function `h` vanishing at distance at least
-`p/2 - δ` from `0`, then on the ball of radius `p/2 + δ` about `n p` the lift is the translate
-`y ↦ h (y - n p)`. -/
+/-- If the lift of {lean}`g` agrees on $`[-p/2, p/2)` with a function {lean}`h` vanishing at
+distance at least $`p/2 - \delta` from $`0`, then on the ball of radius $`p/2 + \delta` about $`n p`
+the lift is the translate $`y \mapsto h(y - n p)`. -/
 private theorem eqOn_ball_of_eqOn_Ico {δ : ℝ} (hδ : 0 < δ) (hs : ∀ t, p / 2 - δ ≤ |t| → h t = 0)
     (hg : EqOn (g ∘ ((↑) : ℝ → AddCircle p)) h (Ico (-(p / 2)) (p / 2))) (n : ℤ) :
     EqOn (g ∘ ((↑) : ℝ → AddCircle p)) (fun y ↦ h (y - n * p))
@@ -116,8 +123,9 @@ private theorem eqOn_ball_of_eqOn_Ico {δ : ℝ} (hδ : 0 < δ) (hs : ∀ t, p /
   have hm' : |y - m * p| ≤ p / 2 := abs_le.2 ⟨hm.1, hm.2.le⟩
   rw [hs _ (by linarith), hs _ (by linarith)]
 
-/-- Under the hypotheses of `AddCircle.eqOn_ball_of_eqOn_Ico`, on the ball of radius `p/2 + δ`
-about `n p` the derivatives of the lift of `g` are those of `h` translated by `n p`. -/
+/-- Under the hypotheses of {name}`AddCircle.eqOn_ball_of_eqOn_Ico`, on the ball of radius
+$`p/2 + \delta` about $`n p` the derivatives of the lift of {lean}`g` are those of {lean}`h`
+translated by $`n p`. -/
 private theorem iteratedFDeriv_comp_coe_of_eqOn_Ico {δ : ℝ} (hδ : 0 < δ)
     (hs : ∀ t, p / 2 - δ ≤ |t| → h t = 0)
     (hg : EqOn (g ∘ ((↑) : ℝ → AddCircle p)) h (Ico (-(p / 2)) (p / 2))) (k : ℕ) (n : ℤ) {z : ℝ}
@@ -128,8 +136,8 @@ private theorem iteratedFDeriv_comp_coe_of_eqOn_Ico {δ : ℝ} (hδ : 0 < δ)
   rw [(hev.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_comp_sub]
 
 omit [Fact (0 < p)] [NormedSpace ℝ F] in
-/-- A function on the line whose closed support lies in `(-p/2, p/2)` vanishes at distance at least
-`p/2 - δ` from `0`, for some `δ > 0`. -/
+/-- A function on the line whose closed support lies in $`(-p/2, p/2)` vanishes at distance at least
+$`p/2 - \delta` from $`0`, for some $`\delta > 0`. -/
 private theorem exists_pos_forall_abs_le_eq_zero (hs : tsupport h ⊆ Ioo (-(p / 2)) (p / 2)) :
     ∃ δ > 0, ∀ t, p / 2 - δ ≤ |t| → h t = 0 := by
   have hK : IsCompact (tsupport h) :=
@@ -145,9 +153,9 @@ private theorem exists_pos_forall_abs_le_eq_zero (hs : tsupport h ⊆ Ioo (-(p /
   rw [mem_Ioo] at h1 h2
   rcases abs_cases t with ⟨h3, -⟩ | ⟨h3, -⟩ <;> linarith [h1.2, h2.1]
 
-/-- A function on `AddCircle p` whose lift agrees on `[-p/2, p/2)` with a `C^k` function `h`
-whose closed support lies in `(-p/2, p/2)` and whose `k`th derivative is `α`-Hölder is
-`C^{k,α}`. -/
+/-- A function on {lean}`AddCircle p` whose lift agrees on $`[-p/2, p/2)` with a $`C^k` function
+{lean}`h` whose closed support lies in $`(-p/2, p/2)` and whose {lean}`k`th derivative is
+{lean}`α`-Hölder is $`C^{k,\alpha}`. -/
 theorem contMDiffHolder_of_eqOn_Ico {k : ℕ} {C α : ℝ≥0}
     (hh : ContDiff ℝ k h) (hD : HolderWith C α (iteratedFDeriv ℝ k h))
     (hs : tsupport h ⊆ Ioo (-(p / 2)) (p / 2))
@@ -191,8 +199,9 @@ theorem contMDiffHolder_of_eqOn_Ico {k : ℕ} {C α : ℝ≥0}
       linarith [hGB x, hGB y]
   exact contMDiffHolder_of_contDiff_comp_coe hG (holderOnWith_univ.1 hH)
 
-/-- The function on `AddCircle p` given on `[-p/2, p/2)` by a `C^k` function `h` whose closed
-support lies in `(-p/2, p/2)` and whose `k`th derivative is `α`-Hölder is `C^{k,α}`. -/
+/-- The function on {lean}`AddCircle p` given on $`[-p/2, p/2)` by a $`C^k` function {lean}`h` whose
+closed support lies in $`(-p/2, p/2)` and whose {lean}`k`th derivative is {lean}`α`-Hölder is
+$`C^{k,\alpha}`. -/
 theorem contMDiffHolder_liftIco {k : ℕ} {C α : ℝ≥0} (hh : ContDiff ℝ k h)
     (hD : HolderWith C α (iteratedFDeriv ℝ k h)) (hs : tsupport h ⊆ Ioo (-(p / 2)) (p / 2)) :
     ContMDiffHolder 𝓘(ℝ) 𝓘(ℝ, F) k α (liftIco p (-(p / 2)) h) :=

@@ -11,29 +11,37 @@ public import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.LinearAlgebra.Dual.Basis
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
 import TauCeti.RingTheory.Ideal.Cotangent.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent space of a holomorphic stalk
 
-For a chart modeled on a finite-dimensional complex normed space `E` with the self-model
-`𝓘(ℂ, E)`, differentiating a holomorphic germ identifies the algebraic cotangent space `𝔪/𝔪²` of
-its local ring with `StrongDual ℂ E` via `OpenPartialHomeomorph.holomorphicCotangentEquiv`
-(semilinear along the canonical evaluation identification of the residue field with `ℂ`). No
-additional stalk or quotient carrier is introduced.
+For a chart modeled on a finite-dimensional complex normed space $`E` with the self-model
+$`\mathcal{I}(\mathbb{C}, E)`, differentiating a holomorphic germ identifies the algebraic cotangent
+space $`\mathfrak{m}/\mathfrak{m}^2` of its local ring with
+$`\operatorname{StrongDual}(\mathbb{C}, E)` via
+{forward}`OpenPartialHomeomorph.holomorphicCotangentEquiv` (semilinear along the canonical
+evaluation identification of the residue field with $`\mathbb{C}`). No additional stalk or quotient
+carrier is introduced.
 
-In that self-model setting, `holomorphicCotangentEquiv` sends centered linear coordinate germs to
-their coordinate functionals, so the coordinate classes form a basis
-(`OpenPartialHomeomorph.holomorphicCotangentBasis`) describing the first-order independence of
-local holomorphic parameters. Using Hadamard's lemma and the square-ideal criterion from
-`StructureSheaf.MaximalIdeal`, this yields the chart-local cotangent-dimension formula on `𝓘(ℂ, E)`.
-Transporting the dimension along a chart equivalence to a finite-dimensional model space then gives
-`OpenPartialHomeomorph.finrank_cotangentSpace_holomorphicStalk` for any boundaryless complex
-manifold model `I : ModelWithCorners ℂ E H` with `[FiniteDimensional ℂ E]`.
+In that self-model setting,
+{forward (full := OpenPartialHomeomorph.holomorphicCotangentEquiv)}`holomorphicCotangentEquiv` sends
+centered linear coordinate germs to their coordinate functionals, so the coordinate classes form a
+basis ({forward}`OpenPartialHomeomorph.holomorphicCotangentBasis`) describing the first-order
+independence of local holomorphic parameters. Using Hadamard's lemma and the square-ideal criterion
+from {module}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.MaximalIdeal`, this yields the
+chart-local cotangent-dimension formula on $`\mathcal{I}(\mathbb{C}, E)`. Transporting the dimension
+along a chart equivalence to a finite-dimensional model space then gives
+{forward}`OpenPartialHomeomorph.finrank_cotangentSpace_holomorphicStalk` for any boundaryless
+complex manifold model $`I`, a {name}`ModelWithCorners` over $`\mathbb{C}` on $`E` and $`H`, with a
+{name}`FiniteDimensional` instance on $`E` over $`\mathbb{C}`.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II.
 -/
 
 public noncomputable section
@@ -50,7 +58,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {X : Type} [TopologicalSpace X] [ChartedSpace E X]
   (e : OpenPartialHomeomorph X E) (x : X) (hx : x ∈ e.source)
 
-/-- The complex derivative of a holomorphic germ, read in the chart `e`. -/
+/-- The complex derivative of a holomorphic germ, read in the chart {lean}`e`. -/
 def holomorphicStalkFDeriv
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) X).presheaf.stalk x) : StrongDual ℂ E :=
   (toFilterGerm 𝓘(ℂ, E) X x (𝓝 x) le_rfl s).liftOn

@@ -14,67 +14,76 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Topology.ContinuousMap.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic hulls and Stein manifolds
 
-Let `M` be a complex manifold modelled on `I : ModelWithCorners ℂ E H`. Its *holomorphic hull*
-`TauCeti.mholomorphicHull I K` of a set `K ⊆ M` consists of the points `x` at which every global
-holomorphic function `f : M → ℂ` satisfies every modulus bound it satisfies on `K`. For compact
-`K` this is the set of `x` with `‖f x‖ ≤ sup_K ‖f‖` for all holomorphic `f`; the hull of the empty
-set is empty. Holomorphic functions are `MDifferentiable I 𝓘(ℂ)` maps.
+Let $`M` be a complex manifold modelled on $`I` of type {forward_lean}`ModelWithCorners ℂ E H`. Its
+_holomorphic hull_ ({forward}`TauCeti.mholomorphicHull` of $`I` and $`K`) of a set
+$`K \subseteq M` consists of the points $`x` at which every global holomorphic function
+$`f : M \to \mathbb{C}` satisfies every modulus bound it satisfies on $`K`. For compact $`K` this
+is the set of $`x` with $`\|f x\| \le \sup_K \|f\|` for all holomorphic $`f`; the hull of the
+empty set is empty. Holomorphic functions are the maps that are {name}`MDifferentiable` from $`I`
+to $`\mathcal{I}(\mathbb{C})`, the identity model with corners
+({name}`modelWithCornersSelf`) on $`\mathbb{C}`.
 
-A *Stein manifold* (`TauCeti.IsSteinManifold I M`) is a complex manifold which is
+A _Stein manifold_ ({forward}`TauCeti.IsSteinManifold` of $`I` and $`M`) is a complex manifold which
+is
 * holomorphically convex: the holomorphic hull of every compact set is compact;
 * holomorphically separable: global holomorphic functions separate points;
-* at every point some global holomorphic map `M → E` to the model space has injective
+* at every point some global holomorphic map $`M \to E` to the model space has injective
   differential.
 
-We show that a complex normed space with compact closed balls, that is a finite-dimensional one
-such as `ℂⁿ` for every `n`, is a Stein manifold: continuous linear functionals separate points
-and bound compact hulls, and the identity is a global coordinate. A complex manifold of
-dimension zero is Stein, since there every function is holomorphic and the hull of a set is the
-set itself. Conversely, holomorphic functions on a compact complex manifold without boundary are
-locally constant, so a compact Stein manifold without boundary is finite; for instance the Riemann
-sphere is not Stein. For the same reason no nonempty compact complex manifold without boundary and
-of positive dimension admits a map with everywhere injective differential into a Stein manifold.
-The separation axiom also forces every Stein manifold to be Hausdorff.
+We show that a complex normed space with compact closed balls, that is a finite-dimensional one such
+as $`\mathbb{C}^n` for every $`n`, is a Stein manifold: continuous linear functionals separate
+points and bound compact hulls, and the identity is a global coordinate. A complex manifold of
+dimension zero is Stein, since there every function is holomorphic and the hull of a set is the set
+itself. Conversely, holomorphic functions on a compact complex manifold without boundary are locally
+constant, so a compact Stein manifold without boundary is finite; for instance the Riemann sphere is
+not Stein. For the same reason no nonempty compact complex manifold without boundary and of positive
+dimension admits a map with everywhere injective differential into a Stein manifold. The separation
+axiom also forces every Stein manifold to be Hausdorff.
 
 ## Main declarations
 
-* `TauCeti.mholomorphicHull`: the holomorphic hull of a subset of a complex manifold, with
-  `IsCompact.mem_mholomorphicHull_iff` characterizing it on compact sets by suprema.
-* `TauCeti.mholomorphicHull_eq_holomorphicHull_univ`: on `ℂ` it is the planar holomorphic hull
-  `TauCeti.holomorphicHull Set.univ`.
-* `TauCeti.exists_mdifferentiable_norm_lt_one_lt_of_notMem_mholomorphicHull`: a point outside
-  the hull of `K` is separated from `K` by a global holomorphic function of modulus less than one
-  on `K` and greater than one at the point.
-* `IsCompact.exists_mdifferentiable_norm_lt_one_lt_of_disjoint_mholomorphicHull`: a compact set
-  `L` disjoint from the hull of `K` is separated from `K` by finitely many such functions.
-* `IsCompact.exists_mdifferentiable_eventually_norm_lt_of_disjoint_mholomorphicHull`: when `K` is
-  compact as well, powers of these separators are smaller than any `ε > 0` near `K`, while at
-  each point of `L` one of them exceeds any given bound.
-* `IsCompact.exists_mdifferentiable_sum_norm_sq_lt`: finite separators whose total squared
-  modulus is small on `K` and large on `L`.
-* `TauCeti.IsSteinManifold`: the class of Stein manifolds.
-* `TauCeti.IsSteinManifold.self`: a complex normed space with compact closed balls is Stein.
-* `TauCeti.IsSteinManifold.of_subsingleton`: a complex manifold of dimension zero is Stein.
-* `TauCeti.IsSteinManifold.exists_fin_mdifferentiable_injective_mfderiv` and
-  `TauCeti.isSteinManifold_iff_exists_fin_mdifferentiable_injective_mfderiv`: on a
+* {forward}`TauCeti.mholomorphicHull`: the holomorphic hull of a subset of a complex manifold, with
+  {forward}`IsCompact.mem_mholomorphicHull_iff` characterizing it on compact sets by suprema.
+* {forward}`TauCeti.mholomorphicHull_eq_holomorphicHull_univ`: on $`\mathbb{C}` it is the planar
+  holomorphic hull {lean}`TauCeti.holomorphicHull Set.univ`.
+* {forward}`TauCeti.exists_mdifferentiable_norm_lt_one_lt_of_notMem_mholomorphicHull`: a point
+  outside the hull of $`K` is separated from $`K` by a global holomorphic function of modulus less
+  than one on $`K` and greater than one at the point.
+* {forward}`IsCompact.exists_mdifferentiable_norm_lt_one_lt_of_disjoint_mholomorphicHull`: a compact
+  set $`L` disjoint from the hull of $`K` is separated from $`K` by finitely many such functions.
+* {forward}`IsCompact.exists_mdifferentiable_eventually_norm_lt_of_disjoint_mholomorphicHull`: when
+  $`K` is compact as well, powers of these separators are smaller than any $`\varepsilon > 0` near
+  $`K`, while at each point of $`L` one of them exceeds any given bound.
+* {forward}`IsCompact.exists_mdifferentiable_sum_norm_sq_lt`: finite separators whose total squared
+  modulus is small on $`K` and large on $`L`.
+* {forward}`TauCeti.IsSteinManifold`: the class of Stein manifolds.
+* {forward}`TauCeti.IsSteinManifold.self`: a complex normed space with compact closed balls is
+  Stein.
+* {forward}`TauCeti.IsSteinManifold.of_subsingleton`: a complex manifold of dimension zero is Stein.
+* {forward}`TauCeti.IsSteinManifold.exists_fin_mdifferentiable_injective_mfderiv` and
+  {forward}`TauCeti.isSteinManifold_iff_exists_fin_mdifferentiable_injective_mfderiv`: on a
   finite-dimensional model, injective differentials into the model space are equivalent to finite
   families of global holomorphic functions with jointly injective differential.
-* `TauCeti.IsSteinManifold.t2Space`: a Stein manifold is Hausdorff.
-* `TauCeti.IsSteinManifold.finite_of_compactSpace`: a compact Stein manifold without boundary is
-  finite.
-* `TauCeti.not_forall_injective_mfderiv_of_compactSpace`: a nonempty compact complex manifold
-  without boundary and of positive dimension has no holomorphic immersion into a Stein manifold.
+* {forward}`TauCeti.IsSteinManifold.t2Space`: a Stein manifold is Hausdorff.
+* {forward}`TauCeti.IsSteinManifold.finite_of_compactSpace`: a compact Stein manifold without
+  boundary is finite.
+* {forward}`TauCeti.not_forall_injective_mfderiv_of_compactSpace`: a nonempty compact complex
+  manifold without boundary and of positive dimension has no holomorphic immersion into a Stein
+  manifold.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed.,
   Definition 5.1.3.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §6.
-* H. Grauert and R. Remmert, *Theory of Stein Spaces*, Grundlehren der mathematischen
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §6.
+* H. Grauert and R. Remmert, _Theory of Stein Spaces_, Grundlehren der mathematischen
   Wissenschaften 236, Springer, 1979, Chapter IV, §1.
 -/
 
@@ -90,24 +99,25 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSp
 
 /-! ### Holomorphic hulls -/
 
-/-- The holomorphic hull of a subset `K` of a complex manifold `M`: the points at which every
-global holomorphic function `M → ℂ` satisfies every real modulus bound it satisfies on `K`. For
-compact `K` these are the points `x` with `‖f x‖ ≤ sup_K ‖f‖` for every holomorphic `f`
-(`IsCompact.mem_mholomorphicHull_iff`); the hull of the empty set is empty. It is the closure
-operator `extentClosure` of the relation `‖f x‖ ≤ B` between points `x` and pairs `(f, B)`. -/
+/-- The holomorphic hull of a subset $`K` of a complex manifold {lean}`M`: the points at which every
+global holomorphic function $`M \to \mathbb{C}` satisfies every real modulus bound it satisfies on
+$`K`. For compact $`K` these are the points $`x` with $`\|f x\| \le \sup_K \|f\|` for every
+holomorphic $`f` ({forward}`IsCompact.mem_mholomorphicHull_iff`); the hull of the empty set is
+empty. It is the closure operator {name}`extentClosure` of the relation $`\|f x\| \le B` between
+points $`x` and pairs $`(f, B)`. -/
 def mholomorphicHull : ClosureOperator (Set M) :=
   extentClosure fun x (fB : {f : M → ℂ // MDifferentiable I 𝓘(ℂ) f} × ℝ) ↦ ‖fB.1.val x‖ ≤ fB.2
 
 variable {I} {K L : Set M} {x : M}
 
-/-- Membership in `TauCeti.mholomorphicHull`. -/
+/-- Membership in {name}`TauCeti.mholomorphicHull`. -/
 theorem mem_mholomorphicHull_iff :
     x ∈ mholomorphicHull I K ↔
       ∀ f : M → ℂ, MDifferentiable I 𝓘(ℂ) f → ∀ B : ℝ, (∀ y ∈ K, ‖f y‖ ≤ B) → ‖f x‖ ≤ B := by
   simp [mholomorphicHull, mem_lowerPolar_iff, mem_upperPolar_iff, Prod.forall]
 
-/-- Any modulus bound satisfied on `K` by a global holomorphic function also holds on the
-holomorphic hull of `K`. -/
+/-- Any modulus bound satisfied on {lean}`K` by a global holomorphic function also holds on the
+holomorphic hull of {lean}`K`. -/
 theorem norm_le_of_mem_mholomorphicHull (hx : x ∈ mholomorphicHull I K) {f : M → ℂ}
     (hf : MDifferentiable I 𝓘(ℂ) f) {B : ℝ} (hB : ∀ y ∈ K, ‖f y‖ ≤ B) : ‖f x‖ ≤ B :=
   mem_mholomorphicHull_iff.1 hx f hf B hB
@@ -122,7 +132,7 @@ theorem mholomorphicHull_empty : mholomorphicHull I (∅ : Set M) = ∅ :=
     norm_num at this
 
 /-- The holomorphic hull is closed, as an intersection of sublevel sets of the continuous
-functions `‖f‖`. -/
+functions $`\|f\|`. -/
 theorem isClosed_mholomorphicHull : IsClosed (mholomorphicHull I K) := by
   have : mholomorphicHull I K = ⋂ f : {f : M → ℂ // MDifferentiable I 𝓘(ℂ) f},
       ⋂ B : {B : ℝ // ∀ y ∈ K, ‖f.val y‖ ≤ B}, {x | ‖f.val x‖ ≤ B.val} := by
@@ -132,9 +142,9 @@ theorem isClosed_mholomorphicHull : IsClosed (mholomorphicHull I K) := by
   exact isClosed_iInter fun f ↦ isClosed_iInter fun B ↦
     isClosed_le f.property.continuous.norm continuous_const
 
-/-- On a compact set `K`, the holomorphic hull consists of the points at which every global
-holomorphic function has modulus at most its supremum on `K`. For empty `K` both sides are
-empty, the supremum of the empty set of reals being `0`. -/
+/-- On a compact set {lean}`K`, the holomorphic hull consists of the points at which every global
+holomorphic function has modulus at most its supremum on {lean}`K`. For empty {lean}`K` both sides
+are empty, the supremum of the empty set of reals being $`0`. -/
 theorem _root_.IsCompact.mem_mholomorphicHull_iff (hK : IsCompact K) :
     x ∈ mholomorphicHull I K ↔
       ∀ f : M → ℂ, MDifferentiable I 𝓘(ℂ) f → ‖f x‖ ≤ sSup ((‖f ·‖) '' K) := by
@@ -146,7 +156,7 @@ theorem _root_.IsCompact.mem_mholomorphicHull_iff (hK : IsCompact K) :
       norm_num at this
     · exact (h f hf).trans (csSup_le (hne.image _) (forall_mem_image.2 hB))
 
-/-- On the complex line, the holomorphic hull is the planar holomorphic hull in `ℂ`. -/
+/-- On the complex line, the holomorphic hull is the planar holomorphic hull in $`\mathbb{C}`. -/
 theorem mholomorphicHull_eq_holomorphicHull_univ (K : Set ℂ) :
     mholomorphicHull 𝓘(ℂ) K = holomorphicHull univ K := by
   ext z
@@ -170,8 +180,9 @@ theorem mholomorphicHull_eq_self_of_subsingleton [Subsingleton E] (K : Set M) :
 
 /-! ### Holomorphic separators -/
 
-/-- A point outside the holomorphic hull of `K` is separated from `K` by a global holomorphic
-function whose modulus is less than one on `K` and greater than one at the point. -/
+/-- A point outside the holomorphic hull of {lean}`K` is separated from {lean}`K` by a global
+holomorphic function whose modulus is less than one on {lean}`K` and greater than one at the point.
+-/
 theorem exists_mdifferentiable_norm_lt_one_lt_of_notMem_mholomorphicHull
     (hx : x ∉ mholomorphicHull I K) :
     ∃ f : M → ℂ, MDifferentiable I 𝓘(ℂ) f ∧ (∀ y ∈ K, ‖f y‖ < 1) ∧ 1 < ‖f x‖ := by
@@ -191,9 +202,10 @@ theorem exists_mdifferentiable_norm_lt_one_lt_of_notMem_mholomorphicHull
   · rw [hnorm, one_lt_inv_mul₀ hc]
     linarith
 
-/-- **Holomorphic separators of a compact set.** If a compact set `L` is disjoint from the
-holomorphic hull of `K`, there are finitely many global holomorphic functions whose moduli are less
-than one on `K`, such that at every point of `L` one of them has modulus greater than one. -/
+/-- *Holomorphic separators of a compact set.* If a compact set {lean}`L` is disjoint from the
+holomorphic hull of {lean}`K`, there are finitely many global holomorphic functions whose moduli are
+less than one on {lean}`K`, such that at every point of {lean}`L` one of them has modulus greater
+than one. -/
 theorem _root_.IsCompact.exists_mdifferentiable_norm_lt_one_lt_of_disjoint_mholomorphicHull
     (hL : IsCompact L) (hLK : Disjoint L (mholomorphicHull I K)) :
     ∃ (m : ℕ) (f : Fin m → M → ℂ), (∀ i, MDifferentiable I 𝓘(ℂ) (f i)) ∧
@@ -210,10 +222,11 @@ theorem _root_.IsCompact.exists_mdifferentiable_norm_lt_one_lt_of_disjoint_mholo
   obtain ⟨b, hbt, hxb⟩ := mem_iUnion₂.1 (hLt hx)
   exact ⟨t.equivFin ⟨b, hbt⟩, by simpa using hxb⟩
 
-/-- **Small and large holomorphic separators.** Let `K` and `L` be compact sets with `L` disjoint
-from the holomorphic hull of `K`. For every `ε > 0` and every bound `A`, there are finitely many
-global holomorphic functions whose moduli are less than `ε` on a neighbourhood of `K`, such that at
-every point of `L` one of them has modulus greater than `A`. -/
+/-- *Small and large holomorphic separators.* Let {lean}`K` and {lean}`L` be compact sets with
+{lean}`L` disjoint from the holomorphic hull of {lean}`K`. For every $`\varepsilon > 0` and every
+bound {lean}`A`, there are finitely many global holomorphic functions whose moduli are less than
+{lean}`ε` on a neighbourhood of {lean}`K`, such that at every point of {lean}`L` one of them has
+modulus greater than {lean}`A`. -/
 theorem _root_.IsCompact.exists_mdifferentiable_eventually_norm_lt_of_disjoint_mholomorphicHull
     (hK : IsCompact K) (hL : IsCompact L) (hLK : Disjoint L (mholomorphicHull I K)) {ε : ℝ}
     (hε : 0 < ε) (A : ℝ) :
@@ -258,9 +271,9 @@ theorem _root_.IsCompact.exists_mdifferentiable_eventually_norm_lt_of_disjoint_m
       _ ≤ r ^ (k₁ + k₂) := pow_le_pow_right₀ hr1.le (Nat.le_add_left _ _)
       _ ≤ ‖g i x‖ ^ (k₁ + k₂) := pow_le_pow_left₀ (by linarith) hi _
 
-/-- Finite holomorphic separators with a bound on the total squared modulus. On `K` the
-sum is smaller than `ε`, whereas on the compact set `L`, disjoint from the holomorphic hull
-of `K`, it is larger than `A`. -/
+/-- Finite holomorphic separators with a bound on the total squared modulus. On {lean}`K` the sum is
+smaller than {lean}`ε`, whereas on the compact set {lean}`L`, disjoint from the holomorphic hull of
+{lean}`K`, it is larger than {lean}`A`. -/
 theorem _root_.IsCompact.exists_mdifferentiable_sum_norm_sq_lt
     {K L : Set M} (hK : IsCompact K) (hL : IsCompact L)
     (hLK : Disjoint L (mholomorphicHull I K)) {ε : ℝ} (hε : 0 < ε) (A : ℝ) :
@@ -296,9 +309,10 @@ theorem _root_.IsCompact.exists_mdifferentiable_sum_norm_sq_lt
 /-! ### Stein manifolds -/
 
 variable (I M) in
-/-- A complex manifold `M` modelled on `I` is a *Stein manifold* if it is holomorphically convex,
-global holomorphic functions separate its points, and at every point some global holomorphic map
-to the model space `E` has injective differential. Holomorphic maps are `MDifferentiable` maps. -/
+/-- A complex manifold {lean}`M` modelled on {lean}`I` is a _Stein manifold_ if it is
+holomorphically convex, global holomorphic functions separate its points, and at every point some
+global holomorphic map to the model space {lean}`E` has injective differential. Holomorphic maps are
+{name}`MDifferentiable` maps. -/
 class IsSteinManifold : Prop where
   /-- Holomorphic convexity: the holomorphic hull of a compact set is compact. -/
   isCompact_mholomorphicHull {K : Set M} : IsCompact K → IsCompact (mholomorphicHull I K)
@@ -313,7 +327,8 @@ class IsSteinManifold : Prop where
 
 namespace IsSteinManifold
 
-/-- A complex normed space with compact closed balls, for instance `ℂⁿ`, is a Stein manifold. -/
+/-- A complex normed space with compact closed balls, for instance $`\mathbb{C}^n`, is a Stein
+manifold. -/
 instance self [ProperSpace E] : IsSteinManifold 𝓘(ℂ, E) E where
   isCompact_mholomorphicHull {K} hK := by
     -- By Hahn–Banach, the hull of a set bounded by `R` is bounded by `R`.
@@ -365,7 +380,7 @@ theorem exists_fin_mdifferentiable_injective_mfderiv [FiniteDimensional ℂ E] [
   simpa only [ℓ, LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply] using
     hv.symm.trans (hi'.trans hw)
 
-/-- Constructor for `TauCeti.IsSteinManifold` from holomorphic convexity, holomorphic point
+/-- Constructor for {name}`TauCeti.IsSteinManifold` from holomorphic convexity, holomorphic point
 separation, and the existence at each point of finitely many global holomorphic functions with
 jointly injective differential. -/
 theorem of_exists_fin_mdifferentiable_injective_mfderiv
@@ -444,12 +459,12 @@ theorem isSteinManifold_iff_exists_fin_mdifferentiable_injective_mfderiv [Finite
     fun ⟨hconv, hsep, hdiff⟩ ↦
       IsSteinManifold.of_exists_fin_mdifferentiable_injective_mfderiv hconv hsep hdiff⟩
 
-/-- **No compact positive-dimensional complex manifold immerses holomorphically into a Stein
-manifold.** Let `M` be a nonempty compact boundaryless `C¹` complex manifold modelled on a
-nontrivial complex normed space `E`, and let `Y` be a Stein manifold. Then no map `f : M → Y` has
-everywhere injective complex differential, even without assuming properness or injectivity of `f`.
-In particular, `M` admits no proper holomorphic embedding into any Stein manifold such as
-`Fin N → ℂ`. -/
+/-- *No compact positive-dimensional complex manifold immerses holomorphically into a Stein
+manifold.* Let {lean}`M` be a nonempty compact boundaryless $`C^1` complex manifold modelled on a
+nontrivial complex normed space {lean}`E`, and let {lean}`Y` be a Stein manifold. Then no map
+$`f : M \to Y` has everywhere injective complex differential, even without assuming properness or
+injectivity of {lean}`f`. In particular, {lean}`M` admits no proper holomorphic embedding into any
+Stein manifold such as {forward_lean}`Fin N → ℂ`. -/
 theorem not_forall_injective_mfderiv_of_compactSpace [Nontrivial E] [I.Boundaryless]
     [IsManifold I 1 M] [CompactSpace M] [Nonempty M]
     {F H' Y : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace H']

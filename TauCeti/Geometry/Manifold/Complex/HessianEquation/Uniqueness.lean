@@ -12,6 +12,9 @@ import TauCeti.Analysis.PDE.FullyNonlinear.SpectralLinearization
 import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.Chart
 import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction.Comparison
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness for complex Hessian equations
@@ -21,33 +24,36 @@ ordered coordinatewise. The admissible function preserves this order and the com
 density cancels. On a compact manifold, using the maximum of each difference identifies the
 two constants.
 
-With equal constants, `f` takes the same value on the two eigenvalue functions, and the difference
-`w = ψ - φ` solves a linear elliptic equation. In the coordinates of a holomorphic chart and a
-basis of the model space, the two Hermitian forms `H_{χ + i ∂∂bar φ}` and `H_{χ + i ∂∂bar ψ}` and
-the metric become Hermitian matrices. Their difference is twice the coordinate Levi matrix of `w`,
-and `TauCeti.relativeSpectralLinearization` of `f` along the segment between them annihilates this
-Levi matrix. That functional is continuous in the point and strictly positive on rank-one
+With equal constants, $`f` takes the same value on the two eigenvalue functions, and the difference
+$`w = \psi - \varphi` solves a linear elliptic equation. In the coordinates of a holomorphic chart
+and a basis of the model space, the two Hermitian forms
+$`H_{\chi + i \partial\partial\operatorname{bar}(\varphi)}` and
+$`H_{\chi + i \partial\partial\operatorname{bar}(\psi)}` and the metric become Hermitian matrices.
+Their difference is twice the coordinate Levi matrix of $`w`, and
+{name}`TauCeti.relativeSpectralLinearization` of $`f` along the segment between them annihilates
+this Levi matrix. That functional is continuous in the point and strictly positive on rank-one
 directions, so the strong maximum principle for Levi-form operators
-(`TauCeti.eqOn_const_of_apply_leviFormMatrix_nonneg_of_isMaxOn`) makes `w` constant near each of
-its local maxima. On a compact connected manifold `w` is then constant, and the normalization
-`sup φ = sup ψ = 0` makes it zero.
+({name}`TauCeti.eqOn_const_of_apply_leviFormMatrix_nonneg_of_isMaxOn`) makes $`w` constant near each
+of its local maxima. On a compact connected manifold $`w` is then constant, and the normalization
+$`\sup \varphi = \sup \psi = 0` makes it zero.
 
 ## Main declarations
 
-* `TauCeti.IsNormalizedSolution.constant_eq`: two normalized solutions have the same constant.
-* `TauCeti.IsAdmissiblePotential.eventually_sub_eq_of_isLocalMax`: the difference of two
-  admissible potentials with the same values of `f` is constant near each of its local maxima.
-* `TauCeti.IsAdmissiblePotential.exists_sub_eq_const`: on a compact connected manifold, that
-  difference is constant.
-* `TauCeti.IsNormalizedSolution.unique`: **uniqueness**, two normalized solutions `(c, φ)` and
-  `(c', ψ)` have `c = c'` and `φ = ψ`.
+* {forward}`TauCeti.IsNormalizedSolution.constant_eq`: two normalized solutions have the same
+  constant.
+* {forward}`TauCeti.IsAdmissiblePotential.eventually_sub_eq_of_isLocalMax`: the difference of two
+  admissible potentials with the same values of $`f` is constant near each of its local maxima.
+* {forward}`TauCeti.IsAdmissiblePotential.exists_sub_eq_const`: on a compact connected manifold,
+  that difference is constant.
+* {forward}`TauCeti.IsNormalizedSolution.unique`: *uniqueness*, two normalized solutions
+  $`(c, \varphi)` and $`(c', \psi)` have $`c = c'` and $`\varphi = \psi`.
 
 ## References
 
-* V. Tosatti, B. Weinkove, *The complex Monge–Ampère equation on compact Hermitian manifolds*,
+* V. Tosatti, B. Weinkove, _The complex Monge–Ampère equation on compact Hermitian manifolds_,
   J. Amer. Math. Soc. 23 (2010), 1187–1195, Corollary 1 (uniqueness for the Monge–Ampère
   equation, by the maximum principle).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 3.5 (the strong maximum principle).
 -/
 
@@ -67,7 +73,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 namespace IsAdmissiblePotential
 
-/-- At a local maximum of `ψ - φ`, the constant for `ψ` is at most the constant for `φ`. -/
+/-- At a local maximum of $`\psi - \varphi`, the constant for {lean}`ψ` is at most the constant for
+{lean}`φ`. -/
 theorem constant_le_of_isLocalMax_sub
     (hφ : IsAdmissiblePotential κ χ Γ φ) (hψ : IsAdmissiblePotential κ χ Γ ψ)
     (hφ_eq : ∀ x, f (relEigenvalueFunction E κ χ φ x) = c * Real.exp (F x))
@@ -120,7 +127,8 @@ end IsAdmissiblePotential
 
 namespace IsNormalizedSolution
 
-/-- At a local maximum of `ψ - φ`, the constant for `ψ` is at most the constant for `φ`. -/
+/-- At a local maximum of $`\psi - \varphi`, the constant for {lean}`ψ` is at most the constant for
+{lean}`φ`. -/
 theorem constant_le_of_isLocalMax_sub
     (hφ : IsNormalizedSolution κ χ Γ f F c φ)
     (hψ : IsNormalizedSolution κ χ Γ f F c' ψ)
@@ -164,7 +172,7 @@ local notation "Hermitian" =>
   selfAdjoint.submodule ℝ (Matrix (Fin (finrank ℂ E)) (Fin (finrank ℂ E)) ℂ)
 
 /-- The admissible pair and its convex cone, reindexed along the cast to the indices of the
-normalized coordinate spectrum; an instance of `TauCeti.IsAdmissiblePair.comp_equiv`. -/
+normalized coordinate spectrum; an instance of {name}`TauCeti.IsAdmissiblePair.comp_equiv`. -/
 private theorem isAdmissiblePair_comp_castOrderIso (hf : IsAdmissiblePair Γ f)
     (hconv : Convex ℝ Γ) :
     IsAdmissiblePair
@@ -174,8 +182,8 @@ private theorem isAdmissiblePair_comp_castOrderIso (hf : IsAdmissiblePair Γ f)
   ⟨hf.comp_equiv (Fin.castOrderIso (finrank_eq_card_basis (Module.finBasis ℂ E))).toEquiv,
     hconv.linear_preimage (LinearMap.funLeft ℝ ℝ _)⟩
 
-/-- The linearization at `y` of the equation along the segment from `φ` to `ψ`, in the coordinates
-of the chart at `x₀`. -/
+/-- The linearization at {lean}`y` of the equation along the segment from {lean}`φ` to {lean}`ψ`, in
+the coordinates of the chart at {lean}`x₀`. -/
 private noncomputable def chartLinearization (κ : SmoothTwoForm 𝓘(ℝ, E) X)
     (Γ : Set (Fin (finrank ℂ E) → ℝ)) (f : (Fin (finrank ℂ E) → ℝ) → ℝ)
     (hχ : ∀ (x : X) (u v : E), χ x ![I • u, I • v] = χ x ![u, v])
@@ -237,8 +245,8 @@ private theorem chartLinearization_rankOne_pos
     (eigenvalues₀_ddbarChartHermitian_mem hκ hχ hφ hy)
     (eigenvalues₀_ddbarChartHermitian_mem hκ hχ hψ hy) hv
 
-/-- At a point where `f` takes the same value on the two eigenvalue functions, the coordinate
-linearization annihilates the coordinate Levi matrix of `ψ - φ`. -/
+/-- At a point where {lean}`f` takes the same value on the two eigenvalue functions, the coordinate
+linearization annihilates the coordinate Levi matrix of $`\psi - \varphi`. -/
 private theorem chartLinearization_leviFormMatrix
     (hφ : IsAdmissiblePotential κ χ Γ φ) (hψ : IsAdmissiblePotential κ χ Γ ψ)
     (hf : IsAdmissiblePair Γ f) (hconv : Convex ℝ Γ)
@@ -272,10 +280,10 @@ private theorem chartLinearization_leviFormMatrix
   rw [hdiff, map_smul, hval φ hφ, hval ψ hψ, heq, sub_self] at h
   exact (smul_eq_zero.mp h).resolve_left two_ne_zero
 
-/-- **Local constancy at a maximum.** Let `φ` and `ψ` be admissible potentials, for an admissible
-pair with convex cone, a Hermitian metric `κ` and a continuous real (1,1)-form `χ`, such that `f`
-takes the same value on their eigenvalue functions near a local maximum `x₀` of `ψ - φ`. Then
-`ψ - φ` is constant near `x₀`. -/
+/-- *Local constancy at a maximum.* Let {lean}`φ` and {lean}`ψ` be admissible potentials, for an
+admissible pair with convex cone, a Hermitian metric {lean}`κ` and a continuous real (1,1)-form
+{lean}`χ`, such that {lean}`f` takes the same value on their eigenvalue functions near a local
+maximum {lean}`x₀` of $`\psi - \varphi`. Then $`\psi - \varphi` is constant near {lean}`x₀`. -/
 theorem IsAdmissiblePotential.eventually_sub_eq_of_isLocalMax
     (hφ : IsAdmissiblePotential κ χ Γ φ) (hψ : IsAdmissiblePotential κ χ Γ ψ)
     {x₀ : X} (heq : ∀ᶠ x in 𝓝 x₀,
@@ -339,10 +347,11 @@ theorem IsAdmissiblePotential.eventually_sub_eq_of_isLocalMax
   have h : (ψ - φ) (Y (P y)) = (ψ - φ) (Y (P x₀)) := hconst hy
   rwa [hYP y hys, hYP x₀ (mem_chart_source E x₀)] at h
 
-/-- **The difference of two solutions with the same constant is constant.** On a compact
-preconnected complex manifold with a Hermitian metric `κ` and a continuous real (1,1)-form `χ`, if
-`φ` and `ψ` are admissible potentials for an admissible pair with convex cone and `f` takes the
-same value on their eigenvalue functions at every point, then `ψ - φ` is constant. -/
+/-- *The difference of two solutions with the same constant is constant.* On a compact preconnected
+complex manifold with a Hermitian metric {lean}`κ` and a continuous real (1,1)-form {lean}`χ`, if
+{lean}`φ` and {lean}`ψ` are admissible potentials for an admissible pair with convex cone and
+{lean}`f` takes the same value on their eigenvalue functions at every point, then $`\psi - \varphi`
+is constant. -/
 theorem IsAdmissiblePotential.exists_sub_eq_const [CompactSpace X] [PreconnectedSpace X]
     (hφ : IsAdmissiblePotential κ χ Γ φ) (hψ : IsAdmissiblePotential κ χ Γ ψ)
     (heq : ∀ x, f (relEigenvalueFunction E κ χ ψ x) = f (relEigenvalueFunction E κ χ φ x))
@@ -365,10 +374,10 @@ theorem IsAdmissiblePotential.exists_sub_eq_const [CompactSpace X] [Preconnected
   have huniv := IsClopen.eq_univ ⟨isClosed_eq hw continuous_const, hopen⟩ ⟨x₀, rfl⟩
   exact ⟨(ψ - φ) x₀, funext fun x ↦ (Set.eq_univ_iff_forall.mp huniv x : _)⟩
 
-/-- **Uniqueness of normalized solutions.** On a compact connected complex manifold with a
-Hermitian metric `κ`, for an admissible pair with convex cone, a continuous real (1,1)-form `χ`
-and the same right-hand side, two normalized solutions `(c, φ)` and `(c', ψ)` coincide: `c = c'`
-and `φ = ψ`. -/
+/-- *Uniqueness of normalized solutions.* On a compact connected complex manifold with a Hermitian
+metric {lean}`κ`, for an admissible pair with convex cone, a continuous real (1,1)-form {lean}`χ`
+and the same right-hand side, two normalized solutions $`(c, \varphi)` and $`(c', \psi)` coincide:
+$`c = c'` and $`\varphi = \psi`. -/
 theorem IsNormalizedSolution.unique [CompactSpace X] [PreconnectedSpace X]
     (hφ : IsNormalizedSolution κ χ Γ f F c φ)
     (hψ : IsNormalizedSolution κ χ Γ f F c' ψ)

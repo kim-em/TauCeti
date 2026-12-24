@@ -10,42 +10,48 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sigma
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 public import TauCeti.Topology.Sheaves.Cech.DisjointUnion
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic sections over a disjoint union of complex manifolds
 
-Let `V` be a vector bundle over the disjoint union `Σ i, X i` of complex manifolds on a common
-model, such as the normalization of a nodal curve, whose components are the `X i`. On the
-component `X i`, `V` restricts to its pullback `ι_i* V` along the inclusion
-`ι_i = Sigma.mk i` (`ContinuousMap.sigmaMk i`), whose fibre at `x` is the fibre of `V` at `⟨i, x⟩`.
+Let $`V` be a vector bundle over the disjoint union $`\Sigma i, X i` of complex manifolds on a
+common model, such as the normalization of a nodal curve, whose components are the $`X i`. On the
+component $`X i`, $`V` restricts to its pullback $`\iota_i^* V` along the inclusion $`\iota_i` given
+by {name}`Sigma.mk` $`i` ({name}`ContinuousMap.sigmaMk` $`i`), whose fibre at $`x` is the fibre of
+$`V` at $`\langle i, x\rangle`.
 
-The inclusion `ι_i` is an open embedding, and the charts of the disjoint union are those of its
-components, so a section of `V` over the image `ι_i(W)` of an open set `W ⊆ X i` is holomorphic
-exactly when its pullback along `ι_i`, a section of `ι_i* V` over `W`, is. Restriction of the sheaf
-of holomorphic sections of `V` to `X i` is therefore the sheaf of holomorphic sections of `ι_i* V`
-(`TauCeti.holomorphicSectionSheaf.sigmaRestrictIso`). Two consequences turn statements about the
-components into statements about the disjoint union.
+The inclusion $`\iota_i` is an open embedding, and the charts of the disjoint union are those of its
+components, so a section of $`V` over the image $`\iota_i(W)` of an open set $`W \subseteq X i` is
+holomorphic exactly when its pullback along $`\iota_i`, a section of $`\iota_i^* V` over $`W`, is.
+Restriction of the sheaf of holomorphic sections of $`V` to $`X i` is therefore the sheaf of
+holomorphic sections of $`\iota_i^* V`
+({forward}`TauCeti.holomorphicSectionSheaf.sigmaRestrictIso`). Two consequences turn statements
+about the components into statements about the disjoint union.
 
-* If every `ι_i* V` has vanishing first Čech cohomology, so does `V`
-  (`TauCeti.isZero_holomorphicSectionCechCohomology_one_sigma`), by the vanishing of degree one
-  Čech cohomology of a disjoint union of open pieces
-  (`TauCeti.Topology.isZero_cechCohomology_one_sigma`).
-* Every global holomorphic section of `ι_i* V` is the pullback of a global holomorphic section of
-  `V`, equal to it on the copy of `X i` and to `0` on the other components, which do not meet it
-  (`TauCeti.holomorphicSectionSheaf.exists_forall_apply_mk_eq`). So if the global holomorphic
-  sections of `ι_i* V` take every value at `x`, the global holomorphic sections of `V` take every
-  value at `⟨i, x⟩` (`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_sigma`).
+* If every $`\iota_i^* V` has vanishing first Čech cohomology, so does $`V`
+  ({forward}`TauCeti.isZero_holomorphicSectionCechCohomology_one_sigma`), by the vanishing of degree
+  one Čech cohomology of a disjoint union of open pieces
+  ({name}`TauCeti.Topology.isZero_cechCohomology_one_sigma`).
+* Every global holomorphic section of $`\iota_i^* V` is the pullback of a global holomorphic section
+  of $`V`, equal to it on the copy of $`X i` and to $`0` on the other components, which do not meet
+  it ({forward}`TauCeti.holomorphicSectionSheaf.exists_forall_apply_mk_eq`). So if the global
+  holomorphic sections of $`\iota_i^* V` take every value at $`x`, the global holomorphic sections
+  of $`V` take every value at $`\langle i, x\rangle`
+  ({forward}`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_sigma`).
 
-For a map `u` from the normalization of a nodal curve of genus `0` to a complex manifold `M`, and
-`V = u* TM`, these are the inputs, on the normalization, of the normalization sequence of
-`u* TM` on the nodal curve: `H¹ = 0` and global generation on each component give `H¹ = 0` on the
-normalization and the surjectivity of the node differences on global sections.
+For a map $`u` from the normalization of a nodal curve of genus $`0` to a complex manifold $`M`, and
+$`V = u^* TM`, these are the inputs, on the normalization, of the normalization sequence of
+$`u^* TM` on the nodal curve: $`H^1 = 0` and global generation on each component give $`H^1 = 0` on
+the normalization and the surjectivity of the node differences on global sections.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*,
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_,
   arXiv:alg-geom/9608011, proof of Lemma 10.
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §12 and §29.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §12 and §29.
 -/
 
 public noncomputable section
@@ -63,23 +69,24 @@ variable {ι : Type} {X : ι → Type} [∀ i, TopologicalSpace (X i)] (V : (Σ 
 
 namespace holomorphicSectionSheaf
 
-/-- The image `ι_i(W)` of an open set `W` of the component `X i` in the disjoint union. -/
+/-- The image $`\iota_i(W)` of an open set {lean}`W` of the component {lean}`X i` in the disjoint
+union. -/
 private abbrev image (i : ι) (W : Opens (X i)) : Opens (Σ i, X i) :=
   (IsOpenEmbedding.functor (f := TopCat.ofHom ⟨Sigma.mk i, continuous_sigmaMk⟩)
     IsOpenEmbedding.sigmaMk).obj W
 
-/-- The point of the image `ι_i(W)` over a point `x` of `W`. -/
+/-- The point of the image $`\iota_i(W)` over a point {lean}`x` of {lean}`W`. -/
 private def imageMk (i : ι) (W : Opens (X i)) (x : W) : image i W :=
   ⟨⟨i, x⟩, x, x.property, rfl⟩
 
-/-- The value at `x` of the pullback along `ι_i` of a section `s` of `V` over `ι_i(W)`, a vector of
-the fibre of `ι_i* V` at `x`. -/
+/-- The value at {lean}`x` of the pullback along $`\iota_i` of a section {lean}`s` of {lean}`V` over
+$`\iota_i(W)`, a vector of the fibre of $`\iota_i^* V` at {lean}`x`. -/
 private def restrictValue {i : ι} {W : Opens (X i)} (s : (y : image i W) → V y) (x : W) :
     ((ContinuousMap.sigmaMk i : X i → Σ i, X i) *ᵖ V) x :=
   s (imageMk i W x)
 
-/-- The value of a section `t` of `ι_i* V` over `W` at a point `y` of the image `ι_i(W)`, which
-lies over `y.2` in the component `y.1 = i`. -/
+/-- The value of a section {lean}`t` of $`\iota_i^* V` over {lean}`W` at a point {lean}`y` of the
+image $`\iota_i(W)`, which lies over {lean}`y.2` in the component {lean}`y.1 = i`. -/
 private def imageValue {i : ι} {W : Opens (X i)}
     (t : (x : W) → ((ContinuousMap.sigmaMk i : X i → Σ i, X i) *ᵖ V) x) :
     ∀ (y : Σ i, X i) (h : y.1 = i), cast (congrArg X h) y.2 ∈ W → V y
@@ -90,7 +97,8 @@ private theorem exists_eq_and_mem {i : ι} {W : Opens (X i)} {y : Σ i, X i} (hy
   obtain ⟨x, hx, rfl⟩ := hy
   exact ⟨rfl, hx⟩
 
-/-- The section of `V` over the image `ι_i(W)` whose pullback along `ι_i` is `t`. -/
+/-- The section of {lean}`V` over the image $`\iota_i(W)` whose pullback along $`\iota_i` is
+{lean}`t`. -/
 private def imageSection {i : ι} {W : Opens (X i)}
     (t : (x : W) → ((ContinuousMap.sigmaMk i : X i → Σ i, X i) *ᵖ V) x) (y : image i W) : V y :=
   imageValue V t y (exists_eq_and_mem y.property).1 (exists_eq_and_mem y.property).2
@@ -114,8 +122,8 @@ variable [∀ x, Module ℂ (V x)] [VectorBundle ℂ F V]
 
 namespace holomorphicSectionSheaf
 
-/-- The pullback along `ι_i` of a holomorphic section of `V` over `ι_i(W)` is a holomorphic section
-of `ι_i* V` over `W`. -/
+/-- The pullback along $`\iota_i` of a holomorphic section of {lean}`V` over $`\iota_i(W)` is a
+holomorphic section of $`\iota_i^* V` over {lean}`W`. -/
 private theorem contMDiff_restrictValue {i : ι} {W : Opens (X i)}
     (s : (holomorphicSectionSheaf I F V).obj.obj (op (image i W))) :
     ContMDiff I (I.prod 𝓘(ℂ, F)) ω (fun x : W ↦ TotalSpace.mk' F
@@ -128,7 +136,8 @@ private theorem contMDiff_restrictValue {i : ι} {W : Opens (X i)}
     |>.contMDiffAt_section_iff_pullback (f := ContinuousMap.sigmaMk i) le_rfl).1 ?_
   exact (contMDiffAt_mk_subtype_iff_extendSectionByZero s (imageMk i W x)).1 (contMDiff s _)
 
-/-- A section of `V` over `ι_i(W)` whose pullback along `ι_i` is holomorphic is holomorphic. -/
+/-- A section of {lean}`V` over $`\iota_i(W)` whose pullback along $`\iota_i` is holomorphic is
+holomorphic. -/
 private theorem contMDiff_imageSection {i : ι} {W : Opens (X i)}
     (t : (holomorphicSectionSheaf I F ((ContinuousMap.sigmaMk i : X i → Σ i, X i) *ᵖ V)).obj.obj
       (op W)) :
@@ -156,8 +165,8 @@ private theorem contMDiff_imageSection {i : ι} {W : Opens (X i)}
     extendSectionByZero t z from hext]
   exact (contMDiffAt_mk_subtype_iff_extendSectionByZero t ⟨x, hx⟩).1 (contMDiff t _)
 
-/-- The pullback along `ι_i` of holomorphic sections of `V` over `ι_i(W)`, as a linear
-equivalence with the holomorphic sections of `ι_i* V` over `W`. -/
+/-- The pullback along $`\iota_i` of holomorphic sections of {lean}`V` over $`\iota_i(W)`, as a
+linear equivalence with the holomorphic sections of $`\iota_i^* V` over {lean}`W`. -/
 private def sigmaRestrictEquiv (i : ι) (W : Opens (X i)) :
     (holomorphicSectionSheaf I F V).obj.obj (op (image i W)) ≃ₗ[ℂ]
       (holomorphicSectionSheaf I F ((ContinuousMap.sigmaMk i : X i → Σ i, X i) *ᵖ V)).obj.obj
@@ -188,10 +197,11 @@ private theorem sigmaRestrictEquiv_symm_apply (i : ι) (W : Opens (X i))
     (sigmaRestrictEquiv I F V i W).symm t (imageMk i W x) = t x :=
   ofContMDiff_apply _ _ _
 
-/-- **Restriction to a component.** The restriction of the sheaf of holomorphic sections of a
-vector bundle `V` on a disjoint union `Σ i, X i` to the component `X i`, along the open embedding
-`ι_i = Sigma.mk i`, is the sheaf of holomorphic sections of the pullback `ι_i* V`: a section over
-`ι_i(W)` corresponds to its pullback along `ι_i`. -/
+/-- *Restriction to a component.* The restriction of the sheaf of holomorphic sections of a vector
+bundle {lean}`V` on a disjoint union {lean}`Σ i, X i` to the component {lean}`X i`, along the open
+embedding $`\iota_i` given by {name}`Sigma.mk` $`i`, is the sheaf of holomorphic sections of the
+pullback $`\iota_i^* V`: a section over $`\iota_i(W)` corresponds to its pullback along $`\iota_i`.
+-/
 def sigmaRestrictIso (i : ι) :
     (IsOpenEmbedding.functor (f := TopCat.ofHom ⟨Sigma.mk i, continuous_sigmaMk⟩)
       IsOpenEmbedding.sigmaMk).op ⋙
@@ -204,8 +214,8 @@ def sigmaRestrictIso (i : ι) :
       exact (sigmaRestrictEquiv_apply I F V i _ _ x).trans <| (map_apply _ s _).trans
         (sigmaRestrictEquiv_apply I F V i _ s (Opens.inclusion (leOfHom h.unop) x)).symm
 
-/-- The section of `ι_i* V` corresponding to a section `s` of `V` over `ι_i(W)` takes at `x` the
-value of `s` at `⟨i, x⟩`. -/
+/-- The section of $`\iota_i^* V` corresponding to a section {lean}`s` of {lean}`V` over
+$`\iota_i(W)` takes at {lean}`x` the value of {lean}`s` at $`\langle i, x\rangle`. -/
 theorem sigmaRestrictIso_hom_app_apply (i : ι) (W : (Opens (X i))ᵒᵖ)
     (s : (holomorphicSectionSheaf I F V).obj.obj
       (op ((IsOpenEmbedding.functor (f := TopCat.ofHom ⟨Sigma.mk i, continuous_sigmaMk⟩)
@@ -216,8 +226,9 @@ theorem sigmaRestrictIso_hom_app_apply (i : ι) (W : (Opens (X i))ᵒᵖ)
     ModuleCat.hom_ofHom, LinearEquiv.coe_toLinearMap]
   exact sigmaRestrictEquiv_apply I F V i W.unop s x
 
-/-- The section of `V` over `ι_i(W)` corresponding to a section `t` of `ι_i* V` over `W` takes at
-`⟨i, x⟩` the value of `t` at `x`. -/
+/-- The section of {lean}`V` over $`\iota_i(W)` corresponding to a section {lean}`t` of
+$`\iota_i^* V` over {lean}`W` takes at $`\langle i, x\rangle` the value of {lean}`t` at {lean}`x`.
+-/
 theorem sigmaRestrictIso_inv_app_apply (i : ι) (W : (Opens (X i))ᵒᵖ)
     (t : (holomorphicSectionSheaf I F ((ContinuousMap.sigmaMk i : X i → Σ i, X i) *ᵖ V)).obj.obj W)
     (x : W.unop) :
@@ -229,10 +240,10 @@ theorem sigmaRestrictIso_inv_app_apply (i : ι) (W : (Opens (X i))ᵒᵖ)
     ModuleCat.hom_ofHom, LinearEquiv.coe_toLinearMap]
   exact sigmaRestrictEquiv_symm_apply I F V i W.unop t x
 
-/-- **Extension by zero from a component.** Every global holomorphic section `t` of the pullback
-`ι_i* V` of `V` to the component `X i` is the pullback of a global holomorphic section of `V`: the
-section equal to `t` on the copy of `X i` and to `0` on the other components, which do not meet
-it. -/
+/-- *Extension by zero from a component.* Every global holomorphic section {lean}`t` of the pullback
+$`\iota_i^* V` of {lean}`V` to the component {lean}`X i` is the pullback of a global holomorphic
+section of {lean}`V`: the section equal to {lean}`t` on the copy of {lean}`X i` and to $`0` on the
+other components, which do not meet it. -/
 theorem exists_forall_apply_mk_eq {i : ι}
     (t : (holomorphicSectionSheaf I F ((ContinuousMap.sigmaMk i : X i → Σ i, X i) *ᵖ V)).obj.obj
       (op ⊤)) :
@@ -261,9 +272,9 @@ theorem exists_forall_apply_mk_eq {i : ι}
   exact ⟨σ, fun x ↦ (hσ true ⟨i, x⟩ trivial ⟨x, trivial, rfl⟩).trans
     (sigmaRestrictIso_inv_app_apply I F V i (op ⊤) t ⟨x, trivial⟩)⟩
 
-/-- **Global generation on a disjoint union.** If the global holomorphic sections of the pullback
-`ι_i* V` of `V` to the component `X i` of a point `p = ⟨i, x⟩` take every value at `x`, then the
-global holomorphic sections of `V` take every value at `p`. -/
+/-- *Global generation on a disjoint union.* If the global holomorphic sections of the pullback
+$`\iota_i^* V` of {lean}`V` to the component $`X i` of a point $`p = \langle i, x\rangle` take every
+value at $`x`, then the global holomorphic sections of {lean}`V` take every value at {lean}`p`. -/
 theorem sectionEval_surjective_sigma {p : Σ i, X i}
     (h : Function.Surjective (sectionEval I F
       ((ContinuousMap.sigmaMk p.fst : X p.fst → Σ i, X i) *ᵖ V) ⊤ p.snd trivial)) :
@@ -275,8 +286,9 @@ theorem sectionEval_surjective_sigma {p : Σ i, X i}
 
 end holomorphicSectionSheaf
 
-/-- **`H¹` on a disjoint union.** If the pullback `ι_i* V` of a vector bundle `V` on `Σ i, X i` to
-each component `X i` has vanishing first Čech cohomology of holomorphic sections, so does `V`. -/
+/-- *$`H^1` on a disjoint union.* If the pullback $`\iota_i^* V` of a vector bundle {lean}`V` on
+{lean}`Σ i, X i` to each component $`X i` has vanishing first Čech cohomology of holomorphic
+sections, so does {lean}`V`. -/
 theorem isZero_holomorphicSectionCechCohomology_one_sigma
     (h : ∀ i, IsZero (holomorphicSectionCechCohomology I F
       ((ContinuousMap.sigmaMk i : X i → Σ i, X i) *ᵖ V) 1)) :

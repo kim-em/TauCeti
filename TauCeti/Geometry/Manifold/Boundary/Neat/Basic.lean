@@ -20,13 +20,15 @@ set_option doc.verso true
 
 Let $`S` and $`W` be manifolds modelled on the half-spaces $`\mathcal{R}\partial (k + 1)` and
 $`\mathcal{R}\partial (n + 1)`. A map $`f : S \to W` is a _neat embedding_
-(`TauCeti.IsNeatEmbedding k n f`) when it is a smooth embedding of manifolds with boundary and meets
-the boundary of $`W` exactly in the boundary of $`S`: `f ⁻¹' ∂W = ∂S`. Hirsch calls the images of
-such embeddings neat submanifolds. Examples are a compact surface in a four-manifold meeting the
-boundary exactly along a link, or a tangle in a three-manifold ending on boundary points; the smooth
-slice discs `TauCeti.IsSmoothSliceDisc` of knot theory are defined by the same two conditions. The
-restriction of a linear isometry to the closed unit balls, a flat ball in a ball, is a neat
-embedding ({forward}`LinearIsometry.isNeatEmbedding_unitClosedBallMap`).
+({forward}`TauCeti.IsNeatEmbedding` of $`k`, $`n` and $`f`) when it is a smooth embedding of
+manifolds with boundary and meets the boundary of $`W` exactly in the boundary of $`S`:
+$`f^{-1}(\partial W) = \partial S`. Hirsch calls the images of such embeddings neat submanifolds.
+Examples are a compact surface in a four-manifold meeting the boundary exactly along a link, or a
+tangle in a three-manifold ending on boundary points; the smooth slice discs
+{name (scope := "TauCeti.KnotTheory.Slice.Basic")}`TauCeti.IsSmoothSliceDisc` of knot theory are
+defined by the same two conditions. The restriction of a linear isometry to the closed unit balls, a
+flat ball in a ball, is a neat embedding
+({forward}`LinearIsometry.isNeatEmbedding_unitClosedBallMap`).
 
 Mathlib's immersions are defined by the normal form $`u \mapsto (u, 0)` in charts of the maximal
 atlases, which at a boundary point is a strong condition: a neat embedding is transverse to the
@@ -35,7 +37,7 @@ boundary. This is proved in
 the elementary theory.
 
 * A neat embedding sends interior points to interior points and boundary points to boundary
-  points, and `f '' ∂S = range f ∩ ∂W`.
+  points, and $`f(\partial S) = \operatorname{range}(f) \cap \partial W`.
 * For compact $`S` and Hausdorff $`W` its image is closed.
 * Neat embeddings are stable under reparametrization by diffeomorphisms of the source and under
   transport by diffeomorphisms of the target; a diffeomorphism is a neat embedding.

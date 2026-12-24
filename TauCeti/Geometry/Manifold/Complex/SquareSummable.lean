@@ -9,22 +9,28 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Geometry.Manifold.ContMDiff.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic maps into `ℓ²`
+# Holomorphic maps into $`\mathcal{l}^2`
 
-Let `M` be a complex manifold modelled on a finite-dimensional complex normed space `E`, and let
-`h k : M → ℂ`, for `k` in an arbitrary index type `κ`, be global holomorphic functions which are
-locally dominated by summable constants: every point has a neighbourhood `U` and a summable family
-`u` with `‖h k y‖ ≤ u k` for all `k` and all `y ∈ U`. Then `y ↦ (h k y)ₖ` is a holomorphic map from
-`M` to the Hilbert space `ℓ²(κ, ℂ)` (`TauCeti.exists_mdifferentiable_lp_apply_eq`). Reindexing
-along an injection `κ → ℕ` gives a holomorphic map into `ℓ²(ℕ, ℂ)`
-(`TauCeti.exists_mdifferentiable_lp_nat_apply_eq`).
+Let $`M` be a complex manifold modelled on a finite-dimensional complex normed space $`E`, and let
+$`h k : M \to \mathbb{C}`, for $`k` in an arbitrary index type $`\kappa`, be global holomorphic
+functions which are locally dominated by summable constants: every point has a neighbourhood $`U`
+and a summable family $`u` with $`\|h k y\| \le u k` for all $`k` and all $`y \in U`. Then
+$`y \mapsto (h k y)_k` is a holomorphic map from $`M` to the Hilbert space
+$`\mathcal{l}^2(\kappa, \mathbb{C})` ({forward}`TauCeti.exists_mdifferentiable_lp_apply_eq`).
+Reindexing along an injection $`\kappa \to \mathbb{N}` gives a holomorphic map into
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`
+({forward}`TauCeti.exists_mdifferentiable_lp_nat_apply_eq`).
 
-In coordinates the map is the series `∑ₖ h k y • δₖ` of the basis vectors `δₖ` of `ℓ²`, which is
-dominated on `U` by `∑ₖ u k`, so it is analytic by Osgood's lemma
-(`TauCeti.analyticOnNhd_tsum_of_summable_norm_of_finiteDimensional`). Squared norms of such maps
-are the classical source of smooth plurisubharmonic functions `∑ₖ ‖h k‖²` on complex manifolds.
+In coordinates the map is the series $`\sum_k h(k, y) \cdot \delta_k` of the basis vectors
+$`\delta_k` of $`\mathcal{l}^2`, which is dominated on $`U` by $`\sum_k u(k)`, so it is analytic by
+Osgood's lemma ({name}`TauCeti.analyticOnNhd_tsum_of_summable_norm_of_finiteDimensional`). Squared
+norms of such maps are the classical source of smooth plurisubharmonic functions
+$`\sum_k \|h(k)\|^2` on complex manifolds.
 -/
 
 public section
@@ -38,9 +44,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) 1 M]
   {κ : Type*} {h : κ → M → ℂ}
 
-/-- **Holomorphic maps into `ℓ²`.** A family of global holomorphic functions `h k : M → ℂ` on a
-complex manifold modelled on a finite-dimensional space, locally dominated by summable families of
-constants, is the family of coordinates of a holomorphic map `M → ℓ²(κ, ℂ)`. -/
+/-- *Holomorphic maps into $`\mathcal{l}^2`.* A family of global holomorphic functions
+$`h k : M \to \mathbb{C}` on a complex manifold modelled on a finite-dimensional space, locally
+dominated by summable families of constants, is the family of coordinates of a holomorphic map
+$`M \to \mathcal{l}^2(\kappa, \mathbb{C})`. -/
 theorem exists_mdifferentiable_lp_apply_eq (hh : ∀ k, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ) (h k))
     (hdom : ∀ x, ∃ U ∈ 𝓝 x, ∃ u : κ → ℝ, Summable u ∧ ∀ k, ∀ y ∈ U, ‖h k y‖ ≤ u k) :
     ∃ G : M → lp (fun _ : κ ↦ ℂ) 2,
@@ -79,9 +86,10 @@ theorem exists_mdifferentiable_lp_apply_eq (hh : ∀ k, MDifferentiable 𝓘(ℂ
   refine (contMDiffAt_omega_iff_analyticAt.2 ?_).mdifferentiableAt (by simp)
   simpa only [Function.comp_def, hG] using han
 
-/-- **Holomorphic maps into `ℓ²(ℕ)`.** A family of global holomorphic functions `h k : M → ℂ`,
-locally dominated by summable families of constants and reindexed along an injection
-`ι : κ → ℕ`, is the family of coordinates `ι k` of a holomorphic map `M → ℓ²(ℕ, ℂ)`. -/
+/-- *Holomorphic maps into $`\mathcal{l}^2(\mathbb{N})`.* A family of global holomorphic functions
+$`h k : M \to \mathbb{C}`, locally dominated by summable families of constants and reindexed along
+an injection $`\iota : \kappa \to \mathbb{N}`, is the family of coordinates $`\iota k` of a
+holomorphic map $`M \to \mathcal{l}^2(\mathbb{N}, \mathbb{C})`. -/
 theorem exists_mdifferentiable_lp_nat_apply_eq (hh : ∀ k, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ) (h k))
     (hdom : ∀ x, ∃ U ∈ 𝓝 x, ∃ u : κ → ℝ, Summable u ∧ ∀ k, ∀ y ∈ U, ‖h k y‖ ≤ u k)
     {ι : κ → ℕ} (hι : Function.Injective ι) :

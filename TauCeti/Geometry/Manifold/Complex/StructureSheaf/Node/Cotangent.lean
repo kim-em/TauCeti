@@ -12,27 +12,30 @@ import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import Mathlib.RingTheory.Finiteness.Prod
 
+set_option doc.verso true
+
 /-!
 # The cotangent space of an analytic node
 
-The native cotangent space `𝔪/𝔪²` of the branch-pair node ring has one independent
-cotangent direction from each branch. More generally, for two finite-dimensional complex
-manifold branches, differentiation in charts identifies it with the product of their complex
-dual model spaces. Scalars are compared using evaluation on the node's residue field.
+The native cotangent space $`\mathfrak{m}/\mathfrak{m}^2` of the branch-pair node ring has one
+independent cotangent direction from each branch. More generally, for two finite-dimensional complex
+manifold branches, differentiation in charts identifies it with the product of their complex dual
+model spaces. Scalars are compared using evaluation on the node's residue field.
 
-The key local-algebra statement is that a node germ lies in `𝔪²` exactly when both branch
-germs lie in their respective squared maximal ideals. Thus there is no first-order relation
-between the branches, even though the product of their vanishing germs is zero. This gives
-the two cotangent directions used in the local deformation theory of an ordinary node,
-without choosing a hypersurface presentation.
+The key local-algebra statement is that a node germ lies in $`\mathfrak{m}^2` exactly when both
+branch germs lie in their respective squared maximal ideals. Thus there is no first-order relation
+between the branches, even though the product of their vanishing germs is zero. This gives the two
+cotangent directions used in the local deformation theory of an ordinary node, without choosing a
+hypersurface presentation.
 
-The branch comparisons reuse `OpenPartialHomeomorph.holomorphicCotangentEquiv`, composed
-with `IsLocalRing.cotangentSpaceMap` on the branch restrictions. The squared-ideal criterion
-from `Node.LocalRing` gives injectivity of their product.
+The branch comparisons reuse {name}`OpenPartialHomeomorph.holomorphicCotangentEquiv`, composed with
+{name}`IsLocalRing.cotangentSpaceMap` on the branch restrictions. The squared-ideal criterion from
+{module}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.LocalRing` gives injectivity of their
+product.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II.
 -/
 
 public noncomputable section

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.LocalRing
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.InverseFunction
 
+set_option doc.verso true
+
 /-!
 # Branchwise maps of analytic node rings
 
@@ -23,8 +25,8 @@ a component or about recognizing arbitrary set-theoretic bijections as analytic 
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), §3 (nodes and their branch maps).
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), §3 (nodes and their branch maps).
 -/
 
 public noncomputable section

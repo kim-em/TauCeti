@@ -8,22 +8,27 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.Complex
 public import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 public import Mathlib.Geometry.Manifold.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Euclidean models for complex manifolds
 
-`TauCeti.complexEuclideanRealModel` expresses the realification of a complex Euclidean model
-in standard real Euclidean coordinates. The chart carrier stays `EuclideanSpace ℂ (Fin n)`;
-only the model vector space changes to `EuclideanSpace ℝ (Fin (2 * n))`.
+{forward}`TauCeti.complexEuclideanRealModel` expresses the realification of a complex Euclidean
+model in standard real Euclidean coordinates. The chart carrier stays
+{forward_lean}`EuclideanSpace ℂ (Fin n)`; only the model vector space changes to
+{forward_lean}`EuclideanSpace ℝ (Fin (2 * n))`.
 
-The model is Mathlib's `ModelWithCorners.transContinuousLinearEquiv` applied to the norm
-preserving coordinates `TauCeti.complexEuclideanRealLinearIsometryEquiv`. Installing
-`IsManifold.restrictScalars ℝ` locally and rewriting `complexEuclideanRealModel_def`, Mathlib's
-existing transport instance supplies its `IsManifold` structure at any regularity (packaged as the
-scoped instance `TauCeti.ComplexManifold.isManifold_complexEuclideanRealModel`), and
-`ContinuousLinearEquiv.toTransContinuousLinearEquiv` is the identity comparison diffeomorphism.
-The application equations below identify this transport explicitly with real and imaginary
-coordinates, including when used in extended charts.
+The model is Mathlib's {name}`ModelWithCorners.transContinuousLinearEquiv` applied to the norm
+preserving coordinates {name}`TauCeti.complexEuclideanRealLinearIsometryEquiv`. Installing
+{name}`IsManifold.restrictScalars`, restricting to ℝ, locally and rewriting
+{forward (full := TauCeti.complexEuclideanRealModel_def)}`complexEuclideanRealModel_def`, Mathlib's
+existing transport instance supplies its {name}`IsManifold` structure at any regularity (packaged as
+the scoped instance {forward}`TauCeti.ComplexManifold.isManifold_complexEuclideanRealModel`), and
+{name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv` is the identity comparison
+diffeomorphism. The application equations below identify this transport explicitly with real and
+imaginary coordinates, including when used in extended charts.
 -/
 
 public section
@@ -61,9 +66,9 @@ theorem complexEuclideanRealModel_symm_apply (v : EuclideanSpace ℝ (Fin (2 * n
 
 namespace ComplexManifold
 
-/-- A `C^n` complex manifold modelled on `𝓘(ℂ, EuclideanSpace ℂ (Fin d))` is, with the same charts,
-a real `C^n` manifold modelled on `TauCeti.complexEuclideanRealModel d`. Available after
-`open scoped TauCeti.ComplexManifold`. -/
+/-- A $`C^n` complex manifold modelled on {lean}`𝓘(ℂ, EuclideanSpace ℂ (Fin d))` is, with the same
+charts, a real $`C^n` manifold modelled on {lean}`TauCeti.complexEuclideanRealModel d`. Available
+after {syntax command}`open scoped TauCeti.ComplexManifold`. -/
 scoped instance isManifold_complexEuclideanRealModel {n : WithTop ℕ∞} {d : ℕ} {X : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℂ (Fin d)) X]
     [h : IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin d)) n X] :

@@ -10,58 +10,67 @@ public import Mathlib.Topology.MetricSpace.HolderNorm
 import Mathlib.Analysis.Normed.Operator.Banach
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder spaces `C^{k,α}` on a compact manifold
+# Hölder spaces $`C^{k,\alpha}` on a compact manifold
 
-Let `M` be a manifold, `k` a natural number and `α` a nonnegative real. For a vector-valued
-`C^n` map `f` with `k ≤ n`, a point `x` and a set `K` in the extended chart target at `x`,
-`ContMDiffMap.chartHolderNorm x K k hk α f` is the `α`-Hölder seminorm of the `k`th coordinate
-derivative `ContMDiffMap.chartIteratedFDeriv f x k hk` on `K`, and
-`ContMDiffMap.MemChartHolder x K k hk α f` says that this derivative is `α`-Hölder on `K`.
+Let $`M` be a manifold, $`k` a natural number and $`\alpha` a nonnegative real. For a vector-valued
+$`C^n` map $`f` with $`k \le n`, a point $`x` and a set $`K` in the extended chart target at $`x`,
+{forward}`ContMDiffMap.chartHolderNorm` applied to $`x`, $`K`, $`k`, hk, α and $`f` is the
+$`\alpha`-Hölder seminorm of the $`k`th coordinate derivative
+{forward}`ContMDiffMap.chartIteratedFDeriv` applied to $`f`, $`x`, $`k` and hk on $`K`, and
+{forward}`ContMDiffMap.MemChartHolder` applied to $`x`, $`K`, $`k`, hk, α and $`f` says that this
+derivative is $`\alpha`-Hölder on $`K`.
 
-For a compact chart atlas `A : TauCeti.CompactChartAtlas I M`, the space `A.CkHolderSpace k α F`
-consists of the `C^k` maps `M → F` whose `k`th coordinate derivatives are `α`-Hölder on every
-piece, with the norm
+For a compact chart atlas $`A` of type {forward}`TauCeti.CompactChartAtlas` for $`I` and $`M`, the
+space {forward}`TauCeti.CompactChartAtlas.CkHolderSpace` of $`A` for $`k`, α and $`F` consists of
+the $`C^k` maps $`M \to F` whose $`k`th coordinate derivatives are $`\alpha`-Hölder on every piece,
+with the norm
 
-`‖f‖ = max_i max_{m ≤ k} sup_{K i} ‖D^m f‖ + ∑_i [D^k f]_{α, K i}`,
+$`\|f\| = \max_i \max_{m \le k} \sup_{K i} \|D^m f\| + \sum_i [D^k f]_{\alpha, K i}`,
 
-the finite-atlas `C^k` norm `ContMDiffMap.finiteAtlasSeminorm` plus the Hölder seminorms of the
-`k`th coordinate derivatives on the pieces. It is a Banach space when `M`, possibly with boundary
-or corners, is modelled on a locally compact space over `ℝ` or `ℂ`, and `F` is complete
-(`TauCeti.CompactChartAtlas.CkHolderSpace.instCompleteSpace`). The comparison of the spaces
-and norms of two atlases, by chart-change estimates, is not part of this file.
+the finite-atlas $`C^k` norm {name}`ContMDiffMap.finiteAtlasSeminorm` plus the Hölder seminorms of
+the $`k`th coordinate derivatives on the pieces. It is a Banach space when $`M`, possibly with
+boundary or corners, is modelled on a locally compact space over $`\mathbb{R}` or $`\mathbb{C}`, and
+$`F` is complete ({forward}`TauCeti.CompactChartAtlas.CkHolderSpace.instCompleteSpace`). The
+comparison of the spaces and norms of two atlases, by chart-change estimates, is not part of this
+file.
 
-The usual Hölder spaces are those with `0 < α ≤ 1`, but the definitions accept every `α`.
+The usual Hölder spaces are those with $`0 < \alpha \le 1`, but the definitions accept every
+$`\alpha`.
 
 The derivatives are taken within the extended chart targets, so the definitions and the
 completeness theorem also apply to manifolds with boundary and corners.
 
 ## Main definitions
 
-* `ContMDiffMap.chartHolderNorm`, `ContMDiffMap.MemChartHolder`: the Hölder seminorm of a
-  coordinate derivative on a coordinate set, and its finiteness.
-* `ContMDiffMap.finiteAtlasHolderSubmodule`: the maps whose `k`th coordinate derivatives are
-  `α`-Hölder on every piece of a finite family.
-* `TauCeti.CompactChartAtlas.CkHolderSpace`: the normed space `C^{k,α}(M, F)` of an atlas.
-* `TauCeti.CompactChartAtlas.CkHolderSpace.const`: the constant maps, of norm `‖v‖` on a nonempty
-  manifold (`TauCeti.CompactChartAtlas.CkHolderSpace.norm_const`).
+* {forward}`ContMDiffMap.chartHolderNorm`, {forward}`ContMDiffMap.MemChartHolder`: the Hölder
+  seminorm of a coordinate derivative on a coordinate set, and its finiteness.
+* {forward}`ContMDiffMap.finiteAtlasHolderSubmodule`: the maps whose $`k`th coordinate derivatives
+  are $`\alpha`-Hölder on every piece of a finite family.
+* {forward}`TauCeti.CompactChartAtlas.CkHolderSpace`: the normed space $`C^{k,\alpha}(M, F)` of an
+  atlas.
+* {forward}`TauCeti.CompactChartAtlas.CkHolderSpace.const`: the constant maps, of norm $`\|v\|` on a
+  nonempty manifold ({forward}`TauCeti.CompactChartAtlas.CkHolderSpace.norm_const`).
 
 ## Main results
 
-* `ContMDiffMap.holderWith_restrict_chartIteratedFDeriv_of_tendsto`: Hölder bounds on the
-  `k`th coordinate derivatives pass to pointwise limits.
-* `TauCeti.CompactChartAtlas.CkHolderSpace.norm_def`: the norm is the finite-atlas `C^k` norm
-  plus the Hölder seminorms of the `k`th coordinate derivatives on the pieces.
-* `TauCeti.CompactChartAtlas.CkHolderSpace.norm_chartIteratedFDeriv_sub_le`: the Hölder estimate
-  of the `k`th coordinate derivatives by the norm.
-* `TauCeti.CompactChartAtlas.CkHolderSpace.instCompleteSpace`: completeness.
-* `TauCeti.CompactChartAtlas.CkHolderSpace.continuous_of_coe_eq`: a linear map between Hölder
-  spaces that is the identity on underlying maps is continuous, by the closed graph theorem.
+* {forward}`ContMDiffMap.holderWith_restrict_chartIteratedFDeriv_of_tendsto`: Hölder bounds on the
+  $`k`th coordinate derivatives pass to pointwise limits.
+* {forward}`TauCeti.CompactChartAtlas.CkHolderSpace.norm_def`: the norm is the finite-atlas $`C^k`
+  norm plus the Hölder seminorms of the $`k`th coordinate derivatives on the pieces.
+* {forward}`TauCeti.CompactChartAtlas.CkHolderSpace.norm_chartIteratedFDeriv_sub_le`: the Hölder
+  estimate of the $`k`th coordinate derivatives by the norm.
+* {forward}`TauCeti.CompactChartAtlas.CkHolderSpace.instCompleteSpace`: completeness.
+* {forward}`TauCeti.CompactChartAtlas.CkHolderSpace.continuous_of_coe_eq`: a linear map between
+  Hölder spaces that is the identity on underlying maps is continuous, by the closed graph theorem.
 
 ## References
 
-* M. Taylor, *Partial Differential Equations III*, Chapter 13, for Hölder spaces on compact
+* M. Taylor, _Partial Differential Equations III_, Chapter 13, for Hölder spaces on compact
   manifolds defined through finitely many charts.
 -/
 
@@ -83,13 +92,14 @@ section Chart
 
 variable (x : M) (K : Set (extChartAt I x).target) (k : ℕ) (hk : k ≤ n) (α : ℝ≥0)
 
-/-- The `α`-Hölder seminorm of the `k`th coordinate derivative of `f` in the chart at `x`, on the
-coordinate set `K`. It is zero when this derivative is not `α`-Hölder on `K`. -/
+/-- The {lean}`α`-Hölder seminorm of the {lean}`k`th coordinate derivative of {lean}`f` in the chart
+at {lean}`x`, on the coordinate set {lean}`K`. It is zero when this derivative is not
+{lean}`α`-Hölder on {lean}`K`. -/
 noncomputable def chartHolderNorm (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) : ℝ≥0 :=
   nnHolderNorm α ⇑((chartIteratedFDeriv f x k hk).restrict K)
 
-/-- The `k`th coordinate derivative of `f` in the chart at `x` is `α`-Hölder on the coordinate
-set `K`. -/
+/-- The {lean}`k`th coordinate derivative of {lean}`f` in the chart at {lean}`x` is {lean}`α`-Hölder
+on the coordinate set {lean}`K`. -/
 def MemChartHolder (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) : Prop :=
   MemHolder α ⇑((chartIteratedFDeriv f x k hk).restrict K)
 
@@ -103,13 +113,13 @@ theorem memChartHolder_iff {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯} :
     MemChartHolder x K k hk α f ↔ MemHolder α ⇑((chartIteratedFDeriv f x k hk).restrict K) :=
   Iff.rfl
 
-/-- A coordinate derivative that is `α`-Hölder on `K` with some constant is Hölder. -/
+/-- A coordinate derivative that is {lean}`α`-Hölder on {lean}`K` with some constant is Hölder. -/
 theorem MemChartHolder.of_holderOnWith {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {C : ℝ≥0}
     (h : HolderOnWith C α (chartIteratedFDeriv f x k hk) K) : MemChartHolder x K k hk α f :=
   ⟨C, h.holderWith⟩
 
-/-- A bound on the oscillation of the `k`th coordinate derivative on `K` by `C` times the `α`th
-power of the distance makes it `α`-Hölder on `K`. -/
+/-- A bound on the oscillation of the {lean}`k`th coordinate derivative on {lean}`K` by {name}`C`
+times the {lean}`α`th power of the distance makes it {lean}`α`-Hölder on {lean}`K`. -/
 theorem MemChartHolder.of_norm_sub_le {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {C : ℝ≥0}
     (h : ∀ z ∈ K, ∀ w ∈ K, ‖chartIteratedFDeriv f x k hk z - chartIteratedFDeriv f x k hk w‖ ≤
       C * dist z w ^ (α : ℝ)) :
@@ -117,14 +127,14 @@ theorem MemChartHolder.of_norm_sub_le {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {C :
   .of_holderOnWith (C := C) <| HolderOnWith.of_dist_le fun z hz w hw ↦ by
     simpa only [dist_eq_norm] using h z hz w hw
 
-/-- A Hölder constant of the coordinate derivative on `K` bounds its Hölder seminorm. -/
+/-- A Hölder constant of the coordinate derivative on {lean}`K` bounds its Hölder seminorm. -/
 theorem chartHolderNorm_le_of_holderOnWith {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {C : ℝ≥0}
     (h : HolderOnWith C α (chartIteratedFDeriv f x k hk) K) :
     chartHolderNorm x K k hk α f ≤ C :=
   h.holderWith.nnholderNorm_le
 
-/-- A bound on the oscillation of the `k`th coordinate derivative on `K` by `C` times the `α`th
-power of the distance bounds its Hölder seminorm by `C`. -/
+/-- A bound on the oscillation of the {lean}`k`th coordinate derivative on {lean}`K` by {name}`C`
+times the {lean}`α`th power of the distance bounds its Hölder seminorm by {name}`C`. -/
 theorem chartHolderNorm_le_of_norm_sub_le {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {C : ℝ≥0}
     (h : ∀ z ∈ K, ∀ w ∈ K, ‖chartIteratedFDeriv f x k hk z - chartIteratedFDeriv f x k hk w‖ ≤
       C * dist z w ^ (α : ℝ)) :
@@ -143,7 +153,7 @@ theorem memChartHolder_zero : MemChartHolder (F := F) x K k hk α 0 := by
 theorem chartHolderNorm_zero : chartHolderNorm (F := F) x K k hk α 0 = 0 := by
   rw [chartHolderNorm, coe_restrict_chartIteratedFDeriv_zero, nnHolderNorm_zero]
 
-/-- The coordinate derivatives of a constant map are `0`-Hölder: they do not depend on the
+/-- The coordinate derivatives of a constant map are $`0`-Hölder: they do not depend on the
 point. -/
 theorem holderWith_zero_chartIteratedFDeriv_const (v : F) :
     HolderWith 0 α (chartIteratedFDeriv (const v : C^n⟮I, M; 𝓘(𝕜, F), F⟯) x k hk) :=
@@ -207,8 +217,8 @@ theorem chartHolderNorm_neg (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) :
     chartHolderNorm x K k hk α (-f) = chartHolderNorm x K k hk α f := by
   rw [← neg_one_smul 𝕜 f, chartHolderNorm_smul, nnNorm_neg, nnNorm_one, one_mul]
 
-/-- **Hölder estimate.** On a map whose coordinate derivative is Hölder, the Hölder seminorm
-bounds the oscillation of the `k`th coordinate derivative on `K`. -/
+/-- *Hölder estimate.* On a map whose coordinate derivative is Hölder, the Hölder seminorm
+bounds the oscillation of the {lean}`k`th coordinate derivative on {lean}`K`. -/
 theorem MemChartHolder.norm_chartIteratedFDeriv_sub_le {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯}
     (hf : MemChartHolder x K k hk α f) {z w : (extChartAt I x).target} (hz : z ∈ K)
     (hw : w ∈ K) :
@@ -217,9 +227,9 @@ theorem MemChartHolder.norm_chartIteratedFDeriv_sub_le {f : C^n⟮I, M; 𝓘(�
   simpa only [chartHolderNorm, dist_eq_norm, ContinuousMap.restrict_apply, Subtype.dist_eq] using
     hf.holderWith.dist_le (⟨z, hz⟩ : K) ⟨w, hw⟩
 
-/-- On a map whose coordinate derivative is Hölder on `K`, the Hölder seminorm is at most `C`
-exactly when `C` bounds the oscillation of the `k`th coordinate derivative on `K` against the
-`α`th power of the distance. -/
+/-- On a map whose coordinate derivative is Hölder on {lean}`K`, the Hölder seminorm is at most
+{name}`C` exactly when {name}`C` bounds the oscillation of the {lean}`k`th coordinate derivative on
+{lean}`K` against the {lean}`α`th power of the distance. -/
 theorem MemChartHolder.chartHolderNorm_le_iff {f : C^n⟮I, M; 𝓘(𝕜, F), F⟯}
     (hf : MemChartHolder x K k hk α f) {C : ℝ≥0} :
     chartHolderNorm x K k hk α f ≤ C ↔
@@ -229,10 +239,10 @@ theorem MemChartHolder.chartHolderNorm_le_iff {f : C^n⟮I, M; 𝓘(𝕜, F), F�
     (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr h) (Real.rpow_nonneg dist_nonneg _)),
     chartHolderNorm_le_of_norm_sub_le⟩
 
-/-- **Hölder bounds pass to limits.** If the `k`th coordinate derivatives of `u b` converge
-pointwise on `K` to those of `g` along `l`, and eventually along `l` they are `α`-Hölder on `K`
-with seminorm at most `C`, then the `k`th coordinate derivative of `g` is `α`-Hölder on `K` with
-constant `C`. -/
+/-- *Hölder bounds pass to limits.* If the {lean}`k`th coordinate derivatives of $`u(b)` converge
+pointwise on {lean}`K` to those of {lean}`g` along {lean}`l`, and eventually along {lean}`l` they
+are {lean}`α`-Hölder on {lean}`K` with seminorm at most {name}`C`, then the {lean}`k`th coordinate
+derivative of {lean}`g` is {lean}`α`-Hölder on {lean}`K` with constant {name}`C`. -/
 theorem holderWith_restrict_chartIteratedFDeriv_of_tendsto {β : Type*} {l : Filter β} [l.NeBot]
     {u : β → C^n⟮I, M; 𝓘(𝕜, F), F⟯} {g : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {C : ℝ≥0}
     (hu : ∀ z ∈ K, Tendsto (fun b ↦ chartIteratedFDeriv (u b) x k hk z) l
@@ -243,8 +253,8 @@ theorem holderWith_restrict_chartIteratedFDeriv_of_tendsto {β : Type*} {l : Fil
   HolderWith.of_tendsto (u := fun b ↦ ⇑((chartIteratedFDeriv (u b) x k hk).restrict K))
     (fun z ↦ hu z z.property) ((hmem.and hC).mono fun _ hb ↦ hb.1.holderWith.mono hb.2)
 
-/-- A pointwise limit on `K` of `k`th coordinate derivatives that are eventually `α`-Hölder on `K`
-with bounded seminorms is `α`-Hölder on `K`. -/
+/-- A pointwise limit on {lean}`K` of {lean}`k`th coordinate derivatives that are eventually
+{lean}`α`-Hölder on {lean}`K` with bounded seminorms is {lean}`α`-Hölder on {lean}`K`. -/
 theorem MemChartHolder.of_tendsto {β : Type*} {l : Filter β} [l.NeBot]
     {u : β → C^n⟮I, M; 𝓘(𝕜, F), F⟯} {g : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {C : ℝ≥0}
     (hu : ∀ z ∈ K, Tendsto (fun b ↦ chartIteratedFDeriv (u b) x k hk z) l
@@ -254,8 +264,8 @@ theorem MemChartHolder.of_tendsto {β : Type*} {l : Filter β} [l.NeBot]
     MemChartHolder x K k hk α g :=
   (holderWith_restrict_chartIteratedFDeriv_of_tendsto hu hmem hC).memHolder
 
-/-- A bound on the Hölder seminorms of `k`th coordinate derivatives that converge pointwise on
-`K` passes to the limit. -/
+/-- A bound on the Hölder seminorms of {lean}`k`th coordinate derivatives that converge pointwise on
+{lean}`K` passes to the limit. -/
 theorem chartHolderNorm_le_of_tendsto {β : Type*} {l : Filter β} [l.NeBot]
     {u : β → C^n⟮I, M; 𝓘(𝕜, F), F⟯} {g : C^n⟮I, M; 𝓘(𝕜, F), F⟯} {C : ℝ≥0}
     (hu : ∀ z ∈ K, Tendsto (fun b ↦ chartIteratedFDeriv (u b) x k hk z) l
@@ -272,8 +282,8 @@ section FiniteAtlas
 variable {ι : Type*} (c : ι → M) (K : ∀ i, Set (extChartAt I (c i)).target) (k : ℕ) (hk : k ≤ n)
   (α : ℝ≥0)
 
-/-- The vector-valued `C^n` maps whose `k`th coordinate derivatives in the charts at the points
-`c i` are `α`-Hölder on the coordinate pieces `K i`. -/
+/-- The vector-valued $`C^n` maps whose {lean}`k`th coordinate derivatives in the charts at the
+points $`c(i)` are {lean}`α`-Hölder on the coordinate pieces $`K(i)`. -/
 def finiteAtlasHolderSubmodule : Submodule 𝕜 C^n⟮I, M; 𝓘(𝕜, F), F⟯ where
   carrier := {f | ∀ i, MemChartHolder (c i) (K i) k hk α f}
   zero_mem' _ := memChartHolder_zero
@@ -304,11 +314,11 @@ variable {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M] [Chart
 variable (A : CompactChartAtlas I M) (k : ℕ) (α : ℝ≥0)
   (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F] [IsManifold I k M]
 
-/-- The Hölder space `C^{k,α}(M, F)` of a compact chart atlas `A`: the `C^k` maps `M → F` whose
-`k`th coordinate derivatives are `α`-Hölder on the pieces of `A`. Its norm
-(`TauCeti.CompactChartAtlas.CkHolderSpace.norm_def`) is the finite-atlas `C^k` norm plus the
-Hölder seminorms of the `k`th coordinate derivatives on the pieces. The usual range of exponents
-is `0 < α ≤ 1`. -/
+/-- The Hölder space $`C^{k,\alpha}(M, F)` of a compact chart atlas {lean}`A`: the $`C^k` maps
+$`M \to F` whose {lean}`k`th coordinate derivatives are {lean}`α`-Hölder on the pieces of {lean}`A`.
+Its norm ({forward}`TauCeti.CompactChartAtlas.CkHolderSpace.norm_def`) is the finite-atlas $`C^k`
+norm plus the Hölder seminorms of the {lean}`k`th coordinate derivatives on the pieces. The usual
+range of exponents is $`0 < \alpha \le 1`. -/
 def CkHolderSpace : Type _ :=
   ↥(ContMDiffMap.finiteAtlasHolderSubmodule (F := F) (n := k) A.center
     (fun i ↦ (A.piece i : Set (extChartAt I (A.center i)).target)) k le_rfl α)
@@ -326,7 +336,7 @@ instance instModule : Module 𝕜 (A.CkHolderSpace k α F) :=
     A.center (fun i ↦ (A.piece i : Set (extChartAt I (A.center i)).target)) k le_rfl α))
 
 variable (A k α F) in
-/-- The underlying `C^k` map, as a linear map. -/
+/-- The underlying $`C^k` map, as a linear map. -/
 def toContMDiffMap : A.CkHolderSpace k α F →ₗ[𝕜] C^k⟮I, M; 𝓘(𝕜, F), F⟯ :=
   Submodule.subtype _
 
@@ -334,14 +344,14 @@ theorem toContMDiffMap_injective :
     Function.Injective (toContMDiffMap (𝕜 := 𝕜) A k α F) :=
   Subtype.val_injective
 
-/-- The `k`th coordinate derivatives of an element are `α`-Hölder on the pieces. -/
+/-- The {lean}`k`th coordinate derivatives of an element are {lean}`α`-Hölder on the pieces. -/
 theorem memChartHolder (f : A.CkHolderSpace k α F) (i : A.ι) :
     ContMDiffMap.MemChartHolder (A.center i) (A.piece i) k le_rfl α
       (toContMDiffMap A k α F f) :=
   f.property i
 
-/-- An element of `C^{k,α}(M, F)` from a `C^k` map whose `k`th coordinate derivatives are
-`α`-Hölder on the pieces. -/
+/-- An element of $`C^{k,\alpha}(M, F)` from a $`C^k` map whose {lean}`k`th coordinate derivatives
+are {lean}`α`-Hölder on the pieces. -/
 def mk (f : C^k⟮I, M; 𝓘(𝕜, F), F⟯)
     (hf : ∀ i, ContMDiffMap.MemChartHolder (A.center i) (A.piece i) k le_rfl α f) :
     A.CkHolderSpace k α F :=
@@ -396,36 +406,36 @@ theorem coe_sub (f g : A.CkHolderSpace k α F) : ⇑(f - g) = f - g :=
 theorem coe_smul (c : 𝕜) (f : A.CkHolderSpace k α F) : ⇑(c • f) = c • ⇑f :=
   (rfl)
 
-/-- An element of `C^{k,α}(M, F)` is `C^k`. -/
+/-- An element of $`C^{k,\alpha}(M, F)` is $`C^k`. -/
 protected theorem contMDiff (f : A.CkHolderSpace k α F) : ContMDiff I 𝓘(𝕜, F) k f :=
   ContMDiffMap.contMDiff (toContMDiffMap A k α F f)
 
 instance instContinuousMapClass : ContinuousMapClass (A.CkHolderSpace k α F) M F where
   map_continuous f := (ContMDiffMap.contMDiff (toContMDiffMap A k α F f)).continuous
 
-/-- The `C^{k,α}` norm: the finite-atlas `C^k` norm plus the Hölder seminorms of the `k`th
-coordinate derivatives on the pieces. -/
+/-- The $`C^{k,\alpha}` norm: the finite-atlas $`C^k` norm plus the Hölder seminorms of the
+{lean}`k`th coordinate derivatives on the pieces. -/
 noncomputable instance instNorm : Norm (A.CkHolderSpace k α F) where
   norm f := ContMDiffMap.finiteAtlasSeminorm A.center A.piece k le_rfl (toContMDiffMap A k α F f) +
     ∑ i, (ContMDiffMap.chartHolderNorm (A.center i) (A.piece i) k le_rfl α
       (toContMDiffMap A k α F f) : ℝ)
 
-/-- The `C^{k,α}` norm is the finite-atlas `C^k` norm plus the sum over the pieces of the
-`α`-Hölder seminorms of the `k`th coordinate derivatives. -/
+/-- The $`C^{k,\alpha}` norm is the finite-atlas $`C^k` norm plus the sum over the pieces of the
+{lean}`α`-Hölder seminorms of the {lean}`k`th coordinate derivatives. -/
 theorem norm_def (f : A.CkHolderSpace k α F) :
     ‖f‖ = ContMDiffMap.finiteAtlasSeminorm A.center A.piece k le_rfl (toContMDiffMap A k α F f) +
       ∑ i, (ContMDiffMap.chartHolderNorm (A.center i) (A.piece i) k le_rfl α
         (toContMDiffMap A k α F f) : ℝ) :=
   (rfl)
 
-/-- The `C^{k,α}` norm is absolutely homogeneous. -/
+/-- The $`C^{k,\alpha}` norm is absolutely homogeneous. -/
 private theorem norm_smul_eq (a : 𝕜) (f : A.CkHolderSpace k α F) : ‖a • f‖ = ‖a‖ * ‖f‖ := by
   rw [norm_def, norm_def, map_smul, map_smul_eq_mul, mul_add, Finset.mul_sum]
   congr 1
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [ContMDiffMap.chartHolderNorm_smul, NNReal.coe_mul, coe_nnNorm]
 
-/-- The `C^{k,α}` norm vanishes only at zero. -/
+/-- The $`C^{k,\alpha}` norm vanishes only at zero. -/
 private theorem norm_eq_zero_iff' (f : A.CkHolderSpace k α F) : ‖f‖ = 0 ↔ f = 0 := by
   constructor
   · intro h
@@ -472,7 +482,7 @@ noncomputable instance instNormedAddCommGroup : NormedAddCommGroup (A.CkHolderSp
 noncomputable instance instNormedSpace : NormedSpace 𝕜 (A.CkHolderSpace k α F) where
   norm_smul_le a f := by exact (norm_smul_eq a f).le
 
-/-- The finite-atlas `C^k` norm is bounded by the Hölder norm. -/
+/-- The finite-atlas $`C^k` norm is bounded by the Hölder norm. -/
 theorem finiteAtlasSeminorm_le_norm (f : A.CkHolderSpace k α F) :
     ContMDiffMap.finiteAtlasSeminorm A.center A.piece k le_rfl (toContMDiffMap A k α F f) ≤
       ‖f‖ := by
@@ -490,7 +500,7 @@ theorem chartHolderNorm_le_norm (f : A.CkHolderSpace k α F) (i : A.ι) :
       (A.piece i) k le_rfl α (toContMDiffMap A k α F f) : ℝ)) (fun _ _ ↦ NNReal.coe_nonneg _)
       (Finset.mem_univ i))
 
-/-- The coordinate derivatives of order at most `k` are bounded on the pieces by the Hölder
+/-- The coordinate derivatives of order at most {lean}`k` are bounded on the pieces by the Hölder
 norm. -/
 theorem norm_chartIteratedFDeriv_le (f : A.CkHolderSpace k α F) (i : A.ι) {m : ℕ} (hm : m ≤ k)
     {z : (extChartAt I (A.center i)).target} (hz : z ∈ A.piece i) :
@@ -507,22 +517,22 @@ theorem norm_apply_le (f : A.CkHolderSpace k α F) (y : M) : ‖f y‖ ≤ ‖f�
     Function.comp_apply, (extChartAt I (A.center i)).left_inv hy, coe_toContMDiffMap]
 
 variable (A k α) in
-/-- The constant map with value `v`, as an element of `C^{k,α}(M, F)`. -/
+/-- The constant map with value {lean}`v`, as an element of $`C^{k,\alpha}(M, F)`. -/
 def const (v : F) : A.CkHolderSpace k α F :=
   mk (ContMDiffMap.const v) fun _ ↦ ContMDiffMap.memChartHolder_const v
 
-/-- The underlying `C^k` map of a constant element is the constant map. -/
+/-- The underlying $`C^k` map of a constant element is the constant map. -/
 @[simp]
 theorem toContMDiffMap_const (v : F) :
     toContMDiffMap A k α F (const A k α v) = ContMDiffMap.const v :=
   toContMDiffMap_mk _ _
 
-/-- The constant map with value `v` takes the value `v` everywhere. -/
+/-- The constant map with value {lean}`v` takes the value {lean}`v` everywhere. -/
 @[simp]
 theorem const_apply (v : F) (y : M) : const A k α v y = v := by
   rw [← coe_toContMDiffMap, toContMDiffMap_const, ContMDiffMap.const_apply]
 
-/-- The constant map with value `0` is zero. -/
+/-- The constant map with value $`0` is zero. -/
 @[simp]
 theorem const_zero : const A k α (0 : F) = 0 :=
   ext fun _ ↦ by simp
@@ -547,7 +557,7 @@ theorem const_sub (v w : F) : const A k α v - const A k α w = const A k α (v 
 theorem const_smul (c : 𝕜) (v : F) : c • const A k α v = const A k α (c • v) :=
   ext fun _ ↦ by simp
 
-/-- On a nonempty manifold the norm of the constant map with value `v` is `‖v‖`. -/
+/-- On a nonempty manifold the norm of the constant map with value {lean}`v` is $`\|v\|`. -/
 @[simp]
 theorem norm_const [Nonempty M] (v : F) : ‖const A k α v‖ = ‖v‖ := by
   -- The finite-atlas `C^k` norm is `‖v‖` and the Hölder seminorms of the coordinate derivatives
@@ -557,7 +567,8 @@ theorem norm_const [Nonempty M] (v : F) : ‖const A k α v‖ = ‖v‖ := by
     rw [ContMDiffMap.chartHolderNorm_const, NNReal.coe_zero])
 
 variable (A k α F) in
-/-- Evaluation at a point, as a continuous linear map on `C^{k,α}(M, F)` of norm at most one. -/
+/-- Evaluation at a point, as a continuous linear map on $`C^{k,\alpha}(M, F)` of norm at most one.
+-/
 def evalCLM (y : M) : A.CkHolderSpace k α F →L[𝕜] F :=
   LinearMap.mkContinuous
     { toFun f := f y
@@ -569,8 +580,8 @@ def evalCLM (y : M) : A.CkHolderSpace k α F →L[𝕜] F :=
 theorem evalCLM_apply (y : M) (f : A.CkHolderSpace k α F) : evalCLM A k α F y f = f y :=
   (rfl)
 
-/-- **Hölder estimate.** The oscillation of the `k`th coordinate derivative on a piece is bounded
-by the Hölder norm times the `α`th power of the distance. -/
+/-- *Hölder estimate.* The oscillation of the {lean}`k`th coordinate derivative on a piece is
+bounded by the Hölder norm times the {lean}`α`th power of the distance. -/
 theorem norm_chartIteratedFDeriv_sub_le (f : A.CkHolderSpace k α F) (i : A.ι)
     {z w : (extChartAt I (A.center i)).target} (hz : z ∈ A.piece i) (hw : w ∈ A.piece i) :
     ‖ContMDiffMap.chartIteratedFDeriv (toContMDiffMap A k α F f) (A.center i) k le_rfl z -
@@ -580,8 +591,8 @@ theorem norm_chartIteratedFDeriv_sub_le (f : A.CkHolderSpace k α F) (i : A.ι)
     (mul_le_mul_of_nonneg_right (chartHolderNorm_le_norm f i)
       (Real.rpow_nonneg dist_nonneg _))
 
-/-- The inclusion of `C^{k,α}(M, F)` into `C^k(M, F)` with the finite-atlas norm is
-`1`-Lipschitz. -/
+/-- The inclusion of $`C^{k,\alpha}(M, F)` into $`C^k(M, F)` with the finite-atlas norm is
+$`1`-Lipschitz. -/
 theorem lipschitzWith_toContMDiffMap :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := F) k A.interior_cover
     LipschitzWith 1 (toContMDiffMap A k α F) := by
@@ -590,7 +601,7 @@ theorem lipschitzWith_toContMDiffMap :
   rw [dist_eq_norm, dist_eq_norm, ContMDiffMap.norm_finiteAtlas, ← map_sub]
   exact finiteAtlasSeminorm_le_norm (f - g)
 
-/-- The inclusion of `C^{k,α}(M, F)` into `C^k(M, F)` with the finite-atlas norm is
+/-- The inclusion of $`C^{k,\alpha}(M, F)` into $`C^k(M, F)` with the finite-atlas norm is
 continuous. -/
 theorem continuous_toContMDiffMap :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := F) k A.interior_cover
@@ -598,8 +609,8 @@ theorem continuous_toContMDiffMap :
   let _ := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := F) k A.interior_cover
   exact lipschitzWith_toContMDiffMap.continuous
 
-/-- A Cauchy sequence in `C^{k,α}(M, F)` has underlying `C^k` maps Cauchy for the finite-atlas
-`C^k` norm. -/
+/-- A Cauchy sequence in $`C^{k,\alpha}(M, F)` has underlying $`C^k` maps Cauchy for the
+finite-atlas $`C^k` norm. -/
 theorem cauchySeq_toContMDiffMap {β : Type*} [Preorder β] {u : β → A.CkHolderSpace k α F}
     (hu : CauchySeq u) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := F) k A.interior_cover
@@ -611,9 +622,9 @@ section Complete
 
 variable [IsRCLikeNormedField 𝕜] [LocallyCompactSpace E] [CompleteSpace F]
 
-/-- **The Banach space `C^{k,α}(M, F)`.** On a manifold, possibly with boundary or corners,
-modelled on a locally compact space over `ℝ` or `ℂ`, the Hölder space of a compact chart atlas
-with values in a Banach space is complete. -/
+/-- *The Banach space $`C^{k,\alpha}(M, F)`.* On a manifold, possibly with boundary or corners,
+modelled on a locally compact space over $`\mathbb{R}` or $`\mathbb{C}`, the Hölder space of a
+compact chart atlas with values in a Banach space is complete. -/
 instance instCompleteSpace : CompleteSpace (A.CkHolderSpace k α F) := by
   let := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := F) k A.interior_cover
   have := ContMDiffMap.completeSpace_finiteAtlas (F := F) k A.interior_cover
@@ -677,7 +688,7 @@ instance instCompleteSpace : CompleteSpace (A.CkHolderSpace k α F) := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     _ < ε := by linarith
 
-/-- **Closed graph theorem for Hölder spaces.** When the model space is locally compact and `F`
+/-- *Closed graph theorem for Hölder spaces.* When the model space is locally compact and {lean}`F`
 is complete, a linear map between Hölder spaces of compact chart atlases that is the identity on
 underlying maps is continuous: both spaces are Banach, and evaluation at each point is continuous
 on both. -/

@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue.Rank
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Analysis.Calculus.ConstantRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant rank coordinates on manifolds
@@ -15,36 +18,36 @@ import TauCeti.Analysis.Calculus.ConstantRank
 A map of locally constant rank from a finite-dimensional boundaryless real or complex manifold
 to a boundaryless Banach manifold is linear in suitable smooth local coordinates. The linear map
 can be taken to be the manifold derivative at the centre. Choosing bases adapted to its kernel
-and image gives the usual normal form `(u, v) ↦ (u, 0)`.
+and image gives the usual normal form $`(u, v) \mapsto (u, 0)`.
 
-`ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp` supplies these coordinates,
-including their smooth inverses, on an open neighbourhood where the rank does not exceed the
-rank at the centre. `ContMDiffOn.exists_openPartialHomeomorph_apply_eq_iff_mem_ker` identifies
-the level set through the centre with the kernel of the derivative in these coordinates.
-These local descriptions are the input for constructing constant-rank level submanifolds.
-Neither the source nor the target manifold needs to be Hausdorff or second-countable.
-The normal-form equation uses `tangentSpaceCastModel` to identify the derivative's tangent fibres
-with the coordinate model spaces; it does not rely on implicit type-synonym conversions.
+{forward}`ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp` supplies these coordinates,
+including their smooth inverses, on an open neighbourhood where the rank does not exceed the rank at
+the centre. {forward}`ContMDiffOn.exists_openPartialHomeomorph_apply_eq_iff_mem_ker` identifies the
+level set through the centre with the kernel of the derivative in these coordinates. These local
+descriptions are the input for constructing constant-rank level submanifolds. Neither the source nor
+the target manifold needs to be Hausdorff or second-countable. The normal-form equation uses
+{name}`tangentSpaceCastModel` to identify the derivative's tangent fibres with the coordinate model
+spaces; it does not rely on implicit type-synonym conversions.
 
 The same holds for analytic maps between analytic manifolds over a complete nontrivially normed
-field of characteristic zero, such as `ℚ_p`, from a manifold modelled on a Banach space to one
-modelled on a finite-dimensional space:
-`ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_omega` gives analytic coordinates
-with analytic inverses, and `ContMDiffOn.exists_openPartialHomeomorph_apply_eq_iff_mem_ker_of_omega`
-the analytic level set coordinates. Characteristic zero is essential: over a field of
-characteristic `p`, the map `z ↦ z ^ p` has derivative zero everywhere but is not locally
-constant.
+field of characteristic zero, such as $`\mathbb{Q}_p`, from a manifold modelled on a Banach space to
+one modelled on a finite-dimensional space:
+{forward}`ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_omega` gives analytic
+coordinates with analytic inverses, and
+{forward}`ContMDiffOn.exists_openPartialHomeomorph_apply_eq_iff_mem_ker_of_omega` the analytic level
+set coordinates. Characteristic zero is essential: over a field of characteristic $`p`, the map
+$`z \mapsto z^p` has derivative zero everywhere but is not locally constant.
 
 Both versions transport the constant rank theorem on model spaces through extended charts, using
-`TauCeti.mfderivRank_eq_finrank_range_fderivWithin` to transfer the rank hypothesis: the smooth
-one `ContDiffOn.exists_openPartialHomeomorph_comp_eq_fderiv_comp`, the analytic one
-`AnalyticOnNhd.exists_openPartialHomeomorph_comp_eq_fderiv_comp`.
+{name}`TauCeti.mfderivRank_eq_finrank_range_fderivWithin` to transfer the rank hypothesis: the
+smooth one {name}`ContDiffOn.exists_openPartialHomeomorph_comp_eq_fderiv_comp`, the analytic one
+{name}`AnalyticOnNhd.exists_openPartialHomeomorph_comp_eq_fderiv_comp`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Theorem 4.12 (the rank theorem).
-* P. Schneider, *p-Adic Lie Groups*, Grundlehren der mathematischen Wissenschaften 344, Springer,
+* P. Schneider, _p-Adic Lie Groups_, Grundlehren der mathematischen Wissenschaften 344, Springer,
   2011, §9, Proposition 9.3 (the rank theorem for analytic manifolds).
 -/
 
@@ -66,10 +69,11 @@ variable {𝕜 E F H G M N : Type*} [NontriviallyNormedField 𝕜]
   {f : M → N} {U : Set M} {x : M}
 
 /-- Transport of a constant rank theorem from model spaces to manifolds. Suppose that, on open
-subsets of the model space `E` containing the chart image of `x`, every `C^n` map to `F` whose
-rank never exceeds its rank at that point is its derivative in `C^n` coordinates centred at zero.
-Then the same holds for a `C^n` map `f : M → N` near `x`, with manifold coordinates obtained by
-composing the extended charts at `x` and `f x` with the model coordinates. -/
+subsets of the model space {lean}`E` containing the chart image of {lean}`x`, every $`C^n` map to
+{lean}`F` whose rank never exceeds its rank at that point is its derivative in $`C^n` coordinates
+centred at zero. Then the same holds for a $`C^n` map $`f : M \to N` near {lean}`x`, with manifold
+coordinates obtained by composing the extended charts at {lean}`x` and {lean}`f x` with the model
+coordinates. -/
 private theorem exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_model
     (hf : ContMDiffOn I J n f U) (hU : IsOpen U) (hx : x ∈ U) (hn : 1 ≤ n)
     (hrank : ∀ y ∈ U, TauCeti.mfderivRank I J f y ≤ TauCeti.mfderivRank I J f x)
@@ -191,8 +195,8 @@ private theorem exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_model
     hsource y hy, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe] using h
 
 omit [I.Boundaryless] [J.Boundaryless] in
-/-- In manifold coordinates in which `f` is its derivative at `x`, the level set of `f` through
-`x` is carried onto the kernel of that derivative. -/
+/-- In manifold coordinates in which {lean}`f` is its derivative at {lean}`x`, the level set of
+{lean}`f` through {lean}`x` is carried onto the kernel of that derivative. -/
 private theorem apply_eq_iff_mem_ker_of_comp_eq_mfderiv_comp {φ : OpenPartialHomeomorph M E}
     {ψ : OpenPartialHomeomorph N F} (hxφ : x ∈ φ.source) (hψx : ψ (f x) = 0)
     (hmap : MapsTo f φ.source ψ.source)
@@ -221,8 +225,8 @@ variable {𝕜 E F H G M N : Type*} [RCLike 𝕜]
   {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N]
   {f : M → N} {U : Set M} {x : M}
 
-/-- **The manifold constant rank theorem.** A `C^n` map, `1 ≤ n`, whose rank on an open
-neighbourhood does not exceed its rank at the centre is its derivative in suitable `C^n` local
+/-- *The manifold constant rank theorem.* A $`C^n` map, $`1 \le n`, whose rank on an open
+neighbourhood does not exceed its rank at the centre is its derivative in suitable $`C^n` local
 coordinates centred at zero. The coordinate neighbourhood lies inside the prescribed open set.
 No separation or countability hypotheses on the manifolds are required. -/
 theorem ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp
@@ -243,7 +247,7 @@ theorem ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp
         hg.exists_openPartialHomeomorph_comp_eq_fderiv_comp hs hz hn hr
       exact ⟨Φ, Ψ, hzΦ, hΦs, hΦz, hΦ, hΦi, hΨz, hΨ, hΨi, hmap, hlin⟩
 
-/-- **Constant rank level coordinates.** Near the centre, the level set of a constant-rank map
+/-- *Constant rank level coordinates.* Near the centre, the level set of a constant-rank map
 is carried by a smooth coordinate chart onto the kernel of the derivative, intersected with the
 chart target. The chart and its inverse have the same regularity as the map. -/
 theorem ContMDiffOn.exists_openPartialHomeomorph_apply_eq_iff_mem_ker
@@ -274,13 +278,14 @@ variable {𝕜 E F H G M N : Type*} [NontriviallyNormedField 𝕜] [CompleteSpac
   [IsManifold I ω M] [IsManifold J ω N]
   {f : M → N} {U : Set M} {x : M}
 
-/-- **The analytic manifold constant rank theorem.** Let `f : M → N` be an analytic map between
-boundaryless analytic manifolds over a complete nontrivially normed field of characteristic
-zero, such as `ℚ_p`, modelled on a Banach space and on a finite-dimensional space. If the rank of
-`f` on an open neighbourhood does not exceed its rank at the centre `x` (for instance, if it is
-constant there), then `f` is its derivative at `x` in suitable analytic local coordinates centred
-at zero, with analytic inverses. The coordinate neighbourhood lies inside the prescribed open
-set. No separation or countability hypotheses on the manifolds are required. -/
+/-- *The analytic manifold constant rank theorem.* Let $`f : M \to N` be an analytic map between
+boundaryless analytic manifolds over a complete nontrivially normed field of characteristic zero,
+such as $`\mathbb{Q}_p`, modelled on a Banach space and on a finite-dimensional space. If the rank
+of {lean}`f` on an open neighbourhood does not exceed its rank at the centre {lean}`x` (for
+instance, if it is constant there), then {lean}`f` is its derivative at {lean}`x` in suitable
+analytic local coordinates centred at zero, with analytic inverses. The coordinate neighbourhood
+lies inside the prescribed open set. No separation or countability hypotheses on the manifolds are
+required. -/
 theorem ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_omega
     (hf : ContMDiffOn I J ω f U) (hU : IsOpen U) (hx : x ∈ U)
     (hrank : ∀ y ∈ U, TauCeti.mfderivRank I J f y ≤ TauCeti.mfderivRank I J f x) :
@@ -304,7 +309,7 @@ theorem ContMDiffOn.exists_openPartialHomeomorph_comp_eq_mfderiv_comp_of_omega
         hΦi.contDiffOn_of_completeSpace, hΨz, hΨ.contDiffOn_of_completeSpace,
         hΨi.contDiffOn_of_completeSpace, hmap, hlin⟩
 
-/-- **Analytic constant rank level coordinates.** Near the centre, the level set of an analytic
+/-- *Analytic constant rank level coordinates.* Near the centre, the level set of an analytic
 map of constant rank over a complete field of characteristic zero is carried by an analytic
 coordinate chart, with analytic inverse, onto the kernel of the derivative, intersected with the
 chart target. -/

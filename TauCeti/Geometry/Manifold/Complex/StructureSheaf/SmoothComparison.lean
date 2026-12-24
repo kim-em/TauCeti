@@ -7,29 +7,31 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
 public import TauCeti.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic and complex-smooth structure sheaves
 
-On a finite-dimensional boundaryless complex manifold, complex `C^∞` functions are
-holomorphic and hence complex analytic. Thus the `C^ω` holomorphic structure sheaf agrees
-with Mathlib's `C^∞` structure sheaf over **ℂ**, not the sheaf of real-smooth functions.
+On a finite-dimensional boundaryless complex manifold, complex $`C^{\infty}` functions are
+holomorphic and hence complex analytic. Thus the $`C^{\omega}` holomorphic structure sheaf agrees
+with Mathlib's $`C^{\infty}` structure sheaf over *ℂ*, not the sheaf of real-smooth functions.
 
-We identify sections and sheaves, preserve evaluation on stalks, and compare pullback by
-holomorphic maps. Conversely, every morphism of the native locally ringed spaces which induces
-the identity on the residue fields `ℂ` is the pullback along a unique holomorphic map
-(`TauCeti.holomorphicMapLocalRingedEquiv`). This allows the holomorphic sheaf to use Mathlib's
-existing native manifold locally ringed space and its morphisms, rather than a parallel
-construction.
-No compactness, Hausdorffness or second-countability assumption is needed.
+We identify sections and sheaves, preserve evaluation on stalks, and compare pullback by holomorphic
+maps. Conversely, every morphism of the native locally ringed spaces which induces the identity on
+the residue fields $`\mathbb{C}` is the pullback along a unique holomorphic map
+({forward}`TauCeti.holomorphicMapLocalRingedEquiv`). This allows the holomorphic sheaf to use
+Mathlib's existing native manifold locally ringed space and its morphisms, rather than a parallel
+construction. No compactness, Hausdorffness or second-countability assumption is needed.
 
 The comparison uses the native holomorphic regularity theorem
-`MDifferentiable.contMDiff`. The locally ringed-space construction being compared is
-Heather Macbeth's `ChartedSpace.locallyRingedSpace` in Mathlib.
+{name}`MDifferentiable.contMDiff`. The locally ringed-space construction being compared is
+Heather Macbeth's {name}`ChartedSpace.locallyRingedSpace` in Mathlib.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§1 and 6, for holomorphic functions
+* Otto Forster, _Lectures on Riemann Surfaces_, §§1 and 6, for holomorphic functions
   and their local rings.
 -/
 
@@ -198,18 +200,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners ℂ E'' H''} [K.Boundaryless]
   {Z : Type} [TopologicalSpace Z] [ChartedSpace H'' Z] [IsManifold K 1 Z]
 
-/-- A complex manifold of class `C^1` is of class `C^∞`, as the general equivalence
-`ChartedSpace.locallyRingedSpaceMapEquiv` and its lemmas require. -/
+/-- A complex manifold of class $`C^1` is of class $`C^{\infty}`, as the general equivalence
+{name}`ChartedSpace.locallyRingedSpaceMapEquiv` and its lemmas require. -/
 private theorem isManifold_infty : IsManifold J ∞ Y :=
   IsManifold.of_ne_zero ∞ one_ne_zero ‹_›
 
 attribute [local instance] isManifold_infty
 
-/-- **Holomorphic maps are the morphisms of locally `ℂ`-ringed spaces.** Holomorphic maps
+/-- *Holomorphic maps are the morphisms of locally $`\mathbb{C}`-ringed spaces.* Holomorphic maps
 between finite-dimensional complex manifolds without boundary correspond to the morphisms of
 their native locally ringed spaces that preserve values at points, that is, induce the identity
-on the residue fields `ℂ`. A holomorphic map gives the pullback of functions
-(`ChartedSpace.locallyRingedSpaceMap`), and such a morphism gives its underlying map, which is
+on the residue fields $`\mathbb{C}`. A holomorphic map gives the pullback of functions
+({name}`ChartedSpace.locallyRingedSpaceMap`), and such a morphism gives its underlying map, which is
 holomorphic. -/
 def holomorphicMapLocalRingedEquiv :
     C^ω⟮I, X; J, Y⟯ ≃ {φ : ChartedSpace.locallyRingedSpace I X ⟶

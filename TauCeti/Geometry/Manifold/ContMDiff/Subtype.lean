@@ -10,57 +10,64 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import TauCeti.Analysis.Convex.Segment
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of maps into an open submanifold
 
-A map into an open submanifold `U ⊆ M` is `C^n` exactly when its composition with the inclusion
-`U → M` is `C^n`: the charts of `U` are restrictions of the charts of `M`, so smoothness is
-insensitive to whether the codomain is read in the submanifold or in the ambient manifold.
+A map into an open submanifold $`U \subseteq M` is $`C^n` exactly when its composition with the
+inclusion $`U \to M` is $`C^n`: the charts of $`U` are restrictions of the charts of $`M`, so
+smoothness is insensitive to whether the codomain is read in the submanifold or in the ambient
+manifold.
 
-Mathlib records this through `ContMDiffWithinAt.subtypeVal_comp_iff` within a set and through
-`ContMDiffAt.subtypeVal_comp_iff` at a point, both at regularity `∞`. Since smoothness into a
-manifold is a local invariant property at *every* regularity, the same characterizations hold for
-arbitrary `n`; this file supplies them. In a convex open subset of a normed real space, these
-characterizations show that the clamped affine segment is `C^n` on `[0, 1]` at every regularity.
-In the other direction, a map out of an open submanifold that is `C^n` at a point stays `C^n`
-there after extension to the whole manifold, as for Mathlib's `ContMDiff.extend_one`. For the same
-reason a chart of the maximal atlas of `U`, extended along the inclusion, is a chart of the maximal
-atlas of `M`, so data given in every chart of `M`, such as a density, can be read in the charts of
-`U`.
+Mathlib records this through {name}`ContMDiffWithinAt.subtypeVal_comp_iff` within a set and through
+{name}`ContMDiffAt.subtypeVal_comp_iff` at a point, both at regularity $`\infty`. Since smoothness
+into a manifold is a local invariant property at _every_ regularity, the same characterizations hold
+for arbitrary $`n`; this file supplies them. In a convex open subset of a normed real space, these
+characterizations show that the clamped affine segment is $`C^n` on $`[0, 1]` at every regularity.
+In the other direction, a map out of an open submanifold that is $`C^n` at a point stays $`C^n`
+there after extension to the whole manifold, as for Mathlib's {name}`ContMDiff.extend_one`. For the
+same reason a chart of the maximal atlas of $`U`, extended along the inclusion, is a chart of the
+maximal atlas of $`M`, so data given in every chart of $`M`, such as a density, can be read in the
+charts of $`U`.
 
 ## Main results
 
-* `TauCeti.ContMDiffWithinAt.subtypeVal_comp_iff`, `TauCeti.ContMDiffAt.subtypeVal_comp_iff`,
-  `TauCeti.ContMDiffOn.subtypeVal_comp_iff`, and `TauCeti.ContMDiff.subtypeVal_comp_iff`: a map
-  into an open submanifold is `C^n` (within a set, at a point, on a set, globally) iff its
-  composition with the inclusion is.
-* `ContMDiff.restrictPreimage`, `ContMDiff.restrict_of_val_eq`: the restriction `f⁻¹(U) → U`
-  of a `C^n` map to the preimage of an open subset is `C^n`, and so is any map `U → V` of open
-  subsets that agrees with a `C^n` map `f` after the inclusions.
-* `ContMDiffAt.extend_subtypeVal`, `TauCeti.contMDiffAt_extend_subtypeVal_iff`,
-  `ContDiffOn.contMDiff_comp_subtypeVal`, and `ContMDiff.exists_contDiffOn_extend`: an extension
-  to `M` of a map on an open submanifold is `C^n` at a point of the submanifold exactly when the
-  map is, a `ContDiffOn` map on an open subset of a normed space restricts to a `ContMDiff` map
-  on the submanifold, and conversely a `ContMDiff` map on an open subset of a normed space has
-  an ambient representative `ContDiffOn` on that subset.
-* `ContMDiff.extend_one_of_mulTSupport_subset`, `ContMDiff.extend_zero_of_tsupport_subset`,
-  `ContMDiff.extend_prodMap_subtypeVal_one`, and `ContMDiff.extend_prodMap_subtypeVal_zero`: global
-  `C^n` extension by `1` (or `0`) of a `C^n` map on an open submanifold whose topological support
-  lies in the submanifold, and of a `C^n` family `U × N → M'` trivial outside a closed subset of
-  `U` in the first factor.
-* `OpenPartialHomeomorph.liftOpenEmbedding_mem_maximalAtlas`: a chart of the maximal `C^n` atlas
-  of an open submanifold `U ⊆ M`, extended along the inclusion, lies in the maximal `C^n` atlas of
-  `M`.
-* `TopologicalSpace.Opens.contMDiffAt_retraction`: the retraction of `M` onto an open subset `U`,
-  the identity on `U` and constant off `U`, is `C^n` near every point of `U`.
-* `TopologicalSpace.Opens.contMDiffOn_convexSegment`: the affine segment in a convex open subset
-  of a normed real space is smooth on `[0, 1]` at every regularity.
+* {forward}`TauCeti.ContMDiffWithinAt.subtypeVal_comp_iff`,
+  {forward}`TauCeti.ContMDiffAt.subtypeVal_comp_iff`,
+  {forward}`TauCeti.ContMDiffOn.subtypeVal_comp_iff`, and
+  {forward}`TauCeti.ContMDiff.subtypeVal_comp_iff`: a map into an open submanifold is $`C^n` (within
+  a set, at a point, on a set, globally) iff its composition with the inclusion is.
+* {forward}`ContMDiff.restrictPreimage`, {forward}`ContMDiff.restrict_of_val_eq`: the restriction
+  $`f^{-1}(U) \to U` of a $`C^n` map to the preimage of an open subset is $`C^n`, and so is any map
+  $`U \to V` of open subsets that agrees with a $`C^n` map $`f` after the inclusions.
+* {forward}`ContMDiffAt.extend_subtypeVal`, {forward}`TauCeti.contMDiffAt_extend_subtypeVal_iff`,
+  {forward}`ContDiffOn.contMDiff_comp_subtypeVal`, and
+  {forward}`ContMDiff.exists_contDiffOn_extend`: an extension to $`M` of a map on an open
+  submanifold is $`C^n` at a point of the submanifold exactly when the map is, a {name}`ContDiffOn`
+  map on an open subset of a normed space restricts to a {name}`ContMDiff` map on the submanifold,
+  and conversely a {name}`ContMDiff` map on an open subset of a normed space has an ambient
+  representative {name}`ContDiffOn` on that subset.
+* {forward}`ContMDiff.extend_one_of_mulTSupport_subset`,
+  {forward}`ContMDiff.extend_zero_of_tsupport_subset`,
+  {forward}`ContMDiff.extend_prodMap_subtypeVal_one`, and
+  {forward}`ContMDiff.extend_prodMap_subtypeVal_zero`: global $`C^n` extension by $`1` (or $`0`) of
+  a $`C^n` map on an open submanifold whose topological support lies in the submanifold, and of a
+  $`C^n` family $`U \times N \to M'` trivial outside a closed subset of $`U` in the first factor.
+* {forward}`OpenPartialHomeomorph.liftOpenEmbedding_mem_maximalAtlas`: a chart of the maximal $`C^n`
+  atlas of an open submanifold $`U \subseteq M`, extended along the inclusion, lies in the maximal
+  $`C^n` atlas of $`M`.
+* {forward}`TopologicalSpace.Opens.contMDiffAt_retraction`: the retraction of $`M` onto an open
+  subset $`U`, the identity on $`U` and constant off $`U`, is $`C^n` near every point of $`U`.
+* {forward}`TopologicalSpace.Opens.contMDiffOn_convexSegment`: the affine segment in a convex open
+  subset of a normed real space is smooth on $`[0, 1]` at every regularity.
 
 ## References
 
-* Used to lift ambient curves (e.g. straight segments) to `C¹` curves in open submanifolds;
-  see `TauCeti.Geometry.Manifold.Riemannian.Convex`.
+* Used to lift ambient curves (e.g. straight segments) to $`C^1` curves in open submanifolds;
+  see {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Convex`.
 -/
 
 public section
@@ -79,7 +86,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   {n : ℕ∞ω}
 
-/-- A map into an open submanifold is `C^n` within a set at a point iff its composition with the
+/-- A map into an open submanifold is $`C^n` within a set at a point iff its composition with the
 inclusion is, at every regularity: smoothness is a local invariant property and the charts agree. -/
 @[simp]
 theorem ContMDiffWithinAt.subtypeVal_comp_iff (U : Opens M') (f : M → U) (s : Set M)
@@ -87,14 +94,14 @@ theorem ContMDiffWithinAt.subtypeVal_comp_iff (U : Opens M') (f : M → U) (s : 
     ContMDiffWithinAt I I' n (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I I' n f s x :=
   liftPropWithinAt_subtypeVal_comp_iff ..
 
-/-- A map into an open submanifold is `C^n` at a point iff its composition with the inclusion
+/-- A map into an open submanifold is $`C^n` at a point iff its composition with the inclusion
 is, at every regularity. -/
 @[simp]
 theorem ContMDiffAt.subtypeVal_comp_iff (U : Opens M') (f : M → U) (x : M) :
     ContMDiffAt I I' n (Subtype.val ∘ f) x ↔ ContMDiffAt I I' n f x :=
   ContMDiffWithinAt.subtypeVal_comp_iff U f Set.univ x
 
-/-- A map into an open submanifold is `C^n` on a set iff its composition with the inclusion is,
+/-- A map into an open submanifold is $`C^n` on a set iff its composition with the inclusion is,
 at every regularity. -/
 @[simp]
 theorem ContMDiffOn.subtypeVal_comp_iff (U : Opens M') (f : M → U) (s : Set M) :
@@ -102,7 +109,7 @@ theorem ContMDiffOn.subtypeVal_comp_iff (U : Opens M') (f : M → U) (s : Set M)
   ⟨fun h a ha => (ContMDiffWithinAt.subtypeVal_comp_iff U f s a).mp (h a ha),
    fun h a ha => (ContMDiffWithinAt.subtypeVal_comp_iff U f s a).mpr (h a ha)⟩
 
-/-- A map into an open submanifold is `C^n` iff its composition with the inclusion is, at every
+/-- A map into an open submanifold is $`C^n` iff its composition with the inclusion is, at every
 regularity. -/
 @[simp]
 theorem ContMDiff.subtypeVal_comp_iff (U : Opens M') (f : M → U) :
@@ -123,8 +130,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   {n : ℕ∞ω}
 
-/-- The restriction `f⁻¹(U) → U` of a `C^n` map `f` to the preimage of an open subset `U` of its
-target is `C^n`, at every regularity. -/
+/-- The restriction $`f^{-1}(U) \to U` of a $`C^n` map {lean}`f` to the preimage of an open subset
+{lean}`U` of its target is $`C^n`, at every regularity. -/
 theorem ContMDiff.restrictPreimage {f : M → M'} (hf : ContMDiff I I' n f) (U : Opens M') :
     ContMDiff (M := (⟨f ⁻¹' U, U.isOpen.preimage hf.continuous⟩ : Opens M)) (M' := U) I I' n
       ((U : Set M').restrictPreimage f) :=
@@ -132,15 +139,15 @@ theorem ContMDiff.restrictPreimage {f : M → M'} (hf : ContMDiff I I' n f) (U :
     (M := (⟨f ⁻¹' U, U.isOpen.preimage hf.continuous⟩ : Opens M)) U
     ((U : Set M').restrictPreimage f)).1 (hf.comp contMDiff_subtypeVal)
 
-/-- A map `g : U → V` of open subsets that restricts a `C^n` map `f : M → M'` (that is,
-`(g x : M') = f x`) is `C^n`, at every regularity. -/
+/-- A map $`g : U \to V` of open subsets that restricts a $`C^n` map $`f : M \to M'` (that is,
+{lean}`(g x : M') = f x`) is $`C^n`, at every regularity. -/
 theorem ContMDiff.restrict_of_val_eq {U : Opens M} {V : Opens M'} {f : M → M'} {g : U → V}
     (hf : ContMDiff I I' n f) (hfg : ∀ x, (g x : M') = f x) : ContMDiff I I' n g :=
   (TauCeti.ContMDiff.subtypeVal_comp_iff V g).1 ((hf.comp contMDiff_subtypeVal).congr hfg)
 
-/-- **Extending a map from an open submanifold.** If `g : U → M'` is `C^n` at a point `x` of the
-open set `U`, then any extension of `g` to all of `M`, for instance by zero, is `C^n` at `x`: it
-agrees with `g` on the neighbourhood `U` of `x`. -/
+/-- *Extending a map from an open submanifold.* If $`g : U \to M'` is $`C^n` at a point {lean}`x` of
+the open set {lean}`U`, then any extension of {lean}`g` to all of {lean}`M`, for instance by zero,
+is $`C^n` at {lean}`x`: it agrees with {lean}`g` on the neighbourhood {lean}`U` of {lean}`x`. -/
 theorem ContMDiffAt.extend_subtypeVal {U : Opens M} {g : U → M'} {x : U}
     (hg : ContMDiffAt I I' n g x) (e : M → M') :
     ContMDiffAt I I' n (Subtype.val.extend g e) x := by
@@ -148,8 +155,8 @@ theorem ContMDiffAt.extend_subtypeVal {U : Opens M} {g : U → M'} {x : U}
   refine hg.congr_of_eventuallyEq (Filter.Eventually.of_forall fun z ↦ ?_)
   exact Subtype.val_injective.extend_apply g e z
 
-/-- A map on an open submanifold `U` is `C^n` at a point of `U` exactly when any of its extensions
-to all of `M` is. -/
+/-- A map on an open submanifold {lean}`U` is $`C^n` at a point of {lean}`U` exactly when any of its
+extensions to all of {lean}`M` is. -/
 theorem TauCeti.contMDiffAt_extend_subtypeVal_iff {U : Opens M} {g : U → M'} {x : U} (e : M → M') :
     ContMDiffAt I I' n (Subtype.val.extend g e) x ↔ ContMDiffAt I I' n g x := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.extend_subtypeVal e⟩
@@ -157,15 +164,16 @@ theorem TauCeti.contMDiffAt_extend_subtypeVal_iff {U : Opens M} {g : U → M'} {
   exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun z ↦
     (Subtype.val_injective.extend_apply g e z).symm)
 
-/-- If `g : E → E'` is `C^n` on an open subset `U` of a normed space `E`, then its restriction
-`g ∘ Subtype.val : U → E'` to the open submanifold `U` is `C^n`. -/
+/-- If $`g : E \to E'` is $`C^n` on an open subset {lean}`U` of a normed space {lean}`E`, then its
+restriction {lean}`g ∘ Subtype.val : U → E'` to the open submanifold {lean}`U` is $`C^n`. -/
 theorem ContDiffOn.contMDiff_comp_subtypeVal {U : Opens E} {g : E → E'}
     (hg : ContDiffOn 𝕜 n g (U : Set E)) :
     ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n (g ∘ (Subtype.val : U → E)) :=
   (contMDiffOn_iff_contDiffOn.2 hg).comp_contMDiff contMDiff_subtypeVal fun x ↦ x.property
 
-/-- A `C^n` map `g : U → E'` on an open subset `U` of a normed space `E` has an ambient
-representative `g' : E → E'` that is `C^n` on `U` and agrees with `g` on `U`. -/
+/-- A $`C^n` map $`g : U \to E'` on an open subset {lean}`U` of a normed space {lean}`E` has an
+ambient representative $`g' : E \to E'` that is $`C^n` on {lean}`U` and agrees with {lean}`g` on
+{lean}`U`. -/
 theorem ContMDiff.exists_contDiffOn_extend {U : Opens E} {g : U → E'}
     (hg : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n g) :
     ∃ g' : E → E', ContDiffOn 𝕜 n g' (U : Set E) ∧ ∀ z : U, g' z = g z :=
@@ -173,17 +181,19 @@ theorem ContMDiff.exists_contDiffOn_extend {U : Opens E} {g : U → E'}
     fun x hx ↦ (contMDiffAt_iff_contDiffAt.1 ((hg ⟨x, hx⟩).extend_subtypeVal 0)).contDiffWithinAt,
     fun z ↦ Subtype.val_injective.extend_apply g 0 z⟩
 
-/-- If the topological multiplicative support of `Subtype.val.extend g 1` is contained in the open
-set `U` and `g : U → M'` is `C^n`, then `Subtype.val.extend g 1` is `C^n` on all of `M`. -/
-@[to_additive /-- If the topological support of `Subtype.val.extend g 0` is contained in the open
-set `U` and `g : U → M'` is `C^n`, then `Subtype.val.extend g 0` is `C^n` on all of `M`. -/]
+/-- If the topological multiplicative support of {lean}`Subtype.val.extend g 1` is contained in the
+open set {lean}`U` and $`g : U \to M'` is $`C^n`, then {lean}`Subtype.val.extend g 1` is $`C^n` on
+all of {lean}`M`. -/
+@[to_additive /-- If the topological support of {lean}`Subtype.val.extend g 0` is contained in the
+open set {lean}`U` and $`g : U \to M'` is $`C^n`, then {lean}`Subtype.val.extend g 0` is $`C^n` on
+all of {lean}`M`. -/]
 theorem ContMDiff.extend_one_of_mulTSupport_subset [One M'] {U : Opens M} {g : U → M'}
     (hg : ContMDiff I I' n g) (hsupp : mulTSupport (Subtype.val.extend g 1) ⊆ (U : Set M)) :
     ContMDiff I I' n (Subtype.val.extend g 1) :=
   contMDiff_of_mulTSupport fun x hx ↦ (hg ⟨x, hsupp hx⟩).extend_subtypeVal 1
 
-/-- **Gluing a map along an open submanifold.** If `f : M → M'` is `C^n` on an open set `U` and
-constant off a closed subset `K ⊆ U`, then `f` is `C^n`. -/
+/-- *Gluing a map along an open submanifold.* If $`f : M \to M'` is $`C^n` on an open set {lean}`U`
+and constant off a closed subset $`K \subseteq U`, then {lean}`f` is $`C^n`. -/
 theorem ContMDiff.of_comp_subtypeVal_of_eqOn_compl {U : Opens M} {K : Set M} (hK : IsClosed K)
     (hKU : K ⊆ U) {f : M → M'} (hf : ContMDiff I I' n fun x : U ↦ f x) {a : M'}
     (ha : EqOn f (fun _ ↦ a) Kᶜ) : ContMDiff I I' n f :=
@@ -192,11 +202,12 @@ theorem ContMDiff.of_comp_subtypeVal_of_eqOn_compl {U : Opens M} {K : Set M} (hK
     (contMDiffOn_const.congr ha)
     (eq_univ_of_forall fun x ↦ (em (x ∈ K)).imp (fun h ↦ hKU h) id) U.isOpen hK.isOpen_compl
 
-/-- **Extending a smooth family from an open submanifold.** If `g : U × N → M'` is `C^n` on the
-product of an open subset `U ⊆ M` with a manifold `N` and equals `1` outside `s ×ˢ univ` for a
-closed set `s ⊆ U`, then extending `g` by `1` outside `U ×ˢ univ` yields a `C^n` map on `M × N`. -/
+/-- *Extending a smooth family from an open submanifold.* If $`g : U \times N \to M'` is $`C^n` on
+the product of an open subset $`U \subseteq M` with a manifold {lean}`N` and equals $`1` outside
+{lean}`s ×ˢ univ` for a closed set $`s \subseteq U`, then extending {lean}`g` by $`1` outside
+{forward_lean}`U ×ˢ univ` yields a $`C^n` map on $`M \times N`. -/
 @[to_additive ContMDiff.extend_prodMap_subtypeVal_zero
-/-- **Extending a smooth family by zero from an open submanifold.** If `g : U × N → M'` is `C^n` on
+/-- *Extending a smooth family by zero from an open submanifold.* If `g : U × N → M'` is `C^n` on
 the product of an open subset `U ⊆ M` with a manifold `N` and vanishes outside `s ×ˢ univ` for a
 closed set `s ⊆ U`, then extending `g` by `0` outside `U ×ˢ univ` yields a `C^n` map on
 `M × N`. -/]
@@ -237,9 +248,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] [Nonempty H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- **Charts of an open submanifold are charts of the manifold.** A chart `e` of the maximal `C^n`
-atlas of an open subset `U ⊆ M`, extended along the inclusion `U → M`
-(`OpenPartialHomeomorph.liftOpenEmbedding`), lies in the maximal `C^n` atlas of `M`. -/
+/-- *Charts of an open submanifold are charts of the manifold.* A chart {lean}`e` of the maximal
+$`C^n` atlas of an open subset $`U \subseteq M`, extended along the inclusion $`U \to M`
+({name}`OpenPartialHomeomorph.liftOpenEmbedding`), lies in the maximal $`C^n` atlas of {lean}`M`. -/
 theorem OpenPartialHomeomorph.liftOpenEmbedding_mem_maximalAtlas [IsManifold I n M]
     {U : Opens M} {e : OpenPartialHomeomorph U H} (he : e ∈ IsManifold.maximalAtlas I n U) :
     e.liftOpenEmbedding U.isOpenEmbedding' ∈ IsManifold.maximalAtlas I n M := by
@@ -263,9 +274,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- **The retraction onto an open submanifold.** Near a point of an open subset `U`, the map of `M`
-onto `U` which is the identity on `U` and sends the rest of `M` to a point `x₀` is `C^n`, at every
-regularity: near the point it is the identity of `M` read in `U`. -/
+/-- *The retraction onto an open submanifold.* Near a point of an open subset {lean}`U`, the map of
+{lean}`M` onto {lean}`U` which is the identity on {lean}`U` and sends the rest of {lean}`M` to a
+point {lean}`x₀` is $`C^n`, at every regularity: near the point it is the identity of {lean}`M` read
+in {lean}`U`. -/
 theorem contMDiffAt_retraction (U : Opens M) [DecidablePred (· ∈ U)] (x₀ : U) {y : M}
     (hy : y ∈ U) : ContMDiffAt I I n (fun z ↦ if hz : z ∈ U then (⟨z, hz⟩ : U) else x₀) y := by
   refine (TauCeti.ContMDiffAt.subtypeVal_comp_iff U _ y).mp ?_
@@ -278,7 +290,8 @@ end Retraction
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 variable (U : Opens F) {n : ℕ∞ω}
 
-/-- The clamped affine segment in a convex open subset is `C^n` on `[0, 1]` for every `n`. -/
+/-- The clamped affine segment in a convex open subset is $`C^n` on $`[0, 1]` for every {lean}`n`.
+-/
 theorem contMDiffOn_convexSegment (hU : Convex ℝ (U : Set F)) (x y : U) :
     ContMDiffOn (M' := U) 𝓘(ℝ, ℝ) 𝓘(ℝ, F) n
       ((U : Set F).convexSegment hU x y) (Icc 0 1) := by

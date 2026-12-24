@@ -9,44 +9,53 @@ public import TauCeti.Geometry.Manifold.Current.Normal
 public import TauCeti.Geometry.Manifold.DifferentialForm.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass of smooth multiples and interior products of currents
 
-Let `T` be a current on a Riemannian manifold `M` and `ρ` a smooth real function. The product
-`ρ T` (`TauCeti.BundleTest.smulLeftDualCLM`) evaluates a test form `s` as `T (ρ s)`, and for a
-`(k + 1)`-current the interior product `T⌞dρ` (`TauCeti.Current.extDerivWedgeDualCLM`) evaluates
-a test `k`-form `s` as `T (dρ ∧ s)`. They satisfy `∂(ρ T) = ρ ∂T - T⌞dρ`
-(`TauCeti.Current.boundaryCLM_smulLeftDualCLM`).
+Let $`T` be a current on a Riemannian manifold $`M` and $`\rho` a smooth real function. The product
+$`\rho T` ({name}`TauCeti.BundleTest.smulLeftDualCLM`) evaluates a test form $`s` as $`T(\rho s)`,
+and for a $`(k + 1)`-current the interior product $`T \llcorner d\rho`
+({name}`TauCeti.Current.extDerivWedgeDualCLM`) evaluates a test $`k`-form $`s` as
+$`T(d\rho \wedge s)`. They satisfy $`\partial(\rho T) = \rho \partial T - T \llcorner d\rho`
+({name}`TauCeti.Current.boundaryCLM_smulLeftDualCLM`).
 
-Pointwise the comass of `ρ s` is at most `|ρ| ‖s‖`, and the comass of `dρ ∧ s` is at most `‖dρ‖ ‖s‖`
-(`ContinuousAlternatingMap.norm_wedge_le_norm_mul_norm`, with no binomial factor since `dρ` is a
-one-form). Hence the local mass of `ρ T` on a set `U` is at most `sup_U |ρ|` times that of `T`, and
-the local mass of `T⌞dρ` on `U` is at most `sup_U ‖dρ‖` times that of `T`.
+Pointwise the comass of $`\rho s` is at most $`|\rho| \|s\|`, and the comass of $`d\rho \wedge s` is
+at most $`\|d\rho\| \|s\|`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Orthonormal.Wedge")}`ContinuousAlternatingMap.norm_wedge_le_norm_mul_norm`,
+with no binomial factor since $`d\rho` is a one-form). Hence the local mass of $`\rho T` on a set
+$`U` is at most $`\sup_U |\rho|` times that of $`T`, and the local mass of $`T \llcorner d\rho` on
+$`U` is at most $`\sup_U \|d\rho\|` times that of $`T`.
 
-For a continuous metric, `|ρ|` and the comass of `dρ` are bounded on compact sets, so both
-operations preserve local finiteness of mass, and by the boundary formula `ρ T` is locally normal
-whenever `T` is (`TauCeti.Current.IsLocallyNormal.smulLeftDualCLM`). When `ρ` and `dρ` are
-bounded, `ρ T` is normal whenever `T` is (`TauCeti.Current.IsNormal.smulLeftDualCLM`); when `ρ` has
-compact support, `ρ T` is normal whenever `T` is locally normal
-(`TauCeti.Current.IsLocallyNormal.isNormal_smulLeftDualCLM`), and so lies in the compactly
+For a continuous metric, $`|\rho|` and the comass of $`d\rho` are bounded on compact sets, so both
+operations preserve local finiteness of mass, and by the boundary formula $`\rho T` is locally
+normal whenever $`T` is ({forward}`TauCeti.Current.IsLocallyNormal.smulLeftDualCLM`). When $`\rho`
+and $`d\rho` are bounded, $`\rho T` is normal whenever $`T` is
+({forward}`TauCeti.Current.IsNormal.smulLeftDualCLM`); when $`\rho` has compact support, $`\rho T`
+is normal whenever $`T` is locally normal
+({forward}`TauCeti.Current.IsLocallyNormal.isNormal_smulLeftDualCLM`), and so lies in the compactly
 supported normal currents
-(`TauCeti.Current.IsLocallyNormal.smulLeftDualCLM_mem_compactlySupportedNormalCurrentSubmodule`).
+({forward}`TauCeti.Current.IsLocallyNormal.smulLeftDualCLM_mem_compactlySupportedNormalCurrentSubmodule`).
 
 ## Main declarations
 
-* `TauCeti.Current.localMass_smulLeftDualCLM_le`, `TauCeti.Current.mass_smulLeftDualCLM_le`:
-  mass bounds for `ρ T`.
-* `TauCeti.Current.localMass_extDerivWedgeDualCLM_le`,
-  `TauCeti.Current.mass_extDerivWedgeDualCLM_le`: mass bounds for `T⌞dρ`.
-* `TauCeti.Current.IsLocallyNormal.smulLeftDualCLM`, `TauCeti.Current.IsNormal.smulLeftDualCLM`,
-  `TauCeti.Current.IsLocallyNormal.isNormal_smulLeftDualCLM`: (local) normality of `ρ T`.
-* `TauCeti.Current.IsLocallyNormal.smulLeftDualCLM_mem_compactlySupportedNormalCurrentSubmodule`:
-  `ρ T` is a compactly supported normal current when `ρ` has compact support.
+* {forward}`TauCeti.Current.localMass_smulLeftDualCLM_le`,
+  {forward}`TauCeti.Current.mass_smulLeftDualCLM_le`: mass bounds for $`\rho T`.
+* {forward}`TauCeti.Current.localMass_extDerivWedgeDualCLM_le`,
+  {forward}`TauCeti.Current.mass_extDerivWedgeDualCLM_le`: mass bounds for $`T \llcorner d\rho`.
+* {forward}`TauCeti.Current.IsLocallyNormal.smulLeftDualCLM`,
+  {forward}`TauCeti.Current.IsNormal.smulLeftDualCLM`,
+  {forward}`TauCeti.Current.IsLocallyNormal.isNormal_smulLeftDualCLM`: (local) normality of
+  $`\rho T`.
+* {forward}`TauCeti.Current.IsLocallyNormal.smulLeftDualCLM_mem_compactlySupportedNormalCurrentSubmodule`:
+  $`\rho T` is a compactly supported normal current when $`\rho` has compact support.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7 (normal currents and the product `T ∧ ξ`).
+* H. Federer, _Geometric Measure Theory_, §4.1.7 (normal currents and the product $`T \land \xi`).
 -/
 
 public section
@@ -63,7 +72,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### Pointwise comass bounds -/
 
-/-- The comass of `dρ` is bounded on every compact set when the Riemannian metric is
+/-- The comass of $`d\rho` is bounded on every compact set when the Riemannian metric is
 continuous. -/
 theorem exists_bound_norm_mextDeriv_ofFunction
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] (ρ : C^∞⟮I, M; ℝ⟯)
@@ -75,7 +84,7 @@ theorem exists_bound_norm_mextDeriv_ofFunction
 
 namespace TestForm
 
-/-- The comass of `ρ s` is at most `|ρ|` times the comass of `s`. -/
+/-- The comass of $`\rho s` is at most $`|\rho|` times the comass of {lean}`s`. -/
 theorem norm_formEquiv_smulLeftCLM_le (ρ : C^∞⟮I, M; ℝ⟯) (s : TestForm I M k) (x : M) :
     ‖formEquiv (BundleTest.smulLeftCLM ρ s) x‖ ≤ |ρ x| * ‖formEquiv s x‖ := by
   rw [formEquiv_smulLeftCLM, BundleTest.smulLeftCLM_apply]
@@ -86,7 +95,7 @@ theorem norm_formEquiv_smulLeftCLM_le (ρ : C^∞⟮I, M; ℝ⟯) (s : TestForm 
 
 variable [I.Boundaryless] [T2Space M] [LindelofSpace M]
 
-/-- The comass of `dρ ∧ s` is at most the comass of `dρ` times that of `s`. -/
+/-- The comass of $`d\rho \wedge s` is at most the comass of $`d\rho` times that of {lean}`s`. -/
 theorem norm_formEquiv_extDerivWedgeCLM_le (ρ : C^∞⟮I, M; ℝ⟯) (s : TestForm I M k) (x : M) :
     ‖formEquiv (extDerivWedgeCLM ρ s) x‖ ≤
       ‖mextDeriv (RoughForm.ofFunction I ρ) x‖ * ‖formEquiv s x‖ := by
@@ -109,14 +118,15 @@ section SmulLeft
 
 variable {T : Current I M k} {U : Set M} {c : ℝ≥0}
 
-/-- The local mass of `ρ T` on `U` is at most `c` times that of `T` when `|ρ| ≤ c` on `U`. -/
+/-- The local mass of $`\rho T` on {lean}`U` is at most {lean}`c` times that of {lean}`T` when
+$`|\rho| \le c` on {lean}`U`. -/
 theorem localMass_smulLeftDualCLM_le (ρ : C^∞⟮I, M; ℝ⟯) (hc : ∀ x ∈ U, |ρ x| ≤ c) :
     localMass (BundleTest.smulLeftDualCLM ρ T) U ≤ localMass T U * c :=
   localMass_le_mul_of_apply_eq (BundleTest.smulLeftDualCLM_apply ρ T)
     (fun s ↦ (BundleTest.tsupport_smulLeftCLM_subset ρ s).trans inter_subset_right)
     (TestForm.norm_formEquiv_smulLeftCLM_le ρ) hc
 
-/-- The mass of `ρ T` is at most `c` times that of `T` when `|ρ| ≤ c`. -/
+/-- The mass of $`\rho T` is at most {lean}`c` times that of {lean}`T` when $`|\rho| \le c`. -/
 theorem mass_smulLeftDualCLM_le (ρ : C^∞⟮I, M; ℝ⟯) (hc : ∀ x, |ρ x| ≤ c) :
     mass (BundleTest.smulLeftDualCLM ρ T) ≤ mass T * c := by
   simpa only [localMass_univ] using localMass_smulLeftDualCLM_le (T := T) (U := univ) ρ
@@ -140,8 +150,8 @@ section Interior
 variable [I.Boundaryless] [T2Space M] [LindelofSpace M]
   {T : Current I M (k + 1)} {U : Set M} {c : ℝ≥0}
 
-/-- The local mass of `T⌞dρ` on `U` is at most `c` times that of `T` when the comass of `dρ` is
-at most `c` on `U`. -/
+/-- The local mass of $`T \llcorner d\rho` on {lean}`U` is at most {lean}`c` times that of {lean}`T`
+when the comass of $`d\rho` is at most {lean}`c` on {lean}`U`. -/
 theorem localMass_extDerivWedgeDualCLM_le (ρ : C^∞⟮I, M; ℝ⟯)
     (hc : ∀ x ∈ U, ‖mextDeriv (RoughForm.ofFunction I ρ) x‖ ≤ c) :
     localMass (extDerivWedgeDualCLM ρ T) U ≤ localMass T U * c :=
@@ -149,8 +159,8 @@ theorem localMass_extDerivWedgeDualCLM_le (ρ : C^∞⟮I, M; ℝ⟯)
     (TestForm.tsupport_extDerivWedgeCLM_subset ρ)
     (TestForm.norm_formEquiv_extDerivWedgeCLM_le ρ) hc
 
-/-- The mass of `T⌞dρ` is at most `c` times that of `T` when the comass of `dρ` is at most
-`c`. -/
+/-- The mass of $`T \llcorner d\rho` is at most {lean}`c` times that of {lean}`T` when the comass of
+$`d\rho` is at most {lean}`c`. -/
 theorem mass_extDerivWedgeDualCLM_le (ρ : C^∞⟮I, M; ℝ⟯)
     (hc : ∀ x, ‖mextDeriv (RoughForm.ofFunction I ρ) x‖ ≤ c) :
     mass (extDerivWedgeDualCLM ρ T) ≤ mass T * c := by

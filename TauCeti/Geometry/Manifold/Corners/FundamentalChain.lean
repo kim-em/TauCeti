@@ -14,117 +14,130 @@ import TauCeti.Geometry.Manifold.Boundary.Interior
 import TauCeti.Geometry.Manifold.Boundary.Invariance
 import TauCeti.Geometry.Manifold.Corners.Collar
 import TauCeti.Geometry.Manifold.ModelWithCorners.Boundaryless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental chains of compact manifolds with corners
 
-Let `X` be a compact Hausdorff charted space modelled on the quadrant `[0, ∞)^(n + 1)`, a compact
-topological manifold with corners of dimension `n + 1`, with boundary `∂X`, the points read with a
-vanishing coordinate in a chart. No smoothness of the transition maps is assumed. This file proves
-the lemma of Barraud and Cornea on fundamental chains of manifolds with corners in this setting,
-its inductive step and the induction on the dimension, with coefficients in a commutative ring `k`
-whose only unit is `1`, such as `ZMod 2`, and with integral coefficients and orientations.
+Let $`X` be a compact Hausdorff charted space modelled on the quadrant $`[0, \infty)^{n + 1}`, a
+compact topological manifold with corners of dimension $`n + 1`, with boundary $`\partial X`, the
+points read with a vanishing coordinate in a chart. No smoothness of the transition maps is assumed.
+This file proves the lemma of Barraud and Cornea on fundamental chains of manifolds with corners in
+this setting, its inductive step and the induction on the dimension, with coefficients in a
+commutative ring $`k` whose only unit is $`1`, such as {lean}`ZMod 2`, and with integral
+coefficients and orientations.
 
-* Exactly one class `[X, ∂X]` of the relative cubical homology `Hₙ₊₁(X, ∂X; k)` is a fundamental
-  class relative to the boundary (`TauCeti.existsUnique_isFundamentalClassRel_euclideanQuadrant`):
-  its image in the local homology generates it at every interior point. The interior is a manifold
-  without boundary and the boundary is collared in `X`, which is the setting of
-  `TauCeti.existsUnique_isFundamentalClassRel`.
-* Its boundary `∂[X, ∂X] ∈ Hₙ(∂X; k)` generates the local homology of `∂X` at every point
-  (`TauCeti.span_homologyMap_cubicalHomologyδ_eq_top_euclideanQuadrant`), corners included. The
-  boundary is itself a compact topological `n`-manifold without boundary
-  (`TauCeti.euclideanQuadrantBoundaryChartedSpace`), and this local generation is the defining
+* Exactly one class $`[X, \partial X]` of the relative cubical homology $`H_{n+1}(X, \partial X; k)`
+  is a fundamental class relative to the boundary
+  ({forward}`TauCeti.existsUnique_isFundamentalClassRel_euclideanQuadrant`): its image in the local
+  homology generates it at every interior point. The interior is a manifold without boundary and the
+  boundary is collared in $`X`, which is the setting of
+  {name}`TauCeti.existsUnique_isFundamentalClassRel`.
+* Its boundary $`\partial[X, \partial X] \in H_n(\partial X; k)` generates the local homology of
+  $`\partial X` at every point
+  ({forward}`TauCeti.span_homologyMap_cubicalHomologyδ_eq_top_euclideanQuadrant`), corners included.
+  The boundary is itself a compact topological $`n`-manifold without boundary
+  ({name}`TauCeti.euclideanQuadrantBoundaryChartedSpace`), and this local generation is the defining
   property of its fundamental class.
-* **Fundamental chains from faces**
-  (`TauCeti.exists_isFundamentalClassRel_isRepresentingChain_of_faces_euclideanQuadrant`). Let the
-  boundary be covered by closed pieces `Fᵢ`, the faces, and let `Uᵢ` be sets, such as their
-  interiors, whose union is dense in `∂X` and such that `Uᵢ` meets no other face. Let `cᵢ` be
-  `n`-chains of `∂X` supported in `Fᵢ` whose sum is a cycle, and suppose that each `cᵢ` is a
-  fundamental chain of its face near every point `a` of `Uᵢ`: a relative cycle of
-  `(∂X, ∂X ∖ {a})` whose class generates that local homology group. Then some `(n + 1)`-chain of
-  `X` represents `[X, ∂X]` and has boundary `∑ᵢ cᵢ`.
+* *Fundamental chains from faces*
+  ({forward}`TauCeti.exists_isFundamentalClassRel_isRepresentingChain_of_faces_euclideanQuadrant`).
+  Let the boundary be covered by closed pieces $`F_i`, the faces, and let $`U_i` be sets, such as
+  their interiors, whose union is dense in $`\partial X` and such that $`U_i` meets no other face.
+  Let $`c_i` be $`n`-chains of $`\partial X` supported in $`F_i` whose sum is a cycle, and suppose
+  that each $`c_i` is a fundamental chain of its face near every point $`a` of $`U_i`: a relative
+  cycle of $`(\partial X, \partial X \setminus \{a\})` whose class generates that local homology
+  group. Then some $`(n + 1)`-chain of $`X` represents $`[X, \partial X]` and has boundary
+  $`\sum_i c_i`.
 
 The last statement is the inductive step of Barraud–Cornea's construction of fundamental chains
-(Lemma 2.2 of *Lagrangian intersections and the Serre spectral sequence*). In their setting each
-face is the image of a product `Yᵢ × Zᵢ` of lower-dimensional manifolds with corners, and `cᵢ` is
-the push-forward of the cross product of fundamental chains of `Yᵢ` and `Zᵢ`, already constructed
-by induction on the dimension; the local hypothesis on `cᵢ` is then a local Künneth statement
-(`TauCeti.span_homologyMap_cubicalChainComplexMap_cubicalHomologyKunnethPair_eq_top`). Nothing is
-checked at the corners, where several faces meet: the class of a cycle of the closed manifold
-`∂X` is determined by its local images on a dense set (`TauCeti.isRepresentingCycle_of_eq_sum`),
-and with coefficients whose only unit is `1` the local homology `Hₙ(∂X, ∂X ∖ {a}; k) ≅ k` has a
-single generator (`TauCeti.eq_of_span_cubicalHomology_eq_top`). So the glued cycle `∑ᵢ cᵢ`
-represents `∂[X, ∂X]`, and it bounds a representative of `[X, ∂X]`
-(`TauCeti.IsRepresentingCycle.exists_isRepresentingChain`).
+(Lemma 2.2 of _Lagrangian intersections and the Serre spectral sequence_). In their setting each
+face is the image of a product $`Y_i \times Z_i` of lower-dimensional manifolds with corners, and
+$`c_i` is the push-forward of the cross product of fundamental chains of $`Y_i` and $`Z_i`, already
+constructed by induction on the dimension; the local hypothesis on $`c_i` is then a local Künneth
+statement
+({name}`TauCeti.span_homologyMap_cubicalChainComplexMap_cubicalHomologyKunnethPair_eq_top`). Nothing
+is checked at the corners, where several faces meet: the class of a cycle of the closed manifold
+$`\partial X` is determined by its local images on a dense set
+({name}`TauCeti.isRepresentingCycle_of_eq_sum`), and with coefficients whose only unit is $`1` the
+local homology $`H_n(\partial X, \partial X \setminus \{a\}; k) \cong k` has a single generator
+({name}`TauCeti.eq_of_span_cubicalHomology_eq_top`). So the glued cycle $`\sum_i c_i` represents
+$`\partial[X, \partial X]`, and it bounds a representative of $`[X, \partial X]`
+({name}`TauCeti.IsRepresentingCycle.exists_isRepresentingChain`).
 
-**With integral coefficients** the class `[X, ∂X]` is that of an orientation `o` of the interior
-(`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`), and the local generators are no
-longer unique: the face chains must carry the right orientations. Let each face be the image of a
-map `gᵢ : X₁ᵢ × X₂ᵢ → ∂X` from a product of two compact spaces with oriented manifold interiors and
-collared boundaries, and `cᵢ = (-1) ^ eᵢ gᵢ*(s₁ᵢ × s₂ᵢ)` the signed push-forward of the cross
-product of chains representing their relative fundamental classes. If along the interior of each
-face the product orientation is `(-1) ^ eᵢ` times the boundary orientation of `∂X`
-(`TauCeti.HomologicalOrientation.boundary`), then `cᵢ` represents the image of `∂[X, ∂X]` at
-every interior point of its face (`TauCeti.HomologicalOrientation.face_eq_negOnePow_smul_boundary`;
-the face map carries the boundary of its product off that interior,
-`TauCeti.mapsTo_prodSubspace_compl_preimage_range`), and a cycle `∑ᵢ cᵢ` bounds a representative
-of `[X, ∂X]`. This holds for any compact space with an oriented open manifold and a collared
-complement
-(`TauCeti.HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces`),
+*With integral coefficients* the class $`[X, \partial X]` is that of an orientation $`o` of the
+interior ({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`), and the local
+generators are no longer unique: the face chains must carry the right orientations. Let each face be
+the image of a map $`g_i : X_{1i} \times X_{2i} \to \partial X` from a product of two compact spaces
+with oriented manifold interiors and collared boundaries, and
+$`c_i = (-1)^{e_i} g_{i*}(s_{1i} \times s_{2i})` the signed push-forward of the cross product of
+chains representing their relative fundamental classes. If along the interior of each face the
+product orientation is $`(-1)^e_i` times the boundary orientation of $`\partial X`
+({name}`TauCeti.HomologicalOrientation.boundary`), then $`c_i` represents the image of
+$`\partial[X, \partial X]` at every interior point of its face
+({name}`TauCeti.HomologicalOrientation.face_eq_negOnePow_smul_boundary`; the face map carries the
+boundary of its product off that interior,
+{name}`TauCeti.mapsTo_prodSubspace_compl_preimage_range`), and a cycle $`\sum_i c_i` bounds a
+representative of $`[X, \partial X]`. This holds for any compact space with an oriented open
+manifold and a collared complement
+({name}`TauCeti.HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces`),
 and is specialized here to manifolds with corners
-(`TauCeti.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces_euclideanQuadrant`). This
-is the inductive step of the construction of integral fundamental chains of Barraud, Damian,
+({forward}`TauCeti.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces_euclideanQuadrant`).
+This is the inductive step of the construction of integral fundamental chains of Barraud, Damian,
 Humilière and Oancea.
 
-**Representing chain systems.** The induction on the dimension runs over a whole family: compact
-manifolds with corners `M x y`, for `x` and `y` in a finite set graded by `ind`, charted on the
-quadrants `[0, ∞)^(ind x - ind y - 1)`, with associative composition maps
-`ι x z y : M x z × M z y → ∂M x y` that are open embeddings on the products of the interiors,
-whose faces cover a dense part of each boundary and miss each other's interiors, as for the
-compactified spaces of Morse or Floer trajectories. Their fundamental classes relative to the
-boundary are then represented by a twisting chain system, whose chains have as boundaries the
-signed sums of the cross products of the chains of their faces: over a ring whose only unit is `1`
-with no orientation hypothesis (in the namespace `TauCeti.TwistingChainSystem`,
-`exists_isRepresenting_of_subsingleton_units_euclideanQuadrant`), and with integral coefficients
-when the product orientation of each face is `(-1) ^ (ind x - ind z)` times the boundary
-orientation
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation_euclideanQuadrant`).
+*Representing chain systems.* The induction on the dimension runs over a whole family: compact
+manifolds with corners $`M x y`, for $`x` and $`y` in a finite set graded by $`\operatorname{ind}`,
+charted on the quadrants $`[0, \infty)^{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}`, with
+associative composition maps $`\iota x z y : M x z \times M z y \to \partial M x y` that are open
+embeddings on the products of the interiors, whose faces cover a dense part of each boundary and
+miss each other's interiors, as for the compactified spaces of Morse or Floer trajectories. Their
+fundamental classes relative to the boundary are then represented by a twisting chain system, whose
+chains have as boundaries the signed sums of the cross products of the chains of their faces: over a
+ring whose only unit is $`1` with no orientation hypothesis (in the namespace
+{name}`TauCeti.TwistingChainSystem`,
+{forward (full := TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units_euclideanQuadrant)}`exists_isRepresenting_of_subsingleton_units_euclideanQuadrant`),
+and with integral coefficients when the product orientation of each face is
+$`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times the boundary orientation
+({forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation_euclideanQuadrant`).
 These are the theorems for collared spaces,
-`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units` and
-`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`, with their collar,
+{name}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units` and
+{name}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`, with their collar,
 chart and face-map hypotheses discharged by the quadrant charts: the boundaries are collared, they
-are manifolds of one dimension less, charted on `ℝ^(ind x - ind y - 2)` (and empty in dimension
-`0`), and each face map carries the boundary of its source off the interior of its face. The
-associativity of the composition maps, their landing in the boundaries, their open embedding on
-the products of the interiors, the density of the faces, their disjointness and, over `ℤ`, the
-orientations of the faces remain hypotheses.
+are manifolds of one dimension less, charted on
+$`\mathbb{R}^{\operatorname{ind}(x) - \operatorname{ind}(y) - 2}` (and empty in dimension $`0`), and
+each face map carries the boundary of its source off the interior of its face. The associativity of
+the composition maps, their landing in the boundaries, their open embedding on the products of the
+interiors, the density of the faces, their disjointness and, over $`\mathbb{Z}`, the orientations of
+the faces remain hypotheses.
 
-The spaces lie in the lowest universe, the universe of the model `ℝⁿ` of the boundary.
+The spaces lie in the lowest universe, the universe of the model $`\mathbb{R}^n` of the boundary.
 
 ## Main results
 
-* `TauCeti.existsUnique_isFundamentalClassRel_euclideanQuadrant`: a compact topological manifold
-  with corners has a unique fundamental class relative to its boundary when `1` is the only unit of
-  the coefficients.
-* `TauCeti.span_homologyMap_cubicalHomologyδ_eq_top_euclideanQuadrant`: the boundary of that class
-  generates the local homology of the boundary at every point.
-* `TauCeti.exists_isFundamentalClassRel_isRepresentingChain_of_faces_euclideanQuadrant`: a cycle of
-  the boundary glued from fundamental chains of the faces bounds a fundamental chain of `X`
-  relative to its boundary.
-* `TauCeti.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces_euclideanQuadrant`: with
-  integral coefficients, a cycle glued from the signed cross products of fundamental chains of
+* {forward}`TauCeti.existsUnique_isFundamentalClassRel_euclideanQuadrant`: a compact topological
+  manifold with corners has a unique fundamental class relative to its boundary when $`1` is the
+  only unit of the coefficients.
+* {forward}`TauCeti.span_homologyMap_cubicalHomologyδ_eq_top_euclideanQuadrant`: the boundary of
+  that class generates the local homology of the boundary at every point.
+* {forward}`TauCeti.exists_isFundamentalClassRel_isRepresentingChain_of_faces_euclideanQuadrant`: a
+  cycle of the boundary glued from fundamental chains of the faces bounds a fundamental chain of
+  $`X` relative to its boundary.
+* {forward}`TauCeti.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces_euclideanQuadrant`:
+  with integral coefficients, a cycle glued from the signed cross products of fundamental chains of
   product faces, whose product orientations are the boundary orientation up to the same signs,
-  bounds a chain representing the relative fundamental class of an orientation of `X`.
-* `TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units_euclideanQuadrant`:
+  bounds a chain representing the relative fundamental class of an orientation of $`X`.
+* {forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units_euclideanQuadrant`:
   the fundamental classes of a family of compact manifolds with corners with product faces are
-  represented by a twisting chain system, when `1` is the only unit of the coefficients.
-* `TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation_euclideanQuadrant`:
+  represented by a twisting chain system, when $`1` is the only unit of the coefficients.
+* {forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation_euclideanQuadrant`:
   the same with integral coefficients, for orientations whose face orientations are the boundary
-  orientations up to the signs `(-1) ^ (ind x - ind z)`.
+  orientations up to the signs $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}`.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
   Mathematics 166 (2007), 657–722, Lemma 2.2 and its proof.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6 and its proof,
@@ -140,10 +153,10 @@ open scoped Manifold TensorProduct
 
 namespace TauCeti
 
-/-- The boundary of a compact manifold with corners, of any dimension `d`, is collared, written as
-the complement of the range of the inclusion of the interior, the form taken by the relative
-fundamental class of an orientation of the interior
-(`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`). -/
+/-- The boundary of a compact manifold with corners, of any dimension {lean}`d`, is collared,
+written as the complement of the range of the inclusion of the interior, the form taken by the
+relative fundamental class of an orientation of the interior
+({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`). -/
 theorem isCollared_compl_range_subtypeVal_interior_euclideanQuadrant {d : ℕ} {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [ChartedSpace (EuclideanQuadrant d) Y] :
     IsCollared (Subtype.val : ↥(range (Subtype.val : (𝓡c d).interior Y → Y))ᶜ → Y) := by
@@ -153,12 +166,12 @@ theorem isCollared_compl_range_subtypeVal_interior_euclideanQuadrant {d : ℕ} {
 variable {n : ℕ} {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
   [ChartedSpace (EuclideanQuadrant (n + 1)) X]
 
-/-- **The fundamental class of a compact manifold with corners relative to its boundary.** Let `X`
-be a compact Hausdorff charted space modelled on the quadrant `[0, ∞)^(n + 1)`, and `k` a ring
-whose only unit is `1` and in which one-sided inverses are inverses, such as `ZMod 2`. Then exactly
-one class of the relative cubical homology `Hₙ₊₁(X, ∂X; k)` is a fundamental class relative to the
-boundary `∂X`: its image in the local homology `Hₙ₊₁(X, X ∖ {r}; k)` generates it at every interior
-point `r`. -/
+/-- *The fundamental class of a compact manifold with corners relative to its boundary.* Let
+{lean}`X` be a compact Hausdorff charted space modelled on the quadrant $`[0, \infty)^{n + 1}`, and
+{lean}`k` a ring whose only unit is $`1` and in which one-sided inverses are inverses, such as
+{lean}`ZMod 2`. Then exactly one class of the relative cubical homology $`H_{n+1}(X, \partial X; k)`
+is a fundamental class relative to the boundary $`\partial X`: its image in the local homology
+$`H_{n+1}(X, X \setminus \{r\}; k)` generates it at every interior point $`r`. -/
 theorem existsUnique_isFundamentalClassRel_euclideanQuadrant (k : Type) [Ring k]
     [IsDedekindFiniteMonoid k] [Subsingleton kˣ] :
     ∃! ν : ((TopPair.ofSubset (X := TopCat.of X) ((𝓡c (n + 1)).boundary X)).cubicalChainComplex
@@ -170,8 +183,9 @@ theorem existsUnique_isFundamentalClassRel_euclideanQuadrant (k : Type) [Ring k]
     (by rw [← ModelWithCorners.compl_range_subtypeVal_interior, compl_compl])
     isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant_of_compactSpace
 
-/-- `TauCeti.span_homologyMap_cubicalHomologyδ_eq_top_euclideanQuadrant` for any set `B` equal to
-the boundary written as the complement of the range of the inclusion of the interior. -/
+/-- {forward}`TauCeti.span_homologyMap_cubicalHomologyδ_eq_top_euclideanQuadrant` for any set
+{lean}`B` equal to the boundary written as the complement of the range of the inclusion of the
+interior. -/
 private theorem span_homologyMap_cubicalHomologyδ_eq_top_of_compl_range_eq {k : Type} [Ring k]
     {B : Set (TopCat.of X)}
     (hB : (range (Subtype.val : (𝓡c (n + 1)).interior X → X))ᶜ = B)
@@ -185,11 +199,12 @@ private theorem span_homologyMap_cubicalHomologyδ_eq_top_of_compl_range_eq {k :
     isCollared_compl_range_subtypeVal_interior_euclideanQuadrant rfl ν
     ((isFundamentalClassRel_compl_range_iff ν).1 hν) a
 
-/-- **The boundary of the fundamental class is a fundamental class of the boundary.** Let `X` be a
-compact Hausdorff charted space modelled on the quadrant `[0, ∞)^(n + 1)`, and `ν` a class of
-`Hₙ₊₁(X, ∂X; k)` which is a fundamental class relative to the boundary. Then the image of its
-boundary `∂ν ∈ Hₙ(∂X; k)` in the local cubical homology `Hₙ(∂X, ∂X ∖ {a}; k)` generates it at every
-point `a` of the boundary, corners included. Any ring of coefficients will do. -/
+/-- *The boundary of the fundamental class is a fundamental class of the boundary.* Let {lean}`X` be
+a compact Hausdorff charted space modelled on the quadrant $`[0, \infty)^{n + 1}`, and {lean}`ν` a
+class of $`H_{n+1}(X, \partial X; k)` which is a fundamental class relative to the boundary. Then
+the image of its boundary $`\partial\nu \in H_n(\partial X; k)` in the local cubical homology
+$`H_n(\partial X, \partial X \setminus \{a\}; k)` generates it at every point {lean}`a` of the
+boundary, corners included. Any ring of coefficients will do. -/
 theorem span_homologyMap_cubicalHomologyδ_eq_top_euclideanQuadrant {k : Type} [Ring k]
     {ν : ((TopPair.ofSubset (X := TopCat.of X) ((𝓡c (n + 1)).boundary X)).cubicalChainComplex
       k).homology (n + 1)} (hν : IsFundamentalClassRel ν) (a : (𝓡c (n + 1)).boundary X) :
@@ -200,15 +215,17 @@ theorem span_homologyMap_cubicalHomologyδ_eq_top_euclideanQuadrant {k : Type} [
   span_homologyMap_cubicalHomologyδ_eq_top_of_compl_range_eq
     (𝓡c (n + 1)).compl_range_subtypeVal_interior hν a
 
-/-- **Fundamental chains of a compact manifold with corners, glued from its faces** (the inductive
-step of Barraud and Cornea, Lemma 2.2). Let `X` be a compact Hausdorff charted space modelled on
-the quadrant `[0, ∞)^(n + 1)`, and `k` a commutative ring whose only unit is `1`, such as
-`ZMod 2`. Let `cᵢ`, for `i` in a finite type, be `n`-chains of the boundary `∂X` whose sum is a
-cycle, each supported in a set `Fᵢ` (a face of `X`), and let `Uᵢ` be sets (the interiors of the
-faces) with dense union in `∂X`, `Uᵢ` meeting no other face `Fⱼ`. Suppose that at every point `a`
-of `Uᵢ` the chain `cᵢ` is a relative cycle of `(∂X, ∂X ∖ {a})` whose class generates the local
-homology `Hₙ(∂X, ∂X ∖ {a}; k)`. Then some `(n + 1)`-chain `s` of `X` represents a fundamental class
-of `X` relative to its boundary and has differential `∑ᵢ cᵢ`. -/
+/-- *Fundamental chains of a compact manifold with corners, glued from its faces* (the inductive
+step of Barraud and Cornea, Lemma 2.2). Let {lean}`X` be a compact Hausdorff charted space modelled
+on the quadrant $`[0, \infty)^{n + 1}`, and {lean}`k` a commutative ring whose only unit is $`1`,
+such as {lean}`ZMod 2`. Let $`c_i`, for $`i` in a finite type, be {lean}`n`-chains of the boundary
+$`\partial X` whose sum is a cycle, each supported in a set $`F_i` (a face of {lean}`X`), and let
+$`U_i` be sets (the interiors of the faces) with dense union in $`\partial X`, $`U_i` meeting no
+other face $`F_j`. Suppose that at every point $`a` of $`U_i` the chain $`c_i` is a relative cycle
+of $`(\partial X, \partial X \setminus \{a\})` whose class generates the local homology
+$`H_n(\partial X, \partial X \setminus \{a\}; k)`. Then some $`(n + 1)`-chain $`s` of {lean}`X`
+represents a fundamental class of {lean}`X` relative to its boundary and has differential
+$`\sum_i c_i`. -/
 theorem exists_isFundamentalClassRel_isRepresentingChain_of_faces_euclideanQuadrant
     {k : Type} [CommRing k] [Subsingleton kˣ] {ι : Type*} [Fintype ι]
     (c : ι → NormalizedCubicalChain
@@ -253,34 +270,37 @@ theorem exists_isFundamentalClassRel_isRepresentingChain_of_faces_euclideanQuadr
     finrank_euclideanSpace_fin c hcyc hcF hFU hU hc').exists_isRepresentingChain rfl
   exact ⟨ν, s, hν, hs, hds⟩
 
-/-- **Oriented fundamental chains of a compact manifold with corners, glued from product faces**
-(the inductive step of Barraud and Cornea, Lemma 2.2, with the orientations of Barraud, Damian,
-Humilière and Oancea, Proposition 5.2.6). Let `X` be a compact Hausdorff charted space modelled on
-the quadrant `[0, ∞)^(n + 1)` whose interior carries an orientation `o`, and let `[X, ∂X]` be its
-integral relative fundamental class in normalized cubical homology
-(`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`). The boundary
-`∂X = X ∖ interior X` is a closed `n`-manifold; it is charted here on any finite-dimensional `F`,
-and oriented by the boundary orientation of `o` (`TauCeti.HomologicalOrientation.boundary`).
+/-- *Oriented fundamental chains of a compact manifold with corners, glued from product faces* (the
+inductive step of Barraud and Cornea, Lemma 2.2, with the orientations of Barraud, Damian, Humilière
+and Oancea, Proposition 5.2.6). Let {lean}`X` be a compact Hausdorff charted space modelled on the
+quadrant $`[0, \infty)^{n + 1}` whose interior carries an orientation {lean}`o`, and let
+$`[X, \partial X]` be its integral relative fundamental class in normalized cubical homology
+({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`). The boundary
+$`\partial X = X \setminus \operatorname{interior}(X)` is a closed {lean}`n`-manifold; it is charted
+here on any finite-dimensional {lean}`F`, and oriented by the boundary orientation of {lean}`o`
+({name}`TauCeti.HomologicalOrientation.boundary`).
 
-Let the faces of `X`, indexed by a finite type, be the images of maps `gᵢ : X₁ᵢ × X₂ᵢ → ∂X`, where
-each `Xⱼᵢ` is a compact Hausdorff space containing an open copy `jⱼᵢ(Nⱼᵢ)` of an oriented manifold,
-of dimensions `pᵢ` and `qᵢ` with `pᵢ + qᵢ = n`, whose complement `∂Xⱼᵢ` is collared, such as a
-compact manifold with corners of lower dimension. Suppose that:
+Let the faces of {lean}`X`, indexed by a finite type, be the images of maps
+$`g_i : X_{1i} \times X_{2i} \to \partial X`, where each $`X_{ji}` is a compact Hausdorff space
+containing an open copy $`j_{ji}(N_{ji})` of an oriented manifold, of dimensions $`p_i` and $`q_i`
+with $`p_i + q_i = n`, whose complement $`\partial X_{ji}` is collared, such as a compact manifold
+with corners of lower dimension. Suppose that:
 
-* `gᵢ` is an open embedding into `∂X` on `N₁ᵢ × N₂ᵢ`, the interior of the face, along which the
-  product orientation is `(-1) ^ eᵢ` times the boundary orientation;
-* the interiors of the faces are together dense in `∂X`, and every other face misses the interior
-  of the face `i`;
-* `s₁ᵢ` and `s₂ᵢ` are chains representing the relative fundamental classes of `X₁ᵢ` and `X₂ᵢ`, and
-  the signed sum `∑ᵢ (-1) ^ eᵢ gᵢ*(s₁ᵢ × s₂ᵢ)` of their cross products, pushed forward to `X`, is a
-  cycle.
+* $`g_i` is an open embedding into $`\partial X` on $`N_{1i} \times N_{2i}`, the interior of the
+  face, along which the product orientation is $`(-1)^e_i` times the boundary orientation;
+* the interiors of the faces are together dense in $`\partial X`, and every other face misses the
+  interior of the face $`i`;
+* $`s_{1i}` and $`s_{2i}` are chains representing the relative fundamental classes of $`X_{1i}` and
+  $`X_{2i}`, and the signed sum $`\sum_i (-1)^{e_i} g_{i*}(s_{1i} \times s_{2i})` of their cross
+  products, pushed forward to {lean}`X`, is a cycle.
 
-Then some chain of `X` represents `[X, ∂X]` and has differential that signed sum. With
-coefficients `ℤ` this is the step of the induction on dimension which constructs integral
-fundamental chains of manifolds with corners from those of their faces; nothing is checked at the
-corners, where several faces meet. This is the case of the interior of `X`, whose complement is
-collared, of
-`TauCeti.HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces`. -/
+Then some chain of {lean}`X` represents $`[X, \partial X]` and has differential that signed sum.
+With coefficients $`\mathbb{Z}` this is the step of the induction on dimension which constructs
+integral fundamental chains of manifolds with corners from those of their faces; nothing is checked
+at the corners, where several faces meet. This is the case of the interior of {lean}`X`, whose
+complement is collared, of
+{name}`TauCeti.HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces`.
+-/
 theorem exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces_euclideanQuadrant
     (o : HomologicalOrientation ((𝓡c (n + 1)).interior X) (EuclideanSpace ℝ (Fin (n + 1))) (n + 1))
     {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -354,12 +374,12 @@ theorem exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces_euclidean
 
 /-! ### Representing chain systems of manifolds with corners -/
 
-/-- Charts on the boundary of a manifold with corners of any dimension `d`, modelled on
-`ℝ^(d - 1)`, with the boundary written as the complement of the range of the inclusion of the
-interior: the charts of `TauCeti.euclideanQuadrantBoundaryChartedSpace` when `d = m + 1`, and the
-empty atlas when `d = 0`, where the boundary is empty. They serve only to meet the hypothesis of
-the theorems for collared spaces that each boundary is a manifold of one dimension less; the
-statements below do not involve them. -/
+/-- Charts on the boundary of a manifold with corners of any dimension {lean}`d`, modelled on
+$`\mathbb{R}^{d - 1}`, with the boundary written as the complement of the range of the inclusion of
+the interior: the charts of {name}`TauCeti.euclideanQuadrantBoundaryChartedSpace` when $`d = m + 1`,
+and the empty atlas when $`d = 0`, where the boundary is empty. They serve only to meet the
+hypothesis of the theorems for collared spaces that each boundary is a manifold of one dimension
+less; the statements below do not involve them. -/
 @[instance_reducible]
 private noncomputable def complRangeInteriorChartedSpace :
     (d : ℕ) → (Y : Type) → [TopologicalSpace Y] → [ChartedSpace (EuclideanQuadrant d) Y] →
@@ -382,23 +402,25 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type}
   [∀ x y, ChartedSpace (EuclideanQuadrant (ind x - ind y - 1).toNat) (M x y)]
   {ι : ∀ x y z, C(M x y × M y z, M x z)}
 
-/-- **Representing chain systems of compact manifolds with corners, when `1` is the only unit**
-(Barraud–Cornea, Lemma 2.2, by induction on the dimension). Let `k` be a commutative ring whose
-only unit is `1`, such as `ZMod 2`, and let each `M x y`, for `x` and `y` in a finite set graded
-by `ind`, be a compact Hausdorff charted space modelled on the quadrant
-`[0, ∞)^(ind x - ind y - 1)`, a compact topological manifold with corners. Suppose that:
+/-- *Representing chain systems of compact manifolds with corners, when $`1` is the only unit*
+(Barraud–Cornea, Lemma 2.2, by induction on the dimension). Let {lean}`k` be a commutative ring
+whose only unit is $`1`, such as {lean}`ZMod 2`, and let each $`M x y`, for $`x` and $`y` in a
+finite set graded by {lean}`ind`, be a compact Hausdorff charted space modelled on the quadrant
+$`[0, \infty)^{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}`, a compact topological manifold
+with corners. Suppose that:
 
-* when `ind y < ind x`, `μ x y ∈ H(M x y, ∂M x y; k)` is a fundamental class relative to the
-  boundary, such as the unique one given in every dimension by
-  `TauCeti.existsUnique_isFundamentalClassRel` with the collar
-  `TauCeti.isCollared_compl_range_subtypeVal_interior_euclideanQuadrant`;
-* the composition maps `ι x z y : M x z × M z y → M x y` are associative, land in the boundary
-  `∂M x y`, and are open embeddings into `∂M x y` on the products of the interiors;
-* the interiors of these faces are together dense in `∂M x y`, and the face of every other `z'`
-  misses the interior of the face of `z`.
+* when $`\operatorname{ind}(y) < \operatorname{ind}(x)`, $`\mu x y \in H(M x y, \partial M x y; k)`
+  is a fundamental class relative to the boundary, such as the unique one given in every dimension
+  by {name}`TauCeti.existsUnique_isFundamentalClassRel` with the collar
+  {name}`TauCeti.isCollared_compl_range_subtypeVal_interior_euclideanQuadrant`;
+* the composition maps $`\iota x z y : M x z \times M z y \to M x y` are associative, land in the
+  boundary $`\partial M x y`, and are open embeddings into $`\partial M x y` on the products of the
+  interiors;
+* the interiors of these faces are together dense in $`\partial M x y`, and the face of every other
+  $`z'` misses the interior of the face of $`z`.
 
-Then some twisting chain system represents the classes `μ`: the fundamental chains relative to the
-boundary can be chosen so that the boundary of each is the sum of the cross products of the
+Then some twisting chain system represents the classes {lean}`μ`: the fundamental chains relative to
+the boundary can be chosen so that the boundary of each is the sum of the cross products of the
 fundamental chains of its faces. No collar or chart of the boundaries is assumed, and nothing is
 checked at the corners, where several faces meet. -/
 theorem TwistingChainSystem.exists_isRepresenting_of_subsingleton_units_euclideanQuadrant
@@ -444,29 +466,31 @@ theorem TwistingChainSystem.exists_isRepresenting_of_subsingleton_units_euclidea
       (F₂ := EuclideanSpace ℝ (Fin (ind z - ind y - 1).toNat)) (hj x z) (hj z y) (hcol x z)
       (hcol z y) _ _ (hιj x z y hyz hzx)
 
-/-- **Representing chain systems of oriented compact manifolds with corners** (Barraud, Damian,
-Humilière and Oancea, Proposition 5.2.6, by induction on the dimension). Let each `M x y`, for `x`
-and `y` in a finite set graded by `ind`, be a compact Hausdorff charted space modelled on the
-quadrant `[0, ∞)^(ind x - ind y - 1)`, whose interior carries an orientation `o x y` when
-`ind y < ind x`, and let `μ x y = [M x y, ∂M x y]` be its integral relative fundamental class in
-normalized cubical homology (`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`).
-Suppose that:
+/-- *Representing chain systems of oriented compact manifolds with corners* (Barraud, Damian,
+Humilière and Oancea, Proposition 5.2.6, by induction on the dimension). Let each $`M x y`, for $`x`
+and $`y` in a finite set graded by {lean}`ind`, be a compact Hausdorff charted space modelled on the
+quadrant $`[0, \infty)^{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}`, whose interior carries
+an orientation $`o x y` when $`\operatorname{ind}(y) < \operatorname{ind}(x)`, and let
+$`\mu x y = [M x y, \partial M x y]` be its integral relative fundamental class in normalized
+cubical homology ({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`). Suppose that:
 
-* the composition maps `ι x z y : M x z × M z y → M x y` are associative, land in the boundary
-  `∂M x y`, and are open embeddings `φ` into `∂M x y` on the products of the interiors;
-* the interiors of these faces are together dense in `∂M x y`, and the face of every other `z'`
-  misses the interior of the face of `z`;
-* at each point `r` of the product of the interiors of `M x z` and `M z y`, the local orientation
-  of the product of `o x z` and `o z y`, carried along `φ`, is `(-1) ^ (ind x - ind z)` times the
-  image in the local homology of `∂M x y` at `φ r` of the boundary `∂[M x y, ∂M x y]`, which is
-  the local orientation of the boundary orientation
-  (`TauCeti.HomologicalOrientation.coe_boundary_apply`).
+* the composition maps $`\iota x z y : M x z \times M z y \to M x y` are associative, land in the
+  boundary $`\partial M x y`, and are open embeddings $`\varphi` into $`\partial M x y` on the
+  products of the interiors;
+* the interiors of these faces are together dense in $`\partial M x y`, and the face of every other
+  $`z'` misses the interior of the face of $`z`;
+* at each point $`r` of the product of the interiors of $`M x z` and $`M z y`, the local orientation
+  of the product of $`o x z` and $`o z y`, carried along $`\varphi`, is
+  $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times the image in the local homology of
+  $`\partial M x y` at $`\varphi r` of the boundary $`\partial[M x y, \partial M x y]`, which is the
+  local orientation of the boundary orientation
+  ({name}`TauCeti.HomologicalOrientation.coe_boundary_apply`).
 
-Then some twisting chain system with integral coefficients represents the classes `μ`: the
-fundamental chains relative to the boundary can be chosen so that the boundary of each is the
-signed sum of the cross products of the fundamental chains of its faces, the relation
-`∂s_{x,y} = Σ_z (-1) ^ (ind x - ind z) s_{x,z} × s_{z,y}` of BDHO (5.12). No collar or chart of
-the boundaries is assumed. -/
+Then some twisting chain system with integral coefficients represents the classes {lean}`μ`: the
+fundamental chains relative to the boundary can be chosen so that the boundary of each is the signed
+sum of the cross products of the fundamental chains of its faces, the relation
+$`\partial s_{x,y} = \Sigma_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} s_{x,z} \times s_{z,y}`
+of BDHO (5.12). No collar or chart of the boundaries is assumed. -/
 theorem TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation_euclideanQuadrant
     (o : ∀ x y, ind y < ind x → HomologicalOrientation
       ((𝓡c (ind x - ind y - 1).toNat).interior (M x y))

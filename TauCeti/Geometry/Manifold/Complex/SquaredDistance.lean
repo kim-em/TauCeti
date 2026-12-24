@@ -15,35 +15,39 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 import TauCeti.Topology.Maps.Proper.Basic
 import TauCeti.Topology.Maps.Proper.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared distance on complex manifolds
 
-For a holomorphic map `i` from a complex manifold to a complex inner product space,
-the Levi form of `x ↦ ‖i x - a‖²` is the pullback of the ambient Hermitian metric by
-the actual complex manifold derivative of `i`. In particular, it is positive definite
-at every immersion point, independently of the center `a`.
+For a holomorphic map $`i` from a complex manifold to a complex inner product space,
+the Levi form of $`x \mapsto \|i(x) - a\|^2` is the pullback of the ambient Hermitian metric by
+the actual complex manifold derivative of $`i`. In particular, it is positive definite
+at every immersion point, independently of the center $`a`.
 
-At a critical point the resulting intrinsic real Hessian identity bounds the real
-Morse index by the complex dimension. Combining this index bound with Haar genericity of
-squared-distance Morse functions along smooth immersions (`TauCeti.ae_isMorse_norm_sq_sub_comp`)
-shows that for a smooth holomorphic immersion of a second-countable complex manifold into a
-finite-dimensional complex inner product space and almost every center `a`, `y ↦ ‖i y - a‖²` is a
-real Morse function whose critical points all have index at most `finrank ℂ E`
-(`TauCeti.ae_isMorse_and_manifoldMorseIndex_norm_sq_sub_comp_le`,
-`TauCeti.exists_isMorse_and_manifoldMorseIndex_norm_sq_sub_comp_le`). When the immersion is
+At a critical point the resulting intrinsic real Hessian identity bounds the real Morse index by the
+complex dimension. Combining this index bound with Haar genericity of squared-distance Morse
+functions along smooth immersions ({name}`TauCeti.ae_isMorse_norm_sq_sub_comp`) shows that for a
+smooth holomorphic immersion of a second-countable complex manifold into a finite-dimensional
+complex inner product space and almost every center $`a`, $`y \mapsto \|i(y) - a\|^2` is a real
+Morse function whose critical points all have index at most $`\operatorname{finrank}(\mathbb{C}, E)`
+({forward}`TauCeti.ae_isMorse_and_manifoldMorseIndex_norm_sq_sub_comp_le`,
+{forward}`TauCeti.exists_isMorse_and_manifoldMorseIndex_norm_sq_sub_comp_le`). When the immersion is
 moreover proper into a proper space, such a squared distance is a proper Morse exhaustion, bounded
-below (`TauCeti.exists_isMorse_isProperMap_bddBelow_and_manifoldMorseIndex_norm_sq_sub_comp_le`).
+below
+({forward}`TauCeti.exists_isMorse_isProperMap_bddBelow_and_manifoldMorseIndex_norm_sq_sub_comp_le`).
 
 Along the inclusion of an open subset, squared distance is strictly plurisubharmonic at every
-point (`TauCeti.isManifoldStrictlyPlurisubharmonicAt_norm_sq_sub_subtypeVal`).
+point ({forward}`TauCeti.isManifoldStrictlyPlurisubharmonicAt_norm_sq_sub_subtypeVal`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 7.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 7.
 
-The calculation uses `TauCeti.manifoldLeviForm_comp_apply` and
-`TauCeti.leviForm_norm_sq`.
+The calculation uses {name}`TauCeti.manifoldLeviForm_comp_apply` and
+{name}`TauCeti.leviForm_norm_sq`.
 -/
 
 public section
@@ -104,14 +108,14 @@ theorem isManifoldStrictlyPlurisubharmonicAt_norm_sq_sub_comp_iff
     rw [re_manifoldLeviForm_norm_sq_sub_comp_apply_self hi]
     exact sq_pos_of_pos (norm_pos_iff.mpr ((map_ne_zero_iff _ hinj).2 hv))
 
-/-- Squared distance along a complex `C²` map is real `C²`. -/
+/-- Squared distance along a complex $`C^2` map is real $`C^2`. -/
 theorem contMDiffAt_norm_sq_sub_comp (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) :
     ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 (fun y ↦ ‖i y - a‖ ^ 2) x := by
   have hiR : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, F) 2 i x := by
     simpa using hi.restrictScalars ℝ
   exact (contDiff_norm_sq ℂ).contDiffAt.contMDiffAt.comp x (hiR.sub contMDiffAt_const)
 
-/-- The sum of the real Hessian on a complex tangent vector and its rotation by `I`
+/-- The sum of the real Hessian on a complex tangent vector and its rotation by {name}`I`
 is four times the squared norm of the tangent map. The Hessian here is computed in the
 preferred chart; at a critical point it is intrinsic. -/
 theorem criticalHessian_norm_sq_sub_comp_add_I_smul
@@ -124,7 +128,7 @@ theorem criticalHessian_norm_sq_sub_comp_add_I_smul
   linarith
 
 /-- At a critical point, the squared-distance Hessian identity can be computed in
-any real `C²` chart, including charts which are not holomorphic. The two tangent
+any real $`C^2` chart, including charts which are not holomorphic. The two tangent
 vectors in that chart are transported by its actual real manifold derivative. -/
 theorem hessianQuadraticForm_norm_sq_sub_comp_add_I_smul_of_mem_maximalAtlas
     {e : OpenPartialHomeomorph M E}
@@ -168,11 +172,11 @@ section Immersion
 
 variable [FiniteDimensional ℂ F] [IsManifold 𝓘(ℂ, E) ∞ M] [SecondCountableTopology M]
 
-/-- **Generic low-index squared-distance Morse functions on a holomorphically immersed manifold.**
-For a smooth holomorphic immersion `i : M → F` of a second-countable complex manifold into a
-finite-dimensional complex inner product space and almost every `a ∈ F` (with respect to any Haar
-measure `μ`), `y ↦ ‖i y - a‖ ^ 2` is a real Morse function on `M` whose critical points all have
-Morse index at most `finrank ℂ E`. -/
+/-- *Generic low-index squared-distance Morse functions on a holomorphically immersed manifold.* For
+a smooth holomorphic immersion $`i : M \to F` of a second-countable complex manifold into a
+finite-dimensional complex inner product space and almost every $`a \in F` (with respect to any Haar
+measure {lean}`μ`), $`y \mapsto \|i y - a\|^2` is a real Morse function on {lean}`M` whose critical
+points all have Morse index at most {lean}`finrank ℂ E`. -/
 theorem ae_isMorse_and_manifoldMorseIndex_norm_sq_sub_comp_le
     [MeasurableSpace F] [BorelSpace F] (μ : Measure F) [μ.IsAddHaarMeasure]
     (hi : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ i)
@@ -201,8 +205,8 @@ theorem ae_isMorse_and_manifoldMorseIndex_norm_sq_sub_comp_le
   exact ⟨ha, fun x hx ↦ manifoldMorseIndex_norm_sq_sub_comp_le ((hi x).of_le (by norm_cast))
     (hinj x) (mem_criticalPoints.1 hx)⟩
 
-/-- **Existence of a low-index squared-distance Morse function on a holomorphically immersed
-manifold.** -/
+/-- *Existence of a low-index squared-distance Morse function on a holomorphically immersed
+manifold.* -/
 theorem exists_isMorse_and_manifoldMorseIndex_norm_sq_sub_comp_le
     (hi : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ i)
     (hinj : ∀ x, Injective (mvfderiv 𝓘(ℂ, E) i x)) :
@@ -220,11 +224,11 @@ section ProperImmersion
 
 variable [FiniteDimensional ℂ E] [ProperSpace F] [IsManifold 𝓘(ℂ, E) ∞ M]
 
-/-- **A proper low-index squared-distance Morse exhaustion along a proper holomorphic
-immersion.** If `i` is a smooth proper holomorphic immersion of a complex manifold of complex
-dimension `n` into a proper complex inner product space, then for some centre `a` the squared
-distance `x ↦ ‖i x - a‖²` is a proper Morse function, bounded below, all of whose critical points
-have Morse index at most `n`. -/
+/-- *A proper low-index squared-distance Morse exhaustion along a proper holomorphic immersion.* If
+{lean}`i` is a smooth proper holomorphic immersion of a complex manifold of complex dimension $`n`
+into a proper complex inner product space, then for some centre $`a` the squared distance
+$`x \mapsto \|i(x) - a\|^2` is a proper Morse function, bounded below, all of whose critical points
+have Morse index at most $`n`. -/
 theorem exists_isMorse_isProperMap_bddBelow_and_manifoldMorseIndex_norm_sq_sub_comp_le
     (hi : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ i)
     (hinj : ∀ x, Injective (mvfderiv 𝓘(ℂ, E) i x)) (hip : IsProperMap i) :

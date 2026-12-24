@@ -10,10 +10,12 @@ public import TauCeti.Algebra.Ring.Idempotent.Pair
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 
+set_option doc.verso true
+
 /-!
 # Smooth Kato intertwiners
 
-The intertwiner `TauCeti.intertwiner` of two nearby projections is polynomial in the varying
+The intertwiner {name}`TauCeti.intertwiner` of two nearby projections is polynomial in the varying
 projection. Its inverse is smooth on the open set of invertible intertwiners, by native smooth
 inversion in a Banach algebra. The ground field may differ from the operator field: in particular
 a real parameter may act on complex-linear operators. No idempotence is needed for these

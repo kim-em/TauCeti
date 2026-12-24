@@ -12,70 +12,77 @@ import TauCeti.Geometry.Euclidean.Inversion
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.ContMDiff.Sum
 import TauCeti.Order.Filter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected sum depends on its balls only near their centres
 
-The connected sum `TauCeti.ConnectedSum e₁ e₂` of `M` and `N` removes the centres of the balls
-`e₁ : E → M` and `e₂ : E → N` and glues `e₁ v` to `e₂ (inversion 0 1 v)` for `v ≠ 0`. This file
-shows that, up to homeomorphism and diffeomorphism, the result depends on each ball only through
-its germ at the centre, and only up to a homeomorphism or diffeomorphism of the summand.
+The connected sum {name}`TauCeti.ConnectedSum` of $`M` and $`N` along balls $`e_1 : E \to M` and
+$`e_2 : E \to N` removes the centres of the balls and glues $`e_1 v` to
+$`e_2(\operatorname{inversion}(0, 1, v))` for $`v \ne 0`. This file shows that, up to homeomorphism
+and diffeomorphism, the result depends on each ball only through its germ at the centre, and only up
+to a homeomorphism or diffeomorphism of the summand.
 
-* **Exchanging the summands.** `TauCeti.ConnectedSum.commHomeomorph` and
-  `TauCeti.ConnectedSum.commDiffeomorph` identify the connected sum of `M` and `N` with that of `N`
-  and `M`, by the identity on each punctured summand: the inversion is an involution, so the same
-  points are glued.
-* **Moving the first ball.** Let `φ : M ≃ₜ M'` agree with `e₁' ∘ e₁⁻¹` near `e₁ 0`, that is,
-  `φ ∘ e₁ = e₁'` on a ball of radius `ε` about `0`. Then
-  `TauCeti.ConnectedSum.congrLeftHomeomorph` identifies the connected sum along `e₁` and `e₂` with
-  the connected sum along `e₁'` and `e₂`. It is `φ` on the punctured first summand. On the second
-  summand it is the identity away from the image of the closed ball of radius `ε⁻¹` under `e₂`, and
-  on the punctured ball it sends `e₂ w`, glued to `e₁ (inversion 0 1 w)`, to
-  `φ (e₁ (inversion 0 1 w))`. The two descriptions agree far out along the ball, where
-  `‖w‖ > ε⁻¹`, for there `φ (e₁ (inversion 0 1 w)) = e₁' (inversion 0 1 w)` is glued to `e₂ w`.
-  When `φ` is a diffeomorphism and the balls are local diffeomorphisms, it is a diffeomorphism
-  (`TauCeti.ConnectedSum.congrLeftDiffeomorph`).
-* **Rotating both balls.** For a linear isometry `R` of `E`,
-  `TauCeti.ConnectedSum.compLinearIsometryEquivHomeomorph` and
-  `TauCeti.ConnectedSum.compLinearIsometryEquivDiffeomorph` identify the connected sum along `e₁`
-  and `e₂` with the connected sum along `e₁ ∘ R` and `e₂ ∘ R`, by the identity on each punctured
-  summand: `R` fixes the centre and commutes with the inversion, so the same points are glued. A
-  reflection of `E` thus exchanges the two orientation classes of pairs of balls without changing
-  the connected sum.
+* *Exchanging the summands.* {forward}`TauCeti.ConnectedSum.commHomeomorph` and
+  {forward}`TauCeti.ConnectedSum.commDiffeomorph` identify the connected sum of $`M` and $`N` with
+  that of $`N` and $`M`, by the identity on each punctured summand: the inversion is an involution,
+  so the same points are glued.
+* *Moving the first ball.* Let a homeomorphism $`\varphi` from $`M` to $`M'` agree with
+  $`e_1' \circ e_1^{-1}` near $`e_1 0`, that is, $`\varphi \circ e_1 = e_1'` on a ball of radius
+  $`\varepsilon` about $`0`. Then {forward}`TauCeti.ConnectedSum.congrLeftHomeomorph` identifies the
+  connected sum along $`e_1` and $`e_2` with the connected sum along $`e_1'` and $`e_2`. It is
+  $`\varphi` on the punctured first summand. On the second summand it is the identity away from the
+  image of the closed ball of radius $`\varepsilon^{-1}` under $`e_2`, and on the punctured ball it
+  sends $`e_2 w`, glued to $`e_1(\operatorname{inversion}(0, 1, w))`, to
+  $`\varphi(e_1(\operatorname{inversion}(0, 1, w)))`. The two descriptions agree far out along the
+  ball, where $`\|w\| > \varepsilon^{-1}`, for there
+  $`\varphi(e_1(\operatorname{inversion}(0, 1, w))) = e_1' (\operatorname{inversion}(0, 1, w))` is
+  glued to $`e_2 w`. When $`\varphi` is a diffeomorphism and the balls are local diffeomorphisms, it
+  is a diffeomorphism ({forward}`TauCeti.ConnectedSum.congrLeftDiffeomorph`).
+* *Rotating both balls.* For a linear isometry $`R` of $`E`,
+  {forward}`TauCeti.ConnectedSum.compLinearIsometryEquivHomeomorph` and
+  {forward}`TauCeti.ConnectedSum.compLinearIsometryEquivDiffeomorph` identify the connected sum
+  along $`e_1` and $`e_2` with the connected sum along $`e_1 \circ R` and $`e_2 \circ R`, by the
+  identity on each punctured summand: $`R` fixes the centre and commutes with the inversion, so the
+  same points are glued. A reflection of $`E` thus exchanges the two orientation classes of pairs of
+  balls without changing the connected sum.
 
-Combining the two, `TauCeti.ConnectedSum.nonempty_diffeomorph_of_eventuallyEq` shows that
-diffeomorphisms `φ : M ≃ₘ M'` and `ψ : N ≃ₘ N'` with `φ ∘ e₁ = e₁'` and `ψ ∘ e₂ = e₂'` near `0`
-give a diffeomorphism between the two connected sums. With the disc theorem in its ambient form,
-which carries two orientation-compatible balls of a connected manifold into one another near their
-centres by a diffeomorphism, this shows that the connected sum does not depend on its balls
-(`TauCeti.ConnectedSum.nonempty_diffeomorph_of_isOrientationPreservingAt`).
+Combining the two, {forward}`TauCeti.ConnectedSum.nonempty_diffeomorph_of_eventuallyEq` shows that
+diffeomorphisms $`\varphi : M \to M'` and $`\psi : N \to N'` with $`\varphi \circ e_1 = e_1'` and
+$`\psi \circ e_2 = e_2'` near $`0` give a diffeomorphism between the two connected sums. With the
+disc theorem in its ambient form, which carries two orientation-compatible balls of a connected
+manifold into one another near their centres by a diffeomorphism, this shows that the connected sum
+does not depend on its balls
+({name (scope := "TauCeti.Geometry.Manifold.ConnectedSum.Independence")}`TauCeti.ConnectedSum.nonempty_diffeomorph_of_isOrientationPreservingAt`).
 
-The homeomorphism `TauCeti.ConnectedSum.congrLeftHomeomorph` needs the image of a closed ball under
-`e₂` to be closed, so `E` is proper (finite-dimensional) and `N` is Hausdorff.
+The homeomorphism {forward}`TauCeti.ConnectedSum.congrLeftHomeomorph` needs the image of a closed
+ball under $`e_2` to be closed, so $`E` is proper (finite-dimensional) and $`N` is Hausdorff.
 
 ## Main definitions
 
-* `TauCeti.ConnectedSum.commHomeomorph`, `TauCeti.ConnectedSum.commDiffeomorph`: the connected sum
-  with its summands exchanged.
-* `TauCeti.ConnectedSum.congrLeftHomeomorph`, `TauCeti.ConnectedSum.congrLeftDiffeomorph`: the
-  connected sum along a first ball moved by a homeomorphism or diffeomorphism of the first summand,
-  up to its germ at the centre.
-* `TauCeti.ConnectedSum.compLinearIsometryEquivHomeomorph`,
-  `TauCeti.ConnectedSum.compLinearIsometryEquivDiffeomorph`: the connected sum along both balls
-  precomposed with a linear isometry of `E`.
+* {forward}`TauCeti.ConnectedSum.commHomeomorph`, {forward}`TauCeti.ConnectedSum.commDiffeomorph`:
+  the connected sum with its summands exchanged.
+* {forward}`TauCeti.ConnectedSum.congrLeftHomeomorph`,
+  {forward}`TauCeti.ConnectedSum.congrLeftDiffeomorph`: the connected sum along a first ball moved
+  by a homeomorphism or diffeomorphism of the first summand, up to its germ at the centre.
+* {forward}`TauCeti.ConnectedSum.compLinearIsometryEquivHomeomorph`,
+  {forward}`TauCeti.ConnectedSum.compLinearIsometryEquivDiffeomorph`: the connected sum along both
+  balls precomposed with a linear isometry of $`E`.
 
 ## Main results
 
-* `TauCeti.ConnectedSum.nonempty_homeomorph_of_eventuallyEq`,
-  `TauCeti.ConnectedSum.nonempty_diffeomorph_of_eventuallyEq`: connected sums along balls carried
-  into one another near their centres by homeomorphisms or diffeomorphisms of the summands are
-  homeomorphic or diffeomorphic.
+* {forward}`TauCeti.ConnectedSum.nonempty_homeomorph_of_eventuallyEq`,
+  {forward}`TauCeti.ConnectedSum.nonempty_diffeomorph_of_eventuallyEq`: connected sums along balls
+  carried into one another near their centres by homeomorphisms or diffeomorphisms of the summands
+  are homeomorphic or diffeomorphic.
 
 ## References
 
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1.
-* R. Palais, *Extending diffeomorphisms*, Proc. Amer. Math. Soc. 11 (1960), 274–277.
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, §6, Theorem 6.6.
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1.
+* R. Palais, _Extending diffeomorphisms_, Proc. Amer. Math. Soc. 11 (1960), 274–277.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, §6, Theorem 6.6.
 -/
 
 public section
@@ -97,10 +104,10 @@ section Comm
 
 variable (e₁ : E → M) (e₂ : E → N)
 
-/-- **Exchanging the summands of a connected sum.** The connected sum of `M` and `N` along `e₁`
-and `e₂` is homeomorphic to the connected sum of `N` and `M` along `e₂` and `e₁`, by the identity
-on each punctured summand: `e₁ v` is glued to `e₂ (inversion 0 1 v)` in both, as the inversion is
-an involution. -/
+/-- *Exchanging the summands of a connected sum.* The connected sum of {lean}`M` and {lean}`N` along
+{lean}`e₁` and {lean}`e₂` is homeomorphic to the connected sum of {lean}`N` and {lean}`M` along
+{lean}`e₂` and {lean}`e₁`, by the identity on each punctured summand: $`e_1 v` is glued to
+$`e_2(\operatorname{inversion}(0, 1, v))` in both, as the inversion is an involution. -/
 def commHomeomorph : ConnectedSum e₁ e₂ ≃ₜ ConnectedSum e₂ e₁ where
   toFun := lift (inr e₂ e₁) (inl e₂ e₁) fun _ _ _ _ ↦ (inl_inversion_eq_inr _ _).symm
   invFun := lift (inr e₁ e₂) (inl e₁ e₂) fun _ _ _ _ ↦ (inl_inversion_eq_inr _ _).symm
@@ -136,7 +143,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : �
   (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₁) (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₂)
 
 include h₁ h₂ d₁ d₂ in
-/-- The exchange of the summands is `C^n` for the charts of the connected sums. -/
+/-- The exchange of the summands is $`C^n` for the charts of the connected sums. -/
 private theorem contMDiff_commHomeomorph :
     letI := chartedSpace (H := H) h₁ h₂
     letI := chartedSpace (H := H) h₂ h₁
@@ -149,8 +156,8 @@ private theorem contMDiff_commHomeomorph :
     commHomeomorph_comp_mk]
   exact (isLocalDiffeomorph_mk h₂ h₁ d₂ d₁).contMDiff.comp ContMDiff.swap
 
-/-- **Exchanging the summands of a connected sum of manifolds.** For balls which are `C^n` local
-diffeomorphisms, the homeomorphism `TauCeti.ConnectedSum.commHomeomorph` is a `C^n`
+/-- *Exchanging the summands of a connected sum of manifolds.* For balls which are $`C^n` local
+diffeomorphisms, the homeomorphism {name}`TauCeti.ConnectedSum.commHomeomorph` is a $`C^n`
 diffeomorphism for the charts of the connected sums. -/
 def commDiffeomorph :
     letI := chartedSpace (H := H) h₁ h₂
@@ -169,8 +176,8 @@ theorem coe_commDiffeomorph :
     ⇑(commDiffeomorph h₁ h₂ d₁ d₂) = commHomeomorph e₁ e₂ :=
   (rfl)
 
-/-- The diffeomorphism `TauCeti.ConnectedSum.commDiffeomorph` is the homeomorphism
-`TauCeti.ConnectedSum.commHomeomorph`. -/
+/-- The diffeomorphism {name}`TauCeti.ConnectedSum.commDiffeomorph` is the homeomorphism
+{name}`TauCeti.ConnectedSum.commHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_commDiffeomorph :
     letI := chartedSpace (H := H) h₁ h₂
@@ -196,9 +203,9 @@ section CongrLeft
 variable {e₁ : E → M} {e₁' : E → M'} {e₂ : E → N} (φ : M ≃ₜ M') (hφ : φ ∘ e₁ =ᶠ[𝓝 0] e₁')
 
 open Classical in
-/-- The connected sum along `e₁'` and `e₂` receives the second punctured summand: a point `e₂ w`
-of the punctured ball, glued to `e₁ (inversion 0 1 w)`, goes to `φ (e₁ (inversion 0 1 w))`, and a
-point outside the ball goes to itself. -/
+/-- The connected sum along {lean}`e₁'` and {lean}`e₂` receives the second punctured summand: a
+point $`e_2 w` of the punctured ball, glued to $`e_1(\operatorname{inversion}(0, 1, w))`, goes to
+$`\varphi(e_1(\operatorname{inversion}(0, 1, w)))`, and a point outside the ball goes to itself. -/
 private def congrLeftInr (he₁ : Injective e₁) (y : puncture e₂) : ConnectedSum e₁' e₂ :=
   if h : (y : N) ∈ range e₂ then
     inl e₁' e₂ (punctureMap φ φ.injective hφ.eq_of_nhds ⟨e₁ (inversion 0 1 (invFun e₂ y)),
@@ -217,7 +224,7 @@ private theorem congrLeftInr_of_notMem (he₁ : Injective e₁) {y : puncture e�
     (hy : (y : N) ∉ range e₂) : congrLeftInr φ hφ he₁ y = inr e₁' e₂ y := by
   simp only [congrLeftInr, hy, ↓reduceDIte]
 
-/-- The map of connected sums induced by `φ`, before it is shown to be a homeomorphism. -/
+/-- The map of connected sums induced by {lean}`φ`, before it is shown to be a homeomorphism. -/
 private def congrLeftMap (he₁ : Injective e₁) (he₂ : Injective e₂) :
     ConnectedSum e₁ e₂ → ConnectedSum e₁' e₂ :=
   lift (inl e₁' e₂ ∘ punctureMap φ φ.injective hφ.eq_of_nhds) (congrLeftInr φ hφ he₁)
@@ -235,8 +242,10 @@ private theorem congrLeftMap_inr (he₁ : Injective e₁) (he₂ : Injective e�
     congrLeftMap φ hφ he₁ he₂ (inr e₁ e₂ y) = congrLeftInr φ hφ he₁ y :=
   lift_inr _ _ _ y
 
-/-- Far out along the ball `e₂`, the map `congrLeftMap` is the identity of the second summand:
-there `φ (e₁ (inversion 0 1 w)) = e₁' (inversion 0 1 w)`, which is glued to `e₂ w`. -/
+/-- Far out along the ball {lean}`e₂`, the map {name}`congrLeftMap` is the identity of the second
+summand: there
+$`\varphi(e_1(\operatorname{inversion}(0, 1, w))) = e_1' (\operatorname{inversion}(0, 1, w))`, which
+is glued to $`e_2 w`. -/
 private theorem exists_congrLeftInr_eq (he₁ : Injective e₁) (he₂ : Injective e₂) :
     ∃ r, ∀ y : puncture e₂, (y : N) ∉ e₂ '' Metric.closedBall 0 r →
       congrLeftInr φ hφ he₁ y = inr e₁' e₂ y := by
@@ -273,7 +282,7 @@ private theorem exists_eq_inl_or_exists_eq_inr (he₁ : Injective e₁) (r : ℝ
       (inl_inversion_eq_inr _ hy).trans (mk_inr e₁ e₂ _).symm⟩
   · exact .inr ⟨⟨y, hy⟩, hyr, (mk_inr e₁ e₂ _).symm⟩
 
-/-- The map `congrLeftMap` for `φ.symm` undoes the map for `φ`. -/
+/-- The map {name}`congrLeftMap` for {lean}`φ.symm` undoes the map for {lean}`φ`. -/
 private theorem congrLeftMap_symm_congrLeftMap (hφ' : φ.symm ∘ e₁' =ᶠ[𝓝 0] e₁)
     (he₁ : Injective e₁) (he₁' : Injective e₁') (he₂ : Injective e₂) (p : ConnectedSum e₁ e₂) :
     congrLeftMap φ.symm hφ' he₁' he₂ (congrLeftMap φ hφ he₁ he₂ p) = p := by
@@ -292,8 +301,8 @@ private theorem congrLeftMap_symm_congrLeftMap (hφ' : φ.symm ∘ e₁' =ᶠ[�
   · rw [congrLeftInr_of_notMem φ hφ he₁ h, congrLeftMap_inr]
     exact congrLeftInr_of_notMem φ.symm _ he₁' h
 
-/-- The map `congrLeftMap` is continuous: on the first summand it is `φ`, and far out along the
-ball `e₂` it is the identity of the second summand. -/
+/-- The map {name}`congrLeftMap` is continuous: on the first summand it is {lean}`φ`, and far out
+along the ball {lean}`e₂` it is the identity of the second summand. -/
 private theorem continuous_congrLeftMap [ProperSpace E] [T2Space N] (h₁ : IsOpenEmbedding e₁)
     (h₂ : IsOpenEmbedding e₂) :
     Continuous (congrLeftMap φ hφ h₁.injective h₂.injective) := by
@@ -314,14 +323,15 @@ private theorem continuous_congrLeftMap [ProperSpace E] [T2Space N] (h₁ : IsOp
     filter_upwards [(hK.isOpen_compl.preimage continuous_subtypeVal).mem_nhds hy] with y' hy'
     rw [comp_apply, congrLeftMap_inr, hr y' hy']
 
-/-- **Moving the first ball of a connected sum.** Let `φ : M ≃ₜ M'` carry the ball `e₁` to the
-ball `e₁'` near the centre: `φ ∘ e₁ = e₁'` near `0`. Then the connected sum of `M` and `N` along
-`e₁` and `e₂` is homeomorphic to the connected sum of `M'` and `N` along `e₁'` and `e₂`. The
-homeomorphism is `φ` on the punctured first summand
-(`TauCeti.ConnectedSum.congrLeftHomeomorph_inl`), sends a point `e₂ w` of the punctured second
-ball, glued to `e₁ (inversion 0 1 w)`, to `φ (e₁ (inversion 0 1 w))`
-(`TauCeti.ConnectedSum.congrLeftHomeomorph_inr_apply`), and is the identity on the rest of the
-second summand (`TauCeti.ConnectedSum.congrLeftHomeomorph_inr_of_notMem`). -/
+/-- *Moving the first ball of a connected sum.* Let {lean}`φ : M ≃ₜ M'` carry the ball {lean}`e₁` to
+the ball {lean}`e₁'` near the centre: $`\varphi \circ e_1 = e_1'` near $`0`. Then the connected sum
+of {lean}`M` and {lean}`N` along {lean}`e₁` and {lean}`e₂` is homeomorphic to the connected sum of
+{lean}`M'` and {lean}`N` along {lean}`e₁'` and {lean}`e₂`. The homeomorphism is {lean}`φ` on the
+punctured first summand ({forward}`TauCeti.ConnectedSum.congrLeftHomeomorph_inl`), sends a point
+$`e_2 w` of the punctured second ball, glued to $`e_1(\operatorname{inversion}(0, 1, w))`, to
+$`\varphi(e_1(\operatorname{inversion}(0, 1, w)))`
+({forward}`TauCeti.ConnectedSum.congrLeftHomeomorph_inr_apply`), and is the identity on the rest of
+the second summand ({forward}`TauCeti.ConnectedSum.congrLeftHomeomorph_inr_of_notMem`). -/
 def congrLeftHomeomorph [ProperSpace E] [T2Space N] (h₁ : IsOpenEmbedding e₁)
     (h₁' : IsOpenEmbedding e₁') (h₂ : IsOpenEmbedding e₂) :
     ConnectedSum e₁ e₂ ≃ₜ ConnectedSum e₁' e₂ where
@@ -360,7 +370,8 @@ theorem congrLeftHomeomorph_inr_of_notMem {y : puncture e₂} (hy : (y : N) ∉ 
   (congrLeftMap_inr φ hφ h₁.injective h₂.injective y).trans
     (congrLeftInr_of_notMem φ hφ h₁.injective hy)
 
-/-- The inverse of `TauCeti.ConnectedSum.congrLeftHomeomorph` is the homeomorphism for `φ.symm`. -/
+/-- The inverse of {name}`TauCeti.ConnectedSum.congrLeftHomeomorph` is the homeomorphism for
+{lean}`φ.symm`. -/
 theorem congrLeftHomeomorph_symm (hφ' : φ.symm ∘ e₁' =ᶠ[𝓝 0] e₁) :
     (congrLeftHomeomorph φ hφ h₁ h₁' h₂).symm = congrLeftHomeomorph φ.symm hφ' h₁' h₁ h₂ :=
   (rfl)
@@ -374,10 +385,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : �
   (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₂)
 
 include d₁ d₁' d₂ in
-/-- The map `congrLeftMap` is `C^n` when `φ` is: read on the disjoint union of the punctured
-summands, it is `φ` on the first summand, and far out along the ball `e₂` it is the inclusion of
-the second summand; every point of the connected sum is the image of a point of one of these two
-kinds. -/
+/-- The map {name}`congrLeftMap` is $`C^n` when {lean}`φ` is: read on the disjoint union of the
+punctured summands, it is {lean}`φ` on the first summand, and far out along the ball {lean}`e₂` it
+is the inclusion of the second summand; every point of the connected sum is the image of a point of
+one of these two kinds. -/
 private theorem contMDiff_congrLeftMap (hφs : ContMDiff I I n φ) :
     letI := chartedSpace (H := H) h₁ h₂
     letI := chartedSpace (H := H) h₁' h₂
@@ -407,10 +418,10 @@ private theorem contMDiff_congrLeftMap (hφs : ContMDiff I I n φ) :
     filter_upwards [(hK.isOpen_compl.preimage continuous_subtypeVal).mem_nhds hy] with y' hy'
     rw [hr y' hy', comp_apply, mk_inr]
 
-/-- **Moving the first ball of a connected sum of manifolds.** If `φ : M ≃ₘ M'` is a `C^n`
-diffeomorphism with `φ ∘ e₁ = e₁'` near `0`, and the balls are `C^n` local diffeomorphisms, the
-homeomorphism `TauCeti.ConnectedSum.congrLeftHomeomorph` is a `C^n` diffeomorphism for the charts
-of the connected sums. -/
+/-- *Moving the first ball of a connected sum of manifolds.* If $`\varphi : M \to M'` is a $`C^n`
+diffeomorphism with $`\varphi \circ e_1 = e_1'` near $`0`, and the balls are $`C^n` local
+diffeomorphisms, the homeomorphism {name}`TauCeti.ConnectedSum.congrLeftHomeomorph` is a $`C^n`
+diffeomorphism for the charts of the connected sums. -/
 def congrLeftDiffeomorph (φ : M ≃ₘ^n⟮I, I⟯ M') (hφ : φ ∘ e₁ =ᶠ[𝓝 0] e₁') :
     letI := chartedSpace (H := H) h₁ h₂
     letI := chartedSpace (H := H) h₁' h₂
@@ -423,8 +434,8 @@ def congrLeftDiffeomorph (φ : M ≃ₘ^n⟮I, I⟯ M') (hφ : φ ∘ e₁ =ᶠ[
     contMDiff_invFun :=
       contMDiff_congrLeftMap φ.toHomeomorph.symm _ h₁' h₁ h₂ d₁' d₁ d₂ φ.symm.contMDiff }
 
-/-- The diffeomorphism `TauCeti.ConnectedSum.congrLeftDiffeomorph` is the homeomorphism
-`TauCeti.ConnectedSum.congrLeftHomeomorph`. -/
+/-- The diffeomorphism {name}`TauCeti.ConnectedSum.congrLeftDiffeomorph` is the homeomorphism
+{name}`TauCeti.ConnectedSum.congrLeftHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_congrLeftDiffeomorph (φ : M ≃ₘ^n⟮I, I⟯ M') (hφ : φ ∘ e₁ =ᶠ[𝓝 0] e₁') :
     letI := chartedSpace (H := H) h₁ h₂
@@ -447,10 +458,10 @@ end CongrLeft
 
 /-! ### Moving both balls -/
 
-/-- **Connected sums along balls that agree near their centres are homeomorphic.** If
-homeomorphisms `φ : M ≃ₜ M'` and `ψ : N ≃ₜ N'` satisfy `φ ∘ e₁ = e₁'` and `ψ ∘ e₂ = e₂'` near `0`,
-the connected sum along `e₁` and `e₂` is homeomorphic to the connected sum along `e₁'` and
-`e₂'`. -/
+/-- *Connected sums along balls that agree near their centres are homeomorphic.* If homeomorphisms
+{lean}`φ : M ≃ₜ M'` and {lean}`ψ : N ≃ₜ N'` satisfy $`\varphi \circ e_1 = e_1'` and
+$`\psi \circ e_2 = e_2'` near $`0`, the connected sum along {lean}`e₁` and {lean}`e₂` is
+homeomorphic to the connected sum along {lean}`e₁'` and {lean}`e₂'`. -/
 theorem nonempty_homeomorph_of_eventuallyEq [ProperSpace E] [T2Space N] [T2Space M']
     {e₁ : E → M} {e₂ : E → N} {e₁' : E → M'} {e₂' : E → N'} (φ : M ≃ₜ M') (ψ : N ≃ₜ N')
     (hφ : φ ∘ e₁ =ᶠ[𝓝 0] e₁') (hψ : ψ ∘ e₂ =ᶠ[𝓝 0] e₂') (h₁ : IsOpenEmbedding e₁)
@@ -459,10 +470,11 @@ theorem nonempty_homeomorph_of_eventuallyEq [ProperSpace E] [T2Space N] [T2Space
   ⟨(congrLeftHomeomorph φ hφ h₁ h₁' h₂).trans <| (commHomeomorph e₁' e₂).trans <|
     (congrLeftHomeomorph ψ hψ h₂ h₂' h₁').trans (commHomeomorph e₂' e₁')⟩
 
-/-- **Connected sums along balls that agree near their centres are diffeomorphic.** If
-`C^n` diffeomorphisms `φ : M ≃ₘ M'` and `ψ : N ≃ₘ N'` satisfy `φ ∘ e₁ = e₁'` and `ψ ∘ e₂ = e₂'`
-near `0`, and the balls are open embeddings and `C^n` local diffeomorphisms, the connected sum
-along `e₁` and `e₂` is `C^n` diffeomorphic to the connected sum along `e₁'` and `e₂'`. -/
+/-- *Connected sums along balls that agree near their centres are diffeomorphic.* If $`C^n`
+diffeomorphisms $`\varphi : M \to M'` and $`\psi : N \to N'` satisfy $`\varphi \circ e_1 = e_1'` and
+$`\psi \circ e_2 = e_2'` near $`0`, and the balls are open embeddings and $`C^n` local
+diffeomorphisms, the connected sum along {lean}`e₁` and {lean}`e₂` is $`C^n` diffeomorphic to the
+connected sum along {lean}`e₁'` and {lean}`e₂'`. -/
 theorem nonempty_diffeomorph_of_eventuallyEq [ProperSpace E] [T2Space N] [T2Space M']
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞}
     [ChartedSpace H M] [ChartedSpace H N] [ChartedSpace H M'] [ChartedSpace H N']
@@ -491,8 +503,8 @@ section LinearIsometry
 
 variable (R : E ≃ₗᵢ[ℝ] E)
 
-/-- Precomposing a ball with a linear isometry of `E` keeps its centre, so it keeps the punctured
-summand. -/
+/-- Precomposing a ball with a linear isometry of {lean}`E` keeps its centre, so it keeps the
+punctured summand. -/
 @[simp]
 theorem puncture_comp_linearIsometryEquiv (e : E → M) : puncture (e ∘ R) = puncture e := by
   ext x
@@ -511,10 +523,10 @@ private theorem inl_eq_inr_of_eq {x : puncture e₁} {y : puncture e₂} (v : E)
 
 variable (e₁ e₂)
 
-/-- **Rotating both balls of a connected sum.** For a linear isometry `R` of `E`, the connected sum
-along `e₁ ∘ R` and `e₂ ∘ R` is homeomorphic to the connected sum along `e₁` and `e₂`, by the
-identity on each punctured summand: `R` commutes with the inversion in the unit sphere, so the same
-points are glued. -/
+/-- *Rotating both balls of a connected sum.* For a linear isometry {lean}`R` of {lean}`E`, the
+connected sum along $`e_1 \circ R` and $`e_2 \circ R` is homeomorphic to the connected sum along
+{lean}`e₁` and {lean}`e₂`, by the identity on each punctured summand: {lean}`R` commutes with the
+inversion in the unit sphere, so the same points are glued. -/
 def compLinearIsometryEquivHomeomorph :
     ConnectedSum e₁ e₂ ≃ₜ ConnectedSum (e₁ ∘ R) (e₂ ∘ R) where
   toFun := lift
@@ -584,7 +596,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : �
 
 include h₁ h₂ d₁ d₂ in
 /-- Read on the punctured summands, both directions of the rotation of the balls are inclusions
-of open subsets, so they are `C^n` for the charts of the connected sums. -/
+of open subsets, so they are $`C^n` for the charts of the connected sums. -/
 private theorem contMDiff_compLinearIsometryEquivHomeomorph :
     letI := chartedSpace (H := H) h₁ h₂
     letI := chartedSpace (H := H) (h₁.comp_linearIsometryEquiv R)
@@ -609,9 +621,9 @@ private theorem contMDiff_compLinearIsometryEquivHomeomorph :
       compLinearIsometryEquivHomeomorph_symm_comp_mk]
     exact hmk.contMDiff.comp ((contMDiff_inclusion _).sumMap (contMDiff_inclusion _))
 
-/-- **Rotating both balls of a connected sum of manifolds.** For balls which are `C^n` local
-diffeomorphisms, the homeomorphism `TauCeti.ConnectedSum.compLinearIsometryEquivHomeomorph` is a
-`C^n` diffeomorphism for the charts of the connected sums. -/
+/-- *Rotating both balls of a connected sum of manifolds.* For balls which are $`C^n` local
+diffeomorphisms, the homeomorphism {name}`TauCeti.ConnectedSum.compLinearIsometryEquivHomeomorph` is
+a $`C^n` diffeomorphism for the charts of the connected sums. -/
 def compLinearIsometryEquivDiffeomorph :
     letI := chartedSpace (H := H) h₁ h₂
     letI := chartedSpace (H := H) (h₁.comp_linearIsometryEquiv R)

@@ -10,48 +10,51 @@ public import TauCeti.Geometry.Manifold.Boundary.InducedOrientation
 public import TauCeti.Geometry.Manifold.Boundary.OneDimensional
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Stokes
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ZeroDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed boundary count of a compact oriented one-manifold
 
-Let `M` be a compact Hausdorff smooth manifold modelled on the half-line `EuclideanHalfSpace 1`,
-with an orientation `o`. Its boundary is finite
-(`TauCeti.ModelWithCorners.finite_boundary_euclideanHalfSpace_one`) and carries the induced
-outward-first orientation `TauCeti.boundaryOrientation o`. On a zero-dimensional manifold an
-orientation is a sign `±1` at each point: the sign `Orientation.signBasis` of the orientation of
-the zero tangent space relative to its unique basis, indexed by `Fin 0`. At a boundary point `x`
-the sign is `1` exactly when an outward tangent vector at `x` is positively oriented for `o`, and
-`-1` exactly when it is negatively oriented
-(`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_one_iff`,
-`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_neg_one_iff`).
+Let $`M` be a compact Hausdorff smooth manifold modelled on the half-line
+{lean}`EuclideanHalfSpace 1`, with an orientation $`o`. Its boundary is finite
+({name}`TauCeti.ModelWithCorners.finite_boundary_euclideanHalfSpace_one`) and carries the induced
+outward-first orientation {name}`TauCeti.boundaryOrientation` of $`o`. On a zero-dimensional
+manifold an orientation is a sign $`\pm1` at each point: the sign {name}`Orientation.signBasis` of
+the orientation of the zero tangent space relative to its unique basis, indexed by {lean}`Fin 0`. At
+a boundary point $`x` the sign is $`1` exactly when an outward tangent vector at $`x` is positively
+oriented for $`o`, and $`-1` exactly when it is negatively oriented
+({name}`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_one_iff`,
+{name}`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_neg_one_iff`).
 
-The statements take the basis of each zero tangent space as an argument `e`; any choice, such as
-`(EuclideanSpace.basisFun (Fin 0) ℝ).toBasis`, is the unique one.
+The statements take the basis of each zero tangent space as an argument $`e`; any choice, such as
+{lean}`(EuclideanSpace.basisFun (Fin 0) ℝ).toBasis`, is the unique one.
 
-This file proves that these signs add up to zero. Equivalently, `M` has as many boundary points at
+This file proves that these signs add up to zero. Equivalently, $`M` has as many boundary points at
 which the orientation points outward as boundary points at which it points inward. This is the
 oriented refinement of the parity statement
-`TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`. It is the input to the
+{name}`TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`. It is the input to the
 classical proof that the integral Morse differential squares to zero: an oriented compactified
 space of index-two trajectories is a compact oriented one-manifold whose boundary points are the
 broken trajectories, so the signed counts of broken trajectories cancel.
 
-The proof is Stokes' theorem `TauCeti.integralTopForm_mextDeriv` for the constant function `1`.
-Its exterior derivative vanishes, so the integral of the boundary restriction vanishes, and on the
-finite zero-dimensional boundary that integral is the sum of the orientation signs
-(`TauCeti.integralTopForm_ofFunction_finite_zeroDim`). The equality of the two counts follows by
-`Int.finsum_units_eq_ncard_sub_ncard`.
+The proof is Stokes' theorem {name}`TauCeti.integralTopForm_mextDeriv` for the constant function
+$`1`. Its exterior derivative vanishes, so the integral of the boundary restriction vanishes, and on
+the finite zero-dimensional boundary that integral is the sum of the orientation signs
+({name}`TauCeti.integralTopForm_ofFunction_finite_zeroDim`). The equality of the two counts follows
+by {name}`Int.finsum_units_eq_ncard_sub_ncard`.
 
 ## Main results
 
-* `TauCeti.finsum_signBasis_orientationAt_boundaryOrientation_eq_zero`: the boundary signs of a
-  compact oriented one-manifold add up to zero.
-* `TauCeti.ncard_setOf_signBasis_eq_one_eq_ncard_setOf_signBasis_eq_neg_one`: a compact oriented
-  one-manifold has as many boundary points of sign `1` as of sign `-1`.
+* {forward}`TauCeti.finsum_signBasis_orientationAt_boundaryOrientation_eq_zero`: the boundary signs
+  of a compact oriented one-manifold add up to zero.
+* {forward}`TauCeti.ncard_setOf_signBasis_eq_one_eq_ncard_setOf_signBasis_eq_neg_one`: a compact
+  oriented one-manifold has as many boundary points of sign $`1` as of sign $`-1`.
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5, where the vanishing of the signed boundary count of a compact oriented one-manifold proves
   the homotopy invariance of the degree.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
@@ -76,8 +79,8 @@ local instance : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 0)) 1 ((𝓡∂ (0
 
 variable [T2Space M] [CompactSpace M]
 
-/-- **The signed boundary count of a compact oriented one-manifold vanishes.** The boundary signs
-of the induced outward-first orientation, read against any bases `e x` of the zero-dimensional
+/-- *The signed boundary count of a compact oriented one-manifold vanishes.* The boundary signs
+of the induced outward-first orientation, read against any bases $`e(x)` of the zero-dimensional
 tangent spaces, add up to zero. -/
 theorem finsum_signBasis_orientationAt_boundaryOrientation_eq_zero
     (o : Manifold.Orientation (𝓡∂ (0 + 1)) M (Fin 1))
@@ -113,9 +116,9 @@ theorem finsum_signBasis_orientationAt_boundaryOrientation_eq_zero
       ((boundaryOrientation o).orientationAt x)
       (EuclideanSpace.basisFun (Fin 0) ℝ).toBasis : ℤ) : ℝ) = 0)
 
-/-- A compact oriented one-manifold has as many boundary points of sign `1` as of sign `-1`: by
-`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_one_iff`, as many boundary points at which
-the orientation points outward as boundary points at which it points inward. -/
+/-- A compact oriented one-manifold has as many boundary points of sign $`1` as of sign $`-1`: by
+{name}`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_one_iff`, as many boundary points at
+which the orientation points outward as boundary points at which it points inward. -/
 theorem ncard_setOf_signBasis_eq_one_eq_ncard_setOf_signBasis_eq_neg_one
     (o : Manifold.Orientation (𝓡∂ (0 + 1)) M (Fin 1))
     (e : ∀ x : (𝓡∂ (0 + 1)).boundary M,

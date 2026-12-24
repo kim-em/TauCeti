@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
 public import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 import Mathlib.Algebra.Category.Ring.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic sections with prescribed vanishing
@@ -18,19 +21,22 @@ holomorphic germs vanishing there. The holomorphic sections whose germs belong t
 form an ideal on every open set and a sheaf of complex vector spaces. On a complex curve this is
 the ideal-sheaf construction of the negative of the corresponding effective divisor.
 
-`vanishingIdeal` gives the section ideals, and `vanishingSheaf` assembles their restrictions
-and gluings. The construction is intrinsic: it uses stalk evaluation rather than chosen
-coordinates. At a divisor consisting of one point with multiplicity one, the section ideal
-is exactly the kernel of evaluation at that point. Increasing the divisor shrinks the ideals,
-and away from its support every holomorphic section is allowed.
-These sheaves supply the negative-divisor terms in exact sequences of divisor sheaves.
+{forward (full := TauCeti.holomorphicStructureSheaf.vanishingIdeal)}`vanishingIdeal` gives the
+section ideals, and
+{forward (full := TauCeti.holomorphicStructureSheaf.vanishingSheaf)}`vanishingSheaf` assembles their
+restrictions and gluings. The construction is intrinsic: it uses stalk evaluation rather than chosen
+coordinates. At a divisor consisting of one point with multiplicity one, the section ideal is
+exactly the kernel of evaluation at that point. Increasing the divisor shrinks the ideals, and away
+from its support every holomorphic section is allowed. These sheaves supply the negative-divisor
+terms in exact sequences of divisor sheaves.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§6 and 16.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§6 and 16.
 * The stalkwise construction follows Mathlib's
-  `TopCat.Presheaf.submonoidPresheafOfStalk`, by Kim Morrison and Andrew Yang, replacing
-  submonoids by powers of the kernels of holomorphic stalk evaluation.
+  {name (scope := "Mathlib.Topology.Sheaves.CommRingCat")}`TopCat.Presheaf.submonoidPresheafOfStalk`,
+  by Kim Morrison and Andrew Yang, replacing submonoids by powers of the kernels of holomorphic
+  stalk evaluation.
 -/
 
 public noncomputable section
@@ -45,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (X : Type) [TopologicalSpace X] [ChartedSpace H X]
 
 /-- The ideal of holomorphic sections vanishing to finitely supported multiplicities.
-At `x`, the germ must lie in the `D x`-th power of the stalk evaluation kernel. -/
+At $`x`, the germ must lie in the $`D(x)`-th power of the stalk evaluation kernel. -/
 def vanishingIdeal (D : X →₀ ℕ) (U : Opens X) :
     Ideal ((holomorphicStructureSheaf I X).obj.obj (op U)) :=
   ⨅ x : U, Ideal.comap ((holomorphicStructureSheaf I X).presheaf.germ U x x.property).hom

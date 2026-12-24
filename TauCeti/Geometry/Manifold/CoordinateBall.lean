@@ -12,41 +12,47 @@ public import Mathlib.Topology.Sets.OpenCover
 public import TauCeti.Topology.OpenPartialHomeomorph.ChartOpens
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate balls in charted spaces
 
-Around any point `x` of an open set `U` in a space `X` charted on a real seminormed space `E`,
-reparametrizing a coordinate ball inside `U` by `OpenPartialHomeomorph.univBall` gives an open
-embedding `E → U` sending `0` to `x`.
+Around any point $`x` of an open set $`U` in a space $`X` charted on a real seminormed space $`E`,
+reparametrizing a coordinate ball inside $`U` by {name}`OpenPartialHomeomorph.univBall` gives an
+open embedding $`E \to U` sending $`0` to $`x`.
 
-Let `X` be a Hausdorff space charted on a real normed space `E`. Finitely many points of `X` have
-pairwise disjoint coordinate balls about them: for a finite `S ⊆ X` and `r > 0`, there is an open
-embedding of `S × ball 0 r` into `X` sending `(s, 0)` to `s`. The proof builds each slice as the
-inverse of the chart at `s` precomposed with an affine rescaling, and sends distinct slices into
-the disjoint open sets given by `Set.Finite.t2_separation`.
+Let $`X` be a Hausdorff space charted on a real normed space $`E`. Finitely many points of $`X` have
+pairwise disjoint coordinate balls about them: for a finite $`S \subseteq X` and $`r > 0`, there is
+an open embedding of $`S \times \operatorname{ball}(0, r)` into $`X` sending $`(s, 0)` to $`s`. The
+proof builds each slice as the inverse of the chart at $`s` precomposed with an affine rescaling,
+and sends distinct slices into the disjoint open sets given by {name}`Set.Finite.t2_separation`.
 
 A compact space charted on a pseudometric space is covered by finitely many coordinate balls
-`(e i).preimageBall (c i) (r i)` of atlas charts, with `closedBall (c i) (K * r i)` in the chart
-target for a prescribed factor `K` and its image under `(e i).symm` inside a member of any given
-open cover; for `1 ≤ K` the coordinate balls therefore refine that cover. When `X` is
-Hausdorff and the model space is proper, `OpenPartialHomeomorph.isCompact_closure_preimageBall`
-and `OpenPartialHomeomorph.closure_preimageBall_subset` show that for radii `ρ < σ ≤ K * r i` the
-coordinate ball of radius `ρ` has compact closure inside that of radius `σ`. For `K = 3`, the radii
-`r i`, `2 * r i` and `3 * r i` give three nested finite covers, each closure compact in the next;
-such nested covers carry compact restriction maps between Čech cochain spaces. For a fibre bundle
-over `X`, the coordinate balls of radius at most `K * r i` can be taken inside the base set of a
-single trivialization, so that the bundle is trivial over each of the nested covers.
+$`\operatorname{preimageBall}(e(i), c(i), r(i))` of atlas charts, with
+$`\operatorname{closedBall}(c(i), K \cdot r(i))` in the chart target for a prescribed factor $`K`
+and its image under {name}`OpenPartialHomeomorph.symm` of $`e(i)` inside a member of any given open
+cover; for $`1 \le K` the coordinate balls therefore refine that cover. When $`X` is Hausdorff and
+the model space is proper, {name}`OpenPartialHomeomorph.isCompact_closure_preimageBall` and
+{name}`OpenPartialHomeomorph.closure_preimageBall_subset` show that for radii
+$`\rho < \sigma \le K \cdot r(i)` the coordinate ball of radius $`\rho` has compact closure inside
+that of radius $`\sigma`. For $`K = 3`, the radii $`r(i)`, $`2 \cdot r(i)` and $`3 \cdot r(i)` give
+three nested finite covers, each closure compact in the next; such nested covers carry compact
+restriction maps between Čech cochain spaces. For a fibre bundle over $`X`, the coordinate balls of
+radius at most $`K \cdot r(i)` can be taken inside the base set of a single trivialization, so that
+the bundle is trivial over each of the nested covers.
 
 ## Main results
 
-* `IsOpen.exists_isOpenEmbedding_apply_zero_eq`: an open embedding `E → U` sending `0` to a given
-  point of an open set `U`.
-* `Set.Finite.exists_isOpenEmbedding_prod_ball`: the open embedding of `S × ball 0 r`.
-* `TauCeti.exists_finite_preimageBall_cover`: the finite cover by coordinate balls.
-* `TauCeti.exists_finite_preimageBall_cover_baseSet`: for a fibre bundle over `X`, the finite
-  cover by coordinate balls whose concentric balls of radius at most `K * r i` lie in the base set
-  of a trivialization.
+* {forward}`IsOpen.exists_isOpenEmbedding_apply_zero_eq`: an open embedding $`E \to U` sending $`0`
+  to a given point of an open set $`U`.
+* {forward}`Set.Finite.exists_isOpenEmbedding_prod_ball`: the open embedding of
+  $`S \times \operatorname{ball}(0, r)`.
+* {forward}`TauCeti.exists_finite_preimageBall_cover`: the finite cover by coordinate balls.
+* {forward}`TauCeti.exists_finite_preimageBall_cover_baseSet`: for a fibre bundle over $`X`, the
+  finite cover by coordinate balls whose concentric balls of radius at most $`K \cdot r(i)` lie in
+  the base set of a trivialization.
 -/
 
 public section
@@ -55,9 +61,9 @@ open Metric Set Topology
 
 namespace IsOpen
 
-/-- **Coordinate-ball open embedding into an open set.** Around any point `x` of an open set `U` in
-a space `X` charted on a real seminormed space `E`, there is an open embedding `κ : E → U` sending
-`0` to `x`. -/
+/-- *Coordinate-ball open embedding into an open set.* Around any point {lean}`x` of an open set
+{lean}`U` in a space {lean}`X` charted on a real seminormed space {lean}`E`, there is an open
+embedding $`\kappa : E \to U` sending $`0` to {lean}`x`. -/
 theorem exists_isOpenEmbedding_apply_zero_eq {E X : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace X] [ChartedSpace E X] {U : Set X} (hU : IsOpen U)
     {x : X} (hx : x ∈ U) :
@@ -86,8 +92,8 @@ namespace Set.Finite
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace X] [T2Space X] [ChartedSpace E X] {S : Set X}
 
-/-- **Disjoint coordinate balls about finitely many points.** For a finite set `S` and `r > 0`,
-there is an open embedding of `S × ball 0 r` into `X` sending `(s, 0)` to `s`. -/
+/-- *Disjoint coordinate balls about finitely many points.* For a finite set {lean}`S` and $`r > 0`,
+there is an open embedding of {lean}`S × ball 0 r` into {lean}`X` sending $`(s, 0)` to $`s`. -/
 theorem exists_isOpenEmbedding_prod_ball (hS : S.Finite) {r : ℝ} (hr : 0 < r) :
     ∃ F : S × ball (0 : E) r → X, IsOpenEmbedding F ∧
       ∀ s, F (s, ⟨0, mem_ball_self hr⟩) = s := by
@@ -141,10 +147,11 @@ universe u
 
 variable {H : Type*} {X : Type u} [PseudoMetricSpace H] [TopologicalSpace X] [ChartedSpace H X]
 
-/-- **Finite covers by coordinate balls.** A compact charted space is covered by finitely many
-coordinate balls `(e i).preimageBall (c i) (r i)` of atlas charts with
-`closedBall (c i) (K * r i) ⊆ (e i).target`, each with `(e i).symm '' closedBall (c i) (K * r i)`
-inside a member of the given open cover `V`. -/
+/-- *Finite covers by coordinate balls.* A compact charted space is covered by finitely many
+coordinate balls $`\operatorname{preimageBall}(e(i), c(i), r(i))` of atlas charts with
+$`\operatorname{closedBall}(c(i), K \cdot r(i))` contained in the target of $`e(i)`, each with the
+image of $`\operatorname{closedBall}(c(i), K \cdot r(i))` under {name}`OpenPartialHomeomorph.symm`
+of $`e(i)` inside a member of the given open cover {lean}`V`. -/
 theorem exists_finite_preimageBall_cover [CompactSpace X] (K : ℝ) {κ : Type*} {V : κ → Opens X}
     (hV : IsOpenCover V) :
     ∃ (ι : Type u) (_ : Finite ι) (e : ι → OpenPartialHomeomorph X H) (c : ι → H) (r : ι → ℝ),
@@ -177,10 +184,12 @@ theorem exists_finite_preimageBall_cover [CompactSpace X] (K : ℝ) {κ : Type*}
     fun i ↦ (hKr i.val).trans fun z hz ↦ (hεV i.val hz).1,
     fun i ↦ ⟨k i.val, by rintro _ ⟨z, hz, rfl⟩; exact (hεV i.val (hKr i.val hz)).2⟩, hs.iSup_eq_top⟩
 
-/-- **Finite covers by coordinate balls inside trivializations.** A compact charted space carrying
-a fibre bundle is covered by finitely many coordinate balls `(e i).preimageBall (c i) (r i)` of
-atlas charts with `closedBall (c i) (K * r i) ⊆ (e i).target`, whose concentric coordinate balls of
-radius `a * r i`, for `a ≤ K`, lie in the base set of the trivialization at a point `k i`. -/
+/-- *Finite covers by coordinate balls inside trivializations.* A compact charted space carrying a
+fibre bundle is covered by finitely many coordinate balls
+$`\operatorname{preimageBall}(e(i), c(i), r(i))` of atlas charts with
+$`\operatorname{closedBall}(c(i), K \cdot r(i))` contained in the target of $`e(i)`, whose
+concentric coordinate balls of radius $`a \cdot r(i)`, for $`a \le K`, lie in the base set of the
+trivialization at a point $`k(i)`. -/
 theorem exists_finite_preimageBall_cover_baseSet [CompactSpace X] (K : ℝ)
     {F : Type*} [TopologicalSpace F] {V : X → Type*} [TopologicalSpace (Bundle.TotalSpace F V)]
     [∀ x, TopologicalSpace (V x)] [FiberBundle F V] :

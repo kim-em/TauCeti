@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
 import TauCeti.Geometry.Manifold.SmoothIsotopy.Orientation
 import TauCeti.Geometry.Sphere.Connected
 
+set_option doc.verso true
+
 /-!
 # Removing sphere factors from smooth connected sums
 
@@ -24,8 +26,8 @@ give the result for a unit sphere in any real inner-product space of the specifi
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 4, §6, Theorem 6.6.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 15.4(2).
+* M. W. Hirsch, _Differential Topology_, Chapter 4, §6, Theorem 6.6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 15.4(2).
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

@@ -9,37 +9,43 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LocalRing
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 public import Mathlib.Geometry.RingedSpace.OpenImmersion
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic locally ringed space of a complex manifold
 
 A charted space on a complex model with corners, equipped with its sheaf of holomorphic
-functions `TauCeti.holomorphicStructureSheaf`, is a sheafed space of commutative rings
-(`TauCeti.holomorphicStructureSheaf.sheafedSpace`). Its stalks are local rings
-(`TauCeti.holomorphicStructureSheaf.instIsLocalRingStalk`), so it is a locally ringed space
-(`TauCeti.holomorphicStructureSheaf.locallyRingedSpace`).
+functions {name}`TauCeti.holomorphicStructureSheaf`, is a sheafed space of commutative rings
+({forward}`TauCeti.holomorphicStructureSheaf.sheafedSpace`). Its stalks are local rings
+({name}`TauCeti.holomorphicStructureSheaf.instIsLocalRingStalk`), so it is a locally ringed space
+({forward}`TauCeti.holomorphicStructureSheaf.locallyRingedSpace`).
 
-For a boundaryless finite-dimensional model, `TauCeti.holomorphicStructureSheaf.smoothSheafIso`
-identifies this sheaf with the structure sheaf of Mathlib's `ChartedSpace.locallyRingedSpace`.
+For a boundaryless finite-dimensional model,
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.SmoothComparison")}`TauCeti.holomorphicStructureSheaf.smoothSheafIso`
+identifies this sheaf with the structure sheaf of Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace")}`ChartedSpace.locallyRingedSpace`.
 The present definitions need no such hypothesis on the model. They are the ringed spaces of
 normalizations of nodal curves, whose glued structure sheaves are subsheaves of direct images of
 holomorphic structure sheaves.
 
-A complex analytic map `f : X → Y` gives the morphism
-`TauCeti.holomorphicStructureSheaf.locallyRingedSpaceHom` of these locally ringed spaces, which is
-`f` on points and precomposition with `f` on sections; its stalk maps are the pullbacks of germs
-`TauCeti.holomorphicStructureSheaf.stalkPrecomp`, which preserve values and are therefore local.
-It is functorial (`TauCeti.holomorphicStructureSheaf.locallyRingedSpaceHom_id`,
-`TauCeti.holomorphicStructureSheaf.locallyRingedSpaceHom_comp`), and it pulls constant functions
-back to constant functions
-(`TauCeti.holomorphicStructureSheaf.locallyRingedSpaceHom_c_app_top_algebraMap`). An analytic open
-embedding with analytic local inverses gives an open immersion
-(`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom`), because the local
-inverses invert its pullbacks of germs
-(`TauCeti.holomorphicStructureSheaf.stalkPullback_bijective`). In particular, inclusions of open
-subsets give open immersions
-(`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom_inclusion`,
-`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom_subtypeVal`).
+A complex analytic map $`f : X \to Y` gives the morphism
+{forward}`TauCeti.holomorphicStructureSheaf.locallyRingedSpaceHom` of these locally ringed spaces,
+which is $`f` on points and precomposition with $`f` on sections; its stalk maps are the pullbacks
+of germs {name}`TauCeti.holomorphicStructureSheaf.stalkPrecomp`, which preserve values and are
+therefore local. It is functorial
+({forward}`TauCeti.holomorphicStructureSheaf.locallyRingedSpaceHom_id`,
+{forward}`TauCeti.holomorphicStructureSheaf.locallyRingedSpaceHom_comp`), and it pulls constant
+functions back to constant functions
+({forward}`TauCeti.holomorphicStructureSheaf.locallyRingedSpaceHom_c_app_top_algebraMap`). An
+analytic open embedding with analytic local inverses gives an open immersion
+({forward}`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom`), because the
+local inverses invert its pullbacks of germs
+({name}`TauCeti.holomorphicStructureSheaf.stalkPullback_bijective`). In particular, inclusions of
+open subsets give open immersions
+({forward}`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom_inclusion`,
+{forward}`TauCeti.holomorphicStructureSheaf.isOpenImmersion_locallyRingedSpaceHom_subtypeVal`).
 -/
 
 public noncomputable section
@@ -84,14 +90,14 @@ private theorem stalkMap_precomp_apply (f : X → Y) (hf : ContMDiff I J ω f) (
   -- Applying `CommRingCat.ofHom φ` is applying `φ`.
   rfl
 
-/-- **A complex analytic map as a morphism of holomorphic locally ringed spaces.** On points it
-is `f`, and on sections it is precomposition with `f`
-(`locallyRingedSpaceHom_base_apply`, `locallyRingedSpaceHom_c_app`,
-`locallyRingedSpaceHom_c_app_apply`).
+/-- *A complex analytic map as a morphism of holomorphic locally ringed spaces.* On points it
+is {lean}`f`, and on sections it is precomposition with {lean}`f`
+({forward}`locallyRingedSpaceHom_base_apply`, {forward}`locallyRingedSpaceHom_c_app`,
+{forward}`locallyRingedSpaceHom_c_app_apply`).
 
-The body is exposed because the statement of `stalkMap_locallyRingedSpaceHom_apply` feeds a germ
-at `f x` to the stalk map at `(locallyRingedSpaceHom f hf).base x`, which typechecks only when the
-points of this morphism are definitionally `f`. -/
+The body is exposed because the statement of {forward}`stalkMap_locallyRingedSpaceHom_apply` feeds a
+germ at $`f(x)` to the stalk map at the image of $`x` under the map of points of this morphism,
+which typechecks only when the points of this morphism are definitionally {lean}`f`. -/
 @[expose] def locallyRingedSpaceHom (f : X → Y) (hf : ContMDiff I J ω f) :
     locallyRingedSpace I X ⟶ locallyRingedSpace J Y where
   base := TopCat.ofHom ⟨f, hf.continuous⟩
@@ -112,10 +118,11 @@ theorem locallyRingedSpaceHom_c_app (f : X → Y) (hf : ContMDiff I J ω f) (U :
     (locallyRingedSpaceHom f hf).c.app U = CommRingCat.ofHom (precomp I X f hf U) :=
   homOfContMDiff_app I X f hf U
 
-/-- Pointwise, the morphism attached to an analytic map `f` sends a section `s` to `s ∘ f`.
+/-- Pointwise, the morphism attached to an analytic map {lean}`f` sends a section {lean}`s` to
+$`s \circ f`.
 
-This is not a `simp` lemma: `simp` unfolds the pushforward that types its left-hand side, so the
-`simpNF` linter rejects it. -/
+This is not a {tactic}`simp` lemma: {tactic}`simp` unfolds the pushforward that types its
+left-hand side, so the {name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects it. -/
 theorem locallyRingedSpaceHom_c_app_apply (f : X → Y) (hf : ContMDiff I J ω f) (U : (Opens Y)ᵒᵖ)
     (s : (locallyRingedSpace J Y).presheaf.obj U)
     (x : ↥((Opens.map (locallyRingedSpaceHom f hf).base).obj (unop U))) :
@@ -150,9 +157,10 @@ theorem locallyRingedSpaceHom_id :
   -- `locallyRingedSpaceHom_c_app_apply` is applied by unification rather than by rewriting.
   exact holomorphicStructureSheaf.ext (locallyRingedSpaceHom_c_app_apply id contMDiff_id (op U) s)
 
-/-- **Analytic open embeddings with analytic local inverses are open immersions.** If `f` is an
-analytic open embedding and, at every point `x`, some map `g` that is analytic near `f x` inverts
-`f` near `x`, then the morphism attached to `f` is an open immersion of locally ringed spaces. -/
+/-- *Analytic open embeddings with analytic local inverses are open immersions.* If {lean}`f` is an
+analytic open embedding and, at every point $`x`, some map $`g` that is analytic near $`f(x)`
+inverts {lean}`f` near $`x`, then the morphism attached to {lean}`f` is an open immersion of locally
+ringed spaces. -/
 theorem isOpenImmersion_locallyRingedSpaceHom (f : X → Y) (hf : ContMDiff I J ω f)
     (hfo : IsOpenEmbedding f)
     (hinv : ∀ x, ∃ g : Y → X, (∀ᶠ y in 𝓝 (f x), ContMDiffAt J I ω g y) ∧
@@ -169,8 +177,8 @@ theorem isOpenImmersion_locallyRingedSpaceHom (f : X → Y) (hf : ContMDiff I J 
   rw [h, ← stalkPullback_eq_stalkPrecomp]
   exact stalkPullback_bijective _ hg hgf hfg
 
-/-- **Inclusions of open subsets are open immersions.** For open subsets `U ≤ V` of `X`, the
-inclusion `U → V` gives an open immersion of holomorphic locally ringed spaces. -/
+/-- *Inclusions of open subsets are open immersions.* For open subsets $`U \le V` of {lean}`X`, the
+inclusion $`U \to V` gives an open immersion of holomorphic locally ringed spaces. -/
 instance isOpenImmersion_locallyRingedSpaceHom_inclusion {U V : Opens X} (hUV : U ≤ V) :
     LocallyRingedSpace.IsOpenImmersion (locallyRingedSpaceHom (I := I) (J := I)
       (Opens.inclusion hUV) (contMDiff_inclusion hUV)) := by
@@ -182,8 +190,8 @@ instance isOpenImmersion_locallyRingedSpaceHom_inclusion {U V : Opens X} (hUV : 
   filter_upwards [(U.isOpen.preimage continuous_subtypeVal).mem_nhds x.property] with y hy
   exact (U.contMDiffAt_retraction x hy).comp y contMDiff_subtypeVal.contMDiffAt
 
-/-- **Open subsets are open immersions.** For an open subset `U` of `X`, the inclusion `U → X`
-gives an open immersion of holomorphic locally ringed spaces. -/
+/-- *Open subsets are open immersions.* For an open subset {lean}`U` of {lean}`X`, the inclusion
+$`U \to X` gives an open immersion of holomorphic locally ringed spaces. -/
 instance isOpenImmersion_locallyRingedSpaceHom_subtypeVal (U : Opens X) :
     LocallyRingedSpace.IsOpenImmersion (locallyRingedSpaceHom (I := I) (J := I)
       (Subtype.val : U → X) contMDiff_subtypeVal) := by
@@ -201,8 +209,8 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℂ E'']
 
 /-- The morphism attached to a composite is the composite of the morphisms.
 
-This is not a `simp` lemma: `simp` does not match its left-hand side, so the `simpNF` linter
-rejects it. -/
+This is not a {tactic}`simp` lemma: {tactic}`simp` does not match its left-hand side, so the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects it. -/
 theorem locallyRingedSpaceHom_comp (f : X → Y) (hf : ContMDiff I J ω f) (g : Y → Z)
     (hg : ContMDiff J K ω g) :
     locallyRingedSpaceHom (g ∘ f) (hg.comp hf) =

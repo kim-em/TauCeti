@@ -8,29 +8,32 @@ module
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.Reduced
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Hyperplane
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate critical quotient of a holomorphic node family
 
-For the equation `xy = s(b)`, its vertical partial derivatives are `y` and `x`. This file
-computes the quotient of the ambient holomorphic stalk by `(xy - s, x, y)` as the base
-stalk modulo `(s)`. In particular the inverse image of this coordinate Jacobian ideal under
-pullback from the base is exactly `(s)`, not its radical. Thus the calculation retains the
+For the equation $`xy = s(b)`, its vertical partial derivatives are $`y` and $`x`. This file
+computes the quotient of the ambient holomorphic stalk by $`(xy - s, x, y)` as the base
+stalk modulo $`(s)`. In particular the inverse image of this coordinate Jacobian ideal under
+pullback from the base is exactly $`(s)`, not its radical. Thus the calculation retains the
 multiplicity of a smoothing parameter, and also applies to permanent nodes. The coordinate
 critical ideal commutes with pullback by an arbitrary local holomorphic base map.
 
-The proof uses successive restriction to the two coordinate hyperplanes, so all quotients
-are of actual holomorphic germs. The restrictions of the node coordinates and of base germs to
-the plane `x = 0` (`TauCeti.holomorphicStructureSheaf.nodeFstZeroRestriction`) and to the plane
-`y = 0` are computed explicitly. It does not identify algebraic Kähler differentials of
-holomorphic stalks with analytic differentials, or assert coordinate independence of a
-Fitting ideal. Those require a separate analytic differential comparison.
+The proof uses successive restriction to the two coordinate hyperplanes, so all quotients are of
+actual holomorphic germs. The restrictions of the node coordinates and of base germs to the plane
+$`x = 0` ({forward}`TauCeti.holomorphicStructureSheaf.nodeFstZeroRestriction`) and to the plane
+$`y = 0` are computed explicitly. It does not identify algebraic Kähler differentials of holomorphic
+stalks with analytic differentials, or assert coordinate independence of a Fitting ideal. Those
+require a separate analytic differential comparison.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*,
-  J. Eur. Math. Soc. **8** (2006), for the local equations of nodal families.
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II,
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_,
+  J. Eur. Math. Soc. *8* (2006), for the local equations of nodal families.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II,
   for restriction and division of holomorphic germs.
 -/
 
@@ -51,7 +54,7 @@ local notation "R" => TopCat.Presheaf.stalk (C := CommRingCat)
 local notation "B" => TopCat.Presheaf.stalk (C := CommRingCat)
   (TopCat.Sheaf.presheaf (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ))) (b, (0 : ℂ))
 
-/-- Restriction of an ambient node-chart germ to `x = y = 0`. This is defined on the
+/-- Restriction of an ambient node-chart germ to $`x = y = 0`. This is defined on the
 ambient chart, whether or not its zero section lies on the node family. -/
 def nodeBaseRestriction : R →+* A :=
   (restrictHyperplane b 0).comp (restrictHyperplane (b, (0 : ℂ)) 0)
@@ -62,8 +65,8 @@ def nodeBaseExtension : A →+* R :=
     contDiff_fst.contMDiff ((b, (0 : ℂ)), 0)).comp
       (stalkPrecomp 𝓘(ℂ, E × ℂ) (E × ℂ) Prod.fst contDiff_fst.contMDiff (b, 0))
 
-/-- The local ring `𝒪 ⧸ (xy - s(b))` of the node is an algebra over the base germs at `b`, by
-pullback of base germs to the node chart. -/
+/-- The local ring $`\mathcal{O} / (xy - s(b))` of the node is an algebra over the base germs at
+{lean}`b`, by pullback of base germs to the node chart. -/
 instance nodeLocalAlgebra (s : A) : Algebra A (R ⧸ Ideal.span {nodeEquation b 0 0 s}) :=
   ((Ideal.Quotient.mk _).comp (nodeBaseExtension b)).toAlgebra
 
@@ -148,12 +151,12 @@ theorem nodeBaseRestriction_nodeSndCoordinate :
   simp only [nodeBaseRestriction, nodeSndCoordinate, RingHom.comp_apply]
   rw [restrictHyperplane_hyperplaneCoordinateGerm, map_zero]
 
-/-- Restriction of an ambient node-chart germ to the plane `x = 0`, with coordinates `(b, y)`. -/
+/-- Restriction of an ambient node-chart germ to the plane $`x = 0`, with coordinates $`(b, y)`. -/
 def nodeFstZeroRestriction : R →+* B :=
   stalkPrecomp 𝓘(ℂ, E × ℂ) (E × ℂ) (fun w ↦ ((w.1, (0 : ℂ)), w.2))
     (contMDiff_iff_contDiff.mpr (by fun_prop)) (b, 0)
 
-/-- Restriction of a function representative to `x = 0` sets the first vertical coordinate to
+/-- Restriction of a function representative to $`x = 0` sets the first vertical coordinate to
 zero. -/
 theorem toFilterGerm_nodeFstZeroRestriction {s : R} {f : (E × ℂ) × ℂ → ℂ}
     (hs : toFilterGerm 𝓘(ℂ, (E × ℂ) × ℂ) ((E × ℂ) × ℂ) ((b, (0 : ℂ)), 0)
@@ -181,8 +184,8 @@ theorem nodeFstZeroRestriction_nodeSndCoordinate :
   funext w
   simp
 
-/-- Restricting a base germ pulled back to the node chart to the plane `x = 0` gives the same
-base germ pulled back to `(b, y)`. -/
+/-- Restricting a base germ pulled back to the node chart to the plane $`x = 0` gives the same
+base germ pulled back to $`(b, y)`. -/
 @[simp]
 theorem nodeFstZeroRestriction_nodeBaseExtension (a : A) :
     nodeFstZeroRestriction b (nodeBaseExtension b a) =
@@ -204,8 +207,8 @@ theorem restrictHyperplane_nodeSndCoordinate :
     restrictHyperplane (b, (0 : ℂ)) 0 (nodeSndCoordinate b) = 0 :=
   restrictHyperplane_hyperplaneCoordinateGerm (b, (0 : ℂ)) 0
 
-/-- Restricting a base germ pulled back to the node chart to the plane `y = 0` gives the same
-base germ pulled back to `(b, x)`. -/
+/-- Restricting a base germ pulled back to the node chart to the plane $`y = 0` gives the same
+base germ pulled back to $`(b, x)`. -/
 @[simp]
 theorem restrictHyperplane_nodeBaseExtension (a : A) :
     restrictHyperplane (b, (0 : ℂ)) 0 (nodeBaseExtension b a) =
@@ -213,7 +216,7 @@ theorem restrictHyperplane_nodeBaseExtension (a : A) :
   simp only [nodeBaseExtension, RingHom.comp_apply]
   exact restrictHyperplane_stalkPrecomp_fst (b, 0) 0 _
 
-/-- A germ vanishes on the zero section exactly when it belongs to `(x,y)`. -/
+/-- A germ vanishes on the zero section exactly when it belongs to $`(x,y)`. -/
 theorem ker_nodeBaseRestriction :
     RingHom.ker (nodeBaseRestriction b) =
       Ideal.span {nodeFstCoordinate b, nodeSndCoordinate b} := by
@@ -227,7 +230,7 @@ theorem ker_nodeBaseRestriction :
     ← RingHom.ker_eq_comap_bot, ker_restrictHyperplane, Ideal.span_insert, nodeSndCoordinate]
 
 /-- Every germ is its value on the zero section, pulled back from the base, plus an element of
-`(x,y)`. -/
+$`(x,y)`. -/
 theorem exists_eq_nodeBaseExtension_add (f : R) :
     ∃ g g' : R, f = nodeBaseExtension b (nodeBaseRestriction b f) +
       (g * nodeFstCoordinate b + g' * nodeSndCoordinate b) := by
@@ -238,7 +241,7 @@ theorem exists_eq_nodeBaseExtension_add (f : R) :
   obtain ⟨g, g', hg⟩ := Ideal.mem_span_pair.1 hker
   exact ⟨g, g', by rw [hg]; ring⟩
 
-/-- In the ambient coordinates the node equation is `xy - s(b)`, with `s` pulled back from
+/-- In the ambient coordinates the node equation is $`xy - s(b)`, with {lean}`s` pulled back from
 the base. -/
 theorem nodeEquation_eq_mul_sub (s : A) :
     nodeEquation b 0 0 s = nodeFstCoordinate b * nodeSndCoordinate b - nodeBaseExtension b s := by
@@ -249,8 +252,8 @@ theorem nodeEquation_eq_mul_sub (s : A) :
     toFilterGerm_nodeBaseExtension b (hf _ le_rfl), ← Germ.coe_mul, ← Germ.coe_sub]
   simp [Pi.mul_def, Pi.sub_def]
 
-/-- The defining equation vanishes on the zero section precisely to the order of `s`:
-its restriction is `-s`. -/
+/-- The defining equation vanishes on the zero section precisely to the order of {lean}`s`:
+its restriction is $`-s`. -/
 @[simp]
 theorem nodeBaseRestriction_nodeEquation (s : A) :
     nodeBaseRestriction b (nodeEquation b 0 0 s) = -s := by
@@ -263,7 +266,7 @@ theorem nodeBaseRestriction_nodeEquation (s : A) :
   simp
 
 /-- The coordinate relative Jacobian ideal in the ambient holomorphic stalk:
-the equation `xy-s` together with its vertical partial derivatives `x,y`. -/
+the equation $`xy-s` together with its vertical partial derivatives $`x,y`. -/
 def nodeCriticalIdeal (s : A) : Ideal R :=
   Ideal.span {nodeEquation b 0 0 s, nodeFstCoordinate b, nodeSndCoordinate b}
 
@@ -273,13 +276,13 @@ theorem nodeCriticalIdeal_eq_span_sup_ker (s : A) :
       RingHom.ker (nodeBaseRestriction b) := by
   rw [nodeCriticalIdeal, Ideal.span_insert, ker_nodeBaseRestriction]
 
-/-- Restriction sends the coordinate critical ideal to the unreduced principal ideal `(s)`. -/
+/-- Restriction sends the coordinate critical ideal to the unreduced principal ideal $`(s)`. -/
 @[simp]
 theorem map_nodeBaseRestriction_nodeCriticalIdeal (s : A) :
     (nodeCriticalIdeal b s).map (nodeBaseRestriction b) = Ideal.span {s} := by
   simp [nodeCriticalIdeal, Ideal.map_span]
 
-/-- The coordinate critical ideal is exactly the inverse image of `(s)` under restriction. -/
+/-- The coordinate critical ideal is exactly the inverse image of $`(s)` under restriction. -/
 theorem nodeCriticalIdeal_eq_comap (s : A) :
     nodeCriticalIdeal b s = (Ideal.span {s}).comap (nodeBaseRestriction b) := by
   rw [← map_nodeBaseRestriction_nodeCriticalIdeal b s,
@@ -294,7 +297,7 @@ theorem mem_nodeCriticalIdeal_iff (s : A) (f : R) :
     f ∈ nodeCriticalIdeal b s ↔ s ∣ nodeBaseRestriction b f := by
   rw [nodeCriticalIdeal_eq_comap, Ideal.mem_comap, Ideal.mem_span_singleton]
 
-/-- The ideal on the base cut out by the coordinate critical quotient is exactly `(s)`.
+/-- The ideal on the base cut out by the coordinate critical quotient is exactly $`(s)`.
 No reduction or nonvanishing assumption on the smoothing germ is needed. -/
 @[simp]
 theorem comap_nodeBaseExtension_nodeCriticalIdeal (s : A) :
@@ -302,8 +305,8 @@ theorem comap_nodeBaseExtension_nodeCriticalIdeal (s : A) :
   ext f
   simp [Ideal.mem_comap, mem_nodeCriticalIdeal_iff, Ideal.mem_span_singleton]
 
-/-- The image of the coordinate critical ideal in the local ring `𝒪 ⧸ (xy - s)` of the node
-is `(x, y)`. -/
+/-- The image of the coordinate critical ideal in the local ring $`\mathcal{O} / (xy - s)` of the
+node is $`(x, y)`. -/
 theorem map_mk_nodeCriticalIdeal (s : A) :
     (nodeCriticalIdeal b s).map (Ideal.Quotient.mk (Ideal.span {nodeEquation b 0 0 s})) =
       Ideal.span {Ideal.Quotient.mk _ (nodeFstCoordinate b),
@@ -311,8 +314,8 @@ theorem map_mk_nodeCriticalIdeal (s : A) :
   rw [nodeCriticalIdeal_eq_span_sup_ker, Ideal.map_sup, Ideal.map_quotient_self, bot_sup_eq,
     ker_nodeBaseRestriction, Ideal.map_span, Set.image_pair]
 
-/-- The image of the coordinate critical ideal in the local ring `𝒪 ⧸ (xy - s)` of the node
-pulls back to the ideal `(s)` of the base. -/
+/-- The image of the coordinate critical ideal in the local ring $`\mathcal{O} / (xy - s)` of the
+node pulls back to the ideal $`(s)` of the base. -/
 theorem comap_map_mk_nodeCriticalIdeal (s : A) :
     ((nodeCriticalIdeal b s).map (Ideal.Quotient.mk (Ideal.span {nodeEquation b 0 0 s}))).comap
       (algebraMap A (R ⧸ Ideal.span {nodeEquation b 0 0 s})) = Ideal.span {s} := by
@@ -325,7 +328,7 @@ theorem comap_map_mk_nodeCriticalIdeal (s : A) :
     ← RingHom.ker_eq_comap_bot, Ideal.mk_ker, sup_eq_left.2 hle,
     comap_nodeBaseExtension_nodeCriticalIdeal]
 
-/-- Restriction identifies the coordinate critical quotient with the base modulo `(s)`. -/
+/-- Restriction identifies the coordinate critical quotient with the base modulo $`(s)`. -/
 def nodeCriticalQuotientEquiv (s : A) : (R ⧸ nodeCriticalIdeal b s) ≃+* (A ⧸ Ideal.span {s}) :=
   (Ideal.quotEquivOfEq (by
     rw [← RingHom.comap_ker, Ideal.mk_ker, ← nodeCriticalIdeal_eq_comap])).trans
@@ -348,7 +351,7 @@ theorem nodeCriticalQuotientEquiv_symm_mk (s f : A) :
   apply (nodeCriticalQuotientEquiv b s).injective
   simp
 
-/-- For a permanent node the critical ideal is just `(x,y)`, leaving the entire base. -/
+/-- For a permanent node the critical ideal is just $`(x,y)`, leaving the entire base. -/
 @[simp]
 theorem nodeCriticalIdeal_zero :
     nodeCriticalIdeal b 0 = Ideal.span {nodeFstCoordinate b, nodeSndCoordinate b} := by

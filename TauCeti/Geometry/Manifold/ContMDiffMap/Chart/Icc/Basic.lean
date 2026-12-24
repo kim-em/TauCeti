@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
 public import TauCeti.Geometry.Manifold.Instances.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval-valued maps in the weak Whitney topology
 
-A `C^n` map into a closed interval `[a, b]`, `a < b`, is determined by its composite with the
-inclusion `[a, b] → ℝ` (`ContMDiffMap.subtypeValIcc`), and the weak Whitney topology sees nothing
-beyond that composite: when the model space `E` of the source manifold is locally compact,
-composition with the inclusion is an embedding of `C^n⟮I, M; 𝓡∂ 1, Icc a b⟯` into the space of real
-`C^n` functions (`ContMDiffMap.isEmbedding_subtypeValIcc_comp`). So continuity of a family of
-interval-valued maps can be checked on the real functions, where the linear structure is available.
+A $`C^n` map into a closed interval $`[a, b]`, $`a < b`, is determined by its composite with the
+inclusion $`[a, b] \to \mathbb{R}` ({name}`ContMDiffMap.subtypeValIcc`), and the weak Whitney
+topology sees nothing beyond that composite: when the model space $`E` of the source manifold is
+locally compact, composition with the inclusion is an embedding of
+$`C^n\langle I, M; \mathcal{R}\partial\, 1, \operatorname{Icc}(a, b)\rangle` into the space of real
+$`C^n` functions ({forward}`ContMDiffMap.isEmbedding_subtypeValIcc_comp`). So continuity of a family
+of interval-valued maps can be checked on the real functions, where the linear structure is
+available.
 
 ## Main declarations
 
-* `ContMDiffMap.isEmbedding_subtypeValIcc_comp`: composition with the inclusion `[a, b] → ℝ` is a
-  topological embedding, for a locally compact source model.
+* {forward}`ContMDiffMap.isEmbedding_subtypeValIcc_comp`: composition with the inclusion
+  $`[a, b] \to \mathbb{R}` is a topological embedding, for a locally compact source model.
 
 The reason is that both preferred charts of the interval are affine functions of the real
-coordinate, `x ↦ x - a` on `[a, b)` and `x ↦ b - x` on `(a, b]`, with sources cut out by an
-inequality on the same affine function. So a chart derivative test on an interval-valued map is a
-compact-open condition on the value and on one coordinate derivative of a real function, an
+coordinate, $`x \mapsto x - a` on $`[a, b)` and $`x \mapsto b - x` on $`(a, b]`, with sources cut
+out by an inequality on the same affine function. So a chart derivative test on an interval-valued
+map is a compact-open condition on the value and on one coordinate derivative of a real function, an
 affine image of its composite with the inclusion.
 -/
 
@@ -43,30 +48,32 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I n M]
   {a b : ℝ} [Fact (a < b)]
 
-/-- The real coordinate `r ↦ r - a` or `r ↦ b - r` of the preferred chart of `[a, b]` at `y`. -/
+/-- The real coordinate $`r \mapsto r - a` or $`r \mapsto b - r` of the preferred chart of $`[a, b]`
+at {lean}`y`. -/
 private noncomputable def chartCoordIcc (y : Icc a b) : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯ :=
   ⟨fun r ↦ if (y : ℝ) < b then r - a else b - r, by
     split_ifs
     exacts [(contDiff_id.sub contDiff_const).contMDiff, (contDiff_const.sub contDiff_id).contMDiff]⟩
 
-/-- The embedding of the real line as the coordinate line of `EuclideanSpace ℝ (Fin 1)`. -/
+/-- The embedding of the real line as the coordinate line of {lean}`EuclideanSpace ℝ (Fin 1)`. -/
 private noncomputable def toEuclideanFinOne : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
   (PiLp.equivOfUnique 2 ℝ fun _ : Fin 1 ↦ ℝ).symm.toContinuousLinearMap
 
-/-- Both preferred charts of `[a, b]` are the coordinate `chartCoordIcc y`, as a point of the
+/-- Both preferred charts of $`[a, b]` are the coordinate {lean}`chartCoordIcc y`, as a point of the
 model line. -/
 private theorem extChartAt_Icc_eq (y p : Icc a b) :
     extChartAt (𝓡∂ 1) y p = toEuclideanFinOne (chartCoordIcc (n := n) y p) := by
   rw [TauCeti.extChartAt_Icc_apply]
   split_ifs with h <;> ext <;> simp [toEuclideanFinOne, chartCoordIcc, h, uniqueElim_const]
 
-/-- The source of a preferred chart of `[a, b]` is cut out by its coordinate. -/
+/-- The source of a preferred chart of $`[a, b]` is cut out by its coordinate. -/
 private theorem mem_extChartAt_Icc_source_iff_chartCoordIcc_lt (y p : Icc a b) :
     p ∈ (extChartAt (𝓡∂ 1) y).source ↔ chartCoordIcc (n := n) y p < b - a := by
   rw [TauCeti.mem_extChartAt_Icc_source_iff_apply_zero_lt, extChartAt_Icc_eq (n := n)]
   simp [toEuclideanFinOne]
 
-/-- The coordinate `chartCoordIcc y` of the preferred chart at `y`, as a function on `[a, b]`. -/
+/-- The coordinate {lean}`chartCoordIcc y` of the preferred chart at {lean}`y`, as a function on
+$`[a, b]`. -/
 private noncomputable def chartCoordValIcc (y : Icc a b) : C^n⟮𝓡∂ 1, Icc a b; 𝓘(ℝ), ℝ⟯ :=
   (chartCoordIcc y).comp subtypeValIcc
 
@@ -74,8 +81,9 @@ private theorem chartCoordValIcc_apply (y p : Icc a b) :
     chartCoordValIcc (n := n) y p = chartCoordIcc (n := n) y p := by
   rw [chartCoordValIcc, ContMDiffMap.comp_apply, coe_subtypeValIcc]
 
-/-- A chart derivative test of an interval-valued map is a pair of compact-open conditions on
-the value and on the `m`-th coordinate derivative of the real function `chartCoordIcc y ∘ f`. -/
+/-- A chart derivative test of an interval-valued map is a pair of compact-open conditions on the
+value and on the {lean}`m`-th coordinate derivative of the real function
+$`\operatorname{chartCoordIcc}(y) \circ f`. -/
 private theorem mem_chartJetSet_Icc_iff {x : M} {y : Icc a b} {m : ℕ} (hm : m ≤ n)
     {K : Set (extChartAt I x).target} {V : Set (E [×m]→L[ℝ] EuclideanSpace ℝ (Fin 1))}
     (f : C^n⟮I, M; 𝓡∂ 1, Icc a b⟯) :
@@ -102,9 +110,10 @@ private theorem mem_chartJetSet_Icc_iff {x : M} {y : Icc a b} {m : ℕ} (hm : m 
   · rw [hw, toEuclideanFinOne.iteratedFDerivWithin_comp_left (hwc z z.property)
       (uniqueDiffOn_extChartAt_target x) z.property hm, chartIteratedFDeriv_self_target_apply]
 
-/-- **Interval-valued maps embed in real functions.** For `a < b` and a locally compact model
-space `E` of the source manifold, composition with the inclusion `[a, b] → ℝ` is an embedding of
-the weak Whitney space of `C^n` maps into `[a, b]` into that of real `C^n` functions. -/
+/-- *Interval-valued maps embed in real functions.* For $`a < b` and a locally compact model space
+{lean}`E` of the source manifold, composition with the inclusion $`[a, b] \to \mathbb{R}` is an
+embedding of the weak Whitney space of $`C^n` maps into $`[a, b]` into that of real $`C^n`
+functions. -/
 theorem isEmbedding_subtypeValIcc_comp [LocallyCompactSpace E] :
     IsEmbedding fun f : C^n⟮I, M; 𝓡∂ 1, Icc a b⟯ ↦ (subtypeValIcc (n := n)).comp f := by
   set Φ := fun f : C^n⟮I, M; 𝓡∂ 1, Icc a b⟯ ↦ (subtypeValIcc (n := n)).comp f

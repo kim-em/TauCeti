@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness at a point of a map out of a disjoint union
 
-A map `Sum.elim f g` out of the disjoint union `M ⊕ M'` of two manifolds is `C^n` at a point
-`Sum.inl x` exactly when `f` is `C^n` at `x`, and at `Sum.inr y` exactly when `g` is `C^n` at `y`:
-each summand is an open submanifold. Mathlib states the global form, `ContMDiff.sumElim`; these are
-the pointwise forms, which let smoothness of a map out of a disjoint union be checked one summand
-at a time where `f` or `g` is only known to be `C^n` near some points.
+A map {forward_lean}`Sum.elim f g` out of the disjoint union $`M \oplus M'` of two manifolds is
+$`C^n` at a point {forward_lean}`Sum.inl x` exactly when $`f` is $`C^n` at $`x`, and at
+{forward_lean}`Sum.inr y` exactly when $`g` is $`C^n` at $`y`: each summand is an open submanifold.
+Mathlib states the global form, {name}`ContMDiff.sumElim`; these are the pointwise forms, which let
+smoothness of a map out of a disjoint union be checked one summand at a time where $`f` or $`g` is
+only known to be $`C^n` near some points.
 
 ## Main results
 
-* `TauCeti.contMDiffAt_sum_inl_iff`, `TauCeti.contMDiffAt_sum_inr_iff`: the criteria for
-  restrictions of an arbitrary map out of a disjoint union.
-* `TauCeti.contMDiffAt_sumElim_inl`, `TauCeti.contMDiffAt_sumElim_inr`: `Sum.elim f g` is `C^n` at
-  a point of a summand exactly when its restriction to that summand is.
+* {forward}`TauCeti.contMDiffAt_sum_inl_iff`, {forward}`TauCeti.contMDiffAt_sum_inr_iff`: the
+  criteria for restrictions of an arbitrary map out of a disjoint union.
+* {forward}`TauCeti.contMDiffAt_sumElim_inl`, {forward}`TauCeti.contMDiffAt_sumElim_inr`:
+  {forward_lean}`Sum.elim f g` is $`C^n` at a point of a summand exactly when its restriction to
+  that summand is.
 -/
 
 public section
@@ -41,7 +46,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {n : WithTop ℕ∞}
   {f : M → N} {g : M' → N}
 
-/-- A map out of a disjoint union is `C^n` at a point of the first summand exactly when its
+/-- A map out of a disjoint union is $`C^n` at a point of the first summand exactly when its
 restriction to the first summand is. -/
 @[simp]
 theorem contMDiffAt_sumElim_inl {x : M} :
@@ -55,7 +60,7 @@ theorem contMDiffAt_sumElim_inl {x : M} :
   obtain ⟨_, rfl⟩ := hz
   rfl
 
-/-- A map out of a disjoint union is `C^n` at a point of the second summand exactly when its
+/-- A map out of a disjoint union is $`C^n` at a point of the second summand exactly when its
 restriction to the second summand is. -/
 @[simp]
 theorem contMDiffAt_sumElim_inr {y : M'} :
@@ -71,7 +76,7 @@ theorem contMDiffAt_sumElim_inr {y : M'} :
 
 -- Keep the direct `Sum.elim` reductions above ahead of these general restriction rules.
 /-- Smoothness of an arbitrary map on a disjoint union at a point of the first summand
-can be tested after restriction along `Sum.inl`. -/
+can be tested after restriction along {name}`Sum.inl`. -/
 @[simp low]
 theorem contMDiffAt_sum_inl_iff {u : M ⊕ M' → N} {x : M} :
     ContMDiffAt I J n u (.inl x) ↔ ContMDiffAt I J n (u ∘ Sum.inl) x := by
@@ -80,7 +85,7 @@ theorem contMDiffAt_sum_inl_iff {u : M ⊕ M' → N} {x : M} :
       (f := u ∘ Sum.inl) (g := u ∘ Sum.inr))
 
 /-- Smoothness of an arbitrary map on a disjoint union at a point of the second summand
-can be tested after restriction along `Sum.inr`. -/
+can be tested after restriction along {name}`Sum.inr`. -/
 @[simp low]
 theorem contMDiffAt_sum_inr_iff {u : M ⊕ M' → N} {y : M'} :
     ContMDiffAt I J n u (.inr y) ↔ ContMDiffAt I J n (u ∘ Sum.inr) y := by

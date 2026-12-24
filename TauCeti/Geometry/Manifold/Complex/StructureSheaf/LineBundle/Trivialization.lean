@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Basic
 public import TauCeti.Topology.Category.TopCat.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local triviality of the sheaf of sections of a holomorphic line bundle
 
-Let `V` be a holomorphic line bundle, with any normed rank-one model `F`, over a complex manifold
-`X`. On an open set `U` inside the base set of a holomorphic trivialization `τ`, a scalar model
-coordinate `q : F ≃L[ℂ] ℂ` identifies the holomorphic sections of `V` over every open subset of `U`
-with holomorphic functions there (`Bundle.Trivialization.holomorphicSectionLinearEquiv`). These
-identifications commute with restriction, so the restriction of the sheaf `𝒪(L)` of holomorphic
-sections to `U` is isomorphic to the restriction of the holomorphic structure sheaf `𝒪`. This is
-the local input for comparing the cohomology of `𝒪(L)` with that of `𝒪` on small opens, for
-instance for the acyclicity of coordinate discs on which `L` is trivial.
+Let $`V` be a holomorphic line bundle, with any normed rank-one model $`F`, over a complex manifold
+$`X`. On an open set $`U` inside the base set of a holomorphic trivialization $`\tau`, a scalar
+model coordinate $`q`, a continuous $`\mathbb{C}`-linear equivalence from $`F` to $`\mathbb{C}`,
+identifies the holomorphic sections of $`V` over every open subset of $`U` with holomorphic
+functions there ({name}`Bundle.Trivialization.holomorphicSectionLinearEquiv`). These identifications
+commute with restriction, so the restriction of the sheaf $`\mathcal{O}(L)` of holomorphic sections
+to $`U` is isomorphic to the restriction of the holomorphic structure sheaf $`\mathcal{O}`. This is
+the local input for comparing the cohomology of $`\mathcal{O}(L)` with that of $`\mathcal{O}` on
+small opens, for instance for the acyclicity of coordinate discs on which $`L` is trivial.
 
 ## Main definitions
 
-* `Bundle.Trivialization.holomorphicSectionSheafIso`: for `U ⊆ τ.baseSet`, the isomorphism
-  between the restrictions to `U` of `𝒪(L)` and of `𝒪`, given on sections by the frame coordinate
-  `x ↦ q (τ x (s x))`.
+* {forward}`Bundle.Trivialization.holomorphicSectionSheafIso`: for
+  $`U \subseteq \operatorname{baseSet}(\tau)`, the isomorphism between the restrictions to $`U` of
+  $`\mathcal{O}(L)` and of $`\mathcal{O}`, given on sections by the frame coordinate
+  $`x \mapsto q(\tau(x)(s(x)))`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §29.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §29.
 -/
 
 public noncomputable section
@@ -54,10 +59,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (contMDiffFiberwiseLinear X F I ω).maximalAtlas (TotalSpace F V))
   {U : Opens X}
 
-/-- **Local triviality of `𝒪(L)`.** On an open set `U` inside the base set of a holomorphic
-trivialization `τ` of a line bundle, a scalar model coordinate `q` identifies the restriction to `U`
-of the sheaf of holomorphic sections with the restriction to `U` of the holomorphic structure sheaf:
-a section `s` corresponds to the holomorphic function `x ↦ q (τ x (s x))`. -/
+/-- *Local triviality of $`\mathcal{O}(L)`.* On an open set {lean}`U` inside the base set of a
+holomorphic trivialization {lean}`τ` of a line bundle, a scalar model coordinate {lean}`q`
+identifies the restriction to {lean}`U` of the sheaf of holomorphic sections with the restriction to
+{lean}`U` of the holomorphic structure sheaf: a section $`s` corresponds to the holomorphic function
+$`x \mapsto q(\tau(x)(s(x)))`. -/
 def holomorphicSectionSheafIso (hτ : (U : Set X) ⊆ τ.baseSet) :
     ((Opens.isOpenEmbedding (X := TopCat.of X) U).sheafPullback (ModuleCat.{u} ℂ)).obj
         (holomorphicSectionSheaf I F V) ≅
@@ -75,7 +81,7 @@ def holomorphicSectionSheafIso (hτ : (U : Set X) ⊆ τ.baseSet) :
     ((Opens.isOpenEmbedding (X := TopCat.of X) U).functor.map i.unop).le s
 
 /-- The components of the local trivialization are the frame-coordinate equivalences
-`Bundle.Trivialization.holomorphicSectionLinearEquiv`. -/
+{name}`Bundle.Trivialization.holomorphicSectionLinearEquiv`. -/
 @[simp]
 theorem holomorphicSectionSheafIso_hom_app (hτ : (U : Set X) ⊆ τ.baseSet)
     (V' : Opens ((Opens.toTopCat (TopCat.of X)).obj U))

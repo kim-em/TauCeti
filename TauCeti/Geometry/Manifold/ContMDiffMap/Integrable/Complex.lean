@@ -8,23 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral identities for complex-valued `C^n` functions from real-valued ones
+# Integral identities for complex-valued $`C^n` functions from real-valued ones
 
-Let `D` be a complex-linear map on the complex-valued `C^n` functions on a real manifold, and let
-`h` be a complex-valued `C^n` function. If `∫ D u dμ = ∫ u h dμ` for every compactly supported
-real-valued `u`, and `D u` is integrable for such `u`, then `∫ D g dμ = ∫ g h dμ` for every
-compactly supported complex-valued `g`
-(`ContMDiffMap.integral_apply_eq_integral_mul_of_forall_ofReal`): write `g = Re g + i Im g` and use
-that `D` is complex-linear. This extends integral identities, such as the defining identity of a
-transpose tested against the constant function `1`, from real to complex test functions.
+Let $`D` be a complex-linear map on the complex-valued $`C^n` functions on a real manifold, and let
+$`h` be a complex-valued $`C^n` function. If $`\int D(u)\,d\mu = \int u h\,d\mu` for every compactly
+supported real-valued $`u`, and $`D(u)` is integrable for such $`u`, then
+$`\int D(g)\,d\mu = \int g h\,d\mu` for every compactly supported complex-valued $`g`
+({forward}`ContMDiffMap.integral_apply_eq_integral_mul_of_forall_ofReal`): write
+$`g = \operatorname{Re} g + i \operatorname{Im} g` and use that $`D` is complex-linear. This extends
+integral identities, such as the defining identity of a transpose tested against the constant
+function $`1`, from real to complex test functions.
 
-On a compact manifold, integrating the product, `(w, v) ↦ ∫ w v dμ`, is a complex bilinear form
-on the complex-valued `C^n` functions (`ContMDiffMap.integralMulₗ`). Two complex-linear maps `A`
-and `B` satisfy `∫ (A u) v dμ = ∫ u (B v) dμ` for all complex-valued `u` and `v` as soon as they do
-for real-valued ones (`ContMDiffMap.forall_integral_apply_mul_eq_iff_forall_ofReal`), since both
-sides are complex-linear in `u` and in `v`.
+On a compact manifold, integrating the product, $`(w, v) \mapsto \int w v\,d\mu`, is a complex
+bilinear form on the complex-valued $`C^n` functions ({forward}`ContMDiffMap.integralMulₗ`). Two
+complex-linear maps $`A` and $`B` satisfy $`\int A(u) v\,d\mu = \int u B(v)\,d\mu` for all
+complex-valued $`u` and $`v` as soon as they do for real-valued ones
+({forward}`ContMDiffMap.forall_integral_apply_mul_eq_iff_forall_ofReal`), since both sides are
+complex-linear in $`u` and in $`v`.
 -/
 
 public section
@@ -38,9 +43,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
   [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
 
-/-- If `∫ D u dμ = ∫ u h dμ` for the compactly supported real-valued `u`, and `D u` is integrable
-for those `u`, then `∫ D g dμ = ∫ g h dμ` for the compactly supported complex-valued `g`, since `D`
-is complex-linear and `g = Re g + i Im g`. -/
+/-- If $`\int D(u)\,d\mu = \int u h\,d\mu` for the compactly supported real-valued $`u`, and $`D(u)`
+is integrable for those $`u`, then $`\int D(g)\,d\mu = \int g h\,d\mu` for the compactly supported
+complex-valued {lean}`g`, since {lean}`D` is complex-linear and
+$`g = \operatorname{Re} g + i \operatorname{Im} g`. -/
 theorem integral_apply_eq_integral_mul_of_forall_ofReal
     {D : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯} {h : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯}
     (hreal : ∀ u : C^n⟮I, M; ℝ⟯, HasCompactSupport u →
@@ -73,8 +79,8 @@ section Compact
 variable [CompactSpace M]
 
 variable (μ) in
-/-- Integration of the product, `(w, v) ↦ ∫ w v dμ`, as a complex bilinear form on the
-complex-valued `C^n` functions on a compact manifold. -/
+/-- Integration of the product, $`(w, v) \mapsto \int w v\,d\mu`, as a complex bilinear form on the
+complex-valued $`C^n` functions on a compact manifold. -/
 noncomputable def integralMulₗ :
     C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] ℂ :=
   LinearMap.mk₂ ℂ (fun w v ↦ ∫ x, w x * v x ∂μ)
@@ -90,20 +96,21 @@ noncomputable def integralMulₗ :
     (fun c w v ↦ by
       simp only [complex_smul_apply, smul_eq_mul, mul_left_comm _ c, integral_const_mul])
 
-/-- `integralMulₗ μ w v` is the integral `∫ w v dμ`. -/
+/-- {lean}`integralMulₗ μ w v` is the integral $`\int w v\,d\mu`. -/
 @[simp]
 theorem integralMulₗ_apply (w v : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) :
     integralMulₗ μ w v = ∫ x, w x * v x ∂μ :=
   (rfl)
 
-/-- The form `integralMulₗ μ` is symmetric. -/
+/-- The form {lean}`integralMulₗ (I := I) μ` is symmetric. -/
 theorem integralMulₗ_comm (w v : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) :
     integralMulₗ μ w v = integralMulₗ μ v w := by
   simp only [integralMulₗ_apply, mul_comm (w _)]
 
-/-- **Transposes are determined on real functions.** Complex-linear maps `A` and `B` satisfy
-`∫ (A u) v dμ = ∫ u (B v) dμ` for all complex-valued `u` and `v` exactly when they do for all
-real-valued `u` and `v`, since both sides are complex-linear in `u` and in `v`. -/
+/-- *Transposes are determined on real functions.* Complex-linear maps {lean}`A` and {lean}`B`
+satisfy $`\int A(u) v\,d\mu = \int u B(v)\,d\mu` for all complex-valued $`u` and $`v` exactly when
+they do for all real-valued $`u` and $`v`, since both sides are complex-linear in $`u` and in $`v`.
+-/
 theorem forall_integral_apply_mul_eq_iff_forall_ofReal
     {A B : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯} :
     (∀ u v : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯, ∫ x, A u x * v x ∂μ = ∫ x, u x * B v x ∂μ) ↔

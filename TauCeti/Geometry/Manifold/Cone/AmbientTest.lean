@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Manifold.Cone
 import TauCeti.Topology.Algebra.Support
 
+set_option doc.verso true
+
 /-!
 # Ambient test functions in cone coordinates
 
-An ambient test function can be pulled back along `(r,x) ↦ r • f x` through the vertex, using
-the whole real radial coordinate. For a unit-length link on a compact source the pullback of
-a compactly supported function is compactly supported on the full product.
+An ambient test function can be pulled back along $`(r,x) \mapsto r \cdot f x` through the vertex,
+using the whole real radial coordinate. For a unit-length link on a compact source the pullback of a
+compactly supported function is compactly supported on the full product.
 -/
 
 public section

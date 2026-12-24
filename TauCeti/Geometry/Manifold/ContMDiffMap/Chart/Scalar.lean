@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Seminorm
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact chart seminorms on the scalar field
 
-On the scalar field `𝕜`, with its identity chart, the compact chart seminorms of a map
-`f : 𝕜 → F` are suprema of the norms of its ordinary iterated derivatives `iteratedDeriv m f`
-over a compact subset `K` of `𝕜`. Here `K` is regarded as a compact coordinate set of the chart
-at any point (`ContMDiffMap.selfChartCompacts`), since the chart target is all of `𝕜`.
+On the scalar field $`\mathbb{k}`, with its identity chart, the compact chart seminorms of a map
+$`f : \mathbb{k} \to F` are suprema of the norms of its ordinary iterated derivatives
+$`\operatorname{iteratedDeriv}(m, f)` over a compact subset $`K` of $`\mathbb{k}`. Here $`K` is
+regarded as a compact coordinate set of the chart at any point
+({forward}`ContMDiffMap.selfChartCompacts`), since the chart target is all of $`\mathbb{k}`.
 
 ## Main results
 
-* `ContMDiffMap.chartDerivativeSeminorm_selfChartCompacts_le_iff`: a bound on a derivative
+* {forward}`ContMDiffMap.chartDerivativeSeminorm_selfChartCompacts_le_iff`: a bound on a derivative
   seminorm on the scalar field is a bound on the ordinary iterated derivative.
-* `ContMDiffMap.chartCkSeminorm_selfChartCompacts_le_iff`: a bound on the compact `C^k` seminorm
-  on the scalar field is a bound on the ordinary iterated derivatives through order `k`.
+* {forward}`ContMDiffMap.chartCkSeminorm_selfChartCompacts_le_iff`: a bound on the compact $`C^k`
+  seminorm on the scalar field is a bound on the ordinary iterated derivatives through order $`k`.
 -/
 
 public section
@@ -34,8 +38,8 @@ namespace ContMDiffMap
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞}
 
-/-- A compact subset of `𝕜`, as a compact coordinate set of the identity chart at `x`, whose
-target is all of `𝕜`. -/
+/-- A compact subset of {lean}`𝕜`, as a compact coordinate set of the identity chart at {lean}`x`,
+whose target is all of {lean}`𝕜`. -/
 def selfChartCompacts (x : 𝕜) (K : Compacts 𝕜) : Compacts (extChartAt 𝓘(𝕜) x).target :=
   ⟨Subtype.val ⁻¹' (K : Set 𝕜), by
     -- The chart target is all of `𝕜`, so it is closed.
@@ -52,7 +56,7 @@ theorem mem_selfChartCompacts {x : 𝕜} {K : Compacts 𝕜} {z : (extChartAt �
     z ∈ selfChartCompacts x K ↔ (z : 𝕜) ∈ K :=
   Iff.rfl
 
-/-- In the identity chart of `𝕜`, the norm of a coordinate derivative is the norm of the
+/-- In the identity chart of {lean}`𝕜`, the norm of a coordinate derivative is the norm of the
 ordinary iterated derivative. -/
 theorem norm_chartIteratedFDeriv_self (f : C^n⟮𝓘(𝕜), 𝕜; 𝓘(𝕜, F), F⟯) (x : 𝕜) (m : ℕ)
     (hm : m ≤ n) (z : (extChartAt 𝓘(𝕜) x).target) :
@@ -75,8 +79,8 @@ theorem chartDerivativeSeminorm_selfChartCompacts_le_iff (f : C^n⟮𝓘(𝕜), 
     rw [norm_chartIteratedFDeriv_self]
     exact h z hz
 
-/-- A nonnegative bound on the compact `C^k` seminorm on the scalar field is a bound on the
-ordinary iterated derivatives through order `k` on the compact set. -/
+/-- A nonnegative bound on the compact $`C^k` seminorm on the scalar field is a bound on the
+ordinary iterated derivatives through order {lean}`k` on the compact set. -/
 theorem chartCkSeminorm_selfChartCompacts_le_iff (f : C^n⟮𝓘(𝕜), 𝕜; 𝓘(𝕜, F), F⟯) (x : 𝕜)
     (K : Compacts 𝕜) (k : ℕ) (hk : k ≤ n) {r : ℝ} (hr : 0 ≤ r) :
     chartCkSeminorm x (selfChartCompacts x K) k hk f ≤ r ↔
@@ -97,8 +101,8 @@ theorem norm_iteratedDeriv_le_chartDerivativeSeminorm (f : C^n⟮𝓘(𝕜), �
     ‖iteratedDeriv m f z‖ ≤ chartDerivativeSeminorm x (selfChartCompacts x K) m hm f :=
   (chartDerivativeSeminorm_selfChartCompacts_le_iff f x K m hm (apply_nonneg _ _)).mp le_rfl z hz
 
-/-- The norm of an ordinary iterated derivative of order at most `k` at a point of the compact
-set is at most the compact `C^k` seminorm. -/
+/-- The norm of an ordinary iterated derivative of order at most {lean}`k` at a point of the compact
+set is at most the compact $`C^k` seminorm. -/
 theorem norm_iteratedDeriv_le_chartCkSeminorm (f : C^n⟮𝓘(𝕜), 𝕜; 𝓘(𝕜, F), F⟯)
     (x : 𝕜) (K : Compacts 𝕜) (k : ℕ) (hk : k ≤ n) {m : ℕ} (hm : m ≤ k) {z : 𝕜} (hz : z ∈ K) :
     ‖iteratedDeriv m f z‖ ≤ chartCkSeminorm x (selfChartCompacts x K) k hk f :=

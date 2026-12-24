@@ -40,8 +40,8 @@ restricting scalars.
   around a point, in the atlas or not, detects whether it is an interior or a boundary point.
 * {forward}`ModelWithCorners.mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional`
   and {forward}`ModelWithCorners.mem_boundary_iff_mem_frontier_range_of_finiteDimensional`: the same
-  for the extended preferred chart and the interior set {name}`ModelWithCorners.interior` $`I` $`M`, and for membership in the
-  boundary set {name}`ModelWithCorners.boundary` $`I` $`M`.
+  for the extended preferred chart and the interior set {name}`ModelWithCorners.interior` $`I` $`M`,
+  and for membership in the boundary set {name}`ModelWithCorners.boundary` $`I` $`M`.
 * {forward}`ModelWithCorners.isOpen_interior_of_finiteDimensional`,
   {forward}`ModelWithCorners.isClosed_boundary_of_finiteDimensional`: the interior is open and the
   boundary is closed.
@@ -55,15 +55,15 @@ restricting scalars.
 
 As a consequence, let $`A` be a subset of a finite-dimensional real normed space $`E`, and let
 $`\varphi` be a homeomorphism from an open subset of $`A` onto an open subset of the half-space
-model {name}`EuclideanHalfSpace` $`m` times $`V`, where $`m + \dim V = \dim E`. A point $`y` of the source of
-$`\varphi` which is not an interior point of $`A` in $`E` is sent to the boundary hyperplane: the
-zeroth coordinate of $`\varphi y` vanishes
+model {name}`EuclideanHalfSpace` $`m` times $`V`, where $`m + \dim V = \dim E`. A point $`y` of the
+source of $`\varphi` which is not an interior point of $`A` in $`E` is sent to the boundary
+hyperplane: the zeroth coordinate of $`\varphi y` vanishes
 ({forward}`OpenPartialHomeomorph.coe_fst_apply_zero_eq_zero_of_notMem_interior`). This is the form
 needed when an arbitrary chart of a subset with nonempty frontier, such as a closed ball, takes
 values in a half-space model. Otherwise $`\varphi y` would be an interior point of the half-space
-model, and the inverse $`\varphi^{-1}`, a continuous injection into $`E` with image in $`A`, would carry a
-neighbourhood of $`\varphi y` onto a neighbourhood of $`y`, so $`y` would be an interior point of
-$`A`.
+model, and the inverse $`\varphi^{-1}`, a continuous injection into $`E` with image in $`A`, would
+carry a neighbourhood of $`\varphi y` onto a neighbourhood of $`y`, so $`y` would be an interior
+point of $`A`.
 
 The reduction from $`\mathbb{k}` to $`\mathbb{R}` in
 {forward}`ContinuousOn.isInteriorPoint_of_injOn` follows Mathlib's

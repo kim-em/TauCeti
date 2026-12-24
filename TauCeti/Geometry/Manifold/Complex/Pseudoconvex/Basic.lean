@@ -7,39 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.LeviForm
 public import TauCeti.Topology.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global perturbation tolerances for strong pseudoconvexity
 
-Strong `q`-pseudoconvexity on a complex manifold survives sufficiently small changes of the real
+Strong $`q`-pseudoconvexity on a complex manifold survives sufficiently small changes of the real
 second derivatives in holomorphic charts. On a noncompact manifold there need not be a uniform
 positive tolerance. Given a locally finite closed family subordinate to holomorphic charts, we
 construct one positive continuous tolerance on the manifold which works simultaneously in every
 chosen chart on its assigned closed set. A perturbation need only satisfy the bound in one of
 these charts at each point.
 
-The construction uses the openness of Levi positivity on a complex positive subspace and a
-partition of unity to minorize the chartwise tolerances from
-`TauCeti.exists_continuousOn_pos_forall_isStronglyPseudoconvexAt`. It does not require a globally
-chosen positive subbundle, and it does not compare Hessians in preferred charts whose centres vary.
-The final theorem retains the actual manifold Morse-index bound at critical points of the
-perturbed function.
-These are quantitative perturbation statements; no topology on a space of smooth maps is defined
-here.
+The construction uses the openness of Levi positivity on a complex positive subspace and a partition
+of unity to minorize the chartwise tolerances from
+{name}`TauCeti.exists_continuousOn_pos_forall_isStronglyPseudoconvexAt`. It does not require a
+globally chosen positive subbundle, and it does not compare Hessians in preferred charts whose
+centres vary. The final theorem retains the actual manifold Morse-index bound at critical points of
+the perturbed function. These are quantitative perturbation statements; no topology on a space of
+smooth maps is defined here.
 
 ## Main results
 
-* `TauCeti.exists_continuous_pos_forall_isManifoldStronglyPseudoconvexAt`: a simultaneous
+* {forward}`TauCeti.exists_continuous_pos_forall_isManifoldStronglyPseudoconvexAt`: a simultaneous
   tolerance for an arbitrary locally finite closed chart family.
-* `exists_locallyFinite_isClosed_forall_isManifoldStronglyPseudoconvexAt_and_manifoldMorseIndex_le`:
-  construct the closed refinement and tolerance from any holomorphic chart cover;
-  controlled perturbations retain strong
-  `q`-pseudoconvexity and the real Morse-index bound at critical points.
+* {forward (full := TauCeti.exists_locallyFinite_isClosed_forall_isManifoldStronglyPseudoconvexAt_and_manifoldMorseIndex_le)}`exists_locallyFinite_isClosed_forall_isManifoldStronglyPseudoconvexAt_and_manifoldMorseIndex_le`:
+  construct the closed refinement and tolerance from any holomorphic chart cover; controlled
+  perturbations retain strong $`q`-pseudoconvexity and the real Morse-index bound at critical
+  points.
 
 ## References
 
-* R. Hain, *Notes on the Morse theory of complex manifolds*, Section 2.
-* M. Hirsch, *Differential Topology*, Chapter 2, Section 1 (varying chartwise tolerances).
+* R. Hain, _Notes on the Morse theory of complex manifolds_, Section 2.
+* M. Hirsch, _Differential Topology_, Chapter 2, Section 1 (varying chartwise tolerances).
 -/
 
 public section
@@ -56,10 +58,11 @@ section ChartFamily
 
 variable [NormalSpace M] [ParacompactSpace M]
 
-/-- A strongly `q`-pseudoconvex real `C²` function admits a single positive continuous perturbation
-tolerance for all charts in any locally finite closed chart family. At a point of an assigned
-closed set, controlling the second derivative in that chart suffices; the perturbing function
-needs only real `C²` regularity at that point. The closed sets need not cover the manifold. -/
+/-- A strongly {lean}`q`-pseudoconvex real $`C^2` function admits a single positive continuous
+perturbation tolerance for all charts in any locally finite closed chart family. At a point of an
+assigned closed set, controlling the second derivative in that chart suffices; the perturbing
+function needs only real $`C^2` regularity at that point. The closed sets need not cover the
+manifold. -/
 theorem exists_continuous_pos_forall_isManifoldStronglyPseudoconvexAt
     (q : ℕ) {f : M → ℝ} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 f)
     (hpos : ∀ x, IsManifoldStronglyPseudoconvexAt E q f x)
@@ -110,8 +113,8 @@ section Cover
 variable [IsManifold 𝓘(ℂ, E) 2 M] [NormalSpace M] [ParacompactSpace M]
 
 /-- Every holomorphic chart cover admits a locally finite closed refinement and a positive
-continuous tolerance preserving strong `q`-pseudoconvexity of a real `C²` function. Any real `C²`
-perturbation satisfying the coordinate second-derivative bounds retains the real Morse-index
+continuous tolerance preserving strong {lean}`q`-pseudoconvexity of a real $`C^2` function. Any real
+$`C^2` perturbation satisfying the coordinate second-derivative bounds retains the real Morse-index
 bound at its critical points. No properness or nondegeneracy is asserted. -/
 theorem
   exists_locallyFinite_isClosed_forall_isManifoldStronglyPseudoconvexAt_and_manifoldMorseIndex_le

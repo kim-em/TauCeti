@@ -8,21 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 
+set_option doc.verso true
+
 /-!
 # Invertibility of pullback on holomorphic stalks
 
-For a function analytic near a point, pullback on holomorphic stalks is an isomorphism
-exactly when the derivative is nonzero. In fact, surjectivity alone suffices: a preimage of
-the coordinate germ provides a holomorphic left inverse, so the chain rule forces a nonzero
-derivative. Conversely, the analytic inverse function theorem supplies a local analytic inverse,
-along which pullback is bijective (`stalkPullback_bijective`).
+For a function analytic near a point, pullback on holomorphic stalks is an isomorphism exactly when
+the derivative is nonzero. In fact, surjectivity alone suffices: a preimage of the coordinate germ
+provides a holomorphic left inverse, so the chain rule forces a nonzero derivative. Conversely, the
+analytic inverse function theorem supplies a local analytic inverse, along which pullback is
+bijective
+({name (full := TauCeti.holomorphicStructureSheaf.stalkPullback_bijective)}`stalkPullback_bijective`).
 
 These criteria concern the native structure-sheaf stalks, including their entire germ maps,
 not merely their residue fields. They recognize inverses of maps on branches of nodal curves.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §1 (holomorphic local coordinates).
+* Otto Forster, _Lectures on Riemann Surfaces_, §1 (holomorphic local coordinates).
 -/
 
 public noncomputable section

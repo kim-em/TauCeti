@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposition with a rescaling of a normed space
 
-A map `u : V → M` from a real normed space to a manifold that is `Cⁿ` on a set `U` stays `Cⁿ`
-after precomposition with the rescaling `w ↦ c + ε • w`, on the preimage of `U`
-(`ContMDiffOn.comp_add_smul`).
+A map $`u : V \to M` from a real normed space to a manifold that is $`C^n` on a set $`U` stays
+$`C^n` after precomposition with the rescaling $`w \mapsto c + \varepsilon \cdot w`, on the preimage
+of $`U` ({forward}`ContMDiffOn.comp_add_smul`).
 -/
 
 public section
@@ -25,8 +28,8 @@ variable {V E H M : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAdd
   [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
   [ChartedSpace H M]
 
-/-- A map `u` which is `Cⁿ` on `U` stays `Cⁿ` after precomposition with the rescaling
-`w ↦ c + ε • w`, on the preimage of `U`. -/
+/-- A map {lean}`u` which is $`C^n` on {lean}`U` stays $`C^n` after precomposition with the
+rescaling $`w \mapsto c + \varepsilon \cdot w`, on the preimage of {lean}`U`. -/
 theorem ContMDiffOn.comp_add_smul {n : WithTop ℕ∞} {u : V → M} {U : Set V}
     (hu : ContMDiffOn 𝓘(ℝ, V) I n u U) (c : V) (ε : ℝ) :
     ContMDiffOn 𝓘(ℝ, V) I n (fun w ↦ u (c + ε • w)) ((fun w ↦ c + ε • w) ⁻¹' U) :=

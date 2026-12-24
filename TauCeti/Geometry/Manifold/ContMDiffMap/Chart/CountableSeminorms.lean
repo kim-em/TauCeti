@@ -11,20 +11,24 @@ public import TauCeti.Geometry.Manifold.ExtChartAt
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cofinal compact chart seminorms
 
-A chart cover controls every compact chart C^k seminorm by finitely many chart seminorms from
-the cover. Compact pieces subordinate to a finite subcover reduce the estimate to the native
-quantitative coordinate-change bounds. Compact exhaustions then give a countable cofinal family
-when the chosen chart index is countable. The coefficient space may be any normed space.
-Restricting the coordinate derivatives to the compact pieces of the exhaustions gives the linear
-map `ContMDiffMap.chartExhaustionJet` into a product of supremum-norm spaces of continuous maps,
-which induces the weak Whitney topology (`ContMDiffMap.isInducing_chartExhaustionJet`).
+A chart cover controls every compact chart C^k seminorm by finitely many chart seminorms from the
+cover. Compact pieces subordinate to a finite subcover reduce the estimate to the native
+quantitative coordinate-change bounds. Compact exhaustions then give a countable cofinal family when
+the chosen chart index is countable. The coefficient space may be any normed space. Restricting the
+coordinate derivatives to the compact pieces of the exhaustions gives the linear map
+{forward}`ContMDiffMap.chartExhaustionJet` into a product of supremum-norm spaces of continuous
+maps, which induces the weak Whitney topology
+({forward}`ContMDiffMap.isInducing_chartExhaustionJet`).
 
 These are the compact-cover estimates for the weak Whitney topology, as in Hirsch,
-*Differential Topology*, Chapter 2, §1.
+_Differential Topology_, Chapter 2, §1.
 -/
 
 public section
@@ -42,9 +46,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {ι : Type*} (c : ι → M)
   (hcover : ∀ x : M, ∃ i, x ∈ (extChartAt I (c i)).source)
 
-/-- If compact pieces `P i`, `i ∈ t`, of a chart target cover a compact set `L`, and the chart
-seminorm of `f` on each piece is bounded by `C i ≥ 0` times a real `ρ ≥ 0`, then the chart
-seminorm of `f` on `L` is bounded by `1 + ∑ i ∈ t, C i` times `ρ`. -/
+/-- If compact pieces $`P(i)`, $`i \in t`, of a chart target cover a compact set {lean}`L`, and the
+chart seminorm of {lean}`f` on each piece is bounded by $`C i \ge 0` times a real $`\rho \ge 0`,
+then the chart seminorm of {lean}`f` on {lean}`L` is bounded by {lean}`1 + ∑ i ∈ t, C i` times
+{lean}`ρ`. -/
 theorem chartCkSeminorm_le_of_subset_biUnion {κ : Type*} (x : M)
     (L : TopologicalSpace.Compacts (extChartAt I x).target) (t : Finset κ)
     (P : κ → TopologicalSpace.Compacts (extChartAt I x).target)
@@ -176,10 +181,10 @@ theorem withSeminorms_chartExhaustion
     simpa only [LinearMap.id_apply, chartSeminormFamily_apply] using
       hderiv.trans (hbound f)
 
-/-- The coordinate derivatives of order at most `n` in the charts at the points `c i`, restricted
-to the compact pieces of chosen exhaustions `A i` of the chart targets, each in its
-supremum-norm space of continuous maps. The component at `(i, l, m)` is the `m`-th derivative in
-the chart at `c i`, restricted to the `l`-th compact piece of `A i`. -/
+/-- The coordinate derivatives of order at most {lean}`n` in the charts at the points $`c(i)`,
+restricted to the compact pieces of chosen exhaustions $`A(i)` of the chart targets, each in its
+supremum-norm space of continuous maps. The component at $`(i, l, m)` is the $`m`-th derivative in
+the chart at $`c(i)`, restricted to the $`l`-th compact piece of $`A(i)`. -/
 noncomputable def chartExhaustionJet (A : ∀ i, CompactExhaustion (extChartAt I (c i)).target) :
     C^n⟮I, M; 𝓘(𝕜, F), F⟯ →ₗ[𝕜]
       ∀ j : ι × ℕ × {m : ℕ // m ≤ n},
@@ -190,7 +195,7 @@ noncomputable def chartExhaustionJet (A : ∀ i, CompactExhaustion (extChartAt I
       Σ x : M, {m : ℕ // m ≤ n} × TopologicalSpace.Compacts (extChartAt I x).target)) ∘ₗ
     compactChartJet
 
-/-- A component of `chartExhaustionJet` is the corresponding chart derivative, restricted to
+/-- A component of {name}`chartExhaustionJet` is the corresponding chart derivative, restricted to
 the corresponding compact piece. -/
 -- Spell out the chart target in the coercion type, as for compactChartJet_apply.
 @[simp]
@@ -205,7 +210,7 @@ theorem chartExhaustionJet_apply (A : ∀ i, CompactExhaustion (extChartAt I (c 
   -- The compact piece, bundled as a compact set, coerces back to the same set.
   compactChartJet_apply f ⟨c j.1, j.2.2, ⟨A j.1 j.2.1, (A j.1).isCompact j.2.1⟩⟩
 
-/-- The supremum norm of a component of `chartExhaustionJet` is the compact chart derivative
+/-- The supremum norm of a component of {name}`chartExhaustionJet` is the compact chart derivative
 seminorm on the corresponding compact piece. -/
 theorem norm_chartExhaustionJet_apply (A : ∀ i, CompactExhaustion (extChartAt I (c i)).target)
     (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) (i : ι) (l m : ℕ) (hm : m ≤ n) :

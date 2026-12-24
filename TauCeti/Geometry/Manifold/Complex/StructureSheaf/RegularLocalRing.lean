@@ -11,52 +11,57 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Noetherian
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Regular
 public import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
 import Mathlib.Algebra.Module.SpanRankOperations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate parameters of regular holomorphic local rings
 
-The local ring of holomorphic germs on a finite-dimensional complex manifold without boundary
-is regular, of Krull dimension equal to the complex dimension of the model
-(`TauCeti.holomorphicStructureSheaf.stalkIsRegularLocalRing`,
-`TauCeti.holomorphicStructureSheaf.ringKrullDim_stalk`). Its maximal ideal needs exactly that many
-generators (`TauCeti.holomorphicStructureSheaf.spanFinrank_maximalIdeal_stalk`), and its
-embedding dimension (the dimension of the cotangent space) equals `Module.finrank ℂ E`
-(`TauCeti.holomorphicStructureSheaf.finrank_cotangentSpace_stalk`).
+The local ring of holomorphic germs on a finite-dimensional complex manifold without boundary is
+regular, of Krull dimension equal to the complex dimension of the model
+({name}`TauCeti.holomorphicStructureSheaf.stalkIsRegularLocalRing`,
+{name}`TauCeti.holomorphicStructureSheaf.ringKrullDim_stalk`). Its maximal ideal needs exactly that
+many generators ({forward}`TauCeti.holomorphicStructureSheaf.spanFinrank_maximalIdeal_stalk`), and
+its embedding dimension (the dimension of the cotangent space) equals
+$`\operatorname{finrank}_{\mathbb{C}} E`
+({forward}`TauCeti.holomorphicStructureSheaf.finrank_cotangentSpace_stalk`).
 
-The same regularity, Krull dimension, and maximal-ideal rank facts hold at any point in the
-domain of a single holomorphic chart (`OpenPartialHomeomorph.isRegularLocalRing_holomorphicStalk`,
-`OpenPartialHomeomorph.ringKrullDim_holomorphicStalk`,
-`OpenPartialHomeomorph.spanFinrank_maximalIdeal_holomorphicStalk`), without a global manifold
-instance.
+The same regularity, Krull dimension, and maximal-ideal rank facts hold at any point in the domain
+of a single holomorphic chart ({name}`OpenPartialHomeomorph.isRegularLocalRing_holomorphicStalk`,
+{name}`OpenPartialHomeomorph.ringKrullDim_holomorphicStalk`,
+{forward}`OpenPartialHomeomorph.spanFinrank_maximalIdeal_holomorphicStalk`), without a global
+manifold instance.
 
 Centered coordinates in any holomorphic chart along any duplicate-free list of basis indices form
 a regular sequence, not merely a generating family of the maximal ideal
-(`OpenPartialHomeomorph.isRegular_map_holomorphicLinearCoordinateGerm`). Thus successive
+({forward}`OpenPartialHomeomorph.isRegular_map_holomorphicLinearCoordinateGerm`). Thus successive
 coordinate equations are non-zero-divisors on the successive quotients. This is the local algebra
 underlying smooth holomorphic zero sets. The generator count and embedding dimension also apply to
 the native complex-smooth sheaf stalks through their canonical comparison with holomorphic germs.
 
 ## Main declarations
 
-* `OpenPartialHomeomorph.spanFinrank_maximalIdeal_holomorphicStalk`: chart-local maximal-ideal
-  generator count.
-* `TauCeti.holomorphicStructureSheaf.spanFinrank_maximalIdeal_stalk`,
-  `TauCeti.holomorphicStructureSheaf.finrank_cotangentSpace_stalk`: the minimal number of
-  generators of the maximal ideal and the embedding dimension equal `Module.finrank ℂ E`.
-* `TauCeti.holomorphicStructureSheaf.spanFinrank_ker_eval`: the kernel of evaluation needs
-  `Module.finrank ℂ E` generators.
-* `TauCeti.holomorphicStructureSheaf.spanFinrank_maximalIdeal_smoothStalk`,
-  `TauCeti.holomorphicStructureSheaf.finrank_cotangentSpace_smoothStalk`: the corresponding results
-  for Mathlib's complex-smooth structure sheaf.
-* `OpenPartialHomeomorph.isRegular_map_holomorphicLinearCoordinateGerm`,
-  `OpenPartialHomeomorph.isRegular_ofFn_holomorphicLinearCoordinateGerm`: any duplicate-free tuple
-  of centered coordinate germs of a holomorphic chart along a basis forms a regular sequence on
-  `𝒪_{X, x}`.
+* {forward}`OpenPartialHomeomorph.spanFinrank_maximalIdeal_holomorphicStalk`: chart-local
+  maximal-ideal generator count.
+* {forward}`TauCeti.holomorphicStructureSheaf.spanFinrank_maximalIdeal_stalk`,
+  {forward}`TauCeti.holomorphicStructureSheaf.finrank_cotangentSpace_stalk`: the minimal number of
+  generators of the maximal ideal and the embedding dimension equal
+  $`\operatorname{finrank}_{\mathbb{C}} E`.
+* {forward}`TauCeti.holomorphicStructureSheaf.spanFinrank_ker_eval`: the kernel of evaluation needs
+  $`\operatorname{finrank}_{\mathbb{C}} E` generators.
+* {forward}`TauCeti.holomorphicStructureSheaf.spanFinrank_maximalIdeal_smoothStalk`,
+  {forward}`TauCeti.holomorphicStructureSheaf.finrank_cotangentSpace_smoothStalk`: the corresponding
+  results for Mathlib's complex-smooth structure sheaf.
+* {forward}`OpenPartialHomeomorph.isRegular_map_holomorphicLinearCoordinateGerm`,
+  {forward}`OpenPartialHomeomorph.isRegular_ofFn_holomorphicLinearCoordinateGerm`: any
+  duplicate-free tuple of centered coordinate germs of a holomorphic chart along a basis forms a
+  regular sequence on $`\mathcal{O}_{X, x}`.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II.
 -/
 
 public noncomputable section
@@ -75,7 +80,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {X : Type} [TopologicalSpace X] [ChartedSpace H X]
 
 /-- The minimal number of generators of the maximal ideal of the holomorphic stalk at any point in
-the domain of a holomorphic chart equals `Module.finrank ℂ E`. -/
+the domain of a holomorphic chart equals {lean}`Module.finrank ℂ E`. -/
 theorem spanFinrank_maximalIdeal_holomorphicStalk (e : OpenPartialHomeomorph X H)
     (he : e ∈ IsManifold.maximalAtlas I 1 X) {x : X} (hx : x ∈ e.source) :
     (maximalIdeal ((holomorphicStructureSheaf I X).presheaf.stalk x)).spanFinrank =
@@ -92,9 +97,10 @@ section Coordinates
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   {X : Type} [TopologicalSpace X] [ChartedSpace E X]
 
-/-- **Centered local coordinates form a regular sequence.** For any holomorphic chart `e` at `x`,
-any basis `b` of `E`, and any duplicate-free list `l` of indices of `b`, the centered linear
-coordinate germs `y ↦ b.coord i (e y - e x)` along `l` form a regular sequence on `𝒪_{X, x}`. -/
+/-- *Centered local coordinates form a regular sequence.* For any holomorphic chart {lean}`e` at
+{lean}`x`, any basis {lean}`b` of {lean}`E`, and any duplicate-free list {lean}`l` of indices of
+{lean}`b`, the centered linear coordinate germs {lean}`fun (i : ι) (y : X) ↦ b.coord i (e y - e x)`
+along {lean}`l` form a regular sequence on $`\mathcal{O}_{X, x}`. -/
 theorem isRegular_map_holomorphicLinearCoordinateGerm (e : OpenPartialHomeomorph X E)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) 1 X) {ι : Type*} (b : Module.Basis ι ℂ E) {x : X}
     (hx : x ∈ e.source) {l : List ι} (hl : l.Nodup) :

@@ -8,23 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.Complex.ClosedUpperHalfPlane
 public import TauCeti.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bordered holomorphic groupoid
 
-`TauCeti.borderedHolomorphicGroupoid` is the structure groupoid on the closed upper half-plane
-whose members are the open partial homeomorphisms that are smooth up to the real boundary and
-complex differentiable at the points of positive imaginary part. A charted space modelled on the
+{forward}`TauCeti.borderedHolomorphicGroupoid` is the structure groupoid on the closed upper
+half-plane whose members are the open partial homeomorphisms that are smooth up to the real boundary
+and complex differentiable at the points of positive imaginary part. A charted space modelled on the
 closed upper half-plane with this groupoid is a Riemann surface with boundary.
 
-The groupoid is contained in the smooth groupoid of `closedUpperHalfPlaneModel`, so such a space
-is a smooth manifold with boundary. By `ClosedUpperHalfPlane.isManifold_euclideanHalfSpace`, after
-reading the charts in Mathlib's native half-space coordinates it is also a smooth manifold modelled
-on `𝓡∂ 2`. Members send real boundary points to real boundary points, and points of positive
-imaginary part to points of positive imaginary part, by
-`ClosedUpperHalfPlane.im_eq_zero_iff_of_mem_contDiffGroupoid` and
-`ClosedUpperHalfPlane.im_pos_iff_of_mem_contDiffGroupoid` applied through
-`borderedHolomorphicGroupoid_le_contDiffGroupoid`.
+The groupoid is contained in the smooth groupoid of
+{forward_lean (ns := TauCeti.ClosedUpperHalfPlane)}`closedUpperHalfPlaneModel`, so such a space is a
+smooth manifold with boundary. By
+{name (full := TauCeti.ClosedUpperHalfPlane.isManifold_euclideanHalfSpace)}`ClosedUpperHalfPlane.isManifold_euclideanHalfSpace`,
+after reading the charts in Mathlib's native half-space coordinates it is also a smooth manifold
+modelled on $`\mathcal{R}\partial 2`. Members send real boundary points to real boundary points, and
+points of positive imaginary part to points of positive imaginary part, by
+{name (full := TauCeti.ClosedUpperHalfPlane.im_eq_zero_iff_of_mem_contDiffGroupoid)}`ClosedUpperHalfPlane.im_eq_zero_iff_of_mem_contDiffGroupoid`
+and
+{name (full := TauCeti.ClosedUpperHalfPlane.im_pos_iff_of_mem_contDiffGroupoid)}`ClosedUpperHalfPlane.im_pos_iff_of_mem_contDiffGroupoid`
+applied through
+{forward (full := TauCeti.borderedHolomorphicGroupoid_le_contDiffGroupoid)}`borderedHolomorphicGroupoid_le_contDiffGroupoid`.
 
 The real derivative, within the closed upper half-plane, of a member is complex linear at every
 point of its source, real boundary points included: in the interior this is complex
@@ -32,45 +39,45 @@ differentiability, and at a boundary point the derivative is a limit of interior
 since the member is smooth up to the boundary. Consequently the tangent coordinate changes of a
 Riemann surface with boundary are complex linear.
 
-The translation `z ↦ z + 1` and the dilation `z ↦ 2z` are members. The reflection `z ↦ -conj z`
-preserves the closed upper half-plane and the real axis but is not a member, since it is
-antiholomorphic. The translation `z ↦ z + I` is not even the restriction of an open partial
-homeomorphism defined near `0`, since its image of a relatively open neighbourhood of `0` misses
-the points of imaginary part less than one.
+The translation $`z \mapsto z + 1` and the dilation $`z \mapsto 2z` are members. The reflection
+$`z \mapsto -\overline{z}` preserves the closed upper half-plane and the real axis but is not a
+member, since it is antiholomorphic. The translation $`z \mapsto z + I` is not even the restriction
+of an open partial homeomorphism defined near $`0`, since its image of a relatively open
+neighbourhood of $`0` misses the points of imaginary part less than one.
 
 ## Main definitions
 
-* `TauCeti.borderedHolomorphicGroupoid`: the bordered holomorphic groupoid.
-* `TauCeti.ClosedUpperHalfPlane.interiorHolomorphicPregroupoid`: the auxiliary pregroupoid
+* {forward}`TauCeti.borderedHolomorphicGroupoid`: the bordered holomorphic groupoid.
+* {forward}`TauCeti.ClosedUpperHalfPlane.interiorHolomorphicPregroupoid`: the auxiliary pregroupoid
   describing the interior condition.
 
 ## Main results
 
-* `TauCeti.mem_borderedHolomorphicGroupoid_iff`: membership is smoothness up to the boundary
-  together with complex differentiability of the map and of its inverse in the interior.
-* `TauCeti.borderedHolomorphicGroupoid_le_contDiffGroupoid`: members are smooth, so a charted
-  space with this groupoid is a smooth manifold
-  (`TauCeti.isManifold_of_hasGroupoid_borderedHolomorphicGroupoid`), and every bordered holomorphic
-  chart lies in the `C^n` maximal atlas for `n ≤ ∞`
-  (`TauCeti.borderedHolomorphicGroupoid_maximalAtlas_subset`).
-* `TauCeti.ofSet_mem_borderedHolomorphicGroupoid` and
-  `TauCeti.closedUnderRestriction_borderedHolomorphicGroupoid`: the groupoid contains the
+* {forward}`TauCeti.mem_borderedHolomorphicGroupoid_iff`: membership is smoothness up to the
+  boundary together with complex differentiability of the map and of its inverse in the interior.
+* {forward}`TauCeti.borderedHolomorphicGroupoid_le_contDiffGroupoid`: members are smooth, so a
+  charted space with this groupoid is a smooth manifold
+  ({forward}`TauCeti.isManifold_of_hasGroupoid_borderedHolomorphicGroupoid`), and every bordered
+  holomorphic chart lies in the $`C^n` maximal atlas for $`n \le \infty`
+  ({forward}`TauCeti.borderedHolomorphicGroupoid_maximalAtlas_subset`).
+* {forward}`TauCeti.ofSet_mem_borderedHolomorphicGroupoid` and
+  {forward}`TauCeti.closedUnderRestriction_borderedHolomorphicGroupoid`: the groupoid contains the
   restrictions of the identity to open sets, so it is closed under restriction and open subsets
   of a Riemann surface with boundary are again Riemann surfaces with boundary.
-* `TauCeti.mem_borderedHolomorphicGroupoid_of_contDiffAt`: a partial homeomorphism given in the
-  ambient coordinate, in both directions, by functions that are complex analytic at each point of
-  its source and target is a member.
-* `TauCeti.ClosedUpperHalfPlane.fderivWithin_apply_smul_of_mem_borderedHolomorphicGroupoid`: the
-  derivative of a member is complex linear, also at boundary points.
-* `TauCeti.ClosedUpperHalfPlane.tangentCoordChange_smul`: the tangent coordinate changes of a
-  Riemann surface with boundary are complex linear.
-* `TauCeti.ClosedUpperHalfPlane.toOpenPartialHomeomorph_mem_borderedHolomorphicGroupoid`: a
+* {forward}`TauCeti.mem_borderedHolomorphicGroupoid_of_contDiffAt`: a partial homeomorphism given in
+  the ambient coordinate, in both directions, by functions that are complex analytic at each point
+  of its source and target is a member.
+* {forward}`TauCeti.ClosedUpperHalfPlane.fderivWithin_apply_smul_of_mem_borderedHolomorphicGroupoid`:
+  the derivative of a member is complex linear, also at boundary points.
+* {forward}`TauCeti.ClosedUpperHalfPlane.tangentCoordChange_smul`: the tangent coordinate changes of
+  a Riemann surface with boundary are complex linear.
+* {forward}`TauCeti.ClosedUpperHalfPlane.toOpenPartialHomeomorph_mem_borderedHolomorphicGroupoid`: a
   homeomorphism given by entire functions in both directions is a member.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 2.4 and Appendix C, for Riemann surfaces with
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 2.4 and Appendix C, for Riemann surfaces with
   boundary and their holomorphic atlases.
 -/
 
@@ -90,9 +97,9 @@ set, take a value of positive imaginary part and are complex differentiable in t
 coordinate. Requiring interior points to go to interior points makes the property stable under
 composition. For open partial homeomorphisms that are smooth up to the boundary, the condition that
 interior points go to interior points is automatic
-(`ClosedUpperHalfPlane.im_pos_iff_of_mem_contDiffGroupoid`), so only complex differentiability
-remains; see `ClosedUpperHalfPlane.interiorHolomorphicPregroupoid_property_source_iff` and
-`TauCeti.mem_borderedHolomorphicGroupoid_iff`. -/
+({name}`ClosedUpperHalfPlane.im_pos_iff_of_mem_contDiffGroupoid`), so only complex differentiability
+remains; see {forward}`ClosedUpperHalfPlane.interiorHolomorphicPregroupoid_property_source_iff` and
+{forward}`TauCeti.mem_borderedHolomorphicGroupoid_iff`. -/
 def interiorHolomorphicPregroupoid : Pregroupoid ClosedUpperHalfPlane where
   property f u := ∀ x ∈ u, 0 < (x : ℂ).im →
     0 < (f x : ℂ).im ∧
@@ -121,7 +128,7 @@ def interiorHolomorphicPregroupoid : Pregroupoid ClosedUpperHalfPlane where
         (by simpa using hu.mem_nhds hx)
     exact hmem.mono fun w hw ↦ by simp [hfg _ hw]
 
-/-- The defining property of `interiorHolomorphicPregroupoid`. -/
+/-- The defining property of {name}`interiorHolomorphicPregroupoid`. -/
 theorem interiorHolomorphicPregroupoid_property_iff
     {f : ClosedUpperHalfPlane → ClosedUpperHalfPlane} {u : Set ClosedUpperHalfPlane} :
     interiorHolomorphicPregroupoid.property f u ↔ ∀ x ∈ u, 0 < (x : ℂ).im →
@@ -164,8 +171,8 @@ theorem borderedHolomorphicGroupoid_le_contDiffGroupoid :
     borderedHolomorphicGroupoid ≤ contDiffGroupoid ∞ closedUpperHalfPlaneModel :=
   inf_le_left
 
-/-- Every bordered holomorphic chart belongs to the `C^n` maximal atlas of
-`closedUpperHalfPlaneModel` for any `n ≤ ∞`. -/
+/-- Every bordered holomorphic chart belongs to the $`C^n` maximal atlas of
+{name}`closedUpperHalfPlaneModel` for any $`n \le \infty`. -/
 theorem borderedHolomorphicGroupoid_maximalAtlas_subset {M : Type*} [TopologicalSpace M]
     [ChartedSpace ClosedUpperHalfPlane M] {n : ℕ∞ω} (hn : n ≤ ∞) :
     borderedHolomorphicGroupoid.maximalAtlas M ⊆
@@ -390,7 +397,7 @@ theorem twoMul_mem_borderedHolomorphicGroupoid :
   toOpenPartialHomeomorph_mem_borderedHolomorphicGroupoid (F := (2 * ·)) (G := (2⁻¹ * ·))
     (by fun_prop) (by fun_prop) coe_twoMul coe_twoMul_symm
 
-/-- The reflection `z ↦ -conj z`, as a homeomorphism of the closed upper half-plane. -/
+/-- The reflection $`z \mapsto -\overline{z}`, as a homeomorphism of the closed upper half-plane. -/
 def negConj : ClosedUpperHalfPlane ≃ₜ ClosedUpperHalfPlane :=
   (conjLIE.toHomeomorph.trans (Homeomorph.neg ℂ)).subtype fun z ↦ by simp
 
@@ -398,8 +405,8 @@ def negConj : ClosedUpperHalfPlane ≃ₜ ClosedUpperHalfPlane :=
 theorem coe_negConj (z : ClosedUpperHalfPlane) : (negConj z : ℂ) = -conj (z : ℂ) := by
   simp [negConj]
 
-/-- The reflection `z ↦ -conj z` preserves the closed upper half-plane and the real axis, but it
-is antiholomorphic, so it is not a bordered holomorphic chart change. -/
+/-- The reflection $`z \mapsto -\overline{z}` preserves the closed upper half-plane and the real
+axis, but it is antiholomorphic, so it is not a bordered holomorphic chart change. -/
 theorem negConj_notMem_borderedHolomorphicGroupoid :
     negConj.toOpenPartialHomeomorph ∉ borderedHolomorphicGroupoid := by
   intro hmem
@@ -413,9 +420,9 @@ theorem negConj_notMem_borderedHolomorphicGroupoid :
   exact (eventually_coe_closedUpperHalfPlaneModel_symm (by simp)).mono fun w hw ↦ by
     simp [hw]
 
-/-- The translation `z ↦ z + I` is not the restriction of any open partial homeomorphism of the
-closed upper half-plane whose source contains `0`: the image of a relatively open neighbourhood
-of `0` would be relatively open, but it misses the points of imaginary part less than one. -/
+/-- The translation $`z \mapsto z + I` is not the restriction of any open partial homeomorphism of
+the closed upper half-plane whose source contains $`0`: the image of a relatively open neighbourhood
+of $`0` would be relatively open, but it misses the points of imaginary part less than one. -/
 theorem not_exists_openPartialHomeomorph_add_I :
     ¬ ∃ e : OpenPartialHomeomorph ClosedUpperHalfPlane ClosedUpperHalfPlane,
       ofReal 0 ∈ e.source ∧ ∀ z ∈ e.source, (e z : ℂ) = z + I := by

@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Analysis.Normed.Group.CompactSupport
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Extension.Basic
 
+set_option doc.verso true
+
 /-!
 # Ambient realization of product tests on a cone
 

@@ -9,38 +9,43 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Topology
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of manifold-valued maps are continuous
 
-A jointly `C^n` map `P × M → N` between manifolds is a family of `C^n` maps `M → N` indexed by
-`P`, and this file proves that the family is continuous for the weak Whitney topology on
-`C^n⟮I, M; J, N⟯`. This is the direction that turns the object a proof produces, a smooth map on
-a product, into the object a homotopy-theoretic statement needs, a map into a function space.
-Nothing is claimed in the reverse direction: an arbitrary continuous family into the map space
-need not be smooth on the product.
+A jointly $`C^n` map $`P \times M \to N` between manifolds is a family of $`C^n` maps $`M \to N`
+indexed by $`P`, and this file proves that the family is continuous for the weak Whitney topology on
+$`C^n\langle I, M; J, N\rangle`, the space {name}`ContMDiffMap` of $`C^n` maps from $`M` to $`N`
+with respect to $`I` and $`J`. This is the direction that turns the object a proof produces, a
+smooth map on a product, into the object a homotopy-theoretic statement needs, a map into a function
+space. Nothing is claimed in the reverse direction: an arbitrary continuous family into the map
+space need not be smooth on the product.
 
 A weak Whitney basic set only constrains a map where it meets a fixed target chart, so the
 coordinate representative of the family is defined only on the open set of parameters and chart
-points at which the family is visible in that chart. The representative is differentiated there
-by `ContMDiff.continuousOn_iteratedFDerivWithin_extChartAt`, and the continuity statement then
+points at which the family is visible in that chart. The representative is differentiated there by
+{forward}`ContMDiff.continuousOn_iteratedFDerivWithin_extChartAt`, and the continuity statement then
 follows from a tube lemma turning pointwise membership in a derivative test into a parameter
-neighbourhood. When both source and target are normed spaces, this topology is identified with
-the global-derivative topology by `ContMDiffMap.manifoldWeakWhitneyTopology_self`.
+neighbourhood. When both source and target are normed spaces, this topology is identified with the
+global-derivative topology by {name}`ContMDiffMap.manifoldWeakWhitneyTopology_self`.
 
-Use `open scoped TauCeti.ManifoldWeakWhitney` to select the topology these statements are about.
+Use {syntax command}`open scoped TauCeti.ManifoldWeakWhitney` to select the topology these
+statements are about.
 
 ## Main results
 
-* `Continuous.isOpen_setOf_mem_extChartAt_source`: the parameters and chart points at which a
-  continuous map on `P × M` is visible in a target chart form an open set.
-* `ContMDiff.continuousOn_iteratedFDerivWithin_extChartAt`: there the coordinate derivative of
-  the family depends continuously on the parameter and the chart point jointly.
-* `ContMDiff.continuous_manifoldWeakWhitney`: joint `C^n` regularity gives continuity into the
-  weak Whitney topology.
-* `ContMDiffMap.manifoldWeakWhitneyCurry`: the resulting continuous family, bundled.
+* {forward}`Continuous.isOpen_setOf_mem_extChartAt_source`: the parameters and chart points at which
+  a continuous map on $`P \times M` is visible in a target chart form an open set.
+* {forward}`ContMDiff.continuousOn_iteratedFDerivWithin_extChartAt`: there the coordinate derivative
+  of the family depends continuously on the parameter and the chart point jointly.
+* {forward}`ContMDiff.continuous_manifoldWeakWhitney`: joint $`C^n` regularity gives continuity into
+  the weak Whitney topology.
+* {forward}`ContMDiffMap.manifoldWeakWhitneyCurry`: the resulting continuous family, bundled.
 
-The weak topology convention follows M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1.
+The weak topology convention follows M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1.
 -/
 
 public section
@@ -61,10 +66,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n : WithTop ℕ∞} [IsManifold I n M] [IsManifold I' n P] [IsManifold J n N]
 
 omit [ChartedSpace H' P] [IsManifold I n M] [IsManifold I' n P] [IsManifold J n N] in
-/-- The parameters and source-chart points at which a continuous map on `P × M`, read as a
-family of maps `M → N`, is visible in the extended chart around `y` form an open set. Exactly
-there is the coordinate representative of the family, and hence the derivative tested by
-`ContMDiffMap.chartJetSet`, defined. -/
+/-- The parameters and source-chart points at which a continuous map on $`P \times M`, read as a
+family of maps $`M \to N`, is visible in the extended chart around {lean}`y` form an open set.
+Exactly there is the coordinate representative of the family, and hence the derivative tested by
+{name}`ContMDiffMap.chartJetSet`, defined. -/
 theorem Continuous.isOpen_setOf_mem_extChartAt_source {g : P × M → N} (hg : Continuous g)
     (x : M) (y : N) :
     IsOpen {z : P × (extChartAt I x).target |
@@ -72,11 +77,11 @@ theorem Continuous.isOpen_setOf_mem_extChartAt_source {g : P × M → N} (hg : C
   refine (isOpen_extChartAt_source (I := J) y).preimage (hg.comp (continuous_fst.prodMk ?_))
   exact ((continuousOn_extChartAt_symm x).domRestrict).comp continuous_snd
 
-/-- The coordinate representative of a jointly `C^n` family `g` on `P × M`, read in the extended
-charts around `p₀` and `x`, has partial `m`-th derivatives in the source variable that are jointly
-continuous on the product of the open pieces `W₁` and `U'` of the two chart targets. The
-derivative is taken within the source chart target piece, so boundary points are covered, provided
-the family lands in the target chart source there. -/
+/-- The coordinate representative of a jointly $`C^n` family {lean}`g` on $`P \times M`, read in the
+extended charts around {lean}`p₀` and {lean}`x`, has partial {lean}`m`-th derivatives in the source
+variable that are jointly continuous on the product of the open pieces {lean}`W₁` and {lean}`U'` of
+the two chart targets. The derivative is taken within the source chart target piece, so boundary
+points are covered, provided the family lands in the target chart source there. -/
 private lemma continuousOn_iteratedFDerivWithin_coordinateRepresentative {g : P × M → N}
     (hg : ContMDiff (I'.prod I) J n g) (p₀ : P) (x : M) (y : N) {W₁ : Set E'} {U' : Set E}
     (hW₁o : IsOpen W₁) (hU'o : IsOpen U')
@@ -104,11 +109,11 @@ private lemma continuousOn_iteratedFDerivWithin_coordinateRepresentative {g : P 
       ((uniqueDiffOn_extChartAt_target x).inter hU'o)
   exact h2.continuousOn_iteratedFDerivWithin_prod_right hST m hm
 
-/-- On the open set where a jointly `C^n` map on `P × M`, read as a family of maps `M → N`, is
-visible in the extended chart around `y`, the `m`-th coordinate derivative of the family depends
-continuously on the parameter and the source-chart point jointly. The derivative is taken within
-the whole extended source chart target, as the weak Whitney tests take it, so boundary and corner
-points are covered. -/
+/-- On the open set where a jointly $`C^n` map on $`P \times M`, read as a family of maps
+$`M \to N`, is visible in the extended chart around {lean}`y`, the {lean}`m`-th coordinate
+derivative of the family depends continuously on the parameter and the source-chart point jointly.
+The derivative is taken within the whole extended source chart target, as the weak Whitney tests
+take it, so boundary and corner points are covered. -/
 theorem ContMDiff.continuousOn_iteratedFDerivWithin_extChartAt {g : P × M → N}
     (hg : ContMDiff (I'.prod I) J n g) (x : M) (y : N) (m : ℕ) (hm : m ≤ n) :
     ContinuousOn (fun z : P × (extChartAt I x).target ↦ iteratedFDerivWithin 𝕜 m
@@ -164,8 +169,8 @@ theorem ContMDiff.continuousOn_iteratedFDerivWithin_extChartAt {g : P × M → N
       rw [iteratedFDerivWithin_inter_open hU'o hzU']
   exact hd.continuousAt ((hOo.prod hUo).mem_nhds (Set.mk_mem_prod hp₀O hzU))
 
-/-- Joint `C^n` regularity gives continuity into the weak Whitney topology on manifold-valued
-`C^n` maps. Neither compactness nor absence of boundary is required of the parameter, the source
+/-- Joint $`C^n` regularity gives continuity into the weak Whitney topology on manifold-valued
+$`C^n` maps. Neither compactness nor absence of boundary is required of the parameter, the source
 or the target. -/
 theorem ContMDiff.continuous_manifoldWeakWhitney {f : P → C^n⟮I, M; J, N⟯}
     (hf : ContMDiff (I'.prod I) J n fun z : P × M ↦ f z.1 z.2) :
@@ -192,14 +197,14 @@ theorem ContMDiff.continuous_manifoldWeakWhitney {f : P → C^n⟮I, M; J, N⟯}
 
 namespace ContMDiffMap
 
-/-- Curry a jointly `C^n` map on a product of manifolds into a continuous family of `C^n` maps,
-for the weak Whitney topology on the space of manifold-valued `C^n` maps. -/
+/-- Curry a jointly $`C^n` map on a product of manifolds into a continuous family of $`C^n` maps,
+for the weak Whitney topology on the space of manifold-valued $`C^n` maps. -/
 noncomputable def manifoldWeakWhitneyCurry (f : C^n⟮I'.prod I, P × M; J, N⟯) :
     C(P, C^n⟮I, M; J, N⟯) where
   toFun p := ⟨fun x ↦ f (p, x), f.contMDiff.comp (contMDiff_const.prodMk contMDiff_id)⟩
   continuous_toFun := f.contMDiff.continuous_manifoldWeakWhitney
 
-/-- Evaluating the curried family at `p` and `x` recovers `f (p, x)`. -/
+/-- Evaluating the curried family at {lean}`p` and {lean}`x` recovers {lean}`f (p, x)`. -/
 @[simp]
 theorem manifoldWeakWhitneyCurry_apply (f : C^n⟮I'.prod I, P × M; J, N⟯) (p : P) (x : M) :
     manifoldWeakWhitneyCurry f p x = f (p, x) := (rfl)

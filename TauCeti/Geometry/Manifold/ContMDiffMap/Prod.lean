@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
 public import Mathlib.Geometry.Manifold.ContMDiffMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of smooth functions on a product manifold
 
-For `C^n` maps `f` on `M` and `g` on `N` into a manifold `G` with `C^n` multiplication, the map
-`(x, y) ↦ f x * g y` on `M × N` is `C^n` (`ContMDiffMap.mulProd`). When `G` has a zero absorbing
-multiplication, its closed support lies in the product of the closed supports of `f` and `g`
-(`ContMDiffMap.tsupport_mulProd_subset`). For `C^n` maps `f : M → M'` and `g : N → N'`, the
-product map `(x, y) ↦ (f x, g y)` is `C^n` (`ContMDiffMap.prodMap`). For vector-valued `C^n`
-maps `f` and `f'` on `M`, the pair `x ↦ (f x, f' x)` is a `C^n` map into the normed space `F × F'`
-with its own model (`ContMDiffMap.prodMkSpace`).
+For $`C^n` maps $`f` on $`M` and $`g` on $`N` into a manifold $`G` with $`C^n` multiplication, the
+map $`(x, y) \mapsto f(x) \cdot g(y)` on $`M \times N` is $`C^n` ({forward}`ContMDiffMap.mulProd`).
+When $`G` has a zero absorbing multiplication, its closed support lies in the product of the closed
+supports of $`f` and $`g` ({forward}`ContMDiffMap.tsupport_mulProd_subset`). For $`C^n` maps
+$`f : M \to M'` and $`g : N \to N'`, the product map $`(x, y) \mapsto (f x, g y)` is $`C^n`
+({forward}`ContMDiffMap.prodMap`). For vector-valued $`C^n` maps $`f` and $`f'` on $`M`, the pair
+$`x \mapsto (f x, f' x)` is a $`C^n` map into the normed space $`F \times F'` with its own model
+({forward}`ContMDiffMap.prodMkSpace`).
 -/
 
 public section
@@ -41,7 +45,8 @@ section ProdMap
 variable {F' K' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [TopologicalSpace K']
   {J' : ModelWithCorners 𝕜 F' K'} {N' : Type*} [TopologicalSpace N'] [ChartedSpace K' N']
 
-/-- The `C^n` map `(x, y) ↦ (f x, g y)` on `M × N`, for `C^n` maps `f` on `M` and `g` on `N`. -/
+/-- The $`C^n` map $`(x, y) \mapsto (f x, g y)` on $`M \times N`, for $`C^n` maps {lean}`f` on
+{lean}`M` and {lean}`g` on {lean}`N`. -/
 def prodMap (f : C^n⟮I, M; I', G⟯) (g : C^n⟮J, N; J', N'⟯) :
     C^n⟮I.prod J, M × N; I'.prod J', G × N'⟯ :=
   ⟨Prod.map f g, f.contMDiff.prodMap g.contMDiff⟩
@@ -62,9 +67,9 @@ section ProdMkSpace
 
 variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
 
-/-- The pair `x ↦ (f x, f' x)` of two vector-valued `C^n` maps, as a map into the normed space
-`F × F'` with its own model `𝓘(𝕜, F × F')`, rather than into the product manifold with the product
-model as for `ContMDiffMap.prodMk`. -/
+/-- The pair $`x \mapsto (f x, f' x)` of two vector-valued $`C^n` maps, as a map into the normed
+space $`F \times F'` with its own model $`\mathcal{I}(\mathbb{k}, F \times F')`, rather than into
+the product manifold with the product model as for {name}`ContMDiffMap.prodMk`. -/
 def prodMkSpace (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) (f' : C^n⟮I, M; 𝓘(𝕜, F'), F'⟯) :
     C^n⟮I, M; 𝓘(𝕜, F × F'), F × F'⟯ :=
   ⟨fun x ↦ (f x, f' x), f.contMDiff.prodMk_space f'.contMDiff⟩
@@ -80,7 +85,8 @@ section Mul
 
 variable [Mul G] [ContMDiffMul I' n G]
 
-/-- The `C^n` map `(x, y) ↦ f x * g y` on `M × N`, for `C^n` maps `f` on `M` and `g` on `N`. -/
+/-- The $`C^n` map $`(x, y) \mapsto f(x) \cdot g(y)` on $`M \times N`, for $`C^n` maps {lean}`f` on
+{lean}`M` and {lean}`g` on {lean}`N`. -/
 def mulProd (f : C^n⟮I, M; I', G⟯) (g : C^n⟮J, N; I', G⟯) : C^n⟮I.prod J, M × N; I', G⟯ :=
   ⟨fun z ↦ f z.1 * g z.2, (f.contMDiff.comp contMDiff_fst).mul (g.contMDiff.comp contMDiff_snd)⟩
 
@@ -93,13 +99,14 @@ end Mul
 
 variable [MulZeroClass G] [ContMDiffMul I' n G]
 
-/-- The support of `(x, y) ↦ f x * g y` lies in the product of the supports of `f` and `g`. -/
+/-- The support of $`(x, y) \mapsto f(x) \cdot g(y)` lies in the product of the supports of
+{lean}`f` and {lean}`g`. -/
 theorem support_mulProd_subset (f : C^n⟮I, M; I', G⟯) (g : C^n⟮J, N; I', G⟯) :
     support (f.mulProd g) ⊆ support f ×ˢ support g :=
   fun _ hz ↦ ⟨left_ne_zero_of_mul hz, right_ne_zero_of_mul hz⟩
 
-/-- The closed support of `(x, y) ↦ f x * g y` lies in the product of the closed supports of `f`
-and `g`. -/
+/-- The closed support of $`(x, y) \mapsto f(x) \cdot g(y)` lies in the product of the closed
+supports of {lean}`f` and {lean}`g`. -/
 theorem tsupport_mulProd_subset (f : C^n⟮I, M; I', G⟯) (g : C^n⟮J, N; I', G⟯) :
     tsupport (f.mulProd g) ⊆ tsupport f ×ˢ tsupport g := by
   rw [tsupport, tsupport, tsupport, ← closure_prod_eq]

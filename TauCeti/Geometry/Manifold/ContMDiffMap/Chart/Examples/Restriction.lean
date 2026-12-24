@@ -8,36 +8,41 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Restriction
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restriction to `(0, 1)` is not continuous for the strong Whitney topologies
+# Restriction to $`(0, 1)` is not continuous for the strong Whitney topologies
 
-Restriction of `C^n` functions from `ℝ` to the open interval `U = (0, 1)` is not continuous from
-the strong Whitney topology of `ℝ` to that of `U`, for any finite or infinite smoothness order
-`n`. So the closedness hypothesis of `ContMDiffMap.continuous_restrict_manifoldStrongWhitney`
-cannot be dropped.
+Restriction of $`C^n` functions from $`\mathbb{R}` to the open interval $`U = (0, 1)` is not
+continuous from the strong Whitney topology of $`\mathbb{R}` to that of $`U`, for any finite or
+infinite smoothness order $`n`. So the closedness hypothesis of
+{name}`ContMDiffMap.continuous_restrict_manifoldStrongWhitney` cannot be dropped.
 
-The obstruction is a tolerance tending to zero at the frontier point `0` of `U`. The functions
-`g` on `U` with `|g x| < x` at every point form a strong neighbourhood of `0`
-(`ContMDiffMap.setOf_forall_abs_lt_mem_nhds_manifoldStrongWhitney_Ioo`), but no restriction of a
-function `f` on `ℝ` with `f 0 ≠ 0` lies in it, since `|f x|` tends to `|f 0| > 0` while the
-tolerance tends to `0` (`ContMDiffMap.restrict_notMem_setOf_forall_abs_lt`). A bump function `ψ`
-with `0 ≤ ψ ≤ 1` and `ψ = 1` near `0` has compact support, so its multiples `δ • ψ` tend to `0`
-strongly on `ℝ` as `δ → 0` (`ContMDiffMap.tendsto_smul_manifoldStrongWhitney`). For every `δ ≠ 0`
-the restriction of `δ • ψ` fails the bound at the points `0 < x < |δ|` where `ψ x = 1`, so
-restriction is not continuous at `0`.
+The obstruction is a tolerance tending to zero at the frontier point $`0` of $`U`. The functions
+$`g` on $`U` with $`|g(x)| < x` at every point form a strong neighbourhood of $`0`
+({forward}`ContMDiffMap.setOf_forall_abs_lt_mem_nhds_manifoldStrongWhitney_Ioo`), but no restriction
+of a function $`f` on $`\mathbb{R}` with $`f 0 \ne 0` lies in it, since $`|f(x)|` tends to
+$`|f(0)| > 0` while the tolerance tends to $`0`
+({forward}`ContMDiffMap.restrict_notMem_setOf_forall_abs_lt`). A bump function $`\psi` with
+$`0 \le \psi \le 1` and $`\psi = 1` near $`0` has compact support, so its multiples
+$`\delta \cdot \psi` tend to $`0` strongly on $`\mathbb{R}` as $`\delta \to 0`
+({name}`ContMDiffMap.tendsto_smul_manifoldStrongWhitney`). For every $`\delta \ne 0` the restriction
+of $`\delta \cdot \psi` fails the bound at the points $`0 < x < |\delta|` where $`\psi x = 1`, so
+restriction is not continuous at $`0`.
 
-On a compact interval `[a, b] ⊆ (0, 1)` the same bound is harmless. The functions `g` on `U`
-with `|g x| < x` on `[a, b]` form a weak neighbourhood of `0`
-(`ContMDiffMap.setOf_forall_mem_Icc_abs_lt_mem_nhds_manifoldWeakWhitney_Ioo`), and every
-restriction of `δ • ψ` with `|δ| < a` lies in it
-(`ContMDiffMap.restrict_smul_mem_setOf_forall_mem_Icc_abs_lt`). This agrees with the continuity of
-restriction from the strong topology of `ℝ` into the weak topology of `U`
-(`ContMDiffMap.continuous_restrict_manifoldStrongWhitney_weak`).
+On a compact interval $`[a, b] \subseteq (0, 1)` the same bound is harmless. The functions $`g` on
+$`U` with $`|g(x)| < x` on $`[a, b]` form a weak neighbourhood of $`0`
+({forward}`ContMDiffMap.setOf_forall_mem_Icc_abs_lt_mem_nhds_manifoldWeakWhitney_Ioo`), and every
+restriction of $`\delta \cdot \psi` with $`|\delta| < a` lies in it
+({forward}`ContMDiffMap.restrict_smul_mem_setOf_forall_mem_Icc_abs_lt`). This agrees with the
+continuity of restriction from the strong topology of $`\mathbb{R}` into the weak topology of $`U`
+({name}`ContMDiffMap.continuous_restrict_manifoldStrongWhitney_weak`).
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, pp. 34–36, for the strong `C^r`
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, pp. 34–36, for the strong $`C^r`
   topology.
 -/
 
@@ -48,15 +53,15 @@ open scoped Manifold
 
 namespace ContMDiffMap
 
-/-- The open unit interval as an open subset of `ℝ`. -/
+/-- The open unit interval as an open subset of $`\mathbb{R}`. -/
 private abbrev U₀ : Opens ℝ := ⟨Ioo 0 1, isOpen_Ioo⟩
 
 variable {n : ℕ∞}
 
-/-! ### The tolerance `x` on `(0, 1)` -/
+/-! ### The tolerance $`x` on $`(0, 1)` -/
 
-/-- **The tolerance `x` gives a strong neighbourhood on `(0, 1)`.** The functions `g` on `(0, 1)`
-with `|g x| < x` at every point form a strong Whitney neighbourhood of `0`. -/
+/-- *The tolerance $`x` gives a strong neighbourhood on $`(0, 1)`.* The functions $`g` on $`(0, 1)`
+with $`|g(x)| < x` at every point form a strong Whitney neighbourhood of $`0`. -/
 theorem setOf_forall_abs_lt_mem_nhds_manifoldStrongWhitney_Ioo :
     {g : C^n⟮𝓘(ℝ), (⟨Ioo 0 1, isOpen_Ioo⟩ : Opens ℝ); 𝓘(ℝ), ℝ⟯ | ∀ x, |g x| < x} ∈
       @nhds _ manifoldStrongWhitneyTopology 0 := by
@@ -65,9 +70,9 @@ theorem setOf_forall_abs_lt_mem_nhds_manifoldStrongWhitney_Ioo :
     setOf_forall_norm_sub_lt_mem_nhds_manifoldStrongWhitney
       (0 : C^n⟮𝓘(ℝ), U₀; 𝓘(ℝ), ℝ⟯) continuous_subtypeVal fun x ↦ x.property.1
 
-/-- **A function on `ℝ` which does not vanish at `0` does not restrict into the neighbourhood
-`|g x| < x` of `0` on `(0, 1)`**: near `0` the absolute value of `f` stays close to `|f 0| > 0`,
-while the tolerance `x` tends to `0`. -/
+/-- *A function on $`\mathbb{R}` which does not vanish at $`0` does not restrict into the
+neighbourhood $`|g(x)| < x` of $`0` on $`(0, 1)`*: near $`0` the absolute value of {lean}`f` stays
+close to {lean}`|f 0| > 0`, while the tolerance $`x` tends to $`0`. -/
 theorem restrict_notMem_setOf_forall_abs_lt (f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯) (hf : f 0 ≠ 0) :
     f.restrict ⟨Ioo 0 1, isOpen_Ioo⟩ ∉
       {g : C^n⟮𝓘(ℝ), (⟨Ioo 0 1, isOpen_Ioo⟩ : Opens ℝ); 𝓘(ℝ), ℝ⟯ | ∀ x, |g x| < x} := by
@@ -82,7 +87,8 @@ theorem restrict_notMem_setOf_forall_abs_lt (f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ)
   rw [restrict_apply] at this
   exact (sub_pos.mp hx).not_gt this
 
-/-- **Restriction from `ℝ` to `(0, 1)` is not continuous for the strong Whitney topologies.** -/
+/-- *Restriction from $`\mathbb{R}` to $`(0, 1)` is not continuous for the strong Whitney
+topologies.* -/
 theorem not_continuous_restrict_Ioo_manifoldStrongWhitney :
     ¬ Continuous[manifoldStrongWhitneyTopology, manifoldStrongWhitneyTopology]
       (fun f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯ ↦ f.restrict ⟨Ioo 0 1, isOpen_Ioo⟩) := by
@@ -103,11 +109,11 @@ theorem not_continuous_restrict_Ioo_manifoldStrongWhitney :
   have hu : u 0 = 1 := ψ.one_of_mem_closedBall (Metric.mem_closedBall_self ψ.rIn_pos.le)
   exact restrict_notMem_setOf_forall_abs_lt (δ • u) (by simpa [hu] using hδ0) hδ
 
-/-! ### The tolerance `x` on a compact interval -/
+/-! ### The tolerance $`x` on a compact interval -/
 
-/-- **On a compact interval inside `(0, 1)` the tolerance `x` gives a weak neighbourhood.** For
-`0 < a` and `b < 1`, the functions `g` on `(0, 1)` with `|g x| < x` for `x ∈ [a, b]` form a weak
-Whitney neighbourhood of `0`. -/
+/-- *On a compact interval inside $`(0, 1)` the tolerance $`x` gives a weak neighbourhood.* For
+$`0 < a` and $`b < 1`, the functions $`g` on $`(0, 1)` with $`|g(x)| < x` for $`x \in [a, b]` form a
+weak Whitney neighbourhood of $`0`. -/
 theorem setOf_forall_mem_Icc_abs_lt_mem_nhds_manifoldWeakWhitney_Ioo {a b : ℝ} (ha : 0 < a)
     (hb : b < 1) :
     {g : C^n⟮𝓘(ℝ), (⟨Ioo 0 1, isOpen_Ioo⟩ : Opens ℝ); 𝓘(ℝ), ℝ⟯ |
@@ -121,9 +127,9 @@ theorem setOf_forall_mem_Icc_abs_lt_mem_nhds_manifoldWeakWhitney_Ioo {a b : ℝ}
   simp only [coe_zero, Pi.zero_apply, Real.dist_eq, sub_zero, mem_preimage] at h
   exact h
 
-/-- **Small multiples of a function bounded by `1` pass the bound on a compact interval.** If
-`|u| ≤ 1` on `[a, b]` and `|δ| < a`, the restriction of `δ • u` to `(0, 1)` satisfies
-`|δ u x| < x` for every `x ∈ [a, b]`. -/
+/-- *Small multiples of a function bounded by $`1` pass the bound on a compact interval.* If
+$`|u| \le 1` on $`[a, b]` and $`|\delta| < a`, the restriction of $`\delta \cdot u` to $`(0, 1)`
+satisfies $`|\delta u x| < x` for every $`x \in [a, b]`. -/
 theorem restrict_smul_mem_setOf_forall_mem_Icc_abs_lt (u : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯) {a b δ : ℝ}
     (hu : ∀ x ∈ Icc a b, |u x| ≤ 1) (hδ : |δ| < a) :
     (δ • u).restrict ⟨Ioo 0 1, isOpen_Ioo⟩ ∈

@@ -8,18 +8,22 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive normal derivative of half-space coordinate transitions
 
-At a boundary point, the zeroth coordinate of a chart transition has a local minimum within
-the model half-space. Fermat's theorem on the positive tangent cone makes its derivative vanish
-on the coordinate hyperplane and nonnegative in the inward direction. The inverse chart
-transition makes the inward coefficient strictly positive. Thus outward signs are independent
-of the preferred chart, including at boundary points. The minimum of the normal coordinate at a
-boundary point is `normal_le_of_mem_boundary`, and the Fermat step,
-`hasFDerivWithinAt_nonneg_of_isLocalMin`, holds for any function with a local minimum at a
-boundary point, read in a preferred chart.
+At a boundary point, the zeroth coordinate of a chart transition has a local minimum within the
+model half-space. Fermat's theorem on the positive tangent cone makes its derivative vanish on the
+coordinate hyperplane and nonnegative in the inward direction. The inverse chart transition makes
+the inward coefficient strictly positive. Thus outward signs are independent of the preferred chart,
+including at boundary points. The minimum of the normal coordinate at a boundary point is
+{forward (full := TauCeti.normal_le_of_mem_boundary)}`normal_le_of_mem_boundary`, and the Fermat
+step,
+{forward (full := TauCeti.hasFDerivWithinAt_nonneg_of_isLocalMin)}`hasFDerivWithinAt_nonneg_of_isLocalMin`,
+holds for any function with a local minimum at a boundary point, read in a preferred chart.
 -/
 
 public section
@@ -35,18 +39,19 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) 1 M]
 
 omit [IsManifold (𝓡∂ (n + 1)) 1 M] in
-/-- The normal coordinate `(e ·).1 0` of a half-space chart `e` attains its minimum at a boundary
-point `x` of the source of `e`: it vanishes there and is nonnegative everywhere. -/
+/-- The normal coordinate {lean}`fun y : M => (e y).1 0` of a half-space chart {lean}`e` attains its
+minimum at a boundary point {lean}`x` of the source of {lean}`e`: it vanishes there and is
+nonnegative everywhere. -/
 theorem normal_le_of_mem_boundary {e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))}
     {x : M} (hx : x ∈ (𝓡∂ (n + 1)).boundary M) (hxe : x ∈ e.source) (y : M) :
     (e x).val 0 ≤ (e y).val 0 :=
   ((ModelWithCorners.mem_boundary_euclideanHalfSpace_iff hxe).mp hx).trans_le (e y).property
 
 omit [IsManifold (𝓡∂ (n + 1)) 1 M] in
-/-- **Fermat's theorem at a boundary point**, read in a chart. If `f : M → ℝ` has a local minimum
-at a boundary point `x`, then, read in an extended chart at `α` whose source contains `x`, its
-derivative within the model half-space is nonnegative on the closed inward half-space
-`0 ≤ v 0`. -/
+/-- *Fermat's theorem at a boundary point*, read in a chart. If $`f : M \to \mathbb{R}` has a local
+minimum at a boundary point {lean}`x`, then, read in an extended chart at {lean}`α` whose source
+contains {lean}`x`, its derivative within the model half-space is nonnegative on the closed inward
+half-space {lean}`0 ≤ v 0`. -/
 theorem hasFDerivWithinAt_nonneg_of_isLocalMin {f : M → ℝ} {α x : M}
     (hx : x ∈ (𝓡∂ (n + 1)).boundary M)
     (hα : x ∈ (extChartAt (𝓡∂ (n + 1)) α).source) (hmin : IsLocalMin f x)
@@ -73,7 +78,8 @@ theorem hasFDerivWithinAt_nonneg_of_isLocalMin {f : M → ℝ} {α x : M}
   exact hmin'.hasFDerivWithinAt_nonneg hf hcone
 
 /-- At a boundary point an actual coordinate transition maps the closed inward half-space
-`0 ≤ v 0` into itself: the normal coordinate of the image of an inward vector is nonnegative. -/
+{lean}`0 ≤ v 0` into itself: the normal coordinate of the image of an inward vector is nonnegative.
+-/
 theorem tangentCoordChange_normal_nonneg {α β x : M}
     (hx : x ∈ (𝓡∂ (n + 1)).boundary M)
     (hα : x ∈ (extChartAt (𝓡∂ (n + 1)) α).source)

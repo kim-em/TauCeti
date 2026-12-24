@@ -9,15 +9,18 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import TauCeti.Topology.Homeomorph.FinitePunctures
 import TauCeti.Geometry.Manifold.Boundary.Interior
 import TauCeti.Geometry.Manifold.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected punctured neighbourhoods of interior points
 
-In a Hausdorff manifold with boundary modelled on a real space of dimension greater than one,
-every interior point has a basis of compact neighbourhoods whose punctured versions are connected
-(`TauCeti.hasConnectedPunctureBasis_of_subset_interior`). This is the local hypothesis
-`TauCeti.HasConnectedPunctureBasis` under which a homeomorphism of the complement of finitely many
-interior points extends across them.
+In a Hausdorff manifold with boundary modelled on a real space of dimension greater than one, every
+interior point has a basis of compact neighbourhoods whose punctured versions are connected
+({forward}`TauCeti.hasConnectedPunctureBasis_of_subset_interior`). This is the local hypothesis
+{name}`TauCeti.HasConnectedPunctureBasis` under which a homeomorphism of the complement of finitely
+many interior points extends across them.
 -/
 
 public section

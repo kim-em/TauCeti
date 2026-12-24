@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Analysis.Complex.ImplicitFunction
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The joint holomorphic implicit function theorem on manifolds
 
-For a holomorphic equation `G (z, v) = w` between complex manifolds, an invertible partial
-Jacobian in the unknown `v` gives a jointly holomorphic solution `v = ψ (z, w)` near a specified
-solution. Both the parameter and the level may vary. The theorem is stated in arbitrary charts
-of the maximal holomorphic atlases, so it applies directly to local defining equations of
-holomorphic submanifolds. Its conclusion is intrinsic: it gives a manifold-valued solution and
-a local equivalence between the equation and its solved form, including local uniqueness.
+For a holomorphic equation $`G(z, v) = w` between complex manifolds, an invertible partial Jacobian
+in the unknown $`v` gives a jointly holomorphic solution $`v = \psi (z, w)` near a specified
+solution. Both the parameter and the level may vary. The theorem is stated in arbitrary charts of
+the maximal holomorphic atlases, so it applies directly to local defining equations of holomorphic
+submanifolds. Its conclusion is intrinsic: it gives a manifold-valued solution and a local
+equivalence between the equation and its solved form, including local uniqueness.
 
-`TauCeti.exists_jointImplicitFunction_of_eventually_mdifferentiableAt` transports
-`TauCeti.exists_jointImplicitFunction_of_eventually_differentiableAt` through these charts;
+{forward}`TauCeti.exists_jointImplicitFunction_of_eventually_mdifferentiableAt` transports
+{name}`TauCeti.exists_jointImplicitFunction_of_eventually_differentiableAt` through these charts;
 the latter uses the native joint analytic implicit-function theorem.
 
 ## References
 
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Prentice-Hall
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Prentice-Hall
   (1965), Chapter I (the holomorphic inverse and implicit function theorems).
 -/
 
@@ -41,14 +44,15 @@ variable {E F K : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {M N P : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [TopologicalSpace N] [ChartedSpace F N] [TopologicalSpace P] [ChartedSpace K P]
 
-/-- **The joint holomorphic implicit function theorem in charts.** Suppose `G : M × N → P` is
-holomorphic near `u`, and the partial derivative in the `N` coordinate of its representative in
-holomorphic charts `e`, `d`, `c` is invertible at `u`. There is a solution `ψ : M × P → N`,
-holomorphic near `(u.1, G u)`, taking that point to `u.2`. Near `(u, G u)`, the equation
-`G (z, v) = w` is equivalent to `ψ (z, w) = v`. In particular solutions sufficiently near `u.2`
-are unique. Only the parameter and unknown model spaces need be assumed finite-dimensional;
-invertibility of the partial derivative forces the level model to have the same dimension as
-the unknown model. No separation or global countability assumptions are needed. -/
+/-- *The joint holomorphic implicit function theorem in charts.* Suppose $`G : M \times N \to P` is
+holomorphic near {lean}`u`, and the partial derivative in the {lean}`N` coordinate of its
+representative in holomorphic charts {lean}`e`, {lean}`d`, {lean}`c` is invertible at {lean}`u`.
+There is a solution $`\psi : M \times P \to N`, holomorphic near {lean}`(u.1, G u)`, taking that
+point to {lean}`u.2`. Near {lean}`(u, G u)`, the equation $`G(z, v) = w` is equivalent to
+$`\psi (z, w) = v`. In particular solutions sufficiently near {lean}`u.2` are unique. Only the
+parameter and unknown model spaces need be assumed finite-dimensional; invertibility of the partial
+derivative forces the level model to have the same dimension as the unknown model. No separation or
+global countability assumptions are needed. -/
 theorem exists_jointImplicitFunction_of_eventually_mdifferentiableAt
     {G : M × N → P} {u : M × N}
     {e : OpenPartialHomeomorph M E} {d : OpenPartialHomeomorph N F}

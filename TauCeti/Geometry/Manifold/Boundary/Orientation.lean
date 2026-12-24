@@ -16,53 +16,73 @@ import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import Mathlib.Topology.Algebra.Group.Order
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outward-pointing vectors at the boundary
 
-For a manifold modeled on Mathlib's Euclidean half-space, this file records the sign convention
-for an outward tangent vector.  Mathlib puts the boundary coordinate in slot `0`; outward vectors
-therefore have a negative slot-`0` derivative.  The definition uses the preferred chart through
-`mfderiv`; the positive normal derivative of actual chart transitions proves coordinate
-independence in `isOutwardPointing_iff_tangentCoordChange`; equivalently, minus the normal
-coordinate of any preferred chart increases along outward vectors
-(`isOutwardPointing_iff_mvfderiv_neg_chartAt_normal_pos`); this function is as smooth as the
-manifold on the chart source (`contMDiffAt_neg_chartAt_normal`, a case of
-`contMDiffAt_normal` for every chart of the maximal atlas). This is the interface used by
-boundary orientation and Stokes constructions. When the inward coordinate of the preferred chart
-is a nonzero multiple of `g - c` for a real function `g`, outwardness is the sign of the
-derivative of `g` (`isOutwardPointing_iff_mul_mvfderiv_neg`); this is how a boundary defining
-function, such as the function cutting out a sublevel, detects the outward direction.
+For a manifold modeled on Mathlib's Euclidean half-space, this file records the sign convention for
+an outward tangent vector. Mathlib puts the boundary coordinate in slot $`0`; outward vectors
+therefore have a negative slot-$`0` derivative. The definition uses the preferred chart through
+{name}`mfderiv`; the positive normal derivative of actual chart transitions proves coordinate
+independence in
+{forward (full := TauCeti.isOutwardPointing_iff_tangentCoordChange)}`isOutwardPointing_iff_tangentCoordChange`;
+equivalently, minus the normal coordinate of any preferred chart increases along outward vectors
+({forward (full := TauCeti.isOutwardPointing_iff_mvfderiv_neg_chartAt_normal_pos)}`isOutwardPointing_iff_mvfderiv_neg_chartAt_normal_pos`);
+this function is as smooth as the manifold on the chart source
+({forward (full := TauCeti.contMDiffAt_neg_chartAt_normal)}`contMDiffAt_neg_chartAt_normal`, a case
+of {forward (full := TauCeti.contMDiffAt_normal)}`contMDiffAt_normal` for every chart of the maximal
+atlas). This is the interface used by boundary orientation and Stokes constructions. When the inward
+coordinate of the preferred chart is a nonzero multiple of $`g - c` for a real function $`g`,
+outwardness is the sign of the derivative of $`g`
+({forward (full := TauCeti.isOutwardPointing_iff_mul_mvfderiv_neg)}`isOutwardPointing_iff_mul_mvfderiv_neg`);
+this is how a boundary defining function, such as the function cutting out a sublevel, detects the
+outward direction.
 
-The same sign can be read in any chart `e` of the maximal atlas: the differentials at a boundary
-point of the normal coordinates `(e ·).1 0` of two such charts are positive multiples of each other
-(`exists_pos_mvfderiv_normal_eq_smul`), so a vector is outward exactly when the differential of
-the normal coordinate of `e` is negative on it (`isOutwardPointing_iff_mvfderiv_neg`).
+The same sign can be read in any chart $`e` of the maximal atlas: the differentials at a boundary
+point of the normal coordinates $`(e(\cdot))_0` of two such charts are positive multiples of each
+other
+({forward (full := TauCeti.exists_pos_mvfderiv_normal_eq_smul)}`exists_pos_mvfderiv_normal_eq_smul`),
+so a vector is outward exactly when the differential of the normal coordinate of $`e` is negative on
+it
+({forward (full := TauCeti.isOutwardPointing_iff_mvfderiv_neg)}`isOutwardPointing_iff_mvfderiv_neg`).
 
-A function `f` with a local minimum at a boundary point `q` has `df_q v ≥ 0` for every vector `v`
-that is not outward (Fermat's theorem at a boundary point, `mvfderiv_nonneg_of_isLocalMin`). If
-also `df_q ≠ 0`, then `df_q` is a positive multiple of the differential of the normal coordinate of
-the preferred chart at `q` (`exists_pos_mvfderiv_eq_smul_chartAt_of_isLocalMin`), so `df_q v < 0`
-exactly for the outward vectors `v` (`isOutwardPointing_iff_mvfderiv_neg_of_isLocalMin`). Applied
-to the normal coordinate of the preferred chart at the image point, this shows that local
+A function $`f` with a local minimum at a boundary point $`q` has $`df_q v \ge 0` for every vector
+$`v` that is not outward (Fermat's theorem at a boundary point,
+{forward (full := TauCeti.mvfderiv_nonneg_of_isLocalMin)}`mvfderiv_nonneg_of_isLocalMin`). If also
+$`df_q \ne 0`, then $`df_q` is a positive multiple of the differential of the normal coordinate of
+the preferred chart at $`q`
+({forward (full := TauCeti.exists_pos_mvfderiv_eq_smul_chartAt_of_isLocalMin)}`exists_pos_mvfderiv_eq_smul_chartAt_of_isLocalMin`),
+so $`df_q v < 0` exactly for the outward vectors $`v`
+({forward (full := TauCeti.isOutwardPointing_iff_mvfderiv_neg_of_isLocalMin)}`isOutwardPointing_iff_mvfderiv_neg_of_isLocalMin`).
+Applied to the normal coordinate of the preferred chart at the image point, this shows that local
 diffeomorphisms of manifolds with boundary preserve outward vectors
-(`IsLocalDiffeomorphAt.isOutwardPointing_mfderiv_iff`, `isOutwardPointing_mfderiv_iff`).
+({forward}`IsLocalDiffeomorphAt.isOutwardPointing_mfderiv_iff`,
+{forward}`TauCeti.isOutwardPointing_mfderiv_iff`).
 
-The sign convention follows J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Proposition
-15.33, adapted to Mathlib's convention that the constrained coordinate is in slot `0`.
+The sign convention follows J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Proposition
+15.33, adapted to Mathlib's convention that the constrained coordinate is in slot $`0`.
 
-In the preferred chart at a boundary point, a vector is outward exactly when its normal
-coordinate is negative (`isOutwardPointing_iff_proj`) and inward, that is its negative is outward,
-exactly when that coordinate is positive (`isOutwardPointing_neg_iff_proj`,
-`isOutwardPointing_neg_iff_tangentCoordChange`). Hence no vector is both
-(`IsOutwardPointing.not_isOutwardPointing_neg`), and the outward and the inward vectors form open
-sets (`isOpen_setOf_isOutwardPointing`, `isOpen_setOf_isOutwardPointing_neg`). The one-sided
-velocity at `t` of a curve on `[t, ∞)`, taken within `[t, ∞)`, is never outward
-(`not_isOutwardPointing_curveVelocityWithin_Ici`). Consequently an integral curve of a vector field
-`v` on a left neighbourhood of a time `t` does not arrive at a boundary point where `-v` is
-outward (`IsMIntegralCurveOn.not_isOutwardPointing_neg`), and if `-v` is outward at every boundary
-point, the curve is in the interior at time `t`
-(`IsMIntegralCurveOn.apply_mem_interior_of_isOutwardPointing_neg`).
+In the preferred chart at a boundary point, a vector is outward exactly when its normal coordinate
+is negative ({forward (full := TauCeti.isOutwardPointing_iff_proj)}`isOutwardPointing_iff_proj`) and
+inward, that is its negative is outward, exactly when that coordinate is positive
+({forward (full := TauCeti.isOutwardPointing_neg_iff_proj)}`isOutwardPointing_neg_iff_proj`,
+{forward (full := TauCeti.isOutwardPointing_neg_iff_tangentCoordChange)}`isOutwardPointing_neg_iff_tangentCoordChange`).
+Hence no vector is both
+({forward (full := TauCeti.IsOutwardPointing.not_isOutwardPointing_neg)}`IsOutwardPointing.not_isOutwardPointing_neg`),
+and the outward and the inward vectors form open sets
+({forward (full := TauCeti.isOpen_setOf_isOutwardPointing)}`isOpen_setOf_isOutwardPointing`,
+{forward (full := TauCeti.isOpen_setOf_isOutwardPointing_neg)}`isOpen_setOf_isOutwardPointing_neg`).
+The one-sided velocity at $`t` of a curve on $`[t, \infty)`, taken within $`[t, \infty)`, is never
+outward
+({forward (full := TauCeti.not_isOutwardPointing_curveVelocityWithin_Ici)}`not_isOutwardPointing_curveVelocityWithin_Ici`).
+Consequently an integral curve of a vector field $`v` on a left neighbourhood of a time $`t` does
+not arrive at a boundary point where $`-v` is outward
+({forward}`IsMIntegralCurveOn.not_isOutwardPointing_neg`), and if $`-v` is outward at every boundary
+point, the curve is in the interior at time $`t`
+({forward}`IsMIntegralCurveOn.apply_mem_interior_of_isOutwardPointing_neg`).
 
 The standard half-space supplies a concrete witness: the constant negative first-coordinate
 vector is outward at every boundary point.
@@ -79,9 +99,10 @@ namespace TauCeti
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
 
-/-- A tangent vector at a boundary point points outward when its preferred half-space coordinate
-has negative derivative.  The zeroth coordinate is the constrained coordinate of
-`EuclideanHalfSpace`; this sign convention agrees with the outward-first boundary orientation. -/
+/-- A tangent vector at a boundary point points outward when its preferred half-space coordinate has
+negative derivative. The zeroth coordinate is the constrained coordinate of
+{name}`EuclideanHalfSpace`; this sign convention agrees with the outward-first boundary orientation.
+-/
 def IsOutwardPointing (x : M) (v : TangentSpace (𝓡∂ (n + 1)) x) : Prop :=
   x ∈ (𝓡∂ (n + 1)).boundary M ∧
     (NormedSpace.fromTangentSpace (𝕜 := ℝ) (extChartAt (𝓡∂ (n + 1)) x x)
@@ -112,8 +133,9 @@ theorem isOutwardPointing_iff_tangentCoordChange [IsManifold (𝓡∂ (n + 1)) 1
   exact (smul_neg_iff_of_pos_left ha).symm.trans (iff_of_eq
     (congrArg (fun r : ℝ ↦ r < 0) (hnormal v).symm))
 
-/-- In any tangent-bundle trivialization at `α` containing a boundary point `y`, the image of
-`-e₀` under `symmL` points outward at `y`. -/
+/-- In any tangent-bundle trivialization at {lean}`α` containing a boundary point {lean}`y`, the
+image of $`-e_0` under {name (full := Bundle.Trivialization.symmL)}`symmL` points outward at
+{lean}`y`. -/
 theorem isOutwardPointing_trivializationAt_symmL_neg_single_zero [IsManifold (𝓡∂ (n + 1)) 1 M]
     {α : M} {y : (𝓡∂ (n + 1)).boundary M}
     (hy : (y : M) ∈ (trivializationAt (EuclideanSpace ℝ (Fin (n + 1)))
@@ -152,9 +174,9 @@ theorem contMDiffAt_normal {k : ℕ∞ω} {e : OpenPartialHomeomorph M (Euclidea
   rw [normal_eq_proj_comp_extend]
   exact (ContinuousLinearMap.contMDiff _).contMDiffAt.comp q (e.contMDiffAt_extend he hqe)
 
-/-- The differential at `x` of the normal coordinate of the preferred chart at `x` is the zeroth
-coordinate of the preferred-chart derivative, the quantity whose sign defines
-`IsOutwardPointing`. -/
+/-- The differential at {lean}`x` of the normal coordinate of the preferred chart at {lean}`x` is
+the zeroth coordinate of the preferred-chart derivative, the quantity whose sign defines
+{name}`IsOutwardPointing`. -/
 theorem mvfderiv_chartAt_normal_apply (x : M) (v : TangentSpace (𝓡∂ (n + 1)) x) :
     mvfderiv (𝓡∂ (n + 1)) (fun y ↦ (chartAt (EuclideanHalfSpace (n + 1)) x y).val 0) x v =
       (NormedSpace.fromTangentSpace (extChartAt (𝓡∂ (n + 1)) x x)
@@ -170,7 +192,7 @@ theorem mvfderiv_chartAt_normal_apply (x : M) (v : TangentSpace (𝓡∂ (n + 1)
   -- evaluation in slot `0`; the tangent-space wrapper blocks the rewriting lemmas for both.
   rfl
 
-/-- The normal coordinate of the preferred chart at `x` is differentiable at `x`. -/
+/-- The normal coordinate of the preferred chart at {lean}`x` is differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_chartAt_normal (x : M) :
     MDifferentiableAt (𝓡∂ (n + 1)) 𝓘(ℝ)
       (fun y ↦ (chartAt (EuclideanHalfSpace (n + 1)) x y).val 0) x := by
@@ -197,7 +219,7 @@ theorem contMDiffAt_neg_chartAt_normal {k : ℕ∞ω} [IsManifold (𝓡∂ (n + 
   (contMDiffAt_normal (IsManifold.chart_mem_maximalAtlas α) hx).neg
 
 /-- Minus the normal coordinate of a preferred chart, read as a differential of a function on
-`M`, is minus the normal component of the tangent coordinate change into that chart. -/
+{lean}`M`, is minus the normal component of the tangent coordinate change into that chart. -/
 theorem mvfderiv_neg_chartAt_normal_apply [IsManifold (𝓡∂ (n + 1)) 1 M] {α q : M}
     (hq : q ∈ (chartAt (EuclideanHalfSpace (n + 1)) α).source)
     (v : TangentSpace (𝓡∂ (n + 1)) q) :
@@ -225,10 +247,11 @@ theorem isOutwardPointing_iff_mvfderiv_neg_chartAt_normal_pos [IsManifold (𝓡�
   rw [isOutwardPointing_iff_tangentCoordChange hqb (by rwa [extChartAt_source]),
     mvfderiv_neg_chartAt_normal_apply hq, neg_pos]
 
-/-- Suppose that, near a boundary point `x`, the inward coordinate (slot `0`) of the preferred
-chart at `x` is `s * (g - c)` for a real function `g` and constants `c` and `s ≠ 0`. Then a
-tangent vector `v` at `x` points outward exactly when `s` times the derivative of `g` is negative
-on it. For `s = -1` this says that `g` increases along outward vectors. -/
+/-- Suppose that, near a boundary point {lean}`x`, the inward coordinate (slot $`0`) of the
+preferred chart at {lean}`x` is $`s \cdot (g - c)` for a real function {lean}`g` and constants
+{lean}`c` and $`s \ne 0`. Then a tangent vector {lean}`v` at {lean}`x` points outward exactly when
+{lean}`s` times the derivative of {lean}`g` is negative on it. For $`s = -1` this says that
+{lean}`g` increases along outward vectors. -/
 theorem isOutwardPointing_iff_mul_mvfderiv_neg {x : M}
     (hx : x ∈ (𝓡∂ (n + 1)).boundary M) {g : M → ℝ} {c s : ℝ} (hs : s ≠ 0)
     (hchart : ∀ᶠ w in 𝓝 x, (chartAt (EuclideanHalfSpace (n + 1)) x w).val 0 = s * (g w - c))
@@ -257,7 +280,7 @@ theorem mem_boundary {x : M} {v : TangentSpace (𝓡∂ (n + 1)) x}
     (hv : IsOutwardPointing x v) : x ∈ (𝓡∂ (n + 1)).boundary M :=
   isOutwardPointing_iff.mp hv |>.1
 
-/-- The preferred-chart derivative of an outward-pointing vector is negative in slot `0`. -/
+/-- The preferred-chart derivative of an outward-pointing vector is negative in slot $`0`. -/
 theorem coordinate_deriv_neg {x : M} {v : TangentSpace (𝓡∂ (n + 1)) x}
     (hv : IsOutwardPointing x v) :
     (NormedSpace.fromTangentSpace (𝕜 := ℝ) (extChartAt (𝓡∂ (n + 1)) x x)
@@ -311,7 +334,7 @@ theorem ne_zero {x : M} {v : TangentSpace (𝓡∂ (n + 1)) x}
 
 end IsOutwardPointing
 
-/-! ### Outward and inward vectors in the preferred chart -/
+/-! ## Outward and inward vectors in the preferred chart -/
 
 section PreferredChart
 
@@ -359,16 +382,16 @@ theorem isOpen_setOf_isOutwardPointing_neg (x : M) :
     IsOpen {v : TangentSpace (𝓡∂ (n + 1)) x | IsOutwardPointing x (-v)} :=
   (isOpen_setOf_isOutwardPointing x).preimage continuous_neg
 
-/-- The preferred chart at a boundary point `x` reads every point with nonnegative normal
-coordinate, and reads `x` itself with normal coordinate zero. -/
+/-- The preferred chart at a boundary point {lean}`x` reads every point with nonnegative normal
+coordinate, and reads {lean}`x` itself with normal coordinate zero. -/
 theorem isMinOn_extChartAt_apply_zero {x : M} (hx : x ∈ (𝓡∂ (n + 1)).boundary M)
     (s : Set M) : IsMinOn (fun y ↦ extChartAt (𝓡∂ (n + 1)) x y 0) s x := fun y _ ↦ by
   simpa only [mem_ofPred_eq, extChartAt_coe, Function.comp_apply,
     modelWithCornersEuclideanHalfSpace_toFun] using
     normal_le_of_mem_boundary hx (mem_chart_source _ x) y
 
-/-- The normal coordinate, in the preferred chart at `c t`, of the velocity of a curve `c` within
-`s` at `t` is the derivative of the normal coordinate of `c`. -/
+/-- The normal coordinate, in the preferred chart at {lean}`c t`, of the velocity of a curve
+{lean}`c` within {lean}`s` at {lean}`t` is the derivative of the normal coordinate of {lean}`c`. -/
 theorem hasFDerivWithinAt_extChartAt_comp_apply_zero {c : ℝ → M} {s : Set ℝ} {t : ℝ}
     (hc : MDifferentiableWithinAt 𝓘(ℝ) (𝓡∂ (n + 1)) c s t) :
     HasFDerivWithinAt (fun u ↦ extChartAt (𝓡∂ (n + 1)) (c t) (c u) 0)
@@ -382,9 +405,9 @@ theorem hasFDerivWithinAt_extChartAt_comp_apply_zero {c : ℝ → M} {s : Set �
   have hd' : HasFDerivWithinAt (fun u ↦ extChartAt (𝓡∂ (n + 1)) (c t) (c u)) L s t := hd
   exact (EuclideanSpace.proj (0 : Fin (n + 1))).hasFDerivAt.comp_hasFDerivWithinAt t hd'
 
-/-- A curve `c` running for parameters `≥ t` leaves `c t` in an inward or tangent direction: its
-one-sided velocity at `t`, taken within `[t, ∞)`, is not outward. (Without differentiability the
-velocity is `0` by convention, which is not outward either.) -/
+/-- A curve {lean}`c` running for parameters $`\ge t` leaves {lean}`c t` in an inward or tangent
+direction: its one-sided velocity at {lean}`t`, taken within $`[t, \infty)`, is not outward.
+(Without differentiability the velocity is $`0` by convention, which is not outward either.) -/
 theorem not_isOutwardPointing_curveVelocityWithin_Ici (c : ℝ → M) (t : ℝ) :
     ¬IsOutwardPointing (c t) (Manifold.curveVelocityWithin (𝓡∂ (n + 1)) c (Ici t) t) := by
   intro hv
@@ -419,10 +442,10 @@ section IntegralCurves
 open Filter
 open scoped Pointwise
 
-/-- **Integral curves do not arrive at the boundary where the field points inward.** If `γ` is an
-integral curve of `v` on a set `s` of times which is a neighbourhood of `t` on the left, then
-`v` does not point strictly inward at `γ t`: either `γ t` is an interior point, or `-v (γ t)` is
-not outward. -/
+/-- *Integral curves do not arrive at the boundary where the field points inward.* If {lean}`γ` is
+an integral curve of {lean}`v` on a set {lean}`s` of times which is a neighbourhood of {lean}`t` on
+the left, then {lean}`v` does not point strictly inward at {lean}`γ t`: either {lean}`γ t` is an
+interior point, or {lean}`-v (γ t)` is not outward. -/
 theorem _root_.IsMIntegralCurveOn.not_isOutwardPointing_neg
     {v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x} {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
     (hγ : IsMIntegralCurveOn γ v s) (hs : s ∈ 𝓝[≤] t) :
@@ -436,9 +459,9 @@ theorem _root_.IsMIntegralCurveOn.not_isOutwardPointing_neg
   simp only [Pi.neg_apply] at h
   rwa [neg_neg] at h
 
-/-- **Integral curves stay off the boundary of an inward field.** If `v` points inward at every
-boundary point and `γ` is an integral curve of `v` on a set of times which is a neighbourhood of
-`t` on the left, then `γ t` is an interior point. -/
+/-- *Integral curves stay off the boundary of an inward field.* If {lean}`v` points inward at every
+boundary point and {lean}`γ` is an integral curve of {lean}`v` on a set of times which is a
+neighbourhood of {lean}`t` on the left, then {lean}`γ t` is an interior point. -/
 theorem _root_.IsMIntegralCurveOn.apply_mem_interior_of_isOutwardPointing_neg
     {v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x} {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
     (hγ : IsMIntegralCurveOn γ v s) (hs : s ∈ 𝓝[≤] t)
@@ -456,8 +479,8 @@ end PreferredChart
 
 section LocalMin
 
-/-- The differential at `x` of the normal coordinate of the preferred chart at `x` takes the value
-`1` on the first standard basis vector. -/
+/-- The differential at {lean}`x` of the normal coordinate of the preferred chart at {lean}`x` takes
+the value $`1` on the first standard basis vector. -/
 private theorem mvfderiv_chartAt_normal_single (x : M) :
     mvfderiv (𝓡∂ (n + 1)) (fun y ↦ (chartAt (EuclideanHalfSpace (n + 1)) x y).val 0) x
       (EuclideanSpace.single 0 1 : TangentSpace (𝓡∂ (n + 1)) x) = 1 := by
@@ -468,8 +491,8 @@ private theorem mvfderiv_chartAt_normal_single (x : M) :
   change (EuclideanSpace.single (𝕜 := ℝ) (0 : Fin (n + 1)) 1) 0 = 1
   simp
 
-/-- At a boundary point `x`, a vector is outward exactly when the differential at `x` of the
-normal coordinate of the preferred chart at `x` is negative on it. -/
+/-- At a boundary point {lean}`x`, a vector is outward exactly when the differential at {lean}`x` of
+the normal coordinate of the preferred chart at {lean}`x` is negative on it. -/
 theorem isOutwardPointing_iff_mvfderiv_chartAt_normal_neg {x : M}
     (hx : x ∈ (𝓡∂ (n + 1)).boundary M) (v : TangentSpace (𝓡∂ (n + 1)) x) :
     IsOutwardPointing x v ↔
@@ -482,8 +505,8 @@ theorem isOutwardPointing_neg_single_zero {x : M} (hx : x ∈ (𝓡∂ (n + 1)).
     IsOutwardPointing x (-(EuclideanSpace.single 0 1 : TangentSpace (𝓡∂ (n + 1)) x)) :=
   (isOutwardPointing_neg_iff_proj hx).mpr (by simp)
 
-/-- **Fermat's theorem at a boundary point.** A function with a local minimum at a boundary point
-`q` has nonnegative differential on every tangent vector at `q` that is not outward. -/
+/-- *Fermat's theorem at a boundary point.* A function with a local minimum at a boundary point
+{lean}`q` has nonnegative differential on every tangent vector at {lean}`q` that is not outward. -/
 theorem mvfderiv_nonneg_of_isLocalMin {f : M → ℝ} {q : M}
     (hq : q ∈ (𝓡∂ (n + 1)).boundary M) (hmin : IsLocalMin f q) {v : TangentSpace (𝓡∂ (n + 1)) q}
     (hv : ¬IsOutwardPointing q v) : 0 ≤ mvfderiv (𝓡∂ (n + 1)) f q v := by
@@ -500,9 +523,9 @@ theorem mvfderiv_nonneg_of_isLocalMin {f : M → ℝ} {q : M}
   exact hasFDerivWithinAt_nonneg_of_isLocalMin (v := (v : EuclideanSpace ℝ (Fin (n + 1)))) hq
     (mem_extChartAt_source q) hmin hd hv
 
-/-- A function with a local minimum and nonzero differential at a boundary point `q` has
-differential at `q` a positive multiple of the differential of the normal coordinate of the
-preferred chart at `q`. -/
+/-- A function with a local minimum and nonzero differential at a boundary point {lean}`q` has
+differential at {lean}`q` a positive multiple of the differential of the normal coordinate of the
+preferred chart at {lean}`q`. -/
 theorem exists_pos_mvfderiv_eq_smul_chartAt_of_isLocalMin {f : M → ℝ} {q : M}
     (hq : q ∈ (𝓡∂ (n + 1)).boundary M) (hmin : IsLocalMin f q)
     (hne : mvfderiv (𝓡∂ (n + 1)) f q ≠ 0) :
@@ -526,8 +549,8 @@ theorem exists_pos_mvfderiv_eq_smul_chartAt_of_isLocalMin {f : M → ℝ} {q : M
   · ext u
     rw [hfactor u, smul_apply, smul_eq_mul]
 
-/-- **Sign test.** A function with a local minimum and nonzero differential `df_q` at a boundary
-point `q` has `df_q v` strictly negative exactly for the outward vectors `v`. -/
+/-- *Sign test.* A function with a local minimum and nonzero differential $`df_q` at a boundary
+point {lean}`q` has $`df_q v` strictly negative exactly for the outward vectors {lean}`v`. -/
 theorem isOutwardPointing_iff_mvfderiv_neg_of_isLocalMin {f : M → ℝ} {q : M}
     (hq : q ∈ (𝓡∂ (n + 1)).boundary M) (hmin : IsLocalMin f q)
     (hne : mvfderiv (𝓡∂ (n + 1)) f q ≠ 0) (v : TangentSpace (𝓡∂ (n + 1)) q) :
@@ -536,9 +559,9 @@ theorem isOutwardPointing_iff_mvfderiv_neg_of_isLocalMin {f : M → ℝ} {q : M}
   rw [h, smul_apply, smul_neg_iff_of_pos_left ha,
     isOutwardPointing_iff_mvfderiv_chartAt_normal_neg hq]
 
-/-- **Sign test.** A function with a local minimum and nonzero differential `df_q` at a boundary
-point `q` has `df_q v` strictly positive exactly for the inward vectors `v`, those with `-v`
-outward. -/
+/-- *Sign test.* A function with a local minimum and nonzero differential $`df_q` at a boundary
+point {lean}`q` has $`df_q v` strictly positive exactly for the inward vectors {lean}`v`, those with
+$`-v` outward. -/
 theorem isOutwardPointing_neg_iff_mvfderiv_pos_of_isLocalMin {f : M → ℝ} {q : M}
     (hq : q ∈ (𝓡∂ (n + 1)).boundary M) (hmin : IsLocalMin f q)
     (hne : mvfderiv (𝓡∂ (n + 1)) f q ≠ 0) (v : TangentSpace (𝓡∂ (n + 1)) q) :
@@ -621,9 +644,9 @@ section LocalDiffeomorph
 
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace (EuclideanHalfSpace (n + 1)) M']
 
-/-- **Local diffeomorphisms preserve outward vectors.** For a local diffeomorphism `f` at `q` of
-manifolds with boundary, of class `C^k` with `k ≠ 0`, a tangent vector `v` at `q` is outward
-exactly when its image `df_q v` is outward at `f q`. -/
+/-- *Local diffeomorphisms preserve outward vectors.* For a local diffeomorphism {lean}`f` at
+{lean}`q` of manifolds with boundary, of class $`C^k` with $`k \ne 0`, a tangent vector {lean}`v` at
+{lean}`q` is outward exactly when its image $`df_q v` is outward at {lean}`f q`. -/
 theorem _root_.IsLocalDiffeomorphAt.isOutwardPointing_mfderiv_iff {k : WithTop ℕ∞} (hk : k ≠ 0)
     {f : M → M'} {q : M} (hf : IsLocalDiffeomorphAt (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) k f q)
     (v : TangentSpace (𝓡∂ (n + 1)) q) :
@@ -647,9 +670,9 @@ theorem _root_.IsLocalDiffeomorphAt.isOutwardPointing_mfderiv_iff {k : WithTop �
       (mt (mvfderiv_comp_eq_zero_iff_of_isInvertible hx₀ (hf.isInvertible_mfderiv hk)).mp hne'),
     mvfderiv_comp_apply q hx₀ (hf.mdifferentiableAt hk)]
 
-/-- **Diffeomorphisms preserve outward vectors.** For a diffeomorphism `Φ` of manifolds with
-boundary, of class `C^k` with `k ≠ 0`, a tangent vector `v` at `q` is outward exactly when its
-image `dΦ_q v` is outward at `Φ q`. -/
+/-- *Diffeomorphisms preserve outward vectors.* For a diffeomorphism {lean}`Φ` of manifolds with
+boundary, of class $`C^k` with $`k \ne 0`, a tangent vector {lean}`v` at {lean}`q` is outward
+exactly when its image $`d\Phi_q v` is outward at {lean}`Φ q`. -/
 theorem isOutwardPointing_mfderiv_iff {k : WithTop ℕ∞} (hk : k ≠ 0)
     (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') {q : M} (v : TangentSpace (𝓡∂ (n + 1)) q) :
     IsOutwardPointing (Φ q) (mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) Φ q v) ↔
@@ -658,7 +681,7 @@ theorem isOutwardPointing_mfderiv_iff {k : WithTop ℕ∞} (hk : k ≠ 0)
 
 end LocalDiffeomorph
 
-/-- On the standard half-space, the constant vector `-e₀` is outward at every boundary point. -/
+/-- On the standard half-space, the constant vector $`-e_0` is outward at every boundary point. -/
 theorem isOutwardPointing_standard_halfSpace
     {x : EuclideanHalfSpace (n + 1)}
     (hx : x ∈ (𝓡∂ (n + 1)).boundary (EuclideanHalfSpace (n + 1))) :
@@ -725,7 +748,7 @@ theorem contMDiff_neg (hV : IsOutwardPointingField V) :
 
 /-- The negative of an outward-pointing field points inward along the boundary: the negative of
 its value at every boundary point is outward. This is the boundary hypothesis of the inward flow
-lemmas, applied to the inward field `-V`. -/
+lemmas, applied to the inward field $`-V`. -/
 theorem isOutwardPointing_neg_neg (hV : IsOutwardPointingField V) (x : M)
     (hx : x ∈ (𝓡∂ (n + 1)).boundary M) : IsOutwardPointing x (-(-V) x) := by
   simpa using hV.isOutwardPointing hx

@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Complete
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.FiniteAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Banach space of `C^k` maps on a compact manifold
+# The Banach space of $`C^k` maps on a compact manifold
 
-Let `M` be a manifold and `k` a natural number. A finite chart atlas with compact coordinate
-pieces whose relative interiors cover `M` defines the finite-atlas `C^k` norm
-`ContMDiffMap.finiteAtlasSeminorm`. This file packages it as a normed space structure on the
-vector-valued `C^k` maps (`ContMDiffMap.finiteAtlasNormedAddCommGroup`,
-`ContMDiffMap.finiteAtlasNormedSpace`) whose topology is, by definition, the weak Whitney
-topology, and proves that this normed space is complete when `M`, possibly with boundary or
-corners, is modelled on a locally compact space over `ℝ` or `ℂ` and the target is complete
-(`ContMDiffMap.completeSpace_finiteAtlas`). Such atlases exist on every compact manifold modelled
-on a locally compact space (`TauCeti.exists_finite_compact_chart_cover`), and any two of them give
-equivalent norms (`ContMDiffMap.exists_finiteAtlasSeminorm_le`).
+Let $`M` be a manifold and $`k` a natural number. A finite chart atlas with compact coordinate
+pieces whose relative interiors cover $`M` defines the finite-atlas $`C^k` norm
+{name}`ContMDiffMap.finiteAtlasSeminorm`. This file packages it as a normed space structure on the
+vector-valued $`C^k` maps ({forward}`ContMDiffMap.finiteAtlasNormedAddCommGroup`,
+{forward}`ContMDiffMap.finiteAtlasNormedSpace`) whose topology is, by definition, the weak Whitney
+topology, and proves that this normed space is complete when $`M`, possibly with boundary or
+corners, is modelled on a locally compact space over $`\mathbb{R}` or $`\mathbb{C}` and the target
+is complete ({forward}`ContMDiffMap.completeSpace_finiteAtlas`). Such atlases exist on every compact
+manifold modelled on a locally compact space ({name}`TauCeti.exists_finite_compact_chart_cover`),
+and any two of them give equivalent norms ({name}`ContMDiffMap.exists_finiteAtlasSeminorm_le`).
 
-This is the Banach space of `C^k` functions on a closed manifold to which Banach-space methods,
-such as the Sard–Smale theorem for the universal section `(f, x) ↦ df_x`, apply.
+This is the Banach space of $`C^k` functions on a closed manifold to which Banach-space methods,
+such as the Sard–Smale theorem for the universal section $`(f, x) \mapsto df_x`, apply.
 
 The structures are definitions rather than instances, since they depend on the chosen atlas.
-Use them with `letI` together with `open scoped TauCeti.ManifoldWeakWhitney`.
+Use them with {tactic}`letI` together with
+{syntax command}`open scoped TauCeti.ManifoldWeakWhitney`.
 
 ## Main definitions
 
-* `ContMDiffMap.finiteAtlasNormedAddCommGroup`: the normed group of `C^k` maps with the
+* {forward}`ContMDiffMap.finiteAtlasNormedAddCommGroup`: the normed group of $`C^k` maps with the
   finite-atlas norm and the weak Whitney topology.
-* `ContMDiffMap.finiteAtlasNormedSpace`: the corresponding normed space structure.
+* {forward}`ContMDiffMap.finiteAtlasNormedSpace`: the corresponding normed space structure.
 
 ## Main results
 
-* `ContMDiffMap.norm_finiteAtlas`: the norm is the finite-atlas seminorm.
-* `ContMDiffMap.completeSpace_finiteAtlas`: the normed space is complete.
+* {forward}`ContMDiffMap.norm_finiteAtlas`: the norm is the finite-atlas seminorm.
+* {forward}`ContMDiffMap.completeSpace_finiteAtlas`: the normed space is complete.
 -/
 
 public section
@@ -59,7 +63,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     (⟨extChartAt I (c i) y, (extChartAt I (c i)).map_source hy⟩ :
       (extChartAt I (c i)).target) ∈ interior (K i : Set (extChartAt I (c i)).target))
 
-/-- The normed group of vector-valued `C^k` maps with the `C^k` norm of a finite atlas whose
+/-- The normed group of vector-valued $`C^k` maps with the $`C^k` norm of a finite atlas whose
 compact pieces have relative interiors covering the manifold. Its topology is the weak Whitney
 topology. -/
 noncomputable abbrev finiteAtlasNormedAddCommGroup :
@@ -74,7 +78,7 @@ noncomputable abbrev finiteAtlasNormedAddCommGroup :
   refine NormedAddCommGroup.ofCoreReplaceTopology core ?_
   rw [(withSeminorms_finiteAtlasSeminorm k hK).topologicalSpace_eq_iInf, ciInf_unique]
 
-/-- The normed space of vector-valued `C^k` maps with the `C^k` norm of a finite atlas. -/
+/-- The normed space of vector-valued $`C^k` maps with the $`C^k` norm of a finite atlas. -/
 noncomputable abbrev finiteAtlasNormedSpace :
     letI := finiteAtlasNormedAddCommGroup (F := F) k hK
     NormedSpace 𝕜 C^k⟮I, M; 𝓘(𝕜, F), F⟯ :=
@@ -87,9 +91,9 @@ theorem norm_finiteAtlas (f : C^k⟮I, M; 𝓘(𝕜, F), F⟯) :
     ‖f‖ = finiteAtlasSeminorm c K k le_rfl f :=
   rfl
 
-/-- **The Banach space of `C^k` maps.** On a manifold, possibly with boundary or corners, modelled
-on a locally compact space over `ℝ` or `ℂ`, the vector-valued `C^k` maps with values in a Banach
-space form a complete normed space for the finite-atlas norm. -/
+/-- *The Banach space of $`C^k` maps.* On a manifold, possibly with boundary or corners, modelled on
+a locally compact space over $`\mathbb{R}` or $`\mathbb{C}`, the vector-valued $`C^k` maps with
+values in a Banach space form a complete normed space for the finite-atlas norm. -/
 theorem completeSpace_finiteAtlas [IsRCLikeNormedField 𝕜] [LocallyCompactSpace E]
     [CompleteSpace F] :
     letI := finiteAtlasNormedAddCommGroup (F := F) k hK

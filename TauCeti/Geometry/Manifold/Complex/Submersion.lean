@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.Complex.Analytic
 public import TauCeti.Geometry.Manifold.Submersion.Split
 public import TauCeti.Geometry.Manifold.Submersion.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic submersion normal forms
@@ -15,19 +18,19 @@ public import TauCeti.Geometry.Manifold.Submersion.Fiber
 A holomorphic map between finite-dimensional complex manifolds is locally a coordinate
 projection exactly where its complex differential is surjective. The complement has complex
 dimension equal to the difference of the model dimensions. The coordinate changes can be taken
-complex analytic, even when the given manifold structures are only of class `C¹`.
+complex analytic, even when the given manifold structures are only of class $`C^1`.
 
-The conclusions use Mathlib's `Manifold.IsSubmersionAtOfComplement` and `Manifold.IsSubmersionAt`:
-they provide actual charts in the maximal complex atlas, not just a condition on the derivative.
-These charts give the local description of regular holomorphic level sets in arbitrary
-codimension, parametrized by the derivative kernel in
-`MDifferentiableOn.exists_local_fiber_parametrization_of_surjective_mfderiv`.
-The existing `Manifold.IsSubmersionAt.exists_contMDiffOn_section` then supplies holomorphic
-local sections through every regular point, without another section construction.
+The conclusions use Mathlib's {name}`Manifold.IsSubmersionAtOfComplement` and
+{name}`Manifold.IsSubmersionAt`: they provide actual charts in the maximal complex atlas, not just a
+condition on the derivative. These charts give the local description of regular holomorphic level
+sets in arbitrary codimension, parametrized by the derivative kernel in
+{forward}`MDifferentiableOn.exists_local_fiber_parametrization_of_surjective_mfderiv`. The existing
+{name}`Manifold.IsSubmersionAt.exists_contMDiffOn_section` then supplies holomorphic local sections
+through every regular point, without another section construction.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter I,
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter I,
   the holomorphic implicit function theorem.
 -/
 
@@ -48,8 +51,8 @@ variable {E F H G M N : Type*}
   {f : M → N} {U : Set M} {x : M} {n : ℕ∞ω}
 
 /-- A holomorphic map near a point with surjective complex differential has a holomorphic
-submersion normal form with the standard complement of dimension `dim E - dim F`.
-This holds at every nonzero regularity, including complex analytic regularity `ω`. -/
+submersion normal form with the standard complement of dimension $`\dim E - \dim F`.
+This holds at every nonzero regularity, including complex analytic regularity $`\omega`. -/
 theorem _root_.MDifferentiableOn.isSubmersionAtOfComplement_of_surjective_mfderiv
     (hf : MDifferentiableOn I J f U) (hU : IsOpen U) (hx : x ∈ U) (hn : 1 ≤ n)
     (hs : Surjective (mfderiv I J f x)) :
@@ -82,10 +85,10 @@ theorem _root_.MDifferentiable.isSubmersionOfComplement_of_surjective_mfderiv
 local notation "kerD" => LinearMap.ker (R := ℂ) (R₂ := ℂ) (M := E) (M₂ := F)
   (ContinuousLinearMap.toLinearMap (mfderiv I J f x))
 
-/-- A holomorphic map with surjective derivative at `x` has a local holomorphic parametrization
-of the fiber over `f x`. The parametrization sends zero to `x`, its derivative there is the
-inclusion of the kernel of `mfderiv`, and its inverse extends holomorphically to the ambient
-neighborhood. -/
+/-- A holomorphic map with surjective derivative at {lean}`x` has a local holomorphic
+parametrization of the fiber over {lean}`f x`. The parametrization sends zero to {lean}`x`, its
+derivative there is the inclusion of the kernel of {name}`mfderiv`, and its inverse extends
+holomorphically to the ambient neighborhood. -/
 theorem _root_.MDifferentiableOn.exists_local_fiber_parametrization_of_surjective_mfderiv
     (hf : MDifferentiableOn I J f U) (hU : IsOpen U) (hx : x ∈ U)
     (hs : Surjective (mfderiv I J f x)) :

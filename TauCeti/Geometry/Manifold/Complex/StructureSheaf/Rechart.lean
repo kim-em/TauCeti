@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
 
+set_option doc.verso true
+
 /-!
 # Holomorphic stalks under biholomorphisms
 
@@ -80,7 +82,7 @@ theorem holomorphicStalkEquiv_apply (e : X ≃ₘ^ω⟮I, J⟯ Y) (x : X)
     e.holomorphicStalkEquiv x s = stalkPrecomp I X e e.contMDiff x s := (rfl)
 
 /-- The inverse stalk equivalence pulls germs back along the inverse biholomorphism.
-The source germ is transported along `e.symm (e x) = x`. -/
+The source germ is transported along {lean}`e.symm (e x) = x`. -/
 @[simp]
 theorem holomorphicStalkEquiv_symm_apply (e : X ≃ₘ^ω⟮I, J⟯ Y) (x : X)
     (s : (holomorphicStructureSheaf I X).presheaf.stalk x) :

@@ -9,60 +9,67 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.Interior
 public import TauCeti.Topology.Constructions.DoubleAlong.Annulus
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed annulus as a Riemann surface with boundary
 
-For `0 < r₁ < r₂`, the closed annulus `Complex.closedAnnulus r₁ r₂`, the set `r₁ ≤ ‖z‖ ≤ r₂`, is a
-Riemann surface with boundary modelled on the closed upper half-plane. Its charts are branches of
-the logarithm. For a point `ζ` of the unit circle:
+For $`0 < r_1 < r_2`, the closed annulus {forward_lean}`Complex.closedAnnulus r₁ r₂`, the set
+$`r_1 \le \|z\| \le r_2`, is a Riemann surface with boundary modelled on the closed upper
+half-plane. Its charts are branches of the logarithm. For a point $`\zeta` of the unit circle:
 
-* the inner chart `TauCeti.ClosedAnnulus.innerChart ζ` is `z ↦ I log (z / (r₁ ζ))`, with inverse
-  `w ↦ r₁ ζ exp (-I w)`. Its imaginary part is `log (‖z‖ / r₁) ≥ 0`, which vanishes exactly on
-  the inner circle `‖z‖ = r₁`;
-* the outer chart `TauCeti.ClosedAnnulus.outerChart ζ` is `z ↦ -I log (z / (r₂ ζ))`, with inverse
-  `w ↦ r₂ ζ exp (I w)`. Its imaginary part is `log (r₂ / ‖z‖) ≥ 0`, which vanishes exactly on the
-  outer circle `‖z‖ = r₂`.
+* the inner chart {forward}`TauCeti.ClosedAnnulus.innerChart` applied to ζ is
+  $`z \mapsto I \log (z / (r_1 \zeta))`, with inverse $`w \mapsto r_1 \zeta \exp(-I w)`. Its
+  imaginary part is $`\log (\|z\| / r_1) \ge 0`, which vanishes exactly on the inner circle
+  $`\|z\| = r_1`;
+* the outer chart {forward}`TauCeti.ClosedAnnulus.outerChart` applied to ζ is
+  $`z \mapsto -I \log (z / (r_2 \zeta))`, with inverse $`w \mapsto r_2 \zeta \exp(I w)`. Its
+  imaginary part is $`\log (r_2 / \|z\|) \ge 0`, which vanishes exactly on the outer circle
+  $`\|z\| = r_2`.
 
-The principal branch of the logarithm is used on the points where `z / ζ` is off the closed
-negative real axis. The inner chart is restricted to `‖z‖ < r₂` and the outer chart to
-`‖z‖ > r₁`, so that each sees only its own boundary circle. Both charts take values in the open
-subset `|re w| < π`, `im w < log (r₂ / r₁)` of the closed upper half-plane. The chart at `z` is
-the inner chart if `‖z‖ < r₂` and the outer chart otherwise, centred at `ζ = 1` if `0 ≤ re z` and
-at `ζ = -1` otherwise.
+The principal branch of the logarithm is used on the points where $`z / \zeta` is off the closed
+negative real axis. The inner chart is restricted to $`\|z\| < r_2` and the outer chart to
+$`\|z\| > r_1`, so that each sees only its own boundary circle. Both charts take values in the open
+subset $`|re w| < \pi`, $`im w < \log (r_2 / r_1)` of the closed upper half-plane. The chart at $`z`
+is the inner chart if $`\|z\| < r_2` and the outer chart otherwise, centred at $`\zeta = 1` if
+$`0 \le re z` and at $`\zeta = -1` otherwise.
 
-Every transition map is `w ↦ d' log (ρ exp (c w) / ρ')` for constants `ρ, ρ', c, d'`, with
-the logarithm evaluated on the slit plane. It is therefore holomorphic on its domain, up to the
-boundary, and lies in `TauCeti.borderedHolomorphicGroupoid`. Concretely, between charts at the
-same circle the transitions are locally translations by real constants, and between an inner and
-an outer chart they are locally maps `w ↦ -w + c` with `im c = log (r₂ / r₁)`, defined away from
-the boundary.
+Every transition map is $`w \mapsto d' \log(\rho \exp(c w) / \rho')` for constants
+$`\rho, \rho', c, d'`, with the logarithm evaluated on the slit plane. It is therefore holomorphic
+on its domain, up to the boundary, and lies in {name}`TauCeti.borderedHolomorphicGroupoid`.
+Concretely, between charts at the same circle the transitions are locally translations by real
+constants, and between an inner and an outer chart they are locally maps $`w \mapsto -w + c` with
+$`im c = \log (r_2 / r_1)`, defined away from the boundary.
 
-The manifold interior is the open annulus `r₁ < ‖z‖ < r₂`, and its complement is the pair of
-boundary circles `TauCeti.DoubleAlong.annulusBoundary r₁ r₂` along which `TauCeti.DoubleAlong`
-doubles the annulus to the torus. The induced complex structure on the interior is the standard
-one: the inclusion of the interior into `ℂ` is analytic.
+The manifold interior is the open annulus $`r_1 < \|z\| < r_2`, and its complement is the pair of
+boundary circles {forward_lean}`TauCeti.DoubleAlong.annulusBoundary r₁ r₂` along which
+{name}`TauCeti.DoubleAlong` doubles the annulus to the torus. The induced complex structure on the
+interior is the standard one: the inclusion of the interior into $`\mathbb{C}` is analytic.
 
-The atlas is put on the subtype `↥(Complex.closedAnnulus r₁ r₂)` itself, which carries no other
-charted space structure. The hypotheses `0 < r₁` and `r₁ < r₂` enter as `Fact` instances.
+The atlas is put on the subtype {forward_lean}`↥(Complex.closedAnnulus r₁ r₂)` itself, which carries
+no other charted space structure. The hypotheses $`0 < r_1` and $`r_1 < r_2` enter as {name}`Fact`
+instances.
 
 ## Main declarations
 
-* `TauCeti.ClosedAnnulus.innerChart` and `TauCeti.ClosedAnnulus.outerChart`: the logarithmic
-  charts at the inner and outer boundary circle.
-* `TauCeti.ClosedAnnulus.instChartedSpace`: the atlas of logarithmic charts.
-* `TauCeti.ClosedAnnulus.instHasGroupoid`: the charts have bordered holomorphic transition maps,
-  so the closed annulus is a Riemann surface with boundary.
-* `TauCeti.ClosedAnnulus.mem_borderedInterior_iff` and
-  `TauCeti.ClosedAnnulus.compl_borderedInterior`: the interior is the open annulus, and its
-  complement is the pair of boundary circles `TauCeti.DoubleAlong.annulusBoundary r₁ r₂`.
-* `TauCeti.ClosedAnnulus.contMDiff_coe_borderedInterior`: the inclusion of the interior into `ℂ`
-  is analytic, so the interior carries the standard complex structure.
+* {forward}`TauCeti.ClosedAnnulus.innerChart` and {forward}`TauCeti.ClosedAnnulus.outerChart`: the
+  logarithmic charts at the inner and outer boundary circle.
+* {forward}`TauCeti.ClosedAnnulus.instChartedSpace`: the atlas of logarithmic charts.
+* {forward}`TauCeti.ClosedAnnulus.instHasGroupoid`: the charts have bordered holomorphic transition
+  maps, so the closed annulus is a Riemann surface with boundary.
+* {forward}`TauCeti.ClosedAnnulus.mem_borderedInterior_iff` and
+  {forward}`TauCeti.ClosedAnnulus.compl_borderedInterior`: the interior is the open annulus, and its
+  complement is the pair of boundary circles
+  {forward_lean}`TauCeti.DoubleAlong.annulusBoundary r₁ r₂`.
+* {forward}`TauCeti.ClosedAnnulus.contMDiff_coe_borderedInterior`: the inclusion of the interior
+  into $`\mathbb{C}` is analytic, so the interior carries the standard complex structure.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 2.4, for Riemann surfaces with boundary.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 2.4, for Riemann surfaces with boundary.
 -/
 
 public section
@@ -80,8 +87,8 @@ variable {r₁ r₂ : ℝ}
 
 /-! ### Elementary estimates -/
 
-/-- The point `w` with its imaginary part capped at `L`. It is used to make the inverse charts
-total; it does not change `w` on the chart targets. -/
+/-- The point {lean}`w` with its imaginary part capped at {lean}`L`. It is used to make the inverse
+charts total; it does not change {lean}`w` on the chart targets. -/
 private def capIm (L : ℝ) (w : ℂ) : ℂ :=
   w.re + (min w.im L : ℝ) * I
 
@@ -119,9 +126,9 @@ private theorem norm_ofReal_mul_mul_exp {ρ : ℝ} (hρ : 0 ≤ ρ) {ζ : ℂ} (
     ‖(ρ : ℂ) * ζ * exp x‖ = ρ * Real.exp x.re := by
   rw [norm_mul, norm_mul, hζ, mul_one, Complex.norm_real, Real.norm_of_nonneg hρ, norm_exp]
 
-/-! The two logarithmic charts differ only in the radius `ρ` and in the factors `c = ∓I` and
-`d = ±I` of `w ↦ ρ ζ exp (c w)` and `z ↦ d log (z / (ρ ζ))`, with `c * d = 1`. The following
-lemmas prove their common properties once. -/
+/-! The two logarithmic charts differ only in the radius $`\rho` and in the factors $`c = \mp I` and
+$`d = \pm I` of $`w \mapsto \rho \zeta \exp(c w)` and $`z \mapsto d \log (z / (\rho \zeta))`, with
+$`c \cdot d = 1`. The following lemmas prove their common properties once. -/
 
 /-- The left inverse identity of a logarithmic chart. -/
 private theorem mul_exp_mul_mul_log {ρ : ℂ} (hρ : ρ ≠ 0) {c d : ℂ} (hcd : c * d = 1) {z : ℂ}
@@ -141,7 +148,7 @@ private theorem mul_exp_div_mem_slitPlane {ρ : ℂ} (hρ : ρ ≠ 0) {c w : ℂ
   rw [mul_div_cancel_left₀ _ hρ]
   exact exp_mem_slitPlane_of_abs_im_lt hw
 
-/-- A logarithmic chart is continuous on the points `z` with `z / ρ` in the slit plane. -/
+/-- A logarithmic chart is continuous on the points $`z` with $`z / \rho` in the slit plane. -/
 private theorem continuousOn_log_chart {ρ d : ℂ}
     (h : ∀ z : closedAnnulus r₁ r₂, 0 ≤ (d * log ((z : ℂ) / ρ)).im) {s : Set (closedAnnulus r₁ r₂)}
     (hs : ∀ z ∈ s, (z : ℂ) / ρ ∈ slitPlane) :
@@ -153,7 +160,8 @@ private theorem continuousOn_log_chart {ρ d : ℂ}
     (f := fun x : closedAnnulus r₁ r₂ ↦ (x : ℂ) / ρ) (continuousAt_clog (hs z hz))
     (continuous_subtypeVal.div_const _).continuousAt)).continuousWithinAt
 
-/-- The inverse of a logarithmic chart, with `im w` capped at `L`, is continuous. -/
+/-- The inverse of a logarithmic chart, with $`\operatorname{im} w` capped at {lean}`L`, is
+continuous. -/
 private theorem continuous_exp_chart {ρ c : ℂ} {L : ℝ}
     (h : ∀ w : ClosedUpperHalfPlane, ρ * exp (c * capIm L w) ∈ closedAnnulus r₁ r₂) :
     Continuous
@@ -165,11 +173,12 @@ private theorem continuous_exp_chart {ρ c : ℂ} {L : ℝ}
 /-! ### The logarithmic charts -/
 
 /-- The open set of the closed upper half-plane on which the logarithmic charts take values: the
-points with `|re w| < π` and `im w < log (r₂ / r₁)`. -/
+points with $`|re w| < \pi` and $`im w < \log (r_2 / r_1)`. -/
 def chartTarget (r₁ r₂ : ℝ) : Set ClosedUpperHalfPlane :=
   {w | |(w : ℂ).re| < π ∧ (w : ℂ).im < Real.log (r₂ / r₁)}
 
-/-- A point lies in the chart target exactly when `|re w| < π` and `im w < log (r₂ / r₁)`. -/
+/-- A point lies in the chart target exactly when {lean}`|re w| < π` and $`im w < \log (r_2 / r_1)`.
+-/
 @[simp]
 theorem mem_chartTarget_iff {w : ClosedUpperHalfPlane} :
     w ∈ chartTarget r₁ r₂ ↔ |(w : ℂ).re| < π ∧ (w : ℂ).im < Real.log (r₂ / r₁) :=
@@ -200,7 +209,8 @@ private theorem im_inner_nonneg {ζ : ℂ} (hζ : ‖ζ‖ = 1) (z : closedAnnul
   rw [im_I_mul_log, norm_div_ofReal_mul hr₁.out hζ]
   exact Real.log_nonneg ((one_le_div hr₁.out).2 (closedAnnulus.le_norm_coe z))
 
-/-- On the points with `‖z‖ < r₂`, the inner chart has imaginary part below `log (r₂ / r₁)`. -/
+/-- On the points with $`\|z\| < r_2`, the inner chart has imaginary part below
+{lean}`log (r₂ / r₁)`. -/
 private theorem im_inner_lt {ζ : ℂ} (hζ : ‖ζ‖ = 1) (z : closedAnnulus r₁ r₂)
     (hz : ‖(z : ℂ)‖ < r₂) : (I * log ((z : ℂ) / (r₁ * ζ))).im < Real.log (r₂ / r₁) := by
   rw [im_I_mul_log, norm_div_ofReal_mul hr₁.out hζ]
@@ -264,10 +274,11 @@ private theorem im_outer_nonneg {ζ : ℂ} (hζ : ‖ζ‖ = 1) (z : closedAnnul
   exact Real.log_nonpos (div_nonneg (norm_nonneg _) (zero_lt_r₂ r₁ r₂).le)
     ((div_le_one (zero_lt_r₂ r₁ r₂)).2 (closedAnnulus.norm_coe_le z))
 
-/-- The inner logarithmic chart attached to a point `ζ` of the unit circle: the map
-`z ↦ I log (z / (r₁ ζ))` from the points of the closed annulus with `‖z‖ < r₂` and `z / ζ` off
-the closed negative real axis, onto `TauCeti.ClosedAnnulus.chartTarget r₁ r₂`. Its inverse is
-`w ↦ r₁ ζ exp (-I w)`. It sends the inner circle `‖z‖ = r₁` to the real axis. -/
+/-- The inner logarithmic chart attached to a point {lean}`ζ` of the unit circle: the map
+$`z \mapsto I \log (z / (r_1 \zeta))` from the points of the closed annulus with $`\|z\| < r_2` and
+$`z / \zeta` off the closed negative real axis, onto
+{lean}`TauCeti.ClosedAnnulus.chartTarget r₁ r₂`. Its inverse is $`w \mapsto r_1 \zeta \exp(-I w)`.
+It sends the inner circle $`\|z\| = r_1` to the real axis. -/
 def innerChart (ζ : ℂ) (hζ : ‖ζ‖ = 1) :
     OpenPartialHomeomorph (closedAnnulus r₁ r₂) ClosedUpperHalfPlane where
   toFun z := ⟨I * log ((z : ℂ) / (r₁ * ζ)), im_inner_nonneg hζ z⟩
@@ -303,17 +314,19 @@ def innerChart (ζ : ℂ) (hζ : ‖ζ‖ = 1) :
   continuousOn_toFun := by exact continuousOn_log_chart _ fun _ hz ↦ hz.2
   continuousOn_invFun := (continuous_exp_chart _).continuousOn
 
-/-- On the points with `‖z‖ > r₁`, the outer chart has imaginary part below `log (r₂ / r₁)`. -/
+/-- On the points with $`\|z\| > r_1`, the outer chart has imaginary part below
+{lean}`log (r₂ / r₁)`. -/
 private theorem im_outer_lt {ζ : ℂ} (hζ : ‖ζ‖ = 1) (z : closedAnnulus r₁ r₂)
     (hz : r₁ < ‖(z : ℂ)‖) : (-I * log ((z : ℂ) / (r₂ * ζ))).im < Real.log (r₂ / r₁) := by
   rw [im_neg_I_mul_log, norm_div_ofReal_mul (zero_lt_r₂ r₁ r₂) hζ, ← Real.log_inv, inv_div]
   exact Real.log_lt_log (div_pos (zero_lt_r₂ r₁ r₂) (norm_coe_pos z))
     (div_lt_div_of_pos_left (zero_lt_r₂ r₁ r₂) hr₁.out hz)
 
-/-- The outer logarithmic chart attached to a point `ζ` of the unit circle: the map
-`z ↦ -I log (z / (r₂ ζ))` from the points of the closed annulus with `‖z‖ > r₁` and `z / ζ` off
-the closed negative real axis, onto `TauCeti.ClosedAnnulus.chartTarget r₁ r₂`. Its inverse is
-`w ↦ r₂ ζ exp (I w)`. It sends the outer circle `‖z‖ = r₂` to the real axis. -/
+/-- The outer logarithmic chart attached to a point {lean}`ζ` of the unit circle: the map
+$`z \mapsto -I \log (z / (r_2 \zeta))` from the points of the closed annulus with $`\|z\| > r_1` and
+$`z / \zeta` off the closed negative real axis, onto
+{lean}`TauCeti.ClosedAnnulus.chartTarget r₁ r₂`. Its inverse is $`w \mapsto r_2 \zeta \exp(I w)`. It
+sends the outer circle $`\|z\| = r_2` to the real axis. -/
 def outerChart (ζ : ℂ) (hζ : ‖ζ‖ = 1) :
     OpenPartialHomeomorph (closedAnnulus r₁ r₂) ClosedUpperHalfPlane where
   toFun z := ⟨-I * log ((z : ℂ) / (r₂ * ζ)), im_outer_nonneg hζ z⟩
@@ -352,72 +365,74 @@ def outerChart (ζ : ℂ) (hζ : ‖ζ‖ = 1) :
 
 variable {ζ : ℂ} {hζ : ‖ζ‖ = 1}
 
-/-- The inner chart is `z ↦ I log (z / (r₁ ζ))`. -/
+/-- The inner chart is $`z \mapsto I \log (z / (r_1 \zeta))`. -/
 @[simp]
 theorem coe_innerChart_apply (z : closedAnnulus r₁ r₂) :
     (innerChart ζ hζ z : ℂ) = I * log ((z : ℂ) / (r₁ * ζ)) := by
   rw [innerChart]; rfl
 
-/-- The outer chart is `z ↦ -I log (z / (r₂ ζ))`. -/
+/-- The outer chart is $`z \mapsto -I \log (z / (r_2 \zeta))`. -/
 @[simp]
 theorem coe_outerChart_apply (z : closedAnnulus r₁ r₂) :
     (outerChart ζ hζ z : ℂ) = -I * log ((z : ℂ) / (r₂ * ζ)) := by
   rw [outerChart]; rfl
 
-/-- The inner chart is defined on the points with `‖z‖ < r₂` and `z / (r₁ ζ)` in the slit
+/-- The inner chart is defined on the points with $`\|z\| < r_2` and $`z / (r_1 \zeta)` in the slit
 plane. -/
 @[simp]
 theorem innerChart_source : (innerChart (r₁ := r₁) (r₂ := r₂) ζ hζ).source =
     {z : closedAnnulus r₁ r₂ | ‖(z : ℂ)‖ < r₂ ∧ (z : ℂ) / (r₁ * ζ) ∈ slitPlane} := by
   rw [innerChart]
 
-/-- The outer chart is defined on the points with `‖z‖ > r₁` and `z / (r₂ ζ)` in the slit
+/-- The outer chart is defined on the points with $`\|z\| > r_1` and $`z / (r_2 \zeta)` in the slit
 plane. -/
 @[simp]
 theorem outerChart_source : (outerChart (r₁ := r₁) (r₂ := r₂) ζ hζ).source =
     {z : closedAnnulus r₁ r₂ | r₁ < ‖(z : ℂ)‖ ∧ (z : ℂ) / (r₂ * ζ) ∈ slitPlane} := by
   rw [outerChart]
 
-/-- The inner chart takes values in `TauCeti.ClosedAnnulus.chartTarget r₁ r₂`. -/
+/-- The inner chart takes values in {lean}`TauCeti.ClosedAnnulus.chartTarget r₁ r₂`. -/
 @[simp]
 theorem innerChart_target :
     (innerChart (r₁ := r₁) (r₂ := r₂) ζ hζ).target = chartTarget r₁ r₂ := by
   rw [innerChart]
 
-/-- The outer chart takes values in `TauCeti.ClosedAnnulus.chartTarget r₁ r₂`. -/
+/-- The outer chart takes values in {lean}`TauCeti.ClosedAnnulus.chartTarget r₁ r₂`. -/
 @[simp]
 theorem outerChart_target :
     (outerChart (r₁ := r₁) (r₂ := r₂) ζ hζ).target = chartTarget r₁ r₂ := by
   rw [outerChart]
 
-/-- The inverse of the inner chart, as defined: `w ↦ r₁ ζ exp (-I w)` with `im w` capped. -/
+/-- The inverse of the inner chart, as defined: $`w \mapsto r_1 \zeta \exp(-I w)` with {lean}`im w`
+capped. -/
 private theorem coe_innerChart_symm_apply_eq_capIm (w : ClosedUpperHalfPlane) :
     ((innerChart (r₁ := r₁) (r₂ := r₂) ζ hζ).symm w : ℂ) =
       r₁ * ζ * exp (-I * capIm (Real.log (r₂ / r₁)) w) := by
   rw [innerChart]; rfl
 
-/-- The inverse of the outer chart, as defined: `w ↦ r₂ ζ exp (I w)` with `im w` capped. -/
+/-- The inverse of the outer chart, as defined: $`w \mapsto r_2 \zeta \exp(I w)` with {lean}`im w`
+capped. -/
 private theorem coe_outerChart_symm_apply_eq_capIm (w : ClosedUpperHalfPlane) :
     ((outerChart (r₁ := r₁) (r₂ := r₂) ζ hζ).symm w : ℂ) =
       r₂ * ζ * exp (I * capIm (Real.log (r₂ / r₁)) w) := by
   rw [outerChart]; rfl
 
-/-- On its target, the inverse of the inner chart is `w ↦ r₁ ζ exp (-I w)`. -/
+/-- On its target, the inverse of the inner chart is $`w \mapsto r_1 \zeta \exp(-I w)`. -/
 theorem coe_innerChart_symm_apply {w : ClosedUpperHalfPlane} (hw : w ∈ chartTarget r₁ r₂) :
     ((innerChart (r₁ := r₁) (r₂ := r₂) ζ hζ).symm w : ℂ) = r₁ * ζ * exp (-I * w) := by
   rw [coe_innerChart_symm_apply_eq_capIm, capIm_of_im_le hw.2.le]
 
-/-- On its target, the inverse of the outer chart is `w ↦ r₂ ζ exp (I w)`. -/
+/-- On its target, the inverse of the outer chart is $`w \mapsto r_2 \zeta \exp(I w)`. -/
 theorem coe_outerChart_symm_apply {w : ClosedUpperHalfPlane} (hw : w ∈ chartTarget r₁ r₂) :
     ((outerChart (r₁ := r₁) (r₂ := r₂) ζ hζ).symm w : ℂ) = r₂ * ζ * exp (I * w) := by
   rw [coe_outerChart_symm_apply_eq_capIm, capIm_of_im_le hw.2.le]
 
-/-- The imaginary part of the inner chart is `log (‖z‖ / r₁)`. -/
+/-- The imaginary part of the inner chart is $`\log (\|z\| / r_1)`. -/
 theorem im_innerChart_apply (z : closedAnnulus r₁ r₂) :
     (innerChart ζ hζ z : ℂ).im = Real.log (‖(z : ℂ)‖ / r₁) := by
   rw [coe_innerChart_apply, im_I_mul_log, norm_div_ofReal_mul hr₁.out hζ]
 
-/-- The imaginary part of the outer chart is `log (r₂ / ‖z‖)`. -/
+/-- The imaginary part of the outer chart is $`\log (r_2 / \|z\|)`. -/
 theorem im_outerChart_apply (z : closedAnnulus r₁ r₂) :
     (outerChart ζ hζ z : ℂ).im = Real.log (r₂ / ‖(z : ℂ)‖) := by
   rw [coe_outerChart_apply, im_neg_I_mul_log, norm_div_ofReal_mul (zero_lt_r₂ r₁ r₂) hζ,
@@ -427,7 +442,8 @@ end Charts
 
 /-! ### The atlas -/
 
-/-- The direction of the preferred chart at `z`: `1` if `0 ≤ re z`, and `-1` otherwise. -/
+/-- The direction of the preferred chart at {lean}`z`: $`1` if {lean}`0 ≤ re z`, and $`-1`
+otherwise. -/
 def chartDirection (z : closedAnnulus r₁ r₂) : ℂ :=
   if 0 ≤ (z : ℂ).re then 1 else -1
 
@@ -437,8 +453,8 @@ theorem norm_chartDirection (z : closedAnnulus r₁ r₂) : ‖chartDirection z�
   split_ifs <;> simp
 
 variable [hr₁ : Fact (0 < r₁)] in
-/-- For `ρ > 0`, the point `z / (ρ ζ)` lies in the slit plane when `ζ` is the direction of the
-preferred chart at `z`. -/
+/-- For $`\rho > 0`, the point $`z / (\rho \zeta)` lies in the slit plane when $`\zeta` is the
+direction of the preferred chart at {lean}`z`. -/
 private theorem div_mem_slitPlane {ρ : ℝ} (hρ : 0 < ρ) (z : closedAnnulus r₁ r₂) :
     (z : ℂ) / (ρ * chartDirection z) ∈ slitPlane := by
   have hz : (z : ℂ) ≠ 0 := norm_ne_zero_iff.1 (norm_coe_pos z).ne'
@@ -457,10 +473,10 @@ section Atlas
 
 variable [hr₁ : Fact (0 < r₁)] [hr₁₂ : Fact (r₁ < r₂)]
 
-/-- The closed annulus `r₁ ≤ ‖z‖ ≤ r₂` is a charted space modelled on the closed upper
-half-plane. The atlas consists of the inner and outer logarithmic charts. The chart at `z` is the
-inner chart if `‖z‖ < r₂` and the outer chart otherwise, with direction
-`TauCeti.ClosedAnnulus.chartDirection z`. -/
+/-- The closed annulus $`r_1 \le \|z\| \le r_2` is a charted space modelled on the closed upper
+half-plane. The atlas consists of the inner and outer logarithmic charts. The chart at $`z` is the
+inner chart if $`\|z\| < r_2` and the outer chart otherwise, with direction
+{forward_lean}`TauCeti.ClosedAnnulus.chartDirection z`. -/
 instance instChartedSpace : ChartedSpace ClosedUpperHalfPlane (closedAnnulus r₁ r₂) where
   atlas := {e | ∃ (ζ : ℂ) (hζ : ‖ζ‖ = 1), e = innerChart ζ hζ ∨ e = outerChart ζ hζ}
   chartAt z := if ‖(z : ℂ)‖ < r₂ then innerChart (chartDirection z) (norm_chartDirection z)
@@ -474,7 +490,7 @@ instance instChartedSpace : ChartedSpace ClosedUpperHalfPlane (closedAnnulus r�
     · exact ⟨_, _, Or.inl rfl⟩
     · exact ⟨_, _, Or.inr rfl⟩
 
-/-- The chart at `z` is the inner chart if `‖z‖ < r₂` and the outer chart otherwise. -/
+/-- The chart at {lean}`z` is the inner chart if $`\|z\| < r_2` and the outer chart otherwise. -/
 theorem chartAt_eq (z : closedAnnulus r₁ r₂) :
     chartAt ClosedUpperHalfPlane z =
       if ‖(z : ℂ)‖ < r₂ then innerChart (chartDirection z) (norm_chartDirection z)
@@ -491,15 +507,15 @@ end Atlas
 
 /-! ### Transition maps -/
 
-/-- A chart of the closed annulus whose inverse is `w ↦ ρ exp (c w)` on its target and which is
-`z ↦ d log (z / ρ)` on its source, with `z / ρ` in the slit plane. -/
+/-- A chart of the closed annulus whose inverse is $`w \mapsto \rho \exp(c w)` on its target and
+which is $`z \mapsto d \log (z / \rho)` on its source, with $`z / \rho` in the slit plane. -/
 private def IsLogChart (e : OpenPartialHomeomorph (closedAnnulus r₁ r₂) ClosedUpperHalfPlane) :
     Prop :=
   ∃ ρ c d : ℂ, (∀ w ∈ e.target, ((e.symm w : closedAnnulus r₁ r₂) : ℂ) = ρ * exp (c * w)) ∧
     ∀ z ∈ e.source, (z : ℂ) / ρ ∈ slitPlane ∧ (e z : ℂ) = d * log ((z : ℂ) / ρ)
 
-/-- The transition map from a log chart `e` to a log chart `e'` is
-`w ↦ d' log (ρ exp (c w) / ρ')`, analytic at each point of its source. -/
+/-- The transition map from a log chart {lean}`e` to a log chart {lean}`e'` is
+$`w \mapsto d' \log(\rho \exp(c w) / \rho')`, analytic at each point of its source. -/
 private theorem transition_contDiffAt
     {e e' : OpenPartialHomeomorph (closedAnnulus r₁ r₂) ClosedUpperHalfPlane} {ρ c ρ' d' : ℂ}
     (he : ∀ w ∈ e.target, ((e.symm w : closedAnnulus r₁ r₂) : ℂ) = ρ * exp (c * w))
@@ -550,7 +566,7 @@ instance instHasGroupoid : HasGroupoid (closedAnnulus r₁ r₂) borderedHolomor
 
 /-! ### Interior and boundary -/
 
-/-- The interior of the closed annulus is the open annulus `r₁ < ‖z‖ < r₂`. -/
+/-- The interior of the closed annulus is the open annulus $`r_1 < \|z\| < r_2`. -/
 theorem mem_borderedInterior_iff {z : closedAnnulus r₁ r₂} :
     z ∈ borderedInterior (closedAnnulus r₁ r₂) ↔ r₁ < ‖(z : ℂ)‖ ∧ ‖(z : ℂ)‖ < r₂ := by
   rw [mem_borderedInterior_iff_im_chartAt_pos, chartAt_eq]
@@ -562,14 +578,14 @@ theorem mem_borderedInterior_iff {z : closedAnnulus r₁ r₂} :
     rw [im_outerChart_apply, hz, div_self (zero_lt_r₂ r₁ r₂).ne', Real.log_one]
     exact ⟨fun h' ↦ (lt_irrefl _ h').elim, fun h' ↦ (lt_irrefl _ h'.2).elim⟩
 
-/-- The interior of the closed annulus is the open annulus `r₁ < ‖z‖ < r₂`. -/
+/-- The interior of the closed annulus is the open annulus $`r_1 < \|z\| < r_2`. -/
 theorem coe_borderedInterior :
     (borderedInterior (closedAnnulus r₁ r₂) : Set ↥(closedAnnulus r₁ r₂)) =
       {z : closedAnnulus r₁ r₂ | r₁ < ‖(z : ℂ)‖ ∧ ‖(z : ℂ)‖ < r₂} :=
   Set.ext fun _ ↦ mem_borderedInterior_iff
 
 /-- The complement of the interior of the closed annulus is its pair of boundary circles, the
-boundary along which `TauCeti.DoubleAlong` doubles the annulus to the torus. -/
+boundary along which {name}`TauCeti.DoubleAlong` doubles the annulus to the torus. -/
 theorem compl_borderedInterior :
     (borderedInterior (closedAnnulus r₁ r₂) : Set ↥(closedAnnulus r₁ r₂))ᶜ =
       DoubleAlong.annulusBoundary r₁ r₂ := by
@@ -584,9 +600,9 @@ theorem compl_borderedInterior :
     · exact Or.inl h.le
     · exact Or.inr h.ge
 
-/-- The inclusion of the interior of the closed annulus into `ℂ` is analytic for the complex
-structure induced by the logarithmic charts. So the induced complex structure on the open annulus
-is the standard one. -/
+/-- The inclusion of the interior of the closed annulus into $`\mathbb{C}` is analytic for the
+complex structure induced by the logarithmic charts. So the induced complex structure on the open
+annulus is the standard one. -/
 theorem contMDiff_coe_borderedInterior :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω
       (fun z : borderedInterior (closedAnnulus r₁ r₂) ↦ ((z : closedAnnulus r₁ r₂) : ℂ)) := by

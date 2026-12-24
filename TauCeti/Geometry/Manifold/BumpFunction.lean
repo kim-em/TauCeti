@@ -10,26 +10,29 @@ public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Topology.FiberBundle.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth bump functions on `C^n` manifolds
+# Smooth bump functions on $`C^n` manifolds
 
-Mathlib's `SmoothBumpFunction.contMDiff` shows that a smooth bump function on a smooth manifold is
-smooth. A smooth bump function is supported in a single chart, where it is a smooth function read
-in that chart, so on a `C^n` manifold, `n ≤ ∞`, it is `C^n`
-(`SmoothBumpFunction.contMDiff_of_isManifold`). So every neighbourhood of a point `x` of a
-finite-dimensional Hausdorff `C^n` manifold contains the topological support of a real `C^n`
-function equal to `1` near `x` (`ContMDiffMap.exists_tsupport_subset_eventually_eq_one`). In
-particular, for two fibre bundles over such a manifold, such a function can be supported in the
-common base set of their preferred trivializations at `x`
-(`ContMDiffMap.exists_tsupport_subset_baseSet_trivializationAt_eventually_eq_one`).
+Mathlib's {name}`SmoothBumpFunction.contMDiff` shows that a smooth bump function on a smooth
+manifold is smooth. A smooth bump function is supported in a single chart, where it is a smooth
+function read in that chart, so on a $`C^n` manifold, $`n \le \infty`, it is $`C^n`
+({forward}`SmoothBumpFunction.contMDiff_of_isManifold`). So every neighbourhood of a point $`x` of a
+finite-dimensional Hausdorff $`C^n` manifold contains the topological support of a real $`C^n`
+function equal to $`1` near $`x` ({forward}`ContMDiffMap.exists_tsupport_subset_eventually_eq_one`).
+In particular, for two fibre bundles over such a manifold, such a function can be supported in the
+common base set of their preferred trivializations at $`x`
+({forward}`ContMDiffMap.exists_tsupport_subset_baseSet_trivializationAt_eventually_eq_one`).
 
-On a manifold modelled on a real normed space `E` itself, a closed coordinate ball of radius `r'`
-inside the preferred chart at `c` carries the bump function with radii `r < r'`
-(`SmoothBumpFunction.ofClosedBallSubset`). Read in that chart, every smooth bump function is its
-bump function on `E` (`SmoothBumpFunction.apply_chartAt_symm`), supported over the closed
-coordinate ball of radius `rOut`
-(`SmoothBumpFunction.tsupport_subset_chartAt_symm_image_closedBall`).
+On a manifold modelled on a real normed space $`E` itself, a closed coordinate ball of radius $`r'`
+inside the preferred chart at $`c` carries the bump function with radii $`r < r'`
+({forward}`SmoothBumpFunction.ofClosedBallSubset`). Read in that chart, every smooth bump function
+is its bump function on $`E` ({forward}`SmoothBumpFunction.apply_chartAt_symm`), supported over the
+closed coordinate ball of radius {name (full := ContDiffBump.rOut)}`rOut`
+({forward}`SmoothBumpFunction.tsupport_subset_chartAt_symm_image_closedBall`).
 -/
 
 public section
@@ -42,8 +45,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] {c : M}
 
-/-- A smooth bump function on a `C^n` manifold, `n ≤ ∞`, is `C^n`; Mathlib's
-`SmoothBumpFunction.contMDiff` assumes a smooth manifold. -/
+/-- A smooth bump function on a $`C^n` manifold, $`n \le \infty`, is $`C^n`; Mathlib's
+{name}`SmoothBumpFunction.contMDiff` assumes a smooth manifold. -/
 theorem contMDiff_of_isManifold {n : ℕ∞ω} [ENat.LEInfty n] [IsManifold I n M]
     (ρ : SmoothBumpFunction I c) : CMDiff n ρ := by
   refine contMDiff_of_tsupport fun y hy ↦ ?_
@@ -59,8 +62,8 @@ open Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M]
 
-/-- The smooth bump function about `c` with radii `r < r'`, for a closed coordinate ball of radius
-`r'` inside the target of the preferred chart at `c`. -/
+/-- The smooth bump function about {lean}`c` with radii $`r < r'`, for a closed coordinate ball of
+radius {lean}`r'` inside the target of the preferred chart at {lean}`c`. -/
 def ofClosedBallSubset (c : M) {r r' : ℝ} (hr : 0 < r) (hrr' : r < r')
     (hsub : closedBall (chartAt E c c) r' ⊆ (chartAt E c).target) :
     SmoothBumpFunction 𝓘(ℝ, E) c where
@@ -82,16 +85,16 @@ theorem ofClosedBallSubset_rOut (c : M) {r r' : ℝ} (hr : 0 < r) (hrr' : r < r'
 
 variable [FiniteDimensional ℝ E] {c : M}
 
-/-- In the preferred chart at `c`, a smooth bump function about `c` is its bump function on the
-model space. -/
+/-- In the preferred chart at {lean}`c`, a smooth bump function about {lean}`c` is its bump function
+on the model space. -/
 theorem apply_chartAt_symm (f : SmoothBumpFunction 𝓘(ℝ, E) c) {z : E}
     (hz : z ∈ (chartAt E c).target) :
     f ((chartAt E c).symm z) = f.toContDiffBump z := by
   rw [f.eqOn_source ((chartAt E c).map_target hz)]
   simp [(chartAt E c).right_inv hz]
 
-/-- A smooth bump function about `c` is supported over the closed coordinate ball of radius
-`rOut` in the preferred chart at `c`. -/
+/-- A smooth bump function about {lean}`c` is supported over the closed coordinate ball of radius
+{name (full := ContDiffBump.rOut)}`rOut` in the preferred chart at {lean}`c`. -/
 theorem tsupport_subset_chartAt_symm_image_closedBall [T2Space M]
     (f : SmoothBumpFunction 𝓘(ℝ, E) c) :
     tsupport f ⊆ (chartAt E c).symm '' closedBall (chartAt E c c) f.rOut := by
@@ -107,8 +110,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M]
 
-/-- On a finite-dimensional Hausdorff `C^n` manifold, `n ≤ ∞`, every neighbourhood `s` of `x`
-contains the topological support of a real `C^n` function equal to `1` near `x`. -/
+/-- On a finite-dimensional Hausdorff $`C^n` manifold, $`n \le \infty`, every neighbourhood
+{lean}`s` of {lean}`x` contains the topological support of a real $`C^n` function equal to $`1` near
+{lean}`x`. -/
 theorem exists_tsupport_subset_eventually_eq_one {n : ℕ∞ω} [ENat.LEInfty n] [IsManifold I n M]
     {x : M} {s : Set M} (hs : s ∈ 𝓝 x) :
     ∃ ρ : C^n⟮I, M; ℝ⟯, tsupport ρ ⊆ s ∧ ∀ᶠ y in 𝓝 x, ρ y = 1 := by
@@ -116,10 +120,10 @@ theorem exists_tsupport_subset_eventually_eq_one {n : ℕ∞ω} [ENat.LEInfty n]
   exact ⟨⟨f, f.contMDiff_of_isManifold⟩, hf, f.eventuallyEq_one⟩
 
 open Bundle in
-/-- **A cutoff at the preferred trivializations.** For fibre bundles `E` and `F` over a
-finite-dimensional Hausdorff `C^n` manifold, `n ≤ ∞`, every point `x` has a real `C^n` function
-equal to `1` near `x` and supported in the common base set of the preferred trivializations of `E`
-and `F` at `x`. -/
+/-- *A cutoff at the preferred trivializations.* For fibre bundles {lean}`E` and {lean}`F` over a
+finite-dimensional Hausdorff $`C^n` manifold, $`n \le \infty`, every point {lean}`x` has a real
+$`C^n` function equal to $`1` near {lean}`x` and supported in the common base set of the preferred
+trivializations of {lean}`E` and {lean}`F` at {lean}`x`. -/
 theorem exists_tsupport_subset_baseSet_trivializationAt_eventually_eq_one {n : ℕ∞ω}
     [ENat.LEInfty n] [IsManifold I n M]
     (V : Type*) [TopologicalSpace V] (E : M → Type*) [TopologicalSpace (TotalSpace V E)]

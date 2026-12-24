@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithms of real functions on manifolds
 
-The logarithm `x ↦ Real.log (u x)` of a `C^n` real function `u` on a manifold is `C^n` wherever
-`u` does not vanish, since `Real.log` is smooth away from `0`. This is the manifold version of
-`ContDiffAt.log`; it is used, for instance, to see that the exponent `φ` of a smooth conformal
-factor `e^(2φ)` is smooth.
+The logarithm $`x \mapsto \log(u(x))` of a $`C^n` real function $`u` on a manifold is $`C^n`
+wherever $`u` does not vanish, since {name}`Real.log` is smooth away from $`0`. This is the manifold
+version of {name}`ContDiffAt.log`; it is used, for instance, to see that the exponent $`\varphi` of
+a smooth conformal factor $`e^{2\varphi}` is smooth.
 
 ## Main results
 
-* `ContMDiffAt.log`, `ContMDiff.log`: `x ↦ Real.log (u x)` is `C^n` where `u` does not vanish.
+* {forward}`ContMDiffAt.log`, {forward}`ContMDiff.log`: $`x \mapsto \log(u(x))` is $`C^n` where $`u`
+  does not vanish.
 -/
 
 public section
@@ -30,13 +34,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω} {u : M → ℝ} {x : M}
 
-/-- The logarithm of a real function that is `C^n` at a point where it does not vanish is `C^n`
+/-- The logarithm of a real function that is $`C^n` at a point where it does not vanish is $`C^n`
 there. -/
 theorem ContMDiffAt.log (hu : ContMDiffAt I 𝓘(ℝ) n u x) (h : u x ≠ 0) :
     ContMDiffAt I 𝓘(ℝ) n (fun y ↦ Real.log (u y)) x :=
   (Real.contDiffAt_log.2 h).contMDiffAt.comp x hu
 
-/-- The logarithm of a nowhere-vanishing `C^n` real function is `C^n`. -/
+/-- The logarithm of a nowhere-vanishing $`C^n` real function is $`C^n`. -/
 theorem ContMDiff.log (hu : ContMDiff I 𝓘(ℝ) n u) (h : ∀ x, u x ≠ 0) :
     ContMDiff I 𝓘(ℝ) n (fun y ↦ Real.log (u y)) :=
   fun x ↦ (hu x).log (h x)

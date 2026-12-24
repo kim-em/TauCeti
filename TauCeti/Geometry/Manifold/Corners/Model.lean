@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The faces of the Euclidean quadrant model
 
-A face `{z | z i = 0}` of the quadrant `[0, ∞)^(m + 1)` is a copy of the quadrant `[0, ∞)^m` one
-dimension down: deleting the vanishing coordinate `i` identifies them. This file provides the
-coordinate maps realising this identification, for use by charts of faces of manifolds modelled on
-the quadrant `𝓡c (m + 1)`, in the same way as `TauCeti.Geometry.Manifold.Boundary.Model` does for
-the boundary hyperplane of the half-space model `𝓡∂ (n + 1)`.
+A face $`\{z \mid z(i) = 0\}` of the quadrant $`[0, \infty)^{m + 1}` is a copy of the quadrant
+$`[0, \infty)^m` one dimension down: deleting the vanishing coordinate $`i` identifies them. This
+file provides the coordinate maps realising this identification, for use by charts of faces of
+manifolds modelled on the quadrant $`\mathcal{R}c (m + 1)`, in the same way as
+{module -checked}`TauCeti.Geometry.Manifold.Boundary.Model` does for the boundary hyperplane of the
+half-space model $`\mathcal{R}\partial (n + 1)`.
 
 ## Main definitions
 
-* `TauCeti.euclideanQuadrantFaceParam i`: insertion of a zero coordinate in slot `i`, the extension
-  by zero along `Fin.succAboveEmb i`.
-* `TauCeti.euclideanQuadrantFaceProj i`: deletion of the coordinate `i`. On the hyperplane
-  `z i = 0` it inverts `TauCeti.euclideanQuadrantFaceParam i`.
-* `TauCeti.euclideanQuadrantFaceInclusion i`: the inclusion of the quadrant of dimension `m` onto
-  the face `z i = 0` of the quadrant of dimension `m + 1`.
-* `TauCeti.euclideanQuadrantFaceRetract i`: the retraction of the quadrant of dimension `m + 1`
-  onto its face `z i = 0`, read in the quadrant of dimension `m`; it inverts
-  `TauCeti.euclideanQuadrantFaceInclusion i` on that face.
+* {forward_lean}`TauCeti.euclideanQuadrantFaceParam i`: insertion of a zero coordinate in slot $`i`,
+  the extension by zero along {forward_lean}`Fin.succAboveEmb i`.
+* {forward_lean}`TauCeti.euclideanQuadrantFaceProj i`: deletion of the coordinate $`i`. On the
+  hyperplane $`z(i) = 0` it inverts {forward_lean}`TauCeti.euclideanQuadrantFaceParam i`.
+* {forward_lean}`TauCeti.euclideanQuadrantFaceInclusion i`: the inclusion of the quadrant of
+  dimension $`m` onto the face $`z(i) = 0` of the quadrant of dimension $`m + 1`.
+* {forward_lean}`TauCeti.euclideanQuadrantFaceRetract i`: the retraction of the quadrant of
+  dimension $`m + 1` onto its face $`z(i) = 0`, read in the quadrant of dimension $`m`; it inverts
+  {forward_lean}`TauCeti.euclideanQuadrantFaceInclusion i` on that face.
 -/
 
 public section
@@ -42,10 +46,10 @@ namespace TauCeti
 
 variable {m : ℕ}
 
-/-- Insert a zero in slot `i`. This parametrizes the coordinate hyperplane `z i = 0` of
-`EuclideanSpace ℝ (Fin (m + 1))` by `EuclideanSpace ℝ (Fin m)`, and maps the quadrant of
-dimension `m` onto the face `z i = 0` of the quadrant of dimension `m + 1`. It is the extension by
-zero `LinearIsometry.piLpExtendByZero` along `Fin.succAboveEmb i`. -/
+/-- Insert a zero in slot {lean}`i`. This parametrizes the coordinate hyperplane $`z(i) = 0` of
+{lean}`EuclideanSpace ℝ (Fin (m + 1))` by {lean}`EuclideanSpace ℝ (Fin m)`, and maps the quadrant of
+dimension {lean}`m` onto the face $`z(i) = 0` of the quadrant of dimension $`m + 1`. It is the
+extension by zero {name}`LinearIsometry.piLpExtendByZero` along {lean}`Fin.succAboveEmb i`. -/
 def euclideanQuadrantFaceParam (i : Fin (m + 1)) :
     EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin (m + 1)) :=
   (LinearIsometry.piLpExtendByZero 2 ℝ ℝ i.succAboveEmb).toContinuousLinearMap
@@ -61,8 +65,8 @@ theorem euclideanQuadrantFaceParam_apply_succAbove (i : Fin (m + 1))
     euclideanQuadrantFaceParam i q (i.succAbove k) = q k := by
   simp [euclideanQuadrantFaceParam, Fin.succAbove_right_injective.extend_apply]
 
-/-- Delete the coordinate `i`. On the hyperplane `z i = 0` this inverts
-`TauCeti.euclideanQuadrantFaceParam i`. -/
+/-- Delete the coordinate {lean}`i`. On the hyperplane $`z(i) = 0` this inverts
+{lean}`TauCeti.euclideanQuadrantFaceParam i`. -/
 def euclideanQuadrantFaceProj (i : Fin (m + 1)) :
     EuclideanSpace ℝ (Fin (m + 1)) →L[ℝ] EuclideanSpace ℝ (Fin m) :=
   LinearMap.toContinuousLinearMap
@@ -88,15 +92,15 @@ theorem euclideanQuadrantFaceParam_faceProj {i : Fin (m + 1)}
   ext j
   refine Fin.succAboveCases i ?_ (fun k ↦ ?_) j <;> simp [hz]
 
-/-- On the quadrant, `TauCeti.euclideanQuadrantFaceParam i` takes values in the quadrant. -/
+/-- On the quadrant, {lean}`TauCeti.euclideanQuadrantFaceParam i` takes values in the quadrant. -/
 theorem euclideanQuadrantFaceParam_nonneg (i : Fin (m + 1)) (q : EuclideanQuadrant m)
     (j : Fin (m + 1)) : 0 ≤ euclideanQuadrantFaceParam i q.val j := by
   refine Fin.succAboveCases i ?_ (fun k ↦ ?_) j
   · simp
   · simpa using q.property k
 
-/-- The inclusion of the quadrant of dimension `m` onto the face `z i = 0` of the quadrant of
-dimension `m + 1`: reinsert a zero coordinate in slot `i`. -/
+/-- The inclusion of the quadrant of dimension {lean}`m` onto the face $`z(i) = 0` of the quadrant
+of dimension $`m + 1`: reinsert a zero coordinate in slot {lean}`i`. -/
 def euclideanQuadrantFaceInclusion (i : Fin (m + 1)) (q : EuclideanQuadrant m) :
     EuclideanQuadrant (m + 1) :=
   ⟨euclideanQuadrantFaceParam i q.val, euclideanQuadrantFaceParam_nonneg i q⟩
@@ -111,9 +115,9 @@ theorem continuous_euclideanQuadrantFaceInclusion (i : Fin (m + 1)) :
     Continuous (euclideanQuadrantFaceInclusion (m := m) i) :=
   ((euclideanQuadrantFaceParam i).continuous.comp continuous_subtypeVal).subtype_mk _
 
-/-- The retraction of the quadrant of dimension `m + 1` onto its face `z i = 0`, read in the
-quadrant of dimension `m`: delete the coordinate `i`. On the face it inverts
-`TauCeti.euclideanQuadrantFaceInclusion i`. -/
+/-- The retraction of the quadrant of dimension $`m + 1` onto its face $`z(i) = 0`, read in the
+quadrant of dimension {lean}`m`: delete the coordinate {lean}`i`. On the face it inverts
+{lean}`TauCeti.euclideanQuadrantFaceInclusion i`. -/
 def euclideanQuadrantFaceRetract (i : Fin (m + 1)) (z : EuclideanQuadrant (m + 1)) :
     EuclideanQuadrant m :=
   ⟨euclideanQuadrantFaceProj i z.val, fun k ↦ by simpa using z.property (i.succAbove k)⟩
@@ -139,7 +143,7 @@ theorem euclideanQuadrantFaceInclusion_faceRetract {i : Fin (m + 1)}
     euclideanQuadrantFaceInclusion i (euclideanQuadrantFaceRetract i z) = z :=
   Subtype.ext <| by simp [hz]
 
-/-- Deleting the coordinate `i` commutes with the model embeddings. -/
+/-- Deleting the coordinate {lean}`i` commutes with the model embeddings. -/
 theorem modelWithCornersEuclideanQuadrant_euclideanQuadrantFaceRetract (i : Fin (m + 1))
     (z : EuclideanQuadrant (m + 1)) :
     (𝓡c m) (euclideanQuadrantFaceRetract i z) = euclideanQuadrantFaceProj i ((𝓡c (m + 1)) z) := by
@@ -154,8 +158,9 @@ theorem modelWithCornersEuclideanQuadrant_symm_euclideanQuadrantFaceParam (i : F
   rw [← coe_euclideanQuadrantFaceInclusion, ← modelWithCornersEuclideanQuadrant_apply,
     ModelWithCorners.left_inv]
 
-/-- The insertion of a zero coordinate in slot `i` takes a vector into the range of the quadrant
-model exactly when the vector lies in the range of the quadrant model one dimension down. -/
+/-- The insertion of a zero coordinate in slot {lean}`i` takes a vector into the range of the
+quadrant model exactly when the vector lies in the range of the quadrant model one dimension down.
+-/
 theorem euclideanQuadrantFaceParam_mem_range_iff (i : Fin (m + 1))
     {y : EuclideanSpace ℝ (Fin m)} :
     euclideanQuadrantFaceParam i y ∈ range (𝓡c (m + 1)) ↔ y ∈ range (𝓡c m) := by

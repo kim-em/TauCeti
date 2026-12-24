@@ -11,6 +11,8 @@ import Mathlib.Algebra.GroupWithZero.Divisibility
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 
+set_option doc.verso true
+
 /-!
 # Finite vanishing order of holomorphic germs
 
@@ -20,15 +22,15 @@ ideal. This supplies finite, intrinsic local multiplicities for divisor sheaves:
 multiplicity is measured without choosing a preferred coordinate.
 
 The analytic input is finite vanishing order in a local chart. A germ divisible by the
-`n`-th power of the centered coordinate has analytic order at least `n`; a nonzero analytic
-germ cannot satisfy this for every `n`. No compactness or connectedness is required.
+$`n`-th power of the centered coordinate has analytic order at least $`n`; a nonzero analytic
+germ cannot satisfy this for every $`n`. No compactness or connectedness is required.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§1, 6 and 16.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§1, 6 and 16.
 
-The proof uses Mathlib's `natCast_le_analyticOrderAt` and the coordinate-division theorem
-`OpenPartialHomeomorph.ker_eval_eq_span_holomorphicCoordinateGerm`.
+The proof uses Mathlib's {name}`natCast_le_analyticOrderAt` and the coordinate-division theorem
+{name}`OpenPartialHomeomorph.ker_eval_eq_span_holomorphicCoordinateGerm`.
 -/
 
 public noncomputable section
@@ -114,7 +116,7 @@ theorem exists_not_dvd_holomorphicCoordinateGerm_pow (hx : x ∈ e.source)
   rw [← hn] at hbound
   exact (by exact_mod_cast hbound : n + 1 ≤ n) |>.not_gt (Nat.lt_succ_self n)
 
-/-- The `n`-th power of a centered coordinate vanishes to exactly order `n`, measured by
+/-- The {lean}`n`-th power of a centered coordinate vanishes to exactly order {lean}`n`, measured by
 powers of the evaluation kernel. In particular every finite multiplicity occurs. -/
 @[simp]
 theorem holomorphicCoordinateGerm_pow_mem_pow_ker_eval_iff (hx : x ∈ e.source) (n j : ℕ) :

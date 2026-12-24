@@ -17,90 +17,101 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sigma
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental class of a compact Riemann surface
 
-A Riemann surface `M`, a complex manifold modelled on `𝓘(ℂ, ℂ)`, carries the canonical orientation
-of its complex structure (`TauCeti.complexManifoldOrientation`): every holomorphic chart carries
-it to the canonical orientation `complexOrientation ℂ` of `ℂ`, given by the real basis `(1, i)`.
-Through `TauCeti.Manifold.Orientation.toHomologicalOrientation`, this orientation selects at every
-point a generator of `H₂(M, M ∖ {x}; ℤ)`, giving the canonical homological orientation
-`TauCeti.complexHomologicalOrientation M`. For `M` compact its fundamental class
-`TauCeti.complexFundamentalClass M ∈ H₂(M; ℤ)` is the fundamental class of the complex
-orientation, `[M]`. Characteristic numbers such as `c₁(E)[M]` are evaluations
-`TauCeti.HomologicalOrientation.evalFundamentalClass` of top-degree classes on it, and the Euler
-number of an oriented real plane bundle is the sum of the local indices of a section with finitely
-many zeros (`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`).
+A Riemann surface $`M`, a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, \mathbb{C})`,
+carries the canonical orientation of its complex structure
+({name}`TauCeti.complexManifoldOrientation`): every holomorphic chart carries it to the canonical
+orientation {forward_lean (ns := TauCeti)}`complexOrientation ℂ` of $`\mathbb{C}`, given by the real
+basis $`(1, i)`. Through {name}`TauCeti.Manifold.Orientation.toHomologicalOrientation`, this
+orientation selects at every point a generator of $`H_2(M, M \setminus \{x\}; \mathbb{Z})`, giving
+the canonical homological orientation {forward}`TauCeti.complexHomologicalOrientation` of $`M`. For
+$`M` compact its fundamental class {forward}`TauCeti.complexFundamentalClass`, an element of
+$`H_2(M; \mathbb{Z})`, is the fundamental class of the complex orientation, $`[M]`. Characteristic
+numbers such as $`c_1(E)[M]` are evaluations
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.FundamentalClass")}`TauCeti.HomologicalOrientation.evalFundamentalClass`
+of top-degree classes on it, and the Euler number of an oriented real plane bundle is the sum of the
+local indices of a section with finitely many zeros
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.SectionIndex")}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`).
 
-The local orientation at `x` may be read in *any* holomorphic chart `e` at `x`, not only in the
-preferred one: it is the local orientation selected in `e` by the standard orientation
-`Complex.orientation` of `ℂ`, which is `complexOrientation ℂ` reindexed to `Fin 2`
-(`TauCeti.complexHomologicalOrientation_apply_of_mem_maximalAtlas`). Two holomorphic charts
+The local orientation at $`x` may be read in _any_ holomorphic chart $`e` at $`x`, not only in the
+preferred one: it is the local orientation selected in $`e` by the standard orientation
+{name}`Complex.orientation` of $`\mathbb{C}`, which is
+{forward_lean (ns := TauCeti)}`complexOrientation ℂ` reindexed to {lean}`Fin 2`
+({forward}`TauCeti.complexHomologicalOrientation_apply_of_mem_maximalAtlas`). Two holomorphic charts
 differ by a holomorphic transition map, whose real Jacobian determinant is the squared modulus of
-its complex derivative, hence positive, and a change of oriented chart multiplies the selected
-local orientation by the sign of that determinant
-(`OpenPartialHomeomorph.coe_localOrientationOfOrientedChart_eq_sign_det_smul`).
+its complex derivative, hence positive, and a change of oriented chart multiplies the selected local
+orientation by the sign of that determinant
+({name}`OpenPartialHomeomorph.coe_localOrientationOfOrientedChart_eq_sign_det_smul`).
 
-Consequently the canonical homological orientation is natural. A local biholomorphism `j : M → N`
-which is an open embedding pulls the canonical orientation of `N` back to that of `M`
-(`TauCeti.comap_complexHomologicalOrientation`): a holomorphic chart of `N` at `j x` composed with
-`j` is a holomorphic chart of `M` at `x`, and oriented-chart local orientations are natural
-(`OpenPartialHomeomorph.localHomologyMap_localOrientationOfOrientedChart`). Since a homeomorphism
-carries the fundamental class of a pulled-back orientation to the fundamental class
-(`TauCeti.HomologicalOrientation.mapFundamentalClass_comap`), a biholomorphism of compact Riemann
-surfaces carries fundamental class to fundamental class
-(`Diffeomorph.mapFundamentalClass_complexHomologicalOrientation`).
+Consequently the canonical homological orientation is natural. A local biholomorphism $`j : M \to N`
+which is an open embedding pulls the canonical orientation of $`N` back to that of $`M`
+({forward}`TauCeti.comap_complexHomologicalOrientation`): a holomorphic chart of $`N` at $`j(x)`
+composed with $`j` is a holomorphic chart of $`M` at $`x`, and oriented-chart local orientations are
+natural ({name}`OpenPartialHomeomorph.localHomologyMap_localOrientationOfOrientedChart`). Since a
+homeomorphism carries the fundamental class of a pulled-back orientation to the fundamental class
+({name}`TauCeti.HomologicalOrientation.mapFundamentalClass_comap`), a biholomorphism of compact
+Riemann surfaces carries fundamental class to fundamental class
+({forward}`Diffeomorph.mapFundamentalClass_complexHomologicalOrientation`).
 
 ## Main definitions
 
-* `TauCeti.complexHomologicalOrientation`: the canonical homological orientation of a Riemann
-  surface.
-* `TauCeti.complexFundamentalClass`: the fundamental class `[M] ∈ H₂(M; ℤ)` of a compact Riemann
-  surface.
+* {forward}`TauCeti.complexHomologicalOrientation`: the canonical homological orientation of a
+  Riemann surface.
+* {forward}`TauCeti.complexFundamentalClass`: the fundamental class $`[M] \in H_2(M; \mathbb{Z})` of
+  a compact Riemann surface.
 
 ## Main results
 
-* `TauCeti.complexHomologicalOrientation_apply`: the canonical local orientations, read in the
-  preferred charts.
-* `TauCeti.complexHomologicalOrientation_apply_of_mem_maximalAtlas`: the canonical local
+* {forward}`TauCeti.complexHomologicalOrientation_apply`: the canonical local orientations, read in
+  the preferred charts.
+* {forward}`TauCeti.complexHomologicalOrientation_apply_of_mem_maximalAtlas`: the canonical local
   orientations, read in any holomorphic chart.
-* `TauCeti.complexHomologicalOrientation_complex_zero`: on the plane itself, the canonical local
-  orientation at the origin is the one selected by `Complex.orientation`.
-* `TauCeti.localHomologyMap_complexHomologicalOrientation_of_mem_maximalAtlas`: a holomorphic chart,
-  centred at a point of its source, carries the canonical local orientation there to the local
-  orientation of `ℂ` at `0` selected by `Complex.orientation`.
-* `TauCeti.comap_complexHomologicalOrientation`: local biholomorphisms that are open embeddings
-  pull canonical homological orientations back to canonical homological orientations.
-* `TauCeti.comap_subtypeVal_complexHomologicalOrientation`: the canonical homological orientation
-  restricts to that of each open subset.
-* `TauCeti.comap_complexHomologicalOrientation_of_mem_maximalAtlas`: on an open subset of the
-  source of a holomorphic chart, the canonical homological orientation is pulled back from that of
-  `ℂ` along the chart.
-* `TauCeti.comap_coe_comp_subdisc_complexHomologicalOrientation`: the round subdisc maps of the
-  open unit disc preserve the restriction of the canonical homological orientation of `ℂ`.
-* `Diffeomorph.mapFundamentalClass_complexHomologicalOrientation`,
-  `Diffeomorph.singularHomologyFunctor_map_complexFundamentalClass`: biholomorphisms carry
+* {forward}`TauCeti.complexHomologicalOrientation_complex_zero`: on the plane itself, the canonical
+  local orientation at the origin is the one selected by {name}`Complex.orientation`.
+* {forward}`TauCeti.localHomologyMap_complexHomologicalOrientation_of_mem_maximalAtlas`: a
+  holomorphic chart, centred at a point of its source, carries the canonical local orientation there
+  to the local orientation of $`\mathbb{C}` at $`0` selected by {name}`Complex.orientation`.
+* {forward}`TauCeti.comap_complexHomologicalOrientation`: local biholomorphisms that are open
+  embeddings pull canonical homological orientations back to canonical homological orientations.
+* {forward}`TauCeti.comap_subtypeVal_complexHomologicalOrientation`: the canonical homological
+  orientation restricts to that of each open subset.
+* {forward}`TauCeti.comap_complexHomologicalOrientation_of_mem_maximalAtlas`: on an open subset of
+  the source of a holomorphic chart, the canonical homological orientation is pulled back from that
+  of $`\mathbb{C}` along the chart.
+* {forward}`TauCeti.comap_coe_comp_subdisc_complexHomologicalOrientation`: the round subdisc maps of
+  the open unit disc preserve the restriction of the canonical homological orientation of
+  $`\mathbb{C}`.
+* {forward}`Diffeomorph.mapFundamentalClass_complexHomologicalOrientation`,
+  {forward}`Diffeomorph.singularHomologyFunctor_map_complexFundamentalClass`: biholomorphisms carry
   fundamental classes to fundamental classes.
-* `Diffeomorph.mapFundamentalClass_complexHomologicalOrientation_comp`: pushing the fundamental
-  class forward along `f ∘ Φ`, for a biholomorphism `Φ`, is pushing it forward along `f`.
-* `TauCeti.comap_sigmaMk_complexHomologicalOrientation`: the canonical homological orientation of
-  a disjoint union of Riemann surfaces restricts to that of each component.
-* `TauCeti.complexFundamentalClass_sigma`: the fundamental class of a finite disjoint union of
-  compact Riemann surfaces is the sum of the images of the fundamental classes of its components.
+* {forward}`Diffeomorph.mapFundamentalClass_complexHomologicalOrientation_comp`: pushing the
+  fundamental class forward along $`f \circ \Phi`, for a biholomorphism $`\Phi`, is pushing it
+  forward along $`f`.
+* {forward}`TauCeti.comap_sigmaMk_complexHomologicalOrientation`: the canonical homological
+  orientation of a disjoint union of Riemann surfaces restricts to that of each component.
+* {forward}`TauCeti.complexFundamentalClass_sigma`: the fundamental class of a finite disjoint union
+  of compact Riemann surfaces is the sum of the images of the fundamental classes of its components.
 
 ## Implementation notes
 
-The model is `ℂ` itself, of real dimension `2 = 1 + 1`, as required by
-`TauCeti.Manifold.Orientation.toHomologicalOrientation`; the homological orientation is that of
-the canonical orientation reindexed from `Fin (2 * finrank ℂ ℂ)` to `Fin 2`. Fundamental classes
-need `M : Type`, as for `TauCeti.HomologicalOrientation.fundamentalClass`.
+The model is $`\mathbb{C}` itself, of real dimension $`2 = 1 + 1`, as required by
+{name}`TauCeti.Manifold.Orientation.toHomologicalOrientation`; the homological orientation is that
+of the canonical orientation reindexed from {lean}`Fin (2 * Module.finrank ℂ ℂ)` to {lean}`Fin 2`.
+Fundamental classes need $`M` to be in {lean}`Type`, as for
+{name}`TauCeti.HomologicalOrientation.fundamentalClass`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications 52 (2012), Appendix C.3 (the Maslov index of a bundle pair as `c₁(E_F)[Σ_ℂ]`).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications 52 (2012), Appendix C.3 (the Maslov index of a bundle pair as
+  $`c_1(E_F)[\Sigma_{\mathbb{C}}]`).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local orientations and fundamental classes).
 -/
 
@@ -118,14 +129,14 @@ open scoped ComplexManifold
 variable {M : Type} [TopologicalSpace M] [T2Space M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℂ, ℂ) 1 M]
 
 variable (M) in
-/-- The canonical homological orientation of a Riemann surface `M`. -/
+/-- The canonical homological orientation of a Riemann surface {lean}`M`. -/
 def complexHomologicalOrientation : HomologicalOrientation M ℂ 2 :=
   ((complexManifoldOrientation ℂ M).reindex
     (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex))
     ).toHomologicalOrientation (n := 1) Complex.finrank_real_complex
 
 /-- The canonical homological orientation of a Riemann surface is the homological orientation of
-its canonical orientation, reindexed from `Fin (2 * finrank ℂ ℂ)` to `Fin 2`. -/
+its canonical orientation, reindexed from {lean}`Fin (2 * finrank ℂ ℂ)` to {lean}`Fin 2`. -/
 theorem complexHomologicalOrientation_def :
     complexHomologicalOrientation M =
       ((complexManifoldOrientation ℂ M).reindex
@@ -133,9 +144,9 @@ theorem complexHomologicalOrientation_def :
         ).toHomologicalOrientation (n := 1) Complex.finrank_real_complex :=
   (rfl)
 
-/-- At every point `x`, the canonical homological orientation of a Riemann surface is the local
-orientation selected in the preferred chart at `x` by the standard orientation
-`Complex.orientation` of the model. -/
+/-- At every point {lean}`x`, the canonical homological orientation of a Riemann surface is the
+local orientation selected in the preferred chart at {lean}`x` by the standard orientation
+{name}`Complex.orientation` of the model. -/
 theorem complexHomologicalOrientation_apply (x : M) :
     complexHomologicalOrientation M x =
       (chartAt ℂ x).localOrientationOfOrientedChart (mem_chart_source ℂ x) Complex.orientation
@@ -147,10 +158,10 @@ theorem complexHomologicalOrientation_apply (x : M) :
   -- The tangent space at `x` is `ℂ`, and the two reindexings are along the same cast of `Fin`.
   rfl
 
-/-- **The canonical local orientations, read in any holomorphic chart.** At every point `x`, the
+/-- *The canonical local orientations, read in any holomorphic chart.* At every point {lean}`x`, the
 canonical homological orientation of a Riemann surface is the local orientation selected in any
-`C^k` holomorphic chart `e` at `x`, for `k ≠ 0`, by the standard orientation `Complex.orientation`
-of the model. -/
+$`C^k` holomorphic chart {lean}`e` at {lean}`x`, for $`k \ne 0`, by the standard orientation
+{name}`Complex.orientation` of the model. -/
 theorem complexHomologicalOrientation_apply_of_mem_maximalAtlas {k : ℕ∞ω} [NeZero k]
     {e : OpenPartialHomeomorph M ℂ} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, ℂ) k M) {x : M}
     (hx : x ∈ e.source) :
@@ -172,8 +183,8 @@ theorem complexHomologicalOrientation_apply_of_mem_maximalAtlas {k : ℕ∞ω} [
   rw [OpenPartialHomeomorph.coe_localOrientationOfOrientedChart_eq_sign_det_smul _ _ (chartAt ℂ x) e
     (mem_chart_source ℂ x) hx hd.hasFDerivAt hdet.ne', sign_pos hdet, SignType.coe_one, one_smul]
 
-/-- On the plane `ℂ`, the canonical local orientation at the origin is the local orientation
-selected by the standard orientation `Complex.orientation`. -/
+/-- On the plane $`\mathbb{C}`, the canonical local orientation at the origin is the local
+orientation selected by the standard orientation {name}`Complex.orientation`. -/
 theorem complexHomologicalOrientation_complex_zero :
     complexHomologicalOrientation ℂ 0 =
       Complex.orientation.localOrientation Complex.finrank_real_complex := by
@@ -181,10 +192,10 @@ theorem complexHomologicalOrientation_complex_zero :
       (StructureGroupoid.id_mem_maximalAtlas _) (OpenPartialHomeomorph.mem_refl_source _),
     Orientation.localOrientation_eq_localOrientationOfOrientedChart_refl]
 
-/-- **The canonical orientation read in a holomorphic chart.** A `C^k` holomorphic chart `e` of a
-Riemann surface, for `k ≠ 0`, centred at a point `z` of its source, carries the canonical local
-orientation at `z` to the local orientation of `ℂ` at `0` selected by its standard orientation
-`Complex.orientation`. -/
+/-- *The canonical orientation read in a holomorphic chart.* A $`C^k` holomorphic chart {lean}`e` of
+a Riemann surface, for $`k \ne 0`, centred at a point {lean}`z` of its source, carries the canonical
+local orientation at {lean}`z` to the local orientation of $`\mathbb{C}` at $`0` selected by its
+standard orientation {name}`Complex.orientation`. -/
 theorem localHomologyMap_complexHomologicalOrientation_of_mem_maximalAtlas {k : ℕ∞ω} [NeZero k]
     {e : OpenPartialHomeomorph M ℂ} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, ℂ) k M) {z : M}
     (hz : z ∈ e.source) :
@@ -216,9 +227,9 @@ theorem localHomologyMap_complexHomologicalOrientation_of_mem_maximalAtlas {k : 
 
 variable {N : Type} [TopologicalSpace N] [T2Space N] [ChartedSpace ℂ N] [IsManifold 𝓘(ℂ, ℂ) 1 N]
 
-/-- **Naturality of the canonical homological orientation.** Pulling the canonical homological
-orientation of `N` back along an open embedding `j : M → N` which is a `C^k` local
-biholomorphism, for `k ≠ 0`, gives the canonical homological orientation of `M`. -/
+/-- *Naturality of the canonical homological orientation.* Pulling the canonical homological
+orientation of {lean}`N` back along an open embedding $`j : M \to N` which is a $`C^k` local
+biholomorphism, for $`k \ne 0`, gives the canonical homological orientation of {lean}`M`. -/
 theorem comap_complexHomologicalOrientation {k : ℕ∞ω} [NeZero k] {j : M → N}
     (hj : IsOpenEmbedding j)
     (hf : IsLocalDiffeomorph 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) k j) :
@@ -247,9 +258,9 @@ theorem comap_subtypeVal_complexHomologicalOrientation {U : TopologicalSpace.Ope
     (complexHomologicalOrientation M).comap hj = complexHomologicalOrientation U :=
   comap_complexHomologicalOrientation (k := 1) hj isLocalDiffeomorph_subtype_val
 
-/-- The canonical homological orientation of an open subset `U` of a Riemann surface `M`, lying in
-the source of a holomorphic chart `e`, is pulled back from the canonical homological orientation
-of `ℂ` along `e`. -/
+/-- The canonical homological orientation of an open subset {lean}`U` of a Riemann surface
+{lean}`M`, lying in the source of a holomorphic chart {lean}`e`, is pulled back from the canonical
+homological orientation of $`\mathbb{C}` along {lean}`e`. -/
 theorem comap_complexHomologicalOrientation_of_mem_maximalAtlas {e : OpenPartialHomeomorph M ℂ}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, ℂ) 1 M) {U : TopologicalSpace.Opens M}
     (hU : (U : Set M) ⊆ e.source) :
@@ -260,10 +271,10 @@ theorem comap_complexHomologicalOrientation_of_mem_maximalAtlas {e : OpenPartial
     IsLocalDiffeomorphAt.comp (K := 𝓘(ℂ, ℂ)) (P := ℂ) (isLocalDiffeomorph_subtype_val u)
       (e.isLocalDiffeomorphAt_of_mem_maximalAtlas he (hU u.property))
 
-/-- The round subdisc maps `z ↦ c + r z`, `r > 0`, of the open unit disc
-(`TauCeti.Complex.UnitDisc.subdisc`), read in `ℂ`, pull the canonical homological orientation of
-`ℂ` back to its restriction to `𝔻`: they are restrictions of the affine map `w ↦ c + r w`, a
-holomorphic diffeomorphism of `ℂ`. -/
+/-- The round subdisc maps $`z \mapsto c + r z`, $`r > 0`, of the open unit disc
+({name}`TauCeti.Complex.UnitDisc.subdisc`), read in $`\mathbb{C}`, pull the canonical homological
+orientation of $`\mathbb{C}` back to its restriction to $`\mathbb{D}`: they are restrictions of the
+affine map $`w \mapsto c + r w`, a holomorphic diffeomorphism of $`\mathbb{C}`. -/
 theorem comap_coe_comp_subdisc_complexHomologicalOrientation {c : ℂ} {r : ℝ} {hc : ‖c‖ + r ≤ 1}
     {hr : 0 < r} :
     (complexHomologicalOrientation ℂ).comap
@@ -284,8 +295,8 @@ section CompactSpace
 variable [CompactSpace M]
 
 variable (M) in
-/-- **The fundamental class of a compact Riemann surface** `[M] ∈ H₂(M; ℤ)`, for the canonical
-orientation of its complex structure. -/
+/-- *The fundamental class of a compact Riemann surface* $`[M] \in H_2(M; \mathbb{Z})`, for the
+canonical orientation of its complex structure. -/
 def complexFundamentalClass :
     ((TopCat.toSSet.obj (TopCat.of M)).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) 2 :
       ModuleCat.{0} ℤ) :=
@@ -298,8 +309,9 @@ theorem complexFundamentalClass_def :
       (complexHomologicalOrientation M).fundamentalClass Complex.finrank_real_complex :=
   (rfl)
 
-/-- **Biholomorphisms preserve fundamental classes.** A `C^k` biholomorphism `Φ : M ≃ N` of
-compact Riemann surfaces, for `k ≠ 0`, carries the fundamental class of `M` to that of `N`. -/
+/-- *Biholomorphisms preserve fundamental classes.* A $`C^k` biholomorphism $`\Phi : M \simeq N` of
+compact Riemann surfaces, for $`k \ne 0`, carries the fundamental class of {lean}`M` to that of
+{lean}`N`. -/
 theorem _root_.Diffeomorph.mapFundamentalClass_complexHomologicalOrientation [CompactSpace N]
     {k : ℕ∞ω} [NeZero k] (Φ : M ≃ₘ^k⟮𝓘(ℂ, ℂ), 𝓘(ℂ, ℂ)⟯ N) :
     (complexHomologicalOrientation M).mapFundamentalClass Complex.finrank_real_complex
@@ -308,9 +320,9 @@ theorem _root_.Diffeomorph.mapFundamentalClass_complexHomologicalOrientation [Co
     Φ.isLocalDiffeomorph]
   exact HomologicalOrientation.mapFundamentalClass_comap _ _ Φ.toHomeomorph
 
-/-- **Biholomorphisms preserve fundamental classes**, stated on singular homology: the map
-`H₂(M; ℤ) → H₂(N; ℤ)` induced by a `C^k` biholomorphism `Φ : M ≃ N` of compact Riemann surfaces,
-for `k ≠ 0`, carries `[M]` to `[N]`. -/
+/-- *Biholomorphisms preserve fundamental classes*, stated on singular homology: the map
+$`H_2(M; \mathbb{Z}) \to H_2(N; \mathbb{Z})` induced by a $`C^k` biholomorphism $`\Phi : M \simeq N`
+of compact Riemann surfaces, for $`k \ne 0`, carries $`[M]` to $`[N]`. -/
 theorem _root_.Diffeomorph.singularHomologyFunctor_map_complexFundamentalClass [CompactSpace N]
     {k : ℕ∞ω} [NeZero k] (Φ : M ≃ₘ^k⟮𝓘(ℂ, ℂ), 𝓘(ℂ, ℂ)⟯ N) :
     (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
@@ -319,9 +331,9 @@ theorem _root_.Diffeomorph.singularHomologyFunctor_map_complexFundamentalClass [
   rw [complexFundamentalClass_def, ← HomologicalOrientation.mapFundamentalClass_def]
   exact Φ.mapFundamentalClass_complexHomologicalOrientation
 
-/-- The image of the fundamental class of a compact Riemann surface `M` under a composite
-`f ∘ Φ`, for a `C^k` biholomorphism `Φ : M ≃ N` with `k ≠ 0`, is the image of the fundamental
-class of `N` under `f`. -/
+/-- The image of the fundamental class of a compact Riemann surface {lean}`M` under a composite
+$`f \circ \Phi`, for a $`C^k` biholomorphism $`\Phi : M \simeq N` with $`k \ne 0`, is the image of
+the fundamental class of {lean}`N` under {lean}`f`. -/
 theorem _root_.Diffeomorph.mapFundamentalClass_complexHomologicalOrientation_comp
     [CompactSpace N] {X : Type} [TopologicalSpace X] {k : ℕ∞ω} [NeZero k]
     (Φ : M ≃ₘ^k⟮𝓘(ℂ, ℂ), 𝓘(ℂ, ℂ)⟯ N) (f : C(N, X)) :
@@ -347,7 +359,7 @@ theorem comap_sigmaMk_complexHomologicalOrientation (i : ι) :
       complexHomologicalOrientation (C i) :=
   comap_complexHomologicalOrientation (k := 1) _ (isLocalDiffeomorph_sigmaMk i)
 
-/-- **The fundamental class of a finite disjoint union of compact Riemann surfaces** is the sum of
+/-- *The fundamental class of a finite disjoint union of compact Riemann surfaces* is the sum of
 the images of the fundamental classes of its components under their inclusions. -/
 theorem complexFundamentalClass_sigma [Fintype ι] [∀ i, CompactSpace (C i)] :
     complexFundamentalClass (Σ i, C i) =

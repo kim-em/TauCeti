@@ -8,27 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.Complex.Orientation
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Analysis.Green.Comparison.Area.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating top forms on a Riemann surface in a chart
 
-A Riemann surface `X`, a complex manifold modelled on `ℂ`, carries its canonical orientation
-`TauCeti.complexManifoldOrientation ℂ X`. Reindexed from `Fin (2 * finrank ℂ ℂ)` to `Fin 2`, the
-degree of top forms on the underlying real surface, it is the orientation given by
-`Manifold.OrientationLift.ofHasGroupoid` with model orientation `Complex.orientation`: every
-holomorphic chart is oriented and `ℂ` carries its standard orientation, given by the basis `1, i`
-(`TauCeti.reindex_complexManifoldOrientation_eq_mk_ofHasGroupoid`).
+A Riemann surface $`X`, a complex manifold modelled on $`\mathbb{C}`, carries its canonical
+orientation {name}`TauCeti.complexManifoldOrientation`, taken with model space $`\mathbb{C}` and
+manifold $`X`. Reindexed from
+{lean}`Fin (2 * Module.finrank ℂ ℂ)` to {lean}`Fin 2`, the degree of top forms on the underlying
+real surface, it is the orientation given by
+{name (full := TauCeti.Manifold.OrientationLift.ofHasGroupoid)}`Manifold.OrientationLift.ofHasGroupoid`
+with model orientation {name}`Complex.orientation`: every holomorphic chart is oriented and
+$`\mathbb{C}` carries its standard orientation, given by the basis $`1, i`
+({forward}`TauCeti.reindex_complexManifoldOrientation_eq_mk_ofHasGroupoid`).
 
 For this orientation the integral of a continuous top form with compact support inside the
-preferred chart at `p` is the planar Lebesgue integral of its coefficient on the basis `1, i`
-(`TauCeti.integralTopForm_reindex_complexManifoldOrientation_eq_integral`).
+preferred chart at $`p` is the planar Lebesgue integral of its coefficient on the basis $`1, i`
+({forward}`TauCeti.integralTopForm_reindex_complexManifoldOrientation_eq_integral`).
 
 ## Main results
 
-* `TauCeti.reindex_complexManifoldOrientation_eq_mk_ofHasGroupoid`: the canonical orientation of
-  a Riemann surface, indexed by `Fin 2`, is represented by the oriented holomorphic atlas.
-* `TauCeti.integralTopForm_reindex_complexManifoldOrientation_eq_integral`: the integral of a top
-  form supported in a chart is the planar integral of its coefficient.
+* {forward}`TauCeti.reindex_complexManifoldOrientation_eq_mk_ofHasGroupoid`: the canonical
+  orientation of a Riemann surface, indexed by {lean}`Fin 2`, is represented by the oriented
+  holomorphic atlas.
+* {forward}`TauCeti.integralTopForm_reindex_complexManifoldOrientation_eq_integral`: the integral of
+  a top form supported in a chart is the planar integral of its coefficient.
 -/
 
 public section
@@ -40,9 +47,9 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
 
-/-- The canonical orientation of a Riemann surface, reindexed to `Fin 2`, is represented by the
-orientation lift of its holomorphic atlas with the standard orientation `Complex.orientation` of
-the model. -/
+/-- The canonical orientation of a Riemann surface, reindexed to {lean}`Fin 2`, is represented by
+the orientation lift of its holomorphic atlas with the standard orientation
+{name}`Complex.orientation` of the model. -/
 theorem reindex_complexManifoldOrientation_eq_mk_ofHasGroupoid :
     (complexManifoldOrientation ℂ X).reindex
         (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex)) =
@@ -56,9 +63,9 @@ theorem reindex_complexManifoldOrientation_eq_mk_ofHasGroupoid :
   -- The tangent space at `x` is `ℂ`, and the two reindexings are along the same cast of `Fin`.
   rfl
 
-/-- The integral of a continuous top form with compact support inside the preferred chart at `p`,
-for the canonical orientation of the Riemann surface, is the planar integral of its coefficient on
-the basis `1, i` over the target of the chart. -/
+/-- The integral of a continuous top form with compact support inside the preferred chart at
+{lean}`p`, for the canonical orientation of the Riemann surface, is the planar integral of its
+coefficient on the basis $`1, i` over the target of the chart. -/
 theorem integralTopForm_reindex_complexManifoldOrientation_eq_integral
     {φ : RoughForm 𝓘(ℝ, ℂ) X ℝ 2} (hφ : IsSmoothForm 𝓘(ℝ, ℂ) 0 φ)
     (hc : IsCompact (tsupport (α := ℂ [⋀^Fin 2]→L[ℝ] ℝ) φ))

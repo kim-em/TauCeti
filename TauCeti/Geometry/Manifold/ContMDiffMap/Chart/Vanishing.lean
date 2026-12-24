@@ -9,15 +9,17 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Topology
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Differential
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 
+set_option doc.verso true
+
 /-!
 # Vanishing of the differential in the weak Whitney topology
 
-Let the source model space `E` be locally compact and `n ≥ 1`. For `C^n` maps, the pairs
-`(f, x)` at which `df x = 0` form a closed set.
-This uses joint continuity in fixed charts (`TauCeti.tendsto_fderivWithin_extChartAt`),
+Let the source model space $`E` be locally compact and $`n \ge 1`. For $`C^n` maps, the pairs
+$`(f, x)` at which $`\operatorname{df}(x) = 0` form a closed set.
+This uses joint continuity in fixed charts ({name}`TauCeti.tendsto_fderivWithin_extChartAt`),
 including at boundary points, where one must differentiate within the chart target.
 
-Consequently one can impose open conditions on `(x, f x)` at all zeros of the differential
+Consequently one can impose open conditions on $`(x, f(x))` at all zeros of the differential
 in a compact set. For real functions this controls both the location and the values of
 critical points under perturbations, without assuming nondegeneracy.
 -/
@@ -38,7 +40,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N]
 
-/-- For `C^n` maps with `n ≥ 1` and locally compact source model space `E`, the zero locus
+/-- For $`C^n` maps with $`n \ge 1` and locally compact source model space {lean}`E`, the zero locus
 of the differential is closed jointly in the map and the point in the weak Whitney topology. -/
 theorem isClosed_setOf_mfderiv_eq_zero (hn : 1 ≤ n) :
     IsClosed {p : C^n⟮I, M; J, N⟯ × M | mfderiv I J p.1 p.2 = 0} := by
@@ -69,8 +71,9 @@ theorem isClosed_setOf_mfderiv_eq_zero (hn : 1 ≤ n) :
     heval.continuousAt (extChartAt_source_mem_nhds (I := J) (f x))] with ⟨g, y⟩ hg hy hgy
   exact (hiff g hy hgy).not.mp hg
 
-/-- For `C^n` maps with `n ≥ 1` and locally compact source model space `E`, requiring
-`(x, f x) ∈ U` wherever `df x = 0` in a compact set is weak Whitney open for open `U`. -/
+/-- For $`C^n` maps with $`n \ge 1` and locally compact source model space {lean}`E`, requiring
+$`(x, f x) \in U` wherever $`\operatorname{df}(x) = 0` in a compact set is weak Whitney open for
+open {lean}`U`. -/
 theorem isOpen_setOf_forall_mfderiv_eq_zero_imp (hn : 1 ≤ n) {K : Set M} (hK : IsCompact K)
     {U : Set (M × N)} (hU : IsOpen U) :
     IsOpen {f : C^n⟮I, M; J, N⟯ | ∀ x ∈ K, mfderiv I J f x = 0 → (x, f x) ∈ U} := by

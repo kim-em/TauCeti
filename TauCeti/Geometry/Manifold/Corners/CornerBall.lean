@@ -10,48 +10,53 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
 public import TauCeti.Topology.Compactness.InjOnChart
 public import TauCeti.Topology.Instances.Real.NonnegBall
 public import TauCeti.Topology.Order.MinCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corner-ball charts and local collars at corners
 
-Let `F` be a pseudometric space with a point `0` (a metric space for the chart theorem) and `ι`
-a finite type. The *corner ball* of radius `δ` is
-`[0, δ)^ι × B(0, δ) ⊆ (ι → ℝ) × F` (`TauCeti.cornerBall`), and its points with some vanishing
-coordinate in `ι` form its *faces* (`TauCeti.cornerBallFaces`). It is the local model of a space
-with corners of codimension `|ι|` along a stratum modelled on `F`, such as a compactified space of
-trajectories at a trajectory broken `|ι|` times, where the coordinates in `ι` are the gluing
-parameters at the breaks. For `ι` a singleton it is the half-ball of
-`TauCeti.Geometry.Manifold.Boundary.Collar.HalfBall`. This file proves two facts about spaces
-locally modelled on a corner ball.
+Let $`F` be a pseudometric space with a point $`0` (a metric space for the chart theorem) and
+$`\iota` a finite type. The _corner ball_ of radius $`\delta` is
+$`[0, \delta)^{\iota} \times B(0, \delta) \subseteq (\iota \to \mathbb{R}) \times F`
+({forward}`TauCeti.cornerBall`), and its points with some vanishing coordinate in $`\iota` form its
+_faces_ ({forward}`TauCeti.cornerBallFaces`). It is the local model of a space with corners of
+codimension $`|\iota|` along a stratum modelled on $`F`, such as a compactified space of
+trajectories at a trajectory broken $`|\iota|` times, where the coordinates in $`\iota` are the
+gluing parameters at the breaks. For $`\iota` a singleton it is the half-ball of
+{module -checked}`TauCeti.Geometry.Manifold.Boundary.Collar.HalfBall`. This file proves two facts
+about spaces locally modelled on a corner ball.
 
-* **Charts from compactness.** Let `Ξ : L → (ι → ℝ) × F` be a map that is continuous and
-  injective on a compact neighbourhood of `w`, with nonnegative coordinates in `ι` there and
-  `Ξ w = 0`. If the points near `0` with positive coordinates in `ι` are hit, `Ξ (Λ s) = s`, by
-  points `Λ s` that converge to `w` as `s` tends to `0`, then `Ξ` restricts to a homeomorphism
-  from an open neighbourhood of `w` onto a corner ball
-  (`TauCeti.exists_homeomorph_cornerBall_of_injOn`). This is the case of the closed orthant, the
-  closure of the open one, of `TauCeti.exists_homeomorph_inter_ball_of_injOn`.
-* **Collars from charts.** The union of the faces of the corner ball is collared in it by the
-  diagonal collar `TauCeti.cornerBallFacesCollar`: a face point `(a, v)`, with `min a = 0`, is
-  pushed into the corner ball along the diagonal,
-  `(a + τ, v)` with `τ = t (δ - max a)` at depth `t ∈ [0, 1)`; conversely a point `(a', v)` has
-  depth `m / (δ - max a' + m)` over the face point `(a' - m, v)`, where `m = min a'`; the extreme
-  coordinates are `TauCeti.maxCoord` and `TauCeti.minCoord`. This is the
-  bounded form of the diagonal collar of the quadrant
-  (`TauCeti.euclideanQuadrantBoundaryProdHomeomorph`). So if a subset `B` of a space corresponds,
-  under a homeomorphism `χ` from an open set `O` onto the corner ball, to the union of its faces,
-  then the points of `B` in `O` have a collar, in the sense of `TauCeti.IsCollar`, whose points of
-  positive depth lie outside `B` (`IsOpen.exists_isCollar_of_homeomorph_cornerBall`). This is the
-  local collar of M. Brown's collaring theorem (`TauCeti.IsLocallyCollared`) at a corner.
+* *Charts from compactness.* Let $`\Xi : L \to (\iota \to \mathbb{R}) \times F` be a map that is
+  continuous and injective on a compact neighbourhood of $`w`, with nonnegative coordinates in
+  $`\iota` there and $`\Xi w = 0`. If the points near $`0` with positive coordinates in $`\iota` are
+  hit, $`\Xi(\Lambda(s)) = s`, by points $`\Lambda s` that converge to $`w` as $`s` tends to $`0`,
+  then $`\Xi` restricts to a homeomorphism from an open neighbourhood of $`w` onto a corner ball
+  ({forward}`TauCeti.exists_homeomorph_cornerBall_of_injOn`). This is the case of the closed
+  orthant, the closure of the open one, of {name}`TauCeti.exists_homeomorph_inter_ball_of_injOn`.
+* *Collars from charts.* The union of the faces of the corner ball is collared in it by the diagonal
+  collar {forward}`TauCeti.cornerBallFacesCollar`: a face point $`(a, v)`, with $`\min a = 0`, is
+  pushed into the corner ball along the diagonal, $`(a + \tau, v)` with $`\tau = t(\delta - \max a)`
+  at depth $`t \in [0, 1)`; conversely a point $`(a', v)` has depth $`m / (\delta - \max a' + m)`
+  over the face point $`(a' - m, v)`, where $`m = \min a'`; the extreme coordinates are
+  {name}`TauCeti.maxCoord` and {name}`TauCeti.minCoord`. This is the bounded form of the diagonal
+  collar of the quadrant
+  ({name (scope := "TauCeti.Geometry.Manifold.Corners.Collar")}`TauCeti.euclideanQuadrantBoundaryProdHomeomorph`).
+  So if a subset $`B` of a space corresponds, under a homeomorphism $`\chi` from an open set $`O`
+  onto the corner ball, to the union of its faces, then the points of $`B` in $`O` have a collar, in
+  the sense of {name}`TauCeti.IsCollar`, whose points of positive depth lie outside $`B`
+  ({forward}`IsOpen.exists_isCollar_of_homeomorph_cornerBall`). This is the local collar of M.
+  Brown's collaring theorem ({name}`TauCeti.IsLocallyCollared`) at a corner.
 
 Together they produce local collars of a boundary at its corners from an injective reading of a
 compact neighbourhood by depth coordinates and a transverse coordinate.
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Ann. of Math. 75 (1962), 331–341
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Ann. of Math. 75 (1962), 331–341
   (local collars).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Appendix A (the compactified spaces of trajectories as manifolds with
   corners).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -69,7 +74,8 @@ section PseudoMetric
 variable {L ι F : Type*} [TopologicalSpace L] [PseudoMetricSpace F] [Zero F]
 
 variable (ι F) in
-/-- The *corner ball* `[0, δ)^ι × B(0, δ)` in `(ι → ℝ) × F`. -/
+/-- The _corner ball_ $`[0, \delta)^{\iota} \times B(0, \delta)` in
+$`(\iota \to \mathbb{R}) \times F`. -/
 def cornerBall (δ : ℝ) : Set ((ι → ℝ) × F) :=
   (Set.univ.pi fun _ ↦ Ico 0 δ) ×ˢ ball 0 δ
 
@@ -83,7 +89,7 @@ theorem mem_cornerBall {δ : ℝ} {s : (ι → ℝ) × F} :
   simp [cornerBall_def]
 
 variable (ι F) in
-/-- The *faces* of the corner ball: its points with some vanishing coordinate in `ι`. -/
+/-- The _faces_ of the corner ball: its points with some vanishing coordinate in {lean}`ι`. -/
 def cornerBallFaces (δ : ℝ) : Set (cornerBall ι F δ) :=
   {s | ∃ i, (s : (ι → ℝ) × F).1 i = 0}
 
@@ -94,22 +100,22 @@ theorem mem_cornerBallFaces {δ : ℝ} {s : cornerBall ι F δ} :
 
 variable [Fintype ι] [Nonempty ι]
 
-/-- The coordinates in `ι` of a point of the corner ball stay below `δ`. -/
+/-- The coordinates in {lean}`ι` of a point of the corner ball stay below {lean}`δ`. -/
 private theorem maxCoord_fst_lt {δ : ℝ} (s : cornerBall ι F δ) : maxCoord (s : (ι → ℝ) × F).1 < δ :=
   maxCoord_lt_iff.2 fun i ↦ ((mem_cornerBall.1 s.property).1 i).2
 
-/-- The coordinates in `ι` of a point of the corner ball are nonnegative. -/
+/-- The coordinates in {lean}`ι` of a point of the corner ball are nonnegative. -/
 private theorem minCoord_fst_nonneg {δ : ℝ} (s : cornerBall ι F δ) :
     0 ≤ minCoord (s : (ι → ℝ) × F).1 :=
   le_minCoord_iff.2 fun i ↦ ((mem_cornerBall.1 s.property).1 i).1
 
-/-- The denominator `δ - max a + min a` of the depth of a point `(a, v)` of the corner ball is
-positive. -/
+/-- The denominator $`\delta - \max a + \min a` of the depth of a point $`(a, v)` of the corner ball
+is positive. -/
 private theorem depth_denom_pos {δ : ℝ} (s : cornerBall ι F δ) :
     0 < δ - maxCoord (s : (ι → ℝ) × F).1 + minCoord (s : (ι → ℝ) × F).1 := by
   linarith [maxCoord_fst_lt s, minCoord_fst_nonneg s]
 
-/-- The push of a face point `(a, v)` to depth `t`: `(a + t (δ - max a), v)`. -/
+/-- The push of a face point $`(a, v)` to depth {lean}`t`: $`(a + t(\delta - \max a), v)`. -/
 private theorem push_mem {δ : ℝ} (s : cornerBall ι F δ) (t : Ico (0 : ℝ) 1) :
     ((fun i ↦ (s : (ι → ℝ) × F).1 i + t * (δ - maxCoord (s : (ι → ℝ) × F).1)),
       (s : (ι → ℝ) × F).2) ∈ cornerBall ι F δ := by
@@ -119,7 +125,7 @@ private theorem push_mem {δ : ℝ} (s : cornerBall ι F δ) (t : Ico (0 : ℝ) 
     (mul_nonneg t.property.1 hg.le), ?_⟩, (mem_cornerBall.1 s.property).2⟩
   linarith [le_maxCoord (s : (ι → ℝ) × F).1 i]
 
-/-- The face point `(a - min a, v)` below a point `(a, v)` of the corner ball. -/
+/-- The face point $`(a - \min a, v)` below a point $`(a, v)` of the corner ball. -/
 private theorem drop_mem {δ : ℝ} (s : cornerBall ι F δ) :
     ((fun i ↦ (s : (ι → ℝ) × F).1 i - minCoord (s : (ι → ℝ) × F).1), (s : (ι → ℝ) × F).2) ∈
       cornerBall ι F δ :=
@@ -128,9 +134,9 @@ private theorem drop_mem {δ : ℝ} (s : cornerBall ι F δ) :
     (mem_cornerBall.1 s.property).2⟩
 
 variable (ι F) in
-/-- **The diagonal collar of the faces of the corner ball.** A face point `(a, v)` at depth
-`t ∈ [0, 1)` goes to `(a + τ, v)` with `τ = t (δ - max a)`; a point `(a', v)` comes from the face
-point `(a' - m, v)` at depth `m / (δ - max a' + m)`, where `m = min a'`. -/
+/-- *The diagonal collar of the faces of the corner ball.* A face point $`(a, v)` at depth
+$`t \in [0, 1)` goes to $`(a + \tau, v)` with $`\tau = t(\delta - \max a)`; a point $`(a', v)` comes
+from the face point $`(a' - m, v)` at depth $`m / (\delta - \max a' + m)`, where $`m = \min a'`. -/
 noncomputable def cornerBallFacesCollar (δ : ℝ) :
     cornerBallFaces ι F δ × Ico (0 : ℝ) 1 ≃ₜ cornerBall ι F δ where
   toFun q := ⟨_, push_mem q.1.val q.2⟩
@@ -168,7 +174,7 @@ noncomputable def cornerBallFacesCollar (δ : ℝ) :
   continuous_invFun := by
     fun_prop (disch := exact fun s ↦ (depth_denom_pos s).ne')
 
-/-- The diagonal collar is the push `(a, v) ↦ (a + t (δ - max a), v)`. -/
+/-- The diagonal collar is the push $`(a, v) \mapsto (a + t(\delta - \max a), v)`. -/
 @[simp]
 theorem coe_cornerBallFacesCollar_apply {δ : ℝ} (q : cornerBallFaces ι F δ × Ico (0 : ℝ) 1) :
     (cornerBallFacesCollar ι F δ q : (ι → ℝ) × F) =
@@ -176,14 +182,14 @@ theorem coe_cornerBallFacesCollar_apply {δ : ℝ} (q : cornerBallFaces ι F δ 
         (q.1.val : (ι → ℝ) × F).2) := by
   rfl
 
-/-- The face point of `(a, v)` under the diagonal collar is `(a - min a, v)`. -/
+/-- The face point of $`(a, v)` under the diagonal collar is $`(a - \min a, v)`. -/
 @[simp]
 theorem coe_cornerBallFacesCollar_symm_apply_fst {δ : ℝ} (s : cornerBall ι F δ) :
     (((cornerBallFacesCollar ι F δ).symm s).1 : (ι → ℝ) × F) =
       ((fun i ↦ (s : (ι → ℝ) × F).1 i - minCoord (s : (ι → ℝ) × F).1), (s : (ι → ℝ) × F).2) := by
   rfl
 
-/-- The depth of `(a, v)` under the diagonal collar is `min a / (δ - max a + min a)`. -/
+/-- The depth of $`(a, v)` under the diagonal collar is $`\min a / (\delta - \max a + \min a)`. -/
 @[simp]
 theorem coe_cornerBallFacesCollar_symm_apply_snd {δ : ℝ} (s : cornerBall ι F δ) :
     (((cornerBallFacesCollar ι F δ).symm s).2 : ℝ) =
@@ -191,24 +197,25 @@ theorem coe_cornerBallFacesCollar_symm_apply_snd {δ : ℝ} (s : cornerBall ι F
         (δ - maxCoord (s : (ι → ℝ) × F).1 + minCoord (s : (ι → ℝ) × F).1) := by
   rfl
 
-/-- The diagonal collar at depth `0` is the identity on the faces. -/
+/-- The diagonal collar at depth $`0` is the identity on the faces. -/
 @[simp]
 theorem cornerBallFacesCollar_apply_zero {δ : ℝ} (a : cornerBallFaces ι F δ) :
     cornerBallFacesCollar ι F δ (a, 0) = a :=
   Subtype.ext ((coe_cornerBallFacesCollar_apply (a, _)).trans (by simp))
 
 variable (ι F) in
-/-- **The faces of the corner ball are collared** by the diagonal collar. -/
+/-- *The faces of the corner ball are collared* by the diagonal collar. -/
 theorem isCollar_cornerBallFacesCollar (δ : ℝ) :
     IsCollar (Subtype.val : cornerBallFaces ι F δ → cornerBall ι F δ)
       (cornerBallFacesCollar ι F δ) :=
   ⟨(cornerBallFacesCollar ι F δ).isOpenEmbedding, cornerBallFacesCollar_apply_zero⟩
 
 omit [Fintype ι] [Nonempty ι] in
-/-- **A local collar from a corner-ball chart.** Let `χ` be a homeomorphism from an open set `O` of
-`L` onto the corner ball `[0, δ)^ι × B(0, δ)` that carries the points of `B` in `O` onto its faces,
-the points with some vanishing coordinate in `ι`. Then the points of `B` in `O` have a collar in
-`L` whose points of positive depth lie outside `B`. -/
+/-- *A local collar from a corner-ball chart.* Let {lean}`χ` be a homeomorphism from an open set
+{lean}`O` of {lean}`L` onto the corner ball $`[0, \delta)^{\iota} \times B(0, \delta)` that carries
+the points of {lean}`B` in {lean}`O` onto its faces, the points with some vanishing coordinate in
+{lean}`ι`. Then the points of {lean}`B` in {lean}`O` have a collar in {lean}`L` whose points of
+positive depth lie outside {lean}`B`. -/
 theorem _root_.IsOpen.exists_isCollar_of_homeomorph_cornerBall [Finite ι] {B O : Set L}
     (hO : IsOpen O) {δ : ℝ}
     (χ : O ≃ₜ cornerBall ι F δ) (hB : ∀ ρ : O, (ρ : L) ∈ B ↔ ∃ i, (χ ρ : (ι → ℝ) × F).1 i = 0) :
@@ -229,12 +236,13 @@ end PseudoMetric
 
 variable {L ι F : Type*} [TopologicalSpace L] [MetricSpace F] [Zero F]
 
-/-- **A corner-ball chart from a map injective on a compact neighbourhood.** Let
-`Ξ : L → (ι → ℝ) × F` be continuous and injective on a compact neighbourhood `N` of `w`, with
-nonnegative coordinates in `ι` on `N` and `Ξ w = 0`. If the points `s` near `0` with positive
-coordinates in `ι` are values `Ξ (Λ s) = s`, where `Λ s` tends to `w` as `s` tends to `0`, then `Ξ`
-maps an open neighbourhood of `w` inside `N` homeomorphically onto a corner ball
-`[0, δ)^ι × B(0, δ)`. -/
+/-- *A corner-ball chart from a map injective on a compact neighbourhood.* Let
+$`\Xi : L \to (\iota \to \mathbb{R}) \times F` be continuous and injective on a compact
+neighbourhood {lean}`N` of {lean}`w`, with nonnegative coordinates in {lean}`ι` on {lean}`N` and
+{lean}`Ξ w = 0`. If the points $`s` near $`0` with positive coordinates in {lean}`ι` are values
+$`\Xi(\Lambda(s)) = s`, where $`\Lambda s` tends to {lean}`w` as $`s` tends to $`0`, then {lean}`Ξ`
+maps an open neighbourhood of {lean}`w` inside {lean}`N` homeomorphically onto a corner ball
+$`[0, \delta)^{\iota} \times B(0, \delta)`. -/
 theorem exists_homeomorph_cornerBall_of_injOn [Finite ι] {Ξ : L → (ι → ℝ) × F} {w : L} {N : Set L}
     (hNw : N ∈ 𝓝 w) (hNc : IsCompact N) (hcont : ContinuousOn Ξ N) (hinj : InjOn Ξ N)
     (hnonneg : ∀ ρ ∈ N, ∀ i, 0 ≤ (Ξ ρ).1 i) (hw0 : Ξ w = 0) {Λ : (ι → ℝ) × F → L}

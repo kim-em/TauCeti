@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 public import TauCeti.Geometry.Manifold.ContMDiff.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions on disjoint unions of manifolds
 
-The `C^n` functions on a disjoint union `Σ i, M i` of manifolds on a common model are the families
-of `C^n` functions on the components. Restriction to the component `M i`
-(`TauCeti.sigmaRestrict i`) is an algebra homomorphism. It is surjective, since a `C^n` function on
-`M i` extends by zero to the other components, and a function is determined by its restrictions to
-all components.
+The $`C^n` functions on a disjoint union $`\Sigma i, M i` of manifolds on a common model are the
+families of $`C^n` functions on the components. Restriction to the component $`M i`
+({forward}`TauCeti.sigmaRestrict` applied to $`i`) is an algebra homomorphism. It is surjective,
+since a $`C^n` function on $`M i` extends by zero to the other components, and a function is
+determined by its restrictions to all components.
 
 ## Main declarations
 
-* `TauCeti.sigmaRestrict`: restriction of `C^n` functions to a component, an algebra homomorphism.
-* `TauCeti.sigmaRestrict_surjective`: every `C^n` function on a component extends to the disjoint
-  union.
-* `TauCeti.sigmaRestrict_ext`: two functions with the same restrictions to every component are
-  equal.
+* {forward}`TauCeti.sigmaRestrict`: restriction of $`C^n` functions to a component, an algebra
+  homomorphism.
+* {forward}`TauCeti.sigmaRestrict_surjective`: every $`C^n` function on a component extends to the
+  disjoint union.
+* {forward}`TauCeti.sigmaRestrict_ext`: two functions with the same restrictions to every component
+  are equal.
 -/
 
 public section
@@ -40,8 +44,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ i, ChartedSpace H (M i)] {n : ℕ∞ω}
   {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A] [ContMDiffRing 𝓘(𝕜, A) n A]
 
-/-- Restriction of `C^n` functions on a disjoint union `Σ i, M i` to the component `M i`, as an
-algebra homomorphism. -/
+/-- Restriction of $`C^n` functions on a disjoint union {lean}`Σ i, M i` to the component
+{lean}`M i`, as an algebra homomorphism. -/
 def sigmaRestrict (i : ι) : C^n⟮I, Σ i, M i; 𝓘(𝕜, A), A⟯ →ₐ[𝕜] C^n⟮I, M i; 𝓘(𝕜, A), A⟯ :=
   ContMDiffMap.compRightAlgHom 𝕜 A (⟨Sigma.mk i, contMDiff_sigmaMk i⟩ : C^n⟮I, M i; I, Σ i, M i⟯)
 
@@ -52,7 +56,7 @@ theorem sigmaRestrict_apply (i : ι) (f : C^n⟮I, Σ i, M i; 𝓘(𝕜, A), A�
     (⟨Sigma.mk i, contMDiff_sigmaMk i⟩ : C^n⟮I, M i; I, Σ i, M i⟯) f
   exact congr($h x).trans (ContMDiffMap.comp_apply _ _ x)
 
-/-- Every `C^n` function on a component extends, by zero, to a `C^n` function on the disjoint
+/-- Every $`C^n` function on a component extends, by zero, to a $`C^n` function on the disjoint
 union. -/
 theorem sigmaRestrict_surjective (i : ι) :
     Function.Surjective (sigmaRestrict (I := I) (M := M) (n := n) (A := A) i) := by
@@ -70,7 +74,7 @@ theorem sigmaRestrict_surjective (i : ι) :
     rintro ⟨y, hy⟩
     exact hj (congrArg Sigma.fst hy).symm
 
-/-- A `C^n` function on a disjoint union is determined by its restrictions to the components. -/
+/-- A $`C^n` function on a disjoint union is determined by its restrictions to the components. -/
 theorem sigmaRestrict_ext {f g : C^n⟮I, Σ i, M i; 𝓘(𝕜, A), A⟯}
     (h : ∀ i, sigmaRestrict i f = sigmaRestrict i g) : f = g :=
   ContMDiffMap.ext fun ⟨i, x⟩ ↦ by simpa using congr($(h i) x)

@@ -15,6 +15,8 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.CechSplitting
 import TauCeti.Logic.Function.Extend
 import TauCeti.Topology.PartitionOfUnity.CechSplitting
 
+set_option doc.verso true
+
 /-!
 # Smooth splittings of holomorphic Čech cocycles
 
@@ -24,14 +26,14 @@ cocycle, and its weighted-sum formula is available for estimates. On Hausdorff �
 finite-dimensional manifolds with a smooth underlying real atlas every open cover admits such
 a partition.
 
-This adapts the untwisted construction of
-`TauCeti.exists_contMDiffOn_eq_smul_sub_of_cocycle` to a complex-linear map on native holomorphic
-Čech cocycles. The pointwise cocycle and common-correction criteria are in
-`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Cech.Basic`.
+This adapts the untwisted construction of {name}`TauCeti.exists_contMDiffOn_eq_smul_sub_of_cocycle`
+to a complex-linear map on native holomorphic Čech cocycles. The pointwise cocycle and
+common-correction criteria are in
+{module}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Cech.Basic`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §14.
+* O. Forster, _Lectures on Riemann Surfaces_, §14.
 -/
 
 public noncomputable section

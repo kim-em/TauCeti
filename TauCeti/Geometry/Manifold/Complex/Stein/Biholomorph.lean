@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.Complex.Stein.Basic
 public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Biholomorphic invariance of Stein manifolds
@@ -18,8 +21,8 @@ preserved. Global holomorphic functions separating points transport by compositi
 with the inverse. The same composition transports global coordinates; the differential
 of the biholomorphism identifies the two model spaces when they differ.
 
-`Diffeomorph.isSteinManifold_iff` expresses the resulting invariance of Steinness.
-A biholomorphism is represented by a complex `C^n` diffeomorphism with `n ≠ 0`: this supplies
+{forward}`Diffeomorph.isSteinManifold_iff` expresses the resulting invariance of Steinness.
+A biholomorphism is represented by a complex $`C^n` diffeomorphism with $`n \ne 0`: this supplies
 the holomorphic maps in both directions needed here, including at smooth and analytic orders.
 Neither compactness nor finite-dimensionality of the model spaces is needed for the transport
 statements.

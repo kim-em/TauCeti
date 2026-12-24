@@ -9,37 +9,43 @@ public import TauCeti.Geometry.Manifold.ConnectedSum.Smooth
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of connected sums induced by maps of the summands
 
-The connected sum `TauCeti.ConnectedSum e₁ e₂` of `M` and `N` removes the centres of the balls
-`e₁ : E → M` and `e₂ : E → N` and glues `e₁ v` to `e₂ (inversion 0 1 v)` for `v ≠ 0`. Injective
-maps `φ : M → M'` and `ψ : N → N'` carrying the balls to balls `e₁' = φ ∘ e₁` and `e₂' = ψ ∘ e₂`
-carry glued points to glued points, so they induce a map of connected sums
-`TauCeti.ConnectedSum.map`, which is `φ` on the first punctured summand and `ψ` on the second.
+The connected sum $`\operatorname{ConnectedSum}(e_1, e_2)` of $`M` and $`N` removes the centres of
+the balls $`e_1 : E \to M` and $`e_2 : E \to N` and glues $`e_1 v` to
+$`e_2(\operatorname{inversion}(0, 1, v))` for $`v \ne 0`. Injective maps $`\varphi : M \to M'` and
+$`\psi : N \to N'` carrying the balls to balls $`e_1' = \varphi \circ e_1` and
+$`e_2' = \psi \circ e_2` carry glued points to glued points, so they induce a map of connected sums
+{forward}`TauCeti.ConnectedSum.map`, which is $`\varphi` on the first punctured summand and $`\psi`
+on the second.
 
 The image of this map consists of the points of the punctured summands of the target lying in the
-images of `φ` and `ψ` (`TauCeti.ConnectedSum.range_map`). When `φ` and `ψ` are open embeddings, so
-is the induced map (`TauCeti.ConnectedSum.isOpenEmbedding_map`), and when they are `C^n` local
+images of $`\varphi` and $`\psi` ({forward}`TauCeti.ConnectedSum.range_map`). When $`\varphi` and
+$`\psi` are open embeddings, so is the induced map
+({forward}`TauCeti.ConnectedSum.isOpenEmbedding_map`), and when they are $`C^n` local
 diffeomorphisms, so is the induced map, for the charts of the connected sums
-(`TauCeti.ConnectedSum.isLocalDiffeomorph_map`). The main use is with `φ` or `ψ` the inclusion of
-an open subset containing the ball: removing from a summand points outside its ball removes the
-same points from the connected sum.
+({forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_map`). The main use is with $`\varphi` or $`\psi`
+the inclusion of an open subset containing the ball: removing from a summand points outside its ball
+removes the same points from the connected sum.
 
 ## Main definitions
 
-* `TauCeti.ConnectedSum.map`: the map of connected sums induced by maps of the summands.
+* {forward}`TauCeti.ConnectedSum.map`: the map of connected sums induced by maps of the summands.
 
 ## Main results
 
-* `TauCeti.ConnectedSum.map_inl`, `TauCeti.ConnectedSum.map_inr`: the induced map on the punctured
-  summands.
-* `TauCeti.ConnectedSum.range_map`: its image.
-* `TauCeti.ConnectedSum.isOpenEmbedding_map`: maps induced by open embeddings are open
+* {forward}`TauCeti.ConnectedSum.map_inl`, {forward}`TauCeti.ConnectedSum.map_inr`: the induced map
+  on the punctured summands.
+* {forward}`TauCeti.ConnectedSum.range_map`: its image.
+* {forward}`TauCeti.ConnectedSum.isOpenEmbedding_map`: maps induced by open embeddings are open
   embeddings.
-* `TauCeti.ConnectedSum.isLocalDiffeomorph_map`: maps induced by `C^n` local diffeomorphisms are
-  `C^n` local diffeomorphisms.
+* {forward}`TauCeti.ConnectedSum.isLocalDiffeomorph_map`: maps induced by $`C^n` local
+  diffeomorphisms are $`C^n` local diffeomorphisms.
 -/
 
 public section
@@ -57,10 +63,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {e₁ : E → M} {e₁' : E → M'} {e₂ : E → N} {e₂' : E → N'} {φ : M → M'} {ψ : N → N'}
 
 variable (φ ψ) in
-/-- **The map of connected sums induced by maps of the summands.** Injective maps `φ : M → M'` and
-`ψ : N → N'` with `φ ∘ e₁ = e₁'` and `ψ ∘ e₂ = e₂'` induce the map from the connected sum along
-`e₁`, `e₂` to the connected sum along `e₁'`, `e₂'` which is `φ` on the first punctured summand and
-`ψ` on the second. -/
+/-- *The map of connected sums induced by maps of the summands.* Injective maps
+$`\varphi : M \to M'` and $`\psi : N \to N'` with $`\varphi \circ e_1 = e_1'` and
+$`\psi \circ e_2 = e_2'` induce the map from the connected sum along {lean}`e₁`, {lean}`e₂` to the
+connected sum along {lean}`e₁'`, {lean}`e₂'` which is {lean}`φ` on the first punctured summand and
+{lean}`ψ` on the second. -/
 def map (hφ : Injective φ) (hψ : Injective ψ) (h₁ : φ ∘ e₁ = e₁') (h₂ : ψ ∘ e₂ = e₂') :
     ConnectedSum e₁ e₂ → ConnectedSum e₁' e₂' :=
   lift (inl e₁' e₂' ∘ punctureMap φ hφ (congrFun h₁ 0))
@@ -153,7 +160,7 @@ theorem map_injective (he₁ : Injective e₁) (he₂ : Injective e₂) :
     · rw [← hvy, ← congrFun h₂ _, comp_apply]
   · exact hψ hpq
 
-/-- **The image of an induced map** consists of the points of the punctured summands lying in the
+/-- *The image of an induced map* consists of the points of the punctured summands lying in the
 images of the maps of the summands. -/
 theorem range_map :
     range (map φ ψ hφ hψ h₁ h₂) =
@@ -174,7 +181,7 @@ theorem range_map :
       exact ⟨inr e₁ e₂ ⟨y₀, hy₀'⟩, by
         rw [map_inr]; exact congrArg _ (Subtype.ext ((coe_punctureMap _ _ _).trans hy₀))⟩
 
-/-- **Maps induced by open embeddings are open embeddings**, for balls which are open
+/-- *Maps induced by open embeddings are open embeddings*, for balls which are open
 embeddings. -/
 theorem isOpenEmbedding_map (hφo : IsOpenEmbedding φ) (hψo : IsOpenEmbedding ψ)
     (he₁ : IsOpenEmbedding e₁) (he₂ : IsOpenEmbedding e₂) :
@@ -196,8 +203,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : �
 
 variable [IsManifold I n M] [IsManifold I n M'] [IsManifold I n N] [IsManifold I n N']
 
-/-- **Maps induced by `C^n` local diffeomorphisms are `C^n` local diffeomorphisms**, for the charts
-of the connected sums, when the balls are open embeddings and `C^n` local diffeomorphisms. -/
+/-- *Maps induced by $`C^n` local diffeomorphisms are $`C^n` local diffeomorphisms*, for the charts
+of the connected sums, when the balls are open embeddings and $`C^n` local diffeomorphisms. -/
 theorem isLocalDiffeomorph_map (dφ : IsLocalDiffeomorph I I n φ) (dψ : IsLocalDiffeomorph I I n ψ)
     (he₁ : IsOpenEmbedding e₁) (he₂ : IsOpenEmbedding e₂) (he₁' : IsOpenEmbedding e₁')
     (he₂' : IsOpenEmbedding e₂') (de₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I n e₁)

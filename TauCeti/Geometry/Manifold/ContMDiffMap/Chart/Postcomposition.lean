@@ -11,66 +11,75 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Banach
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CLMApply
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smoothness of postcomposition on the normed spaces of `C^k` maps
+# Smoothness of postcomposition on the normed spaces of $`C^k` maps
 
-Let `M` be a manifold with a finite chart atlas whose compact pieces have relative interiors
-covering `M`, so that the vector-valued `C^k` maps on `M` form a normed space for the finite-atlas
-`C^k` norm (`ContMDiffMap.finiteAtlasNormedAddCommGroup`). For a map `g : F → G` between real
-normed spaces, postcomposition `u ↦ g ∘ u` sends `C^k` maps with values in `F` to `C^k` maps with
-values in `G`; it is written `(ContMDiffMap.ofContDiff g hg).comp`, for `hg : ContDiff ℝ n g`.
-This is the *omega lemma*: postcomposition is as smooth as `g` allows, with a loss of `k`
-derivatives. The target `G` is assumed complete, so the `C^k` maps with values in `G` form a
-Banach space (`ContMDiffMap.completeSpace_finiteAtlas`); the source `F` need not be complete, and
-then the `C^k` maps with values in `F` need not form one.
+Let $`M` be a manifold with a finite chart atlas whose compact pieces have relative interiors
+covering $`M`, so that the vector-valued $`C^k` maps on $`M` form a normed space for the
+finite-atlas $`C^k` norm ({name}`ContMDiffMap.finiteAtlasNormedAddCommGroup`). For a map
+$`g : F \to G` between real normed spaces, postcomposition $`u \mapsto g \circ u` sends $`C^k` maps
+with values in $`F` to $`C^k` maps with values in $`G`; it is written {name}`ContMDiffMap.comp`
+applied to {name}`ContMDiffMap.ofContDiff` with arguments $`g` and $`hg`, for
+$`hg : \operatorname{ContDiff}(\mathbb{R}, n, g)`. This is the _omega lemma_: postcomposition is as
+smooth as $`g` allows, with a loss of $`k` derivatives. The target $`G` is assumed complete, so the
+$`C^k` maps with values in $`G` form a Banach space
+({name}`ContMDiffMap.completeSpace_finiteAtlas`); the source $`F` need not be complete, and then the
+$`C^k` maps with values in $`F` need not form one.
 
-* **Pointwise application.** A `C^k` family `A x : F →L[ℝ] G` acts on `C^k` maps by
-  `f ↦ (x ↦ A x (f x))`, with the Leibniz bound `‖A f‖ ≤ 2 ^ k ‖A‖ ‖f‖` for the finite-atlas norms
-  (`ContMDiffMap.finiteAtlasSeminorm_clmApplyLinearMap_le`). So pointwise application is a
-  continuous bilinear map (`ContMDiffMap.clmApplyL`) of norm at most `2 ^ k`
-  (`ContMDiffMap.opNorm_clmApplyL_le`).
-* **The derivative.** If `g` is `C^(k + 1)`, postcomposition is differentiable, and its derivative
-  at `u` is pointwise application of the `C^k` family `x ↦ Dg (u x)`:
-  `D (g ∘ ·)_u v = (x ↦ Dg (u x) (v x))` (`ContMDiffMap.hasFDerivAt_compLeft`).
-* **Smoothness.** If `g` is `C^(k + m)`, postcomposition is `C^m`
-  (`ContMDiffMap.contDiff_compLeft`), and if `g` is smooth, so is postcomposition
-  (`ContMDiffMap.contDiff_infty_compLeft`).
+* *Pointwise application.* A $`C^k` family $`A(x)`, a continuous $`\mathbb{R}`-linear map from $`F`
+  to $`G`, acts on $`C^k` maps by $`f \mapsto (x \mapsto A(x)(f(x)))`, with the Leibniz bound
+  $`\|A f\| \le 2^k \|A\| \|f\|` for the finite-atlas norms
+  ({forward}`ContMDiffMap.finiteAtlasSeminorm_clmApplyLinearMap_le`). So pointwise application is a
+  continuous bilinear map ({forward}`ContMDiffMap.clmApplyL`) of norm at most $`2^k`
+  ({forward}`ContMDiffMap.opNorm_clmApplyL_le`).
+* *The derivative.* If $`g` is $`C^{k + 1}`, postcomposition is differentiable, and its derivative
+  at $`u` is pointwise application of the $`C^k` family $`x \mapsto Dg(u(x))`:
+  $`D(g \circ \cdot)_u\, v = (x \mapsto Dg(u(x))(v(x)))`
+  ({forward}`ContMDiffMap.hasFDerivAt_compLeft`).
+* *Smoothness.* If $`g` is $`C^{k + m}`, postcomposition is $`C^m`
+  ({forward}`ContMDiffMap.contDiff_compLeft`), and if $`g` is smooth, so is postcomposition
+  ({forward}`ContMDiffMap.contDiff_infty_compLeft`).
 
-The derivative is computed from Hadamard's factorization `g q - g p = Φ (p, q) (q - p)`, where the
-averaged derivative `Φ (p, q) = hadamardFactor g p q` is `C^k` jointly in `(p, q)` and equals
-`Dg p` on the diagonal. So the remainder `g ∘ (u + v) - g ∘ u - Dg (u) v` is pointwise application
-of `Φ (u, u + v) - Φ (u, u)` to `v`, and its norm is at most `2 ^ k ‖Φ (u, u + v) - Φ (u, u)‖ ‖v‖`.
-Postcomposition by the fixed map `Φ` is continuous for the weak Whitney topology
-(`ContMDiffMap.continuous_postcomp_manifoldWeakWhitney`), which is the topology of the finite-atlas
-norm, so the first factor tends to `0` with `v`. No uniform estimate on the derivatives of `g` is
-needed: the source pieces are compact. The smoothness follows by induction on `m`, since the
-derivative is the composite of postcomposition by `Dg` with the continuous linear map
-`ContMDiffMap.clmApplyL`.
+The derivative is computed from Hadamard's factorization $`g q - g p = \Phi (p, q) (q - p)`, where
+the averaged derivative $`\Phi(p, q) = \operatorname{hadamardFactor}(g, p, q)` is $`C^k` jointly in
+$`(p, q)` and equals $`Dg(p)` on the diagonal. So the remainder
+$`g \circ (u + v) - g \circ u - Dg(u)\, v` is pointwise application of
+$`\Phi (u, u + v) - \Phi (u, u)` to $`v`, and its norm is at most
+$`2^k \|\Phi (u, u + v) - \Phi (u, u)\| \|v\|`. Postcomposition by the fixed map $`\Phi` is
+continuous for the weak Whitney topology
+({name}`ContMDiffMap.continuous_postcomp_manifoldWeakWhitney`), which is the topology of the
+finite-atlas norm, so the first factor tends to $`0` with $`v`. No uniform estimate on the
+derivatives of $`g` is needed: the source pieces are compact. The smoothness follows by induction on
+$`m`, since the derivative is the composite of postcomposition by $`Dg` with the continuous linear
+map {forward}`ContMDiffMap.clmApplyL`.
 
-The smoothness theorems take `F` and `G` in one universe: the induction replaces `G` by
-`F →L[ℝ] G`.
+The smoothness theorems take $`F` and $`G` in one universe: the induction replaces $`G` by
+the space of continuous $`\mathbb{R}`-linear maps from $`F` to $`G`.
 
 ## Main definitions
 
-* `ContMDiffMap.clmApplyL`: pointwise application of a `C^k` family of continuous linear maps, as
-  a continuous bilinear map for the finite-atlas norms.
+* {forward}`ContMDiffMap.clmApplyL`: pointwise application of a $`C^k` family of continuous linear
+  maps, as a continuous bilinear map for the finite-atlas norms.
 
 ## Main results
 
-* `ContMDiffMap.finiteAtlasSeminorm_clmApplyLinearMap_le`: the Leibniz bound for the finite-atlas
-  seminorm.
-* `ContMDiffMap.opNorm_clmApplyL_le`: the norm of pointwise application is at most `2 ^ k`.
-* `ContMDiffMap.hasFDerivAt_compLeft`, `ContMDiffMap.fderiv_compLeft`: the derivative of
-  postcomposition.
-* `ContMDiffMap.contDiff_compLeft`, `ContMDiffMap.contDiff_infty_compLeft`: postcomposition with
-  a `C^(k + m)` map is `C^m`, and with a smooth map is smooth.
+* {forward}`ContMDiffMap.finiteAtlasSeminorm_clmApplyLinearMap_le`: the Leibniz bound for the
+  finite-atlas seminorm.
+* {forward}`ContMDiffMap.opNorm_clmApplyL_le`: the norm of pointwise application is at most $`2^k`.
+* {forward}`ContMDiffMap.hasFDerivAt_compLeft`, {forward}`ContMDiffMap.fderiv_compLeft`: the
+  derivative of postcomposition.
+* {forward}`ContMDiffMap.contDiff_compLeft`, {forward}`ContMDiffMap.contDiff_infty_compLeft`:
+  postcomposition with a $`C^{k + m}` map is $`C^m`, and with a smooth map is smooth.
 
 ## References
 
-* R. Abraham and J. Robbin, *Transversal mappings and flows*, W. A. Benjamin, 1967, Chapter II
+* R. Abraham and J. Robbin, _Transversal mappings and flows_, W. A. Benjamin, 1967, Chapter II
   (the omega lemma).
-* R. Abraham, J. E. Marsden and T. Ratiu, *Manifolds, Tensor Analysis, and Applications*,
+* R. Abraham, J. E. Marsden and T. Ratiu, _Manifolds, Tensor Analysis, and Applications_,
   2nd ed., Applied Mathematical Sciences 75, Springer, 1988, §2.4 (the omega lemma).
 -/
 
@@ -94,8 +103,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F G : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- The **Leibniz bound** for the finite-atlas seminorm: pointwise application of a `C^n` family
-of continuous linear maps to a `C^n` map has finite-atlas `C^k` seminorm at most `2 ^ k` times the
+/-- The *Leibniz bound* for the finite-atlas seminorm: pointwise application of a $`C^n` family
+of continuous linear maps to a $`C^n` map has finite-atlas $`C^k` seminorm at most $`2^k` times the
 product of their seminorms. -/
 theorem finiteAtlasSeminorm_clmApplyLinearMap_le {n : WithTop ℕ∞} [IsManifold I n M]
     (A : C^n⟮I, M; 𝓘(𝕜, F →L[𝕜] G), F →L[𝕜] G⟯) (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) (k : ℕ)
@@ -118,9 +127,9 @@ variable (k : ℕ) [IsManifold I k M]
     (⟨extChartAt I (c i) y, (extChartAt I (c i)).map_source hy⟩ :
       (extChartAt I (c i)).target) ∈ interior (K i : Set (extChartAt I (c i)).target))
 
-/-- Pointwise application `(A, f) ↦ (x ↦ A x (f x))` of a `C^k` family of continuous linear maps
-to a `C^k` map, as a continuous bilinear map for the finite-atlas `C^k` norms. Its norm is at
-most `2 ^ k` (`ContMDiffMap.opNorm_clmApplyL_le`). -/
+/-- Pointwise application $`(A, f) \mapsto (x \mapsto A(x)(f(x)))` of a $`C^k` family of continuous
+linear maps to a $`C^k` map, as a continuous bilinear map for the finite-atlas $`C^k` norms. Its
+norm is at most $`2^k` ({forward}`ContMDiffMap.opNorm_clmApplyL_le`). -/
 noncomputable def clmApplyL :
     letI := finiteAtlasNormedAddCommGroup (F := F →L[𝕜] G) k hK
     letI := finiteAtlasNormedSpace (F := F →L[𝕜] G) k hK
@@ -150,7 +159,7 @@ theorem clmApplyL_apply (A : C^k⟮I, M; 𝓘(𝕜, F →L[𝕜] G), F →L[𝕜
     clmApplyL k hK A f = clmApplyLinearMap A f :=
   (rfl)
 
-/-- The pointwise application operator has norm at most `2 ^ k`, by the Leibniz bound. -/
+/-- The pointwise application operator has norm at most $`2^k`, by the Leibniz bound. -/
 theorem opNorm_clmApplyL_le :
     letI := finiteAtlasNormedAddCommGroup (F := F →L[𝕜] G) k hK
     letI := finiteAtlasNormedSpace (F := F →L[𝕜] G) k hK
@@ -182,10 +191,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactS
       (extChartAt I (c i)).target) ∈ interior (K i : Set (extChartAt I (c i)).target))
 
 include hK in
-/-- **The derivative of postcomposition.** Give the `C^k` maps on `M` the norm of a finite atlas
-whose compact pieces have relative interiors covering `M`. If `g : F → G` is `C^(k + 1)`, then
-postcomposition `u ↦ g ∘ u` is differentiable at every `u`, with derivative the pointwise
-application `v ↦ (x ↦ Dg (u x) (v x))` of the `C^k` family `Dg ∘ u`. -/
+/-- *The derivative of postcomposition.* Give the $`C^k` maps on {lean}`M` the norm of a finite
+atlas whose compact pieces have relative interiors covering {lean}`M`. If $`g : F \to G` is
+$`C^{k + 1}`, then postcomposition $`u \mapsto g \circ u` is differentiable at every {lean}`u`, with
+derivative the pointwise application $`v \mapsto (x \mapsto Dg(u(x))(v(x)))` of the $`C^k` family
+$`Dg \circ u`. -/
 theorem hasFDerivAt_compLeft {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] (g : F → G)
     (hg : ContDiff ℝ (k + 1) g) (u : C^k⟮I, M; 𝓘(ℝ, F), F⟯) :
@@ -238,8 +248,8 @@ theorem hasFDerivAt_compLeft {F G : Type*} [NormedAddCommGroup F] [NormedSpace �
     _ = ε * ‖v‖ := by field_simp
 
 include hK in
-/-- The derivative of postcomposition with a `C^(k + 1)` map `g` at `u` is the pointwise
-application of `Dg ∘ u`. -/
+/-- The derivative of postcomposition with a $`C^{k + 1}` map {lean}`g` at {lean}`u` is the
+pointwise application of $`Dg \circ u`. -/
 theorem fderiv_compLeft {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] (g : F → G)
     (hg : ContDiff ℝ (k + 1) g) (u : C^k⟮I, M; 𝓘(ℝ, F), F⟯) :
@@ -252,10 +262,10 @@ theorem fderiv_compLeft {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (hasFDerivAt_compLeft k hK g hg u).fderiv
 
 include hK in
-/-- **The omega lemma.** Give the `C^k` maps on `M` the norm of a finite atlas whose compact pieces
-have relative interiors covering `M`. If `g : F → G` is `C^(k + m)`, then postcomposition
-`u ↦ g ∘ u` is a `C^m` map between the normed spaces of `C^k` maps. Only `G` is assumed
-complete: the target is a Banach space, the source need not be one. -/
+/-- *The omega lemma.* Give the $`C^k` maps on {lean}`M` the norm of a finite atlas whose compact
+pieces have relative interiors covering {lean}`M`. If $`g : F \to G` is $`C^{k + m}`, then
+postcomposition $`u \mapsto g \circ u` is a $`C^m` map between the normed spaces of $`C^k` maps.
+Only {lean}`G` is assumed complete: the target is a Banach space, the source need not be one. -/
 theorem contDiff_compLeft {F G : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] (m : ℕ) (g : F → G)
     (hg : ContDiff ℝ (k + m) g) :
@@ -289,9 +299,9 @@ theorem contDiff_compLeft {F G : Type u} [NormedAddCommGroup F] [NormedSpace ℝ
     exact hasFDerivAt_compLeft k hK g hg₁ u
 
 include hK in
-/-- **The omega lemma for smooth maps.** If `g : F → G` is smooth, then postcomposition
-`u ↦ g ∘ u` is a smooth map between the normed spaces of `C^k` maps, for the finite-atlas `C^k`
-norms. Only `G` is assumed complete. -/
+/-- *The omega lemma for smooth maps.* If $`g : F \to G` is smooth, then postcomposition
+$`u \mapsto g \circ u` is a smooth map between the normed spaces of $`C^k` maps, for the
+finite-atlas $`C^k` norms. Only {lean}`G` is assumed complete. -/
 theorem contDiff_infty_compLeft {F G : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] (g : F → G)
     (hg : ContDiff ℝ ∞ g) :

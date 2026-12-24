@@ -9,25 +9,29 @@ public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrability of products of `C^n` functions
+# Integrability of products of $`C^n` functions
 
-The product of two `C^n` functions on a manifold with values in a normed ring, one of which has
+The product of two $`C^n` functions on a manifold with values in a normed ring, one of which has
 compact support, is integrable with respect to every measure that is finite on compact sets. The
 same holds after applying to either factor an operator that does not enlarge supports, such as a
-differential operator, and for the pointwise inner product of two `C^n` functions with values in
-`ℝ` or `ℂ`.
+differential operator, and for the pointwise inner product of two $`C^n` functions with values in
+$`\mathbb{R}` or $`\mathbb{C}`.
 
 ## Main results
 
-* `ContMDiffMap.integrable_mul_of_hasCompactSupport`: the product of two `C^n` functions, one of
-  which has compact support, is integrable.
-* `ContMDiffMap.integrable_apply_mul_of_tsupport_subset`,
-  `ContMDiffMap.integrable_mul_apply_of_tsupport_subset`: the same after applying an operator that
-  does not enlarge supports to the first or second factor.
-* `ContMDiffMap.integrable_inner`: the pointwise inner product `x ↦ ⟪f x, g x⟫` of two `C^n`
-  functions with values in `ℝ` or `ℂ`, one of which has compact support, is integrable.
+* {forward}`ContMDiffMap.integrable_mul_of_hasCompactSupport`: the product of two $`C^n` functions,
+  one of which has compact support, is integrable.
+* {forward}`ContMDiffMap.integrable_apply_mul_of_tsupport_subset`,
+  {forward}`ContMDiffMap.integrable_mul_apply_of_tsupport_subset`: the same after applying an
+  operator that does not enlarge supports to the first or second factor.
+* {forward}`ContMDiffMap.integrable_inner`: the pointwise inner product
+  $`x \mapsto \langle f(x), g(x) \rangle` of two $`C^n` functions with values in $`\mathbb{R}` or
+  $`\mathbb{C}`, one of which has compact support, is integrable.
 -/
 
 public section
@@ -43,7 +47,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ] {n : ℕ∞ω}
   {A : Type*} [NormedRing A] [NormedSpace 𝕜 A]
 
-/-- The product of two `C^n` functions, one of which has compact support, is integrable. -/
+/-- The product of two $`C^n` functions, one of which has compact support, is integrable. -/
 theorem integrable_mul_of_hasCompactSupport {f g : C^n⟮I, M; 𝓘(𝕜, A), A⟯}
     (hfg : HasCompactSupport f ∨ HasCompactSupport g) : Integrable (fun x ↦ f x * g x) μ :=
   (f.contMDiff.continuous.mul g.contMDiff.continuous).integrable_of_hasCompactSupport
@@ -51,24 +55,25 @@ theorem integrable_mul_of_hasCompactSupport {f g : C^n⟮I, M; 𝓘(𝕜, A), A�
 
 variable {D : C^n⟮I, M; 𝓘(𝕜, A), A⟯ → C^n⟮I, M; 𝓘(𝕜, A), A⟯}
 
-/-- If `D` does not enlarge supports, then `(D f) g` is integrable whenever `f` or `g` has compact
-support. -/
+/-- If {lean}`D` does not enlarge supports, then {lean}`fun x ↦ D f x * g x` is integrable whenever
+{lean}`f` or {lean}`g` has compact support. -/
 theorem integrable_apply_mul_of_tsupport_subset (hD : ∀ f, tsupport (D f) ⊆ tsupport f)
     {f g : C^n⟮I, M; 𝓘(𝕜, A), A⟯} (hfg : HasCompactSupport f ∨ HasCompactSupport g) :
     Integrable (fun x ↦ D f x * g x) μ :=
   integrable_mul_of_hasCompactSupport
     (hfg.imp (·.mono' ((subset_tsupport _).trans (hD f))) _root_.id)
 
-/-- If `D` does not enlarge supports, then `f (D g)` is integrable whenever `f` or `g` has compact
-support. -/
+/-- If {lean}`D` does not enlarge supports, then {lean}`fun x ↦ f x * D g x` is integrable whenever
+{lean}`f` or {lean}`g` has compact support. -/
 theorem integrable_mul_apply_of_tsupport_subset (hD : ∀ f, tsupport (D f) ⊆ tsupport f)
     {f g : C^n⟮I, M; 𝓘(𝕜, A), A⟯} (hfg : HasCompactSupport f ∨ HasCompactSupport g) :
     Integrable (fun x ↦ f x * D g x) μ :=
   integrable_mul_of_hasCompactSupport
     (hfg.imp _root_.id (·.mono' ((subset_tsupport _).trans (hD g))))
 
-/-- The pointwise pairing `x ↦ ⟪f x, g x⟫` of two `C^n` functions on a manifold with values in
-`ℝ` or `ℂ`, one of which has compact support, is integrable. -/
+/-- The pointwise pairing $`x \mapsto \langle f(x), g(x) \rangle` of two $`C^n` functions on a
+manifold with values in $`\mathbb{R}` or $`\mathbb{C}`, one of which has compact support, is
+integrable. -/
 theorem integrable_inner {𝕜' : Type*} [RCLike 𝕜'] [NormedSpace 𝕜 𝕜']
     {f g : C^n⟮I, M; 𝓘(𝕜, 𝕜'), 𝕜'⟯} (hfg : HasCompactSupport f ∨ HasCompactSupport g) :
     Integrable (fun x ↦ ⟪f x, g x⟫_𝕜') μ := by

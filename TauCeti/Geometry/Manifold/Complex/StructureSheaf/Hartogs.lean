@@ -10,37 +10,45 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.SmoothComparison
 import TauCeti.Geometry.Manifold.Complex.Hartogs
 import TauCeti.Geometry.Manifold.ModelWithCorners.Perfect
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hartogs' extension theorem for the holomorphic structure sheaf
 
-On a boundaryless complex manifold `X` of complex dimension at least two, restricting sections of
-`TauCeti.holomorphicStructureSheaf I X` via `TauCeti.holomorphicStructureSheaf.restrictAlgHom` along
-an inclusion `V ≤ U` of open sets whose set difference `(U : Set X) \ (V : Set X)` is discrete is an
-isomorphism of `ℂ`-algebras. In particular, removing a finite set or a single point from an open
-set — or removing a point globally from `X` — does not change its `ℂ`-algebra of holomorphic
-sections, with no Hausdorffness or second-countability assumption on `X`.
+On a boundaryless complex manifold $`X` of complex dimension at least two, restricting sections of
+{name}`TauCeti.holomorphicStructureSheaf` applied to $`I` and $`X` via
+{name}`TauCeti.holomorphicStructureSheaf.restrictAlgHom` along an inclusion $`V \le U` of open sets
+whose set difference {forward_lean}`(U : Set X) \ (V : Set X)` is discrete is an isomorphism of
+$`\mathbb{C}`-algebras. In particular, removing a finite set or a single point from an open set — or
+removing a point globally from $`X` — does not change its $`\mathbb{C}`-algebra of holomorphic
+sections, with no Hausdorffness or second-countability assumption on $`X`.
 
-Composing with `TauCeti.holomorphicStructureSheaf.smoothSectionsEquiv` yields the corresponding ring
-isomorphism for Mathlib's complex-smooth structure sheaf `smoothSheafCommRing I 𝓘(ℂ) X ℂ`.
+Composing with {name}`TauCeti.holomorphicStructureSheaf.smoothSectionsEquiv` yields the
+corresponding ring isomorphism for Mathlib's complex-smooth structure sheaf
+{name}`smoothSheafCommRing` applied to $`I`, $`\mathcal{I}(\mathbb{C})`, $`X` and $`\mathbb{C}`.
 
 ## Main declarations
 
-* `TauCeti.holomorphicStructureSheaf.restrictAlgHom_bijective_of_isDiscrete`: restriction along
-  `V ≤ U` is bijective when `2 ≤ Module.finrank ℂ E` and `(U : Set X) \ (V : Set X)` is discrete.
-* `TauCeti.holomorphicStructureSheaf.restrictAlgEquivOfIsDiscrete`,
-  `TauCeti.holomorphicStructureSheaf.restrictAlgEquivOfFinite`,
-  `TauCeti.holomorphicStructureSheaf.restrictSdiffSingletonAlgEquiv`,
-  `TauCeti.holomorphicStructureSheaf.restrictComplSingletonAlgEquiv`: the resulting `ℂ`-algebra
-  equivalences of holomorphic sections across closed discrete, finite, and singleton subsets.
-* `TauCeti.holomorphicStructureSheaf.smoothRestrictRingEquivOfIsDiscrete`: the induced ring
-  equivalence on sections of `smoothSheafCommRing I 𝓘(ℂ) X ℂ`.
+* {forward}`TauCeti.holomorphicStructureSheaf.restrictAlgHom_bijective_of_isDiscrete`: restriction
+  along $`V \le U` is bijective when $`2 \le \operatorname{finrank}_{\mathbb{C}}(E)` and
+  {forward_lean}`(U : Set X) \ (V : Set X)` is discrete.
+* {forward}`TauCeti.holomorphicStructureSheaf.restrictAlgEquivOfIsDiscrete`,
+  {forward}`TauCeti.holomorphicStructureSheaf.restrictAlgEquivOfFinite`,
+  {forward}`TauCeti.holomorphicStructureSheaf.restrictSdiffSingletonAlgEquiv`,
+  {forward}`TauCeti.holomorphicStructureSheaf.restrictComplSingletonAlgEquiv`: the resulting
+  $`\mathbb{C}`-algebra equivalences of holomorphic sections across closed discrete, finite, and
+  singleton subsets.
+* {forward}`TauCeti.holomorphicStructureSheaf.smoothRestrictRingEquivOfIsDiscrete`: the induced ring
+  equivalence on sections of {name}`smoothSheafCommRing` applied to $`I`,
+  $`\mathcal{I}(\mathbb{C})`, $`X` and $`\mathbb{C}`.
 
 ## References
 
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter I, §B,
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter I, §B,
   Theorem 5.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II, §4.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II, §4.
 -/
 
 public noncomputable section
@@ -57,9 +65,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {X : Type} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I 1 X]
 
 variable (I) in
-/-- **Hartogs' theorem for sections of the holomorphic structure sheaf.** When
-`2 ≤ Module.finrank ℂ E` and `V ≤ U` are open subsets of `X` such that `(U : Set X) \ (V : Set X)`
-is discrete, restricting holomorphic sections from `U` to `V` is bijective. -/
+/-- *Hartogs' theorem for sections of the holomorphic structure sheaf.* When
+{lean}`2 ≤ Module.finrank ℂ E` and $`V \le U` are open subsets of {lean}`X` such that
+{lean}`(U : Set X) \ (V : Set X)` is discrete, restricting holomorphic sections from {lean}`U` to
+{lean}`V` is bijective. -/
 theorem restrictAlgHom_bijective_of_isDiscrete (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X}
     (h : V ≤ U) (hUV : IsDiscrete ((U : Set X) \ (V : Set X))) :
     Function.Bijective (restrictAlgHom I h) := by
@@ -111,16 +120,18 @@ theorem restrictAlgHom_bijective_of_isDiscrete (hE : 2 ≤ Module.finrank ℂ E)
     exact extend_apply t y
 
 variable (I) in
-/-- **Hartogs' algebra isomorphism of holomorphic sections across a discrete complement.** When
-`2 ≤ Module.finrank ℂ E`, `V ≤ U`, and `(U : Set X) \ (V : Set X)` is discrete, restriction gives a
-`ℂ`-algebra isomorphism `𝒪(U) ≃ₐ[ℂ] 𝒪(V)`. -/
+/-- *Hartogs' algebra isomorphism of holomorphic sections across a discrete complement.* When
+{lean}`2 ≤ Module.finrank ℂ E`, $`V \le U`, and {lean}`(U : Set X) \ (V : Set X)` is discrete,
+restriction gives a $`\mathbb{C}`-algebra isomorphism
+$`\mathcal{O}(U) \simeq_{\mathbb{C}\text{-alg}} \mathcal{O}(V)`. -/
 def restrictAlgEquivOfIsDiscrete (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X} (h : V ≤ U)
     (hUV : IsDiscrete ((U : Set X) \ (V : Set X))) :
     (holomorphicStructureSheaf I X).obj.obj (op U) ≃ₐ[ℂ]
       (holomorphicStructureSheaf I X).obj.obj (op V) :=
   AlgEquiv.ofBijective (restrictAlgHom I h) (restrictAlgHom_bijective_of_isDiscrete I hE h hUV)
 
-/-- The forward direction of `restrictAlgEquivOfIsDiscrete` evaluates a section on `V`. -/
+/-- The forward direction of {name}`restrictAlgEquivOfIsDiscrete` evaluates a section on {lean}`V`.
+-/
 @[simp]
 theorem restrictAlgEquivOfIsDiscrete_apply (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X}
     (h : V ≤ U) (hUV : IsDiscrete ((U : Set X) \ (V : Set X)))
@@ -128,7 +139,8 @@ theorem restrictAlgEquivOfIsDiscrete_apply (hE : 2 ≤ Module.finrank ℂ E) {U 
     (no_index (restrictAlgEquivOfIsDiscrete I hE h hUV s)) x = s (Opens.inclusion h x) := by
   rw [restrictAlgEquivOfIsDiscrete, AlgEquiv.ofBijective_apply, restrictAlgHom_apply]
 
-/-- The Hartogs extension `(restrictAlgEquivOfIsDiscrete I hE h hUV).symm t` agrees with `t` on `V`.
+/-- The Hartogs extension {lean}`(restrictAlgEquivOfIsDiscrete I hE h hUV).symm t` agrees with
+{lean}`t` on {lean}`V`.
 -/
 @[simp]
 theorem restrictAlgEquivOfIsDiscrete_symm_apply_inclusion (hE : 2 ≤ Module.finrank ℂ E)
@@ -140,7 +152,8 @@ theorem restrictAlgEquivOfIsDiscrete_symm_apply_inclusion (hE : 2 ≤ Module.fin
   rwa [restrictAlgEquivOfIsDiscrete_apply] at hx
 
 variable (I) in
-/-- Forgetting the inverse of `restrictAlgEquivOfIsDiscrete` recovers `restrictAlgHom`. -/
+/-- Forgetting the inverse of {name}`restrictAlgEquivOfIsDiscrete` recovers {name}`restrictAlgHom`.
+-/
 @[simp]
 theorem restrictAlgEquivOfIsDiscrete_toAlgHom (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X}
     (h : V ≤ U) (hUV : IsDiscrete ((U : Set X) \ (V : Set X))) :
@@ -149,9 +162,10 @@ theorem restrictAlgEquivOfIsDiscrete_toAlgHom (hE : 2 ≤ Module.finrank ℂ E) 
   rw [restrictAlgEquivOfIsDiscrete, AlgEquiv.toAlgHom_ofBijective]
 
 variable (I) in
-/-- **Hartogs' algebra isomorphism of holomorphic sections across a finite complement.** When
-`2 ≤ Module.finrank ℂ E`, `V ≤ U`, and `(U : Set X) \ (V : Set X)` is finite, restriction gives a
-`ℂ`-algebra isomorphism `𝒪(U) ≃ₐ[ℂ] 𝒪(V)`. -/
+/-- *Hartogs' algebra isomorphism of holomorphic sections across a finite complement.* When
+{lean}`2 ≤ Module.finrank ℂ E`, $`V \le U`, and {lean}`(U : Set X) \ (V : Set X)` is finite,
+restriction gives a $`\mathbb{C}`-algebra isomorphism
+$`\mathcal{O}(U) \simeq_{\mathbb{C}\text{-alg}} \mathcal{O}(V)`. -/
 def restrictAlgEquivOfFinite (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X} (h : V ≤ U)
     (hUV : ((U : Set X) \ (V : Set X)).Finite) :
     (holomorphicStructureSheaf I X).obj.obj (op U) ≃ₐ[ℂ]
@@ -159,7 +173,7 @@ def restrictAlgEquivOfFinite (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X} (
   have := I.t1Space X
   exact restrictAlgEquivOfIsDiscrete I hE h hUV.isDiscrete
 
-/-- The forward direction of `restrictAlgEquivOfFinite` evaluates a section on `V`. -/
+/-- The forward direction of {name}`restrictAlgEquivOfFinite` evaluates a section on {lean}`V`. -/
 @[simp]
 theorem restrictAlgEquivOfFinite_apply (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X} (h : V ≤ U)
     (hUV : ((U : Set X) \ (V : Set X)).Finite)
@@ -167,7 +181,8 @@ theorem restrictAlgEquivOfFinite_apply (hE : 2 ≤ Module.finrank ℂ E) {U V : 
     (no_index (restrictAlgEquivOfFinite I hE h hUV s)) x = s (Opens.inclusion h x) := by
   rw [restrictAlgEquivOfFinite, restrictAlgEquivOfIsDiscrete_apply]
 
-/-- The Hartogs extension `(restrictAlgEquivOfFinite I hE h hUV).symm t` agrees with `t` on `V`. -/
+/-- The Hartogs extension {lean}`(restrictAlgEquivOfFinite I hE h hUV).symm t` agrees with {lean}`t`
+on {lean}`V`. -/
 @[simp]
 theorem restrictAlgEquivOfFinite_symm_apply_inclusion (hE : 2 ≤ Module.finrank ℂ E)
     {U V : Opens X} (h : V ≤ U) (hUV : ((U : Set X) \ (V : Set X)).Finite)
@@ -176,7 +191,7 @@ theorem restrictAlgEquivOfFinite_symm_apply_inclusion (hE : 2 ≤ Module.finrank
   rw [restrictAlgEquivOfFinite, restrictAlgEquivOfIsDiscrete_symm_apply_inclusion]
 
 variable (I) in
-/-- Forgetting the inverse of `restrictAlgEquivOfFinite` recovers `restrictAlgHom`. -/
+/-- Forgetting the inverse of {name}`restrictAlgEquivOfFinite` recovers {name}`restrictAlgHom`. -/
 @[simp]
 theorem restrictAlgEquivOfFinite_toAlgHom (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X}
     (h : V ≤ U) (hUV : ((U : Set X) \ (V : Set X)).Finite) :
@@ -185,9 +200,10 @@ theorem restrictAlgEquivOfFinite_toAlgHom (hE : 2 ≤ Module.finrank ℂ E) {U V
   rw [restrictAlgEquivOfFinite, restrictAlgEquivOfIsDiscrete_toAlgHom]
 
 variable (I) in
-/-- **Hartogs' algebra isomorphism of holomorphic sections across a point.** When
-`2 ≤ Module.finrank ℂ E`, restriction gives a `ℂ`-algebra isomorphism `𝒪(U) ≃ₐ[ℂ] 𝒪(U \ {p})` for
-every open set `U` and point `p : X`. -/
+/-- *Hartogs' algebra isomorphism of holomorphic sections across a point.* When
+{lean}`2 ≤ Module.finrank ℂ E`, restriction gives a $`\mathbb{C}`-algebra isomorphism
+$`\mathcal{O}(U) \simeq_{\mathbb{C}\text{-alg}} \mathcal{O}(U \setminus \{p\})` for every open set
+{lean}`U` and point $`p : X`. -/
 def restrictSdiffSingletonAlgEquiv (hE : 2 ≤ Module.finrank ℂ E) (U : Opens X) (p : X) :
     (holomorphicStructureSheaf I X).obj.obj (op U) ≃ₐ[ℂ]
       (holomorphicStructureSheaf I X).obj.obj
@@ -198,7 +214,8 @@ def restrictSdiffSingletonAlgEquiv (hE : 2 ≤ Module.finrank ℂ E) (U : Opens 
       by_contra hyp
       exact hx.2 ⟨hx.1, hyp⟩)
 
-/-- The forward direction of `restrictSdiffSingletonAlgEquiv` evaluates a section on `U \ {p}`. -/
+/-- The forward direction of {name}`restrictSdiffSingletonAlgEquiv` evaluates a section on
+{lean}`(U : Set X) \ {p}`. -/
 @[simp]
 theorem restrictSdiffSingletonAlgEquiv_apply (hE : 2 ≤ Module.finrank ℂ E) (U : Opens X) (p : X)
     (s : (holomorphicStructureSheaf I X).obj.obj (op U))
@@ -207,8 +224,8 @@ theorem restrictSdiffSingletonAlgEquiv_apply (hE : 2 ≤ Module.finrank ℂ E) (
     (no_index (restrictSdiffSingletonAlgEquiv I hE U p s)) x = s ⟨x.val, x.property.1⟩ := by
   rw [restrictSdiffSingletonAlgEquiv, restrictAlgEquivOfFinite_apply]
 
-/-- The Hartogs extension `(restrictSdiffSingletonAlgEquiv I hE U p).symm t` agrees with `t` away
-from `p`. -/
+/-- The Hartogs extension {lean}`(restrictSdiffSingletonAlgEquiv I hE U p).symm t` agrees with
+{lean}`t` away from {lean}`p`. -/
 @[simp]
 theorem restrictSdiffSingletonAlgEquiv_symm_apply_inclusion (hE : 2 ≤ Module.finrank ℂ E)
     (U : Opens X) (p : X)
@@ -222,7 +239,8 @@ theorem restrictSdiffSingletonAlgEquiv_symm_apply_inclusion (hE : 2 ≤ Module.f
   rw [restrictSdiffSingletonAlgEquiv, restrictAlgEquivOfFinite_symm_apply_inclusion]
 
 variable (I) in
-/-- Forgetting the inverse of `restrictSdiffSingletonAlgEquiv` recovers `restrictAlgHom`. -/
+/-- Forgetting the inverse of {name}`restrictSdiffSingletonAlgEquiv` recovers
+{name}`restrictAlgHom`. -/
 @[simp]
 theorem restrictSdiffSingletonAlgEquiv_toAlgHom (hE : 2 ≤ Module.finrank ℂ E) (U : Opens X)
     (p : X) :
@@ -232,9 +250,9 @@ theorem restrictSdiffSingletonAlgEquiv_toAlgHom (hE : 2 ≤ Module.finrank ℂ E
   rw [restrictSdiffSingletonAlgEquiv, restrictAlgEquivOfFinite_toAlgHom]
 
 variable (I) in
-/-- **Global Hartogs isomorphism of holomorphic sections across a point.** When
-`2 ≤ Module.finrank ℂ E`, restriction identifies global holomorphic sections on `X` with holomorphic
-sections on `{p}ᶜ`. -/
+/-- *Global Hartogs isomorphism of holomorphic sections across a point.* When
+{lean}`2 ≤ Module.finrank ℂ E`, restriction identifies global holomorphic sections on {lean}`X` with
+holomorphic sections on {lean}`({p}ᶜ : Set X)`. -/
 def restrictComplSingletonAlgEquiv (hE : 2 ≤ Module.finrank ℂ E) (p : X) :
     (holomorphicStructureSheaf I X).obj.obj (op (⊤ : Opens X)) ≃ₐ[ℂ]
       (holomorphicStructureSheaf I X).obj.obj
@@ -244,8 +262,8 @@ def restrictComplSingletonAlgEquiv (hE : 2 ≤ Module.finrank ℂ E) (p : X) :
       by_contra hyp
       exact hx.2 hyp)
 
-/-- The forward direction of `restrictComplSingletonAlgEquiv` evaluates a global section on
-`{p}ᶜ`. -/
+/-- The forward direction of {name}`restrictComplSingletonAlgEquiv` evaluates a global section on
+{lean}`({p}ᶜ : Set X)`. -/
 @[simp]
 theorem restrictComplSingletonAlgEquiv_apply (hE : 2 ≤ Module.finrank ℂ E) (p : X)
     (s : (holomorphicStructureSheaf I X).obj.obj (op (⊤ : Opens X)))
@@ -253,8 +271,8 @@ theorem restrictComplSingletonAlgEquiv_apply (hE : 2 ≤ Module.finrank ℂ E) (
     (no_index (restrictComplSingletonAlgEquiv I hE p s)) x = s ⟨x.val, trivial⟩ := by
   rw [restrictComplSingletonAlgEquiv, restrictAlgEquivOfFinite_apply]
 
-/-- The global Hartogs extension `(restrictComplSingletonAlgEquiv I hE p).symm t` agrees with `t`
-away from `p`. -/
+/-- The global Hartogs extension {lean}`(restrictComplSingletonAlgEquiv I hE p).symm t` agrees with
+{lean}`t` away from {lean}`p`. -/
 @[simp]
 theorem restrictComplSingletonAlgEquiv_symm_apply_inclusion (hE : 2 ≤ Module.finrank ℂ E) (p : X)
     (t : (holomorphicStructureSheaf I X).obj.obj
@@ -265,7 +283,8 @@ theorem restrictComplSingletonAlgEquiv_symm_apply_inclusion (hE : 2 ≤ Module.f
   rw [restrictComplSingletonAlgEquiv, restrictAlgEquivOfFinite_symm_apply_inclusion]
 
 variable (I) in
-/-- Forgetting the inverse of `restrictComplSingletonAlgEquiv` recovers `restrictAlgHom`. -/
+/-- Forgetting the inverse of {name}`restrictComplSingletonAlgEquiv` recovers
+{name}`restrictAlgHom`. -/
 @[simp]
 theorem restrictComplSingletonAlgEquiv_toAlgHom (hE : 2 ≤ Module.finrank ℂ E) (p : X) :
     AlgEquiv.toAlgHom (R := ℂ) (A₁ := no_index _) (A₂ := no_index _)
@@ -273,9 +292,10 @@ theorem restrictComplSingletonAlgEquiv_toAlgHom (hE : 2 ≤ Module.finrank ℂ E
   rw [restrictComplSingletonAlgEquiv, restrictAlgEquivOfFinite_toAlgHom]
 
 variable (I) in
-/-- **Hartogs' ring isomorphism for Mathlib's complex-smooth structure sheaf.** When
-`2 ≤ Module.finrank ℂ E`, `V ≤ U`, and `(U : Set X) \ (V : Set X)` is discrete, restriction along
-`V ≤ U` gives a ring isomorphism on sections of `smoothSheafCommRing I 𝓘(ℂ) X ℂ`. -/
+/-- *Hartogs' ring isomorphism for Mathlib's complex-smooth structure sheaf.* When
+{lean}`2 ≤ Module.finrank ℂ E`, $`V \le U`, and {lean}`(U : Set X) \ (V : Set X)` is discrete,
+restriction along $`V \le U` gives a ring isomorphism on sections of
+{lean}`smoothSheafCommRing I 𝓘(ℂ) X ℂ`. -/
 def smoothRestrictRingEquivOfIsDiscrete (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X} (h : V ≤ U)
     (hUV : IsDiscrete ((U : Set X) \ (V : Set X))) :
     (smoothSheafCommRing I 𝓘(ℂ) X ℂ).obj.obj (op U) ≃+*
@@ -283,7 +303,8 @@ def smoothRestrictRingEquivOfIsDiscrete (hE : 2 ≤ Module.finrank ℂ E) {U V :
   (smoothSectionsEquiv I X U).symm.trans
     ((restrictAlgEquivOfIsDiscrete I hE h hUV).toRingEquiv.trans (smoothSectionsEquiv I X V))
 
-/-- The forward direction of `smoothRestrictRingEquivOfIsDiscrete` evaluates a section on `V`. -/
+/-- The forward direction of {name}`smoothRestrictRingEquivOfIsDiscrete` evaluates a section on
+{lean}`V`. -/
 @[simp]
 theorem smoothRestrictRingEquivOfIsDiscrete_apply (hE : 2 ≤ Module.finrank ℂ E) {U V : Opens X}
     (h : V ≤ U) (hUV : IsDiscrete ((U : Set X) \ (V : Set X)))
@@ -293,8 +314,8 @@ theorem smoothRestrictRingEquivOfIsDiscrete_apply (hE : 2 ≤ Module.finrank ℂ
     smoothSectionsEquiv_apply, AlgEquiv.coe_toRingEquiv, restrictAlgEquivOfIsDiscrete_apply,
     smoothSectionsEquiv_symm_apply]
 
-/-- The Hartogs extension `(smoothRestrictRingEquivOfIsDiscrete I hE h hUV).symm t` agrees with `t`
-on `V`. -/
+/-- The Hartogs extension {lean}`(smoothRestrictRingEquivOfIsDiscrete I hE h hUV).symm t` agrees
+with {lean}`t` on {lean}`V`. -/
 @[simp]
 theorem smoothRestrictRingEquivOfIsDiscrete_symm_apply_inclusion (hE : 2 ≤ Module.finrank ℂ E)
     {U V : Opens X} (h : V ≤ U) (hUV : IsDiscrete ((U : Set X) \ (V : Set X)))

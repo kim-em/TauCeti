@@ -11,12 +11,14 @@ import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
+set_option doc.verso true
+
 /-!
 # Proper sums of squared moduli on Stein manifolds
 
 A holomorphically convex compact exhaustion gives finite families of global holomorphic
 functions that are small on earlier compact sets and large on successive shells. Their powers
-can be chosen so that the *sum* of squared moduli, rather than just each individual modulus,
+can be chosen so that the _sum_ of squared moduli, rather than just each individual modulus,
 obeys any prescribed smallness bound. This accounts for the varying number of functions in
 each family.
 
@@ -27,7 +29,7 @@ differentiability of the sum is asserted here.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., §5.1.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., §5.1.
 -/
 
 public section
@@ -60,8 +62,8 @@ theorem _root_.CompactExhaustion.exists_mdifferentiable_sum_norm_sq_on_shells
 /-- A holomorphically convex compact exhaustion admits a locally uniformly convergent series
 of finite sums of squared moduli of global holomorphic functions whose sum is proper.
 Its sum is a continuous nonnegative exhaustion. On a weakly locally compact σ-compact Stein
-manifold, a suitable `K` is supplied by
-`TauCeti.IsSteinManifold.exists_compactExhaustion_mholomorphicHull_eq`. -/
+manifold, a suitable {lean}`K` is supplied by
+{name}`TauCeti.IsSteinManifold.exists_compactExhaustion_mholomorphicHull_eq`. -/
 theorem _root_.CompactExhaustion.exists_isProperMap_tsum_sum_norm_sq
     (K : CompactExhaustion M) (hK : ∀ n, mholomorphicHull I (K n) = K n) :
     ∃ (m : ℕ → ℕ) (f : (n : ℕ) → Fin (m n) → M → ℂ),

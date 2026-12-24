@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.LocalRing
 public import TauCeti.Topology.Category.TopCat.Quotient
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 import TauCeti.Topology.Sheaves.DisjointGluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic functions on normalization quotients
@@ -19,17 +22,22 @@ related points. In particular, for the normalization of a nodal curve these are 
 holomorphic functions satisfying the matching condition at every pair of node flags. No
 hypersurface charts or stability assumptions enter this construction.
 
-`quotientSheaf` is a subsheaf of the direct image of the native holomorphic structure sheaf.
-`quotientStalkBranch` restricts its germs to a point of the normalization. At two identified
-points, `quotientStalkToNode` combines these restrictions into the existing branch-pair node
-ring.
+{forward (full := TauCeti.holomorphicStructureSheaf.quotientSheaf)}`quotientSheaf` is a subsheaf of
+the direct image of the native holomorphic structure sheaf.
+{forward (full := TauCeti.holomorphicStructureSheaf.quotientStalkBranch)}`quotientStalkBranch`
+restricts its germs to a point of the normalization. At two identified points,
+{forward (full := TauCeti.holomorphicStructureSheaf.quotientStalkToNode)}`quotientStalkToNode`
+combines these restrictions into the existing branch-pair node ring.
 
 When the identifications are isolated, these maps are isomorphisms. At a point near which no two
-points are identified, `quotientStalkBranch_bijective` shows that the stalk of the quotient sheaf
-is the holomorphic stalk of the normalization. At two distinct points `x` and `y` identified only
-with each other, near which nothing else is identified, `quotientStalkToNode_bijective` shows
-that the stalk is the branch-pair node ring: a germ on the quotient is the same as a pair of
-holomorphic germs at `x` and `y` with equal values. The node case needs the normalization to be
+points are identified,
+{forward (full := TauCeti.holomorphicStructureSheaf.quotientStalkBranch_bijective)}`quotientStalkBranch_bijective`
+shows that the stalk of the quotient sheaf is the holomorphic stalk of the normalization. At two
+distinct points $`x` and $`y` identified only with each other, near which nothing else is
+identified,
+{forward (full := TauCeti.holomorphicStructureSheaf.quotientStalkToNode_bijective)}`quotientStalkToNode_bijective`
+shows that the stalk is the branch-pair node ring: a germ on the quotient is the same as a pair of
+holomorphic germs at $`x` and $`y` with equal values. The node case needs the normalization to be
 Hausdorff, so that the two branch germs can be glued on disjoint neighbourhoods.
 
 The construction works for arbitrary equivalence relations: the sheaf and the comparison maps
@@ -38,7 +46,7 @@ claim that an arbitrary such quotient is a complex analytic space.
 
 The sheaf proof uses Mathlib's direct-image sheaf and unique-gluing API. The local ring and
 matching condition follow the normalization description of nodal curves in Joel W. Robbin and
-Dietmar A. Salamon, *A construction of the Deligne–Mumford orbifold*, JEMS 8 (2006).
+Dietmar A. Salamon, _A construction of the Deligne–Mumford orbifold_, JEMS 8 (2006).
 -/
 
 public noncomputable section
@@ -52,7 +60,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℂ E H)
   {X : Type} [TopologicalSpace X] [ChartedSpace H X] (s : Setoid X)
 
-/-- Holomorphic functions on the normalization over `U` which agree at identified points. -/
+/-- Holomorphic functions on the normalization over {lean}`U` which agree at identified points. -/
 def quotientSectionSubring (U : Opens (Quotient s)) :
     Subring ((holomorphicStructureSheaf I X).obj.obj
       (op ((Opens.map (TopCat.quotientMk s)).obj U))) where
@@ -164,14 +172,14 @@ theorem quotientSheaf_ext {U : Opens (Quotient s)}
   exact Subtype.ext (holomorphicStructureSheaf.ext h)
 
 /-- Constant functions take equal values at identified points, so the quotient sections form a
-`ℂ`-algebra. -/
+$`\mathbb{C}`-algebra. -/
 instance (U : (Opens (Quotient s))ᵒᵖ) : Algebra ℂ ((quotientSheaf I s).obj.obj U) :=
   RingHom.toAlgebra <| (quotientSheafSectionsEquiv I s U.unop).symm.toRingHom.comp <|
     (algebraMap ℂ _).codRestrict (quotientSectionSubring I s U.unop) fun c ↦
       (mem_quotientSectionSubring I s _ _).mpr fun _ _ _ _ _ ↦
         (algebraMap_apply _ c _).trans (algebraMap_apply _ c _).symm
 
-/-- The constant quotient section `c` is the constant function `c` upstairs. -/
+/-- The constant quotient section {lean}`c` is the constant function {lean}`c` upstairs. -/
 @[simp]
 theorem quotientSheafSectionsEquiv_algebraMap (U : Opens (Quotient s)) (c : ℂ)
     (x : (Opens.map (TopCat.quotientMk s)).obj U) :
@@ -294,7 +302,7 @@ theorem snd_quotientStalkToNode (x y : X) (hxy : s x y)
       quotientStalkBranch I s _ y (Quotient.sound hxy).symm f :=
   nodeLocalRing.snd_lift _ _ _ _
 
-/-! ### Stalks at smooth points and at nodes
+/-! ## Stalks at smooth points and at nodes
 
 Away from the identified points, and at a pair of points identified only with each other, the
 stalks of the quotient sheaf are the expected local rings. The hypotheses are local: near the
@@ -306,7 +314,8 @@ open Topology
 
 variable {I s}
 
-/-- On `N`, a point is identified only with itself, or else both points lie in `{x, y}`. -/
+/-- On {lean}`N`, a point is identified only with itself, or else both points lie in
+{lean}`({x, y} : Set X)`. -/
 private def IsPairNhd (s : Setoid X) (x y : X) (N : Set X) : Prop :=
   ∀ w ∈ N, ∀ v, s w v → v = w ∨ ((w = x ∨ w = y) ∧ (v = x ∨ v = y))
 
@@ -411,7 +420,7 @@ private theorem exists_quotientStalkBranch_eq {x y : X} (hxy : s x y) {N : Opens
   ⟨_, quotientStalkBranch_germ_descendSection hN V hVN hxV hyV τ hτ _ x rfl hxV,
     quotientStalkBranch_germ_descendSection hN V hVN hxV hyV τ hτ _ y _ hyV⟩
 
-/-- **Stalks at smooth points.** At a point of the normalization near which no two points are
+/-- *Stalks at smooth points.* At a point of the normalization near which no two points are
 identified, restriction to the branch is an isomorphism from the stalk of the quotient sheaf to
 the holomorphic stalk of the normalization. -/
 theorem quotientStalkBranch_bijective (x : X) (hx : ∀ᶠ w in 𝓝 x, ∀ v, s w v → v = w) :
@@ -481,9 +490,9 @@ theorem quotientStalkToNode_surjective [T2Space X] {x y : X} (hxy : s x y) (hne 
   · rw [snd_quotientStalkToNode, hfy, ← hρ]
     exact TopCat.Presheaf.germ_ext _ B hyB _ _ hτB
 
-/-- **Stalks at nodes.** Let `x ≠ y` be identified with each other and with no other point, and
-suppose no further identifications occur near `x` and `y`. Then the branch restrictions identify
-the stalk of the quotient sheaf at their common image with the branch-pair node ring. -/
+/-- *Stalks at nodes.* Let $`x \ne y` be identified with each other and with no other point, and
+suppose no further identifications occur near {lean}`x` and {lean}`y`. Then the branch restrictions
+identify the stalk of the quotient sheaf at their common image with the branch-pair node ring. -/
 theorem quotientStalkToNode_bijective [T2Space X] {x y : X} (hxy : s x y) (hne : x ≠ y)
     (hclass : ∀ w, s x w → w = x ∨ w = y)
     (hx : ∀ᶠ w in 𝓝 x, ∀ v, s w v → v = w ∨ s x w)

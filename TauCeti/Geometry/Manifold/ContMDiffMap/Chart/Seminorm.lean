@@ -10,26 +10,28 @@ public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.Topology.ContinuousMap.Compact
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Compact chart seminorms
 
 For vector-valued maps on a manifold, the supremum norm of a coordinate derivative on a
-fixed compact coordinate set is a seminorm. Taking the maximum through order `k` gives the
-compact chart `C^k` seminorm. Its balls are exactly the simultaneous strict bounds on all
+fixed compact coordinate set is a seminorm. Taking the maximum through order $`k` gives the
+compact chart $`C^k` seminorm. Its balls are exactly the simultaneous strict bounds on all
 coordinate derivatives through that order, and are neighborhoods in the weak Whitney topology.
 Finite intersections therefore express compact chart control of perturbations, including the
-`C²` control used to preserve nondegenerate critical points.
+$`C^2` control used to preserve nondegenerate critical points.
 
 The compact sets live in the target of an extended source chart. Derivatives are taken within
 that target, so the construction also applies to manifolds with boundary and corners. Empty
 compact sets give the zero seminorm. No finite-dimensionality or local compactness is required.
 
-The construction uses `ContMDiffMap.chartIteratedFDeriv` and Mathlib's supremum norm on
+The construction uses {name}`ContMDiffMap.chartIteratedFDeriv` and Mathlib's supremum norm on
 continuous maps on a compact space, rather than choosing extrema of the derivative norms.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1.
 -/
 
 public section
@@ -46,7 +48,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : WithTop ℕ∞} [IsManifold I n M]
 
-/-- The supremum norm of the `m`th coordinate derivative on a compact coordinate set. -/
+/-- The supremum norm of the {lean}`m`th coordinate derivative on a compact coordinate set. -/
 noncomputable def chartDerivativeSeminorm (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (m : ℕ) (hm : m ≤ n) :
     Seminorm 𝕜 C^n⟮I, M; 𝓘(𝕜, F), F⟯ :=
@@ -114,16 +116,16 @@ theorem continuous_chartDerivativeSeminorm (x : M)
   exact ((continuous_norm (E := C(K, E [×m]→L[𝕜] F))).comp hjet).congr
     (fun f ↦ (chartDerivativeSeminorm_apply x K m hm f).symm)
 
-/-- The compact chart `C^k` seminorm: the maximum of the coordinate derivative seminorms
-through order `k`, including order zero. -/
+/-- The compact chart $`C^k` seminorm: the maximum of the coordinate derivative seminorms
+through order {lean}`k`, including order zero. -/
 noncomputable def chartCkSeminorm (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n) :
     Seminorm 𝕜 C^n⟮I, M; 𝓘(𝕜, F), F⟯ :=
   Finset.univ.sup fun m : Fin (k + 1) ↦
     chartDerivativeSeminorm x K m ((Nat.cast_le.mpr (Nat.le_of_lt_succ m.isLt)).trans hk)
 
-/-- A bound on the compact `C^k` seminorm is exactly the bounds on every derivative through
-order `k`. -/
+/-- A bound on the compact $`C^k` seminorm is exactly the bounds on every derivative through
+order {lean}`k`. -/
 theorem chartCkSeminorm_le_iff (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n)
     (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) {r : ℝ} (hr : 0 ≤ r) :
@@ -138,7 +140,7 @@ theorem chartCkSeminorm_le_iff (x : M)
     exact Seminorm.finset_sup_apply_le hr fun m _ ↦
       (chartDerivativeSeminorm_le_iff x K m _ f hr).mpr (h m (by omega))
 
-/-- Raising the derivative order can only increase the compact chart `C^k` seminorm. -/
+/-- Raising the derivative order can only increase the compact chart $`C^k` seminorm. -/
 theorem chartCkSeminorm_le_of_le (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) {k l : ℕ} (hkl : k ≤ l)
     (hl : l ≤ n) :
@@ -148,14 +150,15 @@ theorem chartCkSeminorm_le_of_le (x : M)
   refine (chartCkSeminorm_le_iff x K k _ f (apply_nonneg _ _)).mpr fun m hm z hz ↦ ?_
   exact (chartCkSeminorm_le_iff x K l hl f (apply_nonneg _ _)).mp le_rfl m (hm.trans hkl) z hz
 
-/-- Enlarging the compact coordinate set can only increase the compact chart `C^k` seminorm. -/
+/-- Enlarging the compact coordinate set can only increase the compact chart $`C^k` seminorm. -/
 theorem chartCkSeminorm_mono (x : M)
     {K L : TopologicalSpace.Compacts (extChartAt I x).target} (hKL : K ≤ L)
     (k : ℕ) (hk : k ≤ n) :
     chartCkSeminorm (F := F) x K k hk ≤ chartCkSeminorm x L k hk :=
   Finset.sup_mono_fun fun m _ ↦ chartDerivativeSeminorm_mono x hKL m _
 
-/-- The compact chart `C^k` seminorm bounds every derivative seminorm of order at most `k`. -/
+/-- The compact chart $`C^k` seminorm bounds every derivative seminorm of order at most {lean}`k`.
+-/
 theorem chartDerivativeSeminorm_le_chartCkSeminorm (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) {m k : ℕ} (hm : m ≤ n) (hk : k ≤ n)
     (hmk : m ≤ k) :
@@ -164,7 +167,7 @@ theorem chartDerivativeSeminorm_le_chartCkSeminorm (x : M)
   exact (chartDerivativeSeminorm_le_iff x K m hm f (apply_nonneg _ _)).mpr fun z hz ↦
     (chartCkSeminorm_le_iff x K k hk f (apply_nonneg _ _)).mp le_rfl m hmk z hz
 
-/-- The compact chart `C^k` seminorm on the empty coordinate set is zero. -/
+/-- The compact chart $`C^k` seminorm on the empty coordinate set is zero. -/
 @[simp]
 theorem chartCkSeminorm_bot (x : M) (k : ℕ) (hk : k ≤ n) :
     chartCkSeminorm (I := I) (F := F) x ⊥ k hk = 0 := by
@@ -186,7 +189,7 @@ theorem chartIteratedFDeriv_eq_zero_of_eventuallyEq_zero (x : M) (m : ℕ) (hm :
       (hz.eq_of_nhdsWithin z.property),
     iteratedFDerivWithin_fun_zero]
 
-/-- The compact chart `C^k` seminorm only sees a map near the points represented by its compact
+/-- The compact chart $`C^k` seminorm only sees a map near the points represented by its compact
 coordinate set: it vanishes on a map which is zero near each of them. -/
 theorem chartCkSeminorm_eq_zero_of_eventuallyEq_zero (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n)
@@ -197,7 +200,7 @@ theorem chartCkSeminorm_eq_zero_of_eventuallyEq_zero (x : M)
     (apply_nonneg _ _)
   rw [chartIteratedFDeriv_eq_zero_of_eventuallyEq_zero x m _ z (hf z hz), norm_zero]
 
-/-- The compact chart `C^k` seminorm of a constant map is at most the norm of its value: in every
+/-- The compact chart $`C^k` seminorm of a constant map is at most the norm of its value: in every
 chart a constant map has vanishing coordinate derivatives of positive order. -/
 theorem chartCkSeminorm_const_le (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n) (v : F) :
@@ -208,8 +211,8 @@ theorem chartCkSeminorm_const_le (x : M)
   · rw [chartIteratedFDeriv_const_of_ne_zero v x _ hm, zero_apply, norm_zero]
     exact norm_nonneg v
 
-/-- Positive strict `C^k` control is equivalent to pointwise strict control of every coordinate
-derivative through order `k`. -/
+/-- Positive strict $`C^k` control is equivalent to pointwise strict control of every coordinate
+derivative through order {lean}`k`. -/
 theorem chartCkSeminorm_lt_iff (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n)
     (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) {r : ℝ} (hr : 0 < r) :
@@ -224,8 +227,8 @@ theorem chartCkSeminorm_lt_iff (x : M)
     exact Seminorm.finset_sup_apply_lt hr fun m _ ↦
       (chartDerivativeSeminorm_lt_iff x K m _ f hr).mpr (h m (by omega))
 
-/-- A positive compact `C^k` ball bounds the difference of the coordinate derivatives of
-its two maps, simultaneously through order `k`. -/
+/-- A positive compact $`C^k` ball bounds the difference of the coordinate derivatives of
+its two maps, simultaneously through order {lean}`k`. -/
 theorem mem_ball_chartCkSeminorm_iff (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n)
     (f g : C^n⟮I, M; 𝓘(𝕜, F), F⟯) {r : ℝ} (hr : 0 < r) :
@@ -246,7 +249,7 @@ theorem isOpen_ball_chartDerivativeSeminorm (x : M)
       (continuous_sub_manifoldWeakWhitney.comp (continuous_id.prodMk continuous_const)))
     continuous_const
 
-/-- A compact chart `C^k` ball about a map is open in the weak Whitney topology. -/
+/-- A compact chart $`C^k` ball about a map is open in the weak Whitney topology. -/
 theorem isOpen_ball_chartCkSeminorm (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n)
     (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) (r : ℝ) :
@@ -258,7 +261,7 @@ theorem isOpen_ball_chartCkSeminorm (x : M)
   · rw [Seminorm.ball_eq_emptyset _ (le_of_not_gt hr)]
     exact isOpen_empty
 
-/-- Every positive compact chart `C^k` tolerance gives a weak Whitney neighborhood. -/
+/-- Every positive compact chart $`C^k` tolerance gives a weak Whitney neighborhood. -/
 theorem ball_chartCkSeminorm_mem_nhds (x : M)
     (K : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n)
     (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) {r : ℝ} (hr : 0 < r) :

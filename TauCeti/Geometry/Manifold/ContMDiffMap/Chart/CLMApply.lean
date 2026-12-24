@@ -10,23 +10,24 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Data.Nat.Choose.Sum
 
+set_option doc.verso true
+
 /-!
 # Compact chart bounds for smooth linear multipliers
 
-A smooth family `A x : F →L[𝕜] G` acts linearly on smooth vector-valued maps by
-`f x ↦ A x (f x)`. On a compact coordinate set, its chart `C^k` seminorm is at most
-`2^k` times the product of the chart `C^k` seminorms of `A` and `f`.
-In particular, mutually inverse smooth families give equivalent fixed-compact
-seminorms and preserve exact supports. Applied on an overlap of bundle frames,
-these estimates control the change of section coefficients without choosing a
-connection or a fibrewise isometric frame.
+A smooth family $`A(x)`, a continuous $`\Bbbk`-linear map from $`F` to $`G`, acts linearly on smooth
+vector-valued maps by $`f(x) \mapsto A(x)(f(x))`. On a compact coordinate set, its chart $`C^k`
+seminorm is at most $`2^k` times the product of the chart $`C^k` seminorms of $`A` and $`f`. In
+particular, mutually inverse smooth families give equivalent fixed-compact seminorms and preserve
+exact supports. Applied on an overlap of bundle frames, these estimates control the change of
+section coefficients without choosing a connection or a fibrewise isometric frame.
 
 The bounds use derivatives within the extended chart target, so they also apply
 to manifolds with corners. The multiplier need not be bounded globally, the
 compact set may be empty, and the model fibres need not be finite dimensional.
 
-The proof uses Mathlib's `norm_iteratedFDerivWithin_clm_apply` (the Leibniz
-estimate), and the compact chart seminorms from `Chart.Seminorm`.
+The proof uses Mathlib's {name}`norm_iteratedFDerivWithin_clm_apply` (the Leibniz estimate), and the
+compact chart seminorms from {module}`TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Seminorm`.
 -/
 
 public section

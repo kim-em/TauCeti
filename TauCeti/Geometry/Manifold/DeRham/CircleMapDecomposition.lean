@@ -10,76 +10,86 @@ public import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Basic
 public import TauCeti.Geometry.Manifold.DeRham.IntegralLattice
 public import TauCeti.Geometry.Manifold.Riemannian.CoulombGauge
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decomposition of the group of smooth circle-valued maps
 
-Let `M` be a path-connected σ-compact manifold whose first integral singular homology group
-`H₁(M; ℤ)` is finitely generated, for instance a compact connected boundaryless manifold
-(`TauCeti.addGroup_fg_singularHomology_of_isManifold`), and fix a base point `x₀ ∈ M`. The group
-`C^∞(M, U(1))` of smooth circle-valued maps is the gauge group of a Hermitian line bundle on `M`.
-This file proves that it splits as
+Let $`M` be a path-connected σ-compact manifold whose first integral singular homology group
+$`H_1(M; \mathbb{Z})` is finitely generated, for instance a compact connected boundaryless manifold
+({name}`TauCeti.addGroup_fg_singularHomology_of_isManifold`), and fix a base point $`x_0 \in M`. The
+group $`C^{\infty}(M, U(1))` of smooth circle-valued maps is the gauge group of a Hermitian line
+bundle on $`M`. This file proves that it splits as
 
-`C^∞(M, U(1)) ≃ U(1) × ℤ^b × E₀`,   `u = c · ∏ⱼ uⱼ^(nⱼ) · exp (i f)`,
+$`C^{\infty}(M, U(1)) \simeq U(1) \times \mathbb{Z}^b \times E_0`,
+$`u = c \cdot \prod_j u_j^{n_j} \cdot \exp(i f)`,
 
-where `b = dim H¹_dR(M)`, `E₀` is the group of smooth real functions vanishing at `x₀` (the
-vanishing ideal `TauCeti.smoothVanishingIdeal`), and the
-`uⱼ` are smooth circle-valued maps with `uⱼ(x₀) = 1` whose periods form the basis of
-`Hom(H₁(M; ℤ), ℤ)` dual to the integral homology classes `c₁, …, c_b` of
-`TauCeti.deRhamCohomology.integralHomologyClass`
-(`TauCeti.circleMapEquiv`). The three components of `u` are its value `c = u(x₀)`, its periods
-`nⱼ = (2πi)⁻¹ ∫_(cⱼ) dlog u`, and a based exponent `f`. The proof combines the two halves of the
-period theory of `TauCeti.Geometry.Manifold.DeRham.LogDeriv` and
-`TauCeti.Geometry.Manifold.DeRham.PrescribedPeriods`: a map with vanishing periods is `exp (i g)`
-for a smooth real `g` (`TauCeti.circlePeriodHom_eq_one_iff`), and every integral homomorphism of
-`H₁(M; ℤ)` is the period homomorphism of a map (`TauCeti.circlePeriodHom_surjective`). The
-generators `uⱼ` are not unique: the decomposition holds for any family of based maps with these
-periods, and `TauCeti.basedCircleGenerator` is one such family. On a closed connected oriented
-Riemannian manifold they can be chosen with harmonic logarithmic derivatives, by the global
-Coulomb gauge
-(`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one_and_codifferential_circleLogDeriv_eq_zero`).
+where $`b = \dim H^1_{dR}(M)`, $`E_0` is the group of smooth real functions vanishing at $`x_0` (the
+vanishing ideal {name}`TauCeti.smoothVanishingIdeal`), and the $`u_j` are smooth circle-valued maps
+with $`u_j(x_0) = 1` whose periods form the basis of
+$`\operatorname{Hom}(H_1(M; \mathbb{Z}), \mathbb{Z})` dual to the integral homology classes
+$`c_1, \ldots, c_b` of {name}`TauCeti.deRhamCohomology.integralHomologyClass`
+({forward}`TauCeti.circleMapEquiv`). The three components of $`u` are its value $`c = u(x_0)`, its
+periods $`n_j = (2\pi i)^{-1} \int_{c_j} \operatorname{dlog} u`, and a based exponent $`f`. The
+proof combines the two halves of the period theory of
+{module}`TauCeti.Geometry.Manifold.DeRham.LogDeriv` and
+{module}`TauCeti.Geometry.Manifold.DeRham.PrescribedPeriods`: a map with vanishing periods is
+$`\exp(i(g))` for a smooth real $`g` ({name}`TauCeti.circlePeriodHom_eq_one_iff`), and every
+integral homomorphism of $`H_1(M; \mathbb{Z})` is the period homomorphism of a map
+({name}`TauCeti.circlePeriodHom_surjective`). The generators $`u_j` are not unique: the
+decomposition holds for any family of based maps with these periods, and
+{forward}`TauCeti.basedCircleGenerator` is one such family. On a closed connected oriented
+Riemannian manifold they can be chosen with harmonic logarithmic derivatives, by the global Coulomb
+gauge
+({forward}`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one_and_codifferential_circleLogDeriv_eq_zero`).
 
-In abelian gauge theory a map `u` acts on a connection `A₀ + i b` of the line bundle through its
-real logarithmic derivative `-i dlog u` (`ContMDiffMap.circleLogDeriv`), changing the closed part
-of `b` by a multiple of it. The de Rham class of `-i dlog u`
-(`ContMDiffMap.circleLogDerivClass`) vanishes on the identity component, the maps `exp (i f)`
-(`ContMDiffMap.circleLogDerivClass_circleExp`), and is `2π` times the integral class with the
-periods of `u` (`TauCeti.deRhamCohomology.homologyPeriod_circleLogDerivClass`): the large gauge
-transformations translate the harmonic part of a connection by the lattice `2π H¹(M; ℤ)`
-(`TauCeti.range_circleLogDerivClassHom`). The
-generators `uⱼ` translate it by `2π θⱼ` for the integral basis `θⱼ`
-(`TauCeti.circleLogDerivClass_eq_of_circlePeriodHom_eq`). Consequently every class of `H¹_dR(M)`
-is carried by a product of the generators into the half-open parallelotope `2π [0, 1)^b` of this
-basis (`TauCeti.exists_integralBasis_repr_sub_circleLogDerivClass_mem_Ico`), a fundamental domain
-of the lattice. Its closure `2π [0, 1]^b` is the compact parallelotope on which sequences of
+In abelian gauge theory a map $`u` acts on a connection $`A_0 + i b` of the line bundle through its
+real logarithmic derivative $`-i \operatorname{dlog} u` ({name}`ContMDiffMap.circleLogDeriv`),
+changing the closed part of $`b` by a multiple of it. The de Rham class of
+$`-i \operatorname{dlog} u` ({name}`ContMDiffMap.circleLogDerivClass`) vanishes on the identity
+component, the maps $`\exp(i(f))` ({name}`ContMDiffMap.circleLogDerivClass_circleExp`), and is
+$`2\pi` times the integral class with the periods of $`u`
+({name}`TauCeti.deRhamCohomology.homologyPeriod_circleLogDerivClass`): the large gauge
+transformations translate the harmonic part of a connection by the lattice
+$`2\pi H^1(M; \mathbb{Z})` ({name}`TauCeti.range_circleLogDerivClassHom`). The generators $`u_j`
+translate it by $`2\pi \theta_j` for the integral basis $`\theta_j`
+({forward}`TauCeti.circleLogDerivClass_eq_of_circlePeriodHom_eq`). Consequently every class of
+$`H^1_{dR}(M)` is carried by a product of the generators into the half-open parallelotope
+$`2\pi [0, 1)^b` of this basis
+({forward}`TauCeti.exists_integralBasis_repr_sub_circleLogDerivClass_mem_Ico`), a fundamental domain
+of the lattice. Its closure $`2\pi [0, 1]^b` is the compact parallelotope on which sequences of
 connections are compared modulo gauge.
 
-The integral period basis (`TauCeti.deRhamCohomology.integralPeriodBasis`), the based maps with
-prescribed periods (`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one`) and the class of
-`-i dlog u` with its basic properties live with the period theory they belong to, in
-`TauCeti.Geometry.Manifold.DeRham.IntegralLattice`,
-`TauCeti.Geometry.Manifold.DeRham.PrescribedPeriods` and
-`TauCeti.Geometry.Manifold.DeRham.LogDeriv`.
+The integral period basis ({name}`TauCeti.deRhamCohomology.integralPeriodBasis`), the based maps
+with prescribed periods ({name}`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one`) and the class
+of $`-i \operatorname{dlog} u` with its basic properties live with the period theory they belong to,
+in {module}`TauCeti.Geometry.Manifold.DeRham.IntegralLattice`,
+{module}`TauCeti.Geometry.Manifold.DeRham.PrescribedPeriods` and
+{module}`TauCeti.Geometry.Manifold.DeRham.LogDeriv`.
 
 ## Main definitions
 
-* `TauCeti.basedCircleGenerator`: smooth circle-valued maps with value `1` at the base point whose
-  periods are the vectors of the integral period basis.
-* `TauCeti.circleMapEquiv`: the decomposition `U(1) × ℤ^b × E₀ ≃ C^∞(M, U(1))`.
+* {forward}`TauCeti.basedCircleGenerator`: smooth circle-valued maps with value $`1` at the base
+  point whose periods are the vectors of the integral period basis.
+* {forward}`TauCeti.circleMapEquiv`: the decomposition
+  $`U(1) \times \mathbb{Z}^b \times E_0 \simeq C^{\infty}(M, U(1))`.
 
 ## Main results
 
-* `TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one_and_codifferential_circleLogDeriv_eq_zero`:
+* {forward}`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one_and_codifferential_circleLogDeriv_eq_zero`:
   on a closed connected oriented Riemannian manifold, a based map with prescribed periods whose
-  `-i dlog u` is harmonic.
-* `TauCeti.circleMapEquiv_apply`, `TauCeti.circleMapEquiv_symm_apply_fst`,
-  `TauCeti.toAdd_circleMapEquiv_symm_apply_snd_fst`,
-  `TauCeti.circleExp_circleMapEquiv_symm_apply_snd_snd`: the decomposition and its components.
-* `TauCeti.circleLogDerivClass_eq_of_circlePeriodHom_eq`: a generator translates the harmonic part
-  of a connection by `2π` times the corresponding vector of the integral basis.
-* `TauCeti.exists_integralBasis_repr_sub_circleLogDerivClass_mem_Ico`: every class of
-  `H¹_dR(M)` is congruent, modulo the classes of products of generators, to one in the
-  half-open parallelotope `2π [0, 1)^b`.
+  $`-i \operatorname{dlog} u` is harmonic.
+* {forward}`TauCeti.circleMapEquiv_apply`, {forward}`TauCeti.circleMapEquiv_symm_apply_fst`,
+  {forward}`TauCeti.toAdd_circleMapEquiv_symm_apply_snd_fst`,
+  {forward}`TauCeti.circleExp_circleMapEquiv_symm_apply_snd_snd`: the decomposition and its
+  components.
+* {forward}`TauCeti.circleLogDerivClass_eq_of_circlePeriodHom_eq`: a generator translates the
+  harmonic part of a connection by $`2\pi` times the corresponding vector of the integral basis.
+* {forward}`TauCeti.exists_integralBasis_repr_sub_circleLogDerivClass_mem_Ico`: every class of
+  $`H^1_{dR}(M)` is congruent, modulo the classes of products of generators, to one in the
+  half-open parallelotope $`2\pi [0, 1)^b`.
 
 ## References
 
@@ -115,24 +125,25 @@ variable [SigmaCompactSpace M] [PathConnectedSpace M]
   [AddGroup.FG (((singularChains ℤ).obj (.of M)).homology 1)]
 
 variable (I) in
-/-- The **based generators** `u₁, …, u_b` of the components of `C^∞(M, U(1))`: smooth
-circle-valued maps with value `1` at `x₀` (`TauCeti.basedCircleGenerator_apply_self`) whose
-periods are the vectors of the integral period basis
-(`TauCeti.circlePeriodHom_basedCircleGenerator`). They are a choice; any family with these two
-properties serves in `TauCeti.circleMapEquiv`. -/
+/-- The *based generators* $`u_1, \ldots, u_b` of the components of $`C^{\infty}(M, U(1))`: smooth
+circle-valued maps with value $`1` at {lean}`x₀`
+({forward}`TauCeti.basedCircleGenerator_apply_self`) whose periods are the vectors of the integral
+period basis ({forward}`TauCeti.circlePeriodHom_basedCircleGenerator`). They are a choice; any
+family with these two properties serves in {forward}`TauCeti.circleMapEquiv`. -/
 def basedCircleGenerator (x₀ : M) (j : Fin (finrank ℝ (deRhamCohomology I M 1))) :
     C^∞⟮I, M; 𝓡 1, Circle⟯ :=
   (exists_circlePeriodHom_eq_and_apply_eq_one (I := I) x₀
     (.ofAdd (integralPeriodBasis I M j))).choose
 
-/-- The based generators take the value `1` at the base point. -/
+/-- The based generators take the value $`1` at the base point. -/
 @[simp]
 theorem basedCircleGenerator_apply_self (x₀ : M) (j : Fin (finrank ℝ (deRhamCohomology I M 1))) :
     basedCircleGenerator I x₀ j x₀ = 1 :=
   (exists_circlePeriodHom_eq_and_apply_eq_one (I := I) x₀
     (.ofAdd (integralPeriodBasis I M j))).choose_spec.2
 
-/-- The periods of the based generator `uⱼ` are the `j`-th vector of the integral period basis. -/
+/-- The periods of the based generator $`u_j` are the {lean}`j`-th vector of the integral period
+basis. -/
 @[simp]
 theorem circlePeriodHom_basedCircleGenerator (x₀ : M)
     (j : Fin (finrank ℝ (deRhamCohomology I M 1))) :
@@ -146,11 +157,12 @@ section Harmonic
 
 variable [PathConnectedSpace M]
 
-/-- **Based maps with prescribed periods and harmonic logarithmic derivative.** On a closed
-connected oriented Riemannian manifold of positive dimension, every homomorphism
-`p : H₁(M; ℤ) → ℤ` is the period homomorphism of a smooth circle-valued map `u` with value `1` at a
-given point whose real logarithmic derivative `-i dlog u` is coclosed, hence harmonic, being
-closed. Such maps are harmonic choices of the generators of `TauCeti.circleMapEquiv`. -/
+/-- *Based maps with prescribed periods and harmonic logarithmic derivative.* On a closed connected
+oriented Riemannian manifold of positive dimension, every homomorphism
+$`p : H_1(M; \mathbb{Z}) \to \mathbb{Z}` is the period homomorphism of a smooth circle-valued map
+$`u` with value $`1` at a given point whose real logarithmic derivative $`-i \operatorname{dlog} u`
+is coclosed, hence harmonic, being closed. Such maps are harmonic choices of the generators of
+{forward}`TauCeti.circleMapEquiv`. -/
 theorem exists_circlePeriodHom_eq_and_apply_eq_one_and_codifferential_circleLogDeriv_eq_zero
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [I.Boundaryless]
@@ -180,7 +192,8 @@ section Decomposition
 
 variable {x₀ : M} {u : Fin (finrank ℝ (deRhamCohomology I M 1)) → C^∞⟮I, M; 𝓡 1, Circle⟯}
 
-/-- The homomorphism `(c, n, f) ↦ c · ∏ⱼ uⱼ^(nⱼ) · exp (i f)` behind `TauCeti.circleMapEquiv`. -/
+/-- The homomorphism $`(c, n, f) \mapsto c \cdot \prod_j u_j^{n_j} \cdot \exp(i f)` behind
+{forward}`TauCeti.circleMapEquiv`. -/
 private def circleMapHom (u : Fin (finrank ℝ (deRhamCohomology I M 1)) → C^∞⟮I, M; 𝓡 1, Circle⟯)
     (x₀ : M) :
     Circle × Multiplicative (Fin (finrank ℝ (deRhamCohomology I M 1)) → ℤ) ×
@@ -220,8 +233,8 @@ private theorem circleMapHom_apply_apply (p : Circle ×
 variable [SigmaCompactSpace M] [PathConnectedSpace M]
   [AddGroup.FG (((singularChains ℤ).obj (.of M)).homology 1)]
 
-/-- The periods of a product `∏ⱼ uⱼ^(nⱼ)` of maps whose periods are the integral period basis
-are the homomorphism with coordinates `nⱼ`. -/
+/-- The periods of a product $`\prod_j u_j^{n_j}` of maps whose periods are the integral period
+basis are the homomorphism with coordinates $`n_j`. -/
 theorem circlePeriodHom_prod_zpow
     (hu : ∀ j, circlePeriodHom I M (u j) = .ofAdd (integralPeriodBasis I M j))
     (n : Fin (finrank ℝ (deRhamCohomology I M 1)) → ℤ) :
@@ -291,15 +304,16 @@ private theorem circleMapHom_surjective
     _ = Circle.exp (g x) * ∏ j, u j x ^ n j := by rw [mul_inv_cancel, one_mul]
 
 variable (u x₀) in
-/-- **The decomposition of the gauge group of a line bundle.** On a path-connected σ-compact
-manifold `M` with finitely generated `H₁(M; ℤ)`, a base point `x₀` and smooth circle-valued maps
-`uⱼ` with `uⱼ(x₀) = 1` whose periods are the integral period basis, every smooth circle-valued
-map is uniquely `c · ∏ⱼ uⱼ^(nⱼ) · exp (i f)` with `c ∈ U(1)`, `n ∈ ℤ^b` and `f` a smooth real
-function vanishing at `x₀` (`TauCeti.circleMapEquiv_apply`): the gauge group is
-`U(1) × ℤ^b × E₀`. The components of `v` are `v(x₀)` (`TauCeti.circleMapEquiv_symm_apply_fst`) and
-its periods on the integral homology classes
-(`TauCeti.toAdd_circleMapEquiv_symm_apply_snd_fst`). The based generators
-`TauCeti.basedCircleGenerator` are such a family. -/
+/-- *The decomposition of the gauge group of a line bundle.* On a path-connected σ-compact manifold
+{lean}`M` with finitely generated $`H_1(M; \mathbb{Z})`, a base point {lean}`x₀` and smooth
+circle-valued maps $`u_j` with $`u_j(x_0) = 1` whose periods are the integral period basis, every
+smooth circle-valued map is uniquely $`c \cdot \prod_j u_j^{n_j} \cdot \exp(i f)` with
+$`c \in U(1)`, $`n \in \mathbb{Z}^b` and $`f` a smooth real function vanishing at {lean}`x₀`
+({forward}`TauCeti.circleMapEquiv_apply`): the gauge group is
+$`U(1) \times \mathbb{Z}^b \times E_0`. The components of $`v` are $`v(x_0)`
+({forward}`TauCeti.circleMapEquiv_symm_apply_fst`) and its periods on the integral homology classes
+({forward}`TauCeti.toAdd_circleMapEquiv_symm_apply_snd_fst`). The based generators
+{name}`TauCeti.basedCircleGenerator` are such a family. -/
 def circleMapEquiv (hu₀ : ∀ j, u j x₀ = 1)
     (hu : ∀ j, circlePeriodHom I M (u j) = .ofAdd (integralPeriodBasis I M j)) :
     Circle × Multiplicative (Fin (finrank ℝ (deRhamCohomology I M 1)) → ℤ) ×
@@ -311,7 +325,8 @@ def circleMapEquiv (hu₀ : ∀ j, u j x₀ = 1)
 variable (hu₀ : ∀ j, u j x₀ = 1)
   (hu : ∀ j, circlePeriodHom I M (u j) = .ofAdd (integralPeriodBasis I M j))
 
-/-- The value of the decomposition: `(c, n, f) ↦ c · ∏ⱼ uⱼ^(nⱼ) · exp (i f)`. -/
+/-- The value of the decomposition: $`(c, n, f) \mapsto c \cdot \prod_j u_j^{n_j} \cdot \exp(i f)`.
+-/
 @[simp]
 theorem circleMapEquiv_apply (p : Circle ×
     Multiplicative (Fin (finrank ℝ (deRhamCohomology I M 1)) → ℤ) ×
@@ -343,9 +358,9 @@ theorem toAdd_circleMapEquiv_symm_apply_snd_fst (v : C^∞⟮I, M; 𝓡 1, Circl
   rw [← hv, circleMapHom_apply]
   simp [circlePeriodHom_prod_zpow hu]
 
-/-- The exponent component of a map `v` in the decomposition: `exp (i f)` is `v` divided by its
-value at the base point and by the product `∏ⱼ uⱼ^(nⱼ)` of the generators to its periods
-`nⱼ` on the integral homology classes. -/
+/-- The exponent component of a map {lean}`v` in the decomposition: $`\exp(i(f))` is {lean}`v`
+divided by its value at the base point and by the product $`\prod_j u_j^{n_j}` of the generators to
+its periods $`n_j` on the integral homology classes. -/
 @[simp]
 theorem circleExp_circleMapEquiv_symm_apply_snd_snd (v : C^∞⟮I, M; 𝓡 1, Circle⟯) :
     ((((circleMapEquiv x₀ u hu₀ hu).symm v).2.2.toAdd : C^∞⟮I, M; ℝ⟯)).circleExp =
@@ -373,8 +388,8 @@ section Parallelotope
 variable [SigmaCompactSpace M] [PathConnectedSpace M]
   [AddGroup.FG (((singularChains ℤ).obj (.of M)).homology 1)]
 
-/-- **The generators translate by the integral basis.** A map whose periods are the `j`-th vector
-of the integral period basis has class `[-i dlog v] = 2π θⱼ`. -/
+/-- *The generators translate by the integral basis.* A map whose periods are the {lean}`j`-th
+vector of the integral period basis has class $`[-i \operatorname{dlog} v] = 2\pi \theta_j`. -/
 theorem circleLogDerivClass_eq_of_circlePeriodHom_eq {v : C^∞⟮I, M; 𝓡 1, Circle⟯}
     {j : Fin (finrank ℝ (deRhamCohomology I M 1))}
     (hv : circlePeriodHom I M v = .ofAdd (integralPeriodBasis I M j)) :
@@ -383,19 +398,20 @@ theorem circleLogDerivClass_eq_of_circlePeriodHom_eq {v : C^∞⟮I, M; 𝓡 1, 
   rw [homologyPeriod_circleLogDerivClass, hv, toAdd_ofAdd, map_smul, AddMonoidHom.smul_apply,
     homologyPeriod_integralBasis, smul_eq_mul, mul_comm]
 
-/-- The class of `-i dlog uⱼ` for the based generator `uⱼ` is `2π θⱼ`. -/
+/-- The class of $`-i \operatorname{dlog} u_j` for the based generator $`u_j` is $`2\pi \theta_j`.
+-/
 @[simp]
 theorem circleLogDerivClass_basedCircleGenerator (x₀ : M)
     (j : Fin (finrank ℝ (deRhamCohomology I M 1))) :
     (basedCircleGenerator I x₀ j).circleLogDerivClass = (2 * π) • integralBasis I M j :=
   circleLogDerivClass_eq_of_circlePeriodHom_eq (circlePeriodHom_basedCircleGenerator x₀ j)
 
-/-- **The fundamental parallelotope.** For any maps `uⱼ` whose periods are the integral period
-basis, such as the based generators `TauCeti.basedCircleGenerator` or the harmonic ones of
-`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one_and_codifferential_circleLogDeriv_eq_zero`,
-every class `x ∈ H¹_dR(M)` is carried by a product `∏ⱼ uⱼ^(nⱼ)` into the half-open parallelotope
-`2π [0, 1)^b` of the integral basis: the coordinates of `x - [-i dlog ∏ⱼ uⱼ^(nⱼ)]` in the
-integral basis lie in `[0, 2π)`. -/
+/-- *The fundamental parallelotope.* For any maps $`u_j` whose periods are the integral period
+basis, such as the based generators {name}`TauCeti.basedCircleGenerator` or the harmonic ones of
+{name}`TauCeti.exists_circlePeriodHom_eq_and_apply_eq_one_and_codifferential_circleLogDeriv_eq_zero`,
+every class $`x \in H^1_{dR}(M)` is carried by a product $`\prod_j u_j^{n_j}` into the half-open
+parallelotope $`2\pi [0, 1)^b` of the integral basis: the coordinates of
+$`x - [-i \operatorname{dlog} \prod_j u_j^{n_j}]` in the integral basis lie in $`[0, 2\pi)`. -/
 theorem exists_integralBasis_repr_sub_circleLogDerivClass_mem_Ico
     {u : Fin (finrank ℝ (deRhamCohomology I M 1)) → C^∞⟮I, M; 𝓡 1, Circle⟯}
     (hu : ∀ j, circlePeriodHom I M (u j) = .ofAdd (integralPeriodBasis I M j))

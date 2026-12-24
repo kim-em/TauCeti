@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Node.NormalForm
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced holomorphic node equations
 
-Weierstrass division identifies a distinguished polynomial quotient with its holomorphic
-germ quotient. Radicality can therefore be checked over the fraction field of the base
-germ ring. The theorem `isRadical_span_nodeEquation` proves that `xy - s(b)` generates a
-radical ideal for every holomorphic base germ `s`, even if `s` is zero or has a multiple zero.
-The invertible change `x = u + v`, `y = u - v` gives the
-quadratic normal form `u² - v² - s(b)` (`TauCeti.holomorphicStructureSheaf.nodeQuotientEquiv`).
-The nonzero coefficient `v² + s(b)`, not the derivative of `s`, ensures reducedness. This is a
-statement about the actual holomorphic germ quotient; no analytic-space category or
-global-sections exactness is assumed.
+Weierstrass division identifies a distinguished polynomial quotient with its holomorphic germ
+quotient. Radicality can therefore be checked over the fraction field of the base germ ring. The
+theorem
+{forward (full := TauCeti.holomorphicStructureSheaf.isRadical_span_nodeEquation)}`isRadical_span_nodeEquation`
+proves that $`xy - s(b)` generates a radical ideal for every holomorphic base germ $`s`, even if
+$`s` is zero or has a multiple zero. The invertible change $`x = u + v`, $`y = u - v` gives the
+quadratic normal form $`u^2 - v^2 - s(b)`
+({name}`TauCeti.holomorphicStructureSheaf.nodeQuotientEquiv`). The nonzero coefficient
+$`v^2 + s(b)`, not the derivative of $`s`, ensures reducedness. This is a statement about the actual
+holomorphic germ quotient; no analytic-space category or global-sections exactness is assumed.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II,
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II,
   for Weierstrass division and analytic hypersurface local rings.
 -/
 
@@ -36,9 +40,9 @@ namespace TauCeti.holomorphicStructureSheaf
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The quadratic normal form of `xy = s(b)` has a radical defining ideal, including when
-`s` is zero or has arbitrarily high vanishing order. Here `v` is the extra base coordinate
-and `u` is the final vertical coordinate. -/
+/-- The quadratic normal form of $`xy = s(b)` has a radical defining ideal, including when
+{lean}`s` is zero or has arbitrarily high vanishing order. Here $`v` is the extra base coordinate
+and $`u` is the final vertical coordinate. -/
 private theorem isRadical_span_nodeNormalForm [FiniteDimensional ℂ E] (b : E)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     (Ideal.span {evalVertical (b, (0 : ℂ)) 0 (nodeNormalForm b s)}).IsRadical := by
@@ -48,9 +52,9 @@ private theorem isRadical_span_nodeNormalForm [FiniteDimensional ℂ E] (b : E)
     exact (monic_X_pow_add_C s (by decide : 2 ≠ 0)).ne_zero
   · decide
 
-/-- **All holomorphic node equations are reduced.** The ideal `(xy - s(b))` at `(b, 0, 0)`
-is radical for every holomorphic base germ, including permanent nodes and singular total
-spaces such as `xy = b²`. If `s(b) ≠ 0`, the equation is a unit and its ideal is the whole ring. -/
+/-- *All holomorphic node equations are reduced.* The ideal $`(xy - s(b))` at $`(b, 0, 0)` is
+radical for every holomorphic base germ, including permanent nodes and singular total spaces such as
+$`xy = b^2`. If $`s(b) \ne 0`, the equation is a unit and its ideal is the whole ring. -/
 theorem isRadical_span_nodeEquation [FiniteDimensional ℂ E] (b : E)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b) :
     (Ideal.span {nodeEquation b 0 0 s}).IsRadical := by

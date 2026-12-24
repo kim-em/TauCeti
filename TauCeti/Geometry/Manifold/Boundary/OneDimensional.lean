@@ -10,75 +10,83 @@ public import TauCeti.Topology.Order.LocalMonotone
 import Mathlib.Algebra.Order.Interval.Set.Group
 import TauCeti.Order.Monotone.Basic
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary points of compact one-dimensional manifolds
 
-Let `M` be a compact Hausdorff topological manifold modelled on the half-line
-`EuclideanHalfSpace 1`. This file proves that its boundary `(𝓡∂ 1).boundary M` is finite and has
-an even number of points, and that if the interior of `M` is oriented, the boundary points at which
-the orientation points outward are as many as those at which it points inward. No smoothness of
-the atlas is assumed.
+Let $`M` be a compact Hausdorff topological manifold modelled on the half-line
+{lean}`EuclideanHalfSpace 1`. This file proves that its boundary $`\partial M` is finite and
+has an even number of points, and that if the interior of $`M` is oriented, the boundary points at
+which the orientation points outward are as many as those at which it points inward. No smoothness
+of the atlas is assumed.
 
-These are the facts behind the classical proof that the Morse boundary squares to zero. There,
-the compactified spaces of index-two trajectories are compact one-dimensional manifolds whose
-boundary points are the broken trajectories, so the broken trajectories come in pairs; their
-parity is exactly the criterion of `TauCeti.morseBoundary_comp_morseBoundary_eq_zero_iff`. Over
-`ℤ`, the trajectory spaces are oriented and the signed count of the broken trajectories vanishes.
-The gluing charts of such a compactification are only homeomorphisms, which is why the statements
-here are topological. Such a compactification comes with local models rather than an atlas; the
-corresponding statements are in `TauCeti.Geometry.Manifold.Boundary.LocalModels`.
+These are the facts behind the classical proof that the Morse boundary squares to zero. There, the
+compactified spaces of index-two trajectories are compact one-dimensional manifolds whose boundary
+points are the broken trajectories, so the broken trajectories come in pairs; their parity is
+exactly the criterion of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Square")}`TauCeti.morseBoundary_comp_morseBoundary_eq_zero_iff`.
+Over $`\mathbb{Z}`, the trajectory spaces are oriented and the signed count of the broken
+trajectories vanishes. The gluing charts of such a compactification are only homeomorphisms, which
+is why the statements here are topological. Such a compactification comes with local models rather
+than an atlas; the corresponding statements are in
+{module -checked}`TauCeti.Geometry.Manifold.Boundary.LocalModels`.
 
 Mathlib defines a boundary point through the preferred chart at that point, and proves the notion
-chart-independent only for `C¹` manifolds. In dimension one chart independence is elementary: a
+chart-independent only for $`C^1` manifolds. In dimension one chart independence is elementary: a
 chart transition sending a boundary point to an interior point would carry a connected punctured
 half-interval onto a disconnected punctured interval
-(`ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff`).
+({forward (full := TauCeti.ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff)}`ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff`).
 
-An orientation of the interior is recorded topologically, by a set `𝒪` of charts to `ℝ` covering
-the interior points whose transition maps are increasing near every common point. A boundary point
-is *outward* when the charts of `𝒪` decrease along an injective path leaving it, and *inward* when
-they increase. Orientations by coherent local coordinates defined at every point, boundary points
-included, are in `TauCeti.Geometry.Manifold.Boundary.OrientingCoordinates`.
+An orientation of the interior is recorded topologically, by a set $`\mathcal{O}` of charts to
+$`\mathbb{R}` covering the interior points whose transition maps are increasing near every common
+point. A boundary point is _outward_ when the charts of $`\mathcal{O}` decrease along an injective
+path leaving it, and _inward_ when they increase. Orientations by coherent local coordinates defined
+at every point, boundary points included, are in
+{module -checked}`TauCeti.Geometry.Manifold.Boundary.OrientingCoordinates`.
 
 ## Strategy
 
 Rather than classify compact one-manifolds as circles and closed intervals, we count ends. By
-compactness, finitely many coordinate intervals cover `M`. Their endpoints form a finite set `P` of
-interior points such that each connected component `K` of the complement of `P` lies in a single
-chart, inside a compact interval of coordinates. The coordinates of `K` form a relatively open
-interval of `[0, ∞)`, whose supremum is not attained and whose infimum is attained only at the
-boundary coordinate `0`. So each of its two endpoints is either the coordinate of a boundary point
-lying in `K`, or the coordinate of a point of `P` which `K` approaches from one side.
+compactness, finitely many coordinate intervals cover $`M`. Their endpoints form a finite set $`P`
+of interior points such that each connected component $`K` of the complement of $`P` lies in a
+single chart, inside a compact interval of coordinates. The coordinates of $`K` form a relatively
+open interval of $`[0, \infty)`, whose supremum is not attained and whose infimum is attained only
+at the boundary coordinate $`0`. So each of its two endpoints is either the coordinate of a boundary
+point lying in $`K`, or the coordinate of a point of $`P` which $`K` approaches from one side.
 
-Every point of `P` has two sides, and no component contains both sides of the same point. Sending
-each side of each point of `P`, and each boundary point, to the component containing it therefore
-gives a map whose fibres all have exactly two elements. Hence `2 * #P + #(∂M)` is even.
+Every point of $`P` has two sides, and no component contains both sides of the same point. Sending
+each side of each point of $`P`, and each boundary point, to the component containing it therefore
+gives a map whose fibres all have exactly two elements. Hence $`2 \cdot \#P + \#(\partial M)` is
+even.
 
-For the signed count, the orientation is constant along each component `K`, which is connected, so
-it points towards exactly one of the two ends of `K`: the *outward* end. At a point of `P` it
-points out of one side and into the other, so exactly one of its two sides is an outward end.
-At a boundary point it points out of `M` exactly when it points towards that end of its component.
+For the signed count, the orientation is constant along each component $`K`, which is connected, so
+it points towards exactly one of the two ends of $`K`: the _outward_ end. At a point of $`P` it
+points out of one side and into the other, so exactly one of its two sides is an outward end. At a
+boundary point it points out of $`M` exactly when it points towards that end of its component.
 Counting the outward ends and the inward ends of all components gives
-`#P + #(outward boundary points) = #(components) = #P + #(inward boundary points)`.
+$`\#P + \#(\text{outward boundary points}) = \#(\text{components}) = \#P + \#(\text{inward boundary points})`.
 
 ## Main results
 
-* `TauCeti.ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff`: a point is a boundary point
-  exactly when some, equivalently any, chart around it reads it with coordinate `0`.
-* `TauCeti.ModelWithCorners.finite_boundary_euclideanHalfSpace_one`: a compact one-dimensional
-  manifold has finitely many boundary points.
-* `TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`: a compact Hausdorff
-  one-dimensional manifold has an even number of boundary points.
-* `TauCeti.ModelWithCorners.ncard_eq_ncard_boundary_euclideanHalfSpace_one`: a compact Hausdorff
-  one-dimensional manifold with oriented interior has as many outward as inward boundary points.
+* {forward}`TauCeti.ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff`: a point is a boundary
+  point exactly when some, equivalently any, chart around it reads it with coordinate $`0`.
+* {forward}`TauCeti.ModelWithCorners.finite_boundary_euclideanHalfSpace_one`: a compact
+  one-dimensional manifold has finitely many boundary points.
+* {forward}`TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`: a compact
+  Hausdorff one-dimensional manifold has an even number of boundary points.
+* {forward}`TauCeti.ModelWithCorners.ncard_eq_ncard_boundary_euclideanHalfSpace_one`: a compact
+  Hausdorff one-dimensional manifold with oriented interior has as many outward as inward boundary
+  points.
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   Appendix (the classification of one-manifolds, and its corollary that the boundary of a compact
   one-manifold has an even number of points).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactified trajectory spaces as compact one-manifolds with boundary).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2 (the signed count of the ends of oriented compactified
@@ -101,7 +109,8 @@ section Chart
 
 variable {M : Type*} [TopologicalSpace M] {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)}
 
-/-- Reading the point of the normal ray at height `s ≥ 0` back through a chart gives `s`. -/
+/-- Reading the point of the normal ray at height $`s \ge 0` back through a chart gives {lean}`s`.
+-/
 private theorem coord_symm_normalRay {s : ℝ} (hs : 0 ≤ s) (h : normalRay s ∈ e.target) :
     (e (e.symm (normalRay s))).val 0 = s := by
   rw [e.right_inv h, normalRay_coe_apply, max_eq_left hs]
@@ -123,9 +132,10 @@ private theorem continuousOn_symm_normalRay {S : Set ℝ} (h : ∀ s ∈ S, norm
     ContinuousOn (fun s ↦ e.symm (normalRay s)) S :=
   e.continuousOn_symm.comp continuous_normalRay.continuousOn h
 
-/-- The normal coordinate of a chart maps open sets to relatively open subsets of `[0, ∞)`: around
-the coordinate of a point of an open set `V` inside the chart domain there is an interval, of
-radius smaller than the coordinate itself when that is positive, whose points all come from `V`. -/
+/-- The normal coordinate of a chart maps open sets to relatively open subsets of $`[0, \infty)`:
+around the coordinate of a point of an open set {lean}`V` inside the chart domain there is an
+interval, of radius smaller than the coordinate itself when that is positive, whose points all come
+from {lean}`V`. -/
 private theorem exists_coord_nhds {V : Set M} (hV : IsOpen V) (hVe : V ⊆ e.source) {y : M}
     (hy : y ∈ V) : ∃ ε > 0, (0 < (e y).val 0 → ε < (e y).val 0) ∧
       ∀ s, |s - (e y).val 0| ≤ ε → normalRay s ∈ e.target ∧ e.symm (normalRay s) ∈ V := by
@@ -142,7 +152,7 @@ private theorem exists_coord_nhds {V : Set M} (hV : IsOpen V) (hVe : V ⊆ e.sou
   · exact (min_le_right _ _).trans_lt (by simp only [h, ↓reduceIte]; linarith)
   · exact hball (by rw [Metric.mem_ball, Real.dist_eq]; linarith)
 
-/-- **Boundary invariance in dimension one.** If one chart reads a point with vanishing normal
+/-- *Boundary invariance in dimension one.* If one chart reads a point with vanishing normal
 coordinate, so does every other chart. -/
 private theorem coord_eq_zero_of_coord_eq_zero {e' : OpenPartialHomeomorph M (EuclideanHalfSpace 1)}
     {y : M} (hy : y ∈ e.source) (hy' : y ∈ e'.source) (h : (e y).val 0 = 0) :
@@ -202,8 +212,8 @@ section Boundary
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
 
-/-- **Boundary points of a one-dimensional topological manifold are visible in every chart.** A
-point of a charted space modelled on the half-line `EuclideanHalfSpace 1` is a boundary point
+/-- *Boundary points of a one-dimensional topological manifold are visible in every chart.* A
+point of a charted space modelled on the half-line {lean}`EuclideanHalfSpace 1` is a boundary point
 exactly when some (equivalently, any) partial homeomorphism to the model defined around it reads
 it with vanishing coordinate. No smoothness of the atlas is needed. -/
 theorem ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff
@@ -245,8 +255,9 @@ section Arc
 variable {M : Type*} [TopologicalSpace M] {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)}
   {α β : ℝ} {K : Set M}
 
-/-- An *arc in a chart*: an open preconnected nonempty set `K` inside the domain of a chart `e`,
-whose coordinates lie in a compact interval `[α, β]` of coordinates of `e`. -/
+/-- An _arc in a chart_: an open preconnected nonempty set {lean}`K` inside the domain of a chart
+{lean}`e`, whose coordinates lie in a compact interval $`[\alpha, \beta]` of coordinates of
+{lean}`e`. -/
 private structure IsArcIn (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) (α β : ℝ)
     (K : Set M) : Prop where
   isOpen : IsOpen K
@@ -281,7 +292,7 @@ private theorem IsArcIn.image_symm_normalRay (h : IsArcIn e α β K) :
   rw [image_image]
   exact (image_congr fun z hz ↦ symm_normalRay_coord (h.mem z hz).1).trans (image_id' K)
 
-/-- The coordinates of an arc form a relatively open subset of `[0, ∞)`. -/
+/-- The coordinates of an arc form a relatively open subset of $`[0, \infty)`. -/
 private theorem IsArcIn.exists_nhds (h : IsArcIn e α β K) {z : M} (hz : z ∈ K) :
     ∃ ε > 0, (0 < (e z).val 0 → ε < (e z).val 0) ∧
       ∀ s, 0 ≤ s → |s - (e z).val 0| ≤ ε → s ∈ (fun z ↦ (e z).val 0) '' K := by
@@ -297,7 +308,7 @@ private theorem IsArcIn.sSup_notMem (h : IsArcIn e α β K) :
     (by rw [add_sub_cancel_left, abs_of_pos hε]))
   linarith
 
-/-- The infimum of the coordinates of an arc is attained only at the boundary coordinate `0`. -/
+/-- The infimum of the coordinates of an arc is attained only at the boundary coordinate $`0`. -/
 private theorem IsArcIn.sInf_eq_zero_of_mem (h : IsArcIn e α β K)
     (ha : sInf ((fun z ↦ (e z).val 0) '' K) ∈ (fun z ↦ (e z).val 0) '' K) :
     sInf ((fun z ↦ (e z).val 0) '' K) = 0 := by
@@ -368,8 +379,8 @@ private theorem IsArcIn.exists_mem_closure (h : IsArcIn e α β K) {c : ℝ}
   exact (((continuousOn_symm_normalRay h.target) c hcαβ).mono h.image_subset_Icc).mem_closure_image
     hcl
 
-/-- A preconnected set meeting the open coordinate interval `|s - t| < δ` of a chart, and avoiding
-the points of coordinate `t ± δ`, lies in that interval. -/
+/-- A preconnected set meeting the open coordinate interval $`|s - t| < \delta` of a chart, and
+avoiding the points of coordinate $`t \pm \delta`, lies in that interval. -/
 private theorem forall_mem_coord_lt_of_isPreconnected [T2Space M]
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {t δ : ℝ} (ht : 0 ≤ t)
     (htarget : ∀ s, |s - t| ≤ δ → normalRay s ∈ e.target) {K : Set M} (hK : IsPreconnected K)
@@ -408,8 +419,8 @@ section Parity
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
 
-/-- **Cutting a compact one-dimensional manifold into arcs.** There is a finite set `P` of interior
-points such that every connected component of the complement of `P` lies in the domain of a single
+/-- *Cutting a compact one-dimensional manifold into arcs.* There is a finite set $`P` of interior
+points such that every connected component of the complement of $`P` lies in the domain of a single
 chart, with coordinates in a compact interval of coordinates of that chart. -/
 private theorem exists_cutSet [CompactSpace M] [T2Space M] :
     ∃ P : Set M, P.Finite ∧ Disjoint P ((𝓡∂ 1).boundary M) ∧
@@ -456,10 +467,11 @@ private theorem exists_cutSet [CompactSpace M] [T2Space M] :
     have := abs_sub_lt_iff.1 (hball z hz).2
     exact ⟨by linarith, by linarith⟩
 
-/-- The two sides of a point `p` relative to a set `P`: preconnected sets `J true` and `J false`
-avoiding `P`, accumulating at `p`, containing chosen points `q true` and `q false`, and together
-exhausting a punctured open neighbourhood `N \ {p}` of `p`. In the chart at `p`, where `p` has
-coordinate `t`, they are the images of `(t, t + η]` and `[t - η, t)`. -/
+/-- The two sides of a point {lean}`p` relative to a set {lean}`P`: preconnected sets {lean}`J true`
+and {lean}`J false` avoiding {lean}`P`, accumulating at {lean}`p`, containing chosen points
+{lean}`q true` and {lean}`q false`, and together exhausting a punctured open neighbourhood
+{lean}`N \ {p}` of {lean}`p`. In the chart at {lean}`p`, where {lean}`p` has coordinate $`t`, they
+are the images of $`(t, t + \eta]` and $`[t - \eta, t)`. -/
 private structure IsSides (P : Set M) (p : M) (J : Bool → Set M) (N : Set M) (q : Bool → M) :
     Prop where
   isPreconnected (b : Bool) : IsPreconnected (J b)
@@ -480,8 +492,8 @@ private structure IsSides (P : Set M) (p : M) (J : Bool → Set M) (N : Set M) (
         (Ico ((chartAt (EuclideanHalfSpace 1) p p).val 0 - η)
           ((chartAt (EuclideanHalfSpace 1) p p).val 0))
 
-/-- The two half-intervals `(t, t + η]` and `[t - η, t)` lie in `[t - η, t + η]`, miss `t`, and
-have `t` in their closure. -/
+/-- The two half-intervals $`(t, t + \eta]` and $`[t - \eta, t)` lie in $`[t - \eta, t + \eta]`,
+miss {lean}`t`, and have {lean}`t` in their closure. -/
 private theorem cond_Ioc_Ico_facts {t η : ℝ} (hη : 0 < η) (b : Bool) :
     cond b (Ioc t (t + η)) (Ico (t - η) t) ⊆ Icc (t - η) (t + η) ∧
       t ∉ cond b (Ioc t (t + η)) (Ico (t - η) t) ∧
@@ -549,8 +561,8 @@ private theorem exists_isSides [T1Space M] {P : Set M} (hP : P.Finite) {p : M}
     · exact Or.inr ⟨_, ⟨hzI.1.le, h⟩, hzs⟩
     · exact Or.inl ⟨_, ⟨h, hzI.2.le⟩, hzs⟩
 
-/-- The data of the counting argument: a cut set `P` whose complementary components are arcs in
-charts, and two sides `J p true`, `J p false` of every point `p ∈ P`. -/
+/-- The data of the counting argument: a cut set $`P` whose complementary components are arcs in
+charts, and two sides $`J(p, \mathtt{true})`, $`J(p, \mathtt{false})` of every point $`p \in P`. -/
 private structure CutData (M : Type*) [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 1) M] where
   P : Set M
@@ -577,34 +589,38 @@ private theorem nonempty_cutData [CompactSpace M] [T2Space M] : Nonempty (CutDat
   exact ⟨e, α, β, ⟨hP.isClosed.isOpen_compl.connectedComponentIn,
     isPreconnected_connectedComponentIn, ⟨y, mem_connectedComponentIn hy⟩, htarget, hmem⟩⟩
 
-/-- The point from which an element of `P × Bool ⊕ ∂M` starts: the chosen point on a side of a
-point of `P`, or a boundary point itself. -/
+/-- The point from which an element of $`P \times \mathrm{Bool} \oplus \partial M` starts: the
+chosen point on a side of a point of {name (full := TauCeti.CutData.P)}`P`, or a boundary point
+itself. -/
 private def CutData.base (D : CutData M) : M × Bool ⊕ M → M := Sum.elim (fun pb ↦ D.q pb.1 pb.2) id
 
-/-- The arc of an element of `P × Bool ⊕ ∂M`: the component of the complement of `P` containing
-its base point. -/
+/-- The arc of an element of $`P \times \mathrm{Bool} \oplus \partial M`: the component of the
+complement of {name (full := TauCeti.CutData.P)}`P` containing its base point. -/
 private def CutData.arcOf (D : CutData M) (ω : M × Bool ⊕ M) : Set M :=
   connectedComponentIn D.Pᶜ (D.base ω)
 
-/-- The ends counted by the argument: the two sides of each point of `P`, and the points of a
-finite set `B` of boundary points. -/
+/-- The ends counted by the argument: the two sides of each point of
+{name (full := TauCeti.CutData.P)}`P`, and the points of a finite set {lean}`B` of boundary points.
+-/
 private def CutData.ends (D : CutData M) (B : Finset M) : Finset (M × Bool ⊕ M) :=
   (D.finite.toFinset ×ˢ (Finset.univ : Finset Bool)).disjSum B
 
-/-- The side of a point of `P` lies in the arc of its chosen point. -/
+/-- The side of a point of {name (full := TauCeti.CutData.P)}`P` lies in the arc of its chosen
+point. -/
 private theorem CutData.J_subset_arcOf (D : CutData M) {p : M} (hp : p ∈ D.P) (c : Bool) :
     D.J p c ⊆ D.arcOf (.inl (p, c)) :=
   ((D.sides p hp).isPreconnected c).subset_connectedComponentIn ((D.sides p hp).mem c)
     (subset_compl_iff_disjoint_right.2 ((D.sides p hp).disjoint c))
 
-/-- A component of the complement of `P` meeting a side of `p` is the arc of that side. -/
+/-- A component of the complement of {name (full := TauCeti.CutData.P)}`P` meeting a side of
+{lean}`p` is the arc of that side. -/
 private theorem CutData.arcOf_inl_eq (D : CutData M) {p : M} (hp : p ∈ D.P) {c : Bool}
     {y w : M} (hw : w ∈ D.J p c) (hwy : w ∈ connectedComponentIn D.Pᶜ y) :
     D.arcOf (.inl (p, c)) = connectedComponentIn D.Pᶜ y := by
   rw [connectedComponentIn_eq hwy]
   exact connectedComponentIn_eq (D.J_subset_arcOf hp c hw)
 
-/-- No arc contains both sides of a point of `P`. -/
+/-- No arc contains both sides of a point of {name (full := TauCeti.CutData.P)}`P`. -/
 private theorem CutData.not_subset_and_subset [T2Space M] (D : CutData M) {p : M} (hp : p ∈ D.P)
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {α β : ℝ} {K : Set M}
     (h : IsArcIn e α β K) (hpK : p ∉ K) (htrue : D.J p true ⊆ K) (hfalse : D.J p false ⊆ K) :
@@ -630,7 +646,7 @@ private theorem CutData.not_subset_and_subset [T2Space M] (D : CutData M) {p : M
     (by rw [add_sub_cancel_left, abs_of_pos hε]) (by linarith))
   rcases hpab with hpa | hpb <;> linarith
 
-/-- A boundary point in an arc has coordinate `0`, which is then the attained infimum of the
+/-- A boundary point in an arc has coordinate $`0`, which is then the attained infimum of the
 coordinates of the arc. -/
 private theorem IsArcIn.coord_eq_sInf_of_mem_boundary
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {α β : ℝ} {K : Set M}
@@ -641,8 +657,9 @@ private theorem IsArcIn.coord_eq_sInf_of_mem_boundary
   rw [(ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff (h.mem y hyK).1).1 hyB]
   exact le_csInf (h.nonempty.image _) (by rintro _ ⟨z, -, rfl⟩; exact (e z).property)
 
-/-- Each endpoint of the interval of coordinates of a component `K` of the complement of `P` is
-the coordinate of a boundary point in `K`, or of a point of `P` one of whose sides has arc `K`. -/
+/-- Each endpoint of the interval of coordinates of a component $`K` of the complement of
+{name (full := TauCeti.CutData.P)}`P` is the coordinate of a boundary point in $`K`, or of a point
+of {name (full := TauCeti.CutData.P)}`P` one of whose sides has arc $`K`. -/
 private theorem CutData.exists_of_endpoint [T2Space M] (D : CutData M) {y : M}
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {α β : ℝ}
     (h : IsArcIn e α β (connectedComponentIn D.Pᶜ y)) {c : ℝ}
@@ -670,7 +687,8 @@ private theorem CutData.exists_of_endpoint [T2Space M] (D : CutData M) {y : M}
         (fun h' ↦ ⟨true, h'⟩) fun h' ↦ ⟨false, h'⟩
     exact Or.inr ⟨z, hzP, b, D.arcOf_inl_eq hzP hb hwK, hzc⟩
 
-/-- The base point of an element of `P × Bool ⊕ ∂M` lies outside `P`. -/
+/-- The base point of an element of $`P \times \mathrm{Bool} \oplus \partial M` lies outside
+{name (full := TauCeti.CutData.P)}`P`. -/
 private theorem CutData.base_notMem (D : CutData M) {B : Finset M}
     (hB : ∀ y ∈ B, y ∈ (𝓡∂ 1).boundary M) {ω : M × Bool ⊕ M}
     (hω : ω ∈ D.ends B) : D.base ω ∉ D.P := by
@@ -679,8 +697,9 @@ private theorem CutData.base_notMem (D : CutData M) {B : Finset M}
     exact disjoint_left.1 ((D.sides p hp).disjoint c) ((D.sides p hp).mem c)
   · exact disjoint_right.1 D.disjoint (hB y hy)
 
-/-- A side, in an arc `K`, of a point `p` of `P` lies in `K`, and the coordinate of `p` is an
-endpoint, not attained by `K`, of the interval of coordinates of `K`. -/
+/-- A side, in an arc {lean}`K`, of a point {lean}`p` of {name (full := TauCeti.CutData.P)}`P` lies
+in {lean}`K`, and the coordinate of {lean}`p` is an endpoint, not attained by {lean}`K`, of the
+interval of coordinates of {lean}`K`. -/
 private theorem CutData.inl_end [T2Space M] (D : CutData M)
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {α β : ℝ} {K : Set M}
     (h : IsArcIn e α β K) (hKP : Disjoint K D.P) {p : M} (hp : p ∈ D.P) {c : Bool}
@@ -692,8 +711,8 @@ private theorem CutData.inl_end [T2Space M] (D : CutData M)
   exact ⟨hJ, h.coord_of_mem_closure (closure_mono hJ ((D.sides p hp).mem_closure c))
     (disjoint_right.1 hKP hp)⟩
 
-/-- A boundary point whose arc is `K` lies in `K`, and its coordinate `0` is the attained infimum
-of the coordinates of `K`. -/
+/-- A boundary point whose arc is {lean}`K` lies in {lean}`K`, and its coordinate $`0` is the
+attained infimum of the coordinates of {lean}`K`. -/
 private theorem CutData.inr_end (D : CutData M)
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {α β : ℝ} {K : Set M}
     (h : IsArcIn e α β K) {y : M} (hy : y ∈ (𝓡∂ 1).boundary M) (hK : D.arcOf (.inr y) = K) :
@@ -702,10 +721,11 @@ private theorem CutData.inr_end (D : CutData M)
   have hyK : y ∈ K := by rw [← hK]; exact mem_connectedComponentIn (disjoint_right.1 D.disjoint hy)
   exact ⟨hyK, h.coord_eq_sInf_of_mem_boundary hyK hy⟩
 
-/-- **Every arc has exactly two ends.** Among the sides of the points of `P` and the boundary
-points, those lying in a given component of the complement of `P` are exactly two: in any chart in
-which the component is an arc, the coordinate of the point of `P` or of the boundary point is a
-bijection onto the two endpoints of the interval of coordinates of the arc. -/
+/-- *Every arc has exactly two ends.* Among the sides of the points of
+{name (full := TauCeti.CutData.P)}`P` and the boundary points, those lying in a given component of
+the complement of {name (full := TauCeti.CutData.P)}`P` are exactly two: in any chart in which the
+component is an arc, the coordinate of the point of {name (full := TauCeti.CutData.P)}`P` or of the
+boundary point is a bijection onto the two endpoints of the interval of coordinates of the arc. -/
 private theorem CutData.injOn_and_image_filter_arcOf [T2Space M] (D : CutData M)
     (hB : ((𝓡∂ 1).boundary M).Finite) {ω₀ : M × Bool ⊕ M}
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {α β : ℝ}
@@ -760,7 +780,8 @@ private theorem CutData.injOn_and_image_filter_arcOf [T2Space M] (D : CutData M)
       · exact ⟨.inl (p, b), Finset.mem_filter.2 ⟨Finset.inl_mem_disjSum.2
           (Finset.mem_product.2 ⟨D.finite.mem_toFinset.2 hp, Finset.mem_univ _⟩), hpb⟩, hpc⟩
 
-/-- Every arc has exactly two ends, the sides of points of `P` and boundary points lying in it. -/
+/-- Every arc has exactly two ends, the sides of points of {name (full := TauCeti.CutData.P)}`P` and
+boundary points lying in it. -/
 private theorem CutData.card_filter_arcOf_eq_two [T2Space M] (D : CutData M)
     (hB : ((𝓡∂ 1).boundary M).Finite) {ω₀ : M × Bool ⊕ M}
     (hω₀ : ω₀ ∈ D.ends hB.toFinset) :
@@ -776,9 +797,10 @@ section Main
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
 
-/-- **A compact one-dimensional manifold has an even number of boundary points.** For a compact
-Hausdorff topological manifold modelled on the half-line `EuclideanHalfSpace 1`, the boundary is
-finite (`ModelWithCorners.finite_boundary_euclideanHalfSpace_one`) and has even cardinality.
+/-- *A compact one-dimensional manifold has an even number of boundary points.* For a compact
+Hausdorff topological manifold modelled on the half-line {lean}`EuclideanHalfSpace 1`, the boundary
+is finite ({name}`ModelWithCorners.finite_boundary_euclideanHalfSpace_one`) and has even
+cardinality.
 
 The Hausdorff hypothesis is necessary: a closed interval with a doubled endpoint is a compact
 non-Hausdorff one-dimensional manifold with three boundary points. -/
@@ -805,41 +827,43 @@ section Orientation
 
 /-! ### Oriented one-dimensional manifolds
 
-An orientation of the interior of a one-dimensional manifold is recorded by a set `𝒪` of charts to
-`ℝ` covering the interior points, whose transition maps are increasing near every common point.
-Along the coordinate of a chart `e` to the half-line, the orientation either increases or
-decreases near each interior point; it is *positive* for `e` there when it increases. -/
+An orientation of the interior of a one-dimensional manifold is recorded by a set $`\mathcal{O}` of
+charts to $`\mathbb{R}` covering the interior points, whose transition maps are increasing near
+every common point. Along the coordinate of a chart $`e` to the half-line, the orientation either
+increases or decreases near each interior point; it is _positive_ for $`e` there when it increases.
+-/
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
   {𝒪 : Set (OpenPartialHomeomorph M ℝ)} {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)}
 
-/-- `𝒪` orients the interior of `M`: its charts cover the interior points, and the transition
-map between any two of them is strictly increasing near every common point. -/
+/-- {lean}`𝒪` orients the interior of {lean}`M`: its charts cover the interior points, and the
+transition map between any two of them is strictly increasing near every common point. -/
 private structure IsOrientation (𝒪 : Set (OpenPartialHomeomorph M ℝ)) : Prop where
   cover : ∀ x ∉ (𝓡∂ 1).boundary M, ∃ c ∈ 𝒪, x ∈ c.source
   compat : ∀ c ∈ 𝒪, ∀ c' ∈ 𝒪, ∀ x ∈ c.source ∩ c'.source, StrictMonoAt (c' ∘ c.symm) (c x)
 
 omit [ChartedSpace (EuclideanHalfSpace 1) M] in
-/-- The orientation `𝒪` points outward at `b`: the charts of `𝒪` are strictly decreasing along
-some injective path leaving `b`. -/
+/-- The orientation {lean}`𝒪` points outward at {lean}`b`: the charts of {lean}`𝒪` are strictly
+decreasing along some injective path leaving {lean}`b`. -/
 private def IsOutward (𝒪 : Set (OpenPartialHomeomorph M ℝ)) (b : M) : Prop :=
   ∃ γ : ℝ → M, ∃ η > 0, γ 0 = b ∧ ContinuousOn γ (Icc 0 η) ∧ InjOn γ (Icc 0 η) ∧
     ∀ s ∈ Ioo 0 η, ∀ c ∈ 𝒪, γ s ∈ c.source → StrictAntiAt (c ∘ γ) s
 
 omit [ChartedSpace (EuclideanHalfSpace 1) M] in
-/-- The orientation `𝒪` points inward at `b`: the charts of `𝒪` are strictly increasing along
-some injective path leaving `b`. -/
+/-- The orientation {lean}`𝒪` points inward at {lean}`b`: the charts of {lean}`𝒪` are strictly
+increasing along some injective path leaving {lean}`b`. -/
 private def IsInward (𝒪 : Set (OpenPartialHomeomorph M ℝ)) (b : M) : Prop :=
   ∃ γ : ℝ → M, ∃ η > 0, γ 0 = b ∧ ContinuousOn γ (Icc 0 η) ∧ InjOn γ (Icc 0 η) ∧
     ∀ s ∈ Ioo 0 η, ∀ c ∈ 𝒪, γ s ∈ c.source → StrictMonoAt (c ∘ γ) s
 
-/-- The orientation `𝒪` increases along the coordinate of the chart `e` near `y`. -/
+/-- The orientation {lean}`𝒪` increases along the coordinate of the chart {lean}`e` near {lean}`y`.
+-/
 private def IsPos (𝒪 : Set (OpenPartialHomeomorph M ℝ))
     (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) (y : M) : Prop :=
   ∃ c ∈ 𝒪, y ∈ c.source ∧ StrictMonoAt (fun s ↦ c (e.symm (normalRay s))) ((e y).val 0)
 
-/-- Near an interior point `y`, a chart `c` to `ℝ` read along the coordinate of `e` is continuous
-and injective, so it is strictly monotone or strictly antitone. -/
+/-- Near an interior point {lean}`y`, a chart {lean}`c` to $`\mathbb{R}` read along the coordinate
+of {lean}`e` is continuous and injective, so it is strictly monotone or strictly antitone. -/
 private theorem exists_strictMonoAt_or_strictAntiAt {c : OpenPartialHomeomorph M ℝ} {y : M}
     (hye : y ∈ e.source) (hy : y ∉ (𝓡∂ 1).boundary M) (hyc : y ∈ c.source) :
     ∃ V ∈ 𝓝 ((e y).val 0), (∀ s ∈ V, e.symm (normalRay s) ∈ c.source) ∧
@@ -861,8 +885,8 @@ private theorem exists_strictMonoAt_or_strictAntiAt {c : OpenPartialHomeomorph M
   exact ⟨V, hV.mem_nhds hyV, fun _ hs ↦ hs.2.2, hcont,
     strictMonoAt_or_strictAntiAt (hV.mem_nhds hyV) hcont hinj⟩
 
-/-- The direction of the orientation along the coordinate of `e` does not depend on the chart of
-`𝒪` used to read it. -/
+/-- The direction of the orientation along the coordinate of {lean}`e` does not depend on the chart
+of {lean}`𝒪` used to read it. -/
 private theorem strictMonoAt_iff_strictMonoAt (h𝒪 : IsOrientation 𝒪)
     {c c' : OpenPartialHomeomorph M ℝ} (hc : c ∈ 𝒪) (hc' : c' ∈ 𝒪) {y : M} (hye : y ∈ e.source)
     (hy : y ∉ (𝓡∂ 1).boundary M) (hyc : y ∈ c.source) (hyc' : y ∈ c'.source) :
@@ -897,8 +921,8 @@ private theorem not_isPos_iff (h𝒪 : IsOrientation 𝒪)
     (a := (e y).val 0)
   tauto
 
-/-- **An orientation is constant along preconnected sets.** On a preconnected set of interior
-points of the domain of `e`, the orientation is positive for `e` everywhere or nowhere. -/
+/-- *An orientation is constant along preconnected sets.* On a preconnected set of interior points
+of the domain of {lean}`e`, the orientation is positive for {lean}`e` everywhere or nowhere. -/
 private theorem isPos_iff_isPos_of_isPreconnected (h𝒪 : IsOrientation 𝒪)
     {S : Set M} (hS : IsPreconnected S) (hSe : S ⊆ e.source)
     (hSB : Disjoint S ((𝓡∂ 1).boundary M)) {y y' : M} (hy : y ∈ S) (hy' : y' ∈ S) :
@@ -969,9 +993,10 @@ private theorem IsArcIn.nonempty_diff_boundary {α β : ℝ} {K : Set M} (h : Is
   rw [(ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff (h.mem w hwK).1).1 hB] at hw
   linarith [(e z).property]
 
-/-- **The orientation at a boundary point of an arc.** Let `b` be a boundary point in an arc `K`
-in the chart `e`, and `γ` an injective path from `b`. At some time `s`, the direction of a chart
-of `𝒪` along `γ` is the direction of the orientation along the arc in the chart `e`. -/
+/-- *The orientation at a boundary point of an arc.* Let {lean}`b` be a boundary point in an arc
+{lean}`K` in the chart {lean}`e`, and {lean}`γ` an injective path from {lean}`b`. At some time $`s`,
+the direction of a chart of {lean}`𝒪` along {lean}`γ` is the direction of the orientation along the
+arc in the chart {lean}`e`. -/
 private theorem IsArcIn.exists_strictMonoAt_iff_isPos (h𝒪 : IsOrientation 𝒪)
     {α β : ℝ} {K : Set M} (h : IsArcIn e α β K) {b : M} (hbK : b ∈ K)
     (hbB : b ∈ (𝓡∂ 1).boundary M) {z₀ : M} (hz₀K : z₀ ∈ K) (hz₀B : z₀ ∉ (𝓡∂ 1).boundary M)
@@ -1021,10 +1046,10 @@ private theorem IsArcIn.exists_strictMonoAt_iff_isPos (h𝒪 : IsOrientation �
     (fun z hz ↦ (h.mem z hz.1).1) disjoint_sdiff_left ⟨hyK, hyB⟩ ⟨hz₀K, hz₀B⟩
 
 omit [ChartedSpace (EuclideanHalfSpace 1) M] in
-/-- **Which end of an arc a point is.** Let `p` be an end of an arc `K` in the chart `e`, and `τ`
-strictly monotone or strictly antitone on `[a, b]`, taking the value `e p` at an endpoint `t` and
-values in the coordinates of `K` elsewhere. Then `p` is the supremum end of `K` exactly when `τ`
-increases towards `t`. -/
+/-- *Which end of an arc a point is.* Let {lean}`p` be an end of an arc {lean}`K` in the chart
+{lean}`e`, and {lean}`τ` strictly monotone or strictly antitone on $`[a, b]`, taking the value
+{lean}`e p` at an endpoint {lean}`t` and values in the coordinates of {lean}`K` elsewhere. Then
+{lean}`p` is the supremum end of {lean}`K` exactly when {lean}`τ` increases towards {lean}`t`. -/
 private theorem IsArcIn.coord_eq_sSup_iff {α β : ℝ} {K : Set M} (h : IsArcIn e α β K) {p : M}
     (hpend : (e p).val 0 = sInf ((fun z ↦ (e z).val 0) '' K) ∨
       (e p).val 0 = sSup ((fun z ↦ (e z).val 0) '' K))
@@ -1051,11 +1076,11 @@ private theorem IsArcIn.coord_eq_sSup_iff {α β : ℝ} {K : Set M} (h : IsArcIn
   · exact iff_of_false (hnsup _ (hI a ha' hab.ne) (htt ▸ hm ha' hb' hab))
       fun h' ↦ hexcl ⟨h'.1 rfl, hm⟩
 
-/-- **Comparing the orientation in two charts.** Let `[a, b]` be an interval of positive
-coordinates of a chart `e'` whose image lies in the domain of a chart `e`, so that the coordinate
-`τ` of `e` along it is strictly monotone or strictly antitone. At a point of the image with
-coordinate `u ∈ (a, b)`, the orientation is positive for `e'` exactly when its positivity for `e`
-agrees with `τ` increasing. -/
+/-- *Comparing the orientation in two charts.* Let $`[a, b]` be an interval of positive coordinates
+of a chart {lean}`e'` whose image lies in the domain of a chart {lean}`e`, so that the coordinate
+$`\tau` of {lean}`e` along it is strictly monotone or strictly antitone. At a point of the image
+with coordinate $`u \in (a, b)`, the orientation is positive for {lean}`e'` exactly when its
+positivity for {lean}`e` agrees with $`\tau` increasing. -/
 private theorem isPos_iff_isPos_iff_strictMonoOn (h𝒪 : IsOrientation 𝒪)
     {e' : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {a b : ℝ} (ha : 0 < a)
     (htarget : ∀ s ∈ Icc a b, normalRay s ∈ e'.target)
@@ -1099,13 +1124,13 @@ private theorem isPos_iff_isPos_iff_strictMonoOn (h𝒪 : IsOrientation 𝒪)
   rw [hpos', hpos, ← hτinc]
   exact hcomp
 
-/-- **The orientation at a side of a cut point.** Let `p` be a point outside an arc `K` in the
-chart `e` but in its closure, read in another chart `e'` at the coordinate `t`, an endpoint of an
-interval `[a, b]` of positive coordinates of `e'` whose other points lie in `K`. Then `p` is the
-end of `K` towards which the orientation points, the supremum of the coordinates of `K` when the
-orientation is positive for `e`, exactly when the orientation along `e'` points from the side
-`[a, b]` towards `p`, that is, when it is positive for `e'` at `p` and `t = b`, or negative and
-`t = a`. -/
+/-- *The orientation at a side of a cut point.* Let {lean}`p` be a point outside an arc {lean}`K` in
+the chart {lean}`e` but in its closure, read in another chart {lean}`e'` at the coordinate
+{lean}`t`, an endpoint of an interval $`[a, b]` of positive coordinates of {lean}`e'` whose other
+points lie in {lean}`K`. Then {lean}`p` is the end of {lean}`K` towards which the orientation
+points, the supremum of the coordinates of {lean}`K` when the orientation is positive for {lean}`e`,
+exactly when the orientation along {lean}`e'` points from the side $`[a, b]` towards {lean}`p`, that
+is, when it is positive for {lean}`e'` at {lean}`p` and $`t = b`, or negative and $`t = a`. -/
 private theorem IsArcIn.side_iff (h𝒪 : IsOrientation 𝒪)
     [T2Space M] {α β : ℝ} {K : Set M} (h : IsArcIn e α β K) {z₀ : M} (hz₀K : z₀ ∈ K)
     (hz₀B : z₀ ∉ (𝓡∂ 1).boundary M) {e' : OpenPartialHomeomorph M (EuclideanHalfSpace 1)}
@@ -1158,11 +1183,12 @@ private theorem IsArcIn.side_iff (h𝒪 : IsOrientation 𝒪)
   clear * -
   tauto
 
-/-- **The outward end of an arc.** Given an orientation with outward boundary points `Bₒ` and
-inward boundary points `Bᵢ`, call outward the side `true` of a cut point `p` if the orientation is
-negative at `p` for the chart at `p`, its side `false` if it is positive, and a boundary point if
-it lies in `Bₒ`. Then an element of `P × Bool ⊕ ∂M` in an arc is outward exactly when it lies at
-the end of the arc towards which the orientation points. -/
+/-- *The outward end of an arc.* Given an orientation with outward boundary points {lean}`Bₒ` and
+inward boundary points {lean}`Bᵢ`, call outward the side {name}`true` of a cut point $`p` if the
+orientation is negative at $`p` for the chart at $`p`, its side {name}`false` if it is positive, and
+a boundary point if it lies in {lean}`Bₒ`. Then an element of
+$`P \times \mathrm{Bool} \oplus \partial M` in an arc is outward exactly when it lies at the end of
+the arc towards which the orientation points. -/
 private theorem CutData.outward_iff [T2Space M] (h𝒪 : IsOrientation 𝒪)
     {Bₒ Bᵢ : Set M} (hB : (𝓡∂ 1).boundary M = Bₒ ∪ Bᵢ)
     (hBₒ : ∀ b ∈ Bₒ, IsOutward 𝒪 b) (hBᵢ : ∀ b ∈ Bᵢ, IsInward 𝒪 b)
@@ -1220,7 +1246,7 @@ private theorem CutData.outward_iff [T2Space M] (h𝒪 : IsOrientation 𝒪)
     rw [hB] at hbB
     exact ⟨hBo, fun hpos ↦ hbB.resolve_right fun hb ↦ hpos (hBi hb)⟩
 
-/-- **Every arc has exactly one end of each kind.** If, read through the coordinates of an arc,
+/-- *Every arc has exactly one end of each kind.* If, read through the coordinates of an arc,
 a property of the sides of cut points and boundary points selects the supremum end or the
 infimum end of the arc, then exactly one of the elements in the arc has it. -/
 private theorem CutData.card_filter_filter_arcOf_eq_one [T2Space M] (D : CutData M)
@@ -1252,8 +1278,8 @@ private theorem CutData.card_filter_filter_arcOf_eq_one [T2Space M] (D : CutData
   exact ⟨fun ⟨hω, hOω⟩ ↦ hinj (Finset.mem_coe.2 hω) (Finset.mem_coe.2 hω₁)
     (((hiff ω hω).1 hOω).trans hv₁.symm), by rintro rfl; exact ⟨hω₁, (hiff _ hω₁).2 hv₁⟩⟩
 
-/-- If every arc has exactly one element with a property `Q`, these elements are as many as the
-arcs. -/
+/-- If every arc has exactly one element with a property {lean}`Q`, these elements are as many as
+the arcs. -/
 private theorem CutData.card_filter_eq_card_image (D : CutData M)
     (hBf : ((𝓡∂ 1).boundary M).Finite) (Q : M × Bool ⊕ M → Prop) [DecidablePred Q]
     (hQ : ∀ ω₀ ∈ D.ends hBf.toFinset,
@@ -1269,8 +1295,8 @@ private theorem CutData.card_filter_eq_card_image (D : CutData M)
   rw [← hQ ω₀ hω₀, Finset.filter_filter, Finset.filter_filter]
   simp only [and_comm]
 
-/-- If a property `Q` holds at exactly one of the two sides of each cut point, the elements with
-it are the cut points and the boundary points with it. -/
+/-- If a property {lean}`Q` holds at exactly one of the two sides of each cut point, the elements
+with it are the cut points and the boundary points with it. -/
 private theorem CutData.card_filter_eq_card_add (D : CutData M)
     (hBf : ((𝓡∂ 1).boundary M).Finite) (Q : M × Bool ⊕ M → Prop) [DecidablePred Q]
     (hQ : ∀ p, (Q (.inl (p, true)) ↔ ¬Q (.inl (p, false)))) :
@@ -1283,7 +1309,7 @@ private theorem CutData.card_filter_eq_card_add (D : CutData M)
   rw [Fintype.sum_bool]
   by_cases h : Q (.inl (p, true)) <;> simp [h, (hQ p).1, (hQ p).not.1]
 
-/-- **A boundary point is not both outward and inward.** The charts of an orientation cannot
+/-- *A boundary point is not both outward and inward.* The charts of an orientation cannot
 decrease along one injective path leaving a boundary point and increase along another. -/
 private theorem CutData.not_and_of_mem_boundary (D : CutData M)
     (h𝒪 : IsOrientation 𝒪) {b : M} (hbB : b ∈ (𝓡∂ 1).boundary M) (hBₒ : IsOutward 𝒪 b)
@@ -1301,21 +1327,22 @@ private theorem CutData.not_and_of_mem_boundary (D : CutData M)
   exact not_strictMonoAt_and_strictAntiAt
     ⟨hiff.2 (hiff'.1 (hγo' s' hs' c' hc' hsc')), hγo s hs c hc hsc⟩
 
-/-- **A compact oriented one-dimensional manifold has as many outward as inward boundary
-points.** Let `M` be a compact Hausdorff topological manifold modelled on the half-line
-`EuclideanHalfSpace 1`. Orient its interior by a set `𝒪` of charts to `ℝ` covering the interior
-points, any two of which have a transition map increasing near every common point. Split the
-boundary into the points `Bₒ` at which the orientation points outward and the points `Bᵢ` at
-which it points inward, detected along an injective path `γ` leaving the boundary point: the
-charts of `𝒪` decrease along `γ` at the points of `Bₒ`, and increase along it at the points of
-`Bᵢ`. Then `Bₒ` and `Bᵢ` have the same number of elements.
+/-- *A compact oriented one-dimensional manifold has as many outward as inward boundary points.* Let
+{lean}`M` be a compact Hausdorff topological manifold modelled on the half-line
+{lean}`EuclideanHalfSpace 1`. Orient its interior by a set {lean}`𝒪` of charts to $`\mathbb{R}`
+covering the interior points, any two of which have a transition map increasing near every common
+point. Split the boundary into the points {lean}`Bₒ` at which the orientation points outward and the
+points {lean}`Bᵢ` at which it points inward, detected along an injective path $`\gamma` leaving the
+boundary point: the charts of {lean}`𝒪` decrease along $`\gamma` at the points of {lean}`Bₒ`, and
+increase along it at the points of {lean}`Bᵢ`. Then {lean}`Bₒ` and {lean}`Bᵢ` have the same number
+of elements.
 
-With the outward-first convention, the points of `Bₒ` carry the boundary sign `1` and those of
-`Bᵢ` the sign `-1`, so this says that the signed boundary count vanishes. It refines the parity
-statement `TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`; for smooth
-oriented manifolds the same count is
-`TauCeti.ncard_setOf_signBasis_eq_one_eq_ncard_setOf_signBasis_eq_neg_one`. No smoothness of the
-atlas is assumed. -/
+With the outward-first convention, the points of {lean}`Bₒ` carry the boundary sign $`1` and those
+of {lean}`Bᵢ` the sign $`-1`, so this says that the signed boundary count vanishes. It refines the
+parity statement {name}`TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`; for
+smooth oriented manifolds the same count is
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.SignedCount")}`TauCeti.ncard_setOf_signBasis_eq_one_eq_ncard_setOf_signBasis_eq_neg_one`.
+No smoothness of the atlas is assumed. -/
 theorem ModelWithCorners.ncard_eq_ncard_boundary_euclideanHalfSpace_one [CompactSpace M]
     [T2Space M] (hcover : ∀ x ∉ (𝓡∂ 1).boundary M, ∃ c ∈ 𝒪, x ∈ c.source)
     (hcompat : ∀ c ∈ 𝒪, ∀ c' ∈ 𝒪, ∀ x ∈ c.source ∩ c'.source, StrictMonoAt (c' ∘ c.symm) (c x))

@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.DeRham.Harmonic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge decomposition of functions
 
-Let `M` be a compact oriented manifold of positive dimension `m` without boundary, with a smooth
+Let $`M` be a compact oriented manifold of positive dimension $`m` without boundary, with a smooth
 Riemannian metric. This file proves the Hodge decomposition in degree zero: every smooth function
 is a harmonic function plus a coexact function,
 
-`f = h + d*b`, `h` locally constant, `b` a smooth one-form
+$`f = h + d\cdot b`, $`h` locally constant, $`b` a smooth one-form
 
-(`TauCeti.harmonicForms_sup_coexactForms_eq_top_zero`). The two summands are independent
-(`TauCeti.disjoint_closedForms_coexactForms`), and there are no exact functions, so this is the
-degree-zero case of `TauCeti.harmonicForms_sup_exactForms_sup_coexactForms_eq_top`.
+({forward}`TauCeti.harmonicForms_sup_coexactForms_eq_top_zero`). The two summands are independent
+({name}`TauCeti.disjoint_closedForms_coexactForms`), and there are no exact functions, so this is
+the degree-zero case of
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Harmonic.HodgeTheorem")}`TauCeti.harmonicForms_sup_exactForms_sup_coexactForms_eq_top`.
 
 The proof uses no elliptic theory beyond the Hodge theorem in the top degree
-(`TauCeti.harmonicForms.toDeRhamCohomology_bijective_top`). The top form `⋆f` is closed, so it is
-a harmonic top form `h'` plus an exact form `dα`. Applying the Hodge star again gives
-`f = ⋆h' - ⋆dα`, where `⋆h'` is a harmonic function and `⋆dα = ± d*(⋆α)` is coexact
-(`TauCeti.SmoothForm.hodgeStar_mextDeriv`).
+({name}`TauCeti.harmonicForms.toDeRhamCohomology_bijective_top`). The top form $`\star f` is closed,
+so it is a harmonic top form $`h'` plus an exact form $`d\alpha`. Applying the Hodge star again
+gives $`f = \star h' - \star d\alpha`, where $`\star h'` is a harmonic function and
+$`\star d\alpha = \pm d^*(\star\alpha)` is coexact ({name}`TauCeti.SmoothForm.hodgeStar_mextDeriv`).
 
 ## Main results
 
-* `TauCeti.harmonicForms_sup_coexactForms_eq_top_zero`: every smooth function is harmonic plus
-  coexact.
-* `TauCeti.isCompl_harmonicForms_coexactForms_zero`: the two summands are complementary.
+* {forward}`TauCeti.harmonicForms_sup_coexactForms_eq_top_zero`: every smooth function is harmonic
+  plus coexact.
+* {forward}`TauCeti.isCompl_harmonicForms_coexactForms_zero`: the two summands are complementary.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.8 (the Hodge decomposition).
 -/
 
@@ -53,9 +57,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] {m l : ℕ}
 
-/-- **The Hodge decomposition of functions.** On a compact oriented manifold of positive dimension
+/-- *The Hodge decomposition of functions.* On a compact oriented manifold of positive dimension
 without boundary, with a smooth Riemannian metric, every smooth function is the sum of a harmonic
-function and a coexact function `d*b`. -/
+function and a coexact function $`d\cdot b`. -/
 theorem harmonicForms_sup_coexactForms_eq_top_zero (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + (l + 1) = m) : harmonicForms o hl ⊔ coexactForms o hl = ⊤ := by
   obtain rfl : m = l + 1 := by omega
@@ -81,9 +85,9 @@ theorem harmonicForms_sup_coexactForms_eq_top_zero (o : Manifold.Orientation I M
     (Submodule.mem_sup_right (Submodule.smul_mem _ _
       ((mem_coexactForms_add_one o hl _).2 ⟨_, rfl⟩)))
 
-/-- **The harmonic and the coexact functions are complementary**: on a compact oriented manifold of
+/-- *The harmonic and the coexact functions are complementary*: on a compact oriented manifold of
 positive dimension without boundary, with a smooth Riemannian metric, every smooth function is
-uniquely a harmonic function plus a coexact function `d*b`. -/
+uniquely a harmonic function plus a coexact function $`d\cdot b`. -/
 theorem isCompl_harmonicForms_coexactForms_zero (o : Manifold.Orientation I M (Fin m))
     (hl : 0 + (l + 1) = m) : IsCompl (harmonicForms o hl) (coexactForms o hl) :=
   ⟨(disjoint_closedForms_coexactForms o hl).mono_left (harmonicForms_le_closedForms o hl),

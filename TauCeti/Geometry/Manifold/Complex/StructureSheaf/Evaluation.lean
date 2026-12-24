@@ -13,22 +13,25 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.Topology.Sheaves.Exact
 import TauCeti.Topology.Sheaves.Skyscraper
 
+set_option doc.verso true
+
 /-!
 # Evaluation of holomorphic sections at a point
 
-Evaluation at `p` gives a surjection from the holomorphic structure sheaf to the skyscraper
-sheaf with fibre `ℂ` at `p`. Its kernel is the sheaf of holomorphic functions vanishing at `p`.
-Thus `0 → 𝓘_p → 𝒪 → ℂ_p → 0` is a short exact sequence of complex vector-space sheaves.
-On a complex curve, `𝓘_p` is the ideal sheaf of the negative point divisor. This is the
-point-evaluation sequence used in computing the cohomology of divisor sheaves.
+Evaluation at $`p` gives a surjection from the holomorphic structure sheaf to the skyscraper sheaf
+with fibre $`\mathbb{C}` at $`p`. Its kernel is the sheaf of holomorphic functions vanishing at
+$`p`. Thus $`0 \to \mathcal{I}_p \to \mathcal{O} \to \mathbb{C}_p \to 0` is a short exact sequence
+of complex vector-space sheaves. On a complex curve, $`\mathcal{I}_p` is the ideal sheaf of the
+negative point divisor. This is the point-evaluation sequence used in computing the cohomology of
+divisor sheaves.
 
-Evaluation is surjective even on sections: on an open containing `p`, any desired value is
+Evaluation is surjective even on sections: on an open containing $`p`, any desired value is
 represented by a constant holomorphic function. No compactness, connectedness, or manifold
 regularity hypothesis is needed.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §16.
+* Otto Forster, _Lectures on Riemann Surfaces_, §16.
 -/
 
 public noncomputable section
@@ -85,13 +88,13 @@ theorem germ_stalkEval (U : Opens X) (hp : p ∈ U) :
 
 variable [∀ U : Opens (TopCat.of X), Decidable (p ∈ U)]
 
-/-- Evaluation of holomorphic sections as a morphism to the skyscraper sheaf at `p`. -/
+/-- Evaluation of holomorphic sections as a morphism to the skyscraper sheaf at {lean}`p`. -/
 def evaluationToSkyscraper : holomorphicStructureSheafModules I X ⟶
     skyscraperSheaf (X := TopCat.of X) p (ModuleCat.of ℂ ℂ) :=
   ⟨StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf
     (X := TopCat.of X) (𝓕 := (holomorphicStructureSheafModules I X).obj) p (stalkEval I X p)⟩
 
-/-- On an open set containing `p`, skyscraper evaluation is ordinary point evaluation. -/
+/-- On an open set containing {lean}`p`, skyscraper evaluation is ordinary point evaluation. -/
 theorem evaluationToSkyscraper_app_of_mem (U : Opens X) (hp : p ∈ U) :
     (evaluationToSkyscraper I X p).hom.app (op U) =
       ModuleCat.ofHom (sectionEval I X p U hp) ≫
@@ -122,8 +125,8 @@ theorem evaluationToSkyscraper_app_surjective (U : Opens X) :
   · intro c
     exact ⟨0, evaluationToSkyscraper_app_eq_of_not_mem I X p U hp 0 c⟩
 
-/-- A section maps to zero under skyscraper evaluation precisely when it vanishes at `p`
-if `p` belongs to its domain. -/
+/-- A section maps to zero under skyscraper evaluation precisely when it vanishes at {lean}`p`
+if {lean}`p` belongs to its domain. -/
 @[simp]
 theorem evaluationToSkyscraper_app_eq_zero_iff (U : Opens X)
     (f : (holomorphicStructureSheafModules I X).obj.obj (op U)) :
@@ -137,7 +140,7 @@ theorem evaluationToSkyscraper_app_eq_zero_iff (U : Opens X)
   · exact iff_of_true (evaluationToSkyscraper_app_eq_of_not_mem I X p U hp f 0)
       (fun h ↦ (hp h).elim)
 
-/-- On every open set, the functions vanishing at `p` are exactly the kernel of evaluation. -/
+/-- On every open set, the functions vanishing at {lean}`p` are exactly the kernel of evaluation. -/
 theorem exact_vanishingSheafι_evaluationToSkyscraper_app (U : Opens X) :
     Function.Exact ((vanishingSheafι I X (Finsupp.single p 1)).hom.app (op U))
       ((evaluationToSkyscraper I X p).hom.app (op U)) := by
@@ -160,7 +163,7 @@ theorem exact_vanishingSheafι_evaluationToSkyscraper_app (U : Opens X) :
     exact (mem_vanishingIdeal_single_one I X p U _).mp
       (vanishingSheafSectionsEquiv I X _ U g).property hp
 
-/-- The inclusion of functions vanishing at `p` followed by evaluation is zero. -/
+/-- The inclusion of functions vanishing at {lean}`p` followed by evaluation is zero. -/
 @[reassoc (attr := simp)]
 theorem vanishingSheafι_evaluationToSkyscraper :
     vanishingSheafι I X (Finsupp.single p 1) ≫ evaluationToSkyscraper I X p = 0 := by
@@ -175,7 +178,7 @@ theorem vanishingSheafι_evaluationToSkyscraper :
     ((vanishingSheafι I X (Finsupp.single p 1)).hom.app U f) = 0
   exact (exact_vanishingSheafι_evaluationToSkyscraper_app I X p U.unop).apply_apply_eq_zero f
 
-/-- The point-evaluation complex `𝓘_p → 𝒪 → ℂ_p`. -/
+/-- The point-evaluation complex $`\mathcal{I}_p \to \mathcal{O} \to \mathbb{C}_p`. -/
 def pointEvaluationSequence : ShortComplex (TopCat.Sheaf (ModuleCat ℂ) (TopCat.of X)) :=
   ShortComplex.mk (vanishingSheafι I X (Finsupp.single p 1)) (evaluationToSkyscraper I X p)
     (vanishingSheafι_evaluationToSkyscraper I X p)
@@ -213,7 +216,7 @@ theorem pointEvaluationSequence_def : pointEvaluationSequence I X p =
     ShortComplex.mk (vanishingSheafι I X (Finsupp.single p 1)) (evaluationToSkyscraper I X p)
       (vanishingSheafι_evaluationToSkyscraper I X p) := (rfl)
 
-/-- The ideal sheaf of `p` is the categorical kernel of point evaluation. -/
+/-- The ideal sheaf of {lean}`p` is the categorical kernel of point evaluation. -/
 def isLimitPointEvaluationKernel : IsLimit (KernelFork.ofι
     (vanishingSheafι I X (Finsupp.single p 1))
     (vanishingSheafι_evaluationToSkyscraper I X p)) :=
@@ -240,7 +243,8 @@ instance evaluationToSkyscraper_epi : Epi (evaluationToSkyscraper I X p) := by
   exact (sheafToPresheaf (Opens.grothendieckTopology X) (ModuleCat ℂ)).epi_of_epi_map
     (NatTrans.epi_of_epi_app (evaluationToSkyscraper I X p).hom)
 
-/-- **The point-evaluation exact sequence** `0 → 𝓘_p → 𝒪 → ℂ_p → 0`. -/
+/-- *The point-evaluation exact sequence*
+$`0 \to \mathcal{I}_p \to \mathcal{O} \to \mathbb{C}_p \to 0`. -/
 theorem pointEvaluationSequence_shortExact : (pointEvaluationSequence I X p).ShortExact where
   exact := ShortComplex.exact_of_f_is_kernel _ (isLimitPointEvaluationKernel I X p)
   mono_f := inferInstanceAs (Mono (vanishingSheafι I X (Finsupp.single p 1)))

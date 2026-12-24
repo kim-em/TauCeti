@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Distribution.Mass.Basic
 public import TauCeti.Geometry.Manifold.Current.ChartPullback
 public import TauCeti.Geometry.Manifold.Current.Measure
 
+set_option doc.verso true
+
 /-!
 # Riemannian mass in a current chart
 
@@ -20,8 +22,8 @@ sets.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§4.1.5, 4.1.7.
-* G. de Rham, *Variétés différentiables*, Chapter III.
+* H. Federer, _Geometric Measure Theory_, §§4.1.5, 4.1.7.
+* G. de Rham, _Variétés différentiables_, Chapter III.
 -/
 
 public noncomputable section

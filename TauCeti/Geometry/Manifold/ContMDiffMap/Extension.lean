@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.ContMDiff.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending local smooth data to global smooth maps
@@ -16,27 +19,27 @@ extend smoothly near every point of that subset. The extension can have topologi
 support inside any prescribed open neighbourhood. This is the partition-of-unity
 step in extending velocities from an embedded submanifold to its ambient manifold.
 
-The construction reduces to Mathlib's `exists_contMDiffMap_forall_mem_convex_of_local`, applied
-to singleton constraints on the closed set and zero constraints off an open neighbourhood whose
-closure lies in the prescribed one.
+The construction reduces to Mathlib's {name}`exists_contMDiffMap_forall_mem_convex_of_local`,
+applied to singleton constraints on the closed set and zero constraints off an open neighbourhood
+whose closure lies in the prescribed one.
 
-The pointwise form needs only one bump function: a function that is smooth on a
-neighbourhood of a point has the germ there of a globally smooth map
-(`ContMDiffOn.exists_contMDiffMap_eventuallyEq`), with no paracompactness assumption.
-A smooth map on an open subset, extended arbitrarily outside it, stays smooth on that subset
-(`ContMDiffMap.contMDiffOn_extend`), and therefore agrees near any point of the open subset with
-the restriction of a global smooth map
-(`ContMDiff.exists_contMDiffMap_eventuallyEq_comp_subtype_val`), or of a globally smooth positive
-function when it is positive (`ContMDiff.exists_contMDiffMap_pos_eventuallyEq_comp_subtype_val`).
-For manifold-valued maps on an open star-convex subset of a finite-dimensional real space,
-`ContMDiffOn.exists_contMDiff_eventuallyEq_of_starConvex` gives a global map agreeing near
-any set closed in the ambient real space and contained in the domain.
-A closed set inside an open set has a smooth `[0, 1]`-valued cutoff equal to one exactly on the
-closed set, with topological support in the open set
-(`IsClosed.exists_contMDiff_tsupport_subset_eq_one_iff`).
-Multiplying by a cutoff with topological support in an open subset `U` turns a smooth map on `U`,
-extended by zero, into a smooth map on the whole manifold (`ContMDiffMap.cutoffExtend`).
-Reference: M. Hirsch, *Differential Topology*, Chapter 2, §2, and Chapter 8, §1.
+The pointwise form needs only one bump function: a function that is smooth on a neighbourhood of a
+point has the germ there of a globally smooth map
+({forward}`ContMDiffOn.exists_contMDiffMap_eventuallyEq`), with no paracompactness assumption. A
+smooth map on an open subset, extended arbitrarily outside it, stays smooth on that subset
+({forward}`ContMDiffMap.contMDiffOn_extend`), and therefore agrees near any point of the open subset
+with the restriction of a global smooth map
+({forward}`ContMDiff.exists_contMDiffMap_eventuallyEq_comp_subtype_val`), or of a globally smooth
+positive function when it is positive
+({forward}`ContMDiff.exists_contMDiffMap_pos_eventuallyEq_comp_subtype_val`). For manifold-valued
+maps on an open star-convex subset of a finite-dimensional real space,
+{forward}`ContMDiffOn.exists_contMDiff_eventuallyEq_of_starConvex` gives a global map agreeing near
+any set closed in the ambient real space and contained in the domain. A closed set inside an open
+set has a smooth $`[0, 1]`-valued cutoff equal to one exactly on the closed set, with topological
+support in the open set ({forward}`IsClosed.exists_contMDiff_tsupport_subset_eq_one_iff`).
+Multiplying by a cutoff with topological support in an open subset $`U` turns a smooth map on $`U`,
+extended by zero, into a smooth map on the whole manifold ({forward}`ContMDiffMap.cutoffExtend`).
+Reference: M. Hirsch, _Differential Topology_, Chapter 2, §2, and Chapter 8, §1.
 -/
 
 public section
@@ -69,9 +72,9 @@ variable {𝕜 E E' F H H' M P : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- A product `ψ • g` is `C^n` on the whole manifold when `ψ` and `g` are `C^n` on an open set `s`
-containing the topological support of `ψ`: multiplying by a cutoff `ψ` globalizes a vector-valued
-map defined on `s`. -/
+/-- A product $`\psi \cdot g` is $`C^n` on the whole manifold when {lean}`ψ` and {lean}`g` are
+$`C^n` on an open set {lean}`s` containing the topological support of {lean}`ψ`: multiplying by a
+cutoff {lean}`ψ` globalizes a vector-valued map defined on {lean}`s`. -/
 theorem ContMDiffOn.contMDiff_smul_of_tsupport_subset {ψ : M → 𝕜} {g : M → F} {s : Set M}
     (hg : ContMDiffOn I 𝓘(𝕜, F) n g s) (hs : IsOpen s)
     (hψ : ContMDiffOn I 𝓘(𝕜) n ψ s) (hψs : tsupport ψ ⊆ s) :
@@ -80,9 +83,10 @@ theorem ContMDiffOn.contMDiff_smul_of_tsupport_subset {ψ : M → 𝕜} {g : M �
   have hxs : x ∈ s := hψs (tsupport_smul_subset_left ψ g hx)
   exact (hψ.contMDiffAt (hs.mem_nhds hxs)).smul (hg.contMDiffAt (hs.mem_nhds hxs))
 
-/-- A product `(x, p) ↦ ψ x • g (x, p)` is `C^n` on the product manifold `M × P` when `ψ` is `C^n`
-on an open set `s ⊆ M` containing `tsupport ψ` and `g` is `C^n` on `s ×ˢ univ`: multiplying by a
-cutoff on the base globalizes a parameterized family defined on `s ×ˢ univ`. -/
+/-- A product $`(x, p) \mapsto \psi x \cdot g (x, p)` is $`C^n` on the product manifold
+$`M \times P` when {lean}`ψ` is $`C^n` on an open set $`s \subseteq M` containing {lean}`tsupport ψ`
+and {lean}`g` is $`C^n` on {lean}`s ×ˢ univ`: multiplying by a cutoff on the base globalizes a
+parameterized family defined on {lean}`s ×ˢ univ`. -/
 theorem ContMDiffOn.contMDiff_smul_fst_of_tsupport_subset
     [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
     [TopologicalSpace P] [ChartedSpace H' P]
@@ -100,28 +104,28 @@ namespace ContMDiffMap
 
 variable {U : TopologicalSpace.Opens M} {σ : M → 𝕜}
 
-/-- **Extension by a cutoff.** For a cutoff `σ` that is `C^n` on an open subset `U` and has
-topological support in `U`, the product of `σ` with a `C^n` map `f` on `U` extended by zero off
-`U`, as a `C^n` map on the whole manifold. -/
+/-- *Extension by a cutoff.* For a cutoff {lean}`σ` that is $`C^n` on an open subset {lean}`U` and
+has topological support in {lean}`U`, the product of {lean}`σ` with a $`C^n` map {lean}`f` on
+{lean}`U` extended by zero off {lean}`U`, as a $`C^n` map on the whole manifold. -/
 noncomputable def cutoffExtend (hσ : ContMDiffOn I 𝓘(𝕜) n σ U) (hσU : tsupport σ ⊆ U)
     (f : C^n⟮I, U; 𝓘(𝕜, F), F⟯) : C^n⟮I, M; 𝓘(𝕜, F), F⟯ :=
   ⟨fun x ↦ σ x • extend Subtype.val f 0 x,
     (contMDiffOn_extend U f 0).contMDiff_smul_of_tsupport_subset U.isOpen hσ hσU⟩
 
-/-- The extension by a cutoff `σ` is `σ` times the extension by zero. -/
+/-- The extension by a cutoff {lean}`σ` is {lean}`σ` times the extension by zero. -/
 theorem coe_cutoffExtend (hσ : ContMDiffOn I 𝓘(𝕜) n σ U) (hσU : tsupport σ ⊆ U)
     (f : C^n⟮I, U; 𝓘(𝕜, F), F⟯) :
     ⇑(cutoffExtend hσ hσU f) = σ • extend Subtype.val f 0 := by
   rfl
 
-/-- On `U`, the extension of `f` by a cutoff `σ` is `σ • f`. -/
+/-- On {lean}`U`, the extension of {lean}`f` by a cutoff {lean}`σ` is $`\sigma \cdot f`. -/
 @[simp]
 theorem cutoffExtend_apply_val (hσ : ContMDiffOn I 𝓘(𝕜) n σ U) (hσU : tsupport σ ⊆ U)
     (f : C^n⟮I, U; 𝓘(𝕜, F), F⟯) (x : U) :
     cutoffExtend hσ hσU f x = σ x • f x := by
   simp [cutoffExtend]
 
-/-- Off `U`, the extension by a cutoff vanishes. -/
+/-- Off {lean}`U`, the extension by a cutoff vanishes. -/
 @[simp]
 theorem cutoffExtend_apply_of_notMem (hσ : ContMDiffOn I 𝓘(𝕜) n σ U) (hσU : tsupport σ ⊆ U)
     (f : C^n⟮I, U; 𝓘(𝕜, F), F⟯) {x : M} (hx : x ∉ U) :
@@ -132,9 +136,9 @@ end ContMDiffMap
 
 end Cutoff
 
-/-- A manifold-valued `C^n` map on an open star-convex subset of a finite-dimensional real
+/-- A manifold-valued $`C^n` map on an open star-convex subset of a finite-dimensional real
 space agrees near any set closed in the ambient space and contained in the domain with a
-globally `C^n` map. -/
+globally $`C^n` map. -/
 theorem ContMDiffOn.exists_contMDiff_eventuallyEq_of_starConvex
     {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -163,8 +167,8 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {n : ℕ∞}
 
-/-- **A smooth germ is the germ of a global smooth map.** A vector-valued function that is `C^n`
-on a neighbourhood of a point agrees near that point with a globally `C^n` map, namely its
+/-- *A smooth germ is the germ of a global smooth map.* A vector-valued function that is $`C^n`
+on a neighbourhood of a point agrees near that point with a globally $`C^n` map, namely its
 product with a smooth bump function supported in that neighbourhood. -/
 theorem ContMDiffOn.exists_contMDiffMap_eventuallyEq {U : Set M} {g : M → F} {x : M}
     (hg : ContMDiffOn I 𝓘(ℝ, F) n g U) (hU : U ∈ 𝓝 x) :
@@ -177,9 +181,9 @@ theorem ContMDiffOn.exists_contMDiffMap_eventuallyEq {U : Set M} {g : M → F} {
   · filter_upwards [β.eventuallyEq_one] with y hy
     simp [hy]
 
-/-- **Smooth germ extension from an open submanifold.** A `C^n` vector-valued function on an open
-submanifold `U` agrees near any point `x : U` with the restriction `G ∘ Subtype.val` of a globally
-`C^n` map `G : C^n⟮I, M; 𝓘(ℝ, F), F⟯`. -/
+/-- *Smooth germ extension from an open submanifold.* A $`C^n` vector-valued function on an open
+submanifold {lean}`U` agrees near any point $`x : U` with the restriction
+{forward_lean}`G ∘ Subtype.val` of a globally $`C^n` map $`G` in {lean}`C^n⟮I, M; 𝓘(ℝ, F), F⟯`. -/
 theorem ContMDiff.exists_contMDiffMap_eventuallyEq_comp_subtype_val
     {U : TopologicalSpace.Opens M} {φ : U → F} {x : U} (hφ : ContMDiff I 𝓘(ℝ, F) n φ) :
     ∃ G : C^n⟮I, M; 𝓘(ℝ, F), F⟯, ((G : M → F) ∘ Subtype.val) =ᶠ[𝓝 x] φ := by
@@ -188,10 +192,10 @@ theorem ContMDiff.exists_contMDiffMap_eventuallyEq_comp_subtype_val
   refine ⟨G, ((continuous_subtypeVal.tendsto x).eventually hG_eq).mono fun y hy ↦ ?_⟩
   simpa [Subtype.val_injective.extend_apply] using hy
 
-/-- **Positive smooth germ extension from an open submanifold.** A positive `C^n` function on an
-open submanifold `U` agrees near any point `x : U` with the restriction `G ∘ Subtype.val` of a
-globally `C^n` positive function `G : C^n⟮I, M; 𝓘(ℝ), ℝ⟯`, obtained by extending `log ∘ φ` and
-exponentiating. -/
+/-- *Positive smooth germ extension from an open submanifold.* A positive $`C^n` function on an open
+submanifold {lean}`U` agrees near any point $`x : U` with the restriction
+{forward_lean}`G ∘ Subtype.val` of a globally $`C^n` positive function $`G` in
+{lean}`C^n⟮I, M; 𝓘(ℝ), ℝ⟯`, obtained by extending $`\log \circ \varphi` and exponentiating. -/
 theorem ContMDiff.exists_contMDiffMap_pos_eventuallyEq_comp_subtype_val
     {U : TopologicalSpace.Opens M} {φ : U → ℝ} {x : U}
     (hφ : ContMDiff I 𝓘(ℝ) n φ) (hφ_pos : ∀ y, 0 < φ y) :
@@ -204,7 +208,7 @@ theorem ContMDiff.exists_contMDiffMap_pos_eventuallyEq_comp_subtype_val
   rw [hy, Real.exp_log (hφ_pos y)]
 
 /-- Locally smoothly extendible vector-valued data on a closed set have a global
-`C^n` extension supported inside any prescribed open neighbourhood of that set.
+$`C^n` extension supported inside any prescribed open neighbourhood of that set.
 No regularity is required of the original function away from the closed set. -/
 theorem IsClosed.exists_contMDiffMap_eqOn [SigmaCompactSpace M] {s U : Set M} (hs : IsClosed s)
     {g : M → F} (hU : IsOpen U) (hsU : s ⊆ U)
@@ -235,7 +239,7 @@ theorem IsClosed.exists_contMDiffMap_eqOn [SigmaCompactSpace M] {s U : Set M} (h
 namespace ContMDiffMap
 
 /-- If every compact subset is eventually contained in the smooth locus of the sequence,
-choose a subsequence with global `C^n` representatives that eventually agree as germs on
+choose a subsequence with global $`C^n` representatives that eventually agree as germs on
 every compact subset. -/
 theorem exists_strictMono_contMDiffMap_eventuallyEq_on_compacts
     [SigmaCompactSpace M]
@@ -264,8 +268,8 @@ theorem exists_strictMono_contMDiffMap_eventuallyEq_on_compacts
 
 end ContMDiffMap
 
-/-- **Smooth cutoffs.** A closed set inside an open set of a Hausdorff sigma-compact manifold has
-a smooth cutoff with values in `[0, 1]`, topological support in the open set, and equal to one
+/-- *Smooth cutoffs.* A closed set inside an open set of a Hausdorff sigma-compact manifold has
+a smooth cutoff with values in $`[0, 1]`, topological support in the open set, and equal to one
 exactly on the closed set. -/
 theorem IsClosed.exists_contMDiff_tsupport_subset_eq_one_iff [SigmaCompactSpace M] {A U : Set M}
     (hA : IsClosed A) (hU : IsOpen U) (hAU : A ⊆ U) :

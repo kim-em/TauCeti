@@ -9,19 +9,23 @@ public import TauCeti.Geometry.Manifold.Complex.TwoFormHermitianForm
 public import TauCeti.Geometry.Manifold.DifferentialForm.Continuity
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Tangent.CoordChange
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.CoordChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the Hermitian form of a continuous two-form
 
-Let `X` be a complex manifold modelled on `𝓘(ℂ, E)` and `α` a continuous real two-form on `X`.
-The Hermitian forms `H_α(x)` (`TauCeti.twoFormHermitianForm`) act on different tangent spaces, so
-to compare them near `x₀` we read them in the chart at `x₀`, through the tangent coordinate change
-`B x` from the chart at `x₀` to the chart at `x`. In these coordinates `H_α(x)` is continuous at
-`x₀`: `H_α(x)(B x u, B x v) → H_α(x₀)(u, v)`
-(`TauCeti.IsSmoothForm.tendsto_twoFormHermitianForm_tangentCoordChange`). This follows from
-continuity of `α` evaluated along converging tangent vectors (`TauCeti.IsSmoothForm.tendsto_apply`,
-`TangentBundle.tendsto_mk_tangentCoordChange`), since the real and complex tangent coordinate
-changes agree on chart overlaps.
+Let $`X` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)` and $`\alpha` a continuous
+real two-form on $`X`. The Hermitian forms $`H_{\alpha}(x)` ({name}`TauCeti.twoFormHermitianForm`)
+act on different tangent spaces, so to compare them near $`x_0` we read them in the chart at $`x_0`,
+through the tangent coordinate change $`B(x)` from the chart at $`x_0` to the chart at $`x`. In
+these coordinates $`H_{\alpha}(x)` is continuous at $`x_0`:
+$`H_{\alpha}(x)(B x u, B x v) \to H_{\alpha}(x_0)(u, v)`
+({forward}`TauCeti.IsSmoothForm.tendsto_twoFormHermitianForm_tangentCoordChange`). This follows from
+continuity of $`\alpha` evaluated along converging tangent vectors
+({name}`TauCeti.IsSmoothForm.tendsto_apply`, {name}`TangentBundle.tendsto_mk_tangentCoordChange`),
+since the real and complex tangent coordinate changes agree on chart overlaps.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) 1 X]
 
-/-- **The Hermitian form of a continuous two-form, read in the chart at `x₀`, is continuous at
-`x₀`**: `H_α(x)(B x u, B x v) → H_α(x₀)(u, v)`. -/
+/-- *The Hermitian form of a continuous two-form, read in the chart at {lean}`x₀`, is continuous at
+{lean}`x₀`*: $`H_{\alpha}(x)(B x u, B x v) \to H_{\alpha}(x_0)(u, v)`. -/
 theorem IsSmoothForm.tendsto_twoFormHermitianForm_tangentCoordChange
     {α : RoughForm 𝓘(ℝ, E) X ℝ 2} (hα : IsSmoothForm 𝓘(ℝ, E) 0 α) (x₀ : X) (u v : E) :
     Tendsto (fun x ↦ twoFormHermitianForm E α x (tangentCoordChange 𝓘(ℂ, E) x₀ x x u)

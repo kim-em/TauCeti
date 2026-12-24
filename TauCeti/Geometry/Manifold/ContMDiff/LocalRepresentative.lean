@@ -9,24 +9,28 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.Compactness.Lindelof
 import TauCeti.MeasureTheory.Function.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gluing local `Cⁿ` representatives on a manifold
+# Gluing local $`C^n` representatives on a manifold
 
-A function on a manifold that agrees almost everywhere near each point with a `Cⁿ` function
-agrees almost everywhere with a single globally `Cⁿ` function. Two local representatives are
+A function on a manifold that agrees almost everywhere near each point with a $`C^n` function
+agrees almost everywhere with a single globally $`C^n` function. Two local representatives are
 continuous and agree almost everywhere on their common open domain, so for a measure that charges
 every nonempty open set they agree everywhere there, and on the Lindelöf manifold they glue to one
-representative (`IsLindelof.exists_ae_eq_and_eqOn_of_forall_ae_eq_continuousOn`).
+representative ({name}`IsLindelof.exists_ae_eq_and_eqOn_of_forall_ae_eq_continuousOn`).
 
 This is how regularity proved in charts, for instance by Euclidean elliptic regularity, becomes
-regularity of one representative on the whole manifold. The case `n = 0` glues continuous
-representatives. It is the manifold counterpart of `TauCeti.exists_contDiffOn_ae_eq_of_locally`.
+regularity of one representative on the whole manifold. The case $`n = 0` glues continuous
+representatives. It is the manifold counterpart of
+{name (scope := "TauCeti.MeasureTheory.Function.LocalRepresentative")}`TauCeti.exists_contDiffOn_ae_eq_of_locally`.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_ae_eq_of_locally`: local `Cⁿ` representatives glue to a global `Cⁿ`
-  representative.
+* {forward}`TauCeti.exists_contMDiff_ae_eq_of_locally`: local $`C^n` representatives glue to a
+  global $`C^n` representative.
 
 ## Attribution
 
@@ -50,10 +54,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [T2Space N]
   {μ : Measure M} [μ.IsOpenPosMeasure] {n : WithTop ℕ∞} {u : M → N}
 
-/-- **Gluing local `Cⁿ` representatives on a manifold.** If near each point of `M` the function
-`u` agrees almost everywhere with a function that is `Cⁿ` on a neighbourhood of that point, then
-`u` agrees almost everywhere with a single globally `Cⁿ` function. The measure must charge every
-nonempty open set. -/
+/-- *Gluing local $`C^n` representatives on a manifold.* If near each point of {lean}`M` the
+function {lean}`u` agrees almost everywhere with a function that is $`C^n` on a neighbourhood of
+that point, then {lean}`u` agrees almost everywhere with a single globally $`C^n` function. The
+measure must charge every nonempty open set. -/
 theorem exists_contMDiff_ae_eq_of_locally
     (h : ∀ x, ∃ U ∈ 𝓝 x, ∃ g : M → N, ContMDiffOn I I' n g U ∧ u =ᵐ[μ.restrict U] g) :
     ∃ g : M → N, ContMDiff I I' n g ∧ u =ᵐ[μ] g := by

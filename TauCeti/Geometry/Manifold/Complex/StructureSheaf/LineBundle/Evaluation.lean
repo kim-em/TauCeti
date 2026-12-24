@@ -13,18 +13,21 @@ import Mathlib.Topology.Sheaves.LocallySurjective
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Evaluation of holomorphic bundle sections
 
-Evaluation at a point `p` gives a morphism from the sheaf of holomorphic sections of a
-holomorphic vector bundle `V` to the skyscraper sheaf with fibre `V p`. This morphism is an
+Evaluation at a point $`p` gives a morphism from the sheaf of holomorphic sections of a
+holomorphic vector bundle $`V` to the skyscraper sheaf with fibre $`V(p)`. This morphism is an
 epimorphism: a constant section in a local holomorphic frame realizes every fibre value.
-Its kernel on each open set consists of the sections vanishing at `p` when that open contains
-`p`. For a point-twisted line bundle, this evaluation extracts the newly permitted coefficient.
+Its kernel on each open set consists of the sections vanishing at $`p` when that open contains
+$`p`. For a point-twisted line bundle, this evaluation extracts the newly permitted coefficient.
 
 The construction follows the stalk evaluation for the holomorphic structure sheaf in
-`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Evaluation`, with values in the original
-bundle fibre. The local interpretation is that of Forster, *Lectures on Riemann Surfaces*, §16.
+{module -checked}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Evaluation`, with values in the
+original bundle fibre. The local interpretation is that of Forster, _Lectures on Riemann Surfaces_,
+§16.
 -/
 
 public noncomputable section
@@ -70,13 +73,13 @@ theorem germ_stalkEval (p : X) (U : Opens X) (hp : p ∈ U) :
 
 variable (p : X) [∀ U : Opens (TopCat.of X), Decidable (p ∈ U)]
 
-/-- Evaluation as a morphism to the skyscraper sheaf with fibre `V p` at `p`. -/
+/-- Evaluation as a morphism to the skyscraper sheaf with fibre {lean}`V p` at {lean}`p`. -/
 def evaluationToSkyscraper : holomorphicSectionSheaf I F V ⟶
     skyscraperSheaf (X := TopCat.of X) p (ModuleCat.of ℂ (V p)) :=
   ⟨StalkSkyscraperPresheafAdjunctionAuxs.toSkyscraperPresheaf
     (X := TopCat.of X) p (stalkEval I F V p)⟩
 
-/-- On an open containing `p`, skyscraper evaluation is ordinary evaluation in the fibre. -/
+/-- On an open containing {lean}`p`, skyscraper evaluation is ordinary evaluation in the fibre. -/
 theorem evaluationToSkyscraper_app_of_mem (U : Opens X) (hp : p ∈ U) :
     (evaluationToSkyscraper I F V p).hom.app (op U) =
       ModuleCat.ofHom (sectionEval I F V U p hp) ≫
@@ -87,7 +90,7 @@ theorem evaluationToSkyscraper_app_of_mem (U : Opens X) (hp : p ∈ U) :
   exact dite_eq_left hp
 
 /-- On global sections, skyscraper evaluation followed by the identification of the global
-sections of the skyscraper with the fibre is evaluation at `p`. -/
+sections of the skyscraper with the fibre is evaluation at {lean}`p`. -/
 theorem evaluationToSkyscraper_app_top_comp_skyscraperSheafGlobalSectionsIso_hom :
     (evaluationToSkyscraper I F V p).hom.app (op ⊤) ≫
         (Topology.skyscraperSheafGlobalSectionsIso (X := TopCat.of X) p _).hom =
@@ -95,8 +98,8 @@ theorem evaluationToSkyscraper_app_top_comp_skyscraperSheafGlobalSectionsIso_hom
   rw [evaluationToSkyscraper_app_of_mem _ _ _ _ _ (Opens.mem_top p)]
   simp [Topology.skyscraperSheafGlobalSectionsIso_hom]
 
-/-- The kernel of skyscraper evaluation consists exactly of the sections vanishing at `p`
-when their domain contains `p`. -/
+/-- The kernel of skyscraper evaluation consists exactly of the sections vanishing at {lean}`p`
+when their domain contains {lean}`p`. -/
 @[simp]
 theorem evaluationToSkyscraper_app_eq_zero_iff (U : Opens X)
     (s : (holomorphicSectionSheaf I F V).obj.obj (op U)) :

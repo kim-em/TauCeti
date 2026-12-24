@@ -10,22 +10,25 @@ public import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over connected components depending on a parameter
 
-Let `M` be a manifold whose connected components are compact, for instance a compact manifold,
-with a measure `μ` finite on compact sets, and let `F : M × P → V` be a `C^n` function of a point
-of `M` and a parameter in a manifold `P`, possibly with boundary and corners. This file shows that
-integrating `F` over the connected component of the point,
+Let $`M` be a manifold whose connected components are compact, for instance a compact manifold, with
+a measure $`\mu` finite on compact sets, and let $`F : M \times P \to V` be a $`C^n` function of a
+point of $`M` and a parameter in a manifold $`P`, possibly with boundary and corners. This file
+shows that integrating $`F` over the connected component of the point,
 
-`(x, p) ↦ ∫ y in M_x, F (y, p) ∂μ`, where `M_x` is the connected component of `x`,
+$`(x, p) \mapsto \int_{y \in M_x} F(y, p) \, d\mu`, where $`M_x` is the connected component of $`x`,
 
-is again `C^n` (`ContMDiff.setIntegral_connectedComponent`), and so is the average
-`(x, p) ↦ ⨍ y in M_x, F (y, p) ∂μ` (`ContMDiff.setAverage_connectedComponent`). In the point the
-function is locally constant, since the connected components of a manifold are open; in the
-parameter it is an integral over a fixed compact set, which is `C^n` by
-`IsCompact.contMDiffAt_parametric_setIntegral`.
+is again $`C^n` ({forward}`ContMDiff.setIntegral_connectedComponent`), and so is the average
+$`(x, p) \mapsto \unicode{x2A0D}_{y \in M_x} F(y, p) \, d\mu`
+({forward}`ContMDiff.setAverage_connectedComponent`). In the point the function is locally constant,
+since the connected components of a manifold are open; in the parameter it is an integral over a
+fixed compact set, which is $`C^n` by {name}`IsCompact.contMDiffAt_parametric_setIntegral`.
 
 Subtracting the componentwise average normalizes a smooth family of functions to have integral
 zero over every component, jointly smoothly in the parameter: this is how families of primitives
@@ -47,10 +50,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [ChartedSpace HP P] {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {n : ℕ∞} [IsManifold I n M] [IsManifold IP n P] {F : M × P → V}
 
-/-- **Integrals over a compact connected component depending on a parameter.** If `F` is `C^n`
-at every point `(y, p₀)` with `y` in the connected component of `x₀`, and that component is
-compact, then `(x, p) ↦ ∫ y in M_x, F (y, p) ∂μ`, the integral over the connected component `M_x`
-of `x`, is `C^n` at `(x₀, p₀)`. -/
+/-- *Integrals over a compact connected component depending on a parameter.* If {lean}`F` is $`C^n`
+at every point $`(y, p_0)` with $`y` in the connected component of {lean}`x₀`, and that component is
+compact, then $`(x, p) \mapsto \int_{y \in M_x} F(y, p) \, d\mu`, the integral over the connected
+component $`M_x` of $`x`, is $`C^n` at $`(x_0, p_0)`. -/
 theorem contMDiffAt_setIntegral_connectedComponent [IsFiniteMeasureOnCompacts μ] {x₀ : M}
     {p₀ : P} (hK : IsCompact (connectedComponent x₀))
     (hF : ∀ y ∈ connectedComponent x₀, ContMDiffAt (I.prod IP) 𝓘(ℝ, V) n F (y, p₀)) :
@@ -67,9 +70,11 @@ theorem contMDiffAt_setIntegral_connectedComponent [IsFiniteMeasureOnCompacts μ
     univ_mem] with z hz
   rw [Function.comp_apply, connectedComponent_eq hz.1]
 
-/-- **Integrals over connected components depending on a parameter.** On a compact manifold `M`
-with a finite measure, if `F : M × P → V` is `C^n`, then so is
-`(x, p) ↦ ∫ y in M_x, F (y, p) ∂μ`, the integral over the connected component `M_x` of `x`. -/
+/-- *Integrals over connected components depending on a parameter.* On a compact manifold {lean}`M`
+with a finite measure, if $`F : M \times P \to V` is $`C^n`, then so is
+$`(x, p) \mapsto \int_{y \in M_x} F(y, p) \, d\mu`, the integral over the connected component $`M_x`
+of {lean}`x`.
+-/
 theorem _root_.ContMDiff.setIntegral_connectedComponent [CompactSpace M] [IsFiniteMeasure μ]
     (hF : ContMDiff (I.prod IP) 𝓘(ℝ, V) n F) :
     ContMDiff (I.prod IP) 𝓘(ℝ, V) n
@@ -77,9 +82,10 @@ theorem _root_.ContMDiff.setIntegral_connectedComponent [CompactSpace M] [IsFini
   contMDiffAt_setIntegral_connectedComponent isClosed_connectedComponent.isCompact
     fun y _ ↦ hF (y, z.2)
 
-/-- **Averages over connected components depending on a parameter.** On a compact manifold `M`
-with a finite measure, if `F : M × P → V` is `C^n`, then so is
-`(x, p) ↦ ⨍ y in M_x, F (y, p) ∂μ`, the average over the connected component `M_x` of `x`. -/
+/-- *Averages over connected components depending on a parameter.* On a compact manifold {lean}`M`
+with a finite measure, if $`F : M \times P \to V` is $`C^n`, then so is
+$`(x, p) \mapsto \unicode{x2A0D}_{y \in M_x} F(y, p) \, d\mu`, the average over the connected
+component $`M_x` of {lean}`x`. -/
 theorem _root_.ContMDiff.setAverage_connectedComponent [CompactSpace M] [IsFiniteMeasure μ]
     (hF : ContMDiff (I.prod IP) 𝓘(ℝ, V) n F) :
     ContMDiff (I.prod IP) 𝓘(ℝ, V) n

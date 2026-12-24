@@ -9,57 +9,64 @@ public import TauCeti.Geometry.Manifold.Complex.TotallyReal.Basic
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Coordinates
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff
 public import TauCeti.LinearAlgebra.TotallyReal.Frame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `J`-normal exponential tube of a totally real submanifold
+# The $`J`-normal exponential tube of a totally real submanifold
 
-Let `J` be an almost complex structure on a Riemannian manifold `M` and `ι : N → M` a totally real
-embedding, so that `T_{ι y} M = dι (T_y N) ⊕ J dι (T_y N)` at every point. McDuff and Salamon
-parametrize a neighbourhood of `L = ι (N)` by the **`J`-normal exponential**
+Let $`J` be an almost complex structure on a Riemannian manifold $`M` and $`\iota : N \to M` a
+totally real embedding, so that $`T_{\iota y} M = d\iota (T_y N) \oplus J\, d\iota (T_y N)` at every
+point. McDuff and Salamon parametrize a neighbourhood of $`L = \iota (N)` by the *$`J`-normal
+exponential*
 
-`(y, v) ↦ exp_{ι y} (J dι_y v)`,
+$`(y, v) \mapsto \exp_{\iota y} (J\, d\iota_y v)`,
 
-defined on the tangent bundle of `N` (`TauCeti.ContMDiffAlmostComplexStructure.normalExp`): a
-tangent vector `v` of `L` is turned by `J` into a normal direction and followed along the geodesic
-of the ambient metric. This is the tube in which the boundary primitive and the boundary
-estimates for `J`-holomorphic curves with boundary on `L` are written.
+defined on the tangent bundle of $`N`
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.normalExp`): a tangent vector $`v` of $`L` is
+turned by $`J` into a normal direction and followed along the geodesic of the ambient metric. This
+is the tube in which the boundary primitive and the boundary estimates for $`J`-holomorphic curves
+with boundary on $`L` are written.
 
-* **The zero section.** The tube sends the zero section to the submanifold,
-  `exp_{ι y} (J dι_y 0) = ι y` (`TauCeti.ContMDiffAlmostComplexStructure.normalExp_zeroSection`).
-* **Regularity.** Its natural domain, the vectors `v` with `J dι_y v` in the domain of the ambient
-  exponential, is open and contains the zero section, and the tube is `C^m` there when `J` is `C^m`
-  and `ι` is `C^(m + 1)` (`TauCeti.ContMDiffAlmostComplexStructure.contMDiffOn_normalExp`).
-* **The differential along the zero section.** In the splitting of the tangent space of the tangent
-  bundle along its zero section, the differential of the tube at `(y, 0)` sends `(u, v)` to
-  `dι_y u + J dι_y v`
-  (`TauCeti.ContMDiffAlmostComplexStructure.mfderiv_normalExp_zeroSection_apply`).
-  Since `dι_y (T_y N)` is maximal totally real, this is the bijective doubled frame
-  (`TauCeti.IsMaximalTotallyReal.bijective_coprod`), so the differential is invertible
-  (`TauCeti.ContMDiffAlmostComplexStructure.isInvertible_mfderiv_normalExp_zeroSection`).
-* **Tube coordinates.** Hence the tube is a local diffeomorphism at every point of the zero section
-  (`TauCeti.ContMDiffAlmostComplexStructure.isLocalDiffeomorphAt_normalExp_zeroSection`), and it is
-  a diffeomorphism from an open neighbourhood of the whole zero section onto an open neighbourhood
-  of `L` inside any prescribed one
-  (`TauCeti.ContMDiffAlmostComplexStructure.exists_partialDiffeomorph_normalExp_subset`). For a
-  fibre metric on `TN` this neighbourhood can be taken to be an open disc bundle of positive
+* *The zero section.* The tube sends the zero section to the submanifold,
+  $`\exp_{\iota y} (J\, d\iota_y 0) = \iota y`
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructure.normalExp_zeroSection`).
+* *Regularity.* Its natural domain, the vectors $`v` with $`J\, d\iota_y v` in the domain of the
+  ambient exponential, is open and contains the zero section, and the tube is $`C^m` there when $`J`
+  is $`C^m` and $`\iota` is $`C^{m + 1}`
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructure.contMDiffOn_normalExp`).
+* *The differential along the zero section.* In the splitting of the tangent space of the tangent
+  bundle along its zero section, the differential of the tube at $`(y, 0)` sends $`(u, v)` to
+  $`d\iota_y u + J\, d\iota_y v`
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructure.mfderiv_normalExp_zeroSection_apply`).
+  Since $`d\iota_y (T_y N)` is maximal totally real, this is the bijective doubled frame
+  ({name}`TauCeti.IsMaximalTotallyReal.bijective_coprod`), so the differential is invertible
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructure.isInvertible_mfderiv_normalExp_zeroSection`).
+* *Tube coordinates.* Hence the tube is a local diffeomorphism at every point of the zero section
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructure.isLocalDiffeomorphAt_normalExp_zeroSection`),
+  and it is a diffeomorphism from an open neighbourhood of the whole zero section onto an open
+  neighbourhood of $`L` inside any prescribed one
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructure.exists_partialDiffeomorph_normalExp_subset`).
+  For a fibre metric on $`TN` this neighbourhood can be taken to be an open disc bundle of positive
   smooth radius
-  (`TauCeti.ContMDiffAlmostComplexStructure.exists_partialDiffeomorph_normalExp_norm_lt_subset`).
-  Neither compactness nor closedness of `L` is needed.
-* **The orthogonal realization.** When the ambient metric makes `J dι (T N)` orthogonal to
-  `dι (T N)`, as the metrics of
-  `TauCeti.IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal` do, the
-  vector `J dι_y v` is the orthogonal representative of its normal class, and the tube is the
-  normal exponential of the embedding read through the fibrewise isomorphism
-  `v ↦ [J dι_y v]` from `T_y N` onto the normal space
-  (`TauCeti.ContMDiffAlmostComplexStructure.normalExp_eq_smoothEmbedding_normalExp`,
-  `TauCeti.IsMaximalTotallyRealMap.tangentEquivNormalSpace`).
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructure.exists_partialDiffeomorph_normalExp_norm_lt_subset`).
+  Neither compactness nor closedness of $`L` is needed.
+* *The orthogonal realization.* When the ambient metric makes $`J\, d\iota (T N)` orthogonal to
+  $`d\iota (T N)`, as the metrics of
+  {name (scope := "TauCeti.Geometry.Manifold.Complex.TotallyReal.Metric")}`TauCeti.IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal`
+  do, the vector $`J\, d\iota_y v` is the orthogonal representative of its normal class, and the
+  tube is the normal exponential of the embedding read through the fibrewise isomorphism
+  $`v \mapsto [J\, d\iota_y v]` from $`T_y N` onto the normal space
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructure.normalExp_eq_smoothEmbedding_normalExp`,
+  {name}`TauCeti.IsMaximalTotallyRealMap.tangentEquivNormalSpace`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  AMS Colloquium Publications 52 (2012), Section 4.3 (the boundary estimates, set up in the
-  exponential tube of a totally real submanifold for a metric making `J T L` orthogonal to `T L`).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
+  Colloquium Publications 52 (2012), Section 4.3 (the boundary estimates, set up in the exponential
+  tube of a totally real submanifold for a metric making $`J\, T L` orthogonal to $`T L`).
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public noncomputable section
@@ -80,34 +87,35 @@ variable {E H M F H' N : Type*}
 
 /-! ### The tube map and its domain -/
 
-/-- The **`J`-normal exponential** of a map `ι : N → M`: the tangent vector `v` at `y` goes to
-`exp_{ι y} (J dι_y v)`, the ambient exponential of its image under `J ∘ dι_y`. For a totally real
-embedding `ι` the vectors `J dι_y v` span a complement of the tangent image of `ι`, and this map
-parametrizes a tube around the submanifold `ι (N)`. Outside its natural domain
-(`TauCeti.ContMDiffAlmostComplexStructure.normalExpDomain`) it takes the base point `ι y` as a junk
-value, following `TauCeti.Manifold.riemannianExp`. -/
+/-- The *{lean}`J`-normal exponential* of a map $`\iota : N \to M`: the tangent vector $`v` at $`y`
+goes to $`\exp_{\iota y} (J\, d\iota_y v)`, the ambient exponential of its image under
+$`J \circ d\iota_y`. For a totally real embedding {lean}`ι` the vectors $`J\, d\iota_y v` span a
+complement of the tangent image of {lean}`ι`, and this map parametrizes a tube around the
+submanifold $`\iota (N)`. Outside its natural domain
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.normalExpDomain`) it takes the base point
+$`\iota y` as a junk value, following {name}`TauCeti.Manifold.riemannianExp`. -/
 def normalExp (p : TangentBundle I' N) : M :=
   Manifold.riemannianExp I M (ι p.proj) (J (ι p.proj) (mfderiv I' I ι p.proj p.snd))
 
-/-- The `J`-normal exponential is the ambient exponential of `J dι v`. -/
+/-- The {lean}`J`-normal exponential is the ambient exponential of $`J\, d\iota\, v`. -/
 theorem normalExp_apply (p : TangentBundle I' N) :
     J.normalExp ι p =
       Manifold.riemannianExp I M (ι p.proj) (J (ι p.proj) (mfderiv I' I ι p.proj p.snd)) :=
   (rfl)
 
-/-- The natural domain of the `J`-normal exponential: the tangent vectors `v` at `y` for which
-`J dι_y v` lies in the domain of the ambient exponential at `ι y`. -/
+/-- The natural domain of the {lean}`J`-normal exponential: the tangent vectors $`v` at $`y` for
+which $`J\, d\iota_y v` lies in the domain of the ambient exponential at $`\iota y`. -/
 def normalExpDomain : Set (TangentBundle I' N) :=
   {p | J (ι p.proj) (mfderiv I' I ι p.proj p.snd) ∈ Manifold.expDomain I M (ι p.proj)}
 
-/-- Membership in the natural domain of the `J`-normal exponential. -/
+/-- Membership in the natural domain of the {lean}`J`-normal exponential. -/
 @[simp]
 theorem mem_normalExpDomain (p : TangentBundle I' N) :
     p ∈ J.normalExpDomain ι ↔
       J (ι p.proj) (mfderiv I' I ι p.proj p.snd) ∈ Manifold.expDomain I M (ι p.proj) :=
   Iff.rfl
 
-/-- The zero section lies in the natural domain of the `J`-normal exponential. -/
+/-- The zero section lies in the natural domain of the {lean}`J`-normal exponential. -/
 theorem zeroSection_mem_normalExpDomain (y : N) :
     zeroSection F (TangentSpace I' (M := N)) y ∈ J.normalExpDomain ι := by
   -- The fibre value of the zero section is the zero of the fibre over its projection, which is
@@ -116,7 +124,7 @@ theorem zeroSection_mem_normalExpDomain (y : N) :
   simp
 
 variable [I.Boundaryless] [T2Space M] in
-/-- **The tube sends the zero section to the submanifold.** -/
+/-- *The tube sends the zero section to the submanifold.* -/
 @[simp]
 theorem normalExp_zeroSection (y : N) :
     J.normalExp ι (zeroSection F (TangentSpace I' (M := N)) y) = ι y := by
@@ -139,8 +147,8 @@ variable [IsManifold I' 1 N] {k : ℕ∞ω}
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- Turning the tangent vectors of `N` into vectors of `M` by `J ∘ dι` is `C^m` on the tangent
-bundles when `J` is `C^m` and `ι` is `C^(m + 1)`. -/
+/-- Turning the tangent vectors of {lean}`N` into vectors of {lean}`M` by $`J \circ d\iota` is
+$`C^m` on the tangent bundles when {lean}`J` is $`C^m` and {lean}`ι` is $`C^{m + 1}`. -/
 private theorem contMDiff_apply_mfderiv {m : ℕ∞} (hmn : m ≤ n) (hι : ContMDiff I' I k ι)
     (hk : (m : ℕ∞ω) + 1 ≤ k) :
     ContMDiff I'.tangent I.tangent m (fun p : TangentBundle I' N ↦
@@ -150,14 +158,14 @@ private theorem contMDiff_apply_mfderiv {m : ℕ∞} (hmn : m ≤ n) (hι : Cont
 
 variable [I.Boundaryless] [T2Space M]
 
-/-- The natural domain of the `J`-normal exponential of a `C^1` map is open. -/
+/-- The natural domain of the {lean}`J`-normal exponential of a $`C^1` map is open. -/
 theorem isOpen_normalExpDomain (hι : ContMDiff I' I k ι) (hk : 1 ≤ k) :
     IsOpen (J.normalExpDomain (I' := I') ι) :=
   Manifold.isOpen_setOfPred_mem_expDomain.preimage
     (J.contMDiff_apply_mfderiv ι (m := 0) zero_le hι (by simpa using hk)).continuous
 
-/-- **Regularity of the tube.** The `J`-normal exponential is `C^m` on its natural domain when `J`
-is `C^m` and `ι` is `C^(m + 1)`. -/
+/-- *Regularity of the tube.* The {lean}`J`-normal exponential is $`C^m` on its natural domain when
+{lean}`J` is $`C^m` and {lean}`ι` is $`C^{m + 1}`. -/
 theorem contMDiffOn_normalExp {m : ℕ∞} (hmn : m ≤ n) (hι : ContMDiff I' I k ι)
     (hk : (m : ℕ∞ω) + 1 ≤ k) :
     ContMDiffOn I'.tangent I m (J.normalExp (I' := I') ι) (J.normalExpDomain ι) :=
@@ -173,9 +181,9 @@ section Differential
 
 variable [I.Boundaryless] [T2Space M] [IsManifold I' 1 N] {k : ℕ∞ω}
 
-/-- **The differential of the tube along the zero section.** Under the splitting of the tangent
-space of `TN` at `(y, 0)` into horizontal and vertical parts, the differential of the `J`-normal
-exponential sends `(u, v)` to `dι_y u + J dι_y v`. -/
+/-- *The differential of the tube along the zero section.* Under the splitting of the tangent space
+of $`TN` at $`(y, 0)` into horizontal and vertical parts, the differential of the {lean}`J`-normal
+exponential sends $`(u, v)` to $`d\iota_y u + J\, d\iota_y v`. -/
 theorem mfderiv_normalExp_zeroSection_apply (hn : 1 ≤ n) (hι : ContMDiff I' I k ι)
     (hk : 1 + 1 ≤ k) (y : N) (u v : TangentSpace I' y) :
     mfderiv I'.tangent I (J.normalExp ι) (zeroSection F (TangentSpace I' (M := N)) y)
@@ -191,9 +199,10 @@ theorem mfderiv_normalExp_zeroSection_apply (hn : 1 ≤ n) (hι : ContMDiff I' I
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The differential of the tube is invertible along the zero section.** For a maximal totally
-real map of half the ambient dimension the map `(u, v) ↦ dι_y u + J dι_y v` is bijective, since
-the tangent image of `ι` is complementary to its `J`-image. No embedding is needed. -/
+/-- *The differential of the tube is invertible along the zero section.* For a maximal totally real
+map of half the ambient dimension the map $`(u, v) \mapsto d\iota_y u + J\, d\iota_y v` is
+bijective, since the tangent image of {lean}`ι` is complementary to its {lean}`J`-image. No
+embedding is needed. -/
 theorem isInvertible_mfderiv_normalExp_zeroSection (hn : 1 ≤ n) (hι : ContMDiff I' I k ι)
     (hJι : IsMaximalTotallyRealMap I' I J.almostComplexStructureAt ι)
     (hdim : 2 * Module.finrank ℝ F = Module.finrank ℝ E) (hk : 1 + 1 ≤ k) (y : N) :
@@ -227,10 +236,10 @@ section Coordinates
 variable [FiniteDimensional ℝ F] [I.Boundaryless] [I'.Boundaryless] [T2Space M]
   [IsManifold I' ∞ N] {k : ℕ∞ω}
 
-/-- **The tube is a local diffeomorphism along the zero section.** For a `C^m` almost complex
-structure, `1 ≤ m`, and a `C^(m + 1)` maximal totally real map of half the ambient dimension, the
-`J`-normal exponential is a `C^m` local diffeomorphism at every point of the zero section. No
-embedding is needed. -/
+/-- *The tube is a local diffeomorphism along the zero section.* For a $`C^m` almost complex
+structure, $`1 \le m`, and a $`C^{m + 1}` maximal totally real map of half the ambient dimension,
+the {lean}`J`-normal exponential is a $`C^m` local diffeomorphism at every point of the zero
+section. No embedding is needed. -/
 theorem isLocalDiffeomorphAt_normalExp_zeroSection {m : ℕ∞}
     (hm : 1 ≤ m) (hmn : m ≤ n) (hι : ContMDiff I' I k ι)
     (hJι : IsMaximalTotallyRealMap I' I J.almostComplexStructureAt ι)
@@ -245,12 +254,12 @@ theorem isLocalDiffeomorphAt_normalExp_zeroSection {m : ℕ∞}
     (J.isOpen_normalExpDomain ι hι (le_trans le_add_self hk2))
     (J.zeroSection_mem_normalExpDomain ι y) BoundarylessManifold.isInteriorPoint hm' he
 
-/-- **Tube coordinates around a totally real submanifold.** For a `C^m` almost complex structure,
-`1 ≤ m`, and a `C^(m + 1)` totally real embedding into a second countable manifold, the `J`-normal
-exponential restricts to a `C^m` diffeomorphism from an open neighbourhood of the whole zero
-section of `TN`, inside the natural domain, onto an open neighbourhood of `ι (N)` contained in any
-prescribed open neighbourhood `O` of `ι (N)`. Neither compactness nor closedness of `ι (N)` is
-needed. -/
+/-- *Tube coordinates around a totally real submanifold.* For a $`C^m` almost complex structure,
+$`1 \le m`, and a $`C^{m + 1}` totally real embedding into a second countable manifold, the
+{lean}`J`-normal exponential restricts to a $`C^m` diffeomorphism from an open neighbourhood of the
+whole zero section of $`TN`, inside the natural domain, onto an open neighbourhood of $`\iota (N)`
+contained in any prescribed open neighbourhood {lean}`O` of $`\iota (N)`. Neither compactness nor
+closedness of $`\iota (N)` is needed. -/
 theorem exists_partialDiffeomorph_normalExp_subset {m : ℕ∞} [SecondCountableTopology M]
     [Nonempty N]
     (hm : 1 ≤ m) (hmn : m ≤ n) (h : IsTotallyRealEmbedding I' I k J.almostComplexStructureAt ι)
@@ -268,11 +277,12 @@ theorem exists_partialDiffeomorph_normalExp_subset {m : ℕ∞} [SecondCountable
     (J.zeroSection_mem_normalExpDomain ι) hO (by rwa [J.normalExp_comp_zeroSection ι])
     (by rw [J.normalExp_comp_zeroSection ι]; exact h.isSmoothEmbedding.isEmbedding.isInducing)
 
-/-- **Tube coordinates on a disc bundle.** For a continuous fibre metric on `TN`, there is a
-positive smooth radius `r` on `N` such that the `J`-normal exponential restricts to a `C^m`
-diffeomorphism from the open disc bundle `{v ∈ T_y N | ‖v‖ < r y}` onto an open neighbourhood of
-`ι (N)` contained in any prescribed open neighbourhood `O` of `ι (N)`. Here `J` is `C^m`, `1 ≤ m`,
-and `ι` is a `C^(m + 1)` totally real embedding into a second countable manifold. -/
+/-- *Tube coordinates on a disc bundle.* For a continuous fibre metric on $`TN`, there is a positive
+smooth radius $`r` on {lean}`N` such that the {lean}`J`-normal exponential restricts to a $`C^m`
+diffeomorphism from the open disc bundle $`\{v \in T_y N \mid \|v\| < r(y)\}` onto an open
+neighbourhood of $`\iota (N)` contained in any prescribed open neighbourhood {lean}`O` of
+$`\iota (N)`. Here {lean}`J` is $`C^m`, $`1 \le m`, and {lean}`ι` is a $`C^{m + 1}` totally real
+embedding into a second countable manifold. -/
 theorem exists_partialDiffeomorph_normalExp_norm_lt_subset {m : ℕ∞} [SecondCountableTopology M]
     [Nonempty N]
     [RiemannianBundle (fun y : N ↦ TangentSpace I' y)]
@@ -302,11 +312,12 @@ section Orthogonal
 
 variable {k : ℕ∞ω}
 
-/-- **The tube is the orthogonal normal exponential.** Suppose the metric of `M` makes `J df (T N)`
-orthogonal to the tangent image `df (T N)` of an embedding `f`, as the metrics of
-`TauCeti.IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal` do. Then
-`J df_y v` is the orthogonal representative of its normal class, and the `J`-normal exponential of
-`v` is the normal exponential of the embedding at the normal class `[J df_y v]`. -/
+/-- *The tube is the orthogonal normal exponential.* Suppose the metric of {lean}`M` makes
+$`J\, df (T N)` orthogonal to the tangent image $`\operatorname{df}(T(N))` of an embedding
+{lean}`f`, as the metrics of
+{name (scope := "TauCeti.Geometry.Manifold.Complex.TotallyReal.Metric")}`TauCeti.IsTotallyRealEmbedding.exists_contMDiffRiemannianMetric_compatible_totallyReal`
+do. Then $`J df_y v` is the orthogonal representative of its normal class, and the {lean}`J`-normal
+exponential of $`v` is the normal exponential of the embedding at the normal class $`[J df_y v]`. -/
 theorem normalExp_eq_smoothEmbedding_normalExp {P : Type*} (f : SmoothEmbedding I' I k N M)
     (hk : k ≠ 0)
     (horth : ∀ y (u v : TangentSpace I' y),

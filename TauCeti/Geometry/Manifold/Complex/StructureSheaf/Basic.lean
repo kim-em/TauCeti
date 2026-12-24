@@ -23,49 +23,64 @@ import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 -- Supplies `exists_germ_eq` for stalks of ring-valued presheaves.
 import Mathlib.Algebra.Category.Ring.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic structure sheaf
 
-The holomorphic structure sheaf of a complex manifold assigns to an open set `U` the ring
-of complex analytic maps `U → ℂ`. Its sections are Mathlib's `ContMDiffMap` at regularity
-`ω`, so their pointwise ring and complex vector space structures are reused directly.
-On a complex curve, these sections are precisely the manifold-differentiable functions.
+The holomorphic structure sheaf of a complex manifold assigns to an open set $`U` the ring of
+complex analytic maps $`U \to \mathbb{C}`. Its sections are Mathlib's {name}`ContMDiffMap` at
+regularity $`\omega`, so their pointwise ring and complex vector space structures are reused
+directly. On a complex curve, these sections are precisely the manifold-differentiable functions.
 
-On a compact connected complex manifold, the constant-section map is an algebra
-isomorphism `ℂ ≃ₐ[ℂ] H⁰(X, 𝒪)`. The inverse is evaluation at any point, independently of
-which point is chosen. In particular, the space of global sections has dimension one.
+On a compact connected complex manifold, the constant-section map is an algebra isomorphism
+$`\mathbb{C} \simeq_{\mathbb{C}\text{-alg}} H^0(X, \mathcal{O})`. The inverse is evaluation at any
+point, independently of which point is chosen. In particular, the space of global sections has
+dimension one.
 
-The function coercions and algebra instance use the bundled analytic-map representation.
-Pointwise computation is provided by section evaluation lemmas, and restriction along inclusions of
-open sets is bundled as the `ℂ`-algebra homomorphism `restrictAlgHom`.
-The module sheaf uses the original bundled analytic maps on manifolds in arbitrary universes.
-For a manifold in universe zero, forgetting its module structure gives the same underlying
-presheaf of functions as the holomorphic ring sheaf.
-Evaluation of germs gives a surjective ring homomorphism from each stalk to `ℂ`.
-Point evaluation on sections and global sections is bundled as `sectionEvalAlgHom` and
-`evalTopAlgHom`, compatible with stalk evaluation via `eval_comp_germ`. On normed spaces,
-`ofAnalyticOnNhd` constructs sections from ambient analytic functions. Extension by zero
-(`extend`) agrees with a section on its domain and remains analytic there (`analyticOnNhd_extend`).
-Holomorphic maps induce morphisms to the pushed-forward structure sheaf by precomposition,
-and pull back holomorphic germs (`stalkPrecomp`), functorially and preserving their values;
-`precompTop` is the precomposition on global holomorphic functions.
-The same precomposition is a morphism of presheaves of complex vector spaces
-(`holomorphicStructureSheafModules.homOfContMDiff`), an isomorphism when the map has a holomorphic
-inverse (`holomorphicStructureSheafModules.isIso_homOfContMDiff`); this is how the Čech cohomology
-of the structure sheaf is compared along biholomorphisms.
+The function coercions and algebra instance use the bundled analytic-map representation. Pointwise
+computation is provided by section evaluation lemmas, and restriction along inclusions of open sets
+is bundled as the $`\mathbb{C}`-algebra homomorphism
+{forward (full := TauCeti.holomorphicStructureSheaf.restrictAlgHom)}`restrictAlgHom`. The module
+sheaf uses the original bundled analytic maps on manifolds in arbitrary universes. For a manifold in
+universe zero, forgetting its module structure gives the same underlying presheaf of functions as
+the holomorphic ring sheaf. Evaluation of germs gives a surjective ring homomorphism from each stalk
+to $`\mathbb{C}`. Point evaluation on sections and global sections is bundled as
+{forward (full := TauCeti.holomorphicStructureSheaf.sectionEvalAlgHom)}`sectionEvalAlgHom` and
+{forward (full := TauCeti.holomorphicStructureSheaf.evalTopAlgHom)}`evalTopAlgHom`, compatible with
+stalk evaluation via
+{forward (full := TauCeti.holomorphicStructureSheaf.eval_comp_germ)}`eval_comp_germ`. On normed
+spaces, {forward (full := TauCeti.holomorphicStructureSheaf.ofAnalyticOnNhd)}`ofAnalyticOnNhd`
+constructs sections from ambient analytic functions. Extension by zero
+({forward (full := TauCeti.holomorphicStructureSheaf.extend)}`extend`) agrees with a section on its
+domain and remains analytic there
+({forward (full := TauCeti.holomorphicStructureSheaf.analyticOnNhd_extend)}`analyticOnNhd_extend`).
+Holomorphic maps induce morphisms to the pushed-forward structure sheaf by precomposition, and pull
+back holomorphic germs
+({forward (full := TauCeti.holomorphicStructureSheaf.stalkPrecomp)}`stalkPrecomp`), functorially and
+preserving their values;
+{forward (full := TauCeti.holomorphicStructureSheaf.precompTop)}`precompTop` is the precomposition
+on global holomorphic functions. The same precomposition is a morphism of presheaves of complex
+vector spaces
+({forward (full := TauCeti.holomorphicStructureSheafModules.homOfContMDiff)}`holomorphicStructureSheafModules.homOfContMDiff`),
+an isomorphism when the map has a holomorphic inverse
+({forward (full := TauCeti.holomorphicStructureSheafModules.isIso_homOfContMDiff)}`holomorphicStructureSheafModules.isIso_homOfContMDiff`);
+this is how the Čech cohomology of the structure sheaf is compared along biholomorphisms.
 
-The ring-sheaf construction follows `smoothSheafCommRing` in
-`Mathlib/Geometry/Manifold/Sheaf/Smooth.lean` by Heather Macbeth and Adam Topaz, using
-`StructureGroupoid.LocalInvariantProp.sheaf` at analytic rather than smooth regularity.
-The module sheaf uses `TauCeti.contMDiffLocalPredicate` with independent source and target
-universes, on the same original bundled analytic maps.
-The stalk evaluation and precomposition constructions follow `smoothSheafCommRing.evalHom`
-and `ContMDiff.smoothSheafCommRingHom` in the same file.
-The global-sections computation uses Mathlib's
-`MDifferentiable.exists_eq_const_of_compactSpace` (the maximum principle).
-For the classical structure sheaf and its global sections, see Otto Forster,
-*Lectures on Riemann Surfaces*, §§1, 6.
+The ring-sheaf construction follows
+{name (scope := "Mathlib.Geometry.Manifold.Sheaf.Smooth")}`smoothSheafCommRing` in
+{module -checked}`Mathlib.Geometry.Manifold.Sheaf.Smooth` by Heather Macbeth and Adam Topaz, using
+{name}`StructureGroupoid.LocalInvariantProp.sheaf` at analytic rather than smooth regularity. The
+module sheaf uses {name}`TauCeti.contMDiffLocalPredicate` with independent source and target
+universes, on the same original bundled analytic maps. The stalk evaluation and precomposition
+constructions follow
+{name (scope := "Mathlib.Geometry.Manifold.Sheaf.Smooth")}`smoothSheafCommRing.evalHom` and
+{name (scope := "Mathlib.Geometry.Manifold.Sheaf.Smooth")}`ContMDiff.smoothSheafCommRingHom` in the
+same file. The global-sections computation uses Mathlib's
+{name}`MDifferentiable.exists_eq_const_of_compactSpace` (the maximum principle). For the classical
+structure sheaf and its global sections, see Otto Forster, _Lectures on Riemann Surfaces_, §§1, 6.
 -/
 
 public noncomputable section
@@ -82,7 +97,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (X : Type) [TopologicalSpace X] [ChartedSpace H X]
 
 /-- The holomorphic structure sheaf of a complex manifold, as a sheaf of commutative rings.
-Its sections on `U` are the complex analytic maps `U → ℂ`. -/
+Its sections on $`U` are the complex analytic maps $`U \to \mathbb{C}`. -/
 def holomorphicStructureSheaf : TopCat.Sheaf CommRingCat (TopCat.of X) where
   obj :=
     { obj := fun U ↦ CommRingCat.of C^ω⟮I, (unop U : Opens X); ℂ⟯
@@ -183,8 +198,8 @@ theorem algebraMap_apply (U : (Opens (TopCat.of X))ᵒᵖ) (c : ℂ) (x : ↥(un
     algebraMap ℂ ((holomorphicStructureSheaf I X).obj.obj U) c x = c := (rfl)
 
 variable (I) in
-/-- Restriction of holomorphic sections along an inclusion `V ≤ U` of open subsets, bundled as a
-`ℂ`-algebra homomorphism. -/
+/-- Restriction of holomorphic sections along an inclusion $`V \le U` of open subsets, bundled as a
+$`\mathbb{C}`-algebra homomorphism. -/
 def restrictAlgHom {U V : Opens X} (h : V ≤ U) :
     (holomorphicStructureSheaf I X).obj.obj (op U) →ₐ[ℂ]
       (holomorphicStructureSheaf I X).obj.obj (op V) where
@@ -201,8 +216,8 @@ theorem restrictAlgHom_apply {U V : Opens X} (h : V ≤ U)
   map_apply (op (homOfLE h)) s x
 
 variable (I) in
-/-- Forgetting the `ℂ`-algebra structure on `restrictAlgHom` recovers the underlying sheaf
-restriction ring homomorphism. -/
+/-- Forgetting the $`\mathbb{C}`-algebra structure on {name}`restrictAlgHom` recovers the underlying
+sheaf restriction ring homomorphism. -/
 @[simp]
 theorem coe_restrictAlgHom_ringHom {U V : Opens X} (h : V ≤ U) :
     RingHomClass.toRingHom
@@ -213,8 +228,8 @@ theorem coe_restrictAlgHom_ringHom {U V : Opens X} (h : V ≤ U) :
       (restrictAlgHom I h) =
       ((holomorphicStructureSheaf I X).obj.map (op (homOfLE h))).hom := (rfl)
 
-/-- Taking the stalk germ at `x ∈ V` after `restrictAlgHom` recovers the germ of the original
-section on `U`. -/
+/-- Taking the stalk germ at $`x \in V` after {name}`restrictAlgHom` recovers the germ of the
+original section on {lean}`U`. -/
 @[simp]
 theorem germ_restrictAlgHom {U V : Opens X} (h : V ≤ U) (x : X) (hx : x ∈ V)
     (s : (holomorphicStructureSheaf I X).obj.obj (op U)) :
@@ -228,7 +243,8 @@ theorem germ_restrictAlgHom {U V : Opens X} (h : V ≤ U) (x : X) (hx : x ∈ V)
   exact (holomorphicStructureSheaf I X).presheaf.germ_res_apply (homOfLE h) x hx s
 
 variable (I) in
-/-- Restricting holomorphic sections along `U ≤ U` is the identity `ℂ`-algebra homomorphism. -/
+/-- Restricting holomorphic sections along $`U \le U` is the identity $`\mathbb{C}`-algebra
+homomorphism. -/
 @[simp]
 theorem restrictAlgHom_id (U : Opens X) :
     restrictAlgHom I (le_refl U) = AlgHom.id ℂ _ := by
@@ -236,8 +252,8 @@ theorem restrictAlgHom_id (U : Opens X) :
   exact restrictAlgHom_apply (le_refl U) s x
 
 variable (I) in
-/-- Restricting holomorphic sections along a composite inclusion `W ≤ V ≤ U` is the composition of
-the `ℂ`-algebra restrictions. -/
+/-- Restricting holomorphic sections along a composite inclusion $`W \le V \le U` is the composition
+of the $`\mathbb{C}`-algebra restrictions. -/
 @[simp]
 theorem restrictAlgHom_comp {U V W : Opens X} (h₂ : W ≤ V) (h₁ : V ≤ U) :
     AlgHom.comp (R := ℂ) (A := no_index _) (B := no_index _) (C := no_index _)
@@ -369,21 +385,23 @@ theorem precomp_apply (f : X → Y) (hf : ContMDiff I J ω f) (U : (Opens Y)ᵒ�
       (no_index (precomp I X f hf U g)) x = toFun J Y U g ⟨f x.val, x.property⟩ := (rfl)
 
 /-- Precomposition by a complex analytic map, on the rings of global holomorphic functions. Unlike
-`precomp I X f hf (op ⊤)`, whose codomain is the ring of sections over the preimage of `⊤`, its
-codomain is the ring of global sections, so that it maps ideals of global sections to ideals of
-global sections. -/
+{lean}`precomp I X f hf (op ⊤)`, whose codomain is the ring of sections over the preimage of
+{lean}`(⊤ : Opens Y)`, its codomain is the ring of global sections, so that it maps ideals of global
+sections to ideals of global sections. -/
 def precompTop (f : X → Y) (hf : ContMDiff I J ω f) :
     (holomorphicStructureSheaf J Y).presheaf.obj (op ⊤) →+*
       (holomorphicStructureSheaf I X).presheaf.obj (op ⊤) :=
   precomp I X f hf (op ⊤)
 
-/-- Pointwise, `precompTop I X f hf` sends a global holomorphic function `g` to `g ∘ f`. -/
+/-- Pointwise, {lean}`precompTop I X f hf` sends a global holomorphic function {lean}`g` to
+$`g \circ f`. -/
 @[simp]
 theorem precompTop_apply (f : X → Y) (hf : ContMDiff I J ω f)
     (g : (holomorphicStructureSheaf J Y).presheaf.obj (op ⊤)) (x : ↥(⊤ : Opens X)) :
     toFun I X (op ⊤) (precompTop I X f hf g) x = toFun J Y (op ⊤) g ⟨f x.val, trivial⟩ := (rfl)
 
-/-- A complex analytic map induces a morphism `𝒪_Y ⟶ f_*𝒪_X` by precomposition. -/
+/-- A complex analytic map induces a morphism $`\mathcal{O}_Y \longrightarrow f_*\mathcal{O}_X` by
+precomposition. -/
 def homOfContMDiff (f : X → Y) (hf : ContMDiff I J ω f) :
     holomorphicStructureSheaf J Y ⟶
       (TopCat.Sheaf.pushforward CommRingCat (TopCat.ofHom ⟨f, hf.continuous⟩)).obj
@@ -426,8 +444,8 @@ theorem homOfMDifferentiable_app {X Y : Type} [TopologicalSpace X] [TopologicalS
   unfold homOfMDifferentiable
   exact homOfContMDiff_app 𝓘(ℂ) X f hf.contMDiff U)
 
-/-- A complex analytic map `f` pulls holomorphic germs at `f x` back to holomorphic germs at `x`,
-by precomposition: the stalk map of `homOfContMDiff`. -/
+/-- A complex analytic map {lean}`f` pulls holomorphic germs at {lean}`f x` back to holomorphic
+germs at {lean}`x`, by precomposition: the stalk map of {name}`homOfContMDiff`. -/
 def stalkPrecomp (f : X → Y) (hf : ContMDiff I J ω f) (x : X) :
     (holomorphicStructureSheaf J Y).presheaf.stalk (f x) →+*
       (holomorphicStructureSheaf I X).presheaf.stalk x :=
@@ -457,8 +475,8 @@ theorem stalkPrecomp_germ_top (f : X → Y) (hf : ContMDiff I J ω f) (x : X)
         (precompTop I X f hf g) :=
   stalkPrecomp_germ I X f hf x ⊤ trivial g
 
-/-- Pulling a germ back along `f` preserves its value: the value at `x` of the pullback is the
-value at `f x` of the germ. -/
+/-- Pulling a germ back along {lean}`f` preserves its value: the value at {lean}`x` of the pullback
+is the value at {lean}`f x` of the germ. -/
 @[simp]
 theorem eval_stalkPrecomp (f : X → Y) (hf : ContMDiff I J ω f) (x : X)
     (s : (holomorphicStructureSheaf J Y).presheaf.stalk (f x)) :
@@ -489,7 +507,8 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℂ E'']
   {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners ℂ E'' H''}
   {Z : Type} [TopologicalSpace Z] [ChartedSpace H'' Z]
 
-/-- Pulling germs back along `g ∘ f` is pulling back along `g` and then along `f`. -/
+/-- Pulling germs back along $`g \circ f` is pulling back along {lean}`g` and then along {lean}`f`.
+-/
 theorem stalkPrecomp_comp (g : Y → Z) (hg : ContMDiff J K ω g) (f : X → Y)
     (hf : ContMDiff I J ω f) (x : X)
     (s : (holomorphicStructureSheaf K Z).presheaf.stalk (g (f x))) :
@@ -513,14 +532,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℂ E H)
   (X : Type) [TopologicalSpace X] [ChartedSpace H X]
 
-/-- Evaluation of a holomorphic section over `U` at a point `x ∈ U`, bundled as a unital
-`ℂ`-algebra homomorphism. -/
+/-- Evaluation of a holomorphic section over {lean}`U` at a point $`x \in U`, bundled as a unital
+$`\mathbb{C}`-algebra homomorphism. -/
 def sectionEvalAlgHom (U : Opens X) (x : X) (hx : x ∈ U) :
     (holomorphicStructureSheaf I X).obj.obj (op U) →ₐ[ℂ] ℂ :=
   ContMDiffMap.evalAlgHom (⟨x, hx⟩ : U)
 
 -- Avoid indexing on carrier projections that normalize differently after import.
-/-- Point evaluation sends a holomorphic section to its value at `⟨x, hx⟩`. -/
+/-- Point evaluation sends a holomorphic section to its value at $`\langle x, hx\rangle`. -/
 @[simp]
 theorem sectionEvalAlgHom_apply (U : Opens X) (x : X) (hx : x ∈ U)
     (s : (holomorphicStructureSheaf I X).obj.obj (op U)) :
@@ -528,7 +547,8 @@ theorem sectionEvalAlgHom_apply (U : Opens X) (x : X) (hx : x ∈ U)
       (sectionEvalAlgHom I X U x hx) s = s ⟨x, hx⟩ :=
   ContMDiffMap.evalAlgHom_apply ℂ (⟨x, hx⟩ : U) s
 
-/-- Evaluating on `V` after restricting along `V ≤ U` agrees with evaluating on `U`. -/
+/-- Evaluating on {lean}`V` after restricting along $`V \le U` agrees with evaluating on {lean}`U`.
+-/
 @[simp]
 theorem sectionEvalAlgHom_comp_restrictAlgHom {U V : Opens X} (h : V ≤ U) (x : X) (hx : x ∈ V) :
     AlgHom.comp (R := ℂ) (A := no_index _) (B := no_index _) (C := ℂ)
@@ -538,8 +558,8 @@ theorem sectionEvalAlgHom_comp_restrictAlgHom {U V : Opens X} (h : V ≤ U) (x :
   exact (sectionEvalAlgHom_apply I X V x hx _).trans
     ((restrictAlgHom_apply h s ⟨x, hx⟩).trans (sectionEvalAlgHom_apply I X U x (h hx) s).symm)
 
-/-- Composing stalk evaluation at `x` with the germ map on `U` gives `sectionEvalAlgHom` as a ring
-homomorphism. -/
+/-- Composing stalk evaluation at {lean}`x` with the germ map on {lean}`U` gives
+{name}`sectionEvalAlgHom` as a ring homomorphism. -/
 @[simp]
 theorem eval_comp_germ (U : Opens X) (x : X) (hx : x ∈ U) :
     RingHom.comp (α := no_index _) (β := no_index _) (γ := ℂ) (eval I X x)
@@ -549,13 +569,14 @@ theorem eval_comp_germ (U : Opens X) (x : X) (hx : x ∈ U) :
   ext s
   exact (eval_germ I X U x hx s).trans (sectionEvalAlgHom_apply I X U x hx s).symm
 
-/-- Point evaluation of holomorphic sections over `U` at `x ∈ U` is surjective onto `ℂ`. -/
+/-- Point evaluation of holomorphic sections over {lean}`U` at $`x \in U` is surjective onto
+$`\mathbb{C}`. -/
 theorem sectionEvalAlgHom_surjective (U : Opens X) (x : X) (hx : x ∈ U) :
     Function.Surjective (sectionEvalAlgHom I X U x hx) := fun c ↦
   ⟨algebraMap ℂ _ c, (sectionEvalAlgHom I X U x hx).commutes c⟩
 
-/-- Evaluation of a global holomorphic section at `x : X`, as a unital `ℂ`-algebra homomorphism
-`𝒪_X(⊤) →ₐ[ℂ] ℂ`. -/
+/-- Evaluation of a global holomorphic section at $`x : X`, as a unital $`\mathbb{C}`-algebra
+homomorphism from $`\mathcal{O}_X(\top)` to $`\mathbb{C}`. -/
 def evalTopAlgHom (x : X) :
     (holomorphicStructureSheaf I X).obj.obj (op ⊤) →ₐ[ℂ] ℂ :=
   sectionEvalAlgHom I X ⊤ x trivial
@@ -563,15 +584,15 @@ def evalTopAlgHom (x : X) :
 theorem evalTopAlgHom_def (x : X) :
     evalTopAlgHom I X x = sectionEvalAlgHom I X ⊤ x trivial := (rfl)
 
-/-- Global point evaluation sends a section `s` to `s ⟨x, trivial⟩`. -/
+/-- Global point evaluation sends a section {lean}`s` to {lean}`s ⟨x, trivial⟩`. -/
 @[simp]
 theorem evalTopAlgHom_apply (x : X) (s : (holomorphicStructureSheaf I X).obj.obj (op ⊤)) :
     DFunLike.coe (F := no_index _) (α := no_index _) (β := no_index _)
       (evalTopAlgHom I X x) s = s ⟨x, trivial⟩ :=
   sectionEvalAlgHom_apply I X ⊤ x trivial s
 
-/-- Evaluating at `x` after precomposing a global holomorphic function with `f` evaluates at
-`f x`. -/
+/-- Evaluating at {lean}`x` after precomposing a global holomorphic function with {lean}`f`
+evaluates at {lean}`f x`. -/
 @[simp]
 theorem evalTopAlgHom_toRingHom_comp_precompTop {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℂ E'] {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℂ E' H'}
@@ -655,9 +676,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℂ E H)
   (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
 
-/-- The sheaf of complex analytic functions `U → ℂ`, bundled as `C^ω` maps.
+/-- The sheaf of complex analytic functions $`U \to \mathbb{C}`, bundled as $`C^{\omega}` maps.
 For a manifold in universe zero, its underlying presheaf agrees with the ring sheaf
-`holomorphicStructureSheaf` (`holomorphicStructureSheafModules.forget_eq`). -/
+{name}`holomorphicStructureSheaf` ({forward}`holomorphicStructureSheafModules.forget_eq`). -/
 def holomorphicStructureSheafModules : TopCat.Sheaf (ModuleCat.{u} ℂ) (TopCat.of X) where
   obj :=
     { obj := fun U ↦ ModuleCat.of ℂ C^ω⟮I, (unop U : Opens X); ℂ⟯
@@ -760,8 +781,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℂ E' H'}
   {Y : Type u} [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- Precomposition by a complex analytic map `f`, on the complex vector spaces of holomorphic
-sections over an open set `U` and over its inverse image, by composition of the original
+/-- Precomposition by a complex analytic map {lean}`f`, on the complex vector spaces of holomorphic
+sections over an open set {lean}`U` and over its inverse image, by composition of the original
 analytic maps. -/
 def precompLinearMap (f : X → Y) (hf : ContMDiff I J ω f) (U : (Opens Y)ᵒᵖ) :
     (holomorphicStructureSheafModules J Y).obj.obj U →ₗ[ℂ]
@@ -782,9 +803,10 @@ theorem precompLinearMap_apply (f : X → Y) (hf : ContMDiff I J ω f) (U : (Ope
   unfold precompLinearMap toFun ofContMDiff
   rfl
 
-/-- A complex analytic map `f` induces a morphism `𝒪_Y ⟶ f_*𝒪_X` of presheaves of complex vector
-spaces by precomposition. On a universe-zero manifold it is the linear counterpart of
-`holomorphicStructureSheaf.homOfContMDiff`. -/
+/-- A complex analytic map {lean}`f` induces a morphism
+$`\mathcal{O}_Y \longrightarrow f_*\mathcal{O}_X` of presheaves of complex vector spaces by
+precomposition. On a universe-zero manifold it is the linear counterpart of
+{name}`holomorphicStructureSheaf.homOfContMDiff`. -/
 def homOfContMDiff (f : X → Y) (hf : ContMDiff I J ω f) :
     (holomorphicStructureSheafModules J Y).obj ⟶
       (TopCat.Presheaf.pushforward (ModuleCat.{u} ℂ) (TopCat.ofHom ⟨f, hf.continuous⟩)).obj
@@ -797,9 +819,9 @@ theorem homOfContMDiff_app (f : X → Y) (hf : ContMDiff I J ω f) (U : (Opens Y
     (homOfContMDiff I X f hf).app U = ModuleCat.ofHom (precompLinearMap I X f hf U) :=
   (rfl)
 
-/-- Precomposition by a complex analytic map `f` with a complex analytic inverse `g` is bijective
-on sections: a holomorphic function `h` on `f ⁻¹' U` is the pullback of the holomorphic function
-`y ↦ h (g y)` on `U`, and only of it. -/
+/-- Precomposition by a complex analytic map {lean}`f` with a complex analytic inverse {lean}`g` is
+bijective on sections: a holomorphic function $`h` on {forward_lean}`f ⁻¹' U` is the pullback of the
+holomorphic function $`y \mapsto h(g(y))` on {lean}`U`, and only of it. -/
 theorem precompLinearMap_bijective (f : X → Y) (hf : ContMDiff I J ω f) (g : Y → X)
     (hg : ContMDiff J I ω g) (hgf : Function.LeftInverse g f) (hfg : Function.RightInverse g f)
     (U : (Opens Y)ᵒᵖ) : Function.Bijective (precompLinearMap I X f hf U) := by
@@ -817,8 +839,8 @@ theorem precompLinearMap_bijective (f : X → Y) (hf : ContMDiff I J ω f) (g : 
   · rw [precompLinearMap_apply, ofContMDiff_apply]
     exact congrArg h (Subtype.ext (hgf x.val))
 
-/-- Precomposition by a complex analytic map `f` with a complex analytic inverse `g` identifies
-`𝒪_Y` with `f_*𝒪_X`. -/
+/-- Precomposition by a complex analytic map {lean}`f` with a complex analytic inverse {lean}`g`
+identifies $`\mathcal{O}_Y` with $`f_*\mathcal{O}_X`. -/
 theorem isIso_homOfContMDiff (f : X → Y) (hf : ContMDiff I J ω f) (g : Y → X)
     (hg : ContMDiff J I ω g) (hgf : Function.LeftInverse g f) (hfg : Function.RightInverse g f) :
     IsIso (homOfContMDiff I X f hf) := by
@@ -887,7 +909,7 @@ theorem algebraMap_bijective :
     rw [algebraMap_apply]
     exact (congrFun hc x).symm
 
-/-- Constants identify the global sections of the holomorphic structure sheaf with `ℂ`. -/
+/-- Constants identify the global sections of the holomorphic structure sheaf with $`\mathbb{C}`. -/
 def globalSectionsEquiv :
     ℂ ≃ₐ[ℂ] ((holomorphicStructureSheaf I X).obj.obj (op ⊤)) :=
   AlgEquiv.ofBijective (Algebra.ofId ℂ _) (algebraMap_bijective I X)
@@ -911,7 +933,7 @@ instance : FiniteDimensional ℂ ((holomorphicStructureSheaf I X).obj.obj (op �
   (globalSectionsEquiv I X).toLinearEquiv.finiteDimensional
 
 /-- The space of global holomorphic sections on a nonempty compact connected complex
-manifold is one-dimensional over `ℂ`. -/
+manifold is one-dimensional over $`\mathbb{C}`. -/
 @[simp]
 theorem finrank_globalSections :
     Module.finrank ℂ ((holomorphicStructureSheaf I X).obj.obj (op ⊤)) = 1 := by

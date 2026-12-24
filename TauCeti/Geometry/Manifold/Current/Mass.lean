@@ -12,23 +12,28 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 
+set_option doc.verso true
+
 /-!
 # Mass of currents on a Riemannian manifold
 
 The local mass of a current on a set is the supremum of its absolute evaluations on smooth test
-forms supported there with pointwise comass at most one. The pointwise norm is the operator norm
-of the alternating form on the Riemannian tangent fibre, read through `TestForm.formEquiv`.
-Federer's comass agrees with this norm by
-`ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`. The supremum can be infinite.
+forms supported there with pointwise comass at most one. The pointwise norm is the operator norm of
+the alternating form on the Riemannian tangent fibre, read through
+{name (full := TauCeti.TestForm.formEquiv)}`TestForm.formEquiv`. Federer's comass agrees with this
+norm by
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Comass")}`ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`.
+The supremum can be infinite.
 
-As in the Euclidean theory of `Distribution.localMass`, scaling test forms gives an order-zero
-bound with the local mass as optimal constant. For a continuous metric every test has bounded
-comass, so local mass detects vanishing on a set. Local finiteness means that the order-zero bounds
-are finite on compact sets.
+As in the Euclidean theory of
+{name (scope := "TauCeti.Analysis.Distribution.Mass.Basic")}`TauCeti.Distribution.localMass`,
+scaling test forms gives an order-zero bound with the local mass as optimal constant. For a
+continuous metric every test has bounded comass, so local mass detects vanishing on a set. Local
+finiteness means that the order-zero bounds are finite on compact sets.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §4.1.7.
+* H. Federer, _Geometric Measure Theory_, §4.1.7.
 -/
 
 public noncomputable section
@@ -63,8 +68,8 @@ theorem exists_bound_norm_formEquiv [IsContinuousRiemannianBundle E (fun x : M �
     exact C.coe_nonneg
   · exact hC x (subset_closure hx)
 
-/-- A test form of pointwise comass at most `c` is `c` times a test of comass at most one whose
-support lies in its own. -/
+/-- A test form of pointwise comass at most {lean}`c` is {lean}`c` times a test of comass at most
+one whose support lies in its own. -/
 theorem exists_eq_smul_of_forall_norm_formEquiv_le {s : TestForm I M k} {c : ℝ≥0}
     (hc : ∀ x, ‖formEquiv s x‖ ≤ c) : ∃ s' : TestForm I M k, (∀ x, ‖formEquiv s' x‖ ≤ 1) ∧
       closure {x | s' x ≠ 0} ⊆ closure {x | s x ≠ 0} ∧ s = (c : ℝ) • s' := by
@@ -86,8 +91,8 @@ theorem exists_eq_smul_of_forall_norm_formEquiv_le {s : TestForm I M k} {c : ℝ
     norm_smul_of_nonneg (inv_nonneg.2 hc'.le) (formEquiv s x), inv_mul_le_one₀ hc']
   exact hc x
 
-/-- A linear functional on test forms bounded by `C` on the tests of comass at most one is
-bounded by `C c` on the tests of comass at most `c`. -/
+/-- A linear functional on test forms bounded by {lean}`C` on the tests of comass at most one is
+bounded by {lean}`C * c` on the tests of comass at most {lean}`c`. -/
 theorem abs_apply_le_mul_of_forall_norm_formEquiv_le {t : TestForm I M k →ₗ[ℝ] ℝ} {C : ℝ}
     (ht : ∀ s : TestForm I M k, (∀ x, ‖formEquiv s x‖ ≤ 1) → |t s| ≤ C) {s : TestForm I M k}
     {c : ℝ≥0} (hc : ∀ x, ‖formEquiv s x‖ ≤ c) : |t s| ≤ C * c := by
@@ -95,7 +100,7 @@ theorem abs_apply_le_mul_of_forall_norm_formEquiv_le {t : TestForm I M k →ₗ[
   rw [map_smul, smul_eq_mul, abs_mul, abs_of_nonneg c.coe_nonneg, mul_comm]
   exact mul_le_mul_of_nonneg_right (ht s' h₁) c.coe_nonneg
 
-/-- The comass of the test zero-form of a function `χ` at `x` is `|χ x|`. -/
+/-- The comass of the test zero-form of a function {lean}`χ` at {lean}`x` is {lean}`|χ x|`. -/
 @[simp]
 theorem norm_formEquiv_ofFunction (χ : C^∞⟮I, M; ℝ⟯) (hχ : HasCompactSupport χ) (x : M) :
     ‖formEquiv (ofFunction χ hχ) x‖ = |χ x| := by
@@ -106,8 +111,8 @@ end TestForm
 
 namespace Current
 
-/-- The extended local mass on `U`, testing against forms of comass at most one whose closed
-support lies in `U`. -/
+/-- The extended local mass on {lean}`U`, testing against forms of comass at most one whose closed
+support lies in {lean}`U`. -/
 def localMass (T : Current I M k) (U : Set M) : ℝ≥0∞ :=
   ⨆ (s : TestForm I M k) (_ : closure {x | s x ≠ 0} ⊆ U)
     (_ : ∀ x, ‖TestForm.formEquiv s x‖ ≤ 1), ‖T s‖ₑ
@@ -147,8 +152,8 @@ theorem mass_le_iff : mass T ≤ b ↔ ∀ s : TestForm I M k,
     (∀ x, ‖TestForm.formEquiv s x‖ ≤ 1) → ‖T s‖ₑ ≤ b := by
   simp only [mass_def, iSup_le_iff]
 
-/-- A current has mass at most `C` exactly when it is bounded by `C` on the tests of pointwise
-comass at most one. -/
+/-- A current has mass at most {lean}`C` exactly when it is bounded by {lean}`C` on the tests of
+pointwise comass at most one. -/
 theorem mass_le_coe_iff {C : ℝ≥0} :
     mass T ≤ C ↔ ∀ s : TestForm I M k, (∀ x, ‖TestForm.formEquiv s x‖ ≤ 1) → |T s| ≤ C := by
   refine mass_le_iff.trans <| forall_congr' fun s ↦ imp_congr_right fun _ ↦ ?_
@@ -306,7 +311,7 @@ theorem localMass_union_of_disjoint [T2Space M] (hU : IsOpen U) (hV : IsOpen V)
 @[simp]
 theorem mass_zero : mass (0 : Current I M k) = 0 := localMass_zero univ
 
-/-- A `k`-current has mass zero when `k` exceeds the dimension. -/
+/-- A {lean}`k`-current has mass zero when {lean}`k` exceeds the dimension. -/
 theorem mass_eq_zero_of_finrank_lt (h : Module.finrank ℝ E < k) (T : Current I M k) :
     mass T = 0 := by
   rw [eq_zero_of_finrank_lt h T, mass_zero]
@@ -364,8 +369,8 @@ theorem localMass_sub_le : localMass (T - S) U ≤ localMass T U + localMass S U
 theorem mass_sub_le : mass (T - S) ≤ mass T + mass S := by
   simpa only [localMass_univ] using localMass_sub_le (T := T) (S := S) (U := univ)
 
-/-- If a test supported in `U` has pointwise comass at most `c`, its evaluation is bounded by
-`c` times the local mass, including when the local mass is infinite. -/
+/-- If a test supported in {lean}`U` has pointwise comass at most {lean}`c`, its evaluation is
+bounded by {lean}`c` times the local mass, including when the local mass is infinite. -/
 theorem eNorm_apply_le_localMass_mul {s : TestForm I M k} (hs : closure {x | s x ≠ 0} ⊆ U)
     {c : ℝ≥0} (hc : ∀ x, ‖TestForm.formEquiv s x‖ ≤ c) : ‖T s‖ₑ ≤ localMass T U * c := by
   obtain ⟨s', h₁, hs', rfl⟩ := TestForm.exists_eq_smul_of_forall_norm_formEquiv_le hc
@@ -377,9 +382,10 @@ theorem eNorm_apply_le_localMass_mul {s : TestForm I M k} (hs : closure {x | s x
       gcongr
       exact eNorm_apply_le_localMass (hs'.trans hs) h₁
 
-/-- **Order-zero operators and local mass.** If `S s = T (L s)` for a map `L` of test forms that
-does not enlarge supports and satisfies `‖L s‖ ≤ g ‖s‖` pointwise with `g ≤ c` on `U`, then the
-local mass of `S` on `U` is at most `c` times that of `T`. -/
+/-- *Order-zero operators and local mass.* If {lean}`∀ s, S s = T (L s)` for a map {lean}`L` of test
+forms that does not enlarge supports and satisfies $`\|L s\| \le g \|s\|` pointwise with $`g \le c`
+on {lean}`U`, then the local mass of {lean}`S` on {lean}`U` is at most {lean}`c` times that of
+{lean}`T`. -/
 theorem localMass_le_mul_of_apply_eq {j : ℕ} {S : Current I M j}
     {L : TestForm I M j → TestForm I M k} (hS : ∀ s, S s = T (L s))
     (hLs : ∀ s, closure {x | L s x ≠ 0} ⊆ closure {x | s x ≠ 0}) {g : M → ℝ}
@@ -399,7 +405,7 @@ theorem eNorm_apply_le_mass_mul {s : TestForm I M k} {c : ℝ≥0}
   simpa only [localMass_univ] using eNorm_apply_le_localMass_mul (T := T) (subset_univ _) hc
 
 /-- A current has locally finite mass if each compact set admits a uniform order-zero estimate
-on tests supported in it. The bound `r` applies to the Riemannian comass in every fibre. -/
+on tests supported in it. The bound $`r` applies to the Riemannian comass in every fibre. -/
 def HasLocallyFiniteMass (T : Current I M k) : Prop :=
   ∀ K : Set M, IsCompact K → ∃ C : ℝ≥0, ∀ s : TestForm I M k, closure {x | s x ≠ 0} ⊆ K →
     ∀ r : ℝ≥0, (∀ x, ‖TestForm.formEquiv s x‖ ≤ r) → ‖T s‖₊ ≤ C * r
@@ -505,7 +511,7 @@ theorem mass_eq_zero_iff [IsContinuousRiemannianBundle E (fun x : M ↦ TangentS
   rintro rfl
   exact mass_zero
 
-/-- Weak convergence on tests supported in `U` makes the local mass lower semicontinuous. -/
+/-- Weak convergence on tests supported in {lean}`U` makes the local mass lower semicontinuous. -/
 theorem localMass_le_liminf {ι : Type*} {l : Filter ι} {A : ι → Current I M k}
     (h : ∀ s : TestForm I M k, closure {x | s x ≠ 0} ⊆ U →
       Tendsto (fun i ↦ A i s) l (𝓝 (T s))) :

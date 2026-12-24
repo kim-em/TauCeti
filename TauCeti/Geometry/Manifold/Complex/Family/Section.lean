@@ -7,48 +7,55 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 public import TauCeti.Geometry.Manifold.Complex.Family.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudoholomorphic sections in a product trivialization
 
-Given a product trivialization `B × V` over a base `B` with constant complex structure `i`
-(`i² = -1`) and a smooth almost complex structure `J` agreeing at `(b, σ b)` with
-`TauCeti.ComplexStructureFamily.blockEndomorphism i α j (b, σ b)`, a section
-`x ↦ (x, σ x) : B → B × V` of `Prod.fst` is `(i, J)`-pseudoholomorphic if and only if `σ` is
-differentiable and satisfies Robbin–Salamon's marked-section Cauchy–Riemann equation
+Given a product trivialization $`B \times V` over a base $`B` with constant complex structure $`i`
+($`i^2 = -1`) and a smooth almost complex structure $`J` agreeing at $`(b, \sigma b)` with the
+block endomorphism {name}`TauCeti.ComplexStructureFamily.blockEndomorphism` of $`i`, $`\alpha`,
+$`j`, a section
+$`x \mapsto (x, \sigma x) : B \to B \times V` of {name}`Prod.fst` is $`(i, J)`-pseudoholomorphic if
+and only if $`\sigma` is differentiable and satisfies Robbin–Salamon's marked-section Cauchy–Riemann
+equation
 
-`dσ(b)(a) + j(b, σ b)(dσ(b)(i a)) + α(b, σ b)(i a) = 0`
+$`d\sigma(b)(a) + j(b, \sigma b)(d\sigma(b)(i a)) + \alpha(b, \sigma b)(i a) = 0`
 
-for all `a : B` (`sectionTerm i α j σ b a = 0`).
+for all $`a : B` ($`\operatorname{sectionTerm}(i, \alpha, j, \sigma, b, a) = 0`).
 
-This file establishes that equivalence within a set (under `UniqueDiffWithinAt`), at a point, on a
-set, and globally on arbitrary real normed spaces `B` and `V` (without finite-dimensionality
-assumptions), relates `sectionTerm` to `TauCeti.complexAntilinearPart`, and records two geometric
-specializations:
+This file establishes that equivalence within a set (under {name}`UniqueDiffWithinAt`), at a point,
+on a set, and globally on arbitrary real normed spaces $`B` and $`V` (without finite-dimensionality
+assumptions), relates {forward (full := TauCeti.ComplexStructureFamily.sectionTerm)}`sectionTerm` to
+{name}`TauCeti.complexAntilinearPart`, and records two geometric specializations:
 
-* when the connection block vanishes along the section (`α(b, σ b) = 0`), the section equation
-  reduces to `(i, j(b, σ b))`-complex-linearity of `fderiv ℝ σ b`;
-* for a constant section `x ↦ (x, v₀)` (such as a marked section straightened in local
-  coordinates), pseudoholomorphy at `b` is equivalent to `α(b, v₀) = 0`.
+* when the connection block vanishes along the section ($`\alpha(b, \sigma b) = 0`), the section
+  equation reduces to $`(i, j(b, \sigma b))`-complex-linearity of
+  $`\operatorname{fderiv}(\mathbb{R}, \sigma, b)`;
+* for a constant section $`x \mapsto (x, v_0)` (such as a marked section straightened in local
+  coordinates), pseudoholomorphy at $`b` is equivalent to $`\alpha(b, v_0) = 0`.
 
 ## Main declarations
 
-* `TauCeti.ComplexStructureFamily.sectionTermWithin`,
-  `TauCeti.ComplexStructureFamily.sectionTerm`: the inhomogeneous Cauchy–Riemann expression
-  `dσ(a) + j(dσ(i a)) + α(i a)` of a section `σ : B → V`.
-* `TauCeti.ComplexStructureFamily.isPseudoholomorphicWithinAt_graph_iff`,
-  `TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_graph_iff`,
-  `TauCeti.ComplexStructureFamily.isPseudoholomorphicOn_graph_iff`,
-  `TauCeti.ComplexStructureFamily.isPseudoholomorphic_graph_iff`: characterization of
-  pseudoholomorphic sections via `sectionTerm`.
-* `TauCeti.ComplexStructureFamily.sectionTerm_eq_two_smul_complexAntilinearPart_add`: decomposition
-  into `2 • ∂bar σ + α ∘ i`.
-* `TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_graph_const_iff`: a constant section
-  `x ↦ (x, v₀)` is pseudoholomorphic at `b` iff `α(b, v₀) = 0`.
+* {forward}`TauCeti.ComplexStructureFamily.sectionTermWithin`,
+  {forward}`TauCeti.ComplexStructureFamily.sectionTerm`: the inhomogeneous Cauchy–Riemann expression
+  $`d\sigma(a) + j(d\sigma(i a)) + \alpha(i a)` of a section $`\sigma : B \to V`.
+* {forward}`TauCeti.ComplexStructureFamily.isPseudoholomorphicWithinAt_graph_iff`,
+  {forward}`TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_graph_iff`,
+  {forward}`TauCeti.ComplexStructureFamily.isPseudoholomorphicOn_graph_iff`,
+  {forward}`TauCeti.ComplexStructureFamily.isPseudoholomorphic_graph_iff`: characterization of
+  pseudoholomorphic sections via
+  {forward (full := TauCeti.ComplexStructureFamily.sectionTerm)}`sectionTerm`.
+* {forward}`TauCeti.ComplexStructureFamily.sectionTerm_eq_two_smul_complexAntilinearPart_add`:
+  decomposition into $`2 \cdot \partial\operatorname{bar}(\sigma) + \alpha \circ i`.
+* {forward}`TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_graph_const_iff`: a constant
+  section $`x \mapsto (x, v_0)` is pseudoholomorphic at $`b` iff $`\alpha(b, v_0) = 0`.
 
 ## References
 
-* J. W. Robbin and D. A. Salamon, *A construction of the Deligne–Mumford orbifold*, J. Eur. Math.
+* J. W. Robbin and D. A. Salamon, _A construction of the Deligne–Mumford orbifold_, J. Eur. Math.
   Soc. 8 (2006), 611–699, Section 8.9, equation (15).
 -/
 
@@ -64,14 +71,15 @@ variable {B V : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
 /-! ### The marked-section Cauchy–Riemann operator -/
 
 /-- The inhomogeneous Cauchy–Riemann expression
-`dσ_s(b)(a) + j(b, σ b)(dσ_s(b)(i a)) + α(b, σ b)(i a)` within a set `s ⊆ B` for a section
-`x ↦ (x, σ x)` of `B × V → B`. -/
+$`d\sigma_s(b)(a) + j(b, \sigma b)(d\sigma_s(b)(i a)) + \alpha(b, \sigma b)(i a)` within a set
+$`s \subseteq B` for a section $`x \mapsto (x, \sigma x)` of $`B \times V \to B`. -/
 def sectionTermWithin (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V)
     (σ : B → V) (s : Set B) (b a : B) : V :=
   fderivWithin ℝ σ s b a + j (b, σ b) (fderivWithin ℝ σ s b (i a)) + α (b, σ b) (i a)
 
-/-- The inhomogeneous Cauchy–Riemann expression `dσ(b)(a) + j(b, σ b)(dσ(b)(i a)) + α(b, σ b)(i a)`
-for a section `x ↦ (x, σ x)` of `B × V → B`. -/
+/-- The inhomogeneous Cauchy–Riemann expression
+$`d\sigma(b)(a) + j(b, \sigma b)(d\sigma(b)(i a)) + \alpha(b, \sigma b)(i a)` for a section
+$`x \mapsto (x, \sigma x)` of $`B \times V \to B`. -/
 def sectionTerm (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V)
     (σ : B → V) (b a : B) : V :=
   fderiv ℝ σ b a + j (b, σ b) (fderiv ℝ σ b (i a)) + α (b, σ b) (i a)
@@ -95,8 +103,10 @@ theorem _root_.Filter.EventuallyEq.sectionTerm_eq {σ₁ σ₂ : B → V} {b : B
     (a : B) : sectionTerm i α j σ₁ b a = sectionTerm i α j σ₂ b a := by
   simp only [sectionTerm_def, hσ.fderiv_eq, hσ.self_of_nhds]
 
-/-- Express `sectionTerm` via the complex-antilinear part `∂bar` of `fderiv ℝ σ b`:
-`sectionTerm i α j σ b a = 2 • ∂bar(dσ_b) a + α(b, σ b)(i a)`. -/
+/-- Express {name}`sectionTerm` via the complex-antilinear part $`\partial\operatorname{bar}` of
+{lean}`fderiv ℝ σ b`:
+$`\operatorname{sectionTerm}(i, \alpha, j, \sigma, b, a) = 2 \cdot \partial\operatorname{bar}(d\sigma_b)(a) + \alpha(b, \sigma b)(i a)`.
+-/
 theorem sectionTerm_eq_two_smul_complexAntilinearPart_add (i : B →L[ℝ] B)
     (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V) (σ : B → V) (b a : B) :
     sectionTerm i α j σ b a =
@@ -107,9 +117,9 @@ theorem sectionTerm_eq_two_smul_complexAntilinearPart_add (i : B →L[ℝ] B)
 
 /-! ### Equivalence with pseudoholomorphy of the section graph -/
 
-/-- Algebraic core of the section equation: when `i² = -1`, intertwining `i` with
-`blockEndomorphism i α j p` along `(id, L)` is equivalent to `L a + j p (L (i a)) + α p (i a) = 0`
-for all `a`. -/
+/-- Algebraic core of the section equation: when $`i^2 = -1`, intertwining {lean}`i` with
+{lean}`blockEndomorphism i α j p` along $`(\operatorname{id}, L)` is equivalent to
+{lean}`∀ a, L a + j p (L (i a)) + α p (i a) = 0` for all $`a`. -/
 private theorem graph_intertwine_iff {i : B →L[ℝ] B} (hi : ∀ a, i (i a) = -a)
     (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V) (p : B × V) (L : B →L[ℝ] V) :
     (∀ a : B, (i a, L (i a)) = blockEndomorphism i α j p (a, L a)) ↔
@@ -124,9 +134,10 @@ private theorem graph_intertwine_iff {i : B →L[ℝ] B} (hi : ∀ a, i (i a) = 
     have hsub : L (i a) - (α p a + j p (L a)) = -(-L (i a) + j p (L a) + α p a) := by abel
     exact eq_of_sub_eq_zero (by rw [hsub, hnia, neg_zero])
 
-/-- Within a set `s` of unique differentiability at `b`, the graph `x ↦ (x, σ x)` is
-`(i, J)`-pseudoholomorphic within `s` at `b` if and only if `σ` is differentiable within `s` at `b`
-and `sectionTermWithin i α j σ s b a = 0` for all `a`. -/
+/-- Within a set {lean}`s` of unique differentiability at {lean}`b`, the graph
+$`x \mapsto (x, \sigma x)` is $`(i, J)`-pseudoholomorphic within {lean}`s` at {lean}`b` if and only
+if {lean}`σ` is differentiable within {lean}`s` at {lean}`b` and
+{lean}`∀ a, sectionTermWithin i α j σ s b a = 0` for all $`a`. -/
 theorem isPseudoholomorphicWithinAt_graph_iff
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a)
@@ -165,8 +176,9 @@ theorem isPseudoholomorphicWithinAt_graph_iff
     exact (graph_intertwine_iff hi α j (b, σ b) (fderivWithin ℝ σ s b)).2
       (fun c ↦ by simpa only [sectionTermWithin_def] using hsec c) a
 
-/-- Pointwise characterization: the graph `x ↦ (x, σ x)` is `(i, J)`-pseudoholomorphic at `b` if
-and only if `σ` is differentiable at `b` and `sectionTerm i α j σ b a = 0` for all `a`. -/
+/-- Pointwise characterization: the graph $`x \mapsto (x, \sigma x)` is $`(i, J)`-pseudoholomorphic
+at {lean}`b` if and only if {lean}`σ` is differentiable at {lean}`b` and
+$`\operatorname{sectionTerm}(i, \alpha, j, \sigma, b, a) = 0` for all $`a`. -/
 theorem isPseudoholomorphicAt_graph_iff
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a)
@@ -179,7 +191,7 @@ theorem isPseudoholomorphicAt_graph_iff
     sectionTermWithin_univ] using
     isPseudoholomorphicWithinAt_graph_iff J i hi α j uniqueDiffWithinAt_univ hJ
 
-/-- Setwise characterization on a domain `s` of unique differentiability. -/
+/-- Setwise characterization on a domain {lean}`s` of unique differentiability. -/
 theorem isPseudoholomorphicOn_graph_iff
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a)
@@ -197,8 +209,9 @@ theorem isPseudoholomorphicOn_graph_iff
     fun ⟨hσ, hsec⟩ b hb ↦ (isPseudoholomorphicWithinAt_graph_iff J i hi α j (hs b hb)
       (hJ b hb)).2 ⟨hσ b hb, hsec b hb⟩⟩
 
-/-- Global characterization: `x ↦ (x, σ x)` is `(i, J)`-pseudoholomorphic if and only if `σ` is
-differentiable everywhere and `sectionTerm i α j σ b a = 0` for all `b, a`. -/
+/-- Global characterization: $`x \mapsto (x, \sigma x)` is $`(i, J)`-pseudoholomorphic if and only
+if {lean}`σ` is differentiable everywhere and
+$`\operatorname{sectionTerm}(i, \alpha, j, \sigma, b, a) = 0` for all $`b, a`. -/
 theorem isPseudoholomorphic_graph_iff
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a)
@@ -210,8 +223,9 @@ theorem isPseudoholomorphic_graph_iff
   rw [isPseudoholomorphic_iff, Differentiable, ← forall_and]
   exact forall_congr' fun b ↦ isPseudoholomorphicAt_graph_iff J i hi α j (hJ b)
 
-/-- Specialization of `isPseudoholomorphicAt_graph_iff` when the base `B` is a complex normed space
-equipped with `SmoothAlmostComplexStructure.ofComplexManifold B B`. -/
+/-- Specialization of {name}`isPseudoholomorphicAt_graph_iff` when the base $`B` is a complex normed
+space equipped with {name}`SmoothAlmostComplexStructure.ofComplexManifold` applied to $`B` and $`B`.
+-/
 theorem isPseudoholomorphicAt_ofComplexManifold_graph_iff
     {C : Type*} [NormedAddCommGroup C] [NormedSpace ℂ C]
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, C × V) (C × V))
@@ -229,8 +243,8 @@ theorem isPseudoholomorphicAt_ofComplexManifold_graph_iff
 
 /-! ### Split families and constant sections -/
 
-/-- When the connection block vanishes at `(b, σ b)`, the section equation reduces to
-`(i, j(b, σ b))`-complex-linearity of `fderiv ℝ σ b`. -/
+/-- When the connection block vanishes at {lean}`(b, σ b)`, the section equation reduces to
+$`(i, j(b, \sigma b))`-complex-linearity of {lean}`fderiv ℝ σ b`. -/
 theorem isPseudoholomorphicAt_graph_iff_isComplexLinear_of_connection_eq_zero
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a)
@@ -250,15 +264,17 @@ theorem isPseudoholomorphicAt_graph_iff_isComplexLinear_of_connection_eq_zero
   rw [sectionTerm_eq_two_smul_complexAntilinearPart_add, hα, zero_apply,
     add_zero, LinearMap.zero_apply, smul_eq_zero, or_iff_right (two_ne_zero' ℝ)]
 
-/-- For a constant section `x ↦ (x, v₀)`, `sectionTerm` reduces to `α(b, v₀)(i a)`. -/
+/-- For a constant section $`x \mapsto (x, v_0)`, {name}`sectionTerm` reduces to
+$`\alpha(b, v_0)(i a)`. -/
 @[simp]
 theorem sectionTerm_const (i : B →L[ℝ] B) (α : B × V → B →L[ℝ] V) (j : B × V → V →L[ℝ] V)
     (v₀ : V) (b a : B) :
     sectionTerm i α j (fun _ ↦ v₀) b a = α (b, v₀) (i a) := by
   simp [sectionTerm_def]
 
-/-- A constant section `x ↦ (x, v₀)` (e.g. a marked section straightened in product coordinates) is
-`(i, J)`-pseudoholomorphic at `b` if and only if the connection block vanishes at `(b, v₀)`. -/
+/-- A constant section $`x \mapsto (x, v_0)` (e.g. a marked section straightened in product
+coordinates) is $`(i, J)`-pseudoholomorphic at {lean}`b` if and only if the connection block
+vanishes at $`(b, v_0)`. -/
 theorem isPseudoholomorphicAt_graph_const_iff
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, B × V) (B × V))
     (i : B →L[ℝ] B) (hi : ∀ a, i (i a) = -a)

@@ -12,36 +12,40 @@ import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Topology.ConnectedComponents
 import Mathlib.Geometry.Manifold.HasGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing a discrete set from a connected manifold
 
-A connected topological manifold modelled on a real seminormed space `E` of dimension greater than
+A connected topological manifold modelled on a real seminormed space $`E` of dimension greater than
 one stays connected when a closed discrete set is removed. When the model space is normed, this
 applies in particular to finite sets. For a compact Riemann surface this is the statement that the
 complement of finitely many points, such as the preimage of the branch values of a holomorphic map,
 is connected.
 
 The local input is that every point has arbitrarily small neighbourhoods whose punctured versions
-are connected: in a chart these are punctured balls of `E`
-(`TauCeti.isConnected_ball_sdiff_singleton`). The global argument is
-`TauCeti.isPreconnected_compl_of_isDiscrete`. Only the charted-space structure is used, with the
-model space `E` itself; no smoothness of the transition maps is needed.
+are connected: in a chart these are punctured balls of $`E`
+({name}`TauCeti.isConnected_ball_sdiff_singleton`). The global argument is
+{name}`TauCeti.isPreconnected_compl_of_isDiscrete`. Only the charted-space structure is used, with
+the model space $`E` itself; no smoothness of the transition maps is needed.
 
 ## Main declarations
 
-* `TauCeti.exists_mem_nhds_subset_isConnected_sdiff_singleton`: every point of the manifold has
-  arbitrarily small neighbourhoods whose punctured versions are connected.
-* `TauCeti.isPreconnected_compl_of_isDiscrete_of_one_lt_rank`: removing a closed discrete set from
-  a preconnected manifold leaves it preconnected.
-* `TauCeti.isConnected_compl_of_isDiscrete_of_one_lt_rank`: removing a closed discrete set from a
-  connected manifold leaves it connected.
-* `TauCeti.isConnected_compl_of_finite_of_one_lt_rank`: the special case of a finite set.
-* `TauCeti.isPathConnected_compl_of_isDiscrete_of_one_lt_rank`: since a manifold is locally path
-  connected, the complement of a closed discrete set in a connected manifold is even path
+* {forward}`TauCeti.exists_mem_nhds_subset_isConnected_sdiff_singleton`: every point of the manifold
+  has arbitrarily small neighbourhoods whose punctured versions are connected.
+* {forward}`TauCeti.isPreconnected_compl_of_isDiscrete_of_one_lt_rank`: removing a closed discrete
+  set from a preconnected manifold leaves it preconnected.
+* {forward}`TauCeti.isConnected_compl_of_isDiscrete_of_one_lt_rank`: removing a closed discrete set
+  from a connected manifold leaves it connected.
+* {forward}`TauCeti.isConnected_compl_of_finite_of_one_lt_rank`: the special case of a finite set.
+* {forward}`TauCeti.isPathConnected_compl_of_isDiscrete_of_one_lt_rank`: since a manifold is locally
+  path connected, the complement of a closed discrete set in a connected manifold is even path
   connected.
-* `TauCeti.isPathConnected_compl_of_finite_of_one_lt_rank`: the special case of a finite set.
-* `TauCeti.isPreconnected_sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank`: closed discrete
+* {forward}`TauCeti.isPathConnected_compl_of_finite_of_one_lt_rank`: the special case of a finite
+  set.
+* {forward}`TauCeti.isPreconnected_sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank`: closed discrete
   deletion inside a preconnected open subset.
 -/
 
@@ -57,14 +61,14 @@ section Seminormed
 
 variable [SeminormedAddCommGroup E] [NormedSpace ℝ E] [ChartedSpace E X]
 
-/-- In a manifold modelled on a real seminormed space of dimension greater than one, every point `x`
-has arbitrarily small neighbourhoods `V` with `V \ {x}` connected. -/
+/-- In a manifold modelled on a real seminormed space of dimension greater than one, every point
+{lean}`x` has arbitrarily small neighbourhoods $`V` with $`V \setminus \{x\}` connected. -/
 theorem exists_mem_nhds_subset_isConnected_sdiff_singleton (h : 1 < Module.rank ℝ E) (x : X)
     {U : Set X} (hU : U ∈ 𝓝 x) : ∃ V ∈ 𝓝 x, V ⊆ U ∧ IsConnected (V \ {x}) :=
   exists_mem_nhds_subset_isConnected_sdiff_singleton_of_mem_source h (chartAt E x)
     (mem_chart_source E x) hU
 
-/-- **Removing a closed discrete set from a preconnected manifold leaves it preconnected**, when
+/-- *Removing a closed discrete set from a preconnected manifold leaves it preconnected*, when
 the model is a real seminormed space of dimension greater than one. -/
 theorem isPreconnected_compl_of_isDiscrete_of_one_lt_rank [PreconnectedSpace X]
     (h : 1 < Module.rank ℝ E) {s : Set X} (hs : IsClosed s) (hd : IsDiscrete s) :
@@ -72,7 +76,7 @@ theorem isPreconnected_compl_of_isDiscrete_of_one_lt_rank [PreconnectedSpace X]
   isPreconnected_compl_of_isDiscrete hs hd fun x _ _ hU ↦
     exists_mem_nhds_subset_isConnected_sdiff_singleton h x hU
 
-/-- **Removing a closed discrete set from a connected manifold leaves it connected**, when the
+/-- *Removing a closed discrete set from a connected manifold leaves it connected*, when the
 model is a real seminormed space of dimension greater than one. -/
 theorem isConnected_compl_of_isDiscrete_of_one_lt_rank [ConnectedSpace X]
     (h : 1 < Module.rank ℝ E) {s : Set X} (hs : IsClosed s) (hd : IsDiscrete s) :
@@ -104,7 +108,7 @@ end Seminormed
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [ChartedSpace E X]
 
-/-- **Removing a finite set from a connected manifold leaves it connected**, when the model is a
+/-- *Removing a finite set from a connected manifold leaves it connected*, when the model is a
 real normed space of dimension greater than one. -/
 theorem isConnected_compl_of_finite_of_one_lt_rank [ConnectedSpace X] (h : 1 < Module.rank ℝ E)
     {s : Set X} (hs : s.Finite) : IsConnected sᶜ :=
@@ -122,7 +126,7 @@ theorem infinite_of_nontrivial_model [Nonempty X] [Nontrivial E] : Infinite X :=
   rw [← (chartAt E x).image_source_eq_target]
   exact (Set.toFinite _).image _
 
-/-- **Removing a closed discrete set from a connected manifold leaves it path connected**, when
+/-- *Removing a closed discrete set from a connected manifold leaves it path connected*, when
 the model is a real normed space of dimension greater than one. -/
 theorem isPathConnected_compl_of_isDiscrete_of_one_lt_rank [ConnectedSpace X]
     (h : 1 < Module.rank ℝ E) {s : Set X} (hs : IsClosed s) (hd : IsDiscrete s) :
@@ -131,7 +135,7 @@ theorem isPathConnected_compl_of_isDiscrete_of_one_lt_rank [ConnectedSpace X]
   hs.isOpen_compl.isConnected_iff_isPathConnected.1
     (isConnected_compl_of_isDiscrete_of_one_lt_rank h hs hd)
 
-/-- **Removing a finite set from a connected manifold leaves it path connected**, when the model
+/-- *Removing a finite set from a connected manifold leaves it path connected*, when the model
 is a real normed space of dimension greater than one. -/
 theorem isPathConnected_compl_of_finite_of_one_lt_rank [ConnectedSpace X]
     (h : 1 < Module.rank ℝ E) {s : Set X} (hs : s.Finite) : IsPathConnected sᶜ :=

@@ -10,13 +10,15 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 
+set_option doc.verso true
+
 /-!
 # Ambient tangent coordinates on the bordered unit disc
 
 The derivative of the inclusion into the complex plane is complex multiplication by the
 derivative of the inverse Cayley chart at every point, including the unit circle. This gives
 a smooth trivialization of the tangent bundle whose fibres intertwine the native complex
-structure with multiplication by `I`.
+structure with multiplication by $`I`.
 -/
 
 public noncomputable section
@@ -29,7 +31,7 @@ namespace Complex.UnitClosedDisc
 local notation "ID" => closedUpperHalfPlaneModel
 local notation "IC" => 𝓘(ℝ, ℂ)
 
-/-- The scalar derivative of the inverse preferred Cayley chart at the chart image of `x`. -/
+/-- The scalar derivative of the inverse preferred Cayley chart at the chart image of {lean}`x`. -/
 def cayleyTangentFactor (x : 𝕔𝔻) : ℂ :=
   -2 * chartCenter x * I / ((extChartAt ID x x) + I) ^ 2
 
@@ -100,7 +102,7 @@ theorem mvfderiv_coe_apply (x : 𝕔𝔻) (v : TangentSpace ID x) :
   exact ContinuousLinearEquiv.restrictScalars_apply ℝ (ambientTangentEquiv x) (v : ℂ)
 
 /-- The tangent reading intertwines the intrinsic almost complex structure and ambient
-multiplication by `I`. -/
+multiplication by {name}`I`. -/
 theorem ambientTangentEquiv_ofBorderedHolomorphic (x : 𝕔𝔻) (v : TangentSpace ID x) :
     ambientTangentEquiv x (SmoothAlmostComplexStructure.ofBorderedHolomorphic 𝕔𝔻 x v) =
       I * ambientTangentEquiv x v := by
@@ -164,7 +166,7 @@ theorem contMDiff_ambientTangentBundleDiffeomorph {n : ℕ∞ω} :
     exact congrArg (TotalSpace.mk' ℂ (E := Trivial 𝕔𝔻 ℂ) p.proj)
       (ContinuousLinearEquiv.restrictScalars_apply ℝ (ambientTangentEquiv p.proj) p.snd).symm
 
-/-- The intrinsic vector with ambient value `I * w`. At a circle point this is the
+/-- The intrinsic vector with ambient value $`I \cdot w`. At a circle point this is the
 counterclockwise unit angular vector. -/
 def angularTangent (w : 𝕔𝔻) : TangentSpace ID w :=
   (ambientTangentEquiv w).symm (I * (w : ℂ))

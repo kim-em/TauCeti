@@ -10,25 +10,28 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions as functions of a localized chart
 
-On a finite-dimensional Hausdorff real manifold, multiplying the extended chart at `x` by a bump
-function gives a globally smooth map with the chart's germ at `x`. On any finite-dimensional real
+On a finite-dimensional Hausdorff real manifold, multiplying the extended chart at $`x` by a bump
+function gives a globally smooth map with the chart's germ at $`x`. On any finite-dimensional real
 manifold, near every interior point of a chart target the chart expression of a smooth real
 function agrees with a smooth function on the model space, hence every smooth real function agrees
-near an interior point `x` with a smooth function on the model space composed with such a localized
+near an interior point $`x` with a smooth function on the model space composed with such a localized
 chart. These steps reduce local statements about smooth functions to the model space.
 
 ## Main results
 
-* `TauCeti.exists_contMDiffMap_eventuallyEq_extChartAt`: a globally smooth map with the germ of
-  the extended chart at `x`.
-* `TauCeti.exists_contMDiffMap_comp_eventuallyEq`: near an interior point, every smooth function
-  agrees with a smooth function of that localized chart.
-* `TauCeti.exists_contDiff_comp_extChartAt_symm_eventuallyEq`: near every interior point of the
-  chart target, the chart expression of a smooth function agrees with a smooth function on the
+* {forward}`TauCeti.exists_contMDiffMap_eventuallyEq_extChartAt`: a globally smooth map with the
+  germ of the extended chart at $`x`.
+* {forward}`TauCeti.exists_contMDiffMap_comp_eventuallyEq`: near an interior point, every smooth
+  function agrees with a smooth function of that localized chart.
+* {forward}`TauCeti.exists_contDiff_comp_extChartAt_symm_eventuallyEq`: near every interior point of
+  the chart target, the chart expression of a smooth function agrees with a smooth function on the
   model space.
 -/
 
@@ -40,8 +43,8 @@ noncomputable section
 
 namespace TauCeti
 
-/-- **A globally smooth map with the germ of the extended chart.** There is a `C^∞` map `M → E`
-that agrees with `extChartAt I x` on a neighbourhood of `x`. -/
+/-- *A globally smooth map with the germ of the extended chart.* There is a $`C^{\infty}` map
+$`M \to E` that agrees with {lean}`extChartAt I x` on a neighbourhood of {lean}`x`. -/
 theorem exists_contMDiffMap_eventuallyEq_extChartAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -55,9 +58,10 @@ theorem exists_contMDiffMap_eventuallyEq_extChartAt
   filter_upwards [b.eventuallyEq_one] with y hy
   simp [hy]
 
-/-- **Smooth chart expressions.** Near a point `z` of the interior of the target of the extended
-chart at `x`, the chart expression `f ∘ (extChartAt I x).symm` of a smooth function agrees with a
-smooth function on the model space. No separation assumption on `M` is needed. -/
+/-- *Smooth chart expressions.* Near a point {lean}`z` of the interior of the target of the extended
+chart at {lean}`x`, the chart expression {lean}`f ∘ (extChartAt I x).symm` of a smooth function
+agrees with a smooth function on the model space. No separation assumption on {lean}`M` is needed.
+-/
 theorem exists_contDiff_comp_extChartAt_symm_eventuallyEq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -73,9 +77,9 @@ theorem exists_contDiff_comp_extChartAt_symm_eventuallyEq
   obtain ⟨G, hG⟩ := hsmooth.exists_contMDiffMap_eventuallyEq (isOpen_interior.mem_nhds hz)
   exact ⟨G, G.contMDiff.contDiff, hG.symm⟩
 
-/-- **A smooth function factors through the chart near an interior point.** If `F` has the germ of
-the extended chart at an interior point `x`, then every `f : C^∞⟮I, M; ℝ⟯` agrees near `x` with
-`g' ∘ F` for some `C^∞` function `g'` on the model space. -/
+/-- *A smooth function factors through the chart near an interior point.* If {lean}`F` has the germ
+of the extended chart at an interior point {lean}`x`, then every {lean}`f : C^∞⟮I, M; ℝ⟯` agrees
+near {lean}`x` with $`g' \circ F` for some $`C^{\infty}` function $`g'` on the model space. -/
 theorem exists_contMDiffMap_comp_eventuallyEq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -100,9 +104,9 @@ theorem exists_contMDiffMap_comp_eventuallyEq
   rw [hFy] at hgy ⊢
   rwa [(extChartAt I x).left_inv hy] at hgy
 
-/-- **Chart expressions of local factorizations.** Near an interior point `x`, if `f` agrees with
-`g ∘ F` for a map `F` with the germ of the extended chart, then the chart expression
-`f ∘ (extChartAt I x).symm` agrees with `g` near `extChartAt I x x`. -/
+/-- *Chart expressions of local factorizations.* Near an interior point {lean}`x`, if {lean}`f`
+agrees with $`g \circ F` for a map {lean}`F` with the germ of the extended chart, then the chart
+expression {lean}`f ∘ (extChartAt I x).symm` agrees with {lean}`g` near {lean}`extChartAt I x x`. -/
 theorem comp_extChartAt_symm_eventuallyEq_of_eventuallyEq_comp
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

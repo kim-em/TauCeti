@@ -8,32 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.Complex.DdbarForm.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.DC
 import TauCeti.Analysis.Calculus.DifferentialForm.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `i∂∂bar u` from the Levi form agrees with `(1/2) d dᶜ u`
+# $`i\partial\partial\operatorname{bar}(u)` from the Levi form agrees with $`(1/2) d d^c u`
 
-On a complex manifold `M` modelled on `𝓘(ℂ, E)` there are two descriptions of the real
-(1,1)-form `i∂∂bar u` of a smooth real function `u`.
+On a complex manifold $`M` modelled on $`\mathcal{I}(\mathbb{C}, E)` there are two descriptions of
+the real (1,1)-form $`i\partial\partial\operatorname{bar}(u)` of a smooth real function $`u`.
 
-* `TauCeti.ddbarForm E u` defines it pointwise from the Levi form: its Hermitian form at `x` is
-  `2·L_u(x)`, and `(i∂∂bar u)(v, w) = 2·Im L_u(x)(v, w)`.
-* The Dolbeault calculus on complex-valued smooth forms defines `dᶜ = i(∂bar - ∂)`, so that
-  `d dᶜ = 2i ∂∂bar` (`TauCeti.SmoothAlmostComplexStructure.mextDerivₗ_dC_ofComplexManifold`), and
-  `i∂∂bar u = (1/2) d dᶜ u` for `u` read as a complex-valued `0`-form.
+* {name}`TauCeti.ddbarForm` applied to $`E` and $`u` defines it pointwise from the Levi form: its
+  Hermitian form at $`x` is $`2\cdot L_u(x)`, and
+  $`(i\partial\partial\operatorname{bar}(u))(v, w) = 2\cdot \operatorname{Im} L_u(x)(v, w)`.
+* The Dolbeault calculus on complex-valued smooth forms defines
+  $`d^c = i(\partial\operatorname{bar} - \partial)`, so that
+  $`d\, d^c = 2i\, \partial\partial\operatorname{bar}`
+  ({name}`TauCeti.SmoothAlmostComplexStructure.mextDerivₗ_dC_ofComplexManifold`), and
+  $`i\partial\partial\operatorname{bar}(u) = (1/2)(d, d^c, u)` for $`u` read as a complex-valued
+  $`0`-form.
 
 This file proves that the two agree, by comparing their coefficients in the holomorphic chart at
-each point. On a function, `dᶜ f = -df ∘ J` for every almost complex structure `J`
-(`TauCeti.SmoothAlmostComplexStructure.dC_apply_apply`). In a holomorphic chart, where `J` is
-multiplication by `i`, the coordinate expression of `d dᶜ u` is therefore
-`(v, w) ↦ D²u(w, i v) - D²u(v, i w)`, while that of `i∂∂bar u` is twice the alternation of the
-imaginary part `(D²u(i v, w) - D²u(v, i w)) / 4` of the Levi form; the two agree by the symmetry of
-the second derivative.
+each point. On a function, $`d^c f = -df \circ J` for every almost complex structure $`J`
+({name}`TauCeti.SmoothAlmostComplexStructure.dC_apply_apply`). In a holomorphic chart, where $`J` is
+multiplication by $`i`, the coordinate expression of $`d d^c u` is therefore
+$`(v, w) \mapsto D^2u(w, i v) - D^2u(v, i w)`, while that of
+$`i\partial\partial\operatorname{bar}(u)` is twice the alternation of the imaginary part
+$`(D^2u(i v, w) - D^2u(v, i w)) / 4` of the Levi form; the two agree by the symmetry of the second
+derivative.
 
 ## Main results
 
-* `TauCeti.ddbarForm_apply_eq_inv_two_smul_mextDerivₗ_dC_apply`: `i∂∂bar u = (1/2) d dᶜ u`,
-  evaluated on a pair of tangent vectors.
-* `TauCeti.ddbarForm_apply_eq_I_smul_del_delBar_apply`: `i∂∂bar u = i ∂∂bar u`, the latter
+* {forward}`TauCeti.ddbarForm_apply_eq_inv_two_smul_mextDerivₗ_dC_apply`:
+  $`i\partial\partial\operatorname{bar}(u) = (1/2)(d, d^c, u)`, evaluated on a pair of tangent
+  vectors.
+* {forward}`TauCeti.ddbarForm_apply_eq_I_smul_del_delBar_apply`:
+  $`i\partial\partial\operatorname{bar}(u) = i \partial\partial\operatorname{bar}(u)`, the latter
   computed with the Dolbeault operators, evaluated on a pair of tangent vectors.
 -/
 
@@ -51,8 +61,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSp
 
 open SmoothAlmostComplexStructure
 
-/-- In the preferred chart at `x`, the coordinate expression of `dᶜ f` is `w ↦ -dg(i w)`, where `g`
-is the coordinate expression of the function `f`. -/
+/-- In the preferred chart at {lean}`x`, the coordinate expression of $`d^c f` is
+$`w \mapsto -dg(i w)`, where $`g` is the coordinate expression of the function {lean}`f`. -/
 private theorem inChartAt_dC_apply (f : SmoothForm 𝓘(ℝ, E) M ℂ 0) (x : M) {z : E}
     (hz : z ∈ (extChartAt 𝓘(ℝ, E) x).target) (w : E) :
     RoughForm.inChartAt ((ofComplexManifold E M).dC f).val x z ![w] =
@@ -74,8 +84,8 @@ private theorem inChartAt_dC_apply (f : SmoothForm 𝓘(ℝ, E) M ℂ 0) (x : M)
   simp only [modelWithCornersSelf_coe, range_id, mvfderivWithin_univ]
   exact mvfderiv_eq_fderiv_apply _ z _
 
-/-- The real-linear map `A ↦ (w ↦ A (i • w))` from real covectors to complex-valued ones, through
-which the coordinate expression of `dᶜ u` is read off from that of `du`. -/
+/-- The real-linear map $`A \mapsto (w \mapsto A (i \cdot w))` from real covectors to complex-valued
+ones, through which the coordinate expression of $`d^c u` is read off from that of $`du`. -/
 private def ofRealCompI : (E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℂ) :=
   (ContinuousLinearMap.compL ℝ E E ℂ).flip (Complex.I • ContinuousLinearMap.id ℝ E) ∘L
     ContinuousLinearMap.compL ℝ E ℝ ℂ ofRealCLM
@@ -85,23 +95,24 @@ private theorem ofRealCompI_apply_apply (A : E →L[ℝ] ℝ) (w : E) :
     ofRealCompI A w = (A (Complex.I • w) : ℂ) := by
   simp [ofRealCompI]
 
-/-- A real function which, read in `ℂ`, is a smooth `0`-form, is smooth. -/
+/-- A real function which, read in $`\mathbb{C}`, is a smooth $`0`-form, is smooth. -/
 private theorem contMDiff_of_apply_zero_eq {u : M → ℝ} (f : SmoothForm 𝓘(ℝ, E) M ℂ 0)
     (hf : ∀ y, f.val y 0 = u y) : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ u := by
   have hre : u = fun y ↦ (f.val y 0).re := funext fun y ↦ by rw [hf, ofReal_re]
   rw [hre]
   exact reCLM.contDiff.comp_contMDiff (SmoothForm.contMDiff_apply_zero f)
 
-/-- The coordinate expression in the preferred chart at `x` of a real function which, read in `ℂ`,
-is a smooth `0`-form, is `C²` at the centre of the chart. -/
+/-- The coordinate expression in the preferred chart at {lean}`x` of a real function which, read in
+$`\mathbb{C}`, is a smooth $`0`-form, is $`C^2` at the centre of the chart. -/
 private theorem contDiffAt_two_comp_chartAt_symm {u : M → ℝ} (f : SmoothForm 𝓘(ℝ, E) M ℂ 0)
     (hf : ∀ y, f.val y 0 = u y) (x : M) :
     ContDiffAt ℝ 2 (u ∘ (chartAt E x).symm) (extChartAt 𝓘(ℝ, E) x x) :=
   (((contMDiff_of_apply_zero_eq f hf).contMDiffAt (x := x)).of_le
     (by simp : (2 : WithTop ℕ∞) ≤ ∞)).contDiffAt_comp_chartAt_symm
 
-/-- Near the centre of the preferred chart at `x`, the coordinate expression of `dᶜ f` is the
-one-form `w ↦ -dh(i w)`, where `h` is the coordinate expression of the real function `u`. -/
+/-- Near the centre of the preferred chart at {lean}`x`, the coordinate expression of $`d^c f` is
+the one-form $`w \mapsto -dh(i w)`, where $`h` is the coordinate expression of the real function
+{lean}`u`. -/
 private theorem inChartAt_dC_eventuallyEq {u : M → ℝ} (f : SmoothForm 𝓘(ℝ, E) M ℂ 0)
     (hf : ∀ y, f.val y 0 = u y) (x : M) :
     RoughForm.inChartAt ((ofComplexManifold E M).dC f).val x =ᶠ[𝓝 (extChartAt 𝓘(ℝ, E) x x)]
@@ -124,10 +135,11 @@ private theorem inChartAt_dC_eventuallyEq {u : M → ℝ} (f : SmoothForm 𝓘(�
     (ofRealCLM.hasFDerivAt.comp z hz'.hasFDerivAt).fderiv]
   simp
 
-/-- **`i∂∂bar u = (1/2) d dᶜ u`.** Let `u` be a real function on a complex manifold which, read as
-a complex-valued function, is the smooth `0`-form `f`. Then the real (1,1)-form
-`TauCeti.ddbarForm E u`, defined from the Levi form, is half the exterior derivative of `dᶜ f`,
-with the normalization `dᶜ = i(∂bar - ∂)`. -/
+/-- *$`i\partial\partial\operatorname{bar}(u) = (1/2)(d, d^c, u)`.* Let {lean}`u` be a real function
+on a complex manifold which, read as a complex-valued function, is the smooth $`0`-form {lean}`f`.
+Then the real (1,1)-form {lean}`TauCeti.ddbarForm E u`, defined from the Levi form, is half the
+exterior derivative of $`d^c f`, with the normalization
+$`d^c = i(\partial\operatorname{bar} - \partial)`. -/
 theorem ddbarForm_apply_eq_inv_two_smul_mextDerivₗ_dC_apply {u : M → ℝ}
     (f : SmoothForm 𝓘(ℝ, E) M ℂ 0) (hf : ∀ y, f.val y 0 = u y) (x : M) (v w : E) :
     (ddbarForm E u x ![v, w] : ℂ) =
@@ -158,9 +170,11 @@ theorem ddbarForm_apply_eq_inv_two_smul_mextDerivₗ_dC_apply {u : M → ℝ}
   push_cast
   ring
 
-/-- **`i∂∂bar u` is `i ∂∂bar` of the Dolbeault calculus.** Let `u` be a real function on a complex
-manifold which, read as a complex-valued function, is the smooth `0`-form `f`. Then the real
-(1,1)-form `TauCeti.ddbarForm E u`, defined from the Levi form, is `i ∂ ∂bar f`. -/
+/-- *$`i\partial\partial\operatorname{bar}(u)` is $`i\, \partial\partial\operatorname{bar}` of the
+Dolbeault calculus.* Let {lean}`u` be a real function on a complex manifold which, read as a
+complex-valued function, is the smooth $`0`-form {lean}`f`. Then the real (1,1)-form
+{lean}`TauCeti.ddbarForm E u`, defined from the Levi form, is
+$`i \partial \partial\operatorname{bar}(f)`. -/
 theorem ddbarForm_apply_eq_I_smul_del_delBar_apply {u : M → ℝ}
     (f : SmoothForm 𝓘(ℝ, E) M ℂ 0) (hf : ∀ y, f.val y 0 = u y) (x : M) (v w : E) :
     (ddbarForm E u x ![v, w] : ℂ) =

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Cech
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional global holomorphic sections and degree-zero Čech cohomology
 
@@ -21,7 +23,7 @@ analytic section predicate are preserved. No assertion about positive-degree coh
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §§14–16, 29.
+* O. Forster, _Lectures on Riemann Surfaces_, §§14–16, 29.
 -/
 
 public noncomputable section

@@ -8,62 +8,69 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Topological
 public import TauCeti.Geometry.Manifold.Corners.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collar of the boundary of a manifold with corners
 
-Let `M` be a charted space modelled on the quadrant `[0, ∞)ⁿ` (`𝓡c n`), a topological manifold
+Let $`M` be a charted space modelled on the quadrant $`[0, \infty)^n` (the model
+{name}`modelWithCornersEuclideanQuadrant` of dimension $`n`, written 𝓡c n), a topological manifold
 with corners. No smoothness of the transition maps is assumed. This file shows that the boundary
-`∂M` of `M`, the points with a vanishing coordinate in a chart, is locally collared in `M`, and
-hence collared when it is compact and `M` is Hausdorff: there is an open embedding
-`c : ∂M × [0, 1) → M` with `c (x, 0) = x`. This is what the construction of the fundamental class
-of a compact manifold relative to its boundary consumes
-(`TauCeti.HomologicalOrientation.fundamentalClassRel`, which asks the complement of the interior to
-be the image of a collared map). The half-space case is `TauCeti.isCollared_subtypeVal_boundary`.
+$`\partial M` of $`M`, the points with a vanishing coordinate in a chart, is locally collared in
+$`M`, and hence collared when it is compact and $`M` is Hausdorff: there is an open embedding
+$`c : \partial M \times [0, 1) \to M` with $`c(x, 0) = x`. This is what the construction of the
+fundamental class of a compact manifold relative to its boundary consumes
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass")}`TauCeti.HomologicalOrientation.fundamentalClassRel`,
+which asks the complement of the interior to be the image of a collared map). The half-space case is
+{name}`TauCeti.isCollared_subtypeVal_boundary`.
 
 At a corner the boundary is not a smooth manifold, but it still has a collar. In the model, moving
-along the diagonal `(1, …, 1)` identifies the product of the boundary of the quadrant, its points
-with a vanishing coordinate, and the half-line `[0, ∞)` with the whole quadrant
-(`TauCeti.euclideanQuadrantBoundaryProdHomeomorph`):
+along the diagonal $`(1, \ldots, 1)` identifies the product of the boundary of the quadrant, its
+points with a vanishing coordinate, and the half-line $`[0, \infty)` with the whole quadrant
+({forward}`TauCeti.euclideanQuadrantBoundaryProdHomeomorph`):
 
-`(z, t) ↦ z + t • (1, …, 1)`,
+$`(z, t) \mapsto z + t \cdot (1, \ldots, 1)`,
 
-with inverse sending `w` to `w - m • (1, …, 1)` and `m`, where `m` is the smallest coordinate of
-`w`. So the boundary of the quadrant has a global collar
-(`TauCeti.isCollared_subtypeVal_boundary_euclideanQuadrant`). On `M`, a chart `e` at a boundary
-point reads the boundary in the boundary of the quadrant, by the topological invariance of the
-boundary (`OpenPartialHomeomorph.isBoundaryPoint_iff`); near the image of the point, the collar of
-the quadrant of small enough depth stays in the target of `e`, and `e.symm` carries it to a local
-collar of `∂M`, whose points of positive collar depth are interior points of `M`. This transport
-works for any finite-dimensional model with a collared boundary
-(`TauCeti.isLocallyCollared_subtypeVal_boundary_of_isCollared`), and gives
-`TauCeti.isLocallyCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`. Brown's
-collaring theorem (`TauCeti.IsLocallyCollared.isCollared`, in the form
-`TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared`) assembles these local collars into a
-global one. In the quadrant, the boundary points are those with a vanishing coordinate
-(`TauCeti.ModelWithCorners.mem_boundary_euclideanQuadrant_iff`).
+with inverse sending $`w` to $`w - m \cdot (1, \ldots, 1)` and $`m`, where $`m` is the smallest
+coordinate of $`w`. So the boundary of the quadrant has a global collar
+({forward}`TauCeti.isCollared_subtypeVal_boundary_euclideanQuadrant`). On $`M`, a chart $`e` at a
+boundary point reads the boundary in the boundary of the quadrant, by the topological invariance of
+the boundary ({name}`OpenPartialHomeomorph.isBoundaryPoint_iff`); near the image of the point, the
+collar of the quadrant of small enough depth stays in the target of $`e`, and
+{name}`OpenPartialHomeomorph.symm` of $`e` carries it to a local collar of $`\partial M`, whose
+points of positive collar depth are interior points of $`M`. This transport works for any
+finite-dimensional model with a collared boundary
+({name}`TauCeti.isLocallyCollared_subtypeVal_boundary_of_isCollared`), and gives
+{forward}`TauCeti.isLocallyCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`. Brown's
+collaring theorem ({name}`TauCeti.IsLocallyCollared.isCollared`, in the form
+{name}`TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared`) assembles these local collars
+into a global one. In the quadrant, the boundary points are those with a vanishing coordinate
+({name}`TauCeti.ModelWithCorners.mem_boundary_euclideanQuadrant_iff`).
 
 ## Main definitions
 
-* `TauCeti.euclideanQuadrantBoundaryProdHomeomorph n`: the homeomorphism
-  `∂[0, ∞)ⁿ × [0, ∞) ≃ₜ [0, ∞)ⁿ`, `(z, t) ↦ z + t • (1, …, 1)`, for `n ≠ 0`.
+* {forward}`TauCeti.euclideanQuadrantBoundaryProdHomeomorph` $`n`: the homeomorphism
+  $`\partial [0, \infty)^n \times [0, \infty) \simeq_{t} [0, \infty)^n`,
+  $`(z, t) \mapsto z + t \cdot (1, \ldots, 1)`, for $`n \ne 0`.
 
 ## Main results
 
-* `TauCeti.isCollared_subtypeVal_boundary_euclideanQuadrant`: the boundary of the quadrant is
-  collared.
-* `TauCeti.isLocallyCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`: the boundary
-  of a manifold with corners is locally collared.
-* `TauCeti.isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`: a compact boundary of
-  a Hausdorff manifold with corners is collared.
-* `TauCeti.isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant_of_compactSpace`: the
-  boundary of a compact Hausdorff manifold with corners is collared.
+* {forward}`TauCeti.isCollared_subtypeVal_boundary_euclideanQuadrant`: the boundary of the quadrant
+  is collared.
+* {forward}`TauCeti.isLocallyCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`: the
+  boundary of a manifold with corners is locally collared.
+* {forward}`TauCeti.isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant`: a compact
+  boundary of a Hausdorff manifold with corners is collared.
+* {forward}`TauCeti.isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant_of_compactSpace`:
+  the boundary of a compact Hausdorff manifold with corners is collared.
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
-* D. Joyce, *On manifolds with corners*, in *Advances in Geometric Analysis*, Adv. Lect. Math. 21,
+* D. Joyce, _On manifolds with corners_, in _Advances in Geometric Analysis_, Adv. Lect. Math. 21,
   International Press (2012), 225–258, Section 2 (the boundary of a manifold with corners).
   [arXiv:0910.3518](https://arxiv.org/abs/0910.3518)
 -/
@@ -81,8 +88,8 @@ variable (n : ℕ)
 
 variable [NeZero n]
 
-/-- The smallest coordinate of `z + t • (1, …, 1)` is `t` when `z` lies on the boundary of the
-quadrant. -/
+/-- The smallest coordinate of $`z + t \cdot (1, \ldots, 1)` is {lean}`t` when {lean}`z` lies on the
+boundary of the quadrant. -/
 private theorem minCoord_add_of_mem_boundary {z : EuclideanQuadrant n}
     (hz : z ∈ (𝓡c n).boundary (EuclideanQuadrant n)) (t : ℝ) :
     minCoord (fun i ↦ z.val i + t) = t := by
@@ -90,8 +97,8 @@ private theorem minCoord_add_of_mem_boundary {z : EuclideanQuadrant n}
     (ModelWithCorners.mem_boundary_euclideanQuadrant_iff (e := .refl _) (mem_univ z)).1 hz
   rw [minCoord_add, minCoord_eq_of_forall_ge z.property hi, zero_add]
 
-/-- The translate `w - m • (1, …, 1)` of a point `w` of the quadrant by its smallest coordinate
-`m`, a point of the boundary of the quadrant. -/
+/-- The translate $`w - m \cdot (1, \ldots, 1)` of a point {lean}`w` of the quadrant by its smallest
+coordinate $`m`, a point of the boundary of the quadrant. -/
 private noncomputable def boundaryProj (w : EuclideanQuadrant n) :
     (𝓡c n).boundary (EuclideanQuadrant n) :=
   ⟨⟨WithLp.toLp 2 fun i ↦ w.val i - minCoord fun i ↦ w.val i, sub_minCoord_nonneg _⟩,
@@ -99,12 +106,13 @@ private noncomputable def boundaryProj (w : EuclideanQuadrant n) :
       let ⟨i, hi⟩ := exists_sub_minCoord_eq_zero fun i ↦ w.val i
       ⟨i, by simpa using hi⟩⟩
 
-/-- **The quadrant is its boundary times a half-line.** For `n ≠ 0`, moving along the diagonal,
-`(z, t) ↦ z + t • (1, …, 1)`, identifies the product of the boundary of the quadrant `[0, ∞)ⁿ`
-(its points with a vanishing coordinate) and the half-line `[0, ∞)` with the quadrant. The inverse
-sends `w` to `w - m • (1, …, 1)` and `m`, where `m` is the smallest coordinate of `w`
-(`TauCeti.euclideanQuadrantBoundaryProdHomeomorph_symm_apply_fst_coe`,
-`TauCeti.euclideanQuadrantBoundaryProdHomeomorph_symm_apply_snd_coe`). -/
+/-- *The quadrant is its boundary times a half-line.* For $`n \ne 0`, moving along the diagonal,
+$`(z, t) \mapsto z + t \cdot (1, \ldots, 1)`, identifies the product of the boundary of the quadrant
+$`[0, \infty)^n` (its points with a vanishing coordinate) and the half-line $`[0, \infty)` with the
+quadrant. The inverse sends $`w` to $`w - m \cdot (1, \ldots, 1)` and $`m`, where $`m` is the
+smallest coordinate of $`w`
+({forward}`TauCeti.euclideanQuadrantBoundaryProdHomeomorph_symm_apply_fst_coe`,
+{forward}`TauCeti.euclideanQuadrantBoundaryProdHomeomorph_symm_apply_snd_coe`). -/
 noncomputable def euclideanQuadrantBoundaryProdHomeomorph :
     (𝓡c n).boundary (EuclideanQuadrant n) × Ici (0 : ℝ) ≃ₜ EuclideanQuadrant n where
   toFun p := ⟨WithLp.toLp 2 fun i ↦ p.1.val.val i + p.2,
@@ -130,8 +138,8 @@ noncomputable def euclideanQuadrantBoundaryProdHomeomorph :
         ((PiLp.continuous_apply 2 _ i).comp continuous_subtypeVal).sub hm)) _) _)
       (hm.subtype_mk _)
 
-/-- The diagonal homeomorphism translates a boundary point `z` by `t` along the diagonal:
-coordinate `i` of the image of `(z, t)` is `z i + t`. -/
+/-- The diagonal homeomorphism translates a boundary point $`z` by $`t` along the diagonal:
+coordinate {lean}`i` of the image of $`(z, t)` is $`z(i) + t`. -/
 @[simp]
 theorem coe_euclideanQuadrantBoundaryProdHomeomorph_apply
     (p : (𝓡c n).boundary (EuclideanQuadrant n) × Ici (0 : ℝ)) (i : Fin n) :
@@ -162,10 +170,10 @@ theorem euclideanQuadrantBoundaryProdHomeomorph_apply_zero
 
 end Model
 
-/-- **The boundary of the quadrant is collared.** For every `n`, the inclusion of the boundary of
-the quadrant `[0, ∞)ⁿ`, its points with a vanishing coordinate, has a collar: for `n ≠ 0` the
-diagonal homeomorphism `TauCeti.euclideanQuadrantBoundaryProdHomeomorph` restricted to depths in
-`[0, 1)`, and for `n = 0` the boundary is empty. -/
+/-- *The boundary of the quadrant is collared.* For every {lean}`n`, the inclusion of the boundary
+of the quadrant $`[0, \infty)^n`, its points with a vanishing coordinate, has a collar: for
+$`n \ne 0` the diagonal homeomorphism {name}`TauCeti.euclideanQuadrantBoundaryProdHomeomorph`
+restricted to depths in $`[0, 1)`, and for $`n = 0` the boundary is empty. -/
 theorem isCollared_subtypeVal_boundary_euclideanQuadrant (n : ℕ) :
     IsCollared (Subtype.val : (𝓡c n).boundary (EuclideanQuadrant n) → EuclideanQuadrant n) := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -187,26 +195,26 @@ section Manifold
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanQuadrant n) M]
 
-/-- **The boundary of a manifold with corners is locally collared.** For a charted space over the
-quadrant `[0, ∞)ⁿ`, every boundary point has an open neighbourhood in the boundary with a collar in
-`M` whose points of positive collar depth are interior points. -/
+/-- *The boundary of a manifold with corners is locally collared.* For a charted space over the
+quadrant $`[0, \infty)^n`, every boundary point has an open neighbourhood in the boundary with a
+collar in {lean}`M` whose points of positive collar depth are interior points. -/
 theorem isLocallyCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant :
     IsLocallyCollared ((↑) : (𝓡c n).boundary M → M) :=
   isLocallyCollared_subtypeVal_boundary_of_isCollared
     (isCollared_subtypeVal_boundary_euclideanQuadrant n)
 
-/-- **The collar of a compact boundary of a manifold with corners.** If the boundary of a Hausdorff
+/-- *The collar of a compact boundary of a manifold with corners.* If the boundary of a Hausdorff
 charted space over the quadrant is compact, then it is collared: there is an open embedding
-`c : ∂M × [0, 1) → M` with `c (x, 0) = x`. This is Brown's collaring theorem applied to the local
-collars. -/
+$`c : \partial M \times [0, 1) \to M` with $`c(x, 0) = x`. This is Brown's collaring theorem applied
+to the local collars. -/
 theorem isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant [T2Space M]
     (hK : IsCompact ((𝓡c n).boundary M)) : IsCollared ((↑) : (𝓡c n).boundary M → M) :=
   isCollared_subtypeVal_boundary_of_isLocallyCollared
     isLocallyCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant hK
 
-/-- **The boundary of a compact manifold with corners is collared.** For a compact Hausdorff
-charted space over the quadrant, there is an open embedding `c : ∂M × [0, 1) → M` with
-`c (x, 0) = x`. -/
+/-- *The boundary of a compact manifold with corners is collared.* For a compact Hausdorff charted
+space over the quadrant, there is an open embedding $`c : \partial M \times [0, 1) \to M` with
+$`c(x, 0) = x`. -/
 theorem isCollared_subtypeVal_boundary_modelWithCornersEuclideanQuadrant_of_compactSpace
     [CompactSpace M] [T2Space M] : IsCollared ((↑) : (𝓡c n).boundary M → M) :=
   isCollared_subtypeVal_boundary_of_isLocallyCollared_of_compactSpace

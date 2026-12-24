@@ -13,102 +13,123 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 public import TauCeti.Geometry.Manifold.VectorField.StrictInward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schottky double of a Riemann surface with boundary
 
-Let `M` be a Riemann surface with boundary: a charted space modelled on the closed upper
-half-plane whose chart changes lie in `TauCeti.borderedHolomorphicGroupoid`. Its boundary is the
-complement of its manifold interior `TauCeti.borderedInterior M`, a closed set. The *Schottky
-double* `TauCeti.SchottkyDouble M` is the topological double `TauCeti.DoubleAlong` of `M` along its
-boundary: two copies of `M` glued by the identity along the boundary. The second copy is the
-conjugate surface.
+Let $`M` be a Riemann surface with boundary: a charted space modelled on the closed upper half-plane
+whose chart changes lie in {name}`TauCeti.borderedHolomorphicGroupoid`. Its boundary is the
+complement of its manifold interior {name}`TauCeti.borderedInterior` of $`M`, a closed set. The
+*Schottky double* {forward}`TauCeti.SchottkyDouble` of $`M` is the topological double
+{name}`TauCeti.DoubleAlong` of $`M` along its boundary: two copies of $`M` glued by the identity
+along the boundary. The second copy is the conjugate surface.
 
-Each chart `e` of `M` doubles to a chart `TauCeti.SchottkyDouble.doubleChart e` of the double,
-with values in `ℂ`: it is `e` on the first copy and `z ↦ conj (e z)` on the second copy. This is
-well defined because a chart of the maximal atlas is real exactly on the boundary. Its inverse
-sends a point `w` of the closed upper half-plane to the first copy and a point of the open lower
-half-plane to the second copy, through the fold `TauCeti.ClosedUpperHalfPlane.fold`. The chart
-change between two doubled charts agrees on its source with the Schwarz reflection
-`TauCeti.ClosedUpperHalfPlane.schwarzDouble` of the chart change of `M`, which is holomorphic by the
-Schwarz reflection principle. So the double is a Riemann surface without boundary. It is
-Hausdorff and second countable when `M` is, and compact when `M` is.
+Each chart $`e` of $`M` doubles to a chart {forward}`TauCeti.SchottkyDouble.doubleChart` of $`e`
+on the double, with values in $`\mathbb{C}`: it is $`e` on the first copy and
+$`z \mapsto \overline{e(z)}` on the second copy. This is well defined because a chart of the
+maximal atlas is real exactly on the boundary. Its inverse sends a point $`w` of the closed upper
+half-plane to the first copy and a point of the open lower half-plane to the second copy, through
+the fold {name}`TauCeti.ClosedUpperHalfPlane.fold`. The chart change between two doubled charts
+agrees on its source with the Schwarz reflection
+{name}`TauCeti.ClosedUpperHalfPlane.schwarzDouble` of the chart change of $`M`, which is
+holomorphic by the Schwarz reflection principle. So the double is a Riemann
+surface without boundary. It is Hausdorff and second countable when $`M` is, and compact when $`M`
+is.
 
-The sheet swap `TauCeti.DoubleAlong.swap` is an involution of the double which reads as
-`z ↦ conj z` in every doubled chart, so it is antiholomorphic in the holomorphic charts of the
-double; its fixed set is the boundary on the first copy. The first copy of the interior of `M` is
-an open subset of the double, on which the complex structure of the double restricts to that of
-the interior: the inclusion of the interior in the first copy is a holomorphic open embedding, and
-the inclusion in the second copy is an open embedding which reads as `z ↦ conj z` in charts.
+The sheet swap {name}`TauCeti.DoubleAlong.swap` is an involution of the double which reads as
+$`z \mapsto \overline{z}` in every doubled chart, so it is antiholomorphic in the holomorphic charts
+of the double; its fixed set is the boundary on the first copy. The first copy of the interior of
+$`M` is an open subset of the double, on which the complex structure of the double restricts to that
+of the interior: the inclusion of the interior in the first copy is a holomorphic open embedding,
+and the inclusion in the second copy is an open embedding which reads as $`z \mapsto \overline{z}`
+in charts.
 
-The FULL first and second sheets are real `C^n` embeddings for every `n ≤ ∞`, including
+The FULL first and second sheets are real $`C^n` embeddings for every $`n \le \infty`, including
 boundary points, with preferred-chart differentials identity and conjugation. The exact native
-boundary, using `ClosedUpperHalfPlane.euclideanHalfSpaceChartedSpace` and the canonical boundary
-charts, is smoothly embedded by `boundaryInl`; its range is the fixed locus of the swap and its
-tangent image is the real axis. At boundary points the first sheet sends strictly inward vectors
-to vectors of positive imaginary part, and the second sheet to vectors of negative imaginary
-part, in the preferred doubled chart.
+boundary, using
+{name (full := TauCeti.ClosedUpperHalfPlane.euclideanHalfSpaceChartedSpace)}`ClosedUpperHalfPlane.euclideanHalfSpaceChartedSpace`
+and the canonical boundary charts, is smoothly embedded by
+{forward (full := TauCeti.SchottkyDouble.boundaryInl)}`boundaryInl`; its range is the fixed locus of
+the swap and its tangent image is the real axis. At boundary points the first sheet sends strictly
+inward vectors to vectors of positive imaginary part, and the second sheet to vectors of negative
+imaginary part, in the preferred doubled chart.
 
-The type `TauCeti.SchottkyDouble M` is a reducible abbreviation of the double along the boundary,
-so the topological API of `TauCeti.DoubleAlong` applies to it directly. Its complex charts are
-attached only to doubles along the complement of `TauCeti.borderedInterior M`.
+The type {forward}`TauCeti.SchottkyDouble` of $`M` is a reducible abbreviation of the double along
+the boundary, so the topological API of {name}`TauCeti.DoubleAlong` applies to it directly. Its
+complex charts are attached only to doubles along the complement of
+{name}`TauCeti.borderedInterior` of $`M`.
 
 ## Main definitions
 
-* `TauCeti.SchottkyDouble`: the double of a Riemann surface with boundary along its boundary.
-* `TauCeti.SchottkyDouble.doubleChart`: the doubled chart of a chart of the maximal atlas.
-* `TauCeti.SchottkyDouble.instChartedSpace`: the doubled charts, modelled on `ℂ`.
-* `TauCeti.SchottkyDouble.boundaryInl`: inclusion of the actual native real boundary.
-* `TauCeti.SchottkyDouble.interiorInl` and `TauCeti.SchottkyDouble.interiorInr`: the inclusions
-  of the interior in the first and second copies.
+* {forward}`TauCeti.SchottkyDouble`: the double of a Riemann surface with boundary along its
+  boundary.
+* {forward}`TauCeti.SchottkyDouble.doubleChart`: the doubled chart of a chart of the maximal atlas.
+* {forward}`TauCeti.SchottkyDouble.instChartedSpace`: the doubled charts, modelled on $`\mathbb{C}`.
+* {forward}`TauCeti.SchottkyDouble.boundaryInl`: inclusion of the actual native real boundary.
+* {forward}`TauCeti.SchottkyDouble.interiorInl` and {forward}`TauCeti.SchottkyDouble.interiorInr`:
+  the inclusions of the interior in the first and second copies.
 
 ## Main results
 
-* `TauCeti.SchottkyDouble.doubleChart_symm_trans_eqOnSource`: a chart change of the double is the
-  Schwarz reflection of the chart change of `M`.
-* `TauCeti.SchottkyDouble.doubleChart_mem_maximalAtlas`: the doubled chart of a chart of the
-  bordered holomorphic maximal atlas of `M` is a holomorphic chart of the double.
-* `TauCeti.SchottkyDouble.instHasGroupoid` and `TauCeti.SchottkyDouble.instIsManifold`: the double
-  is a Riemann surface without boundary; `instIsManifoldReal` also gives its real analytic atlas.
-* `TauCeti.SchottkyDouble.instT2Space`, `TauCeti.SchottkyDouble.instSecondCountableTopology`: the
-  double is Hausdorff and second countable when `M` is. Compactness is inherited from
-  `TauCeti.DoubleAlong`.
-* `TauCeti.SchottkyDouble.doubleChart_swap` and
-  `TauCeti.SchottkyDouble.writtenInExtChartAt_swap_eventuallyEq_conj`: the swap reads as
-  `z ↦ conj z` in every doubled chart, so it is real smooth (`contMDiff_swap`), and a real
-  diffeomorphism (`swapDiffeomorph`), its own inverse (`swapDiffeomorph_symm`).
-* `TauCeti.SchottkyDouble.contMDiffAt_fold_inl` and `TauCeti.SchottkyDouble.contMDiffAt_fold_inr`:
-  the fold of the double onto `M` is real smooth at both copies of every interior point.
-  `TauCeti.SchottkyDouble.contMDiffOn_fold_range_inl`: read within the whole first copy, boundary
-  included, the fold is real smooth.
-* `TauCeti.SchottkyDouble.hasMFDerivAt_swap`: the differential of the sheet swap is conjugation.
-* `TauCeti.SchottkyDouble.mem_range_interiorInl_or_mem_range_interiorInr_or_mem_image_inl_compl`:
+* {forward}`TauCeti.SchottkyDouble.doubleChart_symm_trans_eqOnSource`: a chart change of the double
+  is the Schwarz reflection of the chart change of $`M`.
+* {forward}`TauCeti.SchottkyDouble.doubleChart_mem_maximalAtlas`: the doubled chart of a chart of
+  the bordered holomorphic maximal atlas of $`M` is a holomorphic chart of the double.
+* {forward}`TauCeti.SchottkyDouble.instHasGroupoid` and
+  {forward}`TauCeti.SchottkyDouble.instIsManifold`: the double is a Riemann surface without
+  boundary; {forward (full := TauCeti.SchottkyDouble.instIsManifoldReal)}`instIsManifoldReal` also
+  gives its real analytic atlas.
+* {forward}`TauCeti.SchottkyDouble.instT2Space`,
+  {forward}`TauCeti.SchottkyDouble.instSecondCountableTopology`: the double is Hausdorff and second
+  countable when $`M` is. Compactness is inherited from {name}`TauCeti.DoubleAlong`.
+* {forward}`TauCeti.SchottkyDouble.doubleChart_swap` and
+  {forward}`TauCeti.SchottkyDouble.writtenInExtChartAt_swap_eventuallyEq_conj`: the swap reads as
+  $`z \mapsto \overline{z}` in every doubled chart, so it is real smooth
+  ({forward (full := TauCeti.SchottkyDouble.contMDiff_swap)}`contMDiff_swap`), and a real
+  diffeomorphism ({forward (full := TauCeti.SchottkyDouble.swapDiffeomorph)}`swapDiffeomorph`), its
+  own inverse
+  ({forward (full := TauCeti.SchottkyDouble.swapDiffeomorph_symm)}`swapDiffeomorph_symm`).
+* {forward}`TauCeti.SchottkyDouble.contMDiffAt_fold_inl` and
+  {forward}`TauCeti.SchottkyDouble.contMDiffAt_fold_inr`: the fold of the double onto $`M` is real
+  smooth at both copies of every interior point.
+  {forward}`TauCeti.SchottkyDouble.contMDiffOn_fold_range_inl`: read within the whole first copy,
+  boundary included, the fold is real smooth.
+* {forward}`TauCeti.SchottkyDouble.hasMFDerivAt_swap`: the differential of the sheet swap is
+  conjugation.
+* {forward}`TauCeti.SchottkyDouble.mem_range_interiorInl_or_mem_range_interiorInr_or_mem_image_inl_compl`:
   every point lies on one of the two interior sheets or on the gluing set.
-* `TauCeti.DoubleAlong.swap_swap` and `TauCeti.DoubleAlong.fixed_locus` apply directly: the swap
-  is an involution whose fixed set is the boundary on the first copy.
-* `TauCeti.SchottkyDouble.isOpenEmbedding_interiorInl` and
-  `TauCeti.SchottkyDouble.contMDiff_interiorInl`: the first copy of the interior is a holomorphic
-  open embedding.
-* `TauCeti.SchottkyDouble.isOpenEmbedding_interiorInr` and
-  `TauCeti.SchottkyDouble.writtenInExtChartAt_interiorInr_eventuallyEq_conj`: the second copy of
-  the interior is an open embedding which reads as `z ↦ conj z` in charts.
+* {name}`TauCeti.DoubleAlong.swap_swap` and {name}`TauCeti.DoubleAlong.fixed_locus` apply directly:
+  the swap is an involution whose fixed set is the boundary on the first copy.
+* {forward}`TauCeti.SchottkyDouble.isOpenEmbedding_interiorInl` and
+  {forward}`TauCeti.SchottkyDouble.contMDiff_interiorInl`: the first copy of the interior is a
+  holomorphic open embedding.
+* {forward}`TauCeti.SchottkyDouble.isOpenEmbedding_interiorInr` and
+  {forward}`TauCeti.SchottkyDouble.writtenInExtChartAt_interiorInr_eventuallyEq_conj`: the second
+  copy of the interior is an open embedding which reads as $`z \mapsto \overline{z}` in charts.
 
-* `TauCeti.SchottkyDouble.isSmoothEmbedding_inl` and `isSmoothEmbedding_inr`: both full
-  original-model sheets are real smooth embeddings, at every order up to and including `∞`.
-* `TauCeti.SchottkyDouble.hasMFDerivAt_inl` and `hasMFDerivAt_inr`: their native real derivatives
-  are identity and conjugation; the corresponding `mfderiv` and application laws compute them.
-* `TauCeti.SchottkyDouble.isSmoothEmbedding_boundaryInl` and `range_mfderiv_boundaryInl`: the
-  native boundary is smoothly embedded, with tangent image `Complex.imCLM.ker`.
-* `TauCeti.SchottkyDouble.range_boundaryInl`: the actual native boundary is the fixed locus of
-  the sheet swap.
-* `TauCeti.SchottkyDouble.mem_strictInwardTangentCone_iff_im_mfderiv_inl_pos` and
-  `mem_strictInwardTangentCone_iff_im_mfderiv_inr_neg`: both intrinsic inward signs.
+* {forward}`TauCeti.SchottkyDouble.isSmoothEmbedding_inl` and
+  {forward (full := TauCeti.SchottkyDouble.isSmoothEmbedding_inr)}`isSmoothEmbedding_inr`: both full
+  original-model sheets are real smooth embeddings, at every order up to and including $`\infty`.
+* {forward}`TauCeti.SchottkyDouble.hasMFDerivAt_inl` and {name}`hasMFDerivAt_inr`: their native real
+  derivatives are identity and conjugation; the corresponding {name}`mfderiv` and application laws
+  compute them.
+* {forward}`TauCeti.SchottkyDouble.isSmoothEmbedding_boundaryInl` and
+  {forward (full := TauCeti.SchottkyDouble.range_mfderiv_boundaryInl)}`range_mfderiv_boundaryInl`:
+  the native boundary is smoothly embedded, with tangent image {lean}`Complex.imCLM.ker`.
+* {forward}`TauCeti.SchottkyDouble.range_boundaryInl`: the actual native boundary is the fixed locus
+  of the sheet swap.
+* {forward}`TauCeti.SchottkyDouble.mem_strictInwardTangentCone_iff_im_mfderiv_inl_pos` and
+  {forward (full := TauCeti.SchottkyDouble.mem_strictInwardTangentCone_iff_im_mfderiv_inr_neg)}`mem_strictInwardTangentCone_iff_im_mfderiv_inr_neg`:
+  both intrinsic inward signs.
 
 ## References
 
-* L. V. Ahlfors and L. Sario, *Riemann Surfaces*, Princeton University Press, 1960, Ch. II, for
+* L. V. Ahlfors and L. Sario, _Riemann Surfaces_, Princeton University Press, 1960, Ch. II, for
   the double of a bordered Riemann surface.
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81.
 -/
 
 public section
@@ -123,9 +144,10 @@ namespace TauCeti
 variable (M : Type*) [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
   [IsManifold closedUpperHalfPlaneModel 1 M]
 
-/-- The *Schottky double* of a Riemann surface with boundary `M`: two copies of `M` glued by the
-identity along the boundary of `M`, the complement of its manifold interior. Doubled charts make it
-a Riemann surface without boundary (`TauCeti.SchottkyDouble.instIsManifold`). -/
+/-- The _Schottky double_ of a Riemann surface with boundary {lean}`M`: two copies of {lean}`M`
+glued by the identity along the boundary of {lean}`M`, the complement of its manifold interior.
+Doubled charts make it a Riemann surface without boundary
+({forward}`TauCeti.SchottkyDouble.instIsManifold`). -/
 abbrev SchottkyDouble : Type _ :=
   DoubleAlong (borderedInterior M : Set M)ᶜ
 
@@ -140,24 +162,24 @@ section doubleChart
 variable {e : OpenPartialHomeomorph M ClosedUpperHalfPlane}
 
 open Classical in
-/-- The doubled chart of a chart `e` of `M`, as a function on the double: it is `e` on the first
-copy and `z ↦ conj (e z)` on the second copy. -/
+/-- The doubled chart of a chart {lean}`e` of {lean}`M`, as a function on the double: it is
+{lean}`e` on the first copy and $`z \mapsto \overline{e(z)}` on the second copy. -/
 private def doubleChartFun (e : OpenPartialHomeomorph M ClosedUpperHalfPlane) :
     SchottkyDouble M → ℂ :=
   (range (DoubleAlong.inl (borderedInterior M : Set M)ᶜ)).piecewise
     (fun z ↦ (e (DoubleAlong.fold _ z) : ℂ)) fun z ↦ conj (e (DoubleAlong.fold _ z) : ℂ)
 
 open Classical in
-/-- The inverse of the doubled chart of a chart `e` of `M`: points of the closed upper half-plane
-go to the first copy and points of the open lower half-plane to the second copy. -/
+/-- The inverse of the doubled chart of a chart {lean}`e` of {lean}`M`: points of the closed upper
+half-plane go to the first copy and points of the open lower half-plane to the second copy. -/
 private def doubleChartInvFun (e : OpenPartialHomeomorph M ClosedUpperHalfPlane) :
     ℂ → SchottkyDouble M :=
   {w : ℂ | 0 ≤ w.im}.piecewise
     (fun w ↦ DoubleAlong.inl _ (e.symm (ClosedUpperHalfPlane.fold w)))
     fun w ↦ DoubleAlong.inr _ (e.symm (ClosedUpperHalfPlane.fold w))
 
-/-- A point of `M` at which a chart of the maximal atlas is real lies on the boundary, so its two
-copies in the double agree. -/
+/-- A point of {lean}`M` at which a chart of the maximal atlas is real lies on the boundary, so its
+two copies in the double agree. -/
 theorem inl_eq_inr_of_im_eq_zero (he : e ∈ IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 M)
     {x : M} (hx : x ∈ e.source) (h : (e x : ℂ).im = 0) :
     DoubleAlong.inl (borderedInterior M : Set M)ᶜ x = DoubleAlong.inr _ x :=
@@ -198,8 +220,8 @@ private theorem fold_doubleChartFun (z : SchottkyDouble M) :
     simp [doubleChartFun, h, ClosedUpperHalfPlane.fold_conj]
 
 open Classical in
-/-- The doubled chart is continuous on both copies of the source of `e`: its two pieces agree on
-the frontier of the first copy, which lies in the boundary, where `e` is real. -/
+/-- The doubled chart is continuous on both copies of the source of {lean}`e`: its two pieces agree
+on the frontier of the first copy, which lies in the boundary, where {lean}`e` is real. -/
 private theorem continuousOn_doubleChartFun
     (he : e ∈ IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 M) :
     ContinuousOn (doubleChartFun e) (DoubleAlong.fold _ ⁻¹' e.source) := by
@@ -218,7 +240,7 @@ private theorem continuousOn_doubleChartFun
 
 open Classical in
 /-- The inverse of the doubled chart is continuous on its target: its two pieces agree on the real
-axis, which `e.symm` sends to the boundary, where the two copies are glued. -/
+axis, which {lean}`e.symm` sends to the boundary, where the two copies are glued. -/
 private theorem continuousOn_doubleChartInvFun
     (he : e ∈ IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 M) :
     ContinuousOn (doubleChartInvFun e) (ClosedUpperHalfPlane.fold ⁻¹' e.target) := by
@@ -234,10 +256,11 @@ private theorem continuousOn_doubleChartInvFun
   refine inl_eq_inr_of_im_eq_zero he hsrc ?_
   rw [e.right_inv hw, ClosedUpperHalfPlane.im_fold, h0, abs_zero]
 
-/-- The doubled chart of a chart `e` of the maximal atlas of a Riemann surface with boundary `M`:
-the chart of the Schottky double that is `e` on the first copy and `z ↦ conj (e z)` on the second
-copy. Its source consists of both copies of the source of `e`, and its target is the preimage of
-the target of `e` under the fold `TauCeti.ClosedUpperHalfPlane.fold`. -/
+/-- The doubled chart of a chart {lean}`e` of the maximal atlas of a Riemann surface with boundary
+{lean}`M`: the chart of the Schottky double that is {lean}`e` on the first copy and
+$`z \mapsto \overline{e(z)}` on the second copy. Its source consists of both copies of the source of
+{lean}`e`, and its target is the preimage of the target of {lean}`e` under the fold
+{name}`TauCeti.ClosedUpperHalfPlane.fold`. -/
 def doubleChart (e : OpenPartialHomeomorph M ClosedUpperHalfPlane)
     (he : e ∈ IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 M) :
     OpenPartialHomeomorph (SchottkyDouble M) ℂ where
@@ -289,12 +312,12 @@ theorem doubleChart_target :
     (doubleChart e he).target = ClosedUpperHalfPlane.fold ⁻¹' e.target :=
   (rfl)
 
-/-- On the first copy the doubled chart is the chart of `M`. -/
+/-- On the first copy the doubled chart is the chart of {lean}`M`. -/
 @[simp]
 theorem doubleChart_inl (x : M) : doubleChart e he (DoubleAlong.inl _ x) = e x :=
   doubleChartFun_inl x
 
-/-- On the second copy the doubled chart is the conjugate of the chart of `M`. -/
+/-- On the second copy the doubled chart is the conjugate of the chart of {lean}`M`. -/
 theorem doubleChart_inr {x : M} (hx : x ∈ e.source) :
     doubleChart e he (DoubleAlong.inr _ x) = conj (e x : ℂ) :=
   doubleChartFun_inr he hx
@@ -335,7 +358,7 @@ theorem swap_mem_doubleChart_source_iff {z : SchottkyDouble M} :
     DoubleAlong.swap _ z ∈ (doubleChart e he).source ↔ z ∈ (doubleChart e he).source := by
   simp
 
-/-- A chart change of the double is the Schwarz reflection of the chart change of `M`. -/
+/-- A chart change of the double is the Schwarz reflection of the chart change of {lean}`M`. -/
 theorem doubleChart_symm_trans_eqOnSource {e' : OpenPartialHomeomorph M ClosedUpperHalfPlane}
     (he' : e' ∈ IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 M)
     (h : ClosedUpperHalfPlane.PreservesRealAxis (e.symm.trans e')) :
@@ -360,8 +383,8 @@ end doubleChart
 
 /-! ### The complex structure -/
 
-/-- The Schottky double is a charted space modelled on `ℂ`: the chart at a point is the doubled
-chart of the chart of `M` at its image under the fold. -/
+/-- The Schottky double is a charted space modelled on $`\mathbb{C}`: the chart at a point is the
+doubled chart of the chart of {lean}`M` at its image under the fold. -/
 instance instChartedSpace : ChartedSpace ℂ (SchottkyDouble M) where
   atlas := {f | ∃ (e : OpenPartialHomeomorph M ClosedUpperHalfPlane)
     (he : e ∈ atlas ClosedUpperHalfPlane M),
@@ -402,7 +425,7 @@ theorem mem_atlas_iff {f : OpenPartialHomeomorph (SchottkyDouble M) ℂ} :
         f = doubleChart e (IsManifold.subset_maximalAtlas he) :=
   Iff.rfl
 
-/-- The doubled chart of a chart of the atlas of `M` is a chart of the atlas of the double. -/
+/-- The doubled chart of a chart of the atlas of {lean}`M` is a chart of the atlas of the double. -/
 theorem doubleChart_mem_atlas {e : OpenPartialHomeomorph M ClosedUpperHalfPlane}
     (he : e ∈ atlas ClosedUpperHalfPlane M) :
     doubleChart e (IsManifold.subset_maximalAtlas he) ∈ atlas ℂ (SchottkyDouble M) :=
@@ -416,8 +439,8 @@ theorem chartAt_swap (z : SchottkyDouble M) :
   congr 1
   simp
 
-/-- In the chart of the double at `z` and the chart at its image under the sheet swap, the swap is
-`z ↦ conj z` near the image of `z`. -/
+/-- In the chart of the double at {lean}`z` and the chart at its image under the sheet swap, the
+swap is $`z \mapsto \overline{z}` near the image of {lean}`z`. -/
 theorem writtenInExtChartAt_swap_eventuallyEq_conj (z : SchottkyDouble M) :
     writtenInExtChartAt 𝓘(𝕜, ℂ) 𝓘(𝕜, ℂ) z (DoubleAlong.swap (borderedInterior M : Set M)ᶜ)
       =ᶠ[𝓝 (extChartAt 𝓘(𝕜, ℂ) z z)] fun w ↦ conj w := by
@@ -430,8 +453,8 @@ theorem writtenInExtChartAt_swap_eventuallyEq_conj (z : SchottkyDouble M) :
   simp only [Function.comp_apply]
   rw [doubleChart_swap _ hsrc, hw]
 
-/-- The sheet swap of the Schottky double is real `C^n` for every `n`: it reads as `z ↦ conj z` in
-the doubled charts. -/
+/-- The sheet swap of the Schottky double is real $`C^n` for every {lean}`n`: it reads as
+$`z \mapsto \overline{z}` in the doubled charts. -/
 theorem contMDiff_swap {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) n (DoubleAlong.swap (borderedInterior M : Set M)ᶜ) := by
   intro z
@@ -440,8 +463,8 @@ theorem contMDiff_swap {n : ℕ∞ω} :
   exact Complex.conjCLE.contDiff.contDiffAt.congr_of_eventuallyEq
     (writtenInExtChartAt_swap_eventuallyEq_conj z)
 
-/-- The sheet swap of the Schottky double as a real `C^n` diffeomorphism, for every `n`. It is its
-own inverse (`TauCeti.DoubleAlong.swap_swap`). -/
+/-- The sheet swap of the Schottky double as a real $`C^n` diffeomorphism, for every {lean}`n`. It
+is its own inverse ({name}`TauCeti.DoubleAlong.swap_swap`). -/
 def swapDiffeomorph (n : ℕ∞ω) :
     SchottkyDouble M ≃ₘ^n⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ SchottkyDouble M where
   toEquiv := (DoubleAlong.swap (borderedInterior M : Set M)ᶜ).toEquiv
@@ -449,14 +472,14 @@ def swapDiffeomorph (n : ℕ∞ω) :
   contMDiff_invFun := contMDiff_swap.congr fun z ↦
     (DoubleAlong.swap _).symm_apply_eq.2 (DoubleAlong.swap_swap _ z).symm
 
-/-- `swapDiffeomorph` is the sheet swap. -/
+/-- {name}`swapDiffeomorph` is the sheet swap. -/
 @[simp]
 theorem coe_swapDiffeomorph (n : ℕ∞ω) :
     ⇑(swapDiffeomorph (M := M) n) = DoubleAlong.swap (borderedInterior M : Set M)ᶜ := by
   rw [swapDiffeomorph]
   rfl
 
-/-- `swapDiffeomorph` is its own inverse. -/
+/-- {name}`swapDiffeomorph` is its own inverse. -/
 @[simp]
 theorem swapDiffeomorph_symm (n : ℕ∞ω) :
     (swapDiffeomorph (M := M) n).symm = swapDiffeomorph n := by
@@ -466,7 +489,7 @@ theorem swapDiffeomorph_symm (n : ℕ∞ω) :
   conv_rhs => rw [← h]
   rw [DoubleAlong.swap_swap]
 
-/-- **The differential of the sheet swap is conjugation**, in the doubled charts at a point and at
+/-- *The differential of the sheet swap is conjugation*, in the doubled charts at a point and at
 its image, which coincide. -/
 theorem hasMFDerivAt_swap (z : SchottkyDouble M) :
     HasMFDerivAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (DoubleAlong.swap (borderedInterior M : Set M)ᶜ) z
@@ -476,8 +499,8 @@ theorem hasMFDerivAt_swap (z : SchottkyDouble M) :
   exact (Complex.conjCLE : ℂ ≃L[ℝ] ℂ).toContinuousLinearMap.hasFDerivAt.congr_of_eventuallyEq
     (writtenInExtChartAt_swap_eventuallyEq_conj (𝕜 := ℝ) z)
 
-/-- A chart change between the doubled charts of two charts of `M` whose chart change is bordered
-holomorphic is holomorphic. -/
+/-- A chart change between the doubled charts of two charts of {lean}`M` whose chart change is
+bordered holomorphic is holomorphic. -/
 private theorem doubleChart_symm_trans_mem_contDiffGroupoid
     {e e' : OpenPartialHomeomorph M ClosedUpperHalfPlane}
     (he : e ∈ IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 M)
@@ -489,8 +512,8 @@ private theorem doubleChart_symm_trans_mem_contDiffGroupoid
     (ClosedUpperHalfPlane.schwarzDouble_mem_contDiffGroupoid hpr hmem)
     (doubleChart_symm_trans_eqOnSource he he' hpr)
 
-/-- The doubled chart of a chart of the bordered holomorphic maximal atlas of `M` is a chart of
-the `C^n` maximal atlas of the double for every `n`, the holomorphic one included. -/
+/-- The doubled chart of a chart of the bordered holomorphic maximal atlas of {lean}`M` is a chart
+of the $`C^n` maximal atlas of the double for every {lean}`n`, the holomorphic one included. -/
 theorem doubleChart_mem_maximalAtlas {n : ℕ∞ω} {e : OpenPartialHomeomorph M ClosedUpperHalfPlane}
     (he : e ∈ borderedHolomorphicGroupoid.maximalAtlas M) :
     doubleChart e (borderedHolomorphicGroupoid_maximalAtlas_subset ENat.LEInfty.out he) ∈
@@ -504,7 +527,7 @@ section holomorphic
 
 variable [HasGroupoid M borderedHolomorphicGroupoid]
 
-/-- **The Schottky double has holomorphic chart changes.** The chart changes of the double are
+/-- *The Schottky double has holomorphic chart changes.* The chart changes of the double are
 Schwarz reflections of bordered holomorphic chart changes. -/
 instance instHasGroupoid : HasGroupoid (SchottkyDouble M) (contDiffGroupoid ω 𝓘(ℂ)) where
   compatible := by
@@ -512,7 +535,7 @@ instance instHasGroupoid : HasGroupoid (SchottkyDouble M) (contDiffGroupoid ω �
     exact doubleChart_symm_trans_mem_contDiffGroupoid _ _
       (borderedHolomorphicGroupoid.compatible he he')
 
-/-- **The Schottky double is a Riemann surface without boundary.** -/
+/-- *The Schottky double is a Riemann surface without boundary.* -/
 instance instIsManifold : IsManifold 𝓘(ℂ) ω (SchottkyDouble M) :=
   IsManifold.mk' _ _ _
 
@@ -533,9 +556,9 @@ instance instSecondCountableTopology [SecondCountableTopology M] :
 
 /-! ### The first copy of the interior -/
 
-/-- A map of the interior of `M` to the double which restricts a map `f` of `M` is an open
-embedding when the restriction of `f` to the complement of the boundary is: that complement is
-`(borderedInterior M)ᶜᶜ`, which equals the interior by `compl_compl`. -/
+/-- A map of the interior of {lean}`M` to the double which restricts a map {lean}`f` of {lean}`M` is
+an open embedding when the restriction of {lean}`f` to the complement of the boundary is: that
+complement is {lean}`(borderedInterior M)ᶜᶜ`, which equals the interior by {name}`compl_compl`. -/
 private theorem isOpenEmbedding_of_eq_domRestrict {f : M → SchottkyDouble M}
     (hf : IsOpenEmbedding ((borderedInterior M : Set M)ᶜᶜ.domRestrict f))
     {g : borderedInterior M → SchottkyDouble M}
@@ -544,7 +567,7 @@ private theorem isOpenEmbedding_of_eq_domRestrict {f : M → SchottkyDouble M}
   rwa [hg]
 
 variable (M) in
-/-- The inclusion of the interior of `M` in the first copy of the Schottky double. -/
+/-- The inclusion of the interior of {lean}`M` in the first copy of the Schottky double. -/
 def interiorInl : borderedInterior M → SchottkyDouble M :=
   fun x ↦ DoubleAlong.inl _ (x : M)
 
@@ -559,8 +582,8 @@ theorem isOpenEmbedding_interiorInl : IsOpenEmbedding (interiorInl M) :=
     (DoubleAlong.isOpenEmbedding_inl_compl _ (borderedInterior M).isOpen.isClosed_compl)
     (funext fun x ↦ by simp)
 
-/-- In the chart of the interior at `x` and the chart of the double at its image, the inclusion of
-the interior in the first copy is the identity near the image of `x`. -/
+/-- In the chart of the interior at {lean}`x` and the chart of the double at its image, the
+inclusion of the interior in the first copy is the identity near the image of {lean}`x`. -/
 theorem writtenInExtChartAt_interiorInl_eventuallyEq_id (x : borderedInterior M) :
     writtenInExtChartAt 𝓘(𝕜, ℂ) 𝓘(𝕜, ℂ) x (interiorInl M)
       =ᶠ[𝓝 (extChartAt 𝓘(𝕜, ℂ) x x)] id := by
@@ -570,9 +593,10 @@ theorem writtenInExtChartAt_interiorInl_eventuallyEq_id (x : borderedInterior M)
   simp only [Function.comp_apply, interiorInl_apply, id_eq]
   rw [chartAt_inl, doubleChart_inl, ← chartAt_borderedInterior_apply x, hw]
 
-/-- **The first copy of the interior is holomorphic.** The inclusion of the interior of `M`, with
-its complex structure, in the first copy of the Schottky double is `C^n` over every scalar field
-`𝕜` acting on `ℂ`: holomorphic for `𝕜 = ℂ` and real smooth for `𝕜 = ℝ`. -/
+/-- *The first copy of the interior is holomorphic.* The inclusion of the interior of {lean}`M`,
+with its complex structure, in the first copy of the Schottky double is $`C^n` over every scalar
+field {lean}`𝕜` acting on $`\mathbb{C}`: holomorphic for $`\mathbb{k} = \mathbb{C}` and real smooth
+for $`\mathbb{k} = \mathbb{R}`. -/
 theorem contMDiff_interiorInl {n : ℕ∞ω} :
     ContMDiff 𝓘(𝕜, ℂ) 𝓘(𝕜, ℂ) n (interiorInl M) := by
   intro x
@@ -583,7 +607,7 @@ theorem contMDiff_interiorInl {n : ℕ∞ω} :
 /-! ### The second copy of the interior -/
 
 variable (M) in
-/-- The inclusion of the interior of `M` in the second copy of the Schottky double. -/
+/-- The inclusion of the interior of {lean}`M` in the second copy of the Schottky double. -/
 def interiorInr : borderedInterior M → SchottkyDouble M :=
   fun x ↦ DoubleAlong.inr _ (x : M)
 
@@ -598,9 +622,9 @@ theorem isOpenEmbedding_interiorInr : IsOpenEmbedding (interiorInr M) :=
     (DoubleAlong.isOpenEmbedding_inr_compl _ (borderedInterior M).isOpen.isClosed_compl)
     (funext fun x ↦ by simp)
 
-/-- In the chart of the interior at `x` and the chart of the double at the image of `x` on the
-second copy, the inclusion of the interior in the second copy is `z ↦ conj z` near the image of
-`x`. -/
+/-- In the chart of the interior at {lean}`x` and the chart of the double at the image of {lean}`x`
+on the second copy, the inclusion of the interior in the second copy is $`z \mapsto \overline{z}`
+near the image of {lean}`x`. -/
 theorem writtenInExtChartAt_interiorInr_eventuallyEq_conj (x : borderedInterior M) :
     writtenInExtChartAt 𝓘(𝕜, ℂ) 𝓘(𝕜, ℂ) x (interiorInr M)
       =ᶠ[𝓝 (extChartAt 𝓘(𝕜, ℂ) x x)] fun w ↦ conj w := by
@@ -735,8 +759,8 @@ theorem mem_range_interiorInl_or_mem_range_interiorInr_or_mem_image_inl_compl (z
     · exact Or.inr (Or.inl ⟨⟨x, hx⟩, interiorInr_apply _⟩)
     · exact Or.inr (Or.inr ⟨x, hx, (DoubleAlong.inl_eq_inr_iff A).2 ⟨rfl, hx⟩⟩)
 
-/-- Near the first copy of an interior point, the fold of the double onto `M` is real `C^n`: it is
-the identity in the doubled chart and the chart of `M`. -/
+/-- Near the first copy of an interior point, the fold of the double onto {lean}`M` is real $`C^n`:
+it is the identity in the doubled chart and the chart of {lean}`M`. -/
 theorem contMDiffAt_fold_inl {n : ℕ∞ω} {x : M} (hx : x ∈ borderedInterior M) :
     ContMDiffAt 𝓘(ℝ, ℂ) closedUpperHalfPlaneModel n (DoubleAlong.fold A)
       (DoubleAlong.inl A x) := by
@@ -761,8 +785,8 @@ theorem contMDiffAt_fold_inl {n : ℕ∞ω} {x : M} (hx : x ∈ borderedInterior
   rw [e.right_inv hw, closedUpperHalfPlaneModel_apply,
     ClosedUpperHalfPlane.coe_fold_of_im_nonneg hw'.le]
 
-/-- Near the second copy of an interior point, the fold of the double onto `M` is real `C^n`: it is
-the fold of the first copy composed with the sheet swap. -/
+/-- Near the second copy of an interior point, the fold of the double onto {lean}`M` is real $`C^n`:
+it is the fold of the first copy composed with the sheet swap. -/
 theorem contMDiffAt_fold_inr {n : ℕ∞ω} {x : M} (hx : x ∈ borderedInterior M) :
     ContMDiffAt 𝓘(ℝ, ℂ) closedUpperHalfPlaneModel n (DoubleAlong.fold A)
       (DoubleAlong.inr A x) := by
@@ -770,11 +794,11 @@ theorem contMDiffAt_fold_inr {n : ℕ∞ω} {x : M} (hx : x ∈ borderedInterior
     (DoubleAlong.swap_inr A x)
   exact h.congr_of_eventuallyEq (Eventually.of_forall fun z ↦ (DoubleAlong.fold_swap A z).symm)
 
-/-- **The fold is smooth along the first copy.** Read within the first copy of `M`, including
-its boundary, the fold of the double onto `M` is real `C^n`: in the doubled chart at a point of the
-first copy and the chart of `M`, it is the identity on the closed upper half-plane. In particular a
-smooth map into the seam stays smooth after folding, although the fold itself is not
-differentiable at the seam (it reads as `w ↦ re w + i |im w|` there). -/
+/-- *The fold is smooth along the first copy.* Read within the first copy of {lean}`M`, including
+its boundary, the fold of the double onto {lean}`M` is real $`C^n`: in the doubled chart at a point
+of the first copy and the chart of {lean}`M`, it is the identity on the closed upper half-plane. In
+particular a smooth map into the seam stays smooth after folding, although the fold itself is not
+differentiable at the seam (it reads as $`w \mapsto re w + i |im w|` there). -/
 theorem contMDiffOn_fold_range_inl {n : ℕ∞ω} :
     ContMDiffOn 𝓘(ℝ, ℂ) closedUpperHalfPlaneModel n (DoubleAlong.fold A)
       (range (DoubleAlong.inl A)) := by
@@ -1005,8 +1029,8 @@ theorem isInvertible_mfderiv_inl_euclideanHalfSpace [IsManifold closedUpperHalfP
 
 /-- The inclusion of the actual native manifold boundary into the first sheet of the double.
 The boundary uses the half-space charts obtained from the original bordered charts by
-`ClosedUpperHalfPlane.euclideanHalfSpaceHomeomorph` and the canonical boundary charts.
-Its `C¹` hypothesis is needed to state the codomain `SchottkyDouble M`, whose gluing locus
+{name}`ClosedUpperHalfPlane.euclideanHalfSpaceHomeomorph` and the canonical boundary charts.
+Its $`C^1` hypothesis is needed to state the codomain {lean}`SchottkyDouble M`, whose gluing locus
 is packaged using the open manifold interior. -/
 def boundaryInl [IsManifold closedUpperHalfPlaneModel 1 M]
     (y : (𝓡∂ (1 + 1)).boundary M) : SchottkyDouble M :=

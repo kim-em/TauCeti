@@ -12,6 +12,9 @@ public import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives on manifold chart domains
@@ -25,12 +28,12 @@ This construction allows a source covered by many charts, rather than requiring 
 chart. It supplies the vector-valued coordinate derivatives needed when treating maps between
 manifolds locally in the target.
 
-The construction follows M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, and extends
-the global-chart construction in `ContMDiffMap.WeakWhitney` using Mathlib's extended charts and
-iterated derivatives within sets. No boundaryless or compactness assumption is needed here.
-On an open set where the model range lies in the chart target, the chart jet is the derivative
-within the model range intersected with that set
-(`ContMDiffMap.chartIteratedFDeriv_eq_iteratedFDerivWithin_inter_open`).
+The construction follows M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, and extends the
+global-chart construction in the ContMDiffMap.WeakWhitney file using Mathlib's extended charts and
+iterated derivatives within sets. No boundaryless or compactness assumption is needed here. On an
+open set where the model range lies in the chart target, the chart jet is the derivative within the
+model range intersected with that set
+({forward}`ContMDiffMap.chartIteratedFDeriv_eq_iteratedFDerivWithin_inter_open`).
 -/
 
 public section
@@ -56,7 +59,7 @@ theorem contDiffOn_comp_extend_symm (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯)
   rw [e.extend_target']
   exact (f.contMDiff.comp_contMDiffOn (contMDiffOn_extend_symm he)).contDiffOn
 
-/-- The derivative of order `m` of a vector-valued map in the source chart at `x`, as a
+/-- The derivative of order {lean}`m` of a vector-valued map in the source chart at {lean}`x`, as a
 continuous map on the extended chart target. Derivatives are taken within that target. -/
 noncomputable def chartIteratedFDeriv
     (f : C^n⟮I, M; modelWithCornersSelf 𝕜 F, F⟯) (x : M) (m : ℕ) (hm : m ≤ n) :
@@ -93,8 +96,8 @@ theorem chartIteratedFDeriv_self_target_apply
   simp only [writtenInExtChartAt, extChartAt_model_space_eq_id,
     PartialEquiv.refl_coe, Function.id_comp]
 
-/-- At a point of an open set `u` on which the model range lies in the chart target, the chart jet
-is the derivative within `range I ∩ u`. -/
+/-- At a point of an open set {lean}`u` on which the model range lies in the chart target, the chart
+jet is the derivative within {lean}`range I ∩ u`. -/
 theorem chartIteratedFDeriv_eq_iteratedFDerivWithin_inter_open
     (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) (x : M) (m : ℕ) (hm : m ≤ n) {u : Set E} (hu : IsOpen u)
     (hsub : range I ∩ u ⊆ (extChartAt I x).target) {y : (extChartAt I x).target}
@@ -138,9 +141,9 @@ omit [IsManifold I n M] in
 /-- For the identity chart of a normed space, the chart derivative is the ordinary iterated
 derivative, evaluated on the subtype representing the whole chart target.
 
-The coercion type is spelled `Set.univ ∩ Set.univ`, the `simp`-normal form of the extended target
-of the identity chart: the chart target rewrites to `Set.univ` by `chartAt_self_eq`, while the
-intersection itself is not simplified inside a type. -/
+The coercion type is spelled {lean}`Set.univ ∩ Set.univ`, the {tactic}`simp`-normal form of the
+extended target of the identity chart: the chart target rewrites to {name}`Set.univ` by
+{name}`chartAt_self_eq`, while the intersection itself is not simplified inside a type. -/
 @[simp]
 theorem chartIteratedFDeriv_self_apply
     (f : C^n⟮modelWithCornersSelf 𝕜 E, E; modelWithCornersSelf 𝕜 F, F⟯)
@@ -247,7 +250,8 @@ theorem chartIteratedFDeriv_const_of_ne_zero (v : F) (x : M) {m : ℕ} (hm : m �
       funext fun _ ↦ const_apply v _,
     iteratedFDerivWithin_const_of_ne hm0, Pi.zero_apply]
 
-/-- Each coordinate derivative of order `m ≤ n` of a constant map does not depend on the point. -/
+/-- Each coordinate derivative of order $`m \le n` of a constant map does not depend on the point.
+-/
 theorem chartIteratedFDeriv_const_eq (v : F) (x : M) {m : ℕ} (hm : m ≤ n)
     (z w : (extChartAt I x).target) :
     chartIteratedFDeriv (const v : C^n⟮I, M; 𝓘(𝕜, F), F⟯) x m hm z =

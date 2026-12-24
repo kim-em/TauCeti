@@ -10,55 +10,61 @@ public import TauCeti.Topology.Sheaves.Cech.DegreeOne
 public import TauCeti.Topology.Sheaves.Cech.Functoriality
 public import TauCeti.Topology.Sheaves.Leray.Colimit
 public import TauCeti.Topology.Sheaves.SupportedCohomology.UnderlyingAbelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate discs are acyclic for the holomorphic structure sheaf
 
-On a Riemann surface `X`, the sheaf cohomology `H¹(W, 𝒪)` of the holomorphic structure sheaf
-vanishes on every coordinate disc `W`, the inverse image `e.source ∩ e ⁻¹' D` of a disc
-`D ⊆ e.target` under a holomorphic chart `e`. Such discs form a neighbourhood basis of every point,
-so on a compact Riemann surface every open cover is refined by a finite cover by opens `U i` with
-`H¹(U i, 𝒪) = 0`. These are the covers to which the degree one Leray comparison applies
-(`TauCeti.Topology.homologyCechComplexIsoHOne`): the first Čech cohomology of such a cover is
-`H¹(X, 𝒪)`, and the refinement maps between two such covers are isomorphisms in degree one
-(`TauCeti.Topology.isIso_homologyMap_cechComplexMap_one`).
+On a Riemann surface $`X`, the sheaf cohomology $`H^1(W, \mathcal{O})` of the holomorphic structure
+sheaf vanishes on every coordinate disc $`W`, the inverse image
+$`\operatorname{source}(e) \cap e^{-1}(D)` of a disc $`D \subseteq \operatorname{target}(e)` under a
+holomorphic chart $`e`. Such discs form a neighbourhood basis of every point, so on a compact
+Riemann surface every open cover is refined by a finite cover by opens $`U(i)` with
+$`H^1(U i, \mathcal{O}) = 0`. These are the covers to which the degree one Leray comparison applies
+({name}`TauCeti.Topology.homologyCechComplexIsoHOne`): the first Čech cohomology of such a cover is
+$`H^1(X, \mathcal{O})`, and the refinement maps between two such covers are isomorphisms in degree
+one ({name}`TauCeti.Topology.isIso_homologyMap_cechComplexMap_one`).
 
 The vanishing on open subsets of the plane,
-`TauCeti.isZero_cechCohomology_one_holomorphicStructureSheafModules`, is proved from the
-Dolbeault lemma for the cover-colimit Čech cohomology with complex vector space
-coefficients. It is carried to a coordinate disc by the general fact that the vanishing of
-Čech `H¹(Y, 𝒪)` is invariant under biholomorphisms (precomposition with a biholomorphism `W ≃ₜ Y`
-identifies the structure sheaf of `Y` with the pushforward of that of `W`, and Čech cohomology
-transports along homeomorphisms by `TopCat.Hom.epi_cechCohomologyPullback`), and then passed to
-sheaf cohomology by `CategoryTheory.Sheaf.subsingleton_H'_one_of_isZero_cechCohomology_moduleCat`.
-The same argument, with the identity of an open subset of the plane, gives `H¹(W, 𝒪) = 0` for every
-open `W ⊆ ℂ`, both for the underlying abelian sheaf and for the cohomology computed in sheaves of
-complex vector spaces.
+{name}`TauCeti.isZero_cechCohomology_one_holomorphicStructureSheafModules`, is proved from the
+Dolbeault lemma for the cover-colimit Čech cohomology with complex vector space coefficients. It is
+carried to a coordinate disc by the general fact that the vanishing of Čech $`H^1(Y, \mathcal{O})`
+is invariant under biholomorphisms (precomposition with a biholomorphism $`W \simeq_t Y` identifies
+the structure sheaf of $`Y` with the pushforward of that of $`W`, and Čech cohomology transports
+along homeomorphisms by {name}`TopCat.Hom.epi_cechCohomologyPullback`), and then passed to sheaf
+cohomology by {name}`CategoryTheory.Sheaf.subsingleton_H'_one_of_isZero_cechCohomology_moduleCat`.
+The same argument, with the identity of an open subset of the plane, gives
+$`H^1(W, \mathcal{O}) = 0` for every open $`W \subseteq \mathbb{C}`, both for the underlying abelian
+sheaf and for the cohomology computed in sheaves of complex vector spaces.
 
 ## Main results
 
-* `Homeomorph.subsingleton_H'_one_holomorphicStructureSheafModules_of_homeomorph`: an open `W` of a
-  complex manifold biholomorphic to a complex manifold `Y` with Čech `H¹(Y, 𝒪) = 0` has
-  `H¹(W, 𝒪) = 0`.
-* `TauCeti.subsingleton_H'_one_holomorphicStructureSheafModules_complex`: `H¹(W, 𝒪) = 0` for every
-  open `W ⊆ ℂ`, and `TauCeti.subsingleton_supportedModuleH_top_one_holomorphicStructureSheafModules`
-  for the same cohomology computed with complex vector space coefficients.
-* `TauCeti.subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball`: `H¹(W, 𝒪) = 0` for a
-  coordinate disc `W` of a Riemann surface.
-* `TauCeti.exists_mem_subset_subsingleton_H'_one_holomorphicStructureSheafModules`: such opens form
-  a neighbourhood basis of every point.
-* `TauCeti.exists_finite_cover_subsingleton_H'_one_holomorphicStructureSheafModules`: on a compact
-  Riemann surface, every open cover is refined by a finite cover by such opens.
-* `TauCeti.isIso_toCechCohomology_one_holomorphicStructureSheafModules`: on a compact Riemann
-  surface, every finite open cover whose members have vanishing `H¹` computes the degree one Čech
-  cohomology of the structure sheaf, so `dim H¹(X, 𝒪)` may be computed on any such cover
-  (`finrank_cechCohomology_one_holomorphicStructureSheafModules_eq_finrank_homology_cechComplex`).
+* {forward}`Homeomorph.subsingleton_H'_one_holomorphicStructureSheafModules_of_homeomorph`: an open
+  $`W` of a complex manifold biholomorphic to a complex manifold $`Y` with Čech
+  $`H^1(Y, \mathcal{O}) = 0` has $`H^1(W, \mathcal{O}) = 0`.
+* {forward}`TauCeti.subsingleton_H'_one_holomorphicStructureSheafModules_complex`:
+  $`H^1(W, \mathcal{O}) = 0` for every open $`W \subseteq \mathbb{C}`, and
+  {forward}`TauCeti.subsingleton_supportedModuleH_top_one_holomorphicStructureSheafModules` for the
+  same cohomology computed with complex vector space coefficients.
+* {forward}`TauCeti.subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball`:
+  $`H^1(W, \mathcal{O}) = 0` for a coordinate disc $`W` of a Riemann surface.
+* {forward}`TauCeti.exists_mem_subset_subsingleton_H'_one_holomorphicStructureSheafModules`: such
+  opens form a neighbourhood basis of every point.
+* {forward}`TauCeti.exists_finite_cover_subsingleton_H'_one_holomorphicStructureSheafModules`: on a
+  compact Riemann surface, every open cover is refined by a finite cover by such opens.
+* {forward}`TauCeti.isIso_toCechCohomology_one_holomorphicStructureSheafModules`: on a compact
+  Riemann surface, every finite open cover whose members have vanishing $`H^1` computes the degree
+  one Čech cohomology of the structure sheaf, so $`\dim H^1(X, \mathcal{O})` may be computed on any
+  such cover
+  ({forward (full := TauCeti.finrank_cechCohomology_one_holomorphicStructureSheafModules_eq_finrank_homology_cechComplex)}`finrank_cechCohomology_one_holomorphicStructureSheafModules_eq_finrank_homology_cechComplex`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §12 (Leray's theorem for covers with vanishing `H¹` on their members) and Theorem 13.4
-  (`H¹(X, 𝒪) = 0` for discs).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §12 (Leray's theorem for covers with vanishing $`H^1` on their members) and Theorem 13.4
+  ($`H^1(X, \mathcal{O}) = 0` for discs).
 -/
 
 public noncomputable section
@@ -78,11 +84,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {H : Type*} [Top
 
 namespace holomorphicStructureSheafModules
 
-/-- The homeomorphism `φ` as a morphism of topological spaces. -/
+/-- The homeomorphism {lean}`φ` as a morphism of topological spaces. -/
 private abbrev homeoHom : (Opens.toTopCat (TopCat.of X)).obj W ⟶ TopCat.of Y :=
   TopCat.ofHom ⟨φ, φ.continuous⟩
 
-/-- The image in `X` of the inverse image under `φ` of an open subset `V` of `Y`. -/
+/-- The image in {lean}`X` of the inverse image under {lean}`φ` of an open subset {lean}`V` of
+{lean}`Y`. -/
 private abbrev preimageOpens (V : Opens Y) : Opens (TopCat.of X) :=
   W.isOpenEmbedding.isOpenMap.functor.obj ((Opens.map (homeoHom φ)).obj V)
 
@@ -90,14 +97,14 @@ private lemma preimageOpens_le (V : Opens Y) : preimageOpens φ V ≤ W := by
   rintro _ ⟨a, -, rfl⟩
   exact a.property
 
-/-- A point of `preimageOpens φ V` is sent by `φ` into `V`. -/
+/-- A point of {lean}`preimageOpens φ V` is sent by {lean}`φ` into {lean}`V`. -/
 private def toOpens {V : Opens Y} (x : preimageOpens φ V) : V :=
   ⟨φ (Opens.inclusion (preimageOpens_le φ V) x), by
     obtain ⟨a, ha, h⟩ := x.property
     have hx : Opens.inclusion (preimageOpens_le φ V) x = a := Subtype.ext h.symm
     rwa [hx]⟩
 
-/-- A point of `V` is sent by `φ.symm` into `preimageOpens φ V`. -/
+/-- A point of {lean}`V` is sent by {lean}`φ.symm` into {lean}`preimageOpens φ V`. -/
 private def ofOpens {V : Opens Y} (y : V) : preimageOpens φ V :=
   ⟨(φ.symm y).val, φ.symm y, ((φ.apply_symm_apply y).symm ▸ y.property : φ (φ.symm y) ∈ V), rfl⟩
 
@@ -123,8 +130,8 @@ private lemma contMDiff_ofOpens (hφ' : ContMDiff J I ω φ.symm) (V : Opens Y) 
 
 variable (hφ : ContMDiff I J ω φ) (hφ' : ContMDiff J I ω φ.symm)
 
-/-- Precomposition with `φ` identifies the holomorphic functions on an open subset `V` of `Y` with
-the holomorphic functions on its inverse image. -/
+/-- Precomposition with {lean}`φ` identifies the holomorphic functions on an open subset {lean}`V`
+of {lean}`Y` with the holomorphic functions on its inverse image. -/
 private def sectionsEquiv (V : Opens Y) :
     (holomorphicStructureSheafModules J Y).obj.obj (op V) ≃ₗ[ℂ]
       (holomorphicStructureSheafModules I X).obj.obj (op (preimageOpens φ V)) where
@@ -141,8 +148,8 @@ private lemma sectionsEquiv_apply (V : Opens Y)
     sectionsEquiv hφ hφ' V g x = g (toOpens φ x) :=
   ofContMDiff_apply _ _ x
 
-/-- The holomorphic structure sheaf of `Y` is the pushforward along `φ` of the restriction to `W`
-of the holomorphic structure sheaf of `X`. -/
+/-- The holomorphic structure sheaf of {lean}`Y` is the pushforward along {lean}`φ` of the
+restriction to {lean}`W` of the holomorphic structure sheaf of {lean}`X`. -/
 private def pushforwardIso : (holomorphicStructureSheafModules J Y).obj ≅
     (TopCat.Presheaf.pushforward (ModuleCat ℂ) (homeoHom φ)).obj
       (W.isOpenEmbedding.isOpenMap.functor.op ⋙ (holomorphicStructureSheafModules I X).obj) :=
@@ -161,10 +168,11 @@ private def pushforwardIso : (holomorphicStructureSheafModules J Y).obj ≅
 end holomorphicStructureSheafModules
 
 open holomorphicStructureSheafModules in
-/-- **Vanishing of `H¹(𝒪)` transports along biholomorphisms.** Let `W` be an open subset of a
-complex manifold `X` and `φ : W ≃ₜ Y` a homeomorphism onto a complex manifold `Y`, holomorphic
-with holomorphic inverse. If the structure sheaf of `Y` has vanishing degree one Čech cohomology,
-then the sheaf cohomology `H¹(W, 𝒪)` of the structure sheaf of `X` vanishes. -/
+/-- *Vanishing of $`H^1(\mathcal{O})` transports along biholomorphisms.* Let {lean}`W` be an open
+subset of a complex manifold {lean}`X` and {lean}`φ : W ≃ₜ Y` a homeomorphism onto a complex
+manifold {lean}`Y`, holomorphic with holomorphic inverse. If the structure sheaf of {lean}`Y` has
+vanishing degree one Čech cohomology, then the sheaf cohomology $`H^1(W, \mathcal{O})` of the
+structure sheaf of {lean}`X` vanishes. -/
 theorem _root_.Homeomorph.subsingleton_H'_one_holomorphicStructureSheafModules_of_homeomorph
     (hφ : ContMDiff I J ω φ) (hφ' : ContMDiff J I ω φ.symm)
     (h : IsZero ((Topology.cechCohomology (TopCat.of Y) (ModuleCat.{0} ℂ) 1).obj
@@ -178,17 +186,19 @@ theorem _root_.Homeomorph.subsingleton_H'_one_holomorphicStructureSheafModules_o
 
 end Homeomorph
 
-/-- **`H¹(W, 𝒪) = 0` on open subsets of the plane.** The sheaf cohomology `H¹(W, 𝒪)` of the
-holomorphic structure sheaf of `ℂ` vanishes on every open `W ⊆ ℂ`. -/
+/-- *$`H^1(W, \mathcal{O}) = 0` on open subsets of the plane.* The sheaf cohomology
+$`H^1(W, \mathcal{O})` of the holomorphic structure sheaf of $`\mathbb{C}` vanishes on every open
+$`W \subseteq \mathbb{C}`. -/
 theorem subsingleton_H'_one_holomorphicStructureSheafModules_complex (W : Opens (TopCat.of ℂ)) :
     Subsingleton (Sheaf.H' ((sheafCompose _ (forget₂ (ModuleCat.{0} ℂ) AddCommGrpCat.{0})).obj
       (holomorphicStructureSheafModules 𝓘(ℂ) ℂ)) 1 W) :=
   (Homeomorph.refl W).subsingleton_H'_one_holomorphicStructureSheafModules_of_homeomorph
     contMDiff_id contMDiff_id (isZero_cechCohomology_one_holomorphicStructureSheafModules W)
 
-/-- **`H¹(W, 𝒪) = 0` on open subsets of the plane, with module coefficients.** The degree one
-cohomology of the holomorphic structure sheaf of `ℂ` on an open `W ⊆ ℂ`, computed in sheaves of
-complex vector spaces as cohomology with supports in the whole plane, vanishes. -/
+/-- *$`H^1(W, \mathcal{O}) = 0` on open subsets of the plane, with module coefficients.* The degree
+one cohomology of the holomorphic structure sheaf of $`\mathbb{C}` on an open
+$`W \subseteq \mathbb{C}`, computed in sheaves of complex vector spaces as cohomology with supports
+in the whole plane, vanishes. -/
 instance subsingleton_supportedModuleH_top_one_holomorphicStructureSheafModules
     (W : Opens (TopCat.of ℂ)) :
     Subsingleton ((holomorphicStructureSheafModules 𝓘(ℂ) ℂ).supportedModuleH ⊤ W 1) :=
@@ -200,9 +210,10 @@ section Chart
 
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
 
-/-- **Coordinate discs are acyclic.** On a Riemann surface `X`, let `e` be a holomorphic chart and
-`D = eball c R`, `R ≤ ∞`, a disc contained in its target. Then the coordinate disc
-`e.source ∩ e ⁻¹' D`, biholomorphic to `D` through `e`, has `H¹(e.source ∩ e ⁻¹' D, 𝒪) = 0`. -/
+/-- *Coordinate discs are acyclic.* On a Riemann surface {lean}`X`, let {lean}`e` be a holomorphic
+chart and $`D = \operatorname{eball}(c, R)`, $`R \le \infty`, a disc contained in its target. Then
+the coordinate disc $`\operatorname{source}(e) \cap e^{-1}(D)`, biholomorphic to $`D` through
+{lean}`e`, has $`H^1(\operatorname{source}(e) \cap e^{-1}(D), \mathcal{O}) = 0`. -/
 theorem subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball
     {e : OpenPartialHomeomorph X ℂ} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) {c : ℂ}
     {R : ENNReal} (hR : Metric.eball c R ⊆ e.target) :
@@ -226,8 +237,9 @@ theorem subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball
   · rw [← ContMDiff.subtypeVal_comp_iff]
     exact he₂.comp_contMDiff contMDiff_subtypeVal fun y ↦ hR y.property
 
-/-- **Acyclic neighbourhoods.** Every neighbourhood of a point `x` of a Riemann surface contains an
-open neighbourhood `W` of `x` with `H¹(W, 𝒪) = 0`, namely a coordinate disc centred at `x`. -/
+/-- *Acyclic neighbourhoods.* Every neighbourhood of a point {lean}`x` of a Riemann surface contains
+an open neighbourhood $`W` of {lean}`x` with $`H^1(W, \mathcal{O}) = 0`, namely a coordinate disc
+centred at {lean}`x`. -/
 theorem exists_mem_subset_subsingleton_H'_one_holomorphicStructureSheafModules (x : X)
     {N : Set X} (hN : N ∈ 𝓝 x) :
     ∃ W : Opens (TopCat.of X), x ∈ W ∧ (W : Set X) ⊆ N ∧
@@ -247,9 +259,10 @@ theorem exists_mem_subset_subsingleton_H'_one_holomorphicStructureSheafModules (
   rintro y ⟨hy, hyR⟩
   simpa only [Set.mem_preimage, e.left_inv hy] using (hRT hyR).2
 
-/-- **Finite acyclic covers.** On a compact Riemann surface, every open cover `V` is refined by a
-finite open cover `U` whose members have `H¹(U i, 𝒪) = 0`. Such a cover computes `H¹(X, 𝒪)` by the
-degree one Leray comparison `TauCeti.Topology.homologyCechComplexIsoHOne`. -/
+/-- *Finite acyclic covers.* On a compact Riemann surface, every open cover {lean}`V` is refined by
+a finite open cover $`U` whose members have $`H^1(U i, \mathcal{O}) = 0`. Such a cover computes
+$`H^1(X, \mathcal{O})` by the degree one Leray comparison
+{name}`TauCeti.Topology.homologyCechComplexIsoHOne`. -/
 theorem exists_finite_cover_subsingleton_H'_one_holomorphicStructureSheafModules
     [CompactSpace X] {κ : Type*} (V : κ → Opens (TopCat.of X)) (hV : IsOpenCover V) :
     ∃ (ι : Type) (_ : Finite ι) (U : ι → Opens (TopCat.of X)), ⨆ i, U i = ⊤ ∧
@@ -273,8 +286,8 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
   {ι : Type} [Finite ι] (U : ι → Opens (TopCat.of X)) (hU : ⨆ i, U i = ⊤)
 
 include hU in
-/-- **Finite acyclic covers compute `H¹(X, 𝒪)`.** On a compact Riemann surface, a finite open cover
-whose members have vanishing `H¹` for the structure sheaf computes its degree one Čech
+/-- *Finite acyclic covers compute $`H^1(X, \mathcal{O})`.* On a compact Riemann surface, a finite
+open cover whose members have vanishing $`H^1` for the structure sheaf computes its degree one Čech
 cohomology. -/
 theorem isIso_toCechCohomology_one_holomorphicStructureSheafModules
     (hFU : ∀ i, Subsingleton (Sheaf.H'
@@ -287,8 +300,8 @@ theorem isIso_toCechCohomology_one_holomorphicStructureSheafModules
     U hU hFU
 
 include hU in
-/-- On a compact Riemann surface, `H¹(X, 𝒪)` is finite-dimensional exactly when the Čech `H¹` of a
-finite open cover whose members have vanishing `H¹` for the structure sheaf is. -/
+/-- On a compact Riemann surface, $`H^1(X, \mathcal{O})` is finite-dimensional exactly when the Čech
+$`H^1` of a finite open cover whose members have vanishing $`H^1` for the structure sheaf is. -/
 theorem finite_cechCohomology_one_holomorphicStructureSheafModules_iff_finite_homology_cechComplex
     (hFU : ∀ i, Subsingleton (Sheaf.H'
       ((sheafCompose _ (forget₂ (ModuleCat.{0} ℂ) AddCommGrpCat.{0})).obj
@@ -302,8 +315,8 @@ theorem finite_cechCohomology_one_holomorphicStructureSheafModules_iff_finite_ho
     U hU hFU
 
 include hU in
-/-- On a compact Riemann surface, `dim H¹(X, 𝒪)` is the dimension of the Čech `H¹` of any finite
-open cover whose members have vanishing `H¹` for the structure sheaf. -/
+/-- On a compact Riemann surface, $`\dim H^1(X, \mathcal{O})` is the dimension of the Čech $`H^1` of
+any finite open cover whose members have vanishing $`H^1` for the structure sheaf. -/
 theorem finrank_cechCohomology_one_holomorphicStructureSheafModules_eq_finrank_homology_cechComplex
     (hFU : ∀ i, Subsingleton (Sheaf.H'
       ((sheafCompose _ (forget₂ (ModuleCat.{0} ℂ) AddCommGrpCat.{0})).obj

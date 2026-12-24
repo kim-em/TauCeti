@@ -18,61 +18,66 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.LinearAlgebra.Dimension.FinrankOne
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compactly supported de Rham cohomology of `ℝⁿ`
+# Compactly supported de Rham cohomology of $`\mathbb{R}^n`
 
-On a finite-dimensional real normed space `E` of dimension `n`, the compactly supported de Rham
-cohomology `H^k_c(E)` vanishes in every degree `k ≠ n`
-(`TauCeti.subsingleton_compactlySupportedDeRhamCohomology_normedSpace`). In degree zero and above
-the dimension this is already known on every connected noncompact manifold, respectively on every
-`n`-manifold; the content is the range `0 < k < n`. Compact supports are not homotopy invariant,
-so this does not follow from the vanishing of `H^k_dR(E)` in positive degrees.
+On a finite-dimensional real normed space $`E` of dimension $`n`, the compactly supported de Rham
+cohomology $`H^k_c(E)` vanishes in every degree $`k \ne n`
+({forward}`TauCeti.subsingleton_compactlySupportedDeRhamCohomology_normedSpace`). In degree zero and
+above the dimension this is already known on every connected noncompact manifold, respectively on
+every $`n`-manifold; the content is the range $`0 < k < n`. Compact supports are not homotopy
+invariant, so this does not follow from the vanishing of $`H^k_{dR}(E)` in positive degrees.
 
 The proof transfers to an inner product space and runs through the complement of a large closed
-ball. Let `ω` be a compactly supported closed `k`-form with `0 < k < n`, supported in the closed
-ball of radius `r`. By the Poincaré lemma `ω = dη` for a smooth `(k - 1)`-form `η`, which is closed
-on the complement `E \ closedBall 0 r`. That complement deformation retracts onto the sphere `Sⁿ⁻¹`
-(`TauCeti.deRhamCohomology.closedBallComplEquivSphere`), whose cohomology vanishes in degrees
-strictly between `0` and `n - 1`, and it is connected for `n ≥ 2`. So `η` is exact on it when
-`k ≥ 2`, and constant on it when `k = 1`. A cut-off at infinity then turns `η` into a compactly
-supported primitive of `ω`
-(`TauCeti.mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_exactForms` and its
+ball. Let $`\omega` be a compactly supported closed $`k`-form with $`0 < k < n`, supported in the
+closed ball of radius $`r`. By the Poincaré lemma $`\omega = d\eta` for a smooth $`(k - 1)`-form
+$`\eta`, which is closed on the complement $`E \setminus \operatorname{closedBall}(0, r)`. That
+complement deformation retracts onto the sphere $`S^{n-1}`
+({name}`TauCeti.deRhamCohomology.closedBallComplEquivSphere`), whose cohomology vanishes in degrees
+strictly between $`0` and $`n - 1`, and it is connected for $`n \ge 2`. So $`\eta` is exact on it
+when $`k \ge 2`, and constant on it when $`k = 1`. A cut-off at infinity then turns $`\eta` into a
+compactly supported primitive of $`\omega`
+({name}`TauCeti.mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_exactForms` and its
 degree-zero form).
 
-In the top degree `H^n_c(E)` is a line
-(`TauCeti.finrank_compactlySupportedDeRhamCohomology_normedSpace`). Integration
-`H^n_c(E) → ℝ` is onto, since a normalized bump function times a determinant form has integral one,
-so it remains to bound the dimension. That integration is an isomorphism, and that a compactly
-supported top form is compactly supported exact exactly when its integral vanishes, are the special
-cases `E` of the results for connected manifolds
-(`TauCeti.compactlySupportedDeRhamCohomology.bijective_integral`,
-`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`).
-For `n ≥ 2` the same argument applies in degree `n`: if `ω₁ = dη₁` and `ω₂ = dη₂` are compactly
-supported closed `n`-forms, then `η₁` and `η₂` are closed on the complement of a large closed ball,
-whose `(n - 1)`-st cohomology is that of `Sⁿ⁻¹`, a line. A nontrivial combination
-`a η₁ + b η₂` is therefore exact there, and the cut-off at infinity makes `a ω₁ + b ω₂` compactly
-supported exact. The case `n = 1` is the real line
-(`TauCeti.compactlySupportedDeRhamCohomology.bijective_integral_real`), and for `n = 0` compactly
-supported and ordinary cohomology of the point agree.
+In the top degree $`H^n_c(E)` is a line
+({forward}`TauCeti.finrank_compactlySupportedDeRhamCohomology_normedSpace`). Integration
+$`H^n_c(E) \to \mathbb{R}` is onto, since a normalized bump function times a determinant form has
+integral one, so it remains to bound the dimension. That integration is an isomorphism, and that a
+compactly supported top form is compactly supported exact exactly when its integral vanishes, are
+the special cases $`E` of the results for connected manifolds
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.Integration.Bijective")}`TauCeti.compactlySupportedDeRhamCohomology.bijective_integral`,
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.Integration.Bijective")}`TauCeti.mem_exactCompactlySupportedForms_iff_integralTopForm_eq_zero`).
+For $`n \ge 2` the same argument applies in degree $`n`: if $`\omega_1 = d\eta_1` and
+$`\omega_2 = d\eta_2` are compactly supported closed $`n`-forms, then $`\eta_1` and $`\eta_2` are
+closed on the complement of a large closed ball, whose $`(n - 1)`-st cohomology is that of
+$`S^{n-1}`, a line. A nontrivial combination $`a \eta_1 + b \eta_2` is therefore exact there, and
+the cut-off at infinity makes $`a \omega_1 + b \omega_2` compactly supported exact. The case
+$`n = 1` is the real line
+({name}`TauCeti.compactlySupportedDeRhamCohomology.bijective_integral_real`), and for $`n = 0`
+compactly supported and ordinary cohomology of the point agree.
 
 These are the base cases of the computation of top compactly supported cohomology and of Poincaré
 duality on oriented manifolds, which proceed by Mayer–Vietoris arguments over coordinate balls.
 
 ## Main results
 
-* `TauCeti.subsingleton_compactlySupportedDeRhamCohomology_normedSpace`: `H^k_c(E) = 0` for
-  `k ≠ dim E`.
-* `TauCeti.finrank_compactlySupportedDeRhamCohomology_normedSpace`: `H^n_c(E)` is one-dimensional
-  for `n = dim E`.
-* `TauCeti.rank_compactlySupportedDeRhamCohomology_normedSpace_eq_ite`: `H^k_c(E)` has rank one
-  for `k = dim E` and rank zero, so vanishes, otherwise.
+* {forward}`TauCeti.subsingleton_compactlySupportedDeRhamCohomology_normedSpace`: $`H^k_c(E) = 0`
+  for $`k \ne \dim E`.
+* {forward}`TauCeti.finrank_compactlySupportedDeRhamCohomology_normedSpace`: $`H^n_c(E)` is
+  one-dimensional for $`n = \dim E`.
+* {forward}`TauCeti.rank_compactlySupportedDeRhamCohomology_normedSpace_eq_ite`: $`H^k_c(E)` has
+  rank one for $`k = \dim E` and rank zero, so vanishes, otherwise.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, *Cohomology with Compact
-  Support*, Lemma 17.27 and Theorem 17.28 (the compactly supported cohomology of `ℝⁿ`).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, *Cohomology with Compact
+  Support*, Lemma 17.27 and Theorem 17.28 (the compactly supported cohomology of $`\mathbb{R}^n`).
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4.
 -/
 
 public section
@@ -84,8 +89,9 @@ open scoped ContDiff Manifold Topology
 
 namespace TauCeti
 
-/-- For every orientation `o` of a finite-dimensional real normed space `E` of dimension `n`,
-integration `H^n_c(E) → ℝ` is nonzero: the class of a bump form has integral one. -/
+/-- For every orientation {lean}`o` of a finite-dimensional real normed space {lean}`E` of dimension
+{lean}`n`, integration $`H^n_c(E) \to \mathbb{R}` is nonzero: the class of a bump form has integral
+one. -/
 private theorem compactlySupportedDeRhamCohomology.exists_integral_ne_zero_normedSpace
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
     (o : Manifold.Orientation 𝓘(ℝ, E) E (Fin n)) :
@@ -97,8 +103,8 @@ section InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A smooth function on the open subset `⊤` of `E` that vanishes near the closed ball of radius
-`R` and equals one off a larger ball: one minus a bump function. -/
+/-- A smooth function on the open subset {lean}`(⊤ : Opens E)` of {lean}`E` that vanishes near the
+closed ball of radius {lean}`R` and equals one off a larger ball: one minus a bump function. -/
 private theorem exists_cutoff_compl_closedBall (R : ℝ) :
     ∃ ρ : (⊤ : Opens E) → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ρ ∧
       (∀ x : (⊤ : Opens E), (x : E) ∉ normExterior E R → ∀ᶠ y in 𝓝 x, ρ y = 0) ∧
@@ -117,8 +123,8 @@ private theorem exists_cutoff_compl_closedBall (R : ℝ) :
       (Diffeomorph.ofTop (I := 𝓘(ℝ, E)) (n := ∞) ⊤ rfl).toHomeomorph
 
 omit [FiniteDimensional ℝ E] in
-/-- On a real inner product space `E`, read as the open subset `⊤` of itself, every closed form of
-positive degree is exact: the Poincaré lemma. -/
+/-- On a real inner product space {lean}`E`, read as the open subset {lean}`(⊤ : Opens E)` of
+itself, every closed form of positive degree is exact: the Poincaré lemma. -/
 private theorem mem_exactForms_top {j : ℕ} {φ : SmoothForm 𝓘(ℝ, E) (⊤ : Opens E) ℝ (j + 1)}
     (hφ : φ ∈ closedForms 𝓘(ℝ, E) (⊤ : Opens E) (j + 1)) :
     φ ∈ exactForms 𝓘(ℝ, E) (⊤ : Opens E) (j + 1) := by
@@ -129,9 +135,9 @@ private theorem mem_exactForms_top {j : ℕ} {φ : SmoothForm 𝓘(ℝ, E) (⊤ 
   exact (deRhamCohomology.mk_eq_zero_iff _ _ ⟨φ, hφ⟩).mp (Subsingleton.elim _ _)
 
 omit [FiniteDimensional ℝ E] in
-/-- A smooth form on `E`, read as the open subset `⊤` of itself, whose exterior derivative is
-supported in the closed ball of radius `r` is closed on the complement of the closed ball of every
-radius `R ≥ r`. -/
+/-- A smooth form on {lean}`E`, read as the open subset {lean}`(⊤ : Opens E)` of itself, whose
+exterior derivative is supported in the closed ball of radius {lean}`r` is closed on the complement
+of the closed ball of every radius $`R \ge r`. -/
 private theorem mpullback_mem_closedForms_compl_closedBall {k : ℕ} {r R : ℝ} (hrR : r ≤ R)
     {η : SmoothForm 𝓘(ℝ, E) (⊤ : Opens E) ℝ k}
     (hr : Subtype.val '' _root_.tsupport (α := E [⋀^Fin (k + 1)]→L[ℝ] ℝ)
@@ -147,9 +153,9 @@ private theorem mpullback_mem_closedForms_compl_closedBall {k : ℕ} {r R : ℝ}
   have hxR := closedBall_subset_closedBall hrR (hr ⟨_, hx, rfl⟩)
   exact ((mem_normExterior E (x : E)).mp x.property).not_ge (mem_closedBall_zero_iff.mp hxR)
 
-/-- On a finite-dimensional real inner product space `E`, read as the open subset `⊤` of itself,
-every compactly supported closed form of degree `0 < k < dim E` is the exterior derivative of a
-compactly supported form. -/
+/-- On a finite-dimensional real inner product space {lean}`E`, read as the open subset
+{lean}`(⊤ : Opens E)` of itself, every compactly supported closed form of degree $`0 < k < \dim E`
+is the exterior derivative of a compactly supported form. -/
 private theorem mem_exactCompactlySupportedForms_top {k : ℕ} (hk : 0 < k)
     (hkE : k < finrank ℝ E) {φ : SmoothForm 𝓘(ℝ, E) (⊤ : Opens E) ℝ k}
     (hφ : φ ∈ compactlySupportedClosedForms 𝓘(ℝ, E) (⊤ : Opens E) k) :
@@ -196,7 +202,8 @@ private theorem mem_exactCompactlySupportedForms_top {k : ℕ} (hk : 0 < k)
     exact mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_exactForms hUW hρ hρU hρc
       ((deRhamCohomology.mk_eq_zero_iff _ _ ⟨_, hηU⟩).mp (Subsingleton.elim _ _))
 
-/-- `H^k_c(E) = 0` for `0 < k < dim E`, on a finite-dimensional real inner product space `E`. -/
+/-- $`H^k_c(E) = 0` for $`0 < k < \dim E`, on a finite-dimensional real inner product space
+{lean}`E`. -/
 private theorem subsingleton_compactlySupportedDeRhamCohomology_innerProductSpace {k : ℕ}
     (hk : 0 < k) (hkE : k < finrank ℝ E) :
     Subsingleton (compactlySupportedDeRhamCohomology 𝓘(ℝ, E) E k) := by
@@ -208,9 +215,9 @@ private theorem subsingleton_compactlySupportedDeRhamCohomology_innerProductSpac
   exact (compactlySupportedDeRhamCohomology.equivOfDiffeomorph
     (Diffeomorph.ofTop (⊤ : Opens E) rfl) k).toEquiv.subsingleton
 
-/-- On a real inner product space `E` of dimension `n + 2`, read as the open subset `⊤` of itself,
-any two compactly supported closed top forms have a nontrivial linear combination that is the
-exterior derivative of a compactly supported form. -/
+/-- On a real inner product space {lean}`E` of dimension $`n + 2`, read as the open subset
+{lean}`(⊤ : Opens E)` of itself, any two compactly supported closed top forms have a nontrivial
+linear combination that is the exterior derivative of a compactly supported form. -/
 private theorem exists_smul_add_smul_mem_exactCompactlySupportedForms_top {n : ℕ}
     (hE : finrank ℝ E = n + 2) {φ ψ : SmoothForm 𝓘(ℝ, E) (⊤ : Opens E) ℝ (n + 2)}
     (hφ : φ ∈ compactlySupportedClosedForms 𝓘(ℝ, E) (⊤ : Opens E) (n + 2))
@@ -258,8 +265,8 @@ private theorem exists_smul_add_smul_mem_exactCompactlySupportedForms_top {n : �
   simpa only [map_add, map_smul] using
     mextDerivₗ_mem_exactCompactlySupportedForms_of_mpullback_mem_exactForms hUW hρ hρU hρc h0
 
-/-- On a real inner product space `E` of dimension `n + 2`, the top compactly supported de Rham
-cohomology `H^(n+2)_c(E)` is one-dimensional. -/
+/-- On a real inner product space {lean}`E` of dimension $`n + 2`, the top compactly supported de
+Rham cohomology $`H^{n+2}_c(E)` is one-dimensional. -/
 private theorem finrank_compactlySupportedDeRhamCohomology_innerProductSpace {n : ℕ}
     (hE : finrank ℝ E = n + 2) :
     finrank ℝ (compactlySupportedDeRhamCohomology 𝓘(ℝ, E) E (n + 2)) = 1 := by
@@ -290,8 +297,8 @@ end InnerProductSpace
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The compactly supported de Rham cohomology of `ℝⁿ` vanishes outside the top degree.** On a
-finite-dimensional real normed space `E`, `H^k_c(E) = 0` for every `k ≠ dim E`. -/
+/-- *The compactly supported de Rham cohomology of $`\mathbb{R}^n` vanishes outside the top degree.*
+On a finite-dimensional real normed space {lean}`E`, $`H^k_c(E) = 0` for every $`k \ne \dim E`. -/
 theorem subsingleton_compactlySupportedDeRhamCohomology_normedSpace {k : ℕ}
     (hk : k ≠ finrank ℝ E) : Subsingleton (compactlySupportedDeRhamCohomology 𝓘(ℝ, E) E k) := by
   rcases hk.lt_or_gt with hk | hk
@@ -305,8 +312,9 @@ theorem subsingleton_compactlySupportedDeRhamCohomology_normedSpace {k : ℕ}
       (toEuclidean (E := E)).toDiffeomorph k).symm.toEquiv.subsingleton
   · exact subsingleton_compactlySupportedDeRhamCohomology_of_finrank_lt 𝓘(ℝ, E) E hk
 
-/-- **The top compactly supported de Rham cohomology of `ℝⁿ` is a line.** On a
-finite-dimensional real normed space `E` of dimension `k`, `H^k_c(E)` is one-dimensional. -/
+/-- *The top compactly supported de Rham cohomology of $`\mathbb{R}^n` is a line.* On a
+finite-dimensional real normed space {lean}`E` of dimension {lean}`k`, $`H^k_c(E)` is
+one-dimensional. -/
 theorem finrank_compactlySupportedDeRhamCohomology_normedSpace {k : ℕ} (hk : finrank ℝ E = k) :
     finrank ℝ (compactlySupportedDeRhamCohomology 𝓘(ℝ, E) E k) = 1 := by
   obtain rfl | rfl | ⟨n, rfl⟩ : k = 0 ∨ k = 1 ∨ ∃ n, k = n + 2 := by
@@ -328,9 +336,9 @@ theorem finrank_compactlySupportedDeRhamCohomology_normedSpace {k : ℕ} (hk : f
     exact finrank_compactlySupportedDeRhamCohomology_innerProductSpace
       (by rw [finrank_euclideanSpace_fin, hk])
 
-/-- **The compactly supported de Rham cohomology of `ℝⁿ`.** On a finite-dimensional real normed
-space `E`, `H^k_c(E)` has rank one in degree `k = dim E` and rank zero in every other degree: it is
-a line in degree `dim E` and vanishes in every other degree. -/
+/-- *The compactly supported de Rham cohomology of $`\mathbb{R}^n`.* On a finite-dimensional real
+normed space {lean}`E`, $`H^k_c(E)` has rank one in degree $`k = \dim E` and rank zero in every
+other degree: it is a line in degree $`\dim E` and vanishes in every other degree. -/
 theorem rank_compactlySupportedDeRhamCohomology_normedSpace_eq_ite (k : ℕ) :
     Module.rank ℝ (compactlySupportedDeRhamCohomology 𝓘(ℝ, E) E k) =
       if k = finrank ℝ E then 1 else 0 := by

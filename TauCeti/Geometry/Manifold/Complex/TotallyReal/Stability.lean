@@ -12,38 +12,42 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.LinearAlgebra.TotallyReal.Finrank
 import TauCeti.Topology.VectorBundle.TotallyReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of totally real embeddings
 
-Maximal total reality of the tangent images of a `C¹` map `ι : N → M` is stable under
-perturbations of the almost complex structure that are small in the `C⁰` sense, uniformly on
-compact subsets of `N`. A fortiori it is stable under `C¹`-small perturbations.
+Maximal total reality of the tangent images of a $`C^1` map $`\iota : N \to M` is stable under
+perturbations of the almost complex structure that are small in the $`C^0` sense, uniformly on
+compact subsets of $`N`. A fortiori it is stable under $`C^1`-small perturbations.
 
-Tangent spaces at different points are compared in the canonical trivializations of the
-tangent bundle. In such a trivialization both the tangent image `im dι_x` and the structure
-`J(ι x)` are read as a frame `F →L[ℝ] E` and an endomorphism of `E`, and the linear stability
-theorem of `TauCeti.Analysis.Normed.Module.TotallyReal` applies to the resulting pairs, after
-`TauCeti.isMaximalTotallyReal_inCoordinates_iff` shows that reading them in coordinates does not
-change maximal total reality.
+Tangent spaces at different points are compared in the canonical trivializations of the tangent
+bundle. In such a trivialization both the tangent image $`\operatorname{im} d\iota_x` and the
+structure $`J(\iota x)` are read as a frame (a continuous $`\mathbb{R}`-linear map from $`F` to
+$`E`) and an endomorphism of $`E`, and the linear stability theorem of
+{module}`TauCeti.Analysis.Normed.Module.TotallyReal` applies to the resulting pairs, after
+{name}`TauCeti.isMaximalTotallyReal_inCoordinates_iff` shows that reading them in coordinates does
+not change maximal total reality.
 
 The perturbed endomorphisms need not square to minus the identity, and only the original field
 must be continuous; perturbations are arbitrary operators close to it in a chart.
 
 ## Main declarations
 
-* `TauCeti.exists_pos_eventually_isMaximalTotallyReal_range_mfderiv`: the local chart form, one
-  radius for all operators close to `J(ι x₀)` in the chart at `ι x₀`.
-* `TauCeti.exists_pos_forall_isMaximalTotallyReal_of_isCompact`: the compact chart form, one
-  radius for a finite chart cover of a compact subset.
-* `TauCeti.eventually_forall_isMaximalTotallyReal_of_isCompact`: continuous families of fields
-  over any parameter space.
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.eventually_isTotallyRealEmbedding`: a totally
-  real embedding of a compact manifold stays totally real for nearby members of a family.
+* {forward}`TauCeti.exists_pos_eventually_isMaximalTotallyReal_range_mfderiv`: the local chart form,
+  one radius for all operators close to $`J(\iota x_0)` in the chart at $`\iota x_0`.
+* {forward}`TauCeti.exists_pos_forall_isMaximalTotallyReal_of_isCompact`: the compact chart form,
+  one radius for a finite chart cover of a compact subset.
+* {forward}`TauCeti.eventually_forall_isMaximalTotallyReal_of_isCompact`: continuous families of
+  fields over any parameter space.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.eventually_isTotallyRealEmbedding`: a
+  totally real embedding of a compact manifold stays totally real for nearby members of a family.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.
 -/
 
@@ -64,10 +68,12 @@ variable {E H M F H' N : Type*}
   {I' : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' 1 N]
   {ι : N → M}
 
-/-- The local chart form of stability. If `ι` is `C¹` at `x₀` and `im dι_{x₀}` is maximal
-totally real for a `J₀` such that `J₀ ∘ dι_{x₀}` is injective, then near `x₀` every operator on
-`T_{ι x}M` whose expression in the chart at `ι x₀` is within a fixed `ε` of `J₀` keeps `im dι_x`
-maximal totally real. The operators need not square to minus the identity. -/
+/-- The local chart form of stability. If {lean}`ι` is $`C^1` at {lean}`x₀` and
+$`\operatorname{im} d\iota_{x_0}` is maximal totally real for a {lean}`J₀` such that
+$`J_0 \circ d\iota_{x_0}` is injective, then near {lean}`x₀` every operator on $`T_{\iota x}M` whose
+expression in the chart at {lean}`ι x₀` is within a fixed $`\varepsilon` of {lean}`J₀` keeps
+$`\operatorname{im} d\iota_x` maximal totally real. The operators need not square to minus the
+identity. -/
 theorem exists_pos_eventually_isMaximalTotallyReal_range_mfderiv {x₀ : N}
     (hι : ContMDiffAt I' I 1 ι x₀) {J₀ : TangentSpace I (ι x₀) →L[ℝ] TangentSpace I (ι x₀)}
     (hJ₀ : Injective (J₀.comp (mfderiv I' I ι x₀)))
@@ -93,9 +99,10 @@ theorem exists_pos_eventually_isMaximalTotallyReal_range_mfderiv {x₀ : N}
   exact (isMaximalTotallyReal_inCoordinates_iff hx hy (mfderiv I' I ι x) A).1
     (hstab _ rfl (D x) _ hDx (by rwa [← dist_eq_norm]))
 
-/-- Stability for continuous families of fields over an arbitrary parameter space `T`, uniformly
-on a compact set `K`. The field `𝒥 t` is continuous in `(t, y)` as a section of the endomorphism
-bundle near the points `(t₀, ι x)`, `x ∈ K`; no square identity is imposed. -/
+/-- Stability for continuous families of fields over an arbitrary parameter space {lean}`T`,
+uniformly on a compact set {lean}`K`. The field $`\mathcal{J} t` is continuous in $`(t, y)` as a
+section of the endomorphism bundle near the points $`(t_0, \iota x)`, $`x \in K`; no square identity
+is imposed. -/
 theorem eventually_forall_isMaximalTotallyReal_of_isCompact {T : Type*} [TopologicalSpace T]
     {𝒥 : T → ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y} {t₀ : T} {K : Set N}
     (hK : IsCompact K)
@@ -119,10 +126,11 @@ theorem eventually_forall_isMaximalTotallyReal_of_isCompact {T : Type*} [Topolog
   simp only [Function.comp_apply, Manifold.inCoordinates_tangentSpace_self] at hq
   exact hq' _ hq
 
-/-- The compact chart form of stability. A compact set `K` on which `ι` is `C¹` with maximal
-totally real tangent images for a continuous field `J₀` is covered by finitely many open sets
-`U c`, `c ∈ s`, with one radius `ε` such that on `U c` every operator whose expression in the
-chart at `ι c` is within `ε` of that of `J₀` keeps the tangent image maximal totally real. -/
+/-- The compact chart form of stability. A compact set {lean}`K` on which {lean}`ι` is $`C^1` with
+maximal totally real tangent images for a continuous field {lean}`J₀` is covered by finitely many
+open sets $`U(c)`, $`c \in s`, with one radius $`\varepsilon` such that on $`U(c)` every operator
+whose expression in the chart at $`\iota c` is within $`\varepsilon` of that of {lean}`J₀` keeps the
+tangent image maximal totally real. -/
 theorem exists_pos_forall_isMaximalTotallyReal_of_isCompact
     {J₀ : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y} {K : Set N} (hK : IsCompact K)
     (hJ₀c : ∀ x ∈ K, ContinuousAt (fun y : M ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -181,7 +189,7 @@ variable {E H M F H' N EP HP P : Type*}
   {n : ℕ∞} {ι : N → M}
 
 /-- In a jointly continuous family of almost complex structures, maximal total reality of the
-tangent images of a half-dimensional `C¹` map along a compact set `K` persists for nearby
+tangent images of a half-dimensional $`C^1` map along a compact set {lean}`K` persists for nearby
 parameters. -/
 theorem eventually_forall_isMaximalTotallyReal
     (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
@@ -201,7 +209,7 @@ theorem eventually_forall_isMaximalTotallyReal
     (fun x hx ↦ ((J.freeze p₀).injective (ι x)).comp (hinj x hx)) h
   simpa only [freeze_toEndomorphism_apply] using J.contMDiff.continuous.continuousAt
 
-/-- For a compact source, a `C¹` half-dimensional map with maximal totally real tangent images
+/-- For a compact source, a $`C^1` half-dimensional map with maximal totally real tangent images
 keeps this property for all members of a family near the original one. -/
 theorem eventually_isMaximalTotallyRealMap [CompactSpace N]
     (J : ContMDiffAlmostComplexStructureFamily I M IP P n) {p₀ : P}

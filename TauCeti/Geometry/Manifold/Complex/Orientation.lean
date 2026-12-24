@@ -25,139 +25,160 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.LinearAlgebra.Orientation.Basic
 import TauCeti.Topology.Algebra.Module.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical orientation of a complex manifold
 
 The real Jacobian determinant of a holomorphic map between open subsets of a finite-dimensional
-complex vector space `E` is the squared modulus of its complex Jacobian determinant. Hence a
-holomorphic map preserves the real orientation of `E` exactly where its complex derivative is
-invertible (`TauCeti.orientationPreservingOn_iff_det_fderiv_ne_zero`), and every holomorphic
-coordinate change, with holomorphic inverse, preserves orientation
-(`TauCeti.contDiffGroupoid_complex_le_orientationPreservingGroupoid`).
+complex vector space $`E` is the squared modulus of its complex Jacobian determinant. Hence a
+holomorphic map preserves the real orientation of $`E` exactly where its complex derivative is
+invertible ({forward}`TauCeti.orientationPreservingOn_iff_det_fderiv_ne_zero`), and every
+holomorphic coordinate change, with holomorphic inverse, preserves orientation
+({forward}`TauCeti.contDiffGroupoid_complex_le_orientationPreservingGroupoid`).
 
-Consequently the holomorphic charts of a complex manifold `M` modelled on `𝓘(ℂ, E)` form an
-oriented atlas of the underlying real manifold, modelled on `𝓘(ℝ, E)`. Transporting the canonical
-real orientation `TauCeti.complexOrientation E` of the model, the orientation of the real basis
-`(b₀, I • b₀, b₁, I • b₁, …)` for any complex basis `b`, through these charts gives the canonical
-orientation `TauCeti.complexManifoldOrientation E M` of `M`. It is a manifold orientation in the
-sense of `TauCeti.Manifold.Orientation`.
+Consequently the holomorphic charts of a complex manifold $`M` modelled on
+$`\mathcal{I}(\mathbb{C}, E)` form an oriented atlas of the underlying real manifold, modelled on
+$`\mathcal{I}(\mathbb{R}, E)`. Transporting the canonical real orientation
+{name}`TauCeti.complexOrientation` of $`E`, the orientation of the real basis
+$`(b_0, I \cdot b_0, b_1, I \cdot b_1, \ldots)` for any complex basis $`b`, through these charts
+gives the canonical orientation {forward}`TauCeti.complexManifoldOrientation` of $`E` and $`M`. It
+is a manifold orientation in the sense of {name}`TauCeti.Manifold.Orientation`.
 
-The construction involves no choice: the derivative of *every* chart of the maximal holomorphic
+The construction involves no choice: the derivative of _every_ chart of the maximal holomorphic
 atlas carries the canonical orientation of each tangent space to that of the model
-(`TauCeti.map_orientationAt_complexManifoldOrientation`), and this property, required of the
-preferred charts only, characterizes it (`TauCeti.eq_complexManifoldOrientation_iff`).
+({forward}`TauCeti.map_orientationAt_complexManifoldOrientation`), and this property, required of
+the preferred charts only, characterizes it ({forward}`TauCeti.eq_complexManifoldOrientation_iff`).
 
-Integration of top-degree forms uses orientation lifts indexed by the form degree, which is the
-real dimension `finrank ℝ E`. Reindexing the canonical
-orientation of the model along `2 * finrank ℂ E = finrank ℝ E` gives the canonical orientation
-lift `TauCeti.complexOrientationLift E M`, indexed by `Fin (finrank ℝ E)`, all of whose chart
-signs are `1`: holomorphic coordinate changes have positive real Jacobian determinant. It is the
-only lift with this model orientation representing the canonical orientation
-(`TauCeti.eq_complexOrientationLift_iff`).
+Integration of top-degree forms uses orientation lifts indexed by the form degree, which is the real
+dimension $`\operatorname{finrank}(\mathbb{R}, E)`. Reindexing the canonical orientation of the
+model along $`2 \cdot \operatorname{finrank}(\mathbb{C}, E) = \operatorname{finrank}(\mathbb{R}, E)`
+gives the canonical orientation lift {forward}`TauCeti.complexOrientationLift` of $`E` and $`M`,
+indexed by $`\operatorname{Fin}(\operatorname{finrank}(\mathbb{R}, E))`, all of whose chart signs
+are $`1`: holomorphic coordinate changes have positive real Jacobian determinant. It is the only
+lift with this model orientation representing the canonical orientation
+({forward}`TauCeti.eq_complexOrientationLift_iff`).
 
 Since a local biholomorphism pulls holomorphic charts back to holomorphic charts, the canonical
 orientation is natural: it is the pullback of the canonical orientation of the target along any
 local biholomorphism. Applied to the inclusion of an open subset, this says that the canonical
 orientation restricts to open submanifolds.
 
-The product `M × M'` of complex manifolds modelled on `𝓘(ℂ, E)` and `𝓘(ℂ, E')` is modelled on
-`𝓘(ℂ, E).prod 𝓘(ℂ, E')` rather than on `𝓘(ℂ, E × E')`, so its orientation is the ordered product
-`Manifold.Orientation.prod` of the canonical orientations of the factors, `M` before `M'`. This
-product orientation is the canonical one: the derivative of every product `Prod.map e e'` of
-holomorphic charts carries it to the canonical real orientation of `E × E'`
-(`TauCeti.map_orientationAt_prod_complexManifoldOrientation`), and this property of the preferred
-product charts characterizes it (`TauCeti.eq_prod_complexManifoldOrientation_iff`). The linear
-input is `TauCeti.prod_complexOrientation`. Exchanging factors of real dimensions `m` and `n`
-multiplies product orientations by `(-1) ^ (m * n)`; both real dimensions are even here, so
-`Prod.swap : M × M' → M' × M` carries the canonical orientation of `M × M'` to that of `M' × M`
-(`TauCeti.isOrientationPreservingAt_swap_prod_complexManifoldOrientation`).
+The product $`M \times M'` of complex manifolds modelled on $`\mathcal{I}(\mathbb{C}, E)` and
+$`\mathcal{I}(\mathbb{C}, E')` is modelled on the product model {name}`ModelWithCorners.prod` of
+$`\mathcal{I}(\mathbb{C}, E)` and $`\mathcal{I}(\mathbb{C}, E')` rather than on
+$`\mathcal{I}(\mathbb{C}, E \times E')`, so its orientation is the ordered product
+{name (full := TauCeti.Manifold.Orientation.prod)}`Manifold.Orientation.prod` of the canonical
+orientations of the factors, $`M` before $`M'`. This product orientation is the canonical one: the
+derivative of every product {forward_lean}`Prod.map e e'` of holomorphic charts carries it to the
+canonical real orientation of $`E \times E'`
+({forward}`TauCeti.map_orientationAt_prod_complexManifoldOrientation`), and this property of the
+preferred product charts characterizes it
+({forward}`TauCeti.eq_prod_complexManifoldOrientation_iff`). The linear input is
+{name}`TauCeti.prod_complexOrientation`. Exchanging factors of real dimensions $`m` and $`n`
+multiplies product orientations by $`(-1)^{m \cdot n}`; both real dimensions are even here, so
+{forward_lean}`(Prod.swap : M × M' → M' × M)` carries the canonical orientation of $`M \times M'` to
+that of $`M' \times M`
+({forward}`TauCeti.isOrientationPreservingAt_swap_prod_complexManifoldOrientation`).
 
-More generally, any boundaryless complex model `I : ModelWithCorners ℂ E H` restricts scalars to
-`I.restrictScalars ℝ : ModelWithCorners ℝ E H` on the same chart carrier `H`. Holomorphic
-coordinate changes in `I` preserve orientation in `I.restrictScalars ℝ`
-(`ModelWithCorners.contDiffGroupoid_complex_le_orientationPreservingGroupoid_restrictScalars`),
-giving the canonical orientation `I.complexManifoldOrientation M` and canonical lift
-`I.complexOrientationLift M`, which agree with `complexManifoldOrientation E M` and
-`complexOrientationLift E M` on `𝓘(ℂ, E)`.
+More generally, any boundaryless complex model $`I`, a {name}`ModelWithCorners` over $`\mathbb{C}`
+on $`E` and $`H`, restricts scalars to a {name}`ModelWithCorners` over $`\mathbb{R}` on $`E` and
+the same chart carrier $`H`. Holomorphic coordinate changes in $`I` preserve orientation in the
+restriction {name}`ModelWithCorners.restrictScalars` of $`I` to $`\mathbb{R}`
+({forward}`ModelWithCorners.contDiffGroupoid_complex_le_orientationPreservingGroupoid_restrictScalars`),
+giving the canonical orientation {forward}`ModelWithCorners.complexManifoldOrientation` and
+canonical lift {forward}`ModelWithCorners.complexOrientationLift` of $`I` and $`M`, which agree with
+{forward}`TauCeti.complexManifoldOrientation` and {forward}`TauCeti.complexOrientationLift` of $`E`
+and $`M` on $`\mathcal{I}(\mathbb{C}, E)`.
 
-Because restriction of scalars commutes with `ModelWithCorners.transContinuousLinearEquiv`,
-recharting `I` along a complex continuous linear equivalence `e : E ≃L[ℂ] F` transports the
-canonical orientation along `e.restrictScalars' ℝ` to the canonical orientation of the recharted
-complex manifold
-(`ModelWithCorners.orientationAt_transContinuousLinearEquiv_complexManifoldOrientation`,
-`ModelWithCorners.complexManifoldOrientation_transContinuousLinearEquiv_self`). Recharting along a
-real continuous linear equivalence `e : E ≃L[ℝ] G` preserves the transported orientation
-(`TauCeti.Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv`); by
-contrast, comparing `I.complexManifoldOrientation M` against the orientation of the recharted
-manifold with a *separately fixed* model orientation has `orientationSign` equal to the sign of the
-real determinant of `e`
-(`ModelWithCorners.orientationSign_toTransContinuousLinearEquiv_complexManifoldOrientation`,
-`TauCeti.orientationSign_id_conjCLE`). On `EuclideanSpace ℂ (Fin n)`,
-recharting to `TauCeti.complexEuclideanRealModel n` along
-`TauCeti.complexEuclideanRealLinearIsometryEquiv n` carries the canonical orientation to the
-standard orientation of `EuclideanSpace ℝ (Fin (2 * n))`.
+Because restriction of scalars commutes with {name}`ModelWithCorners.transContinuousLinearEquiv`,
+recharting $`I` along a complex continuous linear equivalence $`e` from $`E` to $`F` transports the
+canonical orientation along the restriction
+{name (full := ContinuousLinearEquiv.restrictScalars')}`restrictScalars'` of $`e` to $`\mathbb{R}`
+to the canonical orientation of the recharted complex manifold
+({forward}`ModelWithCorners.orientationAt_transContinuousLinearEquiv_complexManifoldOrientation`,
+{forward}`ModelWithCorners.complexManifoldOrientation_transContinuousLinearEquiv_self`). Recharting
+along a real continuous linear equivalence $`e` from $`E` to $`G` preserves the transported
+orientation
+({name}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv`); by
+contrast, comparing {forward}`ModelWithCorners.complexManifoldOrientation` of $`I` and $`M` against
+the orientation of the recharted manifold with a _separately fixed_ model orientation has
+{name (full := TauCeti.Manifold.Orientation.orientationSign)}`orientationSign` equal to the sign of
+the real determinant of $`e`
+({forward}`ModelWithCorners.orientationSign_toTransContinuousLinearEquiv_complexManifoldOrientation`,
+{forward}`TauCeti.orientationSign_id_conjCLE`). On {forward_lean}`EuclideanSpace ℂ (Fin n)`,
+recharting to {forward_lean}`TauCeti.complexEuclideanRealModel n` along
+{forward_lean}`TauCeti.complexEuclideanRealLinearIsometryEquiv n` carries the canonical orientation
+to the standard orientation of {forward_lean}`EuclideanSpace ℝ (Fin (2 * n))`.
 
 ## Main declarations
 
-* `TauCeti.orientationPreservingOn_iff_det_fderiv_ne_zero`: a holomorphic map preserves the real
-  orientation exactly where its complex derivative has nonzero determinant.
-* `TauCeti.contDiffGroupoid_complex_le_orientationPreservingGroupoid`: holomorphic coordinate
-  changes preserve orientation; contrast
-  `TauCeti.not_contDiffGroupoid_le_orientationPreservingGroupoid`.
-* `TauCeti.isOrientedAtlas_maximalAtlas_complex`: the holomorphic charts form an oriented atlas.
-* `TauCeti.complexManifoldOrientation`, `ModelWithCorners.complexManifoldOrientation`: the canonical
-  orientation of a complex manifold.
-* `TauCeti.orientationAt_complexManifoldOrientation`: its tangent orientation at a point, read
-  through any holomorphic chart.
-* `TauCeti.orientationAt_reindex_complexManifoldOrientation_complex`: on a Riemann surface, the
-  canonical orientation reindexed to `Fin 2` is `Complex.orientation` at every point.
-* `TauCeti.complexOrientationLift`, `ModelWithCorners.complexOrientationLift`: the canonical
-  orientation as a lift indexed by `Fin (finrank ℝ E)`, with all chart signs `1`
-  (`TauCeti.complexOrientationLift_sign`).
-* `TauCeti.orientationAt_complexOrientationLift` and `TauCeti.eq_complexOrientationLift_iff`: it
-  represents the reindexed canonical orientation, and is characterized by this and its model
-  orientation.
-* `IsLocalDiffeomorphAt.isOrientationPreservingAt_complexManifoldOrientation`,
-  `Diffeomorph.isOrientationPreservingAt_complexManifoldOrientation`: local biholomorphisms, and in
-  particular biholomorphisms, preserve canonical orientations.
-* `IsLocalDiffeomorph.complexManifoldOrientation_eq_pullback`: the canonical orientation is the
-  pullback of the canonical orientation of the target along any local biholomorphism.
-* `TauCeti.complexManifoldOrientation_opens_eq_pullback`: the canonical orientation of an open
-  subset is the restriction of the canonical orientation of the ambient manifold, that is, its
+* {forward}`TauCeti.orientationPreservingOn_iff_det_fderiv_ne_zero`: a holomorphic map preserves the
+  real orientation exactly where its complex derivative has nonzero determinant.
+* {forward}`TauCeti.contDiffGroupoid_complex_le_orientationPreservingGroupoid`: holomorphic
+  coordinate changes preserve orientation; contrast
+  {name}`TauCeti.not_contDiffGroupoid_le_orientationPreservingGroupoid`.
+* {forward}`TauCeti.isOrientedAtlas_maximalAtlas_complex`: the holomorphic charts form an oriented
+  atlas.
+* {forward}`TauCeti.complexManifoldOrientation`,
+  {forward}`ModelWithCorners.complexManifoldOrientation`: the canonical orientation of a complex
+  manifold.
+* {forward}`TauCeti.orientationAt_complexManifoldOrientation`: its tangent orientation at a point,
+  read through any holomorphic chart.
+* {forward}`TauCeti.orientationAt_reindex_complexManifoldOrientation_complex`: on a Riemann surface,
+  the canonical orientation reindexed to {lean}`Fin 2` is {name}`Complex.orientation` at every
+  point.
+* {forward}`TauCeti.complexOrientationLift`, {forward}`ModelWithCorners.complexOrientationLift`: the
+  canonical orientation as a lift indexed by
+  $`\operatorname{Fin}(\operatorname{finrank}(\mathbb{R}, E))`, with all chart signs $`1`
+  ({forward}`TauCeti.complexOrientationLift_sign`).
+* {forward}`TauCeti.orientationAt_complexOrientationLift` and
+  {forward}`TauCeti.eq_complexOrientationLift_iff`: it represents the reindexed canonical
+  orientation, and is characterized by this and its model orientation.
+* {forward}`IsLocalDiffeomorphAt.isOrientationPreservingAt_complexManifoldOrientation`,
+  {forward}`Diffeomorph.isOrientationPreservingAt_complexManifoldOrientation`: local
+  biholomorphisms, and in particular biholomorphisms, preserve canonical orientations.
+* {forward}`IsLocalDiffeomorph.complexManifoldOrientation_eq_pullback`: the canonical orientation is
+  the pullback of the canonical orientation of the target along any local biholomorphism.
+* {forward}`TauCeti.complexManifoldOrientation_opens_eq_pullback`: the canonical orientation of an
+  open subset is the restriction of the canonical orientation of the ambient manifold, that is, its
   pullback along the inclusion.
-* `TauCeti.map_orientationAt_prod_complexManifoldOrientation`: products of holomorphic charts carry
-  the product of canonical orientations to the canonical orientation of the product model.
-* `TauCeti.eq_prod_complexManifoldOrientation_iff`: this property of the preferred product charts
-  characterizes the product of canonical orientations.
-* `TauCeti.isOrientationPreservingAt_swap_prod_complexManifoldOrientation`: exchanging the factors
-  preserves the products of canonical orientations, with no sign.
+* {forward}`TauCeti.map_orientationAt_prod_complexManifoldOrientation`: products of holomorphic
+  charts carry the product of canonical orientations to the canonical orientation of the product
+  model.
+* {forward}`TauCeti.eq_prod_complexManifoldOrientation_iff`: this property of the preferred product
+  charts characterizes the product of canonical orientations.
+* {forward}`TauCeti.isOrientationPreservingAt_swap_prod_complexManifoldOrientation`: exchanging the
+  factors preserves the products of canonical orientations, with no sign.
 
-* `ModelWithCorners.complexManifoldOrientation_transContinuousLinearEquiv_self`,
-  `ModelWithCorners.orientationAt_transContinuousLinearEquiv_complexManifoldOrientation`:
+* {forward}`ModelWithCorners.complexManifoldOrientation_transContinuousLinearEquiv_self`,
+  {forward}`ModelWithCorners.orientationAt_transContinuousLinearEquiv_complexManifoldOrientation`:
   compatibility with complex continuous linear recharting.
-* `ModelWithCorners.orientationSign_toTransContinuousLinearEquiv_complexManifoldOrientation`,
-  `TauCeti.orientationSign_id_conjCLE`: comparison with a fixed canonical
-  model orientation under real continuous linear recharting has the sign of the real determinant.
-* `TauCeti.orientationAt_complexManifoldOrientation_complexEuclideanRealModel`: recharting to
-  `complexEuclideanRealModel n` carries the canonical orientation to the standard Euclidean one.
+* {forward}`ModelWithCorners.orientationSign_toTransContinuousLinearEquiv_complexManifoldOrientation`,
+  {forward}`TauCeti.orientationSign_id_conjCLE`: comparison with a fixed canonical model orientation
+  under real continuous linear recharting has the sign of the real determinant.
+* {forward}`TauCeti.orientationAt_complexManifoldOrientation_complexEuclideanRealModel`: recharting
+  to {forward_lean (ns := TauCeti.ComplexManifold)}`complexEuclideanRealModel n` carries the
+  canonical orientation to the standard Euclidean one.
 
 ## Implementation notes
 
-Tangent orientations are stated for the underlying real manifold structure
-`IsManifold 𝓘(ℝ, E) n M` (or `IsManifold (I.restrictScalars ℝ) n M` for a general boundaryless
-complex model `I`), obtained from the complex one by `IsManifold.restrictScalars` and
-`ModelWithCorners.isManifold_restrictScalars`. Alongside
-`TauCeti.ComplexManifold.isManifold_restrictScalars_real` and
-`TauCeti.ComplexManifold.isManifold_complexEuclideanRealModel`, this file provides the scoped
-instance `TauCeti.ComplexManifold.isManifold_real`, so callers enable them with
-`open scoped TauCeti.ComplexManifold`. Since `IsManifold` is a `Prop`, any other proof of the real
-structure works as well.
+Tangent orientations are stated for the underlying real manifold structure, an {name}`IsManifold`
+instance for $`\mathcal{I}(\mathbb{R}, E)` (or for the restriction of scalars of a general
+boundaryless complex model $`I`), obtained from the complex one by
+{name}`IsManifold.restrictScalars` and {name}`ModelWithCorners.isManifold_restrictScalars`.
+Alongside {name}`TauCeti.ComplexManifold.isManifold_restrictScalars_real` and
+{name}`TauCeti.ComplexManifold.isManifold_complexEuclideanRealModel`, this file provides the scoped
+instance {forward}`TauCeti.ComplexManifold.isManifold_real`, so callers enable them with
+{syntax command}`open scoped TauCeti.ComplexManifold`. Since {name}`IsManifold` is a {lean}`Prop`,
+any other proof of the real structure works as well.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, §1.
-* D. Huybrechts, *Complex Geometry: An Introduction*, §1.2 and §2.1.
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, §1.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §1.2 and §2.1.
 -/
 
 public section
@@ -200,10 +221,10 @@ theorem _root_.OpenPartialHomeomorph.orientationPreservingOn_of_differentiableOn
   exact e.det_fderiv_ne_zero hx (he.differentiableAt (e.open_source.mem_nhds hx))
     (he'.differentiableAt (e.open_target.mem_nhds (e.map_source hx)))
 
-/-- Holomorphic coordinate changes preserve orientation: for `n ≠ 0`, the `C^n` groupoid of the
-complex model `𝓘(ℂ, E)` is contained in the orientation-preserving groupoid of the underlying real
-model `𝓘(ℝ, E)`. For real coordinate changes this fails
-(`TauCeti.not_contDiffGroupoid_le_orientationPreservingGroupoid`). -/
+/-- Holomorphic coordinate changes preserve orientation: for $`n \ne 0`, the $`C^n` groupoid of the
+complex model $`\mathcal{I}(\mathbb{C}, E)` is contained in the orientation-preserving groupoid of
+the underlying real model $`\mathcal{I}(\mathbb{R}, E)`. For real coordinate changes this fails
+({name}`TauCeti.not_contDiffGroupoid_le_orientationPreservingGroupoid`). -/
 theorem contDiffGroupoid_complex_le_orientationPreservingGroupoid (n : ℕ∞ω) [NeZero n] :
     contDiffGroupoid n 𝓘(ℂ, E) ≤ orientationPreservingGroupoid 𝓘(ℝ, E) := by
   intro e he
@@ -229,8 +250,8 @@ instance hasGroupoid_orientationPreservingGroupoid_of_complex [IsManifold 𝓘(�
   hasGroupoid_of_le (G₁ := contDiffGroupoid 1 𝓘(ℂ, E)) inferInstance
     (contDiffGroupoid_complex_le_orientationPreservingGroupoid 1)
 
-/-- For `n ≠ 0`, the maximal holomorphic `C^n` atlas of a complex manifold is an oriented atlas of
-the underlying real `C^n` manifold. -/
+/-- For $`n \ne 0`, the maximal holomorphic $`C^n` atlas of a complex manifold is an oriented atlas
+of the underlying real $`C^n` manifold. -/
 theorem isOrientedAtlas_maximalAtlas_complex (n : ℕ∞ω) [NeZero n] [IsManifold 𝓘(ℂ, E) n M] :
     IsOrientedAtlas 𝓘(ℝ, E) n (IsManifold.maximalAtlas 𝓘(ℂ, E) n M) where
   subset_maximalAtlas := IsManifold.maximalAtlas_subset_restrictScalars ℝ
@@ -240,9 +261,10 @@ theorem isOrientedAtlas_maximalAtlas_complex (n : ℕ∞ω) [NeZero n] [IsManifo
 
 namespace ComplexManifold
 
-/-- A complex `C^n` manifold is, with the same charts, a real `C^n` manifold modelled on
-`𝓘(ℝ, E)`. Tangent orientations of a complex manifold are stated for this real structure. It is
-a scoped instance, available after `open scoped TauCeti.ComplexManifold`. -/
+/-- A complex $`C^n` manifold is, with the same charts, a real $`C^n` manifold modelled on
+$`\mathcal{I}(\mathbb{R}, E)`. Tangent orientations of a complex manifold are stated for this real
+structure. It is a scoped instance, available after
+{syntax command}`open scoped TauCeti.ComplexManifold`. -/
 scoped instance isManifold_real {n : ℕ∞ω} {X : Type*} [TopologicalSpace X] [ChartedSpace E X]
     [h : IsManifold 𝓘(ℂ, E) n X] : IsManifold 𝓘(ℝ, E) n X :=
   h.restrictScalars ℝ
@@ -254,22 +276,22 @@ open scoped ComplexManifold
 variable [IsManifold 𝓘(ℂ, E) 1 M]
 
 omit [FiniteDimensional ℂ E] in
-/-- The real dimension `finrank ℝ E = 2 * finrank ℂ E` indexes the canonical orientations. -/
+/-- The real dimension {lean}`finrank ℝ E = 2 * finrank ℂ E` indexes the canonical orientations. -/
 theorem card_fin_two_mul_finrank_complex :
     Fintype.card (Fin (2 * finrank ℂ E)) = finrank ℝ E := by
   rw [Fintype.card_fin, finrank_real_of_complex]
 
 variable (E M) in
-/-- The canonical orientation of a complex manifold `M` modelled on `𝓘(ℂ, E)`, as a manifold
-orientation of its underlying real manifold. Every holomorphic chart carries it to the canonical
-real orientation `TauCeti.complexOrientation E` of the model
-(`TauCeti.map_orientationAt_complexManifoldOrientation`). -/
+/-- The canonical orientation of a complex manifold {lean}`M` modelled on
+$`\mathcal{I}(\mathbb{C}, E)`, as a manifold orientation of its underlying real manifold. Every
+holomorphic chart carries it to the canonical real orientation {lean}`TauCeti.complexOrientation E`
+of the model ({forward}`TauCeti.map_orientationAt_complexManifoldOrientation`). -/
 def complexManifoldOrientation : Manifold.Orientation 𝓘(ℝ, E) M (Fin (2 * finrank ℂ E)) :=
   (isOrientedAtlas_maximalAtlas_complex (M := M) 1).orientation (complexOrientation E)
     card_fin_two_mul_finrank_complex
 
-/-- The derivative of a holomorphic chart at `x` is an equivalence carrying the canonical
-orientation of the tangent space at `x` to the canonical real orientation of the model. -/
+/-- The derivative of a holomorphic chart at {lean}`x` is an equivalence carrying the canonical
+orientation of the tangent space at {lean}`x` to the canonical real orientation of the model. -/
 private theorem exists_map_orientationAt_complexManifoldOrientation
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) 1 M) {x : M}
     (hx : x ∈ e.source) : ∃ L : TangentSpace 𝓘(ℝ, E) x ≃L[ℝ] E,
@@ -280,8 +302,8 @@ private theorem exists_map_orientationAt_complexManifoldOrientation
   exact (isOrientedAtlas_maximalAtlas_complex (M := M) 1).orientation_spec
     (complexOrientation E) card_fin_two_mul_finrank_complex he hx
 
-/-- The derivative of every chart of the maximal holomorphic atlas, represented by a real
-continuous linear equivalence `L`, carries the canonical orientation of the tangent space to the
+/-- The derivative of every chart of the maximal holomorphic atlas, represented by a real continuous
+linear equivalence {lean}`L`, carries the canonical orientation of the tangent space to the
 canonical real orientation of the model. -/
 theorem map_orientationAt_complexManifoldOrientation (n : ℕ∞ω) [NeZero n]
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) n M) {x : M}
@@ -295,8 +317,8 @@ theorem map_orientationAt_complexManifoldOrientation (n : ℕ∞ω) [NeZero n]
   rwa [ContinuousLinearEquiv.coe_injective (hL'.trans hL.symm)] at hmap
 
 /-- The tangent orientation of the canonical orientation of a complex manifold, read through any
-holomorphic chart `e` at `x`: it is the canonical orientation of the model, pulled back by the
-derivative `L` of `e` at `x`. -/
+holomorphic chart {lean}`e` at {lean}`x`: it is the canonical orientation of the model, pulled back
+by the derivative {lean}`L` of {lean}`e` at {lean}`x`. -/
 theorem orientationAt_complexManifoldOrientation (n : ℕ∞ω) [NeZero n]
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) n M) {x : M}
     (hx : x ∈ e.source) (L : TangentSpace 𝓘(ℝ, E) x ≃L[ℝ] E)
@@ -307,7 +329,7 @@ theorem orientationAt_complexManifoldOrientation (n : ℕ∞ω) [NeZero n]
     ContinuousLinearEquiv.toLinearEquiv_symm, ← Orientation.map_symm, Equiv.symm_apply_apply]
 
 /-- A manifold orientation of a complex manifold is its canonical orientation exactly when, at
-every point `x`, the derivative of the preferred chart at `x` carries it to the canonical real
+every point $`x`, the derivative of the preferred chart at $`x` carries it to the canonical real
 orientation of the model. -/
 theorem eq_complexManifoldOrientation_iff
     (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (2 * finrank ℂ E))) :
@@ -329,17 +351,17 @@ theorem eq_complexManifoldOrientation_iff
 instance orientable_of_complex : Orientable 𝓘(ℝ, E) M :=
   Orientable.of_hasGroupoid
 
-/-- At every point `x`, the canonical orientation of the tangent space, read in the preferred
-chart at `x`, is the canonical real orientation of the model. -/
+/-- At every point {lean}`x`, the canonical orientation of the tangent space, read in the preferred
+chart at {lean}`x`, is the canonical real orientation of the model. -/
 @[simp]
 theorem orientationAt_complexManifoldOrientation_eq_complexOrientation (x : M) :
     (complexManifoldOrientation E M).orientationAt x = complexOrientation E :=
   (isOrientedAtlas_maximalAtlas_complex 1).orientationAt_orientation _ _
     (IsManifold.chart_mem_maximalAtlas x)
 
-/-- On a Riemann surface, the canonical orientation, reindexed from `Fin (2 * finrank ℂ ℂ)` to
-`Fin 2`, is at every point `x` the standard orientation `Complex.orientation` of the tangent
-space `ℂ` at `x`, that of the real basis `(1, i)`. -/
+/-- On a Riemann surface, the canonical orientation, reindexed from {lean}`Fin (2 * finrank ℂ ℂ)` to
+{lean}`Fin 2`, is at every point {lean}`x` the standard orientation {name}`Complex.orientation` of
+the tangent space $`\mathbb{C}` at {lean}`x`, that of the real basis $`(1, i)`. -/
 theorem orientationAt_reindex_complexManifoldOrientation_complex {N : Type*} [TopologicalSpace N]
     [ChartedSpace ℂ N] [IsManifold 𝓘(ℂ, ℂ) 1 N] (h : 2 * finrank ℂ ℂ = 2) (x : N) :
     ((complexManifoldOrientation ℂ N).reindex (finCongr h)).orientationAt x =
@@ -352,10 +374,10 @@ theorem orientationAt_reindex_complexManifoldOrientation_complex {N : Type*} [To
 
 variable (E M) in
 /-- The canonical orientation of a complex manifold as an orientation lift indexed by the real
-dimension `Fin (finrank ℝ E)`. Its model orientation is the canonical real orientation of `E`,
-reindexed along `2 * finrank ℂ E = finrank ℝ E`, and all its chart signs are `1`, since
-holomorphic coordinate changes preserve orientation. It represents the canonical orientation
-(`TauCeti.orientationAt_complexOrientationLift`). -/
+dimension {lean}`Fin (finrank ℝ E)`. Its model orientation is the canonical real orientation of
+{lean}`E`, reindexed along {lean}`2 * finrank ℂ E = finrank ℝ E`, and all its chart signs are $`1`,
+since holomorphic coordinate changes preserve orientation. It represents the canonical orientation
+({forward}`TauCeti.orientationAt_complexOrientationLift`). -/
 def complexOrientationLift : Manifold.OrientationLift 𝓘(ℝ, E) M (Fin (finrank ℝ E)) :=
   Manifold.OrientationLift.ofHasGroupoid
     (Orientation.reindex ℝ E (finCongr (finrank_real_of_complex E).symm) (complexOrientation E))
@@ -368,16 +390,16 @@ theorem complexOrientationLift_modelOrientation :
         (complexOrientation E) := by
   simp [complexOrientationLift]
 
-/-- Every chart sign of the canonical orientation lift of a complex manifold is `1`. -/
+/-- Every chart sign of the canonical orientation lift of a complex manifold is $`1`. -/
 @[simp]
 theorem complexOrientationLift_sign (α : M) (x : (chartAt E α).source) :
     (complexOrientationLift E M).sign α x = 1 := by
   simp [complexOrientationLift]
 
 /-- The canonical orientation lift represents the canonical orientation of a complex manifold: at
-every point, its tangent orientation, read in the preferred chart, is the canonical real
-orientation of the model reindexed by the real dimension, which is also the canonical tangent
-orientation there (`TauCeti.orientationAt_complexManifoldOrientation_eq_complexOrientation`). -/
+every point, its tangent orientation, read in the preferred chart, is the canonical real orientation
+of the model reindexed by the real dimension, which is also the canonical tangent orientation there
+({name}`TauCeti.orientationAt_complexManifoldOrientation_eq_complexOrientation`). -/
 @[simp]
 theorem orientationAt_complexOrientationLift (x : M) :
     (complexOrientationLift E M).orientationAt x =
@@ -388,7 +410,7 @@ theorem orientationAt_complexOrientationLift (x : M) :
 /-- An orientation lift of a complex manifold, indexed by the real dimension, is the canonical
 lift exactly when its model orientation is the reindexed canonical real orientation of the model
 and its tangent orientations are the reindexed canonical ones. In particular, every lift with
-these two properties has all chart signs `1`. -/
+these two properties has all chart signs $`1`. -/
 theorem eq_complexOrientationLift_iff
     (l : Manifold.OrientationLift 𝓘(ℝ, E) M (Fin (finrank ℝ E))) :
     l = complexOrientationLift E M ↔
@@ -415,9 +437,9 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(�
 
 /-! ### Naturality under local biholomorphisms -/
 
-/-- Local biholomorphisms preserve canonical orientations: if `f : M → N` is a `C^n` local
-biholomorphism at `x`, for `n ≠ 0`, its derivative at `x` carries the canonical orientation of `M`
-at `x` to that of `N` at `f x`. -/
+/-- Local biholomorphisms preserve canonical orientations: if $`f : M \to N` is a $`C^n` local
+biholomorphism at {lean}`x`, for $`n \ne 0`, its derivative at {lean}`x` carries the canonical
+orientation of {lean}`M` at {lean}`x` to that of {lean}`N` at {lean}`f x`. -/
 theorem _root_.IsLocalDiffeomorphAt.isOrientationPreservingAt_complexManifoldOrientation
     (n : ℕ∞ω) [NeZero n] {f : M → N} {x : M}
     (hf : IsLocalDiffeomorphAt 𝓘(ℂ, E) 𝓘(ℂ, E) n f x) :
@@ -450,9 +472,9 @@ theorem _root_.IsLocalDiffeomorphAt.isOrientationPreservingAt_complexManifoldOri
   rw [ContinuousLinearEquiv.trans_toLinearEquiv, Orientation.map_trans] at hM
   exact (Orientation.map _ L.toLinearEquiv).injective (hM.trans hmap.symm)
 
-/-- Biholomorphisms preserve canonical orientations: at every point `x`, the derivative of a
-`C^n` biholomorphism `Φ : M → N`, for `n ≠ 0`, carries the canonical orientation of `M` at `x` to
-that of `N` at `Φ x`. -/
+/-- Biholomorphisms preserve canonical orientations: at every point {lean}`x`, the derivative of a
+$`C^n` biholomorphism $`\Phi : M \to N`, for $`n \ne 0`, carries the canonical orientation of
+{lean}`M` at {lean}`x` to that of {lean}`N` at {lean}`Φ x`. -/
 theorem _root_.Diffeomorph.isOrientationPreservingAt_complexManifoldOrientation (n : ℕ∞ω)
     [NeZero n]
     (Φ : M ≃ₘ^n⟮𝓘(ℂ, E), 𝓘(ℂ, E)⟯ N) (x : M) :
@@ -460,9 +482,10 @@ theorem _root_.Diffeomorph.isOrientationPreservingAt_complexManifoldOrientation 
       (complexManifoldOrientation E N) Φ x :=
   (Φ.isLocalDiffeomorph x).isOrientationPreservingAt_complexManifoldOrientation n
 
-/-- The canonical orientation of a complex manifold is the pullback of the canonical orientation
-of `N` along any `C^n` local biholomorphism `f : M → N`, for `n ≠ 0`. The arguments `hf'`, `hdf`
-and `hι` are the data that `Manifold.Orientation.pullback` requires; they all follow from `hf`. -/
+/-- The canonical orientation of a complex manifold is the pullback of the canonical orientation of
+{lean}`N` along any $`C^n` local biholomorphism $`f : M \to N`, for $`n \ne 0`. The arguments
+{lean}`hf'`, {lean}`hdf` and {lean}`hι` are the data that {name}`Manifold.Orientation.pullback`
+requires; they all follow from {lean}`hf`. -/
 theorem _root_.IsLocalDiffeomorph.complexManifoldOrientation_eq_pullback (n : ℕ∞ω) [NeZero n]
     {f : M → N}
     (hf : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) n f) (hf' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) 1 f)
@@ -474,17 +497,18 @@ theorem _root_.IsLocalDiffeomorph.complexManifoldOrientation_eq_pullback (n : �
 
 /-! ### Open submanifolds -/
 
-/-- The inclusion of an open subset `U` of a complex manifold, with the charts `U` inherits from
-`M`, preserves canonical orientations at every point. -/
+/-- The inclusion of an open subset {lean}`U` of a complex manifold, with the charts {lean}`U`
+inherits from {lean}`M`, preserves canonical orientations at every point. -/
 theorem isOrientationPreservingAt_subtype_val_complexManifoldOrientation
     {U : TopologicalSpace.Opens M} (x : U) :
     Manifold.Orientation.IsOrientationPreservingAt (complexManifoldOrientation E U)
       (complexManifoldOrientation E M) Subtype.val x :=
   (isLocalDiffeomorph_subtype_val (n := 1) x).isOrientationPreservingAt_complexManifoldOrientation 1
 
-/-- The canonical orientation of an open subset `U` of a complex manifold, for the charts it
-inherits from `M`, is the pullback of the canonical orientation of `M` along the inclusion. The
-arguments `hf'`, `hdf` and `hι` are the data that `Manifold.Orientation.pullback` requires. -/
+/-- The canonical orientation of an open subset {lean}`U` of a complex manifold, for the charts it
+inherits from {lean}`M`, is the pullback of the canonical orientation of {lean}`M` along the
+inclusion. The arguments {lean}`hf'`, {lean}`hdf` and {lean}`hι` are the data that
+{name}`Manifold.Orientation.pullback` requires. -/
 theorem complexManifoldOrientation_opens_eq_pullback {U : TopologicalSpace.Opens M}
     (hf' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) 1 (Subtype.val : U → M))
     (hdf : ∀ x : U, (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Subtype.val x).IsInvertible)
@@ -499,10 +523,10 @@ section Prod
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [FiniteDimensional ℂ E']
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace E' M'] [IsManifold 𝓘(ℂ, E') 1 M']
 
-/-- The derivative at `x` of a product `Prod.map e e'` of charts of the maximal holomorphic atlases,
-represented by a real continuous linear equivalence `L`, carries the ordered product of the
-canonical orientations of `M` and `M'` to the canonical real orientation of the product model
-`E × E'`. -/
+/-- The derivative at {lean}`x` of a product {lean}`Prod.map e e'` of charts of the maximal
+holomorphic atlases, represented by a real continuous linear equivalence {lean}`L`, carries the
+ordered product of the canonical orientations of {lean}`M` and {lean}`M'` to the canonical real
+orientation of the product model $`E \times E'`. -/
 theorem map_orientationAt_prod_complexManifoldOrientation (n : ℕ∞ω) [NeZero n]
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) n M)
     {e' : OpenPartialHomeomorph M' E'} (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ, E') n M')
@@ -539,9 +563,9 @@ theorem map_orientationAt_prod_complexManifoldOrientation (n : ℕ∞ω) [NeZero
   exact key
 
 /-- A manifold orientation of a product of complex manifolds is the ordered product of their
-canonical orientations exactly when, at every point `x`, the derivative of the preferred product
-chart `Prod.map (chartAt E x.1) (chartAt E' x.2)` carries it to the canonical real orientation of
-the product model `E × E'`. -/
+canonical orientations exactly when, at every point $`x`, the derivative of the preferred product
+chart {lean}`fun x : M × M' => Prod.map (chartAt E x.1) (chartAt E' x.2)` carries it to the
+canonical real orientation of the product model $`E \times E'`. -/
 theorem eq_prod_complexManifoldOrientation_iff
     (o : Manifold.Orientation (𝓘(ℝ, E).prod 𝓘(ℝ, E')) (M × M')
       (Fin (2 * finrank ℂ E + 2 * finrank ℂ E'))) :
@@ -576,7 +600,7 @@ theorem eq_prod_complexManifoldOrientation_iff
     obtain ⟨L, hL, hmap⟩ := h x
     exact (Orientation.map _ L.toLinearEquiv).injective (hmap.trans (hmem x L hL).symm)
 
-/-- Exchanging the factors of a product of complex manifolds, `Prod.swap : M × M' → M' × M`,
+/-- Exchanging the factors of a product of complex manifolds, {lean}`Prod.swap : M × M' → M' × M`,
 preserves the products of the canonical orientations at every point. No sign occurs because both
 real dimensions are even. -/
 theorem isOrientationPreservingAt_swap_prod_complexManifoldOrientation (x : M × M') :
@@ -644,8 +668,8 @@ private theorem orientationPreservingOn_restrictScalars_of_mem_contDiffGroupoid
     LinearMap.det_restrictScalars_eq_normSq]
   exact Complex.normSq_pos.mpr hdet_ne
 
-/-- Holomorphic coordinate changes in a boundaryless complex model `I` preserve orientation in the
-underlying real model `I.restrictScalars ℝ`. -/
+/-- Holomorphic coordinate changes in a boundaryless complex model {lean}`I` preserve orientation in
+the underlying real model {lean}`I.restrictScalars ℝ`. -/
 theorem contDiffGroupoid_complex_le_orientationPreservingGroupoid_restrictScalars
     (I : ModelWithCorners ℂ E H) [I.Boundaryless] (n : ℕ∞ω) [NeZero n] :
     contDiffGroupoid n I ≤ orientationPreservingGroupoid (I.restrictScalars ℝ) := fun _ hφ ↦
@@ -657,16 +681,16 @@ theorem contDiffGroupoid_complex_le_orientationPreservingGroupoid_restrictScalar
 variable (I : ModelWithCorners ℂ E H) [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The atlas of a manifold modelled on a boundaryless complex model `I` has orientation-preserving
-coordinate changes over `I.restrictScalars ℝ`. -/
+/-- The atlas of a manifold modelled on a boundaryless complex model {lean}`I` has
+orientation-preserving coordinate changes over {lean}`I.restrictScalars ℝ`. -/
 instance hasGroupoid_orientationPreservingGroupoid_restrictScalars
     {I : ModelWithCorners ℂ E H} [I.Boundaryless] [IsManifold I 1 M] :
     HasGroupoid M (orientationPreservingGroupoid (I.restrictScalars ℝ)) :=
   hasGroupoid_of_le (G₁ := contDiffGroupoid 1 I) inferInstance
     (I.contDiffGroupoid_complex_le_orientationPreservingGroupoid_restrictScalars 1)
 
-/-- For `n ≠ 0`, the maximal holomorphic `C^n` atlas of a manifold modelled on a boundaryless
-complex model `I` is an oriented atlas over `I.restrictScalars ℝ`. -/
+/-- For $`n \ne 0`, the maximal holomorphic $`C^n` atlas of a manifold modelled on a boundaryless
+complex model {lean}`I` is an oriented atlas over {lean}`I.restrictScalars ℝ`. -/
 theorem isOrientedAtlas_maximalAtlas_complex
     (n : ℕ∞ω) [NeZero n] [IsManifold I n M] :
     IsOrientedAtlas (I.restrictScalars ℝ) n (IsManifold.maximalAtlas I n M) where
@@ -679,15 +703,16 @@ theorem isOrientedAtlas_maximalAtlas_complex
 variable [IsManifold I 1 M]
 
 variable (M) in
-/-- The canonical orientation of a complex manifold `M` modelled on a boundaryless complex model
-`I : ModelWithCorners ℂ E H`, as a manifold orientation over `I.restrictScalars ℝ`. -/
+/-- The canonical orientation of a complex manifold {lean}`M` modelled on a boundaryless complex
+model {lean}`I : ModelWithCorners ℂ E H`, as a manifold orientation over
+{lean}`I.restrictScalars ℝ`. -/
 def complexManifoldOrientation :
     Manifold.Orientation (I.restrictScalars ℝ) M (Fin (2 * finrank ℂ E)) :=
   (I.isOrientedAtlas_maximalAtlas_complex (M := M) 1).orientation (complexOrientation E)
     card_fin_two_mul_finrank_complex
 
-/-- Every chart of the maximal holomorphic atlas of `I` carries `I.complexManifoldOrientation M`
-to the canonical real orientation of `E`. -/
+/-- Every chart of the maximal holomorphic atlas of {lean}`I` carries
+{lean}`I.complexManifoldOrientation M` to the canonical real orientation of {lean}`E`. -/
 theorem map_orientationAt_complexManifoldOrientation (n : ℕ∞ω) [NeZero n]
     {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I n M) {x : M}
     (hx : x ∈ e.source) (L : TangentSpace (I.restrictScalars ℝ) x ≃L[ℝ] E)
@@ -702,8 +727,8 @@ theorem map_orientationAt_complexManifoldOrientation (n : ℕ∞ω) [NeZero n]
       (complexOrientation E) card_fin_two_mul_finrank_complex he1 hx
   rwa [ContinuousLinearEquiv.coe_injective (hL'.trans hL.symm)] at hmap
 
-/-- `I.complexManifoldOrientation M` is characterized by the fact that, at every point `x`, the
-derivative of the preferred chart at `x` carries it to `complexOrientation E`. -/
+/-- {lean}`I.complexManifoldOrientation M` is characterized by the fact that, at every point $`x`,
+the derivative of the preferred chart at $`x` carries it to {lean}`complexOrientation E`. -/
 theorem eq_complexManifoldOrientation_iff
     (o : Manifold.Orientation (I.restrictScalars ℝ) M (Fin (2 * finrank ℂ E))) :
     o = I.complexManifoldOrientation M ↔ ∀ x : M,
@@ -723,16 +748,17 @@ theorem eq_complexManifoldOrientation_iff
       (I.map_orientationAt_complexManifoldOrientation 1 (IsManifold.chart_mem_maximalAtlas x)
         (mem_chart_source H x) L hL).symm)
 
-/-- At every point `x`, the tangent orientation of `I.complexManifoldOrientation M`, read in the
-preferred chart at `x`, is `complexOrientation E`. -/
+/-- At every point {lean}`x`, the tangent orientation of {lean}`I.complexManifoldOrientation M`,
+read in the preferred chart at {lean}`x`, is {lean}`complexOrientation E`. -/
 @[simp]
 theorem orientationAt_complexManifoldOrientation_eq_complexOrientation (x : M) :
     (I.complexManifoldOrientation M).orientationAt x = complexOrientation E :=
   (I.isOrientedAtlas_maximalAtlas_complex 1).orientationAt_orientation _ _
     (IsManifold.chart_mem_maximalAtlas x)
 
-/-- `I.complexManifoldOrientation M` is represented by `OrientationLift.ofHasGroupoid` with model
-orientation `complexOrientation E`. -/
+/-- {lean}`I.complexManifoldOrientation M` is represented by
+{name (full := TauCeti.Manifold.OrientationLift.ofHasGroupoid)}`OrientationLift.ofHasGroupoid` with
+model orientation {lean}`complexOrientation E`. -/
 theorem complexManifoldOrientation_eq_mk_ofHasGroupoid :
     I.complexManifoldOrientation M =
       Manifold.Orientation.mk
@@ -745,8 +771,8 @@ theorem complexManifoldOrientation_eq_mk_ofHasGroupoid :
   rfl
 
 variable (M) in
-/-- The canonical orientation lift of a complex manifold `M` modelled on a boundaryless complex
-model `I`, indexed by `Fin (finrank ℝ E)`, with all chart signs `1`. -/
+/-- The canonical orientation lift of a complex manifold {lean}`M` modelled on a boundaryless
+complex model {lean}`I`, indexed by {lean}`Fin (finrank ℝ E)`, with all chart signs $`1`. -/
 def complexOrientationLift :
     Manifold.OrientationLift (I.restrictScalars ℝ) M (Fin (finrank ℝ E)) :=
   Manifold.OrientationLift.ofHasGroupoid
@@ -783,10 +809,11 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDim
   [TopologicalSpace H] (I : ModelWithCorners ℂ E H) [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- Recharting a boundaryless complex model `I` along a complex continuous linear equivalence
-`e : E ≃L[ℂ] F` transports `I.complexManifoldOrientation M` along `e.restrictScalars' ℝ` to the
-canonical orientation of `(M, I.transContinuousLinearEquiv e)`, up to the index cast induced by
-`finrank ℂ E = finrank ℂ F`. -/
+/-- Recharting a boundaryless complex model {lean}`I` along a complex continuous linear equivalence
+{lean}`e : E ≃L[ℂ] F` transports {lean}`I.complexManifoldOrientation M` along
+{lean}`e.restrictScalars' ℝ` to the canonical orientation of
+{lean}`(M, I.transContinuousLinearEquiv e)`, up to the index cast induced by
+{lean}`finrank ℂ E = finrank ℂ F`. -/
 theorem orientationAt_transContinuousLinearEquiv_complexManifoldOrientation
     (e : E ≃L[ℂ] F) (x : M) :
     ((I.complexManifoldOrientation M).transContinuousLinearEquiv
@@ -801,10 +828,11 @@ theorem orientationAt_transContinuousLinearEquiv_complexManifoldOrientation
     ContinuousLinearEquiv.restrictScalars'_toLinearEquiv, e.toLinearEquiv.map_complexOrientation,
     (I.transContinuousLinearEquiv e).orientationAt_complexManifoldOrientation_eq_complexOrientation]
 
-/-- For a complex continuous linear equivalence `e : E ≃L[ℂ] F`, the real derivative of
-`ContinuousLinearEquiv.toTransContinuousLinearEquiv` carries `I.complexManifoldOrientation M` at `x`
-to `(I.transContinuousLinearEquiv e).complexManifoldOrientation M`, up to the index cast from
-`finrank ℂ E = finrank ℂ F`. -/
+/-- For a complex continuous linear equivalence {lean}`e : E ≃L[ℂ] F`, the real derivative of
+{name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv` carries
+{lean}`I.complexManifoldOrientation M` at {lean}`x` to
+{lean}`(I.transContinuousLinearEquiv e).complexManifoldOrientation M`, up to the index cast from
+{lean}`finrank ℂ E = finrank ℂ F`. -/
 theorem map_orientationAt_toTransContinuousLinearEquiv_complexManifoldOrientation
     {m : ℕ∞ω} (e : E ≃L[ℂ] F) (x : M)
     (D : TangentSpace (I.restrictScalars ℝ) x ≃L[ℝ]
@@ -825,9 +853,9 @@ theorem map_orientationAt_toTransContinuousLinearEquiv_complexManifoldOrientatio
     (e.restrictScalars' ℝ) x D hD).trans
     (I.orientationAt_transContinuousLinearEquiv_complexManifoldOrientation e x)
 
-/-- Recharting `I` along a complex continuous linear automorphism `e : E ≃L[ℂ] E` transports
-`I.complexManifoldOrientation M` along `e.restrictScalars' ℝ` directly to
-`(I.transContinuousLinearEquiv e).complexManifoldOrientation M`. -/
+/-- Recharting {lean}`I` along a complex continuous linear automorphism {lean}`e : E ≃L[ℂ] E`
+transports {lean}`I.complexManifoldOrientation M` along {lean}`e.restrictScalars' ℝ` directly to
+{lean}`(I.transContinuousLinearEquiv e).complexManifoldOrientation M`. -/
 @[simp]
 theorem complexManifoldOrientation_transContinuousLinearEquiv_self
     (e : E ≃L[ℂ] E) :
@@ -842,9 +870,9 @@ theorem complexManifoldOrientation_transContinuousLinearEquiv_self
   -- Both tangent spaces at `x` are the model space `E`, with their own scalar structures.
   rfl
 
-/-- Recharting `I` along a complex continuous linear automorphism `e : E ≃L[ℂ] E` transports
-`I.complexOrientationLift M` along `e.restrictScalars' ℝ` directly to
-`(I.transContinuousLinearEquiv e).complexOrientationLift M`. -/
+/-- Recharting {lean}`I` along a complex continuous linear automorphism {lean}`e : E ≃L[ℂ] E`
+transports {lean}`I.complexOrientationLift M` along {lean}`e.restrictScalars' ℝ` directly to
+{lean}`(I.transContinuousLinearEquiv e).complexOrientationLift M`. -/
 @[simp]
 theorem complexOrientationLift_transContinuousLinearEquiv_self
     (e : E ≃L[ℂ] E) :
@@ -859,8 +887,9 @@ theorem complexOrientationLift_transContinuousLinearEquiv_self
     rw [Orientation.map_reindex, e.toLinearEquiv.map_complexOrientation_self]
   · simp
 
-/-- For a complex continuous linear automorphism `e : E ≃L[ℂ] E`, the identity map from `(M, I)` to
-`(M, I.transContinuousLinearEquiv e)` preserves canonical orientations at every point. -/
+/-- For a complex continuous linear automorphism {lean}`e : E ≃L[ℂ] E`, the identity map from
+$`(M, I)` to {lean}`(M, I.transContinuousLinearEquiv e)` preserves canonical orientations at every
+point. -/
 @[simp]
 theorem isOrientationPreservingAt_id_complexManifoldOrientation_transContinuousLinearEquiv_self
     (e : E ≃L[ℂ] E) (x : M) :
@@ -871,8 +900,9 @@ theorem isOrientationPreservingAt_id_complexManifoldOrientation_transContinuousL
     I.complexManifoldOrientation_transContinuousLinearEquiv_self e]
   exact Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv _ _ x
 
-/-- For a complex continuous linear automorphism `e : E ≃L[ℂ] E`, the orientation sign of `id`
-between canonical orientations on `(M, I)` and `(M, I.transContinuousLinearEquiv e)` is `1`. -/
+/-- For a complex continuous linear automorphism {lean}`e : E ≃L[ℂ] E`, the orientation sign of
+{name}`id` between canonical orientations on $`(M, I)` and
+{lean}`(M, I.transContinuousLinearEquiv e)` is $`1`. -/
 @[simp]
 theorem orientationSign_id_complexManifoldOrientation_transContinuousLinearEquiv_self
     (e : E ≃L[ℂ] E) (x : M) :
@@ -892,11 +922,12 @@ variable {E G H M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDim
   [TopologicalSpace H] (I : ModelWithCorners ℂ E H) [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- Transporting `I.complexManifoldOrientation M` along a real continuous linear equivalence
-`e : E ≃L[ℝ] G` gives the manifold orientation of `(M, (I.restrictScalars ℝ).trans e)` determined
-by the maximal holomorphic atlas and `Orientation.map _ e.toLinearEquiv (complexOrientation E)`.
-By `Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv`, the comparison
-diffeomorphism always preserves this transported orientation with sign `1`. -/
+/-- Transporting {lean}`I.complexManifoldOrientation M` along a real continuous linear equivalence
+{lean}`e : E ≃L[ℝ] G` gives the manifold orientation of $`M` modelled on
+{lean}`(I.restrictScalars ℝ).transContinuousLinearEquiv e` determined by the maximal holomorphic
+atlas and {lean}`Orientation.map _ e.toLinearEquiv (complexOrientation E)`. By
+{name}`Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv`, the comparison
+diffeomorphism always preserves this transported orientation with sign $`1`. -/
 theorem transContinuousLinearEquiv_complexManifoldOrientation_eq (e : E ≃L[ℝ] G) :
     (I.complexManifoldOrientation M).transContinuousLinearEquiv e =
       ((isOrientedAtlas_transContinuousLinearEquiv_iff (I.restrictScalars ℝ) 1 e).2
@@ -905,9 +936,9 @@ theorem transContinuousLinearEquiv_complexManifoldOrientation_eq (e : E ≃L[ℝ
         (card_fin_two_mul_finrank_complex.trans e.toLinearEquiv.finrank_eq) :=
   (I.isOrientedAtlas_maximalAtlas_complex 1).orientation_transContinuousLinearEquiv _ _ e
 
-/-- Against the separately fixed canonical orientation `complexOrientation E` on `E`, transporting
-`I.complexManifoldOrientation M` along `e : E ≃L[ℝ] E` gives the fixed-model orientation when
-`0 < LinearMap.det e`. -/
+/-- Against the separately fixed canonical orientation {lean}`complexOrientation E` on {lean}`E`,
+transporting {lean}`I.complexManifoldOrientation M` along {lean}`e : E ≃L[ℝ] E` gives the
+fixed-model orientation when {lean}`0 < LinearMap.det (e : E →ₗ[ℝ] E)`. -/
 theorem transContinuousLinearEquiv_complexManifoldOrientation_eq_of_det_pos
     {e : E ≃L[ℝ] E} (he : 0 < LinearMap.det (e : E →ₗ[ℝ] E)) :
     (I.complexManifoldOrientation M).transContinuousLinearEquiv e =
@@ -922,9 +953,9 @@ theorem transContinuousLinearEquiv_complexManifoldOrientation_eq_of_det_pos
   exact (Orientation.map_eq_iff_det_pos (complexOrientation E) e.toLinearEquiv
     card_fin_two_mul_finrank_complex).2 he
 
-/-- Against the separately fixed canonical orientation `complexOrientation E` on `E`, transporting
-`I.complexManifoldOrientation M` along `e : E ≃L[ℝ] E` gives the opposite of the fixed-model
-orientation when `LinearMap.det e < 0`. -/
+/-- Against the separately fixed canonical orientation {lean}`complexOrientation E` on {lean}`E`,
+transporting {lean}`I.complexManifoldOrientation M` along {lean}`e : E ≃L[ℝ] E` gives the opposite
+of the fixed-model orientation when {lean}`LinearMap.det (e : E →ₗ[ℝ] E) < 0`. -/
 theorem transContinuousLinearEquiv_complexManifoldOrientation_eq_neg_of_det_neg
     {e : E ≃L[ℝ] E} (he : LinearMap.det (e : E →ₗ[ℝ] E) < 0) :
     (I.complexManifoldOrientation M).transContinuousLinearEquiv e =
@@ -941,8 +972,9 @@ theorem transContinuousLinearEquiv_complexManifoldOrientation_eq_neg_of_det_neg
   congr 1
   ext α x <;> simp
 
-/-- Against the separately fixed canonical orientation `complexOrientation E` on `E`, real
-recharting along `e : E ≃L[ℝ] E` preserves orientation when `0 < LinearMap.det e`. -/
+/-- Against the separately fixed canonical orientation {lean}`complexOrientation E` on {lean}`E`,
+real recharting along {lean}`e : E ≃L[ℝ] E` preserves orientation when
+{lean}`0 < LinearMap.det (e : E →ₗ[ℝ] E)`. -/
 theorem isOrientationPreservingAt_toTransContinuousLinearEquiv_of_det_pos
     {m : ℕ∞ω} {e : E ≃L[ℝ] E} (he : 0 < LinearMap.det (e : E →ₗ[ℝ] E))
     (x : M) :
@@ -956,8 +988,9 @@ theorem isOrientationPreservingAt_toTransContinuousLinearEquiv_of_det_pos
   rw [← I.transContinuousLinearEquiv_complexManifoldOrientation_eq_of_det_pos he]
   exact Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv _ e x
 
-/-- Against the separately fixed canonical orientation `complexOrientation E` on `E`, real
-recharting along `e : E ≃L[ℝ] E` reverses orientation when `LinearMap.det e < 0`. -/
+/-- Against the separately fixed canonical orientation {lean}`complexOrientation E` on {lean}`E`,
+real recharting along {lean}`e : E ≃L[ℝ] E` reverses orientation when
+{lean}`LinearMap.det (e : E →ₗ[ℝ] E) < 0`. -/
 theorem isOrientationReversingAt_toTransContinuousLinearEquiv_of_det_neg
     {m : ℕ∞ω} {e : E ≃L[ℝ] E} (he : LinearMap.det (e : E →ₗ[ℝ] E) < 0)
     (x : M) :
@@ -972,10 +1005,11 @@ theorem isOrientationReversingAt_toTransContinuousLinearEquiv_of_det_neg
     ← I.transContinuousLinearEquiv_complexManifoldOrientation_eq_neg_of_det_neg he]
   exact Manifold.Orientation.isOrientationPreservingAt_id_transContinuousLinearEquiv _ e x
 
-/-- Comparing `I.complexManifoldOrientation M` with the orientation on
-`(M, (I.restrictScalars ℝ).transContinuousLinearEquiv e)` induced by the separately fixed canonical
-model orientation `complexOrientation E` has `orientationSign` equal to the sign of the real
-determinant of `e : E ≃L[ℝ] E`. -/
+/-- Comparing {lean}`I.complexManifoldOrientation M` with the orientation on
+{lean}`(M, (I.restrictScalars ℝ).transContinuousLinearEquiv e)` induced by the separately fixed
+canonical model orientation {lean}`complexOrientation E` has
+{name (full := TauCeti.Manifold.Orientation.orientationSign)}`orientationSign` equal to the sign of
+the real determinant of {lean}`e : E ≃L[ℝ] E`. -/
 theorem orientationSign_toTransContinuousLinearEquiv_complexManifoldOrientation
     {m : ℕ∞ω} (e : E ≃L[ℝ] E) (x : M) :
     Manifold.Orientation.orientationSign (I.complexManifoldOrientation M)
@@ -1002,16 +1036,17 @@ section SelfAndSpecializations
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- A complex manifold modelled on a boundaryless complex model `I` is orientable over
-`I.restrictScalars ℝ`. -/
+/-- A complex manifold modelled on a boundaryless complex model {lean}`I` is orientable over
+{lean}`I.restrictScalars ℝ`. -/
 instance orientable_restrictScalars_of_complex {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℂ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] :
     Orientable (I.restrictScalars ℝ) M :=
   Orientable.of_hasGroupoid
 
-/-- On the self-model `𝓘(ℂ, E)`, `ModelWithCorners.complexManifoldOrientation` agrees with
-`TauCeti.complexManifoldOrientation` under `modelWithCornersSelf_restrictScalars`. -/
+/-- On the self-model $`\mathcal{I}(\mathbb{C}, E)`,
+{name}`ModelWithCorners.complexManifoldOrientation` agrees with
+{name}`TauCeti.complexManifoldOrientation` under {name}`modelWithCornersSelf_restrictScalars`. -/
 @[simp]
 theorem modelWithCornersSelf_complexManifoldOrientation
     {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) 1 X] :
@@ -1024,8 +1059,9 @@ theorem modelWithCornersSelf_complexManifoldOrientation
   -- Both tangent spaces at `x` are the model space `E`, with their own scalar structures.
   rfl
 
-/-- On the self-model `𝓘(ℂ, E)`, `ModelWithCorners.complexOrientationLift` agrees with
-`TauCeti.complexOrientationLift` under `modelWithCornersSelf_restrictScalars`. -/
+/-- On the self-model $`\mathcal{I}(\mathbb{C}, E)`, {name}`ModelWithCorners.complexOrientationLift`
+agrees with {name}`TauCeti.complexOrientationLift` under
+{name}`modelWithCornersSelf_restrictScalars`. -/
 @[simp]
 theorem modelWithCornersSelf_complexOrientationLift
     {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) 1 X] :
@@ -1033,9 +1069,11 @@ theorem modelWithCornersSelf_complexOrientationLift
       complexOrientationLift E X := by
   ext α x <;> simp
 
-/-- Comparing `complexManifoldOrientation E X` against the fixed model orientation
-`complexOrientation E` after recharting `𝓘(ℝ, E)` along `e : E ≃L[ℝ] E` has `orientationSign` equal
-to the sign of `LinearMap.det e`. -/
+/-- Comparing {lean}`complexManifoldOrientation E X` against the fixed model orientation
+{lean}`complexOrientation E` after recharting $`\mathcal{I}(\mathbb{R}, E)` along
+{lean}`e : E ≃L[ℝ] E` has
+{name (full := TauCeti.Manifold.Orientation.orientationSign)}`orientationSign` equal to the sign of
+{lean}`LinearMap.det (e : E →ₗ[ℝ] E)`. -/
 theorem orientationSign_toTransContinuousLinearEquiv_complexManifoldOrientation
     {m : ℕ∞ω} {X : Type*} [TopologicalSpace X] [ChartedSpace E X]
     [IsManifold 𝓘(ℂ, E) 1 X] (e : E ≃L[ℝ] E) (x : X) :
@@ -1062,9 +1100,11 @@ end SelfAndSpecializations
 
 section Conj
 
-/-- On a 1-dimensional complex manifold `X` modelled on `𝓘(ℂ, ℂ)`, recharting the underlying real
-model along complex conjugation `Complex.conjCLE : ℂ ≃L[ℝ] ℂ` reverses orientation relative to the
-separately fixed canonical orientation `complexOrientation ℂ` (since `det conjCLE = -1 < 0`). -/
+/-- On a 1-dimensional complex manifold {lean}`X` modelled on
+$`\mathcal{I}(\mathbb{C}, \mathbb{C})`, recharting the underlying real model along complex
+conjugation {lean}`Complex.conjCLE : ℂ ≃L[ℝ] ℂ` reverses orientation relative to the separately
+fixed canonical orientation {lean}`complexOrientation ℂ` (since
+$`\det(\operatorname{conjCLE}) = -1 < 0`). -/
 theorem isOrientationReversingAt_toTransContinuousLinearEquiv_conjCLE
     {m : ℕ∞ω} {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
     [IsManifold 𝓘(ℂ, ℂ) 1 X] (x : X) :
@@ -1105,10 +1145,11 @@ theorem isOrientationReversingAt_toTransContinuousLinearEquiv_conjCLE
     Manifold.Orientation.isOrientationReversingAt_congrModel_right]
   exact h
 
-/-- On a 1-dimensional complex manifold `X` modelled on `𝓘(ℂ, ℂ)`, the orientation sign of `id`
-from `complexManifoldOrientation ℂ X` to the orientation on
-`𝓘(ℝ, ℂ).transContinuousLinearEquiv Complex.conjCLE` with fixed model orientation
-`complexOrientation ℂ` is `-1`. -/
+/-- On a 1-dimensional complex manifold {lean}`X` modelled on
+$`\mathcal{I}(\mathbb{C}, \mathbb{C})`, the orientation sign of {name}`id` from
+{lean}`complexManifoldOrientation ℂ X` to the orientation on
+{lean}`𝓘(ℝ, ℂ).transContinuousLinearEquiv Complex.conjCLE` with fixed model orientation
+{lean}`complexOrientation ℂ` is $`-1`. -/
 @[simp]
 theorem orientationSign_id_conjCLE
     {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
@@ -1126,8 +1167,8 @@ end Conj
 
 section Euclidean
 
-/-- A complex manifold modelled on `𝓘(ℂ, EuclideanSpace ℂ (Fin d))` has orientation-preserving
-coordinate changes over `complexEuclideanRealModel d`. -/
+/-- A complex manifold modelled on {lean}`𝓘(ℂ, EuclideanSpace ℂ (Fin d))` has orientation-preserving
+coordinate changes over {lean}`complexEuclideanRealModel d`. -/
 instance hasGroupoid_orientationPreservingGroupoid_complexEuclideanRealModel {d : ℕ} {X : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℂ (Fin d)) X]
     [IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin d)) 1 X] :
@@ -1135,10 +1176,10 @@ instance hasGroupoid_orientationPreservingGroupoid_complexEuclideanRealModel {d 
   rw [complexEuclideanRealModel_def]
   infer_instance
 
-/-- Recharting `complexManifoldOrientation (EuclideanSpace ℂ (Fin d)) X` along
-`complexEuclideanRealLinearIsometryEquiv d` to `complexEuclideanRealModel d` gives the standard
-basis orientation of `EuclideanSpace ℝ (Fin (2 * d))` in every preferred chart, up to the index cast
-from `finrank ℂ (EuclideanSpace ℂ (Fin d)) = d`. -/
+/-- Recharting {lean}`complexManifoldOrientation (EuclideanSpace ℂ (Fin d)) X` along
+{lean}`complexEuclideanRealLinearIsometryEquiv d` to {lean}`complexEuclideanRealModel d` gives the
+standard basis orientation of {lean}`EuclideanSpace ℝ (Fin (2 * d))` in every preferred chart, up to
+the index cast from {lean}`finrank ℂ (EuclideanSpace ℂ (Fin d)) = d`. -/
 @[simp]
 theorem orientationAt_complexManifoldOrientation_complexEuclideanRealModel {d : ℕ} {X : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℂ (Fin d)) X]

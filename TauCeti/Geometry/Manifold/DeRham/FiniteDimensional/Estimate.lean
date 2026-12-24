@@ -7,53 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.FiniteDimensional
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform estimates for the class coordinates of closed one-forms
 
-Let `M` be a manifold whose first de Rham cohomology `H¹_dR(M)` is finite-dimensional, for
-instance a compact boundaryless one, and fix an auxiliary continuous Riemannian metric on `M`. A
-closed one-form `α` is bounded by `C` when `|α_x(v)| ≤ C ‖v‖` for every tangent vector `v`, in the
-Riemannian norm; the least such `C` is the uniform (`C⁰`) norm of `α`. This file shows that the
-de Rham class of a closed one-form, read through any linear map out of `H¹_dR(M)`, is controlled by
-this norm: for every linear map `L` from `H¹_dR(M)` to a normed space there is one constant `D`
-with
+Let $`M` be a manifold whose first de Rham cohomology $`H^1_{dR}(M)` is finite-dimensional, for
+instance a compact boundaryless one, and fix an auxiliary continuous Riemannian metric on $`M`. A
+closed one-form $`\alpha` is bounded by $`C` when $`|\alpha_x(v)| \le C \|v\|` for every tangent
+vector $`v`, in the Riemannian norm; the least such $`C` is the uniform ($`C^0`) norm of $`\alpha`.
+This file shows that the de Rham class of a closed one-form, read through any linear map out of
+$`H^1_{dR}(M)`, is controlled by this norm: for every linear map $`L` from $`H^1_{dR}(M)` to a
+normed space there is one constant $`D` with
 
-`‖L [α]‖ ≤ D ‖α‖_(C⁰)`
+$`\|L [\alpha]\| \le D \|\alpha\|_{C^0}`
 
-for every closed one-form `α` (`TauCeti.deRhamCohomology.exists_forall_norm_apply_mk_le`). In
-particular the class coordinates `α ↦ (∫_{c₁} α, …, ∫_{c_b} α)` on the period classes
-(`TauCeti.deRhamCohomology.classCoordinates`) form a linear map from closed one-forms to `ℝ^b`
-which is bounded, hence continuous, for the uniform norm
-(`TauCeti.deRhamCohomology.exists_forall_norm_classCoordinates_le`). These are the period
+for every closed one-form $`\alpha`
+({forward}`TauCeti.deRhamCohomology.exists_forall_norm_apply_mk_le`). In particular the class
+coordinates $`\alpha \mapsto (\int_{c_1} \alpha, \ldots, \int_{c_b} \alpha)` on the period classes
+({name}`TauCeti.deRhamCohomology.classCoordinates`) form a linear map from closed one-forms to
+$`\mathbb{R}^b` which is bounded, hence continuous, for the uniform norm
+({forward}`TauCeti.deRhamCohomology.exists_forall_norm_classCoordinates_le`). These are the period
 coordinates in which the flux of a symplectic isotopy is written.
 
 The period classes are integral singular homology classes, on which integration is defined through
-continuous paths, along which a line integral is not controlled by the uniform norm of the form.
-The bound comes instead from
-smooth loops: every linear functional on the finite-dimensional `H¹_dR(M)` is a finite combination
-`[α] ↦ Σ_j c_j ∫_{γ_j} α` of line integrals along smooth loops `γ_j`
-(`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_loop_pathIntegral`), and a line integral along a
-smooth loop is bounded by the uniform norm of the form times the Riemannian length of the loop
-(`TauCeti.norm_pathIntegral_le_mul_toReal_pathELength`). So for a linear functional one can take
-`D = Σ_j |c_j| L(γ_j)`, which depends on the functional and the metric but not on `α`, and a
-linear map into a normed space is a finite combination of the coordinate functionals of a basis of
-`H¹_dR(M)` with vector coefficients.
+continuous paths, along which a line integral is not controlled by the uniform norm of the form. The
+bound comes instead from smooth loops: every linear functional on the finite-dimensional
+$`H^1_{dR}(M)` is a finite combination $`[\alpha] \mapsto \Sigma_j c_j \int_{\gamma_j} \alpha` of
+line integrals along smooth loops $`\gamma_j`
+({name}`TauCeti.deRhamCohomology.exists_apply_mk_eq_sum_loop_pathIntegral`), and a line integral
+along a smooth loop is bounded by the uniform norm of the form times the Riemannian length of the
+loop ({name}`TauCeti.norm_pathIntegral_le_mul_toReal_pathELength`). So for a linear functional one
+can take $`D = \Sigma_j |c_j| L(\gamma_j)`, which depends on the functional and the metric but not
+on $`\alpha`, and a linear map into a normed space is a finite combination of the coordinate
+functionals of a basis of $`H^1_{dR}(M)` with vector coefficients.
 
 ## Main results
 
-* `TauCeti.deRhamCohomology.exists_forall_norm_apply_mk_le`: every linear map out of `H¹_dR(M)`
-  is bounded on closed one-forms by a constant times their uniform norm.
-* `TauCeti.deRhamCohomology.exists_forall_norm_classCoordinates_le`: the class coordinates of a
-  closed one-form are bounded by a constant times its uniform norm.
+* {forward}`TauCeti.deRhamCohomology.exists_forall_norm_apply_mk_le`: every linear map out of
+  $`H^1_{dR}(M)` is bounded on closed one-forms by a constant times their uniform norm.
+* {forward}`TauCeti.deRhamCohomology.exists_forall_norm_classCoordinates_le`: the class coordinates
+  of a closed one-form are bounded by a constant times its uniform norm.
 
 ## References
 
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Mathematics and its
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Mathematics and its
   Applications 400, Kluwer, 1997, Section 3.1 (the flux homomorphism in period coordinates).
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 10.2 (the flux
-  homomorphism with values in `H¹(M; ℝ)`).
+  homomorphism with values in $`H^1(M; \mathbb{R})`).
 -/
 
 public section
@@ -75,7 +79,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsMani
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- A linear functional on `H¹_dR(M)` is bounded on closed one-forms by a constant times their
+/-- A linear functional on $`H^1_{dR}(M)` is bounded on closed one-forms by a constant times their
 uniform norm: a finite combination of line integrals along smooth loops, each bounded by the
 length of its loop. -/
 private theorem exists_forall_abs_apply_mk_le (f : Dual ℝ (deRhamCohomology I M 1)) :
@@ -102,10 +106,10 @@ private theorem exists_forall_abs_apply_mk_le (f : Dual ℝ (deRhamCohomology I 
         rw [Real.norm_eq_abs]
         ring
 
-/-- **The de Rham class of a closed one-form is controlled by its uniform norm.** On a manifold
-with finite-dimensional `H¹_dR(M)` and a continuous Riemannian metric, every linear map `L` from
-`H¹_dR(M)` to a normed space admits a constant `D` such that `‖L [α]‖ ≤ C D` for every closed
-one-form `α` with `|α_x(v)| ≤ C ‖v‖` for all tangent vectors `v`. -/
+/-- *The de Rham class of a closed one-form is controlled by its uniform norm.* On a manifold with
+finite-dimensional $`H^1_{dR}(M)` and a continuous Riemannian metric, every linear map {lean}`L`
+from $`H^1_{dR}(M)` to a normed space admits a constant $`D` such that $`\|L [\alpha]\| \le C D` for
+every closed one-form $`\alpha` with $`|\alpha_x(v)| \le C \|v\|` for all tangent vectors $`v`. -/
 theorem exists_forall_norm_apply_mk_le {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (L : deRhamCohomology I M 1 →ₗ[ℝ] V) :
     ∃ D : ℝ≥0, ∀ (α : closedForms I M 1) (C : ℝ≥0),
@@ -138,10 +142,10 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManif
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- **The class coordinates are bounded for the uniform norm.** On a manifold with
-finite-dimensional `H¹_dR(M)` and a continuous Riemannian metric, there is a constant `D` such that
-the class coordinates `(∫_{c₁} α, …, ∫_{c_b} α)` of every closed one-form `α` with
-`|α_x(v)| ≤ C ‖v‖` for all tangent vectors `v` have sup norm at most `C D`. -/
+/-- *The class coordinates are bounded for the uniform norm.* On a manifold with finite-dimensional
+$`H^1_{dR}(M)` and a continuous Riemannian metric, there is a constant $`D` such that the class
+coordinates $`(\int_{c_1} \alpha, \ldots, \int_{c_b} \alpha)` of every closed one-form $`\alpha`
+with $`|\alpha_x(v)| \le C \|v\|` for all tangent vectors $`v` have sup norm at most $`C D`. -/
 theorem exists_forall_norm_classCoordinates_le :
     ∃ D : ℝ≥0, ∀ (α : closedForms I M 1) (C : ℝ≥0),
       (∀ x (v : TangentSpace I x), |(α.val : RoughForm I M ℝ 1) x ![v]| ≤ C * ‖v‖) →

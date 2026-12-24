@@ -13,54 +13,59 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of the current of a form on a Riemannian manifold
 
-Let `M` be a manifold of dimension `j + l` oriented by `o`, with a continuous Riemannian metric,
-and let `F` be a continuous `j`-form on `M`. The current `[F] ζ = ∫_M F ∧ ζ` of `F`
-(`TauCeti.Manifold.Orientation.formCurrent`) has mass controlled by the `L¹` norm of `F` against
-the Riemannian volume measure:
+Let $`M` be a manifold of dimension $`j + l` oriented by $`o`, with a continuous Riemannian metric,
+and let $`F` be a continuous $`j`-form on $`M`. The current $`[F] \zeta = \int_M F \land \zeta` of
+$`F` ({name}`TauCeti.Manifold.Orientation.formCurrent`) has mass controlled by the $`L^1` norm of
+$`F` against the Riemannian volume measure:
 
-`localMass [F] U ≤ (j + l).choose j ∫_U ‖F‖ d(vol_g)`
+$`\operatorname{localMass}([F], U) \le \binom{j + l}{j} \int_U \|F\| \, d(\operatorname{vol}_g)`
 
-for every set `U` (`TauCeti.Manifold.Orientation.localMass_formCurrent_le`), and in particular
-`mass [F] ≤ (j + l).choose j ∫_M ‖F‖ d(vol_g)`
-(`TauCeti.Manifold.Orientation.mass_formCurrent_le`). The pointwise norm `‖F x‖` is the comass,
-the operator norm of `F x` on the Riemannian tangent space, which is also the norm in which the
-mass of a current tests its forms (`TauCeti.Current.mass`). The current of a continuous form
-therefore has locally finite mass
-(`TauCeti.Manifold.Orientation.hasLocallyFiniteMass_formCurrent`).
+for every set $`U` ({forward}`TauCeti.Manifold.Orientation.localMass_formCurrent_le`), and in
+particular $`\operatorname{mass}([F]) \le \binom{j + l}{j} \int_M \|F\| \, d(\operatorname{vol}_g)`
+({forward}`TauCeti.Manifold.Orientation.mass_formCurrent_le`). The pointwise norm $`\|F x\|` is the
+comass, the operator norm of $`F(x)` on the Riemannian tangent space, which is also the norm in
+which the mass of a current tests its forms ({name}`TauCeti.Current.mass`). The current of a
+continuous form therefore has locally finite mass
+({forward}`TauCeti.Manifold.Orientation.hasLocallyFiniteMass_formCurrent`).
 
-A uniform bound on `∫_M ‖F‖ d(vol_g)` for a family of forms thus bounds the masses of their
-currents uniformly. This is how the mass of the curvature currents `(2π)⁻¹ [i F_A]` of Taubes's
-large-parameter Seiberg–Witten solutions on a closed four-manifold is bounded independently of the
-parameter, from integral bounds on the curvature. The Euclidean counterpart, for forms on an open
-subset of an oriented vector space and any additive Haar measure, is
-`Orientation.exists_localMass_formCurrent_le`.
+A uniform bound on $`\int_M \|F\| d(\operatorname{vol}_g)` for a family of forms thus bounds the
+masses of their currents uniformly. This is how the mass of the curvature currents
+$`(2\pi)^{-1} [i F_A]` of Taubes's large-parameter Seiberg–Witten solutions on a closed
+four-manifold is bounded independently of the parameter, from integral bounds on the curvature. The
+Euclidean counterpart, for forms on an open subset of an oriented vector space and any additive Haar
+measure, is
+{name (scope := "TauCeti.Analysis.Distribution.Mass.FormCurrent")}`TauCeti.Orientation.exists_localMass_formCurrent_le`.
 
-**Proof.** For a test form `ζ` the top form `F ∧ ζ` is continuous, so it is `f vol` for the
-continuous function `f = ⋆(F ∧ ζ)`, where `vol` is the Riemannian volume form of `o`
-(`TauCeti.riemannianVolumeForm`,
-`TauCeti.IsSmoothForm.exists_continuous_eq_smul_riemannianVolumeForm`). Its integral is
-`∫ f d(vol_g)` (`TauCeti.integralTopForm_smul_riemannianVolumeForm`). On an orthonormal basis `b`,
-where `|vol b| = 1`, `|f| = |(F ∧ ζ) b| ≤ ‖F ∧ ζ‖ ≤ (j + l).choose j ‖F‖ ‖ζ‖`
-(`TauCeti.abs_le_norm_smul_riemannianVolumeForm`), and `‖ζ‖ ≤ 1` for the tests of the mass, while
-`f` vanishes off the support of `ζ`.
+*Proof.* For a test form $`\zeta` the top form $`F \land \zeta` is continuous, so it is
+$`f \operatorname{vol}` for the continuous function $`f = \star(F \land \zeta)`, where
+$`\operatorname{vol}` is the Riemannian volume form of $`o` ({name}`TauCeti.riemannianVolumeForm`,
+{name}`TauCeti.IsSmoothForm.exists_continuous_eq_smul_riemannianVolumeForm`). Its integral is
+$`\int f \, d(\operatorname{vol}_g)` ({name}`TauCeti.integralTopForm_smul_riemannianVolumeForm`). On
+an orthonormal basis $`b`, where $`|\operatorname{vol} b| = 1`,
+$`|f| = |(F \land \zeta)(b)| \le \|F \land \zeta\| \le \binom{j + l}{j} \|F\| \|\zeta\|`
+({name}`TauCeti.abs_le_norm_smul_riemannianVolumeForm`), and $`\|\zeta\| \le 1` for the tests of the
+mass, while $`f` vanishes off the support of $`\zeta`.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.localMass_formCurrent_le`:
-  `localMass [F] U ≤ (j + l).choose j ∫_U ‖F‖ d(vol_g)`.
-* `TauCeti.Manifold.Orientation.mass_formCurrent_le`:
-  `mass [F] ≤ (j + l).choose j ∫_M ‖F‖ d(vol_g)`.
-* `TauCeti.Manifold.Orientation.hasLocallyFiniteMass_formCurrent`: the current of a continuous
-  form has locally finite mass.
+* {forward}`TauCeti.Manifold.Orientation.localMass_formCurrent_le`:
+  $`\operatorname{localMass}([F], U) \le \binom{j + l}{j} \int_U \|F\| \, d(\operatorname{vol}_g)`.
+* {forward}`TauCeti.Manifold.Orientation.mass_formCurrent_le`:
+  $`\operatorname{mass}([F]) \le \binom{j + l}{j} \int_M \|F\| \, d(\operatorname{vol}_g)`.
+* {forward}`TauCeti.Manifold.Orientation.hasLocallyFiniteMass_formCurrent`: the current of a
+  continuous form has locally finite mass.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, Springer, 1969, §4.1.7.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* H. Federer, _Geometric Measure Theory_, Springer, 1969, §4.1.7.
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, (5.3).
 -/
 
@@ -87,10 +92,11 @@ section Measurable
 
 variable [MeasurableSpace M] [BorelSpace M]
 
-/-- **The local mass of the current of a form.** On a manifold of dimension `j + l` oriented by
-`o`, with a continuous Riemannian metric, the current `[F] ζ = ∫_M F ∧ ζ` of a continuous `j`-form
-`F` satisfies `localMass [F] U ≤ (j + l).choose j ∫_U ‖F‖ d(vol_g)` for every set `U`, where
-`‖F x‖` is the comass of `F x`. -/
+/-- *The local mass of the current of a form.* On a manifold of dimension $`j + l` oriented by
+{lean}`o`, with a continuous Riemannian metric, the current $`[F] \zeta = \int_M F \land \zeta` of a
+continuous {lean}`j`-form {lean}`F` satisfies
+$`\operatorname{localMass}([F], U) \le \binom{j + l}{j} \int_U \|F\| \, d(\operatorname{vol}_g)` for
+every set {lean}`U`, where $`\|F x\|` is the comass of $`F(x)`. -/
 theorem localMass_formCurrent_le (hF : IsSmoothForm I 0 F) (U : Set M) :
     Current.localMass (o.formCurrent F) U ≤
       (j + l).choose j * ∫⁻ x in U, ‖F x‖ₑ ∂riemannianVolume I M := by
@@ -130,10 +136,11 @@ theorem localMass_formCurrent_le (hF : IsSmoothForm I 0 F) (U : Set M) :
     _ = C * ∫⁻ x in U, ‖F x‖ₑ ∂riemannianVolume I M :=
         lintegral_const_mul' _ _ (ENNReal.natCast_ne_top _)
 
-/-- **The mass of the current of a form.** On a manifold of dimension `j + l` oriented by `o`,
-with a continuous Riemannian metric, the current `[F] ζ = ∫_M F ∧ ζ` of a continuous `j`-form `F`
-satisfies `mass [F] ≤ (j + l).choose j ∫_M ‖F‖ d(vol_g)`, where `‖F x‖` is the comass of
-`F x`. -/
+/-- *The mass of the current of a form.* On a manifold of dimension $`j + l` oriented by {lean}`o`,
+with a continuous Riemannian metric, the current $`[F] \zeta = \int_M F \land \zeta` of a continuous
+{lean}`j`-form {lean}`F` satisfies
+$`\operatorname{mass}([F]) \le \binom{j + l}{j} \int_M \|F\| \, d(\operatorname{vol}_g)`, where
+$`\|F x\|` is the comass of $`F(x)`. -/
 theorem mass_formCurrent_le (hF : IsSmoothForm I 0 F) :
     Current.mass (o.formCurrent F) ≤
       (j + l).choose j * ∫⁻ x, ‖F x‖ₑ ∂riemannianVolume I M := by
@@ -142,7 +149,7 @@ theorem mass_formCurrent_le (hF : IsSmoothForm I 0 F) :
 end Measurable
 
 /-- The current of a continuous form on an oriented manifold with a continuous Riemannian metric
-has **locally finite mass**. -/
+has *locally finite mass*. -/
 theorem hasLocallyFiniteMass_formCurrent (hF : IsSmoothForm I 0 F) :
     (o.formCurrent F).HasLocallyFiniteMass := by
   borelize M

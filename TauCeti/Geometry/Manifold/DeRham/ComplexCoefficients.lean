@@ -7,41 +7,50 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Rham cohomology with complex coefficients
 
-Complex-valued smooth forms `SmoothForm I M ℂ k` form a complex vector space, and the exterior
-derivative is complex-linear (`TauCeti.SmoothForm.mextDerivₗ_smul`). They therefore form a
-nonnegative cochain complex of complex vector spaces, `TauCeti.complexDeRhamComplex`, on the same
-form carrier as the real de Rham complex. Its cohomology, `TauCeti.complexDeRhamCohomology`, is
-Mathlib's categorical homology in `ModuleCat ℂ`, so it is a complex vector space, and the class map
-from closed complex-valued forms is complex-linear. As in the real case, the class map is
-surjective and its kernel consists exactly of the exact forms.
+Complex-valued smooth forms $`\operatorname{SmoothForm}(I, M, \mathbb{C}, k)` form a complex vector
+space, and the exterior derivative is complex-linear ({name}`TauCeti.SmoothForm.mextDerivₗ_smul`).
+They therefore form a nonnegative cochain complex of complex vector spaces,
+{forward}`TauCeti.complexDeRhamComplex`, on the same form carrier as the real de Rham complex. Its
+cohomology, {forward}`TauCeti.complexDeRhamCohomology`, is Mathlib's categorical homology in
+{lean}`ModuleCat ℂ`, so it is a complex vector space, and the class map from closed complex-valued
+forms is complex-linear. As in the real case, the class map is surjective and its kernel consists
+exactly of the exact forms.
 
 The complex de Rham complex is the scalar extension of the real one
-(`TauCeti.SmoothForm.complexificationEquiv`). Since `ℂ` is free over `ℝ` with basis `1, i`, scalar
-extension commutes with cohomology. This file proves this directly: a complex-valued form is closed,
-respectively exact, exactly when its real and imaginary parts are. The result is the
-complex-linear equivalence
-`TauCeti.complexDeRhamCohomology.complexificationEquiv : ℂ ⊗[ℝ] H^k_dR(M; ℝ) ≃ₗ[ℂ] H^k_dR(M; ℂ)`,
-sending `c ⊗ [α]` to `c • [α]`, whose inverse sends the class of `ω` to
-`1 ⊗ [Re ω] + i ⊗ [Im ω]`.
+({name}`TauCeti.SmoothForm.complexificationEquiv`). Since $`\mathbb{C}` is free over $`\mathbb{R}`
+with basis $`1, i`, scalar extension commutes with cohomology. This file proves this directly: a
+complex-valued form is closed, respectively exact, exactly when its real and imaginary parts are.
+The result is the complex-linear equivalence
+{forward}`TauCeti.complexDeRhamCohomology.complexificationEquiv` from
+$`\mathbb{C} \otimes_{\mathbb{R}} H^k_{\mathrm{dR}}(M; \mathbb{R})` to
+$`H^k_{\mathrm{dR}}(M; \mathbb{C})`, sending $`c \otimes [\alpha]` to $`c \cdot [\alpha]`, whose
+inverse sends the class of $`\omega` to
+$`1 \otimes [\operatorname{Re} \omega] + i \otimes [\operatorname{Im} \omega]`.
 
 ## Main declarations
 
-* `TauCeti.complexDeRhamComplex`: the complex of complex-valued smooth forms in `ModuleCat ℂ`.
-* `TauCeti.complexDeRhamCohomology`: its cohomology.
-* `TauCeti.complexDeRhamCohomology.mk`: the complex-linear class map from closed forms, with
-  `mk_surjective` and `mk_eq_zero_iff`.
-* `TauCeti.complexDeRhamCohomology.ofReal`: the real-linear map induced by including real forms.
-* `TauCeti.complexDeRhamCohomology.complexificationEquiv`:
-  `ℂ ⊗[ℝ] H^k_dR(M; ℝ) ≃ₗ[ℂ] H^k_dR(M; ℂ)`.
+* {forward}`TauCeti.complexDeRhamComplex`: the complex of complex-valued smooth forms in
+  {lean}`ModuleCat ℂ`.
+* {forward}`TauCeti.complexDeRhamCohomology`: its cohomology.
+* {forward}`TauCeti.complexDeRhamCohomology.mk`: the complex-linear class map from closed forms,
+  with {forward (full := TauCeti.complexDeRhamCohomology.mk_surjective)}`mk_surjective` and
+  {forward (full := TauCeti.complexDeRhamCohomology.mk_eq_zero_iff)}`mk_eq_zero_iff`.
+* {forward}`TauCeti.complexDeRhamCohomology.ofReal`: the real-linear map induced by including real
+  forms.
+* {forward}`TauCeti.complexDeRhamCohomology.complexificationEquiv`:
+  $`\mathbb{C} \otimes_{\mathbb{R}} H^k_{dR}(M; \mathbb{R}) \simeq_{\mathbb{C}} H^k_{dR}(M; \mathbb{C})`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17.
-* Raoul Bott and Loring W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17.
+* Raoul Bott and Loring W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, Chapter I.
 -/
 
@@ -85,8 +94,8 @@ def complexDeRhamComplex : CochainComplex (ModuleCat ℂ) ℕ :=
     (fun k ↦ ModuleCat.ofHom (complexMextDerivₗ I k))
     (fun k ↦ ModuleCat.hom_ext (complexMextDerivₗ_comp_complexMextDerivₗ I k))
 
-/-- The canonical identification of the degree-`k` object with complex-valued smooth `k`-forms.
-This isomorphism makes the form carrier available without unfolding the complex. -/
+/-- The canonical identification of the degree-{lean}`k` object with complex-valued smooth
+{lean}`k`-forms. This isomorphism makes the form carrier available without unfolding the complex. -/
 def complexDeRhamComplexXIso (k : ℕ) :
     (complexDeRhamComplex I M).X k ≅ ModuleCat.of ℂ (SmoothForm I M ℂ k) :=
   Iso.refl _
@@ -236,8 +245,8 @@ theorem ofReal_add {k : ℕ} (α β : closedForms I M k) :
 
 /-- Viewing closed real forms as complex-valued forms turns real scalars into complex ones.
 
-This is not a `simp` lemma: simplifying its right-hand side makes `simp` search for scalar
-instances on the closed complex forms, which can exhaust the instance-synthesis budget. -/
+This is not a {tactic}`simp` lemma: simplifying its right-hand side makes {tactic}`simp` search for
+scalar instances on the closed complex forms, which can exhaust the instance-synthesis budget. -/
 theorem ofReal_smul {k : ℕ} (r : ℝ) (α : closedForms I M k) :
     ofReal I (r • α) = (r : ℂ) • ofReal I α := by
   apply Subtype.ext
@@ -246,9 +255,10 @@ theorem ofReal_smul {k : ℕ} (r : ℝ) (α : closedForms I M k) :
 
 end closedForms
 
-/-- A closed complex-valued form is the sum of its real part and `i` times its imaginary part.
+/-- A closed complex-valued form is the sum of its real part and $`i` times its imaginary part.
 
-This is not a `simp` lemma, for the same reason as `TauCeti.closedForms.ofReal_smul`. -/
+This is not a {tactic}`simp` lemma, for the same reason as {name}`TauCeti.closedForms.ofReal_smul`.
+-/
 theorem complexClosedForms.ofReal_re_add_I_smul_ofReal_im {k : ℕ} (φ : complexClosedForms I M k) :
     closedForms.ofReal I (complexClosedForms.re I φ) +
       Complex.I • closedForms.ofReal I (complexClosedForms.im I φ) = φ :=
@@ -323,7 +333,7 @@ private def ofRealClass (k : ℕ) : closedForms I M k →ₗ[ℝ] complexDeRhamC
     rw [closedForms.ofReal_smul, map_smul, RingHom.id_apply, ← Complex.coe_algebraMap,
       algebraMap_smul]
 
-/-- Exact real forms lie in the kernel of `ofRealClass`. -/
+/-- Exact real forms lie in the kernel of {name}`ofRealClass`. -/
 private theorem ker_mk_le_ker_ofRealClass (k : ℕ) :
     LinearMap.ker (deRhamCohomology.mk I (M := M) k) ≤ LinearMap.ker (ofRealClass I k) := by
   intro α hα
@@ -348,7 +358,8 @@ theorem ofReal_mk (k : ℕ) (α : closedForms I M k) :
   rw [ofReal, LinearMap.equivOfSurjective_apply]
   rfl
 
-/-- The complex-linear extension of `ofReal` sends `1 ⊗ [α] + i ⊗ [β]` to `[α + i β]`. -/
+/-- The complex-linear extension of {name}`ofReal` sends $`1 \otimes [\alpha] + i \otimes [\beta]`
+to $`[\alpha + i \beta]`. -/
 private theorem liftBaseChange_ofReal_one_tmul_mk_add_I_tmul_mk (k : ℕ)
     (α β : closedForms I M k) :
     (ofReal I k).liftBaseChange ℂ
@@ -356,7 +367,8 @@ private theorem liftBaseChange_ofReal_one_tmul_mk_add_I_tmul_mk (k : ℕ)
       mk I k (closedForms.ofReal I α + Complex.I • closedForms.ofReal I β) := by
   simp
 
-/-- The complex-linear extension of `ofReal` sends `1 ⊗ [Re φ] + i ⊗ [Im φ]` to `[φ]`. -/
+/-- The complex-linear extension of {name}`ofReal` sends
+$`1 \otimes [\operatorname{Re} \varphi] + i \otimes [\operatorname{Im} \varphi]` to $`[\varphi]`. -/
 private theorem liftBaseChange_ofReal_mk_re_add_I_tmul_mk_im (k : ℕ)
     (φ : complexClosedForms I M k) :
     (ofReal I k).liftBaseChange ℂ
@@ -365,8 +377,8 @@ private theorem liftBaseChange_ofReal_mk_re_add_I_tmul_mk_im (k : ℕ)
   rw [liftBaseChange_ofReal_one_tmul_mk_add_I_tmul_mk,
     complexClosedForms.ofReal_re_add_I_smul_ofReal_im]
 
-/-- The real-linear map `ofReal`, extended complex-linearly to `ℂ ⊗[ℝ] H^k_dR(M; ℝ)`, is
-bijective. -/
+/-- The real-linear map {name}`ofReal`, extended complex-linearly to
+$`\mathbb{C} \otimes_{\mathbb{R}} H^k_{dR}(M; \mathbb{R})`, is bijective. -/
 private theorem liftBaseChange_ofReal_bijective (k : ℕ) :
     Function.Bijective ((ofReal I (M := M) k).liftBaseChange ℂ) := by
   constructor
@@ -387,8 +399,10 @@ private theorem liftBaseChange_ofReal_bijective (k : ℕ) :
     obtain ⟨φ, rfl⟩ := mk_surjective I k c
     exact ⟨_, liftBaseChange_ofReal_mk_re_add_I_tmul_mk_im I k φ⟩
 
-/-- **Complex de Rham cohomology is the complexification of real de Rham cohomology.** The
-complex-linear equivalence `ℂ ⊗[ℝ] H^k_dR(M; ℝ) ≃ₗ[ℂ] H^k_dR(M; ℂ)` sends `c ⊗ [α]` to `c • [α]`. -/
+/-- *Complex de Rham cohomology is the complexification of real de Rham cohomology.* The
+complex-linear equivalence
+$`\mathbb{C} \otimes_{\mathbb{R}} H^k_{dR}(M; \mathbb{R}) \simeq_{\mathbb{C}} H^k_{dR}(M; \mathbb{C})`
+sends $`c \otimes [\alpha]` to $`c \cdot [\alpha]`. -/
 def complexificationEquiv (k : ℕ) :
     ℂ ⊗[ℝ] deRhamCohomology I M k ≃ₗ[ℂ] complexDeRhamCohomology I M k :=
   LinearEquiv.ofBijective ((ofReal I k).liftBaseChange ℂ) (liftBaseChange_ofReal_bijective I k)

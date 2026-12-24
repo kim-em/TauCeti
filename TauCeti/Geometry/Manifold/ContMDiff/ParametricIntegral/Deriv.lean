@@ -8,59 +8,65 @@ module
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 public import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating an integral over a manifold under the integral sign
 
-Let `g : E' → N → F` be a function of a parameter `z` in a normed space and of a point of a
-manifold `N` carrying a measure `μ`. If `(z, a) ↦ g z a` is `C¹` on `u × v` for open subsets `u`
-of `E'` and `v` of `N`, its derivative in `z` is jointly continuous there
-(`TauCeti.continuousOn_fderiv_of_contMDiffOn`). When `N` is compact and `μ` is finite, Mathlib's
-`hasFDerivAt_integral_of_continuousOn_fderiv` computes the derivative of `z ↦ ∫ a, g z a ∂μ` as
-the integral of the derivatives (`TauCeti.hasFDerivAt_integral_of_contMDiffOn`). Since the flat
-exterior derivative `extDeriv` is the alternation of the derivative, a continuous linear
-operation, the same holds for it (`TauCeti.extDeriv_integral_of_contMDiffOn`).
+Let $`g : E' \to N \to F` be a function of a parameter $`z` in a normed space and of a point of a
+manifold $`N` carrying a measure $`\mu`. If $`(z, a) \mapsto g z a` is $`C^1` on $`u \times v` for
+open subsets $`u` of $`E'` and $`v` of $`N`, its derivative in $`z` is jointly continuous there
+({forward}`TauCeti.continuousOn_fderiv_of_contMDiffOn`). When $`N` is compact and $`\mu` is finite,
+Mathlib's {name}`hasFDerivAt_integral_of_continuousOn_fderiv` computes the derivative of
+$`z \mapsto \int g(z, a) \, d\mu(a)` as the integral of the derivatives
+({forward}`TauCeti.hasFDerivAt_integral_of_contMDiffOn`). Since the flat exterior derivative
+{name}`extDeriv` is the alternation of the derivative, a continuous linear operation, the same holds
+for it ({forward}`TauCeti.extDeriv_integral_of_contMDiffOn`).
 
-The manifold `N` need not be compact if, for `z` near `z₀`, the function `g z` vanishes outside
-one compact measurable set `K` of finite measure, as for a variation with fixed compact support
-of a noncompact submanifold. It then suffices that `(z, a) ↦ g z a` is `C¹` at every point
-`(z₀, a)` with `a ∈ K`: the tube lemma finds a neighbourhood `U × V` of `{z₀} × K` on which it is
-`C¹`, and the integral is the integral over `K`. Taking `K = N` recovers the compact case. The same
-tube argument differentiates the integral over `K` itself, with no vanishing hypothesis
-(`IsCompact.hasFDerivAt_setIntegral_of_contMDiffAt`), for instance the time average `∫₀¹ θ_t dt`
-of a family of forms. For a real parameter `t` this gives
+The manifold $`N` need not be compact if, for $`z` near $`z_0`, the function $`g(z)` vanishes
+outside one compact measurable set $`K` of finite measure, as for a variation with fixed compact
+support of a noncompact submanifold. It then suffices that $`(z, a) \mapsto g z a` is $`C^1` at
+every point $`(z_0, a)` with $`a \in K`: the tube lemma finds a neighbourhood $`U \times V` of
+$`\{z_0\} \times K` on which it is $`C^1`, and the integral is the integral over $`K`. Taking
+$`K = N` recovers the compact case. The same tube argument differentiates the integral over $`K`
+itself, with no vanishing hypothesis ({forward}`IsCompact.hasFDerivAt_setIntegral_of_contMDiffAt`),
+for instance the time average $`\int_0^1 \theta_t \, dt` of a family of forms. For a real parameter
+$`t` this gives
 
-`d/dt ∫ a, f t a ∂μ = ∫ a, ∂_t f t a ∂μ` at `t = t₀`,
+$`\frac{d}{dt} \int f(t, a) \, d\mu(a) = \int \partial_t f(t, a) \, d\mu(a)` at $`t = t_0`,
 
-where `∂_t f t a = deriv (fun s ↦ f s a) t` is the partial derivative in the parameter. The partial
-derivative of a `C^n` function is `C^m` jointly in `(t, a)` whenever `m + 1 ≤ n`
-(`ContMDiffAt.deriv_uncurry`), and it also vanishes outside `K` near `t₀`. Applying the first
-statement to `∂_t f` gives the second derivative of the integral under a `C^2` hypothesis. The
-manifold `N` may have boundary and corners, and no orientation is involved.
+where $`\partial_t f(t, a) = \operatorname{deriv}(s \mapsto f(s, a))(t)` is the partial derivative
+in the parameter. The partial derivative of a $`C^n` function is $`C^m` jointly in $`(t, a)`
+whenever $`m + 1 \le n` ({name}`ContMDiffAt.deriv_uncurry`), and it also vanishes outside $`K` near
+$`t_0`. Applying the first statement to $`\partial_t f` gives the second derivative of the integral
+under a $`C^2` hypothesis. The manifold $`N` may have boundary and corners, and no orientation is
+involved.
 
 ## Main results
 
-* `TauCeti.hasFDerivAt_integral_of_contMDiffOn`: differentiation under the integral sign over a
-  compact manifold, for an integrand that is `C¹` on `u × N`.
-* `TauCeti.extDeriv_integral_of_contMDiffOn`: the exterior derivative of an integral of flat
-  differential forms is the integral of their exterior derivatives.
-* `IsCompact.hasFDerivAt_setIntegral_of_contMDiffAt`,
-  `IsCompact.extDeriv_setIntegral_of_contMDiffAt`: differentiation and exterior differentiation
-  under the integral sign over a compact set of parameters.
-* `IsCompact.hasDerivAt_setIntegral_of_contMDiffAt`: differentiation of a compact set integral
-  with a real parameter.
-* `IsCompact.hasFDerivAt_integral_of_contMDiffAt`: differentiation under the integral sign for an
-  integrand vanishing outside a fixed compact set, for a parameter in a normed space.
-* `IsCompact.hasDerivAt_parametric_integral`, `IsCompact.hasDerivAt_deriv_parametric_integral`:
-  the first and second derivatives for a real parameter and an integrand vanishing outside a fixed
-  compact set.
-* `TauCeti.hasFDerivAt_integral_of_contMDiffAt`: differentiation under the integral sign over a
-  compact manifold, for a parameter in a normed space and an integrand that is `C¹` along the
-  slice of the base parameter.
-* `TauCeti.hasDerivAt_parametric_integral`: differentiation under the integral sign over a compact
-  manifold, for a real parameter.
-* `TauCeti.hasDerivAt_deriv_parametric_integral`: the second derivative of the integral is the
-  integral of the second partial derivative.
+* {forward}`TauCeti.hasFDerivAt_integral_of_contMDiffOn`: differentiation under the integral sign
+  over a compact manifold, for an integrand that is $`C^1` on $`u \times N`.
+* {forward}`TauCeti.extDeriv_integral_of_contMDiffOn`: the exterior derivative of an integral of
+  flat differential forms is the integral of their exterior derivatives.
+* {forward}`IsCompact.hasFDerivAt_setIntegral_of_contMDiffAt`,
+  {forward}`IsCompact.extDeriv_setIntegral_of_contMDiffAt`: differentiation and exterior
+  differentiation under the integral sign over a compact set of parameters.
+* {forward}`IsCompact.hasDerivAt_setIntegral_of_contMDiffAt`: differentiation of a compact set
+  integral with a real parameter.
+* {forward}`IsCompact.hasFDerivAt_integral_of_contMDiffAt`: differentiation under the integral sign
+  for an integrand vanishing outside a fixed compact set, for a parameter in a normed space.
+* {forward}`IsCompact.hasDerivAt_parametric_integral`,
+  {forward}`IsCompact.hasDerivAt_deriv_parametric_integral`: the first and second derivatives for a
+  real parameter and an integrand vanishing outside a fixed compact set.
+* {forward}`TauCeti.hasFDerivAt_integral_of_contMDiffAt`: differentiation under the integral sign
+  over a compact manifold, for a parameter in a normed space and an integrand that is $`C^1` along
+  the slice of the base parameter.
+* {forward}`TauCeti.hasDerivAt_parametric_integral`: differentiation under the integral sign over a
+  compact manifold, for a real parameter.
+* {forward}`TauCeti.hasDerivAt_deriv_parametric_integral`: the second derivative of the integral is
+  the integral of the second partial derivative.
 -/
 
 public section
@@ -88,8 +94,8 @@ private noncomputable local instance {k : ℕ} : NormedSpace ℝ (E' [⋀^Fin k]
 variable {g : E' → N → F} {u : Set E'} {z₀ : E'}
 
 omit [MeasurableSpace N] [OpensMeasurableSpace N] in
-/-- The derivative in the first variable of a function on `E' × N` that is `C¹` on `u × v`, for
-open sets `u` and `v`, is jointly continuous on `u × v`. -/
+/-- The derivative in the first variable of a function on $`E' \times N` that is $`C^1` on
+$`u \times v`, for open sets {lean}`u` and {lean}`v`, is jointly continuous on $`u \times v`. -/
 theorem continuousOn_fderiv_of_contMDiffOn {v : Set N} (hu : IsOpen u) (hv : IsOpen v)
     (hg : ContMDiffOn (𝓘(ℝ, E').prod J) 𝓘(ℝ, F) 1 (uncurry g) (u ×ˢ v)) :
     ContinuousOn (fun p : E' × N ↦ fderiv ℝ (fun z ↦ g z p.2) p.1) (u ×ˢ v) := by
@@ -106,10 +112,11 @@ section CompactSupport
 
 variable {K : Set N}
 
-/-- **Differentiation under the integral sign over a compact set of parameters.** Let `K` be a
-compact measurable set of finite measure. If `(z, a) ↦ g z a` is `C¹` at every point `(z₀, a)` with
-`a ∈ K`, for a parameter `z` in a normed space, then the derivative of `z ↦ ∫ a in K, g z a ∂μ` at
-`z₀` is the integral over `K` of the derivatives of the functions `z ↦ g z a`. -/
+/-- *Differentiation under the integral sign over a compact set of parameters.* Let {lean}`K` be a
+compact measurable set of finite measure. If $`(z, a) \mapsto g z a` is $`C^1` at every point
+$`(z_0, a)` with $`a \in K`, for a parameter $`z` in a normed space, then the derivative of
+{lean}`fun z ↦ ∫ a in K, g z a ∂μ` at {lean}`z₀` is the integral over {lean}`K` of the derivatives
+of the functions $`z \mapsto g z a`. -/
 theorem _root_.IsCompact.hasFDerivAt_setIntegral_of_contMDiffAt {g : E' → N → F} {z₀ : E'}
     (hK : IsCompact K) (hKm : MeasurableSet K) (hμK : μ K ≠ ⊤)
     (hg : ∀ a ∈ K, ContMDiffAt (𝓘(ℝ, E').prod J) 𝓘(ℝ, F) 1 (uncurry g) (z₀, a)) :
@@ -126,11 +133,12 @@ theorem _root_.IsCompact.hasFDerivAt_setIntegral_of_contMDiffAt {g : E' → N �
     (hgU.continuousOn.mono (prod_mono subset_rfl hKV)) hdiff
     ((continuousOn_fderiv_of_contMDiffOn hU hV hgU).mono (prod_mono subset_rfl hKV))
 
-/-- **Exterior derivative under the integral sign over a compact set of parameters.** For a family
-of flat differential forms `φ · a` on a normed space and a compact measurable set `K` of parameters
-of finite measure, if `(z, a) ↦ φ z a` is `C¹` at every point `(z₀, a)` with `a ∈ K`, the exterior
-derivative of `z ↦ ∫ a in K, φ z a ∂μ` at `z₀` is the integral over `K` of the exterior derivatives
-of the forms `φ · a`. -/
+/-- *Exterior derivative under the integral sign over a compact set of parameters.* For a family of
+flat differential forms $`\varphi \cdot a` on a normed space and a compact measurable set {lean}`K`
+of parameters of finite measure, if $`(z, a) \mapsto \varphi z a` is $`C^1` at every point
+$`(z_0, a)` with $`a \in K`, the exterior derivative of {lean}`fun z ↦ ∫ a in K, φ z a ∂μ` at
+{lean}`z₀` is the integral over {lean}`K` of the exterior derivatives of the forms
+$`\varphi \cdot a`. -/
 theorem _root_.IsCompact.extDeriv_setIntegral_of_contMDiffAt [CompleteSpace F] {k : ℕ}
     {φ : E' → N → E' [⋀^Fin k]→L[ℝ] F} {z₀ : E'} (hK : IsCompact K) (hKm : MeasurableSet K)
     (hμK : μ K ≠ ⊤)
@@ -149,11 +157,12 @@ theorem _root_.IsCompact.extDeriv_setIntegral_of_contMDiffAt [CompleteSpace F] {
   exact (ContinuousLinearMap.integral_comp_comm
     (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ E' F) hint).symm
 
-/-- **Differentiation under the integral sign for an integrand vanishing outside a fixed compact
-set.** Let `K` be a compact measurable set of finite measure such that, for `z` near `z₀`, the
-function `g z` vanishes outside `K`. If `(z, a) ↦ g z a` is `C¹` at every point `(z₀, a)` with
-`a ∈ K`, for a parameter `z` in a normed space, then the derivative of `z ↦ ∫ a, g z a ∂μ` at `z₀`
-is the integral of the derivatives of the functions `z ↦ g z a`. -/
+/-- *Differentiation under the integral sign for an integrand vanishing outside a fixed compact
+set.* Let {lean}`K` be a compact measurable set of finite measure such that, for $`z` near
+{lean}`z₀`, the function $`g(z)` vanishes outside {lean}`K`. If $`(z, a) \mapsto g z a` is $`C^1` at
+every point $`(z_0, a)` with $`a \in K`, for a parameter $`z` in a normed space, then the derivative
+of {lean}`fun z ↦ ∫ a, g z a ∂μ` at {lean}`z₀` is the integral of the derivatives of the functions
+$`z \mapsto g z a`. -/
 theorem _root_.IsCompact.hasFDerivAt_integral_of_contMDiffAt {g : E' → N → F} {z₀ : E'}
     (hK : IsCompact K) (hKm : MeasurableSet K) (hμK : μ K ≠ ⊤)
     (hg : ∀ a ∈ K, ContMDiffAt (𝓘(ℝ, E').prod J) 𝓘(ℝ, F) 1 (uncurry g) (z₀, a))
@@ -184,10 +193,11 @@ theorem _root_.IsCompact.hasDerivAt_setIntegral_of_contMDiffAt (hK : IsCompact K
   rw [heval]
   exact (hK.hasFDerivAt_setIntegral_of_contMDiffAt hKm hμK hf).hasDerivAt
 
-/-- **Differentiation under the integral sign for an integrand vanishing outside a fixed compact
-set.** Let `K` be a compact measurable set of finite measure such that, for `t` near `t₀`, the
-function `f t` vanishes outside `K`. If `(t, a) ↦ f t a` is `C¹` at every point `(t₀, a)` with
-`a ∈ K`, then `t ↦ ∫ a, f t a ∂μ` has derivative `∫ a, ∂_t f t₀ a ∂μ` at `t₀`. -/
+/-- *Differentiation under the integral sign for an integrand vanishing outside a fixed compact
+set.* Let {lean}`K` be a compact measurable set of finite measure such that, for $`t` near
+{lean}`t₀`, the function $`f(t)` vanishes outside {lean}`K`. If $`(t, a) \mapsto f t a` is $`C^1` at
+every point $`(t_0, a)` with $`a \in K`, then {lean}`fun t ↦ ∫ a, f t a ∂μ` has derivative
+$`\int \partial_t f(t_0, a) \, d\mu(a)` at {lean}`t₀`. -/
 theorem _root_.IsCompact.hasDerivAt_parametric_integral (hK : IsCompact K)
     (hKm : MeasurableSet K) (hμK : μ K ≠ ⊤)
     (hf : ∀ a ∈ K, ContMDiffAt (𝓘(ℝ).prod J) 𝓘(ℝ, F) 1 (uncurry f) (t₀, a))
@@ -202,10 +212,11 @@ theorem _root_.IsCompact.hasDerivAt_parametric_integral (hK : IsCompact K)
   rw [setIntegral_eq_integral_of_forall_compl_eq_zero hzero] at hset
   exact hset.congr_of_eventuallyEq hint.symm
 
-/-- **The second derivative of the integral of an integrand vanishing outside a fixed compact
-set.** Let `K` be a compact measurable set of finite measure such that, for `t` near `t₀`, the
-function `f t` vanishes outside `K`. If `(t, a) ↦ f t a` is `C²` at every point `(t₀, a)` with
-`a ∈ K`, then the derivative of `t ↦ ∫ a, f t a ∂μ` has derivative `∫ a, ∂_t² f t₀ a ∂μ` at `t₀`. -/
+/-- *The second derivative of the integral of an integrand vanishing outside a fixed compact set.*
+Let {lean}`K` be a compact measurable set of finite measure such that, for $`t` near {lean}`t₀`, the
+function $`f(t)` vanishes outside {lean}`K`. If $`(t, a) \mapsto f t a` is $`C^2` at every point
+$`(t_0, a)` with $`a \in K`, then the derivative of {lean}`fun t ↦ ∫ a, f t a ∂μ` has derivative
+$`\int \partial_t^2 f(t_0, a) \, d\mu(a)` at {lean}`t₀`. -/
 theorem _root_.IsCompact.hasDerivAt_deriv_parametric_integral (hK : IsCompact K)
     (hKm : MeasurableSet K) (hμK : μ K ≠ ⊤)
     (hf : ∀ a ∈ K, ContMDiffAt (𝓘(ℝ).prod J) 𝓘(ℝ, F) 2 (uncurry f) (t₀, a))
@@ -240,10 +251,11 @@ section Slice
 
 variable [CompactSpace N] [IsFiniteMeasure μ]
 
-/-- **Differentiation under the integral sign over a compact manifold of parameters.** If
-`(z, a) ↦ g z a` is `C¹` on `u × N` for an open set `u ∋ z₀`, with the parameter `a` ranging over a
-compact manifold carrying a finite measure `μ`, then the derivative of `z ↦ ∫ a, g z a ∂μ` at `z₀`
-is the integral of the derivatives of the functions `z ↦ g z a`. -/
+/-- *Differentiation under the integral sign over a compact manifold of parameters.* If
+$`(z, a) \mapsto g z a` is $`C^1` on $`u \times N` for an open set $`u \ni z_0`, with the parameter
+$`a` ranging over a compact manifold carrying a finite measure {lean}`μ`, then the derivative of
+{lean}`fun z ↦ ∫ a, g z a ∂μ` at {lean}`z₀` is the integral of the derivatives of the functions
+$`z \mapsto g z a`. -/
 theorem hasFDerivAt_integral_of_contMDiffOn (hu : IsOpen u) (hz₀ : z₀ ∈ u)
     (hg : ContMDiffOn (𝓘(ℝ, E').prod J) 𝓘(ℝ, F) 1 (uncurry g) (u ×ˢ univ)) :
     HasFDerivAt (fun z ↦ ∫ a, g z a ∂μ) (∫ a, fderiv ℝ (fun z ↦ g z a) z₀ ∂μ) z₀ := by
@@ -252,11 +264,11 @@ theorem hasFDerivAt_integral_of_contMDiffOn (hu : IsOpen u) (hz₀ : z₀ ∈ u)
       (measure_ne_top μ univ) fun a _ ↦
         hg.contMDiffAt ((hu.prod isOpen_univ).mem_nhds ⟨hz₀, mem_univ a⟩)
 
-/-- **Exterior derivative under the integral sign.** For a family of flat differential forms
-`φ · a` on a normed space, depending on a parameter `a` in a compact manifold carrying a finite
-measure `μ`, and jointly `C¹` in the point and the parameter on `u × N` for an open set `u ∋ z₀`,
-the exterior derivative of `z ↦ ∫ a, φ z a ∂μ` at `z₀` is the integral of the exterior derivatives
-of the forms `φ · a`. -/
+/-- *Exterior derivative under the integral sign.* For a family of flat differential forms
+$`\varphi \cdot a` on a normed space, depending on a parameter $`a` in a compact manifold carrying a
+finite measure {lean}`μ`, and jointly $`C^1` in the point and the parameter on $`u \times N` for an
+open set $`u \ni z_0`, the exterior derivative of {lean}`fun z ↦ ∫ a, φ z a ∂μ` at {lean}`z₀` is the
+integral of the exterior derivatives of the forms $`\varphi \cdot a`. -/
 theorem extDeriv_integral_of_contMDiffOn [CompleteSpace F] {k : ℕ}
     {φ : E' → N → E' [⋀^Fin k]→L[ℝ] F} (hu : IsOpen u) (hz₀ : z₀ ∈ u)
     (hφ : ContMDiffOn (𝓘(ℝ, E').prod J) 𝓘(ℝ, E' [⋀^Fin k]→L[ℝ] F) 1 (uncurry φ) (u ×ˢ univ)) :
@@ -266,9 +278,10 @@ theorem extDeriv_integral_of_contMDiffOn [CompleteSpace F] {k : ℕ}
       (measure_ne_top μ univ) fun a _ ↦
         hφ.contMDiffAt ((hu.prod isOpen_univ).mem_nhds ⟨hz₀, mem_univ a⟩)
 
-/-- **Differentiation under the integral sign over a compact manifold.** If `(z, a) ↦ g z a` is
-`C^1` at every point `(z₀, a)`, for a parameter `z` in a normed space, then the derivative of
-`z ↦ ∫ a, g z a ∂μ` at `z₀` is the integral of the derivatives of the functions `z ↦ g z a`. -/
+/-- *Differentiation under the integral sign over a compact manifold.* If $`(z, a) \mapsto g z a` is
+$`C^1` at every point $`(z_0, a)`, for a parameter $`z` in a normed space, then the derivative of
+{lean}`fun z ↦ ∫ a, g z a ∂μ` at {lean}`z₀` is the integral of the derivatives of the functions
+$`z \mapsto g z a`. -/
 theorem hasFDerivAt_integral_of_contMDiffAt {g : E' → N → F} {z₀ : E'}
     (hg : ∀ a, ContMDiffAt (𝓘(ℝ, E').prod J) 𝓘(ℝ, F) 1 (uncurry g) (z₀, a)) :
     HasFDerivAt (fun z ↦ ∫ a, g z a ∂μ) (∫ a, fderiv ℝ (fun z ↦ g z a) z₀ ∂μ) z₀ :=
@@ -277,18 +290,18 @@ theorem hasFDerivAt_integral_of_contMDiffAt {g : E' → N → F} {z₀ : E'}
 
 variable {f : ℝ → N → F} {t₀ : ℝ}
 
-/-- **Differentiation under the integral sign over a compact manifold.** If `(t, a) ↦ f t a` is
-`C^1` at every point `(t₀, a)`, then `t ↦ ∫ a, f t a ∂μ` has derivative `∫ a, ∂_t f t₀ a ∂μ` at
-`t₀`. -/
+/-- *Differentiation under the integral sign over a compact manifold.* If $`(t, a) \mapsto f t a` is
+$`C^1` at every point $`(t_0, a)`, then {lean}`fun t ↦ ∫ a, f t a ∂μ` has derivative
+$`\int \partial_t f(t_0, a) \, d\mu(a)` at {lean}`t₀`. -/
 theorem hasDerivAt_parametric_integral
     (hf : ∀ a, ContMDiffAt (𝓘(ℝ).prod J) 𝓘(ℝ, F) 1 (uncurry f) (t₀, a)) :
     HasDerivAt (fun t ↦ ∫ a, f t a ∂μ) (∫ a, deriv (fun s ↦ f s a) t₀ ∂μ) t₀ :=
   isCompact_univ.hasDerivAt_parametric_integral MeasurableSet.univ (measure_ne_top μ univ)
     (fun a _ ↦ hf a) (by simp)
 
-/-- **The second derivative of an integral over a compact manifold.** If `(t, a) ↦ f t a` is
-`C^2` at every point `(t₀, a)`, then the derivative of `t ↦ ∫ a, f t a ∂μ` has derivative
-`∫ a, ∂_t² f t₀ a ∂μ` at `t₀`. -/
+/-- *The second derivative of an integral over a compact manifold.* If $`(t, a) \mapsto f t a` is
+$`C^2` at every point $`(t_0, a)`, then the derivative of {lean}`fun t ↦ ∫ a, f t a ∂μ` has
+derivative $`\int \partial_t^2 f(t_0, a) \, d\mu(a)` at {lean}`t₀`. -/
 theorem hasDerivAt_deriv_parametric_integral
     (hf : ∀ a, ContMDiffAt (𝓘(ℝ).prod J) 𝓘(ℝ, F) 2 (uncurry f) (t₀, a)) :
     HasDerivAt (deriv fun t ↦ ∫ a, f t a ∂μ)

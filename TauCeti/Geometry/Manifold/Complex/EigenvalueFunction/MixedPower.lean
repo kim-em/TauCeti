@@ -9,22 +9,24 @@ public import TauCeti.Geometry.Manifold.Complex.EigenvalueFunction
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Esymm
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 
+set_option doc.verso true
+
 /-!
 # Mixed powers and relative eigenvalues on a Hermitian manifold
 
-For a real (1,1)-form `α` and a Hermitian reference form `κ` on a complex manifold of
-dimension `n`, the mixed top power `α^k ∧ κ^l`, where `k + l = n`, equals
-`(k! l! / n!) σ_k(λ_κ[α]) κ^n`. The same formula applies to `χ + i ∂∂bar φ` for a
-real `C²` potential. This identifies the elementary symmetric functions in a complex
-Hessian equation with its mixed wedge densities.
+For a real (1,1)-form $`\alpha` and a Hermitian reference form $`\kappa` on a complex manifold of
+dimension $`n`, the mixed top power $`\alpha^k \land \kappa^l`, where $`k + l = n`, equals
+$`\frac{k!\, l!}{n!}\, \sigma_k(\lambda_\kappa[\alpha])\, \kappa^n`. The same formula applies to
+$`\chi + i \partial\partial\operatorname{bar}(\varphi)` for a real $`C^2` potential. This identifies
+the elementary symmetric functions in a complex Hessian equation with its mixed wedge densities.
 
 The statements compare evaluations on tuples, reindexed along the equality of the
-degrees. They include `k = 0`, `l = 0`, and dimension zero, and require no regularity of
-`α` away from the point of evaluation.
+degrees. They include $`k = 0`, $`l = 0`, and dimension zero, and require no regularity of
+$`\alpha` away from the point of evaluation.
 
 ## References
 
-* S. Dinew and S. Kołodziej, *A priori estimates for complex Hessian equations*,
+* S. Dinew and S. Kołodziej, _A priori estimates for complex Hessian equations_,
   Anal. PDE 7 (2014), arXiv:1112.3063v1, the form identity in the introduction.
 -/
 
@@ -91,9 +93,10 @@ private theorem mixedPower_eigenbasis
   exact pairedWedge_wedgePow_wedgePow_apply_finProdFinEquiv _ _ hkl pairs _
     hαdiag.1 hαdiag.2 hκdiag.1 hκdiag.2
 
-/-- **The mixed-power identity.** At a point where `α` has type (1,1), its mixed top power
-with the Hermitian reference form is `α^k ∧ κ^l = (k! l! / n!) σ_k(λ_κ[α]) κ^n`,
-where `k + l = n`. -/
+/-- *The mixed-power identity.* At a point where {lean}`α` has type (1,1), its mixed top power with
+the Hermitian reference form is
+$`\alpha^k \land \kappa^l = \frac{k!\, l!}{n!}\, \sigma_k(\lambda_\kappa[\alpha])\, \kappa^n`, where
+$`k + l = n`. -/
 theorem Compatible.pairedWedge_wedgePow_wedgePow_eq_esymm_relEigenvalueFunction_mul
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hα : ∀ u v : E, α x ![I • u, I • v] = α x ![u, v]) {k l : ℕ}
@@ -109,8 +112,9 @@ theorem Compatible.pairedWedge_wedgePow_wedgePow_eq_esymm_relEigenvalueFunction_
   have hf : ((finrank ℂ E).factorial : ℝ) ≠ 0 := by positivity
   field_simp
 
-/-- The mixed-power identity for `χ_φ = χ + i ∂∂bar φ`, expressed using the relative
-eigenvalues of the perturbed form. -/
+/-- The mixed-power identity for
+$`\chi_{\varphi} = \chi + i \partial\partial\operatorname{bar}(\varphi)`, expressed using the
+relative eigenvalues of the perturbed form. -/
 theorem Compatible.pairedWedge_wedgePow_add_ddbarForm_eq_esymm_mul
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     {χ : RoughForm 𝓘(ℝ, E) X ℝ 2} {φ : X → ℝ}

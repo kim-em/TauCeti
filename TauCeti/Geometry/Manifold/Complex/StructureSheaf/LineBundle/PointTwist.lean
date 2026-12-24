@@ -10,38 +10,42 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Sect
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Topology.Sheaves.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-twist exact sequence for holomorphic bundles
 
-For a holomorphic vector bundle `V` on a Riemann surface and a point `p`, multiplication by the
-canonical section of `𝒪(p)` induces the short exact sequence of sheaves
-`0 → 𝒪(V) → 𝒪(V(p)) → V(p)_p → 0`, where the last object is the skyscraper sheaf with the
-indicated fibre. The quotient map is evaluation in the fibre of the twisted bundle, and the
-first map is `TauCeti.pointTwistMul` on section values.
+For a holomorphic vector bundle $`V` on a Riemann surface and a point $`p`, multiplication by the
+canonical section of $`\mathcal{O}(p)` induces the short exact sequence of sheaves
+$`0 \to \mathcal{O}(V) \to \mathcal{O}(V(p)) \to V(p)_p \to 0`, where the last object is the
+skyscraper sheaf with the indicated fibre. The quotient map is evaluation in the fibre of the
+twisted bundle, and the first map is {name}`TauCeti.pointTwistMul` on section values.
 
-Exactness on sections follows by division by the centred chart coordinate at `p`; the value
-at `p` is filled by the divided slope. Evaluation onto the skyscraper is locally surjective,
+Exactness on sections follows by division by the centred chart coordinate at $`p`; the value
+at $`p` is filled by the divided slope. Evaluation onto the skyscraper is locally surjective,
 so this is a short exact sequence of sheaves, even when evaluation on global sections is
 not surjective. For a line bundle, the quotient has dimension one. This sequence is the
 point-twist step in the Riemann–Roch staircase for arbitrary holomorphic line bundles.
 
 The sequence API and the short-exactness proof follow
-`TauCeti.holomorphicStructureSheaf.pointEvaluationSequence` and
-`TauCeti.holomorphicStructureSheaf.isLimitPointEvaluationKernel` in
-`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Evaluation`; both kernel arguments use
-`TopCat.Sheaf.isLimitKernelForkOfApp`.
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.Evaluation")}`TauCeti.holomorphicStructureSheaf.pointEvaluationSequence`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.Evaluation")}`TauCeti.holomorphicStructureSheaf.isLimitPointEvaluationKernel`
+in {module -checked}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.Evaluation`; both kernel
+arguments use {name}`TopCat.Sheaf.isLimitKernelForkOfApp`.
 
 ## Main results
 
-* `TauCeti.holomorphicSectionSheaf.exact_pointTwistInclusion_evaluationToSkyscraper_app`:
+* {forward}`TauCeti.holomorphicSectionSheaf.exact_pointTwistInclusion_evaluationToSkyscraper_app`:
   exactness on sections over every open set.
-* `TauCeti.holomorphicSectionSheaf.pointTwistSequence_shortExact`: the short exact sequence
+* {forward}`TauCeti.holomorphicSectionSheaf.pointTwistSequence_shortExact`: the short exact sequence
   of sheaves, whose maps are multiplication by the canonical section and fibre evaluation.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
 -/
 
 public noncomputable section
@@ -59,8 +63,8 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
 
 local instance : IsManifold 𝓘(ℂ) ω X := IsManifold.of_ne_zero ω one_ne_zero inferInstance
 
-/-- Multiplication by the canonical section of `𝒪(p)`, as a morphism of sheaves of holomorphic
-bundle sections. -/
+/-- Multiplication by the canonical section of $`\mathcal{O}(p)`, as a morphism of sheaves of
+holomorphic bundle sections. -/
 def pointTwistInclusion (p : X) : holomorphicSectionSheaf 𝓘(ℂ) F V ⟶
     holomorphicSectionSheaf 𝓘(ℂ) F (pointTwistCore F V p).Fiber where
   hom.app U := ModuleCat.ofHom
@@ -172,8 +176,8 @@ theorem exists_pointTwistInclusion_app_eq (p : X) (U : Opens X)
 
 variable (p : X) [∀ U : Opens (TopCat.of X), Decidable (p ∈ U)]
 
-/-- On each open set, sections in the kernel of fibre evaluation on `V(p)` are exactly the
-images of sections of `V`. -/
+/-- On each open set, sections in the kernel of fibre evaluation on $`V(p)` are exactly the
+images of sections of {lean}`V`. -/
 theorem exact_pointTwistInclusion_evaluationToSkyscraper_app (U : Opens X) :
     Function.Exact ((pointTwistInclusion F V p).hom.app (op U))
       ((evaluationToSkyscraper 𝓘(ℂ) F (pointTwistCore F V p).Fiber p).hom.app (op U)) := by
@@ -201,27 +205,28 @@ theorem pointTwistInclusion_evaluationToSkyscraper :
   rw [evaluationToSkyscraper_app_eq_zero_iff]
   exact pointTwistInclusion_app_apply_self F V p s
 
-/-- The point-twist complex `𝒪(V) → 𝒪(V(p)) → V(p)_p`, with skyscraper last term. -/
+/-- The point-twist complex $`\mathcal{O}(V) \to \mathcal{O}(V(p)) \to V(p)_p`, with skyscraper last
+term. -/
 def pointTwistSequence : ShortComplex (TopCat.Sheaf (ModuleCat ℂ) (TopCat.of X)) :=
   ShortComplex.mk (pointTwistInclusion F V p)
     (evaluationToSkyscraper 𝓘(ℂ) F (pointTwistCore F V p).Fiber p)
     (pointTwistInclusion_evaluationToSkyscraper F V p)
 
 omit [CompleteSpace F] in
-/-- The sections of `V` form the first object of the point-twist complex. -/
+/-- The sections of {lean}`V` form the first object of the point-twist complex. -/
 @[simp]
 theorem pointTwistSequence_X₁ :
     (pointTwistSequence F V p).X₁ = holomorphicSectionSheaf 𝓘(ℂ) F V := (rfl)
 
 omit [CompleteSpace F] in
-/-- The sections of `V(p)` form the middle object of the point-twist complex. -/
+/-- The sections of $`V(p)` form the middle object of the point-twist complex. -/
 @[simp]
 theorem pointTwistSequence_X₂ :
     (pointTwistSequence F V p).X₂ = holomorphicSectionSheaf 𝓘(ℂ) F (pointTwistCore F V p).Fiber :=
   (rfl)
 
 omit [CompleteSpace F] in
-/-- The fibre skyscraper of `V(p)` at `p` is the last object of the point-twist complex. -/
+/-- The fibre skyscraper of $`V(p)` at {lean}`p` is the last object of the point-twist complex. -/
 @[simp]
 theorem pointTwistSequence_X₃ : (pointTwistSequence F V p).X₃ =
     skyscraperSheaf (X := TopCat.of X) p (ModuleCat.of ℂ ((pointTwistCore F V p).Fiber p)) :=
@@ -250,7 +255,7 @@ theorem pointTwistSequence_def : pointTwistSequence F V p =
       (evaluationToSkyscraper 𝓘(ℂ) F (pointTwistCore F V p).Fiber p)
       (pointTwistInclusion_evaluationToSkyscraper F V p) := (rfl)
 
-/-- **The point-twist short exact sequence** for a holomorphic vector bundle on a Riemann
+/-- *The point-twist short exact sequence* for a holomorphic vector bundle on a Riemann
 surface: its quotient is the fibre skyscraper of the twisted bundle at the twist point. -/
 theorem pointTwistSequence_shortExact : (pointTwistSequence F V p).ShortExact := by
   -- The definition is not exposed: unfold it so instance search finds `Mono` of the first arrow.

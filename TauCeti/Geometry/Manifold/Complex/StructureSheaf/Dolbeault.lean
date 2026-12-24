@@ -13,44 +13,53 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 public import TauCeti.Geometry.Manifold.Sheaf.Smooth.Cech
 public import TauCeti.Topology.Sheaves.Cech.OneVanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dolbeault sequence and `H¹(U, 𝒪) = 0` on open subsets of the plane
+# The Dolbeault sequence and $`H^1(U, \mathcal{O}) = 0` on open subsets of the plane
 
-On an open set `U` of the complex plane, the holomorphic functions are the smooth functions
-annihilated by the Cauchy-Riemann operator `\bar∂`. This file packages this as an exact
-sequence of sheaves of complex vector spaces on `U`,
-`0 ⟶ 𝒪 ⟶ ℰ ⟶ ℰ`, where `𝒪` is the holomorphic structure sheaf, `ℰ` is the sheaf of smooth
-complex-valued functions and the last map is `f ↦ \bar∂ f` (`TauCeti.dolbeaultSequence`).
+On an open set $`U` of the complex plane, the holomorphic functions are the smooth functions
+annihilated by the Cauchy-Riemann operator $`\bar\partial`. This file packages this as an exact
+sequence of sheaves of complex vector spaces on $`U`,
+$`0 \longrightarrow \mathcal{O} \longrightarrow \mathcal{E} \longrightarrow \mathcal{E}`, where
+$`\mathcal{O}` is the holomorphic structure sheaf, $`\mathcal{E}` is the sheaf of smooth
+complex-valued functions and the last map is $`f \mapsto \bar\partial f`
+({forward}`TauCeti.dolbeaultSequence`).
 
-The sheaf `ℰ` is fine, so it has no higher Čech cohomology. By the Dolbeault lemma on open
-subsets of the plane, the equation `\bar∂ g = f` can be solved with `g` smooth on `U` for every
-smooth `f` on `U`, so the structure sheaf of `U` has zero degree one Čech cohomology:
-`H¹(U, 𝒪) = 0`. In the theory of Riemann surfaces this gives, in particular, the acyclicity of
-coordinate discs for the structure sheaf in degree one.
+The sheaf $`\mathcal{E}` is fine, so it has no higher Čech cohomology. By the Dolbeault lemma on
+open subsets of the plane, the equation $`\bar\partial g = f` can be solved with $`g` smooth on $`U`
+for every smooth $`f` on $`U`, so the structure sheaf of $`U` has zero degree one Čech cohomology:
+$`H^1(U, \mathcal{O}) = 0`. In the theory of Riemann surfaces this gives, in particular, the
+acyclicity of coordinate discs for the structure sheaf in degree one.
 
-Sections of the sheaves over an open set `V` of `U` are functions on `V`. Their Wirtinger
+Sections of the sheaves over an open set $`V` of $`U` are functions on $`V`. Their Wirtinger
 derivatives are computed after extending them by zero to the whole plane, which does not change
-them near the points of the open set `V`.
+them near the points of the open set $`V`.
 
 ## Main definitions
 
-* `TauCeti.dolbeaultInclusion U`: the inclusion `𝒪 ⟶ ℰ` of holomorphic into smooth functions.
-* `TauCeti.dolbeaultDbar U`: the Cauchy-Riemann operator `ℰ ⟶ ℰ`, `f ↦ \bar∂ f`.
-* `TauCeti.dolbeaultSequence U`: the sequence `𝒪 ⟶ ℰ ⟶ ℰ`.
+* {forward_lean}`TauCeti.dolbeaultInclusion U`: the inclusion
+  $`\mathcal{O} \longrightarrow \mathcal{E}` of holomorphic into smooth functions.
+* {forward_lean}`TauCeti.dolbeaultDbar U`: the Cauchy-Riemann operator
+  $`\mathcal{E} \longrightarrow \mathcal{E}`, $`f \mapsto \bar\partial f`.
+* {forward_lean}`TauCeti.dolbeaultSequence U`: the sequence
+  $`\mathcal{O} \longrightarrow \mathcal{E} \longrightarrow \mathcal{E}`.
 
 ## Main results
 
-* `TauCeti.dolbeaultSequence_exact`: the sequence is exact, and its first map is a monomorphism.
-* `TauCeti.isZero_cechCohomology_one_holomorphicStructureSheafModules`: `H¹(U, 𝒪) = 0` for
-  every open set `U ⊆ ℂ`.
+* {forward}`TauCeti.dolbeaultSequence_exact`: the sequence is exact, and its first map is a
+  monomorphism.
+* {forward}`TauCeti.isZero_cechCohomology_one_holomorphicStructureSheafModules`:
+  $`H^1(U, \mathcal{O}) = 0` for every open set $`U \subseteq \mathbb{C}`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  Theorem 13.4 (`H¹(X, 𝒪) = 0` for discs) and Corollary 13.3.
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed.,
-  North-Holland, 1990, Theorem 1.4.4 (solvability of `\bar∂ g = f` on open subsets of `ℂ`).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  Theorem 13.4 ($`H^1(X, \mathcal{O}) = 0` for discs) and Corollary 13.3.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., North-Holland,
+  1990, Theorem 1.4.4 (solvability of $`\bar\partial g = f` on open subsets of $`\mathbb{C}`).
 -/
 
 public noncomputable section
@@ -62,20 +71,20 @@ namespace TauCeti
 
 variable (U : Opens ℂ)
 
-/-! ### Functions on open sets of `U` as functions on the plane -/
+/-! ### Functions on open sets of $`U` as functions on the plane -/
 
 section Ambient
 
 variable {U} {V : Opens (TopCat.of U)}
 
-/-- A function on an open set `V` of `U`, extended by zero to the whole plane. -/
+/-- A function on an open set {lean}`V` of {lean}`U`, extended by zero to the whole plane. -/
 private abbrev amb (f : V → ℂ) : ℂ → ℂ :=
   Subtype.val.extend (Subtype.val.extend f 0 : U → ℂ) 0
 
 private lemma amb_apply (f : V → ℂ) (y : V) : amb f ((y : U) : ℂ) = f y := by
   rw [amb, Subtype.val_injective.extend_apply, Subtype.val_injective.extend_apply]
 
-/-- The points of the plane lying in `V`. -/
+/-- The points of the plane lying in {lean}`V`. -/
 private def planeSet (V : Opens (TopCat.of U)) : Set ℂ :=
   Subtype.val '' (V : Set U)
 
@@ -92,7 +101,7 @@ private lemma exists_of_mem_planeSet {z : ℂ} (hz : z ∈ planeSet V) :
   obtain ⟨w, hw, rfl⟩ := hz
   exact ⟨⟨w, hw⟩, rfl⟩
 
-/-- Smoothness of a function on `V` at a point is smoothness of its extension by zero. -/
+/-- Smoothness of a function on {lean}`V` at a point is smoothness of its extension by zero. -/
 private lemma contMDiffAt_iff {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 ℂ]
     {n : ℕ∞ω} (f : V → ℂ) (y : V) :
     ContMDiffAt 𝓘(𝕜, ℂ) 𝓘(𝕜, ℂ) n f y ↔ ContDiffAt 𝕜 n (amb f) ((y : U) : ℂ) := by
@@ -125,8 +134,8 @@ section Sections
 
 variable {U} {V : Opens (TopCat.of U)}
 
-/-- The Cauchy-Riemann operator `f ↦ \bar∂ f` on functions on `V`, computed on the extension by
-zero. -/
+/-- The Cauchy-Riemann operator $`f \mapsto \bar\partial f` on functions on {lean}`V`, computed on
+the extension by zero. -/
 private def dbarFun (f : V → ℂ) (y : V) : ℂ :=
   conjWirtingerDeriv (amb f) ((y : U) : ℂ) 1
 
@@ -159,7 +168,7 @@ private lemma dbarFun_smul (c : ℂ) {f : V → ℂ} (hf : ContMDiff 𝓘(ℝ, �
     fderiv_const_smul (differentiableAt_amb hf y), smul_apply,
     smul_apply, smul_comm Complex.I c, ← smul_add, smul_comm]
 
-/-- A smooth function on `V` with vanishing `\bar∂` is holomorphic. -/
+/-- A smooth function on {lean}`V` with vanishing $`\bar\partial` is holomorphic. -/
 private lemma contMDiff_of_dbarFun_eq_zero {f : V → ℂ} (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f)
     (h : dbarFun f = 0) : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ω f := fun y ↦ by
   rw [contMDiffAt_iff]
@@ -186,11 +195,11 @@ end Sections
 
 section Sequence
 
-/-- The sections of the sheaf of smooth functions on `U`, as smooth functions. -/
+/-- The sections of the sheaf of smooth functions on {lean}`U`, as smooth functions. -/
 private abbrev secE (V : Opens (TopCat.of U)) :=
   smoothSheafModule.sectionsEquiv 𝓘(ℝ, ℂ) ℂ ℂ (M := U) V
 
-/-- The Cauchy-Riemann operator on the smooth sections over `V`. -/
+/-- The Cauchy-Riemann operator on the smooth sections over {lean}`V`. -/
 private def dbarLinear (V : Opens (TopCat.of U)) :
     (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj.obj (op V) →ₗ[ℂ]
       (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj.obj (op V) where
@@ -211,8 +220,8 @@ private lemma secE_dbarLinear (V : Opens (TopCat.of U))
     (secE U V (dbarLinear U V s)).val = dbarFun (secE U V s).val := by
   simp [dbarLinear]
 
-/-- **The Cauchy-Riemann operator** `f ↦ \bar∂ f` on the sheaf of smooth functions on an open set
-`U` of the complex plane. -/
+/-- *The Cauchy-Riemann operator* $`f \mapsto \bar\partial f` on the sheaf of smooth functions on an
+open set {lean}`U` of the complex plane. -/
 def dolbeaultDbar :
     (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj ⟶ (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj where
   app V := ModuleCat.ofHom (dbarLinear U V.unop)
@@ -230,8 +239,8 @@ def dolbeaultDbar :
     exact congrFun (congrArg DFunLike.coe
       (amb_comp_inclusion_eventuallyEq h.unop.le _ y).conjWirtingerDeriv_eq) 1
 
-/-- The Cauchy-Riemann operator on sections: the Wirtinger derivative `\bar∂ f` of a smooth
-function `f` on `V`, computed after extending `f` by zero to the plane. -/
+/-- The Cauchy-Riemann operator on sections: the Wirtinger derivative $`\bar\partial f` of a smooth
+function $`f` on {lean}`V`, computed after extending $`f` by zero to the plane. -/
 theorem sectionsEquiv_dolbeaultDbar_app (V : Opens (TopCat.of U))
     (s : (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj.obj (op V)) (y : V) :
     (smoothSheafModule.sectionsEquiv 𝓘(ℝ, ℂ) ℂ ℂ V ((dolbeaultDbar U).app (op V) s)).val y =
@@ -244,7 +253,7 @@ private lemma secE_dolbeaultDbar_app (V : Opens (TopCat.of U))
     (secE U V ((dolbeaultDbar U).app (op V) s)).val = dbarFun (secE U V s).val :=
   secE_dbarLinear U V s
 
-/-- The inclusion of the holomorphic sections over `V` into the smooth sections. -/
+/-- The inclusion of the holomorphic sections over {lean}`V` into the smooth sections. -/
 private def inclLinear (V : Opens (TopCat.of U)) :
     (holomorphicStructureSheafModules 𝓘(ℂ) U).obj.obj (op V) →ₗ[ℂ]
       (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj.obj (op V) where
@@ -262,8 +271,9 @@ private lemma secE_inclLinear (V : Opens (TopCat.of U))
     (secE U V (inclLinear U V s)).val = s := by
   simp [inclLinear]
 
-/-- **The inclusion of holomorphic into smooth functions** on an open set `U` of the complex
-plane, as a morphism from the structure sheaf `𝒪` to the sheaf `ℰ` of smooth functions. -/
+/-- *The inclusion of holomorphic into smooth functions* on an open set {lean}`U` of the complex
+plane, as a morphism from the structure sheaf $`\mathcal{O}` to the sheaf $`\mathcal{E}` of smooth
+functions. -/
 def dolbeaultInclusion :
     (holomorphicStructureSheafModules 𝓘(ℂ) U).obj ⟶ (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj where
   app V := ModuleCat.ofHom (inclLinear U V.unop)
@@ -287,8 +297,9 @@ theorem sectionsEquiv_dolbeaultInclusion_app (V : Opens (TopCat.of U))
       s :=
   secE_inclLinear U V s
 
-/-- **The Dolbeault sequence** `𝒪 ⟶ ℰ ⟶ ℰ` on an open set `U` of the complex plane: holomorphic
-functions include into smooth functions, followed by the Cauchy-Riemann operator. -/
+/-- *The Dolbeault sequence* $`\mathcal{O} \longrightarrow \mathcal{E} \longrightarrow \mathcal{E}`
+on an open set {lean}`U` of the complex plane: holomorphic functions include into smooth functions,
+followed by the Cauchy-Riemann operator. -/
 def dolbeaultSequence : ShortComplex ((Opens (TopCat.of U))ᵒᵖ ⥤ ModuleCat.{0} ℂ) :=
   ShortComplex.mk (dolbeaultInclusion U) (dolbeaultDbar U) <| by
     ext V s
@@ -326,7 +337,7 @@ theorem dolbeaultSequence_X₃ :
     (dolbeaultSequence U).X₃ = (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj := (rfl)
 
 /-- The first map of the Dolbeault sequence is the inclusion of holomorphic functions, up to the
-identifications `dolbeaultSequence_X₁` and `dolbeaultSequence_X₂` of its objects. -/
+identifications {name}`dolbeaultSequence_X₁` and {name}`dolbeaultSequence_X₂` of its objects. -/
 @[simp]
 theorem dolbeaultSequence_f :
     (dolbeaultSequence U).f = eqToHom (dolbeaultSequence_X₁ U) ≫ dolbeaultInclusion U ≫
@@ -335,7 +346,7 @@ theorem dolbeaultSequence_f :
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
 /-- The second map of the Dolbeault sequence is the Cauchy-Riemann operator, up to the
-identifications `dolbeaultSequence_X₂` and `dolbeaultSequence_X₃` of its objects. -/
+identifications {name}`dolbeaultSequence_X₂` and {name}`dolbeaultSequence_X₃` of its objects. -/
 @[simp]
 theorem dolbeaultSequence_g :
     (dolbeaultSequence U).g = eqToHom (dolbeaultSequence_X₂ U) ≫ dolbeaultDbar U ≫
@@ -343,8 +354,8 @@ theorem dolbeaultSequence_g :
   -- the objects agree definitionally, so both `eqToHom`s are identities
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- **Exactness of the Dolbeault sequence.** A smooth function on an open set of the complex plane
-is holomorphic exactly when its Wirtinger derivative `\bar∂ f` vanishes. -/
+/-- *Exactness of the Dolbeault sequence.* A smooth function on an open set of the complex plane
+is holomorphic exactly when its Wirtinger derivative $`\bar\partial f` vanishes. -/
 theorem dolbeaultSequence_exact : (dolbeaultSequence U).Exact := by
   refine ShortComplex.exact_of_forall_evaluation _ fun V ↦ ?_
   induction V using Opposite.rec with | op V
@@ -366,13 +377,14 @@ end Sequence
 
 section Cohomology
 
-/-- A smooth function on `U` is the restriction of a function on the plane that is smooth on
-`U`. -/
+/-- A smooth function on {lean}`U` is the restriction of a function on the plane that is smooth on
+{lean}`U`. -/
 private lemma contDiffOn_amb {f : (⊤ : Opens (TopCat.of U)) → ℂ}
     (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f) : ContDiffOn ℝ ∞ (amb f) U :=
   fun z hz ↦ ((contMDiffAt_iff f ⟨⟨z, hz⟩, trivial⟩).1 (hf _)).contDiffWithinAt
 
-/-- A function on the plane that is smooth on `U` restricts to a smooth function on `U`. -/
+/-- A function on the plane that is smooth on {lean}`U` restricts to a smooth function on {lean}`U`.
+-/
 private lemma contMDiff_restrict {g : ℂ → ℂ} (hg : ContDiffOn ℝ ∞ g U) :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ fun y : (⊤ : Opens (TopCat.of U)) ↦ g ((y : U) : ℂ) :=
   fun y ↦ (contMDiffAt_iff _ y).2 <|
@@ -382,7 +394,7 @@ private lemma contMDiff_restrict {g : ℂ → ℂ} (hg : ContDiffOn ℝ ∞ g U)
       exact amb_apply _ w)
 
 /-- The Cauchy-Riemann operator is surjective on global smooth sections, by the Dolbeault lemma on
-the open set `U`. -/
+the open set {lean}`U`. -/
 private lemma surjective_dolbeaultDbar_app_top :
     Function.Surjective ((dolbeaultSequence U).g.app (op ⊤)) := by
   intro (s : (smoothSheafModule 𝓘(ℝ, ℂ) U ℂ ℂ).obj.obj (op ⊤))
@@ -401,8 +413,8 @@ private lemma surjective_dolbeaultDbar_app_top :
     exact amb_apply _ w
   exact h
 
-/-- **`H¹(U, 𝒪) = 0` for open subsets of the plane.** The structure sheaf of an open set
-`U ⊆ ℂ` has no degree one Čech cohomology. -/
+/-- *$`H^1(U, \mathcal{O}) = 0` for open subsets of the plane.* The structure sheaf of an open set
+$`U \subseteq \mathbb{C}` has no degree one Čech cohomology. -/
 theorem isZero_cechCohomology_one_holomorphicStructureSheafModules :
     IsZero ((Topology.cechCohomology (TopCat.of U) (ModuleCat.{0} ℂ) 1).obj
       (holomorphicStructureSheafModules 𝓘(ℂ) U).obj) := by

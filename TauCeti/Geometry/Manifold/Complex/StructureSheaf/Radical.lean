@@ -12,18 +12,20 @@ import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Radical holomorphic hypersurface ideals
 
 Weierstrass division identifies a distinguished polynomial quotient with its holomorphic
 germ quotient. Thus radicality is equivalent for the two defining ideals. Squarefreeness
 over the fraction field of the base germ ring gives a useful sufficient criterion.
-In particular, `u^n = h` in a centered vertical coordinate is reduced for every nonzero
-holomorphic germ `h`, without any restriction on its value, multiplicity or factorization.
+In particular, $`u^n = h` in a centered vertical coordinate is reduced for every nonzero
+holomorphic germ $`h`, without any restriction on its value, multiplicity or factorization.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II,
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II,
   for Weierstrass division and analytic hypersurface local rings.
 -/
 
@@ -52,9 +54,9 @@ theorem isRadical_span_evalVertical_iff {b : E} {w : ℂ}
       let := h
       exact isReduced_of_injective e.symm e.symm.injective⟩
 
-/-- The hypersurface `u^n = h` in the centered vertical coordinate is reduced when the
-holomorphic germ `h` is nonzero. No vanishing, squarefreeness or simple-zero assumption on
-`h` is needed. -/
+/-- The hypersurface $`u^n = h` in the centered vertical coordinate is reduced when the
+holomorphic germ {lean}`h` is nonzero. No vanishing, squarefreeness or simple-zero assumption on
+{lean}`h` is needed. -/
 theorem isRadical_span_evalVertical_X_pow_sub_C {b : E} {w : ℂ}
     (h : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk b)
     (hh : h ≠ 0) {n : ℕ} (hn : n ≠ 0) :

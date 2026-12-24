@@ -8,23 +8,27 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.DualGraph.Iso
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DualGraph
 import TauCeti.Data.Sym.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of dual graphs of bordered domains
 
-The dual graph `TauCeti.BorderedDualGraph ι κ` of a nodal domain with boundary is determined by the
-domain only up to relabelling its components, its interior and boundary nodes and its collapsed
-circles, and the two branches of a node come in no preferred order. An **isomorphism** of such dual
-graphs is therefore a family of bijections, between the vertices, the interior nodes, the boundary
-nodes and the collapsed circles, which carries the unordered pair of components carrying the two
-branches of each node (`TauCeti.BorderedDualGraph.ends`, `TauCeti.BorderedDualGraph.boundaryEnds`)
-to that of its image, carries the component of each collapsed circle to the component of its image,
-preserves the genus and the number of boundary circles of every component, and preserves the
-components carrying every interior and boundary special point. Both branch flags of each node are
-retained by the data; an isomorphism may exchange them. The labels of the special points, which
-record for instance the original and auxiliary marks and the signs of the ends, are preserved
-individually. The definition and its basic API extend the closed-curve `TauCeti.DualGraph.Iso` to
-boundary nodes, collapsed circles and boundary special points.
+The dual graph {forward_lean}`TauCeti.BorderedDualGraph ι κ` of a nodal domain with boundary is
+determined by the domain only up to relabelling its components, its interior and boundary nodes and
+its collapsed circles, and the two branches of a node come in no preferred order. An *isomorphism*
+of such dual graphs is therefore a family of bijections, between the vertices, the interior nodes,
+the boundary nodes and the collapsed circles, which carries the unordered pair of components
+carrying the two branches of each node ({name}`TauCeti.BorderedDualGraph.ends`,
+{name}`TauCeti.BorderedDualGraph.boundaryEnds`) to that of its image, carries the component of each
+collapsed circle to the component of its image, preserves the genus and the number of boundary
+circles of every component, and preserves the components carrying every interior and boundary
+special point. Both branch flags of each node are retained by the data; an isomorphism may exchange
+them. The labels of the special points, which record for instance the original and auxiliary marks
+and the signs of the ends, are preserved individually. The definition and its basic API extend the
+closed-curve {name}`TauCeti.DualGraph.Iso` to boundary nodes, collapsed circles and boundary special
+points.
 
 These are the automorphism arrows between combinatorial types of bordered domains: isomorphic
 domains have isomorphic dual graphs. All the numerical invariants are preserved, the valences, the
@@ -35,25 +39,29 @@ collapsed circle, and viewing a closed nodal curve as a domain without boundary.
 
 ## Main definitions
 
-* `TauCeti.BorderedDualGraph.Iso G H`: the isomorphisms from `G` to `H`, with `Iso.refl`,
-  `Iso.symm` and `Iso.trans`.
-* `TauCeti.BorderedDualGraph.Iso.reindex`, `TauCeti.BorderedDualGraph.Iso.smoothCollapsedCircle`
-  and `TauCeti.BorderedDualGraph.Iso.ofDualGraph`: the isomorphisms induced on reindexed domains, on
-  smoothings of corresponding collapsed circles and on closed nodal curves.
+* {forward_lean}`TauCeti.BorderedDualGraph.Iso G H`: the isomorphisms from $`G` to $`H`, with
+  {forward (full := TauCeti.BorderedDualGraph.Iso.refl)}`Iso.refl`,
+  {forward (full := TauCeti.BorderedDualGraph.Iso.symm)}`Iso.symm` and
+  {forward (full := TauCeti.BorderedDualGraph.Iso.trans)}`Iso.trans`.
+* {forward}`TauCeti.BorderedDualGraph.Iso.reindex`,
+  {forward}`TauCeti.BorderedDualGraph.Iso.smoothCollapsedCircle` and
+  {forward}`TauCeti.BorderedDualGraph.Iso.ofDualGraph`: the isomorphisms induced on reindexed
+  domains, on smoothings of corresponding collapsed circles and on closed nodal curves.
 
 ## Main results
 
-* `TauCeti.BorderedDualGraph.Iso.doubleLogCanonicalDegree_vertexEquiv`: isomorphisms preserve the
-  log-canonical degrees of the doubles of the components.
-* `TauCeti.BorderedDualGraph.Iso.eulerChar_eq` and `TauCeti.BorderedDualGraph.Iso.isStable_iff`:
-  isomorphic domains have the same Euler characteristic and are simultaneously stable.
+* {forward}`TauCeti.BorderedDualGraph.Iso.doubleLogCanonicalDegree_vertexEquiv`: isomorphisms
+  preserve the log-canonical degrees of the doubles of the components.
+* {forward}`TauCeti.BorderedDualGraph.Iso.eulerChar_eq` and
+  {forward}`TauCeti.BorderedDualGraph.Iso.isStable_iff`: isomorphic domains have the same Euler
+  characteristic and are simultaneously stable.
 
 ## References
 
 * F. Bourgeois, Y. Eliashberg, H. Hofer, K. Wysocki and E. Zehnder, *Compactness results in
-  symplectic field theory*, Geom. Topol. **7** (2003), 799–888, arXiv:math/0308183, §4.1 and §4.4
+  symplectic field theory*, Geom. Topol. *7* (2003), 799–888, arXiv:math/0308183, §4.1 and §4.4
   (stable punctured nodal Riemann surfaces, their decorations at the nodes and their equivalence).
-* E. Arbarello, M. Cornalba and P. A. Griffiths, *Geometry of Algebraic Curves, Volume II*,
+* E. Arbarello, M. Cornalba and P. A. Griffiths, _Geometry of Algebraic Curves, Volume II_,
   Chapter X, §2, for isomorphisms of dual graphs of closed pointed nodal curves.
 -/
 
@@ -69,7 +77,7 @@ universe u u' u'' v w
 
 variable {ι : Type v} {κ : Type w}
 
-/-- An **isomorphism** of dual graphs of bordered domains: bijections of the components, of the
+/-- An *isomorphism* of dual graphs of bordered domains: bijections of the components, of the
 interior nodes, of the boundary nodes and of the collapsed circles, carrying the unordered pair of
 components of each node to that of its image and the component of each collapsed circle to that of
 its image, and preserving the genera, the numbers of boundary circles and the components carrying
@@ -338,8 +346,8 @@ section Reindex
 variable {ι' : Type*} {κ' : Type*} (e : ι' → ι) (e' : κ' → κ)
 
 /-- An isomorphism induces an isomorphism of the domains with reindexed special points. Along
-`some : ι → Option ι` this is the isomorphism of the domains with the special point `none`
-forgotten. -/
+{lean}`some : ι → Option ι` this is the isomorphism of the domains with the special point
+{name}`none` forgotten. -/
 def reindex (f : G.Iso H) : (G.reindex e e').Iso (H.reindex e e') where
   vertexEquiv := f.vertexEquiv
   edgeEquiv := f.edgeEquiv

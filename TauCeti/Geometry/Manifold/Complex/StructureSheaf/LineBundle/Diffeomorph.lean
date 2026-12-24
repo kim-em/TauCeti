@@ -8,49 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.LineBundle.Cech
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 public import TauCeti.Topology.Sheaves.Cech.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic sections and their cohomology under a biholomorphism of the base
 
-Let `φ : Y ≃ X` be a biholomorphism of complex manifolds and `V` a holomorphic vector bundle on
-`X`. Pulling back along `φ` identifies the holomorphic sections of `V` over an open set `U ⊆ X`
-with the holomorphic sections of the pullback bundle `φ* V` over `φ⁻¹ U`, by `s ↦ s ∘ φ`
-(`TauCeti.holomorphicSectionSheaf.pullbackSectionsEquiv`): a section is holomorphic at `φ y`
-exactly when its pullback is holomorphic at `y`, since `φ` is a local biholomorphism
-(`IsLocalDiffeomorphAt.contMDiffAt_section_iff_pullback`). These identifications commute with
-restriction, so the sheaf of holomorphic sections of `V` is the direct image along `φ` of the sheaf
-of holomorphic sections of `φ* V` (`TauCeti.holomorphicSectionSheaf.pushforwardIso`).
+Let $`\varphi : Y \simeq X` be a biholomorphism of complex manifolds and $`V` a holomorphic vector
+bundle on $`X`. Pulling back along $`\varphi` identifies the holomorphic sections of $`V` over an
+open set $`U \subseteq X` with the holomorphic sections of the pullback bundle $`\varphi^* V` over
+$`\varphi^{-1} U`, by $`s \mapsto s \circ \varphi`
+({forward}`TauCeti.holomorphicSectionSheaf.pullbackSectionsEquiv`): a section is holomorphic at
+$`\varphi y` exactly when its pullback is holomorphic at $`y`, since $`\varphi` is a local
+biholomorphism ({name}`IsLocalDiffeomorphAt.contMDiffAt_section_iff_pullback`). These
+identifications commute with restriction, so the sheaf of holomorphic sections of $`V` is the direct
+image along $`\varphi` of the sheaf of holomorphic sections of $`\varphi^* V`
+({forward}`TauCeti.holomorphicSectionSheaf.pushforwardIso`).
 
 Two consequences transport statements proved on one model of a complex manifold to another:
 
-* the first Čech cohomology of `V` vanishes when that of `φ* V` does, because degree one Čech
-  cohomology vanishes for a direct image (`TauCeti.Topology.isZero_cechCohomology_one_pushforward`)
-  (`TauCeti.holomorphicSectionCechCohomology.isZero_one_of_pullback`);
-* the global holomorphic sections of `V` take every value at `φ y` exactly when those of `φ* V`
-  take every value at `y` (`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_pullback_iff`).
+* the first Čech cohomology of $`V` vanishes when that of $`\varphi^* V` does, because degree one
+  Čech cohomology vanishes for a direct image
+  ({name}`TauCeti.Topology.isZero_cechCohomology_one_pushforward`)
+  ({forward}`TauCeti.holomorphicSectionCechCohomology.isZero_one_of_pullback`);
+* the global holomorphic sections of $`V` take every value at $`\varphi y` exactly when those of
+  $`\varphi^* V` take every value at $`y`
+  ({forward}`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_pullback_iff`).
 
-For instance, Tau Ceti states the vanishing `H¹(ℂℙ¹, ℓ* TℂPⁿ) = 0` along lines on the
-projectivization `ℙ ℂ (Fin 2 → ℂ)`, while the components of a genus-zero stable map are Riemann
-spheres `OnePoint ℂ`, or any complex manifold biholomorphic to them; this file moves such
-statements between the models.
+For instance, Tau Ceti states the vanishing $`H^1(\mathbb{CP}^1, \ell^* T\mathbb{C}P^n) = 0` along
+lines on the projectivization $`\mathbb{P}_{\mathbb{C}}(\operatorname{Fin} 2 \to \mathbb{C})`, while
+the components of a genus-zero stable map are Riemann spheres
+$`\operatorname{OnePoint}(\mathbb{C})`, or any complex manifold biholomorphic to them; this file
+moves such statements between the models.
 
 ## Main definitions
 
-* `TauCeti.holomorphicSectionSheaf.pullbackSectionsEquiv`: holomorphic sections of `V` over `U`
-  are holomorphic sections of `φ* V` over `φ⁻¹ U`.
-* `TauCeti.holomorphicSectionSheaf.pushforwardIso`: the sheaf of holomorphic sections of `V` is the
-  direct image along `φ` of the sheaf of holomorphic sections of `φ* V`.
+* {forward}`TauCeti.holomorphicSectionSheaf.pullbackSectionsEquiv`: holomorphic sections of $`V`
+  over $`U` are holomorphic sections of $`\varphi^* V` over $`\varphi^{-1} U`.
+* {forward}`TauCeti.holomorphicSectionSheaf.pushforwardIso`: the sheaf of holomorphic sections of
+  $`V` is the direct image along $`\varphi` of the sheaf of holomorphic sections of $`\varphi^* V`.
 
 ## Main results
 
-* `TauCeti.holomorphicSectionCechCohomology.isZero_one_of_pullback`: `H¹(Y, φ* V) = 0` implies
-  `H¹(X, V) = 0`.
-* `TauCeti.holomorphicSectionSheaf.sectionEval_surjective_pullback_iff`: global generation of `V`
-  at `φ y` is global generation of `φ* V` at `y`.
+* {forward}`TauCeti.holomorphicSectionCechCohomology.isZero_one_of_pullback`:
+  $`H^1(Y, \varphi^* V) = 0` implies $`H^1(X, V) = 0`.
+* {forward}`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_pullback_iff`: global generation
+  of $`V` at $`\varphi y` is global generation of $`\varphi^* V` at $`y`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §§12, 29.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §§12, 29.
 -/
 
 public noncomputable section
@@ -73,15 +81,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace holomorphicSectionSheaf
 
-/-- The pullback `y ↦ s (φ y)` of a section `s` of `V` over `U`, as a section of `φ* V` over
-`φ⁻¹ U`. -/
+/-- The pullback $`y \mapsto s(\varphi(y))` of a section {lean}`s` of {lean}`V` over {lean}`U`, as a
+section of $`\varphi^* V` over $`\varphi^{-1} U`. -/
 private def pullbackSection {U : Opens X} (s : (x : U) → V x) :
     (y : (Opens.map (TopCat.ofHom ⟨φ, φ.continuous⟩)).obj U) →
       ((φ : C^ω⟮J, Y; I, X⟯) *ᵖ V) y :=
   fun y ↦ s ⟨φ y, y.property⟩
 
-/-- The section of `V` over `U` whose pullback is a given section `t` of `φ* V` over `φ⁻¹ U`: its
-value at `x` is the value of `t` at `φ⁻¹ x`, transported along `φ (φ⁻¹ x) = x`. -/
+/-- The section of {lean}`V` over {lean}`U` whose pullback is a given section {lean}`t` of
+$`\varphi^* V` over $`\varphi^{-1} U`: its value at {lean}`x` is the value of {lean}`t` at
+$`\varphi^{-1} x`, transported along $`\varphi(\varphi^{-1}(x)) = x`. -/
 private def pushSection {U : Opens X}
     (t : (y : (Opens.map (TopCat.ofHom ⟨φ, φ.continuous⟩)).obj U) →
       ((φ : C^ω⟮J, Y; I, X⟯) *ᵖ V) y) :
@@ -106,8 +115,8 @@ private theorem pushSection_apply {U : Opens X}
 
 omit [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V]
   [∀ x, Module ℂ (V x)] [VectorBundle ℂ F V] in
-/-- The extension by zero of the pullback of `s` is the extension by zero of `s` read through
-`φ`. -/
+/-- The extension by zero of the pullback of {lean}`s` is the extension by zero of {lean}`s` read
+through {lean}`φ`. -/
 private theorem extendSection_pullbackSection {U : Opens X} (s : (x : U) → V x) (y : Y) :
     extendSectionByZero (pullbackSection φ s) y = extendSectionByZero s (φ y) := by
   -- Membership in the preimage `(Opens.map φ).obj U` unfolds to membership of the image in `U`.
@@ -118,8 +127,8 @@ private theorem extendSection_pullbackSection {U : Opens X} (s : (x : U) → V x
       (extendSectionByZero_of_notMem s hy).symm
 
 omit [∀ x, Module ℂ (V x)] [VectorBundle ℂ F V] in
-/-- A section of `V` over `U` is holomorphic at `φ y` exactly when its pullback, a section of
-`φ* V`, is holomorphic at `y`, through the extensions by zero. -/
+/-- A section of {lean}`V` over {lean}`U` is holomorphic at {lean}`φ y` exactly when its pullback, a
+section of $`\varphi^* V`, is holomorphic at {lean}`y`, through the extensions by zero. -/
 private theorem contMDiffAt_extendSection_iff {U : Opens X}
     (s : (x : U) → V x) (y : Y) :
     ContMDiffAt I (I.prod 𝓘(ℂ, F)) ω
@@ -136,9 +145,10 @@ private theorem contMDiffAt_extendSection_iff {U : Opens X}
   exact (φ.isLocalDiffeomorph y).contMDiffAt_section_iff_pullback
     (f := (φ : C^ω⟮J, Y; I, X⟯)) le_rfl
 
-/-- **Holomorphic sections under a biholomorphism of the base.** For a biholomorphism
-`φ : Y ≃ X`, pulling back by `s ↦ s ∘ φ` identifies the holomorphic sections of `V` over an open
-set `U ⊆ X` with the holomorphic sections of the pullback bundle `φ* V` over `φ⁻¹ U`. -/
+/-- *Holomorphic sections under a biholomorphism of the base.* For a biholomorphism
+$`\varphi : Y \simeq X`, pulling back by $`s \mapsto s \circ \varphi` identifies the holomorphic
+sections of {lean}`V` over an open set $`U \subseteq X` with the holomorphic sections of the
+pullback bundle $`\varphi^* V` over $`\varphi^{-1} U`. -/
 def pullbackSectionsEquiv (U : Opens X) :
     (holomorphicSectionSheaf I F V).obj.obj (op U) ≃ₗ[ℂ]
       (holomorphicSectionSheaf J F ((φ : C^ω⟮J, Y; I, X⟯) *ᵖ V)).obj.obj
@@ -182,7 +192,7 @@ def pullbackSectionsEquiv (U : Opens X) :
 -- Not simp: the bundle `φ *ᵖ V` in its statement, pulled back along the coercion of `φ` to an
 -- analytic map, is rewritten by `Diffeomorph.coe_coe`, so the left-hand side is not in simp-normal
 -- form.
-/-- The pullback of a section `s` is `y ↦ s (φ y)`. -/
+/-- The pullback of a section {lean}`s` is $`y \mapsto s(\varphi(y))`. -/
 theorem pullbackSectionsEquiv_apply (U : Opens X)
     (s : (holomorphicSectionSheaf I F V).obj.obj (op U))
     (y : (Opens.map (TopCat.ofHom ⟨φ, φ.continuous⟩)).obj U) :
@@ -190,16 +200,17 @@ theorem pullbackSectionsEquiv_apply (U : Opens X)
   ofContMDiff_apply _ _ y
 
 -- Not simp, for the same reason as `pullbackSectionsEquiv_apply`.
-/-- The section of `V` whose pullback is `t` takes the value `t y` at `φ y`. -/
+/-- The section of {lean}`V` whose pullback is {lean}`t` takes the value $`t(y)` at {lean}`φ y`. -/
 theorem pullbackSectionsEquiv_symm_apply_apply (U : Opens X)
     (t : (holomorphicSectionSheaf J F ((φ : C^ω⟮J, Y; I, X⟯) *ᵖ V)).obj.obj
       (op ((Opens.map (TopCat.ofHom ⟨φ, φ.continuous⟩)).obj U))) (y : Y) (hy : φ y ∈ U) :
     (pullbackSectionsEquiv φ U).symm t ⟨φ y, hy⟩ = t ⟨y, hy⟩ :=
   (ofContMDiff_apply _ _ _).trans (pushSection_apply φ t y hy)
 
-/-- **The sheaf of holomorphic sections is a direct image.** For a biholomorphism `φ : Y ≃ X`,
-the sheaf of holomorphic sections of `V` is the direct image along `φ` of the sheaf of holomorphic
-sections of the pullback bundle `φ* V`, by `s ↦ s ∘ φ` on every open set. -/
+/-- *The sheaf of holomorphic sections is a direct image.* For a biholomorphism
+$`\varphi : Y \simeq X`, the sheaf of holomorphic sections of {lean}`V` is the direct image along
+{lean}`φ` of the sheaf of holomorphic sections of the pullback bundle $`\varphi^* V`, by
+$`s \mapsto s \circ \varphi` on every open set. -/
 def pushforwardIso :
     (holomorphicSectionSheaf I F V).obj ≅
       TopCat.ofHom ⟨φ, φ.continuous⟩ _*
@@ -211,16 +222,17 @@ def pushforwardIso :
       rw [pullbackSectionsEquiv_apply, map_apply, TopCat.Presheaf.pushforward_obj_map, map_apply,
         pullbackSectionsEquiv_apply]
 
-/-- On the open set `U`, the isomorphism `pushforwardIso` is the pullback of sections
-`pullbackSectionsEquiv`. -/
+/-- On the open set {lean}`U`, the isomorphism {name}`pushforwardIso` is the pullback of sections
+{name}`pullbackSectionsEquiv`. -/
 theorem pushforwardIso_hom_app (U : (Opens (TopCat.of X))ᵒᵖ) :
     (pushforwardIso (F := F) (V := V) φ).hom.app U =
       (pullbackSectionsEquiv φ (unop U)).toModuleIso.hom :=
   (rfl)
 
-/-- **Global generation under a biholomorphism of the base.** For a biholomorphism `φ : Y ≃ X`, the
-global holomorphic sections of `V` take every value at `φ y` exactly when the global holomorphic
-sections of the pullback bundle `φ* V` take every value at `y`. -/
+/-- *Global generation under a biholomorphism of the base.* For a biholomorphism
+$`\varphi : Y \simeq X`, the global holomorphic sections of {lean}`V` take every value at
+{lean}`φ y` exactly when the global holomorphic sections of the pullback bundle $`\varphi^* V` take
+every value at {lean}`y`. -/
 theorem sectionEval_surjective_pullback_iff (y : Y) :
     Function.Surjective (sectionEval I F V ⊤ (φ y) (Opens.mem_top _)) ↔
       Function.Surjective
@@ -240,11 +252,12 @@ end holomorphicSectionSheaf
 
 namespace holomorphicSectionCechCohomology
 
-/-- **Vanishing of `H¹` under a biholomorphism of the base.** For a biholomorphism `φ : Y ≃ X`, if
-the first Čech cohomology of the sheaf of holomorphic sections of the pullback bundle `φ* V`
-vanishes, so does that of `V`: the sheaf of `V` is the direct image of the sheaf of `φ* V`
-(`TauCeti.holomorphicSectionSheaf.pushforwardIso`), and degree one Čech cohomology vanishes for
-direct images. -/
+/-- *Vanishing of $`H^1` under a biholomorphism of the base.* For a biholomorphism
+$`\varphi : Y \simeq X`, if the first Čech cohomology of the sheaf of holomorphic sections of the
+pullback bundle $`\varphi^* V` vanishes, so does that of {lean}`V`: the sheaf of {lean}`V` is the
+direct image of the sheaf of $`\varphi^* V`
+({name}`TauCeti.holomorphicSectionSheaf.pushforwardIso`), and degree one Čech cohomology vanishes
+for direct images. -/
 theorem isZero_one_of_pullback
     (h : IsZero (holomorphicSectionCechCohomology J F ((φ : C^ω⟮J, Y; I, X⟯) *ᵖ V) 1)) :
     IsZero (holomorphicSectionCechCohomology I F V 1) :=

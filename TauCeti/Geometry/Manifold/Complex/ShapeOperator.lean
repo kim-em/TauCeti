@@ -10,64 +10,72 @@ public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 public import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 public import TauCeti.Geometry.Manifold.Immersion.ShapeOperator
 import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second fundamental form, shape operator, and focal points of holomorphic maps
 
-Let `M` be a manifold modelled on a complex normed space `E`, and let `i : M → F` be a map into a
-complex inner product space `F`. Endowing `F` with the underlying real inner product
-`re ⟪·, ·⟫_ℂ`, the manifold `M` (viewed as a real manifold modelled on `𝓘(ℝ, E)`) carries the
-normal space `TauCeti.normalSubspace 𝓘(ℝ, E) i x`, the real second fundamental form
-`TauCeti.manifoldSecondFundamentalForm 𝓘(ℝ, E) i x`, and the real shape operator
-`TauCeti.manifoldShapeOperator 𝓘(ℝ, E) i x ν`.
+Let $`M` be a manifold modelled on a complex normed space $`E`, and let $`i : M \to F` be a map into
+a complex inner product space $`F`. Endowing $`F` with the underlying real inner product
+$`\operatorname{re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, the manifold $`M` (viewed as a real
+manifold modelled on $`\mathcal{I}(\mathbb{R}, E)`) carries the normal space
+$`\operatorname{normalSubspace}(\mathcal{I}(\mathbb{R}, E), i, x)`, the real second fundamental form
+$`\operatorname{manifoldSecondFundamentalForm}(\mathcal{I}(\mathbb{R}, E), i, x)`, and the real
+shape operator $`\operatorname{manifoldShapeOperator}(\mathcal{I}(\mathbb{R}, E), i, x, \nu)`.
 
-When `i` is `C²` over `ℂ` at `x` (in particular, when `i` is holomorphic):
+When $`i` is $`C^2` over $`\mathbb{C}` at $`x` (in particular, when $`i` is holomorphic):
 
-* `TauCeti.normalSubspace 𝓘(ℝ, E) i x` coincides with `(mvfderiv 𝓘(ℂ, E) i x).rangeᗮ` as a real
-  subspace and is therefore stable under `I • ·` (requiring only complex differentiability at `x`
-  and no finite-dimensionality of `E`);
-* when `E` is finite-dimensional over `ℂ`, the real second fundamental form coincides with the
-  complex second fundamental form `TauCeti.manifoldSecondFundamentalForm 𝓘(ℂ, E) i x` and is
-  `ℂ`-bilinear (`B(I • v, w) = I • B(v, w) = B(v, I • w)`, `B(I • v, I • w) = -B(v, w)`);
-* the shape operator `S_ν = manifoldShapeOperator 𝓘(ℝ, E) i x ν` anticommutes with `I • ·` (and
-  with `TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M x`), while rotating `ν` by `I`
-  satisfies `S_{I • ν} = I • S_ν`;
-* consequently the generalized `κ`- and `-κ`-eigenspaces of `S_ν` have equal dimension, the
-  principal curvatures of `i` occur in opposite pairs `±κ`, and the generalized `0`-eigenspaces
-  (in particular `ker S_ν`) are `I`-invariant;
-* for a `C²` holomorphic immersion and a normal vector `ν`, the opposite points `i x - ν` and
-  `i x + ν` have equal focal multiplicity at `x`, one is a nondegenerate critical center at `x` if
-  and only if the other is, and the squared-distance functions from `i x - ν` and `i x + ν` have
-  equal `TauCeti.manifoldMorseIndex` at `x`.
+* $`\operatorname{normalSubspace}(\mathcal{I}(\mathbb{R}, E), i, x)` coincides with the orthogonal
+  complement of the range of {name}`mvfderiv` of $`\mathcal{I}(\mathbb{C}, E)`, $`i` and $`x` as a
+  real subspace and is therefore stable under $`I \cdot \cdot` (requiring only complex
+  differentiability at $`x` and no finite-dimensionality of $`E`);
+* when $`E` is finite-dimensional over $`\mathbb{C}`, the real second fundamental form coincides
+  with the complex second fundamental form
+  $`\operatorname{manifoldSecondFundamentalForm}(\mathcal{I}(\mathbb{C}, E), i, x)` and is
+  $`\mathbb{C}`-bilinear ($`B(I \cdot v, w) = I \cdot B(v, w) = B(v, I \cdot w)`,
+  $`B(I \cdot v, I \cdot w) = -B(v, w)`);
+* the shape operator $`S_{\nu} =` {forward_lean}`TauCeti.manifoldShapeOperator 𝓘(ℝ, E) i x ν`
+  anticommutes with $`I \cdot \cdot` (and with
+  {name}`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold` of $`E`, $`M` and $`x`), while
+  rotating $`\nu` by $`I` satisfies $`S_{I \cdot \nu} = I \cdot S_{\nu}`;
+* consequently the generalized $`\kappa`- and $`-\kappa`-eigenspaces of $`S_{\nu}` have equal
+  dimension, the principal curvatures of $`i` occur in opposite pairs $`\pm\kappa`, and the
+  generalized $`0`-eigenspaces (in particular $`\ker S_{\nu}`) are $`I`-invariant;
+* for a $`C^2` holomorphic immersion and a normal vector $`\nu`, the opposite points $`i x - \nu`
+  and $`i x + \nu` have equal focal multiplicity at $`x`, one is a nondegenerate critical center at
+  $`x` if and only if the other is, and the squared-distance functions from $`i x - \nu` and
+  $`i x + \nu` have equal {name}`TauCeti.manifoldMorseIndex` at $`x`.
 
-No completeness or finite-dimensionality is assumed on the ambient complex inner product space `F`.
+No completeness or finite-dimensionality is assumed on the ambient complex inner product space $`F`.
 
 ## Main results
 
-* `MDifferentiableAt.normalSubspace_eq_orthogonal_range_mvfderiv` and
-  `MDifferentiableAt.I_smul_mem_normalSubspace_iff`: complex structure on the normal space.
-* `ContMDiffAt.manifoldSecondFundamentalForm_restrictScalars_apply`,
-  `ContMDiffAt.manifoldSecondFundamentalForm_I_smul_left`, and
-  `ContMDiffAt.manifoldSecondFundamentalForm_I_smul_right`: complex bilinearity of the second
-  fundamental form.
-* `ContMDiffAt.manifoldShapeOperator_apply_I_smul`,
-  `ContMDiffAt.manifoldShapeOperator_I_smul_apply`, and
-  `ContMDiffAt.manifoldShapeOperator_apply_ofComplexManifold`: interaction of the shape operator
-  with the complex structure.
-* `ContMDiffAt.finrank_genEigenspace_manifoldShapeOperator_neg`,
-  `ContMDiffAt.hasEigenvalue_manifoldShapeOperator_neg_iff`,
-  `ContMDiffAt.I_smul_mem_genEigenspace_manifoldShapeOperator_zero`, and
-  `ContMDiffAt.ofComplexManifold_mem_genEigenspace_manifoldShapeOperator_zero_iff`: paired
+* {forward}`MDifferentiableAt.normalSubspace_eq_orthogonal_range_mvfderiv` and
+  {forward}`MDifferentiableAt.I_smul_mem_normalSubspace_iff`: complex structure on the normal space.
+* {forward}`ContMDiffAt.manifoldSecondFundamentalForm_restrictScalars_apply`,
+  {forward}`ContMDiffAt.manifoldSecondFundamentalForm_I_smul_left`, and
+  {forward}`ContMDiffAt.manifoldSecondFundamentalForm_I_smul_right`: complex bilinearity of the
+  second fundamental form.
+* {forward}`ContMDiffAt.manifoldShapeOperator_apply_I_smul`,
+  {forward}`ContMDiffAt.manifoldShapeOperator_I_smul_apply`, and
+  {forward}`ContMDiffAt.manifoldShapeOperator_apply_ofComplexManifold`: interaction of the shape
+  operator with the complex structure.
+* {forward}`ContMDiffAt.finrank_genEigenspace_manifoldShapeOperator_neg`,
+  {forward}`ContMDiffAt.hasEigenvalue_manifoldShapeOperator_neg_iff`,
+  {forward}`ContMDiffAt.I_smul_mem_genEigenspace_manifoldShapeOperator_zero`, and
+  {forward}`ContMDiffAt.ofComplexManifold_mem_genEigenspace_manifoldShapeOperator_zero_iff`: paired
   principal curvatures and complex kernel.
-* `ContMDiffAt.finrank_ker_criticalHessian_norm_sq_sub_sub_comp`,
-  `ContMDiffAt.isManifoldNondegenerateCriticalPoint_norm_sq_sub_sub_comp_iff`, and
-  `ContMDiffAt.manifoldMorseIndex_norm_sq_sub_sub_comp`: focal and Morse-index symmetry along
-  normal lines.
+* {forward}`ContMDiffAt.finrank_ker_criticalHessian_norm_sq_sub_sub_comp`,
+  {forward}`ContMDiffAt.isManifoldNondegenerateCriticalPoint_norm_sq_sub_sub_comp_iff`, and
+  {forward}`ContMDiffAt.manifoldMorseIndex_norm_sq_sub_sub_comp`: focal and Morse-index symmetry
+  along normal lines.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §§6–7.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Chapter IX, §2–§3.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §§6–7.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Chapter IX, §2–§3.
 -/
 
 public section
@@ -89,9 +97,10 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [TopologicalSpace M] [ChartedSpace E M] {i : M → F} {x : M}
 
-/-- For a map `i : M → F` which is complex differentiable at `x`, the real normal space
-`TauCeti.normalSubspace 𝓘(ℝ, E) i x` (with respect to `re ⟪·, ·⟫_ℂ`) is the complex orthogonal
-complement `(mvfderiv 𝓘(ℂ, E) i x).rangeᗮ` with scalars restricted to `ℝ`. -/
+/-- For a map $`i : M \to F` which is complex differentiable at {lean}`x`, the real normal space
+{lean}`TauCeti.normalSubspace 𝓘(ℝ, E) i x` (with respect to
+$`\operatorname{re} \langle \cdot, \cdot \rangle_{\mathbb{C}}`) is the complex orthogonal complement
+{lean}`(mvfderiv 𝓘(ℂ, E) i x).rangeᗮ` with scalars restricted to $`\mathbb{R}`. -/
 theorem _root_.MDifferentiableAt.normalSubspace_eq_orthogonal_range_mvfderiv
     (hi : MDifferentiableAt 𝓘(ℂ, E) 𝓘(ℂ, F) i x) :
     normalSubspace 𝓘(ℝ, E) i x = (mvfderiv 𝓘(ℂ, E) i x).rangeᗮ.restrictScalars ℝ := by
@@ -112,7 +121,7 @@ theorem _root_.MDifferentiableAt.normalSubspace_eq_orthogonal_range_mvfderiv
   rw [← orthogonal_range_mvfderiv_eq_normalSubspace, hR, hC,
     hg.orthogonal_range_fderiv_restrictScalars]
 
-/-- The real normal space of a complex-differentiable map is invariant under `I • ·`. -/
+/-- The real normal space of a complex-differentiable map is invariant under $`I \cdot \cdot`. -/
 theorem _root_.MDifferentiableAt.I_smul_mem_normalSubspace_iff
     (hi : MDifferentiableAt 𝓘(ℂ, E) 𝓘(ℂ, F) i x) {ν : F} :
     I • ν ∈ normalSubspace 𝓘(ℝ, E) i x ↔ ν ∈ normalSubspace 𝓘(ℝ, E) i x := by
@@ -150,11 +159,12 @@ private theorem manifoldShapeOperator_eq_shapeOperator_comp_chartAt_symm
       tangentSpaceCastModel 𝓘(ℝ, E) x (manifoldShapeOperator 𝓘(ℝ, E) i x ν v) := rfl
   exact hcast.trans (manifoldShapeOperator_self_apply (E := E) i x ν v)
 
-/-! ### Complex bilinearity of `manifoldSecondFundamentalForm` -/
+/-! ### Complex bilinearity of {name}`manifoldSecondFundamentalForm` -/
 
-/-- **Real vs. complex second fundamental form.** For a map `i : M → F` which is `C²` over `ℂ` at
-`x`, the real second fundamental form `manifoldSecondFundamentalForm 𝓘(ℝ, E) i x` coincides with
-the complex second fundamental form `manifoldSecondFundamentalForm 𝓘(ℂ, E) i x`. -/
+/-- *Real vs. complex second fundamental form.* For a map $`i : M \to F` which is $`C^2` over
+$`\mathbb{C}` at {lean}`x`, the real second fundamental form
+{lean}`manifoldSecondFundamentalForm 𝓘(ℝ, E) i x` coincides with the complex second fundamental form
+{lean}`manifoldSecondFundamentalForm 𝓘(ℂ, E) i x`. -/
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_restrictScalars_apply
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (v w : E) :
     manifoldSecondFundamentalForm 𝓘(ℝ, E) i x v w =
@@ -163,7 +173,7 @@ theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_restrictScalars_apply
     (hi.contDiffAt_comp_chartAt_symm.secondFundamentalForm_restrictScalars_apply v w).trans
       (secondFundamentalForm_comp_chartAt_symm (𝕜 := ℂ) (g := i) (y := x) v w)
 
-/-- For a `C²` holomorphic map, `B(I • v, w) = I • B(v, w)`. -/
+/-- For a $`C^2` holomorphic map, $`B(I \cdot v, w) = I \cdot B(v, w)`. -/
 @[simp]
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_I_smul_left
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (v w : E) :
@@ -176,7 +186,7 @@ theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_I_smul_left
     (congrArg (I • ·) (secondFundamentalForm_comp_chartAt_symm (𝕜 := ℂ) (g := i) (y := x) v w))
   simp
 
-/-- For a `C²` holomorphic map, `B(v, I • w) = I • B(v, w)`. -/
+/-- For a $`C^2` holomorphic map, $`B(v, I \cdot w) = I \cdot B(v, w)`. -/
 @[simp]
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_I_smul_right
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (v w : E) :
@@ -189,7 +199,7 @@ theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_I_smul_right
     (congrArg (I • ·) (secondFundamentalForm_comp_chartAt_symm (𝕜 := ℂ) (g := i) (y := x) v w))
   simp
 
-/-- For a `C²` holomorphic map, `B(I • v, I • w) = -B(v, w)`. -/
+/-- For a $`C^2` holomorphic map, $`B(I \cdot v, I \cdot w) = -B(v, w)`. -/
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_I_smul_I_smul
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (v w : E) :
     manifoldSecondFundamentalForm 𝓘(ℝ, E) i x (I • v) (I • w) =
@@ -197,8 +207,9 @@ theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_I_smul_I_smul
   rw [hi.manifoldSecondFundamentalForm_I_smul_left, hi.manifoldSecondFundamentalForm_I_smul_right,
     smul_smul, I_mul_I, neg_one_smul]
 
-/-- On a smooth complex manifold, `manifoldSecondFundamentalForm 𝓘(ℝ, E) i x` is complex linear in
-the first argument with respect to `SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
+/-- On a smooth complex manifold, {lean}`manifoldSecondFundamentalForm 𝓘(ℝ, E) i x` is complex
+linear in the first argument with respect to
+{lean}`SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
 @[simp]
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_ofComplexManifold_left
     [IsManifold 𝓘(ℂ, E) ∞ M] (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x)
@@ -210,8 +221,9 @@ theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_ofComplexManifold_left
   rw [ofComplexManifold_apply (E := E) x v₀]
   exact hi.manifoldSecondFundamentalForm_I_smul_left v₀ w₀
 
-/-- On a smooth complex manifold, `manifoldSecondFundamentalForm 𝓘(ℝ, E) i x` is complex linear in
-the second argument with respect to `SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
+/-- On a smooth complex manifold, {lean}`manifoldSecondFundamentalForm 𝓘(ℝ, E) i x` is complex
+linear in the second argument with respect to
+{lean}`SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
 @[simp]
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_ofComplexManifold_right
     [IsManifold 𝓘(ℂ, E) ∞ M] (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x)
@@ -223,9 +235,10 @@ theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_ofComplexManifold_right
   rw [ofComplexManifold_apply (E := E) x w₀]
   exact hi.manifoldSecondFundamentalForm_I_smul_right v₀ w₀
 
-/-! ### Anticommutation of `manifoldShapeOperator` with `J` and paired principal curvatures -/
+/-! ### Anticommutation of {name}`manifoldShapeOperator` with $`J` and paired principal curvatures
+-/
 
-/-- **The shape operator of a holomorphic map anticommutes with `I • ·`.** -/
+/-- *The shape operator of a holomorphic map anticommutes with $`I \cdot \cdot`.* -/
 theorem _root_.ContMDiffAt.manifoldShapeOperator_apply_I_smul
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (ν : F) (v : E) :
     tangentSpaceCastModel 𝓘(ℝ, E) x (manifoldShapeOperator 𝓘(ℝ, E) i x ν (I • v)) =
@@ -233,7 +246,7 @@ theorem _root_.ContMDiffAt.manifoldShapeOperator_apply_I_smul
   rw [manifoldShapeOperator_self_apply, manifoldShapeOperator_self_apply,
     hi.contDiffAt_comp_chartAt_symm.shapeOperator_apply_I_smul]
 
-/-- **Rotating the normal vector by `I` rotates the shape operator by `I`.** -/
+/-- *Rotating the normal vector by {name}`I` rotates the shape operator by {name}`I`.* -/
 theorem _root_.ContMDiffAt.manifoldShapeOperator_I_smul_apply
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (ν : F) (v : E) :
     tangentSpaceCastModel 𝓘(ℝ, E) x (manifoldShapeOperator 𝓘(ℝ, E) i x (I • ν) v) =
@@ -241,8 +254,8 @@ theorem _root_.ContMDiffAt.manifoldShapeOperator_I_smul_apply
   rw [manifoldShapeOperator_self_apply, manifoldShapeOperator_self_apply,
     hi.contDiffAt_comp_chartAt_symm.shapeOperator_I_smul_apply]
 
-/-- On a smooth complex manifold, `manifoldShapeOperator 𝓘(ℝ, E) i x ν` anticommutes with
-`SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
+/-- On a smooth complex manifold, {lean}`manifoldShapeOperator 𝓘(ℝ, E) i x ν` anticommutes with
+{lean}`SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
 theorem _root_.ContMDiffAt.manifoldShapeOperator_apply_ofComplexManifold
     [IsManifold 𝓘(ℂ, E) ∞ M] (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (ν : F)
     (v : TangentSpace 𝓘(ℝ, E) x) :
@@ -258,8 +271,8 @@ theorem _root_.ContMDiffAt.manifoldShapeOperator_apply_ofComplexManifold
   rw [hw]
   exact hi.manifoldShapeOperator_apply_I_smul ν v₀
 
-/-- On a smooth complex manifold, `S_{I • ν} = J ∘ S_ν` for
-`J = SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
+/-- On a smooth complex manifold, $`S_{I \cdot \nu} = J \circ S_{\nu}` for
+$`J =` {lean}`SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
 theorem _root_.ContMDiffAt.manifoldShapeOperator_I_smul_apply_eq_ofComplexManifold
     [IsManifold 𝓘(ℂ, E) ∞ M] (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (ν : F)
     (v : TangentSpace 𝓘(ℝ, E) x) :
@@ -274,9 +287,9 @@ theorem _root_.ContMDiffAt.manifoldShapeOperator_I_smul_apply_eq_ofComplexManifo
   rw [hw]
   exact hi.manifoldShapeOperator_I_smul_apply ν v₀
 
-/-- **Paired principal curvatures on a complex manifold.** For a map `i : M → F` which is `C²` over
-`ℂ` at `x`, the generalized `κ`- and `-κ`-eigenspaces of `manifoldShapeOperator 𝓘(ℝ, E) i x ν` have
-the same real dimension. -/
+/-- *Paired principal curvatures on a complex manifold.* For a map $`i : M \to F` which is $`C^2`
+over $`\mathbb{C}` at {lean}`x`, the generalized {lean}`κ`- and $`-\kappa`-eigenspaces of
+{lean}`manifoldShapeOperator 𝓘(ℝ, E) i x ν` have the same real dimension. -/
 theorem _root_.ContMDiffAt.finrank_genEigenspace_manifoldShapeOperator_neg
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (ν : F) (κ : ℝ) (k : ℕ∞) :
     finrank ℝ (genEigenspace (manifoldShapeOperator 𝓘(ℝ, E) i x ν) (-κ) k) =
@@ -289,8 +302,8 @@ theorem _root_.ContMDiffAt.finrank_genEigenspace_manifoldShapeOperator_neg
     ((hi.contDiffAt_comp_chartAt_symm.finrank_genEigenspace_shapeOperator_neg ν κ k).trans
       (congrArg (fun T : Module.End ℝ E ↦ finrank ℝ (genEigenspace T κ k)) hS.symm))
 
-/-- For a map `i : M → F` which is `C²` over `ℂ` at `x`, `-κ` is an eigenvalue of
-`manifoldShapeOperator 𝓘(ℝ, E) i x ν` if and only if `κ` is. -/
+/-- For a map $`i : M \to F` which is $`C^2` over $`\mathbb{C}` at {lean}`x`, $`-\kappa` is an
+eigenvalue of {lean}`manifoldShapeOperator 𝓘(ℝ, E) i x ν` if and only if {lean}`κ` is. -/
 theorem _root_.ContMDiffAt.hasEigenvalue_manifoldShapeOperator_neg_iff
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (ν : F) {κ : ℝ} :
     (manifoldShapeOperator 𝓘(ℝ, E) i x ν).HasEigenvalue (-κ) ↔
@@ -303,8 +316,9 @@ theorem _root_.ContMDiffAt.hasEigenvalue_manifoldShapeOperator_neg_iff
     ((hi.contDiffAt_comp_chartAt_symm.hasEigenvalue_shapeOperator_neg_iff ν).trans
       (congrArg (fun T : Module.End ℝ E ↦ T.HasEigenvalue κ) hS.symm).to_iff)
 
-/-- For a map `i : M → F` which is `C²` over `ℂ` at `x`, the generalized `0`-eigenspaces of
-`manifoldShapeOperator 𝓘(ℝ, E) i x ν` (in particular its kernel) are invariant under `I • ·`. -/
+/-- For a map $`i : M \to F` which is $`C^2` over $`\mathbb{C}` at {lean}`x`, the generalized
+$`0`-eigenspaces of {lean}`manifoldShapeOperator 𝓘(ℝ, E) i x ν` (in particular its kernel) are
+invariant under $`I \cdot \cdot`. -/
 theorem _root_.ContMDiffAt.I_smul_mem_genEigenspace_manifoldShapeOperator_zero
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (ν : F) (k : ℕ∞) {v : E}
     (hv : v ∈ genEigenspace (manifoldShapeOperator 𝓘(ℝ, E) i x ν : Module.End ℝ E) 0 k) :
@@ -312,9 +326,9 @@ theorem _root_.ContMDiffAt.I_smul_mem_genEigenspace_manifoldShapeOperator_zero
   rw [manifoldShapeOperator_eq_shapeOperator_comp_chartAt_symm] at hv ⊢
   exact hi.contDiffAt_comp_chartAt_symm.I_smul_mem_genEigenspace_shapeOperator_zero ν k hv
 
-/-- On a smooth complex manifold, the generalized `0`-eigenspaces of
-`manifoldShapeOperator 𝓘(ℝ, E) i x ν` are preserved by
-`SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
+/-- On a smooth complex manifold, the generalized $`0`-eigenspaces of
+{lean}`manifoldShapeOperator 𝓘(ℝ, E) i x ν` are preserved by
+{lean}`SmoothAlmostComplexStructure.ofComplexManifold E M x`. -/
 @[simp]
 theorem _root_.ContMDiffAt.ofComplexManifold_mem_genEigenspace_manifoldShapeOperator_zero_iff
     [IsManifold 𝓘(ℂ, E) ∞ M] (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (ν : F) (k : ℕ∞)
@@ -337,16 +351,16 @@ theorem _root_.ContMDiffAt.ofComplexManifold_mem_genEigenspace_manifoldShapeOper
 
 omit [FiniteDimensional ℂ E] in
 /-- If the complex derivative of a map into a complex normed space is injective at a point, so is
-its real derivative there: `TauCeti.injective_mvfderiv_restrictScalars` for the self model
-`𝓘(ℂ, E)`, read through `modelWithCornersSelf_restrictScalars`. -/
+its real derivative there: {name}`TauCeti.injective_mvfderiv_restrictScalars` for the self model
+$`\mathcal{I}(\mathbb{C}, E)`, read through {name}`modelWithCornersSelf_restrictScalars`. -/
 private theorem injective_mvfderiv_real_of_complex (h : Injective (mvfderiv 𝓘(ℂ, E) i x)) :
     Injective (mvfderiv 𝓘(ℝ, E) i x) := by
   have hR := TauCeti.injective_mvfderiv_restrictScalars ℝ h
   rwa [modelWithCornersSelf_restrictScalars] at hR
 
-/-- **Symmetric focal multiplicities on a complex manifold.** For a `C²` holomorphic immersion
-`i : M → F` and a normal vector `ν ∈ normalSubspace 𝓘(ℝ, E) i x`, the opposite points `i x - ν` and
-`i x + ν` have equal focal multiplicity at `x`. -/
+/-- *Symmetric focal multiplicities on a complex manifold.* For a $`C^2` holomorphic immersion
+$`i : M \to F` and a normal vector {lean}`ν ∈ normalSubspace 𝓘(ℝ, E) i x`, the opposite points
+{lean}`i x - ν` and {lean}`i x + ν` have equal focal multiplicity at {lean}`x`. -/
 theorem _root_.ContMDiffAt.finrank_ker_criticalHessian_norm_sq_sub_sub_comp
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (h : Injective (mvfderiv 𝓘(ℂ, E) i x)) {ν : F}
     (hν : ν ∈ normalSubspace 𝓘(ℝ, E) i x) :
@@ -365,9 +379,10 @@ theorem _root_.ContMDiffAt.finrank_ker_criticalHessian_norm_sq_sub_sub_comp
     genEigenspace_neg]
   exact hi.finrank_genEigenspace_manifoldShapeOperator_neg ν 1 1
 
-/-- **Symmetric nondegeneracy on a complex manifold.** Along a `C²` holomorphic immersion
-`i : M → F`, `x` is a nondegenerate critical point of `y ↦ ‖i y - (i x - ν)‖²` if and only if `x`
-is a nondegenerate critical point of `y ↦ ‖i y - (i x + ν)‖²`. -/
+/-- *Symmetric nondegeneracy on a complex manifold.* Along a $`C^2` holomorphic immersion
+$`i : M \to F`, {lean}`x` is a nondegenerate critical point of
+$`y \mapsto \|i(y) - (i(x) - \nu)\|^2` if and only if {lean}`x` is a nondegenerate critical point of
+$`y \mapsto \|i(y) - (i(x) + \nu)\|^2`. -/
 theorem _root_.ContMDiffAt.isManifoldNondegenerateCriticalPoint_norm_sq_sub_sub_comp_iff
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (h : Injective (mvfderiv 𝓘(ℂ, E) i x)) (ν : F) :
     IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) (fun y ↦ ‖i y - (i x - ν)‖ ^ 2) x ↔
@@ -380,10 +395,10 @@ theorem _root_.ContMDiffAt.isManifoldNondegenerateCriticalPoint_norm_sq_sub_sub_
     add_sub_cancel_left, manifoldShapeOperator_neg]
   rw [Module.End.hasEigenvalue_neg_iff, hi.hasEigenvalue_manifoldShapeOperator_neg_iff]
 
-/-- **Symmetric Morse indices along a normal line on a complex manifold.** For a `C²` holomorphic
-immersion `i : M → F` and a normal vector `ν ∈ normalSubspace 𝓘(ℝ, E) i x`, the squared-distance
-functions from `i x - ν` and `i x + ν` have equal `TauCeti.manifoldMorseIndex` at `x` (degenerate
-or not). -/
+/-- *Symmetric Morse indices along a normal line on a complex manifold.* For a $`C^2` holomorphic
+immersion $`i : M \to F` and a normal vector {lean}`ν ∈ normalSubspace 𝓘(ℝ, E) i x`, the
+squared-distance functions from {lean}`i x - ν` and {lean}`i x + ν` have equal
+{name}`TauCeti.manifoldMorseIndex` at {lean}`x` (degenerate or not). -/
 theorem _root_.ContMDiffAt.manifoldMorseIndex_norm_sq_sub_sub_comp
     (hi : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i x) (h : Injective (mvfderiv 𝓘(ℂ, E) i x)) {ν : F}
     (hν : ν ∈ normalSubspace 𝓘(ℝ, E) i x) :

@@ -9,57 +9,62 @@ public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Mathlib.Topology.Perfect
 public import Mathlib.Basic.Countable.Small
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting local statements through charts
 
-A function `k` on a charted space is read in the preferred chart at `x` as
-`k ∘ (chartAt H x).symm`, near the coordinate `chartAt H x x`. This file records how such
-representatives transform: under a change of chart, under composition with a continuous map
-between charted spaces, and how punctured neighbourhoods are carried by the inverse chart. These
-are the facts needed to read a local notion of one variable (meromorphy, orders, ...) on a
-charted space in its preferred charts and to check that it is well behaved. Some global properties
-of the model space also pass to the charted space: having no isolated points, having no countable
-set with nonempty interior, being Hausdorff locally, first countability, and, for a Lindelöf charted
-space, second countability and smallness. A property of charts that is local in the sense that it
-holds on a chart as soon as it holds near every point of its source holds on a whole family of
-charts exactly when it holds on a covering subfamily; this is how a notion defined in the preferred
-charts is shown to be independent of the atlas. Finally, the charts of an open subspace extend to
-the whole space, so an atlas is assembled from an atlas of an open subspace and charts at the
-remaining points.
+A function $`k` on a charted space is read in the preferred chart at $`x` as
+$`k \circ (\operatorname{chartAt}(H, x))^{-1}`, near the coordinate
+$`\operatorname{chartAt}(H, x, x)`. This file records how such representatives transform: under a
+change of chart, under composition with a continuous map between charted spaces, and how punctured
+neighbourhoods are carried by the inverse chart. These are the facts needed to read a local notion
+of one variable (meromorphy, orders, ...) on a charted space in its preferred charts and to check
+that it is well behaved. Some global properties of the model space also pass to the charted space:
+having no isolated points, having no countable set with nonempty interior, being Hausdorff locally,
+first countability, and, for a Lindelöf charted space, second countability and smallness. A property
+of charts that is local in the sense that it holds on a chart as soon as it holds near every point
+of its source holds on a whole family of charts exactly when it holds on a covering subfamily; this
+is how a notion defined in the preferred charts is shown to be independent of the atlas. Finally,
+the charts of an open subspace extend to the whole space, so an atlas is assembled from an atlas of
+an open subspace and charts at the remaining points.
 
 ## Main results
 
-* `TauCeti.tendsto_chartAt_symm_nhdsNE`: the inverse of the chart at `x` maps punctured
-  neighbourhoods of `chartAt H x x` into punctured neighbourhoods of `x`.
-* `TauCeti.tendsto_chartAt_nhdsNE`: conversely, the chart at `x` maps punctured neighbourhoods of
-  `x` into punctured neighbourhoods of `chartAt H x x`.
-* `TauCeti.comp_symm_eventuallyEq_comp_chartAt_symm_comp`: the representative of `k` in a chart `e`
-  at `x` is its representative in the preferred chart composed with the transition map.
-* `TauCeti.comp_comp_chartAt_symm_eventuallyEq`: the representative of `k ∘ φ` is the
-  representative of `k` composed with the representative of `φ`.
-* `TauCeti.forall_mem_iff_of_iUnion_source_eq_univ`: a chart-local property holds on every chart
-  of a family exactly when it holds on the charts of a subfamily whose sources cover the space.
-* `TauCeti.nonempty_chartedSpace_of_isOpen`: the charts of an open subspace, together with charts
-  at the points outside it, form an atlas of the whole space;
-  `TauCeti.nonempty_chartedSpace_of_isOpen_of_homeomorph` allows the charts at the points outside
-  it to take values in a homeomorphic model.
-* `TauCeti.chartedSpaceOfOpenParametrizations`: the inverses of a covering family of open
+* {forward}`TauCeti.tendsto_chartAt_symm_nhdsNE`: the inverse of the chart at $`x` maps punctured
+  neighbourhoods of $`\operatorname{chartAt}(H, x, x)` into punctured neighbourhoods of $`x`.
+* {forward}`TauCeti.tendsto_chartAt_nhdsNE`: conversely, the chart at $`x` maps punctured
+  neighbourhoods of $`x` into punctured neighbourhoods of $`\operatorname{chartAt}(H, x, x)`.
+* {forward}`TauCeti.comp_symm_eventuallyEq_comp_chartAt_symm_comp`: the representative of $`k` in a
+  chart $`e` at $`x` is its representative in the preferred chart composed with the transition map.
+* {forward}`TauCeti.comp_comp_chartAt_symm_eventuallyEq`: the representative of $`k \circ \varphi`
+  is the representative of $`k` composed with the representative of $`\varphi`.
+* {forward}`TauCeti.forall_mem_iff_of_iUnion_source_eq_univ`: a chart-local property holds on every
+  chart of a family exactly when it holds on the charts of a subfamily whose sources cover the
+  space.
+* {forward}`TauCeti.nonempty_chartedSpace_of_isOpen`: the charts of an open subspace, together with
+  charts at the points outside it, form an atlas of the whole space;
+  {forward}`TauCeti.nonempty_chartedSpace_of_isOpen_of_homeomorph` allows the charts at the points
+  outside it to take values in a homeomorphic model.
+* {forward}`TauCeti.chartedSpaceOfOpenParametrizations`: the inverses of a covering family of open
   parametrizations form an atlas with a prescribed chart at each point.
-* `ChartedSpace.perfectSpace`: a charted space over a space without isolated points has no
+* {forward}`ChartedSpace.perfectSpace`: a charted space over a space without isolated points has no
   isolated points.
-* `ChartedSpace.firstCountableTopology`: a charted space over a first countable model space is
-  first countable.
-* `ChartedSpace.isEmpty_of_discreteTopology`: so a nonempty discrete space has no atlas modelled on
-  such a space.
-* `ChartedSpace.dense_compl_of_countable`: countable sets have dense complements in a charted
-  space over a model space where they do.
-* `ChartedSpace.exists_opens_mem_t2Space`: a charted space over a Hausdorff model space is locally
-  Hausdorff.
-* `ChartedSpace.secondCountable_of_lindelof`: a Lindelöf charted space over a second-countable
-  model space is second countable.
-* `ChartedSpace.small_of_lindelof`: a Lindelöf charted space over a `v`-small model space is
-  `v`-small, so it has a homeomorphic copy `Shrink.{v} X` in `Type v`.
+* {forward}`ChartedSpace.firstCountableTopology`: a charted space over a first countable model space
+  is first countable.
+* {forward}`ChartedSpace.isEmpty_of_discreteTopology`: so a nonempty discrete space has no atlas
+  modelled on such a space.
+* {forward}`ChartedSpace.dense_compl_of_countable`: countable sets have dense complements in a
+  charted space over a model space where they do.
+* {forward}`ChartedSpace.exists_opens_mem_t2Space`: a charted space over a Hausdorff model space is
+  locally Hausdorff.
+* {forward}`ChartedSpace.secondCountable_of_lindelof`: a Lindelöf charted space over a
+  second-countable model space is second countable.
+* {forward}`ChartedSpace.small_of_lindelof`: a Lindelöf charted space over a $`v`-small model space
+  is $`v`-small, so it has a homeomorphic copy {forward_lean}`Shrink.{v} X` in
+  {forward_lean}`Type v`.
 -/
 
 public section
@@ -73,28 +78,28 @@ namespace TauCeti
 variable {H H' X Y : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace X]
   [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H' Y] {x : X}
 
-/-- The inverse of the chart at `x` maps punctured neighbourhoods of `chartAt H x x` into
-punctured neighbourhoods of `x`. -/
+/-- The inverse of the chart at {lean}`x` maps punctured neighbourhoods of {lean}`chartAt H x x`
+into punctured neighbourhoods of {lean}`x`. -/
 theorem tendsto_chartAt_symm_nhdsNE (x : X) :
     Tendsto (chartAt H x).symm (𝓝[≠] (chartAt H x x)) (𝓝[≠] x) :=
   (chartAt H x).tendsto_symm_nhdsNE (mem_chart_source H x)
 
-/-- The chart at `x` maps punctured neighbourhoods of `x` into punctured neighbourhoods of
-`chartAt H x x`. -/
+/-- The chart at {lean}`x` maps punctured neighbourhoods of {lean}`x` into punctured neighbourhoods
+of {lean}`chartAt H x x`. -/
 theorem tendsto_chartAt_nhdsNE (x : X) :
     Tendsto (chartAt H x) (𝓝[≠] x) (𝓝[≠] (chartAt H x x)) :=
   (chartAt H x).tendsto_nhdsNE (mem_chart_source H x)
 
-/-- Near `e x`, the representative of `k` in a chart `e` is its representative in the preferred
-chart at `x`, composed with the transition map from `e` to that chart. -/
+/-- Near {lean}`e x`, the representative of {lean}`k` in a chart {lean}`e` is its representative in
+the preferred chart at {lean}`x`, composed with the transition map from {lean}`e` to that chart. -/
 theorem comp_symm_eventuallyEq_comp_chartAt_symm_comp {α : Type*} (k : X → α)
     {e : OpenPartialHomeomorph X H} (hx : x ∈ e.source) :
     k ∘ e.symm =ᶠ[𝓝 (e x)] (k ∘ (chartAt H x).symm) ∘ (chartAt H x ∘ e.symm) := by
   filter_upwards [(e.tendsto_symm hx).eventually (chart_source_mem_nhds H x)] with z hz
   simp [(chartAt H x).left_inv hz]
 
-/-- Near `chartAt H x x`, the representative of `k ∘ φ` is the representative of `k` composed with
-the representative of `φ`. -/
+/-- Near {lean}`chartAt H x x`, the representative of $`k \circ \varphi` is the representative of
+{lean}`k` composed with the representative of {lean}`φ`. -/
 theorem comp_comp_chartAt_symm_eventuallyEq {α : Type*} (k : Y → α) {φ : X → Y}
     (hφ : ContinuousAt φ x) :
     (k ∘ φ) ∘ (chartAt H x).symm =ᶠ[𝓝 (chartAt H x x)]
@@ -108,8 +113,8 @@ section T2
 
 variable [T2Space X]
 
-/-- In a Hausdorff charted space, finitely many distinct points `p i` have pairwise disjoint open
-neighbourhoods `V i` inside the domains of the charts at them. -/
+/-- In a Hausdorff charted space, finitely many distinct points $`p(i)` have pairwise disjoint open
+neighbourhoods $`V(i)` inside the domains of the charts at them. -/
 theorem exists_pairwise_disjoint_isOpen_subset_chartAt_source {ι : Type*} [Finite ι]
     {p : ι → X} (hinj : Function.Injective p) :
     ∃ V : ι → Set X, (∀ i, IsOpen (V i)) ∧ (∀ i, V i ⊆ (chartAt H (p i)).source) ∧
@@ -124,10 +129,10 @@ theorem exists_pairwise_disjoint_isOpen_subset_chartAt_source {ι : Type*} [Fini
 end T2
 
 omit [ChartedSpace H X] in
-/-- **Chart-local properties.** Let `Q` be a property of the charts of a family `A` that holds on a
-chart of `A` as soon as every point of its source lies in the source of a chart of `A` with `Q`.
-Then `Q` holds on every chart of `A` exactly when it holds on the charts of a subfamily of `A`
-whose sources cover the space. -/
+/-- *Chart-local properties.* Let {lean}`Q` be a property of the charts of a family {lean}`A` that
+holds on a chart of {lean}`A` as soon as every point of its source lies in the source of a chart of
+{lean}`A` with {lean}`Q`. Then {lean}`Q` holds on every chart of {lean}`A` exactly when it holds on
+the charts of a subfamily of {lean}`A` whose sources cover the space. -/
 theorem forall_mem_iff_of_iUnion_source_eq_univ {A : Set (OpenPartialHomeomorph X H)}
     {Q : OpenPartialHomeomorph X H → Prop}
     (hQ : ∀ e' ∈ A, (∀ x ∈ e'.source, ∃ e ∈ A, x ∈ e.source ∧ Q e) → Q e') {ι : Sort*}
@@ -139,9 +144,9 @@ theorem forall_mem_iff_of_iUnion_source_eq_univ {A : Set (OpenPartialHomeomorph 
   exact ⟨e i, he i, hi, h i⟩
 
 omit [ChartedSpace H X] in
-/-- **Charts from an open subspace.** A space has an atlas modelled on `H` as soon as an open
-subspace `U` has one and every point outside `U` lies in the source of some open partial
-homeomorphism to `H`: the charts of `U` extend along the inclusion of `U`. -/
+/-- *Charts from an open subspace.* A space has an atlas modelled on {lean}`H` as soon as an open
+subspace {lean}`U` has one and every point outside {lean}`U` lies in the source of some open partial
+homeomorphism to {lean}`H`: the charts of {lean}`U` extend along the inclusion of {lean}`U`. -/
 theorem nonempty_chartedSpace_of_isOpen {U : Set X} (hU : IsOpen U) [ChartedSpace H U]
     (h : ∀ x ∉ U, ∃ e : OpenPartialHomeomorph X H, x ∈ e.source) :
     Nonempty (ChartedSpace H X) := by
@@ -159,10 +164,11 @@ theorem nonempty_chartedSpace_of_isOpen {U : Set X} (hU : IsOpen U) [ChartedSpac
     chart_mem_atlas := Set.mem_range_self }⟩
 
 omit [ChartedSpace H X] in
-/-- **Charts from an open subspace, through a change of model.** As
-`TauCeti.nonempty_chartedSpace_of_isOpen`, when the points outside `U` lie in the sources of open
-partial homeomorphisms to a model `H'` homeomorphic to `H`, such as `ℝ` for the charts of a curve
-on `EuclideanSpace ℝ (Fin 1)`. -/
+/-- *Charts from an open subspace, through a change of model.* As
+{name}`TauCeti.nonempty_chartedSpace_of_isOpen`, when the points outside {lean}`U` lie in the
+sources of open partial homeomorphisms to a model {lean}`H'` homeomorphic to {lean}`H`, such as
+$`\mathbb{R}` for the charts of a curve on
+$`\operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(1))`. -/
 theorem nonempty_chartedSpace_of_isOpen_of_homeomorph {H' : Type*} [TopologicalSpace H']
     (φ : H' ≃ₜ H) {U : Set X} (hU : IsOpen U) [ChartedSpace H U]
     (h : ∀ x ∉ U, ∃ e : OpenPartialHomeomorph X H', x ∈ e.source) :
@@ -175,8 +181,8 @@ section OpenParametrizations
 
 variable {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] {ι : Sort*}
 
-/-- The inverses of all supplied open parametrizations form the atlas. At `x`, the
-preferred chart is the inverse of the parametrization selected by `iAt x`. -/
+/-- The inverses of all supplied open parametrizations form the atlas. At $`x`, the
+preferred chart is the inverse of the parametrization selected by $`\operatorname{iAt}(x)`. -/
 @[instance_reducible]
 def chartedSpaceOfOpenParametrizations (F : ι → OpenPartialHomeomorph H M) (iAt : M → ι)
     (hcover : ∀ x, x ∈ (F (iAt x)).target) : ChartedSpace H M where
@@ -217,13 +223,13 @@ end OpenParametrizations
 end TauCeti
 
 /-- A charted space over a space without isolated points has no isolated points: the chart at
-`x` sends `x` to a point that is not isolated. -/
+$`x` sends $`x` to a point that is not isolated. -/
 theorem ChartedSpace.perfectSpace {H X : Type*} [TopologicalSpace H] [PerfectSpace H]
     [TopologicalSpace X] [ChartedSpace H X] : PerfectSpace X :=
   perfectSpace_iff_forall_not_isolated.2 fun x ↦ (chartAt H x).nhdsNE_neBot (mem_chart_source H x)
 
-/-- A charted space over a first countable space is first countable: the neighbourhoods of `x` are
-the images under the inverse of the chart at `x` of those of `chartAt H x x`. -/
+/-- A charted space over a first countable space is first countable: the neighbourhoods of $`x` are
+the images under the inverse of the chart at $`x` of those of $`\operatorname{chartAt}(H, x, x)`. -/
 theorem ChartedSpace.firstCountableTopology {H X : Type*} [TopologicalSpace H]
     [FirstCountableTopology H] [TopologicalSpace X] [ChartedSpace H X] :
     FirstCountableTopology X :=
@@ -232,9 +238,10 @@ theorem ChartedSpace.firstCountableTopology {H X : Type*} [TopologicalSpace H]
     infer_instance⟩
 
 /-- Countable sets have dense complements in a charted space whose model space has this property,
-such as a nontrivial real vector space (`Set.Countable.dense_compl`): a nonempty open set read in
-a chart is a nonempty open set of the model space, so it is not covered by the image of a
-countable set. -/
+such as a nontrivial real vector space
+({name (scope := "Mathlib.Topology.Algebra.Module.Cardinality")}`Set.Countable.dense_compl`): a
+nonempty open set read in a chart is a nonempty open set of the model space, so it is not covered by
+the image of a countable set. -/
 theorem ChartedSpace.dense_compl_of_countable {H X : Type*} [TopologicalSpace H]
     [TopologicalSpace X] [ChartedSpace H X] (hH : ∀ t : Set H, t.Countable → Dense tᶜ)
     {s : Set X} (hs : s.Countable) : Dense sᶜ := by
@@ -247,7 +254,8 @@ theorem ChartedSpace.dense_compl_of_countable {H X : Type*} [TopologicalSpace H]
   exact ⟨e.symm y, hyU, fun h ↦ hys ⟨e.symm y, h, e.right_inv hyt⟩⟩
 
 /-- A nonempty discrete space has no atlas modelled on a space without isolated points: every point
-of a charted space over such a space is a limit of other points (`ChartedSpace.perfectSpace`). -/
+of a charted space over such a space is a limit of other points ({name}`ChartedSpace.perfectSpace`).
+-/
 theorem ChartedSpace.isEmpty_of_discreteTopology (H X : Type*) [TopologicalSpace H]
     [PerfectSpace H] [TopologicalSpace X] [DiscreteTopology X] [Nonempty X] :
     IsEmpty (ChartedSpace H X) := by
@@ -273,8 +281,8 @@ theorem ChartedSpace.secondCountable_of_lindelof (H X : Type*) [TopologicalSpace
     fun x ↦ chart_source_mem_nhds H x
   exact ChartedSpace.secondCountable_of_countable_cover H hsU hsc
 
-/-- A Lindelöf charted space over a `v`-small model space is `v`-small: countably many chart domains
-cover it, and each chart domain injects into the model space. -/
+/-- A Lindelöf charted space over a $`v`-small model space is $`v`-small: countably many chart
+domains cover it, and each chart domain injects into the model space. -/
 theorem ChartedSpace.small_of_lindelof (H X : Type*) [TopologicalSpace H] [Small.{v} H]
     [TopologicalSpace X] [ChartedSpace H X] [LindelofSpace X] : Small.{v} X := by
   obtain ⟨s, hsc, hsU⟩ := LindelofSpace.elim_nhds_subcover (fun x : X ↦ (chartAt H x).source)

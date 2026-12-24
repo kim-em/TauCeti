@@ -12,54 +12,63 @@ public import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 public import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 public import TauCeti.Geometry.Manifold.ExtChartAt.ModelCoordinate
 public import TauCeti.Order.Filter.Germ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic germs on a manifold and under changes of charts
 
 The scalar analytic germ rings in two analytic charts at the same manifold point are
-canonically isomorphic. `ModelWithCorners.analyticGermsEquiv` is pullback by the analytic
+canonically isomorphic. {forward}`ModelWithCorners.analyticGermsEquiv` is pullback by the analytic
 change of extended charts. It has an explicit representative formula, reverses when the
 charts are exchanged, and satisfies the identity and cocycle laws. Thus local analytic
 functions can be transported without retaining a particular chart or neighborhood.
 
 For a scalar analytic function on the manifold,
-`analyticGermsEquiv_ofAnalyticAt_comp_extend_symm_of_contMDiffAt` identifies its two chart
-representatives. In particular, equality of the local functions can be tested
-in either chart.
+{forward (full := ModelWithCorners.analyticGermsEquiv_ofAnalyticAt_comp_extend_symm_of_contMDiffAt)}`analyticGermsEquiv_ofAnalyticAt_comp_extend_symm_of_contMDiffAt`
+identifies its two chart representatives. In particular, equality of the local functions can be
+tested in either chart.
 
-The ring of analytic germs of the manifold itself, `ModelWithCorners.analyticGerms I x`, is the
-subring of germs at `x` of scalar functions on `M` that are `C^ω` at `x`; it needs no chart to
-define. A `C^ω` map of manifolds pulls germs back (`ModelWithCorners.analyticGerms.pullback`),
-functorially, and locally inverse `C^ω` maps give ring isomorphisms
-(`ModelWithCorners.analyticGerms.equivOfInverse`). For a chart `e` of the maximal `C^ω` atlas at
-`x`, taking chart representatives is a ring isomorphism
-`ModelWithCorners.analyticGermsChartEquiv` onto `TauCeti.analyticGerms 𝕜 (I (e x))`. The
-isomorphisms of two charts differ by `analyticGermsEquiv`, and they turn pullback along a map into
-pullback along its coordinate expression. On a normed space with its trivial model the ring is
-`TauCeti.analyticGerms` (`ModelWithCorners.analyticGerms_modelWithCornersSelf`).
+The ring of analytic germs of the manifold itself, {forward}`ModelWithCorners.analyticGerms` of $`I`
+and $`x`, is the subring of germs at $`x` of scalar functions on $`M` that are $`C^{\omega}` at
+$`x`; it needs no chart to define. A $`C^{\omega}` map of manifolds pulls germs back
+({forward}`ModelWithCorners.analyticGerms.pullback`), functorially, and locally inverse
+$`C^{\omega}` maps give ring isomorphisms
+({forward}`ModelWithCorners.analyticGerms.equivOfInverse`). For a chart $`e` of the maximal
+$`C^{\omega}` atlas at $`x`, taking chart representatives is a ring isomorphism
+{forward}`ModelWithCorners.analyticGermsChartEquiv` onto {name}`TauCeti.analyticGerms` at $`I(e(x))`
+over $`𝕜`. The isomorphisms of two charts differ by
+{forward (full := ModelWithCorners.analyticGermsEquiv)}`analyticGermsEquiv`, and they turn pullback
+along a map into pullback along its coordinate expression. On a normed space with its trivial model
+the ring is {name}`TauCeti.analyticGerms`
+({forward}`ModelWithCorners.analyticGerms_modelWithCornersSelf`).
 
-For a model `ι → ℝ`, `ModelWithCorners.analyticGermsComplexify` complexifies a germ through a
-chart by `TauCeti.analyticGerms.complexify`. It is injective, its image consists of the
-holomorphic germs commuting with complex conjugation, and the complexifications through two charts
-correspond under pullback along a holomorphic extension of the change of coordinates. This is the
-local compatibility needed to glue chartwise complexifications of a real-analytic manifold.
+For a model $`\iota \to \mathbb{R}`, {forward}`ModelWithCorners.analyticGermsComplexify`
+complexifies a germ through a chart by {name}`TauCeti.analyticGerms.complexify`. It is injective,
+its image consists of the holomorphic germs commuting with complex conjugation, and the
+complexifications through two charts correspond under pullback along a holomorphic extension of the
+change of coordinates. This is the local compatibility needed to glue chartwise complexifications of
+a real-analytic manifold.
 
-The germ ring of the manifold, its pullback and `ModelWithCorners.analyticGerms.equivOfInverse`
-need no assumption on the model. The chart material (`analyticGermsEquiv`,
-`analyticGermsChartEquiv` and its consequences) assumes a boundaryless model, so that the
-transition domains are neighborhoods in the full normed model space. Complexification assumes a
-finite-coordinate model `ι → ℝ` with `[Fintype ι]`; otherwise no finite-dimensionality or
-countability assumption is needed.
-The construction uses `TauCeti.analyticGerms.pullback` and its local-inverse equivalence;
-complexification compatibility comes from `TauCeti.analyticGerms.complexify_pullback`.
-For complex manifolds, `TauCeti.holomorphicStructureSheaf` describes holomorphic germs as
-categorical stalks, compared with function germs by
-`TauCeti.holomorphicStructureSheaf.toFilterGerm`; the rings here are subrings of function germs,
-over any nontrivially normed field.
+The germ ring of the manifold, its pullback and
+{forward}`ModelWithCorners.analyticGerms.equivOfInverse` need no assumption on the model. The chart
+material ({forward (full := ModelWithCorners.analyticGermsEquiv)}`analyticGermsEquiv`,
+{forward (full := ModelWithCorners.analyticGermsChartEquiv)}`analyticGermsChartEquiv` and its
+consequences) assumes a boundaryless model, so that the transition domains are neighborhoods in the
+full normed model space. Complexification assumes a finite-coordinate model $`\iota \to \mathbb{R}`
+with {forward_lean}`[Fintype ι]`; otherwise no finite-dimensionality or countability assumption is
+needed. The construction uses {name}`TauCeti.analyticGerms.pullback` and its local-inverse
+equivalence; complexification compatibility comes from
+{name}`TauCeti.analyticGerms.complexify_pullback`. For complex manifolds,
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.Basic")}`TauCeti.holomorphicStructureSheaf`
+describes holomorphic germs as categorical stalks, compared with function germs by
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.Germ")}`TauCeti.holomorphicStructureSheaf.toFilterGerm`;
+the rings here are subrings of function germs, over any nontrivially normed field.
 
 ## References
 
-* H. Whitney and F. Bruhat, *Quelques propriétés fondamentales des ensembles analytiques-réels*,
+* H. Whitney and F. Bruhat, _Quelques propriétés fondamentales des ensembles analytiques-réels_,
   Comment. Math. Helv. 33 (1959), §1.
 -/
 
@@ -195,8 +204,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace ModelWithCorners
 
-/-- The ring of analytic germs of `M` at `x`: the germs at `x` of the scalar functions on `M`
-that are `C^ω` at `x`, inside the ring of all function germs at `x`. -/
+/-- The ring of analytic germs of {lean}`M` at {lean}`x`: the germs at {lean}`x` of the scalar
+functions on {lean}`M` that are $`C^{\omega}` at {lean}`x`, inside the ring of all function germs at
+{lean}`x`. -/
 def analyticGerms (x : M) : Subring (Germ (𝓝 x) 𝕜) where
   carrier := {φ | ∃ f : M → 𝕜, ContMDiffAt I 𝓘(𝕜) ω f x ∧ (f : Germ (𝓝 x) 𝕜) = φ}
   zero_mem' := ⟨0, contMDiffAt_const, rfl⟩
@@ -213,13 +223,14 @@ def analyticGerms (x : M) : Subring (Germ (𝓝 x) 𝕜) where
 
 variable {I}
 
-/-- Membership in the analytic germ ring of `M` means having a representative that is `C^ω` at the
-base point. -/
+/-- Membership in the analytic germ ring of {lean}`M` means having a representative that is
+$`C^{\omega}` at the base point. -/
 theorem mem_analyticGerms_iff {φ : Germ (𝓝 x) 𝕜} :
     φ ∈ I.analyticGerms x ↔ ∃ f : M → 𝕜, ContMDiffAt I 𝓘(𝕜) ω f x ∧ (f : Germ (𝓝 x) 𝕜) = φ :=
   Iff.rfl
 
-/-- A function has an analytic germ on `M` exactly when it is `C^ω` at the base point. -/
+/-- A function has an analytic germ on {lean}`M` exactly when it is $`C^{\omega}` at the base point.
+-/
 @[simp]
 theorem coe_mem_analyticGerms {f : M → 𝕜} :
     (f : Germ (𝓝 x) 𝕜) ∈ I.analyticGerms x ↔ ContMDiffAt I 𝓘(𝕜) ω f x :=
@@ -237,7 +248,7 @@ theorem analyticGerms_modelWithCornersSelf [CompleteSpace 𝕜] (a : E) :
 
 namespace analyticGerms
 
-/-- The germ of a function that is `C^ω` at the base point. -/
+/-- The germ of a function that is $`C^{\omega}` at the base point. -/
 def ofContMDiffAt (f : M → 𝕜) (hf : ContMDiffAt I 𝓘(𝕜) ω f x) : I.analyticGerms x :=
   ⟨f, coe_mem_analyticGerms.2 hf⟩
 
@@ -278,20 +289,22 @@ theorem ofContMDiffAt_sub (f g : M → 𝕜) (hf : ContMDiffAt I 𝓘(𝕜) ω f
     (hg : ContMDiffAt I 𝓘(𝕜) ω g x) :
     ofContMDiffAt (f - g) (hf.sub hg) = ofContMDiffAt f hf - ofContMDiffAt g hg := (rfl)
 
-/-- Two `C^ω` representatives define the same germ exactly when they agree near the base point. -/
+/-- Two $`C^{\omega}` representatives define the same germ exactly when they agree near the base
+point. -/
 @[simp]
 theorem ofContMDiffAt_eq_ofContMDiffAt_iff {f g : M → 𝕜} {hf : ContMDiffAt I 𝓘(𝕜) ω f x}
     {hg : ContMDiffAt I 𝓘(𝕜) ω g x} :
     ofContMDiffAt f hf = ofContMDiffAt g hg ↔ f =ᶠ[𝓝 x] g := by
   rw [Subtype.ext_iff, coe_ofContMDiffAt, coe_ofContMDiffAt, coe_eq]
 
-/-- Eventually equal `C^ω` functions represent the same analytic germ. -/
+/-- Eventually equal $`C^{\omega}` functions represent the same analytic germ. -/
 theorem ofContMDiffAt_congr {f g : M → 𝕜} {hf : ContMDiffAt I 𝓘(𝕜) ω f x}
     {hg : ContMDiffAt I 𝓘(𝕜) ω g x} (h : f =ᶠ[𝓝 x] g) :
     ofContMDiffAt f hf = ofContMDiffAt g hg :=
   ofContMDiffAt_eq_ofContMDiffAt_iff.2 h
 
-/-- Every analytic germ of `M` is the germ of a function that is `C^ω` at the base point. -/
+/-- Every analytic germ of {lean}`M` is the germ of a function that is $`C^{\omega}` at the base
+point. -/
 theorem exists_ofContMDiffAt (φ : I.analyticGerms x) :
     ∃ (f : M → 𝕜) (hf : ContMDiffAt I 𝓘(𝕜) ω f x), ofContMDiffAt f hf = φ := by
   obtain ⟨f, hf, hφ⟩ := mem_analyticGerms_iff.1 φ.property
@@ -299,7 +312,7 @@ theorem exists_ofContMDiffAt (φ : I.analyticGerms x) :
 
 /-! #### Pullback along analytic maps -/
 
-/-- Pullback of analytic germs along a map of manifolds that is `C^ω` at the base point. -/
+/-- Pullback of analytic germs along a map of manifolds that is $`C^{\omega}` at the base point. -/
 def pullback (g : M → M') (hg : ContMDiffAt I I' ω g x) (hgx : g x = y) :
     I'.analyticGerms y →+* I.analyticGerms x :=
   (compTendstoRingHom g (hgx ▸ hg.continuousAt.tendsto)).restrict _ _ fun φ hφ ↦ by
@@ -314,7 +327,7 @@ theorem coe_pullback (g : M → M') (hg : ContMDiffAt I I' ω g x) (hgx : g x = 
       (φ : Germ (𝓝 y) 𝕜).compTendsto g (hgx ▸ hg.continuousAt.tendsto) :=
   (RingHom.coe_restrict_apply _ _ _ _ φ).trans (compTendstoRingHom_apply _ _ _)
 
-/-- Pullback sends the germ of `f` to the germ of its composition. -/
+/-- Pullback sends the germ of {lean}`f` to the germ of its composition. -/
 @[simp]
 theorem pullback_ofContMDiffAt (g : M → M') (hg : ContMDiffAt I I' ω g x) (hgx : g x = y)
     (f : M' → 𝕜) (hf : ContMDiffAt I' 𝓘(𝕜) ω f y) :
@@ -386,10 +399,10 @@ section Chart
 variable [I.Boundaryless] [CompleteSpace 𝕜] {e e' : OpenPartialHomeomorph M H}
 
 variable (I) in
-/-- For a chart `e` of the maximal `C^ω` atlas at `x`, taking chart representatives identifies the
-analytic germs of `M` at `x` with the analytic germs of the model at the coordinate of `x`: it is
-pullback along the inverse of the extended chart, whose inverse is pullback along the extended
-chart. -/
+/-- For a chart {lean}`e` of the maximal $`C^{\omega}` atlas at {lean}`x`, taking chart
+representatives identifies the analytic germs of {lean}`M` at {lean}`x` with the analytic germs of
+the model at the coordinate of {lean}`x`: it is pullback along the inverse of the extended chart,
+whose inverse is pullback along the extended chart. -/
 def analyticGermsChartEquiv (he : e ∈ maximalAtlas I ω M) (hx : x ∈ e.source) :
     I.analyticGerms x ≃+* TauCeti.analyticGerms 𝕜 (I (e x)) :=
   have hleft : e.extend I ∘ (e.extend I).symm =ᶠ[𝓝 (I (e x))] id :=
@@ -401,8 +414,8 @@ def analyticGermsChartEquiv (he : e ∈ maximalAtlas I ω M) (hx : x ∈ e.sourc
     (e.contMDiffAt_extend he hx) (e.extend_symm_apply_of_mem_source hx) hleft hright).trans
     (RingEquiv.subringCongr (analyticGerms_modelWithCornersSelf (I (e x))))
 
-/-- The chart representative of an analytic germ of `M` is its pullback along the inverse of the
-extended chart. -/
+/-- The chart representative of an analytic germ of {lean}`M` is its pullback along the inverse of
+the extended chart. -/
 @[simp]
 theorem coe_analyticGermsChartEquiv (he : e ∈ maximalAtlas I ω M) (hx : x ∈ e.source)
     (φ : I.analyticGerms x) :
@@ -416,7 +429,7 @@ theorem coe_analyticGermsChartEquiv (he : e ∈ maximalAtlas I ω M) (hx : x ∈
   exact (congrArg Subtype.val (analyticGerms.equivOfInverse_apply _ _ _ _ _ _ _ φ)).trans
     (analyticGerms.coe_pullback _ _ _ φ)
 
-/-- The chart representative of the germ of a `C^ω` function is the germ of its coordinate
+/-- The chart representative of the germ of a $`C^{\omega}` function is the germ of its coordinate
 expression. -/
 @[simp]
 theorem analyticGermsChartEquiv_ofContMDiffAt (he : e ∈ maximalAtlas I ω M) (hx : x ∈ e.source)
@@ -427,8 +440,8 @@ theorem analyticGermsChartEquiv_ofContMDiffAt (he : e ∈ maximalAtlas I ω M) (
   rw [Subtype.ext_iff, coe_analyticGermsChartEquiv, analyticGerms.coe_ofContMDiffAt,
     coe_compTendsto, TauCeti.analyticGerms.coe_ofAnalyticAt]
 
-/-- The germ on `M` corresponding to an analytic germ of the model is the germ of its composition
-with the extended chart. -/
+/-- The germ on {lean}`M` corresponding to an analytic germ of the model is the germ of its
+composition with the extended chart. -/
 @[simp]
 theorem analyticGermsChartEquiv_symm_ofAnalyticAt (he : e ∈ maximalAtlas I ω M)
     (hx : x ∈ e.source) (f : E → 𝕜) (hf : AnalyticAt 𝕜 f (I (e x))) :
@@ -442,7 +455,7 @@ theorem analyticGermsChartEquiv_symm_ofAnalyticAt (he : e ∈ maximalAtlas I ω 
   exact (congrArg f ((e.extend I).right_inv hz)).symm
 
 /-- Chart representatives in two charts correspond under the chart transport
-`ModelWithCorners.analyticGermsEquiv`, which is pullback by the change of coordinates. -/
+{name}`ModelWithCorners.analyticGermsEquiv`, which is pullback by the change of coordinates. -/
 @[simp]
 theorem analyticGermsChartEquiv_trans_analyticGermsEquiv (he : e ∈ maximalAtlas I ω M)
     (he' : e' ∈ maximalAtlas I ω M) (hx : x ∈ e.source) (hx' : x ∈ e'.source) :
@@ -454,8 +467,9 @@ theorem analyticGermsChartEquiv_trans_analyticGermsEquiv (he : e ∈ maximalAtla
     analyticGermsChartEquiv_ofContMDiffAt]
   exact I.analyticGermsEquiv_ofAnalyticAt_comp_extend_symm_of_contMDiffAt hf he he' hx hx'
 
-/-- In charts `e` at `x` and `e'` at `y = g x`, pullback of analytic germs along a `C^ω` map `g`
-of manifolds is pullback along its coordinate expression `e' ∘ g ∘ e⁻¹`. -/
+/-- In charts {lean}`e` at {lean}`x` and {lean}`e'` at {lean}`y = g x`, pullback of analytic germs
+along a $`C^{\omega}` map {lean}`g` of manifolds is pullback along its coordinate expression
+$`e' \circ g \circ e^{-1}`. -/
 theorem analyticGermsChartEquiv_pullback [I'.Boundaryless] {e' : OpenPartialHomeomorph M' H'}
     (he : e ∈ maximalAtlas I ω M) (he' : e' ∈ maximalAtlas I' ω M') (hx : x ∈ e.source)
     (hy : y ∈ e'.source) (g : M → M') (hg : ContMDiffAt I I' ω g x) (hgx : g x = y)
@@ -497,9 +511,9 @@ variable {ι : Type*} [Fintype ι] {H : Type*} [TopologicalSpace H]
 namespace ModelWithCorners
 
 variable (I) in
-/-- The complexification of the analytic germs of `M` at `x` through a chart `e` of the maximal
-`C^ω` atlas: the complexification of the chart representative, a holomorphic germ at the
-complexified coordinate of `x`. -/
+/-- The complexification of the analytic germs of {lean}`M` at {lean}`x` through a chart {lean}`e`
+of the maximal $`C^{\omega}` atlas: the complexification of the chart representative, a holomorphic
+germ at the complexified coordinate of {lean}`x`. -/
 noncomputable def analyticGermsComplexify (he : e ∈ maximalAtlas I ω M) (hx : x ∈ e.source) :
     I.analyticGerms x →+* TauCeti.analyticGerms ℂ (fun i ↦ (I (e x) i : ℂ)) :=
   (TauCeti.analyticGerms.complexify (I (e x))).comp (I.analyticGermsChartEquiv he hx).toRingHom
@@ -510,9 +524,9 @@ theorem analyticGermsComplexify_apply (he : e ∈ maximalAtlas I ω M) (hx : x �
     I.analyticGermsComplexify he hx φ =
       TauCeti.analyticGerms.complexify (I (e x)) (I.analyticGermsChartEquiv he hx φ) := (rfl)
 
-/-- A holomorphic function represents the complexification through `e` of the germ of a `C^ω`
-function exactly when, near the coordinate of `x`, its values at real points are those of the
-coordinate expression of the function. -/
+/-- A holomorphic function represents the complexification through {lean}`e` of the germ of a
+$`C^{\omega}` function exactly when, near the coordinate of {lean}`x`, its values at real points are
+those of the coordinate expression of the function. -/
 theorem analyticGermsComplexify_ofContMDiffAt_eq_iff (he : e ∈ maximalAtlas I ω M)
     (hx : x ∈ e.source) (f : M → ℝ) (hf : ContMDiffAt I 𝓘(ℝ) ω f x) (F : (ι → ℂ) → ℂ)
     (hF : AnalyticAt ℂ F (fun i ↦ (I (e x) i : ℂ))) :
@@ -528,8 +542,8 @@ theorem analyticGermsComplexify_injective (he : e ∈ maximalAtlas I ω M) (hx :
     Function.Injective (I.analyticGermsComplexify he hx) :=
   (TauCeti.analyticGerms.complexify_injective _).comp (I.analyticGermsChartEquiv he hx).injective
 
-/-- **Change of charts.** The complexifications of an analytic germ of `M` through two charts
-correspond under pullback along any holomorphic extension `G` of the change of coordinates. -/
+/-- *Change of charts.* The complexifications of an analytic germ of {lean}`M` through two charts
+correspond under pullback along any holomorphic extension {lean}`G` of the change of coordinates. -/
 theorem analyticGermsComplexify_eq_pullback (he : e ∈ maximalAtlas I ω M)
     (he' : e' ∈ maximalAtlas I ω M) (hx : x ∈ e.source) (hx' : x ∈ e'.source)
     (G : (ι → ℂ) → ι → ℂ) (hG : AnalyticAt ℂ G (fun i ↦ (I (e x) i : ℂ)))
@@ -545,8 +559,8 @@ theorem analyticGermsComplexify_eq_pullback (he : e ∈ maximalAtlas I ω M)
     analyticGermsEquiv_apply]
   exact TauCeti.analyticGerms.complexify_pullback _ _ _ G hG hGr _
 
-/-- **Change of charts.** The change of coordinates between two charts has a holomorphic
-extension near the complexified coordinate of `x`, and pullback along it carries the
+/-- *Change of charts.* The change of coordinates between two charts has a holomorphic
+extension near the complexified coordinate of {lean}`x`, and pullback along it carries the
 complexifications through the second chart to those through the first. -/
 theorem exists_analyticGermsComplexify_eq_pullback (he : e ∈ maximalAtlas I ω M)
     (he' : e' ∈ maximalAtlas I ω M) (hx : x ∈ e.source) (hx' : x ∈ e'.source) :
@@ -565,7 +579,7 @@ theorem exists_analyticGermsComplexify_eq_pullback (he : e ∈ maximalAtlas I ω
     analyticGermsComplexify_eq_pullback he he' hx hx' G _ hGr'⟩
 
 /-- The complexifications through a chart are exactly the holomorphic germs at the complexified
-coordinate of `x` that commute with complex conjugation. -/
+coordinate of {lean}`x` that commute with complex conjugation. -/
 theorem exists_analyticGermsComplexify_eq_iff_eventually_apply_star
     (he : e ∈ maximalAtlas I ω M) (hx : x ∈ e.source) {F : (ι → ℂ) → ℂ}
     (hF : AnalyticAt ℂ F (fun i ↦ (I (e x) i : ℂ))) :

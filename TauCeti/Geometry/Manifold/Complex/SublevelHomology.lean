@@ -10,94 +10,98 @@ public import TauCeti.Geometry.Manifold.RegularValue.Polynomial
 public import TauCeti.Topology.Maps.Proper.Metric
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Morse.Inequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology and cohomology of pseudoconvex Morse functions and of affine complete intersections
 
-On a complex manifold of complex dimension `n`, a real Morse function which is strongly
-`q`-pseudoconvex at its critical points has Morse index at most `n + q` at each of them
-(`TauCeti.IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le`). Crossing a critical level `c`
-therefore attaches only cells of dimension at most `n + q`, so the relative singular homology
-`Hⱼ({f ≤ c + ε}, {f ≤ c - ε})` vanishes for `j > n + q`, with coefficients in any abelian category
-with coproducts
-(`TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt`).
+On a complex manifold of complex dimension $`n`, a real Morse function which is strongly
+$`q`-pseudoconvex at its critical points has Morse index at most $`n + q` at each of them
+({name}`TauCeti.IsManifoldStronglyPseudoconvexAt.manifoldMorseIndex_le`). Crossing a critical level
+$`c` therefore attaches only cells of dimension at most $`n + q`, so the relative singular homology
+$`H_j(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})` vanishes for $`j > n + q`, with
+coefficients in any abelian category with coproducts
+({forward}`TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt`).
 
-The strictly plurisubharmonic case `q = 0` applies to the squared distance `‖i x - a‖²` along a
-holomorphic immersion `i` into a complex inner product space
-(`TauCeti.exists_isZero_singularHomology_sublevelPair_norm_sq_sub_comp`), and in particular to the
-Euclidean squared distance on a smooth affine complete intersection in `ℂ^σ`, where every band is
-compact because the squared distance is proper
-(`TauCeti.exists_isZero_singularHomology_sublevelPair_norm_sq_sub_toLp_affineZeroLocus`).
+The strictly plurisubharmonic case $`q = 0` applies to the squared distance $`\|i(x) - a\|^2` along
+a holomorphic immersion $`i` into a complex inner product space
+({forward}`TauCeti.exists_isZero_singularHomology_sublevelPair_norm_sq_sub_comp`), and in particular
+to the Euclidean squared distance on a smooth affine complete intersection in
+$`\mathbb{C}^{\sigma}`, where every band is compact because the squared distance is proper
+({forward}`TauCeti.exists_isZero_singularHomology_sublevelPair_norm_sq_sub_toLp_affineZeroLocus`).
 
 Assembled across a compact band between regular values
-(`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt`,
-`IsMorse.sum_range_neg_one_pow_mul_finrank_sublevelPair_eq_of_isManifoldStronglyPseudoconvexAt`)
+({forward}`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt`,
+{forward (full := TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_sublevelPair_eq_of_isManifoldStronglyPseudoconvexAt)}`IsMorse.sum_range_neg_one_pow_mul_finrank_sublevelPair_eq_of_isManifoldStronglyPseudoconvexAt`)
 and along a proper Morse exhaustion
-(`TauCeti.IsMorse.isZero_singularHomology_of_manifoldMorseIndex_le`), these single-level
-statements show that a manifold with a proper, bounded below, strongly `q`-pseudoconvex Morse
-function has no homology above degree `n + q`
-(`TauCeti.IsMorse.isZero_singularHomology_of_isManifoldStronglyPseudoconvexAt`); the extension to
-arbitrary smooth strongly `q`-pseudoconvex exhaustions via Morse approximation is carried out in
-`TauCeti/Geometry/Manifold/Complex/ExhaustionHomology.lean`. For a proper holomorphic immersion into
-a proper complex inner product space (and in particular a closed holomorphic embedding into a
-finite-dimensional complex inner product space), the squared distance from almost every point is
-such a function with `q = 0`, so a complex `n`-manifold admitting a proper holomorphic immersion has
-no homology above degree `n`
-(`TauCeti.isZero_singularHomology_of_isProperMap_holomorphic_immersion`,
-`TauCeti.isZero_singularHomology_of_isClosedEmbedding`). This applies in particular to a smooth
-affine complete intersection (`TauCeti.isZero_singularHomology_affineZeroLocus`). The same
-proper Morse function, of index at most `n`
-(`TauCeti.exists_isMorse_isProperMap_bddBelow_and_manifoldMorseIndex_norm_sq_sub_comp_le`),
-makes the top homology `Hₙ(M; V)` free for every free module `V` over a principal ideal ring
-without zero divisors and kills the cohomology `Hᵏ(M; V, N)` for `k > n`
-(`TauCeti.free_singularHomology_of_isProperMap_holomorphic_immersion`,
-`TauCeti.isZero_singularCohomology_of_isProperMap_holomorphic_immersion`, and their
-closed-embedding and affine complete intersection forms). These are the
-homological forms of the theorem of Andreotti and Frankel, in Milnor's Morse-theoretic proof, that
-a closed complex submanifold of `ℂᴺ` of complex dimension `n` has the homotopy type of a CW complex
-of dimension at most `n`, and of its extension to strongly `q`-pseudoconvex exhaustions, with
-dimension at most `n + q`.
+({name}`TauCeti.IsMorse.isZero_singularHomology_of_manifoldMorseIndex_le`), these single-level
+statements show that a manifold with a proper, bounded below, strongly $`q`-pseudoconvex Morse
+function has no homology above degree $`n + q`
+({forward}`TauCeti.IsMorse.isZero_singularHomology_of_isManifoldStronglyPseudoconvexAt`); the
+extension to arbitrary smooth strongly $`q`-pseudoconvex exhaustions via Morse approximation is
+carried out in {module -checked}`TauCeti.Geometry.Manifold.Complex.ExhaustionHomology`. For a proper
+holomorphic immersion into a proper complex inner product space (and in particular a closed
+holomorphic embedding into a finite-dimensional complex inner product space), the squared distance
+from almost every point is such a function with $`q = 0`, so a complex $`n`-manifold admitting a
+proper holomorphic immersion has no homology above degree $`n`
+({forward}`TauCeti.isZero_singularHomology_of_isProperMap_holomorphic_immersion`,
+{forward}`TauCeti.isZero_singularHomology_of_isClosedEmbedding`). This applies in particular to a
+smooth affine complete intersection ({forward}`TauCeti.isZero_singularHomology_affineZeroLocus`).
+The same proper Morse function, of index at most $`n`
+({name}`TauCeti.exists_isMorse_isProperMap_bddBelow_and_manifoldMorseIndex_norm_sq_sub_comp_le`),
+makes the top homology $`H_n(M; V)` free for every free module $`V` over a principal ideal ring
+without zero divisors and kills the cohomology $`H^k(M; V, N)` for $`k > n`
+({forward}`TauCeti.free_singularHomology_of_isProperMap_holomorphic_immersion`,
+{forward}`TauCeti.isZero_singularCohomology_of_isProperMap_holomorphic_immersion`, and their
+closed-embedding and affine complete intersection forms). These are the homological forms of the
+theorem of Andreotti and Frankel, in Milnor's Morse-theoretic proof, that a closed complex
+submanifold of $`\mathbb{C}^N` of complex dimension $`n` has the homotopy type of a CW complex of
+dimension at most $`n`, and of its extension to strongly $`q`-pseudoconvex exhaustions, with
+dimension at most $`n + q`.
 
 ## Main results
 
-* `TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt`:
-  across a critical level of a strongly `q`-pseudoconvex Morse function, the relative homology of
-  the sublevel pair vanishes above degree `n + q`.
-* `TauCeti.exists_isZero_singularHomology_sublevelPair_norm_sq_sub_comp`: across a critical level
-  of a Morse squared distance along a holomorphic immersion, it vanishes above degree `n`.
-* `TauCeti.exists_isZero_singularHomology_sublevelPair_norm_sq_sub_toLp_affineZeroLocus`: the same
-  on a smooth affine complete intersection, at every level.
-* `TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt`:
-  across a compact band between regular values of a strongly `q`-pseudoconvex Morse function, the
-  relative homology of the sublevel pair vanishes above degree `n + q`.
-* `IsMorse.sum_range_neg_one_pow_mul_finrank_sublevelPair_eq_of_isManifoldStronglyPseudoconvexAt`:
-  across a compact band between regular values of a strongly `q`-pseudoconvex Morse function,
-  Euler's alternating-sum equality holds in every degree `m ≥ n + q`.
-* `TauCeti.IsMorse.isZero_singularHomology_of_isManifoldStronglyPseudoconvexAt`: a manifold with a
-  proper, bounded below, strongly `q`-pseudoconvex Morse function has no homology above degree
-  `n + q`.
-* `TauCeti.isZero_singularHomology_of_isProperMap_holomorphic_immersion`: Andreotti–Frankel
+* {forward}`TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt`:
+  across a critical level of a strongly $`q`-pseudoconvex Morse function, the relative homology of
+  the sublevel pair vanishes above degree $`n + q`.
+* {forward}`TauCeti.exists_isZero_singularHomology_sublevelPair_norm_sq_sub_comp`: across a critical
+  level of a Morse squared distance along a holomorphic immersion, it vanishes above degree $`n`.
+* {forward}`TauCeti.exists_isZero_singularHomology_sublevelPair_norm_sq_sub_toLp_affineZeroLocus`:
+  the same on a smooth affine complete intersection, at every level.
+* {forward}`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt`:
+  across a compact band between regular values of a strongly $`q`-pseudoconvex Morse function, the
+  relative homology of the sublevel pair vanishes above degree $`n + q`.
+* {forward (full := TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_sublevelPair_eq_of_isManifoldStronglyPseudoconvexAt)}`IsMorse.sum_range_neg_one_pow_mul_finrank_sublevelPair_eq_of_isManifoldStronglyPseudoconvexAt`:
+  across a compact band between regular values of a strongly $`q`-pseudoconvex Morse function,
+  Euler's alternating-sum equality holds in every degree $`m \ge n + q`.
+* {forward}`TauCeti.IsMorse.isZero_singularHomology_of_isManifoldStronglyPseudoconvexAt`: a manifold
+  with a proper, bounded below, strongly $`q`-pseudoconvex Morse function has no homology above
+  degree $`n + q`.
+* {forward}`TauCeti.isZero_singularHomology_of_isProperMap_holomorphic_immersion`: Andreotti–Frankel
   homology vanishing above the complex dimension along a proper holomorphic immersion into a proper
   complex inner product space.
-* `TauCeti.isZero_singularHomology_of_isClosedEmbedding`: a closed complex submanifold of a
+* {forward}`TauCeti.isZero_singularHomology_of_isClosedEmbedding`: a closed complex submanifold of a
   finite-dimensional complex inner product space has no homology above its complex dimension.
-* `TauCeti.isZero_singularHomology_affineZeroLocus`: a smooth affine complete intersection has no
-  homology above its complex dimension.
-* `TauCeti.free_singularHomology_of_isProperMap_holomorphic_immersion`,
-  `TauCeti.free_singularHomology_of_isClosedEmbedding`,
-  `TauCeti.free_singularHomology_affineZeroLocus`: the homology in the complex dimension is free.
-* `TauCeti.isZero_singularCohomology_of_isProperMap_holomorphic_immersion`,
-  `TauCeti.isZero_singularCohomology_of_isClosedEmbedding`,
-  `TauCeti.isZero_singularCohomology_affineZeroLocus`: the cohomology vanishes above the complex
-  dimension.
+* {forward}`TauCeti.isZero_singularHomology_affineZeroLocus`: a smooth affine complete intersection
+  has no homology above its complex dimension.
+* {forward}`TauCeti.free_singularHomology_of_isProperMap_holomorphic_immersion`,
+  {forward}`TauCeti.free_singularHomology_of_isClosedEmbedding`,
+  {forward}`TauCeti.free_singularHomology_affineZeroLocus`: the homology in the complex dimension is
+  free.
+* {forward}`TauCeti.isZero_singularCohomology_of_isProperMap_holomorphic_immersion`,
+  {forward}`TauCeti.isZero_singularCohomology_of_isClosedEmbedding`,
+  {forward}`TauCeti.isZero_singularCohomology_affineZeroLocus`: the cohomology vanishes above the
+  complex dimension.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 7, Theorems 7.1 and 7.2.
-* A. Andreotti and T. Frankel, *The Lefschetz theorem on hyperplane sections*, Annals of
+* A. Andreotti and T. Frankel, _The Lefschetz theorem on hyperplane sections_, Annals of
   Mathematics 69 (1959), 713–717.
-* R. Hain, *Notes on the Morse theory of complex manifolds*, Section 2.
+* R. Hain, _Notes on the Morse theory of complex manifolds_, Section 2.
 -/
 
 public section
@@ -116,12 +120,12 @@ section
 variable {E : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M] [T2Space M] {c δ : ℝ}
 
-/-- **Relative homology across a critical level of a strongly `q`-pseudoconvex Morse function.**
-Let `f` be a real Morse function on a complex manifold of complex dimension `n`, strongly
-`q`-pseudoconvex at the critical points on the level `c`, and suppose the band
-`f⁻¹[c - δ, c + δ]` is compact. For some `0 < ε ≤ δ`, the relative singular homology
-`Hⱼ({f ≤ c + ε}, {f ≤ c - ε}; R)` vanishes for every `j > n + q` and every coefficient object `R`
-of an abelian category with coproducts. -/
+/-- *Relative homology across a critical level of a strongly {lean}`q`-pseudoconvex Morse function.*
+Let {lean}`f` be a real Morse function on a complex manifold of complex dimension $`n`, strongly
+{lean}`q`-pseudoconvex at the critical points on the level {lean}`c`, and suppose the band
+$`f^{-1}[c - \delta, c + \delta]` is compact. For some $`0 < \varepsilon \le \delta`, the relative
+singular homology $`H_j(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; R)` vanishes for every
+$`j > n + q` and every coefficient object $`R` of an abelian category with coproducts. -/
 theorem IsMorse.exists_isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt
     {f : M → ℝ} {q : ℕ} (hf : IsMorse 𝓘(ℝ, E) f)
     (hq : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f ∩ f ⁻¹' {c}, IsManifoldStronglyPseudoconvexAt E q f x)
@@ -136,12 +140,13 @@ theorem IsMorse.exists_isZero_singularHomology_sublevelPair_of_isManifoldStrongl
     (fun x hx ↦ (hq x hx).manifoldMorseIndex_le_of_mem_criticalPoints (hf.contMDiff x) hx.1)
     hδ hcompact
 
-/-- **Relative homology across a critical level of squared distance along a holomorphic
-immersion.** Let `i` be a holomorphic immersion of a complex manifold of complex dimension `n` into
-a complex inner product space, such that `x ↦ ‖i x - a‖²` is a Morse function with a compact band
-around the level `c`. For some `0 < ε ≤ δ`, the relative singular homology of the sublevel pair
-`({‖i - a‖² ≤ c + ε}, {‖i - a‖² ≤ c - ε})` vanishes above degree `n`, for coefficients in any
-abelian category with coproducts. -/
+/-- *Relative homology across a critical level of squared distance along a holomorphic immersion.*
+Let {lean}`i` be a holomorphic immersion of a complex manifold of complex dimension $`n` into a
+complex inner product space, such that $`x \mapsto \|i(x) - a\|^2` is a Morse function with a
+compact band around the level {lean}`c`. For some $`0 < \varepsilon \le \delta`, the relative
+singular homology of the sublevel pair
+$`(\{\|i - a\|^2 \le c + \varepsilon\}, \{\|i - a\|^2 \le c - \varepsilon\})` vanishes above degree
+$`n`, for coefficients in any abelian category with coproducts. -/
 theorem exists_isZero_singularHomology_sublevelPair_norm_sq_sub_comp {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] {i : M → F} {a : F}
     (hi : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) 2 i) (hinj : ∀ x, Function.Injective (mvfderiv 𝓘(ℂ, E) i x))
@@ -156,12 +161,13 @@ theorem exists_isZero_singularHomology_sublevelPair_norm_sq_sub_comp {F : Type*}
     (q := 0) (fun x _ ↦ (((isManifoldStrictlyPlurisubharmonicAt_norm_sq_sub_comp_iff (hi x)).2
       (hinj x)).isManifoldStronglyPseudoconvexAt 0)) hδ hcompact
 
-/-- **Relative homology across a critical level of squared distance on a smooth affine complete
-intersection.** Let `X ⊆ ℂ^σ` be the common zero set of a polynomial family with surjective
-Jacobian at every common zero, a complex manifold of dimension `|σ| - |ι|`, and suppose the
-Euclidean squared distance from `a` is a Morse function on `X`. Then at every level `c`, for some
-`0 < ε ≤ δ`, the relative singular homology of the sublevel pair of the squared distance across `c`
-vanishes above degree `|σ| - |ι|`, for coefficients in any abelian category with coproducts. -/
+/-- *Relative homology across a critical level of squared distance on a smooth affine complete
+intersection.* Let $`X \subseteq \mathbb{C}^{\sigma}` be the common zero set of a polynomial family
+with surjective Jacobian at every common zero, a complex manifold of dimension
+$`|\sigma| - |\iota|`, and suppose the Euclidean squared distance from {lean}`a` is a Morse function
+on $`X`. Then at every level {lean}`c`, for some $`0 < \varepsilon \le \delta`, the relative
+singular homology of the sublevel pair of the squared distance across {lean}`c` vanishes above
+degree $`|\sigma| - |\iota|`, for coefficients in any abelian category with coproducts. -/
 theorem exists_isZero_singularHomology_sublevelPair_norm_sq_sub_toLp_affineZeroLocus
     {σ : Type u} {ι : Type*} [Fintype σ] [Fintype ι] {p : ι → MvPolynomial σ ℂ}
     (hp : ∀ x ∈ affineZeroLocus p, Function.Surjective (jacobiMatrixAt p x).mulVec)
@@ -182,11 +188,12 @@ theorem exists_isZero_singularHomology_sublevelPair_norm_sq_sub_toLp_affineZeroL
       (mem_criticalPoints.1 hx.1)) hδ
     ((isProperMap_norm_sq_sub_toLp_affineZeroLocus p a).isCompact_preimage isCompact_Icc)
 
-/-- **Relative homology vanishing across a compact regular band of a strongly `q`-pseudoconvex
-Morse function.** Let `f` be a real Morse function on a complex manifold of complex dimension `n`,
-`a ≤ b` regular values with compact band `f⁻¹[a, b]`, and suppose `f` is strongly `q`-pseudoconvex
-at every critical point in `f⁻¹[a, b]`. Then `Hₖ({f ≤ b}, {f ≤ a}; R)` vanishes for every
-`k > n + q` and every coefficient object `R` of an abelian category with coproducts. -/
+/-- *Relative homology vanishing across a compact regular band of a strongly {lean}`q`-pseudoconvex
+Morse function.* Let {lean}`f` be a real Morse function on a complex manifold of complex dimension
+$`n`, $`a \le b` regular values with compact band $`f^{-1}[a, b]`, and suppose {lean}`f` is strongly
+{lean}`q`-pseudoconvex at every critical point in $`f^{-1}[a, b]`. Then
+$`H_k(\{f \le b\}, \{f \le a\}; R)` vanishes for every $`k > n + q` and every coefficient object
+{lean}`R` of an abelian category with coproducts. -/
 theorem IsMorse.isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudoconvexAt
     {A : Type v} [Category.{w} A] [Abelian A] [HasCoproducts.{u} A] {f : M → ℝ} {q : ℕ}
     (hf : IsMorse 𝓘(ℝ, E) f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
@@ -200,11 +207,11 @@ theorem IsMorse.isZero_singularHomology_sublevelPair_of_isManifoldStronglyPseudo
   exact hf.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le hab hcompact ha hb
     (fun x hx ↦ (hq x hx).manifoldMorseIndex_le_of_mem_criticalPoints (hf.contMDiff x) hx.1) R hk
 
-/-- **A manifold with a strongly `q`-pseudoconvex Morse exhaustion has no homology above degree
-`n + q`.** Let `f` be a proper real Morse function, bounded below, on a complex manifold of complex
-dimension `n`, which is strongly `q`-pseudoconvex at each of its critical points. Then the singular
-homology `Hₖ(M; R)` vanishes for every `k > n + q`, with coefficients in any abelian category with
-coproducts in which colimits of sequences are exact. -/
+/-- *A manifold with a strongly {lean}`q`-pseudoconvex Morse exhaustion has no homology above degree
+$`n + q`.* Let {lean}`f` be a proper real Morse function, bounded below, on a complex manifold of
+complex dimension $`n`, which is strongly {lean}`q`-pseudoconvex at each of its critical points.
+Then the singular homology $`H_k(M; R)` vanishes for every $`k > n + q`, with coefficients in any
+abelian category with coproducts in which colimits of sequences are exact. -/
 theorem IsMorse.isZero_singularHomology_of_isManifoldStronglyPseudoconvexAt
     {A : Type v} [Category.{w} A] [Abelian A] [HasCoproducts.{u} A] [HasColimitsOfShape ℕ A]
     [HasExactColimitsOfShape ℕ A] {f : M → ℝ} {q : ℕ} (hf : IsMorse 𝓘(ℝ, E) f)
@@ -217,10 +224,10 @@ theorem IsMorse.isZero_singularHomology_of_isManifoldStronglyPseudoconvexAt
   exact hf.isZero_singularHomology_of_manifoldMorseIndex_le hp hbdd
     (fun x hx ↦ (hq x hx).manifoldMorseIndex_le_of_mem_criticalPoints (hf.contMDiff x) hx) R hk
 
-/-- **Andreotti–Frankel theorem for proper holomorphic immersions.** If a complex manifold `M` of
-complex dimension `n` admits a smooth proper holomorphic immersion into a proper complex inner
-product space `F`, then `Hₖ(M; R) = 0` for `k > n` and every coefficient object `R` of an abelian
-category with coproducts and exact sequential colimits. -/
+/-- *Andreotti–Frankel theorem for proper holomorphic immersions.* If a complex manifold {lean}`M`
+of complex dimension $`n` admits a smooth proper holomorphic immersion into a proper complex inner
+product space {lean}`F`, then $`H_k(M; R) = 0` for $`k > n` and every coefficient object {lean}`R`
+of an abelian category with coproducts and exact sequential colimits. -/
 theorem isZero_singularHomology_of_isProperMap_holomorphic_immersion {A : Type v} [Category.{w} A]
     [Abelian A] [HasCoproducts.{u} A] [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A]
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [ProperSpace F]
@@ -235,9 +242,9 @@ theorem isZero_singularHomology_of_isProperMap_holomorphic_immersion {A : Type v
     exists_isMorse_isProperMap_bddBelow_and_manifoldMorseIndex_norm_sq_sub_comp_le hi hinj hip
   exact ha.isZero_singularHomology_of_manifoldMorseIndex_le hap hbdd hidx R hk
 
-/-- **Free top homology along a proper holomorphic immersion.** If a complex manifold `M` of
-complex dimension `n` admits a smooth proper holomorphic immersion into a proper complex inner
-product space, then `Hₙ(M; V)` is free for every free module `V` over a principal ideal ring
+/-- *Free top homology along a proper holomorphic immersion.* If a complex manifold {lean}`M` of
+complex dimension $`n` admits a smooth proper holomorphic immersion into a proper complex inner
+product space, then $`H_n(M; V)` is free for every free module {lean}`V` over a principal ideal ring
 without zero divisors. With integral coefficients it is free abelian, even when it is not finitely
 generated. -/
 theorem free_singularHomology_of_isProperMap_holomorphic_immersion {F : Type*}
@@ -255,11 +262,11 @@ theorem free_singularHomology_of_isProperMap_holomorphic_immersion {F : Type*}
     exists_isMorse_isProperMap_bddBelow_and_manifoldMorseIndex_norm_sq_sub_comp_le hi hinj hip
   exact ha.free_singularHomology_of_manifoldMorseIndex_le hap hbdd hidx V
 
-/-- **Cohomology vanishing along a proper holomorphic immersion.** If a complex manifold `M` of
-complex dimension `n` admits a smooth proper holomorphic immersion into a proper complex inner
-product space, then `Hᵏ(M; V, N) = 0` for every `k > n`, every free module `V` over a principal
-ideal ring `R` without zero divisors and every `R`-module `N`; for instance `Hᵏ(M; ℤ) = 0` for
-`k > n`. -/
+/-- *Cohomology vanishing along a proper holomorphic immersion.* If a complex manifold {lean}`M` of
+complex dimension $`n` admits a smooth proper holomorphic immersion into a proper complex inner
+product space, then $`H^k(M; V, N) = 0` for every $`k > n`, every free module {lean}`V` over a
+principal ideal ring {lean}`R` without zero divisors and every {lean}`R`-module {lean}`N`; for
+instance $`H^k(M; \mathbb{Z}) = 0` for $`k > n`. -/
 theorem isZero_singularCohomology_of_isProperMap_holomorphic_immersion {F : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [ProperSpace F]
     {i : M → F} (hi : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ i)
@@ -274,10 +281,10 @@ theorem isZero_singularCohomology_of_isProperMap_holomorphic_immersion {F : Type
     exists_isMorse_isProperMap_bddBelow_and_manifoldMorseIndex_norm_sq_sub_comp_le hi hinj hip
   exact ha.isZero_singularCohomology_of_manifoldMorseIndex_le hap hbdd hidx V N hk
 
-/-- **A closed complex submanifold of a complex inner product space has no homology above its
-complex dimension.** Let `i` be a holomorphic immersion of a complex manifold of complex
-dimension `n` into a finite-dimensional complex inner product space, which is a closed embedding.
-Then the singular homology `Hₖ(M; R)` vanishes for every `k > n`, with coefficients in
+/-- *A closed complex submanifold of a complex inner product space has no homology above its
+complex dimension.* Let {lean}`i` be a holomorphic immersion of a complex manifold of complex
+dimension $`n` into a finite-dimensional complex inner product space, which is a closed embedding.
+Then the singular homology $`H_k(M; R)` vanishes for every $`k > n`, with coefficients in
 any abelian category with coproducts in which colimits of sequences are exact. -/
 theorem isZero_singularHomology_of_isClosedEmbedding {A : Type v} [Category.{w} A] [Abelian A]
     [HasCoproducts.{u} A] [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A] {F : Type*}
@@ -290,10 +297,10 @@ theorem isZero_singularHomology_of_isClosedEmbedding {A : Type v} [Category.{w} 
   exact isZero_singularHomology_of_isProperMap_holomorphic_immersion hi hinj hclosed.isProperMap
     R hk
 
-/-- **A closed complex submanifold of a complex inner product space has free top homology.** Let
-`i` be a holomorphic immersion of a complex manifold of complex dimension `n` into a
-finite-dimensional complex inner product space, which is a closed embedding. Then `Hₙ(M; V)` is
-free for every free module `V` over a principal ideal ring without zero divisors. -/
+/-- *A closed complex submanifold of a complex inner product space has free top homology.* Let
+{lean}`i` be a holomorphic immersion of a complex manifold of complex dimension $`n` into a
+finite-dimensional complex inner product space, which is a closed embedding. Then $`H_n(M; V)` is
+free for every free module {lean}`V` over a principal ideal ring without zero divisors. -/
 theorem free_singularHomology_of_isClosedEmbedding {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] {i : M → F}
     (hi : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ i)
@@ -305,11 +312,11 @@ theorem free_singularHomology_of_isClosedEmbedding {F : Type*} [NormedAddCommGro
   have : FiniteDimensional ℝ F := Module.Finite.trans ℂ F
   exact free_singularHomology_of_isProperMap_holomorphic_immersion hi hinj hclosed.isProperMap V
 
-/-- **A closed complex submanifold of a complex inner product space has no cohomology above its
-complex dimension.** Let `i` be a holomorphic immersion of a complex manifold of complex
-dimension `n` into a finite-dimensional complex inner product space, which is a closed embedding.
-Then `Hᵏ(M; V, N) = 0` for every `k > n`, every free module `V` over a principal ideal ring `R`
-without zero divisors and every `R`-module `N`. -/
+/-- *A closed complex submanifold of a complex inner product space has no cohomology above its
+complex dimension.* Let {lean}`i` be a holomorphic immersion of a complex manifold of complex
+dimension $`n` into a finite-dimensional complex inner product space, which is a closed embedding.
+Then $`H^k(M; V, N) = 0` for every $`k > n`, every free module {lean}`V` over a principal ideal ring
+{lean}`R` without zero divisors and every {lean}`R`-module {lean}`N`. -/
 theorem isZero_singularCohomology_of_isClosedEmbedding {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] {i : M → F}
     (hi : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) ∞ i)
@@ -321,11 +328,12 @@ theorem isZero_singularCohomology_of_isClosedEmbedding {F : Type*} [NormedAddCom
   exact isZero_singularCohomology_of_isProperMap_holomorphic_immersion hi hinj hclosed.isProperMap
     V N hk
 
-/-- **A smooth affine complete intersection has no homology above its complex dimension.** Let
-`X ⊆ ℂ^σ` be the common zero set of a polynomial family `p : ι → ℂ[X_σ]` whose Jacobian is
-surjective at every common zero, a complex manifold of dimension `|σ| - |ι|`. Then the singular
-homology `Hₖ(X; R)` vanishes for every `k > |σ| - |ι|`, with coefficients in any abelian category
-with coproducts in which colimits of sequences are exact. -/
+/-- *A smooth affine complete intersection has no homology above its complex dimension.* Let
+$`X \subseteq \mathbb{C}^{\sigma}` be the common zero set of a polynomial family
+$`p : \iota \to \mathbb{C}[X_{\sigma}]` whose Jacobian is surjective at every common zero, a complex
+manifold of dimension $`|\sigma| - |\iota|`. Then the singular homology $`H_k(X; R)` vanishes for
+every $`k > |\sigma| - |\iota|`, with coefficients in any abelian category with coproducts in which
+colimits of sequences are exact. -/
 theorem isZero_singularHomology_affineZeroLocus {σ : Type u} {ι : Type*} [Fintype σ] [Fintype ι]
     {p : ι → MvPolynomial σ ℂ}
     (hp : ∀ x ∈ affineZeroLocus p, Function.Surjective (jacobiMatrixAt p x).mulVec)
@@ -342,11 +350,12 @@ theorem isZero_singularHomology_affineZeroLocus {σ : Type u} {ι : Type*} [Fint
       (isClosed_affineZeroLocus p isClosed_singleton).isClosedEmbedding_subtypeVal) R
     (by rw [hdim]; exact hk)
 
-/-- **A smooth affine complete intersection has free top homology.** Let `X ⊆ ℂ^σ` be the common
-zero set of a polynomial family `p : ι → ℂ[X_σ]` whose Jacobian is surjective at every common zero,
-a complex manifold of dimension `|σ| - |ι|`. Then `H_{|σ| - |ι|}(X; V)` is free for every free
-module `V` over a principal ideal ring without zero divisors; with integral coefficients it is free
-abelian. -/
+/-- *A smooth affine complete intersection has free top homology.* Let
+$`X \subseteq \mathbb{C}^{\sigma}` be the common zero set of a polynomial family
+$`p : \iota \to \mathbb{C}[X_{\sigma}]` whose Jacobian is surjective at every common zero, a complex
+manifold of dimension $`|\sigma| - |\iota|`. Then $`H_{|\sigma| - |\iota|}(X; V)` is free for every
+free module {lean}`V` over a principal ideal ring without zero divisors; with integral coefficients
+it is free abelian. -/
 theorem free_singularHomology_affineZeroLocus {σ : Type u} {ι : Type*} [Fintype σ] [Fintype ι]
     {p : ι → MvPolynomial σ ℂ}
     (hp : ∀ x ∈ affineZeroLocus p, Function.Surjective (jacobiMatrixAt p x).mulVec)
@@ -362,11 +371,13 @@ theorem free_singularHomology_affineZeroLocus {σ : Type u} {ι : Type*} [Fintyp
       (isClosed_affineZeroLocus p isClosed_singleton).isClosedEmbedding_subtypeVal) V
   rwa [Module.finrank_fin_fun] at this
 
-/-- **A smooth affine complete intersection has no cohomology above its complex dimension.** Let
-`X ⊆ ℂ^σ` be the common zero set of a polynomial family `p : ι → ℂ[X_σ]` whose Jacobian is
-surjective at every common zero, a complex manifold of dimension `|σ| - |ι|`. Then
-`Hᵏ(X; V, N) = 0` for every `k > |σ| - |ι|`, every free module `V` over a principal ideal ring `R`
-without zero divisors and every `R`-module `N`; for instance `Hᵏ(X; ℤ) = 0` for `k > |σ| - |ι|`. -/
+/-- *A smooth affine complete intersection has no cohomology above its complex dimension.* Let
+$`X \subseteq \mathbb{C}^{\sigma}` be the common zero set of a polynomial family
+$`p : \iota \to \mathbb{C}[X_{\sigma}]` whose Jacobian is surjective at every common zero, a complex
+manifold of dimension $`|\sigma| - |\iota|`. Then $`H^k(X; V, N) = 0` for every
+$`k > |\sigma| - |\iota|`, every free module {lean}`V` over a principal ideal ring {lean}`R` without
+zero divisors and every {lean}`R`-module {lean}`N`; for instance $`H^k(X; \mathbb{Z}) = 0` for
+$`k > |\sigma| - |\iota|`. -/
 theorem isZero_singularCohomology_affineZeroLocus {σ : Type u} {ι : Type*} [Fintype σ] [Fintype ι]
     {p : ι → MvPolynomial σ ℂ}
     (hp : ∀ x ∈ affineZeroLocus p, Function.Surjective (jacobiMatrixAt p x).mulVec)
@@ -388,10 +399,11 @@ section TruncatedEuler
 variable {E : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) 1 M] [T2Space M]
 
-/-- **Truncated Euler equality for a strongly `q`-pseudoconvex regular band.** Across a compact
-band `f⁻¹[a, b]` between regular values of a Morse function `f` on a Hausdorff complex manifold
-`M` of complex dimension `n` which is strongly `q`-pseudoconvex at its critical points in
-`(a, b]`, Euler's alternating-sum identity holds in every degree `m ≥ n + q`. -/
+/-- *Truncated Euler equality for a strongly {lean}`q`-pseudoconvex regular band.* Across a compact
+band $`f^{-1}[a, b]` between regular values of a Morse function {lean}`f` on a Hausdorff complex
+manifold {lean}`M` of complex dimension $`n` which is strongly {lean}`q`-pseudoconvex at its
+critical points in $`(a, b]`, Euler's alternating-sum identity holds in every degree $`m \ge n + q`.
+-/
 theorem
     IsMorse.sum_range_neg_one_pow_mul_finrank_sublevelPair_eq_of_isManifoldStronglyPseudoconvexAt
     {f : M → ℝ} {q : ℕ} (hf : IsMorse 𝓘(ℝ, E) f) {a b : ℝ} (hab : a ≤ b)

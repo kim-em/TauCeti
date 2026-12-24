@@ -8,55 +8,59 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CountableSeminorms
 public import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite-atlas `C^k` norms
+# Finite-atlas $`C^k` norms
 
-Let `M` be a manifold and `k` a natural number. A *finite chart atlas with compact coordinate
-pieces* is a finite family of points `c i` together with compact subsets `K i` of the extended
-chart targets at `c i`, such that every point of `M` has coordinates in the relative interior of
-some `K i`. Its `C^k` seminorm on vector-valued maps is the maximum over `i` of the compact chart
-seminorms `ContMDiffMap.chartCkSeminorm (c i) (K i) k`, that is, the largest coordinate
-derivative of order at most `k` on the pieces `K i`.
+Let $`M` be a manifold and $`k` a natural number. A *finite chart atlas with compact coordinate
+pieces* is a finite family of points $`c(i)` together with compact subsets $`K(i)` of the extended
+chart targets at $`c(i)`, such that every point of $`M` has coordinates in the relative interior of
+some $`K(i)`. Its $`C^k` seminorm on vector-valued maps is the maximum over $`i` of the compact
+chart seminorms {name}`ContMDiffMap.chartCkSeminorm` applied to $`c(i)`, $`K(i)` and $`k`, that is,
+the largest coordinate derivative of order at most $`k` on the pieces $`K(i)`.
 
-This seminorm is a norm (`ContMDiffMap.finiteAtlasSeminorm_eq_zero_iff`). On `C^k` maps it
-generates the weak Whitney topology (`ContMDiffMap.withSeminorms_finiteAtlasSeminorm`), and
+This seminorm is a norm ({forward}`ContMDiffMap.finiteAtlasSeminorm_eq_zero_iff`). On $`C^k` maps it
+generates the weak Whitney topology ({forward}`ContMDiffMap.withSeminorms_finiteAtlasSeminorm`), and
 two finite atlases whose relative interiors cover the manifold give equivalent norms
-(`ContMDiffMap.exists_finiteAtlasSeminorm_le`). A compact
-manifold modelled on a locally compact space has such an atlas
-(`TauCeti.exists_finite_compact_chart_cover`), so its space of vector-valued `C^k`
-maps is a normable space (`ContMDiffMap.isNormableSpace_of_compactSpace`). These are the finite-jet
-norms on which Banach-space methods such as the Sard–Smale theorem are applied to spaces of `C^k`
-functions on compact manifolds.
+({forward}`ContMDiffMap.exists_finiteAtlasSeminorm_le`). A compact manifold modelled on a locally
+compact space has such an atlas ({name}`TauCeti.exists_finite_compact_chart_cover`), so its space of
+vector-valued $`C^k` maps is a normable space
+({forward}`ContMDiffMap.isNormableSpace_of_compactSpace`). These are the finite-jet norms on which
+Banach-space methods such as the Sard–Smale theorem are applied to spaces of $`C^k` functions on
+compact manifolds.
 
 The atlas may include boundary and corner charts: derivatives are taken within the extended chart
 targets and interiors are relative to them. The coefficient space is an arbitrary normed space.
 
 ## Main definitions
 
-* `ContMDiffMap.finiteAtlasSeminorm`: the `C^k` seminorm of a finite chart atlas with compact
-  coordinate pieces.
+* {forward}`ContMDiffMap.finiteAtlasSeminorm`: the $`C^k` seminorm of a finite chart atlas with
+  compact coordinate pieces.
 
 ## Main results
 
-* `ContMDiffMap.exists_chartCkSeminorm_le_finiteAtlasSeminorm`: every compact chart `C^k`
+* {forward}`ContMDiffMap.exists_chartCkSeminorm_le_finiteAtlasSeminorm`: every compact chart $`C^k`
   seminorm is bounded by a multiple of the finite-atlas seminorm.
-* `ContMDiffMap.exists_finiteAtlasSeminorm_le`: the seminorm of any finite atlas is bounded by
-  a multiple of that of a covering atlas; so any two covering atlases give equivalent norms.
-* `ContMDiffMap.exists_norm_iteratedFDeriv_extChartAt_symm_le_chartCkSeminorm` and
-  `ContMDiffMap.exists_norm_iteratedFDeriv_extChartAt_symm_le`: on a boundaryless manifold
+* {forward}`ContMDiffMap.exists_finiteAtlasSeminorm_le`: the seminorm of any finite atlas is bounded
+  by a multiple of that of a covering atlas; so any two covering atlases give equivalent norms.
+* {forward}`ContMDiffMap.exists_norm_iteratedFDeriv_extChartAt_symm_le_chartCkSeminorm` and
+  {forward}`ContMDiffMap.exists_norm_iteratedFDeriv_extChartAt_symm_le`: on a boundaryless manifold
   modelled on a locally compact space, near each point of a chart target, a compact chart seminorm
-  and hence the finite-atlas seminorm bound the coordinate derivatives of order at most `k`.
-* `ContMDiffMap.norm_apply_le_finiteAtlasSeminorm`: the finite-atlas seminorm bounds every value.
-* `ContMDiffMap.finiteAtlasSeminorm_eq_zero_iff`: the finite-atlas seminorm is a norm.
-* `ContMDiffMap.withSeminorms_finiteAtlasSeminorm`: it generates the weak Whitney topology on
-  `C^k` maps.
-* `ContMDiffMap.isNormableSpace_of_compactSpace`: on such manifolds the weak Whitney topology on
-  vector-valued `C^k` maps is normable.
+  and hence the finite-atlas seminorm bound the coordinate derivatives of order at most $`k`.
+* {forward}`ContMDiffMap.norm_apply_le_finiteAtlasSeminorm`: the finite-atlas seminorm bounds every
+  value.
+* {forward}`ContMDiffMap.finiteAtlasSeminorm_eq_zero_iff`: the finite-atlas seminorm is a norm.
+* {forward}`ContMDiffMap.withSeminorms_finiteAtlasSeminorm`: it generates the weak Whitney topology
+  on $`C^k` maps.
+* {forward}`ContMDiffMap.isNormableSpace_of_compactSpace`: on such manifolds the weak Whitney
+  topology on vector-valued $`C^k` maps is normable.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for the `C^k` topology on maps of
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for the $`C^k` topology on maps of
   a compact manifold defined by finitely many charts.
 -/
 
@@ -76,9 +80,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {ι : Type*} [Fintype ι] (c : ι → M)
   (K : ∀ i, TopologicalSpace.Compacts (extChartAt I (c i)).target)
 
-/-- The `C^k` seminorm of a finite chart atlas with compact coordinate pieces `K i` in the
-extended chart targets at the points `c i`: the largest coordinate derivative of order at most
-`k` on the pieces. -/
+/-- The $`C^k` seminorm of a finite chart atlas with compact coordinate pieces $`K(i)` in the
+extended chart targets at the points $`c(i)`: the largest coordinate derivative of order at most
+{lean}`k` on the pieces. -/
 noncomputable def finiteAtlasSeminorm (k : ℕ) (hk : k ≤ n) :
     Seminorm 𝕜 C^n⟮I, M; 𝓘(𝕜, F), F⟯ :=
   Finset.univ.sup fun i ↦ chartCkSeminorm (c i) (K i) k hk
@@ -89,7 +93,7 @@ theorem chartCkSeminorm_le_finiteAtlasSeminorm (k : ℕ) (hk : k ≤ n) (i : ι)
   Finset.le_sup (f := fun i ↦ chartCkSeminorm (F := F) (c i) (K i) k hk) (Finset.mem_univ i)
 
 /-- A nonnegative bound on the finite-atlas seminorm is a bound on every coordinate derivative
-of order at most `k` on every compact piece. -/
+of order at most {lean}`k` on every compact piece. -/
 theorem finiteAtlasSeminorm_le_iff (k : ℕ) (hk : k ≤ n) (f : C^n⟮I, M; 𝓘(𝕜, F), F⟯) {r : ℝ}
     (hr : 0 ≤ r) :
     finiteAtlasSeminorm c K k hk f ≤ r ↔
@@ -111,8 +115,8 @@ theorem continuous_finiteAtlasSeminorm (k : ℕ) (hk : k ≤ n) :
 
 variable {c K}
 
-/-- Convergence in the finite-atlas `C^k` seminorm gives pointwise convergence of the coordinate
-derivatives of order at most `k` on the pieces. -/
+/-- Convergence in the finite-atlas $`C^k` seminorm gives pointwise convergence of the coordinate
+derivatives of order at most {lean}`k` on the pieces. -/
 theorem tendsto_chartIteratedFDeriv_of_tendsto_finiteAtlasSeminorm {k : ℕ} {hk : k ≤ n}
     {β : Type*} {l : Filter β} {u : β → C^n⟮I, M; 𝓘(𝕜, F), F⟯} {g : C^n⟮I, M; 𝓘(𝕜, F), F⟯}
     (h : Tendsto (fun b ↦ finiteAtlasSeminorm c K k hk (u b - g)) l (𝓝 0)) (i : ι) {m : ℕ}
@@ -125,10 +129,10 @@ theorem tendsto_chartIteratedFDeriv_of_tendsto_finiteAtlasSeminorm {k : ℕ} {hk
     z hz
   rwa [chartIteratedFDeriv_sub, sub_apply] at hb
 
-/-- **Coordinate derivatives are locally bounded by a compact chart seminorm.** On a
-boundaryless manifold modelled on a locally compact space, each point of a chart target has a
-neighbourhood on which the coordinate derivatives of order at most `k` of vector-valued maps are
-bounded by one compact chart `C^k` seminorm of the same chart. -/
+/-- *Coordinate derivatives are locally bounded by a compact chart seminorm.* On a boundaryless
+manifold modelled on a locally compact space, each point of a chart target has a neighbourhood on
+which the coordinate derivatives of order at most {lean}`k` of vector-valued maps are bounded by one
+compact chart $`C^k` seminorm of the same chart. -/
 theorem exists_norm_iteratedFDeriv_extChartAt_symm_le_chartCkSeminorm [I.Boundaryless]
     [LocallyCompactSpace E] (x : M) {w₀ : E} (hw₀ : w₀ ∈ (extChartAt I x).target) (k : ℕ)
     (hk : k ≤ n) {m : ℕ} (hm : m ≤ k) :
@@ -156,7 +160,7 @@ variable (hK : ∀ y : M, ∃ i, ∃ hy : y ∈ (extChartAt I (c i)).source,
     interior (K i : Set (extChartAt I (c i)).target))
 
 include hK in
-/-- If the relative interiors of the compact pieces cover the manifold, every compact chart `C^k`
+/-- If the relative interiors of the compact pieces cover the manifold, every compact chart $`C^k`
 seminorm is bounded by a positive multiple of the finite-atlas seminorm. -/
 theorem exists_chartCkSeminorm_le_finiteAtlasSeminorm (x : M)
     (L : TopologicalSpace.Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n) :
@@ -191,7 +195,7 @@ theorem exists_chartCkSeminorm_le_finiteAtlasSeminorm (x : M)
   exact mul_le_mul_of_nonneg_left (chartCkSeminorm_le_finiteAtlasSeminorm c K k hk i f) (hC i).le
 
 include hK in
-/-- **Equivalence of finite-atlas norms.** The `C^k` seminorm of any finite atlas is bounded by
+/-- *Equivalence of finite-atlas norms.* The $`C^k` seminorm of any finite atlas is bounded by
 a positive multiple of that of a finite atlas whose interiors cover the manifold. -/
 theorem exists_finiteAtlasSeminorm_le {ι' : Type*} [Fintype ι'] (c' : ι' → M)
     (K' : ∀ i, TopologicalSpace.Compacts (extChartAt I (c' i)).target) (k : ℕ) (hk : k ≤ n) :
@@ -213,10 +217,10 @@ theorem exists_finiteAtlasSeminorm_le {ι' : Type*} [Fintype ι'] (c' : ι' → 
         mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (apply_nonneg _ _)
 
 include hK in
-/-- **Coordinate derivatives are locally bounded by the finite-atlas seminorm.** On a
-boundaryless manifold modelled on a locally compact space, near each point of a chart target, the
-coordinate derivatives of order at most `k` of vector-valued maps are bounded by one multiple of
-their finite-atlas seminorms. -/
+/-- *Coordinate derivatives are locally bounded by the finite-atlas seminorm.* On a boundaryless
+manifold modelled on a locally compact space, near each point of a chart target, the coordinate
+derivatives of order at most {lean}`k` of vector-valued maps are bounded by one multiple of their
+finite-atlas seminorms. -/
 theorem exists_norm_iteratedFDeriv_extChartAt_symm_le [I.Boundaryless] [LocallyCompactSpace E]
     (x : M) {w₀ : E} (hw₀ : w₀ ∈ (extChartAt I x).target) (k : ℕ) (hk : k ≤ n) {m : ℕ}
     (hm : m ≤ k) :
@@ -250,9 +254,9 @@ theorem norm_apply_le_finiteAtlasSeminorm
   exact ((ContinuousMultilinearMap.le_opNorm _ _).trans_eq
     (by rw [Finset.univ_eq_empty, Finset.prod_empty, mul_one]; rfl)).trans hle
 
-/-- **The finite-atlas seminorm is a norm**: it vanishes only on the zero map when the compact
+/-- *The finite-atlas seminorm is a norm*: it vanishes only on the zero map when the compact
 pieces cover the manifold, since it bounds every value of the map
-(`ContMDiffMap.norm_apply_le_finiteAtlasSeminorm`). -/
+({name}`ContMDiffMap.norm_apply_le_finiteAtlasSeminorm`). -/
 theorem finiteAtlasSeminorm_eq_zero_iff
     (hK : ∀ y : M, ∃ i, ∃ hy : y ∈ (extChartAt I (c i)).source,
       (⟨extChartAt I (c i) y, (extChartAt I (c i)).map_source hy⟩ :
@@ -264,7 +268,7 @@ theorem finiteAtlasSeminorm_eq_zero_iff
   exact norm_le_zero_iff.mp ((norm_apply_le_finiteAtlasSeminorm hK k hk f y).trans h.le)
 
 /-- On a nonempty manifold covered by the compact pieces, the finite-atlas seminorm of the constant
-map with value `v` is `‖v‖`. -/
+map with value {lean}`v` is $`\|v\|`. -/
 theorem finiteAtlasSeminorm_const [Nonempty M]
     (hK : ∀ y : M, ∃ i, ∃ hy : y ∈ (extChartAt I (c i)).source,
       (⟨extChartAt I (c i) y, (extChartAt I (c i)).map_source hy⟩ :
@@ -281,7 +285,7 @@ section Topology
 
 variable (k : ℕ) [IsManifold I k M]
 
-/-- **The finite-atlas norm generates the weak Whitney topology** on `C^k` maps, when the
+/-- *The finite-atlas norm generates the weak Whitney topology* on $`C^k` maps, when the
 relative interiors of its compact pieces cover the manifold. -/
 theorem withSeminorms_finiteAtlasSeminorm
     (hK : ∀ y : M, ∃ i, ∃ hy : y ∈ (extChartAt I (c i)).source,
@@ -303,9 +307,9 @@ theorem withSeminorms_finiteAtlasSeminorm
     simpa only [LinearMap.id_apply, chartSeminormFamily_apply, Finset.sup_singleton] using
       (chartDerivativeSeminorm_le_chartCkSeminorm x L hm le_rfl hmk f).trans (hbound f)
 
-/-- **Normability of `C^k` maps on a compact manifold.** On a compact manifold modelled on a
-locally compact space, the weak Whitney topology on vector-valued `C^k` maps is generated by
-a single seminorm, the `C^k` seminorm of a finite atlas. -/
+/-- *Normability of $`C^k` maps on a compact manifold.* On a compact manifold modelled on a
+locally compact space, the weak Whitney topology on vector-valued $`C^k` maps is generated by
+a single seminorm, the $`C^k` seminorm of a finite atlas. -/
 theorem isNormableSpace_of_compactSpace [CompactSpace M] [LocallyCompactSpace H] :
     IsNormableSpace 𝕜 C^k⟮I, M; 𝓘(𝕜, F), F⟯ := by
   obtain ⟨N, c, K, hK⟩ := TauCeti.exists_finite_compact_chart_cover (I := I) (M := M)

@@ -10,24 +10,28 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
 public import TauCeti.Geometry.Manifold.Quotient.Descent
 
+set_option doc.verso true
+
 /-!
 # The complex plane modulo integer translations
 
-The translations `z ↦ n + z`, for `n : ℤ`, act freely and properly discontinuously on `ℂ`
-by holomorphic maps. Consequently Mathlib's additive orbit carrier
-`AddAction.orbitRel.Quotient ℤ ℂ`, with its installed quotient atlas, is a complex manifold,
-and its orbit projection is a local biholomorphism. No new quotient carrier or atlas is used.
+The translations $`z \mapsto n + z`, for $`n : \mathbb{Z}`, act freely and properly discontinuously
+on $`\mathbb{C}` by holomorphic maps. Consequently Mathlib's additive orbit carrier
+{name}`AddAction.orbitRel.Quotient` for $`\mathbb{Z}` acting on $`\mathbb{C}`, with its installed
+quotient atlas, is a complex manifold, and its orbit projection is a local biholomorphism. No new
+quotient carrier or atlas is used.
 
-The action is scoped: enable it with `open scoped TauCeti.ComplexIntTranslation`.
-The manifold instance then follows from `AddAction.instIsManifoldQuotient` at every regularity,
-including analytic regularity. The quotient is Hausdorff and connected by the
-existing orbit-quotient instances, and second countable by
-`ContinuousConstVAdd.secondCountableTopology`. The descent theorem below characterizes its
-holomorphic maps by holomorphic functions on `ℂ` of period one.
+The action is scoped: enable it with
+{syntax command}`open scoped TauCeti.ComplexIntTranslation`. The manifold instance then
+follows from {name}`AddAction.instIsManifoldQuotient` at every regularity, including analytic
+regularity. The quotient is Hausdorff and connected by the existing orbit-quotient
+instances, and second countable by {name}`ContinuousConstVAdd.secondCountableTopology`. The descent
+theorem below characterizes its holomorphic maps by holomorphic functions on $`\mathbb{C}` of period
+one.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §§4–5 (coverings and holomorphic descent).
+* O. Forster, _Lectures on Riemann Surfaces_, §§4–5 (coverings and holomorphic descent).
 -/
 
 public section
@@ -83,9 +87,9 @@ theorem quotientMk_eq_iff {z w : ℂ} :
   rw [Quotient.eq, AddAction.orbitRel_apply, AddAction.mem_orbit_iff]
   simp only [vadd_eq]
 
-/-- The orbit projection of the complex plane modulo integer translations is a local
-`C^n` diffeomorphism over `ℂ` for every `n`, in particular a local biholomorphism at `∞`
-and a local analytic diffeomorphism at `ω`. -/
+/-- The orbit projection of the complex plane modulo integer translations is a local $`C^n`
+diffeomorphism over $`\mathbb{C}` for every {lean}`n`, in particular a local biholomorphism at
+$`\infty` and a local analytic diffeomorphism at $`\omega`. -/
 theorem isLocalDiffeomorph_quotientMk (n : ℕ∞ω) :
     IsLocalDiffeomorph 𝓘(ℂ) 𝓘(ℂ) n (Quotient.mk (AddAction.orbitRel ℤ ℂ)) :=
   TauCeti.isLocalDiffeomorph_addQuotientMk
@@ -103,13 +107,13 @@ def liftIntTranslationQuotient (hf : Periodic f 1) : AddAction.orbitRel.Quotient
   TauCeti.AddAction.orbitRelQuotientLift f fun m z ↦ by
     simpa [TauCeti.ComplexIntTranslation.vadd_eq, add_comm] using hf.int_mul m z
 
-/-- The descent takes the orbit of `z` to `f z`. -/
+/-- The descent takes the orbit of {lean}`z` to {lean}`f z`. -/
 @[simp]
 theorem liftIntTranslationQuotient_mk (hf : Periodic f 1) (z : ℂ) :
     hf.liftIntTranslationQuotient (Quotient.mk _ z) = f z :=
   TauCeti.AddAction.orbitRelQuotientLift_mk z
 
-/-- A map on the quotient equals the period-one descent exactly when its pullback is `f`. -/
+/-- A map on the quotient equals the period-one descent exactly when its pullback is {lean}`f`. -/
 theorem eq_liftIntTranslationQuotient_iff (hf : Periodic f 1)
     {g : AddAction.orbitRel.Quotient ℤ ℂ → N} :
     g = hf.liftIntTranslationQuotient ↔ g ∘ Quotient.mk (AddAction.orbitRel ℤ ℂ) = f :=
@@ -118,14 +122,14 @@ theorem eq_liftIntTranslationQuotient_iff (hf : Periodic f 1)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H]
   {I : ModelWithCorners ℂ E H} [TopologicalSpace N] [ChartedSpace H N] {n : ℕ∞ω}
 
-/-- The period-one descent is `C^n` exactly when the original map is `C^n`. -/
+/-- The period-one descent is $`C^n` exactly when the original map is $`C^n`. -/
 theorem contMDiff_liftIntTranslationQuotient_iff (hf : Periodic f 1) :
     ContMDiff 𝓘(ℂ) I n hf.liftIntTranslationQuotient ↔ ContMDiff 𝓘(ℂ) I n f :=
   TauCeti.contMDiff_addOrbitRelQuotientLift_iff (n := n) le_rfl
 
-/-- A period-one map on the complex plane descends uniquely to a `C^n` map on the
-integer-translation quotient exactly when it is `C^n` over `ℂ`. At `n = ∞` this is the
-holomorphic descent property. No separation or manifold hypothesis on the codomain is needed. -/
+/-- A period-one map on the complex plane descends uniquely to a $`C^n` map on the
+integer-translation quotient exactly when it is $`C^n` over $`\mathbb{C}`. At $`n = \infty` this is
+the holomorphic descent property. No separation or manifold hypothesis on the codomain is needed. -/
 theorem existsUnique_contMDiff_intTranslationQuotient_iff (hf : Periodic f 1) :
     (∃! g : AddAction.orbitRel.Quotient ℤ ℂ → N,
       ContMDiff 𝓘(ℂ) I n g ∧ ∀ z, g (Quotient.mk _ z) = f z) ↔

@@ -11,44 +11,49 @@ public import TauCeti.RingTheory.Polynomial.Rueckert
 import TauCeti.Analysis.Analytic.SingularDirection
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
 import TauCeti.RingTheory.Polynomial.Distinguished
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic stalks satisfy the Rückert hypotheses
 
-Let `E` be a finite-dimensional complex normed space, `x₀ : E`, and `w₀ : ℂ`. Evaluating
-polynomials vertically (`TauCeti.holomorphicStructureSheaf.evalVertical`) gives a ring homomorphism
-`(𝒪_{E, x₀})[X] →+* 𝒪_{E × ℂ, (x₀, w₀)}` that satisfies the Rückert hypotheses
-(`RingHom.IsRueckert`) with respect to the polynomials distinguished at the maximal ideal of
-`𝒪_{E, x₀}`:
+Let $`E` be a finite-dimensional complex normed space, $`x_0 : E`, and $`w_0 : \mathbb{C}`.
+Evaluating polynomials vertically ({name}`TauCeti.holomorphicStructureSheaf.evalVertical`) gives a
+ring homomorphism from $`(\mathcal{O}_{E, x_0})[X]` to
+$`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}` that satisfies the Rückert hypotheses
+({name}`RingHom.IsRueckert`) with respect to the polynomials distinguished at the maximal ideal of
+$`\mathcal{O}_{E, x_0}`:
 
 * monic divisors of distinguished polynomials remain distinguished
-  (`Polynomial.IsDistinguishedAt.of_dvd`);
+  ({name}`Polynomial.IsDistinguishedAt.of_dvd`);
 * Weierstrass division identifies divisibility and remainders modulo distinguished polynomials
-  (`TauCeti.holomorphicStructureSheaf.evalVertical_dvd_iff_of_isDistinguishedAt`,
-  `TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassDivision_of_isDistinguishedAt`);
-* every nonzero germ at `(x₀, w₀)` becomes regular in the vertical coordinate after an affine
-  biholomorphism fixing `(x₀, w₀)`
-  (`AnalyticAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top`), so Weierstrass preparation
-  expresses it as a unit times the evaluation of a distinguished polynomial.
+  ({name}`TauCeti.holomorphicStructureSheaf.evalVertical_dvd_iff_of_isDistinguishedAt`,
+  {name}`TauCeti.holomorphicStructureSheaf.existsUnique_weierstrassDivision_of_isDistinguishedAt`);
+* every nonzero germ at $`(x_0, w_0)` becomes regular in the vertical coordinate after an affine
+  biholomorphism fixing $`(x_0, w_0)`
+  ({name}`AnalyticAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top`), so Weierstrass
+  preparation expresses it as a unit times the evaluation of a distinguished polynomial.
 
-Abstract Rückert descent (`TauCeti.RingTheory.Polynomial.Rueckert`) then passes Noetherianity and
-unique factorisation from `𝒪_{E, x₀}` to `𝒪_{E × ℂ, (x₀, w₀)}`
-(`TauCeti.holomorphicStructureSheaf.stalkIsNoetherianRing`,
-`TauCeti.holomorphicStructureSheaf.stalkUniqueFactorizationMonoid`).
+Abstract Rückert descent ({module}`TauCeti.RingTheory.Polynomial.Rueckert`) then passes
+Noetherianity and unique factorisation from $`\mathcal{O}_{E, x_0}` to
+$`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}`
+({name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.Noetherian")}`TauCeti.holomorphicStructureSheaf.stalkIsNoetherianRing`,
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.UniqueFactorization")}`TauCeti.holomorphicStructureSheaf.stalkUniqueFactorizationMonoid`).
 
 ## Main declarations
 
-* `TauCeti.holomorphicStructureSheaf.exists_ringEquiv_mul_eq_evalVertical`: a nonzero germ becomes
-  a unit multiple of the vertical evaluation of a distinguished polynomial after an affine change
-  of coordinates fixing the base point, acting on function germs by composition.
-* `TauCeti.holomorphicStructureSheaf.isRueckert_evalVertical`: vertical polynomial evaluation at
-  `(x₀, w₀)` satisfies the Rückert hypotheses for distinguished polynomials.
+* {forward}`TauCeti.holomorphicStructureSheaf.exists_ringEquiv_mul_eq_evalVertical`: a nonzero germ
+  becomes a unit multiple of the vertical evaluation of a distinguished polynomial after an affine
+  change of coordinates fixing the base point, acting on function germs by composition.
+* {forward}`TauCeti.holomorphicStructureSheaf.isRueckert_evalVertical`: vertical polynomial
+  evaluation at $`(x_0, w_0)` satisfies the Rückert hypotheses for distinguished polynomials.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §6.1.
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Ch. II, §B.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.2.5.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §6.1.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Ch. II, §B.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.2.5.
 -/
 
 public noncomputable section
@@ -60,11 +65,11 @@ namespace TauCeti.holomorphicStructureSheaf
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- **Vertical regularity after a change of coordinates.** Every nonzero holomorphic germ `b` at
-`(x₀, w₀)` becomes a unit multiple of `evalVertical x₀ w₀ P`, for a distinguished polynomial `P`,
-after an affine change of coordinates fixing `(x₀, w₀)`. The change of coordinates is a ring
-automorphism `α` of the stalk acting on function germs by composition with a map `φ` that tends
-to `(x₀, w₀)`. -/
+/-- *Vertical regularity after a change of coordinates.* Every nonzero holomorphic germ {lean}`b` at
+$`(x_0, w_0)` becomes a unit multiple of $`\operatorname{evalVertical}(x_0, w_0, P)`, for a
+distinguished polynomial $`P`, after an affine change of coordinates fixing $`(x_0, w_0)`. The
+change of coordinates is a ring automorphism $`\alpha` of the stalk acting on function germs by
+composition with a map $`\varphi` that tends to $`(x_0, w_0)`. -/
 theorem exists_ringEquiv_mul_eq_evalVertical (x₀ : E) (w₀ : ℂ)
     {b : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)} (hb : b ≠ 0) :
     ∃ (φ : E × ℂ → E × ℂ) (hφ : Tendsto φ (𝓝 (x₀, w₀)) (𝓝 (x₀, w₀)))
@@ -129,9 +134,10 @@ theorem exists_ringEquiv_mul_eq_evalVertical (x₀ : E) (w₀ : ℂ)
   refine ⟨φ, hφt, α, hu.unit⁻¹, P, hα, hP, ?_⟩
   rw [hfac, mul_left_comm, hu.val_inv_mul, mul_one]
 
-/-- Vertical polynomial evaluation `evalVertical x₀ w₀ : (𝒪_{E, x₀})[X] →+* 𝒪_{E × ℂ, (x₀, w₀)}`
-satisfies the Rückert hypotheses for the polynomials distinguished at the maximal ideal of
-`𝒪_{E, x₀}`. -/
+/-- Vertical polynomial evaluation $`\operatorname{evalVertical}(x_0, w_0)`, a ring homomorphism
+from $`(\mathcal{O}_{E, x_0})[X]` to $`\mathcal{O}_{E \times \mathbb{C}, (x_0, w_0)}`, satisfies the
+Rückert hypotheses for the polynomials distinguished at the maximal ideal of
+$`\mathcal{O}_{E, x_0}`. -/
 theorem isRueckert_evalVertical (x₀ : E) (w₀ : ℂ) :
     (evalVertical x₀ w₀).IsRueckert
       {P | P.IsDistinguishedAt

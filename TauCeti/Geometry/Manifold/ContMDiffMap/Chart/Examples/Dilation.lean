@@ -7,38 +7,42 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Dilation
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compact chart seminorms of quadratics and exponentials on `ℝ`
+# Compact chart seminorms of quadratics and exponentials on $`\mathbb{R}`
 
-This file computes compact chart seminorms of two explicit functions on `ℝ`, in the identity
-chart, and uses them to illustrate the scalar-field analogue of the comparison of compact chart
-seminorms under a change of coordinates (`ContMDiffMap.exists_chartCkSeminorm_le_coordChange`),
+This file computes compact chart seminorms of two explicit functions on $`\mathbb{R}`, in the
+identity chart, and uses them to illustrate the scalar-field analogue of the comparison of compact
+chart seminorms under a change of coordinates
+({name (scope := "TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CoordinateChange")}`ContMDiffMap.exists_chartCkSeminorm_le_coordChange`),
 where the change of coordinates is applied to the map rather than to the chart.
 
-* **Quadratics.** For `f x = a * x ^ 2` and the interval `[-r, r]`, `r ≥ 0`, the `m`th
-  derivative seminorm is `2.descFactorial m * |a| * r ^ (2 - m)`
-  (`ContMDiffMap.chartDerivativeSeminorm_Icc_of_forall_apply_eq_mul_sq`). For `δ x ^ 2` on
-  `[-1, 1]` the suprema of orders `0`, `1` and `2` are `δ`, `2 δ` and `2 δ`: a bound on the values
-  alone misses the bounds on the derivatives.
-* **A contraction.** Under the change of coordinates `x = y / 2`, which carries `K = [-2, 2]` onto
-  `[-1, 1]`, the function `x ^ 2` becomes `y ^ 2 / 4`. Its suprema of orders `0`, `1` and `2` are
-  `1`, `1` and `1 / 2` on `K`, against `1`, `2` and `2` for `x ^ 2` on `[-1, 1]`: the `m`th
-  derivative is scaled by `(1 / 2) ^ m`, so the compact `C^k` seminorm does not increase, with
-  constant `1` in every order
-  (`ContMDiffMap.chartCkSeminorm_selfChartCompacts_le_of_forall_apply_eq_apply_mul_of_norm_le_one`).
-* **An expansion.** The reverse change `y = 2 x` scales the `m`th derivative by `2 ^ m`. The
-  exponential attains the resulting constant `2 ^ k`: the compact `C^k` seminorm of `exp (2 x)`
-  on `[-1, 1]` is `2 ^ k` times that of `exp` on `[-2, 2]`
-  (`ContMDiffMap.chartCkSeminorm_Icc_exp_two_mul_eq`). So no constant independent of the order
-  `k` bounds the `C^k` seminorms after this change of coordinates
-  (`ContMDiffMap.not_exists_forall_chartCkSeminorm_le_of_forall_apply_eq_apply_two_mul`): the
-  constant for the dilation `y ↦ 2 * y` must depend on `k`, matching the analogous chart-change
-  comparison, whose constant is chosen after `k`.
+* *Quadratics.* For $`f(x) = a \cdot x^2` and the interval $`[-r, r]`, $`r \ge 0`, the $`m`th
+  derivative seminorm is {forward_lean}`(Nat.descFactorial 2 m : ℝ) * |(a : ℝ)| * (r : ℝ) ^ (2 - m)`
+  ({forward}`ContMDiffMap.chartDerivativeSeminorm_Icc_of_forall_apply_eq_mul_sq`). For $`\delta x^2`
+  on $`[-1, 1]` the suprema of orders $`0`, $`1` and $`2` are $`\delta`, $`2 \delta` and
+  $`2 \delta`: a bound on the values alone misses the bounds on the derivatives.
+* *A contraction.* Under the change of coordinates $`x = y / 2`, which carries $`K = [-2, 2]` onto
+  $`[-1, 1]`, the function $`x^2` becomes $`y^2 / 4`. Its suprema of orders $`0`, $`1` and $`2` are
+  $`1`, $`1` and $`1 / 2` on $`K`, against $`1`, $`2` and $`2` for $`x^2` on $`[-1, 1]`: the $`m`th
+  derivative is scaled by $`(1 / 2)^m`, so the compact $`C^k` seminorm does not increase, with
+  constant $`1` in every order
+  ({name}`ContMDiffMap.chartCkSeminorm_selfChartCompacts_le_of_forall_apply_eq_apply_mul_of_norm_le_one`).
+* *An expansion.* The reverse change $`y = 2 x` scales the $`m`th derivative by $`2^m`. The
+  exponential attains the resulting constant $`2^k`: the compact $`C^k` seminorm of $`\exp(2 x)` on
+  $`[-1, 1]` is $`2^k` times that of $`\exp` on $`[-2, 2]`
+  ({forward}`ContMDiffMap.chartCkSeminorm_Icc_exp_two_mul_eq`). So no constant independent of the
+  order $`k` bounds the $`C^k` seminorms after this change of coordinates
+  ({forward}`ContMDiffMap.not_exists_forall_chartCkSeminorm_le_of_forall_apply_eq_apply_two_mul`):
+  the constant for the dilation $`y \mapsto 2 \cdot y` must depend on $`k`, matching the analogous
+  chart-change comparison, whose constant is chosen after $`k`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for the compact `C^r` seminorms
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for the compact $`C^r` seminorms
   and their behaviour under changes of charts.
 -/
 
@@ -51,7 +55,7 @@ namespace ContMDiffMap
 
 variable {n : WithTop ℕ∞}
 
-/-- The ordinary iterated derivatives of `a * x ^ 2`. -/
+/-- The ordinary iterated derivatives of $`a \cdot x^2`. -/
 private theorem iteratedDeriv_of_forall_apply_eq_mul_sq {f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯} {a : ℝ}
     (hf : ∀ y, f y = a * y ^ 2) (m : ℕ) (y : ℝ) :
     iteratedDeriv m f y = (Nat.descFactorial 2 m : ℝ) * a * y ^ (2 - m) := by
@@ -59,9 +63,10 @@ private theorem iteratedDeriv_of_forall_apply_eq_mul_sq {f : C^n⟮𝓘(ℝ), �
   rw [hf', iteratedDeriv_const_mul_field, iteratedDeriv_pow]
   ring
 
-/-- **Derivative seminorms of a quadratic.** For `f x = a * x ^ 2` on `ℝ` and `r ≥ 0`, the `m`th
-derivative seminorm on `[-r, r]` is `2.descFactorial m * |a| * r ^ (2 - m)`: it is `|a| * r ^ 2`,
-`2 * |a| * r` and `2 * |a|` in the orders `0`, `1` and `2`, and `0` above. -/
+/-- *Derivative seminorms of a quadratic.* For {lean}`f x = a * x ^ 2` on $`\mathbb{R}` and
+$`r \ge 0`, the {lean}`m`th derivative seminorm on $`[-r, r]` is
+{forward_lean}`(Nat.descFactorial 2 m : ℝ) * |(a : ℝ)| * (r : ℝ) ^ (2 - m)`: it is $`|a| \cdot r^2`,
+$`2 \cdot |a| \cdot r` and $`2 \cdot |a|` in the orders $`0`, $`1` and $`2`, and $`0` above. -/
 theorem chartDerivativeSeminorm_Icc_of_forall_apply_eq_mul_sq {f : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯}
     {a r : ℝ} (hf : ∀ y, f y = a * y ^ 2) (hr : 0 ≤ r) (x : ℝ) (m : ℕ) (hm : m ≤ n) :
     chartDerivativeSeminorm x (selfChartCompacts x ⟨Icc (-r) r, isCompact_Icc⟩) m hm f =
@@ -79,7 +84,7 @@ theorem chartDerivativeSeminorm_Icc_of_forall_apply_eq_mul_sq {f : C^n⟮𝓘(�
       (z := r) ⟨by linarith, le_rfl⟩
     rwa [hnorm, abs_of_nonneg hr] at h
 
-/-- The interval `[-2, 2]` is carried onto `[-1, 1]` by `y ↦ y / 2`. -/
+/-- The interval $`[-2, 2]` is carried onto $`[-1, 1]` by $`y \mapsto y / 2`. -/
 private theorem map_half_mul_Icc :
     (⟨Icc (-2) 2, isCompact_Icc⟩ : Compacts ℝ).map ((1 / 2 : ℝ) * ·) (continuous_const_mul _) =
       ⟨Icc (-1) 1, isCompact_Icc⟩ := by
@@ -129,9 +134,9 @@ example {f g : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯} (hg : ∀ y, g y = f (1 
   exact chartCkSeminorm_selfChartCompacts_le_of_forall_apply_eq_apply_mul_of_norm_le_one hg
     (by norm_num) 0 0 _ k hk
 
-/-- **Compact `C^k` seminorms of an exponential.** For `g x = exp (c * x)` on `ℝ` with `c ≥ 1`
-and `r ≥ 0`, the compact `C^k` seminorm on `[-r, r]` is `c ^ k * exp (c * r)`, the supremum of
-the top derivative `c ^ k * exp (c * x)`. -/
+/-- *Compact $`C^k` seminorms of an exponential.* For $`g(x) = \exp(c \cdot x)` on $`\mathbb{R}`
+with $`c \ge 1` and $`r \ge 0`, the compact $`C^k` seminorm on $`[-r, r]` is
+$`c^k \cdot \exp (c \cdot r)`, the supremum of the top derivative $`c^k \cdot \exp (c \cdot x)`. -/
 theorem chartCkSeminorm_Icc_of_forall_apply_eq_exp_mul {g : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯} {c r : ℝ}
     (hg : ∀ y, g y = Real.exp (c * y)) (hc : 1 ≤ c) (hr : 0 ≤ r) (x : ℝ) (k : ℕ)
     (hk : k ≤ n) :
@@ -151,8 +156,10 @@ theorem chartCkSeminorm_Icc_of_forall_apply_eq_exp_mul {g : C^n⟮𝓘(ℝ), ℝ
       (z := r) ⟨by linarith, le_rfl⟩
     rwa [hnorm] at h
 
-/-- **The expansion `x ↦ 2 * x` attains the constant `2 ^ k`.** The compact `C^k` seminorm of
-`exp (2 x)` on `[-1, 1]` is `2 ^ k` times that of `exp` on `[-2, 2]`, the image of `[-1, 1]`. -/
+/-- *The expansion $`x \mapsto 2 \cdot x` attains the constant $`2^k`.* The compact $`C^k` seminorm
+of $`\exp(2 x)` on $`[-1, 1]` is $`2^k` times that of $`\exp` on $`[-2, 2]`, the image of
+$`[-1, 1]`.
+-/
 theorem chartCkSeminorm_Icc_exp_two_mul_eq {f g : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯}
     (hf : ∀ y, f y = Real.exp y) (hg : ∀ y, g y = f (2 * y)) (x : ℝ) (k : ℕ) (hk : k ≤ n) :
     chartCkSeminorm x (selfChartCompacts x ⟨Icc (-1) 1, isCompact_Icc⟩) k hk g =
@@ -163,9 +170,9 @@ theorem chartCkSeminorm_Icc_exp_two_mul_eq {f g : C^n⟮𝓘(ℝ), ℝ; 𝓘(ℝ
       le_rfl zero_le_two]
   norm_num
 
-/-- **The constants of the change of coordinates `x ↦ 2 * x` depend on the order.** No constant
-`C` bounds the compact `C^k` seminorm on `[-1, 1]` of every `g = f (2 ·)` by `C` times the compact
-`C^k` seminorm of `f` on `[-2, 2]`, for all orders `k` at once. -/
+/-- *The constants of the change of coordinates $`x \mapsto 2 \cdot x` depend on the order.* No
+constant {name}`C` bounds the compact $`C^k` seminorm on $`[-1, 1]` of every $`g = f (2 \cdot)` by
+{name}`C` times the compact $`C^k` seminorm of $`f` on $`[-2, 2]`, for all orders $`k` at once. -/
 theorem not_exists_forall_chartCkSeminorm_le_of_forall_apply_eq_apply_two_mul (x : ℝ) :
     ¬ ∃ C : ℝ, ∀ (k : ℕ) (f g : C^∞⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯), (∀ y, g y = f (2 * y)) →
       chartCkSeminorm x (selfChartCompacts x ⟨Icc (-1) 1, isCompact_Icc⟩) k

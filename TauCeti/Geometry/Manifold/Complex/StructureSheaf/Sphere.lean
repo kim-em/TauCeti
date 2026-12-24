@@ -16,46 +16,49 @@ import TauCeti.Analysis.Complex.Laurent.Expansion
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.AddCommGrp
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first cohomology of the structure sheaf of the Riemann sphere vanishes
 
-The Riemann sphere `OnePoint ℂ` is covered by two coordinate discs: `|z| < 2` in the affine chart
-and `|z| > 1/2`, together with `∞`, in the inverted chart
-(`TauCeti.RiemannSurface.sphereDiscCover`).
-Their intersection is the annulus `1/2 < |z| < 2`. A holomorphic function `f` on the annulus splits
-as `f = f₊ + f₋` by Laurent's theorem: the nonnegative part `f₊` of its Laurent series is
-holomorphic on `|z| < 2`, and the principal part `f₋` is holomorphic on `|z| > 1/2` and vanishes at
-`∞`, so in the coordinate `w = 1/z` it extends holomorphically across `w = 0` by the removable
-singularity theorem. So the Čech differential from the two discs to their intersection is onto,
-and the Čech complex of this cover has no first cohomology.
+The Riemann sphere {lean}`OnePoint ℂ` is covered by two coordinate discs: $`|z| < 2` in the affine
+chart and $`|z| > 1/2`, together with $`\infty`, in the inverted chart
+({forward}`TauCeti.RiemannSurface.sphereDiscCover`). Their intersection is the annulus
+$`1/2 < |z| < 2`. A holomorphic function $`f` on the annulus splits as $`f = f_+ + f_-` by Laurent's
+theorem: the nonnegative part $`f_+` of its Laurent series is holomorphic on $`|z| < 2`, and the
+principal part $`f_-` is holomorphic on $`|z| > 1/2` and vanishes at $`\infty`, so in the coordinate
+$`w = 1/z` it extends holomorphically across $`w = 0` by the removable singularity theorem. So the
+Čech differential from the two discs to their intersection is onto, and the Čech complex of this
+cover has no first cohomology.
 
-Both members are coordinate discs, so they have vanishing `H¹` for the structure sheaf
-(`TauCeti.subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball`). The degree one Leray
-comparison therefore gives `H¹(ℙ¹, 𝒪) = 0` in sheaf cohomology, and, since every open cover of the
-compact sphere is refined by a finite cover by coordinate discs, the degree one Čech cohomology of
-the structure sheaf vanishes as well.
+Both members are coordinate discs, so they have vanishing $`H^1` for the structure sheaf
+({name}`TauCeti.subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball`). The degree one
+Leray comparison therefore gives $`H^1(\mathbb{P}^1, \mathcal{O}) = 0` in sheaf cohomology, and,
+since every open cover of the compact sphere is refined by a finite cover by coordinate discs, the
+degree one Čech cohomology of the structure sheaf vanishes as well.
 
 ## Main definitions
 
-* `TauCeti.RiemannSurface.sphereDiscCover`: the cover of `OnePoint ℂ` by the coordinate discs
-  `|z| < 2` and `|z| > 1/2`.
+* {forward}`TauCeti.RiemannSurface.sphereDiscCover`: the cover of {lean}`OnePoint ℂ` by the
+  coordinate discs $`|z| < 2` and $`|z| > 1/2`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.exists_sub_eq_sphereDiscCover`: the Laurent splitting of a holomorphic
-  function on the overlap annulus into holomorphic functions on the two discs.
-* `TauCeti.RiemannSurface.isZero_homology_one_cechComplex_sphereDiscCover`: the Čech complex of the
-  two-disc cover has no first cohomology.
-* `TauCeti.RiemannSurface.subsingleton_H_one_holomorphicStructureSheafModules_sphere`: the sheaf
-  cohomology `H¹(ℙ¹, 𝒪)` vanishes.
-* `TauCeti.RiemannSurface.isZero_cechCohomology_one_holomorphicStructureSheafModules_sphere`: the
-  degree one Čech cohomology of the structure sheaf of `ℙ¹` vanishes.
+* {forward}`TauCeti.RiemannSurface.exists_sub_eq_sphereDiscCover`: the Laurent splitting of a
+  holomorphic function on the overlap annulus into holomorphic functions on the two discs.
+* {forward}`TauCeti.RiemannSurface.isZero_homology_one_cechComplex_sphereDiscCover`: the Čech
+  complex of the two-disc cover has no first cohomology.
+* {forward}`TauCeti.RiemannSurface.subsingleton_H_one_holomorphicStructureSheafModules_sphere`: the
+  sheaf cohomology $`H^1(\mathbb{P}^1, \mathcal{O})` vanishes.
+* {forward}`TauCeti.RiemannSurface.isZero_cechCohomology_one_holomorphicStructureSheafModules_sphere`:
+  the degree one Čech cohomology of the structure sheaf of $`\mathbb{P}^1` vanishes.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  Theorem 12.8 (Leray's theorem) and Theorem 13.5 (`H¹(ℙ¹, 𝒪) = 0`).
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  Theorem 12.8 (Leray's theorem) and Theorem 13.5 ($`H^1(\mathbb{P}^1, \mathcal{O}) = 0`).
 -/
 
 public noncomputable section
@@ -66,20 +69,21 @@ open scoped Manifold ENNReal
 
 namespace TauCeti.RiemannSurface
 
-/-- Membership in the disc of radius `2`, the image of both members of the cover in their charts. -/
+/-- Membership in the disc of radius $`2`, the image of both members of the cover in their charts.
+-/
 private lemma mem_eball_ofReal_two {z : ℂ} : z ∈ Metric.eball 0 (ENNReal.ofReal 2) ↔ ‖z‖ < 2 := by
   rw [Metric.eball_ofReal, mem_ball_zero_iff]
 
-/-- The cover of the Riemann sphere by two coordinate discs: the disc `|z| < 2` in the affine
-chart, and the disc `|w| < 2` in the inverted chart `w = 1/z`, which is `|z| > 1/2` together with
-`∞`. -/
+/-- The cover of the Riemann sphere by two coordinate discs: the disc $`|z| < 2` in the affine
+chart, and the disc $`|w| < 2` in the inverted chart $`w = 1/z`, which is $`|z| > 1/2` together with
+$`\infty`. -/
 def sphereDiscCover : Fin 2 → Opens (TopCat.of (OnePoint ℂ)) :=
   ![⟨affineChart.source ∩ affineChart ⁻¹' Metric.eball 0 (ENNReal.ofReal 2),
       affineChart.isOpen_inter_preimage Metric.isOpen_eball⟩,
     ⟨invChart.source ∩ invChart ⁻¹' Metric.eball 0 (ENNReal.ofReal 2),
       invChart.isOpen_inter_preimage Metric.isOpen_eball⟩]
 
-/-- A finite point lies in the first disc exactly when `|z| < 2`. -/
+/-- A finite point lies in the first disc exactly when $`|z| < 2`. -/
 @[simp]
 theorem coe_mem_sphereDiscCover_zero {z : ℂ} :
     (z : OnePoint ℂ) ∈ sphereDiscCover 0 ↔ ‖z‖ < 2 := by
@@ -92,7 +96,7 @@ theorem coe_mem_sphereDiscCover_zero {z : ℂ} :
 theorem infty_notMem_sphereDiscCover_zero : (∞ : OnePoint ℂ) ∉ sphereDiscCover 0 := by
   simp [sphereDiscCover, ← SetLike.mem_coe]
 
-/-- A finite point lies in the second disc exactly when `|z| > 1/2`. -/
+/-- A finite point lies in the second disc exactly when $`|z| > 1/2`. -/
 @[simp]
 theorem coe_mem_sphereDiscCover_one {z : ℂ} :
     (z : OnePoint ℂ) ∈ sphereDiscCover 1 ↔ 1 / 2 < ‖z‖ := by
@@ -121,7 +125,7 @@ theorem iSup_sphereDiscCover : ⨆ i, sphereDiscCover i = ⊤ := by
     · exact ⟨0, coe_mem_sphereDiscCover_zero.2 hz⟩
     · exact ⟨1, coe_mem_sphereDiscCover_one.2 (by linarith)⟩
 
-/-- Both discs are coordinate discs, so they have vanishing `H¹` for the structure sheaf. -/
+/-- Both discs are coordinate discs, so they have vanishing $`H^1` for the structure sheaf. -/
 theorem subsingleton_H'_one_holomorphicStructureSheafModules_sphereDiscCover (i : Fin 2) :
     Subsingleton (Sheaf.H' ((sheafCompose _ (forget₂ (ModuleCat.{0} ℂ) AddCommGrpCat.{0})).obj
       (holomorphicStructureSheafModules 𝓘(ℂ) (OnePoint ℂ))) 1 (sphereDiscCover i)) := by
@@ -131,9 +135,9 @@ theorem subsingleton_H'_one_holomorphicStructureSheafModules_sphereDiscCover (i 
   · exact subsingleton_H'_one_holomorphicStructureSheafModules_chart_eball
       invChart_mem_maximalAtlas (by simp)
 
-/-- **Laurent splitting on the overlap of the two discs.** Every holomorphic function on the annulus
-`1/2 < |z| < 2` is the difference of the restrictions of a holomorphic function on the disc
-`|z| < 2` and of a holomorphic function on the disc `|z| > 1/2` around `∞`. These are the
+/-- *Laurent splitting on the overlap of the two discs.* Every holomorphic function on the annulus
+$`1/2 < |z| < 2` is the difference of the restrictions of a holomorphic function on the disc
+$`|z| < 2` and of a holomorphic function on the disc $`|z| > 1/2` around $`\infty`. These are the
 nonnegative part and minus the principal part of its Laurent series. -/
 theorem exists_sub_eq_sphereDiscCover
     (s : (holomorphicStructureSheafModules 𝓘(ℂ) (OnePoint ℂ)).obj.obj
@@ -209,8 +213,8 @@ theorem exists_sub_eq_sphereDiscCover
     rw [← hfs hx, hL.eq_laurentPosPart_add_laurentNegPart hz]
     simp [h]
 
-/-- **The two-disc cover is acyclic.** The augmented Čech complex of the structure sheaf of the
-Riemann sphere for the cover by the discs `|z| < 2` and `|z| > 1/2` is exact. -/
+/-- *The two-disc cover is acyclic.* The augmented Čech complex of the structure sheaf of the
+Riemann sphere for the cover by the discs $`|z| < 2` and $`|z| > 1/2` is exact. -/
 theorem quasiIso_cechAugmentation_sphereDiscCover :
     QuasiIso (cechAugmentation sphereDiscCover isTerminalTop
       ((sheafCompose _ (forget₂ (ModuleCat.{0} ℂ) AddCommGrpCat.{0})).obj
@@ -236,8 +240,8 @@ theorem isZero_homology_one_cechComplex_sphereDiscCover :
       (holomorphicStructureSheafModules 𝓘(ℂ) (OnePoint ℂ))).obj) 1).mp
     (CochainComplex.exactAt_succ_single_obj _ 0)).isZero_homology
 
-/-- **`H¹(ℙ¹, 𝒪) = 0`.** The first sheaf cohomology of the structure sheaf of the Riemann sphere
-vanishes. -/
+/-- *$`H^1(\mathbb{P}^1, \mathcal{O}) = 0`.* The first sheaf cohomology of the structure sheaf of
+the Riemann sphere vanishes. -/
 theorem subsingleton_H_one_holomorphicStructureSheafModules_sphere :
     Subsingleton (Sheaf.H ((sheafCompose _ (forget₂ (ModuleCat.{0} ℂ) AddCommGrpCat.{0})).obj
       (holomorphicStructureSheafModules 𝓘(ℂ) (OnePoint ℂ))) 1) :=

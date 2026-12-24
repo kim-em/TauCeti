@@ -10,14 +10,18 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation
 public import TauCeti.Topology.MappingSpace.FreeLoop
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.ManifoldFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular free loops in the weak Whitney topology
 
-The regular free-loop space has continuous base-point evaluation and a continuous
-constant-loop section. These maps restrict to the regular loops whose underlying
-continuous loops are contractible. The evaluation maps are `basepointRegularLoop`
-and `basepointContractibleRegularLoop`.
+The regular free-loop space has continuous base-point evaluation and a continuous constant-loop
+section. These maps restrict to the regular loops whose underlying continuous loops are
+contractible. The evaluation maps are
+{forward (full := TauCeti.basepointRegularLoop)}`basepointRegularLoop` and
+{forward (full := TauCeti.basepointContractibleRegularLoop)}`basepointContractibleRegularLoop`.
 -/
 
 public section

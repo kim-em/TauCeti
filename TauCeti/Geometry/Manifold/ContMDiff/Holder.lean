@@ -20,31 +20,38 @@ import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Holder.CompLinear
 import TauCeti.Analysis.Holder.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder differentiability in manifold charts
 
-A map is `C^{k,α}` at a point when its preferred coordinate representative is `C^k` on a
-relative ball in the domain model, and its `k`th derivative within that ball is `α`-Hölder.
-The setwise and global predicates require this local condition at each point in the set or
-manifold. They allow arbitrary exponents and impose no uniform bound over the manifold.
-A continuous `α`-Hölder map between normed spaces is `C^{0,α}`
-(`HolderWith.contMDiffHolder_zero`). For maps into a normed space the class is closed under sums,
-differences, negation, constant multiples and continuous linear maps of the values
-(`TauCeti.ContMDiffHolderAt.add`, `TauCeti.ContMDiffHolderAt.continuousLinearMap_comp` and their
-`On` and global versions). For
-`α ≤ 1` it is also closed under continuous bilinear maps of the values
-(`TauCeti.ContMDiffHolderAt.continuousLinearMap_comp₂`), so under products with real functions
-(`TauCeti.ContMDiffHolderAt.smul`) and, for maps into a normed algebra, under products
-(`TauCeti.ContMDiffHolderAt.mul`). The bound on the relative chart ball is the Leibniz rule within
-a set, `ContinuousLinearMap.exists_holderOnWith_iteratedFDerivWithin_comp₂_of_convex`.
+A map is $`C^{k,\alpha}` at a point when its preferred coordinate representative is $`C^k` on a
+relative ball in the domain model, and its $`k`th derivative within that ball is $`\alpha`-Hölder.
+The setwise and global predicates require this local condition at each point in the set or manifold.
+They allow arbitrary exponents and impose no uniform bound over the manifold. A continuous
+$`\alpha`-Hölder map between normed spaces is $`C^{0,\alpha}`
+({forward}`HolderWith.contMDiffHolder_zero`). For maps into a normed space the class is closed under
+sums, differences, negation, constant multiples and continuous linear maps of the values
+({forward}`TauCeti.ContMDiffHolderAt.add`,
+{forward}`TauCeti.ContMDiffHolderAt.continuousLinearMap_comp` and their setwise
+({forward}`TauCeti.ContMDiffHolderOn.add`,
+{forward}`TauCeti.ContMDiffHolderOn.continuousLinearMap_comp`) and global versions). For
+$`\alpha \le 1` it is also closed under continuous bilinear maps of the values
+({forward}`TauCeti.ContMDiffHolderAt.continuousLinearMap_comp₂`), so under products with real
+functions ({forward}`TauCeti.ContMDiffHolderAt.smul`) and, for maps into a normed algebra, under
+products ({forward}`TauCeti.ContMDiffHolderAt.mul`). The bound on the relative chart ball is the
+Leibniz rule within a set,
+{name}`ContinuousLinearMap.exists_holderOnWith_iteratedFDerivWithin_comp₂_of_convex`.
 
 The chart-based formulation is motivated by Kevin Buzzard's team, *100 definitions for Tau Ceti:
 textbook versions* (22 October 2026), Definition 32.2(b) and Remark 32(3). That scalar definition
 uses admissible compact charts. Here the local chart test applies to maps between manifolds
 with corners.
 
-The pair of two `C^{k,α}` maps is `C^{k,α}` into the product (`TauCeti.ContMDiffHolderAt.prodMk`).
+The pair of two $`C^{k,\alpha}` maps is $`C^{k,\alpha}` into the product
+({forward}`TauCeti.ContMDiffHolderAt.prodMk`).
 -/
 
 public section
@@ -146,7 +153,7 @@ theorem contMDiffHolder_of_iUnion_eq_univ {ι : Type*} {U : ι → Set M}
 
 /-- Shrinking a relative chart ball keeps a Hölder bound for the top derivative: on the smaller
 ball, the derivative within it agrees with the derivative within a larger ball on which the map
-is `C^k`. -/
+is $`C^k`. -/
 theorem holderOnWith_iteratedFDerivWithin_inter_ball_of_le {G : E → E'} {z : E} {r R : ℝ}
     {C : ℝ≥0} (hrR : r ≤ R) (hG : ContDiffOn ℝ k G (range I ∩ Metric.ball z R))
     (hH : HolderOnWith C α (iteratedFDerivWithin ℝ k G (range I ∩ Metric.ball z R))
@@ -157,8 +164,8 @@ theorem holderOnWith_iteratedFDerivWithin_inter_ball_of_le {G : E → E'} {z : E
     (inter_subset_inter_right _ (Metric.ball_subset_ball hrR))
     (I.uniqueDiffOn.inter Metric.isOpen_ball) (I.uniqueDiffOn.inter Metric.isOpen_ball) hG ha).symm
 
-/-- The relative chart ball of radius `min r₁ r₂` lies in the relative chart balls of radii `r₁`
-and `r₂`, and has unique derivatives: the common chart domain of two maps. -/
+/-- The relative chart ball of radius {lean}`min r₁ r₂` lies in the relative chart balls of radii
+{lean}`r₁` and {lean}`r₂`, and has unique derivatives: the common chart domain of two maps. -/
 private theorem inter_ball_min_subset (z : E) (r₁ r₂ : ℝ) :
     range I ∩ Metric.ball z (min r₁ r₂) ⊆ range I ∩ Metric.ball z r₁ ∧
       range I ∩ Metric.ball z (min r₁ r₂) ⊆ range I ∩ Metric.ball z r₂ ∧
@@ -202,9 +209,9 @@ theorem contMDiffHolderAt_congr (hfg : f =ᶠ[𝓝 x] g) :
     ContMDiffHolderAt I J k α f x ↔ ContMDiffHolderAt I J k α g x :=
   ⟨fun h ↦ h.congr_of_eventuallyEq hfg.symm, fun h ↦ h.congr_of_eventuallyEq hfg⟩
 
-/-- A map continuous at `x` whose representative is `C^k` on a relative chart ball inside its chart
-domain is `C^{k,α}` at `x` once the `k`th derivative within that ball is `α`-Hölder on some smaller
-relative ball around the chart image of `x`. -/
+/-- A map continuous at {lean}`x` whose representative is $`C^k` on a relative chart ball inside its
+chart domain is $`C^{k,\alpha}` at {lean}`x` once the {lean}`k`th derivative within that ball is
+{lean}`α`-Hölder on some smaller relative ball around the chart image of {lean}`x`. -/
 theorem contMDiffHolderAt_of_holderOnWith_inter_ball {R ρ : ℝ} {L : ℝ≥0} (hc : ContinuousAt f x)
     (hR : 0 < R) (hρ : 0 < ρ)
     (hdom : range I ∩ Metric.ball (extChartAt I x x) R ⊆ (extChartAt I x).target ∩
@@ -221,8 +228,9 @@ theorem contMDiffHolderAt_of_holderOnWith_inter_ball {R ρ : ℝ} {L : ℝ≥0} 
     holderOnWith_iteratedFDerivWithin_inter_ball_of_le (min_le_left _ _) hd
       (hH.mono fun z hz ↦ ⟨hsub hz, Metric.ball_subset_ball (min_le_right _ _) hz.2⟩)⟩
 
-/-- The chart test of a `C^{k,α}` map at `x` can be carried out on a relative chart ball whose image
-under the inverse extended chart lies in any prescribed neighbourhood `U` of `x`. -/
+/-- The chart test of a $`C^{k,\alpha}` map at {lean}`x` can be carried out on a relative chart ball
+whose image under the inverse extended chart lies in any prescribed neighbourhood {lean}`U` of
+{lean}`x`. -/
 theorem ContMDiffHolderAt.exists_chartBall_subset {U : Set M} (hf : ContMDiffHolderAt I J k α f x)
     (hU : U ∈ 𝓝 x) : ∃ r > 0, ∃ C : ℝ≥0,
       let s := range I ∩ Metric.ball (extChartAt I x x) r
@@ -272,7 +280,7 @@ theorem _root_.ContMDiff.contMDiffHolder_one (hf : ContMDiff I J (k + 1 : ℕ) f
     ContMDiffHolder I J k 1 f :=
   fun x ↦ (hf x).contMDiffHolderAt_one
 
-/-- At exponent zero the chart Hölder condition is ordinary differentiability of order `k`. -/
+/-- At exponent zero the chart Hölder condition is ordinary differentiability of order {lean}`k`. -/
 @[simp]
 theorem contMDiffHolderAt_zero_iff :
     ContMDiffHolderAt I J k 0 f x ↔ ContMDiffAt I J k f x := by
@@ -336,7 +344,7 @@ theorem ContMDiffHolder.of_le {j : ℕ} {β : ℝ≥0}
     ContMDiffHolder I J j β f :=
   fun x ↦ (hf x).of_le hj hβ horder
 
-/-- The local Hölder class at exponent `α` is contained in the one at any smaller exponent. -/
+/-- The local Hölder class at exponent {lean}`α` is contained in the one at any smaller exponent. -/
 theorem ContMDiffHolder.of_exponent_le {β : ℝ≥0}
     (hf : ContMDiffHolder I J k α f) (hβα : β ≤ α) :
     ContMDiffHolder I J k β f :=
@@ -385,7 +393,8 @@ section ProdMk
 variable {E'' H'' N' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
   [TopologicalSpace N'] [ChartedSpace H'' N'] {J' : ModelWithCorners ℝ E'' H''} {g' : M → N'}
 
-/-- The pair of two maps that are `C^{k,α}` at `x` is `C^{k,α}` at `x` into the product. -/
+/-- The pair of two maps that are $`C^{k,\alpha}` at {lean}`x` is $`C^{k,\alpha}` at {lean}`x` into
+the product. -/
 theorem ContMDiffHolderAt.prodMk (hf : ContMDiffHolderAt I J k α f x)
     (hg : ContMDiffHolderAt I J' k α g' x) :
     ContMDiffHolderAt I (J.prod J') k α (fun y ↦ (f y, g' y)) x := by
@@ -422,13 +431,13 @@ theorem ContMDiffHolderAt.prodMk (hf : ContMDiffHolderAt I J k α f x)
     rw [hderiv ha, hderiv hb, LinearIsometryEquiv.edist_map]
     exact hpair a ha b hb
 
-/-- The pair of two maps that are `C^{k,α}` on `s` is `C^{k,α}` on `s`. -/
+/-- The pair of two maps that are $`C^{k,\alpha}` on {lean}`s` is $`C^{k,\alpha}` on {lean}`s`. -/
 theorem ContMDiffHolderOn.prodMk (hf : ContMDiffHolderOn I J k α f s)
     (hg : ContMDiffHolderOn I J' k α g' s) :
     ContMDiffHolderOn I (J.prod J') k α (fun y ↦ (f y, g' y)) s :=
   fun x hx ↦ (hf x hx).prodMk (hg x hx)
 
-/-- The pair of two `C^{k,α}` maps is `C^{k,α}`. -/
+/-- The pair of two $`C^{k,\alpha}` maps is $`C^{k,\alpha}`. -/
 theorem ContMDiffHolder.prodMk (hf : ContMDiffHolder I J k α f)
     (hg : ContMDiffHolder I J' k α g') :
     ContMDiffHolder I (J.prod J') k α (fun y ↦ (f y, g' y)) :=
@@ -446,11 +455,11 @@ theorem contMDiffHolderOn_extChartAt [IsManifold I (k + 1 : ℕ) M] (x : M) (hα
 
 section NormedSpace
 
-/-! ### Maps into a normed space
+/-! ## Maps into a normed space
 
-For maps into a normed space `F`, with the model `𝓘(ℝ, F)` on the target, the chart representative
-is the map read in the source chart, so the class is a vector space and is preserved by continuous
-linear maps of the values. -/
+For maps into a normed space $`F`, with the model $`\mathcal{I}(\mathbb{R}, F)` on the target, the
+chart representative is the map read in the source chart, so the class is a vector space and is
+preserved by continuous linear maps of the values. -/
 
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
   [NormedSpace ℝ G] {u v : M → F}
@@ -466,7 +475,8 @@ theorem ContMDiffHolderAt.exists_holderOnWith_iteratedFDeriv_ball {f : E → F} 
   exact ⟨r, hr, C, hC.congr fun y hy ↦
     iteratedFDerivWithin_of_isOpen k Metric.isOpen_ball hy⟩
 
-/-- A continuous `α`-Hölder map between normed spaces is `C^{0,α}` in the model charts. -/
+/-- A continuous {lean}`α`-Hölder map between normed spaces is $`C^{0,\alpha}` in the model charts.
+-/
 theorem _root_.HolderWith.contMDiffHolder_zero {C : ℝ≥0} {g : E → F} (hg : HolderWith C α g)
     (hc : Continuous g) : ContMDiffHolder 𝓘(ℝ, E) 𝓘(ℝ, F) 0 α g := by
   refine contMDiffHolder_iff.2 fun y ↦ contMDiffHolderAt_iff.2 ?_
@@ -476,7 +486,8 @@ theorem _root_.HolderWith.contMDiffHolder_zero {C : ℝ≥0} {g : E → F} (hg :
   · rw [hw, holderOnWith_iteratedFDerivWithin_zero_iff]
     exact hg.holderOnWith _
 
-/-- The sum of two maps into a normed space that are `C^{k,α}` at `x` is `C^{k,α}` at `x`. -/
+/-- The sum of two maps into a normed space that are $`C^{k,\alpha}` at {lean}`x` is $`C^{k,\alpha}`
+at {lean}`x`. -/
 theorem ContMDiffHolderAt.add (hu : ContMDiffHolderAt I 𝓘(ℝ, F) k α u x)
     (hv : ContMDiffHolderAt I 𝓘(ℝ, F) k α v x) : ContMDiffHolderAt I 𝓘(ℝ, F) k α (u + v) x := by
   obtain ⟨hcu, r₁, hr₁, C₁, hdom₁, hd₁, hH₁⟩ := hu
@@ -496,8 +507,8 @@ theorem ContMDiffHolderAt.add (hu : ContMDiffHolderAt I 𝓘(ℝ, F) k α u x)
     rw [hrep, iteratedFDerivWithin_add_apply (hd₁.mono hs₁ a ha) (hd₂.mono hs₂ a ha) hU ha,
       Pi.add_apply]
 
-/-- Composing a map into a normed space that is `C^{k,α}` at `x` with a continuous linear map of
-the values gives a map that is `C^{k,α}` at `x`. -/
+/-- Composing a map into a normed space that is $`C^{k,\alpha}` at {lean}`x` with a continuous
+linear map of the values gives a map that is $`C^{k,\alpha}` at {lean}`x`. -/
 theorem ContMDiffHolderAt.continuousLinearMap_comp (L : F →L[ℝ] G)
     (hu : ContMDiffHolderAt I 𝓘(ℝ, F) k α u x) : ContMDiffHolderAt I 𝓘(ℝ, G) k α (L ∘ u) x := by
   obtain ⟨hc, r, hr, C, hdom, hd, hH⟩ := hu
@@ -514,75 +525,78 @@ theorem ContMDiffHolderAt.continuousLinearMap_comp (L : F →L[ℝ] G)
   · rw [hrep]
     exact L.holderOnWith_iteratedFDerivWithin_comp_left hU hd hH
 
-/-- The negation of a map into a normed space that is `C^{k,α}` at `x` is `C^{k,α}` at `x`. -/
+/-- The negation of a map into a normed space that is $`C^{k,\alpha}` at {lean}`x` is
+$`C^{k,\alpha}` at {lean}`x`. -/
 theorem ContMDiffHolderAt.neg (hu : ContMDiffHolderAt I 𝓘(ℝ, F) k α u x) :
     ContMDiffHolderAt I 𝓘(ℝ, F) k α (-u) x := by
   simpa only [FunLike.coe_neg, ContinuousLinearMap.coe_id', Pi.neg_comp,
     Function.id_comp] using hu.continuousLinearMap_comp (-ContinuousLinearMap.id ℝ F)
 
-/-- The difference of two maps into a normed space that are `C^{k,α}` at `x` is `C^{k,α}` at
-`x`. -/
+/-- The difference of two maps into a normed space that are $`C^{k,\alpha}` at {lean}`x` is
+$`C^{k,\alpha}` at {lean}`x`. -/
 theorem ContMDiffHolderAt.sub (hu : ContMDiffHolderAt I 𝓘(ℝ, F) k α u x)
     (hv : ContMDiffHolderAt I 𝓘(ℝ, F) k α v x) : ContMDiffHolderAt I 𝓘(ℝ, F) k α (u - v) x := by
   simpa only [sub_eq_add_neg] using hu.add hv.neg
 
-/-- A constant multiple of a map into a normed space that is `C^{k,α}` at `x` is `C^{k,α}` at
-`x`. -/
+/-- A constant multiple of a map into a normed space that is $`C^{k,\alpha}` at {lean}`x` is
+$`C^{k,\alpha}` at {lean}`x`. -/
 theorem ContMDiffHolderAt.const_smul (c : ℝ) (hu : ContMDiffHolderAt I 𝓘(ℝ, F) k α u x) :
     ContMDiffHolderAt I 𝓘(ℝ, F) k α (c • u) x := by
   simpa only [FunLike.coe_smul, ContinuousLinearMap.coe_id', Pi.smul_comp,
     Function.id_comp] using hu.continuousLinearMap_comp (c • ContinuousLinearMap.id ℝ F)
 
-/-- The sum of two maps into a normed space that are `C^{k,α}` on `s` is `C^{k,α}` on `s`. -/
+/-- The sum of two maps into a normed space that are $`C^{k,\alpha}` on {lean}`s` is $`C^{k,\alpha}`
+on {lean}`s`. -/
 theorem ContMDiffHolderOn.add (hu : ContMDiffHolderOn I 𝓘(ℝ, F) k α u s)
     (hv : ContMDiffHolderOn I 𝓘(ℝ, F) k α v s) : ContMDiffHolderOn I 𝓘(ℝ, F) k α (u + v) s :=
   fun x hx ↦ (hu x hx).add (hv x hx)
 
-/-- Composing a map into a normed space that is `C^{k,α}` on `s` with a continuous linear map of
-the values gives a map that is `C^{k,α}` on `s`. -/
+/-- Composing a map into a normed space that is $`C^{k,\alpha}` on {lean}`s` with a continuous
+linear map of the values gives a map that is $`C^{k,\alpha}` on {lean}`s`. -/
 theorem ContMDiffHolderOn.continuousLinearMap_comp (L : F →L[ℝ] G)
     (hu : ContMDiffHolderOn I 𝓘(ℝ, F) k α u s) : ContMDiffHolderOn I 𝓘(ℝ, G) k α (L ∘ u) s :=
   fun x hx ↦ (hu x hx).continuousLinearMap_comp L
 
-/-- The negation of a map into a normed space that is `C^{k,α}` on `s` is `C^{k,α}` on `s`. -/
+/-- The negation of a map into a normed space that is $`C^{k,\alpha}` on {lean}`s` is
+$`C^{k,\alpha}` on {lean}`s`. -/
 theorem ContMDiffHolderOn.neg (hu : ContMDiffHolderOn I 𝓘(ℝ, F) k α u s) :
     ContMDiffHolderOn I 𝓘(ℝ, F) k α (-u) s :=
   fun x hx ↦ (hu x hx).neg
 
-/-- The difference of two maps into a normed space that are `C^{k,α}` on `s` is `C^{k,α}` on
-`s`. -/
+/-- The difference of two maps into a normed space that are $`C^{k,\alpha}` on {lean}`s` is
+$`C^{k,\alpha}` on {lean}`s`. -/
 theorem ContMDiffHolderOn.sub (hu : ContMDiffHolderOn I 𝓘(ℝ, F) k α u s)
     (hv : ContMDiffHolderOn I 𝓘(ℝ, F) k α v s) : ContMDiffHolderOn I 𝓘(ℝ, F) k α (u - v) s :=
   fun x hx ↦ (hu x hx).sub (hv x hx)
 
-/-- A constant multiple of a map into a normed space that is `C^{k,α}` on `s` is `C^{k,α}` on
-`s`. -/
+/-- A constant multiple of a map into a normed space that is $`C^{k,\alpha}` on {lean}`s` is
+$`C^{k,\alpha}` on {lean}`s`. -/
 theorem ContMDiffHolderOn.const_smul (c : ℝ) (hu : ContMDiffHolderOn I 𝓘(ℝ, F) k α u s) :
     ContMDiffHolderOn I 𝓘(ℝ, F) k α (c • u) s :=
   fun x hx ↦ (hu x hx).const_smul c
 
-/-- The sum of two `C^{k,α}` maps into a normed space is `C^{k,α}`. -/
+/-- The sum of two $`C^{k,\alpha}` maps into a normed space is $`C^{k,\alpha}`. -/
 theorem ContMDiffHolder.add (hu : ContMDiffHolder I 𝓘(ℝ, F) k α u)
     (hv : ContMDiffHolder I 𝓘(ℝ, F) k α v) : ContMDiffHolder I 𝓘(ℝ, F) k α (u + v) :=
   fun x ↦ (hu x).add (hv x)
 
-/-- Composing a `C^{k,α}` map into a normed space with a continuous linear map of the values
-gives a `C^{k,α}` map. -/
+/-- Composing a $`C^{k,\alpha}` map into a normed space with a continuous linear map of the values
+gives a $`C^{k,\alpha}` map. -/
 theorem ContMDiffHolder.continuousLinearMap_comp (L : F →L[ℝ] G)
     (hu : ContMDiffHolder I 𝓘(ℝ, F) k α u) : ContMDiffHolder I 𝓘(ℝ, G) k α (L ∘ u) :=
   fun x ↦ (hu x).continuousLinearMap_comp L
 
-/-- The negation of a `C^{k,α}` map into a normed space is `C^{k,α}`. -/
+/-- The negation of a $`C^{k,\alpha}` map into a normed space is $`C^{k,\alpha}`. -/
 theorem ContMDiffHolder.neg (hu : ContMDiffHolder I 𝓘(ℝ, F) k α u) :
     ContMDiffHolder I 𝓘(ℝ, F) k α (-u) :=
   fun x ↦ (hu x).neg
 
-/-- The difference of two `C^{k,α}` maps into a normed space is `C^{k,α}`. -/
+/-- The difference of two $`C^{k,\alpha}` maps into a normed space is $`C^{k,\alpha}`. -/
 theorem ContMDiffHolder.sub (hu : ContMDiffHolder I 𝓘(ℝ, F) k α u)
     (hv : ContMDiffHolder I 𝓘(ℝ, F) k α v) : ContMDiffHolder I 𝓘(ℝ, F) k α (u - v) :=
   fun x ↦ (hu x).sub (hv x)
 
-/-- A constant multiple of a `C^{k,α}` map into a normed space is `C^{k,α}`. -/
+/-- A constant multiple of a $`C^{k,\alpha}` map into a normed space is $`C^{k,\alpha}`. -/
 theorem ContMDiffHolder.const_smul (c : ℝ) (hu : ContMDiffHolder I 𝓘(ℝ, F) k α u) :
     ContMDiffHolder I 𝓘(ℝ, F) k α (c • u) :=
   fun x ↦ (hu x).const_smul c
@@ -592,8 +606,8 @@ section Bilinear
 variable {K A : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] [NormedRing A] [NormedAlgebra ℝ A]
   {w : M → G}
 
-/-- The bilinear product `y ↦ B (u y) (w y)` of two maps into normed spaces that are `C^{k,α}` at
-`x` is `C^{k,α}` at `x`, for `α ≤ 1`. -/
+/-- The bilinear product {lean}`fun y ↦ B (u y) (w y)` of two maps into normed spaces that are
+$`C^{k,\alpha}` at {lean}`x` is $`C^{k,\alpha}` at {lean}`x`, for $`\alpha \le 1`. -/
 theorem ContMDiffHolderAt.continuousLinearMap_comp₂ (B : F →L[ℝ] G →L[ℝ] K) (hα : α ≤ 1)
     (hu : ContMDiffHolderAt I 𝓘(ℝ, F) k α u x) (hw : ContMDiffHolderAt I 𝓘(ℝ, G) k α w x) :
     ContMDiffHolderAt I 𝓘(ℝ, K) k α (fun y ↦ B (u y) (w y)) x := by
@@ -620,54 +634,56 @@ theorem ContMDiffHolderAt.continuousLinearMap_comp₂ (B : F →L[ℝ] G →L[�
   · rw [hrep]
     exact hC
 
-/-- The bilinear product of two maps into normed spaces that are `C^{k,α}` on `s` is `C^{k,α}` on
-`s`, for `α ≤ 1`. -/
+/-- The bilinear product of two maps into normed spaces that are $`C^{k,\alpha}` on {lean}`s` is
+$`C^{k,\alpha}` on {lean}`s`, for $`\alpha \le 1`. -/
 theorem ContMDiffHolderOn.continuousLinearMap_comp₂ (B : F →L[ℝ] G →L[ℝ] K) (hα : α ≤ 1)
     (hu : ContMDiffHolderOn I 𝓘(ℝ, F) k α u s) (hw : ContMDiffHolderOn I 𝓘(ℝ, G) k α w s) :
     ContMDiffHolderOn I 𝓘(ℝ, K) k α (fun y ↦ B (u y) (w y)) s :=
   fun x hx ↦ (hu x hx).continuousLinearMap_comp₂ B hα (hw x hx)
 
-/-- The bilinear product of two `C^{k,α}` maps into normed spaces is `C^{k,α}`, for `α ≤ 1`. -/
+/-- The bilinear product of two $`C^{k,\alpha}` maps into normed spaces is $`C^{k,\alpha}`, for
+$`\alpha \le 1`. -/
 theorem ContMDiffHolder.continuousLinearMap_comp₂ (B : F →L[ℝ] G →L[ℝ] K) (hα : α ≤ 1)
     (hu : ContMDiffHolder I 𝓘(ℝ, F) k α u) (hw : ContMDiffHolder I 𝓘(ℝ, G) k α w) :
     ContMDiffHolder I 𝓘(ℝ, K) k α (fun y ↦ B (u y) (w y)) :=
   fun x ↦ (hu x).continuousLinearMap_comp₂ B hα (hw x)
 
-/-- The product of a real function and a map into a normed space, both `C^{k,α}` at `x`, is
-`C^{k,α}` at `x`, for `α ≤ 1`. -/
+/-- The product of a real function and a map into a normed space, both $`C^{k,\alpha}` at {lean}`x`,
+is $`C^{k,\alpha}` at {lean}`x`, for $`\alpha \le 1`. -/
 theorem ContMDiffHolderAt.smul {c : M → ℝ} (hα : α ≤ 1)
     (hc : ContMDiffHolderAt I 𝓘(ℝ, ℝ) k α c x) (hu : ContMDiffHolderAt I 𝓘(ℝ, F) k α u x) :
     ContMDiffHolderAt I 𝓘(ℝ, F) k α (fun y ↦ c y • u y) x :=
   hc.continuousLinearMap_comp₂ (ContinuousLinearMap.lsmul ℝ ℝ) hα hu
 
-/-- The product of a real function and a map into a normed space, both `C^{k,α}` on `s`, is
-`C^{k,α}` on `s`, for `α ≤ 1`. -/
+/-- The product of a real function and a map into a normed space, both $`C^{k,\alpha}` on {lean}`s`,
+is $`C^{k,\alpha}` on {lean}`s`, for $`\alpha \le 1`. -/
 theorem ContMDiffHolderOn.smul {c : M → ℝ} (hα : α ≤ 1)
     (hc : ContMDiffHolderOn I 𝓘(ℝ, ℝ) k α c s) (hu : ContMDiffHolderOn I 𝓘(ℝ, F) k α u s) :
     ContMDiffHolderOn I 𝓘(ℝ, F) k α (fun y ↦ c y • u y) s :=
   fun x hx ↦ (hc x hx).smul hα (hu x hx)
 
-/-- The product of a `C^{k,α}` real function and a `C^{k,α}` map into a normed space is
-`C^{k,α}`, for `α ≤ 1`. -/
+/-- The product of a $`C^{k,\alpha}` real function and a $`C^{k,\alpha}` map into a normed space is
+$`C^{k,\alpha}`, for $`\alpha \le 1`. -/
 theorem ContMDiffHolder.smul {c : M → ℝ} (hα : α ≤ 1) (hc : ContMDiffHolder I 𝓘(ℝ, ℝ) k α c)
     (hu : ContMDiffHolder I 𝓘(ℝ, F) k α u) : ContMDiffHolder I 𝓘(ℝ, F) k α (fun y ↦ c y • u y) :=
   fun x ↦ (hc x).smul hα (hu x)
 
-/-- The product of two maps into a normed algebra that are `C^{k,α}` at `x` is `C^{k,α}` at `x`,
-for `α ≤ 1`. -/
+/-- The product of two maps into a normed algebra that are $`C^{k,\alpha}` at {lean}`x` is
+$`C^{k,\alpha}` at {lean}`x`, for $`\alpha \le 1`. -/
 theorem ContMDiffHolderAt.mul {a b : M → A} (hα : α ≤ 1)
     (ha : ContMDiffHolderAt I 𝓘(ℝ, A) k α a x) (hb : ContMDiffHolderAt I 𝓘(ℝ, A) k α b x) :
     ContMDiffHolderAt I 𝓘(ℝ, A) k α (a * b) x :=
   ha.continuousLinearMap_comp₂ (ContinuousLinearMap.mul ℝ A) hα hb
 
-/-- The product of two maps into a normed algebra that are `C^{k,α}` on `s` is `C^{k,α}` on `s`,
-for `α ≤ 1`. -/
+/-- The product of two maps into a normed algebra that are $`C^{k,\alpha}` on {lean}`s` is
+$`C^{k,\alpha}` on {lean}`s`, for $`\alpha \le 1`. -/
 theorem ContMDiffHolderOn.mul {a b : M → A} (hα : α ≤ 1)
     (ha : ContMDiffHolderOn I 𝓘(ℝ, A) k α a s) (hb : ContMDiffHolderOn I 𝓘(ℝ, A) k α b s) :
     ContMDiffHolderOn I 𝓘(ℝ, A) k α (a * b) s :=
   fun x hx ↦ (ha x hx).mul hα (hb x hx)
 
-/-- The product of two `C^{k,α}` maps into a normed algebra is `C^{k,α}`, for `α ≤ 1`. -/
+/-- The product of two $`C^{k,\alpha}` maps into a normed algebra is $`C^{k,\alpha}`, for
+$`\alpha \le 1`. -/
 theorem ContMDiffHolder.mul {a b : M → A} (hα : α ≤ 1) (ha : ContMDiffHolder I 𝓘(ℝ, A) k α a)
     (hb : ContMDiffHolder I 𝓘(ℝ, A) k α b) : ContMDiffHolder I 𝓘(ℝ, A) k α (a * b) :=
   fun x ↦ (ha x).mul hα (hb x)

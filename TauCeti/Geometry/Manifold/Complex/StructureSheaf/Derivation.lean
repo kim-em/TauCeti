@@ -9,20 +9,24 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Germ
 public import Mathlib.RingTheory.Derivation.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of holomorphic germs along a holomorphic vector field
 
-On a complex normed space `V`, a vector field `ξ : V → V` analytic at `p` differentiates
-holomorphic germs at `p`: the germ of `f` goes to the germ of `z ↦ f'(z) (ξ z)`. This is a
-derivation of the holomorphic stalk at `p`
-(`TauCeti.holomorphicStructureSheaf.stalkDerivative`), computed on any function representative
-(`TauCeti.holomorphicStructureSheaf.toFilterGerm_stalkDerivative`).
+On a complex normed space $`V`, a vector field $`\xi : V \to V` analytic at $`p` differentiates
+holomorphic germs at $`p`: the germ of $`f` goes to the germ of $`z \mapsto f'(z) (\xi z)`. This is
+a derivation of the holomorphic stalk at $`p`
+({forward}`TauCeti.holomorphicStructureSheaf.stalkDerivative`), computed on any function
+representative ({forward}`TauCeti.holomorphicStructureSheaf.toFilterGerm_stalkDerivative`).
 
 Composed with the quotient map by an ideal, such a derivation descends to the quotient once the
-composite kills that ideal (`Derivation.liftQuotient`, in `TauCeti.RingTheory.Derivation.Quotient`).
-This is how derivations of the local rings of analytic hypersurfaces are produced from vector
-fields tangent to them.
+composite kills that ideal
+({name (scope := "TauCeti.RingTheory.Derivation.Quotient")}`Derivation.liftQuotient`, in
+{module -checked}`TauCeti.RingTheory.Derivation.Quotient`). This is how derivations of the local
+rings of analytic hypersurfaces are produced from vector fields tangent to them.
 -/
 
 public noncomputable section
@@ -35,7 +39,7 @@ namespace TauCeti.holomorphicStructureSheaf
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
   {p : V} {ξ : V → V}
 
-/-- A holomorphic germ whose representatives are the derivatives along `ξ` of the
+/-- A holomorphic germ whose representatives are the derivatives along {lean}`ξ` of the
 representatives of a given germ. -/
 private theorem exists_toFilterGerm_eq_fderiv (hξ : AnalyticAt ℂ ξ p)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p) :
@@ -60,7 +64,7 @@ private theorem eventually_differentiableAt_of_toFilterGerm_eq
   filter_upwards [hff₀.eventuallyEq_nhds, hf₀.eventually_analyticAt] with z hz hz₀
   exact hz₀.differentiableAt.congr_of_eventuallyEq hz
 
-/-- The derivative along `ξ` of a holomorphic germ, as a bare function of the germ. -/
+/-- The derivative along {lean}`ξ` of a holomorphic germ, as a bare function of the germ. -/
 private def stalkDerivativeFun (hξ : AnalyticAt ℂ ξ p)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p) :
     (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p :=
@@ -73,8 +77,8 @@ private theorem toFilterGerm_stalkDerivativeFun (hξ : AnalyticAt ℂ ξ p)
       (fun z ↦ fderiv ℂ f z (ξ z) : V → ℂ) :=
   (exists_toFilterGerm_eq_fderiv hξ s).choose_spec f hs
 
-/-- Every holomorphic germ has a representative, differentiable near `p`, whose derivative along `ξ`
-represents the derivative of the germ. -/
+/-- Every holomorphic germ has a representative, differentiable near {lean}`p`, whose derivative
+along {lean}`ξ` represents the derivative of the germ. -/
 private theorem exists_toFilterGerm_stalkDerivativeFun (hξ : AnalyticAt ℂ ξ p)
     (s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p) :
     ∃ f : V → ℂ, toFilterGerm 𝓘(ℂ, V) V p (𝓝 p) le_rfl s = f ∧
@@ -86,8 +90,8 @@ private theorem exists_toFilterGerm_stalkDerivativeFun (hξ : AnalyticAt ℂ ξ 
     eventually_differentiableAt_of_toFilterGerm_eq (hf _ le_rfl)⟩
 
 variable (ξ) in
-/-- The derivative of holomorphic germs at `p` along a vector field `ξ` analytic at `p`: the germ
-of `f` goes to the germ of `z ↦ f'(z) (ξ z)`. -/
+/-- The derivative of holomorphic germs at {lean}`p` along a vector field {lean}`ξ` analytic at
+{lean}`p`: the germ of $`f` goes to the germ of $`z \mapsto f'(z) (\xi z)`. -/
 def stalkDerivative (hξ : AnalyticAt ℂ ξ p) :
     Derivation ℤ ((holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p)
       ((holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p) :=
@@ -118,8 +122,8 @@ def stalkDerivative (hξ : AnalyticAt ℂ ξ p) :
       filter_upwards [hfd, hgd] with z hfz hgz
       simp [fderiv_mul hfz hgz]
 
-/-- The derivative of a germ along `ξ` is represented by the derivative along `ξ` of any of its
-function representatives. -/
+/-- The derivative of a germ along {lean}`ξ` is represented by the derivative along {lean}`ξ` of any
+of its function representatives. -/
 theorem toFilterGerm_stalkDerivative (hξ : AnalyticAt ℂ ξ p)
     {s : (holomorphicStructureSheaf 𝓘(ℂ, V) V).presheaf.stalk p} {f : V → ℂ}
     (hs : toFilterGerm 𝓘(ℂ, V) V p (𝓝 p) le_rfl s = f) :

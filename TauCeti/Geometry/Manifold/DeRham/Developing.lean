@@ -9,60 +9,67 @@ public import TauCeti.Geometry.Manifold.DeRham.PrimitiveSpace
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
 import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Developing maps of closed `1`-forms and their period lattices
+# Developing maps of closed $`1`-forms and their period lattices
 
-Let `φ` be a closed `C¹` `1`-form on a manifold `M` with values in a real normed space `F`. The
-value map `TauCeti.PrimitiveSpace.value φ` of the covering space of local primitives is the
-*developing map* of `φ`: on the graph of a local primitive `g` it is `g` of the point.
+Let $`\varphi` be a closed $`C^1` $`1`-form on a manifold $`M` with values in a real normed space
+$`F`. The value map {name}`TauCeti.PrimitiveSpace.value` on the covering space of local primitives
+of $`\varphi` is the _developing map_ of $`\varphi`: on the graph of a local primitive $`g` it is
+$`g` of the point.
 
-This file treats the case where the developing map is a covering map of `F`, as it is for a
-nowhere vanishing holomorphic `1`-form on a compact Riemann surface
-(`TauCeti.RiemannSurface.OneForm.isCoveringMap_value_toRoughForm`). Since `F` is simply
-connected, the developing map is then a homeomorphism from each connected component of
-`PrimitiveSpace φ` onto `F`
-(`TauCeti.PrimitiveSpace.isHomeomorph_domRestrict_value_connectedComponent`). The fibres of a
-component over the points of `M` are discrete and their values are the translates of the periods,
-so the periods form a discrete subgroup of `F` (`TauCeti.discreteTopology_range_periodHom`). On a
-compact connected manifold the projections of finitely many pieces of a component with bounded
-values cover `M`, so every vector of `F` lies within a bounded distance of a period
-(`TauCeti.exists_forall_exists_mem_range_periodHom_norm_sub_le`); for finite-dimensional `F` the
-periods then span `F`, and form a lattice (`TauCeti.isZLattice_range_periodHom`).
+This file treats the case where the developing map is a covering map of $`F`, as it is for a nowhere
+vanishing holomorphic $`1`-form on a compact Riemann surface
+({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Differential.PeriodLattice")}`TauCeti.RiemannSurface.OneForm.isCoveringMap_value_toRoughForm`).
+Since $`F` is simply connected, the developing map is then a homeomorphism from each connected
+component of the space {name}`TauCeti.PrimitiveSpace` of local primitives of $`\varphi` onto
+$`F` ({forward}`TauCeti.PrimitiveSpace.isHomeomorph_domRestrict_value_connectedComponent`). The
+fibres of a component over the points of $`M` are discrete and their values are the translates of
+the periods, so the periods form a discrete subgroup of $`F`
+({forward}`TauCeti.discreteTopology_range_periodHom`). On a compact connected manifold the
+projections of finitely many pieces of a component with bounded values cover $`M`, so every vector
+of $`F` lies within a bounded distance of a period
+({forward}`TauCeti.exists_forall_exists_mem_range_periodHom_norm_sub_le`); for finite-dimensional
+$`F` the periods then span $`F`, and form a lattice ({forward}`TauCeti.isZLattice_range_periodHom`).
 
-The developing map descends to *integration modulo the periods*,
-`TauCeti.integralModPeriods φ x₀ : M → F ⧸ Λ` for the periods `Λ` at `x₀`, the class of
-`∫_{x₀}^x φ` along any path (`TauCeti.integralModPeriods_eq_mk_pathClassIntegral`). Near each point
-it is the class of a local primitive (`TauCeti.exists_eventually_integralModPeriods_eq`). On a
-connected manifold, when the developing map is a covering map, it is a bijection onto `F ⧸ Λ`
-(`TauCeti.bijective_integralModPeriods`): two points with the same class lift to one component with
-values differing by a period, and translation by that period identifies the lifts. For a nowhere
-vanishing holomorphic `1`-form on a compact Riemann surface this identifies the surface with a
-complex torus.
+The developing map descends to _integration modulo the periods_,
+{forward}`TauCeti.integralModPeriods`, which for $`\varphi` and $`x_0` is a map
+$`M \to F / \Lambda` for the periods $`\Lambda` at $`x_0`, sending $`x` to the class of
+$`\int_{x_0}^x \varphi` along any path
+({forward}`TauCeti.integralModPeriods_eq_mk_pathClassIntegral`). Near each point it is the class of
+a local primitive ({forward}`TauCeti.exists_eventually_integralModPeriods_eq`). On a connected
+manifold, when the developing map is a covering map, it is a bijection onto $`F / \Lambda`
+({forward}`TauCeti.bijective_integralModPeriods`): two points with the same class lift to one
+component with values differing by a period, and translation by that period identifies the lifts.
+For a nowhere vanishing holomorphic $`1`-form on a compact Riemann surface this identifies the
+surface with a complex torus.
 
 ## Main results
 
-* `TauCeti.PrimitiveSpace.injOn_value_connectedComponent`: a developing map which is a covering
-  map is injective on every connected component.
-* `TauCeti.PrimitiveSpace.isHomeomorph_domRestrict_value_connectedComponent`: it is a homeomorphism
-  from every connected component onto `F`.
-* `TauCeti.discreteTopology_range_periodHom`: the periods form a discrete subgroup.
-* `TauCeti.exists_forall_exists_mem_range_periodHom_norm_sub_le`: on a compact connected manifold,
-  every vector is within a bounded distance of a period.
-* `TauCeti.span_range_periodHom_eq_top` and `TauCeti.isZLattice_range_periodHom`: for
-  finite-dimensional `F`, the periods span `F` and form a lattice.
-* `TauCeti.integralModPeriods`: integration modulo the periods, with
-  `TauCeti.integralModPeriods_eq_mk_pathClassIntegral` and
-  `TauCeti.exists_eventually_integralModPeriods_eq`.
-* `TauCeti.bijective_integralModPeriods`: it is bijective when the developing map is a covering
-  map.
+* {forward}`TauCeti.PrimitiveSpace.injOn_value_connectedComponent`: a developing map which is a
+  covering map is injective on every connected component.
+* {forward}`TauCeti.PrimitiveSpace.isHomeomorph_domRestrict_value_connectedComponent`: it is a
+  homeomorphism from every connected component onto $`F`.
+* {forward}`TauCeti.discreteTopology_range_periodHom`: the periods form a discrete subgroup.
+* {forward}`TauCeti.exists_forall_exists_mem_range_periodHom_norm_sub_le`: on a compact connected
+  manifold, every vector is within a bounded distance of a period.
+* {forward}`TauCeti.span_range_periodHom_eq_top` and {forward}`TauCeti.isZLattice_range_periodHom`:
+  for finite-dimensional $`F`, the periods span $`F` and form a lattice.
+* {forward}`TauCeti.integralModPeriods`: integration modulo the periods, with
+  {forward}`TauCeti.integralModPeriods_eq_mk_pathClassIntegral` and
+  {forward}`TauCeti.exists_eventually_integralModPeriods_eq`.
+* {forward}`TauCeti.bijective_integralModPeriods`: it is bijective when the developing map is a
+  covering map.
 
 ## References
 
-* W. P. Thurston, *Three-Dimensional Geometry and Topology*, Vol. 1, Princeton University Press,
-  1997, §3.4 (developing maps of `(G, X)`-structures) and §3.5 (completeness).
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §21 (the periods of a holomorphic `1`-form in genus one form a lattice).
+* W. P. Thurston, _Three-Dimensional Geometry and Topology_, Vol. 1, Princeton University Press,
+  1997, §3.4 (developing maps of $`(G, X)`-structures) and §3.5 (completeness).
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §21 (the periods of a holomorphic $`1`-form in genus one form a lattice).
 -/
 
 public section
@@ -82,9 +89,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
 
 namespace PrimitiveSpace
 
-/-- **A developing map which is a covering map is injective on components.** If the developing
-map of a closed `C¹` `1`-form is a covering map, two points of one connected component of
-`PrimitiveSpace φ` with the same value are equal. -/
+/-- *A developing map which is a covering map is injective on components.* If the developing
+map of a closed $`C^1` $`1`-form is a covering map, two points of one connected component of
+{lean}`PrimitiveSpace φ` with the same value are equal. -/
 theorem injOn_value_connectedComponent (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
     (hv : IsCoveringMap (value φ)) (e : PrimitiveSpace φ) :
     InjOn (value φ) (connectedComponent e) := by
@@ -94,9 +101,9 @@ theorem injOn_value_connectedComponent (hφ : IsSmoothForm I 1 φ) (hclosed : me
   rw [← pathComponent_eq_connectedComponent, mem_pathComponent_iff] at ha hb
   exact hv.eq_of_joined (ha.symm.trans hb) hab
 
-/-- **The developing map is a homeomorphism on components.** If the developing map of a closed
-`C¹` `1`-form is a covering map, it maps every connected component of `PrimitiveSpace φ`
-homeomorphically onto `F`. -/
+/-- *The developing map is a homeomorphism on components.* If the developing map of a closed
+$`C^1` $`1`-form is a covering map, it maps every connected component of {lean}`PrimitiveSpace φ`
+homeomorphically onto {lean}`F`. -/
 theorem isHomeomorph_domRestrict_value_connectedComponent (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) (hv : IsCoveringMap (value φ)) (e : PrimitiveSpace φ) :
     IsHomeomorph ((connectedComponent e).domRestrict (value φ)) := by
@@ -111,8 +118,8 @@ end PrimitiveSpace
 
 open PrimitiveSpace
 
-/-- **The periods are discrete.** If the developing map of a closed `C¹` `1`-form is a covering
-map, its periods form a discrete subgroup of `F`. -/
+/-- *The periods are discrete.* If the developing map of a closed $`C^1` $`1`-form is a covering
+map, its periods form a discrete subgroup of {lean}`F`. -/
 theorem discreteTopology_range_periodHom (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
     (hv : IsCoveringMap (value φ)) (x : M) : DiscreteTopology (periodHom φ x).range := by
   have hp := isCoveringMap_proj le_rfl hφ hclosed
@@ -146,9 +153,9 @@ theorem discreteTopology_range_periodHom (hφ : IsSmoothForm I 1 φ) (hclosed : 
     have hae : a = e₀ := hNinj (hWN haW) (hWN he₀W) (by rw [← hta, proj_translate])
     rw [hae, value_graph, Pi.zero_apply]
 
-/-- **The periods are relatively dense.** If the developing map of a closed `C¹` `1`-form on a
-compact connected manifold is a covering map, every vector of `F` lies within a bounded distance
-of a period. -/
+/-- *The periods are relatively dense.* If the developing map of a closed $`C^1` $`1`-form on a
+compact connected manifold is a covering map, every vector of {lean}`F` lies within a bounded
+distance of a period. -/
 theorem exists_forall_exists_mem_range_periodHom_norm_sub_le [CompactSpace M] [ConnectedSpace M]
     (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0) (hv : IsCoveringMap (value φ))
     (x : M) : ∃ R, ∀ v : F, ∃ c ∈ (periodHom φ x).range, ‖v - c‖ ≤ R := by
@@ -195,9 +202,9 @@ theorem exists_forall_exists_mem_range_periodHom_norm_sub_le [CompactSpace M] [C
         linarith [norm_le_norm_add_norm_sub' z (value φ (b y))]
       _ ≤ R := hR ⟨y, hyt, rfl⟩
 
-/-- **The periods span.** If the developing map of a closed `C¹` `1`-form with values in a
-finite-dimensional space `F` is a covering map, and the manifold is compact and connected, the
-periods span `F` over `ℝ`. -/
+/-- *The periods span.* If the developing map of a closed $`C^1` $`1`-form with values in a
+finite-dimensional space {lean}`F` is a covering map, and the manifold is compact and connected, the
+periods span {lean}`F` over $`\mathbb{R}`. -/
 theorem span_range_periodHom_eq_top [FiniteDimensional ℝ F] [CompactSpace M] [ConnectedSpace M]
     (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0) (hv : IsCoveringMap (value φ))
     (x : M) : Submodule.span ℝ ((periodHom φ x).range : Set F) = ⊤ := by
@@ -221,10 +228,10 @@ theorem span_range_periodHom_eq_top [FiniteDimensional ℝ F] [CompactSpace M] [
   rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hv] at this
   linarith [le_abs_self (‖f'‖ * R + 1)]
 
-/-- **The periods form a lattice.** If the developing map of a closed `C¹` `1`-form with values in
-a finite-dimensional space `F` is a covering map, and the manifold is compact and connected, its
-periods form a lattice in `F`. Their discreteness is
-`TauCeti.discreteTopology_range_periodHom`. -/
+/-- *The periods form a lattice.* If the developing map of a closed $`C^1` $`1`-form with values in
+a finite-dimensional space {lean}`F` is a covering map, and the manifold is compact and connected,
+its periods form a lattice in {lean}`F`. Their discreteness is
+{name}`TauCeti.discreteTopology_range_periodHom`. -/
 theorem isZLattice_range_periodHom [FiniteDimensional ℝ F] [CompactSpace M] [ConnectedSpace M]
     (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0) (hv : IsCoveringMap (value φ)) (x : M)
     [DiscreteTopology (periodHom φ x).range.toIntSubmodule] :
@@ -234,13 +241,13 @@ theorem isZLattice_range_periodHom [FiniteDimensional ℝ F] [CompactSpace M] [C
 /-! ### Integration modulo the periods -/
 
 variable (φ) in
-/-- **Integration modulo the periods.** For a `1`-form `φ` and a base point `x₀`, the class of
-`∫_{x₀}^x φ` modulo the periods of `φ` at `x₀`: the class of the value of any point over `x` in the
-connected component of `PrimitiveSpace φ` through the zero primitive at `x₀`. For a closed `C¹`
-form this does not depend on the choice
-(`TauCeti.integralModPeriods_proj`), and it is the integral of `φ` along any path from `x₀` to `x`
-(`TauCeti.integralModPeriods_eq_mk_pathClassIntegral`). Points with no lift to that component
-are sent to `0`; on a connected manifold there are none. -/
+/-- *Integration modulo the periods.* For a $`1`-form {lean}`φ` and a base point {lean}`x₀`, the
+class of $`\int_{x_0}^x \varphi` modulo the periods of {lean}`φ` at {lean}`x₀`: the class of the
+value of any point over {lean}`x` in the connected component of {lean}`PrimitiveSpace φ` through the
+zero primitive at {lean}`x₀`. For a closed $`C^1` form this does not depend on the choice
+({forward}`TauCeti.integralModPeriods_proj`), and it is the integral of {lean}`φ` along any path
+from {lean}`x₀` to {lean}`x` ({forward}`TauCeti.integralModPeriods_eq_mk_pathClassIntegral`). Points
+with no lift to that component are sent to $`0`; on a connected manifold there are none. -/
 def integralModPeriods (x₀ x : M) :
     AddAction.orbitRel.Quotient (periodHom φ x₀).range.toIntSubmodule F :=
   open scoped Classical in
@@ -248,8 +255,8 @@ def integralModPeriods (x₀ x : M) :
     _root_.Quotient.mk _ (value φ h.choose)
   else 0
 
-/-- On the component of `PrimitiveSpace φ` through the zero primitive at `x₀`, integration modulo
-the periods is the class of the value. -/
+/-- On the component of {lean}`PrimitiveSpace φ` through the zero primitive at {lean}`x₀`,
+integration modulo the periods is the class of the value. -/
 theorem integralModPeriods_proj (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0) {x₀ : M}
     {e : PrimitiveSpace φ} (he : e ∈ connectedComponent (graph φ 0 x₀)) :
     integralModPeriods φ x₀ (proj φ e) = _root_.Quotient.mk _ (value φ e) := by
@@ -263,15 +270,15 @@ theorem integralModPeriods_proj (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv
     (⟨e, rfl⟩ : proj φ ⁻¹' {proj φ e}) ⟨h.choose, hp⟩).1 hmem
   rwa [range_periodHom_eq_of_mem_connectedComponent hφ hclosed he, proj_graph] at hper
 
-/-- Integration modulo the periods sends the base point to `0`. -/
+/-- Integration modulo the periods sends the base point to $`0`. -/
 @[simp]
 theorem integralModPeriods_self (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0) (x₀ : M) :
     integralModPeriods φ x₀ x₀ = 0 := by
   simpa using integralModPeriods_proj hφ hclosed (mem_connectedComponent (x := graph φ 0 x₀))
 
-/-- **Integration modulo the periods integrates along paths.** For a closed `C¹` form, the class
-`integralModPeriods φ x₀ x` is the class of the integral of `φ` along any homotopy class of paths
-from `x₀` to `x`. -/
+/-- *Integration modulo the periods integrates along paths.* For a closed $`C^1` form, the class
+{lean}`integralModPeriods φ x₀ x` is the class of the integral of {lean}`φ` along any homotopy class
+of paths from {lean}`x₀` to {lean}`x`. -/
 theorem integralModPeriods_eq_mk_pathClassIntegral (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) {x₀ x : M} (γ : Path.Homotopic.Quotient x₀ x) :
     integralModPeriods φ x₀ x = _root_.Quotient.mk _ (pathClassIntegral φ γ) := by
@@ -287,7 +294,7 @@ theorem integralModPeriods_eq_mk_pathClassIntegral (hφ : IsSmoothForm I 1 φ)
       = integralModPeriods φ x₀ (proj φ (hp.monodromy γ a : PrimitiveSpace φ)) := by rw [hx]
     _ = _ := by rw [integralModPeriods_proj hφ hclosed hmem, hint]; simp [a]
 
-/-- **Integration modulo the periods is surjective** when the developing map is a covering map,
+/-- *Integration modulo the periods is surjective* when the developing map is a covering map,
 since the developing map takes every value on each component. -/
 theorem surjective_integralModPeriods (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
     (hv : IsCoveringMap (value φ)) (x₀ : M) : Surjective (integralModPeriods φ x₀) := by
@@ -302,8 +309,8 @@ theorem surjective_integralModPeriods (hφ : IsSmoothForm I 1 φ) (hclosed : mex
 
 variable [ConnectedSpace M]
 
-/-- Every point of a connected manifold has a lift to the component of `PrimitiveSpace φ` through
-the zero primitive at `x₀`. -/
+/-- Every point of a connected manifold has a lift to the component of {lean}`PrimitiveSpace φ`
+through the zero primitive at {lean}`x₀`. -/
 private theorem exists_mem_connectedComponent_proj_eq (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) (x₀ x : M) :
     ∃ e ∈ connectedComponent (graph φ 0 x₀), proj φ e = x := by
@@ -311,9 +318,9 @@ private theorem exists_mem_connectedComponent_proj_eq (hφ : IsSmoothForm I 1 φ
   obtain ⟨e, he⟩ := (isCoveringMap_proj_connectedComponent hφ hclosed (graph φ 0 x₀)).surjective x
   exact ⟨e, e.property, he⟩
 
-/-- **Integration modulo the periods is locally a primitive.** On a connected manifold, near a
-point `x` of the domain `U` of a primitive `g` of a closed `C¹` form, integration modulo the
-periods is the class of a translate of `g`. -/
+/-- *Integration modulo the periods is locally a primitive.* On a connected manifold, near a point
+{lean}`x` of the domain {lean}`U` of a primitive {lean}`g` of a closed $`C^1` form, integration
+modulo the periods is the class of a translate of {lean}`g`. -/
 theorem exists_eventually_integralModPeriods_eq (hφ : IsSmoothForm I 1 φ)
     (hclosed : mextDeriv φ = 0) (x₀ : M) {g : M → F} {U : Set M} (hg : IsPrimitiveOn φ g U)
     {x : M} (hx : x ∈ U) :
@@ -329,7 +336,8 @@ theorem exists_eventually_integralModPeriods_eq (hφ : IsSmoothForm I 1 φ)
     with y hy
   simpa using integralModPeriods_proj hφ hclosed hy
 
-/-- On a connected manifold, integration modulo the periods of a closed `C¹` form is continuous. -/
+/-- On a connected manifold, integration modulo the periods of a closed $`C^1` form is continuous.
+-/
 theorem continuous_integralModPeriods (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
     (x₀ : M) : Continuous (integralModPeriods φ x₀) := by
   refine continuous_iff_continuousAt.2 fun x ↦ ?_
@@ -340,7 +348,7 @@ theorem continuous_integralModPeriods (hφ : IsSmoothForm I 1 φ) (hclosed : mex
     ((hg.mdifferentiableOn.continuousOn.continuousAt (hg.isOpen.mem_nhds hxU)).add
       continuousAt_const)
 
-/-- **Integration modulo the periods is injective** when the developing map is a covering map:
+/-- *Integration modulo the periods is injective* when the developing map is a covering map:
 two points with the same integral modulo the periods lift to points of one component whose
 values differ by a period, and translating by that period identifies the lifts. -/
 theorem injective_integralModPeriods (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
@@ -358,7 +366,7 @@ theorem injective_integralModPeriods (hφ : IsSmoothForm I 1 φ) (hclosed : mext
       (translate_mem_connectedComponent hφ hclosed _ hc hb) ha (by simp)
   rw [← hba, proj_translate]
 
-/-- **Integration modulo the periods is bijective** when the developing map is a covering map. -/
+/-- *Integration modulo the periods is bijective* when the developing map is a covering map. -/
 theorem bijective_integralModPeriods (hφ : IsSmoothForm I 1 φ) (hclosed : mextDeriv φ = 0)
     (hv : IsCoveringMap (value φ)) (x₀ : M) : Bijective (integralModPeriods φ x₀) :=
   ⟨injective_integralModPeriods hφ hclosed hv x₀, surjective_integralModPeriods hφ hclosed hv x₀⟩

@@ -7,55 +7,59 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.LocalModels
 import all TauCeti.Geometry.Manifold.Boundary.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact one-manifolds oriented by local coordinates
 
 An orientation of a one-dimensional space is given here topologically, by local coordinates
-(`TauCeti.IsOrientingCoordinates`): functions `φ x`, continuous and injective near `x`, any two of
-which induce the same order near every point where both are defined. Unlike the orientations of
-the interior by charts in `TauCeti.Geometry.Manifold.Boundary.OneDimensional`, these coordinates
-are also defined at the boundary points. At a boundary point `x` the orientation points out of `M`
-when `x` is a local maximum of `φ x`, and into `M` when it is a local minimum; exactly one of the
-two holds, and which one can be read in any orienting coordinate defined at `x`. The oriented
-count says that these two kinds of boundary points of a compact Hausdorff one-manifold are equally
-many. No smoothness is assumed. It is the topological counterpart of
-`TauCeti.ncard_setOf_signBasis_eq_one_eq_ncard_setOf_signBasis_eq_neg_one`, which needs a smooth
-structure. It is a topological input to the proof that the integral Morse boundary squares to
-zero, where the broken trajectories at the two ends of an arc of index-two trajectories carry
-opposite signs.
+({forward}`TauCeti.IsOrientingCoordinates`): functions $`\varphi x`, continuous and injective near
+$`x`, any two of which induce the same order near every point where both are defined. Unlike the
+orientations of the interior by charts in
+{module}`TauCeti.Geometry.Manifold.Boundary.OneDimensional`, these coordinates are also defined at
+the boundary points. At a boundary point $`x` the orientation points out of $`M` when $`x` is a
+local maximum of $`\varphi x`, and into $`M` when it is a local minimum; exactly one of the two
+holds, and which one can be read in any orienting coordinate defined at $`x`. The oriented count
+says that these two kinds of boundary points of a compact Hausdorff one-manifold are equally many.
+No smoothness is assumed. It is the topological counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.SignedCount")}`TauCeti.ncard_setOf_signBasis_eq_one_eq_ncard_setOf_signBasis_eq_neg_one`,
+which needs a smooth structure. It is a topological input to the proof that the integral Morse
+boundary squares to zero, where the broken trajectories at the two ends of an arc of index-two
+trajectories carry opposite signs.
 
 ## Strategy
 
 The proof reuses the cut set of the parity proof in
-`TauCeti.Geometry.Manifold.Boundary.OneDimensional`: finitely many interior points `P` cut `M`
-into arcs, each lying in a single chart. Call an end of an arc a *tail* when the orientation leaves
-its point into the arc. Along an arc the coordinates `φ z` all increase, or all decrease, with the
-chart coordinate, so of its two ends exactly one is a tail. Of the two sides of a point of `P`
-exactly one is a tail as well. Counting tails with `1` and the other ends with `-1`, every arc and
-every point of `P` therefore contribute `0`, and so do the boundary points, which are tails exactly
-when they are incoming.
+{module}`TauCeti.Geometry.Manifold.Boundary.OneDimensional`: finitely many interior points $`P` cut
+$`M` into arcs, each lying in a single chart. Call an end of an arc a _tail_ when the orientation
+leaves its point into the arc. Along an arc the coordinates $`\varphi z` all increase, or all
+decrease, with the chart coordinate, so of its two ends exactly one is a tail. Of the two sides of a
+point of $`P` exactly one is a tail as well. Counting tails with $`1` and the other ends with $`-1`,
+every arc and every point of $`P` therefore contribute $`0`, and so do the boundary points, which
+are tails exactly when they are incoming.
 
 ## Main results
 
-* `TauCeti.IsOrientingCoordinates.comp`: orienting coordinates pull back along continuous
+* {forward}`TauCeti.IsOrientingCoordinates.comp`: orienting coordinates pull back along continuous
   injections.
-* `TauCeti.IsOrientingCoordinates.isLocalMax_iff_not_isLocalMin`: at a boundary point an
+* {forward}`TauCeti.IsOrientingCoordinates.isLocalMax_iff_not_isLocalMin`: at a boundary point an
   orientation points either out or in.
-* `TauCeti.IsOrientingCoordinates.isLocalMax_iff_of_mem` and
-  `TauCeti.IsOrientingCoordinates.isLocalMin_iff_of_mem`: whether it points out or in can be read
-  in any orienting coordinate defined at the boundary point.
-* `TauCeti.ModelWithCorners.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin`: a compact oriented
-  one-dimensional manifold has as many outgoing as incoming boundary points.
-* `TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`: the
-  same for a compact Hausdorff space given by local models.
-* the same within each fibre of a locally constant function, by reversing the orientation off
-  that fibre, in the namespace `TauCeti`:
-  `ncard_setOf_isLocalMax_and_eq_eq_ncard_setOf_isLocalMin_and_eq_of_forall_exists_homeomorph_Ico`
+* {forward}`TauCeti.IsOrientingCoordinates.isLocalMax_iff_of_mem` and
+  {forward}`TauCeti.IsOrientingCoordinates.isLocalMin_iff_of_mem`: whether it points out or in can
+  be read in any orienting coordinate defined at the boundary point.
+* {forward}`TauCeti.ModelWithCorners.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin`: a compact
+  oriented one-dimensional manifold has as many outgoing as incoming boundary points.
+* {forward}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`:
+  the same for a compact Hausdorff space given by local models.
+* the same within each fibre of a locally constant function, by reversing the orientation off that
+  fibre, in the namespace TauCeti:
+  {forward (full := TauCeti.ncard_setOf_isLocalMax_and_eq_eq_ncard_setOf_isLocalMin_and_eq_of_forall_exists_homeomorph_Ico)}`ncard_setOf_isLocalMax_and_eq_eq_ncard_setOf_isLocalMin_and_eq_of_forall_exists_homeomorph_Ico`
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the boundary points of a compact oriented one-manifold have signs adding up to zero) and
   Appendix (the classification of one-manifolds).
 -/
@@ -76,20 +80,21 @@ section Direction
 
 variable {M : Type*} [TopologicalSpace M] {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)}
 
-/-- A function `ψ` *increases along the chart `e` at `y`* when it exceeds `ψ y` at the points read
-by `e` with coordinate slightly above that of `y`. -/
+/-- A function {lean}`ψ` _increases along the chart {lean}`e` at {lean}`y`_ when it exceeds
+{lean}`ψ y` at the points read by {lean}`e` with coordinate slightly above that of {lean}`y`. -/
 private def IncreasesAt (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) (ψ : M → ℝ) (y : M) :
     Prop :=
   ∀ᶠ s in 𝓝[>] (e y).val 0, ψ y < ψ (e.symm (normalRay s))
 
-/-- The points of a chart domain with coordinate within `η` of that of `y` form a neighbourhood of
-`y`. -/
+/-- The points of a chart domain with coordinate within {lean}`η` of that of {lean}`y` form a
+neighbourhood of {lean}`y`. -/
 private theorem coord_mem_nhds {y : M} (hy : y ∈ e.source) {η : ℝ} (hη : 0 < η) :
     e.source ∩ (fun z ↦ (e z).val 0) ⁻¹' {s | |s - (e y).val 0| < η} ∈ 𝓝 y :=
   (continuousOn_coord.isOpen_inter_preimage e.open_source
     (isOpen_lt (by fun_prop) continuous_const)).mem_nhds ⟨hy, by simpa using hη⟩
 
-/-- Reading the coordinates slightly above that of `y` back through the chart tends to `y`. -/
+/-- Reading the coordinates slightly above that of {lean}`y` back through the chart tends to
+{lean}`y`. -/
 private theorem tendsto_symm_normalRay {y : M} (hy : y ∈ e.source) :
     Filter.Tendsto (fun s ↦ e.symm (normalRay s)) (𝓝[>] (e y).val 0) (𝓝 y) := by
   obtain ⟨ε, hε, -, h⟩ := exists_coord_nhds e.open_source subset_rfl hy
@@ -99,10 +104,10 @@ private theorem tendsto_symm_normalRay {y : M} (hy : y ∈ e.source) :
       (Icc_mem_nhds (by linarith) (by linarith))
   simpa only [symm_normalRay_coord hy] using hc.tendsto.mono_left nhdsWithin_le_nhds
 
-/-- **Continuous injective functions are monotone in a coordinate.** If `ψ` is continuous and
-injective on an open neighbourhood `V` of a point `y` of a chart domain, then on a coordinate
-interval around `y`, read through the chart, `ψ` is strictly monotone if it increases along the
-chart at `y`, and strictly antitone otherwise. -/
+/-- *Continuous injective functions are monotone in a coordinate.* If {lean}`ψ` is continuous and
+injective on an open neighbourhood {lean}`V` of a point {lean}`y` of a chart domain, then on a
+coordinate interval around {lean}`y`, read through the chart, {lean}`ψ` is strictly monotone if it
+increases along the chart at {lean}`y`, and strictly antitone otherwise. -/
 private theorem exists_strictMonoOn_of_increasesAt {V : Set M} (hV : IsOpen V) {ψ : M → ℝ}
     (hψc : ContinuousOn ψ V) (hψi : InjOn ψ V) {y : M} (hyV : y ∈ V) (hye : y ∈ e.source) :
     ∃ η > 0, (∀ s, |s - (e y).val 0| ≤ η → normalRay s ∈ e.target ∧ e.symm (normalRay s) ∈ V) ∧
@@ -142,8 +147,9 @@ private theorem exists_strictMonoOn_of_increasesAt {V : Set M} (hV : IsOpen V) {
     simpa only [hyt] using hm htI hs.1 hs.2
   · exact ha
 
-/-- A function strictly monotone on `S` when `P` holds, and strictly antitone otherwise, increases
-from `s` to `s' > s` in `S` exactly when `P` holds, and decreases exactly when it does not. -/
+/-- A function strictly monotone on {lean}`S` when {lean}`P` holds, and strictly antitone otherwise,
+increases from {lean}`s` to $`s' > s` in {lean}`S` exactly when {lean}`P` holds, and decreases
+exactly when it does not. -/
 private theorem lt_iff_of_strictMonoOn_of_strictAntiOn {f : ℝ → ℝ} {S : Set ℝ} {P : Prop}
     (hmono : P → StrictMonoOn f S) (hanti : ¬P → StrictAntiOn f S) {s s' : ℝ} (hs : s ∈ S)
     (hs' : s' ∈ S) (hss' : s < s') : (f s < f s' ↔ P) ∧ (f s' < f s ↔ ¬P) := by
@@ -153,10 +159,11 @@ private theorem lt_iff_of_strictMonoOn_of_strictAntiOn {f : ℝ → ℝ} {S : Se
   · have := hanti hP hs hs' hss'
     exact ⟨iff_of_false (lt_asymm this) hP, iff_of_true this hP⟩
 
-/-- **Sides of a point and the direction of a coordinate.** Let `ψ` be continuous and injective on
-an open neighbourhood of a point `p` of a chart domain, and let `S` accumulate at `p`, with all its
-points in the chart domain, read above `p` if `a` holds and below `p` otherwise. Then `ψ` exceeds
-`ψ p` on `S` near `p` exactly when `ψ` increases along the chart at `p` if and only if `a`. -/
+/-- *Sides of a point and the direction of a coordinate.* Let {lean}`ψ` be continuous and injective
+on an open neighbourhood of a point {lean}`p` of a chart domain, and let {lean}`S` accumulate at
+{lean}`p`, with all its points in the chart domain, read above {lean}`p` if {lean}`a` holds and
+below {lean}`p` otherwise. Then {lean}`ψ` exceeds {lean}`ψ p` on {lean}`S` near {lean}`p` exactly
+when {lean}`ψ` increases along the chart at {lean}`p` if and only if {lean}`a`. -/
 private theorem eventually_lt_iff_increasesAt {V : Set M} (hV : IsOpen V) {ψ : M → ℝ}
     (hψc : ContinuousOn ψ V) (hψi : InjOn ψ V) {p : M} (hpV : p ∈ V) (hpe : p ∈ e.source)
     {S : Set M} (hpS : p ∈ closure S) {a : Prop}
@@ -190,9 +197,10 @@ private theorem eventually_lt_iff_increasesAt {V : Set M} (hV : IsOpen V) {ψ : 
     filter_upwards [coord_mem_nhds hpe hη] with w hw hwS
     exact (hcmp w hwS hw.2).2 h
 
-/-- If, in a chart, a set `S` accumulating at `p` is read above `p` and a set `T` accumulating at
-`p` below `p`, then a function continuous and injective near `p` exceeds its value at `p` near
-`p` on exactly one of `S` and `T`. -/
+/-- If, in a chart, a set {lean}`S` accumulating at {lean}`p` is read above {lean}`p` and a set
+{lean}`T` accumulating at {lean}`p` below {lean}`p`, then a function continuous and injective near
+{lean}`p` exceeds its value at {lean}`p` near {lean}`p` on exactly one of {lean}`S` and {lean}`T`.
+-/
 private theorem eventually_lt_iff_not_eventually_lt {V : Set M} (hV : IsOpen V) {ψ : M → ℝ}
     (hψc : ContinuousOn ψ V) (hψi : InjOn ψ V) {p : M} (hpV : p ∈ V) (hpe : p ∈ e.source)
     {S T : Set M} (hpS : p ∈ closure S) (hpT : p ∈ closure T)
@@ -211,9 +219,9 @@ section Sides
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
 
-/-- A function continuous and injective near a point `p` exceeds its value at `p` near `p` on
-exactly one of the two sides of `p`: the side `true` is read above `p` in the chart at `p`, and
-the side `false` below it. -/
+/-- A function continuous and injective near a point {lean}`p` exceeds its value at {lean}`p` near
+{lean}`p` on exactly one of the two sides of {lean}`p`: the side {name}`true` is read above
+{lean}`p` in the chart at {lean}`p`, and the side {name}`false` below it. -/
 private theorem IsSides.opposite {P : Set M} {p : M} {J : Bool → Set M} {N : Set M}
     {q : Bool → M} (hs : IsSides P p J N q) {ψ : M → ℝ} {V : Set M} (hV : IsOpen V)
     (hpV : p ∈ V) (hψc : ContinuousOn ψ V) (hψi : InjOn ψ V) :
@@ -239,20 +247,22 @@ end Sides
 
 section Orientation
 
-/-- **Orientations of a one-dimensional space by local coordinates.** The functions `φ x : X → ℝ`,
-each continuous and injective on an open neighbourhood `U x` of `x`, *orient* `X` when any two of
-them induce the same order near every point at which both are defined: near a point `z` of
-`U x ∩ U y`, a point `w` lies above `z` for `φ x` exactly when it lies above `z` for `φ y`. On a
-one-dimensional manifold this is an orientation, for which the local coordinates `φ x` are
-positively oriented. It needs no smooth structure, so it applies to spaces such as compactified
-spaces of trajectories, which are described by local homeomorphisms only. Local orientations
-through local homology are `TauCeti.IsLocalOrientation`; the description by coordinates used here
-is specific to dimension one. -/
+/-- *Orientations of a one-dimensional space by local coordinates.* The functions
+$`\varphi x : X \to \mathbb{R}`, each continuous and injective on an open neighbourhood $`U(x)` of
+$`x`, _orient_ {lean}`X` when any two of them induce the same order near every point at which both
+are defined: near a point $`z` of $`U x \cap U y`, a point $`w` lies above $`z` for $`\varphi x`
+exactly when it lies above $`z` for $`\varphi y`. On a one-dimensional manifold this is an
+orientation, for which the local coordinates $`\varphi x` are positively oriented. It needs no
+smooth structure, so it applies to spaces such as compactified spaces of trajectories, which are
+described by local homeomorphisms only. Local orientations through local homology are
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Basic")}`TauCeti.IsLocalOrientation`;
+the description by coordinates used here is specific to dimension one.
+-/
 structure IsOrientingCoordinates {X : Type*} [TopologicalSpace X] (U : X → Set X)
     (φ : X → X → ℝ) : Prop where
   /-- The domain of each coordinate is open. -/
   isOpen (x : X) : IsOpen (U x)
-  /-- The domain of the coordinate at `x` contains `x`. -/
+  /-- The domain of the coordinate at {lean}`x` contains {lean}`x`. -/
   mem (x : X) : x ∈ U x
   /-- Each coordinate is continuous on its domain. -/
   continuousOn (x : X) : ContinuousOn (φ x) (U x)
@@ -261,9 +271,9 @@ structure IsOrientingCoordinates {X : Type*} [TopologicalSpace X] (U : X → Set
   /-- Any two coordinates induce the same order near each point of their common domain. -/
   coherent (x y : X) : ∀ z ∈ U x ∩ U y, ∀ᶠ w in 𝓝 z, (φ x z < φ x w ↔ φ y z < φ y w)
 
-/-- **Orienting coordinates pull back along continuous injections.** If `(U, φ)` orient `X` and
-`ι : M → X` is continuous and injective, the coordinates `φ (ι x) ∘ ι` on the open sets
-`ι ⁻¹' U (ι x)` orient `M`. -/
+/-- *Orienting coordinates pull back along continuous injections.* If $`(U, \varphi)` orient
+{lean}`X` and $`\iota : M \to X` is continuous and injective, the coordinates
+$`\varphi(\iota(x)) \circ \iota` on the open sets $`\iota^{-1}(U(\iota(x)))` orient {lean}`M`. -/
 theorem IsOrientingCoordinates.comp {X M : Type*} [TopologicalSpace X] [TopologicalSpace M]
     {U : X → Set X} {φ : X → X → ℝ} (hφ : IsOrientingCoordinates U φ) {ι : M → X}
     (hιc : Continuous ι) (hιi : Injective ι) :
@@ -277,15 +287,15 @@ theorem IsOrientingCoordinates.comp {X M : Type*} [TopologicalSpace X] [Topologi
 variable {M : Type*} [TopologicalSpace M] {U : M → Set M} {φ : M → M → ℝ}
   {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)}
 
-/-- Two orienting coordinates defined at a point `z` of a chart domain increase along the chart at
-`z` together. -/
+/-- Two orienting coordinates defined at a point {lean}`z` of a chart domain increase along the
+chart at {lean}`z` together. -/
 private theorem IsOrientingCoordinates.increasesAt_iff_increasesAt
     (hφ : IsOrientingCoordinates U φ) {x y z : M} (hz : z ∈ U x ∩ U y) (hze : z ∈ e.source) :
     IncreasesAt e (φ x) z ↔ IncreasesAt e (φ y) z :=
   Filter.eventually_congr ((tendsto_symm_normalRay hze).eventually (hφ.coherent x y z hz))
 
-/-- Along a chart, whether the orienting coordinate `φ z` increases at `z` is locally constant in
-the coordinate of `z`. -/
+/-- Along a chart, whether the orienting coordinate $`\varphi z` increases at $`z` is locally
+constant in the coordinate of $`z`. -/
 private theorem IsOrientingCoordinates.exists_increasesAt_iff (hφ : IsOrientingCoordinates U φ)
     {y : M} (hye : y ∈ e.source) :
     ∃ η > 0, ∀ z ∈ e.source, |(e z).val 0 - (e y).val 0| < η →
@@ -320,8 +330,8 @@ private theorem IsOrientingCoordinates.exists_increasesAt_iff (hφ : IsOrienting
   simp only [hzt] at h₁ h₂
   exact h₂.symm.trans (hcoh.symm.trans h₁)
 
-/-- Along a chart, whether the orienting coordinate `φ z` increases at `z` is the same at all
-points `z` of a preconnected subset of the chart domain. -/
+/-- Along a chart, whether the orienting coordinate {lean}`φ z` increases at {lean}`z` is the same
+at all points {lean}`z` of a preconnected subset of the chart domain. -/
 private theorem IsOrientingCoordinates.increasesAt_iff_of_isPreconnected
     (hφ : IsOrientingCoordinates U φ) {K : Set M} (hK : IsPreconnected K) (hKe : K ⊆ e.source)
     {z z' : M} (hz : z ∈ K) (hz' : z' ∈ K) :
@@ -335,7 +345,7 @@ private theorem IsOrientingCoordinates.increasesAt_iff_of_isPreconnected
     simp only [h v hv.1 hv.2]
   simpa using hK.constant hcont hz hz'
 
-/-- At a point of coordinate `0`, a function continuous and injective nearby has a local minimum
+/-- At a point of coordinate $`0`, a function continuous and injective nearby has a local minimum
 exactly when it increases along the chart, and a local maximum exactly when it does not. -/
 private theorem isLocalMin_iff_increasesAt {V : Set M} (hV : IsOpen V) {ψ : M → ℝ}
     (hψc : ContinuousOn ψ V) (hψi : InjOn ψ V) {y : M} (hyV : y ∈ V) (hye : y ∈ e.source)
@@ -382,16 +392,16 @@ section OrientedParity
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
   {U : M → Set M} {φ : M → M → ℝ}
 
-/-- An end of an arc is a *tail* when the orientation leaves its point into the arc: for a side
-`J p c` of a point `p` of `P`, when `φ p` exceeds its value at `p` on that side near `p`; for a
-boundary point `y`, when `y` is a local minimum of `φ y`. -/
+/-- An end of an arc is a _tail_ when the orientation leaves its point into the arc: for a side
+$`J(p, c)` of a point $`p` of $`P`, when $`\varphi p` exceeds its value at $`p` on that side near
+$`p`; for a boundary point $`y`, when $`y` is a local minimum of $`\varphi y`. -/
 private def CutData.IsTail (D : CutData M) (φ : M → M → ℝ) : M × Bool ⊕ M → Prop
   | .inl (p, c) => ∀ᶠ w in 𝓝 p, w ∈ D.J p c → φ p p < φ p w
   | .inr y => IsLocalMin (φ y) y
 
-/-- **Tails of an arc.** Let `z₀` be a point of an arc `K`, read in the chart `e`. An end of `K` is
-a tail exactly when the orientation increases along `e` at `z₀` if and only if the end lies at the
-lower end of the interval of coordinates of `K`. -/
+/-- *Tails of an arc.* Let {lean}`z₀` be a point of an arc $`K`, read in the chart {lean}`e`. An end
+of $`K` is a tail exactly when the orientation increases along {lean}`e` at {lean}`z₀` if and only
+if the end lies at the lower end of the interval of coordinates of $`K`. -/
 private theorem CutData.isTail_iff [T2Space M] (D : CutData M) (hB : ((𝓡∂ 1).boundary M).Finite)
     (hφ : IsOrientingCoordinates U φ) {ω₀ : M × Bool ⊕ M}
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)} {α β : ℝ}
@@ -435,16 +445,16 @@ private theorem CutData.isTail_iff [T2Space M] (D : CutData M) (hB : ((𝓡∂ 1
       hφ.increasesAt_iff_of_isPreconnected h.isPreconnected hKe hyK hz₀, Sum.elim_inr, id_eq,
       hyI, eq_self_iff_true, iff_true]
 
-/-- Two signs `±1`, positive exactly when the corresponding one of two exclusive and exhaustive
-propositions holds, add up to `0`. -/
+/-- Two signs $`\pm1`, positive exactly when the corresponding one of two exclusive and exhaustive
+propositions holds, add up to $`0`. -/
 private theorem ite_add_ite_eq_zero {P Q : Prop} [Decidable P] [Decidable Q] (h : P ↔ ¬Q) :
     ((if P then 1 else -1 : ℤ) + if Q then 1 else -1) = 0 := by
   by_cases hQ : Q <;> simp [hQ, h]
 
 open scoped Classical in
-/-- **Every arc has one tail and one head.** For the orientation given by the coordinates `φ`,
-exactly one of the two ends of an arc is a tail: counting tails with `1` and the other ends with
-`-1`, the ends of an arc add up to `0`. -/
+/-- *Every arc has one tail and one head.* For the orientation given by the coordinates {lean}`φ`,
+exactly one of the two ends of an arc is a tail: counting tails with $`1` and the other ends with
+$`-1`, the ends of an arc add up to $`0`. -/
 private theorem CutData.sum_filter_arcOf_isTail [T2Space M] (D : CutData M)
     (hB : ((𝓡∂ 1).boundary M).Finite) (hφ : IsOrientingCoordinates U φ) {ω₀ : M × Bool ⊕ M}
     (hω₀ : ω₀ ∈ D.ends hB.toFinset) :
@@ -487,10 +497,10 @@ section Main
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
 
-/-- **At a boundary point, an orientation points either out or in.** At a boundary point `x` of a
-one-dimensional manifold oriented by coordinates `φ`, the coordinate `φ x` has a local maximum,
-where the orientation points out of `M`, exactly when it has no local minimum, where the
-orientation points into `M`. -/
+/-- *At a boundary point, an orientation points either out or in.* At a boundary point {lean}`x` of
+a one-dimensional manifold oriented by coordinates {lean}`φ`, the coordinate {lean}`φ x` has a local
+maximum, where the orientation points out of {lean}`M`, exactly when it has no local minimum, where
+the orientation points into {lean}`M`. -/
 theorem IsOrientingCoordinates.isLocalMax_iff_not_isLocalMin {U : M → Set M} {φ : M → M → ℝ}
     (hφ : IsOrientingCoordinates U φ) {x : M} (hx : x ∈ (𝓡∂ 1).boundary M) :
     IsLocalMax (φ x) x ↔ ¬IsLocalMin (φ x) x := by
@@ -500,9 +510,9 @@ theorem IsOrientingCoordinates.isLocalMax_iff_not_isLocalMin {U : M → Set M} {
     ((ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff hxe).1 hx)
   rw [hmax, hmin]
 
-/-- **Whether an orientation points out does not depend on the coordinate.** At a boundary point
-`x` of a one-dimensional manifold oriented by coordinates `φ`, every coordinate `φ y` defined at `x`
-has a local maximum there exactly when `φ x` does. -/
+/-- *Whether an orientation points out does not depend on the coordinate.* At a boundary point
+{lean}`x` of a one-dimensional manifold oriented by coordinates {lean}`φ`, every coordinate
+{lean}`φ y` defined at {lean}`x` has a local maximum there exactly when {lean}`φ x` does. -/
 theorem IsOrientingCoordinates.isLocalMax_iff_of_mem {U : M → Set M} {φ : M → M → ℝ}
     (hφ : IsOrientingCoordinates U φ) {x y : M} (hx : x ∈ (𝓡∂ 1).boundary M) (hxy : x ∈ U y) :
     IsLocalMax (φ x) x ↔ IsLocalMax (φ y) x := by
@@ -512,9 +522,9 @@ theorem IsOrientingCoordinates.isLocalMax_iff_of_mem {U : M → Set M} {φ : M �
       hx0).2, (isLocalMin_iff_increasesAt (hφ.isOpen y) (hφ.continuousOn y) (hφ.injOn y) hxy hxe
       hx0).2, hφ.increasesAt_iff_increasesAt ⟨hφ.mem x, hxy⟩ hxe]
 
-/-- **Whether an orientation points in does not depend on the coordinate.** At a boundary point
-`x` of a one-dimensional manifold oriented by coordinates `φ`, every coordinate `φ y` defined at `x`
-has a local minimum there exactly when `φ x` does. -/
+/-- *Whether an orientation points in does not depend on the coordinate.* At a boundary point
+{lean}`x` of a one-dimensional manifold oriented by coordinates {lean}`φ`, every coordinate
+{lean}`φ y` defined at {lean}`x` has a local minimum there exactly when {lean}`φ x` does. -/
 theorem IsOrientingCoordinates.isLocalMin_iff_of_mem {U : M → Set M} {φ : M → M → ℝ}
     (hφ : IsOrientingCoordinates U φ) {x y : M} (hx : x ∈ (𝓡∂ 1).boundary M) (hxy : x ∈ U y) :
     IsLocalMin (φ x) x ↔ IsLocalMin (φ y) x := by
@@ -524,14 +534,14 @@ theorem IsOrientingCoordinates.isLocalMin_iff_of_mem {U : M → Set M} {φ : M �
       hx0).1, (isLocalMin_iff_increasesAt (hφ.isOpen y) (hφ.continuousOn y) (hφ.injOn y) hxy hxe
       hx0).1, hφ.increasesAt_iff_increasesAt ⟨hφ.mem x, hxy⟩ hxe]
 
-/-- **A compact oriented one-dimensional manifold has as many outgoing as incoming boundary
-points.** Let `M` be a compact Hausdorff topological manifold modelled on the half-line
-`EuclideanHalfSpace 1`, oriented by local coordinates `φ`. The boundary points at which the
-orientation points out of `M`, the local maxima of `φ x`, are as many as those at which it points
-into `M`, the local minima of `φ x`. Every boundary point is of exactly one of these two kinds
-(`TauCeti.IsOrientingCoordinates.isLocalMax_iff_not_isLocalMin`), so this refines
-`TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`. No smoothness of the atlas
-or of the coordinates is assumed. -/
+/-- *A compact oriented one-dimensional manifold has as many outgoing as incoming boundary points.*
+Let {lean}`M` be a compact Hausdorff topological manifold modelled on the half-line
+{lean}`EuclideanHalfSpace 1`, oriented by local coordinates {lean}`φ`. The boundary points at which
+the orientation points out of {lean}`M`, the local maxima of $`\varphi x`, are as many as those at
+which it points into {lean}`M`, the local minima of $`\varphi x`. Every boundary point is of exactly
+one of these two kinds ({name}`TauCeti.IsOrientingCoordinates.isLocalMax_iff_not_isLocalMin`), so
+this refines {name}`TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one`. No
+smoothness of the atlas or of the coordinates is assumed. -/
 theorem ModelWithCorners.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin [CompactSpace M]
     [T2Space M] {U : M → Set M} {φ : M → M → ℝ} (hφ : IsOrientingCoordinates U φ) :
     {x ∈ (𝓡∂ 1).boundary M | IsLocalMax (φ x) x}.ncard =
@@ -581,10 +591,10 @@ section LocalModels
 variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {B : Set X}
 
-/-- **At an endpoint, an orientation points either out or in.** For a space `X` described by local
-models as in `TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq` and oriented by
-local coordinates `φ`, at each point `x ∈ B` the coordinate `φ x` has a local maximum exactly
-when it has no local minimum. -/
+/-- *At an endpoint, an orientation points either out or in.* For a space {lean}`X` described by
+local models as in {name}`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq` and
+oriented by local coordinates {lean}`φ`, at each point $`x \in B` the coordinate {lean}`φ x` has a
+local maximum exactly when it has no local minimum. -/
 theorem IsOrientingCoordinates.isLocalMax_iff_not_isLocalMin_of_forall_exists_homeomorph_Ico
     (hF : Module.finrank ℝ F = 1)
     (hB : ∀ x ∈ B, ∃ N ∈ 𝓝 x, ∃ (ε : ℝ) (hε : 0 < ε) (e : Ico (0 : ℝ) ε ≃ₜ N),
@@ -595,11 +605,12 @@ theorem IsOrientingCoordinates.isLocalMax_iff_not_isLocalMin_of_forall_exists_ho
   obtain ⟨C, hC⟩ := exists_chartedSpace_euclideanHalfSpace_one_boundary_eq hF hB hX
   exact hφ.isLocalMax_iff_not_isLocalMin (hC ▸ hx)
 
-/-- **Reading off the direction of an orientation at an endpoint.** For a space `X` described by
-local models as in `TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq` and oriented by
-local coordinates `φ`, let `x ∈ B` and let `A` and `A'` be conditions, one of which holds, with `A`
-forcing a local maximum of `φ x` at `x` and `A'` a local minimum. Then `φ x` has a local maximum
-at `x` exactly when `A` holds and a local minimum exactly when `A'` holds. -/
+/-- *Reading off the direction of an orientation at an endpoint.* For a space {lean}`X` described by
+local models as in {name}`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq` and
+oriented by local coordinates {lean}`φ`, let $`x \in B` and let {lean}`A` and {lean}`A'` be
+conditions, one of which holds, with {lean}`A` forcing a local maximum of {lean}`φ x` at {lean}`x`
+and {lean}`A'` a local minimum. Then {lean}`φ x` has a local maximum at {lean}`x` exactly when
+{lean}`A` holds and a local minimum exactly when {lean}`A'` holds. -/
 theorem IsOrientingCoordinates.isLocalMax_iff_and_isLocalMin_iff_of_forall_exists_homeomorph_Ico
     (hF : Module.finrank ℝ F = 1)
     (hB : ∀ x ∈ B, ∃ N ∈ 𝓝 x, ∃ (ε : ℝ) (hε : 0 < ε) (e : Ico (0 : ℝ) ε ≃ₜ N),
@@ -612,11 +623,11 @@ theorem IsOrientingCoordinates.isLocalMax_iff_and_isLocalMin_iff_of_forall_exist
   exact ⟨⟨fun hmax ↦ hAA.resolve_right fun h' ↦ hex.1 hmax (hA' h'), hA⟩,
     ⟨fun hmin ↦ hAA.resolve_left fun h' ↦ hex.1 (hA h') hmin, hA'⟩⟩
 
-/-- **At an endpoint, whether an orientation points out does not depend on the coordinate.** For a
-space `X` described by local models as in
-`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq` and oriented by local coordinates
-`φ`, at each point `x ∈ B` every coordinate `φ y` defined at `x` has a local maximum there exactly
-when `φ x` does. -/
+/-- *At an endpoint, whether an orientation points out does not depend on the coordinate.* For a
+space {lean}`X` described by local models as in
+{name}`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq` and oriented by local
+coordinates {lean}`φ`, at each point $`x \in B` every coordinate {lean}`φ y` defined at {lean}`x`
+has a local maximum there exactly when {lean}`φ x` does. -/
 theorem
     IsOrientingCoordinates.isLocalMax_iff_of_mem_of_forall_exists_homeomorph_Ico
     (hF : Module.finrank ℝ F = 1)
@@ -628,11 +639,11 @@ theorem
   obtain ⟨C, hC⟩ := exists_chartedSpace_euclideanHalfSpace_one_boundary_eq hF hB hX
   exact hφ.isLocalMax_iff_of_mem (hC ▸ hx) hxy
 
-/-- **At an endpoint, whether an orientation points in does not depend on the coordinate.** For a
-space `X` described by local models as in
-`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq` and oriented by local coordinates
-`φ`, at each point `x ∈ B` every coordinate `φ y` defined at `x` has a local minimum there exactly
-when `φ x` does. -/
+/-- *At an endpoint, whether an orientation points in does not depend on the coordinate.* For a
+space {lean}`X` described by local models as in
+{name}`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq` and oriented by local
+coordinates {lean}`φ`, at each point $`x \in B` every coordinate {lean}`φ y` defined at {lean}`x`
+has a local minimum there exactly when {lean}`φ x` does. -/
 theorem
     IsOrientingCoordinates.isLocalMin_iff_of_mem_of_forall_exists_homeomorph_Ico
     (hF : Module.finrank ℝ F = 1)
@@ -644,20 +655,22 @@ theorem
   obtain ⟨C, hC⟩ := exists_chartedSpace_euclideanHalfSpace_one_boundary_eq hF hB hX
   exact hφ.isLocalMin_iff_of_mem (hC ▸ hx) hxy
 
-/-- **A compact oriented space locally modelled on the half-line has as many outgoing as incoming
-endpoints.** Let `X` be compact and Hausdorff, and let `B` be a set of points of `X` such that
+/-- *A compact oriented space locally modelled on the half-line has as many outgoing as incoming
+endpoints.* Let {lean}`X` be compact and Hausdorff, and let {lean}`B` be a set of points of
+{lean}`X` such that
 
-* each `x ∈ B` has a neighbourhood `N` with a homeomorphism `[0, ε) ≃ₜ N` sending `0` to `x`, and
-* each `x ∉ B` has a neighbourhood homeomorphic to an open subset of a one-dimensional real
-  normed space `F`.
+* each $`x \in B` has a neighbourhood $`N` with a homeomorphism $`[0, \varepsilon) \simeq_{t} N`
+  sending $`0` to $`x`, and
+* each $`x \notin B` has a neighbourhood homeomorphic to an open subset of a one-dimensional real
+  normed space {lean}`F`.
 
-If local coordinates `φ` orient `X`, then the points of `B` at which `φ x` has a local maximum,
-where the orientation points out of `X`, are as many as those at which it has a local minimum,
-where it points into `X`. This is
-`TauCeti.ModelWithCorners.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin` for a space described
-by local homeomorphisms rather than by an atlas, and the oriented refinement of
-`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`. For an oriented compactified space of
-index-two trajectories, `B` is the set of broken trajectories. -/
+If local coordinates {lean}`φ` orient {lean}`X`, then the points of {lean}`B` at which $`\varphi x`
+has a local maximum, where the orientation points out of {lean}`X`, are as many as those at which it
+has a local minimum, where it points into {lean}`X`. This is
+{name}`TauCeti.ModelWithCorners.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin` for a space
+described by local homeomorphisms rather than by an atlas, and the oriented refinement of
+{name}`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`. For an oriented compactified space of
+index-two trajectories, {lean}`B` is the set of broken trajectories. -/
 theorem ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico
     [CompactSpace X] [T2Space X] (hF : Module.finrank ℝ F = 1)
     (hB : ∀ x ∈ B, ∃ N ∈ 𝓝 x, ∃ (ε : ℝ) (hε : 0 < ε) (e : Ico (0 : ℝ) ε ≃ₜ N),
@@ -669,8 +682,8 @@ theorem ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeom
   subst hC
   exact ModelWithCorners.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin hφ
 
-/-- Away from a fibre of a locally constant function `g`, reversing orienting coordinates and
-shrinking their domains into the fibres of `g` still orients the space. -/
+/-- Away from a fibre of a locally constant function {lean}`g`, reversing orienting coordinates and
+shrinking their domains into the fibres of {lean}`g` still orients the space. -/
 private theorem IsOrientingCoordinates.ite_neg {U : X → Set X} {φ : X → X → ℝ}
     (hφ : IsOrientingCoordinates U φ) {α : Type*} {g : X → α} (hg : IsLocallyConstant g) (a : α)
     [DecidablePred fun x ↦ g x = a] :
@@ -700,14 +713,15 @@ private theorem IsOrientingCoordinates.ite_neg {U : X → Set X} {φ : X → X �
     simp only [hx, ← hxy, ↓reduceIte, neg_lt_neg_iff]
     rw [← not_le, ← not_le, le_iff_lt_or_eq, le_iff_lt_or_eq, hw, heq]
 
-/-- **Outgoing and incoming endpoints balance in each fibre of a locally constant function.** Let
-`X` be compact and Hausdorff, described by local models as in
-`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico` and
-oriented by local coordinates `φ`, and let `g` be a locally constant function on `X`. In each
-fibre of `g`, the points of `B` at which the orientation points out of `X` are as many as those at
-which it points in. Each fibre of `g` is open and closed, a union of components of `X`. For a
-compactified space of index-two trajectories, `g` can record the homotopy class of the path traced
-by a trajectory, which the twisted Morse boundary transports along. -/
+/-- *Outgoing and incoming endpoints balance in each fibre of a locally constant function.* Let
+{lean}`X` be compact and Hausdorff, described by local models as in
+{name}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico` and
+oriented by local coordinates {lean}`φ`, and let {lean}`g` be a locally constant function on
+{lean}`X`. In each fibre of {lean}`g`, the points of {lean}`B` at which the orientation points out
+of {lean}`X` are as many as those at which it points in. Each fibre of {lean}`g` is open and closed,
+a union of components of {lean}`X`. For a compactified space of index-two trajectories, {lean}`g`
+can record the homotopy class of the path traced by a trajectory, which the twisted Morse boundary
+transports along. -/
 theorem
     ncard_setOf_isLocalMax_and_eq_eq_ncard_setOf_isLocalMin_and_eq_of_forall_exists_homeomorph_Ico
     [CompactSpace X] [T2Space X] (hF : Module.finrank ℝ F = 1)

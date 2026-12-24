@@ -11,40 +11,45 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.SmoothComparison
 
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Rueckert
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic stalks are unique factorisation domains
 
-The ring `𝒪_{X, x}` of germs of holomorphic functions at a point of a finite-dimensional complex
-manifold without boundary is a unique factorisation domain. The same holds chart-locally at any
-point in the domain of a holomorphic chart with respect to a boundaryless model on a
+The ring $`\mathcal{O}_{X, x}` of germs of holomorphic functions at a point of a finite-dimensional
+complex manifold without boundary is a unique factorisation domain. The same holds chart-locally at
+any point in the domain of a holomorphic chart with respect to a boundaryless model on a
 finite-dimensional complex normed space, without assuming a global manifold structure.
 
 The proof follows Rückert's inductive descent along Weierstrass preparation and division. In
-dimension zero the stalk is `ℂ`. For the inductive step from `Fin n → ℂ` to `(Fin n → ℂ) × ℂ` at
-`(0, 0)`, vertical polynomial evaluation satisfies the Rückert hypotheses with respect to
-distinguished polynomials (`TauCeti.holomorphicStructureSheaf.isRueckert_evalVertical`), and
-Rückert's factorial descent (`RingHom.IsRueckert.uniqueFactorizationMonoid`) passes unique
-factorisation from `𝒪_{Fin n → ℂ, 0}` to `𝒪_{(Fin n → ℂ) × ℂ, (0, 0)}`. Dimension induction on
-model spaces (`TauCeti.holomorphicStructureSheaf.stalk_induction_modelSpace`) and chart pullback
-(`OpenPartialHomeomorph.holomorphicStalkEquivFin`) then transfer the property to arbitrary
-chart-local and manifold holomorphic stalks, as well as to Mathlib's native complex-smooth
-structure sheaf via `TauCeti.holomorphicStructureSheaf.smoothStalkIso`.
+dimension zero the stalk is $`\mathbb{C}`. For the inductive step from {forward_lean}`Fin n → ℂ` to
+{forward_lean}`(Fin n → ℂ) × ℂ` at $`(0, 0)`, vertical polynomial evaluation satisfies the Rückert
+hypotheses with respect to distinguished polynomials
+({name}`TauCeti.holomorphicStructureSheaf.isRueckert_evalVertical`), and Rückert's factorial descent
+({name}`RingHom.IsRueckert.uniqueFactorizationMonoid`) passes unique factorisation from
+$`\mathcal{O}_{\operatorname{Fin}(n) \to \mathbb{C}, 0}` to
+$`\mathcal{O}_{(\operatorname{Fin}(n) \to \mathbb{C}) \times \mathbb{C}, (0, 0)}`. Dimension
+induction on model spaces ({name}`TauCeti.holomorphicStructureSheaf.stalk_induction_modelSpace`) and
+chart pullback ({name}`OpenPartialHomeomorph.holomorphicStalkEquivFin`) then transfer the property
+to arbitrary chart-local and manifold holomorphic stalks, as well as to Mathlib's native
+complex-smooth structure sheaf via {name}`TauCeti.holomorphicStructureSheaf.smoothStalkIso`.
 
 ## Main declarations
 
-* `OpenPartialHomeomorph.uniqueFactorizationMonoid_holomorphicStalk`: unique factorisation of the
-  holomorphic stalk at any point in the domain of a holomorphic chart.
-* `TauCeti.holomorphicStructureSheaf.stalkUniqueFactorizationMonoid`: holomorphic stalks are
-  unique factorisation domains.
-* `TauCeti.holomorphicStructureSheaf.smoothStalkUniqueFactorizationMonoid`: so are the stalks of
-  Mathlib's complex-smooth structure sheaf.
+* {forward}`OpenPartialHomeomorph.uniqueFactorizationMonoid_holomorphicStalk`: unique factorisation
+  of the holomorphic stalk at any point in the domain of a holomorphic chart.
+* {forward}`TauCeti.holomorphicStructureSheaf.stalkUniqueFactorizationMonoid`: holomorphic stalks
+  are unique factorisation domains.
+* {forward}`TauCeti.holomorphicStructureSheaf.smoothStalkUniqueFactorizationMonoid`: so are the
+  stalks of Mathlib's complex-smooth structure sheaf.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II, Theorem (2.10).
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Ch. II, §B.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.2.5 (for Rückert descent).
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II, Theorem (2.10).
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Ch. II, §B.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.2.5 (for Rückert descent).
 -/
 
 public noncomputable section
@@ -63,8 +68,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 include he hx in
 /-- At any point in the domain of a holomorphic chart with respect to a boundaryless model on a
-finite-dimensional complex normed space `E`, the holomorphic stalk is a unique factorisation
-domain, without assuming a global manifold structure on `X`. -/
+finite-dimensional complex normed space {lean}`E`, the holomorphic stalk is a unique factorisation
+domain, without assuming a global manifold structure on {lean}`X`. -/
 theorem uniqueFactorizationMonoid_holomorphicStalk :
     UniqueFactorizationMonoid ((holomorphicStructureSheaf I X).presheaf.stalk x) :=
   (e.holomorphicStalkEquivFin he hx).symm.toMulEquiv.uniqueFactorizationMonoid

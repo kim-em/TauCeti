@@ -16,49 +16,53 @@ import TauCeti.Geometry.Manifold.Complex.SquaredDistance
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.Immersion.Family
 import TauCeti.Topology.Maps.Proper.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphically convex and strictly plurisubharmonic exhaustions of Stein manifolds
 
-On a weakly locally compact σ-compact Stein manifold `M` the holomorphic hull
-`TauCeti.mholomorphicHull I K` of a compact set `K` is compact, so the manifold has a compact
-exhaustion `K₀ ⊆ interior K₁ ⊆ K₁ ⊆ ⋯` by holomorphically convex compact sets, those equal to
-their holomorphic hull (`TauCeti.IsSteinManifold.exists_compactExhaustion_mholomorphicHull_eq`).
-Each shell `K (n + 2) \ interior (K (n + 1))` is compact and disjoint from `K n`, so the hull
-separators of `TauCeti.Geometry.Manifold.Complex.Stein.Basic`
-(`IsCompact.exists_mdifferentiable_eventually_norm_lt_of_disjoint_mholomorphicHull`) apply to it:
-there are finitely many global holomorphic functions that are small on a neighbourhood of `K n`
-while at each point of the shell one of them is large.
+On a weakly locally compact σ-compact Stein manifold $`M` the holomorphic hull
+$`\operatorname{mholomorphicHull}(I, K)` of a compact set $`K` is compact, so the manifold has a
+compact exhaustion $`K_0 \subseteq \operatorname{interior}(K_1) \subseteq K_1 \subseteq \cdots` by
+holomorphically convex compact sets, those equal to their holomorphic hull
+({forward}`TauCeti.IsSteinManifold.exists_compactExhaustion_mholomorphicHull_eq`). Each shell
+$`K(n + 2) \setminus \operatorname{interior}(K(n + 1))` is compact and disjoint from $`K(n)`, so the
+hull separators of {module}`TauCeti.Geometry.Manifold.Complex.Stein.Basic`
+({name}`IsCompact.exists_mdifferentiable_eventually_norm_lt_of_disjoint_mholomorphicHull`) apply to
+it: there are finitely many global holomorphic functions that are small on a neighbourhood of
+$`K(n)` while at each point of the shell one of them is large.
 
 These separators give the classical smooth strictly plurisubharmonic exhaustion of a
-second-countable Stein manifold `M` modelled on a finite-dimensional space `E`. At level `n`, take
-large powers of the separators of the `n`-th shell, which are larger than `n` on the shell, together
-with the coordinates of a global holomorphic map `M → E` whose differential is injective near the
-`n`-th point of a countable family; scale everything to be at most `2⁻ⁿ`, with room for the number
-of functions, on `K n`. The family is locally dominated by a summable family of constants, so it is
-the family of coordinates of a holomorphic map `G : M → ℓ²(ℕ, ℂ)`. Its differential is injective
-at every point, because near every point some of its coordinates are those of a map with injective
-differential, and `‖G‖` is proper, because on the `n`-th shell some coordinate exceeds `n`
-(`TauCeti.IsSteinManifold.exists_mdifferentiable_lp_injective_mfderiv_isProperMap_norm`).
-The Levi form of `‖G‖²` is the pullback of the Hermitian metric of `ℓ²` by the differential of
-`G`, so `‖G‖²` is a smooth nonnegative proper function that is strictly plurisubharmonic at every
-point
-(`IsSteinManifold.exists_contMDiff_isProperMap_nonneg_isManifoldStrictlyPlurisubharmonicAt`).
-This is the converse of the Stein criterion, by which a manifold with such an exhaustion is
-Stein.
+second-countable Stein manifold $`M` modelled on a finite-dimensional space $`E`. At level $`n`,
+take large powers of the separators of the $`n`-th shell, which are larger than $`n` on the shell,
+together with the coordinates of a global holomorphic map $`M \to E` whose differential is injective
+near the $`n`-th point of a countable family; scale everything to be at most $`2^{-n}`, with room
+for the number of functions, on $`K(n)`. The family is locally dominated by a summable family of
+constants, so it is the family of coordinates of a holomorphic map
+$`G : M \to \mathcal{l}^2(\mathbb{N}, \mathbb{C})`. Its differential is injective at every point,
+because near every point some of its coordinates are those of a map with injective differential, and
+$`\|G\|` is proper, because on the $`n`-th shell some coordinate exceeds $`n`
+({forward}`TauCeti.IsSteinManifold.exists_mdifferentiable_lp_injective_mfderiv_isProperMap_norm`).
+The Levi form of $`\|G\|^2` is the pullback of the Hermitian metric of $`\mathcal{l}^2` by the
+differential of $`G`, so $`\|G\|^2` is a smooth nonnegative proper function that is strictly
+plurisubharmonic at every point
+({forward (full := TauCeti.IsSteinManifold.exists_contMDiff_isProperMap_nonneg_isManifoldStrictlyPlurisubharmonicAt)}`IsSteinManifold.exists_contMDiff_isProperMap_nonneg_isManifoldStrictlyPlurisubharmonicAt`).
+This is the converse of the Stein criterion, by which a manifold with such an exhaustion is Stein.
 
 ## Main results
 
-* `TauCeti.IsSteinManifold.exists_compactExhaustion_mholomorphicHull_eq`: a compact exhaustion by
-  holomorphically convex compact sets.
-* `TauCeti.IsSteinManifold.exists_mdifferentiable_lp_injective_mfderiv_isProperMap_norm`: a
-  holomorphic immersion `G : M → ℓ²(ℕ, ℂ)` whose norm is proper.
-* `IsSteinManifold.exists_contMDiff_isProperMap_nonneg_isManifoldStrictlyPlurisubharmonicAt`:
+* {forward}`TauCeti.IsSteinManifold.exists_compactExhaustion_mholomorphicHull_eq`: a compact
+  exhaustion by holomorphically convex compact sets.
+* {forward}`TauCeti.IsSteinManifold.exists_mdifferentiable_lp_injective_mfderiv_isProperMap_norm`: a
+  holomorphic immersion $`G : M \to \mathcal{l}^2(\mathbb{N}, \mathbb{C})` whose norm is proper.
+* {forward (full := TauCeti.IsSteinManifold.exists_contMDiff_isProperMap_nonneg_isManifoldStrictlyPlurisubharmonicAt)}`IsSteinManifold.exists_contMDiff_isProperMap_nonneg_isManifoldStrictlyPlurisubharmonicAt`:
   a smooth nonnegative proper strictly plurisubharmonic function.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., §5.1.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., §5.1.
 -/
 
 public section
@@ -77,10 +81,10 @@ namespace IsSteinManifold
 
 variable (I M)
 
-/-- **Holomorphically convex exhaustion.** A weakly locally compact σ-compact Stein manifold, such
-as a second-countable one modelled on a finite-dimensional space, has a compact exhaustion
-`K₀ ⊆ interior K₁ ⊆ K₁ ⊆ ⋯` by holomorphically convex compact sets: `K n` is its own holomorphic
-hull for every `n`. -/
+/-- *Holomorphically convex exhaustion.* A weakly locally compact σ-compact Stein manifold, such as
+a second-countable one modelled on a finite-dimensional space, has a compact exhaustion
+$`K_0 \subseteq \operatorname{interior}(K_1) \subseteq K_1 \subseteq \cdots` by holomorphically
+convex compact sets: $`K(n)` is its own holomorphic hull for every $`n`. -/
 theorem exists_compactExhaustion_mholomorphicHull_eq [IsSteinManifold I M]
     [WeaklyLocallyCompactSpace M] [SigmaCompactSpace M] :
     ∃ K : CompactExhaustion M, ∀ n, mholomorphicHull I (K n) = K n := by
@@ -101,10 +105,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type*} [Top
 
 namespace IsSteinManifold
 
-/-- Separators of the shell `K (n + 2) \ interior (K (n + 1))` of a holomorphically convex compact
-exhaustion: finitely many global holomorphic functions, at most `(1 / 2) ^ (n + (m + d))` in
-modulus on `K n`, where `m` is their number, and at each point of the shell one of them has
-modulus greater than `n`. -/
+/-- Separators of the shell {lean}`K (n + 2) \ interior (K (n + 1))` of a holomorphically convex
+compact exhaustion: finitely many global holomorphic functions, at most $`(1 / 2)^{n + (m + d)}` in
+modulus on {lean}`K n`, where $`m` is their number, and at each point of the shell one of them has
+modulus greater than {lean}`n`. -/
 private theorem exists_separators_shell (K : CompactExhaustion M)
     (hK : ∀ n, mholomorphicHull 𝓘(ℂ, E) (K n) = K n) (n d : ℕ) :
     ∃ (m : ℕ) (g : Fin m → M → ℂ), (∀ i, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ) (g i)) ∧
@@ -130,8 +134,8 @@ private theorem exists_separators_shell (K : CompactExhaustion M)
       _ ≤ 2 ^ p := pow_le_pow_right₀ (by norm_num) (Nat.le_add_right _ _)
       _ ≤ ‖f i x‖ ^ p := pow_le_pow_left₀ (by norm_num) hi.le p
 
-/-- A family indexed by `Σ n, Fin (k n)` whose members of level `n` are at most
-`(1 / 2) ^ (n + k n)` in modulus on the `n`-th stage of a compact exhaustion is locally dominated
+/-- A family indexed by {lean}`Σ n, Fin (k n)` whose members of level $`n` are at most
+$`(1 / 2)^{n + k n}` in modulus on the $`n`-th stage of a compact exhaustion is locally dominated
 by a summable family of constants. -/
 private theorem exists_summable_bound_of_le_stage {k : ℕ → ℕ} {h : (Σ n, Fin (k n)) → M → ℂ}
     (K : CompactExhaustion M) (hc : ∀ j, Continuous (h j))
@@ -168,10 +172,11 @@ private theorem exists_summable_bound_of_le_stage {k : ℕ → ℕ} {h : (Σ n, 
 
 variable [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ, E) 1 M] [IsSteinManifold 𝓘(ℂ, E) M]
 
-/-- Scaled coordinates of global holomorphic maps with injective differentials: for every
-`n`, functions `φ n b`, `b : Fin d`, at most `ε n` in modulus on `K n`, such that near every point
-`x` the family `(φ n b)_b` for some `n` is a linear injection composed with a global holomorphic
-map `M → E` whose differential at `x` is injective. -/
+/-- Scaled coordinates of global holomorphic maps with injective differentials: for every $`n`,
+functions $`\varphi n b`, $`b : \operatorname{Fin}(d)`, at most $`\varepsilon n` in modulus on
+$`K(n)`, such that near every point $`x` the family $`(\varphi n b)_b` for some $`n` is a linear
+injection composed with a global holomorphic map $`M \to E` whose differential at $`x` is injective.
+-/
 private theorem exists_coordinate_family [SecondCountableTopology M] [Nonempty M]
     (K : CompactExhaustion M) {ε : ℕ → ℝ} (hε : ∀ n, 0 < ε n) :
     ∃ φ : ℕ → Fin (Module.finrank ℂ E) → M → ℂ,
@@ -220,9 +225,9 @@ private theorem exists_coordinate_family [SecondCountableTopology M] [Nonempty M
     rwa [hL, hL, mul_right_inj' (Complex.ofReal_ne_zero.2 (hc n b).ne')] at this
 
 /-- The family of global holomorphic functions behind a strictly plurisubharmonic exhaustion of a
-Stein manifold: at level `n`, powers of the separators of the `n`-th shell of a holomorphically
+Stein manifold: at level $`n`, powers of the separators of the $`n`-th shell of a holomorphically
 convex exhaustion followed by scaled coordinates of a holomorphic map with injective differential
-near some point, all at most `(1 / 2) ^ (n + (m n + d))` in modulus on `K n`. -/
+near some point, all at most $`(1 / 2)^{n + (m n + d)}` in modulus on $`K(n)`. -/
 private theorem exists_family_levels [SecondCountableTopology M] [Nonempty M] :
     ∃ (K : CompactExhaustion M) (m : ℕ → ℕ)
       (H : (Σ n, Fin (m n + Module.finrank ℂ E)) → M → ℂ),
@@ -254,10 +259,11 @@ private theorem exists_family_levels [SecondCountableTopology M] [Nonempty M] :
   · obtain ⟨n, L, hL, F, hF, hFx, hφL⟩ := hφF y
     exact ⟨n, L, hL, F, hF, hFx, fun y b ↦ by simpa using hφL y b⟩
 
-/-- **Stein manifolds immerse into `ℓ²`.** A second-countable Stein manifold modelled on a
-finite-dimensional space admits a holomorphic map `G` into the Hilbert space `ℓ²(ℕ, ℂ)` with
-injective differential at every point whose norm `x ↦ ‖G x‖` is a proper map, so that every
-sublevel set `{x | ‖G x‖ ≤ c}` is compact. -/
+/-- *Stein manifolds immerse into $`\mathcal{l}^2`.* A second-countable Stein manifold modelled on a
+finite-dimensional space admits a holomorphic map $`G` into the Hilbert space
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` with injective differential at every point whose norm
+$`x \mapsto \|G x\|` is a proper map, so that every sublevel set $`\{x \mid \|G(x)\| \le c\}` is
+compact. -/
 theorem exists_mdifferentiable_lp_injective_mfderiv_isProperMap_norm [SecondCountableTopology M] :
     ∃ G : M → lp (fun _ : ℕ ↦ ℂ) 2, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, lp (fun _ : ℕ ↦ ℂ) 2) G ∧
       (∀ x, Injective (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, lp (fun _ : ℕ ↦ ℂ) 2) G x)) ∧
@@ -297,11 +303,11 @@ theorem exists_mdifferentiable_lp_injective_mfderiv_isProperMap_norm [SecondCoun
     have hNle : (N : ℝ) ≤ n := mod_cast hNn
     linarith
 
-/-- **Strictly plurisubharmonic exhaustions of Stein manifolds.** A second-countable Stein
-manifold modelled on a finite-dimensional space carries a smooth nonnegative proper function `q`,
-so that every sublevel set `{x | q x ≤ c}` is compact, that is strictly plurisubharmonic at every
-point. The function `q` may be taken to be the squared norm `‖G‖²` of a holomorphic immersion
-`G : M → ℓ²(ℕ, ℂ)` with proper norm. -/
+/-- *Strictly plurisubharmonic exhaustions of Stein manifolds.* A second-countable Stein manifold
+modelled on a finite-dimensional space carries a smooth nonnegative proper function $`q`, so that
+every sublevel set $`\{x \mid q(x) \le c\}` is compact, that is strictly plurisubharmonic at every
+point. The function $`q` may be taken to be the squared norm $`\|G\|^2` of a holomorphic immersion
+$`G : M \to \mathcal{l}^2(\mathbb{N}, \mathbb{C})` with proper norm. -/
 theorem exists_contMDiff_isProperMap_nonneg_isManifoldStrictlyPlurisubharmonicAt
     [SecondCountableTopology M] :
     ∃ q : M → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ q ∧ IsProperMap q ∧ (∀ x, 0 ≤ q x) ∧

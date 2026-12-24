@@ -11,38 +11,43 @@ import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The derivative along the interval factor of `[a, b] × N`
+# The derivative along the interval factor of $`[a, b] \times N`
 
-Let `N` be a manifold and `g` a vector-valued `C^n` function on the product `[a, b] × N` of a
-closed interval with `N`. Differentiating `g` along the tangent vector `(1, 0)`, where `1` is the
-unit tangent vector of the interval, gives its partial derivative `∂ₜ g` in the interval direction,
-one-sided at the two ends of the interval. For `m + 1 ≤ n`:
+Let $`N` be a manifold and $`g` a vector-valued $`C^n` function on the product $`[a, b] \times N` of
+a closed interval with $`N`. Differentiating $`g` along the tangent vector $`(1, 0)`, where $`1` is
+the unit tangent vector of the interval, gives its partial derivative $`\partial_t g` in the
+interval direction, one-sided at the two ends of the interval. For $`m + 1 \le n`:
 
-* `∂ₜ g` is a `C^m` function (`ContMDiff.contMDiff_mvfderiv_apply_one_zero_Icc`), being the
-  derivative of `g` along the smooth vector field `(1, 0)`;
-* `g ↦ ∂ₜ g` is a continuous linear map `C^n → C^m` for the weak Whitney topologies
-  (`ContMDiffMap.derivIcc`).
+* $`\partial_t g` is a $`C^m` function ({forward}`ContMDiff.contMDiff_mvfderiv_apply_one_zero_Icc`),
+  being the derivative of $`g` along the smooth vector field $`(1, 0)`;
+* $`g \mapsto \partial_t g` is a continuous linear map $`C^n \to C^m` for the weak Whitney
+  topologies ({forward}`ContMDiffMap.derivIcc`).
 
-On the rectangle `[a, b] × [c, d]` this is the horizontal derivative `∂ₓ`, which pushes the
-horizontal unit field forward along diffeomorphisms of the rectangle
-(`Diffeomorph.horizontalPushforward`, in `TauCeti.Geometry.Diffeomorphism.Rectangle.Pushforward`).
+On the rectangle $`[a, b] \times [c, d]` this is the horizontal derivative $`\partial_x`, which
+pushes the horizontal unit field forward along diffeomorphisms of the rectangle
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Rectangle.Pushforward")}`Diffeomorph.horizontalPushforward`,
+in {module -checked}`TauCeti.Geometry.Diffeomorphism.Rectangle.Pushforward`).
 
-Continuity is read in the preferred charts of `[a, b] × N`, the products of a chart of the
-interval with a chart of `N`, since the weak Whitney topology is tested on coordinate derivatives.
-The interval charts are the translation `x ↦ x - a` and, near the right end, the reflection
-`x ↦ b - x`, so the unit tangent vector has coordinate `+1` or `-1`, the sign of the chart
-(`TauCeti.mvfderiv_extChartAt_Icc_one`, in `TauCeti.Geometry.Manifold.Instances.Icc`). Hence
-`∂ₜ g` is the derivative of the coordinate expression of `g` in the direction `(±1, 0)`
-(`TauCeti.mvfderiv_apply_one_zero_eq_fderivWithin_extChartAt_Icc`), and the `k`-th coordinate
-derivative of `∂ₜ g` is the `(k + 1)`-th coordinate derivative of `g` with that direction inserted
-as its last argument (`ContMDiffMap.chartIteratedFDeriv_derivIcc`).
+Continuity is read in the preferred charts of $`[a, b] \times N`, the products of a chart of the
+interval with a chart of $`N`, since the weak Whitney topology is tested on coordinate derivatives.
+The interval charts are the translation $`x \mapsto x - a` and, near the right end, the reflection
+$`x \mapsto b - x`, so the unit tangent vector has coordinate $`+1` or $`-1`, the sign of the chart
+({name}`TauCeti.mvfderiv_extChartAt_Icc_one`, in {module}`TauCeti.Geometry.Manifold.Instances.Icc`).
+Hence $`\partial_t g` is the derivative of the coordinate expression of $`g` in the direction
+$`(\pm1, 0)` ({forward}`TauCeti.mvfderiv_apply_one_zero_eq_fderivWithin_extChartAt_Icc`), and the
+$`k`-th coordinate derivative of $`\partial_t g` is the $`(k + 1)`-th coordinate derivative of $`g`
+with that direction inserted as its last argument
+({forward}`ContMDiffMap.chartIteratedFDeriv_derivIcc`).
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
-  Chapter 2, §1 (the weak topology on spaces of `C^r` maps).
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
+  Chapter 2, §1 (the weak topology on spaces of $`C^r` maps).
 -/
 
 public section
@@ -63,8 +68,8 @@ section Chart
 
 variable [IsManifold J 1 N]
 
-/-- The preferred chart of `[a, b] × N` at `x₀` sends the interval direction `(1, 0)` at a point of
-its source to `(±1, 0)`, with the sign of the interval chart. -/
+/-- The preferred chart of $`[a, b] \times N` at {lean}`x₀` sends the interval direction $`(1, 0)`
+at a point of its source to $`(\pm1, 0)`, with the sign of the interval chart. -/
 private theorem mvfderiv_extChartAt_prod_Icc (x₀ q : Icc a b × N)
     (hq : q ∈ (extChartAt ((𝓡∂ 1).prod J) x₀).source) :
     mvfderiv ((𝓡∂ 1).prod J) (extChartAt ((𝓡∂ 1).prod J) x₀) q
@@ -76,9 +81,9 @@ private theorem mvfderiv_extChartAt_prod_Icc (x₀ q : Icc a b × N)
   exact (mfderiv_extChartAt_prod_apply hq _).trans
     (Prod.ext (mvfderiv_extChartAt_Icc_one x₀.1 q.1) (map_zero _))
 
-/-- The interval derivative at the point `φ⁻¹ z` of the chart target, for the preferred chart `φ`
-of `[a, b] × N` at `x₀`, is the derivative within the model range of the coordinate expression in
-the direction `(±1, 0)`. -/
+/-- The interval derivative at the point $`\varphi^{-1} z` of the chart target, for the preferred
+chart $`\varphi` of $`[a, b] \times N` at {lean}`x₀`, is the derivative within the model range of
+the coordinate expression in the direction $`(\pm1, 0)`. -/
 private theorem mvfderiv_extChartAt_symm_eq_fderivWithin_Icc (x₀ : Icc a b × N)
     {g : Icc a b × N → F} {z : EuclideanSpace ℝ (Fin 1) × E}
     (hz : z ∈ (extChartAt ((𝓡∂ 1).prod J) x₀).target)
@@ -117,10 +122,11 @@ private theorem mvfderiv_extChartAt_symm_eq_fderivWithin_Icc (x₀ : Icc a b × 
         rfl
     _ = _ := (DFunLike.congr_fun hcomp w).symm
 
-/-- **The interval derivative in a chart.** In the preferred chart `φ` of `[a, b] × N` at `x₀`,
-the derivative of a `C¹` function `g` along the interval direction `(1, 0)` at a point `p` of the
-chart source is the derivative of the coordinate expression `g ∘ φ⁻¹` within the chart target in
-the direction `(±1, 0)`, with the sign of the interval chart. -/
+/-- *The interval derivative in a chart.* In the preferred chart $`\varphi` of $`[a, b] \times N` at
+{lean}`x₀`, the derivative of a $`C^1` function {lean}`g` along the interval direction $`(1, 0)` at
+a point {lean}`p` of the chart source is the derivative of the coordinate expression
+$`g \circ \varphi^{-1}` within the chart target in the direction $`(\pm1, 0)`, with the sign of the
+interval chart. -/
 theorem mvfderiv_apply_one_zero_eq_fderivWithin_extChartAt_Icc (x₀ : Icc a b × N)
     {g : Icc a b × N → F} (hg : ContMDiff ((𝓡∂ 1).prod J) 𝓘(ℝ, F) 1 g) {p : Icc a b × N}
     (hp : p ∈ (extChartAt ((𝓡∂ 1).prod J) x₀).source) :
@@ -144,9 +150,9 @@ theorem mvfderiv_apply_one_zero_eq_fderivWithin_extChartAt_Icc (x₀ : Icc a b �
 
 end Chart
 
-/-- **The interval derivative of a `C^n` function is `C^m`** for `m + 1 ≤ n`: on `[a, b] × N`, the
-derivative of `g` along the interval direction `(1, 0)` is a `C^m` function, including at the ends
-of the interval. -/
+/-- *The interval derivative of a $`C^n` function is $`C^m`* for $`m + 1 \le n`: on
+$`[a, b] \times N`, the derivative of {lean}`g` along the interval direction $`(1, 0)` is a $`C^m`
+function, including at the ends of the interval. -/
 theorem _root_.ContMDiff.contMDiff_mvfderiv_apply_one_zero_Icc [IsManifold J n N]
     {g : Icc a b × N → F}
     (hg : ContMDiff ((𝓡∂ 1).prod J) 𝓘(ℝ, F) n g) (hmn : m + 1 ≤ n) :
@@ -174,9 +180,9 @@ variable {a b : ℝ} [Fact (a < b)]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n m : WithTop ℕ∞}
   [IsManifold J n N] [IsManifold J m N]
 
-/-- The `k`-th chart derivative of a function `d` which is the interval derivative of `g` is the
-`(k + 1)`-th chart derivative of `g` with the coordinate direction `(±1, 0)` of the interval
-inserted as last argument. -/
+/-- The {lean}`k`-th chart derivative of a function {lean}`d` which is the interval derivative of
+{lean}`g` is the $`(k + 1)`-th chart derivative of {lean}`g` with the coordinate direction
+$`(\pm1, 0)` of the interval inserted as last argument. -/
 private theorem chartIteratedFDeriv_eq_snoc (hmn : m + 1 ≤ n)
     {g : C^n⟮(𝓡∂ 1).prod J, Icc a b × N; 𝓘(ℝ, F), F⟯}
     {d : C^m⟮(𝓡∂ 1).prod J, Icc a b × N; 𝓘(ℝ, F), F⟯}
@@ -215,10 +221,11 @@ private theorem chartIteratedFDeriv_eq_snoc (hmn : m + 1 ≤ n)
   -- `ContinuousLinearMap.apply` are unfolded.
   rfl
 
-/-- **The derivative along the interval factor**, `g ↦ ∂ₜ g`, as a continuous linear map from the
-`C^n` functions on `[a, b] × N` to the `C^m` functions, for `m + 1 ≤ n` and the weak Whitney
-topologies. Its value at `p` is the derivative of `g` along the tangent vector `(1, 0)`, where `1`
-is the unit tangent vector of the interval (`ContMDiffMap.derivIcc_apply`). -/
+/-- *The derivative along the interval factor*, $`g \mapsto \partial_t g`, as a continuous linear
+map from the $`C^n` functions on $`[a, b] \times N` to the $`C^m` functions, for $`m + 1 \le n` and
+the weak Whitney topologies. Its value at $`p` is the derivative of $`g` along the tangent vector
+$`(1, 0)`, where $`1` is the unit tangent vector of the interval
+({forward}`ContMDiffMap.derivIcc_apply`). -/
 noncomputable def derivIcc (hmn : m + 1 ≤ n) :
     C^n⟮(𝓡∂ 1).prod J, Icc a b × N; 𝓘(ℝ, F), F⟯ →L[ℝ]
       C^m⟮(𝓡∂ 1).prod J, Icc a b × N; 𝓘(ℝ, F), F⟯ where
@@ -257,7 +264,8 @@ noncomputable def derivIcc (hmn : m + 1 ≤ n) :
       (d := ⟨_, g.contMDiff.contMDiff_mvfderiv_apply_one_zero_Icc hmn⟩)
       (fun _ ↦ rfl) x₀ k hk hk' z v).symm
 
-/-- The interval derivative of `g` at `p` is the derivative of `g` along `(1, 0)`. -/
+/-- The interval derivative of {lean}`g` at {lean}`p` is the derivative of {lean}`g` along
+$`(1, 0)`. -/
 @[simp]
 theorem derivIcc_apply (hmn : m + 1 ≤ n) (g : C^n⟮(𝓡∂ 1).prod J, Icc a b × N; 𝓘(ℝ, F), F⟯)
     (p : Icc a b × N) :
@@ -265,10 +273,10 @@ theorem derivIcc_apply (hmn : m + 1 ≤ n) (g : C^n⟮(𝓡∂ 1).prod J, Icc a 
       mvfderiv ((𝓡∂ 1).prod J) g p ((1 : TangentSpace (𝓡∂ 1) p.1), (0 : TangentSpace J p.2)) :=
   (rfl)
 
-/-- **Chart derivatives of the interval derivative.** In the preferred chart of `[a, b] × N` at
-`x₀`, the `k`-th coordinate derivative of `∂ₜ g` is the `(k + 1)`-th coordinate derivative of `g`
-with the coordinate direction `(±1, 0)` of the interval inserted as last argument; the sign is
-that of the interval chart at `x₀.1`. -/
+/-- *Chart derivatives of the interval derivative.* In the preferred chart of $`[a, b] \times N` at
+{lean}`x₀`, the {lean}`k`-th coordinate derivative of $`\partial_t g` is the $`(k + 1)`-th
+coordinate derivative of {lean}`g` with the coordinate direction $`(\pm1, 0)` of the interval
+inserted as last argument; the sign is that of the interval chart at {lean}`x₀.1`. -/
 theorem chartIteratedFDeriv_derivIcc (hmn : m + 1 ≤ n)
     (g : C^n⟮(𝓡∂ 1).prod J, Icc a b × N; 𝓘(ℝ, F), F⟯) (x₀ : Icc a b × N) (k : ℕ) (hk : k ≤ m)
     (hk' : ((k + 1 : ℕ) : WithTop ℕ∞) ≤ n) (z : (extChartAt ((𝓡∂ 1).prod J) x₀).target)

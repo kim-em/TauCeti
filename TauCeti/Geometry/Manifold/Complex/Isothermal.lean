@@ -16,80 +16,98 @@ import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Complex.Beltrami.Isothermal
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isothermal charts of an almost complex surface
 
-Let `M` be a real surface, a smooth manifold modelled on `𝓘(ℝ, ℂ)`, with a smooth almost complex
-structure `j`. A chart `e : M → ℂ` of the real `C¹` maximal atlas is *isothermal* for `j` when
-`j = i` in it: its differential carries `j` to multiplication by `i` at every point of its source.
+Let $`M` be a real surface, a smooth manifold modelled on $`\mathcal{I}(\mathbb{R}, \mathbb{C})`,
+with a smooth almost complex structure $`j`. A chart $`e : M \to \mathbb{C}` of the real $`C^1`
+maximal atlas is _isothermal_ for $`j` when $`j = i` in it: its differential carries $`j` to
+multiplication by $`i` at every point of its source.
 
-The derivative of the transition map between two isothermal charts commutes with multiplication
-by `i`: this is the Cauchy–Riemann equation, so the transition is holomorphic, hence analytic.
-Isothermal charts cover `M` (see below), so they are the atlas of a complex analytic curve
-`TauCeti.IsothermalSurface j`, a copy of `M`. The identity of `M` is a smooth real diffeomorphism
-`IsothermalSurface.diffeomorph` from this copy to `M`, which carries the almost complex structure
-`ofComplexManifold` of the copy to `j`.
+The derivative of the transition map between two isothermal charts commutes with multiplication by
+$`i`: this is the Cauchy–Riemann equation, so the transition is holomorphic, hence analytic.
+Isothermal charts cover $`M` (see below), so they are the atlas of a complex analytic curve
+{forward}`TauCeti.IsothermalSurface` of $`j`, a copy of $`M`. The identity of $`M` is a smooth real
+diffeomorphism
+{forward (full := TauCeti.IsothermalSurface.diffeomorph)}`IsothermalSurface.diffeomorph` from this
+copy to $`M`, which carries the almost complex structure
+{forward_lean (ns := TauCeti.SmoothAlmostComplexStructure)}`ofComplexManifold` of the copy to $`j`.
 
-Conversely, on a complex curve `X` the isothermal charts of `ofComplexManifold ℂ X` are exactly the
-holomorphic charts, so isothermal charts cover `X`, and the identity is a biholomorphism
-`IsothermalSurface.biholomorph` from the complex curve `IsothermalSurface (ofComplexManifold ℂ X)`
-to `X`. The two constructions are mutually inverse.
+Conversely, on a complex curve $`X` the isothermal charts of
+$`\operatorname{ofComplexManifold}(\mathbb{C}, X)` are exactly the holomorphic charts, so isothermal
+charts cover $`X`, and the identity is a biholomorphism
+{forward (full := TauCeti.IsothermalSurface.biholomorph)}`IsothermalSurface.biholomorph` from the
+complex curve $`\operatorname{IsothermalSurface}(\operatorname{ofComplexManifold}(\mathbb{C}, X))`
+to $`X`. The two constructions are mutually inverse.
 
-Isothermal charts always exist: every point of `M` lies in the source of an isothermal chart of
-`j` (`SmoothAlmostComplexStructure.exists_isIsothermalChart`). Read in a chart of `M`, `j` is a
-smooth field of complex structures on the plane, and the Beltrami equation gives a chart in which
-it is `i` (`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one`). This is the
+Isothermal charts always exist: every point of $`M` lies in the source of an isothermal chart of
+$`j`
+({forward (full := TauCeti.SmoothAlmostComplexStructure.exists_isIsothermalChart)}`SmoothAlmostComplexStructure.exists_isIsothermalChart`).
+Read in a chart of $`M`, $`j` is a smooth field of complex structures on the plane, and the Beltrami
+equation gives a chart in which it is $`i`
+({name}`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one`). This is the
 integrability of almost complex structures in real dimension two: every almost complex surface is,
-through `IsothermalSurface`, a complex curve. Smooth planar coordinates and holomorphic
-transitions show that every isothermal chart is smooth in the original real atlas
-(`IsIsothermalChart.mem_maximalAtlas_infty`). An almost complex structure of finite class `C^(k+1)`
-has isothermal charts of class `C^(k+1)`
-(`ContMDiffAlmostComplexStructure.exists_isothermal_chart`), from the finite-order planar charts
-(`TauCeti.Beltrami.exists_isothermal_chart_finite_order`).
-If the structure is `C^ℓ` and its `ℓ`-th derivative, read in a chart `q` of the `C^(ℓ+1)` maximal
-atlas, is `α`-Hölder near `q x` with `0 < α < 1`, then there is a centered isothermal chart at `x`
-whose transitions to and from `q` are `C^(ℓ+1, α)`
-(`ContMDiffAlmostComplexStructure.exists_isothermal_chart_ckHolder`).
+through {forward (full := TauCeti.IsothermalSurface)}`IsothermalSurface`, a complex curve. Smooth
+planar coordinates and holomorphic transitions show that every isothermal chart is smooth in the
+original real atlas
+({forward (full := TauCeti.IsIsothermalChart.mem_maximalAtlas_infty)}`IsIsothermalChart.mem_maximalAtlas_infty`).
+An almost complex structure of finite class $`C^{k+1}` has isothermal charts of class $`C^{k+1}`
+({forward (full := TauCeti.ContMDiffAlmostComplexStructure.exists_isothermal_chart)}`ContMDiffAlmostComplexStructure.exists_isothermal_chart`),
+from the finite-order planar charts ({name}`TauCeti.Beltrami.exists_isothermal_chart_finite_order`).
+If the structure is $`C^{\mathcal{l}}` and its $`\mathcal{l}`-th derivative, read in a chart $`q` of
+the $`C^{\mathcal{l}+1}` maximal atlas, is $`\alpha`-Hölder near $`q(x)` with $`0 < \alpha < 1`,
+then there is a centered isothermal chart at $`x` whose transitions to and from $`q` are
+$`C^{\mathcal{l}+1, \alpha}`
+({forward (full := TauCeti.ContMDiffAlmostComplexStructure.exists_isothermal_chart_ckHolder)}`ContMDiffAlmostComplexStructure.exists_isothermal_chart_ckHolder`).
 
 ## Main declarations
 
-* `TauCeti.IsIsothermalChart j e`: the chart `e` belongs to the real `C¹` maximal atlas and `j = i`
-  in it.
-* `TauCeti.IsIsothermalChart.differentiableOn_symm_trans`,
-  `TauCeti.IsIsothermalChart.analyticOnNhd_symm_trans`: the transition map between two isothermal
-  charts is holomorphic, hence analytic.
-* `TauCeti.SmoothAlmostComplexStructure.exists_isIsothermalChart`: every smooth almost complex
-  structure on a surface has isothermal charts.
-* `TauCeti.IsothermalSurface j`: the surface `M` charted by the isothermal charts of `j`; it is a
-  complex analytic curve, `IsManifold 𝓘(ℂ) ω (IsothermalSurface j)`.
-* `TauCeti.IsIsothermalChart.mem_maximalAtlas_infty`: every isothermal chart is smooth in the
-  original real atlas.
-* `TauCeti.ContMDiffAlmostComplexStructure.exists_isothermal_chart`: an almost complex structure of
-  finite class `C^(k+1)` has charts of the `C^(k+1)` maximal atlas in which it is `i`.
-* `TauCeti.ContMDiffAlmostComplexStructure.exists_isothermal_chart_ckHolder`: if the `ℓ`-th
-  derivative of a `C^ℓ` almost complex structure, read in a `C^(ℓ+1)` chart `q`, is `α`-Hölder
-  near `q x`, then some centered isothermal chart at `x` of the `C^(ℓ+1)` maximal atlas has
-  `C^(ℓ+1, α)` transitions to and from `q`.
-* `TauCeti.IsothermalSurface.mem_atlas_iff`: its charts are exactly the isothermal charts of `j`,
-  read through `IsothermalSurface.homeomorph`.
-* `TauCeti.IsothermalSurface.diffeomorph`: the identity, a smooth diffeomorphism of real surfaces;
-  `TauCeti.IsothermalSurface.isPseudoholomorphic_homeomorph` and
-  `TauCeti.IsothermalSurface.isPseudoholomorphic_homeomorph_symm`: it carries
-  `ofComplexManifold ℂ (IsothermalSurface j)` to `j` and back.
-* `TauCeti.isIsothermalChart_ofComplexManifold_iff`: on a complex curve, the isothermal charts of
-  `ofComplexManifold` are the holomorphic charts.
-* `TauCeti.IsothermalSurface.biholomorph`: the identity, a biholomorphism from
-  `IsothermalSurface (ofComplexManifold ℂ X)` to `X`.
-* `TauCeti.not_isIsothermalChart_conj`: complex conjugation is not an isothermal chart of `ℂ` for
-  multiplication by `i`, a check that isothermal charts preserve orientation and are not merely
-  conformal.
+* {forward}`TauCeti.IsIsothermalChart` of $`j` and $`e`: the chart $`e` belongs to the real $`C^1`
+  maximal atlas and $`j = i` in it.
+* {forward}`TauCeti.IsIsothermalChart.differentiableOn_symm_trans`,
+  {forward}`TauCeti.IsIsothermalChart.analyticOnNhd_symm_trans`: the transition map between two
+  isothermal charts is holomorphic, hence analytic.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.exists_isIsothermalChart`: every smooth almost
+  complex structure on a surface has isothermal charts.
+* {forward}`TauCeti.IsothermalSurface` of $`j`: the surface $`M` charted by the isothermal charts of
+  $`j`; it is a complex analytic curve,
+  $`\operatorname{IsManifold}(\mathcal{I}(\mathbb{C}), \omega, \operatorname{IsothermalSurface}(j))`.
+* {forward}`TauCeti.IsIsothermalChart.mem_maximalAtlas_infty`: every isothermal chart is smooth in
+  the original real atlas.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.exists_isothermal_chart`: an almost complex
+  structure of finite class $`C^{k+1}` has charts of the $`C^{k+1}` maximal atlas in which it is
+  $`i`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.exists_isothermal_chart_ckHolder`: if the
+  $`\mathcal{l}`-th derivative of a $`C^{\mathcal{l}}` almost complex structure, read in a
+  $`C^{\mathcal{l}+1}` chart $`q`, is $`\alpha`-Hölder near $`q(x)`, then some centered isothermal
+  chart at $`x` of the $`C^{\mathcal{l}+1}` maximal atlas has $`C^{\mathcal{l}+1, \alpha}`
+  transitions to and from $`q`.
+* {forward}`TauCeti.IsothermalSurface.mem_atlas_iff`: its charts are exactly the isothermal charts
+  of $`j`, read through
+  {forward (full := TauCeti.IsothermalSurface.homeomorph)}`IsothermalSurface.homeomorph`.
+* {forward}`TauCeti.IsothermalSurface.diffeomorph`: the identity, a smooth diffeomorphism of real
+  surfaces; {forward}`TauCeti.IsothermalSurface.isPseudoholomorphic_homeomorph` and
+  {forward}`TauCeti.IsothermalSurface.isPseudoholomorphic_homeomorph_symm`: it carries
+  $`\operatorname{ofComplexManifold}(\mathbb{C}, \operatorname{IsothermalSurface}(j))` to $`j` and
+  back.
+* {forward}`TauCeti.isIsothermalChart_ofComplexManifold_iff`: on a complex curve, the isothermal
+  charts of {forward_lean (ns := TauCeti.SmoothAlmostComplexStructure)}`ofComplexManifold` are the
+  holomorphic charts.
+* {forward}`TauCeti.IsothermalSurface.biholomorph`: the identity, a biholomorphism from
+  $`\operatorname{IsothermalSurface}(\operatorname{ofComplexManifold}(\mathbb{C}, X))` to $`X`.
+* {forward}`TauCeti.not_isIsothermalChart_conj`: complex conjugation is not an isothermal chart of
+  $`\mathbb{C}` for multiplication by $`i`, a check that isothermal charts preserve orientation and
+  are not merely conformal.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* Dusa McDuff and Dietmar Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix E.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   Section 1.
 -/
 
@@ -111,14 +129,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(
 /-! ### Isothermal charts -/
 
 variable (j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) M) in
-/-- A chart `e : M → ℂ` of a real surface is *isothermal* for the almost complex structure `j`
-when it belongs to the real `C¹` maximal atlas and `j = i` in it: at every point of its source it
-is pseudoholomorphic from `j` to multiplication by `i`, that is, its differential carries `j` to
-multiplication by `i`. -/
+/-- A chart $`e : M \to \mathbb{C}` of a real surface is _isothermal_ for the almost complex
+structure {lean}`j` when it belongs to the real $`C^1` maximal atlas and $`j = i` in it: at every
+point of its source it is pseudoholomorphic from {lean}`j` to multiplication by $`i`, that is, its
+differential carries {lean}`j` to multiplication by $`i`. -/
 structure IsIsothermalChart (e : OpenPartialHomeomorph M ℂ) : Prop where
-  /-- An isothermal chart is a chart of the real `C¹` maximal atlas. -/
+  /-- An isothermal chart is a chart of the real $`C^1` maximal atlas. -/
   mem_maximalAtlas : e ∈ maximalAtlas 𝓘(ℝ, ℂ) 1 M
-  /-- The differential of an isothermal chart carries `j` to multiplication by `i`. -/
+  /-- The differential of an isothermal chart carries {lean}`j` to multiplication by $`i`. -/
   isPseudoholomorphicAt : ∀ x ∈ e.source, IsPseudoholomorphicAt j (ofComplexManifold ℂ ℂ) e x
 
 namespace IsIsothermalChart
@@ -130,8 +148,8 @@ variable {j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) M} {e e' : OpenPartial
 theorem mdifferentiable (he : IsIsothermalChart j e) : e.MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) :=
   mdifferentiable_of_mem_maximalAtlas he.mem_maximalAtlas
 
-/-- In an isothermal chart, `j = i`: the differential of the chart carries `j` to multiplication
-by `i`. -/
+/-- In an isothermal chart, $`j = i`: the differential of the chart carries {lean}`j` to
+multiplication by $`i`. -/
 theorem mfderiv_apply_commute (he : IsIsothermalChart j e) (hx : x ∈ e.source)
     (v : TangentSpace 𝓘(ℝ, ℂ) x) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e x (j x v) =
@@ -139,27 +157,27 @@ theorem mfderiv_apply_commute (he : IsIsothermalChart j e) (hx : x ∈ e.source)
   (he.isPseudoholomorphicAt x hx).mfderiv_apply_commute v
 
 /-- The inverse of an isothermal chart is pseudoholomorphic at every point of its target, from
-multiplication by `i` to `j`. -/
+multiplication by $`i` to {lean}`j`. -/
 theorem isPseudoholomorphicAt_symm (he : IsIsothermalChart j e) (hz : z ∈ e.target) :
     IsPseudoholomorphicAt (ofComplexManifold ℂ ℂ) j e.symm z :=
   he.mdifferentiable.isPseudoholomorphicAt_symm hz (he.isPseudoholomorphicAt _ (e.map_target hz))
 
-/-- **The transition between two isothermal charts is holomorphic.** Its differential commutes
-with multiplication by `i`, which is the Cauchy–Riemann equation. -/
+/-- *The transition between two isothermal charts is holomorphic.* Its differential commutes
+with multiplication by $`i`, which is the Cauchy–Riemann equation. -/
 theorem differentiableOn_symm_trans (he : IsIsothermalChart j e) (he' : IsIsothermalChart j e') :
     DifferentiableOn ℂ (e.symm ≫ₕ e') (e.symm ≫ₕ e').source :=
   he.mdifferentiable.2.differentiableOn_symm_trans_of_isPseudoholomorphicAt
     he.isPseudoholomorphicAt he'.isPseudoholomorphicAt
 
-/-- **The transition between two isothermal charts is analytic.** -/
+/-- *The transition between two isothermal charts is analytic.* -/
 theorem analyticOnNhd_symm_trans (he : IsIsothermalChart j e) (he' : IsIsothermalChart j e') :
     AnalyticOnNhd ℂ (e.symm ≫ₕ e') (e.symm ≫ₕ e').source :=
   (he.differentiableOn_symm_trans he').analyticOnNhd (e.symm ≫ₕ e').open_source
 
 end IsIsothermalChart
 
-/-- Complex conjugation is not an isothermal chart of `ℂ` for multiplication by `i`: its
-differential anticommutes with `i`. This is a check that isothermal charts preserve orientation
+/-- Complex conjugation is not an isothermal chart of $`\mathbb{C}` for multiplication by $`i`: its
+differential anticommutes with $`i`. This is a check that isothermal charts preserve orientation
 and are not merely conformal. -/
 theorem not_isIsothermalChart_conj :
     ¬ IsIsothermalChart (ofComplexManifold ℂ ℂ)
@@ -182,7 +200,7 @@ theorem not_isIsothermalChart_conj :
 
 /-! ### The complex curve of an almost complex surface -/
 
-/-- Read in a chart of the atlas, an almost complex structure squares to `-1` on the chart
+/-- Read in a chart of the atlas, an almost complex structure squares to $`-1` on the chart
 target. -/
 private theorem ContMDiffAlmostComplexStructure.chartPushforward_chartAt_apply_apply {n : ℕ∞}
     (J : ContMDiffAlmostComplexStructure 𝓘(ℝ, ℂ) n M) (x : M) {z : ℂ}
@@ -192,8 +210,9 @@ private theorem ContMDiffAlmostComplexStructure.chartPushforward_chartAt_apply_a
     (mdifferentiableAt_atlas (chart_mem_atlas ℂ x) ((chartAt ℂ x).map_target hz))
     (mdifferentiableAt_atlas_symm (chart_mem_atlas ℂ x) hz) v
 
-/-- Planar coordinates `e` in which `J`, read in a chart `q` of the real `C¹` maximal atlas, is
-`i` give the chart `q.trans e`, whose differential carries `J` to multiplication by `i`. -/
+/-- Planar coordinates {lean}`e` in which {lean}`J`, read in a chart {lean}`q` of the real $`C^1`
+maximal atlas, is $`i` give the chart {lean}`q.trans e`, whose differential carries {lean}`J` to
+multiplication by $`i`. -/
 private theorem ContMDiffAlmostComplexStructure.mfderiv_trans_apply_of_fderiv_comp {n : ℕ∞}
     (J : ContMDiffAlmostComplexStructure 𝓘(ℝ, ℂ) n M) {q : OpenPartialHomeomorph M ℂ}
     (hq : q ∈ maximalAtlas 𝓘(ℝ, ℂ) 1 M) {e : OpenPartialHomeomorph ℂ ℂ}
@@ -261,12 +280,12 @@ private theorem SmoothAlmostComplexStructure.exists_smooth_isIsothermalChart (x 
     (fun z hz ↦ (hes.contDiffAt (e.open_target.mem_nhds hz)).of_le (by simp)) hlin,
     ⟨hxq, hxe⟩, hA⟩
 
-/-- **Isothermal charts exist.** Every smooth almost complex structure `j` on a real surface has
-isothermal charts: every point `x` lies in the source of a chart of the real `C¹` maximal atlas in
-which `j = i`. Read in a chart of `M`, `j` is a smooth field of complex structures on the plane,
-and the Beltrami equation straightens it
-(`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one`). So every
-almost complex structure in real dimension two is integrable: `IsothermalSurface j` is a complex
+/-- *Isothermal charts exist.* Every smooth almost complex structure {lean}`j` on a real surface has
+isothermal charts: every point {lean}`x` lies in the source of a chart of the real $`C^1` maximal
+atlas in which $`j = i`. Read in a chart of {lean}`M`, {lean}`j` is a smooth field of complex
+structures on the plane, and the Beltrami equation straightens it
+({name}`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one`). So every almost
+complex structure in real dimension two is integrable: {lean}`IsothermalSurface j` is a complex
 curve. -/
 theorem SmoothAlmostComplexStructure.exists_isIsothermalChart (x : M) :
     ∃ e : OpenPartialHomeomorph M ℂ, IsIsothermalChart j e ∧ x ∈ e.source := by
@@ -306,12 +325,13 @@ theorem IsIsothermalChart.mem_maximalAtlas_infty
     filter_upwards [(e.symm.trans e').open_source.mem_nhds hzT] with w hw
     exact (e'.left_inv hw.2).symm
 
-/-- **Isothermal charts of finite order.** Let `J` be an almost complex structure of class
-`C^(k+1)` on a real surface. Every point `x` lies in the source of a chart `e` of the `C^(k+1)`
-maximal atlas in which `J = i`: at every point of its source, the differential of `e` carries `J`
-to multiplication by `i`, the structure `ofComplexManifold ℂ ℂ` of the plane. Read in a chart of
-`M`, `J` is a `C^(k+1)` field of complex structures on the plane, which the Beltrami equation
-straightens (`TauCeti.Beltrami.exists_isothermal_chart_finite_order`). -/
+/-- *Isothermal charts of finite order.* Let {lean}`J` be an almost complex structure of class
+$`C^{k+1}` on a real surface. Every point {lean}`x` lies in the source of a chart $`e` of the
+$`C^{k+1}` maximal atlas in which $`J = i`: at every point of its source, the differential of $`e`
+carries {lean}`J` to multiplication by $`i`, the structure {lean}`ofComplexManifold ℂ ℂ` of the
+plane. Read in a chart of {lean}`M`, {lean}`J` is a $`C^{k+1}` field of complex structures on the
+plane, which the Beltrami equation straightens
+({name}`TauCeti.Beltrami.exists_isothermal_chart_finite_order`). -/
 theorem ContMDiffAlmostComplexStructure.exists_isothermal_chart {k : ℕ}
     (J : ContMDiffAlmostComplexStructure 𝓘(ℝ, ℂ) (k + 1 : ℕ) M) (x : M) :
     ∃ e : OpenPartialHomeomorph M ℂ, e ∈ maximalAtlas 𝓘(ℝ, ℂ) (k + 1 : ℕ) M ∧ x ∈ e.source ∧
@@ -334,12 +354,13 @@ theorem ContMDiffAlmostComplexStructure.exists_isothermal_chart {k : ℕ}
     fun y hy v ↦ J.mfderiv_trans_apply_of_fderiv_comp (chart_mem_maximalAtlas x)
       (fun z hz ↦ (he.contDiffAt (e.open_source.mem_nhds hz)).of_le (by simp)) hlin hy v⟩
 
-/-- **Hölder isothermal charts.** Suppose a real surface has a `C^ℓ` almost complex structure
-`J` and the `ℓ`-th derivative of `J` read in a `C^(ℓ+1)` chart `q` is `α`-Hölder near `q x`,
-where `0 < α < 1`. There is a centered chart `e` of the real `C^(ℓ+1)` maximal atlas at `x`
-whose differential carries `J` to multiplication by `i`. Both transitions between `q` and `e`
-are `C^(ℓ+1, α)` on their respective sources. This includes continuous Hölder structures
-(`ℓ = 0`). -/
+/-- *Hölder isothermal charts.* Suppose a real surface has a $`C^{\mathcal{l}}` almost complex
+structure {lean}`J` and the {lean}`ℓ`-th derivative of {lean}`J` read in a $`C^{\mathcal{l}+1}`
+chart {lean}`q` is {lean}`α`-Hölder near {lean}`q x`, where $`0 < \alpha < 1`. There is a centered
+chart $`e` of the real $`C^{\mathcal{l}+1}` maximal atlas at {lean}`x` whose differential carries
+{lean}`J` to multiplication by $`i`. Both transitions between {lean}`q` and $`e` are
+$`C^{\mathcal{l}+1, \alpha}` on their respective sources. This includes continuous Hölder structures
+($`\mathcal{l} = 0`). -/
 theorem ContMDiffAlmostComplexStructure.exists_isothermal_chart_ckHolder (ℓ : ℕ)
     (J : ContMDiffAlmostComplexStructure 𝓘(ℝ, ℂ) ℓ M) {q : OpenPartialHomeomorph M ℂ}
     (hq : q ∈ maximalAtlas 𝓘(ℝ, ℂ) (ℓ + 1 : ℕ) M) {x : M} (hx : x ∈ q.source)
@@ -389,12 +410,13 @@ theorem ContMDiffAlmostComplexStructure.exists_isothermal_chart_ckHolder (ℓ : 
     ⟨L, hL.iteratedFDeriv_congr_of_isOpen w.open_target htw.symm_eqOn_target⟩,
     fun _ hy ↦ J.mfderiv_trans_apply_of_fderiv_comp hq₁ hw₁ hlin hy⟩
 
-/-- The surface `M` with the complex charted space structure given by the isothermal charts of
-`j`, a copy of `M` through `IsothermalSurface.homeomorph`. It is a complex analytic curve. -/
+/-- The surface {lean}`M` with the complex charted space structure given by the isothermal charts of
+{lean}`j`, a copy of {lean}`M` through {forward}`IsothermalSurface.homeomorph`. It is a complex
+analytic curve. -/
 structure IsothermalSurface (j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) M) where
-  /-- The point of `IsothermalSurface j` corresponding to a point of `M`. -/
+  /-- The point of {lean}`IsothermalSurface j` corresponding to a point of {lean}`M`. -/
   ofSurface ::
-  /-- The point of `M` corresponding to a point of `IsothermalSurface j`. -/
+  /-- The point of {lean}`M` corresponding to a point of {lean}`IsothermalSurface j`. -/
   toSurface : M
 
 namespace IsothermalSurface
@@ -402,7 +424,7 @@ namespace IsothermalSurface
 instance instTopologicalSpace : TopologicalSpace (IsothermalSurface j) :=
   TopologicalSpace.induced toSurface ‹_›
 
-/-- The isothermal surface of `j` is homeomorphic to `M`, through the identity. -/
+/-- The isothermal surface of {lean}`j` is homeomorphic to {lean}`M`, through the identity. -/
 def homeomorph : IsothermalSurface j ≃ₜ M where
   toFun := toSurface
   invFun := ofSurface
@@ -417,7 +439,7 @@ theorem homeomorph_apply (p : IsothermalSurface j) : homeomorph j p = p.toSurfac
 theorem homeomorph_symm_apply (x : M) : (homeomorph j).symm x = ofSurface x :=
   (rfl)
 
-/-- The isothermal surface of `j` is charted by the isothermal charts of `j`. -/
+/-- The isothermal surface of {lean}`j` is charted by the isothermal charts of {lean}`j`. -/
 instance instChartedSpace : ChartedSpace ℂ (IsothermalSurface j) where
   atlas := (homeomorph j).transOpenPartialHomeomorph '' {e | IsIsothermalChart j e}
   chartAt p := (homeomorph j).transOpenPartialHomeomorph
@@ -428,40 +450,40 @@ instance instChartedSpace : ChartedSpace ℂ (IsothermalSurface j) where
     ⟨_, (j.exists_isIsothermalChart p.toSurface).choose_spec.1, rfl⟩
 
 variable {j} in
-/-- The charts of the isothermal surface of `j` are exactly the isothermal charts of `j`, read
-through `homeomorph`. -/
+/-- The charts of the isothermal surface of {lean}`j` are exactly the isothermal charts of
+{lean}`j`, read through {name}`homeomorph`. -/
 theorem mem_atlas_iff {c : OpenPartialHomeomorph (IsothermalSurface j) ℂ} :
     c ∈ atlas ℂ (IsothermalSurface j) ↔
       ∃ e, IsIsothermalChart j e ∧ c = (homeomorph j).transOpenPartialHomeomorph e :=
   ⟨fun ⟨e, he, h⟩ ↦ ⟨e, he, h.symm⟩, fun ⟨e, he, h⟩ ↦ ⟨e, he, h.symm⟩⟩
 
 variable {j} in
-/-- An isothermal chart of `j`, read through `homeomorph`, is a chart of the isothermal surface
-of `j`. -/
+/-- An isothermal chart of {lean}`j`, read through {name}`homeomorph`, is a chart of the isothermal
+surface of {lean}`j`. -/
 theorem transOpenPartialHomeomorph_mem_atlas {e : OpenPartialHomeomorph M ℂ}
     (he : IsIsothermalChart j e) :
     (homeomorph j).transOpenPartialHomeomorph e ∈ atlas ℂ (IsothermalSurface j) :=
   mem_atlas_iff.2 ⟨e, he, rfl⟩
 
 variable {j} in
-/-- A chart of the isothermal surface of `j`, read on `M` through `homeomorph`, is an isothermal
-chart of `j`; for instance `chartAt ℂ p`. -/
+/-- A chart of the isothermal surface of {lean}`j`, read on {lean}`M` through {name}`homeomorph`, is
+an isothermal chart of {lean}`j`; for instance $`\operatorname{chartAt}(\mathbb{C}, p)`. -/
 theorem isIsothermalChart_symm_transOpenPartialHomeomorph
     {c : OpenPartialHomeomorph (IsothermalSurface j) ℂ} (hc : c ∈ atlas ℂ (IsothermalSurface j)) :
     IsIsothermalChart j ((homeomorph j).symm.transOpenPartialHomeomorph c) := by
   obtain ⟨e, he, rfl⟩ := mem_atlas_iff.1 hc
   rwa [Homeomorph.symm_transOpenPartialHomeomorph_transOpenPartialHomeomorph]
 
-/-- **The isothermal charts form a complex analytic atlas.** -/
+/-- *The isothermal charts form a complex analytic atlas.* -/
 instance instIsManifold : IsManifold 𝓘(ℂ) ω (IsothermalSurface j) := by
   refine (homeomorph j).isManifold_of_isPseudoholomorphicAt (J := j) ?_
   intro c hc
   obtain ⟨e, he, hce⟩ := mem_atlas_iff.mp hc
   exact ⟨e, hce, he.mdifferentiable.2, he.isPseudoholomorphicAt⟩
 
-/-! ### The isothermal surface carries `j` -/
+/-! ### The isothermal surface carries $`j` -/
 
-/-- The identity from the isothermal surface of `j` to `M` is a smooth real map. -/
+/-- The identity from the isothermal surface of {lean}`j` to {lean}`M` is a smooth real map. -/
 theorem contMDiff_homeomorph : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (homeomorph j) := by
   intro p
   obtain ⟨e, he, hx⟩ := j.exists_isIsothermalChart p.toSurface
@@ -473,7 +495,7 @@ theorem contMDiff_homeomorph : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (home
     (contMDiffAt_of_mem_maximalAtlas hc (by simpa [c] using hx)))
     |>.congr_of_eventuallyEq ((homeomorph j).eventuallyEq_symm_comp_transOpenPartialHomeomorph hx)
 
-/-- The identity from `M` to the isothermal surface of `j` is a smooth real map. -/
+/-- The identity from {lean}`M` to the isothermal surface of {lean}`j` is a smooth real map. -/
 theorem contMDiff_homeomorph_symm : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (homeomorph j).symm := by
   intro x
   obtain ⟨e, he, hx⟩ := j.exists_isIsothermalChart x
@@ -486,7 +508,8 @@ theorem contMDiff_homeomorph_symm : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ 
     |>.congr_of_eventuallyEq
       ((homeomorph j).symm_eventuallyEq_symm_transOpenPartialHomeomorph_comp hx)
 
-/-- The identity from the isothermal surface of `j` to `M`, as a smooth real diffeomorphism. -/
+/-- The identity from the isothermal surface of {lean}`j` to {lean}`M`, as a smooth real
+diffeomorphism. -/
 def diffeomorph : IsothermalSurface j ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ M where
   toEquiv := (homeomorph j).toEquiv
   contMDiff_toFun := contMDiff_homeomorph j
@@ -500,8 +523,8 @@ theorem coe_diffeomorph : ⇑(diffeomorph j) = homeomorph j :=
 theorem coe_diffeomorph_symm : ⇑(diffeomorph j).symm = (homeomorph j).symm :=
   (rfl)
 
-/-- **The induced almost complex structure is `j`.** The identity from the isothermal surface of
-`j` to `M` is pseudoholomorphic from `ofComplexManifold` to `j`. -/
+/-- *The induced almost complex structure is {lean}`j`.* The identity from the isothermal surface of
+{lean}`j` to {lean}`M` is pseudoholomorphic from {name}`ofComplexManifold` to {lean}`j`. -/
 theorem isPseudoholomorphic_homeomorph :
     IsPseudoholomorphic (ofComplexManifold ℂ (IsothermalSurface j)) j (homeomorph j) := by
   rw [isPseudoholomorphic_iff]
@@ -517,8 +540,8 @@ theorem isPseudoholomorphic_homeomorph :
     (he.isPseudoholomorphicAt_symm (e.map_source hx)) hcp).congr_of_eventuallyEq
     ((homeomorph j).eventuallyEq_symm_comp_transOpenPartialHomeomorph hx)
 
-/-- **The induced almost complex structure is `j`.** The identity from `M` to the isothermal
-surface of `j` is pseudoholomorphic from `j` to `ofComplexManifold`. -/
+/-- *The induced almost complex structure is {lean}`j`.* The identity from {lean}`M` to the
+isothermal surface of {lean}`j` is pseudoholomorphic from {lean}`j` to {name}`ofComplexManifold`. -/
 theorem isPseudoholomorphic_homeomorph_symm :
     IsPseudoholomorphic j (ofComplexManifold ℂ (IsothermalSurface j)) (homeomorph j).symm := by
   rw [isPseudoholomorphic_iff]
@@ -545,7 +568,7 @@ section ComplexCurve
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) ∞ X]
   {e : OpenPartialHomeomorph X ℂ}
 
-/-- **On a complex curve, the isothermal charts are the holomorphic charts.** A chart is isothermal
+/-- *On a complex curve, the isothermal charts are the holomorphic charts.* A chart is isothermal
 for the almost complex structure of the complex curve exactly when it is a chart of the
 holomorphic maximal atlas. -/
 theorem isIsothermalChart_ofComplexManifold_iff :
@@ -557,8 +580,8 @@ theorem isIsothermalChart_ofComplexManifold_iff :
   exact (isPseudoholomorphicAt_ofComplexManifold_iff.1
     (he.isPseudoholomorphicAt_symm hz)).mdifferentiableWithinAt
 
-/-- **The isothermal surface of a complex curve is the complex curve.** The identity from the
-isothermal surface of the almost complex structure of a complex curve `X` to `X` is a
+/-- *The isothermal surface of a complex curve is the complex curve.* The identity from the
+isothermal surface of the almost complex structure of a complex curve {lean}`X` to {lean}`X` is a
 biholomorphism. -/
 def IsothermalSurface.biholomorph :
     IsothermalSurface (ofComplexManifold ℂ X) ≃ₘ^ω⟮𝓘(ℂ), 𝓘(ℂ)⟯ X where

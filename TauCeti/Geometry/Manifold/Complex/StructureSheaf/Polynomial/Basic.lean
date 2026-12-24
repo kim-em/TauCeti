@@ -11,23 +11,25 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Germ
 
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import Mathlib.Analysis.Analytic.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials as holomorphic functions
 
-`TauCeti.ComplexAnalyticSpace.polynomialToHolomorphic` evaluates polynomials in the coordinate
-sections of the holomorphic structure sheaf using `MvPolynomial.aeval`.
-`TauCeti.ComplexAnalyticSpace.polynomialToHolomorphic_X` computes the section of a variable,
-and `MvPolynomial.polynomialToHolomorphic_apply` computes any polynomial section at a point.
-`TauCeti.ComplexAnalyticSpace.holomorphicGerm` takes the germ at a point of the section of a
-polynomial.
-Near each point, the section of a polynomial is the evaluation of the polynomial
-(`MvPolynomial.toFilterGerm_germ_polynomialToHolomorphic`).
+{forward}`TauCeti.ComplexAnalyticSpace.polynomialToHolomorphic` evaluates polynomials in the
+coordinate sections of the holomorphic structure sheaf using {name}`MvPolynomial.aeval`.
+{forward}`TauCeti.ComplexAnalyticSpace.polynomialToHolomorphic_X` computes the section of a
+variable, and {forward}`MvPolynomial.polynomialToHolomorphic_apply` computes any polynomial section
+at a point. {forward}`TauCeti.ComplexAnalyticSpace.holomorphicGerm` takes the germ at a point of the
+section of a polynomial. Near each point, the section of a polynomial is the evaluation of the
+polynomial ({forward}`MvPolynomial.toFilterGerm_germ_polynomialToHolomorphic`).
 
-Polynomials `P₀, …, Pₘ₋₁` in `ℂ[X₀, …, Xₙ₋₁]` define a holomorphic map `ℂⁿ → ℂᵐ`
-(`TauCeti.ComplexAnalyticSpace.polynomialMapTop`), which pulls the holomorphic function of a
-polynomial `q` back to that of the substitution `q(P)`
-(`TauCeti.ComplexAnalyticSpace.precompTop_polynomialMapTop_polynomialToHolomorphic`).
+Polynomials $`P_0, \ldots, P_{m-1}` in $`\mathbb{C}[X_0, \ldots, X_{n-1}]` define a holomorphic map
+$`\mathbb{C}^n \to \mathbb{C}^m` ({forward}`TauCeti.ComplexAnalyticSpace.polynomialMapTop`), which
+pulls the holomorphic function of a polynomial $`q` back to that of the substitution $`q(P)`
+({forward}`TauCeti.ComplexAnalyticSpace.precompTop_polynomialMapTop_polynomialToHolomorphic`).
 -/
 
 public noncomputable section
@@ -70,13 +72,13 @@ theorem polynomialToHolomorphic_X (i : Fin n) :
     polynomialToHolomorphic n (MvPolynomial.X i) = holomorphicCoordinate i :=
   MvPolynomial.aeval_X _ _
 
-/-- The germ at `z` of the holomorphic function of a polynomial. -/
+/-- The germ at {lean}`z` of the holomorphic function of a polynomial. -/
 def holomorphicGerm (z : 𝒰) :
     MvPolynomial (Fin n) ℂ →+* (holomorphicStructureSheaf 𝓘(ℂ, Fin n → ℂ) 𝒰).presheaf.stalk z :=
   (ConcreteCategory.hom ((holomorphicStructureSheaf 𝓘(ℂ, Fin n → ℂ) 𝒰).presheaf.Γgerm z)).comp
     (polynomialToHolomorphic n).toRingHom
 
-/-- The germ of a polynomial is the germ at `z` of its holomorphic function. -/
+/-- The germ of a polynomial is the germ at {lean}`z` of its holomorphic function. -/
 theorem holomorphicGerm_apply (z : 𝒰) (p : 𝒫) :
     holomorphicGerm z p = (holomorphicStructureSheaf 𝓘(ℂ, Fin n → ℂ) 𝒰).presheaf.Γgerm z
       (polynomialToHolomorphic n p) :=
@@ -119,12 +121,12 @@ open holomorphicStructureSheaf
 
 variable {m : ℕ} (P : Fin m → MvPolynomial (Fin n) ℂ)
 
-/-- The polynomial map `ℂⁿ → ℂᵐ` with coordinate functions `P`, as a map between the top open
-subsets, the ambient spaces of the affine analytic models. -/
+/-- The polynomial map $`\mathbb{C}^n \to \mathbb{C}^m` with coordinate functions {lean}`P`, as a
+map between the top open subsets, the ambient spaces of the affine analytic models. -/
 def polynomialMapTop : (⊤ : Opens (Fin n → ℂ)) → (⊤ : Opens (Fin m → ℂ)) :=
   fun x ↦ ⟨fun j ↦ MvPolynomial.eval x.val (P j), trivial⟩
 
-/-- `polynomialMapTop P` evaluates the polynomials `P j`. -/
+/-- {lean}`polynomialMapTop P` evaluates the polynomials $`P(j)`. -/
 @[simp]
 theorem coe_polynomialMapTop (x : (⊤ : Opens (Fin n → ℂ))) :
     (polynomialMapTop P x : Fin m → ℂ) = fun j ↦ MvPolynomial.eval x.val (P j) :=
@@ -137,8 +139,8 @@ theorem contMDiff_polynomialMapTop :
     ((contDiff_pi.mpr fun j ↦ (AnalyticOnNhd.eval_mvPolynomial (P j)).contDiff).contMDiff.comp
       contMDiff_subtypeVal)
 
-/-- Pulling back the holomorphic function of a polynomial `q` along the polynomial map with
-coordinates `P` gives the holomorphic function of the substitution `q(P)`. -/
+/-- Pulling back the holomorphic function of a polynomial {lean}`q` along the polynomial map with
+coordinates {lean}`P` gives the holomorphic function of the substitution $`q(P)`. -/
 @[simp]
 theorem precompTop_polynomialMapTop_polynomialToHolomorphic (q : MvPolynomial (Fin m) ℂ) :
     precompTop _ _ (polynomialMapTop P) (contMDiff_polynomialMapTop P)

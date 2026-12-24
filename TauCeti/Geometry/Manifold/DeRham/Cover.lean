@@ -11,6 +11,9 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Classification.DeckGroup
 public import TauCeti.Geometry.Manifold.Topology
 public import TauCeti.Geometry.Manifold.Instances.UniversalCover
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period-kernel cover of a closed one-form
@@ -20,23 +23,28 @@ group is the actual image of the period homomorphism, with no discreteness or in
 assumption. Pulling back the smooth atlas along the covering projection makes the projection a
 local diffeomorphism, and the pulled-back form is exact.
 
-More generally, the pullback to a subgroup cover is exact precisely when the defining subgroup
-lies in the period kernel (`mpullback_mem_exactForms_subgroupQuotient_iff`).
+More generally, the pullback to a subgroup cover is exact precisely when the defining subgroup lies
+in the period kernel
+({forward (full := TauCeti.mpullback_mem_exactForms_subgroupQuotient_iff)}`mpullback_mem_exactForms_subgroupQuotient_iff`).
 
-A primitive `f` of the pulled-back form on a subgroup cover is determined by its value at the
-basepoint: at the point represented by a path class `e` from the basepoint, its value is
-`f (basepoint) + ∫_e θ`
-(`UniversalCover.SubgroupQuotient.apply_mk_eq_apply_basepoint_add_pathClassIntegral`). Hence deck
-transformations shift primitives by periods. For a normal subgroup, the deck transformation
-attached to the class of a loop `g` shifts `f` by `-∫_g θ`, because it prepends the inverse loop
-(`UniversalCover.apply_deckSubgroupQuotientProjEquivOfNormal_mk_apply`). On the period-kernel cover,
-the deck transformation labelled by the period `c` sends `f y` to `f y + c`
-(`PeriodCover.apply_deck_apply`). This is the equivariance `f (h • y) = f y + P h` of a primitive
-under the deck group, with `P` the period homomorphism on the deck group.
+A primitive $`f` of the pulled-back form on a subgroup cover is determined by its value at the
+basepoint: at the point represented by a path class $`e` from the basepoint, its value is
+$`f(\operatorname{basepoint}) + \int_e \theta`
+({forward (full := TauCeti.UniversalCover.SubgroupQuotient.apply_mk_eq_apply_basepoint_add_pathClassIntegral)}`UniversalCover.SubgroupQuotient.apply_mk_eq_apply_basepoint_add_pathClassIntegral`).
+Hence deck transformations shift primitives by periods. For a normal subgroup, the deck
+transformation attached to the class of a loop $`g` shifts $`f` by $`-\int_g \theta`, because it
+prepends the inverse loop
+({forward (full := TauCeti.UniversalCover.apply_deckSubgroupQuotientProjEquivOfNormal_mk_apply)}`UniversalCover.apply_deckSubgroupQuotientProjEquivOfNormal_mk_apply`).
+On the period-kernel cover, the deck transformation labelled by the period $`c` sends $`f(y)` to
+$`f(y) + c`
+({forward (full := TauCeti.PeriodCover.apply_deck_apply)}`PeriodCover.apply_deck_apply`). This is
+the equivariance $`f (h \cdot y) = f y + P h` of a primitive under the deck group, with $`P` the
+period homomorphism on the deck group.
 
 The same holds on the universal cover itself: a primitive of the pulled-back form takes the value
-`f (mk x refl) + ∫_q θ` at the point represented by a path class `q`
-(`UniversalCover.apply_mk_eq_apply_mk_refl_add_pathClassIntegral`).
+$`f(\operatorname{mk}(x, \operatorname{refl})) + \int_q \theta` at the point represented by a path
+class $`q`
+({forward (full := TauCeti.UniversalCover.apply_mk_eq_apply_mk_refl_add_pathClassIntegral)}`UniversalCover.apply_mk_eq_apply_mk_refl_add_pathClassIntegral`).
 
 The construction uses the subgroup-cover classification and the period exactness criterion.
 Our universal-cover action prepends inverse loops; consequently the deck transformation labelled
@@ -44,8 +52,8 @@ by the period of a loop is the transformation represented by its inverse.
 
 ## References
 
-* M. Farber, *Topology of Closed One-Forms*, Section 1.1.
-* A. Hatcher, *Algebraic Topology*, Section 1.3.
+* M. Farber, _Topology of Closed One-Forms_, Section 1.1.
+* A. Hatcher, _Algebraic Topology_, Section 1.3.
 -/
 
 public section
@@ -115,10 +123,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F
 
 namespace UniversalCover
 
-/-- **Primitives on a subgroup cover.** Let `f` be a `C²` primitive of the pullback of a closed
-`C¹` form `θ` to the cover attached to a subgroup `K` of the fundamental group. At the point
-represented by a path class `e` from the basepoint, `f` is its value at the basepoint plus the
-integral of `θ` along `e`. In particular `f` is determined by its value at the basepoint. -/
+/-- *Primitives on a subgroup cover.* Let {lean}`f` be a $`C^2` primitive of the pullback of a
+closed $`C^1` form {lean}`θ` to the cover attached to a subgroup {lean}`K` of the fundamental group.
+At the point represented by a path class {lean}`e` from the basepoint, {lean}`f` is its value at the
+basepoint plus the integral of {lean}`θ` along {lean}`e`. In particular {lean}`f` is determined by
+its value at the basepoint. -/
 theorem SubgroupQuotient.apply_mk_eq_apply_basepoint_add_pathClassIntegral
     (hθ : IsSmoothForm I 1 θ) (hclosed : mextDeriv θ = 0) {f : SubgroupQuotient x K → F}
     (hf : ContMDiff I 𝓘(ℝ, F) 2 f)
@@ -145,10 +154,11 @@ theorem SubgroupQuotient.apply_mk_eq_apply_basepoint_add_pathClassIntegral
     pathClassIntegral_cast] at h
   exact eq_add_of_sub_eq' h.symm
 
-/-- **Primitives on the universal cover.** Let `f` be a `C²` primitive of the pullback of a
-closed `C¹` form `θ` to the universal cover based at `x`. At the point represented by a path class
-`q` from `x` to `y`, `f` is its value at the constant-path point plus the integral of `θ` along
-`q`. In particular `f` is determined by that value. -/
+/-- *Primitives on the universal cover.* Let {lean}`f` be a $`C^2` primitive of the pullback of a
+closed $`C^1` form {lean}`θ` to the universal cover based at {lean}`x`. At the point represented by
+a path class {lean}`q` from {lean}`x` to {lean}`y`, {lean}`f` is its value at the constant-path
+point plus the integral of {lean}`θ` along {lean}`q`. In particular {lean}`f` is determined by that
+value. -/
 theorem apply_mk_eq_apply_mk_refl_add_pathClassIntegral
     (hθ : IsSmoothForm I 1 θ) (hclosed : mextDeriv θ = 0) {f : UniversalCover x → F}
     (hf : ContMDiff I 𝓘(ℝ, F) 2 f)
@@ -175,11 +185,12 @@ theorem apply_mk_eq_apply_mk_refl_add_pathClassIntegral
   simp only [← Path.Homotopic.Quotient.mk_map, hΓ] at h
   exact eq_add_of_sub_eq' h.symm
 
-/-- **Deck transformations shift primitives by periods.** For a normal subgroup `K` of the
+/-- *Deck transformations shift primitives by periods.* For a normal subgroup {lean}`K` of the
 fundamental group of a path-connected manifold, the deck transformation of the cover attached to
-`K` given by the class of a loop `g` changes every `C²` primitive `f` of the pullback of a closed
-`C¹` form `θ` by `-∫_g θ`. The sign comes from the deck transformation prepending the loop `g⁻¹`
-(`deckSubgroupQuotientProjEquivOfNormal_mk_apply`). -/
+{lean}`K` given by the class of a loop {lean}`g` changes every $`C^2` primitive {lean}`f` of the
+pullback of a closed $`C^1` form {lean}`θ` by $`-\int_g \theta`. The sign comes from the deck
+transformation prepending the loop $`g^{-1}`
+({name}`deckSubgroupQuotientProjEquivOfNormal_mk_apply`). -/
 theorem apply_deckSubgroupQuotientProjEquivOfNormal_mk_apply [PathConnectedSpace M] [K.Normal]
     (hθ : IsSmoothForm I 1 θ) (hclosed : mextDeriv θ = 0) {f : SubgroupQuotient x K → F}
     (hf : ContMDiff I 𝓘(ℝ, F) 2 f)
@@ -215,7 +226,7 @@ theorem isCoveringMap_proj : IsCoveringMap (proj θ x) := by
   let : SemilocallySimplyConnectedSpace M := I.semilocallySimplyConnectedSpace M
   exact UniversalCover.isCoveringMap_subgroupQuotientProj x _
 
-/-- The lifted atlas on the period cover. The period form determines the real model `I`,
+/-- The lifted atlas on the period cover. The period form determines the real model {lean}`I`,
 which instance search cannot recover from an arbitrary subgroup cover alone. -/
 noncomputable instance : ChartedSpace H (PeriodCover θ x) :=
   letI : LocallyPathConnectedSpace M := I.locallyPathConnectedSpace_of_chartedSpace M
@@ -258,7 +269,8 @@ def deckEquiv [PreconnectedSpace M] :
   letI : PathConnectedSpace M := I.pathConnectedSpace M
   (UniversalCover.deckSubgroupQuotientProjKerEquivRange x _).trans (MulEquiv.inv _)
 
-/-- A deck transformation represented by `g` has the inverse of the period label of `g`. -/
+/-- A deck transformation represented by {lean}`g` has the inverse of the period label of {lean}`g`.
+-/
 @[simp]
 theorem deckEquiv_deckSubgroupQuotientProjEquivOfNormal_mk
     [PreconnectedSpace M] (g : FundamentalGroup M x) :
@@ -277,8 +289,8 @@ theorem deckEquiv_deckSubgroupQuotientProjEquivOfNormal_mk
     UniversalCover.deckSubgroupQuotientProjKerEquivRange_deckSubgroupQuotientProjEquivOfNormal_mk,
     MulEquiv.inv_apply]
 
-/-- The deck transformation labelled by the period of `g` sends a quotient representative
-`e` to the representative `g⁻¹ • e`, hence prepends the loop `g`. -/
+/-- The deck transformation labelled by the period of {lean}`g` sends a quotient representative
+{lean}`e` to the representative $`g^{-1} \cdot e`, hence prepends the loop {lean}`g`. -/
 theorem deckEquiv_symm_period_apply [PreconnectedSpace M]
     (g : FundamentalGroup M x) (e : UniversalCover x) :
     ((deckEquiv θ x).symm
@@ -313,10 +325,10 @@ theorem exists_primitive (hθ : θ ∈ closedForms I M 1) :
     exists_contMDiff_mextDeriv_eq_of_mem_exactForms I (mpullback_mem_exactForms θ x hθ)
 
 variable {θ x} in
-/-- **Deck-equivariance of primitives on the period-kernel cover.** The deck transformation
-labelled by the period `c` adds `c` to every `C²` primitive of the pulled-back form: for a deck
-transformation `d`, `f (d y) = f y + P d`, where `P d` is the period labelling `d` under
-`deckEquiv`. -/
+/-- *Deck-equivariance of primitives on the period-kernel cover.* The deck transformation labelled
+by the period $`c` adds $`c` to every $`C^2` primitive of the pulled-back form: for a deck
+transformation {lean}`d`, $`f(d(y)) = f(y) + P(d)`, where $`P(d)` is the period labelling {lean}`d`
+under {name}`deckEquiv`. -/
 theorem apply_deck_apply [PreconnectedSpace M] (hθ : θ ∈ closedForms I M 1)
     {f : PeriodCover θ x → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 2 f)
     (hdf : mextDeriv (RoughForm.ofFunction I f) = mpullback I I (proj θ x) θ)

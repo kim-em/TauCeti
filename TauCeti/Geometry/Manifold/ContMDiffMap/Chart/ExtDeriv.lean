@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Jet
 public import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart derivatives of a function and of its differential
 
-Let `f` be a vector-valued `C^n` map on a manifold `M`, `n ≥ 1`, and let `φ` be the extended chart
-at a point `x`. Read in this chart, the one-form `d f` becomes its coordinate expression
-`(d f).inChartAt x` (`TauCeti.RoughForm.inChartAt`), the pullback of `d f` along `φ⁻¹`, a map from
-the chart target to the one-forms of the model space. It is the derivative of the coordinate
-expression `f ∘ φ⁻¹` within the chart target
-(`TauCeti.RoughForm.inChartAt_mextDeriv_ofFunction`). This file deduces that the coordinate
-derivative of order `m + 1` of `f`, `ContMDiffMap.chartIteratedFDeriv`, has the norm of the
-derivative of order `m` of the coordinate expression of `d f`
-(`ContMDiffMap.norm_chartIteratedFDeriv_succ`).
+Let $`f` be a vector-valued $`C^n` map on a manifold $`M`, $`n \ge 1`, and let $`\varphi` be the
+extended chart at a point $`x`. Read in this chart, the one-form $`d f` becomes its coordinate
+expression {name}`TauCeti.RoughForm.inChartAt` applied to $`d f` and $`x`
+({name}`TauCeti.RoughForm.inChartAt`), the pullback of $`d f` along $`\varphi^{-1}`, a map from the
+chart target to the one-forms of the model space. It is the derivative of the coordinate expression
+$`f \circ \varphi^{-1}` within the chart target
+({name}`TauCeti.RoughForm.inChartAt_mextDeriv_ofFunction`). This file deduces that the coordinate
+derivative of order $`m + 1` of $`f`, {name}`ContMDiffMap.chartIteratedFDeriv`, has the norm of the
+derivative of order $`m` of the coordinate expression of $`d f`
+({forward}`ContMDiffMap.norm_chartIteratedFDeriv_succ`).
 
-So the compact chart `C^(k+1)` seminorms of `f` above order zero are the compact chart `C^k`
-sizes of `d f`. This is the finite-chart derivative comparison by which a `C⁰` bound on a
-primitive and a `C^k` bound on its differential bound the primitive in `C^(k+1)`, as for the
+So the compact chart $`C^{k+1}` seminorms of $`f` above order zero are the compact chart $`C^k`
+sizes of $`d f`. This is the finite-chart derivative comparison by which a $`C^0` bound on a
+primitive and a $`C^k` bound on its differential bound the primitive in $`C^{k+1}`, as for the
 mean-zero primitives of exact one-forms in
-`TauCeti.Geometry.Manifold.DeRham.MeanZeroPrimitive.Estimate`. As for the chart derivatives
-themselves, everything is read within the chart target, so the statements hold on manifolds with
-boundary and corners.
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.MeanZeroPrimitive.Estimate`. As for the chart
+derivatives themselves, everything is read within the chart target, so the statements hold on
+manifolds with boundary and corners.
 -/
 
 public section
@@ -41,10 +45,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {n : WithTop ℕ∞} [IsManifold I n M]
 
-/-- **Chart derivatives of a map and of its differential.** For a `C^n` map `f` and
-`m + 1 ≤ n`, the coordinate derivative of order `m + 1` of `f` in the extended chart at `x` has
-the norm of the derivative of order `m`, within the chart target, of the coordinate expression
-of its differential `d f`. -/
+/-- *Chart derivatives of a map and of its differential.* For a $`C^n` map {lean}`f` and
+$`m + 1 \le n`, the coordinate derivative of order $`m + 1` of {lean}`f` in the extended chart at
+{lean}`x` has the norm of the derivative of order {lean}`m`, within the chart target, of the
+coordinate expression of its differential $`d f`. -/
 theorem norm_chartIteratedFDeriv_succ (f : C^n⟮I, M; 𝓘(ℝ, F), F⟯) (x : M) (m : ℕ)
     (hm : ((m + 1 : ℕ) : WithTop ℕ∞) ≤ n) (z : (extChartAt I x).target) :
     ‖chartIteratedFDeriv f x (m + 1) hm z‖ =

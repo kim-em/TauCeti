@@ -8,16 +8,19 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts from coordinate maps with identity derivative
 
-Let `χ` be a `C^n` partial homeomorphism from a manifold `M` to a Banach space `E`, with `C^n`
-inverse, and let `A` be a `C^n` self-map of `E` on an open set of coordinates whose derivative at
-`χ x` is the identity, `1 ≤ n`. The inverse function theorem makes `A` a partial homeomorphism
-`Θ` near `χ x`, and `χ.trans Θ` is again a `C^n` chart with `C^n` inverse
-(`TauCeti.exists_contMDiffOn_trans_of_hasFDerivAt`). Bochner linearization applies this to an
-averaged coordinate map.
+Let $`\chi` be a $`C^n` partial homeomorphism from a manifold $`M` to a Banach space $`E`, with
+$`C^n` inverse, and let $`A` be a $`C^n` self-map of $`E` on an open set of coordinates whose
+derivative at $`\chi x` is the identity, $`1 \le n`. The inverse function theorem makes $`A` a
+partial homeomorphism $`\Theta` near $`\chi x`, and $`\Theta \circ \chi` is again a $`C^n` chart
+with $`C^n` inverse ({forward}`TauCeti.exists_contMDiffOn_trans_of_hasFDerivAt`). Bochner
+linearization applies this to an averaged coordinate map.
 -/
 
 public section
@@ -31,10 +34,11 @@ variable {𝕜 E H M : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞}
 
-/-- **Charts from a map with identity derivative.** Let `χ` be a `C^n` partial homeomorphism
-from `M` to `E` with `C^n` inverse, and let `A` be `C^n` on an open set `V` of coordinates, with
-derivative the identity at `χ x ∈ V`, `1 ≤ n`. Then `A` is a partial homeomorphism `Θ` near `χ x`
-with source in `V`, and `χ.trans Θ` is `C^n` with `C^n` inverse. -/
+/-- *Charts from a map with identity derivative.* Let {lean}`χ` be a $`C^n` partial homeomorphism
+from {lean}`M` to {lean}`E` with $`C^n` inverse, and let {lean}`A` be $`C^n` on an open set
+{lean}`V` of coordinates, with derivative the identity at {lean}`χ x ∈ V`, $`1 \le n`. Then
+{lean}`A` is a partial homeomorphism $`\Theta` near {lean}`χ x` with source in {lean}`V`, and
+$`\Theta \circ \chi` is $`C^n` with $`C^n` inverse. -/
 theorem exists_contMDiffOn_trans_of_hasFDerivAt {χ : OpenPartialHomeomorph M E}
     (hχ : ContMDiffOn I 𝓘(𝕜, E) n χ χ.source) (hχs : ContMDiffOn 𝓘(𝕜, E) I n χ.symm χ.target)
     {A : E → E} {V : Set E} (hA : ContDiffOn 𝕜 n A V) (hV : IsOpen V) {x : M} (hxV : χ x ∈ V)

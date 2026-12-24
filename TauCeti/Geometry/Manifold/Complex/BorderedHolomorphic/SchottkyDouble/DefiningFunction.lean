@@ -11,48 +11,52 @@ import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.PartitionOfUnity.MVFDeriv
 import TauCeti.Analysis.Complex.FDerivSign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An odd defining function of the seam of a Schottky double
 
-Let `M` be a Riemann surface with boundary and `D` its Schottky double, with sheet swap `τ`. The
-seam of `D` is the image of the boundary of `M` in the first copy, the fixed set of `τ`. This file
-constructs a smooth real function `g` on `D` which defines the seam and is odd under `τ`
-(`TauCeti.SchottkyDouble.exists_odd_definingFunction`):
+Let $`M` be a Riemann surface with boundary and $`D` its Schottky double, with sheet swap $`\tau`.
+The seam of $`D` is the image of the boundary of $`M` in the first copy, the fixed set of $`\tau`.
+This file constructs a smooth real function $`g` on $`D` which defines the seam and is odd under
+$`\tau` ({forward}`TauCeti.SchottkyDouble.exists_odd_definingFunction`):
 
-* `g ∘ τ = -g`;
-* `g` vanishes exactly on the seam, is positive on the first copy of the interior of `M` and
+* $`g \circ \tau = -g`;
+* $`g` vanishes exactly on the seam, is positive on the first copy of the interior of $`M` and
   negative on the second;
-* the differential of `g` does not vanish on the seam.
+* the differential of $`g` does not vanish on the seam.
 
 The imaginary part of a doubled chart already has these properties on the chart domain: it is
 positive on the first interior sheet, negative on the second and zero on the seam
-(`TauCeti.SchottkyDouble.mem_range_interiorInl_iff_im_chartAt_pos` and its companions). At a seam
-point `q` its differential is positive on the vector `i` of the preferred chart at `q`: it vanishes
-on the real direction, along which the chart stays on the seam, is nonnegative on `i`, along which
-the chart enters the first sheet, and is nonzero since the chart is a local diffeomorphism
-(`TauCeti.Complex.fderiv_apply_I_pos`). A smooth partition of unity subordinate to the chart
-domains glues these local functions into `g₀`, with the same signs and differential positive on `i`
-at the seam (`SmoothPartitionOfUnity.mvfderiv_finsum_smul_pos`, the gluing step also used for
-boundary defining functions in `TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Basic`). Its
-antisymmetrization `g = g₀ - g₀ ∘ τ` is odd, keeps the signs because `τ` exchanges the two sheets
-and fixes the seam, and on the seam has twice the differential of `g₀` on `i`, because `τ` reads as
-`z ↦ conj z` in the doubled charts (`TauCeti.SchottkyDouble.hasMFDerivAt_swap`) and so reverses
-`i`.
+({name}`TauCeti.SchottkyDouble.mem_range_interiorInl_iff_im_chartAt_pos` and its companions). At a
+seam point $`q` its differential is positive on the vector $`i` of the preferred chart at $`q`: it
+vanishes on the real direction, along which the chart stays on the seam, is nonnegative on $`i`,
+along which the chart enters the first sheet, and is nonzero since the chart is a local
+diffeomorphism ({name}`TauCeti.Complex.fderiv_apply_I_pos`). A smooth partition of unity subordinate
+to the chart domains glues these local functions into $`g_0`, with the same signs and differential
+positive on $`i` at the seam ({name}`SmoothPartitionOfUnity.mvfderiv_finsum_smul_pos`, the gluing
+step also used for boundary defining functions in
+{module -checked}`TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Basic`). Its
+antisymmetrization $`g = g_0 - g_0 \circ \tau` is odd, keeps the signs because $`\tau` exchanges the
+two sheets and fixes the seam, and on the seam has twice the differential of $`g_0` on $`i`, because
+$`\tau` reads as $`z \mapsto \overline{z}` in the doubled charts
+({name}`TauCeti.SchottkyDouble.hasMFDerivAt_swap`) and so reverses $`i`.
 
-Such a function is the input for a collar projection of the seam which is invariant under `τ`, by
-flowing to its zero level along a field which `τ` reverses.
+Such a function is the input for a collar projection of the seam which is invariant under $`\tau`,
+by flowing to its zero level along a field which $`\tau` reverses.
 
 ## Main results
 
-* `TauCeti.SchottkyDouble.exists_odd_definingFunction`: a smooth defining function of the seam
-  which is odd under the sheet swap and positive on the first sheet.
+* {forward}`TauCeti.SchottkyDouble.exists_odd_definingFunction`: a smooth defining function of the
+  seam which is odd under the sheet swap and positive on the first sheet.
 
 ## References
 
-* L. V. Ahlfors and L. Sario, *Riemann Surfaces*, Princeton University Press, 1960, Ch. II, for
+* L. V. Ahlfors and L. Sario, _Riemann Surfaces_, Princeton University Press, 1960, Ch. II, for
   the double of a bordered Riemann surface.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.3, for the doubled bundle built on it.
 -/
 
@@ -69,9 +73,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
 local notation "A" => (borderedInterior M : Set M)ᶜ
 local notation "D" => SchottkyDouble M
 
-/-- **Antisymmetrizing at a fixed point of the swap.** At a fixed point `q` of the sheet swap, the
-differential of `g₀ - g₀ ∘ τ` on the vector `i` of the preferred chart is twice that of `g₀`, since
-`τ` reads as conjugation and so reverses `i`. -/
+/-- *Antisymmetrizing at a fixed point of the swap.* At a fixed point {lean}`q` of the sheet swap,
+the differential of $`g_0 - g_0 \circ \tau` on the vector $`i` of the preferred chart is twice that
+of {lean}`g₀`, since $`\tau` reads as conjugation and so reverses $`i`. -/
 private theorem mvfderiv_sub_comp_swap_I {g₀ : D → ℝ}
     (hg₀ : MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ) g₀) {q : D} (hq : DoubleAlong.swap A q = q) :
     mvfderiv 𝓘(ℝ, ℂ) (fun z ↦ g₀ z - g₀ (DoubleAlong.swap A z)) q I =
@@ -106,9 +110,9 @@ private theorem mdifferentiableAt_im_chartAt {p q : D} (hqp : q ∈ (chartAt ℂ
   ((imCLM.contMDiff (n := 1)).mdifferentiableAt one_ne_zero).comp q
     (mdifferentiableAt_atlas (chart_mem_atlas ℂ p) hqp)
 
-/-- **The imaginary part of a doubled chart at the seam.** If `q` lies on the seam and in the
-domain of the doubled chart at `p`, the imaginary part of that chart has positive differential at
-`q` on the vector `i` of the preferred chart at `q`. -/
+/-- *The imaginary part of a doubled chart at the seam.* If {lean}`q` lies on the seam and in the
+domain of the doubled chart at {lean}`p`, the imaginary part of that chart has positive differential
+at {lean}`q` on the vector $`i` of the preferred chart at {lean}`q`. -/
 private theorem mvfderiv_im_chartAt_I_pos {p q : D} (hqp : q ∈ (chartAt ℂ p).source)
     (hq : q ∈ DoubleAlong.inl A '' A) :
     0 < mvfderiv 𝓘(ℝ, ℂ) (fun z ↦ (chartAt ℂ p z).im) q I := by
@@ -158,9 +162,9 @@ private theorem mvfderiv_im_chartAt_I_pos {p q : D} (hqp : q ∈ (chartAt ℂ p)
   · filter_upwards [hev] with w hw hwi
     exact (hsign w hw.1 hw.2).2 (hx₀ ▸ hwi)
 
-/-- **Gluing the imaginary parts of the doubled charts.** There is a smooth function on the double
+/-- *Gluing the imaginary parts of the doubled charts.* There is a smooth function on the double
 which is positive on the first interior sheet, negative on the second, and whose differential at
-each seam point is positive on the vector `i` of the preferred chart there. -/
+each seam point is positive on the vector $`i` of the preferred chart there. -/
 private theorem exists_sheet_sign_function [T2Space M] [SecondCountableTopology M] :
     ∃ g₀ : D → ℝ, ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ g₀ ∧ (∀ z ∈ range (interiorInl M), 0 < g₀ z) ∧
       (∀ z ∈ range (interiorInr M), g₀ z < 0) ∧
@@ -188,10 +192,10 @@ private theorem exists_sheet_sign_function [T2Space M] [SecondCountableTopology 
     (fun i hi ↦ (mem_image_inl_compl_iff_im_chartAt_eq_zero hi).1 hq)
     fun i hi ↦ mvfderiv_im_chartAt_I_pos hi hq⟩
 
-/-- **An odd defining function of the seam.** On the Schottky double of a Hausdorff,
-second-countable Riemann surface with boundary there is a smooth real function `g` which is odd
+/-- *An odd defining function of the seam.* On the Schottky double of a Hausdorff,
+second-countable Riemann surface with boundary there is a smooth real function $`g` which is odd
 under the sheet swap, vanishes exactly on the seam, is positive on the first copy of the interior,
-and whose differential at every seam point is positive on the vector `i` of the preferred chart
+and whose differential at every seam point is positive on the vector $`i` of the preferred chart
 there; in particular it does not vanish. -/
 theorem exists_odd_definingFunction [T2Space M] [SecondCountableTopology M] :
     ∃ g : D → ℝ, ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ g ∧ (∀ z, g (DoubleAlong.swap A z) = -g z) ∧

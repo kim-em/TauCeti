@@ -10,25 +10,30 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth orthogonal projections in real inner product spaces
 
-For a `C^k` map `s : M → E` into a real inner product space `E` and a `C^k` map `u : M → E`, the
-complementary orthogonal projection `y ↦ (ℝ ∙ s y)ᗮ.starProjection (u y)` onto the hyperplane
-orthogonal to `s y` is `C^k` wherever `s` is nonzero.
+For a $`C^k` map $`s : M \to E` into a real inner product space $`E` and a $`C^k` map
+$`u : M \to E`, the complementary orthogonal projection
+$`y \mapsto \operatorname{starProjection}_{(\mathbb{R} \cdot s(y))^{\perp}}(u(y))` onto the
+hyperplane orthogonal to $`s(y)` is $`C^k` wherever $`s` is nonzero.
 
 ## Main results
 
-* `TauCeti.contMDiffWithinAt_starProjection_orthogonal_span_singleton`,
-  `TauCeti.contMDiffAt_starProjection_orthogonal_span_singleton`,
-  `TauCeti.contMDiffOn_starProjection_orthogonal_span_singleton`,
-  `TauCeti.contMDiff_starProjection_orthogonal_span_singleton`: `C^k` regularity of
-  `y ↦ (ℝ ∙ s y)ᗮ.starProjection (u y)` away from zeros of `s`.
+* {forward}`TauCeti.contMDiffWithinAt_starProjection_orthogonal_span_singleton`,
+  {forward}`TauCeti.contMDiffAt_starProjection_orthogonal_span_singleton`,
+  {forward}`TauCeti.contMDiffOn_starProjection_orthogonal_span_singleton`,
+  {forward}`TauCeti.contMDiff_starProjection_orthogonal_span_singleton`: $`C^k` regularity of
+  $`y \mapsto \operatorname{starProjection}_{(\mathbb{R} \cdot s(y))^{\perp}}(u(y))` away from zeros
+  of $`s`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10.
 -/
 
 public noncomputable section
@@ -45,8 +50,10 @@ variable {X H M E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {k : ℕ∞ω} {s u : M → E}
 
-/-- If `s` and `u` are `C^k` maps into an inner product space `E` within `t` at `x` with
-`s x ≠ 0`, then `y ↦ (ℝ ∙ s y)ᗮ.starProjection (u y)` is `C^k` within `t` at `x`. -/
+/-- If {lean}`s` and {lean}`u` are $`C^k` maps into an inner product space {lean}`E` within
+{lean}`t` at {lean}`x` with {lean}`s x ≠ 0`, then
+$`y \mapsto \operatorname{starProjection}_{(\mathbb{R} \cdot s(y))^{\perp}}(u(y))` is $`C^k` within
+{lean}`t` at {lean}`x`. -/
 theorem contMDiffWithinAt_starProjection_orthogonal_span_singleton {t : Set M} {x : M}
     (hs : ContMDiffWithinAt I 𝓘(ℝ, E) k s t x) (hu : ContMDiffWithinAt I 𝓘(ℝ, E) k u t x)
     (hsx : s x ≠ 0) :
@@ -65,8 +72,10 @@ theorem contMDiffWithinAt_starProjection_orthogonal_span_singleton {t : Set M} {
       RCLike.ofReal_real_eq_id, id_eq, div_eq_mul_inv, real_inner_self_eq_norm_sq]
   exact hsub.congr_of_eventuallyEq (Filter.Eventually.of_forall hformula) (hformula x)
 
-/-- If `s` and `u` are `C^k` maps into an inner product space `E` at `x` with `s x ≠ 0`, then
-`y ↦ (ℝ ∙ s y)ᗮ.starProjection (u y)` is `C^k` at `x`. -/
+/-- If {lean}`s` and {lean}`u` are $`C^k` maps into an inner product space {lean}`E` at {lean}`x`
+with {lean}`s x ≠ 0`, then
+$`y \mapsto \operatorname{starProjection}_{(\mathbb{R} \cdot s(y))^{\perp}}(u(y))` is $`C^k` at
+{lean}`x`. -/
 theorem contMDiffAt_starProjection_orthogonal_span_singleton {x : M}
     (hs : ContMDiffAt I 𝓘(ℝ, E) k s x) (hu : ContMDiffAt I 𝓘(ℝ, E) k u x) (hsx : s x ≠ 0) :
     ContMDiffAt I 𝓘(ℝ, E) k (fun y ↦ (ℝ ∙ s y)ᗮ.starProjection (u y)) x :=
@@ -74,8 +83,10 @@ theorem contMDiffAt_starProjection_orthogonal_span_singleton {x : M}
     contMDiffWithinAt_starProjection_orthogonal_span_singleton
       (contMDiffWithinAt_univ.mpr hs) (contMDiffWithinAt_univ.mpr hu) hsx
 
-/-- If `s` and `u` are `C^k` maps into an inner product space `E` on `t` with `s` nonzero on `t`,
-then `y ↦ (ℝ ∙ s y)ᗮ.starProjection (u y)` is `C^k` on `t`. -/
+/-- If {lean}`s` and {lean}`u` are $`C^k` maps into an inner product space {lean}`E` on {lean}`t`
+with {lean}`s` nonzero on {lean}`t`, then
+$`y \mapsto \operatorname{starProjection}_{(\mathbb{R} \cdot s(y))^{\perp}}(u(y))` is $`C^k` on
+{lean}`t`. -/
 theorem contMDiffOn_starProjection_orthogonal_span_singleton {t : Set M}
     (hs : ContMDiffOn I 𝓘(ℝ, E) k s t) (hu : ContMDiffOn I 𝓘(ℝ, E) k u t)
     (hsne : ∀ x ∈ t, s x ≠ 0) :
@@ -83,8 +94,9 @@ theorem contMDiffOn_starProjection_orthogonal_span_singleton {t : Set M}
   fun x hx ↦ contMDiffWithinAt_starProjection_orthogonal_span_singleton (hs x hx) (hu x hx)
     (hsne x hx)
 
-/-- If `s` and `u` are `C^k` maps into an inner product space `E` with `s` nowhere zero, then
-`y ↦ (ℝ ∙ s y)ᗮ.starProjection (u y)` is `C^k`. -/
+/-- If {lean}`s` and {lean}`u` are $`C^k` maps into an inner product space {lean}`E` with {lean}`s`
+nowhere zero, then
+$`y \mapsto \operatorname{starProjection}_{(\mathbb{R} \cdot s(y))^{\perp}}(u(y))` is $`C^k`. -/
 theorem contMDiff_starProjection_orthogonal_span_singleton
     (hs : ContMDiff I 𝓘(ℝ, E) k s) (hu : ContMDiff I 𝓘(ℝ, E) k u) (hsne : ∀ x, s x ≠ 0) :
     ContMDiff I 𝓘(ℝ, E) k (fun y ↦ (ℝ ∙ s y)ᗮ.starProjection (u y)) :=

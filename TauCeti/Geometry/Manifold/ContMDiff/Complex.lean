@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real and imaginary parts of smooth complex functions on manifolds
 
-The real and imaginary parts of a `C^n` (respectively differentiable) complex-valued function on a
-manifold are `C^n` (respectively differentiable), since they are obtained by composing with the
-continuous real-linear maps `Complex.reCLM` and `Complex.imCLM`.
+The real and imaginary parts of a $`C^n` (respectively differentiable) complex-valued function on a
+manifold are $`C^n` (respectively differentiable), since they are obtained by composing with the
+continuous real-linear maps {name}`Complex.reCLM` and {name}`Complex.imCLM`.
 
 ## Main results
 
-* `ContMDiffAt.re`, `ContMDiffAt.im`, `ContMDiff.re`, `ContMDiff.im`: the real and imaginary
-  parts of a `C^n` function `M → ℂ` are `C^n`.
-* `MDifferentiableAt.re`, `MDifferentiableAt.im`, `MDifferentiable.re`, `MDifferentiable.im`: the
-  real and imaginary parts of a differentiable function `M → ℂ` are differentiable.
+* {forward}`ContMDiffAt.re`, {forward}`ContMDiffAt.im`, {forward}`ContMDiff.re`,
+  {forward}`ContMDiff.im`: the real and imaginary parts of a $`C^n` function $`M \to \mathbb{C}` are
+  $`C^n`.
+* {forward}`MDifferentiableAt.re`, {forward}`MDifferentiableAt.im`, {forward}`MDifferentiable.re`,
+  {forward}`MDifferentiable.im`: the real and imaginary parts of a differentiable function
+  $`M \to \mathbb{C}` are differentiable.
 -/
 
 public section
@@ -31,22 +36,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The real part of a complex function is `C^n` at a point where the function is. -/
+/-- The real part of a complex function is $`C^n` at a point where the function is. -/
 theorem ContMDiffAt.re {n : ℕ∞ω} {u : M → ℂ} {x : M} (hu : ContMDiffAt I 𝓘(ℝ, ℂ) n u x) :
     ContMDiffAt I 𝓘(ℝ) n (fun y ↦ (u y).re) x :=
   Complex.reCLM.contDiff.comp_contMDiffAt hu
 
-/-- The imaginary part of a complex function is `C^n` at a point where the function is. -/
+/-- The imaginary part of a complex function is $`C^n` at a point where the function is. -/
 theorem ContMDiffAt.im {n : ℕ∞ω} {u : M → ℂ} {x : M} (hu : ContMDiffAt I 𝓘(ℝ, ℂ) n u x) :
     ContMDiffAt I 𝓘(ℝ) n (fun y ↦ (u y).im) x :=
   Complex.imCLM.contDiff.comp_contMDiffAt hu
 
-/-- The real part of a `C^n` complex function is `C^n`. -/
+/-- The real part of a $`C^n` complex function is $`C^n`. -/
 theorem ContMDiff.re {n : ℕ∞ω} {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) n u) :
     ContMDiff I 𝓘(ℝ) n (fun y ↦ (u y).re) :=
   fun x ↦ (hu x).re
 
-/-- The imaginary part of a `C^n` complex function is `C^n`. -/
+/-- The imaginary part of a $`C^n` complex function is $`C^n`. -/
 theorem ContMDiff.im {n : ℕ∞ω} {u : M → ℂ} (hu : ContMDiff I 𝓘(ℝ, ℂ) n u) :
     ContMDiff I 𝓘(ℝ) n (fun y ↦ (u y).im) :=
   fun x ↦ (hu x).im

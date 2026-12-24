@@ -11,32 +11,38 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedAnnulu
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDouble.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 import TauCeti.Topology.Constructions.DoubleAlong.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic double of a round annulus
 
-For every `0 < r₁ < r₂`, the native analytic Schottky double of the closed annulus is
-biholomorphic to the native complex quotient by the lattice `2π ℤ + 2i log(r₂/r₁) ℤ`.
-The coordinate on the first sheet is `arg z - i log(|z|/r₁)` and on the second sheet its
-conjugate. Across the inner seam these coincide; across the outer seam their difference is one
-vertical period. Jumps of the principal argument are horizontal periods.
+For every $`0 < r_1 < r_2`, the native analytic Schottky double of the closed annulus is
+biholomorphic to the native complex quotient by the lattice
+$`2\pi \mathbb{Z} + 2i \log(r_2/r_1) \mathbb{Z}`. The coordinate on the first sheet is
+$`\arg z - i \log(|z|/r_1)` and on the second sheet its conjugate. Across the inner seam these
+coincide; across the outer seam their difference is one vertical period. Jumps of the principal
+argument are horizontal periods.
 
-The construction uses the logarithmic charts of `ClosedAnnulus` and the doubled charts of
-`SchottkyDouble`. In the inner doubled chart the quotient map has affine lift `arg ζ - w`, and
-in the outer one the lift is `arg ζ + w - i log(r₂/r₁)`. These formulas prove analyticity at
-both seams. The map is injective by the fundamental vertical strip and surjective because its
-range is nonempty, open and compact in a connected quotient torus. No analytic classification or
-additional gluing hypothesis is assumed.
+The construction uses the logarithmic charts of {forward}`TauCeti.ClosedAnnulus` and the doubled
+charts of {forward_lean (ns := TauCeti.ClosedAnnulus)}`SchottkyDouble`. In the inner doubled chart
+the quotient map has affine lift $`\arg \zeta - w`, and in the outer one the lift is
+$`\arg \zeta + w - i \log(r_2/r_1)`. These formulas prove analyticity at both seams. The map is
+injective by the fundamental vertical strip and surjective because its range is nonempty, open and
+compact in a connected quotient torus. No analytic classification or additional gluing hypothesis is
+assumed.
 
 ## Main declarations
 
-* `TauCeti.ClosedAnnulus.doubleTorusDiffeomorph`: the biholomorphism with explicit polar
+* {forward}`TauCeti.ClosedAnnulus.doubleTorusDiffeomorph`: the biholomorphism with explicit polar
   coordinate formulas on both sheets.
-* `TauCeti.ClosedAnnulus.doubleTorusDiffeomorph_swap`: sheet exchange is quotient conjugation.
-* `TauCeti.ClosedAnnulus.fixed_locus_doubleTorusConjugation`: the fixed locus consists of
+* {forward}`TauCeti.ClosedAnnulus.doubleTorusDiffeomorph_swap`: sheet exchange is quotient
+  conjugation.
+* {forward}`TauCeti.ClosedAnnulus.fixed_locus_doubleTorusConjugation`: the fixed locus consists of
   exactly the two disjoint embedded boundary circles.
-* `TauCeti.ClosedAnnulus.eulerChar_schottkyDouble`: Euler characteristic zero from the existing
-  topological comparison with `Circle × Circle`.
+* {forward}`TauCeti.ClosedAnnulus.eulerChar_schottkyDouble`: Euler characteristic zero from the
+  existing topological comparison with {lean}`Circle × Circle`.
 -/
 
 public noncomputable section
@@ -61,8 +67,8 @@ private def doublePeriodBasis (r₁ r₂ : ℝ) [h₁ : Fact (0 < r₁)] [h₁�
     else Units.mk0 (2 * Real.log (r₂ / r₁))
       (mul_ne_zero (by norm_num) (Real.log_pos ((one_lt_div h₁.out).mpr h₁₂.out)).ne')
 
-/-- The rectangular period lattice of the double of the annulus: horizontal period `2π` and
-vertical period `2i log(r₂/r₁)`. -/
+/-- The rectangular period lattice of the double of the annulus: horizontal period $`2\pi` and
+vertical period $`2i \log(r_2/r_1)`. -/
 def doublePeriodLattice (r₁ r₂ : ℝ) [Fact (0 < r₁)] [Fact (r₁ < r₂)] : Submodule ℤ ℂ :=
   Submodule.span ℤ (range (doublePeriodBasis r₁ r₂))
 
@@ -115,7 +121,7 @@ def doubleTorusConjugation (r₁ r₂ : ℝ) [Fact (0 < r₁)] [Fact (r₁ < r�
   exact ⟨(doublePeriodLattice r₁ r₂).orbitRelQuotientMap _ f h,
     Submodule.continuous_orbitRelQuotientMap _ _ h continuous_conj⟩
 
-/-- Quotient conjugation sends the class of `z` to the class of its complex conjugate. -/
+/-- Quotient conjugation sends the class of {lean}`z` to the class of its complex conjugate. -/
 @[simp]
 theorem doubleTorusConjugation_mk (z : ℂ) :
     doubleTorusConjugation r₁ r₂ (Quotient.mk _ z) =
@@ -387,7 +393,7 @@ private theorem doubleFirstSheet_outerChart_symm (ζ : ℂ) (hζ : ‖ζ‖ = 1)
   push_cast
   field_simp [hr₁.out.ne']
 
-/-- The doubled inner logarithmic chart gives the affine holomorphic lift `arg ζ - w` of the
+/-- The doubled inner logarithmic chart gives the affine holomorphic lift $`\arg \zeta - w` of the
 map to the period torus, on both sheets and across the inner boundary. -/
 theorem doubleTorusMap_comp_innerChart_symm (ζ : ℂ) (hζ : ‖ζ‖ = 1)
     (he : innerChart (r₁ := r₁) (r₂ := r₂) ζ hζ ∈
@@ -408,7 +414,8 @@ theorem doubleTorusMap_comp_innerChart_symm (ζ : ℂ) (hζ : ‖ζ‖ = 1)
     simp only [map_sub, conj_ofReal, conj_conj]
 
 /-- The doubled outer logarithmic chart gives the affine holomorphic lift
-`arg ζ + w - i log(r₂/r₁)`. The lower-sheet formula differs by the vertical lattice period. -/
+$`\arg \zeta + w - i \log(r_2/r_1)`. The lower-sheet formula differs by the vertical lattice period.
+-/
 theorem doubleTorusMap_comp_outerChart_symm (ζ : ℂ) (hζ : ‖ζ‖ = 1)
     (he : outerChart (r₁ := r₁) (r₂ := r₂) ζ hζ ∈
       IsManifold.maximalAtlas closedUpperHalfPlaneModel 1 (closedAnnulus r₁ r₂))
@@ -498,9 +505,10 @@ theorem doubleTorusMap_surjective : Function.Surjective (doubleTorusMap r₁ r�
     ⟨doubleTorusMap r₁ r₂ (DoubleAlong.inl _ z), mem_range_self _⟩
   exact range_eq_univ.mp (IsClopen.eq_univ ⟨hclosed, hopen⟩ hn)
 
-/-- The analytic Schottky double of `r₁ ≤ |z| ≤ r₂`, for every `0 < r₁ < r₂`, is
-biholomorphic to the native quotient by `2π ℤ + 2i log(r₂/r₁) ℤ`. The map on the first sheet is
-`arg z - i log(|z|/r₁)` modulo this lattice and on the second sheet its conjugate. -/
+/-- The analytic Schottky double of $`r_1 \le |z| \le r_2`, for every $`0 < r_1 < r_2`, is
+biholomorphic to the native quotient by $`2\pi \mathbb{Z} + 2i \log(r_2/r_1) \mathbb{Z}`. The map on
+the first sheet is $`\arg z - i \log(|z|/r_1)` modulo this lattice and on the second sheet its
+conjugate. -/
 def doubleTorusDiffeomorph (r₁ r₂ : ℝ) [Fact (0 < r₁)] [Fact (r₁ < r₂)] :
     SchottkyDouble (closedAnnulus r₁ r₂) ≃ₘ^ω⟮𝓘(ℂ), 𝓘(ℂ)⟯
       AddAction.orbitRel.Quotient (doublePeriodLattice r₁ r₂) ℂ :=
@@ -562,8 +570,8 @@ theorem isEmbedding_doubleTorusCircle (ρ : Icc r₁ r₂) :
     ((DoubleAlong.isEmbedding_inl _).comp
       ((closedAnnulusHomeomorph hr₁.out).symm.isEmbedding.comp (isEmbedding_prodMkLeft ρ)))
 
-/-- The quotient coordinate of a circle at radius `ρ` is its argument with constant imaginary
-part `-log(ρ/r₁)`. -/
+/-- The quotient coordinate of a circle at radius {lean}`ρ` is its argument with constant imaginary
+part $`-\log(\rho/r_1)`. -/
 theorem doubleTorusCircle_apply (ρ : Icc r₁ r₂) (ζ : Circle) :
     doubleTorusCircle (r₁ := r₁) (r₂ := r₂) ρ ζ =
       Quotient.mk (AddAction.orbitRel (doublePeriodLattice r₁ r₂) ℂ)
@@ -643,7 +651,7 @@ instance instFiniteCWTypeSchottkyDouble :
   exact DoubleAlong.finiteCWType_annulusDouble hr₁.out hr₁₂.out
 
 /-- The native analytic double has Euler characteristic zero, by the existing topological
-annulus-double comparison with `Circle × Circle`. -/
+annulus-double comparison with {lean}`Circle × Circle`. -/
 theorem eulerChar_schottkyDouble :
     eulerChar (SchottkyDouble (closedAnnulus r₁ r₂)) = 0 := by
   let := DoubleAlong.finiteCWType_annulusDouble hr₁.out hr₁₂.out

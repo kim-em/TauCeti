@@ -9,26 +9,31 @@ public import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 public import TauCeti.MeasureTheory.Integral.Kernel.Composition
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Weighted
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of smooth integral kernels
 
-Let `M` be a compact manifold with a finite measure `μ`. This file shows that the composition
-`(a ⋆ b)(x, y) = ∫ a(x, z) b(z, y) dμ(z)` (`TauCeti.kernelComp`) of two smooth kernels on
-`M × M` is smooth (`TauCeti.contMDiff_kernelComp`), and more generally that `a ⋆ s ⋆ b` is smooth
-for smooth kernels `a`, `b` and a merely continuous kernel `s`, since all the derivatives fall on
-the outer factors (`TauCeti.contMDiff_kernelComp_kernelComp`).
+Let $`M` be a compact manifold with a finite measure $`\mu`. This file shows that the composition
+$`(a \star b)(x, y) = \int a(x, z)\, b(z, y)\, d\mu(z)` ({name}`TauCeti.kernelComp`) of two smooth
+kernels on $`M \times M` is smooth ({forward}`TauCeti.contMDiff_kernelComp`), and more generally
+that $`a \star s \star b` is smooth for smooth kernels $`a`, $`b` and a merely continuous kernel
+$`s`, since all the derivatives fall on the outer factors
+({forward}`TauCeti.contMDiff_kernelComp_kernelComp`).
 
-**Smooth Neumann series.** Let `a` be a `κ × κ` matrix of smooth kernels, `κ` finite, with entries
-bounded by `c`, where `c · #κ · μ(M) < 1`. The continuous solution `s` of the matrix integral
-equation `s = a + a ⋆ s` (`TauCeti.exists_eq_add_sum_kernelComp`) also solves `s = a + s ⋆ a`,
-hence `s = a + a ⋆ a + a ⋆ s ⋆ a`, and its entries are therefore smooth
-(`TauCeti.exists_contMDiff_eq_add_sum_kernelComp`). A single kernel `k` with `‖k‖ μ(M) < 1` is the
-case of `1 × 1` matrices.
+*Smooth Neumann series.* Let $`a` be a $`\kappa \times \kappa` matrix of smooth kernels, $`\kappa`
+finite, with entries bounded by $`c`, where $`c \cdot \#\kappa \cdot \mu(M) < 1`. The continuous
+solution $`s` of the matrix integral equation $`s = a + a \star s`
+({name}`TauCeti.exists_eq_add_sum_kernelComp`) also solves $`s = a + s \star a`, hence
+$`s = a + a \star a + a \star s \star a`, and its entries are therefore smooth
+({forward}`TauCeti.exists_contMDiff_eq_add_sum_kernelComp`). A single kernel $`k` with
+$`\|k\| \mu(M) < 1` is the case of $`1 \times 1` matrices.
 
 ## References
 
-* F. Riesz and B. Sz.-Nagy, *Functional Analysis*, Ungar, 1955, §§66–67 (Neumann series of
+* F. Riesz and B. Sz.-Nagy, _Functional Analysis_, Ungar, 1955, §§66–67 (Neumann series of
   integral equations with small kernels).
 -/
 
@@ -56,8 +61,8 @@ theorem contMDiff_kernelComp {a b : C(M × M, 𝕜)} (ha : ContMDiff (I.prod I) 
     (contDiff_mul.comp_contMDiff ((ha.comp (contMDiff_fst.fst.prodMk contMDiff_snd)).prodMk_space
       (hb.comp (contMDiff_snd.prodMk contMDiff_fst.snd))))
 
-/-- A continuous kernel `s` between two smooth kernels gives a smooth kernel `a ⋆ s ⋆ b`: all the
-derivatives fall on the outer factors. -/
+/-- A continuous kernel {lean}`s` between two smooth kernels gives a smooth kernel
+$`a \star s \star b`: all the derivatives fall on the outer factors. -/
 theorem contMDiff_kernelComp_kernelComp [SecondCountableTopology M] {a b : C(M × M, 𝕜)}
     (ha : ContMDiff (I.prod I) 𝓘(ℝ, 𝕜) ∞ a) (hb : ContMDiff (I.prod I) 𝓘(ℝ, 𝕜) ∞ b)
     (s : C(M × M, 𝕜)) :
@@ -82,10 +87,10 @@ theorem contMDiff_kernelComp_kernelComp [SecondCountableTopology M] {a b : C(M �
     ((ha.comp (contMDiff_fst.fst.prodMk contMDiff_snd.fst)).prodMk_space
       (hb.comp (contMDiff_snd.snd.prodMk contMDiff_fst.snd)))).contMDiffAt
 
-/-- **Smooth Neumann series of a small matrix of kernels.** Let `a` be a `κ × κ` matrix of smooth
-kernels, `κ` finite, with `‖a k l‖ ≤ c` and `c · #κ · μ(M) < 1`. The matrix integral equation
-`s = a + a ⋆ s`, with entries `s k l = a k l + ∑ⱼ a k j ⋆ s j l`, has a solution with smooth
-entries. -/
+/-- *Smooth Neumann series of a small matrix of kernels.* Let {lean}`a` be a $`\kappa \times \kappa`
+matrix of smooth kernels, {lean}`κ` finite, with $`\|a k l\| \le c` and
+$`c \cdot \#\kappa \cdot \mu(M) < 1`. The matrix integral equation $`s = a + a \star s`, with
+entries $`s_{kl} = a_{kl} + \sum_j a_{kj} \star s_{jl}`, has a solution with smooth entries. -/
 theorem exists_contMDiff_eq_add_sum_kernelComp [SecondCountableTopology M] {κ : Type*}
     [Fintype κ] {a : κ → κ → C(M × M, 𝕜)} (ha : ∀ k l, ContMDiff (I.prod I) 𝓘(ℝ, 𝕜) ∞ (a k l))
     {c : ℝ} (hac : ∀ k l, ‖a k l‖ ≤ c) (hc : c * Fintype.card κ * μ.real univ < 1) :

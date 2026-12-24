@@ -10,23 +10,26 @@ public import TauCeti.Geometry.Manifold.DeRham.DegreeZero
 public import TauCeti.RingTheory.GradedAlgebra.DirectSum
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Assoc
 
+set_option doc.verso true
+
 /-!
 # The graded de Rham algebra
 
 The direct sum of the real de Rham cohomology groups is an associative unital real algebra.
 Multiplication is induced by the wedge of closed smooth forms, and its unit is the class of the
-constant function one. Homogeneous elements commute with the Koszul sign `(-1) ^ (k * l)`.
+constant function one. Homogeneous elements commute with the Koszul sign $`(-1)^{k \cdot l}`.
 The grading is the natural-number degree of differential forms.
 
-The algebra uses Mathlib's `DirectSum.GRing` and `DirectSum.GAlgebra` constructions; its
-homogeneous laws descend the existing associativity and graded commutativity of `SmoothForm.wedge`.
+The algebra uses Mathlib's {name}`DirectSum.GRing` and {name}`DirectSum.GAlgebra` constructions; its
+homogeneous laws descend the existing associativity and graded commutativity of
+{name (full := TauCeti.SmoothForm.wedge)}`SmoothForm.wedge`.
 
-The construction applies to `C²` manifolds with corners without finite-dimensionality,
+The construction applies to $`C^2` manifolds with corners without finite-dimensionality,
 separation, or completeness assumptions on the model space.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17.
 -/
 
 public section
@@ -97,7 +100,7 @@ theorem wedge_const (a : deRhamCohomology I M k) (r : ℝ) :
   simp [coe_closedFormsZeroEquiv_symm_apply, mul_comm]
 
 /-- Wedge with the class of a constant function on the left is scalar multiplication,
-after identifying the degree `0 + k` with `k`. -/
+after identifying the degree $`0 + k` with {lean}`k`. -/
 theorem const_wedge (r : ℝ) (a : deRhamCohomology I M k) :
     GradedMonoid.mk _ (wedge I M 0 k (const I M r) a) = GradedMonoid.mk _ (r • a) := by
   simpa using (wedge_comm (const I M r) a)

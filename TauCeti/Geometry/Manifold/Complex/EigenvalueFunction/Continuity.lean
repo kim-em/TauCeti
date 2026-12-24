@@ -12,31 +12,37 @@ import TauCeti.Analysis.InnerProductSpace.RelativeEigenvalues.LinearEquiv
 import TauCeti.Geometry.Manifold.Complex.LeviForm
 import TauCeti.Geometry.Manifold.Complex.TwoFormHermitianForm.Continuity
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the eigenvalue function on a Hermitian manifold
 
-Let `X` be a complex manifold modelled on `𝓘(ℂ, E)` with a Hermitian metric `κ`. For a continuous
-real two-form `α` of type (1,1) and a function `φ` that is `C²` at `x₀`, the eigenvalue function
-`x ↦ λ_κ[α + i ∂∂bar φ](x)` (`TauCeti.relEigenvalueFunction`) is continuous at `x₀`
-(`TauCeti.SmoothTwoForm.Compatible.continuousAt_relEigenvalueFunction`). In particular
-`λ_κ[α]` is continuous for every continuous real (1,1)-form `α`.
+Let $`X` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)` with a Hermitian metric
+$`\kappa`. For a continuous real two-form $`\alpha` of type (1,1) and a function $`\varphi` that is
+$`C^2` at $`x_0`, the eigenvalue function
+$`x \mapsto \lambda_\kappa[\alpha + i \partial\bar\partial \varphi](x)`
+({name}`TauCeti.relEigenvalueFunction`) is continuous at $`x_0`
+({forward}`TauCeti.SmoothTwoForm.Compatible.continuousAt_relEigenvalueFunction`). In particular
+$`\lambda_\kappa[\alpha]` is continuous for every continuous real (1,1)-form $`\alpha`.
 
-The forms at `x` act on the tangent space at `x`, which is `E` read in the chart at `x`. To compare
-them with the forms at `x₀` we read them in the chart at `x₀`, through the tangent coordinate
-change `B x` from the chart at `x₀` to the chart at `x`, which is complex linear since the atlas is
-holomorphic. Relative eigenvalues do not change under the complex linear equivalence `B x`
-(`TauCeti.relEigenvalueVector_comp_linearEquiv`). In these coordinates:
+The forms at $`x` act on the tangent space at $`x`, which is $`E` read in the chart at $`x`. To
+compare them with the forms at $`x_0` we read them in the chart at $`x_0`, through the tangent
+coordinate change $`B(x)` from the chart at $`x_0` to the chart at $`x`, which is complex linear
+since the atlas is holomorphic. Relative eigenvalues do not change under the complex linear
+equivalence $`B(x)` ({name}`TauCeti.relEigenvalueVector_comp_linearEquiv`). In these coordinates:
 
-* the Hermitian forms `H_κ(x)` and `H_α(x)` converge
-  (`TauCeti.IsSmoothForm.tendsto_twoFormHermitianForm_tangentCoordChange`), by continuity of the
-  forms evaluated along converging tangent vectors;
-* the Levi form of `φ` converges (`TauCeti.tendsto_manifoldLeviForm_tangentCoordChange`): it is
-  the Levi form of the coordinate expression of `φ` in the chart at `x₀`, which is continuous
-  because it is built from the second derivative of a `C²` function.
+* the Hermitian forms $`H_{\kappa}(x)` and $`H_{\alpha}(x)` converge
+  ({name}`TauCeti.IsSmoothForm.tendsto_twoFormHermitianForm_tangentCoordChange`), by continuity of
+  the forms evaluated along converging tangent vectors;
+* the Levi form of $`\varphi` converges
+  ({name}`TauCeti.tendsto_manifoldLeviForm_tangentCoordChange`): it is the Levi form of the
+  coordinate expression of $`\varphi` in the chart at $`x_0`, which is continuous because it is
+  built from the second derivative of a $`C^2` function.
 
 The sorted eigenvalue vector depends continuously on the pair of forms at a positive definite
-reference form (`TauCeti.tendsto_relEigenvalueVector`), which concludes.
+reference form ({name}`TauCeti.tendsto_relEigenvalueVector`), which concludes.
 -/
 
 public section
@@ -53,9 +59,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace SmoothTwoForm
 
-/-- **Continuity of the eigenvalue function.** Let `κ` be a Hermitian metric on a complex manifold,
-`α` a continuous real two-form of type (1,1) and `φ` a function that is `C²` at `x₀`. Then the
-eigenvalue function `x ↦ λ_κ[α + i ∂∂bar φ](x)` is continuous at `x₀`. -/
+/-- *Continuity of the eigenvalue function.* Let {lean}`κ` be a Hermitian metric on a complex
+manifold, {lean}`α` a continuous real two-form of type (1,1) and {lean}`φ` a function that is $`C^2`
+at {lean}`x₀`. Then the eigenvalue function
+$`x \mapsto \lambda_\kappa[\alpha + i \partial\bar\partial \varphi](x)` is continuous at {lean}`x₀`.
+-/
 theorem Compatible.continuousAt_relEigenvalueFunction {κ : SmoothTwoForm 𝓘(ℝ, E) X}
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     {α : RoughForm 𝓘(ℝ, E) X ℝ 2} (hαc : IsSmoothForm 𝓘(ℝ, E) 0 α)
@@ -113,7 +121,7 @@ theorem Compatible.continuousAt_relEigenvalueFunction {κ : SmoothTwoForm 𝓘(�
   rw [ContinuousAt, ← h₀]
   exact hlim.congr' heq
 
-/-- **Continuity of `λ_κ[α]`** for a continuous real (1,1)-form `α`. -/
+/-- *Continuity of $`\lambda_\kappa[\alpha]`* for a continuous real (1,1)-form {lean}`α`. -/
 theorem Compatible.continuous_relEigenvalueFunction_zero {κ : SmoothTwoForm 𝓘(ℝ, E) X}
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X))
     {α : RoughForm 𝓘(ℝ, E) X ℝ 2} (hαc : IsSmoothForm 𝓘(ℝ, E) 0 α)
@@ -122,8 +130,9 @@ theorem Compatible.continuous_relEigenvalueFunction_zero {κ : SmoothTwoForm �
   continuous_iff_continuousAt.2 fun _ ↦
     hκ.continuousAt_relEigenvalueFunction hαc hα contMDiffAt_const
 
-/-- **Continuity of the complex Laplacian** `Δ_κ φ = Σ_j λ_j[i ∂∂bar φ]` at a point where `φ` is
-`C²`. -/
+/-- *Continuity of the complex Laplacian*
+$`\Delta_\kappa \varphi = \sum_j \lambda_j[i \partial\bar\partial \varphi]` at a point where
+{lean}`φ` is $`C^2`. -/
 theorem Compatible.continuousAt_complexLaplacian {κ : SmoothTwoForm 𝓘(ℝ, E) X}
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X)) {φ : X → ℝ}
     {x₀ : X} (hφ : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 φ x₀) :

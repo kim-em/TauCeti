@@ -8,51 +8,56 @@ module
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.Basic
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 import TauCeti.Geometry.Manifold.Diffeomorph.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The almost complex structure of a Riemann surface with boundary
 
-A Riemann surface with boundary is a charted space `M` modelled on the closed upper half-plane
-whose transition maps lie in `TauCeti.borderedHolomorphicGroupoid`. Its tangent spaces are `ℂ`,
-and multiplication by `i` on them is a smooth almost complex structure
-`TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic M`, smooth up to the boundary.
+A Riemann surface with boundary is a charted space $`M` modelled on the closed upper half-plane
+whose transition maps lie in {name}`TauCeti.borderedHolomorphicGroupoid`. Its tangent spaces are
+$`\mathbb{C}`, and multiplication by $`i` on them is a smooth almost complex structure
+{forward}`TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic` of $`M`, smooth up to the
+boundary.
 
-The point, proved in `TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.Basic`, is that the
-real derivative of a member of the bordered holomorphic groupoid is complex linear also at real
+The point, proved in {module}`TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.Basic`, is that
+the real derivative of a member of the bordered holomorphic groupoid is complex linear also at real
 boundary points
-(`TauCeti.ClosedUpperHalfPlane.fderivWithin_apply_smul_of_mem_borderedHolomorphicGroupoid`). At
-points of positive imaginary part the member is complex differentiable. Since the member is smooth
-up to the boundary, its derivative within the closed upper half-plane is continuous there, and a
-boundary point is a limit of points of positive imaginary part; commuting with multiplication by a
-complex scalar is a closed condition. Consequently the tangent coordinate changes of `M` are
-complex linear (`TauCeti.ClosedUpperHalfPlane.tangentCoordChange_smul`), so the structure is an
-instance of `TauCeti.SmoothAlmostComplexStructure.ofTangentCoordChangeISMul`, and in the tangent
-coordinates of every chart it is multiplication by `i` again
-(`TauCeti.SmoothAlmostComplexStructure.inTangentCoordinates_ofBorderedHolomorphic`).
+({name}`TauCeti.ClosedUpperHalfPlane.fderivWithin_apply_smul_of_mem_borderedHolomorphicGroupoid`).
+At points of positive imaginary part the member is complex differentiable. Since the member is
+smooth up to the boundary, its derivative within the closed upper half-plane is continuous there,
+and a boundary point is a limit of points of positive imaginary part; commuting with multiplication
+by a complex scalar is a closed condition. Consequently the tangent coordinate changes of $`M` are
+complex linear ({name}`TauCeti.ClosedUpperHalfPlane.tangentCoordChange_smul`), so the structure is
+an instance of {name}`TauCeti.SmoothAlmostComplexStructure.ofTangentCoordChangeISMul`, and in the
+tangent coordinates of every chart it is multiplication by $`i` again
+({forward}`TauCeti.SmoothAlmostComplexStructure.inTangentCoordinates_ofBorderedHolomorphic`).
 
-On the closed upper half-plane itself, the inclusion into `ℂ` is pseudoholomorphic from this
-structure to the almost complex structure of `ℂ` as a complex manifold
-(`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_coe_ofBorderedHolomorphic`), so the
-induced structure is the standard one.
+On the closed upper half-plane itself, the inclusion into $`\mathbb{C}` is pseudoholomorphic from
+this structure to the almost complex structure of $`\mathbb{C}` as a complex manifold
+({forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_coe_ofBorderedHolomorphic`), so
+the induced structure is the standard one.
 
 ## Main declarations
 
-* `TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic`: the induced almost complex
+* {forward}`TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic`: the induced almost complex
   structure of a Riemann surface with boundary.
-* `TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic_apply`: it is multiplication by `i`
-  on every tangent space.
-* `TauCeti.SmoothAlmostComplexStructure.mfderiv_extend_symm_I_mul_of_mem_maximalAtlas`: off the
-  real axis, the inverse of a bordered holomorphic chart intertwines multiplication by `i` with it.
-* `Structomorph.contMDiff_borderedHolomorphic`: a biholomorphism of Riemann surfaces with
+* {forward}`TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic_apply`: it is multiplication
+  by $`i` on every tangent space.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mfderiv_extend_symm_I_mul_of_mem_maximalAtlas`: off
+  the real axis, the inverse of a bordered holomorphic chart intertwines multiplication by $`i` with
+  it.
+* {forward}`Structomorph.contMDiff_borderedHolomorphic`: a biholomorphism of Riemann surfaces with
   boundary is smooth up to the boundary.
-* `Structomorph.mfderiv_ofBorderedHolomorphic_apply`: the differential of a biholomorphism of
-  Riemann surfaces with boundary, a structomorphism for `TauCeti.borderedHolomorphicGroupoid`, is
-  complex linear.
+* {forward}`Structomorph.mfderiv_ofBorderedHolomorphic_apply`: the differential of a biholomorphism
+  of Riemann surfaces with boundary, a structomorphism for
+  {name}`TauCeti.borderedHolomorphicGroupoid`, is complex linear.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 2.4.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 2.4.
 -/
 
 public section
@@ -70,29 +75,29 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
   [HasGroupoid M borderedHolomorphicGroupoid]
 
 variable (M) in
-/-- The almost complex structure induced on a Riemann surface with boundary: multiplication by `i`
-on every tangent space, which is `ℂ`. It is smooth up to the boundary because the tangent
+/-- The almost complex structure induced on a Riemann surface with boundary: multiplication by $`i`
+on every tangent space, which is $`\mathbb{C}`. It is smooth up to the boundary because the tangent
 coordinate changes are complex linear. -/
 def ofBorderedHolomorphic : SmoothAlmostComplexStructure closedUpperHalfPlaneModel M :=
   ofTangentCoordChangeISMul closedUpperHalfPlaneModel M fun h v ↦
     ClosedUpperHalfPlane.tangentCoordChange_smul h I v
 
 /-- The induced almost complex structure of a Riemann surface with boundary is multiplication by
-`i` on every tangent space. -/
+$`i` on every tangent space. -/
 @[simp]
 theorem ofBorderedHolomorphic_apply (x : M) (v : ℂ) : ofBorderedHolomorphic M x v = I • v :=
   ofTangentCoordChangeISMul_apply _ x v
 
 /-- The induced almost complex structure of a Riemann surface with boundary is multiplication by
-`i` on every tangent space, as an endomorphism. -/
+$`i` on every tangent space, as an endomorphism. -/
 theorem toEndomorphism_ofBorderedHolomorphic (x : M) :
     (ofBorderedHolomorphic M).toEndomorphism x =
       (I • ContinuousLinearMap.id ℝ ℂ :
         TangentSpace closedUpperHalfPlaneModel x →L[ℝ] TangentSpace closedUpperHalfPlaneModel x) :=
   toEndomorphism_ofTangentCoordChangeISMul _ x
 
-/-- In the tangent coordinates of the chart at any point `x₀`, the induced almost complex
-structure of a Riemann surface with boundary is multiplication by `i` on the whole chart domain,
+/-- In the tangent coordinates of the chart at any point {lean}`x₀`, the induced almost complex
+structure of a Riemann surface with boundary is multiplication by $`i` on the whole chart domain,
 boundary points included. -/
 theorem inTangentCoordinates_ofBorderedHolomorphic {x₀ x : M}
     (hx : x ∈ (chartAt ClosedUpperHalfPlane x₀).source) :
@@ -102,11 +107,11 @@ theorem inTangentCoordinates_ofBorderedHolomorphic {x₀ x : M}
   inTangentCoordinates_ofTangentCoordChangeISMul _ hx
 
 open ClosedUpperHalfPlane in
-/-- **Inverse bordered holomorphic charts are holomorphic off the real axis.** For a bordered
-holomorphic chart `φ` of a Riemann surface with boundary and a point `z` of positive imaginary part
-in its extended target, the derivative of the inverse chart at `z` intertwines multiplication by
-`i` with the induced almost complex structure: in the chart at `φ⁻¹ z` it is the derivative of a
-holomorphic chart change. -/
+/-- *Inverse bordered holomorphic charts are holomorphic off the real axis.* For a bordered
+holomorphic chart {lean}`φ` of a Riemann surface with boundary and a point {lean}`z` of positive
+imaginary part in its extended target, the derivative of the inverse chart at {lean}`z` intertwines
+multiplication by $`i` with the induced almost complex structure: in the chart at $`\varphi^{-1} z`
+it is the derivative of a holomorphic chart change. -/
 theorem mfderiv_extend_symm_I_mul_of_mem_maximalAtlas
     {φ : OpenPartialHomeomorph M ClosedUpperHalfPlane}
     (hφ : φ ∈ borderedHolomorphicGroupoid.maximalAtlas M) {z : ℂ}
@@ -149,18 +154,19 @@ theorem mfderiv_extend_symm_I_mul_of_mem_maximalAtlas
 
 omit [HasGroupoid M borderedHolomorphicGroupoid] in
 /-- A biholomorphism of Riemann surfaces with boundary, a structomorphism for
-`TauCeti.borderedHolomorphicGroupoid`, is `C^n` up to the boundary for every `n ≤ ∞`. -/
+{name}`TauCeti.borderedHolomorphicGroupoid`, is $`C^n` up to the boundary for every $`n \le \infty`.
+-/
 theorem _root_.Structomorph.contMDiff_borderedHolomorphic {M' : Type*} [TopologicalSpace M']
     [ChartedSpace ClosedUpperHalfPlane M'] (e : Structomorph borderedHolomorphicGroupoid M M')
     {n : WithTop ℕ∞} (hn : n ≤ ∞) :
     ContMDiff closedUpperHalfPlaneModel closedUpperHalfPlaneModel n e.toHomeomorph :=
   (e.contMDiff borderedHolomorphicGroupoid_le_contDiffGroupoid).of_le hn
 
-/-- **Biholomorphisms are complex linear.** The differential of a bordered holomorphic
-structomorphism `e : M → M'` intertwines the induced almost complex structures, at boundary points
-as well as interior points: read in the preferred charts, `e` is a member of
-`TauCeti.borderedHolomorphicGroupoid`, whose derivatives within the closed upper half-plane are
-complex linear. -/
+/-- *Biholomorphisms are complex linear.* The differential of a bordered holomorphic structomorphism
+$`e : M \to M'` intertwines the induced almost complex structures, at boundary points as well as
+interior points: read in the preferred charts, {lean}`e` is a member of
+{name}`TauCeti.borderedHolomorphicGroupoid`, whose derivatives within the closed upper half-plane
+are complex linear. -/
 theorem _root_.Structomorph.mfderiv_ofBorderedHolomorphic_apply {M' : Type*} [TopologicalSpace M']
     [ChartedSpace ClosedUpperHalfPlane M'] [HasGroupoid M' borderedHolomorphicGroupoid]
     (e : Structomorph borderedHolomorphicGroupoid M M') (x : M) (v : ℂ) :
@@ -186,9 +192,9 @@ theorem _root_.Structomorph.mfderiv_ofBorderedHolomorphic_apply {M' : Type*} [To
 
 /-! ### Check: the closed upper half-plane -/
 
-/-- On the closed upper half-plane, the inclusion into `ℂ` is pseudoholomorphic from the induced
-almost complex structure to the almost complex structure of `ℂ` as a complex manifold, at boundary
-points as well as interior points. -/
+/-- On the closed upper half-plane, the inclusion into $`\mathbb{C}` is pseudoholomorphic from the
+induced almost complex structure to the almost complex structure of $`\mathbb{C}` as a complex
+manifold, at boundary points as well as interior points. -/
 theorem isPseudoholomorphic_coe_ofBorderedHolomorphic :
     IsPseudoholomorphic (ofBorderedHolomorphic ClosedUpperHalfPlane) (ofComplexManifold ℂ ℂ)
       ((↑) : ClosedUpperHalfPlane → ℂ) := by

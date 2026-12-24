@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDouble.DefiningFunction
 public import TauCeti.Geometry.Manifold.Morse.CWModel.RegularSublevel
 
+set_option doc.verso true
+
 /-!
 # Finite CW type of compact bordered Riemann surfaces
 
 The odd seam defining function on the Schottky double identifies one sheet with a closed
 sublevel at a regular value. A compact bordered Riemann surface therefore has finite CW type,
-by `TauCeti.FiniteCWType.of_regularSublevel` on its compact boundaryless double.
+by {name}`TauCeti.FiniteCWType.of_regularSublevel` on its compact boundaryless double.
 -/
 
 public section

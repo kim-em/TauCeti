@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.ChartedSpace
 
+set_option doc.verso true
+
 /-!
 # Preferred charts lifted along open embeddings
 

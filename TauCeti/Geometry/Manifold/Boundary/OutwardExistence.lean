@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Boundary.Orientation
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
+set_option doc.verso true
+
 /-!
 # Existence of outward-pointing fields
 

@@ -16,29 +16,33 @@ import TauCeti.AlgebraicTopology.FundamentalGroup.PuncturedStarConvex
 import TauCeti.Geometry.Manifold.ConnectedSum.Topology
 import TauCeti.GroupTheory.Coprod.Basic
 import TauCeti.Topology.OpenPartialHomeomorph.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group of a connected sum
 
-In dimension at least three, the fundamental group of a connected sum is the free product of
-those of its summands. The two punctured summands form an open cover whose intersection is a
-punctured coordinate space, hence simply connected. The equivalence combines
-`TauCeti.vanKampenEquiv` for this cover with
-`TauCeti.fundamentalGroup_map_subtypeVal_compl_singleton_bijective_of_mem_nhds` for the summands.
-The open embeddings supply the simply connected neighbourhoods for the latter theorem.
+In dimension at least three, the fundamental group of a connected sum is the free product of those
+of its summands. The two punctured summands form an open cover whose intersection is a punctured
+coordinate space, hence simply connected. The equivalence combines {name}`TauCeti.vanKampenEquiv`
+for this cover with
+{name}`TauCeti.fundamentalGroup_map_subtypeVal_compl_singleton_bijective_of_mem_nhds` for the
+summands. The open embeddings supply the simply connected neighbourhoods for the latter theorem.
 
-`TauCeti.ConnectedSum.fundamentalGroupMulEquiv` uses points of the two punctured summands which
-are identified in the connected sum as basepoints. For example, a nonzero coordinate `v` gives
-these points as `e₁ v` and `e₂ (EuclideanGeometry.inversion 0 1 v)`, with their identification
-provided by `TauCeti.ConnectedSum.inl_eq_inr`. Its two characteristic equations identify the
+{forward}`TauCeti.ConnectedSum.fundamentalGroupMulEquiv` uses points of the two punctured summands
+which are identified in the connected sum as basepoints. For example, a nonzero coordinate $`v`
+gives these points as $`e_1 v` and $`e_2(\operatorname{inversion}(0, 1, v))`, where
+$`\operatorname{inversion}` is {name}`EuclideanGeometry.inversion`, with their identification
+provided by {name}`TauCeti.ConnectedSum.inl_eq_inr`. Its two characteristic equations identify the
 free factors using loops in the punctured summands and the actual puncture-inclusion maps.
 
-In the same dimension range, `TauCeti.ConnectedSum.simplyConnectedSpace_iff` characterizes
+In the same dimension range, {forward}`TauCeti.ConnectedSum.simplyConnectedSpace_iff` characterizes
 simple connectedness of the sum by simple connectedness of both connected summands.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), §1.2,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), §1.2,
   the Seifert--van Kampen theorem.
 -/
 
@@ -169,10 +173,10 @@ private theorem puncture_map_bijective {X : Type*} [TopologicalSpace X] [T1Space
   exact fundamentalGroup_map_subtypeVal_compl_singleton_bijective_of_mem_nhds
     isClosed_singleton hpath hB hBsc hBp x
 
-/-- **The fundamental group of a connected sum is the free product of the fundamental groups
-of its summands**, in dimension at least three. The basepoints `x` and `y` lie in the punctured
+/-- *The fundamental group of a connected sum is the free product of the fundamental groups of its
+summands*, in dimension at least three. The basepoints {lean}`x` and {lean}`y` lie in the punctured
 summands and are identified by the gluing. The factor maps are characterized by
-`fundamentalGroupMulEquiv_inl_map` and `fundamentalGroupMulEquiv_inr_map`. -/
+{forward}`fundamentalGroupMulEquiv_inl_map` and {forward}`fundamentalGroupMulEquiv_inr_map`. -/
 noncomputable def fundamentalGroupMulEquiv :
     Monoid.Coprod (FundamentalGroup M x.val) (FundamentalGroup N y.val) ≃*
       FundamentalGroup (ConnectedSum e₁ e₂) (inl e₁ e₂ x) :=
@@ -199,7 +203,7 @@ theorem fundamentalGroupMulEquiv_inl_map (g : FundamentalGroup (puncture e₁) x
   exact puncturedFundamentalGroupEquiv_inl h h₁ h₂ x y hxy g
 
 /-- A loop in the second punctured summand represents the second free factor. The image is
-based at the first summand's point using the given identification `hxy`. -/
+based at the first summand's point using the given identification {lean}`hxy`. -/
 @[simp↓]
 theorem fundamentalGroupMulEquiv_inr_map (g : FundamentalGroup (puncture e₂) y) :
     fundamentalGroupMulEquiv h h₁ h₂ x y hxy

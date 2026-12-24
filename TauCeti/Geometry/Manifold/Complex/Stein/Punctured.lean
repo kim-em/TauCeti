@@ -11,6 +11,9 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.Complex.Hartogs
 import TauCeti.Geometry.Manifold.Complex.Stein.Hull
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Punctured complex spaces
@@ -18,37 +21,42 @@ import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 Puncturing a complex normed space exhibits the sharp dimension threshold between one and several
 complex variables for holomorphic convexity and the Stein property:
 
-* In complex dimension one, every punctured complex line `ℂ \ {p}` (in particular `ℂ \ {0}`) is a
-  Stein manifold (`TauCeti.instIsSteinManifoldComplSingletonComplex`): the global holomorphic
-  functions `z ↦ z - p` and `z ↦ (z - p)⁻¹` trap the holomorphic hull of any compact subset inside
-  a compact annulus bounded away from `p`
-  (`TauCeti.mholomorphicHull_subset_annulus_compl_singleton`), and in particular fix every circle
-  centred at `p` (`TauCeti.mholomorphicHull_circle_compl_singleton`).
-* In complex dimension at least two (`2 ≤ Module.finrank ℂ E`), no punctured space `E \ {p}` is a
-  Stein manifold (`TauCeti.not_isSteinManifold_compl_singleton`), even though global linear
-  coordinates separate points and have everywhere injective differential: by Hartogs' removable
-  singularity theorem (`TauCeti.exists_mdifferentiable_comp_subtypeVal_eq_of_codiscrete`), every
-  holomorphic function on `E \ {p}` extends holomorphically across `p`. As the holomorphic hull of
-  the unit sphere around `p` in `E` is the closed unit ball (`TauCeti.mholomorphicHull_sphere`), its
-  hull in `E \ {p}` contains the punctured closed unit ball, which accumulates at `p`, so that hull
-  is not compact.
+* In complex dimension one, every punctured complex line $`\mathbb{C} \setminus \{p\}` (in
+  particular $`\mathbb{C} \setminus \{0\}`) is a Stein manifold
+  ({forward}`TauCeti.instIsSteinManifoldComplSingletonComplex`): the global holomorphic functions
+  $`z \mapsto z - p` and $`z \mapsto (z - p)^{-1}` trap the holomorphic hull of any compact subset
+  inside a compact annulus bounded away from $`p`
+  ({forward}`TauCeti.mholomorphicHull_subset_annulus_compl_singleton`), and in particular fix every
+  circle centred at $`p` ({forward}`TauCeti.mholomorphicHull_circle_compl_singleton`).
+* In complex dimension at least two ($`2 \le \operatorname{finrank}_{\mathbb{C}}(E)`
+  ({name}`Module.finrank`)), no punctured space $`E \setminus \{p\}` is a Stein manifold
+  ({forward}`TauCeti.not_isSteinManifold_compl_singleton`), even though global linear coordinates
+  separate points and have everywhere injective differential: by Hartogs' removable singularity
+  theorem ({name}`TauCeti.exists_mdifferentiable_comp_subtypeVal_eq_of_codiscrete`), every
+  holomorphic function on $`E \setminus \{p\}` extends holomorphically across $`p`. As the
+  holomorphic hull of the unit sphere around $`p` in $`E` is the closed unit ball
+  ({name}`TauCeti.mholomorphicHull_sphere`), its hull in $`E \setminus \{p\}` contains the punctured
+  closed unit ball, which accumulates at $`p`, so that hull is not compact.
 
 ## Main declarations
 
-* `TauCeti.mholomorphicHull_subset_annulus_compl_singleton`: annular bounds on `K ⊆ ℂ \ {p}` pass
-  to `TauCeti.mholomorphicHull 𝓘(ℂ) K`.
-* `TauCeti.mholomorphicHull_circle_compl_singleton`: every circle centred at `p` in `ℂ \ {p}` equals
-  its holomorphic hull.
-* `TauCeti.instIsSteinManifoldComplSingletonComplex`: `ℂ \ {p}` is a Stein manifold.
-* `TauCeti.not_isSteinManifold_compl_singleton`: `E \ {p}` is not a Stein manifold when
-  `2 ≤ Module.finrank ℂ E`.
+* {forward}`TauCeti.mholomorphicHull_subset_annulus_compl_singleton`: annular bounds on
+  $`K \subseteq \mathbb{C} \setminus \{p\}` pass to
+  $`\operatorname{mholomorphicHull}_{\mathcal{I}(\mathbb{C})}(K)`
+  ({name}`TauCeti.mholomorphicHull`).
+* {forward}`TauCeti.mholomorphicHull_circle_compl_singleton`: every circle centred at $`p` in
+  $`\mathbb{C} \setminus \{p\}` equals its holomorphic hull.
+* {forward}`TauCeti.instIsSteinManifoldComplSingletonComplex`: $`\mathbb{C} \setminus \{p\}` is a
+  Stein manifold.
+* {forward}`TauCeti.not_isSteinManifold_compl_singleton`: $`E \setminus \{p\}` is not a Stein
+  manifold when $`2 \le \operatorname{finrank}_{\mathbb{C}}(E)` ({name}`Module.finrank`).
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, 3rd ed., §2.3 and
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, 3rd ed., §2.3 and
   Definition 5.1.3.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §6 and Chapter II, §4.
-* H. Grauert and R. Remmert, *Theory of Stein Spaces*, Grundlehren der mathematischen
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §6 and Chapter II, §4.
+* H. Grauert and R. Remmert, _Theory of Stein Spaces_, Grundlehren der mathematischen
   Wissenschaften 236, Springer, 1979, Chapter IV, §1.
 -/
 
@@ -61,8 +69,8 @@ namespace TauCeti
 
 /-! ### The punctured complex line -/
 
-/-- If a subset `K` of the punctured complex line `ℂ \ {p}` lies in the closed annulus
-`r₁ ≤ dist z p ≤ r₂`, then so does its holomorphic hull. -/
+/-- If a subset {lean}`K` of the punctured complex line $`\mathbb{C} \setminus \{p\}` lies in the
+closed annulus $`r_1 \le \operatorname{dist} z p \le r_2`, then so does its holomorphic hull. -/
 theorem mholomorphicHull_subset_annulus_compl_singleton (p : ℂ)
     {K : Set (⟨{p}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ)} {r₁ r₂ : ℝ}
     (h₁ : ∀ z ∈ K, r₁ ≤ dist (z : ℂ) p) (h₂ : ∀ z ∈ K, dist (z : ℂ) p ≤ r₂) :
@@ -94,8 +102,8 @@ theorem mholomorphicHull_subset_annulus_compl_singleton (p : ℂ)
       exact h₂ z hz
     rwa [← dist_eq_norm] at hle
 
-/-- In the punctured complex line `ℂ \ {p}`, the holomorphic hull of any circle centred at `p` is
-the circle itself (for `r ≤ 0`, both sides are empty). -/
+/-- In the punctured complex line $`\mathbb{C} \setminus \{p\}`, the holomorphic hull of any circle
+centred at {lean}`p` is the circle itself (for $`r \le 0`, both sides are empty). -/
 @[simp]
 theorem mholomorphicHull_circle_compl_singleton (p : ℂ) (r : ℝ) :
     mholomorphicHull 𝓘(ℂ)
@@ -107,7 +115,8 @@ theorem mholomorphicHull_circle_compl_singleton (p : ℂ) (r : ℝ) :
     (fun _ hw ↦ le_of_eq hw.symm) (fun _ hw ↦ le_of_eq hw) hz
   exact le_antisymm h.2 h.1
 
-/-- Every punctured complex line `ℂ \ {p}` (in particular `ℂ \ {0}`) is a Stein manifold. -/
+/-- Every punctured complex line $`\mathbb{C} \setminus \{p\}` (in particular
+$`\mathbb{C} \setminus \{0\}`) is a Stein manifold. -/
 instance instIsSteinManifoldComplSingletonComplex (p : ℂ) :
     IsSteinManifold 𝓘(ℂ) (⟨{p}ᶜ, isOpen_compl_singleton⟩ : Opens ℂ) where
   isCompact_mholomorphicHull {K} hK := by
@@ -139,8 +148,9 @@ instance instIsSteinManifoldComplSingletonComplex (p : ℂ) :
 
 /-! ### Punctured spaces in complex dimension at least two -/
 
-/-- When `2 ≤ Module.finrank ℂ E`, every point of `E \ {p}` at distance at most `1` from `p` lies
-in the holomorphic hull of the unit sphere around `p` in `E \ {p}`. -/
+/-- When {lean}`2 ≤ Module.finrank ℂ E`, every point of $`E \setminus \{p\}` at distance at most
+$`1` from {lean}`p` lies in the holomorphic hull of the unit sphere around {lean}`p` in
+$`E \setminus \{p\}`. -/
 private theorem mem_mholomorphicHull_sphere_compl_singleton
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (hE : 2 ≤ Module.finrank ℂ E) (p : E) {z : (⟨{p}ᶜ, isOpen_compl_singleton⟩ : Opens E)}
@@ -158,8 +168,8 @@ private theorem mem_mholomorphicHull_sphere_compl_singleton
   exact mem_mholomorphicHull_iff.1 hz' g hg B fun y hy ↦
     hB ⟨y, ne_of_mem_sphere hy one_ne_zero⟩ hy
 
-/-- In a complex normed space `E` of complex dimension at least two, no punctured space
-`E \ {p}` is a Stein manifold. -/
+/-- In a complex normed space {lean}`E` of complex dimension at least two, no punctured space
+$`E \setminus \{p\}` is a Stein manifold. -/
 theorem not_isSteinManifold_compl_singleton {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (hE : 2 ≤ Module.finrank ℂ E) (p : E) :
     ¬ IsSteinManifold 𝓘(ℂ, E) (⟨{p}ᶜ, isOpen_compl_singleton⟩ : Opens E) := by

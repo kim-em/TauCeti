@@ -15,6 +15,8 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.CompatibleMetri
 import Mathlib.LinearAlgebra.Complex.Module
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 
+set_option doc.verso true
+
 /-!
 # The complex Laplacian for a parallel complex structure
 

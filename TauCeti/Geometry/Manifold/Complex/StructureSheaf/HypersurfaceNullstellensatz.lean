@@ -14,42 +14,45 @@ import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Approximation
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Rueckert
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.StalkPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Nullstellensatz for holomorphic hypersurface germs
 
-Let `x` be a point of a finite-dimensional complex manifold `X` without boundary, and let `s` and
-`t` be holomorphic germs at `x`, represented near `x` by functions `F` and `G`. The germ `t`
-vanishes on the zero germ of `s` when `G` vanishes at every zero of `F` near `x`. This file
-proves that this happens exactly when some power of `t` is divisible by `s`, that is, when `t`
-lies in the radical of the principal ideal `(s)`; for irreducible `s`, exactly when `s` divides
-`t`. This is Rückert's Nullstellensatz for principal ideals of the ring of holomorphic germs,
+Let $`x` be a point of a finite-dimensional complex manifold $`X` without boundary, and let $`s` and
+$`t` be holomorphic germs at $`x`, represented near $`x` by functions $`F` and $`G`. The germ $`t`
+vanishes on the zero germ of $`s` when $`G` vanishes at every zero of $`F` near $`x`. This file
+proves that this happens exactly when some power of $`t` is divisible by $`s`, that is, when $`t`
+lies in the radical of the principal ideal $`(s)`; for irreducible $`s`, exactly when $`s` divides
+$`t`. This is Rückert's Nullstellensatz for principal ideals of the ring of holomorphic germs,
 and it identifies the germs vanishing on a hypersurface germ.
 
 ## Main results
 
-* `TauCeti.holomorphicStructureSheaf.dvd_iff_of_irreducible`: an irreducible germ `s` divides `t`
-  if and only if `t` vanishes on the zero germ of `s`.
-* `TauCeti.holomorphicStructureSheaf.mem_radical_span_singleton_iff`: `t` lies in the radical of
-  `(s)` if and only if `t` vanishes on the zero germ of `s`.
+* {forward}`TauCeti.holomorphicStructureSheaf.dvd_iff_of_irreducible`: an irreducible germ $`s`
+  divides $`t` if and only if $`t` vanishes on the zero germ of $`s`.
+* {forward}`TauCeti.holomorphicStructureSheaf.mem_radical_span_singleton_iff`: $`t` lies in the
+  radical of $`(s)` if and only if $`t` vanishes on the zero germ of $`s`.
 
 ## Implementation notes
 
 The irreducible case is proved in a chart. After an affine change of coordinates
-(`TauCeti.holomorphicStructureSheaf.exists_ringEquiv_mul_eq_evalVertical`), `s` is a unit times
-a distinguished polynomial `P` in the last coordinate `w`, and `P` is prime because the stalk is a
-unique factorisation domain. Weierstrass division reduces `t` to a polynomial remainder `R`.
-If `P` did not divide `R`, then, by Gauss's lemma, `P` and `R` would be coprime over the fraction
-field of the base stalk, so their resultant `δ` would be a nonzero germ of the remaining
-variables with `δ = P * a + R * b`. But every fibre of `P` over a point near the base point has a
-root close to the base point (continuity of roots), at which both `P` and `R` vanish; so `δ`
-vanishes near the base point, a contradiction. The radical case follows from the irreducible
-one by unique factorisation.
+({name}`TauCeti.holomorphicStructureSheaf.exists_ringEquiv_mul_eq_evalVertical`), $`s` is a unit
+times a distinguished polynomial $`P` in the last coordinate $`w`, and $`P` is prime because the
+stalk is a unique factorisation domain. Weierstrass division reduces $`t` to a polynomial remainder
+$`R`. If $`P` did not divide $`R`, then, by Gauss's lemma, $`P` and $`R` would be coprime over the
+fraction field of the base stalk, so their resultant $`\delta` would be a nonzero germ of the
+remaining variables with $`\delta = P \cdot a + R \cdot b`. But every fibre of $`P` over a point
+near the base point has a root close to the base point (continuity of roots), at which both $`P` and
+$`R` vanish; so $`\delta` vanishes near the base point, a contradiction. The radical case follows
+from the irreducible one by unique factorisation.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II, §B.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II, §4.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II, §B.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II, §4.
 -/
 
 public noncomputable section
@@ -64,9 +67,9 @@ section Model
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
 omit [FiniteDimensional ℂ E] in
-/-- If a distinguished polynomial `P` of positive degree and a polynomial `R` satisfy
-`P * a + R * b = C δ`, and `evalVertical R` vanishes on the zero germ of `evalVertical P`, then
-`δ = 0`. -/
+/-- If a distinguished polynomial {lean}`P` of positive degree and a polynomial {lean}`R` satisfy
+{lean}`P * a + R * b = C δ`, and $`\operatorname{evalVertical}(R)` vanishes on the zero germ of
+$`\operatorname{evalVertical}(P)`, then $`\delta = 0`. -/
 private theorem eq_zero_of_mul_add_mul_eq_C {x₀ : E} {w₀ : ℂ}
     {P R a b : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     {δ : (holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀}
@@ -126,8 +129,8 @@ private theorem eq_zero_of_mul_add_mul_eq_C {x₀ : E} {w₀ : ℂ}
   rw [Prod.dist_eq, max_lt_iff, dist_self_add_left]
   exact ⟨hx, by simpa using hwε⟩
 
-/-- An irreducible distinguished polynomial `P` divides every germ vanishing on the zero germ of
-`evalVertical P`, after evaluation. -/
+/-- An irreducible distinguished polynomial {lean}`P` divides every germ vanishing on the zero germ
+of $`\operatorname{evalVertical}(P)`, after evaluation. -/
 private theorem evalVertical_dvd_of_irreducible {x₀ : E} {w₀ : ℂ}
     {P : ((holomorphicStructureSheaf 𝓘(ℂ, E) E).presheaf.stalk x₀)[X]}
     (hP : P.IsDistinguishedAt
@@ -165,8 +168,8 @@ private theorem evalVertical_dvd_of_irreducible {x₀ : E} {w₀ : ℂ}
   · filter_upwards [hFG] with p hp h0
     simp [h0, hp h0]
 
-/-- In a model space `E × ℂ`, an irreducible holomorphic germ divides every germ vanishing on its
-zero germ. -/
+/-- In a model space $`E \times \mathbb{C}`, an irreducible holomorphic germ divides every germ
+vanishing on its zero germ. -/
 private theorem dvd_of_irreducible_prod {x₀ : E} {w₀ : ℂ}
     {s t : (holomorphicStructureSheaf 𝓘(ℂ, E × ℂ) (E × ℂ)).presheaf.stalk (x₀, w₀)}
     (hs : Irreducible s) {F G : E × ℂ → ℂ}
@@ -225,9 +228,9 @@ private theorem dvd_of_irreducible {x : X}
     · exact (toFilterGerm_stalkEquivModelSpace x e s).trans (by rw [hF, Germ.coe_compTendsto])
     · exact (toFilterGerm_stalkEquivModelSpace x e t).trans (by rw [hG, Germ.coe_compTendsto])
 
-/-- **Rückert's Nullstellensatz for hypersurface germs.** Let `F` and `G` represent holomorphic
-germs `s` and `t` at `x`. Then `t` lies in the radical of `(s)` if and only if `G` vanishes at
-every zero of `F` near `x`. -/
+/-- *Rückert's Nullstellensatz for hypersurface germs.* Let {lean}`F` and {lean}`G` represent
+holomorphic germs {lean}`s` and {lean}`t` at {lean}`x`. Then {lean}`t` lies in the radical of $`(s)`
+if and only if {lean}`G` vanishes at every zero of {lean}`F` near {lean}`x`. -/
 theorem mem_radical_span_singleton_iff {x : X}
     {s t : (holomorphicStructureSheaf I X).presheaf.stalk x} {F G : X → ℂ}
     (hF : toFilterGerm I X x (𝓝 x) le_rfl s = F) (hG : toFilterGerm I X x (𝓝 x) le_rfl t = G) :
@@ -257,9 +260,9 @@ theorem mem_radical_span_singleton_iff {x : X}
     refine (UniqueFactorizationMonoid.factors_prod hs0).symm.dvd.trans ?_
     simpa using Multiset.prod_dvd_prod_of_dvd id (fun _ ↦ t) hdvd
 
-/-- **The hypersurface Nullstellensatz.** Let `F` and `G` represent holomorphic germs `s` and `t`
-at `x`, with `s` irreducible. Then `s` divides `t` if and only if `G` vanishes at every zero of
-`F` near `x`. -/
+/-- *The hypersurface Nullstellensatz.* Let {lean}`F` and {lean}`G` represent holomorphic germs
+{lean}`s` and {lean}`t` at {lean}`x`, with {lean}`s` irreducible. Then {lean}`s` divides {lean}`t`
+if and only if {lean}`G` vanishes at every zero of {lean}`F` near {lean}`x`. -/
 theorem dvd_iff_of_irreducible {x : X}
     {s t : (holomorphicStructureSheaf I X).presheaf.stalk x} (hs : Irreducible s) {F G : X → ℂ}
     (hF : toFilterGerm I X x (𝓝 x) le_rfl s = F) (hG : toFilterGerm I X x (𝓝 x) le_rfl t = G) :

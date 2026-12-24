@@ -9,51 +9,55 @@ public import TauCeti.Geometry.Manifold.DeRham.ExtendByZero
 public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.Geometry.Manifold.DifferentialForm.Opens
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Rham cohomology of a union of disjoint open sets
 
-Let `s i` be open subsets of a manifold `M` and `W = ⨆ i, s i` their union. A form on `W` is
-determined by its restrictions to the `s i`
-(`TauCeti.SmoothForm.injective_pi_mpullback_inclusion_iSup`). When the `s i` are pairwise
-disjoint, every family of forms on the `s i` is the family of restrictions of a form on `W`
-(`TauCeti.SmoothForm.surjective_pi_mpullback_inclusion_iSup`): at a point of `W` take the value of
-the form on the unique `s i` containing it. Smoothness is local, so the glued form is smooth.
+Let $`s(i)` be open subsets of a manifold $`M` and $`W = \bigcup_i s(i)` their union. A form on $`W`
+is determined by its restrictions to the $`s(i)`
+({forward}`TauCeti.SmoothForm.injective_pi_mpullback_inclusion_iSup`). When the $`s(i)` are pairwise
+disjoint, every family of forms on the $`s(i)` is the family of restrictions of a form on $`W`
+({forward}`TauCeti.SmoothForm.surjective_pi_mpullback_inclusion_iSup`): at a point of $`W` take the
+value of the form on the unique $`s(i)` containing it. Smoothness is local, so the glued form is
+smooth.
 
-Since the exterior derivative commutes with restriction, the same holds for closed and exact
-forms, and the restrictions identify the de Rham cohomology of `W` with the product of the de
-Rham cohomologies of the `s i`, in every degree
-(`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`). No finiteness, separation or
+Since the exterior derivative commutes with restriction, the same holds for closed and exact forms,
+and the restrictions identify the de Rham cohomology of $`W` with the product of the de Rham
+cohomologies of the $`s(i)`, in every degree
+({forward}`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`). No finiteness, separation or
 countability assumption is needed. This is the disjoint-union step of a Mayer–Vietoris induction
-over open sets (`TauCeti.mayerVietoris_induction`) comparing de Rham cohomology with another
-cohomology theory, such as the de Rham theorem.
+over open sets ({name (scope := "TauCeti.Topology.MayerVietoris")}`TauCeti.mayerVietoris_induction`)
+comparing de Rham cohomology with another cohomology theory, such as the de Rham theorem.
 
-Compactly supported de Rham cohomology decomposes dually, on a Hausdorff manifold with `W`
-σ-compact. A compactly supported form on `W` is a finite sum of extensions by zero of compactly
-supported forms `ψ i` on the `s i`, by a partition of unity
-(`TauCeti.compactlySupportedForms.exists_sum_extendByZero`). When the `s i` are pairwise disjoint,
-each summand `ψ i` is the restriction of the form to `s i`
-(`TauCeti.compactlySupportedForms.mpullback_inclusion_sum_extendByZero`), so it is closed when the
-form is. Hence every class of `H^k_c(W)` is a finite sum of classes extended by zero from the
-`s i`, in every degree
-(`TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero_of_pairwise_disjoint`).
-Without disjointness the summands of a closed form need not be closed, and this fails: two open
-arcs covering the circle have no compactly supported cohomology in degree zero, but the circle
-itself has.
+Compactly supported de Rham cohomology decomposes dually, on a Hausdorff manifold with $`W`
+σ-compact. A compactly supported form on $`W` is a finite sum of extensions by zero of compactly
+supported forms $`\psi i` on the $`s(i)`, by a partition of unity
+({name}`TauCeti.compactlySupportedForms.exists_sum_extendByZero`). When the $`s(i)` are pairwise
+disjoint, each summand $`\psi i` is the restriction of the form to $`s(i)`
+({forward}`TauCeti.compactlySupportedForms.mpullback_inclusion_sum_extendByZero`), so it is closed
+when the form is. Hence every class of $`H^k_c(W)` is a finite sum of classes extended by zero from
+the $`s(i)`, in every degree
+({forward}`TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero_of_pairwise_disjoint`).
+Without disjointness the summands of a closed form need not be closed, and this fails: two open arcs
+covering the circle have no compactly supported cohomology in degree zero, but the circle itself
+has.
 
 ## Main results
 
-* `TauCeti.SmoothForm.bijective_pi_mpullback_inclusion_iSup`: smooth forms on a union of pairwise
-  disjoint open sets are the families of smooth forms on the members.
-* `TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`: the de Rham cohomology of a union of
-  pairwise disjoint open sets is the product of the de Rham cohomologies of the members.
-* `TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero_of_pairwise_disjoint`: the
-  compactly supported cohomology of a union of pairwise disjoint open sets is spanned by the
+* {forward}`TauCeti.SmoothForm.bijective_pi_mpullback_inclusion_iSup`: smooth forms on a union of
+  pairwise disjoint open sets are the families of smooth forms on the members.
+* {forward}`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`: the de Rham cohomology of a
+  union of pairwise disjoint open sets is the product of the de Rham cohomologies of the members.
+* {forward}`TauCeti.compactlySupportedDeRhamCohomology.exists_sum_extendByZero_of_pairwise_disjoint`:
+  the compactly supported cohomology of a union of pairwise disjoint open sets is spanned by the
   classes extended by zero from the members.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 18 (the disjoint-union step in the proof of Theorem 18.14).
 -/
 
@@ -87,8 +91,8 @@ theorem injective_pi_mpullback_inclusion_iSup :
     Pi.zero_apply] at h ⊢
   exact h
 
-/-- Smooth forms on pairwise disjoint open sets `s i` are the restrictions of a smooth form on
-their union: its value at a point is that of the form on the unique `s i` containing it. -/
+/-- Smooth forms on pairwise disjoint open sets $`s(i)` are the restrictions of a smooth form on
+their union: its value at a point is that of the form on the unique $`s(i)` containing it. -/
 theorem surjective_pi_mpullback_inclusion_iSup (hs : Pairwise (Disjoint on s)) :
     Surjective (LinearMap.pi fun i ↦ mpullback (I := I) (I' := I) (F := F) (k := k)
       (Opens.inclusion (le_iSup s i)) (contMDiff_inclusion _)) := by
@@ -114,8 +118,8 @@ theorem surjective_pi_mpullback_inclusion_iSup (hs : Pairwise (Disjoint on s)) :
   exact ⟨⟨γ, hγs.mem_smoothBundleForms⟩,
     funext fun i ↦ Subtype.ext ((coe_mpullback _ _ _).trans (hγ i))⟩
 
-/-- **Smooth forms on a disjoint union of open sets.** Restriction identifies the smooth forms
-on a union of pairwise disjoint open sets `s i` with the families of smooth forms on the `s i`. -/
+/-- *Smooth forms on a disjoint union of open sets.* Restriction identifies the smooth forms on a
+union of pairwise disjoint open sets $`s(i)` with the families of smooth forms on the $`s(i)`. -/
 theorem bijective_pi_mpullback_inclusion_iSup (hs : Pairwise (Disjoint on s)) :
     Bijective (LinearMap.pi fun i ↦ mpullback (I := I) (I' := I) (F := F) (k := k)
       (Opens.inclusion (le_iSup s i)) (contMDiff_inclusion _)) :=
@@ -158,9 +162,9 @@ private theorem mem_exactForms_of_forall (hs : Pairwise (Disjoint on s))
     refine ⟨η, SmoothForm.injective_pi_mpullback_inclusion_iSup (s := s) (funext fun i ↦ ?_)⟩
     simp [← SmoothForm.mextDerivₗ_mpullback, ← hψ i, ← congrFun hη i]
 
-/-- **De Rham cohomology of a disjoint union of open sets.** Restriction identifies the de Rham
-cohomology of a union of pairwise disjoint open sets `s i` with the product of the de Rham
-cohomologies of the `s i`, in every degree. -/
+/-- *De Rham cohomology of a disjoint union of open sets.* Restriction identifies the de Rham
+cohomology of a union of pairwise disjoint open sets $`s(i)` with the product of the de Rham
+cohomologies of the $`s(i)`, in every degree. -/
 theorem bijective_pi_map_inclusion_iSup (hs : Pairwise (Disjoint on s)) (k : ℕ) :
     Bijective (LinearMap.pi fun i ↦ map (I := I) (I' := I) (Opens.inclusion (le_iSup s i))
       (contMDiff_inclusion _) k) := by
@@ -192,8 +196,9 @@ variable [T2Space M]
 
 namespace compactlySupportedForms
 
-/-- On a union of pairwise disjoint open sets `s i`, the restriction to `s j` of a finite sum of
-extensions by zero of forms `ψ i` on the `s i` is `ψ j`, for `j` among the summation indices. -/
+/-- On a union of pairwise disjoint open sets $`s(i)`, the restriction to {lean}`s j` of a finite
+sum of extensions by zero of forms $`\psi i` on the $`s(i)` is {lean}`ψ j`, for {lean}`j` among the
+summation indices. -/
 theorem mpullback_inclusion_sum_extendByZero [IsManifold I 1 M] (hs : Pairwise (Disjoint on s))
     (t : Finset ι) (ψ : ∀ i, compactlySupportedForms I (s i) k) {j : ι} (hj : j ∈ t) :
     SmoothForm.mpullback (Opens.inclusion (le_iSup s j)) (contMDiff_inclusion _)
@@ -212,9 +217,9 @@ end compactlySupportedForms
 
 namespace compactlySupportedDeRhamCohomology
 
-/-- **Compactly supported cohomology of a disjoint union of open sets.** Every compactly supported
-class on a union of pairwise disjoint open sets `s i` is a finite sum of classes extended by zero
-from the `s i`, in every degree. -/
+/-- *Compactly supported cohomology of a disjoint union of open sets.* Every compactly supported
+class on a union of pairwise disjoint open sets $`s(i)` is a finite sum of classes extended by zero
+from the $`s(i)`, in every degree. -/
 theorem exists_sum_extendByZero_of_pairwise_disjoint [FiniteDimensional ℝ E] [IsManifold I ∞ M]
     (hs : Pairwise (Disjoint on s)) [SigmaCompactSpace (⨆ i, s i : Opens M)]
     (c : compactlySupportedDeRhamCohomology I (⨆ i, s i : Opens M) k) :

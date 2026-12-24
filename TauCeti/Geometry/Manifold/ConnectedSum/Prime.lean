@@ -12,80 +12,90 @@ import TauCeti.Geometry.Manifold.ConnectedSum.Sphere.Reduction
 import TauCeti.Geometry.Manifold.ConnectedSum.Topology
 import TauCeti.Geometry.Manifold.ContMDiff.Parametrization
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected-sum decompositions and prime manifolds
 
-The connected sum `TauCeti.ConnectedSum e₁ e₂` of two manifolds is built from a choice of
-coordinate balls `e₁` and `e₂`. A *decomposition* of a manifold `M` as a connected sum forgets
-those choices: `TauCeti.IsConnectedSumOf I k M N₁ N₂` says that `M` is `C^k` diffeomorphic to the
-connected sum of `N₁` and `N₂` along some pair of coordinate balls, open embeddings of the model
-space which are `C^k` local diffeomorphisms. The relation is symmetric in the two summands
-(`TauCeti.IsConnectedSumOf.symm`) and invariant under diffeomorphisms of `M` and of the summands
-(`TauCeti.isConnectedSumOf_congr`), and every nonempty `n`-manifold is the connected sum of itself
-with the sphere `Sⁿ` (`TauCeti.isConnectedSumOf_sphere`). No orientations are involved: for
-connected oriented summands, a decomposition along arbitrary balls is an oriented connected sum
-of the summands with suitable orientations, so the relation records every way of writing `M` as a
-connected sum of `N₁` and `N₂`.
+The connected sum $`\operatorname{ConnectedSum}(e_1, e_2)` of two manifolds is built from a choice
+of coordinate balls $`e_1` and $`e_2`. A _decomposition_ of a manifold $`M` as a connected sum
+forgets those choices: {forward}`TauCeti.IsConnectedSumOf` (with $`I`, $`k`, $`M`, $`N_1`, $`N_2`)
+says that $`M` is $`C^k` diffeomorphic to the connected sum of $`N_1` and $`N_2` along some pair of
+coordinate balls, open embeddings of the model space which are $`C^k` local diffeomorphisms. The
+relation is symmetric in the two summands ({forward}`TauCeti.IsConnectedSumOf.symm`) and invariant
+under diffeomorphisms of $`M` and of the summands ({forward}`TauCeti.isConnectedSumOf_congr`), and
+every nonempty $`n`-manifold is the connected sum of itself with the sphere $`S^n`
+({forward}`TauCeti.isConnectedSumOf_sphere`). No orientations are involved: for connected oriented
+summands, a decomposition along arbitrary balls is an oriented connected sum of the summands with
+suitable orientations, so the relation records every way of writing $`M` as a connected sum of
+$`N_1` and $`N_2`.
 
-Since `M # Sⁿ ≃ M`, the sphere is the unit for the connected sum, and the *prime* manifolds are the
-atoms. A smooth `n`-manifold `M` is **prime** (`TauCeti.IsPrimeManifold n M`) when it is not
-diffeomorphic to `Sⁿ` and whenever `M` is a connected sum of two closed smooth `n`-manifolds, one
-of them is diffeomorphic to `Sⁿ`. The sphere is excluded, as `1` is excluded from the prime numbers,
-so that prime decompositions are unique on the nose rather than up to inserting spheres. The
-summands are required to be closed, that is compact and Hausdorff, as in the classical definition.
-This is necessary. Let `N₁` be `M` with one point `c` doubled, a non-Hausdorff manifold, and take
-a ball of `N₁` centred at `c` and the identity ball of `N₂ = ℝⁿ`. The connected sum removes `c`
-and glues the punctured `ℝⁿ` onto the punctured ball, so it is `N₁` without `c`, which is `M`
-again. Neither summand is a sphere, so without the restriction no manifold would be prime. The
-definition is meant for closed connected manifolds; a noncompact manifold is never a connected sum
-of two closed ones, so it is prime in this sense, but this is not the notion of interest there.
+Since $`M \# S^n \simeq M`, the sphere is the unit for the connected sum, and the _prime_ manifolds
+are the atoms. A smooth $`n`-manifold $`M` is *prime* ({forward}`TauCeti.IsPrimeManifold` (with
+$`n`, $`M`)) when it is not diffeomorphic to $`S^n` and whenever $`M` is a connected sum of two
+closed smooth $`n`-manifolds, one of them is diffeomorphic to $`S^n`. The sphere is excluded, as
+$`1` is excluded from the prime numbers, so that prime decompositions are unique on the nose rather
+than up to inserting spheres. The summands are required to be closed, that is compact and Hausdorff,
+as in the classical definition. This is necessary. Let $`N_1` be $`M` with one point $`c` doubled, a
+non-Hausdorff manifold, and take a ball of $`N_1` centred at $`c` and the identity ball of
+$`N_2 = \mathbb{R}^n`. The connected sum removes $`c` and glues the punctured $`\mathbb{R}^n` onto
+the punctured ball, so it is $`N_1` without $`c`, which is $`M` again. Neither summand is a sphere,
+so without the restriction no manifold would be prime. The definition is meant for closed connected
+manifolds; a noncompact manifold is never a connected sum of two closed ones, so it is prime in this
+sense, but this is not the notion of interest there.
 
-A manifold is a connected sum of finitely many manifolds `P 0, …, P (k - 1)`
-(`TauCeti.IsIteratedConnectedSum n P M`) when it is `Sⁿ` for `k = 0`, and otherwise a connected sum
-of `P 0` with a closed manifold which is a connected sum of `P 1, …, P (k - 1)`. Because each
-decomposition along the way forgets its balls, this records every choice of balls in the
-right-nested connected sum `P 0 # (P 1 # (⋯ # P (k - 1)))`. A prime decomposition of `M` is
-such a presentation with every `P i` prime; the Kneser–Milnor theorem says that closed connected
-orientable `3`-manifolds have exactly one, up to order and diffeomorphism of the factors.
+A manifold is a connected sum of finitely many manifolds $`P 0, \ldots, P (k - 1)`
+({forward}`TauCeti.IsIteratedConnectedSum` (with $`n`, $`P`, $`M`)) when it is $`S^n` for $`k = 0`,
+and otherwise a connected sum of $`P(0)` with a closed manifold which is a connected sum of
+$`P 1, \ldots, P (k - 1)`. Because each decomposition along the way forgets its balls, this records
+every choice of balls in the right-nested connected sum $`P(0) \# (P(1) \# (\cdots \# P(k - 1)))`. A
+prime decomposition of $`M` is such a presentation with every $`P(i)` prime; the Kneser–Milnor
+theorem says that closed connected orientable $`3`-manifolds have exactly one, up to order and
+diffeomorphism of the factors.
 
 ## Main definitions
 
-* `TauCeti.IsConnectedSumOf I k M N₁ N₂`: the manifold `M` is a connected sum of `N₁` and `N₂`.
-* `TauCeti.IsPrimeManifold n M`: the smooth `n`-manifold `M` is prime.
-* `TauCeti.IsIteratedConnectedSum n P M`: the smooth `n`-manifold `M` is a connected sum of the
-  finitely many manifolds `P i`.
+* {forward}`TauCeti.IsConnectedSumOf` (with $`I`, $`k`, $`M`, $`N_1`, $`N_2`): the manifold $`M` is
+  a connected sum of $`N_1` and $`N_2`.
+* {forward}`TauCeti.IsPrimeManifold` (with $`n`, $`M`): the smooth $`n`-manifold $`M` is prime.
+* {forward}`TauCeti.IsIteratedConnectedSum` (with $`n`, $`P`, $`M`): the smooth $`n`-manifold $`M`
+  is a connected sum of the finitely many manifolds $`P(i)`.
 
 ## Main results
 
-* `TauCeti.IsConnectedSumOf.symm`: the summands of a connected-sum decomposition can be exchanged.
-* `TauCeti.IsConnectedSumOf.connectedSpace` and `TauCeti.IsIteratedConnectedSum.connectedSpace`:
-  binary and finite connected sums of connected manifolds are connected in dimension at least two.
-* `TauCeti.IsConnectedSumOf.congr`, `TauCeti.isConnectedSumOf_congr`: decompositions are invariant
-  under diffeomorphisms of the manifold and of the summands.
-* `TauCeti.isConnectedSumOf_sphere`: every nonempty `n`-manifold `M` is a connected sum of `M` and
-  `Sⁿ`.
-* `TauCeti.IsConnectedSumOf.nonempty_diffeomorph_left_of_sphere` and
-  `TauCeti.IsConnectedSumOf.nonempty_diffeomorph_right_of_sphere`: in positive dimension, a
+* {forward}`TauCeti.IsConnectedSumOf.symm`: the summands of a connected-sum decomposition can be
+  exchanged.
+* {forward}`TauCeti.IsConnectedSumOf.connectedSpace` and
+  {forward}`TauCeti.IsIteratedConnectedSum.connectedSpace`: binary and finite connected sums of
+  connected manifolds are connected in dimension at least two.
+* {forward}`TauCeti.IsConnectedSumOf.congr`, {forward}`TauCeti.isConnectedSumOf_congr`:
+  decompositions are invariant under diffeomorphisms of the manifold and of the summands.
+* {forward}`TauCeti.isConnectedSumOf_sphere`: every nonempty $`n`-manifold $`M` is a connected sum
+  of $`M` and $`S^n`.
+* {forward}`TauCeti.IsConnectedSumOf.nonempty_diffeomorph_left_of_sphere` and
+  {forward}`TauCeti.IsConnectedSumOf.nonempty_diffeomorph_right_of_sphere`: in positive dimension, a
   connected sum with a spherical summand is diffeomorphic to the other summand.
-* `TauCeti.IsIteratedConnectedSum.nonempty_diffeomorph_sphere`: a finite connected sum of
+* {forward}`TauCeti.IsIteratedConnectedSum.nonempty_diffeomorph_sphere`: a finite connected sum of
   manifolds diffeomorphic to the round sphere is diffeomorphic to the round sphere.
-* `TauCeti.not_isPrimeManifold_sphere`, `TauCeti.IsConnectedSumOf.not_isPrimeManifold`: the sphere,
-  and a connected sum of two closed manifolds neither of which is a sphere, are not prime.
-* `Diffeomorph.isPrimeManifold_iff`: being prime is invariant under diffeomorphism.
-* `Diffeomorph.isIteratedConnectedSum_iff`: being a connected sum of a family is invariant under
-  diffeomorphism.
-* `TauCeti.isIteratedConnectedSum_one`: a nonempty manifold is the connected sum of the one-element
-  family consisting of itself.
+* {forward}`TauCeti.not_isPrimeManifold_sphere`,
+  {forward}`TauCeti.IsConnectedSumOf.not_isPrimeManifold`: the sphere, and a connected sum of two
+  closed manifolds neither of which is a sphere, are not prime.
+* {forward}`Diffeomorph.isPrimeManifold_iff`: being prime is invariant under diffeomorphism.
+* {forward}`Diffeomorph.isIteratedConnectedSum_iff`: being a connected sum of a family is invariant
+  under diffeomorphism.
+* {forward}`TauCeti.isIteratedConnectedSum_one`: a nonempty manifold is the connected sum of the
+  one-element family consisting of itself.
 
 ## References
 
-* H. Kneser, *Geschlossene Flächen in dreidimensionalen Mannigfaltigkeiten*, Jahresber. Deutsch.
+* H. Kneser, _Geschlossene Flächen in dreidimensionalen Mannigfaltigkeiten_, Jahresber. Deutsch.
   Math.-Verein. 38 (1929), 248–260.
-* J. Milnor, *A unique decomposition theorem for 3-manifolds*, Amer. J. Math. 84 (1962), 1–7.
-* J. Hempel, *3-Manifolds*, Annals of Mathematics Studies 86, Princeton University Press (1976),
+* J. Milnor, _A unique decomposition theorem for 3-manifolds_, Amer. J. Math. 84 (1962), 1–7.
+* J. Hempel, _3-Manifolds_, Annals of Mathematics Studies 86, Princeton University Press (1976),
   Chapter 3 (prime manifolds and the connected sum).
-* A. Kosinski, *Differential Manifolds*, Academic Press (1993), Chapter VI, Section 1.
+* A. Kosinski, _Differential Manifolds_, Academic Press (1993), Chapter VI, Section 1.
 -/
 
 public section
@@ -106,9 +116,10 @@ section Relation
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (k : ℕ∞)
 
-/-- The manifold `M` is a **connected sum** of `N₁` and `N₂`: for some coordinate balls
-`e₁ : E → N₁` and `e₂ : E → N₂`, open embeddings of the model vector space which are `C^k` local
-diffeomorphisms, the connected sum `TauCeti.ConnectedSum e₁ e₂` is `C^k` diffeomorphic to `M`. -/
+/-- The manifold {lean}`M` is a *connected sum* of {lean}`N₁` and {lean}`N₂`: for some coordinate
+balls $`e_1 : E \to N_1` and $`e_2 : E \to N_2`, open embeddings of the model vector space which are
+$`C^k` local diffeomorphisms, the connected sum $`\operatorname{ConnectedSum}(e_1, e_2)` is $`C^k`
+diffeomorphic to {lean}`M`. -/
 def IsConnectedSumOf (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
     (N₁ : Type*) [TopologicalSpace N₁] [T1Space N₁] [ChartedSpace H N₁]
     (N₂ : Type*) [TopologicalSpace N₂] [T1Space N₂] [ChartedSpace H N₂] : Prop :=
@@ -125,8 +136,8 @@ variable {I k}
   {N₁' : Type*} [TopologicalSpace N₁'] [T1Space N₁'] [ChartedSpace H N₁']
   {N₂' : Type*} [TopologicalSpace N₂'] [T1Space N₂'] [ChartedSpace H N₂']
 
-/-- A connected-sum decomposition is witnessed by two open coordinate embeddings
-that are `C^k` local diffeomorphisms and a `C^k` diffeomorphism from their connected sum to `M`. -/
+/-- A connected-sum decomposition is witnessed by two open coordinate embeddings that are $`C^k`
+local diffeomorphisms and a $`C^k` diffeomorphism from their connected sum to {lean}`M`. -/
 theorem isConnectedSumOf_iff :
     IsConnectedSumOf I k M N₁ N₂ ↔
       ∃ (e₁ : E → N₁) (e₂ : E → N₂) (h₁ : IsOpenEmbedding e₁) (h₂ : IsOpenEmbedding e₂),
@@ -144,8 +155,8 @@ theorem IsConnectedSumOf.connectedSpace [ConnectedSpace N₁] [ConnectedSpace N�
   obtain ⟨φ⟩ := hφ
   exact φ.toHomeomorph.connectedSpace_iff.mp (ConnectedSum.connectedSpace h h₁ h₂)
 
-/-- A connected sum along explicit coordinate balls, identified with `M` by a diffeomorphism,
-exhibits `M` as a connected sum. -/
+/-- A connected sum along explicit coordinate balls, identified with {lean}`M` by a diffeomorphism,
+exhibits {lean}`M` as a connected sum. -/
 theorem isConnectedSumOf_of_diffeomorph {e₁ : E → N₁} {e₂ : E → N₂} (h₁ : IsOpenEmbedding e₁)
     (h₂ : IsOpenEmbedding e₂) (d₁ : IsLocalDiffeomorph 𝓘(ℝ, E) I k e₁)
     (d₂ : IsLocalDiffeomorph 𝓘(ℝ, E) I k e₂)
@@ -154,14 +165,15 @@ theorem isConnectedSumOf_of_diffeomorph {e₁ : E → N₁} {e₂ : E → N₂} 
     IsConnectedSumOf I k M N₁ N₂ :=
   ⟨e₁, e₂, h₁, h₂, d₁, d₂, ⟨φ⟩⟩
 
-/-- A connected-sum decomposition of `M` is one of every manifold diffeomorphic to `M`. -/
+/-- A connected-sum decomposition of {lean}`M` is one of every manifold diffeomorphic to {lean}`M`.
+-/
 theorem IsConnectedSumOf.trans_diffeomorph (h : IsConnectedSumOf I k M N₁ N₂)
     (φ : M ≃ₘ^k⟮I, I⟯ M') : IsConnectedSumOf I k M' N₁ N₂ := by
   obtain ⟨e₁, e₂, h₁, h₂, d₁, d₂, ⟨ψ⟩⟩ := h
   let := ConnectedSum.chartedSpace (H := H) h₁ h₂
   exact ⟨e₁, e₂, h₁, h₂, d₁, d₂, ⟨ψ.trans φ⟩⟩
 
-/-- **The summands of a connected-sum decomposition can be exchanged.** -/
+/-- *The summands of a connected-sum decomposition can be exchanged.* -/
 theorem IsConnectedSumOf.symm [IsManifold I k N₁] [IsManifold I k N₂]
     (h : IsConnectedSumOf I k M N₁ N₂) : IsConnectedSumOf I k M N₂ N₁ := by
   obtain ⟨e₁, e₂, h₁, h₂, d₁, d₂, ⟨φ⟩⟩ := h
@@ -169,13 +181,14 @@ theorem IsConnectedSumOf.symm [IsManifold I k N₁] [IsManifold I k N₂]
   let := ConnectedSum.chartedSpace (H := H) h₂ h₁
   exact ⟨e₂, e₁, h₂, h₁, d₂, d₁, ⟨(ConnectedSum.commDiffeomorph h₂ h₁ d₂ d₁).trans φ⟩⟩
 
-/-- Being a connected sum of `N₁` and `N₂` does not depend on the order of the summands. -/
+/-- Being a connected sum of {lean}`N₁` and {lean}`N₂` does not depend on the order of the summands.
+-/
 theorem isConnectedSumOf_comm [IsManifold I k N₁] [IsManifold I k N₂] :
     IsConnectedSumOf I k M N₁ N₂ ↔ IsConnectedSumOf I k M N₂ N₁ :=
   ⟨IsConnectedSumOf.symm, IsConnectedSumOf.symm⟩
 
 /-- A diffeomorphism of the first summand carries a decomposition to a decomposition: the ball
-`e₁` of `N₁` is replaced by `ψ ∘ e₁`. -/
+$`e_1` of {lean}`N₁` is replaced by $`\psi \circ e_1`. -/
 private theorem IsConnectedSumOf.diffeomorph_left [ProperSpace E] [T2Space N₂] [T2Space N₁']
     [IsManifold I k N₁] [IsManifold I k N₂] [IsManifold I k N₁']
     (h : IsConnectedSumOf I k M N₁ N₂) (ψ : N₁ ≃ₘ^k⟮I, I⟯ N₁') :
@@ -191,7 +204,7 @@ private theorem IsConnectedSumOf.diffeomorph_left [ProperSpace E] [T2Space N₂]
     d₂ d₁' d₂
   exact ⟨ψ ∘ e₁, e₂, h₁', h₂, d₁', d₂, ⟨χ.symm.trans φ⟩⟩
 
-/-- **Connected-sum decompositions are invariant under diffeomorphisms** of the manifold and of
+/-- *Connected-sum decompositions are invariant under diffeomorphisms* of the manifold and of
 the two summands. -/
 theorem IsConnectedSumOf.congr [ProperSpace E] [T2Space N₂] [T2Space N₁']
     [T2Space N₂'] [IsManifold I k N₁] [IsManifold I k N₂] [IsManifold I k N₁']
@@ -219,8 +232,8 @@ variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {M : Type*} [TopologicalSpace M] [T1Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [IsManifold (𝓡 n) k M]
 
-/-- **Every manifold is a connected sum with a sphere**: a nonempty `C^k` manifold `M` modelled on
-`ℝⁿ` is a connected sum of `M` and the unit sphere `Sⁿ`. -/
+/-- *Every manifold is a connected sum with a sphere*: a nonempty $`C^k` manifold {lean}`M` modelled
+on $`\mathbb{R}^n` is a connected sum of {lean}`M` and the unit sphere $`S^n`. -/
 theorem isConnectedSumOf_sphere [Nonempty M] :
     IsConnectedSumOf (𝓡 n) k M M (sphere (0 : F) 1) := by
   obtain ⟨e, -, he, de⟩ := exists_isOpenEmbedding_isLocalDiffeomorph
@@ -271,9 +284,10 @@ section Prime
 
 variable (n : ℕ) (M : Type u) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
 
-/-- A smooth `n`-manifold `M` is **prime** when it is not diffeomorphic to the sphere `Sⁿ`, and
-whenever `M` is a connected sum of two closed smooth `n`-manifolds, one of the two is diffeomorphic
-to `Sⁿ`. The summands range over closed manifolds, compact and Hausdorff, in the universe of `M`.
+/-- A smooth {lean}`n`-manifold {lean}`M` is *prime* when it is not diffeomorphic to the sphere
+$`S^n`, and whenever {lean}`M` is a connected sum of two closed smooth {lean}`n`-manifolds, one of
+the two is diffeomorphic to $`S^n`. The summands range over closed manifolds, compact and Hausdorff,
+in the universe of {lean}`M`.
 -/
 def IsPrimeManifold : Prop :=
   IsEmpty (M ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) ∧
@@ -318,7 +332,7 @@ theorem IsConnectedSumOf.not_isPrimeManifold
   (h.nonempty_diffeomorph_sphere_or hM).elim (fun ⟨φ⟩ ↦ h₁.false φ) fun ⟨φ⟩ ↦ h₂.false φ
 
 variable (n) in
-/-- **The sphere is not prime.** -/
+/-- *The sphere is not prime.* -/
 theorem not_isPrimeManifold_sphere :
     ¬IsPrimeManifold n (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) := fun h ↦
   h.isEmpty_diffeomorph_sphere.false (Diffeomorph.refl _ _ _)
@@ -331,10 +345,12 @@ section Iterated
 
 variable (n : ℕ)
 
-/-- The smooth `n`-manifold `M` is a **connected sum of the finitely many manifolds**
-`P 0, …, P (k - 1)`: for `k = 0` it is diffeomorphic to the sphere `Sⁿ`, the empty connected sum,
-and for `k + 1` manifolds it is a connected sum (`TauCeti.IsConnectedSumOf`) of `P 0` and of a
-closed smooth `n`-manifold which is a connected sum of `P 1, …, P k`. -/
+/-- The smooth {lean}`n`-manifold {lean}`M` is a *connected sum of the finitely many manifolds*
+$`P 0, \ldots, P (k - 1)`: for $`k = 0` it is diffeomorphic to the sphere $`S^n`, the empty
+connected sum, and for $`k + 1` manifolds it is a connected sum ({name}`TauCeti.IsConnectedSumOf`)
+of $`P(0)` and of a closed smooth {lean}`n`-manifold which is a connected sum of
+$`P 1, \ldots, P k`.
+-/
 def IsIteratedConnectedSum : {k : ℕ} → (P : Fin k → Type u) → [∀ i, TopologicalSpace (P i)] →
     [∀ i, T1Space (P i)] → [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (P i)] →
     (M : Type u) → [TopologicalSpace M] → [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] → Prop
@@ -357,8 +373,8 @@ theorem isIteratedConnectedSum_zero_iff (P : Fin 0 → Type u) [∀ i, Topologic
       Nonempty (M ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
   Iff.rfl
 
-/-- A manifold is a connected sum of `P 0, …, P k` exactly when it is a connected sum of `P 0` and
-of a closed manifold which is a connected sum of `P 1, …, P k`. -/
+/-- A manifold is a connected sum of $`P 0, \ldots, P k` exactly when it is a connected sum of
+{lean}`P 0` and of a closed manifold which is a connected sum of $`P 1, \ldots, P k`. -/
 theorem isIteratedConnectedSum_succ_iff {k : ℕ} (P : Fin (k + 1) → Type u)
     [∀ i, TopologicalSpace (P i)] [∀ i, T1Space (P i)]
     [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (P i)] :
@@ -385,8 +401,8 @@ theorem IsIteratedConnectedSum.connectedSpace {j : ℕ} {P : Fin j → Type u}
     exact hsum.connectedSpace
       (Module.lt_rank_of_lt_finrank (n := 1) (by rw [finrank_euclideanSpace_fin]; omega))
 
-/-- A presentation of `M` as a connected sum of finitely many manifolds is one of every manifold
-diffeomorphic to `M`. -/
+/-- A presentation of {lean}`M` as a connected sum of finitely many manifolds is one of every
+manifold diffeomorphic to {lean}`M`. -/
 theorem IsIteratedConnectedSum.trans_diffeomorph {k : ℕ} {P : Fin k → Type u}
     [∀ i, TopologicalSpace (P i)] [∀ i, T1Space (P i)]
     [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (P i)] (h : IsIteratedConnectedSum n P M)
@@ -426,7 +442,7 @@ open TauCeti
 variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   {M' : Type u} [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M']
 
-/-- **Being prime is invariant under diffeomorphism.** -/
+/-- *Being prime is invariant under diffeomorphism.* -/
 theorem isPrimeManifold_iff (φ : M ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ M') :
     IsPrimeManifold n M ↔ IsPrimeManifold n M' := by
   -- A diffeomorphism transports both the sphere condition and every decomposition.
@@ -437,7 +453,7 @@ theorem isPrimeManifold_iff (φ : M ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ M') :
       h.2 N₁ N₂ (hY.trans_diffeomorph φ.symm)⟩
   exact ⟨key φ, key φ.symm⟩
 
-/-- **Being a connected sum of a family is invariant under diffeomorphism.** -/
+/-- *Being a connected sum of a family is invariant under diffeomorphism.* -/
 theorem isIteratedConnectedSum_iff (φ : M ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ M') {k : ℕ} {P : Fin k → Type u}
     [∀ i, TopologicalSpace (P i)] [∀ i, T1Space (P i)]
     [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (P i)] :
@@ -453,8 +469,9 @@ section Single
 variable {n : ℕ} {M : Type} [TopologicalSpace M] [Nonempty M]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
 
-/-- **A manifold is the connected sum of itself alone**: a nonempty smooth `n`-manifold `M`
-diffeomorphic to `P 0` is the connected sum of the one-element family `P`, as `M ≃ P 0 # Sⁿ`. -/
+/-- *A manifold is the connected sum of itself alone*: a nonempty smooth {lean}`n`-manifold
+{lean}`M` diffeomorphic to {lean}`P 0` is the connected sum of the one-element family {lean}`P`, as
+$`M \simeq P(0) \# S^n`. -/
 theorem isIteratedConnectedSum_one (P : Fin 1 → Type) [∀ i, TopologicalSpace (P i)]
     [∀ i, T1Space (P i)] [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (P i)]
     [∀ i, IsManifold (𝓡 n) ∞ (P i)] (φ : P 0 ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ M) :

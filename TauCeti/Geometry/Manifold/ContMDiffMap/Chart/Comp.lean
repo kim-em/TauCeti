@@ -8,34 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation
 public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
 import TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of composition in the manifold weak Whitney topology
 
-Composition `C^n⟮J, N; I', P⟯ × C^n⟮I, M; J, N⟯ → C^n⟮I, M; I', P⟯` is continuous for the weak
-Whitney topologies, provided the models of the source and of the middle manifold are locally
-compact. No compactness of the manifolds themselves is needed. Postcomposition with a fixed map
-is continuous as soon as the source model is locally compact: the coordinate derivatives of the
-fixed outer map are continuous in the chart point alone.
+Composition
+$`C^n\langle J, N; I', P\rangle \times C^n\langle I, M; J, N\rangle \to C^n\langle I, M; I', P\rangle`
+is continuous for the weak Whitney topologies, provided the models of the source and of the middle
+manifold are locally compact. No compactness of the manifolds themselves is needed. Postcomposition
+with a fixed map is continuous as soon as the source model is locally compact: the coordinate
+derivatives of the fixed outer map are continuous in the chart point alone.
 
-The proof is local in the source. Reading `g ∘ f` in charts through a chart of `N` at the image
-point, the Faà di Bruno formula `iteratedFDerivWithin_comp_of_eventually_mem` expresses each
-coordinate derivative of `g ∘ f` through the coordinate derivatives of `g` and of `f` of no
-larger order (`ContMDiffMap.iteratedFDerivWithin_extChartAt_comp`). These depend continuously on
-the maps and the chart point jointly (`ContMDiffMap.tendsto_iteratedFDerivWithin_extChartAt`),
-and the Faà di Bruno composition depends continuously on them (`Filter.Tendsto.taylorComp`). A
-compactness argument over the compact set of a derivative test then gives continuity.
+The proof is local in the source. Reading $`g \circ f` in charts through a chart of $`N` at the
+image point, the Faà di Bruno formula {name}`iteratedFDerivWithin_comp_of_eventually_mem` expresses
+each coordinate derivative of $`g \circ f` through the coordinate derivatives of $`g` and of $`f` of
+no larger order ({forward}`ContMDiffMap.iteratedFDerivWithin_extChartAt_comp`). These depend
+continuously on the maps and the chart point jointly
+({name}`ContMDiffMap.tendsto_iteratedFDerivWithin_extChartAt`), and the Faà di Bruno composition
+depends continuously on them ({name}`Filter.Tendsto.taylorComp`). A compactness argument over the
+compact set of a derivative test then gives continuity.
 
 ## Main results
 
-* `ContMDiffMap.iteratedFDerivWithin_extChartAt_comp`: the Faà di Bruno formula for coordinate
-  derivatives of a composite, through any chart of the middle manifold.
-* `ContMDiffMap.continuous_comp_manifoldWeakWhitney`: composition is jointly continuous.
-* `ContMDiffMap.continuous_postcomp_manifoldWeakWhitney`: postcomposition with a fixed map is
-  continuous, without local compactness of the model of the middle manifold.
+* {forward}`ContMDiffMap.iteratedFDerivWithin_extChartAt_comp`: the Faà di Bruno formula for
+  coordinate derivatives of a composite, through any chart of the middle manifold.
+* {forward}`ContMDiffMap.continuous_comp_manifoldWeakWhitney`: composition is jointly continuous.
+* {forward}`ContMDiffMap.continuous_postcomp_manifoldWeakWhitney`: postcomposition with a fixed map
+  is continuous, without local compactness of the model of the middle manifold.
 
 The weak topology and the continuity properties of composition are treated in M. Hirsch,
-*Differential Topology*, GTM 33, Chapter 2; the coordinate computation is Mathlib's Faà di Bruno
+_Differential Topology_, GTM 33, Chapter 2; the coordinate computation is Mathlib's Faà di Bruno
 formula.
 -/
 
@@ -58,9 +63,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
   {P : Type*} [TopologicalSpace P] [ChartedSpace H' P] [IsManifold I' n P]
 
-/-- The Faà di Bruno formula in charts: a coordinate derivative of `g ∘ f` is the Taylor
-composition of the coordinate derivatives of `g` and of `f`, read through any chart of the middle
-manifold in which `f` is visible at the point. -/
+/-- The Faà di Bruno formula in charts: a coordinate derivative of $`g \circ f` is the Taylor
+composition of the coordinate derivatives of {lean}`g` and of {lean}`f`, read through any chart of
+the middle manifold in which {lean}`f` is visible at the point. -/
 theorem iteratedFDerivWithin_extChartAt_comp (g : C^n⟮J, N; I', P⟯) (f : C^n⟮I, M; J, N⟯)
     {x : M} {y : N} {z : P} {w : E} (hw : w ∈ (extChartAt I x).target)
     (hf : f ((extChartAt I x).symm w) ∈ (extChartAt J y).source)
@@ -89,9 +94,10 @@ theorem iteratedFDerivWithin_extChartAt_comp (g : C^n⟮J, N; I', P⟯) (f : C^n
     (hev.mono fun _ hv ↦ ψ.map_source hv) hm
 
 omit [IsManifold J n N] [IsManifold I' n P] in
-/-- The family `g` is controlled at the parameter `x₀` in the charts at `z`: wherever `g x₀` is
-visible in the chart at `z`, the maps `g x` stay visible there and their coordinate derivatives
-converge to those of `g x₀`, jointly in the parameter and the point of the middle chart. -/
+/-- The family {lean}`g` is controlled at the parameter {lean}`x₀` in the charts at {lean}`z`:
+wherever {lean}`g x₀` is visible in the chart at {lean}`z`, the maps $`g(x)` stay visible there and
+their coordinate derivatives converge to those of {lean}`g x₀`, jointly in the parameter and the
+point of the middle chart. -/
 private def TendstoInCharts {X : Type*} [TopologicalSpace X] (g : X → C^n⟮J, N; I', P⟯) (x₀ : X)
     (z : P) : Prop :=
   ∀ {y : N} {u₀ : F}, u₀ ∈ (extChartAt J y).target →
@@ -106,10 +112,10 @@ private def TendstoInCharts {X : Type*} [TopologicalSpace X] (g : X → C^n⟮J,
 
 variable [LocallyCompactSpace E]
 
-/-- The local form of continuity of `x ↦ g x ∘ f x`: a coordinate derivative test passed by
-`g x₀ ∘ f x₀` at a chart point is passed near that point by `g x ∘ f x` for all `x` near `x₀`.
-The inner family `f` is continuous at `x₀`; the outer family `g` is controlled in charts
-(`TendstoInCharts`). -/
+/-- The local form of continuity of $`x \mapsto g x \circ f x`: a coordinate derivative test passed
+by {lean}`g x₀ ∘ f x₀` at a chart point is passed near that point by $`g x \circ f x` for all
+{lean}`x` near {lean}`x₀`. The inner family {lean}`f` is continuous at {lean}`x₀`; the outer family
+{lean}`g` is controlled in charts ({name}`TendstoInCharts`). -/
 private theorem eventually_comp_mem_source_and_iteratedFDerivWithin_mem {X : Type*}
     [TopologicalSpace X] {g : X → C^n⟮J, N; I', P⟯} {f : X → C^n⟮I, M; J, N⟯} {x₀ : X}
     (hF : ContinuousAt f x₀) {x : M} {z : P}
@@ -169,8 +175,8 @@ private theorem eventually_comp_mem_source_and_iteratedFDerivWithin_mem {X : Typ
   rw [iteratedFDerivWithin_extChartAt_comp (g x₀) f₀ hw₀ hf₀ h₀ hm] at hV
   exact hcsrc.and (hlim.eventually_mem hV)
 
-/-- `x ↦ g x ∘ f x` is continuous for the manifold weak Whitney topology when `f` is continuous
-and `g` is controlled in charts (`TendstoInCharts`) at every parameter. -/
+/-- $`x \mapsto g x \circ f x` is continuous for the manifold weak Whitney topology when {lean}`f`
+is continuous and {lean}`g` is controlled in charts ({name}`TendstoInCharts`) at every parameter. -/
 private theorem continuous_comp_of_tendsto_iteratedFDerivWithin {X : Type*} [TopologicalSpace X]
     {g : X → C^n⟮J, N; I', P⟯} {f : X → C^n⟮I, M; J, N⟯} (hF : Continuous f)
     (hG : ∀ x₀ z, TendstoInCharts g x₀ z) :
@@ -186,7 +192,7 @@ private theorem continuous_comp_of_tendsto_iteratedFDerivWithin {X : Type*} [Top
   rw [nhds_prod_eq]
   exact (tendsto_id.prodMap (map_nhds_subtypeVal w).le).eventually h
 
-/-- Composition of `C^n` maps is jointly continuous for the manifold weak Whitney topologies,
+/-- Composition of $`C^n` maps is jointly continuous for the manifold weak Whitney topologies,
 provided the models of the source and of the middle manifold are locally compact. -/
 theorem continuous_comp_manifoldWeakWhitney [LocallyCompactSpace F] :
     Continuous (fun p : C^n⟮J, N; I', P⟯ × C^n⟮I, M; J, N⟯ ↦ p.1.comp p.2) := by
@@ -198,7 +204,7 @@ theorem continuous_comp_manifoldWeakWhitney [LocallyCompactSpace F] :
   · exact (tendsto_iteratedFDerivWithin_extChartAt hu₀ hg₀ hk).comp
       ((continuous_fst.tendsto _).prodMap tendsto_id)
 
-/-- Postcomposition with a fixed `C^n` map is continuous for the manifold weak Whitney
+/-- Postcomposition with a fixed $`C^n` map is continuous for the manifold weak Whitney
 topologies, provided the source model is locally compact. Unlike joint continuity of composition,
 this needs no local compactness of the model of the middle manifold. -/
 theorem continuous_postcomp_manifoldWeakWhitney (g : C^n⟮J, N; I', P⟯) :

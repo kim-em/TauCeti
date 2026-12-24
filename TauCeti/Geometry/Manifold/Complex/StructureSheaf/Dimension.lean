@@ -11,25 +11,28 @@ public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.Complex.Analytic
 
+set_option doc.verso true
+
 /-!
 # A lower bound for the dimension of holomorphic local rings
 
-The Krull dimension of the holomorphic stalk at any point of a finite-dimensional complex
-manifold without boundary is at least the complex dimension of its model. Restricting germs
-to a coordinate hyperplane is surjective and kills a nonzero coordinate germ. Since the ambient
-stalk is a domain, adjoining a complex coordinate therefore increases Krull dimension by at
-least one, by Mathlib's `ringKrullDim_succ_le_of_surjective`. Induction, complex linear changes
-of coordinates and local chart pullback give the lower bound without assuming Noetherianity.
+The Krull dimension of the holomorphic stalk at any point of a finite-dimensional complex manifold
+without boundary is at least the complex dimension of its model. Restricting germs to a coordinate
+hyperplane is surjective and kills a nonzero coordinate germ. Since the ambient stalk is a domain,
+adjoining a complex coordinate therefore increases Krull dimension by at least one, by Mathlib's
+{name}`ringKrullDim_succ_le_of_surjective`. Induction, complex linear changes of coordinates and
+local chart pullback give the lower bound without assuming Noetherianity.
 
-The result concerns the actual holomorphic structure-sheaf stalk, not a formal power-series
-ring, and is also exported for Mathlib's native complex-smooth stalk via `smoothStalkIso`.
-It supplies the geometric lower bound needed when comparing local-ring dimension with the
-dimension of the cotangent space. It does not assert the upper bound.
+The result concerns the actual holomorphic structure-sheaf stalk, not a formal power-series ring,
+and is also exported for Mathlib's native complex-smooth stalk via
+{forward}`TauCeti.holomorphicStructureSheaf.smoothStalkIso`. It supplies the geometric lower bound
+needed when comparing local-ring dimension with the dimension of the cotangent space. It does not
+assert the upper bound.
 
 ## References
 
-* R. C. Gunning and H. Rossi, *Analytic Functions of Several Complex Variables*, Chapter II.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter II.
+* R. C. Gunning and H. Rossi, _Analytic Functions of Several Complex Variables_, Chapter II.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter II.
 -/
 
 public noncomputable section

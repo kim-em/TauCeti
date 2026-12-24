@@ -9,16 +9,20 @@ public import TauCeti.Analysis.Complex.UnitDisc.RotatingLine.Boundary
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc.HalfTwist
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 import TauCeti.Geometry.Manifold.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth scalar Cauchy–Riemann kernel on the bordered unit disc
 
-The bordered disc with Cayley charts has its ordinary holomorphic structure on the interior.
-For the scalar boundary line of half-twist `k`, holomorphic functions smooth up to the boundary
-are exactly the conjugate-reciprocal polynomials given by the Fourier classification
-(`TauCeti.mem_smoothUnitClosedDiscCauchyRiemannKernel_iff_exists_eval`). The equivalence
-`TauCeti.conjReciprocalPolynomialsEquivSmoothUnitClosedDiscCauchyRiemannKernel` is evaluation in
-the original complex coordinate, and the real dimension is `(k + 1).toNat`.
+The bordered disc with Cayley charts has its ordinary holomorphic structure on the interior. For the
+scalar boundary line of half-twist $`k`, holomorphic functions smooth up to the boundary are exactly
+the conjugate-reciprocal polynomials given by the Fourier classification
+({forward}`TauCeti.mem_smoothUnitClosedDiscCauchyRiemannKernel_iff_exists_eval`). The equivalence
+{forward}`TauCeti.conjReciprocalPolynomialsEquivSmoothUnitClosedDiscCauchyRiemannKernel` is
+evaluation in the original complex coordinate, and the real dimension is
+{forward_lean (ns := TauCeti)}`((k : ℤ) + 1).toNat`.
 -/
 
 public noncomputable section
@@ -34,7 +38,7 @@ local notation "U" => unitBallOpens ℂ
 local notation "IntD" => borderedInterior 𝕔𝔻
 
 /-- The real subspace of functions smooth on the bordered disc, holomorphic on its interior,
-and with boundary values on the half-twist line of exponent `k`. -/
+and with boundary values on the half-twist line of exponent {lean}`k`. -/
 def smoothUnitClosedDiscCauchyRiemannKernel (k : ℤ) : Submodule ℝ (𝕔𝔻 → ℂ) where
   carrier := {g | ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ, ℂ) ∞ g ∧
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (g ∘ (Subtype.val : IntD → 𝕔𝔻)) ∧
@@ -65,8 +69,8 @@ theorem smoothUnitClosedDiscCauchyRiemannKernel.ext {k : ℤ}
     (h : ∀ z, (f : 𝕔𝔻 → ℂ) z = (g : 𝕔𝔻 → ℂ) z) : f = g :=
   Subtype.ext (_root_.funext h)
 
-/-- A smooth function belongs to the kernel precisely when its native `∂bar` vanishes on the
-interior and its boundary values lie on the actual half-twist real line. -/
+/-- A smooth function belongs to the kernel precisely when its native $`\bar{\partial}` vanishes on
+the interior and its boundary values lie on the actual half-twist real line. -/
 theorem mem_smoothUnitClosedDiscCauchyRiemannKernel_iff_dbarFunction_eq_zero_and_exists_eq_fiberMap
     {k : ℤ} {g : 𝕔𝔻 → ℂ} :
     g ∈ smoothUnitClosedDiscCauchyRiemannKernel k ↔
@@ -123,7 +127,7 @@ private theorem mem_unitDiscCauchyRiemannKernel_of_smooth {k : ℤ} {g : 𝕔�
     rw [hq] at h
     exact (hu z).trans (h.trans (congrArg (fun v ↦ w ^ k * conj v) (hu z).symm))
 
-/-- Evaluation of a conjugate-reciprocal polynomial of degree at most `k` is a smooth solution
+/-- Evaluation of a conjugate-reciprocal polynomial of degree at most {lean}`k` is a smooth solution
 on the bordered disc. -/
 theorem polynomial_mem_smoothUnitClosedDiscCauchyRiemannKernel {k : ℤ} {p : Polynomial ℂ}
     (hp : p ∈ conjReciprocalPolynomials k) :
@@ -199,7 +203,7 @@ theorem eval_conjReciprocalPolynomialsEquivSmoothUnitClosedDiscCauchyRiemannKern
     LinearEquiv.apply_symm_apply]
 
 /-- The smooth solutions on the bordered disc are exactly the evaluations of
-conjugate-reciprocal polynomials of degree at most `k`. -/
+conjugate-reciprocal polynomials of degree at most {lean}`k`. -/
 theorem mem_smoothUnitClosedDiscCauchyRiemannKernel_iff_exists_eval {k : ℤ} {g : 𝕔𝔻 → ℂ} :
     g ∈ smoothUnitClosedDiscCauchyRiemannKernel k ↔
       ∃ p ∈ conjReciprocalPolynomials k, (fun z : 𝕔𝔻 ↦ p.eval (z : ℂ)) = g := by
@@ -214,7 +218,7 @@ instance finiteDimensional_smoothUnitClosedDiscCauchyRiemannKernel (k : ℤ) :
     FiniteDimensional ℝ (smoothUnitClosedDiscCauchyRiemannKernel k) :=
   (smoothUnitClosedDiscCauchyRiemannKernelEquivUnitDiscCauchyRiemannKernel k).symm.finiteDimensional
 
-/-- The real dimension of the smooth half-twist kernel is `(k + 1).toNat`, including all
+/-- The real dimension of the smooth half-twist kernel is {lean}`(k + 1).toNat`, including all
 negative twists. -/
 theorem finrank_smoothUnitClosedDiscCauchyRiemannKernel (k : ℤ) :
     Module.finrank ℝ (smoothUnitClosedDiscCauchyRiemannKernel k) = (k + 1).toNat :=

@@ -9,67 +9,81 @@ public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.SchottkyDoub
 public import TauCeti.Topology.VectorBundle.FiniteRank.DoubleAlong
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 public import Mathlib.Geometry.Manifold.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The doubled bundle over the Schottky double
 
-Let `M` be a Riemann surface with boundary and `C` a complex point-indexed core over `M` whose
-transitions are real at the boundary points (`TauCeti.FiniteRankBundleCore.IsRealAlong`). The real
-coordinate subspaces over the boundary form a maximal totally real subbundle `F`, and the pair
-`(C, F)` is a bundle pair in the sense of McDuff and Salamon.
+Let $`M` be a Riemann surface with boundary and $`C` a complex point-indexed core over $`M` whose
+transitions are real at the boundary points ({name}`TauCeti.FiniteRankBundleCore.IsRealAlong`). The
+real coordinate subspaces over the boundary form a maximal totally real subbundle $`F`, and the pair
+$`(C, F)` is a bundle pair in the sense of McDuff and Salamon.
 
-`TauCeti.SchottkyDouble.doubledBundleCore C hC` is the doubled bundle `E_F` over the Schottky double
-`TauCeti.SchottkyDouble M`: the core `C` on the first copy of `M` glued along the boundary to its
-conjugate on the second copy, through the antilinear involution of `C` over the boundary with
-fixed set `F`. It is `TauCeti.FiniteRankBundleCore.doubleAlong` along the boundary
-(`doubledBundleCore_eq`), and `TauCeti.SchottkyDouble M` is a reducible abbreviation of the double
-along the boundary, so after rewriting with `doubledBundleCore_eq` the general API applies:
+{forward}`TauCeti.SchottkyDouble.doubledBundleCore` applied to $`C` and $`hC` is the doubled bundle
+$`E_F` over the Schottky double {name}`TauCeti.SchottkyDouble` of $`M`: the core $`C` on the first
+copy of $`M` glued along the boundary to its conjugate on the second copy, through the antilinear
+involution of $`C` over the boundary with fixed set $`F`. It is
+{name}`TauCeti.FiniteRankBundleCore.doubleAlong` along the boundary
+({forward (full := TauCeti.SchottkyDouble.doubledBundleCore_eq)}`doubledBundleCore_eq`), and
+{name}`TauCeti.SchottkyDouble` of $`M` is a reducible abbreviation of the double along the boundary,
+so after rewriting with
+{forward (full := TauCeti.SchottkyDouble.doubledBundleCore_eq)}`doubledBundleCore_eq` the general
+API applies:
 
-* `TauCeti.FiniteRankBundleCore.doubleAlongInlIso` and
-  `TauCeti.FiniteRankBundleCore.doubleAlongInrIso`: the doubled bundle is `C` on the first copy and
-  its conjugate on the second copy.
-* `TauCeti.FiniteRankBundleCore.doubleAlongSwap`: the lift of the antiholomorphic involution
-  `TauCeti.DoubleAlong.swap` of the Schottky double to a conjugate-linear involution of the
-  doubled bundle (`proj_doubleAlongSwap`, `doubleAlongSwap_doubleAlongSwap`).
-* `TauCeti.FiniteRankBundleCore.doubleAlongSwap_mk_inl_eq_self_iff`: over a boundary point the
-  fixed vectors of the lift are exactly the vectors of `F`.
+* {name}`TauCeti.FiniteRankBundleCore.doubleAlongInlIso` and
+  {name}`TauCeti.FiniteRankBundleCore.doubleAlongInrIso`: the doubled bundle is $`C` on the first
+  copy and its conjugate on the second copy.
+* {name}`TauCeti.FiniteRankBundleCore.doubleAlongSwap`: the lift of the antiholomorphic involution
+  {name}`TauCeti.DoubleAlong.swap` of the Schottky double to a conjugate-linear involution of the
+  doubled bundle
+  ({name (full := TauCeti.FiniteRankBundleCore.proj_doubleAlongSwap)}`proj_doubleAlongSwap`,
+  {name (full := TauCeti.FiniteRankBundleCore.doubleAlongSwap_doubleAlongSwap)}`doubleAlongSwap_doubleAlongSwap`).
+* {name}`TauCeti.FiniteRankBundleCore.doubleAlongSwap_mk_inl_eq_self_iff`: over a boundary point the
+  fixed vectors of the lift are exactly the vectors of $`F`.
 
 ## Smoothness through a collar projection
 
-The doubled transitions are the transitions of `C` on the first copy and their conjugates on the
+The doubled transitions are the transitions of $`C` on the first copy and their conjugates on the
 second copy, so they are continuous but in general not differentiable across the seam. They are
-smooth when `C` is constant along the fibres of a collar projection near the boundary:
+smooth when $`C` is constant along the fibres of a collar projection near the boundary:
 
-* `TauCeti.SchottkyDouble.contMDiffOn_of_eq_sheets_of_collar`: an operator-valued function on the
-  Schottky double which, over an open set `S ⊆ M`, is `g` on the first copy and the intrinsic
-  conjugate of `g` on the second copy is real `C^n` on the preimage of `S` under the fold, if `g`
-  is real `C^n` on `S` and, on `U ∩ S`, constant along the fibres of a map `ρ` from an open
-  neighbourhood `U` of the boundary which maps `U` into the boundary and `U ∩ S` into `S`, and is
-  `C^n` when read on the double through the fold.
-* `TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`: if the transitions of `C` are
-  real `C^n` on `M`, and constant along the fibres of such a `ρ`, then the transitions of the
-  doubled bundle are real `C^n` on the Schottky double.
-* `TauCeti.SchottkyDouble.contMDiffOn_inChartCoordinates_doubleAlongMap`: likewise, if the chart
-  expressions of a bundle map `φ` real over the boundary are real `C^n` and constant along the
-  fibres of such a `ρ`, then the chart expressions of the doubled bundle map
-  `TauCeti.FiniteRankBundleCore.doubleAlongMap φ` are real `C^n` on the Schottky double.
-* `TauCeti.SchottkyDouble.contMDiff_doubleAlongSwap`: the lifted involution is real `C^n` on the
-  total space of the doubled bundle, with no regularity hypothesis on `C`, so it is a real `C^n`
-  diffeomorphism (`TauCeti.SchottkyDouble.doubleAlongSwapDiffeomorph`), its own inverse.
+* {forward}`TauCeti.SchottkyDouble.contMDiffOn_of_eq_sheets_of_collar`: an operator-valued function
+  on the Schottky double which, over an open set $`S \subseteq M`, is $`g` on the first copy and the
+  intrinsic conjugate of $`g` on the second copy is real $`C^n` on the preimage of $`S` under the
+  fold, if $`g` is real $`C^n` on $`S` and, on $`U \cap S`, constant along the fibres of a map
+  $`\rho` from an open neighbourhood $`U` of the boundary which maps $`U` into the boundary and
+  $`U \cap S` into $`S`, and is $`C^n` when read on the double through the fold.
+* {forward}`TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`: if the transitions of
+  $`C` are real $`C^n` on $`M`, and constant along the fibres of such a $`\rho`, then the
+  transitions of the doubled bundle are real $`C^n` on the Schottky double.
+* {forward}`TauCeti.SchottkyDouble.contMDiffOn_inChartCoordinates_doubleAlongMap`: likewise, if the
+  chart expressions of a bundle map $`\varphi` real over the boundary are real $`C^n` and constant
+  along the fibres of such a $`\rho`, then the chart expressions of the doubled bundle map
+  {name}`TauCeti.FiniteRankBundleCore.doubleAlongMap` applied to $`φ` are real $`C^n` on the
+  Schottky double.
+* {forward}`TauCeti.SchottkyDouble.contMDiff_doubleAlongSwap`: the lifted involution is real $`C^n`
+  on the total space of the doubled bundle, with no regularity hypothesis on $`C`, so it is a real
+  $`C^n` diffeomorphism ({forward}`TauCeti.SchottkyDouble.doubleAlongSwapDiffeomorph`), its own
+  inverse.
 
-If `M` is Hausdorff (`T2Space`) and second countable (`SecondCountableTopology`) with compact
-boundary, every bundle pair `(C, F)` with real `C^n` transitions is isomorphic, by an isomorphism
-with real `C^n` chart operators in both directions which commutes with conjugation over the
-boundary, to a bundle pair with real `C^n` transitions and smooth doubled transitions, real `C^n`
-on the Schottky double
-(`TauCeti.SchottkyDouble.exists_iso_contMDiffOn_coordChange_doubledBundleCore`, in
-`TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle.CollarForm`). Its doubled
-bundle is isomorphic to `doubledBundleCore C hC`, compatibly with the lifted involutions, through
-`TauCeti.FiniteRankBundleCore.doubleAlongIso`, whatever choices the collar form was built from.
+If $`M` is Hausdorff ({name}`T2Space`) and second countable ({name}`SecondCountableTopology`) with
+compact boundary, every bundle pair $`(C, F)` with real $`C^n` transitions is isomorphic, by an
+isomorphism with real $`C^n` chart operators in both directions which commutes with conjugation over
+the boundary, to a bundle pair with real $`C^n` transitions and smooth doubled transitions, real
+$`C^n` on the Schottky double
+({name (scope := "TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle.CollarForm")}`TauCeti.SchottkyDouble.exists_iso_contMDiffOn_coordChange_doubledBundleCore`,
+in
+{module -checked}`TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle.CollarForm`).
+Its doubled bundle is isomorphic to {forward}`TauCeti.SchottkyDouble.doubledBundleCore` applied
+to $`C` and $`hC`, compatibly with the lifted involutions, through
+{name}`TauCeti.FiniteRankBundleCore.doubleAlongIso`, whatever choices the collar form was built
+from.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.3.
 -/
 
@@ -82,9 +96,9 @@ namespace TauCeti.SchottkyDouble
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
   [IsManifold closedUpperHalfPlaneModel 1 M]
 
-/-- The doubled bundle `E_F` over the Schottky double of a Riemann surface with boundary `M`, for a
-complex core `C` over `M` whose transitions are real at the boundary: `C` on the first copy of `M`
-and its conjugate on the second copy, glued along the boundary. -/
+/-- The doubled bundle $`E_F` over the Schottky double of a Riemann surface with boundary {lean}`M`,
+for a complex core {lean}`C` over {lean}`M` whose transitions are real at the boundary: {lean}`C` on
+the first copy of {lean}`M` and its conjugate on the second copy, glued along the boundary. -/
 noncomputable def doubledBundleCore (C : FiniteRankBundleCore ℂ M)
     (hC : C.IsRealAlong (borderedInterior M : Set M)ᶜ) :
     FiniteRankBundleCore ℂ (SchottkyDouble M) :=
@@ -109,9 +123,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [StarAddMonoid
   [NormedSpace ℂ F] [StarAddMonoid F] [StarModule ℂ F] [ContinuousStar F]
 
 open Filter Topology WithConv in
-/-- Off the seam, an operator-valued function on the Schottky double which is `g` on the first copy
-and its intrinsic conjugate on the second copy is `C^n` where `g` is: the fold is a local
-diffeomorphism onto the interior, followed on the second copy by conjugation of operators. -/
+/-- Off the seam, an operator-valued function on the Schottky double which is {lean}`g` on the first
+copy and its intrinsic conjugate on the second copy is $`C^n` where {lean}`g` is: the fold is a
+local diffeomorphism onto the interior, followed on the second copy by conjugation of operators. -/
 private theorem contMDiffAt_of_eq_sheets_of_mem_borderedInterior {n : ℕ∞ω} {S : Set M}
     (hS : IsOpen S) {g : M → E →L[ℂ] F} {h : SchottkyDouble M → E →L[ℂ] F}
     (hl : ∀ x ∈ S, h (DoubleAlong.inl A x) = g x)
@@ -146,14 +160,16 @@ private theorem contMDiffAt_of_eq_sheets_of_mem_borderedInterior {n : ℕ∞ω} 
       Function.comp_apply, DoubleAlong.fold_inr]
 
 open Filter Topology WithConv in
-/-- **Smoothness on the Schottky double through a collar projection.** Let `h` be an
-operator-valued function on the Schottky double which, over an open set `S ⊆ M`, is `g` on the
-first copy of `M` and the intrinsic conjugate `star ∘ g ∘ star` of `g` on the second copy. Let `g`
-be real `C^n` on `S`, and let `ρ : M → M` be a collar projection on an open neighbourhood `U` of the
-boundary: it maps `U` into the boundary and `U ∩ S` into `S`, it is `C^n` when read on the double
-through the fold, and `g` is constant along its fibres in `U ∩ S`. Then `h` is real `C^n` on the
-preimage of `S` under the fold. Applied to the transitions of a bundle pair this is
-`contMDiffOn_coordChange_doubledBundleCore`. -/
+/-- *Smoothness on the Schottky double through a collar projection.* Let {lean}`h` be an
+operator-valued function on the Schottky double which, over an open set $`S \subseteq M`, is
+{lean}`g` on the first copy of {lean}`M` and the intrinsic conjugate
+$`\operatorname{star} \circ g \circ \operatorname{star}` of {lean}`g` on the second copy. Let
+{lean}`g` be real $`C^n` on {lean}`S`, and let $`\rho : M \to M` be a collar projection on an open
+neighbourhood {lean}`U` of the boundary: it maps {lean}`U` into the boundary and $`U \cap S` into
+{lean}`S`, it is $`C^n` when read on the double through the fold, and {lean}`g` is constant along
+its fibres in $`U \cap S`. Then {lean}`h` is real $`C^n` on the preimage of {lean}`S` under the
+fold. Applied to the transitions of a bundle pair this is
+{forward}`contMDiffOn_coordChange_doubledBundleCore`. -/
 theorem contMDiffOn_of_eq_sheets_of_collar {n : ℕ∞ω} {S : Set M} (hS : IsOpen S)
     {g : M → E →L[ℂ] F} (hg : ContMDiffOn closedUpperHalfPlaneModel 𝓘(ℝ, E →L[ℂ] F) n g S)
     {h : SchottkyDouble M → E →L[ℂ] F} (hl : ∀ x ∈ S, h (DoubleAlong.inl A x) = g x)
@@ -193,14 +209,15 @@ theorem contMDiffOn_of_eq_sheets_of_collar {n : ℕ∞ω} {S : Set M} (hS : IsOp
 
 end Collar
 
-/-- **Smoothness of the doubled bundle through a collar projection.** Let the transitions of `C` be
-real `C^n` on `M`, and let `ρ : M → M` be a collar projection on an open neighbourhood `U` of the
-boundary: it maps `U` into the boundary, it is `C^n` when read on the Schottky double through the
-fold, and the transitions of `C` are constant along its fibres in `U`. Then the transitions of the
-doubled bundle are real `C^n` on the Schottky double.
+/-- *Smoothness of the doubled bundle through a collar projection.* Let the transitions of {lean}`C`
+be real $`C^n` on {lean}`M`, and let $`\rho : M \to M` be a collar projection on an open
+neighbourhood {lean}`U` of the boundary: it maps {lean}`U` into the boundary, it is $`C^n` when read
+on the Schottky double through the fold, and the transitions of {lean}`C` are constant along its
+fibres in {lean}`U`. Then the transitions of the doubled bundle are real $`C^n` on the Schottky
+double.
 
-The doubled transitions are those of `C` on the first copy and their conjugates on the second copy,
-so this is `contMDiffOn_of_eq_sheets_of_collar`. -/
+The doubled transitions are those of {lean}`C` on the first copy and their conjugates on the second
+copy, so this is {name}`contMDiffOn_of_eq_sheets_of_collar`. -/
 theorem contMDiffOn_coordChange_doubledBundleCore (C : FiniteRankBundleCore ℂ M)
     (hC : C.IsRealAlong (borderedInterior M : Set M)ᶜ) {n : ℕ∞ω}
     (hg : ∀ i j, ContMDiffOn closedUpperHalfPlaneModel
@@ -239,16 +256,17 @@ theorem contMDiffOn_coordChange_doubledBundleCore (C : FiniteRankBundleCore ℂ 
       obtain ⟨hρi, hρj, hρg⟩ := hCρ _ _ x hx.1 hx.2.1 hx.2.2
       exact ⟨⟨hρi, hρj⟩, hρg⟩
 
-/-- **Smoothness of a doubled bundle map through a collar projection.** Let `φ : C ⟶ C'` be a
-bundle map between complex cores real along the boundary, whose fibre maps over the boundary commute
-with coordinatewise conjugation. Let its chart expressions be real `C^n` on `M`, and constant along
-the fibres of a collar projection `ρ : M → M` on an open neighbourhood `U` of the boundary, as in
-`contMDiffOn_coordChange_doubledBundleCore`. Then the chart expressions of the doubled bundle map
-`FiniteRankBundleCore.doubleAlongMap φ` are real `C^n` on the Schottky double.
+/-- *Smoothness of a doubled bundle map through a collar projection.* Let
+$`\varphi : C \longrightarrow C'` be a bundle map between complex cores real along the boundary,
+whose fibre maps over the boundary commute with coordinatewise conjugation. Let its chart
+expressions be real $`C^n` on {lean}`M`, and constant along the fibres of a collar projection
+$`\rho : M \to M` on an open neighbourhood {lean}`U` of the boundary, as in
+{name}`contMDiffOn_coordChange_doubledBundleCore`. Then the chart expressions of the doubled bundle
+map {name}`FiniteRankBundleCore.doubleAlongMap` of {lean}`φ` are real $`C^n` on the Schottky double.
 
-The doubled chart expressions are those of `φ` on the first copy and their conjugates on the second
-copy (`FiniteRankBundleCore.inChartCoordinates_doubleAlong_conjExtend`), so this is
-`contMDiffOn_of_eq_sheets_of_collar`. -/
+The doubled chart expressions are those of {lean}`φ` on the first copy and their conjugates on the
+second copy ({name}`FiniteRankBundleCore.inChartCoordinates_doubleAlong_conjExtend`), so this is
+{name}`contMDiffOn_of_eq_sheets_of_collar`. -/
 theorem contMDiffOn_inChartCoordinates_doubleAlongMap {C C' : FiniteRankBundleCore ℂ M}
     (hC : C.IsRealAlong A) (hC' : C'.IsRealAlong A) (φ : C ⟶ C')
     (hφ : ∀ a ∈ A, ∀ v, φ.fiberMap a (star v) = star (φ.fiberMap a v)) {n : ℕ∞ω}
@@ -291,10 +309,10 @@ theorem contMDiffOn_inChartCoordinates_doubleAlongMap {C C' : FiniteRankBundleCo
     exact FiniteRankBundleCore.inChartCoordinates_doubleAlong_conjExtend hC hC' φ i j y
 
 open Bundle Filter Topology in
-/-- **The lifted involution is smooth.** The lift `FiniteRankBundleCore.doubleAlongSwap` of the
-sheet swap to the doubled bundle is real `C^n` on the total space for every `n`. In the
+/-- *The lifted involution is smooth.* The lift {name}`FiniteRankBundleCore.doubleAlongSwap` of the
+sheet swap to the doubled bundle is real $`C^n` on the total space for every {lean}`n`. In the
 trivialization at a point it is coordinatewise conjugation of the coordinates in the
-trivialization at the swapped point, so no regularity of the transitions of `C` is needed. -/
+trivialization at the swapped point, so no regularity of the transitions of {lean}`C` is needed. -/
 theorem contMDiff_doubleAlongSwap (C : FiniteRankBundleCore ℂ M) (hC : C.IsRealAlong A)
     {n : ℕ∞ω} :
     ContMDiff (𝓘(ℝ, ℂ).prod 𝓘(ℝ, Fin (C.doubleAlong hC).rank → ℂ))
@@ -317,8 +335,8 @@ theorem contMDiff_doubleAlongSwap (C : FiniteRankBundleCore ℂ M) (hC : C.IsRea
   exact FiniteRankBundleCore.doubleAlongCoordChange_swap C hC (D.mem_baseSet_self q.proj) hq
     q.snd
 
-/-- The lifted sheet swap on the double is a real `C^n` diffeomorphism of the native total
-space. Its underlying equivalence is the conjugation lift `FiniteRankBundleCore.doubleAlongSwap`. -/
+/-- The lifted sheet swap on the double is a real $`C^n` diffeomorphism of the native total space.
+Its underlying equivalence is the conjugation lift {name}`FiniteRankBundleCore.doubleAlongSwap`. -/
 noncomputable def doubleAlongSwapDiffeomorph (C : FiniteRankBundleCore ℂ M) (hC : C.IsRealAlong A)
     (n : ℕ∞ω) :
     (C.doubleAlong hC).core.TotalSpace ≃ₘ^n⟮

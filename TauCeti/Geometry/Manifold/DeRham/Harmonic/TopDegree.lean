@@ -9,96 +9,111 @@ public import TauCeti.Geometry.Manifold.DeRham.Harmonic.Green
 import TauCeti.Geometry.Manifold.DeRham.Harmonic.DegreeZero
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic projection, Green operator and primitive selector in the top degree
 
-Let `M` be a compact oriented Riemannian manifold without boundary, modelled on `ℝⁿ`, of dimension
-`m = k + 1 ≥ 1`. The Green operator and the primitive selector of
-`TauCeti.Geometry.Manifold.DeRham.Harmonic.Green` are built in the intermediate degrees. This file
-builds them on the top-degree forms, where every form is closed and the Hodge Laplacian is
-`Δ = dd*`, so that together they give a primitive selector `S = d* ∘ G` on smooth forms of every
-positive degree. In dimension two this is the degree in which Moser's argument deforms area forms.
+Let $`M` be a compact oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`, of
+dimension $`m = k + 1 \ge 1`. The Green operator and the primitive selector of
+{module}`TauCeti.Geometry.Manifold.DeRham.Harmonic.Green` are built in the intermediate degrees.
+This file builds them on the top-degree forms, where every form is closed and the Hodge Laplacian is
+$`\Delta = dd^*`, so that together they give a primitive selector $`S = d^* \circ G` on smooth forms
+of every positive degree. In dimension two this is the degree in which Moser's argument deforms area
+forms.
 
-**The harmonic projection.** Every top form `φ` is closed, and by the Hodge theorem its de Rham
-class has exactly one harmonic representative. The **harmonic projection**
-`H : Ωᵐ(M) → ℋᵐ(M)` (`TauCeti.harmonicProjectionTop`) sends `φ` to that representative, so `H φ`
-is the unique harmonic form with `φ - H φ` exact (`TauCeti.harmonicProjectionTop_eq_iff`), and `H`
-vanishes exactly on the exact forms (`TauCeti.ker_harmonicProjectionTop`). An exact form is
-orthogonal to the coclosed, in particular to the harmonic, forms, so `H` is the orthogonal
-projection onto the harmonic forms for the pairing `∫_M ⟨α, β⟩ vol`
-(`TauCeti.integralTopForm_inner_sub_harmonicProjectionTop_eq_zero`). It preserves integrals,
-`∫_M H φ = ∫_M φ` (`TauCeti.integralTopForm_harmonicProjectionTop`). On a connected manifold the
-harmonic top forms are the constant multiples of the volume form
-(`TauCeti.mem_harmonicForms_top_iff_of_preconnectedSpace`), so this determines `H φ`.
+*The harmonic projection.* Every top form $`\varphi` is closed, and by the Hodge theorem its de Rham
+class has exactly one harmonic representative. The *harmonic projection*
+$`H : \Omega^m(M) \to \mathcal{H}^m(M)` ({forward}`TauCeti.harmonicProjectionTop`) sends $`\varphi`
+to that representative, so $`H \varphi` is the unique harmonic form with $`\varphi - H \varphi`
+exact ({forward}`TauCeti.harmonicProjectionTop_eq_iff`), and $`H` vanishes exactly on the exact
+forms ({forward}`TauCeti.ker_harmonicProjectionTop`). An exact form is orthogonal to the coclosed,
+in particular to the harmonic, forms, so $`H` is the orthogonal projection onto the harmonic forms
+for the pairing $`\int_M \langle\alpha, \beta\rangle \operatorname{vol}`
+({forward}`TauCeti.integralTopForm_inner_sub_harmonicProjectionTop_eq_zero`). It preserves
+integrals, $`\int_M H \varphi = \int_M \varphi`
+({forward}`TauCeti.integralTopForm_harmonicProjectionTop`). On a connected manifold the harmonic top
+forms are the constant multiples of the volume form
+({name}`TauCeti.mem_harmonicForms_top_iff_of_preconnectedSpace`), so this determines $`H \varphi`.
 
-**The Poisson equation.** An exact top form `η = dα` is `Δβ = dd*β` for a top form `β`
-(`TauCeti.range_hodgeLaplacian_eq_ker_harmonicProjectionTop`). Indeed, by the Hodge decomposition
-in the degree `m - 1` (`TauCeti.harmonicForms_sup_exactForms_sup_coexactForms_eq_top`, or
-`TauCeti.harmonicForms_sup_coexactForms_eq_top_zero` when `m = 1`), `α` is a closed form plus a
-coexact form `d*β`, so `dα = dd*β`.
+*The Poisson equation.* An exact top form $`\eta = d\alpha` is $`\Delta\beta = dd^*\beta` for a top
+form $`\beta` ({forward}`TauCeti.range_hodgeLaplacian_eq_ker_harmonicProjectionTop`). Indeed, by the
+Hodge decomposition in the degree $`m - 1`
+({name}`TauCeti.harmonicForms_sup_exactForms_sup_coexactForms_eq_top`, or
+{name}`TauCeti.harmonicForms_sup_coexactForms_eq_top_zero` when $`m = 1`), $`\alpha` is a closed
+form plus a coexact form $`d\cdot\beta`, so $`d\alpha = dd^*\beta`.
 
-**The Green operator and the primitive selector.** Hence `Δ` restricts to a linear automorphism
-of the forms with zero harmonic projection, and the **Green operator** `G`
-(`TauCeti.greenOperatorTop`) is its inverse applied to `φ - H φ`: `G φ` is the unique top form
-with `H (G φ) = 0` and `Δ (G φ) = φ - H φ` (`TauCeti.greenOperatorTop_eq_iff`). The **primitive
-selector** `S = d* ∘ G` (`TauCeti.primitiveSelectorTop`) sends top forms to coexact forms of degree
-`m - 1`, with `d (S φ) = dd*Gφ = ΔGφ = φ - H φ` (`TauCeti.mextDerivₗ_primitiveSelectorTop`). So it
-is a linear right inverse of the exterior derivative on exact forms
-(`TauCeti.mextDerivₗ_primitiveSelectorTop_of_mem_exactForms`), and `S η` is the only coexact
-primitive of an exact form `η` (`TauCeti.primitiveSelectorTop_eq_of_mem_coexactForms`).
-The Green operators of the two top degrees commute with `d` and `d*`:
-`G (dα) = d (G α)` and `G (d*β) = d* (G β)` (`TauCeti.greenOperatorTop_mextDerivₗ`,
-`TauCeti.greenOperator_codifferential_eq_codifferential_greenOperatorTop`).
+*The Green operator and the primitive selector.* Hence $`\Delta` restricts to a linear automorphism
+of the forms with zero harmonic projection, and the *Green operator* $`G`
+({forward}`TauCeti.greenOperatorTop`) is its inverse applied to $`\varphi - H \varphi`: $`G \varphi`
+is the unique top form with $`H(G(\varphi)) = 0` and $`\Delta(G(\varphi)) = \varphi - H(\varphi)`
+({forward}`TauCeti.greenOperatorTop_eq_iff`). The *primitive selector* $`S = d^* \circ G`
+({forward}`TauCeti.primitiveSelectorTop`) sends top forms to coexact forms of degree $`m - 1`, with
+$`d(S(\varphi)) = dd^*G\varphi = \Delta G\varphi = \varphi - H(\varphi)`
+({forward}`TauCeti.mextDerivₗ_primitiveSelectorTop`). So it is a linear right inverse of the
+exterior derivative on exact forms
+({forward}`TauCeti.mextDerivₗ_primitiveSelectorTop_of_mem_exactForms`), and $`S \eta` is the only
+coexact primitive of an exact form $`\eta`
+({forward}`TauCeti.primitiveSelectorTop_eq_of_mem_coexactForms`). The Green operators of the two top
+degrees commute with $`d` and $`d^*`: $`G(d\alpha) = d(G(\alpha))` and
+$`G(d\cdot\beta) = d^*(G(\beta))` ({forward}`TauCeti.greenOperatorTop_mextDerivₗ`,
+{forward}`TauCeti.greenOperator_codifferential_eq_codifferential_greenOperatorTop`).
 
-**The `L²` classes.** The `L²` realization of `Δ = dd*` on top forms is `(d*_w)† d*_w`, for the
-weak codifferential `d*_w` (`TauCeti.L2Form.weakCodifferential`), and its kernel consists of the
-weakly coclosed forms. A smooth top form is weakly coclosed exactly when it is harmonic
-(`TauCeti.toL2Form_mem_ker_weakCodifferential_iff_mem_harmonicForms`), and exact forms are
-orthogonal to the weakly coclosed forms. So the `L²` class of `H φ` is the orthogonal projection of
-the class of `φ` onto the weakly coclosed forms (`TauCeti.toL2Form_harmonicProjectionTop`), and the
-class of `G φ` is orthogonal to them and is sent by `(d*_w)† d*_w` to the class of `φ - H φ`
-(`TauCeti.toL2Form_greenOperatorTop_mem_orthogonal_ker_weakCodifferential`,
-`TauCeti.toL2Form_greenOperatorTop_mem_graph_adjointComp_weakCodifferential`).
+*The $`L^2` classes.* The $`L^2` realization of $`\Delta = dd^*` on top forms is
+$`(d^*_w)^\dagger d^*_w`, for the weak codifferential $`d^*_w`
+({name}`TauCeti.L2Form.weakCodifferential`), and its kernel consists of the weakly coclosed forms. A
+smooth top form is weakly coclosed exactly when it is harmonic
+({forward}`TauCeti.toL2Form_mem_ker_weakCodifferential_iff_mem_harmonicForms`), and exact forms are
+orthogonal to the weakly coclosed forms. So the $`L^2` class of $`H \varphi` is the orthogonal
+projection of the class of $`\varphi` onto the weakly coclosed forms
+({forward}`TauCeti.toL2Form_harmonicProjectionTop`), and the class of $`G \varphi` is orthogonal to
+them and is sent by $`(d^*_w)^\dagger d^*_w` to the class of $`\varphi - H \varphi`
+({forward}`TauCeti.toL2Form_greenOperatorTop_mem_orthogonal_ker_weakCodifferential`,
+{forward}`TauCeti.toL2Form_greenOperatorTop_mem_graph_adjointComp_weakCodifferential`).
 
 ## Main definitions
 
-* `TauCeti.harmonicProjectionTop`: the harmonic projection of top forms.
-* `TauCeti.greenOperatorTop`: the Green operator of the Hodge Laplacian on top forms.
-* `TauCeti.primitiveSelectorTop`: the primitive selector `S = d* ∘ G` on top forms.
+* {forward}`TauCeti.harmonicProjectionTop`: the harmonic projection of top forms.
+* {forward}`TauCeti.greenOperatorTop`: the Green operator of the Hodge Laplacian on top forms.
+* {forward}`TauCeti.primitiveSelectorTop`: the primitive selector $`S = d^* \circ G` on top forms.
 
 ## Main results
 
-* `TauCeti.harmonicProjectionTop_eq_iff`, `TauCeti.sub_harmonicProjectionTop_mem_exactForms`:
-  `H φ` is the harmonic form cohomologous to `φ`.
-* `TauCeti.harmonicProjectionTop_eq_harmonicProjectionTop_iff`: cohomologous top forms are those
-  with the same harmonic projection.
-* `TauCeti.integralTopForm_inner_sub_harmonicProjectionTop_eq_zero`: `φ - H φ` is orthogonal to
-  the harmonic forms.
-* `TauCeti.integralTopForm_harmonicProjectionTop`: `∫_M H φ = ∫_M φ`.
-* `TauCeti.coe_harmonicProjectionTop_eq_smul`: on a connected manifold,
-  `H φ = (∫_M φ / ∫_M vol) vol`.
-* `TauCeti.range_hodgeLaplacian_eq_ker_harmonicProjectionTop`: the Poisson equation `Δβ = φ` is
-  solvable exactly when `φ` is exact.
-* `TauCeti.hodgeLaplacian_greenOperatorTop`, `TauCeti.harmonicProjectionTop_greenOperatorTop`,
-  `TauCeti.greenOperatorTop_eq_iff`: `Δ (G φ) = φ - H φ` and `H (G φ) = 0`, which characterize
-  `G φ`.
-* `TauCeti.mextDerivₗ_primitiveSelectorTop`,
-  `TauCeti.mextDerivₗ_primitiveSelectorTop_of_mem_exactForms`: `d (S φ) = φ - H φ`, and
-  `d (S η) = η` for exact `η`.
-* `TauCeti.primitiveSelectorTop_eq_of_mem_coexactForms`: `S η` is the unique coexact primitive of
-  an exact form `η`.
-* `TauCeti.toL2Form_harmonicProjectionTop`: the `L²` class of `H φ` is the orthogonal projection
-  of the class of `φ` onto the weakly coclosed forms.
-* `TauCeti.toL2Form_greenOperatorTop_mem_orthogonal_ker_weakCodifferential`,
-  `TauCeti.toL2Form_greenOperatorTop_mem_graph_adjointComp_weakCodifferential`: the `L²` class of
-  `G φ` is the `L²` solution of `Δ w = φ - H φ` orthogonal to the harmonic top forms.
+* {forward}`TauCeti.harmonicProjectionTop_eq_iff`,
+  {forward}`TauCeti.sub_harmonicProjectionTop_mem_exactForms`: $`H \varphi` is the harmonic form
+  cohomologous to $`\varphi`.
+* {forward}`TauCeti.harmonicProjectionTop_eq_harmonicProjectionTop_iff`: cohomologous top forms are
+  those with the same harmonic projection.
+* {forward}`TauCeti.integralTopForm_inner_sub_harmonicProjectionTop_eq_zero`: $`\varphi - H \varphi`
+  is orthogonal to the harmonic forms.
+* {forward}`TauCeti.integralTopForm_harmonicProjectionTop`: $`\int_M H \varphi = \int_M \varphi`.
+* {forward}`TauCeti.coe_harmonicProjectionTop_eq_smul`: on a connected manifold,
+  $`H \varphi = (\int_M \varphi / \int_M \operatorname{vol}) \operatorname{vol}`.
+* {forward}`TauCeti.range_hodgeLaplacian_eq_ker_harmonicProjectionTop`: the Poisson equation
+  $`\Delta\beta = \varphi` is solvable exactly when $`\varphi` is exact.
+* {forward}`TauCeti.hodgeLaplacian_greenOperatorTop`,
+  {forward}`TauCeti.harmonicProjectionTop_greenOperatorTop`,
+  {forward}`TauCeti.greenOperatorTop_eq_iff`: $`\Delta(G(\varphi)) = \varphi - H(\varphi)` and
+  $`H(G(\varphi)) = 0`, which characterize $`G \varphi`.
+* {forward}`TauCeti.mextDerivₗ_primitiveSelectorTop`,
+  {forward}`TauCeti.mextDerivₗ_primitiveSelectorTop_of_mem_exactForms`:
+  $`d(S(\varphi)) = \varphi - H(\varphi)`, and $`d(S(\eta)) = \eta` for exact $`\eta`.
+* {forward}`TauCeti.primitiveSelectorTop_eq_of_mem_coexactForms`: $`S \eta` is the unique coexact
+  primitive of an exact form $`\eta`.
+* {forward}`TauCeti.toL2Form_harmonicProjectionTop`: the $`L^2` class of $`H \varphi` is the
+  orthogonal projection of the class of $`\varphi` onto the weakly coclosed forms.
+* {forward}`TauCeti.toL2Form_greenOperatorTop_mem_orthogonal_ker_weakCodifferential`,
+  {forward}`TauCeti.toL2Form_greenOperatorTop_mem_graph_adjointComp_weakCodifferential`: the $`L^2`
+  class of $`G \varphi` is the $`L^2` solution of $`\Delta w = \varphi - H \varphi` orthogonal to
+  the harmonic top forms.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.10 (the Green operator).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University Press
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University Press
   (2017), §3.2 (Moser's argument).
 -/
 
@@ -121,10 +136,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### The harmonic projection -/
 
-/-- **The harmonic projection** of smooth top forms on a compact oriented Riemannian manifold
+/-- *The harmonic projection* of smooth top forms on a compact oriented Riemannian manifold
 without boundary: the harmonic representative of the de Rham class of a top form, which is closed.
 It is the orthogonal projection onto the harmonic forms
-(`TauCeti.integralTopForm_inner_sub_harmonicProjectionTop_eq_zero`). -/
+({forward}`TauCeti.integralTopForm_inner_sub_harmonicProjectionTop_eq_zero`). -/
 def harmonicProjectionTop :
     SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1) →ₗ[ℝ] harmonicForms o hk :=
   (harmonicFormsEquivDeRhamCohomology o hk).symm.toLinearMap ∘ₗ
@@ -145,7 +160,7 @@ theorem harmonicFormsEquivDeRhamCohomology_symm_mk_top
   exact congrArg _ (congrArg _
     (Subtype.ext ((LinearMap.codRestrict_apply _ _ _).trans (LinearMap.id_apply _)).symm))
 
-/-- **The harmonic projection of a top form represents its de Rham class.** -/
+/-- *The harmonic projection of a top form represents its de Rham class.* -/
 theorem harmonicForms.toDeRhamCohomology_harmonicProjectionTop
     (φ : closedForms 𝓘(ℝ, CoordinateSpace n) M (k + 1)) :
     harmonicForms.toDeRhamCohomology o hk (harmonicProjectionTop o hk φ) =
@@ -153,8 +168,8 @@ theorem harmonicForms.toDeRhamCohomology_harmonicProjectionTop
   rw [← harmonicFormsEquivDeRhamCohomology_symm_mk_top, ← harmonicFormsEquivDeRhamCohomology_apply,
     LinearEquiv.apply_symm_apply]
 
-/-- **Characterization of the harmonic projection**: `H φ` is the harmonic form `η` such that
-`φ - η` is exact. -/
+/-- *Characterization of the harmonic projection*: $`H \varphi` is the harmonic form {lean}`η` such
+that $`\varphi - \eta` is exact. -/
 theorem harmonicProjectionTop_eq_iff {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     {η : harmonicForms o hk} :
     harmonicProjectionTop o hk φ = η ↔
@@ -165,13 +180,13 @@ theorem harmonicProjectionTop_eq_iff {φ : SmoothForm 𝓘(ℝ, CoordinateSpace 
   rw [← (harmonicForms.toDeRhamCohomology_injective o hk).eq_iff, h,
     harmonicForms.toDeRhamCohomology_apply, deRhamCohomology.mk_eq_mk_iff]
 
-/-- **A top form differs from its harmonic projection by an exact form.** -/
+/-- *A top form differs from its harmonic projection by an exact form.* -/
 theorem sub_harmonicProjectionTop_mem_exactForms
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     φ - harmonicProjectionTop o hk φ ∈ exactForms 𝓘(ℝ, CoordinateSpace n) M (k + 1) :=
   (harmonicProjectionTop_eq_iff o hk).1 rfl
 
-/-- **Cohomologous top forms have the same harmonic projection**, and conversely. -/
+/-- *Cohomologous top forms have the same harmonic projection*, and conversely. -/
 theorem harmonicProjectionTop_eq_harmonicProjectionTop_iff
     {φ ψ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} :
     harmonicProjectionTop o hk φ = harmonicProjectionTop o hk ψ ↔
@@ -181,13 +196,13 @@ theorem harmonicProjectionTop_eq_harmonicProjectionTop_iff
   exact ⟨fun h' ↦ by simpa only [sub_sub_sub_cancel_right] using sub_mem h' h,
     fun h' ↦ by simpa only [sub_add_sub_cancel] using add_mem h' h⟩
 
-/-- **The harmonic projection is the identity on harmonic forms.** -/
+/-- *The harmonic projection is the identity on harmonic forms.* -/
 @[simp]
 theorem harmonicProjectionTop_coe (α : harmonicForms o hk) :
     harmonicProjectionTop o hk α = α :=
   (harmonicProjectionTop_eq_iff o hk).2 (by rw [sub_self]; exact zero_mem _)
 
-/-- **The harmonic projection fixes harmonic forms**, read as smooth forms. -/
+/-- *The harmonic projection fixes harmonic forms*, read as smooth forms. -/
 theorem coe_harmonicProjectionTop_of_mem {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     (hφ : φ ∈ harmonicForms o hk) :
     (harmonicProjectionTop o hk φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) = φ :=
@@ -197,14 +212,14 @@ theorem coe_harmonicProjectionTop_of_mem {φ : SmoothForm 𝓘(ℝ, CoordinateSp
 theorem harmonicProjectionTop_surjective : Function.Surjective (harmonicProjectionTop o hk) :=
   fun α ↦ ⟨α, harmonicProjectionTop_coe o hk α⟩
 
-/-- **Harmonic projections are harmonic**: `Δ (H φ) = 0`. -/
+/-- *Harmonic projections are harmonic*: $`\Delta(H(\varphi)) = 0`. -/
 @[simp]
 theorem hodgeLaplacian_harmonicProjectionTop
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     SmoothForm.hodgeLaplacian o hk (harmonicProjectionTop o hk φ) = 0 :=
   (mem_harmonicForms o hk _).1 (Submodule.coe_mem _)
 
-/-- **The harmonic projection vanishes exactly on the exact forms.** -/
+/-- *The harmonic projection vanishes exactly on the exact forms.* -/
 theorem harmonicProjectionTop_eq_zero_iff
     {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} :
     harmonicProjectionTop o hk φ = 0 ↔ φ ∈ exactForms 𝓘(ℝ, CoordinateSpace n) M (k + 1) := by
@@ -215,29 +230,31 @@ theorem ker_harmonicProjectionTop :
     LinearMap.ker (harmonicProjectionTop o hk) = exactForms 𝓘(ℝ, CoordinateSpace n) M (k + 1) :=
   Submodule.ext fun _ ↦ harmonicProjectionTop_eq_zero_iff o hk
 
-/-- **Exact forms have zero harmonic projection.** -/
+/-- *Exact forms have zero harmonic projection.* -/
 @[simp]
 theorem harmonicProjectionTop_mextDerivₗ (α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k) :
     harmonicProjectionTop o hk (mextDerivₗ 𝓘(ℝ, CoordinateSpace n) k α) = 0 :=
   (harmonicProjectionTop_eq_zero_iff o hk).2 ((exactForms_succ _ k).ge ⟨α, rfl⟩)
 
-/-- **Hodge Laplacians have zero harmonic projection**: `H (Δ β) = H (d (d*β)) = 0`. -/
+/-- *Hodge Laplacians have zero harmonic projection*: $`H(\Delta(\beta)) = H(d(d\cdot\beta)) = 0`.
+-/
 @[simp]
 theorem harmonicProjectionTop_hodgeLaplacian
     (β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     harmonicProjectionTop o hk (SmoothForm.hodgeLaplacian o hk β) = 0 := by
   rw [SmoothForm.hodgeLaplacian_add_one_zero, harmonicProjectionTop_mextDerivₗ]
 
-/-- The remainder `β - H β` has zero harmonic projection. -/
+/-- The remainder $`\beta - H \beta` has zero harmonic projection. -/
 @[simp]
 theorem harmonicProjectionTop_sub_harmonicProjectionTop
     (β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     harmonicProjectionTop o hk (β - harmonicProjectionTop o hk β) = 0 := by
   rw [LinearMap.map_sub, harmonicProjectionTop_coe, sub_self]
 
-/-- **`φ - H φ` is orthogonal to the harmonic forms**: for every smooth top form `φ` and harmonic
-top form `η`, `∫_M ⟨φ - H φ, η⟩ vol = 0`. So the harmonic projection is the orthogonal projection
-onto the harmonic forms. -/
+/-- *$`\varphi - H \varphi` is orthogonal to the harmonic forms*: for every smooth top form
+{lean}`φ` and harmonic top form {lean}`η`,
+$`\int_M \langle\varphi - H \varphi, \eta\rangle \operatorname{vol} = 0`. So the harmonic projection
+is the orthogonal projection onto the harmonic forms. -/
 theorem integralTopForm_inner_sub_harmonicProjectionTop_eq_zero
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) (η : harmonicForms o hk) :
     integralTopForm o (fun x ↦ alternatingFormInner
@@ -251,9 +268,10 @@ theorem integralTopForm_inner_sub_harmonicProjectionTop_eq_zero
     (codifferential_eq_zero_of_mem_harmonicForms o hk η.property)
     (.inl (by simp [compactlySupportedForms_eq_top]))
 
-/-- **The harmonic projection preserves integrals**: `∫_M H φ = ∫_M φ`, since `φ - H φ` is exact
-and exact top forms have integral zero. On a connected manifold, `H φ` is therefore the constant
-multiple of the volume form with the same integral as `φ`. -/
+/-- *The harmonic projection preserves integrals*: $`\int_M H \varphi = \int_M \varphi`, since
+$`\varphi - H \varphi` is exact and exact top forms have integral zero. On a connected manifold,
+$`H \varphi` is therefore the constant multiple of the volume form with the same integral as
+{lean}`φ`. -/
 @[simp]
 theorem integralTopForm_harmonicProjectionTop
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin (k + 1)))
@@ -269,8 +287,8 @@ theorem integralTopForm_harmonicProjectionTop
 
 /-! ### The Poisson equation -/
 
-/-- A form of degree `m - 1` is a closed form plus a coexact form `d*β`, by the Hodge decomposition
-in degree `m - 1`, or in degree zero when `m = 1`. -/
+/-- A form of degree $`m - 1` is a closed form plus a coexact form $`d\cdot\beta`, by the Hodge
+decomposition in degree $`m - 1`, or in degree zero when $`m = 1`. -/
 private theorem exists_sub_codifferential_mem_closedForms
     (α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k) :
     ∃ β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1),
@@ -293,9 +311,9 @@ private theorem exists_sub_codifferential_mem_closedForms
     exact sup_le (harmonicForms_le_closedForms o _)
       (exactForms_le_closedForms 𝓘(ℝ, CoordinateSpace n) (k + 1)) hhd
 
-/-- **Solvability of the Poisson equation for top forms.** On a compact oriented Riemannian
-manifold without boundary, a smooth top form is the Hodge Laplacian `Δβ = dd*β` of a smooth top
-form exactly when its harmonic projection vanishes, that is when it is exact. -/
+/-- *Solvability of the Poisson equation for top forms.* On a compact oriented Riemannian manifold
+without boundary, a smooth top form is the Hodge Laplacian $`\Delta\beta = dd^*\beta` of a smooth
+top form exactly when its harmonic projection vanishes, that is when it is exact. -/
 theorem range_hodgeLaplacian_eq_ker_harmonicProjectionTop :
     LinearMap.range (SmoothForm.hodgeLaplacian o hk) =
       LinearMap.ker (harmonicProjectionTop o hk) := by
@@ -308,8 +326,8 @@ theorem range_hodgeLaplacian_eq_ker_harmonicProjectionTop :
     rw [mem_closedForms_iff_mextDerivₗ_eq_zero, map_sub, sub_eq_zero] at hβ
     exact ⟨β, by rw [SmoothForm.hodgeLaplacian_add_one_zero, hβ]⟩
 
-/-- **The Poisson equation for top forms**: for every smooth top form `φ` there is a smooth top
-form `β` with `Δβ = φ - H φ`. -/
+/-- *The Poisson equation for top forms*: for every smooth top form {lean}`φ` there is a smooth top
+form $`\beta` with $`\Delta\beta = \varphi - H(\varphi)`. -/
 theorem exists_hodgeLaplacian_eq_sub_harmonicProjectionTop
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     ∃ β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1),
@@ -317,7 +335,7 @@ theorem exists_hodgeLaplacian_eq_sub_harmonicProjectionTop
   (range_hodgeLaplacian_eq_ker_harmonicProjectionTop o hk).ge
     (harmonicProjectionTop_sub_harmonicProjectionTop o hk φ)
 
-/-- **A top form with zero harmonic projection and zero Hodge Laplacian vanishes**: such a form is
+/-- *A top form with zero harmonic projection and zero Hodge Laplacian vanishes*: such a form is
 harmonic, hence equal to its harmonic projection. -/
 theorem eq_zero_of_hodgeLaplacian_eq_zero_of_harmonicProjectionTop_eq_zero
     {β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
@@ -328,10 +346,11 @@ theorem eq_zero_of_hodgeLaplacian_eq_zero_of_harmonicProjectionTop_eq_zero
 
 /-! ### The Green operator -/
 
-/-- **The Green operator** of the Hodge Laplacian on smooth top forms of a compact oriented
-Riemannian manifold without boundary: `G φ` is the unique smooth top form with zero harmonic
-projection and `Δ (G φ) = φ - H φ` (`TauCeti.greenOperatorTop_eq_iff`). It is the Green operator
-`LinearMap.greenOperator` of `Δ` relative to the harmonic projection. -/
+/-- *The Green operator* of the Hodge Laplacian on smooth top forms of a compact oriented Riemannian
+manifold without boundary: $`G \varphi` is the unique smooth top form with zero harmonic projection
+and $`\Delta(G(\varphi)) = \varphi - H(\varphi)` ({forward}`TauCeti.greenOperatorTop_eq_iff`). It is
+the Green operator {name}`LinearMap.greenOperator` of $`\Delta` relative to the harmonic projection.
+-/
 def greenOperatorTop :
     SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1) →ₗ[ℝ]
       SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1) :=
@@ -340,45 +359,45 @@ def greenOperatorTop :
     (Submodule.ext fun φ ↦ LinearMap.mem_ker.trans (mem_harmonicForms o hk φ).symm)
     (range_hodgeLaplacian_eq_ker_harmonicProjectionTop o hk)
 
-/-- **The Green operator inverts the Hodge Laplacian up to the harmonic part**:
-`Δ (G φ) = φ - H φ`. -/
+/-- *The Green operator inverts the Hodge Laplacian up to the harmonic part*:
+$`\Delta(G(\varphi)) = \varphi - H(\varphi)`. -/
 @[simp]
 theorem hodgeLaplacian_greenOperatorTop (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     SmoothForm.hodgeLaplacian o hk (greenOperatorTop o hk φ) =
       φ - harmonicProjectionTop o hk φ :=
   LinearMap.apply_greenOperator _ _ _ _ _ φ
 
-/-- **The Green operator takes values orthogonal to the harmonic forms**: `H (G φ) = 0`. -/
+/-- *The Green operator takes values orthogonal to the harmonic forms*: $`H(G(\varphi)) = 0`. -/
 @[simp]
 theorem harmonicProjectionTop_greenOperatorTop
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     harmonicProjectionTop o hk (greenOperatorTop o hk φ) = 0 :=
   LinearMap.apply_greenOperator_eq_zero _ _ _ _ _ φ
 
-/-- **The Hodge decomposition `φ = H φ + Δ (G φ)` of a top form.** -/
+/-- *The Hodge decomposition $`\varphi = H(\varphi) + \Delta(G(\varphi))` of a top form.* -/
 theorem harmonicProjectionTop_add_hodgeLaplacian_greenOperatorTop
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     harmonicProjectionTop o hk φ +
       SmoothForm.hodgeLaplacian o hk (greenOperatorTop o hk φ) = φ := by
   rw [hodgeLaplacian_greenOperatorTop, add_sub_cancel]
 
-/-- **Characterization of the Green operator**: `G φ` is the unique smooth top form `β` with zero
-harmonic projection and `Δβ = φ - H φ`. -/
+/-- *Characterization of the Green operator*: $`G \varphi` is the unique smooth top form {lean}`β`
+with zero harmonic projection and $`\Delta\beta = \varphi - H(\varphi)`. -/
 theorem greenOperatorTop_eq_iff {φ β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} :
     greenOperatorTop o hk φ = β ↔
       harmonicProjectionTop o hk β = 0 ∧
         SmoothForm.hodgeLaplacian o hk β = φ - harmonicProjectionTop o hk φ :=
   LinearMap.greenOperator_eq_iff _ _ _ _ _
 
-/-- **The Green operator inverts the Hodge Laplacian on the complement of the harmonic forms**:
-`G (Δ β) = β - H β`. -/
+/-- *The Green operator inverts the Hodge Laplacian on the complement of the harmonic forms*:
+$`G(\Delta(\beta)) = \beta - H(\beta)`. -/
 @[simp]
 theorem greenOperatorTop_hodgeLaplacian (β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     greenOperatorTop o hk (SmoothForm.hodgeLaplacian o hk β) =
       β - harmonicProjectionTop o hk β :=
   LinearMap.greenOperator_apply_apply _ _ _ _ _ β
 
-/-- **The Green operator vanishes exactly on the harmonic forms.** -/
+/-- *The Green operator vanishes exactly on the harmonic forms.* -/
 theorem greenOperatorTop_eq_zero_iff {φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} :
     greenOperatorTop o hk φ = 0 ↔ φ ∈ harmonicForms o hk :=
   LinearMap.greenOperator_eq_zero_iff _ _ _ _ _
@@ -403,8 +422,8 @@ section Intermediate
 
 variable [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M]
 
-/-- **The Green operator commutes with the exterior derivative into the top degree**:
-`G (dα) = d (G α)` for a form `α` of the intermediate degree `m - 1`. -/
+/-- *The Green operator commutes with the exterior derivative into the top degree*:
+$`G(d\alpha) = d(G(\alpha))` for a form {lean}`α` of the intermediate degree $`m - 1`. -/
 theorem greenOperatorTop_mextDerivₗ {j : ℕ} (hj : j + 1 + 1 + 0 = m) (hj' : j + 1 + (0 + 1) = m)
     (α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (j + 1)) :
     greenOperatorTop o hj (mextDerivₗ 𝓘(ℝ, CoordinateSpace n) (j + 1) α) =
@@ -417,8 +436,9 @@ theorem greenOperatorTop_mextDerivₗ {j : ℕ} (hj : j + 1 + 1 + 0 = m) (hj' : 
   rw [SmoothForm.hodgeLaplacian_mextDerivₗ o hj hj']
   simp [hH]
 
-/-- **The Green operator commutes with the codifferential out of the top degree**:
-`G (d*β) = d* (G β)` for a top form `β`, when `m - 1` is an intermediate degree. -/
+/-- *The Green operator commutes with the codifferential out of the top degree*:
+$`G(d\cdot\beta) = d^*(G(\beta))` for a top form {lean}`β`, when $`m - 1` is an intermediate degree.
+-/
 theorem greenOperator_codifferential_eq_codifferential_greenOperatorTop {j : ℕ}
     (hj : j + 1 + 1 + 0 = m) (hj' : j + 1 + (0 + 1) = m)
     (β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (j + 1 + 1)) :
@@ -435,15 +455,15 @@ end Intermediate
 
 /-! ### The primitive selector -/
 
-/-- **The primitive selector** `S = d* ∘ G`, from smooth top forms to coexact forms of degree
-`m - 1` on a compact oriented Riemannian manifold without boundary. It is a linear right inverse of
+/-- *The primitive selector* $`S = d^* \circ G`, from smooth top forms to coexact forms of degree
+$`m - 1` on a compact oriented Riemannian manifold without boundary. It is a linear right inverse of
 the exterior derivative on exact forms
-(`TauCeti.mextDerivₗ_primitiveSelectorTop_of_mem_exactForms`). -/
+({forward}`TauCeti.mextDerivₗ_primitiveSelectorTop_of_mem_exactForms`). -/
 def primitiveSelectorTop :
     SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1) →ₗ[ℝ] SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k :=
   SmoothForm.codifferential o hk ∘ₗ greenOperatorTop o hk
 
-/-- The primitive selector is `S φ = d* (G φ)`. -/
+/-- The primitive selector is $`S \varphi = d^* (G \varphi)`. -/
 theorem primitiveSelectorTop_apply (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     primitiveSelectorTop o hk φ = SmoothForm.codifferential o hk (greenOperatorTop o hk φ) :=
   (rfl)
@@ -460,7 +480,8 @@ theorem primitiveSelectorTop_coe (α : harmonicForms o hk) :
     primitiveSelectorTop o hk (α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) = 0 := by
   rw [primitiveSelectorTop_apply, greenOperatorTop_coe, map_zero]
 
-/-- **The primitive selector of a top form**: `d (S φ) = dd*Gφ = Δ (G φ) = φ - H φ`. -/
+/-- *The primitive selector of a top form*:
+$`d(S(\varphi)) = dd^*G\varphi = \Delta(G(\varphi)) = \varphi - H(\varphi)`. -/
 @[simp]
 theorem mextDerivₗ_primitiveSelectorTop (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     mextDerivₗ 𝓘(ℝ, CoordinateSpace n) k (primitiveSelectorTop o hk φ) =
@@ -468,8 +489,8 @@ theorem mextDerivₗ_primitiveSelectorTop (φ : SmoothForm 𝓘(ℝ, CoordinateS
   rw [primitiveSelectorTop_apply, ← SmoothForm.hodgeLaplacian_add_one_zero,
     hodgeLaplacian_greenOperatorTop]
 
-/-- **The primitive selector is a right inverse of `d` on exact forms**: if the top form `η` is
-exact, then `d (S η) = η`. -/
+/-- *The primitive selector is a right inverse of $`d` on exact forms*: if the top form {lean}`η` is
+exact, then $`d(S(\eta)) = \eta`. -/
 theorem mextDerivₗ_primitiveSelectorTop_of_mem_exactForms
     {η : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
     (hη : η ∈ exactForms 𝓘(ℝ, CoordinateSpace n) M (k + 1)) :
@@ -477,15 +498,15 @@ theorem mextDerivₗ_primitiveSelectorTop_of_mem_exactForms
   rw [mextDerivₗ_primitiveSelectorTop, (harmonicProjectionTop_eq_zero_iff o hk).2 hη,
     Submodule.coe_zero, sub_zero]
 
-/-- **A top form is exact exactly when it is the differential of its primitive selector.** -/
+/-- *A top form is exact exactly when it is the differential of its primitive selector.* -/
 theorem mextDerivₗ_primitiveSelectorTop_eq_self_iff
     {η : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)} :
     mextDerivₗ 𝓘(ℝ, CoordinateSpace n) k (primitiveSelectorTop o hk η) = η ↔
       η ∈ exactForms 𝓘(ℝ, CoordinateSpace n) M (k + 1) :=
   ⟨fun h ↦ (exactForms_succ _ k).ge ⟨_, h⟩, mextDerivₗ_primitiveSelectorTop_of_mem_exactForms o hk⟩
 
-/-- **Uniqueness of the coexact primitive**: a coexact primitive `β` of a top form `η`, so that
-`η = dβ` is exact, is `S η`. -/
+/-- *Uniqueness of the coexact primitive*: a coexact primitive {lean}`β` of a top form {lean}`η`, so
+that $`\eta = d\beta` is exact, is $`S \eta`. -/
 theorem primitiveSelectorTop_eq_of_mem_coexactForms (hk' : k + (0 + 1) = m)
     {β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k} (hβ : β ∈ coexactForms o hk')
     {η : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)}
@@ -499,13 +520,13 @@ theorem primitiveSelectorTop_eq_of_mem_coexactForms (hk' : k + (0 + 1) = m)
     mextDerivₗ_primitiveSelectorTop_of_mem_exactForms o hk ((exactForms_succ _ k).ge ⟨β, hdβ⟩), hdβ,
     sub_self]
 
-/-! ### The `L²` classes of the harmonic projection and the Green operator -/
+/-! ### The $`L^2` classes of the harmonic projection and the Green operator -/
 
 section L2
 
 variable [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M]
 
-/-- The `L²` space of forms needs only a continuous metric. -/
+/-- The $`L^2` space of forms needs only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceTopDegree :
     IsContinuousRiemannianBundle (CoordinateSpace n)
       (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x) :=
@@ -513,7 +534,7 @@ local instance instIsContinuousRiemannianBundleTangentSpaceTopDegree :
     (IB := 𝓘(ℝ, CoordinateSpace n)) (n := ∞) (F := CoordinateSpace n)
     (V := fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)
 
-/-- **The `L²` harmonic top forms are the smooth harmonic top forms**: the `L²` class of a smooth
+/-- *The $`L^2` harmonic top forms are the smooth harmonic top forms*: the $`L^2` class of a smooth
 top form is weakly coclosed exactly when the form is harmonic. -/
 theorem toL2Form_mem_ker_weakCodifferential_iff_mem_harmonicForms
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
@@ -527,10 +548,10 @@ theorem toL2Form_mem_ker_weakCodifferential_iff_mem_harmonicForms
     compactlySupportedForms.coe_ofCompactSpace, ZeroMemClass.coe_zero]
   exact (and_iff_right hd).symm
 
-/-- **The harmonic projection is the orthogonal projection onto the `L²` harmonic top forms**: the
-`L²` class of `H φ` is the orthogonal projection of the class of `φ` onto the weakly coclosed
-forms, the kernel of the Hodge Laplacian `(d*_w)† d*_w` on `L²` top forms
-(`TauCeti.L2Form.ker_adjointComp_weakCodifferential`). -/
+/-- *The harmonic projection is the orthogonal projection onto the $`L^2` harmonic top forms*: the
+$`L^2` class of $`H \varphi` is the orthogonal projection of the class of {lean}`φ` onto the weakly
+coclosed forms, the kernel of the Hodge Laplacian $`(d^*_w)^\dagger d^*_w` on $`L^2` top forms
+({name}`TauCeti.L2Form.ker_adjointComp_weakCodifferential`). -/
 theorem toL2Form_harmonicProjectionTop (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     compactlySupportedForms.toL2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)
         (compactlySupportedForms.ofCompactSpace 𝓘(ℝ, CoordinateSpace n) M (k + 1)
@@ -545,8 +566,8 @@ theorem toL2Form_harmonicProjectionTop (φ : SmoothForm 𝓘(ℝ, CoordinateSpac
   exact toL2Form_mem_orthogonal_ker_weakCodifferential_of_mem_exactForms
     (sub_harmonicProjectionTop_mem_exactForms o hk φ)
 
-/-- **The `L²` class of `G φ` is orthogonal to the `L²` harmonic top forms**, since `G φ` has zero
-harmonic projection, so it is exact. -/
+/-- *The $`L^2` class of $`G \varphi` is orthogonal to the $`L^2` harmonic top forms*, since
+$`G \varphi` has zero harmonic projection, so it is exact. -/
 theorem toL2Form_greenOperatorTop_mem_orthogonal_ker_weakCodifferential
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     compactlySupportedForms.toL2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)
@@ -556,9 +577,10 @@ theorem toL2Form_greenOperatorTop_mem_orthogonal_ker_weakCodifferential
   toL2Form_mem_orthogonal_ker_weakCodifferential_of_mem_exactForms
     ((harmonicProjectionTop_eq_zero_iff o hk).1 (harmonicProjectionTop_greenOperatorTop o hk φ))
 
-/-- **The `L²` Hodge Laplacian of the class of `G φ` is the class of `φ - H φ`.** The `L²` class of
-`G φ` lies in the domain of the Hodge Laplacian `(d*_w)† d*_w` on `L²` top forms, which sends it
-to the class of `φ` minus the class of its harmonic projection. -/
+/-- *The $`L^2` Hodge Laplacian of the class of $`G \varphi` is the class of
+$`\varphi - H \varphi`.* The $`L^2` class of $`G \varphi` lies in the domain of the Hodge Laplacian
+$`(d^*_w)^\dagger d^*_w` on $`L^2` top forms, which sends it to the class of {lean}`φ` minus the
+class of its harmonic projection. -/
 theorem toL2Form_greenOperatorTop_mem_graph_adjointComp_weakCodifferential
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :
     (compactlySupportedForms.toL2Form 𝓘(ℝ, CoordinateSpace n) M (k + 1)
@@ -587,9 +609,10 @@ section Connected
 
 variable [PreconnectedSpace M]
 
-/-- **The harmonic projection on a connected manifold is the mean value times the volume form**:
-`H φ = (∫_M φ / ∫_M vol) vol`. The harmonic top forms of a connected manifold are the constant
-multiples of the volume form, and `H` preserves integrals. -/
+/-- *The harmonic projection on a connected manifold is the mean value times the volume form*:
+$`H \varphi = (\int_M \varphi / \int_M \operatorname{vol}) \operatorname{vol}`. The harmonic top
+forms of a connected manifold are the constant multiples of the volume form, and $`H` preserves
+integrals. -/
 theorem coe_harmonicProjectionTop_eq_smul
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin (k + 1)))
     (φ : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ (k + 1)) :

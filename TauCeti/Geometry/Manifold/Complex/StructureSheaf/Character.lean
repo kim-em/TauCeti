@@ -13,59 +13,77 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Algebra.Algebra.Hom
 import TauCeti.Analysis.Analytic.Hadamard
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Hartogs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of algebras of holomorphic functions on complex normed spaces and planar domains
 
-For an open subset `U` of a complex manifold `X` and a point `x ∈ U`, point evaluation defines a
-unital `ℂ`-algebra homomorphism `sectionEvalAlgHom I X U x hx : 𝒪_X(U) →ₐ[ℂ] ℂ`; on global sections
-this is `evalTopAlgHom I X x : 𝒪_X(⊤) →ₐ[ℂ] ℂ`.
+For an open subset $`U` of a complex manifold $`X` and a point $`x \in U`, point evaluation defines
+a unital $`\mathbb{C}`-algebra homomorphism
+{name (full := TauCeti.holomorphicStructureSheaf.sectionEvalAlgHom)}`sectionEvalAlgHom` from
+$`\mathcal{O}_X(U)` to $`\mathbb{C}`; on global sections this is
+{name (full := TauCeti.holomorphicStructureSheaf.evalTopAlgHom)}`evalTopAlgHom` from
+$`\mathcal{O}_X(\top)` to $`\mathbb{C}`.
 
-On any complex normed space `E`, continuous linear functionals separate points by the Hahn–Banach
-theorem, so `evalTopAlgHom 𝓘(ℂ, E) E` is injective (`evalTopAlgHom_injective`). When `E` is
-finite-dimensional over `ℂ`, global holomorphic Hadamard division along a finite basis
-(`Module.Basis.exists_analyticOnNhd_univ_sub_eq_sum`) shows that every character
-`φ : 𝒪_E(⊤) →ₐ[ℂ] ℂ` evaluates at the point whose coordinates are the images under `φ` of the
-basis functionals (`evalTopAlgHom_surjective`, `existsUnique_eq_evalTopAlgHom`,
-`evalTopAlgHomEquiv`). In particular, on `Fin N → ℂ` for every `N : ℕ`, every unital `ℂ`-algebra
-homomorphism `𝒪(ℂ^N) →ₐ[ℂ] ℂ` is point evaluation at a unique point.
+On any complex normed space $`E`, continuous linear functionals separate points by the Hahn–Banach
+theorem, so {name (full := TauCeti.holomorphicStructureSheaf.evalTopAlgHom)}`evalTopAlgHom` for
+$`E` with its self-model $`\mathcal{I}(\mathbb{C}, E)` is injective
+({forward (full := TauCeti.holomorphicStructureSheaf.evalTopAlgHom_injective)}`evalTopAlgHom_injective`).
+When $`E` is finite-dimensional over $`\mathbb{C}`, global holomorphic Hadamard division along a
+finite basis ({name}`Module.Basis.exists_analyticOnNhd_univ_sub_eq_sum`) shows that every character
+$`\varphi` from $`\mathcal{O}_E(\top)` to $`\mathbb{C}` evaluates at the point whose coordinates are
+the images under $`\varphi` of the basis functionals
+({forward (full := TauCeti.holomorphicStructureSheaf.evalTopAlgHom_surjective)}`evalTopAlgHom_surjective`,
+{forward (full := TauCeti.holomorphicStructureSheaf.existsUnique_eq_evalTopAlgHom)}`existsUnique_eq_evalTopAlgHom`,
+{forward (full := TauCeti.holomorphicStructureSheaf.evalTopAlgHomEquiv)}`evalTopAlgHomEquiv`). In
+particular, on {forward_lean}`Fin N → ℂ` for every $`N : \mathbb{N}`, every unital
+$`\mathbb{C}`-algebra homomorphism from $`\mathcal{O}(\mathbb{C}^N)` to $`\mathbb{C}` is point
+evaluation at a unique point.
 
-In complex dimension one, the same phenomenon holds on *every* open subset `U : Opens ℂ`: if `φ`
-sends the coordinate function `z` to `a`, invertibility of `(z - a)⁻¹` on `U` forces `a ∈ U`, and
-one-variable analytic difference-quotient division via `dslope` identifies `φ` with evaluation at
-`a` (`sectionEvalAlgHom_bijective_of_opens_complex`,
-`existsUnique_eq_sectionEvalAlgHom_of_opens_complex`). By contrast, when `2 ≤ Module.finrank ℂ E`,
-Hartogs' extension isomorphism `restrictComplSingletonAlgEquiv` produces a character on `E \ {p}`
-evaluating the unique entire extension at the missing point `p`, so point evaluations fail to
-exhaust the characters of `𝒪_E(E \ {p})` (`not_surjective_sectionEvalAlgHom_compl_singleton`).
+In complex dimension one, the same phenomenon holds on _every_ open subset
+{forward_lean}`(U : TopologicalSpace.Opens ℂ)`: if $`\varphi` sends the coordinate function $`z` to
+$`a`, invertibility of $`(z - a)^{-1}` on $`U` forces $`a \in U`, and one-variable analytic
+difference-quotient division via {name}`dslope` identifies $`\varphi` with evaluation at $`a`
+({forward (full := TauCeti.holomorphicStructureSheaf.sectionEvalAlgHom_bijective_of_opens_complex)}`sectionEvalAlgHom_bijective_of_opens_complex`,
+{forward (full := TauCeti.holomorphicStructureSheaf.existsUnique_eq_sectionEvalAlgHom_of_opens_complex)}`existsUnique_eq_sectionEvalAlgHom_of_opens_complex`).
+By contrast, when $`2 \le \operatorname{finrank}_{\mathbb{C}} E`, Hartogs' extension isomorphism
+{name (full := TauCeti.holomorphicStructureSheaf.restrictComplSingletonAlgEquiv)}`restrictComplSingletonAlgEquiv`
+produces a character on $`E \setminus \{p\}` evaluating the unique entire extension at the missing
+point $`p`, so point evaluations fail to exhaust the characters of
+$`\mathcal{O}_E(E \setminus \{p\})`
+({forward (full := TauCeti.holomorphicStructureSheaf.not_surjective_sectionEvalAlgHom_compl_singleton)}`not_surjective_sectionEvalAlgHom_compl_singleton`).
 
 ## Main definitions
 
-* `TauCeti.holomorphicStructureSheaf.evalTopAlgHomEquiv`: the canonical bijection between a
-  finite-dimensional complex normed space `E` and the characters of `𝒪_E(⊤)`.
+* {forward}`TauCeti.holomorphicStructureSheaf.evalTopAlgHomEquiv`: the canonical bijection between a
+  finite-dimensional complex normed space $`E` and the characters of $`\mathcal{O}_E(\top)`.
 
 ## Main results
 
-* `TauCeti.holomorphicStructureSheaf.evalTopAlgHom_injective`: point evaluations of global
+* {forward}`TauCeti.holomorphicStructureSheaf.evalTopAlgHom_injective`: point evaluations of global
   holomorphic functions separate points on every complex normed space.
-* `TauCeti.holomorphicStructureSheaf.evalTopAlgHom_surjective`,
-  `TauCeti.holomorphicStructureSheaf.evalTopAlgHom_bijective`,
-  `TauCeti.holomorphicStructureSheaf.existsUnique_eq_evalTopAlgHom`: every character of `𝒪_E(⊤)` on
-  a finite-dimensional complex normed space `E` is evaluation at a unique point.
-* `TauCeti.holomorphicStructureSheaf.sectionEvalAlgHom_bijective_of_opens_complex`,
-  `TauCeti.holomorphicStructureSheaf.existsUnique_eq_sectionEvalAlgHom_of_opens_complex`: on every
-  open subset `U : Opens ℂ` (including `ℂ \ {0}` and `⊥`), every character of `𝒪_ℂ(U)` is
-  evaluation at a unique point of `U`.
-* `TauCeti.holomorphicStructureSheaf.not_surjective_sectionEvalAlgHom_compl_singleton`: when
-  `2 ≤ Module.finrank ℂ E`, point evaluations on `E \ {p}` are not surjective onto the characters
-  of `𝒪_E(E \ {p})`.
+* {forward}`TauCeti.holomorphicStructureSheaf.evalTopAlgHom_surjective`,
+  {forward}`TauCeti.holomorphicStructureSheaf.evalTopAlgHom_bijective`,
+  {forward}`TauCeti.holomorphicStructureSheaf.existsUnique_eq_evalTopAlgHom`: every character of
+  $`\mathcal{O}_E(\top)` on a finite-dimensional complex normed space $`E` is evaluation at a unique
+  point.
+* {forward}`TauCeti.holomorphicStructureSheaf.sectionEvalAlgHom_bijective_of_opens_complex`,
+  {forward}`TauCeti.holomorphicStructureSheaf.existsUnique_eq_sectionEvalAlgHom_of_opens_complex`:
+  on every open subset {forward_lean}`(U : TopologicalSpace.Opens ℂ)` (including
+  $`\mathbb{C} \setminus \{0\}` and {lean}`(⊥ : TopologicalSpace.Opens ℂ)`), every character of
+  $`\mathcal{O}_{\mathbb{C}}(U)` is evaluation at a unique point of $`U`.
+* {forward}`TauCeti.holomorphicStructureSheaf.not_surjective_sectionEvalAlgHom_compl_singleton`:
+  when $`2 \le \operatorname{finrank}_{\mathbb{C}} E`, point evaluations on $`E \setminus \{p\}` are
+  not surjective onto the characters of $`\mathcal{O}_E(E \setminus \{p\})`.
 
 ## References
 
-* Olivier Benoist, *Stein spaces and Stein algebras*, arXiv:2410.05521, Theorem 3.1.
-* Hans Grauert and Reinhold Remmert, *Theory of Stein Spaces*, Grundlehren der mathematischen
+* Olivier Benoist, _Stein spaces and Stein algebras_, arXiv:2410.05521, Theorem 3.1.
+* Hans Grauert and Reinhold Remmert, _Theory of Stein Spaces_, Grundlehren der mathematischen
   Wissenschaften 236, Springer, 1979, Chapter V, §7.
-* Otto Forster, *Lectures on Riemann Surfaces*, §26.
+* Otto Forster, _Lectures on Riemann Surfaces_, §26.
 -/
 
 public noncomputable section
@@ -77,8 +95,8 @@ namespace TauCeti.holomorphicStructureSheaf
 
 section NormedSpace
 
-/-- Global holomorphic functions separate points on every complex normed space `E`: if evaluation at
-`x` agrees with evaluation at `y` on `𝒪_E(⊤)`, then `x = y`. -/
+/-- Global holomorphic functions separate points on every complex normed space {lean}`E`: if
+evaluation at $`x` agrees with evaluation at $`y` on $`\mathcal{O}_E(\top)`, then $`x = y`. -/
 theorem evalTopAlgHom_injective {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] :
     Function.Injective (evalTopAlgHom 𝓘(ℂ, E) E) := by
   intro x y hxy
@@ -89,9 +107,9 @@ theorem evalTopAlgHom_injective {E : Type} [NormedAddCommGroup E] [NormedSpace �
     ofAnalyticOnNhd_apply] at hval
   exact hℓ (by rw [map_sub, map_zero, hval, sub_self])
 
-/-- **The finite-dimensional complex normed space character theorem (surjectivity).** On a
-finite-dimensional complex normed space `E`, every unital `ℂ`-algebra homomorphism
-`𝒪_E(⊤) →ₐ[ℂ] ℂ` is point evaluation at some `a : E`. -/
+/-- *The finite-dimensional complex normed space character theorem (surjectivity).* On a
+finite-dimensional complex normed space {lean}`E`, every unital $`\mathbb{C}`-algebra homomorphism
+from $`\mathcal{O}_E(\top)` to $`\mathbb{C}` is point evaluation at some $`a : E`. -/
 theorem evalTopAlgHom_surjective {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] :
     Function.Surjective (evalTopAlgHom 𝓘(ℂ, E) E) := by
@@ -120,23 +138,24 @@ theorem evalTopAlgHom_surjective {E : Type} [NormedAddCommGroup E] [NormedSpace 
   rw [evalTopAlgHom_apply, hfx]
   exact (φ.apply_eq_of_sub_eq_sum_mul (t := Finset.univ) (fun j _ ↦ (hcoord j).symm) hsec).symm
 
-/-- Point evaluation identifies a finite-dimensional complex normed space `E` bijectively with the
-characters of `𝒪_E(⊤)`. -/
+/-- Point evaluation identifies a finite-dimensional complex normed space {lean}`E` bijectively with
+the characters of $`\mathcal{O}_E(\top)`. -/
 theorem evalTopAlgHom_bijective {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] :
     Function.Bijective (evalTopAlgHom 𝓘(ℂ, E) E) :=
   ⟨evalTopAlgHom_injective, evalTopAlgHom_surjective⟩
 
-/-- **The Euclidean and finite-dimensional complex normed space character theorem.** Every unital
-`ℂ`-algebra homomorphism `φ : 𝒪_E(⊤) →ₐ[ℂ] ℂ` on a finite-dimensional complex normed space `E`
-(in particular on `Fin N → ℂ` for every `N : ℕ`) is evaluation at a unique point `a : E`. -/
+/-- *The Euclidean and finite-dimensional complex normed space character theorem.* Every unital
+$`\mathbb{C}`-algebra homomorphism $`\varphi` from $`\mathcal{O}_E(\top)` to $`\mathbb{C}` on a
+finite-dimensional complex normed space {lean}`E` (in particular on {forward_lean}`Fin N → ℂ` for
+every $`N : \mathbb{N}`) is evaluation at a unique point $`a : E`. -/
 theorem existsUnique_eq_evalTopAlgHom {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] (φ : (holomorphicStructureSheaf 𝓘(ℂ, E) E).obj.obj (op ⊤) →ₐ[ℂ] ℂ) :
     ∃! a : E, φ = evalTopAlgHom 𝓘(ℂ, E) E a := by
   simpa only [eq_comm] using evalTopAlgHom_bijective.existsUnique φ
 
-/-- The canonical bijection between a finite-dimensional complex normed space `E` and the unital
-`ℂ`-algebra homomorphisms `𝒪_E(⊤) →ₐ[ℂ] ℂ`. -/
+/-- The canonical bijection between a finite-dimensional complex normed space {lean}`E` and the
+unital $`\mathbb{C}`-algebra homomorphisms from $`\mathcal{O}_E(\top)` to $`\mathbb{C}`. -/
 def evalTopAlgHomEquiv (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] :
     E ≃ ((holomorphicStructureSheaf 𝓘(ℂ, E) E).obj.obj (op ⊤) →ₐ[ℂ] ℂ) :=
@@ -158,9 +177,10 @@ end NormedSpace
 
 section PlanarAndPunctured
 
-/-- **Characters of holomorphic functions on an arbitrary planar open set.** For *every* open
-subset `U : Opens ℂ` (including `ℂ \ {0}`, disconnected open sets, and `⊥`), point evaluation
-identifies `U` bijectively with the unital `ℂ`-algebra homomorphisms `𝒪_ℂ(U) →ₐ[ℂ] ℂ`. -/
+/-- *Characters of holomorphic functions on an arbitrary planar open set.* For _every_ open subset
+{lean}`U : Opens ℂ` (including $`\mathbb{C} \setminus \{0\}`, disconnected open sets, and
+{lean}`(⊥ : TopologicalSpace.Opens ℂ)`), point evaluation identifies {lean}`U` bijectively with the
+unital $`\mathbb{C}`-algebra homomorphisms from $`\mathcal{O}_{\mathbb{C}}(U)` to $`\mathbb{C}`. -/
 theorem sectionEvalAlgHom_bijective_of_opens_complex (U : Opens ℂ) :
     Function.Bijective (fun x : U ↦ sectionEvalAlgHom 𝓘(ℂ) ℂ U x.val x.property) := by
   let zSec : (holomorphicStructureSheaf 𝓘(ℂ) ℂ).obj.obj (op U) :=
@@ -193,18 +213,19 @@ theorem sectionEvalAlgHom_bijective_of_opens_complex (U : Opens ℂ) :
       simpa [a] using congrArg φ hdiv
     exact (sub_eq_zero.mp hφ).symm
 
-/-- Every unital `ℂ`-algebra homomorphism `φ : 𝒪_ℂ(U) →ₐ[ℂ] ℂ` on an open subset `U : Opens ℂ` is
-point evaluation at a unique point of `U`. -/
+/-- Every unital $`\mathbb{C}`-algebra homomorphism $`\varphi` from $`\mathcal{O}_{\mathbb{C}}(U)`
+to $`\mathbb{C}` on an open subset {lean}`U : Opens ℂ` is point evaluation at a unique point of
+{lean}`U`. -/
 theorem existsUnique_eq_sectionEvalAlgHom_of_opens_complex (U : Opens ℂ)
     (φ : (holomorphicStructureSheaf 𝓘(ℂ) ℂ).obj.obj (op U) →ₐ[ℂ] ℂ) :
     ∃! x : U, φ = sectionEvalAlgHom 𝓘(ℂ) ℂ U x.val x.property := by
   simpa only [eq_comm] using (sectionEvalAlgHom_bijective_of_opens_complex U).existsUnique φ
 
-/-- **Failure of surjectivity of point evaluations on punctured space in dimension at least two.**
-When `2 ≤ Module.finrank ℂ E` and `p : E`, Hartogs' extension isomorphism
-`restrictComplSingletonAlgEquiv` produces a character of `𝒪_E(E \ {p})` evaluating the unique
-entire extension at the missing point `p`, which is not equal to evaluation at any point of
-`E \ {p}`. -/
+/-- *Failure of surjectivity of point evaluations on punctured space in dimension at least two.*
+When {lean}`2 ≤ Module.finrank ℂ E` and $`p : E`, Hartogs' extension isomorphism
+{name}`restrictComplSingletonAlgEquiv` produces a character of $`\mathcal{O}_E(E \setminus \{p\})`
+evaluating the unique entire extension at the missing point {lean}`p`, which is not equal to
+evaluation at any point of $`E \setminus \{p\}`. -/
 theorem not_surjective_sectionEvalAlgHom_compl_singleton {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℂ E] (hE : 2 ≤ Module.finrank ℂ E) (p : E) :
     ¬ Function.Surjective

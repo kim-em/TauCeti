@@ -35,8 +35,9 @@ the boundary hyperplane and shows that the forward flow of an inward field never
 half-space. The boundary-normal coordinates {name}`TauCeti.euclideanFinConsEquiv` identify the model
 half-space of $`\mathcal{R}\partial (n + 1)` with that of {forward_lean}`ℝ × (Fin n → ℝ)`.
 
-Flowing the whole boundary along a global inward field, such as the negative of the outward field
-of {name (scope := "TauCeti.Geometry.Manifold.Boundary.OutwardExistence")}`TauCeti.exists_isOutwardPointingField`, is the classical construction of a collar.
+Flowing the whole boundary along a global inward field, such as the negative of the outward field of
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.OutwardExistence")}`TauCeti.exists_isOutwardPointingField`,
+is the classical construction of a collar.
 
 ## Main results
 
@@ -62,11 +63,12 @@ namespace TauCeti
 open HalfSpaceExtension in
 /-- *Local flows of inward-pointing fields on the Euclidean half-space.* The form of
 {name}`TauCeti.ODE.exists_contDiffOn_localFlow_upperHalfSpace` for the model half-space
-{lean}`{x : EuclideanSpace ℝ (Fin (n + 1)) | 0 ≤ x 0}` of $`\mathcal{R}\partial (n + 1)`: a field $`C^{k+1}` on the part of a neighbourhood
-{lean}`s` of {lean}`a` in the half-space, pointing strictly inward at {lean}`a`, has a local flow
-jointly $`C^{k+1}` on $`U \times (-\varepsilon, \varepsilon)`, with strictly increasing zeroth
-coordinate along each curve through $`U`, whose forward curves through points of $`U` in the
-half-space stay in {lean}`s` and in the half-space and are integral curves of the field there. -/
+{lean}`{x : EuclideanSpace ℝ (Fin (n + 1)) | 0 ≤ x 0}` of $`\mathcal{R}\partial (n + 1)`: a field
+$`C^{k+1}` on the part of a neighbourhood {lean}`s` of {lean}`a` in the half-space, pointing
+strictly inward at {lean}`a`, has a local flow jointly $`C^{k+1}` on
+$`U \times (-\varepsilon, \varepsilon)`, with strictly increasing zeroth coordinate along each curve
+through $`U`, whose forward curves through points of $`U` in the half-space stay in {lean}`s` and in
+the half-space and are integral curves of the field there. -/
 theorem exists_contDiffOn_localFlow_euclideanHalfSpace {n : ℕ} {k : ℕ∞}
     {v : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
     {a : EuclideanSpace ℝ (Fin (n + 1))} {s : Set (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -143,8 +145,8 @@ local flow $`\Psi` of {lean}`v` read in $`\varphi`, jointly smooth on
 $`U \times (-\varepsilon, \varepsilon)` for a neighbourhood $`U` of $`\varphi a`, which starts at
 the identity and whose zeroth coordinate increases strictly in time. For $`z \in U` in the
 half-space, the forward curve $`t \mapsto \Psi z t` stays in the chart target over {lean}`V` and is
-an integral curve of {lean}`v` when read back on {lean}`M`. The velocity of $`t \mapsto \Psi(\varphi(a), t)` at time
-zero points strictly inward. -/
+an integral curve of {lean}`v` when read back on {lean}`M`. The velocity of
+$`t \mapsto \Psi(\varphi(a), t)` at time zero points strictly inward. -/
 theorem exists_contDiffOn_chartFlow_of_isOutwardPointing_neg
     (v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x) {a : M} {V : Set M}
     (hv : ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞ (fun x ↦ (⟨x, v x⟩ :

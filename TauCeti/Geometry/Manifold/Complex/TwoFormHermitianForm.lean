@@ -8,40 +8,49 @@ module
 public import TauCeti.Topology.Algebra.Module.Alternating.HermitianForm
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermitian form of a real two-form on a complex manifold
 
-Let `X` be a complex manifold modelled on `𝓘(ℂ, E)`, so that every tangent space is `E` and
-multiplication by `i` is its almost complex structure `J`. For a real two-form `α` on the
-underlying real manifold, `TauCeti.twoFormHermitianForm E α x` is the Hermitian form
-`H_α(u, v) = α(u, J v) + i·α(u, v)` of `α` at `x` (`ContinuousAlternatingMap.hermitianForm`).
-When `α(x)` has type (1,1) it is a Hermitian sesquilinear form (`TauCeti.twoFormSesqForm`). For a
-Hermitian metric `ω`, a smooth two-form compatible with `J`, it is the Hermitian inner product of
-`ω`: it is Hermitian since `ω` is invariant under `J`, and positive definite since `ω` tames `J`.
+Let $`X` be a complex manifold modelled on $`\mathcal{I}(\mathbb{C}, E)`, so that every tangent
+space is $`E` and multiplication by $`i` is its almost complex structure $`J`. For a real two-form
+$`\alpha` on the underlying real manifold, {forward}`TauCeti.twoFormHermitianForm` applied to $`E`,
+$`α` and $`x` is the Hermitian form $`H_{\alpha}(u, v) = \alpha(u, J v) + i\cdot\alpha(u, v)` of
+$`\alpha` at $`x` ({name}`ContinuousAlternatingMap.hermitianForm`). When $`\alpha(x)` has type (1,1)
+it is a Hermitian sesquilinear form ({forward}`TauCeti.twoFormSesqForm`). For a Hermitian metric
+$`\omega`, a smooth two-form compatible with $`J`, it is the Hermitian inner product of $`\omega`:
+it is Hermitian since $`\omega` is invariant under $`J`, and positive definite since $`\omega` tames
+$`J`.
 
 ## Main definitions
 
-* `TauCeti.twoFormHermitianForm E α x`: the Hermitian form `H_α` of a real two-form at `x`.
-* `TauCeti.twoFormSesqForm`: the same form as a sesquilinear form, when `α` has type (1,1) at `x`.
+* {forward}`TauCeti.twoFormHermitianForm` applied to $`E`, $`α` and $`x`: the Hermitian form
+  $`H_{\alpha}` of a real two-form at $`x`.
+* {forward}`TauCeti.twoFormSesqForm`: the same form as a sesquilinear form, when $`\alpha` has type
+  (1,1) at $`x`.
 
 ## Main results
 
-* `TauCeti.twoFormHermitianForm_add` and its companions: `H_α` is real linear in `α`.
-* `TauCeti.isSymm_twoFormSesqForm`: `H_α(x)` is Hermitian when `α(x)` has type (1,1).
-* `TauCeti.SmoothTwoForm.Invariant.isSymm_twoFormSesqForm` and
-  `TauCeti.SmoothTwoForm.Tames.re_twoFormHermitianForm_apply_self_pos`: for a two-form `ω`
-  invariant under, respectively taming, multiplication by `i`, `H_ω(x)` is Hermitian,
-  respectively positive definite, and
-  `TauCeti.SmoothTwoForm.Compatible.re_twoFormSesqForm_apply_self_pos`: for a Hermitian metric the
-  sesquilinear form is positive definite.
+* {forward}`TauCeti.twoFormHermitianForm_add` and its companions: $`H_{\alpha}` is real linear in
+  $`\alpha`.
+* {forward}`TauCeti.isSymm_twoFormSesqForm`: $`H_{\alpha}(x)` is Hermitian when $`\alpha(x)` has
+  type (1,1).
+* {forward}`TauCeti.SmoothTwoForm.Invariant.isSymm_twoFormSesqForm` and
+  {forward}`TauCeti.SmoothTwoForm.Tames.re_twoFormHermitianForm_apply_self_pos`: for a two-form
+  $`\omega` invariant under, respectively taming, multiplication by $`i`, $`H_{\omega}(x)` is
+  Hermitian, respectively positive definite, and
+  {forward}`TauCeti.SmoothTwoForm.Compatible.re_twoFormSesqForm_apply_self_pos`: for a Hermitian
+  metric the sesquilinear form is positive definite.
 
-`TauCeti.SymplecticForm.complexAssociatedForm_eq_hermitianForm`, in
-`TauCeti.Geometry.Symplectic.Hermitian`, identifies `H_α` with the complex associated form of a
-symplectic form agreeing with `α`, for `J` multiplication by `i`. Continuity of `H_α` for a
-continuous `α`, read in a chart, is
-`TauCeti.IsSmoothForm.tendsto_twoFormHermitianForm_tangentCoordChange`, in
-`TauCeti.Geometry.Manifold.Complex.TwoFormHermitianForm.Continuity`.
+{name (scope := "TauCeti.Geometry.Symplectic.Hermitian")}`TauCeti.SymplecticForm.complexAssociatedForm_eq_hermitianForm`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Hermitian`, identifies $`H_{\alpha}` with the
+complex associated form of a symplectic form agreeing with $`\alpha`, for $`J` multiplication by
+$`i`. Continuity of $`H_{\alpha}` for a continuous $`\alpha`, read in a chart, is
+{name (scope := "TauCeti.Geometry.Manifold.Complex.TwoFormHermitianForm.Continuity")}`TauCeti.IsSmoothForm.tendsto_twoFormHermitianForm_tangentCoordChange`,
+in {module -checked}`TauCeti.Geometry.Manifold.Complex.TwoFormHermitianForm.Continuity`.
 -/
 
 public section
@@ -61,19 +70,20 @@ section Forms
 variable {α : RoughForm 𝓘(ℝ, E) X ℝ 2} {x : X}
 
 variable (E) in
-/-- The Hermitian form `H_α(u, v) = α(u, J v) + i·α(u, v)` of a real two-form `α` at `x`, where
-`J` is multiplication by `i` on the tangent space `E`. It is complex linear in the second slot; it
-is conjugate linear in the first slot, and Hermitian, when `α(x)` has type (1,1); for a Hermitian
-metric `ω` it is the Hermitian inner product `h`. -/
+/-- The Hermitian form $`H_{\alpha}(u, v) = \alpha(u, J v) + i\cdot\alpha(u, v)` of a real two-form
+{lean}`α` at {lean}`x`, where $`J` is multiplication by $`i` on the tangent space {lean}`E`. It is
+complex linear in the second slot; it is conjugate linear in the first slot, and Hermitian, when
+$`\alpha(x)` has type (1,1); for a Hermitian metric $`\omega` it is the Hermitian inner product
+$`h`. -/
 def twoFormHermitianForm (α : RoughForm 𝓘(ℝ, E) X ℝ 2) (x : X) (u v : E) : ℂ :=
   ContinuousAlternatingMap.hermitianForm (E := E) (α x) u v
 
-/-- Unfolding lemma for `twoFormHermitianForm`. -/
+/-- Unfolding lemma for {name}`twoFormHermitianForm`. -/
 theorem twoFormHermitianForm_def (u v : E) :
     twoFormHermitianForm E α x u v = ⟨α x ![u, I • v], α x ![u, v]⟩ :=
   ContinuousAlternatingMap.hermitianForm_def (E := E) (α x) u v
 
-/-- `twoFormHermitianForm E α x` is the Hermitian form of the two-form `α x`. -/
+/-- {lean}`twoFormHermitianForm E α x` is the Hermitian form of the two-form {lean}`α x`. -/
 theorem twoFormHermitianForm_eq_hermitianForm :
     twoFormHermitianForm E α x = ContinuousAlternatingMap.hermitianForm (E := E) (α x) :=
   (rfl)
@@ -91,20 +101,20 @@ theorem twoFormHermitianForm_add (β : RoughForm 𝓘(ℝ, E) X ℝ 2) (u v : E)
       twoFormHermitianForm E α x u v + twoFormHermitianForm E β x u v :=
   ContinuousAlternatingMap.hermitianForm_add (E := E) (α x) (β x) u v
 
-/-- The Hermitian form of `-α` is `-H_α`. -/
+/-- The Hermitian form of $`-\alpha` is $`-H_{\alpha}`. -/
 @[simp]
 theorem twoFormHermitianForm_neg (u v : E) :
     twoFormHermitianForm E (-α) x u v = -twoFormHermitianForm E α x u v :=
   ContinuousAlternatingMap.hermitianForm_neg (E := E) (α x) u v
 
-/-- The Hermitian form of `α - β` is `H_α - H_β`. -/
+/-- The Hermitian form of $`\alpha - \beta` is $`H_{\alpha} - H_{\beta}`. -/
 @[simp]
 theorem twoFormHermitianForm_sub (β : RoughForm 𝓘(ℝ, E) X ℝ 2) (u v : E) :
     twoFormHermitianForm E (α - β) x u v =
       twoFormHermitianForm E α x u v - twoFormHermitianForm E β x u v :=
   ContinuousAlternatingMap.hermitianForm_sub (E := E) (α x) (β x) u v
 
-/-- The Hermitian form of `r • α` is `r·H_α`. -/
+/-- The Hermitian form of $`r \cdot \alpha` is $`r\cdot H_{\alpha}`. -/
 @[simp]
 theorem twoFormHermitianForm_smul (r : ℝ) (u v : E) :
     twoFormHermitianForm E (r • α) x u v = r * twoFormHermitianForm E α x u v :=
@@ -113,23 +123,23 @@ theorem twoFormHermitianForm_smul (r : ℝ) (u v : E) :
 variable (hα : ∀ u v : E, α x ![I • u, I • v] = α x ![u, v])
 
 variable (E α x) in
-/-- If `α(x)` has type (1,1), the form `H_α(x)` as a sesquilinear form, conjugate linear in the
-first slot. -/
+/-- If $`\alpha(x)` has type (1,1), the form $`H_{\alpha}(x)` as a sesquilinear form, conjugate
+linear in the first slot. -/
 def twoFormSesqForm : E →ₗ⋆[ℂ] E →ₗ[ℂ] ℂ :=
   ContinuousAlternatingMap.hermitianSesqForm (E := E) (α := α x) hα
 
-/-- The sesquilinear form `twoFormSesqForm` evaluates as `H_α`. -/
+/-- The sesquilinear form {name}`twoFormSesqForm` evaluates as $`H_{\alpha}`. -/
 @[simp]
 theorem twoFormSesqForm_apply (u v : E) :
     twoFormSesqForm E α x hα u v = twoFormHermitianForm E α x u v :=
   ContinuousAlternatingMap.hermitianSesqForm_apply (E := E) (α := α x) hα u v
 
-/-- The function underlying `twoFormSesqForm` is `H_α`. -/
+/-- The function underlying {name}`twoFormSesqForm` is $`H_{\alpha}`. -/
 theorem coe_twoFormSesqForm :
     (fun u v ↦ twoFormSesqForm E α x hα u v) = twoFormHermitianForm E α x :=
   funext fun u ↦ funext fun v ↦ twoFormSesqForm_apply hα u v
 
-/-- **`H_α(x)` is Hermitian** if `α(x)` has type (1,1). -/
+/-- *$`H_{\alpha}(x)` is Hermitian* if $`\alpha(x)` has type (1,1). -/
 theorem isSymm_twoFormSesqForm : (twoFormSesqForm E α x hα).IsSymm :=
   ContinuousAlternatingMap.isSymm_hermitianSesqForm (E := E) (α := α x) hα
 
@@ -139,7 +149,7 @@ namespace SmoothTwoForm
 
 variable [IsManifold 𝓘(ℂ, E) ∞ X] {κ : SmoothTwoForm 𝓘(ℝ, E) X}
 
-/-- A two-form invariant under multiplication by `i` has type (1,1) at every point. -/
+/-- A two-form invariant under multiplication by $`i` has type (1,1) at every point. -/
 theorem Invariant.apply_I_smul_I_smul
     (hκ : κ.Invariant (SmoothAlmostComplexStructure.ofComplexManifold E X)) (x : X) (u v : E) :
     κ.val x ![I • u, I • v] = κ.val x ![u, v] := by
@@ -148,13 +158,13 @@ theorem Invariant.apply_I_smul_I_smul
   exact (SmoothBundleForm.eval₂_apply κ x (I • u) (I • v)).symm.trans
     (h.trans (SmoothBundleForm.eval₂_apply κ x u v))
 
-/-- **The Hermitian form of an invariant two-form is Hermitian.** -/
+/-- *The Hermitian form of an invariant two-form is Hermitian.* -/
 theorem Invariant.isSymm_twoFormSesqForm
     (hκ : κ.Invariant (SmoothAlmostComplexStructure.ofComplexManifold E X)) (x : X) :
     (twoFormSesqForm E κ.val x (hκ.apply_I_smul_I_smul x)).IsSymm :=
   TauCeti.isSymm_twoFormSesqForm _
 
-/-- **The Hermitian form of a two-form taming multiplication by `i` is positive definite.** -/
+/-- *The Hermitian form of a two-form taming multiplication by $`i` is positive definite.* -/
 theorem Tames.re_twoFormHermitianForm_apply_self_pos
     (hκ : κ.Tames (SmoothAlmostComplexStructure.ofComplexManifold E X)) (x : X) {v : E}
     (hv : v ≠ 0) : 0 < (twoFormHermitianForm E κ.val x v v).re := by
@@ -163,7 +173,7 @@ theorem Tames.re_twoFormHermitianForm_apply_self_pos
   rw [twoFormHermitianForm_def]
   exact h.trans_eq (SmoothBundleForm.eval₂_apply κ x v (I • v))
 
-/-- **The Hermitian form of a Hermitian metric is positive definite**, as a sesquilinear form. -/
+/-- *The Hermitian form of a Hermitian metric is positive definite*, as a sesquilinear form. -/
 theorem Compatible.re_twoFormSesqForm_apply_self_pos
     (hκ : κ.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E X)) (x : X) {v : E}
     (hv : v ≠ 0) :

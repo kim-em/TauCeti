@@ -10,16 +10,20 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps into an open set which are the identity near a compact set
 
-For a nonempty convex compact set `K` contained in an open set `U` of a finite-dimensional real
-normed space `E`, there is a smooth map `g : E → U` into the open submanifold `U` which agrees with
-the identity near every point of `K` (`TopologicalSpace.Opens.exists_contMDiff_eventuallyEq_id`).
-It globalizes the inclusion of a convex thickening of `K` inside `U` with
-`ContMDiffOn.exists_contMDiff_eventuallyEq_of_starConvex`. Reading a family indexed by `U` through
-`g` gives a family indexed by `E` which agrees with it near `K`.
+For a nonempty convex compact set $`K` contained in an open set $`U` of a finite-dimensional real
+normed space $`E`, there is a smooth map $`g : E \to U` into the open submanifold $`U` which agrees
+with the identity near every point of $`K`
+({forward}`TopologicalSpace.Opens.exists_contMDiff_eventuallyEq_id`). It globalizes the inclusion of
+a convex thickening of $`K` inside $`U` with
+{name}`ContMDiffOn.exists_contMDiff_eventuallyEq_of_starConvex`. Reading a family indexed by $`U`
+through $`g` gives a family indexed by $`E` which agrees with it near $`K`.
 -/
 
 public section
@@ -31,10 +35,11 @@ namespace TopologicalSpace.Opens
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **A smooth map `E → U` which is the identity near a convex compact set.** For a nonempty convex
-compact set `K` contained in an open set `U` of a finite-dimensional real normed space `E`, there
-is a smooth map `g : E → U` which agrees with the identity near every point of `K`. Reading a
-family indexed by `U` through `g` gives a family indexed by `E` which agrees with it near `K`. -/
+/-- *A smooth map $`E \to U` which is the identity near a convex compact set.* For a nonempty convex
+compact set {lean}`K` contained in an open set {lean}`U` of a finite-dimensional real normed space
+{lean}`E`, there is a smooth map $`g : E \to U` which agrees with the identity near every point of
+{lean}`K`. Reading a family indexed by {lean}`U` through $`g` gives a family indexed by {lean}`E`
+which agrees with it near {lean}`K`. -/
 theorem exists_contMDiff_eventuallyEq_id (U : Opens E) {K : Set E} (hKc : Convex ℝ K)
     (hK : IsCompact K) (hKne : K.Nonempty) (hKU : K ⊆ U) :
     ∃ g : E → U, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ g ∧ ∀ x ∈ K, (fun y ↦ (g y : E)) =ᶠ[𝓝 x] id := by
